@@ -11,7 +11,7 @@
 - Reference：原始 C28-F04 catalog 只规定“数量 / []Task / 最近操作与结果”，precondition 明确基础输入由 actor 校验；当前 C01-F34/C06-F09 已冻结 `updated_at DESC, id DESC` 与透传语义，故无需外部 Reference 决定实现。
 - 行为证明：先提交 public-seam RED，再最小 GREEN；覆盖 exact limit、短列表、顺序、全部 Task 字段与 opaque payload、items+error/cause；至少一个测试组合真实 C06-F09 `tasks.TaskLister` 与受控 provider。运行 focused tests、affected package test/build、gofmt、`git diff --check` 和 exact allowlist。
 - 修改链路、调用关系与数据流：later dashboard HTTP actor → C28-F04 → C06-F09 → C01-F34 → SQLite tasks；本任务停在 C28-F04 service leaf。
-- GitHub：PM tracking [#805](https://github.com/wcyws/xui/issues/805)；Worker Issue [#1114](https://github.com/wcyws/xui/issues/1114)；PR 待 Worker 创建。
+- GitHub：PM tracking [#805](https://github.com/wcyws/xui/issues/805)；Worker Issue [#1114](https://github.com/wcyws/xui/issues/1114)；PR [#1115](https://github.com/wcyws/xui/pull/1115) 已创建，当前为 Ready handoff，待 PM 验收合并。
 - 明确允许但尚未完成的技术债及退出条件：无。
 - 不在本任务处理：C28-F01、C02-F58、dashboard HTTP/router/composition、web/UI、Snapshot、telemetry、schema/migration、Task lifecycle、scheduler、cancel/retry/log/artifact、shared contracts/catalog。
 - 文档整理：本文件保存任务合同与实现证据；PM09 README 只保存 current 摘要；普通 lifecycle 由 Issue/PR/Git 恢复，不另建 archive。
