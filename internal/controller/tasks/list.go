@@ -39,7 +39,7 @@ func NewTaskLister(provider TaskListProvider) *TaskLister {
 func (l *TaskLister) ListTasks(ctx context.Context, filter contracttask.TaskFilter) ([]contracttask.Task, error) {
 	items, err := l.provider.List(ctx, filter)
 	if err != nil {
-		return nil, err
+		return items, err
 	}
 
 	slog.DebugContext(ctx, EventTaskList, "op", operationList, "phase", "returned", "count", len(items))
