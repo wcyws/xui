@@ -24,6 +24,11 @@
 
 ## Current
 
+- C01-F34 `TaskRepo.List(ctx, filter)` 已按用户裁决冻结为 `updated_at DESC, id DESC` 的真实 SQLite Task
+  历史列表 leaf；bounded filter 仅含 node/kind/status。唯一 Worker Issue
+  [#1109](https://github.com/wcyws/xui/issues/1109)，branch `pm00/C01-F34-task-repo-list`，合同见
+  [`workers/C01-F34.md`](workers/C01-F34.md)。范围不含 service、composition、router、HTTP/Web、migration、
+  Task log/artifact/scheduler；PM00 只允许一个对应 Worker。
 - C02-F56 `HandleGetTask(w,r)` was accepted by PM00 and delivered via PR
   [#1107](https://github.com/wcyws/xui/pull/1107): Issue
   [#1106](https://github.com/wcyws/xui/issues/1106), branch `pm00/C02-F56-handle-get-task`, frozen contract in
