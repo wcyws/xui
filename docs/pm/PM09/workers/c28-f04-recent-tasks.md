@@ -21,6 +21,18 @@
 
 ## Active Worker
 
-- Session/task ID、model/reasoning、assigned worktree、baseline：待 PM 创建并 fresh 核验。
+- Session/task ID：`01a07c4e-9b53-7d52-8eac-81ac96d3ccf9`（PM tracking #805 记录的 Worker Session；本次 delegation source/parent：`01a07c49-4b6c-7cc2-b2d9-c9665cdd7f26`）。
+- Model/reasoning：`gpt-5.6-luna / max`（PM tracking 与任务要求；当前 shell 未暴露独立 runtime model 标识）。
+- Assigned worktree：`/root/.codex/worktrees/5e1e/xui`；baseline：`7fbe0a70d3e02574bec88b8e0e5670998d444fa5`；启动时 HEAD：`818b2c4713354620c22e8b107f84a8f5b68ad0be`。
 - Branch：`pm09/c28-f04-recent-tasks`，baseline `7fbe0a70d3e02574bec88b8e0e5670998d444fa5`。
-- 状态：启动准备中。
+- 状态：实现与行为验证完成，Ready handoff/PR 收口中；无 blocker、无明确技术债。
+
+## Implementation evidence
+
+- RED commit：`62860e6`；`go test ./internal/controller/dashboard` 按预期因缺少 `NewRecentTaskReader` 编译失败。
+- GREEN commit：`2e3eb00`；最小 service leaf 通过 focused dashboard test。
+- 行为测试 commit：`bf8933b`；覆盖 exact limit、短列表、provider 顺序、完整九字段、nullable `NodeID`、opaque payload，以及 items+error 的 error/cause identity。
+- Actual changed paths：`internal/controller/dashboard/recent_tasks.go`、`internal/controller/dashboard/recent_tasks_test.go`、本文件、`docs/pm/PM09/README.md`。
+- 验证：`go test ./internal/controller/dashboard` 通过；`gofmt` 与 `git diff --check` 通过。受影响 package/build 与最终 exact allowlist 核验待 PR 前 fresh 重跑。
+- PR：待创建；目标为唯一普通产品 PR，关联 `Closes #1114` 与 PM tracking `#805`。
+- 债/阻塞：无。
