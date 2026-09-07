@@ -34,5 +34,5 @@
 - 行为测试 commit：`bf8933b`；覆盖 exact limit、短列表、provider 顺序、完整九字段、nullable `NodeID`、opaque payload，以及 items+error 的 error/cause identity。
 - Actual changed paths：`internal/controller/dashboard/recent_tasks.go`、`internal/controller/dashboard/recent_tasks_test.go`、本文件、`docs/pm/PM09/README.md`。
 - 验证：`go test ./internal/controller/dashboard`、`go test ./internal/controller/dashboard ./internal/controller/tasks`、`go build ./internal/controller/dashboard` 均通过；`gofmt -d`、`git diff --check` 与 exact four-path allowlist 均通过。`go test ./...` 仅因 UID 0 下既有的 `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败，非本任务路径或调用链；其余 packages 通过。
-- PR：[#1115](https://github.com/wcyws/xui/pull/1115)，标题含 `[PM09][C28-F04]`，关联 `Closes #1114` 与 PM tracking `#805`；当前 exact head：`2780787`。
+- PR：[#1115](https://github.com/wcyws/xui/pull/1115)，标题含 `[PM09][C28-F04]`，关联 `Closes #1114` 与 PM tracking `#805`；PR branch exact head 在最终 handoff 核验中记录。
 - 债/阻塞：无。
