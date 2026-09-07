@@ -19,13 +19,13 @@
 - 文档冲突：无。
 - Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
 
-## Active Worker
+## Worker lifecycle
 
 - Session/task ID：`01a07c4e-9b53-7d52-8eac-81ac96d3ccf9`（PM tracking #805 记录的 Worker Session；本次 delegation source/parent：`01a07c49-4b6c-7cc2-b2d9-c9665cdd7f26`）。
 - Model/reasoning：`gpt-5.6-luna / max`（PM tracking 与任务要求；当前 shell 未暴露独立 runtime model 标识）。
 - Assigned worktree：`/root/.codex/worktrees/5e1e/xui`；baseline：`7fbe0a70d3e02574bec88b8e0e5670998d444fa5`；启动时 HEAD：`818b2c4713354620c22e8b107f84a8f5b68ad0be`。
 - Branch：`pm09/c28-f04-recent-tasks`，baseline `7fbe0a70d3e02574bec88b8e0e5670998d444fa5`。
-- 状态：Ready handoff；最终 focused/affected/build/allowlist 验证完成，唯一 PR [#1115](https://github.com/wcyws/xui/pull/1115) 已创建，待 PM 验收合并；无任务 blocker、无明确技术债。
+- 状态：PM fixed-head Standards/Spec 验收通过；唯一 PR [#1115](https://github.com/wcyws/xui/pull/1115) 为合并记录，Issue、branch、worktree 与 Session 最终状态查 GitHub/App；无任务 blocker、无明确技术债。
 
 ## Implementation evidence
 
@@ -35,4 +35,5 @@
 - Actual changed paths：`internal/controller/dashboard/recent_tasks.go`、`internal/controller/dashboard/recent_tasks_test.go`、本文件、`docs/pm/PM09/README.md`。
 - 验证：`go test ./internal/controller/dashboard`、`go test ./internal/controller/dashboard ./internal/controller/tasks`、`go build ./internal/controller/dashboard` 均通过；`gofmt -d`、`git diff --check` 与 exact four-path allowlist 均通过。`go test ./...` 仅因 UID 0 下既有的 `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败，非本任务路径或调用链；其余 packages 通过。
 - PR：[#1115](https://github.com/wcyws/xui/pull/1115)，标题含 `[PM09][C28-F04]`，关联 `Closes #1114` 与 PM tracking `#805`；PR branch exact head 在最终 handoff 核验中记录。
+- PM 验收：fixed-head Standards 与 Spec 双轴 PASS；PM 独立 fresh 重跑 focused/affected tests、dashboard build、`git diff --check` 与 exact four-path allowlist 均通过。
 - 债/阻塞：无。
