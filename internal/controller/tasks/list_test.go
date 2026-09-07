@@ -82,11 +82,31 @@ func TestTaskListerListTasksReturnsNonNilEmptyProviderResult(t *testing.T) {
 func TestTaskListerListTasksPreservesProviderErrorAndCauseIdentity(t *testing.T) {
 	cause := errors.New("task list provider cause")
 	providerErr := fmt.Errorf("task list provider failed: %w", cause)
-	provider := &recordingTaskListProvider{err: providerErr}
+	nodeID := "node-error"
+	want := []contracttask.Task{{
+		ID:        "task-error-result",
+		Kind:      "opaque-error-kind",
+		NodeID:    &nodeID,
+		Payload:   json.RawMessage(`{"opaque":"error-result"}`),
+		Status:    contracttask.StatusSuccess,
+		Phase:     "finished",
+		Progress:  100,
+		CreatedAt: time.Date(2026, time.September, 7, 2, 2, 3, 4, time.UTC),
+		UpdatedAt: time.Date(2026, time.September, 7, 2, 3, 3, 4, time.UTC),
+	}}
+	provider := &recordingTaskListProvider{items: want, err: providerErr}
+
+	var output bytes.Buffer
+	previousLogger := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&output, &slog.HandlerOptions{Level: slog.LevelDebug})))
+	t.Cleanup(func() { slog.SetDefault(previousLogger) })
 
 	got, err := controllertasks.NewTaskLister(provider).ListTasks(context.Background(), contracttask.TaskFilter{})
-	if got != nil {
-		t.Fatalf("ListTasks() result = %#v, want nil on provider error", got)
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("ListTasks() result = %#v, want exact provider slice %#v", got, want)
+	}
+	if len(got) != 1 || &got[0] != &want[0] {
+		t.Fatalf("ListTasks() result does not retain provider slice backing storage")
 	}
 	if err != providerErr {
 		t.Fatalf("ListTasks() error = %p, want exact provider error %p", err, providerErr)
@@ -96,6 +116,9 @@ func TestTaskListerListTasksPreservesProviderErrorAndCauseIdentity(t *testing.T)
 	}
 	if provider.calls != 1 {
 		t.Fatalf("provider calls = %d, want 1", provider.calls)
+	}
+	if strings.Contains(output.String(), "msg="+controllertasks.EventTaskList) {
+		t.Fatalf("provider error emitted success diagnostic: %q", output.String())
 	}
 }
 
@@ -153,10 +176,7 @@ func (p *recordingTaskListProvider) List(ctx context.Context, filter contracttas
 	p.calls++
 	p.ctx = ctx
 	p.filter = filter
-	if p.err != nil {
-		return nil, p.err
-	}
-	return p.items, nil
+	return p.items, p.err
 }
 
 type taskListContextKey string
