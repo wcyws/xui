@@ -33,3 +33,11 @@ type Task struct {
 	CreatedAt time.Time       `json:"created_at"`
 	UpdatedAt time.Time       `json:"updated_at"`
 }
+
+// TaskFilter contains the bounded exact-match filters supported by the task
+// history repository. Empty values leave the corresponding field unfiltered.
+type TaskFilter struct {
+	NodeID string `json:"node_id,omitempty"`
+	Kind   string `json:"kind,omitempty"`
+	Status Status `json:"status,omitempty"`
+}
