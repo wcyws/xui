@@ -22,6 +22,7 @@
 - 交接时先整理 current/fresh 事实并创建继任者；创建成功后前任立即停止新增调度和继续执行、保持可见；
   继任者 fresh 接管后直接归档前任。
 - 接管、阶段汇报和单项收口都不是停点。只有必须由用户裁决、阻断全部安全推进且 Role 无法恢复的故障、同用户 token 等待、用户明确暂停或正式换届冻结才允许全局暂停；局部 blocker 只冻结冲突链。完整判断见 [`routes/SUPERVISOR.md`](../routes/SUPERVISOR.md#一眼判断)。
-- 当前换届冻结：C27-F01、PM05 outbound typed carrier correction 与 C17-F03 已收口；继任 Supervisor fresh
-  接管后核验 `STATUS.md`、PM13 重复 tracking、完整 compiler 剩余依赖和 live Zcode，再恢复全局排重与连续
-  主链；不得把接管汇报或状态查询当停点。
+- 当前因上下文压缩换届冻结；fresh Reviewer 已只读收口，唯一推荐 PM09 `C28-F04 GetRecentTasks(limit)`。
+  继任 Supervisor 必须先按 `STATUS.md` fresh 核验 Role、GitHub、code、catalog 与 Zcode；推荐仍成立时直接
+  创建唯一 owning PM09，并恢复连续主链。不得扩为 C28-F01、HTTP/UI 或新契约任务，也不得把接管汇报或
+  状态查询当停点。

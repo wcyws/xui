@@ -11,9 +11,13 @@
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
-- 2026-09-07 当前 Supervisor 按用户要求冻结新增调度并进入手动换届收口；C06-F02、C06-F03、C06-F10 与
-  C02-F56 已连续交付，最后一项由 PR #1107 合入，Issue #1106 已关闭。当前没有 Active 产品 Role；下一任
-  Supervisor 完成 fresh gate 后仍须创建一次 fresh 全局 Reviewer 重新选择唯一 ready leaf，不得沿用旧候选。
+- 2026-09-07 本任 Supervisor 因上下文压缩冻结新增调度并进入正式换届。冻结前已完成一次 fresh 全局
+  Reviewer；其从 `a6eda853a46035c6355693b1cd66ac884a33acd6` 的 clean `origin/main` 比较全部 543 个
+  active Function 与 653 条 call edge，唯一推荐 PM09 `C28-F04 GetRecentTasks(limit)`。C28-F01 仍缺可信
+  persisted Snapshot provider，不能借 Task seam 改写 readiness-only Summary 合同。Reviewer 已只读收口并
+  归档；当前没有 Active 产品 Reviewer/PM/Worker。下一任 Supervisor 完成 fresh gate 后须重查 Role、GitHub、
+  code、catalog 与 Zcode，并在推荐仍无重复或冲突时直接创建唯一 owning PM09；不得把该结论扩为 C28-F01、
+  HTTP、UI 或新契约任务，也不得再沿用更早候选。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
@@ -27,7 +31,10 @@
   handler 失败保留原 cause；C06-F10 已通过 C01-F28 提供完整持久 Task 的只读 service seam。C02-F56 已将
   该 seam 接入 production `GET /api/v1/tasks/{id}`：返回完整九字段 Task 与 opaque payload，只在 HTTP wire
   DTO 映射 `success` 为 `succeeded`，并由真实 repository/reader composition 与 router 提供用户可达路径。
-  Task list/events/log/artifact/cancel/retry/scheduler 仍未实现。
+  C01-F34 已由 PR #1110 交付 Task repository list：按 bounded node/kind/status 过滤，完整保留九字段、nullable
+  NodeID 与 opaque payload，并按用户裁决的“最后更新时间”使用 `updated_at DESC, id DESC`。C06-F09 已由
+  PR #1112 交付其只读 service seam，完整保留 provider 顺序、结果和同时存在的 error identity。Task list 的
+  Dashboard/HTTP/UI consumer、events/log/artifact/cancel/retry/scheduler 仍未实现。
   公共文档责任与 Zcode 核验流程已由 commit `bf56baf` 收敛，PM00 历次 task
   evidence 与 tracking #17 已完成最终态整理；下一 Function 仍须每轮 fresh 核验 Role/GitHub/Zcode、catalog、
   依赖与代码调用边后选择。
@@ -154,7 +161,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 128/543 Functions、343/1602 points。
+- active catalog：543 Functions / 1602 points；保守完成 130/543 Functions、349/1602 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
