@@ -25,7 +25,7 @@
 - Model/reasoning：`gpt-5.6-luna / max`（PM tracking 与任务要求；当前 shell 未暴露独立 runtime model 标识）。
 - Assigned worktree：`/root/.codex/worktrees/5e1e/xui`；baseline：`7fbe0a70d3e02574bec88b8e0e5670998d444fa5`；启动时 HEAD：`818b2c4713354620c22e8b107f84a8f5b68ad0be`。
 - Branch：`pm09/c28-f04-recent-tasks`，baseline `7fbe0a70d3e02574bec88b8e0e5670998d444fa5`。
-- 状态：实现与行为验证完成，Ready handoff/PR 收口中；无 blocker、无明确技术债。
+- 状态：实现与最终 focused/affected/build/allowlist 验证完成，Ready handoff/PR 收口中；无任务 blocker、无明确技术债。
 
 ## Implementation evidence
 
@@ -33,6 +33,6 @@
 - GREEN commit：`2e3eb00`；最小 service leaf 通过 focused dashboard test。
 - 行为测试 commit：`bf8933b`；覆盖 exact limit、短列表、provider 顺序、完整九字段、nullable `NodeID`、opaque payload，以及 items+error 的 error/cause identity。
 - Actual changed paths：`internal/controller/dashboard/recent_tasks.go`、`internal/controller/dashboard/recent_tasks_test.go`、本文件、`docs/pm/PM09/README.md`。
-- 验证：`go test ./internal/controller/dashboard` 通过；`gofmt` 与 `git diff --check` 通过。受影响 package/build 与最终 exact allowlist 核验待 PR 前 fresh 重跑。
+- 验证：`go test ./internal/controller/dashboard`、`go test ./internal/controller/dashboard ./internal/controller/tasks`、`go build ./internal/controller/dashboard` 均通过；`gofmt -d`、`git diff --check` 与 exact four-path allowlist 均通过。`go test ./...` 仅因 UID 0 下既有的 `internal/node/ipc/common/TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败，非本任务路径或调用链；其余 packages 通过。
 - PR：待创建；目标为唯一普通产品 PR，关联 `Closes #1114` 与 PM tracking `#805`。
 - 债/阻塞：无。
