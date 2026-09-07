@@ -1,9 +1,14 @@
 package tasks_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
+	"log/slog"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -59,6 +64,80 @@ func TestTaskListerListTasksForwardsExactInputsAndReturnsProviderItems(t *testin
 	}
 	if !reflect.DeepEqual(provider.filter, filter) {
 		t.Fatalf("provider filter = %#v, want exact filter %#v", provider.filter, filter)
+	}
+}
+
+func TestTaskListerListTasksReturnsNonNilEmptyProviderResult(t *testing.T) {
+	provider := &recordingTaskListProvider{items: make([]contracttask.Task, 0)}
+
+	got, err := controllertasks.NewTaskLister(provider).ListTasks(context.Background(), contracttask.TaskFilter{})
+	if err != nil {
+		t.Fatalf("ListTasks() error = %v", err)
+	}
+	if got == nil || len(got) != 0 {
+		t.Fatalf("ListTasks() = %#v, want non-nil empty result", got)
+	}
+}
+
+func TestTaskListerListTasksPreservesProviderErrorAndCauseIdentity(t *testing.T) {
+	cause := errors.New("task list provider cause")
+	providerErr := fmt.Errorf("task list provider failed: %w", cause)
+	provider := &recordingTaskListProvider{err: providerErr}
+
+	got, err := controllertasks.NewTaskLister(provider).ListTasks(context.Background(), contracttask.TaskFilter{})
+	if got != nil {
+		t.Fatalf("ListTasks() result = %#v, want nil on provider error", got)
+	}
+	if err != providerErr {
+		t.Fatalf("ListTasks() error = %p, want exact provider error %p", err, providerErr)
+	}
+	if !errors.Is(err, cause) {
+		t.Fatalf("ListTasks() error = %v, want original cause %v", err, cause)
+	}
+	if provider.calls != 1 {
+		t.Fatalf("provider calls = %d, want 1", provider.calls)
+	}
+}
+
+func TestTaskListerListTasksKeepsDomainStatusAndSafeSuccessDiagnostic(t *testing.T) {
+	payload := json.RawMessage(`{"secret":"opaque-task-payload"}`)
+	provider := &recordingTaskListProvider{items: []contracttask.Task{{
+		ID:      "task-safe-log",
+		Kind:    "opaque-task-kind",
+		Payload: payload,
+		Status:  contracttask.StatusSuccess,
+	}}}
+
+	var output bytes.Buffer
+	previousLogger := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&output, &slog.HandlerOptions{Level: slog.LevelDebug})))
+	t.Cleanup(func() { slog.SetDefault(previousLogger) })
+
+	got, err := controllertasks.NewTaskLister(provider).ListTasks(context.Background(), contracttask.TaskFilter{})
+	if err != nil {
+		t.Fatalf("ListTasks() error = %v", err)
+	}
+	if len(got) != 1 || got[0].Status != contracttask.StatusSuccess || !bytes.Equal(got[0].Payload, payload) {
+		t.Fatalf("ListTasks() = %#v, want complete success entity with opaque payload", got)
+	}
+
+	logText := output.String()
+	if strings.Count(logText, "msg="+controllertasks.EventTaskList) != 1 {
+		t.Fatalf("TASK_LIST log count = %d, want 1: %q", strings.Count(logText, "msg="+controllertasks.EventTaskList), logText)
+	}
+	for _, expected := range []string{
+		"op=tasks.TaskLister.ListTasks",
+		"phase=returned",
+		"count=1",
+	} {
+		if !strings.Contains(logText, expected) {
+			t.Fatalf("TASK_LIST log = %q, want %q", logText, expected)
+		}
+	}
+	for _, forbidden := range []string{string(payload), provider.items[0].Kind, "succeeded"} {
+		if strings.Contains(logText, forbidden) {
+			t.Fatalf("TASK_LIST log exposed %q: %q", forbidden, logText)
+		}
 	}
 }
 
