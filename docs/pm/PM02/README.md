@@ -5,18 +5,7 @@
 [`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
 其中旧启动提示和状态不再执行。
 
-GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。
-
-## Active Worker
-
-- `C03-F02 UpdateNode(nodeID, patch)`：Function Issue
-  [#1125](https://github.com/wcyws/xui/issues/1125)，PR
-  [#1126](https://github.com/wcyws/xui/pull/1126)，分支 `pm02/c03-f02-update-node`，任务合同见
-  [`workers/C03-F02.md`](workers/C03-F02.md)。基线为
-  `61aa31d2a154362021c074f929d099d1e9834a38`；唯一 Active Worker Session 为
-  `01a080ec-7e98-7622-b67b-7331591b4c05`（`gpt-5.6-luna/max`，root host，独立 worktree）。PM02 已验收
-  fixed head `d43339067e44c63961f1a8539d851b9331bc294a`：Standards/Spec 均 0 findings，focused/race/SQLite
-  reopen 通过；等待 PR 合并与 lifecycle 收口。
+GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无 Active Worker。
 
 ## 负责
 
@@ -36,6 +25,11 @@ GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。
 
 ## 已交付能力
 
+- `C03-F02 UpdateNode(nodeID, patch)` 由 Function Issue
+  [#1125](https://github.com/wcyws/xui/issues/1125)、PR [#1126](https://github.com/wcyws/xui/pull/1126) 与
+  [`workers/C03-F02.md`](workers/C03-F02.md) 交付公开 service seam：四字段 presence patch 固定执行
+  Get → merge → Update → conditional CloseConnection，只在连接字段实际变化且持久化成功后清理；close 失败
+  保持 persisted success 并记录安全 warning。真实 SQLite reopen 已验证；HTTP consumer C02-F11 尚未实现。
 - `C03-F05 ListNodes(filter)` 由 Function Issue [#1001](https://github.com/wcyws/xui/issues/1001) 与 PR
   [#1002](https://github.com/wcyws/xui/pull/1002) 交付。`NodeListReader.ListNodes` 恰好一次消费真实 C01-F10
   `Repository.List`，保持 ID 升序、非 nil 空列表与 exact provider error/cancel，返回只含 7 个 persisted Node
