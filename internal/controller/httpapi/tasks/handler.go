@@ -119,16 +119,15 @@ func (h *ListHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // observable, including when both occur.
 func (h *ListHandler) HandleListTasks(w http.ResponseWriter, r *http.Request) error {
 	ctx := r.Context()
-	if h == nil || isNilLike(h.reader) {
-		dependencyErr := taskListHandlerError()
-		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]TaskResponse](dependencyErr))
-		return joinErrors(dependencyErr, writeErr)
-	}
-
 	limit, limitErr := parseTaskListLimit(r)
 	if limitErr != nil {
 		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]TaskResponse](limitErr))
 		return joinErrors(limitErr, writeErr)
+	}
+	if h == nil || isNilLike(h.reader) {
+		dependencyErr := taskListHandlerError()
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]TaskResponse](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
 	}
 
 	tasks, listErr := h.reader.GetRecentTasks(ctx, limit)
