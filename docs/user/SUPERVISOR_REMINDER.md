@@ -27,6 +27,6 @@
   也没有 PM09 专用 endpoint。下一项只从 fresh `origin/main`、Role、GitHub、code、catalog、依赖、冲突与
   Zcode 全局比较后选择，不沿用本轮候选。C28-F01 仍缺可信 persisted Snapshot provider，不得借已交付的
   Task seam 改写 readiness-only Summary 合同。
-- 最新 fresh Reviewer 未推荐下一 Function。最强候选 PM02 `C03-F02 UpdateNode(nodeID, patch)` 仍等待用户
-  裁决 patch presence/空 patch，以及持久化成功后关闭旧 SSH 连接失败的返回语义；裁决前不预派，详见
-  [`PRODUCT.md`](../core/PRODUCT.md#node-修改合同待裁决)。
+- 最新 fresh Reviewer 未推荐下一 Function；其最强候选 PM02 `C03-F02 UpdateNode(nodeID, patch)` 的两项
+  产品缺口已获用户裁决并写入 [`PRODUCT.md`](../core/PRODUCT.md#node-修改合同)。下一步须再次 fresh 全局
+  比较，不直接预派 C03-F02。

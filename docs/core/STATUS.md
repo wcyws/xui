@@ -69,10 +69,10 @@
 - 2026-09-08 fresh Reviewer 从 `78585c52e2112ce392a8cc1dcf5035d1622ac62c` 全局比较 544 个 active
   Function、654 条 edge 与 live Role/GitHub/code/Zcode 后未推荐下一 Function。最强候选是 PM02
   `C03-F02 UpdateNode(nodeID, patch)`；其 C01-F07/C01-F08/C05-F03 providers 均真实存在且 live 无重复
-  ownership，但仍缺 patch presence/空 patch 语义，以及持久化成功后 `CloseConnection` 失败的调用结果。
-  这两项会改变用户可见行为，须按 [`PRODUCT.md`](PRODUCT.md#node-修改合同待裁决) 由用户裁决后再启动
-  fresh Reviewer，不直接预派 C03-F02。C27-F03、C28-F01/F02、C11-F04、C06-F04、C03-F03、system
-  operation leaves 与 N03-F21 分别仍受真实 provider、consumer 或精确合同阻塞。
+  ownership。用户随后已裁决其合同：只修改明确出现的四个 persisted Node 字段，空 patch 返回 invalid；
+  只有 Host/SSHPort/CredentialID 实际变化才清理旧 pooled SSH connection，Alias-only 不关闭；持久化成功后
+  close 失败仍返回保存成功，只记录 warning，且旧连接不得重新进入 cache。下一步从该已补齐合同重新启动
+  fresh Reviewer 全局比较，不直接预派 C03-F02。其他替代项仍分别受真实 provider、consumer 或精确合同阻塞。
 - C01-F03 `BackupControllerDB(dest)` 已交付打开中 WAL-mode Controller SQLite 的一致性 Online Backup：
   snapshot 包含 current migrations 与已提交 WAL-only 业务行，备份后的源写入不进入目标；既有目标保持不变，
   调用创建后失败的 partial artifact 会清理，源 DB 始终由 caller 持有。它已成为 PM14 C27-F01 的唯一 DB
