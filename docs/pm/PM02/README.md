@@ -10,10 +10,13 @@ GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。
 ## Active Worker
 
 - `C03-F02 UpdateNode(nodeID, patch)`：Function Issue
-  [#1125](https://github.com/wcyws/xui/issues/1125)，分支 `pm02/c03-f02-update-node`，任务合同见
+  [#1125](https://github.com/wcyws/xui/issues/1125)，PR
+  [#1126](https://github.com/wcyws/xui/pull/1126)，分支 `pm02/c03-f02-update-node`，任务合同见
   [`workers/C03-F02.md`](workers/C03-F02.md)。基线为
   `61aa31d2a154362021c074f929d099d1e9834a38`；唯一 Active Worker Session 为
-  `01a080ec-7e98-7622-b67b-7331591b4c05`（`gpt-5.6-luna/max`，root host，独立 worktree）。
+  `01a080ec-7e98-7622-b67b-7331591b4c05`（`gpt-5.6-luna/max`，root host，独立 worktree）。PM02 已验收
+  fixed head `d43339067e44c63961f1a8539d851b9331bc294a`：Standards/Spec 均 0 findings，focused/race/SQLite
+  reopen 通过；等待 PR 合并与 lifecycle 收口。
 
 ## 负责
 
