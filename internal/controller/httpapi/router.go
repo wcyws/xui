@@ -18,12 +18,12 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 14
+	routerRouteCount = 15
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
 // the existing client create/read, credential, Node create/list/SSH test, Task
-// read, and system operation service seams, the optional dashboard summary
+// read/list, and system operation service seams, the optional dashboard summary
 // reader, and the injected SPA handler.
 type Services struct {
 	ClientReader           clienthttp.ClientReader
@@ -37,14 +37,15 @@ type Services struct {
 	NodeListReader         nodehttp.NodeListReader
 	NodeSSHTester          nodehttp.NodeSSHTester
 	TaskReader             taskhttp.TaskReader
+	TaskListReader         taskhttp.TaskListReader
 	KernelListReader       systemopshttp.KernelListReader
 	DashboardSummaryReader controllerdashboard.SummaryReader
 	SPA                    http.Handler
 }
 
 // BuildRouter composes the credential, Node list/create, Node SSH test, Task
-// read, kernel list, and dashboard summary API routes with the caller-owned SPA
-// fallback without constructing services, repositories, databases, or other
+// read/list, kernel list, and dashboard summary API routes with the caller-owned
+// SPA fallback without constructing services, repositories, databases, or other
 // process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
@@ -58,6 +59,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/nodes", nodehttp.NewListHandler(services.NodeListReader))
 	api.Handle("POST /api/v1/nodes", nodehttp.NewCreateHandler(services.NodeCreator))
 	api.Handle("POST /api/v1/nodes/{id}/test-ssh", nodehttp.NewTestSSHHandler(services.NodeSSHTester))
+	api.Handle("GET /api/v1/tasks", taskhttp.NewListHandler(services.TaskListReader))
 	api.Handle("GET /api/v1/tasks/{id}", taskhttp.NewHandler(services.TaskReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/kernels", systemopshttp.NewHandler(services.KernelListReader))
 	api.Handle("GET /api/v1/dashboard/summary", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

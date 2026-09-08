@@ -93,6 +93,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		hostKeyProvider,
 		controllerSSHConnectTimeout,
 	)
+	taskLister := domaintasks.NewTaskLister(taskRepository)
 	services := httpapi.Services{
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
@@ -105,6 +106,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeSSHTester:          domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}),
 		TaskReader:             domaintasks.NewTaskReader(taskRepository),
+		TaskListReader:         controllerdashboard.NewRecentTaskReader(taskLister),
 		KernelListReader:       domainsystemops.NewKernelListReader(connectionManager),
 		DashboardSummaryReader: deps.DashboardSummaryReader,
 		SPA:                    deps.SPA,
