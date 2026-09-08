@@ -57,7 +57,7 @@ func NewNodeUpdater(repository NodeUpdaterRepository, closer NodeConnectionClose
 // persists the complete result, and invalidates the pooled connection only
 // when connection metadata actually changed.
 func (u *NodeUpdater) UpdateNode(ctx context.Context, nodeID string, patch UpdateNodePatch) (Node, error) {
-	if phase := updateNodeInvalidPhase(ctx, nodeID, patch); phase != "" {
+	if phase := updateNodeInvalidPhase(ctx, patch); phase != "" {
 		return Node{}, updateNodeError(derrors.CodeInvalid, "node update input is invalid", phase)
 	}
 	if u == nil || isNilNodeUpdaterDependency(u.repository) {
@@ -107,7 +107,7 @@ func (u *NodeUpdater) UpdateNode(ctx context.Context, nodeID string, patch Updat
 	return updated, nil
 }
 
-func updateNodeInvalidPhase(ctx context.Context, nodeID string, patch UpdateNodePatch) string {
+func updateNodeInvalidPhase(ctx context.Context, patch UpdateNodePatch) string {
 	switch {
 	case ctx == nil:
 		return "context"
