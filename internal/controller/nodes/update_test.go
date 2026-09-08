@@ -171,6 +171,40 @@ func TestNodeUpdaterClosesConnectionOnceForEachChangedConnectionField(t *testing
 	}
 }
 
+func TestNodeUpdaterReturnsExactProviderErrorsAndStopsBeforeClose(t *testing.T) {
+	current := nodes.Node{
+		ID:           "node-update-errors",
+		Alias:        "error-alias",
+		Host:         "error.example",
+		SSHPort:      22,
+		CredentialID: "error-credential",
+	}
+	host := "replacement.example"
+	patch := nodes.UpdateNodePatch{Host: &host}
+
+	getErr := errors.New("node get provider sentinel")
+	getRepository := &recordingNodeUpdaterRepository{current: current, getErr: getErr}
+	getCloser := &recordingNodeConnectionCloser{}
+	got, err := nodes.NewNodeUpdater(getRepository, getCloser).UpdateNode(context.Background(), current.ID, patch)
+	if !reflect.DeepEqual(got, nodes.Node{}) || err != getErr {
+		t.Fatalf("Get failure result/error = %#v/%v, want zero/exact %v", got, err, getErr)
+	}
+	if getRepository.getCalls != 1 || getRepository.updateCalls != 0 || getCloser.calls != 0 {
+		t.Fatalf("Get failure calls = get %d, update %d, close %d; want 1, 0, 0", getRepository.getCalls, getRepository.updateCalls, getCloser.calls)
+	}
+
+	updateErr := errors.New("node update provider sentinel")
+	updateRepository := &recordingNodeUpdaterRepository{current: current, updateErr: updateErr}
+	updateCloser := &recordingNodeConnectionCloser{}
+	got, err = nodes.NewNodeUpdater(updateRepository, updateCloser).UpdateNode(context.Background(), current.ID, patch)
+	if !reflect.DeepEqual(got, nodes.Node{}) || err != updateErr {
+		t.Fatalf("Update failure result/error = %#v/%v, want zero/exact %v", got, err, updateErr)
+	}
+	if updateRepository.getCalls != 1 || updateRepository.updateCalls != 1 || updateCloser.calls != 0 {
+		t.Fatalf("Update failure calls = get %d, update %d, close %d; want 1, 1, 0", updateRepository.getCalls, updateRepository.updateCalls, updateCloser.calls)
+	}
+}
+
 type recordingNodeUpdaterRepository struct {
 	current       nodes.Node
 	updated       nodes.Node
