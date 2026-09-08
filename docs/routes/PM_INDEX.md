@@ -17,7 +17,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 
 | PM | 领域范围 | 函数 | 点数 | 建议波次 | Reference |
 |---|---|---:|---:|---|---|
-| [PM00](../pm/PM00/README.md) | Controller Platform, Store Core & Task Runtime | 40 | 111 | Wave 1 | remnawave/panel |
+| [PM00](../pm/PM00/README.md) | Controller Platform, Store Core & Task Runtime | 41 | 114 | Wave 1 | remnawave/panel |
 | [PM01](../pm/PM01/README.md) | Node Platform Foundation | 24 | 68 | Wave 1 | XTLS/Xray-install |
 | [PM02](../pm/PM02/README.md) | Node Inventory, Credentials & Repositories | 41 | 113 | Wave 2 | remnawave/panel |
 | [PM03](../pm/PM03/README.md) | SSH Transport & Node Bootstrap | 20 | 65 | Wave 2 | XTLS/Xray-install |

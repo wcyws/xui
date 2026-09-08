@@ -18,11 +18,13 @@
   PM/Worker、分支和 worktree 生命周期已收口。C28-F01 仍缺可信 persisted Snapshot provider，不能借该
   Task seam 改写 readiness-only Summary 合同。随后 fresh Reviewer 从 `51b6128335375b313dee9cc648aad5cb2e62802a`
   比较 543 个 active Function、653 条 edge 及 live Role/GitHub/code/Zcode，确认当前没有可签发的唯一下一
-  Function：catalog 与代码均没有承担 C28-F04 HTTP/UI adoption 的 consumer Function。用户已于 2026-09-08
+  Function：catalog 与代码均没有承担 C28-F04 HTTP/UI adoption 的 consumer Function。用户于 2026-09-08
   裁决由 PM00 通用 Task-list API 承接，Dashboard 复用该接口，不新增 PM09 dashboard recent-tasks endpoint，
-  也不扩大 C28-F01/C02-F58 readiness-only Summary。下一步由唯一 owning PM00 从 fresh main 收敛 transport
-  Function/合同并创建唯一 Worker；若 active catalog 缺少可复用 Function ID，只上报精确 catalog/ownership
-  缺口，不自行改造其他 Function。
+  也不扩大 C28-F01/C02-F58 readiness-only Summary。catalog PR #1119 随后分配 C02-F76，PM00 已通过
+  PR #1121 交付通用 `GET /api/v1/tasks?limit=N`：`limit` 必填且须为正整数，非法输入返回 HTTP 400 且不调用
+  provider；成功路径完整保留 Task 顺序、九字段与 opaque payload，仅在 HTTP wire 映射 `success` 为
+  `succeeded`，production chain 已闭合至 C28-F04 → C06-F09 → C01-F34 → SQLite。Issue #1120、唯一
+  Worker、分支和 worktree 生命周期均已收口；下一项仍须从 fresh main 全局比较后选择。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
@@ -38,8 +40,9 @@
   DTO 映射 `success` 为 `succeeded`，并由真实 repository/reader composition 与 router 提供用户可达路径。
   C01-F34 已由 PR #1110 交付 Task repository list：按 bounded node/kind/status 过滤，完整保留九字段、nullable
   NodeID 与 opaque payload，并按用户裁决的“最后更新时间”使用 `updated_at DESC, id DESC`。C06-F09 已由
-  PR #1112 交付其只读 service seam，完整保留 provider 顺序、结果和同时存在的 error identity。Task list 的
-  Dashboard/HTTP/UI consumer、events/log/artifact/cancel/retry/scheduler 仍未实现。
+  PR #1112 交付其只读 service seam，完整保留 provider 顺序、结果和同时存在的 error identity。C28-F04 已在
+  该 seam 上提供 recent truncation，C02-F76 已将其接入通用 Task-list HTTP API；Dashboard UI 与
+  events/log/artifact/cancel/retry/scheduler 仍未实现。
   公共文档责任与 Zcode 核验流程已由 commit `bf56baf` 收敛，PM00 历次 task
   evidence 与 tracking #17 已完成最终态整理；下一 Function 仍须每轮 fresh 核验 Role/GitHub/Zcode、catalog、
   依赖与代码调用边后选择。
@@ -166,7 +169,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：543 Functions / 1602 points；保守完成 130/543 Functions、349/1602 points。
+- active catalog：544 Functions / 1605 points；保守完成 131/544 Functions、352/1605 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
