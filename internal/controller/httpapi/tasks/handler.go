@@ -73,7 +73,8 @@ func NewListHandler(reader TaskListReader) *Handler {
 
 // ServeHTTP makes Handler usable as a standard library http.Handler. Callers
 // that need to observe reader or response-writer failures should invoke
-// HandleGetTask directly; ServeHTTP has no error return in net/http.
+// the matching Handle method directly; ServeHTTP has no error return in
+// net/http.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if h != nil && h.serveList {
 		_ = h.HandleListTasks(w, r)
