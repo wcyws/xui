@@ -18,9 +18,11 @@
   PM/Worker、分支和 worktree 生命周期已收口。C28-F01 仍缺可信 persisted Snapshot provider，不能借该
   Task seam 改写 readiness-only Summary 合同。随后 fresh Reviewer 从 `51b6128335375b313dee9cc648aad5cb2e62802a`
   比较 543 个 active Function、653 条 edge 及 live Role/GitHub/code/Zcode，确认当前没有可签发的唯一下一
-  Function：catalog 与代码均没有承担 C28-F04 HTTP/UI adoption 的 consumer Function。继续前必须由用户
-  裁决是新增/明确 PM09 dashboard recent-tasks endpoint，还是由 PM00 通用 Task-list API 承接；不得暗中扩大
-  C28-F01/C02-F58 readiness-only Summary。裁决后再从 fresh `origin/main` 全局排重。
+  Function：catalog 与代码均没有承担 C28-F04 HTTP/UI adoption 的 consumer Function。用户已于 2026-09-08
+  裁决由 PM00 通用 Task-list API 承接，Dashboard 复用该接口，不新增 PM09 dashboard recent-tasks endpoint，
+  也不扩大 C28-F01/C02-F58 readiness-only Summary。下一步由唯一 owning PM00 从 fresh main 收敛 transport
+  Function/合同并创建唯一 Worker；若 active catalog 缺少可复用 Function ID，只上报精确 catalog/ownership
+  缺口，不自行改造其他 Function。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。

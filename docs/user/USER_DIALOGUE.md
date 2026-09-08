@@ -21,6 +21,8 @@
   [`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](../archive/2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)；VPS 节点
   自行下载并在校验通过后才安装/执行的原话见
   [`2026-08-31_USER_NODE_SELF_DOWNLOAD.md`](../archive/2026-08-31_USER_NODE_SELF_DOWNLOAD.md)。
+  C28-F04 后续 HTTP/UI adoption 由 PM00 通用 Task-list API 承接、Dashboard 复用且不新增专用 endpoint 的
+  最新选择见 [`2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md`](../archive/2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md)。
 - SSH 自动化：host key 首次自动保存、变化时自动替换、由 Controller 持久数据库保存且不打扰用户；原始
   选择见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
 - Zcode：已启用、异步投递和回收、Codex 主线不等待；Supervisor 主动核对并汇报 live 队列与 Reserve
