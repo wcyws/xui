@@ -69,6 +69,108 @@ func TestNodeUpdaterRejectsEmptyPatchBeforeProviders(t *testing.T) {
 	}
 }
 
+func TestNodeUpdaterDoesNotCloseForExplicitSameValues(t *testing.T) {
+	current := nodes.Node{
+		ID:           "node-update-same",
+		Alias:        "same-alias",
+		Host:         "same.example",
+		SSHPort:      2222,
+		CredentialID: "same-credential",
+	}
+	alias := current.Alias
+	host := current.Host
+	port := current.SSHPort
+	credential := current.CredentialID
+	repository := &recordingNodeUpdaterRepository{current: current, updated: current}
+	closer := &recordingNodeConnectionCloser{}
+
+	got, err := nodes.NewNodeUpdater(repository, closer).UpdateNode(context.Background(), current.ID, nodes.UpdateNodePatch{
+		Alias:        &alias,
+		Host:         &host,
+		SSHPort:      &port,
+		CredentialID: &credential,
+	})
+	if err != nil {
+		t.Fatalf("UpdateNode() error = %v", err)
+	}
+	if !reflect.DeepEqual(got, current) || !reflect.DeepEqual(repository.updateInput, current) {
+		t.Fatalf("same-value result/input = %#v/%#v, want %#v", got, repository.updateInput, current)
+	}
+	if repository.getCalls != 1 || repository.updateCalls != 1 || closer.calls != 0 {
+		t.Fatalf("dependency calls = get %d, update %d, close %d; want 1, 1, 0", repository.getCalls, repository.updateCalls, closer.calls)
+	}
+}
+
+func TestNodeUpdaterClosesConnectionOnceForEachChangedConnectionField(t *testing.T) {
+	current := nodes.Node{
+		ID:           "node-update-connection",
+		Alias:        "connection-alias",
+		Host:         "connection.example",
+		SSHPort:      22,
+		CredentialID: "connection-credential",
+	}
+	tests := []struct {
+		name       string
+		patch      func() nodes.UpdateNodePatch
+		wantUpdate nodes.Node
+	}{
+		{
+			name: "host",
+			patch: func() nodes.UpdateNodePatch {
+				value := "replacement.example"
+				return nodes.UpdateNodePatch{Host: &value}
+			},
+			wantUpdate: func() nodes.Node {
+				want := current
+				want.Host = "replacement.example"
+				return want
+			}(),
+		},
+		{
+			name: "ssh port",
+			patch: func() nodes.UpdateNodePatch {
+				value := 2222
+				return nodes.UpdateNodePatch{SSHPort: &value}
+			},
+			wantUpdate: func() nodes.Node {
+				want := current
+				want.SSHPort = 2222
+				return want
+			}(),
+		},
+		{
+			name: "credential",
+			patch: func() nodes.UpdateNodePatch {
+				value := "replacement-credential"
+				return nodes.UpdateNodePatch{CredentialID: &value}
+			},
+			wantUpdate: func() nodes.Node {
+				want := current
+				want.CredentialID = "replacement-credential"
+				return want
+			}(),
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			repository := &recordingNodeUpdaterRepository{current: current, updated: tc.wantUpdate}
+			closer := &recordingNodeConnectionCloser{}
+
+			got, err := nodes.NewNodeUpdater(repository, closer).UpdateNode(context.Background(), current.ID, tc.patch())
+			if err != nil {
+				t.Fatalf("UpdateNode() error = %v", err)
+			}
+			if !reflect.DeepEqual(got, tc.wantUpdate) || !reflect.DeepEqual(repository.updateInput, tc.wantUpdate) {
+				t.Fatalf("result/input = %#v/%#v, want %#v", got, repository.updateInput, tc.wantUpdate)
+			}
+			if closer.calls != 1 || closer.nodeID != current.ID {
+				t.Fatalf("CloseConnection() = calls %d, node %q; want 1, %q", closer.calls, closer.nodeID, current.ID)
+			}
+		})
+	}
+}
+
 type recordingNodeUpdaterRepository struct {
 	current       nodes.Node
 	updated       nodes.Node
