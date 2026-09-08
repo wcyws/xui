@@ -2,8 +2,8 @@
   title: Controller Platform, Store Core & Task Runtime
   outcome: 建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。
   wave: Wave 1
-  function_count: 40
-  function_points: 111
+  function_count: 41
+  function_points: 114
   function_ids_by_module:
     C00:
     - C00-F01
@@ -38,6 +38,7 @@
     - C02-F07
     - C02-F56
     - C02-F57
+    - C02-F76
     C06:
     - C06-F01
     - C06-F02
