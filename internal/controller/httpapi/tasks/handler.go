@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"reflect"
+	"strconv"
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -16,8 +17,10 @@ import (
 )
 
 const (
-	eventTaskGet = "API_TASK_GET"
-	operationGet = "httpapi.tasks.HandleGetTask"
+	eventTaskGet  = "API_TASK_GET"
+	eventTaskList = "API_TASK_LIST"
+	operationGet  = "httpapi.tasks.HandleGetTask"
+	operationList = "httpapi.tasks.HandleListTasks"
 )
 
 // TaskReader is the narrow C06-F10 service seam consumed by this handler. The
@@ -26,9 +29,16 @@ type TaskReader interface {
 	GetTask(context.Context, string) (contracttask.Task, error)
 }
 
-// TaskResponse is the complete nine-field HTTP DTO for C02-F56. Status is a
-// wire-only string so the persisted success state can be rendered as
-// succeeded without changing the domain contract.
+// TaskListReader is the narrow C28-F04 service seam consumed by this handler.
+// The HTTP adapter does not know about task filters, repositories, databases,
+// or task storage.
+type TaskListReader interface {
+	GetRecentTasks(context.Context, int) ([]contracttask.Task, error)
+}
+
+// TaskResponse is the complete nine-field HTTP DTO for C02-F56 and C02-F76.
+// Status is a wire-only string so the persisted success state can be rendered
+// as succeeded without changing the domain contract.
 type TaskResponse struct {
 	ID        string          `json:"id"`
 	Kind      string          `json:"kind"`
@@ -41,10 +51,12 @@ type TaskResponse struct {
 	UpdatedAt time.Time       `json:"updated_at"`
 }
 
-// Handler serves the Task read endpoint. Its reader is caller-owned and the
+// Handler serves the Task read endpoints. Its readers are caller-owned and the
 // handler does not construct a repository or database.
 type Handler struct {
-	reader TaskReader
+	reader     TaskReader
+	listReader TaskListReader
+	serveList  bool
 }
 
 // NewHandler binds the existing C06-F10 Task reader without registering a
@@ -53,10 +65,21 @@ func NewHandler(reader TaskReader) *Handler {
 	return &Handler{reader: reader}
 }
 
+// NewListHandler binds the existing C28-F04 recent-task reader without
+// registering a route or constructing a process dependency.
+func NewListHandler(reader TaskListReader) *Handler {
+	return &Handler{listReader: reader, serveList: true}
+}
+
 // ServeHTTP makes Handler usable as a standard library http.Handler. Callers
 // that need to observe reader or response-writer failures should invoke
-// HandleGetTask directly; ServeHTTP has no error return in net/http.
+// the matching Handle method directly; ServeHTTP has no error return in
+// net/http.
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if h != nil && h.serveList {
+		_ = h.HandleListTasks(w, r)
+		return
+	}
 	_ = h.HandleGetTask(w, r)
 }
 
@@ -81,6 +104,46 @@ func (h *Handler) HandleGetTask(w http.ResponseWriter, r *http.Request) error {
 	}
 
 	return common.WriteAPIResultContext(w, ctx, result.Ok(taskResponseFromDomain(task)))
+}
+
+// HandleListTasks implements GET /api/v1/tasks. It validates the required
+// positive decimal limit before invoking C28-F04 exactly once with the exact
+// request context, then writes the complete provider-ordered Task DTOs through
+// the shared response envelope. Provider and response-writer failures remain
+// observable, including when both occur.
+func (h *Handler) HandleListTasks(w http.ResponseWriter, r *http.Request) error {
+	ctx := r.Context()
+	limit, limitErr := parseTaskListLimit(r)
+	if limitErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]TaskResponse](limitErr))
+		return joinErrors(limitErr, writeErr)
+	}
+	if h == nil || isNilLike(h.listReader) {
+		dependencyErr := taskListHandlerError()
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]TaskResponse](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	tasks, listErr := h.listReader.GetRecentTasks(ctx, limit)
+	if listErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[[]TaskResponse](listErr))
+		return joinErrors(listErr, writeErr)
+	}
+
+	responses := make([]TaskResponse, len(tasks))
+	for index, task := range tasks {
+		responses[index] = taskResponseFromDomain(task)
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(responses))
+}
+
+func parseTaskListLimit(r *http.Request) (int, error) {
+	raw := r.URL.Query().Get("limit")
+	limit, err := strconv.Atoi(raw)
+	if err != nil || limit <= 0 {
+		return 0, invalidTaskListLimitError(raw)
+	}
+	return limit, nil
 }
 
 func taskResponseFromDomain(input contracttask.Task) TaskResponse {
@@ -108,6 +171,25 @@ func taskHandlerError(taskID string) error {
 		"event", eventTaskGet,
 		"phase", "dependencies",
 		"task_id", taskID,
+	)
+}
+
+func taskListHandlerError() error {
+	return derrors.Unavailable(
+		"task list HTTP handler is unavailable",
+		operationList,
+		"event", eventTaskList,
+		"phase", "dependencies",
+	)
+}
+
+func invalidTaskListLimitError(raw string) error {
+	return derrors.Invalid(
+		"task list limit must be a positive integer",
+		operationList,
+		"event", eventTaskList,
+		"phase", "input",
+		"limit", raw,
 	)
 }
 

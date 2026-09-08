@@ -277,6 +277,131 @@ func TestBuildControllerComposesTaskReaderThroughProductionRouter(t *testing.T) 
 	}
 }
 
+func TestBuildControllerComposesTaskListThroughProductionRouter(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+	if _, ok := controller.Services.TaskListReader.(*controllerdashboard.RecentTaskReader); !ok {
+		t.Fatalf("TaskListReader = %T, want real C28-F04 reader", controller.Services.TaskListReader)
+	}
+
+	ctx := context.Background()
+	nodeID := "app-task-list-node"
+	fixtures := []struct {
+		input     contracttask.Task
+		status    contracttask.Status
+		phase     string
+		progress  int
+		createdAt time.Time
+		updatedAt time.Time
+	}{
+		{
+			input: contracttask.Task{
+				ID:      "app-task-list-newest",
+				Kind:    "probe",
+				NodeID:  &nodeID,
+				Payload: json.RawMessage(`{"opaque":["newest",{"secret":"must-survive"}]}`),
+				Status:  contracttask.StatusQueued,
+			},
+			status:    contracttask.StatusSuccess,
+			phase:     "terminal",
+			progress:  100,
+			createdAt: time.Date(2026, time.September, 8, 8, 0, 0, 0, time.UTC),
+			updatedAt: time.Date(2026, time.September, 8, 10, 0, 0, 0, time.UTC),
+		},
+		{
+			input: contracttask.Task{
+				ID:      "app-task-list-older",
+				Kind:    "resume",
+				Payload: json.RawMessage(`{"opaque":"older"}`),
+				Status:  contracttask.StatusQueued,
+			},
+			status:    contracttask.StatusFailed,
+			phase:     "failed",
+			progress:  13,
+			createdAt: time.Date(2026, time.September, 7, 8, 0, 0, 0, time.UTC),
+			updatedAt: time.Date(2026, time.September, 7, 10, 0, 0, 0, time.UTC),
+		},
+		{
+			input: contracttask.Task{
+				ID:      "app-task-list-oldest",
+				Kind:    "probe",
+				Payload: json.RawMessage(`{"opaque":"oldest"}`),
+				Status:  contracttask.StatusQueued,
+			},
+			status:    contracttask.StatusRunning,
+			phase:     "working",
+			progress:  42,
+			createdAt: time.Date(2026, time.September, 6, 8, 0, 0, 0, time.UTC),
+			updatedAt: time.Date(2026, time.September, 6, 10, 0, 0, 0, time.UTC),
+		},
+	}
+	taskRepository := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	for _, fixture := range fixtures {
+		if _, err := taskRepository.Create(ctx, fixture.input); err != nil {
+			t.Fatalf("TaskRepository.Create(%q) error = %v", fixture.input.ID, err)
+		}
+		if _, err := taskRepository.UpdateStatus(ctx, fixture.input.ID, fixture.status, fixture.phase, fixture.progress); err != nil {
+			t.Fatalf("TaskRepository.UpdateStatus(%q) error = %v", fixture.input.ID, err)
+		}
+		if _, err := db.ExecContext(ctx,
+			"UPDATE tasks SET created_at = ?, updated_at = ? WHERE id = ?",
+			fixture.createdAt.Format(time.RFC3339Nano),
+			fixture.updatedAt.Format(time.RFC3339Nano),
+			fixture.input.ID,
+		); err != nil {
+			t.Fatalf("set deterministic task timestamps for %q: %v", fixture.input.ID, err)
+		}
+	}
+
+	router := httpapi.BuildRouter(controller.Services)
+	recorder := httptest.NewRecorder()
+	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=2", nil))
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("task list route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	var envelope struct {
+		OK   bool `json:"ok"`
+		Data []struct {
+			ID        string          `json:"id"`
+			Kind      string          `json:"kind"`
+			NodeID    *string         `json:"node_id"`
+			Payload   json.RawMessage `json:"payload"`
+			Status    string          `json:"status"`
+			Phase     string          `json:"phase"`
+			Progress  int             `json:"progress"`
+			CreatedAt time.Time       `json:"created_at"`
+			UpdatedAt time.Time       `json:"updated_at"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode task list response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || len(envelope.Data) != 2 {
+		t.Fatalf("task list envelope = %#v, want success with first two provider-ordered tasks", envelope)
+	}
+	for index, fixture := range fixtures[:2] {
+		got := envelope.Data[index]
+		wantStatus := string(fixture.status)
+		if fixture.status == contracttask.StatusSuccess {
+			wantStatus = "succeeded"
+		}
+		if got.ID != fixture.input.ID || got.Kind != fixture.input.Kind || got.Status != wantStatus || got.Phase != fixture.phase || got.Progress != fixture.progress || !got.CreatedAt.Equal(fixture.createdAt) || !got.UpdatedAt.Equal(fixture.updatedAt) || string(got.Payload) != string(fixture.input.Payload) {
+			t.Fatalf("task list item %d = %#v, want complete production task %#v", index, got, fixture)
+		}
+		if fixture.input.NodeID == nil {
+			if got.NodeID != nil {
+				t.Fatalf("task list item %d node ID = %q, want nil", index, *got.NodeID)
+			}
+		} else if got.NodeID == nil || *got.NodeID != *fixture.input.NodeID {
+			t.Fatalf("task list item %d node ID = %v, want %q", index, got.NodeID, *fixture.input.NodeID)
+		}
+	}
+}
+
 func TestBuildControllerComposesClientCreatorThroughProductionRouter(t *testing.T) {
 	deps, _, _, _, _ := buildControllerTestDependencies(t)
 	controller, err := BuildController(deps)
@@ -408,6 +533,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.NodeListReader == nil ||
 		controller.Services.NodeSSHTester == nil ||
 		controller.Services.TaskReader == nil ||
+		controller.Services.TaskListReader == nil ||
 		controller.Services.KernelListReader == nil {
 		t.Fatal("Controller.Services has a nil client, credential, Node, Task, or system operations seam")
 	}

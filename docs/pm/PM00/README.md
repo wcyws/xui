@@ -24,6 +24,12 @@
 
 ## Current
 
+- C02-F76 `HandleListTasks(w,r)` 已由 PM00 验收并通过 PR
+  [#1121](https://github.com/wcyws/xui/pull/1121) 交付：通用 `GET /api/v1/tasks?limit=N` 要求必填正整数
+  `limit`，消费 C28-F04，沿现有 Task wire/error 合同返回完整有序 Task，并闭合至真实 SQLite 的 production
+  composition。实现证据见 [`workers/C02-F76.md`](workers/C02-F76.md) 与 Issue
+  [#1120](https://github.com/wcyws/xui/issues/1120)。范围不含 Dashboard 专用 endpoint、UI、filters、
+  pagination token 或 Task lifecycle 支线；PM00 当前无 Active Worker。
 - C06-F09 `ListTasks(ctx, filter)` 已由 PM00 验收并随 PR
   [#1112](https://github.com/wcyws/xui/pull/1112) 交付：service seam 把 exact `TaskFilter` 与 caller context
   透传给 C01-F34 一次，并原样返回 provider 的完整有序结果和 error；实现证据见

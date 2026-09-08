@@ -240,6 +240,235 @@ func TestHandleGetTaskReturnsWriterFailureOnSuccess(t *testing.T) {
 	}
 }
 
+func TestHandleListTasksUsesExactLimitContextAndCompleteOrderedDTO(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), taskContextKey{}, "caller"), "list-request")
+	nodeID := "list-node"
+	createdAt := time.Date(2026, time.September, 8, 10, 11, 12, 123456789, time.UTC)
+	updatedAt := time.Date(2026, time.September, 8, 10, 12, 13, 987654321, time.UTC)
+	items := []contracttask.Task{
+		{
+			ID:        "task-newest",
+			Kind:      "opaque-newest-kind",
+			NodeID:    &nodeID,
+			Payload:   json.RawMessage(`{"opaque":["newest",{"secret":"must-survive"}]}`),
+			Status:    contracttask.StatusSuccess,
+			Phase:     "terminal",
+			Progress:  100,
+			CreatedAt: createdAt,
+			UpdatedAt: updatedAt,
+		},
+		{
+			ID:        "task-older",
+			Kind:      "opaque-older-kind",
+			Payload:   json.RawMessage(`{"opaque":"older"}`),
+			Status:    contracttask.StatusFailed,
+			Phase:     "failed",
+			Progress:  13,
+			CreatedAt: createdAt.Add(-time.Hour),
+			UpdatedAt: updatedAt.Add(-time.Hour),
+		},
+	}
+	reader := &recordingTaskListReader{items: items}
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=2", nil).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	if err := httptasks.NewListHandler(reader).HandleListTasks(recorder, request); err != nil {
+		t.Fatalf("HandleListTasks() error = %v", err)
+	}
+	if reader.calls != 1 {
+		t.Fatalf("list reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("list reader context = %p, want exact context %p", reader.ctx, ctx)
+	}
+	if reader.limit != 2 {
+		t.Fatalf("list reader limit = %d, want 2", reader.limit)
+	}
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+
+	var envelope struct {
+		OK        bool              `json:"ok"`
+		RequestID string            `json:"request_id"`
+		Data      []json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode list success envelope: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || envelope.RequestID != "list-request" || len(envelope.Data) != len(items) {
+		t.Fatalf("list success envelope = %#v, want request ID and %d items", envelope, len(items))
+	}
+	for index, item := range items {
+		var fields map[string]json.RawMessage
+		if err := json.Unmarshal(envelope.Data[index], &fields); err != nil {
+			t.Fatalf("decode task %d DTO: %v", index, err)
+		}
+		if got := sortedJSONKeys(fields); !reflect.DeepEqual(got, []string{
+			"created_at", "id", "kind", "node_id", "payload", "phase", "progress", "status", "updated_at",
+		}) {
+			t.Fatalf("task %d DTO fields = %v, want complete nine-field DTO", index, got)
+		}
+		assertJSONString(t, fields["id"], item.ID)
+		assertJSONString(t, fields["kind"], item.Kind)
+		if item.NodeID == nil {
+			if string(fields["node_id"]) != "null" {
+				t.Fatalf("task %d node_id = %s, want null", index, fields["node_id"])
+			}
+		} else {
+			assertJSONString(t, fields["node_id"], *item.NodeID)
+		}
+		wantStatus := string(item.Status)
+		if item.Status == contracttask.StatusSuccess {
+			wantStatus = "succeeded"
+		}
+		assertJSONString(t, fields["status"], wantStatus)
+		assertJSONString(t, fields["phase"], item.Phase)
+		assertJSONNumber(t, fields["progress"], item.Progress)
+		assertJSONString(t, fields["created_at"], item.CreatedAt.Format(time.RFC3339Nano))
+		assertJSONString(t, fields["updated_at"], item.UpdatedAt.Format(time.RFC3339Nano))
+		if string(fields["payload"]) != string(item.Payload) {
+			t.Fatalf("task %d payload = %s, want unchanged %s", index, fields["payload"], item.Payload)
+		}
+	}
+}
+
+func TestHandleListTasksRejectsInvalidLimitsWithoutProviderCall(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		path string
+	}{
+		{name: "missing", path: "/api/v1/tasks"},
+		{name: "empty", path: "/api/v1/tasks?limit="},
+		{name: "malformed", path: "/api/v1/tasks?limit=not-an-integer"},
+		{name: "fractional", path: "/api/v1/tasks?limit=1.5"},
+		{name: "zero", path: "/api/v1/tasks?limit=0"},
+		{name: "negative", path: "/api/v1/tasks?limit=-1"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			reader := &recordingTaskListReader{}
+			ctx := common.WithRequestID(context.Background(), "invalid-"+tc.name)
+			request := httptest.NewRequest(http.MethodGet, tc.path, nil).WithContext(ctx)
+			recorder := httptest.NewRecorder()
+
+			gotErr := httptasks.NewListHandler(reader).HandleListTasks(recorder, request)
+			var domainErr *derrors.DomainError
+			if !errors.As(gotErr, &domainErr) {
+				t.Fatalf("error = %v, want *DomainError", gotErr)
+			}
+			if domainErr.Code != derrors.CodeInvalid || domainErr.Op != "httpapi.tasks.HandleListTasks" {
+				t.Fatalf("domain error = code %q/op %q, want invalid/httpapi.tasks.HandleListTasks", domainErr.Code, domainErr.Op)
+			}
+			assertTaskErrorEnvelope(t, recorder, http.StatusBadRequest, "INVALID_ARGUMENT")
+			if reader.calls != 0 {
+				t.Fatalf("provider calls = %d, want 0 for invalid limit", reader.calls)
+			}
+		})
+	}
+}
+
+func TestHandleListTasksPreservesProviderErrorsAndMapsThem(t *testing.T) {
+	cause := errors.New("task list provider cause")
+	for _, tc := range []struct {
+		name       string
+		err        error
+		wantStatus int
+		wantCode   string
+		wantCause  error
+	}{
+		{
+			name:       "not found",
+			err:        derrors.NotFound("task list was not found", "dashboard.RecentTaskReader.GetRecentTasks"),
+			wantStatus: http.StatusNotFound,
+			wantCode:   "NOT_FOUND",
+		},
+		{
+			name:       "unavailable with cause",
+			err:        derrors.Unavailable("task list is unavailable", "dashboard.RecentTaskReader.GetRecentTasks").WithWrap(cause),
+			wantStatus: http.StatusServiceUnavailable,
+			wantCode:   "UNAVAILABLE",
+			wantCause:  cause,
+		},
+		{
+			name:       "unknown provider",
+			err:        errors.New("opaque task list provider failure"),
+			wantStatus: http.StatusInternalServerError,
+			wantCode:   "INTERNAL_ERROR",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			reader := &recordingTaskListReader{err: tc.err}
+			request := httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=2", nil)
+			recorder := httptest.NewRecorder()
+
+			gotErr := httptasks.NewListHandler(reader).HandleListTasks(recorder, request)
+			if gotErr != tc.err {
+				t.Fatalf("HandleListTasks() error = %p/%v, want exact provider error %p/%v", gotErr, gotErr, tc.err, tc.err)
+			}
+			if tc.wantCause != nil && !errors.Is(gotErr, tc.wantCause) {
+				t.Fatalf("HandleListTasks() error = %v, want cause %v", gotErr, tc.wantCause)
+			}
+			if reader.calls != 1 {
+				t.Fatalf("list reader calls = %d, want 1", reader.calls)
+			}
+			assertTaskErrorEnvelope(t, recorder, tc.wantStatus, tc.wantCode)
+			if strings.Contains(recorder.Body.String(), "opaque task list provider failure") || strings.Contains(recorder.Body.String(), "task list provider cause") {
+				t.Fatalf("provider details leaked in response: %s", recorder.Body.String())
+			}
+		})
+	}
+}
+
+func TestHandleListTasksPreservesProviderAndWriterCauses(t *testing.T) {
+	providerCause := errors.New("task list provider sentinel")
+	reader := &recordingTaskListReader{err: providerCause}
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=1", nil)
+
+	err := httptasks.NewListHandler(reader).HandleListTasks(&brokenResponseWriter{}, request)
+	if !errors.Is(err, providerCause) {
+		t.Fatalf("error = %v, want provider cause %v", err, providerCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
+func TestHandleListTasksReturnsWriterFailureOnSuccess(t *testing.T) {
+	reader := &recordingTaskListReader{items: []contracttask.Task{{ID: "writer-task", Payload: json.RawMessage(`{}`)}}}
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=1", nil)
+
+	err := httptasks.NewListHandler(reader).HandleListTasks(&brokenResponseWriter{}, request)
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("HandleListTasks() error = %v, want writer error %v", err, io.ErrClosedPipe)
+	}
+}
+
+func TestHandleListTasksNilAndTypedNilReadersReturnUnavailable(t *testing.T) {
+	var typedNil *recordingTaskListReader
+	for _, tc := range []struct {
+		name   string
+		reader httptasks.TaskListReader
+	}{
+		{name: "nil reader", reader: nil},
+		{name: "typed nil reader", reader: typedNil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			request := httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=1", nil)
+			recorder := httptest.NewRecorder()
+
+			gotErr := httptasks.NewListHandler(tc.reader).HandleListTasks(recorder, request)
+			var domainErr *derrors.DomainError
+			if !errors.As(gotErr, &domainErr) {
+				t.Fatalf("error = %v, want *DomainError", gotErr)
+			}
+			if domainErr.Code != derrors.CodeUnavailable || domainErr.Op != "httpapi.tasks.HandleListTasks" {
+				t.Fatalf("domain error = code %q/op %q, want unavailable/httpapi.tasks.HandleListTasks", domainErr.Code, domainErr.Op)
+			}
+			assertTaskErrorEnvelope(t, recorder, http.StatusServiceUnavailable, "UNAVAILABLE")
+		})
+	}
+}
+
 type recordingTaskReader struct {
 	task  contracttask.Task
 	err   error
@@ -256,6 +485,21 @@ func (r *recordingTaskReader) GetTask(ctx context.Context, taskID string) (contr
 		return contracttask.Task{}, r.err
 	}
 	return r.task, nil
+}
+
+type recordingTaskListReader struct {
+	items []contracttask.Task
+	err   error
+	calls int
+	ctx   context.Context
+	limit int
+}
+
+func (r *recordingTaskListReader) GetRecentTasks(ctx context.Context, limit int) ([]contracttask.Task, error) {
+	r.calls++
+	r.ctx = ctx
+	r.limit = limit
+	return r.items, r.err
 }
 
 type taskContextKey struct{}
