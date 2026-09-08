@@ -2,10 +2,12 @@ package nodes_test
 
 import (
 	"context"
+	"errors"
 	"reflect"
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/nodes"
 )
 
@@ -44,6 +46,26 @@ func TestNodeUpdaterMergesPresentFieldsAndPreservesAbsentFields(t *testing.T) {
 	}
 	if repository.getContext != ctx || repository.updateContext != ctx {
 		t.Fatalf("repository contexts = %p/%p, want exact %p", repository.getContext, repository.updateContext, ctx)
+	}
+}
+
+func TestNodeUpdaterRejectsEmptyPatchBeforeProviders(t *testing.T) {
+	repository := &recordingNodeUpdaterRepository{}
+	closer := &recordingNodeConnectionCloser{}
+
+	got, err := nodes.NewNodeUpdater(repository, closer).UpdateNode(
+		context.Background(),
+		"node-update-empty-patch",
+		nodes.UpdateNodePatch{},
+	)
+	if !reflect.DeepEqual(got, nodes.Node{}) {
+		t.Fatalf("UpdateNode() = %#v, want zero node", got)
+	}
+	if !errors.Is(err, derrors.ErrInvalid) {
+		t.Fatalf("UpdateNode() error = %v, want invalid error", err)
+	}
+	if repository.getCalls != 0 || repository.updateCalls != 0 || closer.calls != 0 {
+		t.Fatalf("dependency calls = get %d, update %d, close %d; want 0, 0, 0", repository.getCalls, repository.updateCalls, closer.calls)
 	}
 }
 
