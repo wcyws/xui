@@ -32,6 +32,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md`](2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md)。
 - 2026-09-08：Task 历史列表的 HTTP/UI adoption 选择 PM00 通用 API，不新增 Dashboard 专用 endpoint。
   - 最新原话：[`2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md`](2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md)。
+- 2026-09-08：Node 修改只在连接资料实际变化时清理旧 SSH；空 patch invalid，清理失败不推翻已成功保存。
+  - 最新原话：[`2026-09-08_USER_NODE_UPDATE_CONTRACT.md`](2026-09-08_USER_NODE_UPDATE_CONTRACT.md)。
 
 ## 已落实合同的历史证据
 

@@ -37,15 +37,15 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   Task filter、HTTP 错误和状态映射合同收敛，不扩大 Task lifecycle。
 - C28-F01/C02-F58 继续只提供 persisted Snapshot readiness summary，不加入 Task 数据。
 
-## Node 修改合同待裁决
+## Node 修改合同
 
-`C03-F02 UpdateNode(nodeID, patch)` 在派发前仍需用户明确两项可见行为；在裁决写入本节前，PM/Worker 不得
-自行选择：
-
-- `patch` 中字段的 presence 与空 patch/no-op 语义。当前 persisted Node 仅包含
+- `C03-F02 UpdateNode(nodeID, patch)` 只修改 patch 中明确出现的 persisted Node 字段；未出现的字段保持不变。
+  空 patch 不是成功 no-op，必须返回 invalid input。当前 persisted Node 字段为
   `Alias`、`Host`、`SSHPort`、`CredentialID`；`NodeUsageMode` 属于独立 `TrafficPolicy`，不得混入 Node patch。
-- repository 已成功持久化后，`CloseConnection` 失败应对调用方返回成功、返回“已持久化但连接关闭失败”的
-  错误，还是采用其他明确结果。该状态不能伪装成同一事务已回滚。
+- 只有 `Host`、`SSHPort` 或 `CredentialID` 实际变化时才清理该 Node 的旧 pooled SSH connection；仅修改
+  `Alias` 不关闭 SSH。清理是为了让下一次节点操作按新的连接资料重连，不表示永久断开该 Node。
+- repository 更新成功后即以持久化结果为准。随后旧连接清理失败时仍返回保存成功，不回滚、不把请求报告为
+  保存失败；只记录可观测 warning。旧连接必须先从 pool 移除，不能因底层 close 失败重新进入 cache。
 
 ## P0 功能
 
