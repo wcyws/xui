@@ -5,7 +5,14 @@
 [`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
 其中旧启动提示和状态不再执行。
 
-GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无 Active Worker。
+GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。
+
+## Active Worker
+
+- `C03-F02 UpdateNode(nodeID, patch)`：Function Issue
+  [#1125](https://github.com/wcyws/xui/issues/1125)，分支 `pm02/c03-f02-update-node`，任务合同见
+  [`workers/C03-F02.md`](workers/C03-F02.md)。基线为
+  `61aa31d2a154362021c074f929d099d1e9834a38`；Worker Session 创建后在此记录 exact task ID。
 
 ## 负责
 
