@@ -66,13 +66,13 @@
 
 ## 当前 blocker 与下一步
 
-- 2026-09-08 fresh Reviewer 从 `78585c52e2112ce392a8cc1dcf5035d1622ac62c` 全局比较 544 个 active
-  Function、654 条 edge 与 live Role/GitHub/code/Zcode 后未推荐下一 Function。最强候选是 PM02
-  `C03-F02 UpdateNode(nodeID, patch)`；其 C01-F07/C01-F08/C05-F03 providers 均真实存在且 live 无重复
-  ownership。用户随后已裁决其合同：只修改明确出现的四个 persisted Node 字段，空 patch 返回 invalid；
-  只有 Host/SSHPort/CredentialID 实际变化才清理旧 pooled SSH connection，Alias-only 不关闭；持久化成功后
-  close 失败仍返回保存成功，只记录 warning，且旧连接不得重新进入 cache。下一步从该已补齐合同重新启动
-  fresh Reviewer 全局比较，不直接预派 C03-F02。其他替代项仍分别受真实 provider、consumer 或精确合同阻塞。
+- 2026-09-08 用户补齐 Node 修改合同后，replacement fresh Reviewer 从
+  `61aa31d2a154362021c074f929d099d1e9834a38` 全局比较并唯一推荐 PM02 `C03-F02 UpdateNode(nodeID, patch)`。
+  PM02 已通过 PR #1126 交付 public NodeUpdater seam：空 patch invalid；固定 Get → presence merge → Update；仅
+  Host/SSHPort/CredentialID 实际变化时在持久化成功后清理一次旧 pooled SSH，Alias-only/显式同值不清理；
+  Get/Update 失败保留 exact error，close 失败仍返回已持久化 Node 与 nil error，并记录不泄密 warning。
+  真实 SQLite close/reopen persistence 已验证；本 Function 不包含 HTTP，未来 C02-F11 必须区分 JSON 字段缺失
+  与显式 null。Issue #1125、唯一 Worker、分支和 worktree 生命周期均已收口；下一项须再做 fresh 全局比较。
 - C01-F03 `BackupControllerDB(dest)` 已交付打开中 WAL-mode Controller SQLite 的一致性 Online Backup：
   snapshot 包含 current migrations 与已提交 WAL-only 业务行，备份后的源写入不进入目标；既有目标保持不变，
   调用创建后失败的 partial artifact 会清理，源 DB 始终由 caller 持有。它已成为 PM14 C27-F01 的唯一 DB
@@ -176,7 +176,7 @@
 - Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
   stop/restart/status/boot-id/log/stats leaves；可重复生成带版本的 Linux `amd64`/`arm64` `xnode` 产物及双项
   SHA-256 manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：544 Functions / 1605 points；保守完成 131/544 Functions、352/1605 points。
+- active catalog：544 Functions / 1605 points；保守完成 132/544 Functions、355/1605 points。
 - Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
 
 ## 维护规则
