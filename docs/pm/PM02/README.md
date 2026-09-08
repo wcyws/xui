@@ -25,6 +25,11 @@ GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无
 
 ## 已交付能力
 
+- `C03-F02 UpdateNode(nodeID, patch)` 由 Function Issue
+  [#1125](https://github.com/wcyws/xui/issues/1125)、PR [#1126](https://github.com/wcyws/xui/pull/1126) 与
+  [`workers/C03-F02.md`](workers/C03-F02.md) 交付公开 service seam：四字段 presence patch 固定执行
+  Get → merge → Update → conditional CloseConnection，只在连接字段实际变化且持久化成功后清理；close 失败
+  保持 persisted success 并记录安全 warning。真实 SQLite reopen 已验证；HTTP consumer C02-F11 尚未实现。
 - `C03-F05 ListNodes(filter)` 由 Function Issue [#1001](https://github.com/wcyws/xui/issues/1001) 与 PR
   [#1002](https://github.com/wcyws/xui/pull/1002) 交付。`NodeListReader.ListNodes` 恰好一次消费真实 C01-F10
   `Repository.List`，保持 ID 升序、非 nil 空列表与 exact provider error/cancel，返回只含 7 个 persisted Node
