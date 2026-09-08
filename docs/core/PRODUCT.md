@@ -37,6 +37,16 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   Task filter、HTTP 错误和状态映射合同收敛，不扩大 Task lifecycle。
 - C28-F01/C02-F58 继续只提供 persisted Snapshot readiness summary，不加入 Task 数据。
 
+## Node 修改合同待裁决
+
+`C03-F02 UpdateNode(nodeID, patch)` 在派发前仍需用户明确两项可见行为；在裁决写入本节前，PM/Worker 不得
+自行选择：
+
+- `patch` 中字段的 presence 与空 patch/no-op 语义。当前 persisted Node 仅包含
+  `Alias`、`Host`、`SSHPort`、`CredentialID`；`NodeUsageMode` 属于独立 `TrafficPolicy`，不得混入 Node patch。
+- repository 已成功持久化后，`CloseConnection` 失败应对调用方返回成功、返回“已持久化但连接关闭失败”的
+  错误，还是采用其他明确结果。该状态不能伪装成同一事务已回滚。
+
 ## P0 功能
 
 1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Slot；Traffic Policy/Binding 是独立状态，不属于 Draft。
