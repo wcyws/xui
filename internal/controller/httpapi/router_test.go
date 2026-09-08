@@ -334,6 +334,44 @@ func TestBuildRouterTaskGetUsesExactPathAndContext(t *testing.T) {
 	}
 }
 
+func TestBuildRouterTaskListUsesExactQueryLimitAndContext(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerTaskContextKey{}, "caller")
+	reader := &routerTaskListReader{items: []contracttask.Task{{ID: "route-list-task", Payload: []byte(`{}`)}}}
+	router := BuildRouter(Services{
+		TaskListReader: reader,
+		SPA:            http.NotFoundHandler(),
+	})
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/tasks?limit=2", nil).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("task list route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if reader.calls != 1 {
+		t.Fatalf("task list reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("task list reader context = %p, want exact context %p", reader.ctx, ctx)
+	}
+	if reader.limit != 2 {
+		t.Fatalf("task list reader limit = %d, want 2", reader.limit)
+	}
+	var envelope struct {
+		OK   bool `json:"ok"`
+		Data []struct {
+			ID string `json:"id"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode task list route response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || len(envelope.Data) != 1 || envelope.Data[0].ID != "route-list-task" {
+		t.Fatalf("task list route envelope = %#v, want one task success", envelope)
+	}
+}
+
 func TestBuildRouterDashboardSummary(t *testing.T) {
 	generatedAt := time.Date(2026, time.August, 20, 10, 11, 12, 123456789, time.UTC)
 	observedAt := time.Date(2026, time.August, 20, 10, 0, 0, 0, time.UTC)
@@ -517,6 +555,21 @@ func (r *routerTaskReader) GetTask(ctx context.Context, taskID string) (contract
 	r.ctx = ctx
 	r.id = taskID
 	return r.task, nil
+}
+
+type routerTaskListReader struct {
+	items []contracttask.Task
+	err   error
+	calls int
+	ctx   context.Context
+	limit int
+}
+
+func (r *routerTaskListReader) GetRecentTasks(ctx context.Context, limit int) ([]contracttask.Task, error) {
+	r.calls++
+	r.ctx = ctx
+	r.limit = limit
+	return r.items, r.err
 }
 
 func (s *routerCredentialReader) GetCredential(_ context.Context, id string) (domaincredentials.CredentialView, error) {
