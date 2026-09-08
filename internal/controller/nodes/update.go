@@ -4,7 +4,6 @@ import (
 	"context"
 	"log/slog"
 	"reflect"
-	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 )
@@ -61,7 +60,7 @@ func (u *NodeUpdater) UpdateNode(ctx context.Context, nodeID string, patch Updat
 	if phase := updateNodeInvalidPhase(ctx, nodeID, patch); phase != "" {
 		return Node{}, updateNodeError(derrors.CodeInvalid, "node update input is invalid", phase)
 	}
-	if u == nil || isNilNodeUpdaterDependency(u.repository) || isNilNodeUpdaterDependency(u.closer) {
+	if u == nil || isNilNodeUpdaterDependency(u.repository) {
 		return Node{}, updateNodeError(derrors.CodeUnavailable, "node updater is unavailable", "dependencies")
 	}
 
@@ -83,13 +82,17 @@ func (u *NodeUpdater) UpdateNode(ctx context.Context, nodeID string, patch Updat
 	if patch.CredentialID != nil {
 		merged.CredentialID = *patch.CredentialID
 	}
+	connectionChanged := nodeConnectionFieldsChanged(current, merged)
+	if connectionChanged && isNilNodeUpdaterDependency(u.closer) {
+		return Node{}, updateNodeError(derrors.CodeUnavailable, "node updater is unavailable", "dependencies")
+	}
 
 	updated, err := u.repository.Update(ctx, merged)
 	if err != nil {
 		return Node{}, err
 	}
 
-	if nodeConnectionFieldsChanged(current, merged) {
+	if connectionChanged {
 		if closeErr := u.closer.CloseConnection(nodeID); closeErr != nil {
 			slog.WarnContext(
 				ctx,
@@ -108,8 +111,6 @@ func updateNodeInvalidPhase(ctx context.Context, nodeID string, patch UpdateNode
 	switch {
 	case ctx == nil:
 		return "context"
-	case nodeID == "" || strings.TrimSpace(nodeID) != nodeID:
-		return "node_id"
 	case patch == (UpdateNodePatch{}):
 		return "patch"
 	default:
