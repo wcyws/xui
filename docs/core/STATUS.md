@@ -16,8 +16,11 @@
   `C28-F04 GetRecentTasks(limit)`：复用 C06-F09 的默认倒序完整 Task 结果，成功时按 caller 已校验的正
   `limit` 截取，provider 同时返回 items/error 时保持 items、exact error 与 cause。Issue #1114 已关闭，
   PM/Worker、分支和 worktree 生命周期已收口。C28-F01 仍缺可信 persisted Snapshot provider，不能借该
-  Task seam 改写 readiness-only Summary 合同。下一项必须从 fresh `origin/main` 重新全局比较、排重并核验
-  Zcode，不沿用本轮或更早候选。
+  Task seam 改写 readiness-only Summary 合同。随后 fresh Reviewer 从 `51b6128335375b313dee9cc648aad5cb2e62802a`
+  比较 543 个 active Function、653 条 edge 及 live Role/GitHub/code/Zcode，确认当前没有可签发的唯一下一
+  Function：catalog 与代码均没有承担 C28-F04 HTTP/UI adoption 的 consumer Function。继续前必须由用户
+  裁决是新增/明确 PM09 dashboard recent-tasks endpoint，还是由 PM00 通用 Task-list API 承接；不得暗中扩大
+  C28-F01/C02-F58 readiness-only Summary。裁决后再从 fresh `origin/main` 全局排重。
 - 用户已于 2026-09-01 明确发送“继续”并解除换届期间的暂停；恢复产品调度时先创建 fresh Reviewer
   全局排重，不从上一轮候选直接派发。除 current 已明确的用户裁决点和停点外，当前及后续继任 Supervisor
   均自动继续，无需用户重复确认。
