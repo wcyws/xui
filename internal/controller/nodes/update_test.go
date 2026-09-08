@@ -1,9 +1,12 @@
 package nodes_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"log/slog"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -203,6 +206,62 @@ func TestNodeUpdaterReturnsExactProviderErrorsAndStopsBeforeClose(t *testing.T) 
 	if updateRepository.getCalls != 1 || updateRepository.updateCalls != 1 || updateCloser.calls != 0 {
 		t.Fatalf("Update failure calls = get %d, update %d, close %d; want 1, 1, 0", updateRepository.getCalls, updateRepository.updateCalls, updateCloser.calls)
 	}
+}
+
+func TestNodeUpdaterReturnsPersistedNodeAndWarningWhenCloseFails(t *testing.T) {
+	current := nodes.Node{
+		ID:           "node-update-close-warning",
+		Alias:        "warning-alias",
+		Host:         "old.secret.example",
+		SSHPort:      22,
+		CredentialID: "old-secret-credential",
+	}
+	host := "new.secret.example"
+	committed := current
+	committed.Host = host
+	committed.UpdatedAt = current.UpdatedAt.Add(time.Minute)
+	closeErr := errors.New("close provider sentinel")
+	repository := &recordingNodeUpdaterRepository{current: current, updated: committed}
+	closer := &recordingNodeConnectionCloser{err: closeErr}
+
+	logs := captureNodeUpdateLogs(t, func() {
+		got, err := nodes.NewNodeUpdater(repository, closer).UpdateNode(context.Background(), current.ID, nodes.UpdateNodePatch{Host: &host})
+		if err != nil {
+			t.Fatalf("UpdateNode() error = %v, want nil after persisted close failure", err)
+		}
+		if !reflect.DeepEqual(got, committed) {
+			t.Fatalf("UpdateNode() = %#v, want persisted %#v", got, committed)
+		}
+	})
+	for _, want := range []string{
+		"NODE_UPDATE_CONNECTION_CLOSE_FAILED",
+		"op=nodes.NodeUpdater.UpdateNode",
+		"phase=close_connection",
+		current.ID,
+		closeErr.Error(),
+	} {
+		if !strings.Contains(logs, want) {
+			t.Fatalf("warning logs = %q, want %q", logs, want)
+		}
+	}
+	for _, forbidden := range []string{current.Host, committed.Host, current.CredentialID, current.Alias} {
+		if strings.Contains(logs, forbidden) {
+			t.Fatalf("warning logs exposed %q: %s", forbidden, logs)
+		}
+	}
+	if closer.calls != 1 || closer.nodeID != current.ID {
+		t.Fatalf("CloseConnection() = calls %d, node %q; want 1, %q", closer.calls, closer.nodeID, current.ID)
+	}
+}
+
+func captureNodeUpdateLogs(t *testing.T, fn func()) string {
+	t.Helper()
+	previous := slog.Default()
+	var output bytes.Buffer
+	slog.SetDefault(slog.New(slog.NewTextHandler(&output, &slog.HandlerOptions{Level: slog.LevelDebug})))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+	fn()
+	return output.String()
 }
 
 type recordingNodeUpdaterRepository struct {
