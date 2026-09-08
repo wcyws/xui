@@ -29,6 +29,14 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   `XUI_CONTROLLER_HTTPS_CERTIFICATE_FILE`/`XUI_CONTROLLER_HTTPS_PRIVATE_KEY_FILE` 提供；HTTPS 启用时必须
   同时存在且匹配，否则启动失败。不得生成或信任 fake certificate，也不隐式消费 Node ACME/证书自治。
 
+## Task 列表 API ownership
+
+- Task 历史列表通过 PM00 owning 的通用 Task-list HTTP API 对外提供，Dashboard 和后续其他页面复用该接口；
+  不为 Dashboard 另建一套 recent-tasks 专用 endpoint。
+- 通用 API 消费既有 C06-F09/C01-F34 列表链和 C28-F04 的最近任务截取能力；具体 wire 参数由实现沿现有
+  Task filter、HTTP 错误和状态映射合同收敛，不扩大 Task lifecycle。
+- C28-F01/C02-F58 继续只提供 persisted Snapshot readiness summary，不加入 Task 数据。
+
 ## P0 功能
 
 1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Slot；Traffic Policy/Binding 是独立状态，不属于 Draft。

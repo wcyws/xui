@@ -30,6 +30,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md`](2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md)。
 - 2026-09-06：Supervisor 再次把阶段汇报当停点后，用户要求立即恢复连续执行并正式换届。
   - 最新原话：[`2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md`](2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md)。
+- 2026-09-08：Task 历史列表的 HTTP/UI adoption 选择 PM00 通用 API，不新增 Dashboard 专用 endpoint。
+  - 最新原话：[`2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md`](2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md)。
 
 ## 已落实合同的历史证据
 

@@ -24,6 +24,6 @@
 - 接管、阶段汇报和单项收口都不是停点。只有必须由用户裁决、阻断全部安全推进且 Role 无法恢复的故障、同用户 token 等待、用户明确暂停或正式换届冻结才允许全局暂停；局部 blocker 只冻结冲突链。完整判断见 [`routes/SUPERVISOR.md`](../routes/SUPERVISOR.md#一眼判断)。
 - 换届与 PM09 `C28-F04 GetRecentTasks(limit)` 已收口；下一项只从 fresh `origin/main`、Role、GitHub、
   code、catalog、依赖、冲突与 Zcode 全局比较后选择，不沿用本轮候选。fresh Reviewer 已确认当前缺少承担
-  C28-F04 HTTP/UI adoption 的 catalog consumer Function；等待用户裁决 PM09 dashboard recent-tasks endpoint
-  或 PM00 通用 Task-list API 的唯一 ownership。C28-F01 仍缺可信 persisted Snapshot provider，不得借已交付
+  C28-F04 HTTP/UI adoption 的 catalog consumer Function；用户已裁决由 PM00 通用 Task-list API 承接，
+  Dashboard 复用它，不新增 PM09 专用 endpoint。C28-F01 仍缺可信 persisted Snapshot provider，不得借已交付
   的 Task seam 改写 readiness-only Summary 合同。
