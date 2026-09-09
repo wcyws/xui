@@ -17,8 +17,12 @@
   核验确认代理配置与节点 SSH 管理不是同一语义，因此 PATCH 已冻结为 `alias`、`host`、`ssh_port`、
   `credential_id`，与 XUI Node read wire、前端 DTO、持久层和 UpdateNode patch 一致；完整合同与证据见
   [`PRODUCT.md`](PRODUCT.md#node-修改合同) 和
-  [`NODE_UPDATE_FIELD_RESEARCH.md`](NODE_UPDATE_FIELD_RESEARCH.md)。C02-F11 现可交 PM02 执行。Zcode fresh
-  执行态四类队列均为空，5 个 Reserve 均不匹配本链。
+  [`NODE_UPDATE_FIELD_RESEARCH.md`](NODE_UPDATE_FIELD_RESEARCH.md)。PM02 随后通过 Issue #1131、PR #1132
+  交付 C02-F11：production `PATCH /api/v1/nodes/{id}` 已按 presence DTO 接通 C03-F02、真实 SQLite 与条件
+  SSH connection cleanup；final head `48feecf6b0ce180ec0d29c2b9a27193d29ceee3d` 合并为
+  `d7ce0ca13dd9bef7bd7375e513e13acea26a268c`，PM current closeout 为
+  `9fe9b6eaf5bed17839dcee17ebfc7e42b6a4b28f`。Issue、唯一 Worker、分支与 worktree 均已收口；下一 Function
+  必须从 fresh main 全局比较。Zcode fresh 执行态四类队列均为空，5 个 Reserve 均不匹配本链。
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
