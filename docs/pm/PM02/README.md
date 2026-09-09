@@ -8,7 +8,9 @@
 GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前唯一任务是
 `C02-F11 HandleUpdateNode(w,r)`：Function Issue [#1131](https://github.com/wcyws/xui/issues/1131)，
 分支 `pm02/c02-f11-handle-update-node`，基线 `4c37e8552e43c5a53bed1475d4f8780e34595b3f`；唯一正式
-Worker 正在创建，PR 尚未创建。冻结合同与允许路径见 [`workers/C02-F11.md`](workers/C02-F11.md)。
+Worker Session `01a0852a-96a8-7eb1-8f6a-bdd45ad78b49` 正在独立 worktree
+`/root/.codex/worktrees/28dc/xui` 执行，PR 尚未创建。冻结合同与允许路径见
+[`workers/C02-F11.md`](workers/C02-F11.md)。
 
 ## 负责
 
