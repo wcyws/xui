@@ -140,6 +140,33 @@ func TestHandleUpdateNodeSuccessUsesExactPathContextPresencePatchAndNode(t *test
 	}
 }
 
+func TestHandleUpdateNodePreservesMissingFieldPresence(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+		want domainnodes.UpdateNodePatch
+	}{
+		{name: "alias", body: `{"alias":"alias-only"}`, want: domainnodes.UpdateNodePatch{Alias: stringPointer("alias-only")}},
+		{name: "host", body: `{"host":"host-only.example"}`, want: domainnodes.UpdateNodePatch{Host: stringPointer("host-only.example")}},
+		{name: "ssh_port", body: `{"ssh_port":2222}`, want: domainnodes.UpdateNodePatch{SSHPort: intPointer(2222)}},
+		{name: "credential_id", body: `{"credential_id":"credential-only"}`, want: domainnodes.UpdateNodePatch{CredentialID: stringPointer("credential-only")}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{updated: domainnodes.Node{ID: "updated-node"}}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err != nil {
+				t.Fatalf("HandleUpdateNode() error = %v", err)
+			}
+			if !reflect.DeepEqual(updater.patch, tc.want) {
+				t.Fatalf("service patch = %#v, want %#v", updater.patch, tc.want)
+			}
+		})
+	}
+}
+
 func TestHandleUpdateNodeRejectsExplicitNullForEveryField(t *testing.T) {
 	for _, tc := range []struct {
 		name string
