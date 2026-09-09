@@ -764,6 +764,17 @@ func (s *buildControllerScheduler) ScheduleNodePolling(context.Context) error {
 	return errBuildControllerSchedulerCalled
 }
 
+func TestBuildControllerComposesNodeUpdater(t *testing.T) {
+	deps, _, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+	if _, ok := controller.Services.NodeUpdater.(*domainnodes.NodeUpdater); !ok {
+		t.Fatalf("NodeUpdater = %T, want real C03-F02 updater", controller.Services.NodeUpdater)
+	}
+}
+
 type buildControllerSummaryReader struct{}
 
 func (*buildControllerSummaryReader) GetDashboardSummary(context.Context) (controllerdashboard.Summary, error) {

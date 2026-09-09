@@ -59,11 +59,11 @@ type Dependencies struct {
 }
 
 // Controller retains the real client, credential, and Task service seams, the
-// real Node creator and SSH tester, the optional dashboard summary reader, the
-// caller-owned SPA handler, and the caller-owned server and polling consumer
-// seams. It owns the production SSH connection manager so StartController can
-// close the pool at process shutdown; all other dependencies remain caller
-// owned.
+// real Node creator, updater, and SSH tester, the optional dashboard summary
+// reader, the caller-owned SPA handler, and the caller-owned server and polling
+// consumer seams. It owns the production SSH connection manager so
+// StartController can close the pool at process shutdown; all other
+// dependencies remain caller owned.
 type Controller struct {
 	Services             httpapi.Services
 	HTTPServer           HTTPServer
@@ -72,9 +72,9 @@ type Controller struct {
 }
 
 // BuildController composes the real client, credential, and Task repositories
-// and services plus the real Node repository, list reader, and creator over
-// the caller-owned, already-migrated database. It opens, migrates, or closes
-// no resource and starts no consumer.
+// and services plus the real Node repository, list reader, creator, and updater
+// over the caller-owned, already-migrated database. It opens, migrates, or
+// closes no resource and starts no consumer.
 func BuildController(deps Dependencies) (*Controller, error) {
 	if dependency, cause := invalidBuildDependency(deps); cause != nil {
 		return nil, buildControllerError(dependency, cause)
@@ -104,6 +104,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
+		NodeUpdater:            domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
 		NodeSSHTester:          domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}),
 		TaskReader:             domaintasks.NewTaskReader(taskRepository),
 		TaskListReader:         controllerdashboard.NewRecentTaskReader(taskLister),
