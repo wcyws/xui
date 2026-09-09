@@ -167,6 +167,31 @@ func TestHandleUpdateNodeRejectsExplicitNullForEveryField(t *testing.T) {
 	}
 }
 
+func TestHandleUpdateNodeRejectsEmptyAndUnknownOnlyPatches(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "empty object", body: `{}`},
+		{name: "unknown aliases only", body: `{"name":"alias","address":"host","server_port":22,"apiToken":"credential"}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err == nil {
+				t.Fatal("HandleUpdateNode() error = nil, want empty patch error")
+			}
+			if updater.calls != 0 {
+				t.Fatalf("service calls = %d, want 0 for empty patch", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "INVALID_ARGUMENT")
+		})
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
