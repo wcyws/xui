@@ -8,13 +8,14 @@
 
 ## 当前工作锁
 
-- 2026-09-09 在 C03-F02 收口后的 fresh 全局 Reviewer 中发现隔离违规：Reviewer
-  `01a08373-dc0e-7641-903f-8914505bd3f9` 越界读取了 `/root/.codex/memories/**`，可能影响全局选叶判断，已归档；
-  未创建 PM、Worker、Issue、PR 或产品分支。Supervisor 已冻结新调度并进入正式换届。该 Reviewer 提出的
-  C02-F11 PATCH wire 缺口仅作待复核线索，不构成派发授权：字段名、显式 JSON `null`、合法类型但非法值的
-  校验责任、unknown fields 行为尚需继任 Supervisor 从 clean current 与 fresh live 状态重新核验；不得沿用
-  污染结论直接预派 C02-F11。换届基线为 `66092ac08ed71d57a9ce0fc7143838728bc2d259`，catalog 当前
-  `544 Functions / 654 edges / 1605 points`，保守完成 `132 Functions / 355 points`。
+- 2026-09-09 新 Supervisor `01a0837f-e403-7bd1-a26b-f66ad36cf9f3` 已从 clean detached
+  `dbed49483b1b5fcf5dcd3757fa83c751a7505dad` 完成 fresh gate 并归档前任；无 PM/Worker 在途。新的隔离合规
+  Reviewer `01a08383-c93a-78d2-8c1a-53b6bd9e995a` 从同一 fresh main 全局比较 544 Functions / 654 edges /
+  1605 points 后已归档。结论为 STOP：没有其他同时满足依赖闭合、合同冻结、真实 adoption 与无冲突的唯一
+  leaf；最高价值前沿 PM02 `C02-F11 HandleUpdateNode(w,r)` 的全部 provider 已实现且无 live claimant，但其
+  PATCH 字段名与显式 JSON `null` 语义仍缺用户裁决。当前只冻结该产品链，未创建 PM、Worker、Issue 或产品
+  分支；裁决与既有行为见 [`PRODUCT.md`](PRODUCT.md#node-修改合同)。Zcode fresh 执行态四类队列均为空，
+  5 个 Reserve 均不匹配本链。
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
