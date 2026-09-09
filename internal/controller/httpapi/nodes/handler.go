@@ -2,7 +2,9 @@
 package nodes
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"reflect"
@@ -69,6 +71,73 @@ type UpdateNodeRequest struct {
 	Host         *string `json:"host"`
 	SSHPort      *int    `json:"ssh_port"`
 	CredentialID *string `json:"credential_id"`
+}
+
+func (request *UpdateNodeRequest) UnmarshalJSON(data []byte) error {
+	var raw struct {
+		Alias        json.RawMessage `json:"alias"`
+		Host         json.RawMessage `json:"host"`
+		SSHPort      json.RawMessage `json:"ssh_port"`
+		CredentialID json.RawMessage `json:"credential_id"`
+	}
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+
+	alias, err := decodeUpdateString(raw.Alias, "alias")
+	if err != nil {
+		return err
+	}
+	host, err := decodeUpdateString(raw.Host, "host")
+	if err != nil {
+		return err
+	}
+	sshPort, err := decodeUpdateInt(raw.SSHPort, "ssh_port")
+	if err != nil {
+		return err
+	}
+	credentialID, err := decodeUpdateString(raw.CredentialID, "credential_id")
+	if err != nil {
+		return err
+	}
+
+	request.Alias = alias
+	request.Host = host
+	request.SSHPort = sshPort
+	request.CredentialID = credentialID
+	return nil
+}
+
+func decodeUpdateString(raw json.RawMessage, field string) (*string, error) {
+	if len(raw) == 0 {
+		return nil, nil
+	}
+	if isJSONNull(raw) {
+		return nil, &json.UnmarshalTypeError{Value: "null", Type: reflect.TypeOf(""), Field: field}
+	}
+	var value string
+	if err := json.Unmarshal(raw, &value); err != nil {
+		return nil, err
+	}
+	return &value, nil
+}
+
+func decodeUpdateInt(raw json.RawMessage, field string) (*int, error) {
+	if len(raw) == 0 {
+		return nil, nil
+	}
+	if isJSONNull(raw) {
+		return nil, &json.UnmarshalTypeError{Value: "null", Type: reflect.TypeOf(0), Field: field}
+	}
+	var value int
+	if err := json.Unmarshal(raw, &value); err != nil {
+		return nil, err
+	}
+	return &value, nil
+}
+
+func isJSONNull(raw json.RawMessage) bool {
+	return bytes.Equal(bytes.TrimSpace(raw), []byte("null"))
 }
 
 // NodeSSHTestResponse is the safe HTTP DTO for C02-F13. The command outputs

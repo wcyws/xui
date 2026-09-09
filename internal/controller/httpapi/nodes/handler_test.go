@@ -140,6 +140,33 @@ func TestHandleUpdateNodeSuccessUsesExactPathContextPresencePatchAndNode(t *test
 	}
 }
 
+func TestHandleUpdateNodeRejectsExplicitNullForEveryField(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "alias", body: `{"alias":null}`},
+		{name: "host", body: `{"host":null}`},
+		{name: "ssh_port", body: `{"ssh_port":null}`},
+		{name: "credential_id", body: `{"credential_id":null}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err == nil {
+				t.Fatal("HandleUpdateNode() error = nil, want explicit null decode error")
+			}
+			if updater.calls != 0 {
+				t.Fatalf("service calls = %d, want 0 after explicit null", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "API_BAD_JSON")
+		})
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
