@@ -228,7 +228,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=15") {
+	if !strings.Contains(logs.String(), "route_count=16") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -651,4 +651,59 @@ func (t *routerNodeSSHTester) TestNodeSSH(_ context.Context, nodeID string) (dom
 		Uname:     []byte("Linux router-test\n"),
 		OSRelease: []byte("ID=debian\nVERSION_ID=12\n"),
 	}, nil
+}
+
+func TestBuildRouterRoutesNodePatchWithExactPathID(t *testing.T) {
+	want := domainnodes.Node{ID: "updated-node", Alias: "updated-alias"}
+	updater := &routerNodeUpdater{updated: want}
+	router := BuildRouter(Services{
+		NodeUpdater: updater,
+		SPA:         http.NotFoundHandler(),
+	})
+	req := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/route-node-id?alias=query-alias",
+		strings.NewReader(`{"alias":"body-alias"}`),
+	)
+	rec := httptest.NewRecorder()
+
+	router.ServeHTTP(rec, req)
+
+	if updater.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", updater.calls)
+	}
+	if updater.nodeID != "route-node-id" {
+		t.Fatalf("service node ID = %q, want route-node-id", updater.nodeID)
+	}
+	alias := "body-alias"
+	if !reflect.DeepEqual(updater.patch, domainnodes.UpdateNodePatch{Alias: &alias}) {
+		t.Fatalf("service patch = %#v, want alias body value", updater.patch)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	var envelope struct {
+		OK   bool             `json:"ok"`
+		Data domainnodes.Node `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode response envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK || !reflect.DeepEqual(envelope.Data, want) {
+		t.Fatalf("response envelope = %#v, want success with %#v", envelope, want)
+	}
+}
+
+type routerNodeUpdater struct {
+	updated domainnodes.Node
+	calls   int
+	nodeID  string
+	patch   domainnodes.UpdateNodePatch
+}
+
+func (u *routerNodeUpdater) UpdateNode(_ context.Context, nodeID string, patch domainnodes.UpdateNodePatch) (domainnodes.Node, error) {
+	u.calls++
+	u.nodeID = nodeID
+	u.patch = patch
+	return u.updated, nil
 }

@@ -18,13 +18,13 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 15
+	routerRouteCount = 16
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
-// the existing client create/read, credential, Node create/list/SSH test, Task
-// read/list, and system operation service seams, the optional dashboard summary
-// reader, and the injected SPA handler.
+// the existing client create/read, credential, Node create/list/update/SSH test,
+// Task read/list, and system operation service seams, the optional dashboard
+// summary reader, and the injected SPA handler.
 type Services struct {
 	ClientReader           clienthttp.ClientReader
 	ClientCreator          clienthttp.ClientCreator
@@ -35,6 +35,7 @@ type Services struct {
 	CredentialDeleter      credentialhttp.CredentialDeleter
 	NodeCreator            nodehttp.NodeCreator
 	NodeListReader         nodehttp.NodeListReader
+	NodeUpdater            nodehttp.NodeUpdater
 	NodeSSHTester          nodehttp.NodeSSHTester
 	TaskReader             taskhttp.TaskReader
 	TaskListReader         taskhttp.TaskListReader
@@ -43,10 +44,10 @@ type Services struct {
 	SPA                    http.Handler
 }
 
-// BuildRouter composes the credential, Node list/create, Node SSH test, Task
-// read/list, kernel list, and dashboard summary API routes with the caller-owned
-// SPA fallback without constructing services, repositories, databases, or other
-// process dependencies.
+// BuildRouter composes the credential, Node list/create/update, Node SSH test,
+// Task read/list, kernel list, and dashboard summary API routes with the
+// caller-owned SPA fallback without constructing services, repositories,
+// databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
 	api.Handle("POST /api/v1/clients", clienthttp.NewCreateHandler(services.ClientCreator))
@@ -58,6 +59,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("DELETE /api/v1/credentials/{id}", credentialhttp.NewDeleteHandler(services.CredentialDeleter))
 	api.Handle("GET /api/v1/nodes", nodehttp.NewListHandler(services.NodeListReader))
 	api.Handle("POST /api/v1/nodes", nodehttp.NewCreateHandler(services.NodeCreator))
+	api.Handle("PATCH /api/v1/nodes/{id}", nodehttp.NewUpdateHandler(services.NodeUpdater))
 	api.Handle("POST /api/v1/nodes/{id}/test-ssh", nodehttp.NewTestSSHHandler(services.NodeSSHTester))
 	api.Handle("GET /api/v1/tasks", taskhttp.NewListHandler(services.TaskListReader))
 	api.Handle("GET /api/v1/tasks/{id}", taskhttp.NewHandler(services.TaskReader))
