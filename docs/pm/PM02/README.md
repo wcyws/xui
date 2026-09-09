@@ -9,7 +9,9 @@ GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前唯
 `C02-F11 HandleUpdateNode(w,r)`：Function Issue [#1131](https://github.com/wcyws/xui/issues/1131)，
 分支 `pm02/c02-f11-handle-update-node`，基线 `4c37e8552e43c5a53bed1475d4f8780e34595b3f`；唯一正式
 Worker Session `01a0852a-96a8-7eb1-8f6a-bdd45ad78b49` 正在独立 worktree
-`/root/.codex/worktrees/28dc/xui` 执行，PR 尚未创建。冻结合同与允许路径见
+`/root/.codex/worktrees/28dc/xui` 等待合并；唯一普通产品 PR
+[#1132](https://github.com/wcyws/xui/pull/1132) 已由 PM 验收 product head
+`38a9e75cf14128d011d25e19edce1698dc07a175`，无 blocker 或授权债。冻结合同与证据见
 [`workers/C02-F11.md`](workers/C02-F11.md)。
 
 ## 负责
