@@ -36,6 +36,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-09-08_USER_NODE_UPDATE_CONTRACT.md`](2026-09-08_USER_NODE_UPDATE_CONTRACT.md)。
 - 2026-09-09：Node PATCH 字段名先核对其他项目、不得自行编造，并区分 Xray/sing-box 代理字段与 SSH 管理字段。
   - 最新原话：[`2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md`](2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md)。
+- 2026-09-09：用户再次纠正 Supervisor 不得在阶段汇报后自动停顿或等待重复提醒。
+  - 最新原话：[`2026-09-09_USER_NO_AUTOMATIC_STOP.md`](2026-09-09_USER_NO_AUTOMATIC_STOP.md)。
 
 ## 已落实合同的历史证据
 
