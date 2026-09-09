@@ -218,6 +218,34 @@ func TestHandleUpdateNodeIgnoresUnknownFieldsWhenValidFieldIsPresent(t *testing.
 	}
 }
 
+func TestHandleUpdateNodeMapsMalformedAndTypedJSONErrors(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "malformed", body: `{"alias":`},
+		{name: "alias type", body: `{"alias":123}`},
+		{name: "host type", body: `{"host":123}`},
+		{name: "ssh_port type", body: `{"ssh_port":"22"}`},
+		{name: "credential_id type", body: `{"credential_id":123}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err == nil {
+				t.Fatal("HandleUpdateNode() error = nil, want JSON decode error")
+			}
+			if updater.calls != 0 {
+				t.Fatalf("service calls = %d, want 0 after JSON decode error", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "API_BAD_JSON")
+		})
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
