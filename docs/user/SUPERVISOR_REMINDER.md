@@ -14,6 +14,10 @@
 
 ## 当前消费点
 
+- 用户再次指出 Supervisor 总在汇报后自动停顿，已触发正式换届。继任者接管后必须把阶段汇报与结束当前
+  turn 区分开：只要仍有已派 Role 或可安全推进的下一动作，就继续 bounded wait/调度，绝不等待用户再说
+  “继续”。当前 Reviewer 已返回精确 STOP：Task-list Web adoption 缺新的 active Function ownership、唯一
+  首个页面和九字段 wire 显示合同；见 STATUS 当前工作锁。
 - 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
   本页直接派发旧建议。
 - Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按

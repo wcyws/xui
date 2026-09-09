@@ -8,6 +8,13 @@
 
 ## 当前工作锁
 
+- 2026-09-09 用户再次指出 Supervisor 在阶段汇报后自动停顿，已触发正式换届：当前 Supervisor 冻结新增
+  调度，等待既有 Reviewer 返回后归档。该 fresh Reviewer 从 `c9d11999083339653eb2829c1c2708c3c2129dc3`
+  比较 544 Functions / 654 edges / 1605 points，结论为
+  `STOP_NO_UNIQUE_DISPATCHABLE_FUNCTION_AFTER_C02_F11`。最高价值前沿是 Task-list Web production adoption，
+  但 catalog 没有承接 C02-F76 的 PM16 consumer Function；C29-F01/C29-F10 已收口且不得冒充复用，Web Task
+  模型与后端九字段 wire 也未冻结映射。继任 Supervisor 必须 fresh 接管后处理这一精确产品/ownership 裁决，
+  不从旧候选直接派发；用户无需再次发送“继续”。Zcode 四类执行态均为空，5 个 Reserve 均未触发。
 - 2026-09-09 新 Supervisor `01a0837f-e403-7bd1-a26b-f66ad36cf9f3` 已从 clean detached
   `dbed49483b1b5fcf5dcd3757fa83c751a7505dad` 完成 fresh gate 并归档前任；无 PM/Worker 在途。新的隔离合规
   Reviewer `01a08383-c93a-78d2-8c1a-53b6bd9e995a` 从同一 fresh main 全局比较 544 Functions / 654 edges /
