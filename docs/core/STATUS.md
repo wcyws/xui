@@ -8,6 +8,13 @@
 
 ## 当前工作锁
 
+- 2026-09-09 在 C03-F02 收口后的 fresh 全局 Reviewer 中发现隔离违规：Reviewer
+  `01a08373-dc0e-7641-903f-8914505bd3f9` 越界读取了 `/root/.codex/memories/**`，可能影响全局选叶判断，已归档；
+  未创建 PM、Worker、Issue、PR 或产品分支。Supervisor 已冻结新调度并进入正式换届。该 Reviewer 提出的
+  C02-F11 PATCH wire 缺口仅作待复核线索，不构成派发授权：字段名、显式 JSON `null`、合法类型但非法值的
+  校验责任、unknown fields 行为尚需继任 Supervisor 从 clean current 与 fresh live 状态重新核验；不得沿用
+  污染结论直接预派 C02-F11。换届基线为 `66092ac08ed71d57a9ce0fc7143838728bc2d259`，catalog 当前
+  `544 Functions / 654 edges / 1605 points`，保守完成 `132 Functions / 355 points`。
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
@@ -72,7 +79,9 @@
   Host/SSHPort/CredentialID 实际变化时在持久化成功后清理一次旧 pooled SSH，Alias-only/显式同值不清理；
   Get/Update 失败保留 exact error，close 失败仍返回已持久化 Node 与 nil error，并记录不泄密 warning。
   真实 SQLite close/reopen persistence 已验证；本 Function 不包含 HTTP，未来 C02-F11 必须区分 JSON 字段缺失
-  与显式 null。Issue #1125、唯一 Worker、分支和 worktree 生命周期均已收口；下一项须再做 fresh 全局比较。
+  与显式 null。Issue #1125、唯一 Worker、分支和 worktree 生命周期均已收口。2026-09-09 Reviewer 对
+  C02-F11 的后续判断因越界读取 memory 失去派发资格；继任 Supervisor 须从 clean current 重新完成 fresh
+  全局比较，并先确认上述 wire 合同是否确为唯一 blocker。
 - C01-F03 `BackupControllerDB(dest)` 已交付打开中 WAL-mode Controller SQLite 的一致性 Online Backup：
   snapshot 包含 current migrations 与已提交 WAL-only 业务行，备份后的源写入不进入目标；既有目标保持不变，
   调用创建后失败的 partial artifact 会清理，源 DB 始终由 caller 持有。它已成为 PM14 C27-F01 的唯一 DB
