@@ -20,7 +20,8 @@ Role/Session 和职责矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)�
 - Reference 清单：`docs/catalog/reference_manifest.yaml`
 - 旧规划中的详细函数合同：`docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`
 
-不要一次性加载 543 个 active Function，只查询受影响 PM、模块或 Function ID。
+不要默认一次性加载 544 个 active Function，只查询受影响 PM、模块或 Function ID；只有明确要求 fresh 全局
+比较时才全量机械核验。
 `source/planning_v2.0/` 只保留历史产品/函数细节；旧 Role、PM、任务拆分、路径和执行规则已经删除，不得
 从 Git 历史恢复为 current 规则。
 需要推荐下一 ready Function 且 current 已启用 Zcode 时，fresh 报告 live `zcode-ready`、`zcode-claimed`、
