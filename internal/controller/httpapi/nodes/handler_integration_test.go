@@ -250,6 +250,29 @@ func TestHandleUpdateNodeRealC03F02SQLiteProductionChain(t *testing.T) {
 	if !envelope.Data.UpdatedAt.After(createdNode.UpdatedAt) {
 		t.Fatalf("updated timestamp = %v, want after %v", envelope.Data.UpdatedAt, createdNode.UpdatedAt)
 	}
+
+	emptyReq := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/"+createdNode.ID,
+		strings.NewReader(`{}`),
+	)
+	emptyRec := httptest.NewRecorder()
+	router.ServeHTTP(emptyRec, emptyReq)
+	if emptyRec.Code != http.StatusBadRequest {
+		t.Fatalf("empty patch status = %d, want %d; body=%s", emptyRec.Code, http.StatusBadRequest, emptyRec.Body.String())
+	}
+	var emptyEnvelope struct {
+		OK    bool `json:"ok"`
+		Error struct {
+			Code string `json:"code"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(emptyRec.Body.Bytes(), &emptyEnvelope); err != nil {
+		t.Fatalf("decode empty patch response: %v; body=%s", err, emptyRec.Body.String())
+	}
+	if emptyEnvelope.OK || emptyEnvelope.Error.Code != "INVALID_ARGUMENT" {
+		t.Fatalf("empty patch envelope = %#v, want C03 invalid-argument error", emptyEnvelope)
+	}
 }
 
 func TestHandleTestNodeSSHRealProductionPersistedChain(t *testing.T) {

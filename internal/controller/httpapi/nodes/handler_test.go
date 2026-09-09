@@ -203,16 +203,28 @@ func TestHandleUpdateNodeRejectsEmptyAndUnknownOnlyPatches(t *testing.T) {
 		{name: "unknown aliases only", body: `{"name":"alias","address":"host","server_port":22,"apiToken":"credential"}`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			updater := &recordingNodeUpdater{}
+			ctx := context.WithValue(context.Background(), nodeContextKey{}, tc.name)
+			c03Error := derrors.Invalid("node update patch is empty", "nodes.NodeUpdater.UpdateNode")
+			updater := &recordingNodeUpdater{err: c03Error}
 			h := httpnodes.NewUpdateHandler(updater)
-			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body)).WithContext(ctx)
+			req.SetPathValue("id", " exact-empty-node-id ")
 			rec := httptest.NewRecorder()
 
-			if err := h.HandleUpdateNode(rec, req); err == nil {
-				t.Fatal("HandleUpdateNode() error = nil, want empty patch error")
+			if err := h.HandleUpdateNode(rec, req); err != c03Error {
+				t.Fatalf("HandleUpdateNode() error = %p/%v, want exact C03 error %p/%v", err, err, c03Error, c03Error)
 			}
-			if updater.calls != 0 {
-				t.Fatalf("service calls = %d, want 0 for empty patch", updater.calls)
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1 for empty patch", updater.calls)
+			}
+			if updater.ctx != ctx {
+				t.Fatalf("service context = %p, want exact context %p", updater.ctx, ctx)
+			}
+			if updater.nodeID != " exact-empty-node-id " {
+				t.Fatalf("service node ID = %q, want exact path value", updater.nodeID)
+			}
+			if !reflect.DeepEqual(updater.patch, domainnodes.UpdateNodePatch{}) {
+				t.Fatalf("service patch = %#v, want empty patch", updater.patch)
 			}
 			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "INVALID_ARGUMENT")
 		})

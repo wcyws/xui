@@ -249,15 +249,6 @@ func (h *Handler) HandleUpdateNode(w http.ResponseWriter, r *http.Request) error
 		SSHPort:      request.SSHPort,
 		CredentialID: request.CredentialID,
 	}
-	if patch.Alias == nil && patch.Host == nil && patch.SSHPort == nil && patch.CredentialID == nil {
-		validationErr := derrors.Invalid("node update patch is empty", operationUpdate).
-			WithContext(
-				"event", eventNodeUpdate,
-				"phase", "validation",
-			)
-		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domainnodes.Node](validationErr))
-		return joinErrors(validationErr, writeErr)
-	}
 
 	updated, updateErr := h.updater.UpdateNode(ctx, r.PathValue("id"), patch)
 	if updateErr != nil {
