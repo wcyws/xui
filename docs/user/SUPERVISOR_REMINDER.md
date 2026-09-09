@@ -22,9 +22,10 @@
 - 交接时先整理 current/fresh 事实并创建继任者；创建成功后前任立即停止新增调度和继续执行、保持可见；
   继任者 fresh 接管后直接归档前任。
 - 2026-09-09 隔离污染后的正式换届与 clean fresh 全局复核已完成；前任和新 Reviewer 均已归档，无 PM/Worker
-  在途。全局没有可改派的其他 dependency-closed leaf；C02-F11 只等待
-  [`PRODUCT.md`](../core/PRODUCT.md#node-修改合同) 中 PATCH 字段名与显式 JSON `null` 的最小用户裁决，
-  裁决前不创建 PM/Worker/Issue。
+  在途。全局没有可改派的其他 dependency-closed leaf；用户已冻结 C02-F11 PATCH 为 `alias`、`host`、
+  `ssh_port`、`credential_id`，显式 JSON `null` 必须拒绝，字段缺失才表示不修改。命名已对照 Xray、
+  sing-box 与同类面板主源，并确认代理字段不适用于节点 SSH 管理；合同见
+  [`PRODUCT.md`](../core/PRODUCT.md#node-修改合同)，下一步创建 PM02。
 - 接管、阶段汇报和单项收口都不是停点。只有必须由用户裁决、阻断全部安全推进且 Role 无法恢复的故障、同用户 token 等待、用户明确暂停或正式换届冻结才允许全局暂停；局部 blocker 只冻结冲突链。完整判断见 [`routes/SUPERVISOR.md`](../routes/SUPERVISOR.md#一眼判断)。
 - 换届、PM09 `C28-F04 GetRecentTasks(limit)` 与 PM00 `C02-F76 HandleListTasks(w,r)` 已收口；通用
   `GET /api/v1/tasks?limit=N` 已闭合至真实 SQLite，Dashboard 可复用该接口，但 Dashboard UI 尚未实现，
@@ -33,5 +34,5 @@
   Task seam 改写 readiness-only Summary 合同。
 - PM02 `C03-F02 UpdateNode(nodeID, patch)` 已按用户裁决通过 PR #1126 收口：public service seam 与真实
   SQLite persistence 已闭合，连接资料实际变化才清理旧 pooled SSH，close 失败不推翻成功保存；HTTP consumer
-  C02-F11 尚未实现。fresh Reviewer 已确认非法值校验与 unknown fields 可沿用 current 代码，剩余唯一产品
-  缺口只认 PRODUCT 的字段名与显式 JSON `null` 裁决。
+  C02-F11 尚未实现。字段、显式 JSON `null`、非法值校验与 unknown fields 行为均已冻结，可按 PRODUCT
+  进入实现。

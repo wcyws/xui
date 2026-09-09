@@ -34,6 +34,8 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md`](2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md)。
 - 2026-09-08：Node 修改只在连接资料实际变化时清理旧 SSH；空 patch invalid，清理失败不推翻已成功保存。
   - 最新原话：[`2026-09-08_USER_NODE_UPDATE_CONTRACT.md`](2026-09-08_USER_NODE_UPDATE_CONTRACT.md)。
+- 2026-09-09：Node PATCH 字段名先核对其他项目、不得自行编造，并区分 Xray/sing-box 代理字段与 SSH 管理字段。
+  - 最新原话：[`2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md`](2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md)。
 
 ## 已落实合同的历史证据
 

@@ -46,12 +46,13 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   `Alias` 不关闭 SSH。清理是为了让下一次节点操作按新的连接资料重连，不表示永久断开该 Node。
 - repository 更新成功后即以持久化结果为准。随后旧连接清理失败时仍返回保存成功，不回滚、不把请求报告为
   保存失败；只记录可观测 warning。旧连接必须先从 pool 移除，不能因底层 close 失败重新进入 cache。
-- `C02-F11 HandleUpdateNode(w,r)` 的 PATCH request body 尚待用户冻结两项绑定选择：四个字段采用 create
-  wire 的 `alias`/`host`/`port`/`credential`，还是 persisted/read wire 的
-  `alias`/`host`/`ssh_port`/`credential_id`；以及显式 JSON `null` 是拒绝为 invalid input，还是按字段未提供
-  处理。字段缺失仍表示不修改。current 与代码不能替用户决定这两项 wire 行为，裁决前不得实现该 handler。
-  其余行为由现有合同确定：unknown fields 沿用 C02-F02 接受策略，unknown-only 最终为空 patch；JSON 类型
-  错误由 decoder 拒绝；合法类型但非法值由完整 Node repository validation 拒绝，HTTP 层不重复校验。
+- `C02-F11 HandleUpdateNode(w,r)` 的 PATCH request body 固定只接受 `alias`、`host`、`ssh_port`、
+  `credential_id`，不为 `name`、`address`、`server`、`port`、`server_port`、`credential` 或 `apiToken`
+  增加别名。字段缺失表示不修改；明确出现的 JSON `null` 是 invalid input，不能当作字段缺失。unknown fields
+  沿用 C02-F02 接受策略，unknown-only 最终为空 patch；JSON 类型错误由 decoder 拒绝；合法类型但非法值由
+  完整 Node repository validation 拒绝，HTTP 层不重复校验。字段命名保持本项目 Node read wire、前端 DTO、
+  持久层与 UpdateNode patch 一致；Xray/sing-box 的代理地址字段以及其他面板的 Agent/API 连接字段不是同一
+  业务语义，不得套用。主源核验见 [`NODE_UPDATE_FIELD_RESEARCH.md`](NODE_UPDATE_FIELD_RESEARCH.md)。
 
 ## P0 功能
 
@@ -210,8 +211,6 @@ health adapter 仍检查 `xray.service`。
 ## 未决事项
 
 - 当前没有与 runnable Controller startup 相关的未决产品事项。
-- 当前唯一阻断下一条 dependency-closed 用户价值链的产品未决，是
-  [`Node 修改合同`](#node-修改合同) 中 C02-F11 的 PATCH 字段名与显式 JSON `null` 语义。
 - C13-F06 的 VLESS outbound relay identity 产品阻塞已由“中转入口身份与内部凭据”合同解除；是否成为下一
   ready leaf 仍须 fresh Reviewer 全局排重并验证 provider/consumer 与依赖闭环，不得直接预派。
 - C07-F03 的旧 `UploadNodeBinaries` 语义已被“节点自下载与执行前校验”裁决否定；不再等待用户选择

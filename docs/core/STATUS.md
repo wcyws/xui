@@ -12,10 +12,13 @@
   `dbed49483b1b5fcf5dcd3757fa83c751a7505dad` 完成 fresh gate 并归档前任；无 PM/Worker 在途。新的隔离合规
   Reviewer `01a08383-c93a-78d2-8c1a-53b6bd9e995a` 从同一 fresh main 全局比较 544 Functions / 654 edges /
   1605 points 后已归档。结论为 STOP：没有其他同时满足依赖闭合、合同冻结、真实 adoption 与无冲突的唯一
-  leaf；最高价值前沿 PM02 `C02-F11 HandleUpdateNode(w,r)` 的全部 provider 已实现且无 live claimant，但其
-  PATCH 字段名与显式 JSON `null` 语义仍缺用户裁决。当前只冻结该产品链，未创建 PM、Worker、Issue 或产品
-  分支；裁决与既有行为见 [`PRODUCT.md`](PRODUCT.md#node-修改合同)。Zcode fresh 执行态四类队列均为空，
-  5 个 Reserve 均不匹配本链。
+  leaf；最高价值前沿 PM02 `C02-F11 HandleUpdateNode(w,r)` 的全部 provider 已实现且无 live claimant。用户
+  随后确认显式 JSON `null` 必须拒绝，并要求字段名先核对其他项目、尤其 Xray/sing-box，禁止自行编造。主源
+  核验确认代理配置与节点 SSH 管理不是同一语义，因此 PATCH 已冻结为 `alias`、`host`、`ssh_port`、
+  `credential_id`，与 XUI Node read wire、前端 DTO、持久层和 UpdateNode patch 一致；完整合同与证据见
+  [`PRODUCT.md`](PRODUCT.md#node-修改合同) 和
+  [`NODE_UPDATE_FIELD_RESEARCH.md`](NODE_UPDATE_FIELD_RESEARCH.md)。C02-F11 现可交 PM02 执行。Zcode fresh
+  执行态四类队列均为空，5 个 Reserve 均不匹配本链。
 - 2026-09-06 Supervisor 换届已完成，连续主线调度已恢复。C27-F01、C17-F03、C25-F04、C02-F50 与
   C29-F13 均已收口；PM13 重复 tracking #1075 已关闭，README 与 live tracking 统一使用 #1076。下一项仍须
   每轮 fresh 核验 Role/GitHub/code/catalog/Zcode 并全局排重，不从本段直接派发。
