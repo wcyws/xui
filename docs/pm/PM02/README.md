@@ -5,7 +5,10 @@
 [`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
 其中旧启动提示和状态不再执行。
 
-GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无 Active Worker。
+GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前唯一任务是
+`C02-F11 HandleUpdateNode(w,r)`：Function Issue [#1131](https://github.com/wcyws/xui/issues/1131)，
+分支 `pm02/c02-f11-handle-update-node`，基线 `4c37e8552e43c5a53bed1475d4f8780e34595b3f`；唯一正式
+Worker 正在创建，PR 尚未创建。冻结合同与允许路径见 [`workers/C02-F11.md`](workers/C02-F11.md)。
 
 ## 负责
 
