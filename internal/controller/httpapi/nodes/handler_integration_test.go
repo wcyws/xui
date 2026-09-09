@@ -176,6 +176,105 @@ func TestHandleListNodesRealBuildControllerSQLiteReflectsDynamicRows(t *testing.
 	}
 }
 
+func TestHandleUpdateNodeRealC03F02SQLiteProductionChain(t *testing.T) {
+	ctx := context.Background()
+	db := openNodeHandlerDB(t, ctx)
+	codecResult := controllercredentials.NewSecretCodec(bytes.Repeat([]byte{0x65}, 32))
+	if codecResult.IsErr() {
+		t.Fatalf("NewSecretCodec() error = %v", codecResult.Err())
+	}
+	controller, err := app.BuildController(app.Dependencies{
+		DB:          db,
+		SecretCodec: codecResult.Value(),
+		SPA:         http.NotFoundHandler(),
+		HTTPServer:  &httpNodeSSHIntegrationHTTPServer{},
+	})
+	if err != nil {
+		t.Fatalf("BuildController() error = %v", err)
+	}
+
+	createdCredential, err := controller.Services.CredentialCreator.CreateCredential(ctx, controllercredentials.CreateCredentialInput{
+		Name:     "http-node-update-credential",
+		Type:     controllercredentials.CredentialKindPassword,
+		Username: "root",
+		Secret:   []byte("http-node-update-secret"),
+	})
+	if err != nil {
+		t.Fatalf("CredentialCreator.CreateCredential() error = %v", err)
+	}
+	var credentialID string
+	if err := db.QueryRowContext(ctx, "SELECT id FROM ssh_credentials WHERE name = ?", createdCredential.Name).Scan(&credentialID); err != nil {
+		t.Fatalf("query credential ID: %v", err)
+	}
+
+	createdNode, err := controller.Services.NodeCreator.CreateNode(ctx, controllernodes.CreateNodeInput{
+		Alias:      "http-node-update-before",
+		Host:       "http-node-update.example",
+		Port:       2222,
+		Credential: credentialID,
+	})
+	if err != nil {
+		t.Fatalf("NodeCreator.CreateNode() error = %v", err)
+	}
+
+	router := httpapi.BuildRouter(controller.Services)
+	req := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/"+createdNode.ID,
+		strings.NewReader(`{"alias":"http-node-update-after"}`),
+	)
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	var envelope struct {
+		OK   bool                 `json:"ok"`
+		Data controllernodes.Node `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode update response: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK {
+		t.Fatalf("update envelope = %#v, want success", envelope)
+	}
+	if envelope.Data.ID != createdNode.ID ||
+		envelope.Data.Alias != "http-node-update-after" ||
+		envelope.Data.Host != createdNode.Host ||
+		envelope.Data.SSHPort != createdNode.SSHPort ||
+		envelope.Data.CredentialID != createdNode.CredentialID ||
+		!envelope.Data.CreatedAt.Equal(createdNode.CreatedAt) {
+		t.Fatalf("updated Node = %#v, want alias-only persisted patch of %#v", envelope.Data, createdNode)
+	}
+	if !envelope.Data.UpdatedAt.After(createdNode.UpdatedAt) {
+		t.Fatalf("updated timestamp = %v, want after %v", envelope.Data.UpdatedAt, createdNode.UpdatedAt)
+	}
+
+	emptyReq := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/"+createdNode.ID,
+		strings.NewReader(`{}`),
+	)
+	emptyRec := httptest.NewRecorder()
+	router.ServeHTTP(emptyRec, emptyReq)
+	if emptyRec.Code != http.StatusBadRequest {
+		t.Fatalf("empty patch status = %d, want %d; body=%s", emptyRec.Code, http.StatusBadRequest, emptyRec.Body.String())
+	}
+	var emptyEnvelope struct {
+		OK    bool `json:"ok"`
+		Error struct {
+			Code string `json:"code"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(emptyRec.Body.Bytes(), &emptyEnvelope); err != nil {
+		t.Fatalf("decode empty patch response: %v; body=%s", err, emptyRec.Body.String())
+	}
+	if emptyEnvelope.OK || emptyEnvelope.Error.Code != "INVALID_ARGUMENT" {
+		t.Fatalf("empty patch envelope = %#v, want C03 invalid-argument error", emptyEnvelope)
+	}
+}
+
 func TestHandleTestNodeSSHRealProductionPersistedChain(t *testing.T) {
 	ctx := context.Background()
 	server := startHTTPNodeSSHIntegrationServer(t)

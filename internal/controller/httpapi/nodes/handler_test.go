@@ -75,6 +75,337 @@ func TestHandleCreateNodeSuccessTranslatesRequestAndReturnsExactNode(t *testing.
 	}
 }
 
+func TestHandleUpdateNodeSuccessUsesExactPathContextPresencePatchAndNode(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), nodeContextKey{}, "caller"), "node-update-request")
+	want := domainnodes.Node{
+		ID:           "stored-node-id",
+		Alias:        "stored-alias",
+		Host:         "stored.example",
+		SSHPort:      2222,
+		CredentialID: "stored-credential-id",
+		CreatedAt:    time.Date(2026, time.August, 13, 1, 2, 3, 4, time.UTC),
+		UpdatedAt:    time.Date(2026, time.August, 13, 1, 3, 3, 4, time.UTC),
+	}
+	updater := &recordingNodeUpdater{updated: want}
+	h := httpnodes.NewUpdateHandler(updater)
+	req := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/path-id?alias=query-alias&host=query.example&ssh_port=1&credential_id=query-credential",
+		strings.NewReader(`{"alias":"body-alias","host":"body.example","ssh_port":2222,"credential_id":"body-credential"}`),
+	).WithContext(ctx)
+	req.SetPathValue("id", " exact-node-id ")
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleUpdateNode(rec, req); err != nil {
+		t.Fatalf("HandleUpdateNode() error = %v", err)
+	}
+	if updater.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", updater.calls)
+	}
+	if updater.ctx != ctx {
+		t.Fatalf("service context = %p, want exact context %p", updater.ctx, ctx)
+	}
+	if updater.nodeID != " exact-node-id " {
+		t.Fatalf("service node ID = %q, want exact path value", updater.nodeID)
+	}
+	alias := "body-alias"
+	host := "body.example"
+	sshPort := 2222
+	credentialID := "body-credential"
+	wantPatch := domainnodes.UpdateNodePatch{
+		Alias:        &alias,
+		Host:         &host,
+		SSHPort:      &sshPort,
+		CredentialID: &credentialID,
+	}
+	if !reflect.DeepEqual(updater.patch, wantPatch) {
+		t.Fatalf("service patch = %#v, want %#v", updater.patch, wantPatch)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	if got := rec.Header().Get(common.RequestIDHeader); got != "node-update-request" {
+		t.Fatalf("request ID header = %q, want node-update-request", got)
+	}
+	var envelope struct {
+		OK        bool             `json:"ok"`
+		RequestID string           `json:"request_id"`
+		Data      domainnodes.Node `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK || envelope.RequestID != "node-update-request" || !reflect.DeepEqual(envelope.Data, want) {
+		t.Fatalf("success envelope = %#v, want exact returned Node %#v", envelope, want)
+	}
+}
+
+func TestHandleUpdateNodePreservesMissingFieldPresence(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+		want domainnodes.UpdateNodePatch
+	}{
+		{name: "alias", body: `{"alias":"alias-only"}`, want: domainnodes.UpdateNodePatch{Alias: stringPointer("alias-only")}},
+		{name: "host", body: `{"host":"host-only.example"}`, want: domainnodes.UpdateNodePatch{Host: stringPointer("host-only.example")}},
+		{name: "ssh_port", body: `{"ssh_port":2222}`, want: domainnodes.UpdateNodePatch{SSHPort: intPointer(2222)}},
+		{name: "credential_id", body: `{"credential_id":"credential-only"}`, want: domainnodes.UpdateNodePatch{CredentialID: stringPointer("credential-only")}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{updated: domainnodes.Node{ID: "updated-node"}}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err != nil {
+				t.Fatalf("HandleUpdateNode() error = %v", err)
+			}
+			if !reflect.DeepEqual(updater.patch, tc.want) {
+				t.Fatalf("service patch = %#v, want %#v", updater.patch, tc.want)
+			}
+		})
+	}
+}
+
+func TestHandleUpdateNodeRejectsExplicitNullForEveryField(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "alias", body: `{"alias":null}`},
+		{name: "host", body: `{"host":null}`},
+		{name: "ssh_port", body: `{"ssh_port":null}`},
+		{name: "credential_id", body: `{"credential_id":null}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err == nil {
+				t.Fatal("HandleUpdateNode() error = nil, want explicit null decode error")
+			}
+			if updater.calls != 0 {
+				t.Fatalf("service calls = %d, want 0 after explicit null", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "API_BAD_JSON")
+		})
+	}
+}
+
+func TestHandleUpdateNodeRejectsEmptyAndUnknownOnlyPatches(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "empty object", body: `{}`},
+		{name: "unknown aliases only", body: `{"name":"alias","address":"host","server_port":22,"apiToken":"credential"}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.WithValue(context.Background(), nodeContextKey{}, tc.name)
+			c03Error := derrors.Invalid("node update patch is empty", "nodes.NodeUpdater.UpdateNode")
+			updater := &recordingNodeUpdater{err: c03Error}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body)).WithContext(ctx)
+			req.SetPathValue("id", " exact-empty-node-id ")
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err != c03Error {
+				t.Fatalf("HandleUpdateNode() error = %p/%v, want exact C03 error %p/%v", err, err, c03Error, c03Error)
+			}
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1 for empty patch", updater.calls)
+			}
+			if updater.ctx != ctx {
+				t.Fatalf("service context = %p, want exact context %p", updater.ctx, ctx)
+			}
+			if updater.nodeID != " exact-empty-node-id " {
+				t.Fatalf("service node ID = %q, want exact path value", updater.nodeID)
+			}
+			if !reflect.DeepEqual(updater.patch, domainnodes.UpdateNodePatch{}) {
+				t.Fatalf("service patch = %#v, want empty patch", updater.patch)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "INVALID_ARGUMENT")
+		})
+	}
+}
+
+func TestHandleUpdateNodeIgnoresUnknownFieldsWhenValidFieldIsPresent(t *testing.T) {
+	updater := &recordingNodeUpdater{updated: domainnodes.Node{ID: "updated-node"}}
+	h := httpnodes.NewUpdateHandler(updater)
+	req := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/node-id",
+		strings.NewReader(`{"name":"forbidden-alias","alias":"valid-alias","server_port":2222}`),
+	)
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleUpdateNode(rec, req); err != nil {
+		t.Fatalf("HandleUpdateNode() error = %v", err)
+	}
+	if updater.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", updater.calls)
+	}
+	alias := "valid-alias"
+	wantPatch := domainnodes.UpdateNodePatch{Alias: &alias}
+	if !reflect.DeepEqual(updater.patch, wantPatch) {
+		t.Fatalf("service patch = %#v, want %#v", updater.patch, wantPatch)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+}
+
+func TestHandleUpdateNodeMapsMalformedAndTypedJSONErrors(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "malformed", body: `{"alias":`},
+		{name: "alias type", body: `{"alias":123}`},
+		{name: "host type", body: `{"host":123}`},
+		{name: "ssh_port type", body: `{"ssh_port":"22"}`},
+		{name: "credential_id type", body: `{"credential_id":123}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err == nil {
+				t.Fatal("HandleUpdateNode() error = nil, want JSON decode error")
+			}
+			if updater.calls != 0 {
+				t.Fatalf("service calls = %d, want 0 after JSON decode error", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "API_BAD_JSON")
+		})
+	}
+}
+
+func TestHandleUpdateNodeDelegatesTypedValueValidationToService(t *testing.T) {
+	validationErr := derrors.Invalid("node value is invalid", "nodes.NodeUpdater.UpdateNode")
+	for _, tc := range []struct {
+		name string
+		body string
+		want domainnodes.UpdateNodePatch
+	}{
+		{name: "empty alias", body: `{"alias":""}`, want: domainnodes.UpdateNodePatch{Alias: stringPointer("")}},
+		{name: "empty host", body: `{"host":""}`, want: domainnodes.UpdateNodePatch{Host: stringPointer("")}},
+		{name: "zero SSH port", body: `{"ssh_port":0}`, want: domainnodes.UpdateNodePatch{SSHPort: intPointer(0)}},
+		{name: "empty credential", body: `{"credential_id":""}`, want: domainnodes.UpdateNodePatch{CredentialID: stringPointer("")}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{err: validationErr}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err != validationErr {
+				t.Fatalf("HandleUpdateNode() error = %p/%v, want exact service error %p/%v", err, err, validationErr, validationErr)
+			}
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", updater.calls)
+			}
+			if !reflect.DeepEqual(updater.patch, tc.want) {
+				t.Fatalf("service patch = %#v, want %#v", updater.patch, tc.want)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "INVALID_ARGUMENT")
+		})
+	}
+}
+
+func TestHandleUpdateNodeMapsServiceErrorsAndCallsOnce(t *testing.T) {
+	tests := []struct {
+		name       string
+		err        error
+		wantStatus int
+		wantCode   string
+	}{
+		{
+			name:       "validation",
+			err:        derrors.Invalid("node update is invalid", "nodes.NodeUpdater.UpdateNode"),
+			wantStatus: http.StatusBadRequest,
+			wantCode:   "INVALID_ARGUMENT",
+		},
+		{
+			name:       "service dependency",
+			err:        derrors.Unavailable("node updater is unavailable", "nodes.NodeUpdater.UpdateNode"),
+			wantStatus: http.StatusServiceUnavailable,
+			wantCode:   "UNAVAILABLE",
+		},
+		{
+			name:       "plain service failure",
+			err:        errors.New("node update service sentinel"),
+			wantStatus: http.StatusInternalServerError,
+			wantCode:   "INTERNAL_ERROR",
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{err: tc.err}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(`{"alias":"alias"}`))
+			rec := httptest.NewRecorder()
+
+			if gotErr := h.HandleUpdateNode(rec, req); gotErr != tc.err {
+				t.Fatalf("HandleUpdateNode() error = %p/%v, want exact service cause %p/%v", gotErr, gotErr, tc.err, tc.err)
+			}
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, tc.wantStatus, tc.wantCode)
+		})
+	}
+}
+
+func TestHandleUpdateNodeDependencyFailureUsesAPINodeUpdateContext(t *testing.T) {
+	var typedNil *recordingNodeUpdater
+	for _, tc := range []struct {
+		name    string
+		updater httpnodes.NodeUpdater
+	}{
+		{name: "nil dependency", updater: nil},
+		{name: "typed nil dependency", updater: typedNil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := httpnodes.NewUpdateHandler(tc.updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(`{"alias":"alias"}`))
+			rec := httptest.NewRecorder()
+
+			err := h.HandleUpdateNode(rec, req)
+			var domainErr *derrors.DomainError
+			if !errors.As(err, &domainErr) {
+				t.Fatalf("error = %v, want *DomainError", err)
+			}
+			if domainErr.Code != derrors.CodeUnavailable || domainErr.Op != "httpapi.nodes.HandleUpdateNode" {
+				t.Fatalf("domain error = code %q/op %q, want unavailable/httpapi.nodes.HandleUpdateNode", domainErr.Code, domainErr.Op)
+			}
+			wantContext := []derrors.KeyValue{{Key: "event", Value: "API_NODE_UPDATE"}, {Key: "phase", Value: "dependencies"}}
+			if !reflect.DeepEqual(domainErr.Context, wantContext) {
+				t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusServiceUnavailable, "UNAVAILABLE")
+		})
+	}
+}
+
+func TestHandleUpdateNodePreservesServiceAndWriterCauses(t *testing.T) {
+	serviceCause := errors.New("node update service sentinel")
+	h := httpnodes.NewUpdateHandler(&recordingNodeUpdater{err: serviceCause})
+	req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(`{"alias":"alias"}`))
+
+	err := h.HandleUpdateNode(&brokenResponseWriter{}, req)
+	if !errors.Is(err, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", err, serviceCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
@@ -487,6 +818,10 @@ func validNodeBody() string {
 	return `{"alias":"alias","host":"host.example","port":22,"credential":"credential"}`
 }
 
+func stringPointer(value string) *string { return &value }
+
+func intPointer(value int) *int { return &value }
+
 func assertNodeErrorEnvelope(t *testing.T, rec *httptest.ResponseRecorder, wantStatus int, wantCode string) {
 	t.Helper()
 	if rec.Code != wantStatus {
@@ -526,6 +861,15 @@ type recordingNodeListReader struct {
 	filter    domainnodes.NodeFilter
 }
 
+type recordingNodeUpdater struct {
+	updated domainnodes.Node
+	err     error
+	calls   int
+	ctx     context.Context
+	nodeID  string
+	patch   domainnodes.UpdateNodePatch
+}
+
 type recordingNodeSSHTester struct {
 	result domainnodes.SSHTestResult
 	err    error
@@ -562,6 +906,17 @@ func (r *recordingNodeListReader) ListNodes(ctx context.Context, filter domainno
 		return nil, r.err
 	}
 	return r.summaries, nil
+}
+
+func (u *recordingNodeUpdater) UpdateNode(ctx context.Context, nodeID string, patch domainnodes.UpdateNodePatch) (domainnodes.Node, error) {
+	u.calls++
+	u.ctx = ctx
+	u.nodeID = nodeID
+	u.patch = patch
+	if u.err != nil {
+		return domainnodes.Node{}, u.err
+	}
+	return u.updated, nil
 }
 
 type brokenResponseWriter struct{}
