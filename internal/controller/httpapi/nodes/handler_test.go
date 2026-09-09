@@ -278,6 +278,95 @@ func TestHandleUpdateNodeDelegatesTypedValueValidationToService(t *testing.T) {
 	}
 }
 
+func TestHandleUpdateNodeMapsServiceErrorsAndCallsOnce(t *testing.T) {
+	tests := []struct {
+		name       string
+		err        error
+		wantStatus int
+		wantCode   string
+	}{
+		{
+			name:       "validation",
+			err:        derrors.Invalid("node update is invalid", "nodes.NodeUpdater.UpdateNode"),
+			wantStatus: http.StatusBadRequest,
+			wantCode:   "INVALID_ARGUMENT",
+		},
+		{
+			name:       "service dependency",
+			err:        derrors.Unavailable("node updater is unavailable", "nodes.NodeUpdater.UpdateNode"),
+			wantStatus: http.StatusServiceUnavailable,
+			wantCode:   "UNAVAILABLE",
+		},
+		{
+			name:       "plain service failure",
+			err:        errors.New("node update service sentinel"),
+			wantStatus: http.StatusInternalServerError,
+			wantCode:   "INTERNAL_ERROR",
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{err: tc.err}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(`{"alias":"alias"}`))
+			rec := httptest.NewRecorder()
+
+			if gotErr := h.HandleUpdateNode(rec, req); gotErr != tc.err {
+				t.Fatalf("HandleUpdateNode() error = %p/%v, want exact service cause %p/%v", gotErr, gotErr, tc.err, tc.err)
+			}
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", updater.calls)
+			}
+			assertNodeErrorEnvelope(t, rec, tc.wantStatus, tc.wantCode)
+		})
+	}
+}
+
+func TestHandleUpdateNodeDependencyFailureUsesAPINodeUpdateContext(t *testing.T) {
+	var typedNil *recordingNodeUpdater
+	for _, tc := range []struct {
+		name    string
+		updater httpnodes.NodeUpdater
+	}{
+		{name: "nil dependency", updater: nil},
+		{name: "typed nil dependency", updater: typedNil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := httpnodes.NewUpdateHandler(tc.updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(`{"alias":"alias"}`))
+			rec := httptest.NewRecorder()
+
+			err := h.HandleUpdateNode(rec, req)
+			var domainErr *derrors.DomainError
+			if !errors.As(err, &domainErr) {
+				t.Fatalf("error = %v, want *DomainError", err)
+			}
+			if domainErr.Code != derrors.CodeUnavailable || domainErr.Op != "httpapi.nodes.HandleUpdateNode" {
+				t.Fatalf("domain error = code %q/op %q, want unavailable/httpapi.nodes.HandleUpdateNode", domainErr.Code, domainErr.Op)
+			}
+			wantContext := []derrors.KeyValue{{Key: "event", Value: "API_NODE_UPDATE"}, {Key: "phase", Value: "dependencies"}}
+			if !reflect.DeepEqual(domainErr.Context, wantContext) {
+				t.Fatalf("domain context = %#v, want %#v", domainErr.Context, wantContext)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusServiceUnavailable, "UNAVAILABLE")
+		})
+	}
+}
+
+func TestHandleUpdateNodePreservesServiceAndWriterCauses(t *testing.T) {
+	serviceCause := errors.New("node update service sentinel")
+	h := httpnodes.NewUpdateHandler(&recordingNodeUpdater{err: serviceCause})
+	req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(`{"alias":"alias"}`))
+
+	err := h.HandleUpdateNode(&brokenResponseWriter{}, req)
+	if !errors.Is(err, serviceCause) {
+		t.Fatalf("error = %v, want service cause %v", err, serviceCause)
+	}
+	if !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("error = %v, want writer cause %v", err, io.ErrClosedPipe)
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
