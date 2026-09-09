@@ -246,6 +246,38 @@ func TestHandleUpdateNodeMapsMalformedAndTypedJSONErrors(t *testing.T) {
 	}
 }
 
+func TestHandleUpdateNodeDelegatesTypedValueValidationToService(t *testing.T) {
+	validationErr := derrors.Invalid("node value is invalid", "nodes.NodeUpdater.UpdateNode")
+	for _, tc := range []struct {
+		name string
+		body string
+		want domainnodes.UpdateNodePatch
+	}{
+		{name: "empty alias", body: `{"alias":""}`, want: domainnodes.UpdateNodePatch{Alias: stringPointer("")}},
+		{name: "empty host", body: `{"host":""}`, want: domainnodes.UpdateNodePatch{Host: stringPointer("")}},
+		{name: "zero SSH port", body: `{"ssh_port":0}`, want: domainnodes.UpdateNodePatch{SSHPort: intPointer(0)}},
+		{name: "empty credential", body: `{"credential_id":""}`, want: domainnodes.UpdateNodePatch{CredentialID: stringPointer("")}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			updater := &recordingNodeUpdater{err: validationErr}
+			h := httpnodes.NewUpdateHandler(updater)
+			req := httptest.NewRequest(http.MethodPatch, "/api/v1/nodes/node-id", strings.NewReader(tc.body))
+			rec := httptest.NewRecorder()
+
+			if err := h.HandleUpdateNode(rec, req); err != validationErr {
+				t.Fatalf("HandleUpdateNode() error = %p/%v, want exact service error %p/%v", err, err, validationErr, validationErr)
+			}
+			if updater.calls != 1 {
+				t.Fatalf("service calls = %d, want 1", updater.calls)
+			}
+			if !reflect.DeepEqual(updater.patch, tc.want) {
+				t.Fatalf("service patch = %#v, want %#v", updater.patch, tc.want)
+			}
+			assertNodeErrorEnvelope(t, rec, http.StatusBadRequest, "INVALID_ARGUMENT")
+		})
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
@@ -657,6 +689,10 @@ func TestHandleTestNodeSSHPreservesCancellationAndWriterFailure(t *testing.T) {
 func validNodeBody() string {
 	return `{"alias":"alias","host":"host.example","port":22,"credential":"credential"}`
 }
+
+func stringPointer(value string) *string { return &value }
+
+func intPointer(value int) *int { return &value }
 
 func assertNodeErrorEnvelope(t *testing.T, rec *httptest.ResponseRecorder, wantStatus int, wantCode string) {
 	t.Helper()
