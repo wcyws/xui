@@ -192,6 +192,32 @@ func TestHandleUpdateNodeRejectsEmptyAndUnknownOnlyPatches(t *testing.T) {
 	}
 }
 
+func TestHandleUpdateNodeIgnoresUnknownFieldsWhenValidFieldIsPresent(t *testing.T) {
+	updater := &recordingNodeUpdater{updated: domainnodes.Node{ID: "updated-node"}}
+	h := httpnodes.NewUpdateHandler(updater)
+	req := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/node-id",
+		strings.NewReader(`{"name":"forbidden-alias","alias":"valid-alias","server_port":2222}`),
+	)
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleUpdateNode(rec, req); err != nil {
+		t.Fatalf("HandleUpdateNode() error = %v", err)
+	}
+	if updater.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", updater.calls)
+	}
+	alias := "valid-alias"
+	wantPatch := domainnodes.UpdateNodePatch{Alias: &alias}
+	if !reflect.DeepEqual(updater.patch, wantPatch) {
+		t.Fatalf("service patch = %#v, want %#v", updater.patch, wantPatch)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
