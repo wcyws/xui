@@ -75,6 +75,71 @@ func TestHandleCreateNodeSuccessTranslatesRequestAndReturnsExactNode(t *testing.
 	}
 }
 
+func TestHandleUpdateNodeSuccessUsesExactPathContextPresencePatchAndNode(t *testing.T) {
+	ctx := common.WithRequestID(context.WithValue(context.Background(), nodeContextKey{}, "caller"), "node-update-request")
+	want := domainnodes.Node{
+		ID:           "stored-node-id",
+		Alias:        "stored-alias",
+		Host:         "stored.example",
+		SSHPort:      2222,
+		CredentialID: "stored-credential-id",
+		CreatedAt:    time.Date(2026, time.August, 13, 1, 2, 3, 4, time.UTC),
+		UpdatedAt:    time.Date(2026, time.August, 13, 1, 3, 3, 4, time.UTC),
+	}
+	updater := &recordingNodeUpdater{updated: want}
+	h := httpnodes.NewUpdateHandler(updater)
+	req := httptest.NewRequest(
+		http.MethodPatch,
+		"/api/v1/nodes/path-id?alias=query-alias&host=query.example&ssh_port=1&credential_id=query-credential",
+		strings.NewReader(`{"alias":"body-alias","host":"body.example","ssh_port":2222,"credential_id":"body-credential"}`),
+	).WithContext(ctx)
+	req.SetPathValue("id", " exact-node-id ")
+	rec := httptest.NewRecorder()
+
+	if err := h.HandleUpdateNode(rec, req); err != nil {
+		t.Fatalf("HandleUpdateNode() error = %v", err)
+	}
+	if updater.calls != 1 {
+		t.Fatalf("service calls = %d, want 1", updater.calls)
+	}
+	if updater.ctx != ctx {
+		t.Fatalf("service context = %p, want exact context %p", updater.ctx, ctx)
+	}
+	if updater.nodeID != " exact-node-id " {
+		t.Fatalf("service node ID = %q, want exact path value", updater.nodeID)
+	}
+	alias := "body-alias"
+	host := "body.example"
+	sshPort := 2222
+	credentialID := "body-credential"
+	wantPatch := domainnodes.UpdateNodePatch{
+		Alias:        &alias,
+		Host:         &host,
+		SSHPort:      &sshPort,
+		CredentialID: &credentialID,
+	}
+	if !reflect.DeepEqual(updater.patch, wantPatch) {
+		t.Fatalf("service patch = %#v, want %#v", updater.patch, wantPatch)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d; body=%s", rec.Code, http.StatusOK, rec.Body.String())
+	}
+	if got := rec.Header().Get(common.RequestIDHeader); got != "node-update-request" {
+		t.Fatalf("request ID header = %q, want node-update-request", got)
+	}
+	var envelope struct {
+		OK        bool             `json:"ok"`
+		RequestID string           `json:"request_id"`
+		Data      domainnodes.Node `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode success envelope: %v; body=%s", err, rec.Body.String())
+	}
+	if !envelope.OK || envelope.RequestID != "node-update-request" || !reflect.DeepEqual(envelope.Data, want) {
+		t.Fatalf("success envelope = %#v, want exact returned Node %#v", envelope, want)
+	}
+}
+
 func TestHandleCreateNodeBadJSONDoesNotCallService(t *testing.T) {
 	creator := &recordingNodeCreator{}
 	h := httpnodes.NewCreateHandler(creator)
@@ -526,6 +591,15 @@ type recordingNodeListReader struct {
 	filter    domainnodes.NodeFilter
 }
 
+type recordingNodeUpdater struct {
+	updated domainnodes.Node
+	err     error
+	calls   int
+	ctx     context.Context
+	nodeID  string
+	patch   domainnodes.UpdateNodePatch
+}
+
 type recordingNodeSSHTester struct {
 	result domainnodes.SSHTestResult
 	err    error
@@ -562,6 +636,17 @@ func (r *recordingNodeListReader) ListNodes(ctx context.Context, filter domainno
 		return nil, r.err
 	}
 	return r.summaries, nil
+}
+
+func (u *recordingNodeUpdater) UpdateNode(ctx context.Context, nodeID string, patch domainnodes.UpdateNodePatch) (domainnodes.Node, error) {
+	u.calls++
+	u.ctx = ctx
+	u.nodeID = nodeID
+	u.patch = patch
+	if u.err != nil {
+		return domainnodes.Node{}, u.err
+	}
+	return u.updated, nil
 }
 
 type brokenResponseWriter struct{}

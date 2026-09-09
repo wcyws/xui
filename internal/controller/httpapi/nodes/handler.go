@@ -19,6 +19,8 @@ const (
 	operationCreate      = "httpapi.nodes.HandleCreateNode"
 	eventNodeList        = "API_NODE_LIST"
 	operationList        = "httpapi.nodes.HandleListNodes"
+	eventNodeUpdate      = "API_NODE_UPDATE"
+	operationUpdate      = "httpapi.nodes.HandleUpdateNode"
 	eventNodeSSHTest     = "API_NODE_SSH_TEST"
 	operationNodeSSHTest = "httpapi.nodes.HandleTestNodeSSH"
 )
@@ -37,6 +39,13 @@ type NodeListReader interface {
 	ListNodes(context.Context, domainnodes.NodeFilter) ([]domainnodes.NodeSummary, error)
 }
 
+// NodeUpdater is the narrow C03-F02 seam consumed by this handler. The HTTP
+// adapter does not know about repositories, databases, transactions, or Node
+// connection cleanup details.
+type NodeUpdater interface {
+	UpdateNode(context.Context, string, domainnodes.UpdateNodePatch) (domainnodes.Node, error)
+}
+
 // NodeSSHTester is the narrow C03-F06 seam consumed by this handler. The HTTP
 // adapter does not know about persistence, credentials, host keys, or SSH
 // transport details.
@@ -51,6 +60,15 @@ type CreateNodeRequest struct {
 	Host       string `json:"host"`
 	Port       int    `json:"port"`
 	Credential string `json:"credential"`
+}
+
+// UpdateNodeRequest is the HTTP body contract for C02-F11. Pointer fields
+// preserve missing-field presence for the domain patch.
+type UpdateNodeRequest struct {
+	Alias        *string `json:"alias"`
+	Host         *string `json:"host"`
+	SSHPort      *int    `json:"ssh_port"`
+	CredentialID *string `json:"credential_id"`
 }
 
 // NodeSSHTestResponse is the safe HTTP DTO for C02-F13. The command outputs
@@ -82,8 +100,10 @@ type NodeSummaryResponse struct {
 type Handler struct {
 	creator      NodeCreator
 	listReader   NodeListReader
+	updater      NodeUpdater
 	sshTester    NodeSSHTester
 	serveList    bool
+	serveUpdate  bool
 	serveSSHTest bool
 }
 
@@ -97,6 +117,12 @@ func NewCreateHandler(creator NodeCreator) *Handler {
 // a database, create a repository, or register a route.
 func NewListHandler(reader NodeListReader) *Handler {
 	return &Handler{listReader: reader, serveList: true}
+}
+
+// NewUpdateHandler binds the existing C03-F02 Node updater. It does not open
+// a database, create a repository, or register a route.
+func NewUpdateHandler(updater NodeUpdater) *Handler {
+	return &Handler{updater: updater, serveUpdate: true}
 }
 
 // NewTestSSHHandler binds the existing C03-F06 Node SSH tester. It does not
@@ -113,11 +139,52 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case h != nil && h.serveSSHTest:
 		_ = h.HandleTestNodeSSH(w, r)
+	case h != nil && h.serveUpdate:
+		_ = h.HandleUpdateNode(w, r)
 	case h != nil && h.serveList:
 		_ = h.HandleListNodes(w, r)
 	default:
 		_ = h.HandleCreateNode(w, r)
 	}
+}
+
+// HandleUpdateNode implements C02-F11 for PATCH /api/v1/nodes/{id}. It
+// decodes the four presence-aware request fields, passes the exact request
+// context and path value to C03-F02, and emits the complete persisted Node.
+// Decode, updater, and writer failures remain observable, with errors.Join
+// preserving both causes when a response write also fails.
+func (h *Handler) HandleUpdateNode(w http.ResponseWriter, r *http.Request) error {
+	if isNilLike(w) {
+		return errors.New("node HTTP response writer is unavailable")
+	}
+	if r == nil {
+		return errors.New("node HTTP request is unavailable")
+	}
+
+	ctx := r.Context()
+	if h == nil || isNilLike(h.updater) {
+		dependencyErr := nodeUpdateHandlerError()
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domainnodes.Node](dependencyErr))
+		return joinErrors(dependencyErr, writeErr)
+	}
+
+	var request UpdateNodeRequest
+	if decodeErr := common.DecodeJSON(r, &request); decodeErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domainnodes.Node](decodeErr))
+		return joinErrors(decodeErr, writeErr)
+	}
+
+	updated, updateErr := h.updater.UpdateNode(ctx, r.PathValue("id"), domainnodes.UpdateNodePatch{
+		Alias:        request.Alias,
+		Host:         request.Host,
+		SSHPort:      request.SSHPort,
+		CredentialID: request.CredentialID,
+	})
+	if updateErr != nil {
+		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domainnodes.Node](updateErr))
+		return joinErrors(updateErr, writeErr)
+	}
+	return common.WriteAPIResultContext(w, ctx, result.Ok(updated))
 }
 
 // HandleCreateNode implements C02-F09. It decodes the four request fields
@@ -256,6 +323,15 @@ func nodeListHandlerError() error {
 		WithOp(operationList).
 		WithContext(
 			"event", eventNodeList,
+			"phase", "dependencies",
+		)
+}
+
+func nodeUpdateHandlerError() error {
+	return derrors.New(derrors.CodeUnavailable, "node update HTTP handler is unavailable").
+		WithOp(operationUpdate).
+		WithContext(
+			"event", eventNodeUpdate,
 			"phase", "dependencies",
 		)
 }
