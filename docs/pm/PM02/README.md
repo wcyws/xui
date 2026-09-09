@@ -5,14 +5,7 @@
 [`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
 其中旧启动提示和状态不再执行。
 
-GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前唯一任务是
-`C02-F11 HandleUpdateNode(w,r)`：Function Issue [#1131](https://github.com/wcyws/xui/issues/1131)，
-分支 `pm02/c02-f11-handle-update-node`，基线 `4c37e8552e43c5a53bed1475d4f8780e34595b3f`；唯一正式
-Worker Session `01a0852a-96a8-7eb1-8f6a-bdd45ad78b49` 正在独立 worktree
-`/root/.codex/worktrees/28dc/xui` 等待合并；唯一普通产品 PR
-[#1132](https://github.com/wcyws/xui/pull/1132) 已由 PM 验收 product head
-`38a9e75cf14128d011d25e19edce1698dc07a175`，无 blocker 或授权债。冻结合同与证据见
-[`workers/C02-F11.md`](workers/C02-F11.md)。
+GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无 Active Worker。
 
 ## 负责
 
@@ -36,7 +29,11 @@ Worker Session `01a0852a-96a8-7eb1-8f6a-bdd45ad78b49` 正在独立 worktree
   [#1125](https://github.com/wcyws/xui/issues/1125)、PR [#1126](https://github.com/wcyws/xui/pull/1126) 与
   [`workers/C03-F02.md`](workers/C03-F02.md) 交付公开 service seam：四字段 presence patch 固定执行
   Get → merge → Update → conditional CloseConnection，只在连接字段实际变化且持久化成功后清理；close 失败
-  保持 persisted success 并记录安全 warning。真实 SQLite reopen 已验证；HTTP consumer C02-F11 尚未实现。
+  保持 persisted success 并记录安全 warning。`C02-F11 HandleUpdateNode` 已由 Function Issue
+  [#1131](https://github.com/wcyws/xui/issues/1131)、PR [#1132](https://github.com/wcyws/xui/pull/1132) 与
+  [`workers/C02-F11.md`](workers/C02-F11.md) 接入 production `PATCH /api/v1/nodes/{id}`：只接受
+  `alias`、`host`、`ssh_port`、`credential_id` presence 字段，区分 missing 与 explicit null，并贯通统一
+  envelope、router、真实 C03-F02、SQLite 与 conditional pooled-connection cleanup。
 - `C03-F05 ListNodes(filter)` 由 Function Issue [#1001](https://github.com/wcyws/xui/issues/1001) 与 PR
   [#1002](https://github.com/wcyws/xui/pull/1002) 交付。`NodeListReader.ListNodes` 恰好一次消费真实 C01-F10
   `Repository.List`，保持 ID 升序、非 nil 空列表与 exact provider error/cancel，返回只含 7 个 persisted Node
