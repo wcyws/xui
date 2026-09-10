@@ -292,6 +292,25 @@ try {
   ]);
   assertOneBodylessTaskGet();
 
+  const queuedTask = {
+    id: 'task-queued-1',
+    kind: 'node_provision',
+    node_id: 'node-alpha',
+    status: 'queued',
+    phase: '',
+    progress: 0,
+    payload: { requested_by: 'test' },
+    created_at: timestamp,
+    updated_at: timestamp,
+  };
+  setFetch({ ok: true, request_id: 'req-tasks-queued', data: [queuedTask] });
+  result = await restApiClient.listTaskRecords();
+  assert.deepEqual(result, {
+    ok: true,
+    value: [queuedTask],
+  });
+  assertOneBodylessTaskGet();
+
   setFetch({
     ok: false,
     request_id: 'req-tasks-backend',

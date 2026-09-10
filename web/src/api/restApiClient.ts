@@ -213,7 +213,7 @@ function parseTaskRecord(value: unknown): TaskRecord | null {
     !isNonEmptyString(value.kind) ||
     (value.node_id !== null && !isNonEmptyString(value.node_id)) ||
     !isNonEmptyString(value.status) ||
-    !isNonEmptyString(value.phase) ||
+    typeof value.phase !== 'string' ||
     typeof value.progress !== 'number' ||
     !Number.isInteger(value.progress) ||
     !Object.prototype.hasOwnProperty.call(value, 'payload') ||

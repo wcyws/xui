@@ -90,6 +90,10 @@ root capability、filesystem/approval、cwd/独立 worktree、branch/clean、HEA
   `GET /api/v1/tasks?limit=20`; the existing rich `listTasks()` path remains
   unchanged for Deployments/Dashboard/Xray consumers. The added API method is
   the minimum shared seam needed to keep those semantics separate.
+- PM16 repair on the same Worker/PR: the REST contract now includes a queued
+  record with `phase: ""`. RED reproduced `invalid_response`; the GREEN fix
+  changes only the phase check to require a string while allowing empty phase.
+  No unrelated wire validation or provider behavior changed.
 - Validation: fresh `npm ci`; `npm run typecheck`; `npm run build` (61 modules);
   `node web/tests/restApiClient.contract.test.mjs`; `node
   web/tests/SystemPage.component.test.mjs`; `node
