@@ -66,6 +66,23 @@ export interface Task {
 }
 
 /**
+ * The nine-field wire record returned by the production recent-task route.
+ * This deliberately remains separate from the rich Task used by the existing
+ * mock, Dashboard, Deployments, and Xray views.
+ */
+export interface TaskRecord {
+  id: string;
+  kind: string;
+  node_id: string | null;
+  status: string;
+  phase: string;
+  progress: number;
+  payload: unknown;
+  created_at: string;
+  updated_at: string;
+}
+
+/**
  * The seven persisted fields returned by the production node-list route.
  * Status, health, and Xray data belong to richer detail/mock views and are not
  * part of this list DTO.
