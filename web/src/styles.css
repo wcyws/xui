@@ -217,7 +217,8 @@ a:hover {
 /* Tables */
 .node-table,
 .config-table,
-.kernel-table {
+.kernel-table,
+.task-table {
   width: 100%;
   border-collapse: collapse;
   background: var(--panel);
@@ -230,14 +231,17 @@ a:hover {
 .config-table th,
 .config-table td,
 .kernel-table th,
-.kernel-table td {
+.kernel-table td,
+.task-table th,
+.task-table td {
   text-align: left;
   padding: 9px 12px;
   border-bottom: 1px solid var(--border);
 }
 .node-table th,
 .config-table th,
-.kernel-table th {
+.kernel-table th,
+.task-table th {
   background: var(--panel-2);
   font-size: 12px;
   text-transform: uppercase;
@@ -246,7 +250,8 @@ a:hover {
 }
 .node-table tr:last-child td,
 .config-table tr:last-child td,
-.kernel-table tr:last-child td {
+.kernel-table tr:last-child td,
+.task-table tr:last-child td {
   border-bottom: none;
 }
 
@@ -259,6 +264,35 @@ a:hover {
 .link-button:hover {
   border-color: var(--accent);
   text-decoration: none;
+}
+
+.task-table__id {
+  font-family: var(--mono);
+}
+
+.task-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100%);
+  overflow: auto;
+  padding: 24px;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 28px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.task-details dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.task-payload {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 12px;
 }
 
 /* kv list */

@@ -9,6 +9,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
+  TaskRecord,
   XrayConfigSnapshot,
 } from '../api';
 import type { KernelPackage } from '../api/types';
@@ -65,4 +66,9 @@ export function useXrayConfig(nodeId: string | undefined) {
 export function useTasks() {
   const client = useApiClient();
   return useAsync<Task[]>(client, (c) => c.listTasks(), []);
+}
+
+export function useTaskRecords(refreshKey = 0) {
+  const client = useApiClient();
+  return useAsync<TaskRecord[]>(client, (c) => c.listTaskRecords(), [refreshKey]);
 }
