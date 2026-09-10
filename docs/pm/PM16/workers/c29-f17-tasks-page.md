@@ -97,5 +97,7 @@ root capability、filesystem/approval、cwd/独立 worktree、branch/clean、HEA
 - Production has no mock fallback, no pagination control, and no synthesized
   target/global/percentage/phases/logs/canceled fields. Provider/backend,
   Dashboard, Deployments, schema, and Go paths were not changed.
-- PR: pending creation; merge intentionally not performed. Remaining debt:
-  none.
+- PR: [#1140](https://github.com/wcyws/xui/pull/1140), target `main`,
+  associates #1138 and #5. Exact Ready head before this final PR-link-only
+  evidence update: `b73c1144062af652583b9c08b41938bfb3929cee`; merge
+  intentionally not performed. Remaining debt: none.
