@@ -59,4 +59,43 @@ root capability、filesystem/approval、cwd/独立 worktree、branch/clean、HEA
 
 ## Handoff evidence
 
-Pending Worker implementation.
+- Formal Worker Session: `01a08bd3-b274-7322-97fc-dd7ee28f3be8` (`gpt-5.6-luna/max`).
+- Fresh implementation gate: after `git fetch origin`, `HEAD` and
+  `origin/pm16/c29-f17-tasks-page` were both
+  `7d72f7026e411bd6382c39faa749c5efd7a15e15`, with
+  `475b92ab462b30a25b079b42bd1d51684dbec574` as an ancestor. The PM-owned
+  Active Worker README commit was preserved; the Worker did not modify that file.
+- Worker implementation commits: `99bbf0a` (REST consumer) and `b066fd7`
+  (TasksPage view, hook, route, navigation, styles, and component test).
+- Actual Worker paths: `web/src/api/ApiClient.ts`, `web/src/api/index.ts`,
+  `web/src/api/mockApiClient.ts`, `web/src/api/restApiClient.ts`,
+  `web/src/api/types.ts`, `web/src/api/unavailableApiClient.ts`,
+  `web/src/hooks/useApiData.ts`, `web/src/pages/TasksPage.tsx`,
+  `web/src/pages/index.ts`, `web/src/App.tsx`, `web/src/AppShell.tsx`,
+  `web/src/styles.css`, `web/tests/restApiClient.contract.test.mjs`, and
+  `web/tests/TasksPage.component.test.mjs`, plus the test-only
+  `web/package.json` and `web/package-lock.json` React renderer dependency.
+- RED → GREEN:
+  1. REST contract RED was `restApiClient.listTaskRecords is not a function`;
+     GREEN proves the exact `GET /api/v1/tasks?limit=20`, nine-field output,
+     opaque payload, backend error, and network failure.
+  2. Public view RED was the missing `TasksPage.tsx` module; GREEN proves the
+    required eight-field list order, loading, failure, detail drawer, null
+    node display, raw integer progress, and opaque payload. A public
+    `TasksPage` integration path then proves failure → public Refresh →
+    successful recovery through `useTaskRecords`; Refresh increments the hook
+    dependency key and clears selection.
+- Call/data flow: `/tasks` → `TasksPage` → `useTaskRecords(refreshKey)` →
+  `ApiClient.listTaskRecords()` → `restApiClient` → same-origin provider
+  `GET /api/v1/tasks?limit=20`; the existing rich `listTasks()` path remains
+  unchanged for Deployments/Dashboard/Xray consumers. The added API method is
+  the minimum shared seam needed to keep those semantics separate.
+- Validation: fresh `npm ci`; `npm run typecheck`; `npm run build` (61 modules);
+  `node web/tests/restApiClient.contract.test.mjs`; `node
+  web/tests/SystemPage.component.test.mjs`; `node
+  web/tests/TasksPage.component.test.mjs`; and `git diff --check` all pass.
+- Production has no mock fallback, no pagination control, and no synthesized
+  target/global/percentage/phases/logs/canceled fields. Provider/backend,
+  Dashboard, Deployments, schema, and Go paths were not changed.
+- PR: pending creation; merge intentionally not performed. Remaining debt:
+  none.
