@@ -1012,11 +1012,11 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和
+  outcome: 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及 Tasks、部署、统计、证书、系统和
     DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
   wave: Wave 1 foundation; Wave 3-5 features
-  function_count: 16
-  function_points: 38
+  function_count: 17
+  function_points: 40
   function_ids_by_module:
     C29:
     - C29-F01
@@ -1035,6 +1035,7 @@
     - C29-F14
     - C29-F15
     - C29-F16
+    - C29-F17
   owned_paths:
   - web
   - web/src/app
@@ -1046,6 +1047,7 @@
   - web/src/features/templates
   - web/src/features/export
   - web/src/features/deployments
+  - web/src/features/tasks
   - web/src/features/statistics
   - web/src/features/certificates
   - web/src/features/system
