@@ -19,10 +19,12 @@
   production 九字段、固定最近 20 条，不扩写 Dashboard/Deployments，不伪造 phases/logs；合同与 catalog 已由
   PR #1136 合入 `main`。
 - PM16 `01a08bcc-28c9-7ba0-a795-a4288ec5cf0c` 已创建唯一 C29-F17 Issue #1138 与唯一 Worker
-  `01a08bd3-b274-7322-97fc-dd7ee28f3be8`；Worker 已完成实现与验证，PM 正在 branch
-  `pm16/c29-f17-tasks-page` 上进行 code-review/PR handoff。当前 Supervisor 自检发现工具参数语法
-  漂移，已冻结新增调度并触发正式换届；继任者 fresh 接管后归档前任并继续监控现有 PM16，不得重复创建
-  PM/Worker，不等待用户再次发送“继续”。
+  `01a08bd3-b274-7322-97fc-dd7ee28f3be8`；Worker 已完成主实现，PM 在唯一 PR #1140 / branch
+  `pm16/c29-f17-tasks-page` 上补齐 public Refresh 恢复测试并继续 review/merge/closeout。Supervisor
+  `01a08bea-4838-7f93-a797-eaa3356e5271` 已从 `49bc6971e68036a38579bdfa7054cf21ce5aace5` fresh
+  接管并归档前任，但 Active gate 中再次发现明确工具参数语法漂移，已冻结新增调度并触发正式换届；继任者
+  fresh 接管后归档本 Supervisor，继续监控现有 PM16，不得重复创建 PM/Worker，也不得等待用户再次发送
+  “继续”。
 - 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
   本页直接派发旧建议。
 - Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按

@@ -12,14 +12,18 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
   `C29-F17 → C02-F76`；产品合同只见 [`PRODUCT.md`](PRODUCT.md#task-列表-api-ownership)。
 - PM16 正式 Session `01a08bcc-28c9-7ba0-a795-a4288ec5cf0c` 已从
   `475b92ab462b30a25b079b42bd1d51684dbec574` 启动唯一 C29-F17 生命周期，Function Issue 为 #1138；其唯一
-  Worker `01a08bd3-b274-7322-97fc-dd7ee28f3be8` 已完成实现与全量验证，正在 PM code-review/PR handoff；唯一
-  branch 为 `pm16/c29-f17-tasks-page`。当前 Supervisor 自检发现工具参数语法漂移，已冻结
-  新增调度并触发正式换届；PM16/Worker 不被中断，继任 Supervisor fresh 接管后继续高层监控同一链并归档前任。
+  Worker `01a08bd3-b274-7322-97fc-dd7ee28f3be8` 已完成主实现，PM 正在唯一 PR #1140 / branch
+  `pm16/c29-f17-tasks-page` 上补齐 public Refresh 恢复测试并继续 review/merge/closeout。Supervisor
+  `01a08bea-4838-7f93-a797-eaa3356e5271` 已在 fresh `main/origin/main=49bc6971e68036a38579bdfa7054cf21ce5aace5`
+  接管并归档前任；其 Active gate 中再次发现明确工具参数语法漂移，已冻结新增调度并触发正式换届。
+  PM16/Worker 不被中断，继任 Supervisor fresh 接管后继续高层监控同一链并归档本 Supervisor。
 
 ## 当前 blocker 与下一步
 
 - 继任 Supervisor fresh 核验 `main/origin/main`、Role、GitHub、code、catalog 与 Zcode 后，继续等待现有 PM16
-  最终短证据包；不得重复创建 PM/Worker，也不得越级联系 Worker。PM16 负责沿 `C29-F17 → C02-F76` 完成
+  最终短证据包；不得重复创建 PM/Worker，也不得越级联系 Worker。换届时 fresh Zcode 四执行态均为 0，
+  Reserve #287/#288/#289/#291/#292 仍未因 C29-F17 解锁，结论为
+  `none(C29-F17 未触发既有 Reserve，且无公开执行队列)`。PM16 负责沿 `C29-F17 → C02-F76` 完成
   production REST consumer、独立 `/tasks` 页面、review/返修/merge/closeout。C29-F01/C29-F10 不扩写。
 - 当前不缺用户裁决。每次调度仍须 fresh 核验 Role、Git/GitHub、代码、catalog 与 Zcode，不能从本页快照推断
   Active lifecycle 或外部 ownership。
