@@ -34,7 +34,7 @@ HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名
 Role 都只使用其当前 Linux 用户自己的环境并具备所需权限，不借用或混用其他用户环境。
 
 索引目标只在当前任务相关、摘要不足、追溯明确证据或解决事实冲突时精确读取；禁止默认通读历史、
-`docs/` 或 544 个 active Function。启动后的 Role/Session、职责、并发和交付规则统一以
+`docs/` 或 545 个 active Function。启动后的 Role/Session、职责、并发和交付规则统一以
 [`core/DELIVERY.md`](core/DELIVERY.md) 为准，GitHub 生命周期以 [`core/GITHUB.md`](core/GITHUB.md) 为准。
 
 ## 权威顺序
@@ -75,7 +75,7 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
 - `routes/`：角色入口。
 - `pm/`：18 个领域工作包；在 `pm/` 目录中，每个 PM 默认只读自己的 README。
   `workers/` 下已收口的任务文件只是实现证据，其中旧启动提示、状态和流程不再执行；新任务只认本入口。
-- `catalog/`：544 个 active Function ID、调用关系、PM ownership 和 Reference Manifest，供 Reviewer/PM 按需查询。
+- `catalog/`：545 个 active Function ID、调用关系、PM ownership 和 Reference Manifest，供 Reviewer/PM 按需查询。
 - `source/planning_v2.0/`：旧规划中仍有查阅价值的产品和函数细节，不是执行规则，不进入默认上下文。
 - `archive/`：已经落实但仍需追溯当时裁决或证据的历史；完全作废且无追溯价值的内容直接删除。需要历史
   时才通过 [`archive/README.md`](archive/README.md) 精确查找，任何 Role 都不得在默认 intake 中读取。
