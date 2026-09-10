@@ -7,7 +7,9 @@
 ## Current
 
 - Active task：[C29-F17 `TasksPage()` #1138](https://github.com/wcyws/xui/issues/1138)；基线
-  `475b92ab462b30a25b079b42bd1d51684dbec574` (`origin/main`)；唯一正式 Worker 尚未创建。
+  `475b92ab462b30a25b079b42bd1d51684dbec574` (`origin/main`)；唯一正式 Worker
+  `01a08bd3-b274-7322-97fc-dd7ee28f3be8` (`gpt-5.6-luna/max`) 已通过 fresh gate，在独立 worktree
+  `/root/.codex/worktrees/224c/xui` 实现唯一分支 `pm16/c29-f17-tasks-page`。
 - 实现边界：仅在 `web/` 既有 app/router/API/types/tasks 页面与最小样式、测试、package seam 内实现独立
   `/tasks` production consumer，并维护本 README 与唯一 Worker task 文件；不修改 backend、C02-F76、
   Dashboard 或 Deployments 产品语义。
