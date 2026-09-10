@@ -33,8 +33,12 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 - Task 历史列表通过 PM00 owning 的通用 Task-list HTTP API 对外提供，Dashboard 和后续其他页面复用该接口；
   不为 Dashboard 另建一套 recent-tasks 专用 endpoint。
-- 通用 API 消费既有 C06-F09/C01-F34 列表链和 C28-F04 的最近任务截取能力；具体 wire 参数由实现沿现有
-  Task filter、HTTP 错误和状态映射合同收敛，不扩大 Task lifecycle。
+- 通用 API 消费既有 C06-F09/C01-F34 列表链和 C28-F04 的最近任务截取能力；PM16 `C29-F17 TasksPage()`
+  通过独立 `/tasks` 页面固定请求 `GET /api/v1/tasks?limit=20`，不把通用 Task 历史混入 Deployments。
+- 主列表按 wire 原值展示 `kind`、`node_id`（`null` 显示 `—`）、`status`、`phase`、`progress` 原始整数、
+  `updated_at`、`created_at` 和 `id`；详情抽屉展示完整九字段，`payload` 只作为 opaque JSON 展示。
+- 不从 Task wire 合成 `target`/`global`、百分比、phases、logs 或 `canceled`。首版没有分页器；未来真实分页
+  必须先由后端新增 `items` 加 `cursor`/`has_more` 合同，前端不得从固定 20 条结果伪造分页。
 - C28-F01/C02-F58 继续只提供 persisted Snapshot readiness summary，不加入 Task 数据。
 
 ## Node 修改合同
