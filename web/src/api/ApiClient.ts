@@ -20,6 +20,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
+  TaskRecord,
   TaskLogEntry,
   XrayConfigSnapshot,
 } from './types';
@@ -45,6 +46,8 @@ export interface ApiClient {
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
 
   // --- Tasks ---
+  /** Read-only nine-field records for the independent Tasks page. */
+  listTaskRecords(): Promise<Result<TaskRecord[]>>;
   listTasks(): Promise<Result<Task[]>>;
   getTask(id: string): Promise<Result<Task>>;
   /** Subscribe to observable Task updates. Returns an unsubscribe function. */

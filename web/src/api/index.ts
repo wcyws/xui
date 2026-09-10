@@ -24,6 +24,7 @@ export type {
   NodeSummary,
   OutboundSummary,
   Task,
+  TaskRecord,
   TaskKind,
   TaskLogEntry,
   TaskPhase,

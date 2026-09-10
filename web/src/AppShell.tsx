@@ -18,6 +18,7 @@ const NAV_ITEMS: { to: string; label: string }[] = [
   { to: '/templates', label: 'Templates' },
   { to: '/export', label: 'Export' },
   { to: '/deployments', label: 'Deployments' },
+  { to: '/tasks', label: 'Tasks' },
   { to: '/statistics', label: 'Statistics' },
   { to: '/certificates', label: 'Certificates' },
   { to: '/system', label: 'System' },

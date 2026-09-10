@@ -16,11 +16,13 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
+  TaskRecord,
   XrayConfigSnapshot,
 } from './types';
 
 const DASHBOARD_SUMMARY_PATH = '/api/v1/dashboard/summary';
 const NODES_PATH = '/api/v1/nodes';
+const TASKS_PATH = '/api/v1/tasks?limit=20';
 const KERNELS_PATH = (nodeId: string) =>
   `/api/v1/nodes/${encodeURIComponent(nodeId)}/system/kernels`;
 const RFC3339 = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/;
@@ -200,6 +202,55 @@ function kernelListInvalidResponse(): Result<never> {
   return err('fetch', 'invalid_response', 'Kernel list response is invalid');
 }
 
+function taskListInvalidResponse(): Result<never> {
+  return err('fetch', 'invalid_response', 'Task list response is invalid');
+}
+
+function parseTaskRecord(value: unknown): TaskRecord | null {
+  if (!isObject(value)) return null;
+  if (
+    !isNonEmptyString(value.id) ||
+    !isNonEmptyString(value.kind) ||
+    (value.node_id !== null && !isNonEmptyString(value.node_id)) ||
+    !isNonEmptyString(value.status) ||
+    typeof value.phase !== 'string' ||
+    typeof value.progress !== 'number' ||
+    !Number.isInteger(value.progress) ||
+    !Object.prototype.hasOwnProperty.call(value, 'payload') ||
+    !isTimestamp(value.created_at) ||
+    !isTimestamp(value.updated_at)
+  ) {
+    return null;
+  }
+
+  return {
+    id: value.id,
+    kind: value.kind,
+    node_id: value.node_id,
+    status: value.status,
+    phase: value.phase,
+    progress: value.progress,
+    payload: value.payload,
+    created_at: value.created_at,
+    updated_at: value.updated_at,
+  };
+}
+
+function parseTaskList(body: unknown): TaskRecord[] | null {
+  if (!isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id)) {
+    return null;
+  }
+  if (!Array.isArray(body.data)) return null;
+
+  const tasks: TaskRecord[] = [];
+  for (const row of body.data) {
+    const task = parseTaskRecord(row);
+    if (!task) return null;
+    tasks.push(task);
+  }
+  return tasks;
+}
+
 function dashboardUnavailable(
   cause: 'unreachable' | 'invalid_response',
 ): Result<never> {
@@ -286,6 +337,29 @@ class RestApiClient implements ApiClient {
     if (response.status !== 200) return kernelListInvalidResponse();
     const kernels = parseKernelList(body);
     return kernels ? ok(kernels) : kernelListInvalidResponse();
+  }
+
+  async listTaskRecords(): Promise<Result<TaskRecord[]>> {
+    let response: Response;
+    try {
+      response = await fetch(TASKS_PATH, { method: 'GET' });
+    } catch {
+      return err('network', 'unreachable', 'Task list request is unreachable');
+    }
+
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      return taskListInvalidResponse();
+    }
+
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+
+    if (response.status !== 200) return taskListInvalidResponse();
+    const tasks = parseTaskList(body);
+    return tasks ? ok(tasks) : taskListInvalidResponse();
   }
 
   getNode(id: string): Promise<Result<NodeDetail>> {

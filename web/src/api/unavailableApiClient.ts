@@ -14,6 +14,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
+  TaskRecord,
   XrayConfigSnapshot,
 } from './types';
 
@@ -42,6 +43,10 @@ class UnavailableApiClient implements ApiClient {
   }
 
   getXrayConfig(_nodeId: string): Promise<Result<XrayConfigSnapshot>> {
+    return unavailable();
+  }
+
+  listTaskRecords(): Promise<Result<TaskRecord[]>> {
     return unavailable();
   }
 

@@ -54,6 +54,14 @@ try {
     assert.equal(Object.hasOwn(calls[0][1], 'body'), false);
   };
 
+  const assertOneBodylessTaskGet = () => {
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][0], '/api/v1/tasks?limit=20');
+    assert.deepEqual(calls[0][1], { method: 'GET' });
+    assert.equal(new URL(calls[0][0], 'http://same-origin').search, '?limit=20');
+    assert.equal(Object.hasOwn(calls[0][1], 'body'), false);
+  };
+
   setFetch({
     ok: true,
     request_id: 'req-success',
@@ -240,6 +248,98 @@ try {
     },
   });
   assertOneBodylessKernelGet('/api/v1/nodes/node-network/system/kernels');
+
+  const task = {
+    id: 'task-opaque-1',
+    kind: 'node_provision',
+    node_id: null,
+    status: 'running',
+    phase: 'apply',
+    progress: 37,
+    payload: { target: 'must-stay-opaque', nested: { value: true } },
+    created_at: timestamp,
+    updated_at: timestamp,
+    ignored: 'not part of the contract',
+  };
+  setFetch({ ok: true, request_id: 'req-tasks', data: [task] });
+  result = await restApiClient.listTaskRecords();
+  assert.deepEqual(result, {
+    ok: true,
+    value: [
+      {
+        id: 'task-opaque-1',
+        kind: 'node_provision',
+        node_id: null,
+        status: 'running',
+        phase: 'apply',
+        progress: 37,
+        payload: { target: 'must-stay-opaque', nested: { value: true } },
+        created_at: timestamp,
+        updated_at: timestamp,
+      },
+    ],
+  });
+  assert.deepEqual(Object.keys(result.value[0]), [
+    'id',
+    'kind',
+    'node_id',
+    'status',
+    'phase',
+    'progress',
+    'payload',
+    'created_at',
+    'updated_at',
+  ]);
+  assertOneBodylessTaskGet();
+
+  const queuedTask = {
+    id: 'task-queued-1',
+    kind: 'node_provision',
+    node_id: 'node-alpha',
+    status: 'queued',
+    phase: '',
+    progress: 0,
+    payload: { requested_by: 'test' },
+    created_at: timestamp,
+    updated_at: timestamp,
+  };
+  setFetch({ ok: true, request_id: 'req-tasks-queued', data: [queuedTask] });
+  result = await restApiClient.listTaskRecords();
+  assert.deepEqual(result, {
+    ok: true,
+    value: [queuedTask],
+  });
+  assertOneBodylessTaskGet();
+
+  setFetch({
+    ok: false,
+    request_id: 'req-tasks-backend',
+    error: { code: 'TASK_LIST_FAILED', message: 'task read failed' },
+  }, 503);
+  result = await restApiClient.listTaskRecords();
+  assert.deepEqual(result, {
+    ok: false,
+    error: {
+      phase: 'fetch',
+      cause: 'backend_error',
+      message: 'task read failed',
+      code: 'TASK_LIST_FAILED',
+      requestId: 'req-tasks-backend',
+    },
+  });
+  assertOneBodylessTaskGet();
+
+  setFetch(null, 200, true);
+  result = await restApiClient.listTaskRecords();
+  assert.deepEqual(result, {
+    ok: false,
+    error: {
+      phase: 'network',
+      cause: 'unreachable',
+      message: 'Task list request is unreachable',
+    },
+  });
+  assertOneBodylessTaskGet();
 
   console.log('restApiClient contract test: PASS');
 } finally {

@@ -31,6 +31,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
+  TaskRecord,
   TaskLogEntry,
   XrayConfigSnapshot,
 } from './types';
@@ -183,6 +184,15 @@ class MockApiClient implements ApiClient {
     const cfg = mockXrayConfigs[nodeId];
     if (!cfg) return notFound(nodeId, 'Xray config for node');
     return ok(clone(cfg));
+  }
+
+  async listTaskRecords(): Promise<Result<TaskRecord[]>> {
+    await delay(READ_LATENCY_MS);
+    return err(
+      'network',
+      'unreachable',
+      'Task records are not available from the explicit rich-task mock.',
+    );
   }
 
   async listTasks(): Promise<Result<Task[]>> {
