@@ -18,8 +18,11 @@
   收敛的问题先交给用户设计。fresh Reviewer 已据此唯一确定 PM16 `C29-F17 TasksPage()`：独立 `/tasks`、
   production 九字段、固定最近 20 条，不扩写 Dashboard/Deployments，不伪造 phases/logs；合同与 catalog 已由
   PR #1136 合入 `main`。
-- 当前 Supervisor 已因连续工具参数漂移触发正式换届并冻结新调度；无 PM/Worker 在途。继任者 fresh 接管后
-  归档前任并直接创建 PM16 推进 C29-F17，不等待用户再次发送“继续”。
+- PM16 `01a08bcc-28c9-7ba0-a795-a4288ec5cf0c` 已创建唯一 C29-F17 Issue #1138 与唯一 Worker
+  `01a08bd3-b274-7322-97fc-dd7ee28f3be8`；Worker 已完成实现与验证，PM 正在 branch
+  `pm16/c29-f17-tasks-page` 上进行 code-review/PR handoff。当前 Supervisor 自检发现工具参数语法
+  漂移，已冻结新增调度并触发正式换届；继任者 fresh 接管后归档前任并继续监控现有 PM16，不得重复创建
+  PM/Worker，不等待用户再次发送“继续”。
 - 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
   本页直接派发旧建议。
 - Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按
