@@ -8,13 +8,17 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 
 ## 当前工作锁
 
-- 当前唯一文档工作锁是 PM16 `C29-F17 TasksPage()` catalog PR；产品合同只见
-  [`PRODUCT.md`](PRODUCT.md#task-列表-api-ownership)。
+- PM16 `C29-F17 TasksPage()` 产品合同与 catalog ownership 已通过 PR #1136 合入 `main`，调用边为
+  `C29-F17 → C02-F76`；产品合同只见 [`PRODUCT.md`](PRODUCT.md#task-列表-api-ownership)。
+- 当前 Supervisor 在等待文档集成 Reviewer 返回期间连续出现工具参数漂移，已按 Supervisor route 冻结新调度并
+  触发正式换届。当前没有 PM/Worker 在途；继任 Supervisor fresh 接管后归档前任，并直接创建 PM16 推进
+  C29-F17，不等待用户再次发送“继续”。
 
 ## 当前 blocker 与下一步
 
-- catalog PR 合并前不启动实现；合并后由 Supervisor 路由 PM16，PM16 更新自己的 README 并创建唯一 Worker，
-  沿 `C29-F17 → C02-F76` 实现 production REST consumer 和独立 `/tasks` 页面。C29-F01/C29-F10 不扩写。
+- 继任 Supervisor fresh 核验 `main/origin/main`、Role、GitHub、code、catalog 与 Zcode 后创建 PM16。PM16 先更新
+  自己的 README，再创建唯一 Worker，沿 `C29-F17 → C02-F76` 实现 production REST consumer 和独立 `/tasks`
+  页面。C29-F01/C29-F10 不扩写。
 - 当前不缺用户裁决。每次调度仍须 fresh 核验 Role、Git/GitHub、代码、catalog 与 Zcode，不能从本页快照推断
   Active lifecycle 或外部 ownership。
 
