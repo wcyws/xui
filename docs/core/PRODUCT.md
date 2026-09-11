@@ -41,6 +41,17 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   必须先由后端新增 `items` 加 `cursor`/`has_more` 合同，前端不得从固定 20 条结果伪造分页。
 - C28-F01/C02-F58 继续只提供 persisted Snapshot readiness summary，不加入 Task 数据。
 
+### Dashboard persisted Snapshot readiness
+
+- `ready` 只表示至少一个已配置节点的全部必需 persisted Snapshot 都存在、仍新鲜且明确为 online/ready。
+- 全部必需节点都有 fresh Snapshot 时，任一节点明确 offline/not-ready 则返回 `not_ready`。
+- 没有配置节点、没有任何可信 Snapshot、任一必需节点缺少或快照过期/不完整、provider/read-model 失败、
+  或无法证明 provenance/freshness 时返回 `unavailable`；不得用空聚合、缓存占位或 fake success 冒充
+  `ready`。该不完整/不可信判断优先于其余节点的 online/offline 状态。
+- `source.observed_at` 使用参与本次可信聚合的最早观测时间，`generated_at` 是本次 summary 生成时间。
+- 首个实现复用 PM09 `C01-F35 SnapshotRepo.UpsertLatest` 与 `C01-F36 SnapshotRepo.GetLatest`；`C28-F01`
+  只做 readiness 聚合，PM00 production composition 注入 concrete reader，C29-F01 只消费 C02-F58 HTTP API。
+
 ## Node 修改合同
 
 - `C03-F02 UpdateNode(nodeID, patch)` 只修改 patch 中明确出现的 persisted Node 字段；未出现的字段保持不变。

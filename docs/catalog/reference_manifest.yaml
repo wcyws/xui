@@ -108,6 +108,62 @@ repositories:
     default_branch: main
     latest_seen_commit: 01ac1ca58fd21705ec50932a9f2478d4a652d540
     latest_seen_at: '2026-08-04T02:21:17Z'
+- id: xboard
+  repository: cedar2025/Xboard
+  local_path: reference_projects/cedar2025__Xboard
+  classification:
+  - focused_product_reference
+  - node_status_reference
+  users:
+  - REVIEWER
+  - PM09
+  - PM16
+  reference_scope:
+  - node last-check timestamps and online/offline freshness
+  - node status aggregation for panel display
+  excluded_scope:
+  - subscription sales and billing behavior
+  - copying its node callback topology into XUI
+  clone_when: PM09 needs source-level confirmation for node freshness or dashboard status
+  pinned_ref: master
+  pinned_commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+  license: null
+  checkout_status: not_cloned
+  last_verified: '2026-09-11'
+  verification:
+    verified_at: '2026-09-11'
+    archived: false
+    default_branch: master
+    latest_seen_commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+    latest_seen_at: '2026-09-11'
+- id: 1panel
+  repository: 1Panel-dev/1Panel
+  local_path: reference_projects/1Panel-dev__1Panel
+  classification:
+  - focused_product_reference
+  - dashboard_status_reference
+  users:
+  - REVIEWER
+  - PM09
+  - PM16
+  reference_scope:
+  - real host status APIs and dashboard refresh behavior
+  - unavailable/error behavior when current observations cannot be loaded
+  excluded_scope:
+  - container, app-store and commercial panel features
+  - treating a single-host dashboard as XUI multi-node architecture
+  clone_when: PM09 or PM16 needs source-level confirmation for truthful dashboard status
+  pinned_ref: dev-v2
+  pinned_commit: 2fcfe56a30a1c30ff29be2666dc082f5c7c61291
+  license: null
+  checkout_status: not_cloned
+  last_verified: '2026-09-11'
+  verification:
+    verified_at: '2026-09-11'
+    archived: false
+    default_branch: dev-v2
+    latest_seen_commit: 2fcfe56a30a1c30ff29be2666dc082f5c7c61291
+    latest_seen_at: '2026-09-11'
 - id: x-panel
   repository: xeefei/X-Panel
   local_path: reference_projects/xeefei__X-Panel

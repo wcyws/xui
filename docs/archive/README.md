@@ -38,6 +38,9 @@ canonical 和 fresh 事实。
   - 最新原话：[`2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md`](2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md)。
 - 2026-09-09：用户再次纠正 Supervisor 不得在阶段汇报后自动停顿或等待重复提醒。
   - 最新原话：[`2026-09-09_USER_NO_AUTOMATIC_STOP.md`](2026-09-09_USER_NO_AUTOMATIC_STOP.md)。
+- 2026-09-11：Dashboard 无可信节点快照必须为 unavailable；普通事实语义先查 Xboard、1Panel 等 Reference，
+  不把可自行收敛的小事交给用户。
+  - 最新原话：[`2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md`](2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md)。
 
 ## 已落实合同的历史证据
 

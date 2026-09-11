@@ -39,6 +39,8 @@ current catalog、fresh 代码或 Git/GitHub 事实。
 | xray-core | `XTLS/Xray-core` | Xray 协议、字段、默认值、配置校验、Stats/API、运行时和版本语义的权威来源 |
 | 3x-ui | `MHSanaei/3x-ui` | 现代 Xray 字段覆盖、配置 round-trip、Client、流量/到期、分享链接和管理 UI |
 | remnawave | `remnawave/panel` | 用户明确确认的中心化、多节点 Xray 管理架构参考：Node/Host/Client/Config、状态聚合和 Dashboard |
+| xboard | `cedar2025/Xboard` | 节点最后检查时间、在线/离线判定和面板聚合 |
+| 1panel | `1Panel-dev/1Panel` | 真实主机状态 API、Dashboard 刷新与数据不可用行为 |
 | x-panel | `xeefei/X-Panel` | 加密中转、入口/落地联动、域名、Cloudflare 和证书产品流程 |
 | xray-install | `XTLS/Xray-install` | Xray 版本、安装、升级、systemd、service user 和目录布局 |
 | lego | `go-acme/lego` | ACME、DNS Provider、签发、续签、撤销和错误分类 |
@@ -59,7 +61,7 @@ current catalog、fresh 代码或 Git/GitHub 事实。
 | PM06 | Stream/Security/Compiler | Xray-core 的最终语义；3x-ui 的现代字段呈现和 round-trip |
 | PM07 | Controller Deployment | Xray-install 的版本/目录；Xray-core 的配置测试和进程参数 |
 | PM08 | Node Xray/Slot | Xray-core 的进程/Stats/API；Xray-install 的 service/FHS；双 Slot 为 XUI 自有设计 |
-| PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui 的常用状态与统计展示 |
+| PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui/Xboard 的节点观测与过期判定；1Panel 的真实状态刷新 |
 | PM10 | Traffic/Quota | Xray-core 的 Stats；3x-ui 的流量/到期表达；Remnawave 的中心对象关系 |
 | PM11 | Relay | X-Panel 的入口/落地流程；Xray-core 的协议字段 |
 | PM12 | Domain/Certificate | lego 的 ACME/DNS；X-Panel 的产品流程；Node 自治不可删除 |
