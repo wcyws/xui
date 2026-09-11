@@ -63,6 +63,9 @@
   的 HOME、Codex HOME、认证和 token，`root` 只表示具备完整系统权限，不表示切换 Linux `root` 用户。
   token/credits/usage limit 不可用时保留原 Session，不跨用户借 token，不记项目 blocker；用户发送“继续”
   表示同一用户额度恢复，直接续跑原链。
+- 独立 worktree 边界约束项目代码、项目文档和 Git 修改；不禁止正常只读调用 worktree 外的机器级公共工具
+  或 skill。`/etc/conf/codex/skills/**` 属于全用户通用机器级 Codex 配置，可以按适用规则读取和使用；仍不
+  进入其他 Role worktree、读取其未提交 diff，或读取/修改其他用户及个人认证、token、memory 等内容。
 - 普通 Function 选择、派遣和技术执行由对应 Role 在既有合同与 ownership 内自主推进；只有真实产品方向、
   关键业务行为、范围冲突或必须由用户选择的事项才询问。
 

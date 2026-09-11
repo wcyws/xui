@@ -41,6 +41,8 @@ canonical 和 fresh 事实。
 - 2026-09-11：Dashboard 无可信节点快照必须为 unavailable；普通事实语义先查 Xboard、1Panel 等 Reference，
   不把可自行收敛的小事交给用户。
   - 最新原话：[`2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md`](2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md)。
+- 2026-09-11：独立 worktree 约束项目工作，不禁止读取 `/etc/conf/codex/skills` 等机器级公共工具。
+  - 最新原话：[`2026-09-11_USER_WORKTREE_TOOL_SCOPE.md`](2026-09-11_USER_WORKTREE_TOOL_SCOPE.md)。
 
 ## 已落实合同的历史证据
 
