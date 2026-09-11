@@ -18,15 +18,15 @@
   收敛的问题先交给用户设计。该流程确定的 PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入 `main`：独立
   `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
-- 当前 Active PM09 为 `01a08e25-8f7e-7f71-ac79-42fcba942971`，唯一 Active Worker 为
-  `01a08e35-4d62-7fe0-8854-237bb44672b5`，承接 Issue #1148 的 `C01-F35/C01-F36` Snapshot repository
-  slice；PR #1150 已 Ready，head `770d8d727f6f41f4bccf9f6289fb14f82a877c2d`，等待 PM09 fixed-head 验收、
-  合并和 lifecycle 收口。当前无 Active Reviewer；不得重复创建 PM09 或越级管理 Worker。
+- 当前无 Active Reviewer、PM 或 Worker。PM09 已通过 PR #1150/#1153 完成
+  `C01-F35/C01-F36 → C28-F01`，对应 Issue、Worker、branch 和 worktree 已收口。当前
+  Supervisor 因工具参数漂移冻结新调度，完成 current 后正式换届。
 - 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
   隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
-  1Panel 等成熟 Reference 后自行收敛，不把可验证的小事交给用户。下一步由 PM09 复用 `C01-F35/F36`
-  实现 persisted Snapshot read/write，再闭合 C28-F01；Task/C06-F09 不接回 summary。
+  1Panel 等成熟 Reference 后自行收敛，不把可验证的小事交给用户。persisted repository 与
+  C28-F01 reader 已完成；下一步由 PM00 负责 production Snapshot migration/composition injection。
+  Task/C06-F09 不接回 summary。
 - 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
   本页直接派发旧建议。
 - Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按
