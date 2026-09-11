@@ -13,6 +13,9 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
   `main` `f357e0e69997d10935886ff9e29ac3d8934e36bb`；Issue #1138 已关闭，PM/Worker、远端 branch 和临时
   worktree 已收口。调用边仍为 `C29-F17 → C02-F76`，产品合同只见
   [`PRODUCT.md`](PRODUCT.md#task-列表-api-ownership)。
+- Supervisor `01a08bf6-1d04-74c1-8043-5788ff6a6c15` 在一次 `wait_threads` 编排调用中发现明确参数/脚本
+  语法漂移，已冻结新增调度并触发正式换届；现有 Reviewer 保持 Active。继任者 fresh 接管后归档本
+  Supervisor，并继续监控同一 Reviewer，不重复创建选叶链。
 
 ## 当前 blocker 与下一步
 
