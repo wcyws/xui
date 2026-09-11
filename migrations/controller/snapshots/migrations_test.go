@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
 	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
@@ -69,6 +70,36 @@ func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	}
 	if len(report.Applied) != 0 || report.CurrentVersion != 2007 {
 		t.Fatalf("idempotent migration report = %#v, want no-op/current 2007", report)
+	}
+}
+
+func TestMigrationSchemaFailureRollsBackMetadataRecord(t *testing.T) {
+	db := openMigrationDB(t)
+	defer db.Close()
+	if _, err := db.Exec(`CREATE TABLE node_snapshots (node_id TEXT PRIMARY KEY, marker TEXT NOT NULL)`); err != nil {
+		t.Fatalf("pre-create node_snapshots schema: %v", err)
+	}
+
+	_, err := storecore.NewMigrator(db, snapshotmigrations.Definitions()).Migrate(context.Background())
+	if err == nil {
+		t.Fatal("Migrate() error = nil, want schema failure")
+	}
+	if code, ok := derrors.CodeOf(err); !ok || code != storecore.CodeMigrationFailed {
+		t.Fatalf("schema failure code = %q (ok=%v), want %q", code, ok, storecore.CodeMigrationFailed)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM schema_migrations WHERE version = 2007`).Scan(&count); err != nil {
+		t.Fatalf("observe failed migration metadata: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("failed migration metadata count = %d, want 0", count)
+	}
+	var tableSQL string
+	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'node_snapshots'`).Scan(&tableSQL); err != nil {
+		t.Fatalf("observe pre-existing node_snapshots schema: %v", err)
+	}
+	if !strings.Contains(tableSQL, "marker TEXT NOT NULL") {
+		t.Fatalf("pre-existing node_snapshots schema changed: %q", tableSQL)
 	}
 }
 
