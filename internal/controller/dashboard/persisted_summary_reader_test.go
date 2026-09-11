@@ -100,6 +100,54 @@ func TestPersistedSummaryReaderGetDashboardSummaryPreservesMissingSnapshotCause(
 	}
 }
 
+func TestPersistedSummaryReaderGetDashboardSummaryMapsNotReadyAndEarliestObservation(t *testing.T) {
+	ctx := context.Background()
+	generatedAt := time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC)
+	db, nodeRepository, snapshotRepository := openPersistedSummaryDB(t, ctx)
+	credential := seedPersistedSummaryCredential(t, ctx, db)
+	observations := []struct {
+		nodeID     string
+		state      telemetry.NodeSnapshotState
+		observedAt time.Time
+	}{
+		{nodeID: "node-dashboard-ready-aggregate", state: telemetry.NodeSnapshotStateReady, observedAt: generatedAt.Add(-30 * time.Second)},
+		{nodeID: "node-dashboard-offline", state: telemetry.NodeSnapshotStateOffline, observedAt: generatedAt.Add(-80 * time.Second)},
+		{nodeID: "node-dashboard-not-ready", state: telemetry.NodeSnapshotStateNotReady, observedAt: generatedAt.Add(-time.Minute)},
+	}
+	for _, observation := range observations {
+		node := seedPersistedSummaryNode(t, ctx, nodeRepository, credential.ID, observation.nodeID)
+		if err := snapshotRepository.UpsertLatest(ctx, telemetry.NodeSnapshot{
+			NodeID:     node.ID,
+			State:      observation.state,
+			ObservedAt: observation.observedAt,
+		}); err != nil {
+			t.Fatalf("SnapshotRepo.UpsertLatest(%q) error = %v", node.ID, err)
+		}
+	}
+
+	reader := controllerdashboard.NewPersistedSummaryReader(
+		nodeRepository,
+		snapshotRepository,
+		func() time.Time { return generatedAt },
+	)
+
+	got, err := reader.GetDashboardSummary(ctx)
+	if err != nil {
+		t.Fatalf("GetDashboardSummary() error = %v", err)
+	}
+	want := controllerdashboard.Summary{
+		State:       controllerdashboard.StateNotReady,
+		GeneratedAt: generatedAt,
+		Source: controllerdashboard.Source{
+			Kind:       controllerdashboard.SourceKindPersistedNodeSnapshots,
+			ObservedAt: generatedAt.Add(-80 * time.Second),
+		},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("GetDashboardSummary() = %#v, want %#v", got, want)
+	}
+}
+
 func openPersistedSummaryDB(t *testing.T, ctx context.Context) (*sql.DB, *storenodes.Repository, *storesnapshots.Repository) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "controller.db")
