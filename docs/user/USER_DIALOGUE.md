@@ -29,6 +29,8 @@
   [`2026-09-08_USER_NODE_UPDATE_CONTRACT.md`](../archive/2026-09-08_USER_NODE_UPDATE_CONTRACT.md)；PATCH 字段
   必须先核对其他项目、不得自行编造且需区分 Xray/sing-box 代理语义的最新原话见
   [`2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md`](../archive/2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md)。
+  Dashboard 无可信节点快照必须为 unavailable、普通事实语义先查 Xboard/1Panel 等 Reference 后自行收敛的
+  最新纠正见 [`2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md`](../archive/2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md)。
 - SSH 自动化：host key 首次自动保存、变化时自动替换、由 Controller 持久数据库保存且不打扰用户；原始
   选择见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
 - Zcode：已启用、异步投递和回收、Codex 主线不等待；Supervisor 主动核对并汇报 live 队列与 Reserve
