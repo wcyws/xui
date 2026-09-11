@@ -2,7 +2,6 @@ package dashboard
 
 import (
 	"context"
-	"errors"
 	"reflect"
 	"strings"
 	"time"
@@ -65,14 +64,14 @@ func (r *PersistedSummaryReader) GetDashboardSummary(ctx context.Context) (Summa
 		return Summary{}, persistedSummaryUnavailableError("node_list", "", err)
 	}
 	if len(configuredNodes) == 0 {
-		return Summary{}, persistedSummaryUnavailableError("node_list", "", errors.New("no configured nodes"))
+		return Summary{}, persistedSummaryUnavailableError("node_list", "", nil)
 	}
 
 	state := StateReady
 	var earliestObservedAt time.Time
 	for _, configuredNode := range configuredNodes {
 		if configuredNode.ID == "" || strings.TrimSpace(configuredNode.ID) != configuredNode.ID {
-			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, errors.New("configured node ID is invalid"))
+			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, nil)
 		}
 
 		snapshot, err := r.snapshotReader.GetLatest(ctx, configuredNode.ID)
@@ -80,18 +79,18 @@ func (r *PersistedSummaryReader) GetDashboardSummary(ctx context.Context) (Summa
 			return Summary{}, persistedSummaryUnavailableError("snapshot_read", configuredNode.ID, err)
 		}
 		if snapshot.NodeID != configuredNode.ID {
-			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, errors.New("snapshot node ID does not match configured node"))
+			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, nil)
 		}
 		if snapshot.ObservedAt.IsZero() {
-			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, errors.New("snapshot observation time is zero"))
+			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, nil)
 		}
 
 		observedAt := snapshot.ObservedAt.UTC()
 		if observedAt.After(generatedAt) {
-			return Summary{}, persistedSummaryUnavailableError("freshness", configuredNode.ID, errors.New("snapshot observation is from the future"))
+			return Summary{}, persistedSummaryUnavailableError("freshness", configuredNode.ID, nil)
 		}
 		if generatedAt.Sub(observedAt) > persistedSnapshotFreshness {
-			return Summary{}, persistedSummaryUnavailableError("freshness", configuredNode.ID, errors.New("snapshot observation is stale"))
+			return Summary{}, persistedSummaryUnavailableError("freshness", configuredNode.ID, nil)
 		}
 
 		switch snapshot.State {
@@ -99,7 +98,7 @@ func (r *PersistedSummaryReader) GetDashboardSummary(ctx context.Context) (Summa
 		case telemetry.NodeSnapshotStateNotReady, telemetry.NodeSnapshotStateOffline:
 			state = StateNotReady
 		default:
-			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, errors.New("snapshot state is unknown"))
+			return Summary{}, persistedSummaryUnavailableError("provenance", configuredNode.ID, nil)
 		}
 
 		if earliestObservedAt.IsZero() || observedAt.Before(earliestObservedAt) {
