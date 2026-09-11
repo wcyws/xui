@@ -11,7 +11,7 @@
 
 ## Current status
 
-Implementation is Ready for PM00 fixed-head acceptance. Implementation head is `b495e22` after two focused commits; this current file is carried by the current branch tip, and no PR has been created yet. Remaining lifecycle is push this branch, create the one ordinary product PR, and let PM00 perform fixed-head review/merge/cleanup. Unfinished product debt: none.
+Implementation is Ready for PM00 fixed-head acceptance in PR [#1156](https://github.com/wcyws/xui/pull/1156). Implementation head is `b495e22` after two focused commits; this current file is carried by the current branch tip. Remaining lifecycle is PM00 fixed-head review, merge, and cleanup. Unfinished product debt: none.
 
 ## Delivered composition
 
