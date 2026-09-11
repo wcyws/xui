@@ -415,16 +415,24 @@ func TestPersistedSummaryReaderGetDashboardSummaryPreservesCanceledAndNodeListCa
 }
 
 func assertPersistedSummaryInvalid(t *testing.T, err error, phase string) *derrors.DomainError {
+	return assertPersistedSummaryError(t, err, derrors.CodeInvalid, phase)
+}
+
+func assertPersistedSummaryUnavailable(t *testing.T, err error, phase string) *derrors.DomainError {
+	return assertPersistedSummaryError(t, err, derrors.CodeUnavailable, phase)
+}
+
+func assertPersistedSummaryError(t *testing.T, err error, wantCode derrors.Code, phase string) *derrors.DomainError {
 	t.Helper()
 	if err == nil {
-		t.Fatal("GetDashboardSummary() error = nil, want invalid error")
+		t.Fatalf("GetDashboardSummary() error = nil, want %q error", wantCode)
 	}
 	var domainErr *derrors.DomainError
 	if !errors.As(err, &domainErr) {
 		t.Fatalf("GetDashboardSummary() error = %T, want *DomainError", err)
 	}
-	if domainErr.Code != derrors.CodeInvalid {
-		t.Fatalf("error code = %q, want %q", domainErr.Code, derrors.CodeInvalid)
+	if domainErr.Code != wantCode {
+		t.Fatalf("error code = %q, want %q", domainErr.Code, wantCode)
 	}
 	if domainErr.Op != "dashboard.PersistedSummaryReader.GetDashboardSummary" {
 		t.Fatalf("error op = %q, want dashboard.PersistedSummaryReader.GetDashboardSummary", domainErr.Op)
@@ -514,30 +522,6 @@ func seedPersistedSummaryNode(t *testing.T, ctx context.Context, repository *sto
 		t.Fatalf("NodeRepo.Create(%q) error = %v", nodeID, err)
 	}
 	return node
-}
-
-func assertPersistedSummaryUnavailable(t *testing.T, err error, phase string) *derrors.DomainError {
-	t.Helper()
-	if err == nil {
-		t.Fatal("GetDashboardSummary() error = nil, want unavailable error")
-	}
-	var domainErr *derrors.DomainError
-	if !errors.As(err, &domainErr) {
-		t.Fatalf("GetDashboardSummary() error = %T, want *DomainError", err)
-	}
-	if domainErr.Code != derrors.CodeUnavailable {
-		t.Fatalf("error code = %q, want %q", domainErr.Code, derrors.CodeUnavailable)
-	}
-	if domainErr.Op != "dashboard.PersistedSummaryReader.GetDashboardSummary" {
-		t.Fatalf("error op = %q, want dashboard.PersistedSummaryReader.GetDashboardSummary", domainErr.Op)
-	}
-	if !hasSummaryErrorContext(domainErr, "event", "DASHBOARD_SUMMARY_READ") {
-		t.Fatalf("error context = %#v, want DASHBOARD_SUMMARY_READ event", domainErr.Context)
-	}
-	if !hasSummaryErrorContext(domainErr, "phase", phase) {
-		t.Fatalf("error context = %#v, want phase %q", domainErr.Context, phase)
-	}
-	return domainErr
 }
 
 func hasSummaryErrorContext(domainErr *derrors.DomainError, key, want string) bool {

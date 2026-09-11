@@ -117,13 +117,14 @@ func (r *PersistedSummaryReader) GetDashboardSummary(ctx context.Context) (Summa
 }
 
 func persistedSummaryInvalidError(phase string, cause error) error {
-	return derrors.Invalid("persisted dashboard summary input is invalid", operationPersistedSummary,
-		"event", eventPersistedSummaryRead,
-		"phase", phase,
-	).WithWrap(cause)
+	return persistedSummaryError(derrors.CodeInvalid, "persisted dashboard summary input is invalid", phase, "", cause)
 }
 
 func persistedSummaryUnavailableError(phase, nodeID string, cause error) error {
+	return persistedSummaryError(derrors.CodeUnavailable, "persisted dashboard summary is unavailable", phase, nodeID, cause)
+}
+
+func persistedSummaryError(code derrors.Code, message, phase, nodeID string, cause error) error {
 	pairs := []string{
 		"event", eventPersistedSummaryRead,
 		"phase", phase,
@@ -131,7 +132,10 @@ func persistedSummaryUnavailableError(phase, nodeID string, cause error) error {
 	if nodeID != "" {
 		pairs = append(pairs, "node_id", nodeID)
 	}
-	return derrors.Unavailable("persisted dashboard summary is unavailable", operationPersistedSummary, pairs...).WithWrap(cause)
+	return derrors.New(code, message).
+		WithOp(operationPersistedSummary).
+		WithContext(pairs...).
+		WithWrap(cause)
 }
 
 func isNilLike(value any) bool {
