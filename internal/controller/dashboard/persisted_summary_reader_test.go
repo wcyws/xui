@@ -184,6 +184,44 @@ func TestPersistedSummaryReaderGetDashboardSummaryRejectsStaleAndFutureSnapshots
 	}
 }
 
+func TestPersistedSummaryReaderGetDashboardSummaryAcceptsExactFreshnessBoundaryInUTC(t *testing.T) {
+	ctx := context.Background()
+	clockTime := time.Date(2026, time.September, 11, 20, 0, 0, 0, time.FixedZone("CST", 8*60*60))
+	generatedAt := clockTime.UTC()
+	db, nodeRepository, snapshotRepository := openPersistedSummaryDB(t, ctx)
+	credential := seedPersistedSummaryCredential(t, ctx, db)
+	node := seedPersistedSummaryNode(t, ctx, nodeRepository, credential.ID, "node-dashboard-boundary")
+	observedAt := generatedAt.Add(-90 * time.Second)
+	if err := snapshotRepository.UpsertLatest(ctx, telemetry.NodeSnapshot{
+		NodeID:     node.ID,
+		State:      telemetry.NodeSnapshotStateReady,
+		ObservedAt: observedAt,
+	}); err != nil {
+		t.Fatalf("SnapshotRepo.UpsertLatest() error = %v", err)
+	}
+
+	reader := controllerdashboard.NewPersistedSummaryReader(
+		nodeRepository,
+		snapshotRepository,
+		func() time.Time { return clockTime },
+	)
+	got, err := reader.GetDashboardSummary(ctx)
+	if err != nil {
+		t.Fatalf("GetDashboardSummary() error = %v", err)
+	}
+	want := controllerdashboard.Summary{
+		State:       controllerdashboard.StateReady,
+		GeneratedAt: generatedAt,
+		Source: controllerdashboard.Source{
+			Kind:       controllerdashboard.SourceKindPersistedNodeSnapshots,
+			ObservedAt: observedAt,
+		},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("GetDashboardSummary() = %#v, want %#v", got, want)
+	}
+}
+
 func TestPersistedSummaryReaderGetDashboardSummaryRejectsUntrustedSnapshotProvenance(t *testing.T) {
 	generatedAt := time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC)
 	for _, tc := range []struct {
