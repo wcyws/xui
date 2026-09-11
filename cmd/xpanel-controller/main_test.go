@@ -5,10 +5,14 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -83,6 +87,128 @@ func TestRunFailsClosedBeforeDatabaseWhenEmbeddedIndexIsMissing(t *testing.T) {
 	if _, err := os.Stat(databasePath); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("database stat error = %v, want database to remain unopened", err)
 	}
+}
+
+func TestRunControllerServesPersistedDashboardSummaryFromProductionComposition(t *testing.T) {
+	if _, err := app.LoadEmbeddedSPA(); err != nil {
+		t.Skip("generated SPA staging is required for runController integration")
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	t.Cleanup(cancel)
+	databasePath := filepath.Join(t.TempDir(), "controller.db")
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{
+		DatabasePath:        databasePath,
+		DatabaseBusyTimeout: time.Second,
+	})
+	if err != nil {
+		t.Fatalf("OpenControllerDB() error = %v", err)
+	}
+	transactor := storecore.NewTransactor(db)
+	if _, err := app.RunControllerMigrations(ctx, db); err != nil {
+		_ = db.Close()
+		t.Fatalf("RunControllerMigrations() error = %v", err)
+	}
+	const (
+		credentialID = "run-controller-dashboard-credential"
+		nodeID       = "run-controller-dashboard-node"
+	)
+	if _, err := storecredentials.NewRepository(db, transactor).Create(ctx, domaincredentials.SSHCredential{
+		ID:              credentialID,
+		Name:            credentialID,
+		Kind:            domaincredentials.CredentialKindPassword,
+		Username:        "root",
+		EncryptedSecret: []byte("opaque-run-controller-dashboard-secret"),
+	}); err != nil {
+		_ = db.Close()
+		t.Fatalf("CredentialRepo.Create() error = %v", err)
+	}
+	if _, err := storenodes.NewRepository(db, transactor).Create(ctx, domainnodes.Node{
+		ID:           nodeID,
+		Alias:        nodeID,
+		Host:         nodeID + ".example",
+		SSHPort:      22,
+		CredentialID: credentialID,
+	}); err != nil {
+		_ = db.Close()
+		t.Fatalf("NodeRepo.Create() error = %v", err)
+	}
+	if err := storesnapshots.NewRepository(db, transactor).UpsertLatest(ctx, telemetry.NodeSnapshot{
+		NodeID:     nodeID,
+		State:      telemetry.NodeSnapshotStateReady,
+		ObservedAt: time.Now().UTC().Add(-time.Second),
+	}); err != nil {
+		_ = db.Close()
+		t.Fatalf("SnapshotRepo.UpsertLatest() error = %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close seeded database: %v", err)
+	}
+
+	port := reserveProductionCompositionPort(t)
+	result := make(chan error, 1)
+	go func() {
+		result <- runController(ctx, nil, []string{
+			"XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1",
+			"XUI_CONTROLLER_HTTP_PORT=" + strconv.Itoa(port),
+			"XUI_CONTROLLER_DB_PATH=" + databasePath,
+			"XUI_CONTROLLER_SECRET_KEY=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+		})
+	}()
+
+	body := waitForProductionDashboardSummary(t, result, "http://127.0.0.1:"+strconv.Itoa(port)+"/api/v1/dashboard/summary")
+	if !strings.Contains(string(body), `"state":"ready"`) || !strings.Contains(string(body), `"kind":"persisted_node_snapshots"`) {
+		t.Fatalf("dashboard summary response = %s, want persisted ready summary", body)
+	}
+	cancel()
+	select {
+	case err := <-result:
+		if err != nil {
+			t.Fatalf("runController() after cancellation error = %v", err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("runController() did not stop after cancellation")
+	}
+}
+
+func reserveProductionCompositionPort(t *testing.T) int {
+	t.Helper()
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("reserve HTTP port: %v", err)
+	}
+	port := listener.Addr().(*net.TCPAddr).Port
+	if err := listener.Close(); err != nil {
+		t.Fatalf("release reserved HTTP port: %v", err)
+	}
+	return port
+}
+
+func waitForProductionDashboardSummary(t *testing.T, result <-chan error, url string) []byte {
+	t.Helper()
+	deadline := time.Now().Add(2 * time.Second)
+	client := &http.Client{Timeout: 100 * time.Millisecond}
+	var lastErr error
+	for time.Now().Before(deadline) {
+		select {
+		case err := <-result:
+			t.Fatalf("runController() exited before dashboard request: %v", err)
+		default:
+		}
+		response, err := client.Get(url)
+		if err == nil {
+			body, readErr := io.ReadAll(response.Body)
+			_ = response.Body.Close()
+			if readErr != nil {
+				t.Fatalf("read dashboard summary response: %v", readErr)
+			}
+			return body
+		}
+		lastErr = err
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("dashboard summary request did not become ready: %v", lastErr)
+	return nil
 }
 
 func TestProductionCompositionDashboardSummaryReaderUsesRealRepositories(t *testing.T) {

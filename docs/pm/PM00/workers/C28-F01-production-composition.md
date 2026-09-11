@@ -11,7 +11,7 @@
 
 ## Current status
 
-Implementation is Ready for PM00 fixed-head acceptance. Local exact head is `b495e22` after two focused commits; no PR has been created yet. Remaining lifecycle is push this branch, create the one ordinary product PR, and let PM00 perform fixed-head review/merge/cleanup. Unfinished debt: none.
+Implementation is Ready for PM00 fixed-head acceptance. Implementation head is `b495e22` after two focused commits; this current file is carried by the current branch tip, and no PR has been created yet. Remaining lifecycle is push this branch, create the one ordinary product PR, and let PM00 perform fixed-head review/merge/cleanup. Unfinished product debt: none.
 
 ## Delivered composition
 
@@ -35,11 +35,12 @@ Failure semantics remain the existing reader contract: no configured Nodes, miss
 - `ee90116` — `[PM00][C28-F01] register snapshot migration`.
 - `b495e22` — `[PM00][C28-F01] compose persisted dashboard reader`.
 - Focused pass: `go test ./internal/controller/app ./cmd/xpanel-controller ./internal/controller/dashboard ./internal/controller/store/nodes ./internal/controller/store/snapshots -count=1`.
+- The real `runController`/HTTP composition test is present; it is skipped in this fresh checkout because the existing embedded SPA staging contains no `index.html`. The public real-repository composition matrix remains executable and green.
 - `git diff --check` passed before both commits.
+- Full `go test ./...` passed for all changed and Controller packages; the only failure was the unrelated out-of-scope `internal/node/ipc/common` root-sensitive permission-probe test, which expected an error but returned nil under uid 0. No forbidden path was changed.
 
 ## Fresh startup evidence
 
 - Assigned cwd: `/root/.codex/worktrees/3086/xui`; independent linked worktree; branch is exact and clean at the last implementation checkpoint.
 - Fresh baseline at repair: `HEAD == origin/main == 4b1029aa02230e5e4b78cebc208c184a3145ddbe`; GitHub auth was live as `wcyws` with repository scope; Issue #1155 was OPEN.
 - Linux user/uid: `root/0`; `HOME=/root`; `CODEX_HOME=/root/.codex`; app filesystem unrestricted and approval policy `never`; root-level effective/bounding capabilities were present.
-
