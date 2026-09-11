@@ -184,6 +184,103 @@ func TestPersistedSummaryReaderGetDashboardSummaryRejectsStaleAndFutureSnapshots
 	}
 }
 
+func TestPersistedSummaryReaderGetDashboardSummaryRejectsUntrustedSnapshotProvenance(t *testing.T) {
+	generatedAt := time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC)
+	for _, tc := range []struct {
+		name     string
+		snapshot func(string) telemetry.NodeSnapshot
+	}{
+		{
+			name: "node_id_mismatch",
+			snapshot: func(string) telemetry.NodeSnapshot {
+				return telemetry.NodeSnapshot{
+					NodeID:     "node-dashboard-other",
+					State:      telemetry.NodeSnapshotStateReady,
+					ObservedAt: generatedAt.Add(-time.Second),
+				}
+			},
+		},
+		{
+			name: "zero_observation",
+			snapshot: func(nodeID string) telemetry.NodeSnapshot {
+				return telemetry.NodeSnapshot{NodeID: nodeID, State: telemetry.NodeSnapshotStateReady}
+			},
+		},
+		{
+			name: "unknown_state",
+			snapshot: func(nodeID string) telemetry.NodeSnapshot {
+				return telemetry.NodeSnapshot{
+					NodeID:     nodeID,
+					State:      telemetry.NodeSnapshotState("unknown"),
+					ObservedAt: generatedAt.Add(-time.Second),
+				}
+			},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			db, nodeRepository, _ := openPersistedSummaryDB(t, ctx)
+			credential := seedPersistedSummaryCredential(t, ctx, db)
+			seedPersistedSummaryNode(t, ctx, nodeRepository, credential.ID, "node-dashboard-provenance")
+			reader := controllerdashboard.NewPersistedSummaryReader(
+				nodeRepository,
+				dashboardSnapshotReaderFunc(func(_ context.Context, nodeID string) (telemetry.NodeSnapshot, error) {
+					return tc.snapshot(nodeID), nil
+				}),
+				func() time.Time { return generatedAt },
+			)
+
+			got, err := reader.GetDashboardSummary(ctx)
+			if !reflect.DeepEqual(got, controllerdashboard.Summary{}) {
+				t.Fatalf("GetDashboardSummary() = %#v, want zero summary", got)
+			}
+			assertPersistedSummaryUnavailable(t, err, "provenance")
+		})
+	}
+}
+
+func TestPersistedSummaryReaderGetDashboardSummaryPreservesProviderCauses(t *testing.T) {
+	ctx := context.Background()
+	generatedAt := time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC)
+	db, nodeRepository, _ := openPersistedSummaryDB(t, ctx)
+	credential := seedPersistedSummaryCredential(t, ctx, db)
+	node := seedPersistedSummaryNode(t, ctx, nodeRepository, credential.ID, "node-dashboard-provider-error")
+	providerCause := errors.New("snapshot provider sentinel")
+	reader := controllerdashboard.NewPersistedSummaryReader(
+		nodeRepository,
+		dashboardSnapshotReaderFunc(func(context.Context, string) (telemetry.NodeSnapshot, error) {
+			return telemetry.NodeSnapshot{}, providerCause
+		}),
+		func() time.Time { return generatedAt },
+	)
+
+	got, err := reader.GetDashboardSummary(ctx)
+	if !reflect.DeepEqual(got, controllerdashboard.Summary{}) {
+		t.Fatalf("GetDashboardSummary() = %#v, want zero summary", got)
+	}
+	domainErr := assertPersistedSummaryUnavailable(t, err, "snapshot_read")
+	if !errors.Is(err, providerCause) {
+		t.Fatalf("GetDashboardSummary() error = %v, want provider cause %v", err, providerCause)
+	}
+	if !hasSummaryErrorContext(domainErr, "node_id", node.ID) {
+		t.Fatalf("GetDashboardSummary() error does not identify node %q", node.ID)
+	}
+}
+
+// These adapters only supply malformed or failing boundary results; no test
+// uses them to manufacture a ready summary.
+type dashboardNodeListerFunc func(context.Context, controllernodes.NodeFilter) ([]controllernodes.Node, error)
+
+func (f dashboardNodeListerFunc) List(ctx context.Context, filter controllernodes.NodeFilter) ([]controllernodes.Node, error) {
+	return f(ctx, filter)
+}
+
+type dashboardSnapshotReaderFunc func(context.Context, string) (telemetry.NodeSnapshot, error)
+
+func (f dashboardSnapshotReaderFunc) GetLatest(ctx context.Context, nodeID string) (telemetry.NodeSnapshot, error) {
+	return f(ctx, nodeID)
+}
+
 func openPersistedSummaryDB(t *testing.T, ctx context.Context) (*sql.DB, *storenodes.Repository, *storesnapshots.Repository) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "controller.db")
