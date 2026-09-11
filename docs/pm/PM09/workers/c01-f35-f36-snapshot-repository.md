@@ -59,3 +59,4 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 - 测试使用真实 migrated temporary SQLite，并通过 `UpsertLatest`/`GetLatest` 观察持久化、reopen、latest 不覆盖与 typed invalid/unavailable/not-found/conflict/infra causes；未使用 private-helper、call-count、mock/fake-ready。
 - Ready gate（2026-09-11）已通过：`go test -count=1 ./internal/controller/telemetry ./internal/controller/store/snapshots ./migrations/controller/snapshots`、changed Go packages `go vet`、gofmt clean、`git diff --check`；`cfafba7...HEAD` exact allowlist 仅包含本 task 文档与三处指定代码路径。
 - 固定 product baseline `a24a743...HEAD` 的 Standards/Spec 双轴 review 已完成；zero persisted timestamp finding 已由 `93fd84f` 修复并重验。Review 同时记录的 `docs/pm/PM09/README.md` 属于预先存在的 `cfafba7` PM setup 变更，Worker 未改动且不触碰 PM-owned 文件。
+- 原唯一分支 PR：[#1150](https://github.com/wcyws/xui/pull/1150)，目标 `main`，保持 Open 交 PM 验收；Worker 不合并、关闭 Issue 或回收 branch/worktree。
