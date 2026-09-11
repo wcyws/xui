@@ -21,6 +21,9 @@
 - 当前无 Active PM/Worker。唯一 Reviewer `01a08c10-a2e9-7332-9ef1-3b969f0d6bf0` 正从 fresh
   `origin/main`、Role/GitHub/branch/code/catalog/Zcode 做全局比较与排重，只返回一个 dependency-closed
   real-value leaf 或精确 stop reason，不能从旧候选、旧计数或已完成 C29-F17 继续推断。
+- Supervisor `01a08bf6-1d04-74c1-8043-5788ff6a6c15` 已完成 C29-F17 收口与 Reviewer 启动，但随后一次
+  `wait_threads` 编排调用出现明确参数/脚本语法漂移；已冻结新增调度并触发正式换届。继任 Supervisor fresh
+  接管后直接归档本 Supervisor，继续 bounded wait 现有 Reviewer，不重建、不打断或改派 Reviewer。
 - 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
   本页直接派发旧建议。
 - Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按
