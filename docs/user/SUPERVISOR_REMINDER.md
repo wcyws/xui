@@ -18,8 +18,9 @@
   收敛的问题先交给用户设计。该流程确定的 PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入 `main`：独立
   `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
-- 当前无 Active Reviewer、PM 或 Worker。Reviewer 已归档；其 STOP 暴露的 Dashboard persisted Snapshot
-  合同与 catalog 漂移已按用户裁决和 Reference 证据收敛，PM09 链可以启动。
+- 当前唯一 Active Role 是 PM09 `01a08e25-8f7e-7f71-ac79-42fcba942971`，从
+  `main@a24a743de595057ff96ae345088fe20205fbe4f1` clean 启动；当前无 Active Reviewer 或 Worker。不得重复
+  创建 PM09 或越级创建 Worker。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
   1Panel 等成熟 Reference 后自行收敛，不把可验证的小事交给用户。下一步由 PM09 复用 `C01-F35/F36`
   实现 persisted Snapshot read/write，再闭合 C28-F01；Task/C06-F09 不接回 summary。
