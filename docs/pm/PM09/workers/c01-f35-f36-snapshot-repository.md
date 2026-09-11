@@ -49,3 +49,12 @@ GitHub PM issue / Worker issue：[#805](https://github.com/wcyws/xui/issues/805)
 文档冲突：无；发现真实冲突时写明路径、事实和影响后报 PM，不自行猜测。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+
+## 实现与验证证据
+
+- `internal/controller/telemetry/snapshot.go` 现在提供唯一三字段 `NodeSnapshot` 与严格三值 `NodeSnapshotState`，并固定 `node_id/state/observed_at` JSON keys。
+- `internal/controller/store/snapshots/**` 通过 caller-owned `*sql.DB`/`TxRunner` public seams 实现插入、严格更新、相等幂等、旧/冲突观测拒绝和精确读取；不接 production composition。
+- `migrations/controller/snapshots/**` 提供 `2007/create_node_snapshots`，仅三列、固定 CHECK 与 Node cascade FK；真实 SQLite migration runner 已验证 fresh definitions、rollback metadata、重跑 idempotence。
+- TDD slices 已分别提交：`0693fbb` migration、`3029fec` type/basic repository、`4432b2b` monotonic latest、`dbcbef1` typed failure behavior、`edb5d66` migration rollback evidence。
+- 测试使用真实 migrated temporary SQLite，并通过 `UpsertLatest`/`GetLatest` 观察持久化、reopen、latest 不覆盖与 typed invalid/unavailable/not-found/conflict/infra causes；未使用 private-helper、call-count、mock/fake-ready。
+- 当前验证：`go test ./migrations/controller/snapshots ./internal/controller/store/snapshots` 通过；最终 focused tests、changed Go packages `go vet`、`gofmt`、`git diff --check` 与 exact allowlist 在 Ready handoff 前复核。
