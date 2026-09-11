@@ -3,11 +3,13 @@ package dashboard_test
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
 	controllercredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
@@ -61,6 +63,43 @@ func TestPersistedSummaryReaderGetDashboardSummaryReturnsFreshReadyAggregate(t *
 	}
 }
 
+func TestPersistedSummaryReaderGetDashboardSummaryRejectsEmptyConfiguredSet(t *testing.T) {
+	ctx := context.Background()
+	_, nodeRepository, snapshotRepository := openPersistedSummaryDB(t, ctx)
+	reader := controllerdashboard.NewPersistedSummaryReader(
+		nodeRepository,
+		snapshotRepository,
+		func() time.Time { return time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC) },
+	)
+
+	got, err := reader.GetDashboardSummary(ctx)
+	if !reflect.DeepEqual(got, controllerdashboard.Summary{}) {
+		t.Fatalf("GetDashboardSummary() = %#v, want zero summary", got)
+	}
+	assertPersistedSummaryUnavailable(t, err, "node_list")
+}
+
+func TestPersistedSummaryReaderGetDashboardSummaryPreservesMissingSnapshotCause(t *testing.T) {
+	ctx := context.Background()
+	db, nodeRepository, snapshotRepository := openPersistedSummaryDB(t, ctx)
+	credential := seedPersistedSummaryCredential(t, ctx, db)
+	seedPersistedSummaryNode(t, ctx, nodeRepository, credential.ID, "node-dashboard-missing")
+	reader := controllerdashboard.NewPersistedSummaryReader(
+		nodeRepository,
+		snapshotRepository,
+		func() time.Time { return time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC) },
+	)
+
+	got, err := reader.GetDashboardSummary(ctx)
+	if !reflect.DeepEqual(got, controllerdashboard.Summary{}) {
+		t.Fatalf("GetDashboardSummary() = %#v, want zero summary", got)
+	}
+	assertPersistedSummaryUnavailable(t, err, "snapshot_read")
+	if !errors.Is(err, derrors.ErrNotFound) {
+		t.Fatalf("GetDashboardSummary() error = %v, want missing-snapshot cause", err)
+	}
+}
+
 func openPersistedSummaryDB(t *testing.T, ctx context.Context) (*sql.DB, *storenodes.Repository, *storesnapshots.Repository) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "controller.db")
@@ -111,4 +150,37 @@ func seedPersistedSummaryNode(t *testing.T, ctx context.Context, repository *sto
 		t.Fatalf("NodeRepo.Create(%q) error = %v", nodeID, err)
 	}
 	return node
+}
+
+func assertPersistedSummaryUnavailable(t *testing.T, err error, phase string) *derrors.DomainError {
+	t.Helper()
+	if err == nil {
+		t.Fatal("GetDashboardSummary() error = nil, want unavailable error")
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("GetDashboardSummary() error = %T, want *DomainError", err)
+	}
+	if domainErr.Code != derrors.CodeUnavailable {
+		t.Fatalf("error code = %q, want %q", domainErr.Code, derrors.CodeUnavailable)
+	}
+	if domainErr.Op != "dashboard.PersistedSummaryReader.GetDashboardSummary" {
+		t.Fatalf("error op = %q, want dashboard.PersistedSummaryReader.GetDashboardSummary", domainErr.Op)
+	}
+	if !hasSummaryErrorContext(domainErr, "event", "DASHBOARD_SUMMARY_READ") {
+		t.Fatalf("error context = %#v, want DASHBOARD_SUMMARY_READ event", domainErr.Context)
+	}
+	if !hasSummaryErrorContext(domainErr, "phase", phase) {
+		t.Fatalf("error context = %#v, want phase %q", domainErr.Context, phase)
+	}
+	return domainErr
+}
+
+func hasSummaryErrorContext(domainErr *derrors.DomainError, key, want string) bool {
+	for _, pair := range domainErr.Context {
+		if pair.Key == key && pair.Value == want {
+			return true
+		}
+	}
+	return false
 }
