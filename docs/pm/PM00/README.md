@@ -24,7 +24,7 @@
 
 ## Current
 
-- C28-F01 production adoption is Ready for PM00 fixed-head acceptance in PR [#1156](https://github.com/wcyws/xui/pull/1156), after implementation head `b495e22` on branch `pm00/c28-f01-snapshot-production-composition`; the current branch tip carries the Worker evidence. Issue [#1155](https://github.com/wcyws/xui/issues/1155), Worker evidence [`workers/C28-F01-production-composition.md`](workers/C28-F01-production-composition.md). The existing Snapshot migration is registered and production Dashboard composition now uses the real configured Node repository plus persisted SnapshotRepo; no product debt.
+- C28-F01 production adoption is accepted by PM00 at implementation head `b011851` in PR [#1156](https://github.com/wcyws/xui/pull/1156); PM00 staged the production SPA and passed the real `runController`/HTTP verification (migration current `2007`, 16-route HTTP startup, persisted ready response, clean cancellation). Issue [#1155](https://github.com/wcyws/xui/issues/1155), Worker evidence [`workers/C28-F01-production-composition.md`](workers/C28-F01-production-composition.md). The existing Snapshot migration is registered and production Dashboard composition now uses the real configured Node repository plus persisted SnapshotRepo; no product debt.
 - C02-F76 `HandleListTasks(w,r)` 已由 PM00 验收并通过 PR
   [#1121](https://github.com/wcyws/xui/pull/1121) 交付：通用 `GET /api/v1/tasks?limit=N` 要求必填正整数
   `limit`，消费 C28-F04，沿现有 Task wire/error 合同返回完整有序 Task，并闭合至真实 SQLite 的 production

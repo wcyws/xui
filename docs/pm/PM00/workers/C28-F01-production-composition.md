@@ -1,17 +1,17 @@
-# PM00 Worker current — C28-F01 production composition
+# PM00 Worker evidence — C28-F01 production composition
 
 ## Identity and scope
 
 - Function: `C28-F01`; Issue [#1155](https://github.com/wcyws/xui/issues/1155); PM tracking [#17](https://github.com/wcyws/xui/issues/17).
-- Worker Session/task: `01a090d4-2d6e-7d13-9164-f26bfbf5d392`; runtime requested by PM00: `gpt-5.6-luna/max`.
+- Worker Session/task: `01a090d6-be50-77a1-8ed6-69c2631f5e4a`; parent PM00 Session: `01a090d4-2d6e-7d13-9164-f26bfbf5d392`; runtime requested by PM00: `gpt-5.6-luna/max`.
 - Source base: `4b1029aa02230e5e4b78cebc208c184a3145ddbe`.
 - Branch: `pm00/c28-f01-snapshot-production-composition`.
 - Allowed implementation/docs paths are exactly those in Issue #1155; this Worker changed only the four implementation/test files and this current plus the PM00 current entry.
 - No existing C01-F35/C01-F36 definition, C28-F01 reader, C02-F58/C29-F01 wire, Task/C06-F09/C28-F04 path, configuration, polling, schema, fallback, mock, or no-op was changed.
 
-## Current status
+## Delivered status
 
-Implementation is Ready for PM00 fixed-head acceptance in PR [#1156](https://github.com/wcyws/xui/pull/1156). Implementation head is `b495e22` after two focused commits; this current file is carried by the current branch tip. Remaining lifecycle is PM00 fixed-head review, merge, and cleanup. Unfinished product debt: none.
+PM00 accepted implementation head `b011851` in PR [#1156](https://github.com/wcyws/xui/pull/1156). PM00's staged-SPA verification executed the real `runController`/HTTP path and passed migration current `2007`, 16-route HTTP startup, persisted ready response, and clean cancellation. Unfinished product debt: none.
 
 ## Delivered composition
 
@@ -35,7 +35,7 @@ Failure semantics remain the existing reader contract: no configured Nodes, miss
 - `ee90116` — `[PM00][C28-F01] register snapshot migration`.
 - `b495e22` — `[PM00][C28-F01] compose persisted dashboard reader`.
 - Focused pass: `go test ./internal/controller/app ./cmd/xpanel-controller ./internal/controller/dashboard ./internal/controller/store/nodes ./internal/controller/store/snapshots -count=1`.
-- The real `runController`/HTTP composition test is present; it is skipped in this fresh checkout because the existing embedded SPA staging contains no `index.html`. The public real-repository composition matrix remains executable and green.
+- PM00 staged the production SPA and executed the real `runController`/HTTP composition test; it passed migration current `2007`, 16-route HTTP startup, persisted ready response, and clean cancellation.
 - `git diff --check` passed before both commits.
 - Full `go test ./...` passed for all changed and Controller packages; the only failure was the unrelated out-of-scope `internal/node/ipc/common` root-sensitive permission-probe test, which expected an error but returned nil under uid 0. No forbidden path was changed.
 
