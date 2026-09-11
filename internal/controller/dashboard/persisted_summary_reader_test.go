@@ -148,6 +148,42 @@ func TestPersistedSummaryReaderGetDashboardSummaryMapsNotReadyAndEarliestObserva
 	}
 }
 
+func TestPersistedSummaryReaderGetDashboardSummaryRejectsStaleAndFutureSnapshots(t *testing.T) {
+	generatedAt := time.Date(2026, time.September, 11, 12, 0, 0, 0, time.UTC)
+	for _, tc := range []struct {
+		name       string
+		observedAt time.Time
+	}{
+		{name: "stale", observedAt: generatedAt.Add(-91 * time.Second)},
+		{name: "future", observedAt: generatedAt.Add(time.Second)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			db, nodeRepository, snapshotRepository := openPersistedSummaryDB(t, ctx)
+			credential := seedPersistedSummaryCredential(t, ctx, db)
+			node := seedPersistedSummaryNode(t, ctx, nodeRepository, credential.ID, "node-dashboard-"+tc.name)
+			if err := snapshotRepository.UpsertLatest(ctx, telemetry.NodeSnapshot{
+				NodeID:     node.ID,
+				State:      telemetry.NodeSnapshotStateReady,
+				ObservedAt: tc.observedAt,
+			}); err != nil {
+				t.Fatalf("SnapshotRepo.UpsertLatest() error = %v", err)
+			}
+
+			reader := controllerdashboard.NewPersistedSummaryReader(
+				nodeRepository,
+				snapshotRepository,
+				func() time.Time { return generatedAt },
+			)
+			got, err := reader.GetDashboardSummary(ctx)
+			if !reflect.DeepEqual(got, controllerdashboard.Summary{}) {
+				t.Fatalf("GetDashboardSummary() = %#v, want zero summary", got)
+			}
+			assertPersistedSummaryUnavailable(t, err, "freshness")
+		})
+	}
+}
+
 func openPersistedSummaryDB(t *testing.T, ctx context.Context) (*sql.DB, *storenodes.Repository, *storesnapshots.Repository) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "controller.db")
