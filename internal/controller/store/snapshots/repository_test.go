@@ -278,6 +278,14 @@ func TestRepositoryPreservesClosedDatabaseAndTimestampCauses(t *testing.T) {
 	if !errors.As(err, &parseErr) {
 		t.Fatalf("GetLatest(corrupt timestamp) error = %v, want *time.ParseError cause", err)
 	}
+	if _, err := db.Exec(`UPDATE node_snapshots SET observed_at = ? WHERE node_id = ?`, "0001-01-01T00:00:00Z", corrupt.NodeID); err != nil {
+		t.Fatalf("corrupt zero observed_at: %v", err)
+	}
+	got, err = storesnapshots.NewRepository(db, nil).GetLatest(context.Background(), corrupt.NodeID)
+	if !reflect.DeepEqual(got, telemetry.NodeSnapshot{}) {
+		t.Fatalf("GetLatest(zero timestamp) result = %#v, want zero snapshot", got)
+	}
+	assertSnapshotError(t, err, storesnapshots.CodeSnapshotRepoGetFailed, storesnapshots.EventSnapshotRepoGet, "storesnapshots.Repository.GetLatest", map[string]string{"phase": "parse_observed_at"})
 }
 
 func validSnapshot(nodeID string) telemetry.NodeSnapshot {

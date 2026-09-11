@@ -40,7 +40,7 @@ func (r *Repository) UpsertLatest(ctx context.Context, input telemetry.NodeSnaps
 	if err != nil {
 		return invalidUpsertError(input, "entity")
 	}
-	if r == nil || r.db == nil || isNilLike(r.tx) {
+	if r == nil || r.db == nil || isNilTransactionRunner(r.tx) {
 		return unavailableUpsertError(input)
 	}
 

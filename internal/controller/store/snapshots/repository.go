@@ -71,17 +71,12 @@ func validSnapshotState(state telemetry.NodeSnapshotState) bool {
 	}
 }
 
-func isNilLike(value any) bool {
+func isNilTransactionRunner(value TxRunner) bool {
 	if value == nil {
 		return true
 	}
 	rv := reflect.ValueOf(value)
-	switch rv.Kind() {
-	case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Pointer, reflect.Slice:
-		return rv.IsNil()
-	default:
-		return false
-	}
+	return rv.Kind() == reflect.Pointer && rv.IsNil()
 }
 
 func diagnosticError(code derrors.Code, message, operation, event, phase, nodeID string, cause error) *derrors.DomainError {
@@ -143,6 +138,9 @@ func parseObservedAt(raw string) (time.Time, error) {
 	observedAt, err := time.Parse(time.RFC3339Nano, raw)
 	if err != nil {
 		return time.Time{}, err
+	}
+	if observedAt.IsZero() {
+		return time.Time{}, errors.New("persisted snapshot observation time is zero")
 	}
 	return observedAt.UTC(), nil
 }
