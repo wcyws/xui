@@ -40,3 +40,8 @@ GitHub：tracking [#805](https://github.com/wcyws/xui/issues/805)，Function [#1
 文档冲突：无；真实冲突写明路径/事实/影响报 PM，不自行猜测。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+
+## Worker evidence
+
+- Slice 1 已完成：commit `f69a0f6` 新增 concrete `PersistedSummaryReader` 的主 ready 路径，使用真实 migrated SQLite NodeRepo + SnapshotRepo 与 caller fixed clock；`go test ./internal/controller/dashboard` PASS。
+- 后续 slice 仍需补齐完整 freshness/provenance/error 矩阵、focused verification、双轴 review、push 与 PR Ready handoff。
