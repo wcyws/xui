@@ -60,3 +60,9 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 - Ready gate（2026-09-11）已通过：`go test -count=1 ./internal/controller/telemetry ./internal/controller/store/snapshots ./migrations/controller/snapshots`、changed Go packages `go vet`、gofmt clean、`git diff --check`；`cfafba7...HEAD` exact allowlist 仅包含本 task 文档与三处指定代码路径。
 - 固定 product baseline `a24a743...HEAD` 的 Standards/Spec 双轴 review 已完成；zero persisted timestamp finding 已由 `93fd84f` 修复并重验。Review 同时记录的 `docs/pm/PM09/README.md` 属于预先存在的 `cfafba7` PM setup 变更，Worker 未改动且不触碰 PM-owned 文件。
 - 原唯一分支 PR：[#1150](https://github.com/wcyws/xui/pull/1150)，目标 `main`，保持 Open 交 PM 验收；Worker 不合并、关闭 Issue 或回收 branch/worktree。
+
+## PM 验收
+
+- PM 在 exact Worker head `770d8d727f6f41f4bccf9f6289fb14f82a877c2d` 独立核对全 diff、实现、错误与数据流，并 fresh 重跑 focused tests、changed-package vet、gofmt、`git diff --check` 和 Worker exact allowlist，全部通过。
+- PM 以 product baseline `a24a743de595057ff96ae345088fe20205fbe4f1` 对同一 fixed head 再做 Standards/Spec 双轴只读复核，结果均为 PASS / 0 finding；无剩余 blocker 或明确技术债。
+- merge/Issue/branch/Session/worktree 的动态收口证据只写 GitHub tracking 与 fresh lifecycle，不在本 task 文件预写 SHA。

@@ -6,7 +6,7 @@
 
 ## Current
 
-- Active task：C01-F35/C01-F36 persisted Node Snapshot repository（Function [#1148](https://github.com/wcyws/xui/issues/1148)；branch `pm09/c01-f35-f36-snapshot-repository`；任务合同见 [`workers/c01-f35-f36-snapshot-repository.md`](workers/c01-f35-f36-snapshot-repository.md)）。唯一 Worker 启动信息以 tracking [#805](https://github.com/wcyws/xui/issues/805) 的最新 lifecycle comment 为准。
+- Active task/Worker：无。C01-F35/C01-F36 persisted Node Snapshot repository 已由 [#1150](https://github.com/wcyws/xui/pull/1150) 交付；Function [#1148](https://github.com/wcyws/xui/issues/1148)，任务与 Worker 证据见 [`workers/c01-f35-f36-snapshot-repository.md`](workers/c01-f35-f36-snapshot-repository.md)。
 - 最小 `NodeSnapshot` 固定为 `NodeID string`、`State ready|not_ready|offline`、`ObservedAt time.Time`；共享类型唯一落在 `internal/controller/telemetry/snapshot.go`。SQLite migration 固定 `2007/create_node_snapshots`，表 `node_snapshots(node_id PRIMARY KEY, state, observed_at)`，`node_id` 外键指向 `nodes(id)` 并随 Node 删除；不新增第二表、额外字段、index、alias 或 fallback。
 - C01-F35 严格保留 latest：更晚观测替换；完全相同时间与状态幂等；更早观测或相同时间但状态冲突返回 typed conflict 且不覆盖。C01-F36 精确按 Node ID 读取，缺少 Snapshot 返回 typed not-found；invalid/unavailable/infrastructure failures 沿用现有 DomainError 风格并保留 cause。
 - C28-F01 后续 freshness 固定 90 秒（active catalog 默认 30 秒 polling 的三个周期）。无配置 Node、任一 Snapshot 缺失/不完整/来自未来/超过 90 秒、provider/read failure 或 provenance 无法证明均为 `unavailable`，且优先级高于其他 Node 的 offline/not-ready；仅完整 fresh 集合中任一明确 `offline|not_ready` 才为 `not_ready`，其余全 `ready` 才为 `ready`。`source.observed_at` 取参与可信集合的最早时间，`generated_at` 取聚合时间。
@@ -14,7 +14,8 @@
 - 最短调用链冻结为 `C01-F35/C01-F36 → C28-F01 → C02-F58 → C29-F01`；PM00 单独负责 production migration/composition injection，PM16 只消费 HTTP。Task/C06-F09 不得接回 summary。
 - production `MigrateStateDB` 依次组合 v1–v5；N10-F03 经 N07-F01 读取 SlotPair，真实 migration → repository → service → collector 闭环由测试证明。
 - Dashboard summary read-side、shared route、production REST consumer 与 HTTP lifecycle 已交付；缺少可信 provider/read model 时诚实返回 `503 UNAVAILABLE`，不伪造状态。
-- C28-F01、production composition、polling/collection/parser、N05-F01、C23-F09、其他 telemetry collectors 和 quota 均不在当前 Worker；下一项须在本 Function 收口后 fresh 判断。
+- PM fixed-head 验收已通过：Worker exact code/evidence head `770d8d727f6f41f4bccf9f6289fb14f82a877c2d`；focused tests、changed-package vet、gofmt、diff check 与 exact allowlist fresh PASS；Standards/Spec 双轴均 0 finding。review 发现的 persisted zero timestamp 缺口已在原分支修复并重验；无 blocker 或明确技术债。
+- 下一项 fresh 候选为 C28-F01 concrete persisted readiness reader；production migration/composition 仍由 PM00 单独接入。polling/collection/parser、N05-F01、C23-F09、其他 telemetry collectors 和 quota 未因本次 repository pair 自动解锁。
 - Dashboard polling 合同来源如需追溯，按需读取 [`../../archive/2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md`](../../archive/2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md)。
 
 Session、SHA、测试与分支回收只查 Worker、Git 与 GitHub。
