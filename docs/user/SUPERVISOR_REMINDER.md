@@ -21,6 +21,8 @@
 - 当前唯一 Active Role 是 PM09 `01a08e25-8f7e-7f71-ac79-42fcba942971`，从
   `main@a24a743de595057ff96ae345088fe20205fbe4f1` clean 启动；当前无 Active Reviewer 或 Worker。不得重复
   创建 PM09 或越级创建 Worker。
+- 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
+  隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
   1Panel 等成熟 Reference 后自行收敛，不把可验证的小事交给用户。下一步由 PM09 复用 `C01-F35/F36`
   实现 persisted Snapshot read/write，再闭合 C28-F01；Task/C06-F09 不接回 summary。

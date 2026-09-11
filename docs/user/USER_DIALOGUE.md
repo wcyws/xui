@@ -10,6 +10,8 @@
 - 文档治理：唯一入口、current/history 分层、去重、失效内容删除、所有 Role 的日常文档责任。2026-08-30
   原始修正见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
 - Role 与环境：Supervisor/Reviewer/PM/Worker 边界、正式 Session、同用户交接、root 权限和 token 边界。
+  独立 worktree 只约束项目工作，不禁止读取 `/etc/conf/codex/skills` 等机器级公共工具的最新纠正见
+  [`2026-09-11_USER_WORKTREE_TOOL_SCOPE.md`](../archive/2026-09-11_USER_WORKTREE_TOOL_SCOPE.md)。
 - Supervisor 连续执行与换届：不停在阶段汇报、污染触发换届、前任创建继任者后停止执行并保持可见、
   继任者 fresh 接管后归档前任、用户明确暂停例外；2026-09-01 解除暂停并把连续执行授权延续到后续
   Supervisor 的原始授权见
