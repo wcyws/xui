@@ -18,9 +18,9 @@
   收敛的问题先交给用户设计。该流程确定的 PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入 `main`：独立
   `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
-- 当前唯一 Active Role 是 PM09 `01a08e25-8f7e-7f71-ac79-42fcba942971`，从
-  `main@a24a743de595057ff96ae345088fe20205fbe4f1` clean 启动；当前无 Active Reviewer 或 Worker。不得重复
-  创建 PM09 或越级创建 Worker。
+- 当前 Active PM09 为 `01a08e25-8f7e-7f71-ac79-42fcba942971`，唯一 Active Worker 为
+  `01a08e35-4d62-7fe0-8854-237bb44672b5`，承接 Issue #1148 的 `C01-F35/C01-F36` Snapshot repository
+  slice；当前无 Active Reviewer。不得重复创建 PM09 或越级管理 Worker。
 - 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
   隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
