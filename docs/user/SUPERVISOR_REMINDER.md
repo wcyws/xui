@@ -20,7 +20,8 @@
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
 - 当前 Active PM09 为 `01a08e25-8f7e-7f71-ac79-42fcba942971`，唯一 Active Worker 为
   `01a08e35-4d62-7fe0-8854-237bb44672b5`，承接 Issue #1148 的 `C01-F35/C01-F36` Snapshot repository
-  slice；当前无 Active Reviewer。不得重复创建 PM09 或越级管理 Worker。
+  slice；PR #1150 已 Ready，head `770d8d727f6f41f4bccf9f6289fb14f82a877c2d`，等待 PM09 fixed-head 验收、
+  合并和 lifecycle 收口。当前无 Active Reviewer；不得重复创建 PM09 或越级管理 Worker。
 - 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
   隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
