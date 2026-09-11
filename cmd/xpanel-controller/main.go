@@ -11,8 +11,13 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/wcyws/xui/internal/controller/app"
+	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storesnapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
 )
 
 func main() {
@@ -57,6 +62,14 @@ func runController(ctx context.Context, args, environment []string) error {
 	if _, err := app.RunControllerMigrations(ctx, db); err != nil {
 		return err
 	}
+	transactor := storecore.NewTransactor(db)
+	nodeRepository := storenodes.NewRepository(db, transactor)
+	snapshotRepository := storesnapshots.NewRepository(db, transactor)
+	dashboardSummaryReader := controllerdashboard.NewPersistedSummaryReader(
+		nodeRepository,
+		snapshotRepository,
+		time.Now,
+	)
 
 	server, err := buildHTTPServer(cfg, certificate)
 	if err != nil {
@@ -65,7 +78,7 @@ func runController(ctx context.Context, args, environment []string) error {
 	controller, err := app.BuildController(app.Dependencies{
 		DB:                     db,
 		SecretCodec:            codec,
-		DashboardSummaryReader: nil,
+		DashboardSummaryReader: dashboardSummaryReader,
 		SPA:                    spaHandler,
 		HTTPServer:             server,
 		NodePollingScheduler:   nil,
