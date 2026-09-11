@@ -107,6 +107,10 @@ func notFoundUpsertError(snapshot telemetry.NodeSnapshot, cause error) error {
 	return diagnosticError(derrors.CodeNotFound, "node was not found", operationUpsert, EventSnapshotRepoUpsert, "node_lookup", snapshot.NodeID, cause)
 }
 
+func conflictUpsertError(snapshot telemetry.NodeSnapshot, cause error) error {
+	return diagnosticError(derrors.CodeConflict, "snapshot observation conflicts with the latest value", operationUpsert, EventSnapshotRepoUpsert, "latest_compare", snapshot.NodeID, cause)
+}
+
 func failedUpsertError(snapshot telemetry.NodeSnapshot, phase string, cause error) error {
 	return diagnosticError(CodeSnapshotRepoUpsertFailed, "snapshot repository upsert failed", operationUpsert, EventSnapshotRepoUpsert, phase, snapshot.NodeID, cause)
 }

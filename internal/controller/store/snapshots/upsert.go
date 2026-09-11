@@ -14,10 +14,18 @@ const (
 SELECT 1
 FROM nodes
 WHERE id = ?`
+	selectSnapshotForUpsertSQL = `
+SELECT state, observed_at
+FROM node_snapshots
+WHERE node_id = ?`
 	insertSnapshotSQL = `
 INSERT INTO node_snapshots
-    (node_id, state, observed_at)
+	(node_id, state, observed_at)
 VALUES (?, ?, ?)`
+	updateSnapshotSQL = `
+UPDATE node_snapshots
+SET state = ?, observed_at = ?
+WHERE node_id = ?`
 )
 
 // UpsertLatest stores the latest observation for one configured Node.
@@ -54,23 +62,72 @@ func (r *Repository) UpsertLatest(ctx context.Context, input telemetry.NodeSnaps
 			return err
 		}
 
-		callbackPhase = "insert"
-		if _, err := tx.ExecContext(
-			ctx,
-			insertSnapshotSQL,
-			normalized.NodeID,
-			string(normalized.State),
-			normalized.ObservedAt.Format(timeFormat),
-		); err != nil {
+		callbackPhase = "snapshot_lookup"
+		var currentStateRaw, currentObservedAtRaw string
+		err := tx.QueryRowContext(ctx, selectSnapshotForUpsertSQL, normalized.NodeID).Scan(&currentStateRaw, &currentObservedAtRaw)
+		if errors.Is(err, sql.ErrNoRows) {
+			callbackPhase = "insert"
+			if _, err := tx.ExecContext(
+				ctx,
+				insertSnapshotSQL,
+				normalized.NodeID,
+				string(normalized.State),
+				normalized.ObservedAt.Format(timeFormat),
+			); err != nil {
+				callbackErr = err
+				return err
+			}
+			callbackCompleted = true
+			return nil
+		}
+		if err != nil {
 			callbackErr = err
 			return err
 		}
-		callbackCompleted = true
-		return nil
+
+		callbackPhase = "latest_compare"
+		currentState, err := parseSnapshotState(currentStateRaw)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		currentObservedAt, err := parseObservedAt(currentObservedAtRaw)
+		if err != nil {
+			callbackErr = err
+			return err
+		}
+		switch {
+		case normalized.ObservedAt.Before(currentObservedAt):
+			callbackErr = errSnapshotConflict
+			return callbackErr
+		case normalized.ObservedAt.Equal(currentObservedAt) && normalized.State != currentState:
+			callbackErr = errSnapshotConflict
+			return callbackErr
+		case normalized.ObservedAt.Equal(currentObservedAt):
+			callbackCompleted = true
+			return nil
+		default:
+			callbackPhase = "update"
+			if _, err := tx.ExecContext(
+				ctx,
+				updateSnapshotSQL,
+				string(normalized.State),
+				normalized.ObservedAt.Format(timeFormat),
+				normalized.NodeID,
+			); err != nil {
+				callbackErr = err
+				return err
+			}
+			callbackCompleted = true
+			return nil
+		}
 	})
 	if err != nil {
 		if callbackPhase == "node_lookup" && errors.Is(callbackErr, sql.ErrNoRows) {
 			return notFoundUpsertError(input, err)
+		}
+		if errors.Is(callbackErr, errSnapshotConflict) {
+			return conflictUpsertError(input, err)
 		}
 		return failedUpsertError(input, upsertFailurePhase(callbackEntered, callbackPhase, callbackErr, callbackCompleted), err)
 	}
@@ -87,6 +144,8 @@ func (r *Repository) UpsertLatest(ctx context.Context, input telemetry.NodeSnaps
 	)
 	return nil
 }
+
+var errSnapshotConflict = errors.New("snapshot observation is stale or conflicting")
 
 func upsertFailurePhase(callbackEntered bool, callbackPhase string, callbackErr error, callbackCompleted bool) string {
 	if !callbackEntered {

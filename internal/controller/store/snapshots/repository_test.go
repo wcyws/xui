@@ -3,11 +3,13 @@ package snapshots_test
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
@@ -63,6 +65,40 @@ func TestRepositoryUpsertLatestMakesSnapshotRetrievableAfterReopen(t *testing.T)
 	}
 	if !reflect.DeepEqual(reopenedGot, want) {
 		t.Fatalf("GetLatest() after reopen = %#v, want %#v", reopenedGot, want)
+	}
+}
+
+func TestRepositoryUpsertLatestAdvancesOnlyToNewerObservation(t *testing.T) {
+	db, _ := openSnapshotDB(t)
+	defer db.Close()
+	const nodeID = "node-snapshot-monotonic"
+	seedSnapshotNode(t, db, nodeID)
+
+	base := time.Date(2026, 9, 11, 2, 0, 0, 0, time.UTC)
+	repository := storesnapshots.NewRepository(db, storecore.NewTransactor(db))
+	first := telemetry.NodeSnapshot{NodeID: nodeID, State: "ready", ObservedAt: base}
+	newer := telemetry.NodeSnapshot{NodeID: nodeID, State: "offline", ObservedAt: base.Add(time.Second)}
+	older := telemetry.NodeSnapshot{NodeID: nodeID, State: "not_ready", ObservedAt: base.Add(-time.Second)}
+	equalConflict := newer
+	equalConflict.State = "not_ready"
+
+	for _, snapshot := range []telemetry.NodeSnapshot{first, first, newer} {
+		if err := repository.UpsertLatest(context.Background(), snapshot); err != nil {
+			t.Fatalf("UpsertLatest(%#v) error = %v", snapshot, err)
+		}
+	}
+	for _, snapshot := range []telemetry.NodeSnapshot{older, equalConflict} {
+		if err := repository.UpsertLatest(context.Background(), snapshot); !errors.Is(err, derrors.ErrConflict) {
+			t.Fatalf("UpsertLatest(%#v) error = %v, want conflict", snapshot, err)
+		}
+	}
+
+	got, err := storesnapshots.NewRepository(db, nil).GetLatest(context.Background(), nodeID)
+	if err != nil {
+		t.Fatalf("GetLatest() error = %v", err)
+	}
+	if !reflect.DeepEqual(got, newer) {
+		t.Fatalf("GetLatest() = %#v, want newer snapshot %#v", got, newer)
 	}
 }
 
