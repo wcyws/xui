@@ -8,8 +8,9 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 
 ## 当前工作锁
 
-- 当前无 Active Reviewer、PM 或 Worker。C29-F17 已完全收口；Reviewer 已归档，其 STOP 暴露的 Snapshot
-  合同缺口已由用户裁决并结合 Xboard、1Panel、3x-ui 与既有代码事实收敛，下一条 PM09 链可以启动。
+- 当前唯一 Active Role 是 PM09 `01a08e25-8f7e-7f71-ac79-42fcba942971`；当前无 Active Reviewer 或
+  Worker。PM09 已从 `main@a24a743de595057ff96ae345088fe20205fbe4f1` 完成 clean Active gate，正在冻结
+  Snapshot 合同并选择首个 dependency-closed repository leaf，尚未创建 Worker。
 - 最短真实 consumer 链是 `C29-F01 → C02-F58 → C28-F01 concrete persisted reader → snapshot read
   contract`。生产 composition 仍向 `DashboardSummaryReader` 注入 `nil`，且不存在
   `internal/controller/store/snapshots` 或 `migrations/controller/snapshots`。
@@ -19,8 +20,9 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 - 用户已裁决无配置节点或无可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查成熟 Reference 后
   自行收敛。current PRODUCT 与 catalog 已收敛为 PM09 `C01-F35/F36 → C28-F01 → C02-F58`，PM00 负责
   production reader 注入，PM16 C29-F01 只消费 HTTP API；不得把 C06-F09/Task 重新接回 summary。
-- 下一步由唯一 PM09 冻结最小 NodeSnapshot/schema/migration 细节并从 `C01-F35/F36` 的 dependency-closed
-  repository leaf 开始实现，随后闭合 C28-F01 concrete reader 与 production composition。
+- 唯一 PM09 负责冻结最小 NodeSnapshot/schema/migration 细节并从 `C01-F35/F36` 的 dependency-closed
+  repository leaf 开始实现，随后闭合 C28-F01 concrete reader 与 production composition；Supervisor 不得
+  重复创建 PM09 或越级创建 Worker。
 - Zcode 四执行态 fresh 均为 0；Reserve #287/#288/#289/#291/#292 未因 C29-F17 解锁，结论为
   `none(all four public queues empty; do not manufacture work)`。
 
