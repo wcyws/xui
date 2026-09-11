@@ -3,9 +3,11 @@ package snapshots_test
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -99,6 +101,230 @@ func TestRepositoryUpsertLatestAdvancesOnlyToNewerObservation(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got, newer) {
 		t.Fatalf("GetLatest() = %#v, want newer snapshot %#v", got, newer)
+	}
+}
+
+func TestNodeSnapshotJSONUsesFrozenKeysAndValues(t *testing.T) {
+	input := telemetry.NodeSnapshot{
+		NodeID:     "node-snapshot-json",
+		State:      "ready",
+		ObservedAt: time.Date(2026, 9, 11, 2, 3, 4, 123456789, time.UTC),
+	}
+	encoded, err := json.Marshal(input)
+	if err != nil {
+		t.Fatalf("json.Marshal() error = %v", err)
+	}
+	const want = `{"node_id":"node-snapshot-json","state":"ready","observed_at":"2026-09-11T02:03:04.123456789Z"}`
+	if string(encoded) != want {
+		t.Fatalf("json.Marshal() = %s, want %s", encoded, want)
+	}
+}
+
+func TestRepositoryRejectsInvalidInputsAndUnavailableDependencies(t *testing.T) {
+	db, _ := openSnapshotDB(t)
+	defer db.Close()
+	valid := validSnapshot("node-snapshot-errors")
+	repository := storesnapshots.NewRepository(db, storecore.NewTransactor(db))
+	canceled, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	for _, tc := range []struct {
+		name  string
+		ctx   context.Context
+		input telemetry.NodeSnapshot
+	}{
+		{name: "nil_context", input: valid},
+		{name: "canceled_context", ctx: canceled, input: valid},
+		{name: "empty_node_id", ctx: context.Background(), input: telemetry.NodeSnapshot{State: valid.State, ObservedAt: valid.ObservedAt}},
+		{name: "surrounding_node_id_whitespace", ctx: context.Background(), input: telemetry.NodeSnapshot{NodeID: " node-snapshot-errors", State: valid.State, ObservedAt: valid.ObservedAt}},
+		{name: "unknown_state", ctx: context.Background(), input: telemetry.NodeSnapshot{NodeID: valid.NodeID, State: "unknown", ObservedAt: valid.ObservedAt}},
+		{name: "zero_observed_at", ctx: context.Background(), input: telemetry.NodeSnapshot{NodeID: valid.NodeID, State: valid.State}},
+	} {
+		t.Run("upsert_"+tc.name, func(t *testing.T) {
+			err := repository.UpsertLatest(tc.ctx, tc.input)
+			wantCode := derrors.CodeInvalid
+			wantPhase := "entity"
+			if tc.name == "canceled_context" {
+				wantCode = storesnapshots.CodeSnapshotRepoUpsertFailed
+				wantPhase = "context"
+			}
+			if tc.name == "nil_context" {
+				wantPhase = "context"
+			}
+			assertSnapshotError(t, err, wantCode, storesnapshots.EventSnapshotRepoUpsert, "storesnapshots.Repository.UpsertLatest", map[string]string{"phase": wantPhase})
+			if tc.name == "canceled_context" && !errors.Is(err, context.Canceled) {
+				t.Fatalf("canceled UpsertLatest() error = %v, want context.Canceled cause", err)
+			}
+		})
+	}
+
+	var nilRepository *storesnapshots.Repository
+	for _, tc := range []struct {
+		name string
+		repo *storesnapshots.Repository
+	}{
+		{name: "nil_repository", repo: nilRepository},
+		{name: "nil_database", repo: storesnapshots.NewRepository(nil, storecore.NewTransactor(db))},
+		{name: "nil_transaction_runner", repo: storesnapshots.NewRepository(db, nil)},
+	} {
+		t.Run("upsert_"+tc.name, func(t *testing.T) {
+			err := tc.repo.UpsertLatest(context.Background(), valid)
+			assertSnapshotError(t, err, derrors.CodeUnavailable, storesnapshots.EventSnapshotRepoUpsert, "storesnapshots.Repository.UpsertLatest", map[string]string{"phase": "dependencies"})
+		})
+	}
+
+	for _, tc := range []struct {
+		name   string
+		ctx    context.Context
+		nodeID string
+		code   derrors.Code
+		phase  string
+		cause  error
+	}{
+		{name: "nil_context", nodeID: valid.NodeID, code: derrors.CodeInvalid, phase: "context"},
+		{name: "canceled_context", ctx: canceled, nodeID: valid.NodeID, code: storesnapshots.CodeSnapshotRepoGetFailed, phase: "context", cause: context.Canceled},
+		{name: "empty_node_id", ctx: context.Background(), code: derrors.CodeInvalid, phase: "entity"},
+		{name: "surrounding_node_id_whitespace", ctx: context.Background(), nodeID: " node-snapshot-errors", code: derrors.CodeInvalid, phase: "entity"},
+	} {
+		t.Run("get_"+tc.name, func(t *testing.T) {
+			got, err := repository.GetLatest(tc.ctx, tc.nodeID)
+			if !reflect.DeepEqual(got, telemetry.NodeSnapshot{}) {
+				t.Fatalf("GetLatest() result = %#v, want zero snapshot", got)
+			}
+			assertSnapshotError(t, err, tc.code, storesnapshots.EventSnapshotRepoGet, "storesnapshots.Repository.GetLatest", map[string]string{"phase": tc.phase})
+			if tc.cause != nil && !errors.Is(err, tc.cause) {
+				t.Fatalf("GetLatest() error = %v, want cause %v", err, tc.cause)
+			}
+		})
+	}
+
+	for _, tc := range []struct {
+		name string
+		repo *storesnapshots.Repository
+	}{
+		{name: "nil_repository", repo: nilRepository},
+		{name: "nil_database", repo: storesnapshots.NewRepository(nil, nil)},
+	} {
+		t.Run("get_"+tc.name, func(t *testing.T) {
+			got, err := tc.repo.GetLatest(context.Background(), valid.NodeID)
+			if !reflect.DeepEqual(got, telemetry.NodeSnapshot{}) {
+				t.Fatalf("GetLatest() result = %#v, want zero snapshot", got)
+			}
+			assertSnapshotError(t, err, derrors.CodeUnavailable, storesnapshots.EventSnapshotRepoGet, "storesnapshots.Repository.GetLatest", map[string]string{"phase": "dependencies"})
+		})
+	}
+}
+
+func TestRepositoryReturnsTypedNotFoundForMissingNodeAndSnapshot(t *testing.T) {
+	db, _ := openSnapshotDB(t)
+	defer db.Close()
+	repository := storesnapshots.NewRepository(db, storecore.NewTransactor(db))
+
+	missingNode := validSnapshot("node-snapshot-missing")
+	if err := repository.UpsertLatest(context.Background(), missingNode); err == nil {
+		t.Fatal("UpsertLatest(missing node) error = nil, want not-found")
+	} else {
+		assertSnapshotError(t, err, derrors.CodeNotFound, storesnapshots.EventSnapshotRepoUpsert, "storesnapshots.Repository.UpsertLatest", map[string]string{"phase": "node_lookup"})
+		if !errors.Is(err, sql.ErrNoRows) {
+			t.Fatalf("UpsertLatest(missing node) error = %v, want sql.ErrNoRows cause", err)
+		}
+	}
+
+	got, err := repository.GetLatest(context.Background(), "node-snapshot-no-row")
+	if !reflect.DeepEqual(got, telemetry.NodeSnapshot{}) {
+		t.Fatalf("GetLatest(missing snapshot) result = %#v, want zero snapshot", got)
+	}
+	assertSnapshotError(t, err, derrors.CodeNotFound, storesnapshots.EventSnapshotRepoGet, "storesnapshots.Repository.GetLatest", map[string]string{"phase": "lookup"})
+	if !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("GetLatest(missing snapshot) error = %v, want sql.ErrNoRows cause", err)
+	}
+}
+
+func TestRepositoryPreservesClosedDatabaseAndTimestampCauses(t *testing.T) {
+	db, _ := openSnapshotDB(t)
+	seedSnapshotNode(t, db, "node-snapshot-closed")
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+
+	closedSnapshot := validSnapshot("node-snapshot-closed")
+	err := storesnapshots.NewRepository(db, storecore.NewTransactor(db)).UpsertLatest(context.Background(), closedSnapshot)
+	assertSnapshotError(t, err, storesnapshots.CodeSnapshotRepoUpsertFailed, storesnapshots.EventSnapshotRepoUpsert, "storesnapshots.Repository.UpsertLatest", map[string]string{"phase": "begin"})
+	assertClosedDatabaseCause(t, err)
+
+	got, err := storesnapshots.NewRepository(db, nil).GetLatest(context.Background(), closedSnapshot.NodeID)
+	if !reflect.DeepEqual(got, telemetry.NodeSnapshot{}) {
+		t.Fatalf("GetLatest(closed DB) result = %#v, want zero snapshot", got)
+	}
+	assertSnapshotError(t, err, storesnapshots.CodeSnapshotRepoGetFailed, storesnapshots.EventSnapshotRepoGet, "storesnapshots.Repository.GetLatest", map[string]string{"phase": "query"})
+	assertClosedDatabaseCause(t, err)
+
+	db, _ = openSnapshotDB(t)
+	defer db.Close()
+	seedSnapshotNode(t, db, "node-snapshot-corrupt")
+	corrupt := validSnapshot("node-snapshot-corrupt")
+	if err := storesnapshots.NewRepository(db, storecore.NewTransactor(db)).UpsertLatest(context.Background(), corrupt); err != nil {
+		t.Fatalf("seed snapshot: %v", err)
+	}
+	if _, err := db.Exec(`UPDATE node_snapshots SET observed_at = ? WHERE node_id = ?`, "not-a-rfc3339-time", corrupt.NodeID); err != nil {
+		t.Fatalf("corrupt observed_at: %v", err)
+	}
+	got, err = storesnapshots.NewRepository(db, nil).GetLatest(context.Background(), corrupt.NodeID)
+	if !reflect.DeepEqual(got, telemetry.NodeSnapshot{}) {
+		t.Fatalf("GetLatest(corrupt timestamp) result = %#v, want zero snapshot", got)
+	}
+	assertSnapshotError(t, err, storesnapshots.CodeSnapshotRepoGetFailed, storesnapshots.EventSnapshotRepoGet, "storesnapshots.Repository.GetLatest", map[string]string{"phase": "parse_observed_at"})
+	var parseErr *time.ParseError
+	if !errors.As(err, &parseErr) {
+		t.Fatalf("GetLatest(corrupt timestamp) error = %v, want *time.ParseError cause", err)
+	}
+}
+
+func validSnapshot(nodeID string) telemetry.NodeSnapshot {
+	return telemetry.NodeSnapshot{
+		NodeID:     nodeID,
+		State:      telemetry.NodeSnapshotStateReady,
+		ObservedAt: time.Date(2026, 9, 11, 2, 0, 0, 0, time.UTC),
+	}
+}
+
+func assertSnapshotError(t *testing.T, err error, wantCode derrors.Code, wantEvent, wantOperation string, wantContext map[string]string) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", wantCode)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want *DomainError", err)
+	}
+	if domainErr.Code != wantCode {
+		t.Fatalf("domain code = %q, want %q", domainErr.Code, wantCode)
+	}
+	if domainErr.Op != wantOperation {
+		t.Fatalf("domain op = %q, want %q", domainErr.Op, wantOperation)
+	}
+	context := make(map[string]string, len(domainErr.Context))
+	for _, pair := range domainErr.Context {
+		context[pair.Key] = pair.Value
+	}
+	if context["event"] != wantEvent {
+		t.Fatalf("domain event = %q, want %q", context["event"], wantEvent)
+	}
+	for key, value := range wantContext {
+		if context[key] != value {
+			t.Fatalf("domain context[%q] = %q, want %q", key, context[key], value)
+		}
+	}
+}
+
+func assertClosedDatabaseCause(t *testing.T, err error) {
+	t.Helper()
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Err == nil {
+		t.Fatalf("closed database error = %v, want wrapped cause", err)
+	}
+	if !strings.Contains(domainErr.Err.Error(), "sql: database is closed") {
+		t.Fatalf("closed database cause = %q, want database-closed cause", domainErr.Err)
 	}
 }
 
