@@ -57,4 +57,5 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 - `migrations/controller/snapshots/**` 提供 `2007/create_node_snapshots`，仅三列、固定 CHECK 与 Node cascade FK；真实 SQLite migration runner 已验证 fresh definitions、rollback metadata、重跑 idempotence。
 - TDD slices 已分别提交：`0693fbb` migration、`3029fec` type/basic repository、`4432b2b` monotonic latest、`dbcbef1` typed failure behavior、`edb5d66` migration rollback evidence。
 - 测试使用真实 migrated temporary SQLite，并通过 `UpsertLatest`/`GetLatest` 观察持久化、reopen、latest 不覆盖与 typed invalid/unavailable/not-found/conflict/infra causes；未使用 private-helper、call-count、mock/fake-ready。
-- 当前验证：`go test ./migrations/controller/snapshots ./internal/controller/store/snapshots` 通过；最终 focused tests、changed Go packages `go vet`、`gofmt`、`git diff --check` 与 exact allowlist 在 Ready handoff 前复核。
+- Ready gate（2026-09-11）已通过：`go test -count=1 ./internal/controller/telemetry ./internal/controller/store/snapshots ./migrations/controller/snapshots`、changed Go packages `go vet`、gofmt clean、`git diff --check`；`cfafba7...HEAD` exact allowlist 仅包含本 task 文档与三处指定代码路径。
+- 固定 product baseline `a24a743...HEAD` 的 Standards/Spec 双轴 review 已完成；zero persisted timestamp finding 已由 `93fd84f` 修复并重验。Review 同时记录的 `docs/pm/PM09/README.md` 属于预先存在的 `cfafba7` PM setup 变更，Worker 未改动且不触碰 PM-owned 文件。
