@@ -43,5 +43,6 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 
 ## Worker evidence
 
-- Slice 1 已完成：commit `f69a0f6` 新增 concrete `PersistedSummaryReader` 的主 ready 路径，使用真实 migrated SQLite NodeRepo + SnapshotRepo 与 caller fixed clock；`go test ./internal/controller/dashboard` PASS。
-- 后续 slice 仍需补齐完整 freshness/provenance/error 矩阵、focused verification、双轴 review、push 与 PR Ready handoff。
+- 已完成 vertical slices：`f69a0f6` 主 ready 路径；`d9023e6` 无 Node/missing Snapshot；`d9cdd55` offline/not_ready 聚合与最早 provenance；`f4325a4` stale/future；`c4c3291` malformed provenance/provider cause；`c5d78f8` invalid dependency/context 与 Node list cause；`77d78b4` 90 秒边界和 UTC generated_at。
+- 所有行为通过 public `GetDashboardSummary` seam；正常路径使用真实 migrated SQLite NodeRepo + SnapshotRepo 与 fixed clock，异常 provider/provenance 只验证 unavailable/cause，不制造 fake ready。
+- 当前 `go test ./internal/controller/dashboard` PASS；仍需运行最终 focused dashboard tests、dashboard vet、gofmt、diff check、双轴 review、push 与 PR Ready handoff。
