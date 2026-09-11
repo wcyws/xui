@@ -8,23 +8,23 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 
 ## 当前工作锁
 
-- 当前无 Active PM 或 Worker。唯一 Reviewer `01a08c10-a2e9-7332-9ef1-3b969f0d6bf0` 正从 fresh 全局事实
-  比较下一 leaf，只读分析且不实现、不创建 Issue/branch/PR。PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入
-  `main` `f357e0e69997d10935886ff9e29ac3d8934e36bb`；Issue #1138 已关闭，PM/Worker、远端 branch 和临时
-  worktree 已收口。调用边仍为 `C29-F17 → C02-F76`，产品合同只见
-  [`PRODUCT.md`](PRODUCT.md#task-列表-api-ownership)。
-- Supervisor `01a08bf6-1d04-74c1-8043-5788ff6a6c15` 在一次 `wait_threads` 编排调用中发现明确参数/脚本
-  语法漂移，已冻结新增调度并触发正式换届；现有 Reviewer 保持 Active。继任者 fresh 接管后归档本
-  Supervisor，并继续监控同一 Reviewer，不重复创建选叶链。
+- 当前无 Active Reviewer、PM 或 Worker。C29-F17 已完全收口；Reviewer 的 fresh 全局排重已返回 STOP 并
+  归档，当前没有可诚实派发的唯一 dependency-closed real-value leaf。
+- 最短真实 consumer 链是 `C29-F01 → C02-F58 → C28-F01 concrete persisted reader → snapshot read
+  contract`。生产 composition 仍向 `DashboardSummaryReader` 注入 `nil`，且不存在
+  `internal/controller/store/snapshots` 或 `migrations/controller/snapshots`。
 
 ## 当前 blocker 与下一步
 
-- 当前无用户裁决或项目 blocker。下一步从 fresh `origin/main`、Role/GitHub/branch/code/catalog/Zcode 做一次性
-  全局比较与排重，只选择一个 dependency-closed、无冲突且具真实用户价值的 leaf，或给出精确 stop reason；
-  不继承旧候选和旧排除项。C29-F17 收口时 Zcode 四执行态均为 0，Reserve #287/#288/#289/#291/#292 未
-  解锁，结论为 `none(C29-F17 未触发既有 Reserve，且无公开执行队列)`。
-- 当前不缺用户裁决。每次调度仍须 fresh 核验 Role、Git/GitHub、代码、catalog 与 Zcode，不能从本页快照推断
-  Active lifecycle 或外部 ownership。
+- 当前需要用户裁决首个可派 leaf 的精确 ownership：复用 `C01-F35/F36`、重定义 `C28-F01`，或新增不可
+  分离最小 contract task；同时冻结 NodeSnapshot 最小字段与 schema/migration、空/过期/部分快照的
+  `ready/not_ready/unavailable` 映射，以及 read/write/composition edges。裁决前不创建 PM、Worker 或
+  Function Issue。
+- current PRODUCT 已要求 C28-F01/C02-F58 只提供 persisted Snapshot readiness summary、不加入 Task；但
+  catalog 仍把 C28-F01 指向 C03-F05/C06-F09，且缺 snapshot reader/composition ownership 边。不得把
+  C06-F09/Task 重新接回 summary，也不得从冲突 catalog 猜合同。
+- Zcode 四执行态 fresh 均为 0；Reserve #287/#288/#289/#291/#292 未因 C29-F17 解锁，结论为
+  `none(all four public queues empty; do not manufacture work)`。
 
 ## 当前能力摘要
 
