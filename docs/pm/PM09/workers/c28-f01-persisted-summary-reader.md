@@ -48,4 +48,5 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 - 最终验证 PASS：`go test ./internal/controller/dashboard ./internal/controller/httpapi/dashboard`、`go vet ./internal/controller/dashboard`、gofmt、`git diff --check`；`setup...HEAD` 精确 allowlist 只有本 task 文档与 `internal/controller/dashboard/**`。
 - 首轮双轴 review：Spec 0 finding；Standards 无硬违规，仅指出生产错误构造与测试断言的重复形状，已由 `3a0323f` 合并最小共享 helper。
 - 修复后双轴复审：Spec 0 finding；Standards 0 hard finding；仅保留测试边界适配器的一行委托作为非行动性 judgement call。明确技术债与限制：无。
-- Ready handoff：PR [#1153](https://github.com/wcyws/xui/pull/1153) 已创建并保持 OPEN，base `main`，当前 head `600d23f5e93517e1dbaff058cb3c3a232fcc840a`；#1152/#805 保持 OPEN。Worker 不合并、不关闭 Issue、不删除 branch/worktree。
+- Ready handoff：Worker exact handoff head `5aa9d2e069b4766172388f682e2462a4f7f909f6`；PR [#1153](https://github.com/wcyws/xui/pull/1153)，base `main`。Worker 未合并、未关闭 Issue、未删除 branch/worktree。
+- PM fixed-head acceptance：fresh PR head/base/mergeability 核验通过；独立重跑 focused tests、dashboard vet、gofmt、diff check 与 exact setup allowlist 全部 PASS。Worker Session 已归档；merge、Issue 与 branch/worktree 回收由 PM 收口。
