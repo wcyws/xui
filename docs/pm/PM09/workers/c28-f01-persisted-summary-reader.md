@@ -45,5 +45,6 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 
 - 已完成 vertical slices：`f69a0f6` 主 ready 路径；`d9023e6` 无 Node/missing Snapshot；`d9cdd55` offline/not_ready 聚合与最早 provenance；`f4325a4` stale/future；`c4c3291` malformed provenance/provider cause；`c5d78f8` invalid dependency/context 与 Node list cause；`77d78b4` 90 秒边界和 UTC generated_at。
 - 所有行为通过 public `GetDashboardSummary` seam；正常路径使用真实 migrated SQLite NodeRepo + SnapshotRepo 与 fixed clock，异常 provider/provenance 只验证 unavailable/cause，不制造 fake ready。
-- 当前 `go test ./internal/controller/dashboard` PASS；仍需运行最终 focused dashboard tests、dashboard vet、gofmt、diff check、双轴 review、push 与 PR Ready handoff。
-- 首轮双轴 review：Spec 0 finding；Standards 无硬违规，仅指出生产错误构造与测试断言的重复形状，已由 `3a0323f` 合并最小共享 helper，待复审确认。
+- 最终验证 PASS：`go test ./internal/controller/dashboard ./internal/controller/httpapi/dashboard`、`go vet ./internal/controller/dashboard`、gofmt、`git diff --check`；`setup...HEAD` 精确 allowlist 只有本 task 文档与 `internal/controller/dashboard/**`。
+- 首轮双轴 review：Spec 0 finding；Standards 无硬违规，仅指出生产错误构造与测试断言的重复形状，已由 `3a0323f` 合并最小共享 helper。
+- 修复后双轴复审：Spec 0 finding；Standards 0 hard finding；仅保留测试边界适配器的一行委托作为非行动性 judgement call。明确技术债与限制：无。
