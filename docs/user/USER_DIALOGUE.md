@@ -19,7 +19,9 @@
   2026-09-06 对阶段汇报停顿和正式换届的再次纠正见
   [`2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md`](../archive/2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md)；
   2026-09-09 对反复自动停顿的最新纠正见
-  [`2026-09-09_USER_NO_AUTOMATIC_STOP.md`](../archive/2026-09-09_USER_NO_AUTOMATIC_STOP.md)。
+  [`2026-09-09_USER_NO_AUTOMATIC_STOP.md`](../archive/2026-09-09_USER_NO_AUTOMATIC_STOP.md)；2026-09-12 要求在
+  `C17-F05` 完整收口后暂停、不得启动下一 Function/Role 的原始裁决见
+  [`2026-09-12_USER_PAUSE_AFTER_C17_F05.md`](../archive/2026-09-12_USER_PAUSE_AFTER_C17_F05.md)。
 - 产品裁决：Core 复用、Agent 配置、traffic counter、Node usage mode、gRPC surface 等已落实决定；入口身份与
   内部中转凭据分离的最新原话见
   [`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](../archive/2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)；VPS 节点
