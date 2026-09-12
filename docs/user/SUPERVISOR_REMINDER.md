@@ -18,11 +18,11 @@
   收敛的问题先交给用户设计。该流程确定的 PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入 `main`：独立
   `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
-- 新 Supervisor 已 fresh 接管并归档前任；唯一全局 Reviewer 已完成并归档。fresh 全局排重的唯一下一 leaf
-  是 PM00 `C06-F08 RetryTask(taskID)`：只从 `failed` Task 的原始 `kind/node_id/payload` 创建新 `queued`
-  Task，旧 Task 不变，不自动执行、不增加 wire 字段。下一步只创建一个正式 PM00 并持续到 Worker、验收、
-  合并和 lifecycle 收口；C07-F03 catalog、PM05/PM13 current 与 NodeIR 注释漂移另由 owning Role 收敛，
-  不塞入本 Worker。
+- PM00 `C06-F08 RetryTask(taskID)` 已由 PR #1165 合入并完整收口：从 failed Task 的原始
+  `kind/node_id/payload` 创建新 queued Task，旧 Task 不变，不自动执行、不增加 wire 字段；Issue、PM00、
+  Worker、branch 和 Worker worktree 均已收口。当前 Supervisor 在完整 Reviewer/PM 生命周期后主动换届；
+  继任者 fresh 接管并归档前任后，再创建唯一全局 Reviewer。C07-F03 catalog、PM05/PM13 current 与 NodeIR
+  注释漂移仍由 owning Role 单独收敛，不继承为下一 Worker 的附带任务。
 - 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
   隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
