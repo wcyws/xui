@@ -6,6 +6,9 @@
 
 ## Current
 
+- C17-F05 `CompilePolicyStats(ir)` is Active: Function [#1159](https://github.com/wcyws/xui/issues/1159), branch `pm06/c17-f05-compile-policy-stats`, Worker task [`workers/C17-F05.md`](workers/C17-F05.md); source base `main@e1a049e9cf17f0f914044ccfb3ba0d0ec4825bbc`.
+- Frozen P0 contract: consume current `ir.NodeIR` without mutation and return a fresh Xray tree containing only fixed level `0` user uplink/downlink counters, system inbound/outbound uplink/downlink counters, and top-level empty `stats`; `statsUserOnline` is absent. No arbitrary level, IR/schema/UI, I/O, API wiring, fallback, other compiler Function, Task/Dashboard/Snapshot, or unrelated drift repair.
+- Active Worker: pending creation at this setup checkpoint; unique model/runtime is `gpt-5.6-luna / max`. Zcode: none (C17-F05 is the immediate Codex compiler dependency; all four executable states are empty; Reserve #291 remains locked until the complete compiler/final output is accepted).
 - C17-F02 `CompileInbounds(ir)` 已完成：Function [#1073](https://github.com/wcyws/xui/issues/1073)，产品 PR [#1074](https://github.com/wcyws/xui/pull/1074)，PM accepted head `2f3f174cd42375c356c297d5ba018c043ab60b23`，merge `0f8e1fcc0ed707e63cdce5416b20fbbe743c7d08`；最终合同与证据见 [`workers/C17-F02.md`](workers/C17-F02.md)。
 - 已交付 `[]inbound.InboundIR -> CompileInbounds -> []map[string]any`：按输入顺序生成 VLESS/Hysteria2 final inbound JSON，组合 C14 transport、C15 security/VLESS encryption 与 C16 Sockopt/FinalMask/XMUX renderers；reachable provider failure 返回 nil output 和带 `inbound_id` 的 typed error，输入与输出 mutable data 隔离。
 - PM05 provider correction [#1071](https://github.com/wcyws/xui/issues/1071) / [#1072](https://github.com/wcyws/xui/pull/1072) 提供 exact typed Sockopt/FinalMask/XMUX carrier；C17-F02 已接入 C16-F03/F06/F08 direct edges。
