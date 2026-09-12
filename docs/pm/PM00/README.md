@@ -24,6 +24,11 @@
 
 ## Current
 
+- C06-F08 `RetryTask(ctx, taskID)` was accepted by PM00 at code head `0b0e5da` via PR
+  [#1165](https://github.com/wcyws/xui/pull/1165), tracked by Issue [#1164](https://github.com/wcyws/xui/issues/1164)
+  and PM tracking [#17](https://github.com/wcyws/xui/issues/17). It preserves the failed Task while creating one
+  queued Task with only kind, nullable node ID, and opaque payload; the new Task can be handed to the existing C06-F03
+  registered-handler runner. Evidence: [`workers/C06-F08.md`](workers/C06-F08.md). PM00 has no Active Worker.
 - C28-F01 production adoption is accepted by PM00 at implementation head `b011851` in PR [#1156](https://github.com/wcyws/xui/pull/1156); PM00 staged the production SPA and passed the real `runController`/HTTP verification (migration current `2007`, 16-route HTTP startup, persisted ready response, clean cancellation). Issue [#1155](https://github.com/wcyws/xui/issues/1155), Worker evidence [`workers/C28-F01-production-composition.md`](workers/C28-F01-production-composition.md). The existing Snapshot migration is registered and production Dashboard composition now uses the real configured Node repository plus persisted SnapshotRepo; no product debt.
 - C02-F76 `HandleListTasks(w,r)` 已由 PM00 验收并通过 PR
   [#1121](https://github.com/wcyws/xui/pull/1121) 交付：通用 `GET /api/v1/tasks?limit=N` 要求必填正整数
