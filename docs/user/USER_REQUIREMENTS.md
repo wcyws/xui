@@ -59,8 +59,9 @@
   连续执行授权，无需用户再次发送“继续”。
 - 接管确认、阶段汇报和单个 PM/Function 收口都不是默认停点。只有用户明确暂停、必须由用户裁决、阻断
   全部安全推进且 Role 无法恢复的真实故障、同用户额度等待或正式换届才允许全局暂停；局部 blocker 只冻结冲突链。
-- 用户于 2026-09-12 明确要求完成 PM06 `C17-F05 CompilePolicyStats(ir)` 后暂停。该 Function 已完整收口；
-  当前不得选择或创建下一 Function、Reviewer、PM、Worker 或继任 Supervisor，直到用户明确要求继续。
+- 用户于 2026-09-12 要求在 PM06 `C17-F05 CompilePolicyStats(ir)` 完整收口后暂停，随后已明确要求继续；
+  连续执行授权现已恢复。当前 Supervisor 此前已触发线程工具参数漂移换届条件，须先持久化 fresh 事实并
+  创建、核验继任 Supervisor；继任者 fresh 接管并归档前任后，再从 fresh 全局比较启动下一条工作链。
 - 同一 Role/任务链默认留在创建者当前 Linux 用户及其环境；不同 Role 不要求共用账号。每个用户保留自己
   的 HOME、Codex HOME、认证和 token，`root` 只表示具备完整系统权限，不表示切换 Linux `root` 用户。
   token/credits/usage limit 不可用时保留原 Session，不跨用户借 token，不记项目 blocker；用户发送“继续”

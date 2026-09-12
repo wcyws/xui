@@ -19,8 +19,8 @@
   `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
 - 当前无 Active Reviewer、PM 或 Worker。PM06 `C17-F05 CompilePolicyStats(ir)` 已由 PR #1160 合入并完整
-  收口；用户明确要求完成这一块后暂停。当前不得选择或创建下一 Function、Reviewer、PM、Worker 或继任
-  Supervisor，直到用户明确要求继续。
+  收口；用户已解除完成该块后的暂停。当前 Supervisor 此前已触发线程工具参数漂移换届条件，须先持久化
+  fresh 事实并创建、核验继任 Supervisor；继任者接管并归档前任后，再 fresh 创建唯一全局 Reviewer。
 - 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
   隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
