@@ -29,7 +29,8 @@
   [#17](https://github.com/wcyws/xui/issues/17). Its frozen contract preserves the failed Task while creating one
   new queued Task through C01-F28 → C06-F08 → C06-F01/C01-F27; it copies only kind, nullable node ID, and opaque
   payload, never runs automatically or changes wire/state contracts. Worker current and acceptance evidence live in
-  [`workers/C06-F08.md`](workers/C06-F08.md); one formal Worker is pending materialization.
+  [`workers/C06-F08.md`](workers/C06-F08.md); the one formal Active Worker is Session
+  `01a094c8-79da-79a3-a893-c2cfd385247d` in `/root/.codex/worktrees/6b79/xui`.
 - C28-F01 production adoption is accepted by PM00 at implementation head `b011851` in PR [#1156](https://github.com/wcyws/xui/pull/1156); PM00 staged the production SPA and passed the real `runController`/HTTP verification (migration current `2007`, 16-route HTTP startup, persisted ready response, clean cancellation). Issue [#1155](https://github.com/wcyws/xui/issues/1155), Worker evidence [`workers/C28-F01-production-composition.md`](workers/C28-F01-production-composition.md). The existing Snapshot migration is registered and production Dashboard composition now uses the real configured Node repository plus persisted SnapshotRepo; no product debt.
 - C02-F76 `HandleListTasks(w,r)` 已由 PM00 验收并通过 PR
   [#1121](https://github.com/wcyws/xui/pull/1121) 交付：通用 `GET /api/v1/tasks?limit=N` 要求必填正整数
