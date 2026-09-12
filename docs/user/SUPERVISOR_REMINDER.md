@@ -18,9 +18,9 @@
   收敛的问题先交给用户设计。该流程确定的 PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入 `main`：独立
   `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
   伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
-- 当前无 Active Reviewer、PM 或 Worker。PM09 已通过 PR #1150/#1153 完成
-  `C01-F35/C01-F36 → C28-F01`，PM00 已通过 PR #1156 完成 production Snapshot migration/composition；
-  对应 Issue、Worker、branch 和 worktree 均已收口。下一步只从 fresh 全局 Reviewer 结论继续调度。
+- 当前无 Active Reviewer、PM 或 Worker。PM09/PM00 Snapshot 链已收口；fresh Reviewer 已唯一选择 PM06
+  `C17-F05 CompilePolicyStats(ir)` 并归档。当前 Supervisor 因线程工具 cursor 参数漂移冻结新调度并换届；
+  继任者 fresh 接管、归档前任后直接创建唯一 PM06，不重复选叶。
 - 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
   隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
 - 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
