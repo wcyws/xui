@@ -8,10 +8,11 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 
 ## 当前工作锁
 
-- 当前无 Active Reviewer、PM 或 Worker。PM06 `C17-F05 CompilePolicyStats(ir)` 已由 PR #1160 合入并完整
-  收口；用户已明确要求继续。当前 Supervisor 此前已触发线程工具参数漂移换届条件，因此只负责持久化本次
-  fresh 事实并创建、核验继任 Supervisor；继任者 fresh 接管并归档前任后，创建唯一全局 Reviewer，从
-  fresh `origin/main` 比较、排重并返回一个依赖闭合 leaf/PM 或精确 stop reason，不继承历史候选。
+- 新 Supervisor `01a094ab-ebae-7ef1-be48-8ef22e426a07` 已在 fresh
+  `8dfb0755aa2788af0477ab34b06d60f30649d8b1` 接管并归档前任；唯一全局 Reviewer
+  `01a094af-e29f-76d0-8961-aac391be0330` 已完成并归档。fresh 全局比较与排重的唯一下一 leaf 是 PM00
+  `C06-F08 RetryTask(taskID)`；下一步只创建一个正式 PM00，由 PM00 冻结任务、创建和管理唯一 Worker，
+  持续完成 fixed-head 验收、合并及全生命周期收口。
 - `C01-F35/C01-F36` persisted Snapshot repository、`C28-F01` concrete persisted readiness reader 与
   production migration/composition 已分别由 PR #1150、#1153、#1156 合入。真实 consumer 链现为
   `C29-F01 → C02-F58 → C28-F01 → C01-F36 → Controller SQLite node_snapshots`，configured Nodes 来自
@@ -26,10 +27,16 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
   inbound/outbound uplink/downlink 与 top-level empty `stats`；`statsUserOnline` 和额外字段均未输出。
   Function #1159 已关闭，PR #1160 从 final head `b55ee88f7cdb3a11352d65ec4f409a779cda2ef0` 合入为
   `30f37a5a733ac99e104126cf54ddd324f29a7f28`，PM06/Worker、branch 和 worktree 已收口，无遗留债。
+- `C06-F08` 的最小合同是：只允许重试 `failed` Task，读取并保留旧 Task，原样复制 `kind`、nullable
+  `node_id` 与 opaque `payload`，通过既有 C06-F01/C01-F27 创建新的 `queued` Task；不自动 Run，不复制旧
+  phase/progress/log/artifact/time，不新增 retry/parent 或 wire 字段。直接依赖 C01-F28、C06-F01/C01-F27
+  及既有 C06-F03 runner 均已合入；实现只归 PM00 tasks 路径和本 Function 文档，不触碰 shared contract、
+  store/migration、app/router/HTTP/Web/catalog/core 或其他 Function。
 - Reviewer 同轮发现 C07-F03 catalog、PM05 C17-F02 current、PM13 C29-F13 current 与 NodeIR milestone 注释存在
   fresh 漂移；这些不阻塞 C17-F05，不得让本 Worker 顺带修复，后续由 owning Role 单独收敛。
 - Zcode 四执行态 fresh 均为 0；Reserve #291 仍需包括 `C17-F01` 在内的完整 compiler/final output 验收后才
-  可能解锁，结论为 `none(queues empty; C17-F05 alone does not unlock Reserve #291)`。
+  可能解锁。本次自然调度结论为 `none(C06-F08 is the immediate Codex mainline leaf; queues are empty and
+  Reserve #291 remains locked)`。
 
 ## 当前能力摘要
 
