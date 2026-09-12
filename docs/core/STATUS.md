@@ -9,8 +9,9 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 ## 当前工作锁
 
 - 当前无 Active Reviewer、PM 或 Worker。PM06 `C17-F05 CompilePolicyStats(ir)` 已由 PR #1160 合入并完整
-  收口；用户明确要求完成这一块后暂停。当前不得选择或创建下一 Function、Reviewer、PM、Worker 或继任
-  Supervisor，直到用户明确要求继续。
+  收口；用户已明确要求继续。当前 Supervisor 此前已触发线程工具参数漂移换届条件，因此只负责持久化本次
+  fresh 事实并创建、核验继任 Supervisor；继任者 fresh 接管并归档前任后，创建唯一全局 Reviewer，从
+  fresh `origin/main` 比较、排重并返回一个依赖闭合 leaf/PM 或精确 stop reason，不继承历史候选。
 - `C01-F35/C01-F36` persisted Snapshot repository、`C28-F01` concrete persisted readiness reader 与
   production migration/composition 已分别由 PR #1150、#1153、#1156 合入。真实 consumer 链现为
   `C29-F01 → C02-F58 → C28-F01 → C01-F36 → Controller SQLite node_snapshots`，configured Nodes 来自
