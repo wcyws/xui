@@ -8,21 +8,21 @@ PM current、Issue/PR 和 Git 历史保存，不在这里重复。
 
 ## 当前工作锁
 
-- 当前无 Active Reviewer、PM 或 Worker。Supervisor 因工具参数漂移已冻结新调度，待 fresh 持久化后
-  完成正式换届；已收口的 PM09/Worker、branch 和 worktree 不重建。
-- `C01-F35/C01-F36` persisted Snapshot repository 已由 PR #1150 合入；`C28-F01` concrete
-  persisted readiness reader 已由 PR #1153 合入。最短真实 consumer 链已到
-  `C29-F01 → C02-F58 → C28-F01 → C01-F36`，但 production 仍未注册 Snapshot migration，且
-  `cmd/xpanel-controller` 仍向 `DashboardSummaryReader` 注入 `nil`。
+- 当前无 Active Reviewer、PM 或 Worker。PM00 已完成 production Snapshot adoption 并收口；下一步由
+  Supervisor 从 fresh main/GitHub/Role/code/catalog/Zcode 创建一次性全局 Reviewer，选择唯一下一 leaf
+  或返回精确停因。
+- `C01-F35/C01-F36` persisted Snapshot repository、`C28-F01` concrete persisted readiness reader 与
+  production migration/composition 已分别由 PR #1150、#1153、#1156 合入。真实 consumer 链现为
+  `C29-F01 → C02-F58 → C28-F01 → C01-F36 → Controller SQLite node_snapshots`，configured Nodes 来自
+  production Node repository。
 
 ## 当前 blocker 与下一步
 
-- 用户已裁决无配置节点或无可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查成熟 Reference 后
-  自行收敛。current PRODUCT 与 catalog 已收敛为 PM09 `C01-F35/F36 → C28-F01 → C02-F58`，PM00 负责
-  production reader 注入，PM16 C29-F01 只消费 HTTP API；不得把 C06-F09/Task 重新接回 summary。
-- PM09 已完成 `C01-F35/C01-F36 → C28-F01` 并收口。继任 Supervisor 应从 fresh main/GitHub/
-  Role/code/catalog 再核后创建 PM00，只接入 production Snapshot migration 与 composition；不重做
-  reader，不修改 C02-F58/C29-F01 合同，不把 Task/C06-F09 接回 summary。
+- 用户裁决的 Snapshot 状态合同已由 production 链采用：无配置节点或无可信、完整、fresh Snapshot 为
+  `unavailable`；完整 fresh 集合中任一 `offline/not_ready` 为 `not_ready`；只有完整 fresh 且全 ready 为
+  `ready`。C02-F58/C29-F01 wire 未改变，C06-F09/Task 未接回 summary。
+- 当前无已知产品 blocker。下一项不从本文件静态指定；一次性 Reviewer 必须从 fresh 全局事实做依赖闭合、
+  provider/consumer 与 ownership 排重后只返回一个真实价值 leaf/PM，或精确 stop reason。
 - Zcode 四执行态 fresh 均为 0；Reserve #287/#288/#289/#291/#292 未因 C29-F17 解锁，结论为
   `none(all four public queues empty; do not manufacture work)`。
 
