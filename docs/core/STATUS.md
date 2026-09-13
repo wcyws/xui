@@ -8,7 +8,7 @@
 
 同次节点模型聚合、完整配置编译及 PM17 typed Draft 初始化/读取已交付，对应 PM/Worker 已自然返回并归档，本轮产品分支已清理。当前推进 C01-F22 修改保存；同次身份冻结和真实预览仍是后继，不重复派遣 F04/F01/F21，也不把测试 seed 当已交付保存接口。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 已完成[正式交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)，前任已归档。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 与 F21 PM17 均已最终返回并归档。新正式 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 在 assigned 4938 按 [tracking #1253](https://github.com/wcyws/xui/issues/1253) 接续 C01-F22，复用已交付 Document 和迁移；不再取得 PM00 app 路径特许。旧 #200/#201 先核对保全再按唯一 PR 规则接管，后四级 stack 不自动 rebase 或清理。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 在完整接管、跨 PM Review 及两轮 PM 通信后识别上下文混杂风险，已按 [#1257](https://github.com/wcyws/xui/issues/1257) 冻结新 Function；等待当前 PM17 自然完成并最终返回后再正式交接，不催促或中断。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 与 F21 PM17 均已结束归档。当前 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 在 assigned 4938 按 [tracking #1253](https://github.com/wcyws/xui/issues/1253) 继续已派 C01-F22，尚未最终返回；复用已交付 Document 和迁移，没有 PM00 app 路径特许。旧 #200/#201 先核对保全再按唯一 PR 规则接管，后四级 stack 不自动 rebase 或清理。
 
 ## 本次 Zcode 发布
 
