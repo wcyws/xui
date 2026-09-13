@@ -96,6 +96,8 @@
 
 ## 当前状态（2026-09-13）
 
+当前唯一任务 [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)，[Function #1231](https://github.com/wcyws/xui/issues/1231) / [tracking #298](https://github.com/wcyws/xui/issues/298)，分支 `codex/pm06-c17-f10-1231`；PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 从 fresh `1937b736` 启动，Worker 创建待核验。仅纯对象追踪，C17-F01和其他消费者仍属后继。
+
 本轮 [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md) 已通过 PM 独立验收；唯一 [Function #1227](https://github.com/wcyws/xui/issues/1227) / [PR #1228](https://github.com/wcyws/xui/pull/1228) / [tracking #298](https://github.com/wcyws/xui/issues/298)，原分支 `codex/pm06-c17-f07-1227` 收口。`ApplyRawPatch(RawPatchConfig{JSON, APIAddress, Inbounds}, patch)` 调用唯一 RFC7396 helper，检查最终 xui-api、必需统计及受管身份关系；错误含字段路径并返回 nil，合法高级配置保留。缺省 patch 与 JSON null 分开，完整 C17-F01/final maps 仍是后继。
 
 PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`（assigned `0bd4/xui`）独立审阅真实调用/数据流并运行 Go1.27.1 本函数定向测试及官方 Xray26.7.28 配置/实际 StatsService/HandlerService 验证，全部通过；接受 compiler subtree `926e337bd79695c494c34d79d06b70f626e21bc3`。Worker `01a09a36-356d-7f20-8d11-819cab4c1d0e`（assigned `e0fe/xui`）实际 Luna/max、自有 capi 环境/完全访问/never/sudo 已核验，自然最终返回 `5af0da60`，PM 集成为 `04cc84d9`；native wait completed 后已归档，无待返回 Worker。合并与干净工作区/分支回收终态见 #298。
