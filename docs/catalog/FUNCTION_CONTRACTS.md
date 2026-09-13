@@ -478,7 +478,7 @@
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
 | Responsibility | 保存可变 Draft。 |
-| Input | 现有 typed drafts.Draft；caller Version 原值，Document schema/字段/patch 见 [F22 task](../pm/PM17/workers/c01-f22-save-draft.md) |
+| Input | 现有 typed drafts.Draft；caller Version 原值，Document schema/字段/patch 见 [F22 task](../pm/PM17/workers/c01-f22-save-draft.md)；C10-F03 直接传入 caller 显式目标与版本 |
 | Output | 实际持久 drafts.Draft；数据库 CreatedAt、本次 UpdatedAt；NotFound 不插入，失败零 Draft/保留 cause；不递增版本或推进 applied |
 | Caller / actor | C10-F02;C10-F03;C10-F09 |
 | Calls | C01-F02 |
@@ -3123,7 +3123,7 @@
 | Caller / actor | C02-F16 |
 | Calls | C10-F01;C10-F03 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 自动清理源 node_id、IP、证书状态、revision |
+| Result / debug | 自动清理源 node_id、IP、证书状态、revision；调用 C10-F03 时显式提供目标 NodeID、Version 与完整 typed Draft，不由 F03 自动递增或建行 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -3447,20 +3447,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F03 — `ReplaceDraft(nodeID, document)`
+## C10-F03 — `ReplaceDraft(ctx context.Context, input drafts.Draft) (drafts.Draft, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | service / 3 |
-| Responsibility | Raw/import 场景整体替换。 |
-| Input | 完整 Draft |
-| Output | NodeDraft |
+| Responsibility | Raw/import 场景完整配置替换保存。 |
+| Input | 完整 typed drafts.Draft；caller 提供目标 NodeID、显式 Version 与全部 Document；[冻结 task](../pm/PM17/workers/c10-f03-replace-draft.md) |
+| Output | C01-F22 实际持久读回 drafts.Draft；保存 caller Version 与数据库时间；失败零 Draft，保留 provider code/cause |
 | Caller / actor | C08-F05;C10-F04;C27-F06 |
 | Calls | C01-F22 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 先做 schema 基础验证 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 完整替换目标 Document；不 merge、默认填充、自动递增版本、隐式建行、编译、Push 或推进 applied；HTTP/app 与三个 caller 尚未接入。 |
+| Result / debug | 先校验 DocumentSchemaVersion；编码/结构检查复用 F22，基础 schema 检查不等于 Core 可运行验证。 |
+| Minimal verification | 真实 migration→F21创建→本 service连续替换→持久读回/reopen；schema/编码失败不改原行、缺行不插入；见 task。 |
 
 
 ## C10-F04 — `CloneDraft(sourceID, targetID)`
@@ -3475,7 +3475,7 @@
 | Caller / actor | Node editor HTTP API and deployment service |
 | Calls | C10-F01;C10-F03 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 不复制应用状态 |
+| Result / debug | 不复制应用状态；调用 C10-F03 时显式提供目标 NodeID、Version 与完整 typed Draft，不由 F03 自动递增或建行 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -6131,7 +6131,7 @@
 | Caller / actor | backup/import/export HTTP API/task handler |
 | Calls | C10-F03 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 不读取节点手工配置 |
+| Result / debug | 不读取节点手工配置；调用 C10-F03 时显式提供目标 NodeID、Version 与完整 typed Draft，不由 F03 自动递增或建行 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
