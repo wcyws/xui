@@ -96,7 +96,7 @@
 
 ## 当前状态（2026-09-13）
 
-当前唯一任务 [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)，[Function #1231](https://github.com/wcyws/xui/issues/1231) / [tracking #298](https://github.com/wcyws/xui/issues/298)，分支 `codex/pm06-c17-f10-1231`；PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 从 fresh `1937b736` 启动，Worker 创建待核验。仅纯对象追踪，C17-F01和其他消费者仍属后继。
+当前唯一任务 [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)，[Function #1231](https://github.com/wcyws/xui/issues/1231) / [tracking #298](https://github.com/wcyws/xui/issues/298)，分支 `codex/pm06-c17-f10-1231`；PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 从 fresh `1937b736` 启动，唯一 Worker `01a09a7e-7f5f-7ba0-a125-ae30ec9bed43` 已在列表确认 active、assigned `2029/xui`，实际 rollout 为 Luna/max、danger-full-access/never，自身 capi config/auth owner1002、sudo 已核验。PR [#1233](https://github.com/wcyws/xui/pull/1233) 为本任务唯一 draft PR。仅纯对象追踪，C17-F01和其他消费者仍属后继。
 
 本轮 [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md) 已通过 PM 独立验收；唯一 [Function #1227](https://github.com/wcyws/xui/issues/1227) / [PR #1228](https://github.com/wcyws/xui/pull/1228) / [tracking #298](https://github.com/wcyws/xui/issues/298)，原分支 `codex/pm06-c17-f07-1227` 收口。`ApplyRawPatch(RawPatchConfig{JSON, APIAddress, Inbounds}, patch)` 调用唯一 RFC7396 helper，检查最终 xui-api、必需统计及受管身份关系；错误含字段路径并返回 nil，合法高级配置保留。缺省 patch 与 JSON null 分开，完整 C17-F01/final maps 仍是后继。
 
