@@ -88,7 +88,7 @@
 
 ## 本轮任务
 
-当前仅推进 [C10-F03 ReplaceDraft / #1269](workers/c10-f03-replace-draft.md)，tracking #1253；唯一分支 `codex/pm17-c10-f03-1269`。完整 typed Draft 输入携带目标 NodeID、显式 Version 和完整 Document；service 先基础 schema 验证，再直接消费 F22 并返回真实持久读回。caller Version 原值保存、不递增、不隐式建行、不推进 applied；不是 F02 或完整 HTTP/app 编辑链。产品只新增 drafts/replace.go 与必要测试，store 现有接口足够。Worker 待创建。
+当前仅推进 [C10-F03 ReplaceDraft / #1269](workers/c10-f03-replace-draft.md)，tracking #1253；唯一分支 `codex/pm17-c10-f03-1269`。完整 typed Draft 输入携带目标 NodeID、显式 Version 和完整 Document；service 先基础 schema 验证，再直接消费 F22 并返回真实持久读回。caller Version 原值保存、不递增、不隐式建行、不推进 applied；不是 F02 或完整 HTTP/app 编辑链。产品只新增 drafts/replace.go 与必要测试，store 现有接口足够。唯一 Worker `01a09b98-2e61-75c1-b121-29de6297cf06` 已 materialize，assigned `887b/xui`，真实 Luna/max/danger-full-access/never，native active。
 
 F21/F22/F06 已交付，接口与证据继续保留；不重新实施，不恢复旧 opaque stack。完成本 Function 后返回 Supervisor，不自行选择下一 Function。
 
@@ -112,7 +112,7 @@ F21/F22/F06 已交付，接口与证据继续保留；不重新实施，不恢�
 
 ## 当前状态
 
-本轮 PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，实际 assigned `/home/capi/.codex/worktrees/9d0a/xui`；真实 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub wcyws 已核验。intake clean detached HEAD=fresh origin/main=`75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。唯一 Function #1269、branch `codex/pm17-c10-f03-1269`，Worker/PR 待创建。冻结签名 `NewReplaceService(writer).ReplaceDraft(ctx,input Draft) (Draft,error)`，只以 F22 为 provider。基础检查复用 schema 常量，编码/结构和真实事务保存依赖 F22，避免复制存储规则。
+本轮 PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，实际 assigned `/home/capi/.codex/worktrees/9d0a/xui`；真实 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub wcyws 已核验。intake clean detached HEAD=fresh origin/main=`75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。唯一 Function #1269、branch `codex/pm17-c10-f03-1269`，唯一 Worker `01a09b98-2e61-75c1-b121-29de6297cf06` 已 materialize 于 assigned `887b/xui`，真实 Luna/max/danger-full-access/never；PR 待产品提交。冻结签名 `NewReplaceService(writer).ReplaceDraft(ctx,input Draft) (Draft,error)`，只以 F22 为 provider。基础检查复用 schema 常量，编码/结构和真实事务保存依赖 F22，避免复制存储规则。
 
 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 与 [PR #1264](https://github.com/wcyws/xui/pull/1264) 已合并收口；固定验收/产品树/生命周期见 task 与 tracking [最终回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5654355055)。无旧 Active Worker。
 
