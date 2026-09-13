@@ -467,7 +467,7 @@
 | Caller / actor | C10-F01;C10-F02;C10-F06 |
 | Calls | C01-F02 |
 | State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 GetTx 由 C10-F06 在同一短事务消费，不调用 GetOrCreate。 |
-| Result / debug | DRAFT_REPO_GET_OR_CREATE；GetTx: DRAFT_REPO_GET，not_found/sql.ErrNoRows 或 drafts.repo_get_failed/cause，错误零 Draft |
+| Result / debug | C10-F02消费GetOrCreate后自行递增版本；F21本身不更新已有行。  DRAFT_REPO_GET_OR_CREATE；GetTx: DRAFT_REPO_GET，not_found/sql.ErrNoRows 或 drafts.repo_get_failed/cause，错误零 Draft |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -478,7 +478,7 @@
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
 | Responsibility | 保存可变 Draft。 |
-| Input | 现有 typed drafts.Draft；caller Version 原值，Document schema/字段/patch 见 [F22 task](../pm/PM17/workers/c01-f22-save-draft.md)；C10-F03 直接传入 caller 显式目标与版本 |
+| Input | C10-F02传入读取版本加1及选择性修改后的完整Draft； 现有 typed drafts.Draft；caller Version 原值，Document schema/字段/patch 见 [F22 task](../pm/PM17/workers/c01-f22-save-draft.md)；C10-F03 直接传入 caller 显式目标与版本 |
 | Output | 实际持久 drafts.Draft；数据库 CreatedAt、本次 UpdatedAt；NotFound 不插入，失败零 Draft/保留 cause；不递增版本或推进 applied |
 | Caller / actor | C10-F02;C10-F03;C10-F09 |
 | Calls | C01-F02 |
@@ -1394,7 +1394,7 @@
 | Output | NodeDraft |
 | Caller / actor | C02-F01 |
 | Calls | C10-F02;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_DRAFT_PATCH |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3106,7 +3106,7 @@
 | Output | DraftPatch |
 | Caller / actor | C02-F62 |
 | Calls | C10-F02;C01-F41;C09-F08 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | ClientRef 保持全局引用 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3138,7 +3138,7 @@
 | Output | Inbound |
 | Caller / actor | Template/Clone HTTP API |
 | Calls | C12-F01;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 端口/tag 冲突提示用户修改 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3154,7 +3154,7 @@
 | Output | Outbound |
 | Caller / actor | Template/Clone HTTP API |
 | Calls | C13-F01;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 管理型 Relay 引用不得盲复制 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3266,7 +3266,7 @@
 | Output | DeleteReport |
 | Caller / actor | C02-F29 |
 | Calls | C01-F14;C01-F19;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 清理受影响绑定与中心配置引用后才成功；不清用户B历史账。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3282,7 +3282,7 @@
 | Output | NodeClientBinding |
 | Caller / actor | C02-F30;C08-F08 |
 | Calls | C01-F16;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 同节点唯一；只同步 ClientRef/Inbound 绑定，不接受 Traffic Policy |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3298,7 +3298,7 @@
 | Output | NodeClientBinding |
 | Caller / actor | C02-F31;C09-F10 |
 | Calls | C01-F17;C01-F16;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 不影响其他节点；拒绝 quota/expiry/reset，Traffic Policy/Quota 由 PM10 独立维护 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3314,7 +3314,7 @@
 | Output | DeleteReport |
 | Caller / actor | Client HTTP API and relay service |
 | Calls | C01-F20;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | Push 后远端移除 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3431,20 +3431,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F02 — `PatchDraft(nodeID, patch)`
+## C10-F02 — `PatchDraft(ctx context.Context, nodeID string, patch drafts.Patch) (drafts.Draft,error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | service / 3 |
-| Responsibility | 保存 UI 修改。 |
-| Input | 结构化 patch |
-| Output | NodeDraft |
+| Responsibility | 中心配置局部编辑真实持久保存。 |
+| Input | typed Patch 的可选 Inbounds/Outbounds/Core/RawPatch；nil保留，显式值整组替换，列表caller提供完整新值；[冻结task](../pm/PM17/workers/c10-f02-patch-draft.md) |
+| Output | F22实际持久Draft、数据库时间；失败零Draft/保留provider code/cause |
 | Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C09-F03;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
 | Calls | C01-F21;C01-F22 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 递增 draft_version；不得接收 Traffic Policy/Quota patch |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | F21读取/创建明确空态→仅修改显式字段组→已读Version加1→F22保存；新行首次patch返回2，空patch仍保存加1。两个既有repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 |
+| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；不修改schema/显式目标，不默认填充/编译/Push/推进applied；F03继续保存caller Version；HTTP/app及其他caller接入不计本片。 |
+| Minimal verification | 真实migration与repository连续局部编辑、未选字段保持、typed/RawPatch三态大数、版本+1及数据库重开；编码失败已有行不变、provider cause；见task。 |
 
 
 ## C10-F03 — `ReplaceDraft(ctx context.Context, input drafts.Draft) (drafts.Draft, error)`
@@ -3570,7 +3570,7 @@
 | Output | NodeDraft |
 | Caller / actor | Node editor HTTP API and deployment service |
 | Calls | C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继将原始merge-patch存入drafts.Patch.RawPatch；其JSON值不是F02结构化Patch本身，F02不执行raw merge。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 中心保存raw patch；编译末尾单一应用点。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -4802,7 +4802,7 @@
 | Output | Task |
 | Caller / actor | Push/rollback HTTP API and task handler |
 | Calls | C10-F02;C19-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 避免远端碎片状态 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -4914,7 +4914,7 @@
 | Output | InboundConfig |
 | Caller / actor | C20-F01 |
 | Calls | C12-F01;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 默认只允许 service client |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -4930,7 +4930,7 @@
 | Output | OutboundConfig |
 | Caller / actor | C20-F01 |
 | Calls | C13-F01;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 绑定 stream/security |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -4946,7 +4946,7 @@
 | Output | DraftPatch |
 | Caller / actor | C20-F01 |
 | Calls | C12-F06;C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 生成最小路由 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -4962,7 +4962,7 @@
 | Output | RelayLink |
 | Caller / actor | C02-F43 |
 | Calls | C10-F02;C01-F47 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 需要分别 Push 两节点 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -4978,7 +4978,7 @@
 | Output | DeletePlan |
 | Caller / actor | C02-F44 |
 | Calls | C10-F02;C01-F49 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 不自动删除普通用户对象 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -5218,7 +5218,7 @@
 | Output | Draft |
 | Caller / actor | Domain/certificate HTTP API and task handler |
 | Calls | C10-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | CF XHTTP/TLS 向导使用 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
