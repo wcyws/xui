@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/wcyws/xui/internal/node/install"
 )
 
 const runtimeStatusUnit = "xray.service"
@@ -25,6 +27,10 @@ type runtimeStatusCommandRunner interface {
 	Output(context.Context, string, ...string) ([]byte, error)
 }
 
+type xrayServiceBinder interface {
+	BindXrayService(string, string) error
+}
+
 type execRuntimeStatusCommandRunner struct{}
 
 func (execRuntimeStatusCommandRunner) Output(ctx context.Context, name string, args ...string) ([]byte, error) {
@@ -36,15 +42,19 @@ func (execRuntimeStatusCommandRunner) Output(ctx context.Context, name string, a
 // production implementation; its narrow unexported seams are replaced only by
 // package tests.
 type RuntimeStatusProvider struct {
-	runner   runtimeStatusCommandRunner
-	readFile func(string) ([]byte, error)
+	runner        runtimeStatusCommandRunner
+	readFile      func(string) ([]byte, error)
+	stat          func(string) (os.FileInfo, error)
+	serviceBinder xrayServiceBinder
 }
 
 // NewRuntimeStatusProvider returns a provider backed by systemctl and /proc.
 func NewRuntimeStatusProvider() *RuntimeStatusProvider {
 	return &RuntimeStatusProvider{
-		runner:   execRuntimeStatusCommandRunner{},
-		readFile: os.ReadFile,
+		runner:        execRuntimeStatusCommandRunner{},
+		readFile:      os.ReadFile,
+		stat:          os.Stat,
+		serviceBinder: install.NewUnitInstaller(),
 	}
 }
 
