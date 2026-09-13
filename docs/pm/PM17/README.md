@@ -88,7 +88,7 @@
 
 ## 本轮交付
 
-本轮只交付 [C10-F02 PatchDraft / #1273](workers/c10-f02-patch-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。typed结构化patch按显式字段组修改，F21→版本加一→F22真实保存；F03已交付的caller显式Version不变。冻结细节和Reference见task；后继Function由Supervisor选择。
+本轮已实现并通过PM独立验收 [C10-F02 PatchDraft / #1273](workers/c10-f02-patch-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。typed结构化patch按显式字段组修改，F21→版本加一→F22真实保存；F03已交付的caller显式Version不变。冻结细节和Reference见task；后继Function由Supervisor选择。
 
 F21/F22/F06/F03既有能力与接口证据继续保留，不恢复旧opaque stack或旧Role。
 
@@ -112,7 +112,11 @@ F21/F22/F06/F03既有能力与接口证据继续保留，不恢复旧opaque stac
 
 ## 当前状态
 
-本轮 PM `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，assigned `/home/capi/.codex/worktrees/5bf9/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GitHub wcyws已核验。fresh baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`；唯一Function #1273、分支 `codex/pm17-c10-f02-1273`。唯一 [PR #1274](https://github.com/wcyws/xui/pull/1274) 已建立。Worker `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196` 已materialized/native active，assigned `/home/capi/.codex/worktrees/07ff/xui`，PM独立核验真实Luna/max/danger-full-access/never，Worker已回报capi自有HOME/config/auth ownership、sudo/GH wcyws通过；从冻结 `ce7d10dd` detached实施。当前仅此Active Worker。
+本轮PM `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，assigned `/home/capi/.codex/worktrees/5bf9/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GH wcyws已核验。baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`；唯一Function #1273 / [PR #1274](https://github.com/wcyws/xui/pull/1274) / 分支 `codex/pm17-c10-f02-1273`。
+
+F02已独立验收通过，fixed head `e9d8987f1cad827208075243d23e679f2e088df5`；[PM验收](https://github.com/wcyws/xui/pull/1274#issuecomment-5654761002)，4/4 TestPatchDraft*、gofmt/diff-check PASS。真实迁移→F02创建version2→连续局部编辑到version8→数据库重开等价、未选typed组保持、RawPatch三态大数/失败保已有行已证明。产品仅新增drafts/patch.go与patch_test.go；drafts树 `e6b71099bc899a11d84d4fb820464d992a73c979`，store/drafts树 `3ef2a243d20ab9058d70958da5b9a0a2477331bc` 不变。F02及18条直接边双方合同已同步，拓扑不变，无新增Reference ID。
+
+唯一Worker `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196`，assigned07ff/xui，真实Luna/max/danger-full-access/never及自有环境/sudo/GH核验通过，final `05583a5ddd14d5737986491ed1de078c3a1b5e5e` 与PM验收产品树一致；native completed/error=null后已归档，无Active Worker。仅按PM意见复用已有测试fixture，无业务返修或业务删除。final/merge树与Issue/branch/干净临时树终态由PM在tracking #1253同轮收口，不启动下一Function。
 
 C10-F03 / #1269 CLOSED / [#1270 MERGED](https://github.com/wcyws/xui/pull/1270)，merge `51b460e3471036dba287cd9c2e0dbba2d4dbdf2f`；完整替换保留caller Version，真实保存与独立验收见 [F03 task](workers/c10-f03-replace-draft.md) 和tracking。旧Worker自然完成并归档；不会重新实施。
 
@@ -126,7 +130,7 @@ C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [PR #1259](https://g
 
 F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
 
-PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，C10-F06 已实际消费；完整替换 service C10-F03 已交付；HTTP/app 全局装配、其他 C10 编辑服务、PM07 Push 与 PM03→PM01 同源 Agent writer 留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
+PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，C10-F06 已实际消费；完整替换 service C10-F03 已交付；HTTP/app 全局装配、其余 C10 编辑服务、PM07 Push 与 PM03→PM01 同源 Agent writer 留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
 
 ## 接口与任务证据
 

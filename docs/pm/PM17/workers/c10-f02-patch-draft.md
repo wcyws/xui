@@ -28,7 +28,7 @@ MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：
 - `internal/web/service/xray_setting.go:136–223` UpdateWarpXraySetting：先读现有模板、局部赋值、再Save。采用读当前内容→仅选定字段变更→真实保存；不采用map重编码、静默no-op、Warp业务、身份兜底或healing。
 - `internal/web/service/setting.go:347–390` getSetting/saveSetting/setString：采用实际持久值/错误传播，不采用default map。
 
-PM实读缓存 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`、`/tmp/xui-pm17-f21-preservation/reference/3x-ui/internal/web/service/setting.go`；Worker复核相关源码即可。XUI持久typed Document天然定义字段组，因此用可选typed字段直接衔接，不另发明raw JSON merge。版本递增来自F02当前合同，参考不拥有XUI版本语义。沿用既有3x-ui Reference ID，无pin变更。
+PM实读缓存 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`、`/tmp/xui-pm17-f21-preservation/reference/3x-ui/internal/web/service/setting.go`；Worker已复核相关源码。XUI持久typed Document天然定义字段组，因此用可选typed字段直接衔接，不另发明raw JSON merge。版本递增来自F02当前合同，参考不拥有XUI版本语义。沿用既有3x-ui Reference ID，无pin变更。
 
 ## 最小完成证明
 
@@ -36,7 +36,7 @@ PM实读缓存 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`、`/tmp/xu
 
 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`，gofmt、git diff --check。Worker提交后自然返回final、实际路径、命令与限制；PM在自身assigned树独立检查fixed head并验收合并。无workaround/授权未完成债。
 
-## 当前执行（2026-09-14）
+## 已交付实现与验证（2026-09-14）
 
 实际 Worker session `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196` 在 assigned
 `/home/capi/.codex/worktrees/07ff/xui`，按 Luna/max、danger-full-access/never 从冻结提交
@@ -53,5 +53,13 @@ patch→close/reopen、未选字段保留、列表替换/清空、Core 零值、
 
 当前 focused 验证已通过：
 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`。
-格式化使用 `/home/capi/.local/go1.27.1/bin/gofmt`；尚未提交，待最终 diff 检查后由 Worker 在 detached
-HEAD 提交，PM 在自身 assigned 树独立核验固定提交、验收、合并和生命周期收口。
+格式化使用 `/home/capi/.local/go1.27.1/bin/gofmt`，`git diff --cached --check` 通过；Worker 已在
+detached HEAD 提交且未 push，PM 在自身 assigned 树独立核验固定提交、验收、合并和生命周期收口。
+
+## PM独立验收与生命周期
+
+PM在assigned 5bf9/xui验收fixed head `e9d8987f1cad827208075243d23e679f2e088df5`，Worker最终 `05583a5ddd14d5737986491ed1de078c3a1b5e5e` 两个产品文件与该head完全一致。全文检查实现/调用链/数据流及最小测试；fresh focused命令4/4 PASS，gofmt/diff-check PASS；日志 `/tmp/xui-pm17-f02-evidence/pm-patch-tests.log`，[独立验收](https://github.com/wcyws/xui/pull/1274#issuecomment-5654761002)。按PM意见复用replace_test既有fixture，未改replace_test，未做业务返修/删除。
+
+drafts产品树 `e6b71099bc899a11d84d4fb820464d992a73c979`；store/drafts树 `3ef2a243d20ab9058d70958da5b9a0a2477331bc` 与baseline不变。验收后只有文档变化；README提供真实构造与caller边界。F02及18条直接边的双方catalog已同步，existing edge拓扑无变化；本次Reference证据保留本task，不新增ID或改变pin。
+
+Worker已自然native completed/error=null，提交时assigned07ff干净detached；PM归档并核对archived list，无Active Worker。唯一PR #1274合并、#1273关闭及本轮branch/干净临时worktree终态见[tracking #1253](https://github.com/wcyws/xui/issues/1253)，不展开下一Function。旧stack/preservation目录/refs及共享工作树全部保全。Zcode: none(F02主线必需保存provider；#287仅新Reference ID触发，本次沿用3x-ui，无新增ID)。
