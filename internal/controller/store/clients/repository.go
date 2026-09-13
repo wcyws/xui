@@ -44,6 +44,13 @@ type Repository struct {
 	tx TxRunner
 }
 
+// sqlQueryer is the smallest query seam shared by the repository's direct
+// database reads and its caller-owned transaction reads.
+type sqlQueryer interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}
+
 // NewRepository binds db and tx. Production callers pass the same db to
 // core.NewTransactor and this constructor explicitly.
 func NewRepository(db *sql.DB, tx TxRunner) *Repository {

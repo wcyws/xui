@@ -42,16 +42,38 @@ func (r *Repository) ListBindingsByNode(ctx context.Context, nodeID string) ([]c
 	if r == nil || r.db == nil {
 		return nil, unavailableListBindingsByNodeError(nodeID)
 	}
+	return listBindingsByNode(ctx, r.db, nodeID)
+}
 
+// ListBindingsByNodeTx reads all bindings for one existing node using only the
+// caller-owned transaction. It does not read the repository database or own
+// any transaction lifecycle.
+func (r *Repository) ListBindingsByNodeTx(ctx context.Context, tx *sql.Tx, nodeID string) ([]client.NodeClientBinding, error) {
+	if ctx == nil {
+		return nil, invalidListBindingsByNodeError(nodeID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListBindingsByNodeError(nodeID, "context", err)
+	}
+	if !validBindingText(nodeID) {
+		return nil, invalidListBindingsByNodeError(nodeID, "entity")
+	}
+	if tx == nil {
+		return nil, unavailableListBindingsByNodeError(nodeID)
+	}
+	return listBindingsByNode(ctx, tx, nodeID)
+}
+
+func listBindingsByNode(ctx context.Context, queryer sqlQueryer, nodeID string) ([]client.NodeClientBinding, error) {
 	var exists int
-	if err := r.db.QueryRowContext(ctx, selectBindingNodeSQL, nodeID).Scan(&exists); err != nil {
+	if err := queryer.QueryRowContext(ctx, selectBindingNodeSQL, nodeID).Scan(&exists); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, notFoundListBindingsByNodeError(nodeID, err)
 		}
 		return nil, failedListBindingsByNodeError(nodeID, "node_lookup", err)
 	}
 
-	rows, err := r.db.QueryContext(ctx, selectBindingListByNodeSQL, nodeID)
+	rows, err := queryer.QueryContext(ctx, selectBindingListByNodeSQL, nodeID)
 	if err != nil {
 		return nil, failedListBindingsByNodeError(nodeID, listBindingsByNodeQueryFailurePhase(err), err)
 	}

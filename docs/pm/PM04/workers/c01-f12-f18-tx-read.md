@@ -38,4 +38,10 @@ PM 实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/web/servi
 
 ## 当前执行
 
-PM `01a09b44-778a-7503-bf51-40389e879b34`，assigned `/home/capi/.codex/worktrees/ad75/xui`，Astra/medium/danger-full-access/never、capi 自有配置认证/sudo/GH wcyws 已核验。Worker 尚未创建；实现未交付。
+PM `01a09b44-778a-7503-bf51-40389e879b34` 已完成 Worker 启动验收并授权实现；PM assigned cwd 为 `/home/capi/.codex/worktrees/ad75/xui`，Worker 正式 thread 为 `01a09b4a-903e-7341-b668-d524b32800bb`。
+
+Worker 当前事实：assigned cwd `/home/capi/.codex/worktrees/8f8a/xui`，唯一分支 `codex/pm04-c01-f12-f18-tx-read-1262`，HEAD 仍以冻结 task 提交 `f7775e68002f95ab6f6707fecd99f8d38907063b` 为基线并有本片未提交实现；模型 `gpt-5.6-luna` / `max`，`danger-full-access` / `never`。当前用户 `capi` UID 1002，自有 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、config/auth ownership、sudo 与 GitHub `wcyws` 均已核验；不记录认证内容。
+
+实现链：`internal/controller/store/clients/repository.go` 增加包内最小 SQL 查询接口；`get.go` 增加 `Repository.GetTx` 并与原 `Get` 共用查询/解码/错误体；`list.go` 增加 `Repository.ListBindingsByNodeTx` 并与原 `ListBindingsByNode` 共用 node lookup/list/decode/错误体；`tx_read_test.go` 使用单连接真实 SQLite 的同事务未提交 node、binding、client identity，证明凭据/stat、inbound/enabled、排序与直接读取兼容，并覆盖零值/nil、NotFound/sql cause、非法解码无 partial 及已完成 tx 的 `sql.ErrTxDone`，不触及其他 ownership。
+
+当前验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/store/clients ./internal/controller/clients` 通过；`git diff --check` 通过。唯一 PR 尚未创建，待固定最终 commit 后由 Worker 创建并推送；不合并、不清理。
