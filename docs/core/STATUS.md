@@ -10,9 +10,9 @@
 
 Supervisor `01a09c55-ac73-76f2-bbd0-a6873fd24e18` 已在 assigned `c4f1/xui` fresh接管，前任 `01a09c08` 已完成最终返回并归档。接管 `origin/main=e8fd55a93c347eea84eb4121c9e047e937a2e1fc`，前任唯一文档 #1283 MERGED / #1281 CLOSED，最终回执5655706994已回读；前轮PM/Worker已自然收口，没有恢复旧Role。已交付产品及证据见下方与[编译HTTP交接](SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)。
 
-本轮派新 PM17 `01a09c5e-dcf0-7400-8879-167602a594d2`（assigned `052e/xui`）处理 C10-F01 配置读取/初始化服务，已materialize并active。需按F21明确未配置空态和真实Reference具体化，核对C09-F08只读绑定视图的实际消费边界，不造默认配置或第二份身份真相。读取HTTP与真实装配留后继，不计为已完成。当前没有产品裁决待用户回答。
+本轮派新 PM17 `01a09c5e-dcf0-7400-8879-167602a594d2`（assigned `052e/xui`）处理 C10-F01 配置读取/初始化服务 [#1289](https://github.com/wcyws/xui/issues/1289)，已materialize并active，真实规定模型权限和自有环境已核验。合同为F21初始化/读取持久Draft后读取F08绑定/统计身份，只读视图不写Document；第二读取失败返回零view/error，已完成的初始化保留，无跨读取原子性承诺。沿用3x-ui2730e4d实际Reference，不造默认配置或第二份身份真相。读取HTTP与真实装配留后继，不计为已完成。当前没有产品裁决待用户回答。
 
-本轮唯一全局文档 [#1287](https://github.com/wcyws/xui/issues/1287)，分支 `codex/supervisor-draft-read-1287`；[本轮完整委派](../archive/2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)已保全。持续工作授权有效，普通PM收口后fresh选下一最小主线，不停在接管确认。
+本轮唯一全局文档 [#1287](https://github.com/wcyws/xui/issues/1287) / [PR #1288](https://github.com/wcyws/xui/pull/1288)，分支 `codex/supervisor-draft-read-1287`；[本轮完整委派](../archive/2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)已保全。持续工作授权有效，普通PM收口后fresh选下一最小主线，不停在接管确认。
 
 ## Zcode 返回验收
 
@@ -20,7 +20,7 @@ ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已由前轮正式 PM0
 
 [PM 独立验收](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)证明 exact source→真实 BuildNodeIR/CompileNode→四份核心产物逐字节重现、12条Trace指针回解析、nil patch失败零产物与HY2认证变化负控、官方固定Core两份配置检查通过。[生命周期](https://github.com/wcyws/xui/issues/291#issuecomment-5654525795)已回读。此为隔离示例，没有 main 产品采用、Worker、Push/Apply/运行确认或覆盖数字增加。
 
-PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。本轮正常等待与收口fresh查询无codex-review/zcode-ready返回；F20为主线必需provider，PM00 composition禁投，两片沿用3x-ui无新Reference ID触发#287，none原因已核验。继任继续主动检查。
+PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。前轮F20为主线必需provider、PM00 composition禁投的none依据保留在交接。本轮PM17 F01为后继C02-F17必需provider，沿用3x-ui2730e4d且没有新Reference ID；#287触发条件与PM短回执已核验。正常监控继续fresh查询公开返回，不把旧#291再接回。
 
 ## 接管结果
 

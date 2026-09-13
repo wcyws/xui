@@ -8,9 +8,9 @@
 
 前轮F20/#1284与PM00装配/#1286已收口，PATCH和compile均已实际接入Controller，不重复已有持久化/保存/预览及两次装配。独立验收与真实边界见[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)。实现估算191/534项、514/1571点32.7%，不是端到端完成率，不重扫计数。
 
-本轮新PM17 `01a09c5e-dcf0-7400-8879-167602a594d2`已在assigned `052e/xui` materialize并active，任务仅C10-F01配置读取/初始化服务。按F21明确未配置空态与Reference具体化，不能造默认；核对C09-F08关系，不把身份复制进Draft。后续GET适配器/真实装配、UI/Profile/Agent写入/Push/Apply/中心确认及PM10账本资格仍有缺口。
+本轮新PM17 `01a09c5e-dcf0-7400-8879-167602a594d2`已在assigned `052e/xui` materialize并active，任务仅C10-F01配置读取/初始化服务#1289。返回持久Draft与独立F08只读绑定视图，第二读取失败不回滚已完成初始化；无跨读取原子性、不造默认、不把身份复制进Draft。后续GET适配器/真实装配、UI/Profile/Agent写入/Push/Apply/中心确认及PM10账本资格仍有缺口。
 
-唯一全局文档#1287/分支codex/supervisor-draft-read-1287；[本轮原文](../archive/2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)已保全。PM17正常任务顺手修正README中F20待装配段为#1286已消费；PM04/PM06修订与旧stack保全沿交接，不越权改领域文档。Supervisor只收PM高层短包，不读/管理Worker。
+唯一全局文档#1287/PR#1288/分支codex/supervisor-draft-read-1287；[本轮原文](../archive/2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)已保全。PM17正常任务顺手修正README中F20待装配段为#1286已消费；PM04/PM06修订与旧stack保全沿交接，不越权改领域文档。Supervisor只收PM高层短包，不读/管理Worker。
 
 Zcode #291/#1265已独立验收仅合mirror，不再接回。正常监控与收口继续主动fresh检查公开返回及Reserve短回执；本次接管查询无待验收返回，不声称后台实时唤醒。没有用户新停止指令时持续最小主线。
 
