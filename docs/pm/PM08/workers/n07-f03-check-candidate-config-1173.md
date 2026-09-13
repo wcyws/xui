@@ -57,7 +57,7 @@ Worker Session `01a09895-6e04-7eb2-9cf0-914888a72d6f` 已在当前 capi 自身�
   `xray.TestConfig(binary, configPath)`，返回原样 `RevisionID`、`TestResult` 与 provider error；不写入状态、策略或有效配置。
 - `internal/node/deploy/check_candidate_config_test.go`：使用临时真实可执行 fixture 证明成功、exit 23
   配置拒绝及缺失 binary；验证 exact argv、完整 stdout/stderr、revision 标识、`TestConfigError`/分类
-  sentinel/底层 `exec` 或 path cause 保留。
+  sentinel/底层 `exec` 或 path cause 保留；成功和 exit 23 场景均落盘候选、有效配置、策略哨兵并核对字节不变。
 
 最小验证已通过：
 

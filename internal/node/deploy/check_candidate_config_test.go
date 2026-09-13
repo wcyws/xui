@@ -28,12 +28,23 @@ func TestCheckCandidateConfigUsesExistingTestConfig(t *testing.T) {
 		Stderr:   stderr,
 		Exit:     0,
 	})
-	configPath := filepath.Join(t.TempDir(), "candidate config;not-a-command.json")
+	dir := t.TempDir()
+	configPath := filepath.Join(dir, "candidate config;not-a-command.json")
+	sentinels := map[string][]byte{
+		configPath: []byte(`{"candidate":"temporary"}
+`),
+		filepath.Join(dir, "effective-config.json"): []byte(`{"effective":"keep"}
+`),
+		filepath.Join(dir, "traffic-policy.json"): []byte(`{"policy":"keep"}
+`),
+	}
+	writeCheckCandidateSentinels(t, sentinels)
 
 	got, err := CheckCandidateConfig(revisionID, binary, configPath)
 	if err != nil {
 		t.Fatalf("CheckCandidateConfig() error = %v, want nil", err)
 	}
+	assertCheckCandidateSentinelsUnchanged(t, sentinels)
 
 	want := ConfigCheckResult{
 		RevisionID: revisionID,
@@ -66,12 +77,23 @@ func TestCheckCandidateConfigPreservesProviderFailure(t *testing.T) {
 		Stderr: stderr,
 		Exit:   23,
 	})
-	configPath := filepath.Join(t.TempDir(), "rejected candidate.json")
+	dir := t.TempDir()
+	configPath := filepath.Join(dir, "rejected candidate.json")
+	sentinels := map[string][]byte{
+		configPath: []byte(`{"candidate":"rejected"}
+`),
+		filepath.Join(dir, "effective-config.json"): []byte(`{"effective":"keep"}
+`),
+		filepath.Join(dir, "traffic-policy.json"): []byte(`{"policy":"keep"}
+`),
+	}
+	writeCheckCandidateSentinels(t, sentinels)
 
 	got, err := CheckCandidateConfig(revisionID, binary, configPath)
 	if err == nil {
 		t.Fatal("CheckCandidateConfig() error = nil, want provider failure")
 	}
+	assertCheckCandidateSentinelsUnchanged(t, sentinels)
 	if !errors.Is(err, xray.ErrConfigInvalid) || !errors.Is(err, xray.ErrConfigTestFailed) {
 		t.Fatalf("provider error categories were not preserved: %v", err)
 	}
@@ -159,4 +181,28 @@ func readCheckCandidateArgs(t *testing.T, path string) []string {
 		t.Fatalf("read fake argv: %v", err)
 	}
 	return strings.Split(strings.TrimSuffix(string(data), "\n"), "\n")
+}
+
+func writeCheckCandidateSentinels(t *testing.T, sentinels map[string][]byte) {
+	t.Helper()
+
+	for path, contents := range sentinels {
+		if err := os.WriteFile(path, contents, 0o600); err != nil {
+			t.Fatalf("write sentinel %q: %v", path, err)
+		}
+	}
+}
+
+func assertCheckCandidateSentinelsUnchanged(t *testing.T, want map[string][]byte) {
+	t.Helper()
+
+	for path, wantContents := range want {
+		got, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("read sentinel %q: %v", path, err)
+		}
+		if !reflect.DeepEqual(got, wantContents) {
+			t.Fatalf("sentinel %q changed from %q to %q", path, wantContents, got)
+		}
+	}
 }
