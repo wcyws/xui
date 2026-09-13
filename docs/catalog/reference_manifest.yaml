@@ -103,7 +103,7 @@ repositories:
   pinned_ref: null
   pinned_commit: null
   license: null
-  checkout_status: not_cloned
+  checkout_status: checked_out_temporary
   last_verified: '2026-09-13'
   verification:
     verified_at: '2026-08-06'
