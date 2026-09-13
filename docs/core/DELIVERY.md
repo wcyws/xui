@@ -36,15 +36,15 @@ Supervisor（长期、轻量、面向用户）
 | Worker | `gpt-5.6-luna` | `max` | 所属 PM |
 
 - 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
-- 本表与本节只适用于 Codex 正式 Role。仅当用户明确启用 Zcode 时，才读取并执行
-  [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md)；本文件不复制其协议。
-- 后续恢复正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
+- 本表与本节只适用于 Codex 正式 Role。Zcode 已启用的公开异步接口只按 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 执行，不表示外部执行端正在运行。Supervisor/PM 必须按其职责读取；Worker 不读取、管理或等待，Reviewer 只在相关全局判断中读取。本文件不复制其内部规则。
+- 正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
   允许的代码与文档路径、阶段性整理责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
   新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
-  完成启动交接。
+  完成启动交接。Supervisor/PM 启动提示必须链接 ZCODE_COLLABORATION 并提醒自然调度/Function 收口时的 Reserve 判断及短回执责任。
 - 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
+- 用户已明确授权按实际需要直接 create_thread，无需逐次批准。若新建失败且未收到任何回复，立即停止创建，不重试新建、不另建替代 Session；保留原请求和回执，只读查询是否已有结果，避免冗余。排队 clientThreadId 只证明请求已接受，仍须核验实际任务；这不是产品方向确认要求。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
 - 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
@@ -78,8 +78,6 @@ Supervisor（长期、轻量、面向用户）
 
 ## PM 划分
 
-21 PM 方案把 16 个前端函数拆成了 4 个 PM，协调成本高于实现成本；同时出现 PM README 内容串位，说明拆分过细后文档维护反而更容易漂移。
-
 当前 18 PM 保留必要的后端领域分离，并将全部 Web UI 合并为一个分阶段 PM：
 
 - Client/Binding 与 Draft/Revision 继续分开，因为它们是两个独立状态生命周期；
@@ -88,8 +86,7 @@ Supervisor（长期、轻量、面向用户）
 - Telemetry 与 Traffic/Quota 分开，避免“观察状态”和“改变状态”混在一起；
 - UI 合并为一个 PM，但按 Wave 分里程碑执行，PM Agent 会话可重建，不需要长期保留隐藏上下文。
 
-当前最大函数数量为 44 个 Function ID（PM10：128 Points），最小范围为 16 个 Function ID / 38 Points。唯一 PM 列表
-和领域路由见 [`docs/routes/PM_INDEX.md`](../routes/PM_INDEX.md)，本文件不复制。
+唯一 PM 列表、现行数量与领域路由见 [`docs/routes/PM_INDEX.md`](../routes/PM_INDEX.md)，本文件不复制。
 
 ## 实施顺序
 
@@ -240,7 +237,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 ## 文档与完成责任
 
-无效、过时、错误和冗余文档内容直接删除，不用历史标记或新快照代替清理。各Role只保留仍有效的接口合同、必要验证证据及用户原文；相关索引、引用和调用说明同轮修正。此规则不授权删除业务代码。
+先理解相关文档及引用关系，再直接删除无效、过时、错误和冗余内容，不用历史标记或新快照代替清理。各Role只保留仍有效的接口合同、必要验证证据及用户原文；相关索引、引用和调用说明同轮修正。此规则不授权删除业务代码。
 
 - 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、route/index、历史迁移
   与交接：去重、修正过时“当前”、保留有效事实，并按 [`archive/README.md`](../archive/README.md#维护规则)
