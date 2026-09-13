@@ -138,6 +138,20 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
+F18 HTTP adapter 的 PM00 后继接线（本片仅冻结/实现adapter，未改production router/app）：
+
+```go
+repository := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+patcher := drafts.NewPatchService(repository)
+handler := httpdrafts.NewPatchHandler(patcher)
+mux.Handle("PATCH /api/v1/nodes/{id}/draft", handler)
+```
+
+`httpdrafts` 为 `internal/controller/httpapi/drafts`。PM00在 `httpapi.Services` 注入 `DraftPatcher`，在 `BuildController` 使用已迁移的同一DB和现有transactor构造repository/service，在 `BuildRouter` 注册上述method/path；这些修改留后继PM00。handler不会创建repository或数据库。HTTP只在测试局部ServeMux实际调用，不代表Controller composition已接入。
+
+body例：`{"outbounds":[],"raw_patch":{"present":true,"value":null}}`；其他两组保留，`[]`清空出站，raw patch明确为JSON null。移除raw patch用 `{"raw_patch":{"present":false,"value":null}}`；省略raw_patch保留原组。成功data为真实 `drafts.Draft`，snake_case字段与typed Document保持一致；空body错误，空对象则保存递增。四组null拒绝，未知字段按既有adapter忽略而不修改身份/策略/版本。详细错误/版本/事务边界见[F18 task](workers/c02-f18-patch-draft-http.md)。
+
+
 局部编辑保存：
 
 ```go
