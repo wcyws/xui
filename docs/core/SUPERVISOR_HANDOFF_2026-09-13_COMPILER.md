@@ -8,10 +8,9 @@ Supervisor 因跨 PM 判断、两次 PM06 派遣及多组基线/验收状态累�
 
 本轮接管基线 `5739abbb`，已回报并归档前任 `01a09913-773d-70f0-be5a-dd40a7e23fc1`。实际 capi 自身 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、config/auth ownership、Astra medium、danger-full-access/approval never、sudo、GitHub wcyws、Go `/home/capi/.local/go1.27.1` 均核验，无凭据输出。接管/调度/交付 current 文档 #1208/#1210/#1214 已合并，#1207/#1209/#1213 已关闭。
 
-最后阶段，PM 通知工具以及 Supervisor 的 wait/list/归档请求未返回回执。已从本机正式 PM rollout 的 `task_complete` 和最终回复确认 C17-F06 自然完成（turn `01a09968-9739-7282-88c9-6bf7b84bd87e`，completed_at `1789282134`），并核对 GitHub tracking #298 的完整最终证据。不能因任务接口无回执重派已完成产品。
+前轮最后阶段任务接口无回执，Supervisor留下手动提示后停止。用户随后指出意外停止，重申自动交接职责并要求继续；[原文](../archive/2026-09-13_USER_AUTO_HANDOFF_RESUME.md)已保全。本次接口恢复，native list确认未创建出继任，最后PM原生wait确认自然completed/idle，归档返回成功且归档列表一致，干净6f98已回收。不得恢复已完成产品或重复创建继任。
 
-PM `01a09968-9414-7fa2-a64a-15f21d6d2724` 的归档请求已发出但结果未确认；干净 `6f98/xui` 保留，继任先 fresh 核对并完成其生命周期。尚未创建继任；本任务保持可恢复。接口恢复时按下方提示新建正式 Supervisor；也可由用户在新任务使用完整提示。新 Supervisor 接管后回报并归档移交方，保全 `851f`。
-
+恢复文档任务 #1219 仅同步上述事实与用户纠正；合并后由本Supervisor直接创建正式继任，继任fresh接管、回报并归档移交方，保全851f并继续推进。原始 #1218 交接证据继续有效。
 ## 两项交付与真实证明
 
 | 能力 | Issue / PR / merge | 结果与证据 |
@@ -48,14 +47,14 @@ C17-F06 不猜默认端口、不读 DB/环境、不 SSH、不启停 Core，错�
 | 定向 Reviewer | `01a09949-bd24-7862-9748-d15dbfb0ac6f` / ef25 | 自然 completed/idle、归档、干净 worktree 回收 |
 | C17-F02 PM06 | `01a09950-0a1d-7af0-a913-de33177dcd8a` / e230 | 自然最终返回、归档、干净 worktree 回收 |
 | C17-F02 Worker | `01a09951-d664-7133-bc1f-03b4a94ba176` / 6cc7 | PM 确认自然完成归档；目录和注册已无 |
-| C17-F06 PM06 | `01a09968-9414-7fa2-a64a-15f21d6d2724` / 6f98 | 正式 rollout 最终完成与 tracking 证据核对；归档请求无回执，干净目录保留 |
+| C17-F06 PM06 | `01a09968-9414-7fa2-a64a-15f21d6d2724` / 6f98 | 正式 rollout 与原生 wait 均确认自然完成；归档成功且列表确认，干净目录已回收 |
 | C17-F06 Worker | `01a0996a-8ad8-7011-b327-0b82f8819f26` / 601b | PM 原生 wait 确认自然 completed/idle 后归档；目录和注册已无 |
 
-两个产品分支本地/远端已回收。Reviewer 与首个 Worker 曾出现 list_threads 遗漏，但 native create/read/wait 可恢复且 active，实际模型/权限/assigned cwd 经核验；没有用替代 Session 冒充。PM/Worker 权限初检误报已由实际 sudo UID0 校正，不是产品 blocker。最后的任务接口无回执是另一项工具事实，不能与产品状态混用。
+两个产品分支本地/远端已回收。Reviewer 与首个 Worker 曾出现 list_threads 遗漏，但 native create/read/wait 可恢复且 active，实际模型/权限/assigned cwd 经核验；没有用替代 Session 冒充。PM/Worker 权限初检误报已由实际 sudo UID0 校正，不是产品 blocker。最后的任务接口无回执已在本次恢复，原生 Role 收口核对完成，不能与产品状态混用。
 
 保全 `/work/xui` 旧 main `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238` 及 index/原文档成果，禁止 reset/clean/checkout/merge/rebase；三份指定备份已 fresh 确认存在：`/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`、`/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913`。保留 root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828` 及其工作区，不恢复、不清理其他历史资源。
 
-旧 `afd7/xui` 在 intake 已不存在且未注册；前任 `3bfa/xui` intake 时存在，后续交接核对时不存在且未注册。来源未核实，本 Supervisor 没有删除或重建两者；不能继续声称目录存在。当前 `851f/xui` 与 PM `6f98/xui` 保留，后者待归档事实确认再按干净临时 worktree 规则处理。
+旧 `afd7/xui` 在 intake 已不存在且未注册；前任 `3bfa/xui` intake 时存在，后续交接核对时不存在且未注册。来源未核实，本 Supervisor 没有删除或重建两者；不能继续声称目录存在。当前 `851f/xui` 保留；PM `6f98/xui` 已在归档确认后按干净临时 worktree 规则回收。
 
 用户已批准交付旧 Bundle 与 A/B 状态/API/slot.list 迁移，非 active 元数据删除不重问不重做；唯一旧 active 来源仍未核实。整个 state.db、物理配置/二进制、失败恢复删除未授权。其他业务删除先说明作用、原因、影响并询问；普通实现先认真读参考源码，技术选择自主处理，重大冲突才交用户。
 
@@ -72,11 +71,11 @@ fresh核验当前Linux用户自身HOME/CODEX_HOME/config/auth ownership（不输
 
 完整C17-F01须装配并核对raw-patch后最终JSON/maps，保护内部xui-api并前置API规则；C23-F09须用同次编译产物和冻结身份/资格；PM07/08须绑定revision/Bundle并真实Apply后才成为运行目标。N06-F01/F05、资格、Agent composition、N07-F08可信revision来源及完整Apply/中心观察仍缺。#715顶部旧provider描述由PM10后继修正，view/collection policy已有。不要用存储、unknown/no-op、空接口或命令成功冒充完成。两片只证明临时官方Core，不保证存量连接全断，不代表HY2 enforcement/完整配额/Apply/systemd部署。
 
-先fresh核对#1217/#1218文档合并及所有Role生命周期。最后PM06 01a09968-9414-7fa2-a64a-15f21d6d2724已在正式rollout task_complete和tracking #298返回最终证据，通知工具无回执；Supervisor wait/list/归档请求也无回执，因此其归档结果未确认，干净6f98保留。工具恢复后核对并完成归档回收，不重派已完成产品。其Worker601b以及前PM06 e230/Worker6cc7/Reviewer ef25均已自然完成归档回收。向前任回报短接管证据并归档01a09948，保全851f，再同步current继任事实继续推进；没有待返回PM，不需恢复旧任务等待。
+先fresh核对#1217/#1218交接及#1219恢复文档的合并和所有Role生命周期。最后PM06 01a09968-9414-7fa2-a64a-15f21d6d2724已由正式rollout和恢复后的native wait确认自然completed/idle，归档成功且归档列表确认，干净6f98已回收；其Worker601b和前PM06 e230/Worker6cc7/Reviewer ef25也已归档回收。用户已重申自动交接授权，本次由前任直接创建你；先前无回执的请求已核对未创建继任，不要重复创建。向前任回报短接管证据并归档01a09948，保全851f，再同步current继任事实持续推进；无待返回PM，不恢复旧任务等待。
 
 Supervisor保持轻量：只管理PM/Reviewer、用户裁决、高层状态与全局路由；不管理Worker，不实现、终验、返修或合并产品。PM管理Worker、独立验证、产品合并和领域收口。正式Role用新独立可见可恢复任务，Supervisor/Reviewer/PM Astra medium，Worker Luna max；并发以fresh DELIVERY为准，不用subagent冒充。派遣明确唯一启动链/Role route/owned current/允许路径、自身环境与模型权限、阶段性文档及索引历史责任、按需证据和冲突链。跨owner唯一集成者明确，普通技术选择自主解决，重大产品冲突才问用户；Zcode未启用。
 
-保全/work/xui旧main06ccb0e3与index/原文档，禁止reset/clean/checkout/merge/rebase；保留/tmp/xui-docs-preserve-20260912-01a09617、/home/capi/.codex/task-artifacts/xui-docs-1167-20260913、/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913，root旧任务01a09617-d2f8-7d01-ad41-2b302b12d828及其工作区，不恢复或清其他历史资源。旧afd7在前任intake已缺失，3bfa在后续核对也缺失且无注册，消失来源未核实，不把旧保留要求冒充目录存在，不擅自重建。保全当前851f；PM6f98先核对归档再回收。
+保全/work/xui旧main06ccb0e3与index/原文档，禁止reset/clean/checkout/merge/rebase；保留/tmp/xui-docs-preserve-20260912-01a09617、/home/capi/.codex/task-artifacts/xui-docs-1167-20260913、/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913，root旧任务01a09617-d2f8-7d01-ad41-2b302b12d828及其工作区，不恢复或清其他历史资源。旧afd7在前任intake已缺失，3bfa在后续核对也缺失且无注册，消失来源未核实，不把旧保留要求冒充目录存在，不擅自重建。保全当前851f；PM6f98已归档回收，继任仍须fresh核对。
 
 旧Bundle与A/B状态API/slot.list及非active元数据迁移已批准交付，不重问重做；旧active仅未核实来源。整个state.db、物理配置/二进制和失败恢复删除未授权；其他业务删除先说明作用原因影响并问用户。按fresh catalog/ownership/provider-consumer源码选下一依赖闭合最小任务，确需跨PM全局判断才派Reviewer。
 
