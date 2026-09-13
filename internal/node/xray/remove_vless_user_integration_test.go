@@ -31,7 +31,7 @@ func TestRemoveVLESSUserAgainstPinnedXray(t *testing.T) {
 
 	apiPort := freeTCPPort(t)
 	vlessPort := freeTCPPort(t)
-	echoEndpoint := startLoopbackEcho(t)
+	echo := startLoopbackEcho(t)
 	apiEndpoint := net.JoinHostPort("127.0.0.1", strconv.Itoa(apiPort))
 	vlessEndpoint := net.JoinHostPort("127.0.0.1", strconv.Itoa(vlessPort))
 	targetEmail := "remove-target@example.test"
@@ -58,9 +58,10 @@ func TestRemoveVLESSUserAgainstPinnedXray(t *testing.T) {
 	if err := process.Start(); err != nil {
 		t.Fatalf("start pinned Xray: %v", err)
 	}
-	processDone := make(chan error, 1)
+	processDone := make(chan struct{})
 	go func() {
-		processDone <- process.Wait()
+		_ = process.Wait()
+		close(processDone)
 	}()
 	t.Cleanup(func() {
 		_ = process.Process.Kill()
@@ -78,8 +79,8 @@ func TestRemoveVLESSUserAgainstPinnedXray(t *testing.T) {
 	waitForTCP(t, apiEndpoint, processDone)
 	waitForTCP(t, vlessEndpoint, processDone)
 	assertXrayUsers(t, binary, apiEndpoint, "vless-test", targetEmail, keepEmail)
-	assertVLESSRoundTrip(t, vlessEndpoint, targetID, echoEndpoint, payload)
-	assertVLESSRoundTrip(t, vlessEndpoint, keepID, echoEndpoint, payload)
+	assertVLESSRoundTrip(t, vlessEndpoint, targetID, echo, payload)
+	assertVLESSRoundTrip(t, vlessEndpoint, keepID, echo, payload)
 
 	provider := NewUserProvider(apiEndpoint)
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -88,19 +89,25 @@ func TestRemoveVLESSUserAgainstPinnedXray(t *testing.T) {
 		t.Fatalf("RemoveVLESSUser() against pinned Xray: %v", err)
 	}
 	assertXrayUsers(t, binary, apiEndpoint, "vless-test", keepEmail)
-	if _, err := vlessRoundTrip(vlessEndpoint, targetID, echoEndpoint, payload); err == nil {
+	if _, err := vlessRoundTrip(vlessEndpoint, targetID, echo.endpoint, payload); err == nil {
 		t.Fatal("removed target VLESS user still authenticated")
 	}
-	if got, err := vlessRoundTrip(vlessEndpoint, keepID, echoEndpoint, payload); err != nil {
+	if echo.waitForConnection(500 * time.Millisecond) {
+		t.Fatal("removed target VLESS user reached the loopback destination")
+	}
+	if got, err := vlessRoundTrip(vlessEndpoint, keepID, echo.endpoint, payload); err != nil {
 		t.Fatalf("control VLESS user failed after target removal: %v", err)
 	} else if !bytes.Equal(got, payload) {
 		t.Fatalf("control VLESS round-trip = %q, want %q", got, payload)
 	}
+	if !echo.waitForConnection(time.Second) {
+		t.Fatal("control VLESS user did not reach the loopback destination")
+	}
 
 	unknownTagErr := provider.RemoveVLESSUser(ctx, "missing-inbound", keepEmail)
-	assertCoreRemovalError(t, unknownTagErr, "failed to get handler")
+	assertCoreRemovalError(t, unknownTagErr, "app/proxyman/command: failed to get handler: missing-inbound > app/proxyman/inbound: handler not found: missing-inbound")
 	unknownUserErr := provider.RemoveVLESSUser(ctx, "vless-test", "missing-user@example.test")
-	assertCoreRemovalError(t, unknownUserErr, "not found")
+	assertCoreRemovalError(t, unknownUserErr, "proxy/vless: User missing-user@example.test not found.")
 	canceled, cancelRequest := context.WithCancel(context.Background())
 	cancelRequest()
 	err = provider.RemoveVLESSUser(canceled, "vless-test", keepEmail)
@@ -202,14 +209,17 @@ func assertXrayUsers(t *testing.T, binary, endpoint, tag string, expectedEmails 
 	}
 }
 
-func assertVLESSRoundTrip(t *testing.T, endpoint, id, destination string, payload []byte) {
+func assertVLESSRoundTrip(t *testing.T, endpoint, id string, echo *loopbackEcho, payload []byte) {
 	t.Helper()
-	got, err := vlessRoundTrip(endpoint, id, destination, payload)
+	got, err := vlessRoundTrip(endpoint, id, echo.endpoint, payload)
 	if err != nil {
 		t.Fatalf("VLESS round-trip for %s: %v", id, err)
 	}
 	if !bytes.Equal(got, payload) {
 		t.Fatalf("VLESS round-trip = %q, want %q", got, payload)
+	}
+	if !echo.waitForConnection(time.Second) {
+		t.Fatalf("VLESS round-trip for %s did not reach the loopback destination", id)
 	}
 }
 
@@ -267,35 +277,48 @@ func vlessRoundTrip(endpoint, id, destination string, payload []byte) ([]byte, e
 	return response, nil
 }
 
-func assertCoreRemovalError(t *testing.T, err error, cause string) {
+func assertCoreRemovalError(t *testing.T, err error, wantCore string) {
 	t.Helper()
 	if err == nil {
-		t.Fatalf("RemoveVLESSUser() error = nil, want Core error containing %q", cause)
+		t.Fatalf("RemoveVLESSUser() error = nil, want Core error containing %q", wantCore)
 	}
 	unwrapped := errors.Unwrap(err)
 	if unwrapped == nil {
 		t.Fatalf("RemoveVLESSUser() error = %q, does not preserve RPC cause", err)
 	}
-	if status.Code(unwrapped) != codes.Unknown {
-		t.Fatalf("RemoveVLESSUser() status.Code(cause) = %s, want %s", status.Code(unwrapped), codes.Unknown)
+	if status.Code(err) != codes.Unknown || status.Code(unwrapped) != codes.Unknown {
+		t.Fatalf("RemoveVLESSUser() status.Code(error) = %s, status.Code(cause) = %s, want %s", status.Code(err), status.Code(unwrapped), codes.Unknown)
 	}
-	if !strings.Contains(err.Error(), cause) {
-		t.Fatalf("RemoveVLESSUser() error = %q, missing Core cause %q", err, cause)
+	if !strings.Contains(unwrapped.Error(), wantCore) {
+		t.Fatalf("RemoveVLESSUser() Core cause = %q, missing exact cause %q", unwrapped, wantCore)
 	}
-	t.Logf("pinned Xray Core error: %q (status=%s)", err, status.Code(unwrapped))
+	t.Logf("pinned Xray Core error: %q (status=%s)", unwrapped, status.Code(unwrapped))
 }
 
-func startLoopbackEcho(t *testing.T) string {
+type loopbackEcho struct {
+	endpoint    string
+	connections chan struct{}
+}
+
+func startLoopbackEcho(t *testing.T) *loopbackEcho {
 	t.Helper()
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatalf("listen for loopback echo: %v", err)
+	}
+	echo := &loopbackEcho{
+		endpoint:    listener.Addr().String(),
+		connections: make(chan struct{}, 8),
 	}
 	go func() {
 		for {
 			connection, err := listener.Accept()
 			if err != nil {
 				return
+			}
+			select {
+			case echo.connections <- struct{}{}:
+			default:
 			}
 			go func() {
 				defer connection.Close()
@@ -317,7 +340,18 @@ func startLoopbackEcho(t *testing.T) string {
 	t.Cleanup(func() {
 		_ = listener.Close()
 	})
-	return listener.Addr().String()
+	return echo
+}
+
+func (e *loopbackEcho) waitForConnection(timeout time.Duration) bool {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
+	select {
+	case <-e.connections:
+		return true
+	case <-timer.C:
+		return false
+	}
 }
 
 func freeTCPPort(t *testing.T) int {
@@ -333,7 +367,7 @@ func freeTCPPort(t *testing.T) int {
 	return port
 }
 
-func waitForTCP(t *testing.T, endpoint string, processDone <-chan error) {
+func waitForTCP(t *testing.T, endpoint string, processDone <-chan struct{}) {
 	t.Helper()
 	deadline := time.Now().Add(10 * time.Second)
 	for time.Now().Before(deadline) {
@@ -343,8 +377,8 @@ func waitForTCP(t *testing.T, endpoint string, processDone <-chan error) {
 			return
 		}
 		select {
-		case processErr := <-processDone:
-			t.Fatalf("pinned Xray exited before %s became ready: %v", endpoint, processErr)
+		case <-processDone:
+			t.Fatalf("pinned Xray exited before %s became ready", endpoint)
 		default:
 		}
 		time.Sleep(50 * time.Millisecond)
