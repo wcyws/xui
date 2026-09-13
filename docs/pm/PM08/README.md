@@ -124,6 +124,9 @@
 
 ## 当前状态
 
+本轮唯一任务：[N07-F03 / #1173](https://github.com/wcyws/xui/issues/1173)，[tracking #41](https://github.com/wcyws/xui/issues/41)，[冻结任务](workers/n07-f03-check-candidate-config-1173.md)。PM `01a09893-cbd7-7a12-8944-153010cca4f9`，assigned `/home/capi/.codex/worktrees/f158/xui`，capi 自身 HOME/CODEX_HOME、认证及 sudo 能力已核验；实际 Astra/medium、danger-full-access、approval never。基线 HEAD/origin/main `949124c7016fdb3bf3b236a801ffdf133675a53d`。唯一分支 `codex/pm08-n07-f03-1173`；Worker 启动待核验，暂无 PR。
+
+
 已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存 PM10 policy，Applied=true 只代表存储成功，不证明限制已经执行。slot.list 读取链保留。
 
 2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 授权 PM07 作为唯一 integrating owner 迁移共享 Bundle 与本领域 target/直接 fixture；永久 ownership 不变，无新 PM08/Worker Session。新合同为 bundle.xui/v2、revisionId 与真实运行/恢复结果，N08-F02 移除 A/B 校验并仅接受新 schema/目标 Node；精确合同见 [目标校验说明](workers/n08-f02-validate-bundle-target.md) 与 [PM07 唯一任务](../PM07/workers/bundle-single-config-1171.md)。本片实现提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b` 已通过 PM 验收：新 Bundle→Inspect→真实 MetaRepository target→Extract、错误 schema/Node、真实结果 round-trip 与原有 policy/counter 测试通过；交付 [PR #1172](https://github.com/wcyws/xui/pull/1172)，tracking #41 同步合并及直接消费事实。
