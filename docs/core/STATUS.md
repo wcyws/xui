@@ -10,7 +10,7 @@
 
 Supervisor `01a09b8c-a471-7701-8a56-af5e2c2d3614` 已在实际 assigned `5a01/xui` 接管。前任 `01a09b40` 与创建者 `01a09b86` 已短确认并归档；上轮 PM04/PM17 及各自 Worker 在 archived list，未恢复旧 Role。用户已手动开启本轮，旧停止描述不再有效，当前持续推进。
 
-新正式 PM06 `01a09b8f-f27e-7ac3-95f6-c7ae6877c06c` 已在 `1a8e/xui` materialize，接回 #291/#1265 独立验收；纯验收不创建 Worker。本轮全局文档由 [#1267](https://github.com/wcyws/xui/issues/1267) 管理，产品能力继续按 fresh 依赖选择，不重做已交付项。
+新正式 PM06 `01a09b8f-f27e-7ac3-95f6-c7ae6877c06c` 已在 `1a8e/xui` materialize，接回 #291/#1265 独立验收；纯验收不创建 Worker。新正式 PM17 `01a09b93-1beb-7433-8217-0f8e9e06798a` 已在 `9d0a/xui` materialize，负责 C10-F03 完整配置替换保存的最小服务任务，先 fresh 冻结再由 PM 创建唯一 Worker。本轮全局文档由 [#1267](https://github.com/wcyws/xui/issues/1267) / [PR #1268](https://github.com/wcyws/xui/pull/1268) 管理，不重做已交付项。
 
 ## Zcode 返回交接
 
