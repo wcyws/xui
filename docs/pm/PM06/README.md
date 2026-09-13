@@ -96,12 +96,11 @@
 
 ## 当前状态（2026-09-13）
 
-[C17-F02 stable identities](workers/c17-f02-stable-identities.md) 已由 PM06 独立验收；交付 [PR #1212](https://github.com/wcyws/xui/pull/1212)、[Function #1211](https://github.com/wcyws/xui/issues/1211)、[tracking #298](https://github.com/wcyws/xui/issues/298)。正式 Reviewer 跨 PM 判定、完整签名、Reference、运行命令和接受树保存在该任务证据。
+唯一进行任务 [C17-F06 local API](workers/c17-f06-local-api.md)，[Function #1215](https://github.com/wcyws/xui/issues/1215)、[tracking #298](https://github.com/wcyws/xui/issues/298)。PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`，assigned `6f98/xui`；实际基线 `4a1d734671086d8c9fd8a0c7414992034ada4b30`，唯一分支 `codex/pm06-c17-f06-local-api`。已完成 Reference 与最小合同冻结，Worker 待创建。Astra medium、capi 自身环境、完全访问/never、sudo、GitHub wcyws 已 fresh 核验。
 
-- `CompileInbounds(inputs, identities)` 返回同次 `JSON`、去重 `ClientIdentities` 和真实 `InboundBindings`；按 ClientIR.ID 使用持久身份原值，保留 label/输入，失败零产物。VLESS/HY2 官方配置检查及返回 email/tag → N06-F06 → N04-F08 的真实新认证移除闭环通过。
-- PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 在 assigned `e230/xui` 验收；唯一 Worker `01a09951-d664-7133-bc1f-03b4a94ba176` 在 assigned `6cc7/xui` 完成并提交，无 Active Worker 或下一 Function 派遣。PM 自身等待 Supervisor 收口；PR merge/Worker 归档/远端分支与临时工作区回收的最终事实见 tracking #298。
-- 产品实际基线 `5eedcdbd`、bootstrap `2f8ed59a`；接受实现 `e7959f21`，compiler subtree `42bdde4e27762277f0824fb98f9d3d8766e4ca89`。独立 `XRAY_BINARY=... go test -count=1 -v ./internal/xraymodel/...`、gofmt/diff-check 通过。
-- C09-F08 持久稳定身份 view 已有；C17-F01 总编译/raw-patch 后对应核对、资格、N06-F05、生产 Agent 和 Bundle/Apply 尚未闭合。本片只交付编译产物，不证明节点已应用或完整配额。
+已交付 [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：PR #1212 MERGED、Function #1211 CLOSED；`CompileInbounds(inputs, identities)` 同次返回 JSON、ClientIdentities 和 InboundBindings。前任 PM/Worker 已完成、归档和回收，最终事实见 tracking #298；不恢复旧 Role。官方 Core 稳定身份及真实认证移除验证证据继续有效。
+
+C17-F06 只生成显式 loopback API 的 api/inbound/rule；总装配 C17-F01、最终 patch 对应核对、资格、N06-F05、Agent、Bundle/Apply 仍不在本片范围。
 
 现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。
 
