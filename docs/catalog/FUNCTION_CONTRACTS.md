@@ -3687,15 +3687,15 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C11-F07 — `MergeRawPatch(rendered, patch)`
+## C11-F07 — `MergeRawPatch(rendered, patch any) (any, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 按定义顺序应用 Raw Patch。 |
-| Input | JSON对象与JSON Merge Patch (RFC 7396) |
-| Output | JSON |
+| Responsibility | RFC7396 对象递归、null 成员删除、非对象/数组整体替换；保留输入。 |
+| Input | encoding/json 可序列化 JSON 值，含 json.RawMessage；nil 表示 JSON null |
+| Output | 独立 JSON 值树（map[string]any / []any / json.Number / string / bool / nil）；失败 nil,error |
 | Caller / actor | C17-F07 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
@@ -4574,7 +4574,7 @@
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 3 |
 | Responsibility | 最后应用用户高级 patch。 |
-| Input | 编译JSON与JSON Merge Patch (RFC 7396) |
+| Input | 编译 JSON 与 RFC7396 patch；调用 ir.MergeRawPatch(rendered, patch any) (any, error)，消费独立 JSON 值树并执行本函数产品最终检查 |
 | Output | JSON |
 | Caller / actor | C17-F01 |
 | Calls | C11-F07 |
