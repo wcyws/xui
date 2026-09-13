@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	controllerclients "github.com/wcyws/xui/internal/controller/clients"
 	controllercredentials "github.com/wcyws/xui/internal/controller/credentials"
@@ -109,14 +110,34 @@ func TestBuildControllerComposesDraftCompileThroughProductionRouter(t *testing.T
 	if !ok || logConfig["loglevel"] != "warning" {
 		t.Fatalf("compiled raw patch = %#v, want loglevel warning", finalConfig["log"])
 	}
-	if len(compiled.ClientIdentities) != 1 || compiled.ClientIdentities[0].ClientID != clientID {
-		t.Fatalf("compiled client identities = %#v, want real Client identity", compiled.ClientIdentities)
+	if len(compiled.ClientIdentities) != 1 || compiled.ClientIdentities[0].ClientID != clientID || compiled.ClientIdentities[0].CoreEmail != "draft-compile-stat" {
+		t.Fatalf("compiled client identities = %#v, want persisted stat identity", compiled.ClientIdentities)
 	}
 	if len(compiled.InboundBindings) != 1 || compiled.InboundBindings[0].InboundID != "draft-compile-inbound" || len(compiled.InboundBindings[0].ClientIDs) != 1 || compiled.InboundBindings[0].ClientIDs[0] != clientID {
 		t.Fatalf("compiled inbound bindings = %#v, want real Binding", compiled.InboundBindings)
 	}
-	if len(compiled.Trace["node"][node.ID]) == 0 || len(compiled.Trace["inbound"]["draft-compile-inbound"]) == 0 {
-		t.Fatalf("compiled trace = %#v, want final JSON pointers", compiled.Trace)
+	if !reflect.DeepEqual(compiled.Trace["inbound"]["draft-compile-inbound"], []string{"/inbounds/1"}) || !reflect.DeepEqual(compiled.Trace["client"][clientID], []string{"/inbounds/1/settings/clients/0"}) {
+		t.Fatalf("compiled trace = %#v, want exact final JSON pointers", compiled.Trace)
+	}
+	inbounds, ok := finalConfig["inbounds"].([]any)
+	if !ok || len(inbounds) < 2 {
+		t.Fatalf("compiled final inbounds = %#v, want local API plus persisted inbound", finalConfig["inbounds"])
+	}
+	compiledInbound, ok := inbounds[1].(map[string]any)
+	if !ok || compiledInbound["tag"] != "draft-compile-inbound" {
+		t.Fatalf("compiled final inbound = %#v, want trace target", inbounds[1])
+	}
+	settings, ok := compiledInbound["settings"].(map[string]any)
+	if !ok {
+		t.Fatalf("compiled final inbound settings = %#v, want object", compiledInbound["settings"])
+	}
+	clients, ok := settings["clients"].([]any)
+	if !ok || len(clients) != 1 {
+		t.Fatalf("compiled final clients = %#v, want one persisted client", settings["clients"])
+	}
+	compiledClient, ok := clients[0].(map[string]any)
+	if !ok || compiledClient["id"] != "11111111-1111-4111-8111-111111111111" || compiledClient["email"] != "draft-compile-stat" {
+		t.Fatalf("compiled final client = %#v, want persisted credential and stat identity", clients[0])
 	}
 
 	afterSuccess, err := draftRepository.GetOrCreate(ctx, node.ID)
@@ -157,6 +178,31 @@ func TestBuildControllerComposesDraftCompileThroughProductionRouter(t *testing.T
 	if missingRows != 0 {
 		t.Fatalf("missing Draft row count = %d, want 0", missingRows)
 	}
+
+	var databaseIndex int
+	var databaseName, databasePath string
+	if err := db.QueryRowContext(ctx, "PRAGMA database_list").Scan(&databaseIndex, &databaseName, &databasePath); err != nil {
+		t.Fatalf("query controller database path = %v", err)
+	}
+	if databasePath == "" {
+		t.Fatal("controller database path is empty, want reopenable SQLite path")
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close controller database = %v", err)
+	}
+	reopened, err := OpenControllerDB(ctx, ControllerConfig{
+		DatabasePath:        databasePath,
+		DatabaseBusyTimeout: time.Second,
+	})
+	if err != nil {
+		t.Fatalf("reopen controller database = %v", err)
+	}
+	defer reopened.Close()
+	reopenedDraft, err := storedrafts.NewRepository(reopened, storecore.NewTransactor(reopened)).GetOrCreate(ctx, node.ID)
+	if err != nil {
+		t.Fatalf("Draft read after database reopen = %v", err)
+	}
+	assertDraftCompileUnchanged(t, reopenedDraft, afterFailure)
 }
 
 func patchDraftThroughRouter(t *testing.T, router http.Handler, nodeID string, document controllerdrafts.Document) controllerdrafts.Draft {

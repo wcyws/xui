@@ -35,7 +35,7 @@ Actual Reference read: `3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`, cache `
 
 ## Current
 
-2026-09-14：PM00 已完成 Worker 启动验收并放行。实际 assigned `/home/capi/.codex/worktrees/215d/xui`，从冻结 `7d6bc9c44aeb42d6a6c7771da26d23cdee975157` detached clean 实施；仅使用当前用户 capi 自有环境，未操作共享 `/work/xui` 或指定保全资源。
+2026-09-14：PM00 已完成 Worker 启动验收并放行。实际 assigned detached clean 工作树从冻结 `7d6bc9c44aeb42d6a6c7771da26d23cdee975157` 实施；仅使用当前 Linux 用户自有 HOME/CODEX_HOME/config/auth/GH 环境，未操作共享 `/work/xui` 或指定保全资源。
 
 已完成最小生产接线：`BuildController` 复用同一 caller-owned DB/transactor、Draft repository 与 Client repository 构造 `drafts.NewPreviewService`，注入 `httpapi.Services.DraftCompiler`；`BuildRouter` 注册 `POST /api/v1/nodes/{id}/draft/compile` 的既有 `httpdrafts.NewCompileHandler`，保留 PATCH、optional component、API/SPA，并将真实 `route_count` 更新为 18。未改 domain/store/common/handler/compiler/migration/contracts/go.mod/provider/DTO/默认/保存逻辑/Profile，未删除业务。
 
