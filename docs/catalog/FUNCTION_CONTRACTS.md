@@ -311,20 +311,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C01-F12 — `ClientRepo.Get(ctx, clientID)`
+## C01-F12 — `ClientRepo.Get(ctx, clientID) / GetTx(ctx, tx, clientID)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | repository / 2 |
-| Responsibility | 读取客户端。 |
-| Input | client_id |
-| Output | GlobalClient |
-| Caller / actor | C09-F02;C09-F08;C09-F11 |
+| Responsibility | 按原语义读取客户端；GetTx 仅使用传入事务，不生成或修改身份。 |
+| Input | client_id；GetTx 显式接收 caller-owned *sql.Tx |
+| Output | GlobalClient（含真实 VLESSUUID/HY2Auth/独立 XrayUserStatIdentity）；失败零值 |
+| Caller / actor | C09-F02;C09-F08;C09-F11;C10-F06（GetTx 待消费） |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | CLIENT_REPO_GET |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读；原 Get/List 直接读 DB。Tx 入口不读 r.db、不自开或结束事务；PM17 拥有同一短事务及完整冻结，结束事务后投影/编译，C10-F06 尚未接入。 |
+| Result / debug | CLIENT_REPO_GET；NotFound 与 sql.ErrNoRows/cause 保留 |
+| Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取；原直接读链兼容，NotFound/cause/失败无 partial。见 PM04 workers/c01-f12-f18-tx-read.md。 |
 
 
 ## C01-F13 — `ClientRepo.Update(ctx, client)`
@@ -407,20 +407,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C01-F18 — `ClientRepo.ListBindingsByNode(ctx, nodeID)`
+## C01-F18 — `ClientRepo.ListBindingsByNode(ctx, nodeID) / ListBindingsByNodeTx(ctx, tx, nodeID)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | repository / 2 |
-| Responsibility | 查询节点客户端绑定。 |
-| Input | node_id |
-| Output | []NodeClientBinding |
-| Caller / actor | C09-F08 |
+| Responsibility | 查询节点真实绑定；事务入口的 node lookup 与 binding query 均使用传入事务，不做资格过滤。 |
+| Input | node_id；ListBindingsByNodeTx 显式接收 caller-owned *sql.Tx |
+| Output | []NodeClientBinding；client_id ASC，含 disabled；存在 node 无绑定为非 nil 空 slice，失败 nil |
+| Caller / actor | C09-F08;C10-F06（ListBindingsByNodeTx 待消费） |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | BINDING_REPO_LIST_NODE |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读；原 Get/List 直接读 DB。Tx 入口不读 r.db、不自开或结束事务；PM17 拥有同一短事务及完整冻结，结束事务后投影/编译，C10-F06 尚未接入。 |
+| Result / debug | BINDING_REPO_LIST_NODE；缺 node NotFound，保留 cause，失败无 partial |
+| Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取；原直接读链兼容，NotFound/cause/失败无 partial。见 PM04 workers/c01-f12-f18-tx-read.md。 |
 
 
 ## C01-F19 — `ClientRepo.ListBindingsByClient(ctx, clientID)`
@@ -3505,9 +3505,9 @@
 | Input | 中心保存的完整 typed 配置/引用、同次 PM04 凭据与统计身份、显式 Core/version/APIAddress、raw patch presence/value；冻结/投影及元数据 provider 尚未实现 |
 | Output | CompilePreview消费C17-F01实际CompiledNode字段：NodeID/CoreType/TargetVersion/APIAddress、Config/JSON、ClientIdentities/InboundBindings/OutboundIdentities、Warnings/Validation/Trace；consumer尚未实现 |
 | Caller / actor | C02-F20;C19-F01 |
-| Calls | C11-F04;C17-F01 |
+| Calls | C11-F04;C17-F01;C01-F12;C01-F18（PM04 Tx 入口已提供，C10-F06 consumer 待实现） |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 不读取节点配置或补默认端口；C09-F08 不带凭据且不是原子快照，需要的 PM04 读接口由该 owner 提供。 |
+| Result / debug | 不读取节点配置或补默认端口；C09-F08 不带凭据且不是原子快照，PM04 GetTx/ListBindingsByNodeTx 共享 PM17 传入的同一 *sql.Tx；PM17 自身纯读/完整冻结/投影尚待实现，事务结束后才编译。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

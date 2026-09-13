@@ -42,12 +42,33 @@ func (r *Repository) Get(ctx context.Context, clientID string) (client.GlobalCli
 	if r == nil || r.db == nil {
 		return client.GlobalClient{}, unavailableGetError(clientID)
 	}
+	return getClient(ctx, r.db, clientID)
+}
 
+// GetTx reads one GlobalClient using only the caller-owned transaction. It
+// does not read the repository database or own any transaction lifecycle.
+func (r *Repository) GetTx(ctx context.Context, tx *sql.Tx, clientID string) (client.GlobalClient, error) {
+	if ctx == nil {
+		return client.GlobalClient{}, invalidGetError(clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return client.GlobalClient{}, failedGetError(clientID, "context", err)
+	}
+	if !validClientText(clientID) {
+		return client.GlobalClient{}, invalidGetError(clientID, "entity")
+	}
+	if tx == nil {
+		return client.GlobalClient{}, unavailableGetError(clientID)
+	}
+	return getClient(ctx, tx, clientID)
+}
+
+func getClient(ctx context.Context, queryer sqlQueryer, clientID string) (client.GlobalClient, error) {
 	var (
 		got                        client.GlobalClient
 		createdAtRaw, updatedAtRaw string
 	)
-	if err := r.db.QueryRowContext(ctx, selectClientGetSQL, clientID).Scan(
+	if err := queryer.QueryRowContext(ctx, selectClientGetSQL, clientID).Scan(
 		&got.ID,
 		&got.Name,
 		&got.Email,
