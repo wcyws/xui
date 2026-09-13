@@ -37,6 +37,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  c17_f07_evidence:
+    document: docs/pm/PM06/workers/c17-f07-raw-patch.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [infra/conf/api.go, infra/conf/xray.go, infra/conf/dokodemo.go, infra/conf/policy.go, infra/conf/vless.go, infra/conf/hysteria.go, app/commander/commander.go, app/router/router.go, app/dispatcher/default.go, proxy/vless/validator.go]
+    adopted: routed API first-match semantics and actual user-level statistics and authentication identity fields
+    rejected: Core config override as a replacement for RFC7396
   n06_f06_consumer_evidence:
     issue: 1203
     document: docs/pm/PM10/workers/n06-f06-disable-vless-client-1203.md
@@ -97,14 +103,21 @@ repositories:
   pinned_ref: null
   pinned_commit: null
   license: null
-  checkout_status: not_cloned
-  last_verified: null
+  checkout_status: checked_out_temporary
+  last_verified: '2026-09-13'
   verification:
     verified_at: '2026-08-06'
     archived: false
     default_branch: main
     latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
     latest_seen_at: '2026-08-04T09:52:45Z'
+  c17_f07_template_evidence:
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    read_only_checkout: /tmp/xui-pm06-c17-f07/3x-ui
+    document: docs/pm/PM06/workers/c17-f07-raw-patch.md
+    files: [internal/web/service/config.json, internal/web/service/setting.go, internal/web/service/xray.go, internal/web/service/xray_setting.go]
+    adopted: template plus DB-managed client generation and internal API route preservation
+    rejected: silent repair, panel online-stat policy and version compatibility bridges
 - id: remnawave
   repository: remnawave/panel
   local_path: reference_projects/remnawave__panel
@@ -282,6 +295,12 @@ repositories:
   checkout_status: checked_out_branch
   checked_out_branch: master
   last_verified: '2026-09-12'
+
+  c17_f07_template_evidence:
+    commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+    files: [app/Protocols/SingBox.php, app/Protocols/Clash.php]
+    adopted: separate template and central identity data in client subscription output
+    rejected: treating client subscription templates as Xray server patch contracts
 
 - id: 1panel
   repository: 1Panel-dev/1Panel
