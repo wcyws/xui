@@ -34,6 +34,12 @@ install 源码位于本 PM assigned 的 gitignored `reference_projects/XTLS__Xra
 
 验收应证明实际 unit/有效 ExecStart 使用输入 binary/config，错误保留 cause，既有 agent unit 与有效配置不变。所需路径为 `internal/node/install/templates.go`、`units.go` 及其针对测试，是否需最小新文件由 owning PM 落定。此为依赖建议，不宣称已获跨 owner 修改授权或已存在接口。
 
-前置交付后，PM08 冻结最小 Go 签名并创建唯一正式 Worker：启动指定绑定、通过 N04-F05 读状态，再核对实际主进程 binary/单配置来源；inactive、错误及不匹配不能 nil 成功。已 active 的旧进程不能因 systemctl start 的幂等行为被当成本次加载；具体单次启动前提与绑定 provider 一起收敛，不暗加重启/恢复。有效配置在本次启动观察期间由上层独占，完整 Apply、限额重施加和 revision 落库继续由上层闭合。
+PM01 与 PM08 已直接确认 provider 为 `UnitInstaller.BindXrayService(binary, configPath string) error`：真实 Install/daemon-reload，检查加载的 FragmentPath 正是写入文件且无 DropInPaths；已有 override 明确失败且保留文件。unit 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR -- <binary> run -config <path>`，env 最终 exec binary。PM01 的 systemd 255 verify 已确认 dotted 名字不能用 UnsetEnvironment 清理，所以采用 env；PM08 验收时再次核对实际交付。provider 不启停，nil 不表示运行成功。
+
+N04-F02 拟定最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行，避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
+
+有效 binary/config 在本次启动观察期间由上层独占。结果只表示当次受管进程与输入绑定的真实快照，不承诺未来存活、Core API/业务 ready 或 revision 确认；完整 Apply、限额重施加和 revision 落库继续由上层闭合。观察失败保留已有观测结果与底层 cause，不回显配置内容或进程完整环境。
+
+当前开发宿主 PID 1 是 supervisord，不是 systemd；拥有 systemd 255 CLI。基线 Go 1.27.1 `go test -count=1 ./internal/node/xray` 通过。后续针对验证须区分真实生产 adapter/进程边界与真实 systemd 服务运行，不能用前者声称后者已完成。
 
 Worker 创建时必须使用独立可见可恢复正式任务、Luna max、当前用户自身环境、完全访问/never，先实测启动再记 Active。唯一启动链为 docs/README.md → 当前用户要求 → 对话索引 → archive 索引 → 本任务；历史默认不展开。Worker 只修改授权实现/测试和本文件，PM 维护 README/catalog；冲突沿 Worker → PM → Supervisor。最小验证只覆盖 binary/config/service 绑定、真实 provider 调用、启动/观察失败 cause 与 inactive/不匹配，不做全仓测试或通用框架。
