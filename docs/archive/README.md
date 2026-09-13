@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 自动交接恢复](2026-09-13_USER_AUTO_HANDOFF_RESUME.md)
+
 - [2026-09-13 VLESS 交付后 Supervisor 正式继任](2026-09-13_USER_VLESS_SUCCESSION.md)
 
 - [2026-09-13 运行状态交付后 Supervisor 正式继任](2026-09-13_USER_RUNTIME_SUCCESSION.md)
@@ -74,7 +76,7 @@
 
 ## 本轮有效审查与修订记录
 
-- [2026-09-13 稳定身份编译与本地管理 API 正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)：C17-F02 #1212 与 C17-F06 #1216 交付、PM独立验证、下游缺口和完整继任提示；最后PM已自然完成，任务接口无回执，归档结果待fresh核对。旧VLESS/runtime交接只作前序证据。
+- [2026-09-13 稳定身份编译与本地管理 API 正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)：C17-F02 #1212 与 C17-F06 #1216 交付、PM独立验证、下游缺口和完整继任提示；最后PM已自然完成，接口恢复后已确认归档回收，按用户重申继续自动交接。旧VLESS/runtime交接只作前序证据。
 
 - [2026-09-13 稳定身份到真实 Compiler 输出的依赖判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)：定向 Reference/生产代码证据；建议 PM06 C17-F02 在单一产品 PR 闭合稳定身份与精确入站映射。只读分析，不是验收或已交付声明；资格、Agent、Apply/revision 前置仍独立存在。
 

@@ -14,7 +14,7 @@
 
 Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）因跨 PM/多轮状态混用风险已冻结新增 Function，原派两次 PM06 均已自然完成；没有待返回 PM 或 Active Worker。C17-F02 #1212 与 C17-F06 #1216 已合并，分别通过 PM 独立真实 Core 验证。完整证据、限制及可复制提示见 [正式编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)。
 
-任务通知、wait/list 与最后 PM 归档请求无回执，`01a09968-9414-7fa2-a64a-15f21d6d2724` 的归档结果尚未确认，干净 `6f98` 保留；其正式 rollout task_complete/最终回复及 GitHub 收口均已核对，不恢复产品任务。尚未创建继任，本任务保持可恢复；继任 fresh 核对 PM 归档后回报并归档本 Supervisor，保全 `851f` 并持续推进。
+用户在意外停止后重申自动交接职责，要求继续完成。接口现已恢复，native list 确认上次继任未创建；最后 PM `01a09968-9414-7fa2-a64a-15f21d6d2724` 原生 wait 确认自然 completed/idle，已归档并回收干净 6f98。当前按 #1219 完成文档同步后直接创建唯一正式继任，由其 fresh 接管、回报归档本任务并保全 851f。
 
 已交付：持久身份→实际入站 JSON/精确映射→真实 VLESS 移除，以及显式地址→真实本地管理 API 片段。完整 C17-F01/raw-patch 后映射与 API 规则核对、C23-F09 同次产物/资格、revision/Bundle/Apply 和 Agent composition 仍缺，运行确认 writer 仍缺可信 revision 来源。测试不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情见 [STATUS](../core/STATUS.md)。
 
