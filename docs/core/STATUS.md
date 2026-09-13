@@ -8,7 +8,7 @@
 
 同次节点模型聚合、完整配置编译及 PM17 typed Draft 初始化/读取/修改保存已交付，对应 PM/Worker 已自然返回并归档，本轮产品分支已清理。后继是 C10/HTTP 真实服务接线、PM04 同次身份读取与 PM17 冻结/预览；不重复派遣 F04/F01/F21/F22，也不把仓库能力称为保存→预览→Push 已闭合。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 在完整接管、跨 PM Review 及两轮 PM 通信后识别上下文混杂风险，已冻结新 Function，允许已派 F22 自然完成。现 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)、F21 PM17 `01a09aff-188a-7b21-9566-ff704133c403`、F22 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 全部最终返回并归档，无待返回 PM/Reviewer。按[正式交接](SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)创建继任继续项目；旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
+Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` 已完成接管、确认并归档前任；既有 Reviewer/F21/F22 PM 全部自然返回并归档，不恢复旧 Role。正式 PM04 `01a09b44-778a-7503-bf51-40389e879b34` 已在 assigned `ad75/xui` materialize 并活动，本次只补 C01-F12/F18 同一事务读取能力，供 PM17 后继冻结配置、绑定与身份。PM04 负责精确签名、唯一 Worker 和独立验收；Supervisor 仅核对短证据及生命周期。旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
 
 ## 本次 Zcode 发布
 
@@ -16,7 +16,7 @@ PM06在C17-F01验收并合入主线后返回 `Zcode: published #291`，Superviso
 
 ## 接管结果
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/worktrees/b6fb/xui`，真实 rollout 为 Astra medium、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth、sudo 与 GitHub 身份 wcyws 已核验。接管 fresh HEAD/origin/main=`f2169becf852f6d4ac1ccf0c93bc6413f8694d61`，#1248/#1246/#1242 MERGED、#1247/#1245/#1241 CLOSED；原 PM05/PM06 已在归档列表，无旧任务待返回。向前任 `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 发送短确认后已归档并回读确认，不等待其新消息。历史 PM17 PR #197/#201 仍未合入，旧 opaque payload 与未注册 migration 不能直接代表当前生产输入合同，交 #1249 核对。
+Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` assigned `/home/capi/.codex/worktrees/2339/xui`，真实 rollout 为 Astra medium、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth、sudo uid0、GitHub wcyws 已核验。fresh HEAD/origin/main=`08b73a365fc846e59e9c2898d0acc3a4c9c12326`，#1258 MERGED/#1257 CLOSED，文档远端分支已删除；F21/#1254 与 F22/#1259 merge 状态、PM 独立验收和终态证据一致。前任 `01a09af2-cdaa-7fe0-9c10-942574f87528` 已收到短确认并在归档列表确认，不等待回复。接管依据见[Draft 交接](SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)，本轮状态维护见[#1260](https://github.com/wcyws/xui/issues/1260)。
 
 ## 已交付能力
 
@@ -37,13 +37,13 @@ Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/wo
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。PM17 已同步 F21/F22、真实 WithTx 调用及 F06 的实际产物说明；后继按 #1249 已接受边界和 fresh 代码选择最小服务/读取任务，不重做选题或产品终验。PM04 后继事务读入口及其 README 补充由 owning PM04 处理。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
+上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。PM17 已同步 F21/F22、真实 WithTx 调用及 F06 的实际产物说明；后继按 #1249 已接受边界和 fresh 代码选择最小服务/读取任务，不重做选题或产品终验。PM04 正在交付事务读入口并整理其 README；此片不增加 Function 数量，不把读取补强记为预览已完成。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
 
 ## 裁决与保全
 
 中心保存/显式 Push、节点单运行配置、节点额度独立和用户额度跨节点、离线继续服务与补账、高级 patch 不改受管用户/认证关系均沿用 [PRODUCT](PRODUCT.md)。已批准并完成的旧 Bundle/A-B 状态迁移不重问；整个数据库、物理配置/二进制和失败恢复删除未授权。Zcode 公开异步接口按既有协议运行，历史 Zcode/Dependabot Open PR 不自动恢复为新任务。PM自然判断相关Reserve，Supervisor核验短回执，不专门找活。
 
-共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned b6fb 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
+共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned 2339 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
 
 前任原文档备份和接管证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
 
