@@ -322,7 +322,7 @@
 | Output | GlobalClient（含真实 VLESSUUID/HY2Auth/独立 XrayUserStatIdentity）；失败零值 |
 | Caller / actor | C09-F02;C09-F08;C09-F11;C10-F06 |
 | Calls | — |
-| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 按 #1263/#1264 冻结合同在同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
+| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
 | Result / debug | CLIENT_REPO_GET；NotFound 与 sql.ErrNoRows/cause 保留 |
 | Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取；原直接读链兼容，NotFound/cause/失败无 partial。见 PM04 workers/c01-f12-f18-tx-read.md。 |
 
@@ -418,7 +418,7 @@
 | Output | []NodeClientBinding；client_id ASC，含 disabled；存在 node 无绑定为非 nil 空 slice，失败 nil |
 | Caller / actor | C09-F08;C10-F06 |
 | Calls | — |
-| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 按 #1263/#1264 冻结合同在同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
+| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
 | Result / debug | BINDING_REPO_LIST_NODE；缺 node NotFound，保留 cause，失败无 partial |
 | Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取；原直接读链兼容，NotFound/cause/失败无 partial。见 PM04 workers/c01-f12-f18-tx-read.md。 |
 

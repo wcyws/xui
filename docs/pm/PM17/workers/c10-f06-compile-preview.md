@@ -66,4 +66,12 @@ PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已核验本 Worker 为 assigned `8b98
 
 定向结果：
 
-`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts ./internal/controller/store/drafts -run '^(TestCompilePreview|TestGetTx)'` → Preview 7 项、GetTx 2 项全部 PASS；gofmt 与 `git diff --check` 通过。未运行全仓、compiler/F21/F22 全矩阵、安全或覆盖率工程，符合本 task 的最小验证授权。生产接线仍不包含 HTTP/app/Push/Revision/Agent，留后继明确边界；PM 在自身树验收、集成合并并维护 README/catalog。
+`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts ./internal/controller/store/drafts -run '^(TestCompilePreview|TestGetTx)'` → Preview 7 项、GetTx 2 项全部 PASS；gofmt 与 `git diff --check` 通过。未运行全仓、compiler/F21/F22 全矩阵、安全或覆盖率工程，符合本 task 的最小验证授权。生产接线仍不包含 HTTP/app/Push/Revision/Agent，留后继明确边界；PM 已在自身树独立验收，并集成唯一 PR、同步 README/catalog。
+
+### PM 固定验收与生命周期
+
+Worker 固定提交 `d376c3d79f791790cd9816aa9de52f6438cc789a`；PM 集成/验收固定 head `560525a9c162e1d3bfd95ecfaa994584c946f760`，四个产品文件逐项相同。在 assigned 296b/xui 独立运行上述精确定向命令，Preview 7/7、GetTx 2/2 PASS；gofmt、diff-check PASS。验收记录：https://github.com/wcyws/xui/pull/1264#issuecomment-5654339952 。
+
+固定产品树：`internal/controller/drafts` = `be1773f2d6b7dc61317b8b86792d22516d02a57f`；`internal/controller/store/drafts` = `3ef2a243d20ab9058d70958da5b9a0a2477331bc`。验收后只改文档；final/merge 同树证明及分支/临时树清理回执写入 #1253/#1264，避免本文自引用最终 commit。
+
+唯一 Worker 已 native completed/error=null 后归档，archived list 已确认，无 Active Worker。本轮收口后停止；用户下轮手动启动，历史 stack 与保全资源不动。Zcode none：必需 provider/凭据/事务一致性不投递，无新 Reference ID 不触发 #287；#291/#1265由 Supervisor保全下轮待验收。
