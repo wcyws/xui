@@ -46,4 +46,25 @@ PM 维护 `docs/pm/PM08/README.md` 与 catalog 中 N07-F03 的精确说明。禁
 
 ## 执行证据
 
-Worker 尚未创建；PM 已冻结范围。
+Worker Session `01a09895-6e04-7eb2-9cf0-914888a72d6f` 已在当前 capi 自身分配工作树启动，运行时核验为
+`gpt-5.6-luna` / `max`、`danger-full-access`、approval `never`；初始 detached HEAD 为基线
+`949124c7016fdb3bf3b236a801ffdf133675a53d`，随后按 PM 授权 checkout 唯一分支
+`codex/pm08-n07-f03-1173`，分支起点为冻结提交 `ad184a3e92829fd36efbd956e21ccd139503519b`。
+
+实际修改链路仅新增：
+
+- `internal/node/deploy/check_candidate_config.go`：定义 `ConfigCheckResult`，单次直连
+  `xray.TestConfig(binary, configPath)`，返回原样 `RevisionID`、`TestResult` 与 provider error；不写入状态、策略或有效配置。
+- `internal/node/deploy/check_candidate_config_test.go`：使用临时真实可执行 fixture 证明成功、exit 23
+  配置拒绝及缺失 binary；验证 exact argv、完整 stdout/stderr、revision 标识、`TestConfigError`/分类
+  sentinel/底层 `exec` 或 path cause 保留。
+
+最小验证已通过：
+
+`PATH=/home/capi/.local/go1.27.1/bin:$PATH go test ./internal/node/deploy ./internal/node/xray`
+
+并通过新增 Go 文件 gofmt 与 `git diff --check`；当前无 workaround、技术债、业务状态修改或越界代码。
+
+跨 owner 文档交接给 PM：`docs/catalog/active_function_ownership.csv` 的 N07-F03 行仍登记
+`internal/node/slots`，与本任务已冻结的 `internal/node/deploy` 精确承载路径不一致；Worker 未修改 catalog，
+请 PM 在验收/产品 PR 收口时按当前实现与合同 fresh 修正并同步其索引。
