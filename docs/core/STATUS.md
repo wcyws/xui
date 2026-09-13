@@ -10,13 +10,13 @@
 
 Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` 已完成接管、确认并归档前任。PM04 `01a09b44-778a-7503-bf51-40389e879b34` 的 [#1262/#1266](https://github.com/wcyws/xui/pull/1266) 已交付、最终返回并归档；其 Worker 由 PM 自然收口，临时树由 PM 实际移除，本轮实现分支已无。[最终证据](https://github.com/wcyws/xui/issues/830#issuecomment-5654184065)已回读。
 
-PM17 `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 在 assigned `296b/xui` 推进 C10-F06 [#1263/#1264](https://github.com/wcyws/xui/pull/1264)，provider 已合入并释放 catalog，唯一 Worker 已经 PM 启动核验。接管历史和两条 PM 多轮通信开始增加上下文混杂风险，本 Supervisor 已冻结后续新 Function；当前 PM17 继续自然完成，待最终返回后 fresh 持久化并正式交接，不以阶段消息或 idle 代替最终返回。旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
+PM17 `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 在 assigned `296b/xui` 推进 C10-F06 [#1263/#1264](https://github.com/wcyws/xui/pull/1264)，provider 已合入并释放 catalog，唯一 Worker 已经 PM 启动核验。接管历史和两条 PM 多轮通信开始增加上下文混杂风险，本 Supervisor 已冻结后续新 Function；当前 PM17 继续自然完成，待最终返回后 fresh 持久化并提供完整交接提示词；按用户最新要求本轮停止，下轮由用户手动接续，不创建继任任务，不以阶段消息或 idle 代替最终返回。旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
 
 ## Zcode 返回交接
 
 ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已返回 [PR #1265](https://github.com/wcyws/xui/pull/1265)，固定 head `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标 `zcode/docs-mirror`，仅7个 `zcode_docs/artifacts/ZSB-R06/` 文件。Supervisor 已核对[返回包](https://github.com/wcyws/xui/issues/291#issuecomment-5654163901)、公开标签及 PR fixed head，尚未由 PM06 独立验收。它是隔离配置示例/回执，不是主线 consumer 前置，也不把 Zcode 自报双检查称为 Codex 验收。
 
-本轮已冻结后续新派遣；继任接管后优先在可用PM槽位安排新的正式 PM06 接回这项既有返回，不恢复旧Role，不由用户再次提醒。Supervisor 在等待 PM 的正常监控轮次也主动核对返回，正式交接携带 fixed head/owner/未验收事实；不声称有后台实时唤醒。动态公开状态使用前 fresh 查询，职责只认[协作协议](ZCODE_COLLABORATION.md)。
+本轮已冻结后续新派遣；按用户最新停止指令，本轮只保全返回并纳入完整提示；下轮手动接管后优先在可用PM槽位安排新的正式 PM06，不恢复旧Role，不要求用户再次搬运或提醒该返回。Supervisor 在等待 PM 的正常监控轮次也主动核对返回，正式交接携带 fixed head/owner/未验收事实；不声称有后台实时唤醒。动态公开状态使用前 fresh 查询，职责只认[协作协议](ZCODE_COLLABORATION.md)。
 
 ## 接管结果
 
