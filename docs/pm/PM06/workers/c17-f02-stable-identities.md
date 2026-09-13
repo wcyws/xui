@@ -38,3 +38,4 @@ Stage evidence here: actual source Reference commit/files/adopted/rejected seman
   - `/home/capi/.local/go1.27.1/bin/go test ./... -count=1`
   - `git diff --check`
 - Remaining limits are frozen by the task: no production caller/C17-F01 composition, eligibility, N06-F05, Agent/Bundle/Apply, schema or migration change, HY2 enforcement, guarantee about existing connections, deployment, or claim of full Apply. PM independently reruns, reviews, cherry-picks the final detached commit, and updates README/canonical/index ownership.
+- Implementation handoff commit: `110104589d4ac6a5c92515b38048800cd10d461e` (detached HEAD). This evidence-only follow-up records the final handoff metadata; PM should cherry-pick both commits together and perform the independent acceptance review.
