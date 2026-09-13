@@ -8,7 +8,7 @@
 
 同次节点模型聚合、完整配置编译及 PM17 typed Draft 初始化/读取/修改保存已交付，对应 PM/Worker 已自然返回并归档，本轮产品分支已清理。后继是 C10/HTTP 真实服务接线、PM04 同次身份读取与 PM17 冻结/预览；不重复派遣 F04/F01/F21/F22，也不把仓库能力称为保存→预览→Push 已闭合。
 
-Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` 已完成接管、确认并归档前任；既有 Reviewer/F21/F22 PM 全部自然返回并归档，不恢复旧 Role。正式 PM04 `01a09b44-778a-7503-bf51-40389e879b34` 已在 assigned `ad75/xui` materialize 并活动，本次只补 C01-F12/F18 同一事务读取能力，供 PM17 后继冻结配置、绑定与身份。PM04 负责 [#1262](https://github.com/wcyws/xui/issues/1262) 的精确签名、唯一 Worker 和独立验收。PM17 `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已在 assigned `296b/xui` 启动 C10-F06 合同准备，待 PM04 provider 合并后才创建产品 Worker，共享 catalog 也按顺序交接。Supervisor 仅核对短证据及生命周期。旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
+Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` 已完成接管、确认并归档前任；既有 Reviewer/F21/F22 PM 全部自然返回并归档，不恢复旧 Role。正式 PM04 `01a09b44-778a-7503-bf51-40389e879b34` 已在 assigned `ad75/xui` materialize 并活动，本次只补 C01-F12/F18 同一事务读取能力，供 PM17 后继冻结配置、绑定与身份。PM04 负责 [#1262](https://github.com/wcyws/xui/issues/1262) 的精确签名、唯一 Worker 和独立验收。PM17 `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已在 assigned `296b/xui` 启动 C10-F06 合同准备，待 PM04 provider 合并后才创建产品 Worker，共享 catalog 也按顺序交接。Supervisor 仅核对短证据及生命周期。接管历史和两条 PM 多轮通信开始增加上下文混杂风险，本 Supervisor 已冻结后续新 Function；两项既定任务继续自然完成，待全部 PM 最终返回后 fresh 持久化并正式交接，不以阶段消息或 idle 代替最终返回。旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
 
 ## 本次 Zcode 发布
 
