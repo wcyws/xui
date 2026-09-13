@@ -10,7 +10,7 @@ Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `/home/capi/
 
 原派 PM 已最终返回。最后 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724` 本轮 native wait 再次确认 completed 和最终短证据，归档列表一致；6f98/601b/e230/6cc7/ef25 均已无目录，没有继承待返回 PM/Worker。历史 Role 不恢复。
 
-接管文档任务 #1221 同步继任与保全事实。fresh catalog/代码表明 C11-F07 `MergeRawPatch` 尚未实现，既有合同为 PM05 的无外部依赖 RFC 7396 合并 helper，C17-F07 为其消费者。下一项由 fresh PM05 完成此最小 provider，普通实现与产品验收/合并由 PM 负责；完整编译器/Apply 缺口仍见下方，不把 helper 交付冒充总链完成。
+接管文档 #1222 已合并，#1221 已关闭。fresh catalog/代码表明 C11-F07 `MergeRawPatch` 尚未实现，既有合同为 PM05 的无外部依赖 RFC 7396 合并 helper，C17-F07 为其消费者。已创建正式 PM05 `01a099e0-ce03-7f61-9d2c-9ce4946c67d4`，assigned `7a67/xui`，native list/wait 为 active，实际 rollout 为 Astra medium、完全访问/never；由其完成此最小 provider，普通实现与产品验收/合并由 PM 负责，Worker 由 PM 自行管理；完整编译器/Apply 缺口仍见下方，不把 helper 交付冒充总链完成。
 
 ## 已交付能力
 

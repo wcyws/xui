@@ -14,7 +14,7 @@
 
 Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `c002/xui`）已在 `b0d33f63` 完成 fresh 接管。#1218/#1220 已合并，#1217/#1219 已关闭；前任 `01a09948` 已收到回执并归档，851f 与工作区保全包保留。最后 PM native wait 再确认 completed 与最终短证据，无继承待返回 PM/Worker。
 
-按 fresh catalog/代码继续：C11-F07 RFC 7396 合并 helper 尚缺，由新的 PM05 管理最小 provider 交付；C17-F07 最终产品校验是后继。正式 Role/产品 lifecycle 由 owning Role 完成，不把普通一轮收口当停点。前轮证据按[正式编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)精确读取。
+按 fresh catalog/代码继续：C11-F07 RFC 7396 合并 helper 尚缺，已派正式 PM05 `01a099e0-ce03-7f61-9d2c-9ce4946c67d4`（7a67，Astra medium、完全访问/never，active）管理最小 provider 交付；C17-F07 最终产品校验是后继。正式 Role/产品 lifecycle 由 owning Role 完成，不把普通一轮收口当停点。前轮证据按[正式编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)精确读取。
 
 已交付：持久身份→实际入站 JSON/精确映射→真实 VLESS 移除，以及显式地址→真实本地管理 API 片段。完整 C17-F01/raw-patch 后映射与 API 规则核对、C23-F09 同次产物/资格、revision/Bundle/Apply 和 Agent composition 仍缺，运行确认 writer 仍缺可信 revision 来源。测试不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情见 [STATUS](../core/STATUS.md)。
 
