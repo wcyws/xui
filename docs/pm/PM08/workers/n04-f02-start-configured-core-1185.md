@@ -12,6 +12,8 @@ PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktree
 
 允许代码仅 `internal/node/xray/` 中本函数及当前 runtime provider 的必要最小复用。允许文档仅本文件、PM08 README，以及 #1185 指定 catalog 的 N04-F02/必要直接 provider 和实际 reference 记录。Supervisor 独占全局 STATUS/reminder/user/archive。
 
+Supervisor 2026-09-13 另授予原 #1184 遗留回归的单文件例外：仅更新 `internal/node/state/trafficpolicy/repository_test.go` 中 `TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections` 的旧 CurrentVersion 断言（v5 → 当前 v6），保留 policy 功能断言，不改 PM10 业务或 migration。纳入本 #1185/#1190 唯一 Worker/分支/PR，不新增 Function。PM 已用 Go 1.27.1 单跑复现 `CurrentVersion = 6, want 5`；修复后以相同 `go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'` 验证，并向 PM10 tracking #715 交接。
+
 ## 实际读取的 Reference
 
 | 来源 | 固定版本与文件 | 采用与拒绝 |
@@ -39,6 +41,8 @@ PM01 与 PM08 已直接确认 provider 为 `UnitInstaller.BindXrayService(binary
 N04-F02 拟定最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行（允许首次 unit 尚不存在），避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
 
 有效 binary/config 在本次启动观察期间由上层独占。结果只表示当次受管进程与输入绑定的真实快照，不承诺未来存活、Core API/业务 ready 或 revision 确认；完整 Apply、限额重施加和 revision 落库继续由上层闭合。观察失败保留已有观测结果与底层 cause，不回显配置内容或进程完整环境。
+
+实际进程核对按 Linux `/proc/<pid>/cmdline` 的 NUL 分隔读取 argv，不能按空白拆分路径，也不能只做子串匹配；接受的 argv 精确对应 binary、run、-config、configPath，不接受额外配置或 test 参数。binary 核对使用真实 executable 文件身份，正常符号链接不能仅因 readlink 与输入文本不同被误拒绝。confdir 只判断两种变量是否仍有非空值，不输出完整 environ。错误测试与最小成功测试应覆盖这些直接绑定语义，无需扩成通用命令解析器。
 
 停止态命令语义另经 systemd 官方 `v255` 的 `src/systemctl/systemctl-is-active.c` 核对：`is-active` 对 active/reloading 返回 0、not-found 返回 4、其他非 active 返回 3；必须同时识别输出状态，不能把 activating/deactivating 的 exit 3 当已停止。此为命令语义证据，不新增 systemd 实现范围。
 
