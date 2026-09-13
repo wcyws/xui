@@ -86,6 +86,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-13 中心持久配置与同次读取边界](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)：PM17 C01-F21 首片、生产 migration 特许、后继 PM04 事务读入口与 PM17 冻结责任、历史六级 stack 的 exact heads 和保全交接；定向判断，不是产品验收。
+
 - [2026-09-13 同次节点聚合与完整配置编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)：F04/F01交付与独立验收、Zcode #291实际发布、PM全部自然返回、PM17生产输入缺口及保全要求。
 
 - [2026-09-13 配置追踪交付与完整编译输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)：量化口径、文档纠正、F10收口、#1235输入边界、已确定下一任务与保全要求。
