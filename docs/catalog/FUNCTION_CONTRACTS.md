@@ -1122,7 +1122,7 @@
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
-| State / side effect | 只做注册/传输适配；PATCH /api/v1/nodes/{id}/draft 注册现有 NewPatchHandler，副作用交 C02-F18/C10-F02；保持 API/SPA 分离，不另写 DTO/保存逻辑。 |
+| State / side effect | 只做注册/传输适配；PATCH /api/v1/nodes/{id}/draft 注册现有 NewPatchHandler，副作用交 C02-F18/C10-F02；保持 API/SPA 分离，不另写 DTO/保存逻辑。 F20已冻结NewCompileHandler(DraftCompiler)，POST compile的真实装配留后继PM00，本片未注册。 |
 | Result / debug | 启动时打印路由数量 |
 | Minimal verification | 真实 Controller 注入 DraftPatcher 后 HTTP PATCH 保存/重开；现有路由/SPA 与日志计数检查，见 PM00 draft-patch-composition。 |
 
@@ -1138,7 +1138,7 @@
 | Output | error |
 | Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
 | Calls | — |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -1154,7 +1154,7 @@
 | Output | 无 |
 | Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
 | Calls | — |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18使用WriteAPIResultContext输出真实Draft Result并传播request_id与writer error；成功200，失败沿现有common映射。 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18使用WriteAPIResultContext输出真实Draft Result并传播request_id与writer error；成功200，失败沿现有common映射。 F20输出CompileDraftResponse完整产物；json以RawMessage传输，request_id与错误沿现有common。 |
 | Result / debug | 附 request_id |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -1421,14 +1421,14 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | transport / 3 |
-| Responsibility | Compile preview and artifacts. |
-| Input | node_id；C10-F06 从已保存 Document 读取 target/Core/API/patch，不接受独立 target override；HTTP adapter 留后继 |
-| Output | C10-F06 CompiledNode 预览产物 |
+| Responsibility | 一次消费真实C10-F06，薄传输完整编译预览/映射/Warnings/Validation/Trace；精确HTTP合同见PM17 F20 task。 |
+| Input | POST /api/v1/nodes/{id}/draft/compile 的 id/context；common.DecodeJSON空结构请求，{}及null接受，unknown忽略；无target/Core/API/patch override |
+| Output | CompileDraftResponse：CompiledNode全部12字段顶层snake_case；json为RawMessage最终JSON对象，其余值和嵌套类型原样保留；common envelope/request_id |
 | Caller / actor | C02-F01 |
 | Calls | C10-F06;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_DRAFT_COMPILE |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读适配，不创建/保存Draft、不改version/applied、不Push；preview生产router/app留PM00后继。 |
+| Result / debug | API_DRAFT_COMPILE仅事件标识；坏body API_BAD_JSON；provider错误沿common映射，保留cause/writer error |
+| Minimal verification | 最小真实HTTP→F06→迁移/SQLite/PM04→BuildNodeIR/CompileNode；可读JSON/Trace同源、重开无写、缺Draft不建行、必要失败/context/cause。 |
 
 
 ## C02-F21 — `HandleDiffDraft(w,r)`
@@ -3506,7 +3506,7 @@
 | Output | compiler.CompiledNode{NodeID,CoreType,TargetVersion,APIAddress,Config,JSON,ClientIdentities,InboundBindings,OutboundIdentities,Warnings,Validation,Trace}；错误零产物 |
 | Caller / actor | C02-F20;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04;C17-F01 |
-| State / side effect | 只读；不创建 Draft、不更新版本/时间/applied，不写身份/绑定；HTTP/app 编辑服务、Push/Revision/Agent writer 留后继。 |
+| State / side effect | 只读；不创建 Draft、不更新版本/时间/applied，不写身份/绑定；F20消费本接口返回完整HTTP预览；preview生产装配、Push/Revision/Agent writer留后继。 |
 | Result / debug | 保留 provider/builder/compiler code/cause，失败零完整产物；不回显凭据。不重调 F10、不独立重编译或建缓存；无 Profile provider 的引用由真实 resolver 报错。 |
 | Minimal verification | 真实 app migration→GetOrCreate/Save→真实 repositories→CompilePreview→BuildNodeIR/CompileNode；同tx/提交后冻结、实际成员与独立身份、typed/Core/patch到final JSON/Trace、纯读无写与失败零产物。 |
 
