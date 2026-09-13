@@ -3,25 +3,26 @@ package metrics
 
 import stateslots "github.com/wcyws/xui/internal/node/state/slots"
 
-// SlotProvider is the N07-F01 public provider seam for the persisted A/B slot
-// pair.
-type SlotProvider interface {
-	GetSlots() (stateslots.SlotPair, error)
+// RunningConfigProvider is the N07-F01 public provider seam for the persisted
+// running configuration state.
+type RunningConfigProvider interface {
+	GetRunningConfig() (*stateslots.RunningConfigState, error)
 }
 
-// SlotSnapshotCollector collects the Node-local A/B slot snapshot through the
-// injected N07-F01 provider.
-type SlotSnapshotCollector struct {
-	provider SlotProvider
+// RunningConfigSnapshotCollector collects the Node-local running
+// configuration snapshot through the injected N07-F01 provider.
+type RunningConfigSnapshotCollector struct {
+	provider RunningConfigProvider
 }
 
-// NewSlotSnapshotCollector binds the collector to an existing slot provider.
-func NewSlotSnapshotCollector(provider SlotProvider) *SlotSnapshotCollector {
-	return &SlotSnapshotCollector{provider: provider}
+// NewRunningConfigSnapshotCollector binds the collector to an existing
+// running configuration provider.
+func NewRunningConfigSnapshotCollector(provider RunningConfigProvider) *RunningConfigSnapshotCollector {
+	return &RunningConfigSnapshotCollector{provider: provider}
 }
 
-// CollectSlotSnapshot returns the exact pair and error supplied by the
-// provider.
-func (c *SlotSnapshotCollector) CollectSlotSnapshot() (stateslots.SlotPair, error) {
-	return c.provider.GetSlots()
+// CollectRunningConfigSnapshot returns the exact state and error supplied by
+// the provider.
+func (c *RunningConfigSnapshotCollector) CollectRunningConfigSnapshot() (*stateslots.RunningConfigState, error) {
+	return c.provider.GetRunningConfig()
 }

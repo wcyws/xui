@@ -1,6 +1,6 @@
 # 单运行状态与直接读取链
 
-Issue [#1182](https://github.com/wcyws/xui/issues/1182)，PM tracking [#41](https://github.com/wcyws/xui/issues/41)，PM09 [#805](https://github.com/wcyws/xui/issues/805)，PM01 [#21](https://github.com/wcyws/xui/issues/21)。五 ID：N03-F07、N03-F08、N07-F01、N02-F10、N10-F03。唯一分支 `codex/pm08-running-state-1182`；基线 `81be36bb0d355405dc13046c1be63c0dde9f3d5a`。无临时变通或未完成债授权。
+Issue [#1182](https://github.com/wcyws/xui/issues/1182)，PM tracking [#41](https://github.com/wcyws/xui/issues/41)，PM09 [#805](https://github.com/wcyws/xui/issues/805)，PM01 [#21](https://github.com/wcyws/xui/issues/21)。五 ID：N03-F07、N03-F08、N07-F01、N02-F10、N10-F03。唯一分支 `codex/pm08-running-state-1182`；本次 Worker 对齐基线 `c68b2fbb05c0b9e0533d9088dee907bcb3b87e04`。无临时变通或未完成债授权。
 
 ## 目标与冻结合同
 
@@ -20,9 +20,9 @@ Worker 文档仅本文件的实现/验证/Reference 证据；不得修改 PM REA
 
 删除已由 #1182 用户原文批准：替换旧 Slot API/诊断/测试、slot.list 和 A/B collector，不保留兼容。不得删除配置/二进制/恢复副本、其他 state 或必要失败恢复。
 
-## Reference：PM 已实际阅读
+## Reference：Worker 实际只读复核
 
-1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923`，只读 `/work/xui/reference_projects/1panel-20260912`：`frontend/src/views/website/website/nginx/source/index.vue`、`frontend/src/api/modules/nginx.ts`、`agent/router/ro_nginx.go`、`agent/app/api/v2/nginx.go`、`agent/app/service/nginx.go` 的 GetNginxConfig/UpdateConfigFile/GetStatus、`nginx_utils.go` 的 opNginx/nginxCheckAndReload、`app_utils.go` 的 getAppInstallByKey、`runtime_utils.go` 的 checkContainerStatus。
+正式 Worker 在实现前实际读取固定 commit `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的只读目录 `/work/xui/reference_projects/1panel-20260912`：`frontend/src/views/website/website/nginx/source/index.vue`、`frontend/src/api/modules/nginx.ts`、`agent/router/ro_nginx.go`、`agent/app/api/v2/nginx.go`、`agent/app/service/nginx.go` 的 GetNginxConfig/UpdateConfigFile/GetStatus（源码约 52-170 行）、`agent/app/service/nginx_utils.go` 的 opNginx/nginxCheckAndReload、`agent/app/service/app_utils.go` 的 getAppInstallByKey、`agent/app/service/runtime_utils.go` 的 checkContainerStatus。
 
 采用：单一配置读取与直接传递 service 错误；读配置和运行观察不同。拒绝：其覆盖文件后检查/reload、忽略恢复写错误且不重新确认旧进程的行为不能证明 XUI running revision；不照搬 Docker/远程 Pro 架构。SQLite singleton/事务复用 XUI 自身 PM01 runner 和 PM10 current-policy 模式，未声称 1Panel 有同样 revision schema。Worker 实现前复核相关源码，记录实际阅读及适配理由。
 
@@ -30,8 +30,12 @@ Worker 文档仅本文件的实现/验证/Reference 证据；不得修改 PM REA
 
 新库、旧 v4/v5→真实 MigrateStateDB；active 未核实、无 active 空、非 active 删除、其他 metadata/policy/counter/raw baseline 保留；迁移失败回滚且旧数据/migration 记录保留。真实 Upsert→关闭重开→service→真实 registry/handler 和同 service→collector 一致；未确认/缺记录/读取错误如实传递，失败不推进标识或 metadata。只运行受影响包及直接消费者必要验证，不扩全量矩阵。
 
-## 启动与当前证据
+## 启动、实现与当前证据
 
 遵守 docs/README.md 唯一启动链；Worker route 为本文件。历史默认不展开，仅本任务涉及的已发布 migration 与 Reference 源码按需读取。冲突 Worker→PM08→Supervisor；普通环境问题自行解决。只在创建流程分配的 assigned worktree 工作，不操作共享 /work/xui；Reference 路径仅只读。
 
-PM `01a098c6-64a8-7bb0-8271-9c35d129b354`，assigned `e08c/xui`，capi 自身 HOME/CODEX_HOME，Astra medium、完全访问/never、sudo、Go1.27.1 已实测。#1183 合并后干净对齐基线。正式 Worker 尚未创建；启动信息由 PM 核验后补充。
+正式 Worker/session `01a098c8-d2f0-78d1-bfaa-1371d889f076`，PM `01a098c6-64a8-7bb0-8271-9c35d129b354`；assigned cwd `/home/capi/.codex/worktrees/92b6/xui`，Git branch `codex/pm08-running-state-1182`，启动 HEAD 与 origin 同为 `c68b2fbb05c0b9e0533d9088dee907bcb3b87e04`。运行核验：`gpt-5.6-luna/max`、`danger-full-access`、approval `never`；用户 `capi`，`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，config/auth 仅核验 `/home/capi/.codex/config.toml` 与 `auth.json` 存在且为 600 未读取内容；`sudo -n -l` 为 `capi NOPASSWD: ALL`；`/home/capi/.local/go1.27.1/bin/go version` 为 `go1.27.1 linux/amd64`。仅使用自身用户环境。
+
+实现证据：`migrations/node/slots/migrations.go` 保留 v4 SQL/身份并追加最短 v6 `CREATE running_config → INSERT active metadata as unknown → DROP core_slots` 事务链；未修改 `migrate.go`。`internal/node/state/slots/` 提供显式 RunningConfig DTO、Get/Upsert、同事务读取当前状态与写前持久状态校验；`internal/node/slots/service.go`、`internal/node/ipc/deployment/slot_list_handler.go`、`internal/node/metrics/slot_snapshot.go` 分别闭合 service、`runtime.status` registry/handler、PM09 collector。未实现 Apply/Core 启动、PM10 或生产 composition。
+
+验证证据：`git diff --check` 通过；仅运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./migrations/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/slots ./internal/node/ipc/deployment ./internal/node/metrics`，六个受影响包全部 PASS。测试覆盖 fresh 空值、历史 active v6 未核实迁移、v4/v5 数据保留与 v6 失败回滚、非法 source+requested/status 原行不变且重开可读、Upsert confirmed/failed 语义、同 SQLite 重开后的 service/registry/PM09 collector 一致，以及 closed DB 的真实 registry 错误。提交/推送后由 PM 独立验收、处理已有 Draft PR #1184 与生命周期收口。

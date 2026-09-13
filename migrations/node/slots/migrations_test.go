@@ -13,8 +13,8 @@ import (
 
 func TestDefinitionsCreateCoreSlotsMigration(t *testing.T) {
 	definitions := slotmigrations.Definitions()
-	if len(definitions) != 1 {
-		t.Fatalf("Definitions() length = %d, want 1", len(definitions))
+	if len(definitions) != 2 {
+		t.Fatalf("Definitions() length = %d, want v4 and v6", len(definitions))
 	}
 	if definitions[0].Version != slotmigrations.CoreSlotsMigrationVersion || definitions[0].Name != slotmigrations.CoreSlotsMigrationName || definitions[0].Up == nil {
 		t.Fatalf("Definitions()[0] = %#v, want version 4/create_core_slots/up", definitions[0])
@@ -236,6 +236,106 @@ func TestCreateCoreSlotsMigrationEnforcesSlotCoreStateAndActiveInvariants(t *tes
 	if activeCount != 1 {
 		t.Fatalf("active slot count = %d, want 1 after rejected second activation", activeCount)
 	}
+}
+
+func TestRunningConfigMigrationMovesOnlyActiveMetadataAndDropsOldTable(t *testing.T) {
+	db := openSlotsMigrationDB(t)
+	definitions := slotmigrations.Definitions()
+	applyDefinition(t, db, definitions[0])
+	if _, err := db.Exec(`UPDATE core_slots SET version = ?, binary_path = ?, config_path = ?, revision_id = ?, state = 'active' WHERE slot = 'A'`, "1.8.0", "/usr/bin/xray", "/etc/xui/config.json", "revision-source"); err != nil {
+		t.Fatalf("seed active slot: %v", err)
+	}
+	if _, err := db.Exec(`UPDATE core_slots SET version = 'unused', revision_id = 'revision-standby', state = 'standby' WHERE slot = 'B'`); err != nil {
+		t.Fatalf("seed standby slot: %v", err)
+	}
+
+	applyDefinition(t, db, definitions[1])
+	var got struct {
+		sourceRevisionID, requestedRevisionID, runningRevisionID string
+		coreType, coreVersion, binaryPath, configPath            string
+		runtimeState, status                                     string
+	}
+	if err := db.QueryRow(`SELECT source_revision_id, requested_revision_id, running_revision_id, core_type, core_version, binary_path, config_path, runtime_state, status FROM running_config WHERE singleton_id = 1`).Scan(
+		&got.sourceRevisionID,
+		&got.requestedRevisionID,
+		&got.runningRevisionID,
+		&got.coreType,
+		&got.coreVersion,
+		&got.binaryPath,
+		&got.configPath,
+		&got.runtimeState,
+		&got.status,
+	); err != nil {
+		t.Fatalf("read migrated running config: %v", err)
+	}
+	if got.sourceRevisionID != "revision-source" || got.requestedRevisionID != "" || got.runningRevisionID != "" || got.coreType != "xray" || got.coreVersion != "1.8.0" || got.binaryPath != "/usr/bin/xray" || got.configPath != "/etc/xui/config.json" || got.runtimeState != "unknown" || got.status != "" {
+		t.Fatalf("migrated running config = %#v, want active metadata as unknown source", got)
+	}
+	if tableExists(t, db, slotmigrations.CoreSlotsTable) || indexExists(t, db, slotmigrations.CoreSlotsActiveIndexName) {
+		t.Fatal("v6 migration retained core_slots table or active index")
+	}
+}
+
+func TestRunningConfigMigrationWithNoActiveSlotLeavesSingletonEmpty(t *testing.T) {
+	db := openSlotsMigrationDB(t)
+	definitions := slotmigrations.Definitions()
+	applyDefinition(t, db, definitions[0])
+	applyDefinition(t, db, definitions[1])
+
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM running_config`).Scan(&count); err != nil {
+		t.Fatalf("count migrated running config rows: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("running_config rows = %d, want no singleton for no active slot", count)
+	}
+	if tableExists(t, db, slotmigrations.CoreSlotsTable) {
+		t.Fatal("v6 migration retained core_slots table")
+	}
+}
+
+func TestRunningConfigMigrationRollsBackOnMultipleActiveRows(t *testing.T) {
+	db := openSlotsMigrationDB(t)
+	definitions := slotmigrations.Definitions()
+	applyDefinition(t, db, definitions[0])
+	if _, err := db.Exec(`DROP INDEX ` + slotmigrations.CoreSlotsActiveIndexName); err != nil {
+		t.Fatalf("drop active uniqueness index: %v", err)
+	}
+	if _, err := db.Exec(`UPDATE core_slots SET state = 'active'`); err != nil {
+		t.Fatalf("seed multiple active slots: %v", err)
+	}
+
+	tx, err := db.Begin()
+	if err != nil {
+		t.Fatalf("begin v6 migration: %v", err)
+	}
+	if err := definitions[1].Up(tx); err == nil {
+		t.Fatal("v6 Up() error = nil, want singleton conflict")
+	}
+	if err := tx.Rollback(); err != nil {
+		t.Fatalf("rollback v6 migration: %v", err)
+	}
+	if !tableExists(t, db, slotmigrations.CoreSlotsTable) || tableExists(t, db, slotmigrations.RunningConfigTable) {
+		t.Fatal("failed v6 migration did not preserve old table and remove new table")
+	}
+}
+
+func tableExists(t *testing.T, db *sql.DB, name string) bool {
+	t.Helper()
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?`, name).Scan(&count); err != nil {
+		t.Fatalf("check table %q: %v", name, err)
+	}
+	return count == 1
+}
+
+func indexExists(t *testing.T, db *sql.DB, name string) bool {
+	t.Helper()
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = ?`, name).Scan(&count); err != nil {
+		t.Fatalf("check index %q: %v", name, err)
+	}
+	return count == 1
 }
 
 func openSlotsMigrationDB(t *testing.T) *sql.DB {
