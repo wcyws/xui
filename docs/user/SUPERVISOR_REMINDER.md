@@ -4,15 +4,15 @@
 
 ## 当前执行
 
-用户已手动开启持续工作。Supervisor `01a09c08-5794-7c00-9e45-99200ac78274`在assigned `a53d/xui` fresh接管，前任01a09bcb已短确认归档；接管main21412d1、#1276 MERGED/#1275 CLOSED，真实Astra medium/full-access/never、自有环境与保全哈希已核验。
+用户持续工作授权有效。Supervisor `01a09c55-ac73-76f2-bbd0-a6873fd24e18`在assigned `c4f1/xui`完成fresh接管，前任01a09c08已最终返回并归档。接管main e8fd55a9，#1283 MERGED/#1281 CLOSED；自有环境、真实Astra medium/full-access/never、GH与保全哈希已核验。
 
-本轮C02-F20 #1284/#1282与PM00真实编译预览装配#1286/#1285均已交付收口。POST compile真实消费同DB的F06，返回可读JSON/完整产物/Trace，成功失败不改Draft；独立7项与17项验证、exact trees和最终包均核验。两PM/Worker自然最终归档、产品分支无，无待返回Role。
+前轮F20/#1284与PM00装配/#1286已收口，PATCH和compile均已实际接入Controller，不重复已有持久化/保存/预览及两次装配。独立验收与真实边界见[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)。实现估算191/534项、514/1571点32.7%，不是端到端完成率，不重扫计数。
 
-接管阅读与多轮PM通信累积上下文后冻结新Function；现收口唯一文档#1281/PR#1283并正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)，继任继续，不为接管再次转交。[本轮原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。实现估算191/534项、514/1571点32.7%，不是端到端完成率；PM00装配不重复计数。
+本轮新PM17 `01a09c5e-dcf0-7400-8879-167602a594d2`已在assigned `052e/xui` materialize并active，任务仅C10-F01配置读取/初始化服务。按F21明确未配置空态与Reference具体化，不能造默认；核对C09-F08关系，不把身份复制进Draft。后续GET适配器/真实装配、UI/Profile/Agent写入/Push/Apply/中心确认及PM10账本资格仍有缺口。
 
-PATCH和compile均已实际接入Controller，不重复F21/F22/F06/F03/F02/F18/F20与两项装配；GET/其余编辑/UI/Profile/同源Agent写入/Push/Apply/中心确认/PM10账本资格仍留后继。F01不能凭“默认Draft”造配置。PM17下次正常任务按#1286修正F20待装配段，PM04/PM06修订和旧stack保全按交接；不越权改领域文档。
+唯一全局文档#1287/分支codex/supervisor-draft-read-1287；[本轮原文](../archive/2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)已保全。PM17正常任务顺手修正README中F20待装配段为#1286已消费；PM04/PM06修订与旧stack保全沿交接，不越权改领域文档。Supervisor只收PM高层短包，不读/管理Worker。
 
-Zcode #291/#1265已独立验收仅合mirror，不再接回。本轮F20 none（必需provider）、PM00 none（composition禁投），均无新Reference ID触发#287；正常监控与最终fresh无待验收返回，继任继续主动检查，不声称后台实时唤醒。
+Zcode #291/#1265已独立验收仅合mirror，不再接回。正常监控与收口继续主动fresh检查公开返回及Reserve短回执；本次接管查询无待验收返回，不声称后台实时唤醒。没有用户新停止指令时持续最小主线。
 
 ## 执行边界
 
