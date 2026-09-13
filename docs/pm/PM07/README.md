@@ -120,12 +120,15 @@
 
 ## 当前状态
 
-已交付core-neutral Bundle容器基础，详见 [core-neutral correction](workers/bundle-core-neutral-correction.md)。现存Manifest的Slot/SwitchAfterApply及stage-slot/switch仍属旧实现，需要按上方单配置合同迁移；不能据旧round-trip测试宣称新Push主链完成。共享Bundle仍由PM07唯一落盘，PM08/PM10评审其消费边界。
+2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 已派遣，PM07 是 BUNDLE-CONTRACT + N08-F02 及精确直接消费者迁移的唯一 integrating owner。用户已批准首片删除旧 Bundle Slot/切换与 A/B 校验，不加旧协议兼容层；节点状态库、slot.list、失败恢复保留。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+合同冻结于 [唯一任务文件](workers/bundle-single-config-1171.md)：bundle.xui/v2、revisionId、实际 runningRevisionId/Core/runtimeState 和真实单配置阶段。PM Session `01a09884-aa1d-7fe0-b199-03f9fe61f99f`，capi，gpt-6-astra/medium，完全访问/never；assigned `/home/capi/.codex/worktrees/97de/xui`，fresh baseline `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`。唯一分支 `codex/pm07-bundle-single-config-1171`，Worker 待创建，PR 待创建，tracking #7/#41。
+
+完整 Apply、运行状态迁移与 PM10 限制执行仍为后继依赖，本片不宣称完成 Push 主链。旧 core-neutral 证明只对应历史版本。
 
 ## 接口与任务证据
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [bundle-single-config-1171](workers/bundle-single-config-1171.md)
   - [bundle-core-neutral-correction](workers/bundle-core-neutral-correction.md)

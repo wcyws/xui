@@ -84,6 +84,8 @@
 
 ## 产品与交付裁决
 
+- 2026-09-13 用户明确同意首片删除旧 Bundle Slot 字段、暂存/切换阶段及 N08-F02 的 A/B 专属校验，同步直接消费者，不保留旧 Bundle 协议兼容层。范围为 PM07 `BUNDLE-CONTRACT + N08-F02` 最小合同组（Issue #1171）；旧状态库、slot.list 和失败恢复保留。该明确范围不重复询问，范围外业务删除仍按既有规则处理。
+
 - XUI 的规范化产品合同只认 [`../core/PRODUCT.md`](../core/PRODUCT.md)。其中已明确覆盖旧 source 的裁决
   包括：Controller 非关键组件未就绪不阻塞 HTTP/API/网页、正式 P0 不使用 PlainCodec、SPA 编译时嵌入
   executable、P0 inbound 仅 VLESS/Hysteria2。
