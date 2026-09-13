@@ -98,7 +98,7 @@
 
 [C17-F06 local API](workers/c17-f06-local-api.md) 已通过 PM 独立验收，待 [产品 PR #1216](https://github.com/wcyws/xui/pull/1216) 合并；[Function #1215](https://github.com/wcyws/xui/issues/1215)、[tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileLocalAPI(address string)` 返回真实 API/Inbound/Rule，显式 loopback 地址、StatsService/HandlerService、内部 xui-api tag，非法地址零产物。PM 在自身工作树独立运行地址单测与官方 Xray26.7.28 实际统计/用户列表/移除验证，gofmt/diff-check 通过；接受 compiler subtree `751f07b1b6428c2887e4c0ab00b31793a26830ef`。
 
-PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`），唯一 Worker `01a0996a-8ad8-7011-b327-0b82f8819f26`（assigned `601b/xui`）；实际基线 `4a1d7346`、bootstrap `6084cea9`，唯一分支 `codex/pm06-c17-f06-local-api`。两者实际模型/当前用户自有环境/完全访问 never/sudo/GitHub 身份已核验；Worker 代码 `5592d8e5` 已集成，等待已启动只读审阅自然最终返回，无其他 Function 派遣。完整环境、Reference、验证范围与后续生命周期见任务证据和 tracking。
+PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`），唯一 Worker `01a0996a-8ad8-7011-b327-0b82f8819f26`（assigned `601b/xui`）；实际基线 `4a1d7346`、bootstrap `6084cea9`，唯一分支 `codex/pm06-c17-f06-local-api`。两者实际模型/当前用户自有环境/完全访问 never/sudo/GitHub 身份已核验；Worker 代码 `5592d8e5` 已集成，已完成只读审阅并自然最终返回，随后归档；无 Active Worker 或其他 Function 派遣。完整环境、Reference、验证范围与后续生命周期见任务证据和 tracking。
 
 已交付 [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：PR #1212 MERGED、Function #1211 CLOSED；`CompileInbounds(inputs, identities)` 同次返回 JSON、ClientIdentities 和 InboundBindings。前任 PM/Worker 已完成、归档和回收，最终事实见 tracking #298；不恢复旧 Role。官方 Core 稳定身份及真实认证移除验证证据继续有效。
 
