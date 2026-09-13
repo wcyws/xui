@@ -16,6 +16,8 @@
 
 新 PM08 `01a098df-4146-7210-92b1-d3ea9f00f187` 已正式 active，执行 [N04-F02 / #1185](https://github.com/wcyws/xui/issues/1185)：先从参考源码闭合指定配置与 Core 服务的真实启动绑定，不用命令成功冒充运行身份。Astra medium、完全访问/never、当前用户环境和 assigned worktree 已核验；完整 Apply、运行确认 writer、PM10 限制和生产接入仍是后继。
 
+PM08 源码核对发现真实服务绑定缺口，现由新 PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 执行 [#1188](https://github.com/wcyws/xui/issues/1188)，PM08 原链待 provider 合并后继续。双方直接闭合普通接口细节；PM01 当前独占共享 catalog 写入。该等待无需用户裁决。
+
 ## 持续执行与保全
 
 无真实产品选择或交接触发时继续推进，不因一轮 Function 完成而停下。察觉上下文污染可能妨碍判断时冻结新调度，让已派 PM 自然完成并等全部返回，再 fresh 持久化与正式交接，不催促或强停。
