@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 编译交付后 Supervisor 正式继任](2026-09-13_USER_COMPILER_SUCCESSION.md)
+
 - [2026-09-13 自动交接恢复](2026-09-13_USER_AUTO_HANDOFF_RESUME.md)
 
 - [2026-09-13 VLESS 交付后 Supervisor 正式继任](2026-09-13_USER_VLESS_SUCCESSION.md)

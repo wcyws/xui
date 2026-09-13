@@ -4,17 +4,14 @@
 
 ## 当前角色与交接
 
-Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/.codex/worktrees/851f/xui`）已完成唯一启动链与 fresh 接管。实际 Session 为 `gpt-6-astra` / `medium`、`danger-full-access` / `approval never`，使用 capi 自身 HOME/CODEX_HOME/config/auth，sudo 可用，GitHub `wcyws`，Go1.27.1 已核验；未输出凭据。
+Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `/home/capi/.codex/worktrees/c002/xui`）已完成唯一启动链与 fresh 接管。实际 rollout 为 `gpt-6-astra` / `medium`、`danger-full-access` / `approval never`；使用 capi 自身 HOME/CODEX_HOME/config/auth，sudo 可用，GitHub `wcyws`，Go1.27.1 已核验，无凭据输出。native read 可恢复且 active；read 顶层 cwd 显示 `/home/capi`，实际 session_meta/turn_context/命令 cwd 一致为 assigned c002，不以顶层摘要覆盖实际工作区。
 
-接管基线 `origin/main=5739abbb8a206270cd76db19da2029bf6316a8c9`，[#1206](https://github.com/wcyws/xui/pull/1206) MERGED、#1204 CLOSED，[最终收口证据](https://github.com/wcyws/xui/issues/1204#issuecomment-5651442312) 已核对。前任 `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已收到接管回执并归档，3bfa 保留。原派 PM08/PM10、两 Worker 和两 Reviewer 已全部最终返回并在归档列表，六个临时工作区和相关任务分支已回收；没有继承待返回链。
+接管 HEAD 与 fresh `origin/main` 均为 `b0d33f636198df1feadb15cfa0876a916cd66829`；#1218/#1220 MERGED、#1217/#1219 CLOSED。#1212/#1216 合并 SHA 与[正式编译交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)一致。前任 `01a09948-5140-7d81-b776-dc265f309646` 已收到短接管回执，归档成功并在归档列表；851f 干净且保全包存在。
 
-正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 的[定向跨 PM 判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)已由 PM06 C17-F02 交付消费。Reviewer、PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 及其 Worker 均自然最终返回、归档；ef25/e230/6cc7 与产品分支已回收，无继承待返回链。
+原派 PM 已最终返回。最后 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724` 本轮 native wait 再次确认 completed 和最终短证据，归档列表一致；6f98/601b/e230/6cc7/ef25 均已无目录，没有继承待返回 PM/Worker。历史 Role 不恢复。
 
-C17-F06 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`）已自然完成并将最终证据写入 [tracking #298](https://github.com/wcyws/xui/issues/298)。本机正式 rollout 的 `task_complete`（turn `01a09968-9739-7282-88c9-6bf7b84bd87e`）与 PM 最终回复已核对；无待返回 PM 或 Active Worker。原 Worker `601b` 已归档回收，产品分支已回收。
+接管文档任务 #1221 同步继任与保全事实。fresh catalog/代码表明 C11-F07 `MergeRawPatch` 尚未实现，既有合同为 PM05 的无外部依赖 RFC 7396 合并 helper，C17-F07 为其消费者。下一项由 fresh PM05 完成此最小 provider，普通实现与产品验收/合并由 PM 负责；完整编译器/Apply 缺口仍见下方，不把 helper 交付冒充总链完成。
 
-Supervisor 已因跨 PM 判断、两次 PM06 派遣及多组基线/验收状态累积的混用风险冻结新增 Function，等待期间未催促或中断 PM。[正式编译交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md) 已经 #1218 合并。用户在意外停止后重申自动交接授权；本次 native list 确认上次继任未创建，接口已经恢复，最后 PM 原生 wait 确认 completed/idle、归档成功并在归档列表，干净 6f98 已回收。没有待返回 PM 或 Active Worker，无产品 blocker。
-
-当前按 #1219 同步恢复事实和用户纠正，随后由本 Supervisor 直接创建唯一正式继任。继任 fresh 接管、回报并归档本任务，保全 851f 后自主继续；不以手动交接提示代替已授权执行。
 ## 已交付能力
 
 - [#1216](https://github.com/wcyws/xui/pull/1216)，merge `c6ed930f20771f570cf711e8e0ba76d1155e0d2f`，#1215 CLOSED：C17-F06 `CompileLocalAPI(address)` 返回实际 API/Inbound/Rule，显式 loopback 地址、TCP dokodemo-door、内部 `xui-api` tag、StatsService/HandlerService；错误零产物，无默认端口或运行副作用。PM 独立 Go1.27.1 定向单测及官方 Xray26.7.28 临时 Core 验证通过，实际 `127.0.0.2` 端点读取统计并列出/移除编译用户。final `24bb60a7` 与 merge 全树一致，compiler subtree `751f07b1` 与验收一致。[PM验收](https://github.com/wcyws/xui/pull/1216#issuecomment-5651669314)、[任务](../pm/PM06/workers/c17-f06-local-api.md)。IPv6/localhost 仅片段测试；完整 C17-F01 须保留内部 tag、前置 API 规则并检查 raw patch 后结果。
@@ -43,4 +40,4 @@ C17-F02 已输出可信的本次入站编译身份与成员，N06-F06→N04-F08 
 
 共享 `/work/xui` 本地 main 保留旧 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238` 和原 main/index/文档成果，禁止 reset/clean/checkout/merge/rebase 覆盖。保留 `/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`、root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828` 及其工作区；不清理其他历史 worktree。前任 capi `01a09821-6930-72f2-a5d8-9f81ae36058a` 已归档，共享工作区保留。
 
-`/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 已 fresh 确认存在。旧交接要求保留的 `afd7/xui` 在 intake 已不存在且未注册；`3bfa/xui` intake 时存在，后续交接核对时也已不存在且未注册。消失来源未核实，本任务未删除或重建两者，不继续把旧“保留”状态当作存在证明。当前 `851f/xui` 保留；PM `6f98/xui` 已在归档确认后干净回收。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
+`/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 已 fresh 确认存在。旧交接要求保留的 `afd7/xui` 在 intake 已不存在且未注册；`3bfa/xui` intake 时存在，后续交接核对时也已不存在且未注册。消失来源未核实，本任务未删除或重建两者，不继续把旧“保留”状态当作存在证明。前任 `851f/xui` 保持干净并保留，额外 `/home/capi/.codex/task-artifacts/xui-supervisor-851f-20260913` 的 `tracked-worktree.tar.gz` 和 `HEAD.txt` 保留；PM `6f98/xui` 已在归档确认后干净回收。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
