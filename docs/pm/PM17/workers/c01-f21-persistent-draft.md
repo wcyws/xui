@@ -94,4 +94,13 @@ C01-F21 由正式 PM17 接管并按 Review #1249 重新冻结，沿用 Function 
 
 ## 当前执行
 
-PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`；capi 自有环境、sudo、Astra/medium/full-access/never 已核验。Worker 待创建/启动核验。无 workaround；不开始下一 Function。
+正式 Worker Session `01a09b05-41d4-7f92-9b34-9dee3bc0796f` 已在 assigned `/home/capi/.codex/worktrees/2456/xui` 启动，实际为 Luna/max、full-access、approval never；Linux 用户 `capi` 的 HOME/CODEX_HOME/config/auth ownership 与 `sudo -n` 已核验且未读取 secret。工作树保持 detached 于冻结提交 `1c0f110c5b29bb865881e4c2dffc0a4157ddef53`，未建分支、未 push、未建 PR。
+
+本次实现链路已完成：
+
+- `internal/controller/drafts` 定义严格 typed Draft/Document/Inbound/Outbound/Core/RawPatch；初始空态显式 schema、空 slices、空 Core 和可持久化的 JSON null，复用现有 typed arms，排除 Clients/ClientRefs 身份副本。
+- `internal/controller/store/drafts` 以一次 caller-owned `WithTx` 查询；仅 `sql.ErrNoRows` 时插入 version 1 空态，命中只解码标准 `encoding/json` typed Document 与时间；RawPatch 保留 absent/null/object 及大数文本，错误统一稳定 code 并保留 cause。
+- `migrations/controller/drafts` 新增 `2008/create_node_drafts`，只加有效 JSON object 检查；PM00 app composition 仅注册 `drafts.Definitions()` 并更新直接 migration 断言。
+- 真实 app DB migration → GetOrCreate 的新建、幂等、close/reopen 已验证；typed SQL seed 与 absent/null/object patch seed 均在 close/reopen 后读取，覆盖 allowInsecure、Sockopt Mark/HappyEyeballs、FinalMask、TCPFastOpen bool/float64、typed outbound arm、references/Core/raw number，seed 仅证明读取合同。
+
+已执行验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/app ./internal/controller/store/drafts ./migrations/controller/drafts`、gofmt、`git diff --check` 均通过。未实现 Save/Revision/Apply/preview/Push/HTTP/BuildController 或下一 Function；PM 负责独立验收、合并、归档与回收。

@@ -34,9 +34,11 @@ const (
 	wantTasksName          = "create_tasks"
 	wantSnapshotsVersion   = 2007
 	wantSnapshotsName      = "create_node_snapshots"
+	wantDraftsVersion      = 2008
+	wantDraftsName         = "create_node_drafts"
 )
 
-func TestRunControllerMigrations_RegistersPersistedNodeSnapshotMigration(t *testing.T) {
+func TestRunControllerMigrations_RegistersPersistedNodeDraftMigration(t *testing.T) {
 	db := openControllerDB(t)
 
 	report, err := app.RunControllerMigrations(context.Background(), db)
@@ -44,19 +46,22 @@ func TestRunControllerMigrations_RegistersPersistedNodeSnapshotMigration(t *test
 		t.Fatalf("RunControllerMigrations() error = %v", err)
 	}
 	if len(report.Applied) == 0 {
-		t.Fatal("RunControllerMigrations() applied no migrations, want persisted snapshot migration")
+		t.Fatal("RunControllerMigrations() applied no migrations, want persisted draft migration")
 	}
-	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantSnapshotsVersion, Name: wantSnapshotsName}) {
-		t.Fatalf("last applied migration = %#v, want 2007/create_node_snapshots", got)
+	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantDraftsVersion, Name: wantDraftsName}) {
+		t.Fatalf("last applied migration = %#v, want 2008/create_node_drafts", got)
 	}
-	if report.CurrentVersion != wantSnapshotsVersion {
-		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantSnapshotsVersion)
+	if report.CurrentVersion != wantDraftsVersion {
+		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantDraftsVersion)
 	}
-	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantSnapshotsVersion, Name: wantSnapshotsName}) {
-		t.Fatalf("last migration metadata = %#v, want 2007/create_node_snapshots", got[len(got)-1])
+	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantDraftsVersion, Name: wantDraftsName}) {
+		t.Fatalf("last migration metadata = %#v, want 2008/create_node_drafts", got[len(got)-1])
 	}
 	if got := countRows(t, db, "node_snapshots"); got != 0 {
 		t.Fatalf("node_snapshots rows after migration = %d, want 0", got)
+	}
+	if got := countRows(t, db, "node_drafts"); got != 0 {
+		t.Fatalf("node_drafts rows after migration = %d, want 0", got)
 	}
 }
 
@@ -85,13 +90,14 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: wantHostKeysVersion, Name: wantHostKeysName},
 			{Version: wantTasksVersion, Name: wantTasksName},
 			{Version: wantSnapshotsVersion, Name: wantSnapshotsName},
+			{Version: wantDraftsVersion, Name: wantDraftsName},
 		},
-		CurrentVersion: wantSnapshotsVersion,
+		CurrentVersion: wantDraftsVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"clients", "node_client_bindings", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "tasks"}) {
-		t.Fatalf("first tables = %#v, want controller tables including node_snapshots", tables)
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"clients", "node_client_bindings", "node_drafts", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "tasks"}) {
+		t.Fatalf("first tables = %#v, want controller tables including node_drafts", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
 		t.Fatalf("credential rows after first migration = %d, want 0", got)
@@ -107,6 +113,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: wantHostKeysVersion, Name: wantHostKeysName},
 		{Version: wantTasksVersion, Name: wantTasksName},
 		{Version: wantSnapshotsVersion, Name: wantSnapshotsName},
+		{Version: wantDraftsVersion, Name: wantDraftsName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
 	}
@@ -124,8 +131,8 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if err != nil {
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != wantSnapshotsVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 2007", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != wantDraftsVersion {
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 2008", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -151,6 +158,9 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if got := countRows(t, reopened, "node_snapshots"); got != 0 {
 		t.Fatalf("snapshot rows after rerun = %d, want 0", got)
 	}
+	if got := countRows(t, reopened, "node_drafts"); got != 0 {
+		t.Fatalf("draft rows after rerun = %d, want 0", got)
+	}
 }
 
 func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
@@ -160,12 +170,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantSnapshotsVersion || len(report.Applied) != 7 {
-			t.Fatalf("migration report = %#v, want seven applied/current 2007", report)
+		if report.CurrentVersion != wantDraftsVersion || len(report.Applied) != 8 {
+			t.Fatalf("migration report = %#v, want eight applied/current 2008", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=7") || !strings.Contains(output, "current_version=2007") {
+	if !strings.Contains(output, "applied_count=8") || !strings.Contains(output, "current_version=2008") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -254,8 +264,8 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		if err == nil {
 			t.Fatal("conflicting metadata error = nil")
 		}
-		if report.CurrentVersion != wantSnapshotsVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 2007/no applied", report)
+		if report.CurrentVersion != wantDraftsVersion || len(report.Applied) != 0 {
+			t.Fatalf("conflicting metadata report = %#v, want current 2008/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -269,6 +279,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: wantHostKeysVersion, Name: wantHostKeysName},
 		{Version: wantTasksVersion, Name: wantTasksName},
 		{Version: wantSnapshotsVersion, Name: wantSnapshotsName},
+		{Version: wantDraftsVersion, Name: wantDraftsName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
 	}
