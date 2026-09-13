@@ -6,7 +6,7 @@
 
 用户已手动开启持续工作。Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 在 assigned `cc55/xui` fresh 接管，前任 `01a09bac` 已确认归档；#1272 MERGED/#1271 CLOSED，接管 main `fe956eca`。前轮 F02 #1274/#1273 与 PM/Worker 归档已核验；不恢复旧 Role。
 
-当前 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22` 已实际创建于 `c15a/xui`，负责 C02-F18 局部保存 HTTP adapter，真实启动权限与自有环境已核验，HTTP合同待冻结。先消费真实 F02，再由 PM00 接入共享 router/app；独立适配器不冒充 Controller 入口已经上线。全局文档唯一任务 #1275 / PR #1276，原文与接管结果见 STATUS。本轮持续推进，不停在接管或普通 Function 收口。
+当前 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22` 已实际创建于 `c15a/xui`，负责 C02-F18 局部保存 HTTP adapter，真实启动权限与自有环境已核验，HTTP合同已由 #1277 / PR #1278 冻结。先消费真实 F02，再由 PM00 接入共享 router/app；独立适配器不冒充 Controller 入口已经上线。全局文档唯一任务 #1275 / PR #1276，原文与接管结果见 STATUS。本轮持续推进，不停在接管或普通 Function 收口。
 
 F21/F22/F06/F03/F02已交付，不重复实施。F02显式配置组替换并版本加一，F03保留caller版本；其他HTTP/service、Profile、同源Agent写入、Push/Apply/中心确认仍缺。实现估算189/534项、508/1571点32.3%，不是端到端完成率。PM04/PM06后继领域修订责任沿用[前轮交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)。
 
