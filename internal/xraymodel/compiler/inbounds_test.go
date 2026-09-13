@@ -36,24 +36,27 @@ func TestCompileInboundsVLESSUsesTypedFinalPlacement(t *testing.T) {
 	}
 	input.XMUX = advanced.XMUXConfig{MaxConnections: "3-5"}
 
-	got, err := compiler.CompileInbounds([]inbound.InboundIR{input})
+	got, err := compiler.CompileInbounds([]inbound.InboundIR{input}, []compiler.ClientStatIdentity{
+		{ClientID: "client-1", XrayUserStatIdentity: "client-1-stat"},
+		{ClientID: "client-2", XrayUserStatIdentity: "client-2-stat"},
+	})
 	if err != nil {
 		t.Fatalf("CompileInbounds() error = %v", err)
 	}
-	if len(got) != 1 {
-		t.Fatalf("len(output) = %d, want 1", len(got))
+	if len(got.JSON) != 1 {
+		t.Fatalf("len(output) = %d, want 1", len(got.JSON))
 	}
-	if got[0]["protocol"] != "vless" || got[0]["tag"] != input.Tag || got[0]["listen"] != input.Listen {
-		t.Fatalf("identity/protocol = %#v, want VLESS inbound identity", got[0])
+	if got.JSON[0]["protocol"] != "vless" || got.JSON[0]["tag"] != input.Tag || got.JSON[0]["listen"] != input.Listen {
+		t.Fatalf("identity/protocol = %#v, want VLESS inbound identity", got.JSON[0])
 	}
 
-	settings := got[0]["settings"].(map[string]any)
+	settings := got.JSON[0]["settings"].(map[string]any)
 	clients := settings["clients"].([]map[string]any)
 	if settings["decryption"] != "none" || clients[0]["id"] != compilerTestUUID || clients[0]["flow"] != "xtls-rprx-vision" || clients[1]["id"] != "22222222-2222-4222-8222-222222222222" {
 		t.Fatalf("VLESS settings = %#v, want typed clients/decryption", settings)
 	}
 
-	stream := got[0]["streamSettings"].(map[string]any)
+	stream := got.JSON[0]["streamSettings"].(map[string]any)
 	if stream["network"] != "splithttp" || stream["security"] != "reality" {
 		t.Fatalf("stream identity = %#v, want splithttp/reality", stream)
 	}
@@ -77,7 +80,7 @@ func TestCompileInboundsVLESSUsesTypedFinalPlacement(t *testing.T) {
 		t.Fatalf("finalmask type = %T, want typed renderer output", stream["finalmask"])
 	}
 
-	canonical, err := compiler.RenderCanonicalJSON(got)
+	canonical, err := compiler.RenderCanonicalJSON(got.JSON)
 	if err != nil {
 		t.Fatalf("RenderCanonicalJSON() error = %v", err)
 	}
@@ -93,19 +96,22 @@ func TestCompileInboundsHysteria2UsesTypedAuthAndTransport(t *testing.T) {
 		{ID: "client-1", Hysteria2Auth: "auth-one"},
 	}
 
-	got, err := compiler.CompileInbounds([]inbound.InboundIR{input})
+	got, err := compiler.CompileInbounds([]inbound.InboundIR{input}, []compiler.ClientStatIdentity{
+		{ClientID: "client-1", XrayUserStatIdentity: "client-1-stat"},
+		{ClientID: "client-2", XrayUserStatIdentity: "client-2-stat"},
+	})
 	if err != nil {
 		t.Fatalf("CompileInbounds() error = %v", err)
 	}
-	settings := got[0]["settings"].(map[string]any)
+	settings := got.JSON[0]["settings"].(map[string]any)
 	clients := settings["clients"].([]map[string]any)
-	if got[0]["protocol"] != "hysteria" || settings["version"] != 2 {
-		t.Fatalf("HY2 protocol/settings = %#v/%#v, want hysteria/version 2", got[0]["protocol"], settings)
+	if got.JSON[0]["protocol"] != "hysteria" || settings["version"] != 2 {
+		t.Fatalf("HY2 protocol/settings = %#v/%#v, want hysteria/version 2", got.JSON[0]["protocol"], settings)
 	}
-	if clients[0]["auth"] != "auth-two" || clients[0]["email"] != "two@example.test" || clients[1]["auth"] != "auth-one" {
+	if clients[0]["auth"] != "auth-two" || clients[0]["email"] != "client-2-stat" || clients[1]["auth"] != "auth-one" || clients[1]["email"] != "client-1-stat" {
 		t.Fatalf("HY2 clients = %#v, want auth/email in caller order", clients)
 	}
-	stream := got[0]["streamSettings"].(map[string]any)
+	stream := got.JSON[0]["streamSettings"].(map[string]any)
 	if stream["network"] != "hysteria" || stream["security"] != "tls" {
 		t.Fatalf("HY2 stream identity = %#v, want hysteria/tls", stream)
 	}
@@ -121,12 +127,12 @@ func TestCompileInboundsPreservesInboundOrder(t *testing.T) {
 	second := hysteria2Inbound()
 	second.ID, second.Tag = "second", "second-tag"
 
-	got, err := compiler.CompileInbounds([]inbound.InboundIR{first, second})
+	got, err := compiler.CompileInbounds([]inbound.InboundIR{first, second}, nil)
 	if err != nil {
 		t.Fatalf("CompileInbounds() error = %v", err)
 	}
-	if got[0]["tag"] != "first-tag" || got[1]["tag"] != "second-tag" {
-		t.Fatalf("output tags = %#v/%#v, want caller order", got[0]["tag"], got[1]["tag"])
+	if got.JSON[0]["tag"] != "first-tag" || got.JSON[1]["tag"] != "second-tag" {
+		t.Fatalf("output tags = %#v/%#v, want caller order", got.JSON[0]["tag"], got.JSON[1]["tag"])
 	}
 }
 
@@ -242,9 +248,11 @@ func TestCompileInboundsRendererFailuresStopWithInboundID(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			got, err := compiler.CompileInbounds([]inbound.InboundIR{test.input()})
-			if got != nil {
-				t.Fatalf("output = %#v, want nil", got)
+			got, err := compiler.CompileInbounds([]inbound.InboundIR{test.input()}, []compiler.ClientStatIdentity{
+				{ClientID: "client-1", XrayUserStatIdentity: "client-1-stat"},
+			})
+			if !reflect.DeepEqual(got, compiler.CompiledInbounds{}) {
+				t.Fatalf("output = %#v, want zero output", got)
 			}
 			if err == nil || !strings.Contains(err.Error(), "inbound_id="+test.wantID) {
 				t.Fatalf("error = %v, want inbound_id=%s", err, test.wantID)
@@ -301,9 +309,9 @@ func TestCompileInboundsRejectsInvalidAndDuplicateInbounds(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			got, err := compiler.CompileInbounds(test.input)
-			if got != nil || err == nil {
-				t.Fatalf("CompileInbounds() = %#v, %v; want nil output and error", got, err)
+			got, err := compiler.CompileInbounds(test.input, nil)
+			if !reflect.DeepEqual(got, compiler.CompiledInbounds{}) || err == nil {
+				t.Fatalf("CompileInbounds() = %#v, %v; want zero output and error", got, err)
 			}
 			if !strings.Contains(err.Error(), "inbound_id=") {
 				t.Fatalf("error = %v, want inbound_id", err)
@@ -328,11 +336,11 @@ func TestCompileInboundsDoesNotMutateOrAliasInput(t *testing.T) {
 		t.Fatalf("json.Marshal(input) error = %v", err)
 	}
 
-	got, err := compiler.CompileInbounds([]inbound.InboundIR{input})
+	got, err := compiler.CompileInbounds([]inbound.InboundIR{input}, nil)
 	if err != nil {
 		t.Fatalf("CompileInbounds() error = %v", err)
 	}
-	stream := got[0]["streamSettings"].(map[string]any)
+	stream := got.JSON[0]["streamSettings"].(map[string]any)
 	ws := stream["wsSettings"].(transport.WebSocketSettingsJSON)
 	ws.Headers["Host"] = "changed.example"
 	sockopt := stream["sockopt"].(advanced.SockoptJSON)

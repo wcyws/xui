@@ -2,6 +2,7 @@ package compiler
 
 import (
 	"fmt"
+	"strings"
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel/advanced"
@@ -22,28 +23,162 @@ const (
 // ErrCompileInbounds matches errors returned by CompileInbounds.
 var ErrCompileInbounds = derr.New(CodeCompileInbounds, "inbound compilation failed")
 
+// ClientStatIdentity is the explicit persisted statistics identity for one
+// stable global client. The compiler keeps the value opaque and uses it
+// verbatim as the Core user email.
+type ClientStatIdentity struct {
+	ClientID             string
+	XrayUserStatIdentity string
+}
+
+// ClientIdentity records the Core email actually emitted for one compiled
+// client. A client appears at most once in this mapping.
+type ClientIdentity struct {
+	ClientID  string
+	CoreEmail string
+}
+
+// InboundBinding records the actual tag, Core protocol, and client members of
+// one compiled inbound.
+type InboundBinding struct {
+	InboundID string
+	Tag       string
+	Protocol  string
+	ClientIDs []string
+}
+
+// CompiledInbounds is the atomic result of one inbound compilation. JSON and
+// the identity/binding mappings are produced from the same rendered values.
+type CompiledInbounds struct {
+	JSON             []map[string]any
+	ClientIdentities []ClientIdentity
+	InboundBindings  []InboundBinding
+}
+
 // CompileInbounds consumes PM05's typed inbound IR in caller order and returns
-// final Xray inbound JSON values. Every nested value is produced by a typed
-// PM06 renderer; source IR is never used as a raw JSON passthrough.
-func CompileInbounds(inputs []inbound.InboundIR) ([]map[string]any, error) {
-	compiled := make([]map[string]any, 0, len(inputs))
+// final Xray inbound JSON values plus the identity and binding mappings from
+// those same rendered values. Every nested value is produced by a typed PM06
+// renderer; source IR is never used as a raw JSON passthrough.
+func CompileInbounds(inputs []inbound.InboundIR, identities []ClientStatIdentity) (CompiledInbounds, error) {
+	identityByClient, err := indexClientStatIdentities(identities)
+	if err != nil {
+		return CompiledInbounds{}, err
+	}
+
+	compiled := CompiledInbounds{
+		JSON:             make([]map[string]any, 0, len(inputs)),
+		ClientIdentities: make([]ClientIdentity, 0),
+		InboundBindings:  make([]InboundBinding, 0, len(inputs)),
+	}
 	seenIDs := make(map[string]struct{}, len(inputs))
 	seenTags := make(map[string]struct{}, len(inputs))
+	seenClients := make(map[string]struct{})
+	clientByCoreEmail := make(map[string]string)
 
 	for i := range inputs {
 		input := &inputs[i]
 		if err := validateInboundIdentity(*input, seenIDs, seenTags); err != nil {
-			return nil, err
+			return CompiledInbounds{}, err
 		}
 
-		value, err := compileInbound(*input)
+		clientIDs, clientIdentities, err := applyClientStatIdentities(
+			*input,
+			identityByClient,
+			clientByCoreEmail,
+		)
 		if err != nil {
-			return nil, compileInboundError(input.ID, "renderer failed", err)
+			return CompiledInbounds{}, err
 		}
-		compiled = append(compiled, value)
+
+		compiledInput := *input
+		compiledInput.Clients = clientIdentities
+		value, err := compileInbound(compiledInput)
+		if err != nil {
+			return CompiledInbounds{}, compileInboundError(input.ID, "renderer failed", err)
+		}
+
+		compiled.JSON = append(compiled.JSON, value)
+		for _, clientID := range clientIDs {
+			if _, exists := seenClients[clientID]; exists {
+				continue
+			}
+			seenClients[clientID] = struct{}{}
+			compiled.ClientIdentities = append(compiled.ClientIdentities, ClientIdentity{
+				ClientID:  clientID,
+				CoreEmail: identityByClient[clientID],
+			})
+		}
+
+		protocol := value["protocol"].(string)
+		compiled.InboundBindings = append(compiled.InboundBindings, InboundBinding{
+			InboundID: input.ID,
+			Tag:       input.Tag,
+			Protocol:  protocol,
+			ClientIDs: clientIDs,
+		})
 	}
 
 	return compiled, nil
+}
+
+func indexClientStatIdentities(identities []ClientStatIdentity) (map[string]string, error) {
+	byClient := make(map[string]string, len(identities))
+	for _, identity := range identities {
+		if identity.ClientID == "" || identity.XrayUserStatIdentity == "" {
+			err := compileInboundError("", "client statistics identity is incomplete", nil)
+			if identity.ClientID != "" {
+				err = err.WithContext("client_id", identity.ClientID)
+			}
+			return nil, err
+		}
+		if existing, ok := byClient[identity.ClientID]; ok {
+			if existing != identity.XrayUserStatIdentity {
+				return nil, compileInboundError("", "client statistics identity is contradictory", nil).
+					WithContext("client_id", identity.ClientID)
+			}
+			continue
+		}
+		byClient[identity.ClientID] = identity.XrayUserStatIdentity
+	}
+	return byClient, nil
+}
+
+func applyClientStatIdentities(
+	input inbound.InboundIR,
+	identityByClient map[string]string,
+	clientByCoreEmail map[string]string,
+) ([]string, []inbound.ClientIR, error) {
+	clients := append([]inbound.ClientIR(nil), input.Clients...)
+	clientIDs := make([]string, 0, len(clients))
+	caseFolded := make(map[string]struct{}, len(clients))
+
+	for i := range clients {
+		clientID := clients[i].ID
+		coreEmail, ok := identityByClient[clientID]
+		if !ok || coreEmail == "" {
+			return nil, nil, compileInboundError(input.ID, "client statistics identity is missing", nil).
+				WithContext("client_id", clientID)
+		}
+
+		if existingClient, ok := clientByCoreEmail[coreEmail]; ok && existingClient != clientID {
+			return nil, nil, compileInboundError(input.ID, "client statistics identity maps to multiple clients", nil).
+				WithContext("client_id", clientID)
+		}
+		clientByCoreEmail[coreEmail] = clientID
+
+		if input.Protocol == ir.ProtocolVLESS {
+			folded := strings.ToLower(coreEmail)
+			if _, ok := caseFolded[folded]; ok {
+				return nil, nil, compileInboundError(input.ID, "vless client statistics identities are ambiguous", nil).
+					WithContext("client_id", clientID)
+			}
+			caseFolded[folded] = struct{}{}
+		}
+
+		clients[i].Email = coreEmail
+		clientIDs = append(clientIDs, clientID)
+	}
+	return clientIDs, clients, nil
 }
 
 func validateInboundIdentity(input inbound.InboundIR, seenIDs, seenTags map[string]struct{}) error {
@@ -55,12 +190,13 @@ func validateInboundIdentity(input inbound.InboundIR, seenIDs, seenTags map[stri
 	}
 	seenIDs[input.ID] = struct{}{}
 
-	if input.Tag != "" {
-		if _, exists := seenTags[input.Tag]; exists {
-			return compileInboundError(input.ID, "duplicate inbound tag", nil)
-		}
-		seenTags[input.Tag] = struct{}{}
+	if input.Tag == "" {
+		return compileInboundError(input.ID, "inbound tag is empty", nil)
 	}
+	if _, exists := seenTags[input.Tag]; exists {
+		return compileInboundError(input.ID, "duplicate inbound tag", nil)
+	}
+	seenTags[input.Tag] = struct{}{}
 
 	if input.Port <= 0 || input.Port > 65535 {
 		return compileInboundError(input.ID, "inbound port is invalid", nil)
@@ -291,7 +427,7 @@ func validationFailure(findings []ir.Validation) error {
 	return fmt.Errorf("%s at %s", findings[0].Code, findings[0].Path)
 }
 
-func compileInboundError(inboundID, message string, cause error) error {
+func compileInboundError(inboundID, message string, cause error) *derr.DomainError {
 	err := derr.New(CodeCompileInbounds, message).
 		WithOp(compileInboundsOperation).
 		WithContext("inbound_id", inboundID)
