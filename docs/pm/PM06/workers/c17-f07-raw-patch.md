@@ -1,10 +1,12 @@
 # C17-F07 — ApplyRawPatch
 
-[Function #1227](https://github.com/wcyws/xui/issues/1227) / [tracking #298](https://github.com/wcyws/xui/issues/298). Unique branch `codex/pm06-c17-f07-1227`.
+[Function #1227](https://github.com/wcyws/xui/issues/1227) / [PR #1228](https://github.com/wcyws/xui/pull/1228) / [tracking #298](https://github.com/wcyws/xui/issues/298). Unique branch `codex/pm06-c17-f07-1227`.
 
-PM06 assigned /home/capi/.codex/worktrees/0bd4/xui, Session 01a09a0a-0245-70c1-b317-604bc26ee636. Baseline aa6da6a4; clean worktree; pre-creation duplicate Function Issue/PR/branch search empty; no Worker yet. Product identity boundary is awaiting an explicit user decision through Supervisor; it is not frozen or approved.
+PM06 assigned /home/capi/.codex/worktrees/0bd4/xui, Session 01a09a0a-0245-70c1-b317-604bc26ee636. Baseline aa6da6a4; clean worktree; pre-creation duplicate Function Issue/PR/branch search empty; no Worker yet. User approved the managed identity protection through Supervisor: advanced config cannot add/delete users or change authentication information; use normal central management for those changes. Connection/encryption/routing options remain allowed. No new UI work is included.
 
-Proposed signature (identity policy pending Supervisor):
+## Frozen contract
+
+Concrete signature:
 
 ```go
 type RawPatchConfig struct {
@@ -17,11 +19,15 @@ func ApplyRawPatch(config RawPatchConfig, patch any) (map[string]any, error)
 
 Inbounds must be the same C17-F02 output used to assemble JSON; it supplies the managed identity expectations, not final maps. No output maps are fabricated. Exactly one ir.MergeRawPatch(config.JSON, patch) returns the independent UseNumber tree. Every error returns nil. nil patch means JSON null and fails the object/config requirements. Caller represents missing patch separately and does not call this function for missing patch.
 
-Check final routed xui-api: explicit supplied endpoint, unique reserved inbound, api tag, StatsService/HandlerService; no api.listen alternate mode. Keep required first API rule unconditional (no extra matchers or balancer), and no business outbound using reserved xui-api tag. Reserved API inbound cannot acquire stream/sniffing changes that break the existing plaintext local management connection. Detailed representation can use expected C17-F06 fragment, without new catalog call edges or fallback.
+Check final routed xui-api: explicit supplied endpoint, unique reserved inbound, api tag, StatsService/HandlerService; no api.listen alternate mode. Keep required first API rule unconditional (no extra matchers or balancer), and no business outbound using reserved xui-api tag. Reserved API inbound cannot acquire stream/sniffing changes that break the existing plaintext local management connection. The reserved inbound must retain the C17-F06 generated fragment (same host/port, tag, dokodemo-door and settings), with no additional transport/sniffing configuration that changes the management connection. The API rule is first, matches only xui-api without extra conditions, and targets xui-api without a balancer. Preserve unrelated business routing. No new catalog call edges or fallback.
 
 Check final stats object, policy.system four inbound/outbound flags, policy.levels.0 user flags, and the uplink/downlink flags of each final actual managed user level (absent level means 0; uint32 wire semantics). Additional policy parameters and correctly enabled levels remain allowed.
 
-Pending product boundary: how much identity mutation raw patch may make. Proposed protection is managed inbound tag/protocol/members and UUID/auth to CoreEmail association from same compiled input, while accepting changes to unrelated supported advanced fields and ordering. No full C17-F01 output/map consistency claim.
+Approved identity boundary: final business inbounds must have exactly the same managed tags/protocols/membership as the same C17-F02 input. Each VLESS id or HY2 auth remains paired with its exact stable CoreEmail; additions, removals, credential swaps, email changes, duplicate tags/users or extra unmanaged authentication inbounds fail with a field path. Inbound/client order may change. HY2 retains version 2. Effective Core clients must be checked (Xray accepts clients/users alias, with non-nil clients taking precedence); do not validate an ignored array or permit an alternate spelling of protected JSON fields to bypass checks. Use the smallest direct handling needed for actual Core JSON semantics, not a full schema or security framework.
+
+Preserve supported advanced non-identity fields such as log, business route, stream/security, flow, policy timeouts, and changed user level when its actual policy keeps required statistics enabled. Validate final JSON, not stale maps. Inbounds input is from the same compiled snapshot, including JSON and identity/binding evidence; validate its relationship with final managed users rather than treating maps as a final output. No output maps and no full C17-F01 consistency claim.
+
+Errors use existing DomainError style with operation compiler.ApplyRawPatch, code xray.compiler.raw_patch_invalid, and context path containing the failed final JSON field; retain helper causes without logging config/credential values. All failures return nil and inputs stay unchanged. No best-effort partial output, silent overwriting or fallback.
 
 Reference: pinned Xray-core 5ca6f4b7d4dc20a881d4330e498892697627ec0c; source copied read-only from registered checkout into /tmp/xui-pm06-c17-f07/reference. API services/direct-listen mode: infra/conf/api.go, app/commander/commander.go. First-match routing: app/router/router.go. Local inbound/stream behavior: infra/conf/xray.go, infra/conf/dokodemo.go. Actual user level and policy: infra/conf/policy.go, app/dispatcher/default.go. VLESS/HY2 clients precedence and credential/email fields: infra/conf/vless.go, infra/conf/hysteria.go, proxy/vless/validator.go. No panel/Core merge replacement; only real ir.MergeRawPatch RFC7396 provider.
 
@@ -34,3 +40,13 @@ Only new function implementation and minimal tests under internal/xraymodel/comp
 Worker startup follows assigned cwd docs/README.md -> USER_REQUIREMENTS -> USER_DIALOGUE topic index -> archive index -> this task as Worker route/current. PM startup additionally follows routes/PM_INDEX.md -> PM06 README. Read DELIVERY/GITHUB, direct C11-F07 provider and C17-F02/F05/F06 interfaces as needed. No old queue/Review/handoff intake. Stage updates replace stale task state and preserve useful technical evidence; cross-owner index/history changes go to PM. Conflict chain Worker -> PM06 -> Supervisor; do not invent product rules.
 
 Full C17-F01 assembly, final maps, Agent/Bundle/Apply, quota and systemd deployment are excluded. Existing business behavior is not deleted. No fallback or in-scope debt authorized.
+
+## Actual panel template reference
+
+- MHSanaei/3x-ui commit `2730e4d071ae7d05225d44930463fccfa89b630e`, actual read-only clone `/tmp/xui-pm06-c17-f07/3x-ui`: `internal/web/service/config.json` is the embedded template (`setting.go:35`, `GetXrayConfigTemplate`); `xray.go:GetXrayConfig` loads it and reads DB clients (`ListForInbound`) to build credential/email entries and managed inbounds. `ensureAPIServices` adds panel-required services when an API block exists; `ensureStatsPolicy` forces the panel-specific statsUserOnline for every level. `xray_setting.go:SaveXraySetting` validates/stores edited template and `EnsureStatsRouting` moves/inserts API routing first. Adopt template/managed identity separation and preservation of internal API route. Do not copy silent repair, statsUserOnline requirement, fallback/version bridges, API disable behavior, extra services, ports or latest Core-only tunnel syntax; XUI uses its approved conflicts-as-errors and pinned Core fragment.
+- Xboard commit `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`, registered checkout: `app/Protocols/SingBox.php:loadConfig/buildOutbounds`, `app/Protocols/Clash.php:handle` load subscription templates then inject central user/server data. This is client subscription generation, not a server raw-patch template; adopt only separate template and identity sources.
+- 1Panel's registered scope is system management/config execution, not Xray managed-client template construction; no additional 1Panel intake needed here. There is no unresolved product conflict: the reference's repair behavior is a technical difference explicitly rejected by the XUI contract.
+
+## Worker execution
+
+Use only the assigned Worker cwd; checkout the frozen PM bootstrap commit detached there, commit implementation on that detached worktree, and report exact commit to PM for integration into the existing sole branch/PR. Do not create/push another branch or PR. PM alone edits README/catalog, integrates and merges #1228. Worker updates this task and Function #1227/PR #1228 evidence as needed, runs minimal tests and naturally returns; PM archives/reclaims only after that return.

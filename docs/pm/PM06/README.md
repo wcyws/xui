@@ -98,7 +98,7 @@
 
 本轮唯一任务 [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md)，[Function #1227](https://github.com/wcyws/xui/issues/1227) / [tracking #298](https://github.com/wcyws/xui/issues/298)，唯一分支 `codex/pm06-c17-f07-1227`。PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`，assigned `0bd4/xui`；capi 自有 HOME/CODEX_HOME/config/auth、实际 Astra medium/danger-full-access/never、sudo、GitHub wcyws、Go1.27.1 已核验。启动基线 aa6da6a4 干净，fresh 无重复任务。
 
-尚无 Worker 或产品实现。C11-F07 #1226 已合并，直接 provider 已具备。API/统计检查和固定版本 Reference 证据已整理；raw patch 能否修改 managed 成员/tag/protocol/credential→email 关系由 Supervisor 等待用户裁决。该边界未批准，相关合同未冻结，不启动依赖它的实现，不追加 Function。任务文件保留具体已知事实、拟议输入和待决项。
+用户已批准中心 managed 身份关系保护：高级配置不得增删用户或更改认证关系，连接/加密/路由等参数仍可修改。已实际读取 3x-ui `2730e4d0` 模板、DB 用户生成及 API/统计维护，与 Xboard `4f48e61` 订阅模板；采用模板与身份来源分离，拒绝照搬静默修复，无未决产品冲突。具体源码与冻结 `RawPatchConfig` 合同见任务；C11-F07 #1226 直接 provider 已具备。原 [PR #1228](https://github.com/wcyws/xui/pull/1228) 继续，唯一新 Worker 启动验收前不记 Active；不追加 Function。
 
 [C17-F06 local API](workers/c17-f06-local-api.md) 已交付：PR #1216 MERGED `c6ed930f`，#1215 CLOSED。`CompileLocalAPI(address)` 返回显式 loopback API/Inbound/Rule、StatsService/HandlerService、内部 xui-api tag；非法地址零产物。前任 PM 独立官方 Xray26.7.28 实际统计/用户列表/移除验证通过，接受 compiler subtree `751f07b1`。前任 PM/Worker 已自然返回、归档和回收；不恢复旧 Role，证据见任务与 tracking。
 
