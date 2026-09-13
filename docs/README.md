@@ -85,12 +85,12 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
    多用户环境要求；启动提示清单
    统一按 [`core/DELIVERY.md`](core/DELIVERY.md#role-模型与-session-生命周期) 执行，不在各入口重复定义。
 4. 文档说明是主要协作机制，不设置脚本式硬 gate；工具只能作为可选便利，不能替代模型判断。
-5. 实现细节不清楚时，先仔细审核相关 Reference 源码，结合 XUI 自主选择最合适的实现；重大冲突才问用户，具体按 USER_REQUIREMENTS。Reference 围绕当前问题使用，不为每个 PM 机械分配仓库，也不一次性拉取全部源码。
+5. 实现细节按 [`USER_REQUIREMENTS` 的“参考项目与提问顺序”](user/USER_REQUIREMENTS.md#参考项目与提问顺序)处理：先实际查参考源码/模板，再结合 XUI 择优执行，参考冲突、无适用参考或仍无法决定才问用户；不因合同未写具体实现就直接提问。Reference 只围绕当前问题使用。
 6. 测试采用证明当前明确功能的最小、最简集合，不做与功能无关的测试、覆盖率工程或形式 Gate。安全仅保留直接影响功能开发与正确性的最低边界：凭据不泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复；其余安全、攻击防御、合规和审计专项一律不做。代码必须以最少且清晰的实现保持主业务链路自洽、调用正确、数据闭环；禁止无需求抽象、配置、扩展机制和过度防御。
 7. 无效、过时、错误和冗余文档内容直接删除，不仅标记后保留；用户原文与仍有用的技术证据保留。用户的重要新增或纠正必须同轮保全原始表达，并增量同步主题压缩要求、Supervisor 摘要和真实状态；
    禁止每轮重读全部原始对话后再做全量分离。
 8. current 文档缺失、冲突、歧义或与 fresh 事实不一致时，不自行补造产品含义；按
-   Worker → PM → Supervisor 或 Reviewer → Supervisor 上报，由 Supervisor 向用户确认关键业务裁决。
+   Worker → PM → Supervisor 或 Reviewer → Supervisor 上报；普通实现缺口先按第 5 条查参考并择优，确需关键业务裁决再由 Supervisor 问用户。
 9. 仅当用户明确启用 Zcode 工作时，才读取并执行
    [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md)；本入口不复制其协议。
 
