@@ -63,12 +63,12 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 显式依赖注入并注册模块。 |
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选 |
-| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftPatcher |
+| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftPatcher 与 DraftCompiler |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | — |
-| State / side effect | 复用现有 DB/transactor 构造 storedrafts.Repository→drafts.PatchService 并注入 Services；不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
+| State / side effect | 复用现有 DB/transactor、Draft/Client repositories 构造 drafts.PatchService 与 drafts.PreviewService 并注入 Services；不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 真实 BuildController→BuildRouter→HTTP PATCH→数据库保存/重开，完整 Draft/版本及未选字段保持；见 PM00 draft-patch-composition。 |
+| Minimal verification | 真实 BuildController→BuildRouter→HTTP PATCH 保存与 POST 编译预览，真实 Client/Binding、最终 JSON/Trace、成功/失败后完整 Draft 不变及重开；见 PM00 draft-patch-composition / draft-compile-composition。 |
 
 
 ## C00-F05 — `StartController(ctx, controller)`
@@ -1118,13 +1118,13 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | transport / 3 |
 | Responsibility | 注册 `/api/v1` 和 SPA。 |
-| Input | Service 集合，含已构造的 httpapi/drafts.DraftPatcher 与 SPA handler |
+| Input | Service 集合，含已构造的 httpapi/drafts.DraftPatcher、DraftCompiler 与 SPA handler |
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
-| State / side effect | 只做注册/传输适配；PATCH /api/v1/nodes/{id}/draft 注册现有 NewPatchHandler，副作用交 C02-F18/C10-F02；保持 API/SPA 分离，不另写 DTO/保存逻辑。 F20已冻结NewCompileHandler(DraftCompiler)，POST compile的真实装配留后继PM00，本片未注册。 |
+| State / side effect | 只做注册/传输适配；PATCH /api/v1/nodes/{id}/draft 注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler；保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06；保持 API/SPA 分离，不另写 DTO/编译/保存逻辑。 F20已冻结NewCompileHandler(DraftCompiler)，POST compile的真实装配留后继PM00，本片未注册。 |
 | Result / debug | 启动时打印路由数量 |
-| Minimal verification | 真实 Controller 注入 DraftPatcher 后 HTTP PATCH 保存/重开；现有路由/SPA 与日志计数检查，见 PM00 draft-patch-composition。 |
+| Minimal verification | 真实 Controller 注入 DraftPatcher/DraftCompiler 后 HTTP PATCH 保存→POST 预览 JSON/Trace 与持久值不变；路由/path/context/SPA/日志计数检查，见 PM00 draft-compile-composition。 |
 
 
 ## C02-F02 — `DecodeJSON(r, dst)`
