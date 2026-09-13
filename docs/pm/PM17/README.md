@@ -76,7 +76,7 @@
 ## 分阶段依赖说明
 
 - Draft/Revision Repository 和基础 patch/replace 可以先实现。
-- 校验、编译预览和最终 JSON/Diff 再接 PM05/PM06；不需要把整个 Workspace 视为被 Compiler 阻塞。
+- 校验/预览先接 PM05 C11-F04 薄聚合，再接 PM06 C17-F01；C10-F06 直接消费 CompileNode 返回的 trace，不重调 C17-F10。不需要把整个 Workspace 视为被 Compiler 阻塞。
 ## Reference 提示
 
 | 功能问题 | 项目 | 参考内容 |
@@ -106,14 +106,17 @@
 ## 当前领域合同（2026-09-12）
 
 - 中心服务持久保存Node配置与修订，UI缓存不是唯一来源；保存返回已保存内容/标识但不更改节点运行配置。
+- PM17 保存并向 PM05 提供按 stable ID 对齐的完整 typed inbound/outbound carrier，包括实际 transport/security/advanced 及协议 arm；opaque Profile.Config 不自动成为字段 provider，不发明 profile 覆盖优先级。
+- 本次编译冻结 PM04 凭据、绑定与统计身份。按实际 inbound/protocol 投影 VLESS `Identity.uuid` 或 HY2 `Identity.hy2_auth`，保持 ClientID；同次 `ClientStatIdentity` 另传 PM06。C09-F08 不含凭据且不是跨 Draft/Client 原子快照，所需读接口由 PM04 提供，不让 compiler 再查 DB。
+- 配置/编译输入所属持久记录承载显式 Core type、target version、APIAddress 与 raw patch presence/value（未提供不同于 JSON null）；PM07 Push 固定这些值。API 地址同源交 PM03→PM01 写入 canonical Agent config，不补默认端口、不扩张 PM02 Node patch 字段。
 - 向PM07提供本次Push所选的确定配置内容与标识，编译/差异由PM05/PM06提供；已保存目标与节点实际运行标识分开，应用结果不能覆盖未Push的新编辑。
 - Draft/Revision不拥有用户身份、额度账本或部署执行；Traffic策略由PM10独立保存，节点手工配置不反向合并中心。
 
 ## 当前状态
 
-本轮冻结中心持久保存与显式Push交接责任，不把原“未启动”当fresh事实；Draft/Revision repository、preview与Push调用关系按当前代码核对。
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 在 `b1d25251` 核对：PM17 Draft/store/CompilePreview 尚无生产实现；neutral `ir.NodeDraft` 不是持久 Draft。完整 typed 配置保存/投影、同次身份冻结、显式 Core/API 元数据 provider 和 patch presence 保存均为本领域后继职责。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+PM04 repository/view 和 PM05/PM06 各 builder/compiler 片段已存在；下一实现先由 PM05 C11-F04 补节点聚合，再由 PM06 C17-F01 总装配。输入精确签名由 PM05 实现前冻结；不据文档边界宣称保存→预览→Push 已闭合。
 
 ## 接口与任务证据
 

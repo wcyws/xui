@@ -86,6 +86,10 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-13 配置追踪交付与完整编译输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)：量化口径、文档纠正、F10收口、#1235输入边界、已确定下一任务与保全要求。
+
+- [2026-09-13 完整编译输入衔接Review](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)：PM05薄节点聚合到PM06 compiler的输入边界、现有身份provider与生产装配缺口、下一任务和文档修订责任；不是产品验收。
+
 - [2026-09-13 项目实现覆盖量化](../core/PROGRESS_2026-09-13.md)：534个Function/1571点分母、主线实现证据和统计限制；不是全产品端到端验收。
 
 - [2026-09-13 raw patch 交付与故障接管记录](../core/SUPERVISOR_HANDOFF_2026-09-13_RAW_PATCH.md)：承接未完成 #1229/#1230、核对 #1228 实际交付及 PM 收口，不以旧共享工作区状态恢复任务。

@@ -338,6 +338,8 @@
   - internal/xraymodel/ir
   - internal/xraymodel/inbound
   - internal/xraymodel/outbound
+  - internal/xraymodel/node.go
+  - internal/xraymodel/node_test.go
   implementation_dependencies:
   - PM00 common result/error contracts
   references:

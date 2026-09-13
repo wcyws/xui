@@ -115,7 +115,7 @@
 
 已交付context-aware authenticated SSH Dial、mandatory host-key verifier与幂等Close，以及exact per-node cached connection eviction/Close；具体接口和验收见 [Dial](workers/C05-F01-SSH-DIAL-184.md) 与 [Close](workers/C05-F03-CLOSE-CONNECTION-270.md)。远端另已交付C05-F02 authenticated pool、Run/RunStream、Upload/Download，以及Bootstrap环境探测、布局和状态初始化provider；这些provider不等于完整C07-F09一键Bootstrap已闭合。二进制自下载和host-key信任按 PRODUCT现行规则执行。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+本次编译输入衔接仍缺 C07-F06 的 Core/API 传递：`internal/controller/bootstrap/node_state.go` 的 InitializeNodeStatePlan 当前只有 NodeID/AgentBinary，尚未把显式 Core/API 地址传给 PM01 N00-F01 写 canonical Agent config。后继 PM03 消费中心本次冻结的同源元数据，不在 transport/compiler 内另找地址或补默认值；PM01 writer 与中心 provider 也尚未实现，见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
 
 ## 接口与任务证据
 

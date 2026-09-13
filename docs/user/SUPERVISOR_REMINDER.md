@@ -4,7 +4,9 @@
 
 ## 当前执行
 
-工程实现估算约30%，口径与局限见[进度报告](../core/PROGRESS_2026-09-13.md)。PM06 C17-F10任务 `01a09a7a-8869-7e92-929a-246f947c2d3c` 正推进配置追踪，#1231 / #1233；产品实现、Worker与独立验收由PM负责。收口后核对完整编译依赖并继续主线，动态事实使用前fresh查询。
+工程实现估算约30%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增配置追踪后的覆盖为483/1571点。#1233已合并，原PM/Worker均自然完成并归档。#1235已确定输入衔接：下一项PM05 C11-F04薄聚合，之后PM06 C17-F01；实现进展查[PM05 tracking](https://github.com/wcyws/xui/issues/22)和fresh Role状态。最新证据与保全见[STATUS](../core/STATUS.md)。
+
+当前Supervisor因已发生旧规则误用及多轮接管/纠偏的上下文混用风险冻结新增Function，等待本次Reviewer文档集成自然收口后按[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)创建继任，继续PM05 C11-F04；不是因本轮Function完成停止项目。
 
 ## 执行边界
 

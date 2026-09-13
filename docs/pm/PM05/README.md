@@ -25,6 +25,7 @@
 - `internal/xraymodel/ir`
 - `internal/xraymodel/inbound`
 - `internal/xraymodel/outbound`
+- `internal/xraymodel/node.go`、`internal/xraymodel/node_test.go`：C11-F04 薄聚合，尚未实现；不扩大到父目录其他文件
 
 **不负责：**
 - Transport/Security 最终渲染
@@ -36,6 +37,7 @@
 
 **主要输入：**
 - PM00 common result/error contracts
+- PM17 同次冻结的 Draft/引用、按 stable ID 对齐的 typed inbound/outbound carrier，以及按实际入站协议投影的 PM04 持久身份；不是由 IR 读取 DB
 
 **主要交付：**
 - 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
@@ -97,19 +99,22 @@
 
 ## 当前领域合同（2026-09-12）
 
-- IR表达中心保存的目标配置和稳定全局 Client身份，交给 PM06渲染；不携带 Node A/B Slot产品选择。
+- C11-F04 后继聚合包含同次 `ir.NodeIR`、`[]inbound.InboundIR`、`[]outbound.OutboundIR` 与 warnings/validation 信息，交给 PM06 渲染；不携带 Node A/B Slot产品选择。具体输入/输出签名由 PM05 实现前冻结。
+- 输入复用 `inbound.ResolvedInbound` 的 Transport/Security/Sockopt/FinalMask/XMUX，以及 `outbound.ResolvedOutbound` 的 Sockopt/XMUX/Mux 和相应协议 arm；不能从 opaque ProtocolConfig/Profile.Config、tag 或空值补出这些字段。VLESS/HY2 outbound arm 内的 stream/security/finalmask、Relay 内部 ServiceUUID 均由实际领域来源提供。
+- 同一 Client 跨 VLESS/HY2 时，PM17 从同次 PM04 记录按入站分别投影 `Identity.uuid` / `Identity.hy2_auth`；PM05 对 builder 与 neutral trace 使用同一投影。持久统计身份另由 caller 传 PM06 `ClientStatIdentity`，不使用展示 label 或凭据生成。
+- 现有 C11-F05 fingerprint 只覆盖 neutral 字段，不是包含 typed stream、API 与 raw patch 的完整编译缓存键；本片不新增缓存。
 - Traffic Policy引用只指向 PM10独立状态，不拥有额度/累计值，不把旧 Inbound独立额度重新引入为目标能力。
 - P0仅支持已明确的 Xray协议范围；core-neutral边界和官方 Core字段事实以 PRODUCT、ARCHITECTURE及 Reference为准。
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。本轮唯一任务 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[冻结合同与证据](workers/C11-F07.md)。基线 `502551d59f09daaaf3850fc53b306641efb1f9fe`；唯一分支 `codex/pm05-c11-f07-1225`。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。已交付 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[合同与证据](workers/C11-F07.md)；后继为 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 确定的 C11-F04 薄聚合，尚未实现或派遣。本任务内先冻结完整输入及精确签名，再复用 Normalize/Resolve/Validate 和现有 C12/C13 builders，不单独新增空合同 Function。
 
 正式 Worker `01a099e4-049e-76b1-a41b-cb0e1417d5cb`（assigned `e563/xui`）已核验并对齐冻结提交：实际 `gpt-5.6-luna/max`、`danger-full-access/never`，使用当前用户自有环境，sudo、Go1.27.1 可用。PM `01a099e0-ce03-7f61-9d2c-9ce4946c67d4`（assigned `7a67/xui`）完成固定实现提交 `2099dfb4` 的独立产品验收；[PR #1226](https://github.com/wcyws/xui/pull/1226) 交付最终产品树与验收一致。Worker 已自然最终返回、归档，干净的 `e563/xui` 工作区已回收；无 Active 或待返回 Worker。PR 合并 SHA 与最终分支回收事实见 #22。
 
 C11-F07 接口 `ir.MergeRawPatch(rendered, patch any) (any, error)` 返回独立 JSON 值树，支持完整 RFC7396 对象递归/null 删除/非对象替换，保留输入与 JSON 数字精度。[PM 独立验收](https://github.com/wcyws/xui/pull/1226#issuecomment-5652365130)：Go1.27.1 `go test -count=1 ./internal/xraymodel/ir ./internal/xraymodel/compiler`、gofmt 与 diff 检查通过；外部包示例证明 helper 返回值可直接由 compiler.RenderCanonicalJSON 消费。验收 ir tree `2de5d8ced8b1d797f019b9562eaa74d7fd6ae62b`。
 
-后继 PM06/C17-F07 应调用该唯一 helper，再对最终配置执行必需 API/统计/稳定身份检查。本片不实施此 production caller；nil patch 表示 JSON null，并非“未提供 patch”；没有 patch 时是否调用由消费者处理。无产品 blocker/技术债。不代表 BuildNodeIR、ApplyRawPatch、完整 CompileNode、Apply 或配额完成。
+PM06/C17-F07 已在 [PR #1228](https://github.com/wcyws/xui/pull/1228) 消费唯一 MergeRawPatch helper 并保护必需 API/统计/稳定身份；nil patch 表示 JSON null，并非未提供。当前缺口是 C11-F04 的完整 typed 聚合及后继 C17-F01，不是重新实现 ApplyRawPatch。PM17 的持久 Draft/typed 投影、同次身份冻结与显式 Core/API 元数据 provider 仍缺，纯构建可先消费明确完整输入，不能宣称保存到 Push 已闭合。最小验证须证明真实 builders→typed 列表→现有 compiler 可消费、同一 Client 跨协议投影、字段/ID 对应不丢失、失败零产物与输入不变；不重做 F10 验收。
 
 ## 接口与任务证据
 
