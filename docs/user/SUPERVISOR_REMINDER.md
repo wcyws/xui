@@ -8,7 +8,7 @@
 
 Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 因接管、跨 PM Review 与两轮 PM 通信后的上下文混杂风险冻结新 Function，并已等全部已派 PM 最终返回。现 F21/F22 PM 与 #1249 Reviewer 均完成归档，无待返回 Role；按[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)创建继任继续真实中心输入链，不因普通 Function 收口停止项目。旧 stack 继续保全。
 
-本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。
+本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。固定 Zcode 启动提示直接引用协作协议的“启动独立 Zcode 执行端”，不另写版本。
 
 ## 执行边界
 

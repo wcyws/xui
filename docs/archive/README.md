@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 Zcode 异步入口与 Supervisor 交接提醒](2026-09-13_USER_ZCODE_HANDOFF.md)
+
 - [2026-09-13 量化进度、持续履职与任务创建边界](2026-09-13_USER_PROGRESS_CONTINUATION.md)
 
 - [2026-09-13 网络/容器故障后的 Supervisor 接替](2026-09-13_USER_SUPERVISOR_CRASH_RECOVERY.md)
