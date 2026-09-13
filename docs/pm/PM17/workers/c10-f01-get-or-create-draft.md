@@ -31,6 +31,18 @@ Supervisor已明确确认上述最小视图和非原子边界；F08读取失败�
 
 消费者拥有数据库与依赖：`drafts.NewGetService(storedrafts.NewRepository(db,tx), clients.NewNodeClientListReader(storeclients.NewRepository(db,tx)))`。局部接口定义在get.go：DraftGetter.GetOrCreate(context.Context,string)(Draft,error)，NodeClientLister.ListNodeClients(context.Context,string)([]clients.NodeClientView,error)。实际constructor和method名固定如上。身份视图保持provider顺序及enabled/inboundIDs/统计身份原值，不过滤、重算或推导用户字段。
 
+## 当前实现与验证（2026-09-14）
+
+Worker从冻结提交 `87eae2e9579974f81b50e5e4fba12a0fd8bbb2ad` 的 assigned detached cwd 实现并提交 `3449626eb21b6e862da232499d3fe26ffe52255f`；未建分支、未push、未创建PR。产品代码和测试仅为 `internal/controller/drafts/get.go`、`internal/controller/drafts/get_test.go`，本文件是唯一文档变更。
+
+- `get.go` 定义 `DraftGetter`、`NodeClientLister`、`DraftView` 和 `NewGetService`；`GetOrCreateDraft` 原样传递 context/nodeID，先调用一次 F21 `GetOrCreate`，成功后调用一次 F08 `ListNodeClients`，返回 provider 原值。任一 provider 失败返回零 `DraftView` 和原错误；F21失败不调用F08，F08失败不回滚已经提交的F21初始化。
+- `DraftView` 仅包含 JSON `draft`、`node_clients`；没有默认 Core/version/API/监听/用户、Save/编译/Push/策略/资格副作用或跨调用事务。
+- 真实 `production migration/SQLite` 测试使用 F21 `storedrafts.Repository`、F08 `clients.NodeClientListReader` 和真实 `storeclients.Repository`，覆盖明确未配置空态、两条 binding 的 provider 顺序与 `enabled/inbound_ids/统计身份` 原值、保存后 close/reopen 的 Draft/version/time 持久性、身份更新后的最新只读 view、凭据不进入 view，以及 F08失败时初始化保留。provider stub 测试覆盖原 context/nodeID、调用顺序、零 view 和 cause 保留。
+- 验证通过：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`、gofmt、`git diff --check`。
+- 实读 Reference：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145-239` 与 `internal/database/model/model.go:48-74,343-391`。采用持久配置与独立中心身份读取的边界；拒绝默认 API/监听、资格副作用、healing/legacy fallback。本任务无新 Reference ID。
+
+本片不包含 HTTP/装配/UI/Push，也不承诺跨 F21/F08 调用原子性；后继 C02-F17 消费该接口。无 workaround 或授权未完成债。
+
 ## 执行与证据
 
 冻结后由唯一正式Worker实现，PM在自身assigned工作树独立验收。任务结束回报commit、产品路径、最小验证、Reference实际阅读、调用与数据流闭环；不自行启动另一Function。
