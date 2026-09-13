@@ -96,7 +96,7 @@
 
 ## 当前状态（2026-09-13）
 
-本次 owning/integrating PM `01a09acd-39e0-75b2-b248-e2a7f94abd31`，assigned `/home/capi/.codex/worktrees/b9d5/xui`；真实 Astra/medium、danger-full-access/never、自有capi环境已核验。产品基线 `02f88452`，唯一分支 `codex/pm06-c17-f01-1245`；唯一Worker创建请求已接受，启动验收前不记Active。tracking #298记录动态生命周期。
+本次 owning/integrating PM `01a09acd-39e0-75b2-b248-e2a7f94abd31`，assigned `/home/capi/.codex/worktrees/b9d5/xui`；真实 Astra/medium、danger-full-access/never、自有capi环境已核验。产品基线 `02f88452`，唯一分支 `codex/pm06-c17-f01-1245`；唯一Worker `01a09ad1-5f63-7ba2-953c-bc3676f82bcf` 已独立可见Active，assigned `3165/xui`、detached冻结提交 `f5f07756`；真实Luna/max/full-access/never与capi自身环境、sudo、工具链启动验收通过。唯一 [PR #1246](https://github.com/wcyws/xui/pull/1246)。tracking #298记录动态生命周期。
 
 [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md) 已通过 PM 独立验收：[Function #1231](https://github.com/wcyws/xui/issues/1231) / [PR #1233](https://github.com/wcyws/xui/pull/1233) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`BuildCompileTrace(node ir.NodeIR, config map[string]any) (TraceMap, error)` 按同次 resolved IR 的 tag/protocol/协议凭据定位最终 JSON，返回 node/inbound/outbound/client 稳定 ID 对应的 RFC6901 路径；不按旧下标猜测、不输出凭据，缺失/歧义为 DomainError 和 nil trace，输入不变。
 
