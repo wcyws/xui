@@ -88,7 +88,7 @@
 
 ## 后继顺序
 
-C01-F21 已交付，C01-F22 修改保存已通过独立验收，精确接口见 [task](workers/c01-f22-save-draft.md)。C10 service/同次冻结与预览仍留后继；本次不自行开启下一 Function。旧 opaque stack 仅定向参考并保全。
+C01-F21/F22 已交付；当前唯一任务 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 在同次短事务冻结持久 Draft 与 PM04 身份/绑定，事务结束后真实编译预览。产品 Worker 等 PM04 #1262 合入后才启动。旧 opaque stack 仅保全，不作为本轮队列。
 
 ## 完成定义
 
@@ -110,19 +110,21 @@ C01-F21 已交付，C01-F22 修改保存已通过独立验收，精确接口见 
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F22 task](workers/c01-f22-save-draft.md) 为恢复入口。C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [唯一产品 PR #1259](https://github.com/wcyws/xui/pull/1259) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)，合并及清理终态登记 tracking；无 Active Worker，不开启下一 Function。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) / [C10-F06 task](workers/c10-f06-compile-preview.md) / [Function #1263](https://github.com/wcyws/xui/issues/1263)。唯一实现分支 `codex/pm17-c10-f06-1263`，target main；task 冻结中，尚无产品实现或 Active Worker。前置 PM04 #1262 的 GetTx/ListBindingsByNodeTx 合入并 fresh 核验后才创建唯一 Luna/max Worker；catalog 当前由 PM04 落盘，释放后本片 PM17 集成。
+
+冻结 `drafts.NewPreviewService(tx, draftReader, clientReader)` 与 `CompilePreview(ctx,nodeID) (compiler.CompiledNode,error)`；store/drafts 新增 `GetTx(ctx,tx,nodeID)` 纯读。同一 WithTx 读取持久 Document 和 PM04 真实 bindings/GlobalClient，成功结束后按 Enabled/显式 InboundIDs 与实际协议投影，独立统计身份另传，再一次 BuildNodeIR→CompileNode。Core/target/API/patch 来自同次 Document；旧未实现 target 参数依据 #1249/F21 持久同源合同精确化，不引入 override。没有 Profile provider 时保留真实 resolver 引用失败，不捏造 Profile。完整路径/边界/最小验证见 task。
+
+C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [PR #1259](https://github.com/wcyws/xui/pull/1259) 已合并收口，独立验收见 [task](workers/c01-f22-save-draft.md) 和 tracking；无旧 Active Worker。
 
 `Save(ctx context.Context, input drafts.Draft) (drafts.Draft,error)` 已实现真实单次 WithTx UPDATE 并读回，保存 caller Version、数据库 CreatedAt 和本次 UpdatedAt；NotFound 不插入，结构/编码失败不改原行，错误零值且保留 cause/不回显 document。RawPatch absent/null/value、大数文本、typed/Core 原值保存；不编译、不补默认或推进 applied。产品仅新增 store/drafts/save.go、save_test.go，repository.go/F21/types/schema/app 均未改。
 
 F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
 
-PM05 BuildNodeIR、PM06 CompileNode 已交付，合同见上方 task。后继仍缺 PM04 tx-bound binding/GlobalClient 读取、PM17 同一短事务冻结/投影和 C10-F06 预览、PM07 Push 与 PM03→PM01 同源 Agent writer；不复制身份/SQL，不让 compiler 读库。F22 保存不推进 applied、不改 PM04/PM10。
+PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 补事务读取，本轮 C10-F06 消费；HTTP/app 全局装配、C10 编辑 service、PM07 Push 与 PM03→PM01 同源 Agent writer 留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
 
 ## 接口与任务证据
 
-- PM `01a09b1d-f145-74c0-9872-ea955b4d38f5`，assigned `/home/capi/.codex/worktrees/4938/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。fetch 基线 `36077d58975855c1e45e939d4ac0ac725016e21b`。
-- Worker `01a09b23-93c4-7e10-8a8d-d72bffc60ae1`，assigned1e07/xui，Luna/max/full-access/never、自有capi环境与sudo已核验；final `eadb0086b22faa37c7303b75087b543c64f1c7c4`，native自然completed/error=null，PM归档成功且归档列表确认。干净树在合并后回收，终态见tracking。
-- PM 独立验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`，store/drafts tree `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025` 与Worker相同。自身树 TestSave（count=1）证明真实app migration→创建→保存→reopen回读及失败保行，gofmt/diff-check PASS；日志 `/tmp/xui-pm17-f22-evidence/pm-save-tests.log`。
-- 唯一实现分支 `codex/pm17-c01-f22-200`；[F22 task](workers/c01-f22-save-draft.md) → #200 → [唯一替代 PR #1259](https://github.com/wcyws/xui/pull/1259)。旧 #201 保全后关闭，保留原分支为 #209 base；普通生命周期由 PM 管理。
+- 当前 PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned `/home/capi/.codex/worktrees/296b/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GH wcyws 已核验。intake origin/main `08b73a365fc846e59e9c2898d0acc3a4c9c12326`。Worker 未创建。
+- F22 固定验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`、Worker final `eadb0086b22faa37c7303b75087b543c64f1c7c4` 与 merge store/drafts tree 同为 `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025`；真实迁移→创建→保存→reopen、typed/Core/patch、失败保行通过，证据见 [F22 task](workers/c01-f22-save-draft.md) / [PM 验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)。旧 Role 归档、本轮旧分支已清理，不恢复。
 - 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。本轮 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
-- Reference 本片实读 3x-ui setting.go 的读取/保存流程，采用与拒绝见 F22 task；无新 Reference ID、无 pin 变更。无 workaround。
+- C10-F06 Reference 实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
