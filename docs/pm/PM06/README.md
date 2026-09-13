@@ -96,21 +96,23 @@
 
 ## 当前状态（2026-09-13）
 
-当前唯一任务 [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)，[Function #1231](https://github.com/wcyws/xui/issues/1231) / [tracking #298](https://github.com/wcyws/xui/issues/298)，分支 `codex/pm06-c17-f10-1231`；PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 从 fresh `1937b736` 启动，唯一 Worker `01a09a7e-7f5f-7ba0-a125-ae30ec9bed43` 已在列表确认 active、assigned `2029/xui`，实际 rollout 为 Luna/max、danger-full-access/never，自身 capi config/auth owner1002、sudo 已核验。PR [#1233](https://github.com/wcyws/xui/pull/1233) 为本任务唯一 draft PR。仅纯对象追踪，C17-F01和其他消费者仍属后继。
+[C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md) 已通过 PM 独立验收：[Function #1231](https://github.com/wcyws/xui/issues/1231) / [PR #1233](https://github.com/wcyws/xui/pull/1233) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`BuildCompileTrace(node ir.NodeIR, config map[string]any) (TraceMap, error)` 按同次 resolved IR 的 tag/protocol/协议凭据定位最终 JSON，返回 node/inbound/outbound/client 稳定 ID 对应的 RFC6901 路径；不按旧下标猜测、不输出凭据，缺失/歧义为 DomainError 和 nil trace，输入不变。
 
-已交付 [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md) 已通过 PM 独立验收；唯一 [Function #1227](https://github.com/wcyws/xui/issues/1227) / [PR #1228](https://github.com/wcyws/xui/pull/1228) / [tracking #298](https://github.com/wcyws/xui/issues/298)，原分支 `codex/pm06-c17-f07-1227` 收口。`ApplyRawPatch(RawPatchConfig{JSON, APIAddress, Inbounds}, patch)` 调用唯一 RFC7396 helper，检查最终 xui-api、必需统计及受管身份关系；错误含字段路径并返回 nil，合法高级配置保留。缺省 patch 与 JSON null 分开，完整 C17-F01/final maps 仍是后继。
+PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅全 7 路径 diff、真实调用/数据流，并以 Go1.27.1 运行本函数定向测试，通过真实 builder/compiler/ApplyRawPatch 到 final JSON 的路径回解析、重排、跨入站client及失败/无副作用验证。接受 compiler subtree `39bf55fcfe7b40ef44b9b5a7f6ce7ab5d077c852`。Worker `01a09a7e-7f5f-7ba0-a125-ae30ec9bed43`（assigned `2029/xui`）已自然返回 `e1b30a44`，native completed/error null 并归档列表确认；无待返回 Worker。模型/自身环境证据见任务，合并与分支/worktree终态见 tracking；PM生命周期交 Supervisor 决定。
 
-PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`（assigned `0bd4/xui`）独立审阅真实调用/数据流并运行 Go1.27.1 本函数定向测试及官方 Xray26.7.28 配置/实际 StatsService/HandlerService 验证，全部通过；接受 compiler subtree `926e337bd79695c494c34d79d06b70f626e21bc3`。Worker `01a09a36-356d-7f20-8d11-819cab4c1d0e`（assigned `e0fe/xui`）实际 Luna/max、自有 capi 环境/完全访问/never/sudo 已核验，自然最终返回 `5af0da60`，PM 集成为 `04cc84d9`；native wait completed 后已归档，无待返回 Worker。合并与干净工作区/分支回收终态见 #298。
+已交付编译能力：
 
-用户已批准中心 managed 身份关系保护，普通页面的用户/认证修改不属于高级 patch。本片实际读取 3x-ui `2730e4d0` 模板/DB 用户生成/API路由，Xboard `4f48e61` 订阅模板和 Xray `5ca6f4b`：采用模板与受管身份来源分离；遵守 XUI 冲突报错，拒绝照搬面板静默修复，无未决产品冲突。任务与 manifest 保存具体文件、commit、采用/拒绝边界，不引入新模板系统。
+- [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：#1212 / #1211，`CompileInbounds` 同次返回 JSON、ClientIdentities 和 InboundBindings，真实 SQLite/view 到官方Core统计/认证移除证据见任务。
+- [C17-F06 local API](workers/c17-f06-local-api.md)：#1216 / #1215，显式loopback地址生成管理API/入站/前置规则，官方Core实际StatsService/HandlerService验证见任务。
+- [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md)：#1228 / #1227，消费同次JSON、显式APIAddress与CompiledInbounds，唯一RFC7396 helper后保护必需API/统计/managed身份；合法高级字段保留、缺省patch与null区分。原独立官方Core验证与生命周期证据由任务和tracking保留，不恢复旧Role。
 
-[C17-F06 local API](workers/c17-f06-local-api.md) 已交付：PR #1216 MERGED `c6ed930f`，#1215 CLOSED。`CompileLocalAPI(address)` 返回显式 loopback API/Inbound/Rule、StatsService/HandlerService、内部 xui-api tag；非法地址零产物。前任 PM 独立官方 Xray26.7.28 实际统计/用户列表/移除验证通过，接受 compiler subtree `751f07b1`。前任 PM/Worker 已自然返回、归档和回收；不恢复旧 Role，证据见任务与 tracking。
+现有 C17-F03/04/05/08 及 Transport/Security/Advanced 能力按真实源码与 current Function 合同使用；早期有效基础证据：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。
 
-已交付 [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：PR #1212 MERGED、Function #1211 CLOSED；`CompileInbounds(inputs, identities)` 同次返回 JSON、ClientIdentities 和 InboundBindings。前任 PM/Worker 已完成、归档和回收，最终事实见 tracking #298；不恢复旧 Role。官方 Core 稳定身份及真实认证移除验证证据继续有效。
+## 下游交接
 
-C17-F06 提供显式 loopback API 片段；C17-F07 已验证 patch 后必需 API/统计/managed身份。总装配 C17-F01、完整 final maps、资格、N06-F05、Agent、Bundle/Apply 仍是后继。
+C17-F01 尚未实现：应装配既有片段、区分未提供patch与null，将同次 resolved NodeIR 和最终 JSON 传 C17-F10，并传播 trace 错误；trace只表达对象位置，完整 final identity maps仍由C17-F01核对/生成。C10-F06消费者接入、资格/N06-F05、Agent与Bundle/Apply均未由本片完成，无新workaround债。
 
-现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。
+Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；本次 `none`：#291的完整编译及最终输出验收条件未满足，#287本次只给既有Reference ID补证据、无新增ID，不制造任务。
 
 ## 接口与任务证据
 
