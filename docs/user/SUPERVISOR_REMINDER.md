@@ -4,9 +4,9 @@
 
 ## 当前执行
 
-工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01后为184/534项、493/1571点（31.4%），不是端到端完成率。PM05聚合[#1242](https://github.com/wcyws/xui/pull/1242)和PM06总编译[#1246](https://github.com/wcyws/xui/pull/1246)均已验收合并，正式PM/Worker已自然完成并归档。PM17持久输入/冻结/预览、Agent写入及Push/Apply仍未闭合。
+工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01/F21后为185/534项、495/1571点（31.5%），不是端到端完成率。PM05聚合、PM06总编译及PM17持久Draft初始化/读取[#1254](https://github.com/wcyws/xui/pull/1254)已验收合并，相应PM/Worker自然完成归档。修改保存、同次冻结/预览、Agent写入及Push/Apply仍未闭合。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 已在 assigned b6fb 完成[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)，前任已归档。按已完成并归档的 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)，正式 PM17 `01a09aff-188a-7b21-9566-ff704133c403` 正接手 C01-F21：typed Draft 创建/读取及真实 migration 注册，先保全旧 stack 再确定唯一 PR。F22 修改保存与同次身份冻结留后继；不恢复已完成编译任务，不把初始未配置记录当可编译或已应用配置。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 在 assigned b6fb 持续履职。F21 与 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 已收口；新正式 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 在 assigned 4938 接续 C01-F22 修改保存，复用当前 Document/migration并接管旧 #200/#201。旧 stack 完整保全，不自动 rebase 或删除依赖分支；同次身份冻结和编译预览留后继。
 
 本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。
 
