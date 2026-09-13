@@ -112,7 +112,7 @@ F21/F22/F06 已交付，接口与证据继续保留；不重新实施，不恢�
 
 ## 当前状态
 
-本轮 PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，实际 assigned `/home/capi/.codex/worktrees/9d0a/xui`；真实 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub wcyws 已核验。intake clean detached HEAD=fresh origin/main=`75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。唯一 Function #1269、branch `codex/pm17-c10-f03-1269`，唯一 Worker `01a09b98-2e61-75c1-b121-29de6297cf06` 已 materialize 于 assigned `887b/xui`，真实 Luna/max/danger-full-access/never；PR 待产品提交。冻结签名 `NewReplaceService(writer).ReplaceDraft(ctx,input Draft) (Draft,error)`，只以 F22 为 provider。基础检查复用 schema 常量，编码/结构和真实事务保存依赖 F22，避免复制存储规则。
+本轮 PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，实际 assigned `/home/capi/.codex/worktrees/9d0a/xui`；真实 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub wcyws 已核验。intake clean detached HEAD=fresh origin/main=`75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。唯一 Function #1269、branch `codex/pm17-c10-f03-1269`，唯一 Worker `01a09b98-2e61-75c1-b121-29de6297cf06` 已 materialize 于 assigned `887b/xui`，真实 Luna/max/danger-full-access/never；Worker 自有 capi HOME/CODEX_HOME/config/auth ownership、sudo/GH 已核验，从 clean detached `2aa4dea45fe4365b3bc54d7512ea627b1791dfaa` 实现；PR 待产品提交。冻结签名 `NewReplaceService(writer).ReplaceDraft(ctx,input Draft) (Draft,error)`，只以 F22 为 provider。基础检查复用 schema 常量，编码/结构和真实事务保存依赖 F22，避免复制存储规则。
 
 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 与 [PR #1264](https://github.com/wcyws/xui/pull/1264) 已合并收口；固定验收/产品树/生命周期见 task 与 tracking [最终回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5654355055)。无旧 Active Worker。
 
