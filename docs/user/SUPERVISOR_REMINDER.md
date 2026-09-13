@@ -4,16 +4,16 @@
 
 ## 当前执行
 
-工程实现估算约32%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01/F21/F22后为186/534项、497/1571点（31.6%），不是端到端完成率。PM17 typed Draft 初始化/读取[#1254](https://github.com/wcyws/xui/pull/1254)和修改保存[#1259](https://github.com/wcyws/xui/pull/1259)均已验收合并，PM/Worker自然完成归档。C10/HTTP、同次冻结/预览、Agent写入及Push/Apply仍未闭合。
+本轮按用户最新要求停止，下轮由用户手动接续；不创建继任任务，保留完整[交接提示](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)。PM04/PM17及其Worker全部自然完成归档，无待返回Role，任务分支已清理，旧stack和历任资源保全。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 因接管、跨 PM Review 与两轮 PM 通信后的上下文混杂风险冻结新 Function，并已等全部已派 PM 最终返回。现 F21/F22 PM 与 #1249 Reviewer 均完成归档，无待返回 Role；按[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)创建继任继续真实中心输入链，不因普通 Function 收口停止项目。旧 stack 继续保全。
+PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算187/534项、502/1571点（32.0%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。C10编辑service、HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
 
-本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。固定 Zcode 启动提示直接引用协作协议的“启动独立 Zcode 执行端”，不另写版本。
+Zcode #291已返回[#1265](https://github.com/wcyws/xui/pull/1265)，fixed `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标zcode/docs-mirror，待新正式PM06独立验收；已纳入手动交接，下轮接管后优先安排，无需用户再次提醒。返回不是已验收；公开状态使用前fresh查询。固定Zcode启动提示只引用协作协议，不另写版本。
 
 ## 执行边界
 
 - 普通调度和技术选择自主处理，按需直接create_thread；失败且无任何回复立即停止创建，不反复新建。关键业务取舍、范围冲突及未授权业务删除才问用户。
-- PM自然判断相关Zcode Reserve并返回具体短原因，Supervisor在自然调度/收口核验；按[协议](../core/ZCODE_COLLABORATION.md)执行。
+- PM自然判断相关Zcode Reserve并返回具体短原因，Supervisor在自然调度/收口以及等待PM的正常监控轮次主动核验返回，不等用户提醒；交接须带待验收项、fixed head和owner；按[协议](../core/ZCODE_COLLABORATION.md)执行。
 - 主动履行文档维护职责，不等待用户提醒。修改文档须先理解相关内容和引用，直接删除失效、错误与冗余文本，同步索引；不得用追加和标注代替清理。保全用户原文与有效合同/证据。
 - 中心保存与Push、唯一运行配置、两层额度、离线继续服务和高级patch身份边界以[PRODUCT](../core/PRODUCT.md)为准。已批准的Bundle/A-B迁移不重问；整个数据库、物理配置/二进制与失败恢复删除未授权。
 - 保全共享工作区、前任c002的原ref/完整归档及历任指定资源；详见[STATUS](../core/STATUS.md)及其接管证据。目录缺失不等于已确认回收。

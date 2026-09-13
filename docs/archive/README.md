@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 typed Draft 交付后正式继任](2026-09-13_USER_DRAFT_STORE_SUCCESSION.md)
+
 - [2026-09-13 Zcode 异步入口与 Supervisor 交接提醒](2026-09-13_USER_ZCODE_HANDOFF.md)
 
 - [2026-09-13 量化进度、持续履职与任务创建边界](2026-09-13_USER_PROGRESS_CONTINUATION.md)
@@ -87,6 +89,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-14 真实中心输入与编译预览手动交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)：PM04事务读取与PM17真实预览交付、全部Role自然收口，Zcode #291/#1265待PM06验收、主动发现责任及用户本轮停止/下轮手动要求。
 
 - [2026-09-13 typed Draft 持久层与同次输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)：F21/F22交付、独立验收与全部Role自然返回，#1249读取ownership边界、旧六级stack保全和后继真实服务/冻结缺口。
 
