@@ -6,7 +6,7 @@
 
 工程实现估算约30%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增配置追踪后的覆盖为483/1571点。#1233已合并，原PM/Worker均自然完成并归档。#1235已确定输入衔接：下一项PM05 C11-F04薄聚合，之后PM06 C17-F01；实现进展查[PM05 tracking](https://github.com/wcyws/xui/issues/22)和fresh Role状态。最新证据与保全见[STATUS](../core/STATUS.md)。
 
-当前Supervisor因已发生旧规则误用及多轮接管/纠偏的上下文混用风险冻结新增Function，本次Reviewer已自然最终返回并归档，#1236已合并4f38a7c8、#1235已关闭；按[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)创建继任，继续PM05 C11-F04；不是因本轮Function完成停止项目。
+正式 Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成 fresh 接管并归档前任，继续执行已确定的输入聚合链。PM05 `01a09ab0-7225-7a92-9733-0b98c553e3ef` 已在独立 `b77d/xui` 启动 C11-F04；Astra medium、danger-full-access/never 已核验。PM负责冻结签名、唯一Worker及验收合并，后继仍为PM06 C17-F01。
 
 ## 执行边界
 

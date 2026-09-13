@@ -8,7 +8,7 @@
 
 C17-F10追踪已交付，原PM/Worker已最终返回并归档。[#1235输入衔接Review](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)确定下一项为PM05 C11-F04：由PM05拥有父包薄聚合，同次生成neutral模型与typed入站/出站，避免反向import形成循环；随后PM06 C17-F01。该输入边界已进入本次文档集成，具体实现仍未交付。后续进展从[PM05 tracking](https://github.com/wcyws/xui/issues/22)与fresh Role状态核对，不恢复旧PM或把本次Review当产品验收。
 
-当前Supervisor因已发生旧规则误用及多轮接管/纠偏的上下文混用风险冻结新增Function，本次Reviewer已自然最终返回并归档，#1236已合并4f38a7c8、#1235已关闭；按[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)创建继任，继续PM05 C11-F04；不是因本轮Function完成停止项目。
+正式 Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成 fresh 接管并归档前任，继续执行已确定的输入聚合链。PM05 `01a09ab0-7225-7a92-9733-0b98c553e3ef` 已在独立 `b77d/xui` 启动 C11-F04；Astra medium、danger-full-access/never 已核验。PM负责冻结签名、唯一Worker及验收合并，后继仍为PM06 C17-F01。
 
 ## 当前 Zcode 判断
 
@@ -16,7 +16,7 @@ PM本次自然调度/最终收口回执：`Zcode: none(#291完整编译及最终
 
 ## 接管结果
 
-Supervisor `01a09a65-32e3-7830-890c-62247d25832b` 已接替前任，assigned `/work/xui`，Astra medium、完全访问/never和当前用户环境已核验。前任Supervisor及C17-F07 PM已最终收口并归档；#1229 CLOSED、#1230 MERGED1937b736。C17-F07合并树与独立验收一致，[#298最终证据](https://github.com/wcyws/xui/issues/298#issuecomment-5652852426)已回读。资源保全和来源不明的目录缺失详情见[接管记录](SUPERVISOR_HANDOFF_2026-09-13_RAW_PATCH.md)。
+Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` assigned `/home/capi/.codex/worktrees/ce4c/xui`，真实 rollout 为 Astra medium、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth、sudo 与 GitHub 身份已核验。fresh origin/main=`94187f41d4ebd4d7b87705c5d5813e89c8c35953`，#1238/#1236 MERGED、#1237/#1235 CLOSED；前任已收到接管确认并归档列表确认，原 Reviewer/PM 均已归档，无旧任务待返回。按[交接证据](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)继续C11-F04，不恢复旧Role。
 
 ## 已交付能力
 
@@ -39,6 +39,6 @@ Supervisor `01a09a65-32e3-7830-890c-62247d25832b` 已接替前任，assigned `/w
 
 中心保存/显式 Push、节点单运行配置、节点额度独立和用户额度跨节点、离线继续服务与补账、高级 patch 不改受管用户/认证关系均沿用 [PRODUCT](PRODUCT.md)。已批准并完成的旧 Bundle/A-B 状态迁移不重问；整个数据库、物理配置/二进制和失败恢复删除未授权。Zcode 公开异步接口按既有协议运行，历史 Zcode/Dependabot Open PR 不自动恢复为新任务。PM自然判断相关Reserve，Supervisor核验短回执，不专门找活。
 
-共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index 与已有成果保全；仅更新本 Supervisor 权属 current/原文/交接，通过独立 index 集成，不 reset/clean/checkout/merge/rebase 共享工作树。前任c002目录在按原ref恢复并加锁后再次缺失，原因未确认；原ref 9dbd7b90仍保留，完整文件树另存于接管保全包的predecessor-c002-full-tree-9dbd7b90.tar.gz，不再声称原目录存在或反复重建。其他历史资源不清理。
+共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已fresh复核；本 Supervisor 仅在 assigned ce4c 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任c002目录在按原ref恢复并加锁后再次缺失，原因未确认；原ref 9dbd7b90仍保留，完整文件树另存于接管保全包的predecessor-c002-full-tree-9dbd7b90.tar.gz，不再声称原目录存在或反复重建。其他历史资源不清理。
 
-本次原文档备份和 fresh 证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
+前任原文档备份和接管证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
