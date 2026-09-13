@@ -72,6 +72,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-13 VLESS 热移除与消费者正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)：#1200/#1205 两交付、定向 Review、原派 Role 全部返回与回收、保全边界和验证局限；含接替 01a09913 的完整提示词。旧 runtime 交接保留为前序交付证据，不能覆盖本次消费者状态。
+
 - [2026-09-13 运行确认与限制执行依赖选择](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086)：正式 Reviewer 定向源码判断；首选 PM08 N04-F08，记录 writer 身份来源和 PM10 provider 缺口。只读分析，不是产品验收。
 
 - [2026-09-13 运行状态与 Core 启动正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_RUNTIME.md)：#1184/#1194/#1190 合并、用户删除批准/参考源码规则、已派 PM 全部返回与归档、真实验证局限及后继边界；含完整接管提示词。

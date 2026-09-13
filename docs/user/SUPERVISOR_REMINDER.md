@@ -12,10 +12,10 @@
 
 ## 当前进展与交接
 
-单运行状态 #1184、服务绑定 #1194、指定配置启动 #1190 均已合并，相关 Issue 关闭，全部已派 PM 返回并归档；Worker、分支及干净临时工作区已回收。两项测试例外已闭合，无待返修项。PM 验证通过不代表真实 systemd/Xray 已部署，也不代表完整 Apply、运行确认 writer、PM10 限制或生产接入完成。
+当前 Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已因上下文状态混用风险冻结新增 Function；原派 PM08/PM10 均自然最终返回，PM/Worker 与定向 Reviewer 已归档、临时工作区和任务分支已回收，无待返回 PM、Active Worker 或产品 blocker。#1204 仅集成文档，由 Supervisor 核对合并后正式交接；继任 fresh 接管后回报并归档当前 Supervisor，保留 3bfa。完整提示词与证据见 [VLESS 交接](../core/SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)。
 
-当前 Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已完成 fresh 接管，前任 `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已确认并归档，保留 afd7 工作区。[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_RUNTIME.md) 仅作交付证据。N04-F08 已通过 #1200 交付并完成真实 Xray 验证与 PM/Worker 回收；现派正式 PM10 接通 N06-F06 直接消费者。运行确认 writer 仍缺可信 revision 来源，完整 Apply 缺资格/限制链；热移除不等于存量连接全断或配额链完成。
+N04-F08 #1200 与 N06-F06 #1205 均已合并，真实消费者→provider 已接通，PM 各自完成官方临时 Xray 进程验证。N06-F05、资格、生产目标映射和 Agent composition 仍缺，compiler Email 与 collection identity 对应关系不能推断；运行确认 writer 仍缺可信 revision 来源。热移除不保证存量连接全断，不代表完整用户限制、配额、Apply 或真实 systemd 节点部署。既有单运行状态 #1184、绑定 #1194、启动 #1190 的能力和局限见 [STATUS](../core/STATUS.md)，旧 runtime 交接仅按 archive 索引追溯。
 
-无真实产品选择或交接触发时继续推进。再次察觉上下文污染风险时，冻结新调度，让已派 PM 自然完成、等全部返回，再持久化交接，不催促或强停。
+继任依 fresh 依赖自主继续，不等待逐函数指令，不把本次观察当派遣队列。主动监控上下文污染，尤其多轮 Reviewer/PM 通信后自检职责漂移；出现风险时冻结新 Function，让原派 PM 自然完成、等全部返回，再持久化正式交接，不催促或强停。
 
 共享 `/work/xui`、原始备份、root 旧任务与本次 assigned 工作区保留，具体路径见 [STATUS](../core/STATUS.md)。要求与原文见 USER_REQUIREMENTS、USER_DIALOGUE 和 archive 索引。

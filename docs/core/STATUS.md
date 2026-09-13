@@ -4,15 +4,13 @@
 
 ## 当前角色与交接
 
-Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`，assigned `/home/capi/.codex/worktrees/3bfa/xui`。2026-09-13 fresh 核验 capi 自身 HOME/CODEX_HOME/config/auth、实际 Astra medium、danger-full-access/approval never、sudo、Go1.27.1 与 GitHub wcyws；接管时 assigned 干净，HEAD=origin/main=`9f81897d4d958d0c4304e809580d4ed5257893ad`。前任 `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已收到接管证据并归档，afd7 工作区保留。
+Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`（capi，assigned `/home/capi/.codex/worktrees/3bfa/xui`）因累计接管、跨 PM 判断及多轮生命周期状态混用风险，已在 PM10 工作期间冻结新增 Function。原派 PM08、PM10 均已自然返回最终证据，PM/Worker 与定向 Reviewer 均归档，临时工作区和任务分支已回收；无待返回 PM、Active Worker 或待用户裁决的产品 blocker。
 
-#1184/#1194/#1190/#1193 均 MERGED，#1182/#1188/#1185/#1192 CLOSED。归档列表确认原三个 PM、三个 Worker 与 Reviewer 已归档，交接列明七个临时工作区已回收，无原链待返回 PM。没有恢复历史 Role 或 Zcode；历史 worktree/分支不清理。
-
-正式 Reviewer `01a09914-b8bf-77e0-8238-cb6a8828af2c` 已完成[跨 PM 判断](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086)、返回并归档，干净 fb2e 工作区已回收。N07-F08 尚缺可核实 revision 来源；N07-F04/N08-F06 尚缺 PM10 资格/限制执行 provider，不能用现有 collection policy 或 unknown writer 填补。
-
-PM08 N04-F08 已通过 #1200 合并并最终返回，PM/Worker 均归档，6f49/5759 临时工作区及任务分支已回收。现已派正式 PM10 `01a09936-0748-7d20-91fd-e366f6b84ff7`（assigned `a878/xui`，Astra medium），仅实现直接消费者 N06-F06，消费明确给定的用户/入站目标并调用真实 N04-F08。PM 负责 Worker、最小合同、独立验证/合并和领域文档收口；N06-F05、资格/账本及生产 composition 不在本片。活动事实以 fresh Session 为准，Supervisor 持续推进。
+本次文档集成基线为 fresh `origin/main=1ef5bdd5ffc758e42f315d06621ee28e121d1b87`。当前准备[正式 VLESS 交接](SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)，由 Supervisor 核对合并 #1204 文档后启动继任；继任 fresh 接管、回报并归档当前 Supervisor，保留 3bfa。接管与治理 #1196/#1198/#1202 已合并，#1195/#1197/#1201 已关闭；前任 `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已归档，afd7 保留。完整环境、Review 和生命周期证据见交接文件，不从历史快照恢复活动 Role。
 
 ## 已交付能力
+
+- [#1205](https://github.com/wcyws/xui/pull/1205)，merge `1ef5bdd5ffc758e42f315d06621ee28e121d1b87`，#1203 CLOSED：N06-F06 `quota.DisableVLESSClient(ctx, *xray.UserProvider, VLESSClientBinding{Email, InboundTags}) error` 以真实 Core email/入站 tags 顺序调用 N04-F08，首错停止并保留 cause，先前成功不回滚，空 targets 报错。PM 独立官方 Xray 26.7.28 三入站验证两个目标移除、控制用户和第三入站保持，顺序/首错/cause/取消/空目标五项 PASS；merge 产品树与验收 `e7c32325` 一致。[验收](https://github.com/wcyws/xui/pull/1205#issuecomment-5651411036)、[最终短证据](https://github.com/wcyws/xui/issues/715#issuecomment-5651415472)。
 
 - [#1200](https://github.com/wcyws/xui/pull/1200)，merge `914a6fd27463deacc187a09e58bda627d10c08c3`，#1199 CLOSED：N04-F08 `UserProvider.RemoveVLESSUser` 真实 HandlerService 热移除。PM 独立使用官方 Xray v26.7.28 验证目标认证用户删除、新认证失败、对照用户数据往返及真实错误/cause；最终合并产品树与验收树一致。[最终短证据](https://github.com/wcyws/xui/issues/41#issuecomment-5651351457)、[PM10 交接](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)。PM08 README/task、N04-F08 catalog/Reference 已同步。本片不承诺存量连接全断或配额/Apply/生产 Agent 完成，未执行 systemd 节点部署。
 
@@ -24,7 +22,7 @@ PM08 N04-F08 已通过 #1200 合并并最终返回，PM/Worker 均归档，6f49/
 
 ## 后继与裁决
 
-完整 Apply、真实运行确认 writer、PM10 资格/限制执行、生产 Agent composition、中心 polling/Dashboard 仍未由上述任务交付。继任根据 current catalog 和真实 provider/consumer 选择下一依赖闭合的最小任务；跨 PM 状态迁移需要时调用 Reviewer，不恢复历史候选队列。policy 存储、unknown 回执、命令成功或空接口不能冒充运行与限制成功。
+N06-F06→N04-F08 已是真实调用；N06-F05、资格判断、生产目标映射及 Agent composition 仍缺，compiler Email 与 collection identity 的生产对应关系未冻结，不能推断。N07-F08 仍缺可信 revision 来源；N07-F04/N08-F06、完整 Apply 和中心 polling/Dashboard 仍未由上述任务交付。两片热移除只验证官方临时 Core 进程，不保证存量连接全断，也不代表完整用户限制、配额、Apply 成功或真实 systemd 节点部署。继任根据 current catalog 和真实 provider/consumer 选择下一依赖闭合的最小任务；跨 PM 状态迁移需要时调用 Reviewer，不恢复历史候选队列。policy 存储、unknown 回执、命令成功或空接口不能冒充运行与限制成功。
 
 用户[已批准](../archive/2026-09-13_USER_RUNNING_STATE_APPROVAL.md)旧 A/B API/数据迁移，已交付，不重问、不重复实现。失败恢复、整个数据库、物理旧文件删除不在批准内。实现细节先仔细审核参考源码，结合 XUI 自主选择；重大冲突才问用户。当前没有待用户裁决的产品 blocker。Zcode 未启用。
 
@@ -32,4 +30,4 @@ PM08 N04-F08 已通过 #1200 合并并最终返回，PM/Worker 均归档，6f49/
 
 共享 `/work/xui` 本地 main 保留旧 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238` 和原 main/index/文档成果，禁止 reset/clean/checkout/merge/rebase 覆盖。保留 `/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`、root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828` 及其工作区；不清理其他历史 worktree。前任 capi `01a09821-6930-72f2-a5d8-9f81ae36058a` 已归档，共享工作区保留。
 
-前任 Supervisor assigned `/home/capi/.codex/worktrees/afd7/xui` 保留。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
+前任 Supervisor assigned `/home/capi/.codex/worktrees/afd7/xui`、当前 Supervisor `/home/capi/.codex/worktrees/3bfa/xui` 及 `/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 保留。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
