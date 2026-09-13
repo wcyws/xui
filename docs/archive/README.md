@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-14 局部 Draft 保存交付后持续继任](2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)
+
 - [2026-09-14 完整 Draft 替换交付后持续继任](2026-09-14_USER_DRAFT_REPLACE_CONTINUATION.md)
 
 - [2026-09-14 编译预览交付后手动接续](2026-09-14_USER_COMPILE_PREVIEW_CONTINUATION.md)
@@ -93,6 +95,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-14 配置保存 HTTP 实际入口交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)：F18 adapter和PM00实际Controller/router接线、独立验收与全部Role收口、后继入口及保全。
 
 - [2026-09-14 局部 Draft 编辑保存交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)：C10-F02真实局部保存/版本递增、独立验收与全部Role收口、后继入口与保全边界。
 
