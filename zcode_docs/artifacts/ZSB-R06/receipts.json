@@ -1,0 +1,72 @@
+{
+  "allChecksPassed": true,
+  "buildNodeIR": {
+    "findings": [],
+    "valid": true,
+    "warnings": null
+  },
+  "checks": {
+    "buildNodeIRValidationValid": true,
+    "determinismPass": true,
+    "nilPatchErrorCodeKnown": true,
+    "nilPatchRejected": true,
+    "oldAuthGone": true,
+    "patchedChecksPass": true,
+    "rotatedAuthProjected": true,
+    "unpatchedChecksPass": true,
+    "xrayAcceptedPatched": true,
+    "xrayAcceptedUnpatched": true,
+    "xrayVersionPinned": true
+  },
+  "determinism": {
+    "description": "second in-process run: identical canonical JSON, identity maps, and trace",
+    "pass": true
+  },
+  "goVersion": "go1.25.0",
+  "negativeControlNilPatch": {
+    "errorCode": "xray.compiler.raw_patch_invalid",
+    "errorCodePresent": true,
+    "errorReturned": true,
+    "errorString": "compiler.ApplyRawPatch: xray.compiler.raw_patch_invalid: final configuration must be a JSON object (path=/)",
+    "rawPatch": null,
+    "rawPatchPresent": true,
+    "zeroArtifact": true
+  },
+  "negativeControlRotatedHy2Auth": {
+    "newAuth": "compile-hy2-rotated-auth",
+    "newAuthProjected": true,
+    "oldAuthGone": true
+  },
+  "patchedChecks": {
+    "pass": true,
+    "problems": [],
+    "resolvedTracePointers": 6
+  },
+  "runTimestamp": "2026-09-13T15:12:25Z",
+  "sourceCommit": "f5b411fcaac6a773c5fb7c35385f4c8d9bdacb20",
+  "unpatchedChecks": {
+    "pass": true,
+    "problems": [],
+    "resolvedTracePointers": 6
+  },
+  "xray": {
+    "binary": "/work/zsb-r06/xray/xray",
+    "runs": [
+      {
+        "command": "/work/zsb-r06/xray/xray run -test -c /work/zsb-r06/src/zcode_docs/artifacts/ZSB-R06/unpatched.json",
+        "config": "unpatched.json",
+        "exitStatus": 0,
+        "output": "Xray 26.7.28 (Xray, Penetrates Everything.) 5ca6f4b (go1.26.5 linux/amd64)\nA unified platform for anti-censorship.\n[Info] infra/conf/serial: Reading config: \u0026{Name:/work/zsb-r06/src/zcode_docs/artifacts/ZSB-R06/unpatched.json Format:json}\nConfiguration OK."
+      },
+      {
+        "command": "/work/zsb-r06/xray/xray run -test -c /work/zsb-r06/src/zcode_docs/artifacts/ZSB-R06/patched.json",
+        "config": "patched.json",
+        "exitStatus": 0,
+        "output": "Xray 26.7.28 (Xray, Penetrates Everything.) 5ca6f4b (go1.26.5 linux/amd64)\nA unified platform for anti-censorship.\n[Info] infra/conf/serial: Reading config: \u0026{Name:/work/zsb-r06/src/zcode_docs/artifacts/ZSB-R06/patched.json Format:json}\nConfiguration OK."
+      }
+    ],
+    "sha256": "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d",
+    "version": "Xray 26.7.28 (Xray, Penetrates Everything.) 5ca6f4b (go1.26.5 linux/amd64)\nA unified platform for anti-censorship.",
+    "versionMatchesPin": true
+  }
+}

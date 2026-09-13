@@ -1,0 +1,345 @@
+{
+  "apiAddress": "127.0.0.1:10085",
+  "clientStatIdentities": [
+    {
+      "ClientID": "compile-client",
+      "XrayUserStatIdentity": "compile-client@example.test"
+    }
+  ],
+  "coreType": "xray",
+  "nodeBuildInput": {
+    "Draft": {
+      "node_id": "compile-node",
+      "schema_version": "xray-ir.xui/v1",
+      "inbounds": [
+        {
+          "id": "compile-vless",
+          "tag": "compile-vless",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 11001,
+          "client_refs": [
+            {
+              "client_id": "compile-client",
+              "email": "display-vless"
+            }
+          ],
+          "default_outbound_id": "compile-direct",
+          "protocol_config": {
+            "decryption": "none"
+          }
+        },
+        {
+          "id": "compile-hy2",
+          "tag": "compile-hy2",
+          "protocol": "hysteria2",
+          "listen": "127.0.0.1",
+          "port": 11002,
+          "client_refs": [
+            {
+              "client_id": "compile-client",
+              "email": "display-hy2"
+            }
+          ],
+          "default_outbound_id": "compile-direct",
+          "protocol_config": {
+            "version": 2
+          }
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "compile-direct",
+          "tag": "compile-direct",
+          "protocol": "freedom"
+        }
+      ]
+    },
+    "Profiles": null,
+    "Inbounds": [
+      {
+        "id": "compile-vless",
+        "tag": "compile-vless",
+        "protocol": "vless",
+        "listen": "127.0.0.1",
+        "port": 11001,
+        "client_refs": [
+          {
+            "client_id": "compile-client",
+            "email": "display-vless"
+          }
+        ],
+        "default_outbound_id": "compile-direct",
+        "protocol_config": {
+          "decryption": "none"
+        },
+        "clients": [
+          {
+            "id": "compile-client",
+            "name": "vless client",
+            "identity": {
+              "uuid": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+            }
+          }
+        ],
+        "Transport": {
+          "Kind": "raw",
+          "Raw": {},
+          "XHTTP": null,
+          "WS": null,
+          "GRPC": null,
+          "Hysteria": null
+        },
+        "Security": {
+          "Kind": "none",
+          "TLS": null,
+          "Reality": null
+        },
+        "Sockopt": {
+          "mark": 0,
+          "tcpFastOpen": null,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": null,
+          "addressPortStrategy": "",
+          "happyEyeballs": null,
+          "trustedXForwardedFor": null
+        },
+        "FinalMask": {
+          "tcp": null,
+          "udp": null,
+          "quicParams": null
+        },
+        "XMUX": {
+          "maxConcurrency": "",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 0
+        }
+      },
+      {
+        "id": "compile-hy2",
+        "tag": "compile-hy2",
+        "protocol": "hysteria2",
+        "listen": "127.0.0.1",
+        "port": 11002,
+        "client_refs": [
+          {
+            "client_id": "compile-client",
+            "email": "display-hy2"
+          }
+        ],
+        "default_outbound_id": "compile-direct",
+        "protocol_config": {
+          "version": 2
+        },
+        "clients": [
+          {
+            "id": "compile-client",
+            "name": "hysteria client",
+            "identity": {
+              "hy2_auth": "compile-hy2-auth"
+            }
+          }
+        ],
+        "Transport": {
+          "Kind": "hysteria",
+          "Raw": null,
+          "XHTTP": null,
+          "WS": null,
+          "GRPC": null,
+          "Hysteria": {
+            "Version": 2,
+            "UDPIdleTimeout": 60
+          }
+        },
+        "Security": {
+          "Kind": "tls",
+          "TLS": {
+            "ServerName": "",
+            "ALPN": null,
+            "MinVersion": "",
+            "MaxVersion": "",
+            "CipherSuites": "",
+            "AllowInsecure": false,
+            "Fingerprint": "",
+            "RejectUnknownSNI": false,
+            "DisableSystemRoot": false,
+            "EnableSessionResumption": false,
+            "CurvePreferences": null,
+            "PinnedPeerCertSHA256": "",
+            "VerifyPeerCertByName": "",
+            "ECHServerKeys": "",
+            "ECHConfigList": "",
+            "Certificates": null
+          },
+          "Reality": null
+        },
+        "Sockopt": {
+          "mark": 0,
+          "tcpFastOpen": null,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": null,
+          "addressPortStrategy": "",
+          "happyEyeballs": null,
+          "trustedXForwardedFor": null
+        },
+        "FinalMask": {
+          "tcp": null,
+          "udp": null,
+          "quicParams": null
+        },
+        "XMUX": {
+          "maxConcurrency": "",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 0
+        }
+      }
+    ],
+    "Outbounds": [
+      {
+        "id": "compile-direct",
+        "tag": "compile-direct",
+        "protocol": "freedom",
+        "Sockopt": {
+          "mark": 0,
+          "tcpFastOpen": null,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": null,
+          "addressPortStrategy": "",
+          "happyEyeballs": null,
+          "trustedXForwardedFor": null
+        },
+        "XMUX": {
+          "maxConcurrency": "",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 0
+        },
+        "Mux": {
+          "enabled": false,
+          "concurrency": 0,
+          "xudpConcurrency": 0,
+          "xudpProxyUDP443": ""
+        },
+        "Freedom": {
+          "domain_strategy": "UseIPv4"
+        },
+        "VLESS": {
+          "address": "",
+          "port": 0,
+          "service_uuid": "",
+          "encryption": "",
+          "transport": {
+            "Kind": "",
+            "Raw": null,
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "",
+            "TLS": null,
+            "Reality": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          }
+        },
+        "Blackhole": {
+          "response": {
+            "type": ""
+          }
+        },
+        "Hysteria2": {
+          "version": 0,
+          "address": "",
+          "port": 0,
+          "transport": {
+            "Kind": "",
+            "Raw": null,
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "",
+            "TLS": null,
+            "Reality": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          }
+        },
+        "Socks": {
+          "address": "",
+          "port": 0,
+          "user_level": 0
+        },
+        "HTTP": {
+          "address": "",
+          "port": 0,
+          "user_level": 0
+        },
+        "WireGuard": {
+          "private_key": "",
+          "addresses": null,
+          "peers": null
+        }
+      }
+    ]
+  },
+  "sourceCommit": "f5b411fcaac6a773c5fb7c35385f4c8d9bdacb20",
+  "targetVersion": "26.7.28"
+}

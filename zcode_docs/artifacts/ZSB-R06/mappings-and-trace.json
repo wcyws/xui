@@ -1,0 +1,120 @@
+{
+  "patched": {
+    "clientIdentities": [
+      {
+        "ClientID": "compile-client",
+        "CoreEmail": "compile-client@example.test"
+      }
+    ],
+    "inboundBindings": [
+      {
+        "InboundID": "compile-hy2",
+        "Tag": "compile-hy2",
+        "Protocol": "hysteria",
+        "ClientIDs": [
+          "compile-client"
+        ]
+      },
+      {
+        "InboundID": "compile-vless",
+        "Tag": "compile-vless",
+        "Protocol": "vless",
+        "ClientIDs": [
+          "compile-client"
+        ]
+      }
+    ],
+    "outboundIdentities": [
+      {
+        "OutboundID": "compile-direct",
+        "Tag": "compile-direct",
+        "Protocol": "freedom"
+      }
+    ],
+    "trace": {
+      "client": {
+        "compile-client": [
+          "/inbounds/1/settings/clients/0",
+          "/inbounds/2/settings/clients/0"
+        ]
+      },
+      "inbound": {
+        "compile-hy2": [
+          "/inbounds/1"
+        ],
+        "compile-vless": [
+          "/inbounds/2"
+        ]
+      },
+      "node": {
+        "compile-node": [
+          ""
+        ]
+      },
+      "outbound": {
+        "compile-direct": [
+          "/outbounds/0"
+        ]
+      }
+    }
+  },
+  "unpatched": {
+    "clientIdentities": [
+      {
+        "ClientID": "compile-client",
+        "CoreEmail": "compile-client@example.test"
+      }
+    ],
+    "inboundBindings": [
+      {
+        "InboundID": "compile-hy2",
+        "Tag": "compile-hy2",
+        "Protocol": "hysteria",
+        "ClientIDs": [
+          "compile-client"
+        ]
+      },
+      {
+        "InboundID": "compile-vless",
+        "Tag": "compile-vless",
+        "Protocol": "vless",
+        "ClientIDs": [
+          "compile-client"
+        ]
+      }
+    ],
+    "outboundIdentities": [
+      {
+        "OutboundID": "compile-direct",
+        "Tag": "compile-direct",
+        "Protocol": "freedom"
+      }
+    ],
+    "trace": {
+      "client": {
+        "compile-client": [
+          "/inbounds/1/settings/clients/0",
+          "/inbounds/2/settings/clients/0"
+        ]
+      },
+      "inbound": {
+        "compile-hy2": [
+          "/inbounds/1"
+        ],
+        "compile-vless": [
+          "/inbounds/2"
+        ]
+      },
+      "node": {
+        "compile-node": [
+          ""
+        ]
+      },
+      "outbound": {
+        "compile-direct": [
+          "/outbounds/0"
+        ]
+      }
+    }
+  }
+}
