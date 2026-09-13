@@ -239,8 +239,8 @@ func TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections(t *testing.T
 	if err != nil {
 		t.Fatalf("MigrateStateDB() historical v3 upgrade error = %v", err)
 	}
-	if report.CurrentVersion != trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion {
-		t.Fatalf("MigrateStateDB() CurrentVersion = %d, want %d", report.CurrentVersion, trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion)
+	if report.CurrentVersion != 6 {
+		t.Fatalf("MigrateStateDB() CurrentVersion = %d, want %d", report.CurrentVersion, 6)
 	}
 	want := emptyPolicy(contractpolicy.NodeUsageModeSumInOut)
 	assertCurrentPolicy(t, NewRepository(db), want)
