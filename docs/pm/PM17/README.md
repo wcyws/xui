@@ -112,7 +112,7 @@ F21/F22/F06/F03既有能力与接口证据继续保留，不恢复旧opaque stac
 
 ## 当前状态
 
-本轮 PM `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，assigned `/home/capi/.codex/worktrees/5bf9/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GitHub wcyws已核验。fresh baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`；唯一Function #1273、分支 `codex/pm17-c10-f02-1273`。任务已冻结，唯一Worker待创建，未记为Active。
+本轮 PM `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，assigned `/home/capi/.codex/worktrees/5bf9/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GitHub wcyws已核验。fresh baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`；唯一Function #1273、分支 `codex/pm17-c10-f02-1273`。唯一 [PR #1274](https://github.com/wcyws/xui/pull/1274) 已建立。Worker `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196` 已materialized/native active，assigned `/home/capi/.codex/worktrees/07ff/xui`，PM独立核验真实Luna/max/danger-full-access/never；从冻结 `ce7d10dd` detached实施。当前仅此Active Worker。
 
 C10-F03 / #1269 CLOSED / [#1270 MERGED](https://github.com/wcyws/xui/pull/1270)，merge `51b460e3471036dba287cd9c2e0dbba2d4dbdf2f`；完整替换保留caller Version，真实保存与独立验收见 [F03 task](workers/c10-f03-replace-draft.md) 和tracking。旧Worker自然完成并归档；不会重新实施。
 
