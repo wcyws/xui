@@ -119,6 +119,6 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付，合同见上方 task。后继仍
 ## 接口与任务证据
 
 - PM `01a09b1d-f145-74c0-9872-ea955b4d38f5`，assigned `/home/capi/.codex/worktrees/4938/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。fetch 基线 `36077d58975855c1e45e939d4ac0ac725016e21b`。
-- 唯一实现分支 `codex/pm17-c01-f22-200`；[F22 task](workers/c01-f22-save-draft.md) → #200 → 唯一替代 PR 待创建。旧 #201 保全后关闭，保留原分支为 #209 base；普通生命周期由 PM 管理。
+- 唯一实现分支 `codex/pm17-c01-f22-200`；[F22 task](workers/c01-f22-save-draft.md) → #200 → [唯一替代 PR #1259](https://github.com/wcyws/xui/pull/1259)。旧 #201 保全后关闭，保留原分支为 #209 base；普通生命周期由 PM 管理。
 - 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。本轮 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
 - Reference 本片实读 3x-ui setting.go 的读取/保存流程，采用与拒绝见 F22 task；无新 Reference ID、无 pin 变更。无 workaround。
