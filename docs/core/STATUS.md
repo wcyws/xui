@@ -41,3 +41,5 @@ PM08 已精读官方 Xray-install/Xray-core，确认缺少 binary/config→xray.
 已发现并交接原 #1184 的单项测试回归：PM10 `internal/node/state/trafficpolicy/repository_test.go` 的 v3→current 升级测试仍期待版本5；PM01已在97a47e5c单跑复现实际6。当前PM08原链获仅该测试版本断言的文件级修正例外，保留policy断言、单跑验证并通知#715；不改业务、不新增Function。待其返回修复证据。
 
 PM01独立install/cmd/xnode包、systemd255特殊路径verify、无shell环境清理、错误cause与覆盖拒绝验证通过；验收树与merge相同。没有启动真实systemd/Xray，不作实际运行成功声明；精确证据见PM01 workers/n00-f03-xray-service-1188.md。
+
+PM08独立验收发现测试import cycle：install内部bootstrap_test→deploy→xray→真实install provider，生产代码无环。Supervisor已授予原#1185同一Worker两个测试路径例外：bootstrap_test.go与新bootstrap_contract_test.go，仅将现有跨包validator证明移到install_test外部包，保留全部内部identity/replay/fail-forward与等价真实消费验证，不改PM01产品；由PM08通知#21并验证。仍不新增Function。
