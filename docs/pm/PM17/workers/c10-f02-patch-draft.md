@@ -35,3 +35,23 @@ PM实读缓存 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`、`/tmp/xu
 真实app.OpenControllerDB/RunControllerMigrations→real storedrafts Repository→F02连续patch→close/reopen读回，证明未选typed字段保留、选中字段替换/清空、Core/RawPatch三态大数保持、版本逐次+1和数据库时间。证明实际编码失败已有行不变、provider错误零结果/cause；不重验前序F21/F22/compiler，不做全仓/安全/覆盖率矩阵。可复用replace_test已有真实DB fixture。
 
 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`，gofmt、git diff --check。Worker提交后自然返回final、实际路径、命令与限制；PM在自身assigned树独立检查fixed head并验收合并。无workaround/授权未完成债。
+
+## 当前执行（2026-09-14）
+
+实际 Worker session `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196` 在 assigned
+`/home/capi/.codex/worktrees/07ff/xui`，按 Luna/max、danger-full-access/never 从冻结提交
+`ce7d10dd` detached 实施；当前用户 `capi` 的 HOME/CODEX_HOME/config/auth ownership、sudo 和 GitHub
+身份 `wcyws` 已 fresh 核验。未创建工作树、分支或 PR，未 push，也未操作共享 `/work/xui`、其他 Role 树或保全资源；唯一 PR #1274 与分支仍由 PM 管理。
+
+已实现且仅修改两个产品文件：`internal/controller/drafts/patch.go` 定义四字段 `Patch`、复用
+`DraftWriter` 的 `PatchRepository` 与 `NewPatchService`；`PatchDraft` 先经 F21 `GetOrCreate`，只替换
+非 nil 的 Inbounds/Outbounds/Core/RawPatch 组，递增 Version，再经 F22 `Save` 返回真实持久 Draft。
+空 Patch 仍保存并递增；provider 错误直接保留 code/cause 并返回零 Draft；不调用编译、Push、applied、
+身份/Binding、Traffic Policy/Quota 或 Profile provider。`patch_test.go` 覆盖真实 migration→连续局部
+patch→close/reopen、未选字段保留、列表替换/清空、Core 零值、RawPatch absent/null/大数、空 Patch
+递增、编码失败保行和 provider 错误。
+
+当前 focused 验证已通过：
+`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`。
+格式化使用 `/home/capi/.local/go1.27.1/bin/gofmt`；尚未提交，待最终 diff 检查后由 Worker 在 detached
+HEAD 提交，PM 在自身 assigned 树独立核验固定提交、验收、合并和生命周期收口。
