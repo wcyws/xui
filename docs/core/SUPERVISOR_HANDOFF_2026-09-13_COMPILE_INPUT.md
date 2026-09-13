@@ -18,7 +18,7 @@
 2. 进度量化及文档纠正：#1234合并`9e37915f8c57fcdc8da63a99779e0282bc89388b`，#1232关闭。修复#1168把既有Zcode已启用改成需再启用的入口回归；直接删除过时文档专任务限制、已完成接管指令和重复状态。协议正文未改。此前Supervisor提出的C15-F05密钥候选违反协议，已撤回。
 3. C17-F10：#1233合并`b1d25251191caa461f89daa243d0414d6c3434c2`，#1231关闭。最终head3d8229d5与merge全树同`c550628f03777dad31c313e029c334e94dec55d7`，compiler subtree`39bf55fcfe7b40ef44b9b5a7f6ce7ab5d077c852`与PM独立验收一致。产品只新增compile_trace.go及其测试，接口`BuildCompileTrace(ir.NodeIR, map[string]any) (TraceMap,error)`。PM在真实compiler/patch产物上验证路径回解析、重排、VLESS/HY2/跨入站客户端、缺失/歧义nil和输入不变。证据见[#298](https://github.com/wcyws/xui/issues/298#issuecomment-5653042531)及[验收](https://github.com/wcyws/xui/pull/1233#issuecomment-5653034525)；继任不重复验收。
 4. PM06 `01a09a7a-8869-7e92-929a-246f947c2d3c`已natural completed/error null，归档且列表确认；Worker由PM确认自然返回/归档。产品本地/远端分支已无。Worker目录在归档后消失，来源未核实；不声称PM主动回收。
-5. 完整编译输入Review：[#1235固定结论](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)由Reviewer `01a09a93-25c7-73e1-ac50-46c2d757be2b`（assigned9163）完成。文档集成与最终Role/Git终态使用前从同一Issue/PR查询；本文件不提前声称尚未完成的终态。
+5. 完整编译输入Review：[#1235固定结论](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)由Reviewer `01a09a93-25c7-73e1-ac50-46c2d757be2b`（assigned9163）完成。文档#1236已合并4f38a7c806d645c1d168a222b328b5bbcf510015，#1235关闭。Reviewer13文件与接受0b562d70相同，另有Supervisor4文件；Reviewer已natural completed/error null并归档，原产品PM均已最终返回，无待返回PM/Reviewer。最终证据见[#1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653159151)。
 
 ## 量化口径
 
@@ -43,7 +43,7 @@ Zcode本轮PM自然回执：none（#291完整编译和最终输出未验收；#2
 
 当前Supervisor `01a09a65-32e3-7830-890c-62247d25832b` assigned `/work/xui`。共享HEAD保持`06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e`；有大量既有未提交文档。它不是产品基线，禁止reset/clean/checkout/merge/rebase覆盖。当前Supervisor只用独立index/commit-tree提交权属文档，不改变共享HEAD/index。
 
-前任c002两次被观察到消失，来源未知；已按原路径和ref`codex/supervisor-raw-patch-handoff-1229`（9dbd7b90）恢复并加Git worktree保全锁，[记录](https://github.com/wcyws/xui/issues/1232#issuecomment-5653009016)。不得删除该保全分支/工作区或历任明确保留的资源；存在性使用前fresh查，不从旧文字推断仍在。
+前任c002在按原路径/ref恢复并加Git worktree保全锁后再次缺失，原因未确认；不再声称目录存在或反复重建。原ref`codex/supervisor-raw-patch-handoff-1229`（9dbd7b90）仍保留；完整受Git管理文件树已归档到下方接管包的`predecessor-c002-full-tree-9dbd7b90.tar.gz`，SHA256为`bd95cc318b8519675f2750e7f2228452c16f3d42e7725396116e46128cfe2e66`。原工作树最后确认为clean，没有未提交内容依赖该目录。不得删除该保全ref、归档或历任指定资源；若需核查消失原因，单独定向检查，不阻塞产品主线。
 
 保全与计算材料：
 
