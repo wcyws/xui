@@ -432,7 +432,7 @@ func buildNodeInput() xraymodel.NodeBuildInput {
 func buildOutboundCarriers() []outbound.ResolvedOutbound {
 	return []outbound.ResolvedOutbound{
 		{
-			ResolvedOutbound: wrongOutbound("ob-wireguard"),
+			ResolvedOutbound: carrierNeutral("ob-wireguard"),
 			Mux:              testMux(),
 			WireGuard: outbound.WireGuardConfig{
 				PrivateKey: "private-key",
@@ -443,17 +443,17 @@ func buildOutboundCarriers() []outbound.ResolvedOutbound {
 			},
 		},
 		{
-			ResolvedOutbound: wrongOutbound("ob-http"),
+			ResolvedOutbound: carrierNeutral("ob-http"),
 			Mux:              testMux(),
 			HTTP:             outbound.HTTPConfig{Address: "http.example", Port: 8080, Username: "user", Password: "pass", UserLevel: 2},
 		},
 		{
-			ResolvedOutbound: wrongOutbound("ob-socks"),
+			ResolvedOutbound: carrierNeutral("ob-socks"),
 			Mux:              testMux(),
 			Socks:            outbound.SocksConfig{Address: "socks.example", Port: 1080, Username: "user", Password: "pass", UserLevel: 1},
 		},
 		{
-			ResolvedOutbound: wrongOutbound("ob-hy2"),
+			ResolvedOutbound: carrierNeutral("ob-hy2"),
 			Mux:              testMux(),
 			Hysteria2: outbound.Hysteria2Config{
 				Version: 2, Address: "hy2.example", Port: 443,
@@ -462,7 +462,7 @@ func buildOutboundCarriers() []outbound.ResolvedOutbound {
 			},
 		},
 		{
-			ResolvedOutbound: wrongOutbound("ob-vless"),
+			ResolvedOutbound: carrierNeutral("ob-vless"),
 			Mux:              testMux(),
 			VLESS: outbound.VLESSConfig{
 				Address: "relay.example", Port: 443, ServiceUUID: "00000000-0000-4000-8000-000000000001", Encryption: "none", Flow: "xtls-rprx-vision",
@@ -472,12 +472,12 @@ func buildOutboundCarriers() []outbound.ResolvedOutbound {
 			Sockopt: advanced.SockoptConfig{Mark: 17},
 		},
 		{
-			ResolvedOutbound: wrongOutbound("ob-blackhole"),
+			ResolvedOutbound: carrierNeutral("ob-blackhole"),
 			Mux:              testMux(),
 			Blackhole:        outbound.BlackholeConfig{Response: outbound.BlackholeResponse{Type: outbound.BlackholeResponseNone}},
 		},
 		{
-			ResolvedOutbound: wrongOutbound("ob-freedom"),
+			ResolvedOutbound: carrierNeutral("ob-freedom"),
 			Mux:              testMux(),
 			Freedom:          outbound.FreedomConfig{DomainStrategy: "UseIPv4"},
 		},
@@ -498,7 +498,7 @@ func buildBuilderFailureInput() xraymodel.NodeBuildInput {
 			vlessCarrier("ib-invalid", []ir.GlobalClient{{ID: "invalid-client", Identity: json.RawMessage(`{"uuid":"not-a-uuid"}`)}}),
 			vlessCarrier("ib-valid", []ir.GlobalClient{{ID: "valid-client", Identity: json.RawMessage(`{"uuid":"33333333-3333-4333-8333-333333333333"}`)}}),
 		},
-		Outbounds: []outbound.ResolvedOutbound{{ResolvedOutbound: wrongOutbound("ob-freedom"), Freedom: outbound.FreedomConfig{DomainStrategy: "UseIPv4"}}},
+		Outbounds: []outbound.ResolvedOutbound{{ResolvedOutbound: carrierNeutral("ob-freedom"), Freedom: outbound.FreedomConfig{DomainStrategy: "UseIPv4"}}},
 	}
 }
 
@@ -513,7 +513,7 @@ func vlessCarrier(id string, clients []ir.GlobalClient) inbound.ResolvedInbound 
 	}
 }
 
-func wrongOutbound(id string) ir.ResolvedOutbound {
+func carrierNeutral(id string) ir.ResolvedOutbound {
 	return ir.ResolvedOutbound{OutboundConfig: ir.OutboundConfig{ID: id, Tag: "carrier-" + id, Protocol: ir.ProtocolBlackhole, SendThrough: "carrier-source"}}
 }
 
