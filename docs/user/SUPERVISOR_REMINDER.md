@@ -4,11 +4,13 @@
 
 ## 当前执行
 
-用户已手动开启持续工作。Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 已在实际 assigned `ccd1/xui` fresh 接管；前任 `01a09b8c` 已短确认并归档。#1268 MERGED/#1267 CLOSED，接管基线 `20c8ef48`，此前 PM06/PM17 及 Worker 均已最终返回归档。本轮新 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0` 在 assigned `5bf9/xui` 开始 C10-F02 局部编辑保存；[任务#1273](https://github.com/wcyws/xui/issues/1273) 的typed配置组局部替换与版本加一接口已由 PM 按 Reference/current 冻结。当前未宣称交付。本轮唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271)，前序证据见[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
+用户已手动开启持续工作。Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 在assigned `ccd1/xui`接管并归档前任。PM17 `01a09bb2` 的 C10-F02 局部配置编辑保存已由 #1274 合入 `94515d2c`，#1273关闭；独立4项验收、产品树一致、PM/Worker自然最终与归档均已核对，产品分支已无。没有待返回Role。
 
-PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算188/534项、505/1571点（32.1%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。PM17 `01a09b93` 的 C10-F03 完整配置替换保存服务已由 #1270 合入；HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
+接管阅读和本轮PM通信累积上下文负担后已冻结新Function，现收口唯一文档 [#1271](https://github.com/wcyws/xui/issues/1271) / [#1272](https://github.com/wcyws/xui/pull/1272) 并正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)，继任持续推进，不停在接管确认。当前实现估算189/534项、508/1571点（32.3%），口径见[STATUS](../core/STATUS.md)，不是端到端完成率。
 
-Zcode #291 / [PR #1265](https://github.com/wcyws/xui/pull/1265) 已由新正式 PM06 `01a09b8f` 独立验收并仅合入 mirror；#291已关闭、分支已清理，未增加产品覆盖。验收/合并一致性和 PM06 README 后继修订链接见 [STATUS](../core/STATUS.md)。固定Zcode启动提示只引用协作协议，不另写版本。
+F21/F22/F06/F03/F02已交付，不重复实施。F02按显式配置组局部替换并版本加一，F03保留caller显式版本；HTTP/app、其余service、Profile来源、同源Agent写入、Push/Apply/中心确认仍缺，按fresh依赖选择最小后继。PM04/PM06领域README后继修订责任见交接。
+
+Zcode #291/#1265已独立验收并仅合mirror，不能再排队或计产品覆盖。本轮正常监控无待返回项；F02是主线必需provider且沿用Reference，无新ID触发#287。固定启动提示只引用协作协议。
 
 ## 执行边界
 
