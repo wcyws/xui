@@ -103,9 +103,9 @@
 
 ## 当前状态
 
-已交付NormalizeDraft、ResolveReferences、ValidateGraph与ComputeIRFingerprint基础；接口、错误和限制见 [Neutral IR任务](workers/neutral-ir-foundation.md)。BuildNodeIR及Inbound/Outbound builders、完整compiler输入仍须接通；不得把最小Neutral IR当作完整编译链。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。本轮唯一任务 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[冻结合同与证据](workers/C11-F07.md)。基线 `502551d59f09daaaf3850fc53b306641efb1f9fe`；分支 `codex/pm05-c11-f07-1225`。正式 Worker 待创建并完成 fresh 核验，尚无 Active Worker。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+已交付 Neutral IR 基础，证据见下方；本轮提供 RFC7396 合并 helper，不代表 BuildNodeIR、ApplyRawPatch、完整 CompileNode、Apply 或配额完成。C17-F07 后继消费者负责最终 API/统计/稳定身份检查。
 
 ## 接口与任务证据
 
@@ -114,3 +114,5 @@
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
   - [neutral-ir-foundation](workers/neutral-ir-foundation.md)
+
+- [C11-F07 MergeRawPatch 合同与验证](workers/C11-F07.md)
