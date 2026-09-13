@@ -7981,14 +7981,16 @@
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 防止明显推错节点或版本。 |
-| Input | node_id/schema |
-| Output | error |
+| Responsibility | 校验 bundle.xui/v2 与目标 Node；拒绝 v1（包括旧 stage-only），不解释为立即生效。 |
+| Input | bundle.Manifest：schemaVersion、nodeId、revisionId、core_type、core_version、components；本函数只校验 schemaVersion 与 nodeId。 |
+| Output | error；schema unsupported / Node blank / exact mismatch，metadata 错误保留 cause。 |
 | Caller / actor | N08-F06 |
 | Calls | N03-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 功能性校验 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读 MetaReader.GetMeta("node.id")，无 DB lifecycle、Slot 校验、配置或策略写入。 |
+| Result / debug | NODE_BUNDLE_TARGET_VALIDATE，schema/node_id/revision_id/phase；既有非 Slot 错误分类保留。 |
+| Minimal verification | 无 Slot v2 round-trip → Inspect → 真实 MetaRepository target → Extract；拒绝 v1/错误 schema/Node，保留只读与 cause 证明。 |
+
+共享 Bundle 不新增 Function ID 或调用边。PM07 为唯一 owner，精确输入/结果合同见 [BUNDLE-CONTRACT #1171](../pm/PM07/workers/bundle-single-config-1171.md)：Manifest 使用 v2 与 revisionId；ApplyResult 返回 nodeId/revisionId/runningRevisionId/core_type/runtimeState/status/stages，runtimeState 为 applied/unchanged/restored/unavailable/unknown。unknown 仅表示中心观察未知，不证明节点成功或恢复；真实 Apply/限制执行仍由后继实现完成。
 
 
 ## N08-F03 — `ExtractBundle(path, staging)`

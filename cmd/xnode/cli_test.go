@@ -329,9 +329,9 @@ func assertCLIStateAndValidator(t *testing.T, statePath, wantNodeID string) {
 		t.Fatalf("CLI node_meta rows = %d, want one", rows)
 	}
 	if err := deploy.NewBundleTargetValidator(repo).ValidateBundleTarget(bundle.Manifest{
-		SchemaVersion: bundle.SchemaVersionV1,
+		SchemaVersion: bundle.SchemaVersionV2,
 		NodeID:        wantNodeID,
-		Slot:          bundle.SlotB,
+		RevisionID:    "revision-cli",
 	}); err != nil {
 		_ = db.Close()
 		t.Fatalf("PM08 validator on CLI state: %v", err)

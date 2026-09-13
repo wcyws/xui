@@ -687,9 +687,9 @@ func assertProductionNodeIdentity(t *testing.T, path, want string) {
 		t.Fatalf("node_meta row count = %d, want one exact default meta row", rowCount)
 	}
 	if err := deploy.NewBundleTargetValidator(repo).ValidateBundleTarget(bundle.Manifest{
-		SchemaVersion: bundle.SchemaVersionV1,
+		SchemaVersion: bundle.SchemaVersionV2,
 		NodeID:        want,
-		Slot:          bundle.SlotA,
+		RevisionID:    "revision-bootstrap",
 	}); err != nil {
 		_ = db.Close()
 		t.Fatalf("PM08 BundleTargetValidator exact match error = %v", err)

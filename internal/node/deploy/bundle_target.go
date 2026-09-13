@@ -28,8 +28,6 @@ const (
 	// CodeBundleTargetNodeIDBlank identifies a blank or whitespace-only target
 	// Node ID.
 	CodeBundleTargetNodeIDBlank derrors.Code = "node.bundle_target_node_id_blank"
-	// CodeBundleTargetSlotInvalid identifies a slot other than A or B.
-	CodeBundleTargetSlotInvalid derrors.Code = "node.bundle_target_slot_invalid"
 	// CodeBundleTargetMismatch identifies a target Node ID that does not exact
 	// match the local Node ID.
 	CodeBundleTargetMismatch derrors.Code = "node.bundle_target_mismatch"
@@ -54,13 +52,6 @@ var ErrBundleTargetSchemaUnsupported = derrors.New(
 var ErrBundleTargetNodeIDBlank = derrors.New(
 	CodeBundleTargetNodeIDBlank,
 	"bundle target Node ID is blank",
-)
-
-// ErrBundleTargetSlotInvalid is the stable category sentinel for an invalid
-// target slot.
-var ErrBundleTargetSlotInvalid = derrors.New(
-	CodeBundleTargetSlotInvalid,
-	"bundle target slot is invalid",
 )
 
 // ErrBundleTargetMismatch is the stable category sentinel for a target Node ID
@@ -107,7 +98,7 @@ func (v *BundleTargetValidator) ValidateBundleTarget(manifest bundle.Manifest) e
 		)
 	}
 
-	if manifest.SchemaVersion != bundle.SchemaVersionV1 {
+	if manifest.SchemaVersion != bundle.SchemaVersionV2 {
 		return bundleTargetError(
 			CodeBundleTargetSchemaUnsupported,
 			"bundle schema version is unsupported",
@@ -121,15 +112,6 @@ func (v *BundleTargetValidator) ValidateBundleTarget(manifest bundle.Manifest) e
 			CodeBundleTargetNodeIDBlank,
 			"bundle target Node ID must not be blank",
 			"node_id",
-			manifest,
-			nil,
-		)
-	}
-	if manifest.Slot != bundle.SlotA && manifest.Slot != bundle.SlotB {
-		return bundleTargetError(
-			CodeBundleTargetSlotInvalid,
-			"bundle target slot must be A or B",
-			"slot",
 			manifest,
 			nil,
 		)
@@ -174,7 +156,7 @@ func bundleTargetError(code derrors.Code, message, phase string, manifest bundle
 			"phase", phase,
 			"schema", manifest.SchemaVersion,
 			"node_id", manifest.NodeID,
-			"slot", manifest.Slot.String(),
+			"revision_id", manifest.RevisionID,
 		)
 	if cause != nil {
 		err = err.WithWrap(cause)

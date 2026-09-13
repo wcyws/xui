@@ -30,9 +30,9 @@ Reviewer `01a0982d-2294-7a02-afd0-3d90b3d9aff0` 已于 2026-09-13 返回短证�
 
 本片只迁移合同和现有直接消费者，不能宣称新 Apply 主链已实现。
 
-## 需用户裁决的首片删除策略
+## 首片删除策略（已获用户确认）
 
-尚未执行以下删除：
+Review 返回时尚未执行以下删除；用户随后明确回复“同意”，以下首片删除及无旧 Bundle 协议兼容策略已批准。实现由 PM07 按 [Issue #1171](https://github.com/wcyws/xui/issues/1171) 执行。
 
 | 删除对象 | 当前作用 | 理由与影响 |
 |---|---|---|
@@ -40,7 +40,7 @@ Reviewer `01a0982d-2294-7a02-afd0-3d90b3d9aff0` 已于 2026-09-13 返回短证�
 | stage-slot/switch 阶段 | 表达旧槽位阶段 | 替换为真实单配置阶段结果；不能默默改变旧 stage-only 请求含义 |
 | N08-F02 A/B 校验、专属错误及对应 fixture | 拒绝非 A/B manifest | 新无 Slot manifest 应按新 schema 和目标校验；仍须拒绝错误 schema/Node |
 
-建议删除并同步首片消费者，不为旧 Bundle 协议新增兼容层；这是待确认方案，不是已经获得删除授权。
+建议删除并同步首片消费者，不为旧 Bundle 协议新增兼容层；该具体方案已经用户确认；范围外业务删除仍需按用户规则单独处理。
 
 SlotRepo/GetSlots/slot.list、slots migration 和 PM09 SlotPair collector 属于后续运行状态迁移，不在首片删除范围。PM10 NodeUsageModeProvider 兼容 seam 保留。临时接收清理、失败恢复能力及产品允许的恢复副本不删除。
 

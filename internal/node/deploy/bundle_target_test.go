@@ -16,7 +16,7 @@ import (
 )
 
 func TestBundleTargetValidator_ValidateBundleTargetValidatesFieldsInOrder(t *testing.T) {
-	base := testManifest("node-7", bundle.SlotA)
+	base := testManifest("node-7")
 	cases := []struct {
 		name     string
 		manifest bundle.Manifest
@@ -25,24 +25,26 @@ func TestBundleTargetValidator_ValidateBundleTargetValidatesFieldsInOrder(t *tes
 		wantErr  bool
 	}{
 		{
-			name:     "v1 slot A",
+			name:     "v2",
 			manifest: base,
 			localID:  "node-7",
 		},
 		{
-			name: "v1 slot B",
+			name: "v1 stage-only schema",
 			manifest: func() bundle.Manifest {
 				manifest := base
-				manifest.Slot = bundle.SlotB
+				manifest.SchemaVersion = "bundle.xui/v1"
 				return manifest
 			}(),
-			localID: "node-7",
+			localID:  "node-7",
+			wantCode: CodeBundleTargetSchemaUnsupported,
+			wantErr:  true,
 		},
 		{
 			name: "unsupported schema",
 			manifest: func() bundle.Manifest {
 				manifest := base
-				manifest.SchemaVersion = "bundle.xui/v2"
+				manifest.SchemaVersion = "bundle.xui/v3"
 				return manifest
 			}(),
 			localID:  "node-7",
@@ -69,17 +71,6 @@ func TestBundleTargetValidator_ValidateBundleTargetValidatesFieldsInOrder(t *tes
 			}(),
 			localID:  "node-7",
 			wantCode: CodeBundleTargetNodeIDBlank,
-			wantErr:  true,
-		},
-		{
-			name: "invalid slot",
-			manifest: func() bundle.Manifest {
-				manifest := base
-				manifest.Slot = bundle.Slot("C")
-				return manifest
-			}(),
-			localID:  "node-7",
-			wantCode: CodeBundleTargetSlotInvalid,
 			wantErr:  true,
 		},
 		{
@@ -138,31 +129,20 @@ func TestBundleTargetValidator_ValidateBundleTargetStopsAtFirstInvalidField(t *t
 		wantCode derrors.Code
 	}{
 		{
-			name: "schema before node and slot",
+			name: "schema before node",
 			manifest: bundle.Manifest{
-				SchemaVersion: "bundle.xui/v2",
+				SchemaVersion: "bundle.xui/v1",
 				NodeID:        " \t",
-				Slot:          bundle.Slot("C"),
 			},
 			wantCode: CodeBundleTargetSchemaUnsupported,
 		},
 		{
-			name: "node before slot",
+			name: "node before reader",
 			manifest: bundle.Manifest{
-				SchemaVersion: bundle.SchemaVersionV1,
+				SchemaVersion: bundle.SchemaVersionV2,
 				NodeID:        " \t",
-				Slot:          bundle.Slot("C"),
 			},
 			wantCode: CodeBundleTargetNodeIDBlank,
-		},
-		{
-			name: "slot before reader",
-			manifest: bundle.Manifest{
-				SchemaVersion: bundle.SchemaVersionV1,
-				NodeID:        "node-7",
-				Slot:          bundle.Slot("C"),
-			},
-			wantCode: CodeBundleTargetSlotInvalid,
 		},
 	}
 
@@ -180,22 +160,22 @@ func TestBundleTargetValidator_ValidateBundleTargetStopsAtFirstInvalidField(t *t
 
 func TestBundleTargetValidator_ValidateBundleTargetNilReceiverFailsSafely(t *testing.T) {
 	var validator *BundleTargetValidator
-	err := validator.ValidateBundleTarget(testManifest("node-7", bundle.SlotA))
+	err := validator.ValidateBundleTarget(testManifest("node-7"))
 	assertBundleTargetError(t, err, CodeBundleTargetValidatorUnavailable)
 }
 
 func TestBundleTargetValidator_ValidateBundleTargetNilReaderFailsSafely(t *testing.T) {
-	err := NewBundleTargetValidator(nil).ValidateBundleTarget(testManifest("node-7", bundle.SlotA))
+	err := NewBundleTargetValidator(nil).ValidateBundleTarget(testManifest("node-7"))
 	assertBundleTargetError(t, err, CodeBundleTargetMetaReaderUnavailable)
 }
 
 func TestBundleTargetValidator_ValidateBundleTargetTypedNilReaderFailsSafely(t *testing.T) {
 	var reader *typedNilPanickingMetaReader
 
-	err := NewBundleTargetValidator(reader).ValidateBundleTarget(testManifest("node-7", bundle.SlotA))
+	err := NewBundleTargetValidator(reader).ValidateBundleTarget(testManifest("node-7"))
 	assertBundleTargetError(t, err, CodeBundleTargetMetaReaderUnavailable)
 
-	invalid := testManifest("node-7", bundle.SlotA)
+	invalid := testManifest("node-7")
 	invalid.NodeID = " \t\n"
 	err = NewBundleTargetValidator(reader).ValidateBundleTarget(invalid)
 	assertBundleTargetError(t, err, CodeBundleTargetNodeIDBlank)
@@ -204,7 +184,7 @@ func TestBundleTargetValidator_ValidateBundleTargetTypedNilReaderFailsSafely(t *
 func TestBundleTargetValidator_ReaderErrorsRetainCauseAndNeverBecomeMismatch(t *testing.T) {
 	cause := &sqlLookupError{message: "database is locked", cause: sql.ErrConnDone}
 	reader := &recordingMetaReader{err: cause}
-	manifest := testManifest("node-7", bundle.SlotA)
+	manifest := testManifest("node-7")
 	manifest.Components = []bundle.ComponentDescriptor{
 		{
 			Name: "core-config",
@@ -243,7 +223,7 @@ func TestBundleTargetValidator_ReaderErrorsRetainCauseAndNeverBecomeMismatch(t *
 
 func TestBundleTargetValidator_NotFoundCauseIsNotMismatch(t *testing.T) {
 	reader := &recordingMetaReader{err: derrors.ErrNotFound}
-	err := NewBundleTargetValidator(reader).ValidateBundleTarget(testManifest("node-7", bundle.SlotA))
+	err := NewBundleTargetValidator(reader).ValidateBundleTarget(testManifest("node-7"))
 	assertBundleTargetError(t, err, CodeBundleTargetMetaReadFailed)
 	if !errors.Is(err, derrors.ErrNotFound) {
 		t.Fatalf("errors.Is(err, ErrNotFound) = false: %v", err)
@@ -308,7 +288,7 @@ func TestBundleTargetValidator_MetaRepositoryIntegrationIsReadOnly(t *testing.T)
 			if err != nil {
 				t.Fatalf("stat database before validation: %v", err)
 			}
-			manifest := testManifest(tc.manifestID, bundle.SlotB)
+			manifest := testManifest(tc.manifestID)
 			manifestBefore := cloneManifest(manifest)
 
 			if tc.closeDB {
@@ -393,14 +373,13 @@ func (e *sqlLookupError) Error() string { return e.message }
 
 func (e *sqlLookupError) Unwrap() error { return e.cause }
 
-func testManifest(nodeID string, slot bundle.Slot) bundle.Manifest {
+func testManifest(nodeID string) bundle.Manifest {
 	return bundle.Manifest{
-		SchemaVersion:    bundle.SchemaVersionV1,
-		NodeID:           nodeID,
-		Slot:             slot,
-		SwitchAfterApply: true,
-		CoreType:         "xray",
-		CoreVersion:      "25.8.3",
+		SchemaVersion: bundle.SchemaVersionV2,
+		NodeID:        nodeID,
+		RevisionID:    "revision-7",
+		CoreType:      "xray",
+		CoreVersion:   "25.8.3",
 		Components: []bundle.ComponentDescriptor{
 			{
 				Name: "opaque-core",
@@ -478,6 +457,7 @@ func assertBundleTargetError(t *testing.T, err error, wantCode derrors.Code) *Bu
 		t.Fatalf("error op = %q, want %q", validationErr.Op, bundleTargetValidationOp)
 	}
 	var foundEvent bool
+	var foundRevisionID bool
 	for _, pair := range validationErr.Context {
 		if pair.Key == "event" {
 			foundEvent = true
@@ -485,12 +465,18 @@ func assertBundleTargetError(t *testing.T, err error, wantCode derrors.Code) *Bu
 				t.Fatalf("diagnostic identity = %q, want %q", pair.Value, BundleTargetValidationDiagnostic)
 			}
 		}
-		if pair.Key == "components" || pair.Key == "traffic_policy" || pair.Key == "xray_json" {
+		if pair.Key == "revision_id" {
+			foundRevisionID = true
+		}
+		if pair.Key == "slot" || pair.Key == "components" || pair.Key == "traffic_policy" || pair.Key == "xray_json" {
 			t.Fatalf("validation context contains forbidden payload field %q", pair.Key)
 		}
 	}
 	if !foundEvent {
 		t.Fatalf("validation context = %#v, want event=%s", validationErr.Context, BundleTargetValidationDiagnostic)
+	}
+	if !foundRevisionID {
+		t.Fatalf("validation context = %#v, want revision_id", validationErr.Context)
 	}
 	return validationErr
 }
