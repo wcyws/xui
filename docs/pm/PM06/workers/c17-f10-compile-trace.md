@@ -25,7 +25,7 @@ PM独立审阅全部7路径diff和实际provider/consumer；初审修正了同ta
 
 ## C17-F01 输入交接
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01。PM05 父包 `internal/xraymodel/node.go`、`node_test.go` 唯一拥有聚合；精确签名待 PM05 实现前冻结，不在本记录宣称实现。输出同次 neutral `ir.NodeIR`、typed inbound/outbound 列表与 warnings/validation 信息；neutral 视图仍供本函数读取，不从 final JSON 反建。
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01。PM05 父包已通过 #1242 交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)`，完整carrier语义见 [C11-F04](../../PM05/workers/C11-F04.md)。其 `NodeIR.Resolved` 与 typed `Inbounds/Outbounds`、Warnings/Validation 来自同次构建；neutral视图供本函数读取，不从final JSON反建。PM06当前消费者接口冻结为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [C17-F01](c17-f01-compile-node.md)。
 
 PM17 caller 从同次 PM04 持久记录按实际入站协议投影凭据，另传 `ClientStatIdentity`；显式 Core/version/APIAddress 与 patch presence/value 同次冻结。C09-F08 不含凭据，Draft/typed 投影/冻结及中心 API 元数据 provider 尚未实现；PM06 不补默认值、不读 DB/SSH。C17-F01 对最终 JSON 核对完整 identity maps，调用本函数并返回 trace 给 C10-F06；PM10 消费同次 compiled artifact，不独立重编译。F10 的已交付能力与下列验收证据不变。
 

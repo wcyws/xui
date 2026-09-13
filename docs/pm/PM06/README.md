@@ -35,7 +35,7 @@
 ## 输入与交付
 
 **主要输入：**
-- PM05 C11-F04 同次 neutral/typed 节点聚合（尚未实现）；caller 另传同次持久统计身份、显式 Core/version/APIAddress 与 patch presence/value
+- PM05 已交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)` 同次 neutral/typed 节点聚合；caller 另传同次持久统计身份、显式 Core/version/APIAddress 与 patch presence/value
 
 **主要交付：**
 - 实现 Transport、Security、Advanced Stream、最终 Compiler、JSON、Diff 和配置测试输入。
@@ -96,6 +96,8 @@
 
 ## 当前状态（2026-09-13）
 
+本次 owning/integrating PM `01a09acd-39e0-75b2-b248-e2a7f94abd31`，assigned `/home/capi/.codex/worktrees/b9d5/xui`；真实 Astra/medium、danger-full-access/never、自有capi环境已核验。产品基线 `02f88452`，唯一分支 `codex/pm06-c17-f01-1245`；唯一Worker创建请求已接受，启动验收前不记Active。tracking #298记录动态生命周期。
+
 [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md) 已通过 PM 独立验收：[Function #1231](https://github.com/wcyws/xui/issues/1231) / [PR #1233](https://github.com/wcyws/xui/pull/1233) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`BuildCompileTrace(node ir.NodeIR, config map[string]any) (TraceMap, error)` 按同次 resolved IR 的 tag/protocol/协议凭据定位最终 JSON，返回 node/inbound/outbound/client 稳定 ID 对应的 RFC6901 路径；不按旧下标猜测、不输出凭据，缺失/歧义为 DomainError 和 nil trace，输入不变。
 
 PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅全 7 路径 diff、真实调用/数据流，并以 Go1.27.1 运行本函数定向测试，通过真实 builder/compiler/ApplyRawPatch 到 final JSON 的路径回解析、重排、跨入站client及失败/无副作用验证。接受 compiler subtree `39bf55fcfe7b40ef44b9b5a7f6ce7ab5d077c852`。Worker `01a09a7e-7f5f-7ba0-a125-ae30ec9bed43`（assigned `2029/xui`）已自然返回 `e1b30a44`，native completed/error null 并归档列表确认；无待返回 Worker。模型/自身环境证据见任务，合并与分支/worktree终态见 tracking；PM生命周期交 Supervisor 决定。
@@ -110,9 +112,9 @@ PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅�
 
 ## 下游交接
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01；不是等待新产品裁决。PM05 在 `internal/xraymodel/node.go`、`node_test.go` 唯一落盘，精确签名由其实现前冻结。聚合提供同次 resolved `ir.NodeIR` 与 typed inbound/outbound 列表，现有 neutral NodeIR 不能直接替代后两者。
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01；不是等待新产品裁决。PM05 已通过 #1242 交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)`，父包 `internal/xraymodel` 返回同次 `Resolved ir.NodeIR`、typed `Inbounds/Outbounds`、Warnings/Validation及仅覆盖neutral的fingerprint。Draft/carrier与按协议投影语义见 [C11-F04合同](../PM05/workers/C11-F04.md)，neutral NodeIR 不能替代 typed 列表。
 
-C17-F01 尚未实现。其 compiler input 留在 PM06 包，消费 PM05 聚合及 caller 显式传入的 `[]ClientStatIdentity`、Core/version/APIAddress、patch presence/value。PM17 冻结并按实际 binding/入站投影 PM04 持久凭据与统计身份；C09-F08 view 不含凭据，也不保证跨 Draft/Client 原子快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
+C17-F01 正在唯一 [Function #1245](https://github.com/wcyws/xui/issues/1245) 实施，冻结接口为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [任务合同](workers/c17-f01-compile-node.md)。compiler input 留在 PM06 包，消费 PM05 聚合及 caller 显式传入的 `[]ClientStatIdentity`、Core/version/APIAddress、patch presence/value。PM17 冻结并按实际 binding/入站投影 PM04 持久凭据与统计身份；C09-F08 view 不含凭据，也不保证跨 Draft/Client 原子快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
 
 F01 装配既有片段、前置管理 API rule、区分未提供 patch 与 JSON null，patch 后核对完整 final identity maps；将聚合同次 neutral 视图和 final JSON 交 F10 并传播错误，失败不返回 partial。C10-F06 消费 F01 返回的 trace，不再直接调用 F10；PM10 C23-F09 消费同次 compiled artifact，不独立重编译。
 
