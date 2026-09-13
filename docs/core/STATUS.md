@@ -8,7 +8,9 @@ Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`，assigned `/home/capi/.codex/
 
 #1184/#1194/#1190/#1193 均 MERGED，#1182/#1188/#1185/#1192 CLOSED。归档列表确认原三个 PM、三个 Worker 与 Reviewer 已归档，交接列明七个临时工作区已回收，无原链待返回 PM。没有恢复历史 Role 或 Zcode；历史 worktree/分支不清理。
 
-已创建正式 Reviewer `01a09914-b8bf-77e0-8238-cb6a8828af2c`（assigned `fb2e/xui`，Astra medium），定向核对运行确认 writer、Apply 与 PM10 限制执行的跨 PM 依赖，选择下一可闭合最小任务；只读分析，结论留 #41，未派产品 Worker。活动情况以 fresh Session 为准。继任持续自主推进，不等待前任逐函数指派。
+正式 Reviewer `01a09914-b8bf-77e0-8238-cb6a8828af2c` 已完成[跨 PM 判断](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086)、返回并归档，干净 fb2e 工作区已回收。N07-F08 尚缺可核实 revision 来源；N07-F04/N08-F06 尚缺 PM10 资格/限制执行 provider，不能用现有 collection policy 或 unknown writer 填补。
+
+已派正式 PM08 `01a0991a-20ca-7d72-b726-4887611ce0fa`（assigned `6f49/xui`，Astra medium），仅交付 N04-F08 真实 HandlerService VLESS 用户热移除。PM 负责 Worker、独立验收、合并和领域文档/目录收口；验收要求包含官方 pinned Xray 临时进程的真实效果。N06-F06 尚无生产调用，本片不证明存量连接已全部断开、完整配额或 Apply 成功。活动情况以 fresh Session 为准；Supervisor 持续等待本派遣返回并核对高层闭环。
 
 ## 已交付能力
 
