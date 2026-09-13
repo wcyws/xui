@@ -109,12 +109,55 @@
 
 ## 当前状态
 
+[Tracking #830](https://github.com/wcyws/xui/issues/830) / [事务读取补强 #1262](https://github.com/wcyws/xui/issues/1262) / [唯一 PR #1266](https://github.com/wcyws/xui/pull/1266) / [任务与验收](workers/c01-f12-f18-tx-read.md)。C01-F12/F18 的 GetTx/ListBindingsByNodeTx 已通过 PM 独立验收；原 Get/List/C09-F08 语义保持。本片没有新 Function。合并、Worker 归档与分支/干净临时树回收的动态终态见 tracking，不恢复旧 Worker。
+
+PM `01a09b44-778a-7503-bf51-40389e879b34` 在 assigned `/home/capi/.codex/worktrees/ad75/xui`，Astra/medium/full-access/never、自有 capi 环境及 sudo 已核验。唯一 Worker `01a09b4a-903e-7341-b668-d524b32800bb`，assigned8f8a/xui，actual Luna/max/full-access/never。PM fixed-head `86e397c51ccfcac1b9488d463a6109f395efc83a` 独立运行两个受影响包通过；产品树 `d686215dd216f01086087edd3000c5d536dbb9da`。本片合入后的 PM17 生产消费仍待 #1263/#1264，不把 provider 交付记成 C10-F06 完成。
+
 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 在 `b1d25251` 核对：`clients.GlobalClient` 与 repository Create/Get 已持久保存并读取 VLESSUUID、HY2Auth、独立 XrayUserStatIdentity；ListBindingsByNode 与 C09-F08 ListNodeClients 已提供真实节点绑定/统计身份视图。不能再把身份 provider 写成不存在。
 
-C09-F08 返回 ClientID、Binding、XrayUserStatIdentity，不含 display/协议凭据，不读取最新节点状态，也不是跨 Draft/Client 的原子冻结快照。PM17 负责同次编译冻结与按实际 inbound/protocol 投影；需要补充 PM04 读接口时由 PM04 在自有路径提供，不能由 compiler 再读最新 Client 拼接。上述生产装配尚未实现。
+C09-F08 返回 ClientID、Binding、XrayUserStatIdentity，不含 display/协议凭据，不读取最新节点状态，也不是跨 Draft/Client 的原子冻结快照。PM17 负责同次编译冻结与按实际 inbound/protocol 投影；需要补充 PM04 读接口时由 PM04 在自有路径提供，不能由 compiler 再读最新 Client 拼接。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 明确现有 Get/List 直接使用 DB，外包 WithTx 不会加入同一事务。PM04 本片已提供 GetTx/ListBindingsByNodeTx 显式事务读取，签名见任务；PM17 拥有自身 Draft 纯读、一次短事务冻结及结束后的投影/编译，生产 consumer 尚未实现。
 
 ## 接口与任务证据
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM04/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
 本次输入来源的源码及接口证据见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)；原 repository/view 到 compiler 的最小验证见 [PM06 C17-F02](../PM06/workers/c17-f02-stable-identities.md)。该验证中的投影 helper 是测试示例，不是已交付生产 adapter。新任务使用PM路由模板冻结输入输出、允许路径与证据。
+
+## PM17 同事务消费示例
+
+本片 `GetTx(ctx, tx, clientID) (clients.GlobalClient,error)` 与
+`ListBindingsByNodeTx(ctx, tx, nodeID) ([]clients.NodeClientBinding,error)` 只读传入事务。
+PM17 自己提供 Draft 纯读函数；不能在该 callback 内调用会另开事务的 GetOrCreate。
+下面的 `readDraft` 是 PM17 待实现的纯读函数参数，示例不代表 C10-F06 已交付：
+
+```go
+func freeze(ctx context.Context, db *sql.DB, repo *storeclients.Repository,
+    readDraft func(context.Context, *sql.Tx, string) (drafts.Draft, error), nodeID string,
+) (drafts.Draft, []clients.NodeClientBinding, []clients.GlobalClient, error) {
+    var d drafts.Draft
+    var bindings []clients.NodeClientBinding
+    var globals []clients.GlobalClient
+    err := core.NewTransactor(db).WithTx(ctx, func(tx *sql.Tx) error {
+        var err error
+        d, err = readDraft(ctx, tx, nodeID)
+        if err != nil { return err }
+        bindings, err = repo.ListBindingsByNodeTx(ctx, tx, nodeID)
+        if err != nil { return err }
+        globals = make([]clients.GlobalClient, 0, len(bindings))
+        for _, b := range bindings {
+            g, err := repo.GetTx(ctx, tx, b.ClientID)
+            if err != nil { return err }
+            globals = append(globals, g)
+        }
+        return nil
+    })
+    if err != nil { return drafts.Draft{}, nil, nil, err }
+    return d, bindings, globals, nil
+}
+```
+
+成功返回后事务已结束；bindings 与 globals 同序，完整凭据/stat 保持原值，实际
+binding/inbound/protocol 的投影由 PM17 决定并传给既有 BuildNodeIR→CompileNode。
+任一读取或提交失败，示例丢弃全部输入。接口不生成身份、不做资格过滤、不复制 Draft SQL，
+C09-F08 view 继续只含 ClientID/Binding/stat。PM17 consumer 已在 [#1263 / PR #1264](https://github.com/wcyws/xui/pull/1264) 冻结，尚待实现；
+其 `docs/pm/PM17/workers/c10-f06-compile-preview.md` 与 README 由 PM17 自行更新。
