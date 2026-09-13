@@ -1,0 +1,535 @@
+function_id,pm,points,counted_implementation,evidence_method,source_paths,merged_pr_titles
+C00-F01,PM00,3,true,scoped declaration plus main history,internal/controller/app/config.go,645:[PM00][C00-F01] Load Controller configuration;641:[PM00][C00-F01/C00-F05/C00-F06] Freeze runnable Controller contract
+C00-F02,PM00,3,true,scoped declaration plus main history,internal/controller/app/database.go,135:[PM00][docs] Close C00-F02 correction lifecycle;134:[PM00][C00-F02] Enable SQLite foreign keys per pooled connection;133:docs: track active C00-F02 worker;51:PM00 C00-F02: open ready Controller database
+C00-F03,PM00,3,true,scoped declaration plus main history,internal/controller/app/migrations.go,144:docs: hand off after C00-F03 closeout;143:[PM00][docs] Close C00-F03 Nodes composition lifecycle;142:[PM00][C00-F03] Compose Nodes migration provider;141:docs: route active C00-F03 composition;79:[PM00][C00-F03] Run Controller migrations;77:docs: freeze C00-F03 migration composition
+C00-F04,PM00,2,true,scoped declaration plus main history,internal/controller/app/controller.go,620:[PM00][C00-F04] Make polling optional for Controller composition;334:[PM00][C02-F01+C00-F04] close merged Node composition delivery;328:[PM00][C02-F01+C00-F04] compose Node create route and real service;175:docs(supervisor): close C00-F04 lifecycle;174:[PM00][C00-F04] close post-merge documentation lifecycle;173:[PM00][C00-F04] build minimal real Controller composition;171:[Supervisor] close C00-F04 startup contract review;170:[Reviewer][C00-F04/C00-F05/C22-F01] freeze Controller startup seam
+C00-F05,PM00,3,true,scoped declaration plus main history,internal/controller/app/start_controller.go,658:[PM00][C00-F05/F06] close production consumer acceptance;654:[PM00][C00-F05/F06] embedded SPA and runnable Controller command;651:[PM00][C00-F05] Add HTTPS server and fixed transport coordinator;649:[PM00][C00-F05] Load Controller secret and TLS inputs;647:[PM00][C00-F05/C00-F06] Implement blocking StartController lifecycle;643:[Reviewer][C00-F05/C00-F06] Align active catalog startup lifecycle;641:[PM00][C00-F01/C00-F05/C00-F06] Freeze runnable Controller contract;632:[PM00][C00-F05/C00-F06] Add concrete net/http lifecycle server;170:[Reviewer][C00-F04/C00-F05/C22-F01] freeze Controller startup seam
+C00-F06,PM00,3,true,manual implementation mapping,internal/controller/app/start_controller.go;internal/controller/app/http_server.go,658:[PM00][C00-F05/F06] close production consumer acceptance;654:[PM00][C00-F05/F06] embedded SPA and runnable Controller command;647:[PM00][C00-F05/C00-F06] Implement blocking StartController lifecycle;643:[Reviewer][C00-F05/C00-F06] Align active catalog startup lifecycle;641:[PM00][C00-F01/C00-F05/C00-F06] Freeze runnable Controller contract;632:[PM00][C00-F05/C00-F06] Add concrete net/http lifecycle server
+C00-F07,PM00,2,false,not counted; no located implementation under this method,,
+C00-F08,PM00,3,false,not counted; no located implementation under this method,,
+C01-F01,PM00,2,true,scoped declaration plus main history,internal/controller/store/core/migrate.go,46:[PM00][C01-F01] Add Controller SQLite migration core
+C01-F02,PM00,2,true,scoped declaration plus main history,internal/controller/store/core/transactor.go,53:PM00 C01-F02: add the Controller transaction runner
+C01-F03,PM00,2,true,scoped declaration plus main history,internal/controller/store/core/backup.go,1043:docs: record C01-F03 controller backup;1042:[PM00][C01-F03] add consistent Controller DB backup
+C01-F04,PM00,8,false,not counted; no located implementation under this method,,
+C01-F05,PM00,2,true,scoped declaration plus main history,internal/controller/store/core/health.go,49:[PM00][C01-F05] add Controller SQLite health seam
+C01-F06,PM02,2,true,scoped declaration plus main history,internal/controller/store/nodes/repository.go,139:[PM02][C01-F06] Close merged lifecycle;138:[PM02][C01-F06] Implement NodeRepo.Create;137:docs: route active C01-F06 delivery;129:[Reviewer][PM02][C01-F06] Freeze Node persistence and credential FK contract
+C01-F07,PM02,2,true,scoped declaration plus main history,internal/controller/store/nodes/get.go,192:docs(pm02): close C01-F07 after PM recovery;191:[PM02][C01-F07] implement NodeRepo.Get
+C01-F08,PM02,2,true,scoped declaration plus main history,internal/controller/store/nodes/update.go,618:[PM02][C01-F08] Implement NodeRepo.Update
+C01-F09,PM02,2,true,scoped declaration plus main history,internal/controller/store/nodes/delete.go,424:[Supervisor] Record C01-F09 completion;421:[PM02][C01-F09] record post-merge closeout;413:[PM02][C01-F09] implement Node repository delete;402:[Supervisor] Record C14-F05 blocker and route C01-F09
+C01-F10,PM02,2,true,scoped declaration plus main history,internal/controller/store/nodes/list.go,183:docs(supervisor): close C01-F10 lifecycle;180:[PM02][C01-F10] post-merge docs closeout;179:[PM02][C01-F10] implement unfiltered NodeRepo.List
+C01-F11,PM04,2,true,scoped declaration plus main history,internal/controller/store/clients/repository.go,835:[Supervisor] hand off after C01-F11 closeout;834:[PM04][C01-F11] add client create provider;833:[PM04][C01-F11] close lifecycle documentation;832:[PM04][C01-F11] prepare Codex lifecycle
+C01-F12,PM04,2,true,scoped declaration plus main history,internal/controller/store/clients/get.go,844:[Supervisor] hand off after C01-F12 closeout;843:[PM04][C01-F12] implement ClientRepo.Get
+C01-F13,PM04,2,false,not counted; no located implementation under this method,,
+C01-F14,PM04,2,false,not counted; no located implementation under this method,,
+C01-F15,PM04,2,false,not counted; no located implementation under this method,,
+C01-F16,PM04,2,true,scoped declaration plus main history,internal/controller/store/clients/binding.go,839:[Supervisor] persist C01-F16 closeout and C01-F18 recovery;837:[PM04][C01-F16] Implement ClientRepo.UpsertBinding
+C01-F17,PM04,2,false,not counted; no located implementation under this method,,
+C01-F18,PM04,2,true,scoped declaration plus main history,internal/controller/store/clients/list.go,840:[PM04][C01-F18] list node client bindings;839:[Supervisor] persist C01-F16 closeout and C01-F18 recovery
+C01-F19,PM04,2,false,not counted; no located implementation under this method,,
+C01-F20,PM04,2,false,not counted; no located implementation under this method,,
+C01-F21,PM17,2,false,not counted; no located implementation under this method,,
+C01-F22,PM17,2,false,not counted; no located implementation under this method,,
+C01-F23,PM17,2,false,not counted; no located implementation under this method,,
+C01-F24,PM17,2,false,not counted; no located implementation under this method,,
+C01-F25,PM17,2,false,not counted; no located implementation under this method,,
+C01-F26,PM17,2,false,not counted; no located implementation under this method,,
+C01-F27,PM00,2,true,scoped declaration plus main history,internal/controller/store/tasks/repository.go,1061:[PM00][C01-F27] implement TaskRepo.Create
+C01-F28,PM00,2,true,scoped declaration plus main history,internal/controller/store/tasks/get.go,1065:[PM00][C01-F28] implement TaskRepo.Get
+C01-F29,PM00,2,true,scoped declaration plus main history,internal/controller/store/tasks/update_status.go,1070:[PM00][C01-F29] close stale Worker lifecycle docs;1069:[PM00][C01-F29] implement TaskRepo.UpdateStatus
+C01-F30,PM00,2,false,not counted; no located implementation under this method,,
+C01-F31,PM00,2,false,not counted; no located implementation under this method,,
+C01-F32,PM00,2,false,not counted; no located implementation under this method,,
+C01-F33,PM00,2,false,not counted; no located implementation under this method,,
+C01-F34,PM00,2,true,scoped declaration plus main history,internal/controller/store/tasks/list.go,1110:[PM00][C01-F34] Implement TaskRepo.List
+C01-F35,PM09,2,true,scoped declaration plus main history,internal/controller/store/snapshots/upsert.go,1150:[PM09][C01-F35/C01-F36] persist latest NodeSnapshot
+C01-F36,PM09,2,true,scoped declaration plus main history,internal/controller/store/snapshots/get.go,1150:[PM09][C01-F35/C01-F36] persist latest NodeSnapshot
+C01-F37,PM09,2,false,not counted; no located implementation under this method,,
+C01-F38,PM09,2,false,not counted; no located implementation under this method,,
+C01-F39,PM09,2,false,not counted; no located implementation under this method,,
+C01-F40,PM15,2,false,not counted; no located implementation under this method,,
+C01-F41,PM15,2,false,not counted; no located implementation under this method,,
+C01-F42,PM15,2,false,not counted; no located implementation under this method,,
+C01-F43,PM15,2,false,not counted; no located implementation under this method,,
+C01-F44,PM15,2,false,not counted; no located implementation under this method,,
+C01-F45,PM11,2,false,not counted; no located implementation under this method,,
+C01-F46,PM11,2,false,not counted; no located implementation under this method,,
+C01-F47,PM11,2,false,not counted; no located implementation under this method,,
+C01-F48,PM11,2,false,not counted; no located implementation under this method,,
+C01-F49,PM11,2,false,not counted; no located implementation under this method,,
+C01-F50,PM12,2,false,not counted; no located implementation under this method,,
+C01-F51,PM12,2,false,not counted; no located implementation under this method,,
+C01-F52,PM12,2,false,not counted; no located implementation under this method,,
+C01-F53,PM12,2,false,not counted; no located implementation under this method,,
+C01-F54,PM12,2,false,not counted; no located implementation under this method,,
+C01-F55,PM12,2,false,not counted; no located implementation under this method,,
+C01-F56,PM12,2,false,not counted; no located implementation under this method,,
+C01-F57,PM02,2,true,scoped declaration plus main history,internal/controller/store/credentials/repository.go,76:[PM02][C01-F57] Implement CredentialRepo.Create;74:[Reviewer][C01-F57] freeze next Wave 2 slice
+C01-F58,PM02,2,true,scoped declaration plus main history,internal/controller/store/credentials/get.go,82:[PM02] Implement C01-F58 CredentialRepo.Get;80:docs: select C01-F58 credential repository get
+C01-F59,PM02,2,true,scoped declaration plus main history,internal/controller/store/credentials/update.go,114:[PM02] close C01-F59 lifecycle;113:[PM02][C01-F59] add credential repository update
+C01-F60,PM02,2,true,scoped declaration plus main history,internal/controller/store/credentials/list.go,95:[PM02][C01-F60] implement CredentialRepo.List
+C01-F61,PM02,2,true,scoped declaration plus main history,internal/controller/store/credentials/delete.go,154:docs: hand off completed C01-F61 lifecycle;153:docs(pm02): close out C01-F61 delivery;151:[Reviewer][PM02][C01-F61] freeze real SQLite RESTRICT classifier;127:[PM02][C01-F61] Close post-merge lifecycle;126:[PM02][C01-F61] Delete credential repository rows
+C02-F01,PM00,3,true,manual implementation mapping,internal/controller/httpapi/router.go,334:[PM00][C02-F01+C00-F04] close merged Node composition delivery;328:[PM00][C02-F01+C00-F04] compose Node create route and real service;168:[Supervisor] close C02-F01 lifecycle;167:[PM00][C02-F01] close post-merge lifecycle;166:[PM00][C02-F01] build credential router and SPA composition
+C02-F02,PM00,3,true,scoped declaration plus main history,internal/controller/httpapi/common/decode.go,29:[PM00][C02-F02/C02-F03/C02-F04] HTTP common adapters
+C02-F03,PM00,3,true,scoped declaration plus main history,internal/controller/httpapi/common/response.go,29:[PM00][C02-F02/C02-F03/C02-F04] HTTP common adapters
+C02-F04,PM00,3,true,scoped declaration plus main history,internal/controller/httpapi/common/map.go,29:[PM00][C02-F02/C02-F03/C02-F04] HTTP common adapters
+C02-F05,PM00,3,false,not counted; no located implementation under this method,,
+C02-F06,PM00,3,false,not counted; no located implementation under this method,,
+C02-F07,PM00,3,false,not counted; no located implementation under this method,,
+C02-F08,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/nodes/handler.go,1006:[Supervisor] Refresh STATUS after C02-F08;1005:[PM02][C02-F08] expose persisted Node list through HTTP
+C02-F09,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/nodes/handler.go,319:docs: hand off completed C02-F09;318:[PM02][C02-F09] close merged delivery;316:docs: freeze Supervisor handoff at C02-F09;315:[PM02][C02-F09] add HandleCreateNode HTTP adapter
+C02-F10,PM02,3,false,not counted; no located implementation under this method,,
+C02-F11,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/nodes/handler.go,1133:docs(supervisor): close C02-F11 lifecycle;1132:[PM02][C02-F11] expose Node PATCH through production HTTP;1129:docs(supervisor): persist C02-F11 product decision gate
+C02-F12,PM02,3,false,not counted; no located implementation under this method,,
+C02-F13,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/nodes/handler.go,1000:[Supervisor] Refresh STATUS after C02-F13;999:[PM02][C02-F13] expose persisted Node SSH test API
+C02-F14,PM02,3,false,not counted; no located implementation under this method,,
+C02-F15,PM03,3,false,not counted; no located implementation under this method,,
+C02-F16,PM15,3,false,not counted; no located implementation under this method,,
+C02-F17,PM17,3,false,not counted; no located implementation under this method,,
+C02-F18,PM17,3,false,not counted; no located implementation under this method,,
+C02-F19,PM17,3,false,not counted; no located implementation under this method,,
+C02-F20,PM17,3,false,not counted; no located implementation under this method,,
+C02-F21,PM17,3,false,not counted; no located implementation under this method,,
+C02-F22,PM07,3,false,not counted; no located implementation under this method,,
+C02-F23,PM17,3,false,not counted; no located implementation under this method,,
+C02-F24,PM07,3,false,not counted; no located implementation under this method,,
+C02-F25,PM04,3,false,not counted; no located implementation under this method,,
+C02-F26,PM04,3,true,scoped declaration plus main history,internal/controller/httpapi/clients/handler.go,1059:[PM04][C02-F26] implement HandleCreateClient HTTP adapter
+C02-F27,PM04,3,true,scoped declaration plus main history,internal/controller/httpapi/clients/handler.go,1055:[PM04][C02-F27] implement GET client endpoint
+C02-F28,PM04,3,false,not counted; no located implementation under this method,,
+C02-F29,PM04,3,false,not counted; no located implementation under this method,,
+C02-F30,PM04,3,false,not counted; no located implementation under this method,,
+C02-F31,PM04,3,false,not counted; no located implementation under this method,,
+C02-F32,PM10,3,false,not counted; no located implementation under this method,,
+C02-F33,PM07,3,false,not counted; no located implementation under this method,,
+C02-F34,PM07,3,false,not counted; no located implementation under this method,,
+C02-F37,PM10,3,false,not counted; no located implementation under this method,,
+C02-F38,PM10,3,false,not counted; no located implementation under this method,,
+C02-F40,PM10,3,false,not counted; no located implementation under this method,,
+C02-F41,PM11,3,false,not counted; no located implementation under this method,,
+C02-F42,PM11,3,false,not counted; no located implementation under this method,,
+C02-F43,PM11,3,false,not counted; no located implementation under this method,,
+C02-F44,PM11,3,false,not counted; no located implementation under this method,,
+C02-F45,PM11,3,false,not counted; no located implementation under this method,,
+C02-F46,PM12,3,false,not counted; no located implementation under this method,,
+C02-F47,PM12,3,false,not counted; no located implementation under this method,,
+C02-F48,PM12,3,false,not counted; no located implementation under this method,,
+C02-F49,PM13,3,false,not counted; no located implementation under this method,,
+C02-F50,PM13,3,true,scoped declaration plus main history,internal/controller/httpapi/systemops/handler.go,1093:[PM13][C02-F50] expose available kernels over HTTP
+C02-F51,PM13,3,false,not counted; no located implementation under this method,,
+C02-F52,PM13,3,false,not counted; no located implementation under this method,,
+C02-F53,PM13,3,false,not counted; no located implementation under this method,,
+C02-F54,PM14,3,false,not counted; no located implementation under this method,,
+C02-F55,PM15,3,false,not counted; no located implementation under this method,,
+C02-F56,PM00,3,true,scoped declaration plus main history,internal/controller/httpapi/tasks/handler.go,1107:[PM00][C02-F56] expose persisted Task read API
+C02-F57,PM00,3,false,not counted; no located implementation under this method,,
+C02-F58,PM09,3,true,scoped declaration plus main history,internal/controller/httpapi/dashboard/handler.go,
+C02-F59,PM15,3,false,not counted; no located implementation under this method,,
+C02-F60,PM15,3,false,not counted; no located implementation under this method,,
+C02-F61,PM15,3,false,not counted; no located implementation under this method,,
+C02-F62,PM15,3,false,not counted; no located implementation under this method,,
+C02-F63,PM15,3,false,not counted; no located implementation under this method,,
+C02-F64,PM15,3,false,not counted; no located implementation under this method,,
+C02-F65,PM12,3,false,not counted; no located implementation under this method,,
+C02-F66,PM12,3,false,not counted; no located implementation under this method,,
+C02-F67,PM12,3,false,not counted; no located implementation under this method,,
+C02-F68,PM12,3,false,not counted; no located implementation under this method,,
+C02-F69,PM12,3,false,not counted; no located implementation under this method,,
+C02-F70,PM12,3,false,not counted; no located implementation under this method,,
+C02-F71,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/credentials/handler.go,103:[PM02][C02-F71] close post-merge tracking
+C02-F72,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/credentials/handler.go,111:docs(pm02): close C02-F72 lifecycle
+C02-F73,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/credentials/handler.go,93:[PM02][C02-F73] add credential GET handler;91:docs: resolve C02-F73 GET call edge
+C02-F74,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/credentials/handler.go,124:[PM02][C02-F74] close post-merge lifecycle;123:[PM02][C02-F74] Implement HandleUpdateCredential HTTP adapter;121:[Reviewer][C02-F74] freeze HandleUpdateCredential contract
+C02-F75,PM02,3,true,scoped declaration plus main history,internal/controller/httpapi/credentials/handler.go,164:docs: close C02-F75 supervisor state;163:[PM02][C02-F75] close out merged delete handler;162:[PM02][C02-F75] Add credential delete HTTP handler;160:[Reviewer][PM02][C02-F75] freeze bodyless delete credential HTTP contract
+C02-F76,PM00,3,true,scoped declaration plus main history,internal/controller/httpapi/tasks/handler.go,1122:docs(supervisor): close C02-F76 task list API;1121:[PM00][C02-F76] expose generic Task list HTTP API;1119:[Reviewer][C02-F76] assign generic Task-list transport catalog
+C03-F01,PM02,3,true,scoped declaration plus main history,internal/controller/nodes/create.go,313:[PM02][C03-F01] close out merged delivery;312:[PM02][C03-F01] implement CreateNode service
+C03-F02,PM02,3,true,scoped declaration plus main history,internal/controller/nodes/update.go,1127:docs(supervisor): close C03-F02 node update;1126:[PM02][C03-F02] implement UpdateNode service seam
+C03-F03,PM02,3,false,not counted; no located implementation under this method,,
+C03-F04,PM02,3,false,not counted; no located implementation under this method,,
+C03-F05,PM02,3,true,scoped declaration plus main history,internal/controller/nodes/list.go,1003:[Supervisor] Refresh STATUS after C03-F05;1002:[PM02][C03-F05] implement ListNodes provider
+C03-F06,PM02,3,true,scoped declaration plus main history,internal/controller/nodes/test_ssh.go,997:[Supervisor] Refresh STATUS after C03-F06;996:[PM02][C03-F06] test persisted Node SSH readiness
+C03-F07,PM02,3,false,not counted; no located implementation under this method,,
+C03-F08,PM02,3,false,not counted; no located implementation under this method,,
+C03-F09,PM02,3,false,not counted; no located implementation under this method,,
+C03-F10,PM02,3,false,not counted; no located implementation under this method,,
+C04-F01,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/create.go,108:docs(pm02): close C04-F01 lifecycle;107:feat(pm02): implement C04-F01 CreateCredential;105:docs: freeze C04-F01 create credential contract
+C04-F02,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/update.go,119:[PM02][C04-F02] close post-merge lifecycle;118:[PM02][C04-F02] Implement UpdateCredential service;116:[Reviewer][C04-F02] freeze UpdateCredential contract and active edge
+C04-F03,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/delete.go,158:[Supervisor] close C04-F03 delivery state;157:[PM02][C04-F03] close out DeleteCredential delivery;156:[PM02][C04-F03] add DeleteCredential service
+C04-F04,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/resolve_auth.go,83:docs: select C04-F04 as next Wave 2 slice
+C04-F05,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/view.go,88:[PM02][C04-F05] Add masked credential public view;86:docs: freeze C04-F05 MaskCredential stage slice
+C04-F06,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/codec.go,40:[PM02][C04-F06/C04-F07] implement SecretCodec Encode/Decode
+C04-F07,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/codec.go,40:[PM02][C04-F06/C04-F07] implement SecretCodec Encode/Decode
+C04-F08,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/reader.go,90:[PM02][C04-F08] implement GetCredential masked read service
+C04-F09,PM02,3,true,scoped declaration plus main history,internal/controller/credentials/list.go,100:[PM02][C04-F09] close post-merge domain tracking;98:[PM02][C04-F09] implement ListCredentials service;96:docs: correct C04-F09 mask projection edge
+C05-F01,PM03,3,true,scoped declaration plus main history,internal/controller/sshtransport/dial.go,187:docs(supervisor): close C05-F01 globally;186:[PM03][C05-F01] record merged SSH Dial closeout;185:[PM03][C05-F01] Implement SSH Dial transport;182:[Reviewer][C05-F01] freeze SSH Dial transport contract
+C05-F02,PM03,3,true,scoped declaration plus main history,internal/controller/sshtransport/manager.go,"979:[Supervisor] refresh STATUS after C05-F02;978:[PM03][C05-F02] build authenticated SSH connection pool;975:[PM00][C05-F02-HOST-KEY-PROVIDER] align controller migration test with 2005;973:[PM02][C05-F02-HOST-KEY-PROVIDER] persist SSH host-key trust by Node;266:docs(supervisor): record C05-F02 mainline review start;189:[Reviewer][C05-F02] freeze production node, trust, and pool seams"
+C05-F03,PM03,3,true,scoped declaration plus main history,internal/controller/sshtransport/manager.go,295:[PM03][C05-F03] Close post-merge lifecycle;294:[PM03][C05-F03] Evict cached SSH connection by Node ID;267:docs(reviewer): freeze C05-F03 as next SSH lifecycle leaf
+C05-F04,PM03,3,true,scoped declaration plus main history,internal/controller/sshtransport/run.go,982:[Supervisor] refresh STATUS after C05-F04;981:[PM03][C05-F04] execute remote command through authenticated SSH pool
+C05-F05,PM03,4,true,scoped declaration plus main history,internal/controller/sshtransport/run_stream.go,988:[Supervisor] refresh status after C05-F05;987:[PM03][C05-F05] stream remote command output
+C05-F06,PM03,3,true,scoped declaration plus main history,internal/controller/sshtransport/upload.go,1022:docs(status): record C05-F06 closeout;1021:[PM03][C05-F06] upload files over pooled SSH via SFTP;1019:docs(status): record C11 blocker and C05-F06 selection
+C05-F07,PM03,3,true,scoped declaration plus main history,internal/controller/sshtransport/download.go,1040:docs: record C05-F07 SFTP download;1039:[PM03][C05-F07] download remote file through pooled SFTP
+C05-F08,PM03,3,false,not counted; no located implementation under this method,,
+C05-F09,PM03,3,false,not counted; no located implementation under this method,,
+C05-F10,PM03,3,false,not counted; no located implementation under this method,,
+C06-F01,PM00,3,true,scoped declaration plus main history,internal/controller/tasks/create.go,1063:[PM00][C06-F01] implement CreateTask
+C06-F02,PM00,3,true,scoped declaration plus main history,internal/controller/tasks/registry.go,1099:[Supervisor] record C06-F02 task registry;1098:[PM00][C06-F02] register task handlers
+C06-F03,PM00,3,true,scoped declaration plus main history,internal/controller/tasks/run.go,1102:[Supervisor] record C06-F03 task runner;1101:[PM00][C06-F03] run queued task through registered handler
+C06-F04,PM00,3,false,not counted; no located implementation under this method,,
+C06-F05,PM00,3,false,not counted; no located implementation under this method,,
+C06-F06,PM00,3,false,not counted; no located implementation under this method,,
+C06-F07,PM00,3,false,not counted; no located implementation under this method,,
+C06-F08,PM00,3,true,scoped declaration plus main history,internal/controller/tasks/retry.go,1166:[Supervisor] close C06-F08 lifecycle;1165:[PM00][C06-F08] implement RetryTask;1163:[Supervisor] persist C06-F08 dispatch
+C06-F09,PM00,3,true,scoped declaration plus main history,internal/controller/tasks/list.go,1112:[PM00][C06-F09] Implement ListTasks service seam
+C06-F10,PM00,3,true,scoped declaration plus main history,internal/controller/tasks/get.go,1105:[Supervisor] record C06-F10 task reader;1104:[PM00][C06-F10] add GetTask service
+C07-F01,PM03,2,false,not counted; no located implementation under this method,,
+C07-F02,PM03,3,true,scoped declaration plus main history,internal/controller/bootstrap/environment.go,985:docs(status): record C07-F02 closeout;984:[PM03][C07-F02] Probe bootstrap environment
+C07-F03,PM03,3,false,not counted; no located implementation under this method,,1023:docs(product): record C07-F03 artifact contract blocker
+C07-F04,PM03,3,true,scoped declaration plus main history,internal/controller/bootstrap/layout.go,991:[Supervisor] refresh status after C07-F04;990:[PM03][C07-F04] install current Node layout
+C07-F05,PM03,3,false,not counted; no located implementation under this method,,
+C07-F06,PM03,3,true,scoped declaration plus main history,internal/controller/bootstrap/node_state.go,994:docs: refresh status after C07-F06;993:[PM03][C07-F06] initialize Node state through xnode init
+C07-F07,PM03,3,false,not counted; no located implementation under this method,,
+C07-F08,PM03,3,false,not counted; no located implementation under this method,,
+C07-F09,PM03,8,false,not counted; no located implementation under this method,,
+C08-F01,PM15,3,false,not counted; no located implementation under this method,,
+C08-F02,PM15,3,false,not counted; no located implementation under this method,,
+C08-F03,PM15,3,false,not counted; no located implementation under this method,,
+C08-F04,PM15,3,false,not counted; no located implementation under this method,,
+C08-F05,PM15,3,false,not counted; no located implementation under this method,,
+C08-F06,PM15,3,false,not counted; no located implementation under this method,,
+C08-F07,PM15,3,false,not counted; no located implementation under this method,,
+C08-F08,PM15,3,false,not counted; no located implementation under this method,,
+C08-F09,PM15,2,false,not counted; no located implementation under this method,,
+C08-F10,PM15,3,false,not counted; no located implementation under this method,,
+C08-F11,PM15,3,false,not counted; no located implementation under this method,,
+C09-F01,PM04,3,true,scoped declaration plus main history,internal/controller/clients/create_client.go,1057:[PM04][C09-F01] implement CreateClient service
+C09-F02,PM04,3,false,not counted; no located implementation under this method,,
+C09-F03,PM04,3,false,not counted; no located implementation under this method,,
+C09-F04,PM04,3,false,not counted; no located implementation under this method,,
+C09-F05,PM04,3,false,not counted; no located implementation under this method,,
+C09-F06,PM04,3,false,not counted; no located implementation under this method,,
+C09-F07,PM04,3,false,not counted; no located implementation under this method,,
+C09-F08,PM04,3,true,scoped declaration plus main history,internal/controller/clients/list_node_clients.go,848:[Supervisor] advance current after C09-F08;847:[PM04][Docs] correct C09-F08 durable closeout;846:[PM04][C09-F08] implement ListNodeClients;841:[Reviewer][C09-F08] freeze GlobalClient read provider contract
+C09-F09,PM04,3,false,not counted; no located implementation under this method,,
+C09-F10,PM04,3,false,not counted; no located implementation under this method,,
+C09-F11,PM04,3,true,scoped declaration plus main history,internal/controller/clients/get_client.go,1053:[PM04][C09-F11] implement GetClient
+C09-F12,PM04,3,false,not counted; no located implementation under this method,,
+C10-F01,PM17,3,false,not counted; no located implementation under this method,,
+C10-F02,PM17,3,false,not counted; no located implementation under this method,,
+C10-F03,PM17,3,false,not counted; no located implementation under this method,,
+C10-F04,PM17,3,false,not counted; no located implementation under this method,,
+C10-F05,PM17,2,false,not counted; no located implementation under this method,,
+C10-F06,PM17,5,false,not counted; no located implementation under this method,,
+C10-F07,PM17,3,false,not counted; no located implementation under this method,,
+C10-F08,PM17,4,false,not counted; no located implementation under this method,,
+C10-F09,PM17,3,false,not counted; no located implementation under this method,,
+C10-F10,PM17,3,false,not counted; no located implementation under this method,,
+C10-F11,PM17,3,false,not counted; no located implementation under this method,,
+C11-F01,PM05,2,true,scoped declaration plus main history,internal/xraymodel/ir/normalize.go,30:[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+C11-F02,PM05,3,true,scoped declaration plus main history,internal/xraymodel/ir/resolve.go,30:[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+C11-F03,PM05,2,true,scoped declaration plus main history,internal/xraymodel/ir/validate.go,30:[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+C11-F04,PM05,5,false,not counted; no located implementation under this method,,
+C11-F05,PM05,2,true,scoped declaration plus main history,internal/xraymodel/ir/fingerprint.go,30:[PM05][C11-F01/F02/F03/F05] Neutral IR foundation
+C11-F06,PM05,3,false,not counted; no located implementation under this method,,
+C11-F07,PM05,2,true,scoped declaration plus main history,internal/xraymodel/ir/merge_raw_patch.go,1226:[PM05/C11-F07] Implement RFC 7396 MergeRawPatch
+C12-F01,PM05,3,false,not counted; no located implementation under this method,,
+C12-F02,PM05,3,false,not counted; no located implementation under this method,,
+C12-F03,PM05,3,false,not counted; no located implementation under this method,,
+C12-F04,PM05,3,false,not counted; no located implementation under this method,,
+C12-F05,PM05,3,false,not counted; no located implementation under this method,,
+C12-F06,PM05,3,false,not counted; no located implementation under this method,,
+C12-F08,PM05,2,true,scoped declaration plus main history,internal/xraymodel/inbound/inbound.go,862:docs(pm05): close C12-F08 lifecycle;861:[PM05][C12-F08] validate inbound protocol transport security combinations
+C12-F09,PM05,2,true,scoped declaration plus main history,internal/xraymodel/inbound/vless.go,1072:[PM05][C12-F09/C12-F10] carry advanced stream config in inbound IR;865:[PM05][C12-F09] close lifecycle documentation;864:[PM05][C12-F09] build typed VLESS inbound IR
+C12-F10,PM05,2,true,scoped declaration plus main history,internal/xraymodel/inbound/hysteria2.go,1072:[PM05][C12-F09/C12-F10] carry advanced stream config in inbound IR;868:[PM05][C12-F10] record lifecycle closeout;867:[PM05][C12-F10] build Hysteria2 inbound IR
+C13-F01,PM05,3,false,not counted; no located implementation under this method,,
+C13-F02,PM05,3,false,not counted; no located implementation under this method,,
+C13-F03,PM05,3,false,not counted; no located implementation under this method,,
+C13-F04,PM05,3,false,not counted; no located implementation under this method,,
+C13-F05,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/freedom.go,1088:[PM05][C13-F05-F11] carry typed outbound compiler inputs;918:docs: close C13-F05 lifecycle;917:[PM05][C13-F05] close lifecycle;916:[PM05][C13-F05] build Freedom outbound IR;914:docs: select C13-F05 next
+C13-F06,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/vless.go,1018:docs(status): record C13-F06 closeout;1017:[PM05][C13-F06] build VLESS outbound IR
+C13-F07,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/hysteria2.go,937:docs: prepare Supervisor handoff after C13-F07;936:docs: close C13-F07 supervisor lifecycle;935:[PM05][Docs] close C13-F07 lifecycle;934:[PM05][C13-F07] build Hysteria2 outbound IR;932:docs: record C13-F07 reviewer selection
+C13-F08,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/wireguard.go,941:[Supervisor] close C13-F08 and start C13-F09;940:[PM05][C13-F08] build WireGuard outbound IR;938:[Supervisor] record takeover and C13-F08 start
+C13-F09,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/socks.go,944:[Supervisor] close C13-F09 and start C13-F10;943:[PM05][C13-F09] build typed SOCKS outbound IR;941:[Supervisor] close C13-F08 and start C13-F09
+C13-F10,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/http.go,947:[Supervisor] close C13-F10 and start C16-F09;946:[PM05][C13-F10] Build HTTP outbound IR;944:[Supervisor] close C13-F09 and start C13-F10
+C13-F11,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/blackhole.go,1088:[PM05][C13-F05-F11] carry typed outbound compiler inputs;923:docs: hand off after C13-F11;922:[PM05][C13-F11] close lifecycle;921:[PM05][C13-F11] build Blackhole outbound IR;919:docs: select C13-F11 next
+C13-F12,PM05,2,true,scoped declaration plus main history,internal/xraymodel/outbound/outbound.go,913:docs: close C13-F12 lifecycle;912:[PM05][C13-F12] close lifecycle;911:[PM05][C13-F12] validate outbound combinations;909:docs: close C16-F05 and select C13-F12
+C14-F01,PM06,3,true,scoped declaration plus main history,internal/xraymodel/transport/transport.go,302:docs(supervisor): record C14-F01 delivery;301:docs(pm06): close C14-F01 lifecycle;300:[C14-F01] CreateTransport(kind)
+C14-F02,PM06,3,false,not counted; no located implementation under this method,,303:docs(supervisor): record C14-F02 contract blocker
+C14-F03,PM06,2,true,scoped declaration plus main history,internal/xraymodel/transport/validation.go,"379:docs(supervisor): record C14-F03 delivery;378:docs(pm06): close C14-F03 lifecycle;338:[PM06][C14-F03] Implement ValidateTransport(kind, config)"
+C14-F04,PM06,2,true,scoped declaration plus main history,internal/xraymodel/transport/raw.go,880:[Supervisor][Docs] record C14-F04 closeout;879:[PM06][C14-F04] RenderRawSettings typed RAW transport
+C14-F05,PM06,4,true,scoped declaration plus main history,internal/xraymodel/transport/xhttp.go,871:[PM06][C14-F05] close lifecycle;870:[PM06][C14-F05] Render typed XHTTP settings;402:[Supervisor] Record C14-F05 blocker and route C01-F09;395:[Supervisor] Record live gate and C14-F05 preflight route
+C14-F06,PM06,2,true,scoped declaration plus main history,internal/xraymodel/transport/websocket.go,885:[Supervisor][Docs] record C14-F06 closeout;884:[PM06][Docs] close C14-F06 lifecycle;883:[PM06][C14-F06] render WebSocket transport settings;881:[Supervisor][Docs] select C14-F06 next
+C14-F07,PM06,2,true,scoped declaration plus main history,internal/xraymodel/transport/grpc.go,891:docs: record C14-F07 supervisor closeout;890:[PM06][C14-F07] Render typed gRPC settings;888:[Product][C14-F07] choose full gRPC surface;887:[Supervisor][Docs] record C14-F07 product decision
+C14-F08,PM06,2,true,scoped declaration plus main history,internal/xraymodel/transport/hysteria.go,877:[Supervisor][Docs] prepare handoff after C14-F08;876:[Supervisor][Docs] record C14-F08 closeout;875:[PM06][C14-F08] close lifecycle records;874:[PM06][C14-F08] render Hysteria transport settings
+C14-F09,PM06,3,false,not counted; no located implementation under this method,,
+C15-F01,PM06,3,true,scoped declaration plus main history,internal/xraymodel/security/security.go,859:docs(pm06): close C15-F01 lifecycle;858:[PM06][C15-F01] add typed security constructor;304:docs(supervisor): record C15-F01 contract blocker
+C15-F02,PM06,2,true,scoped declaration plus main history,internal/xraymodel/security/validation.go,896:docs: record C15-F02 supervisor closeout;895:[PM06][C15-F02] close lifecycle documentation;894:[PM06][C15-F02] validate security combinations
+C15-F03,PM06,2,true,scoped declaration plus main history,internal/xraymodel/security/tls.go,1051:[PM06][C15-F03] render typed TLS settings;1049:[Reviewer] Correct decision-gate drift and select C15-F03
+C15-F04,PM06,2,true,scoped declaration plus main history,internal/xraymodel/security/reality.go,900:docs: record C15-F04 supervisor closeout;899:docs(pm06): close C15-F04 lifecycle;898:[PM06][C15-F04] render typed REALITY settings by side
+C15-F05,PM06,3,false,not counted; no located implementation under this method,,
+C15-F06,PM06,3,true,scoped declaration plus main history,internal/xraymodel/security/reality_short_id.go,307:docs(pm06): close out C15-F06 lifecycle;306:security: generate REALITY short IDs (C15-F06)
+C15-F07,PM06,3,false,not counted; no located implementation under this method,,
+C15-F08,PM06,2,true,scoped declaration plus main history,internal/xraymodel/security/vless.go,904:docs: confirm C15-F08 successor takeover;903:docs: record C15-F08 Supervisor handoff;902:[PM06][C15-F08] render VLESS encryption fields
+C16-F01,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/sockopt.go,967:[PM06][C16-F01] normalize typed Sockopt configuration
+C16-F02,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/sockopt.go,969:[PM06][C16-F02] Validate typed Sockopt configuration
+C16-F03,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/sockopt_render.go,971:[PM06][C16-F03] render typed Sockopt JSON
+C16-F04,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/happy_eyeballs.go,965:[PM06][C16-F04] close lifecycle and register call edge;964:[PM06][C16-F04] normalize Happy Eyeballs defaults
+C16-F05,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/finalmask.go,909:docs: close C16-F05 and select C13-F12;908:[PM06][C16-F05] close lifecycle;907:[PM06][C16-F05] validate typed FinalMask configuration;905:docs: record C16-F05 dispatch decision
+C16-F06,PM06,4,true,scoped declaration plus main history,internal/xraymodel/advanced/finalmask_render.go,931:docs: close C16-F06 supervisor lifecycle;930:[PM06][C16-F06] close lifecycle records;929:[PM06][C16-F06] render typed FinalMask JSON;927:docs: record C16-F06 reviewer selection
+C16-F07,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/xmux.go,957:[Supervisor] record C16-F07 closeout and pause;954:[PM06][C16-F07] close lifecycle records;953:[PM06][C16-F07] validate typed XMUX configuration;951:[Reviewer] correct C16-F09 caller and select C16-F07
+C16-F08,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/xmux_render.go,962:[PM06][C16-F08] close lifecycle;960:[PM06][C16-F08] Render XMUX configuration
+C16-F09,PM06,2,true,scoped declaration plus main history,internal/xraymodel/advanced/mux_render.go,951:[Reviewer] correct C16-F09 caller and select C16-F07;950:[Supervisor] prepare handoff after C16-F09;949:[PM06][C16-F09] render typed Mux and XUDP JSON;947:[Supervisor] close C13-F10 and start C16-F09
+C16-F10,PM06,3,false,not counted; no located implementation under this method,,
+C17-F01,PM06,5,false,not counted; no located implementation under this method,,
+C17-F02,PM06,4,true,scoped declaration plus main history,internal/xraymodel/compiler/inbounds.go,1212:[PM06][C17-F02] Compile persisted stable identities with exact inbound mappings;1074:[PM06][C17-F02] compile typed inbound JSON
+C17-F03,PM06,4,true,scoped declaration plus main history,internal/xraymodel/compiler/outbounds.go,1089:docs(supervisor): persist C17-F03 handoff state;1086:[PM06][C17-F03] compile typed outbound JSON
+C17-F04,PM06,4,true,scoped declaration plus main history,internal/xraymodel/compiler/minimal_routing.go,856:docs(pm06): close C17-F04 lifecycle;855:[PM06][C17-F04] Compile minimal routing
+C17-F05,PM06,4,true,scoped declaration plus main history,internal/xraymodel/compiler/policy_stats.go,1162:docs(supervisor): resume and hand off after C17-F05;1161:docs(supervisor): pause after C17-F05 closeout;1160:[PM06][C17-F05] compile fixed P0 policy stats;1158:docs(supervisor): hand off C17-F05 selection
+C17-F06,PM06,4,true,scoped declaration plus main history,internal/xraymodel/compiler/local_api.go,1216:[PM06][C17-F06] Compile explicit local Core API fragments
+C17-F07,PM06,3,true,scoped declaration plus main history,internal/xraymodel/compiler/apply_raw_patch.go,1228:[PM06][C17-F07] Apply raw patch with final required-field validation
+C17-F08,PM06,2,true,scoped declaration plus main history,internal/xraymodel/compiler/canonical_json.go,853:[PM06][Docs] close C17-F08 lifecycle;852:[PM06][C17-F08] Render canonical JSON
+C17-F09,PM06,8,false,not counted; no located implementation under this method,,
+C17-F10,PM06,4,false,not counted; no located implementation under this method,,
+C18-F01,PM07,3,false,not counted; no located implementation under this method,,
+C18-F02,PM07,3,false,not counted; no located implementation under this method,,
+C18-F03,PM07,3,false,not counted; no located implementation under this method,,
+C18-F04,PM07,3,false,not counted; no located implementation under this method,,
+C18-F07,PM07,3,false,not counted; no located implementation under this method,,
+C18-F08,PM07,3,false,not counted; no located implementation under this method,,
+C19-F01,PM07,3,false,not counted; no located implementation under this method,,
+C19-F02,PM07,8,false,not counted; no located implementation under this method,,
+C19-F03,PM07,5,false,not counted; no located implementation under this method,,
+C19-F04,PM07,8,false,not counted; no located implementation under this method,,
+C19-F05,PM07,3,false,not counted; no located implementation under this method,,
+C19-F06,PM07,3,false,not counted; no located implementation under this method,,
+C19-F07,PM07,3,false,not counted; no located implementation under this method,,
+C19-F08,PM07,3,false,not counted; no located implementation under this method,,
+C20-F01,PM11,3,false,not counted; no located implementation under this method,,
+C20-F02,PM11,2,false,not counted; no located implementation under this method,,
+C20-F03,PM11,3,false,not counted; no located implementation under this method,,
+C20-F04,PM11,3,false,not counted; no located implementation under this method,,
+C20-F05,PM11,3,false,not counted; no located implementation under this method,,
+C20-F06,PM11,3,false,not counted; no located implementation under this method,,
+C20-F07,PM11,3,false,not counted; no located implementation under this method,,
+C20-F08,PM11,3,false,not counted; no located implementation under this method,,
+C20-F09,PM11,2,false,not counted; no located implementation under this method,,
+C20-F10,PM11,2,false,not counted; no located implementation under this method,,
+C20-F11,PM11,3,false,not counted; no located implementation under this method,,
+C20-F12,PM11,3,false,not counted; no located implementation under this method,,
+C20-F13,PM11,5,false,not counted; no located implementation under this method,,
+C21-F01,PM12,3,false,not counted; no located implementation under this method,,
+C21-F02,PM12,3,false,not counted; no located implementation under this method,,
+C21-F03,PM12,3,false,not counted; no located implementation under this method,,
+C21-F04,PM12,3,false,not counted; no located implementation under this method,,
+C21-F05,PM12,3,false,not counted; no located implementation under this method,,
+C21-F06,PM12,3,false,not counted; no located implementation under this method,,
+C21-F07,PM12,3,false,not counted; no located implementation under this method,,
+C21-F08,PM12,3,false,not counted; no located implementation under this method,,
+C21-F09,PM12,3,false,not counted; no located implementation under this method,,
+C21-F10,PM12,3,false,not counted; no located implementation under this method,,
+C21-F11,PM12,2,false,not counted; no located implementation under this method,,
+C21-F12,PM12,3,false,not counted; no located implementation under this method,,
+C21-F13,PM12,3,false,not counted; no located implementation under this method,,
+C21-F14,PM12,3,false,not counted; no located implementation under this method,,
+C22-F01,PM09,3,false,not counted; no located implementation under this method,,622:[PM09][C22-F01] Freeze polling provider availability contract;177:[Reviewer][C22-F01] freeze real dependency and snapshot seams;170:[Reviewer][C00-F04/C00-F05/C22-F01] freeze Controller startup seam
+C22-F02,PM09,3,false,not counted; no located implementation under this method,,
+C22-F03,PM09,2,false,not counted; no located implementation under this method,,
+C22-F04,PM09,3,false,not counted; no located implementation under this method,,
+C22-F05,PM09,2,false,not counted; no located implementation under this method,,
+C22-F06,PM09,3,false,not counted; no located implementation under this method,,
+C22-F07,PM09,3,false,not counted; no located implementation under this method,,
+C22-F08,PM09,3,false,not counted; no located implementation under this method,,
+C23-F01,PM10,3,false,not counted; no located implementation under this method,,
+C23-F03,PM10,3,false,not counted; no located implementation under this method,,
+C23-F04,PM10,3,false,not counted; no located implementation under this method,,
+C23-F05,PM10,3,false,not counted; no located implementation under this method,,
+C23-F06,PM10,3,false,not counted; no located implementation under this method,,
+C23-F08,PM10,3,false,not counted; no located implementation under this method,,
+C23-F09,PM10,2,false,not counted; no located implementation under this method,,
+C23-F10,PM10,2,false,not counted; no located implementation under this method,,
+C23-F11,PM10,3,false,not counted; no located implementation under this method,,
+C23-F12,PM10,3,false,not counted; no located implementation under this method,,
+C24-F01,PM15,2,false,not counted; no located implementation under this method,,
+C24-F02,PM15,2,false,not counted; no located implementation under this method,,
+C24-F03,PM15,2,false,not counted; no located implementation under this method,,
+C24-F04,PM15,3,false,not counted; no located implementation under this method,,
+C24-F05,PM15,3,false,not counted; no located implementation under this method,,
+C24-F06,PM15,3,false,not counted; no located implementation under this method,,
+C24-F07,PM15,3,false,not counted; no located implementation under this method,,
+C24-F08,PM15,2,false,not counted; no located implementation under this method,,
+C24-F09,PM15,5,false,not counted; no located implementation under this method,,
+C25-F01,PM13,3,true,scoped declaration plus main history,internal/controller/systemops/system_info.go,1079:docs(status): record C25-F01 delivery;1078:[PM13][C25-F01] implement GetSystemInfo
+C25-F02,PM13,3,false,not counted; no located implementation under this method,,
+C25-F03,PM13,3,false,not counted; no located implementation under this method,,
+C25-F04,PM13,3,true,scoped declaration plus main history,internal/controller/systemops/kernel_list.go,1091:[PM13][C25-F04] list available Debian kernels
+C25-F05,PM13,3,false,not counted; no located implementation under this method,,
+C25-F06,PM13,3,false,not counted; no located implementation under this method,,
+C25-F07,PM13,3,false,not counted; no located implementation under this method,,
+C25-F08,PM13,3,false,not counted; no located implementation under this method,,
+C25-F09,PM13,3,false,not counted; no located implementation under this method,,
+C25-F10,PM13,3,false,not counted; no located implementation under this method,,
+C25-F11,PM13,3,false,not counted; no located implementation under this method,,
+C26-F01,PM14,8,false,not counted; no located implementation under this method,,
+C26-F02,PM14,8,false,not counted; no located implementation under this method,,
+C26-F03,PM14,8,false,not counted; no located implementation under this method,,
+C26-F04,PM14,8,false,not counted; no located implementation under this method,,
+C26-F05,PM14,8,false,not counted; no located implementation under this method,,
+C26-F06,PM14,8,false,not counted; no located implementation under this method,,
+C26-F07,PM14,3,false,not counted; no located implementation under this method,,
+C26-F08,PM14,8,false,not counted; no located implementation under this method,,
+C26-F09,PM14,8,false,not counted; no located implementation under this method,,
+C27-F01,PM14,3,true,scoped declaration plus main history,internal/controller/backup/backup.go,1084:docs(status): record C27-F01 delivery;1083:[PM14][C27-F01] build Controller backup artifact
+C27-F02,PM14,8,false,not counted; no located implementation under this method,,
+C27-F03,PM14,3,false,not counted; no located implementation under this method,,
+C27-F04,PM14,3,false,not counted; no located implementation under this method,,
+C27-F05,PM14,3,false,not counted; no located implementation under this method,,
+C27-F06,PM14,3,false,not counted; no located implementation under this method,,
+C28-F01,PM09,3,true,scoped declaration plus main history,internal/controller/dashboard/persisted_summary_reader.go,1156:[PM00][C28-F01] register Snapshot migration and production composition;1153:[PM09][C28-F01] concrete persisted Dashboard readiness reader
+C28-F02,PM09,3,false,not counted; no located implementation under this method,,
+C28-F03,PM09,3,false,not counted; no located implementation under this method,,
+C28-F04,PM09,3,true,scoped declaration plus main history,internal/controller/dashboard/recent_tasks.go,1116:docs(supervisor): close C28-F04 lifecycle;1115:[PM09][C28-F04] Implement GetRecentTasks dashboard service leaf;1113:docs(supervisor): persist C28-F04 handoff
+C28-F05,PM09,3,false,not counted; no located implementation under this method,,
+C29-F01,PM16,2,true,scoped declaration plus main history,web/src/pages/DashboardPage.tsx,630:[PM16][C29-F01] consume Dashboard summary REST contract
+C29-F02,PM16,2,true,scoped declaration plus main history,web/src/pages/NodesPage.tsx,1010:[Supervisor][C29-F02] record production Nodes consumer;1009:[PM16][C29-F02] consume persisted node list in NodesPage
+C29-F03,PM16,2,false,not counted; no located implementation under this method,,
+C29-F04,PM16,2,false,not counted; no located implementation under this method,,
+C29-F05,PM16,2,false,not counted; no located implementation under this method,,
+C29-F06,PM16,2,false,not counted; no located implementation under this method,,
+C29-F07,PM16,2,false,not counted; no located implementation under this method,,
+C29-F08,PM16,2,false,not counted; no located implementation under this method,,
+C29-F09,PM16,2,false,not counted; no located implementation under this method,,
+C29-F10,PM16,2,true,scoped declaration plus main history,web/src/pages/DeploymentsPage.tsx,616:[PM16][C29-F10] Close out deployment task-history slice;615:[Zcode P][C29-F10] Replace Deployments placeholder with task history;614:[codex] freeze Zcode-ready C29-F10 product slice
+C29-F11,PM16,2,false,not counted; no located implementation under this method,,
+C29-F12,PM16,2,false,not counted; no located implementation under this method,,
+C29-F13,PM16,2,true,scoped declaration plus main history,web/src/pages/SystemPage.tsx,1096:[Supervisor] refresh status after C29-F13;1095:[PM16][C29-F13] show available kernels on System page
+C29-F14,PM16,8,false,not counted; no located implementation under this method,,
+C29-F15,PM16,2,false,not counted; no located implementation under this method,,
+C29-F16,PM16,2,false,not counted; no located implementation under this method,,
+C29-F17,PM16,2,true,scoped declaration plus main history,web/src/pages/TasksPage.tsx,1142:[Supervisor] close C29-F17 and route next review;1140:[PM16][C29-F17] implement production TasksPage;1139:[Supervisor][PM16][C29-F17] persist active lifecycle handoff;1137:[Supervisor][PM16][C29-F17] persist implementation handoff;1136:[Catalog][PM16][C29-F17] integrate TasksPage contract and ownership
+N00-F01,PM01,3,true,scoped declaration plus main history,internal/node/install/bootstrap.go,70:[PM01][N00-F01] correct InitNode identity and state lifecycle contract;68:docs(review): freeze N00-F01 contract correction;31:[PM01][N00-F01..F06] Node install/bootstrap foundation
+N00-F02,PM01,3,false,not counted; no located implementation under this method,,
+N00-F03,PM01,3,true,manual implementation mapping,internal/node/install/xray_unit.go,1194:[PM01][N00-F03] bind configured Xray service;1013:[Supervisor][N00-F03] record config-only agent unit;1012:[PM01][N00-F03] render config-only xnode-agent systemd unit
+N00-F04,PM01,3,false,not counted; no located implementation under this method,,
+N00-F05,PM01,3,false,not counted; no located implementation under this method,,
+N00-F06,PM01,3,false,not counted; no located implementation under this method,,
+N01-F01,PM01,5,false,not counted; no located implementation under this method,,1036:[PM01][N01-F01 prerequisite] Serve Node IPC accept loop
+N01-F02,PM01,3,true,scoped declaration plus main history,internal/node/agent/config.go,688:docs: finalize N01-F02 Supervisor handoff;687:[PM01][N01-F02] Close delivery lifecycle;686:[codex] PM01 N01-F02 strict Agent config and core-neutral health;682:[Docs] Record N01-F02 reference findings;681:[Docs] Record N01-F02 product contract blocker;680:[Docs] Record N02-F07 closeout and route N01-F02
+N01-F03,PM01,3,false,not counted; no located implementation under this method,,
+N01-F04,PM01,3,true,scoped declaration plus main history,internal/node/agent/health.go,676:[Docs] Record N01-F04 closeout and route N02-F07;675:[PM01][N01-F04] Record AgentHealth closeout;674:[PM01][N01-F04] Implement AgentHealth service;672:[Docs] Record N02-F06 closeout and route N01-F04
+N01-F05,PM01,3,false,not counted; no located implementation under this method,,
+N01-F06,PM01,3,false,not counted; no located implementation under this method,,
+N02-F01,PM01,3,true,scoped declaration plus main history,internal/node/ipc/common/listen_unix_socket.go,610:[PM01][N02-F01] ListenUnixSocket lifecycle lock;607:[Reviewer][N02-F01] freeze ListenUnixSocket contract
+N02-F02,PM01,3,true,scoped declaration plus main history,internal/node/ipc/common/command_registry.go,664:[Docs] Record N02-F02 closeout and route N02-F04;663:[PM01][N02-F02] Register command handlers
+N02-F03,PM01,3,true,scoped declaration plus main history,internal/node/ipc/common/handle_command.go,710:docs: sync N02-F03 supervisor status;709:[PM01] Close N02-F03 lifecycle;708:[PM01][N02-F03] Implement unary UDS command dispatch
+N02-F04,PM01,2,true,scoped declaration plus main history,internal/node/ipc/common/command_version.go,668:[Docs] Record N02-F04 closeout and route N02-F06;667:[PM01][N02-F04] Record delivery closeout;666:[PM01][N02-F04] Validate command schema version;664:[Docs] Record N02-F02 closeout and route N02-F04
+N02-F05,PM01,3,false,not counted; no located implementation under this method,,
+N02-F06,PM01,3,true,scoped declaration plus main history,internal/node/ipc/common/recover_command_panic.go,672:[Docs] Record N02-F06 closeout and route N01-F04;671:[PM01][N02-F06] close delivery records;670:[PM01][N02-F06] recover command handler panics;668:[Docs] Record N02-F04 closeout and route N02-F06
+N02-F07,PM01,3,true,manual implementation mapping,internal/node/ipc/common/agent_health_handler.go,680:[Docs] Record N02-F07 closeout and route N01-F02;679:[PM01][N02-F07] Close delivery records;678:[PM01][N02-F07] Add Agent health command handler;676:[Docs] Record N01-F04 closeout and route N02-F07
+N02-F08,PM09,3,false,not counted; no located implementation under this method,,
+N02-F09,PM08,3,false,not counted; no located implementation under this method,,
+N02-F10,PM08,3,true,manual implementation mapping,internal/node/ipc/deployment/slot_list_handler.go,"1184:[PM08][N03-F07/F08,N07-F01,N02-F10,N10-F03] 迁移单运行状态与读取链;804:docs(supervisor): record N02-F10 closeout;803:[PM08][N02-F10] implement HandleSlotList command handler"
+N02-F12,PM10,3,false,not counted; no located implementation under this method,,
+N02-F13,PM12,3,false,not counted; no located implementation under this method,,
+N02-F14,PM12,3,false,not counted; no located implementation under this method,,
+N02-F15,PM13,3,false,not counted; no located implementation under this method,,
+N02-F16,PM13,3,false,not counted; no located implementation under this method,,
+N02-F17,PM13,3,false,not counted; no located implementation under this method,,
+N02-F18,PM13,3,false,not counted; no located implementation under this method,,
+N02-F19,PM13,3,false,not counted; no located implementation under this method,,
+N02-F20,PM09,3,false,not counted; no located implementation under this method,,
+N02-F21,PM09,3,false,not counted; no located implementation under this method,,
+N02-F22,PM09,3,false,not counted; no located implementation under this method,,
+N02-F23,PM09,3,false,not counted; no located implementation under this method,,
+N03-F01,PM01,2,true,scoped declaration plus main history,internal/node/state/core/state.go,62:[PM01][N03-F01] make OpenStateDB failure test root-portable;56:[PM01][N03-F01] Open Node state database;54:docs: select N03-F01 as next Wave 2 slice
+N03-F02,PM01,2,true,scoped declaration plus main history,internal/node/state/core/migrate.go,827:[PM01][N03-F02] close v5 assertion lifecycle;826:[PM01][N03-F02] correct production v5 migration consumer assertions;819:[PM01][N03-F02] close traffic composition lifecycle;818:[PM01][N03-F02] compose production traffic migrations;797:docs(supervisor): record N03-F02 composition closeout;796:[PM01] close N03-F02 Slot composition lifecycle;795:[PM01][N03-F02] compose Slot migrations in production Node runner;58:[PM01][N03-F02] Migrate Node state database
+N03-F03,PM01,2,true,scoped declaration plus main history,internal/node/state/core/tx.go,601:docs(supervisor): close N03-F03 product chain;597:[codex] Close out PM01 N03-F03 lifecycle;596:[codex] Implement N03-F03 WithStateTx
+N03-F04,PM01,2,true,scoped declaration plus main history,internal/node/state/core/meta.go,
+N03-F05,PM01,2,true,scoped declaration plus main history,internal/node/state/core/meta.go,"67:[PM01][N03-F05] Implement SetMeta(key, value);65:docs(review): freeze N03-F05 as next Wave 2 slice"
+N03-F07,PM08,2,true,scoped declaration plus main history,internal/node/state/slots/repository.go,"1184:[PM08][N03-F07/F08,N07-F01,N02-F10,N10-F03] 迁移单运行状态与读取链"
+N03-F08,PM08,2,true,scoped declaration plus main history,internal/node/state/slots/repository.go,"1184:[PM08][N03-F07/F08,N07-F01,N02-F10,N10-F03] 迁移单运行状态与读取链"
+N03-F10,PM10,2,true,scoped declaration plus main history,internal/node/state/counters/repository.go,758:[PM10][N03-F10] read exact traffic counter baseline
+N03-F11,PM10,2,false,not counted; no located implementation under this method,,
+N03-F12,PM10,8,true,scoped declaration plus main history,internal/node/state/counters/repository.go,814:[PM10][N03-F12/N05-F04] persist independent cycle delta;760:[PM10][N03-F12/N05-F04] atomically persist raw and boot baseline;745:docs: record N03-F12 completion;744:[PM10][N03-F12] close delivery lifecycle;743:[PM10][N03-F12] atomically persist traffic counter deltas;741:docs(supervisor): close N04-F06 and route N03-F12
+N03-F13,PM10,2,false,not counted; no located implementation under this method,,
+N03-F14,PM10,2,false,not counted; no located implementation under this method,,
+N03-F15,PM10,2,false,not counted; no located implementation under this method,,
+N03-F16,PM10,2,false,not counted; no located implementation under this method,,
+N03-F17,PM10,2,false,not counted; no located implementation under this method,,
+N03-F18,PM09,2,false,not counted; no located implementation under this method,,
+N03-F19,PM09,2,false,not counted; no located implementation under this method,,
+N03-F20,PM09,2,false,not counted; no located implementation under this method,,
+N03-F21,PM09,2,false,not counted; no located implementation under this method,,
+N03-F22,PM09,2,false,not counted; no located implementation under this method,,
+N03-F23,PM10,2,true,scoped declaration plus main history,internal/node/state/trafficpolicy/repository.go,822:[PM10][N03-F23/N03-F24] close full policy lifecycle;821:[PM10][N03-F23/N03-F24] persist full collection policy;774:docs(pm10): correct N03-F23/N03-F24 lifecycle evidence;770:docs(pm10): close N03-F23/N03-F24 lifecycle;769:[PM10][N03-F23/N03-F24] persist current node traffic policy;762:[Reviewer][N03-F23/N03-F24] integrate node TrafficPolicy provider catalog
+N03-F24,PM10,2,true,scoped declaration plus main history,internal/node/state/trafficpolicy/repository.go,822:[PM10][N03-F23/N03-F24] close full policy lifecycle;821:[PM10][N03-F23/N03-F24] persist full collection policy;774:docs(pm10): correct N03-F23/N03-F24 lifecycle evidence;770:docs(pm10): close N03-F23/N03-F24 lifecycle;769:[PM10][N03-F23/N03-F24] persist current node traffic policy;762:[Reviewer][N03-F23/N03-F24] integrate node TrafficPolicy provider catalog
+N04-F01,PM08,3,true,scoped declaration plus main history,internal/node/xray/test_config.go,43:[PM08][N04-F01] implement Xray TestConfig tracer
+N04-F02,PM08,3,true,scoped declaration plus main history,internal/node/xray/start_configured_core.go,1190:[PM08][N04-F02] 启动指定配置并核对真实进程绑定
+N04-F03,PM08,3,true,scoped declaration plus main history,internal/node/xray/stop_active.go,697:[PM08][N04-F03] close lifecycle records;696:[PM08][N04-F03] implement StopActive
+N04-F04,PM08,3,true,scoped declaration plus main history,internal/node/xray/restart_active.go,700:[PM08][N04-F04] close delivery lifecycle;699:[PM08][N04-F04] implement RestartActive Xray service restart adapter
+N04-F05,PM08,3,true,scoped declaration plus main history,internal/node/xray/runtime_status.go,694:[PM08][N04-F05] close runtime status lifecycle;693:[PM08][N04-F05] implement Xray runtime status provider
+N04-F06,PM08,3,true,scoped declaration plus main history,internal/node/xray/stats.go;internal/node/xray/stats/command/command_grpc.pb.go,741:docs(supervisor): close N04-F06 and route N03-F12;740:[PM08][N04-F06] Close QueryStats lifecycle;739:[PM08][N04-F06] Query Xray stats over gRPC;738:docs(supervisor): authorize N04-F06 shared deps;737:docs(supervisor): persist N04-F06 dependency blocker;735:docs(supervisor): persist active N04-F06 delivery
+N04-F07,PM08,8,false,not counted; no located implementation under this method,,
+N04-F08,PM08,3,true,scoped declaration plus main history,internal/node/xray/remove_vless_user.go,1202:[Supervisor] N04-F08 收口与 PM10 消费者派遣;1200:[PM08][N04-F08] Remove VLESS user through Xray HandlerService
+N04-F09,PM08,3,false,not counted; no located implementation under this method,,
+N04-F10,PM08,3,true,scoped declaration plus main history,internal/node/xray/get_xray_boot_id.go;internal/node/xray/get_xray_boot_id_provider.go,755:[PM08][N04-F10] close production provider lifecycle;754:[PM08][N04-F10] provide production Xray process-lifetime identity;713:[PM08][N04-F10] close lifecycle;712:[PM08][N04-F10] derive stable Xray boot identity
+N04-F11,PM08,3,true,scoped declaration plus main history,internal/node/xray/recent_logs.go,703:[PM08][N04-F11] close delivery records;702:[PM08][N04-F11] implement ReadRecentLogs(lines)
+N05-F01,PM10,5,false,not counted; no located implementation under this method,,810:[Reviewer][N05-F01] Freeze identity and traffic report contract;750:[Supervisor][N05-F01] record fresh contract blocker
+N05-F02,PM10,2,true,scoped declaration plus main history,internal/node/traffic/stat_name.go,719:docs(supervisor): record N05-F02 closeout;718:[PM10][N05-F02] close lifecycle;717:[PM10][N05-F02] parse Xray traffic stat names
+N05-F03,PM10,2,true,scoped declaration plus main history,internal/node/traffic/delta.go,724:docs(supervisor): checkpoint N05-F03 handoff;723:[PM10][N05-F03] implement Xray counter delta;720:docs(supervisor): record N05-F03 blocker
+N05-F04,PM10,3,true,scoped declaration plus main history,internal/node/traffic/counter_service.go,814:[PM10][N03-F12/N05-F04] persist independent cycle delta;760:[PM10][N03-F12/N05-F04] atomically persist raw and boot baseline;749:docs: close N05-F04 and prepare handoff;748:[PM10][N05-F04] close delivery lifecycle;747:[PM10][N05-F04] apply traffic counter deltas through repository
+N05-F05,PM10,2,true,scoped declaration plus main history,internal/node/traffic/node_usage.go,756:[PM10][N05-F05] support all per-node traffic metering modes;732:docs(supervisor): persist N05-F05 handoff state;731:[PM10][N05-F05] close delivery lifecycle;729:[PM10][N05-F05] compute node usage by local metering mode
+N05-F06,PM10,3,false,not counted; no located implementation under this method,,
+N05-F07,PM10,3,false,not counted; no located implementation under this method,,
+N05-F08,PM10,3,false,not counted; no located implementation under this method,,
+N06-F01,PM10,5,false,not counted; no located implementation under this method,,
+N06-F02,PM10,3,false,not counted; no located implementation under this method,,
+N06-F03,PM10,3,false,not counted; no located implementation under this method,,
+N06-F04,PM10,3,false,not counted; no located implementation under this method,,
+N06-F05,PM10,4,false,not counted; no located implementation under this method,,
+N06-F06,PM10,3,true,scoped declaration plus main history,internal/node/quota/disable_vless_client.go,1205:[PM10][N06-F06] disable VLESS client by explicit binding
+N06-F07,PM10,3,false,not counted; no located implementation under this method,,
+N06-F08,PM10,3,false,not counted; no located implementation under this method,,
+N06-F09,PM10,3,false,not counted; no located implementation under this method,,
+N06-F10,PM10,3,false,not counted; no located implementation under this method,,
+N06-F11,PM10,3,false,not counted; no located implementation under this method,,
+N07-F01,PM08,3,true,scoped declaration plus main history,internal/node/slots/service.go,"1184:[PM08][N03-F07/F08,N07-F01,N02-F10,N10-F03] 迁移单运行状态与读取链;800:docs(supervisor): record N07-F01 closeout;799:[PM08][N07-F01] implement GetSlots provider service"
+N07-F02,PM08,3,false,not counted; no located implementation under this method,,
+N07-F03,PM08,4,true,scoped declaration plus main history,internal/node/deploy/check_candidate_config.go,1174:[PM08][N07-F03] check candidate config through existing Xray tester
+N07-F04,PM08,5,false,not counted; no located implementation under this method,,
+N07-F07,PM08,3,false,not counted; no located implementation under this method,,
+N07-F08,PM08,3,false,not counted; no located implementation under this method,,
+N08-F01,PM08,3,true,scoped declaration plus main history,internal/node/deploy/inspect_bundle.go,73:[PM08][N08-F01] Inspect local Bundle wire file;71:docs: freeze N08-F01 as next Wave 2 slice
+N08-F02,PM08,2,true,scoped declaration plus main history,internal/node/deploy/bundle_target.go,1172:[PM07][BUNDLE-CONTRACT][N08-F02] Migrate Bundle to single configuration;64:[PM08][N08-F02] Validate bundle target against local node identity
+N08-F03,PM08,3,true,scoped declaration plus main history,internal/node/deploy/extract_bundle.go,789:docs: persist N08-F03 closeout handoff;788:docs(pm08): close N08-F03 lifecycle;787:[PM08][N08-F03] extract Bundle components into isolated staging;785:docs(pm08): activate N08-F03 implementation;784:[Reviewer][N08-F03] freeze ExtractBundle staging contract;783:docs(pm08): record N08-F03 contract blocker
+N08-F04,PM08,3,true,scoped declaration plus main history,internal/node/deploy/apply_policy.go,825:[PM08][N08-F04] close full policy correction lifecycle;824:[PM08][N08-F04] correct full TrafficPolicyDocument apply evidence;780:[PM08][N08-F04] close lifecycle records;779:[PM08][N08-F04] apply strict TrafficPolicyDocument;777:[PM08][N08-F04] organize domain current before implementation;776:docs: record PM08 N08-F04 dispatch
+N08-F05,PM08,3,true,scoped declaration plus main history,internal/node/deploy/check_bundle_config.go,1176:[PM08][N08-F05] Connect Bundle configuration checking to candidate validation
+N08-F06,PM08,3,false,not counted; no located implementation under this method,,
+N08-F07,PM08,8,false,not counted; no located implementation under this method,,
+N08-F08,PM08,3,false,not counted; no located implementation under this method,,
+N09-F01,PM12,3,false,not counted; no located implementation under this method,,
+N09-F02,PM12,3,false,not counted; no located implementation under this method,,
+N09-F03,PM12,3,false,not counted; no located implementation under this method,,
+N09-F04,PM12,3,false,not counted; no located implementation under this method,,
+N09-F05,PM12,3,false,not counted; no located implementation under this method,,
+N09-F06,PM12,3,true,scoped declaration plus main history,internal/node/cert/reload_xray_after_renew.go,1033:docs: record N09-F06 certificate reload adapter;1032:[PM12][N09-F06] Reload Xray after certificate renewal
+N09-F07,PM12,3,false,not counted; no located implementation under this method,,
+N10-F01,PM09,3,false,not counted; no located implementation under this method,,
+N10-F02,PM09,3,false,not counted; no located implementation under this method,,
+N10-F03,PM09,3,true,scoped declaration plus main history,internal/node/metrics/slot_snapshot.go,"1184:[PM08][N03-F07/F08,N07-F01,N02-F10,N10-F03] 迁移单运行状态与读取链;829:docs(pm09): close N10-F03 v5 assertion lifecycle;828:[PM09][N10-F03] align production migration consumer assertion with v5;809:docs(supervisor): record N10-F03 closeout;808:docs(pm09): close N10-F03 lifecycle;807:[PM09][N10-F03] implement CollectSlotSnapshot"
+N10-F04,PM09,3,false,not counted; no located implementation under this method,,
+N10-F05,PM09,3,false,not counted; no located implementation under this method,,
+N10-F06,PM09,2,false,not counted; no located implementation under this method,,
+N10-F07,PM09,3,false,not counted; no located implementation under this method,,
+N11-F01,PM13,3,false,not counted; no located implementation under this method,,
+N11-F02,PM13,3,false,not counted; no located implementation under this method,,
+N11-F03,PM13,3,false,not counted; no located implementation under this method,,
+N11-F04,PM13,3,false,not counted; no located implementation under this method,,
+N11-F05,PM13,3,false,not counted; no located implementation under this method,,
+N11-F06,PM13,3,false,not counted; no located implementation under this method,,
+N11-F07,PM13,3,false,not counted; no located implementation under this method,,
+N11-F08,PM13,3,false,not counted; no located implementation under this method,,
+N11-F09,PM13,3,false,not counted; no located implementation under this method,,
+N12-F01,PM09,3,false,not counted; no located implementation under this method,,
+N12-F02,PM09,3,false,not counted; no located implementation under this method,,
+N12-F03,PM09,3,false,not counted; no located implementation under this method,,
+N12-F04,PM09,3,false,not counted; no located implementation under this method,,
+N12-F05,PM09,3,false,not counted; no located implementation under this method,,
+N12-F06,PM09,3,false,not counted; no located implementation under this method,,

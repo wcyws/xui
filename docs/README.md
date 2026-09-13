@@ -91,8 +91,7 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
    禁止每轮重读全部原始对话后再做全量分离。
 8. current 文档缺失、冲突、歧义或与 fresh 事实不一致时，不自行补造产品含义；按
    Worker → PM → Supervisor 或 Reviewer → Supervisor 上报；普通实现缺口先按第 5 条查参考并择优，确需关键业务裁决再由 Supervisor 问用户。
-9. 仅当用户明确启用 Zcode 工作时，才读取并执行
-   [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md)；本入口不复制其协议。
+9. Supervisor/PM 按已启用的 [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md) 异步接口履职：PM 在正常领域工作中自然判断相关 Reserve，Supervisor 在自然调度/收口核对短回执；不专门找活、不逐项再申请启用。Worker 不读取、管理或等待 Zcode；Reviewer 仅在本次判断涉及其 ownership 时读取协议。本入口不复制准入与状态机。
 
 ## Codex 启动语句
 

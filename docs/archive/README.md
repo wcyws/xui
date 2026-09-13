@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 量化进度、持续履职与任务创建边界](2026-09-13_USER_PROGRESS_CONTINUATION.md)
+
 - [2026-09-13 网络/容器故障后的 Supervisor 接替](2026-09-13_USER_SUPERVISOR_CRASH_RECOVERY.md)
 
 - [2026-09-13 高级配置身份边界批准与参考项目要求](2026-09-13_USER_RAW_PATCH_APPROVAL.md)
@@ -83,6 +85,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-13 项目实现覆盖量化](../core/PROGRESS_2026-09-13.md)：534个Function/1571点分母、主线实现证据和统计限制；不是全产品端到端验收。
 
 - [2026-09-13 raw patch 交付与故障接管记录](../core/SUPERVISOR_HANDOFF_2026-09-13_RAW_PATCH.md)：承接未完成 #1229/#1230、核对 #1228 实际交付及 PM 收口，不以旧共享工作区状态恢复任务。
 

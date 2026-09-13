@@ -19,8 +19,7 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 - 普通产品 PR 由 integrating PM 完成 review、返修、合并和任务收口；Supervisor 仅核对 Issue、PR、
   branch/worktree、Role 和 current 状态是否闭环。
 - 仅在跨 PM、架构、ownership、Wave 或阶段收敛需要独立全局判断时创建 Reviewer。
-- 用户未明确启用 Zcode 时不读取相关协议；启用时只按
-  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 指定 owning/integrating PM 并收短证据。
+- 完整读取并按 [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 履行异步接口职责：不专门找活或写投递任务；在自然调度/Function 收口 fresh 核对公开状态、PM 对相关 Reserve 的短回执及触发事实，同轮报告 `published #...` 或 `none(具体原因)`。返回项交 owning/integrating PM，不亲自终验，不等待 Zcode。
 
 ## 文档整理责任
 

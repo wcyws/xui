@@ -64,8 +64,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     [`docs/core/DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
 13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 维护领域文档责任，按
     [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
-14. 用户明确启用并由 Supervisor 指派 Zcode 时，PM 只按
-    [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 执行；本路由不复制协议。
+14. PM 完整读取并执行已启用的 [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)：在正常领域工作、自然调度和 Function 收口时顺手判断相关 Reserve；合格则补齐 frozen Issue 并直接发布，未触发/不可投递则返回具体短原因。每次给 Supervisor 一行 `Zcode: published #...` 或 `Zcode: none(...)`，然后继续 Codex 主线，不等 Supervisor 专门选题或逐项批准。准入、成本和返回验收只认协议。
 15. current 文档缺失、冲突或与 fresh 事实不一致时，Worker 报 PM；普通实现缺口先按第 5 条调查、择优并同步文档。涉及关键业务选择且仍无法解决时，PM 才携带路径、参考证据、影响和具体选择报 Supervisor，由其反馈用户；只暂停依赖未决选择的实现，不自行补造产品合同。
 
 ## Worker 任务说明模板
@@ -90,6 +89,7 @@ GitHub PM issue / Worker issue：
 文档整理：本任务 current/证据保留位置；仅有相关内容需要迁移时填写历史位置与索引：
 上下文规则：遵守 docs/README.md“唯一启动链”；本任务需要展开的历史对象：
 文档冲突：无；如有，写明路径、冲突事实、影响和已上报对象，不自行猜测：
+Zcode：Worker 不读取、管理或等待；正常实现中发现候选只告知 PM，不另行找活：
 ```
 
 模板是上下文传递工具，不是审批表。实际代码清楚时可以保持很短。
