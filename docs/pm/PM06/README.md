@@ -107,7 +107,7 @@
 唯一进行中任务：[C17-F02 stable identities](workers/c17-f02-stable-identities.md)，[Function #1211](https://github.com/wcyws/xui/issues/1211)、[产品 PR #1212](https://github.com/wcyws/xui/pull/1212)、[tracking #298](https://github.com/wcyws/xui/issues/298)。按 [正式 Reviewer 结论](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)直接扩展 CompileInbounds，PM06 是代码与本片 canonical 的唯一集成者；未验收、未合并，不代表 C17-F01/Apply 已完成。
 
 - PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a`：assigned `/home/capi/.codex/worktrees/e230/xui`，fresh baseline `787b36092c537a966290e8b97aa7bbbeef15d064`；产品分支 `codex/pm06-c17-f02-stable-identities`。
-- Worker `01a09951-d664-7133-bc1f-03b4a94ba176`：正式新 task，assigned `/home/capi/.codex/worktrees/6cc7/xui`；任务 bootstrap `2f8ed59a`，启动核验中。实际 turn context 已确认 `gpt-5.6-luna/max`、`danger-full-access/never`；PM 自身为 `gpt-6-astra/medium`，当前 Linux 用户 `capi` 自身 HOME/CODEX_HOME/config/auth 与 sudo/GitHub `wcyws` 已核对。
+- Worker `01a09951-d664-7133-bc1f-03b4a94ba176`：正式新 task，assigned `/home/capi/.codex/worktrees/6cc7/xui`；任务 bootstrap `2f8ed59a`，启动已在 clean detached HEAD 对齐 bootstrap，GitHub ADMIN/wcyws 已核对；`sudo -n id -u` 在同用户输出 0。实际 turn context 已确认 `gpt-5.6-luna/max`、`danger-full-access/never`；PM 自身为 `gpt-6-astra/medium`，当前 Linux 用户 `capi` 自身 HOME/CODEX_HOME/config/auth 与 sudo/GitHub `wcyws` 已核对。
 - 当前源码已包含 typed inbound/outbound renderer；稳定身份源 C09-F08 repository/view 已有，C17-F02 尚缺稳定身份输入与同次输出映射。C17-F01 没有生产实现，本片不补总装配、资格或节点 Apply。
 
 现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；以下早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。

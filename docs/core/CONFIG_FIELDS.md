@@ -93,7 +93,9 @@ QUIC Params：
 - 服务端 VLESS Encryption/Decryption 相关字段按目标 Xray 版本输出。
 - Transport：RAW、XHTTP、WebSocket、gRPC。
 - Security：None、TLS、REALITY；组合由能力矩阵限制。
-- 流量统计必须为每个客户端生成稳定的 user stat identity。
+- 流量统计使用 PM04 已持久化的 `XrayUserStatIdentity` 原值；`ClientRef.Email`/`ClientIR.Email` 为展示 label，不能作为统计身份来源。C17-F02 消费同次冻结 view 投影的 `ClientStatIdentity{ClientID, XrayUserStatIdentity}`，按 `ClientIR.ID` 精确连接并在复制的 client slice 上赋值后渲染；保留原 label 和输入。
+- VLESS 与 Hysteria2 的实际 `settings.clients[].email` 均输出稳定身份。C17-F02 同次返回 `CompiledInbounds.JSON`、去重 `ClientIdentities{ClientID, CoreEmail}` 与实际 `InboundBindings{InboundID, Tag, Protocol, ClientIDs}`；Protocol 为 Core wire 值 `vless`/`hysteria`。同一 client 跨入站身份一致；缺所需身份/tag 或矛盾对应失败且零产物，VLESS case-fold 歧义仅检查同一实际入站。
+- 这些对应是编译产物：C17-F01 仍须在 raw patch 后核对最终配置；下游须随同次 revision/Bundle 应用后才视为节点目标，不可由独立重编译或更新后的身份替代。
 
 ### Hysteria2 Inbound
 
