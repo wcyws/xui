@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package xray.app.proxyman.command;
+option go_package = "github.com/wcyws/xui/internal/node/xray/handler/command";
+
+import "internal/node/xray/handler/serial/typed_message.proto";
+
+message RemoveUserOperation {
+  string email = 1;
+}
+
+message AlterInboundRequest {
+  string tag = 1;
+  xray.common.serial.TypedMessage operation = 2;
+}
+
+message AlterInboundResponse {}
+
+service HandlerService {
+  rpc AlterInbound(AlterInboundRequest) returns (AlterInboundResponse) {}
+}

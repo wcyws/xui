@@ -37,6 +37,17 @@ repositories:
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  n04_f08_remove_evidence:
+    issue: 1199
+    document: docs/pm/PM08/workers/n04-f08-remove-vless-user-1199.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [app/proxyman/command/command.proto, app/proxyman/command/command.go, common/serial/typed_message.proto, main/commands/all/api/inbound_user_remove.go, proxy/vless/inbound/inbound.go, proxy/vless/validator.go]
+    adopted: direct AlterInbound RPC with RemoveUserOperation TypedMessage and actual validator error semantics
+    fixture_files: [proxy/freedom/freedom.go, infra/conf/freedom.go]
+    fixture_finding: default Freedom private-target blocking requires a test-only loopback allow rule for payload round-trip proof
+    rejected: CLI rmu success counts as Core proof, or deletion as a promise to close all established connections
+    release: v26.7.28
+    linux_amd64_zip_sha256: 8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40
   n04_f02_start_evidence:
     issue: 1185
     document: docs/pm/PM08/workers/n04-f02-start-configured-core-1185.md
