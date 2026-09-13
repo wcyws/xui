@@ -38,4 +38,6 @@ Reference `3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`，已有只读缓存 
 
 ## 状态
 
-2026-09-14：PM 完成独立 intake、身份/依赖/查重、Reference 和真实装配调查。Supervisor 已确认 #1277 CLOSED/#1278 MERGED 最终包，准备启动唯一 Worker；尚未实现或验证本次生产接线。
+2026-09-14：Worker 在 assigned `/home/capi/.codex/worktrees/3870/xui` 的 detached 冻结提交上完成生产接线。`BuildController` 以同一 caller-owned DB/transactor 构造 `storedrafts.NewRepository`→`drafts.NewPatchService` 并注入 `httpapi.Services.DraftPatcher`；`BuildRouter` 注册 `PATCH /api/v1/nodes/{id}/draft`，真实 `route_count` 更新为 17。产品仅修改 `internal/controller/app/controller.go`、同目录 `draft_patch_test.go`、`internal/controller/httpapi/router.go`、`router_test.go`；未改 provider/domain/store/common/handler/go.mod/migration 或其他产品路径。
+
+真实集成测试经 BuildController→BuildRouter→HTTP PATCH→migration/repository 保存，证明首次版本 2、四组完整 Draft 响应、局部 outbounds 清空且未选字段保持、版本 3，并关闭 DB、重开并对完整 Draft（NodeID、版本、Document、时间戳）读回比较。实现提交 `1823e8c995f0affba65176d6204f67b9b6b4fb50`，测试证据收敛提交 `254a47bb03a0bb90b50d1c140f60966cfc04a3ce`；focused `go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'`、gofmt、`git diff --check` 均通过。PM 继续按原 PR 做 fixed-head 验收、集成与生命周期收口。
