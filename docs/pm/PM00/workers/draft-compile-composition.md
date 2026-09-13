@@ -1,6 +1,6 @@
 # Saved Draft compile production composition — C00-F04 / C02-F01
 
-[Issue #1285](https://github.com/wcyws/xui/issues/1285) · [PM tracking #17](https://github.com/wcyws/xui/issues/17). One implementation branch `codex/pm00-draft-compile-composition-1285`, one PM-managed PR, target main. Existing Function enhancement; no count increase. Provider #1284 merged `3788b987ac21ce16236f9c3c74dad3d73f375f1c`; Supervisor explicitly released implementation and PM17 released catalog.
+[Issue #1285](https://github.com/wcyws/xui/issues/1285) · [PM tracking #17](https://github.com/wcyws/xui/issues/17). One implementation branch `codex/pm00-draft-compile-composition-1285`, [PR #1286](https://github.com/wcyws/xui/pull/1286), target main. Existing Function enhancement; no count increase. Provider #1284 merged `3788b987ac21ce16236f9c3c74dad3d73f375f1c`; Supervisor explicitly released implementation and PM17 released catalog.
 
 ## Worker startup and ownership
 
@@ -41,6 +41,6 @@ Actual Reference read: `3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`, cache `
 
 产品修改仅为：`internal/controller/app/controller.go`、`internal/controller/app/draft_compile_test.go`、`internal/controller/httpapi/router.go`、`internal/controller/httpapi/router_test.go`。新组合测试通过真实迁移 SQLite、真实 Client/Binding、生产 HTTP PATCH 保存 typed Document，再经真实 BuildController→BuildRouter→F06→BuildNodeIR/CompileNode；核对最终 JSON/Config、Core/target/API/raw patch、Client/Binding、Trace，成功与真实 null raw-patch 编译失败均保持完整 Draft 的 version/timestamps/Document 不变，missing Draft 返回 404 且不建行。路由测试核对精确 path ID/context 与 route_count 18。
 
-最小验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'` 通过；PM 独立验收 fresh 运行 17 项 focused 顶层测试，gofmt、diff-check 与 scope check 均通过。Worker fixed SHA 为 `0807cabd36529919d21dbc8f0b8f40db65f6a853`；PM 集成提交为 `af29b73f9d7a9e6b03029809784748018fec42d8`，产品树分别为 app `3511699b7ebb3f46f9d835ac1c2808e273c65e2b`、httpapi `a80899207a89d3ce1bda54b2b5ea56c80ade526e`。持久验收：[PR #1286 回执](https://github.com/wcyws/xui/pull/1286#issuecomment-5655586117)。无返修、workaround 或授权未完成债；后续 PR/merge/归档由 PM00 处理。
+最小验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'` 通过；PM 独立验收 fresh 运行 17 项 focused 顶层测试，gofmt、diff-check 与 scope check 均通过。Worker fixed SHA 为 `0807cabd36529919d21dbc8f0b8f40db65f6a853`；PM 集成提交为 `af29b73f9d7a9e6b03029809784748018fec42d8`，产品树分别为 app `3511699b7ebb3f46f9d835ac1c2808e273c65e2b`、httpapi `a80899207a89d3ce1bda54b2b5ea56c80ade526e`。持久验收：[PR #1286 回执](https://github.com/wcyws/xui/pull/1286#issuecomment-5655586117)。无返修、workaround 或授权未完成债；Worker final `3d89c49a50cca89e77243b489d9034d04ba94a0e` 仅整理本任务文档，产品树不变；native completed/error=null、归档前 clean detached 已核验，现已归档，无 Active Worker。PR merge/分支收口由 [tracking #17](https://github.com/wcyws/xui/issues/17) 记录。
 
 Zcode：none（composition root 禁投；复用已登记 Reference，无新增 Reference ID，Reserve #287 新 ID 条件未触发）。
