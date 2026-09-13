@@ -9,7 +9,7 @@
 
 ## 专题入口
 
-- **2026-09-13 capi 接替 root Supervisor**：用户因前任 token 中断要求接替；当前 capi 环境继续同一文档任务，原文与身份核对见 archive 同日专题。
+- **2026-09-13 capi 接替 root Supervisor**：用户因前任 token 中断要求接替；当前 capi 环境接手文档任务，收口后用户要求继续履行 Supervisor 职责，并纠正不得停在常规派遣；原文与身份核对见 archive 同日专题。
 
 - **2026-09-12 Supervisor 文档生命周期接管**：保全共享工作树、收敛已决冲突、完成 Git 生命周期，确认后归档前任并保留 worktree；原文见 archive 同日接管专题。
 

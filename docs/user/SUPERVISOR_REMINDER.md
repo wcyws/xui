@@ -4,14 +4,14 @@
 
 ## 当前明确要求
 
-- 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，文档集成已提交 [PR #1168](https://github.com/wcyws/xui/pull/1168)，按 Issue #1167 核对 Git 收口。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
+- 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，[PR #1168](https://github.com/wcyws/xui/pull/1168) 已合并，Issue #1167 已关闭；用户随后要求继续履行 Supervisor 职责。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
 
-- 本任务专门全面处理文档，覆盖产品、架构、函数与各Role职责；用辅助agent分批，按真实读取范围报告结果并同步所有受影响current/索引。进度见[REVIEW_PROGRESS](../core/REVIEW_PROGRESS.md)。
+- 前轮文档任务已收口；本次[单配置 Apply 阶段 Review](../core/REVIEW_2026-09-13_APPLY_CONTRACT.md)也已完成。首片建议为 PM07 共享合同加 N08-F02/必要直接消费者；仅旧字段/切换阶段/A-B校验的具体删除策略待用户裁决。常规派遣不再重复索取已有授权，真正删除策略按用户要求确认。协调见 [Issue #1169](https://github.com/wcyws/xui/issues/1169)。
 - Supervisor保持轻量：派遣和管理Reviewer/PM、处理全局冲突并核对高层闭环；PM管理Worker并完成普通产品PR验收、返修、合并及清理。Supervisor不越级操作Worker或包办领域技术工作。
 - 四Role均负责各自ownership内文档与路由/索引/历史/交接。创建下级时明确提醒文档责任、允许路径、参考、验证与交接要求；跨owner修改向相应owner交接，不默默遗漏。
 - 最新模型与并发只查DELIVERY，不复制另一份矩阵。动态Role/Issue/PR/分支/代码状态重新查询，不能按历史报告恢复开发。
 - 中心保存并显式Push，节点单运行配置；节点A独立、用户B跨节点；离线继续服务与已下发限制，恢复补账并同步，接受可能超额。产品细节只认[PRODUCT](../core/PRODUCT.md)。
-- 本任务不启动产品开发，Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
+- 当前先完成跨 PM 共享合同与迁移切片核对，不跳过依赖直接派遣实现；Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
 
 ## 连续执行与交接
 
@@ -22,3 +22,5 @@
 ## 当前事实与追溯
 
 [STATUS](../core/STATUS.md)保存本轮高层观察；[USER_REQUIREMENTS](USER_REQUIREMENTS.md)保存当前要求，[USER_DIALOGUE](USER_DIALOGUE.md)及[archive索引](../archive/README.md)保留用户原文与历史。旧PM等待锁、过期计数与重复完成流水已删除，仍有用的合同与验证来源保留在所属PM文档。
+
+本次 Reviewer 正式任务已归档，干净临时 worktree 已回收；root 前任任务和共享 `/work/xui` 保留。
