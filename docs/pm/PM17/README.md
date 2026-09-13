@@ -88,7 +88,7 @@
 
 ## 本轮交付
 
-当前仅实施 [C02-F18 HandlePatchDraft / #1277](workers/c02-f18-patch-draft-http.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。把四个可选typed配置组接到真实C10-F02，HTTP adapter产品路径仅 `internal/controller/httpapi/drafts/**`。全局router/app留PM00后继装配，不能称Controller入口已上线。
+本轮已实现并通过PM独立验收 [C02-F18 HandlePatchDraft / #1277](workers/c02-f18-patch-draft-http.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。把四个可选typed配置组接到真实C10-F02，HTTP adapter产品路径仅 `internal/controller/httpapi/drafts/**`。全局router/app留PM00后继装配，不能称Controller入口已上线。
 
 F02/F03/F06/F21/F22已交付，接口和任务证据保留；不恢复旧opaque stack或旧Role。
 
@@ -112,7 +112,11 @@ F02/F03/F06/F21/F22已交付，接口和任务证据保留；不恢复旧opaque 
 
 ## 当前状态
 
-本轮PM `01a09bce-d148-7322-9844-c61c9ba0ce22`，assigned `/home/capi/.codex/worktrees/c15a/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GH wcyws已核验。baseline `fe956ecaf4b76c934eb97df2fd159285e558f0da`；唯一Function [#1277](https://github.com/wcyws/xui/issues/1277)，分支 `codex/pm17-c02-f18-1277`。唯一Worker `01a09bd3-925b-7cd3-9a59-ff817a284f3e` 已materialized且active，assigned `/home/capi/.codex/worktrees/9f87/xui`，真实Luna/max/danger-full-access/never与冻结HEAD已核验；自有环境核验由Worker完成并回报后实施。唯一[PR #1278](https://github.com/wcyws/xui/pull/1278)处于draft，尚无实现/验收完成声明。冻结接口、允许路径、Reference与最小真实链验证见[F18 task](workers/c02-f18-patch-draft-http.md)。
+本轮PM `01a09bce-d148-7322-9844-c61c9ba0ce22`，assigned `/home/capi/.codex/worktrees/c15a/xui`，真实Astra/medium/danger-full-access/never及capi自有环境/sudo/GH wcyws已核验。baseline `fe956ecaf4b76c934eb97df2fd159285e558f0da`；唯一Function [#1277](https://github.com/wcyws/xui/issues/1277) / [PR #1278](https://github.com/wcyws/xui/pull/1278) / `codex/pm17-c02-f18-1277`。
+
+F18已通过[PM独立验收](https://github.com/wcyws/xui/pull/1278#issuecomment-5654986123)，fixed head `da9aded44d86689342ee68ad94065bbf993011b8`，5/5 focused测试、gofmt/diff-check PASS。真实HTTP→ServeMux→F02→migration/repository→reopen证明版本2至7、显式替换与未选原值保持、RawPatch三态大数、坏输入不写原行。adapter产品树 `bb69302f64c074e02ea19bcc0a78a18da3ffe898`，两产品文件，domain/store/common/router/app不变；合同/输入输出/Reference见[F18 task](workers/c02-f18-patch-draft-http.md)。验收后仅文档收口，final/merge树和Issue/branch终态由PM在tracking #1253同轮记录。
+
+唯一Worker `01a09bd3-925b-7cd3-9a59-ff817a284f3e`，assigned9f87/xui，真实Luna/max/danger-full-access/never及自有config/auth ownership、sudo uid0、GH身份均已核验。final `8034866fc1ce6591ec494aeb1196564b55559769`与PM验收adapter树一致；native completed/error=null后已归档，无Active Worker。原PR继续由PM合并收口，不启动下一Function。
 
 C10-F02 / #1273 CLOSED / [#1274 MERGED](https://github.com/wcyws/xui/pull/1274) `94515d2c`，[F02 task](workers/c10-f02-patch-draft.md)保留独立验收fixed `e9d8987f`、真实连续patch→reopen及4项测试证据；drafts树 `e6b71099bc899a11d84d4fb820464d992a73c979`。前轮PM/Worker已结束归档，本轮不重新实施。
 
@@ -138,7 +142,7 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
-F18 HTTP adapter 的 PM00 后继接线（本片仅冻结/实现adapter，未改production router/app）：
+F18 HTTP adapter 的 PM00 后继接线（本片adapter已通过独立验收，未改production router/app）：
 
 ```go
 repository := storedrafts.NewRepository(db, storecore.NewTransactor(db))
@@ -147,7 +151,7 @@ handler := httpdrafts.NewPatchHandler(patcher)
 mux.Handle("PATCH /api/v1/nodes/{id}/draft", handler)
 ```
 
-`httpdrafts` 为 `internal/controller/httpapi/drafts`。PM00在 `httpapi.Services` 注入 `DraftPatcher`，在 `BuildController` 使用已迁移的同一DB和现有transactor构造repository/service，在 `BuildRouter` 注册上述method/path；这些修改留后继PM00。handler不会创建repository或数据库。HTTP只在测试局部ServeMux实际调用，不代表Controller composition已接入。
+`httpdrafts` 为 `internal/controller/httpapi/drafts`。PM00在 `httpapi.Services` 注入 `DraftPatcher`，在 `BuildController` 使用已迁移的同一DB和现有transactor构造repository/service，在 `BuildRouter` 注册上述method/path；这些修改留后继PM00。handler不会创建repository或数据库。真实HTTP保存已在测试局部ServeMux实际调用，不代表Controller composition已接入。
 
 body例：`{"outbounds":[],"raw_patch":{"present":true,"value":null}}`；其他两组保留，`[]`清空出站，raw patch明确为JSON null。移除raw patch用 `{"raw_patch":{"present":false,"value":null}}`；省略raw_patch保留原组。成功data为真实 `drafts.Draft`，snake_case字段与typed Document保持一致；空body错误，空对象则保存递增。四组null拒绝，未知字段按既有adapter忽略而不修改身份/策略/版本。详细错误/版本/事务边界见[F18 task](workers/c02-f18-patch-draft-http.md)。
 

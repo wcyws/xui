@@ -54,8 +54,12 @@ focused 验证已通过：
 递增、错误输入不写原行、完整 response envelope 及 provider/writer cause。`gofmt` 与 `git diff --check`
 均通过。
 
-## 当前状态与交付
+## PM独立验收与交付
 
-实现与最小验证完成，代码已在 detached `1271a97d` 提交并待 PM17 以 fixed SHA 独立验收；唯一 PR #1278、
-branch `codex/pm17-c02-f18-1277` 及后续合并/归档由 PM 管理。产品不宣称全局 router/app 已装配、
-Push 或 apply 已完成；无 workaround 或授权未完成债。
+Worker final `8034866fc1ce6591ec494aeb1196564b55559769`；PM在自身assigned c15a/xui集成并验收fixed `da9aded44d86689342ee68ad94065bbf993011b8`，两者adapter产品树均 `bb69302f64c074e02ea19bcc0a78a18da3ffe898`。PM全文核对实现、最小测试、字段转换/调用/数据流，并fresh执行focused命令5/5 PASS，gofmt/diff-check PASS；[独立验收](https://github.com/wcyws/xui/pull/1278#issuecomment-5654986123)，日志 `/tmp/xui-pm17-f18-evidence/pm-tests.log`。
+
+实际证据：首次HTTP四组配置保存version2；`{"outbounds":[]}`保存3并完整保持inbounds/Core/raw；Core空对象保存4；RawPatch present/null保存5、absent保存6；空对象保存7；`{"core":null}`返回400且数据库仍为7，重开读回同一Document/Version。大数原文本、原context/path、完整Draft envelope和provider/writer cause均由最小测试证明。
+
+PM要求去重复RawPatch carrier并完整比较未选inbounds已落实；本PR新写无需求传输防御经复核简化，无既有业务代码删除、无业务合同变化。未修改domain/store/common/router/app/go.mod/migrations。F18及4个直接caller/callee精确合同与API说明已同步，拓扑不变。
+
+Worker自然native completed/error=null，归档前9f87 clean detached at final，已由PM归档。唯一PR #1278合并与#1277、branch/worktree终态由PM在[tracking #1253](https://github.com/wcyws/xui/issues/1253)同轮收口；PM README提供PM00后继接线，不宣称全局router/app已装配、Push或apply已完成。无workaround或授权未完成债。本次无新Reference ID；相关Reserve #287未触发，F18是主线必需provider，Zcode none。
