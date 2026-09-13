@@ -14,7 +14,7 @@
 
 Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `c002/xui`）已在 `b0d33f63` 完成 fresh 接管。#1218/#1220 已合并，#1217/#1219 已关闭；前任 `01a09948` 已收到回执并归档，851f 与工作区保全包保留。最后 PM native wait 再确认 completed 与最终短证据，无继承待返回 PM/Worker。
 
-C11-F07 RFC7396 helper 已由 PM05 交付：#1226 MERGED、#1225 CLOSED，PM 独立验收与合并树一致，Worker 自然返回并归档回收，最终证据在 #22。已派新正式 PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`（0bd4，Astra medium、完全访问/never、active）推进 C17-F07：消费唯一 helper，并检查 patch 后必需 API/统计/稳定身份；完整编译器仍未完成。当前 #1227 / draft #1228 仅准备文档，无 Worker；raw patch 是否允许改变 managed 身份关系待用户裁决，未把建议视为批准。正式 Role/产品 lifecycle 由 owning Role 完成，不把普通一轮收口当停点。前轮证据按[正式编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)精确读取。
+C11-F07 RFC7396 helper 已由 PM05 交付：#1226 MERGED、#1225 CLOSED，PM 独立验收与合并树一致，Worker 自然返回并归档回收，最终证据在 #22。已派新正式 PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`（0bd4，Astra medium、完全访问/never、active）推进 C17-F07：消费唯一 helper，并检查 patch 后必需 API/统计/稳定身份；完整编译器仍未完成。用户已批准高级 patch 不直接增删用户/改认证信息，中心模型管理稳定身份关系；要求实际参考 ref 模板/生成/覆盖源码。已通知 PM06 沿 #1227 / #1228 解除等待，普通选择自主处理，真实冲突才上报。正式 Role/产品 lifecycle 由 owning Role 完成，不把普通一轮收口当停点。前轮证据按[正式编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)精确读取。
 
 已交付：持久身份→实际入站 JSON/精确映射→真实 VLESS 移除，以及显式地址→真实本地管理 API 片段。完整 C17-F01/raw-patch 后映射与 API 规则核对、C23-F09 同次产物/资格、revision/Bundle/Apply 和 Agent composition 仍缺，运行确认 writer 仍缺可信 revision 来源。测试不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情见 [STATUS](../core/STATUS.md)。
 
