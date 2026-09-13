@@ -1,9 +1,9 @@
 # BUNDLE-CONTRACT + N08-F02：单配置迁移
 
-状态：合同冻结，Worker 待正式创建。PM07 为本次唯一 integrating owner；永久 Bundle owner PM07、Node target owner PM08 不变。
+状态：实现完成，待 PM 验收与唯一 PR 收口。PM07 为本次唯一 integrating owner；永久 Bundle owner PM07、Node target owner PM08 不变。
 
 - Issue [#1171](https://github.com/wcyws/xui/issues/1171)，PM07 tracking #7，PM08 consumer tracking #41。
-- baseline `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`；唯一实现分支 `codex/pm07-bundle-single-config-1171`。
+- source parent `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`；本次冻结合同 checkout `65878e9229bf8c21542225f00ab1d29ca587b7d0`；唯一实现分支 `codex/pm07-bundle-single-config-1171`。
 - PM Session `01a09884-aa1d-7fe0-b199-03f9fe61f99f`，capi，gpt-6-astra/medium，完全访问/never，assigned `/home/capi/.codex/worktrees/97de/xui`。
 - 正式 Worker：由 PM 新建 gpt-5.6-luna/max 独立可见任务，capi 自身 HOME/CODEX_HOME/认证、完全访问/never，只在创建流程分配的 worktree 工作；启动后记录实际 Session/cwd/基线。
 
@@ -15,7 +15,7 @@
 - N08-F02 仅接受 v2，继续拒绝空/错误 schema、空 Node、非 exact 本地 Node；只读 `MetaReader.GetMeta("node.id")`，保持调用次数、cause、诊断名、原非 Slot 错误分类和无 DB lifecycle 副作用。删除 Slot 校验、专属错误及诊断 slot 字段，诊断增加 `revision_id`。本片不添加配置身份、Core 语义或 policy 额外校验。
 - v1（含旧 stage-only）在 target 校验以原 schema unsupported 分类拒绝，绝不解释为立即生效。Inspect/Unmarshal/Extract 继续是既有容器/文件叶子能力，schema 拒绝属于 target，不能把独立 Extract 当作 Apply。
 - ApplyResult JSON：`nodeId`、`revisionId`、`runningRevisionId`、`core_type`、`runtimeState`、`status`、`stages`。Go 对应 NodeID/RevisionID/RunningRevisionID/CoreType/RuntimeState/Status/Stages；删除 Slot。运行标识未知或服务不可用时为空。
-- `RuntimeState` 字符串：`applied`（请求配置确实运行）、`unchanged`（失败后旧配置始终运行）、`restored`（失败后恢复旧配置）、`unavailable`（无服务）、`unknown`（回执/运行结果未知）。常量 RuntimeStateApplied/Unchanged/Restored/Unavailable/Unknown。这是回报 vocabulary，本片不实现运行状态判定或伪造成功。
+- `RuntimeState` 字符串：`applied`（请求配置确实运行）、`unchanged`（失败后旧配置始终运行）、`restored`（失败后恢复旧配置）、`unavailable`（无服务）、`unknown`（中心观察的回执/运行结果未知；不表示节点成功或恢复事实）。常量 RuntimeStateApplied/Unchanged/Restored/Unavailable/Unknown。这是回报 vocabulary，本片不实现运行状态判定或伪造成功。
 - 阶段保留 validate/extract/apply-policy/record，删除 stage-slot/switch；增 `StageCheckConfig="check-config"`、`StageApplyConfig="apply-config"`、`StageReconcileLimits="reconcile-limits"`、`StageRestore="restore"`。Status 与 StageResult 结构保留，修正 skipped 的旧切槽注释。
 - succeeded 仅在实际运行配置确认且匹配策略/已知限制确认后可报告；policy 落库不等于 enforcement。unchanged/restored/unavailable 均可如实表达失败及运行标识，unknown 不宣称成功。此处只冻结结果结构与语义，不增加结果状态机或校验框架。
 
@@ -39,11 +39,20 @@ Worker 唯一允许文档路径为本任务文件；PM 自行维护 README、tra
 
 ## 最小验证与闭环
 
-1. 新无 Slot manifest round-trip → Inspect → 真实 MetaRepository target → Extract 固定 core/config.json、traffic/policy.json，Core/policy JSON 语义保真。
+1. 新无 Slot manifest round-trip → Inspect → 真实 MetaRepository target → Extract 固定 `core/config.json`、`policy/traffic-policy.json`，Core/policy JSON 语义保真。
 2. 错误 schema（明确包括 v1 stage-only）、错误 Node 继续拒绝；target 只读与 cause 证明保留。
 3. ApplyResult round-trip 表达新配置成功、旧配置仍运行、恢复旧配置、不可用及 unknown；wire 无旧字段，阶段为新 vocabulary。
 4. 现有 policy 落库不改 counter 的验证保持。
 5. `go test ./internal/contracts/bundle ./internal/node/deploy`；`go test -run '^$' ./internal/node/install ./cmd/xnode`；gofmt 与 git diff --check。Go 缺失在当前用户环境自行安装，记录实际版本，不改 go.mod/go.sum，不扩张全量测试。
+
+## Worker 实际执行记录（2026-09-13）
+
+- `internal/contracts/bundle/bundle.go`：切换唯一 `SchemaVersionV2`，Manifest 改为 `revisionId` 单配置身份并移除 Bundle Slot/切换字段；ApplyResult 增加请求/运行 revision、Core 类型和 RuntimeState，替换旧 stage-slot/switch 为 check-config/apply-config/reconcile-limits/restore，保留 validate/extract/apply-policy/record。
+- `internal/node/deploy/bundle_target.go`：target 仅接受 v2；删除 Bundle Slot 校验及其错误分类，保留 schema、Node、MetaReader/cause、exact Node 匹配和只读数据库行为；诊断移除 slot 并增加 `revision_id`。
+- `internal/contracts/bundle/bundle_test.go`、`internal/node/deploy/bundle_target_test.go`、`internal/node/deploy/inspect_bundle_test.go`、`internal/node/install/bootstrap_test.go`、`cmd/xnode/cli_test.go`：同步 v2/revision wire 与直接消费者 fixture，覆盖 v1 stage-only/schema、target 读链、RuntimeState 五种结果和旧 wire 字段缺失；真实 Init→Reopen→Inspect→target→Extract 链核对两个固定文件及 opaque 内容；`internal/contracts/bundle/doc.go`、`internal/node/deploy/inspect_bundle.go` 仅同步合同注释。
+- `ExtractBundle` 业务未修改；现有固定输出仍为 `core/config.json` 与 `policy/traffic-policy.json`。节点状态库、slot.list、SlotRepo/GetSlots 和失败恢复未触碰；不实现完整 Apply、中心编排、Core adapter 或 enforcement 状态机。
+- 当前 capi 环境安装并使用 `/home/capi/.local/go1.27.1/bin/go`，版本 `go1.27.1 linux/amd64`；未修改 `go.mod`/`go.sum`。
+- 已通过：`go test ./internal/contracts/bundle ./internal/node/deploy`、`go test -run '^$' ./internal/node/install ./cmd/xnode`、gofmt、`git diff --check`。PM08 后继依赖为消费本片 v2/revision/runtime 合同；PM 负责其 owner 文档、catalog、唯一 PR、验收/合并和生命周期收口。
 
 ## 文档和生命周期
 

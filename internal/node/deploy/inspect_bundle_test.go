@@ -20,12 +20,11 @@ func TestInspectBundleReadsRealWireBundleAndReturnsExactManifest(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "bundle with spaces.json")
 	manifest := bundle.Manifest{
-		SchemaVersion:    bundle.SchemaVersionV1,
-		NodeID:           "node-7",
-		Slot:             bundle.SlotB,
-		SwitchAfterApply: true,
-		CoreType:         "xray",
-		CoreVersion:      "25.8.3",
+		SchemaVersion: bundle.SchemaVersionV2,
+		NodeID:        "node-7",
+		RevisionID:    "revision-7",
+		CoreType:      "xray",
+		CoreVersion:   "25.8.3",
 	}
 	decoded := bundle.NewBundle(manifest)
 	if err := decoded.AddComponent(bundle.ComponentDescriptor{
@@ -102,9 +101,9 @@ func TestInspectBundleAcceptsExactPathWithoutTrimming(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, " bundle.json ")
 	wire := mustBundleWire(t, bundle.Manifest{
-		SchemaVersion: bundle.SchemaVersionV1,
+		SchemaVersion: bundle.SchemaVersionV2,
 		NodeID:        "node-with-spaces-in-parent-path",
-		Slot:          bundle.SlotA,
+		RevisionID:    "revision-8",
 		CoreType:      "xray",
 		CoreVersion:   "25.8.3",
 	})
@@ -131,7 +130,7 @@ func TestInspectBundleErrorsHaveStableCodePhasePathAndCause(t *testing.T) {
 	emptyPath := filepath.Join(dir, "empty.json")
 	for path, contents := range map[string][]byte{
 		malformedPath:       []byte(`{"manifest":`),
-		truncatedPath:       []byte(`{"manifest":{"schemaVersion":"bundle.xui/v1"`),
+		truncatedPath:       []byte(`{"manifest":{"schemaVersion":"bundle.xui/v2"`),
 		trailingPath:        []byte(`{"manifest":{},"components":[]} {"manifest":{}}`),
 		wrongTypePath:       []byte(`{"manifest":[],"components":[]}`),
 		wrongComponentsPath: []byte(`{"manifest":{},"components":{}}`),
@@ -322,27 +321,18 @@ func TestInspectBundleDoesNotValidateTargetFields(t *testing.T) {
 			manifest: bundle.Manifest{
 				SchemaVersion: "bundle.xui/v99",
 				NodeID:        "node-7",
-				Slot:          bundle.SlotA,
+				RevisionID:    "revision-9",
 			},
 			wantCode: CodeBundleTargetSchemaUnsupported,
 		},
 		{
 			name: "blank node id",
 			manifest: bundle.Manifest{
-				SchemaVersion: bundle.SchemaVersionV1,
+				SchemaVersion: bundle.SchemaVersionV2,
 				NodeID:        " \t\n",
-				Slot:          bundle.SlotA,
+				RevisionID:    "revision-9",
 			},
 			wantCode: CodeBundleTargetNodeIDBlank,
-		},
-		{
-			name: "invalid slot",
-			manifest: bundle.Manifest{
-				SchemaVersion: bundle.SchemaVersionV1,
-				NodeID:        "node-7",
-				Slot:          bundle.Slot("C"),
-			},
-			wantCode: CodeBundleTargetSlotInvalid,
 		},
 	}
 
@@ -387,20 +377,28 @@ func TestInspectBundleProductionInitReopenInspectThenValidateIsReadOnly(t *testi
 	}
 
 	manifest := bundle.Manifest{
-		SchemaVersion:    bundle.SchemaVersionV1,
-		NodeID:           nodeID,
-		Slot:             bundle.SlotA,
-		SwitchAfterApply: true,
-		CoreType:         "xray",
-		CoreVersion:      "25.8.3",
+		SchemaVersion: bundle.SchemaVersionV2,
+		NodeID:        nodeID,
+		RevisionID:    "revision-10",
+		CoreType:      "xray",
+		CoreVersion:   "25.8.3",
 	}
+	corePayload := json.RawMessage(`{"xray-secret":"opaque"}`)
+	policyPayload := json.RawMessage(`{"policy-secret":"opaque","rules":[{"kind":"opaque"}]}`)
 	built := bundle.NewBundle(manifest)
 	if err := built.AddComponent(bundle.ComponentDescriptor{
 		Name: "opaque-core",
 		Kind: bundle.KindCoreConfig,
-		JSON: json.RawMessage(`{"xray-secret":"opaque"}`),
+		JSON: corePayload,
 	}); err != nil {
 		t.Fatalf("AddComponent(): %v", err)
+	}
+	if err := built.AddComponent(bundle.ComponentDescriptor{
+		Name: "opaque-policy",
+		Kind: bundle.KindTrafficPolicy,
+		JSON: policyPayload,
+	}); err != nil {
+		t.Fatalf("AddComponent(policy): %v", err)
 	}
 	wantManifest := built.Manifest()
 	wire, err := json.Marshal(built)
@@ -444,14 +442,40 @@ func TestInspectBundleProductionInitReopenInspectThenValidateIsReadOnly(t *testi
 	if err := NewBundleTargetValidator(repo).ValidateBundleTarget(inspected); err != nil {
 		t.Fatalf("exact BundleTargetValidator validation: %v", err)
 	}
+	sequence = append(sequence, "extract")
+	staging := filepath.Join(root, "var/lib/xui/staging")
+	t.Cleanup(func() { _ = os.RemoveAll(staging) })
+	extracted, err := ExtractBundle(bundlePath, staging)
+	if err != nil {
+		t.Fatalf("ExtractBundle(%q, %q): %v", bundlePath, staging, err)
+	}
+	wantExtract := ExtractReport{
+		CoreConfigPath:    filepath.Join(staging, "core", "config.json"),
+		TrafficPolicyPath: filepath.Join(staging, "policy", "traffic-policy.json"),
+	}
+	if !reflect.DeepEqual(extracted, wantExtract) {
+		t.Fatalf("ExtractBundle() report = %#v, want %#v", extracted, wantExtract)
+	}
+	for path, wantBytes := range map[string][]byte{
+		wantExtract.CoreConfigPath:    []byte(corePayload),
+		wantExtract.TrafficPolicyPath: []byte(policyPayload),
+	} {
+		gotBytes, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("ReadFile(%q): %v", path, err)
+		}
+		if !reflect.DeepEqual(gotBytes, wantBytes) {
+			t.Fatalf("extracted %q = %s, want exact opaque bytes %s", path, gotBytes, wantBytes)
+		}
+	}
 
 	different := inspected
 	different.NodeID = "different-node"
 	if err := NewBundleTargetValidator(repo).ValidateBundleTarget(different); !errors.Is(err, ErrBundleTargetMismatch) {
 		t.Fatalf("different NodeID validation = %v, want %q", err, CodeBundleTargetMismatch)
 	}
-	if !reflect.DeepEqual(sequence, []string{"state_reopen", "inspect", "validate"}) {
-		t.Fatalf("integration sequence = %#v, want explicit state reopen -> inspect -> validate", sequence)
+	if !reflect.DeepEqual(sequence, []string{"state_reopen", "inspect", "validate", "extract"}) {
+		t.Fatalf("integration sequence = %#v, want explicit state reopen -> inspect -> validate -> extract", sequence)
 	}
 
 	bundleAfter, err := os.ReadFile(bundlePath)
@@ -459,18 +483,18 @@ func TestInspectBundleProductionInitReopenInspectThenValidateIsReadOnly(t *testi
 		t.Fatalf("ReadFile(bundle after): %v", err)
 	}
 	if !reflect.DeepEqual(bundleAfter, bundleBefore) {
-		t.Fatalf("bundle bytes changed after inspect/validate: before=%s after=%s", bundleBefore, bundleAfter)
+		t.Fatalf("bundle bytes changed after inspect/validate/extract: before=%s after=%s", bundleBefore, bundleAfter)
 	}
 	bundleInfoAfter, err := os.Stat(bundlePath)
 	if err != nil {
 		t.Fatalf("Stat(bundle after): %v", err)
 	}
 	if bundleInfoAfter.Size() != bundleInfoBefore.Size() || !bundleInfoAfter.ModTime().Equal(bundleInfoBefore.ModTime()) {
-		t.Fatalf("bundle metadata changed: before size/time=%d/%s after=%d/%s", bundleInfoBefore.Size(), bundleInfoBefore.ModTime(), bundleInfoAfter.Size(), bundleInfoAfter.ModTime())
+		t.Fatalf("bundle metadata changed after inspect/validate/extract: before size/time=%d/%s after=%d/%s", bundleInfoBefore.Size(), bundleInfoBefore.ModTime(), bundleInfoAfter.Size(), bundleInfoAfter.ModTime())
 	}
 	metaAfter := readNodeMetaSnapshot(t, db)
 	if !reflect.DeepEqual(metaAfter, metaBefore) {
-		t.Fatalf("metadata changed after inspect/validate: before=%#v after=%#v", metaBefore, metaAfter)
+		t.Fatalf("metadata changed after inspect/validate/extract: before=%#v after=%#v", metaBefore, metaAfter)
 	}
 }
 

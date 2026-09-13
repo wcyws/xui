@@ -53,7 +53,7 @@ var (
 type BundleInspectError = derrors.DomainError
 
 // InspectBundle reads one local Bundle wire JSON file and returns its public
-// Manifest view. It deliberately leaves schema, Node identity, Slot, payload,
+// Manifest view. It deliberately leaves schema, Node identity, payload,
 // and all apply-stage validation to their owning functions. The returned
 // Manifest follows bundle.Bundle.Manifest's existing shallow-copy semantics;
 // this function does not add a payload deep-copy or immutability guarantee.

@@ -2,6 +2,8 @@ package bundle
 
 import (
 	"encoding/json"
+	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -17,12 +19,11 @@ func TestBundleRoundTrip(t *testing.T) {
 
 	// Build the Bundle via NewBundle + AddComponent.
 	orig := NewBundle(Manifest{
-		SchemaVersion:    SchemaVersionV1,
-		NodeID:           "node-7",
-		Slot:             SlotB,
-		SwitchAfterApply: true,
-		CoreType:         "xray",
-		CoreVersion:      "25.8.3",
+		SchemaVersion: SchemaVersionV2,
+		NodeID:        "node-7",
+		RevisionID:    "revision-7",
+		CoreType:      "xray",
+		CoreVersion:   "25.8.3",
 	})
 	if err := orig.AddComponent(ComponentDescriptor{
 		Name:      "core-config",
@@ -54,17 +55,14 @@ func TestBundleRoundTrip(t *testing.T) {
 
 	// Manifest fields round-trip.
 	m := got.Manifest()
-	if m.SchemaVersion != SchemaVersionV1 {
-		t.Errorf("SchemaVersion = %q, want %q", m.SchemaVersion, SchemaVersionV1)
+	if m.SchemaVersion != SchemaVersionV2 {
+		t.Errorf("SchemaVersion = %q, want %q", m.SchemaVersion, SchemaVersionV2)
 	}
 	if m.NodeID != "node-7" {
 		t.Errorf("NodeID = %q, want %q", m.NodeID, "node-7")
 	}
-	if m.Slot != SlotB {
-		t.Errorf("Slot = %q, want %q", m.Slot, SlotB)
-	}
-	if !m.SwitchAfterApply {
-		t.Errorf("SwitchAfterApply = false, want true")
+	if m.RevisionID != "revision-7" {
+		t.Errorf("RevisionID = %q, want %q", m.RevisionID, "revision-7")
 	}
 	if m.CoreType != "xray" {
 		t.Errorf("CoreType = %q, want %q", m.CoreType, "xray")
@@ -115,6 +113,15 @@ func TestBundleRoundTrip(t *testing.T) {
 	}
 	if _, ok := manifestWire["core_version"]; !ok {
 		t.Error(`wire manifest missing "core_version" key`)
+	}
+	if _, ok := manifestWire["revisionId"]; !ok {
+		t.Error(`wire manifest missing "revisionId" key`)
+	}
+	if _, ok := manifestWire["slot"]; ok {
+		t.Error(`wire manifest unexpectedly contains legacy "slot" key`)
+	}
+	if _, ok := manifestWire["switchAfterApply"]; ok {
+		t.Error(`wire manifest unexpectedly contains legacy "switchAfterApply" key`)
 	}
 	if _, ok := manifestWire["coreType"]; ok {
 		t.Error(`wire manifest unexpectedly contains legacy "coreType" key`)
@@ -173,9 +180,9 @@ func deepEqual(a, b any) bool {
 // invariant tight.
 func TestBundleReplaceKind(t *testing.T) {
 	b := NewBundle(Manifest{
-		SchemaVersion: SchemaVersionV1,
+		SchemaVersion: SchemaVersionV2,
 		NodeID:        "n",
-		Slot:          SlotA,
+		RevisionID:    "revision-1",
 		CoreType:      "xray",
 		CoreVersion:   "25.8.3",
 	})
@@ -197,7 +204,7 @@ func TestBundleReplaceKind(t *testing.T) {
 
 // TestBundleAddComponentErrors verifies AddComponent rejects invalid payloads.
 func TestBundleAddComponentErrors(t *testing.T) {
-	b := NewBundle(Manifest{SchemaVersion: SchemaVersionV1, NodeID: "n", Slot: SlotA})
+	b := NewBundle(Manifest{SchemaVersion: SchemaVersionV2, NodeID: "n", RevisionID: "revision-1"})
 	cases := []struct {
 		name string
 		d    ComponentDescriptor
@@ -223,7 +230,7 @@ func TestBundleAddComponentErrors(t *testing.T) {
 // TestBundleManifestDefensiveCopy verifies Manifest() returns a copy so the
 // caller cannot mutate the Bundle's internal state.
 func TestBundleManifestDefensiveCopy(t *testing.T) {
-	b := NewBundle(Manifest{SchemaVersion: SchemaVersionV1, NodeID: "n", Slot: SlotA, SwitchAfterApply: true})
+	b := NewBundle(Manifest{SchemaVersion: SchemaVersionV2, NodeID: "n", RevisionID: "revision-1"})
 	if err := b.AddComponent(ComponentDescriptor{Name: "core", Kind: KindCoreConfig, JSON: json.RawMessage(`{}`)}); err != nil {
 		t.Fatal(err)
 	}
@@ -237,9 +244,16 @@ func TestBundleManifestDefensiveCopy(t *testing.T) {
 
 // TestApplyResultAddStage verifies the AddStage helper appends and chains.
 func TestApplyResultAddStage(t *testing.T) {
-	r := &ApplyResult{NodeID: "n", Slot: SlotB, Status: StatusRunning}
+	r := &ApplyResult{
+		NodeID:            "n",
+		RevisionID:        "revision-2",
+		RunningRevisionID: "",
+		CoreType:          "xray",
+		RuntimeState:      RuntimeStateUnknown,
+		Status:            StatusRunning,
+	}
 	r.AddStage(StageResult{Name: StageValidate, Status: StatusSucceeded}).
-		AddStage(StageResult{Name: StageSwitch, Status: StatusSkipped, Detail: map[string]string{"reason": "not-requested"}})
+		AddStage(StageResult{Name: StageRestore, Status: StatusSkipped, Detail: map[string]string{"reason": "not-required"}})
 
 	if len(r.Stages) != 2 {
 		t.Fatalf("len(Stages) = %d, want 2", len(r.Stages))
@@ -247,29 +261,111 @@ func TestApplyResultAddStage(t *testing.T) {
 	if r.Stages[0].Name != StageValidate || r.Stages[0].Status != StatusSucceeded {
 		t.Errorf("stage[0] = %+v", r.Stages[0])
 	}
-	if r.Stages[1].Name != StageSwitch || r.Stages[1].Status != StatusSkipped {
+	if r.Stages[1].Name != StageRestore || r.Stages[1].Status != StatusSkipped {
 		t.Errorf("stage[1] = %+v", r.Stages[1])
 	}
 }
 
 // TestApplyResultRoundTrip verifies an ApplyResult survives JSON round-trip.
 func TestApplyResultRoundTrip(t *testing.T) {
-	r := &ApplyResult{NodeID: "n", Slot: SlotA, Status: StatusSucceeded}
-	r.AddStage(StageResult{Name: StageExtract, Status: StatusFailed, Error: "boom", Detail: map[string]string{"k": "v"}})
+	cases := []struct {
+		name         string
+		runtimeState RuntimeState
+		runningID    string
+		status       Status
+		stages       []StageResult
+	}{
+		{
+			name:         "applied",
+			runtimeState: RuntimeStateApplied,
+			runningID:    "revision-2",
+			status:       StatusSucceeded,
+			stages: []StageResult{
+				{Name: StageCheckConfig, Status: StatusSucceeded},
+				{Name: StageApplyConfig, Status: StatusSucceeded},
+				{Name: StageReconcileLimits, Status: StatusSucceeded},
+				{Name: StageRecord, Status: StatusSucceeded},
+			},
+		},
+		{
+			name:         "unchanged",
+			runtimeState: RuntimeStateUnchanged,
+			runningID:    "revision-1",
+			status:       StatusFailed,
+			stages: []StageResult{
+				{Name: StageCheckConfig, Status: StatusSucceeded},
+				{Name: StageApplyConfig, Status: StatusFailed, Error: "apply failed", Detail: map[string]string{"reason": "old-config-running"}},
+				{Name: StageRestore, Status: StatusSkipped, Detail: map[string]string{"reason": "unchanged"}},
+				{Name: StageRecord, Status: StatusFailed, Error: "apply failed"},
+			},
+		},
+		{
+			name:         "restored",
+			runtimeState: RuntimeStateRestored,
+			runningID:    "revision-1",
+			status:       StatusFailed,
+			stages: []StageResult{
+				{Name: StageCheckConfig, Status: StatusSucceeded},
+				{Name: StageApplyConfig, Status: StatusFailed, Error: "apply failed"},
+				{Name: StageRestore, Status: StatusSucceeded, Detail: map[string]string{"running_revision_id": "revision-1"}},
+				{Name: StageRecord, Status: StatusFailed, Error: "apply failed"},
+			},
+		},
+		{
+			name:         "unavailable",
+			runtimeState: RuntimeStateUnavailable,
+			status:       StatusFailed,
+			stages: []StageResult{
+				{Name: StageCheckConfig, Status: StatusFailed, Error: "core unavailable", Detail: map[string]string{"reason": "service-unavailable"}},
+				{Name: StageRecord, Status: StatusFailed, Error: "core unavailable"},
+			},
+		},
+		{
+			name:         "unknown",
+			runtimeState: RuntimeStateUnknown,
+			status:       StatusRunning,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			r := &ApplyResult{
+				NodeID:            "n",
+				RevisionID:        "revision-2",
+				RunningRevisionID: tc.runningID,
+				CoreType:          "xray",
+				RuntimeState:      tc.runtimeState,
+				Status:            tc.status,
+				Stages:            tc.stages,
+			}
 
-	data, err := json.Marshal(r)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var got ApplyResult
-	if err := json.Unmarshal(data, &got); err != nil {
-		t.Fatal(err)
-	}
-	if got.NodeID != r.NodeID || got.Slot != r.Slot || got.Status != r.Status {
-		t.Errorf("header round-trip mismatch: %+v vs %+v", got, r)
-	}
-	if len(got.Stages) != 1 || got.Stages[0].Name != StageExtract || got.Stages[0].Error != "boom" {
-		t.Errorf("stage round-trip mismatch: %+v", got.Stages)
+			data, err := json.Marshal(r)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var wire map[string]json.RawMessage
+			if err := json.Unmarshal(data, &wire); err != nil {
+				t.Fatal(err)
+			}
+			if _, ok := wire["slot"]; ok {
+				t.Error(`wire unexpectedly contains legacy "slot" key`)
+			}
+			if strings.Contains(string(data), "stage-slot") || strings.Contains(string(data), `"switch"`) {
+				t.Errorf("wire contains removed stage vocabulary: %s", data)
+			}
+
+			var got ApplyResult
+			if err := json.Unmarshal(data, &got); err != nil {
+				t.Fatal(err)
+			}
+			if got.NodeID != r.NodeID || got.RevisionID != r.RevisionID ||
+				got.RunningRevisionID != r.RunningRevisionID || got.CoreType != r.CoreType ||
+				got.RuntimeState != r.RuntimeState || got.Status != r.Status {
+				t.Errorf("header round-trip mismatch: %+v vs %+v", got, r)
+			}
+			if !reflect.DeepEqual(got.Stages, r.Stages) {
+				t.Errorf("stage round-trip mismatch: %+v", got.Stages)
+			}
+		})
 	}
 }
 
@@ -277,9 +373,9 @@ func TestApplyResultRoundTrip(t *testing.T) {
 // pre-populated Manifest.Components (the payload bytes live on the Bundle).
 func TestNewBundleManifestComponentsCleared(t *testing.T) {
 	pre := Manifest{
-		SchemaVersion: SchemaVersionV1,
+		SchemaVersion: SchemaVersionV2,
 		NodeID:        "n",
-		Slot:          SlotA,
+		RevisionID:    "revision-1",
 		Components:    []ComponentDescriptor{{Name: "stale", Kind: KindCoreConfig, JSON: json.RawMessage(`{}`)}},
 	}
 	b := NewBundle(pre)
