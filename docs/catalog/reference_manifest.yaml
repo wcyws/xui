@@ -37,6 +37,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  c17_f10_evidence:
+    document: docs/pm/PM06/workers/c17-f10-compile-trace.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [infra/conf/xray.go, infra/conf/vless.go, infra/conf/hysteria.go]
+    adopted: tag-based object identity, VLESS UUID and HY2 auth, effective non-null clients precedence over users
+    rejected: array position as identity, reconstructing final JSON or applied mappings
   c17_f07_evidence:
     document: docs/pm/PM06/workers/c17-f07-raw-patch.md
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
@@ -111,6 +117,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
     latest_seen_at: '2026-08-04T09:52:45Z'
+  c17_f10_evidence:
+    document: docs/pm/PM06/workers/c17-f10-compile-trace.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/web/service/xray.go]
+    adopted: database object identity carried into final protocol credentials
+    rejected: panel filtering and lifecycle semantics, display email as XUI stable client identity
   c17_f07_template_evidence:
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
     read_only_checkout: /tmp/xui-pm06-c17-f07/3x-ui
