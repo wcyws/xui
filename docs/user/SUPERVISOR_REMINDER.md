@@ -4,7 +4,7 @@
 
 ## 当前明确要求
 
-- 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，承接 Issue #1167 文档 Git 收口。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
+- 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，文档集成已提交 [PR #1168](https://github.com/wcyws/xui/pull/1168)，按 Issue #1167 核对 Git 收口。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
 
 - 本任务专门全面处理文档，覆盖产品、架构、函数与各Role职责；用辅助agent分批，按真实读取范围报告结果并同步所有受影响current/索引。进度见[REVIEW_PROGRESS](../core/REVIEW_PROGRESS.md)。
 - Supervisor保持轻量：派遣和管理Reviewer/PM、处理全局冲突并核对高层闭环；PM管理Worker并完成普通产品PR验收、返修、合并及清理。Supervisor不越级操作Worker或包办领域技术工作。

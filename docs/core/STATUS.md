@@ -19,7 +19,7 @@
 
 当前 Supervisor 为 `01a09821-6930-72f2-a5d8-9f81ae36058a`，用户于 2026-09-13 指定接替 root 的中断任务。实际 Linux 用户 `capi`，使用自身 HOME/CODEX_HOME 与认证，`gpt-6-astra / medium`、assigned `/work/xui`、完全访问、approval never、sudo 可用。root 前任 `01a09617-d2f8-7d01-ad41-2b302b12d828` 为 systemError，原任务及工作区保留；任务列表未见活动 XUI PM/Worker。更早前任的归档事实只作历史。
 
-两项产品裁决已采用并收敛交接/进度残留：迟报按中心收到时间入新周期；SSH 首次自动记录，密钥或地址变化需 UI 确认。文档生命周期进行中：前任原始 212 项备份保留，本次接管 214 项状态及文件另存于 `/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`；本地 main 落后 fresh origin/main `9d1e38cf58e9fd40337b530a104032c1f7230cef` 1139 个提交，保持工作树与 main 不被覆盖。后续集成须保留远端有效交付证据，不恢复旧规划或 Role/Zcode 指令。唯一文档分支/commit/PR/merge 与工作区保留条件记录于 [Issue #1167](https://github.com/wcyws/xui/issues/1167)，使用前查询 live 状态。
+两项产品裁决已采用并收敛交接/进度残留：迟报按中心收到时间入新周期；SSH 首次自动记录，密钥或地址变化需 UI 确认。文档集成已提交至 [PR #1168](https://github.com/wcyws/xui/pull/1168)，正文引用、catalog 与纯文档边界核对通过；PR 的合并状态以 live GitHub 为准。保全情况：前任原始 212 项备份保留，本次接管 214 项状态及文件另存于 `/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`；本地 main 落后 fresh origin/main `9d1e38cf58e9fd40337b530a104032c1f7230cef` 1139 个提交，保持工作树与 main 不被覆盖。集成已保留远端有效交付证据，不恢复旧规划或 Role/Zcode 指令。唯一分支为 `codex/docs-1167-canonical-integration`，提交/合并与工作区保留条件见 [Issue #1167](https://github.com/wcyws/xui/issues/1167) 和 PR #1168。确认合并后本专门文档任务收口；产品开发仍需用户明确恢复，不据此文档任务自动派遣。
 
 无效旧状态、重复快照和过时指令直接删除；有效证据按[索引](../archive/README.md)查询，不恢复旧任务进行时。
 

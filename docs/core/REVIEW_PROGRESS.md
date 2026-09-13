@@ -58,4 +58,4 @@
 
 本轮复核 534 个唯一 Function、1571 points、788 条唯一调用边及反向 caller、18 PM 的 ID/数量/点数、13 个退役 ID 隔离、完整合同覆盖；全部通过。集成保留远端新增 138 份文档，只排除已退役的重复旧规划 trace matrix。正文 Markdown 链接/锚点检查通过；已排除代码块中的 Go 泛型，前任记录中的 `(err)` 不是真实链接问题。相对远端只有文档差异，`git diff --check` 通过，共享 index 与 main 未改变。
 
-验证脚本与接管快照位于 `/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`；辅助脚本使用该目录内 PyYAML，不改项目依赖。本轮为既有文档集成结果的恢复核对，不声称再次全文审查所有文档，也未运行产品端到端验收。GitHub 最终状态以 Issue #1167 关联 PR 为准。
+验证脚本与接管快照位于 `/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`；辅助脚本使用该目录内 PyYAML，不改项目依赖。本轮为既有文档集成结果的恢复核对，不声称再次全文审查所有文档，也未运行产品端到端验收。唯一文档分支 `codex/docs-1167-canonical-integration` 已提交 [PR #1168](https://github.com/wcyws/xui/pull/1168)；GitHub 最终状态以该 PR 与 Issue #1167 为准。

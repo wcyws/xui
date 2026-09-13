@@ -1,6 +1,6 @@
-# 文档任务交接
+# 文档任务接管与集成记录
 
-继续XUI专门文档任务，工作区/work/xui。先读docs/README.md、USER_REQUIREMENTS和原文索引，再读本文件、REVIEW_PROGRESS.md与REVIEW_2026-09-12_OVERALL.md；不要重新通读全部历史。
+XUI 专门文档任务的接管与恢复记录，工作区 /work/xui。提交位于 [PR #1168](https://github.com/wcyws/xui/pull/1168)，是否仍有待收口项先查询该 PR 与 Issue #1167 的 live 状态；已合并时不得重复集成。先读docs/README.md、USER_REQUIREMENTS和原文索引，再读本文件、REVIEW_PROGRESS.md与REVIEW_2026-09-12_OVERALL.md；不要重新通读全部历史。
 
 ## 用户范围与最新规则
 
