@@ -97,7 +97,7 @@
 
 `PATCH /api/v1/nodes/{id}/draft` 的body是对象，可选 `inbounds`、`outbounds`、`core`、`raw_patch`，复用typed Document字段结构；未提供保留，列表完整替换/`[]`清空，Core `{}`保存未配置态，四组显式null拒绝。`raw_patch`为`{"present":true,"value":null}`等carrier，内部absent/null/value与大数文本保持。未知字段沿现有adapter忽略，不映射Version/schema/Traffic Policy/Quota/身份修改。
 
-`{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00后继负责全局router/app注册，本条不是Controller入口上线声明。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
+`{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
 
 ### C02-F20 Draft compile HTTP冻结
 
