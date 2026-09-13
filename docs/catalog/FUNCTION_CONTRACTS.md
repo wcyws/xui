@@ -4487,20 +4487,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C17-F02 — `CompileInbounds(ir)`
+## C17-F02 — `CompileInbounds(inputs []inbound.InboundIR, identities []ClientStatIdentity) (CompiledInbounds, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 逐入站编译。 |
-| Input | InboundIR 列表 |
-| Output | []JSON |
+| Responsibility | 逐入站按 ClientIR.ID 精确连接显式持久统计身份，复用 typed renderer，在同次编译中产生 JSON 与实际身份/成员映射；保留调用方输入和展示 label。 |
+| Input | typed InboundIR 列表；ClientStatIdentity{ClientID, XrayUserStatIdentity}，由调用方从同次冻结 C09-F08 view 投影；不读取 DB、不从 label/UUID 生成身份。 |
+| Output | CompiledInbounds{JSON, ClientIdentities, InboundBindings}；JSON 为 []map[string]any，client 映射为 ClientID/CoreEmail 且去重，binding 为 InboundID/Tag/实际 Core Protocol/ClientIDs，均按实际编译顺序。 |
 | Caller / actor | C17-F01 |
 | Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 错误包含 inbound_id |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只变换传入值/生成产物，不直接落 DB 或 SSH；产物不证明节点 applied，持久化由调用方领域负责。 |
+| Result / debug | 错误包含 inbound_id；缺所需身份/tag、矛盾映射或 renderer 失败均返回零产物，不 fallback/生成/静默跳过。跨入站同 client 使用身份原值；case-fold 冲突只限制同一 VLESS 入站实际用户。 |
+| Minimal verification | 真实 PM04 repository/view → typed inbound → 本次产物；跨入站身份一致、label 独立、输入不变、失败零产物；VLESS/HY2 官方 26.7.28 配置检查，返回 CoreEmail/Tag 驱动 N06-F06→N04-F08 后目标新认证失效而控制用户/未选入站保持。 |
 
 
 ## C17-F03 — `CompileOutbounds(ir)`

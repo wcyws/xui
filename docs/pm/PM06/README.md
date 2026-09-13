@@ -80,14 +80,6 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 建议起步
-
-1. `C14-F01` — `CreateTransport(kind)`
-2. `C14-F03` — `ValidateTransport(kind, config)`
-3. `C15-F01` — `CreateSecurity(kind)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
-
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -102,11 +94,16 @@
 - 输入 PM05规范化配置与明确 Core元数据，输出该次中心配置的目标 Core JSON、校验结果与差异，供 PM17预览和 PM07 Push。
 - 编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
 
-## 当前状态
+## 当前状态（2026-09-13）
 
-已交付Transport constructor/validation与GenerateRealityShortID基础；分别见 [C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。其余Security/Advanced/Compiler按fresh代码确定；历史PM Session/旧main SHA不表示当前活动状态。
+[C17-F02 stable identities](workers/c17-f02-stable-identities.md) 已由 PM06 独立验收；交付 [PR #1212](https://github.com/wcyws/xui/pull/1212)、[Function #1211](https://github.com/wcyws/xui/issues/1211)、[tracking #298](https://github.com/wcyws/xui/issues/298)。正式 Reviewer 跨 PM 判定、完整签名、Reference、运行命令和接受树保存在该任务证据。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+- `CompileInbounds(inputs, identities)` 返回同次 `JSON`、去重 `ClientIdentities` 和真实 `InboundBindings`；按 ClientIR.ID 使用持久身份原值，保留 label/输入，失败零产物。VLESS/HY2 官方配置检查及返回 email/tag → N06-F06 → N04-F08 的真实新认证移除闭环通过。
+- PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 在 assigned `e230/xui` 验收；唯一 Worker `01a09951-d664-7133-bc1f-03b4a94ba176` 在 assigned `6cc7/xui` 完成并提交，无 Active Worker 或下一 Function 派遣。PM 自身等待 Supervisor 收口；PR merge/Worker 归档/远端分支与临时工作区回收的最终事实见 tracking #298。
+- 产品实际基线 `5eedcdbd`、bootstrap `2f8ed59a`；接受实现 `e7959f21`，compiler subtree `42bdde4e27762277f0824fb98f9d3d8766e4ca89`。独立 `XRAY_BINARY=... go test -count=1 -v ./internal/xraymodel/...`、gofmt/diff-check 通过。
+- C09-F08 持久稳定身份 view 已有；C17-F01 总编译/raw-patch 后对应核对、资格、N06-F05、生产 Agent 和 Bundle/Apply 尚未闭合。本片只交付编译产物，不证明节点已应用或完整配额。
+
+现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。
 
 ## 接口与任务证据
 
