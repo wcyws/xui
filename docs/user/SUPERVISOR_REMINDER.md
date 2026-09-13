@@ -12,7 +12,7 @@
 - 四Role均负责各自ownership内文档与路由/索引/历史/交接。创建下级时明确提醒文档责任、允许路径、参考、验证与交接要求；跨owner修改向相应owner交接，不默默遗漏。
 - 最新模型与并发只查DELIVERY，不复制另一份矩阵。动态Role/Issue/PR/分支/代码状态重新查询，不能按历史报告恢复开发。
 - 中心保存并显式Push，节点单运行配置；节点A独立、用户B跨节点；离线继续服务与已下发限制，恢复补账并同步，接受可能超额。产品细节只认[PRODUCT](../core/PRODUCT.md)。
-- 当前推进依赖已闭合的候选检查，不越界实现完整 Apply；Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
+- 候选与 Bundle 检查已交付；下一步定向审查单运行状态与真实 Apply 后继依赖，不以检查冒充完整 Apply；Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
 
 ## 连续执行与交接
 
@@ -26,4 +26,4 @@
 
 本次 Reviewer 正式任务已归档，干净临时 worktree 已回收；root 前任任务和共享 `/work/xui` 保留。
 
-当前 Supervisor 因上下文状态混用风险冻结的新调度已保持至全部 PM 自然返回。现已完成核验并保存[正式交接提示词](../core/SUPERVISOR_HANDOFF_2026-09-13.md)，准备创建继任 capi Supervisor；接管后继续 fresh 选择后继依赖，不重复已交付 Function。
+继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已 fresh 接管并归档前任 `01a09821-6930-72f2-a5d8-9f81ae36058a`，保留 `/work/xui`。原交接见[交接证据](../core/SUPERVISOR_HANDOFF_2026-09-13.md)。当前按 [Issue #1179](https://github.com/wcyws/xui/issues/1179) 定向核对单运行状态、PM09 读取及 Core/限制执行的跨 PM 边界；Reviewer `01a098b9-4f11-7441-b539-a7242f1ccbc4` 已正式 active，Astra medium、完全访问、approval never、干净 assigned worktree 和基线已核验。没有活动 PM 或产品实现派遣。

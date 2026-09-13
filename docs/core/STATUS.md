@@ -5,7 +5,7 @@
 ## 当前任务与角色
 
 - 用户要求 capi Supervisor 持续按既定角色流程推进；不重复索取常规派遣授权，不在中间汇报停下。产品删除、范围冲突和正式交接仍遵循[当前用户要求](../user/USER_REQUIREMENTS.md)。
-- Supervisor：`01a09821-6930-72f2-a5d8-9f81ae36058a`，assigned `/work/xui`，capi 自身环境与认证。
+- Supervisor：`01a098b7-7cf0-7c71-a06c-d12f867b6f29`，assigned `/home/capi/.codex/worktrees/afd7/xui`。真实 turn_context 已核验 capi 自身环境、Astra medium、完全访问、approval never；前任 `01a09821-6930-72f2-a5d8-9f81ae36058a` 已收到接管证据并归档，共享 `/work/xui` 保留。
 - N08-F05 已通过 [PR #1176](https://github.com/wcyws/xui/pull/1176) 合并，merge `fff391646abb456b0875f938148261b32c41566b`，#1175 CLOSED。PM08 `01a098aa-3324-75a3-940e-78f672e19cf0` 已返回最终证据、完成并归档，干净 5133 worktree 已回收；Worker 由 PM 完成归档和回收。当前无待返回的已派 PM。
 - PM07 `01a09884-aa1d-7fe0-b199-03f9fe61f99f` 已完成并归档，干净临时 worktree 已回收。其 Worker 已由 PM07 完成归档和回收，没有待返回的 PM07。
 
@@ -30,6 +30,8 @@ N08-F06、N07-F04、单运行状态存取与 PM09 读链迁移、PM10 资格/限
 
 当前 capi Go 工具链为 `/home/capi/.local/go1.27.1`，由 owning PM/Worker 验证使用，未修改 go.mod/go.sum。正式 Role 仅在各自 assigned worktree 工作，永久 ownership 不因直接消费者例外而变化。
 
-## Supervisor 上下文交接状态
+## 本轮接管与下一步
 
-当前 Supervisor 因多轮旧基线、额度中断及交付状态混用风险，已先冻结新增 Function，再等待唯一已派 PM08 N08-F05 自然返回。该链现已完整收口，无待返回 PM、无产品 blocker。已准备[完整交接与可复制提示词](SUPERVISOR_HANDOFF_2026-09-13.md)；下一步创建新的 capi Supervisor，继任者 fresh 确认后归档旧任务并继续推进。本文记录准备完成，不预先声称新任务已创建。
+交接文档 [PR #1178](https://github.com/wcyws/xui/pull/1178) 已合并，#1177 CLOSED；接管 fresh HEAD=origin/main=`913e15cc5404c9a37795036c8bc6cb8c1f0e0a61`。已核验近期合并与归档列表：无待返回 PM，近期任务分支和临时工作区已回收。旧 Zcode 队列和其他历史工作区不恢复、不清理。
+
+[Issue #1179](https://github.com/wcyws/xui/issues/1179) 记录继任与下一阶段 Review：定向核对运行状态存取、Core 启动、PM09 读取和 PM10 资格/限制执行，选择下一依赖闭合的最小任务；当前无产品实现派遣。Reviewer `01a098b9-4f11-7441-b539-a7242f1ccbc4` 在 assigned `8891/xui` 正式 active；已核验 Astra medium、完全访问、approval never、干净 detached `913e15cc`，只读分析。旧 Slot/读取链删除若为最短迁移所需，应先列作用、原因和影响交用户批准；不得凭空加兼容层规避裁决。

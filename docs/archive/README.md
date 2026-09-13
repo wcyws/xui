@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 Supervisor 正式继任](2026-09-13_USER_SUPERVISOR_SUCCESSION.md)
+
 - [2026-09-13 capi 接替 root Supervisor](2026-09-13_USER_SUPERVISOR_CAPI_TAKEOVER.md)
 
 仅在核对具体裁决或解决冲突时展开。旧用户要求原文可保留用于核对先后关系，但其执行含义以最新明确裁决为准；不得把历史原文复制成新任务指令。
