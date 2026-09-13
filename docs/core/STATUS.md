@@ -10,9 +10,13 @@ Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `/home/capi/
 
 原派 PM 已最终返回。最后 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724` 本轮 native wait 再次确认 completed 和最终短证据，归档列表一致；6f98/601b/e230/6cc7/ef25 均已无目录，没有继承待返回 PM/Worker。历史 Role 不恢复。
 
-接管文档 #1222 已合并，#1221 已关闭。fresh catalog/代码表明 C11-F07 `MergeRawPatch` 尚未实现，既有合同为 PM05 的无外部依赖 RFC 7396 合并 helper，C17-F07 为其消费者。已创建正式 PM05 `01a099e0-ce03-7f61-9d2c-9ce4946c67d4`，assigned `7a67/xui`，native list/wait 为 active，实际 rollout 为 Astra medium、完全访问/never；由其完成此最小 provider，普通实现与产品验收/合并由 PM 负责，Worker 由 PM 自行管理；完整编译器/Apply 缺口仍见下方，不把 helper 交付冒充总链完成。
+接管文档 #1222 已合并，#1221 已关闭。本轮 PM05 `01a099e0-ce03-7f61-9d2c-9ce4946c67d4` 已返回 C11-F07 最终短证据；产品 #1226 MERGED、#1225 CLOSED，#22/README 已同步，无 Active 或待返回 Worker。PM05 native wait 确认 completed/final 后已归档且列表确认，干净 assigned 7a67 已回收。
+
+fresh C17-F07 合同与代码核对：必需 provider C11-F07 已交付，ApplyRawPatch 仍未实现。下一项为 PM06 消费唯一 helper，校验 patch 后必需 API/统计/稳定身份并返回字段错误；普通实现与验收由新 PM06 自主执行，完整 C17-F01/maps/Apply 仍是后继。
 
 ## 已交付能力
+
+- [#1226](https://github.com/wcyws/xui/pull/1226)，merge `aa6da6a4b5f6e76b1000f1079f49fce964e44155`，#1225 CLOSED：C11-F07 `ir.MergeRawPatch(rendered, patch any) (any, error)` 实现 RFC7396 对象递归、null 成员删除和非对象/数组替换，返回独立 UseNumber JSON 值树，保留输入。PM 独立 Go1.27.1 ir/compiler 两包通过，外部示例实际调用 helper→RenderCanonicalJSON；验收/final/merge ir tree 同为 `2de5d8ce`，final head `362aaeae` 与 merge 全树一致。[验收](https://github.com/wcyws/xui/pull/1226#issuecomment-5652365130)、[最终短证据](https://github.com/wcyws/xui/issues/22#issuecomment-5652374261)、[任务](../pm/PM05/workers/C11-F07.md)。nil patch 是 JSON null，不代表未提供 patch。C17-F07 尚未接入，必需 API/统计/身份最终检查未交付；不代表完整编译/Apply/配额完成。
 
 - [#1216](https://github.com/wcyws/xui/pull/1216)，merge `c6ed930f20771f570cf711e8e0ba76d1155e0d2f`，#1215 CLOSED：C17-F06 `CompileLocalAPI(address)` 返回实际 API/Inbound/Rule，显式 loopback 地址、TCP dokodemo-door、内部 `xui-api` tag、StatsService/HandlerService；错误零产物，无默认端口或运行副作用。PM 独立 Go1.27.1 定向单测及官方 Xray26.7.28 临时 Core 验证通过，实际 `127.0.0.2` 端点读取统计并列出/移除编译用户。final `24bb60a7` 与 merge 全树一致，compiler subtree `751f07b1` 与验收一致。[PM验收](https://github.com/wcyws/xui/pull/1216#issuecomment-5651669314)、[任务](../pm/PM06/workers/c17-f06-local-api.md)。IPv6/localhost 仅片段测试；完整 C17-F01 须保留内部 tag、前置 API 规则并检查 raw patch 后结果。
 
