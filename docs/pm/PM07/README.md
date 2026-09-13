@@ -93,13 +93,9 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 建议起步
+## 后续选择
 
-1. `BUNDLE-CONTRACT` — 落盘最小 `manifest/apply-result`，邀请 PM08 评审；这是 PM08 Apply 的前置条件，不占 Function ID
-2. `C18-F01` — `ListConfiguredXrayVersions()`
-3. `C18-F02` — `FetchOfficialVersionList()`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+当前 #1171 优先完成共享单配置合同及现有直接消费者迁移。Core 版本与中心编排在本片之外；后续任务由 fresh 代码与真实依赖决定，不根据旧建议重复派遣 Bundle 基础。新 Worker 任务在 `workers/` 下按 PM 路由模板落盘，完成后同步本文件与任务证据。
 
 ## 完成定义
 
@@ -114,7 +110,7 @@
 
 - 输入为目标 Node、中心本次配置标识、Core类型与目标配置、需要同步的独立策略；PM17提供持久化内容，PM05/PM06编译，PM03传输，PM08检查并应用。
 - 保存与 Push分开。Push冻结本次内容后才发起部署，节点只有一套运行配置；不提供用户 A/B Slot选择、切换或双槽管理流程。
-- PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；具体 wire与迁移由后续实现任务同步，旧实现字段只作现存代码事实，不是继续开发的合同。
+- PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；本次 v2 精确 wire、目标校验及结果词汇冻结在 [#1171 任务](workers/bundle-single-config-1171.md)，旧协议不兼容。
 - 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。回执未知交由 PM09读实际标识核对，不虚报成功。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
 
@@ -122,7 +118,7 @@
 
 2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 已派遣，PM07 是 BUNDLE-CONTRACT + N08-F02 及精确直接消费者迁移的唯一 integrating owner。用户已批准首片删除旧 Bundle Slot/切换与 A/B 校验，不加旧协议兼容层；节点状态库、slot.list、失败恢复保留。
 
-合同冻结于 [唯一任务文件](workers/bundle-single-config-1171.md)：bundle.xui/v2、revisionId、实际 runningRevisionId/Core/runtimeState 和真实单配置阶段。PM Session `01a09884-aa1d-7fe0-b199-03f9fe61f99f`，capi，gpt-6-astra/medium，完全访问/never；assigned `/home/capi/.codex/worktrees/97de/xui`，fresh baseline `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`。唯一分支 `codex/pm07-bundle-single-config-1171`，Worker 待创建，PR 待创建，tracking #7/#41。
+合同冻结于 [唯一任务文件](workers/bundle-single-config-1171.md)：bundle.xui/v2、revisionId、实际 runningRevisionId/Core/runtimeState 和真实单配置阶段。PM Session `01a09884-aa1d-7fe0-b199-03f9fe61f99f`，capi，gpt-6-astra/medium，完全访问/never；assigned `/home/capi/.codex/worktrees/97de/xui`，fresh baseline `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`。唯一分支 `codex/pm07-bundle-single-config-1171`，唯一 Worker `01a09886-cefe-7e41-a45f-a7ea37614fd3` 已通过启动验收：capi 自身环境、gpt-5.6-luna/max、danger-full-access/never，assigned `/home/capi/.codex/worktrees/4c5f/xui`，分支基线 `65878e9229bf8c21542225f00ab1d29ca587b7d0`。产品提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b` 已通过 PM 允许路径/调用数据流检查及两条最小命令，Worker 已提交并 detach，PR 待创建，tracking #7/#41。
 
 完整 Apply、运行状态迁移与 PM10 限制执行仍为后继依赖，本片不宣称完成 Push 主链。旧 core-neutral 证明只对应历史版本。
 

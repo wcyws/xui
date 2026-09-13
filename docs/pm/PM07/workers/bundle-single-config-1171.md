@@ -5,7 +5,7 @@
 - Issue [#1171](https://github.com/wcyws/xui/issues/1171)，PM07 tracking #7，PM08 consumer tracking #41。
 - source parent `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`；本次冻结合同 checkout `65878e9229bf8c21542225f00ab1d29ca587b7d0`；唯一实现分支 `codex/pm07-bundle-single-config-1171`。
 - PM Session `01a09884-aa1d-7fe0-b199-03f9fe61f99f`，capi，gpt-6-astra/medium，完全访问/never，assigned `/home/capi/.codex/worktrees/97de/xui`。
-- 正式 Worker：由 PM 新建 gpt-5.6-luna/max 独立可见任务，capi 自身 HOME/CODEX_HOME/认证、完全访问/never，只在创建流程分配的 worktree 工作；启动后记录实际 Session/cwd/基线。
+- 正式 Worker `01a09886-cefe-7e41-a45f-a7ea37614fd3`：gpt-5.6-luna/max，capi 自身 HOME/CODEX_HOME/认证、完全访问/never；assigned `/home/capi/.codex/worktrees/4c5f/xui`，启动基线 `65878e9229bf8c21542225f00ab1d29ca587b7d0`。PM 已通过实际 Session/权限/Git 启动验收。
 
 ## 冻结输入、输出和语义
 
@@ -61,3 +61,9 @@ Worker 唯一允许文档路径为本任务文件；PM 自行维护 README、tra
 Worker 分阶段更新本任务的实际修改、最小验证、已知边界与 PR 证据；不只追加失效状态。PM 负责 Worker 无权改的领域 current/索引/历史迁移及全局补丁集成。跨 owner 文档冲突沿 Worker→PM→Supervisor 上报，禁止猜测产品语义。
 
 Worker 完成后提交至唯一实现分支并向 PM 返回 commit、diff 路径、验证、直接消费者和剩余依赖；由 PM 验收、返修、创建/合并唯一 PR、Issue/tracking 收口、Worker 归档和干净 worktree/branch 回收。不得自归档 PM。未授权 workaround/实现债：无。
+
+## PM 验收（2026-09-13）
+
+接受 Worker 产品提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b`，逐项核对 diff、允许路径、实际调用和数据流；补正真实 Extract 链及 unknown/失败阶段样例后通过。PM 在自身 assigned worktree 使用 Go 1.27.1 独立运行两条冻结命令全部通过，gofmt/diff check 通过。Core/policy 保真、target cause/只读、现有 policy/counter 证明保持；未修改状态库/读链/恢复或 Extract/policy 业务。
+
+Worker 已提交并在干净 assigned worktree detach 释放唯一分支。PM 已集成 PM07/PM08 current、旧 Core-neutral 证据与 N08-F02 catalog；Function/边/永久 ownership 未变化，Supervisor 六文件补丁与原始应用内容逐字节一致。PR/合并与归档回收事实在 #1171、#7/#41 同轮记录。
