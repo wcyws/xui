@@ -4,13 +4,15 @@
 
 ## 当前执行
 
-用户已手动开启持续工作。Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 在 assigned `cc55/xui` fresh 接管，前任 `01a09bac` 已确认归档；#1272 MERGED/#1271 CLOSED，接管 main `fe956eca`。前轮 F02 #1274/#1273 与 PM/Worker 归档已核验；不恢复旧 Role。
+用户已手动开启持续工作。Supervisor `01a09c08-5794-7c00-9e45-99200ac78274`在assigned `a53d/xui` fresh接管，前任01a09bcb已短确认归档；接管main21412d1、#1276 MERGED/#1275 CLOSED，真实Astra medium/full-access/never、自有环境与保全哈希已核验。
 
-本轮PM17 F18 #1278已合入 `99f94bda`，#1277 CLOSED；PM00实际Controller/router接线#1280已合入 `0ff2f4c7`，#1279 CLOSED。两项独立验收、产品树、最终包、所有PM/Worker自然完成归档与产品分支无均已核验，没有待返回Role。
+本轮C02-F20 #1284/#1282与PM00真实编译预览装配#1286/#1285均已交付收口。POST compile真实消费同DB的F06，返回可读JSON/完整产物/Trace，成功失败不改Draft；独立7项与17项验证、exact trees和最终包均核验。两PM/Worker自然最终归档、产品分支无，无待返回Role。
 
-接管阅读和两PM通信累积上下文负担后已冻结新Function；现收口唯一文档 #1275 / PR #1276 并正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)。继任继续，不停在接管确认。F21/F22/F06/F03/F02/F18和PATCH装配不重复；其他读取/预览入口/UI、Profile、同源Agent写入、Push/Apply/中心确认仍缺。实现估算190/534项、511/1571点32.5%，不是端到端完成率；PM00装配不重复计数。
+接管阅读与多轮PM通信累积上下文后冻结新Function；现收口唯一文档#1281/PR#1283并正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)，继任继续，不为接管再次转交。[本轮原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。实现估算191/534项、514/1571点32.7%，不是端到端完成率；PM00装配不重复计数。
 
-PM17“全局router/app待接”后继按#1280更新；PM04/PM06领域修订责任与保全沿用本轮交接，不为文档另派旁支。Zcode #291/#1265已独立验收仅合mirror，不再接回。F18 none（主线provider）、PM00 none（composition禁投），均无新Reference ID触发#287；自然监控没有待验收返回，继任继续主动fresh检查。固定启动提示只引用协议。
+PATCH和compile均已实际接入Controller，不重复F21/F22/F06/F03/F02/F18/F20与两项装配；GET/其余编辑/UI/Profile/同源Agent写入/Push/Apply/中心确认/PM10账本资格仍留后继。F01不能凭“默认Draft”造配置。PM17下次正常任务按#1286修正F20待装配段，PM04/PM06修订和旧stack保全按交接；不越权改领域文档。
+
+Zcode #291/#1265已独立验收仅合mirror，不再接回。本轮F20 none（必需provider）、PM00 none（composition禁投），均无新Reference ID触发#287；正常监控与最终fresh无待验收返回，继任继续主动检查，不声称后台实时唤醒。
 
 ## 执行边界
 
