@@ -141,6 +141,12 @@ repositories:
     files: [internal/web/service/xray.go, internal/web/service/setting.go, internal/database/model/model.go]
     adopted: central client records separate from saved configuration and per-inbound projection
     rejected: sequential DB reads as snapshot proof, display email identity, eligibility filtering and silent healing
+  c10_f03_evidence:
+    document: docs/pm/PM17/workers/c10-f03-replace-draft.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/web/service/xray_setting.go, internal/web/service/setting.go]
+    adopted: service schema check before full configuration persistence and explicit key with errors propagated
+    rejected: wrapper healing, routing injection, Core runtime validation, defaults and create on not found
   c10_f06_evidence:
     document: docs/pm/PM17/workers/c10-f06-compile-preview.md
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
