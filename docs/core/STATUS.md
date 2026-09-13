@@ -10,7 +10,7 @@
 
 Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 已在 assigned `cc55/xui` 完成 fresh 接管，前任 `01a09bac` 已短确认并归档；前轮 PM17/Worker 归档已核验，没有恢复旧 Role。接管 `origin/main=fe956ecaf4b76c934eb97df2fd159285e558f0da`，文档 #1272 MERGED/#1271 CLOSED、产品 #1274 MERGED/#1273 CLOSED。
 
-本轮已创建正式 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22`，materialized 于 assigned `c15a/xui`，处理 C02-F18 配置局部保存 HTTP adapter，唯一 [#1277](https://github.com/wcyws/xui/issues/1277) / [PR #1278](https://github.com/wcyws/xui/pull/1278)。消费已交付 F02，后续由 PM00 接入共享 router/app；独立 adapter 不等于 Controller 已上线该入口。PM启动短回执及真实rollout均核验 Astra medium/full-access/never，自有环境/sudo/GH正常；HTTP四组DTO和真实F02一次调用已由#1277冻结；Worker启动验收归PM负责。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275) / [PR #1276](https://github.com/wcyws/xui/pull/1276)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。持续推进，没有新产品裁决待答。
+本轮已创建正式 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22`，materialized 于 assigned `c15a/xui`，处理 C02-F18 配置局部保存 HTTP adapter，唯一 [#1277](https://github.com/wcyws/xui/issues/1277) / [PR #1278](https://github.com/wcyws/xui/pull/1278)。消费已交付 F02，后续由 PM00 接入共享 router/app；独立 adapter 不等于 Controller 已上线该入口。PM启动短回执及真实rollout均核验 Astra medium/full-access/never，自有环境/sudo/GH正常；HTTP四组DTO和真实F02一次调用已由#1277冻结；Worker启动验收归PM负责。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275) / [PR #1276](https://github.com/wcyws/xui/pull/1276)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。新PM00 `01a09be2-db54-7f81-8933-e14909abb01b` 已materialized于 `d4a7/xui`，只读准备 C00-F04/C02-F01 接线；须等F18合并并接收最终包后才创建产品分支/Worker。持续推进，没有新产品裁决待答。
 
 ## Zcode 返回验收
 
