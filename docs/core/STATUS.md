@@ -31,3 +31,9 @@ PM08 已精读官方 Xray-install/Xray-core，确认缺少 binary/config→xray.
 共享 `/work/xui` 的本地 main 仍为旧 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，不是产品最新基线；禁止 reset/clean/checkout/merge/rebase 覆盖原 main/index 和已有成果。保留 `/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`，以及 root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828`。其他历史 worktree/Zcode 队列不恢复、不清理。
 
 当前用户 Go 位于 `/home/capi/.local/go1.27.1`，使用前自行核验。各正式 Role 只在自己的 assigned worktree 工作；临时直接消费者授权不改变永久 ownership。
+
+## Supervisor 上下文交接准备
+
+当前 Supervisor 经接管、删除裁决、迁移交付及多轮跨 PM 通信后，识别旧状态与授权边界混用风险，已冻结新增 Function，协调 [#1192](https://github.com/wcyws/xui/issues/1192)。仍待 PM01 #1188 与 PM08 #1185 返回最终短证据；允许两条已派链自然实现、验收、合并与收口，不催促或强停。PM08 在 provider 合并后创建原任务 Worker 属于原链继续。
+
+只有两 PM 全部返回后才 fresh 持久化并正式移交；这不是因单轮 Function 完成停止项目。继任者按唯一启动链继续推进，保留用户已批准删除与参考源码优先规则，不重复索取常规调度授权。
