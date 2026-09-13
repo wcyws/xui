@@ -8,11 +8,11 @@
 
 持久 Draft、PM04 同事务身份读取、C10-F06 真实编译预览和 C10-F03 完整替换保存服务已交付；其他编辑服务、HTTP/app 全局装配、Profile来源、Push/Apply及中心确认仍有缺口，不把内部预览称为完整网页或节点部署完成。
 
-Supervisor `01a09b8c-a471-7701-8a56-af5e2c2d3614` 已在实际 assigned `5a01/xui` 接管。前任 `01a09b40` 与创建者 `01a09b86` 已短确认并归档；上轮 PM04/PM17 及各自 Worker 在 archived list，未恢复旧 Role。用户已手动开启本轮，旧停止描述不再有效，当前持续推进。
+Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 已在实际 assigned `ccd1/xui` 完成 fresh 接管，前任 `01a09b8c` 已短确认并归档。前轮 PM06/PM17 及 Worker 最终返回与归档列表已核对，未恢复旧 Role。文档 #1268 MERGED/#1267 CLOSED，接管 `origin/main=20c8ef48f7266566a3b7f865bff1e6153ed193b4`。
 
-本轮 PM06 `01a09b8f-f27e-7ac3-95f6-c7ae6877c06c`（assigned `1a8e/xui`）与 PM17 `01a09b93-1beb-7433-8217-0f8e9e06798a`（assigned `9d0a/xui`）均已提交最终短包、native completed/error=null，Supervisor 已归档并回读列表。PM06 无 Worker；PM17 唯一 Worker 由 PM 自然完成归档，移除目录的主体未核实。没有待返回 Role，两条本轮任务分支已清理。
+本轮已创建新正式 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，实际 assigned `5bf9/xui`、列表 active，任务为 C10-F02 局部编辑并保存配置，具体接口及验收由 owning PM 冻结和完成。F21/F22是真实依赖；F03保持caller Version，不等于F02的局部编辑/版本递增。当前尚未交付F02，不增加覆盖数字。
 
-本 Supervisor 因接管历史与两条 PM 通信累积的上下文负担冻结新 Function，已让全部已派任务自然收口，现持久化并正式交接，不暂停用户已授权的持续工作。全局文档由 [#1267](https://github.com/wcyws/xui/issues/1267) / [PR #1268](https://github.com/wcyws/xui/pull/1268) 管理；完整证据与继任提示见[本轮交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
+持续履职，普通PM收口不是停点。本轮唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271)，本轮原文见[archive](../archive/2026-09-14_USER_DRAFT_REPLACE_CONTINUATION.md)，前序交付与保全来源见[交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
 
 ## Zcode 返回验收
 
@@ -24,7 +24,7 @@ PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](htt
 
 ## 接管结果
 
-本任务真实 rollout 已核验 Astra medium、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo uid0、GitHub wcyws。接管时 HEAD/origin/main=`75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`，#1261 MERGED/#1260 CLOSED。完整启动链及 DELIVERY/GITHUB/ZCODE_COLLABORATION 已读，PRODUCT/ARCHITECTURE、PM04/PM17 和精确 catalog 按相关性核对；未重新终验产品或重扫计数。原文进入本轮 [archive](../archive/2026-09-14_USER_COMPILE_PREVIEW_CONTINUATION.md)。
+本任务真实 rollout 已核验 `gpt-6-astra/medium/danger-full-access/never`，cwd为assigned `ccd1/xui`；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo uid0、GitHub wcyws。入口链、完整交接与 DELIVERY/GITHUB/ZCODE_COLLABORATION 已读，相关 PRODUCT/ARCHITECTURE、PM17 current和精确catalog已核对；未重扫全仓/计数或重新终验产品。GitHub确认 #1270 MERGED/#1269 CLOSED、#1265仅合mirror且#291 CLOSED；前任文档main与交接一致。
 
 ## 已交付能力
 
@@ -51,13 +51,13 @@ PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](htt
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述是能力缺口，不是自动恢复旧 stack 的队列。PM17 README/task/catalog 已同步真实调用；PM04 README 中“PM17 尚待消费”是 #1266 发布时的状态，后继 owning PM04 须按 #1264 交付更新该跨领域说明，Supervisor 未越权改其 current。没有新增产品裁决待答。本轮已完成 Zcode #291 独立验收闭环与 C10-F03 主线交付；继任无需重复接回或实现。临时 Core 检查或内部预览都不代表真实 systemd 节点部署、HY2 enforcement 或端到端可用。
+上述是能力缺口，不是自动恢复旧 stack 的队列。PM17 README/task/catalog 已同步真实调用；PM04 README 中“PM17 尚待消费”是 #1266 发布时的状态，后继 owning PM04 须按 #1264 交付更新该跨领域说明，Supervisor 未越权改其 current。没有新增产品裁决待答。前轮已完成 Zcode #291 独立验收闭环与 C10-F03 主线交付；本轮不重复接回或实现，当前选择 F02 局部编辑。临时 Core 检查或内部预览都不代表真实 systemd 节点部署、HY2 enforcement 或端到端可用。
 
 ## 裁决与保全
 
 中心保存/显式 Push、节点单运行配置、节点额度独立和用户额度跨节点、离线继续服务与补账、高级 patch 不改受管用户/认证关系均沿用 [PRODUCT](PRODUCT.md)。已批准并完成的旧 Bundle/A-B 状态迁移不重问；整个数据库、物理配置/二进制和失败恢复删除未授权。Zcode 公开异步接口按既有协议运行，历史 Zcode/Dependabot Open PR 不自动恢复为新任务。PM自然判断相关Reserve，Supervisor核验短回执，不专门找活。
 
-共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned 5a01 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
+共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned ccd1 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
 
 前任原文档备份和接管证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
 
