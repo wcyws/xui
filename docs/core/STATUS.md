@@ -16,7 +16,9 @@ fresh C17-F07 合同与代码核对：必需 provider C11-F07 已交付，ApplyR
 
 C17-F07 沿同一 #1227 / draft PR #1228 继续。用户已批准高级 patch 不直接增删用户或修改认证信息，由中心模型管理身份关系；同时要求实际参考 ref 面板模板/配置生成/高级覆盖代码。已通知 PM06 解除等待，定向核对源码后冻结合同并自主继续唯一 Worker/独立验收，无需再批准普通技术选择。PM 已实际核对 3x-ui `2730e4d0` 模板、DB 用户注入及 API/统计保护，确认可参考其职责分离；自动补回行为与 XUI 已明确的冲突报错按既有裁决取舍，无需再问。Xboard 为订阅模板，只作身份来源分离佐证。具体源码与采用边界由 PM 落任务/manifest；后续 Worker 事实以 #298/native Session 为准。用户纠正已落实为统一参考调查顺序和入口/Role 路由优化，不仅追加提醒。完整原文见[身份边界批准](../archive/2026-09-13_USER_RAW_PATCH_APPROVAL.md)。
 
-高层文档 #1224 曾遇到 GitHub merge API 502/500，远端 main 已包含 merge `4295eeb0`（head `138b3c07`），但 fresh PR metadata 仍 OPEN、#1223 仍 OPEN；Git 已落地与平台生命周期未收口分开记录，保留同一分支/PR，不重复创建任务。
+高层文档 #1224 已 MERGED，merge `2578d6a5671ac75edfac456f0c974453cafe45df`，#1223 CLOSED；参考优先顺序、入口/Role 路由与用户批准均已进入 main。先前 Git 已落地但 GitHub metadata 未同步的异常已在原 PR 刷新后解决，未另开替代 PR，任务分支已回收。
+
+当前 Supervisor 因本轮多次用户规则纠正、两条 PM 链及 GitHub/主线状态异常积累的混用风险，冻结新增 Function。PM06 正常继续 C17-F07；其已确认唯一 Worker `01a09a36-356d-7f20-8d11-819cab4c1d0e`（assigned e0fe）正式启动、Luna/max/完全访问/never 核验通过。Supervisor 不管理 Worker、不催促或中断已派工作；等待 PM06 最终短证据或明确 blocker 后，按文档任务 #1229 fresh 持久化并自动创建正式继任。当前仍有待返回 PM06，不得按 idle 或阶段性消息提前交接。
 
 ## 已交付能力
 
