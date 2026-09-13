@@ -1,6 +1,6 @@
 # BUNDLE-CONTRACT + N08-F02：单配置迁移
 
-状态：实现完成，待 PM 验收与唯一 PR 收口。PM07 为本次唯一 integrating owner；永久 Bundle owner PM07、Node target owner PM08 不变。
+状态：实现完成且 PM 已验收；交付 [PR #1172](https://github.com/wcyws/xui/pull/1172)，合并及会话/分支/worktree 回收的实际事实由 #1171 与 tracking #7/#41 承接。PM07 为本次唯一 integrating owner；永久 Bundle owner PM07、Node target owner PM08 不变。
 
 - Issue [#1171](https://github.com/wcyws/xui/issues/1171)，PM07 tracking #7，PM08 consumer tracking #41。
 - source parent `97d9e9c527c3be1f10d87f3fdfd9739de3c41eef`；本次冻结合同 checkout `65878e9229bf8c21542225f00ab1d29ca587b7d0`；唯一实现分支 `codex/pm07-bundle-single-config-1171`。
