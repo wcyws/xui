@@ -6,12 +6,13 @@
 
 - 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，[PR #1168](https://github.com/wcyws/xui/pull/1168) 已合并，Issue #1167 已关闭；用户随后要求继续履行 Supervisor 职责。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
 
-- 前轮文档任务已收口；本次[单配置 Apply 阶段 Review](../core/REVIEW_2026-09-13_APPLY_CONTRACT.md)也已完成。首片建议为 PM07 共享合同加 N08-F02/必要直接消费者；用户已同意旧字段/切换阶段/A-B校验删除及无旧协议兼容层，保留旧状态库、slot.list 和失败恢复；PM07 正式任务 `01a09884-aa1d-7fe0-b199-03f9fe61f99f` 按 [Issue #1171](https://github.com/wcyws/xui/issues/1171) 负责实现。常规派遣不再重复索取已有授权，真正删除策略按用户要求确认。协调见 [Issue #1169](https://github.com/wcyws/xui/issues/1169)。
+- 已批准的 PM07 共享 Bundle 合同与直接消费者迁移已合入 [PR #1172](https://github.com/wcyws/xui/pull/1172)，PM07/Worker/分支与干净临时工作区已收口。旧状态库、slot.list 和失败恢复保留。
+- 当前派遣 PM08 `01a09893-cbd7-7a12-8944-153010cca4f9` 执行 [N07-F03 / Issue #1173](https://github.com/wcyws/xui/issues/1173)，只做候选配置检查，真实消费 N04-F01；不提交配置/策略/运行状态，不扩大到完整 Apply。PM08 自行管理 Worker 和产品验收/合并/收口。
 - Supervisor保持轻量：派遣和管理Reviewer/PM、处理全局冲突并核对高层闭环；PM管理Worker并完成普通产品PR验收、返修、合并及清理。Supervisor不越级操作Worker或包办领域技术工作。
 - 四Role均负责各自ownership内文档与路由/索引/历史/交接。创建下级时明确提醒文档责任、允许路径、参考、验证与交接要求；跨owner修改向相应owner交接，不默默遗漏。
 - 最新模型与并发只查DELIVERY，不复制另一份矩阵。动态Role/Issue/PR/分支/代码状态重新查询，不能按历史报告恢复开发。
 - 中心保存并显式Push，节点单运行配置；节点A独立、用户B跨节点；离线继续服务与已下发限制，恢复补账并同步，接受可能超额。产品细节只认[PRODUCT](../core/PRODUCT.md)。
-- 当前推进已获批准的共享合同首片，不越界实现完整 Apply；Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
+- 当前推进依赖已闭合的候选检查，不越界实现完整 Apply；Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
 
 ## 连续执行与交接
 

@@ -66,9 +66,10 @@ Worker Session `01a09895-6e04-7eb2-9cf0-914888a72d6f` 已在当前 capi 自身�
 并通过新增 Go 文件 gofmt 与 `git diff --check`；当前无 workaround、技术债、业务状态修改或越界代码。
 
 Worker implementation commit：`2dc975e5abc93674c439681c18c359c9b60a9960`；哨兵验证补正 commit：
-`644d23a0`。唯一产品 PR：[#1174](https://github.com/wcyws/xui/pull/1174)，当前由 PM 进行终验、返修、
-合并与收口；PR 关联 `Closes #1173` 和 tracking `#41`。
+`644d23a0`。唯一产品 PR：[#1174](https://github.com/wcyws/xui/pull/1174)，关联 `Closes #1173` 和 tracking `#41`。
 
-跨 owner 文档交接给 PM：`docs/catalog/active_function_ownership.csv` 的 N07-F03 行仍登记
-`internal/node/slots`，与本任务已冻结的 `internal/node/deploy` 精确承载路径不一致；Worker 未修改 catalog，
-请 PM 在验收/产品 PR 收口时按当前实现与合同 fresh 修正并同步其索引。
+PM 已独立审阅并运行两个目标包测试通过，确认真实 N04-F01 调用、结果/错误/cause保真与成功/拒绝的文件不变验证。实现无越界；原有 N04-F01、Bundle、slots/state、恢复和策略业务未修改。
+
+PM 已同步 `FUNCTION_CONTRACTS.md` 与 `active_function_ownership.csv` 的 N07-F03 精确接口及 deploy 文件路径，原 catalog 路径冲突已解决；Function数量/调用边/永久ownership不变。Supervisor两文件current补丁由PM原样纳入同一PR。
+
+Worker已在自身 `/home/capi/.codex/worktrees/d1c3/xui` clean detach，提交 `f097a4de58037f480764d9d853890fa1866f173e`；PM接管同一分支进行产品PR收口。合并及Session/worktree/分支回收的动态实况见 [tracking #41](https://github.com/wcyws/xui/issues/41)。本任务保留接口与验证证据，不作为新Worker执行入口。
