@@ -65,6 +65,10 @@ Worker Session `01a09895-6e04-7eb2-9cf0-914888a72d6f` 已在当前 capi 自身�
 
 并通过新增 Go 文件 gofmt 与 `git diff --check`；当前无 workaround、技术债、业务状态修改或越界代码。
 
+Worker implementation commit：`2dc975e5abc93674c439681c18c359c9b60a9960`；哨兵验证补正 commit：
+`644d23a0`。唯一产品 PR：[#1174](https://github.com/wcyws/xui/pull/1174)，当前由 PM 进行终验、返修、
+合并与收口；PR 关联 `Closes #1173` 和 tracking `#41`。
+
 跨 owner 文档交接给 PM：`docs/catalog/active_function_ownership.csv` 的 N07-F03 行仍登记
 `internal/node/slots`，与本任务已冻结的 `internal/node/deploy` 精确承载路径不一致；Worker 未修改 catalog，
 请 PM 在验收/产品 PR 收口时按当前实现与合同 fresh 修正并同步其索引。
