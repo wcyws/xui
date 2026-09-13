@@ -96,9 +96,11 @@
 
 ## 当前状态（2026-09-13）
 
-[C17-F06 local API](workers/c17-f06-local-api.md) 已通过 PM 独立验收，交付 [产品 PR #1216](https://github.com/wcyws/xui/pull/1216)；[Function #1215](https://github.com/wcyws/xui/issues/1215)、[tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileLocalAPI(address string)` 返回真实 API/Inbound/Rule，显式 loopback 地址、StatsService/HandlerService、内部 xui-api tag，非法地址零产物。PM 在自身工作树独立运行地址单测与官方 Xray26.7.28 实际统计/用户列表/移除验证，gofmt/diff-check 通过；接受 compiler subtree `751f07b1b6428c2887e4c0ab00b31793a26830ef`。
+本轮唯一任务 [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md)，[Function #1227](https://github.com/wcyws/xui/issues/1227) / [tracking #298](https://github.com/wcyws/xui/issues/298)，唯一分支 `codex/pm06-c17-f07-1227`。PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`，assigned `0bd4/xui`；capi 自有 HOME/CODEX_HOME/config/auth、实际 Astra medium/danger-full-access/never、sudo、GitHub wcyws、Go1.27.1 已核验。启动基线 aa6da6a4 干净，fresh 无重复任务。
 
-PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`），唯一 Worker `01a0996a-8ad8-7011-b327-0b82f8819f26`（assigned `601b/xui`）；实际基线 `4a1d7346`、bootstrap `6084cea9`，唯一分支 `codex/pm06-c17-f06-local-api`。两者实际模型/当前用户自有环境/完全访问 never/sudo/GitHub 身份已核验；Worker 代码 `5592d8e5` 已集成，已完成只读审阅并自然最终返回，随后归档；无 Active Worker 或其他 Function 派遣。完整环境、Reference、验证范围与后续生命周期见任务证据和 tracking。
+尚无 Worker 或产品实现。C11-F07 #1226 已合并，直接 provider 已具备。API/统计检查和固定版本 Reference 证据已整理；raw patch 能否修改 managed 成员/tag/protocol/credential→email 关系由 Supervisor 等待用户裁决。该边界未批准，相关合同未冻结，不启动依赖它的实现，不追加 Function。任务文件保留具体已知事实、拟议输入和待决项。
+
+[C17-F06 local API](workers/c17-f06-local-api.md) 已交付：PR #1216 MERGED `c6ed930f`，#1215 CLOSED。`CompileLocalAPI(address)` 返回显式 loopback API/Inbound/Rule、StatsService/HandlerService、内部 xui-api tag；非法地址零产物。前任 PM 独立官方 Xray26.7.28 实际统计/用户列表/移除验证通过，接受 compiler subtree `751f07b1`。前任 PM/Worker 已自然返回、归档和回收；不恢复旧 Role，证据见任务与 tracking。
 
 已交付 [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：PR #1212 MERGED、Function #1211 CLOSED；`CompileInbounds(inputs, identities)` 同次返回 JSON、ClientIdentities 和 InboundBindings。前任 PM/Worker 已完成、归档和回收，最终事实见 tracking #298；不恢复旧 Role。官方 Core 稳定身份及真实认证移除验证证据继续有效。
 
