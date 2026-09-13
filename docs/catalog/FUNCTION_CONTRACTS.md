@@ -4478,7 +4478,7 @@
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | orchestrator / 5 |
 | Responsibility | 输出 warnings、field provenance；maps 与 raw patch 后最终 JSON 一致且失败不返回 partial |
-| Input | NodeIR/Xray version；调用 C17-F07 时传同次装配 JSON、显式 APIAddress 及 C17-F02 CompiledInbounds，明确区分缺省patch与JSON null；最终maps仍由本函数核对/生成。 |
+| Input | NodeIR/Xray version；调用 C17-F07 时传同次装配 JSON、显式 APIAddress 及 C17-F02 CompiledInbounds，明确区分缺省patch与JSON null；最终maps仍由本函数核对/生成；同次原始 NodeIR 和最终 JSON 传 C17-F10 生成对象路径追踪，trace 错误向上传播，不能把 trace 当 applied identity maps。 |
 | Output | CompiledNode（final Xray config + compiler-applied client/inbound/outbound identity maps） |
 | Caller / actor | C10-F06;C23-F09 |
 | Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
@@ -4615,20 +4615,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C17-F10 — `BuildCompileTrace(ir, config)`
+## C17-F10 — `BuildCompileTrace(node ir.NodeIR, config map[string]any) (TraceMap, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 4 |
-| Responsibility | 记录 UI object -> JSON path。 |
-| Input | IR/JSON |
-| Output | TraceMap |
+| Responsibility | 按传入 IR 的稳定对象身份定位最终 JSON 中真实对象位置，不用 IR 下标猜测。 |
+| Input | 同次 ir.NodeIR（resolved Clients 与 Identity）及最终配置 map[string]any；支持现有 compiler 片段数组和 patch 后 JSON 数组。 |
+| Output | TraceMap：map[string]map[string][]string，kind 为 node/inbound/outbound/client，stable ID 对应 RFC6901 JSON Pointer 数组；node 根路径为空字符串，同一 client 可对应多个入站路径。 |
 | Caller / actor | C10-F06;C17-F01 |
 | Calls | — |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 用于 Debug 和错误定位 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读传入值；不重新编译、不生成身份、不改输入或 DB/SSH。 |
+| Result / debug | 入/出站以 tag 和 Core protocol 匹配；client 按所属入站和 resolved UUID/HY2 auth 匹配实际有效 clients/users，不用展示 email。缺失或歧义返回含 object_type/object_id/path 的 DomainError 及 nil trace，凭据不进入结果或错误。只报告对象位置，不伪造 raw-only/API/profile 字段来源或 applied identity maps。 |
+| Minimal verification | 真实 IR builder/编译片段与最终 patch -> trace；重排/额外对象后路径解析正确，VLESS/HY2及跨入站client、缺失/歧义nil、输入不变。 |
 
 
 ## C18-F01 — `ListConfiguredXrayVersions()`
