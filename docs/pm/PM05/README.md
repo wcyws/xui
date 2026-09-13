@@ -103,9 +103,13 @@
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。本轮唯一任务 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[冻结合同与证据](workers/C11-F07.md)。基线 `502551d59f09daaaf3850fc53b306641efb1f9fe`；分支 `codex/pm05-c11-f07-1225`。正式 Worker 待创建并完成 fresh 核验，尚无 Active Worker。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。本轮唯一任务 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[冻结合同与证据](workers/C11-F07.md)。基线 `502551d59f09daaaf3850fc53b306641efb1f9fe`；唯一分支 `codex/pm05-c11-f07-1225`。
 
-已交付 Neutral IR 基础，证据见下方；本轮提供 RFC7396 合并 helper，不代表 BuildNodeIR、ApplyRawPatch、完整 CompileNode、Apply 或配额完成。C17-F07 后继消费者负责最终 API/统计/稳定身份检查。
+正式 Worker `01a099e4-049e-76b1-a41b-cb0e1417d5cb`（assigned `e563/xui`）已核验并对齐冻结提交：实际 `gpt-5.6-luna/max`、`danger-full-access/never`，使用当前用户自有环境，sudo、Go1.27.1 可用。PM `01a099e0-ce03-7f61-9d2c-9ce4946c67d4`（assigned `7a67/xui`）完成固定实现提交 `2099dfb4` 的独立产品验收；[PR #1226](https://github.com/wcyws/xui/pull/1226) 交付最终产品树与验收一致。Worker 已自然最终返回、归档，干净的 `e563/xui` 工作区已回收；无 Active 或待返回 Worker。PR 合并 SHA 与最终分支回收事实见 #22。
+
+C11-F07 接口 `ir.MergeRawPatch(rendered, patch any) (any, error)` 返回独立 JSON 值树，支持完整 RFC7396 对象递归/null 删除/非对象替换，保留输入与 JSON 数字精度。[PM 独立验收](https://github.com/wcyws/xui/pull/1226#issuecomment-5652365130)：Go1.27.1 `go test -count=1 ./internal/xraymodel/ir ./internal/xraymodel/compiler`、gofmt 与 diff 检查通过；外部包示例证明 helper 返回值可直接由 compiler.RenderCanonicalJSON 消费。验收 ir tree `2de5d8ced8b1d797f019b9562eaa74d7fd6ae62b`。
+
+后继 PM06/C17-F07 应调用该唯一 helper，再对最终配置执行必需 API/统计/稳定身份检查。本片不实施此 production caller；nil patch 表示 JSON null，并非“未提供 patch”；没有 patch 时是否调用由消费者处理。无产品 blocker/技术债。不代表 BuildNodeIR、ApplyRawPatch、完整 CompileNode、Apply 或配额完成。
 
 ## 接口与任务证据
 
