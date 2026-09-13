@@ -36,9 +36,11 @@ install 源码位于本 PM assigned 的 gitignored `reference_projects/XTLS__Xra
 
 PM01 与 PM08 已直接确认 provider 为 `UnitInstaller.BindXrayService(binary, configPath string) error`：真实 Install/daemon-reload，检查加载的 FragmentPath 正是写入文件且无 DropInPaths；已有 override 明确失败且保留文件。unit 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR -- <binary> run -config <path>`，env 最终 exec binary。PM01 的 systemd 255 verify 已确认 dotted 名字不能用 UnsetEnvironment 清理，所以采用 env；PM08 验收时再次核对实际交付。provider 不启停，nil 不表示运行成功。
 
-N04-F02 拟定最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行，避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
+N04-F02 拟定最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行（允许首次 unit 尚不存在），避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
 
 有效 binary/config 在本次启动观察期间由上层独占。结果只表示当次受管进程与输入绑定的真实快照，不承诺未来存活、Core API/业务 ready 或 revision 确认；完整 Apply、限额重施加和 revision 落库继续由上层闭合。观察失败保留已有观测结果与底层 cause，不回显配置内容或进程完整环境。
+
+停止态命令语义另经 systemd 官方 `v255` 的 `src/systemctl/systemctl-is-active.c` 核对：`is-active` 对 active/reloading 返回 0、not-found 返回 4、其他非 active 返回 3；必须同时识别输出状态，不能把 activating/deactivating 的 exit 3 当已停止。此为命令语义证据，不新增 systemd 实现范围。
 
 当前开发宿主 PID 1 是 supervisord，不是 systemd；拥有 systemd 255 CLI。基线 Go 1.27.1 `go test -count=1 ./internal/node/xray` 通过。后续针对验证须区分真实生产 adapter/进程边界与真实 systemd 服务运行，不能用前者声称后者已完成。
 
