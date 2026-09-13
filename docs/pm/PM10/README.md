@@ -146,7 +146,9 @@
 
 这些Node侧provider不等于全局B账本、采集调度或enforcement主链完成；N05-F01与真实build/apply消费须按现行单配置/全局B合同核对。reset离线迟报按 PRODUCT现行规则计入新周期；旧cycle字段的存在不自动满足该产品行为。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+2026-09-13 正式 PM10 `01a09936-0748-7d20-91fd-e366f6b84ff7`（Astra medium，assigned `a878/xui`）仅推进 [N06-F06 #1203](workers/n06-f06-disable-vless-client-1203.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。fresh baseline `914a6fd27463deacc187a09e58bda627d10c08c3`，分支 `codex/pm10-n06-f06-1203`；Worker 待正式创建，尚无 PR。
+
+已接收 PM08 [N04-F08 provider](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)：`xray.NewUserProvider(endpoint).RemoveVLESSUser(ctx, tag, email)`。本片只消费调用方显式给出的真实认证 email/入站 tags，不从 collection policy 伪造 binding 或资格。N06-F05、资格与生产 Agent 调用仍缺；热移除不承诺存量连接立即终止，全部用户限制与完整 Apply 尚未闭合。
 
 ## 接口与任务证据
 
