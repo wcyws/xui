@@ -4479,7 +4479,7 @@
 | Kind / points | orchestrator / 5 |
 | Responsibility | 装配真实 compiler 片段，前置管理 API rule，patch 后核对 final identity maps；同次 neutral/final JSON 交 F10，返回 trace 给 C10-F06，错误零产物。 |
 | Input | CompileInput{Node xraymodel.NodeIR, ClientStatIdentities []ClientStatIdentity, CoreType, TargetVersion, APIAddress, RawPatchPresent, RawPatch}；Node来自同次BuildNodeIR，其他字段由caller显式冻结；完整合同见PM06 workers/c17-f01-compile-node.md |
-| Output | CompiledNode{NodeID, CoreType, TargetVersion, APIAddress, Config, JSON, ClientIdentities, InboundBindings, OutboundIdentities, Warnings, Validation, Trace}；只支持xray 26.7.28，不伪造字段来源/运行成功 |
+| Output | CompiledNode{NodeID, CoreType, TargetVersion, APIAddress, Config, JSON, ClientIdentities, InboundBindings, OutboundIdentities, Warnings, Validation, Trace}；当前实现支持xray 26.7.28（非产品永久版本限制），不伪造字段来源/运行成功 |
 | Caller / actor | C10-F06 |
 | Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
