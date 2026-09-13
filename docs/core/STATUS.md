@@ -8,7 +8,9 @@ Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/
 
 接管基线 `origin/main=5739abbb8a206270cd76db19da2029bf6316a8c9`，[#1206](https://github.com/wcyws/xui/pull/1206) MERGED、#1204 CLOSED，[最终收口证据](https://github.com/wcyws/xui/issues/1204#issuecomment-5651442312) 已核对。前任 `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已收到接管回执并归档，3bfa 保留。原派 PM08/PM10、两 Worker 和两 Reviewer 已全部最终返回并在归档列表，六个临时工作区和相关任务分支已回收；没有继承待返回链。
 
-当前自主继续，正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f`（assigned `ef25/xui`）已通过 fresh wait 核验 active，定向核对 VLESS 限制资格、生产身份映射及运行确认依赖，按 fresh catalog/ownership/源码选择下一闭合最小任务。尚未派新产品 Function，无待用户裁决事项；Reviewer 只做跨 PM 分析，不代替 PM 验收。产品能力和限制见下文；历史 [VLESS 交接](SUPERVISOR_HANDOFF_2026-09-13_VLESS.md) 为固定证据，不作为动态派遣队列。
+正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 已完成[定向跨 PM 判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)，自然 completed/idle 后归档，干净 ef25 回收。当前唯一产品 PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a`（assigned `e230/xui`）已正式 active，实际 Astra medium/完全访问 never 已核验；其 Worker 生命周期由 PM 管理。
+
+本次任务 C17-F02：直接扩展现有 CompileInbounds 的稳定身份输入与精确 client/inbound 输出，复用 renderer，并在同一个 PM06 产品 PR 同步必要 canonical。已有 PM04 view 提供持久稳定身份；当前 Compiler 却直接输出 informational Email，无生产调用方，故不另建双轨入口。PM 独立验证实际编译产物→官方 Core→N06-F06 认证删除链；此片不交付资格、Agent、完整限制或 Apply。尚未合并，不能视为已具备生产映射。Supervisor 保持高层协调，收口后按 fresh 依赖继续。
 
 ## 已交付能力
 

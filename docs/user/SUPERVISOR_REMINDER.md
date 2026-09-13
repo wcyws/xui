@@ -12,7 +12,7 @@
 
 ## 当前进展与交接
 
-当前 Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）已完成 fresh 接管；#1206 MERGED、#1204 CLOSED，前任已收到回执并归档，3bfa 保留。原派 PM08/PM10 与 Worker、两 Reviewer 均已最终返回归档，临时工作区和任务分支已回收。当前继续自主推进，定向 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 已 active，核对 VLESS 限制生产身份映射、资格及下一闭合依赖；尚未派新产品 Function。固定交付与局限见 [VLESS 交接](../core/SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)。
+当前 Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）已完成 fresh 接管；#1206 MERGED、#1204 CLOSED，前任已收到回执并归档，3bfa 保留。原派 PM08/PM10 与 Worker、两 Reviewer 均已最终返回归档，临时工作区和任务分支已回收。定向 Reviewer 已自然完成、归档并回收；正式 PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 正在执行 C17-F02 稳定身份编译与精确入站映射，由 PM 管理 Worker、独立验证及产品合并，尚未交付。固定交付与局限见 [VLESS 交接](../core/SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)。
 
 N04-F08 #1200 与 N06-F06 #1205 均已合并，真实消费者→provider 已接通，PM 各自完成官方临时 Xray 进程验证。N06-F05、资格、生产目标映射和 Agent composition 仍缺，compiler Email 与 collection identity 对应关系不能推断；运行确认 writer 仍缺可信 revision 来源。热移除不保证存量连接全断，不代表完整用户限制、配额、Apply 或真实 systemd 节点部署。既有单运行状态 #1184、绑定 #1194、启动 #1190 的能力和局限见 [STATUS](../core/STATUS.md)，旧 runtime 交接仅按 archive 索引追溯。
 
