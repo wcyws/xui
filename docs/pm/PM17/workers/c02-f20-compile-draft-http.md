@@ -36,4 +36,29 @@ Reference只读缓存 `/tmp/xui-pm06-c17-f07/3x-ui`（HEAD已核对2730e4d）；
 
 ## 当前执行与证据
 
-PM `01a09c0d-cdd2-7e22-8af9-275fda494e00` assigned f96d，真实Astra/medium/danger-full-access/never、自有capi环境/sudo uid0/GH wcyws已核验。Worker待创建；基线21412d1。实现/最小验证/自然最终短包待Worker补全，随后PM独立验收并收口。
+PM `01a09c0d-cdd2-7e22-8af9-275fda494e00` 管理 Issue #1282、tracking #1253 和 PR #1284；Worker 使用 assigned
+cwd `/home/capi/.codex/worktrees/a6f6/xui`，`gpt-5.6-luna/max`、danger-full-access/never，当前用户
+`capi`。`sudo -n id` 实测为 `uid=0(root) gid=0(root) groups=0(root)`；HOME、CODEX_HOME、GH
+配置和认证元数据归当前用户所有，未输出配置或凭据。Go initially absent from PATH，已安装
+`/usr/local/go` 1.25，未修改 `go.mod`。
+
+已在 detached Worker commit（父提交 `2611b78c`；final `2d4053b502c2b5829d4ff52ba2673a4b4a9875c2`）完成，仅修改本 task、
+`internal/controller/httpapi/drafts/compile.go` 和
+`compile_test.go`。HTTP adapter 使用冻结 `DraftCompiler.CompilePreview(ctx,nodeID)`，DecodeJSON
+空 DTO、一次 F06、common envelope/错误映射和现有 `joinErrors`，返回完整 12 字段；JSON 为
+`json.RawMessage`，其他 provider 类型逐字段透传。
+
+Reference 已实读固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的
+`internal/web/controller/xray_setting.go:77-137`、`internal/web/controller/server.go:332-338`
+及 `internal/web/service/server.go:1463-1478`：采用 RawMessage/真实 JSON 输出，不引入 healing、默认值或重启。
+未展开非必要历史 task。
+
+验证：`gofmt`、`git diff --check`，以及
+`PATH=/usr/local/go/bin:$PATH go test -count=1 ./internal/controller/httpapi/drafts ./internal/controller/drafts`
+均通过。真实 HTTP 测试覆盖 migration/SQLite、PM04 client/binding、PreviewService/F06、BuildNodeIR/
+CompileNode、config/json 等价、最终 Trace 指针、坏请求/失败/缺 Profile/缺 Draft 无写，以及重开
+数据库保存不变；未重跑 Core 整套终验。Worker已自然native completed/error=null并由PM归档，无Active Worker。
+
+PM在assigned f96d对fixed `5a0dcb23bf1885ebb86830d44b64fe749cefd8a4`独立运行7项TestHandleCompileDraft*、gofmt/diff-check PASS；[持久验收](https://github.com/wcyws/xui/pull/1284#issuecomment-5655362586)。Worker final与验收adapter tree均为 `2c42acb624d4570a015ded961e2a38cd1bcf0233`；只追加task文档，产品未变，不重复Core终验。PR最终合并与Issue/branch/worktree收口见[tracking #1253](https://github.com/wcyws/xui/issues/1253)。PM00生产接线仍待后继；不保存/改版本/applied/Push。
+
+PM阶段性索引整理：README已索引本task并保留F06/F18等有效能力证据；精确catalog只F20与直接邻居，四条existing edges不变；Supervisor另授权F18 API_COMMANDS状态句改为#1280已消费。全局STATUS/archive归Supervisor；无新Reference ID，#287未触发且F20为必需provider，Zcode none。
