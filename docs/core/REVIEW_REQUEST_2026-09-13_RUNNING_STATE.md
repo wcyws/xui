@@ -10,4 +10,4 @@
 
 Reviewer 负责整理短分析并指出需修改的 catalog/API/PM README/route/index/archive 精确路径及 owner；由 Supervisor 保存本次 Review 证据，下级 Role 自行负责领域落盘。不以 no-op、空接口、policy 存储或 unknown 回执冒充运行成功；不为绕过删除批准增加兼容层。Zcode 未启用。
 
-Reviewer 已返回[最终短证据包](REVIEW_2026-09-13_RUNNING_STATE.md)。结论：下一最小组为 N03-F07/F08、N07-F01、N02-F10，附 N10-F03 直接适配及 schema 前向迁移；业务删除与旧库处置待用户批准。真实启动和 PM10 限制执行仍属后继，不派完整 Apply。
+Reviewer 已返回[最终短证据包](REVIEW_2026-09-13_RUNNING_STATE.md)。结论：下一最小组为 N03-F07/F08、N07-F01、N02-F10，附 N10-F03 直接适配及 schema 前向迁移；业务删除与旧库处置已获用户明确批准，见同日用户原文。真实启动和 PM10 限制执行仍属后继，不派完整 Apply。

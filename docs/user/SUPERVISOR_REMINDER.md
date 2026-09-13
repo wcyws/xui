@@ -4,6 +4,8 @@
 
 ## 当前明确要求
 
+- 实现细节不清楚先仔细审核相关参考源码，结合 XUI 选择最合适实现并自主执行；只有重大冲突才问用户，不重复索取普通技术裁决。
+
 - 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，[PR #1168](https://github.com/wcyws/xui/pull/1168) 已合并，Issue #1167 已关闭；用户随后要求继续履行 Supervisor 职责。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
 
 - 已批准的 PM07 共享 Bundle 合同与直接消费者迁移已合入 [PR #1172](https://github.com/wcyws/xui/pull/1172)，PM07/Worker/分支与干净临时工作区已收口。旧状态库、slot.list 和失败恢复保留。
@@ -26,4 +28,4 @@
 
 本次 Reviewer 正式任务已归档，干净临时 worktree 已回收；root 前任任务和共享 `/work/xui` 保留。
 
-继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已 fresh 接管并归档前任，保留 `/work/xui` 与备份。[运行状态 Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md) 已返回：下一片为单运行状态存取、IPC 与 PM09 直接消费适配。具体旧 A/B API 删除和旧槽数据前向迁移方案待用户批准；没有待返回 PM 或产品实现派遣。Reviewer 已 completed/idle、归档并回收干净临时工作区。不得从旧 active 标签伪造已应用状态；实际启动、资格/限制执行与完整 Apply 仍是后继。
+继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已 fresh 接管并归档前任，保留 `/work/xui` 与备份。[运行状态 Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md) 已返回：下一片为单运行状态存取、IPC 与 PM09 直接消费适配。具体旧 A/B API 删除和旧槽数据前向迁移方案已获用户批准；正准备 PM08 正式派遣，尚未声称实现完成。Reviewer 已 completed/idle、归档并回收干净临时工作区。不得从旧 active 标签伪造已应用状态；实际启动、资格/限制执行与完整 Apply 仍是后继。
