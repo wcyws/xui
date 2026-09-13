@@ -7,17 +7,10 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"reflect"
 
-	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
 	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/controller/httpapi/common"
-)
-
-const (
-	eventDraftPatch = "API_DRAFT_PATCH"
-	operationPatch  = "httpapi.drafts.HandlePatchDraft"
 )
 
 // DraftPatcher is the narrow C10-F02 seam consumed by this adapter. The
@@ -46,7 +39,7 @@ func (p *PatchDraftRequest) UnmarshalJSON(data []byte) error {
 	*p = PatchDraftRequest{}
 	trimmed := bytes.TrimSpace(data)
 	if bytes.Equal(trimmed, []byte("null")) {
-		return patchNullTypeError("", PatchDraftRequest{})
+		return patchNullError("")
 	}
 
 	var fields map[string]json.RawMessage
@@ -54,7 +47,7 @@ func (p *PatchDraftRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	if fields == nil {
-		return patchNullTypeError("", PatchDraftRequest{})
+		return patchNullError("")
 	}
 
 	if raw, ok := fields["inbounds"]; ok {
@@ -90,17 +83,16 @@ func (p *PatchDraftRequest) UnmarshalJSON(data []byte) error {
 
 func decodePatchField(raw json.RawMessage, field string, target any) error {
 	if bytes.Equal(bytes.TrimSpace(raw), []byte("null")) {
-		return patchNullTypeError(field, target)
+		return patchNullError(field)
 	}
 	return json.Unmarshal(raw, target)
 }
 
-func patchNullTypeError(field string, target any) error {
-	targetType := reflect.TypeOf(target)
-	if targetType.Kind() == reflect.Pointer {
-		targetType = targetType.Elem()
+func patchNullError(field string) error {
+	if field == "" {
+		return errors.New("draft patch body must be a JSON object")
 	}
-	return &json.UnmarshalTypeError{Value: "null", Type: targetType, Field: field}
+	return errors.New("draft patch field " + field + " must not be null")
 }
 
 func (p PatchDraftRequest) domainPatch() domaindrafts.Patch {
@@ -135,20 +127,8 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // to C10-F02 once, and writes the complete persisted Draft. Provider and
 // response-writer failures remain observable, including when both occur.
 func (h *Handler) HandlePatchDraft(w http.ResponseWriter, r *http.Request) error {
-	if w == nil {
-		return errors.New("draft patch HTTP response writer is unavailable")
-	}
-	if r == nil {
-		return errors.New("draft patch HTTP request is unavailable")
-	}
-
 	ctx := r.Context()
 	nodeID := r.PathValue("id")
-	if h == nil || h.patcher == nil {
-		dependencyErr := draftPatchHandlerError(nodeID)
-		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[domaindrafts.Draft](dependencyErr))
-		return joinErrors(dependencyErr, writeErr)
-	}
 
 	var request PatchDraftRequest
 	if decodeErr := common.DecodeJSON(r, &request); decodeErr != nil {
@@ -162,16 +142,6 @@ func (h *Handler) HandlePatchDraft(w http.ResponseWriter, r *http.Request) error
 		return joinErrors(patchErr, writeErr)
 	}
 	return common.WriteAPIResultContext(w, ctx, result.Ok(patched))
-}
-
-func draftPatchHandlerError(nodeID string) error {
-	return derrors.New(derrors.CodeUnavailable, "draft patch HTTP handler is unavailable").
-		WithOp(operationPatch).
-		WithContext(
-			"event", eventDraftPatch,
-			"phase", "dependencies",
-			"node_id", nodeID,
-		)
 }
 
 func joinErrors(primary, secondary error) error {
