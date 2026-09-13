@@ -41,4 +41,31 @@ Unique startup chain: docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE ind
 
 ## Execution evidence
 
-Pending native Worker creation and verification.
+### Worker startup verification (2026-09-13)
+
+- Worker Session: `01a0991c-24d0-75c1-9853-3579eddab91e` (formal Session, active); source PM Session: `01a0991a-20ca-7d72-b726-4887611ce0fa`.
+- Model/reasoning: `gpt-5.6-luna` / `max` (fresh Role turn-context verification).
+- Linux environment: user `capi` (UID 1002), own `HOME=/home/capi`, own `CODEX_HOME=/home/capi/.codex`; no other user environment used.
+- Access: `danger-full-access`, approval `never`; `sudo -n` succeeds and root UID is 0.
+- Toolchain: `/home/capi/.local/go1.27.1/bin/go version` reports `go1.27.1 linux/amd64`.
+- GitHub/Role: authenticated GitHub user `wcyws`; assigned Worker cwd is `/home/capi/.codex/worktrees/5759/xui`.
+- Git: fresh `git fetch --prune origin`; baseline `45333d46fba84ad1b3307121c017ae4b855380d9`; unique branch `codex/pm08-n04-f08-1199` at frozen task commit `4097201b7d20ee59f3678e9f142e17531ee901e2`. `origin/main` is `cb2ab109a6e982956a8b99a750d41ae169ab5614`, differing from baseline only in `docs/archive/README.md`, `docs/core/STATUS.md`, and `docs/user/SUPERVISOR_REMINDER.md`.
+
+## Implementation and verification (2026-09-13)
+
+- `UserProvider` dials the explicit endpoint with the same local insecure gRPC style as `StatsProvider`, sends one `HandlerService.AlterInbound` request containing the official full-name `RemoveUserOperation`, and wraps each actual dial/encode/RPC cause with `%w`. There is no pre-query, CLI removal, retry, restart, fallback, or production caller.
+- The allowed minimal protocol surface was generated from `internal/node/xray/handler/serial/typed_message.proto` and `internal/node/xray/handler/command/command.proto`: `TypedMessage`, `RemoveUserOperation`, `AlterInboundRequest/Response`, and `HandlerService.AlterInbound`. The generated service path is `/xray.app.proxyman.command.HandlerService/AlterInbound` and the operation type is `xray.app.proxyman.command.RemoveUserOperation`.
+- Reference verification used official Xray source commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`), including the pinned command/typed-message definitions, `AlterInbound`, `RemoveUserOperation`, VLESS `RemoveUser`, and validator deletion semantics. The supplied official release binary reports `Xray 26.7.28 ... 5ca6f4b`; binary SHA256 is `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`. PM recorded the matching official release zip/GitHub asset digest `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`.
+- The opt-in integration test starts that official binary locally with `HandlerService`, an API inbound, and two explicit VLESS users. Before removal, both users complete a loopback TCP echo payload round-trip. The test removes only the target through the Go provider, checks the official `api inbounduser` list, proves a fresh target authentication/round-trip fails, and proves the control user's fresh round-trip still returns the exact payload. Unknown tag and unknown email calls preserve and log the actual Core causes, respectively `failed to get handler: missing-inbound ... handler not found` and `proxy/vless: User missing-user@example.test not found.`; assertions also require a non-nil unwrap and `codes.Unknown`. Seam tests cover exact wire fields, an RPC status cause, `%w` preservation, and context cancellation.
+- Pinned Xray's default Freedom rules block private targets, so the test-only `direct` outbound has an explicit `finalRules` allow for TCP `127.0.0.0/8`; this is required solely for the local echo proof and does not alter the production provider. The process cleanup kills Xray, waits for `Wait` to finish, then reads captured logs.
+
+Reproducible minimum commands:
+
+```text
+/home/capi/.local/go1.27.1/bin/go test ./internal/node/xray -run 'TestUserProviderRemoveVLESSUser|TestRemoveVLESSUserAgainstPinnedXray' -count=1 -v
+XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/xray -run '^TestRemoveVLESSUserAgainstPinnedXray$' -count=1 -v
+```
+
+Focused seam and pinned-Core runs passed on this Worker. The opt-in Core run printed the pinned version and the two actual unknown-operation causes above. No systemd or production node deployment was used. This feature removes an authentication user only; it does not promise established connections are disconnected, does not close the all-user restriction/quota/Apply chain, and does not implement N06-F06.
+
+Worker handoff metadata is completed after the implementation commit and PR are created: final commit, PR URL, and exact clean detached-worktree state will be recorded here before release to PM08.

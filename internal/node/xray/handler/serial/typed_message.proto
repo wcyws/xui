@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package xray.common.serial;
+option go_package = "github.com/wcyws/xui/internal/node/xray/handler/serial";
+
+// TypedMessage is a serialized proto message along with its type name.
+message TypedMessage {
+  string type = 1;
+  bytes value = 2;
+}
