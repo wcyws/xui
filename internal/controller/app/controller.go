@@ -12,12 +12,14 @@ import (
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
+	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
@@ -58,10 +60,10 @@ type Dependencies struct {
 	NodePollingScheduler   NodePollingScheduler
 }
 
-// Controller retains the real client, credential, and Task service seams, the
-// real Node creator, updater, and SSH tester, the optional dashboard summary
-// reader, the caller-owned SPA handler, and the caller-owned server and polling
-// consumer seams. It owns the production SSH connection manager so
+// Controller retains the real client, credential, Draft, and Task service
+// seams, the real Node creator, updater, and SSH tester, the optional dashboard
+// summary reader, the caller-owned SPA handler, and the caller-owned server and
+// polling consumer seams. It owns the production SSH connection manager so
 // StartController can close the pool at process shutdown; all other
 // dependencies remain caller owned.
 type Controller struct {
@@ -71,10 +73,10 @@ type Controller struct {
 	connectionManager    *sshtransport.ConnectionManager
 }
 
-// BuildController composes the real client, credential, and Task repositories
-// and services plus the real Node repository, list reader, creator, and updater
-// over the caller-owned, already-migrated database. It opens, migrates, or
-// closes no resource and starts no consumer.
+// BuildController composes the real client, credential, Draft, and Task
+// repositories and services plus the real Node repository, list reader, creator,
+// and updater over the caller-owned, already-migrated database. It opens,
+// migrates, or closes no resource and starts no consumer.
 func BuildController(deps Dependencies) (*Controller, error) {
 	if dependency, cause := invalidBuildDependency(deps); cause != nil {
 		return nil, buildControllerError(dependency, cause)
@@ -83,6 +85,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	transactor := storecore.NewTransactor(deps.DB)
 	clientRepository := storeclients.NewRepository(deps.DB, transactor)
 	repository := storecredentials.NewRepository(deps.DB, transactor)
+	draftRepository := storedrafts.NewRepository(deps.DB, transactor)
 	taskRepository := storetasks.NewRepository(deps.DB, transactor)
 	nodeRepository := storenodes.NewRepository(deps.DB, transactor)
 	authResolver := domaincredentials.NewAuthResolver(repository, deps.SecretCodec)
@@ -102,6 +105,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialCreator:      domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
 		CredentialUpdater:      domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
+		DraftPatcher:           domaindrafts.NewPatchService(draftRepository),
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:            domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
