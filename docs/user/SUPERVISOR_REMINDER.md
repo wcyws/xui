@@ -6,7 +6,7 @@
 
 工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增配置追踪和节点聚合后为183/534项、488/1571点（31.1%），不是端到端完成率。PM05 C11-F04已通过[#1242](https://github.com/wcyws/xui/pull/1242)交付并自然返回/归档；后继PM06 C17-F01消费同次聚合及显式元数据完成总编译，生产持久冻结和Push链仍未闭合。
 
-Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成fresh接管，前任已归档。正式PM06 `01a09acd-39e0-75b2-b248-e2a7f94abd31` 已在 assigned `b9d5/xui` 启动C17-F01；Astra medium、danger-full-access/never及capi自有环境已核验；动态证据和保全见[STATUS](../core/STATUS.md)，不恢复旧PM或重复选题。
+Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成fresh接管，前任已归档。正式PM06 `01a09acd-39e0-75b2-b248-e2a7f94abd31` 已在 assigned `b9d5/xui` 启动C17-F01；Astra medium、danger-full-access/never及capi自有环境已核验。当前Supervisor在接管、两个编译切片及多轮接口沟通后识别上下文混杂风险，冻结新Function；PM06继续原任务自然收口，等其最终返回后按[#1247](https://github.com/wcyws/xui/issues/1247)持久化并正式交接，不中断或催促当前链。
 
 ## 执行边界
 
