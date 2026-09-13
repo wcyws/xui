@@ -4,7 +4,7 @@ PM17 / [Function #1269](https://github.com/wcyws/xui/issues/1269) / [tracking #1
 
 ## Worker route 与权属
 
-唯一启动链：实际 assigned cwd 的 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md` 导航 → `docs/archive/README.md` 索引 → 本 task（Worker route/current）；再读 PM17 README、DELIVERY/GITHUB、PRODUCT/ARCHITECTURE 相关保存边界和精确 F03/F22 catalog。核验实际 Session、Luna/max/danger-full-access/never、当前 Linux 用户自有 HOME/CODEX_HOME/config/auth ownership、sudo、fresh Git/GitHub，不输出秘密。先通过 commentary 返回启动短包，PM 核验前不实现，保持任务运行等待 PM。
+唯一启动链：实际 assigned cwd 的 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md` 导航 → `docs/archive/README.md` 索引 → 本 task（Worker route/current）；再读 PM17 README、DELIVERY/GITHUB、PRODUCT/ARCHITECTURE 相关保存边界和精确 F03/F22 catalog。核验实际 Session、Luna/max/danger-full-access/never、当前 Linux 用户自有 HOME/CODEX_HOME/config/auth ownership、sudo、fresh Git/GitHub，不输出秘密。Worker 先通过 commentary 返回启动短包；PM 已完成 materialize、权限与合同核验后授权实现。
 
 只在创建流程实际 assigned worktree 操作，不手工建树、不切共享 /work/xui。Worker 只新增 `internal/controller/drafts/replace.go`、`replace_test.go`，文档仅本 task。现有 store 接口足够，不改 store、types/document/preview、migrations、app/router、PM04/compiler/shared contract、go.mod/sum。路径扩展、关键业务冲突或业务删除沿 Worker→PM17→Supervisor 上报；不得擅删业务/fallback。阶段性整理本 task 的实现/验证/Reference 与交接，直接替换失效内容，保留有效合同和证据；历史迁移或索引超权时给 PM 精确位置，由 PM 按 archive 规则处理。PM 自己维护 README/catalog/tracking。Worker 不读取、管理或等待 Zcode。
 
@@ -29,7 +29,7 @@ PM 实际读取 MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`（证�
 - `internal/web/service/xray_setting.go:27–90` 的 SaveXraySetting→CheckXrayConfig→saveSetting：采用先基础结构验证、后整份保存的 service 链；拒绝 Unwrap/healing、Stats/DNS routing 注入、Core 校验和运行相关策略。
 - `internal/web/service/setting.go:347–390` 的 getSetting/saveSetting/setString：采用明确 key/值持久写入和错误传播；拒绝 NotFound create/default map。参考没有 draft_version，版本语义以本项目 F03完整 input/F22 为准，不发明递增。
 
-实读材料 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`（按 exact commit 下载）和 `/tmp/xui-pm17-f21-preservation/reference/3x-ui/internal/web/service/setting.go`。Worker 实现前复核上述实际源码。
+实读材料 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`（按 exact commit 下载）和 `/tmp/xui-pm17-f21-preservation/reference/3x-ui/internal/web/service/setting.go`。Worker 已按 exact commit 复核上述实际源码；实现保留先 schema 边界检查、后单次 Save 和错误传播，拒绝 wrapper healing、路由注入、Core 运行校验、默认值和缺行创建。
 
 ## 最小验收
 
@@ -39,4 +39,8 @@ Go `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/dra
 
 ## 当前执行
 
-PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，assigned `/home/capi/.codex/worktrees/9d0a/xui`，真实 Astra/medium/danger-full-access/never，自有 capi HOME/CODEX_HOME/config/auth、sudo、GH wcyws 已核验。Worker 尚未创建，PR 待产品提交后由 PM 创建。
+PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，assigned `/home/capi/.codex/worktrees/9d0a/xui`；本 Worker Session `01a09b98-2e61-75c1-b121-29de6297cf06` 实际 assigned `/home/capi/.codex/worktrees/887b/xui`，active，真实 `gpt-5.6-luna/max`、`danger-full-access/never`。当前 Linux 用户为 `capi`，自有 HOME/CODEX_HOME；config/auth 由 `capi` 持有，sudo 非交互可用，GitHub 当前账号为 `wcyws`，`origin/main` 读取正常；不记录凭据内容。Worker 从 clean detached `2aa4dea45fe4365b3bc54d7512ea627b1791dfaa` 实施，未建分支/PR、未 push、未切共享 `/work/xui`。
+
+已实现仅限 `internal/controller/drafts/replace.go` 与 `internal/controller/drafts/replace_test.go`：`NewReplaceService(writer DraftWriter)` 只检查 context 和 `DocumentSchemaVersion`，通过后一次调用 F22 `Save`；provider 错误原样保留，失败返回零 Draft；不复制编码/typed decoder，不递增版本、不隐式建行、不 merge/default、不推进 applied、不调用 compiler/SSH/Push。测试覆盖真实 migration→F21 创建→两份不同完整 Document 替换→F21 close/reopen 读回，及 schema-before-Save、编码失败保原行、缺行 NotFound 不插入、依赖 cause/零结果。当前 focused 验证已通过：`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestReplaceDraft'`、gofmt、`git diff --check`；未运行全仓、前序 F21/F22/compiler 重验或无关安全/覆盖率矩阵。
+
+产品和 task 文件已在本 assigned detached 树形成提交；Worker 回执提供 exact SHA，PM 在自身树独立验收固定 SHA、维护 README/catalog/tracking、创建唯一 PR 并负责合并与生命周期收口。当前无产品冲突、路径扩大或业务删除 blocker；后继 caller 接入仍未声称完成。
