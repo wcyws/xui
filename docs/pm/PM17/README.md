@@ -88,9 +88,9 @@
 
 ## 本轮交付
 
-本轮已实现并通过PM独立验收 [C02-F18 HandlePatchDraft / #1277](workers/c02-f18-patch-draft-http.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。把四个可选typed配置组接到真实C10-F02，HTTP adapter产品路径仅 `internal/controller/httpapi/drafts/**`。全局router/app留PM00后继装配，不能称Controller入口已上线。
+本轮实现 [C02-F20 HandleCompileDraft / #1282](workers/c02-f20-compile-draft-http.md)，唯一 [PR #1284](https://github.com/wcyws/xui/pull/1284)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。POST 编译一次消费真实F06，返回同次保存配置的完整产物与Trace；产品仅compile.go/compile_test.go，preview的生产router/app留PM00后继。
 
-F02/F03/F06/F21/F22已交付，接口和任务证据保留；不恢复旧opaque stack或旧Role。
+PATCH已由 [F18 #1278](https://github.com/wcyws/xui/pull/1278) 和 [PM00 #1280](https://github.com/wcyws/xui/pull/1280) 接入真实BuildController/BuildRouter；不是Push或节点Apply。F02/F03/F06/F21/F22有效接口和证据继续保留，不恢复旧stack或旧Role。
 
 ## 完成定义
 
@@ -112,11 +112,11 @@ F02/F03/F06/F21/F22已交付，接口和任务证据保留；不恢复旧opaque 
 
 ## 当前状态
 
-本轮PM `01a09bce-d148-7322-9844-c61c9ba0ce22`，assigned `/home/capi/.codex/worktrees/c15a/xui`，真实Astra/medium/danger-full-access/never及capi自有环境/sudo/GH wcyws已核验。baseline `fe956ecaf4b76c934eb97df2fd159285e558f0da`；唯一Function [#1277](https://github.com/wcyws/xui/issues/1277) / [PR #1278](https://github.com/wcyws/xui/pull/1278) / `codex/pm17-c02-f18-1277`。
+本轮PM `01a09c0d-cdd2-7e22-8af9-275fda494e00`，assigned `/home/capi/.codex/worktrees/f96d/xui`；真实Astra/medium/danger-full-access/never及capi自有HOME/CODEX_HOME/config/auth ownership、sudo uid0、GH wcyws已核验。fresh基线 `21412d1da82143e688ba96dd670e27da4b2673a4`，唯一Function #1282 / PR #1284 / `codex/pm17-c02-f20-1282`。
 
-F18已通过[PM独立验收](https://github.com/wcyws/xui/pull/1278#issuecomment-5654986123)，fixed head `da9aded44d86689342ee68ad94065bbf993011b8`，5/5 focused测试、gofmt/diff-check PASS。真实HTTP→ServeMux→F02→migration/repository→reopen证明版本2至7、显式替换与未选原值保持、RawPatch三态大数、坏输入不写原行。adapter产品树 `bb69302f64c074e02ea19bcc0a78a18da3ffe898`，两产品文件，domain/store/common/router/app不变；合同/输入输出/Reference见[F18 task](workers/c02-f18-patch-draft-http.md)。验收后仅文档收口，final/merge树和Issue/branch终态由PM在tracking #1253同轮记录。
+唯一Worker `01a09c13-301c-7232-b0d0-e667df78958a`，assigned `/home/capi/.codex/worktrees/a6f6/xui`；native active，PM独立rollout核验Luna/max/danger-full-access/never，从冻结 `2611b78c` detached实施；自有环境结果待回报。Worker仅两产品文件及本task，PM维护README/catalog并负责验收合并与生命周期。
 
-唯一Worker `01a09bd3-925b-7cd3-9a59-ff817a284f3e`，assigned9f87/xui，真实Luna/max/danger-full-access/never及自有config/auth ownership、sudo uid0、GH身份均已核验。final `8034866fc1ce6591ec494aeb1196564b55559769`与PM验收adapter树一致；native completed/error=null后已归档，无Active Worker。原PR继续由PM合并收口，不启动下一Function。
+F18 / #1277 CLOSED / [#1278 MERGED](https://github.com/wcyws/xui/pull/1278) `99f94bda`；[PM独立验收](https://github.com/wcyws/xui/pull/1278#issuecomment-5654986123) fixed `da9aded44d86689342ee68ad94065bbf993011b8`，5项HTTP测试证明真实保存、版本2至7、RawPatch三态大数、坏输入不写。验收/final/merge adapter树 `bb69302f64c074e02ea19bcc0a78a18da3ffe898`，前轮Role与分支已收口，完整合同和证据见[F18 task](workers/c02-f18-patch-draft-http.md) / [最终回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5655007804)。该handler已被PM00 #1280实际消费，merge `0ff2f4c795fef5f804ab82dbe89a8a70db9cbe16`；[装配验收](https://github.com/wcyws/xui/pull/1280#issuecomment-5655134613)与[收口](https://github.com/wcyws/xui/issues/17#issuecomment-5655162562)为持久依据。
 
 C10-F02 / #1273 CLOSED / [#1274 MERGED](https://github.com/wcyws/xui/pull/1274) `94515d2c`，[F02 task](workers/c10-f02-patch-draft.md)保留独立验收fixed `e9d8987f`、真实连续patch→reopen及4项测试证据；drafts树 `e6b71099bc899a11d84d4fb820464d992a73c979`。前轮PM/Worker已结束归档，本轮不重新实施。
 
@@ -132,7 +132,7 @@ C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [PR #1259](https://g
 
 F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
 
-PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，C10-F06 已实际消费；完整替换 service C10-F03 已交付；HTTP/app 全局装配、其余 C10 编辑服务、PM07 Push 与 PM03→PM01 同源 Agent writer 留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
+PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，C10-F06 已实际消费；完整替换 service C10-F03 已交付；PATCH的HTTP/app已由#1280装配；preview的生产装配、其余 C10 编辑服务、PM07 Push 与 PM03→PM01 同源 Agent writer 留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
 
 ## 接口与任务证据
 
@@ -142,7 +142,17 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
-F18 HTTP adapter 的 PM00 后继接线（本片adapter已通过独立验收，未改production router/app）：
+F20 后继PM00最小接线（当前合同已冻结，生产入口尚未装配）：
+
+```go
+tx := storecore.NewTransactor(db)
+preview := drafts.NewPreviewService(tx, storedrafts.NewRepository(db, tx), storeclients.NewRepository(db, tx))
+mux.Handle("POST /api/v1/nodes/{id}/draft/compile", httpdrafts.NewCompileHandler(preview))
+```
+
+PM00需在现有Services添加 `httpdrafts.DraftCompiler`，BuildController用同一已迁移DB/transactor构造preview，BuildRouter注册method/path。handler本身不创建依赖。请求body `{}`；common.DecodeJSON解码空结构，unknown字段与null依既有decoder接受但不成为override；空body/错误类型/尾随值400。成功200 common envelope的data保留全部12项CompiledNode，顶层snake_case，`json`为最终JSON对象（RawMessage）、其余嵌套结构按provider原值；包含真实config/maps/warnings/validation/trace。错误沿common映射且直接方法保留cause，不增加API_DRAFT_COMPILE错误码。真实HTTP/DB验证及自然收口见[F20 task](workers/c02-f20-compile-draft-http.md)。
+
+F18 HTTP adapter 已由 PM00 #1280 在真实Controller中接线：
 
 ```go
 repository := storedrafts.NewRepository(db, storecore.NewTransactor(db))
@@ -151,7 +161,7 @@ handler := httpdrafts.NewPatchHandler(patcher)
 mux.Handle("PATCH /api/v1/nodes/{id}/draft", handler)
 ```
 
-`httpdrafts` 为 `internal/controller/httpapi/drafts`。PM00在 `httpapi.Services` 注入 `DraftPatcher`，在 `BuildController` 使用已迁移的同一DB和现有transactor构造repository/service，在 `BuildRouter` 注册上述method/path；这些修改留后继PM00。handler不会创建repository或数据库。真实HTTP保存已在测试局部ServeMux实际调用，不代表Controller composition已接入。
+`httpdrafts` 为 `internal/controller/httpapi/drafts`。PM00 #1280已在 `httpapi.Services` 注入 `DraftPatcher`，在 `BuildController` 使用已迁移的同一DB和现有transactor构造repository/service，在 `BuildRouter` 注册上述method/path。handler不会创建repository或数据库；真实Controller HTTP保存与reopen由该PR独立验收。
 
 body例：`{"outbounds":[],"raw_patch":{"present":true,"value":null}}`；其他两组保留，`[]`清空出站，raw patch明确为JSON null。移除raw patch用 `{"raw_patch":{"present":false,"value":null}}`；省略raw_patch保留原组。成功data为真实 `drafts.Draft`，snake_case字段与typed Document保持一致；空body错误，空对象则保存递增。四组null拒绝，未知字段按既有adapter忽略而不修改身份/策略/版本。详细错误/版本/事务边界见[F18 task](workers/c02-f18-patch-draft-http.md)。
 
@@ -167,7 +177,7 @@ saved, err := patcher.PatchDraft(ctx, targetNodeID, drafts.Patch{
 })
 ```
 
-`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；F18本轮接入该service；全局HTTP/app与Push留后继。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
+`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；F18/#1280已把该service接入真实Controller HTTP；Push留后继。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
 
 完整替换保存：
 
@@ -190,6 +200,6 @@ preview := drafts.NewPreviewService(tx, storedrafts.NewRepository(db, tx), store
 compiled, err := preview.CompilePreview(ctx, nodeID)
 ```
 
-`db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；HTTP/app 全局装配尚未实施。
+`db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；F20消费该service，preview生产router/app仍待PM00接入。
 
-Zcode 回执：`none`（F18是紧接主线入口的必需provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
+Zcode 回执：`none`（F20为后继PM00必需provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
