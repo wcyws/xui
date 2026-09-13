@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 网络/容器故障后的 Supervisor 接替](2026-09-13_USER_SUPERVISOR_CRASH_RECOVERY.md)
+
 - [2026-09-13 高级配置身份边界批准与参考项目要求](2026-09-13_USER_RAW_PATCH_APPROVAL.md)
 
 - [2026-09-13 当前进度询问与持续推进](2026-09-13_USER_PATCH_PROGRESS.md)
@@ -81,6 +83,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-13 raw patch 交付与故障接管记录](../core/SUPERVISOR_HANDOFF_2026-09-13_RAW_PATCH.md)：承接未完成 #1229/#1230、核对 #1228 实际交付及 PM 收口，不以旧共享工作区状态恢复任务。
 
 - [2026-09-13 稳定身份编译与本地管理 API 正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)：C17-F02 #1212 与 C17-F06 #1216 交付、PM独立验证、下游缺口和完整继任提示；最后PM已自然完成，接口恢复后已确认归档回收，按用户重申继续自动交接。旧VLESS/runtime交接只作前序证据。
 
