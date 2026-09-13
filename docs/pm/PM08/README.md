@@ -116,6 +116,8 @@
 
 ## 当前状态
 
+本片 [N04-F08 / #1199](https://github.com/wcyws/xui/issues/1199) 由 PM `01a0991a-20ca-7d72-b726-4887611ce0fa` 独立集成，唯一分支 `codex/pm08-n04-f08-1199`；[冻结任务](workers/n04-f08-remove-vless-user-1199.md)、[Reviewer 原结论](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086)、[tracking #41](https://github.com/wcyws/xui/issues/41)。正在创建唯一正式 Worker；仅热移除认证用户，N06-F06 尚未实现、无 production caller，不承诺存量连接全部断开或完整配额/Apply。
+
 [N04-F02 / #1185](https://github.com/wcyws/xui/issues/1185) 已通过 PM 独立验收，交付 [PR #1190](https://github.com/wcyws/xui/pull/1190)，[唯一接口与证据](workers/n04-f02-start-configured-core-1185.md)。`NewRuntimeStatusProvider().StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})` 消费 PM01 已合并的 N00-F03 binding（#1194，`dfdac1a7`），确认停止/首次未安装后启动固定 xray.service，复用 N04-F05 并核对真实 executable、单配置 argv 和 confdir。inactive/不匹配返回错误，保留 provider 实际快照/cause；不自动恢复或声称完整 Apply/业务 ready。
 
 PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`；唯一 Worker `01a098f7-81be-72d2-9e64-a641edde41d9`，assigned `71a8/xui`，已完成并归档，无 Active Worker。双方 capi 自身环境、Astra medium/Luna max、完全访问/never、sudo、Go1.27.1 均经实测，冻结 `dbf86a01`；实现 `811e9453`，测试隔离 `28603298`。PM 独立 install+xray 联测、trafficpolicy 指定回归、gofmt/diff-check 通过。两项 Supervisor 测试例外分别保留原 #1184 v6 迁移行为与 Bootstrapper→MetaRepository→validator 证明，未改 PM01/PM10 生产。最终 merge/Issue 与分支/干净临时工作区回收见 [tracking #41](https://github.com/wcyws/xui/issues/41)；唯一交付分支 `codex/pm08-n04-f02-1185`。
