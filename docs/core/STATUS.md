@@ -4,9 +4,11 @@
 
 ## 当前角色与交接
 
-Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`（capi，assigned `/home/capi/.codex/worktrees/3bfa/xui`）因累计接管、跨 PM 判断及多轮生命周期状态混用风险，已在 PM10 工作期间冻结新增 Function。原派 PM08、PM10 均已自然返回最终证据，PM/Worker 与定向 Reviewer 均归档，临时工作区和任务分支已回收；无待返回 PM、Active Worker 或待用户裁决的产品 blocker。
+Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/.codex/worktrees/851f/xui`）已完成唯一启动链与 fresh 接管。实际 Session 为 `gpt-6-astra` / `medium`、`danger-full-access` / `approval never`，使用 capi 自身 HOME/CODEX_HOME/config/auth，sudo 可用，GitHub `wcyws`，Go1.27.1 已核验；未输出凭据。
 
-本次文档集成基线为 fresh `origin/main=1ef5bdd5ffc758e42f315d06621ee28e121d1b87`。当前准备[正式 VLESS 交接](SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)，由 Supervisor 核对合并 #1204 文档后启动继任；继任 fresh 接管、回报并归档当前 Supervisor，保留 3bfa。接管与治理 #1196/#1198/#1202 已合并，#1195/#1197/#1201 已关闭；前任 `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已归档，afd7 保留。完整环境、Review 和生命周期证据见交接文件，不从历史快照恢复活动 Role。
+接管基线 `origin/main=5739abbb8a206270cd76db19da2029bf6316a8c9`，[#1206](https://github.com/wcyws/xui/pull/1206) MERGED、#1204 CLOSED，[最终收口证据](https://github.com/wcyws/xui/issues/1204#issuecomment-5651442312) 已核对。前任 `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已收到接管回执并归档，3bfa 保留。原派 PM08/PM10、两 Worker 和两 Reviewer 已全部最终返回并在归档列表，六个临时工作区和相关任务分支已回收；没有继承待返回链。
+
+当前自主继续，正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f`（assigned `ef25/xui`）已通过 fresh wait 核验 active，定向核对 VLESS 限制资格、生产身份映射及运行确认依赖，按 fresh catalog/ownership/源码选择下一闭合最小任务。尚未派新产品 Function，无待用户裁决事项；Reviewer 只做跨 PM 分析，不代替 PM 验收。产品能力和限制见下文；历史 [VLESS 交接](SUPERVISOR_HANDOFF_2026-09-13_VLESS.md) 为固定证据，不作为动态派遣队列。
 
 ## 已交付能力
 
@@ -30,4 +32,4 @@ N06-F06→N04-F08 已是真实调用；N06-F05、资格判断、生产目标映�
 
 共享 `/work/xui` 本地 main 保留旧 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238` 和原 main/index/文档成果，禁止 reset/clean/checkout/merge/rebase 覆盖。保留 `/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`、root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828` 及其工作区；不清理其他历史 worktree。前任 capi `01a09821-6930-72f2-a5d8-9f81ae36058a` 已归档，共享工作区保留。
 
-前任 Supervisor assigned `/home/capi/.codex/worktrees/afd7/xui`、当前 Supervisor `/home/capi/.codex/worktrees/3bfa/xui` 及 `/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 保留。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
+前任 `/home/capi/.codex/worktrees/3bfa/xui` 与 `/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 保留。旧交接要求保留的 `/home/capi/.codex/worktrees/afd7/xui` 在本次 intake 已不存在且未注册；来源未核实，本任务未删除、不重建。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
