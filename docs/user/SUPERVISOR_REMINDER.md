@@ -7,7 +7,7 @@
 - 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，[PR #1168](https://github.com/wcyws/xui/pull/1168) 已合并，Issue #1167 已关闭；用户随后要求继续履行 Supervisor 职责。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
 
 - 已批准的 PM07 共享 Bundle 合同与直接消费者迁移已合入 [PR #1172](https://github.com/wcyws/xui/pull/1172)，PM07/Worker/分支与干净临时工作区已收口。旧状态库、slot.list 和失败恢复保留。
-- N07-F03 已合入 PR #1174 并完成 Role/分支/worktree 收口。当前派遣新的 PM08 `01a098aa-3324-75a3-940e-78f672e19cf0` 执行 [N08-F05 / Issue #1175](https://github.com/wcyws/xui/issues/1175)，只连接 Bundle 与已交付候选检查；不提交配置/策略/运行状态，不扩大到完整 Apply。PM08 自行管理 Worker 和产品验收/合并/收口。
+- N07-F03 / PR #1174 与 N08-F05 / [PR #1176](https://github.com/wcyws/xui/pull/1176) 均已合并，Issue、Role、分支及干净临时工作区已收口。Bundle→候选→Xray 检查真实接通，完整 Apply 尚未实现。当前没有待返回 PM。
 - Supervisor保持轻量：派遣和管理Reviewer/PM、处理全局冲突并核对高层闭环；PM管理Worker并完成普通产品PR验收、返修、合并及清理。Supervisor不越级操作Worker或包办领域技术工作。
 - 四Role均负责各自ownership内文档与路由/索引/历史/交接。创建下级时明确提醒文档责任、允许路径、参考、验证与交接要求；跨owner修改向相应owner交接，不默默遗漏。
 - 最新模型与并发只查DELIVERY，不复制另一份矩阵。动态Role/Issue/PR/分支/代码状态重新查询，不能按历史报告恢复开发。
@@ -26,4 +26,4 @@
 
 本次 Reviewer 正式任务已归档，干净临时 worktree 已回收；root 前任任务和共享 `/work/xui` 保留。
 
-当前 Supervisor 因上下文新旧状态混用风险冻结新增 Function；等待唯一已派 PM08 N08-F05 自然收口、fresh 持久化后交接新的 capi Supervisor继续，不因阶段汇报停止，也不提前中断已派任务。
+当前 Supervisor 因上下文状态混用风险冻结的新调度已保持至全部 PM 自然返回。现已完成核验并保存[正式交接提示词](../core/SUPERVISOR_HANDOFF_2026-09-13.md)，准备创建继任 capi Supervisor；接管后继续 fresh 选择后继依赖，不重复已交付 Function。
