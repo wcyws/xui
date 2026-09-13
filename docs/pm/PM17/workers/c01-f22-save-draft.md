@@ -42,4 +42,8 @@ F21 的 Xray/3x-ui typed 分层 evidence 定向复用，不重做 compiler 研�
 
 ## 当前执行
 
-PM `01a09b1d-f145-74c0-9872-ea955b4d38f5`，assigned 4938/xui，native active，实际 Astra/medium/full-access/never，capi 自有环境与 sudo 已核验。合同已冻结，正式 Worker 待创建与启动验收。
+PM `01a09b1d-f145-74c0-9872-ea955b4d38f5` 已 materialize 本 Worker 于 assigned `/home/capi/.codex/worktrees/1e07/xui`；PM 独立核验实际 `gpt-5.6-luna/max`、`danger-full-access/never`，capi 自有 HOME/CODEX_HOME/config/auth ownership 与 sudo 已核验。Worker 从冻结提交 `003b0ca7717b7f887f1ca8cc678b0a2af75fcdad` detached 启动，未建分支/PR，未修改共享树或保全资源。
+
+实现已完成于本片唯一允许的两个产品文件：`internal/controller/store/drafts/save.go` 新增 typed `Repository.Save`，先用标准 `encoding/json` 与现有 `decodeDocument` 做 schema/结构/编码检查，再用一次真实 `WithTx` 参数化 UPDATE `draft_version/document/updated_at`；RowsAffected 为零映射 `not_found`，不插入。更新后在同一事务 SELECT 并解码真实持久行，保留数据库 `CreatedAt`、保存 caller `Version`、生成 UTC `UpdatedAt`，序列化失败使用安全文字包装并保留 cause；不推进 applied、不触碰身份/Binding、PM10、compiler 或 SSH。`save_test.go` 覆盖真实 migration→F21 创建→Save typed 非默认配置→close/reopen→F21 读回、三态 RawPatch/大数文本、版本/时间、NotFound 无插入、结构/编码失败原行不变、错误诊断和单次事务。
+
+验证已通过：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/store/drafts -run '^TestSave'`；gofmt 与 `git diff --check` 通过。最终 detached 提交 exact SHA 由 Worker 回执提供；按冻结范围未重验 F21/F04/F01、未运行全仓/安全/覆盖率/无关故障矩阵，未启动下一 Function；由 PM 在自己的 assigned 树独立验收、集成并负责 PR/Issue 收口。
