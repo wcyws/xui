@@ -8,11 +8,13 @@ Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/
 
 接管基线 `origin/main=5739abbb8a206270cd76db19da2029bf6316a8c9`，[#1206](https://github.com/wcyws/xui/pull/1206) MERGED、#1204 CLOSED，[最终收口证据](https://github.com/wcyws/xui/issues/1204#issuecomment-5651442312) 已核对。前任 `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已收到接管回执并归档，3bfa 保留。原派 PM08/PM10、两 Worker 和两 Reviewer 已全部最终返回并在归档列表，六个临时工作区和相关任务分支已回收；没有继承待返回链。
 
-正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 已完成[定向跨 PM 判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)，自然 completed/idle 后归档，干净 ef25 回收。当前唯一产品 PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a`（assigned `e230/xui`）已正式 active，实际 Astra medium/完全访问 never 已核验；其 Worker 生命周期由 PM 管理。
+正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 的[定向跨 PM 判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)已由 PM06 C17-F02 交付消费。Reviewer、PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 及其 Worker 均自然最终返回、归档；ef25/e230/6cc7 与产品分支已回收，无继承待返回链。
 
-本次任务 C17-F02：直接扩展现有 CompileInbounds 的稳定身份输入与精确 client/inbound 输出，复用 renderer，并在同一个 PM06 产品 PR 同步必要 canonical。已有 PM04 view 提供持久稳定身份；当前 Compiler 却直接输出 informational Email，无生产调用方，故不另建双轨入口。PM 独立验证实际编译产物→官方 Core→N06-F06 认证删除链；此片不交付资格、Agent、完整限制或 Apply。尚未合并，不能视为已具备生产映射。Supervisor 保持高层协调，收口后按 fresh 依赖继续。
+当前唯一产品 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`）已正式 active，实际 Astra medium/完全访问 never 已核验。任务 C17-F06：按显式 loopback 地址生成真实 Core 管理 API 的 api/inbound/rule 片段；fresh 源码无此实现，现有总配置 fixture 不能代替该能力。PM 管理唯一 Worker、独立真实 Core 验证及产品合并；尚未交付，不代表完整 C17-F01。Supervisor 保持高层协调，收口后按 fresh 依赖继续。
 
 ## 已交付能力
+
+- [#1212](https://github.com/wcyws/xui/pull/1212)，merge `4a1d734671086d8c9fd8a0c7414992034ada4b30`，#1211 CLOSED：C17-F02 `CompileInbounds(inputs, identities)` 返回实际 JSON、去重 ClientID/CoreEmail 和精确 inbound ID/tag/Core协议/成员。持久身份按 ClientIR.ID 精确关联并原值写入 Core email，保留输入与 label，所需身份/tag缺失或冲突失败零产物；同 VLESS 入站拒绝实际 lower-email 歧义。PM 独立 Go1.27.1 七包与官方 Xray26.7.28 SQLite/view→typed VLESS/HY2→实际编译产物→返回 email/tag→N06-F06→N04-F08 通过：两个目标入站新认证失效，对照与未选入站保持。final head `4480b4e0` 与 merge 全树相同，compiler subtree `42bdde4e` 与独立验收一致。[PM审阅证据](https://github.com/wcyws/xui/pull/1212#issuecomment-5651584776)、[任务与下游合同](../pm/PM06/workers/c17-f02-stable-identities.md)。仅编译产物，不是已应用 runtime 映射；没有 HY2 enforcement、真实部署或存量连接全断保证。
 
 - [#1205](https://github.com/wcyws/xui/pull/1205)，merge `1ef5bdd5ffc758e42f315d06621ee28e121d1b87`，#1203 CLOSED：N06-F06 `quota.DisableVLESSClient(ctx, *xray.UserProvider, VLESSClientBinding{Email, InboundTags}) error` 以真实 Core email/入站 tags 顺序调用 N04-F08，首错停止并保留 cause，先前成功不回滚，空 targets 报错。PM 独立官方 Xray 26.7.28 三入站验证两个目标移除、控制用户和第三入站保持，顺序/首错/cause/取消/空目标五项 PASS；merge 产品树与验收 `e7c32325` 一致。[验收](https://github.com/wcyws/xui/pull/1205#issuecomment-5651411036)、[最终短证据](https://github.com/wcyws/xui/issues/715#issuecomment-5651415472)。
 
@@ -26,7 +28,9 @@ Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/
 
 ## 后继与裁决
 
-N06-F06→N04-F08 已是真实调用；N06-F05、资格判断、生产目标映射及 Agent composition 仍缺，compiler Email 与 collection identity 的生产对应关系未冻结，不能推断。N07-F08 仍缺可信 revision 来源；N07-F04/N08-F06、完整 Apply 和中心 polling/Dashboard 仍未由上述任务交付。两片热移除只验证官方临时 Core 进程，不保证存量连接全断，也不代表完整用户限制、配额、Apply 成功或真实 systemd 节点部署。继任根据 current catalog 和真实 provider/consumer 选择下一依赖闭合的最小任务；跨 PM 状态迁移需要时调用 Reviewer，不恢复历史候选队列。policy 存储、unknown 回执、命令成功或空接口不能冒充运行与限制成功。
+C17-F02 已输出可信的本次入站编译身份与成员，N06-F06→N04-F08 已是真实调用；完整 C17-F01 尚须装配并核对 raw patch 后最终映射，C23-F09 须消费同次编译产物及冻结身份/资格，PM07/08 须绑定 revision/Bundle 并实际应用后才成为运行目标。不得把 clients/inbounds 做笛卡尔积或独立重编译后混用。N06-F01/F05、资格和 Agent composition 仍缺；N07-F08 仍缺可信 revision 来源，N07-F04/N08-F06、完整 Apply 和中心观察仍未交付。旧 #715 顶部 provider 缺口描述由 PM10 后继修正，实际 PM04 view/collection policy 已存在。本次 Core 验证仅临时进程，不代表 systemd 节点部署、完整限制或存量连接全断。
+
+后续按 current catalog/ownership 与真实调用依赖选择最小任务，跨 PM 冲突才调用 Reviewer；不恢复历史候选队列。policy 存储、unknown 回执、命令成功或空接口不能冒充运行与限制成功。
 
 用户[已批准](../archive/2026-09-13_USER_RUNNING_STATE_APPROVAL.md)旧 A/B API/数据迁移，已交付，不重问、不重复实现。失败恢复、整个数据库、物理旧文件删除不在批准内。实现细节先仔细审核参考源码，结合 XUI 自主选择；重大冲突才问用户。当前没有待用户裁决的产品 blocker。Zcode 未启用。
 
