@@ -7895,20 +7895,22 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N07-F03 — `CheckCandidateConfig(revision, config)`
+## N07-F03 — `CheckCandidateConfig(revisionID, binary, configPath)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 4 |
-| Responsibility | 测试失败保留有效配置与策略；临时候选不是备用配置。 |
-| Input | 本次配置标识/临时候选文件 |
-| Output | ConfigCheckResult |
-| Caller / actor | N08-F05 |
-| Calls | N04-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 测试失败保留有效配置与策略；临时候选不是备用配置。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Responsibility | 真实消费 N04-F01，关联本次配置标识；临时候选不是备用配置。 |
+| Input | 本次 revisionID、调用方显式提供的 Xray binary 与临时候选 configPath，均为 string；无新默认或配置来源。 |
+| Output | `(ConfigCheckResult, error)`；结果含原样 `RevisionID string` 与 `TestResult xray.TestResult`。 |
+| Caller / actor | N08-F05（后继；本片尚未实现该 caller） |
+| Calls | N04-F01；直接调用 `xray.TestConfig(binary, configPath)` 一次。 |
+| State / side effect | 成功失败均不提交有效配置、策略或运行状态；不启停 Core。 |
+| Result / debug | 原样返回 provider error；保留 stdout/stderr、Started/ExitCode、失败类别与底层 cause，失败仍带本次 RevisionID。 |
+| Minimal verification | 真实 provider 进程调用：成功、exit23拒绝、缺失binary；标识/结果/cause与候选及有效配置/策略不变。 |
+
+实现与精确接口：[候选检查任务](../pm/PM08/workers/n07-f03-check-candidate-config-1173.md)，`internal/node/deploy/check_candidate_config.go`。现有调用边和永久 ownership 不变。
 
 
 ## N07-F04 — `ApplyRunningConfig(candidate, policy)`
