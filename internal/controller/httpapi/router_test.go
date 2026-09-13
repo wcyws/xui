@@ -16,8 +16,10 @@ import (
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
 )
 
 func TestBuildRouter(t *testing.T) {
@@ -228,8 +230,48 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=17") {
+	if !strings.Contains(logs.String(), "route_count=18") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
+	}
+}
+
+func TestBuildRouterDraftCompileUsesExactPathIDAndContext(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerDraftCompileContextKey{}, "caller")
+	compilerSpy := &routerDraftCompiler{}
+	router := BuildRouter(Services{
+		DraftCompiler: compilerSpy,
+		SPA:           http.NotFoundHandler(),
+	})
+	request := httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/nodes/route-node-id/draft/compile?node_id=query-node-id",
+		strings.NewReader(`{}`),
+	).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("Draft compile route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if compilerSpy.calls != 1 {
+		t.Fatalf("Draft compiler calls = %d, want 1", compilerSpy.calls)
+	}
+	if compilerSpy.ctx != ctx {
+		t.Fatalf("Draft compiler context = %p, want exact context %p", compilerSpy.ctx, ctx)
+	}
+	if compilerSpy.nodeID != "route-node-id" {
+		t.Fatalf("Draft compiler node ID = %q, want route-node-id", compilerSpy.nodeID)
+	}
+	var envelope struct {
+		OK   bool                            `json:"ok"`
+		Data httpdrafts.CompileDraftResponse `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode Draft compile response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || envelope.Data.NodeID != "route-node-id" {
+		t.Fatalf("Draft compile response = %#v, want successful route-node artifact", envelope)
 	}
 }
 
@@ -504,6 +546,21 @@ type routerTestServices struct {
 	creator    routerCredentialCreator
 	updater    routerCredentialUpdater
 	deleter    routerCredentialDeleter
+}
+
+type routerDraftCompileContextKey struct{}
+
+type routerDraftCompiler struct {
+	calls  int
+	ctx    context.Context
+	nodeID string
+}
+
+func (c *routerDraftCompiler) CompilePreview(ctx context.Context, nodeID string) (compiler.CompiledNode, error) {
+	c.calls++
+	c.ctx = ctx
+	c.nodeID = nodeID
+	return compiler.CompiledNode{NodeID: nodeID, JSON: []byte(`{}`)}, nil
 }
 
 type routerCredentialReader struct {
