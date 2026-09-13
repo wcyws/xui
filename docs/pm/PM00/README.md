@@ -72,7 +72,7 @@
 
 ## 协作关系
 
-**实现依赖：** 平台基础无业务 PM 前置；本次 Draft PATCH composition 依赖 PM17 C02-F18 / C10-F02 与既有 Draft repository。
+**实现依赖：** 平台基础无业务 PM 前置；本次 Draft compile composition 依赖已合并 PM17 C02-F20 / C10-F06，与同一 DB 的既有 Draft/Client repositories。
 
 直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
 
@@ -116,11 +116,13 @@
 
 [Dashboard production composition 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C28-F01-production-composition.md)确认 migration 2007 与 persisted Snapshot reader 已接入真实 Controller/HTTP。可信 Snapshot 缺失时仍为 unavailable；持续采集/polling是否闭合须按真实 provider另核。
 
-[Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) 已实现并通过 PM 独立验收，交付 [PR #1280](https://github.com/wcyws/xui/pull/1280)，沿用唯一 [tracking #17](https://github.com/wcyws/xui/issues/17)。C00-F04/C02-F01 补强将 PM17 #1278 的现有 handler/service 接入真实 Controller：同一 DB/transactor → Draft repository/service → Services → BuildRouter → `PATCH /api/v1/nodes/{id}/draft`。不新增 Function 计数、DTO、迁移或领域规则。保存只表示中心持久化，不表示节点已应用。
+[Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) / [PR #1280](https://github.com/wcyws/xui/pull/1280) 已合并，保留同一 DB/transactor → Draft repository/service → Services → BuildRouter → `PATCH /api/v1/nodes/{id}/draft` 的保存能力。完整接口及独立验收见 [任务证据](workers/draft-patch-composition.md)；保存只表示中心持久化，不表示节点应用。本轮不重做。
 
-[任务证据](workers/draft-patch-composition.md)与 [PM 独立验收](https://github.com/wcyws/xui/pull/1280#issuecomment-5655134613)证明真实 HTTP 四组保存版本2、局部列表清空版本3且未选字段保持，关闭重开返回完整相同 Draft；15 项相关顶层测试及格式/范围检查通过。非关键 polling/telemetry 缺失时 HTTP/API/SPA 的既有合同保持。Worker `01a09bed-0d5b-72a1-85f5-0a368c4dba83` 已自然 completed/error=null 并归档，无 Active Worker；原 PR 合并和分支回收事实在 tracking #17 同轮记录，不启动下一 Function。
+本轮 [#1285](https://github.com/wcyws/xui/issues/1285) / [tracking #17](https://github.com/wcyws/xui/issues/17) 补强 C00-F04/C02-F01，把已合并 PM17 [#1284](https://github.com/wcyws/xui/pull/1284) 的编译预览接入真实 Controller。Supervisor 已明确放行，provider merge `3788b987ac21ce16236f9c3c74dad3d73f375f1c`、catalog 释放均已 fresh 核验。唯一实现分支 `codex/pm00-draft-compile-composition-1285`；正在准备唯一正式 Worker。
 
-正式 PM00 `01a09be2-db54-7f81-8933-e14909abb01b` 使用实际 assigned `d4a7/xui`；真实 rollout Astra/medium/danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws 已核验。未操作共享工作树或保全资源。无 workaround 或授权未完成债。
+目标链：已有同 DB/transactor 的 Draft/Client repositories → `NewPreviewService` → `Services.DraftCompiler` → `NewCompileHandler` → `POST /api/v1/nodes/{id}/draft/compile`。请求 `{}`，目标/Core/API/patch 仅读保存 Document；响应完整编译产物/JSON/Trace，成功与失败均不写 Draft、不推进版本/applied。只做装配，不新增 DTO、领域编译/保存规则、默认端口、Profile 或 override。实现/验收证据维护于 [本次任务](workers/draft-compile-composition.md)。
+
+正式 PM00 `01a09c14-7297-7182-9a1e-e853ac2793f9` 使用实际 assigned `e4e2/xui`；真实 rollout Astra/medium/danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws 已核验。未操作共享工作树或保全资源。无 workaround 或授权未完成债。
 
 Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserve #287 的新增 ID 条件未触发）。
 
@@ -130,6 +132,7 @@ Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserv
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [编译预览真实 Controller 装配](workers/draft-compile-composition.md)
   - [Draft PATCH 真实 Controller 装配](workers/draft-patch-composition.md)
   - [c00-f01-controller-config-644](workers/c00-f01-controller-config-644.md)
   - [c00-f02-foreign-keys-correction-130](workers/c00-f02-foreign-keys-correction-130.md)
