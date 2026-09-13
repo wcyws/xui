@@ -7,8 +7,8 @@
 - ValidateGraph检查ID/tag、悬空依赖、端口冲突、真实环及可达性，返回稳定ValidationReport；P0 inbound仅VLESS/Hysteria2，不生成Xray JSON。
 - ComputeIRFingerprint保留json.Number，以去零系数和任意精度十进制指数规范数字，不经过float64、不按巨大指数展开；集合/key/格式顺序无关，真实ID/配置/依赖变化会改变SHA-256，Profile.Name仅展示不入fingerprint。
 
-Traffic Policy只携带独立引用，不保存额度或修改账本。当前OutboundConfig仅有一个DependencyOutboundID建图边。此基础包不包含 typed builders/compiler；它们已有独立实现，见 PM05/PM06 current。C11-F04 仍未实现，按 [PM05 后继合同](../README.md#当前领域合同2026-09-12) 在父包构建薄聚合，保留本 neutral 视图；现有 fingerprint 不覆盖 typed stream、API 或 raw patch，不能冒充完整编译缓存键。
+Traffic Policy只携带独立引用，不保存额度或修改账本。当前OutboundConfig仅有一个DependencyOutboundID建图边。此基础包不包含 typed builders/compiler；它们已有独立实现，见 PM05/PM06 current。C11-F04 已按 [精确合同](C11-F04.md) 在父包构建同次 neutral/typed 薄聚合，保留本 neutral 视图；现有 fingerprint 不覆盖 typed stream、API 或 raw patch，不能冒充完整编译缓存键。
 
 实现路径：`internal/xraymodel/ir`。必要证明包括输入不变、引用错误cause/context、真实环、warnings顺序、9007199254740992与9007199254740993不折叠及等值数字fingerprint一致。PR #30、merge `71f45f8`记录package tests/vet及该时点全仓测试通过。
 
-验证记录对应所列交付版本；本轮只整理文档，未重跑产品测试。当前分工和产品语义见 [PM README](../README.md)。
+基础包验证记录对应所列交付版本；C11-F04 的真实调用与 compiler 消费验证见其任务和 PR #1242，未重跑本基础包原测试矩阵。当前分工和产品语义见 [PM README](../README.md)。

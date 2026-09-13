@@ -3639,19 +3639,19 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C11-F04 — `BuildNodeIR(input)`
+## C11-F04 — `BuildNodeIR(input NodeBuildInput) (NodeIR, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 在 PM05 父包复用 neutral 基础与现有 typed builders 生成节点聚合；先在本任务冻结输入合同，再实现，不新增空合同 Function。 |
-| Input | 同次冻结的 neutral Draft/引用、按 stable ID 对齐的 inbound.ResolvedInbound/outbound.ResolvedOutbound typed carrier、按实际入站协议投影的 Client 身份；精确签名由 PM05 实现前冻结 |
-| Output | 薄节点聚合：同次 resolved ir.NodeIR、[]inbound.InboundIR、[]outbound.OutboundIR、warnings/validation 信息；尚未实现 |
+| Responsibility | 在 PM05 父包按同次显式输入复用 neutral 基础与现有 typed builders；完整冻结合同见 PM05 workers/C11-F04.md。 |
+| Input | NodeBuildInput{Draft ir.NodeDraft; Profiles []ir.Profile; Inbounds []inbound.ResolvedInbound; Outbounds []outbound.ResolvedOutbound}；Draft 为 neutral 配置唯一来源，carrier 以 ID 对齐且只提供 typed 字段/入站 Clients 目录，实际成员由 Draft.ClientRefs 解析；身份由 caller 按入站投影 uuid/hy2_auth |
+| Output | NodeIR{Resolved ir.NodeIR; Inbounds []inbound.InboundIR; Outbounds []outbound.OutboundIR; Warnings []ir.Warning; Validation ir.ValidationReport; NeutralFingerprint string}；任一失败返回零 NodeIR |
 | Caller / actor | C10-F05;C10-F06 |
 | Calls | C11-F01;C11-F02;C11-F03;C12-F09;C12-F10;C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11;C11-F05 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 不写最终 Xray 别名、不从 opaque profile/空值补配置；ir 不反向依赖 builders。现有 fingerprint 仅覆盖 neutral，不是完整编译缓存键。 |
+| Result / debug | 缺失/空/重复/无对应 stable carrier ID 返回 xray.node.input_invalid；引用及 builder 错误保留原 code/cause/context，graph error 带真实 finding 的 object/path/code。成功保留实际 warnings/report；NeutralFingerprint 仅覆盖 neutral，不是完整编译缓存键。不读 DB/SSH，不 import compiler/controller。 |
 | Minimal verification | 真实 Normalize/Resolve/Validate/builders→typed 聚合→现有 compiler 可消费；同一 Client 跨 VLESS/HY2 投影、字段/ID 对应、失败零产物与输入不变；定向编译证明无 import cycle。 |
 
 

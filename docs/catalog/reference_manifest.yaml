@@ -37,6 +37,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  c11_f04_evidence:
+    document: docs/pm/PM05/workers/C11-F04.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [infra/conf/xray.go, infra/conf/transport_internet.go, infra/conf/vless.go, infra/conf/hysteria.go]
+    adopted: separate protocol and stream inputs, actual per-inbound client identity and real builders
+    rejected: inferring typed configuration from empty values or opaque profiles
   c17_f10_evidence:
     document: docs/pm/PM06/workers/c17-f10-compile-trace.md
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
@@ -117,6 +123,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
     latest_seen_at: '2026-08-04T09:52:45Z'
+  c11_f04_evidence:
+    document: docs/pm/PM05/workers/C11-F04.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/web/service/xray.go, internal/database/model/model.go]
+    adopted: per-inbound client selection and independent Settings and StreamSettings
+    rejected: display email as identity, quota side effects, silent healing and default API ports
   c17_f10_evidence:
     document: docs/pm/PM06/workers/c17-f10-compile-trace.md
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
