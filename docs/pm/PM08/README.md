@@ -124,9 +124,9 @@
 
 ## 当前状态
 
-Issue [#1182](https://github.com/wcyws/xui/issues/1182) 执行单运行状态五 ID 最小内聚组：N03-F07/F08、N07-F01、N02-F10、PM09 N10-F03；[唯一任务与冻结合同](workers/running-state-1182.md)、[tracking #41](https://github.com/wcyws/xui/issues/41)。用户删除批准已随 #1183 合并，基线 `81be36bb0d355405dc13046c1be63c0dde9f3d5a`；唯一分支 `codex/pm08-running-state-1182`。已通过 PM 独立验收，交付 [PR #1184](https://github.com/wcyws/xui/pull/1184)；合并 SHA、Issue 关闭及最终分支回收事实由 tracking #41 记录。
+当前任务 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185)：启动调用方指定的唯一有效配置，复用 N04-F05 并核对 binary/config/service 绑定。技术证据及依赖交接见[唯一任务](workers/n04-f02-start-configured-core-1185.md)。PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`，基线 `0b19d8bd`；Astra medium、capi 自身环境、完全访问/never、sudo、Go 1.27.1 已 fresh 核验。唯一分支 `codex/pm08-n04-f02-1185`，无 Active Worker。Supervisor 已确认由正式 PM01 补齐 N00-F03 的最小 Xray service 绑定 provider；本任务保留原链等待接口/合并，前置完成后再创建唯一正式 Worker，不以空接口或命令成功凑启动能力。
 
-PM `01a098c6-64a8-7bb0-8271-9c35d129b354`，assigned `/home/capi/.codex/worktrees/e08c/xui`；唯一正式 Worker `01a098c8-d2f0-78d1-bfaa-1371d889f076`，assigned `/home/capi/.codex/worktrees/92b6/xui`，独立列表与真实 Luna/max、完全访问/never 经 PM 核验；已完成并归档，干净 92b6 临时工作区已回收，无 Active Worker。PM Astra/medium、capi 自身 HOME/CODEX_HOME、sudo、Go1.27.1 已实测。Worker 实现提交 `24c4ef8e`，最小清理 `c52d9038`。PM 独立六包测试、清理后 repository 回归、gofmt/diff-check 通过；已同步本片跨 PM 文档与 #805/#21 交接。
+单运行状态五 ID 组 N03-F07/F08、N07-F01、N02-F10、PM09 N10-F03 已由 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并为 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`，[#1182](https://github.com/wcyws/xui/issues/1182) CLOSED。旧 PM/Worker 均归档且临时工作区/分支已回收；[接口与验证](workers/running-state-1182.md)继续可用，不恢复旧执行链。读取事实不等于 Core 启动或 revision 确认。
 
 N08-F05 [PR #1176](https://github.com/wcyws/xui/pull/1176) 已合并为 `fff391646abb456b0875f938148261b32c41566b`，#1175 CLOSED；旧 PM/Worker 均已归档且干净工作区/分支回收。[候选检查证据](workers/n08-f05-check-bundle-config-1175.md)保留：真实 Bundle→候选检查，结果/error/cause及unsupported行为、候选/有效配置/策略不变通过 Go1.27.1 deploy/xray 验证，不代表完整 Apply。
 
