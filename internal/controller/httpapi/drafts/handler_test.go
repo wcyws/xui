@@ -169,7 +169,7 @@ func TestHandlePatchDraftRealServeMuxPersistsSelectedGroups(t *testing.T) {
 	}
 
 	cleared := doPatch(t, client, endpoint, `{"outbounds":[]}`)
-	if cleared.Version != 3 || len(cleared.Document.Outbounds) != 0 || len(cleared.Document.Inbounds) != 1 || cleared.Document.Core != first.Document.Core || string(cleared.Document.RawPatch.Value) != string(first.Document.RawPatch.Value) {
+	if cleared.Version != 3 || len(cleared.Document.Outbounds) != 0 || !reflect.DeepEqual(cleared.Document.Inbounds, first.Document.Inbounds) || cleared.Document.Core != first.Document.Core || string(cleared.Document.RawPatch.Value) != string(first.Document.RawPatch.Value) {
 		t.Fatalf("selected outbound clear = %#v, want version 3, retained inbound/core/raw", cleared)
 	}
 

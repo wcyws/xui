@@ -36,13 +36,6 @@ type PatchDraftRequest struct {
 	RawPatch  *domaindrafts.RawPatch         `json:"raw_patch,omitempty"`
 }
 
-// rawPatchRequest keeps the value as json.RawMessage so JSON numbers retain
-// their source text instead of passing through float64.
-type rawPatchRequest struct {
-	Present bool            `json:"present"`
-	Value   json.RawMessage `json:"value"`
-}
-
 // UnmarshalJSON rejects a null top-level body and explicit null group values
 // while leaving unknown fields to the existing JSON adapter convention.
 func (p *PatchDraftRequest) UnmarshalJSON(data []byte) error {
@@ -86,14 +79,11 @@ func (p *PatchDraftRequest) UnmarshalJSON(data []byte) error {
 		p.Core = &core
 	}
 	if raw, ok := fields["raw_patch"]; ok {
-		var rawPatch rawPatchRequest
+		var rawPatch domaindrafts.RawPatch
 		if err := decodePatchField(raw, "raw_patch", &rawPatch); err != nil {
 			return err
 		}
-		p.RawPatch = &domaindrafts.RawPatch{
-			Present: rawPatch.Present,
-			Value:   rawPatch.Value,
-		}
+		p.RawPatch = &rawPatch
 	}
 	return nil
 }

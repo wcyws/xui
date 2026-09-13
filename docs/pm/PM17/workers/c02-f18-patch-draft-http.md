@@ -30,8 +30,6 @@ Worker只新增或修改 `internal/controller/httpapi/drafts/**` 和本task。�
 
 Reference实读 MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` controller/xray_setting.go:142-164与service/xray_setting.go:136-223、setting.go:347-390；采用HTTP→service持久化与错误传播，不采用form编码/模板healing/自动重启/默认值。JSON字段与presence沿XUI nodes handler/common和现有typed Document。源码缓存 `/tmp/xui-pm17-f18-evidence/reference/xray_setting.go`（controller）、`/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`（service）、`/tmp/xui-pm17-f21-preservation/reference/3x-ui/internal/web/service/setting.go`。Worker必须实际复读相关函数。无新Reference ID或pin变更。
 
-## 当前状态与交付
-
 ## 已实施实现与验证（2026-09-14）
 
 Worker在 assigned `/home/capi/.codex/worktrees/9f87/xui` 的 detached 冻结提交
@@ -58,6 +56,6 @@ focused 验证已通过：
 
 ## 当前状态与交付
 
-实现与最小验证完成，代码待 detached 提交并交 PM17 以 fixed SHA 独立验收；唯一 PR #1278、
+实现与最小验证完成，代码已在 detached `e5400237` 提交并待 PM17 以 fixed SHA 独立验收；唯一 PR #1278、
 branch `codex/pm17-c02-f18-1277` 及后续合并/归档由 PM 管理。产品不宣称全局 router/app 已装配、
 Push 或 apply 已完成；无 workaround 或授权未完成债。
