@@ -4,11 +4,11 @@
 
 ## 当前执行
 
-工程实现估算约32%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01/F21/F22后为186/534项、497/1571点（31.6%），不是端到端完成率。PM17 typed Draft 初始化/读取[#1254](https://github.com/wcyws/xui/pull/1254)和修改保存[#1259](https://github.com/wcyws/xui/pull/1259)均已验收合并，PM/Worker自然完成归档。C10/HTTP、同次冻结/预览、Agent写入及Push/Apply仍未闭合。
+本轮按用户最新要求停止，下轮由用户手动接续；不创建继任任务，保留完整[交接提示](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)。PM04/PM17及其Worker全部自然完成归档，无待返回Role，任务分支已清理，旧stack和历任资源保全。
 
-Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` 已接管并归档前任。PM04 同事务读取 #1266 已交付，PM/Worker 自然完成归档；PM17 `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 正推进 C10-F06 #1263/#1264，唯一 Worker 已启动。因完整接管与两条 PM 多轮通信的上下文混杂风险，已冻结后续新 Function，允许该任务自然完成并等最终返回后持久化完整交接提示词；按用户最新要求本轮停止，下轮由用户手动接续，不创建继任任务。既有 F21/F22、F04/F01 不重验或重派；ownership 沿用 #1249，旧 stack 继续保全。
+PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算187/534项、502/1571点（32.0%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。C10编辑service、HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
 
-本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。已接收 #291 返回 PR #1265，fixed `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，待 PM06 独立验收；本轮冻结新派遣，正式留入手动交接，下轮接管后优先安排，不恢复旧 PM06。固定 Zcode 启动提示直接引用协作协议的“启动独立 Zcode 执行端”，不另写版本。
+Zcode #291已返回[#1265](https://github.com/wcyws/xui/pull/1265)，fixed `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标zcode/docs-mirror，待新正式PM06独立验收；已纳入手动交接，下轮接管后优先安排，无需用户再次提醒。返回不是已验收；公开状态使用前fresh查询。固定Zcode启动提示只引用协作协议，不另写版本。
 
 ## 执行边界
 

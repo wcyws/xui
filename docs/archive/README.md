@@ -90,6 +90,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-14 真实中心输入与编译预览手动交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)：PM04事务读取与PM17真实预览交付、全部Role自然收口，Zcode #291/#1265待PM06验收、主动发现责任及用户本轮停止/下轮手动要求。
+
 - [2026-09-13 typed Draft 持久层与同次输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)：F21/F22交付、独立验收与全部Role自然返回，#1249读取ownership边界、旧六级stack保全和后继真实服务/冻结缺口。
 
 - [2026-09-13 中心持久配置与同次读取边界](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)：PM17 C01-F21 首片、生产 migration 特许、后继 PM04 事务读入口与 PM17 冻结责任、历史六级 stack 的 exact heads 和保全交接；定向判断，不是产品验收。
