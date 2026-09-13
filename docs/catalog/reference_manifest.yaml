@@ -155,16 +155,32 @@ repositories:
   - assuming installation or service command success proves the XUI running revision
   clone_when: install service layout or version functions enter implementation
   pinned_ref: null
-  pinned_commit: null
+  pinned_commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
   license: null
-  checkout_status: not_cloned
-  last_verified: null
+  checkout_status: verified_read_only
+  last_verified: '2026-09-13'
   verification:
     verified_at: '2026-08-06'
     archived: false
     default_branch: main
     latest_seen_commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
     latest_seen_at: '2026-01-18T22:07:49Z'
+  n00_f03_binding_evidence:
+    issue: 1188
+    read_only_checkout: /home/capi/.codex/worktrees/ea70/xui/reference_projects/XTLS__Xray-install
+    core_read_only_checkout: /work/xui/reference_projects/Xray-core
+    files: [install-release.sh]
+    lines: 526-620
+    adopted: explicit binary run -config binding and daemon-reload after unit write
+    rejected: download, instance units, multi-config, drop-in deletion, service start
+    core_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    core_files: [main/run.go, common/platform/platform.go]
+    core_finding: explicit config still merges confdir from dotted or uppercase environment
+    systemd_probe: systemd 255 ignores dotted UnsetEnvironment; env -u clears both names before exec
+    systemd_commit: db11bab38ccf1ed257f310d29070843d4c58ea01
+    systemd_file: src/systemctl/systemctl.c:595-617
+    systemd_finding: explicit --property includes empty values; no parser fallback needed
+    evidence: docs/pm/PM01/workers/n00-f03-xray-service-1188.md
 - id: lego
   repository: go-acme/lego
   local_path: reference_projects/lego-autonomy-20260912

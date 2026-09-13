@@ -83,14 +83,6 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 建议起步
-
-1. `N00-F05` — `DetectNodeEnvironment()`
-2. `N00-F04` — `CreateNodeDirectories()`
-3. `N01-F02` — `LoadAgentConfig()`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
-
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -112,7 +104,9 @@
 
 已交付Node install、state core/Meta、UDS listener/registry/version/panic/单连接dispatch及Agent配置/health基础。N02-F03、N02-F07、N01-F02已完成的旧记录不得再作为未实现blocker；远端另已交付 config-only Agent unit、双架构versioned xnode与SHA256SUMS构建，以及持续accept并分派的 ServeCommands Unix socket入口；该bounded入口不等于完整N01-F01生命周期。完整Agent生命周期/调度仍须fresh核对和接通。N02-F01旧temp-bind实验保留历史，禁止据其旧RED结论重启已解除的产品风险。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+N00-F03 的指定 Xray binary/config 服务绑定交付见 [PR #1194](https://github.com/wcyws/xui/pull/1194)、[#1188](https://github.com/wcyws/xui/issues/1188)，领域 tracking [#21](https://github.com/wcyws/xui/issues/21)。可调用 `install.NewUnitInstaller().BindXrayService(binary, configPath)`，默认写 `/etc/systemd/system/xray.service`，真实 reload 后核对加载来源；仅绑定不启停。PM08 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185) 已确认消费合同，实际启动及进程核对由其后续 PR 接入。共享 catalog 随本 provider PR 定向同步，之后交还 PM08 消费集成。
+
+Active Worker：无。PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 在 assigned `327c/xui` 独立验收；唯一 Worker `01a098e4-c426-7211-9055-67f28797e4b0` 在 `0404/xui` 完成并归档。创建时实际 PM Astra medium / Worker Luna max、danger-full-access / approval never、capi 自身环境与 sudo/GitHub wcyws/Go1.27.1 均已核验。固定实现与独立验收证据见 [N00-F03](workers/n00-f03-xray-service-1188.md)；最终 merge/分支/worktree 回收事实见 #21，不据旧 Session/branch 文本恢复任务。
 
 ## 接口与任务证据
 
@@ -136,6 +130,7 @@
   - [n03-f04-get-meta](workers/n03-f04-get-meta.md)
   - [n03-f05-set-meta](workers/n03-f05-set-meta.md)
   - [node-install-foundation](workers/node-install-foundation.md)
+  - [n00-f03-xray-service-1188](workers/n00-f03-xray-service-1188.md)
 
 ## 单运行状态 migration 交接（#1182）
 

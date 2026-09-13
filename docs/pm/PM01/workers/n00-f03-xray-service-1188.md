@@ -10,11 +10,9 @@
 
 nil 仅表示真实写入、reload 成功且加载的 FragmentPath 是本次 unit、DropInPaths 为空；已有 drop-in 明确拒绝，保留不删除。绑定拒绝 DryRun（不能跳 reload 返回成功）。写入/reload/查询错误保留 cause。失败可能已写 unit 或 reload，不承诺事务回滚；不启停/enable 服务，不下载/拷贝 binary，不生成配置，不实现 PM10/Apply/运行状态。Agent 与 Install 既有语义保持。
 
-## 路径与职责
+## 实际修改范围
 
-Worker 仅改 `internal/node/install/templates.go`、`units.go`、对应测试，或同目录专用 `xray_unit.go`/`xray_unit_test.go` 小文件，以及本任务文件。不改 bootstrap、agent 业务、cmd/router/migration/runtime，也不删除失败恢复。PM 负责 PM01 README、既有 node-install-foundation.md 本次相关内容、catalog N00-F03/N04-F02 直接调用及 reference_manifest 定向集成。其他 owner 文档由 PM 精确交接。
-
-唯一启动链遵守 docs/README.md → current requirements → dialogue index → archive index → 本 Worker 文件；再读 DELIVERY/GITHUB、本任务目标代码与 #1188 全文。无需展开历史任务。只在实际 assigned worktree 工作，不改共享 /work/xui。文档按相关性阶段整理，保留独有技术证据、删除失效执行指令，跨 owner 问题沿 Worker → PM01 → Supervisor。
+产品代码新增 `internal/node/install/xray_unit.go`、`xray_unit_test.go`，`templates.go` 只改注释。PM 同步 PM01 README、既有 node-install-foundation 技术合同、N00-F03/N04-F02 直接调用目录和本次 reference_manifest。未修改 bootstrap、Agent 业务、cmd/router/migration/runtime；失败恢复保持。
 
 ## Reference 实读
 
@@ -22,18 +20,16 @@ Worker 仅改 `internal/node/install/templates.go`、`units.go`、对应测试�
 - XTLS/Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，`main/run.go:getConfigFilePath`、`common/platform/platform.go:EnvFlag/GetConfDirPath`：显式 -config 仍叠加 confdir；dotted 名优先 uppercase。只读 `/work/xui/reference_projects/Xray-core`，必要时 git -c safe.directory 指定该目录。
 - PM 实测 systemd 255：`UnsetEnvironment=xray.location.confdir` 被诊断为 invalid 并忽略；因此使用 env -u 两个名字，不误称单靠 uppercase 清理即可。
 
-## 最小证明
+## 验收与交付证据
 
-Go 1.27.1：真实渲染 → 临时文件写入 → 注入 runner 断言 reload/show，固定 binary/config/env 清理；写入/reload/show 失败 cause 和 drop-in 拒绝；沿现有 Agent 测试证明无回归。以 systemd-analyze verify 检查真实生成 unit 语法，用 env 小探针证明两个变量均被清理。无需运行 systemd/Xray，不把这些测试称为真实服务启动。
+- [PR #1194](https://github.com/wcyws/xui/pull/1194)；Worker 产品提交 `2bfeaf345f279f55439c0e138dd647ebe45b6818`，基线 `97a47e5c75cfc0b24dc6e40405e7bdbc35cac197`。PM 独立逐行检查实现、允许路径、调用链和数据流；未改已有 Agent 模板或 Install 业务。
+- PM 在自己的 `327c/xui` 用 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/node/install ./cmd/xnode` 通过。真实模板→临时文件→单次 reload→show 顺序、DropInPaths 保留并拒绝、FragmentPath 错配、DryRun 拒绝、reload/show cause 与既有 Install write cause/Agent 路径均覆盖；gofmt、diff-check 通过。
+- 包内特殊路径（空格、单双引号、反斜线、美元、百分号）真实生成 unit，通过 systemd 255 `systemd-analyze verify` 且无诊断。环境探针直接 `env -u ... -- /usr/bin/env`，不用 shell，证明两个 confdir 名称均被清理。PM 独立 Python 无 shell 探针也通过。`Type=simple` 不承诺 exec/ready；没有启动 systemd/Xray，不声称真实服务运行。
+- systemd v255 固定提交 `db11bab38ccf1ed257f310d29070843d4c58ea01`，`src/systemctl/systemctl.c:595-617`：显式 --property 会显示空值，因此要求 FragmentPath/DropInPaths 两键存在，不加空输出兜底。采用该属性语义，未复制 systemd 内部管理实现。
+- Worker 额外全仓验证发现既有 `internal/node/state/trafficpolicy/repository_test.go:243` 的 `TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections` 仍期待版本5而实际6。PM在未包含本片产品代码的 `97a47e5c` 单独复现，已交 Supervisor；Supervisor 授权 PM08 原 #1185 链仅修该断言并交 #715。本 PR 不改该 owner 路径，不把全仓称为通过。无本片未完成债。
 
-## 执行记录
+PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80`、唯一 Worker `01a098e4-c426-7211-9055-67f28797e4b0` 的 actual 模型分别 Astra medium / Luna max，capi 自身环境、完全访问/never、sudo/Git/GH wcyws/Go1.27.1 已核验。Worker 完成后 clean detached 并归档；最终 merge、唯一任务分支及临时 worktree 回收证据在 #21。
 
-PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80`；Worker session `01a098e4-c426-7211-9055-67f28797e4b0`，assigned `0404/xui`，capi 自身 HOME/CODEX_HOME/auth，`gpt-5.6-luna / max`、danger-full-access、approval never、sudo/GH `wcyws`/Go1.27.1 已 fresh 核验。初始 fresh main `4e809ed360899beaac5a424e5ac2a50dadeaff8f`；fresh fetch 后发现 `origin/main` 为 `97a47e5c75cf`，既有唯一分支 freeze `61123c3dfb9393d802b40879bba1fd47dbc7fa03`，已按授权 rebase，当前实现继续在 `codex/pm01-n00-f03-xray-service-1188`，未创建替代分支或触碰 `/work/xui`。
+## PM08 消费交接
 
-## Worker 实施证据
-
-- 采用 Reference：XTLS/Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` 的 `install-release.sh:526-620` 仅采纳基础 `xray.service` 字段与 `daemon-reload` 边界；拒绝其下载/复制 binary、实例模板、多配置 drop-in、drop-in 删除、capability/user 选择和启动行为，因为本任务输入、单配置、drop-in 保留和不启停合同更窄。
-- 采用 Reference：XTLS/Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go:165-180`、`common/platform/platform.go:30-52,88-91` 证明 dotted confdir 优先且 uppercase 为备用名；因此最终 ExecStart 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR --`。拒绝 `UnsetEnvironment=xray.location.confdir`，因为 PM 在 systemd 255 实测该 dotted 写法无效并被忽略。
-- 实现仅新增 `internal/node/install/xray_unit.go`、`xray_unit_test.go`，并修正 `templates.go` 的 Agent/Xray 模板注释；冻结 API 为 `UnitInstaller.BindXrayService(binary, configPath string) error`。路径只接受绝对值和可表达字符，参数整体双引号包裹并按 systemd 规则处理反斜线、双引号、`$`、`%`；真实链复用既有 `Install` 写入/强制 reload，再用 `systemctl show` 核对本 unit `FragmentPath` 与空 `DropInPaths`。DryRun、drop-in、FragmentPath 不匹配和任一失败均拒绝并保留已写内容/底层 cause；不启停、enable、状态写、删除恢复或生成配置。
-- 最小证明已通过：`/home/capi/.local/go1.27.1/bin/go test ./internal/node/install -count=1`；其中真实临时特殊路径 unit（空格、单双引号、反斜线、`$`、`%`）执行 `systemd-analyze verify` 且 stderr 无诊断，env probe 确认两个 confdir 名称均在最终 exec 前清除；写入/reload/show cause、drop-in 保留、FragmentPath 核对、DryRun 拒绝和既有 Agent 测试均覆盖。无未完成债授权。
-- 收口全仓 `/home/capi/.local/go1.27.1/bin/go test ./...`：本任务相关包及其余包通过；唯一失败为未修改的 `internal/node/state/trafficpolicy/TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections`（实际 CurrentVersion 6、旧断言 5），不属本任务允许路径，未处理。
+Provider 为具体 `install.UnitInstaller`，`install.NewUnitInstaller().BindXrayService(binary, configPath)`；固定 unit 默认位置 `/etc/systemd/system/xray.service`。PM08 已确认先满足停止态再绑定，绑定成功后 start 并经 N04-F05/实际进程核对返回快照；其 #1185 尚需真实接入。nil 不能作为启动、业务 ready、PM10 限制或运行 revision 的证明。完整 Apply、资格/限制、生产 Agent composition 均不在本片。

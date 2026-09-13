@@ -1,6 +1,6 @@
 # N00 安装基础：布局、二进制与 systemd
 
-N00-F05 DetectNodeEnvironment 检查 Linux/os-release、systemd、kernel/arch；N00-F04 CreateNodeDirectories 使用 XUI 布局 `/usr/local/bin`、`/etc/xui/agent`、`/var/lib/xui`、`/opt/xui`、`/run/xui`、`/var/log/xui`，可由 Layout.Root 定位临时根。N00-F03 渲染 xnode-agent.service 并调用可注入 daemon-reload；本次安装切片不创建系统用户或 enable/start 服务。
+N00-F05 DetectNodeEnvironment 检查 Linux/os-release、systemd、kernel/arch；N00-F04 CreateNodeDirectories 使用 XUI 布局 `/usr/local/bin`、`/etc/xui/agent`、`/var/lib/xui`、`/opt/xui`、`/run/xui`、`/var/log/xui`，可由 Layout.Root 定位临时根。N00-F03 渲染 xnode-agent.service 并调用可注入 daemon-reload；另提供指定 binary/config 的 [Xray 服务绑定](n00-f03-xray-service-1188.md)。不创建系统用户或 enable/start 服务。
 
 N00-F02 InstallAgent 先写同目录 xnode-agent.install-new，再 chmod/原子 rename；src==dst 也通过 staging，不截断 live target，失败保留旧 target。安装后版本读取保持既有 best-effort 语义。
 
