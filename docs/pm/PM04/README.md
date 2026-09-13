@@ -109,9 +109,11 @@
 
 ## 当前状态
 
+[Tracking #830](https://github.com/wcyws/xui/issues/830) / [事务读取补强 #1262](https://github.com/wcyws/xui/issues/1262) / [冻结任务](workers/c01-f12-f18-tx-read.md)。PM `01a09b44-778a-7503-bf51-40389e879b34` 在 assigned ad75/xui，fresh 基线 `08b73a365fc846e59e9c2898d0acc3a4c9c12326`，Astra/medium/full-access/never、自有 capi 环境及 sudo 已核验；尚未创建 Worker。唯一分支 `codex/pm04-c01-f12-f18-tx-read-1262`。
+
 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 在 `b1d25251` 核对：`clients.GlobalClient` 与 repository Create/Get 已持久保存并读取 VLESSUUID、HY2Auth、独立 XrayUserStatIdentity；ListBindingsByNode 与 C09-F08 ListNodeClients 已提供真实节点绑定/统计身份视图。不能再把身份 provider 写成不存在。
 
-C09-F08 返回 ClientID、Binding、XrayUserStatIdentity，不含 display/协议凭据，不读取最新节点状态，也不是跨 Draft/Client 的原子冻结快照。PM17 负责同次编译冻结与按实际 inbound/protocol 投影；需要补充 PM04 读接口时由 PM04 在自有路径提供，不能由 compiler 再读最新 Client 拼接。上述生产装配尚未实现。
+C09-F08 返回 ClientID、Binding、XrayUserStatIdentity，不含 display/协议凭据，不读取最新节点状态，也不是跨 Draft/Client 的原子冻结快照。PM17 负责同次编译冻结与按实际 inbound/protocol 投影；需要补充 PM04 读接口时由 PM04 在自有路径提供，不能由 compiler 再读最新 Client 拼接。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 明确现有 Get/List 直接使用 DB，外包 WithTx 不会加入同一事务。PM04 本片提供 GetTx/ListBindingsByNodeTx 显式事务读取，签名见任务；PM17 拥有自身 Draft 纯读、一次短事务冻结及结束后的投影/编译，生产 consumer 尚未实现。
 
 ## 接口与任务证据
 
