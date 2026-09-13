@@ -72,4 +72,4 @@ PM 已独立审阅并运行两个目标包测试通过，确认真实 N04-F01 �
 
 PM 已同步 `FUNCTION_CONTRACTS.md` 与 `active_function_ownership.csv` 的 N07-F03 精确接口及 deploy 文件路径，原 catalog 路径冲突已解决；Function数量/调用边/永久ownership不变。Supervisor两文件current补丁由PM原样纳入同一PR。
 
-Worker已在自身 `/home/capi/.codex/worktrees/d1c3/xui` clean detach，提交 `f097a4de58037f480764d9d853890fa1866f173e`；PM接管同一分支进行产品PR收口。合并及Session/worktree/分支回收的动态实况见 [tracking #41](https://github.com/wcyws/xui/issues/41)。本任务保留接口与验证证据，不作为新Worker执行入口。
+Worker已在自身 `/home/capi/.codex/worktrees/d1c3/xui` clean detach，提交 `f097a4de58037f480764d9d853890fa1866f173e`；Worker正式任务completed后由PM归档；PM接管同一分支进行产品PR收口。合并及Session/worktree/分支回收的动态实况见 [tracking #41](https://github.com/wcyws/xui/issues/41)。本任务保留接口与验证证据，不作为新Worker执行入口。

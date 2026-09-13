@@ -126,7 +126,7 @@
 
 N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已通过 PM 验收，交付 [PR #1174](https://github.com/wcyws/xui/pull/1174)；[tracking #41](https://github.com/wcyws/xui/issues/41)记录合并与最终分支/worktree回收事实。[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)：`deploy.CheckCandidateConfig(revisionID, binary, configPath)` 真实调用 N04-F01 一次，原样返回本次标识、TestResult及provider error；不提交配置/策略/运行状态，不启停Core。N08-F05尚待实现，本片不表示完整Apply。
 
-PM `01a09893-cbd7-7a12-8944-153010cca4f9`，assigned `/home/capi/.codex/worktrees/f158/xui`，capi 自身环境与认证，Astra/medium、完全访问/never；基线 `949124c7016fdb3bf3b236a801ffdf133675a53d`。Worker `01a09895-6e04-7eb2-9cf0-914888a72d6f`，assigned `/home/capi/.codex/worktrees/d1c3/xui`，Luna/max、完全访问/never及sudo可用经核验，同一任务链完成后已clean detach交回唯一分支。PM独立复核实现 `2dc975e5`、文件不变补正 `644d23a0` 与两个目标包测试通过；gofmt/diff-check通过。Worker无剩余实现任务，PM任务保留由Supervisor决定生命周期。无未授权变通或技术债。
+PM `01a09893-cbd7-7a12-8944-153010cca4f9`，assigned `/home/capi/.codex/worktrees/f158/xui`，capi 自身环境与认证，Astra/medium、完全访问/never；基线 `949124c7016fdb3bf3b236a801ffdf133675a53d`。Worker `01a09895-6e04-7eb2-9cf0-914888a72d6f`，assigned `/home/capi/.codex/worktrees/d1c3/xui`，Luna/max、完全访问/never及sudo可用经核验，同一任务链完成后已clean detach交回唯一分支。PM独立复核实现 `2dc975e5`、文件不变补正 `644d23a0` 与两个目标包测试通过；gofmt/diff-check通过。Worker正式任务已completed并归档，无Active Worker；干净临时工作区与分支在合并后由PM回收，最终核验见tracking #41。PM任务保留由Supervisor决定生命周期。无未授权变通或技术债。
 
 
 已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存 PM10 policy，Applied=true 只代表存储成功，不证明限制已经执行。slot.list 读取链保留。
