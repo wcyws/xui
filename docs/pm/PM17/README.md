@@ -114,7 +114,7 @@ PATCH已由 [F18 #1278](https://github.com/wcyws/xui/pull/1278) 和 [PM00 #1280]
 
 本轮PM `01a09c0d-cdd2-7e22-8af9-275fda494e00`，assigned `/home/capi/.codex/worktrees/f96d/xui`；真实Astra/medium/danger-full-access/never及capi自有HOME/CODEX_HOME/config/auth ownership、sudo uid0、GH wcyws已核验。fresh基线 `21412d1da82143e688ba96dd670e27da4b2673a4`，唯一Function #1282 / PR #1284 / `codex/pm17-c02-f20-1282`。
 
-唯一Worker `01a09c13-301c-7232-b0d0-e667df78958a`，assigned `/home/capi/.codex/worktrees/a6f6/xui`；native active，PM独立rollout核验Luna/max/danger-full-access/never，从冻结 `2611b78c` detached实施；自有环境结果待回报。Worker仅两产品文件及本task，PM维护README/catalog并负责验收合并与生命周期。
+唯一Worker `01a09c13-301c-7232-b0d0-e667df78958a`，assigned `/home/capi/.codex/worktrees/a6f6/xui`；native active，PM独立rollout核验Luna/max/danger-full-access/never，从冻结 `2611b78c` detached实施；capi自有HOME/CODEX_HOME与config/auth ownership、sudo uid0、GH wcyws已核验；初次sudo -v误判已按sudo -n id纠正。Worker仅两产品文件及本task，PM维护README/catalog并负责验收合并与生命周期。
 
 F18 / #1277 CLOSED / [#1278 MERGED](https://github.com/wcyws/xui/pull/1278) `99f94bda`；[PM独立验收](https://github.com/wcyws/xui/pull/1278#issuecomment-5654986123) fixed `da9aded44d86689342ee68ad94065bbf993011b8`，5项HTTP测试证明真实保存、版本2至7、RawPatch三态大数、坏输入不写。验收/final/merge adapter树 `bb69302f64c074e02ea19bcc0a78a18da3ffe898`，前轮Role与分支已收口，完整合同和证据见[F18 task](workers/c02-f18-patch-draft-http.md) / [最终回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5655007804)。该handler已被PM00 #1280实际消费，merge `0ff2f4c795fef5f804ab82dbe89a8a70db9cbe16`；[装配验收](https://github.com/wcyws/xui/pull/1280#issuecomment-5655134613)与[收口](https://github.com/wcyws/xui/issues/17#issuecomment-5655162562)为持久依据。
 
