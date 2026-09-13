@@ -116,7 +116,7 @@
 
 [Dashboard production composition 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C28-F01-production-composition.md)确认 migration 2007 与 persisted Snapshot reader 已接入真实 Controller/HTTP。可信 Snapshot 缺失时仍为 unavailable；持续采集/polling是否闭合须按真实 provider另核。
 
-本次 [Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) 补强 C00-F04/C02-F01，沿用唯一 [PM tracking #17](https://github.com/wcyws/xui/issues/17)。任务 current、冻结路径与最小验证见 [draft-patch-composition](workers/draft-patch-composition.md)。PM17 provider #1278 已合并 `99f94bda6361f2997b385eb87db310f10cf60c84`，Supervisor 已确认最终收口；PM00 从该 fresh origin/main 开始唯一 `codex/pm00-draft-patch-composition-1279` 分支。当前仅准备，尚未实现生产接线；Worker 待创建，PR 待建立。
+本次 [Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) 补强 C00-F04/C02-F01，沿用唯一 [PM tracking #17](https://github.com/wcyws/xui/issues/17)。任务 current、冻结路径与最小验证见 [draft-patch-composition](workers/draft-patch-composition.md)。PM17 provider #1278 已合并 `99f94bda6361f2997b385eb87db310f10cf60c84`，Supervisor 已确认最终收口；PM00 从该 fresh origin/main 开始唯一 `codex/pm00-draft-patch-composition-1279` 分支。当前尚未实现生产接线；唯一 [PR #1280](https://github.com/wcyws/xui/pull/1280) 为 draft，Worker 创建请求已接受，待 materialized 与真实环境验收。
 
 正式 PM00 为 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned `d4a7/xui`；真实 rollout 已核验 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws。未操作共享工作树或保全资源。
 
