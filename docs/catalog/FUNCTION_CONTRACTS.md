@@ -6519,20 +6519,22 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N00-F03 — `InstallSystemdUnits(templates)`
+## N00-F03 — `InstallSystemdUnits(templates)` / `UnitInstaller.BindXrayService(binary, configPath)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 安装 agent/xray/cert units。 |
-| Input | unit templates |
-| Output | error |
-| Caller / actor | xnode bootstrap CLI |
+| Responsibility | 安装所给 unit 模板；提供固定 xray.service 的单配置绑定。 |
+| Input | unit templates；Xray 绑定接收已有绝对 binary 与有效单配置路径。配置有效性、停止态、文件独占和限制构造由 caller 负责。 |
+| Output | error；nil 只表示真实写入、daemon-reload 和加载来源核对成功，不表示启动/ready/运行 revision。 |
+| Caller / actor | xnode bootstrap CLI;N04-F02 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | daemon-reload |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 仅写 unit 与 daemon-reload，不启停/enable、不下载或生成配置、不写运行状态。Agent/通用 Install 语义保持。 |
+| Result / debug | 固定 xray.service；env -u 清除 xray.location.confdir 与 XRAY_LOCATION_CONFDIR 后 exec binary run -config path。加载 FragmentPath 必须匹配写入文件且 DropInPaths 为空；拒绝 DryRun 与已有 drop-in，保留覆盖文件不删除。写入/reload/show 失败保留 cause；失败可能已写 unit/reload，不承诺回滚。 |
+| Minimal verification | 真实模板→临时文件写入→reload/show；单配置 argv/env 清理、失败 cause/drop-in 拒绝与 Agent 回归。未运行 systemd/Xray 不声称已启动。 |
+
+具体签名、Reference 和证明见 [PM01 N00-F03](../pm/PM01/workers/n00-f03-xray-service-1188.md)。N04-F02 消费后负责启动及实际进程/状态核对。
 
 
 ## N00-F04 — `CreateNodeDirectories()`
@@ -7417,7 +7419,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Input | 当前Core配置与有效用户集合 |
 | Output | RuntimeStatus |
 | Caller / actor | N07-F04 |
-| Calls | N04-F05 |
+| Calls | N00-F03;N04-F05 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 启动并检查真实状态；有效用户已按本地限制构造。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |

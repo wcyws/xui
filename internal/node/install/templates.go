@@ -6,9 +6,9 @@ import (
 	"strings"
 )
 
-// This file defines the systemd unit templates used by N00-F03
-// InstallSystemdUnits. Only a minimal, XUI-owned agent unit is provided in this
-// slice; Xray/cert units belong to other PMs and are not rendered here.
+// This file defines the XUI-owned agent systemd unit template used by
+// InstallSystemdUnits. The dedicated Xray service binding template lives in
+// xray_unit.go so the existing Agent unit remains unchanged.
 //
 // The template conventions follow common Linux service files (mirroring
 // XTLS/Xray-install): After=network.target, User=, Restart=on-failure,

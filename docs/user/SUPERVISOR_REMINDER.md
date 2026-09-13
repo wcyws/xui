@@ -1,31 +1,25 @@
 # Supervisor 执行提醒
 
-本文件是Supervisor的短摘要，正式职责与生命周期只认[DELIVERY](../core/DELIVERY.md)，启动与交接按[Supervisor路由](../routes/SUPERVISOR.md)。
+正式职责、模型和并发只认 [DELIVERY](../core/DELIVERY.md)，启动与交接按 [Supervisor 路由](../routes/SUPERVISOR.md)。
 
-## 当前明确要求
+## 当前要求
 
-- 实现细节不清楚先仔细审核相关参考源码，结合 XUI 选择最合适实现并自主执行；只有重大冲突才问用户，不重复索取普通技术裁决。
+- 实现细节不清楚时，先仔细审核相关参考源码，结合 XUI 自主选择最合适的实现；重大冲突才问用户，不反复上交普通技术选择。
+- 用户批准的旧 Bundle 与旧 A/B 状态/查询迁移已交付。失败恢复、整个数据库、物理旧文件删除不在批准内；其他业务删除按既有说明/确认规则处理。
+- 中心保存并显式 Push，节点唯一运行配置；节点额度独立、用户额度跨节点。离线继续服务和已下发限制，恢复补账并同步，接受可能超额；产品细节只认 PRODUCT。
+- Supervisor 保持轻量：创建/管理 Reviewer/PM，处理用户裁决和全局冲突，核对高层闭环。PM 管理 Worker、独立验收、返修、合并并收口。四 Role 都维护自身文档、任务与相关索引，派遣明确允许路径和责任。
+- 只用 fresh Role/Git/GitHub/catalog/代码事实调度，不按旧 STATUS 或历史报告恢复任务；Zcode 未启用。
 
-- 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，[PR #1168](https://github.com/wcyws/xui/pull/1168) 已合并，Issue #1167 已关闭；用户随后要求继续履行 Supervisor 职责。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
+## 当前进展
 
-- 已批准的 PM07 共享 Bundle 合同与直接消费者迁移已合入 [PR #1172](https://github.com/wcyws/xui/pull/1172)，PM07/Worker/分支与干净临时工作区已收口。旧状态库、slot.list 和失败恢复保留。
-- N07-F03 / PR #1174 与 N08-F05 / [PR #1176](https://github.com/wcyws/xui/pull/1176) 均已合并，Issue、Role、分支及干净临时工作区已收口。Bundle→候选→Xray 检查真实接通，完整 Apply 尚未实现。当前没有待返回 PM。
-- Supervisor保持轻量：派遣和管理Reviewer/PM、处理全局冲突并核对高层闭环；PM管理Worker并完成普通产品PR验收、返修、合并及清理。Supervisor不越级操作Worker或包办领域技术工作。
-- 四Role均负责各自ownership内文档与路由/索引/历史/交接。创建下级时明确提醒文档责任、允许路径、参考、验证与交接要求；跨owner修改向相应owner交接，不默默遗漏。
-- 最新模型与并发只查DELIVERY，不复制另一份矩阵。动态Role/Issue/PR/分支/代码状态重新查询，不能按历史报告恢复开发。
-- 中心保存并显式Push，节点单运行配置；节点A独立、用户B跨节点；离线继续服务与已下发限制，恢复补账并同步，接受可能超额。产品细节只认[PRODUCT](../core/PRODUCT.md)。
-- 候选与 Bundle 检查已交付；下一步定向审查单运行状态与真实 Apply 后继依赖，不以检查冒充完整 Apply；Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
+单运行状态与 IPC/PM09 读链 [PR #1184](https://github.com/wcyws/xui/pull/1184) 已合并，#1182 CLOSED；PM/Worker 归档，任务分支及干净临时工作区回收。真实存储/读取及旧库数据保留、事务回滚经 PM 独立验证，详细证据留 PM08。
 
-## 连续执行与交接
+新 PM08 `01a098df-4146-7210-92b1-d3ea9f00f187` 已正式 active，执行 [N04-F02 / #1185](https://github.com/wcyws/xui/issues/1185)：先从参考源码闭合指定配置与 Core 服务的真实启动绑定，不用命令成功冒充运行身份。Astra medium、完全访问/never、当前用户环境和 assigned worktree 已核验；完整 Apply、运行确认 writer、PM10 限制和生产接入仍是后继。
 
-无真实产品选择或交接触发时持续推进，不因一轮Function/PM完成而停下。察觉上下文污染可能影响判断时冻结新Function，允许已派PM自然完成并等全部返回，不催促或强停；需要恢复异常链时仍只恢复原任务。
+PM08 源码核对发现真实服务绑定缺口，现由新 PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 执行 [#1188](https://github.com/wcyws/xui/issues/1188)，PM08 原链待 provider 合并后继续。双方直接闭合普通接口细节；PM01 当前独占共享 catalog 写入。该等待无需用户裁决。
 
-无待返回PM后保存当前状态与可复制提示词。旧Supervisor创建继任任务后停止，由新Supervisor重新核验、确认接管后归档旧任务；也可交付提示词供用户手动接管。具体启动能力受当前工具约束，不把创建请求当创建成功。
+## 持续执行与保全
 
-## 当前事实与追溯
+无真实产品选择或交接触发时继续推进，不因一轮 Function 完成而停下。察觉上下文污染可能妨碍判断时冻结新调度，让已派 PM 自然完成并等全部返回，再 fresh 持久化与正式交接，不催促或强停。
 
-[STATUS](../core/STATUS.md)保存本轮高层观察；[USER_REQUIREMENTS](USER_REQUIREMENTS.md)保存当前要求，[USER_DIALOGUE](USER_DIALOGUE.md)及[archive索引](../archive/README.md)保留用户原文与历史。旧PM等待锁、过期计数与重复完成流水已删除，仍有用的合同与验证来源保留在所属PM文档。
-
-本次 Reviewer 正式任务已归档，干净临时 worktree 已回收；root 前任任务和共享 `/work/xui` 保留。
-
-继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已 fresh 接管并归档前任，保留 `/work/xui` 与备份。[运行状态 Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md) 已返回：下一片为单运行状态存取、IPC 与 PM09 直接消费适配。具体旧 A/B API 删除和旧槽数据前向迁移方案已获用户批准；PM08 `01a098c6-64a8-7bb0-8271-9c35d129b354` 已正式 active，执行 [#1182](https://github.com/wcyws/xui/issues/1182)，尚未声称实现完成。Reviewer 已 completed/idle、归档并回收干净临时工作区。不得从旧 active 标签伪造已应用状态；实际启动、资格/限制执行与完整 Apply 仍是后继。
+继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已归档前任并保留共享工作区和备份。自身再次交接时，新 Supervisor 确认后归档旧任务。当前事实与保全路径见 [STATUS](../core/STATUS.md)；要求与原文见 USER_REQUIREMENTS、USER_DIALOGUE 和 archive 索引。
