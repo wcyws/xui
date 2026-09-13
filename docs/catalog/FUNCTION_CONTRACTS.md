@@ -4471,15 +4471,15 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C17-F01 — `CompileNode(ir, targetVersion)`
+## C17-F01 — `CompileNode(input CompileInput) (CompiledNode, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | orchestrator / 5 |
 | Responsibility | 装配真实 compiler 片段，前置管理 API rule，patch 后核对 final identity maps；同次 neutral/final JSON 交 F10，返回 trace 给 C10-F06，错误零产物。 |
-| Input | PM05 C11-F04 同次 neutral/typed 节点聚合；caller 显式提供同次持久 ClientStatIdentity、Core/targetVersion/APIAddress、patch presence/value；精确 consumer 签名由 PM06 实现前冻结 |
-| Output | CompiledNode：final Xray config、与 patch 后最终 JSON 一致的 client/inbound/outbound identity maps、warnings、可证实的字段来源与 trace |
+| Input | CompileInput{Node xraymodel.NodeIR, ClientStatIdentities []ClientStatIdentity, CoreType, TargetVersion, APIAddress, RawPatchPresent, RawPatch}；Node来自同次BuildNodeIR，其他字段由caller显式冻结；完整合同见PM06 workers/c17-f01-compile-node.md |
+| Output | CompiledNode{NodeID, CoreType, TargetVersion, APIAddress, Config, JSON, ClientIdentities, InboundBindings, OutboundIdentities, Warnings, Validation, Trace}；只支持xray 26.7.28，不伪造字段来源/运行成功 |
 | Caller / actor | C10-F06 |
 | Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
