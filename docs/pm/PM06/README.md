@@ -96,13 +96,15 @@
 
 ## 当前状态（2026-09-13）
 
-本次 owning/integrating PM `01a09acd-39e0-75b2-b248-e2a7f94abd31`，assigned `/home/capi/.codex/worktrees/b9d5/xui`；真实 Astra/medium、danger-full-access/never、自有capi环境已核验。产品基线 `02f88452`，唯一分支 `codex/pm06-c17-f01-1245`；唯一Worker `01a09ad1-5f63-7ba2-953c-bc3676f82bcf` 已独立可见Active，assigned `3165/xui`、detached冻结提交 `f5f07756`；真实Luna/max/full-access/never与capi自身环境、sudo、工具链启动验收通过。唯一 [PR #1246](https://github.com/wcyws/xui/pull/1246)。tracking #298记录动态生命周期。
+[C17-F01 CompileNode](workers/c17-f01-compile-node.md) 已通过 PM 独立验收：[Function #1245](https://github.com/wcyws/xui/issues/1245) / [PR #1246](https://github.com/wcyws/xui/pull/1246) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileNode(CompileInput) (CompiledNode,error)` 消费同次 PM05 聚合与显式身份/Core/version/APIAddress/patch presence/value，返回同一 final Config/JSON、ClientIdentities、InboundBindings、OutboundIdentities、Warnings/Validation 与 Trace。当前renderer支持并验证26.7.28（接受v前缀），不代表产品永久版本限制。
 
-[C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md) 已通过 PM 独立验收：[Function #1231](https://github.com/wcyws/xui/issues/1231) / [PR #1233](https://github.com/wcyws/xui/pull/1233) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`BuildCompileTrace(node ir.NodeIR, config map[string]any) (TraceMap, error)` 按同次 resolved IR 的 tag/protocol/协议凭据定位最终 JSON，返回 node/inbound/outbound/client 稳定 ID 对应的 RFC6901 路径；不按旧下标猜测、不输出凭据，缺失/歧义为 DomainError 和 nil trace，输入不变。
+PM `01a09acd-39e0-75b2-b248-e2a7f94abd31` 在 assigned `b9d5/xui` 独立审阅全部9路径、输入/调用/最终数据流，在 Go1.27.1 下通过本函数定向测试与父包/consumer编译；官方Xray26.7.28/5ca6f4b实际检查未patch与合法patch的完整配置。接受compiler subtree `522424634439410d8a1053e2254cf22e3e678388`，与Worker最终 `a47a8106` 一致。[验收证据](https://github.com/wcyws/xui/pull/1246#issuecomment-5653496362)保留官方binary hash、命令与局限。
 
-PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅全 7 路径 diff、真实调用/数据流，并以 Go1.27.1 运行本函数定向测试，通过真实 builder/compiler/ApplyRawPatch 到 final JSON 的路径回解析、重排、跨入站client及失败/无副作用验证。接受 compiler subtree `39bf55fcfe7b40ef44b9b5a7f6ce7ab5d077c852`。Worker `01a09a7e-7f5f-7ba0-a125-ae30ec9bed43`（assigned `2029/xui`）已自然返回 `e1b30a44`，native completed/error null 并归档列表确认；无待返回 Worker。模型/自身环境证据见任务，合并与分支/worktree终态见 tracking；PM生命周期交 Supervisor 决定。
+唯一Worker `01a09ad1-5f63-7ba2-953c-bc3676f82bcf`（assigned `3165/xui`，Luna/max/full-access/never）已自然最终返回，native completed/error=null，PM已归档；无Active或待返回Worker。自有capi环境与启动证据见任务，merge和分支/worktree终态见tracking。PM生命周期交Supervisor；不自行派下一Function。
 
 已交付编译能力：
+
+- [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)：#1233 / #1231，按同次Resolved与final JSON定位稳定ID对应RFC6901路径；现由F01实际调用，不输出凭据或applied maps。原独立验收与生命周期保留在任务。
 
 - [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：#1212 / #1211，`CompileInbounds` 同次返回 JSON、ClientIdentities 和 InboundBindings，真实 SQLite/view 到官方Core统计/认证移除证据见任务。
 - [C17-F06 local API](workers/c17-f06-local-api.md)：#1216 / #1215，显式loopback地址生成管理API/入站/前置规则，官方Core实际StatsService/HandlerService验证见任务。
@@ -114,13 +116,13 @@ PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅�
 
 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01；不是等待新产品裁决。PM05 已通过 #1242 交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)`，父包 `internal/xraymodel` 返回同次 `Resolved ir.NodeIR`、typed `Inbounds/Outbounds`、Warnings/Validation及仅覆盖neutral的fingerprint。Draft/carrier与按协议投影语义见 [C11-F04合同](../PM05/workers/C11-F04.md)，neutral NodeIR 不能替代 typed 列表。
 
-C17-F01 正在唯一 [Function #1245](https://github.com/wcyws/xui/issues/1245) 实施，冻结接口为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [任务合同](workers/c17-f01-compile-node.md)。compiler input 留在 PM06 包，消费 PM05 聚合及 caller 显式传入的 `[]ClientStatIdentity`、Core/version/APIAddress、patch presence/value。PM17 冻结并按实际 binding/入站投影 PM04 持久凭据与统计身份；C09-F08 view 不含凭据，也不保证跨 Draft/Client 原子快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
+C17-F01 已实现，接口为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [任务合同](workers/c17-f01-compile-node.md)。compiler input 留在 PM06 包，消费 PM05 聚合及 caller 显式传入的 `[]ClientStatIdentity`、Core/version/APIAddress、patch presence/value。PM17 冻结并按实际 binding/入站投影 PM04 持久凭据与统计身份；C09-F08 view 不含凭据，也不保证跨 Draft/Client 原子快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
 
 F01 装配既有片段、前置管理 API rule、区分未提供 patch 与 JSON null，patch 后核对完整 final identity maps；将聚合同次 neutral 视图和 final JSON 交 F10 并传播错误，失败不返回 partial。C10-F06 消费 F01 返回的 trace，不再直接调用 F10；PM10 C23-F09 消费同次 compiled artifact，不独立重编译。
 
 PM17 Draft/preview/输入冻结、中心 target/API 元数据 provider，以及 PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写仍未实现。资格/N06-F05、Agent 与 Bundle/Apply 不由这些纯编译函数替代；无新 workaround 债。
 
-Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；F10收口 `none`：#291的完整编译及最终输出验收条件未满足，#287只给既有Reference ID补证据、无新增ID。
+Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理。#291须在本次完整编译和最终输出合入主线后fresh判断，隔离示例不得成为消费者前置；#287本轮只补既有Reference ID证据、无新增ID。最终判断回执见tracking #298与原Reserve Issue。
 
 ## 接口与任务证据
 

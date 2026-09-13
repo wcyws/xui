@@ -21,11 +21,11 @@ PM独立审阅全部7路径diff和实际provider/consumer；初审修正了同ta
 
 - `internal/xraymodel/compiler/compile_trace.go` 暴露 `TraceMap`、`ErrBuildCompileTrace` 和 `BuildCompileTrace`。函数先读取最终 `inbounds`/`outbounds` 数组，扫描实际最终位置，以 neutral tag 与 Core protocol 定位目标；不使用 NodeIR 数组下标作为身份。
 - 每个匹配 inbound 再读取 `settings.clients`；仅当其为 null/缺失时回退 `settings.users`。VLESS 读取 resolved `GlobalClient.Identity.uuid` 对比最终 `id`（case-fold）；Hysteria2 读取 `Identity.hy2_auth` 对比最终 `auth`（原值）。同一稳定 client 的多条 inbound 路径按实际最终位置聚合。
-- 直接 consumer 是后继 C17-F01；C10-F06 不重调 F10；provider 是同次 `ir.NodeIR` 与同次最终 JSON（包括 `ApplyRawPatch` 返回的独立 JSON tree）。函数只读，不重新编译、不生成身份、不接触 DB/SSH、不输出凭据；出错只返回 nil trace 和包含 `object_type`、`object_id`、`path` 的 `DomainError`。
+- 直接 consumer 是已交付 C17-F01；C10-F06 不重调 F10；provider 是同次 `ir.NodeIR` 与同次最终 JSON（包括 `ApplyRawPatch` 返回的独立 JSON tree）。函数只读，不重新编译、不生成身份、不接触 DB/SSH、不输出凭据；出错只返回 nil trace 和包含 `object_type`、`object_id`、`path` 的 `DomainError`。
 
 ## C17-F01 输入交接
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01。PM05 父包已通过 #1242 交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)`，完整carrier语义见 [C11-F04](../../PM05/workers/C11-F04.md)。其 `NodeIR.Resolved` 与 typed `Inbounds/Outbounds`、Warnings/Validation 来自同次构建；neutral视图供本函数读取，不从final JSON反建。PM06当前消费者接口冻结为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [C17-F01](c17-f01-compile-node.md)。
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01。PM05 父包已通过 #1242 交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)`，完整carrier语义见 [C11-F04](../../PM05/workers/C11-F04.md)。其 `NodeIR.Resolved` 与 typed `Inbounds/Outbounds`、Warnings/Validation 来自同次构建；neutral视图供本函数读取，不从final JSON反建。PM06已交付消费者接口为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [C17-F01](c17-f01-compile-node.md)。
 
 PM17 caller 从同次 PM04 持久记录按实际入站协议投影凭据，另传 `ClientStatIdentity`；显式 Core/version/APIAddress 与 patch presence/value 同次冻结。C09-F08 不含凭据，Draft/typed 投影/冻结及中心 API 元数据 provider 尚未实现；PM06 不补默认值、不读 DB/SSH。C17-F01 对最终 JSON 核对完整 identity maps，调用本函数并返回 trace 给 C10-F06；PM10 消费同次 compiled artifact，不独立重编译。F10 的已交付能力与下列验收证据不变。
 

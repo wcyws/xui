@@ -87,4 +87,13 @@ Worker 唯一正式 Session 为 `01a09ad1-5f63-7ba2-953c-bc3676f82bcf`，assigne
 - `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /home/capi/.local/go1.27.1/bin/go test ./internal/xraymodel/compiler -run '^TestCompileNodeThroughPinnedXray$' -count=1` 通过；覆盖真实 BuildNodeIR→CompileNode→final JSON 及合法 patch 的 `xray run -test -c`。
 - 成功/合法重排测试已对每个 final trace pointer 回解析实际 tag、protocol、port、client credential/email 及 VLESS/Hysteria/Freedom 的 typed 字段；错误测试已证明 API 冲突、模型 outbound 删除、人工不一致 neutral 输入触发的 F10 错误传播，以及 BuildNodeIR 合法但 TLS `allowInsecure` renderer 拒绝均返回零 `CompiledNode`，并保留对应 code/cause/context。
 
-PM 代码级审阅意见已落实：移除重复 final node/inbound expectation/credential rebuild/clone，直接复用已核验 F02 mappings 与现有 trace object array；canonical JSON 直接 decode 为 `map[string]any`。PM06 README 的旧“尚未实现”状态不在 Worker 允许路径内，需 PM 在自身文档树同步。
+PM 代码级审阅意见已落实：移除重复 final node/inbound expectation/credential rebuild/clone，直接复用已核验 F02 mappings 与现有 trace object array；canonical JSON 直接 decode 为 `map[string]any`。PM已同步README/F10的实际交付输入与consumer状态，catalog只修改C17-F01行，既有八条调用边无变化。
+
+
+## PM独立验收与交接
+
+PM `01a09acd-39e0-75b2-b248-e2a7f94abd31`，assigned `/home/capi/.codex/worktrees/b9d5/xui`，真实Astra/medium/xingyun/full-access/never，自身capi环境与sudo已核验。[独立验收](https://github.com/wcyws/xui/pull/1246#issuecomment-5653496362)接受Worker final `a47a81065609fef779e4f7e227835cc1571b2049`，集成产品head `55581b3f1e935d72c0efdb0305f056d7be1caf15`；两者compiler subtree一致为 `522424634439410d8a1053e2254cf22e3e678388`。只新增三个Go文件，不修改或删除既有业务，PR总计九条允许路径。
+
+PM在自身树全文核对新实现/测试和最终diff，fresh执行 `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/xraymodel/compiler -run '^TestCompileNode'`、`go test -run '^$' ./internal/xraymodel ./internal/xraymodel/compiler`，均PASS；gofmt/diff-check通过。官方Core测试实际执行，未跳过；包含真实VLESS/HY2聚合到未patch及合法patch/reorder完整JSON的run-test。日志 `/tmp/pm06-1245-acceptance.log`，官方版本/hash同上。代码与定向断言共同证明API/统计、受管成员/身份、非默认typed字段、final trace路径、错误code/cause与零产物；人工不一致neutral用例仅证明F10错误传播，不称生产输入。
+
+Worker已自然最终返回，native completed/error=null，PM已归档。唯一产品PR #1246 / Function #1245；合并与清理终态见tracking #298。PM06 README/F10/catalog/Reference已在原PR收口；PM17 README的输入/交付/当前状态与C10-F06消费说明已精确交Supervisor，不越权修改。后续只集成文档，接受产品树保持不变。
