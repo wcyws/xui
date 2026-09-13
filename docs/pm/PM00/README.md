@@ -116,9 +116,11 @@
 
 [Dashboard production composition 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C28-F01-production-composition.md)确认 migration 2007 与 persisted Snapshot reader 已接入真实 Controller/HTTP。可信 Snapshot 缺失时仍为 unavailable；持续采集/polling是否闭合须按真实 provider另核。
 
-本次 [Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) 补强 C00-F04/C02-F01，沿用唯一 [PM tracking #17](https://github.com/wcyws/xui/issues/17)。任务 current、冻结路径与最小验证见 [draft-patch-composition](workers/draft-patch-composition.md)。PM17 provider #1278 已合并 `99f94bda6361f2997b385eb87db310f10cf60c84`，Supervisor 已确认最终收口；PM00 从该 fresh origin/main 开始唯一 `codex/pm00-draft-patch-composition-1279` 分支。唯一 [PR #1280](https://github.com/wcyws/xui/pull/1280) 为 draft；Worker `01a09bed-0d5b-72a1-85f5-0a368c4dba83` 已实际 materialized 在 assigned `3870/xui`，真实 rollout Luna/max/danger-full-access/never、capi 自有环境/sudo/GH 和 clean detached freeze `8389fe5f` 已核验；PM 已放行实施。生产接线尚待实现与独立验收。
+[Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) 已实现并通过 PM 独立验收，交付 [PR #1280](https://github.com/wcyws/xui/pull/1280)，沿用唯一 [tracking #17](https://github.com/wcyws/xui/issues/17)。C00-F04/C02-F01 补强将 PM17 #1278 的现有 handler/service 接入真实 Controller：同一 DB/transactor → Draft repository/service → Services → BuildRouter → `PATCH /api/v1/nodes/{id}/draft`。不新增 Function 计数、DTO、迁移或领域规则。保存只表示中心持久化，不表示节点已应用。
 
-正式 PM00 为 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned `d4a7/xui`；真实 rollout 已核验 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws。未操作共享工作树或保全资源。
+[任务证据](workers/draft-patch-composition.md)与 [PM 独立验收](https://github.com/wcyws/xui/pull/1280#issuecomment-5655134613)证明真实 HTTP 四组保存版本2、局部列表清空版本3且未选字段保持，关闭重开返回完整相同 Draft；15 项相关顶层测试及格式/范围检查通过。非关键 polling/telemetry 缺失时 HTTP/API/SPA 的既有合同保持。Worker `01a09bed-0d5b-72a1-85f5-0a368c4dba83` 已自然 completed/error=null 并归档，无 Active Worker；原 PR 合并和分支回收事实在 tracking #17 同轮记录，不启动下一 Function。
+
+正式 PM00 `01a09be2-db54-7f81-8933-e14909abb01b` 使用实际 assigned `d4a7/xui`；真实 rollout Astra/medium/danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws 已核验。未操作共享工作树或保全资源。无 workaround 或授权未完成债。
 
 Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserve #287 的新增 ID 条件未触发）。
 
