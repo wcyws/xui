@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-14 编译预览交付后手动接续](2026-09-14_USER_COMPILE_PREVIEW_CONTINUATION.md)
+
 - [2026-09-13 typed Draft 交付后正式继任](2026-09-13_USER_DRAFT_STORE_SUCCESSION.md)
 
 - [2026-09-13 Zcode 异步入口与 Supervisor 交接提醒](2026-09-13_USER_ZCODE_HANDOFF.md)
