@@ -1,6 +1,6 @@
 # C10-F06 — Persisted Draft compile preview
 
-PM17 / [Function #1263](https://github.com/wcyws/xui/issues/1263) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-1263`，target main。intake 基线 `08b73a365fc846e59e9c2898d0acc3a4c9c12326`；provider [#1262](https://github.com/wcyws/xui/issues/1262) 必须合入 origin/main 并由 PM fresh 核验后才创建 Worker。
+PM17 / [Function #1263](https://github.com/wcyws/xui/issues/1263) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-1263`，唯一 [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main。intake 基线 `08b73a365fc846e59e9c2898d0acc3a4c9c12326`；provider [#1262](https://github.com/wcyws/xui/issues/1262) 必须合入 origin/main 并由 PM fresh 核验后才创建 Worker。
 
 ## 唯一启动链与范围
 
@@ -32,7 +32,7 @@ func (r *Repository) GetTx(ctx context.Context, tx *sql.Tx, nodeID string) (draf
 1. service 自己调用一次 WithTx；回调中以**同一 tx**依次 GetTx Draft、ListBindingsByNodeTx、按 binding 的 ClientID GetTx 完整 GlobalClient，冻结内存结果。任何 read 或 commit 失败，返回零 CompiledNode。不得在 WithTx 内 GetOrCreate/Get/List 或另开事务。无 DB ownership、重试、ambient tx 或通用 snapshot 框架。
 2. 自有 GetTx 只使用传入 tx 和既有 selectDraftSQL/decodeDocument/parseDraftTime；不要求 r.db/r.tx，不 Begin/Commit/Rollback，不写表。无行 `not_found` 并保留 sql.ErrNoRows；输入/缺 tx 沿现有 invalid/unavailable，query/decode/time/context 失败 `drafts.repo_get_failed`、零 Draft、保留 cause，诊断只 op/phase/node_id，不回显 document。
 3. WithTx 成功返回后才投影/BuildNodeIR/CompileNode。Document 的 neutral 字段逐项映射，显式设 neutral schema `ir.SchemaVersionV1`，typed carrier 按 stable ID 全量复制所有对应 typed 字段/协议 arms，不能通过 marshal/unmarshal 猜 DTO 对应或丢字段。
-4. 成员来自实际 binding 的 Enabled 和明确 InboundIDs；启用关系按入站 ID 投影，空列表不表示全入站，disabled 不渲染。enabled 引用不存在入站返回引用错误，不静默丢弃。读取全部真实 binding/完整 clients 不等于全体 Client×Inbound。无 quota/expiry/traffic 资格判断或身份生成。VLESS Identity 仅 `{"uuid":VLESSUUID}`，HY2 仅 `{"hy2_auth":HY2Auth}`，稳定 ClientID 原样；Name/Email 仅展示，独立 `[]compiler.ClientStatIdentity` 使用持久 XrayUserStatIdentity，按选中 client 去重。
+4. 成员来自实际 binding 的 Enabled 和明确 InboundIDs；启用关系按入站 ID 投影，空列表不表示全入站，disabled 不渲染。enabled 引用不存在入站返回引用错误，不静默丢弃。读取全部真实 binding/完整 clients 不等于全体 Client×Inbound。PM04 在本轮直接对齐确认未发现相反已接受语义，provider 保留 disabled/空列表原值，消费选择属于 PM17。无 quota/expiry/traffic 资格判断或身份生成。VLESS Identity 仅 `{"uuid":VLESSUUID}`，HY2 仅 `{"hy2_auth":HY2Auth}`，稳定 ClientID 原样；Name/Email 仅展示，独立 `[]compiler.ClientStatIdentity` 使用持久 XrayUserStatIdentity，按选中 client 去重。
 5. ProfileRefs 和其他配置引用原样交真实 resolver。当前 Document 不存 Profiles、范围内没有 Profile provider；不捏造空 Profile、不吞引用错误，不让 opaque Config 成 typed 字段。本片可编译完整自含 typed 配置；外部 Profile 引用缺 provider 按真实 resolver 失败。不得新增架空 Profiles 注入/忽略引用来假称全量产品接线。
 6. CoreType/TargetVersion/APIAddress 只从同次保存 Document.Core 交给 CompileNode，不补默认、不另加 override。旧 catalog 的 CompilePreview(nodeID,targetVersion) 只有未实现概念签名；#1249 第2/4节、F21 CoreMetadata 与 ARCHITECTURE 已冻结持久同源，故精确化为 `(ctx,nodeID)`，不产生优先级选择。当前 compiler 支持 xray/26.7.28（含 v 前缀），缺失/其他输入让真实 compiler 报错，不重写版本策略。
 7. RawPatch.Present=false 不消费 Value；true 用 encoding/json Decoder.UseNumber 将 RawMessage 解为真实 any 后传给 compiler。null 必须到真实 F07 并失败，不能直接把 []byte/RawMessage 传给 patch 或变成空对象。保留大整数文本/真实 JSON 类型。
