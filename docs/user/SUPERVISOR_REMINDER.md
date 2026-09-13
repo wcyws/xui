@@ -4,9 +4,11 @@
 
 ## 当前执行
 
-工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增配置追踪和节点聚合后为183/534项、488/1571点（31.1%），不是端到端完成率。PM05 C11-F04已通过[#1242](https://github.com/wcyws/xui/pull/1242)交付并自然返回/归档；后继PM06 C17-F01消费同次聚合及显式元数据完成总编译，生产持久冻结和Push链仍未闭合。
+工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01后为184/534项、493/1571点（31.4%），不是端到端完成率。PM05聚合[#1242](https://github.com/wcyws/xui/pull/1242)和PM06总编译[#1246](https://github.com/wcyws/xui/pull/1246)均已验收合并，正式PM/Worker已自然完成并归档。PM17持久输入/冻结/预览、Agent写入及Push/Apply仍未闭合。
 
-Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成fresh接管，前任已归档。正式PM06 `01a09acd-39e0-75b2-b248-e2a7f94abd31` 已在 assigned `b9d5/xui` 启动C17-F01；Astra medium、danger-full-access/never及capi自有环境已核验。当前Supervisor在接管、两个编译切片及多轮接口沟通后识别上下文混杂风险，冻结新Function；PM06继续原任务自然收口，等其最终返回后按[#1247](https://github.com/wcyws/xui/issues/1247)持久化并正式交接，不中断或催促当前链。
+Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已因接管与多轮接口沟通后的上下文混杂风险冻结新Function，等待全部已派PM最终返回后进行[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)。现无待返回PM/Reviewer；继任fresh核对后继续真实输入生产链，不恢复已完成任务。
+
+本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。
 
 ## 执行边界
 

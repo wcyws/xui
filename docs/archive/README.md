@@ -86,6 +86,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-13 同次节点聚合与完整配置编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)：F04/F01交付与独立验收、Zcode #291实际发布、PM全部自然返回、PM17生产输入缺口及保全要求。
+
 - [2026-09-13 配置追踪交付与完整编译输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)：量化口径、文档纠正、F10收口、#1235输入边界、已确定下一任务与保全要求。
 
 - [2026-09-13 完整编译输入衔接Review](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)：PM05薄节点聚合到PM06 compiler的输入边界、现有身份provider与生产装配缺口、下一任务和文档修订责任；不是产品验收。
