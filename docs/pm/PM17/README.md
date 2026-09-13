@@ -88,7 +88,7 @@
 
 ## 后继顺序
 
-C01-F21/F22 已交付；当前唯一任务 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 在同次短事务冻结持久 Draft 与 PM04 身份/绑定，事务结束后真实编译预览。产品 Worker 等 PM04 #1262 合入后才启动。旧 opaque stack 仅保全，不作为本轮队列。
+C01-F21/F22 已交付；当前唯一任务 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 在同次短事务冻结持久 Draft 与 PM04 身份/绑定，事务结束后真实编译预览。PM04 #1262/#1266 已合入并核验，正在启动唯一产品 Worker。旧 opaque stack 仅保全，不作为本轮队列。
 
 ## 完成定义
 
@@ -110,7 +110,7 @@ C01-F21/F22 已交付；当前唯一任务 [C10-F06 / #1263](workers/c10-f06-com
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) / [C10-F06 task](workers/c10-f06-compile-preview.md) / [Function #1263](https://github.com/wcyws/xui/issues/1263)。唯一实现分支 `codex/pm17-c10-f06-1263` / [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main；task 已冻结，尚无产品实现或 Active Worker。前置 PM04 #1262 的 GetTx/ListBindingsByNodeTx 合入并 fresh 核验后才创建唯一 Luna/max Worker；catalog 当前由 PM04 落盘，释放后本片 PM17 集成。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) / [C10-F06 task](workers/c10-f06-compile-preview.md) / [Function #1263](https://github.com/wcyws/xui/issues/1263)。唯一实现分支 `codex/pm17-c10-f06-1263` / [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main；task 已冻结，尚无产品实现或 Active Worker。前置 PM04 #1262/#1266 已合入 `be7189c6`，GetTx/ListBindingsByNodeTx 实际接口/task 与产品树已核验；catalog 已释放，本片 PM17 集成。正在创建唯一 Luna/max Worker。
 
 冻结 `drafts.NewPreviewService(tx, draftReader, clientReader)` 与 `CompilePreview(ctx,nodeID) (compiler.CompiledNode,error)`；store/drafts 新增 `GetTx(ctx,tx,nodeID)` 纯读。同一 WithTx 读取持久 Document 和 PM04 真实 bindings/GlobalClient，成功结束后按 Enabled/显式 InboundIDs 与实际协议投影，独立统计身份另传，再一次 BuildNodeIR→CompileNode。Core/target/API/patch 来自同次 Document；旧未实现 target 参数依据 #1249/F21 持久同源合同精确化，不引入 override。没有 Profile provider 时保留真实 resolver 引用失败，不捏造 Profile。完整路径/边界/最小验证见 task。
 

@@ -1,6 +1,6 @@
 # C10-F06 — Persisted Draft compile preview
 
-PM17 / [Function #1263](https://github.com/wcyws/xui/issues/1263) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-1263`，唯一 [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main。intake 基线 `08b73a365fc846e59e9c2898d0acc3a4c9c12326`；provider [#1262](https://github.com/wcyws/xui/issues/1262) 必须合入 origin/main 并由 PM fresh 核验后才创建 Worker。
+PM17 / [Function #1263](https://github.com/wcyws/xui/issues/1263) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-1263`，唯一 [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main。intake 基线 `08b73a365fc846e59e9c2898d0acc3a4c9c12326`；provider [#1262](https://github.com/wcyws/xui/issues/1262) / [#1266](https://github.com/wcyws/xui/pull/1266) 已合并 `be7189c665ef502b381a7c47d1903c1b475f00a2`，PM fresh 核验 task/方法及产品树 `d686215dd216f01086087edd3000c5d536dbb9da`，catalog 已释放。
 
 ## 唯一启动链与范围
 
@@ -55,4 +55,4 @@ XUI 实读 `store/core/transactor.go`、Draft types/document/repository/save、P
 
 ## 当前状态
 
-PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned 296b/xui，Astra/medium/danger-full-access/never、capi 自有环境/sudo/GH wcyws 已核验。Worker 未创建；只冻结 task。provider 合并证据、Worker 启动/最终证据、唯一 PR 与 PM 独立验收将在本节直接替换。
+PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned 296b/xui，Astra/medium/danger-full-access/never、capi 自有环境/sudo/GH wcyws 已核验。provider 已合入并核验，产品尚未实现；将从本轮冻结分支创建唯一正式 Worker。Worker 可保持创建流程分配的 detached HEAD，在该树提交；不创建第二分支/PR、不 push，PM 将产品提交集成到唯一 PR #1264。
