@@ -31,10 +31,16 @@ One focused real composition test should create actual migrated SQLite state and
 
 Add minimal router method/path/context service-dispatch proof as needed. Run `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'`, gofmt and diff-check. Existing TestBuildController includes optional dependencies and TestBuildRouter checks API/SPA/log count. No unrelated/full-product testing.
 
-Actual Reference read: `3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`, cache `/tmp/xui-pm06-c17-f07/3x-ui`, `internal/web/controller/xray_setting.go:77–137`, `server.go:332–338`; adopt real service boundary and JSON transport, reject healing/default/restart. Re-read pertinent functions; use existing XUI composition style. No new Reference ID.
+Actual Reference read: `3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`, cache `/tmp/xui-pm06-c17-f07/3x-ui`, `internal/web/controller/xray_setting.go:77–137`, `internal/web/controller/server.go:332–338`; adopt real service boundary and JSON transport, reject healing/default/restart. Re-read pertinent functions; use existing XUI composition style. No new Reference ID.
 
 ## Current
 
-PM00 startup verified assigned `e4e2/xui`, actual Astra/medium/danger-full-access/never, capi-owned HOME/CODEX_HOME/config/auth/GH, sudo uid0, GitHub wcyws. Fresh dependency merged and duplicate issue search found no existing compile composition issue. Preparing sole formal Worker. No workaround or authorized unfinished debt.
+2026-09-14：PM00 已完成 Worker 启动验收并放行。实际 assigned `/home/capi/.codex/worktrees/215d/xui`，从冻结 `7d6bc9c44aeb42d6a6c7771da26d23cdee975157` detached clean 实施；仅使用当前用户 capi 自有环境，未操作共享 `/work/xui` 或指定保全资源。
 
-Zcode: none (composition root excluded; existing Reference reused, Reserve #287 new-ID condition not triggered).
+已完成最小生产接线：`BuildController` 复用同一 caller-owned DB/transactor、Draft repository 与 Client repository 构造 `drafts.NewPreviewService`，注入 `httpapi.Services.DraftCompiler`；`BuildRouter` 注册 `POST /api/v1/nodes/{id}/draft/compile` 的既有 `httpdrafts.NewCompileHandler`，保留 PATCH、optional component、API/SPA，并将真实 `route_count` 更新为 18。未改 domain/store/common/handler/compiler/migration/contracts/go.mod/provider/DTO/默认/保存逻辑/Profile，未删除业务。
+
+产品修改仅为：`internal/controller/app/controller.go`、`internal/controller/app/draft_compile_test.go`、`internal/controller/httpapi/router.go`、`internal/controller/httpapi/router_test.go`。新组合测试通过真实迁移 SQLite、真实 Client/Binding、生产 HTTP PATCH 保存 typed Document，再经真实 BuildController→BuildRouter→F06→BuildNodeIR/CompileNode；核对最终 JSON/Config、Core/target/API/raw patch、Client/Binding、Trace，成功与真实 null raw-patch 编译失败均保持完整 Draft 的 version/timestamps/Document 不变，missing Draft 返回 404 且不建行。路由测试核对精确 path ID/context 与 route_count 18。
+
+最小验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'` 通过；gofmt 与 `git diff --check` 通过。当前待办仅为 detached commit、PM 独立验收和最终文档/PR 收口；无 workaround 或授权未完成债。
+
+Zcode：none（composition root 禁投；复用已登记 Reference，无新增 Reference ID，Reserve #287 新 ID 条件未触发）。

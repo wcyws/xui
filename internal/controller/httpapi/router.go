@@ -19,11 +19,11 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 17
+	routerRouteCount = 18
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
-// the existing client create/read, credential, Draft patch, Node
+// the existing client create/read, Draft patch/compile, credential, Node
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
@@ -35,6 +35,7 @@ type Services struct {
 	CredentialUpdater      credentialhttp.CredentialUpdater
 	CredentialDeleter      credentialhttp.CredentialDeleter
 	DraftPatcher           httpdrafts.DraftPatcher
+	DraftCompiler          httpdrafts.DraftCompiler
 	NodeCreator            nodehttp.NodeCreator
 	NodeListReader         nodehttp.NodeListReader
 	NodeUpdater            nodehttp.NodeUpdater
@@ -46,10 +47,10 @@ type Services struct {
 	SPA                    http.Handler
 }
 
-// BuildRouter composes the credential, Draft patch, Node list/create/update,
-// Node SSH test, Task read/list, kernel list, and dashboard summary API routes
-// with the caller-owned SPA fallback without constructing services,
-// repositories, databases, or other process dependencies.
+// BuildRouter composes the credential, Draft patch/compile, Node
+// list/create/update, Node SSH test, Task read/list, kernel list, and dashboard
+// summary API routes with the caller-owned SPA fallback without constructing
+// services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
 	api.Handle("POST /api/v1/clients", clienthttp.NewCreateHandler(services.ClientCreator))
@@ -60,6 +61,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("PATCH /api/v1/credentials/{id}", credentialhttp.NewUpdateHandler(services.CredentialUpdater))
 	api.Handle("DELETE /api/v1/credentials/{id}", credentialhttp.NewDeleteHandler(services.CredentialDeleter))
 	api.Handle("PATCH /api/v1/nodes/{id}/draft", httpdrafts.NewPatchHandler(services.DraftPatcher))
+	api.Handle("POST /api/v1/nodes/{id}/draft/compile", httpdrafts.NewCompileHandler(services.DraftCompiler))
 	api.Handle("GET /api/v1/nodes", nodehttp.NewListHandler(services.NodeListReader))
 	api.Handle("POST /api/v1/nodes", nodehttp.NewCreateHandler(services.NodeCreator))
 	api.Handle("PATCH /api/v1/nodes/{id}", nodehttp.NewUpdateHandler(services.NodeUpdater))

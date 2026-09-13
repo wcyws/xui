@@ -106,6 +106,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialUpdater:      domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
 		DraftPatcher:           domaindrafts.NewPatchService(draftRepository),
+		DraftCompiler:          domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository),
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:            domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
