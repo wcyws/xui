@@ -8,7 +8,7 @@
 
 同次节点模型聚合与完整配置编译均已交付，PM05/PM06及各自Worker已自然返回并归档，两个产品分支已清理。下一依赖是PM17的持久配置、同次输入冻结及真实预览调用；按current catalog、实际仓库和历史Zcode占用fresh核对后选择最小任务，不重复派遣F04/F01，也不把显式测试输入当生产provider。
 
-Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 在接管、两个编译切片及多轮接口沟通后识别上下文混杂风险，已冻结新Function并等待全部已派PM最终返回；现在无待返回PM/Reviewer，按[正式交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)创建继任继续项目，不因本轮Function完成停止。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 已完成[正式交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)，前任已确认通知并归档。正式 Reviewer `01a09af5-86e7-73b3-b914-24ccf08d886e` 在 assigned 8004 按 [#1249](https://github.com/wcyws/xui/issues/1249) 只读判断 PM17 持久输入、PM04 同次读取与 PM00 migration 注册边界，并核对历史 #197/#201 及其 stack；不重做编译器终验。暂无新 PM/Worker；结论后直接派最小依赖闭合首片。
 
 ## 本次 Zcode 发布
 
@@ -16,7 +16,7 @@ PM06在C17-F01验收并合入主线后返回 `Zcode: published #291`，Superviso
 
 ## 接管结果
 
-Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` assigned `/home/capi/.codex/worktrees/ce4c/xui`，真实 rollout 为 Astra medium、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth、sudo 与 GitHub 身份已核验。fresh origin/main=`94187f41d4ebd4d7b87705c5d5813e89c8c35953`，#1238/#1236 MERGED、#1237/#1235 CLOSED；前任已收到接管确认并归档列表确认，原 Reviewer/PM 均已归档，无旧任务待返回。按[交接证据](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_INPUT.md)继续C11-F04，不恢复旧Role。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/worktrees/b6fb/xui`，真实 rollout 为 Astra medium、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth、sudo 与 GitHub 身份 wcyws 已核验。接管 fresh HEAD/origin/main=`f2169becf852f6d4ac1ccf0c93bc6413f8694d61`，#1248/#1246/#1242 MERGED、#1247/#1245/#1241 CLOSED；原 PM05/PM06 已在归档列表，无旧任务待返回。向前任 `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 发送短确认后已归档并回读确认，不等待其新消息。历史 PM17 PR #197/#201 仍未合入，旧 opaque payload 与未注册 migration 不能直接代表当前生产输入合同，交 #1249 核对。
 
 ## 已交付能力
 
@@ -35,12 +35,12 @@ Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` assigned `/home/capi/.codex/wo
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。继任按已交付编译接口和PM17 current选择依赖闭合的下一项；需要跨PM冻结/ownership判断时使用短Reviewer，不重做编译终验。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
+上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。#1249 只处理持久输入及跨 PM 读取边界，结论交 owning PM 实施并直接修正 PM17 README 中过时的 F04/F01 待实现描述。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
 
 ## 裁决与保全
 
 中心保存/显式 Push、节点单运行配置、节点额度独立和用户额度跨节点、离线继续服务与补账、高级 patch 不改受管用户/认证关系均沿用 [PRODUCT](PRODUCT.md)。已批准并完成的旧 Bundle/A-B 状态迁移不重问；整个数据库、物理配置/二进制和失败恢复删除未授权。Zcode 公开异步接口按既有协议运行，历史 Zcode/Dependabot Open PR 不自动恢复为新任务。PM自然判断相关Reserve，Supervisor核验短回执，不专门找活。
 
-共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已fresh复核；本 Supervisor 仅在 assigned ce4c 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任c002目录在按原ref恢复并加锁后再次缺失，原因未确认；原ref 9dbd7b90仍保留，完整文件树另存于接管保全包的predecessor-c002-full-tree-9dbd7b90.tar.gz，不再声称原目录存在或反复重建。其他历史资源不清理。
+共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned b6fb 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
 
 前任原文档备份和接管证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
