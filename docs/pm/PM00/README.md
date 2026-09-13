@@ -118,7 +118,7 @@
 
 [Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) / [PR #1280](https://github.com/wcyws/xui/pull/1280) 已合并，保留同一 DB/transactor → Draft repository/service → Services → BuildRouter → `PATCH /api/v1/nodes/{id}/draft` 的保存能力。完整接口及独立验收见 [任务证据](workers/draft-patch-composition.md)；保存只表示中心持久化，不表示节点应用。本轮不重做。
 
-本轮 [#1285](https://github.com/wcyws/xui/issues/1285) / [tracking #17](https://github.com/wcyws/xui/issues/17) 补强 C00-F04/C02-F01，把已合并 PM17 [#1284](https://github.com/wcyws/xui/pull/1284) 的编译预览接入真实 Controller。Supervisor 已明确放行，provider merge `3788b987ac21ce16236f9c3c74dad3d73f375f1c`、catalog 释放均已 fresh 核验。唯一实现分支 `codex/pm00-draft-compile-composition-1285`；正在准备唯一正式 Worker。
+本轮 [#1285](https://github.com/wcyws/xui/issues/1285) / [tracking #17](https://github.com/wcyws/xui/issues/17) 补强 C00-F04/C02-F01，把已合并 PM17 [#1284](https://github.com/wcyws/xui/pull/1284) 的编译预览接入真实 Controller。Supervisor 已明确放行，provider merge `3788b987ac21ce16236f9c3c74dad3d73f375f1c`、catalog 释放均已 fresh 核验。唯一实现分支 `codex/pm00-draft-compile-composition-1285`；唯一正式 Worker `01a09c2f-72b0-7be1-824d-f226bbf6dcac` 已通过启动验收并实施，assigned `215d/xui`、冻结 detached `7d6bc9c44aeb42d6a6c7771da26d23cdee975157`、真实 Luna/max/danger-full-access/never；当前用户 capi 自有配置/认证、sudo uid0、GH wcyws 已核验。原 [PR #1286](https://github.com/wcyws/xui/pull/1286) 由 PM 管理。
 
 目标链：已有同 DB/transactor 的 Draft/Client repositories → `NewPreviewService` → `Services.DraftCompiler` → `NewCompileHandler` → `POST /api/v1/nodes/{id}/draft/compile`。请求 `{}`，目标/Core/API/patch 仅读保存 Document；响应完整编译产物/JSON/Trace，成功与失败均不写 Draft、不推进版本/applied。只做装配，不新增 DTO、领域编译/保存规则、默认端口、Profile 或 override。实现/验收证据维护于 [本次任务](workers/draft-compile-composition.md)。
 
