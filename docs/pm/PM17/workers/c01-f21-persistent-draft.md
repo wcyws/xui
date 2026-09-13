@@ -1,6 +1,6 @@
 # C01-F21 — Persistent typed Draft GetOrCreate
 
-PM17；[Function #196](https://github.com/wcyws/xui/issues/196)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)；[accepted Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)。唯一实现分支 `codex/pm17-c01-f21-196`，target main，产品基线 `07220bf8762555c1482e1851daab53aeaef623b6`。旧 #197 已保全关闭，替代 PR 创建后登记。
+PM17；[Function #196](https://github.com/wcyws/xui/issues/196)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)；[accepted Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)。唯一实现分支 `codex/pm17-c01-f21-196`，target main，产品基线 `07220bf8762555c1482e1851daab53aeaef623b6`。旧 #197 已保全关闭，唯一替代 [PR #1254](https://github.com/wcyws/xui/pull/1254)。
 
 ## 启动与权属
 
@@ -94,13 +94,19 @@ C01-F21 由正式 PM17 接管并按 Review #1249 重新冻结，沿用 Function 
 
 ## 当前执行
 
-正式 Worker Session `01a09b05-41d4-7f92-9b34-9dee3bc0796f` 已在 assigned `/home/capi/.codex/worktrees/2456/xui` 启动，实际为 Luna/max、full-access、approval never；Linux 用户 `capi` 的 HOME/CODEX_HOME/config/auth ownership 与 `sudo -n` 已核验且未读取 secret。工作树保持 detached 于冻结提交 `1c0f110c5b29bb865881e4c2dffc0a4157ddef53`，未建分支、未 push、未建 PR。
+正式 Worker Session `01a09b05-41d4-7f92-9b34-9dee3bc0796f` 已在 assigned `/home/capi/.codex/worktrees/2456/xui` 启动，实际为 Luna/max、full-access、approval never；Linux 用户 `capi` 的 HOME/CODEX_HOME/config/auth ownership 与 `sudo -n` 已核验且未读取 secret。从冻结提交 `1c0f110c5b29bb865881e4c2dffc0a4157ddef53` detached 实现并提交最终 `3a0058a1ec3207d927a86a422b344ef73dc7ac6a`，工作树干净；未建分支、未 push、未建 PR。
 
 本次实现链路已完成：
 
-- `internal/controller/drafts` 定义严格 typed Draft/Document/Inbound/Outbound/Core/RawPatch；初始空态显式 schema、空 slices、空 Core 和可持久化的 JSON null，复用现有 typed arms，排除 Clients/ClientRefs 身份副本。
+- `internal/controller/drafts` 定义 typed Draft/Document/Inbound/Outbound/Core/RawPatch；初始空态显式 schema、空 slices、空 Core 和可持久化的 JSON null，复用现有 typed arms，排除 Clients/ClientRefs 身份副本。
 - `internal/controller/store/drafts` 以一次 caller-owned `WithTx` 查询；仅 `sql.ErrNoRows` 时插入 version 1 空态，命中只解码标准 `encoding/json` typed Document 与时间；RawPatch 保留 absent/null/object 及大数文本，错误统一稳定 code 并保留 cause。
 - `migrations/controller/drafts` 新增 `2008/create_node_drafts`，只加有效 JSON object 检查；PM00 app composition 仅注册 `drafts.Definitions()` 并更新直接 migration 断言。
 - 真实 app DB migration → GetOrCreate 的新建、幂等、close/reopen 已验证；typed SQL seed 与 absent/null/object patch seed 均在 close/reopen 后读取，覆盖 allowInsecure、Sockopt Mark/HappyEyeballs、FinalMask、TCPFastOpen bool/float64、typed outbound arm、references/Core/raw number，seed 仅证明读取合同。
 
 已执行验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/app ./internal/controller/store/drafts ./migrations/controller/drafts`、gofmt、`git diff --check` 均通过。未实现 Save/Revision/Apply/preview/Push/HTTP/BuildController 或下一 Function；PM 负责独立验收、合并、归档与回收。
+
+## PM 独立验收与生命周期
+
+[PM 独立验收](https://github.com/wcyws/xui/pull/1254#issuecomment-5653764173) 接受 Worker final `3a0058a1ec3207d927a86a422b344ef73dc7ac6a`；PM assigned `/home/capi/.codex/worktrees/9181/xui` 集成产品 head `ed61a041a1c910cdf1e1cf2e5aa395e77147e5c7`，8个产品文件与Worker逐一相同。PM全文检查新增产品/直接测试及app diff，fresh运行 `go test -count=1 -v ./internal/controller/drafts ./internal/controller/store/drafts ./migrations/controller/drafts`、`go test -count=1 -v ./internal/controller/app -run '^TestRunControllerMigrations'`，均PASS；gofmt/diff-check通过。日志在保全目录 pm-direct-tests.log、pm-app-migration-tests.log。
+
+Worker自然completed/error=null，PM已归档；无Active Worker，不继续下一Function。README/catalog/Reference在唯一PR同步，Function #196的关闭及branch/worktree回收终态登记 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。仅交付F21，后继未闭合边界保持如上。
