@@ -51,6 +51,8 @@ N04-F02 冻结最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCo
 
 启动、观察或核对失败均不暗示服务已停止；尤其 start 成功后核对失败，返回已取得的 RuntimeStatus 与 cause，不自动 stop、rollback 或 retry。结果只代表当次快照，不承诺未来存活、API/业务 ready 或 revision 落库。
 
+局限：若 `GetRuntimeStatus` 自身在 systemctl、解析或 `/proc/<pid>/status` 读取阶段失败，继续保留既有 provider 的零快照语义；StartConfiguredCore 只返回 provider 实际交付的 RuntimeStatus，不凭中间 PID 补造快照。
+
 最小验证（Go 1.27.1）已通过：`go test -count=1 ./internal/node/xray ./internal/node/install`（含外部合同测试，已闭合上述 import cycle）；`go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'`。已执行 gofmt。当前宿主 PID1 为 supervisord，未部署或声称真实 systemd/Xray 服务。
 
 Worker 创建时必须使用独立可见可恢复正式任务、Luna max、当前用户自身环境、完全访问/never，先实测启动再记 Active。唯一启动链为 docs/README.md → 当前用户要求 → 对话索引 → archive 索引 → 本任务；历史默认不展开。冲突沿 Worker → PM → Supervisor。最小验证只覆盖 binary/config/service 绑定、真实 provider 调用、启动/观察失败 cause 与 inactive/不匹配，不做全仓测试或通用框架。
