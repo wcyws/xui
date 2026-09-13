@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -13,8 +14,8 @@ import (
 )
 
 func TestBuildCompileTraceUsesFinalObjectPositionsAndResolvedIdentities(t *testing.T) {
-	const vlessUUID = "11111111-1111-4111-8111-111111111111"
-	const sharedUUID = "22222222-2222-4222-8222-222222222222"
+	const vlessUUID = "abcdefab-cdef-4abc-8def-abcdefabcdef"
+	const sharedUUID = "fedcba98-7654-4fed-8cba-fedcba987654"
 
 	node := ir.NodeIR{
 		NodeID: "node-1",
@@ -88,10 +89,33 @@ func TestBuildCompileTraceUsesFinalObjectPositionsAndResolvedIdentities(t *testi
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("trace = %#v, want %#v", got, want)
 	}
+	for _, objects := range got {
+		for _, paths := range objects {
+			for _, path := range paths {
+				resolved := resolveJSONPointer(t, config, path)
+				if path == "" {
+					if !reflect.DeepEqual(resolved, config) {
+						t.Fatal("root pointer did not resolve to final config")
+					}
+					continue
+				}
+				if resolved == nil {
+					t.Fatalf("pointer %q did not resolve", path)
+				}
+			}
+		}
+	}
+	assertTraceFields(t, config, got["inbound"]["in-vless"][0], map[string]any{"tag": "vless-tag", "protocol": "vless"})
+	assertTraceFields(t, config, got["inbound"]["in-hy2"][0], map[string]any{"tag": "hy2-tag", "protocol": "hysteria"})
+	assertTraceFields(t, config, got["outbound"]["out-direct"][0], map[string]any{"tag": "direct-tag", "protocol": "freedom"})
+	assertTraceFields(t, config, got["outbound"]["out-hy2"][0], map[string]any{"tag": "hy2-out", "protocol": "hysteria"})
+	assertTraceFields(t, config, got["client"]["client-vless"][0], map[string]any{"id": vlessUUID})
+	assertTraceFields(t, config, got["client"]["client-shared"][0], map[string]any{"id": sharedUUID})
+	assertTraceFields(t, config, got["client"]["client-shared"][1], map[string]any{"auth": "shared-auth"})
 }
 
 func TestBuildCompileTraceUsesUsersWhenClientsIsNull(t *testing.T) {
-	const uuid = "11111111-1111-4111-8111-111111111111"
+	const uuid = "abcdefab-cdef-4abc-8def-abcdefabcdef"
 	node := ir.NodeIR{Inbounds: []ir.ResolvedInbound{{
 		InboundConfig: ir.InboundConfig{ID: "in-vless", Tag: "vless-tag", Protocol: ir.ProtocolVLESS},
 		Clients:       []ir.GlobalClient{{ID: "client-1", Identity: json.RawMessage(`{"uuid":"` + uuid + `"}`)}},
@@ -116,7 +140,7 @@ func TestBuildCompileTraceUsesUsersWhenClientsIsNull(t *testing.T) {
 }
 
 func TestBuildCompileTraceRejectsMissingAndAmbiguousObjects(t *testing.T) {
-	const uuid = "11111111-1111-4111-8111-111111111111"
+	const uuid = "abcdefab-cdef-4abc-8def-abcdefabcdef"
 	baseNode := ir.NodeIR{Inbounds: []ir.ResolvedInbound{{
 		InboundConfig: ir.InboundConfig{ID: "in-vless", Tag: "vless-tag", Protocol: ir.ProtocolVLESS},
 		Clients:       []ir.GlobalClient{{ID: "client-1", Identity: json.RawMessage(`{"uuid":"` + uuid + `"}`)}},
@@ -142,6 +166,20 @@ func TestBuildCompileTraceRejectsMissingAndAmbiguousObjects(t *testing.T) {
 				}},
 			}}},
 			path: "/inbounds/0/settings/clients/1",
+		},
+		{
+			name: "ambiguous tag before protocol check",
+			config: map[string]any{"inbounds": []any{
+				map[string]any{
+					"tag": "vless-tag", "protocol": "vless",
+					"settings": map[string]any{"clients": []any{}},
+				},
+				map[string]any{
+					"tag": "vless-tag", "protocol": "hysteria",
+					"settings": map[string]any{"clients": []any{}},
+				},
+			}},
+			path: "/inbounds/1",
 		},
 	}
 
@@ -178,6 +216,50 @@ func TestBuildCompileTraceRejectsMissingAndAmbiguousObjects(t *testing.T) {
 			}
 		})
 	}
+}
+
+func assertTraceFields(t *testing.T, root any, pointer string, want map[string]any) {
+	t.Helper()
+	object, ok := resolveJSONPointer(t, root, pointer).(map[string]any)
+	if !ok {
+		t.Fatalf("pointer %q resolved to %T, want object", pointer, resolveJSONPointer(t, root, pointer))
+	}
+	for key, value := range want {
+		if object[key] != value {
+			t.Fatalf("pointer %q field %q = %#v, want %#v", pointer, key, object[key], value)
+		}
+	}
+}
+
+func resolveJSONPointer(t *testing.T, root any, pointer string) any {
+	t.Helper()
+	if pointer == "" {
+		return root
+	}
+	if !strings.HasPrefix(pointer, "/") {
+		t.Fatalf("invalid RFC6901 pointer %q", pointer)
+	}
+	value := root
+	for _, token := range strings.Split(pointer[1:], "/") {
+		token = strings.ReplaceAll(strings.ReplaceAll(token, "~1", "/"), "~0", "~")
+		switch object := value.(type) {
+		case map[string]any:
+			var ok bool
+			value, ok = object[token]
+			if !ok {
+				t.Fatalf("pointer %q missing object key %q", pointer, token)
+			}
+		case []any:
+			index, err := strconv.Atoi(token)
+			if err != nil || index < 0 || index >= len(object) {
+				t.Fatalf("pointer %q has invalid array index %q", pointer, token)
+			}
+			value = object[index]
+		default:
+			t.Fatalf("pointer %q stopped at %T", pointer, value)
+		}
+	}
+	return value
 }
 
 func TestBuildCompileTraceThroughCompilerAndApplyRawPatch(t *testing.T) {
@@ -226,6 +308,15 @@ func TestBuildCompileTraceThroughCompilerAndApplyRawPatch(t *testing.T) {
 	if !reflect.DeepEqual(got["outbound"]["apply-raw-patch-outbound"], []string{"/outbounds/0"}) {
 		t.Fatalf("outbound trace = %#v, want final outbound path", got["outbound"])
 	}
+	assertTraceFields(t, final, got["inbound"]["apply-raw-patch-inbound"][0], map[string]any{
+		"tag": "apply-raw-patch-vless", "protocol": "vless",
+	})
+	assertTraceFields(t, final, got["client"]["apply-raw-patch-client"][0], map[string]any{
+		"id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+	})
+	assertTraceFields(t, final, got["outbound"]["apply-raw-patch-outbound"][0], map[string]any{
+		"tag": "apply-raw-patch-direct", "protocol": "freedom",
+	})
 	nodeAfter, err := json.Marshal(node)
 	if err != nil {
 		t.Fatalf("json.Marshal(node after) error = %v", err)

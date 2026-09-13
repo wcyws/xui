@@ -152,7 +152,10 @@ func traceJSONObjects(config map[string]any, field, objectType, objectID string)
 	if !exists || value == nil {
 		return nil, compileTraceError(objectType, objectID, "/"+field, "final object array is missing")
 	}
+	return traceObjectArray(value, "/"+field, objectType, objectID)
+}
 
+func traceObjectArray(value any, path, objectType, objectID string) ([]traceJSONObject, error) {
 	objects := make([]traceJSONObject, 0)
 	switch values := value.(type) {
 	case []any:
@@ -160,37 +163,40 @@ func traceJSONObjects(config map[string]any, field, objectType, objectID string)
 		for index := range values {
 			object, ok := values[index].(map[string]any)
 			if !ok {
-				return nil, compileTraceError(objectType, objectID, traceArrayPath(field, index), "final object is invalid")
+				return nil, compileTraceError(objectType, objectID, traceIndexPath(path, index), "final object is invalid")
 			}
-			objects = append(objects, traceJSONObject{value: object, path: traceArrayPath(field, index)})
+			objects = append(objects, traceJSONObject{value: object, path: traceIndexPath(path, index)})
 		}
 	case []map[string]any:
 		objects = make([]traceJSONObject, 0, len(values))
 		for index := range values {
-			objects = append(objects, traceJSONObject{value: values[index], path: traceArrayPath(field, index)})
+			objects = append(objects, traceJSONObject{value: values[index], path: traceIndexPath(path, index)})
 		}
 	default:
-		return nil, compileTraceError(objectType, objectID, "/"+field, "final object array is invalid")
+		return nil, compileTraceError(objectType, objectID, path, "final object array is invalid")
 	}
 	return objects, nil
 }
 
 func findTraceObject(objects []traceJSONObject, tag, protocol, objectType, objectID, missingPath string) (traceJSONObject, error) {
-	matches := make([]traceJSONObject, 0, 1)
+	tagMatches := make([]traceJSONObject, 0, 1)
 	for _, object := range objects {
-		objectTag, tagOK := object.value["tag"].(string)
-		objectProtocol, protocolOK := object.value["protocol"].(string)
-		if tagOK && protocolOK && objectTag == tag && objectProtocol == protocol {
-			matches = append(matches, object)
+		objectTag, ok := object.value["tag"].(string)
+		if ok && objectTag == tag {
+			tagMatches = append(tagMatches, object)
 		}
 	}
-	if len(matches) == 0 {
+	if len(tagMatches) == 0 {
 		return traceJSONObject{}, compileTraceError(objectType, objectID, missingPath, "final object is missing")
 	}
-	if len(matches) > 1 {
-		return traceJSONObject{}, compileTraceError(objectType, objectID, matches[1].path, "final object is ambiguous")
+	if len(tagMatches) > 1 {
+		return traceJSONObject{}, compileTraceError(objectType, objectID, tagMatches[1].path, "final object tag is ambiguous")
 	}
-	return matches[0], nil
+	objectProtocol, ok := tagMatches[0].value["protocol"].(string)
+	if !ok || objectProtocol != protocol {
+		return traceJSONObject{}, compileTraceError(objectType, objectID, tagMatches[0].path+"/protocol", "final object protocol does not match")
+	}
+	return tagMatches[0], nil
 }
 
 func traceSettings(object traceJSONObject, inboundID string) (map[string]any, error) {
@@ -207,46 +213,18 @@ func traceSettings(object traceJSONObject, inboundID string) (map[string]any, er
 
 func traceEffectiveClients(settings map[string]any, inboundPath, inboundID string) ([]traceJSONObject, string, error) {
 	if value, exists := settings["clients"]; exists && value != nil {
-		objects, err := traceNestedJSONObjects(value, inboundPath+"/settings/clients", inboundID)
+		objects, err := traceObjectArray(value, inboundPath+"/settings/clients", "inbound", inboundID)
 		return objects, "clients", err
 	}
 	if value, exists := settings["users"]; exists && value != nil {
-		objects, err := traceNestedJSONObjects(value, inboundPath+"/settings/users", inboundID)
+		objects, err := traceObjectArray(value, inboundPath+"/settings/users", "inbound", inboundID)
 		return objects, "users", err
 	}
 	return nil, "clients", nil
 }
 
-func traceNestedJSONObjects(value any, path, inboundID string) ([]traceJSONObject, error) {
-	objects := make([]traceJSONObject, 0)
-	switch values := value.(type) {
-	case []any:
-		objects = make([]traceJSONObject, 0, len(values))
-		for index := range values {
-			object, ok := values[index].(map[string]any)
-			if !ok {
-				return nil, compileTraceError("client", inboundID, traceIndexPath(path, index), "final client is invalid")
-			}
-			objects = append(objects, traceJSONObject{value: object, path: traceIndexPath(path, index)})
-		}
-	case []map[string]any:
-		objects = make([]traceJSONObject, 0, len(values))
-		for index := range values {
-			objects = append(objects, traceJSONObject{value: values[index], path: traceIndexPath(path, index)})
-		}
-	default:
-		return nil, compileTraceError("client", inboundID, path, "final client array is invalid")
-	}
-	return objects, nil
-}
-
 func findTraceClients(objects []traceJSONObject, protocol ir.ProtocolKind, credential string) []traceJSONObject {
-	field := "id"
-	caseInsensitive := true
-	if protocol == ir.ProtocolHysteria2 {
-		field = "auth"
-		caseInsensitive = false
-	}
+	_, field, caseInsensitive := traceCredentialFields(protocol)
 
 	matches := make([]traceJSONObject, 0, 1)
 	for _, object := range objects {
@@ -266,10 +244,7 @@ func traceClientCredential(protocol ir.ProtocolKind, client ir.GlobalClient) (st
 	if len(client.Identity) == 0 || json.Unmarshal(client.Identity, &fields) != nil || fields == nil {
 		return "", fmt.Errorf("identity is invalid")
 	}
-	field := "uuid"
-	if protocol == ir.ProtocolHysteria2 {
-		field = "hy2_auth"
-	}
+	field, _, _ := traceCredentialFields(protocol)
 	value, exists := fields[field]
 	if !exists {
 		return "", fmt.Errorf("identity field is missing")
@@ -279,6 +254,13 @@ func traceClientCredential(protocol ir.ProtocolKind, client ir.GlobalClient) (st
 		return "", fmt.Errorf("identity field is invalid")
 	}
 	return credential, nil
+}
+
+func traceCredentialFields(protocol ir.ProtocolKind) (identityField, finalField string, caseInsensitive bool) {
+	if protocol == ir.ProtocolHysteria2 {
+		return "hy2_auth", "auth", false
+	}
+	return "uuid", "id", true
 }
 
 func traceInboundProtocol(protocol ir.ProtocolKind) (string, bool) {
@@ -317,15 +299,6 @@ func compileTraceError(objectType, objectID, path, message string) *derr.DomainE
 		WithContext("object_type", objectType, "object_id", objectID, "path", path)
 }
 
-func traceArrayPath(field string, index int) string {
-	return "/" + tracePointerToken(field) + "/" + strconv.Itoa(index)
-}
-
 func traceIndexPath(path string, index int) string {
 	return path + "/" + strconv.Itoa(index)
-}
-
-func tracePointerToken(value string) string {
-	value = strings.ReplaceAll(value, "~", "~0")
-	return strings.ReplaceAll(value, "/", "~1")
 }

@@ -14,8 +14,6 @@ Reference 实证（只读）：`/work/xui/reference_projects/Xray-core` commit `
 PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 使用 assigned `9bf2/xui`；唯一 Worker session `01a09a7e-7f5f-7ba0-a125-ae30ec9bed43` 在正式列表为 active，assigned cwd `/home/capi/.codex/worktrees/2029/xui`，实际 `gpt-5.6-luna/max`、danger-full-access/approval never。当前 capi uid1002 使用 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`；`config.toml`/`auth.json` owner uid1002 mode600；`sudo -n true` exit0；Go1.27.1 已核验。
 
 最小契约补充：`TraceMap map[string]map[string][]string`，固定 kind `node`、`inbound`、`outbound`、`client`；不拼接用户 ID 到 path。node ID 存在则映射根 `""`；入/出站 ID 在各自 kind 内唯一，按非空 tag 精确匹配最终对象并核对 Core protocol（hysteria2 -> hysteria）。client 使用已 resolved 的 `Clients[].ID` 与协议凭据：VLESS Identity.uuid -> final id（UUID 大小写不改变身份），HY2 Identity.hy2_auth -> final auth；只在所属已匹配入站内定位，credentials 不进入 trace 或错误。重复 final 匹配、无法定位、缺必要输入均 DomainError 含 object_type/object_id/path，返回 nil；不猜测下标。遵从 Core clients 非 null 时优先，否则 users 的实际有效列表。无独立模型身份的内部 API、raw-only 对象、opaque profiles 和字段来源不造记录。这里只提供 Debug 对象位置，不承担 C17-F01 的完整编译/applied maps或 C17-F07 的配置保护。
-最小契约补充：`TraceMap map[string]map[string][]string`，固定 kind `node`、`inbound`、`outbound`、`client`；不拼接用户 ID 到 path。node ID 存在则映射根 `""`；入/出站 ID 在各自 kind 内唯一，按非空 tag 精确匹配最终对象并核对 Core protocol（hysteria2 -> hysteria）。client 使用已 resolved 的 `Clients[].ID` 与协议凭据：VLESS Identity.uuid -> final id（UUID 大小写不改变身份），HY2 Identity.hy2_auth -> final auth；只在所属已匹配入站内定位，credentials 不进入 trace 或错误。重复 final 匹配、无法定位、缺必要输入均 DomainError 含 object_type/object_id/path，返回 nil；不猜测下标。遵从 Core clients 非 null 时优先，否则 users 的实际有效列表。无独立模型身份的内部 API、raw-only 对象、opaque profiles 和字段来源不造记录。这里只提供 Debug 对象位置，不承担 C17-F01 的完整编译/applied maps或 C17-F07 的配置保护。
-
 ## 当前实现与数据流（2026-09-13）
 
 - `internal/xraymodel/compiler/compile_trace.go` 暴露 `TraceMap`、`ErrBuildCompileTrace` 和 `BuildCompileTrace`。函数先读取最终 `inbounds`/`outbounds` 数组，扫描实际最终位置，以 neutral tag 与 Core protocol 定位目标；不使用 NodeIR 数组下标作为身份。
@@ -25,8 +23,9 @@ PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 使用 assigned `9bf2/xui`；唯一 Wo
 ## 最小验证（2026-09-13）
 
 - `/home/capi/.local/go1.27.1/bin/go version`：`go version go1.27.1 linux/amd64`。
-- `/home/capi/.local/go1.27.1/bin/go test ./internal/xraymodel/compiler -run 'TestBuildCompileTrace' -count=1`：通过。
-- `/home/capi/.local/go1.27.1/bin/go test ./internal/xraymodel/compiler -count=1`：通过。
-- `TestBuildCompileTraceUsesFinalObjectPositionsAndResolvedIdentities` 证明最终入/出站重排、额外内部 API 对象、VLESS/HY2、展示 label 独立、跨入站 client 聚合及 `clients` 优先；`TestBuildCompileTraceUsesUsersWhenClientsIsNull` 证明 users 回退；`TestBuildCompileTraceThroughCompilerAndApplyRawPatch` 走已有 builder/compiler/`ApplyRawPatch` 到最终 JSON 并检查 API 引入的真实偏移；失败测试证明缺失/歧义返回 nil、DomainError 上下文完整且不泄露凭据；同一测试检查 node/final 输入不变。
+- `/home/capi/.local/go1.27.1/bin/go test ./internal/xraymodel/compiler -run 'TestBuildCompileTrace' -count=1`：通过（最终代码中 pointer 回解析已并入重排测试）。
+- `/home/capi/.local/go1.27.1/bin/go test ./internal/xraymodel/compiler -count=1`、`go vet ./internal/xraymodel/compiler`：通过。
+- `/home/capi/.local/go1.27.1/bin/go test ./internal/xraymodel/ir ./internal/xraymodel/inbound ./internal/xraymodel/outbound ./internal/xraymodel/compiler -count=1`：通过。
+- `TestBuildCompileTraceUsesFinalObjectPositionsAndResolvedIdentities` 证明最终入/出站重排、额外内部 API 对象、VLESS/HY2、展示 label 独立、跨入站 client 聚合、`clients` 优先，以及每条 trace pointer 回解析并核对 tag/protocol/id/auth；`TestBuildCompileTraceUsesUsersWhenClientsIsNull` 证明 users 回退；`TestBuildCompileTraceThroughCompilerAndApplyRawPatch` 走已有 builder/compiler/`ApplyRawPatch` 到最终 JSON 并回解析真实偏移；失败测试证明缺失、重复 client、重复 tag（先判 tag 再核对 protocol）返回 nil、DomainError 上下文完整且不泄露凭据；链路测试检查 node/final 输入不变。
 
 文档责任：唯一启动链 docs/README.md -> USER_REQUIREMENTS -> USER_DIALOGUE索引 -> archive索引 -> 本 Worker 任务文件；定向读 PM06 README、DELIVERY、GITHUB、C17-F10/C17-F01合同、CONFIG_FIELDS 与真实 compiler/IR。无须展开旧 source/旧 Role 历史。Worker 在本任务文件维护实际实现/验证/Reference和交接；PM 同步 README/tracking/catalog；需历史整理时仅迁移仍有用证据并同步当前索引，直接清理过时说明。跨路径文档问题给 PM，关键合同冲突按 Worker -> PM -> Supervisor，不自行补造业务。
