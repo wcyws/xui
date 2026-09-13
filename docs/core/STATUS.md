@@ -10,7 +10,7 @@ Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/
 
 正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 的[定向跨 PM 判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)已由 PM06 C17-F02 交付消费。Reviewer、PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 及其 Worker 均自然最终返回、归档；ef25/e230/6cc7 与产品分支已回收，无继承待返回链。
 
-当前唯一产品 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`）已正式 active，实际 Astra medium/完全访问 never 已核验。任务 C17-F06：按显式 loopback 地址生成真实 Core 管理 API 的 api/inbound/rule 片段；fresh 源码无此实现，现有总配置 fixture 不能代替该能力。PM 管理唯一 Worker、独立真实 Core 验证及产品合并；尚未交付，不代表完整 C17-F01。Supervisor 保持高层协调，收口后按 fresh 依赖继续。
+当前唯一产品 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`）已正式 active，实际 Astra medium/完全访问 never 已核验。任务 C17-F06：按显式 loopback 地址生成真实 Core 管理 API 的 api/inbound/rule 片段；fresh 源码无此实现，现有总配置 fixture 不能代替该能力。PM 管理唯一 Worker、独立真实 Core 验证及产品合并；尚未交付，不代表完整 C17-F01。Supervisor 已因跨 PM 判断、两次 PM06 派遣及多组基线/验收状态累积带来的混用风险冻结新增 Function；只等待当前 PM 自然返回最终证据并收口，不催促或中断，随后完成正式交接。交接文档任务 #1217；尚有本 PM 待返回。
 
 ## 已交付能力
 

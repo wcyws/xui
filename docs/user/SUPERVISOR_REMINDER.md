@@ -16,6 +16,6 @@
 
 C17-F02 #1212 已合并：持久身份进入真实编译 JSON，产出精确 client/inbound 映射，并经 PM 独立 SQLite/Core→N06-F06→N04-F08 认证删除验证。N04-F08 #1200、N06-F06 #1205 继续有效。完整 C17-F01/raw-patch 后映射核对、C23-F09 同次产物与资格、revision/Bundle 绑定和 Agent composition 仍缺；编译映射不等于已应用运行目标，运行确认 writer 仍缺可信 revision 来源。验证不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情和证据见 [STATUS](../core/STATUS.md)。
 
-当前依 fresh 依赖自主继续，不等待逐函数指令，不把本次观察当派遣队列。主动监控上下文污染，尤其多轮 Reviewer/PM 通信后自检职责漂移；出现风险时冻结新 Function，让原派 PM 自然完成、等全部返回，再持久化正式交接，不催促或强停。
+当前已因跨 PM 与多轮基线/生命周期状态混用风险冻结新增 Function；等待唯一在途 C17-F06 PM06 自然最终返回，再按 #1217 完成持久化和正式交接。不得催促或中断当前任务。主动监控上下文污染，尤其多轮 Reviewer/PM 通信后自检职责漂移；出现风险时冻结新 Function，让原派 PM 自然完成、等全部返回，再持久化正式交接，不催促或强停。
 
 共享 `/work/xui`、原始备份、root 旧任务与本次 assigned 工作区保留，具体路径见 [STATUS](../core/STATUS.md)。要求与原文见 USER_REQUIREMENTS、USER_DIALOGUE 和 archive 索引。
