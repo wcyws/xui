@@ -6,7 +6,7 @@
 
 用户已手动开启持续工作。Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 在 assigned `cc55/xui` fresh 接管，前任 `01a09bac` 已确认归档；#1272 MERGED/#1271 CLOSED，接管 main `fe956eca`。前轮 F02 #1274/#1273 与 PM/Worker 归档已核验；不恢复旧 Role。
 
-本轮PM17 F18 #1278已合入 `99f94bda`，#1277 CLOSED；5项PM独立验收、产品树、最终短包与PM/Worker自然完成归档、分支无均已核对。当前唯一待返回PM00 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned d4a7/xui，真实权限与自有环境核验通过；已收到provider最终包，完成真实BuildController/BuildRouter装配。全局文档唯一任务 #1275 / PR #1276。普通收口不是停点。
+本轮PM17 F18 #1278已合入 `99f94bda`，#1277 CLOSED；5项PM独立验收、产品树、最终短包与PM/Worker自然完成归档、分支无均已核对。当前唯一待返回PM00 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned d4a7/xui，真实权限与自有环境核验通过；已收到provider最终包，完成真实BuildController/BuildRouter装配。全局文档唯一任务 #1275 / PR #1276。Supervisor因接管阅读和两PM通信累积上下文负担已冻结额外新Function，允许当前PM00自然完成，等最终短包后fresh持久化正式交接；普通收口本身不是停点。
 
 F21/F22/F06/F03/F02/F18已交付，不重复实施。F02显式配置组替换并版本加一，F03保留caller版本；其他HTTP/service、Profile、同源Agent写入、Push/Apply/中心确认仍缺。实现估算190/534项、511/1571点32.5%，不是端到端完成率；PM00装配属已有Function补强。PM04/PM06后继领域修订责任沿用[前轮交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)。
 

@@ -12,7 +12,7 @@ Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 已在 assigned `cc55/xui` 完
 
 本轮 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22` 已完成 C02-F18，#1277 CLOSED / #1278 MERGED `99f94bda`；独立验收、树一致、最终短包及native completed/error=null已核验，PM和Worker均自然完成归档，产品分支本地/远端无。
 
-当前唯一待返回PM为 PM00 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned `d4a7/xui`，真实Astra medium/full-access/never及自有环境/sudo/GH核验通过。它已接收F18最终包，获准从fresh合并主线完成 C00-F04/C02-F01 的真实Draft PATCH装配；这是已有Function补强，不重复增加覆盖数字。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275) / [PR #1276](https://github.com/wcyws/xui/pull/1276)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。持续推进，没有新产品裁决待答。
+当前唯一待返回PM为 PM00 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned `d4a7/xui`，真实Astra medium/full-access/never及自有环境/sudo/GH核验通过。它已接收F18最终包，获准从fresh合并主线完成 C00-F04/C02-F01 的真实Draft PATCH装配；这是已有Function补强，不重复增加覆盖数字。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275) / [PR #1276](https://github.com/wcyws/xui/pull/1276)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。Supervisor因接管阅读与本轮两PM通信累积上下文负担，已冻结额外新Function；让已指派PM00自然完成并等最终短包后，再fresh持久化正式交接。没有新产品裁决待答。
 
 ## Zcode 返回验收
 
