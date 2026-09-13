@@ -10,7 +10,7 @@
 
 Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 已在 assigned `cc55/xui` 完成 fresh 接管，前任 `01a09bac` 已短确认并归档；前轮 PM17/Worker 归档已核验，没有恢复旧 Role。接管 `origin/main=fe956ecaf4b76c934eb97df2fd159285e558f0da`，文档 #1272 MERGED/#1271 CLOSED、产品 #1274 MERGED/#1273 CLOSED。
 
-本轮已创建正式 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22`，materialized 于 assigned `c15a/xui`，处理 C02-F18 配置局部保存 HTTP adapter。消费已交付 F02，后续由 PM00 接入共享 router/app；独立 adapter 不等于 Controller 已上线该入口。PM 启动权限与冻结合同待短回执核对。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。持续推进，没有新产品裁决待答。
+本轮已创建正式 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22`，materialized 于 assigned `c15a/xui`，处理 C02-F18 配置局部保存 HTTP adapter。消费已交付 F02，后续由 PM00 接入共享 router/app；独立 adapter 不等于 Controller 已上线该入口。PM启动短回执及真实rollout均核验 Astra medium/full-access/never，自有环境/sudo/GH正常；HTTP DTO冻结待返回。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275) / [PR #1276](https://github.com/wcyws/xui/pull/1276)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。持续推进，没有新产品裁决待答。
 
 ## Zcode 返回验收
 
@@ -18,7 +18,7 @@ ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已由前轮正式 PM0
 
 [PM 独立验收](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)证明 exact source→真实 BuildNodeIR/CompileNode→四份核心产物逐字节重现、12条Trace指针回解析、nil patch失败零产物与HY2认证变化负控、官方固定Core两份配置检查通过。[生命周期](https://github.com/wcyws/xui/issues/291#issuecomment-5654525795)已回读。此为隔离示例，没有 main 产品采用、Worker、Push/Apply/运行确认或覆盖数字增加。
 
-PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。前轮 F02 Zcode: none（主线必需保存provider；无新Reference ID触发#287）。本轮启动时fresh查询没有codex-review返回；F18的自然调度回执待PM提供。
+PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。前轮 F02 Zcode: none（主线必需保存provider；无新Reference ID触发#287）。本轮启动时fresh查询没有codex-review返回；F18 Zcode: none（主线入口必需provider；沿用3x-ui，无新Reference ID，#287条件未触发），已对照实际主线依赖与Reserve核验。
 
 ## 接管结果
 
