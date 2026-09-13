@@ -50,7 +50,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 2. 同时聚焦一个 Active Worker；Worker 默认一个函数，也可处理不可再拆的最小内聚任务。
 3. PM 自己 review Worker，并维护本领域集成和下游交接。
 4. 一般跨 PM 接口由相关 PM 直接对齐；只有 ownership 或全局架构冲突才调用 Reviewer。
-5. 实现细节不清楚先仔细审核相关 Reference 源码，结合 XUI 自主落定最合适实现；重大冲突才经 Supervisor 问用户，不反复上交普通技术细节。只围绕当前问题，记录实际 commit、查看文件、采用和拒绝内容。
+5. 实现细节统一按 [参考项目与提问顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)：先读适用参考源码/模板，结合 XUI 择优执行；参考冲突、无适用参考或查后仍无法决定时，携带实际 commit、文件、已知事实和具体选择报 Supervisor。合同未写具体实现不是跳过调查的理由。
 6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
 7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
 8. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。
@@ -66,9 +66,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
     [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
 14. 用户明确启用并由 Supervisor 指派 Zcode 时，PM 只按
     [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 执行；本路由不复制协议。
-15. PM 或 Worker 发现 current 文档缺失、互相冲突、语义不明或与 fresh 代码/GitHub 不一致时，不得自行
-    猜测产品合同或关键业务行为。Worker 立即报 PM，PM 写明路径、影响和待裁决项并报 Supervisor，最终
-    由 Supervisor 反馈用户；受影响实现保持 blocked。
+15. current 文档缺失、冲突或与 fresh 事实不一致时，Worker 报 PM；普通实现缺口先按第 5 条调查、择优并同步文档。涉及关键业务选择且仍无法解决时，PM 才携带路径、参考证据、影响和具体选择报 Supervisor，由其反馈用户；只暂停依赖未决选择的实现，不自行补造产品合同。
 
 ## Worker 任务说明模板
 

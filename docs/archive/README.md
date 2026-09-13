@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 高级配置身份边界批准与参考项目要求](2026-09-13_USER_RAW_PATCH_APPROVAL.md)
+
 - [2026-09-13 当前进度询问与持续推进](2026-09-13_USER_PATCH_PROGRESS.md)
 
 - [2026-09-13 编译交付后 Supervisor 正式继任](2026-09-13_USER_COMPILER_SUCCESSION.md)

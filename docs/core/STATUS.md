@@ -14,6 +14,10 @@ Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `/home/capi/
 
 fresh C17-F07 合同与代码核对：必需 provider C11-F07 已交付，ApplyRawPatch 仍未实现。已创建新正式 PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`，assigned `0bd4/xui`；native list/wait 为 active，实际 rollout 为 Astra medium、完全访问/never，自身环境与 sudo 已核验。唯一任务 C17-F07 消费 helper，校验 patch 后必需 API/统计/稳定身份并返回字段错误；普通实现与验收由 PM 自主执行，完整 C17-F01/maps/Apply 仍是后继。
 
+C17-F07 沿同一 #1227 / draft PR #1228 继续。用户已批准高级 patch 不直接增删用户或修改认证信息，由中心模型管理身份关系；同时要求实际参考 ref 面板模板/配置生成/高级覆盖代码。已通知 PM06 解除等待，定向核对源码后冻结合同并自主继续唯一 Worker/独立验收，无需再批准普通技术选择。PM 已实际核对 3x-ui `2730e4d0` 模板、DB 用户注入及 API/统计保护，确认可参考其职责分离；自动补回行为与 XUI 已明确的冲突报错按既有裁决取舍，无需再问。Xboard 为订阅模板，只作身份来源分离佐证。具体源码与采用边界由 PM 落任务/manifest；后续 Worker 事实以 #298/native Session 为准。用户纠正已落实为统一参考调查顺序和入口/Role 路由优化，不仅追加提醒。完整原文见[身份边界批准](../archive/2026-09-13_USER_RAW_PATCH_APPROVAL.md)。
+
+高层文档 #1224 曾遇到 GitHub merge API 502/500，远端 main 已包含 merge `4295eeb0`（head `138b3c07`），但 fresh PR metadata 仍 OPEN、#1223 仍 OPEN；Git 已落地与平台生命周期未收口分开记录，保留同一分支/PR，不重复创建任务。
+
 ## 已交付能力
 
 - [#1226](https://github.com/wcyws/xui/pull/1226)，merge `aa6da6a4b5f6e76b1000f1079f49fce964e44155`，#1225 CLOSED：C11-F07 `ir.MergeRawPatch(rendered, patch any) (any, error)` 实现 RFC7396 对象递归、null 成员删除和非对象/数组替换，返回独立 UseNumber JSON 值树，保留输入。PM 独立 Go1.27.1 ir/compiler 两包通过，外部示例实际调用 helper→RenderCanonicalJSON；验收/final/merge ir tree 同为 `2de5d8ce`，final head `362aaeae` 与 merge 全树一致。[验收](https://github.com/wcyws/xui/pull/1226#issuecomment-5652365130)、[最终短证据](https://github.com/wcyws/xui/issues/22#issuecomment-5652374261)、[任务](../pm/PM05/workers/C11-F07.md)。nil patch 是 JSON null，不代表未提供 patch。C17-F07 尚未接入，必需 API/统计/身份最终检查未交付；不代表完整编译/Apply/配额完成。
@@ -38,7 +42,7 @@ C17-F02 已输出可信的本次入站编译身份与成员，N06-F06→N04-F08 
 
 后续按 current catalog/ownership 与真实调用依赖选择最小任务，跨 PM 冲突才调用 Reviewer；不恢复历史候选队列。policy 存储、unknown 回执、命令成功或空接口不能冒充运行与限制成功。
 
-用户[已批准](../archive/2026-09-13_USER_RUNNING_STATE_APPROVAL.md)旧 A/B API/数据迁移，已交付，不重问、不重复实现。失败恢复、整个数据库、物理旧文件删除不在批准内。实现细节先仔细审核参考源码，结合 XUI 自主选择；重大冲突才问用户。当前没有待用户裁决的产品 blocker。Zcode 未启用。
+用户[已批准](../archive/2026-09-13_USER_RUNNING_STATE_APPROVAL.md)旧 A/B API/数据迁移，已交付，不重问、不重复实现。失败恢复、整个数据库、物理旧文件删除不在批准内。实现细节先仔细审核参考源码，结合 XUI 自主选择；重大冲突才问用户。C17-F07 身份关系范围已获用户批准，当前没有待用户裁决的产品 blocker。Zcode 未启用。
 
 ## 保全
 
