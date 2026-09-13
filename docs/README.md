@@ -8,33 +8,21 @@
 
 1. 读本文件；
 2. 读 [`user/USER_REQUIREMENTS.md`](user/USER_REQUIREMENTS.md) 当前有效要求；
-3. current 要求记录 Zcode 已启用时，Supervisor、PM 读
-   [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md) 全文并执行；Reviewer 仅在任务涉及 Zcode ownership、
-   队列或下一 Function 排重时读；普通 Worker 不读取或管理 Zcode，候选只报 PM；
-4. 所有正式 Role 完整读取 [`core/DELIVERY.md`](core/DELIVERY.md) 与
-   [`core/GITHUB.md`](core/GITHUB.md)；
+3. 读 [`user/USER_DIALOGUE.md`](user/USER_DIALOGUE.md) 原始对话索引，不默认展开原文；
+4. 读 [`archive/README.md`](archive/README.md) 历史索引，不默认展开历史；
 5. 进入下表对应的 Role route；
-6. 读完该 route 的通用约定，再读取其指定的 Role 专属 current 文档；
+6. 读取该 route 指定的 Role 专属 current 文档；
 7. 重新查询当前 Session/Role、Git、GitHub 和实际代码事实，再开始判断或执行。
-
-Zcode 启用状态只认 current `USER_REQUIREMENTS.md`。PM README、Worker 文件、历史报告或 prompt 中的旧
-“未启用/当轮启用”只记录当时 lifecycle，不能覆盖本启动链。
-
-[`user/USER_DIALOGUE.md`](user/USER_DIALOGUE.md) 和 [`archive/README.md`](archive/README.md) 都不是启动必读。
-只有 current 摘要不足、需要核对用户原话、恢复明确残留或解决事实冲突时，才先查对话专题路由，再按
-关键词读取一份相关历史证据；不得为了“完整接手”通读历史。
 
 ## 正式 Role 多用户环境
 
 XUI 可由多个 Linux 用户共同开发；所有参与用户都以 root 级权限开发，同时各自使用自己的 HOME、Codex
-HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名或有效 UID 为 `root`，也不要求全项目的
-不同 Role 共用同一账号。但同一 Role/任务链的新建、恢复、替换或 handoff 默认必须留在创建者当前 Linux
-用户及其项目环境；只有用户明确指定变更 Linux 用户时才可迁移。token/usage 不可用不构成跨用户 fallback
-授权；也不构成项目 blocker 或替代 Role 授权，必须保留原 Session，用户发送“继续”后续跑原任务。任何
-Role 都只使用其当前 Linux 用户自己的环境并具备所需权限，不借用或混用其他用户环境。
+HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名或有效 UID 为 `root`，也不要求后续 Role
+沿用某个用户账号。新建、恢复、替换或 handoff Reviewer/PM/Worker 时，只核对该 Role 使用其当前 Linux
+用户自己的环境并具备所需权限，不借用或混用其他用户环境。
 
 索引目标只在当前任务相关、摘要不足、追溯明确证据或解决事实冲突时精确读取；禁止默认通读历史、
-`docs/` 或 545 个 active Function。启动后的 Role/Session、职责、并发和交付规则统一以
+`docs/` 或全部 Function。启动后的 Role/Session、职责、并发和交付规则统一以
 [`core/DELIVERY.md`](core/DELIVERY.md) 为准，GitHub 生命周期以 [`core/GITHUB.md`](core/GITHUB.md) 为准。
 
 ## 权威顺序
@@ -50,11 +38,10 @@ Role 都只使用其当前 Linux 用户自己的环境并具备所需权限，�
 `STATUS.md` 和历史快照只提供最近观察。fresh 客观事实用于修正过时状态，不得反向改写用户产品裁决或
 以“代码目前如此”为由发明产品合同。
 
-`source/planning_v2.0/` 中旧的 Role、PM、路径 ownership、合并和并发规则不执行；其中仍有效的产品与
-函数细节必须经 current canonical 或 fresh 代码事实确认后使用。
+旧规划中被替代的 Role、PM、路径 ownership、合并、并发及产品合同已删除；有效细节集中到当前产品、字段与函数合同，不保留另一套旧执行入口。
 
-当前有效含义见 [`user/USER_REQUIREMENTS.md`](user/USER_REQUIREMENTS.md)；只有需要历史证据时才进入
-[`user/USER_DIALOGUE.md`](user/USER_DIALOGUE.md) 和 [`archive/README.md`](archive/README.md)。
+详细保存与读取规则见 [`archive/README.md`](archive/README.md)；当前有效完整含义见
+[`user/USER_REQUIREMENTS.md`](user/USER_REQUIREMENTS.md)。
 
 ## 角色路由
 
@@ -73,15 +60,12 @@ Reviewer 不是长期审批层，也不是每个 PM 的第二角色。PM 自己�
   `USER_DIALOGUE.md` 只索引按需读取的原始对话数据。
 - `core/`：当前产品、架构、开发划分、Reference 和状态；带日期的 Reviewer 报告按 archive 索引读取。
 - `routes/`：角色入口。
-- `pm/`：18 个领域工作包；在 `pm/` 目录中，每个 PM 默认只读自己的 README。
-  `workers/` 下已收口的任务文件只是实现证据，其中旧启动提示、状态和流程不再执行；新任务只认本入口。
-- `catalog/`：545 个 active Function ID、调用关系、PM ownership 和 Reference Manifest，供 Reviewer/PM 按需查询。
-- `source/planning_v2.0/`：旧规划中仍有查阅价值的产品和函数细节，不是执行规则，不进入默认上下文。
-- `archive/`：已经落实但仍需追溯当时裁决或证据的历史；完全作废且无追溯价值的内容直接删除。需要历史
-  时才通过 [`archive/README.md`](archive/README.md) 精确查找，任何 Role 都不得在默认 intake 中读取。
+- `pm/`：18 个领域工作包；每个 PM 默认只读自己的 README。
+- `catalog/`：当前 Function ID、完整合同、API/命令、调用关系、PM ownership 和 Reference Manifest，供 Reviewer/PM 按需查询。
+- `source/README.md`：旧规划迁移导航；有效字段进入 `core/CONFIG_FIELDS.md`，有效函数合同进入 `catalog/FUNCTION_CONTRACTS.md`，失效旧规划已删除。
+- `archive/`：非默认历史与原始证据库，内容不等于全部失效；通过
+  [`archive/README.md`](archive/README.md) 按需精确追溯，任何 Role 都不得在默认 intake 中通读。
 - 根目录 `reference_projects/`：外部参考源码；不是 XUI 产品代码，也不提交到 XUI Git。
-
-项目 Markdown 文档统一放在 `docs/`（仓库平台要求的根目录文件除外）；根目录不新建第二套项目文档入口。
 
 ## 当前状态
 
@@ -91,21 +75,25 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
 
 ## 文档与实现约定
 
-1. 用户重要要求在同一轮增量合并到 `user/USER_REQUIREMENTS.md`；产品行为和动态状态分别只更新其 owning
-   canonical，不在多个 current 文件大段复制。原始表达由 `USER_DIALOGUE.md` 路由到历史数据，任何 Role
-   不默认通读原始对话。
-2. 所有 Role 都按 [`core/DELIVERY.md`](core/DELIVERY.md#文档责任) 的唯一共同流程整理自己 ownership 和
-   允许路径内的文档；本入口不复制步骤或各 Role 的收口标准。
+1. 用户重要要求在同一轮增量合并到 `user/USER_REQUIREMENTS.md` 并同步 Supervisor 摘要和真实状态；
+   原始表达只进入 `USER_DIALOGUE.md` 索引指向的历史数据。任何 Role 不默认通读原始对话。
+2. 所有 Role 都对文档整理负责：在自己的 ownership 和允许路径内维护 current、route/index、历史迁移与
+   交接；发现跨 ownership 问题时提交精确位置和所需修改给 owning Role，不得静默忽略，也不得借文档
+   责任扩大修改权限。具体分工见 [`core/DELIVERY.md`](core/DELIVERY.md#文档与完成责任)，归档语义只认
+   [`archive/README.md`](archive/README.md#维护规则)。
 3. Supervisor 创建 Reviewer/PM、PM 创建 Worker 时，必须显式提醒下级承担文档整理责任和上述正式 Role
    多用户环境要求；启动提示清单
-   统一按 [`core/DELIVERY.md`](core/DELIVERY.md#模型session-与工作区) 执行，不在各入口重复定义。
+   统一按 [`core/DELIVERY.md`](core/DELIVERY.md#role-模型与-session-生命周期) 执行，不在各入口重复定义。
 4. 文档说明是主要协作机制，不设置脚本式硬 gate；工具只能作为可选便利，不能替代模型判断。
 5. Reference 按具体功能问题使用，不为每个 PM 机械分配仓库，也不一次性拉取全部源码。
 6. 测试采用证明当前明确功能的最小、最简集合，不做与功能无关的测试、覆盖率工程或形式 Gate。安全仅保留直接影响功能开发与正确性的最低边界：凭据不泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复；其余安全、攻击防御、合规和审计专项一律不做。代码必须以最少且清晰的实现保持主业务链路自洽、调用正确、数据闭环；禁止无需求抽象、配置、扩展机制和过度防御。
-7. 用户的重要新增或纠正必须同轮保全原始表达，并把有效含义同步到唯一 owning canonical；Reminder 只留
-   短消费点，不再复制要求或状态正文。禁止每轮重读全部原始对话后再做全量分离。
+7. 无效、过时、错误和冗余文档内容直接删除，不仅标记后保留；用户原文与仍有用的技术证据保留。用户的重要新增或纠正必须同轮保全原始表达，并增量同步主题压缩要求、Supervisor 摘要和真实状态；
+   禁止每轮重读全部原始对话后再做全量分离。
 8. current 文档缺失、冲突、歧义或与 fresh 事实不一致时，不自行补造产品含义；按
    Worker → PM → Supervisor 或 Reviewer → Supervisor 上报，由 Supervisor 向用户确认关键业务裁决。
+9. 仅当用户明确启用 Zcode 工作时，才读取并执行
+   [`core/ZCODE_COLLABORATION.md`](core/ZCODE_COLLABORATION.md)；本入口不复制其协议。
+
 ## Codex 启动语句
 
 ```text

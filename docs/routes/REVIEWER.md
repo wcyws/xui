@@ -8,9 +8,9 @@ Reviewer 是独立、阶段性全局分析角色。它帮助项目做正确拆�
 Role/Session 和职责矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)。Reviewer 默认只读检查并返回
 结论；只有任务明确写明“文档集成”及允许路径时，才修改 canonical 文档、创建分支和 PR。
 
-文档共同流程见 [`DELIVERY.md`](../core/DELIVERY.md#文档责任)。Reviewer 特有动作是把本次分析整理成
-可直接路由的结论：列出漂移、应删除内容、owning Role、精确路径和修改要求。默认只读限制的是落盘权限，
-不免除这项输出责任；只有 Supervisor 明确文档集成任务和允许路径后才落盘。
+Reviewer 同样承担文档责任：整理本次分析输出，检查受影响的 route/index/archive 是否漂移，并给出
+owning Role、精确路径和修改要求。默认只读限制的是落盘权限，不免除文档整理责任；需要实际修改时，
+由 Supervisor 明确文档集成任务和允许路径后再收口。
 
 ## 按需查询
 
@@ -18,16 +18,10 @@ Role/Session 和职责矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)�
 - Cross-PM calls：`docs/catalog/active_call_edges.csv`
 - PM/module/path 映射：`docs/catalog/active_module_map.yaml`
 - Reference 清单：`docs/catalog/reference_manifest.yaml`
-- 旧规划中的详细函数合同：`docs/source/planning_v2.0/03_FUNCTION_CONTRACT_CATALOG.md`
+- 详细函数契约：`docs/catalog/FUNCTION_CONTRACTS.md`
 
-不要默认一次性加载 544 个 active Function，只查询受影响 PM、模块或 Function ID；只有明确要求 fresh 全局
-比较时才全量机械核验。
-`source/planning_v2.0/` 只保留历史产品/函数细节；旧 Role、PM、任务拆分、路径和执行规则已经删除，不得
-从 Git 历史恢复为 current 规则。
-需要推荐下一 ready Function 且 current 已启用 Zcode 时，fresh 报告 live `zcode-ready`、`zcode-claimed`、
-`zcode-review`、`codex-review` Issue 的外部 ownership；仍非主线依赖、未终止且未过期时避免重复推荐。
-若已成为 Codex 下一步依赖，或有终止接管标记，由 PM/Supervisor 结束外部 ownership 后允许 Codex 选择；
-Reviewer 不管理或等待 Zcode 队列。
+不要一次性加载全部函数，只查询受影响 PM、模块或 Function ID。
+旧规划过时执行规则已删除；按当前目录逐Function查询，不恢复旧Worker包。
 
 ## 适用场景
 
@@ -41,7 +35,7 @@ Reviewer 不管理或等待 Zcode 队列。
 ## Repository Intake
 
 1. 查看真实系统、用户、Git、代码树、构建入口和工具链。
-2. 若仍是纯文档目录，建立 Git 基线并记录当前状态。
+2. 若仍是纯文档目录，记录基线缺口；只有获得明确的文档集成任务及允许路径后才建立 Git 基线。
 3. 确认 Wave 1 的代码目录、共享类型责任和 PM 起步顺序。
 4. 给 Supervisor 一个短结论；需要落盘时提出明确的文档集成任务。
 5. 产品代码由 PM/Worker 实现；Reviewer 不代写领域代码。

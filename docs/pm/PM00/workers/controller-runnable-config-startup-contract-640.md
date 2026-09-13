@@ -1,21 +1,5 @@
 # PM00 contract — runnable Controller configuration/startup (#640)
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
-## Identity and evidence baseline
-
-- PM tracking: [#17](https://github.com/wcyws/xui/issues/17)
-- Contract Issue: [#640](https://github.com/wcyws/xui/issues/640)
-- Contract PR: [#641](https://github.com/wcyws/xui/pull/641)
-- Branch: `codex/pm00-runnable-controller-contract-640`
-- Baseline: `2a7b0e7017f44f6a2063eacfa7e550d18d4cee93`
-- Function scope: C00-F01 plus the minimum C00-F05/C00-F06 process composition needed for a runnable Controller.
-- This task freezes the contract only. It creates no Worker and changes no product code.
-
-Fresh `main` already contains real DB open/migrations, `SecretCodec`, `BuildController`, `BuildRouter`, the Dashboard
-read-side `503 UNAVAILABLE` path, a production REST-default SPA, and the concrete bounded `NetHTTPServer`. It has no
-`cmd/xpanel-controller`, config loader, HTTPS server, embedded-SPA provider, or final startup composition.
-
 ## Already-decided product behavior
 
 - HTTP and HTTPS are independently enabled; either or both may run, but at least one must be enabled. Defaults are HTTP
@@ -156,15 +140,3 @@ blocking `StartController` plus caller-owned signal cancellation is the minimal 
 
 No full matrix, coverage target, security suite, retry test, sing-box test, or low-probability fallback is part of this
 contract.
-
-## Current catalog discrepancy and handoff
-
-`docs/catalog/active_function_ownership.csv` still describes C00-F05 as “任一组件失败终止启动” and C00-F06 as a
-separate `ShutdownController(ctx)` that closes DB. Current product rulings and merged #620/#632 instead make polling
-optional, keep DB caller-owned, and put bounded shutdown behind context cancellation in the blocking server lifecycle.
-PM00 cannot edit the catalog in this task. The catalog owner should update only those C00-F05/C00-F06 input/output,
-error/test and direct-edge cells to match this contract; Function IDs, points, and PM00 ownership do not change.
-
-No unresolved user product decision remains: each enabled bind address is deployment-explicit, HTTPS uses explicit PEM
-file input, and all other choices above are narrow implementation wire decisions. A minimal implementation Worker becomes
-eligible only after this contract PR reaches `main` and Supervisor separately authorizes creation.

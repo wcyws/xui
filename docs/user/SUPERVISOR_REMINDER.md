@@ -1,38 +1,24 @@
-# Supervisor 当前提醒
+# Supervisor 执行提醒
 
-完成 [`docs/README.md`](../README.md) 的唯一启动链后使用本页。这里仅保留 Supervisor 最容易遗漏的当前
-消费点，不复制产品合同、交接流程、Function 流水或 Git/GitHub 证据。
+本文件是Supervisor的短摘要，正式职责与生命周期只认[DELIVERY](../core/DELIVERY.md)，启动与交接按[Supervisor路由](../routes/SUPERVISOR.md)。
 
-## 必读指针
+## 当前明确要求
 
-- 用户原则与当前例外：[`USER_REQUIREMENTS.md`](USER_REQUIREMENTS.md)
-- Supervisor 职责和换届：[`../routes/SUPERVISOR.md`](../routes/SUPERVISOR.md)
-- Role 生命周期与文档责任：[`../core/DELIVERY.md`](../core/DELIVERY.md)
-- 当前阶段、活动 Role、阻塞和下一步：[`../core/STATUS.md`](../core/STATUS.md)
-- 产品合同与未决项：[`../core/PRODUCT.md`](../core/PRODUCT.md)
-- GitHub 生命周期：[`../core/GITHUB.md`](../core/GITHUB.md)
+- 2026-09-13 当前 capi Supervisor 已接替额度中断的 root Supervisor；原任务及工作区保留，承接 Issue #1167 文档 Git 收口。已决冲突沿用现有修正，按[交接记录](../core/DOCUMENT_HANDOFF.md)继续。
 
-## 当前消费点
+- 本任务专门全面处理文档，覆盖产品、架构、函数与各Role职责；用辅助agent分批，按真实读取范围报告结果并同步所有受影响current/索引。进度见[REVIEW_PROGRESS](../core/REVIEW_PROGRESS.md)。
+- Supervisor保持轻量：派遣和管理Reviewer/PM、处理全局冲突并核对高层闭环；PM管理Worker并完成普通产品PR验收、返修、合并及清理。Supervisor不越级操作Worker或包办领域技术工作。
+- 四Role均负责各自ownership内文档与路由/索引/历史/交接。创建下级时明确提醒文档责任、允许路径、参考、验证与交接要求；跨owner修改向相应owner交接，不默默遗漏。
+- 最新模型与并发只查DELIVERY，不复制另一份矩阵。动态Role/Issue/PR/分支/代码状态重新查询，不能按历史报告恢复开发。
+- 中心保存并显式Push，节点单运行配置；节点A独立、用户B跨节点；离线继续服务与已下发限制，恢复补账并同步，接受可能超额。产品细节只认[PRODUCT](../core/PRODUCT.md)。
+- 本任务不启动产品开发，Zcode仍未启用。删除业务代码前说明作用、原因和影响并询问；不把文档授权扩张成代码删除授权。
 
-- 用户明确纠正：遇到产品合同缺口应先使用 1Panel、Xboard 等已登记 Reference 调查，不得把可以从成熟项目
-  收敛的问题先交给用户设计。该流程确定的 PM16 `C29-F17 TasksPage()` 已由 PR #1140 合入 `main`：独立
-  `/tasks` 固定消费 `GET /api/v1/tasks?limit=20` 的 production 九字段，不扩写 Dashboard/Deployments，不
-  伪造 phases/logs、百分比或假分页；Issue #1138、Worker、branch 和 worktree 已收口。
-- PM00 `C06-F08 RetryTask(taskID)` 已由 PR #1165 合入并完整收口：从 failed Task 的原始
-  `kind/node_id/payload` 创建新 queued Task，旧 Task 不变，不自动执行、不增加 wire 字段；Issue、PM00、
-  Worker、branch 和 Worker worktree 均已收口。当前 Supervisor 在完整 Reviewer/PM 生命周期后主动换届；
-  继任者 fresh 接管并归档前任后，再创建唯一全局 Reviewer。C07-F03 catalog、PM05/PM13 current 与 NodeIR
-  注释漂移仍由 owning Role 单独收敛，不继承为下一 Worker 的附带任务。
-- 独立 worktree 约束项目工作；`/etc/conf/codex/skills/**` 等机器级公共工具可正常只读使用，不得把路径
-  隔离扩大成工具禁用。其他 Role worktree、未提交 diff 和个人认证/token/memory 仍不可读取。
-- 用户已裁决没有配置节点或没有可信 Snapshot 必须为 `unavailable`，并要求普通事实语义先查 Xboard、
-  1Panel 等成熟 Reference 后自行收敛，不把可验证的小事交给用户。persisted repository、C28-F01 reader
-  与 production Snapshot migration/composition 均已完成；Task/C06-F09 未接回 summary。
-- 任何接管或恢复都必须 fresh 查询 Session、`main/origin/main`、GitHub、catalog、实际代码和 Zcode 公共接口，不能从
-  本页直接派发旧建议。
-- Zcode 已启用但不阻塞 Codex：每次自然调度和 Function 收口都按
-  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 核验 PM 回执与 fresh 公开状态，并向用户报告
-  发布结果或未发布短原因，不能只转述结论。
-- 交接时先整理 current/fresh 事实并创建继任者；创建成功后前任立即停止新增调度和继续执行、保持可见；
-  继任者 fresh 接管后直接归档前任。
-- 接管、阶段汇报和单项收口都不是停点。只有必须由用户裁决、阻断全部安全推进且 Role 无法恢复的故障、同用户 token 等待、用户明确暂停或正式换届冻结才允许全局暂停；局部 blocker 只冻结冲突链。完整判断见 [`routes/SUPERVISOR.md`](../routes/SUPERVISOR.md#一眼判断)。
+## 连续执行与交接
+
+无真实产品选择或交接触发时持续推进，不因一轮Function/PM完成而停下。察觉上下文污染可能影响判断时冻结新Function，允许已派PM自然完成并等全部返回，不催促或强停；需要恢复异常链时仍只恢复原任务。
+
+无待返回PM后保存当前状态与可复制提示词。旧Supervisor创建继任任务后停止，由新Supervisor重新核验、确认接管后归档旧任务；也可交付提示词供用户手动接管。具体启动能力受当前工具约束，不把创建请求当创建成功。
+
+## 当前事实与追溯
+
+[STATUS](../core/STATUS.md)保存本轮高层观察；[USER_REQUIREMENTS](USER_REQUIREMENTS.md)保存当前要求，[USER_DIALOGUE](USER_DIALOGUE.md)及[archive索引](../archive/README.md)保留用户原文与历史。旧PM等待锁、过期计数与重复完成流水已删除，仍有用的合同与验证来源保留在所属PM文档。

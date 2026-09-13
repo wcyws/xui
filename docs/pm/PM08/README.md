@@ -1,14 +1,144 @@
-# PM08 — Node Xray, Slots & Deployment Apply
+# PM08 — Node Core Runtime & Deployment Apply
 
-- 范围：34 Functions / 110 Points；tracking [#41](https://github.com/wcyws/xui/issues/41)。
-- 负责：`internal/node/xray`、`slots`、`deploy`、deployment IPC、slot state/migrations。
-- 不负责：Controller 部署编排、Draft、TrafficPolicy 定义和 `internal/contracts/bundle`。
+- 建议波次：Wave 2
+- 范围规模：29 个 Function ID / 97 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## Current
+## 文档责任与恢复入口
 
-- Active task/Worker：无。N08-F04 full `TrafficPolicyDocument` apply correction 已由 [#824](https://github.com/wcyws/xui/pull/824) 合入；证据见 [`workers/n08-f04-apply-policy-document.md`](workers/n08-f04-apply-policy-document.md)。
-- 当前消费链：PM07 opaque `TrafficPolicy()` → PM10 strict decode/validate → N03-F23 exact-once replacement；三种 mode 和三类 identity maps 原样传递。无效输入零 store call，失败保持旧 policy 且不清 usage/counters。
-- N03-F06、N07-F01、N02-F10、N08-F01/F02/F03/F04 已交付；N02-F09 outer caller 仍未实现，因此不能声称 deployment pipeline 用户可达。
-- 不自动启动 N02-F09、C23-F09、N05-F01 或其他 Function；下一项须 fresh 核对 ready leaf 和 ownership。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-完成的 lifecycle、旧 mode-only 基线和测试流水只查 Worker、Git 与 GitHub。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
+
+## 任务目标
+
+实现节点Core进程、单运行配置状态、Bundle检查/应用与deployment IPC。
+
+## 边界
+
+**负责：**
+- `internal/node/xray`
+- `internal/node/slots`
+- `internal/node/deploy`
+- `internal/node/ipc/deployment`
+- `internal/node/state/slots`
+- `migrations/node/slots`
+
+**不负责：**
+- Controller 侧部署编排
+- 业务 Draft 编辑
+- 流量配额策略
+- `internal/contracts/bundle` 的落盘或维护
+
+## 输入与交付
+
+**主要输入：**
+- PM01 node platform/state core
+- PM05 IR types
+- PM06 compiler output contract
+- PM07 落盘的最小 Bundle `manifest/apply-result` contract
+
+**主要交付：**
+- 实现节点Core进程、单运行配置状态、Bundle检查/应用与deployment IPC。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **运行配置状态** — N03-F07, N03-F08
+2. **Xray 进程控制** — N04-F01, N04-F02, N04-F03, N04-F04, N04-F05, N04-F06, N04-F07, N04-F08, N04-F09, N04-F10, N04-F11
+3. **单配置应用生命周期** — N07-F01, N07-F02, N07-F03, N07-F04, N07-F07, N07-F08
+4. **Bundle Apply 与恢复** — N08-F01, N08-F02, N08-F03, N08-F04, N08-F05, N08-F06, N08-F07, N08-F08
+5. **Deployment IPC handlers** — N02-F09, N02-F10
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| N02 | 2 | N02-F09, N02-F10 |
+| N03 | 2 | N03-F07, N03-F08 |
+| N04 | 11 | N04-F01, N04-F02, N04-F03, N04-F04, N04-F05, N04-F06, N04-F07, N04-F08, N04-F09, N04-F10, N04-F11 |
+| N07 | 6 | N07-F01, N07-F02, N07-F03, N07-F04, N07-F07, N07-F08 |
+| N08 | 8 | N08-F01, N08-F02, N08-F03, N08-F04, N08-F05, N08-F06, N08-F07, N08-F08 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM01 node platform/state core
+- PM05 IR types
+- PM06 compiler output contract
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## 分阶段依赖说明
+
+- 运行配置状态、Core process wrapper和基础应用状态可以在 PM01 的 Node core 完成后开始。
+- PM08 是共享 Bundle contract 的评审方和消费者；在 N08 Bundle Apply 开始前评审 PM07 提供的最小 contract，但不在自己的路径复制或另建 Bundle 类型。
+- Bundle Apply、manifest校验和运行结果确认必须等待 PM07 最小 Bundle contract，并接 PM06 的 compiler output；不需要等待整个 PM06 或 PM07 Wave 3 编排完成。
+## Reference 提示
+
+本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Xray 进程/Stats/API | `XTLS/Xray-core` | 配置测试、运行和统计 |
+| Node 安装布局 | `XTLS/Xray-install` | service和目录；不采用旧双Slot管理 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `N04-F01` — `TestConfig(binary, configPath)`
+2. `N03-F07` — `RunningConfigRepo.Get()`
+3. `N03-F08` — `RunningConfigRepo.Upsert(state)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
+- `N08-F06 ApplyBundle(path)`是明确Apply主入口，串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
+- 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
+- 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
+- PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。旧slots路径暂保留现有ownership用于后续代码迁移，不保留A/B产品流程。
+
+## 当前状态
+
+已交付TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs及Bundle inspect/target基础。现有BundleTargetValidator检查Slot A/B是旧实现事实，需按上方单配置合同迁移；完整应用、限制重施加和IPC编排尚不能据这些leaf宣称完成。运行接口与最小证明按 [Worker记录](#接口与任务证据)定向读取。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM08/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [N04-F01-test-config](workers/N04-F01-test-config.md)
+  - [n04-f03-stop-active](workers/n04-f03-stop-active.md)
+  - [n04-f04-restart-active](workers/n04-f04-restart-active.md)
+  - [n04-f05-get-runtime-status](workers/n04-f05-get-runtime-status.md)
+  - [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
+  - [n04-f11-read-recent-logs](workers/n04-f11-read-recent-logs.md)
+  - [n08-f01-inspect-bundle](workers/n08-f01-inspect-bundle.md)
+  - [n08-f02-validate-bundle-target](workers/n08-f02-validate-bundle-target.md)

@@ -1,17 +1,5 @@
 # PM02 C01-F61 real SQLite `RESTRICT` classifier review (2026-08-11)
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
-## Reviewer output
-
-- 检查范围：clean `origin/main@5f3554ab4c6193e3ec7a30ab6820f34b66b31697`、production `OpenControllerDB` / `RunControllerMigrations`、credentials/nodes 2001/2002 migrations、既有 `CredentialRepo.Delete` 与 focused tests、modernc.org/sqlite v1.54.0 `Error` API及其生成的 SQLite constants/source、issue [#145](https://github.com/wcyws/xui/issues/145) / tracking [#38](https://github.com/wcyws/xui/issues/38)。未读取 Worker diff、测试输出或提交。
-- 结论：issue #145 冻结的 extended code `787` 不符合当前真实主链。immediate `ON DELETE RESTRICT` 被 SQLite 编译成内部 trigger，其 `RAISE(ABORT, 'FOREIGN KEY constraint failed')` 经 modernc v1.54.0 返回 `*sqlite.Error`、`Code()==1811`、message `constraint failed: FOREIGN KEY constraint failed (1811)`。
-- PM/Wave 建议：本合同合入后，Supervisor自行裁决PM lifecycle，PM自行裁决Worker lifecycle；恢复后的C01-F61链只修正classifier与focused Delete evidence，不启动C04-F03或下一Function。
-- 接口或路径决定：repository 将且仅将符合下述 exact predicate 的 delete cause 映射为 generic `CodeConflict`；C04-F03 后续再把该稳定 repository code 映射为 `CREDENTIAL_IN_USE`。
-- Reference 动作：未使用外部 Reference。pinned module cache内的 modernc public API、generated SQLite constants/source和 live production behavior已足以裁决。
-- 真实阻塞：本 Reviewer 文档合入前，Worker仍受错误 `787` 合同阻塞；C04-F03继续 blocked。
-- 下一步：Supervisor fixed-head检查并合并sole Reviewer PR [#151](https://github.com/wcyws/xui/pull/151)；Reviewer只报告terminal Session证据，不代替Supervisor恢复PM或代替PM恢复Worker。
-
 ## Root cause and constants
 
 modernc v1.54.0 的 public `*sqlite.Error.Code()` 返回 SQLite result code。其 pinned generated constants为：
@@ -67,10 +55,3 @@ missing_rows=0 caller_db_usable=true
 ## Explicit exclusions
 
 本Reviewer不改产品代码、tests、schema、migrations、go.mod/go.sum、catalog/source或其他PM文档；不读取/提交/测试/覆盖Worker dirty实现；不创建或联系Worker；不实现C04-F03/C02-F75，不merge、不启动下一Function，不运行broad gates。
-
-## Ready handoff
-
-- Reviewer issue：[#150](https://github.com/wcyws/xui/issues/150)。
-- Sole Ready PR：[#151](https://github.com/wcyws/xui/pull/151)，branch `codex/reviewer-c01-f61-sqlite-restrict-contract`。
-- Session Ready evidence：Reviewer intake时PM02/Worker均显示active；terminal recheck两者均显示idle，按项目规则不计Active。该状态只交由Supervisor处理PM lifecycle、PM处理Worker lifecycle。
-- Reviewer在terminal exact head完成diff/path/remote/PR一致性核验后退出；不自行merge。

@@ -1,0 +1,8551 @@
+# 当前 Function 合同
+
+本文件覆盖当前534个Function。与active CSV共用相同字段与调用源；修改具体合同须同步CSV与调用图，PM责任及路径以active_module_map为准。此处描述目标行为，不能作为代码已实现或运行验收证据。
+
+职责保留原Function有效的产品细节；旧手工槽流程、旧治理指令、固定测试数量已移除。退役追溯只见retired_function_ownership的ID映射。详细协议字段仍按现行产品字段事实及目标Core版本定向核对，不以本函数级表替代协议schema。
+
+共通前提：调用方提供本Function实际需要的依赖与明确输入；纯模型不要求Controller运行，Node操作需要对应本地资源。共通后置条件：返回值必须反映真实副作用；未完成/unknown不能写成完成。测试只选择证明本次明确功能的最小集合；不要求固定测试种类/数量。HTTP及命令链见[API_COMMANDS](API_COMMANDS.md)。
+
+
+## C00-F01 — `LoadControllerConfig(path, env)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 读取监听地址、DB 路径、SSH 超时、轮询周期、工作目录。 |
+| Input | 配置路径、环境变量 |
+| Output | ControllerConfig |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 日志 APP_CONFIG_LOADED；缺少字段使用默认值 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F02 — `OpenControllerDB(cfg)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 打开 SQLite，设置 WAL、busy timeout。 |
+| Input | ControllerConfig |
+| Output | *sql.DB (WAL, busy_timeout, foreign_keys=ON per pooled connection) |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | C01-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | APP_DB_OPEN；失败返回 DB_OPEN_FAILED |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F03 — `RunControllerMigrations(db)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 按版本执行 schema migration。 |
+| Input | *sql.DB |
+| Output | MigrationReport |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | C01-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | APP_DB_MIGRATION_START/DONE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F04 — `BuildController(deps)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 显式依赖注入并注册模块。 |
+| Input | 已迁移 DB、SecretCodec、SPA handler、HTTPServer、NodePollingScheduler |
+| Output | *Controller |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F05 — `StartController(ctx, controller)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 启动真实HTTP/HTTPS与可选后台能力；后台read-side缺失不阻止主listener。 |
+| Input | caller-owned context、*Controller（HTTP/HTTPS coordinator；polling optional） |
+| Output | error（阻塞至 context cancellation 或 listener hard failure） |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | C02-F01;C22-F01;C06-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | APP_START；polling 缺失或初始化失败仅记录 APP_COMPONENT_UNAVAILABLE 且不阻断 listener；listener hard failure 取消 sibling 并保留 cause |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F06 — `Controller context cancellation and bounded shutdown`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 停止接单并有界shutdown；DB由调用方关闭。 |
+| Input | StartController 的 caller-owned context cancellation |
+| Output | error（等待 HTTP/HTTPS coordinator bounded exit；DB 由 command 在返回后关闭） |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | APP_SHUTDOWN；不关闭 caller-owned DB/codec/SPA/reader/scheduler/certificate |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F07 — `GetBuildInfo()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 返回版本、commit、构建时间、schema 版本。 |
+| Input | 无 |
+| Output | BuildInfo |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 供 UI About/Debug 页使用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C00-F08 — `WireCredentialInvalidation(credentialEvents, sshPool)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | orchestrator / 3 |
+| Responsibility | Register PM-owned callback that closes cached node connections when a credential changes. |
+| Input | event source/SSH pool |
+| Output | unsubscribe func |
+| Caller / actor | process entrypoint / container lifecycle |
+| Calls | C05-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | APP_WIRE_CREDENTIAL_INVALIDATION |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F01 — `Migrate(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 创建/升级表和索引。 |
+| Input | DB |
+| Output | MigrationReport |
+| Caller / actor | C00-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 每条 migration 独立编号 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F02 — `WithTx(ctx, fn)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 提交或回滚。 |
+| Input | 事务函数 |
+| Output | error |
+| Caller / actor | Controller services through repository interfaces |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 日志 tx_id 与耗时 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F03 — `BackupControllerDB(dest)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 生成一致性 SQLite 备份。 |
+| Input | 目标文件 |
+| Output | BackupInfo |
+| Caller / actor | C27-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | DB_BACKUP_DONE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F04 — `RestoreControllerDB(src)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 8 |
+| Responsibility | 停止写入后替换 DB 并重新打开。 |
+| Input | 备份文件 |
+| Output | RestoreReport |
+| Caller / actor | C27-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 失败不替换当前 DB |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F05 — `Health(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 执行轻量读写检查。 |
+| Input | 无 |
+| Output | DBHealth |
+| Caller / actor | C00-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 供 Dashboard |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F06 — `NodeRepo.Create(ctx, node)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 插入节点记录。 |
+| Input | Node{ID,Alias,Host,SSHPort,CredentialID} |
+| Output | Node{ID,Alias,Host,SSHPort,CredentialID,CreatedAt,UpdatedAt} |
+| Caller / actor | C03-F01;C03-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F07 — `NodeRepo.Get(ctx, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 读取节点记录。 |
+| Input | node_id |
+| Output | Node |
+| Caller / actor | C03-F02;C03-F04;C03-F09;C05-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F08 — `NodeRepo.Update(ctx, node)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 更新节点记录。 |
+| Input | Node |
+| Output | Node |
+| Caller / actor | C03-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_REPO_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F09 — `NodeRepo.Delete(ctx, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 删除节点记录。 |
+| Input | node_id |
+| Output | error |
+| Caller / actor | C03-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_REPO_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F10 — `NodeRepo.List(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 查询节点列表。 |
+| Input | NodeFilter |
+| Output | []Node |
+| Caller / actor | C03-F05;C22-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F11 — `ClientRepo.Create(ctx, client)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 插入全局客户端。 |
+| Input | GlobalClient |
+| Output | GlobalClient |
+| Caller / actor | C09-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F12 — `ClientRepo.Get(ctx, clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 读取客户端。 |
+| Input | client_id |
+| Output | GlobalClient |
+| Caller / actor | C09-F02;C09-F08;C09-F11 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F13 — `ClientRepo.Update(ctx, client)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 更新客户端身份。 |
+| Input | GlobalClient |
+| Output | GlobalClient |
+| Caller / actor | C09-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_REPO_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F14 — `ClientRepo.Delete(ctx, clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 删除客户端及受控关联。 |
+| Input | client_id |
+| Output | error |
+| Caller / actor | C09-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_REPO_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F15 — `ClientRepo.List(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 查询客户端。 |
+| Input | ClientFilter |
+| Output | []GlobalClient |
+| Caller / actor | C09-F12 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F16 — `ClientRepo.UpsertBinding(ctx, binding)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 写入节点客户端绑定。 |
+| Input | NodeClientBinding |
+| Output | NodeClientBinding |
+| Caller / actor | C09-F04;C09-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | BINDING_REPO_UPSERT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F17 — `ClientRepo.GetBinding(ctx, nodeID, clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 读取节点用户绑定，不读取或保存PM10独立额度策略。 |
+| Input | node_id/client_id |
+| Output | NodeClientBinding |
+| Caller / actor | C09-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | BINDING_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F18 — `ClientRepo.ListBindingsByNode(ctx, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 查询节点客户端绑定。 |
+| Input | node_id |
+| Output | []NodeClientBinding |
+| Caller / actor | C09-F08 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | BINDING_REPO_LIST_NODE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F19 — `ClientRepo.ListBindingsByClient(ctx, clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 查询客户端节点绑定。 |
+| Input | client_id |
+| Output | []NodeClientBinding |
+| Caller / actor | C09-F03;C09-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | BINDING_REPO_LIST_CLIENT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F20 — `ClientRepo.DeleteBinding(ctx, nodeID, clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | 删除节点绑定。 |
+| Input | node_id/client_id |
+| Output | error |
+| Caller / actor | C09-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | BINDING_REPO_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F21 — `DraftRepo.GetOrCreate(ctx, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | repository / 2 |
+| Responsibility | 读取或创建 Draft。 |
+| Input | node_id |
+| Output | NodeDraft |
+| Caller / actor | C10-F01;C10-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | DRAFT_REPO_GET_OR_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F22 — `DraftRepo.Save(ctx, draft)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | repository / 2 |
+| Responsibility | 保存可变 Draft。 |
+| Input | NodeDraft |
+| Output | NodeDraft |
+| Caller / actor | C10-F02;C10-F03;C10-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | DRAFT_REPO_SAVE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F23 — `DraftRepo.CreateRevision(ctx, revision)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | repository / 2 |
+| Responsibility | 插入不可变 Revision。 |
+| Input | NodeRevision |
+| Output | NodeRevision |
+| Caller / actor | C10-F08 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | REVISION_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F24 — `DraftRepo.GetRevision(ctx, revisionID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | repository / 2 |
+| Responsibility | 读取 Revision。 |
+| Input | revision_id |
+| Output | NodeRevision |
+| Caller / actor | C10-F07;C10-F09;C19-F07;C19-F08;C24-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | REVISION_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F25 — `DraftRepo.ListRevisions(ctx, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | repository / 2 |
+| Responsibility | 列出节点 Revision。 |
+| Input | node_id |
+| Output | []NodeRevision |
+| Caller / actor | C10-F11 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | REVISION_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F26 — `DraftRepo.SetAppliedRevision(ctx, nodeID, revisionID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | repository / 2 |
+| Responsibility | 更新中心观察到的应用版本。 |
+| Input | node_id/revision_id |
+| Output | error |
+| Caller / actor | C19-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | REVISION_REPO_SET_APPLIED |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F27 — `TaskRepo.Create(ctx, task)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 插入任务。 |
+| Input | Task |
+| Output | Task |
+| Caller / actor | C06-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F28 — `TaskRepo.Get(ctx, taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 读取任务。 |
+| Input | task_id |
+| Output | Task |
+| Caller / actor | C06-F03;C06-F07;C06-F08;C06-F10;C26-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F29 — `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 更新状态。 |
+| Input | 状态更新 |
+| Output | Task |
+| Caller / actor | C06-F03;C06-F04;C06-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_STATUS |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F30 — `TaskRepo.AppendLog(ctx, log)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 追加日志。 |
+| Input | TaskLog |
+| Output | sequence |
+| Caller / actor | C06-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_LOG |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F31 — `TaskRepo.ListLogs(ctx, taskID, after)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 重放日志。 |
+| Input | task_id/sequence |
+| Output | []TaskLog |
+| Caller / actor | C02-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_LIST_LOGS |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F32 — `TaskRepo.CreateArtifact(ctx, artifact)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 登记产物。 |
+| Input | Artifact |
+| Output | Artifact |
+| Caller / actor | C06-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_ARTIFACT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F33 — `TaskRepo.GetArtifact(ctx, artifactID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 读取产物元数据。 |
+| Input | artifact_id |
+| Output | Artifact |
+| Caller / actor | C02-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_GET_ARTIFACT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F34 — `TaskRepo.List(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | repository / 2 |
+| Responsibility | 查询任务。 |
+| Input | TaskFilter |
+| Output | []Task |
+| Caller / actor | C06-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F35 — `SnapshotRepo.UpsertLatest(ctx, snapshot)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 保存最新节点快照。 |
+| Input | NodeSnapshot |
+| Output | error |
+| Caller / actor | C22-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SNAPSHOT_REPO_UPSERT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F36 — `SnapshotRepo.GetLatest(ctx, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 读取最新快照。 |
+| Input | node_id |
+| Output | NodeSnapshot |
+| Caller / actor | C03-F04;C23-F04;C23-F10;C28-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SNAPSHOT_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F37 — `SnapshotRepo.InsertTrafficSample(ctx, sample)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 插入历史样本。 |
+| Input | TrafficSample |
+| Output | error |
+| Caller / actor | C22-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TRAFFIC_SAMPLE_INSERT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F38 — `SnapshotRepo.QueryTraffic(ctx, nodeID, range)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 按类型查询流量或系统历史样本；系统图表使用CPU/memory等明确字段。 |
+| Input | node_id/range |
+| Output | []TrafficSample |
+| Caller / actor | C22-F06;C22-F07;C28-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TRAFFIC_SAMPLE_QUERY |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F39 — `SnapshotRepo.DeleteBefore(ctx, cutoff)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 清理旧样本。 |
+| Input | 时间 |
+| Output | count |
+| Caller / actor | Controller services through repository interfaces |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SNAPSHOT_REPO_CLEAN |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F40 — `TemplateRepo.Create(ctx, template)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Insert template. |
+| Input | Template |
+| Output | Template |
+| Caller / actor | C08-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F41 — `TemplateRepo.Get(ctx, templateID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Read template. |
+| Input | template_id |
+| Output | Template |
+| Caller / actor | C08-F04;C08-F11 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F42 — `TemplateRepo.Update(ctx, template)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Create/update template version metadata. |
+| Input | Template |
+| Output | Template |
+| Caller / actor | C08-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_REPO_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F43 — `TemplateRepo.List(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | repository / 2 |
+| Responsibility | List templates. |
+| Input | TemplateFilter |
+| Output | []Template |
+| Caller / actor | C08-F10 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F44 — `TemplateRepo.Delete(ctx, templateID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Delete template. |
+| Input | template_id |
+| Output | error |
+| Caller / actor | C08-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_REPO_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F45 — `RelayRepo.Create(ctx, relay)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Insert relay. |
+| Input | RelayLink |
+| Output | RelayLink |
+| Caller / actor | C20-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F46 — `RelayRepo.Get(ctx, relayID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Read relay. |
+| Input | relay_id |
+| Output | RelayLink |
+| Caller / actor | C20-F12 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F47 — `RelayRepo.Update(ctx, relay)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Update relay. |
+| Input | RelayLink |
+| Output | RelayLink |
+| Caller / actor | C20-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_REPO_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F48 — `RelayRepo.List(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | repository / 2 |
+| Responsibility | List relays. |
+| Input | RelayFilter |
+| Output | []RelayLink |
+| Caller / actor | C20-F11 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F49 — `RelayRepo.Delete(ctx, relayID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | repository / 2 |
+| Responsibility | Delete relay. |
+| Input | relay_id |
+| Output | error |
+| Caller / actor | C20-F08 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_REPO_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F50 — `CloudflareRepo.CreateProvider(ctx, provider)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | Insert provider. |
+| Input | CloudflareProvider |
+| Output | CloudflareProvider |
+| Caller / actor | C21-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF_REPO_PROVIDER_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F51 — `CloudflareRepo.ListProviders(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | List providers. |
+| Input | none |
+| Output | []CloudflareProvider |
+| Caller / actor | C21-F12 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF_REPO_PROVIDER_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F52 — `CloudflareRepo.CreateHostname(ctx, hostname)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | Insert hostname. |
+| Input | Hostname |
+| Output | Hostname |
+| Caller / actor | C21-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF_REPO_HOSTNAME_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F53 — `CloudflareRepo.UpdateHostname(ctx, hostname)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | Update hostname. |
+| Input | Hostname |
+| Output | Hostname |
+| Caller / actor | C21-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF_REPO_HOSTNAME_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F54 — `CloudflareRepo.ListHostnames(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | List hostnames. |
+| Input | HostnameFilter |
+| Output | []Hostname |
+| Caller / actor | C21-F13 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF_REPO_HOSTNAME_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F55 — `CertificateRepo.CreateProfile(ctx, profile)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | Insert certificate profile. |
+| Input | CertificateProfile |
+| Output | CertificateProfile |
+| Caller / actor | C21-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CERT_REPO_PROFILE_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F56 — `CertificateRepo.ListProfiles(ctx, filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | List certificate profiles. |
+| Input | CertificateProfileFilter |
+| Output | []CertificateProfile |
+| Caller / actor | C21-F14 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CERT_REPO_PROFILE_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F57 — `CredentialRepo.Create(ctx, credential)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | Insert credential. |
+| Input | SSHCredential |
+| Output | SSHCredential |
+| Caller / actor | C04-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_REPO_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F58 — `CredentialRepo.Get(ctx, credentialID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | Read credential. |
+| Input | credential_id |
+| Output | SSHCredential |
+| Caller / actor | C04-F02;C04-F04;C04-F08 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F59 — `CredentialRepo.Update(ctx, credential)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | Update credential. |
+| Input | SSHCredential |
+| Output | SSHCredential |
+| Caller / actor | C04-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_REPO_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F60 — `CredentialRepo.List(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | List credentials. |
+| Input | none |
+| Output | []SSHCredential |
+| Caller / actor | C04-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C01-F61 — `CredentialRepo.Delete(ctx, credentialID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | repository / 2 |
+| Responsibility | Delete credential. |
+| Input | credential_id |
+| Output | error |
+| Caller / actor | C04-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_REPO_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F01 — `BuildRouter(services)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 注册 `/api/v1` 和 SPA。 |
+| Input | Service 集合 |
+| Output | http.Handler |
+| Caller / actor | C00-F05 |
+| Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 启动时打印路由数量 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F02 — `DecodeJSON(r, dst)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 统一 body 解码与错误格式。 |
+| Input | HTTP Request |
+| Output | error |
+| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_BAD_JSON |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F03 — `WriteAPIResult(w, result)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 统一 JSON envelope。 |
+| Input | Result |
+| Output | 无 |
+| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 附 request_id |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F04 — `MapDomainError(err)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 将业务错误映射为稳定 code。 |
+| Input | domain error |
+| Output | HTTP status + APIError |
+| Caller / actor | HTTP request or browser SSE download |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 未知错误为 INTERNAL_ERROR |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F05 — `StreamTaskEvents(taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 实时输出任务阶段、stdout/stderr、进度。 |
+| Input | task_id |
+| Output | SSE/WS stream |
+| Caller / actor | C02-F57 |
+| Calls | C01-F31 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 断开不取消后台任务 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F06 — `DownloadArtifact(id)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 下载编译配置、订阅、备份、日志。 |
+| Input | artifact_id |
+| Output | 文件流 |
+| Caller / actor | HTTP request or browser SSE download |
+| Calls | C01-F33 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 文件不存在返回 404 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F07 — `ServeSPA(path)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 返回嵌入式 React 构建。 |
+| Input | URL path |
+| Output | 静态页面 |
+| Caller / actor | HTTP request or browser SSE download |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API 路由不得被 SPA fallback 吞掉 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F08 — `HandleListNodes(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Decode request, call Node service, encode response. |
+| Input | HTTP filter |
+| Output | NodeSummary[] |
+| Caller / actor | C02-F01 |
+| Calls | C03-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F09 — `HandleCreateNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Create node record. |
+| Input | CreateNodeRequest |
+| Output | Node |
+| Caller / actor | C02-F01 |
+| Calls | C03-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F10 — `HandleGetNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Return node detail. |
+| Input | node_id |
+| Output | NodeDetail |
+| Caller / actor | C02-F01 |
+| Calls | C03-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F11 — `HandleUpdateNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Patch node. |
+| Input | node_id/patch |
+| Output | Node |
+| Caller / actor | C02-F01 |
+| Calls | C03-F02;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F12 — `HandleDeleteNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Delete Controller node record. |
+| Input | node_id/options |
+| Output | DeleteReport |
+| Caller / actor | C02-F01 |
+| Calls | C03-F03;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F13 — `HandleTestNodeSSH(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Run SSH test. |
+| Input | node_id |
+| Output | SSHTestResult |
+| Caller / actor | C02-F01 |
+| Calls | C03-F06;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_TEST_SSH |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F14 — `HandleProbeNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Queue manual probe. |
+| Input | node_id |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C03-F07;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_PROBE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F15 — `HandleBootstrapNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | transport / 3 |
+| Responsibility | Queue one-click bootstrap. |
+| Input | node_id/options |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C07-F09;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_BOOTSTRAP |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F16 — `HandleCloneNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Clone node record and full Draft. |
+| Input | source_id/overrides |
+| Output | Node/Draft |
+| Caller / actor | C02-F01 |
+| Calls | C08-F05;C02-F02;C02-F03;C03-F09 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_CLONE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F17 — `HandleGetDraft(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | transport / 3 |
+| Responsibility | Return editable Draft. |
+| Input | node_id |
+| Output | NodeDraft |
+| Caller / actor | C02-F01 |
+| Calls | C10-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DRAFT_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F18 — `HandlePatchDraft(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | transport / 3 |
+| Responsibility | Patch Draft only. |
+| Input | node_id/patch |
+| Output | NodeDraft |
+| Caller / actor | C02-F01 |
+| Calls | C10-F02;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DRAFT_PATCH |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F19 — `HandleValidateDraft(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | transport / 3 |
+| Responsibility | Validate Draft and IR. |
+| Input | node_id |
+| Output | ValidationReport |
+| Caller / actor | C02-F01 |
+| Calls | C10-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DRAFT_VALIDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F20 — `HandleCompileDraft(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | transport / 3 |
+| Responsibility | Compile preview and artifacts. |
+| Input | node_id/targetVersion |
+| Output | CompilePreview |
+| Caller / actor | C02-F01 |
+| Calls | C10-F06;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DRAFT_COMPILE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F21 — `HandleDiffDraft(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | transport / 3 |
+| Responsibility | Compare Draft with applied Revision. |
+| Input | node_id |
+| Output | DraftDiff |
+| Caller / actor | C02-F01 |
+| Calls | C10-F07;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DRAFT_DIFF |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F22 — `HandlePushNode(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | transport / 3 |
+| Responsibility | Queue full Revision Push. |
+| Input | node_id/options |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C19-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_PUSH |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F23 — `HandleListRevisions(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | transport / 3 |
+| Responsibility | List immutable revisions. |
+| Input | node_id |
+| Output | NodeRevision[] |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C10-F11 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_REVISION_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F24 — `HandleRollbackRevision(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | transport / 3 |
+| Responsibility | Queue rollback deployment. |
+| Input | node_id/revisionID |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C19-F08;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_REVISION_ROLLBACK |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F25 — `HandleListClients(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | List global clients. |
+| Input | filter |
+| Output | GlobalClient[] |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C09-F12 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F26 — `HandleCreateClient(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Create global identity. |
+| Input | CreateClientRequest |
+| Output | GlobalClient |
+| Caller / actor | C02-F01 |
+| Calls | C09-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F27 — `HandleGetClient(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Return client. |
+| Input | client_id |
+| Output | GlobalClient |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C09-F11 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F28 — `HandleUpdateClient(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Update identity. |
+| Input | client_id/patch |
+| Output | GlobalClient |
+| Caller / actor | C02-F01 |
+| Calls | C09-F02;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F29 — `HandleDeleteClient(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Delete client. |
+| Input | client_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F01 |
+| Calls | C09-F03;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F30 — `HandleAssignClient(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Assign shared identity to node. |
+| Input | client/node/inbounds |
+| Output | NodeClientBinding |
+| Caller / actor | C02-F01 |
+| Calls | C09-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_ASSIGN；拒绝 Traffic Policy 字段 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F31 — `HandlePatchNodeClient(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | 修改节点用户绑定；拒绝quota/expiry/reset。 |
+| Input | node/client/inbounds/enabled patch（不含 Traffic Policy） |
+| Output | NodeClientBinding |
+| Caller / actor | C02-F01 |
+| Calls | C09-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_CLIENT_PATCH；拒绝 quota/expiry/reset |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F32 — `HandleResetClientTraffic(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | API_CLIENT_TRAFFIC_RESET |
+| Input | client_id |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C23-F08;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CLIENT_TRAFFIC_RESET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F33 — `HandleGetRunningConfig(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | transport / 3 |
+| Responsibility | API_RUNNING_CONFIG_GET |
+| Input | node_id |
+| Output | RunningConfigState |
+| Caller / actor | C02-F01 |
+| Calls | C18-F07;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_RUNNING_CONFIG_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F34 — `HandleInstallCore(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | transport / 3 |
+| Responsibility | Install Xray version. |
+| Input | node_id/version |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C18-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CORE_INSTALL |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F37 — `HandleGetNodeTraffic(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Return node/inbound/outbound/client counters. |
+| Input | node_id |
+| Output | TrafficView |
+| Caller / actor | C02-F01 |
+| Calls | C23-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TRAFFIC_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F38 — `HandleResetNodeTraffic(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Reset node cycle. |
+| Input | node_id |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C23-F06;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TRAFFIC_NODE_RESET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F40 — `HandleGetClientTraffic(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Return user usage by node. |
+| Input | client_id |
+| Output | CrossNodeTraffic |
+| Caller / actor | C02-F01 |
+| Calls | C23-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TRAFFIC_CLIENT_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F41 — `HandleListRelays(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | transport / 3 |
+| Responsibility | List relay definitions. |
+| Input | filter |
+| Output | RelayLink[] |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C20-F11 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_RELAY_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F42 — `HandleCreateRelay(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Create encrypted relay composition. |
+| Input | RelayRequest |
+| Output | RelayLink |
+| Caller / actor | C02-F01 |
+| Calls | C20-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_RELAY_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F43 — `HandleUpdateRelay(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Update relay. |
+| Input | relay_id/patch |
+| Output | RelayLink |
+| Caller / actor | C02-F01 |
+| Calls | C20-F07;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_RELAY_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F44 — `HandleDeleteRelay(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Delete relay definition. |
+| Input | relay_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F01 |
+| Calls | C20-F08;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_RELAY_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F45 — `HandleDeployRelay(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Queue landing/source deployment order. |
+| Input | relay_id |
+| Output | Task[] |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C20-F13 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_RELAY_DEPLOY |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F46 — `HandleIssueCertificate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Issue certificate now. |
+| Input | node/profile |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C21-F07;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CERT_ISSUE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F47 — `HandleRenewCertificate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Renew certificate now. |
+| Input | node/profile |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C21-F08;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CERT_RENEW |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F48 — `HandleGetCertificateStatus(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Return certificate snapshot. |
+| Input | node_id |
+| Output | CertificateState[] |
+| Caller / actor | C02-F01 |
+| Calls | C21-F09;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CERT_STATUS |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F49 — `HandleSystemUpgrade(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Queue system upgrade. |
+| Input | node/options |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C25-F03;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_SYSTEM_UPGRADE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F50 — `HandleKernelList(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | List kernels. |
+| Input | node_id |
+| Output | Kernel[] |
+| Caller / actor | C02-F01 |
+| Calls | C25-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_KERNEL_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F51 — `HandleKernelInstall(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Install kernel. |
+| Input | node/package |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C25-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_KERNEL_INSTALL |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F52 — `HandleNodeReboot(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Reboot node. |
+| Input | node_id |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C25-F07;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_NODE_REBOOT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F53 — `HandleRunCommand(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Run UI command. |
+| Input | node/command |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C25-F11;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_COMMAND_RUN |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F54 — `HandleStartDD(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | transport / 3 |
+| Responsibility | 创建并启动单节点DD任务；参数明确，阶段结果真实。 |
+| Input | node/options |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C26-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DD_START |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F55 — `HandleExportSubscription(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Generate static LAN export. |
+| Input | selection/format |
+| Output | Artifact |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C24-F09 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_EXPORT_SUBSCRIPTION |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F56 — `HandleGetTask(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | Return task state. |
+| Input | task_id |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C02-F02;C02-F03;C06-F10 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TASK_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F57 — `HandleTaskEvents(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | Stream/replay task logs. |
+| Input | task_id/after |
+| Output | SSE |
+| Caller / actor | C02-F01 |
+| Calls | C02-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TASK_EVENTS |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F58 — `HandleDashboardSummary(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | transport / 3 |
+| Responsibility | Return dashboard aggregate. |
+| Input | range |
+| Output | DashboardSummary |
+| Caller / actor | C02-F01 |
+| Calls | C28-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_DASHBOARD |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F59 — `HandleCreateTemplate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Create reusable template. |
+| Input | type/source |
+| Output | Template |
+| Caller / actor | C02-F01 |
+| Calls | C08-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TEMPLATE_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F60 — `HandleUpdateTemplate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Update template version. |
+| Input | template/content |
+| Output | TemplateVersion |
+| Caller / actor | C02-F01 |
+| Calls | C08-F02;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TEMPLATE_UPDATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F61 — `HandleDeleteTemplate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Delete template. |
+| Input | template_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F01 |
+| Calls | C08-F03;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TEMPLATE_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F62 — `HandleInstantiateTemplate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Apply template to Draft. |
+| Input | template/node |
+| Output | NodeDraft |
+| Caller / actor | C02-F01 |
+| Calls | C08-F04;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TEMPLATE_INSTANTIATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F63 — `HandleListTemplates(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | List templates. |
+| Input | filter |
+| Output | Template[] |
+| Caller / actor | C02-F01 |
+| Calls | C08-F10;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TEMPLATE_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F64 — `HandleGetTemplate(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | transport / 3 |
+| Responsibility | Get template. |
+| Input | template_id |
+| Output | Template |
+| Caller / actor | C02-F01 |
+| Calls | C08-F11;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_TEMPLATE_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F65 — `HandleListCloudflareProviders(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | List CF providers. |
+| Input | none |
+| Output | CloudflareProvider[] |
+| Caller / actor | C02-F01 |
+| Calls | C21-F12;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CF_PROVIDER_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F66 — `HandleCreateCloudflareProvider(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Create CF provider. |
+| Input | CreateProviderRequest |
+| Output | CloudflareProvider |
+| Caller / actor | C02-F01 |
+| Calls | C21-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CF_PROVIDER_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F67 — `HandleListHostnames(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | List hostnames. |
+| Input | filter |
+| Output | Hostname[] |
+| Caller / actor | C02-F01 |
+| Calls | C21-F13;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_HOSTNAME_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F68 — `HandleCreateHostname(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Create hostname. |
+| Input | CreateHostnameRequest |
+| Output | Hostname |
+| Caller / actor | C02-F01 |
+| Calls | C21-F02;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_HOSTNAME_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F69 — `HandleListCertificateProfiles(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | List certificate profiles. |
+| Input | filter |
+| Output | CertificateProfile[] |
+| Caller / actor | C02-F01 |
+| Calls | C21-F14;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CERT_PROFILE_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F70 — `HandleCreateCertificateProfile(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Create certificate profile. |
+| Input | CreateCertificateProfileRequest |
+| Output | CertificateProfile |
+| Caller / actor | C02-F01 |
+| Calls | C21-F05;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CERT_PROFILE_CREATE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F71 — `HandleListCredentials(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | List masked credentials. |
+| Input | none |
+| Output | SSHCredentialView[] |
+| Caller / actor | C02-F01 |
+| Calls | C04-F09;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CREDENTIAL_LIST；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F72 — `HandleCreateCredential(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Create credential. |
+| Input | CreateCredentialRequest |
+| Output | CredentialView |
+| Caller / actor | C02-F01 |
+| Calls | C04-F01;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CREDENTIAL_CREATE；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F73 — `HandleGetCredential(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Get masked credential. |
+| Input | credential_id |
+| Output | SSHCredentialView |
+| Caller / actor | C02-F01 |
+| Calls | C04-F08;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CREDENTIAL_GET；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F74 — `HandleUpdateCredential(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Update credential. |
+| Input | path credential_id + optional name/type/username/secret patch |
+| Output | CredentialView |
+| Caller / actor | C02-F01 |
+| Calls | C04-F02;C02-F02;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CREDENTIAL_UPDATE；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F75 — `HandleDeleteCredential(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | transport / 3 |
+| Responsibility | Delete credential. |
+| Input | credential_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F01 |
+| Calls | C04-F03;C02-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | API_CREDENTIAL_DELETE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C02-F76 — `HandleListTasks(w,r)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | transport / 3 |
+| Responsibility | 读取正整数limit，返回最近任务的九字段wire；不增加filter或解释opaque payload。 |
+| Input | positive limit query |
+| Output | []Task |
+| Caller / actor | C29-F17 |
+| Calls | C28-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | API_TASK_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F01 — `CreateNode(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 创建节点记录，不自动部署。 |
+| Input | alias/host/port/credential |
+| Output | Node |
+| Caller / actor | C02-F09 |
+| Calls | C01-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_CREATED |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F02 — `UpdateNode(nodeID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 更新别名、SSH、流量模式等。 |
+| Input | 节点字段 patch |
+| Output | Node |
+| Caller / actor | C02-F11 |
+| Calls | C01-F07;C01-F08;C05-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 连接字段变更后清空连接缓存 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F03 — `DeleteNode(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 删除中心记录；默认不卸载远端。 |
+| Input | node_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F12 |
+| Calls | C01-F09 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 有关联 Draft/Revision 时要求 UI 明确选择级联 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F04 — `GetNode(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 聚合中心配置、实际运行配置、证书及用量摘要。 |
+| Input | node_id |
+| Output | NodeDetail |
+| Caller / actor | C02-F10 |
+| Calls | C01-F07;C01-F36 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不实时 SSH |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F05 — `ListNodes(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | Dashboard/Nodes 列表。 |
+| Input | filter/sort |
+| Output | []NodeSummary |
+| Caller / actor | C02-F08;C28-F02 |
+| Calls | C01-F10 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 状态来自最近 Snapshot |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F06 — `TestNodeSSH(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 执行 `true`、读取 uname/os-release。 |
+| Input | node_id |
+| Output | SSHTestResult |
+| Caller / actor | C02-F13 |
+| Calls | C04-F04;C05-F01;C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 显示 DNS、TCP、认证、命令阶段 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F07 — `ProbeNodeNow(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 创建一次即时探测任务。 |
+| Input | node_id |
+| Output | Task |
+| Caller / actor | C02-F14 |
+| Calls | C06-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不修改配置 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F08 — `RefreshNodeSnapshot(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 调用 xnode snapshot 并持久化。 |
+| Input | node_id |
+| Output | NodeSnapshot |
+| Caller / actor | HTTP Node API / Dashboard service |
+| Calls | C05-F04;C22-F03;C22-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_SNAPSHOT_UPDATED |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F09 — `CloneNodeRecord(sourceID, overrides)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 只复制节点元数据和默认策略。 |
+| Input | 源节点、IP/凭据/别名替换 |
+| Output | Node |
+| Caller / actor | C02-F16 |
+| Calls | C01-F07;C01-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 配置复制由 Template/Draft 模块完成 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C03-F10 — `SetNodeTrafficPolicy(nodeID, policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 保存并应用独立节点A策略，不修改Draft。 |
+| Input | mode/quota/reset |
+| Output | Node |
+| Caller / actor | HTTP Node API / Dashboard service |
+| Calls | C23-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不直接修改远端 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F01 — `CreateCredential(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 保存密码或私钥。 |
+| Input | name/type/username/secret |
+| Output | CredentialView |
+| Caller / actor | C02-F72 |
+| Calls | C04-F06;C01-F57;C04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | service generates opaque ID; UI receives existing masked view；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F02 — `UpdateCredential(id, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 更新凭据。 |
+| Input | credential patch |
+| Output | CredentialView |
+| Caller / actor | C02-F74 |
+| Calls | C04-F06;C01-F58;C01-F59;C04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 保存后返回唯一安全投影；SSH Pool 失效等待 C00-F08/C05-F03 与 credential event-source 集成；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F03 — `DeleteCredential(id)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 无节点引用时删除。 |
+| Input | credential_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F75 |
+| Calls | C01-F61 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 被引用返回 CREDENTIAL_IN_USE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F04 — `ResolveAuth(id)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 读取并解码认证材料；SSH signer由PM03构造。 |
+| Input | credential_id |
+| Output | SSHAuth |
+| Caller / actor | C03-F06;C05-F02 |
+| Calls | C04-F07;C01-F58 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不写日志明文 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F05 — `MaskCredential(entity)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 隐藏密码和私钥内容。 |
+| Input | Credential |
+| Output | CredentialView |
+| Caller / actor | C04-F01;C04-F02;C04-F08;C04-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只显示类型、名称、更新时间；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F06 — `SecretCodec.Encode(plain)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 编码持久化 secret。 |
+| Input | []byte |
+| Output | []byte |
+| Caller / actor | C04-F01;C04-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SECRET_ENCODE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F07 — `SecretCodec.Decode(stored)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 解码认证材料。 |
+| Input | []byte |
+| Output | []byte |
+| Caller / actor | C04-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SECRET_DECODE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F08 — `GetCredential(id)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | Read and mask one credential. |
+| Input | credential_id |
+| Output | SSHCredentialView |
+| Caller / actor | C02-F73 |
+| Calls | C01-F58;C04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_GET；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C04-F09 — `ListCredentials()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM02 / Node Inventory, Credentials & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | List masked credentials. |
+| Input | none |
+| Output | []SSHCredentialView |
+| Caller / actor | C02-F71 |
+| Calls | C01-F60;C04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CREDENTIAL_LIST；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F01 — `Dial(ctx, endpoint, auth)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 首次连接自动记录SSH host key；后续变化由UI明确确认后才继续；按已记录信任建立连接，不启动keepalive。 |
+| Input | host/port/auth/timeout |
+| Output | SSHConnection |
+| Caller / actor | C03-F06;C05-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 分阶段错误 SSH_DNS/SSH_CONNECT/SSH_AUTH |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F02 — `GetConnection(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 复用健康连接或重连。 |
+| Input | node_id |
+| Output | SSHConnection |
+| Caller / actor | C05-F04;C05-F05;C05-F06;C05-F07;C05-F08;C05-F09;C05-F10 |
+| Calls | C01-F07;C04-F04;C05-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | connect_count只计成功纳入pool的新authenticated connection；cache hit/failed attempt不计且不持久化 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F03 — `CloseConnection(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 关闭缓存连接。 |
+| Input | node_id |
+| Output | error |
+| Caller / actor | C00-F08;C03-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 凭据/IP 变化时调用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F04 — `Run(ctx, nodeID, command, stdin)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 非交互执行，捕获 stdout/stderr/exit code。 |
+| Input | 命令、stdin |
+| Output | CommandResult |
+| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03 |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 记录 command_name，不记录 secret 参数 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F05 — `RunStream(ctx, nodeID, command, sink)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 4 |
+| Responsibility | 实时流式输出。 |
+| Input | 命令、日志 sink |
+| Output | CommandResult |
+| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C18-F04;C19-F03;C21-F03;C21-F04;C21-F06;C21-F07;C21-F08;C22-F02;C23-F01;C23-F06;C23-F12;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C26-F04;C27-F04 |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Task 页面实时显示 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F06 — `Upload(ctx, nodeID, local, remote)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | SFTP 上传。 |
+| Input | 文件路径 |
+| Output | TransferResult |
+| Caller / actor | C19-F02;C21-F06;C27-F04 |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 显示 bytes 和速度 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F07 — `Download(ctx, nodeID, remote, local)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | SFTP 下载。 |
+| Input | 文件路径 |
+| Output | TransferResult |
+| Caller / actor | C27-F03 |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 支持状态/备份文件 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F08 — `WriteRemoteAtomic(nodeID, path, data, mode)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 写临时文件后 rename。 |
+| Input | 远端文件内容 |
+| Output | error |
+| Caller / actor | Controller services and task handlers |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 仅用于 bootstrap 小文件；配置部署走 bundle |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F09 — `RemoteStat(nodeID, path)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 判断文件/版本存在。 |
+| Input | 路径 |
+| Output | FileInfo |
+| Caller / actor | Controller services and task handlers |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不存在不算 SSH 失败 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C05-F10 — `Ping(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 执行轻量命令测控制面延迟。 |
+| Input | node_id |
+| Output | latency |
+| Caller / actor | C25-F07;C26-F05 |
+| Calls | C05-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 与网络代理测速区分 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F01 — `CreateTask(kind, nodeID, payload)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 持久化 queued 任务。 |
+| Input | 任务类型/节点/payload |
+| Output | Task |
+| Caller / actor | C03-F07;C06-F08;C07-F09;C21-F07;C22-F08;C26-F01 |
+| Calls | C01-F27;C06-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 持久queued后交进程runner调度并返回task_id；浏览器断开不取消。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F02 — `RegisterHandler(kind, handler)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 启动时注册任务处理器。 |
+| Input | kind/handler |
+| Output | 无 |
+| Caller / actor | C00-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 重复 kind 启动失败 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F03 — `RunTask(ctx, taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 按 Handler 执行并管理状态。 |
+| Input | task_id |
+| Output | TaskResult |
+| Caller / actor | C06-F01 |
+| Calls | C01-F28;C01-F29 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 真实queued/running/succeeded/failed；启动识别中断任务不自动重放副作用，结果未知先核对。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F04 — `SetPhase(taskID, phase, progress)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 更新 UI 进度。 |
+| Input | 阶段/百分比 |
+| Output | error |
+| Caller / actor | C26-F04;C26-F08 |
+| Calls | C01-F29 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | phase 使用稳定枚举 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F05 — `AppendLog(taskID, stream, message)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 追加日志并广播。 |
+| Input | stdout/stderr/system |
+| Output | sequence |
+| Caller / actor | Controller services / background task runner |
+| Calls | C01-F30 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 单条限制大小，超长分片 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F06 — `AttachArtifact(taskID, file)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 登记可下载产物。 |
+| Input | 文件 |
+| Output | Artifact |
+| Caller / actor | Controller services / background task runner |
+| Calls | C01-F32 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 编译 JSON、备份、日志 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F07 — `CancelTask(taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 取消可取消阶段。 |
+| Input | task_id |
+| Output | CancelResult |
+| Caller / actor | C02-F01 |
+| Calls | C01-F28;C01-F29 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | DD 启动后不保证可取消 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F08 — `RetryTask(taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 复制 payload 创建新任务。 |
+| Input | 失败任务 |
+| Output | new Task |
+| Caller / actor | C02-F01 |
+| Calls | C01-F28;C06-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 原任务保留 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F09 — `ListTasks(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | 任务页查询。 |
+| Input | node/kind/status |
+| Output | []Task |
+| Caller / actor | C02-F01;C28-F04 |
+| Calls | C01-F34 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 默认倒序 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C06-F10 — `GetTask(taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM00 / Controller Platform, Store Core & Task Runtime |
+| Kind / points | service / 3 |
+| Responsibility | Read task through TaskService. |
+| Input | task_id |
+| Output | Task |
+| Caller / actor | C02-F56;C20-F13 |
+| Calls | C01-F28 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TASK_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F01 — `BuildBootstrapPlan(nodeID, options)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成安装步骤。 |
+| Input | 节点、Xray 版本、Agent 版本 |
+| Output | BootstrapPlan |
+| Caller / actor | C07-F09 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 计划可在 UI 预览 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F02 — `ProbeBootstrapEnvironment(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 读取 OS、arch、systemd、磁盘、内存、端口。 |
+| Input | node_id |
+| Output | EnvironmentReport |
+| Caller / actor | C07-F09 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只阻止明确不支持 OS/arch |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F03 — `DownloadNodeBinaries(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 节点自行下载并校验xnode/xnode-agent/Xray对应架构二进制；Controller经SSH执行下载流程。 |
+| Input | 节点架构amd64/arm64与下载、校验信息 |
+| Output | TransferReport |
+| Caller / actor | C07-F09 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 支持amd64/arm64；校验成功才安装，不恢复Controller上传二进制路径。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F04 — `InstallNodeLayout(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 建立canonical /etc/xui、/var/lib/xui、/run/xui及二进制目录。 |
+| Input | canonical /etc/xui、/var/lib/xui、/run/xui目录计划 |
+| Output | error |
+| Caller / actor | C07-F09 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | BOOTSTRAP_LAYOUT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F05 — `InstallNodeSystemd(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 安装 agent、Xray、cert timer。 |
+| Input | unit/timer 模板 |
+| Output | error |
+| Caller / actor | C07-F09 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | systemctl daemon-reload |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F06 — `InitializeNodeState(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 调用 `xnode init --json`。 |
+| Input | node_id、Core类型/显式API地址及Agent路径 |
+| Output | NodeInitResult |
+| Caller / actor | C07-F09 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 通过N00-F01写/etc/xui/agent/config.json及state；缺必填字段失败。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F07 — `InstallInitialCore(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 初始化唯一运行配置；不创建备用配置。 |
+| Input | Core类型/版本、初始运行配置及显式API地址 |
+| Output | RuntimeReport |
+| Caller / actor | C07-F09 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 初始化唯一运行配置；不创建备用配置。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F08 — `VerifyBootstrap(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | service / 3 |
+| Responsibility | 检查真实Agent、Core、唯一运行配置、SQLite及node_id。 |
+| Input | node_id |
+| Output | NodeSnapshot |
+| Caller / actor | C07-F09 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 真实agent.health/snapshot校验node_id与运行字段后才标managed。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C07-F09 — `RunOneClickBootstrap(nodeID, options)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM03 / SSH Transport & Node Bootstrap |
+| Kind / points | orchestrator / 8 |
+| Responsibility | 串联全部步骤。 |
+| Input | 完整输入 |
+| Output | Task |
+| Caller / actor | C02-F15;C26-F06 |
+| Calls | C07-F01;C07-F02;C07-F03;C07-F04;C07-F05;C07-F06;C07-F07;C07-F08;C06-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 任一步失败保留日志，允许重试 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F01 — `CreateTemplate(type, source)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 保存可复用快照。 |
+| Input | 类型与配置片段 |
+| Output | Template |
+| Caller / actor | C02-F59 |
+| Calls | C10-F01;C01-F40 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 模板内容带 schema_version |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F02 — `UpdateTemplate(id, content)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 创建新版本。 |
+| Input | 模板内容 |
+| Output | TemplateVersion |
+| Caller / actor | C02-F60 |
+| Calls | C01-F42 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不自动修改现有 Draft |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F03 — `DeleteTemplate(id)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 删除模板定义。 |
+| Input | template_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F61 |
+| Calls | C01-F44 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 已实例化内容不受影响 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F04 — `InstantiateTemplate(templateID, nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 深复制到节点 Draft。 |
+| Input | 模板、目标节点 |
+| Output | DraftPatch |
+| Caller / actor | C02-F62 |
+| Calls | C10-F02;C01-F41;C09-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | ClientRef 保持全局引用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F05 — `CloneFullNodeDraft(sourceNodeID, targetNodeID, overrides)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 复制完整配置。 |
+| Input | 源/目标/节点字段替换 |
+| Output | NodeDraft |
+| Caller / actor | C02-F16 |
+| Calls | C10-F01;C10-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 自动清理源 node_id、IP、证书状态、revision |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F06 — `CopyInbound(sourceNodeID, inboundID, targetNodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 复制入站、Transport、Security 与客户端引用。 |
+| Input | 源入站 |
+| Output | Inbound |
+| Caller / actor | Template/Clone HTTP API |
+| Calls | C12-F01;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 端口/tag 冲突提示用户修改 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F07 — `CopyOutbound(sourceNodeID, outboundID, targetNodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 复制出站和高级设置。 |
+| Input | 源出站 |
+| Output | Outbound |
+| Caller / actor | Template/Clone HTTP API |
+| Calls | C13-F01;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 管理型 Relay 引用不得盲复制 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F08 — `CopyClientSet(clientIDs, targetNodeID, bindingDefaults)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 复用相同用户身份和B引用，建立目标节点绑定，不复制余额或运行计数。 |
+| Input | 客户端集合与非 Traffic binding defaults |
+| Output | []NodeClientBinding |
+| Caller / actor | Template/Clone HTTP API |
+| Calls | C09-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 复用同一用户身份与B引用；不复制/重置B、节点A或运行计数。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F09 — `PreviewCopyDiff(source, target)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 列出新增、覆盖和节点特有字段。 |
+| Input | 源与目标 Draft |
+| Output | CopyPreview |
+| Caller / actor | Template/Clone HTTP API |
+| Calls | C10-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | UI 确认后执行 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F10 — `ListTemplates(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | List reusable templates. |
+| Input | TemplateFilter |
+| Output | []Template |
+| Caller / actor | C02-F63 |
+| Calls | C01-F43 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C08-F11 — `GetTemplate(templateID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | Read template and current version. |
+| Input | template_id |
+| Output | Template |
+| Caller / actor | C02-F64 |
+| Calls | C01-F41 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | TEMPLATE_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F01 — `CreateClient(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 生成或接受 VLESS UUID、HY2 auth。 |
+| Input | name/协议身份字段 |
+| Output | GlobalClient |
+| Caller / actor | C02-F26;C20-F03 |
+| Calls | C01-F11 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 身份唯一性检查 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F02 — `UpdateClient(clientID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 更新全局身份。 |
+| Input | 身份/名称/默认设置 |
+| Output | GlobalClient |
+| Caller / actor | C02-F28 |
+| Calls | C01-F12;C01-F13 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 保存身份；Get/Diff/Push按实际全局身份引用比较已应用配置，派生待Push状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F03 — `DeleteClient(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 删除全局身份及绑定。 |
+| Input | client_id |
+| Output | DeleteReport |
+| Caller / actor | C02-F29 |
+| Calls | C01-F14;C01-F19;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 清理受影响绑定与中心配置引用后才成功；不清用户B历史账。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F04 — `AssignClientToNode(clientID, nodeID, inboundIDs)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 建立节点独立绑定。 |
+| Input | 客户端、节点、入站 |
+| Output | NodeClientBinding |
+| Caller / actor | C02-F30;C08-F08 |
+| Calls | C01-F16;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 同节点唯一；只同步 ClientRef/Inbound 绑定，不接受 Traffic Policy |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F05 — `UpdateNodeClientBinding(nodeID, clientID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 修改单节点绑定字段；额度、全局启用/到期由PM10维护。 |
+| Input | inbound_ids/enabled 等非 Traffic binding 字段 |
+| Output | NodeClientBinding |
+| Caller / actor | C02-F31;C09-F10 |
+| Calls | C01-F17;C01-F16;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不影响其他节点；拒绝 quota/expiry/reset，Traffic Policy/Quota 由 PM10 独立维护 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F06 — `UnassignClientFromNode(nodeID, clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 从目标 Draft 移除。 |
+| Input | 绑定键 |
+| Output | DeleteReport |
+| Caller / actor | Client HTTP API and relay service |
+| Calls | C01-F20;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Push 后远端移除 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F07 — `ListClientNodes(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 展示各节点用量与状态。 |
+| Input | client_id |
+| Output | []ClientNodeUsage |
+| Caller / actor | C23-F12;C24-F01 |
+| Calls | C01-F19 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 返回节点绑定/节点贡献引用；全局额度与总用量由C23-F05读取。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F08 — `ListNodeClients(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 合并中心配置和最新节点状态；先读取 node bindings，再按 binding 顺序读取每个 GlobalClient，供 Traffic Policy 只读解析显式 stats identity map；不把 display/credential 当 counter key |
+| Input | node_id |
+| Output | []NodeClientView：stable client_id、binding 与非展示 xray_user_stat_identity；display name/email 与 VLESS UUID/HY2 auth 分离 |
+| Caller / actor | C08-F04;C10-F01;C10-F07;C23-F09 |
+| Calls | C01-F18;C01-F12 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 合并中心配置和最新节点状态；先读取 node bindings，再按 binding 顺序读取每个 GlobalClient，供 Traffic Policy 只读解析显式 stats identity map；不把 display/credential 当 counter key |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F09 — `BuildClientTrafficResetRequest(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | pure_or_adapter / 3 |
+| Responsibility | 构造全局clientID重置请求，副作用只由PM10执行。 |
+| Input | 全局clientID |
+| Output | ClientTrafficResetRequest |
+| Caller / actor | PM10 traffic/quota service |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 纯DTO；唯一执行者PM10 C23-F08，不按节点单独重置B。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F10 — `SetClientEnabled(nodeID, clientID, enabled)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | 保存节点绑定启用状态，明确Push才应用；全局用户资格由PM10下发。 |
+| Input | 节点绑定状态 |
+| Output | Task/Draft |
+| Caller / actor | Client HTTP API and relay service |
+| Calls | C09-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 节点绑定启用状态只保存中心；显式Push生效。全局用户资格由PM10独立同步。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F11 — `GetClient(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | Read global client through ClientService. |
+| Input | client_id |
+| Output | GlobalClient |
+| Caller / actor | C02-F27 |
+| Calls | C01-F12 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C09-F12 — `ListClients(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Kind / points | service / 3 |
+| Responsibility | List global clients through ClientService. |
+| Input | ClientFilter |
+| Output | []GlobalClient |
+| Caller / actor | C02-F25 |
+| Calls | C01-F15 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CLIENT_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F01 — `GetOrCreateDraft(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | 返回当前 Draft。 |
+| Input | node_id |
+| Output | NodeDraft |
+| Caller / actor | C02-F17;C08-F01;C08-F05;C10-F04;C27-F05 |
+| Calls | C01-F21;C09-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 新节点生成默认 Draft |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F02 — `PatchDraft(nodeID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | 保存 UI 修改。 |
+| Input | 结构化 patch |
+| Output | NodeDraft |
+| Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C09-F03;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
+| Calls | C01-F21;C01-F22 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 递增 draft_version；不得接收 Traffic Policy/Quota patch |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F03 — `ReplaceDraft(nodeID, document)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | Raw/import 场景整体替换。 |
+| Input | 完整 Draft |
+| Output | NodeDraft |
+| Caller / actor | C08-F05;C10-F04;C27-F06 |
+| Calls | C01-F22 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 先做 schema 基础验证 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F04 — `CloneDraft(sourceID, targetID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | 调用模板复制规则。 |
+| Input | 源/目标节点 |
+| Output | NodeDraft |
+| Caller / actor | Node editor HTTP API and deployment service |
+| Calls | C10-F01;C10-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不复制应用状态 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F05 — `ValidateDraft(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 跨引用、端口、组合和必填检查。 |
+| Input | Draft |
+| Output | ValidationReport |
+| Caller / actor | C02-F19;C19-F01 |
+| Calls | C11-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 错误定位到 JSON path/UI field |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F06 — `CompilePreview(nodeID, targetVersion)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | orchestrator / 5 |
+| Responsibility | 生成 IR、Xray JSON、warnings。 |
+| Input | 中心Draft、身份引用及目标Core版本/API地址 |
+| Output | CompilePreview |
+| Caller / actor | C02-F20;C19-F01 |
+| Calls | C11-F04;C17-F01;C17-F10 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 编译固定中心输入，不连接节点。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F07 — `DiffAgainstApplied(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | 显示业务层和 JSON 层 Diff。 |
+| Input | Draft/last revision |
+| Output | StructuredDiff |
+| Caller / actor | C02-F21;C08-F09;C19-F07 |
+| Calls | C01-F24;C09-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 供 Push 确认 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F08 — `CreateRevision(nodeID, compiled)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 4 |
+| Responsibility | 保存不可变 Revision。 |
+| Input | 编译结果 |
+| Output | NodeRevision |
+| Caller / actor | C19-F01 |
+| Calls | C01-F23 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 生成 revision_id |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F09 — `ResetDraftToRevision(nodeID, revisionID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | 从历史恢复为新 Draft。 |
+| Input | 目标 revision |
+| Output | NodeDraft |
+| Caller / actor | Node editor HTTP API and deployment service |
+| Calls | C01-F24;C01-F22 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不直接 Push |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F10 — `SetRawConfigPatch(nodeID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | 保存高级补丁。 |
+| Input | JSON Merge Patch (RFC 7396) |
+| Output | NodeDraft |
+| Caller / actor | Node editor HTTP API and deployment service |
+| Calls | C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 中心保存raw patch；编译末尾单一应用点。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C10-F11 — `ListRevisions(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM17 / Drafts, Revisions & Configuration Workspace |
+| Kind / points | service / 3 |
+| Responsibility | List node revisions through DraftService. |
+| Input | node_id |
+| Output | []NodeRevision |
+| Caller / actor | C02-F23 |
+| Calls | C01-F25 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | REVISION_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F01 — `NormalizeDraft(draft)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 补默认值、排序、清理 UI-only 字段。 |
+| Input | NodeDraft |
+| Output | NormalizedDraft |
+| Caller / actor | C11-F04 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 输出 warnings |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F02 — `ResolveReferences(draft, clients, profiles)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 展开 ClientRef、证书、Template 值。 |
+| Input | Draft 与引用对象 |
+| Output | ResolvedIR |
+| Caller / actor | C11-F04 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 缺失引用返回 VALIDATION_REF_MISSING |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F03 — `ValidateGraph(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 检查 tag、端口、ID、依赖循环。 |
+| Input | ResolvedIR |
+| Output | ValidationReport |
+| Caller / actor | C11-F04 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 错误带 object_id/path |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F04 — `BuildNodeIR(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | orchestrator / 5 |
+| Responsibility | 生成节点完整中间模型。 |
+| Input | resolved objects |
+| Output | NodeIR |
+| Caller / actor | C10-F05;C10-F06 |
+| Calls | C11-F01;C11-F02;C11-F03;C12-F09;C12-F10;C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11;C11-F05 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不写最终 Xray 字段别名 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F05 — `ComputeIRFingerprint(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 用于 Diff/cache，不用于安全校验。 |
+| Input | NodeIR |
+| Output | sha256 string |
+| Caller / actor | C11-F04 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 相同语义应稳定 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F06 — `UpgradeIRSchema(old)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 执行显式迁移。 |
+| Input | 旧 schema |
+| Output | 新 IR |
+| Caller / actor | Draft validation/compiler pipeline |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 每次升级有 golden test |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C11-F07 — `MergeRawPatch(rendered, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 按定义顺序应用 Raw Patch。 |
+| Input | JSON对象与JSON Merge Patch (RFC 7396) |
+| Output | JSON |
+| Caller / actor | C17-F07 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 只实现合并值语义；产品最终校验由C17-F07完成。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F01 — `CreateInbound(nodeID, input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 构造中心Draft的入站配置值；由调用方保存。 |
+| Input | 传入配置值及明确修改参数；common/protocol/transport/security |
+| Output | InboundConfig |
+| Caller / actor | C08-F06;C20-F04;C21-F11 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 自动生成稳定 tag；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F02 — `UpdateInbound(nodeID, inboundID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 修改入站。 |
+| Input | 传入配置值及明确修改参数；patch |
+| Output | InboundConfig |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 保留 object_id，允许 tag 修改；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F03 — `DeleteInbound(nodeID, inboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 修改传入配置值并报告需解除的引用；调用方完成PM04/Relay及Draft保存。 |
+| Input | 传入配置值及明确修改参数；ID |
+| Output | DeleteReport |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 管理型 landing inbound 需从 Relay 删除；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F04 — `DuplicateInbound(nodeID, inboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 同节点复制并生成新 tag/端口待修改。 |
+| Input | 传入配置值及明确修改参数；ID |
+| Output | InboundConfig |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 客户端身份引用保持；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F05 — `BindInboundClients(inboundID, clientIDs)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 设置允许的客户端集合。 |
+| Input | 传入配置值及明确修改参数；入站与全局客户端 |
+| Output | InboundConfig |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 纯值操作，只绑定已由PM04建立的节点用户；调用方先C09-F04，再由C10-F02保存，不在模型helper创建Binding。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F06 — `SetInboundOutbound(inboundID, outboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 指定唯一默认出口。 |
+| Input | 传入配置值及明确修改参数；入站、默认出站 |
+| Output | InboundConfig |
+| Caller / actor | C20-F06 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 编译器生成最小路由规则；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F08 — `ValidateInboundCombination(inbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 协议/传输/安全兼容矩阵。 |
+| Input | 入站对象 |
+| Output | ValidationReport |
+| Caller / actor | C12-F09;C12-F10 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不允许静默替换用户选择 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F09 — `BuildVLESSInboundIR(inbound, clients)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 映射 clients、decryption、flow 等。 |
+| Input | VLESS 入站 |
+| Output | InboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C12-F08 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | VLESS Encryption 与 flow 单独处理 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C12-F10 — `BuildHysteria2InboundIR(inbound, clients)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 version=2、users 与 Hysteria transport。 |
+| Input | HY2 入站 |
+| Output | InboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C12-F08 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 安全必须满足 HY2 组合 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F01 — `CreateOutbound(nodeID, input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 创建出站并生成 tag。 |
+| Input | 传入配置值及明确修改参数；protocol/common/stream |
+| Output | OutboundConfig |
+| Caller / actor | C08-F07;C20-F05 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 默认 Freedom 存在且不可重复 tag；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F02 — `UpdateOutbound(nodeID, outboundID, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 修改地址、认证、stream。 |
+| Input | 传入配置值及明确修改参数；patch |
+| Output | OutboundConfig |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 更新引用检查；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F03 — `DeleteOutbound(nodeID, outboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 删除未被入站绑定的出站。 |
+| Input | 传入配置值及明确修改参数；ID |
+| Output | DeleteReport |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 被引用返回 OUTBOUND_IN_USE；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F04 — `DuplicateOutbound(nodeID, outboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | service / 3 |
+| Responsibility | 复制出站。 |
+| Input | 传入配置值及明确修改参数；ID |
+| Output | OutboundConfig |
+| Caller / actor | 中心编辑/复用调用方构造值，保存经/F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 管理型 Relay 出站转为普通副本或禁止；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F05 — `BuildFreedomOutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 支持 domainStrategy、redirect、fragment、noises、proxyProtocol、finalRules。 |
+| Input | FreedomConfig |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 常用字段表单化，高级字段可 Raw |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F06 — `BuildVLESSOutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成落地/中转 VLESS 出站。 |
+| Input | VLESS server/identity |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 要求加密组合满足 Relay 规则 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F07 — `BuildHysteria2OutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | version=2 + Hysteria transport/TLS/FinalMask。 |
+| Input | HY2 address/port |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | UDP 参数在 quicParams |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F08 — `BuildWireGuardOutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 WireGuard 出站。 |
+| Input | WG/WARP 配置 |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 支持 interface 与 reserved bytes |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F09 — `BuildSocksOutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 SOCKS5 上游。 |
+| Input | SOCKS server/auth |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | UDP 支持由目标配置决定 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F10 — `BuildHTTPOutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 HTTP 上游。 |
+| Input | HTTP server/auth |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 明确仅 TCP |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F11 — `BuildBlackholeOutboundIR(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成阻断出站。 |
+| Input | response type |
+| Output | OutboundIR |
+| Caller / actor | C11-F04 |
+| Calls | C13-F12 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 用于手工绑定 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C13-F12 — `ValidateOutboundCombination(outbound)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM05 / Xray Domain & Protocol Model |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 协议/transport/security/FinalMask 检查。 |
+| Input | 出站对象 |
+| Output | ValidationReport |
+| Caller / actor | C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 错误路径返回 UI |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F01 — `CreateTransport(kind)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 生成该类型默认值。 |
+| Input | raw/xhttp/ws/grpc/hysteria |
+| Output | TransportConfig |
+| Caller / actor | Xray compiler |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 默认值参考目标 Xray/3x-ui |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F02 — `UpdateTransport(config, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 修改字段。 |
+| Input | Transport patch |
+| Output | TransportConfig |
+| Caller / actor | Xray compiler |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 类型切换时保留独立草稿缓存可由 UI 实现 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F03 — `ValidateTransport(kind, config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 范围、互斥、必填检查。 |
+| Input | 类型与配置 |
+| Output | ValidationReport |
+| Caller / actor | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 如 XMUX maxConcurrency/maxConnections 互斥 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F04 — `RenderRawSettings(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | header none/http、request/response。 |
+| Input | RawConfig |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C14-F03 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不混入 sockopt |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F05 — `RenderXHTTPSettings(config, side)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 4 |
+| Responsibility | 输出对应 xhttpSettings；过滤 UI-only 字段。 |
+| Input | XHTTP + inbound/outbound |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C14-F03 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 区分 inbound/outbound-only 字段 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F06 — `RenderWebSocketSettings(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | path、host、headers、heartbeatPeriod、acceptProxyProtocol。 |
+| Input | WS config |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C14-F03 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | headers 往返不丢失 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F07 — `RenderGRPCSettings(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | serviceName、authority、multiMode。 |
+| Input | gRPC config |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C14-F03 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 保留版本支持的高级字段 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F08 — `RenderHysteriaSettings(config, side)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | version=2、auth、udpIdleTimeout、masquerade。 |
+| Input | Hysteria config |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C14-F03 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | Inbound users 可覆盖共享 auth |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C14-F09 — `TransportCapabilities(kind, xrayVersion)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 决定字段是否展示/编译。 |
+| Input | 类型/版本 |
+| Output | CapabilitySet |
+| Caller / actor | Xray compiler |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 版本变化集中处理 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F01 — `CreateSecurity(kind)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 生成默认设置。 |
+| Input | none/tls/reality |
+| Output | SecurityConfig |
+| Caller / actor | Xray compiler and certificate UI |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | None 不产生 settings |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F02 — `ValidateSecurity(config, protocol, transport, side)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 检查可用组合和客户端/服务端字段。 |
+| Input | 安全与组合 |
+| Output | ValidationReport |
+| Caller / actor | C15-F03;C15-F04 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不自动降级为 none |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F03 — `RenderTLSSettings(config, side)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 tlsSettings。 |
+| Input | TLS config |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C15-F02 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 证书路径与客户端 allowInsecure 分开 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F04 — `RenderRealitySettings(config, side)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 realitySettings。 |
+| Input | Reality config |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C15-F02 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 服务端/客户端字段各自过滤 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F05 — `GenerateRealityKeyPair()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 中心本地生成REALITY密钥对；由表单正常保存。 |
+| Input | 无 |
+| Output | KeyPair |
+| Caller / actor | Xray compiler and certificate UI |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 中心本地生成；表单经C10-F02保存，不SSH、不在helper落库。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F06 — `GenerateRealityShortID()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 生成有效 shortId。 |
+| Input | 无 |
+| Output | string |
+| Caller / actor | Xray compiler and certificate UI |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | UI 可重新生成 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F07 — `BindCertificate(securityID, certProfileID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 引用节点证书路径策略。 |
+| Input | TLS 与证书 |
+| Output | SecurityConfig |
+| Caller / actor | Xray compiler and certificate UI |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | REALITY 不需要证书 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C15-F08 — `RenderVLESSEncryption(protocolConfig, side)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 在协议 settings/client link 层输出。 |
+| Input | VLESS decryption/encryption/flow |
+| Output | JSON fields |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不得写到 stream security |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F01 — `NormalizeSockopt(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 将 0/空值按 wire 规则省略。 |
+| Input | Sockopt |
+| Output | Sockopt |
+| Caller / actor | C16-F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不把文档示例值强制写入所有配置 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F02 — `ValidateSockopt(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 检查 enum、范围和 HE 前置条件。 |
+| Input | Sockopt |
+| Output | ValidationReport |
+| Caller / actor | C16-F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | Happy Eyeballs + AsIs 返回错误/提示 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F03 — `RenderSockopt(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 输出完整 sockopt。 |
+| Input | Sockopt |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C16-F01;C16-F02 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 保留 customSockopt |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F04 — `NormalizeHappyEyeballs(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 默认 tryDelayMs/interleave/maxConcurrentTry。 |
+| Input | HE config |
+| Output | HE config |
+| Caller / actor | Xray compiler |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 明确 prioritizeIPv6 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F05 — `ValidateFinalMask(config, transport)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | TCP/UDP mask 类型、QUIC 参数范围。 |
+| Input | FinalMask |
+| Output | ValidationReport |
+| Caller / actor | C16-F06 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 非 QUIC transport 也可按 Xray 能力允许部分 mask |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F06 — `RenderFinalMask(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 4 |
+| Responsibility | 输出 tcp/udp masks 和 quicParams。 |
+| Input | FinalMask |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C16-F05 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 空数组省略 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F07 — `ValidateXMUX(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | maxConcurrency/maxConnections 互斥。 |
+| Input | XMUX |
+| Output | ValidationReport |
+| Caller / actor | C16-F08 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 范围字符串原样保留 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F08 — `RenderXMUX(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 作为 XHTTP 子对象输出。 |
+| Input | XMUX |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | C16-F07 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | UI-only enableXmux 移除 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F09 — `RenderMux(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 outbound mux。 |
+| Input | Mux/XUDP config |
+| Output | JSON object |
+| Caller / actor | C17-F02;C17-F03 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | XUDP 策略按版本能力 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C16-F10 — `CapabilityForAdvancedField(field, version)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 控制 UI 与编译。 |
+| Input | 字段与 Xray 版本 |
+| Output | bool/reason |
+| Caller / actor | Xray compiler |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | Debug 页可查看能力矩阵 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F01 — `CompileNode(ir, targetVersion)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | orchestrator / 5 |
+| Responsibility | 输出 warnings、field provenance；maps 与 raw patch 后最终 JSON 一致且失败不返回 partial |
+| Input | NodeIR/Xray version |
+| Output | CompiledNode（final Xray config + compiler-applied client/inbound/outbound identity maps） |
+| Caller / actor | C10-F06;C23-F09 |
+| Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 输出 warnings、field provenance；maps 与 raw patch 后最终 JSON 一致且失败不返回 partial |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F02 — `CompileInbounds(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 4 |
+| Responsibility | 逐入站编译。 |
+| Input | InboundIR 列表 |
+| Output | []JSON |
+| Caller / actor | C17-F01 |
+| Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 错误包含 inbound_id |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F03 — `CompileOutbounds(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 4 |
+| Responsibility | 逐出站编译。 |
+| Input | OutboundIR 列表 |
+| Output | []JSON |
+| Caller / actor | C17-F01 |
+| Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 保证唯一 tag |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F04 — `CompileMinimalRouting(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 4 |
+| Responsibility | 仅生成 inboundTag -> outboundTag 规则。 |
+| Input | 入站默认出站映射 |
+| Output | routing JSON |
+| Caller / actor | C17-F01 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 不提供用户通用路由 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F05 — `CompilePolicyStats(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 4 |
+| Responsibility | 打开 inbound/outbound/user uplink/downlink 统计。 |
+| Input | 流量/用户 level |
+| Output | policy/stats JSON |
+| Caller / actor | C17-F01 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | Agent 所需统计必须完整 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F06 — `CompileLocalAPI(ir)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 4 |
+| Responsibility | 使用显式Core loopback API地址生成管理API配置；不猜默认端口、不SSH。 |
+| Input | API 监听参数 |
+| Output | api/inbound/rule JSON |
+| Caller / actor | C17-F01 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 端口由 Node 配置固定 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F07 — `ApplyRawPatch(config, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | service / 3 |
+| Responsibility | 最后应用用户高级 patch。 |
+| Input | 编译JSON与JSON Merge Patch (RFC 7396) |
+| Output | JSON |
+| Caller / actor | C17-F01 |
+| Calls | C11-F07 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 调用唯一合并helper；最终校验必需API/统计/稳定用户身份，冲突返回字段错误，不静默覆盖。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F08 — `RenderCanonicalJSON(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 稳定缩进与键顺序（可选）。 |
+| Input | JSON tree |
+| Output | []byte |
+| Caller / actor | C17-F01;C17-F09 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 便于 Diff |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F09 — `BuildDeploymentBundle(revision, compiled)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 8 |
+| Responsibility | 生成含schema、目标node、本次配置标识、Core类型/版本、core/config.json及匹配策略的Bundle。 |
+| Input | Revision/JSON/策略 |
+| Output | Bundle |
+| Caller / actor | C19-F01 |
+| Calls | C17-F08 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | core-neutral manifest + core/config.json；P0 core_type=xray；不承载 SSH 凭据或暴露 XrayJSON consumer API |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C17-F10 — `BuildCompileTrace(ir, config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM06 / Xray Stream, Security & Compiler |
+| Kind / points | pure_or_adapter / 4 |
+| Responsibility | 记录 UI object -> JSON path。 |
+| Input | IR/JSON |
+| Output | TraceMap |
+| Caller / actor | C10-F06;C17-F01 |
+| Calls | — |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| Result / debug | 用于 Debug 和错误定位 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C18-F01 — `ListConfiguredXrayVersions()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 列出已缓存/常用版本。 |
+| Input | 无 |
+| Output | []CoreVersion |
+| Caller / actor | C02-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 允许手工输入版本 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C18-F02 — `FetchOfficialVersionList()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 供 UI 刷新版本列表。 |
+| Input | 官方 release 地址 |
+| Output | []CoreVersion |
+| Caller / actor | C02-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 失败不影响已有版本 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C18-F03 — `CreateCoreInstallPlan(nodeID, version)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 决定安装或复用二进制。 |
+| Input | 节点/Core版本 |
+| Output | CoreInstallPlan |
+| Caller / actor | C18-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | P0只支持Xray；安装不等于应用配置。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C18-F04 — `InstallVersion(nodeID, version)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 调用远端 xnode 安装。 |
+| Input | 节点/Core版本 |
+| Output | Task |
+| Caller / actor | C02-F34 |
+| Calls | C05-F05;C18-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 下载官方版本；当前使用版本不得被删除；运行配置由显式Push应用。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C18-F07 — `GetRunningConfigState(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 探测实际运行配置标识、Core版本与运行结果。 |
+| Input | node_id |
+| Output | RunningConfigState |
+| Caller / actor | C02-F33 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 探测实际运行配置标识、Core版本与运行结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C18-F08 — `DeleteUnusedVersion(nodeID, version)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 删除当前运行配置未使用的Core版本。 |
+| Input | 版本 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 使用中返回 conflict |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F01 — `PrepareDeployment(nodeID, draftID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | Validate、Compile、CreateRevision、BuildBundle。 |
+| Input | 中心已保存配置及本次身份/策略输入 |
+| Output | DeploymentPlan |
+| Caller / actor | C19-F04 |
+| Calls | C10-F05;C10-F06;C10-F08;C17-F09;C23-F09 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 固定本次配置标识、Core配置与匹配策略；准备失败不连接节点。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F02 — `UploadDeployment(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 8 |
+| Responsibility | SFTP上传到canonical /var/lib/xui/inbox并报告传输进度。 |
+| Input | Bundle |
+| Output | RemoteBundle |
+| Caller / actor | C19-F04 |
+| Calls | C05-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 显示 bytes/progress |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F03 — `ApplyDeployment(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | orchestrator / 5 |
+| Responsibility | SSH 执行 `xnode deploy apply --json`。 |
+| Input | remote bundle path |
+| Output | NodeApplyResult |
+| Caller / actor | C19-F04 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Agent 返回逐阶段结果 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F04 — `PushNodeConfig(nodeID, options)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | orchestrator / 8 |
+| Responsibility | 完整 Push 流程。 |
+| Input | nodeID及明确Push选项，无目标槽或switch_after |
+| Output | Task |
+| Caller / actor | C02-F22;C19-F05;C19-F08;C20-F13 |
+| Calls | C19-F01;C19-F02;C19-F03;C19-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 节点确认真实运行与限制后才推进applied；回执丢失为unknown并探测。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F05 — `PushComponent(nodeID, componentPatch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 实际仍创建完整 Revision 并 Push。 |
+| Input | 单节点局部配置修改 |
+| Output | Task |
+| Caller / actor | Push/rollback HTTP API and task handler |
+| Calls | C10-F02;C19-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 避免远端碎片状态 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F06 — `FinalizeDeployment(result)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 更新 last_applied_revision 与 Snapshot。 |
+| Input | NodeApplyResult或节点实际配置探测 |
+| Output | 中心已应用配置状态 |
+| Caller / actor | C19-F04;C22-F04 |
+| Calls | C01-F26 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 仅真实applied推进标识；unknown保持未确认；写库失败后以相同标识探测修正。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F07 — `GetDeploymentDiff(nodeID, revisionID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 业务对象 + JSON Diff。 |
+| Input | 历史/当前 |
+| Output | Diff |
+| Caller / actor | Push/rollback HTTP API and task handler |
+| Calls | C01-F24;C10-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | UI 可下载 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C19-F08 — `RollbackToRevision(nodeID, revisionID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM07 / Controller Deployment & Push Planning |
+| Kind / points | service / 3 |
+| Responsibility | 重新部署历史配置。 |
+| Input | 中心历史配置标识 |
+| Output | Task |
+| Caller / actor | C02-F24 |
+| Calls | C01-F24;C19-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 读取历史配置重新Push；使用当前策略，不回滚流量或资格。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F01 — `CreateRelayLink(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 创建 service client、落地入站、源出站并绑定。 |
+| Input | source/landing/source inbounds/mode |
+| Output | RelayLink |
+| Caller / actor | C02-F42 |
+| Calls | C20-F02;C20-F03;C20-F04;C20-F05;C20-F06;C20-F09;C20-F10;C01-F45 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 仅一层中转 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F02 — `BuildRelayPreset(mode)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成默认低开销加密组合。 |
+| Input | 三种 mode |
+| Output | RelayPreset |
+| Caller / actor | C20-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 默认 VLESS RAW REALITY |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F03 — `GenerateRelayServiceIdentity(mode)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 生成专用 UUID/Auth。 |
+| Input | 模式 |
+| Output | Global/managed credential |
+| Caller / actor | C20-F01 |
+| Calls | C09-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | managed service identity与普通用户分开，不消耗普通用户B。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F04 — `ConfigureLandingInbound(link)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 创建 managed inbound。 |
+| Input | 落地节点/端口 |
+| Output | InboundConfig |
+| Caller / actor | C20-F01 |
+| Calls | C12-F01;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 默认只允许 service client |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F05 — `ConfigureSourceOutbound(link)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 创建 managed outbound。 |
+| Input | 落地地址/协议 |
+| Output | OutboundConfig |
+| Caller / actor | C20-F01 |
+| Calls | C13-F01;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 绑定 stream/security |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F06 — `BindSourceInbounds(link, ids)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 设置默认出站。 |
+| Input | 源入站列表 |
+| Output | DraftPatch |
+| Caller / actor | C20-F01 |
+| Calls | C12-F06;C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 生成最小路由 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F07 — `UpdateRelayLink(id, patch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 同步修改两端 Draft。 |
+| Input | 地址/端口/mode |
+| Output | RelayLink |
+| Caller / actor | C02-F43 |
+| Calls | C10-F02;C01-F47 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 需要分别 Push 两节点 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F08 — `DeleteRelayLink(id)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | 删除 managed 对象并解除绑定。 |
+| Input | relay_id |
+| Output | DeletePlan |
+| Caller / actor | C02-F44 |
+| Calls | C10-F02;C01-F49 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不自动删除普通用户对象 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F09 — `ValidateRelayEncryption(link)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 禁止明文链路。 |
+| Input | link |
+| Output | ValidationReport |
+| Caller / actor | C20-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | None security 仅在启用 VLESS Encryption 且模式允许时通过 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F10 — `PreviewRelayDeployOrder(link)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 先落地后入口。 |
+| Input | link |
+| Output | []Step |
+| Caller / actor | C20-F01;C20-F13 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | UI 按顺序 Push |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F11 — `ListRelayLinks(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | List relay definitions. |
+| Input | RelayFilter |
+| Output | []RelayLink |
+| Caller / actor | C02-F41 |
+| Calls | C01-F48 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F12 — `GetRelayLink(relayID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | service / 3 |
+| Responsibility | Read relay definition. |
+| Input | relay_id |
+| Output | RelayLink |
+| Caller / actor | C20-F13 |
+| Calls | C01-F46 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | RELAY_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C20-F13 — `DeployRelayLink(relayID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM11 / Encrypted Relay & Repository |
+| Kind / points | orchestrator / 5 |
+| Responsibility | Deploy landing then source according to preview order. |
+| Input | relay_id |
+| Output | []Task |
+| Caller / actor | C02-F45 |
+| Calls | C20-F12;C20-F10;C19-F04;C06-F10 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 等待落地实际applied后才Push入口；Task accepted不等于成功。终端用户B仅入口计入，两端A独立。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F01 — `CreateCloudflareProvider(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 保存 CF 配置。 |
+| Input | name/token/zone |
+| Output | DNSProvider |
+| Caller / actor | C02-F66 |
+| Calls | C01-F50 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | P0 不做复杂权限审计 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F02 — `CreateHostname(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 建立域名与节点绑定。 |
+| Input | fqdn/node/address/proxied |
+| Output | Hostname |
+| Caller / actor | C02-F68 |
+| Calls | C01-F52 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 支持 A/AAAA |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F03 — `UpsertDNSRecord(hostnameID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 通过 Controller 或节点脚本调用 CF API。 |
+| Input | hostname |
+| Output | Task |
+| Caller / actor | Domain/certificate HTTP API and task handler |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 记录 record id/结果 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F04 — `SetCloudflareProxy(hostnameID, proxied)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 修改 DNS proxied。 |
+| Input | 橙云开关 |
+| Output | Task |
+| Caller / actor | Domain/certificate HTTP API and task handler |
+| Calls | C05-F05;C01-F53 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 与证书操作分离 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F05 — `CreateCertificateProfile(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 定义节点证书策略。 |
+| Input | hostname/CA/mode/path |
+| Output | CertificateProfile |
+| Caller / actor | C02-F70 |
+| Calls | C01-F55 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 默认 ACME DNS-01 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F06 — `PushCertificatePolicy(nodeID, profileID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 写节点配置并安装 timer。 |
+| Input | 节点/策略/token |
+| Output | Task |
+| Caller / actor | C02-F01;C21-F07 |
+| Calls | C05-F06;C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 上传并调用cert.policy.apply持久化profile/token及自治timer，首次签发前完成。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F07 — `IssueCertificateNow(nodeID, profileID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 执行 `xnode cert issue`。 |
+| Input | 节点/策略 |
+| Output | Task |
+| Caller / actor | C02-F46 |
+| Calls | C06-F01;C05-F05;C21-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 结果回写状态 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F08 — `RenewCertificateNow(nodeID, profileID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 执行强制续签。 |
+| Input | 节点/策略 |
+| Output | Task |
+| Caller / actor | C02-F47 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 允许 Xray reload/restart |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F09 — `GetCertificateStatus(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 显示域名、到期、最近续签。 |
+| Input | 节点 |
+| Output | []CertificateState |
+| Caller / actor | C02-F48 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 来自 snapshot |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F10 — `BindHostnameToInbound(nodeID, inboundID, hostnameID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 设置 address/SNI/cert。 |
+| Input | 绑定 |
+| Output | Draft |
+| Caller / actor | Domain/certificate HTTP API and task handler |
+| Calls | C10-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF XHTTP/TLS 向导使用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F11 — `BuildCFXHTTPPreset(input)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 VLESS Encryption + XHTTP + TLS + CF 配置。 |
+| Input | node/hostname/port |
+| Output | DraftPatch |
+| Caller / actor | Domain/certificate HTTP API and task handler |
+| Calls | C12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 协议/transport/security 分层保存 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F12 — `ListCloudflareProviders()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | List Cloudflare provider credentials. |
+| Input | none |
+| Output | []CloudflareProvider |
+| Caller / actor | C02-F65 |
+| Calls | C01-F51 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CF_PROVIDER_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F13 — `ListHostnames(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | List hostnames and DNS/proxy state. |
+| Input | HostnameFilter |
+| Output | []Hostname |
+| Caller / actor | C02-F67 |
+| Calls | C01-F54 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | HOSTNAME_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C21-F14 — `ListCertificateProfiles(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | List certificate policies. |
+| Input | CertificateProfileFilter |
+| Output | []CertificateProfile |
+| Caller / actor | C02-F69 |
+| Calls | C01-F56 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | CERT_PROFILE_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F01 — `ScheduleNodePolling(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 按每节点间隔创建轻量探测。 |
+| Input | context、C01-F10 node source 与 C22-F02 dependency |
+| Output | error |
+| Caller / actor | C00-F05;C27-F02 |
+| Calls | C01-F10;C22-F02 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 默认 30 秒；同步启动失败返回 error，单节点 poll 失败按 C22-F02 offline 语义处理 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F02 — `PollNode(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | SSH 执行 `xnode snapshot --json`。 |
+| Input | 节点 |
+| Output | NodeSnapshot |
+| Caller / actor | C22-F01;C26-F08 |
+| Calls | C05-F04;C22-F03;C22-F04;C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 快照与events.list主动拉取，中心保存事件后events.ack；区分离线、字段unavailable和provider缺失。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F03 — `ParseNodeSnapshot(raw)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 契约版本校验与映射。 |
+| Input | JSON |
+| Output | NodeSnapshot |
+| Caller / actor | C03-F08;C22-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 原始 JSON 可供 Debug 下载 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F04 — `StoreNodeSnapshot(snapshot)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 更新 latest 与可选历史。 |
+| Input | snapshot |
+| Output | error |
+| Caller / actor | C03-F08;C22-F02 |
+| Calls | C01-F35;C23-F11;C19-F06;C01-F37 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 保存latest与图表历史；PM10独立入账；仅明确实际配置标识可修正applied。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F05 — `ComputeConnectionState(previous, current)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | online/offline/degraded。 |
+| Input | 前后快照 |
+| Output | state/event |
+| Caller / actor | poll scheduler and manual probe API |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不主动修复节点 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F06 — `GetSystemHistory(nodeID, range)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | CPU/mem/disk/network。 |
+| Input | 节点/时间 |
+| Output | Series |
+| Caller / actor | poll scheduler and manual probe API |
+| Calls | C01-F38 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按CPU/memory等系统样本读取；历史repo类型需包含系统字段，不用流量样本冒充。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F07 — `GetXrayHistory(nodeID, range)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | Xray RSS、restart、连接、流量。 |
+| Input | 节点/时间 |
+| Output | Series |
+| Caller / actor | poll scheduler and manual probe API |
+| Calls | C01-F38 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 用于图表 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C22-F08 — `TriggerManualProbe(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 立即采集详细状态。 |
+| Input | 节点 |
+| Output | Task |
+| Caller / actor | 领域注册入口/直接调用，见API_COMMANDS.md；非已实现声明 |
+| Calls | C06-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不等待周期 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F01 — `SetNodeQuota(nodeID, quota, resetPolicy, mode)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 配置节点总额度。 |
+| Input | 节点策略 |
+| Output | TrafficPolicy |
+| Caller / actor | C02-F01;C03-F10 |
+| Calls | C23-F09;C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 独立持久化 Node policy；mode 仅两种；不得修改 Draft |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F03 — `SetClientQuota(clientID, policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 配置用户额度/到期。 |
+| Input | 全局用户额度B、启用/到期/重置策略 |
+| Output | GlobalClientPolicy |
+| Caller / actor | C02-F01 |
+| Calls | C23-F12 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 中心只保存一份B，不写Draft或给每节点复制独立额度；保存后同步资格。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F04 — `GetNodeTraffic(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 显示 node/inbound/outbound/client usage。 |
+| Input | 节点 |
+| Output | NodeTrafficView |
+| Caller / actor | C02-F37 |
+| Calls | C01-F36 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 数据来自最新 snapshot |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F05 — `GetClientTrafficAcrossNodes(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 读取持久用户B账本、节点贡献与未同步状态。 |
+| Input | client_id |
+| Output | GlobalClientUsageView |
+| Caller / actor | C02-F40;C24-F01;C28-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 读取PM10持久B账本、各节点贡献与未同步状态，不以latest snapshot求和替代账本。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F06 — `ResetNodeTraffic(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 远端重置 node cycle。 |
+| Input | 节点 |
+| Output | Task |
+| Caller / actor | C02-F38 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不默认重置 client |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F08 — `ResetClientTraffic(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 只重置全局用户B周期，保持节点A、历史累计及raw baseline。 |
+| Input | 全局clientID及已冻结重置语义 |
+| Output | Task |
+| Caller / actor | C02-F32 |
+| Calls | C23-F12 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只重置B本周期，保留历史/raw baseline和A；离线迟报按中心收到时间计入新周期。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F09 — `BuildTrafficPolicyBundle(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成节点A策略和最近用户资格文档；随配置匹配应用或独立明确下发。 |
+| Input | 节点A策略、全局用户资格与节点/入站绑定 |
+| Output | TrafficPolicyDocument：节点A模式、统计身份映射和当前合同所需用户资格；不引入独立入站额度或节点独立B |
+| Caller / actor | C19-F01;C23-F01 |
+| Calls | C09-F08;C17-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只读解析绑定，生成节点需要的A和最近用户资格；不复制独立B、不改变usage、不读取Draft。 统计身份取自最终编译配置AppliedIdentities，canonical ID与展示值/凭据分离。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F10 — `ExplainUnavailable(nodeID, clientID, inboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 返回 node/inbound/client/expiry 原因。 |
+| Input | 状态组合 |
+| Output | []Reason |
+| Caller / actor | C24-F01 |
+| Calls | C01-F36 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | UI 显示精确阻断层级 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F11 — `IngestClientContributions(snapshot)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
+| Input | node/user稳定身份、累计贡献、来源与采集信息 |
+| Output | GlobalUsageUpdate |
+| Caller / actor | C22-F04 |
+| Calls | C23-F12 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C23-F12 — `SyncClientEligibility(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 中心计算资格，经既有SSH命令下发；节点持久化并执行后回传。离线保留最近限制，恢复补账再同步，接受超额。 |
+| Input | 全局B、启用/到期及节点绑定 |
+| Output | PerNodeEnforcementResults |
+| Caller / actor | C23-F03;C23-F08;C23-F11 |
+| Calls | C09-F07;C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 中心计算资格，经既有SSH命令下发；节点持久化并执行后回传。离线保留最近限制，恢复补账再同步，接受超额。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F01 — `BuildClientEndpoints(clientID, selection)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 展开可用连接。 |
+| Input | 客户端/节点/入站选择 |
+| Output | []Endpoint |
+| Caller / actor | C24-F04;C24-F06;C24-F07;C24-F08 |
+| Calls | C09-F07;C01-F24;C23-F05;C23-F10 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 默认已应用配置，结合全局资格和节点限制生成同一endpoint快照；不可用返回原因，Draft标未应用，离线标数据时间。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F02 — `BuildVLESSShareLink(endpoint, client)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 VLESS URI。 |
+| Input | VLESS 配置 |
+| Output | URI |
+| Caller / actor | C24-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 包含 transport/security/encryption/flow |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F03 — `BuildHysteria2ShareLink(endpoint, client)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 生成 hysteria2 URI。 |
+| Input | HY2 配置 |
+| Output | URI |
+| Caller / actor | C24-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 保留 ALPN、FinalMask 等可编码字段 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F04 — `ExportRawLinks(clientID, selection)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 每行一个 URI。 |
+| Input | 选择 |
+| Output | text file |
+| Caller / actor | C24-F05;C24-F09 |
+| Calls | C24-F01;C24-F02;C24-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 静态下载 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F05 — `ExportBase64(clientID, selection)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | Base64 URI 列表。 |
+| Input | 选择 |
+| Output | text file |
+| Caller / actor | C24-F09 |
+| Calls | C24-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不启动订阅 server |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F06 — `ExportXrayClientJSON(clientID, selection)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 生成 Xray 客户端配置。 |
+| Input | 选择/本地端口 |
+| Output | JSON file |
+| Caller / actor | C24-F09 |
+| Calls | C24-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | P0 支持 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F07 — `ExportAllClients(selection)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | service / 3 |
+| Responsibility | 批量静态导出。 |
+| Input | 客户端集合 |
+| Output | zip |
+| Caller / actor | LAN export dialog/API |
+| Calls | C24-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 仅局域网下载 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F08 — `PreviewExport(selection)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | UI 预览节点/标签/链接。 |
+| Input | 选择 |
+| Output | ExportPreview |
+| Caller / actor | C24-F09 |
+| Calls | C24-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不保存长期 URL |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C24-F09 — `ExportStaticSubscription(selection, format)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM15 / Reuse, Static Export & Template Repository |
+| Kind / points | orchestrator / 5 |
+| Responsibility | Dispatch to selected static export renderer. |
+| Input | selection/format |
+| Output | Artifact |
+| Caller / actor | C02-F55 |
+| Calls | C24-F08;C24-F04;C24-F05;C24-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | EXPORT_STATIC |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F01 — `GetSystemInfo(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 读取 OS/kernel/packages/services。 |
+| Input | 节点 |
+| Output | SystemInfo |
+| Caller / actor | C25-F07 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 来自 snapshot 或即时任务 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F02 — `RunAptUpdate(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 执行 apt update。 |
+| Input | 节点 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 实时输出 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F03 — `RunSystemUpgrade(nodeID, options)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 升级系统包。 |
+| Input | upgrade/dist-upgrade |
+| Output | Task |
+| Caller / actor | C02-F49 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 完成后提示是否重启 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F04 — `ListAvailableKernels(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 读取 apt 可安装内核。 |
+| Input | 节点 |
+| Output | []KernelPackage |
+| Caller / actor | C02-F50 |
+| Calls | C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Debian 12/13 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F05 — `InstallKernel(nodeID, package)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 安装指定内核。 |
+| Input | 内核包 |
+| Output | Task |
+| Caller / actor | C02-F51 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不自动 DD |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F06 — `SetDefaultKernel(nodeID, kernel)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 更新启动项。 |
+| Input | 版本 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 实现由 Node adapter |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F07 — `RebootNode(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 执行 reboot 并轮询 SSH 恢复。 |
+| Input | 节点 |
+| Output | Task |
+| Caller / actor | C02-F52 |
+| Calls | C05-F05;C05-F10;C25-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | ack仅表示接受；有界等待SSH恢复并读取新系统状态，超时显示待确认。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F08 — `ApplyNetworkTuning(nodeID, preset)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 应用常用优化。 |
+| Input | BBR/FQ/TFO/sysctl preset |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 模块化脚本 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F09 — `RemoveProviderBloat(nodeID, selections)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 停止/卸载用户选择的监控或冗余组件。 |
+| Input | 服务/包列表 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不自动猜测全部服务 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F10 — `RunCommandTemplate(nodeID, templateID, params)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 渲染受控命令并运行。 |
+| Input | 模板参数 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 显示最终命令（secret 除外） |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C25-F11 — `RunCustomCommand(nodeID, command)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 单次非交互执行。 |
+| Input | 用户输入命令 |
+| Output | Task |
+| Caller / actor | C02-F53 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | UI 显示 stdout/stderr/exit code |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F01 — `StartDD(nodeID, options)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | orchestrator / 8 |
+| Responsibility | 计划及备份后执行完整DD任务编排并持久化阶段。 |
+| Input | 明确单节点重装选项 |
+| Output | Task |
+| Caller / actor | C02-F54 |
+| Calls | C06-F01;C26-F02;C26-F03;C26-F04;C26-F05;C26-F06;C26-F07;C26-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 计划/备份→记录脚本版本参数→准备→重启→确认目标系统→bootstrap→恢复→实际探测；仅本次明确授权可跳过备份失败。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F02 — `CapturePreDDState(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 拉取唯一运行配置、Core版本、身份/累计/策略、证书与ACME自治状态。 |
+| Input | 节点 |
+| Output | RestorePackage |
+| Caller / actor | C26-F01 |
+| Calls | C27-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 失败允许 UI 强制继续 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F03 — `UploadOrInvokeDDScript(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 下载/执行选定脚本。 |
+| Input | DD plan |
+| Output | CommandResult |
+| Caller / actor | C26-F01 |
+| Calls | C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 记录脚本版本和命令 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F04 — `MarkDDRebooting(taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 进入等待 SSH 阶段。 |
+| Input | 任务 |
+| Output | error |
+| Caller / actor | C26-F01 |
+| Calls | C06-F04;C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SSH 中断不记任务失败 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F05 — `PollSSHAfterDD(nodeID, expected)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 周期重连并识别新系统。 |
+| Input | IP/port |
+| Output | SSHRecovery |
+| Caller / actor | C26-F01;C26-F09 |
+| Calls | C05-F10 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | SSH可连不等于新系统完成；确认目标系统身份，超时由用户继续。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F06 — `RebootstrapAfterDD(nodeID, restore)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 重新安装xnode、选定Core与systemd，再恢复既有状态。 |
+| Input | 恢复包 |
+| Output | TaskSteps |
+| Caller / actor | C26-F01;C26-F09 |
+| Calls | C07-F09 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 复用 Bootstrap 模块 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F07 — `RestoreNodeState(nodeID, restore)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 3 |
+| Responsibility | 恢复配置、客户端策略、usage、证书策略。 |
+| Input | RestorePackage |
+| Output | RestoreReport |
+| Caller / actor | C26-F01;C26-F09 |
+| Calls | C27-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 先恢复 state.db，再部署配置 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F08 — `FinalizeDD(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 实际探测恢复后的Agent/Core/配置与限制，成功后完成DD。 |
+| Input | 节点 |
+| Output | NodeSnapshot |
+| Caller / actor | C26-F01;C26-F09 |
+| Calls | C22-F02;C06-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 更新 Controller 状态 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C26-F09 — `ResumeDDTask(taskID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 从已持久化阶段继续。 |
+| Input | 中断任务 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C01-F28;C26-F05;C26-F06;C26-F07;C26-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按持久化阶段继续；不重放已完成破坏性脚本。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C27-F01 — `BackupController()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 3 |
+| Responsibility | SQLite + 配置文件打包。 |
+| Input | 无 |
+| Output | Artifact |
+| Caller / actor | C02-F01 |
+| Calls | C01-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 从 UI 下载 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C27-F02 — `RestoreController(file)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 8 |
+| Responsibility | 校验基本格式并恢复。 |
+| Input | 备份包 |
+| Output | Task |
+| Caller / actor | C02-F01 |
+| Calls | C01-F04;C22-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 恢复中心后先拉节点当前事实补账，再下发资格；不可从旧DB盲目重放命令。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C27-F03 — `BackupNode(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 3 |
+| Responsibility | 调用 xnode export-state 并下载。 |
+| Input | 节点 |
+| Output | Artifact |
+| Caller / actor | C02-F01;C26-F02 |
+| Calls | C05-F07;C05-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 包含唯一运行配置/Core版本、稳定身份、计数/策略及证书与ACME自治状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C27-F04 — `RestoreNode(nodeID, package)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 3 |
+| Responsibility | 上传并调用 xnode import-state。 |
+| Input | 节点/备份 |
+| Output | Task |
+| Caller / actor | C02-F01;C26-F07 |
+| Calls | C05-F06;C05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 恢复累计来源与中心已入账进度对齐后重新应用唯一配置和限制；缺失数据区间如实报告。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C27-F05 — `ExportNodeDraft(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 3 |
+| Responsibility | 导出中心 Draft。 |
+| Input | 节点 |
+| Output | JSON/YAML artifact |
+| Caller / actor | backup/import/export HTTP API/task handler |
+| Calls | C10-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 可用于人工保存 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C27-F06 — `ImportNodeDraft(nodeID, file)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM14 / DD/Reinstall & Backup/Restore |
+| Kind / points | service / 3 |
+| Responsibility | 导入为 Draft。 |
+| Input | 节点/文件 |
+| Output | Draft |
+| Caller / actor | backup/import/export HTTP API/task handler |
+| Calls | C10-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不读取节点手工配置 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C28-F01 — `GetDashboardSummary()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | persisted Snapshot readiness only; no Task data or live SSH |
+| Input | 无 |
+| Output | DashboardSummary |
+| Caller / actor | C02-F58 |
+| Calls | C01-F36 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | persisted Snapshot readiness only; no Task data or live SSH |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C28-F02 — `GetNodeCards()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 每节点状态、内存、Xray、quota、客户端数。 |
+| Input | 无 |
+| Output | []NodeCard |
+| Caller / actor | dashboard HTTP API |
+| Calls | C03-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 最多 5 节点优先完整展示 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C28-F03 — `GetTrafficOverview(range)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 按节点/inbound/outbound/client 汇总。 |
+| Input | 时间范围 |
+| Output | TrafficOverview |
+| Caller / actor | dashboard HTTP API |
+| Calls | C01-F38;C23-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 图表读取历史样本；用户全局B读PM10账本，不再次记账。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C28-F04 — `GetRecentTasks(limit)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 最近操作与结果。 |
+| Input | 数量 |
+| Output | []Task |
+| Caller / actor | C02-F76 |
+| Calls | C06-F09 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 点击进入日志 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C28-F05 — `GetExpiringItems(days)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 客户端到期与证书到期。 |
+| Input | 天数 |
+| Output | ExpirySummary |
+| Caller / actor | dashboard HTTP API |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 节点本地执行状态为准 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F01 — `DashboardPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 节点卡、总体流量、最近任务。 |
+| Input | API data |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 加载错误按模块显示 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F02 — `NodesPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 新增、测试 SSH、复制、Bootstrap。 |
+| Input | Node list |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 不隐藏离线节点 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F03 — `NodeOverviewTab(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 显示系统/Core/唯一运行配置/证书/流量摘要。 |
+| Input | Node detail |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 提供即时刷新 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F04 — `NodeXrayEditor(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 入站、出站、客户端、transport/security 分栏。 |
+| Input | Draft |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 保存 Draft 与 Push 分离 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F05 — `InboundEditor()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 协议、传输、安全分步表单。 |
+| Input | Inbound schema |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 兼容矩阵动态过滤但不混合命名 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F06 — `OutboundEditor()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | Freedom/中转/WARP 等。 |
+| Input | Outbound schema |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 每入站选择默认出站 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F07 — `AdvancedStreamEditor()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 常用字段 + 折叠高级字段。 |
+| Input | sockopt/finalmask/xmux |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | Raw JSON 可见 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F08 — `ClientsPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 显示用户全局B、启用/到期、节点绑定、各节点贡献与同步状态。 |
+| Input | global clients |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 创建一次，多节点复用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F09 — `TemplatesPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 保存和实例化配置。 |
+| Input | templates |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 不做自动模板同步 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F10 — `DeploymentsPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | Diff、Compile、Push、Rollback、日志。 |
+| Input | tasks/revisions |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 每个步骤可 debug |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F11 — `StatisticsPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 节点/inbound/outbound/client 统计。 |
+| Input | traffic APIs |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 显示计量模式 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F12 — `CertificatesPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | CF DNS、签发、续签、绑定。 |
+| Input | domain/cert |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 显示节点本地状态 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F13 — `SystemPage(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 更新内核、升级、优化、命令。 |
+| Input | system ops |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | Web 控制 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F14 — `DDPage(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 8 |
+| Responsibility | 重装与回填进度。 |
+| Input | DD options/status |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 仅单节点 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F15 — `SubscriptionExportDialog()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 生成并下载静态文件。 |
+| Input | client selection |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 无公网 URL |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F16 — `RawConfigDebugPanel()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 查看最终配置、Diff 和错误 path。 |
+| Input | Draft/IR/JSON/trace |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | — |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Result / debug | 主要 Debug 工具 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## C29-F17 — `TasksPage()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM16 / Web Application & Operations UI |
+| Kind / points | ui / 2 |
+| Responsibility | 独立/tasks任务历史页；消费GET /api/v1/tasks?limit=20，九字段原样展示，payload仅作opaque JSON。 |
+| Input | GET /api/v1/tasks?limit=20 |
+| Output | UI |
+| Caller / actor | React router/user interaction |
+| Calls | C02-F76 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 独立 /tasks；九字段 wire 原样展示且 payload 仅作 opaque JSON |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N00-F01 — `InitNode(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 创建目录、state.db、默认 meta。 |
+| Input | 稳定node_id及canonical Agent config |
+| Output | InitResult |
+| Caller / actor | xnode bootstrap CLI |
+| Calls | N03-F01;N03-F02;N03-F04;N03-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 写/etc/xui/agent/config.json，初始化DB；不从备用来源猜Core/API地址。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N00-F02 — `InstallAgent(binary)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 安装 xnode-agent 与 xnode。 |
+| Input | binary path |
+| Output | InstallResult |
+| Caller / actor | xnode bootstrap CLI |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 显示版本 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N00-F03 — `InstallSystemdUnits(templates)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 安装 agent/xray/cert units。 |
+| Input | unit templates |
+| Output | error |
+| Caller / actor | xnode bootstrap CLI |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | daemon-reload |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N00-F04 — `CreateNodeDirectories()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 创建 etc/var/opt/run 路径。 |
+| Input | 无 |
+| Output | LayoutReport |
+| Caller / actor | xnode bootstrap CLI |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 权限失败明确路径 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N00-F05 — `DetectNodeEnvironment()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | Debian/arch/systemd/资源。 |
+| Input | 无 |
+| Output | EnvironmentReport |
+| Caller / actor | xnode bootstrap CLI |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 供 bootstrap |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N00-F06 — `UpgradeNodePackage(binary)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 替换 xnode/agent 并重启 agent。 |
+| Input | 新二进制 |
+| Output | UpgradeResult |
+| Caller / actor | xnode bootstrap CLI |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 版本可回显 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N01-F01 — `RunAgent(ctx, cfg)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | orchestrator / 5 |
+| Responsibility | 打开 DB、启动 UDS、启动周期任务。 |
+| Input | NodeConfig |
+| Output | error |
+| Caller / actor | systemd xnode-agent service |
+| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 加载配置、注册实际handler、接受连接并启动scheduler；CLI转发NDJSON。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N01-F02 — `LoadAgentConfig()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 严格解码 traffic/path 与 nested `core.type`/`core.api_address`，形成 core-neutral AgentConfig；P0 只接受 Xray。 |
+| Input | /etc/xui/agent/config.json |
+| Output | AgentConfig |
+| Caller / actor | N01-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | strict JSON；traffic 默认 5s；core.type=xray 与 loopback core.api_address 必填且无默认端口；失败 node.agent_config_load_failed |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N01-F03 — `StartSchedulers(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 启动 traffic/health/cert/cleanup ticker。 |
+| Input | Agent deps |
+| Output | error |
+| Caller / actor | N01-F01 |
+| Calls | N05-F01;N06-F01;N09-F04;N12-F06;N06-F11;N06-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 调度采集、节点周期重置和证书续签；日常限制链先N06-F01评估再N06-F05执行，错误明确记录。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N01-F04 — `AgentHealth()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 返回 uptime、goroutine、DB 与 active Core 状态；公共字段为 `core_type`/`core_healthy`，P0 adapter 检查 `xray.service`。 |
+| Input | caller-owned DB、Core health probe |
+| Output | AgentHealth |
+| Caller / actor | N02-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 仅Ping既有DB；成功完成检查返回已知字段与组件unhealthy状态，命令无法执行才返回错误。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N01-F05 — `ReloadAgentConfig()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 配置变更后重载非关键参数。 |
+| Input | 无 |
+| Output | error |
+| Caller / actor | systemd xnode-agent service |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 无需重启 Xray |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N01-F06 — `ShutdownAgent(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 停止接单、提交当前 delta、关闭 UDS/DB。 |
+| Input | 信号 |
+| Output | error |
+| Caller / actor | systemd xnode-agent service |
+| Calls | N05-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | AGENT_STOP |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F01 — `ListenUnixSocket(path)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 监听canonical /run/xui/agent.sock。 |
+| Input | exact non-empty filesystem socket path; caller resolves default /run/xui/agent.sock |
+| Output | owned listener holding path+.lock through Close cleanup |
+| Caller / actor | N01-F01 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | NODE_IPC_LISTEN; non-blocking lifetime flock serializes stale cleanup/bind/Close |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F02 — `RegisterCommand(name, handler)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 注册deployment/runtime/traffic/certificate/system命令。 |
+| Input | 命令名/handler |
+| Output | 无 |
+| Caller / actor | N01-F01 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 重复命令失败启动 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F03 — `HandleCommand(conn)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 解码请求、调用 handler、编码响应。 |
+| Input | UDS connection |
+| Output | CommandResponse |
+| Caller / actor | N01-F01 |
+| Calls | N02-F04;N02-F06;N02-F05;N02-F07;N02-F08;N02-F09;N02-F10;N02-F12;N02-F13;N02-F14;N02-F15;N02-F16;N02-F17;N02-F18;N02-F19;N02-F20;N02-F21;N02-F22;N02-F23;N07-F02;N07-F07;N08-F04;N09-F02;N11-F01;N11-F05;N11-F06;N11-F07;N06-F01;N06-F05 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 带 request_id |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F04 — `ValidateCommandVersion(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 检查契约版本。 |
+| Input | schema_version |
+| Output | error |
+| Caller / actor | N02-F03 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 不兼容返回 COMMAND_VERSION_UNSUPPORTED |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F05 — `StreamCommandLogs(req, writer)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 逐行 JSON event。 |
+| Input | 长任务日志 |
+| Output | 无 |
+| Caller / actor | N02-F03 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | xnode CLI 转发到 SSH stdout |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F06 — `RecoverCommandPanic(handler)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | service / 3 |
+| Responsibility | 避免 Agent 进程因单命令退出。 |
+| Input | handler |
+| Output | error response |
+| Caller / actor | N02-F03 |
+| Calls | — |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 记录 stack 供 debug |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F07 — `HandleAgentHealth(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | transport / 3 |
+| Responsibility | Invoke an AgentHealthProvider callback injected during N01 startup; N02 does not import N01. |
+| Input | CommandRequest |
+| Output | AgentHealth |
+| Caller / actor | N02-F03 |
+| Calls | N01-F04 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 成功健康查询包含core_type/core_healthy及部分字段；组件unhealthy不使dispatcher丢弃data。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F08 — `HandleSnapshot(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | transport / 3 |
+| Responsibility | Build snapshot JSON. |
+| Input | CommandRequest |
+| Output | NodeSnapshot |
+| Caller / actor | N02-F03 |
+| Calls | N10-F07 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_SNAPSHOT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F09 — `HandleDeployApply(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | transport / 3 |
+| Responsibility | Execute full bundle apply sequence. |
+| Input | bundle path/options |
+| Output | NodeApplyResult |
+| Caller / actor | N02-F03 |
+| Calls | N08-F06 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_DEPLOY_APPLY |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F10 — `HandleRuntimeStatus(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | transport / 3 |
+| Responsibility | CMD_RUNTIME_STATUS |
+| Input | CommandRequest |
+| Output | RunningConfigState |
+| Caller / actor | N02-F03 |
+| Calls | N07-F01 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_RUNTIME_STATUS |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F12 — `HandleTrafficReset(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | 重置本地节点A周期并重算有效限制。 |
+| Input | 本节点nodeID；只重置节点A周期 |
+| Output | ResetResult |
+| Caller / actor | N02-F03 |
+| Calls | N05-F08 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_TRAFFIC_RESET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F13 — `HandleCertificateIssue(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Issue certificate. |
+| Input | profile_id |
+| Output | CertificateState |
+| Caller / actor | N02-F03 |
+| Calls | N09-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_CERT_ISSUE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F14 — `HandleCertificateRenew(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | transport / 3 |
+| Responsibility | Run renewal path. |
+| Input | profile_id、force=true（手动）；周期由scheduler调用 |
+| Output | RenewReport |
+| Caller / actor | N02-F03 |
+| Calls | N09-F04 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | 指定profile强制续签参数原样传递。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F15 — `HandleKernelList(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | List kernels. |
+| Input | CommandRequest |
+| Output | Kernel[] |
+| Caller / actor | N02-F03 |
+| Calls | N11-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_KERNEL_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F16 — `HandleKernelInstall(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Install kernel. |
+| Input | package |
+| Output | InstallResult |
+| Caller / actor | N02-F03 |
+| Calls | N11-F04 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_KERNEL_INSTALL |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F17 — `HandleSystemUpgrade(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Upgrade system. |
+| Input | mode |
+| Output | UpgradeResult |
+| Caller / actor | N02-F03 |
+| Calls | N11-F02 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_SYSTEM_UPGRADE |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F18 — `HandleSystemReboot(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Reboot node. |
+| Input | CommandRequest |
+| Output | RebootAccepted |
+| Caller / actor | N02-F03 |
+| Calls | N11-F08 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_SYSTEM_REBOOT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F19 — `HandleCustomCommand(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | transport / 3 |
+| Responsibility | Run user command. |
+| Input | command/stdin |
+| Output | CommandResult |
+| Caller / actor | N02-F03 |
+| Calls | N11-F09 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_CUSTOM_COMMAND |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F20 — `HandleStateExport(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | transport / 3 |
+| Responsibility | Export node state. |
+| Input | output |
+| Output | StatePackage |
+| Caller / actor | N02-F03 |
+| Calls | N12-F04 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_STATE_EXPORT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F21 — `HandleStateImport(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | transport / 3 |
+| Responsibility | Import node state. |
+| Input | package |
+| Output | RestoreReport |
+| Caller / actor | N02-F03 |
+| Calls | N12-F05 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_STATE_IMPORT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F22 — `HandleEventList(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | transport / 3 |
+| Responsibility | List events. |
+| Input | after/limit |
+| Output | NodeEvent[] |
+| Caller / actor | N02-F03 |
+| Calls | N12-F02 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_EVENT_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N02-F23 — `HandleEventAck(req)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | transport / 3 |
+| Responsibility | Ack events. |
+| Input | sequence |
+| Output | AckResult |
+| Caller / actor | N02-F03 |
+| Calls | N12-F03 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Result / debug | CMD_EVENT_ACK |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F01 — `OpenStateDB(path)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | repository / 2 |
+| Responsibility | WAL + busy timeout。 |
+| Input | DB path |
+| Output | *sql.DB |
+| Caller / actor | N00-F01;N01-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_DB_OPEN |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F02 — `MigrateStateDB(db)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | repository / 2 |
+| Responsibility | 创建节点表。 |
+| Input | DB |
+| Output | MigrationReport |
+| Caller / actor | N00-F01;N01-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 版本独立于 Controller DB |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F03 — `WithStateTx(fn)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | repository / 2 |
+| Responsibility | 计量/状态原子更新。 |
+| Input | 事务函数 |
+| Output | error |
+| Caller / actor | 领域调用方/用户操作 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 短事务 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F04 — `GetMeta(key)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | repository / 2 |
+| Responsibility | 读取节点元数据。 |
+| Input | key |
+| Output | value |
+| Caller / actor | N00-F01;N08-F02;N09-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_META_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F05 — `SetMeta(key, value)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM01 / Node Platform Foundation |
+| Kind / points | repository / 2 |
+| Responsibility | 写入节点元数据。 |
+| Input | key/value |
+| Output | error |
+| Caller / actor | N00-F01;N09-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_META_SET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F07 — `RunningConfigRepo.Get()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | repository / 2 |
+| Responsibility | NODE_RUNNING_CONFIG_GET |
+| Input | 无 |
+| Output | RunningConfigState |
+| Caller / actor | N07-F01;N07-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_RUNNING_CONFIG_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F08 — `RunningConfigRepo.Upsert(state)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | repository / 2 |
+| Responsibility | 只保存唯一运行配置状态，不把检查/安装成功写为已应用。 |
+| Input | 配置标识、Core版本及真实应用结果 |
+| Output | error |
+| Caller / actor | N07-F08;N08-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只保存唯一运行配置状态，不把检查/安装成功写为已应用。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F10 — `CounterRepo.Get(scope)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 读取计数器。 |
+| Input | TrafficScope |
+| Output | TrafficCounter |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | COUNTER_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F11 — `CounterRepo.Upsert(counter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 写入计数器。 |
+| Input | TrafficCounter |
+| Output | error |
+| Caller / actor | node modules through state interfaces |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | COUNTER_REPO_UPSERT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F12 — `CounterRepo.AddDelta(scope, directionalDelta, cycleDelta, currentRaw, bootID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 8 |
+| Responsibility | COUNTER_REPO_DELTA；单条 SQLite statement 原子累计 directional totals/cycle 并替换 raw+boot；node cycleDelta 来自 N05-F05，不固定为 uplink+downlink |
+| Input | scope、uplink/downlink delta、独立 cycle delta、当前 raw uplink/downlink、Xray boot ID |
+| Output | TrafficCounter |
+| Caller / actor | N05-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | COUNTER_REPO_DELTA；单条 SQLite statement 原子累计 directional totals/cycle 并替换 raw+boot；node cycleDelta 来自 N05-F05，不固定为 uplink+downlink |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F13 — `CounterRepo.List(filter)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 列出计数器。 |
+| Input | CounterFilter |
+| Output | []TrafficCounter |
+| Caller / actor | N05-F06;N05-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | COUNTER_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F14 — `CounterRepo.ResetCycle(scope, epoch)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 仅清指定本周期；保留历史累计及raw baseline。 |
+| Input | scope/epoch |
+| Output | TrafficCounter |
+| Caller / actor | N05-F08;N06-F11 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | COUNTER_REPO_RESET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F15 — `EnforcementRepo.Get(scope)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 读取执行状态。 |
+| Input | TrafficScope |
+| Output | EnforcementState |
+| Caller / actor | node modules through state interfaces |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | ENFORCEMENT_REPO_GET |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F16 — `EnforcementRepo.Upsert(state)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 写入允许/阻断状态。 |
+| Input | EnforcementState |
+| Output | error |
+| Caller / actor | N06-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | ENFORCEMENT_REPO_UPSERT |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F17 — `EnforcementRepo.List()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 列出执行状态。 |
+| Input | 无 |
+| Output | []EnforcementState |
+| Caller / actor | node modules through state interfaces |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | ENFORCEMENT_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F18 — `EventRepo.Append(event)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 追加本地事件。 |
+| Input | NodeEvent |
+| Output | sequence |
+| Caller / actor | N12-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_EVENT_REPO_APPEND |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F19 — `EventRepo.List(after, limit)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 读取未同步事件。 |
+| Input | sequence/limit |
+| Output | []NodeEvent |
+| Caller / actor | N12-F02;N12-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_EVENT_REPO_LIST |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F20 — `EventRepo.Ack(sequence)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 记录 Controller 已接收序号。 |
+| Input | sequence |
+| Output | error |
+| Caller / actor | N12-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NODE_EVENT_REPO_ACK |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F21 — `ExportState()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 供 backup/DD。 |
+| Input | 无 |
+| Output | SQLite/JSON package |
+| Caller / actor | N12-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 关闭或一致性备份 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F22 — `ImportState(package)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | repository / 2 |
+| Responsibility | 恢复自治状态。 |
+| Input | 恢复包 |
+| Output | RestoreReport |
+| Caller / actor | N12-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 完成后 Agent reload |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F23 — `ReplaceCurrentTrafficPolicy(ctx, policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 在 state.db 原子替换唯一完整 current policy；不清零或改写任何 usage/counter |
+| Input | 已解码并验证的完整 TrafficPolicyDocument：NodeUsageMode + client/inbound/outbound stats identity maps |
+| Output | error |
+| Caller / actor | N08-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 在 state.db 原子替换唯一完整 current policy；不清零或改写任何 usage/counter |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N03-F24 — `CurrentTrafficCollectionPolicy(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | repository / 2 |
+| Responsibility | 从 state.db singleton current policy 单次返回 typed node_usage_mode 与 client/inbound/outbound stat identity maps；缺失、重复、冲突或非法直接失败；无 default/fallback |
+| Input | context |
+| Output | (TrafficCollectionPolicy, error) |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 从 state.db singleton current policy 单次返回 typed node_usage_mode 与 client/inbound/outbound stat identity maps；缺失、重复、冲突或非法直接失败；无 default/fallback |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F01 — `TestConfig(binary, configPath)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 执行 Xray 官方 config test。 |
+| Input | Xray binary/config |
+| Output | TestResult |
+| Caller / actor | N04-F09;N07-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 保存 stdout/stderr |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F02 — `StartConfiguredCore(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 启动唯一有效Core配置；有效用户已按最新限制构造。 |
+| Input | 当前Core配置与有效用户集合 |
+| Output | RuntimeStatus |
+| Caller / actor | N07-F04 |
+| Calls | N04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 启动并检查真实状态；有效用户已按本地限制构造。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F03 — `StopActive()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 停止当前 Xray。 |
+| Input | 无 |
+| Output | RuntimeStatus |
+| Caller / actor | N07-F04 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 停止Core，不修改配置标识或流量状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F04 — `RestartActive()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | systemctl restart。 |
+| Input | 无 |
+| Output | RuntimeStatus |
+| Caller / actor | N04-F09;N09-F06 |
+| Calls | N04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 仅restart并返回运行状态，不单独声明业务就绪。调用方N09-F06或N06-F05经N06-F08/N04-F09负责全部限制重施加后才ready。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F05 — `GetRuntimeStatus()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | PID、RSS、started_at、exit。 |
+| Input | 无 |
+| Output | RuntimeStatus |
+| Caller / actor | N04-F02;N04-F04;N07-F04;N07-F08;N10-F02 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | snapshot 使用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F06 — `QueryStats(pattern, reset)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 调用 127.0.0.1 gRPC API。 |
+| Input | stats query |
+| Output | []RawStat |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 失败不清空本地计量 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F07 — `AddVLESSUser(inboundTag, user)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 8 |
+| Responsibility | HandlerService 热添加。 |
+| Input | tag/user |
+| Output | error |
+| Caller / actor | N06-F07 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 失败可 fallback restart |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F08 — `RemoveVLESSUser(inboundTag, email)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | HandlerService 热移除。 |
+| Input | tag/email |
+| Output | error |
+| Caller / actor | N06-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Agent 额度执行 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F09 — `ReplaceHysteriaUsers(config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 仅替换有效Hysteria用户集合并执行一次检查/重启，不创建独立部署真相。 |
+| Input | 新配置 |
+| Output | error |
+| Caller / actor | N06-F08 |
+| Calls | N04-F01;N04-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只应用调用方已按限制过滤的Hysteria用户集合；重建Core后由拥有完整EnforcementPlan的N06-F05重施加其他协议限制，不递归调用评估器。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F10 — `GetXrayBootID(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | provider 内部读取固定 xray.service MainPID 与 /proc starttime；PM10 不传 PID；防止重启 delta 错算 |
+| Input | context |
+| Output | (string, error) |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | provider 内部读取固定 xray.service MainPID 与 /proc starttime；PM10 不传 PID；防止重启 delta 错算 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N04-F11 — `ReadRecentLogs(lines)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | journalctl xray。 |
+| Input | 行数 |
+| Output | LogChunk |
+| Caller / actor | node deployment/runtime/quota/metrics modules |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | UI 节点日志 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F01 — `CollectTrafficOnce(ctx)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | orchestrator / 5 |
+| Responsibility | policy-first；QueryStats("", false) 恰一次；display email/Xray identity/canonical ID 显式映射；全部 baseline pre-read 后计算；canonical scope 顺序逐行写且 node 最后；缺失/非法 policy 无 fallback；provider/read 失败零写，write 失败停止并返回已提交 report |
+| Input | context |
+| Output | (TrafficCollectReport, error)：raw_stats int、ignored_stats int、counters_updated int、committed_node_usage_delta int64、boot_changed bool |
+| Caller / actor | N01-F03;N01-F06 |
+| Calls | N03-F24;N04-F10;N04-F06;N05-F02;N03-F10;N05-F03;N05-F04;N05-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | policy-first；QueryStats("", false) 恰一次；display email/Xray identity/canonical ID 显式映射；全部 baseline pre-read 后计算；canonical scope 顺序逐行写且 node 最后；缺失/非法 policy 无 fallback；provider/read 失败零写，write 失败停止并返回已提交 report |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F02 — `ParseXrayStatName(name)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 解析 user/inbound/outbound uplink/downlink。 |
+| Input | stat name |
+| Output | scope/direction/id |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 未知项忽略并 debug |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F03 — `ComputeDelta(lastRaw, currentRaw, bootChanged)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 处理递增、重启归零。 |
+| Input | 计数值 |
+| Output | delta |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 同boot原始counter降低或新boot，delta=currentRaw；历史累计不丢；主动reset不改raw baseline。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F04 — `ApplyCounterDelta(scope, directionalDelta, cycleDelta, currentRaw, bootID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | thin service；原样单次调用 N03-F12；不重算 mode、不重试、不吞错 |
+| Input | scope、directional delta、独立 cycle delta、current raw、boot ID |
+| Output | TrafficCounter |
+| Caller / actor | N05-F01 |
+| Calls | N03-F12 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | thin service；原样单次调用 N03-F12；不重算 mode、不重试、不吞错 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F05 — `ComputeNodeUsage(mode, deltas)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 按已配置模式计算节点A：max(in,out)、in+out或out；三模式明确选择，UI必填且初始sum_in_out，节点缺失/非法失败。 |
+| Input | mode=max_in_out\|sum_in_out\|outbound_only，以及本次directional deltas |
+| Output | bytes |
+| Caller / actor | N05-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 从完整本地policy读取三模式之一；无缺失默认值。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F06 — `AggregateClientUsage(clientID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 按稳定用户身份汇总本节点Core计数，不因多个入站引用重复求和。 |
+| Input | 客户端 |
+| Output | bytes |
+| Caller / actor | agent traffic scheduler or reset command |
+| Calls | N03-F13 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按稳定用户email读取Core已聚合counter，不按多个入站绑定重复相加。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F07 — `SnapshotTraffic()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 生成 Controller 拉取结构。 |
+| Input | 无 |
+| Output | TrafficContributionSnapshot |
+| Caller / actor | N10-F04 |
+| Calls | N03-F13 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 稳定node/user身份、来源、累计与采集信息；节点A周期不改全局用户贡献累计。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N05-F08 — `ResetNodeCycle(nodeID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 重置节点A本周期并更新epoch；保留历史累计、raw baseline与用户贡献。 |
+| Input | 本节点明确nodeID |
+| Output | ResetResult |
+| Caller / actor | N02-F12 |
+| Calls | N03-F14;N06-F01;N06-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不重置B，不提供入站独立额度周期。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F01 — `EvaluateAllPolicies(now)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | orchestrator / 5 |
+| Responsibility | 只评估节点A、入站绑定和已收到的用户B资格，返回EnforcementPlan。 |
+| Input | 当前时间、有效/本次配置身份与本地限制 |
+| Output | EnforcementPlan |
+| Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N07-F04;N08-F06;N09-F06;N12-F05 |
+| Calls | N06-F02;N06-F03;N06-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 纯评估，不执行Core变更；需要生效的调用方显式将计划交N06-F05。配置检查阶段可用此结果构造有效用户集合。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F02 — `EvaluateNodePolicy(policy, usage)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 判断总额度。 |
+| Input | 节点策略/用量 |
+| Output | Decision |
+| Caller / actor | N06-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | reason=node_quota/manual |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F03 — `EvaluateInboundPolicy(binding, parent)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 按入站绑定启用状态和父级限制判断可用性，不建立独立入站额度。 |
+| Input | 入站绑定启用状态、父级节点限制 |
+| Output | Decision |
+| Caller / actor | N06-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 节点A不可用时继承parent_disabled；用户B按用户资格执行，入站不是第三层额度。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F04 — `EvaluateClientPolicy(binding, receivedEligibility, parents, now)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 判断 enabled/quota/expiry/parent。 |
+| Input | 绑定、最近收到用户资格、父级限制/到期 |
+| Output | Decision |
+| Caller / actor | N06-F01 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 节点执行本地A与最近B资格，不独立计算完整B；离线不自动解禁。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F05 — `ApplyEnforcementPlan(plan)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 4 |
+| Responsibility | 日常应用变化项；Core重建后必须重施加当前全部限制。 |
+| Input | EnforcementPlan及runtime重建标记 |
+| Output | ApplyReport |
+| Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N08-F06;N09-F06;N12-F05 |
+| Calls | N06-F06;N06-F07;N06-F08;N06-F09;N06-F10;N03-F16 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 日常只处理变化；若计划执行导致Core重建，则在该重建完成后重施加完整计划（含VLESS等），全部成功才业务就绪。不从执行器反调评估/自身造成重启循环。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F06 — `DisableVLESSClient(binding)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 调用 RemoveVLESSUser。 |
+| Input | 客户端/入站 |
+| Output | error |
+| Caller / actor | N06-F05 |
+| Calls | N04-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 多入站逐个处理 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F07 — `EnableVLESSClient(binding)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 调用 AddVLESSUser。 |
+| Input | 客户端/入站 |
+| Output | error |
+| Caller / actor | N06-F05 |
+| Calls | N04-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 配置仍存在于本地 policy |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F08 — `ApplyHysteriaClientChanges(changes)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 批量重建 users 并重启一次。 |
+| Input | HY2 变化集合 |
+| Output | error |
+| Caller / actor | N06-F05 |
+| Calls | N04-F09 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 根据完整计划构造Hysteria用户集合并最多重启一次；返回Core重建事实，N06-F05随后恢复其他协议限制。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F09 — `DisableInbound(inboundID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 重建配置或移除 handler。 |
+| Input | 入站 |
+| Output | error |
+| Caller / actor | N06-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按支持能力选择 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F10 — `DisableNodeTraffic()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 禁用业务入站/用户，不停止 Agent/SSH。 |
+| Input | 节点总额度满 |
+| Output | error |
+| Caller / actor | N06-F05 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 所有用户不可用 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N06-F11 — `ProcessScheduledResets(now)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | daily/weekly/monthly/fixed/manual。 |
+| Input | 时间 |
+| Output | ResetReport |
+| Caller / actor | N01-F03 |
+| Calls | N03-F14;N06-F01;N06-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只处理节点A本地周期；B由中心推进。保留历史/raw baseline，重置后重算全部有效限制。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N07-F01 — `GetRunningConfig()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 读取唯一配置与实际状态。 |
+| Input | 无 |
+| Output | RunningConfigState |
+| Caller / actor | N02-F10;N10-F03 |
+| Calls | N03-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 读取唯一配置与实际状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N07-F02 — `InstallCore(version, source)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 下载或接收 Xray 二进制。 |
+| Input | Core版本/官方URL |
+| Output | InstallResult |
+| Caller / actor | N02-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 安装二进制，不提前改变有效配置状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N07-F03 — `CheckCandidateConfig(revision, config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 4 |
+| Responsibility | 测试失败保留有效配置与策略；临时候选不是备用配置。 |
+| Input | 本次配置标识/临时候选文件 |
+| Output | ConfigCheckResult |
+| Caller / actor | N08-F05 |
+| Calls | N04-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 测试失败保留有效配置与策略；临时候选不是备用配置。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N07-F04 — `ApplyRunningConfig(candidate, policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | orchestrator / 5 |
+| Responsibility | 按最新限制构造有效用户后启动；失败报告旧配置仍运行/已恢复/服务不可用。无永久双配置。 |
+| Input | 已检查候选配置、匹配策略与本次恢复上下文 |
+| Output | RuntimeApplyResult |
+| Caller / actor | N08-F06 |
+| Calls | N06-F01;N04-F03;N04-F02;N04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按最新限制构造有效用户后启动；失败报告旧配置仍运行/已恢复/服务不可用。无永久双配置。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N07-F07 — `DeleteUnusedCoreVersion(version)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 禁止删除当前运行版本。 |
+| Input | 未使用Core版本 |
+| Output | error |
+| Caller / actor | N02-F03 |
+| Calls | N03-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 禁止删除当前运行版本。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N07-F08 — `ReconcileRunningConfigState()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 只按实际运行事实核对配置标识，不猜测已应用。 |
+| Input | 运行进程与本地配置状态 |
+| Output | RepairReport |
+| Caller / actor | deployment command and runtime command |
+| Calls | N04-F05;N03-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 只按实际运行事实核对配置标识，不猜测已应用。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F01 — `InspectBundle(path)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 读取 schema/node/revision/core type/version，保持共享 Bundle consumer core-neutral。 |
+| Input | bundle path |
+| Output | BundleManifest |
+| Caller / actor | N08-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 读取 schema/node/revision/core type/version；不做密码学验证 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F02 — `ValidateBundleTarget(manifest)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 防止明显推错节点或版本。 |
+| Input | node_id/schema |
+| Output | error |
+| Caller / actor | N08-F06 |
+| Calls | N03-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 功能性校验 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F03 — `ExtractBundle(path, staging)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 完整decode后独占创建调用前不存在的staging；已存在则冲突且不修改。按Kind固定物化core-config与traffic-policy，未知Kind不物化；创建后失败删除staging，成功交调用外围清理。保持当前单运行配置产品合同。 |
+| Input | bundle JSON path；调用前不存在的 staging |
+| Output | PM08 Node-local ExtractReport 仅含 CoreConfigPath、TrafficPolicyPath；对应 component 缺失则字段为空；不增加 count/bytes/digest/time/status 或通用 registry |
+| Caller / actor | N08-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 完整decode后独占创建调用前不存在的staging；已存在则冲突且不修改。按Kind固定物化core-config与traffic-policy，未知Kind不物化；创建后失败删除staging，成功交调用外围清理。保持当前单运行配置产品合同。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F04 — `ApplyPolicyDocument(policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 事务写 state DB。 |
+| Input | 完整TrafficPolicyDocument JSON：NodeUsageMode及client/inbound/outbound统计身份映射；用户资格遵循中心全局B合同 |
+| Output | PolicyApplyResult |
+| Caller / actor | N02-F03;N08-F06 |
+| Calls | N03-F23 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 已确认本次配置可运行后提交匹配策略；失败恢复匹配有效状态；不清usage、不覆盖更新的用户限制。 strict decode/validate后调用PM10 N03-F23原子保存；不直接调用通用transaction。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F05 — `CheckBundleConfig(manifest, config)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 检查通过前不提交策略或有效配置。 |
+| Input | 本次配置标识与候选配置 |
+| Output | ConfigCheckResult |
+| Caller / actor | N08-F06 |
+| Calls | N07-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 检查通过前不提交策略或有效配置。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F06 — `ApplyBundle(path)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 拥有单配置Apply完整主流程；失败返回真实阶段与匹配配置/策略恢复结果。 |
+| Input | 本次Bundle路径 |
+| Output | NodeApplyResult |
+| Caller / actor | N02-F09 |
+| Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 检查→按匹配策略及最新限制构造有效用户→应用配置→提交匹配策略→限制重协调→记录。任一步失败恢复匹配的有效配置/策略并返回真实恢复状态；只有全部成功推进applied。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F07 — `RecordDeployment(result)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 8 |
+| Responsibility | 保存本次与实际配置标识、Core及应用/恢复状态，成功才推进applied。 |
+| Input | 本次/实际配置标识、阶段、应用/恢复真实结果 |
+| Output | DeploymentRecord |
+| Caller / actor | N08-F06 |
+| Calls | N03-F08 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 失败不得推进applied，snapshot可核对回执丢失结果。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N08-F08 — `CleanupInbox()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM08 / Node Core Runtime & Deployment Apply |
+| Kind / points | service / 3 |
+| Responsibility | 清理旧 bundle。 |
+| Input | 无 |
+| Output | CleanupReport |
+| Caller / actor | N08-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 保留最近 N 个 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F01 — `InstallACMEClient()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 安装 acme.sh。 |
+| Input | 无 |
+| Output | InstallResult |
+| Caller / actor | N09-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按需运行 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F02 — `ApplyCertificatePolicy(policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 写 root-only 配置并安装 timer。 |
+| Input | 域名/CF token/path/timer |
+| Output | error |
+| Caller / actor | N02-F03 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | NAS 离线可运行 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F03 — `IssueCertificate(profileID)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 在Node本地生成业务证书私钥并执行DNS-01签发，Controller只下发证书策略；签发后安装与重载返回实际结果。 |
+| Input | 策略 |
+| Output | CertificateState |
+| Caller / actor | N02-F13;N09-F04 |
+| Calls | N09-F01;N09-F05;N09-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 日志隐藏 token |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F04 — `RenewCertificates(now, profileID, force)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 检查并续签。 |
+| Input | 周期调用now或手动profileID/force=true |
+| Output | RenewReport |
+| Caller / actor | N01-F03;N02-F14 |
+| Calls | N09-F03 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 每日仅处理due；手动强制指定profile；skip为无需续签。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F05 — `InstallCertificateFiles(result)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 安装到固定路径。 |
+| Input | 候选证书、目标固定路径及旧文件恢复上下文 |
+| Output | error |
+| Caller / actor | N09-F03 |
+| Calls | N03-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 验证候选后替换；保留本次失败恢复上下文。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F06 — `ReloadXrayAfterRenew()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 配置测试后 restart/reload。 |
+| Input | 新证书及本次旧文件恢复上下文 |
+| Output | error |
+| Caller / actor | N09-F03 |
+| Calls | N04-F04;N06-F01;N06-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 重载失败恢复旧运行文件并记录实际状态；重新施加限制后才就绪。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N09-F07 — `GetCertificateSnapshot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
+| Kind / points | service / 3 |
+| Responsibility | 域名、路径、到期、最近结果。 |
+| Input | 无 |
+| Output | []CertificateState |
+| Caller / actor | N10-F05 |
+| Calls | N03-F04 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Controller 拉取 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F01 — `CollectSystemMetrics()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | CPU/load/memory/swap/disk/network/uptime/kernel。 |
+| Input | 无 |
+| Output | SystemMetrics |
+| Caller / actor | N10-F06 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 命令/文件读取失败字段标记 unavailable |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F02 — `CollectXrayMetrics()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | PID/RSS/version/start/restart/listeners。 |
+| Input | 无 |
+| Output | XrayMetrics |
+| Caller / actor | N10-F06 |
+| Calls | N04-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不依赖公网 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F03 — `CollectRunningConfigSnapshot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 返回实际配置标识、Core类型/版本、运行状态。 |
+| Input | 无 |
+| Output | RunningConfigState |
+| Caller / actor | N10-F06 |
+| Calls | N07-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 返回实际配置标识、Core类型/版本、运行状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F04 — `CollectTrafficSnapshot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | node/inbound/outbound/client。 |
+| Input | 无 |
+| Output | TrafficSnapshot |
+| Caller / actor | N10-F06 |
+| Calls | N05-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | State DB |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F05 — `CollectCertificateSnapshot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 证书状态。 |
+| Input | 无 |
+| Output | CertSnapshot |
+| Caller / actor | N10-F06 |
+| Calls | N09-F07 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | State DB/文件 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F06 — `BuildNodeSnapshot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | pure_or_adapter / 2 |
+| Responsibility | 组合统一契约。 |
+| Input | 全部采集器 |
+| Output | NodeSnapshot |
+| Caller / actor | N10-F07 |
+| Calls | N10-F01;N10-F02;N10-F03;N10-F04;N10-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 每段带 duration/error |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N10-F07 — `GetNodeSnapshot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 返回结构化NodeSnapshot，IPC负责编码，CLI负责stdout。 |
+| Input | 无 |
+| Output | NodeSnapshot |
+| Caller / actor | N02-F08 |
+| Calls | N10-F06 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Agent返回结构化快照，IPC编码，CLI才输出stdout JSON。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F01 — `AptUpdate()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | apt-get update。 |
+| Input | 无 |
+| Output | CommandResult |
+| Caller / actor | N02-F03 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 流式输出 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F02 — `SystemUpgrade(mode)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 非交互升级。 |
+| Input | upgrade/dist-upgrade |
+| Output | CommandResult |
+| Caller / actor | N02-F17 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 返回 reboot_required |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F03 — `ListKernels()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 已安装和可用内核。 |
+| Input | 无 |
+| Output | []KernelPackage |
+| Caller / actor | N02-F15 |
+| Calls | — |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | Debian adapter |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F04 — `InstallKernel(package)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 安装内核。 |
+| Input | 包名 |
+| Output | CommandResult |
+| Caller / actor | N02-F16 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不自动重启 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F05 — `SetDefaultKernel(version)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 更新 grub 默认项。 |
+| Input | 版本 |
+| Output | CommandResult |
+| Caller / actor | N02-F03 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 输出最终默认 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F06 — `ApplyTuningPreset(preset)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 应用 BBR/FQ/TFO 等。 |
+| Input | sysctl/limits |
+| Output | ApplyReport |
+| Caller / actor | N02-F03 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 模块脚本分文件 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F07 — `RemoveSelectedServices(list)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 停止/禁用/可选卸载。 |
+| Input | 服务/包 |
+| Output | CommandResult |
+| Caller / actor | N02-F03 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 由 UI 明确选择 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F08 — `Reboot()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | 触发系统重启。 |
+| Input | 无 |
+| Output | ack |
+| Caller / actor | N02-F18 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 返回后 SSH 断开正常 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N11-F09 — `RunCustomCommand(command)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM13 / System Operations |
+| Kind / points | service / 3 |
+| Responsibility | root 非交互执行。 |
+| Input | shell string |
+| Output | CommandResult |
+| Caller / actor | N02-F19 |
+| Calls | N12-F01 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 完整 stdout/stderr/exit code |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N12-F01 — `AppendEvent(type, payload)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 记录 quota/reset/restart/cert/deploy。 |
+| Input | 事件 |
+| Output | sequence |
+| Caller / actor | N11-F01;N11-F02;N11-F04;N11-F05;N11-F06;N11-F07;N11-F08;N11-F09 |
+| Calls | N03-F18 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不要求企业审计 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N12-F02 — `ListEvents(after, limit)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | Controller 增量拉取。 |
+| Input | cursor |
+| Output | []NodeEvent |
+| Caller / actor | N02-F22 |
+| Calls | N03-F19 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 按 sequence |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N12-F03 — `AckEvents(sequence)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 标记已读取，可清理旧事件。 |
+| Input | cursor |
+| Output | error |
+| Caller / actor | N02-F23 |
+| Calls | N03-F20 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 不影响功能状态 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N12-F04 — `ExportRuntimeState()`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 供 backup/DD。 |
+| Input | 无 |
+| Output | RuntimeStatePackage |
+| Caller / actor | N02-F20 |
+| Calls | N03-F21 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 包含唯一配置、身份、累计/周期、策略、证书与ACME状态。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N12-F05 — `ImportRuntimeState(package)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 恢复后重新评估 quota。 |
+| Input | 恢复包 |
+| Output | RestoreReport |
+| Caller / actor | N02-F21 |
+| Calls | N03-F22;N06-F01;N06-F05 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 恢复先对齐累计与已知限制，再重协调；不将旧累计回退视为新消费。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+
+## N12-F06 — `CleanupOldEvents(policy)`
+
+| Field | Current contract |
+|---|---|
+| Owner | PM09 / Telemetry, Events & Dashboard Read Models |
+| Kind / points | service / 3 |
+| Responsibility | 清理已 ACK 旧事件。 |
+| Input | 保留策略 |
+| Output | CleanupReport |
+| Caller / actor | N01-F03 |
+| Calls | N03-F19 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Result / debug | 磁盘保护 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |

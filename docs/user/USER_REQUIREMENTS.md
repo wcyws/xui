@@ -1,81 +1,121 @@
 # XUI 当前有效用户要求
 
-本文件只保存当前仍有效的用户原则和裁决摘要。产品行为只认
-[`../core/PRODUCT.md`](../core/PRODUCT.md)，Role/Session/文档职责只认
-[`../core/DELIVERY.md`](../core/DELIVERY.md)，动态进度和活动 Role 只认 fresh 事实与
-[`../core/STATUS.md`](../core/STATUS.md)。不要在本文件复制这些 canonical 的正文。
+本文件只保留稳定的当前用户裁决、工作原则和未决事项。产品行为以
+[`../core/PRODUCT.md`](../core/PRODUCT.md) 为 canonical；[`../core/STATUS.md`](../core/STATUS.md) 只保存
+高层阶段、阻塞、下一步和带日期的最近观察，动态 Git、GitHub、Role 与代码事实必须 fresh 查询。原始表达与历史证据按需从
+[`USER_DIALOGUE.md`](USER_DIALOGUE.md) 和 [`../archive/README.md`](../archive/README.md) 定位。
 
 ## 工作原则
 
-- 用最短路径完成当前明确问题，优先可运行的主业务链，不为低概率场景增加复杂兜底。
-- 不自行扩大需求或决定关键业务行为。信息不足时先查代码、业务流程、架构和上下文；验证后仍会改变
-  产品行为或授权范围的选择才交还用户。
-- 产品合同缺口先按 [`REFERENCES.md`](../core/REFERENCES.md) 查已登记 Reference；样本不足再横向抽查同类
-  高关注项目。先收敛实现事实，调查后仍属于产品选择的事项才询问用户。
-- 没有配置对象、没有可信观测或无法证明数据新鲜时，状态必须如实为 `unavailable`，不得用空集合或“没有
-  报错”冒充 `ready`。这类可由当前代码、业务事实和成熟项目收敛的小型状态语义由正式 Role 自行决定并
-  推进；只有完成 Xboard、1Panel 等相关 Reference 调查后仍存在真实产品取舍时才询问用户。
-- API 字段命名不得凭空发明；先核对本项目同一资源的既有 wire、领域模型和已登记 Reference。Xray、
-  sing-box 等代理配置字段只有业务语义相同才可采用，不得把代理数据面字段套到节点 SSH 管理控制面。
-- 修改前理解调用关系和影响范围；保持现有架构与风格，主流程与支线分离。
-- 禁止无需求抽象、配置、扩展机制、无限重试、多层异常捕获、理论性输入校验和防御性堆叠。
-- 测试只证明当前功能；不做覆盖率工程、形式 Gate、安全攻防、合规或审计专项。最低安全边界是凭据不
-  泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复。
-- 完成必须证明修改链、调用链和数据流闭环，不能用 fake、mock、no-op 或文档声明冒充可用行为。
-- 删除业务代码、fallback、备用流程或降级逻辑前，必须说明作用、原因和影响并取得用户确认。历史兼容
-  代码首次发现时先确认处理策略；以后每次仍说明具体删除内容和影响。
+- 用最短路径解决当前明确问题；优先完整、可运行的主业务链，不为低概率理论场景增加复杂兜底。
+- 不自行扩大需求，不自行决定关键业务行为。信息不足时先验证；仍无法判断时按最小边界处理，并把会
+  改变产品行为的选择交还用户。
+- 修改前先理解现有代码、业务目标、调用关系和影响范围；优先最小修改，保持现有架构与风格。
+- 主流程与支线分离。禁止无需求抽象、配置、扩展机制、无限重试、多层异常捕获、理论性输入校验和
+  防御性堆叠。
+- 测试只证明当前明确功能；不做覆盖率工程、形式 Gate、安全攻防、合规或审计专项。最低安全边界是
+  凭据不泄露、错误输入不破坏核心状态、危险操作目标明确且可恢复。
+- 完成必须证明调用链、修改链和数据流闭环，不能以 fake、mock、no-op provider/schema/policy 或文档
+  声明代替可工作的产品行为。
+- 删除业务代码、fallback、备用流程或降级逻辑前必须向用户说明作用、原因和影响并取得确认。历史兼容
+  代码首次发现时先询问保留或删除策略；策略确定后，同类处理仍须每次说明具体删除内容和影响。
 
-## 文档规则
+## 文档与事实边界
 
-- 所有正式 Role 从 [`../README.md`](../README.md) 进入，只读唯一启动链列出的公共必读、自己的 route 和
-  权属 current。原始对话与 archive 都不是启动必读；只有摘要不足、核对原话、恢复残留或解决冲突时才
-  按索引精确读取。
-- 同一事实只在一个 owning canonical 展开，其他文件只给短摘要和链接。禁止在 requirements、reminder、
-  status、route、skill 或 PM README 之间大段复制。
-- current 必须自然、准确、足以恢复当前职责、阻塞和下一步；已收口流水账不得继续堆在 current。
-- 已经落实且仍需追溯当时裁决或证据的内容可以进入 archive；完全作废、错误且无追溯价值的文档直接
-  删除，不创建 archive、索引或路由占位。
-- 所有 Role 在日常启动、关键节点和收口时整理自己的文档，不等待 Supervisor 大扫除。Supervisor 核对
-  全局入口和下级收口，但不包办 PM/Worker 的领域文档。
-- 用户重要原始表达必须保全，并由 [`USER_DIALOGUE.md`](USER_DIALOGUE.md) 提供专题路由；Supervisor 同轮把
-  仍有效含义压缩进本文件或对应 canonical，不复制完整原话。
-- 发现 current 缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，不补造产品含义；写明具体
-  路径和影响，沿 Worker → PM → Supervisor 或 Reviewer → Supervisor 上报。
-- 文档精简可以删除无用内容和合并重复表达，但不得丢失仍有效的规则、合同、依赖、恢复条件或语境；大规模
-  压缩须逐份对照基线检查信息偏移。大量文档审计应分区交给 Subagent，父 Session 保持全局范围、合并结论
-  和最终决策；修订后再做一轮不限定角度的 fresh Subagent 复审。
+- 2026-09-13 用户要求以当前 capi 身份接替因 token 中断的 root Supervisor，承接同一文档任务与 Issue #1167；使用当前用户自身环境与认证，保全已有文档及前任任务，不因接替扩大到产品开发。
 
-## Role 与执行裁决
+- 2026-09-12 正式继任 Supervisor 先保全 `/work/xui` 既有未提交文档，收敛已决冲突并完成 commit/PR/merge 生命周期；禁止 reset/clean/checkout/merge/rebase 覆盖共享工作树，不恢复旧规划、Role 或 Zcode。fresh 接管确认后归档前任并保留其 worktree；文档安全收口前不启动产品开发。
 
-- Supervisor 是 Codex 正式 Role 链内唯一直接面向用户的角色，保持轻量；不越级管理 Worker，不亲自实现、
-  终验、返修或合并普通产品代码。完整职责只认 Supervisor route 和 `DELIVERY.md`。
-- PM 管理并验收自己的唯一 Active Worker；Reviewer 只处理真实的跨 PM、架构、ownership、Reference 或
-  阶段收敛问题。Subagent 只能辅助父 Session，不能冒充正式 Role 或改变 ownership。
-- 当前 Supervisor 可以创建新的正式 Supervisor。交接前先把 current 和 fresh 事实整理正确；继任者创建
-  成功后，前任立即停止新增调度和继续执行、保持可见。继任者 fresh 接管后直接归档前任。启动提示只是
-  路由，不能替代仓库 current。
-- 用户已解除 2026-09-01 的暂停。除 current 已明确必须由用户裁决、用户明确暂停或同用户额度等待等停点
-  外，Supervisor 按现有合同自动推进，不再逐步请求确认；正式换届后的继任 Supervisor 同样直接继承该
-  连续执行授权，无需用户再次发送“继续”。
-- 接管确认、阶段汇报和单个 PM/Function 收口都不是默认停点。只有用户明确暂停、必须由用户裁决、阻断
-  全部安全推进且 Role 无法恢复的真实故障、同用户额度等待或正式换届才允许全局暂停；局部 blocker 只冻结冲突链。
-- 用户于 2026-09-12 要求在 PM06 `C17-F05 CompilePolicyStats(ir)` 完整收口后暂停，随后已明确要求继续；
-  连续执行授权现已恢复。当前 Supervisor 此前已触发线程工具参数漂移换届条件，须先持久化 fresh 事实并
-  创建、核验继任 Supervisor；继任者 fresh 接管并归档前任后，再从 fresh 全局比较启动下一条工作链。
-- 同一 Role/任务链默认留在创建者当前 Linux 用户及其环境；不同 Role 不要求共用账号。每个用户保留自己
-  的 HOME、Codex HOME、认证和 token，`root` 只表示具备完整系统权限，不表示切换 Linux `root` 用户。
-  token/credits/usage limit 不可用时保留原 Session，不跨用户借 token，不记项目 blocker；用户发送“继续”
-  表示同一用户额度恢复，直接续跑原链。
-- 独立 worktree 边界约束项目代码、项目文档和 Git 修改；不禁止正常只读调用 worktree 外的机器级公共工具
-  或 skill。`/etc/conf/codex/skills/**` 属于全用户通用机器级 Codex 配置，可以按适用规则读取和使用；仍不
-  进入其他 Role worktree、读取其未提交 diff，或读取/修改其他用户及个人认证、token、memory 等内容。
-- 普通 Function 选择、派遣和技术执行由对应 Role 在既有合同与 ownership 内自主推进；只有真实产品方向、
-  关键业务行为、范围冲突或必须由用户选择的事项才询问。
+- 2026-09-12 用户明确本任务专门负责全面文档处理：不止 spec，还须覆盖 Supervisor/Reviewer/PM/Worker 职责、启动与交接、PM/Worker文档义务、函数调用目录、路由/索引/历史。使用辅助 agent 分批全文审核，记录实际覆盖，一次同步已明确的相关修订；目录扫描或局部合同全读不能声称全局文档已审核。
 
-## 当前协作状态
+- 所有会话从 `docs/README.md` 进入，按 Role 路由读取 current 文档；历史只在追溯裁决、解决冲突或恢复
+  残留时按索引精确读取，不得让旧文档中的“当前”覆盖 fresh 事实。
+- current 文档按相关性清理：直接删除无效、过时、错误和冗余内容，不仅标记后保留；只保留仍有用的用户裁决、产品合同、架构边界、接口、真实阻塞、验证证据及必要来源。用户原文单独保全，不把旧角色指令和失效状态快照堆入历史。
+- current 摘要可以压缩，但用户原始表达必须在对话/历史层无损保留并可通过索引定位，不得用摘要替换
+  或删除原文。
+- 项目文档统一放在 `docs/`；仓库根目录只保留代码、工具、配置和非文档资源。
+- `docs/source/` 只保留尚有用的产品字段/参考细节，不保留过时Role、启动、PM分组、测试Gate或重复函数目录。当前合同以本文件、`PRODUCT.md`、Role路由与active catalog为准；有用内容迁入current后删除被替代内容。
+- 任一 Role 发现文档缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，不得补造产品含义；
+  应沿 Role 链上报，并把具体冲突、影响和待裁决项反馈给用户。
+- Supervisor 主动监控上下文污染和职责漂移，不等待用户提醒；尤其在与 Reviewer/PM 多轮通信后，自检
+  是否仍在 Supervisor 边界内、是否误把局部结论当成全局指令、是否扩大范围，发现偏离时按 Role 路由、
+  current 文档和 fresh 事实纠正。察觉上下文污染可能开始影响需求理解时，立即停止新调度，但不催促、
+  中断或强停已指派 PM/Worker；只保持高层生命周期监控，并允许 PM 完成当前指派任务。等待冻结时全部
+  尚未返回的已指派 PM 返回后，再 fresh 持久化状态并启动正式 Supervisor 交接；判断依据是 PM 是否向
+  Supervisor 返回最终短证据包或明确 blocker，不是某一时刻是否显示 running。没有待返回 PM 时可直接
+  完成持久化和交接。
+- Supervisor 可以启动新的 Supervisor；必须在启动提示中明确职责、防漂移和自检要求。新 Supervisor 创建后，
+  旧 Supervisor 停止自己的对话；新 Supervisor 完成 fresh 接管并确认后归档旧 Supervisor。也可以提供完整
+  可复制提示词并保持任务可见，由用户手动归档。
+- Supervisor 在不需要用户产品决策且无需正式交接时持续推进，不以中间汇报代替执行或自行停止。
+- 只要仍有已指派 PM 尚未返回且不需要用户裁决，Supervisor 的阶段汇报就不结束当前工作；汇报后继续
+  高层监控和等待 PM，不把向用户发送回复本身当作停点。
+- PM 或一轮 Function 自然完成本身不是 Supervisor 交接触发器；收口后继续 fresh 选择依赖闭合的下一项。
+  只有察觉上下文污染可能开始影响需求理解，或用户明确要求正式交接时，才冻结新调度；若仍有活动 PM，
+  允许其完成当前指派任务并等待全部 PM 返回后再启动交接，不得马上中断。等待期间若 PM/Worker 生命周期
+  异常，可恢复或替换同一任务链，但不得启动新 Function。
+- 用户明确要求本轮收尾交接后，Supervisor 停止新调度，但应等待当前 Role 按正式生命周期自然完成；不催促、
+  不强停进行中工作，完成 fresh 核验、current 持久化和完整可复制交接后再停。
 
-- Codex 产品主线优先。
-- Zcode 已启用并异步运行，Codex 主线不等待。PM 在每次自然调度和 Function 收口时判断相关 Reserve 是否
-  因当前事实解锁，无论发布与否都返回短原因；Supervisor 当轮实际核对并向用户汇报，不等待提醒。准入、
-  回执和验收只认 [`../core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)。
-- 产品合同和未决产品事项只认 [`../core/PRODUCT.md`](../core/PRODUCT.md)，本文件不复制产品字段和实现状态。
+## Role 与委派原则
+
+- 2026-09-12 用户升级默认模型：Supervisor、Reviewer、PM 使用 `gpt-6-astra` / `medium`；Worker
+  保持 `gpt-5.6-luna` / `max`，其余 Role 规则不变。唯一模型矩阵仍在 `DELIVERY.md`。
+- Supervisor 保持轻量，只管理全局入口、高层状态、PM 派遣、冲突和文档路由；不越级管理 Worker，
+  不亲自实现、终验、返修或合并产品代码。
+- PM 管理并验收自己的 Worker；Reviewer 只用于真实的跨 PM、架构、ownership、Reference 或阶段收敛
+  问题。subagent 只能辅助父 Session 的既有范围，不能冒充正式 Role 或改变 ownership。
+- Supervisor、Reviewer、PM、Worker 都必须阶段性整理各自权属文档、路由内容、索引和历史交接；
+  Supervisor 对全局一致性负首要责任，但不得包办其他 Role 的领域整理。
+- 普通 Function 的选择、PM 派遣、技术执行和生命周期收口由对应 Role 在既有产品合同与 ownership 内自主
+  推进，不逐项向用户申请授权；只有真实产品方向、关键业务行为、范围冲突或必须由用户选择的事项才询问。
+- Supervisor 每次派遣前 fresh 核对 `main/origin/main`、相关 Issue/PR、Active Role、branch/worktree、
+  active catalog、调用依赖与实际代码；交接 SHA、进度数字、旧 STATUS 和旧 task 只作为线索。
+- Supervisor 创建 Reviewer/PM、PM 创建 Worker 时，必须在启动提示中明确提醒文档责任；具体清单以
+  `DELIVERY.md` 的正式 Codex Role 规则为准。
+- 产品合同出现缺口时，先定向检查已登记 Reference；样本不足则抽查同类高关注项目（包括相关节点程序
+  与安装脚本），先收敛可复用事实和架构差异，再把确实无依据的产品选择交给用户。
+- 用户只与 Supervisor 对话。正式 Role 必须是独立、可见、可恢复的 Session，并使用当前 Linux 用户自己
+  的环境、凭据和 token；项目 Role 不绑定 Linux 用户名，“root 级权限”只要求当前用户具备完全访问及
+  所需系统操作能力，不要求有效 UID 或用户名为 `root`。具体模型、并发和活动状态以 current Role 路由
+  及 fresh 状态为准。
+
+## 产品与交付裁决
+
+- XUI 的规范化产品合同只认 [`../core/PRODUCT.md`](../core/PRODUCT.md)。其中已明确覆盖旧 source 的裁决
+  包括：Controller 非关键组件未就绪不阻塞 HTTP/API/网页、正式 P0 不使用 PlainCodec、SPA 编译时嵌入
+  executable、P0 inbound 仅 VLESS/Hysteria2。
+- XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只负责配置生成、进程/服务控制、部署、探测、
+  流量与策略等外围能力；“Compiler”只表示把 XUI 规范化模型渲染成目标 Core 配置，不编译或修改 Core。
+- Xray 原始流量 counter 意外清零时保留 XUI 已统计的历史累计，并以当前原始读数作为清零后新增流量继续
+  累加。用户主动清零只重置 XUI 本周期用量，不清历史累计，不重置 Xray 原始 counter/raw baseline。
+- P0 只实现 Xray。公共配置、健康、Bundle 与编排合同必须 core-neutral，并保留未来接入 sing-box 的
+  最小真实 Core Adapter seam；sing-box adapter 未实现前必须明确返回不支持，不得假装可用，也不为未知
+  第三 Core 预建复杂框架。
+- Agent 配置固定从必需文件 `/etc/xui/agent/config.json` 读取严格 JSON：根字段为
+  `traffic_interval`、`state_db_path`、`ipc_socket_path`、`core`；`core` 只含 `type` 与 `api_address`。
+  `core.type` P0 必须为 `xray`，`core.api_address` 必须显式提供 loopback `host:port` 且没有默认端口；
+  `traffic_interval` 使用 Go duration string 并默认 `5s`，两个路径分别默认 `/var/lib/xui/state.db` 与
+  `/run/xui/agent.sock`。缺文件、不可读、未知字段、无效 duration/path/core/address 均启动失败，不做
+  env/CLI/fallback。
+- runnable Controller configuration/startup contract 与实现已完成；当前主线按 `STATUS.md` 的 fresh
+  依赖选择继续推进，不恢复旧 PM00/PM16/Worker，也不重复启动已完成合同或 bounded slice。
+- 测试保持最小化，功能测试满足当前明确需求即可。旧 source 的大型测试清单只作候选案例参考，不是
+  固定 DoD、全量矩阵或额外 Gate。
+- Codex 产品主线优先。Zcode 仅在用户明确启用且存在合同冻结、路径独占、低状态风险、易机械验收、
+  有真实用户价值的独立叶子任务时使用；不得维护或复述动态队列，不得为保持并发制造工作。
+
+## 本轮文档审查（2026-09-12）
+
+- 用户已接受中心离线继续节点服务，执行节点本地限制及最近已下发的用户限制；恢复连接后补齐用量、汇总跨节点用户额度并同步限制，接受统计延迟或离线期间可能超额，不要求全局实时硬限制。
+
+- 最新产品方向：配置在中心 UI 管理并由中心持久化保存，节点只有一套正在运行的配置，中心 Push 决定节点生效；节点额度独立，耗尽后该节点全部用户停用；用户额度跨节点累计。
+- 必须实际读取参考项目，点名 1Panel、Xboard；用户不清楚的普通细节可根据参考选择最便于管理的方向。
+- 必须分部分仔细读完产品、框架与函数文档并审查最终用户流程，不能把目录扫描或抽样当全读；逐批记录已读范围、发现和下一批，上下文过长时换新对话继续。
+- 本轮只做文档工作：修改 Role 默认模型，并系统性审查产品 spec、函数合同与调用关系、整体框架。
+- 审查可以按独立范围交给辅助 agent 或分对话继续，保留范围、证据、已完成项和下一步，避免上下文污染或漂移。
+- 不清晰之处先查参考项目；参考仍不能确定的关键业务行为再询问用户，不以审查代替用户裁决。
+
+## 未决事项
+
+- 其余产品未决项统一记录在 [`../core/PRODUCT.md`](../core/PRODUCT.md)，任何 Role 不得自行选边。

@@ -1,70 +1,154 @@
 # PM02 — Node Inventory, Credentials & Repositories
 
-本文件只保存 PM02 的领域边界和仍会消费的 current。Function、points 与调用边按需查询
-[`active_function_ownership.csv`](../../catalog/active_function_ownership.csv) 和
-[`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
-其中旧启动提示和状态不再执行。
+- 建议波次：Wave 2
+- 范围规模：41 个 Function ID / 113 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-GitHub tracking：[PM02 #38](https://github.com/wcyws/xui/issues/38)。当前无 Active Worker。
+## 文档责任与恢复入口
 
-## 负责
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-- Node 与 SSH Credential 实体、Repository、service 和 REST adapter；
-- credential 加密材料的领域接口，以及与 Node 身份绑定的 SSH host-key 持久信任数据；
-- `internal/controller/{nodes,credentials,httpapi/nodes,httpapi/credentials,store/nodes,store/credentials}`
-  和对应 migration。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
 
-不负责 SSH transport、连接池或 Bootstrap 实现，也不允许 Node 主动回连。
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
-## 协作
+## 任务目标
 
-- 消费 PM00 store/HTTP core；向 PM03 提供 `CredentialRef`、`AuthMaterial`、Node endpoint 与最终 host-key
-  trust source。PM03 负责 transport 和 pool。
-- PM02 的连接测试消费 PM03 接口；Node/Credential CRUD 不等待完整 Bootstrap。
-- Reference 仅在具体对象关系问题需要时查 `remnawave/panel`，不复制其主动回连模型。
+管理 Node、SSH 凭据、连接测试、节点探针入口及对应 Repository/REST adapters。
 
-## 已交付能力
+## 边界
 
-- `C03-F02 UpdateNode(nodeID, patch)` 由 Function Issue
-  [#1125](https://github.com/wcyws/xui/issues/1125)、PR [#1126](https://github.com/wcyws/xui/pull/1126) 与
-  [`workers/C03-F02.md`](workers/C03-F02.md) 交付公开 service seam：四字段 presence patch 固定执行
-  Get → merge → Update → conditional CloseConnection，只在连接字段实际变化且持久化成功后清理；close 失败
-  保持 persisted success 并记录安全 warning。`C02-F11 HandleUpdateNode` 已由 Function Issue
-  [#1131](https://github.com/wcyws/xui/issues/1131)、PR [#1132](https://github.com/wcyws/xui/pull/1132) 与
-  [`workers/C02-F11.md`](workers/C02-F11.md) 接入 production `PATCH /api/v1/nodes/{id}`：只接受
-  `alias`、`host`、`ssh_port`、`credential_id` presence 字段，区分 missing 与 explicit null，并贯通统一
-  envelope、router、真实 C03-F02、SQLite 与 conditional pooled-connection cleanup。
-- `C03-F05 ListNodes(filter)` 由 Function Issue [#1001](https://github.com/wcyws/xui/issues/1001) 与 PR
-  [#1002](https://github.com/wcyws/xui/pull/1002) 交付。`NodeListReader.ListNodes` 恰好一次消费真实 C01-F10
-  `Repository.List`，保持 ID 升序、非 nil 空列表与 exact provider error/cancel，返回只含 7 个 persisted Node
-  字段的 PM02-owned `[]NodeSummary`；C02-F08 已接通真实 production GET route，C28-F01/C28-F02 consumer 仍未实现。
-- `C02-F08 HandleListNodes` 已由 Function Issue [#1004](https://github.com/wcyws/xui/issues/1004) 与 PR
-  [#1005](https://github.com/wcyws/xui/pull/1005) 交付 implementation：bodyless `GET /api/v1/nodes` 只调用一次
-  empty `NodeFilter`，通过统一 envelope 返回 non-nil、七字段有序 persisted Node wire，并贯通
-  `BuildController` 真实 SQLite composition；provider error/cancel 与 writer join 行为已验证。下一 consumer
-  仍为 C28-F01/C28-F02，启动前须由 Supervisor fresh 选择。
-- `C03-F06 TestNodeSSH(nodeID)` 由 Function Issue [#995](https://github.com/wcyws/xui/issues/995) 与 PR
-  [#996](https://github.com/wcyws/xui/pull/996) 交付。`NodeSSHTester.TestNodeSSH` 通过窄 C05-F04 `Run`
-  adapter，对 exact non-empty `nodeID` 依次执行 `true`、`uname`、`cat /etc/os-release`，返回四阶段结果与两份
-  stdout；真实 persisted Node/Auth/host-key/SSH chain 已验证。
-- `C02-F13` 已由 Function Issue [#998](https://github.com/wcyws/xui/issues/998) 与 PR
-  [#999](https://github.com/wcyws/xui/pull/999) 交付真实用户可达的 `POST /api/v1/nodes/{id}/test-ssh` route、safe string
-  DTO/error phase，并贯通 production persisted Node/Credential/Auth/HostKey/SSH chain 与 pool shutdown；catalog 的
-  `C02-F02` edge drift 仍交 Supervisor。
-- `C05-F02-HOST-KEY-PROVIDER` 前置切片由任务
-  [#972](https://github.com/wcyws/xui/issues/972)、PR [#973](https://github.com/wcyws/xui/pull/973) 和
-  [`workers/c05-f02-host-key-provider.md`](workers/c05-f02-host-key-provider.md) 完成交付。它提供
-  `VerifyHostKey(ctx, nodeID, endpoint, algorithm, marshaledPublicKey) error`：在 Controller SQLite 中按 Node
-  保存唯一完整 SSH public key，首次自动记录、相同 key no-op、变化时单事务替换并继续连接；仅 first/change
-  写含 Node ID、endpoint、old/new fingerprint 的安全事件。
-- 已交付：Node Repository create/get/update/delete/list、CreateNode service/handler；Credential Repository
-  create/get/update/delete/list、SecretCodec、create/update/delete/get/list/resolve/mask services 与对应 REST
-  adapters。
-- SSH host-key schema 为 migration 2005 / `node_ssh_host_keys`；PM00 已通过 #974/#975 同步 production
-  migration 测试的 5/current 2005/table-list 预期。完整产品行为见
-  [`PRODUCT.md`](../../core/PRODUCT.md#ssh-节点身份自动持久化)。
+**负责：**
+- `internal/controller/nodes`
+- `internal/controller/credentials`
+- `internal/controller/httpapi/nodes`
+- `internal/controller/httpapi/credentials`
+- `internal/controller/store/nodes`
+- `internal/controller/store/credentials`
+- `migrations/controller/nodes`
+- `migrations/controller/credentials`
 
-## 完成责任
+**不负责：**
+- SSH transport 细节
+- Bootstrap 阶段实现
+- Node 主动回连
 
-PM02 验收自己的 Worker、合并普通产品 PR、维护本文件和 tracking。每次收口删除过时状态；已完成细节只
-留在对应 Worker、Issue/PR 与 Git，不回填成 current 长账本。
+## 输入与交付
+
+**主要输入：**
+- PM00 platform/store core
+- PM03 SSH transport interface for connection-test functions
+
+**主要交付：**
+- 管理 Node、SSH 凭据、连接测试、节点探针入口及对应 Repository/REST adapters。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Node Repository** — C01-F06, C01-F07, C01-F08, C01-F09, C01-F10
+2. **Credential Repository 与加密材料** — C01-F57, C01-F58, C01-F59, C01-F60, C01-F61
+3. **Node/Credential 领域服务** — C03-F01, C03-F02, C03-F03, C03-F04, C03-F05, C03-F06, C03-F07, C03-F08, C03-F09, C03-F10, C04-F01, C04-F02, C04-F03, C04-F04, C04-F05, C04-F06, C04-F07, C04-F08, C04-F09
+4. **REST adapters** — C02-F08, C02-F09, C02-F10, C02-F11, C02-F12, C02-F13, C02-F14, C02-F71, C02-F72, C02-F73, C02-F74, C02-F75
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C01 | 10 | C01-F06, C01-F07, C01-F08, C01-F09, C01-F10, C01-F57, C01-F58, C01-F59, C01-F60, C01-F61 |
+| C02 | 12 | C02-F08, C02-F09, C02-F10, C02-F11, C02-F12, C02-F13, C02-F14, C02-F71, C02-F72, C02-F73, C02-F74, C02-F75 |
+| C03 | 10 | C03-F01, C03-F02, C03-F03, C03-F04, C03-F05, C03-F06, C03-F07, C03-F08, C03-F09, C03-F10 |
+| C04 | 9 | C04-F01, C04-F02, C04-F03, C04-F04, C04-F05, C04-F06, C04-F07, C04-F08, C04-F09 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 platform/store core
+- PM03 SSH transport interface for connection-test functions
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## PM02/PM03 起步配合
+
+- PM02 先给出不暴露明文的 `CredentialRef` / `AuthMaterial` 结构。
+- PM03 给出 `Dial/Run/Ping` 的小型 transport interface。
+- PM02 的连接测试调用该 interface；Node/Credential CRUD 不等待完整 Bootstrap。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Node/Host 对象关系 | `remnawave/panel` | 观察中心节点清单和状态字段；拒绝 Node 主动回连 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `C04-F06` + `C04-F07` — `SecretCodec.Encode/Decode`；这是可作为一个最小内聚任务的成对函数。
+2. `C04-F05` — `MaskCredential(entity)`
+3. `C01-F57` — `CredentialRepo.Create(ctx, credential)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- 中心持久化 Node 与 Credential，向 PM03提供精确 endpoint、CredentialRef 与内存 AuthMaterial；不承载配置草稿、用户额度或用量账本。
+- 凭据变更后的连接失效由事件/节点映射、PM00 C00-F08 与 PM03 C05-F03接通，不能把已完成的 CloseConnection leaf误报为整条失效链完成。
+- 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；不得把旧阶段的全部 transport细节一概当成待用户审批。
+
+## 当前状态
+
+已交付 Node/Credential repository、codec与基础 service/adapter；远端另有 Node list、SSH test/host-key provider，以及 [C02-F11 PATCH 接入](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM02/workers/C02-F11.md)、[C03-F02 update service](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM02/workers/C03-F02.md)。PATCH仅接受已冻结的 alias、host、ssh_port、credential_id 合同，不从旧任务扩展输入。SSH invalidation事件来源、credential-to-node映射及C00-F08集成仍须fresh核对；host-key 信任按 PRODUCT 现行规则执行，已有provider证据不等于变化确认UI已交付。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM02/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [C04-F06-F07-secret-codec](workers/C04-F06-F07-secret-codec.md)
+  - [c01-f06-node-repo-create-136](workers/c01-f06-node-repo-create-136.md)
+  - [c01-f07-node-repo-get-190](workers/c01-f07-node-repo-get-190.md)
+  - [c01-f08-node-repo-update-617](workers/c01-f08-node-repo-update-617.md)
+  - [c01-f09-node-repo-delete-407](workers/c01-f09-node-repo-delete-407.md)
+  - [c01-f10-node-repo-list-178](workers/c01-f10-node-repo-list-178.md)
+  - [c01-f57-credential-repo-create-75](workers/c01-f57-credential-repo-create-75.md)
+  - [c01-f58-credential-repo-get-81](workers/c01-f58-credential-repo-get-81.md)
+  - [c01-f59-credential-repo-update-112](workers/c01-f59-credential-repo-update-112.md)
+  - [c01-f60-list-94](workers/c01-f60-list-94.md)
+  - [c01-f61-credential-repo-delete-125](workers/c01-f61-credential-repo-delete-125.md)
+  - [c01-f61-fk-conflict-145](workers/c01-f61-fk-conflict-145.md)
+  - [c02-f09-handle-create-node-314](workers/c02-f09-handle-create-node-314.md)
+  - [c02-f71-list-credentials-101](workers/c02-f71-list-credentials-101.md)
+  - [c02-f72-handle-create-credential-109](workers/c02-f72-handle-create-credential-109.md)
+  - [c02-f73-get-credential-92](workers/c02-f73-get-credential-92.md)
+  - [c02-f74-update-credential-122](workers/c02-f74-update-credential-122.md)
+  - [c02-f75-delete-credential-161](workers/c02-f75-delete-credential-161.md)
+  - [c03-f01-create-node-311](workers/c03-f01-create-node-311.md)
+  - [c04-f01-create-credential-106](workers/c04-f01-create-credential-106.md)
+  - [c04-f02-update-credential-117](workers/c04-f02-update-credential-117.md)
+  - [c04-f03-delete-credential-155](workers/c04-f03-delete-credential-155.md)
+  - [c04-f04-resolve-auth-84](workers/c04-f04-resolve-auth-84.md)
+  - [c04-f05-mask-credential-87](workers/c04-f05-mask-credential-87.md)
+  - [c04-f08-get-credential-89](workers/c04-f08-get-credential-89.md)
+  - [c04-f09-list-credentials-97](workers/c04-f09-list-credentials-97.md)

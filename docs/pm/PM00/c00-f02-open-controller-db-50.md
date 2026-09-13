@@ -1,8 +1,5 @@
 # C00-F02 — OpenControllerDB
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step and merge instructions below are inactive. Confirm retained implementation contracts against PM00 current, active catalog and code; PR #51 is historical evidence.
-
-- 任务：由 PM00 直接实现 `OpenControllerDB(ctx, cfg)`，不创建正式 Worker或实现 Subagent。
 - Function ID：C00-F02（3 points）。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，任务 issue [#50](https://github.com/wcyws/xui/issues/50)，Ready PR [#51](https://github.com/wcyws/xui/pull/51)。
 - 输入/输出：有效进程 `context.Context`、最小 PM-owned `ControllerConfig`；成功返回 `*sql.DB`。
@@ -14,10 +11,8 @@
 
 ## Ready PR evidence
 
-- 分支：`codex/pm00-c00-f02-open-controller-db`
 - 基线：`69594d01d47a711efa55eb49fd04275704d9a221`
 - 实现提交：`193fffb`；首轮 Spec finding 修正：`08704bc`。
-- 状态：PM 实现和复评完成；non-Draft Ready PR [#51](https://github.com/wcyws/xui/pull/51) 已创建，PM 不自行合并。
 - 行为：每个 modernc SQLite 物理连接通过 DSN `_pragma` 获得正数 busy timeout；WAL 配置后调用唯一 `NewHealthChecker(db).Health(ctx)`。任一 config、connect、WAL 或 Health 失败均关闭新 DB。
 - 错误：外层稳定 `DB_OPEN_FAILED`，携带 `event=APP_DB_OPEN`、phase、path 与底层 cause；运行中 context 取消/超时与 SQLite cause 同时保留。
 - 测试：临时文件成功、replacement connection timeout、无效 config、path、只读 config、只读 Health、pre-open/post-open cancellation、失败 FD 清理、重开持久化、无 migration、外部 caller 集成。

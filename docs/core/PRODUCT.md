@@ -1,7 +1,6 @@
 # XUI 产品基线
 
-本文件是 current 规范化产品合同，所有 Role 以此判断产品行为。`docs/source/planning_v2.0/` 只保留旧
-规划中仍有查阅价值的产品与函数细节；与本文件冲突时，不得用旧 source 覆盖 current 裁决。
+本文件是 current 规范化产品合同，所有 Role 以此判断产品行为。有效字段细节见 [CONFIG_FIELDS](CONFIG_FIELDS.md)，函数行为见 [当前合同](../catalog/FUNCTION_CONTRACTS.md)；被替代的旧规划已删除，不另存相冲突的执行说明。
 
 ## 产品定义
 
@@ -10,7 +9,7 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 - Controller：Web UI、配置 Draft/Template、Xray Compiler、Task、SSH/SFTP、部署和状态查看。
 - Node：`xray`、`xnode-agent`、`xnode` CLI、本地 SQLite、systemd/ACME/apt/DD adapters。
 - Controller 主动连接 Node；Node 不主动回连，不提供公网 HTTP 管理 API。
-- Controller 离线后，Node 必须继续运行 Xray，并独立完成流量、配额、到期、证书续签、重启恢复和 Active Slot 保持。
+- Controller 离线后，Node 继续运行当前配置，保留本地计数、节点限额和已下发到期规则的执行、证书续签与重启恢复能力。中心离线期间继续服务并执行节点本地限制及最近已下发的用户限制；恢复连接后补齐用量、汇总用户总额度并同步限制。用户接受统计延迟或离线期间可能超过用户总额度，不要求全局实时硬限制。
 
 ## Controller 运行与交付裁决
 
@@ -28,6 +27,95 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   `https.certificate_file`/`https.private_key_file` 或环境变量
   `XUI_CONTROLLER_HTTPS_CERTIFICATE_FILE`/`XUI_CONTROLLER_HTTPS_PRIVATE_KEY_FILE` 提供；HTTPS 启用时必须
   同时存在且匹配，否则启动失败。不得生成或信任 fake certificate，也不隐式消费 Node ACME/证书自治。
+
+## P0 功能
+
+1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate；由中心保存并 Push 到节点。Traffic Policy/Binding 是独立状态，不属于 Draft。
+2. Protocol / Transport / Security 分层；VLESS Encryption 属于协议配置。
+3. P0 Inbound 仅包含 VLESS、Hysteria2；严格按原始 v2.0 快速上线，不在当前阶段扩张其他复杂协议。
+4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
+5. Transport：RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。gRPC typed 配置覆盖 pinned Xray-core `v26.7.28@5ca6f4b7` 的 `serviceName`、`authority`、`multiMode`、`idle_timeout`、`health_check_timeout`、`permit_without_stream`、`initial_windows_size`、`user_agent`，不缩减或使用 Raw passthrough。
+6. Security：None、TLS、REALITY；覆盖 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP。
+7. 配置在中心持久化保存并通过 UI 管理；节点只运行中心 Push 后生效的一套配置。旧双 Slot A/B 与节点侧手动切换不再作为目标管理流程；应用允许短暂断流，具体结果按下文“中心保存与节点应用”执行。
+8. 全局 Client 身份复用，用户流量额度跨节点累计；节点流量额度各自独立。旧每 Node 独立用户额度模型被本条覆盖，保存与执行责任按下文“两层流量与限制”执行。
+9. 某节点自身额度耗尽时，该节点所有用户均不可使用；用户额度按跨节点总用量判断。中心离线执行遵循上述继续服务、恢复补账的裁决；入站保留配置与统计入口，不再设置第三层独立额度。HY2 用户变化仍允许受控重载 Xray。
+10. 中转链必须加密；默认 VLESS + RAW + REALITY。
+11. Template、Node Clone、Inbound/Outbound Copy、静态订阅/链接导出。
+12. Node 本地生成业务证书私钥并完成签发与续签；Controller 配置并首次 Push 证书策略。此职责不混同 Controller HTTPS 的显式 PEM 输入。
+13. Xray 更新、系统升级、Kernel、命令执行、备份、DD/Reinstall 与状态恢复。
+14. UI 可查看最终 JSON、Diff、Task 阶段和日志。
+
+## 中心保存与节点应用
+
+- 中心 Draft/Client service 保存编辑结果；保存成功只表示中心持久化完成，UI 显示尚未应用。全局身份变化须标明受影响节点待 Push，不能假装已经改变节点。
+- Push 固定本次保存内容及其引用身份，赋予本次配置标识，经 IR/Compiler 生成目标 Core 配置。中心上传目标节点、本次配置标识、Core 类型/配置及本次所需策略；不暴露 Slot、stage-only 或 switch_after。
+- 节点先检查目标、配置与所需输入，检查通过前不替换有效配置或提前提交本次策略。随后应用唯一运行配置及匹配策略，启动/重启 Core，并确认实际运行及限制执行结果。
+- 节点成功后保存并回传实际运行配置标识、Core 类型和结果；中心据此更新已应用状态。上传、命令接受、语法测试通过均不等于应用成功。
+- 检查失败继续当前配置；应用失败返回真实阶段，并区分旧配置仍运行、已恢复旧配置、服务不可用。必要的临时接收文件及本次失败恢复副本不是用户可管理的第二套配置。回执丢失显示结果未知，后续读取节点实际配置标识核对，不盲目重放。
+- 流量策略与用户资格独立于 Draft；配置应用、回退、证书重载及恢复均不得清账或绕过最新已下发限制。需要恢复历史配置时，从中心保存的相应版本重新 Push，不在节点切槽。
+
+## 两层流量与限制
+
+- 节点 A 由节点持久化计数并执行；用户 B 由中心保存一份跨节点额度、用量与资格。绑定只表达用户可用的节点/入站，不给每个绑定复制一份 B。
+- 节点保存稳定 node/user 身份对应的累计量及采集信息；中心沿既有 SSH 拉取链持久化每节点用户贡献和已入账进度，只计新贡献。重复或较旧快照不能重复扣量或覆盖新进度；网页展示汇总不能充当唯一账本。
+- 中心根据 B、启用与到期条件计算用户资格，经既有命令链下发至相关节点；节点持久化收到的限制并回传实际执行结果。UI 分别显示中心已用量、节点贡献及尚未同步状态，发送成功不能冒充节点已执行。
+- A 耗尽禁用该节点全部业务用户，B 耗尽限制该用户所有相关节点；Agent/SSH 保持可管理。任何配置应用或 Core 重建均须重新施加当前限制，不能因持久化状态未变而跳过；重置也须重新判断其他有效限制，不能无条件放行。
+- 中心离线时继续服务，节点执行本地 A 和最近收到的用户限制；恢复后补齐贡献、重新汇总 B、同步限制。接受统计延迟及离线可能超额，不引入预算分片，不因离线自动解禁已受限用户。
+- A 与 B 的周期重置互不清零，历史累计和 raw baseline 遵循下文既有裁决。B 重置后在中心收到的离线迟报用量按收到时间计入新周期；无需保存分时记录，迟报可能占用新周期额度。
+- 节点沿既有明确计量模式展示口径；用户使用用户计数。网卡速率、节点代理计数与服务商账单不等同。Relay 的 managed service identity 与终端用户身份分开，终端用户 B 只在入口认证点计入，两端 A 各自计量，不重复扣同一用户 B。
+
+## 流量计数清零语义
+
+- XUI 已持久化的历史累计流量不得因 Xray 原始 counter 意外清零而丢失。同一 Xray boot 内发现原始读数
+  `currentRaw < lastRaw` 时，按 counter 已意外重置处理：`delta=currentRaw`，把清零后已经产生的流量继续
+  加到既有累计值。
+- 用户主动重置流量周期是独立操作：只清 XUI 的本周期用量，不清历史累计，不要求重置 Xray 原始 counter，
+  也不修改用于后续增量计算的 raw baseline。
+
+## Core 扩展边界
+
+XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只做外围管理。“Compiler”是把 XUI 的规范化模型
+渲染为目标 Core 的配置文件，不是编译、fork 或修改 Core 源码。
+
+P0 运行实现只做 Xray。公共 Agent 配置、健康结果、Bundle 元数据和上层编排必须使用 core-neutral 命名；
+Xray 专有配置与 API 只能留在 Xray adapter 内。为未来 sing-box 保留的最小真实 seam 由以下独立能力组成：
+
+- 配置渲染与配置测试；
+- 服务 start/stop/reload/status 与 health probe；
+- 需要时再由流量统计、用户变更等专用 capability 接口扩展，因为两个 Core 的 API 语义并不相同。
+
+不得建立一个预判所有 Core 能力的巨大接口。P0 只注册 Xray adapter；`sing-box` 可作为稳定 Core 类型保留，
+但 adapter 未实现时必须返回明确 unsupported，不能生成配置、启动服务或对外宣称支持。未知第三种 Core
+不预留字段或框架。
+
+Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
+compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
+
+## Agent 配置合同
+
+`xnode-agent` 必须从 `/etc/xui/agent/config.json` 读取配置；文件缺失、不可读或无效时启动失败，不从环境
+变量、CLI 或其他文件回退。JSON 根对象和 `core` 对象均拒绝未知字段，固定 schema 为：
+
+```json
+{
+  "traffic_interval": "5s",
+  "state_db_path": "/var/lib/xui/state.db",
+  "ipc_socket_path": "/run/xui/agent.sock",
+  "core": {
+    "type": "xray",
+    "api_address": "127.0.0.1:10085"
+  }
+}
+```
+
+示例端口 `10085` 不是默认值。`core.type` 与 `core.api_address` 必填；P0 只接受 `xray`，API 地址必须是
+显式 loopback `host:port`。`traffic_interval` 为 Go duration string，缺省 `5s`；state DB 与 IPC socket
+路径缺省分别为 `/var/lib/xui/state.db` 和 `/run/xui/agent.sock`。稳定失败 code 为
+`node.agent_config_load_failed`，事件为 `NODE_AGENT_CONFIG_FAILED`，成功事件为 `NODE_AGENT_CONFIG_LOADED`；
+失败上下文包含 phase/path/field（适用时）并保留底层 cause，不回显配置内容。
+
+公共 `AgentHealth` 返回 active `core_type` 与 `core_healthy`，不得以 `xray_healthy` 固化消费者；P0 的具体
+health adapter 仍检查 `xray.service`。
 
 ## Task 列表 API ownership
 
@@ -69,37 +157,6 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
   持久层与 UpdateNode patch 一致；Xray/sing-box 的代理地址字段以及其他面板的 Agent/API 连接字段不是同一
   业务语义，不得套用。主源核验见 [`NODE_UPDATE_FIELD_RESEARCH.md`](NODE_UPDATE_FIELD_RESEARCH.md)。
 
-## P0 功能
-
-1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate、Slot；Traffic Policy/Binding 是独立状态，不属于 Draft。
-2. Protocol / Transport / Security 分层；VLESS Encryption 属于协议配置。
-3. P0 Inbound 仅包含 VLESS、Hysteria2；严格按原始 v2.0 快速上线，不在当前阶段扩张其他复杂协议。
-4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
-5. Transport：RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。
-   gRPC 的 typed 配置完整覆盖 pinned Xray-core `v26.7.28@5ca6f4b7` 八字段：`serviceName`、`authority`、
-   `multiMode`、`idle_timeout`、`health_check_timeout`、`permit_without_stream`、`initial_windows_size`、
-   `user_agent`；不缩减为三字段，也不使用 Raw passthrough。
-6. Security：None、TLS、REALITY；覆盖 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP。
-7. 每个 Node 两个完整 Xray Slot A/B，同时只允许一个 Active；UI 手动切换，可短暂断流。
-8. 全局 Client 身份可复用；每 Node 的用量、配额、到期、重置和启用状态独立。
-9. Node、Inbound、Client 任一额度耗尽时本地立即执行限制；HY2 允许重载 Xray。
-10. 中转链必须加密；默认 VLESS + RAW + REALITY。
-11. Template、Node Clone、Inbound/Outbound Copy、静态订阅/链接导出。
-12. Node 本地证书签发与续签；Controller 配置并首次 Push。
-13. Xray 更新、系统升级、Kernel、命令执行、备份、DD/Reinstall 与状态恢复。
-14. UI 可查看最终 JSON、Diff、Task 阶段和日志。
-
-DD/Reinstall 是破坏性操作，只能由用户对明确 Node 显式触发，不得自动或定时执行；执行链必须保持
-备份 → 重装后重连/bootstrap → 状态恢复。
-
-## 流量计数清零语义
-
-- XUI 已持久化的历史累计流量不得因 Xray 原始 counter 意外清零而丢失。同一 Xray boot 内发现原始读数
-  `currentRaw < lastRaw` 时，按 counter 已意外重置处理：`delta=currentRaw`，把清零后已经产生的流量继续
-  加到既有累计值。
-- 用户主动重置流量周期是独立操作：只清 XUI 的本周期用量，不清历史累计，不要求重置 Xray 原始 counter，
-  也不修改用于后续增量计算的 raw baseline。
-
 ## Node usage 计量模式
 
 - 本节只定义流量用量统计口径，不是余额、账单、价格、套餐或支付等商业计费功能。
@@ -109,25 +166,6 @@ DD/Reinstall 是破坏性操作，只能由用户对明确 Node 显式触发，�
 - 中心 UI 必须显式配置该字段，初始默认 `sum_in_out`；生成并下发到节点的 `TrafficPolicy` 必须携带该值。
 - 节点缺失或收到未知计量模式属于配置错误，直接报告失败；不得在 Agent runtime 增加隐式默认或 fallback。
 - 三种模式只决定 node scope 的 usage 计算，不改变 client、inbound、outbound 原始 counter 的采集与持久化。
-
-## Core 扩展边界
-
-XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只做外围管理。“Compiler”是把 XUI 的规范化模型
-渲染为目标 Core 的配置文件，不是编译、fork 或修改 Core 源码。
-
-P0 运行实现只做 Xray。公共 Agent 配置、健康结果、Bundle 元数据和上层编排必须使用 core-neutral 命名；
-Xray 专有配置与 API 只能留在 Xray adapter 内。为未来 sing-box 保留的最小真实 seam 由以下独立能力组成：
-
-- 配置渲染与配置测试；
-- 服务 start/stop/reload/status 与 health probe；
-- 需要时再由流量统计、用户变更等专用 capability 接口扩展，因为两个 Core 的 API 语义并不相同。
-
-不得建立一个预判所有 Core 能力的巨大接口。P0 只注册 Xray adapter；`sing-box` 可作为稳定 Core 类型保留，
-但 adapter 未实现时必须返回明确 unsupported，不能生成配置、启动服务或对外宣称支持。未知第三种 Core
-不预留字段或框架。
-
-Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
-compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
 
 ## 中转入口身份与内部凭据
 
@@ -141,33 +179,7 @@ compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大
 - 协议无关模型必须允许不同 relay 协议使用各自类型的内部凭据，例如 VLESS UUID 或 SS2022 PSK；不得把
   所有中转凭据写死为 UUID。但当前 P0 中转仍只授权 VLESS + RAW + REALITY，本轮不新增 Shadowsocks/
   SS2022 outbound、复杂路由、Balancer 或其他协议。
-- 本合同没有决定流量统计、配额归属、共享链路复用方式或多跳链路；实现遇到这些选择时不得自行扩张。
-
-## Agent 配置合同
-
-`xnode-agent` 必须从 `/etc/xui/agent/config.json` 读取配置；文件缺失、不可读或无效时启动失败，不从环境
-变量、CLI 或其他文件回退。JSON 根对象和 `core` 对象均拒绝未知字段，固定 schema 为：
-
-```json
-{
-  "traffic_interval": "5s",
-  "state_db_path": "/var/lib/xui/state.db",
-  "ipc_socket_path": "/run/xui/agent.sock",
-  "core": {
-    "type": "xray",
-    "api_address": "127.0.0.1:10085"
-  }
-}
-```
-
-示例端口 `10085` 不是默认值。`core.type` 与 `core.api_address` 必填；P0 只接受 `xray`，API 地址必须是
-显式 loopback `host:port`。`traffic_interval` 为 Go duration string，缺省 `5s`；state DB 与 IPC socket
-路径缺省分别为 `/var/lib/xui/state.db` 和 `/run/xui/agent.sock`。稳定失败 code 为
-`node.agent_config_load_failed`，事件为 `NODE_AGENT_CONFIG_FAILED`，成功事件为 `NODE_AGENT_CONFIG_LOADED`；
-失败上下文包含 phase/path/field（适用时）并保留底层 cause，不回显配置内容。
-
-公共 `AgentHealth` 返回 active `core_type` 与 `core_healthy`，不得以 `xray_healthy` 固化消费者；P0 的具体
-health adapter 仍检查 `xray.service`。
+- Relay 计量按本文“两层流量与限制”的现行入口用户 B、两端节点 A 规则执行；共享链路复用或多跳不得自行扩张。
 
 ## 节点自下载与执行前校验
 
@@ -187,6 +199,20 @@ health adapter 仍检查 `xray.service`。
   必须按 fresh Reviewer 的 ownership/provider/consumer 分析接通真实下载与校验，不得沿用旧 C07-F03
   `UploadNodeBinaries` 语义。
 
+## TLS `allowInsecure` 与 pinned Xray 映射
+
+- 原始 v2.0 要求保留 `allowInsecure`，因此 XUI 的 TLS 保存模型必须继续承载该字段，不能删除、改名或在
+  round-trip 中静默丢失。
+- 当前唯一 pinned runtime 是 Xray-core `v26.7.28@5ca6f4b7`。该版本仍解析 `allowInsecure`，但值为
+  `true` 时明确返回 removed-feature error，并要求改用显式 `pinnedPeerCertSha256` 或
+  `verifyPeerCertByName`；两种替代字段不是 `allowInsecure` 的等价默认值，XUI 不得自动生成、代填或改写。
+- 因此 C15-F03 对当前 pinned runtime 的映射固定为：`false` 不输出旧 wire field；`true` 返回稳定 typed
+  unsupported/version-mapping error 和零输出。renderer 仍分别保留显式 pin/name、证书路径及其他已授权 TLS
+  字段，不得静默忽略、伪装成功或放宽证书验证。若未来新增其他 Xray target version，再由版本 capability
+  映射决定其 wire 行为。
+
+这是既有产品保存合同到 pinned runtime 的技术版本映射，不是新的用户业务选择。
+
 ## 非目标
 
 不做支付、套餐、经销商、工单、TG 通知、企业 RBAC/审计/SIEM、复杂路由、GeoIP/GeoSite、Balancer、多 Controller、节点 Web Panel、公网订阅或节点主动回连。
@@ -204,45 +230,19 @@ health adapter 仍检查 `xray.service`。
 - Compiler 不连接 SSH。
 - Node 模块不得依赖 Controller。
 - Traffic 不修改 Draft。
-- Node/Inbound/Client 的额度和到期策略由独立 Traffic Policy/Binding 状态维护；部署时与 Xray 配置一起下发，但不回写 Draft。
+- 流量状态不回写 Draft。节点额度与跨节点用户额度为当前明确的两层模型；Traffic Policy/Binding 的保存与执行按上述两层合同同步。
 - Template 更新不自动覆盖 Node Draft。
 - 中心 Push 覆盖节点手工配置，不做反向合并。
-- 配额、到期和证书续签不得依赖 Controller 在线。
+- 节点本地额度执行与证书续签不得依赖 Controller 在线；跨节点用户额度按上述中心累计、节点执行、离线继续服务合同运行。
 
-## TLS `allowInsecure` 与 pinned Xray 映射
+## 2026-09-12 系统审查边界
 
-- 原始 v2.0 要求保留 `allowInsecure`，因此 XUI 的 TLS 保存模型必须继续承载该字段，不能删除、改名或在
-  round-trip 中静默丢失。
-- 当前唯一 pinned runtime 是 Xray-core `v26.7.28@5ca6f4b7`。该版本仍解析 `allowInsecure`，但值为
-  `true` 时明确返回 removed-feature error，并要求改用显式 `pinnedPeerCertSha256` 或
-  `verifyPeerCertByName`；两种替代字段不是 `allowInsecure` 的等价默认值，XUI 不得自动生成、代填或改写。
-- 因此 C15-F03 对当前 pinned runtime 的映射固定为：`false` 不输出旧 wire field；`true` 返回稳定 typed
-  unsupported/version-mapping error 和零输出。renderer 仍分别保留显式 pin/name、证书路径及其他已授权 TLS
-  字段，不得静默忽略、伪装成功或放宽证书验证。若未来新增其他 Xray target version，再由版本 capability
-  映射决定其 wire 行为。
+用户最新要求覆盖旧 A/B Slot 产品流程与每节点独立用户额度。中心存储指中心服务的持久化数据，UI 用于编辑、保存与 Push；不把浏览器缓存作为唯一配置来源。active catalog/PM合同按current主链同步；错误或被替代的旧合同直接清理，退役ID仅保留替代关系，不保留旧执行指令。
 
-这是既有产品保存合同到 pinned runtime 的技术版本映射，不是新的用户业务选择。
+## 产品裁决与边界
 
-## 未决事项
-
-- 当前没有与 runnable Controller startup 相关的未决产品事项。
-- C13-F06 的 VLESS outbound relay identity 产品阻塞已由“中转入口身份与内部凭据”合同解除；是否成为下一
-  ready leaf 仍须 fresh Reviewer 全局排重并验证 provider/consumer 与依赖闭环，不得直接预派。
-- C07-F03 的旧 `UploadNodeBinaries` 语义已被“节点自下载与执行前校验”裁决否定；不再等待用户选择
-  Controller 上传还是 Node 下载。它是否改为节点下载/校验 orchestration、拆分或由其他 Function 承担，
-  必须由 fresh Reviewer 按 current ownership、调用边和实际代码收敛，不得直接保留旧上传行为。
-- XUI 自有 `xnode`/`xnode-agent` 的首版架构已裁决为 Linux `amd64` 与 `arm64`，由节点脚本自动识别并选择。
-  仓库当前仍没有 GitHub Release、release workflow、asset 命名或 SHA-256 manifest；这是需要实现的技术
-  provider，不是产品未决事项。在真实产生可下载 asset 前不得假装节点自下载链可用。Xray 可独立使用官方
-  release 的精确 tag/arch asset 与 SHA-256 digest。
-- 其他领域出现会改变产品行为的选择时，由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。
-
-## SSH 节点身份自动持久化
-
-- 首次连接节点时，系统自动接受该节点返回的 SSH host key，并按 Node 持久化。
-- 已保存的 key 与节点当前 key 不同时，系统自动以新 key 替换旧值并继续连接；节点重装或地址变化不要求
-  用户确认，也不提供交互式信任步骤。
-- key 属于每个 Node 的动态状态，保存在 Controller 现有持久 SQLite 中并随数据库卷跨容器 rebuild 保留；
-  不使用环境变量、临时 `$HOME/.ssh/known_hosts`、容器内临时文件或第二套 registry。
-- 首次记录和自动替换只写一条可排错事件，包含 Node ID、endpoint 和新旧 fingerprint，不记录 credential、
-  private key 或其他 secret。该事件不阻断连接。
+- 产品与函数合同审查结果见 [总报告](REVIEW_2026-09-12_OVERALL.md)，current 与各 Role 文档覆盖/修订状态见 [逐批记录](REVIEW_PROGRESS.md)；不将函数 ID 覆盖核对等同全局文档审核或运行验收。中心离线继续服务、恢复补账并同步限制已获用户确认，不再待决。
+- 跨节点用户主动/周期重置时，离线节点迟报用量以中心收到时间计入新周期；迟报可能占用新周期额度。
+- SSH 首次接入自动记录 host key；已记录密钥或地址变化时必须由 UI 确认后更新信任。
+- 当前没有与 runnable Controller startup 相关的未决产品事项；其他领域出现会改变产品行为的选择时，
+  由 owning PM 精确上报，不从旧 source 或既有代码反推新合同。

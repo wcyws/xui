@@ -14,14 +14,17 @@ checkout/commit，并把采用或不采用的结论落到 owning PM 文档或对
 current catalog、fresh 代码或 Git/GitHub 事实。
 
 如果问题来自原始 v2.0 函数合同或调用图，先回到
-[`../source/README.md`](../source/README.md) 按 Function ID 查询原始事实，再用本文件选择外部项目；
+[当前函数合同](../catalog/FUNCTION_CONTRACTS.md)及[字段细节](CONFIG_FIELDS.md)查询有效产品事实，再用本文件选择外部项目；
 原始规划与外部 Reference 都是证据来源，不是 current 执行状态。
 
 ## 源码位置
 
-外部源码不提交到 XUI Git。共享 checkout 的实际路径和版本只认
-[`../catalog/reference_manifest.yaml`](../catalog/reference_manifest.yaml)；`reference_projects/<owner>__<repository>/`
-只是新 checkout 的默认命名，不用于推断既有目录。
+```text
+reference_projects/<owner>__<repository>/
+```
+
+外部源码不提交到 XUI Git。共享 checkout 的实际版本记录在
+[`../catalog/reference_manifest.yaml`](../catalog/reference_manifest.yaml)。
 
 ## 谁负责什么
 
@@ -39,12 +42,13 @@ current catalog、fresh 代码或 Git/GitHub 事实。
 | xray-core | `XTLS/Xray-core` | Xray 协议、字段、默认值、配置校验、Stats/API、运行时和版本语义的权威来源 |
 | 3x-ui | `MHSanaei/3x-ui` | 现代 Xray 字段覆盖、配置 round-trip、Client、流量/到期、分享链接和管理 UI |
 | remnawave | `remnawave/panel` | 用户明确确认的中心化、多节点 Xray 管理架构参考：Node/Host/Client/Config、状态聚合和 Dashboard |
-| xboard | `cedar2025/Xboard` | 节点最后检查时间、在线/离线判定和面板聚合 |
-| 1panel | `1Panel-dev/1Panel` | 真实主机状态 API、Dashboard 刷新与数据不可用行为 |
 | x-panel | `xeefei/X-Panel` | 加密中转、入口/落地联动、域名、Cloudflare 和证书产品流程 |
 | xray-install | `XTLS/Xray-install` | Xray 版本、安装、升级、systemd、service user 和目录布局 |
 | lego | `go-acme/lego` | ACME、DNS Provider、签发、续签、撤销和错误分类 |
+| acme-sh | `acmesh-official/acme.sh` | 核对现有 N09 adapter 的策略持久化、到期续签、安装与 reload；不作为 Controller HTTPS provider |
 | reinstall | `bin456789/reinstall` | Debian DD/重装、网络、磁盘、引导和重连恢复 |
+| xboard | `cedar2025/Xboard` | 用户指定：跨节点用户流量、节点统计与用户资格分发；不照搬商业套餐或中心 HTTP/WS 拓扑 |
+| 1panel | `1Panel-dev/1Panel` | 用户指定：节点选择与配置应用交互；公开网卡监控不是用户额度账本，Pro 多节点实现不得臆测 |
 
 不再为每个 PM 额外分配通用工程仓库。数据库、SSH、React 等常规实现优先依据当前代码、官方语言/库文档和 XUI 契约。
 
@@ -60,9 +64,9 @@ current catalog、fresh 代码或 Git/GitHub 事实。
 | PM05 | Xray IR/Protocol | Xray-core 为权威；3x-ui 用于字段覆盖查漏 |
 | PM06 | Stream/Security/Compiler | Xray-core 的最终语义；3x-ui 的现代字段呈现和 round-trip |
 | PM07 | Controller Deployment | Xray-install 的版本/目录；Xray-core 的配置测试和进程参数 |
-| PM08 | Node Xray/Slot | Xray-core 的进程/Stats/API；Xray-install 的 service/FHS；双 Slot 为 XUI 自有设计 |
-| PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui/Xboard 的节点观测与过期判定；1Panel 的真实状态刷新 |
-| PM10 | Traffic/Quota | Xray-core 的 Stats；3x-ui 的流量/到期表达；Remnawave 的中心对象关系 |
+| PM08 | Node Core/单配置 Apply | Xray-core 的配置测试、进程/Stats/API；Xray-install 的 service/FHS；单配置结果按 PRODUCT，不恢复旧双 Slot |
+| PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui 的常用状态与统计展示 |
+| PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅 |
 | PM11 | Relay | X-Panel 的入口/落地流程；Xray-core 的协议字段 |
 | PM12 | Domain/Certificate | lego 的 ACME/DNS；X-Panel 的产品流程；Node 自治不可删除 |
 | PM13 | System Operations | 默认无外部项目，依据 Debian/Linux 标准行为和 XUI 契约 |
@@ -71,16 +75,11 @@ current catalog、fresh 代码或 Git/GitHub 事实。
 | PM16 | Web UI | Remnawave 的 Dashboard；3x-ui 的 Xray/Client/Export UI；Xray-core 仅用于字段事实；X-Panel 仅用于 Relay/Certificate 页面流程 |
 | PM17 | Draft/Revision | Remnawave 的 Config/Revision 关系；3x-ui 的编辑、Raw JSON 和 round-trip |
 
-本表是 PM 到 Reference 的唯一默认映射；PM README 不重复展开。实际采用/拒绝内容只在具体任务证据中记录。
+每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
 
 ## 什么时候拉源码
 
-产品合同存在缺口时先查本文件已登记的 Reference：有 `pinned_commit` 就使用该版本；没有时由当前研究者
-fresh 选择 exact commit，并把 commit 写入任务证据后再研究。只有需要把该版本升为跨 PM 共享默认 pin
-时，才交 Reviewer 更新 Manifest。样本不足时再横向抽查同类高关注项目。
-先收敛可验证的实现事实，再把仍然属于产品选择的问题交给用户；调查未完成前不要把普通实现细节退回用户。
-
-以下情况必须按上述顺序调查：
+以下情况通常值得拉取：
 
 - 官方文档没有给出字段默认值或组合限制；
 - 面板行为需要核对真实对象关系或页面流程；
@@ -114,3 +113,9 @@ XUI 不采用:
 ```
 
 `XTLS/Xray-core` 始终高于面板实现。`remnawave/panel` 的全项目中心化管理参考地位不得再次遗漏或缩窄。
+
+## 2026-09-12 用户指定研究
+
+- [Xboard 源码研究](REFERENCE_2026-09-12_XBOARD.md)：固定 commit 的用户总额度、节点额度、流量上报、可用用户同步、重置与离线边界。
+- [1Panel 源码研究](REFERENCE_2026-09-12_1PANEL.md)：固定发布版的节点选择、配置文件检查/应用及公开源码边界。
+- 本轮系统性审查必须实际读 Reference，不以名称或功能宣传代替源码；普通未明细节优先采用方便用户管理的最短流程。

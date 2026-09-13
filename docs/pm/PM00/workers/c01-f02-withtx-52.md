@@ -1,7 +1,5 @@
 # C01-F02 — Controller transaction runner
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 - 任务：C01-F02 `WithTx(ctx, fn)`，2 points，Implementation owner = Worker / WP-PM00-002。
 - 目标：为未来 Controller repository 提供唯一事务策略；consumer 只提交事务函数，不复制 `BeginTx` / `Commit` / `Rollback`。
 - GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，Worker issue [#52](https://github.com/wcyws/xui/issues/52)，Ready PR [#53](https://github.com/wcyws/xui/pull/53)。
@@ -26,29 +24,8 @@
 - 临时文件 SQLite 证明 success commit、fn error rollback、唯一约束错误、not-found/原 cause、关闭重开后持久化。
 - 受控 DB/driver seam 覆盖 begin failure、commit failure、rollback failure、panic rollback/repanic，以及 nil/canceled context、nil runner/database/function。
 - 验证 context cancellation 在 begin、fn 返回和 commit 边界可见；不得把 cancellation 改成成功。
-- fresh gate：`gofmt`、`git diff --check`、focused `-count=100`、focused race、`go vet ./...`、`go test -count=1 ./...`、允许路径审计、`go.mod` / `go.sum` 零差异。
+- 当时验证：`gofmt`、`git diff --check`、focused `-count=100`、focused race、`go vet ./...`、`go test -count=1 ./...`、允许路径审计、`go.mod` / `go.sum` 零差异。
 
 ## 不在本任务
 
 app/DB open、migration/schema、领域 repository、Node、HTTP/UI、`go.mod` / `go.sum`、C00-F03、C01 其他函数、重试、嵌套事务抽象、跨模块日志框架。
-
-## Worker 状态
-
-- 状态：Accepted — final Standards/Spec review 0 findings
-- Worker branch：`codex/pm00-c01-f02-withtx-52`
-- Worker task/thread：`019fe055-8857-7bf0-8b59-297d68dd3904`
-- Commits：
-  - `771ac959c4664e486d772e5f2639f661b2dd81cc` — tests-only RED contract and controlled driver seams
-  - `a519506ec30bb231676168e7e09e9ee1ac4530f0` — `NewTransactor` / `WithTx` implementation
-  - `c8aed9c5c3984cc70ca7d94ef9355e4bd7b84da3` — Worker handoff and fixed Worker HEAD
-- 固定 review commit：Worker `c8aed9c5c3984cc70ca7d94ef9355e4bd7b84da3`；cherry-pick 后 PM `63d42187e56743cd27d6e861174afa780bb6ede4`
-- Standards/Spec findings：PM 依次完成两次隔离评审；Standards 0 findings，Spec 0 findings
-- Fresh verification：
-  - focused `go test ./internal/controller/store/core -run '^TestTransactor_' -count=100` — pass
-  - focused `go test -race ./internal/controller/store/core -run '^TestTransactor_' -count=1` — pass
-  - `gofmt` and `git diff --check` — pass
-  - `go vet ./...` — pass
-  - `go test -count=1 ./...` — pass
-- Path audit：kickoff-to-HEAD names only `internal/controller/store/core/transactor.go` and `internal/controller/store/core/transactor_test.go`; `go.mod` / `go.sum` zero diff. This handoff update is the only additional allowed path.
-- PM fresh verification：focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...`、gofmt/diff check、允许路径和 `go.mod` / `go.sum` 零差异均通过。
-- Known limitations：none known; no push, PR, issue close, PM README, app/DB open, migration, repository, Node, HTTP/UI, or dependency-file changes.

@@ -1,39 +1,11 @@
 # Wave 2 下一切片复核：C01-F57 CredentialRepo.Create（2026-08-09）
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
 ## 结论
 
 从精确基线 `5abd92e36113ed550d5b00d34d028c0841e7410f` 唯一启动 **PM02 `C01-F57 CredentialRepo.Create(ctx, credential)`**。PM02 创建一个 Worker，只完成这个既有 2-point Function，以及让它能够在真实 Controller SQLite 上运行所不可分离的 `SSHCredential` persistence entity 和 credentials 领域 migration provider。
 
 这不是机械延续 N08 编号，也不是把 migration 伪装成第二个 Function。当前 N08-F03..F08 分别缺 staging/container、PM10 policy state、Slot lifecycle、deployment record/IPC 等 provider；相反，C01-F57 已有 PM00 DB/migration/transaction core 和 PM02 SecretCodec，能够落下第一个真实 Controller 领域 migration，直接解除 C04-F01 的 repository blocker，并为后续 C01-F58 -> C04-F04 -> PM03 SSH auth 链建立真实持久化起点。
 
-C01-F57 已包含在 541 个 Function / 1598 points 中。完成本切片后 catalog 总量仍为 **541 / 1598 / 645**；只把一个既有 Function、2 个既有 points 从未完成变成已完成，不新增 Function、points 或 active call edge。
-
-## 现场基线与精确证据
-
-- 环境：Linux `root`，工作树 `/root/.codex/worktrees/stage-review-wave2-next-2/xui`，分支 `reviewer/wave2-next-slice-2`；`HEAD` 为指定基线 `5abd92e36113ed550d5b00d34d028c0841e7410f`，目录可写，unrestricted / approval-never 已实际确认。`origin/main` 仅多一条 Active Reviewer 文档状态，不改变本裁决的代码或 catalog 基线。
-- 真实代码只有 `SecretCodec`（`internal/controller/credentials/codec.go:14-125`）、`CredentialRef` 和内存态 `AuthMaterial`（`internal/controller/credentials/types.go:3-21`）；没有 `SSHCredential` persistence entity、`internal/controller/store/credentials` 或 `migrations/controller/credentials`。所以手工构造 `AuthMaterial` 不能冒充 Credential -> SSH 产品链已经闭合。
-- PM00 provider 已真实存在：`app.OpenControllerDB` 负责 WAL/busy-timeout/Health；`core.NewMigrator(db, definitions).Migrate(ctx)` 只消费显式 definition slice（`internal/controller/store/core/migrate.go:77-110`）；`core.NewTransactor(db).WithTx(ctx, fn)` 提供统一 begin/commit/rollback（`internal/controller/store/core/transactor.go:13-89`）。领域不得复制 DB lifecycle、`schema_migrations` 或 transaction runner。
-- C01-F57 的 current ownership、points 和直接 caller 只认 active catalog；原始合同要求 insert、事务完成后返回对象与持久化一致、稳定事件 `CREDENTIAL_REPO_CREATE`，并以临时 SQLite、唯一约束和重开持久化验证（按 C01-F57 在旧 source catalog 精确查询）。
-- `C04-F01` 的冻结直接调用是 `SecretCodec.Encode -> C01-F57`；`C04-F04 ResolveAuth` 的冻结直接调用是 `C01-F58 -> SecretCodec.Decode`（`docs/catalog/active_call_edges.csv:232-239`）。因此 C01-F57 必须只保存 Encode 后的 opaque ciphertext，Repository 不得调用 codec；Decode 和 `AuthMaterial` 构造仍属于后续 C04-F04。
-- fresh source audit 通过 22/22；source planning 23 个 hash 全部 `OK`。active catalog 为 541 rows / 541 unique IDs / 1598 points / 0 missing PM，645 rows / 645 unique edges / 0 missing endpoint。fresh `go vet ./...` 与 `go test -count=1 ./...` 均通过。
-
-## 候选矩阵
-
-| 候选 | 已有真实 provider | 当前缺口/价值 | 裁决 |
-|---|---|---|---|
-| PM02 `C01-F57 CredentialRepo.Create` | Controller DB、migration runner、C01-F02 transaction runner、SecretCodec | 只缺本 Function 不可分离的 entity/schema；同时建立首个领域 migration 和 SSH credential persistence 起点 | **唯一选择** |
-| PM02 `C01-F06 NodeRepo.Create` | Controller Store core | Node entity/schema均缺，且 Node 的 `credential_id` 尚无真实 credential row provider；先做会倒置 onboarding 依赖 | 暂缓到 credential create provider 后 |
-| PM02 `C04-F04 ResolveAuth` | SecretCodec、AuthMaterial | 直接 callee `C01-F58 CredentialRepo.Get` 未实现；不得用内存 map、fake repository 或 SQL seed替代 | 阻塞 |
-| PM03 `C05-F01 Dial` | AuthMaterial 类型 | Node endpoint、Credential Get/ResolveAuth、连接 ownership仍缺；只能证明手工注入 SSH，不闭合产品路径 | 暂缓 |
-| PM04 `C01-F11 ClientRepo.Create` | Controller Store core、PM05 GlobalClient read view | 可带 client migration落地，但不解除当前 Node onboarding/SSH trunk；优先级低于 credential provider | 可做但不选 |
-| PM17 `C01-F21 DraftRepo.GetOrCreate` | Controller Store core、PM05 Neutral IR | 可带 draft migration落地，但 Node repository尚无 provider，完整 preview仍缺 C11-F04/C17-F01 | 可做但不选 |
-| PM08 `N03-F06 SlotRepo.GetPair` | Node DB/migration core | `migrations/node/slots`、A/B 初态与 single-active invariant 未冻结；只读 repo不能自行 seed fake pair | 阻塞 |
-| PM05 IR -> PM06 compiler seam | C11-F01/F02/F03/F05 | C11-F04 仍直接依赖 C12-F09/F10、C13-F05..F11；C17-F01 又依赖八个 compiler functions，当前不存在 one-Function 可消费 seam | 暂缓 |
-| PM06 `C14-F01 CreateTransport` | 最小 Neutral IR、固定 Xray-core checkout | 当前 IR transport/security 仍 opaque，C11-F04/compiler consumer均缺；孤立 factory会形成第二模型 | 暂缓 |
-| PM08 `N08-F03..F08` | N08-F01/F02、Bundle v1、production `node.id` | F03 缺 staging/container contract；F04 缺 policy state；F05/F06 缺 Slot lifecycle；F07 缺 record state；F08 缺 inbox retention owner；N02-F09/IPC总编排未实现 | 阻塞，不能按编号续做 |
-| PM08 `N04` runtime后续 / PM02 `C04-F05 MaskCredential` | 分别有 TestConfig / credential type seam | 前者缺 active service/Slot identity；后者虽可直接测试但不解除 persistence、resolver 或 SSH provider | 价值不足，不选 |
 
 ## 唯一 Function、owner 与最小内聚边界
 
@@ -152,24 +124,4 @@ func (r *Repository) Create(ctx context.Context, credential credentials.SSHCrede
 4. password/private_key均成功；invalid ID/name/kind/username/empty ciphertext在 transaction前失败且零 row。nil与typed-nil runner安全返回 unavailable、不 panic且不启动 transaction。输入 entity和 byte slice不变，返回 bytes独立。
 5. duplicate ID由单条 INSERT 的 no-op conflict结果稳定返回 `CodeConflict` 并保持原 row exact不变；取消、closed DB、forced callback/commit failure统一返回 `credentials.repo_create_failed`、保留 cause且无部分 row。Repository恰好消费一次 injected TxRunner，不自行管理 transaction，也不依据 SQLite error text分类。
 6. 断言错误和日志不包含 plaintext、ciphertext、key或完整 entity；不为了此项扩张安全框架。
-7. focused tests fresh `-count=100`、focused race、`gofmt -l`、`git diff --check`、source audit 22/22、23 hashes、ownership 541/1598、edges 645/endpoints、`go vet ./...`、`go test -count=1 ./...`、允许/禁止路径审计全部通过。
 8. PM/PR交接明确只完成 C01-F57；C00-F03、C01-F58、C04-F01/C04-F04、Node endpoint、SSH和用户可见 REST create仍未完成。不得因 migration/provider落地声称 Credential或Node onboarding闭环。
-
-## 为什么不是相邻编号与后续 gate
-
-上一切片是 PM08 N08-F01，但本轮依据 provider图而非编号推进。N08-F03 仍需要先定义 JSON Bundle如何形成 staging文件树；N08-F05/F06又依赖尚不存在的 A/B Slot state。继续相邻编号会迫使一个 Worker发明多个 provider或用假 staging/Slot完成。
-
-C01-F57 合入后也不自动续做 C01-F58。下一轮 Reviewer应重新比较：
-
-1. PM00 C00-F03 是否可用这个真实 non-empty domain definition完成显式 app composition；
-2. PM02 C01-F58 -> C04-F04 是否成为更高价值 credential resolver链；
-3. PM02 C01-F06 NodeRepo.Create 是否可在真实 credential provider后冻结 endpoint/entity；
-4. PM08 Slot migration/state或 PM05/PM06 compiler seam是否已有新的可消费 provider。
-
-本 Reviewer停止于合同和裁决，不启动 PM/Worker、不实现、不合并。
-
-## Stage findings
-
-- 产品/ownership blocker：**0**；C01-F57 可按上述边界启动。
-- Important 文档漂移：PM08 README仍把已由 PR #73 合入的 N08-F01写成 OPEN；本 Reviewer做最小状态纠正。
-- Important 文档漂移：PM05 README仍把已由 PR #30 合入的 Neutral IR写成等待 Reviewer；这会错误描述本轮 PM05 -> PM06 候选 provider，做最小状态纠正，不改变 Function合同或计数。

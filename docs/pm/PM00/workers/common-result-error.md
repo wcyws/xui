@@ -1,7 +1,5 @@
 # Worker — COMMON-RESULT-ERROR
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 - PM：PM00
 - 任务名：`COMMON-RESULT-ERROR`
 - GitHub Worker issue：#18 — `[PM00][COMMON-RESULT-ERROR] Minimal shared result and domain error contracts`
@@ -76,8 +74,3 @@
 - 技术债（已在 PM00 README 记录）：
   1. `DomainError` 携带 `json` tag，但本任务不承诺稳定的 error wire schema；如需要，留给 C02-F03/F04 或后续显式契约任务。
   2. 未提供 HTTP status / logging / audit 映射（按产品边界不扩张）。
-
-## 完成后
-
-原历史外部评审等待条件已失效，不得据此恢复或暂停主线；当前由 PM 验收，Worker 不读取、管理或等待
-Zcode。

@@ -300,8 +300,8 @@
   title: Xray Domain & Protocol Model
   outcome: 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
   wave: Wave 1
-  function_count: 29
-  function_points: 74
+  function_count: 28
+  function_points: 71
   function_ids_by_module:
     C11:
     - C11-F01
@@ -318,7 +318,6 @@
     - C12-F04
     - C12-F05
     - C12-F06
-    - C12-F07
     - C12-F08
     - C12-F09
     - C12-F10
@@ -413,26 +412,22 @@
   - C14-F03
   - C15-F01
 - pm: PM07
-  title: Controller Deployment & Slot Planning
-  outcome: 实现版本发现、部署计划、Bundle、Push、Revision rollback 和 Controller Slot API。
+  title: Controller Deployment & Push Planning
+  outcome: 中心固定本次配置并编译上传，显式Push唯一运行配置，按实际应用结果记录状态。
   wave: Wave 3
-  function_count: 22
-  function_points: 83
+  function_count: 18
+  function_points: 66
   function_ids_by_module:
     C02:
     - C02-F22
     - C02-F24
     - C02-F33
     - C02-F34
-    - C02-F35
-    - C02-F36
     C18:
     - C18-F01
     - C18-F02
     - C18-F03
     - C18-F04
-    - C18-F05
-    - C18-F06
     - C18-F07
     - C18-F08
     C19:
@@ -471,21 +466,18 @@
     deployment_integration:
     - PM08 node deployment command contract
 - pm: PM08
-  title: Node Xray, Slots & Deployment Apply
-  outcome: 实现节点 Xray 进程、Slot A/B、Slot Repository、Bundle Apply 和 deployment IPC。
+  title: Node Core Runtime & Deployment Apply
+  outcome: 检查并应用唯一运行配置，保持策略/运行结果一致；旧slots路径仅为实现迁移位置。
   wave: Wave 2
-  function_count: 34
-  function_points: 110
+  function_count: 29
+  function_points: 97
   function_ids_by_module:
     N02:
     - N02-F09
     - N02-F10
-    - N02-F11
     N03:
-    - N03-F06
     - N03-F07
     - N03-F08
-    - N03-F09
     N04:
     - N04-F01
     - N04-F02
@@ -503,8 +495,6 @@
     - N07-F02
     - N07-F03
     - N07-F04
-    - N07-F05
-    - N07-F06
     - N07-F07
     - N07-F08
     N08:
@@ -534,7 +524,7 @@
   reference_policy: targeted_only
   first_three_functions:
   - N04-F01
-  - N03-F06
+  - N03-F07
   - N03-F07
   dependency_phases:
     independent_start:
@@ -615,7 +605,7 @@
   - PM01 node state core
   - PM02 node inventory
   - PM03 transport for remote snapshots
-  - PM08 slot/runtime snapshot contract
+  - PM08 running-config/runtime snapshot contract
   references:
   - remnawave/panel
   - MHSanaei/3x-ui
@@ -626,28 +616,27 @@
   - N10-F01
 - pm: PM10
   title: Traffic, Quota & Node Autonomy
-  outcome: 实现 Controller traffic policy/view、Node counters、流量采集、配额/到期判定和本地 enforcement。
+  outcome: 节点A本地计量/执行；中心用户B跨节点账本、资格同步，离线继续本地限制并恢复补账。
   wave: Wave 3
-  function_count: 45
-  function_points: 131
+  function_count: 44
+  function_points: 128
   function_ids_by_module:
     C02:
     - C02-F32
     - C02-F37
     - C02-F38
-    - C02-F39
     - C02-F40
     C23:
     - C23-F01
-    - C23-F02
     - C23-F03
     - C23-F04
     - C23-F05
     - C23-F06
-    - C23-F07
     - C23-F08
     - C23-F09
     - C23-F10
+    - C23-F11
+    - C23-F12
     N02:
     - N02-F12
     N03:
@@ -683,7 +672,6 @@
     - N06-F10
     - N06-F11
   owned_paths:
-  - internal/contracts/trafficpolicy
   - internal/controller/traffic
   - internal/controller/httpapi/traffic
   - internal/controller/store/traffic
@@ -693,8 +681,9 @@
   - internal/node/ipc/traffic
   - internal/node/state/counters
   - internal/node/state/enforcement
-  - internal/node/state/trafficpolicy
   - migrations/node/traffic
+  - internal/contracts/trafficpolicy
+  - internal/node/state/trafficpolicy
   implementation_dependencies:
   - PM01 node state core
   - PM04 client contract
@@ -846,8 +835,7 @@
   - N09-F02
 - pm: PM13
   title: System Operations
-  outcome: 实现 Debian apt/kernel/tuning/custom command 的 Controller/Node 垂直功能和 REST/IPC
-    adapters。
+  outcome: 实现 Debian apt/kernel/tuning/custom command 的 Controller/Node 垂直功能和 REST/IPC adapters。
   wave: Wave 4
   function_count: 30
   function_points: 90
@@ -1012,8 +1000,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及 Tasks、部署、统计、证书、系统和
-    DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
+  outcome: 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40
@@ -1047,11 +1034,11 @@
   - web/src/features/templates
   - web/src/features/export
   - web/src/features/deployments
-  - web/src/features/tasks
   - web/src/features/statistics
   - web/src/features/certificates
   - web/src/features/system
   - web/src/features/dd
+  - web/src/pages/TasksPage.tsx
   implementation_dependencies:
   - 'Foundation: none; use mock API and define web shell conventions'
   references:

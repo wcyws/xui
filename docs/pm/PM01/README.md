@@ -1,20 +1,138 @@
 # PM01 — Node Platform Foundation
 
-- 范围：24 Functions / 68 Points；tracking [#21](https://github.com/wcyws/xui/issues/21)。
-- 负责：`cmd/xnode`、`cmd/xnode-agent`、command contract、Node install/agent/IPC core、state core 与 core migrations。
+- 建议波次：Wave 1
+- 范围规模：24 个 Function ID / 68 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## Current
+## 文档责任与恢复入口
 
-- Active task/Worker：无。Bounded N01-F01 prerequisite `ServeCommands(ctx, listener, registry)` 已由 [#1036](https://github.com/wcyws/xui/pull/1036) 交付；证据见 [`workers/n01-f01-serve-agent-ipc.md`](workers/n01-f01-serve-agent-ipc.md)。
-- `ServeCommands` 通过真实 filesystem Unix socket 持续 accept，并把每个连接独立交给公开 `(*CommandRegistry).HandleCommand`；取消时关闭并等待本 leaf 拥有的 listener/socket 清理，非取消 Accept failure 保留 cause，单连接 malformed/write/handler failure 不影响后续连接。PM 在 Worker fixed head `f9f68bf61cd02677dfd3daf64d71df8dee8a3646` 通过 focused、race、重复 race、HandleCommand、allowed-path 与 diff 检查；Listener focused 仅复现既有 root-only `permission_probe` 基线。本 leaf 不是新 Function ID，不实现或关闭 N01-F01，无 approved debt/blocker。
-- Bounded `BuildVersionedXnodeArtifacts(version, outDir)` production build seam 已由 [#1028](https://github.com/wcyws/xui/pull/1028) 交付；证据见 [`workers/node-artifact-build.md`](workers/node-artifact-build.md)。
-- `tools/release/xnode/build-artifacts.sh` 现一次生成 versioned Linux `amd64`/`arm64` static xnode 产物与只含两个产物的 `SHA256SUMS`，并清理目标目录旧产物；PM fixed-head `45afc56ff4cfdf1d0f79f4897e1e354a6ebc87a7` 验收通过 focused test、双架构 metadata/版本、manifest、失败零产物、stale cleanup 与 allowed-path audit。本能力无 catalog Function ID；不代表 Release、`xnode-agent` 或 C07-F03 已实现，无 approved debt/blocker。
-- 上一任务 N00-F03 config-only Agent systemd unit 已由 [#1012](https://github.com/wcyws/xui/pull/1012) 合入，Worker Issue [#1011](https://github.com/wcyws/xui/issues/1011) 已关闭；证据见 [`workers/n00-f03-agent-config-only-unit.md`](workers/n00-f03-agent-config-only-unit.md)。
-- 已交付的 `RenderAgentUnit` 只生成无参数 Agent `ExecStart=<binary>`，保留 user/binary/description；不可分离的 N00-F01 `xnode init --uds-socket` 死输入已按用户授权删除。旧调用在安装副作用前以 unknown flag 失败，socket 只从固定 `/etc/xui/agent/config.json` 配置，无兼容 fallback、静默 ignore 或 no-op。
-- PM fixed-head 验收在 `07741f726c16bf11c724c7750ef358b08433d4b5` 通过，squash merge `6ce2866169b034d6505bc071c9df043e0deb2a1f`；`go test -count=1 ./internal/node/install`、`go test -count=1 ./cmd/xnode` 均 fresh 通过。Worker Session 已归档，干净 worktree、本地分支和远端分支均已回收；无 approved debt 或 blocker。
-- production `MigrateStateDB` 组合 core v1、PM10 traffic v2/v3/v5 和 PM08 slots v4，再按 v1→v5 执行；PM10 拥有 current traffic migration version，PM01 只消费。
-- 本 correction 只修正 PM01-owned production migration tests 对真实 v1→v5 的断言，不改变 production 行为、调用边或 Function accounting。
-- active edges 仍为 `N00-F01 -> N03-F02`、`N01-F01 -> N03-F02`。跨 ownership 的 stale assertions 交回 owning PM，不在本领域顺手修改。
-- 下一项必须依据 active catalog、代码和 fresh Issue/PR/branch/Zcode ownership 判断。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-完成的 Session、usage-limit 恢复、SHA、测试和分支回收只查 Worker、Git 与 GitHub；旧 Worker 文件仅作证据，不是启动指令或第二套 current。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
+
+## 任务目标
+
+建立 xnode/xnode-agent、安装布局、Agent 生命周期、UDS common、Node SQLite 核心与 Meta Repository。
+
+## 边界
+
+**负责：**
+- `cmd/xnode`
+- `cmd/xnode-agent`
+- `internal/contracts/command`
+- `internal/node/install`
+- `internal/node/agent`
+- `internal/node/ipc/common`
+- `internal/node/state/core`
+- `migrations/node/core`
+
+**不负责：**
+- Controller 侧节点 CRUD
+- 领域 IPC handler
+- Core运行配置/流量/证书领域状态
+
+## 输入与交付
+
+**主要输入：**
+- PM00 result/error contracts
+
+**主要交付：**
+- 建立 xnode/xnode-agent、安装布局、Agent 生命周期、UDS common、Node SQLite 核心与 Meta Repository。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Node 环境与安装布局** — N00-F01, N00-F02, N00-F03, N00-F04, N00-F05, N00-F06
+2. **Agent 生命周期** — N01-F01, N01-F02, N01-F03, N01-F04, N01-F05, N01-F06
+3. **UDS/IPC common** — N02-F01, N02-F02, N02-F03, N02-F04, N02-F05, N02-F06, N02-F07
+4. **Node DB 与 Meta State** — N03-F01, N03-F02, N03-F03, N03-F04, N03-F05
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| N00 | 6 | N00-F01, N00-F02, N00-F03, N00-F04, N00-F05, N00-F06 |
+| N01 | 6 | N01-F01, N01-F02, N01-F03, N01-F04, N01-F05, N01-F06 |
+| N02 | 7 | N02-F01, N02-F02, N02-F03, N02-F04, N02-F05, N02-F06, N02-F07 |
+| N03 | 5 | N03-F01, N03-F02, N03-F03, N03-F04, N03-F05 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 result/error contracts
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| 安装目录与 systemd | `XTLS/Xray-install` | 观察 service user、FHS 和升级布局；Agent/UDS 为 XUI 自有设计 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `N00-F05` — `DetectNodeEnvironment()`
+2. `N00-F04` — `CreateNodeDirectories()`
+3. `N01-F02` — `LoadAgentConfig()`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。
+
+- Agent 生命周期承载当前节点运行配置、本地持久状态及领域调度；中心离线仍继续本地服务、额度执行和证书续签，连接恢复后由 PM09/PM10完成用量补齐与限制同步。
+- Node state core 只拥有 DB/事务/Meta 基础；PM10拥有流量策略与账本语义，PM08拥有运行配置应用状态，不能由基础层另造业务 schema。
+- 新启动/重启不得绕过 PM10 已知的节点和用户限制。command DTO/framing 由 PM01统一，领域 payload与handler留给对应 PM。
+
+## 当前状态
+
+已交付Node install、state core/Meta、UDS listener/registry/version/panic/单连接dispatch及Agent配置/health基础。N02-F03、N02-F07、N01-F02已完成的旧记录不得再作为未实现blocker；远端另已交付 config-only Agent unit、双架构versioned xnode与SHA256SUMS构建，以及持续accept并分派的 ServeCommands Unix socket入口；该bounded入口不等于完整N01-F01生命周期。完整Agent生命周期/调度仍须fresh核对和接通。N02-F01旧temp-bind实验保留历史，禁止据其旧RED结论重启已解除的产品风险。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM01/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [n00-f01-init-node-contract](workers/n00-f01-init-node-contract.md)
+  - [n01-f02-load-agent-config](workers/n01-f02-load-agent-config.md)
+  - [n01-f04-agent-health](workers/n01-f04-agent-health.md)
+  - [n02-f01-listen-unix-socket](workers/n02-f01-listen-unix-socket.md)
+  - [n02-f02-register-command](workers/n02-f02-register-command.md)
+  - [n02-f03-handle-command](workers/n02-f03-handle-command.md)
+  - [n02-f04-validate-command-version](workers/n02-f04-validate-command-version.md)
+  - [n02-f06-recover-command-panic](workers/n02-f06-recover-command-panic.md)
+  - [n02-f07-handle-agent-health](workers/n02-f07-handle-agent-health.md)
+  - [n03-f01-open-state-db](workers/n03-f01-open-state-db.md)
+  - [n03-f01-root-portable-test](workers/n03-f01-root-portable-test.md)
+  - [n03-f02-migrate-state-db](workers/n03-f02-migrate-state-db.md)
+  - [n03-f03-with-state-tx](workers/n03-f03-with-state-tx.md)
+  - [n03-f04-get-meta](workers/n03-f04-get-meta.md)
+  - [n03-f05-set-meta](workers/n03-f05-set-meta.md)
+  - [node-install-foundation](workers/node-install-foundation.md)

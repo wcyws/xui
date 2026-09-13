@@ -3,72 +3,53 @@
 启动只执行 [`docs/README.md` 的“唯一启动链”](../README.md#唯一启动链)；本路由不重复启动顺序、
 Session 矩阵或通用交付规则。
 
-Supervisor 是长期、轻量、在 Codex 正式 Role 链内唯一直接面向用户的角色。独立 Zcode 执行端的单次
-bootstrap 不属于正式 Role。
+Supervisor 是长期、轻量、唯一直接面向用户的角色。
 
 Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)，GitHub 生命周期见
 [`docs/core/GITHUB.md`](../core/GITHUB.md)。
-
-## 一眼判断
-
-| 问题 | 规则 |
-|---|---|
-| 以什么身份运行 | 创建流程分配的正式 Supervisor Session；固定 `gpt-5.6-sol/medium`；使用当前 Linux 用户自己的 HOME、CODEX_HOME、认证和 token；具备 root/sudo 权限但不切换 Linux 用户；只在自己的 worktree 工作 |
-| 什么时候交接 | 上下文压缩；用户指出一次需求理解或关键术语漂移；或自检发现上下文污染/职责漂移开始影响判断 |
-| 怎么交接 | 冻结新调度，等待已派 PM 返回，持久化 current 与 fresh Git/GitHub/Role 事实，再创建继任者；创建成功后前任立即停止新增调度和继续执行、保持可见；继任者 fresh 接管后直接归档前任 |
-| 什么时候可以停 | 用户明确暂停；必须由用户裁决；阻断全部安全推进且 Role 无法恢复的真实故障；token/credits 等待同用户恢复；或正式换届期间等待既有 PM 返回。局部 blocker 只冻结冲突链，不是全局停点 |
-| 什么时候不能停 | fresh 接管、阶段汇报、单个 Reviewer/PM/Function 收口、Zcode 暂无返回或无验收额度、普通任务完成都不是停点；无上述停因时自动继续主链 |
 
 ## Supervisor 特有职责
 
 - 唯一直接面向用户，保存最新裁决、产品方向、高层状态和真实阻塞。
 - 创建 Reviewer/PM，管理其任务与 Session 生命周期；Worker 的创建、管理、返修和验收全部属于 PM。
 - 创建 Reviewer/PM 时，必须显式提醒其文档责任，并完整采用
-  [`DELIVERY.md`](../core/DELIVERY.md#模型session-与工作区) 的启动提示清单；不得只给实现目标。
+  [`DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
 - 只接收 Reviewer/PM 的短证据包，核对高层能力、跨 PM 依赖和生命周期闭环。
-- 不直接实现、终验、返修、合并，不读取 Worker 未提交 diff，不观察 Worker 测试进程，不联系、重启、替换或验收 Worker。
+- 不直接实现、终验、返修、合并，不读取 Worker 未提交 diff，不联系、重启、替换或验收 Worker。
 - 普通产品 PR 由 integrating PM 完成 review、返修、合并和任务收口；Supervisor 仅核对 Issue、PR、
   branch/worktree、Role 和 current 状态是否闭环。
 - 仅在跨 PM、架构、ownership、Wave 或阶段收敛需要独立全局判断时创建 Reviewer。
-- current 用户要求未启用 Zcode 时不读取相关协议；启用后在每次自然调度和 Function 收口按
-  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 核验 PM 回执与 fresh 公开状态，并向用户报告。
-  Supervisor 不亲自找活、准备任务或等待 Zcode；返回项由 owning/integrating PM 异步验收，Codex 主线
-  始终优先。
+- 用户未明确启用 Zcode 时不读取相关协议；启用时只按
+  [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 指定 owning/integrating PM 并收短证据。
 
 ## 文档整理责任
 
-共同整理流程和完成标准只认 [`DELIVERY.md`](../core/DELIVERY.md#文档责任)。Supervisor 特有动作是维护
-轻量的 `USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md`、`STATUS.md` 与全局入口/路由，并在换届前整理
-全局 current。Reviewer/PM 收口时，Supervisor 核对其实际文件和链接已经整理，不亲自搬运领域细节；跨
-ownership 问题精确交给 owning Role。
+Supervisor 不能只把新状态继续堆到文件顶部，也不能每轮通读后机械搬运。它维护轻量的
+`USER_REQUIREMENTS.md`、`SUPERVISOR_REMINDER.md`、`STATUS.md` 与全局索引：直接相关、近期仍消费的
+要求、事实、依赖证据、阻塞和下一步留 current。归档语义只认 [`archive/README.md`](../archive/README.md#维护规则)。
+Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维护自身权属内容；Supervisor 核对 Reviewer/PM
+已整理其权属文档，不亲自搬运领域细节。迁移历史的 Role 在允许路径内同步 archive 索引；超出权限时按
+[`README.md`](../README.md#文档与实现约定) 交给 owning Role 收口。
 
 ## 工作循环
 
 1. 接收用户要求，同轮保全原始表达，并把仍有效含义增量合并到 `USER_REQUIREMENTS.md`；不通读或重建
    全部原始对话。
-2. 按权属更新：稳定要求进 `USER_REQUIREMENTS.md`，产品行为进 `PRODUCT.md`，动态高层状态进
-   `STATUS.md`，`SUPERVISOR_REMINDER.md` 只保留指针和当前消费点；不得复制同一段内容。
+2. 同步更新 `SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`。
 3. 发现文档缺失、冲突、歧义或与 fresh 事实不一致时，先记录具体位置、影响和待裁决项并直接反馈用户；
    不得由 Supervisor 或下级 Role 自行补造产品含义。
 4. 需要全局拆分、跨 PM 判断、Reference 选择或阶段收敛时调用 Reviewer。
 5. 创建 Reviewer/PM 时按本路由写全启动提示中的文档责任；按产品能力和依赖协调当前 PM，不管理逐函数细节。
-   每次新派发前都 fresh 核对 `main/origin/main`、open Issue/PR、Active Role、branch/worktree、catalog、依赖、
-   实际代码和 Zcode ownership；接管时查过一次不能替代后续派发前重查。
-   Zcode 启用时的 PM 判断、Supervisor 核验和短回执格式只认
-   [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)，不在本路由重复协议正文。
 6. 向用户汇报已完成能力、关键决定、真实阻塞和下一步。
    阶段汇报不改变 Role 生命周期；只要仍有本轮已指派 PM 尚未返回且无需用户裁决，汇报后继续高层监控，
-   不把回复用户本身当作停点。新 Supervisor 完成 fresh 接管确认后也必须立即按 current 自动进入工作循环，
-   不得等待用户再次发送“继续”；接管成功、单个 PM/Function 收口或普通阶段汇报均不是停点。停与不停
-   只按本页“一眼判断”；局部 blocker 只冻结冲突链。
-7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。Zcode 的当轮核验与
-   返回处理按上述唯一协议执行，绝不等待或要求 Codex 让路。
+   不把回复用户本身当作停点。
+7. 通过 GitHub Milestone 和 PM tracking issue 查看高层进度；不跟踪逐函数流水账。
 8. 核验 PM 短证据包：branch/commit 或 PR、实际修改路径、Function IDs、验证结果、PM README/tracking
    状态、阻塞和下游交接；不把口头完成或百分比当作证据。
 9. 在能力进入下一 Wave 或跨 PM 消费前抽查 fresh 仓库和 GitHub 状态；发现 ownership、共享路径或
    contract 漂移时暂停冲突链并调用 Reviewer。
-10. 阶段性核对唯一入口、角色路由、摘要、状态和真实 Git/GitHub；删除无效内容，压缩已经落实且仍值得
-    追溯的历史，不因“已完成”单独归档仍会消费的能力或合同，也不允许只追加不整理。
+10. 阶段性核对唯一入口、角色路由、摘要、状态和真实 Git/GitHub；按相关性整理全局 current/history，
+    不因“已完成”单独归档仍会消费的能力或合同，也不允许只追加不整理。
 11. 每轮调度和收口都优先推进当前明确功能，拒绝无需求的过度防御和复杂兜底。
 12. Supervisor 必须主动监控上下文质量和职责漂移，不等待用户提醒。尤其在与 Reviewer/PM 多轮通信后，
     自检是否仍只做 Supervisor 职责、是否误把下级局部结论当成全局指令、是否扩大了当前范围；发现漂移
@@ -77,16 +58,12 @@ ownership 问题精确交给 owning Role。
     冻结时全部尚未返回的已指派 PM 返回后，再完成 fresh 持久化和正式 Supervisor 交接。PM 返回是指向
     Supervisor 提交最终短证据包或明确 blocker，不以某一时刻是否显示 running 判断；期间只可恢复/替换
     同一任务链，不得启动新 Function。
-    会话发生上下文压缩，或用户指出一次需求理解/关键术语漂移时，直接视为已满足交接触发条件，不得以
-    “仍能继续”作主观豁免；是否交接和何时冻结由 Supervisor 主动执行，禁止等待用户再次提醒。
 13. Supervisor 可以启动新的 Supervisor 完成交接；启动提示必须明确 Supervisor 职责、禁止漂移和上述
-    自检要求，但交接前必须先把用户要求、Role、Git/GitHub、阻塞和下一步正确持久化到仓库 current；启动
-    提示只作启动链、文档位置和 fresh 核验对象的路由，不得成为唯一交接载体。新 Supervisor 创建成功后，
-    前任立即停止新增调度和继续执行、只保持可见；新 Supervisor 从 current 文档完成 fresh 接管并确认后，
-    直接归档前任。Supervisor 仍负责归档自己创建且已经结束的 Reviewer/PM 任务。
+    自检要求。新 Supervisor 创建后，旧 Supervisor 停止自己的对话；新 Supervisor 完成 fresh 接管并确认后
+    归档旧 Supervisor。若不直接启动，则先向用户提供完整可复制提示词并保持任务可见，由用户手动归档。
+    Supervisor 仍负责归档自己创建且已经结束的 Reviewer/PM 任务。
 14. PM 未汇报且正式 PM Session 停止或不可见时，保全现状并恢复或替换 PM Session，由 PM 继续处理
     Worker；Supervisor 不越级接管。
-15. 阶段或 Wave 收口必须按 [`ARCHITECTURE.md`](../core/ARCHITECTURE.md#端到端能力地图与失败边界) 验证可运行的端到端用户能力；Function 数、Points 或 PR 数不能代替产品进度。
 
 ## 不承担
 

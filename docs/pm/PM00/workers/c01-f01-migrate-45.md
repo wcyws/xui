@@ -1,7 +1,5 @@
 # C01-F01 `Migrate(ctx)` — Worker handoff
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：建立 Controller SQLite 唯一 migration core。
 
 包含的 Function IDs：`C01-F01`（仅此一个 Function）。
@@ -43,7 +41,6 @@ Worker issue [#45](https://github.com/wcyws/xui/issues/45)。
 分支：`codex/pm00-c01-f01-migrate-45`。
 
 PM 集成：Ready PR [#46](https://github.com/wcyws/xui/pull/46)，关联 tracking #17
-并在合入时关闭 Worker issue #45；PM 不自行合并。
 
 实现状态：Worker 提交 `7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb`
 已由 PM 现场接受；Worker 按任务要求未 push、未创建 PR、未合并。
