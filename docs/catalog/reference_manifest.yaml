@@ -135,6 +135,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
     latest_seen_at: '2026-08-04T09:52:45Z'
+  c01_f22_evidence:
+    document: docs/pm/PM17/workers/c01-f22-save-draft.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/web/service/setting.go]
+    adopted: explicit key and value persistence with errors propagated
+    rejected: create on not found, default settings and string normalization
   c01_f21_evidence:
     document: docs/pm/PM17/workers/c01-f21-persistent-draft.md
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
