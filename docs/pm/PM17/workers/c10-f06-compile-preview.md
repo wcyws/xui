@@ -55,4 +55,15 @@ XUI 实读 `store/core/transactor.go`、Draft types/document/repository/save、P
 
 ## 当前状态
 
-PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned 296b/xui，Astra/medium/danger-full-access/never、capi 自有环境/sudo/GH wcyws 已核验。provider 已合入并核验，产品尚未实现；将从本轮冻结分支创建唯一正式 Worker。Worker 可保持创建流程分配的 detached HEAD，在该树提交；不创建第二分支/PR、不 push，PM 将产品提交集成到唯一 PR #1264。
+PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已核验本 Worker 为 assigned `8b98/xui`、clean detached HEAD `d50a8616f677087f1419b63101cc1b15e931351b`，并授权在该树提交；不创建第二分支/PR、不 push。Linux 用户自有环境、sudo、GH 与 rollout `gpt-5.6-luna/max/danger-full-access/never` 已回证，未输出密钥。PM04 provider 已在 `origin/main` 合入并由 PM fresh 核验。
+
+本次已按冻结边界实现，实际变更仅为：
+
+- `internal/controller/store/drafts/get.go`：新增纯读 `Repository.GetTx`，只用传入 `*sql.Tx` 复用既有 SQL/typed document/time 解码；not-found 保留 `sql.ErrNoRows`，失败保留 cause，零 Draft，无建行/写入/版本变化。`repository.go` 未修改。
+- `internal/controller/drafts/preview.go`：一次 `WithTx` 内实际读取 Draft、`ListBindingsByNodeTx`、每个 binding 的完整 `GetTx`；成功返回后按 `Enabled && InboundIDs` 投影实际成员，VLESS 使用 `uuid`、HY2 使用 `hy2_auth`，统计身份单独使用持久 `XrayUserStatIdentity`。仅选中成员建立 carrier/client refs；neutral typed 字段直接传递，Core/target/API 与 RawPatch 同源；`BuildNodeIR`→`CompileNode` 各一次，所有错误返回零 `CompiledNode`。
+- 保留当前真实 resolver 的 Profile provider 缺口；不捏造 Profiles、不加默认/override/fallback/副作用。RawPatch 仅在 Present 时用一次 `Decoder.UseNumber` 解码，显式 null 继续进入真实 compiler F07 错误。
+- 新链测试使用真实 app migration、F21 `GetOrCreate`→F22 `Save`、真实 PM04 repository 与 compiler：验证同一 `*sql.Tx`、commit 后返回前的持久值变化仍不影响冻结结果、真实读取后 rollback sentinel 零产物、VLESS/HY2/独立统计身份、非默认 typed 字段、完整映射/Validation、Config↔JSON、Trace pointer 回解析、absent/null patch、缺 Draft 纯读、Profile 缺口及 enabled 悬空入站 ID。
+
+定向结果：
+
+`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts ./internal/controller/store/drafts -run '^(TestCompilePreview|TestGetTx)'` → Preview 7 项、GetTx 2 项全部 PASS；gofmt 与 `git diff --check` 通过。未运行全仓、compiler/F21/F22 全矩阵、安全或覆盖率工程，符合本 task 的最小验证授权。生产接线仍不包含 HTTP/app/Push/Revision/Agent，留后继明确边界；PM 在自身树验收、集成合并并维护 README/catalog。
