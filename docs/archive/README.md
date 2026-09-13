@@ -92,6 +92,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-14 隔离返回验收与完整 Draft 替换交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)：PM06 #291/#1265 独立验收闭环、PM17 C10-F03 #1270真实保存服务、全部Role最终返回及后继边界。
+
 - [2026-09-14 真实中心输入与编译预览手动交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)：PM04事务读取与PM17真实预览交付、全部Role自然收口，Zcode #291/#1265待PM06验收、主动发现责任及用户本轮停止/下轮手动要求。
 
 - [2026-09-13 typed Draft 持久层与同次输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)：F21/F22交付、独立验收与全部Role自然返回，#1249读取ownership边界、旧六级stack保全和后继真实服务/冻结缺口。
