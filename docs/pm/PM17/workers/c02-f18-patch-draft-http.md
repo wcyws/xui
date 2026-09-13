@@ -56,6 +56,6 @@ focused 验证已通过：
 
 ## 当前状态与交付
 
-实现与最小验证完成，代码已在 detached `e5400237` 提交并待 PM17 以 fixed SHA 独立验收；唯一 PR #1278、
+实现与最小验证完成，代码已在 detached `1271a97d` 提交并待 PM17 以 fixed SHA 独立验收；唯一 PR #1278、
 branch `codex/pm17-c02-f18-1277` 及后续合并/归档由 PM 管理。产品不宣称全局 router/app 已装配、
 Push 或 apply 已完成；无 workaround 或授权未完成债。
