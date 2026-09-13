@@ -4551,20 +4551,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C17-F06 — `CompileLocalAPI(ir)`
+## C17-F06 — `CompileLocalAPI(address string) (CompiledLocalAPI, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 使用显式Core loopback API地址生成管理API配置；不猜默认端口、不SSH。 |
-| Input | API 监听参数 |
-| Output | api/inbound/rule JSON |
+| Responsibility | 使用显式 Core loopback API 地址生成管理 API 配置；不猜默认端口、不 SSH。 |
+| Input | 显式 loopback host:port；IPv4/IPv6 或 localhost，端口 1..65535。 |
+| Output | CompiledLocalAPI{API, Inbound, Rule}，各为 map[string]any；StatsService/HandlerService、TCP dokodemo-door 入站和到 API 的 field rule，内部 tag 为 xui-api。 |
 | Caller / actor | C17-F01 |
 | Calls | — |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 端口由 Node 配置固定 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只变换传入值/生成产物，不直接落 DB 或 SSH；不读取环境、不启停 Core；持久化由调用方领域负责。 |
+| Result / debug | 非法地址返回错误和零产物；原输入不变。总装配调用方保留内部 tag 并将 API rule 置于业务规则之前，最终配置冲突检查由 C17-F01 负责。 |
+| Minimal verification | 显式 IPv4/IPv6/localhost 与必要非法地址；官方 Xray 26.7.28 加载真实片段及已交付 compiler 产物，在显式 endpoint 访问 StatsService counter 与 HandlerService 用户列表/移除。 |
 
 
 ## C17-F07 — `ApplyRawPatch(config, patch)`

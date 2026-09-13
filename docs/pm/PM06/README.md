@@ -96,7 +96,7 @@
 
 ## 当前状态（2026-09-13）
 
-唯一进行任务 [C17-F06 local API](workers/c17-f06-local-api.md)，[Function #1215](https://github.com/wcyws/xui/issues/1215)、[tracking #298](https://github.com/wcyws/xui/issues/298)。PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`，assigned `6f98/xui`；实际基线 `4a1d734671086d8c9fd8a0c7414992034ada4b30`，唯一分支 `codex/pm06-c17-f06-local-api`。已完成 Reference 与最小合同冻结，Worker 待创建。Astra medium、capi 自身环境、完全访问/never、sudo、GitHub wcyws 已 fresh 核验。
+唯一进行任务 [C17-F06 local API](workers/c17-f06-local-api.md)，[Function #1215](https://github.com/wcyws/xui/issues/1215)、[tracking #298](https://github.com/wcyws/xui/issues/298)。PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`，assigned `6f98/xui`；实际基线 `4a1d734671086d8c9fd8a0c7414992034ada4b30`，唯一分支 `codex/pm06-c17-f06-local-api`。已完成 Reference 与最小合同冻结；唯一 Worker `01a0996a-8ad8-7011-b327-0b82f8819f26`，assigned `601b/xui`，native list/read active 可恢复、Luna max/完全访问 never 已核验；[产品 PR #1216](https://github.com/wcyws/xui/pull/1216) 为 draft，实施中。Astra medium、capi 自身环境、完全访问/never、sudo、GitHub wcyws 已 fresh 核验。
 
 已交付 [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：PR #1212 MERGED、Function #1211 CLOSED；`CompileInbounds(inputs, identities)` 同次返回 JSON、ClientIdentities 和 InboundBindings。前任 PM/Worker 已完成、归档和回收，最终事实见 tracking #298；不恢复旧 Role。官方 Core 稳定身份及真实认证移除验证证据继续有效。
 
