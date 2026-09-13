@@ -68,4 +68,19 @@ XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray /home/capi/.l
 
 Focused seam and pinned-Core runs passed on this Worker. The opt-in Core run printed the pinned version and the two actual unknown-operation causes above. No systemd or production node deployment was used. This feature removes an authentication user only; it does not promise established connections are disconnected, does not close the all-user restriction/quota/Apply chain, and does not implement N06-F06.
 
-Worker implementation commits are `b48ef93a` (provider, protocol surface, seam/integration tests, and initial evidence) and `b3bd0bef` (exact Core-cause assertions, no-destination target proof, cleanup signal, and baseline clarification). The single PR is [#1200](https://github.com/wcyws/xui/pull/1200), linked to [#1199](https://github.com/wcyws/xui/issues/1199) and [tracking #41](https://github.com/wcyws/xui/issues/41); it was pushed from `codex/pm08-n04-f08-1199` at `b3bd0bef` before this task-record handoff update. PM independently reruns the final branch head and owns acceptance/merge. The Worker will leave the final task-record commit pushed, verify a clean worktree, detach HEAD, and report that exact state to PM08; no merge or branch deletion is performed here.
+Worker implementation commits are `b48ef93a` (provider, protocol surface, seam/integration tests, and initial evidence) and `b3bd0bef` (exact Core-cause assertions, no-destination target proof, cleanup signal, and baseline clarification). The single PR is [#1200](https://github.com/wcyws/xui/pull/1200), linked to [#1199](https://github.com/wcyws/xui/issues/1199) and [tracking #41](https://github.com/wcyws/xui/issues/41); it was pushed from `codex/pm08-n04-f08-1199` at `b3bd0bef` before this task-record handoff update. PM independently reruns the final branch head and owns acceptance/merge. Worker handoff commit `e54792ed60fbed718a6cb2a53d7dec62023cbbad` was pushed and independently confirmed clean/detached in `5759/xui`; PM resumed the same implementation branch. No merge or branch deletion was performed by Worker.
+
+
+## PM independent acceptance and consumer handoff
+
+PM independently reviewed final Worker head `e54792ed` and ran the complete xray package with the official binary at product commit `b3bd0bef`; `git diff b3bd0bef..e54792ed -- internal/node/xray` is empty. Command:
+
+```text
+XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/xray/... -count=1 -v
+```
+
+PASS (including the real Core test, two-user data flow, missing tag/user exact cause and cancellation); gofmt and diff checks passed. Actual log is `/home/capi/.codex/task-artifacts/xui-n04-f08-1199/pm-xray-tests-final.log`; durable [PM acceptance](https://github.com/wcyws/xui/pull/1200#issuecomment-5651335873) records the command and observed causes. Eight product files plus this Worker task were the entire Worker delta from freeze. PM's later commit only integrates authorized documentation; no product behavior was changed after acceptance.
+
+PM synchronized its README, only N04-F08 in the contract and ownership CSV, and only xray-core reference evidence. N06-F06→N04-F08 is the unchanged contract edge; no production consumer exists. [PM10 #715](https://github.com/wcyws/xui/issues/715) receives provider/limits after merge. Entire-node restriction, existing connection termination, policy/ledger/composition and full Apply are separate work, with the existing all-user product requirement retained. No business code was deleted and no workaround/debt added.
+
+Worker completed its authorized scope and PM archived task `01a0991c-24d0-75c1-9853-3579eddab91e`; there is no Active Worker. PM owns clean worktree/unique-branch cleanup after merge. Final PR merge, Issue closure and lifecycle evidence are recorded in [tracking #41](https://github.com/wcyws/xui/issues/41). This task remains the current interface and reproduction reference for the future consumer; it does not reactivate the completed Worker.

@@ -7507,20 +7507,20 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N04-F08 — `RemoveVLESSUser(inboundTag, email)`
+## N04-F08 — `UserProvider.RemoveVLESSUser(ctx, inboundTag, email)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | HandlerService 热移除。 |
-| Input | tag/email |
-| Output | error |
-| Caller / actor | N06-F06 |
+| Responsibility | 显式 endpoint 的 Go provider 调用 Xray HandlerService.AlterInbound(RemoveUserOperation) 热移除认证用户。 |
+| Input | NewUserProvider(endpoint) 接收调用方显式 loopback host:port；方法接收 context、inbound tag 和 Core user email，无默认地址。 |
+| Output | error；保留实际 dial/RPC 错误和 cause。 |
+| Caller / actor | N06-F06（合同 consumer，尚未实现；本片无 production caller）。 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | Agent 额度执行 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 仅移除 Core 指定入站的认证用户；不承诺存量连接全部断开，不修改 policy/账本/运行配置或提交 Apply 成功。 |
+| Result / debug | 未知 tag/user、取消、不可用均不转成功；无 CLI、restart、retry 或 fallback。全部用户限制仍需后继独立闭合。 |
+| Minimal verification | pinned 官方 Xray 临时进程启用 HandlerService、两个用户；新 Go provider 移除目标后 Core 用户列表与新认证证明移除，另一用户仍可用；真实错误/cause 保留。非 systemd 部署或完整配额/Apply 验收。 |
 
 
 ## N04-F09 — `ReplaceHysteriaUsers(config)`
