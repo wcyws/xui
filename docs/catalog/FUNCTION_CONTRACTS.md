@@ -4478,7 +4478,7 @@
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | orchestrator / 5 |
 | Responsibility | 输出 warnings、field provenance；maps 与 raw patch 后最终 JSON 一致且失败不返回 partial |
-| Input | NodeIR/Xray version |
+| Input | NodeIR/Xray version；调用 C17-F07 时传同次装配 JSON、显式 APIAddress 及 C17-F02 CompiledInbounds，明确区分缺省patch与JSON null；最终maps仍由本函数核对/生成。 |
 | Output | CompiledNode（final Xray config + compiler-applied client/inbound/outbound identity maps） |
 | Caller / actor | C10-F06;C23-F09 |
 | Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
@@ -4567,19 +4567,19 @@
 | Minimal verification | 显式 IPv4/IPv6/localhost 与必要非法地址；官方 Xray 26.7.28 加载真实片段及已交付 compiler 产物，在显式 endpoint 访问 StatsService counter 与 HandlerService 用户列表/移除。 |
 
 
-## C17-F07 — `ApplyRawPatch(config, patch)`
+## C17-F07 — `ApplyRawPatch(config RawPatchConfig, patch any) (map[string]any, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 3 |
-| Responsibility | 最后应用用户高级 patch。 |
-| Input | 编译 JSON 与 RFC7396 patch；调用 ir.MergeRawPatch(rendered, patch any) (any, error)，消费独立 JSON 值树并执行本函数产品最终检查 |
-| Output | JSON |
+| Responsibility | 唯一 RFC7396 合并后校验必需管理 API、统计和已批准不可由高级配置改写的中心 managed 身份关系。 |
+| Input | RawPatchConfig{JSON any, APIAddress string, Inbounds CompiledInbounds}：同次已装配 JSON、显式 Core endpoint 与 C17-F02 原产物；patch 为 JSON 可序列化值，nil 为 JSON null。 |
+| Output | 独立 UseNumber JSON object；不输出 final maps；缺省 patch 由 caller 明确表示并跳过调用。 |
 | Caller / actor | C17-F01 |
 | Calls | C11-F07 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 调用唯一合并helper；最终校验必需API/统计/稳定用户身份，冲突返回字段错误，不静默覆盖。 |
+| Result / debug | 唯一 ir.MergeRawPatch；保留内部 xui-api 端点/首条路由/两服务、系统和实际用户level统计、managed tag/protocol/成员/credential→email关系；允许无冲突高级字段。错误含字段path且返回nil，输入不变，不静默修复。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

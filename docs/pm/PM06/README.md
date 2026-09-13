@@ -96,13 +96,17 @@
 
 ## 当前状态（2026-09-13）
 
-[C17-F06 local API](workers/c17-f06-local-api.md) 已通过 PM 独立验收，交付 [产品 PR #1216](https://github.com/wcyws/xui/pull/1216)；[Function #1215](https://github.com/wcyws/xui/issues/1215)、[tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileLocalAPI(address string)` 返回真实 API/Inbound/Rule，显式 loopback 地址、StatsService/HandlerService、内部 xui-api tag，非法地址零产物。PM 在自身工作树独立运行地址单测与官方 Xray26.7.28 实际统计/用户列表/移除验证，gofmt/diff-check 通过；接受 compiler subtree `751f07b1b6428c2887e4c0ab00b31793a26830ef`。
+本轮 [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md) 已通过 PM 独立验收；唯一 [Function #1227](https://github.com/wcyws/xui/issues/1227) / [PR #1228](https://github.com/wcyws/xui/pull/1228) / [tracking #298](https://github.com/wcyws/xui/issues/298)，原分支 `codex/pm06-c17-f07-1227` 收口。`ApplyRawPatch(RawPatchConfig{JSON, APIAddress, Inbounds}, patch)` 调用唯一 RFC7396 helper，检查最终 xui-api、必需统计及受管身份关系；错误含字段路径并返回 nil，合法高级配置保留。缺省 patch 与 JSON null 分开，完整 C17-F01/final maps 仍是后继。
 
-PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`），唯一 Worker `01a0996a-8ad8-7011-b327-0b82f8819f26`（assigned `601b/xui`）；实际基线 `4a1d7346`、bootstrap `6084cea9`，唯一分支 `codex/pm06-c17-f06-local-api`。两者实际模型/当前用户自有环境/完全访问 never/sudo/GitHub 身份已核验；Worker 代码 `5592d8e5` 已集成，已完成只读审阅并自然最终返回，随后归档；无 Active Worker 或其他 Function 派遣。完整环境、Reference、验证范围与后续生命周期见任务证据和 tracking。
+PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`（assigned `0bd4/xui`）独立审阅真实调用/数据流并运行 Go1.27.1 本函数定向测试及官方 Xray26.7.28 配置/实际 StatsService/HandlerService 验证，全部通过；接受 compiler subtree `926e337bd79695c494c34d79d06b70f626e21bc3`。Worker `01a09a36-356d-7f20-8d11-819cab4c1d0e`（assigned `e0fe/xui`）实际 Luna/max、自有 capi 环境/完全访问/never/sudo 已核验，自然最终返回 `5af0da60`，PM 集成为 `04cc84d9`；native wait completed 后已归档，无待返回 Worker。合并与干净工作区/分支回收终态见 #298。
+
+用户已批准中心 managed 身份关系保护，普通页面的用户/认证修改不属于高级 patch。本片实际读取 3x-ui `2730e4d0` 模板/DB 用户生成/API路由，Xboard `4f48e61` 订阅模板和 Xray `5ca6f4b`：采用模板与受管身份来源分离；遵守 XUI 冲突报错，拒绝照搬面板静默修复，无未决产品冲突。任务与 manifest 保存具体文件、commit、采用/拒绝边界，不引入新模板系统。
+
+[C17-F06 local API](workers/c17-f06-local-api.md) 已交付：PR #1216 MERGED `c6ed930f`，#1215 CLOSED。`CompileLocalAPI(address)` 返回显式 loopback API/Inbound/Rule、StatsService/HandlerService、内部 xui-api tag；非法地址零产物。前任 PM 独立官方 Xray26.7.28 实际统计/用户列表/移除验证通过，接受 compiler subtree `751f07b1`。前任 PM/Worker 已自然返回、归档和回收；不恢复旧 Role，证据见任务与 tracking。
 
 已交付 [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：PR #1212 MERGED、Function #1211 CLOSED；`CompileInbounds(inputs, identities)` 同次返回 JSON、ClientIdentities 和 InboundBindings。前任 PM/Worker 已完成、归档和回收，最终事实见 tracking #298；不恢复旧 Role。官方 Core 稳定身份及真实认证移除验证证据继续有效。
 
-C17-F06 只生成显式 loopback API 的 api/inbound/rule；总装配 C17-F01、最终 patch 对应核对、资格、N06-F05、Agent、Bundle/Apply 仍不在本片范围。
+C17-F06 提供显式 loopback API 片段；C17-F07 已验证 patch 后必需 API/统计/managed身份。总装配 C17-F01、完整 final maps、资格、N06-F05、Agent、Bundle/Apply 仍是后继。
 
 现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。
 
