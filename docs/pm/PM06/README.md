@@ -80,14 +80,6 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 建议起步
-
-1. `C14-F01` — `CreateTransport(kind)`
-2. `C14-F03` — `ValidateTransport(kind, config)`
-3. `C15-F01` — `CreateSecurity(kind)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
-
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -104,13 +96,14 @@
 
 ## 当前状态（2026-09-13）
 
-唯一进行中任务：[C17-F02 stable identities](workers/c17-f02-stable-identities.md)，[Function #1211](https://github.com/wcyws/xui/issues/1211)、[产品 PR #1212](https://github.com/wcyws/xui/pull/1212)、[tracking #298](https://github.com/wcyws/xui/issues/298)。按 [正式 Reviewer 结论](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)直接扩展 CompileInbounds，PM06 是代码与本片 canonical 的唯一集成者；未验收、未合并，不代表 C17-F01/Apply 已完成。
+[C17-F02 stable identities](workers/c17-f02-stable-identities.md) 已由 PM06 独立验收；交付 [PR #1212](https://github.com/wcyws/xui/pull/1212)、[Function #1211](https://github.com/wcyws/xui/issues/1211)、[tracking #298](https://github.com/wcyws/xui/issues/298)。正式 Reviewer 跨 PM 判定、完整签名、Reference、运行命令和接受树保存在该任务证据。
 
-- PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a`：assigned `/home/capi/.codex/worktrees/e230/xui`，产品实际基线 `5eedcdbd6efbd3a77470537a8d8a20bc10812ea0`（初始 intake 为 `787b3609`，创建分支前仅 Supervisor 状态/索引前进）；产品分支 `codex/pm06-c17-f02-stable-identities`。
-- Worker `01a09951-d664-7133-bc1f-03b4a94ba176`：正式新 task，assigned `/home/capi/.codex/worktrees/6cc7/xui`；任务 bootstrap `2f8ed59a`，启动已在 clean detached HEAD 对齐 bootstrap，GitHub ADMIN/wcyws 已核对；`sudo -n id -u` 在同用户输出 0。实际 turn context 已确认 `gpt-5.6-luna/max`、`danger-full-access/never`；PM 自身为 `gpt-6-astra/medium`，当前 Linux 用户 `capi` 自身 HOME/CODEX_HOME/config/auth 与 sudo/GitHub `wcyws` 已核对。
-- 当前源码已包含 typed inbound/outbound renderer；稳定身份源 C09-F08 repository/view 已有，C17-F02 尚缺稳定身份输入与同次输出映射。C17-F01 没有生产实现，本片不补总装配、资格或节点 Apply。
+- `CompileInbounds(inputs, identities)` 返回同次 `JSON`、去重 `ClientIdentities` 和真实 `InboundBindings`；按 ClientIR.ID 使用持久身份原值，保留 label/输入，失败零产物。VLESS/HY2 官方配置检查及返回 email/tag → N06-F06 → N04-F08 的真实新认证移除闭环通过。
+- PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 在 assigned `e230/xui` 验收；唯一 Worker `01a09951-d664-7133-bc1f-03b4a94ba176` 在 assigned `6cc7/xui` 完成并提交，无 Active Worker 或下一 Function 派遣。PM 自身等待 Supervisor 收口；PR merge/Worker 归档/远端分支与临时工作区回收的最终事实见 tracking #298。
+- 产品实际基线 `5eedcdbd`、bootstrap `2f8ed59a`；接受实现 `e7959f21`，compiler subtree `42bdde4e27762277f0824fb98f9d3d8766e4ca89`。独立 `XRAY_BINARY=... go test -count=1 -v ./internal/xraymodel/...`、gofmt/diff-check 通过。
+- C09-F08 持久稳定身份 view 已有；C17-F01 总编译/raw-patch 后对应核对、资格、N06-F05、生产 Agent 和 Bundle/Apply 尚未闭合。本片只交付编译产物，不证明节点已应用或完整配额。
 
-现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；以下早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。
+现有 Transport/Security/Advanced 与 Compiler 能力按源码及 Function 合同定向使用；早期基础证据保留：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。旧 Session/历史 main SHA 不表示当前活动状态。
 
 ## 接口与任务证据
 
