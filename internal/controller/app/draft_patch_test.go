@@ -14,6 +14,7 @@ import (
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/controller/httpapi"
+	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
@@ -32,14 +33,13 @@ func TestBuildControllerComposesDraftPatchThroughProductionRouter(t *testing.T) 
 	if err != nil {
 		t.Fatalf("OpenControllerDB() error = %v", err)
 	}
+	t.Cleanup(func() { _ = db.Close() })
 	if _, err := RunControllerMigrations(ctx, db); err != nil {
-		_ = db.Close()
 		t.Fatalf("RunControllerMigrations() error = %v", err)
 	}
 
 	codec := domaincredentials.NewSecretCodec([]byte("0123456789abcdef0123456789abcdef"))
 	if codec.IsErr() {
-		_ = db.Close()
 		t.Fatalf("NewSecretCodec() error = %v", codec.Err())
 	}
 
@@ -47,52 +47,49 @@ func TestBuildControllerComposesDraftPatchThroughProductionRouter(t *testing.T) 
 		DB:          db,
 		SecretCodec: codec.Value(),
 		SPA:         http.NotFoundHandler(),
-		HTTPServer:  draftPatchTestServer{},
+		HTTPServer:  &buildControllerServer{},
 	})
 	if err != nil {
-		_ = db.Close()
 		t.Fatalf("BuildController() error = %v", err)
 	}
 	if _, ok := controller.Services.DraftPatcher.(*domaindrafts.PatchService); !ok {
-		_ = db.Close()
 		t.Fatalf("DraftPatcher = %T, want real *drafts.PatchService", controller.Services.DraftPatcher)
 	}
 
 	router := httpapi.BuildRouter(controller.Services)
 	nodeID := "draft-composition-node"
 	wantDocument := draftPatchTestDocument()
-	initialBody, err := json.Marshal(draftPatchTestRequest{
-		Inbounds:  wantDocument.Inbounds,
-		Outbounds: wantDocument.Outbounds,
-		Core:      wantDocument.Core,
-		RawPatch:  wantDocument.RawPatch,
+	initialBody, err := json.Marshal(httpdrafts.PatchDraftRequest{
+		Inbounds:  &wantDocument.Inbounds,
+		Outbounds: &wantDocument.Outbounds,
+		Core:      &wantDocument.Core,
+		RawPatch:  &wantDocument.RawPatch,
 	})
 	if err != nil {
-		_ = db.Close()
 		t.Fatalf("marshal initial Draft PATCH: %v", err)
 	}
 
-	first := performDraftPatchRequest(t, router, nodeID, initialBody)
-	if first.Version != 2 || first.NodeID != nodeID {
-		t.Fatalf("initial response metadata = %#v, want node %q/version 2", first, nodeID)
+	initialDraft := performDraftPatchRequest(t, router, nodeID, initialBody)
+	if initialDraft.Version != 2 || initialDraft.NodeID != nodeID {
+		t.Fatalf("initial response metadata = %#v, want node %q/version 2", initialDraft, nodeID)
 	}
-	if !reflect.DeepEqual(first.Document, wantDocument) {
-		t.Fatalf("initial response Document = %#v, want %#v", first.Document, wantDocument)
+	if !reflect.DeepEqual(initialDraft.Document, wantDocument) {
+		t.Fatalf("initial response Document = %#v, want %#v", initialDraft.Document, wantDocument)
 	}
-	if first.CreatedAt.IsZero() || first.UpdatedAt.IsZero() {
-		t.Fatalf("initial response timestamps = %v/%v, want persisted timestamps", first.CreatedAt, first.UpdatedAt)
+	if initialDraft.CreatedAt.IsZero() || initialDraft.UpdatedAt.IsZero() {
+		t.Fatalf("initial response timestamps = %v/%v, want persisted timestamps", initialDraft.CreatedAt, initialDraft.UpdatedAt)
 	}
 
-	second := performDraftPatchRequest(t, router, nodeID, []byte(`{"outbounds":[]}`))
+	partialDraft := performDraftPatchRequest(t, router, nodeID, []byte(`{"outbounds":[]}`))
 	wantDocument.Outbounds = []domaindrafts.OutboundConfig{}
-	if second.Version != 3 {
-		t.Fatalf("partial response version = %d, want 3", second.Version)
+	if partialDraft.Version != 3 {
+		t.Fatalf("partial response version = %d, want 3", partialDraft.Version)
 	}
-	if !reflect.DeepEqual(second.Document, wantDocument) {
-		t.Fatalf("partial response Document = %#v, want %#v", second.Document, wantDocument)
+	if !reflect.DeepEqual(partialDraft.Document, wantDocument) {
+		t.Fatalf("partial response Document = %#v, want %#v", partialDraft.Document, wantDocument)
 	}
-	if !first.CreatedAt.Equal(second.CreatedAt) {
-		t.Fatalf("partial response CreatedAt = %v, want initial %v", second.CreatedAt, first.CreatedAt)
+	if !initialDraft.CreatedAt.Equal(partialDraft.CreatedAt) {
+		t.Fatalf("partial response CreatedAt = %v, want initial %v", partialDraft.CreatedAt, initialDraft.CreatedAt)
 	}
 
 	if err := db.Close(); err != nil {
@@ -114,21 +111,10 @@ func TestBuildControllerComposesDraftPatchThroughProductionRouter(t *testing.T) 
 	if err != nil {
 		t.Fatalf("reopen Draft read error = %v", err)
 	}
-	if read.Version != second.Version || !reflect.DeepEqual(read.Document, second.Document) {
-		t.Fatalf("reopened Draft = %#v, want version %d and Document %#v", read, second.Version, second.Document)
+	if !reflect.DeepEqual(read, partialDraft) {
+		t.Fatalf("reopened Draft = %#v, want complete Draft %#v", read, partialDraft)
 	}
 }
-
-type draftPatchTestRequest struct {
-	Inbounds  []domaindrafts.InboundConfig  `json:"inbounds"`
-	Outbounds []domaindrafts.OutboundConfig `json:"outbounds"`
-	Core      domaindrafts.CoreMetadata     `json:"core"`
-	RawPatch  domaindrafts.RawPatch         `json:"raw_patch"`
-}
-
-type draftPatchTestServer struct{}
-
-func (draftPatchTestServer) Start(context.Context, http.Handler) error { return nil }
 
 func performDraftPatchRequest(t *testing.T, router http.Handler, nodeID string, body []byte) domaindrafts.Draft {
 	t.Helper()
