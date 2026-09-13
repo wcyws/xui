@@ -76,7 +76,7 @@
 ## 分阶段依赖说明
 
 - Draft/Revision Repository 和基础 patch/replace 可以先实现。
-- 校验/预览先接 PM05 C11-F04 薄聚合，再接 PM06 C17-F01；C10-F06 直接消费 CompileNode 返回的 trace，不重调 C17-F10。不需要把整个 Workspace 视为被 Compiler 阻塞。
+- PM05 [C11-F04](../PM05/workers/C11-F04.md) 与 PM06 [C17-F01](../PM06/workers/c17-f01-compile-node.md) 已分别由 #1242/#1246 交付；C10-F06 后继直接消费 CompileNode 的 final JSON/maps/warnings/Validation/Trace，不重调 F10。
 ## Reference 提示
 
 | 功能问题 | 项目 | 参考内容 |
@@ -114,10 +114,15 @@
 
 ## 当前状态
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 在 `b1d25251` 核对：PM17 Draft/store/CompilePreview 尚无生产实现；neutral `ir.NodeDraft` 不是持久 Draft。完整 typed 配置保存/投影、同次身份冻结、显式 Core/API 元数据 provider 和 patch presence 保存均为本领域后继职责。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F21 task](workers/c01-f21-persistent-draft.md) 是本轮恢复入口。按 [accepted Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)，唯一首片为真实 typed Draft GetOrCreate 与生产 migration 注册；F22 修改保存、C10 同次冻结/投影、预览及 Push 尚未交付。本片只有 GetOrCreate 空态，不生成业务默认用户/监听；Core metadata 初始未配置，raw patch presence/null/value 无损。
 
-PM04 repository/view 和 PM05/PM06 各 builder/compiler 片段已存在；下一实现先由 PM05 C11-F04 补节点聚合，再由 PM06 C17-F01 总装配。输入精确签名由 PM05 实现前冻结；不据文档边界宣称保存→预览→Push 已闭合。
+已交付 provider：`xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR,error)` 和 `compiler.CompileNode(CompileInput) (CompiledNode,error)`，精确合同见上方两个 task。PM04 仓库已有凭据与统计身份，C09-F08 view 不含凭据；后继同次读取需要 PM04 自己提供 tx-bound 入口，PM17 持有同一短事务，不复制其 SQL/可变身份。
+
+PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`，Astra/medium/full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。基线 `07220bf8762555c1482e1851daab53aeaef623b6`。唯一分支 `codex/pm17-c01-f21-196`，Worker 尚未启动。
 
 ## 接口与任务证据
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+- [C01-F21 typed Document / GetOrCreate task](workers/c01-f21-persistent-draft.md) → [Function #196](https://github.com/wcyws/xui/issues/196) → 待创建唯一替代 PR；旧 [#197](https://github.com/wcyws/xui/pull/197) 已按 #1249 保全关闭。
+- 六级旧 stack exact heads/逐级独有提交及 base 关系见 task 和 [tracking 保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。`/tmp/xui-pm17-f21-preservation` 保存 bundle/patch/metadata，`refs/pm17-preserve/pr-*` 保留；#197 分支作为 #201 base 暂停保留，其余五级不自动 rebase、不清理或称已验收。
+- Document 保存配置与引用，不含 GlobalClient/Binding/ClientRefs 第二份可变真相；typed arm 复用现有 PM05 类型，领域 JSON schema/version 与中立编译输入分开。Reference 实读证据与采用/拒绝理由见 task。
+- PM00 app migration 两文件仅本片单次特许，永久 ownership 不变。无 Save/Revision/Apply/HTTP/BuildController 空装配，也不改 PM04/05/06 产品或 go.mod/go.sum。
