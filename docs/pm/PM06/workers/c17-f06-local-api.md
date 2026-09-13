@@ -38,3 +38,18 @@ PM directly read pinned official Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`
 Minimum tests: explicit IPv4, IPv6, localhost and invalid required input zero results; assert actual API/inbound/rule fields. Real official Xray 26.7.28 temporary process must load this output and delivered CompileInbounds/CompileOutbounds/CompileMinimalRouting/CompilePolicyStats/RenderCanonicalJSON output with only total assembly fixture. Reuse existing helpers where suitable; one business VLESS inbound/user enough. Access actual StatsService counter(s) and HandlerService user list, remove that user via existing provider, confirm list after removal. Prove endpoint binding; no previous three-inbound authentication matrix. Binary `/tmp/xui-pm06-c17-f02/core/xray` can be reused after version/hash verification (sha256 64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d). Go `/home/capi/.local/go1.27.1/bin`.
 
 No complete C17-F01, quota, qualification, Agent, Apply/Bundle or deployment claims. No workaround or in-scope debt. PM independently reviews/runs relevant tests and checks accepted compiler subtree against final PR and merge; then archives naturally completed Worker and reclaims clean temporary worktree/branch.
+
+## Worker implementation evidence (2026-09-13)
+
+`internal/xraymodel/compiler/local_api.go` implements `CompileLocalAPI(address)` with the existing Agent loopback host:port rules, lower-case `localhost` normalization for official inbound parsing, and zero output on invalid input. It returns only the fixed `xui-api` API (`StatsService`, `HandlerService`), TCP `dokodemo-door` inbound, and routed field rule; it has no DB, environment, SSH, Core lifecycle, default port, or fallback path.
+
+Added focused unit coverage in `local_api_test.go` for `127.0.0.2`, IPv6, case-insensitive localhost, port boundaries, exact fragments, and invalid zero-result inputs. Added optional real-Core coverage in `local_api_integration_test.go`: dynamic `127.0.0.2` endpoint, existing typed inbound/outbound/routing/policy compilers plus `RenderCanonicalJSON`, official Xray `26.7.28 / 5ca6f4b`, SHA-256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`, real Stats counter, Handler user list, and post-`RemoveVLESSUser` empty list.
+
+Worker evidence (PM acceptance remains independent):
+
+```sh
+PATH=/home/capi/.local/go1.27.1/bin:$PATH go test ./internal/xraymodel/compiler -count=1
+PATH=/home/capi/.local/go1.27.1/bin:$PATH go test ./internal/xraymodel/... -count=1
+PATH=/home/capi/.local/go1.27.1/bin:$PATH XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray \
+  go test ./internal/xraymodel/compiler -run '^TestCompileLocalAPIThroughPinnedXray$' -count=1 -v
+```
