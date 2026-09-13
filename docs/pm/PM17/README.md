@@ -86,9 +86,11 @@
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 后继顺序
+## 本轮任务
 
-C01-F21/F22 与 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 已实现并独立验收；编译预览在同次短事务冻结持久 Draft 与 PM04 身份/绑定，事务结束后真实编译。唯一 Worker 已自然完成并归档。本轮收口后停止，下一轮由用户手动启动；旧 opaque stack 仅保全，不作为队列。
+当前仅推进 [C10-F03 ReplaceDraft / #1269](workers/c10-f03-replace-draft.md)，tracking #1253；唯一分支 `codex/pm17-c10-f03-1269`。完整 typed Draft 输入携带目标 NodeID、显式 Version 和完整 Document；service 先基础 schema 验证，再直接消费 F22 并返回真实持久读回。caller Version 原值保存、不递增、不隐式建行、不推进 applied；不是 F02 或完整 HTTP/app 编辑链。产品只新增 drafts/replace.go 与必要测试，store 现有接口足够。Worker 待创建。
+
+F21/F22/F06 已交付，接口与证据继续保留；不重新实施，不恢复旧 opaque stack。完成本 Function 后返回 Supervisor，不自行选择下一 Function。
 
 ## 完成定义
 
@@ -110,7 +112,9 @@ C01-F21/F22 与 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 已实现�
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) / [C10-F06 task](workers/c10-f06-compile-preview.md) / [Function #1263](https://github.com/wcyws/xui/issues/1263) / 唯一 [PR #1264](https://github.com/wcyws/xui/pull/1264)。产品在固定 head `560525a9c162e1d3bfd95ecfaa994584c946f760` 通过 PM 独立验收，见 [验收记录](https://github.com/wcyws/xui/pull/1264#issuecomment-5654339952)。Preview 7/7、GetTx 2/2、gofmt/diff-check PASS；final/merge 产品树一致性及本轮分支/临时树收口回执留在 tracking。PM04 #1262/#1266 provider 已合入 `be7189c6` 并 fresh 核验，catalog caller/callee 与实际链同步。唯一 Luna/max Worker `01a09b5f-30ac-7a53-8a15-61a72e9814ae` 已 native completed/error=null、归档并在 archived list 确认；无 Active Worker。
+本轮 PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，实际 assigned `/home/capi/.codex/worktrees/9d0a/xui`；真实 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub wcyws 已核验。intake clean detached HEAD=fresh origin/main=`75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。唯一 Function #1269、branch `codex/pm17-c10-f03-1269`，Worker/PR 待创建。冻结签名 `NewReplaceService(writer).ReplaceDraft(ctx,input Draft) (Draft,error)`，只以 F22 为 provider。基础检查复用 schema 常量，编码/结构和真实事务保存依赖 F22，避免复制存储规则。
+
+[C10-F06 / #1263](workers/c10-f06-compile-preview.md) 与 [PR #1264](https://github.com/wcyws/xui/pull/1264) 已合并收口；固定验收/产品树/生命周期见 task 与 tracking [最终回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5654355055)。无旧 Active Worker。
 
 已实现 `drafts.NewPreviewService(tx, draftReader, clientReader)` 与 `CompilePreview(ctx,nodeID) (compiler.CompiledNode,error)`；store/drafts 新增 `GetTx(ctx,tx,nodeID)` 纯读。同一 WithTx 读取持久 Document 和 PM04 真实 bindings/GlobalClient，成功结束后按 Enabled/显式 InboundIDs 与实际协议投影，独立统计身份另传，再一次 BuildNodeIR→CompileNode。Core/target/API/patch 来自同次 Document；旧未实现 target 参数依据 #1249/F21 持久同源合同精确化，不引入 override。没有 Profile provider 时保留真实 resolver 引用失败，不捏造 Profile。完整路径/边界/最小验证见 task。
 
@@ -124,7 +128,6 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 接口与任务证据
 
-- 当前 PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned `/home/capi/.codex/worktrees/296b/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GH wcyws 已核验。intake origin/main `08b73a365fc846e59e9c2898d0acc3a4c9c12326`。Worker `01a09b5f-30ac-7a53-8a15-61a72e9814ae`，assigned `/home/capi/.codex/worktrees/8b98/xui`，已自然完成并归档，实际 Luna/max/danger-full-access/never，自有 capi 环境/sudo/GH 已核验；从 clean detached `d50a8616f677087f1419b63101cc1b15e931351b` 实现，不建分支/PR、不 push。
 - F22 固定验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`、Worker final `eadb0086b22faa37c7303b75087b543c64f1c7c4` 与 merge store/drafts tree 同为 `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025`；真实迁移→创建→保存→reopen、typed/Core/patch、失败保行通过，证据见 [F22 task](workers/c01-f22-save-draft.md) / [PM 验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)。旧 Role 归档、本轮旧分支已清理，不恢复。
 - 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。本轮 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
 - C10-F06 Reference 实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
@@ -139,4 +142,4 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 
 `db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；HTTP/app 全局装配尚未实施。
 
-Zcode 回执：`none`（本片必需 provider/凭据/事务一致性不可投递；既有 Reference 无新 ID，#287 未触发）。#291/#1265 已返回 `codex-review`，由 Supervisor 保全为下轮待验收；GitHub 异步检查没有固定时延保证，本轮不新增监控或启动后继。
+Zcode 回执：`none`（本片是主线必需保存 provider；#287 仅新增 Reference ID 触发，本次沿用 3x-ui，无新 ID）。既有 #291/#1265 的验收由 Supervisor 指派 PM06 独立处理，不是本片依赖。
