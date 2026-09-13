@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-14 完整 Draft 替换交付后持续继任](2026-09-14_USER_DRAFT_REPLACE_CONTINUATION.md)
+
 - [2026-09-14 编译预览交付后手动接续](2026-09-14_USER_COMPILE_PREVIEW_CONTINUATION.md)
 
 - [2026-09-13 typed Draft 交付后正式继任](2026-09-13_USER_DRAFT_STORE_SUCCESSION.md)
@@ -91,6 +93,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-14 局部 Draft 编辑保存交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)：C10-F02真实局部保存/版本递增、独立验收与全部Role收口、后继入口与保全边界。
 
 - [2026-09-14 隔离返回验收与完整 Draft 替换交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)：PM06 #291/#1265 独立验收闭环、PM17 C10-F03 #1270真实保存服务、全部Role最终返回及后继边界。
 
