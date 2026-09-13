@@ -23,6 +23,10 @@ PM独立审阅全部7路径diff和实际provider/consumer；初审修正了同ta
 - 每个匹配 inbound 再读取 `settings.clients`；仅当其为 null/缺失时回退 `settings.users`。VLESS 读取 resolved `GlobalClient.Identity.uuid` 对比最终 `id`（case-fold）；Hysteria2 读取 `Identity.hy2_auth` 对比最终 `auth`（原值）。同一稳定 client 的多条 inbound 路径按实际最终位置聚合。
 - 当前 consumer 是后继 C17-F01/C10-F06；provider 是同次 `ir.NodeIR` 与同次最终 JSON（包括 `ApplyRawPatch` 返回的独立 JSON tree）。函数只读，不重新编译、不生成身份、不接触 DB/SSH、不输出凭据；出错只返回 nil trace 和包含 `object_type`、`object_id`、`path` 的 `DomainError`。
 
+## C17-F01 输入交接
+
+当前还不能仅把 `ir.NodeIR` 直接交给现有 `CompileInbounds/CompileOutbounds`：neutral NodeIR 只有 resolved inbound/outbound 与 opaque ProtocolConfig；typed builders 需要另行提供 transport/security/advanced 等 carrier，且 C17-F02 需要同次持久 ClientStatIdentity。`BuildNodeIR` 当前无实现，完整 resolved→typed 编译输入及身份/API 元数据装配契约仍需在 C17-F01 前核对/冻结；本片不补默认值或跨 PM 类型。 C17-F10 本身可直接消费同次 neutral NodeIR 与 final JSON；这不证明完整编译入口已经具备。
+
 ## Worker验证
 
 - `/home/capi/.local/go1.27.1/bin/go version`：`go version go1.27.1 linux/amd64`。

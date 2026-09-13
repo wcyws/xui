@@ -112,6 +112,8 @@ PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅�
 
 C17-F01 尚未实现：应装配既有片段、区分未提供patch与null，将同次 resolved NodeIR 和最终 JSON 传 C17-F10，并传播 trace 错误；trace只表达对象位置，完整 final identity maps仍由C17-F01核对/生成。C10-F06消费者接入、资格/N06-F05、Agent与Bundle/Apply均未由本片完成，无新workaround债。
 
+当前还不能仅把 `ir.NodeIR` 直接交给现有 `CompileInbounds/CompileOutbounds`：neutral NodeIR 只有 resolved inbound/outbound 与 opaque ProtocolConfig；typed builders 需要另行提供 transport/security/advanced 等 carrier，且 C17-F02 需要同次持久 ClientStatIdentity。`BuildNodeIR` 当前无实现，完整 resolved→typed 编译输入及身份/API 元数据装配契约仍需在 C17-F01 前核对/冻结；本片不补默认值或跨 PM 类型。
+
 Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；本次 `none`：#291的完整编译及最终输出验收条件未满足，#287本次只给既有Reference ID补证据、无新增ID，不制造任务。
 
 ## 接口与任务证据
