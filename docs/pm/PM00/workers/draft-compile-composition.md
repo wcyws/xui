@@ -4,9 +4,9 @@
 
 ## Worker startup and ownership
 
-Follow the assigned cwd `docs/README.md` unique chain: USER_REQUIREMENTS → USER_DIALOGUE index → archive/README index → this Worker route/task; then relevant PM00 README, DELIVERY/GITHUB and PRODUCT/ARCHITECTURE. Verify actual Luna/max/danger-full-access/never, current user's HOME/CODEX_HOME/config/auth ownership, sudo uid0, GitHub identity and assigned cwd without exposing secrets. Only use assigned worktree; no replacement worktree or shared `/work/xui` operations. Return startup facts to PM00 and wait for PM startup acceptance before implementation.
+恢复本 task 只从实际 assigned cwd 的 `docs/README.md` 唯一启动链进入：USER_REQUIREMENTS → USER_DIALOGUE 索引 → archive/README 索引 → 本 Worker task；再按相关性读取 PM00 README、DELIVERY/GITHUB、PRODUCT/ARCHITECTURE 与本 task 的接口/Reference。恢复事实以当前 Role/Git/GitHub/代码 fresh 核验为准，只在 assigned worktree 工作，不创建替代 worktree、不操作共享 `/work/xui`；PM00 是唯一 owning Role。
 
-PM00 task `01a09c14-7297-7182-9a1e-e853ac2793f9` owns issue/branch/PR, README/catalog, independent acceptance, merge and Worker lifecycle. Worker implements and commits on detached frozen task head; no extra branch/PR, push or merge. Only one Active Worker. Worker reports to PM00, PM00 to Supervisor; no direct user questions. Ordinary technical choices follow actual Reference; business changes, scope conflicts or unauthorized business deletion go to PM.
+PM00 task `01a09c14-7297-7182-9a1e-e853ac2793f9` owns Issue/branch/PR、README/catalog、独立验收、merge 与 Worker lifecycle；本 task 已由 PM 验收收口。Worker 只保留固定提交与允许路径证据，不创建额外 branch/PR、不 push/merge；恢复或追溯问题只向 PM00 回报，冲突链为 Worker→PM00→Supervisor，不直接问用户。普通技术选择沿实际 Reference；业务变化、范围冲突或未授权业务删除交 PM。
 
 Worker allowed product files exactly:
 
@@ -41,6 +41,6 @@ Actual Reference read: `3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`, cache `
 
 产品修改仅为：`internal/controller/app/controller.go`、`internal/controller/app/draft_compile_test.go`、`internal/controller/httpapi/router.go`、`internal/controller/httpapi/router_test.go`。新组合测试通过真实迁移 SQLite、真实 Client/Binding、生产 HTTP PATCH 保存 typed Document，再经真实 BuildController→BuildRouter→F06→BuildNodeIR/CompileNode；核对最终 JSON/Config、Core/target/API/raw patch、Client/Binding、Trace，成功与真实 null raw-patch 编译失败均保持完整 Draft 的 version/timestamps/Document 不变，missing Draft 返回 404 且不建行。路由测试核对精确 path ID/context 与 route_count 18。
 
-最小验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'` 通过；gofmt 与 `git diff --check` 通过。当前待办仅为 detached commit、PM 独立验收和最终文档/PR 收口；无 workaround 或授权未完成债。
+最小验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'` 通过；PM 独立验收 fresh 运行 17 项 focused 顶层测试，gofmt、diff-check 与 scope check 均通过。Worker fixed SHA 为 `0807cabd36529919d21dbc8f0b8f40db65f6a853`；PM 集成提交为 `af29b73f9d7a9e6b03029809784748018fec42d8`，产品树分别为 app `3511699b7ebb3f46f9d835ac1c2808e273c65e2b`、httpapi `a80899207a89d3ce1bda54b2b5ea56c80ade526e`。持久验收：[PR #1286 回执](https://github.com/wcyws/xui/pull/1286#issuecomment-5655586117)。无返修、workaround 或授权未完成债；后续 PR/merge/归档由 PM00 处理。
 
 Zcode：none（composition root 禁投；复用已登记 Reference，无新增 Reference ID，Reserve #287 新 ID 条件未触发）。
