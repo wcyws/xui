@@ -30,18 +30,24 @@ PM 实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/web/servi
 
 ## 启动、历史与文档责任
 
-从实际 assigned cwd 的 `docs/README.md` 走唯一启动链：USER_REQUIREMENTS→USER_DIALOGUE 索引→archive/README 索引→本 Worker task→PM04 README/相关代码和 Issue。读 DELIVERY/GITHUB 的 Worker 规则，不读/管理/等待 Zcode。核验真实 Luna/max/full-access/never、自有当前用户 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub、cwd/baseline；只回传非密钥证据。先回复启动证据并等待 PM 核验授权，然后在本分支实现。
+从实际 assigned cwd 的 `docs/README.md` 走唯一启动链：USER_REQUIREMENTS→USER_DIALOGUE 索引→archive/README 索引→本 Worker task→PM04 README/相关代码和 Issue。读 DELIVERY/GITHUB 的 Worker 规则，不读/管理/等待 Zcode。核验真实 Luna/max/full-access/never、自有当前用户 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub、cwd/baseline；只回传非密钥证据。启动证据已由 PM 核验，恢复仅核对本任务持久证据，不重复创建 Worker。
 
 必展开 #1249 读取/ownership、`SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md` 后继/保全段。#842/#843、#838/#840 是已交付 Get/List；#198/#199（独有 f2d83ab3）、#220/#221（独有 2d1a0007）是历史 Zcode stack，保留原 base/head，不恢复/清理。共享 /work/xui HEAD06ccb0e3 dirty/index、全部历任资源、/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*、旧 #197/#201 base 与后四级独有提交、原 c002 ref/完整归档均保全。
 
 阶段性整理本任务 current/实现链路/运行证据，失效内容直接替换；保留有效合同/原文/证据。无需新增历史文件；README→本 task→Issue/唯一PR 为索引。跨 ownership 文档缺口报 PM 精确位置。冲突沿 Worker→PM04→Supervisor，不向用户转交普通实现选择。无授权 workaround/技术债。
 
-## 当前执行
+## 交付与独立验收
 
 PM `01a09b44-778a-7503-bf51-40389e879b34` 已完成 Worker 启动验收并授权实现；PM assigned cwd 为 `/home/capi/.codex/worktrees/ad75/xui`，Worker 正式 thread 为 `01a09b4a-903e-7341-b668-d524b32800bb`。
 
-Worker 当前事实：assigned cwd `/home/capi/.codex/worktrees/8f8a/xui`，唯一分支 `codex/pm04-c01-f12-f18-tx-read-1262`，冻结 task 提交为 `f7775e68002f95ab6f6707fecd99f8d38907063b`，实现提交为 `86e397c51ccfcac1b9488d463a6109f395efc83a`；模型 `gpt-5.6-luna` / `max`，`danger-full-access` / `never`。当前用户 `capi` UID 1002，自有 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、config/auth ownership、sudo 与 GitHub `wcyws` 均已核验；不记录认证内容。
+Worker 启动核验：assigned cwd `/home/capi/.codex/worktrees/8f8a/xui`，唯一分支 `codex/pm04-c01-f12-f18-tx-read-1262`，冻结 task 提交为 `f7775e68002f95ab6f6707fecd99f8d38907063b`，实现提交为 `86e397c51ccfcac1b9488d463a6109f395efc83a`；模型 `gpt-5.6-luna` / `max`，`danger-full-access` / `never`。当前用户 `capi` UID 1002，自有 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、config/auth ownership、sudo 与 GitHub `wcyws` 均已核验；不记录认证内容。
 
 实现链：`internal/controller/store/clients/repository.go` 增加包内最小 SQL 查询接口；`get.go` 增加 `Repository.GetTx` 并与原 `Get` 共用查询/解码/错误体；`list.go` 增加 `Repository.ListBindingsByNodeTx` 并与原 `ListBindingsByNode` 共用 node lookup/list/decode/错误体；`tx_read_test.go` 使用单连接真实 SQLite 的同事务未提交 node、binding、client identity，证明凭据/stat、inbound/enabled、排序与直接读取兼容，并覆盖零值/nil、NotFound/sql cause、非法解码无 partial 及已完成 tx 的 `sql.ErrTxDone`，不触及其他 ownership。
 
-当前验证：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/store/clients ./internal/controller/clients` 通过；`git diff --check` 通过。唯一 PR [#1266](https://github.com/wcyws/xui/pull/1266) 已创建并推送，head `86e397c51ccfcac1b9488d463a6109f395efc83a`，base `main@08b73a365fc846e59e9c2898d0acc3a4c9c12326`，状态 open/clean；Worker 不合并、不清理，交 PM 独立验收。
+唯一 PR [#1266](https://github.com/wcyws/xui/pull/1266)，Issue #1262，tracking #830；Worker 产品固定提交 `86e397c51ccfcac1b9488d463a6109f395efc83a`，交付文档 head `ba7d607088abc3d6ad9fd338344336c42dc4eaee`。后者仅 task 文档差异。合并/正式 Worker 归档及本次分支/临时树回收终态见 tracking；无新 Function、无 workaround/技术债。
+
+PM 在自身 assigned ad75/xui 的产品固定提交独立执行 Go1.27.1 `go test -count=1 ./internal/controller/store/clients ./internal/controller/clients`：PASS（0.233s / 0.049s），`git diff --check` PASS；日志 `/tmp/xui-pm04-tx-evidence/pm-tests.log`。完整查看产品 diff、原 SQL/解码/诊断调用链，确认 tx 入口不读 DB/自开事务，所有读取共享传入 tx，list rows 关闭后可继续 Get。真实单连接未提交 node/binding/credential/stat、完成 tx 的 sql.ErrTxDone、NotFound/cause/失败零值与无 partial 均通过；既有直接读取与 C09-F08 包回归通过。验收及 Worker final 的 store/clients tree 均为 `d686215dd216f01086087edd3000c5d536dbb9da`，PM 后续只集成文档。
+
+PM README 给出精确签名与完整失败丢弃的同事务短示例。PM17 [#1263 / PR #1264](https://github.com/wcyws/xui/pull/1264) 已冻结后继 consumer；PM04 只提供读取，PM17 自有 Draft 纯读、冻结与结束后投影仍待实现。catalog 仅同步 F12/F18 与 F06 待消费关系，既有 Reference ID/pin/ownership 不变；跨领域 README/ARCHITECTURE/STATUS 的后继文字已交对应 owner 更新。
+
+Zcode: none(本片为 Codex 必需 provider/凭据/事务一致性，不可投递；仅补既有 Reference ID 证据，#287 新 ID 触发条件不成立)。Worker 未读取/管理/等待 Zcode。
