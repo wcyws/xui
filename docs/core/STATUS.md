@@ -4,15 +4,15 @@
 
 ## 当前量化与活动任务
 
-工程实现估算仍约30%。[基线统计](PROGRESS_2026-09-13.md)为181/534项、479/1571点；新增C17-F10后按同一口径增量为182项、483点（30.7%）。这是主线实现覆盖，不是端到端完成率。
+工程实现估算约31%。[基线统计](PROGRESS_2026-09-13.md)为181/534项、479/1571点；C17-F10新增4点、C11-F04新增5点后，按同一口径增量为183项、488点（31.1%）。这是可定位主线实现覆盖，不是逐合同重新终验或端到端完成率。
 
-C17-F10追踪已交付，原PM/Worker已最终返回并归档。[#1235输入衔接Review](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)确定下一项为PM05 C11-F04：由PM05拥有父包薄聚合，同次生成neutral模型与typed入站/出站，避免反向import形成循环；随后PM06 C17-F01。该输入边界已进入本次文档集成，具体实现仍未交付。后续进展从[PM05 tracking](https://github.com/wcyws/xui/issues/22)与fresh Role状态核对，不恢复旧PM或把本次Review当产品验收。
+C11-F04薄节点聚合已在 [#1242](https://github.com/wcyws/xui/pull/1242) 交付，PM05已自然返回并归档，Worker和本任务产品分支均完成收口。[#1235输入衔接Review](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)确定的后继PM06 C17-F01继续推进，消费本次聚合及caller显式输入；不重复选题或恢复旧PM。
 
-正式 Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成 fresh 接管并归档前任，继续执行已确定的输入聚合链。PM05 `01a09ab0-7225-7a92-9733-0b98c553e3ef` 已在独立 `b77d/xui` 启动 C11-F04；Astra medium、danger-full-access/never 已核验。PM负责冻结签名、唯一Worker及验收合并，后继仍为PM06 C17-F01。
+正式 Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 在 assigned `ce4c/xui` 继续推进。正式PM06 `01a09acd-39e0-75b2-b248-e2a7f94abd31` 已在 assigned `b9d5/xui` 启动C17-F01；Astra medium、danger-full-access/never及capi自有环境已核验；接管确认、普通PM收口不是停点。
 
 ## 当前 Zcode 判断
 
-PM本次自然调度/最终收口回执：`Zcode: none(#291完整编译及最终输出尚未验收；#287只补既有Reference证据，无新增ID)`。Supervisor已fresh核对相关Issue与主线；下一PM在其自然调度/收口时fresh判断。职责只认[协作协议](ZCODE_COLLABORATION.md)，本轮入口修订证据见[报告](PROGRESS_2026-09-13.md#zcode-职责与文档复核)。
+PM05 C11-F04最终收口回执：`Zcode: none(#291完整编译及最终输出尚未验收；#287只补既有Reference证据，无新增ID)`。Supervisor已fresh核对相关Issue与主线；PM06在总编译自然调度/收口时重新判断#291是否满足，不机械沿用本次none。职责只认[协作协议](ZCODE_COLLABORATION.md)，本轮入口修订证据见[报告](PROGRESS_2026-09-13.md#zcode-职责与文档复核)。
 
 ## 接管结果
 
@@ -20,6 +20,7 @@ Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` assigned `/home/capi/.codex/wo
 
 ## 已交付能力
 
+- **完整节点输入聚合**：C11-F04 [#1242](https://github.com/wcyws/xui/pull/1242) MERGED `02f88452`、#1241 CLOSED。`xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR,error)` 同次生成 resolved neutral、typed入站/出站、真实warnings/validation及neutral fingerprint；按stable ID和实际ClientRefs投影成员。PM独立验证真实compiler消费、跨协议身份、stream/advanced保留、错误零产物与输入不变；验收/final/merge产品树同为`d2d80b410f83ea898aa0201d4c2f756316a3f524`。[最终证据](https://github.com/wcyws/xui/issues/22#issuecomment-5653337409)已回读，PM/Worker自然完成并归档，产品分支已无。完整总配置官方Core验收及生产保存/Push尚未包含。
 - **最终配置追踪**：C17-F10 [#1233](https://github.com/wcyws/xui/pull/1233) MERGED `b1d25251`，#1231 CLOSED。`BuildCompileTrace(ir.NodeIR, finalJSON)`输出稳定对象ID到实际RFC6901路径，缺失/歧义返回nil+错误。PM独立验证真实compiler/patch输出、重排和路径回解析通过；merge全树与final相同，compiler subtree为`39bf55fcfe7b40ef44b9b5a7f6ce7ab5d077c852`。[#298最终证据](https://github.com/wcyws/xui/issues/298#issuecomment-5653042531)已核对，PM/Worker自然完成并归档、产品分支无；归档后Worker目录消失来源未核实。C17-F01/C10-F06生产consumer尚未接入。
 - **高级配置合并与保护**：C11-F07 RFC7396 helper [#1226](https://github.com/wcyws/xui/pull/1226)，C17-F07 [#1228](https://github.com/wcyws/xui/pull/1228) 已合并。ApplyRawPatch 消费唯一 helper，保护必需本地 API、统计与中心管理的身份关系，合法高级字段保留，冲突返回字段错误和 nil。PM 原验收包含 Go1.27.1 定向测试与官方 Xray26.7.28 的配置/实际 StatsService、HandlerService 验证；本轮只核对交付与验收证据，不替 PM 重新终验。详见 [PM06](../pm/PM06/README.md)及其任务。
 - **稳定身份与管理 API**：C17-F02 [#1212](https://github.com/wcyws/xui/pull/1212) 同次输出真实入站 JSON、持久 ClientID/CoreEmail 与精确成员映射；C17-F06 [#1216](https://github.com/wcyws/xui/pull/1216) 提供显式 loopback 管理 API 与前置规则片段。既有独立官方 Core 验证见[编译交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)。
@@ -29,7 +30,7 @@ Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` assigned `/home/capi/.codex/wo
 
 ## 尚未闭合与下一依赖
 
-1. **完整配置编译**：PM06 C17-F01 CompileNode 尚未实现；neutral NodeIR尚不能直接供typed入站/出站编译使用；BuildNodeIR无实现，同次持久身份和显式API元数据装配也须冻结。输入闭合后才能装配编译片段、patch保护、trace及最终身份映射。不能把 C17-F07 成功当成完整编译结果。
+1. **完整配置编译**：PM06 C17-F01 CompileNode 尚待交付；PM05同次neutral/typed聚合已存在，可供显式完整输入下的总编译消费。caller还须提供同次持久统计身份、Core/version/APIAddress与patch presence/value；PM17持久冻结和中心元数据、Agent传写仍未接线。总编译需装配片段、patch保护、trace及最终身份映射，不能把单片成功当成完整编译结果。
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 

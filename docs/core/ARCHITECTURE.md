@@ -88,7 +88,7 @@ Draft / Client / Template
 ```
 
 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 确定下一实现顺序：PM05 在
-C11-F04 内冻结输入签名并实现薄节点聚合，再由 PM06 实现 C17-F01。两者当前均未实现，不新增空合同 Function。
+C11-F04 内冻结输入签名并实现薄节点聚合，再由 PM06 实现 C17-F01。C11-F04 已在 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付 `xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR, error)`，精确输入及验证见 [PM05 合同](../pm/PM05/workers/C11-F04.md)；C17-F01 尚待交付。
 PM05 唯一拥有 `internal/xraymodel/node.go`、`node_test.go`，父包复用现有 ir/inbound/outbound；不能让
 ir 反向 import 已依赖它的 builders。聚合返回同次 resolved neutral NodeIR、typed inbound/outbound 列表及
 warnings/validation 信息；neutral 视图继续供图校验、routing/stats 与 trace 使用，不从最终 JSON 反建。
