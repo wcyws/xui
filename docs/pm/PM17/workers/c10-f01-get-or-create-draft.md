@@ -33,7 +33,7 @@ Supervisor已明确确认上述最小视图和非原子边界；F08读取失败�
 
 ## 当前实现与验证（2026-09-14）
 
-Worker从冻结提交 `87eae2e9579974f81b50e5e4fba12a0fd8bbb2ad` 的 assigned detached cwd 实现并提交 `3449626eb21b6e862da232499d3fe26ffe52255f`；未建分支、未push、未创建PR。产品代码和测试仅为 `internal/controller/drafts/get.go`、`internal/controller/drafts/get_test.go`，本文件是唯一文档变更。
+Worker从冻结提交 `87eae2e9579974f81b50e5e4fba12a0fd8bbb2ad` 的 assigned detached cwd 完成产品提交 `3449626eb21b6e862da232499d3fe26ffe52255f`，任务证据提交后最终head `d14f7b96fb65f8ffe91c5fa520b9ccaf084cceeb`；未建分支、未push、未创建PR。产品代码和测试仅为 `internal/controller/drafts/get.go`、`internal/controller/drafts/get_test.go`，本文件是唯一文档变更。
 
 - `get.go` 定义 `DraftGetter`、`NodeClientLister`、`DraftView` 和 `NewGetService`；`GetOrCreateDraft` 原样传递 context/nodeID，先调用一次 F21 `GetOrCreate`，成功后调用一次 F08 `ListNodeClients`，返回 provider 原值。任一 provider 失败返回零 `DraftView` 和原错误；F21失败不调用F08，F08失败不回滚已经提交的F21初始化。
 - `DraftView` 仅包含 JSON `draft`、`node_clients`；没有默认 Core/version/API/监听/用户、Save/编译/Push/策略/资格副作用或跨调用事务。
@@ -43,6 +43,9 @@ Worker从冻结提交 `87eae2e9579974f81b50e5e4fba12a0fd8bbb2ad` 的 assigned de
 
 本片不包含 HTTP/装配/UI/Push，也不承诺跨 F21/F08 调用原子性；后继 C02-F17 消费该接口。无 workaround 或授权未完成债。
 
-## 执行与证据
+## PM独立验收与生命周期
 
-冻结后由唯一正式Worker实现，PM在自身assigned工作树独立验收。任务结束回报commit、产品路径、最小验证、Reference实际阅读、调用与数据流闭环；不自行启动另一Function。
+PM在assigned 052e快进至Worker最终 `d14f7b96fb65f8ffe91c5fa520b9ccaf084cceeb`，独立审阅两产品文件和调用链；`go test -count=1 -v ./internal/controller/drafts -run '^TestGetOrCreateDraft'` 五项通过，gofmt/diff-check通过。日志 `/tmp/xui-pm17-f01-evidence/pm-tests.log`。固定drafts产品树 `250dd9fd4bf46525246de0b18385700f856684b8`；验收后只更新文档，不重复已交付Function测试。真实F08读取不存在Node时返回not_found/sql.ErrNoRows，零view，但node_drafts已有一个version1空态行，证明既定非原子边界；不通过补事务改变该行为。
+
+唯一Worker `01a09c6b-b15e-7b70-8d3c-9d0cb1eb0ef2`，assigned 71d8，native completed/error=null，归档并回读archived list确认；归档前clean detached在最终head。原PR合并及branch/worktree终态由PM同轮写回tracking #1253。不启动另一Function。
+

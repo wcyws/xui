@@ -88,7 +88,7 @@
 
 ## 本轮交付
 
-本轮任务为 [C10-F01 GetOrCreateDraft / #1289](workers/c10-f01-get-or-create-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。冻结读取服务返回持久Draft与独立只读NodeClients视图；F21初始化明确未配置，F08身份不写回Document，不承诺跨调用原子性。仅get.go/get_test.go，后继C02-F17消费。
+本轮已实现并通过PM独立验收 [C10-F01 GetOrCreateDraft / #1289](workers/c10-f01-get-or-create-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。冻结读取服务返回持久Draft与独立只读NodeClients视图；F21初始化明确未配置，F08身份不写回Document，不承诺跨调用原子性。仅get.go/get_test.go，后继C02-F17消费。
 
 C02-F20 [#1284](https://github.com/wcyws/xui/pull/1284)已交付，生产preview router/app已由 [PM00 #1286](https://github.com/wcyws/xui/pull/1286) 实际消费，merge `0f51283ff59d1a2a54b32f2c850b9ae55b550571`；POST从同一已迁移DB/tx构造PreviewService并返回真实完整产物与Trace。
 PATCH已由 [F18 #1278](https://github.com/wcyws/xui/pull/1278) 和 [PM00 #1280](https://github.com/wcyws/xui/pull/1280) 接入真实BuildController/BuildRouter；不是Push或节点Apply。F02/F03/F06/F21/F22有效接口和证据继续保留，不恢复旧stack或旧Role。
@@ -113,7 +113,9 @@ PATCH已由 [F18 #1278](https://github.com/wcyws/xui/pull/1278) 和 [PM00 #1280]
 
 ## 当前状态
 
-本轮PM `01a09c5e-dcf0-7400-8879-167602a594d2`，assigned `/home/capi/.codex/worktrees/052e/xui`；真实Astra/medium/danger-full-access/never及capi自有HOME/CODEX_HOME/config/auth ownership、sudo uid0、GH wcyws已核验。fresh基线 `e8fd55a93c347eea84eb4121c9e047e937a2e1fc`，Function #1289，唯一分支 `codex/pm17-c10-f01-1289`。Worker尚未创建；冻结合同及当前证据见[F01 task](workers/c10-f01-get-or-create-draft.md)。
+本轮PM `01a09c5e-dcf0-7400-8879-167602a594d2`，assigned `/home/capi/.codex/worktrees/052e/xui`；真实Astra/medium/danger-full-access/never及capi自有HOME/CODEX_HOME/config/auth ownership、sudo uid0、GH wcyws已核验。fresh基线 `e8fd55a93c347eea84eb4121c9e047e937a2e1fc`，Function #1289，唯一分支 `codex/pm17-c10-f01-1289`。唯一Worker `01a09c6b-b15e-7b70-8d3c-9d0cb1eb0ef2` 已自然完成并归档（native completed/error=null、archived list回读确认），assigned `/home/capi/.codex/worktrees/71d8/xui`；真实Luna/max/danger-full-access/never、自有capi环境/sudo uid0/GH已核验，从冻结commit `87eae2e9579974f81b50e5e4fba12a0fd8bbb2ad` detached实施，最终 `d14f7b96fb65f8ffe91c5fa520b9ccaf084cceeb`；无Active Worker。冻结合同及当前证据见[F01 task](workers/c10-f01-get-or-create-draft.md)。
+
+F01 PM独立验收fixed `d14f7b96fb65f8ffe91c5fa520b9ccaf084cceeb`：五项TestGetOrCreateDraft*、gofmt/diff-check通过。真实production migration2008/SQLite/F21/F08及Client repo，创建空态、原值保存后reopen、最新身份及绑定顺序/Enabled/InboundIDs、错误零view/cause、F08失败不回滚初始化均证明。产品树 `250dd9fd4bf46525246de0b18385700f856684b8`，日志 `/tmp/xui-pm17-f01-evidence/pm-tests.log`；产品仅get.go/get_test.go，验收后仅文档更新。原PR/branch/worktree最终状态同步tracking #1253。
 
 F20 [PM独立验收](https://github.com/wcyws/xui/pull/1284#issuecomment-5655362586) fixed `5a0dcb23bf1885ebb86830d44b64fe749cefd8a4`：assigned f96d fresh运行7项TestHandleCompileDraft*、gofmt/diff-check PASS。真实HTTP→F06→生产migration/SQLite/PM04→BuildNodeIR/CompileNode，最终JSON与config等价、真实UUID及Trace精确指针、成功和失败持久不变/reopen、缺Draft零插入、缺Profile真实失败均证明。Worker final与验收adapter树同为 `2c42acb624d4570a015ded961e2a38cd1bcf0233`；final与验收差异仅task文档，无产品变化。日志 `/tmp/xui-pm17-f20-evidence/pm-tests.log`。两产品文件compile.go/compile_test.go；domain drafts/store/既有PATCH/common/router/app/migration不变。
 
@@ -144,6 +146,19 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 - C10-F06 Reference 实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
 
 ## 下游最小消费示例
+
+F01 为下一 C02-F17 提供读取接口（HTTP/router/app 尚待该后继交付）：
+
+```go
+tx := storecore.NewTransactor(db)
+reader := drafts.NewGetService(
+    storedrafts.NewRepository(db, tx),
+    clients.NewNodeClientListReader(storeclients.NewRepository(db, tx)),
+)
+view, err := reader.GetOrCreateDraft(ctx, nodeID)
+```
+
+`db` 由caller迁移和持有。`DraftView`仅 `Draft drafts.Draft`（JSON `draft`）与 `NodeClients []clients.NodeClientView`（JSON `node_clients`）；嵌套身份复用PM04原字段/顺序，不包含协议凭据。编辑保存使用 `view.Draft`；NodeClients只读、不进入Document。F21缺行创建version1未配置空态，已有配置/version/时间原样；其后F08读取失败返回零view和原error，已经提交的初始化保留。无跨调用原子性或编译/Push快照承诺，不调用Save或推进applied。完整合同及最小验证见[F01 task](workers/c10-f01-get-or-create-draft.md)。
 
 F20 已由PM00 #1286在真实Controller中接线：
 
