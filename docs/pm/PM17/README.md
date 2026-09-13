@@ -110,7 +110,7 @@ C01-F21 已交付。本次唯一 C01-F22 修改保存已按 [task](workers/c01-f
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F22 task](workers/c01-f22-save-draft.md) 为本次恢复入口。当前唯一 C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) 冻结 typed Save：单次 WithTx UPDATE 后读回，保存 caller Version、保留数据库 CreatedAt、本次生成 UpdatedAt，NotFound 不插入。正式 Worker 待启动核验，尚未声明实现。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F22 task](workers/c01-f22-save-draft.md) 为本次恢复入口。当前唯一 C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) 冻结 typed Save：单次 WithTx UPDATE 后读回，保存 caller Version、保留数据库 CreatedAt、本次生成 UpdatedAt，NotFound 不插入。正式 Worker `01a09b23-93c4-7e10-8a8d-d72bffc60ae1` 已 native materialize/active，assigned `/home/capi/.codex/worktrees/1e07/xui`；实际 rollout Luna/max/danger-full-access/never，capi 自有环境/0600 配置认证与 sudo 核验通过，从冻结提交 `003b0ca7717b7f887f1ca8cc678b0a2af75fcdad` detached 实现。
 
 F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
 

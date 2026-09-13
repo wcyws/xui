@@ -160,7 +160,7 @@
 | Responsibility | 提交或回滚。 |
 | Input | 事务函数 |
 | Output | error |
-| Caller / actor | Controller services through repository interfaces;C01-F21 |
+| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 日志 tx_id 与耗时 |
@@ -471,17 +471,17 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C01-F22 — `DraftRepo.Save(ctx, draft)`
+## C01-F22 — `DraftRepo.Save(ctx context.Context, input drafts.Draft) (drafts.Draft, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
 | Responsibility | 保存可变 Draft。 |
-| Input | NodeDraft |
-| Output | NodeDraft |
+| Input | 现有 typed drafts.Draft；caller Version 原值，Document schema/字段/patch 见 [F22 task](../pm/PM17/workers/c01-f22-save-draft.md) |
+| Output | 实际持久 drafts.Draft；数据库 CreatedAt、本次 UpdatedAt；NotFound 不插入，失败零 Draft/保留 cause；不递增版本或推进 applied |
 | Caller / actor | C10-F02;C10-F03;C10-F09 |
-| Calls | — |
+| Calls | C01-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | DRAFT_REPO_SAVE |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
