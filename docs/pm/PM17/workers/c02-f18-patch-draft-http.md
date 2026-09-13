@@ -32,4 +32,32 @@ Reference实读 MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` contro
 
 ## 当前状态与交付
 
-合同已由PM冻结，Worker待创建。尚无实现/验收结论。Worker提交fixed head后返回实现/最小验证/实际路径/限制，PM在自身assigned树独立验收；Worker自然final后由PM归档与原PR合并收口。无workaround或授权未完成债。
+## 已实施实现与验证（2026-09-14）
+
+Worker在 assigned `/home/capi/.codex/worktrees/9f87/xui` 的 detached 冻结提交
+`f0239f537432e8ab37fb901f5b9bbe7804bb021b` 上实施；当前用户 `capi` 的
+`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、`config.toml/auth.json` ownership、
+`sudo -n id -u=0` 和 GitHub 身份 `wcyws` 已核验。未创建分支/工作树/PR，未 push，未操作共享
+`/work/xui`、其他 Role 树或保全资源。PM 已 fresh 核验 Worker 使用 Luna/max、
+danger-full-access/never 与 assigned cwd。
+
+产品仅新增 `internal/controller/httpapi/drafts/handler.go` 与 `handler_test.go`。handler 提供
+`NewPatchHandler`、`ServeHTTP`、`HandlePatchDraft`，复用公共 `DecodeJSON` 与
+`WriteAPIResultContext`，将 `r.PathValue("id")`、原 request context 和四组 presence-aware
+typed DTO 传给 C10-F02 一次；成功返回真实完整 Draft，provider/writer cause 保留。
+`PatchDraftRequest` 拒绝顶层/四组显式 null，允许 `{}`，忽略未知字段；raw carrier 使用
+`json.RawMessage` 保留 absent/null/value 与大数文本。没有修改 domain/store/common/router/app、
+其他领域、go.mod 或 migrations，也没有删除业务代码或增加 workaround。
+
+focused 验证已通过：
+`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/httpapi/drafts`。
+真实测试经本地 `http.ServeMux` → handler → C10-F02 → Controller migration/repository，证明
+首次 patch=2、未选组保持、列表 `[]` 清空、Core `{}` 未配置、RawPatch absent/null/大数、空 patch
+递增、错误输入不写原行、完整 response envelope 及 provider/writer cause。`gofmt` 与 `git diff --check`
+均通过。
+
+## 当前状态与交付
+
+实现与最小验证完成，代码待 detached 提交并交 PM17 以 fixed SHA 独立验收；唯一 PR #1278、
+branch `codex/pm17-c02-f18-1277` 及后续合并/归档由 PM 管理。产品不宣称全局 router/app 已装配、
+Push 或 apply 已完成；无 workaround 或授权未完成债。
