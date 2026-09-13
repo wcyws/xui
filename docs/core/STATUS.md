@@ -8,7 +8,7 @@
 - 单运行状态迁移 PM08 `01a098c6-64a8-7bb0-8271-9c35d129b354` 已返回最终短证据包、completed/idle 并归档，干净 e08c 工作区已回收。Worker 由 PM 完成归档、回收，无待返回的上轮 PM。
 - 新 PM08 `01a098df-4146-7210-92b1-d3ea9f00f187` 已正式 active，执行 [#1185](https://github.com/wcyws/xui/issues/1185) / N04-F02 真实启动原语；assigned `ea70/xui`，真实 Astra medium、完全访问、approval never、当前用户环境及 Go1.27.1 已核验。Supervisor 仅核对高层生命周期，PM 管理 Worker、独立验收及合并。
 
-- PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 已正式 active，assigned `327c/xui`，执行 [#1188](https://github.com/wcyws/xui/issues/1188) / N00-F03 最小 Xray service 绑定。PM08 原 #1185 等待该 provider 合并，未创建不可执行 Worker；这是代码依赖，不是用户裁决。PM01 是当前共享 catalog 唯一写入者，PM08 合并后再消费与修改。真实turn_context已核验Astra medium、完全访问/never；capi自身环境、sudo、Go1.27.1和干净assigned基线均通过。
+- PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 已返回最终证据，completed/idle、归档，干净327c工作区已回收。[#1194](https://github.com/wcyws/xui/pull/1194) 已合并 `dfdac1a7092ad7753c5e8b229df9a089e27b5486`，#1188 CLOSED，Worker/分支/临时工作区已收口。N00-F03真实service绑定与reload provider已交PM08；共享catalog写权交回PM08，#1185继续原链。
 
 ## 已交付能力
 
@@ -34,8 +34,10 @@ PM08 已精读官方 Xray-install/Xray-core，确认缺少 binary/config→xray.
 
 ## Supervisor 上下文交接准备
 
-当前 Supervisor 经接管、删除裁决、迁移交付及多轮跨 PM 通信后，识别旧状态与授权边界混用风险，已冻结新增 Function，协调 [#1192](https://github.com/wcyws/xui/issues/1192)。仍待 PM01 #1188 与 PM08 #1185 返回最终短证据；允许两条已派链自然实现、验收、合并与收口，不催促或强停。PM08 在 provider 合并后创建原任务 Worker 属于原链继续。
+当前 Supervisor 经接管、删除裁决、迁移交付及多轮跨 PM 通信后，识别旧状态与授权边界混用风险，已冻结新增 Function，协调 [#1192](https://github.com/wcyws/xui/issues/1192)。PM01 #1188已返回，目前只待PM08 #1185返回最终短证据；允许两条已派链自然实现、验收、合并与收口，不催促或强停。PM08 在 provider 合并后创建原任务 Worker 属于原链继续。
 
-只有两 PM 全部返回后才 fresh 持久化并正式移交；这不是因单轮 Function 完成停止项目。继任者按唯一启动链继续推进，保留用户已批准删除与参考源码优先规则，不重复索取常规调度授权。
+只有冻结时的两 PM 全部返回后才 fresh 持久化并正式移交；这不是因单轮 Function 完成停止项目。继任者按唯一启动链继续推进，保留用户已批准删除与参考源码优先规则，不重复索取常规调度授权。
 
 已发现并交接原 #1184 的单项测试回归：PM10 `internal/node/state/trafficpolicy/repository_test.go` 的 v3→current 升级测试仍期待版本5；PM01已在97a47e5c单跑复现实际6。当前PM08原链获仅该测试版本断言的文件级修正例外，保留policy断言、单跑验证并通知#715；不改业务、不新增Function。待其返回修复证据。
+
+PM01独立install/cmd/xnode包、systemd255特殊路径verify、无shell环境清理、错误cause与覆盖拒绝验证通过；验收树与merge相同。没有启动真实systemd/Xray，不作实际运行成功声明；精确证据见PM01 workers/n00-f03-xray-service-1188.md。
