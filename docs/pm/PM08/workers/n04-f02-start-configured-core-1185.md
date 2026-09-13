@@ -14,6 +14,8 @@ PM `01a098df-4146-7210-92b1-d3ea9f00f187`；Worker `01a098f7-81be-72d2-9e64-a641
 
 Supervisor 2026-09-13 另授予原 #1184 遗留回归的单文件例外：仅更新 `internal/node/state/trafficpolicy/repository_test.go` 中 `TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections` 的旧 CurrentVersion 断言（v5 → 当前 v6），保留 policy 功能断言，不改 PM10 业务或 migration。纳入本 #1185/#1190 唯一 Worker/分支/PR，不新增 Function。PM 已用 Go 1.27.1 单跑复现 `CurrentVersion = 6, want 5`；修复后以相同 `go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'` 验证，并向 PM10 tracking #715 交接。
 
+Supervisor 2026-09-13 再明确授予本 #1185/#1190 的最小测试隔离例外：`internal/node/install/bootstrap_test.go` 与新增固定文件 `internal/node/install/bootstrap_contract_test.go`。原因是 install 内部测试的 `package install` → deploy → xray 测试编译边与生产 xray → install 依赖形成 import cycle。仅将原有只使用公开 Bootstrapper 接口、同时验证 BundleTargetValidator 的 ProductionStatePersists 测试移至 `package install_test`，内部 helper 保留全部 state/identity/rowCount/close 及 fail-forward 断言；等价真实 Bootstrapper → MetaRepository → BundleTargetValidator 链仍完整执行。未改 PM01 生产代码、迁移或模块结构。
+
 ## 实际读取的 Reference
 
 | 来源 | 固定版本与文件 | 采用与拒绝 |
@@ -43,12 +45,12 @@ N04-F02 冻结最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCo
 
 ## Worker 实现与调用证据
 
-实现提交：`811e94532a4c912fdd734ca2db547fb94794fd81`。修改路径：`internal/node/xray/start_configured_core.go`、`internal/node/xray/start_configured_core_test.go`、`internal/node/xray/runtime_status.go` 仅增加真实安装器/文件身份 seam；另按授权例外修改 `internal/node/state/trafficpolicy/repository_test.go` 中指定迁移测试的 v5→v6 断言，未改 PM10 生产代码或 migration。
+实现提交：`811e94532a4c912fdd734ca2db547fb94794fd81`。修改路径：`internal/node/xray/start_configured_core.go`、`internal/node/xray/start_configured_core_test.go`、`internal/node/xray/runtime_status.go` 仅增加真实安装器/文件身份 seam；另按授权例外修改 `internal/node/state/trafficpolicy/repository_test.go` 中指定迁移测试的 v5→v6 断言，以及 `internal/node/install/bootstrap_test.go`、`internal/node/install/bootstrap_contract_test.go` 的最小测试隔离，未改 PM01 生产代码、PM10 生产代码或 migration。
 
 数据链为：`StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})` → `systemctl is-active xray.service`（`inactive` exit 3/4 或 `failed` exit 3）→ `install.NewUnitInstaller().BindXrayService(Binary, ConfigPath)` → `systemctl start xray.service` → 直接调用 `p.GetRuntimeStatus(ctx)` → 用实际 MainPID 的 `/proc/<pid>/exe` 文件身份、精确 NUL argv 和两种 confdir 环境核对。构造器绑定真实 `install.UnitInstaller`；测试只替换包内私有 binder/runner/stat/readFile seam。
 
 启动、观察或核对失败均不暗示服务已停止；尤其 start 成功后核对失败，返回已取得的 RuntimeStatus 与 cause，不自动 stop、rollback 或 retry。结果只代表当次快照，不承诺未来存活、API/业务 ready 或 revision 落库。
 
-最小验证（Go 1.27.1）已通过：`go test -count=1 ./internal/node/xray`；`go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'`。已执行 gofmt。当前宿主 PID1 为 supervisord，未部署或声称真实 systemd/Xray 服务。
+最小验证（Go 1.27.1）已通过：`go test -count=1 ./internal/node/xray ./internal/node/install`（含外部合同测试，已闭合上述 import cycle）；`go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'`。已执行 gofmt。当前宿主 PID1 为 supervisord，未部署或声称真实 systemd/Xray 服务。
 
 Worker 创建时必须使用独立可见可恢复正式任务、Luna max、当前用户自身环境、完全访问/never，先实测启动再记 Active。唯一启动链为 docs/README.md → 当前用户要求 → 对话索引 → archive 索引 → 本任务；历史默认不展开。冲突沿 Worker → PM → Supervisor。最小验证只覆盖 binary/config/service 绑定、真实 provider 调用、启动/观察失败 cause 与 inactive/不匹配，不做全仓测试或通用框架。

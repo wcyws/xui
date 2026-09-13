@@ -8,9 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/wcyws/xui/internal/contracts/bundle"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
-	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/state/core"
 )
 
@@ -620,47 +618,6 @@ func TestInitNode_UsesStateProviderIdentityVocabulary(t *testing.T) {
 	}
 }
 
-func TestBootstrapper_InitNode_ProductionStatePersistsAndPM08Validates(t *testing.T) {
-	root := t.TempDir()
-	cfg := InitNodeConfig{
-		NodeID:      "production-node-1",
-		AgentBinary: "/bin/true",
-		Root:        root,
-		DryRun:      true,
-	}
-
-	first := NewBootstrapper().InitNode(cfg)
-	if first.IsErr() {
-		t.Fatalf("first production InitNode() error = %v", first.Err())
-	}
-	statePath := filepath.Join(root, "var/lib/xui/state.db")
-	if first.Value().StateDBPath != statePath {
-		t.Fatalf("first StateDBPath = %q, want %q", first.Value().StateDBPath, statePath)
-	}
-
-	assertProductionNodeIdentity(t, statePath, "production-node-1")
-
-	replay := NewBootstrapper().InitNode(cfg)
-	if replay.IsErr() {
-		t.Fatalf("same-ID production replay error = %v", replay.Err())
-	}
-	assertProductionNodeIdentity(t, statePath, "production-node-1")
-
-	different := NewBootstrapper().InitNode(InitNodeConfig{
-		NodeID:      "production-node-2",
-		AgentBinary: "/bin/true",
-		Root:        root,
-		DryRun:      true,
-	})
-	if different.IsOk() {
-		t.Fatal("different-ID production replay succeeded")
-	}
-	if !errors.Is(different.Err(), derrors.New(codeIdentityConflict, "")) {
-		t.Fatalf("different-ID production error = %v, want identity conflict", different.Err())
-	}
-	assertProductionNodeIdentity(t, statePath, "production-node-1")
-}
-
 func assertProductionNodeIdentity(t *testing.T, path, want string) {
 	t.Helper()
 	db, err := core.OpenStateDB(path)
@@ -685,14 +642,6 @@ func assertProductionNodeIdentity(t *testing.T, path, want string) {
 	if rowCount != 1 {
 		_ = db.Close()
 		t.Fatalf("node_meta row count = %d, want one exact default meta row", rowCount)
-	}
-	if err := deploy.NewBundleTargetValidator(repo).ValidateBundleTarget(bundle.Manifest{
-		SchemaVersion: bundle.SchemaVersionV2,
-		NodeID:        want,
-		RevisionID:    "revision-bootstrap",
-	}); err != nil {
-		_ = db.Close()
-		t.Fatalf("PM08 BundleTargetValidator exact match error = %v", err)
 	}
 	if err := db.Close(); err != nil {
 		t.Fatalf("close state database: %v", err)
