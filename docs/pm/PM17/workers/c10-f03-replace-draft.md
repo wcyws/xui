@@ -39,11 +39,11 @@ Go `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/dra
 
 ## 当前执行
 
-PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，assigned `/home/capi/.codex/worktrees/9d0a/xui`；本 Worker Session `01a09b98-2e61-75c1-b121-29de6297cf06` 实际 assigned `/home/capi/.codex/worktrees/887b/xui`，active，真实 `gpt-5.6-luna/max`、`danger-full-access/never`。当前 Linux 用户为 `capi`，自有 HOME/CODEX_HOME；config/auth 由 `capi` 持有，sudo 非交互可用，GitHub 当前账号为 `wcyws`，`origin/main` 读取正常；不记录凭据内容。Worker 从 clean detached `2aa4dea45fe4365b3bc54d7512ea627b1791dfaa` 实施，未建分支/PR、未 push、未切共享 `/work/xui`。
+PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，assigned `/home/capi/.codex/worktrees/9d0a/xui`；本 Worker Session `01a09b98-2e61-75c1-b121-29de6297cf06` 实际 assigned `/home/capi/.codex/worktrees/887b/xui`，已自然完成并归档，真实 `gpt-5.6-luna/max`、`danger-full-access/never`。当前 Linux 用户为 `capi`，自有 HOME/CODEX_HOME；config/auth 由 `capi` 持有，sudo 非交互可用，GitHub 当前账号为 `wcyws`，`origin/main` 读取正常；不记录凭据内容。Worker 从 clean detached `2aa4dea45fe4365b3bc54d7512ea627b1791dfaa` 实施，未建分支/PR、未 push、未切共享 `/work/xui`。
 
-已实现仅限 `internal/controller/drafts/replace.go` 与 `internal/controller/drafts/replace_test.go`：`NewReplaceService(writer DraftWriter)` 只检查 context 和 `DocumentSchemaVersion`，通过后一次调用 F22 `Save`；provider 错误原样保留，失败返回零 Draft；不复制编码/typed decoder，不递增版本、不隐式建行、不 merge/default、不推进 applied、不调用 compiler/SSH/Push。测试覆盖真实 migration→F21 创建→两份不同完整 Document 替换→F21 close/reopen 读回，及 schema-before-Save、编码失败保原行、缺行 NotFound 不插入、依赖 cause/零结果。当前 focused 验证已通过：`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestReplaceDraft'`、gofmt、`git diff --check`；未运行全仓、前序 F21/F22/compiler 重验或无关安全/覆盖率矩阵。
+已实现仅限 `internal/controller/drafts/replace.go` 与 `internal/controller/drafts/replace_test.go`：`NewReplaceService(writer DraftWriter).ReplaceDraft` 检查 context、依赖和 `DocumentSchemaVersion`，通过后一次调用 F22 `Save`；provider 错误原样保留，失败返回零 Draft；不复制编码/typed decoder，不递增版本、不隐式建行、不 merge/default、不推进 applied、不调用 compiler/SSH/Push。测试覆盖真实 migration→F21 创建→两份不同完整 Document 替换→F21 close/reopen 读回，及 schema-before-Save、编码失败保原行、缺行 NotFound 不插入、依赖 cause/零结果。当前 focused 验证已通过：`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestReplaceDraft'`、gofmt、`git diff --check`；未运行全仓、前序 F21/F22/compiler 重验或无关安全/覆盖率矩阵。
 
-产品和 task 文件已在本 assigned detached 树形成提交；Worker 回执提供 exact SHA，PM 在自身树独立验收固定 SHA、维护 README/catalog/tracking、创建唯一 PR 并负责合并与生命周期收口。当前无产品冲突、路径扩大或业务删除 blocker；后继 caller 接入仍未声称完成。
+产品和 task 文件已在本 assigned detached 树形成提交；Worker final 与 PM 独立验收固定 SHA、唯一 PR 及生命周期证据见下节；README/catalog/tracking 由 PM 同步。当前无产品冲突、路径扩大或业务删除 blocker；后继 caller 接入仍未声称完成。
 
 
 ## PM 固定验收与生命周期
