@@ -1,0 +1,148 @@
+# 现行 HTTP / Node command 合同
+
+本表是2026-09-12目标接口合同，不是已注册/已实现清单。现行ownership见active catalog；旧API表已由本表替代。已有Handler ID继续复用；补齐的简单adapter由既有C02-F01 router或N02-F03 registry接入领域service，不为路由数量新建Function ID。普通跨领域实现由相关PM协作，不要求逐条新增审批。
+
+## HTTP
+
+保存配置只写中心；Push才生效。Task返回接受状态，最终结果由GET/events读取；取消不保证撤销已执行操作，retry不自动重放unknown命令。CredentialView统一包含id/name/type/updated_at，绝不输出秘密。
+
+| Method | Route | Handler/registry | Service | Owner |
+|---|---|---|---|---|
+| GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
+| POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
+| GET | `/api/v1/nodes/{id}` | C02-F10 | C03-F04 | PM02 |
+| PATCH | `/api/v1/nodes/{id}` | C02-F11 | C03-F02 | PM02 |
+| DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
+| POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
+| POST | `/api/v1/nodes/{id}/probe` | C02-F14 | C03-F07 | PM02 |
+| POST | `/api/v1/nodes/{id}/bootstrap` | C02-F15 | C07-F09 | PM03 |
+| POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
+| GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17 |
+| PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
+| POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
+| POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
+| GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21 | C10-F07 | PM17 |
+| POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07 |
+| GET | `/api/v1/nodes/{id}/revisions` | C02-F23 | C10-F11 | PM17 |
+| POST | `/api/v1/nodes/{id}/revisions/{revision}/rollback` | C02-F24 | C19-F08 | PM07 |
+| GET | `/api/v1/clients` | C02-F25 | C09-F12 | PM04 |
+| POST | `/api/v1/clients` | C02-F26 | C09-F01 | PM04 |
+| GET | `/api/v1/clients/{id}` | C02-F27 | C09-F11 | PM04 |
+| PATCH | `/api/v1/clients/{id}` | C02-F28 | C09-F02 | PM04 |
+| DELETE | `/api/v1/clients/{id}` | C02-F29 | C09-F03 | PM04 |
+| POST | `/api/v1/clients/{id}/assign` | C02-F30 | C09-F04 | PM04 |
+| PATCH | `/api/v1/nodes/{node}/clients/{client}` | C02-F31 | C09-F05 | PM04 |
+| POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32 | C23-F08 | PM10 |
+| GET | `/api/v1/nodes/{id}/runtime` | C02-F33 | C18-F07 | PM07 |
+| POST | `/api/v1/nodes/{id}/core/install` | C02-F34 | C18-F04 | PM07 |
+| GET | `/api/v1/nodes/{id}/traffic` | C02-F37 | C23-F04 | PM10 |
+| POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38 | C23-F06 | PM10 |
+| GET | `/api/v1/clients/{id}/traffic` | C02-F40 | C23-F05 | PM10 |
+| GET | `/api/v1/relays` | C02-F41 | C20-F11 | PM11 |
+| POST | `/api/v1/relays` | C02-F42 | C20-F01 | PM11 |
+| PATCH | `/api/v1/relays/{id}` | C02-F43 | C20-F07 | PM11 |
+| DELETE | `/api/v1/relays/{id}` | C02-F44 | C20-F08 | PM11 |
+| POST | `/api/v1/relays/{id}/deploy` | C02-F45 | C20-F13 | PM11 |
+| POST | `/api/v1/nodes/{id}/certificates/issue` | C02-F46 | C21-F07 | PM12 |
+| POST | `/api/v1/nodes/{id}/certificates/renew` | C02-F47 | C21-F08 | PM12 |
+| GET | `/api/v1/nodes/{id}/certificates` | C02-F48 | C21-F09 | PM12 |
+| GET | `/api/v1/cloudflare/providers` | C02-F65 | C21-F12 | PM12 |
+| POST | `/api/v1/cloudflare/providers` | C02-F66 | C21-F01 | PM12 |
+| GET | `/api/v1/hostnames` | C02-F67 | C21-F13 | PM12 |
+| POST | `/api/v1/hostnames` | C02-F68 | C21-F02 | PM12 |
+| GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12 |
+| POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12 |
+| POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49 | C25-F03 | PM13 |
+| GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
+| POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51 | C25-F05 | PM13 |
+| POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52 | C25-F07 | PM13 |
+| POST | `/api/v1/nodes/{id}/commands` | C02-F53 | C25-F11 | PM13 |
+| POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
+| POST | `/api/v1/subscriptions/export` | C02-F55 | C24-F09 | PM15 |
+| GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
+| GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
+| GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
+| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15 |
+| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15 |
+| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15 |
+| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15 |
+| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15 |
+| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15 |
+| GET | `/api/v1/credentials` | C02-F71 | C04-F09 | PM02 |
+| POST | `/api/v1/credentials` | C02-F72 | C04-F01 | PM02 |
+| GET | `/api/v1/credentials/{id}` | C02-F73 | C04-F08 | PM02 |
+| PATCH | `/api/v1/credentials/{id}` | C02-F74 | C04-F02 | PM02 |
+| DELETE | `/api/v1/credentials/{id}` | C02-F75 | C04-F03 | PM02 |
+| GET | `/api/v1/tasks?limit={positiveInteger}` | C02-F76 | C28-F04 | PM00；九字段Task wire；独立TasksPage由C29-F17消费 |
+| POST | `/api/v1/tasks/{id}/cancel` | C02-F01领域adapter | C06-F07 | PM00；taskID → cancellation result |
+| POST | `/api/v1/tasks/{id}/retry` | C02-F01领域adapter | C06-F08 | PM00；taskID → new Task; unknown先核对 |
+| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | PM10；全局B/启用/到期/周期策略 → policy |
+| PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | PM10；节点A策略 → policy及应用结果 |
+| POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
+| POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter | C25-F02 | PM13；无 → Task |
+| POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter | C25-F06 | PM13；kernel → Task |
+| POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter | C25-F08 | PM13；preset → Task |
+| POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter | C25-F09 | PM13；selected services → Task |
+| POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
+| POST | `/api/v1/tasks/{id}/dd/resume` | C02-F01领域adapter | C26-F09 | PM14；taskID → Task |
+| POST | `/api/v1/backup/controller` | C02-F01领域adapter | C27-F01 | PM14；无 → artifact |
+| POST | `/api/v1/restore/controller` | C02-F01领域adapter | C27-F02 | PM14；备份 → restore result |
+| POST | `/api/v1/nodes/{id}/backup` | C02-F01领域adapter | C27-F03 | PM14；无 → artifact |
+| POST | `/api/v1/nodes/{id}/restore` | C02-F01领域adapter | C27-F04 | PM14；备份 → Task |
+| GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
+| GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
+| DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+## Node commands
+
+统一走SSH → xnode → `/run/xui/agent.sock` → 注册handler。PM01拥有公共registry，领域PM拥有参数与副作用；不增加Node HTTP。下面列目标消费函数，具体Go方法签名由领域实施保持同等语义。
+
+| Command | Handler/registry | Target | 输入/结果 |
+|---|---|---|---|
+| `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
+| `snapshot` | N02-F08 | N10-F07 | 结构化Snapshot → IPC编码 → CLI输出；含累计贡献、实际配置、字段可用性 |
+| `deploy.apply` | N02-F09 | N08-F06 | Bundle路径 → 本次/实际配置标识、Core类型、阶段、应用/恢复结果 |
+| `runtime.status` | N02-F10 | N07-F01 | Slot pair |
+| `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
+| `cert.issue` | N02-F13 | N09-F03 | Issue certificate |
+| `cert.renew` | N02-F14 | N09-F04 | profileID + force=true；周期调用由scheduler按due执行 |
+| `system.kernel-list` | N02-F15 | N11-F03 | Kernel list |
+| `system.kernel-install` | N02-F16 | N11-F04 | Kernel install |
+| `system.upgrade` | N02-F17 | N11-F02 | System upgrade |
+| `system.reboot` | N02-F18 | N11-F08 | Reboot |
+| `system.command` | N02-F19 | N11-F09 | Custom command |
+| `state.export` | N02-F20 | N12-F04 | Export node state |
+| `state.import` | N02-F21 | N12-F05 | Restore node state |
+| `events.list` | N02-F22 | N12-F02 | Read events |
+| `events.ack` | N02-F23 | N12-F03 | Ack events |
+| `core.install` | N02-F03领域adapter | N07-F02 | version/source → InstallResult |
+| `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
+| `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 节点A策略及用户资格 → 持久化/实际执行结果 |
+| `traffic.eligibility.apply` | N02-F03领域adapter | N08-F04 | clientID/资格/策略标识 → 持久化后重协调并返回实际结果 |
+| `cert.policy.apply` | N02-F03领域adapter | N09-F02 | profile/token/timer → result |
+| `system.apt-update` | N02-F03领域adapter | N11-F01 | 无 → exit/stdout/stderr |
+| `system.kernel-default` | N02-F03领域adapter | N11-F05 | kernel → result |
+| `system.tuning` | N02-F03领域adapter | N11-F06 | preset → result |
+| `system.services-remove` | N02-F03领域adapter | N11-F07 | selections → result |
+
+`traffic.policy.apply` / `traffic.eligibility.apply` 的领域adapter顺序为 N08-F04 持久化最新策略 → N06-F01 评估 → N06-F05 实际执行。普通配置Apply在检查成功后才提交本次匹配策略；不能借该独立策略入口提前提交尚未通过检查的Bundle。节点返回真实执行结果，失败不冒充已限制。
+
+中心C23-F12 → C05-F05 → traffic.eligibility.apply；C21-F06 → C05-F06/C05-F05 → cert.policy.apply。C21-F07先下发profile再cert.issue；C21-F08携profile/force执行cert.renew。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
+
+## 数据与状态责任
+
+- Snapshot：PM09定义node身份、采集时间、字段可用性、实际配置标识与系统历史样本；PM10贡献包含稳定node/user、来源、累计及已入账进度。B 重置后的离线迟报按中心收到时间计入新周期，可能占用新周期额度。
+- PM09轮询保存事件后ACK；历史样本供图表，B只由PM10账本入账。部分字段unavailable、节点offline和整个provider缺失分开显示。
+- 编辑器用模型helper构造配置值，经Draft PATCH/Replace保存；绑定由PM04处理，全局身份变更在读取/比较配置时派生待Push状态。
+- 重启/恢复后按当前限制生成有效用户或强制重协调；节点A耗尽限制全部业务用户，管理链继续可用。
+- DD启动由C26-F01拥有完整Task编排，resume按持久化阶段续行，安装环境SSH不等于目标系统完成。
+- 共享Bundle包含schema、node、本次配置标识、Core类型/配置与匹配策略；结果含实际配置标识、阶段和真实应用/恢复状态。中心只在真实applied后推进状态。
+- Dashboard `/summary` 当前readiness子集与最终聚合能力分开报告；本目标表不声称任务列表、额度、部署等端到端已实现。
+
+## 公共 wire 字段
+
+HTTP 沿已有 common response：`ok`、`request_id`、成功 `data` 或失败 `error {code,message,details?}`。领域DTO由提供方定义，HTTP handler不泄露内部cause。Task至少可按返回的 `task_id` 定位；GET返回持久化状态，payload保持领域原值，Task存储旧 `success` 只在对外状态投影为 `succeeded`。
+
+Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、`data` 或 `error {code,message,context}`。这沿用当前 `internal/contracts/command` wire，领域payload仍由各命令负责。健康组件unhealthy放入成功data；只有无法完成检查才走失败envelope。当前unary实现不等于长任务流式日志已实现。
+
+新增用户资格payload至少表达 `client_id`、允许/限制结果、原因与本次策略标识；返回同一身份/标识和实际执行结果。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。

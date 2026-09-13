@@ -1,81 +1,127 @@
 # PM03 — SSH Transport & Node Bootstrap
 
-本文件只保存 PM03 的领域边界和仍会消费的 current。Function、points 与调用边按需查询
-[`active_function_ownership.csv`](../../catalog/active_function_ownership.csv) 和
-[`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
-其中旧启动提示和状态不再执行。
+- 建议波次：Wave 2
+- 范围规模：20 个 Function ID / 65 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## 负责
+## 文档责任与恢复入口
 
-- SSH/SFTP transport、连接池、远端原子操作和一键 Node Bootstrap；
-- `internal/controller/sshtransport`、`internal/controller/bootstrap` 与
-  `internal/controller/httpapi/bootstrap`。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-不负责 Node/Credential 数据建模、Xray 编译、系统运维或 DD。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
 
-## 协作
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
-- 消费 PM00 task/result、PM01 Node layout、PM02 endpoint/auth/host-key trust source。
-- 向其他 PM 提供小型 `Dial/Run/SFTP` 与 Bootstrap 接口；不直接读取 PM02 Repository，也不自建第二套
-  host-key 数据或进程内隐藏 registry。
-- Reference 仅在具体安装行为需要时查 `XTLS/Xray-install`；SSH transport 仍由本项目实现。
+## 任务目标
 
-## Current
+实现 SSH/SFTP transport、连接池、远端原子操作和一键 Node Bootstrap。
 
-- 当前无 Active PM03 Worker；实时 lifecycle 以 tracking
-  [#269](https://github.com/wcyws/xui/issues/269) 为准。
-- `C05-F01` authenticated Dial、`C05-F02` minimal authenticated connection pool 与 `C05-F03`
-  per-node eviction 已交付。C05-F02 精确消费 PM02 的持久 Node/Auth/HostKey providers；cache hit 不建物理
-  连接，只有成功 publish 的 authenticated connection 计入 `connect_count`，未 publish/race loser 会关闭，
-  manager shutdown 停止 publish 并幂等关闭全池。实现证据见
-  [`workers/C05-F02-CONNECTION-POOL.md`](workers/C05-F02-CONNECTION-POOL.md) 与
-  [#978](https://github.com/wcyws/xui/pull/978)。
-- `C05-F04 Run(ctx, nodeID, command, stdin)` 已交付，成为 C05-F02 authenticated pool 的第一个
-  production-capable consumer；实现证据见 [`workers/C05-F04-RUN.md`](workers/C05-F04-RUN.md) 与
-  [#981](https://github.com/wcyws/xui/pull/981)。
-- `C05-F05 RunStream(ctx, nodeID, command, sink)` 已交付：它复用同一 authenticated pool、每次新建独立
-  session，通过 typed `stdout|stderr` callback 串行实时送达两流并返回完整分离 `CommandResult`；sink
-  failure、取消、non-zero exit 与 provider 错误均保持安全 cause/lifecycle 边界。实现证据见
-  [`workers/C05-F05-RUN-STREAM.md`](workers/C05-F05-RUN-STREAM.md) 与
-  [#987](https://github.com/wcyws/xui/pull/987)。
-- `C05-F06 Upload(ctx, nodeID, localPath, remotePath)` 已交付：它通过 C05-F02 pooled authenticated SSH
-  为每次调用创建独立 SFTP client 与本地/远端 handles，上传到 exact remote path，并返回 bytes、duration
-  与速度；copy/remote-close/取消失败保留 partial bytes 与稳定 `SSH_UPLOAD` phase error，不关闭 pooled
-  connection。实现证据见 [`workers/C05-F06-UPLOAD.md`](workers/C05-F06-UPLOAD.md) 与
-  [#1021](https://github.com/wcyws/xui/pull/1021)。仍有效的 catalog consumers 为
-  C19-F02/C21-F06/C27-F04；本次均未接入。catalog 仍把旧 C07-F03 列为 Upload consumer，但 current
-  PRODUCT 已裁决 Bootstrap 二进制由 Node 自下载并校验，C07-F03 已收敛为通过 Run 执行节点侧下载/校验；
-  这是待 owning catalog 集成修正的非阻断漂移，不在 PM03 产品 PR 修改。
-- `C05-F07 Download(ctx, nodeID, remotePath, localPath)` 已交付：它复用 C05-F02 pooled authenticated SSH
-  与现有 `TransferResult`，先打开 exact remote source 再创建/截断 exact caller-owned local destination；
-  copy/取消失败保留一致的 partial bytes 与稳定 `SSH_DOWNLOAD` phase/cause，任何失败都不关闭 pool。它为
-  PM14 C27-F03 提供远端状态/备份文件下载，C27-F03 的另一 direct provider C05-F04 已交付；consumer 尚未
-  接入。实现证据见 [`workers/C05-F07-DOWNLOAD.md`](workers/C05-F07-DOWNLOAD.md) 与
-  [#1039](https://github.com/wcyws/xui/pull/1039)。最短 root chain 是
-  C05-F02 → C05-F07 → C27-F03 → C26-F02 → C26-F01 → C02-F54。
-- `C07-F04 InstallNodeLayout(plan)` 已交付，成为 `RunStream` 的首个上层 production consumer：它只消费本地
-  最小 `NodeID` plan，通过一次 streamed command 幂等创建 PM01 current 的七项 XUI layout，并将 typed
-  stdout/stderr 原样交给 caller sink；不创建 systemd unit 目录，也不上传、安装、启动服务或初始化状态。
-  实现证据见 [`workers/C07-F04-INSTALL-NODE-LAYOUT.md`](workers/C07-F04-INSTALL-NODE-LAYOUT.md) 与
-  [#990](https://github.com/wcyws/xui/pull/990)。C07-F05/F07 等其他 catalog consumer 仍未接入。
-- `C07-F06 InitializeNodeState(plan)` 已交付：它只消费本 Function 私有的 exact `NodeID` 与已上传 agent
-  binary path，通过一次 `RunStream` 安全构造并执行 `/usr/local/bin/xnode init --json`，原样转发 typed
-  stdout/stderr，复用 PM01 `install.InitResult` 并验证 provider 返回的 NodeID 与请求严格相同。真实链为
-  persisted Node/Auth/HostKey → C05-F02 pool → C05-F05 RunStream → C07-F06 → N00-F01；实现证据见
-  [`workers/C07-F06-INITIALIZE-NODE-STATE.md`](workers/C07-F06-INITIALIZE-NODE-STATE.md) 与
-  [#993](https://github.com/wcyws/xui/pull/993)。现有 `xnode init` 同时执行 detect/layout/state/agent/unit 是
-  PM01 provider 的既有副作用；C07-F06 不代表 C07-F05 或完整 Bootstrap 已完成。agent unit 与 PRODUCT
-  config-only 边界的漂移仍是 PM01 owning chain 的独立完整 Bootstrap blocker。
-- `C07-F02 ProbeBootstrapEnvironment(ctx, nodeID)` 已交付，成为 `Run` 的第一个真实上层 production
-  caller；它按固定顺序执行五个只读命令，复用 PM01 稳定 `EnvironmentReport`，只接受 Debian 12/13 与
-  known arch，并保持安全错误与取消语义。实现证据见
-  [`workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md`](workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) 与
-  [#984](https://github.com/wcyws/xui/pull/984)。`C07-F09` 尚未实现，因此一键 Bootstrap 编排仍未闭环。
-- `C07-F09` 现在已有 C07-F02/C07-F04/C07-F06 三个真实 provider，但其余冻结依赖仍须 fresh 核对；本次不宣称
-  C07-F09 或后续 C02-F15/C26-F06 已实现。下一 Function 仍须 fresh 比较真实 consumer/provider 与当前依赖；keepalive、retry/backoff、health probe、
-  dead-connection eviction、concurrent-miss coalescing 与 output limits 仍未冻结。
+## 边界
 
-## 完成责任
+**负责：**
+- `internal/controller/sshtransport`
+- `internal/controller/bootstrap`
+- `internal/controller/httpapi/bootstrap`
 
-PM03 验收自己的 Worker、合并普通产品 PR、维护本文件和 tracking。每次收口删除过时状态，不在 current
-重复保存 Session 身份、branch、hash、逐次 review 或测试流水。
+**不负责：**
+- 节点业务对象建模
+- Xray 配置编译
+- 系统运维与 DD
+
+## 输入与交付
+
+**主要输入：**
+- PM00 task/result contracts
+- PM01 node package/layout contract
+- PM02 credential/auth contract
+
+**主要交付：**
+- 实现 SSH/SFTP transport、连接池、远端原子操作和一键 Node Bootstrap。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **SSH 连接、执行与 SFTP** — C05-F01, C05-F02, C05-F03, C05-F04, C05-F05, C05-F06, C05-F07, C05-F08, C05-F09, C05-F10
+2. **Bootstrap 计划与阶段** — C07-F01, C07-F02, C07-F03, C07-F04, C07-F05, C07-F06, C07-F07, C07-F08, C07-F09
+3. **Bootstrap REST adapter** — C02-F15
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C02 | 1 | C02-F15 |
+| C05 | 10 | C05-F01, C05-F02, C05-F03, C05-F04, C05-F05, C05-F06, C05-F07, C05-F08, C05-F09, C05-F10 |
+| C07 | 9 | C07-F01, C07-F02, C07-F03, C07-F04, C07-F05, C07-F06, C07-F07, C07-F08, C07-F09 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 task/result contracts
+- PM01 node package/layout contract
+- PM02 credential/auth contract
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## PM02/PM03 起步配合
+
+- PM02 提供 `CredentialRef` / `AuthMaterial`，PM03 不读取 Controller Repository 细节。
+- PM03 提供 `Dial/Run/Ping` interface，PM02 的连接测试直接消费。
+- 两个 PM 可从各自 Repository/transport 基础并行开始。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Bootstrap 安装结果 | `XTLS/Xray-install` | 观察目录、systemd 和安装幂等；SSH transport 自行实现 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `C05-F01` — `Dial(ctx, endpoint, auth)`
+2. `C05-F03` — `CloseConnection(nodeID)`
+3. `C05-F02` — `GetConnection(nodeID)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。
+
+- Bootstrap只完成节点接管和运行基础，配置由中心保存并经 PM07显式 Push；SSH/SFTP是传输，不反向把节点手工配置合并回中心。
+- 断连要保留真实执行结果或未知状态；上层用 PM09读取实际运行配置标识核对，不能把传输成功当应用成功，也不自动重放危险操作。
+- 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；普通工具、连接实现和生命周期细节由 PM在已知合同内收敛。
+
+## 当前状态
+
+已交付context-aware authenticated SSH Dial、mandatory host-key verifier与幂等Close，以及exact per-node cached connection eviction/Close；具体接口和验收见 [Dial](workers/C05-F01-SSH-DIAL-184.md) 与 [Close](workers/C05-F03-CLOSE-CONNECTION-270.md)。远端另已交付C05-F02 authenticated pool、Run/RunStream、Upload/Download，以及Bootstrap环境探测、布局和状态初始化provider；这些provider不等于完整C07-F09一键Bootstrap已闭合。二进制自下载和host-key信任按 PRODUCT现行规则执行。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM03/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [C05-F01-SSH-DIAL-184](workers/C05-F01-SSH-DIAL-184.md)
+  - [C05-F03-CLOSE-CONNECTION-270](workers/C05-F03-CLOSE-CONNECTION-270.md)

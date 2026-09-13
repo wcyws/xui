@@ -1,33 +1,8 @@
 # N02-F01 ListenUnixSocket shared contract review
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
-- Reviewer task/session: `01a009be-6d96-7e20-b3c3-0e8f21bfd3a7`
-- Delegating Supervisor: `01a0090d-a73a-71e0-9ac8-db428e351c65`
-- Fresh intake base: task start `HEAD == origin/main == c047c14ac5547536698889aabce92362e304a0f8`; P1 repair rebased onto `origin/main == 03d17058bddadd59b2f2b63fb3a72e03525ab87c`; published review head is recorded in the PR
-- GitHub architecture issue: #605
-- Scope: docs-only contract decision for `N02-F01 ListenUnixSocket(path)`; no product implementation
-
-## 检查范围
-
-- Reviewer route default documents、`docs/skills/xui-multi-agent-delivery/SKILL.md`、Supervisor reminder、PM01 README；
-- immutable source planning 中 `N01-F01`、`N02-F01`、`WP-PM00-014` 与原始 call edge；
-- active ownership/call-edge/module catalogs 中 `N01-F01 -> N02-F01`；
-- merged Node install/runtime contract：`DefaultAgentUDSSocket`、systemd `ExecStart --socket`、CLI help 与 focused unit tests；
-- Go 1.25 `net.UnixListener` 的 bind/unlink ownership behavior 与 Linux advisory `flock` process-lifetime release，仅用于确认实现边界。
-
-未读取或管理 live Zcode queue、Reserve、Session/worktree、未验收 branch/head 或 mailbox；本任务无 Zcode artifact。
-
-## 结论
-
 ### 1. Canonical default path
 
 `/run/xui/agent.sock` 是唯一 canonical 默认 UDS path。
-
-理由：该值已经由 merged production contract `internal/node/install.DefaultAgentUDSSocket` 使用，进入
-`xnode-agent --socket` systemd unit、`xnode init/bootstrap -uds-socket` help 与 unit tests。原始 source
-planning 中 `/run/xnode/xnode.sock` 是被后续已合入 runtime contract 取代的历史规划值；不得为了尚未实现的
-N02-F01 反向破坏已合入 producer contract。
 
 ### 2. `path` parameter semantics
 
@@ -120,40 +95,6 @@ PM01 Worker只需最小 focused proof：
 
 不要求 broad race/coverage/security matrix，不实现 N01 caller、command router或handler。
 
-### 8. PM01 / PM00 ownership interpretation
+### 8. Ownership
 
-- active implementation、PM integration、owned paths 与直接 caller/callee 都属于 PM01；
-- source planning 中 PM00 `interface_owner`、`WP-PM00-014` 和 PM00 module edge 是 immutable historical provenance；
-- `active_function_ownership.csv` 的 `legacy_pm/legacy_worker_package` 正是保存该来源的字段，不能把它解释为当前 PM00 ownership；
-- 只更新 active N02-F01 semantics 与 PM01 handoff。不得扩 catalog schema，不批量改 source planning snapshots，也不新增 policy、command protocol 或 call edge。
-
-## PM/Wave 建议
-
-Issue #605 的 shared-contract blocker 只有在本 cooperative lock修正版通过 terminal review后才解除。之后
-Supervisor可在 fresh main上创建新的正式 PM01
-Session，由 PM01 再创建一个 N02-F01 Worker；Worker只实现本合同、focused tests和N01-F01 caller-contract
-test seam，不编辑N01实现，也不顺手实现N02-F02..F07、handler registry或process composition。
-
-## 接口或路径决定
-
-- canonical default：`/run/xui/agent.sock`；
-- product implementation owner：PM01；
-- lifecycle lock：exact `path + ".lock"`，stable `0600` regular file，non-blocking exclusive flock held through Close cleanup；
-- expected product path：`internal/node/ipc/common/**`，必要的 PM01-owned focused tests同路径；
-- direct call graph 保持 `N01-F01 -> N02-F01`，541 Function IDs 与 active edge count均不变；
-- immutable source planning 不修改。
-
-## Reference 动作
-
-无外部 Reference checkout。socket path 与 ownership 冲突可由当前 repository contracts 和 Go standard
-library source直接裁决；不需要引入新项目或版本。
-
-## 真实阻塞
-
-合同冲突已解除；产品实现仍未开始。N01 Agent lifecycle、command protocol/router、领域 handlers、
-`xnode` client transport 和用户可达 IPC flow 均未完成。
-
-## 下一步
-
-PM01 / N02-F01 `ListenUnixSocket(path)` 按本文件实现。Reviewer 不创建 PM/Worker、不写产品代码、
-不合并本 PR，也不关闭 Issue #605。
+N02-F01由PM01实现与集成，路径为`internal/node/ipc/common/**`；N01-F01消费已解析的Agent配置并调用listener。当前函数与调用见[目录](../catalog/README.md)。

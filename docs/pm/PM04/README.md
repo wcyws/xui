@@ -1,31 +1,120 @@
 # PM04 — Clients, Node Bindings & Repositories
 
-- 范围：29 Functions / 77 Points；tracking [#830](https://github.com/wcyws/xui/issues/830)。
-- 负责：`internal/controller/clients`、`internal/controller/httpapi/clients`、`internal/controller/store/clients`、`migrations/controller/clients`。
-- 不负责：Draft/Revision、Xray 编译、Traffic/Quota 保存和 Node enforcement。
+- 建议波次：Wave 2
+- 范围规模：29 个 Function ID / 77 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## Current
+## 文档责任与恢复入口
 
-- Active：无。
-- 最近交付：C02-F26 `HandleCreateClient(w,r)` 由 [#1059](https://github.com/wcyws/xui/pull/1059)
-  交付；accepted head `b6f660325457778f6a673e40058c317ea80a9233`，实现与 Worker lifecycle
-  证据见 [`workers/C02-F26.md`](workers/C02-F26.md)。生产 `POST /api/v1/clients` 精确调用
-  C09-F01 一次并通过统一 envelope 返回完整八字段持久化结果；直接依赖 C09-F01、C02-F02、C02-F03。
-- 最近交付：C09-F01 `CreateClient(ctx,input) -> GlobalClient` 由
-  [#1057](https://github.com/wcyws/xui/pull/1057) 合入；accepted head
-  `4aebce497e551ed671e7f8923f24eefb5667a368`，merge SHA
-  `74f24f8db0a785869167849441c7121039f7b10d`，实现与 Worker lifecycle 证据见
-  [`workers/C09-F01.md`](workers/C09-F01.md)。服务精确调用 C01-F11 一次并完整返回持久化结果；C02-F26
-  是后续独立 consumer，C20-F03 catalog edge 是非阻断文档漂移。
-- 最近交付：C02-F27 `HandleGetClient(w,r)` 由 [#1055](https://github.com/wcyws/xui/pull/1055) 合入；
-  accepted head `e7891a8d24e0f247c06d56bd587c05982d1561b4`，merge SHA
-  `17499d950d4e88c03fde1b29b41dc08120fd2a66`，实现与 Worker lifecycle 证据见
-  [`workers/C02-F27.md`](workers/C02-F27.md)。
-- 最近交付：C09-F11 `GetClient(clientID) -> GlobalClient` 由 [#1053](https://github.com/wcyws/xui/pull/1053) 合入；实现与 Worker lifecycle 证据见 [`workers/C09-F11.md`](workers/C09-F11.md)。服务只调用 C01-F12 一次，完整返回 `GlobalClient`，原样返回 provider error，并在成功时发出仅含 opaque `client_id` 的 `CLIENT_GET` debug event。
-- C09-F08 `ListNodeClients(nodeID)` 已由 [#846](https://github.com/wcyws/xui/pull/846) 合入；实现证据见 [`workers/C09-F08.md`](workers/C09-F08.md)。动态 lifecycle 必须 fresh 查询。
-- 已交付 provider：C01-F11、C01-F12、C01-F16、C01-F18 和 C09-F08。C09-F08 直接依赖 C01-F18/C01-F12，直接 consumer 为 C23-F09。
-- `NodeClientView` 只包含 `ClientID`、完整 `Binding` 和 `XrayUserStatIdentity`，不包含显示信息或凭据。先调用 C01-F18 一次，再按 provider 顺序逐项调用 C01-F12；失败不返回部分结果，不重试、缓存或 fallback。
-- 本领域已解除 client identity provider blocker；C02-F27 已接入 C09-F11 的生产 HTTP route/composition。
-  本次未自动启动 compiler maps、C23-F09 或 N05-F01。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-完成的 Session、SHA、测试流水和分支回收只查 Worker、Git 与 GitHub；历史 Review 不定义 current。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
+
+## 任务目标
+
+实现全局 Client、节点绑定及 Client Repository/REST adapters。
+
+## 边界
+
+**负责：**
+- `internal/controller/clients`
+- `internal/controller/httpapi/clients`
+- `internal/controller/store/clients`
+- `migrations/controller/clients`
+
+**不负责：**
+- Draft/Revision 生命周期
+- Xray JSON 编译
+- Traffic Policy/Quota 的保存、额度/到期/reset 生命周期
+- Node 本地配额执行
+
+## 输入与交付
+
+**主要输入：**
+- PM00 platform/store core
+- PM05 client identity field contract
+
+**主要交付：**
+- 实现全局 Client、节点绑定及 Client Repository/REST adapters。
+- Client Binding 只维护 ClientRef、Inbound 关联和 enabled 等非 Traffic 字段；quota/expiry/reset 的执行请求必须交给 PM10，PM04 不把这些字段写入 Draft。`C09-F09` 只构造 reset request DTO，不执行 reset。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Client/Binding Repository** — C01-F11, C01-F12, C01-F13, C01-F14, C01-F15, C01-F16, C01-F17, C01-F18, C01-F19, C01-F20
+2. **Client 与节点绑定服务** — C09-F01, C09-F02, C09-F03, C09-F04, C09-F05, C09-F06, C09-F07, C09-F08, C09-F09, C09-F10, C09-F11, C09-F12
+3. **Client REST adapters** — C02-F25, C02-F26, C02-F27, C02-F28, C02-F29, C02-F30, C02-F31
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C01 | 10 | C01-F11, C01-F12, C01-F13, C01-F14, C01-F15, C01-F16, C01-F17, C01-F18, C01-F19, C01-F20 |
+| C02 | 7 | C02-F25, C02-F26, C02-F27, C02-F28, C02-F29, C02-F30, C02-F31 |
+| C09 | 12 | C09-F01, C09-F02, C09-F03, C09-F04, C09-F05, C09-F06, C09-F07, C09-F08, C09-F09, C09-F10, C09-F11, C09-F12 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 platform/store core
+- PM05 client identity field contract
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Client/Node/Binding | `remnawave/panel` | 观察多节点 Client 关系 |
+| Client 字段与交互 | `MHSanaei/3x-ui` | 观察常用字段和管理交互 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `C01-F11` — `ClientRepo.Create(ctx, client)`
+2. `C01-F12` — `ClientRepo.Get(ctx, clientID)`
+3. `C09-F01` — `CreateClient(input)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- 一个全局 Client身份可绑定多个节点；Binding只负责 Client/Inbound关联与启用状态，用户 B总额度按全局 Client跨节点累计，不能复制为每节点独立额度。
+- PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。
+- 保存 Client/Binding不隐式改写节点运行配置；配置相关变更经中心持久化与明确 Push生效，运行限制同步由 PM10合同定义。
+
+## 当前状态
+
+本轮只修订领域文档；不把原“未启动/无能力”当作fresh实现或GitHub事实。恢复时按当前Function、Issue/PR、分支和代码核对，禁止从建议第一项自动重做已有能力。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM04/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。

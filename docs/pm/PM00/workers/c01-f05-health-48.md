@@ -1,7 +1,5 @@
 # C01-F05 — Controller DB Health(ctx)
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 - 任务：C01-F05 `Health(ctx)`
 - 目标：为后续 C00-F02 提供唯一的 Controller SQLite 健康检查 seam。
 - 包含的 Function IDs：仅 C01-F05。
@@ -13,14 +11,6 @@
 - GitHub PM issue / Worker issue：[#17](https://github.com/wcyws/xui/issues/17) / [#48](https://github.com/wcyws/xui/issues/48)。
 - 允许的临时变通和后续技术债：无。C00-F02 后续负责打开 DB、配置 WAL/busy timeout、调用 Health，并在失败时关闭 DB；不得复制 Health SQL。C00-F03 仅消费 C01-F01；C01-F02 必须在业务 Repository 前单独完成。
 - 不在本任务处理：C01-F02、C00-F02、C00-F03、DB lifecycle、领域 schema/migration/repository、重试、监控、Dashboard adapter、依赖变更。
-
-## Worker 状态
-
-- 状态：Accepted — Standards/Spec final review 0 findings
-- 分支：`codex/pm00-c01-f05-health-48`
-- Worker commits：`45a5aa56f86629a11cd8a0f0c58bb1714f8c7813`，finding 修正 `c71bbba582b19d20205ea8d5c9c93e38aed111e6`
-- PM commits：实现 `22757e4`，finding 修正 `01384d9`
-- PR：Ready [#49](https://github.com/wcyws/xui/pull/49)，不由 PM 合并
 
 ## 实现与边界
 

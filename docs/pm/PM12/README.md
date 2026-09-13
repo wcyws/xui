@@ -1,6 +1,19 @@
 # PM12 — Domain, Cloudflare & Certificate Autonomy
 
-- 范围：39 Functions / 109 Points；tracking [#1030](https://github.com/wcyws/xui/issues/1030)；Role/Worker 通用规则见 `routes/PM_INDEX.md` 与 `core/DELIVERY.md`。
+- 建议波次：Wave 4
+- 范围规模：39 个 Function ID / 109 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
+
+## 文档责任与恢复入口
+
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
+
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
 ## 任务目标
 
@@ -22,13 +35,103 @@
 - 通用 DNS 托管平台
 - 中转编排
 
-**协作：** 消费 PM00/PM01/PM02/PM03、PM17 draft、PM05/PM06 Xray 与 PM08 reload；主要向 PM01/PM09 及对应 Controller adapters 提供能力。精确调用边查 active catalog，Reference 查 `core/REFERENCES.md`。
+## 输入与交付
 
+**主要输入：**
+- PM00 platform/store core
+- PM01 node platform
+- PM02 node inventory
+- PM03 transport
+- PM17 draft binding
+- PM05/PM06 Xray contracts
+- PM08 Xray reload
+
+**主要交付：**
+- 实现域名、Cloudflare、证书 Profile/Repository、Node ACME 自治和 REST/IPC adapters。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Domain/Certificate Repository** — C01-F50, C01-F51, C01-F52, C01-F53, C01-F54, C01-F55, C01-F56
+2. **Controller Domain/Cloudflare/Certificate** — C21-F01, C21-F02, C21-F03, C21-F04, C21-F05, C21-F06, C21-F07, C21-F08, C21-F09, C21-F10, C21-F11, C21-F12, C21-F13, C21-F14
+3. **Node ACME 自治** — N09-F01, N09-F02, N09-F03, N09-F04, N09-F05, N09-F06, N09-F07
+4. **REST/IPC adapters** — C02-F46, C02-F47, C02-F48, C02-F65, C02-F66, C02-F67, C02-F68, C02-F69, C02-F70, N02-F13, N02-F14
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C01 | 7 | C01-F50, C01-F51, C01-F52, C01-F53, C01-F54, C01-F55, C01-F56 |
+| C02 | 9 | C02-F46, C02-F47, C02-F48, C02-F65, C02-F66, C02-F67, C02-F68, C02-F69, C02-F70 |
+| C21 | 14 | C21-F01, C21-F02, C21-F03, C21-F04, C21-F05, C21-F06, C21-F07, C21-F08, C21-F09, C21-F10, C21-F11, C21-F12, C21-F13, C21-F14 |
+| N02 | 2 | N02-F13, N02-F14 |
+| N09 | 7 | N09-F01, N09-F02, N09-F03, N09-F04, N09-F05, N09-F06, N09-F07 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 platform/store core
+- PM01 node platform
+- PM02 node inventory
+- PM03 transport
+- PM17 draft binding
+- PM05/PM06 Xray contracts
+- PM08 Xray reload
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Node ACME适配 | `acmesh-official/acme.sh` | N09现存适配入口、策略保存与renew/install/reload；固定commit见Reference Manifest |
+| ACME/DNS接口对照 | `go-acme/lego` | 签发、续签和错误分类，不据参考直接更换现存adapter |
+| 域名/证书产品流程 | `xeefei/X-Panel` | 交互步骤；保留 Node 自治 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `C01-F50` — `CloudflareRepo.CreateProvider(ctx, provider)`
+2. `N09-F01` — `InstallACMEClient()`
+3. `N09-F02` — `ApplyCertificatePolicy(policy)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- 中心持久保存证书策略并首次Push，Node自治签发/续签与重启恢复；Controller离线不停止已授权续签。
+- 证书更新引发reload/restart时继续施加PM10已知限制，不能重新启用额度停用用户；结果交给PM09观测。
+- Controller HTTPS证书来源已明确为显式PEM certificate/private-key文件，由PM00启动配置拥有；Node ACME不是其隐式provider，不再把该来源记作待用户裁决。
 
 ## 当前状态
 
-- Active task/Worker：无。
-- 稳定能力：N09-F06 由 PR #1032 交付；`ReloadXrayAfterRenew(ctx)` 一次消费 PM08 `RestartActive(ctx)` 并透传错误，尚未接入 N09-F03 或 composition root。
-- 依赖：已交付的 PM08 N04-F04 `RuntimeStatusProvider.RestartActive`。Controller HTTPS 仍只接受显式 PEM JSON/env 输入，不以本能力作为隐式来源。
-- Blocker/授权未完成债：无。
-- 下一项：启动前 fresh 核对 tracking、代码、Issue/PR/branch、依赖和路径冲突后再选择，不在 current 预选。
+Node ACME领域实现按fresh代码核对；Controller HTTPS来源已由PM00合同解决，不再是PM12待决或开工前置。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM12/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+
+## 证书私钥边界
+
+业务证书私钥由Node本地生成；Controller保存并下发证书策略，由Node签发、安装和续签。Controller HTTPS仍消费显式PEM文件，REALITY密钥中心生成属于另一配置功能，不能混同。

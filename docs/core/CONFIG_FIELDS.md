@@ -1,0 +1,162 @@
+# Xray 配置字段与计量口径
+
+本文件保留产品明确需要的字段细节，供PM05/06/10/11/16按需查询；产品边界和行为以[PRODUCT](PRODUCT.md)为准，函数合同见[当前目录](../catalog/README.md)。旧规划的角色、双槽、每节点用户额度、重复函数表和固定测试Gate已删除，不在此保留。
+
+字段须按Reference中实际目标Core版本核对；字段列表表示应支持的产品范围，不声称任意Core版本都可用。配置模型只返回值，中心保存由Draft/Client服务承担，编译不连接SSH。
+
+## 传输与安全分层
+
+P0传输为RAW、XHTTP、WebSocket、gRPC、Hysteria；不支持旧QUIC、mKCP、旧HTTP/2、HTTPUpgrade。VLESS Encryption属于协议配置，不属于stream security。TLS保留serverName、alpn、min/maxVersion、cipherSuites、allowInsecure、fingerprint、rejectUnknownSni、disableSystemRoot、sessionResumption、pinned cert、ECH和证书链等目标版本字段；REALITY密钥在中心生成，按正常Draft保存流程存储。
+
+### C14.1 XHTTP 字段覆盖要求
+
+P0 必须保留 3x-ui 当前模型中的现代字段，不得只实现 path/host：
+
+- `path`, `host`, `mode`: auto/packet-up/stream-up/stream-one
+- `xPaddingBytes`, `xPaddingObfsMode`, `xPaddingKey`, `xPaddingHeader`, `xPaddingPlacement`, `xPaddingMethod`
+- `sessionIDPlacement`, `sessionIDKey`, `sessionIDTable`, `sessionIDLength`
+- `seqPlacement`, `seqKey`, `uplinkDataPlacement`, `uplinkDataKey`
+- `scMaxEachPostBytes`, `scMinPostsIntervalMs`, `scMaxBufferedPosts`, `scStreamUpServerSecs`
+- `serverMaxHeaderBytes`, `uplinkHTTPMethod`, `headers`
+- `uplinkChunkSize`, `noGRPCHeader`
+- `xmux`: `maxConcurrency`, `maxConnections`, `cMaxReuseTimes`, `hMaxRequestTimes`, `hMaxReusableSecs`, `hKeepAlivePeriod`
+- outbound 侧支持目标 Xray 版本存在的 `downloadSettings`
+
+字段展示可分“常用/高级”，但保存、编译、导入和 Diff 不得丢字段。
+
+
+### C16.1 Sockopt 字段覆盖
+
+- `mark`
+- `tcpFastOpen`
+- `tproxy`: off/redirect/tproxy
+- `acceptProxyProtocol`
+- `domainStrategy`: AsIs、UseIP、UseIPv6v4、UseIPv6、UseIPv4v6、UseIPv4、ForceIP、ForceIPv6v4、ForceIPv6、ForceIPv4v6、ForceIPv4
+- `dialerProxy`
+- `tcpKeepAliveInterval`, `tcpKeepAliveIdle`
+- `tcpcongestion`: bbr/cubic/reno
+- `tcpWindowClamp`, `tcpMaxSeg`, `tcpUserTimeout`
+- `penetrate`, `V6Only`, `interface`, `tcpMptcp`
+- `addressPortStrategy`
+- `trustedXForwardedFor`
+- `customSockopt[]`: system/network/type/level/opt/value
+- `happyEyeballs`: `tryDelayMs`, `prioritizeIPv6`, `interleave`, `maxConcurrentTry`
+
+### C16.2 FinalMask 与 QUIC Params 字段覆盖
+
+TCP mask：`fragment`, `sudoku`, `header-custom`, `xmc`。
+
+UDP mask：`salamander`, `mkcp-legacy`, `header-custom`, `xdns`, `xicmp`, `noise`, `sudoku`, `realm`。
+
+QUIC Params：
+
+- `congestion`: reno/bbr/brutal/force-brutal
+- `bbrProfile`, `debug`
+- `brutalUp`, `brutalDown`
+- `udpHop.ports`, `udpHop.interval`
+- `initStreamReceiveWindow`, `maxStreamReceiveWindow`
+- `initConnectionReceiveWindow`, `maxConnectionReceiveWindow`
+- `maxIdleTimeout`, `keepAlivePeriod`
+- `disablePathMTUDiscovery`, `maxIncomingStreams`
+
+
+### C20.1 中转预设
+
+1. `vless_raw_reality`（默认）
+   - Protocol：VLESS
+   - Transport：RAW
+   - Security：REALITY
+   - 可选 flow：`xtls-rprx-vision`
+   - 适合低延迟、低开销、无需域名证书的国外节点链路。
+
+2. `vless_raw_encryption`
+   - Protocol：VLESS
+   - Transport：RAW
+   - Security：None
+   - VLESS Encryption：启用
+   - 用于追求更低配置成本；UI 明确显示其外观与 REALITY 不同。
+
+3. `hysteria2_tls`
+   - Protocol：Hysteria2
+   - Transport：Hysteria
+   - Security/TLS：按 Xray HY2 要求生成
+   - 支持 FinalMask、QUIC Params、UDP Hop。
+
+
+# 9. Xray 配置功能范围
+
+## 9.1 P0 入站协议
+
+### VLESS Inbound
+
+- `clients[]`: 全局客户端 UUID、email/tag、level、flow、encryption/link metadata。
+- 服务端 VLESS Encryption/Decryption 相关字段按目标 Xray 版本输出。
+- Transport：RAW、XHTTP、WebSocket、gRPC。
+- Security：None、TLS、REALITY；组合由能力矩阵限制。
+- 流量统计必须为每个客户端生成稳定的 user stat identity。
+
+### Hysteria2 Inbound
+
+- `protocol: hysteria`
+- `settings.version: 2`
+- `settings.users[]`: `auth`, `email` 等目标版本字段。
+- Transport 固定为 Hysteria Transport。
+- `hysteriaSettings`: version、auth、udpIdleTimeout、masquerade。
+- QUIC 调优统一进入 `finalmask.quicParams`。
+- 客户端变更允许受控重载 Xray。
+
+## 9.2 P0 出站协议
+
+### Freedom
+
+- `domainStrategy`
+- `redirect`
+- `userLevel`
+- `fragment`: packets/length/interval
+- `noises[]`: type/packet/delay
+- `proxyProtocol`
+- `finalRules`：保留字段能力，但不建设通用路由 UI。
+- Sockopt/Happy Eyeballs 适用于最终拨号。
+
+### VLESS Outbound
+
+- address、port、id、encryption、flow、level。
+- 支持 RAW/XHTTP/WS/gRPC。
+- 支持 TLS/REALITY。
+- 支持 Mux/XUDP、Sockopt、FinalMask。
+
+### Hysteria2 Outbound
+
+- settings.version=2、address、port。
+- Hysteria Transport auth、TLS、FinalMask、QUIC Params。
+
+### WireGuard / WARP
+
+- privateKey、addresses、peers、endpoint、publicKey、preSharedKey、reserved、MTU、workers 等目标 Xray 主流字段。
+- WARP 向导负责生成/导入 Cloudflare WARP 账户参数。
+- 可作为入站的默认出站，隐藏源站出口 IP。
+
+### SOCKS5 / HTTP
+
+- 服务器地址、端口、认证、用户 level。
+- HTTP 明确仅 TCP。
+
+### Blackhole
+
+- 用于显式阻断。
+
+## 9.3 不实现的 Xray 功能
+
+P0 不提供 VMess、Trojan、Shadowsocks、TUIC、mKCP、HTTPUpgrade、TUN、Tunnel/Dokodemo、复杂 Fallback、Reverse、通用 DNS/路由/Balancer、Observatory。
+
+Raw JSON Patch 可以保留未表单化字段，但这些字段不进入 P0 正式验收范围。
+
+---
+
+
+## 节点A与用户B的计量
+
+Xray原始增量：IU/ID为全部入站上传/下载增量，OU/OD为全部出站上传/下载增量。
+节点 A 按每节点配置支持 `max_in_out = MAX(IU + ID, OU + OD)`、`sum_in_out = IU + ID + OU + OD`、`outbound_only = OU + OD`。中心 UI 必填，初始默认 `sum_in_out`，下发 policy 必须显式携带；节点缺失或未知模式失败，不加 runtime fallback。UI显示所选模式，不把代理计数当作服务商账单。
+
+用户B累计该用户各节点唯一user统计身份的上传与下载；同一Core的email计数已跨入站聚合，不能按多份绑定重复相加。Relay内部service身份不再计普通用户B，终端用户只在入口认证点计入，节点两端A各自计量。节点A和用户B分别重置；离线继续服务与恢复补账按PRODUCT，不恢复入站第三层独立额度或每节点一份B。

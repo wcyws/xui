@@ -1,7 +1,5 @@
 # C05-F01 SSH Dial transport contract review
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
 - Reviewer Session: `019ff045-aae7-7182-9004-0736a642c18e`
 - GitHub: [Issue #181](https://github.com/wcyws/xui/issues/181)
 - Baseline: `main == origin/main == 1586796cd3728c2f5b1da2afbb0c590a2fec029c`
@@ -183,14 +181,3 @@ Rejected:
 - encrypted-key passphrase, agent, keyboard-interactive, auth fallback, SFTP/Run/bootstrap;
 - `v0.54.0` for this slice because it forces an unrelated `x/sys` v0.47.0 uplift while
   v0.53.0 already supplies the required API on Go 1.25 and matches current v0.46.0.
-
-## Catalog / blocker / next step
-
-Function ownership, points and call edges do not change, so catalogs, source planning,
-counts and hashes remain untouched. C05-F01 itself has no product/ownership blocker under
-this contract. The only next action is: Supervisor creates one PM03 Session; PM03 creates
-one C05-F01 Worker on one implementation branch/PR.
-
-C05-F02 remains blocked on the production Node endpoint/CredentialRef/host-key trust source
-and pool policy. C05-F04 remains blocked on C05-F02. Neither blocker may be hidden with a
-map, fake/no-op provider, insecure host-key default or code added to this first slice.

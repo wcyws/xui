@@ -108,62 +108,6 @@ repositories:
     default_branch: main
     latest_seen_commit: 01ac1ca58fd21705ec50932a9f2478d4a652d540
     latest_seen_at: '2026-08-04T02:21:17Z'
-- id: xboard
-  repository: cedar2025/Xboard
-  local_path: reference_projects/cedar2025__Xboard
-  classification:
-  - focused_product_reference
-  - node_status_reference
-  users:
-  - REVIEWER
-  - PM09
-  - PM16
-  reference_scope:
-  - node last-check timestamps and online/offline freshness
-  - node status aggregation for panel display
-  excluded_scope:
-  - subscription sales and billing behavior
-  - copying its node callback topology into XUI
-  clone_when: PM09 needs source-level confirmation for node freshness or dashboard status
-  pinned_ref: master
-  pinned_commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
-  license: null
-  checkout_status: not_cloned
-  last_verified: '2026-09-11'
-  verification:
-    verified_at: '2026-09-11'
-    archived: false
-    default_branch: master
-    latest_seen_commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
-    latest_seen_at: '2026-09-11'
-- id: 1panel
-  repository: 1Panel-dev/1Panel
-  local_path: reference_projects/1Panel-dev__1Panel
-  classification:
-  - focused_product_reference
-  - dashboard_status_reference
-  users:
-  - REVIEWER
-  - PM09
-  - PM16
-  reference_scope:
-  - real host status APIs and dashboard refresh behavior
-  - unavailable/error behavior when current observations cannot be loaded
-  excluded_scope:
-  - container, app-store and commercial panel features
-  - treating a single-host dashboard as XUI multi-node architecture
-  clone_when: PM09 or PM16 needs source-level confirmation for truthful dashboard status
-  pinned_ref: dev-v2
-  pinned_commit: 2fcfe56a30a1c30ff29be2666dc082f5c7c61291
-  license: null
-  checkout_status: not_cloned
-  last_verified: '2026-09-11'
-  verification:
-    verified_at: '2026-09-11'
-    archived: false
-    default_branch: dev-v2
-    latest_seen_commit: 2fcfe56a30a1c30ff29be2666dc082f5c7c61291
-    latest_seen_at: '2026-09-11'
 - id: x-panel
   repository: xeefei/X-Panel
   local_path: reference_projects/xeefei__X-Panel
@@ -223,7 +167,7 @@ repositories:
     latest_seen_at: '2026-01-18T22:07:49Z'
 - id: lego
   repository: go-acme/lego
-  local_path: reference_projects/go-acme__lego
+  local_path: reference_projects/lego-autonomy-20260912
   classification:
   - focused_authority_library
   users:
@@ -236,11 +180,12 @@ repositories:
   excluded_scope:
   - central controller replacing node certificate autonomy
   clone_when: certificate ACME or DNS provider functions enter implementation
-  pinned_ref: null
-  pinned_commit: null
+  pinned_ref: 30c97b159cd7c595b01fdddecec41507cc8f75e3
+  pinned_commit: 30c97b159cd7c595b01fdddecec41507cc8f75e3
   license: null
-  checkout_status: not_cloned
-  last_verified: null
+  checkout_status: checked_out_branch
+  checked_out_branch: main
+  last_verified: '2026-09-12'
   verification:
     verified_at: '2026-08-06'
     archived: false
@@ -249,7 +194,7 @@ repositories:
     latest_seen_at: '2026-08-03T10:16:16Z'
 - id: reinstall
   repository: bin456789/reinstall
-  local_path: reference_projects/bin456789__reinstall
+  local_path: reference_projects/reinstall-autonomy-20260912
   classification:
   - focused_implementation_reference
   users:
@@ -261,14 +206,59 @@ repositories:
   excluded_scope:
   - stateless one-shot workflow replacing XUI state tracking
   clone_when: DD or reinstall functions enter implementation
-  pinned_ref: null
-  pinned_commit: null
+  pinned_ref: 5c697ad66f686ced595a556bfc0691732e7db4fa
+  pinned_commit: 5c697ad66f686ced595a556bfc0691732e7db4fa
   license: null
-  checkout_status: not_cloned
-  last_verified: null
+  checkout_status: checked_out_branch
+  checked_out_branch: main
+  last_verified: '2026-09-12'
   verification:
     verified_at: '2026-08-06'
     archived: false
     default_branch: main
     latest_seen_commit: 27dd00c0784bc39fbc91f6fd6cfec500a4903bd4
     latest_seen_at: '2026-08-04T13:10:05Z'
+
+- id: xboard
+  repository: cedar2025/Xboard
+  local_path: reference_projects/xboard-20260912-4f48e61
+  classification: [user_requested_reference]
+  users: [REVIEWER, PM04, PM07, PM08, PM09, PM10, PM16]
+  reference_scope: ['cross-node user traffic accounting and availability; node traffic distinction']
+  excluded_scope: [commercial_billing, copying_transport_topology]
+  clone_when: user-requested systematic documentation review
+  pinned_ref: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+  pinned_commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+  license: null
+  checkout_status: checked_out_branch
+  checked_out_branch: master
+  last_verified: '2026-09-12'
+
+- id: 1panel
+  repository: 1Panel-dev/1Panel
+  local_path: reference_projects/1panel-20260912
+  classification: [user_requested_reference]
+  users: [REVIEWER, PM04, PM07, PM08, PM09, PM10, PM16]
+  reference_scope: ['node selection UI and config check/apply/result; system network monitoring limitations']
+  excluded_scope: [commercial_billing, copying_transport_topology]
+  clone_when: user-requested systematic documentation review
+  pinned_ref: v2.2.5
+  pinned_commit: e7ef35740ccd5ea026e091ee15168a2ba35ab923
+  license: null
+  checkout_status: checked_out_detached
+  last_verified: '2026-09-12'
+
+- id: acme-sh
+  repository: acmesh-official/acme.sh
+  local_path: reference_projects/acmesh-autonomy-20260912
+  classification: [node_certificate_adapter_reference]
+  users: [REVIEWER, PM12]
+  reference_scope: [certificate_policy_persistence, renew_install_reload]
+  excluded_scope: [controller_https_provider]
+  clone_when: verify existing N09 acme.sh adapter contract
+  pinned_ref: 181425b3c8373ca23c0664948b97edf5ed84e9c5
+  pinned_commit: 181425b3c8373ca23c0664948b97edf5ed84e9c5
+  license: null
+  checkout_status: checked_out_branch
+  checked_out_branch: master
+  last_verified: '2026-09-12'

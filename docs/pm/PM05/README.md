@@ -1,14 +1,116 @@
 # PM05 — Xray Domain & Protocol Model
 
-- 范围：29 Functions / 74 Points；tracking [#22](https://github.com/wcyws/xui/issues/22)。
-- 负责：`internal/xraymodel/ir`、`internal/xraymodel/inbound`、`internal/xraymodel/outbound`。
-- 不负责：Transport/Security 最终渲染、SSH/部署、Web 表单、Traffic/Binding 持久化和额度生命周期。
+- 建议波次：Wave 1
+- 范围规模：28 个 Function ID / 71 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## Current
+## 文档责任与恢复入口
 
-- Active task/Worker：无。C13-F05–F11 shared outbound carrier correction 已通过 PM fixed-head 验收，交付证据见 [`workers/outbound-typed-carrier-1087.md`](workers/outbound-typed-carrier-1087.md)。
-- `ResolvedInbound` 与 `InboundIR` 已携带 exact typed Sockopt/FinalMask/XMUX；VLESS/HY2 builder 原样深拷贝 mutable slices/pointers，不解析 source、不设默认、不改变既有 validation/error。该 provider seam 已可供 PM06/C17-F02 消费；C11-F04 与 C17-F02 本身未实现。
-- `ResolvedOutbound` 与 `OutboundIR` 已携带 VLESS Encryption/Flow 与 typed Sockopt/XMUX/Mux；C13-F05–F11 builders 原样传递并深拷贝 mutable carrier，missing encryption 明确失败且不默认。该 provider seam 可由原 PM06/C17-F03 chain rebase 后消费；C17-F03 本身未在此实现或验收。
-- 已完成能力、旧 lifecycle 和验证证据按需查 closed Worker 文件、Git 与 GitHub；本 README 不重复流水。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-完成的 lifecycle 与验证流水只查 Worker、Git 与 GitHub。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
+
+## 任务目标
+
+定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
+
+## 边界
+
+**负责：**
+- `internal/xraymodel/ir`
+- `internal/xraymodel/inbound`
+- `internal/xraymodel/outbound`
+
+**不负责：**
+- Transport/Security 最终渲染
+- SSH/部署
+- Web 表单
+- Traffic Policy/Binding 的保存、额度生命周期和 Node enforcement
+
+## 输入与交付
+
+**主要输入：**
+- PM00 common result/error contracts
+
+**主要交付：**
+- 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Neutral IR 与图校验** — C11-F01, C11-F02, C11-F03, C11-F04, C11-F05, C11-F06, C11-F07
+2. **Inbound 模型** — C12-F01, C12-F02, C12-F03, C12-F04, C12-F05, C12-F06, C12-F08, C12-F09, C12-F10
+3. **Outbound 与最小路由模型** — C13-F01, C13-F02, C13-F03, C13-F04, C13-F05, C13-F06, C13-F07, C13-F08, C13-F09, C13-F10, C13-F11, C13-F12
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C11 | 7 | C11-F01, C11-F02, C11-F03, C11-F04, C11-F05, C11-F06, C11-F07 |
+| C12 | 9 | C12-F01, C12-F02, C12-F03, C12-F04, C12-F05, C12-F06, C12-F08, C12-F09, C12-F10 |
+| C13 | 12 | C13-F01, C13-F02, C13-F03, C13-F04, C13-F05, C13-F06, C13-F07, C13-F08, C13-F09, C13-F10, C13-F11, C13-F12 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM00 common result/error contracts
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| 协议字段和默认值 | `XTLS/Xray-core` | 权威来源 |
+| 管理字段覆盖 | `MHSanaei/3x-ui` | 用于查漏；冲突时 Xray-core 优先 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `C11-F01` — `NormalizeDraft(draft)`
+2. `C11-F02` — `ResolveReferences(draft, clients, profiles)`
+3. `C11-F03` — `ValidateGraph(ir)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- IR表达中心保存的目标配置和稳定全局 Client身份，交给 PM06渲染；不携带 Node A/B Slot产品选择。
+- Traffic Policy引用只指向 PM10独立状态，不拥有额度/累计值，不把旧 Inbound独立额度重新引入为目标能力。
+- P0仅支持已明确的 Xray协议范围；core-neutral边界和官方 Core字段事实以 PRODUCT、ARCHITECTURE及 Reference为准。
+
+## 当前状态
+
+已交付NormalizeDraft、ResolveReferences、ValidateGraph与ComputeIRFingerprint基础；接口、错误和限制见 [Neutral IR任务](workers/neutral-ir-foundation.md)。BuildNodeIR及Inbound/Outbound builders、完整compiler输入仍须接通；不得把最小Neutral IR当作完整编译链。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM05/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [neutral-ir-foundation](workers/neutral-ir-foundation.md)

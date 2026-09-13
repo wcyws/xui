@@ -1,28 +1,35 @@
 ---
 name: xui-multi-agent-delivery
-description: Route XUI work into the repository's current Supervisor, Reviewer, PM, and Worker documentation without duplicating project rules.
+description: Coordinate XUI documentation and delivery through a lightweight Supervisor, a temporary Reviewer, domain PMs, and short function-level Workers. Use for repository intake, task routing, reference research, integration, and convergence.
 ---
 
 # XUI Multi-Agent Delivery
 
-This skill is a route, not a second rule set.
+This skill applies only to XUI. It is a navigation aid, not a second source of Role rules.
 
-## Start
+## Start and authority
 
-1. Read [`docs/README.md`](../../README.md).
-2. Follow its unique startup chain and the route for the assigned Role.
-3. Use only the current documents named by that route and fresh Session/Git/GitHub/code facts.
+Follow the unique startup chain in [`docs/README.md`](../../README.md#唯一启动链), including the current user requirements, dialogue index, archive index, assigned Role route, and Role-specific current documents. Query fresh Session/Git/GitHub/code facts before using dynamic state. Read historical sources only by the indexed conditions; never treat old planning, a handoff snapshot, or an earlier report as current authority.
 
-## Canonical responsibility
+Use the authority order in [`docs/README.md`](../../README.md#权威顺序). Product behavior belongs to [`PRODUCT.md`](../../core/PRODUCT.md); Role, model, reasoning, Session creation, concurrency, ownership, and completion rules belong to [`DELIVERY.md`](../../core/DELIVERY.md). GitHub lifecycle belongs to [`GITHUB.md`](../../core/GITHUB.md). Do not redefine their matrices or startup order here.
 
-- Role, Session, responsibility, concurrency, handoff, and document-maintenance rules:
-  [`docs/core/DELIVERY.md`](../../core/DELIVERY.md)
-- Supervisor-specific behavior: [`docs/routes/SUPERVISOR.md`](../../routes/SUPERVISOR.md)
-- Reviewer-specific behavior: [`docs/routes/REVIEWER.md`](../../routes/REVIEWER.md)
-- PM and Worker routing: [`docs/routes/PM_INDEX.md`](../../routes/PM_INDEX.md)
-- GitHub lifecycle: [`docs/core/GITHUB.md`](../../core/GITHUB.md)
-- Zcode public collaboration interface, only when current requirements say it is enabled:
-  [`docs/core/ZCODE_COLLABORATION.md`](../../core/ZCODE_COLLABORATION.md)
+An explicit user request for a comprehensive document review may expand the reading scope. Divide it into bounded batches or authorized auxiliary agents and record full-read coverage, findings, corrections, and remaining work; a Function-ID count alone does not prove a global document review.
 
-Do not recover project rules from this skill, old prompts, `source/`, `archive/`, or hidden session memory. When these
-links conflict, `docs/README.md` and the canonical documents it names control.
+## Role responsibilities
+
+- **Supervisor:** follow [`SUPERVISOR.md`](../../routes/SUPERVISOR.md). Preserve important user expressions and synchronize current requirements, reminder, status, and global navigation in the same turn. Manage Reviewer/PM lifecycle, receive short evidence, and check global closure. Do not manage Workers, implement, perform final code acceptance, repair, or merge product PRs. Monitor context quality and responsibility drift; use the canonical handoff sequence, including waiting for assigned PM returns and the successor's archival responsibility.
+- **Reviewer:** follow [`REVIEWER.md`](../../routes/REVIEWER.md). Read the material needed for the assigned cross-domain judgment, return evidence and exact owning paths, and exit. Default review is read-only; canonical edits require an explicit document-integration assignment and allowed paths. A document-curation responsibility does not grant additional write permission.
+- **PM:** follow [`PM_INDEX.md`](../../routes/PM_INDEX.md) and the assigned PM README. Own domain contracts, the sole Active Worker's startup/guidance/recovery/acceptance, integration, ordinary product PR merge and closure, domain current/history/index, and downstream handoff. Align ordinary interfaces directly with the corresponding PM; escalate ownership or product conflicts.
+- **Worker:** follow the PM's task file after the unique startup chain. Complete the assigned Function or smallest inseparable task within allowed code/document paths, record behavior and verification evidence, and return to the PM. Hand off any necessary out-of-scope document/index update to the PM with exact locations.
+
+All four Roles own document curation within their boundaries. Use [`DELIVERY.md`'s documentation responsibilities](../../core/DELIVERY.md#文档与完成责任) and [`archive/README.md`'s maintenance rules](../../archive/README.md#维护规则): retain useful current contracts, verification evidence and original user statements; delete invalid, obsolete, incorrect or redundant text, then repair its references and indexes. Do not merely label or archive obsolete instructions. Supervisor checks global consistency without absorbing domain curation.
+
+When creating a formal Role, include the complete [`DELIVERY.md` startup prompt requirements](../../core/DELIVERY.md#role-模型与-session-生命周期), especially document responsibilities, allowed paths, current-user environment, historical reading scope, and conflict escalation. Auxiliary agents assist only the parent's authorized scope; they are not formal Roles and do not replace visible Sessions or durable handoff.
+
+## Execution boundaries
+
+Read references for concrete questions and record the actual version, inspected files, observed behavior, and adopted/rejected ideas as required by [`REFERENCES.md`](../../core/REFERENCES.md). Missing or conflicting product meaning must be verified against current decisions and relevant references; unresolved key behavior goes through the Role chain to the user. Synchronize already-decided behavior before implementation.
+
+Apply the minimum-change, minimum-verification, and completion rules in [`USER_REQUIREMENTS.md`](../../user/USER_REQUIREMENTS.md#工作原则) and [`DELIVERY.md`](../../core/DELIVERY.md#分析修改与完成红线). Business-code deletion, including fallback or degraded behavior, requires the user's confirmation as specified in the current requirements; document cleanup is not authorization to delete product behavior.
+
+Respect a document-only task boundary. A completed review does not authorize new product work. Only when the user explicitly enables Zcode should its protocol be read and used; otherwise follow the Codex-only canonical Role rules.

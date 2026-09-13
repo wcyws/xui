@@ -1,15 +1,159 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
-- 范围：45 Functions / 131 Points；tracking [#715](https://github.com/wcyws/xui/issues/715)。
-- 负责：`internal/contracts/trafficpolicy`、Controller traffic store/API、Node traffic/quota/enforcement 与相关 state/migrations。
-- 不负责：Xray identity 生成、deployment Bundle 定义、telemetry 展示和 UI。
+- 建议波次：Wave 3
+- 范围规模：44 个 Function ID / 128 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## Current
+## 文档责任与恢复入口
 
-- Active task/Worker：无。N03-F23/N03-F24 full collection policy correction 已由 [#821](https://github.com/wcyws/xui/pull/821) 合入；N05-F01 未启动。
-- `TrafficCollectionPolicy` 必须含 `node_usage_mode` 与 client/inbound/outbound identity arrays；数组可空，字段非空且禁止重复、冲突和一对多。N03-F23 原子替换完整文档且不改 usage/counters；N03-F24 单次读取，missing/invalid/corrupt 直接失败，无 fallback。
-- 已交付 N05-F02/F03/F04/F05 与 N03-F12。N05-F01 仍等待 final-JSON-consistent identity/tag maps，以及 C23-F09 → N08-F04 的真实 build/apply 消费；不得用无关已完成 leaf 代替这些 blocker。
-- provider/consumer 链为 PM04/C09-F08 → PM10/C23-F09 → PM08/N08-F04 → PM10 policy store/read → N05-F01。fake/no-op/schema-only 交付不解除 blocker。
-- 下一项须结合 active catalog、真实 caller 和 fresh ownership 判断；历史 Review 不定义 current。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-完成的 lifecycle、精确测试与迁移流水只查 Worker、Git 与 GitHub。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
+
+## 任务目标
+
+实现中心全局Client B账本/限制、Node A独立额度、持久流量采集与本地enforcement。
+
+## 边界
+
+**负责：**
+- `internal/controller/traffic`
+- `internal/controller/httpapi/traffic`
+- `internal/controller/store/traffic`
+- `migrations/controller/traffic`
+- `internal/node/traffic`
+- `internal/node/quota`
+- `internal/node/ipc/traffic`
+- `internal/node/state/counters`
+- `internal/contracts/trafficpolicy`
+- `internal/node/state/trafficpolicy`
+- `internal/node/state/enforcement`
+- `migrations/node/traffic`
+
+**不负责：**
+- Dashboard 页面
+- Draft 配置修改
+- 以Controller持续在线作为本地服务的前置
+
+## 输入与交付
+
+**主要输入：**
+- PM01 node state core
+- PM04 client contract
+- PM08 Xray runtime control
+- PM09 snapshot/event contracts
+
+**主要交付：**
+- 实现中心全局Client B账本/限制、Node A独立额度、持久流量采集与本地enforcement。
+- 独立保存Node A与全局Client B策略/账本；setter 不调用 Draft 服务，`BuildTrafficPolicyBundle` 从独立策略状态生成部署文档。
+- 向 PM07 交付 `TrafficPolicyDocument`；PM07 将其作为 Bundle 的可选组成部分，PM08 Apply 后不得清零既有 usage。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Counter/Enforcement State** — N03-F10, N03-F11, N03-F12, N03-F13, N03-F14, N03-F15, N03-F16, N03-F17, N03-F23, N03-F24
+2. **Xray 流量采集** — N05-F01, N05-F02, N05-F03, N05-F04, N05-F05, N05-F06, N05-F07, N05-F08
+3. **配额/到期判定与本地执行** — N06-F01, N06-F02, N06-F03, N06-F04, N06-F05, N06-F06, N06-F07, N06-F08, N06-F09, N06-F10, N06-F11
+4. **Controller Traffic Policy/View** — C23-F01, C23-F03, C23-F04, C23-F05, C23-F06, C23-F08, C23-F09, C23-F10, C23-F11, C23-F12
+5. **Traffic adapters** — N02-F12, C02-F32, C02-F37, C02-F38, C02-F40
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C02 | 4 | C02-F32, C02-F37, C02-F38, C02-F40 |
+| C23 | 10 | C23-F01, C23-F03, C23-F04, C23-F05, C23-F06, C23-F08, C23-F09, C23-F10, C23-F11, C23-F12 |
+| N02 | 1 | N02-F12 |
+| N03 | 10 | N03-F10, N03-F11, N03-F12, N03-F13, N03-F14, N03-F15, N03-F16, N03-F17, N03-F23, N03-F24 |
+| N05 | 8 | N05-F01, N05-F02, N05-F03, N05-F04, N05-F05, N05-F06, N05-F07, N05-F08 |
+| N06 | 11 | N06-F01, N06-F02, N06-F03, N06-F04, N06-F05, N06-F06, N06-F07, N06-F08, N06-F09, N06-F10, N06-F11 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- PM01 node state core
+- PM04 client contract
+- PM08 Xray runtime control
+- PM09 snapshot/event contracts
+- PM07 Bundle contract（仅部署文档接入阶段）
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## 分阶段依赖说明
+
+- Counter Repository、stat name 解析和 delta 计算可以先独立实现。
+- 配额/到期执行接 PM08 的运行时控制。
+- Controller全局B账本与聚合视图再接PM09的Snapshot/Event DTO；PM09 未完成不阻塞前两段。
+- Controller Traffic Policy/Binding 使用自有 repository/migration；不得通过 PM17 `PatchDraft` 或 PM04 binding setter 间接保存。
+- `BuildTrafficPolicyBundle` 读取独立策略状态和 PM04 的只读 Node Client 视图，交给 PM07 deployment；不读取或修改 Draft。
+- `C23-F08` 是 Client traffic reset 的唯一副作用执行者；PM04 `C09-F09` 最多构造目标明确的 request DTO，不得直接 reset。
+## Reference 提示
+
+本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Stats 与运行时用户操作 | `XTLS/Xray-core` | 权威统计语义 |
+| 流量/到期展示 | `MHSanaei/3x-ui` | 观察产品字段 |
+| 中心对象关系 | `remnawave/panel` | 只参考映射；本地 enforcement 自行实现 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+1. `N03-F10` — `CounterRepo.Get(scope)`
+2. `N05-F02` — `ParseXrayStatName(name)`
+3. `N05-F03` — `ComputeDelta(lastRaw, currentRaw, bootChanged)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
+
+- 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
+- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。两者是新active合同，不宣称已有实现。
+- PM10拥有中心B账本、节点A/本地贡献、策略/到期/reset与enforcement；PM04只给身份/关联，PM09搬运观察，PM07/PM08负责策略传输/应用。旧Inbound独立额度与每节点独立B不作为当前需求。
+- 节点保留持久累计贡献，中心保留已入账进度，重复采集/重连不能重复计入；连接恢复后补齐用量、重新汇总B并同步限制。具体wire/schema由对应实现任务冻结，不为此另造通用协议。
+- 中心离线继续服务并执行本地A及最近下发B限制，接受延迟或离线期间可能超额，不要求实时全局硬限额；中心离线不能清账或解除已下发限制。
+- Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
+- `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
+
+## 当前状态
+
+除ParseXrayStatName、ComputeDelta、ComputeNodeUsage外，远端已交付持久counter读取、N03-F12/N05-F04原子累计/raw+boot写回与[独立cycle_delta修正](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md)；N03-F23/N03-F24 [完整collection policy存取](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers/n03-f23-n03-f24-full-collection-policy.md)也已交付。不能再把持久counter整体写成未实现。
+
+这些Node侧provider不等于全局B账本、采集调度或enforcement主链完成；N05-F01与真实build/apply消费须按现行单配置/全局B合同核对。reset离线迟报按 PRODUCT现行规则计入新周期；旧cycle字段的存在不自动满足该产品行为。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [n05-f02-parse-xray-stat-name](workers/n05-f02-parse-xray-stat-name.md)
+  - [n05-f03-compute-delta](workers/n05-f03-compute-delta.md)
+  - [n05-f05-compute-node-usage](workers/n05-f05-compute-node-usage.md)

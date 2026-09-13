@@ -1,103 +1,146 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
-本文件只保存 PM00 的领域边界和仍会消费的 current。Function、points 与调用边按需查询
-[`active_function_ownership.csv`](../../catalog/active_function_ownership.csv) 和
-[`active_call_edges.csv`](../../catalog/active_call_edges.csv)；已完成任务的细节在 `workers/`、GitHub 与 Git，
-其中旧启动提示和状态不再执行。
+- 建议波次：Wave 1
+- 范围规模：41 个 Function ID / 114 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## 负责
+## 文档责任与恢复入口
 
-- Controller 配置、构造、启动、HTTP/HTTPS 生命周期与命令入口；
-- shared result/error/task contracts、Task runtime 与 HTTP common；
-- Controller SQLite core、migration runner、transaction 与 task repository；
-- `cmd/xpanel-controller`、`internal/controller/app`、`internal/contracts/{result,errors,task}`、
-  `internal/controller/{tasks,httpapi/common,httpapi/tasks,store/core,store/tasks}` 及对应 migration。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-不负责领域 Repository/handler、Node runtime、Xray 模型或编译。领域 migration 由 owning PM 提供，PM00
-只维护唯一 runner 和 production composition。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
 
-## 协作
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
-- 上游无业务 PM 前置；下游 PM 消费 shared contracts、DB core、task 与 HTTP common。
-- production provider 缺失时必须真实返回 unavailable，不加 mock/no-op；共享 contract 只有一个 owner。
-- Reference 仅在具体问题需要时查 `remnawave/panel`，记录采用与拒绝，不做整库 intake。
+## 任务目标
 
-## Current
+建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。
 
-- C06-F08 `RetryTask(ctx, taskID)` was accepted by PM00 at code head `0b0e5da` via PR
-  [#1165](https://github.com/wcyws/xui/pull/1165), tracked by Issue [#1164](https://github.com/wcyws/xui/issues/1164)
-  and PM tracking [#17](https://github.com/wcyws/xui/issues/17). It preserves the failed Task while creating one
-  queued Task with only kind, nullable node ID, and opaque payload; the new Task can be handed to the existing C06-F03
-  registered-handler runner. Evidence: [`workers/C06-F08.md`](workers/C06-F08.md). PM00 has no Active Worker.
-- C28-F01 production adoption is accepted by PM00 at implementation head `b011851` in PR [#1156](https://github.com/wcyws/xui/pull/1156); PM00 staged the production SPA and passed the real `runController`/HTTP verification (migration current `2007`, 16-route HTTP startup, persisted ready response, clean cancellation). Issue [#1155](https://github.com/wcyws/xui/issues/1155), Worker evidence [`workers/C28-F01-production-composition.md`](workers/C28-F01-production-composition.md). The existing Snapshot migration is registered and production Dashboard composition now uses the real configured Node repository plus persisted SnapshotRepo; no product debt.
-- C02-F76 `HandleListTasks(w,r)` 已由 PM00 验收并通过 PR
-  [#1121](https://github.com/wcyws/xui/pull/1121) 交付：通用 `GET /api/v1/tasks?limit=N` 要求必填正整数
-  `limit`，消费 C28-F04，沿现有 Task wire/error 合同返回完整有序 Task，并闭合至真实 SQLite 的 production
-  composition。实现证据见 [`workers/C02-F76.md`](workers/C02-F76.md) 与 Issue
-  [#1120](https://github.com/wcyws/xui/issues/1120)。范围不含 Dashboard 专用 endpoint、UI、filters、
-  pagination token 或 Task lifecycle 支线；PM00 当前无 Active Worker。
-- C06-F09 `ListTasks(ctx, filter)` 已由 PM00 验收并随 PR
-  [#1112](https://github.com/wcyws/xui/pull/1112) 交付：service seam 把 exact `TaskFilter` 与 caller context
-  透传给 C01-F34 一次，并原样返回 provider 的完整有序结果和 error；实现证据见
-  [`workers/C06-F09.md`](workers/C06-F09.md) 与 Issue
-  [#1111](https://github.com/wcyws/xui/issues/1111)。范围不含 composition、HTTP/Web/dashboard、
-  limit/pagination、log/artifact/scheduler/cancel/retry，也未改变 C06-F10 constructor；PM00 当前无 Active Worker。
-- C01-F34 `TaskRepo.List(ctx, filter)` 已由 PM00 验收并通过 PR
-  [#1110](https://github.com/wcyws/xui/pull/1110) 交付：真实 SQLite read leaf 只接受 bounded
-  node/kind/status filter，按用户裁决固定 `updated_at DESC, id DESC`，完整返回持久化 Task。实现证据见
-  [`workers/C01-F34.md`](workers/C01-F34.md) 与 Issue
-  [#1109](https://github.com/wcyws/xui/issues/1109)。范围不含 service、composition、router、HTTP/Web、
-  migration、Task log/artifact/scheduler；PM00 当前无 Active Worker。
-- C02-F56 `HandleGetTask(w,r)` was accepted by PM00 and delivered via PR
-  [#1107](https://github.com/wcyws/xui/pull/1107): Issue
-  [#1106](https://github.com/wcyws/xui/issues/1106), branch `pm00/C02-F56-handle-get-task`, frozen contract in
-  [`workers/C02-F56.md`](workers/C02-F56.md). Implementation commit `6ad3f42` delivers production
-  `GET /api/v1/tasks/{id}`, the HTTP-only `success` → `succeeded` mapping, real Task read composition, and router
-  registration. No Task list/events/log/artifact/cancel/retry/scheduler work is included; unfinished debt is none.
-  PM00 currently has no Active Worker.
-- C06-F10 `GetTask(ctx, taskID)` 已由 PM 验收，记录在 Issue
-  [#1103](https://github.com/wcyws/xui/issues/1103)，PR [#1104](https://github.com/wcyws/xui/pull/1104)，branch
-  `pm00/C06-F10-get-task`，冻结合同见
-  [`workers/C06-F10.md`](workers/C06-F10.md)。本能力只通过窄接口读取 C01-F28 并完整返回持久 Task；不包含
-  HTTP/Web、状态映射、production composition、List/Log/Artifact/Cancel/Retry。
-- C06-F03 `RunTask(ctx, taskID)` 已由 PM 验收，记录在
-  [`workers/C06-F03.md`](workers/C06-F03.md)，Issue [#1100](https://github.com/wcyws/xui/issues/1100)，PR
-  [#1101](https://github.com/wcyws/xui/pull/1101)，branch `pm00/C06-F03-run-task`。范围仅闭合
-  `Get → running → registered Handler → success/failed`，不包含调度、取消、日志、artifact、HTTP/Web 或
-  production composition。
-- C06-F02 `RegisterHandler(kind, handler)` 已提供 process-local Task handler registry：重复 kind 明确失败并
-  保留原 handler，known/unknown lookup 为后续 C06-F03 提供最小 seam；实现证据见
-  [`workers/C06-F02.md`](workers/C06-F02.md) 与 PR
-  [#1098](https://github.com/wcyws/xui/pull/1098)。本能力不包含 runner/composition 或 Task 状态机，且未处理
-  catalog `success` 与 web `succeeded` 漂移。
-- C01-F29 `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)` 已提供 caller-owned SQLite 状态更新
-  leaf；关联 [#1068](https://github.com/wcyws/xui/issues/1068) 与 PR
-  [#1069](https://github.com/wcyws/xui/pull/1069)，实现证据见
-  [`workers/C01-F29.md`](workers/C01-F29.md)。本 leaf 原样持久化 caller-supplied status/phase/progress
-  并返回完整 Task，不定义 terminal literal 或状态机。
-- C01-F28 `TaskRepo.Get(ctx, taskID)` 已提供 caller-owned DB 上的单条只读 Task 查询：按 exact non-empty
-  ID 保真返回九个持久字段、nullable NodeID、opaque payload 与 RFC3339Nano 时间，missing 返回 typed
-  not-found 并保留 cause；不使用 transaction，不泄露 payload。实现证据见
-  [`workers/C01-F28.md`](workers/C01-F28.md) 与 [#1065](https://github.com/wcyws/xui/pull/1065)。
-- C06-F01 `CreateTask(kind, nodeID, payload)` 已提供最小 task creation service：校验 caller 输入，生成
-  一次 opaque ID，构造 queued 初态并恰好调用一次 C01-F27，完整返回持久化 Task；不包含 consumer、
-  runner、registry、HTTP 或 production composition。实现证据见
-  [`workers/C06-F01.md`](workers/C06-F01.md) 与 [#1063](https://github.com/wcyws/xui/pull/1063)。
-- C01-F27 `TaskRepo.Create(ctx, task)` 已提供最小 Task record、Controller migration
-  `2006/create_tasks` 与 caller-owned transaction Create leaf；direct consumer C06-F01 可使用 public seam，
-  但 runner/registry、HTTP、artifact/log 均不在该能力内。实现证据见
-  [`workers/C01-F27.md`](workers/C01-F27.md) 与 [#1061](https://github.com/wcyws/xui/pull/1061)。
-- C01-F03 `BackupControllerDB(dest)` 已提供打开中 WAL-mode Controller SQLite 的一致性快照，返回
-  C27-F01 打包所需的目标路径；不包含 Restore、HTTP、Task/artifact 或 schema。
-- Controller production migration composition test 已覆盖 Node migration 2005 与 `node_ssh_host_keys`；该测试
-  集成只确认既有 composition 结果，不改变 schema、provider 或 production code，也不代表 PM02 provider 或
-  C05-F02 已收口。
-- runnable Controller、持久 SecretCodec 输入、HTTP/HTTPS、embedded SPA、真实命令与关停链已合入；精确
-  行为只认 [`PRODUCT.md`](../../core/PRODUCT.md)、[`ARCHITECTURE.md`](../../core/ARCHITECTURE.md) 和代码。
-- 不从本文件选择下一 Function。恢复时先查 active catalog、tracking issue、main 和代码，再建立一个最小
-  Worker 任务；已完成 PR/commit/test 流水只去 GitHub、Git 或对应 `workers/` 文件查。
+## 边界
 
-## 完成责任
+**负责：**
+- `go.mod`
+- `cmd/xpanel-controller`
+- `internal/contracts/result`
+- `internal/contracts/errors`
+- `internal/contracts/task`
+- `internal/controller/app`
+- `internal/controller/tasks`
+- `internal/controller/httpapi/common`
+- `internal/controller/httpapi/tasks`
+- `internal/controller/store/core`
+- `internal/controller/store/tasks`
+- `migrations/controller/core`
+- `migrations/controller/tasks`
 
-PM00 验收自己的 Worker、合并普通产品 PR、维护本文件和 tracking。每次收口删除过时状态；只有已落实且
-仍值得追溯的证据才保留，禁止继续在本文件堆 PR、Session、hash 和测试流水。
+**不负责：**
+- 领域业务 Repository/handler
+- Node 运行时实现
+- Xray 语义与编译
+
+## 输入与交付
+
+**主要输入：** 当前产品和架构基线，无业务 PM 前置。
+
+**主要交付：**
+- 建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **Controller 启动与生命周期** — C00-F01, C00-F02, C00-F03, C00-F04, C00-F05, C00-F06, C00-F07, C00-F08
+2. **SQLite 与迁移核心** — C01-F01, C01-F02, C01-F03, C01-F04, C01-F05, C01-F27, C01-F28, C01-F29, C01-F30, C01-F31, C01-F32, C01-F33, C01-F34
+3. **Task Engine 与任务编排** — C06-F01, C06-F02, C06-F03, C06-F04, C06-F05, C06-F06, C06-F07, C06-F08, C06-F09, C06-F10
+4. **HTTP common 与 task adapters** — C02-F01, C02-F02, C02-F03, C02-F04, C02-F05, C02-F06, C02-F07, C02-F56, C02-F57, C02-F76
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C00 | 8 | C00-F01, C00-F02, C00-F03, C00-F04, C00-F05, C00-F06, C00-F07, C00-F08 |
+| C01 | 13 | C01-F01, C01-F02, C01-F03, C01-F04, C01-F05, C01-F27, C01-F28, C01-F29, C01-F30, C01-F31, C01-F32, C01-F33, C01-F34 |
+| C02 | 10 | C02-F01, C02-F02, C02-F03, C02-F04, C02-F05, C02-F06, C02-F07, C02-F56, C02-F57, C02-F76 |
+| C06 | 10 | C06-F01, C06-F02, C06-F03, C06-F04, C06-F05, C06-F06, C06-F07, C06-F08, C06-F09, C06-F10 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：** 无业务 PM 前置。
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Controller 状态与任务信息流 | `remnawave/panel` | 观察中心化节点管理对象和任务反馈；不采用其通信拓扑 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+0. `GO-SCAFFOLD` — 初始化 `go.mod`、三个 `cmd/` 入口目录和最小包树；不实现领域行为。
+1. `C00-F01` — `LoadControllerConfig(path, env)`
+2. `C01-F01` — `Migrate(ctx)`
+3. `C01-F02` — `WithTx(ctx, fn)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- 平台提供 caller-owned DB、唯一迁移 runner、Task 及 HTTP composition；领域配置持久化由 PM17、额度账本由 PM10负责，PM00不吸收领域规则。
+- Push/API 的接收或 Task 建立不等于节点已生效；Task 必须承载 PM07/PM08 返回的真实阶段与结果，最终结果通过真实 HTTP/IPC 链路交给 PM16。
+- Controller 离线不使节点服务退出；polling/telemetry 缺失或初始化失败不阻塞 HTTP/API/SPA，read side 明确 unavailable。
+
+## 当前状态
+
+已交付 runnable Controller/config/key/HTTPS/embed/HTTP composition、共享错误/结果与 SQLite 基础；有效启动合同见 [runnable contract](workers/controller-runnable-config-startup-contract-640.md)。远端已交付 Task repository、创建、handler registry、runner、读取/列表与 failed-task retry；通用 `GET /api/v1/tasks?limit=N`（C02-F76，必填正整数 limit）及详情已接真实持久化链。[RetryTask 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C06-F08.md)保留旧 failed Task，仅以原 kind、nullable node ID、opaque payload 创建新 queued Task；不据此推断调度、取消、日志或 artifact 已完成。
+
+[Dashboard production composition 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C28-F01-production-composition.md)确认 migration 2007 与 persisted Snapshot reader 已接入真实 Controller/HTTP。可信 Snapshot 缺失时仍为 unavailable；持续采集/polling是否闭合须按真实 provider另核。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [c00-f01-controller-config-644](workers/c00-f01-controller-config-644.md)
+  - [c00-f02-foreign-keys-correction-130](workers/c00-f02-foreign-keys-correction-130.md)
+  - [c00-f03-nodes-composition-140](workers/c00-f03-nodes-composition-140.md)
+  - [c00-f03-run-controller-migrations-78](workers/c00-f03-run-controller-migrations-78.md)
+  - [c00-f04-build-controller-172](workers/c00-f04-build-controller-172.md)
+  - [c00-f05-f06-embedded-command-652](workers/c00-f05-f06-embedded-command-652.md)
+  - [c00-f05-f06-start-controller-646](workers/c00-f05-f06-start-controller-646.md)
+  - [c00-f05-https-coordinator-650](workers/c00-f05-https-coordinator-650.md)
+  - [c00-f05-startup-preflight-648](workers/c00-f05-startup-preflight-648.md)
+  - [c01-f01-migrate-45](workers/c01-f01-migrate-45.md)
+  - [c01-f02-withtx-52](workers/c01-f02-withtx-52.md)
+  - [c01-f05-health-48](workers/c01-f05-health-48.md)
+  - [c02-f01-build-router-165](workers/c02-f01-build-router-165.md)
+  - [c02-f01-c00-f04-node-create-composition-320](workers/c02-f01-c00-f04-node-create-composition-320.md)
+  - [common-result-error](workers/common-result-error.md)
+  - [concrete-http-server-631](workers/concrete-http-server-631.md)
+  - [controller-runnable-config-startup-contract-640](workers/controller-runnable-config-startup-contract-640.md)
+  - [dashboard-summary-router-wiring-627](workers/dashboard-summary-router-wiring-627.md)
+  - [http-common-adapters](workers/http-common-adapters.md)
+  - [c00-f02-open-controller-db-50](c00-f02-open-controller-db-50.md)

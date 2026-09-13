@@ -5,6 +5,8 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 正式 Role/Session 与职责只认 [`DELIVERY.md`](DELIVERY.md)。Issue/PR 记录任务、Role、Session 和
 Function IDs；Subagent 不是正式 Role。
 
+仅当用户明确启用 Zcode 时才执行其协议；当前未启用。
+
 ## 层级映射
 
 - Wave：GitHub Milestone。

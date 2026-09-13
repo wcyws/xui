@@ -1,56 +1,26 @@
 # XUI 当前状态
 
-- GitHub：`wcyws/xui`
-- 当前阶段：Controller 已可运行；Node IPC、deployment、流量/配额与自治主链尚未整体闭环。
+更新时间：2026-09-13。本文件区分文档裁决与运行事实；Git/GitHub/Role状态使用前必须重新查询。
 
-本文件只保存当前工作锁、阶段、真实 blocker、下一步和仍会立即消费的能力摘要。Function 的完成记录由
-PM current、Issue/PR 和 Git 历史保存，不在这里重复。
+## 当前任务
 
-## 当前工作锁
+- 用户授权本任务专门完成全面文档处理，不启动产品开发或管理旧PM/Worker/Zcode。
+- 上一轮完成产品规格、18PM README与541个原目录函数合同的分批审查；本轮补齐各Role、current治理、PM/Worker和来源边界审查并直接修正文档。覆盖和剩余工作见[审查进度](REVIEW_PROGRESS.md)，不能将函数覆盖等同全部文档已审。
+- 默认 Supervisor/Reviewer/PM 为 `gpt-6-astra / medium`，Worker 为 `gpt-5.6-luna / max`；正式生命周期见[DELIVERY](DELIVERY.md)。
+- 最新产品裁决：中心持久化并显式Push、节点单运行配置；节点A独立、用户B跨节点。中心离线继续服务并执行已有本地限制，恢复补账与同步，接受可能超额。详见[PRODUCT](PRODUCT.md)。
 
-- 当前无 Active Reviewer、PM 或 Worker。PM00 `C06-F08 RetryTask(taskID)` 已由 PR #1165 合入并完整收口。
-  当前 Supervisor `01a094ab-ebae-7ef1-be48-8ef22e426a07` 在一次 Reviewer 与完整 PM/Worker 生命周期后已触发
-  主动上下文换届条件；其下一步只负责持久化本次 fresh 收口并创建、核验继任 Supervisor。继任者 fresh
-  接管并归档本 Supervisor 后，再从 fresh `origin/main` 创建唯一全局 Reviewer，不继承本轮历史候选。
-- `C01-F35/C01-F36` persisted Snapshot repository、`C28-F01` concrete persisted readiness reader 与
-  production migration/composition 已分别由 PR #1150、#1153、#1156 合入。真实 consumer 链现为
-  `C29-F01 → C02-F58 → C28-F01 → C01-F36 → Controller SQLite node_snapshots`，configured Nodes 来自
-  production Node repository。
+## 本地事实与完成边界
 
-## 当前 blocker 与下一步
+- 本轮本地代码基线 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，保留进入任务前已有未提交文档；没有据此声称远端最新。
+- 已有Controller启动/HTTP/HTTPS/嵌入SPA、存储、凭据及节点IPC等部分实现；完整SSH接入、单配置应用、全局计量及自治运行链仍需实现与集成验证。各项具体已交付合同由所属PM README承接，不能据旧百分比或历史锁恢复调度。
+- 文档修订不等于业务实现已修改、正式Role生命周期已核验或端到端测试已通过；本任务没有重验历史GitHub完成度。
 
-- 用户裁决的 Snapshot 状态合同已由 production 链采用：无配置节点或无可信、完整、fresh Snapshot 为
-  `unavailable`；完整 fresh 集合中任一 `offline/not_ready` 为 `not_ready`；只有完整 fresh 且全 ready 为
-  `ready`。C02-F58/C29-F01 wire 未改变，C06-F09/Task 未接回 summary。
-- 当前无已知产品 blocker。`C17-F05` 已交付固定 level 0 的 Xray user uplink/downlink、system
-  inbound/outbound uplink/downlink 与 top-level empty `stats`；`statsUserOnline` 和额外字段均未输出。
-  Function #1159 已关闭，PR #1160 从 final head `b55ee88f7cdb3a11352d65ec4f409a779cda2ef0` 合入为
-  `30f37a5a733ac99e104126cf54ddd324f29a7f28`，PM06/Worker、branch 和 worktree 已收口，无遗留债。
-- `C06-F08` 已保留原 failed Task，原样复制 `kind`、nullable `node_id` 与 opaque `payload`，通过既有
-  C06-F01/C01-F27 创建新的 queued Task；不自动 Run、不复制旧执行态或新增 wire 字段。Function #1164
-  closed；PR #1165 从 final head `9483949325902e4c7a5afb6afbaee31f54182388` 合入为
-  `f105f392bda332fd1229c5aac33d5dd79f7182fc`；PM00/Worker、branch 和 Worker worktree 已收口，无遗留债。
-- Reviewer 同轮发现 C07-F03 catalog、PM05 C17-F02 current、PM13 C29-F13 current 与 NodeIR milestone 注释存在
-  fresh 漂移；这些不阻塞 C17-F05，不得让本 Worker 顺带修复，后续由 owning Role 单独收敛。
-- Zcode 四执行态 fresh 均为 0；Reserve #291 仍需包括 `C17-F01` 在内的完整 compiler/final output 验收后才
-  可能解锁。本次 Function 收口结论为 `none(queues are empty; C06-F08 does not unlock Reserve #291)`。
+## 下一步
 
-## 当前能力摘要
+当前 Supervisor 为 `01a09821-6930-72f2-a5d8-9f81ae36058a`，用户于 2026-09-13 指定接替 root 的中断任务。实际 Linux 用户 `capi`，使用自身 HOME/CODEX_HOME 与认证，`gpt-6-astra / medium`、assigned `/work/xui`、完全访问、approval never、sudo 可用。root 前任 `01a09617-d2f8-7d01-ad41-2b302b12d828` 为 systemError，原任务及工作区保留；任务列表未见活动 XUI PM/Worker。更早前任的归档事实只作历史。
 
-- Controller：真实 SQLite、WAL-mode 一致性备份、Repository、持久 SSH host-key trust、authenticated SSH
-  connection pool、节点列表与 SSH 测试 API、SFTP 上传/下载、实时命令输出、Debian 系统信息、Bootstrap
-  environment/layout/state providers、HTTP/API/SPA、HTTP/HTTPS lifecycle 和 embedded production SPA；一键
-  Bootstrap 编排尚未闭环。
-- Task read chain：持久 Task create/get/status/list、通用 `GET /api/v1/tasks/{id}` 与
-  `GET /api/v1/tasks?limit=N` 已闭合并保留完整九字段；独立 `/tasks` production Web consumer 已交付。
-- Node：state DB/meta、Bundle inspect/validation/extraction、基础 IPC leaves、Xray
-  stop/restart/status/boot-id/log/stats leaves；可重复生成 Linux `amd64`/`arm64` `xnode` 产物及 SHA-256
-  manifest，但尚无 `xnode-agent` command、完整 Release、Agent runtime 或 deployment 主链。
-- active catalog：545 Functions / 1607 points；完成数只在下次 fresh 全局核验后更新。
-- Zcode 已启用且异步：Codex 主线不等待；动态队列只 fresh 查询。
+两项产品裁决已采用并收敛交接/进度残留：迟报按中心收到时间入新周期；SSH 首次自动记录，密钥或地址变化需 UI 确认。文档集成已提交至 [PR #1168](https://github.com/wcyws/xui/pull/1168)，正文引用、catalog 与纯文档边界核对通过；PR 的合并状态以 live GitHub 为准。保全情况：前任原始 212 项备份保留，本次接管 214 项状态及文件另存于 `/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`；本地 main 落后 fresh origin/main `9d1e38cf58e9fd40337b530a104032c1f7230cef` 1139 个提交，保持工作树与 main 不被覆盖。集成已保留远端有效交付证据，不恢复旧规划或 Role/Zcode 指令。唯一分支为 `codex/docs-1167-canonical-integration`，提交/合并与工作区保留条件见 [Issue #1167](https://github.com/wcyws/xui/issues/1167) 和 PR #1168。确认合并后本专门文档任务收口；产品开发仍需用户明确恢复，不据此文档任务自动派遣。
 
-## 维护规则
+无效旧状态、重复快照和过时指令直接删除；有效证据按[索引](../archive/README.md)查询，不恢复旧任务进行时。
 
-更新状态时先删除已经不再消费的流水和重复描述，再写当前变化。已落实且仍需追溯的详细证据留在 PM、
-Issue/PR、Git 或必要 archive；完全作废且无追溯价值的内容直接删除。具体责任见
-[`DELIVERY.md`](DELIVERY.md#文档责任)。
+本次集成补回远端4项有效Function及相关交付证据；当前目录534函数/1571点/788边。Task、Snapshot、PATCH、counter和Web已有能力由各PM README的固定SHA证据承接，不把旧本地代码基线当远端状态。

@@ -1,7 +1,5 @@
 # Worker — HTTP-COMMON-ADAPTERS
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 - PM：PM00
 - 任务名：`HTTP-COMMON-ADAPTERS`
 - GitHub Worker issue：#23 — `[PM00][C02-F02/C02-F03/C02-F04] HTTP common adapters`
@@ -84,7 +82,3 @@ func makeHandler() http.Handler {
 - 技术债/待后续：
   1. wire envelope 目前是约定（`ok`/`request_id`/`data`/`error`），未在 OpenAPI/JSON Schema 固化；待 router/handler 落地后统一文档。
   2. `codeOf` 对未知 domain code 一律 `INTERNAL_ERROR`；若未来需要把领域私有 code 透传成 wire code，再在 `error.go` 的映射表显式扩展（仍是单点）。
-
-## 完成后
-
-实现、测试、文档、PR 修复完成且 PM00 fresh verification 通过后暂停，等待正式 Reviewer 复审与后续合并决定。不自行合并，不启动 PM00 下一任务。

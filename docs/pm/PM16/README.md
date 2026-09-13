@@ -1,23 +1,143 @@
 # PM16 — Web Application & Operations UI
 
-- 范围：16 Functions / 38 Points；tracking [#5](https://github.com/wcyws/xui/issues/5)；Wave 1 建壳，后续按真实 API 分阶段实现。
-- 负责：`web/` SPA、API client 和各功能页面。
-- 不负责：后端业务规则、Xray JSON 拼装、用 mock 冒充 production 状态。
+- 建议波次：Wave 1 建立前端壳；Wave 3–5 分阶段实现页面
+- 范围规模：17 个 Function ID / 40 Function Points
+- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
-## Current
+## 文档责任与恢复入口
 
-- Active task/Worker：无。
-- 已完成：C29-F17 `TasksPage()` 由 [PR #1140](https://github.com/wcyws/xui/pull/1140) 交付独立
-  `/tasks` production consumer，固定消费 PM00 `C02-F76` 的 `GET /api/v1/tasks?limit=20` 九字段 wire；列表、
-  完整详情、loading/error 与刷新恢复均不使用 mock fallback、假分页或派生 Task 语义。C29-F02
-  `NodesPage()` persisted-node-list production consumer 已由 [PR #1009](https://github.com/wcyws/xui/pull/1009)
-  交付；C29-F13 由 [PR #1095](https://github.com/wcyws/xui/pull/1095) 交付 production `SystemPage` 的
-  persisted Node 显式选择与 available-kernel 只读展示，含只读 Refresh、loading/empty/error 状态；使用
-  同源 REST，无 mock fallback 或操作按钮。
-- production `ApiProvider` 默认使用同源 REST；Dashboard 只消费真实 summary readiness/provenance/freshness。其他尚无 provider 的方法明确返回 unavailable；mock 仅可显式注入 dev/test/demo。
-- production build 将 `web/dist` 编译期嵌入 `xpanel-controller`，运行时不读取外置 dist。Deployments 保留
-  既有 rich Task 只读 UI，但其 production rich Task provider 仍 unavailable；C29-F17 不重解释该页面语义。
-- 节点卡、总体流量及其他操作页面等待各自真实 API；C29-F10 只完成 Deployments 只读 task-history 子集，
-  C29-F17 已实现通用独立 Tasks 页面。没有真实合同前不恢复 production mock，也不静态指定后续 Function。
+按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
 
-完成的 Session、SHA、测试矩阵、依赖审计和分支回收只查 Worker、Git 与 GitHub；它们不进入 PM current。
+- PM 维护本 README 的领域合同、能力/阻塞、Worker 状态、接口交接和历史索引；创建 Worker 时明确允许文档路径及文档责任，验收时补齐 Worker 无权修改的领域索引与迁移。
+- Worker 更新自己的任务文件、实际修改链路、Function Issue/PR 和最小验证证据；跨 ownership 的文档缺口给 PM 精确位置，不擅改全局 canonical。
+- 完成前同时检查业务、接口、调用/数据流、current 与历史索引。普通产品 PR 的验收/返修/合并/收口由 integrating PM 完成，Supervisor 只核对高层生命周期。
+
+[函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
+
+## 任务目标
+
+Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
+
+实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
+
+## 边界
+
+**负责：**
+- `web`
+- `web/src/app`
+- `web/src/api`
+- `web/src/pages/TasksPage.tsx`
+- `web/src/features/dashboard`
+- `web/src/features/nodes`
+- `web/src/features/xray`
+- `web/src/features/clients`
+- `web/src/features/templates`
+- `web/src/features/export`
+- `web/src/features/deployments`
+- `web/src/features/statistics`
+- `web/src/features/certificates`
+- `web/src/features/system`
+- `web/src/features/dd`
+
+**不负责：**
+- 自行生成 Xray JSON
+- 后端领域规则
+- 持久化和 SSH 实现
+
+## 输入与交付
+
+**主要输入：**
+- Foundation（历史阶段）：无后端前置，以隔离 mock fixture 建立 SPA shell、路由和 API client 约定；
+  production path 已移除 mock fallback。
+- 里程碑 A：PM00 HTTP conventions、PM02 Node API、PM17 Draft API、PM06 validation DTO、PM09 Dashboard DTO。
+- 里程碑 B：PM04 Client API、PM15 Template/Export API。
+- 里程碑 C：PM07 Deployment、PM10 Traffic、PM12 Certificate、PM13 System、PM14 Recovery API。
+
+**主要交付：**
+- 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
+- 自有路径中的接口、实现、迁移和必要验证说明。
+- 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
+
+## 开发分段
+
+1. **里程碑 A：SPA 壳、Dashboard、Node 与 Xray 配置** — C29-F01, C29-F02, C29-F03, C29-F04, C29-F05, C29-F06, C29-F07, C29-F16
+2. **里程碑 B：Client、Template 与 Export** — C29-F08, C29-F09, C29-F15
+3. **里程碑 C：Deployment、Statistics、Certificate、System、DD** — C29-F10, C29-F11, C29-F12, C29-F13, C29-F14, C29-F17
+
+这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
+
+## Function 索引
+
+| 模块 | 数量 | Function IDs |
+|---|---:|---|
+| C29 | 17 | C29-F01, C29-F02, C29-F03, C29-F04, C29-F05, C29-F06, C29-F07, C29-F08, C29-F09, C29-F10, C29-F11, C29-F12, C29-F13, C29-F14, C29-F15, C29-F16, C29-F17 |
+
+详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
+
+## 协作关系
+
+**实现依赖：**
+- Foundation（历史阶段）：无；mock 仅限显式 dev/test/demo fixture，不进入 production provider。
+- 里程碑 A：PM00、PM02、PM17、PM06、PM09。
+- 里程碑 B：PM04、PM15。
+- 里程碑 C：PM07、PM10、PM12、PM13、PM14。
+
+直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
+
+跨 PM 接口优先用小型 type/interface/DTO/command 说明解决；Reviewer 只在边界冲突或全局重新划分时介入，不作为日常审批人。
+
+## Reference 提示
+
+本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+
+| 功能问题 | 项目 | 参考内容 |
+|---|---|---|
+| Dashboard/Node 信息架构 | `remnawave/panel` | 节点列表、详情和状态聚合 |
+| Xray/Client/Export UI | `MHSanaei/3x-ui` | 字段表单、round-trip、客户端和链接 |
+| Xray 字段事实 | `XTLS/Xray-core` | 只在字段语义不明确时查询 |
+| Relay/Certificate 产品流程 | `xeefei/X-Panel` | 只用于对应 Operations 页面 |
+
+只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+
+## 建议起步
+
+0. `WEB-SCAFFOLD` — 历史完成：建立 React/TypeScript/Vite、路由、API client 边界和隔离 fixture；
+   production provider 不使用 mock。本项不占用 Function ID。
+1. `C29-F01` — `DashboardPage()`
+2. `C29-F02` — `NodesPage()`
+3. `C29-F04` — `NodeXrayEditor(nodeID)`
+
+建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+
+## 完成定义
+
+- 本范围的用户可见能力和核心内部能力已连通。
+- 下游需要的接口和示例已经交接。
+- 关键路径有足以证明行为的编译、单元或最小集成验证。
+- 未把相邻 PM 的业务逻辑吸收到本范围。
+- 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
+- 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
+
+## 当前领域合同（2026-09-12）
+
+- UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
+- 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。
+- 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
+
+## 当前状态
+
+已交付SPA壳、production REST provider、Dashboard readiness/provenance consumer及生产build artifact；远端另有[C29-F02 NodesPage](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM16/workers/c29-f02-nodes-page.md)、[C29-F13 SystemPage](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM16/workers/c29-f13-system-page.md)和[C29-F17 TasksPage](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM16/workers/c29-f17-tasks-page.md)。独立`/tasks`固定消费`GET /api/v1/tasks?limit=20`九字段wire，展示真实列表/详情及loading/error/刷新恢复；不解释opaque kind/payload或发明logs/phases。
+
+Deployments既有rich Task只读UI的production provider仍unavailable，不能与已接通的通用Tasks页面混为一谈。完整配置保存/Push、配额及其他操作页面须消费现行真实合同；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+
+本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+
+## 接口与任务证据
+
+远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM16/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+
+  - [dashboard-rest-consumer-629](workers/dashboard-rest-consumer-629.md)
+  - [web-production-artifact-656](workers/web-production-artifact-656.md)

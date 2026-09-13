@@ -1,32 +1,10 @@
 # Wave 2 下一切片复核：N03-F05（2026-08-08）
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
 ## 结论
 
 从 `main` `95db5298f1b5d26a83bf3920f9408f284d5ef8d2` 唯一启动 PM01 `N03-F05 SetMeta(key, value)`，2 points。只实现一个 Function，不合并 `N03-F03`、`N00-F01` 修复、任何 N03 Slot Repository 或相邻 N08 Function。
 
 该切片复用已合入的 `OpenStateDB`、`MigrateStateDB`、`node_meta` schema 与 `MetaRepository.GetMeta`，补齐最小通用写入 provider。它本身**不等于**生产生命周期已经写入 `node.id`；完成后仍须重新验收既有 `N00-F01 InitNode(config)` 的原始契约欠账，才能使已合入的 `N08-F02` 获得生产 happy path。
-
-## 现场基线
-
-- 环境：Linux `devbox`，`uid=0(root)`，完全文件系统访问；Go `1.25.0 linux/amd64`。
-- `git fetch --prune origin` 后，当前 HEAD、`main` 与 `origin/main` 均为 `95db5298f1b5d26a83bf3920f9408f284d5ef8d2`；Reviewer 开始时 detached worktree 干净。
-- GitHub `wcyws/xui`：无活动产品 PR；仅 PR #14/#15/#47 三个 Dependabot Web 依赖 PR。Open issues 只有 PM tracking #5/#7/#17/#21/#22/#38/#41；远端产品分支只有 `main`，另有三个 Dependabot Web 分支。
-- fresh `go vet ./...` 与 `go test -count=1 ./...` 全部通过；16 个有测试/代码的 Go package 通过，`migrations/controller/core` 与 `migrations/node/core` 无测试文件。
-
-## 候选比较
-
-| 候选 | 当前真实就绪度 | 主链/调用杠杆 | 冲突或伪完成风险 | 裁决 |
-|---|---|---|---|---|
-| PM01 `N03-F05 SetMeta` (2) | `node_meta`、DB lifecycle、migration、同仓 `GetMeta` 已存在 | 是 `N00-F01` 补齐 `node.id` producer 的最小 persistence 前置；也保留原 catalog 的 PM12 caller | 仅 PM01 state core；无新依赖 | **唯一选择** |
-| PM01 `N03-F03 WithStateTx` (2) | 技术上可实现 | 唯一 caller 是尚无 policy DTO/schema 的 `N08-F04` | 会先得到无人消费的事务 helper | 暂缓 |
-| PM08 N03 Slot Repository | schema、`CoreSlot`/`SlotPair`、初始 A/B 与 active invariant 均未冻结 | 后续支撑 N07 Slot 链 | 此时实现会发明领域 contract | 阻塞 |
-| PM08 N08-F01/F03/F04/F05/F06/F07/F08 | `N08-F02` 已合入，但其余各自依赖 archive/layout、policy schema、N07 staging/switch 或 deployment record | 最终汇入 `N02-F09` | `N02-F09` 尚未实现；按相邻关系续做会越过真实 provider | 暂缓/阻塞 |
-| PM03 `C05-F01 Dial` (3) | PM02 `AuthMaterial` 已存在 | SSH trunk 杠杆高，后续扇出 Run/SFTP/Bootstrap | endpoint、host-key、keepalive、connection ownership 尚未冻结；需新增 SSH 依赖并触碰 `go.mod/go.sum`；单做 Dial 仍不能完成 TestNodeSSH | 暂缓 |
-| PM06 `C14-F01 CreateTransport` (3) | 路径隔离，但当前只有最小 IR | 是未来 compiler surface | 无真实 producer/consumer；Xray transport 默认物化策略尚需 Reference 裁决 | 暂缓 |
-| PM06 `C17-F04 CompileMinimalRouting` (4，调用图额外候选) | 当前 IR 字段比 C14 更接近可用 | 靠近最终 JSON | 完整 NodeIR producer 与 `C17-F01` consumer 均缺失 | 拒绝空转 |
-| PM00 `C00-F03 RunControllerMigrations` (3) | runner 已有 | Controller composition root | `migrations/controller` 仍只有 core metadata，无真实领域 migration provider，也无 Controller entrypoint；空列表属于伪完成 | 阻塞 |
 
 ## `node.id` 生产责任裁决
 
@@ -88,7 +66,3 @@
 - `C07-F06` 仍等待 PM03 SSH RunStream 与远端 `xnode init --json` seam。
 - active call edges 目前只记录 `N09-F05 -> N03-F05`，未记录原始 `N00-F01` 对 state/meta 的生产依赖；本 Reviewer 不在实现前猜改 catalog。待 `N00-F01` contract completion 冻结时，由 Reviewer/PM 对真实调用边作最小同步。
 - PM01 README 的 PR #62 状态文字已落后于 `main`，但不影响本次 Function 选择；本 Reviewer 不制造无关状态 churn，后续 PM01 接手时按真实 main 修正自己的领域状态。
-
-## PM kickoff 要点
-
-正式 PM01 使用 `gpt-5.6-sol` / medium、完全访问的独立 task，从不早于 `95db5298` 的 `main` 启动；只创建一个 `gpt-5.6-luna` / max 正式 Worker。PM 先建立 `N03-F05` Worker issue 并关联 tracking #21，冻结上述 generic repository contract，再执行 RED/GREEN、双轴 review、fresh gates 与 Ready PR；不得 merge、不得启动 `N00-F01` 修复或下一 Function。

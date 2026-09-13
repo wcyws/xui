@@ -1,15 +1,5 @@
 # PM00 Worker — concrete net/http lifecycle server (#631)
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
-## Task identity
-
-- PM tracking: [#17](https://github.com/wcyws/xui/issues/17)
-- Worker Issue: [#631](https://github.com/wcyws/xui/issues/631)
-- Baseline: `3cdac276e46286b8f0991523369433d59cab60e7`
-- Branch: `codex/pm00-concrete-http-server-631`
-- Function scope: C00-F05/C00-F06 concrete HTTP lifecycle prerequisite only; neither catalog Function is claimed complete.
-
 ## Goal and frozen conclusion
 
 Implement the smallest real `net/http` server satisfying the existing
@@ -20,7 +10,7 @@ removes the old need for an external cancel/wait handle without expanding the
 interface or adding Controller lifecycle state.
 
 A separate stateful `StartController`/`ShutdownController` is not part of this
-slice. A future process will own the signal context; canceling that context will
+slice. The process owns the signal context; canceling that context will
 drive the blocking concrete `Start` call to completion.
 
 ## Exact signatures and behavior
@@ -47,14 +37,6 @@ func (*NetHTTPServer) Start(context.Context, http.Handler) error
 - No retry, daemon manager, mutex, multi-start state machine, readiness
   framework, exported config item, or interface expansion.
 
-## Exact allowed paths
-
-- `internal/controller/app/http_server.go` (new)
-- `internal/controller/app/http_server_test.go` (new)
-- this Worker note
-- `docs/pm/PM00/README.md` is PM-owned and may only be synchronized for the
-  Worker handoff; Worker should otherwise leave it unchanged.
-
 ## Minimum proof
 
 One focused real-listener smoke through the existing `BuildRouter` must prove:
@@ -74,22 +56,6 @@ gofmt -l <touched Go files>
 git diff --check
 exact allowed-path audit
 ```
-
-## Real cmd boundary
-
-Do not add `cmd/xpanel-controller`. Current main has no product listen
-address/port decision, no `LoadControllerConfig` or SecretCodec key source, and
-no concrete SPA provider: `web/dist` is gitignored and absent. DB open,
-migrations, SecretCodec construction, router wiring, and truthful Dashboard 503
-already exist, but the missing inputs prevent an honest user-reachable process.
-
-## Out of scope / stop conditions
-
-Stop and return to PM00 if implementation requires a config/default port,
-`StartController`/stateful `ShutdownController`, interface expansion, mutex or
-state machine, polling/telemetry/SummaryReader provider, fake/no-op dependency,
-Web/embed/filesystem work, another route/DTO, N02, PM06, N08-F03, or any
-protected global path.
 
 ## Completion handoff
 

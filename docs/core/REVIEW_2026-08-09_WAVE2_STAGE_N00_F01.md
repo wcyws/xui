@@ -1,33 +1,10 @@
 # Wave 2 下一切片复核：N00-F01 合同补正（2026-08-09）
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
 ## 结论
 
 从不早于 `main` `46d348f064fc24ff32bd69ae97c874aa77e0a9bd` 的干净基线，唯一启动 PM01 既有 `N00-F01 InitNode(config)` 合同补正。该 Function 已随 PR #31 计入完成，本切片不新增 Function ID、不重复增加 1 个完成 Function，也不重复增加 3 points；只把原始合同仍缺失的权威 Node ID、`state.db` 和最小默认 meta 接入现有生产 CLI。
 
 不得把已合入的 `N03-F05` 当作 production writer。它只是 generic `SetMeta` provider；只有 `N00-F01` 的真实 CLI 生命周期完成 `OpenStateDB -> MigrateStateDB -> NewMetaRepository -> SetMeta("node.id", nodeID)`，并通过重开 DB 与 `N08-F02` consumer 验证，`node.id` producer blocker 才解除。
-
-## 现场基线
-
-- 环境：Linux，`uid=0(root)`，完全文件系统访问；Go `1.25.0 linux/amd64`。
-- `git fetch --all --prune` 后，Reviewer 起点 `HEAD == main == origin/main == 46d348f064fc24ff32bd69ae97c874aa77e0a9bd`；detached worktree 干净。
-- GitHub：PR #67 已合入；无活动产品 PR，仅 PR #14/#15/#47 三个 Dependabot Web PR。Open 产品 issue 只有 PM tracking #5/#7/#17/#21/#22/#38/#41；远端产品分支只有 `main`。
-- fresh `go vet ./...` 与 `go test -count=1 ./...` 全部通过；14 个有代码/测试的 Go package 通过，两个 migration package 无测试文件。
-- 当前 `InitNodeConfig` 只有 `AgentBinary/ServiceUser/UDSSocket/DryRun`；当前生产顺序是 `detect -> dirs -> agent -> units`。`cmd/xnode` 只有 `bootstrap`，没有 `init --json`；生产代码没有打开、迁移或写入 Node DB。
-- 当前已存在且可直接消费：`OpenStateDB`、`MigrateStateDB`、`NewMetaRepository`、`GetMeta`、`SetMeta`，以及 PM08 读取 exact `node.id` 的 `BundleTargetValidator`。
-
-## 候选比较
-
-| 候选 | 当前真实就绪度 | 主链价值 | 风险/缺口 | 裁决 |
-|---|---|---|---|---|
-| PM01 `N00-F01 InitNode` 合同补正 | 全部 DB/meta provider 已合入；现有 CLI/installer 可直接扩展 | 闭合 Controller Bootstrap 到本机身份、解除 N08-F02 生产 blocker | 需明确旧 CLI 兼容、身份重入与部分失败恢复 | **唯一选择** |
-| PM03 `C05-F01 Dial` | `AuthMaterial` 已存在，但 transport 目录为空 | SSH trunk 扇出高 | endpoint/host-key/keepalive/connection ownership 尚未冻结；单做 Dial 仍不能触发远端 init | 暂缓 |
-| PM06 `C14-F01 CreateTransport` | PM05 最小 IR 已存在，transport 目录为空 | compiler 前置 | 默认物化需 Xray Reference；当前无真实 compiler consumer，不能优先于已暴露身份 blocker | 暂缓 |
-| PM08 Slot / N08 后续 | N08-F02 已合入 | 后续部署主链 | Slot schema、A/B 初态、active invariant、N07 provider 或 policy schema仍缺失 | 阻塞 |
-| PM00 `C00-F03 RunControllerMigrations` | DB open/migration runner 已存在 | Controller composition root | 仍无真实领域 migration provider或 controller entrypoint；空列表会伪完成 | 阻塞 |
-
-选择不是机械续做 PM01：`C05-F01` 与 `C14-F01` 都是合理 Wave 2 起点，但前者仍缺连接生命周期合同，后者仍需 Reference 冻结默认值；`N00-F01` 已具备全部 production provider，并且是当前唯一已被合入 consumer 明确暴露的 happy-path blocker。
 
 ## 既有接口与兼容性冻结
 
@@ -110,14 +87,3 @@ validate config (zero writes)
 ## Reference 需求
 
 本切片不改变 FHS layout、unit模板、systemd user、Xray安装语义或外部协议，因此不需要新增 Reference checkout，也不修改 `reference_manifest.yaml`。若实现试图改变目录、unit或安装恢复语义，必须停止扩张并由 PM 另行提出具体 Xray-install Reference 问题；不能借本修复顺手重做 installer。
-
-## PM03 / PM08 后续交接
-
-- Provider：PM01 N00-F01 exposes `xnode init --json` and persists exact `node.id`。
-- PM03 consumer：`C07-F06 InitializeNodeState(plan)` later invokes that seam over `C05-F05 RunStream`, passes Controller-owned Node ID and receives structured `InitResult`；不得远端 SQL seed或自行创建 state DB。
-- PM08 consumer：existing `N08-F02` continues reading exact `node.id` through `MetaReader`；after this correction its production happy path can be exercised without test-only seed。
-- `C07-F06` remains unimplemented and blocked by PM03 SSH RunStream；本切片只交付远端 CLI provider，不把 Controller orchestration记为完成。
-
-## 下一步
-
-Supervisor creates one independent PM01 task from current `main`; PM01 creates one N00-F01 Worker and keeps the total formal-session limit at 2-3。PM/Worker complete TDD, real CLI integration, two-axis review and a Ready PR；Reviewer stops here and does not implement, start roles or merge。

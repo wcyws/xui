@@ -1,48 +1,45 @@
-# XUI 用户原始表达路由
+# XUI 用户原始表达专题导航
 
-本文件不是启动必读，也不复述原始对话。当前有效要求先读
-[`USER_REQUIREMENTS.md`](USER_REQUIREMENTS.md)；只有需要核对用户原话或解决摘要冲突时，才按下面专题到
-[`../archive/README.md`](../archive/README.md) 查一份相关记录。
+本文件是所有 Role 默认必读的轻量专题导航，不保存文件级历史清单，也不替代
+[`USER_REQUIREMENTS.md`](USER_REQUIREMENTS.md) 的 current 要求摘要。历史与原始证据文件的唯一清单、
+关键词和读取条件维护在 [`../archive/README.md`](../archive/README.md)。
 
-## 专题
+启动时先读 current 要求摘要和本导航；只有当前任务相关、摘要不足或与 fresh 事实冲突时，才到 archive
+索引按专题、日期、Function ID、Issue/PR 或关键词精确读取原始内容，禁止默认通读历史。
 
-- 实现原则：最短路径、最小边界、禁止无需求复杂兜底、删除业务 fallback 前先确认。
-- 文档治理：唯一入口、current/history 分层、去重、失效内容删除、所有 Role 的日常文档责任。2026-08-30
-  原始修正见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
-- Role 与环境：Supervisor/Reviewer/PM/Worker 边界、正式 Session、同用户交接、root 权限和 token 边界。
-  独立 worktree 只约束项目工作，不禁止读取 `/etc/conf/codex/skills` 等机器级公共工具的最新纠正见
-  [`2026-09-11_USER_WORKTREE_TOOL_SCOPE.md`](../archive/2026-09-11_USER_WORKTREE_TOOL_SCOPE.md)。
-- Supervisor 连续执行与换届：不停在阶段汇报、污染触发换届、前任创建继任者后停止执行并保持可见、
-  继任者 fresh 接管后归档前任、用户明确暂停例外；2026-09-01 解除暂停并把连续执行授权延续到后续
-  Supervisor 的原始授权见
-  [`2026-09-01_USER_AUTONOMOUS_CONTINUATION.md`](../archive/2026-09-01_USER_AUTONOMOUS_CONTINUATION.md)；
-  2026-09-06 对阶段汇报停顿和正式换届的再次纠正见
-  [`2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md`](../archive/2026-09-06_USER_SUPERVISOR_CONTINUATION_CORRECTION.md)；
-  2026-09-09 对反复自动停顿的最新纠正见
-  [`2026-09-09_USER_NO_AUTOMATIC_STOP.md`](../archive/2026-09-09_USER_NO_AUTOMATIC_STOP.md)；2026-09-12 要求在
-  `C17-F05` 完整收口后暂停、不得启动下一 Function/Role 的原始裁决见
-  [`2026-09-12_USER_PAUSE_AFTER_C17_F05.md`](../archive/2026-09-12_USER_PAUSE_AFTER_C17_F05.md)，随后解除该暂停并
-  恢复连续执行的原始表达见
-  [`2026-09-12_USER_RESUME_AFTER_C17_F05.md`](../archive/2026-09-12_USER_RESUME_AFTER_C17_F05.md)。
-- 产品裁决：Core 复用、Agent 配置、traffic counter、Node usage mode、gRPC surface 等已落实决定；入口身份与
-  内部中转凭据分离的最新原话见
-  [`2026-08-31_USER_RELAY_ENTRY_IDENTITY.md`](../archive/2026-08-31_USER_RELAY_ENTRY_IDENTITY.md)；VPS 节点
-  自行下载并在校验通过后才安装/执行的原话见
-  [`2026-08-31_USER_NODE_SELF_DOWNLOAD.md`](../archive/2026-08-31_USER_NODE_SELF_DOWNLOAD.md)。
-  C28-F04 后续 HTTP/UI adoption 由 PM00 通用 Task-list API 承接、Dashboard 复用且不新增专用 endpoint 的
-  最新选择见 [`2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md`](../archive/2026-09-08_USER_TASK_LIST_API_OWNERSHIP.md)。
-  Node 修改的 patch/no-op 与 SSH connection invalidation 最新裁决见
-  [`2026-09-08_USER_NODE_UPDATE_CONTRACT.md`](../archive/2026-09-08_USER_NODE_UPDATE_CONTRACT.md)；PATCH 字段
-  必须先核对其他项目、不得自行编造且需区分 Xray/sing-box 代理语义的最新原话见
-  [`2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md`](../archive/2026-09-09_USER_NODE_PATCH_FIELD_NAMING.md)。
-  Dashboard 无可信节点快照必须为 unavailable、普通事实语义先查 Xboard/1Panel 等 Reference 后自行收敛的
-  最新纠正见 [`2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md`](../archive/2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md)。
-- SSH 自动化：host key 首次自动保存、变化时自动替换、由 Controller 持久数据库保存且不打扰用户；原始
-  选择见 archive 的 `USER_DOCUMENT_GOVERNANCE_AND_SSH_HOST_KEY`。
-- Zcode：已启用、异步投递和回收、Codex 主线不等待；Supervisor 主动核对并汇报 live 队列与 Reserve
-  解锁情况的最新原话见
-  [`2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md`](../archive/2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md)。
+## 专题入口
 
-查询时使用专题、日期、Function ID、Issue/PR 或关键词定位；读取后仍以 current canonical 和 fresh 事实
-为准。新增用户原始表达时，只登记一份原始记录并更新相关专题；仍有效含义压缩进 owning canonical，禁止
-在本文件重建时间线或复制文件清单。
+- **2026-09-13 capi 接替 root Supervisor**：用户因前任 token 中断要求接替；当前 capi 环境继续同一文档任务，原文与身份核对见 archive 同日专题。
+
+- **2026-09-12 Supervisor 文档生命周期接管**：保全共享工作树、收敛已决冲突、完成 Git 生命周期，确认后归档前任并保留 worktree；原文见 archive 同日接管专题。
+
+- **2026-09-12 全面文档处理**：本任务专门处理文档，覆盖产品与各 Role 职责，使用 agent 防止上下文过长；必须据实际阅读范围报告完成度；无效/过时/错误内容直接删除，不以标记和堆历史代替清理。原文见 archive 同日全面文档专题。
+
+- **2026-09-12 审查任务接管**：上一任务报错后继续，接管原文与核对结果见 archive 同日系统审查专题指向的 REVIEW_PROGRESS。
+
+- **2026-09-12 中心配置与跨节点用户流量纠正**：中心存配置/Push、节点一套运行配置、节点额度独立、用户额度跨节点；已接受中心离线继续服务、恢复补账并同步限制，可能超额；必须读 1Panel/Xboard 并分批仔细读完文档，必要时新对话继续。原文按 archive 同日专题定位。
+- **2026-09-12 模型升级与系统性文档审查**：Supervisor/Reviewer/PM 改为 Astra medium，其他不变；
+  产品 spec、函数与整体框架分项审查，允许 agent/分对话，先查参考再问用户。原文按 archive 同日专题定位。
+- **全局实现准则与最小原则**：最短路径、最小边界、先验证再设计、禁止无需求抽象和低概率复杂兜底；
+  删除业务 fallback、备用流程或降级逻辑前必须询问用户。
+- **文档优先与防漂移**：开始新工作前先整理非具体工作文档；保持唯一入口、Role 路由、current/history
+  分层和按需读取；所有 Role 维护各自权属文档，创建下级 Role 时显式提醒文档责任，文档冲突或歧义
+  直接沿 Role 链反馈用户。
+- **Supervisor 与正式 Role 边界**：Supervisor 保持轻量，PM 管理 Worker；项目 Role 不绑定 Linux 用户名，
+  root 级权限是能力要求，Session 保留当前用户自己的环境；正式 Role、模型、权限、并发和生命周期以
+  current 路由与交付规则为准，不从旧 task 快照恢复动态状态。2026-08-23 fresh 接管、持续交付和防漂移
+  原文见 archive 索引对应专题；本轮“不停在计划/中间汇报”与“等待当前工作自然完成后交接”的原文也见
+  同日专题。Supervisor 主动识别污染、通信后自检职责漂移及新旧 Supervisor 直接交接的最新原文见
+  2026-08-24 对应专题；旧 Supervisor 创建继任对话后停止、由新 Supervisor 确认接管后归档旧任务的最新
+  纠正见 2026-08-26 对应专题。PM/Function 完成本身不触发交接、收口后继续推进，以及察觉污染可能影响理解时
+  先冻结新调度、等待活动 PM 自然收口后再交接的最新纠正，也见 2026-08-24 对应专题。
+- **产品与架构裁决**：P0 范围、Controller/Node 边界、runnable Controller startup、SecretCodec、SPA、
+  HTTPS、IPC、Xray IR/compiler、deployment 与自治能力。出现合同缺口时先查已登记 Reference，并按需
+  横向抽查同类高关注项目；把可复用事实与架构差异整理后，再将真正剩余的产品选择交给用户。官方
+  Xray/sing-box Core 复用、XUI 只做外围、P0 Xray-only 及最小 Core Adapter 裁决见 archive 索引对应专题。
+- **Zcode 协作裁决**：只有用户当轮明确要求时才管理 live Zcode；历史队列、计数和称谓不构成当前授权。
+- **历史 Function 与交付证据**：按 Function ID、日期、Issue/PR、commit 或模块关键词读取 Reviewer、PM、
+  Worker 和状态快照；读取后仍须以 fresh 代码/Git/GitHub/Role 事实为准。
+
+以后新增用户原始表达时，按日期写入 archive 数据文件并登记到 archive 唯一索引；同时只把仍有效含义
+增量合并到 `USER_REQUIREMENTS.md` 和相关 current 文档，不在本文件复制文件清单或重建完整历史摘要。
