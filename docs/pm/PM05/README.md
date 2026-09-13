@@ -108,7 +108,7 @@
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。当前唯一任务 [C11-F04 #1241](https://github.com/wcyws/xui/issues/1241)，[冻结接口与 Worker 任务](workers/C11-F04.md)。基线 `94187f41`，唯一分支 `codex/pm05-c11-f04-1241`；PM `01a09ab0-7225-7a92-9733-0b98c553e3ef`（assigned b77d/xui）已核验 Astra medium、danger-full-access/never、自有 capi 环境与 sudo。Worker 尚未创建，不能记 Active。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。当前唯一任务 [C11-F04 #1241](https://github.com/wcyws/xui/issues/1241)，[冻结接口与 Worker 任务](workers/C11-F04.md)。基线 `94187f41`，唯一分支 `codex/pm05-c11-f04-1241`；PM `01a09ab0-7225-7a92-9733-0b98c553e3ef`（assigned b77d/xui）已核验 Astra medium、danger-full-access/never、自有 capi 环境与 sudo。唯一正式 Worker `01a09ab5-3485-79e3-8dc0-225ceabf4447`（assigned 3a3f/xui）已在正式列表 Active，PM 独立核对实际 rollout Luna/max、danger-full-access/never，Worker 自有 capi 环境、sudo、冻结基线回报已验收。fresh main `fbc033ad` 的增量仅为 Supervisor 状态文档，不影响合同。
 
 `BuildNodeIR(input NodeBuildInput) (NodeIR, error)` 冻结在父包：Draft/Profiles + 按 stable ID 对齐的既有 typed carrier；入站 carrier.Clients 提供按入站协议投影的引用目录，仅 Draft.ClientRefs 选中成员。输出同次 Resolved、typed Inbounds/Outbounds、Warnings、Validation、NeutralFingerprint；实际实现和验收尚待完成，详见任务文件。PM17 同次冻结/生产 adapter 与 PM06 C17-F01 均不在本片实现。
 
