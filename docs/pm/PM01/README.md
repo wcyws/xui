@@ -102,6 +102,8 @@
 
 ## 当前状态
 
+本次编译输入衔接仍缺 N00-F01 的 canonical Agent config writer：`internal/node/install/bootstrap.go` 的 InitNodeConfig 尚无 Core/API 输入，InitNode 尚未写 `/etc/xui/agent/config.json`。已有严格 Agent config reader 是消费者，不能冒充 writer。后继 PM01 应消费 PM03 传来的、与中心本次编译同源的显式 Core/API 地址，不猜默认端口；来源与责任见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
+
 已交付Node install、state core/Meta、UDS listener/registry/version/panic/单连接dispatch及Agent配置/health基础。N02-F03、N02-F07、N01-F02已完成的旧记录不得再作为未实现blocker；远端另已交付 config-only Agent unit、双架构versioned xnode与SHA256SUMS构建，以及持续accept并分派的 ServeCommands Unix socket入口；该bounded入口不等于完整N01-F01生命周期。完整Agent生命周期/调度仍须fresh核对和接通。N02-F01旧temp-bind实验保留历史，禁止据其旧RED结论重启已解除的产品风险。
 
 N00-F03 的指定 Xray binary/config 服务绑定交付见 [PR #1194](https://github.com/wcyws/xui/pull/1194)、[#1188](https://github.com/wcyws/xui/issues/1188)，领域 tracking [#21](https://github.com/wcyws/xui/issues/21)。可调用 `install.NewUnitInstaller().BindXrayService(binary, configPath)`，默认写 `/etc/systemd/system/xray.service`，真实 reload 后核对加载来源；仅绑定不启停。PM08 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185) 已确认消费合同，实际启动及进程核对由其后续 PR 接入。共享 catalog 随本 provider PR 定向同步，之后交还 PM08 消费集成。

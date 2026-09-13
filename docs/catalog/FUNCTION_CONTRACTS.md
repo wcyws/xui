@@ -3341,13 +3341,13 @@
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 合并中心配置和最新节点状态；先读取 node bindings，再按 binding 顺序读取每个 GlobalClient，供 Traffic Policy 只读解析显式 stats identity map；不把 display/credential 当 counter key |
+| Responsibility | 读取中心 node bindings，再按 binding 顺序读取 GlobalClient，返回只读绑定/统计身份视图；不读取节点状态，不把 display/credential 当 counter key。 |
 | Input | node_id |
-| Output | []NodeClientView：stable client_id、binding 与非展示 xray_user_stat_identity；display name/email 与 VLESS UUID/HY2 auth 分离 |
+| Output | []NodeClientView：ClientID、Binding、XrayUserStatIdentity；不含展示字段或协议凭据，也不是跨 Draft/Client 原子冻结快照 |
 | Caller / actor | C08-F04;C10-F01;C10-F07;C23-F09 |
 | Calls | C01-F18;C01-F12 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 合并中心配置和最新节点状态；先读取 node bindings，再按 binding 顺序读取每个 GlobalClient，供 Traffic Policy 只读解析显式 stats identity map；不把 display/credential 当 counter key |
+| Result / debug | 读取中心绑定/统计身份；失败无 partial view。PM17 负责同次编译冻结，所需补充读接口由 PM04 提供。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -3501,13 +3501,13 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 生成 IR、Xray JSON、warnings。 |
-| Input | 中心Draft、身份引用及目标Core版本/API地址 |
-| Output | CompilePreview |
+| Responsibility | PM17 冻结中心输入，按实际 binding/入站协议投影身份，调用 PM05 聚合和 PM06 总编译；消费 CompileNode 的 trace，不重复调用 F10。 |
+| Input | 中心保存的完整 typed 配置/引用、同次 PM04 凭据与统计身份、显式 Core/version/APIAddress、raw patch presence/value；冻结/投影及元数据 provider 尚未实现 |
+| Output | CompilePreview：C17-F01 返回的 final JSON、identity maps、warnings、可证实的字段来源与 trace |
 | Caller / actor | C02-F20;C19-F01 |
-| Calls | C11-F04;C17-F01;C17-F10 |
+| Calls | C11-F04;C17-F01 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 编译固定中心输入，不连接节点。 |
+| Result / debug | 不读取节点配置或补默认端口；C09-F08 不带凭据且不是原子快照，需要的 PM04 读接口由该 owner 提供。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -3645,14 +3645,14 @@
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 生成节点完整中间模型。 |
-| Input | resolved objects |
-| Output | NodeIR |
+| Responsibility | 在 PM05 父包复用 neutral 基础与现有 typed builders 生成节点聚合；先在本任务冻结输入合同，再实现，不新增空合同 Function。 |
+| Input | 同次冻结的 neutral Draft/引用、按 stable ID 对齐的 inbound.ResolvedInbound/outbound.ResolvedOutbound typed carrier、按实际入站协议投影的 Client 身份；精确签名由 PM05 实现前冻结 |
+| Output | 薄节点聚合：同次 resolved ir.NodeIR、[]inbound.InboundIR、[]outbound.OutboundIR、warnings/validation 信息；尚未实现 |
 | Caller / actor | C10-F05;C10-F06 |
 | Calls | C11-F01;C11-F02;C11-F03;C12-F09;C12-F10;C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11;C11-F05 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 不写最终 Xray 字段别名 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Result / debug | 不写最终 Xray 别名、不从 opaque profile/空值补配置；ir 不反向依赖 builders。现有 fingerprint 仅覆盖 neutral，不是完整编译缓存键。 |
+| Minimal verification | 真实 Normalize/Resolve/Validate/builders→typed 聚合→现有 compiler 可消费；同一 Client 跨 VLESS/HY2 投影、字段/ID 对应、失败零产物与输入不变；定向编译证明无 import cycle。 |
 
 
 ## C11-F05 — `ComputeIRFingerprint(ir)`
@@ -4477,13 +4477,13 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 输出 warnings、field provenance；maps 与 raw patch 后最终 JSON 一致且失败不返回 partial |
-| Input | NodeIR/Xray version；调用 C17-F07 时传同次装配 JSON、显式 APIAddress 及 C17-F02 CompiledInbounds，明确区分缺省patch与JSON null；最终maps仍由本函数核对/生成；同次原始 NodeIR 和最终 JSON 传 C17-F10 生成对象路径追踪，trace 错误向上传播，不能把 trace 当 applied identity maps。 |
-| Output | CompiledNode（final Xray config + compiler-applied client/inbound/outbound identity maps） |
-| Caller / actor | C10-F06;C23-F09 |
+| Responsibility | 装配真实 compiler 片段，前置管理 API rule，patch 后核对 final identity maps；同次 neutral/final JSON 交 F10，返回 trace 给 C10-F06，错误零产物。 |
+| Input | PM05 C11-F04 同次 neutral/typed 节点聚合；caller 显式提供同次持久 ClientStatIdentity、Core/targetVersion/APIAddress、patch presence/value；精确 consumer 签名由 PM06 实现前冻结 |
+| Output | CompiledNode：final Xray config、与 patch 后最终 JSON 一致的 client/inbound/outbound identity maps、warnings、可证实的字段来源与 trace |
+| Caller / actor | C10-F06 |
 | Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 输出 warnings、field provenance；maps 与 raw patch 后最终 JSON 一致且失败不返回 partial |
+| Result / debug | 区分未提供 patch 与 JSON null；传 C17-F07 同次 JSON/APIAddress/CompiledInbounds；传播 trace 错误，不将 trace 当 applied maps，不伪造字段来源。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -4624,7 +4624,7 @@
 | Responsibility | 按传入 IR 的稳定对象身份定位最终 JSON 中真实对象位置，不用 IR 下标猜测。 |
 | Input | 同次 ir.NodeIR（resolved Clients 与 Identity）及最终配置 map[string]any；支持现有 compiler 片段数组和 patch 后 JSON 数组。 |
 | Output | TraceMap：map[string]map[string][]string，kind 为 node/inbound/outbound/client，stable ID 对应 RFC6901 JSON Pointer 数组；node 根路径为空字符串，同一 client 可对应多个入站路径。 |
-| Caller / actor | C10-F06;C17-F01 |
+| Caller / actor | C17-F01 |
 | Calls | — |
 | State / side effect | 只读传入值；不重新编译、不生成身份、不改输入或 DB/SSH。 |
 | Result / debug | 入/出站以 tag 和 Core protocol 匹配；client 按所属入站和 resolved UUID/HY2 auth 匹配实际有效 clients/users，不用展示 email。缺失或歧义返回含 object_type/object_id/path 的 DomainError 及 nil trace，凭据不进入结果或错误。只报告对象位置，不伪造 raw-only/API/profile 字段来源或 applied identity maps。 |
@@ -5517,13 +5517,13 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 生成节点A策略和最近用户资格文档；随配置匹配应用或独立明确下发。 |
-| Input | 节点A策略、全局用户资格与节点/入站绑定 |
+| Responsibility | 生成节点A策略和最近用户资格文档，消费同次 compiled artifact 的最终身份映射；随配置匹配应用或独立明确下发。 |
+| Input | 节点A策略、全局用户资格、节点/入站绑定，以及 caller 提供的同次 compiled artifact/final identity maps；不独立重编译 |
 | Output | TrafficPolicyDocument：节点A模式、统计身份映射和当前合同所需用户资格；不引入独立入站额度或节点独立B |
 | Caller / actor | C19-F01;C23-F01 |
-| Calls | C09-F08;C17-F01 |
+| Calls | C09-F08 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 只读解析绑定，生成节点需要的A和最近用户资格；不复制独立B、不改变usage、不读取Draft。 统计身份取自最终编译配置AppliedIdentities，canonical ID与展示值/凭据分离。 |
+| Result / debug | 只读解析绑定，不复制独立B、不改变usage、不读取Draft或调用CompileNode；统计身份取自同次最终编译产物，不能用最新view或凭据替代。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

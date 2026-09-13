@@ -109,12 +109,12 @@
 
 ## 当前状态
 
-本轮只修订领域文档；不把原“未启动/无能力”当作fresh实现或GitHub事实。恢复时按当前Function、Issue/PR、分支和代码核对，禁止从建议第一项自动重做已有能力。
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 在 `b1d25251` 核对：`clients.GlobalClient` 与 repository Create/Get 已持久保存并读取 VLESSUUID、HY2Auth、独立 XrayUserStatIdentity；ListBindingsByNode 与 C09-F08 ListNodeClients 已提供真实节点绑定/统计身份视图。不能再把身份 provider 写成不存在。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+C09-F08 返回 ClientID、Binding、XrayUserStatIdentity，不含 display/协议凭据，不读取最新节点状态，也不是跨 Draft/Client 的原子冻结快照。PM17 负责同次编译冻结与按实际 inbound/protocol 投影；需要补充 PM04 读接口时由 PM04 在自有路径提供，不能由 compiler 再读最新 Client 拼接。上述生产装配尚未实现。
 
 ## 接口与任务证据
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM04/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+本次输入来源的源码及接口证据见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)；原 repository/view 到 compiler 的最小验证见 [PM06 C17-F02](../PM06/workers/c17-f02-stable-identities.md)。该验证中的投影 helper 是测试示例，不是已交付生产 adapter。新任务使用PM路由模板冻结输入输出、允许路径与证据。

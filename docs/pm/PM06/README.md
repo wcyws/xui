@@ -35,7 +35,7 @@
 ## 输入与交付
 
 **主要输入：**
-- PM05 Xray IR
+- PM05 C11-F04 同次 neutral/typed 节点聚合（尚未实现）；caller 另传同次持久统计身份、显式 Core/version/APIAddress 与 patch presence/value
 
 **主要交付：**
 - 实现 Transport、Security、Advanced Stream、最终 Compiler、JSON、Diff 和配置测试输入。
@@ -110,11 +110,15 @@ PM `01a09a7a-8869-7e92-929a-246f947c2d3c` 在 assigned `9bf2/xui` 独立审阅�
 
 ## 下游交接
 
-C17-F01 尚未实现：应装配既有片段、区分未提供patch与null，将同次 resolved NodeIR 和最终 JSON 传 C17-F10，并传播 trace 错误；trace只表达对象位置，完整 final identity maps仍由C17-F01核对/生成。C10-F06消费者接入、资格/N06-F05、Agent与Bundle/Apply均未由本片完成，无新workaround债。
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01；不是等待新产品裁决。PM05 在 `internal/xraymodel/node.go`、`node_test.go` 唯一落盘，精确签名由其实现前冻结。聚合提供同次 resolved `ir.NodeIR` 与 typed inbound/outbound 列表，现有 neutral NodeIR 不能直接替代后两者。
 
-当前还不能仅把 `ir.NodeIR` 直接交给现有 `CompileInbounds/CompileOutbounds`：neutral NodeIR 只有 resolved inbound/outbound 与 opaque ProtocolConfig；typed builders 需要另行提供 transport/security/advanced 等 carrier，且 C17-F02 需要同次持久 ClientStatIdentity。`BuildNodeIR` 当前无实现，完整 resolved→typed 编译输入及身份/API 元数据装配契约仍需在 C17-F01 前核对/冻结；本片不补默认值或跨 PM 类型。
+C17-F01 尚未实现。其 compiler input 留在 PM06 包，消费 PM05 聚合及 caller 显式传入的 `[]ClientStatIdentity`、Core/version/APIAddress、patch presence/value。PM17 冻结并按实际 binding/入站投影 PM04 持久凭据与统计身份；C09-F08 view 不含凭据，也不保证跨 Draft/Client 原子快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
 
-Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；本次 `none`：#291的完整编译及最终输出验收条件未满足，#287本次只给既有Reference ID补证据、无新增ID，不制造任务。
+F01 装配既有片段、前置管理 API rule、区分未提供 patch 与 JSON null，patch 后核对完整 final identity maps；将聚合同次 neutral 视图和 final JSON 交 F10 并传播错误，失败不返回 partial。C10-F06 消费 F01 返回的 trace，不再直接调用 F10；PM10 C23-F09 消费同次 compiled artifact，不独立重编译。
+
+PM17 Draft/preview/输入冻结、中心 target/API 元数据 provider，以及 PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写仍未实现。资格/N06-F05、Agent 与 Bundle/Apply 不由这些纯编译函数替代；无新 workaround 债。
+
+Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；F10收口 `none`：#291的完整编译及最终输出验收条件未满足，#287只给既有Reference ID补证据、无新增ID。
 
 ## 接口与任务证据
 

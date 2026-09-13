@@ -81,11 +81,24 @@ Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。当前运�
 
 ```text
 Draft / Client / Template
-  → Neutral IR
-    → Protocol / Transport / Security validation
-      → Compiler
+  → 同次冻结的配置、身份与显式 Core 元数据
+    → PM05 neutral 基础 + typed inbound/outbound 节点聚合
+      → PM06 Compiler（含最终配置检查、identity maps 与 trace）
         → final Xray JSON
 ```
+
+[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 确定下一实现顺序：PM05 在
+C11-F04 内冻结输入签名并实现薄节点聚合，再由 PM06 实现 C17-F01。两者当前均未实现，不新增空合同 Function。
+PM05 唯一拥有 `internal/xraymodel/node.go`、`node_test.go`，父包复用现有 ir/inbound/outbound；不能让
+ir 反向 import 已依赖它的 builders。聚合返回同次 resolved neutral NodeIR、typed inbound/outbound 列表及
+warnings/validation 信息；neutral 视图继续供图校验、routing/stats 与 trace 使用，不从最终 JSON 反建。
+
+PM17 保存并冻结配置、按实际入站投影 PM04 持久凭据和统计身份，另传显式 Core/version/APIAddress 与
+raw patch 的 presence/value。C09-F08 已提供绑定及统计身份，但不含凭据，也不是跨 Draft/Client 的原子快照；
+冻结与生产投影仍由 PM17 衔接 PM04 provider。Compiler 不读 DB、不补身份或默认端口。
+C17-F01 对 patch 后最终 JSON 核对 identity maps 并调用 F10；C10-F06 消费其返回的 trace，PM10 消费同次
+compiled artifact，不为策略独立重编译。中心 target/API 元数据 provider 及 PM03→PM01 的同源 Agent 配置
+传写仍未实现，不能用已有 Agent config reader 冒充这些 provider。
 
 - Web 不直接拼 Xray JSON。
 - REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。
@@ -149,7 +162,9 @@ xui/
 
 ```text
 contracts                   → 不依赖业务包
-xraymodel                   → contracts
+xraymodel/compiler          → xraymodel（PM05 节点聚合）→ ir/inbound/outbound
+inbound/outbound            → ir + transport/security/advanced
+xraymodel 基础              → contracts
 controller domain           → contracts + xraymodel types（按需）
 controller deployment       → compiler + SSH transport + bundle contract
 node domain                 → contracts；不依赖 controller

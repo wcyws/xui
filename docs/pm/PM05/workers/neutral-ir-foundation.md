@@ -7,7 +7,7 @@
 - ValidateGraph检查ID/tag、悬空依赖、端口冲突、真实环及可达性，返回稳定ValidationReport；P0 inbound仅VLESS/Hysteria2，不生成Xray JSON。
 - ComputeIRFingerprint保留json.Number，以去零系数和任意精度十进制指数规范数字，不经过float64、不按巨大指数展开；集合/key/格式顺序无关，真实ID/配置/依赖变化会改变SHA-256，Profile.Name仅展示不入fingerprint。
 
-Traffic Policy只携带独立引用，不保存额度或修改账本。当前OutboundConfig仅有一个DependencyOutboundID建图边；完整BuildNodeIR、C12/C13 builders与Compiler不在已交付基础范围。
+Traffic Policy只携带独立引用，不保存额度或修改账本。当前OutboundConfig仅有一个DependencyOutboundID建图边。此基础包不包含 typed builders/compiler；它们已有独立实现，见 PM05/PM06 current。C11-F04 仍未实现，按 [PM05 后继合同](../README.md#当前领域合同2026-09-12) 在父包构建薄聚合，保留本 neutral 视图；现有 fingerprint 不覆盖 typed stream、API 或 raw patch，不能冒充完整编译缓存键。
 
 实现路径：`internal/xraymodel/ir`。必要证明包括输入不变、引用错误cause/context、真实环、warnings顺序、9007199254740992与9007199254740993不折叠及等值数字fingerprint一致。PR #30、merge `71f45f8`记录package tests/vet及该时点全仓测试通过。
 
