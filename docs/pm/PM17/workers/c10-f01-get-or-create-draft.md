@@ -1,6 +1,6 @@
 # C10-F01 — GetOrCreateDraft
 
-[Function #1289](https://github.com/wcyws/xui/issues/1289) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)；唯一分支 `codex/pm17-c10-f01-1289`，PR target main。
+[Function #1289](https://github.com/wcyws/xui/issues/1289) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)；唯一分支 `codex/pm17-c10-f01-1289`，唯一[PR #1290](https://github.com/wcyws/xui/pull/1290)，target main。
 
 ## 启动、权属与文档责任
 
@@ -47,5 +47,4 @@ Worker从冻结提交 `87eae2e9579974f81b50e5e4fba12a0fd8bbb2ad` 的 assigned de
 
 PM在assigned 052e快进至Worker最终 `d14f7b96fb65f8ffe91c5fa520b9ccaf084cceeb`，独立审阅两产品文件和调用链；`go test -count=1 -v ./internal/controller/drafts -run '^TestGetOrCreateDraft'` 五项通过，gofmt/diff-check通过。日志 `/tmp/xui-pm17-f01-evidence/pm-tests.log`。固定drafts产品树 `250dd9fd4bf46525246de0b18385700f856684b8`；验收后只更新文档，不重复已交付Function测试。真实F08读取不存在Node时返回not_found/sql.ErrNoRows，零view，但node_drafts已有一个version1空态行，证明既定非原子边界；不通过补事务改变该行为。
 
-唯一Worker `01a09c6b-b15e-7b70-8d3c-9d0cb1eb0ef2`，assigned 71d8，native completed/error=null，归档并回读archived list确认；归档前clean detached在最终head。原PR合并及branch/worktree终态由PM同轮写回tracking #1253。不启动另一Function。
-
+唯一Worker `01a09c6b-b15e-7b70-8d3c-9d0cb1eb0ef2`，assigned 71d8，native completed/error=null，归档并回读archived list确认；归档前clean detached在最终head。归档后71d8目录与worktree登记均已无，未推断移除主体。[PM独立验收](https://github.com/wcyws/xui/pull/1290#issuecomment-5655945670)为持久证据；原PR合并及branch/worktree终态由PM同轮写回tracking #1253。不启动另一Function。
