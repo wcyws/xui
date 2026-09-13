@@ -10,9 +10,11 @@ Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`，assigned `/home/capi/.codex/
 
 正式 Reviewer `01a09914-b8bf-77e0-8238-cb6a8828af2c` 已完成[跨 PM 判断](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086)、返回并归档，干净 fb2e 工作区已回收。N07-F08 尚缺可核实 revision 来源；N07-F04/N08-F06 尚缺 PM10 资格/限制执行 provider，不能用现有 collection policy 或 unknown writer 填补。
 
-已派正式 PM08 `01a0991a-20ca-7d72-b726-4887611ce0fa`（assigned `6f49/xui`，Astra medium），仅交付 N04-F08 真实 HandlerService VLESS 用户热移除。PM 负责 Worker、独立验收、合并和领域文档/目录收口；验收要求包含官方 pinned Xray 临时进程的真实效果。N06-F06 尚无生产调用，本片不证明存量连接已全部断开、完整配额或 Apply 成功。活动情况以 fresh Session 为准；Supervisor 持续等待本派遣返回并核对高层闭环。
+PM08 N04-F08 已通过 #1200 合并并最终返回，PM/Worker 均归档，6f49/5759 临时工作区及任务分支已回收。现已派正式 PM10 `01a09936-0748-7d20-91fd-e366f6b84ff7`（assigned `a878/xui`，Astra medium），仅实现直接消费者 N06-F06，消费明确给定的用户/入站目标并调用真实 N04-F08。PM 负责 Worker、最小合同、独立验证/合并和领域文档收口；N06-F05、资格/账本及生产 composition 不在本片。活动事实以 fresh Session 为准，Supervisor 持续推进。
 
 ## 已交付能力
+
+- [#1200](https://github.com/wcyws/xui/pull/1200)，merge `914a6fd27463deacc187a09e58bda627d10c08c3`，#1199 CLOSED：N04-F08 `UserProvider.RemoveVLESSUser` 真实 HandlerService 热移除。PM 独立使用官方 Xray v26.7.28 验证目标认证用户删除、新认证失败、对照用户数据往返及真实错误/cause；最终合并产品树与验收树一致。[最终短证据](https://github.com/wcyws/xui/issues/41#issuecomment-5651351457)、[PM10 交接](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)。PM08 README/task、N04-F08 catalog/Reference 已同步。本片不承诺存量连接全断或配额/Apply/生产 Agent 完成，未执行 systemd 节点部署。
 
 - [#1184](https://github.com/wcyws/xui/pull/1184)，merge `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`，#1182 CLOSED：N03-F07/F08、N07-F01、N02-F10、N10-F03 的单运行状态持久化与真实 IPC/PM09 读取链。v6 前向事务保留唯一 active 元数据为未核实来源，删除旧槽表/索引/非 active 元数据；历史 v1-v5 和公共 runner 保留。旧 Slot API/slot.list 已替换。其他 state、用量/raw baseline、配置/二进制文件、服务及失败恢复保留。证据见 [PM08 迁移任务](../pm/PM08/workers/running-state-1182.md)。
 - [#1194](https://github.com/wcyws/xui/pull/1194)，merge `dfdac1a7092ad7753c5e8b229df9a089e27b5486`，#1188 CLOSED：N00-F03 实际 Xray service 绑定与 daemon-reload provider，核对有效 unit 来源和无覆盖，清除两种 confdir 环境来源；绑定不代表启动。证据见 [PM01 任务](../pm/PM01/workers/n00-f03-xray-service-1188.md)。
