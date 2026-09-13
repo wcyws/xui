@@ -7409,20 +7409,22 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N04-F02 — `StartConfiguredCore(config)`
+## N04-F02 — `StartConfiguredCore(ctx, config)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 启动唯一有效Core配置；有效用户已按最新限制构造。 |
-| Input | 当前Core配置与有效用户集合 |
-| Output | RuntimeStatus |
-| Caller / actor | N07-F04 |
-| Calls | N00-F03;N04-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 启动并检查真实状态；有效用户已按本地限制构造。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Responsibility | 启动指定 Xray binary 与唯一有效配置，核对当次受管进程绑定；有效用户已由上层按限制构造。 |
+| Input | `context.Context` 与 `xray.ConfiguredCore{Binary, ConfigPath string}`；已存在的有效文件在调用期间由上层独占。 |
+| Output | `(xray.RuntimeStatus, error)`；只表示当次进程快照，不表示 API/业务 ready、Apply 完成或 revision 落库。 |
+| Caller / actor | N07-F04；上层先 StopActive，首次 unit 不存在也允许绑定。 |
+| Calls | N00-F03 `install.NewUnitInstaller().BindXrayService`；N04-F05 `p.GetRuntimeStatus`。 |
+| State / side effect | 确認停止/未安装后绑定 fixed xray.service 并 start；不写 Core 配置、policy、运行 revision 或计数，不添加 stop/restart/恢复；返回错误不保证服务已停止。 |
+| Result / debug | 启动命令成功后核对 PID、实际 executable 身份、精确单配置 argv 和 confdir 来源；inactive/不匹配均非成功，保留 provider 实际返回的快照和底层 cause，不输出完整环境或配置；GetRuntimeStatus 自身读取失败的零快照语义保持。 |
+| Minimal verification | binary/config/service 传递、真实绑定入口与 N04-F05 复用、停止态/首次安装、启动与观察失败 cause、inactive/不匹配拒绝；不把模拟 systemd 证明写成部署验收。 |
+
+具体签名、Reference、provider 边界和证据见 [PM08 #1185](../pm/PM08/workers/n04-f02-start-configured-core-1185.md)。实现路径 `internal/node/xray/start_configured_core.go`，构造器依赖在 `runtime_status.go`。PM01 绑定 provider 见 [#1188](../pm/PM01/workers/n00-f03-xray-service-1188.md)；N07-F04/N08-F06 与 PM10 限制仍需后续真实编排。
 
 
 ## N04-F03 — `StopActive()`
@@ -7469,7 +7471,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N04-F02;N04-F04;N07-F04;N07-F08;N10-F02 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | snapshot 使用 |
+| Result / debug | 只读 PID/RSS/start/exit 快照；inactive 可为零 PID。自身不证明 binary/config/revision 身份，N04-F02 负责本次启动绑定核对；读取错误保留 cause。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

@@ -30,13 +30,27 @@ repositories:
   pinned_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
   license: null
   checkout_status: checked_out_detached
-  last_verified: '2026-08-08'
+  last_verified: '2026-09-13'
   verification:
     verified_at: '2026-08-06'
     archived: false
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  n04_f02_start_evidence:
+    issue: 1185
+    document: docs/pm/PM08/workers/n04-f02-start-configured-core-1185.md
+    files: [main/main.go, main/run.go, common/platform/platform.go]
+    adopted: explicit run/config invocation, actual process observation, and exclusion of confdir environment
+    rejected: treating config-test, PID, or service command success as proof of supplied config binding
+    install_commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
+    install_files: [install-release.sh]
+    install_lines: 482-634
+    install_finding: unit and drop-in bind binary/config before daemon-reload and start
+    systemd_ref: v255
+    systemd_commit: db11bab38ccf1ed257f310d29070843d4c58ea01
+    systemd_file: src/systemctl/systemctl-is-active.c
+    systemd_finding: exit 3 also includes transitional states; stopped precondition must inspect state text
 - id: 3x-ui
   repository: MHSanaei/3x-ui
   local_path: reference_projects/MHSanaei__3x-ui

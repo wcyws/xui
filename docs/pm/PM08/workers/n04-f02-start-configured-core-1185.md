@@ -4,15 +4,15 @@
 
 ## 当前事实与边界
 
-2026-09-13，冻结实现基线 `dbf86a0153521779a337ad14f2f7e959e8ec54be`，含前置 #1188 / PR #1194 合并提交 `dfdac1a7092ad7753c5e8b229df9a089e27b5486`。N04-F02 实现提交为 `811e94532a4c912fdd734ca2db547fb94794fd81`，沿原 PR #1190，待 PM 独立验收。
+2026-09-13，冻结实现基线 `dbf86a0153521779a337ad14f2f7e959e8ec54be`，含前置 #1188 / PR #1194 合并提交 `dfdac1a7092ad7753c5e8b229df9a089e27b5486`。N04-F02 实现提交为 `811e94532a4c912fdd734ca2db547fb94794fd81`，已通过 PM 独立验收，交付 [PR #1190](https://github.com/wcyws/xui/pull/1190)；最终 merge/Issue/分支与工作区回收事实记录于 tracking #41。
 
-PM `01a098df-4146-7210-92b1-d3ea9f00f187`；Worker `01a098f7-81be-72d2-9e64-a641edde41d9`；assigned `/home/capi/.codex/worktrees/71a8/xui`；唯一任务分支 `codex/pm08-n04-f02-1185`。PM 独立确认本 Worker 为 Luna/max、danger-full-access/never、正式列表 active；本地 fresh 核验 capi 自身 HOME/CODEX_HOME/config/auth/token、sudo、Go 1.27.1、Git/GH 通过。共享 `/work/xui` 只读，旧 PM/Worker 链不恢复。
+PM `01a098df-4146-7210-92b1-d3ea9f00f187`；Worker `01a098f7-81be-72d2-9e64-a641edde41d9`；assigned `/home/capi/.codex/worktrees/71a8/xui`；唯一任务分支 `codex/pm08-n04-f02-1185`。PM 独立确认本 Worker 为 Luna/max、danger-full-access/never、正式列表独立可见；本地 fresh 核验 capi 自身 HOME/CODEX_HOME/config/auth/token、sudo、Go 1.27.1、Git/GH 通过。Worker 已自然 completed/idle，PM 归档并核验 archived 列表，无 Active Worker；PM assigned `/home/capi/.codex/worktrees/ea70/xui`。共享 `/work/xui` 只读，旧 PM/Worker 链不恢复。
 
 目标是启动调用方指定 binary 与唯一有效配置，复用 N04-F05 返回真实 RuntimeStatus。输入文件中的有效用户由上层按最新限制构造；本函数不生成资格、不执行 PM10 策略、不提交运行 revision。N07-F04/N08-F06、数据库确认 writer、下载/安装器及失败恢复均不在本任务实现范围。
 
 允许代码仅 `internal/node/xray/` 中本函数及当前 runtime provider 的必要最小复用。Worker 实际文档只维护本文件；PM08 README/catalog 由 PM 维护，Supervisor 独占全局 STATUS/reminder/user/archive。
 
-Supervisor 2026-09-13 另授予原 #1184 遗留回归的单文件例外：仅更新 `internal/node/state/trafficpolicy/repository_test.go` 中 `TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections` 的旧 CurrentVersion 断言（v5 → 当前 v6），保留 policy 功能断言，不改 PM10 业务或 migration。纳入本 #1185/#1190 唯一 Worker/分支/PR，不新增 Function。PM 已用 Go 1.27.1 单跑复现 `CurrentVersion = 6, want 5`；修复后以相同 `go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'` 验证，并向 PM10 tracking #715 交接。
+Supervisor 2026-09-13 另授予原 #1184 遗留回归的单文件例外：仅更新 `internal/node/state/trafficpolicy/repository_test.go` 中 `TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections` 的旧 CurrentVersion 断言（v5 → 当前 v6），保留 policy 功能断言，不改 PM10 业务或 migration。纳入本 #1185/#1190 唯一 Worker/分支/PR，不新增 Function。PM 已用 Go 1.27.1 单跑复现 `CurrentVersion = 6, want 5`；修复后 PM 以相同 `go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'` 验证通过；PM10 tracking #715 接收交接。
 
 Supervisor 2026-09-13 再明确授予本 #1185/#1190 的最小测试隔离例外：`internal/node/install/bootstrap_test.go` 与新增固定文件 `internal/node/install/bootstrap_contract_test.go`。原因是 install 内部测试的 `package install` → deploy → xray 测试编译边与生产 xray → install 依赖形成 import cycle。仅将原有只使用公开 Bootstrapper 接口、同时验证 BundleTargetValidator 的 ProductionStatePersists 测试移至 `package install_test`，内部 helper 保留全部 state/identity/rowCount/close 及 fail-forward 断言；等价真实 Bootstrapper → MetaRepository → BundleTargetValidator 链仍完整执行。未改 PM01 生产代码、迁移或模块结构。
 
@@ -31,7 +31,7 @@ PM01 前置 [#1188 / PR #1194](https://github.com/wcyws/xui/pull/1194) 补齐 `i
 
 共享 catalog/reference_manifest 在 #1194 合并后交回 PM08，按当前已合并内容定向同步 N04-F02，不覆盖 PM01 provider 合同。当前 runtime provider 仍只返回 PID/RSS/start/exit；本实现复用它并额外核对本次进程绑定，不修改其只读快照语义。
 
-PM01 与 PM08 已直接确认 provider 为 `UnitInstaller.BindXrayService(binary, configPath string) error`：真实 Install/daemon-reload，检查加载的 FragmentPath 正是写入文件且无 DropInPaths；已有 override 明确失败且保留文件。unit 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR -- <binary> run -config <path>`，env 最终 exec binary。PM01 的 systemd 255 verify 已确认 dotted 名字不能用 UnsetEnvironment 清理，所以采用 env；PM08 验收时再次核对实际交付。provider 不启停，nil 不表示运行成功。
+PM01 与 PM08 已直接确认 provider 为 `UnitInstaller.BindXrayService(binary, configPath string) error`：真实 Install/daemon-reload，检查加载的 FragmentPath 正是写入文件且无 DropInPaths；已有 override 明确失败且保留文件。unit 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR -- <binary> run -config <path>`，env 最终 exec binary。PM01 的 systemd 255 verify 已确认 dotted 名字不能用 UnsetEnvironment 清理，所以采用 env；PM08 已核对已合并的实际交付。provider 不启停，nil 不表示运行成功。
 
 N04-F02 冻结最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行（允许首次 unit 尚不存在），避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
 
@@ -55,4 +55,4 @@ N04-F02 冻结最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCo
 
 最小验证（Go 1.27.1）已通过：`go test -count=1 ./internal/node/xray ./internal/node/install`（含外部合同测试，已闭合上述 import cycle）；`go test -count=1 ./internal/node/state/trafficpolicy -run '^TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections$'`。已执行 gofmt。当前宿主 PID1 为 supervisord，未部署或声称真实 systemd/Xray 服务。
 
-Worker 创建时必须使用独立可见可恢复正式任务、Luna max、当前用户自身环境、完全访问/never，先实测启动再记 Active。唯一启动链为 docs/README.md → 当前用户要求 → 对话索引 → archive 索引 → 本任务；历史默认不展开。冲突沿 Worker → PM → Supervisor。最小验证只覆盖 binary/config/service 绑定、真实 provider 调用、启动/观察失败 cause 与 inactive/不匹配，不做全仓测试或通用框架。
+PM 独立验收于最终 Worker head `98a8f7bbc105aeb58e02de52f247bb83e04a9912` 完成：Go1.27.1 `go test -count=1 ./internal/node/xray ./internal/node/install` 与上述 trafficpolicy 指定单测均通过；gofmt/diff-check 通过。逐路径确认原有 identity/replay/fail-forward 断言与等价外部 consumer 证明保留，生产调用只新增本函数及 constructor 的真实 binder/stat seam。未执行真实 systemd/Xray 部署，不将 seam 测试夸大为端到端运行验收。

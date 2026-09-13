@@ -116,7 +116,9 @@
 
 ## 当前状态
 
-当前任务 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185)：启动调用方指定的唯一有效配置，复用 N04-F05 并核对 binary/config/service 绑定。技术证据及依赖交接见[唯一任务](workers/n04-f02-start-configured-core-1185.md)。PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`，基线 `0b19d8bd`；Astra medium、capi 自身环境、完全访问/never、sudo、Go 1.27.1 已 fresh 核验。唯一分支 `codex/pm08-n04-f02-1185`，无 Active Worker。PM01 N00-F03 service 绑定 provider 已由 PR #1194 合并（`dfdac1a7`）；本任务在该真实前置上继续，正在创建唯一正式 Worker。原 #1184 的 PM10 迁移测试旧版本断言按 Supervisor 单文件例外一并收口。
+[N04-F02 / #1185](https://github.com/wcyws/xui/issues/1185) 已通过 PM 独立验收，交付 [PR #1190](https://github.com/wcyws/xui/pull/1190)，[唯一接口与证据](workers/n04-f02-start-configured-core-1185.md)。`NewRuntimeStatusProvider().StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})` 消费 PM01 已合并的 N00-F03 binding（#1194，`dfdac1a7`），确认停止/首次未安装后启动固定 xray.service，复用 N04-F05 并核对真实 executable、单配置 argv 和 confdir。inactive/不匹配返回错误，保留 provider 实际快照/cause；不自动恢复或声称完整 Apply/业务 ready。
+
+PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`；唯一 Worker `01a098f7-81be-72d2-9e64-a641edde41d9`，assigned `71a8/xui`，已完成并归档，无 Active Worker。双方 capi 自身环境、Astra medium/Luna max、完全访问/never、sudo、Go1.27.1 均经实测，冻结 `dbf86a01`；实现 `811e9453`，测试隔离 `28603298`。PM 独立 install+xray 联测、trafficpolicy 指定回归、gofmt/diff-check 通过。两项 Supervisor 测试例外分别保留原 #1184 v6 迁移行为与 Bootstrapper→MetaRepository→validator 证明，未改 PM01/PM10 生产。最终 merge/Issue 与分支/干净临时工作区回收见 [tracking #41](https://github.com/wcyws/xui/issues/41)；唯一交付分支 `codex/pm08-n04-f02-1185`。
 
 单运行状态五 ID 组 N03-F07/F08、N07-F01、N02-F10、PM09 N10-F03 已由 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并为 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`，[#1182](https://github.com/wcyws/xui/issues/1182) CLOSED。旧 PM/Worker 均归档且临时工作区/分支已回收；[接口与验证](workers/running-state-1182.md)继续可用，不恢复旧执行链。读取事实不等于 Core 启动或 revision 确认。
 
