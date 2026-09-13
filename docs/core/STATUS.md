@@ -14,7 +14,7 @@ Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `/home/capi/
 
 fresh C17-F07 合同与代码核对：必需 provider C11-F07 已交付，ApplyRawPatch 仍未实现。已创建新正式 PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`，assigned `0bd4/xui`；native list/wait 为 active，实际 rollout 为 Astra medium、完全访问/never，自身环境与 sudo 已核验。唯一任务 C17-F07 消费 helper，校验 patch 后必需 API/统计/稳定身份并返回字段错误；普通实现与验收由 PM 自主执行，完整 C17-F01/maps/Apply 仍是后继。
 
-C17-F07 沿同一 #1227 / draft PR #1228 继续。用户已批准高级 patch 不直接增删用户或修改认证信息，由中心模型管理身份关系；同时要求实际参考 ref 面板模板/配置生成/高级覆盖代码。已通知 PM06 解除等待，定向核对源码后冻结合同并自主继续唯一 Worker/独立验收，无需再批准普通技术选择。批准时尚无 Worker/产品实现，后续事实以 PM tracking #298 与 native Session 为准。完整原文见[身份边界批准](../archive/2026-09-13_USER_RAW_PATCH_APPROVAL.md)。
+C17-F07 沿同一 #1227 / draft PR #1228 继续。用户已批准高级 patch 不直接增删用户或修改认证信息，由中心模型管理身份关系；同时要求实际参考 ref 面板模板/配置生成/高级覆盖代码。已通知 PM06 解除等待，定向核对源码后冻结合同并自主继续唯一 Worker/独立验收，无需再批准普通技术选择。PM 已实际核对 3x-ui `2730e4d0` 模板、DB 用户注入及 API/统计保护，确认可参考其职责分离；自动补回行为与 XUI 已明确的冲突报错按既有裁决取舍，无需再问。Xboard 为订阅模板，只作身份来源分离佐证。具体源码与采用边界由 PM 落任务/manifest；后续 Worker 事实以 #298/native Session 为准。用户纠正已落实为统一参考调查顺序和入口/Role 路由优化，不仅追加提醒。完整原文见[身份边界批准](../archive/2026-09-13_USER_RAW_PATCH_APPROVAL.md)。
 
 高层文档 #1224 曾遇到 GitHub merge API 502/500，远端 main 已包含 merge `4295eeb0`（head `138b3c07`），但 fresh PR metadata 仍 OPEN、#1223 仍 OPEN；Git 已落地与平台生命周期未收口分开记录，保留同一分支/PR，不重复创建任务。
 
