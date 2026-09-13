@@ -26,4 +26,4 @@
 
 本次 Reviewer 正式任务已归档，干净临时 worktree 已回收；root 前任任务和共享 `/work/xui` 保留。
 
-继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已 fresh 接管并归档前任 `01a09821-6930-72f2-a5d8-9f81ae36058a`，保留 `/work/xui`。原交接见[交接证据](../core/SUPERVISOR_HANDOFF_2026-09-13.md)。当前按 [Issue #1179](https://github.com/wcyws/xui/issues/1179) 定向核对单运行状态、PM09 读取及 Core/限制执行的跨 PM 边界；Reviewer `01a098b9-4f11-7441-b539-a7242f1ccbc4` 已正式 active，Astra medium、完全访问、approval never、干净 assigned worktree 和基线已核验。没有活动 PM 或产品实现派遣。
+继任 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已 fresh 接管并归档前任，保留 `/work/xui` 与备份。[运行状态 Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md) 已返回：下一片为单运行状态存取、IPC 与 PM09 直接消费适配。具体旧 A/B API 删除和旧槽数据前向迁移方案待用户批准；没有待返回 PM 或产品实现派遣。Reviewer 已 completed/idle、归档并回收干净临时工作区。不得从旧 active 标签伪造已应用状态；实际启动、资格/限制执行与完整 Apply 仍是后继。
