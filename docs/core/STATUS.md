@@ -12,7 +12,7 @@ Supervisor `01a099dd-2ed9-7d70-96f2-fb0df46a1730`（capi，assigned `/home/capi/
 
 接管文档 #1222 已合并，#1221 已关闭。本轮 PM05 `01a099e0-ce03-7f61-9d2c-9ce4946c67d4` 已返回 C11-F07 最终短证据；产品 #1226 MERGED、#1225 CLOSED，#22/README 已同步，无 Active 或待返回 Worker。PM05 native wait 确认 completed/final 后已归档且列表确认，干净 assigned 7a67 已回收。
 
-fresh C17-F07 合同与代码核对：必需 provider C11-F07 已交付，ApplyRawPatch 仍未实现。下一项为 PM06 消费唯一 helper，校验 patch 后必需 API/统计/稳定身份并返回字段错误；普通实现与验收由新 PM06 自主执行，完整 C17-F01/maps/Apply 仍是后继。
+fresh C17-F07 合同与代码核对：必需 provider C11-F07 已交付，ApplyRawPatch 仍未实现。已创建新正式 PM06 `01a09a0a-0245-70c1-b317-604bc26ee636`，assigned `0bd4/xui`；native list/wait 为 active，实际 rollout 为 Astra medium、完全访问/never，自身环境与 sudo 已核验。唯一任务 C17-F07 消费 helper，校验 patch 后必需 API/统计/稳定身份并返回字段错误；普通实现与验收由 PM 自主执行，完整 C17-F01/maps/Apply 仍是后继。
 
 ## 已交付能力
 
