@@ -88,9 +88,9 @@
 
 ## 本轮交付
 
-[C10-F03 ReplaceDraft / #1269](workers/c10-f03-replace-draft.md) 已实现并通过 PM 独立验收，唯一 [PR #1270](https://github.com/wcyws/xui/pull/1270)，tracking #1253。完整 typed Draft 输入携带目标 NodeID、显式 Version 和全部 Document；service 先基础 schema 验证，再实际消费 F22，返回数据库持久结果。caller Version 原值保存、不递增、不隐式建行、不推进 applied；不是 F02 或完整 HTTP/app 编辑链。产品只新增 drafts/replace.go 与 replace_test.go，store 现有接口足够且未改。
+本轮只交付 [C10-F02 PatchDraft / #1273](workers/c10-f02-patch-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。typed结构化patch按显式字段组修改，F21→版本加一→F22真实保存；F03已交付的caller显式Version不变。冻结细节和Reference见task；后继Function由Supervisor选择。
 
-F21/F22/F06 已交付，接口与证据保留；不重新实施，不恢复旧 opaque stack。唯一 Worker 已自然完成并归档，无 Active Worker。本轮只交付 C10-F03，后继选择由 Supervisor 负责。
+F21/F22/F06/F03既有能力与接口证据继续保留，不恢复旧opaque stack或旧Role。
 
 ## 完成定义
 
@@ -112,9 +112,9 @@ F21/F22/F06 已交付，接口与证据保留；不重新实施，不恢复旧 o
 
 ## 当前状态
 
-本轮 PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，assigned `9d0a/xui`，真实 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GitHub wcyws 已核验。intake `75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。唯一 Function #1269 / PR #1270 / branch `codex/pm17-c10-f03-1269`；PM [固定验收](https://github.com/wcyws/xui/pull/1270#issuecomment-5654590518) head `907261e5d9f2f0c7fab98ca95e105538f655fa7c`，5/5定向测试、gofmt/diff-check PASS。真实迁移→F21创建→service两份完整替换→数据库重开读回已证明；失败保原行/缺行不插入。drafts 产品树 `170e41a5ed030e40b4f747a1926a2977f48bb1e7`，store/drafts 树 `3ef2a243d20ab9058d70958da5b9a0a2477331bc` 未变；final/merge与分支/树收口证据见 tracking。
+本轮 PM `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，assigned `/home/capi/.codex/worktrees/5bf9/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GitHub wcyws已核验。fresh baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`；唯一Function #1273、分支 `codex/pm17-c10-f02-1273`。任务已冻结，唯一Worker待创建，未记为Active。
 
-Worker `01a09b98-2e61-75c1-b121-29de6297cf06`，assigned `887b/xui`，真实 Luna/max/danger-full-access/never、自有环境/sudo/GH已核验；final `9481996c2286612520df92317854d0aeac3d3f20`，native completed/error=null 后已归档并在列表确认，无 Active Worker。冻结/实读Reference/接口/最小验证见本次task。
+C10-F03 / #1269 CLOSED / [#1270 MERGED](https://github.com/wcyws/xui/pull/1270)，merge `51b460e3471036dba287cd9c2e0dbba2d4dbdf2f`；完整替换保留caller Version，真实保存与独立验收见 [F03 task](workers/c10-f03-replace-draft.md) 和tracking。旧Worker自然完成并归档；不会重新实施。
 
 [C10-F06 / #1263](workers/c10-f06-compile-preview.md) 与 [PR #1264](https://github.com/wcyws/xui/pull/1264) 已合并收口；固定验收/产品树/生命周期见 task 与 tracking [最终回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5654355055)。无旧 Active Worker。
 
@@ -159,4 +159,4 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 
 `db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；HTTP/app 全局装配尚未实施。
 
-Zcode 回执：`none`（本片是主线必需保存 provider；#287 仅新增 Reference ID 触发，本次沿用 3x-ui，无新 ID）。既有 #291/#1265 的验收由 Supervisor 指派 PM06 独立处理，不是本片依赖。
+Zcode 回执：`none`（F02是主线必需保存provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
