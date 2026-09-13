@@ -95,15 +95,7 @@
 | Xray 进程/Stats/API | `XTLS/Xray-core` | 配置测试、运行和统计 |
 | Node 安装布局 | `XTLS/Xray-install` | service和目录；不采用旧双Slot管理 |
 
-只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
-
-## 建议起步
-
-1. `N04-F01` — `TestConfig(binary, configPath)`
-2. `N03-F07` — `RunningConfigRepo.Get()`
-3. `N03-F08` — `RunningConfigRepo.Upsert(state)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+围绕当前实现问题精读参考源码；需要本地副本时放到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
 ## 完成定义
 
