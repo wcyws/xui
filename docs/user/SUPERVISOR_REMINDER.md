@@ -4,9 +4,9 @@
 
 ## 当前执行
 
-工程实现估算约30%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增配置追踪后的覆盖为483/1571点。#1233已合并，原PM/Worker均自然完成并归档。#1235已确定输入衔接：下一项PM05 C11-F04薄聚合，之后PM06 C17-F01；实现进展查[PM05 tracking](https://github.com/wcyws/xui/issues/22)和fresh Role状态。最新证据与保全见[STATUS](../core/STATUS.md)。
+工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增配置追踪和节点聚合后为183/534项、488/1571点（31.1%），不是端到端完成率。PM05 C11-F04已通过[#1242](https://github.com/wcyws/xui/pull/1242)交付并自然返回/归档；后继PM06 C17-F01消费同次聚合及显式元数据完成总编译，生产持久冻结和Push链仍未闭合。
 
-正式 Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成 fresh 接管并归档前任，继续执行已确定的输入聚合链。PM05 `01a09ab0-7225-7a92-9733-0b98c553e3ef` 已在独立 `b77d/xui` 启动 C11-F04；Astra medium、danger-full-access/never 已核验。PM负责冻结签名、唯一Worker及验收合并，后继仍为PM06 C17-F01。
+Supervisor `01a09aae-84e6-7570-b8ae-ac08f196fe2f` 已完成fresh接管，前任已归档。正式PM06 `01a09acd-39e0-75b2-b248-e2a7f94abd31` 已在 assigned `b9d5/xui` 启动C17-F01；Astra medium、danger-full-access/never及capi自有环境已核验；动态证据和保全见[STATUS](../core/STATUS.md)，不恢复旧PM或重复选题。
 
 ## 执行边界
 
