@@ -10,9 +10,9 @@
 
 Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 已在实际 assigned `ccd1/xui` 完成 fresh 接管，前任 `01a09b8c` 已短确认并归档。前轮 PM06/PM17 及 Worker 最终返回与归档列表已核对，未恢复旧 Role。文档 #1268 MERGED/#1267 CLOSED，接管 `origin/main=20c8ef48f7266566a3b7f865bff1e6153ed193b4`。
 
-本轮已创建新正式 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，实际 assigned `5bf9/xui`、列表 active，任务为 C10-F02 局部编辑并保存配置，具体接口及验收由 owning PM 冻结和完成。F21/F22是真实依赖；F03保持caller Version，不等于F02的局部编辑/版本递增。当前尚未交付F02，不增加覆盖数字。
+本轮已创建新正式 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，实际 assigned `5bf9/xui`、列表 active，任务为 [C10-F02 / #1273](https://github.com/wcyws/xui/issues/1273) 局部编辑并保存配置。PM已核验 Astra medium/full-access/never、自有环境/sudo/GH；按实际3x-ui参考冻结为仅替换显式提交的typed配置组，未提供保留，版本加一后消费真实F22；具体验收由owning PM完成。F21/F22是真实依赖；F03保持caller Version，不等于F02的局部编辑/版本递增。当前尚未交付F02，不增加覆盖数字。
 
-持续履职，普通PM收口不是停点。本轮唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271)，本轮原文见[archive](../archive/2026-09-14_USER_DRAFT_REPLACE_CONTINUATION.md)，前序交付与保全来源见[交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
+持续履职，普通PM收口不是停点。本轮唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271) / [PR #1272](https://github.com/wcyws/xui/pull/1272)，本轮原文见[archive](../archive/2026-09-14_USER_DRAFT_REPLACE_CONTINUATION.md)，前序交付与保全来源见[交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
 
 ## Zcode 返回验收
 
@@ -20,7 +20,7 @@ ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已由本轮新正式 
 
 [PM 独立验收](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)证明 exact source→真实 BuildNodeIR/CompileNode→四份核心产物逐字节重现、12条Trace指针回解析、nil patch失败零产物与HY2认证变化负控、官方固定Core两份配置检查通过。[生命周期](https://github.com/wcyws/xui/issues/291#issuecomment-5654525795)已回读。此为隔离示例，没有 main 产品采用、Worker、Push/Apply/运行确认或覆盖数字增加。
 
-PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。Zcode: none（本次验收无新 Function/Reference ID，#287 未触发；PM17 当前保存服务是主线必需 provider，不投递）。
+PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。本轮 Zcode: none（F02是主线必需保存provider；沿用3x-ui Reference ID，#287的新ID条件未触发）。正常监控fresh查询没有codex-review返回。
 
 ## 接管结果
 

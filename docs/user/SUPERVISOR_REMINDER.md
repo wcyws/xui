@@ -4,7 +4,7 @@
 
 ## 当前执行
 
-用户已手动开启持续工作。Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 已在实际 assigned `ccd1/xui` fresh 接管；前任 `01a09b8c` 已短确认并归档。#1268 MERGED/#1267 CLOSED，接管基线 `20c8ef48`，此前 PM06/PM17 及 Worker 均已最终返回归档。本轮新 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0` 在 assigned `5bf9/xui` 开始 C10-F02 局部编辑保存；具体接口由 PM 按 Reference 与 current 冻结。当前未宣称交付。本轮唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271)，前序证据见[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
+用户已手动开启持续工作。Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 已在实际 assigned `ccd1/xui` fresh 接管；前任 `01a09b8c` 已短确认并归档。#1268 MERGED/#1267 CLOSED，接管基线 `20c8ef48`，此前 PM06/PM17 及 Worker 均已最终返回归档。本轮新 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0` 在 assigned `5bf9/xui` 开始 C10-F02 局部编辑保存；[任务#1273](https://github.com/wcyws/xui/issues/1273) 的typed配置组局部替换与版本加一接口已由 PM 按 Reference/current 冻结。当前未宣称交付。本轮唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271)，前序证据见[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)。
 
 PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算188/534项、505/1571点（32.1%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。PM17 `01a09b93` 的 C10-F03 完整配置替换保存服务已由 #1270 合入；HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
 
