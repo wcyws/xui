@@ -8,6 +8,8 @@
 - 单运行状态迁移 PM08 `01a098c6-64a8-7bb0-8271-9c35d129b354` 已返回最终短证据包、completed/idle 并归档，干净 e08c 工作区已回收。Worker 由 PM 完成归档、回收，无待返回的上轮 PM。
 - 新 PM08 `01a098df-4146-7210-92b1-d3ea9f00f187` 已正式 active，执行 [#1185](https://github.com/wcyws/xui/issues/1185) / N04-F02 真实启动原语；assigned `ea70/xui`，真实 Astra medium、完全访问、approval never、当前用户环境及 Go1.27.1 已核验。Supervisor 仅核对高层生命周期，PM 管理 Worker、独立验收及合并。
 
+- PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 已正式 active，assigned `327c/xui`，执行 [#1188](https://github.com/wcyws/xui/issues/1188) / N00-F03 最小 Xray service 绑定。PM08 原 #1185 等待该 provider 合并，未创建不可执行 Worker；这是代码依赖，不是用户裁决。PM01 是当前共享 catalog 唯一写入者，PM08 合并后再消费与修改。真实turn_context已核验Astra medium、完全访问/never；capi自身环境、sudo、Go1.27.1和干净assigned基线均通过。
+
 ## 已交付能力
 
 - [PR #1184](https://github.com/wcyws/xui/pull/1184) 已合并，merge `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`，#1182 CLOSED。N03-F07/F08、N07-F01、N02-F10、N10-F03 已迁移为单运行状态持久化及可调用的 IPC/PM09 读取链。
@@ -18,7 +20,7 @@
 
 ## 下一步与真实边界
 
-N04-F02 已有 current 职责和 N04-F05 provider；PM08 须仔细审核 Xray-install/Xray-core 的实际源码，结合 XUI 冻结并实现 binary/config 与受管理服务的最小真实绑定。不能忽略配置输入、仅执行 systemctl start 后因 nil 报成功。必需的跨 owner 安装/服务前置由 PM 精确交接 Supervisor 协调，不用空接口绕过。
+PM08 已精读官方 Xray-install/Xray-core，确认缺少 binary/config→xray.service 的生产绑定 provider。PM01 #1188 先提供 N00-F03 最小绑定与 daemon-reload，PM08 #1185 随后消费并启动、核对真实状态。双方直接对齐接口、单文件配置语义与实际 drop-in/confdir 影响；不引入下载、Core配置生成或空provider。N04-F02不能忽略配置输入、仅执行systemctl start后因nil报成功；绑定成功也不表示服务已启动。
 
 完整 Apply、真实运行确认 writer、PM10 资格/限制执行、生产 Agent composition 与中心 polling/Dashboard 仍未由本片交付。配置文件/服务命令成功、policy 存储和 unknown 回执都不能冒充完整运行与限制成功。
 
