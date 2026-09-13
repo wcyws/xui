@@ -124,16 +124,17 @@
 
 ## 当前状态
 
-N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已通过 PM 验收，交付 [PR #1174](https://github.com/wcyws/xui/pull/1174)；[tracking #41](https://github.com/wcyws/xui/issues/41)记录合并与最终分支/worktree回收事实。[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)：`deploy.CheckCandidateConfig(revisionID, binary, configPath)` 真实调用 N04-F01 一次，原样返回本次标识、TestResult及provider error；不提交配置/策略/运行状态，不启停Core。N08-F05尚待实现，本片不表示完整Apply。
+当前任务为 N08-F05 [#1175](https://github.com/wcyws/xui/issues/1175)，唯一分支 `codex/pm08-n08-f05-1175`，[精确接口、路径与 Worker 证据](workers/n08-f05-check-bundle-config-1175.md)，[tracking #41](https://github.com/wcyws/xui/issues/41)。本片连接共享 Bundle 本次标识与真实候选检查，不是完整 Apply。
 
-PM `01a09893-cbd7-7a12-8944-153010cca4f9`，assigned `/home/capi/.codex/worktrees/f158/xui`，capi 自身环境与认证，Astra/medium、完全访问/never；基线 `949124c7016fdb3bf3b236a801ffdf133675a53d`。Worker `01a09895-6e04-7eb2-9cf0-914888a72d6f`，assigned `/home/capi/.codex/worktrees/d1c3/xui`，Luna/max、完全访问/never及sudo可用经核验，同一任务链完成后已clean detach交回唯一分支。PM独立复核实现 `2dc975e5`、文件不变补正 `644d23a0` 与两个目标包测试通过；gofmt/diff-check通过。Worker正式任务已completed并归档，无Active Worker；干净临时工作区与分支在合并后由PM回收，最终核验见tracking #41。PM任务保留由Supervisor决定生命周期。无未授权变通或技术债。
+PM `01a098aa-3324-75a3-940e-78f672e19cf0`，assigned `/home/capi/.codex/worktrees/5133/xui`，capi 自身环境与认证，实际 Astra/medium、完全访问/never、sudo 可用已核验；fresh baseline `31b9fddafdd07cf57a70f85745a08f78addfb8e9`。唯一 Worker 待启动，无授权变通或技术债。PM 保留由 Supervisor 决定生命周期。
 
+N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已由 [PR #1174](https://github.com/wcyws/xui/pull/1174) 合并至 `31b9fdda`，Issue关闭，旧 PM/Worker 已归档且干净工作区/分支回收。其[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)仍可消费，不恢复旧任务。
 
 已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存 PM10 policy，Applied=true 只代表存储成功，不证明限制已经执行。slot.list 读取链保留。
 
 2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 授权 PM07 作为唯一 integrating owner 迁移共享 Bundle 与本领域 target/直接 fixture；永久 ownership 不变，无新 PM08/Worker Session。新合同为 bundle.xui/v2、revisionId 与真实运行/恢复结果，N08-F02 移除 A/B 校验并仅接受新 schema/目标 Node；精确合同见 [目标校验说明](workers/n08-f02-validate-bundle-target.md) 与 [PM07 唯一任务](../PM07/workers/bundle-single-config-1171.md)。本片实现提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b` 已通过 PM 验收：新 Bundle→Inspect→真实 MetaRepository target→Extract、错误 schema/Node、真实结果 round-trip 与原有 policy/counter 测试通过；交付 [PR #1172](https://github.com/wcyws/xui/pull/1172)，tracking #41 同步合并及直接消费事实。
 
-N08-F05/F06、N07-F04、单运行状态存取与 PM10 资格/限制执行仍是后继依赖；现有叶子能力及 collection-policy 落库不证明完整 Apply、限制重施加或 IPC 编排完成。旧状态库、SlotRepo/GetSlots/slot.list 与失败恢复保留，后续迁移不得误删读链。
+N08-F06、N07-F04、单运行状态存取与 PM10 资格/限制执行仍是后继依赖；现有叶子能力及 collection-policy 落库不证明完整 Apply、限制重施加或 IPC 编排完成。旧状态库、SlotRepo/GetSlots/slot.list 与失败恢复保留，后续迁移不得误删读链。
 
 ## 接口与任务证据
 
