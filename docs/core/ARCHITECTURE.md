@@ -87,8 +87,7 @@ Draft / Client / Template
         → final Xray JSON
 ```
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 确定下一实现顺序：PM05 在
-C11-F04 内冻结输入签名并实现薄节点聚合，再由 PM06 实现 C17-F01。C11-F04 已在 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付 `xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR, error)`，精确输入及验证见 [PM05 合同](../pm/PM05/workers/C11-F04.md)；C17-F01 已在 [PR #1246](https://github.com/wcyws/xui/pull/1246) 交付 `compiler.CompileNode(CompileInput) (CompiledNode, error)`，其[显式输入和产物合同](../pm/PM06/workers/c17-f01-compile-node.md)供 PM17 消费。
+C11-F04 已在 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付 `xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR, error)`，精确输入及验证见 [PM05 合同](../pm/PM05/workers/C11-F04.md)；C17-F01 已在 [PR #1246](https://github.com/wcyws/xui/pull/1246) 交付 `compiler.CompileNode(CompileInput) (CompiledNode, error)`，其[显式输入和产物合同](../pm/PM06/workers/c17-f01-compile-node.md)供 PM17 消费。
 PM05 唯一拥有 `internal/xraymodel/node.go`、`node_test.go`，父包复用现有 ir/inbound/outbound；不能让
 ir 反向 import 已依赖它的 builders。聚合返回同次 resolved neutral NodeIR、typed inbound/outbound 列表及
 warnings/validation 信息；neutral 视图继续供图校验、routing/stats 与 trace 使用，不从最终 JSON 反建。
@@ -96,6 +95,7 @@ warnings/validation 信息；neutral 视图继续供图校验、routing/stats �
 PM17 保存并冻结配置、按实际入站投影 PM04 持久凭据和统计身份，另传显式 Core/version/APIAddress 与
 raw patch 的 presence/value。C09-F08 已提供绑定及统计身份，但不含凭据，也不是跨 Draft/Client 的原子快照；
 冻结与生产投影仍由 PM17 衔接 PM04 provider。Compiler 不读 DB、不补身份或默认端口。
+[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 将下一首片限定为 PM17 typed Draft 的创建/读取与生产 migration 注册；修改保存与预览是后继能力。Document 保存配置及引用，不复制 PM04 身份/绑定为第二份可变真相；只有 nodeID 的初始记录可明确尚未配置 Core 元数据，不能生成示例默认。后继由 PM17 在一次短事务中，通过自身纯读路径和 PM04 提供的事务读入口冻结配置、绑定、凭据与统计身份，结束事务后编译。现有直接使用 `*sql.DB` 的 Get/List 不会因外包 `WithTx` 自动加入同一事务；这些后继读取接口尚未交付。
 C17-F01 对 patch 后最终 JSON 核对 identity maps 并调用 F10；C10-F06 消费其返回的 trace，PM10 消费同次
 compiled artifact，不为策略独立重编译。中心 target/API 元数据 provider 及 PM03→PM01 的同源 Agent 配置
 传写仍未实现，不能用已有 Agent config reader 冒充这些 provider。

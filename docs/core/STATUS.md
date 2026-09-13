@@ -8,7 +8,7 @@
 
 同次节点模型聚合与完整配置编译均已交付，PM05/PM06及各自Worker已自然返回并归档，两个产品分支已清理。下一依赖是PM17的持久配置、同次输入冻结及真实预览调用；按current catalog、实际仓库和历史Zcode占用fresh核对后选择最小任务，不重复派遣F04/F01，也不把显式测试输入当生产provider。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 已完成[正式交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)，前任已确认通知并归档。正式 Reviewer `01a09af5-86e7-73b3-b914-24ccf08d886e` 在 assigned 8004 按 [#1249](https://github.com/wcyws/xui/issues/1249) 只读判断 PM17 持久输入、PM04 同次读取与 PM00 migration 注册边界，并核对历史 #197/#201 及其 stack；不重做编译器终验。暂无新 PM/Worker；结论后直接派最小依赖闭合首片。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 已完成[正式交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)，前任已确认通知并归档。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 已返回并归档，未做产品终验。正式 PM17 `01a09aff-188a-7b21-9566-ff704133c403` 在 assigned 9181 接手 C01-F21：typed Draft、GetOrCreate 与生产 migration；单次获准修改 app/migrations.go 及直接测试，PM00 永久 ownership 不变。F22 保存修改和跨 Draft/Client 同次冻结仍是后继。旧 #196/#197 与六级 stack 的独有工作由 PM17 先保全，再按唯一 PR 规则接管，不能直接恢复旧合同。
 
 ## 本次 Zcode 发布
 
@@ -35,7 +35,7 @@ Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/wo
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。#1249 只处理持久输入及跨 PM 读取边界，结论交 owning PM 实施并直接修正 PM17 README 中过时的 F04/F01 待实现描述。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
+上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。PM17 按 #1249 实施首片并直接修正 README 中过时的 F04/F01 待实现描述；其 catalog 特许仅限本次真实接口/调用与 F06 实际产物说明。PM04 后继事务读入口及其 README 补充由未来 owning PM04 处理。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
 
 ## 裁决与保全
 
