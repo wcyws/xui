@@ -43,7 +43,7 @@
 
 ## 输入与交付
 
-**主要输入：** 当前产品和架构基线，无业务 PM 前置。
+**主要输入：** 当前产品和架构基线；领域装配消费已交付的对应 PM provider。
 
 **主要交付：**
 - 建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。
@@ -72,7 +72,7 @@
 
 ## 协作关系
 
-**实现依赖：** 无业务 PM 前置。
+**实现依赖：** 平台基础无业务 PM 前置；本次 Draft PATCH composition 依赖 PM17 C02-F18 / C10-F02 与既有 Draft repository。
 
 直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
 
@@ -116,7 +116,11 @@
 
 [Dashboard production composition 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C28-F01-production-composition.md)确认 migration 2007 与 persisted Snapshot reader 已接入真实 Controller/HTTP。可信 Snapshot 缺失时仍为 unavailable；持续采集/polling是否闭合须按真实 provider另核。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+本次 [Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) 补强 C00-F04/C02-F01，沿用唯一 [PM tracking #17](https://github.com/wcyws/xui/issues/17)。任务 current、冻结路径与最小验证见 [draft-patch-composition](workers/draft-patch-composition.md)。PM17 provider #1278 已合并 `99f94bda6361f2997b385eb87db310f10cf60c84`，Supervisor 已确认最终收口；PM00 从该 fresh origin/main 开始唯一 `codex/pm00-draft-patch-composition-1279` 分支。当前仅准备，尚未实现生产接线；Worker 待创建，PR 待建立。
+
+正式 PM00 为 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned `d4a7/xui`；真实 rollout 已核验 Astra/medium/danger-full-access/never，capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws。未操作共享工作树或保全资源。
+
+Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserve #287 的新增 ID 条件未触发）。
 
 ## 接口与任务证据
 
@@ -124,6 +128,7 @@
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [Draft PATCH 真实 Controller 装配](workers/draft-patch-composition.md)
   - [c00-f01-controller-config-644](workers/c00-f01-controller-config-644.md)
   - [c00-f02-foreign-keys-correction-130](workers/c00-f02-foreign-keys-correction-130.md)
   - [c00-f03-nodes-composition-140](workers/c00-f03-nodes-composition-140.md)
