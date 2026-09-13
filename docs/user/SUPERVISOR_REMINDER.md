@@ -14,8 +14,7 @@
 
 单运行状态 #1184、服务绑定 #1194、指定配置启动 #1190 均已合并，相关 Issue 关闭，全部已派 PM 返回并归档；Worker、分支及干净临时工作区已回收。两项测试例外已闭合，无待返修项。PM 验证通过不代表真实 systemd/Xray 已部署，也不代表完整 Apply、运行确认 writer、PM10 限制或生产接入完成。
 
-当前 Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 因累计上下文混用风险已冻结新增 Function，等原链全部自然返回后进入 [正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_RUNTIME.md)。新 Supervisor fresh 接管、同步继任事实并归档旧任务后持续推进，无需用户逐函数指令。交接触发来自上下文风险，不是单轮任务完成。
-
+当前 Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1` 已完成 fresh 接管，前任 `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已确认并归档，保留 afd7 工作区。[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_RUNTIME.md) 仅作交付证据。正式 Reviewer 正定向判断运行确认与 PM10 限制执行的下一依赖闭合任务；继任持续推进，不恢复历史候选队列。
 无真实产品选择或交接触发时继续推进。再次察觉上下文污染风险时，冻结新调度，让已派 PM 自然完成、等全部返回，再持久化交接，不催促或强停。
 
 共享 `/work/xui`、原始备份、root 旧任务与本次 assigned 工作区保留，具体路径见 [STATUS](../core/STATUS.md)。要求与原文见 USER_REQUIREMENTS、USER_DIALOGUE 和 archive 索引。

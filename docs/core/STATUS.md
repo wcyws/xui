@@ -4,9 +4,11 @@
 
 ## 当前角色与交接
 
-Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29`，assigned `afd7/xui`，capi 自身环境、Astra medium、完全访问/approval never 已核验。因累计上下文状态混用风险冻结新增 Function 后，已等全部原派 PM 自然返回。PM08 #1182、PM01 #1188、PM08 #1185 均已合并、最终返回、completed/idle 并归档；其干净临时工作区及任务分支已回收，Worker 生命周期由各 PM 收口。当前无待返回 PM、无 Active Worker。
+Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`，assigned `/home/capi/.codex/worktrees/3bfa/xui`。2026-09-13 fresh 核验 capi 自身 HOME/CODEX_HOME/config/auth、实际 Astra medium、danger-full-access/approval never、sudo、Go1.27.1 与 GitHub wcyws；接管时 assigned 干净，HEAD=origin/main=`9f81897d4d958d0c4304e809580d4ed5257893ad`。前任 `01a098b7-7cf0-7c71-a06c-d12f867b6f29` 已收到接管证据并归档，afd7 工作区保留。
 
-按 [正式交接](SUPERVISOR_HANDOFF_2026-09-13_RUNTIME.md) 创建新 Supervisor，继任 fresh 接管后同步继任事实、归档本任务并继续自主推进。这是上下文交接，不是因 Function 完成而停止项目。历史任务不恢复。
+#1184/#1194/#1190/#1193 均 MERGED，#1182/#1188/#1185/#1192 CLOSED。归档列表确认原三个 PM、三个 Worker 与 Reviewer 已归档，交接列明七个临时工作区已回收，无原链待返回 PM。没有恢复历史 Role 或 Zcode；历史 worktree/分支不清理。
+
+已创建正式 Reviewer `01a09914-b8bf-77e0-8238-cb6a8828af2c`（assigned `fb2e/xui`，Astra medium），定向核对运行确认 writer、Apply 与 PM10 限制执行的跨 PM 依赖，选择下一可闭合最小任务；只读分析，结论留 #41，未派产品 Worker。活动情况以 fresh Session 为准。继任持续自主推进，不等待前任逐函数指派。
 
 ## 已交付能力
 
@@ -26,4 +28,4 @@ Supervisor `01a098b7-7cf0-7c71-a06c-d12f867b6f29`，assigned `afd7/xui`，capi �
 
 共享 `/work/xui` 本地 main 保留旧 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238` 和原 main/index/文档成果，禁止 reset/clean/checkout/merge/rebase 覆盖。保留 `/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`、root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828` 及其工作区；不清理其他历史 worktree。前任 capi `01a09821-6930-72f2-a5d8-9f81ae36058a` 已归档，共享工作区保留。
 
-本 Supervisor assigned `/home/capi/.codex/worktrees/afd7/xui` 在交接后保留。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
+前任 Supervisor assigned `/home/capi/.codex/worktrees/afd7/xui` 保留。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。

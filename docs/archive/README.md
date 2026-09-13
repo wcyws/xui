@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 运行状态交付后 Supervisor 正式继任](2026-09-13_USER_RUNTIME_SUCCESSION.md)
+
 - [2026-09-13 单运行状态迁移批准与参考源码优先](2026-09-13_USER_RUNNING_STATE_APPROVAL.md)
 
 - [2026-09-13 Supervisor 正式继任](2026-09-13_USER_SUPERVISOR_SUCCESSION.md)
