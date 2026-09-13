@@ -1122,7 +1122,7 @@
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18冻结后继接线：PATCH /api/v1/nodes/{id}/draft → httpdrafts.NewPatchHandler(drafts.NewPatchService(realRepository))；本次F18不修改全局router/app，不声明该路由已注册。 |
 | Result / debug | 启动时打印路由数量 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -1138,7 +1138,7 @@
 | Output | error |
 | Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
 | Calls | — |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 |
 | Result / debug | API_BAD_JSON |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -1154,7 +1154,7 @@
 | Output | 无 |
 | Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
 | Calls | — |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18使用WriteAPIResultContext输出真实Draft Result并传播request_id与writer error；成功200，失败沿现有common映射。 |
 | Result / debug | 附 request_id |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -1389,14 +1389,14 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | transport / 3 |
-| Responsibility | Patch Draft only. |
-| Input | node_id/patch |
-| Output | NodeDraft |
+| Responsibility | 将局部配置HTTP输入适配到真实C10-F02，仅保存中心Draft。 |
+| Input | `r.PathValue("id")`与原context；JSON对象可选inbounds/outbounds/core/raw_patch，结构沿typed Document；缺省保留、组null拒绝、列表完整值；[HTTP冻结task](../pm/PM17/workers/c02-f18-patch-draft-http.md) |
+| Output | common Result envelope；data为F02真实持久drafts.Draft（node_id/draft_version/document/created_at/updated_at），request_id贯通；HandlePatchDraft返回error |
 | Caller / actor | C02-F01 |
 | Calls | C10-F02;C02-F02;C02-F03 |
-| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_DRAFT_PATCH |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | NewPatchHandler(DraftPatcher)提供ServeHTTP/HandlePatchDraft；DecodeJSON→一次PatchDraft→WriteAPIResultContext。四组按显式值映射drafts.Patch，RawPatch内部present/value三态与大数保持；未知字段沿既有JSON惯例忽略，不映射Version/schema/Traffic Policy/Quota/身份body。空对象仍由F02保存递增；Core空对象保存未配置态。C02-F01全局router/app装配留PM00后继，不计本片。 |
+| Result / debug | API_DRAFT_PATCH为事件；空body/非对象/组null/类型错误/尾随JSON经DecodeJSON为API_BAD_JSON；provider错误沿common映射，handler保留provider与writer cause。 |
+| Minimal verification | HTTP JSON→ServeMux→真实F02/repository/migration保存并读回；显式替换/未选保留、列表清空、RawPatch三态大数、空patch版本；错误输入不改原行及必要cause。 |
 
 
 ## C02-F19 — `HandleValidateDraft(w,r)`
@@ -3443,7 +3443,7 @@
 | Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C09-F03;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
 | Calls | C01-F21;C01-F22 |
 | State / side effect | F21读取/创建明确空态→仅修改显式字段组→已读Version加1→F22保存；新行首次patch返回2，空patch仍保存加1。两个既有repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 |
-| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；不修改schema/显式目标，不默认填充/编译/Push/推进applied；F03继续保存caller Version；HTTP/app及其他caller接入不计本片。 |
+| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；不修改schema/显式目标，不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18按其冻结HTTP DTO直接消费本签名，全局router/app和其余caller留后继。 |
 | Minimal verification | 真实migration与repository连续局部编辑、未选字段保持、typed/RawPatch三态大数、版本+1及数据库重开；编码失败已有行不变、provider cause；见task。 |
 
 

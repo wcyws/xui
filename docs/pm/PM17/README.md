@@ -112,7 +112,7 @@ F02/F03/F06/F21/F22已交付，接口和任务证据保留；不恢复旧opaque 
 
 ## 当前状态
 
-本轮PM `01a09bce-d148-7322-9844-c61c9ba0ce22`，assigned `/home/capi/.codex/worktrees/c15a/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GH wcyws已核验。baseline `fe956ecaf4b76c934eb97df2fd159285e558f0da`；唯一Function [#1277](https://github.com/wcyws/xui/issues/1277)，分支 `codex/pm17-c02-f18-1277`。Worker待创建，尚无实现/验收完成声明。冻结接口、允许路径、Reference与最小真实链验证见[F18 task](workers/c02-f18-patch-draft-http.md)。
+本轮PM `01a09bce-d148-7322-9844-c61c9ba0ce22`，assigned `/home/capi/.codex/worktrees/c15a/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GH wcyws已核验。baseline `fe956ecaf4b76c934eb97df2fd159285e558f0da`；唯一Function [#1277](https://github.com/wcyws/xui/issues/1277)，分支 `codex/pm17-c02-f18-1277`。唯一Worker `01a09bd3-925b-7cd3-9a59-ff817a284f3e` 已materialized且active，assigned `/home/capi/.codex/worktrees/9f87/xui`，真实Luna/max/danger-full-access/never与冻结HEAD已核验；自有环境核验由Worker完成并回报后实施。唯一[PR #1278](https://github.com/wcyws/xui/pull/1278)处于draft，尚无实现/验收完成声明。冻结接口、允许路径、Reference与最小真实链验证见[F18 task](workers/c02-f18-patch-draft-http.md)。
 
 C10-F02 / #1273 CLOSED / [#1274 MERGED](https://github.com/wcyws/xui/pull/1274) `94515d2c`，[F02 task](workers/c10-f02-patch-draft.md)保留独立验收fixed `e9d8987f`、真实连续patch→reopen及4项测试证据；drafts树 `e6b71099bc899a11d84d4fb820464d992a73c979`。前轮PM/Worker已结束归档，本轮不重新实施。
 
