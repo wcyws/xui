@@ -12,10 +12,10 @@
 
 ## 当前进展与交接
 
-当前 Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）已完成 fresh 接管；#1206 MERGED、#1204 CLOSED，前任已收到回执并归档，3bfa 保留。原派 PM08/PM10 与 Worker、两 Reviewer 均已最终返回归档，临时工作区和任务分支已回收。定向 Reviewer 与 C17-F02 PM06/Worker 已自然返回、归档回收。新正式 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724` 正在执行 C17-F06 显式地址的 Core 管理 API 配置，由 PM 管理 Worker、独立验证及产品合并，尚未交付。
+Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）因跨 PM/多轮状态混用风险已冻结新增 Function，原派两次 PM06 均已自然完成；没有待返回 PM 或 Active Worker。C17-F02 #1212 与 C17-F06 #1216 已合并，分别通过 PM 独立真实 Core 验证。完整证据、限制及可复制提示见 [正式编译交接](../core/SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)。
 
-C17-F02 #1212 已合并：持久身份进入真实编译 JSON，产出精确 client/inbound 映射，并经 PM 独立 SQLite/Core→N06-F06→N04-F08 认证删除验证。N04-F08 #1200、N06-F06 #1205 继续有效。完整 C17-F01/raw-patch 后映射核对、C23-F09 同次产物与资格、revision/Bundle 绑定和 Agent composition 仍缺；编译映射不等于已应用运行目标，运行确认 writer 仍缺可信 revision 来源。验证不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情和证据见 [STATUS](../core/STATUS.md)。
+任务通知、wait/list 与最后 PM 归档请求无回执，`01a09968-9414-7fa2-a64a-15f21d6d2724` 的归档结果尚未确认，干净 `6f98` 保留；其正式 rollout task_complete/最终回复及 GitHub 收口均已核对，不恢复产品任务。尚未创建继任，本任务保持可恢复；继任 fresh 核对 PM 归档后回报并归档本 Supervisor，保全 `851f` 并持续推进。
 
-当前已因跨 PM 与多轮基线/生命周期状态混用风险冻结新增 Function；等待唯一在途 C17-F06 PM06 自然最终返回，再按 #1217 完成持久化和正式交接。不得催促或中断当前任务。主动监控上下文污染，尤其多轮 Reviewer/PM 通信后自检职责漂移；出现风险时冻结新 Function，让原派 PM 自然完成、等全部返回，再持久化正式交接，不催促或强停。
+已交付：持久身份→实际入站 JSON/精确映射→真实 VLESS 移除，以及显式地址→真实本地管理 API 片段。完整 C17-F01/raw-patch 后映射与 API 规则核对、C23-F09 同次产物/资格、revision/Bundle/Apply 和 Agent composition 仍缺，运行确认 writer 仍缺可信 revision 来源。测试不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情见 [STATUS](../core/STATUS.md)。
 
-共享 `/work/xui`、原始备份、root 旧任务与本次 assigned 工作区保留，具体路径见 [STATUS](../core/STATUS.md)。要求与原文见 USER_REQUIREMENTS、USER_DIALOGUE 和 archive 索引。
+`/work/xui` 与三份指定备份已核对存在；旧 `afd7` intake 已缺失，`3bfa` intake 后再查已缺失，来源未核实，本任务未删除或重建。禁止用历史保存要求冒充当前目录存在。所有保全边界、已授权删除范围和后继规则见 STATUS、USER_REQUIREMENTS 与交接。
