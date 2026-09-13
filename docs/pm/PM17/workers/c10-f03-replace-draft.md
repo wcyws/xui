@@ -1,6 +1,6 @@
 # C10-F03 — Replace typed Draft configuration
 
-PM17 / [Function #1269](https://github.com/wcyws/xui/issues/1269) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f03-1269`，target main，intake `75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。PM 管理唯一 PR；Worker 在实际 assigned 树 detached 提交，不建分支/PR、不 push。
+PM17 / [Function #1269](https://github.com/wcyws/xui/issues/1269) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f03-1269`，target main，intake `75fdb62437d1ac90d2a045eb64bd2d0c704b0c7a`。PM 管理唯一 [PR #1270](https://github.com/wcyws/xui/pull/1270)；Worker 在实际 assigned 树 detached 提交，不建分支/PR、不 push。
 
 ## Worker route 与权属
 
@@ -44,3 +44,12 @@ PM `01a09b93-1beb-7433-8217-0f8e9e06798a`，assigned `/home/capi/.codex/worktree
 已实现仅限 `internal/controller/drafts/replace.go` 与 `internal/controller/drafts/replace_test.go`：`NewReplaceService(writer DraftWriter)` 只检查 context 和 `DocumentSchemaVersion`，通过后一次调用 F22 `Save`；provider 错误原样保留，失败返回零 Draft；不复制编码/typed decoder，不递增版本、不隐式建行、不 merge/default、不推进 applied、不调用 compiler/SSH/Push。测试覆盖真实 migration→F21 创建→两份不同完整 Document 替换→F21 close/reopen 读回，及 schema-before-Save、编码失败保原行、缺行 NotFound 不插入、依赖 cause/零结果。当前 focused 验证已通过：`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestReplaceDraft'`、gofmt、`git diff --check`；未运行全仓、前序 F21/F22/compiler 重验或无关安全/覆盖率矩阵。
 
 产品和 task 文件已在本 assigned detached 树形成提交；Worker 回执提供 exact SHA，PM 在自身树独立验收固定 SHA、维护 README/catalog/tracking、创建唯一 PR 并负责合并与生命周期收口。当前无产品冲突、路径扩大或业务删除 blocker；后继 caller 接入仍未声称完成。
+
+
+## PM 固定验收与生命周期
+
+PM 在自身 assigned 9d0a/xui 集成/验收 `907261e5d9f2f0c7fab98ca95e105538f655fa7c`；Worker final `9481996c2286612520df92317854d0aeac3d3f20` 的两个产品文件逐项相同。全文检查调用/数据流与最小测试，独立 fresh `go test -count=1 -v ./internal/controller/drafts -run '^TestReplaceDraft'` 5/5 PASS、gofmt/diff-check PASS；日志 `/tmp/xui-pm17-f03-evidence/pm-replace-tests.log`，[PR验收](https://github.com/wcyws/xui/pull/1270#issuecomment-5654590518)。无返修。
+
+固定 drafts tree `170e41a5ed030e40b4f747a1926a2977f48bb1e7`；store/drafts tree `3ef2a243d20ab9058d70958da5b9a0a2477331bc` 与基线一致。验收后只更新文档，final/merge同树及branch/worktree收口证据留 tracking #1253。README 与 F03及四个直接邻居的catalog已同步；四条已有edge核对相符，无拓扑变化。三个后继caller/HTTP/app未接入，接口不暗示其完成。
+
+唯一 Worker 已 native completed/error=null 后归档，archived list 确认；无 Active Worker，不派下一Function。PM 负责本 PR merge 和生命周期，旧stack与历任保全资源不动。Zcode: none(主线必需保存provider；#287无新Reference ID不触发)。
