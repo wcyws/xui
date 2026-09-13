@@ -8,11 +8,9 @@
 
 持久 Draft、PM04 同事务身份读取、C10-F06 真实编译预览、C10-F03 完整替换与 C10-F02 局部编辑保存服务已交付；其他编辑服务、HTTP/app 全局装配、Profile来源、Push/Apply及中心确认仍有缺口，不把内部预览称为完整网页或节点部署完成。
 
-Supervisor `01a09bac-b2da-7232-9b2e-8b143863f77e` 已在实际 assigned `ccd1/xui` 完成 fresh 接管，前任 `01a09b8c` 已短确认并归档。前轮 PM06/PM17 及 Worker 最终返回与归档列表已核对，未恢复旧 Role。文档 #1268 MERGED/#1267 CLOSED，接管 `origin/main=20c8ef48f7266566a3b7f865bff1e6153ed193b4`。
+Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 已在 assigned `cc55/xui` 完成 fresh 接管，前任 `01a09bac` 已短确认并归档；前轮 PM17/Worker 归档已核验，没有恢复旧 Role。接管 `origin/main=fe956ecaf4b76c934eb97df2fd159285e558f0da`，文档 #1272 MERGED/#1271 CLOSED、产品 #1274 MERGED/#1273 CLOSED。
 
-本轮 PM17 `01a09bb2-942e-7ea2-8a17-26295f4e07d0` 已完成 C10-F02 局部编辑保存，#1273 CLOSED / #1274 MERGED `94515d2c`。PM最终短包与native completed/error=null已核验，PM和唯一Worker均自然完成归档；本轮产品分支本地/远端均无，未派下一Function。
-
-接管阅读与本轮PM通信累积上下文负担后，Supervisor已冻结新Function，并等全部已派PM自然最终返回。现在完成唯一全局文档 [#1271](https://github.com/wcyws/xui/issues/1271) / [PR #1272](https://github.com/wcyws/xui/pull/1272) 后正式交接，由继任继续用户授权工作；不是项目停止。完整[本轮交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)含后继提示与证据；[用户原文](../archive/2026-09-14_USER_DRAFT_REPLACE_CONTINUATION.md)保持无损。
+本轮已创建正式 PM17 `01a09bce-d148-7322-9844-c61c9ba0ce22`，materialized 于 assigned `c15a/xui`，处理 C02-F18 配置局部保存 HTTP adapter。消费已交付 F02，后续由 PM00 接入共享 router/app；独立 adapter 不等于 Controller 已上线该入口。PM 启动权限与冻结合同待短回执核对。全局文档唯一任务 [#1275](https://github.com/wcyws/xui/issues/1275)，本轮[用户原文](../archive/2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)已保全。持续推进，没有新产品裁决待答。
 
 ## Zcode 返回验收
 
@@ -20,11 +18,11 @@ ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已由前轮正式 PM0
 
 [PM 独立验收](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)证明 exact source→真实 BuildNodeIR/CompileNode→四份核心产物逐字节重现、12条Trace指针回解析、nil patch失败零产物与HY2认证变化负控、官方固定Core两份配置检查通过。[生命周期](https://github.com/wcyws/xui/issues/291#issuecomment-5654525795)已回读。此为隔离示例，没有 main 产品采用、Worker、Push/Apply/运行确认或覆盖数字增加。
 
-PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。本轮 Zcode: none（F02是主线必需保存provider；沿用3x-ui Reference ID，#287的新ID条件未触发）。正常监控fresh查询没有codex-review返回。
+PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。前轮 F02 Zcode: none（主线必需保存provider；无新Reference ID触发#287）。本轮启动时fresh查询没有codex-review返回；F18的自然调度回执待PM提供。
 
 ## 接管结果
 
-本任务真实 rollout 已核验 `gpt-6-astra/medium/danger-full-access/never`，cwd为assigned `ccd1/xui`；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo uid0、GitHub wcyws。入口链、完整交接与 DELIVERY/GITHUB/ZCODE_COLLABORATION 已读，相关 PRODUCT/ARCHITECTURE、PM17 current和精确catalog已核对；未重扫全仓/计数或重新终验产品。GitHub确认 #1270 MERGED/#1269 CLOSED、#1265仅合mirror且#291 CLOSED；前任文档main与交接一致。
+本任务真实 rollout 为 `gpt-6-astra/medium/danger-full-access/never`，cwd 为 assigned `cc55/xui`；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo uid0、GitHub wcyws 均已核验。唯一启动链、完整 Draft Patch 交接和 DELIVERY/GITHUB/ZCODE_COLLABORATION 已读；相关 PRODUCT/ARCHITECTURE、PM17 current、精确 F18/F02 合同与调用入口已核对，未重扫全仓/计数或重验已交付产品。共享 HEAD/index、c002 原 ref/完整包 hash 与指定证据目录再次核验一致。
 
 ## 已交付能力
 
@@ -54,13 +52,13 @@ PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](htt
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述是能力缺口，不是自动恢复旧 stack 的队列。PM17 README/task/catalog 已同步真实调用；PM04 README 中“PM17 尚待消费”是 #1266 发布时的状态，后继 owning PM04 须按 #1264 交付更新该跨领域说明，Supervisor 未越权改其 current。没有新增产品裁决待答。前轮已完成 Zcode #291 独立验收闭环与 C10-F03 主线交付；本轮不重复接回或实现，本轮F02亦已交付，继任fresh选择其余service或HTTP/app最小入口。临时 Core 检查或内部预览都不代表真实 systemd 节点部署、HY2 enforcement 或端到端可用。
+上述是能力缺口，不是自动恢复旧 stack 的队列。PM17 README/task/catalog 已同步真实调用；PM04 README 中“PM17 尚待消费”是 #1266 发布时的状态，后继 owning PM04 须按 #1264 交付更新该跨领域说明，Supervisor 未越权改其 current。没有新增产品裁决待答。前轮已完成 Zcode #291 独立验收闭环与 C10-F03 主线交付；本轮不重复接回或实现；当前选择 F18 HTTP adapter 后接真实 router/app。临时 Core 检查或内部预览都不代表真实 systemd 节点部署、HY2 enforcement 或端到端可用。
 
 ## 裁决与保全
 
 中心保存/显式 Push、节点单运行配置、节点额度独立和用户额度跨节点、离线继续服务与补账、高级 patch 不改受管用户/认证关系均沿用 [PRODUCT](PRODUCT.md)。已批准并完成的旧 Bundle/A-B 状态迁移不重问；整个数据库、物理配置/二进制和失败恢复删除未授权。Zcode 公开异步接口按既有协议运行，历史 Zcode/Dependabot Open PR 不自动恢复为新任务。PM自然判断相关Reserve，Supervisor核验短回执，不专门找活。
 
-共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned ccd1 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
+共享 `/work/xui` 的 HEAD 保持 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238`，它不是产品最新基线。原 index SHA256 `8c6c628edb422e7def8afdbeef0d627773da75e03ae03cd5a33a27bd2804dd5e` 已 fresh 复核；本 Supervisor 仅在 assigned cc55 工作树维护权属文档，不 reset/clean/checkout/merge/rebase 共享工作树。前任 c002 目录此前缺失的原因未确认；原 ref 9dbd7b90 与完整文件树归档继续保全，不反复重建或推断清理来源。其他历史资源不清理。
 
 前任原文档备份和接管证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
 
