@@ -116,7 +116,7 @@
 
 ## 当前状态
 
-当前任务 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185)：启动调用方指定的唯一有效配置，复用 N04-F05 并核对 binary/config/service 绑定。技术证据及依赖交接见[唯一任务](workers/n04-f02-start-configured-core-1185.md)。PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`，基线 `0b19d8bd`；Astra medium、capi 自身环境、完全访问/never、sudo、Go 1.27.1 已 fresh 核验。唯一分支 `codex/pm08-n04-f02-1185`，无 Active Worker。Supervisor 已确认由正式 PM01 补齐 N00-F03 的最小 Xray service 绑定 provider；本任务保留原链等待接口/合并，前置完成后再创建唯一正式 Worker，不以空接口或命令成功凑启动能力。
+当前任务 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185)：启动调用方指定的唯一有效配置，复用 N04-F05 并核对 binary/config/service 绑定。技术证据及依赖交接见[唯一任务](workers/n04-f02-start-configured-core-1185.md)。PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`，基线 `0b19d8bd`；Astra medium、capi 自身环境、完全访问/never、sudo、Go 1.27.1 已 fresh 核验。唯一分支 `codex/pm08-n04-f02-1185`，无 Active Worker。PM01 N00-F03 service 绑定 provider 已由 PR #1194 合并（`dfdac1a7`）；本任务在该真实前置上继续，正在创建唯一正式 Worker。原 #1184 的 PM10 迁移测试旧版本断言按 Supervisor 单文件例外一并收口。
 
 单运行状态五 ID 组 N03-F07/F08、N07-F01、N02-F10、PM09 N10-F03 已由 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并为 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`，[#1182](https://github.com/wcyws/xui/issues/1182) CLOSED。旧 PM/Worker 均归档且临时工作区/分支已回收；[接口与验证](workers/running-state-1182.md)继续可用，不恢复旧执行链。读取事实不等于 Core 启动或 revision 确认。
 

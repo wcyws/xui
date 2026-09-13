@@ -4,7 +4,7 @@
 
 ## 当前事实与边界
 
-2026-09-13，基线 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。N04-F02 尚未实现；Supervisor 已接受 service binding 前置并派 PM01 定向补齐。原任务等待冻结接口与 provider 合并后继续，不终止或重建角色链。没有创建 Worker，没有产品实现或运行成功声明。
+2026-09-13，基线 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。N04-F02 尚未实现；前置 #1188 / PR #1194 已合并为 `dfdac1a7092ad7753c5e8b229df9a089e27b5486`，原任务继续实现。Worker 待创建/启动核验，不预记 Active。
 
 PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`；唯一任务分支 `codex/pm08-n04-f02-1185`。fresh 核验 capi 自身 HOME/CODEX_HOME/config/auth/token、Astra medium、danger-full-access/never、sudo、Go 1.27.1 均通过。共享 `/work/xui` 只读，旧 PM/Worker 链不恢复。
 
@@ -23,22 +23,15 @@ Supervisor 2026-09-13 另授予原 #1184 遗留回归的单文件例外：仅更
 
 install 源码位于本 PM assigned 的 gitignored `reference_projects/XTLS__Xray-install`；core 使用 `/work/xui/reference_projects/Xray-core` 只读 clean checkout，并核验 commit。未运行安装脚本，未修改共享 reference。
 
-## 已核实的前置缺口
+## 已闭合的 provider 与消费合同
 
-- `internal/node/xray/runtime_status.go` 固定查询 `xray.service` 的 PID/start/exit 与 `/proc/<pid>/status`；`RuntimeStatus` 不含 binary、配置或 revision 身份。StopActive/RestartActive 也只操作同名服务。
-- `internal/node/install/bootstrap.go:195` 只调用 `RenderAgentUnit`；`templates.go` 只有 agent unit。N00-F03 `UnitInstaller.Install` 能写传入模板并 daemon-reload，但没有 Xray 模板或 binary/config 到有效 unit 的生产绑定调用。
-- current N00-F03 合同由 PM01 拥有，职责包含 agent/xray/cert units；代码注释仍说 Xray unit 属于别的 PM。这处精确 ownership/实现缺口需 Supervisor 协调 PM01，不能由本片静默扩张。
-- N07-F02 InstallCore 尚未实现；本片只消费已经存在的 binary/config，不以新增下载器补齐。现有 Bundle 候选检查与单运行状态存储不安装 unit。
+PM01 前置 [#1188 / PR #1194](https://github.com/wcyws/xui/pull/1194) 补齐 `internal/node/install/xray_unit.go`，PM08 已读取合并代码并确认可消费。原有 bootstrap 仅渲染 Agent unit，通用 UnitInstaller 无 Xray 绑定；这项实际缺口已由 owning PM01 闭合，不再阻塞本任务。N07-F02 下载/安装仍非本片范围；输入 binary/config 已存在。
 
-## 最小依赖任务与恢复条件
-
-前置 [#1188](https://github.com/wcyws/xui/issues/1188)，PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 正式负责。PM01 独占当前共享 catalog/reference_manifest 写入；PM08 等前置合并后再修改。需要 N00-F03 的 Xray service binding：在 `internal/node/install/` 的模板与既有 unit writer 内，接受明确且已存在的 binary/config 路径，生成固定 `xray.service` 的单文件启动绑定并 daemon-reload。约定实际 argv、服务身份/所需文件访问、配置目录环境处理；不得让旧 drop-in 改写实际 ExecStart。只做服务绑定，不下载、不生成有效用户、不启停、不确认 revision、不改 agent 配置 schema。
-
-验收应证明实际 unit/有效 ExecStart 使用输入 binary/config，错误保留 cause，既有 agent unit 与有效配置不变。所需路径为 `internal/node/install/templates.go`、`units.go` 及其针对测试，是否需最小新文件由 owning PM 落定。此为依赖建议，不宣称已获跨 owner 修改授权或已存在接口。
+共享 catalog/reference_manifest 在 #1194 合并后交回 PM08，按当前已合并内容定向同步 N04-F02，不覆盖 PM01 provider 合同。当前 runtime provider 仍只返回 PID/RSS/start/exit；N04-F02 应复用它并额外核对本次进程绑定，不修改其只读快照语义。
 
 PM01 与 PM08 已直接确认 provider 为 `UnitInstaller.BindXrayService(binary, configPath string) error`：真实 Install/daemon-reload，检查加载的 FragmentPath 正是写入文件且无 DropInPaths；已有 override 明确失败且保留文件。unit 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR -- <binary> run -config <path>`，env 最终 exec binary。PM01 的 systemd 255 verify 已确认 dotted 名字不能用 UnsetEnvironment 清理，所以采用 env；PM08 验收时再次核对实际交付。provider 不启停，nil 不表示运行成功。
 
-N04-F02 拟定最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行（允许首次 unit 尚不存在），避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
+N04-F02 冻结最小签名为 `func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config ConfiguredCore) (RuntimeStatus, error)`，`ConfiguredCore` 仅含 `Binary` 与 `ConfigPath string`。生产构造器必须接 PM01 的真实 provider，无 no-op 默认。停止态前提承接 N07-F04 的 StopActive：启动前确认服务未运行（允许首次 unit 尚不存在），避免 start 的幂等行为把旧进程当本次加载；调用绑定 → start → N04-F05 → 核对实际主进程 binary/单配置 argv。额外 confdir、inactive、错误及不匹配不能 nil 成功，env wrapper 尚未 exec 到 binary 也不能成功。不暗加重启、停止、重试或恢复。
 
 有效 binary/config 在本次启动观察期间由上层独占。结果只表示当次受管进程与输入绑定的真实快照，不承诺未来存活、Core API/业务 ready 或 revision 确认；完整 Apply、限额重施加和 revision 落库继续由上层闭合。观察失败保留已有观测结果与底层 cause，不回显配置内容或进程完整环境。
 
