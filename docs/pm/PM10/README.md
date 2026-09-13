@@ -146,9 +146,13 @@
 
 这些Node侧provider不等于全局B账本、采集调度或enforcement主链完成；N05-F01与真实build/apply消费须按现行单配置/全局B合同核对。reset离线迟报按 PRODUCT现行规则计入新周期；旧cycle字段的存在不自动满足该产品行为。
 
-2026-09-13 正式 PM10 `01a09936-0748-7d20-91fd-e366f6b84ff7`（Astra medium，assigned `a878/xui`）仅推进 [N06-F06 #1203](workers/n06-f06-disable-vless-client-1203.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。fresh baseline `914a6fd27463deacc187a09e58bda627d10c08c3`，分支 `codex/pm10-n06-f06-1203`；Worker 待正式创建，尚无 PR。
+2026-09-13 [N06-F06 #1203 / PR #1205](https://github.com/wcyws/xui/pull/1205) 已由 PM10 独立验收；真实 N06-F06→N04-F08 调用已实现。接口/复现/最终生命周期见[本片任务](workers/n06-f06-disable-vless-client-1203.md)及 [tracking #715](https://github.com/wcyws/xui/issues/715)。
 
-已接收 PM08 [N04-F08 provider](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)：`xray.NewUserProvider(endpoint).RemoveVLESSUser(ctx, tag, email)`。本片只消费调用方显式给出的真实认证 email/入站 tags，不从 collection policy 伪造 binding 或资格。N06-F05、资格与生产 Agent 调用仍缺；热移除不承诺存量连接立即终止，全部用户限制与完整 Apply 尚未闭合。
+`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 接收真实认证 email/入站 tags；按顺序移除，首错停止保留 cause 与失败 tag，先前成功不回滚。空目标报错，不从 collection metadata 推导 binding/资格。PM 用官方 Xray 26.7.28 独立验证两个目标入站移除、控制用户与第三入站不动，以及错误/取消传播。
+
+N06-F05、资格、生产目标来源和 Agent 调用仍缺；本叶子的 nil 只表示给定目标全部移除。热移除不承诺存量连接立即终止，全部用户限制与完整 Apply 尚未闭合。PM08 [provider 交接](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)已接收，认证验证继承 #1200，不重复派 provider。
+
+正式 PM `01a09936-0748-7d20-91fd-e366f6b84ff7`（Astra medium，assigned `a878/xui`）；Worker `01a09938-0417-7ba0-ac53-6bde32750ce3`（Luna max，assigned `0e3d/xui`）已返回并归档，clean detached `e7c32325`，无 Active Worker 或待返修项。PM 管理本片合并/Worker 归档及唯一 `codex/pm10-n06-f06-1203` 分支与干净临时 worktree 回收；最终终态记录 tracking，PM 由 Supervisor 归档。无后续 Function 派遣。
 
 ## 接口与任务证据
 

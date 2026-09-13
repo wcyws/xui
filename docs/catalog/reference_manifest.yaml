@@ -37,6 +37,14 @@ repositories:
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  n06_f06_consumer_evidence:
+    issue: 1203
+    document: docs/pm/PM10/workers/n06-f06-disable-vless-client-1203.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [app/proxyman/command/command.go, proxy/vless/inbound/inbound.go, proxy/vless/validator.go]
+    adopted: explicit inbound tag and actual authentication email through the existing N04-F08 provider, preserving errors
+    rejected: deriving bindings or eligibility from collection metadata, or promising established connections terminate
+    inherited_provider_proof: https://github.com/wcyws/xui/pull/1200
   n04_f08_remove_evidence:
     issue: 1199
     document: docs/pm/PM08/workers/n04-f08-remove-vless-user-1199.md
