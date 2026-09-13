@@ -160,7 +160,7 @@
 | Responsibility | 提交或回滚。 |
 | Input | 事务函数 |
 | Output | error |
-| Caller / actor | Controller services through repository interfaces |
+| Caller / actor | Controller services through repository interfaces;C01-F21 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 日志 tx_id 与耗时 |
@@ -461,12 +461,12 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
-| Responsibility | 读取或创建 Draft。 |
-| Input | node_id |
-| Output | NodeDraft |
+| Responsibility | 单次 WithTx 读取或持久创建 typed Draft；命中保持内容、版本与原时间，失败零结果。 |
+| Input | nodeID；caller-owned DB 与同库 TxRunner；精确持久 Document 见 PM17 workers/c01-f21-persistent-draft.md |
+| Output | drafts.Draft{NodeID, Version, Document, CreatedAt, UpdatedAt}；Document含typed Inbounds/Outbounds、Core metadata、RawPatch Present/Value；新建版本1、Core未配置、无业务默认用户/监听 |
 | Caller / actor | C10-F01;C10-F02 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | C01-F02 |
+| State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 |
 | Result / debug | DRAFT_REPO_GET_OR_CREATE |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3503,7 +3503,7 @@
 | Kind / points | orchestrator / 5 |
 | Responsibility | PM17 冻结中心输入，按实际 binding/入站协议投影身份，调用 PM05 聚合和 PM06 总编译；消费 CompileNode 的 trace，不重复调用 F10。 |
 | Input | 中心保存的完整 typed 配置/引用、同次 PM04 凭据与统计身份、显式 Core/version/APIAddress、raw patch presence/value；冻结/投影及元数据 provider 尚未实现 |
-| Output | CompilePreview：C17-F01 返回的 final JSON、identity maps、warnings、可证实的字段来源与 trace |
+| Output | CompilePreview消费C17-F01实际CompiledNode字段：NodeID/CoreType/TargetVersion/APIAddress、Config/JSON、ClientIdentities/InboundBindings/OutboundIdentities、Warnings/Validation/Trace；consumer尚未实现 |
 | Caller / actor | C02-F20;C19-F01 |
 | Calls | C11-F04;C17-F01 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |

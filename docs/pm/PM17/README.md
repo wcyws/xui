@@ -118,11 +118,11 @@
 
 已交付 provider：`xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR,error)` 和 `compiler.CompileNode(CompileInput) (CompiledNode,error)`，精确合同见上方两个 task。PM04 仓库已有凭据与统计身份，C09-F08 view 不含凭据；后继同次读取需要 PM04 自己提供 tx-bound 入口，PM17 持有同一短事务，不复制其 SQL/可变身份。
 
-PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`，Astra/medium/full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。基线 `07220bf8762555c1482e1851daab53aeaef623b6`。唯一分支 `codex/pm17-c01-f21-196`，Worker 尚未启动。
+PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`，Astra/medium/full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。基线 `07220bf8762555c1482e1851daab53aeaef623b6`。唯一分支 `codex/pm17-c01-f21-196`，产品 [PR #1254](https://github.com/wcyws/xui/pull/1254)。正式 Worker `01a09b05-41d4-7f92-9b34-9dee3bc0796f` 已 materialize/native active，assigned `/home/capi/.codex/worktrees/2456/xui`，实际 state Luna/max/disabled（完全访问）/never；任务冻结提交 `1c0f110c5b29bb865881e4c2dffc0a4157ddef53`。其自有用户环境启动回执待收齐。
 
 ## 接口与任务证据
 
-- [C01-F21 typed Document / GetOrCreate task](workers/c01-f21-persistent-draft.md) → [Function #196](https://github.com/wcyws/xui/issues/196) → 待创建唯一替代 PR；旧 [#197](https://github.com/wcyws/xui/pull/197) 已按 #1249 保全关闭。
+- [C01-F21 typed Document / GetOrCreate task](workers/c01-f21-persistent-draft.md) → [Function #196](https://github.com/wcyws/xui/issues/196) → [唯一替代 PR #1254](https://github.com/wcyws/xui/pull/1254)；旧 [#197](https://github.com/wcyws/xui/pull/197) 已按 #1249 保全关闭。
 - 六级旧 stack exact heads/逐级独有提交及 base 关系见 task 和 [tracking 保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。`/tmp/xui-pm17-f21-preservation` 保存 bundle/patch/metadata，`refs/pm17-preserve/pr-*` 保留；#197 分支作为 #201 base 暂停保留，其余五级不自动 rebase、不清理或称已验收。
 - Document 保存配置与引用，不含 GlobalClient/Binding/ClientRefs 第二份可变真相；typed arm 复用现有 PM05 类型，领域 JSON schema/version 与中立编译输入分开。Reference 实读证据与采用/拒绝理由见 task。
 - PM00 app migration 两文件仅本片单次特许，永久 ownership 不变。无 Save/Revision/Apply/HTTP/BuildController 空装配，也不改 PM04/05/06 产品或 go.mod/go.sum。
