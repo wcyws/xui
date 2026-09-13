@@ -1,6 +1,6 @@
 # C01-F22 — Save typed Draft
 
-PM17；[Function #200](https://github.com/wcyws/xui/issues/200)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一实现分支 `codex/pm17-c01-f22-200`，target main，基线 `36077d58975855c1e45e939d4ac0ac725016e21b`。PM 管理唯一 PR；Worker detached 提交，不另建分支/PR。
+PM17；[Function #200](https://github.com/wcyws/xui/issues/200)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一实现分支 `codex/pm17-c01-f22-200`，target main，基线 `36077d58975855c1e45e939d4ac0ac725016e21b`。[唯一产品 PR #1259](https://github.com/wcyws/xui/pull/1259) 由 PM 管理；Worker detached 提交，不另建分支/PR。
 
 ## 启动与路径
 
@@ -47,3 +47,10 @@ PM `01a09b1d-f145-74c0-9872-ea955b4d38f5` 已 materialize 本 Worker 于 assigne
 实现已完成于本片唯一允许的两个产品文件：`internal/controller/store/drafts/save.go` 新增 typed `Repository.Save`，先用标准 `encoding/json` 与现有 `decodeDocument` 做 schema/结构/编码检查，再用一次真实 `WithTx` 参数化 UPDATE `draft_version/document/updated_at`；RowsAffected 为零映射 `not_found`，不插入。更新后在同一事务 SELECT 并解码真实持久行，保留数据库 `CreatedAt`、保存 caller `Version`、生成 UTC `UpdatedAt`，序列化失败使用安全文字包装并保留 cause；不推进 applied、不触碰身份/Binding、PM10、compiler 或 SSH。`save_test.go` 覆盖真实 migration→F21 创建→Save typed 非默认配置→close/reopen→F21 读回、三态 RawPatch/大数文本、版本/时间、NotFound 无插入、结构/编码失败原行不变、错误诊断和单次事务。
 
 验证已通过：`/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/store/drafts -run '^TestSave'`；gofmt 与 `git diff --check` 通过。最终 detached 提交 exact SHA 由 Worker 回执提供；按冻结范围未重验 F21/F04/F01、未运行全仓/安全/覆盖率/无关故障矩阵，未启动下一 Function；由 PM 在自己的 assigned 树独立验收、集成并负责 PR/Issue 收口。
+
+
+## PM 独立验收与收口
+
+PM 在自身 assigned 4938/xui 验收 `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`；产品两个文件及 store/drafts tree `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025` 与 Worker final 完全一致。全文检查 Save/测试/fixture/真实 WithTx 后，fresh `go test -count=1 -v ./internal/controller/store/drafts -run '^TestSave'` PASS，gofmt/diff-check PASS；真实 app migration 2008→F21创建→F22 typed/Core/patch保存→close/reopen→F21读取与最小错误行为全部有运行证据。日志 `/tmp/xui-pm17-f22-evidence/pm-save-tests.log`，[验收评论](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)。没有修改 repository.go 或 F21产品语义，不重验编译器/全仓。
+
+Worker `01a09b23-93c4-7e10-8a8d-d72bffc60ae1` 已 native 自然 completed/error=null，最终提交 `eadb0086b22faa37c7303b75087b543c64f1c7c4`；PM归档成功并在归档列表确认，无 Active Worker。唯一 PR 合并、#200关闭和本轮branch/干净Worker树回收终态见 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。下游未交付和旧stack保全边界不变，不开始下一Function。

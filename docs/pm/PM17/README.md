@@ -88,7 +88,7 @@
 
 ## 后继顺序
 
-C01-F21 已交付。本次唯一 C01-F22 修改保存已按 [task](workers/c01-f22-save-draft.md) 冻结，沿用 #200；完成后不自行开启 C10 或下一 Function。旧 opaque stack 仅定向参考并保全。
+C01-F21 已交付，C01-F22 修改保存已通过独立验收，精确接口见 [task](workers/c01-f22-save-draft.md)。C10 service/同次冻结与预览仍留后继；本次不自行开启下一 Function。旧 opaque stack 仅定向参考并保全。
 
 ## 完成定义
 
@@ -110,7 +110,9 @@ C01-F21 已交付。本次唯一 C01-F22 修改保存已按 [task](workers/c01-f
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F22 task](workers/c01-f22-save-draft.md) 为本次恢复入口。当前唯一 C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) 冻结 typed Save：单次 WithTx UPDATE 后读回，保存 caller Version、保留数据库 CreatedAt、本次生成 UpdatedAt，NotFound 不插入。正式 Worker `01a09b23-93c4-7e10-8a8d-d72bffc60ae1` 已 native materialize/active，assigned `/home/capi/.codex/worktrees/1e07/xui`；实际 rollout Luna/max/danger-full-access/never，capi 自有环境/0600 配置认证与 sudo 核验通过，从冻结提交 `003b0ca7717b7f887f1ca8cc678b0a2af75fcdad` detached 实现。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F22 task](workers/c01-f22-save-draft.md) 为恢复入口。C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [唯一产品 PR #1259](https://github.com/wcyws/xui/pull/1259) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)，合并及清理终态登记 tracking；无 Active Worker，不开启下一 Function。
+
+`Save(ctx context.Context, input drafts.Draft) (drafts.Draft,error)` 已实现真实单次 WithTx UPDATE 并读回，保存 caller Version、数据库 CreatedAt 和本次 UpdatedAt；NotFound 不插入，结构/编码失败不改原行，错误零值且保留 cause/不回显 document。RawPatch absent/null/value、大数文本、typed/Core 原值保存；不编译、不补默认或推进 applied。产品仅新增 store/drafts/save.go、save_test.go，repository.go/F21/types/schema/app 均未改。
 
 F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
 
@@ -119,6 +121,8 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付，合同见上方 task。后继仍
 ## 接口与任务证据
 
 - PM `01a09b1d-f145-74c0-9872-ea955b4d38f5`，assigned `/home/capi/.codex/worktrees/4938/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。fetch 基线 `36077d58975855c1e45e939d4ac0ac725016e21b`。
+- Worker `01a09b23-93c4-7e10-8a8d-d72bffc60ae1`，assigned1e07/xui，Luna/max/full-access/never、自有capi环境与sudo已核验；final `eadb0086b22faa37c7303b75087b543c64f1c7c4`，native自然completed/error=null，PM归档成功且归档列表确认。干净树在合并后回收，终态见tracking。
+- PM 独立验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`，store/drafts tree `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025` 与Worker相同。自身树 TestSave（count=1）证明真实app migration→创建→保存→reopen回读及失败保行，gofmt/diff-check PASS；日志 `/tmp/xui-pm17-f22-evidence/pm-save-tests.log`。
 - 唯一实现分支 `codex/pm17-c01-f22-200`；[F22 task](workers/c01-f22-save-draft.md) → #200 → [唯一替代 PR #1259](https://github.com/wcyws/xui/pull/1259)。旧 #201 保全后关闭，保留原分支为 #209 base；普通生命周期由 PM 管理。
 - 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。本轮 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
 - Reference 本片实读 3x-ui setting.go 的读取/保存流程，采用与拒绝见 F22 task；无新 Reference ID、无 pin 变更。无 workaround。
