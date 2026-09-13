@@ -88,9 +88,9 @@
 
 ## 本轮交付
 
-本轮已实现并通过PM独立验收 [C10-F02 PatchDraft / #1273](workers/c10-f02-patch-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。typed结构化patch按显式字段组修改，F21→版本加一→F22真实保存；F03已交付的caller显式Version不变。冻结细节和Reference见task；后继Function由Supervisor选择。
+当前仅实施 [C02-F18 HandlePatchDraft / #1277](workers/c02-f18-patch-draft-http.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。把四个可选typed配置组接到真实C10-F02，HTTP adapter产品路径仅 `internal/controller/httpapi/drafts/**`。全局router/app留PM00后继装配，不能称Controller入口已上线。
 
-F21/F22/F06/F03既有能力与接口证据继续保留，不恢复旧opaque stack或旧Role。
+F02/F03/F06/F21/F22已交付，接口和任务证据保留；不恢复旧opaque stack或旧Role。
 
 ## 完成定义
 
@@ -112,11 +112,9 @@ F21/F22/F06/F03既有能力与接口证据继续保留，不恢复旧opaque stac
 
 ## 当前状态
 
-本轮PM `01a09bb2-942e-7ea2-8a17-26295f4e07d0`，assigned `/home/capi/.codex/worktrees/5bf9/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GH wcyws已核验。baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`；唯一Function #1273 / [PR #1274](https://github.com/wcyws/xui/pull/1274) / 分支 `codex/pm17-c10-f02-1273`。
+本轮PM `01a09bce-d148-7322-9844-c61c9ba0ce22`，assigned `/home/capi/.codex/worktrees/c15a/xui`，真实Astra/medium/danger-full-access/never；capi自有环境/sudo/GH wcyws已核验。baseline `fe956ecaf4b76c934eb97df2fd159285e558f0da`；唯一Function [#1277](https://github.com/wcyws/xui/issues/1277)，分支 `codex/pm17-c02-f18-1277`。Worker待创建，尚无实现/验收完成声明。冻结接口、允许路径、Reference与最小真实链验证见[F18 task](workers/c02-f18-patch-draft-http.md)。
 
-F02已独立验收通过，fixed head `e9d8987f1cad827208075243d23e679f2e088df5`；[PM验收](https://github.com/wcyws/xui/pull/1274#issuecomment-5654761002)，4/4 TestPatchDraft*、gofmt/diff-check PASS。真实迁移→F02创建version2→连续局部编辑到version8→数据库重开等价、未选typed组保持、RawPatch三态大数/失败保已有行已证明。产品仅新增drafts/patch.go与patch_test.go；drafts树 `e6b71099bc899a11d84d4fb820464d992a73c979`，store/drafts树 `3ef2a243d20ab9058d70958da5b9a0a2477331bc` 不变。F02及18条直接边双方合同已同步，拓扑不变，无新增Reference ID。
-
-唯一Worker `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196`，assigned07ff/xui，真实Luna/max/danger-full-access/never及自有环境/sudo/GH核验通过，final `05583a5ddd14d5737986491ed1de078c3a1b5e5e` 与PM验收产品树一致；native completed/error=null后已归档，无Active Worker。仅按PM意见复用已有测试fixture，无业务返修或业务删除。final/merge树与Issue/branch/干净临时树终态由PM在tracking #1253同轮收口，不启动下一Function。
+C10-F02 / #1273 CLOSED / [#1274 MERGED](https://github.com/wcyws/xui/pull/1274) `94515d2c`，[F02 task](workers/c10-f02-patch-draft.md)保留独立验收fixed `e9d8987f`、真实连续patch→reopen及4项测试证据；drafts树 `e6b71099bc899a11d84d4fb820464d992a73c979`。前轮PM/Worker已结束归档，本轮不重新实施。
 
 C10-F03 / #1269 CLOSED / [#1270 MERGED](https://github.com/wcyws/xui/pull/1270)，merge `51b460e3471036dba287cd9c2e0dbba2d4dbdf2f`；完整替换保留caller Version，真实保存与独立验收见 [F03 task](workers/c10-f03-replace-draft.md) 和tracking。旧Worker自然完成并归档；不会重新实施。
 
@@ -151,7 +149,7 @@ saved, err := patcher.PatchDraft(ctx, targetNodeID, drafts.Patch{
 })
 ```
 
-`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；调用方串接、HTTP/app与Push不在本片。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
+`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；F18本轮接入该service；全局HTTP/app与Push留后继。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
 
 完整替换保存：
 
@@ -176,4 +174,4 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 
 `db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；HTTP/app 全局装配尚未实施。
 
-Zcode 回执：`none`（F02是主线必需保存provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
+Zcode 回执：`none`（F18是紧接主线入口的必需provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
