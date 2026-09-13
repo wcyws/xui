@@ -2,517 +2,285 @@ package slots
 
 import (
 	"database/sql"
-	"database/sql/driver"
 	"errors"
-	"fmt"
 	"path/filepath"
 	"reflect"
 	"strings"
-	"sync"
-	"sync/atomic"
 	"testing"
-	"time"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	statecore "github.com/wcyws/xui/internal/node/state/core"
 	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
-	"modernc.org/sqlite"
 )
 
-var pairSnapshotBarrierID uint64
+func TestRunningConfigRepoGetMissingReturnsNilWithoutSuccess(t *testing.T) {
+	db := openRunningConfigDB(t)
 
-func TestSlotRepoGetPairReturnsSeededABPairWithoutChangingState(t *testing.T) {
-	db := openSlotDB(t)
-	applySlotMigration(t, db)
-
-	before := persistedSlots(t, db)
-	got, err := NewSlotRepo(db).GetPair()
+	got, err := NewRunningConfigRepo(db).Get()
 	if err != nil {
-		t.Fatalf("GetPair() error = %v", err)
+		t.Fatalf("Get() error = %v", err)
 	}
-	wantA := CoreSlot{Slot: SlotA, Core: CoreXray, State: SlotStateEmpty}
-	wantB := CoreSlot{Slot: SlotB, Core: CoreXray, State: SlotStateEmpty}
-	if got.A != wantA || got.B != wantB {
-		t.Fatalf("GetPair() = %#v, want A/B empty Xray slots", got)
-	}
-	if got.Active != nil {
-		t.Fatalf("GetPair().Active = %#v, want nil", got.Active)
-	}
-	if after := persistedSlots(t, db); !reflect.DeepEqual(after, before) {
-		t.Fatalf("GetPair() changed persisted slots: before=%#v after=%#v", before, after)
+	if got != nil {
+		t.Fatalf("Get() = %#v, want nil for missing singleton", got)
 	}
 }
 
-func TestSlotRepoGetPairReturnsTheOnlyActiveSlotByPointer(t *testing.T) {
-	for _, test := range []struct {
-		name       string
-		activeSlot Slot
-	}{
-		{name: "no active", activeSlot: ""},
-		{name: "A active", activeSlot: SlotA},
-		{name: "B active", activeSlot: SlotB},
-	} {
-		t.Run(test.name, func(t *testing.T) {
-			db := openSlotDB(t)
-			applySlotMigration(t, db)
-			if test.activeSlot != "" {
-				if _, err := db.Exec(`UPDATE core_slots SET state = ? WHERE slot = ?`, SlotStateActive, test.activeSlot); err != nil {
-					t.Fatalf("set active slot %s: %v", test.activeSlot, err)
-				}
-			}
-
-			got, err := NewSlotRepo(db).GetPair()
-			if err != nil {
-				t.Fatalf("GetPair() error = %v", err)
-			}
-			if test.activeSlot == "" {
-				if got.Active != nil {
-					t.Fatalf("GetPair().Active = %#v, want nil", got.Active)
-				}
-				return
-			}
-			if got.Active == nil {
-				t.Fatalf("GetPair().Active = nil, want %s", test.activeSlot)
-			}
-			if got.Active.Slot != test.activeSlot || got.Active.State != SlotStateActive {
-				t.Fatalf("GetPair().Active = %#v, want active %s", got.Active, test.activeSlot)
-			}
-			if test.activeSlot == SlotA && *got.Active != got.A {
-				t.Fatal("GetPair().Active value does not match returned A row")
-			}
-			if test.activeSlot == SlotB && *got.Active != got.B {
-				t.Fatal("GetPair().Active value does not match returned B row")
-			}
-		})
+func TestRunningConfigRepoUpsertAppliedPersistsAcrossReopenAndClearsSource(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.db")
+	first := openRunningConfigDBAt(t, path)
+	want := appliedState("revision-1")
+	want.SourceRevisionID = "old-source"
+	if err := NewRunningConfigRepo(first).Upsert(want); err != nil {
+		t.Fatalf("Upsert() error = %v", err)
 	}
-}
-
-func TestSlotRepoGetPairReturnsOneConsistentSnapshotDuringSlotTransition(t *testing.T) {
-	entered := make(chan struct{})
-	release := make(chan struct{})
-	barrierName := fmt.Sprintf("n03_f06_pair_snapshot_barrier_%d", atomic.AddUint64(&pairSnapshotBarrierID, 1))
-	var barrierOnce sync.Once
-	if err := sqlite.RegisterScalarFunction(barrierName, 1, func(_ *sqlite.FunctionContext, _ []driver.Value) (driver.Value, error) {
-		first := false
-		barrierOnce.Do(func() {
-			first = true
-			close(entered)
-		})
-		if first {
-			<-release
-		}
-		return int64(1), nil
-	}); err != nil {
-		t.Fatalf("register snapshot barrier: %v", err)
-	}
-	var releaseOnce sync.Once
-	allowRead := func() { releaseOnce.Do(func() { close(release) }) }
-	t.Cleanup(allowRead)
-
-	dbPath := filepath.Join(t.TempDir(), "state.db")
-	reader := openSlotDBAt(t, dbPath)
-	if _, err := reader.Exec(`PRAGMA journal_mode = WAL`); err != nil {
-		t.Fatalf("enable WAL: %v", err)
-	}
-	if _, err := reader.Exec(`CREATE TABLE slot_rows (slot TEXT, core TEXT, version TEXT, binary_path TEXT, config_path TEXT, revision_id TEXT, state TEXT)`); err != nil {
-		t.Fatalf("create slot rows: %v", err)
-	}
-	insertSlotRow := func(slot string, state SlotState) {
-		t.Helper()
-		if _, err := reader.Exec(`INSERT INTO slot_rows (slot, core, version, binary_path, config_path, revision_id, state) VALUES (?, ?, '', '', '', '', ?)`, slot, CoreXray, state); err != nil {
-			t.Fatalf("insert slot %s: %v", slot, err)
-		}
-	}
-	insertSlotRow(string(SlotA), SlotStateActive)
-	insertSlotRow(string(SlotB), SlotStateStandby)
-	if _, err := reader.Exec(fmt.Sprintf(`CREATE VIEW core_slots AS
-		SELECT slot, core, version, binary_path, config_path, revision_id, state
-		FROM slot_rows
-		WHERE %s(slot) = 1`, barrierName)); err != nil {
-		t.Fatalf("create snapshot view: %v", err)
-	}
-
-	writer := openSlotDBAt(t, dbPath)
-	writer.SetMaxOpenConns(1)
-	result := make(chan struct {
-		pair SlotPair
-		err  error
-	}, 1)
-	go func() {
-		pair, err := NewSlotRepo(reader).GetPair()
-		result <- struct {
-			pair SlotPair
-			err  error
-		}{pair: pair, err: err}
-	}()
-	select {
-	case <-entered:
-	case <-time.After(5 * time.Second):
-		t.Fatal("GetPair() did not reach the SQLite read barrier")
-	}
-
-	if _, err := writer.Exec(`UPDATE slot_rows SET state = CASE slot WHEN 'A' THEN 'standby' WHEN 'B' THEN 'active' END`); err != nil {
-		t.Fatalf("commit concurrent slot transition: %v", err)
-	}
-	allowRead()
-
-	select {
-	case got := <-result:
-		if got.err != nil {
-			t.Fatalf("GetPair() error = %v", got.err)
-		}
-		if got.pair.A.State != SlotStateActive || got.pair.B.State != SlotStateStandby || got.pair.Active == nil || *got.pair.Active != got.pair.A {
-			t.Fatalf("GetPair() mixed slot snapshots: %#v", got.pair)
-		}
-	case <-time.After(5 * time.Second):
-		t.Fatal("GetPair() did not finish after releasing the SQLite read barrier")
-	}
-}
-
-func TestSlotRepoGetPairMissingRowsReturnsNotFoundWithMissingContextAndSQLCause(t *testing.T) {
-	for _, test := range []struct {
-		name    string
-		delete  string
-		missing string
-	}{
-		{name: "missing A", delete: `DELETE FROM core_slots WHERE slot = 'A'`, missing: "A"},
-		{name: "missing B", delete: `DELETE FROM core_slots WHERE slot = 'B'`, missing: "B"},
-		{name: "missing both", delete: `DELETE FROM core_slots`, missing: "A,B"},
-	} {
-		t.Run(test.name, func(t *testing.T) {
-			db := openSlotDB(t)
-			applySlotMigration(t, db)
-			if _, err := db.Exec(test.delete); err != nil {
-				t.Fatalf("delete rows: %v", err)
-			}
-
-			_, err := NewSlotRepo(db).GetPair()
-			if err == nil {
-				t.Fatal("GetPair() error = nil, want not-found")
-			}
-			if !errors.Is(err, derrors.ErrNotFound) {
-				t.Fatalf("errors.Is(err, ErrNotFound) = false: %v", err)
-			}
-			if !errors.Is(err, sql.ErrNoRows) {
-				t.Fatalf("errors.Is(err, sql.ErrNoRows) = false: %v", err)
-			}
-			de := assertSlotRepoError(t, err, derrors.CodeNotFound, "lookup", true)
-			if got := slotRepoErrorContext(de, "missing"); got != test.missing {
-				t.Fatalf("missing context = %q, want %q", got, test.missing)
-			}
-		})
-	}
-}
-
-func TestSlotRepoGetPairUnmigratedDatabaseDoesNotCreateSchema(t *testing.T) {
-	db := openSlotDB(t)
-	if got := countSlotTables(t, db); got != 0 {
-		t.Fatalf("fresh user table count = %d, want 0", got)
-	}
-
-	_, err := NewSlotRepo(db).GetPair()
-	assertSlotRepoError(t, err, CodeSlotRepoPairFailed, "query", true)
-	if got := countSlotTables(t, db); got != 0 {
-		t.Fatalf("user table count after unmigrated GetPair = %d, want 0", got)
-	}
-}
-
-func TestSlotRepoGetPairRejectsScanAndInvalidStoredValues(t *testing.T) {
-	for _, test := range []struct {
-		name      string
-		prepare   func(*testing.T, *sql.DB)
-		wantPhase string
-	}{
-		{
-			name: "NULL version scan",
-			prepare: func(t *testing.T, db *sql.DB) {
-				createLooseSlotsTable(t, db)
-				insertLooseSlot(t, db, "A", "xray", nil, "", "", "", "empty")
-				insertLooseSlot(t, db, "B", "xray", "", "", "", "", "empty")
-			},
-			wantPhase: "scan",
-		},
-		{
-			name: "invalid core",
-			prepare: func(t *testing.T, db *sql.DB) {
-				createLooseSlotsTable(t, db)
-				insertLooseSlot(t, db, "A", "sing-box", "", "", "", "", "empty")
-				insertLooseSlot(t, db, "B", "xray", "", "", "", "", "empty")
-			},
-			wantPhase: "stored_value",
-		},
-		{
-			name: "invalid state",
-			prepare: func(t *testing.T, db *sql.DB) {
-				createLooseSlotsTable(t, db)
-				insertLooseSlot(t, db, "A", "xray", "", "", "", "", "empty")
-				insertLooseSlot(t, db, "B", "xray", "", "", "", "", "corrupt")
-			},
-			wantPhase: "stored_value",
-		},
-	} {
-		t.Run(test.name, func(t *testing.T) {
-			db := openSlotDB(t)
-			test.prepare(t, db)
-
-			_, err := NewSlotRepo(db).GetPair()
-			assertSlotRepoError(t, err, CodeSlotRepoPairFailed, test.wantPhase, true)
-		})
-	}
-}
-
-func TestSlotRepoGetPairRejectsMultipleActiveRowsAsConflict(t *testing.T) {
-	db := openSlotDB(t)
-	createLooseSlotsTable(t, db)
-	insertLooseSlot(t, db, "A", "xray", "", "", "", "", "active")
-	insertLooseSlot(t, db, "B", "xray", "", "", "", "", "active")
-
-	_, err := NewSlotRepo(db).GetPair()
-	if err == nil {
-		t.Fatal("GetPair() error = nil, want active invariant conflict")
-	}
-	if !errors.Is(err, derrors.ErrConflict) {
-		t.Fatalf("errors.Is(err, ErrConflict) = false: %v", err)
-	}
-	de := assertSlotRepoError(t, err, derrors.CodeConflict, "invariant", true)
-	if !strings.Contains(de.Err.Error(), "active") {
-		t.Fatalf("conflict cause = %q, want active-row detail", de.Err)
-	}
-}
-
-func TestSlotRepoGetPairNilReceiverNilDatabaseAndClosedDatabaseHaveStableFailures(t *testing.T) {
-	tests := []struct {
-		name      string
-		call      func() (SlotPair, error)
-		wantPhase string
-		wantCause bool
-	}{
-		{
-			name: "nil receiver",
-			call: func() (SlotPair, error) {
-				var repo *SlotRepo
-				return repo.GetPair()
-			},
-			wantPhase: "dependencies",
-			wantCause: true,
-		},
-		{
-			name: "nil database",
-			call: func() (SlotPair, error) {
-				return NewSlotRepo(nil).GetPair()
-			},
-			wantPhase: "dependencies",
-			wantCause: true,
-		},
-	}
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			got, err := test.call()
-			if got != (SlotPair{}) {
-				t.Fatalf("GetPair() result = %#v, want zero result", got)
-			}
-			assertSlotRepoError(t, err, CodeSlotRepoPairFailed, test.wantPhase, test.wantCause)
-		})
-	}
-
-	db := openSlotDB(t)
-	applySlotMigration(t, db)
-	if err := db.Close(); err != nil {
-		t.Fatalf("close database: %v", err)
-	}
-	got, err := NewSlotRepo(db).GetPair()
-	if got != (SlotPair{}) {
-		t.Fatalf("closed GetPair() result = %#v, want zero result", got)
-	}
-	assertSlotRepoError(t, err, CodeSlotRepoPairFailed, "query", true)
-}
-
-func TestSlotRepoGetPairPersistsAcrossReopen(t *testing.T) {
-	dbPath := filepath.Join(t.TempDir(), "state.db")
-	first := openSlotDBAt(t, dbPath)
-	applySlotMigration(t, first)
-	if _, err := first.Exec(`UPDATE core_slots SET version = ?, binary_path = ?, config_path = ?, revision_id = ?, state = ? WHERE slot = ?`, "25.8.3", "/usr/bin/xray", "/etc/xui/slot-b/config.json", "revision-7", SlotStateActive, SlotB); err != nil {
-		t.Fatalf("persist B slot: %v", err)
-	}
+	want.SourceRevisionID = ""
+	assertRunningConfigState(t, NewRunningConfigRepo(first), want)
 	if err := first.Close(); err != nil {
 		t.Fatalf("close first database: %v", err)
 	}
 
-	reopened := openSlotDBAt(t, dbPath)
-	got, err := NewSlotRepo(reopened).GetPair()
-	if err != nil {
-		t.Fatalf("reopened GetPair() error = %v", err)
-	}
-	wantB := CoreSlot{
-		Slot:       SlotB,
-		Core:       CoreXray,
-		Version:    "25.8.3",
-		BinaryPath: "/usr/bin/xray",
-		ConfigPath: "/etc/xui/slot-b/config.json",
-		RevisionID: "revision-7",
-		State:      SlotStateActive,
-	}
-	if got.B != wantB || got.Active == nil || *got.Active != got.B {
-		t.Fatalf("reopened GetPair() = %#v, want persisted active B row", got)
+	reopened := openRunningConfigDBAt(t, path)
+	assertRunningConfigState(t, NewRunningConfigRepo(reopened), want)
+	if got := countRunningConfigRows(t, reopened); got != 1 {
+		t.Fatalf("running_config rows = %d, want singleton row", got)
 	}
 }
 
-func TestSlotRepoGetPairPublicSeamForwardsExactPairAndError(t *testing.T) {
-	wantPair := SlotPair{
-		A: CoreSlot{Slot: SlotA, Core: CoreXray, State: SlotStateEmpty},
-		B: CoreSlot{Slot: SlotB, Core: CoreXray, State: SlotStateStaged},
-	}
-	gotPair, err := forwardSlotPair(staticPairReader{pair: wantPair})
-	if err != nil {
-		t.Fatalf("forwardSlotPair() error = %v", err)
-	}
-	if !reflect.DeepEqual(gotPair, wantPair) {
-		t.Fatalf("forwarded pair = %#v, want %#v", gotPair, wantPair)
+func TestRunningConfigRepoFailedResultRetainsConfirmedMetadataAndDoesNotAdvanceRevision(t *testing.T) {
+	db := openRunningConfigDB(t)
+	repo := NewRunningConfigRepo(db)
+	old := appliedState("revision-old")
+	if err := repo.Upsert(old); err != nil {
+		t.Fatalf("seed applied state: %v", err)
 	}
 
-	wantErr := errors.New("pair reader failed")
-	gotPair, err = forwardSlotPair(staticPairReader{err: wantErr})
-	if gotPair != (SlotPair{}) {
-		t.Fatalf("forwarded error pair = %#v, want zero pair", gotPair)
+	failed := RunningConfigState{
+		RequestedRevisionID: "revision-new",
+		RunningRevisionID:   "revision-old",
+		CoreType:            "candidate-core",
+		CoreVersion:         "candidate-version",
+		BinaryPath:          "/candidate/bin",
+		ConfigPath:          "/candidate/config",
+		RuntimeState:        bundle.RuntimeStateRestored,
+		Status:              bundle.StatusFailed,
 	}
-	if err != wantErr {
-		t.Fatalf("forwarded error identity = %v, want exact %v", err, wantErr)
+	if err := repo.Upsert(failed); err == nil {
+		t.Fatal("metadata replacement Upsert() error = nil, want rejection")
+	}
+	assertRunningConfigState(t, repo, old)
+
+	failed.CoreType = old.CoreType
+	failed.CoreVersion = old.CoreVersion
+	failed.BinaryPath = old.BinaryPath
+	failed.ConfigPath = old.ConfigPath
+	if err := repo.Upsert(failed); err != nil {
+		t.Fatalf("failed Upsert() error = %v", err)
+	}
+	want := old
+	want.RequestedRevisionID = failed.RequestedRevisionID
+	want.RuntimeState = bundle.RuntimeStateRestored
+	want.Status = bundle.StatusFailed
+	assertRunningConfigState(t, repo, want)
+
+	failed.RunningRevisionID = "revision-not-running"
+	if err := repo.Upsert(failed); err == nil {
+		t.Fatal("mismatched failed Upsert() error = nil, want rejection")
+	}
+	assertRunningConfigState(t, repo, want)
+}
+
+func TestRunningConfigRepoUnavailableAndUnknownNeverPersistSucceededOrRunningRevision(t *testing.T) {
+	db := openRunningConfigDB(t)
+	repo := NewRunningConfigRepo(db)
+	for _, runtimeState := range []bundle.RuntimeState{
+		bundle.RuntimeStateUnavailable,
+		bundle.RuntimeStateUnknown,
+	} {
+		state := RunningConfigState{
+			RequestedRevisionID: "revision-candidate",
+			CoreType:            "xray",
+			CoreVersion:         "1.8.0",
+			RuntimeState:        runtimeState,
+		}
+		if err := repo.Upsert(state); err != nil {
+			t.Fatalf("Upsert(%s) error = %v", runtimeState, err)
+		}
+		assertRunningConfigState(t, repo, state)
+	}
+
+	invalid := RunningConfigState{
+		RequestedRevisionID: "revision-candidate",
+		RunningRevisionID:   "revision-candidate",
+		RuntimeState:        bundle.RuntimeStateUnknown,
+		Status:              bundle.StatusSucceeded,
+	}
+	if err := repo.Upsert(invalid); err == nil {
+		t.Fatal("unknown+succeeded Upsert() error = nil, want rejection")
 	}
 }
 
-type slotPairReader interface {
-	GetPair() (SlotPair, error)
+func TestRunningConfigRepoInvalidWriteLeavesExistingRecordUnchanged(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.db")
+	db := openRunningConfigDBAt(t, path)
+	repo := NewRunningConfigRepo(db)
+	want := appliedState("revision-1")
+	if err := repo.Upsert(want); err != nil {
+		t.Fatalf("seed applied state: %v", err)
+	}
+
+	invalid := want
+	invalid.RequestedRevisionID = "revision-2"
+	if err := repo.Upsert(invalid); err == nil {
+		t.Fatal("mismatched applied Upsert() error = nil, want rejection")
+	}
+	assertRunningConfigState(t, repo, want)
+
+	for _, invalid := range []RunningConfigState{
+		{
+			SourceRevisionID:    "source-revision",
+			RequestedRevisionID: "revision-2",
+			CoreType:            want.CoreType,
+			RuntimeState:        bundle.RuntimeStateUnknown,
+		},
+		{
+			SourceRevisionID: "source-revision",
+			CoreType:         want.CoreType,
+			RuntimeState:     bundle.RuntimeStateUnknown,
+			Status:           bundle.StatusFailed,
+		},
+	} {
+		if err := repo.Upsert(invalid); err == nil {
+			t.Fatalf("invalid source state Upsert(%#v) error = nil, want rejection", invalid)
+		}
+		assertRunningConfigState(t, repo, want)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close database before reopen: %v", err)
+	}
+	reopened := openRunningConfigDBAt(t, path)
+	assertRunningConfigState(t, NewRunningConfigRepo(reopened), want)
+	if err := reopened.Close(); err != nil {
+		t.Fatalf("close reopened database: %v", err)
+	}
 }
 
-type staticPairReader struct {
-	pair SlotPair
-	err  error
+func TestRunningConfigRepoWriteFailureRollsBackAndPreservesCause(t *testing.T) {
+	db := openRunningConfigDB(t)
+	repo := NewRunningConfigRepo(db)
+	want := appliedState("revision-1")
+	if err := repo.Upsert(want); err != nil {
+		t.Fatalf("seed applied state: %v", err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER reject_running_config_update
+BEFORE UPDATE ON running_config
+BEGIN
+    SELECT RAISE(ABORT, 'running config write failure');
+END`); err != nil {
+		t.Fatalf("create write failure trigger: %v", err)
+	}
+
+	updated := appliedState("revision-2")
+	err := repo.Upsert(updated)
+	if err == nil {
+		t.Fatal("Upsert() error = nil, want trigger failure")
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Code != CodeRunningConfigUpsertFailed || domainErr.Err == nil {
+		t.Fatalf("Upsert() error = %#v, want write failure with cause", err)
+	}
+	if !strings.Contains(domainErr.Err.Error(), "running config write failure") {
+		t.Fatalf("Upsert() cause = %q, want trigger detail", domainErr.Err)
+	}
+	assertRunningConfigState(t, repo, want)
 }
 
-func (r staticPairReader) GetPair() (SlotPair, error) {
-	return r.pair, r.err
+func TestRunningConfigRepoReadFailurePreservesDatabaseCause(t *testing.T) {
+	db := openRunningConfigDB(t)
+	if err := db.Close(); err != nil {
+		t.Fatalf("close database: %v", err)
+	}
+
+	got, err := NewRunningConfigRepo(db).Get()
+	if got != nil {
+		t.Fatalf("Get() = %#v after close, want nil", got)
+	}
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) || domainErr.Code != CodeRunningConfigGetFailed || domainErr.Err == nil {
+		t.Fatalf("Get() error = %#v, want read failure with cause", err)
+	}
+	if !strings.Contains(strings.ToLower(domainErr.Err.Error()), "closed") {
+		t.Fatalf("Get() cause = %q, want closed-database detail", domainErr.Err)
+	}
 }
 
-func forwardSlotPair(reader slotPairReader) (SlotPair, error) {
-	return reader.GetPair()
+func TestRunningConfigRepoNilDependenciesReturnStructuredFailures(t *testing.T) {
+	var repo *RunningConfigRepo
+	if _, err := repo.Get(); err == nil {
+		t.Fatal("nil receiver Get() error = nil")
+	}
+	if err := repo.Upsert(appliedState("revision-1")); err == nil {
+		t.Fatal("nil receiver Upsert() error = nil")
+	}
+	if _, err := NewRunningConfigRepo(nil).Get(); err == nil {
+		t.Fatal("nil database Get() error = nil")
+	}
+	if err := NewRunningConfigRepo(nil).Upsert(appliedState("revision-1")); err == nil {
+		t.Fatal("nil database Upsert() error = nil")
+	}
 }
 
-func openSlotDB(t *testing.T) *sql.DB {
+func appliedState(revision string) RunningConfigState {
+	return RunningConfigState{
+		RequestedRevisionID: revision,
+		RunningRevisionID:   revision,
+		CoreType:            "xray",
+		CoreVersion:         "1.8.0",
+		BinaryPath:          "/usr/bin/xray",
+		ConfigPath:          "/etc/xui/config.json",
+		RuntimeState:        bundle.RuntimeStateApplied,
+		Status:              bundle.StatusSucceeded,
+	}
+}
+
+func assertRunningConfigState(t *testing.T, repo *RunningConfigRepo, want RunningConfigState) {
 	t.Helper()
-	return openSlotDBAt(t, filepath.Join(t.TempDir(), "state.db"))
+	got, err := repo.Get()
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if got == nil {
+		t.Fatal("Get() = nil, want state")
+	}
+	if !reflect.DeepEqual(*got, want) {
+		t.Fatalf("Get() = %#v, want %#v", *got, want)
+	}
 }
 
-func openSlotDBAt(t *testing.T, path string) *sql.DB {
+func openRunningConfigDB(t *testing.T) *sql.DB {
+	return openRunningConfigDBAt(t, filepath.Join(t.TempDir(), "state.db"))
+}
+
+func openRunningConfigDBAt(t *testing.T, path string) *sql.DB {
 	t.Helper()
-	db, err := sql.Open("sqlite", path)
+	db, err := statecore.OpenStateDB(path)
 	if err != nil {
-		t.Fatalf("sql.Open(%q) error = %v", path, err)
+		t.Fatalf("OpenStateDB(%q) error = %v", path, err)
 	}
-	if err := db.Ping(); err != nil {
+	if _, err := statecore.MigrateStateDB(db); err != nil {
 		_ = db.Close()
-		t.Fatalf("db.Ping(%q) error = %v", path, err)
+		t.Fatalf("MigrateStateDB() error = %v", err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
 	return db
 }
 
-func applySlotMigration(t *testing.T, db *sql.DB) {
-	t.Helper()
-	definitions := slotmigrations.Definitions()
-	if len(definitions) != 1 || definitions[0].Version != slotmigrations.CoreSlotsMigrationVersion {
-		t.Fatalf("slot migration definitions = %#v, want one version 4 definition", definitions)
-	}
-	tx, err := db.Begin()
-	if err != nil {
-		t.Fatalf("begin slot migration: %v", err)
-	}
-	if err := definitions[0].Up(tx); err != nil {
-		_ = tx.Rollback()
-		t.Fatalf("apply slot migration: %v", err)
-	}
-	if err := tx.Commit(); err != nil {
-		t.Fatalf("commit slot migration: %v", err)
-	}
-}
-
-func persistedSlots(t *testing.T, db *sql.DB) []CoreSlot {
-	t.Helper()
-	rows, err := db.Query(`SELECT slot, core, version, binary_path, config_path, revision_id, state FROM core_slots ORDER BY slot`)
-	if err != nil {
-		t.Fatalf("read persisted slots: %v", err)
-	}
-	defer rows.Close()
-	var slots []CoreSlot
-	for rows.Next() {
-		var row CoreSlot
-		if err := rows.Scan(&row.Slot, &row.Core, &row.Version, &row.BinaryPath, &row.ConfigPath, &row.RevisionID, &row.State); err != nil {
-			t.Fatalf("scan persisted slot: %v", err)
-		}
-		slots = append(slots, row)
-	}
-	if err := rows.Err(); err != nil {
-		t.Fatalf("read persisted slot rows: %v", err)
-	}
-	return slots
-}
-
-func countSlotTables(t *testing.T, db *sql.DB) int {
+func countRunningConfigRows(t *testing.T, db *sql.DB) int {
 	t.Helper()
 	var count int
-	if err := db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?`, slotmigrations.CoreSlotsTable).Scan(&count); err != nil {
-		t.Fatalf("count slot tables: %v", err)
+	if err := db.QueryRow(`SELECT COUNT(*) FROM ` + slotmigrations.RunningConfigTable).Scan(&count); err != nil {
+		t.Fatalf("count running config rows: %v", err)
 	}
 	return count
-}
-
-func createLooseSlotsTable(t *testing.T, db *sql.DB) {
-	t.Helper()
-	if _, err := db.Exec(`CREATE TABLE core_slots (slot TEXT, core TEXT, version TEXT, binary_path TEXT, config_path TEXT, revision_id TEXT, state TEXT)`); err != nil {
-		t.Fatalf("create loose core_slots table: %v", err)
-	}
-}
-
-func insertLooseSlot(t *testing.T, db *sql.DB, slot, core string, version, binaryPath, configPath, revisionID, state any) {
-	t.Helper()
-	if _, err := db.Exec(`INSERT INTO core_slots (slot, core, version, binary_path, config_path, revision_id, state) VALUES (?, ?, ?, ?, ?, ?, ?)`, slot, core, version, binaryPath, configPath, revisionID, state); err != nil {
-		t.Fatalf("insert loose slot %q: %v", slot, err)
-	}
-}
-
-func assertSlotRepoError(t *testing.T, err error, wantCode derrors.Code, wantPhase string, wantCause bool) *derrors.DomainError {
-	t.Helper()
-	if err == nil {
-		t.Fatalf("error = nil, want code %q", wantCode)
-	}
-	var de *derrors.DomainError
-	if !errors.As(err, &de) {
-		t.Fatalf("error type = %T, want *DomainError: %v", err, err)
-	}
-	if de.Code != wantCode {
-		t.Fatalf("error code = %q, want %q: %v", de.Code, wantCode, err)
-	}
-	if de.Op != slotRepoPairOperation {
-		t.Fatalf("error op = %q, want %q", de.Op, slotRepoPairOperation)
-	}
-	if got := slotRepoErrorContext(de, "event"); got != EventSlotRepoPair {
-		t.Fatalf("error event = %q, want %q", got, EventSlotRepoPair)
-	}
-	if got := slotRepoErrorContext(de, "phase"); got != wantPhase {
-		t.Fatalf("error phase = %q, want %q", got, wantPhase)
-	}
-	if wantCause && de.Err == nil {
-		t.Fatalf("error cause = nil, want reachable cause")
-	}
-	if !wantCause && de.Err != nil {
-		t.Fatalf("error cause = %v, want nil", de.Err)
-	}
-	return de
-}
-
-func slotRepoErrorContext(err *derrors.DomainError, key string) string {
-	for _, pair := range err.Context {
-		if pair.Key == key {
-			return pair.Value
-		}
-	}
-	return ""
 }

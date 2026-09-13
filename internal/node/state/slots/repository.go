@@ -1,228 +1,266 @@
-// Package slots owns the read-only Node-local A/B Core slot repository.
+// Package slots owns the Node-local single running configuration repository.
 package slots
 
 import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"strings"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	slotmigrations "github.com/wcyws/xui/migrations/node/slots"
 )
 
 const (
-	// EventSlotRepoPair is the stable diagnostic event for reading the slot
-	// pair.
-	EventSlotRepoPair = "NODE_SLOT_REPO_PAIR"
-	// CodeSlotRepoPairFailed identifies a failed slot-pair read that is not a
-	// missing-row or active-invariant result.
-	CodeSlotRepoPairFailed derrors.Code = "node.slot_repo_pair_failed"
-	slotRepoPairOperation               = "slots.SlotRepo.GetPair"
+	// EventRunningConfigGet identifies a running configuration read.
+	EventRunningConfigGet = "NODE_RUNNING_CONFIG_GET"
+	// EventRunningConfigUpsert identifies a running configuration write.
+	EventRunningConfigUpsert = "NODE_RUNNING_CONFIG_UPSERT"
+
+	// CodeRunningConfigGetFailed identifies a failed running configuration read.
+	CodeRunningConfigGetFailed derrors.Code = "node.running_config_get_failed"
+	// CodeRunningConfigUpsertFailed identifies a failed running configuration
+	// write.
+	CodeRunningConfigUpsertFailed derrors.Code = "node.running_config_upsert_failed"
+	// CodeRunningConfigInvalid identifies invalid input or corrupt stored state.
+	CodeRunningConfigInvalid derrors.Code = "node.running_config_invalid"
+
+	runningConfigGetOperation    = "slots.RunningConfigRepo.Get"
+	runningConfigUpsertOperation = "slots.RunningConfigRepo.Upsert"
 )
 
-const (
-	// SlotA and SlotB are the only persisted Node slots.
-	SlotA Slot = "A"
-	SlotB Slot = "B"
-
-	// CoreXray is the only Core persisted by the P0 slot schema.
-	CoreXray = "xray"
-
-	// The slot state vocabulary is frozen by the N03-F06 contract.
-	SlotStateEmpty   SlotState = "empty"
-	SlotStateStaged  SlotState = "staged"
-	SlotStateActive  SlotState = "active"
-	SlotStateStandby SlotState = "standby"
-	SlotStateFailed  SlotState = "failed"
-)
-
-// Slot identifies one of the two persisted A/B slots.
-type Slot string
-
-// SlotState identifies the lifecycle state persisted for one slot.
-type SlotState string
-
-// CoreSlot is the exact persisted state of one Core slot.
-type CoreSlot struct {
-	Slot       Slot
-	Core       string
-	Version    string
-	BinaryPath string
-	ConfigPath string
-	RevisionID string
-	State      SlotState
+// RunningConfigState is the single persisted runtime observation. Source is
+// populated only for the migration's unverified historical active metadata;
+// confirmed writes clear it.
+type RunningConfigState struct {
+	SourceRevisionID    string              `json:"sourceRevisionId"`
+	RequestedRevisionID string              `json:"requestedRevisionId"`
+	RunningRevisionID   string              `json:"runningRevisionId"`
+	CoreType            string              `json:"coreType"`
+	CoreVersion         string              `json:"coreVersion"`
+	BinaryPath          string              `json:"binaryPath"`
+	ConfigPath          string              `json:"configPath"`
+	RuntimeState        bundle.RuntimeState `json:"runtimeState"`
+	Status              bundle.Status       `json:"status"`
 }
 
-// SlotPair contains both fixed slots and the optional unique active slot.
-type SlotPair struct {
-	A, B   CoreSlot
-	Active *CoreSlot
-}
-
-// SlotRepo binds a caller-owned, already-open and already-migrated Node state
-// database. It does not open, migrate, close, seed, repair, or rewrite it.
-type SlotRepo struct {
+// RunningConfigRepo binds a caller-owned, already-open and already-migrated
+// Node state database. It does not open, migrate, close, or configure it.
+type RunningConfigRepo struct {
 	db *sql.DB
 }
 
-// NewSlotRepo binds db without taking ownership of its lifecycle.
-func NewSlotRepo(db *sql.DB) *SlotRepo {
-	return &SlotRepo{db: db}
+// NewRunningConfigRepo binds db without taking ownership of its lifecycle.
+func NewRunningConfigRepo(db *sql.DB) *RunningConfigRepo {
+	return &RunningConfigRepo{db: db}
 }
 
-const selectSlotPairSQL = `
-SELECT slot, core, version, binary_path, config_path, revision_id, state
-FROM core_slots
-WHERE slot IN (?, ?)
-ORDER BY CASE slot WHEN 'A' THEN 0 WHEN 'B' THEN 1 END`
+const runningConfigSelectSQL = `
+SELECT source_revision_id, requested_revision_id, running_revision_id,
+       core_type, core_version, binary_path, config_path, runtime_state, status
+FROM ` + slotmigrations.RunningConfigTable + `
+WHERE singleton_id = 1`
 
-// GetPair reads the exact A/B rows once from the caller-owned state database
-// and derives the optional unique active row from that same result. The
-// returned Active pointer points at the corresponding row in the returned
-// pair.
-func (r *SlotRepo) GetPair() (SlotPair, error) {
+const runningConfigUpsertSQL = `
+INSERT INTO ` + slotmigrations.RunningConfigTable + ` (
+    singleton_id,
+    source_revision_id,
+    requested_revision_id,
+    running_revision_id,
+    core_type,
+    core_version,
+    binary_path,
+    config_path,
+    runtime_state,
+    status
+)
+VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(singleton_id) DO UPDATE SET
+    source_revision_id = excluded.source_revision_id,
+    requested_revision_id = excluded.requested_revision_id,
+    running_revision_id = excluded.running_revision_id,
+    core_type = excluded.core_type,
+    core_version = excluded.core_version,
+    binary_path = excluded.binary_path,
+    config_path = excluded.config_path,
+    runtime_state = excluded.runtime_state,
+    status = excluded.status`
+
+// Get returns the one persisted observation. A missing singleton is an empty
+// state, not a successful or failed runtime result.
+func (r *RunningConfigRepo) Get() (*RunningConfigState, error) {
 	if r == nil {
-		return SlotPair{}, slotRepoPairFailure("dependencies", errors.New("slot repository must not be nil"))
+		return nil, runningConfigGetFailure("dependencies", errors.New("running configuration repository must not be nil"))
 	}
 	if r.db == nil {
-		return SlotPair{}, slotRepoPairFailure("dependencies", errors.New("database must not be nil"))
+		return nil, runningConfigGetFailure("dependencies", errors.New("database must not be nil"))
 	}
 
-	rows, err := r.db.Query(selectSlotPairSQL, string(SlotA), string(SlotB))
+	state, err := scanRunningConfig(r.db)
 	if err != nil {
-		return SlotPair{}, slotRepoPairFailure("query", err)
+		return nil, runningConfigGetFailure("read", err)
 	}
-	persisted, phase, err := readSlotRows(rows)
+	return state, nil
+}
+
+// Upsert stores the caller's final runtime observation in one transaction. It
+// never probes, confirms, applies, or infers a running revision.
+func (r *RunningConfigRepo) Upsert(state RunningConfigState) error {
+	if r == nil {
+		return runningConfigUpsertFailure("dependencies", errors.New("running configuration repository must not be nil"))
+	}
+	if r.db == nil {
+		return runningConfigUpsertFailure("dependencies", errors.New("database must not be nil"))
+	}
+	if state.RuntimeState == bundle.RuntimeStateApplied {
+		state.SourceRevisionID = ""
+	}
+	if err := validateRunningConfigState(state); err != nil {
+		return runningConfigInvalidFailure(EventRunningConfigUpsert, runningConfigUpsertOperation, "validation", err)
+	}
+
+	tx, err := r.db.Begin()
 	if err != nil {
-		return SlotPair{}, slotRepoPairFailure(phase, err)
+		return runningConfigUpsertFailure("begin", err)
+	}
+	rollback := func(cause error) error {
+		_ = tx.Rollback()
+		return runningConfigUpsertFailure("write", cause)
 	}
 
-	bySlot := make(map[Slot]CoreSlot, len(persisted))
-	for _, row := range persisted {
-		if _, exists := bySlot[row.Slot]; exists {
-			return SlotPair{}, slotRepoPairConflict(errors.New("duplicate persisted slot row"))
-		}
-		bySlot[row.Slot] = row
+	current, err := scanRunningConfig(tx)
+	if err != nil {
+		return rollback(err)
 	}
-
-	missing := make([]string, 0, 2)
-	if _, ok := bySlot[SlotA]; !ok {
-		missing = append(missing, string(SlotA))
+	state, err = prepareRunningConfigUpsert(state, current)
+	if err != nil {
+		return rollback(err)
 	}
-	if _, ok := bySlot[SlotB]; !ok {
-		missing = append(missing, string(SlotB))
+	if err := validateRunningConfigState(state); err != nil {
+		_ = tx.Rollback()
+		return runningConfigInvalidFailure(EventRunningConfigUpsert, runningConfigUpsertOperation, "validation", err)
 	}
-	if len(missing) != 0 {
-		return SlotPair{}, slotRepoPairNotFound(strings.Join(missing, ","))
+	if _, err := tx.Exec(
+		runningConfigUpsertSQL,
+		state.SourceRevisionID,
+		state.RequestedRevisionID,
+		state.RunningRevisionID,
+		state.CoreType,
+		state.CoreVersion,
+		state.BinaryPath,
+		state.ConfigPath,
+		state.RuntimeState,
+		state.Status,
+	); err != nil {
+		return rollback(err)
 	}
-
-	pair := SlotPair{A: bySlot[SlotA], B: bySlot[SlotB]}
-	activeCount := 0
-	var activeSlot Slot
-	for _, row := range persisted {
-		if row.State == SlotStateActive {
-			activeCount++
-			activeSlot = row.Slot
-		}
+	if err := tx.Commit(); err != nil {
+		return runningConfigUpsertFailure("commit", err)
 	}
-	switch activeCount {
-	case 0:
-		return pair, nil
-	case 2:
-		return SlotPair{}, slotRepoPairConflict(errors.New("more than one active slot"))
-	case 1:
-		switch activeSlot {
-		case SlotA:
-			pair.Active = &pair.A
-		case SlotB:
-			pair.Active = &pair.B
-		}
-	}
-
-	return pair, nil
+	return nil
 }
 
-func readSlotRows(rows *sql.Rows) ([]CoreSlot, string, error) {
-	var result []CoreSlot
-	for rows.Next() {
-		var (
-			slot       string
-			core       string
-			version    string
-			binaryPath string
-			configPath string
-			revisionID string
-			state      string
-		)
-		if err := rows.Scan(&slot, &core, &version, &binaryPath, &configPath, &revisionID, &state); err != nil {
-			_ = rows.Close()
-			return nil, "scan", err
-		}
-		row, err := validateStoredSlot(slot, core, version, binaryPath, configPath, revisionID, state)
-		if err != nil {
-			_ = rows.Close()
-			return nil, "stored_value", err
-		}
-		result = append(result, row)
-	}
-	if err := rows.Err(); err != nil {
-		_ = rows.Close()
-		return nil, "rows", err
-	}
-	if err := rows.Close(); err != nil {
-		return nil, "rows", err
-	}
-	return result, "", nil
+type runningConfigRowQuerier interface {
+	QueryRow(string, ...any) *sql.Row
 }
 
-func validateStoredSlot(slot, core, version, binaryPath, configPath, revisionID, state string) (CoreSlot, error) {
-	row := CoreSlot{
-		Slot:       Slot(slot),
-		Core:       core,
-		Version:    version,
-		BinaryPath: binaryPath,
-		ConfigPath: configPath,
-		RevisionID: revisionID,
-		State:      SlotState(state),
+func scanRunningConfig(queryer runningConfigRowQuerier) (*RunningConfigState, error) {
+	var state RunningConfigState
+	err := queryer.QueryRow(runningConfigSelectSQL).Scan(
+		&state.SourceRevisionID,
+		&state.RequestedRevisionID,
+		&state.RunningRevisionID,
+		&state.CoreType,
+		&state.CoreVersion,
+		&state.BinaryPath,
+		&state.ConfigPath,
+		&state.RuntimeState,
+		&state.Status,
+	)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
 	}
-	switch row.Slot {
-	case SlotA, SlotB:
+	if err != nil {
+		return nil, err
+	}
+	if err := validateRunningConfigState(state); err != nil {
+		return nil, err
+	}
+	return &state, nil
+}
+
+func prepareRunningConfigUpsert(state RunningConfigState, current *RunningConfigState) (RunningConfigState, error) {
+	switch state.RuntimeState {
+	case bundle.RuntimeStateUnchanged, bundle.RuntimeStateRestored:
+		if current == nil || current.SourceRevisionID != "" || current.RunningRevisionID == "" {
+			return RunningConfigState{}, errors.New("failed runtime result requires an existing confirmed running revision")
+		}
+		if state.RunningRevisionID != current.RunningRevisionID {
+			return RunningConfigState{}, errors.New("failed runtime result must retain the existing running revision")
+		}
+		if state.CoreType != current.CoreType || state.CoreVersion != current.CoreVersion || state.BinaryPath != current.BinaryPath || state.ConfigPath != current.ConfigPath {
+			return RunningConfigState{}, errors.New("failed runtime result must retain the existing Core metadata and paths")
+		}
+		state.SourceRevisionID = ""
+	}
+	return state, nil
+}
+
+func validateRunningConfigState(state RunningConfigState) error {
+	switch state.RuntimeState {
+	case bundle.RuntimeStateApplied:
+		if state.Status != bundle.StatusSucceeded {
+			return errors.New("applied runtime state requires succeeded status")
+		}
+		if state.RequestedRevisionID == "" || state.RunningRevisionID == "" {
+			return errors.New("applied runtime state requires requested and running revisions")
+		}
+		if state.RequestedRevisionID != state.RunningRevisionID {
+			return errors.New("applied runtime state requires matching requested and running revisions")
+		}
+	case bundle.RuntimeStateUnchanged, bundle.RuntimeStateRestored:
+		if state.Status != bundle.StatusFailed {
+			return errors.New("unchanged or restored runtime state requires failed status")
+		}
+		if state.RunningRevisionID == "" {
+			return errors.New("unchanged or restored runtime state requires a running revision")
+		}
+	case bundle.RuntimeStateUnavailable, bundle.RuntimeStateUnknown:
+		if state.Status == bundle.StatusSucceeded {
+			return errors.New("unavailable or unknown runtime state must not be succeeded")
+		}
+		if state.RunningRevisionID != "" {
+			return errors.New("unavailable or unknown runtime state must not carry a running revision")
+		}
 	default:
-		return CoreSlot{}, fmt.Errorf("stored slot %q is invalid", slot)
+		return fmt.Errorf("unsupported runtime state %q", state.RuntimeState)
 	}
-	if row.Core != CoreXray {
-		return CoreSlot{}, fmt.Errorf("stored core %q is invalid", core)
+	if state.SourceRevisionID != "" && (state.RequestedRevisionID != "" || state.RunningRevisionID != "" || state.RuntimeState != bundle.RuntimeStateUnknown || state.Status != "") {
+		return errors.New("unverified source state contains confirmed runtime fields")
 	}
-	switch row.State {
-	case SlotStateEmpty, SlotStateStaged, SlotStateActive, SlotStateStandby, SlotStateFailed:
-	default:
-		return CoreSlot{}, fmt.Errorf("stored state %q is invalid", state)
+	if state.Status != "" && state.Status != bundle.StatusPending && state.Status != bundle.StatusRunning && state.Status != bundle.StatusSucceeded && state.Status != bundle.StatusFailed && state.Status != bundle.StatusSkipped {
+		return fmt.Errorf("unsupported status %q", state.Status)
 	}
-	return row, nil
+	return nil
 }
 
-func slotRepoPairFailure(phase string, cause error) *derrors.DomainError {
-	return derrors.New(CodeSlotRepoPairFailed, "node slot pair read failed").
-		WithOp(slotRepoPairOperation).
-		WithContext("event", EventSlotRepoPair, "phase", phase).
+func runningConfigGetFailure(phase string, cause error) error {
+	return derrors.New(CodeRunningConfigGetFailed, "running configuration read failed").
+		WithOp(runningConfigGetOperation).
+		WithContext("event", EventRunningConfigGet, "phase", phase).
 		WithWrap(cause)
 }
 
-func slotRepoPairNotFound(missing string) error {
-	return derrors.NotFound(
-		"node slot pair is missing",
-		slotRepoPairOperation,
-		"event", EventSlotRepoPair,
-		"phase", "lookup",
-		"missing", missing,
-	).WithWrap(sql.ErrNoRows)
+func runningConfigUpsertFailure(phase string, cause error) error {
+	return derrors.New(CodeRunningConfigUpsertFailed, "running configuration write failed").
+		WithOp(runningConfigUpsertOperation).
+		WithContext("event", EventRunningConfigUpsert, "phase", phase).
+		WithWrap(cause)
 }
 
-func slotRepoPairConflict(cause error) error {
-	return derrors.Conflict(
-		"node slot pair violates the active invariant",
-		slotRepoPairOperation,
-		"event", EventSlotRepoPair,
-		"phase", "invariant",
-	).WithWrap(cause)
+func runningConfigInvalidFailure(event, operation, phase string, cause error) error {
+	return derrors.New(CodeRunningConfigInvalid, "running configuration is invalid").
+		WithOp(operation).
+		WithContext("event", event, "phase", phase).
+		WithWrap(cause)
 }

@@ -30,7 +30,7 @@ Worker 仅新增：
 Worker 仅维护本任务文档：
 - `docs/pm/PM08/workers/n07-f03-check-candidate-config-1173.md`
 
-PM 维护 `docs/pm/PM08/README.md` 与 catalog 中 N07-F03 的精确说明。禁止修改既有 N04-F01、共享 Bundle、旧 slots/slot.list/状态/恢复、有效配置/策略/counter，不启停 Core、不实现 Apply，不创建备用配置或无需求抽象。任何必要越界先向 PM 报精确路径和理由。
+PM 维护 `docs/pm/PM08/README.md` 与 catalog 中 N07-F03 的精确说明。禁止修改既有 N04-F01、共享 Bundle、本片无关的状态/恢复、有效配置/策略/counter，不启停 Core、不实现 Apply，不创建备用配置或无需求抽象。任何必要越界先向 PM 报精确路径和理由。
 
 ## 最小验证与完成
 

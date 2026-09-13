@@ -102,7 +102,7 @@
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
 | `snapshot` | N02-F08 | N10-F07 | 结构化Snapshot → IPC编码 → CLI输出；含累计贡献、实际配置、字段可用性 |
 | `deploy.apply` | N02-F09 | N08-F06 | Bundle路径 → 本次/实际配置标识、Core类型、阶段、应用/恢复结果 |
-| `runtime.status` | N02-F10 | N07-F01 | Slot pair |
+| `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
 | `cert.issue` | N02-F13 | N09-F03 | Issue certificate |
 | `cert.renew` | N02-F14 | N09-F04 | profileID + force=true；周期调用由scheduler按due执行 |

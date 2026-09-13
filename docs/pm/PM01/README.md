@@ -136,3 +136,7 @@
   - [n03-f04-get-meta](workers/n03-f04-get-meta.md)
   - [n03-f05-set-meta](workers/n03-f05-set-meta.md)
   - [node-install-foundation](workers/node-install-foundation.md)
+
+## 单运行状态 migration 交接（#1182）
+
+PM08 在原 `migrations/node/slots.Definitions()` 追加 v6 单运行状态迁移，沿现有 MigrateStateDB 注册、排序和逐 migration 事务。已发布 v1-v5 身份/内容保持；PM01 的 migrate_test.go 同步最新版本/表断言。仅必要测试例外，不转移 runner ownership；精确合同与升级/回滚证据见 [PM08 唯一任务](../PM08/workers/running-state-1182.md)、[tracking #21](https://github.com/wcyws/xui/issues/21)。其他 node state/流量/策略数据必须保留。

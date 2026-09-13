@@ -152,7 +152,7 @@ repositories:
   - FHS directory layout
   - upgrade and post-reinstall recovery
   excluded_scope:
-  - single-slot assumptions replacing XUI dual-slot design
+  - assuming installation or service command success proves the XUI running revision
   clone_when: install service layout or version functions enter implementation
   pinned_ref: null
   pinned_commit: null

@@ -11,39 +11,39 @@ import (
 )
 
 const (
-	// CommandSlotList is the registered name for the read-only slot list
-	// command.
-	CommandSlotList = "slot.list"
-	// EventCommandSlotList identifies the slot list command in diagnostics.
-	EventCommandSlotList = "CMD_SLOT_LIST"
-	// CodeSlotListRequestInvalid identifies a slot list request that cannot be
-	// decoded by the handler.
-	CodeSlotListRequestInvalid derrors.Code = "node.ipc_slot_list_request_invalid"
+	// CommandRuntimeStatus is the registered name for the running-state command.
+	CommandRuntimeStatus = "runtime.status"
+	// EventCommandRuntimeStatus identifies the runtime status command in
+	// diagnostics.
+	EventCommandRuntimeStatus = "CMD_RUNTIME_STATUS"
+	// CodeRuntimeStatusRequestInvalid identifies a runtime status request that
+	// cannot be decoded by the handler.
+	CodeRuntimeStatusRequestInvalid derrors.Code = "node.ipc_runtime_status_request_invalid"
 
-	slotListHandlerOperation = "ipc.HandleSlotList"
+	runtimeStatusHandlerOperation = "ipc.HandleRuntimeStatus"
 )
 
-// SlotListProvider is the N07-F01 read-only slot service seam consumed by the
-// command handler.
-type SlotListProvider interface {
-	GetSlots() (stateslots.SlotPair, error)
+// RunningConfigProvider is the N07-F01 running-state service seam consumed by
+// the command handler.
+type RunningConfigProvider interface {
+	GetRunningConfig() (*stateslots.RunningConfigState, error)
 }
 
-// NewSlotListHandler adapts the N07-F01 slot provider to the shared command
-// handler contract. Request version validation remains owned by N02-F04 and
-// N02-F03.
-func NewSlotListHandler(provider SlotListProvider) command.Handler {
+// NewRuntimeStatusHandler adapts the N07-F01 running-state provider to the
+// shared command handler contract. Request version validation remains owned by
+// N02-F04 and N02-F03.
+func NewRuntimeStatusHandler(provider RunningConfigProvider) command.Handler {
 	return func(_ context.Context, payload []byte) ([]byte, error) {
 		var request command.CommandRequest
 		if err := json.Unmarshal(payload, &request); err != nil {
-			return nil, derrors.New(CodeSlotListRequestInvalid, "slot list request is invalid").
-				WithOp(slotListHandlerOperation).
-				WithContext("event", EventCommandSlotList).
+			return nil, derrors.New(CodeRuntimeStatusRequestInvalid, "runtime status request is invalid").
+				WithOp(runtimeStatusHandlerOperation).
+				WithContext("event", EventCommandRuntimeStatus).
 				WithWrap(err)
 		}
 
-		pair, providerErr := provider.GetSlots()
-		response, err := json.Marshal(pair)
+		state, providerErr := provider.GetRunningConfig()
+		response, err := json.Marshal(state)
 		if err != nil {
 			return nil, err
 		}

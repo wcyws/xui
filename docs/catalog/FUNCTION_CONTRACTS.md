@@ -6831,12 +6831,14 @@
 | Kind / points | transport / 3 |
 | Responsibility | CMD_RUNTIME_STATUS |
 | Input | CommandRequest |
-| Output | RunningConfigState |
+| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
 | Caller / actor | N02-F03 |
 | Calls | N07-F01 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | CMD_RUNTIME_STATUS |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
 
 
 ## N02-F12 — `HandleTrafficReset(req)`
@@ -7119,12 +7121,14 @@
 | Kind / points | repository / 2 |
 | Responsibility | NODE_RUNNING_CONFIG_GET |
 | Input | 无 |
-| Output | RunningConfigState |
+| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
 | Caller / actor | N07-F01;N07-F07 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_RUNNING_CONFIG_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
 
 
 ## N03-F08 — `RunningConfigRepo.Upsert(state)`
@@ -7134,13 +7138,17 @@
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | repository / 2 |
 | Responsibility | 只保存唯一运行配置状态，不把检查/安装成功写为已应用。 |
-| Input | 配置标识、Core版本及真实应用结果 |
+| Input | RunningConfigState：本次/未核实来源/实际标识、Core元数据及最终运行/应用状态 |
 | Output | error |
 | Caller / actor | N07-F08;N08-F07 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 只保存唯一运行配置状态，不把检查/安装成功写为已应用。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
+
+applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restored 不得推进已有已确认标识或替换其 Core/路径；unknown/unavailable 不携带 running，不得写 succeeded。事务校验或写入失败不修改记录。v1-v5 内容/身份保留，v6 通过现有 runner 迁移唯一 active 为未核实来源并删除旧表；缺 active 不种单例。未来 N07-F08/N08-F07 负责真实确认与调用，repository 自身不证明运行成功。
 
 
 ## N03-F10 — `CounterRepo.Get(scope)`
@@ -7871,12 +7879,14 @@
 | Kind / points | service / 3 |
 | Responsibility | 读取唯一配置与实际状态。 |
 | Input | 无 |
-| Output | RunningConfigState |
+| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
 | Caller / actor | N02-F10;N10-F03 |
 | Calls | N03-F07 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 读取唯一配置与实际状态。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
 
 
 ## N07-F02 — `InstallCore(version, source)`
@@ -8244,12 +8254,14 @@
 | Kind / points | service / 3 |
 | Responsibility | 返回实际配置标识、Core类型/版本、运行状态。 |
 | Input | 无 |
-| Output | RunningConfigState |
+| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
 | Caller / actor | N10-F06 |
 | Calls | N07-F01 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 返回实际配置标识、Core类型/版本、运行状态。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+
+具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
 
 
 ## N10-F04 — `CollectTrafficSnapshot()`
