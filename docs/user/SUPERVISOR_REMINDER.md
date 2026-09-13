@@ -4,15 +4,15 @@
 
 ## 当前执行
 
-用户已手动开启持续工作。Supervisor `01a09c08-5794-7c00-9e45-99200ac78274` 在 assigned `a53d/xui` fresh 接管，前任 `01a09bcb` 已短确认并归档。接管 `origin/main=21412d1`，#1276 MERGED/#1275 CLOSED；真实 Astra medium/full-access/never、自有环境和保全哈希已核验。旧 PM/Worker 均归档，没有恢复旧 Role。
+用户已手动开启持续工作。Supervisor `01a09c08-5794-7c00-9e45-99200ac78274`在assigned `a53d/xui` fresh接管，前任01a09bcb已短确认归档；接管main21412d1、#1276 MERGED/#1275 CLOSED，真实Astra medium/full-access/never、自有环境与保全哈希已核验。
 
-配置保存 PATCH 的适配器 #1278 与真实 Controller 装配 #1280 已交付，不重复终验。PM17已完成C02-F20 #1284/#1282，独立7项验证及树/最终包已核验，PM和Worker均自然最终归档；PM00 `01a09c14-7297-7182-9a1e-e853ac2793f9` 已在 assigned `e4e2/xui` 收到provider合并后的放行，开始接真实Controller。目标/Core/API/patch 来自持久 Document，预览不保存、不推进 applied、不代表节点运行成功。
+本轮C02-F20 #1284/#1282与PM00真实编译预览装配#1286/#1285均已交付收口。POST compile真实消费同DB的F06，返回可读JSON/完整产物/Trace，成功失败不改Draft；独立7项与17项验证、exact trees和最终包均核验。两PM/Worker自然最终归档、产品分支无，无待返回Role。
 
-唯一全局文档任务 #1281 / PR #1283；本轮[委派原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。实现估算仍为191/534项、514/1571点32.7%，不是端到端完成率。尚未完成的新任务不提前计数。
+接管阅读与多轮PM通信累积上下文后冻结新Function；现收口唯一文档#1281/PR#1283并正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)，继任继续，不为接管再次转交。[本轮原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。实现估算191/534项、514/1571点32.7%，不是端到端完成率；PM00装配不重复计数。
 
-PM17已在#1284修正PATCH router/app失效说明；PM04/PM06领域修订及旧stack保全沿用[前轮交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)。启动fresh无Zcode返回；F20为主线必需provider，最终Reserve原因仍需PM实际Reference/触发事实短包核对。#291/#1265已经独立验收合mirror，不再接回。
+PATCH和compile均已实际接入Controller，不重复F21/F22/F06/F03/F02/F18/F20与两项装配；GET/其余编辑/UI/Profile/同源Agent写入/Push/Apply/中心确认/PM10账本资格仍留后继。F01不能凭“默认Draft”造配置。PM17下次正常任务按#1286修正F20待装配段，PM04/PM06修订和旧stack保全按交接；不越权改领域文档。
 
-接管阅读与两PM多轮通信已累积上下文负担，Supervisor现冻结新的Function派遣；PM00继续当前已授权装配并自然完成。待PM00最终短包返回、全部已派Role收口后，fresh持久化正式交接；不催停PM/Worker，不把阶段消息当最终返回。用户持续工作授权不变。
+Zcode #291/#1265已独立验收仅合mirror，不再接回。本轮F20 none（必需provider）、PM00 none（composition禁投），均无新Reference ID触发#287；正常监控与最终fresh无待验收返回，继任继续主动检查，不声称后台实时唤醒。
 
 ## 执行边界
 
