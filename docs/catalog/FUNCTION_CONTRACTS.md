@@ -7779,20 +7779,20 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N06-F06 — `DisableVLESSClient(binding)`
+## N06-F06 — `DisableVLESSClient(ctx, provider, binding)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 调用 RemoveVLESSUser。 |
-| Input | 客户端/入站 |
-| Output | error |
-| Caller / actor | N06-F05 |
+| Responsibility | 通过真实 N04-F08 热移除调用方指定的 VLESS 认证用户。 |
+| Input | context、`*xray.UserProvider`（调用方显式 loopback endpoint）、`quota.VLESSClientBinding{Email, InboundTags}`；email/tags 必须对应实际 Core 配置，不从 collection policy 或展示字段推导。 |
+| Output | error；保留真实 provider cause 与失败入站 tag。 |
+| Caller / actor | N06-F05（尚未实现；无 production Agent caller）。 |
 | Calls | N04-F08 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 多入站逐个处理 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 仅移除指定入站认证用户；不改资格、policy、账本、配置或运行状态，不保证存量连接立即终止。 |
+| Result / debug | 非空目标列表按输入顺序逐入站处理，首错停止并保留 cause；已完成移除不回滚、后续不执行，无 retry/restart/fallback。nil 仅表示给定目标全部移除，不代表全限制或 Apply 成功。 |
+| Minimal verification | 真实 provider→固定官方 Xray，多目标入站 Core 用户列表前后变化，控制用户与未请求入站不动；针对性 RPC 失败、取消及 cause 传播。继承 PM08 认证效果证据。 |
 
 
 ## N06-F07 — `EnableVLESSClient(binding)`
