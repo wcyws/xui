@@ -160,7 +160,7 @@
 | Responsibility | 提交或回滚。 |
 | Input | 事务函数 |
 | Output | error |
-| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22 |
+| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22;C10-F06 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 日志 tx_id 与耗时 |
@@ -320,9 +320,9 @@
 | Responsibility | 按原语义读取客户端；GetTx 仅使用传入事务，不生成或修改身份。 |
 | Input | client_id；GetTx 显式接收 caller-owned *sql.Tx |
 | Output | GlobalClient（含真实 VLESSUUID/HY2Auth/独立 XrayUserStatIdentity）；失败零值 |
-| Caller / actor | C09-F02;C09-F08;C09-F11;C10-F06（GetTx 待消费） |
+| Caller / actor | C09-F02;C09-F08;C09-F11;C10-F06 |
 | Calls | — |
-| State / side effect | 只读；原 Get/List 直接读 DB。Tx 入口不读 r.db、不自开或结束事务；PM17 拥有同一短事务及完整冻结，结束事务后投影/编译，C10-F06 尚未接入。 |
+| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
 | Result / debug | CLIENT_REPO_GET；NotFound 与 sql.ErrNoRows/cause 保留 |
 | Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取；原直接读链兼容，NotFound/cause/失败无 partial。见 PM04 workers/c01-f12-f18-tx-read.md。 |
 
@@ -416,9 +416,9 @@
 | Responsibility | 查询节点真实绑定；事务入口的 node lookup 与 binding query 均使用传入事务，不做资格过滤。 |
 | Input | node_id；ListBindingsByNodeTx 显式接收 caller-owned *sql.Tx |
 | Output | []NodeClientBinding；client_id ASC，含 disabled；存在 node 无绑定为非 nil 空 slice，失败 nil |
-| Caller / actor | C09-F08;C10-F06（ListBindingsByNodeTx 待消费） |
+| Caller / actor | C09-F08;C10-F06 |
 | Calls | — |
-| State / side effect | 只读；原 Get/List 直接读 DB。Tx 入口不读 r.db、不自开或结束事务；PM17 拥有同一短事务及完整冻结，结束事务后投影/编译，C10-F06 尚未接入。 |
+| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
 | Result / debug | BINDING_REPO_LIST_NODE；缺 node NotFound，保留 cause，失败无 partial |
 | Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取；原直接读链兼容，NotFound/cause/失败无 partial。见 PM04 workers/c01-f12-f18-tx-read.md。 |
 
@@ -455,19 +455,19 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C01-F21 — `DraftRepo.GetOrCreate(ctx, nodeID)`
+## C01-F21 — `DraftRepo.GetOrCreate(ctx,nodeID) / GetTx(ctx,tx,nodeID)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
-| Responsibility | 单次 WithTx 读取或持久创建 typed Draft；命中保持内容、版本与原时间，失败零结果。 |
-| Input | nodeID；caller-owned DB 与同库 TxRunner；精确持久 Document 见 PM17 workers/c01-f21-persistent-draft.md |
+| Responsibility | 单次 WithTx 读取或持久创建 typed Draft；命中保持内容、版本与原时间，失败零结果。 GetTx 复用同表/解码纯读，NotFound 不创建；不拥有事务生命周期。 |
+| Input | nodeID；caller-owned DB 与同库 TxRunner；精确持久 Document 见 PM17 workers/c01-f21-persistent-draft.md；GetTx 使用 caller-owned *sql.Tx 纯读现有行 |
 | Output | drafts.Draft{NodeID, Version, Document, CreatedAt, UpdatedAt}；Document含typed Inbounds/Outbounds、Core metadata、RawPatch Present/Value；新建版本1、Core未配置、无业务默认用户/监听 |
-| Caller / actor | C10-F01;C10-F02 |
+| Caller / actor | C10-F01;C10-F02;C10-F06 |
 | Calls | C01-F02 |
-| State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 |
-| Result / debug | DRAFT_REPO_GET_OR_CREATE |
+| State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 GetTx 由 C10-F06 在同一短事务消费，不调用 GetOrCreate。 |
+| Result / debug | DRAFT_REPO_GET_OR_CREATE；GetTx: DRAFT_REPO_GET，not_found/sql.ErrNoRows 或 drafts.repo_get_failed/cause，错误零 Draft |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -1422,8 +1422,8 @@
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | transport / 3 |
 | Responsibility | Compile preview and artifacts. |
-| Input | node_id/targetVersion |
-| Output | CompilePreview |
+| Input | node_id；C10-F06 从已保存 Document 读取 target/Core/API/patch，不接受独立 target override；HTTP adapter 留后继 |
+| Output | C10-F06 CompiledNode 预览产物 |
 | Caller / actor | C02-F01 |
 | Calls | C10-F06;C02-F02;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
@@ -3495,20 +3495,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F06 — `CompilePreview(nodeID, targetVersion)`
+## C10-F06 — `CompilePreview(ctx context.Context, nodeID string) (compiler.CompiledNode, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | orchestrator / 5 |
-| Responsibility | PM17 冻结中心输入，按实际 binding/入站协议投影身份，调用 PM05 聚合和 PM06 总编译；消费 CompileNode 的 trace，不重复调用 F10。 |
-| Input | 中心保存的完整 typed 配置/引用、同次 PM04 凭据与统计身份、显式 Core/version/APIAddress、raw patch presence/value；冻结/投影及元数据 provider 尚未实现 |
-| Output | CompilePreview消费C17-F01实际CompiledNode字段：NodeID/CoreType/TargetVersion/APIAddress、Config/JSON、ClientIdentities/InboundBindings/OutboundIdentities、Warnings/Validation/Trace；consumer尚未实现 |
+| Responsibility | 一次短事务纯读冻结；结束事务后按 Enabled/显式 InboundIDs/实际协议投影凭据与独立统计身份，再真实 BuildNodeIR→CompileNode。精确合同见 PM17 workers/c10-f06-compile-preview.md。 |
+| Input | nodeID；NewPreviewService(tx,DraftReader,ClientReader) 注入真实依赖；同一事务冻结已保存 typed Draft 和 PM04 bindings/GlobalClient；Core/TargetVersion/APIAddress/RawPatch 来自同次 Document，无 target override |
+| Output | compiler.CompiledNode{NodeID,CoreType,TargetVersion,APIAddress,Config,JSON,ClientIdentities,InboundBindings,OutboundIdentities,Warnings,Validation,Trace}；错误零产物 |
 | Caller / actor | C02-F20;C19-F01 |
-| Calls | C11-F04;C17-F01;C01-F12;C01-F18（PM04 Tx 入口已提供，C10-F06 consumer 待实现） |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 不读取节点配置或补默认端口；C09-F08 不带凭据且不是原子快照，PM04 GetTx/ListBindingsByNodeTx 共享 PM17 传入的同一 *sql.Tx；PM17 自身纯读/完整冻结/投影尚待实现，事务结束后才编译。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04;C17-F01 |
+| State / side effect | 只读；不创建 Draft、不更新版本/时间/applied，不写身份/绑定；HTTP/app 编辑服务、Push/Revision/Agent writer 留后继。 |
+| Result / debug | 保留 provider/builder/compiler code/cause，失败零完整产物；不回显凭据。不重调 F10、不独立重编译或建缓存；无 Profile provider 的引用由真实 resolver 报错。 |
+| Minimal verification | 真实 app migration→GetOrCreate/Save→真实 repositories→CompilePreview→BuildNodeIR/CompileNode；同tx/提交后冻结、实际成员与独立身份、typed/Core/patch到final JSON/Trace、纯读无写与失败零产物。 |
 
 
 ## C10-F07 — `DiffAgainstApplied(nodeID)`
