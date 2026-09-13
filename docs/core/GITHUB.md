@@ -5,7 +5,7 @@ GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异�
 正式 Role/Session 与职责只认 [`DELIVERY.md`](DELIVERY.md)。Issue/PR 记录任务、Role、Session 和
 Function IDs；Subagent 不是正式 Role。
 
-仅当用户明确启用 Zcode 时才执行其协议；当前未启用。
+Zcode 公开异步接口已启用，准入、自然解锁、发布、短回执与返回验收只认 [ZCODE_COLLABORATION](ZCODE_COLLABORATION.md)。PM 正常工作中合格即发布，Supervisor 在自然调度/收口核验；不逐项向用户申请，不等待外部执行端。
 
 ## 层级映射
 

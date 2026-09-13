@@ -19,6 +19,7 @@ owning Role、精确路径和修改要求。默认只读限制的是落盘权限
 - PM/module/path 映射：`docs/catalog/active_module_map.yaml`
 - Reference 清单：`docs/catalog/reference_manifest.yaml`
 - 详细函数契约：`docs/catalog/FUNCTION_CONTRACTS.md`
+- 本次真实跨 PM/ownership/排重判断涉及 Zcode 时：`docs/core/ZCODE_COLLABORATION.md`；不为队列为空单独选题或成为日常审批层。
 
 不要一次性加载全部函数，只查询受影响 PM、模块或 Function ID。
 旧规划过时执行规则已删除；按当前目录逐Function查询，不恢复旧Worker包。
