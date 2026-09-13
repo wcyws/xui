@@ -37,3 +37,5 @@ PM08 已精读官方 Xray-install/Xray-core，确认缺少 binary/config→xray.
 当前 Supervisor 经接管、删除裁决、迁移交付及多轮跨 PM 通信后，识别旧状态与授权边界混用风险，已冻结新增 Function，协调 [#1192](https://github.com/wcyws/xui/issues/1192)。仍待 PM01 #1188 与 PM08 #1185 返回最终短证据；允许两条已派链自然实现、验收、合并与收口，不催促或强停。PM08 在 provider 合并后创建原任务 Worker 属于原链继续。
 
 只有两 PM 全部返回后才 fresh 持久化并正式移交；这不是因单轮 Function 完成停止项目。继任者按唯一启动链继续推进，保留用户已批准删除与参考源码优先规则，不重复索取常规调度授权。
+
+已发现并交接原 #1184 的单项测试回归：PM10 `internal/node/state/trafficpolicy/repository_test.go` 的 v3→current 升级测试仍期待版本5；PM01已在97a47e5c单跑复现实际6。当前PM08原链获仅该测试版本断言的文件级修正例外，保留policy断言、单跑验证并通知#715；不改业务、不新增Function。待其返回修复证据。
