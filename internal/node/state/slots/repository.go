@@ -136,7 +136,7 @@ func (r *RunningConfigRepo) Upsert(state RunningConfigState) error {
 	if err != nil {
 		return rollback(err)
 	}
-	if err := validateStoredRunningConfig(state); err != nil {
+	if err := validateRunningConfigState(state); err != nil {
 		_ = tx.Rollback()
 		return runningConfigInvalidFailure(EventRunningConfigUpsert, runningConfigUpsertOperation, "validation", err)
 	}
@@ -183,7 +183,7 @@ func scanRunningConfig(queryer runningConfigRowQuerier) (*RunningConfigState, er
 	if err != nil {
 		return nil, err
 	}
-	if err := validateStoredRunningConfig(state); err != nil {
+	if err := validateRunningConfigState(state); err != nil {
 		return nil, err
 	}
 	return &state, nil
@@ -191,8 +191,6 @@ func scanRunningConfig(queryer runningConfigRowQuerier) (*RunningConfigState, er
 
 func prepareRunningConfigUpsert(state RunningConfigState, current *RunningConfigState) (RunningConfigState, error) {
 	switch state.RuntimeState {
-	case bundle.RuntimeStateApplied:
-		state.SourceRevisionID = ""
 	case bundle.RuntimeStateUnchanged, bundle.RuntimeStateRestored:
 		if current == nil || current.SourceRevisionID != "" || current.RunningRevisionID == "" {
 			return RunningConfigState{}, errors.New("failed runtime result requires an existing confirmed running revision")
@@ -204,12 +202,6 @@ func prepareRunningConfigUpsert(state RunningConfigState, current *RunningConfig
 			return RunningConfigState{}, errors.New("failed runtime result must retain the existing Core metadata and paths")
 		}
 		state.SourceRevisionID = ""
-	case bundle.RuntimeStateUnavailable, bundle.RuntimeStateUnknown:
-		if state.RunningRevisionID != "" {
-			return RunningConfigState{}, errors.New("unavailable or unknown runtime result must not carry a running revision")
-		}
-	default:
-		return RunningConfigState{}, fmt.Errorf("unsupported runtime state %q", state.RuntimeState)
 	}
 	return state, nil
 }
@@ -250,10 +242,6 @@ func validateRunningConfigState(state RunningConfigState) error {
 		return fmt.Errorf("unsupported status %q", state.Status)
 	}
 	return nil
-}
-
-func validateStoredRunningConfig(state RunningConfigState) error {
-	return validateRunningConfigState(state)
 }
 
 func runningConfigGetFailure(phase string, cause error) error {
