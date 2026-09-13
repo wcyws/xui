@@ -96,6 +96,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-14 配置保存 HTTP 实际入口交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)：F18 adapter和PM00实际Controller/router接线、独立验收与全部Role收口、后继入口及保全。
+
 - [2026-09-14 局部 Draft 编辑保存交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)：C10-F02真实局部保存/版本递增、独立验收与全部Role收口、后继入口与保全边界。
 
 - [2026-09-14 隔离返回验收与完整 Draft 替换交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)：PM06 #291/#1265 独立验收闭环、PM17 C10-F03 #1270真实保存服务、全部Role最终返回及后继边界。

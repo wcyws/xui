@@ -6,11 +6,11 @@
 
 用户已手动开启持续工作。Supervisor `01a09bcb-abb2-7222-8c0f-56d13bb502e3` 在 assigned `cc55/xui` fresh 接管，前任 `01a09bac` 已确认归档；#1272 MERGED/#1271 CLOSED，接管 main `fe956eca`。前轮 F02 #1274/#1273 与 PM/Worker 归档已核验；不恢复旧 Role。
 
-本轮PM17 F18 #1278已合入 `99f94bda`，#1277 CLOSED；5项PM独立验收、产品树、最终短包与PM/Worker自然完成归档、分支无均已核对。当前唯一待返回PM00 `01a09be2-db54-7f81-8933-e14909abb01b`，assigned d4a7/xui，真实权限与自有环境核验通过；已收到provider最终包，正在 #1279 / PR #1280 完成真实BuildController/BuildRouter装配，唯一Worker由PM核验管理。全局文档唯一任务 #1275 / PR #1276。Supervisor因接管阅读和两PM通信累积上下文负担已冻结额外新Function，允许当前PM00自然完成，等最终短包后fresh持久化正式交接；普通收口本身不是停点。
+本轮PM17 F18 #1278已合入 `99f94bda`，#1277 CLOSED；PM00实际Controller/router接线#1280已合入 `0ff2f4c7`，#1279 CLOSED。两项独立验收、产品树、最终包、所有PM/Worker自然完成归档与产品分支无均已核验，没有待返回Role。
 
-F21/F22/F06/F03/F02/F18已交付，不重复实施。F02显式配置组替换并版本加一，F03保留caller版本；其他HTTP/service、Profile、同源Agent写入、Push/Apply/中心确认仍缺。实现估算190/534项、511/1571点32.5%，不是端到端完成率；PM00装配属已有Function补强。PM04/PM06后继领域修订责任沿用[前轮交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md)。
+接管阅读和两PM通信累积上下文负担后已冻结新Function；现收口唯一文档 #1275 / PR #1276 并正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)。继任继续，不停在接管确认。F21/F22/F06/F03/F02/F18和PATCH装配不重复；其他读取/预览入口/UI、Profile、同源Agent写入、Push/Apply/中心确认仍缺。实现估算190/534项、511/1571点32.5%，不是端到端完成率；PM00装配不重复计数。
 
-Zcode #291/#1265已独立验收并仅合mirror，不再接回。F18 none（主线provider）、PM00 none（composition禁投），均无新Reference ID触发#287；正常等待/调度/收口继续fresh查返回。固定启动提示只引用协议。
+PM17“全局router/app待接”后继按#1280更新；PM04/PM06领域修订责任与保全沿用本轮交接，不为文档另派旁支。Zcode #291/#1265已独立验收仅合mirror，不再接回。F18 none（主线provider）、PM00 none（composition禁投），均无新Reference ID触发#287；自然监控没有待验收返回，继任继续主动fresh检查。固定启动提示只引用协议。
 
 ## 执行边界
 
