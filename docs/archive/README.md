@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 单运行状态迁移批准与参考源码优先](2026-09-13_USER_RUNNING_STATE_APPROVAL.md)
+
 - [2026-09-13 Supervisor 正式继任](2026-09-13_USER_SUPERVISOR_SUCCESSION.md)
 
 - [2026-09-13 capi 接替 root Supervisor](2026-09-13_USER_SUPERVISOR_CAPI_TAKEOVER.md)
@@ -79,7 +81,7 @@
 
 ## 仍有用的技术证据
 
-- [2026-09-13 单运行状态跨 PM Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md)：基线 `913e15cc`，旧状态/IPC/PM09 读链与 Apply 依赖的定向检查、删除和旧库迁移建议；只读分析，不是产品终验或删除批准。
+- [2026-09-13 单运行状态跨 PM Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md)：基线 `913e15cc`，旧状态/IPC/PM09 读链与 Apply 依赖的定向检查、删除和旧库迁移建议；只读分析，不是产品终验；后续删除批准见同日用户原文。
 
 各 PM README 链接本轮清理的合同及固定 SHA 远端交付证据；本轮已清理的任务已移除旧执行指令。远端新增记录保留技术追溯价值，未重作全文审查；其中旧 Role/Slot 指令不进入启动链。以下历史技术报告仅在需要精确接口或验收证据时展开，不作为Role或下一任务选择依据：
 

@@ -50,7 +50,7 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 2. 同时聚焦一个 Active Worker；Worker 默认一个函数，也可处理不可再拆的最小内聚任务。
 3. PM 自己 review Worker，并维护本领域集成和下游交接。
 4. 一般跨 PM 接口由相关 PM 直接对齐；只有 ownership 或全局架构冲突才调用 Reviewer。
-5. Reference 只围绕具体功能问题使用，结论记录实际 commit、查看文件、采用和拒绝内容。
+5. 实现细节不清楚先仔细审核相关 Reference 源码，结合 XUI 自主落定最合适实现；重大冲突才经 Supervisor 问用户，不反复上交普通技术细节。只围绕当前问题，记录实际 commit、查看文件、采用和拒绝内容。
 6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
 7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
 8. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。

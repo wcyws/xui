@@ -33,6 +33,8 @@ Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维
 
 ## 工作循环
 
+普通实现细节先由 owning Role 仔细审核参考源码、结合 XUI 自主落定；只有重大冲突才提交用户，不把参考选择变成常规审批。
+
 1. 接收用户要求，同轮保全原始表达，并把仍有效含义增量合并到 `USER_REQUIREMENTS.md`；不通读或重建
    全部原始对话。
 2. 同步更新 `SUPERVISOR_REMINDER.md` 和 `core/STATUS.md`。

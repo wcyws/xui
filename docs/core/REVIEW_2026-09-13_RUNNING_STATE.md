@@ -1,6 +1,6 @@
 # 单运行状态跨 PM 阶段 Review
 
-协调 [Issue #1179](https://github.com/wcyws/xui/issues/1179)、[PR #1180](https://github.com/wcyws/xui/pull/1180)；[任务范围](REVIEW_REQUEST_2026-09-13_RUNNING_STATE.md)。以下为 Reviewer 返回的定向结论与推荐审批范围，尚未获得本片业务删除授权，不是产品终验。
+协调 [Issue #1179](https://github.com/wcyws/xui/issues/1179)、[PR #1180](https://github.com/wcyws/xui/pull/1180)；[任务范围](REVIEW_REQUEST_2026-09-13_RUNNING_STATE.md)。以下为 Reviewer 返回的定向结论与推荐审批范围，本片业务删除已获用户[明确批准](../archive/2026-09-13_USER_RUNNING_STATE_APPROVAL.md)，本报告仍不是产品终验。
 
 ## 范围与证据
 
@@ -15,7 +15,7 @@ Reviewer `01a098b9-4f11-7441-b539-a7242f1ccbc4` 只读核对 PRODUCT、相关 ac
 
 Supervisor 已核对 Reviewer completed/idle，归档正式任务并回收干净临时工作区；无待返回 Reviewer/PM。
 
-## 推荐一次批准的迁移范围
+## 已获批准的迁移范围
 
 PM08 为 integrating owner：N03-F07/F08、N07-F01、N02-F10，加 PM09 N10-F03 的必要直接适配和 schema 前向迁移。这五个 Function 构成单状态存取与两条现有读取消费者的最小内聚组。不实施完整 Apply、启停 Core、资格/限制执行或失败恢复。
 
@@ -25,7 +25,7 @@ PM08 为 integrating owner：N03-F07/F08、N07-F01、N02-F10，加 PM09 N10-F03 
 4. slot.list handler 替换为 runtime.status/HandleRuntimeStatus，不保留旧命令别名或 SlotPair wire；PM09 CollectSlotSnapshot/SlotProvider 改为单运行配置 collector。
 5. 保留 node_meta、traffic_counters、current_traffic_policy 和全部计数/raw baseline；保留配置/二进制文件、正在运行的服务及必要失败恢复副本与恢复能力。不删除整个 state.db、不做物理文件回收、不停止服务。
 
-用户须确认的影响：取消 A/B 查询和 slot.list 兼容、删除非 active 槽元数据；旧客户端须改用 runtime.status。旧 active 元数据升级后不再被当作已应用/实际运行标识，确认须由后续真实核对或 Push 完成。该范围超出已批准的首片 Bundle 删除，未批准前不实现。
+用户已确认的影响：取消 A/B 查询和 slot.list 兼容、删除非 active 槽元数据；旧客户端须改用 runtime.status。旧 active 元数据升级后不再被当作已应用/实际运行标识，确认须由后续真实核对或 Push 完成。该范围为首片 Bundle 删除之外的新增批准，按此范围实施，不扩张至失败恢复删除。
 
 ## 合同与技术责任
 
@@ -47,7 +47,7 @@ PM08 冻结单例 DTO、缺记录/未确认返回、requested 与 confirmed revi
 
 ## 文档交接
 
-- Supervisor 保存本报告、request、STATUS、archive 索引；收到裁决后同步用户原文、requirements/dialogue/reminder。当前只有 Review 完成，删除仍待批准。
+- Supervisor 保存本报告、request、STATUS、archive 索引；收到裁决后同步用户原文、requirements/dialogue/reminder。Review 与批准已完成，产品实现由 PM08 推进。
 - 获授权 catalog 集成者据 PM 合同同步 `active_function_ownership.csv`、`FUNCTION_CONTRACTS.md` 的上述五个 ID 和后继边界，`active_call_edges.csv` 同步真实双方调用；`API_COMMANDS.md:105` 的 runtime.status 输出不能仍写 Slot pair。
 - PM08 维护 README、新唯一任务与 #41，清除已结束 PM 仍待生命周期决定的陈旧表述；PM09 更新 collector 状态及 README:234“NodeSnapshot/store 不存在”的过时断言，承认既有最小 persisted readiness model，保留采集/生产接入缺口。PM01 只补必要 migration 交接；PM10 保持策略存储和执行缺口分离。
 - 获授权文档集成者修正 `reference_manifest.yaml:155` 旧双槽排除语句。不需要为本片修改 REVIEWER/PM_INDEX/catalog README 或永久 module ownership，也不开展新 Reference 专项。

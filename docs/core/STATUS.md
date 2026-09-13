@@ -34,10 +34,14 @@ N08-F06、N07-F04、单运行状态存取与 PM09 读链迁移、PM10 资格/限
 
 交接文档 [PR #1178](https://github.com/wcyws/xui/pull/1178) 已合并，#1177 CLOSED；接管 fresh HEAD=origin/main=`913e15cc5404c9a37795036c8bc6cb8c1f0e0a61`。已核验近期合并与归档列表：无待返回 PM，近期任务分支和临时工作区已回收。旧 Zcode 队列和其他历史工作区不恢复、不清理。
 
-[Issue #1179](https://github.com/wcyws/xui/issues/1179) / [PR #1180](https://github.com/wcyws/xui/pull/1180) 记录继任与[运行状态跨 PM Review](REVIEW_2026-09-13_RUNNING_STATE.md)。Reviewer `01a098b9-4f11-7441-b539-a7242f1ccbc4` 已 completed/idle、归档，干净临时工作区已回收；没有待返回 PM 或产品实现派遣。
+[Issue #1179](https://github.com/wcyws/xui/issues/1179) / [PR #1180](https://github.com/wcyws/xui/pull/1180) 记录继任与[运行状态跨 PM Review](REVIEW_2026-09-13_RUNNING_STATE.md)。Reviewer `01a098b9-4f11-7441-b539-a7242f1ccbc4` 已 completed/idle、归档，干净临时工作区已回收；交付完成后无待返回 PM；当前 PM08 `01a098c6-64a8-7bb0-8271-9c35d129b354` 已正式 active，执行 [Issue #1182](https://github.com/wcyws/xui/issues/1182)。
 
 下一最小组由 PM08 集成：N03-F07/F08、N07-F01、N02-F10，附 PM09 N10-F03 直接适配与 schema 前向迁移。旧 A/B schema 仍由真实 migration runner 注册，现存 Slot 读链只有测试组装；不得声称单运行状态已接入生产。
 
-待用户批准具体业务删除与旧库策略：替换 SlotRepo/GetSlots/slot.list 和 PM09 A/B 读取为单配置状态；保留历史 v4 migration 身份，接续现有最高版本前向迁移；保留唯一 active 元数据为待核对来源，移除非 active 槽元数据，不能据旧 active 推定实际运行或已应用。其他 state 表、计数/raw baseline、配置/二进制及必要恢复副本保留，不停当前服务、不删除整个 state.db、不物理回收旧文件。尚未执行任何该范围删除。
+用户已批准具体业务删除与旧库策略：替换 SlotRepo/GetSlots/slot.list 和 PM09 A/B 读取为单配置状态；保留历史 v4 migration 身份，接续现有最高版本前向迁移；保留唯一 active 元数据为待核对来源，移除非 active 槽元数据，不能据旧 active 推定实际运行或已应用。其他 state 表、计数/raw baseline、配置/二进制及必要恢复副本保留，不停当前服务、不删除整个 state.db、不物理回收旧文件。尚未执行任何该范围删除。
 
 完整 Apply 还缺真实 Core 配置/进程绑定、运行身份确认及 PM10 资格/限制执行；这些属于 owning PM 后继实现合同，不能使用 systemctl start 的 nil、policy 存储或 unknown 回执冒充完成。目录与 PM current 的精确纠正清单已保存在 Review，由获授权 owning Role 在后续落盘。
+
+最新裁决按[用户原文](../archive/2026-09-13_USER_RUNNING_STATE_APPROVAL.md)：实现细节先仔细审核参考源码并结合 XUI 自主落定，只有重大冲突才询问用户。本片删除范围已批准，不重复申请。
+
+PM08 assigned `/home/capi/.codex/worktrees/e08c/xui`，真实 turn_context 已核验 Astra medium、完全访问、approval never；由 PM 创建/管理唯一 Luna max Worker、维护领域文档和完成普通产品 PR 验收/合并。Supervisor 不介入 Worker 实现。
