@@ -10,9 +10,9 @@
 
 Supervisor `01a09c08-5794-7c00-9e45-99200ac78274` 已在 assigned `a53d/xui` fresh 接管，前任 `01a09bcb` 已短确认并归档。接管 `origin/main=21412d1da82143e688ba96dd670e27da4b2673a4`，文档 #1276 MERGED/#1275 CLOSED；产品 #1278/#1280 均MERGED。前轮两PM和Worker均已自然最终归档，没有恢复旧Role。
 
-新 PM17 `01a09c0d-cdd2-7e22-8af9-275fda494e00` 已 materialize 于 assigned `f96d/xui`，推进 C02-F20 `POST /api/v1/nodes/{id}/draft/compile` 薄HTTP适配器，消费现有真实C10-F06。随后PM00负责真实Controller装配；当前不提前声明新入口交付。Supervisor保持高层职责，普通实现/验收/合并和Worker生命周期归PM。
+新 PM17 `01a09c0d-cdd2-7e22-8af9-275fda494e00` 已 materialize 于 assigned `f96d/xui`，推进 C02-F20 `POST /api/v1/nodes/{id}/draft/compile` 薄HTTP适配器，消费现有真实C10-F06。PM00 `01a09c14-7297-7182-9a1e-e853ac2793f9` 已 materialize 于 assigned `e4e2/xui`，先只读准备真实Controller装配，待PM17合并后实施；当前不提前声明新入口交付。Supervisor保持高层职责，普通实现/验收/合并和Worker生命周期归PM。
 
-本轮唯一全局文档任务 [#1281](https://github.com/wcyws/xui/issues/1281)，[本轮原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。持续推进，无新产品裁决待答；前轮产品验收/树/生命周期见[HTTP交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)，不重跑已交付终验。
+本轮唯一全局文档任务 [#1281](https://github.com/wcyws/xui/issues/1281) / [PR #1283](https://github.com/wcyws/xui/pull/1283)，[本轮原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。持续推进，无新产品裁决待答；前轮产品验收/树/生命周期见[HTTP交接](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)，不重跑已交付终验。
 
 ## Zcode 返回验收
 

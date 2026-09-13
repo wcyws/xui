@@ -6,9 +6,9 @@
 
 用户已手动开启持续工作。Supervisor `01a09c08-5794-7c00-9e45-99200ac78274` 在 assigned `a53d/xui` fresh 接管，前任 `01a09bcb` 已短确认并归档。接管 `origin/main=21412d1`，#1276 MERGED/#1275 CLOSED；真实 Astra medium/full-access/never、自有环境和保全哈希已核验。旧 PM/Worker 均归档，没有恢复旧 Role。
 
-配置保存 PATCH 的适配器 #1278 与真实 Controller 装配 #1280 已交付，不重复终验。已派新 PM17 `01a09c0d-cdd2-7e22-8af9-275fda494e00` 在 assigned `f96d/xui` 推进 C02-F20 编译预览 HTTP 适配器；其后由 PM00 接真实 Controller。目标/Core/API/patch 来自持久 Document，预览不保存、不推进 applied、不代表节点运行成功。
+配置保存 PATCH 的适配器 #1278 与真实 Controller 装配 #1280 已交付，不重复终验。已派新 PM17 `01a09c0d-cdd2-7e22-8af9-275fda494e00` 在 assigned `f96d/xui` 推进 C02-F20 编译预览 HTTP 适配器；PM00 `01a09c14-7297-7182-9a1e-e853ac2793f9` 已在 assigned `e4e2/xui` 只读准备，待provider合并后接真实Controller。目标/Core/API/patch 来自持久 Document，预览不保存、不推进 applied、不代表节点运行成功。
 
-唯一全局文档任务 #1281；本轮[委派原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。实现估算仍为190/534项、511/1571点32.5%，不是端到端完成率。尚未完成的新任务不提前计数。
+唯一全局文档任务 #1281 / PR #1283；本轮[委派原文](../archive/2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)已保全。实现估算仍为190/534项、511/1571点32.5%，不是端到端完成率。尚未完成的新任务不提前计数。
 
 PM17本次正常任务修正PATCH router/app失效说明；PM04/PM06领域修订及旧stack保全沿用[前轮交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_HTTP.md)。启动fresh无Zcode返回；F20为主线必需provider，最终Reserve原因仍需PM实际Reference/触发事实短包核对。#291/#1265已经独立验收合mirror，不再接回。
 
