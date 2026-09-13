@@ -136,6 +136,19 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
+局部编辑保存：
+
+```go
+tx := storecore.NewTransactor(db)
+repository := storedrafts.NewRepository(db, tx)
+patcher := drafts.NewPatchService(repository)
+saved, err := patcher.PatchDraft(ctx, targetNodeID, drafts.Patch{
+    Outbounds: &editedOutbounds,
+})
+```
+
+`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；调用方串接、HTTP/app与Push不在本片。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
+
 完整替换保存：
 
 ```go
