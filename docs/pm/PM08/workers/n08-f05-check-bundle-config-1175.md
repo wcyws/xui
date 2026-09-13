@@ -39,4 +39,8 @@ var ErrBundleCoreUnsupported = errors.New("bundle core type is unsupported")
 
 ## 当前证据
 
-PM fresh 已核验 capi 自身环境、Astra/medium、完全访问/never、sudo 与 assigned worktree；Worker 待创建。具体 Worker Session/验证/提交将在本节补齐。
+Worker Session `01a098ab-eda4-7680-9a2e-deeb1db391a0` 已在 assigned worktree active；PM fresh 核验实际模型为 `gpt-5.6-luna / max`。当前 capi 环境为 `USER=capi`、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，App 权限为 `danger-full-access`、approval `never`，`sudo -n id -u` 返回 `0`，GitHub MCP 认证账号为 `wcyws`。
+
+Worker 接管 cwd `/home/capi/.codex/worktrees/1eca/xui`，仅在本地唯一分支 `codex/pm08-n08-f05-1175` 工作；接管前 HEAD 为 `f48a3fbea093087b2343a948e917fd352cb8f755`（产品基线 `31b9fddafdd07cf57a70f85745a08f78addfb8e9` 之上的 PM 任务冻结提交），工作树干净。实现 API 为 `CheckBundleConfig(bundle.Manifest, binary, configPath)`，调用边仍仅 `N08-F05 → CheckCandidateConfig`；改动仅为本文件及 `internal/node/deploy/check_bundle_config.go`、`internal/node/deploy/check_bundle_config_test.go`。
+
+已用 Go 1.27.1 执行 `go test ./internal/node/deploy ./internal/node/xray`，成功；`git diff --check` 成功。测试覆盖 Xray 成功、exit 23 拒绝、缺失 binary 的 RevisionID/TestResult/输出/错误类别与底层 cause 保留，成功/拒绝时候选配置、有效配置和策略字节不变，以及空/非 Xray 不执行 binary 并返回 unsupported。未运行真实发行版 Xray 或完整 Apply；Worker 不创建 PR、不合并，待 PM 验收、提交生命周期收口并处理 Issue/README/跟踪状态。
