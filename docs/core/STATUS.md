@@ -10,13 +10,15 @@
 
 Supervisor `01a09b8c-a471-7701-8a56-af5e2c2d3614` 已在实际 assigned `5a01/xui` 接管。前任 `01a09b40` 与创建者 `01a09b86` 已短确认并归档；上轮 PM04/PM17 及各自 Worker 在 archived list，未恢复旧 Role。用户已手动开启本轮，旧停止描述不再有效，当前持续推进。
 
-新正式 PM06 `01a09b8f-f27e-7ac3-95f6-c7ae6877c06c` 已在 `1a8e/xui` materialize，接回 #291/#1265 独立验收；纯验收不创建 Worker。新正式 PM17 `01a09b93-1beb-7433-8217-0f8e9e06798a` 已在 `9d0a/xui` materialize，负责 C10-F03 完整配置替换保存的最小服务任务，先 fresh 冻结再由 PM 创建唯一 Worker。本轮全局文档由 [#1267](https://github.com/wcyws/xui/issues/1267) / [PR #1268](https://github.com/wcyws/xui/pull/1268) 管理，不重做已交付项。
+新正式 PM06 `01a09b8f-f27e-7ac3-95f6-c7ae6877c06c`（assigned `1a8e/xui`）已最终返回 #291/#1265 的独立验收及合并收口短包，无 Worker。新正式 PM17 `01a09b93-1beb-7433-8217-0f8e9e06798a` 已在 `9d0a/xui` materialize，负责 C10-F03 / [#1269](https://github.com/wcyws/xui/issues/1269) 完整配置替换保存的最小服务任务；PM 已核验唯一 Luna/max Worker 正式启动，具体状态由 [PM17 tracking](https://github.com/wcyws/xui/issues/1253#issuecomment-5654531163) 持有。本轮全局文档由 [#1267](https://github.com/wcyws/xui/issues/1267) / [PR #1268](https://github.com/wcyws/xui/pull/1268) 管理，不重做已交付项。
 
-## Zcode 返回交接
+## Zcode 返回验收
 
-ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已返回 [PR #1265](https://github.com/wcyws/xui/pull/1265)，固定 head `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标 `zcode/docs-mirror`，仅7个 `zcode_docs/artifacts/ZSB-R06/` 文件。Supervisor 已核对[返回包](https://github.com/wcyws/xui/issues/291#issuecomment-5654163901)、公开标签及 PR fixed head，尚未由 PM06 独立验收。它是隔离配置示例/回执，不是主线 consumer 前置，也不把 Zcode 自报双检查称为 Codex 验收。
+ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已由本轮新正式 PM06 独立验收。[PR #1265](https://github.com/wcyws/xui/pull/1265) MERGED 到 `zcode/docs-mirror`，merge `e67df8db3882e33de85cab06d9733ae028e8f6b3`；固定验收 head `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，仅7个 `zcode_docs/artifacts/ZSB-R06/` 文件。接受/合并 artifact subtree 均为 `570a7f3578580e0a2342ca9b5b6f115dceeac615`；#291 CLOSED、codex-review 已移除、任务 local/remote branch 已清理。
 
-本轮已安排新的正式 PM06 接回，不恢复旧 Role，不要求用户再次搬运或提醒该返回。Supervisor 在等待 PM 的正常监控轮次也主动核对返回，正式交接携带 fixed head/owner/未验收事实；不声称有后台实时唤醒。动态公开状态使用前 fresh 查询，职责只认[协作协议](ZCODE_COLLABORATION.md)。
+[PM 独立验收](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)证明 exact source→真实 BuildNodeIR/CompileNode→四份核心产物逐字节重现、12条Trace指针回解析、nil patch失败零产物与HY2认证变化负控、官方固定Core两份配置检查通过。[生命周期](https://github.com/wcyws/xui/issues/291#issuecomment-5654525795)已回读。此为隔离示例，没有 main 产品采用、Worker、Push/Apply/运行确认或覆盖数字增加。
+
+PM06 README 的失效下游说明由 owning PM 审定为[精确替换片段](https://github.com/wcyws/xui/issues/298#issuecomment-5654521973)，留给后继 owning PM06 正常领域任务落盘；不越过 #1265 artifact-only 与本 Supervisor 全局路径。Supervisor 持续在正常高层监控轮次核对返回，不声称后台实时唤醒。Zcode: none（本次验收无新 Function/Reference ID，#287 未触发；PM17 当前保存服务是主线必需 provider，不投递）。
 
 ## 接管结果
 
@@ -45,7 +47,7 @@ ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已返回 [PR #1265](h
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述是能力缺口，不是自动恢复旧 stack 的队列。PM17 README/task/catalog 已同步真实调用；PM04 README 中“PM17 尚待消费”是 #1266 发布时的状态，后继 owning PM04 须按 #1264 交付更新该跨领域说明，Supervisor 未越权改其 current。没有新增产品裁决待答。本轮已先接回 Zcode #291，并继续依产品主线安排。临时 Core 检查或内部预览都不代表真实 systemd 节点部署、HY2 enforcement 或端到端可用。
+上述是能力缺口，不是自动恢复旧 stack 的队列。PM17 README/task/catalog 已同步真实调用；PM04 README 中“PM17 尚待消费”是 #1266 发布时的状态，后继 owning PM04 须按 #1264 交付更新该跨领域说明，Supervisor 未越权改其 current。没有新增产品裁决待答。本轮已完成 Zcode #291 独立验收闭环，当前继续 C10-F03 主线。临时 Core 检查或内部预览都不代表真实 systemd 节点部署、HY2 enforcement 或端到端可用。
 
 ## 裁决与保全
 

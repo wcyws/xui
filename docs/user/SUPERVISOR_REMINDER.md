@@ -8,7 +8,7 @@
 
 PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算187/534项、502/1571点（32.0%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。新正式 PM17 `01a09b93` 已接 C10-F03 完整配置替换保存服务；HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
 
-Zcode #291已返回[#1265](https://github.com/wcyws/xui/pull/1265)，fixed `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标zcode/docs-mirror，已交新正式 PM06 `01a09b8f-f27e-7ac3-95f6-c7ae6877c06c` 独立验收，实际 assigned `1a8e/xui` 已 materialize；结果使用前 fresh 查证。返回不是已验收；公开状态使用前fresh查询。固定Zcode启动提示只引用协作协议，不另写版本。
+Zcode #291 / [PR #1265](https://github.com/wcyws/xui/pull/1265) 已由新正式 PM06 `01a09b8f` 独立验收并仅合入 mirror；#291已关闭、分支已清理，未增加产品覆盖。验收/合并一致性和 PM06 README 后继修订链接见 [STATUS](../core/STATUS.md)。固定Zcode启动提示只引用协作协议，不另写版本。
 
 ## 执行边界
 
