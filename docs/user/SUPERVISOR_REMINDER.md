@@ -4,11 +4,11 @@
 
 ## 当前执行
 
-本轮按用户最新要求停止，下轮由用户手动接续；不创建继任任务，保留完整[交接提示](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)。PM04/PM17及其Worker全部自然完成归档，无待返回Role，任务分支已清理，旧stack和历任资源保全。
+用户已手动开启本轮。Supervisor `01a09b8c-a471-7701-8a56-af5e2c2d3614` 在实际 assigned `5a01/xui` fresh 接管；前任与创建者已短确认并归档。旧停止要求仅约束上轮，PM06/PM17 已全部最终返回并自然收口归档；Supervisor 因上下文负担冻结新 Function，现完成正式[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_REPLACE.md)，由继任持续推进。文档生命周期见 [#1267](https://github.com/wcyws/xui/issues/1267)。上轮交付与保全来源见[交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_PREVIEW.md)。
 
-PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算187/534项、502/1571点（32.0%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。C10编辑service、HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
+PM04同事务读取[#1266](https://github.com/wcyws/xui/pull/1266)、PM17真实持久配置编译预览[#1264](https://github.com/wcyws/xui/pull/1264)已独立验收并合并。当前实现估算188/534项、505/1571点（32.1%），口径见[STATUS](../core/STATUS.md)；不是端到端完成率。PM17 `01a09b93` 的 C10-F03 完整配置替换保存服务已由 #1270 合入；HTTP/app装配、Profile来源、Agent同源配置写入与Push/Apply仍留后继。
 
-Zcode #291已返回[#1265](https://github.com/wcyws/xui/pull/1265)，fixed `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标zcode/docs-mirror，待新正式PM06独立验收；已纳入手动交接，下轮接管后优先安排，无需用户再次提醒。返回不是已验收；公开状态使用前fresh查询。固定Zcode启动提示只引用协作协议，不另写版本。
+Zcode #291 / [PR #1265](https://github.com/wcyws/xui/pull/1265) 已由新正式 PM06 `01a09b8f` 独立验收并仅合入 mirror；#291已关闭、分支已清理，未增加产品覆盖。验收/合并一致性和 PM06 README 后继修订链接见 [STATUS](../core/STATUS.md)。固定Zcode启动提示只引用协作协议，不另写版本。
 
 ## 执行边界
 
