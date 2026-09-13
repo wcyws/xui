@@ -28,4 +28,12 @@ Go 1.27.1：真实渲染 → 临时文件写入 → 注入 runner 断言 reload/
 
 ## 执行记录
 
-PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80`，assigned `327c/xui`，capi 自身 HOME/CODEX_HOME/auth，Astra medium、danger-full-access、approval never、sudo/GH wcyws/Go1.27.1 已核验。初始 fresh main `4e809ed360899beaac5a424e5ac2a50dadeaff8f`。唯一分支 `codex/pm01-n00-f03-xray-service-1188`。Worker 启动待实际核验，不预记 Active。无未完成债授权。
+PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80`；Worker session `01a098e4-c426-7211-9055-67f28797e4b0`，assigned `0404/xui`，capi 自身 HOME/CODEX_HOME/auth，`gpt-5.6-luna / max`、danger-full-access、approval never、sudo/GH `wcyws`/Go1.27.1 已 fresh 核验。初始 fresh main `4e809ed360899beaac5a424e5ac2a50dadeaff8f`；fresh fetch 后发现 `origin/main` 为 `97a47e5c75cf`，既有唯一分支 freeze `61123c3dfb9393d802b40879bba1fd47dbc7fa03`，已按授权 rebase，当前实现继续在 `codex/pm01-n00-f03-xray-service-1188`，未创建替代分支或触碰 `/work/xui`。
+
+## Worker 实施证据
+
+- 采用 Reference：XTLS/Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` 的 `install-release.sh:526-620` 仅采纳基础 `xray.service` 字段与 `daemon-reload` 边界；拒绝其下载/复制 binary、实例模板、多配置 drop-in、drop-in 删除、capability/user 选择和启动行为，因为本任务输入、单配置、drop-in 保留和不启停合同更窄。
+- 采用 Reference：XTLS/Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go:165-180`、`common/platform/platform.go:30-52,88-91` 证明 dotted confdir 优先且 uppercase 为备用名；因此最终 ExecStart 使用 `/usr/bin/env -u xray.location.confdir -u XRAY_LOCATION_CONFDIR --`。拒绝 `UnsetEnvironment=xray.location.confdir`，因为 PM 在 systemd 255 实测该 dotted 写法无效并被忽略。
+- 实现仅新增 `internal/node/install/xray_unit.go`、`xray_unit_test.go`，并修正 `templates.go` 的 Agent/Xray 模板注释；冻结 API 为 `UnitInstaller.BindXrayService(binary, configPath string) error`。路径只接受绝对值和可表达字符，参数整体双引号包裹并按 systemd 规则处理反斜线、双引号、`$`、`%`；真实链复用既有 `Install` 写入/强制 reload，再用 `systemctl show` 核对本 unit `FragmentPath` 与空 `DropInPaths`。DryRun、drop-in、FragmentPath 不匹配和任一失败均拒绝并保留已写内容/底层 cause；不启停、enable、状态写、删除恢复或生成配置。
+- 最小证明已通过：`/home/capi/.local/go1.27.1/bin/go test ./internal/node/install -count=1`；其中真实临时特殊路径 unit（空格、单双引号、反斜线、`$`、`%`）执行 `systemd-analyze verify` 且 stderr 无诊断，env probe 确认两个 confdir 名称均在最终 exec 前清除；写入/reload/show cause、drop-in 保留、FragmentPath 核对、DryRun 拒绝和既有 Agent 测试均覆盖。无未完成债授权。
+- 收口全仓 `/home/capi/.local/go1.27.1/bin/go test ./...`：本任务相关包及其余包通过；唯一失败为未修改的 `internal/node/state/trafficpolicy/TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections`（实际 CurrentVersion 6、旧断言 5），不属本任务允许路径，未处理。
