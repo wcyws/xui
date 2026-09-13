@@ -118,7 +118,7 @@
 
 已交付 provider：`xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR,error)` 和 `compiler.CompileNode(CompileInput) (CompiledNode,error)`，精确合同见上方两个 task。PM04 仓库已有凭据与统计身份，C09-F08 view 不含凭据；后继同次读取需要 PM04 自己提供 tx-bound 入口，PM17 持有同一短事务，不复制其 SQL/可变身份。
 
-PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`，Astra/medium/full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。基线 `07220bf8762555c1482e1851daab53aeaef623b6`。唯一分支 `codex/pm17-c01-f21-196`，产品 [PR #1254](https://github.com/wcyws/xui/pull/1254)。正式 Worker `01a09b05-41d4-7f92-9b34-9dee3bc0796f` 已 materialize/native active，assigned `/home/capi/.codex/worktrees/2456/xui`，实际 state Luna/max/disabled（完全访问）/never；任务冻结提交 `1c0f110c5b29bb865881e4c2dffc0a4157ddef53`。其自有用户环境启动回执待收齐。
+PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`，Astra/medium/full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。基线 `07220bf8762555c1482e1851daab53aeaef623b6`。唯一分支 `codex/pm17-c01-f21-196`，产品 [PR #1254](https://github.com/wcyws/xui/pull/1254)。正式 Worker `01a09b05-41d4-7f92-9b34-9dee3bc0796f` 已 materialize/native active，assigned `/home/capi/.codex/worktrees/2456/xui`，实际 state Luna/max/disabled（完全访问）/never；任务冻结提交 `1c0f110c5b29bb865881e4c2dffc0a4157ddef53`。其启动回执已收齐：capi uid1002、自有 HOME/CODEX_HOME、config/auth owner capi:root mode600、sudo -n 通过；启动核验通过。
 
 ## 接口与任务证据
 
