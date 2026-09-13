@@ -10,9 +10,13 @@ Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/
 
 正式 Reviewer `01a09949-bd24-7862-9748-d15dbfb0ac6f` 的[定向跨 PM 判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)已由 PM06 C17-F02 交付消费。Reviewer、PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 及其 Worker 均自然最终返回、归档；ef25/e230/6cc7 与产品分支已回收，无继承待返回链。
 
-当前唯一产品 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`）已正式 active，实际 Astra medium/完全访问 never 已核验。任务 C17-F06：按显式 loopback 地址生成真实 Core 管理 API 的 api/inbound/rule 片段；fresh 源码无此实现，现有总配置 fixture 不能代替该能力。PM 管理唯一 Worker、独立真实 Core 验证及产品合并；尚未交付，不代表完整 C17-F01。Supervisor 保持高层协调，收口后按 fresh 依赖继续。
+C17-F06 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724`（assigned `6f98/xui`）已自然完成并将最终证据写入 [tracking #298](https://github.com/wcyws/xui/issues/298)。本机正式 rollout 的 `task_complete`（turn `01a09968-9739-7282-88c9-6bf7b84bd87e`）与 PM 最终回复已核对；无待返回 PM 或 Active Worker。原 Worker `601b` 已归档回收，产品分支已回收。
+
+Supervisor 已因跨 PM 判断、两次 PM06 派遣及多组基线/验收状态累积的混用风险冻结新增 Function，等待期间未催促或中断 PM。现通过 #1217/#1218 完成[正式编译交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILER.md)。任务通知、wait/list 与 PM 归档请求出现无回执，PM06 归档结果尚未确认，干净 `6f98` 保留；尚未创建继任。无产品 blocker，剩余是任务接口及交接生命周期，不能以接口超时推断 PM 未完成或重派产品。继任 fresh 接管后核对 PM 归档、回报并归档本 Supervisor，保全 `851f`，然后自主继续。
 
 ## 已交付能力
+
+- [#1216](https://github.com/wcyws/xui/pull/1216)，merge `c6ed930f20771f570cf711e8e0ba76d1155e0d2f`，#1215 CLOSED：C17-F06 `CompileLocalAPI(address)` 返回实际 API/Inbound/Rule，显式 loopback 地址、TCP dokodemo-door、内部 `xui-api` tag、StatsService/HandlerService；错误零产物，无默认端口或运行副作用。PM 独立 Go1.27.1 定向单测及官方 Xray26.7.28 临时 Core 验证通过，实际 `127.0.0.2` 端点读取统计并列出/移除编译用户。final `24bb60a7` 与 merge 全树一致，compiler subtree `751f07b1` 与验收一致。[PM验收](https://github.com/wcyws/xui/pull/1216#issuecomment-5651669314)、[任务](../pm/PM06/workers/c17-f06-local-api.md)。IPv6/localhost 仅片段测试；完整 C17-F01 须保留内部 tag、前置 API 规则并检查 raw patch 后结果。
 
 - [#1212](https://github.com/wcyws/xui/pull/1212)，merge `4a1d734671086d8c9fd8a0c7414992034ada4b30`，#1211 CLOSED：C17-F02 `CompileInbounds(inputs, identities)` 返回实际 JSON、去重 ClientID/CoreEmail 和精确 inbound ID/tag/Core协议/成员。持久身份按 ClientIR.ID 精确关联并原值写入 Core email，保留输入与 label，所需身份/tag缺失或冲突失败零产物；同 VLESS 入站拒绝实际 lower-email 歧义。PM 独立 Go1.27.1 七包与官方 Xray26.7.28 SQLite/view→typed VLESS/HY2→实际编译产物→返回 email/tag→N06-F06→N04-F08 通过：两个目标入站新认证失效，对照与未选入站保持。final head `4480b4e0` 与 merge 全树相同，compiler subtree `42bdde4e` 与独立验收一致。[PM审阅证据](https://github.com/wcyws/xui/pull/1212#issuecomment-5651584776)、[任务与下游合同](../pm/PM06/workers/c17-f02-stable-identities.md)。仅编译产物，不是已应用 runtime 映射；没有 HY2 enforcement、真实部署或存量连接全断保证。
 
@@ -28,7 +32,7 @@ Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `/home/capi/
 
 ## 后继与裁决
 
-C17-F02 已输出可信的本次入站编译身份与成员，N06-F06→N04-F08 已是真实调用；完整 C17-F01 尚须装配并核对 raw patch 后最终映射，C23-F09 须消费同次编译产物及冻结身份/资格，PM07/08 须绑定 revision/Bundle 并实际应用后才成为运行目标。不得把 clients/inbounds 做笛卡尔积或独立重编译后混用。N06-F01/F05、资格和 Agent composition 仍缺；N07-F08 仍缺可信 revision 来源，N07-F04/N08-F06、完整 Apply 和中心观察仍未交付。旧 #715 顶部 provider 缺口描述由 PM10 后继修正，实际 PM04 view/collection policy 已存在。本次 Core 验证仅临时进程，不代表 systemd 节点部署、完整限制或存量连接全断。
+C17-F02 已输出可信的本次入站编译身份与成员，N06-F06→N04-F08 已是真实调用；C17-F06 已生成真实管理 API 片段；完整 C17-F01 尚须装配、保护内部 API tag/规则并核对 raw patch 后最终映射，C23-F09 须消费同次编译产物及冻结身份/资格，PM07/08 须绑定 revision/Bundle 并实际应用后才成为运行目标。不得把 clients/inbounds 做笛卡尔积或独立重编译后混用。N06-F01/F05、资格和 Agent composition 仍缺；N07-F08 仍缺可信 revision 来源，N07-F04/N08-F06、完整 Apply 和中心观察仍未交付。旧 #715 顶部 provider 缺口描述由 PM10 后继修正，实际 PM04 view/collection policy 已存在。本次 Core 验证仅临时进程，不代表 systemd 节点部署、完整限制或存量连接全断。
 
 后续按 current catalog/ownership 与真实调用依赖选择最小任务，跨 PM 冲突才调用 Reviewer；不恢复历史候选队列。policy 存储、unknown 回执、命令成功或空接口不能冒充运行与限制成功。
 
@@ -38,4 +42,4 @@ C17-F02 已输出可信的本次入站编译身份与成员，N06-F06→N04-F08 
 
 共享 `/work/xui` 本地 main 保留旧 `06ccb0e33bb68a2cf5fcdfdeac04c97fa290f238` 和原 main/index/文档成果，禁止 reset/clean/checkout/merge/rebase 覆盖。保留 `/tmp/xui-docs-preserve-20260912-01a09617`、`/home/capi/.codex/task-artifacts/xui-docs-1167-20260913`、root 旧任务 `01a09617-d2f8-7d01-ad41-2b302b12d828` 及其工作区；不清理其他历史 worktree。前任 capi `01a09821-6930-72f2-a5d8-9f81ae36058a` 已归档，共享工作区保留。
 
-前任 `/home/capi/.codex/worktrees/3bfa/xui` 与 `/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 保留。旧交接要求保留的 `/home/capi/.codex/worktrees/afd7/xui` 在本次 intake 已不存在且未注册；来源未核实，本任务未删除、不重建。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
+`/home/capi/.codex/task-artifacts/xui-runtime-approved-20260913` 已 fresh 确认存在。旧交接要求保留的 `afd7/xui` 在 intake 已不存在且未注册；`3bfa/xui` intake 时存在，后续交接核对时也已不存在且未注册。消失来源未核实，本任务未删除或重建两者，不继续把旧“保留”状态当作存在证明。当前 `851f/xui` 与已完成但归档回执未确认的 PM `6f98/xui` 保留。各 Role 只在自身 assigned 工作区工作；当前用户 Go `/home/capi/.local/go1.27.1` 使用前核验。临时直接消费者授权不改变永久 ownership。
