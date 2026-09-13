@@ -88,7 +88,7 @@
 
 ## 后继顺序
 
-C01-F21 typed GetOrCreate 已通过独立验收，接口和生产 migration 证据见下方 task。后继先独立冻结 C01-F22 修改保存，再补 C10 service；不得原样合并旧 opaque stack。本次不启动下一 Function。
+C01-F21 已交付，C01-F22 修改保存已通过独立验收，精确接口见 [task](workers/c01-f22-save-draft.md)。C10 service/同次冻结与预览仍留后继；本次不自行开启下一 Function。旧 opaque stack 仅定向参考并保全。
 
 ## 完成定义
 
@@ -110,17 +110,19 @@ C01-F21 typed GetOrCreate 已通过独立验收，接口和生产 migration 证�
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F21 task](workers/c01-f21-persistent-draft.md) 是恢复入口。[PR #1254](https://github.com/wcyws/xui/pull/1254) 交付真实 typed Draft GetOrCreate 与生产 migration 2008，已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1254#issuecomment-5653764173)；合并与清理终态见 tracking。F22 修改保存、C10 同次冻结/投影、预览及 Push 尚未交付。新 Draft 只有明确未配置空态，不生成用户/业务监听或 Core/版本/API 默认值；raw patch presence/null/value 无损保留。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) 与 [C01-F22 task](workers/c01-f22-save-draft.md) 为恢复入口。C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [唯一产品 PR #1259](https://github.com/wcyws/xui/pull/1259) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)，合并及清理终态登记 tracking；无 Active Worker，不开启下一 Function。
 
-已交付：`storedrafts.NewRepository(db, tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)`，实体包含 NodeID、Version、Document、CreatedAt/UpdatedAt。Document 保存 typed Inbounds/Outbounds、CoreMetadata 与 RawPatch；不含 GlobalClient/Binding/ClientRefs 第二份可变真相。精确字段、schema、serialization 见 task。生产 migration 已注册；没有 HTTP/BuildController 空装配。
+`Save(ctx context.Context, input drafts.Draft) (drafts.Draft,error)` 已实现真实单次 WithTx UPDATE 并读回，保存 caller Version、数据库 CreatedAt 和本次 UpdatedAt；NotFound 不插入，结构/编码失败不改原行，错误零值且保留 cause/不回显 document。RawPatch absent/null/value、大数文本、typed/Core 原值保存；不编译、不补默认或推进 applied。产品仅新增 store/drafts/save.go、save_test.go，repository.go/F21/types/schema/app 均未改。
 
-下游 `xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR,error)` 和 `compiler.CompileNode(CompileInput) (CompiledNode,error)` 已分别交付，精确合同见上方两个 task。PM04 仓库已有凭据与统计身份，C09-F08 view 不含凭据；后继同次读取需要 PM04 自己提供 tx-bound 入口，PM17 持有同一短事务，不复制其 SQL/可变身份。F21 的 SQL seed 只证明读取合同，不代表配置保存 provider 或预览链已经接入。
+F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
+
+PM05 BuildNodeIR、PM06 CompileNode 已交付，合同见上方 task。后继仍缺 PM04 tx-bound binding/GlobalClient 读取、PM17 同一短事务冻结/投影和 C10-F06 预览、PM07 Push 与 PM03→PM01 同源 Agent writer；不复制身份/SQL，不让 compiler 读库。F22 保存不推进 applied、不改 PM04/PM10。
 
 ## 接口与任务证据
 
-- [C01-F21 task](workers/c01-f21-persistent-draft.md) → [Function #196](https://github.com/wcyws/xui/issues/196) → [唯一替代 PR #1254](https://github.com/wcyws/xui/pull/1254)；旧 [#197](https://github.com/wcyws/xui/pull/197) 已按 #1249 保全关闭。
-- PM `01a09aff-188a-7b21-9566-ff704133c403`，assigned `/home/capi/.codex/worktrees/9181/xui`，Astra/medium/full-access/never；capi 自有环境与sudo已核验。独立验收产品 head `ed61a041a1c910cdf1e1cf2e5aa395e77147e5c7`。
-- 无 Active Worker。正式 Worker `01a09b05-41d4-7f92-9b34-9dee3bc0796f`，assigned `/home/capi/.codex/worktrees/2456/xui`，Luna/max/full-access/never，自有capi环境与sudo已核验；最终 `3a0058a1ec3207d927a86a422b344ef73dc7ac6a`，native自然completed/error=null，PM已归档。干净树与本轮实现分支在产品合并后回收，实际终态登记tracking。
-- PM 在自身树运行直接domain/store/migration包测试和app迁移定向测试，均PASS；gofmt/diff-check通过。真实创建/幂等/重开、typed字段和三种patch状态、原值保留与错误行为有代码/运行证据；不重验F04/F01或全仓矩阵。
-- 六级旧 stack exact heads/逐级独有提交及base关系见task和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。`/tmp/xui-pm17-f21-preservation` 保存bundle/patch/metadata，`refs/pm17-preserve/pr-*`保留。#197分支作为#201 base暂停保留，其余五级不自动rebase、不清理或称已验收。
-- PM00 app两文件仅本片migration注册特许，永久ownership不变。无新增workaround；后继缺口由相应Function交付。Reference实读与采用/拒绝证据已记入task及既有manifest条目，pin未变。
+- PM `01a09b1d-f145-74c0-9872-ea955b4d38f5`，assigned `/home/capi/.codex/worktrees/4938/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth 与 sudo 已核验。fetch 基线 `36077d58975855c1e45e939d4ac0ac725016e21b`。
+- Worker `01a09b23-93c4-7e10-8a8d-d72bffc60ae1`，assigned1e07/xui，Luna/max/full-access/never、自有capi环境与sudo已核验；final `eadb0086b22faa37c7303b75087b543c64f1c7c4`，native自然completed/error=null，PM归档成功且归档列表确认。干净树在合并后回收，终态见tracking。
+- PM 独立验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`，store/drafts tree `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025` 与Worker相同。自身树 TestSave（count=1）证明真实app migration→创建→保存→reopen回读及失败保行，gofmt/diff-check PASS；日志 `/tmp/xui-pm17-f22-evidence/pm-save-tests.log`。
+- 唯一实现分支 `codex/pm17-c01-f22-200`；[F22 task](workers/c01-f22-save-draft.md) → #200 → [唯一替代 PR #1259](https://github.com/wcyws/xui/pull/1259)。旧 #201 保全后关闭，保留原分支为 #209 base；普通生命周期由 PM 管理。
+- 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。本轮 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
+- Reference 本片实读 3x-ui setting.go 的读取/保存流程，采用与拒绝见 F22 task；无新 Reference ID、无 pin 变更。无 workaround。

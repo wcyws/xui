@@ -73,7 +73,7 @@ PM 下载 exact source 到 `/tmp/xui-pm17-f21-preservation/reference`，Worker �
 
 Go `/home/capi/.local/go1.27.1/bin/go`；仅直接 drafts/domain/store/migration 包测试与 app `-run '^TestRunControllerMigrations'`，gofmt/git diff --check。无需重跑 F04/F01/全仓。PM 在自己 assigned 树独立验收最终提交。
 
-F22 后继复用 Document 做真实保存（精确签名待其 task）；C10-F06 后继用同一 *sql.Tx 读取 Draft 和 PM04 新 tx-bound binding/GlobalClient provider，事务结束后按实际 inbound/protocol 投影，再 BuildNodeIR→CompileNode。PM04 已有凭据/统计身份，C09-F08 不带凭据且不是跨 Draft 快照。F06 消费现有 final JSON/maps/warnings/Validation/Trace，不重调 F10。PM07 Push 固定同次产物；PM03→PM01 同源 API 写入仍待交付。本片不提供这些消费者，不伪称保存→预览→Push 已闭合。
+F22 已复用 Document 做真实保存，`Save(ctx context.Context, input drafts.Draft) (drafts.Draft,error)` 的合同、独立验收和唯一 #1259 见 [F22 task](c01-f22-save-draft.md)；C10-F06 后继用同一 *sql.Tx 读取 Draft 和 PM04 新 tx-bound binding/GlobalClient provider，事务结束后按实际 inbound/protocol 投影，再 BuildNodeIR→CompileNode。PM04 已有凭据/统计身份，C09-F08 不带凭据且不是跨 Draft 快照。F06 消费现有 final JSON/maps/warnings/Validation/Trace，不重调 F10。PM07 Push 固定同次产物；PM03→PM01 同源 API 写入仍待交付。本片不提供这些消费者，不伪称保存→预览→Push 已闭合。
 
 ## 旧 stack 保全
 
@@ -90,7 +90,7 @@ C01-F21 由正式 PM17 接管并按 Review #1249 重新冻结，沿用 Function 
 |#212/#213|`5cf9d059b299fcd02196bd309c4da9af0658b1a1`|`zcode/pm17-c01-f24-draft-repo-get-revision` @ `cf9c871c6cfb46436c8e3829fb144452e7d200d1`|
 |#214/#215|`95d95cf0e869a637c1871728e0a696d32c483d46`|`zcode/pm17-c01-f25-draft-repo-list-revisions` @ `5cf9d059b299fcd02196bd309c4da9af0658b1a1`|
 
-#201/#209/#211/#213/#215 未修改、未自动 rebase、未验收；#197 旧分支因 #201 base 依赖而暂停保留，解除条件为对应后继 owner 逐项重新冻结并明确接管独有提交。当前只有 F21 被接管。
+#201 已由 [F22 task](c01-f22-save-draft.md) 保全关闭并接管为唯一 #1259；#197/#201 旧分支继续暂停保留，#201 仍为 #209 base。#209/#211/#213/#215 未修改、未自动 rebase、未验收；解除保留条件仍是后继 owner 逐项重新冻结并接管独有提交。
 
 ## 当前执行
 
