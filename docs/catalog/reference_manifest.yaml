@@ -37,6 +37,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  c01_f21_evidence:
+    document: docs/pm/PM17/workers/c01-f21-persistent-draft.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [infra/conf/xray.go, infra/conf/transport_internet.go]
+    adopted: typed protocol and stream separation with explicit saved metadata
+    rejected: Core defaults as a persistence provider
   c17_f01_evidence:
     document: docs/pm/PM06/workers/c17-f01-compile-node.md
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
@@ -129,6 +135,12 @@ repositories:
     default_branch: main
     latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
     latest_seen_at: '2026-08-04T09:52:45Z'
+  c01_f21_evidence:
+    document: docs/pm/PM17/workers/c01-f21-persistent-draft.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/database/model/model.go, internal/web/service/xray.go, internal/web/service/setting.go]
+    adopted: saved configuration separate from central clients and per-inbound assembly
+    rejected: display email identity, quota side effects, default ports, healing and legacy string fallback
   c17_f01_evidence:
     document: docs/pm/PM06/workers/c17-f01-compile-node.md
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
