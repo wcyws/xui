@@ -128,7 +128,7 @@
 
 Dashboard summary read-side/handler、共享route、production REST与HTTP composition已交付。远端已具备 [C01-F35/F36 SnapshotRepo](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c01-f35-f36-snapshot-repository.md)、[C28-F01 persisted reader](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c28-f01-persisted-summary-reader.md)，PM00已接migration 2007和production injection；不得再将store/read model整体标为未实现。
 
-既有最小NodeSnapshot为 node_id/state/observed_at；reader枚举完整已配置Node集合，固定90秒freshness，缺失/不可信/未来/过期或读取失败均unavailable；完整可信集合有offline/not_ready则not_ready，否则ready，来源时间取最早观察。[C28-F04 Task read证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c28-f04-recent-tasks.md)属于独立Task链，不能作为summary来源。真实polling/collection/parser仍须单独核对；旧SlotPair collector仅说明待迁移的既有代码，不恢复A/B产品目标。
+既有最小NodeSnapshot为 node_id/state/observed_at；reader枚举完整已配置Node集合，固定90秒freshness，缺失/不可信/未来/过期或读取失败均unavailable；完整可信集合有offline/not_ready则not_ready，否则ready，来源时间取最早观察。[C28-F04 Task read证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c28-f04-recent-tasks.md)属于独立Task链，不能作为summary来源。真实polling/collection/parser仍须单独核对；N10-F03 单运行状态 collector 由 PM08 在 #1182 获授权作直接适配，永久 owner 仍为 PM09。
 
 本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
 
@@ -231,11 +231,14 @@ httpapi/dashboard.NewSummaryHandler(reader)
 #### 接口基线与实现边界
 
 - 已冻结PM00 consumer seam（`NodePollingScheduler.ScheduleNodePolling(context.Context) error`）和通用错误映射（`CodeUnavailable` → HTTP 503 / `UNAVAILABLE`）。PM00 #619、PR #620 及 merge `36f172102f5708af395dfb2aa67b6e25a46fba82`（`36f1721`）是历史合同锚点；current启动行为以PRODUCT和PM00 README为准。
-- 当前不存在 PM09 provider、`NodeSnapshot` type 或 snapshot store/parser；Dashboard backend/route 与
-  production REST consumer 已存在，provider 缺失时诚实返回/显示 unavailable。
+- 已有 `internal/controller/telemetry/snapshot.go` 的最小 NodeSnapshot（node_id/state/observed_at）与 `internal/controller/store/snapshots` 的 UpsertLatest/GetLatest 持久化 read model。完整生产 polling/collection/parser 仍未闭合；Dashboard backend/route 与 production REST consumer 已存在，无可信来源时仍返回/显示 unavailable。
 - Web production path 已移除 mock fallback；显式 dev/test fixture 不是 PM09 readiness 或 production
   telemetry 的证据。
 - Issue #621 是本合同唯一 tracking；本节不借用或展开历史索引。
+
+## N10-F03 单运行状态交接（#1182）
+
+PM08 为本片 integrating owner，只修改 `internal/node/metrics/slot_snapshot.go` 的单配置替代与测试，永久 ownership 不变。新 `RunningConfigSnapshotCollector.CollectRunningConfigSnapshot()` 通过同一个 `RunningConfigService.GetRunningConfig()` 返回 `*RunningConfigState,error`，缺记录为 nil,nil，未核实来源和读取错误如实传递，不把旧 active 当作运行成功。完整字段、验证和 PR 见 [PM08 唯一任务](../PM08/workers/running-state-1182.md) 与 [tracking #805](https://github.com/wcyws/xui/issues/805)。本片不接中心 polling、Dashboard 或生产 Agent composition。
 
 ## 接口与任务证据
 

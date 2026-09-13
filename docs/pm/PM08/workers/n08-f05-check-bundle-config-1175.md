@@ -21,7 +21,7 @@ var ErrBundleCoreUnsupported = errors.New("bundle core type is unsupported")
 - 新测试：`internal/node/deploy/check_bundle_config_test.go`
 - 唯一可改文档：本文件 `docs/pm/PM08/workers/n08-f05-check-bundle-config-1175.md`
 
-除此之外禁止修改；尤其不得修改 N07-F03/N04-F01、共享 Bundle、旧状态/slot.list/恢复、go.mod/go.sum、README/catalog/global current。测试可直接复用现有同包 helper，但不得修改它们。无业务代码删除，无临时变通或授权技术债。
+除此之外禁止修改；尤其不得修改 N07-F03/N04-F01、共享 Bundle、本片无关的状态/恢复、go.mod/go.sum、README/catalog/global current。测试可直接复用现有同包 helper，但不得修改它们。无业务代码删除，无临时变通或授权技术债。
 
 ## 最小证明
 

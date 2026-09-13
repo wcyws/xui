@@ -1,6 +1,6 @@
 # 单运行状态与直接读取链
 
-Issue [#1182](https://github.com/wcyws/xui/issues/1182)，PM tracking [#41](https://github.com/wcyws/xui/issues/41)，PM09 [#805](https://github.com/wcyws/xui/issues/805)，PM01 [#21](https://github.com/wcyws/xui/issues/21)。五 ID：N03-F07、N03-F08、N07-F01、N02-F10、N10-F03。唯一分支 `codex/pm08-running-state-1182`；本次 Worker 对齐基线 `c68b2fbb05c0b9e0533d9088dee907bcb3b87e04`。无临时变通或未完成债授权。
+Issue [#1182](https://github.com/wcyws/xui/issues/1182)，PM tracking [#41](https://github.com/wcyws/xui/issues/41)，PM09 [#805](https://github.com/wcyws/xui/issues/805)，PM01 [#21](https://github.com/wcyws/xui/issues/21)。五 ID：N03-F07、N03-F08、N07-F01、N02-F10、N10-F03。唯一分支 `codex/pm08-running-state-1182`；产品基线为 #1183 merge `81be36bb0d355405dc13046c1be63c0dde9f3d5a`，Worker 对齐任务提交 `c68b2fbb05c0b9e0533d9088dee907bcb3b87e04`。无临时变通或未完成债授权。
 
 ## 目标与冻结合同
 
@@ -20,11 +20,11 @@ Worker 文档仅本文件的实现/验证/Reference 证据；不得修改 PM REA
 
 删除已由 #1182 用户原文批准：替换旧 Slot API/诊断/测试、slot.list 和 A/B collector，不保留兼容。不得删除配置/二进制/恢复副本、其他 state 或必要失败恢复。
 
-## Reference：Worker 实际只读复核
+## Reference：PM 与 Worker 实际只读核验
 
-正式 Worker 在实现前实际读取固定 commit `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的只读目录 `/work/xui/reference_projects/1panel-20260912`：`frontend/src/views/website/website/nginx/source/index.vue`、`frontend/src/api/modules/nginx.ts`、`agent/router/ro_nginx.go`、`agent/app/api/v2/nginx.go`、`agent/app/service/nginx.go` 的 GetNginxConfig/UpdateConfigFile/GetStatus（源码约 52-170 行）、`agent/app/service/nginx_utils.go` 的 opNginx/nginxCheckAndReload、`agent/app/service/app_utils.go` 的 getAppInstallByKey、`agent/app/service/runtime_utils.go` 的 checkContainerStatus。
+PM 冻结前及正式 Worker 实现前各自实际读取固定 commit `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的只读目录 `/work/xui/reference_projects/1panel-20260912`：`frontend/src/views/website/website/nginx/source/index.vue`、`frontend/src/api/modules/nginx.ts`、`agent/router/ro_nginx.go`、`agent/app/api/v2/nginx.go`、`agent/app/service/nginx.go` 的 GetNginxConfig/UpdateConfigFile/GetStatus（源码约 52-170 行）、`agent/app/service/nginx_utils.go` 的 opNginx/nginxCheckAndReload、`agent/app/service/app_utils.go` 的 getAppInstallByKey、`agent/app/service/runtime_utils.go` 的 checkContainerStatus。
 
-采用：单一配置读取与直接传递 service 错误；读配置和运行观察不同。拒绝：其覆盖文件后检查/reload、忽略恢复写错误且不重新确认旧进程的行为不能证明 XUI running revision；不照搬 Docker/远程 Pro 架构。SQLite singleton/事务复用 XUI 自身 PM01 runner 和 PM10 current-policy 模式，未声称 1Panel 有同样 revision schema。Worker 实现前复核相关源码，记录实际阅读及适配理由。
+采用：单一配置读取与直接传递 service 错误；读配置和运行观察不同。拒绝：其覆盖文件后检查/reload、忽略恢复写错误且不重新确认旧进程的行为不能证明 XUI running revision；不照搬 Docker/远程 Pro 架构。SQLite singleton/事务复用 XUI 自身 PM01 runner 和 PM10 current-policy 模式，未声称 1Panel 有同样 revision schema。PM 与 Worker 均沿上述实际调用链核验，未将参考报告代替源码。
 
 ## 最小证明
 
@@ -39,3 +39,13 @@ Worker 文档仅本文件的实现/验证/Reference 证据；不得修改 PM REA
 实现证据：`migrations/node/slots/migrations.go` 保留 v4 SQL/身份并追加最短 v6 `CREATE running_config → INSERT active metadata as unknown → DROP core_slots` 事务链；未修改 `migrate.go`。`internal/node/state/slots/` 提供显式 RunningConfig DTO、Get/Upsert、同事务读取当前状态与写前持久状态校验；`internal/node/slots/service.go`、`internal/node/ipc/deployment/slot_list_handler.go`、`internal/node/metrics/slot_snapshot.go` 分别闭合 service、`runtime.status` registry/handler、PM09 collector。未实现 Apply/Core 启动、PM10 或生产 composition。
 
 验证证据：`git diff --check` 通过；仅运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./migrations/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/slots ./internal/node/ipc/deployment ./internal/node/metrics`，六个受影响包全部 PASS。测试覆盖 fresh 空值、历史 active v6 未核实迁移、v4/v5 数据保留与 v6 失败回滚、非法 source+requested/status 原行不变且重开可读、Upsert confirmed/failed 语义、同 SQLite 重开后的 service/registry/PM09 collector 一致，以及 closed DB 的真实 registry 错误。提交/推送后由 PM 独立验收、处理已有 Draft PR #1184 与生命周期收口。
+
+## PM 独立验收与交付
+
+产品实现 `24c4ef8e90181cec8363a6cea7f9810626141071`，去除重复封装/校验 `c52d9038d7062870e9fc6f1c1bc87cf218bd724c`。PM 在自身 assigned `/home/capi/.codex/worktrees/e08c/xui` 核对精确 diff/允许路径、真实调用与数据流，并独立通过上述六包 `-count=1`；后续仅 repository 最小清理，再独立跑该包通过。gofmt 与 diff-check 通过。v4 三段已发布 SQL 逐项字节比对不变，v1-v3/v5 与 `migrate.go` 无改动。PM01 原有测试函数全部保留，仅更新直接合同断言并追加本片回滚证明。
+
+预检中的 source 写入后不可读、失败 metadata 静默替换及 PM01 测试过宽改写已在同一 Worker/分支修正；无剩余功能 finding。最终代码路径仅 Issue 允许的 11 个实现/测试文件。active_call_edges 已逐项核对，仍为 N02-F10→N07-F01→N03-F07 及 N10-F03→N07-F01；未来 N07-F08/N08-F07→N03-F08 不表示已有 writer，图无需增加或删除边。catalog 只更新相关五 ID 合同，永久 ownership 不变。
+
+PM 同步 PM08/PM09/PM01 README、API、函数合同、reference_manifest 的旧双槽排除文字，收敛本片替代的三份旧任务并保留独有技术证据。没有移动历史文件、没有新增全局 archive 索引需求；global 用户/STATUS/reminder/archive 由 Supervisor 持续维护。
+
+唯一 Worker `01a098c8-d2f0-78d1-bfaa-1371d889f076` 已 completed/idle 后归档，干净 92b6 worktree 已回收，无 Active Worker。交付 [PR #1184](https://github.com/wcyws/xui/pull/1184)，最终 merge/Issue/branch 生命周期事实见 [#41](https://github.com/wcyws/xui/issues/41)。PM09 [#805](https://github.com/wcyws/xui/issues/805) 与 PM01 [#21](https://github.com/wcyws/xui/issues/21) 保存对应交接。不声称生产 composition、完整 Apply、真实确认 writer 或 PM10 执行已完成；无临时变通或授权技术债。
