@@ -141,6 +141,12 @@ repositories:
     files: [internal/web/service/xray.go, internal/web/service/setting.go, internal/database/model/model.go]
     adopted: central client records separate from saved configuration and per-inbound projection
     rejected: sequential DB reads as snapshot proof, display email identity, eligibility filtering and silent healing
+  c10_f06_evidence:
+    document: docs/pm/PM17/workers/c10-f06-compile-preview.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/web/service/xray.go, internal/web/service/setting.go]
+    adopted: persisted config and central clients separated, explicit per-inbound protocol projection
+    rejected: display email identity, quota side effects, default ports, healing and legacy bridges
   c01_f22_evidence:
     document: docs/pm/PM17/workers/c01-f22-save-draft.md
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e

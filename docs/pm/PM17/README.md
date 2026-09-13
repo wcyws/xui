@@ -110,7 +110,7 @@ C01-F21/F22 已交付；当前唯一任务 [C10-F06 / #1263](workers/c10-f06-com
 
 ## 当前状态
 
-[Tracking #1253](https://github.com/wcyws/xui/issues/1253) / [C10-F06 task](workers/c10-f06-compile-preview.md) / [Function #1263](https://github.com/wcyws/xui/issues/1263)。唯一实现分支 `codex/pm17-c10-f06-1263` / [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main；task 已冻结，尚无产品实现或 Active Worker。前置 PM04 #1262/#1266 已合入 `be7189c6`，GetTx/ListBindingsByNodeTx 实际接口/task 与产品树已核验；catalog 已释放，本片 PM17 集成。正在创建唯一 Luna/max Worker。
+[Tracking #1253](https://github.com/wcyws/xui/issues/1253) / [C10-F06 task](workers/c10-f06-compile-preview.md) / [Function #1263](https://github.com/wcyws/xui/issues/1263)。唯一实现分支 `codex/pm17-c10-f06-1263` / [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main；task 已冻结，产品实现进行中。前置 PM04 #1262/#1266 已合入 `be7189c6`，GetTx/ListBindingsByNodeTx 实际接口/task 与产品树已核验；catalog 已释放，本片 PM17 集成。唯一 Luna/max Worker `01a09b5f-30ac-7a53-8a15-61a72e9814ae` 已启动验收并授权实现。
 
 冻结 `drafts.NewPreviewService(tx, draftReader, clientReader)` 与 `CompilePreview(ctx,nodeID) (compiler.CompiledNode,error)`；store/drafts 新增 `GetTx(ctx,tx,nodeID)` 纯读。同一 WithTx 读取持久 Document 和 PM04 真实 bindings/GlobalClient，成功结束后按 Enabled/显式 InboundIDs 与实际协议投影，独立统计身份另传，再一次 BuildNodeIR→CompileNode。Core/target/API/patch 来自同次 Document；旧未实现 target 参数依据 #1249/F21 持久同源合同精确化，不引入 override。没有 Profile provider 时保留真实 resolver 引用失败，不捏造 Profile。完整路径/边界/最小验证见 task。
 
@@ -124,7 +124,7 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 补事务读取，本
 
 ## 接口与任务证据
 
-- 当前 PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned `/home/capi/.codex/worktrees/296b/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GH wcyws 已核验。intake origin/main `08b73a365fc846e59e9c2898d0acc3a4c9c12326`。Worker 未创建。
+- 当前 PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381`，assigned `/home/capi/.codex/worktrees/296b/xui`，实际 Astra/medium/danger-full-access/never；capi 自有 HOME/CODEX_HOME/config/auth ownership、sudo、GH wcyws 已核验。intake origin/main `08b73a365fc846e59e9c2898d0acc3a4c9c12326`。Worker `01a09b5f-30ac-7a53-8a15-61a72e9814ae`，assigned `/home/capi/.codex/worktrees/8b98/xui`，native active，实际 Luna/max/danger-full-access/never，自有 capi 环境/sudo/GH 已核验；从 clean detached `d50a8616f677087f1419b63101cc1b15e931351b` 实现，不建分支/PR、不 push。
 - F22 固定验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`、Worker final `eadb0086b22faa37c7303b75087b543c64f1c7c4` 与 merge store/drafts tree 同为 `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025`；真实迁移→创建→保存→reopen、typed/Core/patch、失败保行通过，证据见 [F22 task](workers/c01-f22-save-draft.md) / [PM 验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)。旧 Role 归档、本轮旧分支已清理，不恢复。
 - 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。本轮 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
 - C10-F06 Reference 实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
