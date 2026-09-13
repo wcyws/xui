@@ -7904,7 +7904,7 @@
 | Responsibility | 真实消费 N04-F01，关联本次配置标识；临时候选不是备用配置。 |
 | Input | 本次 revisionID、调用方显式提供的 Xray binary 与临时候选 configPath，均为 string；无新默认或配置来源。 |
 | Output | `(ConfigCheckResult, error)`；结果含原样 `RevisionID string` 与 `TestResult xray.TestResult`。 |
-| Caller / actor | N08-F05（后继；本片尚未实现该 caller） |
+| Caller / actor | N08-F05 |
 | Calls | N04-F01；直接调用 `xray.TestConfig(binary, configPath)` 一次。 |
 | State / side effect | 成功失败均不提交有效配置、策略或运行状态；不启停 Core。 |
 | Result / debug | 原样返回 provider error；保留 stdout/stderr、Started/ExitCode、失败类别与底层 cause，失败仍带本次 RevisionID。 |
@@ -8027,21 +8027,22 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N08-F05 — `CheckBundleConfig(manifest, config)`
+## N08-F05 — `CheckBundleConfig(manifest, binary, configPath)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 检查通过前不提交策略或有效配置。 |
-| Input | 本次配置标识与候选配置 |
-| Output | ConfigCheckResult |
-| Caller / actor | N08-F06 |
+| Responsibility | 连接共享 Bundle 本次标识与真实候选配置检查；仅支持 P0 Xray。 |
+| Input | `bundle.Manifest`、显式 Xray binary、已物化候选 configPath（如 ExtractReport.CoreConfigPath） |
+| Output | `(ConfigCheckResult, error)`，复用 N07-F03 的 RevisionID/TestResult |
+| Caller / actor | N08-F06（后继，尚未实现） |
 | Calls | N07-F03 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 检查通过前不提交策略或有效配置。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 不提交有效配置、策略、运行状态或 counter，不启停 Core；不重做 N08-F02 schema/Node 校验或提取。 |
+| Result / debug | xray 时原样返回 CheckCandidateConfig(manifest.RevisionID, binary, configPath) 的结果/error/cause；非 xray 返回 ErrBundleCoreUnsupported、本次标识与零 TestResult，且不调用 tester。成功仅为检查通过。 |
+| Minimal verification | 共享 Bundle v2 标识经真实 N07-F03/N04-F01，成功/exit23/缺失 binary 的结果及 cause 保留；候选/有效配置/策略字节不变；非 xray 不调用 tester。 |
 
+精确 Go API 与允许路径见 [N08-F05 #1175](../pm/PM08/workers/n08-f05-check-bundle-config-1175.md)，实现路径 `internal/node/deploy/check_bundle_config.go`。不复制 Bundle 或 provider，不创建未来 Core 框架。
 
 ## N08-F06 — `ApplyBundle(path)`
 

@@ -124,9 +124,9 @@
 
 ## 当前状态
 
-当前任务为 N08-F05 [#1175](https://github.com/wcyws/xui/issues/1175)，唯一分支 `codex/pm08-n08-f05-1175`，[精确接口、路径与 Worker 证据](workers/n08-f05-check-bundle-config-1175.md)，[tracking #41](https://github.com/wcyws/xui/issues/41)。本片连接共享 Bundle 本次标识与真实候选检查，不是完整 Apply。
+N08-F05 已通过 PM 验收，交付任务为 [#1175](https://github.com/wcyws/xui/issues/1175)，唯一分支 `codex/pm08-n08-f05-1175`，[精确接口、路径与 Worker 证据](workers/n08-f05-check-bundle-config-1175.md)，[tracking #41](https://github.com/wcyws/xui/issues/41)。本片连接共享 Bundle 本次标识与真实候选检查，不是完整 Apply。
 
-PM `01a098aa-3324-75a3-940e-78f672e19cf0`，assigned `/home/capi/.codex/worktrees/5133/xui`，capi 自身环境与认证，实际 Astra/medium、完全访问/never、sudo 可用已核验；fresh baseline `31b9fddafdd07cf57a70f85745a08f78addfb8e9`。唯一 Worker 待启动，无授权变通或技术债。PM 保留由 Supervisor 决定生命周期。
+PM `01a098aa-3324-75a3-940e-78f672e19cf0`，assigned `/home/capi/.codex/worktrees/5133/xui`，capi 自身环境与认证，实际 Astra/medium、完全访问/never、sudo 可用已核验；fresh baseline `31b9fddafdd07cf57a70f85745a08f78addfb8e9`。唯一 Worker `01a098ab-eda4-7680-9a2e-deeb1db391a0`，assigned `/home/capi/.codex/worktrees/1eca/xui`，正式列表独立可见、实际 Luna/max、完全访问/never及sudo经 PM 核验；已完成实现、验证并clean detach交回唯一分支。PM独立复核实现 `c749123d`、任务证据 `090f3877` 的精确路径和真实调用链，并通过 Go1.27.1 deploy/xray 两包测试（`-count=1`）、gofmt和diff-check。候选/有效配置/策略不变、结果/error/cause及unsupported行为均通过。无授权变通或技术债。PM 保留由 Supervisor 决定生命周期。
 
 N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已由 [PR #1174](https://github.com/wcyws/xui/pull/1174) 合并至 `31b9fdda`，Issue关闭，旧 PM/Worker 已归档且干净工作区/分支回收。其[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)仍可消费，不恢复旧任务。
 

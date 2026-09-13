@@ -39,10 +39,10 @@ var ErrBundleCoreUnsupported = errors.New("bundle core type is unsupported")
 
 ## 当前证据
 
-Worker Session `01a098ab-eda4-7680-9a2e-deeb1db391a0` 已在 assigned worktree active；PM fresh 核验实际模型为 `gpt-5.6-luna / max`。当前 capi 环境为 `USER=capi`、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，App 权限为 `danger-full-access`、approval `never`，`sudo -n id -u` 返回 `0`，GitHub MCP 认证账号为 `wcyws`。
+Worker Session `01a098ab-eda4-7680-9a2e-deeb1db391a0` 已完成 assigned worktree 内实现；PM fresh 核验实际模型为 `gpt-5.6-luna / max`。当前 capi 环境为 `USER=capi`、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，App 权限为 `danger-full-access`、approval `never`，`sudo -n id -u` 返回 `0`，GitHub MCP 认证账号为 `wcyws`。
 
 Worker 接管 cwd `/home/capi/.codex/worktrees/1eca/xui`，仅在本地唯一分支 `codex/pm08-n08-f05-1175` 工作；接管前 HEAD 为 `f48a3fbea093087b2343a948e917fd352cb8f755`（产品基线 `31b9fddafdd07cf57a70f85745a08f78addfb8e9` 之上的 PM 任务冻结提交），工作树干净。实现 API 为 `CheckBundleConfig(bundle.Manifest, binary, configPath)`，调用边仍仅 `N08-F05 → CheckCandidateConfig`；改动仅为本文件及 `internal/node/deploy/check_bundle_config.go`、`internal/node/deploy/check_bundle_config_test.go`。
 
 已用 Go 1.27.1 执行 `go test ./internal/node/deploy ./internal/node/xray`，成功；`git diff --check` 成功。测试覆盖 Xray 成功、exit 23 拒绝、缺失 binary 的 RevisionID/TestResult/输出/错误类别与底层 cause 保留，成功/拒绝时候选配置、有效配置和策略字节不变，以及空/非 Xray 不执行 binary 并返回 unsupported。未运行真实发行版 Xray 或完整 Apply；Worker 不创建 PR、不合并，待 PM 验收、提交生命周期收口并处理 Issue/README/跟踪状态。
 
-实现与测试已提交于 `c749123d536f0b9421a534837ea0dc4d025b588c`；Worker 将保持该唯一分支并在交回前 clean detach。
+实现与测试已提交于 `c749123d536f0b9421a534837ea0dc4d025b588c`；任务证据提交 `090f3877f649e495a697419082a6b8deb1e1f5fd`。Worker 已 clean detach 交回唯一分支；PM 独立核对三路径 delta、真实 N07-F03 调用与原始结果/error/cause保留，并在自己的 assigned worktree 用 Go1.27.1 `go test -count=1 ./internal/node/deploy ./internal/node/xray` 通过，gofmt/diff-check通过。
