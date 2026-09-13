@@ -4,11 +4,11 @@
 
 ## 当前量化与活动任务
 
-工程实现估算约31%。[基线统计](PROGRESS_2026-09-13.md)为181/534项、479/1571点；C17-F10新增4点、C11-F04与C17-F01各新增5点、C01-F21新增2点后，按同一口径增量为185项、495点（31.5%）。这是可定位主线实现覆盖，不是逐合同重新终验或端到端完成率。
+工程实现估算约32%。[基线统计](PROGRESS_2026-09-13.md)为181/534项、479/1571点；C17-F10新增4点、C11-F04与C17-F01各新增5点、C01-F21/F22各新增2点后，按同一口径增量为186项、497点（31.6%）。这是可定位主线实现覆盖，不是逐合同重新终验或端到端完成率。
 
-同次节点模型聚合、完整配置编译及 PM17 typed Draft 初始化/读取已交付，对应 PM/Worker 已自然返回并归档，本轮产品分支已清理。当前推进 C01-F22 修改保存；同次身份冻结和真实预览仍是后继，不重复派遣 F04/F01/F21，也不把测试 seed 当已交付保存接口。
+同次节点模型聚合、完整配置编译及 PM17 typed Draft 初始化/读取/修改保存已交付，对应 PM/Worker 已自然返回并归档，本轮产品分支已清理。后继是 C10/HTTP 真实服务接线、PM04 同次身份读取与 PM17 冻结/预览；不重复派遣 F04/F01/F21/F22，也不把仓库能力称为保存→预览→Push 已闭合。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 已完成[正式交接](SUPERVISOR_HANDOFF_2026-09-13_COMPILE_NODE.md)，前任已归档。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 与 F21 PM17 均已最终返回并归档。新正式 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 在 assigned 4938 按 [tracking #1253](https://github.com/wcyws/xui/issues/1253) 接续 C01-F22，复用已交付 Document 和迁移；不再取得 PM00 app 路径特许。旧 #200/#201 先核对保全再按唯一 PR 规则接管，后四级 stack 不自动 rebase 或清理。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 在完整接管、跨 PM Review 及两轮 PM 通信后识别上下文混杂风险，已冻结新 Function，允许已派 F22 自然完成。现 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)、F21 PM17 `01a09aff-188a-7b21-9566-ff704133c403`、F22 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 全部最终返回并归档，无待返回 PM/Reviewer。按[正式交接](SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)创建继任继续项目；旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
 
 ## 本次 Zcode 发布
 
@@ -20,6 +20,7 @@ Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/wo
 
 ## 已交付能力
 
+- **持久 Draft 修改保存**：C01-F22 [#1259](https://github.com/wcyws/xui/pull/1259) MERGED `3181184a`、#200 CLOSED。`Save(ctx,input drafts.Draft) (drafts.Draft,error)` 真实 UPDATE 并在同事务读回，保存 caller Version、保留 DB CreatedAt、本次 UTC UpdatedAt，NotFound 不插入、失败零结果及 cause 保留。产品仅 save.go/save_test.go；PM [独立验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)证明真实迁移→创建→保存→reopen 读回、typed/Core/patch与最小错误行为。验收/final/merge store/drafts 树均为 `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025`，final/merge 全树 `02bc3f4097cf887fad8ab92372e21484a963d7a4`；[最终证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5653907999)已回读，PM/Worker自然返回归档、本轮分支已无。Worker目录/登记归档后消失的来源未核实，PM已[撤回未经核实归因](https://github.com/wcyws/xui/issues/1253#issuecomment-5653914535)。不等于 C10/HTTP 或预览/Push 完成。
 - **持久 Draft 初始化与读取**：C01-F21 [#1254](https://github.com/wcyws/xui/pull/1254) MERGED `36077d58`、#196 CLOSED。`storedrafts.NewRepository(db,tx)` 与 `GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 使用一次真实事务读取/创建 typed Document；生产 migration 2008 已注册。Core 初始明确未配置，不生成业务身份/监听或默认元数据；patch absent/null/value 保留。PM [独立验收](https://github.com/wcyws/xui/pull/1254#issuecomment-5653764173) 覆盖生产迁移、创建/幂等/reopen 与 typed/patch 读回；8个产品文件从验收到 merge 未变，final/merge 全树同为 `26174ec398c14e4d2f276c4834b5be4d54c5e096`。[Supervisor 生命周期核对](https://github.com/wcyws/xui/issues/1253#issuecomment-5653794738)已落盘，PM/Worker自然完成归档、本轮分支已无。SQL seed 只证明读取，不表示修改保存、预览或 Push 已闭合。
 - **完整配置编译**：C17-F01 [#1246](https://github.com/wcyws/xui/pull/1246) MERGED `f5b411fc`、#1245 CLOSED。`CompileNode(CompileInput) (CompiledNode,error)`消费同次PM05聚合及显式统计身份、Core/version/APIAddress和patch presence/value，真实组合已有片段，返回一致的final Config/JSON、身份/成员映射与trace；错误零产物。PM独立定向验证和官方Xray26.7.28对未patch/合法patch完整配置的实际检查通过；验收/final/merge compiler树同为`522424634439410d8a1053e2254cf22e3e678388`。[最终证据](https://github.com/wcyws/xui/issues/298#issuecomment-5653521238)已回读，PM/Worker自然完成并归档，产品分支已无。当前renderer版本范围不等于永久产品版本限制，官方配置检查不等于节点Apply或中心确认。
 - **完整节点输入聚合**：C11-F04 [#1242](https://github.com/wcyws/xui/pull/1242) MERGED `02f88452`、#1241 CLOSED。`xraymodel.BuildNodeIR(NodeBuildInput) (NodeIR,error)` 同次生成 resolved neutral、typed入站/出站、真实warnings/validation及neutral fingerprint；按stable ID和实际ClientRefs投影成员。PM独立验证真实compiler消费、跨协议身份、stream/advanced保留、错误零产物与输入不变；验收/final/merge产品树同为`d2d80b410f83ea898aa0201d4c2f756316a3f524`。[最终证据](https://github.com/wcyws/xui/issues/22#issuecomment-5653337409)已回读，PM/Worker自然完成并归档，产品分支已无。完整总配置官方Core验收及生产保存/Push尚未包含。
@@ -32,11 +33,11 @@ Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/wo
 
 ## 尚未闭合与下一依赖
 
-1. **生产配置输入与预览**：PM05聚合、PM06总编译和 PM17 typed Document/持久初始化读取已交付；F22 修改保存、同次凭据/统计身份冻结和 C10-F06 生产调用仍缺。Core/version/APIAddress 与 patch presence 已有持久载体，不能再称存储整体不存在；真实编辑输入和编译投影尚未接线。PM04身份仓库/C09-F08已存在，但view不带凭据、不保证跨Draft/Client原子冻结。PM03→PM01同源Agent配置传写仍未接线，不能用测试helper或默认端口冒充provider。
+1. **生产配置输入与预览**：PM05聚合、PM06总编译和 PM17 typed Document/GetOrCreate/Save 已交付；C10/HTTP 保存服务、同次凭据/统计身份冻结和 C10-F06 生产调用仍缺。Core/version/APIAddress 与 patch presence 已有真实持久读写，不能再称存储整体不存在；编译投影和服务 caller 尚未接线。PM04身份仓库/C09-F08已存在，但view不带凭据、不保证跨Draft/Client原子冻结；需要由 PM04 提供同一事务的读取入口。PM03→PM01同源Agent配置传写仍未接线，不能用测试helper或默认端口冒充provider。
 2. **策略与资格**：PM10 C23-F09 要消费同次最终编译产物、冻结身份及资格；N06-F01/F05 的评估/执行、跨节点用户贡献入账与资格同步、生产 Agent composition 仍未闭合。节点 counter/collection-policy 已有，不能再次写成持久层整体缺失。
 3. **真正部署生效**：PM07/08 的 revision/Bundle 绑定、N07-F04/N08-F06、限制重施加及真实运行记录仍未闭合；N07-F08 缺可信 revision 来源。中心必须按真实节点运行结果推进已应用状态，unknown、上传、语法检查或 policy 落库都不是 Apply 成功。
 
-上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。PM17 已修正 README 中 F04/F01 的旧状态并交付 F21；当前 F22 catalog 特许仅限本函数及真实 WithTx 调用。PM04 后继事务读入口及其 README 补充由未来 owning PM04 处理。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
+上述以 current catalog、PM README 和当前代码核对，是能力缺口而非自动派遣队列。PM17 已同步 F21/F22、真实 WithTx 调用及 F06 的实际产物说明；后继按 #1249 已接受边界和 fresh 代码选择最小服务/读取任务，不重做选题或产品终验。PM04 后继事务读入口及其 README 补充由 owning PM04 处理。没有新增产品裁决待用户回答。临时官方 Core 验证不代表真实 systemd 节点部署、HY2 enforcement 或完整产品端到端可用。
 
 ## 裁决与保全
 
@@ -46,4 +47,4 @@ Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` assigned `/home/capi/.codex/wo
 
 前任原文档备份和接管证据位于 `/home/capi/.codex/task-artifacts/xui-supervisor-recovery-20260913-01a09a65`。此前指定保全包继续保留，存在性在使用前核对，不从旧文档推断资源仍在。当前工具链位置由 owning PM 使用前自行核验。
 
-PM17 六级旧 stack 的 exact heads、逐级独有提交与 base 关系已由 [#1253 保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)固定；`/tmp/xui-pm17-f21-preservation` 与 `refs/pm17-preserve/pr-*` 继续保留。旧 #197 已关闭但其分支是 #201 的 base，有明确暂停依据；后继逐项接管，不因旧 PR 关闭强删依赖分支。
+PM17 六级旧 stack 的 exact heads、逐级独有提交与 base 关系已由 [#1253 保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)固定；`/tmp/xui-pm17-f21-preservation` 与 `refs/pm17-preserve/pr-*` 继续保留。旧 #197/#201 已关闭，其分支仍作为旧 stack 的依赖 base 暂停保留；#209→#211→#213→#215 尚未接管/验收，不因前序关闭强删或改写依赖。

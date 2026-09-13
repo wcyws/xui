@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-13 Zcode 异步入口与 Supervisor 交接提醒](2026-09-13_USER_ZCODE_HANDOFF.md)
+
 - [2026-09-13 量化进度、持续履职与任务创建边界](2026-09-13_USER_PROGRESS_CONTINUATION.md)
 
 - [2026-09-13 网络/容器故障后的 Supervisor 接替](2026-09-13_USER_SUPERVISOR_CRASH_RECOVERY.md)
@@ -85,6 +87,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-13 typed Draft 持久层与同次输入交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)：F21/F22交付、独立验收与全部Role自然返回，#1249读取ownership边界、旧六级stack保全和后继真实服务/冻结缺口。
 
 - [2026-09-13 中心持久配置与同次读取边界](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)：PM17 C01-F21 首片、生产 migration 特许、后继 PM04 事务读入口与 PM17 冻结责任、历史六级 stack 的 exact heads 和保全交接；定向判断，不是产品验收。
 

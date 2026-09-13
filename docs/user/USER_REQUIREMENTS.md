@@ -101,7 +101,7 @@
   `traffic_interval` 使用 Go duration string 并默认 `5s`，两个路径分别默认 `/var/lib/xui/state.db` 与
   `/run/xui/agent.sock`。缺文件、不可读、未知字段、无效 duration/path/core/address 均启动失败，不做
   env/CLI/fallback。
-- Codex 产品主线优先，Zcode 的公开异步接口已启用。PM 在每次自然调度/Function 收口顺手判断相关 Reserve，合格即冻结发布，未触发或不可投递则返回短原因；Supervisor 同轮核对并汇报，不专门找活、不逐项要求用户再启用。准入、禁止任务与状态机唯一以 [ZCODE_COLLABORATION](../core/ZCODE_COLLABORATION.md) 为准；接口启用不等于外部执行端运行，不把队列空当作停主线的理由。
+- Codex 产品主线优先，Zcode 的公开异步接口已启用。PM 在每次自然调度/Function 收口顺手判断相关 Reserve，合格即冻结发布，未触发或不可投递则返回短原因；Supervisor 同轮核对并汇报，不专门找活、不逐项要求用户再启用。准入、禁止任务与状态机唯一以 [ZCODE_COLLABORATION](../core/ZCODE_COLLABORATION.md) 为准；接口启用不等于外部执行端运行，不把队列空当作停主线的理由。 对用户提供固定 Zcode 启动提示时，直接引用该协议的“启动独立 Zcode 执行端”，不维护另一版提示词。
 
 ## 未决事项
 

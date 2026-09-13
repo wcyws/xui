@@ -4,11 +4,11 @@
 
 ## 当前执行
 
-工程实现估算约31%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01/F21后为185/534项、495/1571点（31.5%），不是端到端完成率。PM05聚合、PM06总编译及PM17持久Draft初始化/读取[#1254](https://github.com/wcyws/xui/pull/1254)已验收合并，相应PM/Worker自然完成归档。修改保存、同次冻结/预览、Agent写入及Push/Apply仍未闭合。
+工程实现估算约32%，原统计口径见[进度报告](../core/PROGRESS_2026-09-13.md)，新增F10/F04/F01/F21/F22后为186/534项、497/1571点（31.6%），不是端到端完成率。PM17 typed Draft 初始化/读取[#1254](https://github.com/wcyws/xui/pull/1254)和修改保存[#1259](https://github.com/wcyws/xui/pull/1259)均已验收合并，PM/Worker自然完成归档。C10/HTTP、同次冻结/预览、Agent写入及Push/Apply仍未闭合。
 
-Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 在 assigned b6fb 持续履职。F21 与 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 已收口；新正式 PM17 `01a09b1d-f145-74c0-9872-ea955b4d38f5` 在 assigned 4938 接续 C01-F22 修改保存，复用当前 Document/migration并接管旧 #200/#201。旧 stack 完整保全，不自动 rebase 或删除依赖分支；同次身份冻结和编译预览留后继。
+Supervisor `01a09af2-cdaa-7fe0-9c10-942574f87528` 因接管、跨 PM Review 与两轮 PM 通信后的上下文混杂风险冻结新 Function，并已等全部已派 PM 最终返回。现 F21/F22 PM 与 #1249 Reviewer 均完成归档，无待返回 Role；按[正式交接](../core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md)创建继任继续真实中心输入链，不因普通 Function 收口停止项目。旧 stack 继续保全。
 
-本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。
+本次 `Zcode: published #291` 已核验，隔离示例不阻塞主线；#287无新增Reference ID。后续状态fresh查询，不把发布等同外部执行端运行。固定 Zcode 启动提示直接引用协作协议的“启动独立 Zcode 执行端”，不另写版本。
 
 ## 执行边界
 
