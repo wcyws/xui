@@ -120,7 +120,7 @@
 
 PM `01a0991a-20ca-7d72-b726-4887611ce0fa`（assigned `6f49/xui`，Astra medium）；Worker `01a0991c-24d0-75c1-9853-3579eddab91e`（assigned `5759/xui`，Luna max）已完成交接并归档，无 Active Worker；收口见 [tracking #41](https://github.com/wcyws/xui/issues/41)。双方 capi 自身环境、完全访问/never、sudo UID 0、Go1.27.1 和 GitHub wcyws 经核验。初始观察 `45333d46`，实际分支基线 `cb2ab109`、冻结 `4097201b`；实现 `b48ef93a`，验证补强 `b3bd0bef`，Worker handoff `e54792ed`。唯一分支 `codex/pm08-n04-f08-1199`，最终 merge/Issue、Worker/分支/干净工作区回收证据见 tracking。
 
-N06-F06 尚未实现、无 production caller，provider 交接由 [PM10 tracking #715](https://github.com/wcyws/xui/issues/715) 接收；catalog 调用边保持合同关系。仅移除认证用户，不承诺存量连接全部断开，不降低全部用户限制要求，也不代表完整配额/Apply 或真实节点上线。
+N06-F06 真实消费者已通过 [PR #1205](https://github.com/wcyws/xui/pull/1205) 实现并调用 N04-F08；N06-F05/production Agent 调用仍缺，生产目标映射不由本片推导。[PM10 最终证据](https://github.com/wcyws/xui/issues/715#issuecomment-5651415472) 已确认 provider 消费；catalog 调用边不变。仅移除认证用户，不承诺存量连接全部断开，不降低全部用户限制要求，也不代表完整配额/Apply 或真实节点上线。
 
 [N04-F02 / #1185](https://github.com/wcyws/xui/issues/1185) 已通过 PM 独立验收，交付 [PR #1190](https://github.com/wcyws/xui/pull/1190)，[唯一接口与证据](workers/n04-f02-start-configured-core-1185.md)。`NewRuntimeStatusProvider().StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})` 消费 PM01 已合并的 N00-F03 binding（#1194，`dfdac1a7`），确认停止/首次未安装后启动固定 xray.service，复用 N04-F05 并核对真实 executable、单配置 argv 和 confdir。inactive/不匹配返回错误，保留 provider 实际快照/cause；不自动恢复或声称完整 Apply/业务 ready。
 

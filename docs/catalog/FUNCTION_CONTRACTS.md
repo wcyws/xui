@@ -7516,7 +7516,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 显式 endpoint 的 Go provider 调用 Xray HandlerService.AlterInbound(RemoveUserOperation) 热移除认证用户。 |
 | Input | NewUserProvider(endpoint) 接收调用方显式 loopback host:port；方法接收 context、inbound tag 和 Core user email，无默认地址。 |
 | Output | error；保留实际 dial/RPC 错误和 cause。 |
-| Caller / actor | N06-F06（合同 consumer，尚未实现；本片无 production caller）。 |
+| Caller / actor | N06-F06（真实消费者已实现，见 PR #1205；N06-F05/production Agent 调用仍缺）。 |
 | Calls | — |
 | State / side effect | 仅移除 Core 指定入站的认证用户；不承诺存量连接全部断开，不修改 policy/账本/运行配置或提交 Apply 成功。 |
 | Result / debug | 未知 tag/user、取消、不可用均不转成功；无 CLI、restart、retry 或 fallback。全部用户限制仍需后继独立闭合。 |
