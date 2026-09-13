@@ -10,9 +10,11 @@
 
 Supervisor `01a09b40-cf12-7fe0-bab8-0e2f940c572d` 已完成接管、确认并归档前任；既有 Reviewer/F21/F22 PM 全部自然返回并归档，不恢复旧 Role。正式 PM04 `01a09b44-778a-7503-bf51-40389e879b34` 已在 assigned `ad75/xui` materialize 并活动，本次只补 C01-F12/F18 同一事务读取能力，供 PM17 后继冻结配置、绑定与身份。PM04 负责 [#1262](https://github.com/wcyws/xui/issues/1262) 的精确签名、唯一 Worker 和独立验收。PM17 `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已在 assigned `296b/xui` 启动 C10-F06 合同准备，待 PM04 provider 合并后才创建产品 Worker，共享 catalog 也按顺序交接。Supervisor 仅核对短证据及生命周期。接管历史和两条 PM 多轮通信开始增加上下文混杂风险，本 Supervisor 已冻结后续新 Function；两项既定任务继续自然完成，待全部 PM 最终返回后 fresh 持久化并正式交接，不以阶段消息或 idle 代替最终返回。旧 #197/#201 均保全关闭，依赖分支与后四级 stack 不自动 rebase 或清理。
 
-## 本次 Zcode 发布
+## Zcode 返回交接
 
-PM06在C17-F01验收并合入主线后返回 `Zcode: published #291`，Supervisor已核对[冻结Issue](https://github.com/wcyws/xui/issues/291)的已接受source、contract/allowlist hash、路径隔离和非consumer前置事实。任务仅产出可阅读配置示例及验证回执，返回交owning PM验收；不等待外部执行端。#287本次仍未触发，因为只补既有Reference ID证据。后续公开状态使用前fresh查询，不从发布记录推断外部正在运行；职责只认[协作协议](ZCODE_COLLABORATION.md)。
+ZSB-R06 / [#291](https://github.com/wcyws/xui/issues/291) 已返回 [PR #1265](https://github.com/wcyws/xui/pull/1265)，固定 head `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，目标 `zcode/docs-mirror`，仅7个 `zcode_docs/artifacts/ZSB-R06/` 文件。Supervisor 已核对[返回包](https://github.com/wcyws/xui/issues/291#issuecomment-5654163901)、公开标签及 PR fixed head，尚未由 PM06 独立验收。它是隔离配置示例/回执，不是主线 consumer 前置，也不把 Zcode 自报双检查称为 Codex 验收。
+
+本轮已冻结后续新派遣；继任接管后优先在可用PM槽位安排新的正式 PM06 接回这项既有返回，不恢复旧Role，不由用户再次提醒。Supervisor 在等待 PM 的正常监控轮次也主动核对返回，正式交接携带 fixed head/owner/未验收事实；不声称有后台实时唤醒。动态公开状态使用前 fresh 查询，职责只认[协作协议](ZCODE_COLLABORATION.md)。
 
 ## 接管结果
 
