@@ -12,10 +12,10 @@
 
 ## 当前进展与交接
 
-当前 Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）已完成 fresh 接管；#1206 MERGED、#1204 CLOSED，前任已收到回执并归档，3bfa 保留。原派 PM08/PM10 与 Worker、两 Reviewer 均已最终返回归档，临时工作区和任务分支已回收。定向 Reviewer 已自然完成、归档并回收；正式 PM06 `01a09950-0a1d-7af0-a913-de33177dcd8a` 正在执行 C17-F02 稳定身份编译与精确入站映射，由 PM 管理 Worker、独立验证及产品合并，尚未交付。固定交付与局限见 [VLESS 交接](../core/SUPERVISOR_HANDOFF_2026-09-13_VLESS.md)。
+当前 Supervisor `01a09948-5140-7d81-b776-dc265f309646`（capi，assigned `851f/xui`）已完成 fresh 接管；#1206 MERGED、#1204 CLOSED，前任已收到回执并归档，3bfa 保留。原派 PM08/PM10 与 Worker、两 Reviewer 均已最终返回归档，临时工作区和任务分支已回收。定向 Reviewer 与 C17-F02 PM06/Worker 已自然返回、归档回收。新正式 PM06 `01a09968-9414-7fa2-a64a-15f21d6d2724` 正在执行 C17-F06 显式地址的 Core 管理 API 配置，由 PM 管理 Worker、独立验证及产品合并，尚未交付。
 
-N04-F08 #1200 与 N06-F06 #1205 均已合并，真实消费者→provider 已接通，PM 各自完成官方临时 Xray 进程验证。N06-F05、资格、生产目标映射和 Agent composition 仍缺，compiler Email 与 collection identity 对应关系不能推断；运行确认 writer 仍缺可信 revision 来源。热移除不保证存量连接全断，不代表完整用户限制、配额、Apply 或真实 systemd 节点部署。既有单运行状态 #1184、绑定 #1194、启动 #1190 的能力和局限见 [STATUS](../core/STATUS.md)，旧 runtime 交接仅按 archive 索引追溯。
+C17-F02 #1212 已合并：持久身份进入真实编译 JSON，产出精确 client/inbound 映射，并经 PM 独立 SQLite/Core→N06-F06→N04-F08 认证删除验证。N04-F08 #1200、N06-F06 #1205 继续有效。完整 C17-F01/raw-patch 后映射核对、C23-F09 同次产物与资格、revision/Bundle 绑定和 Agent composition 仍缺；编译映射不等于已应用运行目标，运行确认 writer 仍缺可信 revision 来源。验证不代表完整资格/配额/Apply、HY2 enforcement、真实 systemd 部署或存量连接全断。详情和证据见 [STATUS](../core/STATUS.md)。
 
-继任依 fresh 依赖自主继续，不等待逐函数指令，不把本次观察当派遣队列。主动监控上下文污染，尤其多轮 Reviewer/PM 通信后自检职责漂移；出现风险时冻结新 Function，让原派 PM 自然完成、等全部返回，再持久化正式交接，不催促或强停。
+当前依 fresh 依赖自主继续，不等待逐函数指令，不把本次观察当派遣队列。主动监控上下文污染，尤其多轮 Reviewer/PM 通信后自检职责漂移；出现风险时冻结新 Function，让原派 PM 自然完成、等全部返回，再持久化正式交接，不催促或强停。
 
 共享 `/work/xui`、原始备份、root 旧任务与本次 assigned 工作区保留，具体路径见 [STATUS](../core/STATUS.md)。要求与原文见 USER_REQUIREMENTS、USER_DIALOGUE 和 archive 索引。
