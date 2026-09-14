@@ -6,7 +6,7 @@
 
 第二轮文档修复未完成：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。PM05 [#1309](https://github.com/wcyws/xui/pull/1309)、PM17 [#1308](https://github.com/wcyws/xui/pull/1308)、PM01 [#1312](https://github.com/wcyws/xui/pull/1312)已合并，分别全文复查原17、10、24份领域文档。实际范围见[PM05](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17](../pm/PM17/DOCUMENT_REVIEW.md)、[PM01](../pm/PM01/DOC_REVIEW_1311.md)。三PM已返回最终证据并归档，干净工作区回收；PM01最终回执后再次402不改变已核验交付终态。保全资源未动。
 
-跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)已由原任务恢复，交付[#1313](https://github.com/wcyws/xui/pull/1313)：14份README通用Reference段、10个函数条目、四处生产装配与正反向调用关系，253个本地链接/锚点通过；实际阅读范围见[报告](REVIEW_2026-09-14_ROUND2.md)。任务已归档、干净工作区已回收。
+跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)已由原任务恢复，交付[#1313](https://github.com/wcyws/xui/pull/1313)：14份README通用Reference段、10个函数条目、四处生产装配与正反向调用关系，253个本地链接/锚点通过；实际阅读范围见[报告](REVIEW_2026-09-14_ROUND2.md)。原干净工作区已回收；原Reviewer已复用到共享工作区，继续同一文档复核。
 
 PM00 [#1310](https://github.com/wcyws/xui/issues/1310)已由原任务恢复并交付[#1314](https://github.com/wcyws/xui/pull/1314)，39份原文全文复查、34份修订及[逐文件报告](../pm/PM00/DOCUMENT_REVIEW_1310.md)，90个本地链接/锚点与针对性验证通过。任务已归档、干净工作区回收。共享catalog三项配置字段、RegisterHandler返回值和Task List调用边已由Reviewer补入总PR；又删除Kernel GET的DecodeJSON假边。
 
