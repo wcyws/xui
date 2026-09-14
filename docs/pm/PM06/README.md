@@ -89,47 +89,55 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - 输入 PM05规范化配置与明确 Core元数据，输出该次中心配置的目标 Core JSON、校验结果与差异，供 PM17预览和 PM07 Push。
 - 编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
 
-## 当前状态（2026-09-13）
+## 已交付能力
 
 [C17-F01 CompileNode](workers/c17-f01-compile-node.md) 已通过 PM 独立验收：[Function #1245](https://github.com/wcyws/xui/issues/1245) / [PR #1246](https://github.com/wcyws/xui/pull/1246) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileNode(CompileInput) (CompiledNode,error)` 消费同次 PM05 聚合与显式身份/Core/version/APIAddress/patch presence/value，返回同一 final Config/JSON、ClientIdentities、InboundBindings、OutboundIdentities、Warnings/Validation 与 Trace。当前renderer支持并验证26.7.28（接受v前缀），不代表产品永久版本限制。
 
-PM `01a09acd-39e0-75b2-b248-e2a7f94abd31` 在 assigned `b9d5/xui` 独立审阅全部9路径、输入/调用/最终数据流，在 Go1.27.1 下通过本函数定向测试与父包/consumer编译；官方Xray26.7.28/5ca6f4b实际检查未patch与合法patch的完整配置。接受compiler subtree `522424634439410d8a1053e2254cf22e3e678388`，与Worker最终 `a47a8106` 一致。[验收证据](https://github.com/wcyws/xui/pull/1246#issuecomment-5653496362)保留官方binary hash、命令与局限。
+C17-F01 的[独立验收](https://github.com/wcyws/xui/pull/1246#issuecomment-5653496362)保留 Go1.27.1 定向验证、官方 Xray 26.7.28 完整配置检查、binary hash、命令与局限；接受 compiler subtree `522424634439410d8a1053e2254cf22e3e678388`。
 
-唯一Worker `01a09ad1-5f63-7ba2-953c-bc3676f82bcf`（assigned `3165/xui`，Luna/max/full-access/never）已自然最终返回，native completed/error=null，PM已归档；无Active或待返回Worker。自有capi环境与启动证据见任务，merge和分支/worktree终态见tracking。PM生命周期交Supervisor；不自行派下一Function。
+ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://github.com/wcyws/xui/pull/1265) 已通过 [PM06 独立验收](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)，固定 head `c19fa351e3810b0a5c87a66cae19f5bf245c2063`，只合入 `zcode/docs-mirror`，未采用到 main。精确 source 重现、两项负控、final JSON/maps/trace 和官方 Core 检查见原 PR；隔离示例不是生产输入或 Draft/UI/Push 前置。
 
 已交付编译能力：
 
-- [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)：#1233 / #1231，按同次Resolved与final JSON定位稳定ID对应RFC6901路径；现由F01实际调用，不输出凭据或applied maps。原独立验收与生命周期保留在任务。
+- [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)：#1233 / #1231，按同次Resolved与final JSON定位稳定ID对应RFC6901路径；现由F01实际调用，不输出凭据或applied maps。独立验收见任务。
 
 - [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：#1212 / #1211，`CompileInbounds` 同次返回 JSON、ClientIdentities 和 InboundBindings，真实 SQLite/view 到官方Core统计/认证移除证据见任务。
 - [C17-F06 local API](workers/c17-f06-local-api.md)：#1216 / #1215，显式loopback地址生成管理API/入站/前置规则，官方Core实际StatsService/HandlerService验证见任务。
-- [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md)：#1228 / #1227，消费同次JSON、显式APIAddress与CompiledInbounds，唯一RFC7396 helper后保护必需API/统计/managed身份；合法高级字段保留、缺省patch与null区分。原独立官方Core验证与生命周期证据由任务和tracking保留，不恢复旧Role。
+- [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md)：#1228 / #1227，消费同次JSON、显式APIAddress与CompiledInbounds，唯一RFC7396 helper后保护必需API/统计/managed身份；合法高级字段保留、缺省patch与null区分。独立官方 Core 验证见任务和 tracking。
 
 现有 C17-F03/04/05/08 及 Transport/Security/Advanced 能力按真实源码与 current Function 合同使用；早期有效基础证据：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。
 
 ## 下游交接
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 已确定先 PM05 C11-F04 薄聚合，再 PM06 C17-F01；不是等待新产品裁决。PM05 已通过 #1242 交付 `BuildNodeIR(NodeBuildInput) (NodeIR,error)`，父包 `internal/xraymodel` 返回同次 `Resolved ir.NodeIR`、typed `Inbounds/Outbounds`、Warnings/Validation及仅覆盖neutral的fingerprint。Draft/carrier与按协议投影语义见 [C11-F04合同](../PM05/workers/C11-F04.md)，neutral NodeIR 不能替代 typed 列表。
+PM05 [#1242](https://github.com/wcyws/xui/pull/1242) 的 `BuildNodeIR(NodeBuildInput) (NodeIR,error)` 已由 C17-F01 实际消费。父包返回同次 Resolved neutral、typed Inbounds/Outbounds、Warnings/Validation 和仅覆盖 neutral 的 fingerprint；neutral 不能替代 typed 列表，也不能作为完整配置缓存键。Draft/carrier 来源规则见 [C11-F04 合同](../PM05/workers/C11-F04.md)。
 
-C17-F01 已实现，接口为 `CompileNode(CompileInput) (CompiledNode,error)`，见 [任务合同](workers/c17-f01-compile-node.md)。compiler input 留在 PM06 包，消费 PM05 聚合及 caller 显式传入的 `[]ClientStatIdentity`、Core/version/APIAddress、patch presence/value。PM17 冻结并按实际 binding/入站投影 PM04 持久凭据与统计身份；C09-F08 view 不含凭据，也不保证跨 Draft/Client 原子快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
+PM17 [C10-F06 / #1264](https://github.com/wcyws/xui/pull/1264) 已在一次短事务读取持久 Document、PM04 binding/完整凭据/独立统计身份，结束事务后按实际入站与协议投影，真实调用 BuildNodeIR→CompileNode，直接返回同一 final Config/JSON、maps、Warnings/Validation 与 Trace。Core/target/API 与 patch presence/value 来自持久 Document；初始 Core 明确未配置，不补默认元数据。C09-F08 是无凭据只读视图，不能代替这个编译快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
 
-F01 装配既有片段、前置管理 API rule、区分未提供 patch 与 JSON null，patch 后核对完整 final identity maps；将聚合同次 neutral 视图和 final JSON 交 F10 并传播错误，失败不返回 partial。C10-F06 消费 F01 返回的 trace，不再直接调用 F10；PM10 C23-F09 消费同次 compiled artifact，不独立重编译。
+| 中心能力 | 已交付与真实消费 |
+|---|---|
+| 完整替换、局部保存 | C10-F03 [#1270](https://github.com/wcyws/xui/pull/1270) 调真实 Save；C10-F02 [#1274](https://github.com/wcyws/xui/pull/1274) 读取、替换指定组、递增版本再保存 |
+| PATCH HTTP | C02-F18 [#1278](https://github.com/wcyws/xui/pull/1278)，PM00 [#1280](https://github.com/wcyws/xui/pull/1280) 完成实际 app/router 装配；[#1284](https://github.com/wcyws/xui/pull/1284) 同步交接文档 |
+| 编译预览 HTTP | C02-F20 与实际装配 [#1286](https://github.com/wcyws/xui/pull/1286)：POST /api/v1/nodes/{id}/draft/compile 调用同次持久预览 |
+| 配置读取 HTTP | C10-F01 [#1290](https://github.com/wcyws/xui/pull/1290)、C02-F17 [#1294](https://github.com/wcyws/xui/pull/1294)、实际装配 [#1296](https://github.com/wcyws/xui/pull/1296)：GET /api/v1/nodes/{id}/draft 返回持久 Draft 和独立只读绑定视图；该 GET 不提供编译原子快照 |
 
-PM17 Draft/preview/输入冻结、中心 target/API 元数据 provider，以及 PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写仍未实现。资格/N06-F05、Agent 与 Bundle/Apply 不由这些纯编译函数替代；无新 workaround 债。
+实际消费代码：`internal/controller/drafts/{preview,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；PM10 C23-F09 按合同须消费同次 compiled artifact，仍不能称已接通。
 
-Zcode按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理。#291须在本次完整编译和最终输出合入主线后fresh判断，隔离示例不得成为消费者前置；#287本轮只补既有Reference ID证据、无新增ID。最终判断回执见tracking #298与原Reserve Issue。
+仍缺真实 Profile provider（有引用时保持真实解析错误）、其余编辑/HTTP/UI 能力、PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写，以及资格/N06-F05、revision/Bundle/Push/Apply 和中心运行确认。完整替换服务已存在不等于全部入口已接入；内部预览与 HTTP 可用不等于节点部署成功。无新增 workaround 债。
+
+Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；#291/#1265 的已验收隔离成果不重复接管。#287 只在正常工作产生已接受的新 Reference manifest ID 时判断，本次文档清理没有新增 ID。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM06/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+以下按 Function 定向读取，保留有效接口、Reference 和交付时验证；验证日期/版本不代表本次重跑产品测试。旧 F02 签名已删除，其首版独有证据合入稳定身份说明。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+- Transport：[C14-F04 — RenderRawSettings](workers/C14-F04.md)、[C14-F06 — RenderWebSocketSettings](workers/C14-F06.md)、[C14-F07 — RenderGRPCSettings](workers/C14-F07.md)、[C14-F08 — RenderHysteriaSettings](workers/C14-F08.md)、[C14-F01 CreateTransport](workers/c14-f01-create-transport-299.md)、[C14-F03 ValidateTransport](workers/c14-f03-validate-transport-337.md)、[C14-F05 — RenderXHTTPSettings(config, side)](workers/c14-f05-render-xhttp-settings-869.md)。
+- Security：[C15-F02 — ValidateSecurity](workers/C15-F02.md)、[C15-F03 — RenderTLSSettings(config, side)](workers/C15-F03.md)、[C15-F04 — RenderRealitySettings(config, side)](workers/C15-F04.md)、[C15-F08 — RenderVLESSEncryption](workers/C15-F08.md)、[C15-F01 — CreateSecurity(kind)](workers/c15-f01-create-security-857.md)、[C15-F06 GenerateRealityShortID](workers/c15-f06-generate-reality-short-id-305.md)。
+- Advanced：[C16-F01 — NormalizeSockopt](workers/C16-F01.md)、[C16-F02 — ValidateSockopt](workers/C16-F02.md)、[C16-F03 — RenderSockopt](workers/C16-F03.md)、[C16-F04 — NormalizeHappyEyeballs](workers/C16-F04.md)、[C16-F05 — ValidateFinalMask](workers/C16-F05.md)、[C16-F06 — RenderFinalMask](workers/C16-F06.md)、[C16-F07 — ValidateXMUX(config)](workers/C16-F07.md)、[C16-F08 — RenderXMUX(config)](workers/C16-F08.md)、[C16-F09 — RenderMux(config)](workers/C16-F09.md)。
+- Compiler：[C17-F03 — CompileOutbounds](workers/C17-F03.md)、[C17-F05 — CompilePolicyStats(ir)](workers/C17-F05.md)、[C17-F01 CompileNode](workers/c17-f01-compile-node.md)、[C17-F02 — Stable identities in actual inbound compilation](workers/c17-f02-stable-identities.md)、[C17-F04 CompileMinimalRouting](workers/c17-f04-compile-minimal-routing.md)、[C17-F06 — Compile explicit local API fragments](workers/c17-f06-local-api.md)、[C17-F07 — ApplyRawPatch](workers/c17-f07-raw-patch.md)、[C17-F08 — RenderCanonicalJSON](workers/c17-f08-render-canonical-json-851.md)、[C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)。
 
-  - [c14-f01-create-transport-299](workers/c14-f01-create-transport-299.md)
-  - [c14-f03-validate-transport-337](workers/c14-f03-validate-transport-337.md)
-  - [c15-f06-generate-reality-short-id-305](workers/c15-f06-generate-reality-short-id-305.md)
+文档整理 [#1299](https://github.com/wcyws/xui/issues/1299)：按 Transport、Security、Advanced、Compiler 分批全文读取本 README 与原有 32 个任务文件，定向读取上述 consumer、Draft Store GetTx/Save/Document、CompileNode，以及 C11-F04 合同；inbounds/outbounds 仅定向核对签名和 renderer 调用。完成本领域失效说明、Session/重复流水与索引清理，无产品修改或产品重验，不代表其他领域全文审查。无 Active Worker；本次未创建 Worker。跨域 catalog/PM05/全局问题及生命周期终态见 [tracking #298](https://github.com/wcyws/xui/issues/298)。

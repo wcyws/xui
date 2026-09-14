@@ -12,18 +12,9 @@ func CompileInbounds(inputs []inbound.InboundIR, identities []ClientStatIdentity
 // InboundBinding{InboundID, Tag, Protocol, ClientIDs}
 ```
 
-The caller projects explicit persisted identities from the same frozen C09-F08 view. The compiler joins exact ClientIR.ID, copies client slices, renders original identity spelling as Core email, and preserves input labels/credentials. JSON, deduplicated client identities and actual inbound members/tags/Core protocols come from one compilation. Wire protocols are `vless` and `hysteria`.
+PM17 CompilePreview projects protocol credentials and statistics identities from full PM04 records read with the Draft and bindings in one transaction; C09-F08 is a separate credential-free read view. The compiler joins exact ClientIR.ID, copies client slices, renders original identity spelling as Core email, and preserves input labels/credentials. JSON, deduplicated client identities and actual inbound members/tags/Core protocols come from one compilation. Wire protocols are `vless` and `hysteria`.
 
 Missing required identity/tag, contradictory mappings, renderer failure, and repeated lower-email members within one VLESS inbound return a zero CompiledInbounds. Case-folding is not a global identity convention. Duplicate identical identity-table rows may deduplicate. There is no identity generation, fallback, managed parallel API, DB or SSH operation.
-
-## Scope and integration
-
-- PM/integrator: `01a09950-0a1d-7af0-a913-de33177dcd8a`, assigned `/home/capi/.codex/worktrees/e230/xui`; Supervisor `01a09948-5140-7d81-b776-dc265f309646`.
-- Formal Worker: `01a09951-d664-7133-bc1f-03b4a94ba176`, assigned `/home/capi/.codex/worktrees/6cc7/xui`; native create/read/wait confirmed a recoverable active task, then normal completed/idle. list_threads did not list it during work; this display limitation was reported to Supervisor, not treated as evidence of another task or replacement.
-- Actual settings verified: PM Astra/medium, Worker Luna/max, danger-full-access/never, capi own HOME `/home/capi` / CODEX_HOME `/home/capi/.codex` and config/auth ownership, GitHub wcyws, `sudo -n id -u` = 0. No secrets were output.
-- Actual product baseline `5eedcdbd6efbd3a77470537a8d8a20bc10812ea0`; initial intake observed `787b3609` before Supervisor status/index changes. Frozen task bootstrap `2f8ed59a942ad12f9f097df5517c23257c8d9fa4`.
-- One product branch `codex/pm06-c17-f02-stable-identities`. Worker detached commits `110104589d4ac6a5c92515b38048800cd10d461e`, `14ee1e46bcbfbacde0dc697cbc90fd8c29801079` integrated as `a09cf89d`, `e7959f21`.
-- Code paths: `internal/xraymodel/compiler/inbounds.go`, `inbounds_test.go`, `inbounds_identity_test.go`, `inbounds_identity_integration_test.go`. PM owns this task, PM06 README, only C17-F02 in FUNCTION_CONTRACTS/active_function_ownership, and only stable identity mapping in CONFIG_FIELDS. No other schema, owner, call-edge, Agent, Bundle, migration or business deletion.
 
 ## Reference and actual validation
 
@@ -33,7 +24,7 @@ PM and Worker directly read Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`
 
 Official binary downloaded from XTLS/Xray-core release v26.7.28, Xray-linux-64.zip; `/tmp/xui-pm06-c17-f02/core/xray version` reports `26.7.28 / 5ca6f4b / go1.26.5`. Binary SHA-256 independently confirmed: `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`.
 
-`TestCompileInboundsStableIdentitiesFromSQLiteThroughPinnedXray` uses real Controller DB/migrations, PM04 client repository/bindings/Get and C09-F08 view, then typed VLESS/HY2 builders and this compiler. Only the unimplemented total-config assembly (API, direct outbound and routing) is fixture JSON; compiled inbounds are inserted unchanged. The same artifact passes official `xray run -test` and runs in a temporary Core. Returned CoreEmail and tags drive existing N06-F06 DisableVLESSClient → N04-F08 UserProvider. A/B target and controls authenticate before removal; A/B target new authentication fails afterwards, A/B controls and unselected-inbound target still authenticate. User-list checks agree. No hand-written replacement email/tag targets or external deployment.
+`TestCompileInboundsStableIdentitiesFromSQLiteThroughPinnedXray` uses real Controller DB/migrations, PM04 client repository/bindings/Get and C09-F08 view, then typed VLESS/HY2 builders and this compiler. In this focused test, total-config assembly (API, direct outbound and routing) is fixture JSON; compiled inbounds are inserted unchanged. The same artifact passes official `xray run -test` and runs in a temporary Core. Returned CoreEmail and tags drive existing N06-F06 DisableVLESSClient → N04-F08 UserProvider. A/B target and controls authenticate before removal; A/B target new authentication fails afterwards, A/B controls and unselected-inbound target still authenticate. User-list checks agree. No hand-written replacement email/tag targets or external deployment.
 
 PM requested and verified two corrections: reject same-client duplicate VLESS lower-email members as the actual Core does, and add B-inbound before/after authentication controls. Unreachable protocol guards, redundant copied slices and an unused new test parameter were removed; existing business/label fields remain.
 
@@ -49,13 +40,14 @@ git diff --check
 /home/capi/.local/go1.27.1/bin/gofmt -l internal/xraymodel/compiler/inbounds*.go
 ```
 
-All seven xraymodel packages passed; real pinned Core integration passed in 0.40s. No formatting/diff-check findings. Log: `/tmp/xui-pm06-c17-f02/pm-acceptance.log`. Worker additionally recorded passing compiler race/vet, repository tests/build and formatting checks; PM acceptance relies on the independent run above, not self-report. Final PR/merged compiler tree must match the accepted subtree; merge/branch/Worker archive and worktree reclamation evidence belongs to tracking #298 and PR #1212 closeout.
+All seven xraymodel packages passed; real pinned Core integration passed in 0.40s. No formatting/diff-check findings. Log: `/tmp/xui-pm06-c17-f02/pm-acceptance.log`. Worker additionally recorded passing compiler race/vet, repository tests/build and formatting checks; PM acceptance relies on the independent run above, not self-report. Merge evidence remains in tracking #298 / PR #1212.
 
-## Boundaries and downstream handoff
+## Downstream boundary
 
-No workaround or in-scope debt. No production CompileNode caller, complete C17-F01, eligibility, N06-F05, Agent injection, Bundle/Apply, HY2 enforcement, existing-connection termination or system deployment is claimed.
+C17-F01 now consumes this result and checks identity maps against final raw-patched JSON. PM17 CompilePreview actually calls F01; current save/HTTP integration and remaining eligibility, Agent, Bundle/Apply and revision gaps are in [PM06 downstream handoff](../README.md#下游交接). PM10 must consume the same compiled artifact plus frozen qualification, without recompilation or a client×inbound cross-product. No established-connection termination or HY2 enforcement is proved by the focused VLESS test.
 
-- C17-F01 must compose and verify maps against final raw-patched JSON. PM10 C23-F09 must consume the same compiled artifact plus frozen view/qualification snapshot, not recompile or form a client×inbound cross-product.
-- PM07/PM08 must bind artifact/revision/Bundle and confirm actual application before treating maps as trusted node targets. PM01 production Agent lifecycle remains separate.
-- Reviewer noted stale PM10 #715 provider wording: C09-F08 view and collection policy already exist. PM10 owner updates its current; PM06 does not change other PM current files.
-- Supervisor owns global Reviewer archive-index registration. PM06 README indexes this evidence; no historical file relocation is needed. Route/call-edge/module ownership remain unchanged. Shared `/work/xui`, prior worktrees/backups and all unapproved business are preserved.
+## Earlier renderer evidence
+
+The first renderer delivery [#1074](https://github.com/wcyws/xui/pull/1074) accepted `2f3f174cd42375c356c297d5ba018c043ab60b23`, merged as `0f8e1fcc0ed707e63cdce5416b20fbbe743c7d08`. Its tests prove VLESS/Hysteria2 field mapping, inbound/client order, reachable renderer errors, input/output isolation and nil partial JSON. Commands `go test -count=1 ./internal/xraymodel/compiler`, `go test -count=1 ./internal/xraymodel/...`, compiler vet, gofmt and diff-check passed at that delivery. The two-argument interface above is the current contract.
+
+Protocol fields belong in settings; transport/security, Sockopt and FinalMask belong in streamSettings; XMUX belongs only in XHTTP settings. RenderVLESSEncryption has no input-driven side failure when called with the fixed inbound side; invalid UUID is checked separately.
