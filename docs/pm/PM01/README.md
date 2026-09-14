@@ -104,15 +104,17 @@
 
 本次编译输入衔接仍缺 N00-F01 的 canonical Agent config writer：`internal/node/install/bootstrap.go` 的 InitNodeConfig 尚无 Core/API 输入，InitNode 尚未写 `/etc/xui/agent/config.json`。已有严格 Agent config reader 是消费者，不能冒充 writer。后继 PM01 应消费 PM03 传来的、与中心本次编译同源的显式 Core/API 地址，不猜默认端口；来源与责任见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
 
-已交付Node install、state core/Meta、UDS listener/registry/version/panic/单连接dispatch及Agent配置/health基础。N02-F03、N02-F07、N01-F02已完成的旧记录不得再作为未实现blocker；远端另已交付 config-only Agent unit、双架构versioned xnode与SHA256SUMS构建，以及持续accept并分派的 ServeCommands Unix socket入口；该bounded入口不等于完整N01-F01生命周期。完整Agent生命周期/调度仍须fresh核对和接通。N02-F01旧temp-bind实验保留历史，禁止据其旧RED结论重启已解除的产品风险。
+已交付安装基础、state core/Meta、UDS listener/registry/version/panic、单连接 dispatch、持续 accept 的 ServeCommands、Agent 配置 reader/health 基础、config-only Agent unit 与双架构 versioned xnode/SHA256SUMS 构建。基线源码仍无 `cmd/xnode-agent`、`RunAgent` 与 scheduler；ServeCommands/reader 没有生产 Agent caller，完整生命周期、配置重载/关闭、CLI 转发及长任务日志仍待接通。N00-F02/F06 的 xnode 自身安装/升级与 Agent 重启目标仍保留，当前 binary leaf 只处理 xnode-agent。
 
-N00-F03 的指定 Xray binary/config 服务绑定交付见 [PR #1194](https://github.com/wcyws/xui/pull/1194)、[#1188](https://github.com/wcyws/xui/issues/1188)，领域 tracking [#21](https://github.com/wcyws/xui/issues/21)。可调用 `install.NewUnitInstaller().BindXrayService(binary, configPath)`，默认写 `/etc/systemd/system/xray.service`，真实 reload 后核对加载来源；仅绑定不启停。PM08 [#1185 / N04-F02](https://github.com/wcyws/xui/issues/1185) 已确认消费合同，实际启动及进程核对由其后续 PR 接入。共享 catalog 随本 provider PR 定向同步，之后交还 PM08 消费集成。
+N00-F03 指定 Xray binary/config 服务绑定见 [PR #1194](https://github.com/wcyws/xui/pull/1194)、[#1188](https://github.com/wcyws/xui/issues/1188)。`install.NewUnitInstaller().BindXrayService(binary, configPath)` 默认写 `/etc/systemd/system/xray.service`，reload 后核对加载来源；仅绑定不启停。PM08 [PR #1190](https://github.com/wcyws/xui/pull/1190) 已合并为 `399c001d1cacc83930c39baa39ba37945d7bad5f`：生产 `NewRuntimeStatusProvider` 注入 installer，`StartConfiguredCore` 实际消费绑定，再 start 并核对进程。该接通不表示完整 Apply、业务 ready、PM10 限制或运行 revision 写入已完成。
 
-Active Worker：无。PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 在 assigned `327c/xui` 独立验收；唯一 Worker `01a098e4-c426-7211-9055-67f28797e4b0` 在 `0404/xui` 完成并归档。创建时实际 PM Astra medium / Worker Luna max、danger-full-access / approval never、capi 自身环境与 sudo/GitHub wcyws/Go1.27.1 均已核验。固定实现与独立验收证据见 [N00-F03](workers/n00-f03-xray-service-1188.md)；最终 merge/分支/worktree 回收事实见 #21，不据旧 Session/branch 文本恢复任务。
+健康查询仍有目标差距：[API 目标](../../catalog/API_COMMANDS.md#node-commands) 要求组件 unhealthy 随已知字段成功返回；实际 `HealthService.AgentHealth` 对 probe error 返回 partial + error，N02 adapter 透传，dispatcher 丢弃 partial data。当前基础交付不等于该目标已闭合；本轮已交 Supervisor 记录，不倒改 catalog/API 目标。
+
+领域 tracking [#21](https://github.com/wcyws/xui/issues/21)。本轮文档清理 [#1311](https://github.com/wcyws/xui/issues/1311)，仅 PM01 文档；Active Worker：无。完整阅读、修订与剩余范围见 [本轮复查证据](DOC_REVIEW_1311.md)。Role、PR 与分支生命周期以 live tracking 为准，不从旧 Session 文本恢复任务。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM01/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+[固定提交证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM01/workers)仅用于按需核对原始实现与 PR 来源；当前领域任务导航如下。
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
@@ -133,7 +135,13 @@ Active Worker：无。PM01 `01a098e2-68dd-78e2-adcd-7c539adbca80` 在 assigned `
   - [n03-f05-set-meta](workers/n03-f05-set-meta.md)
   - [node-install-foundation](workers/node-install-foundation.md)
   - [n00-f03-xray-service-1188](workers/n00-f03-xray-service-1188.md)
+  - [n00-f03-agent-config-only-unit](workers/n00-f03-agent-config-only-unit.md)
+  - [n01-f01-serve-agent-ipc](workers/n01-f01-serve-agent-ipc.md)
+  - [n03-f02-slot-migration-composition](workers/n03-f02-slot-migration-composition.md)
+  - [n03-f02-traffic-migration-composition](workers/n03-f02-traffic-migration-composition.md)
+  - [n03-f02-v5-consumer-assertions](workers/n03-f02-v5-consumer-assertions.md)
+  - [node-artifact-build](workers/node-artifact-build.md)
 
 ## 单运行状态 migration 交接（#1182）
 
-PM08 在原 `migrations/node/slots.Definitions()` 追加 v6 单运行状态迁移，沿现有 MigrateStateDB 注册、排序和逐 migration 事务。已发布 v1-v5 身份/内容保持；PM01 的 migrate_test.go 同步最新版本/表断言。仅必要测试例外，不转移 runner ownership；精确合同与升级/回滚证据见 [PM08 唯一任务](../PM08/workers/running-state-1182.md)、[tracking #21](https://github.com/wcyws/xui/issues/21)。其他 node state/流量/策略数据必须保留。
+PM08 已在 [PR #1184](https://github.com/wcyws/xui/pull/1184) 通过原 `migrations/node/slots.Definitions()` 追加 v6 单运行状态迁移，沿现有 MigrateStateDB 注册、排序和逐 migration 事务。已发布 v1-v5 身份/内容保持；PM01 的 migrate_test.go 同步最新版本/表断言。仅必要测试例外，不转移 runner ownership；精确合同与升级/回滚证据见 [PM08 唯一任务](../PM08/workers/running-state-1182.md)、[tracking #21](https://github.com/wcyws/xui/issues/21)。其他 node state/流量/策略数据必须保留。

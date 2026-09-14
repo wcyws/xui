@@ -86,9 +86,9 @@
 
 按 USER_REQUIREMENTS 的参考优先顺序，遇到实现细节先阅读适用 Reference 源码/模板，再结合 XUI 需求择优；仅在查证后仍存在具体产品取舍时上报。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 本轮交付
+## 本轮文档维护
 
-C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始化与 F08 边界证据。 C10-F06/F20 已由 PM00 #1286 实际装配，保留其验收链接与证据。C02-F17 由 PR #1294 合并；PM 当前验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。验证命令 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/httpapi/drafts -run '^TestHandleGetDraft'`：3项匹配测试全部 PASS（ReturnsProviderView、MapsProviderError、PreservesProviderAndWriterCauses），以及 `git diff --check`；测试为最小注入依赖，未做生产SQLite集成。adapter 不新增副作用，F01 缺行初始化且 F08 失败保留初始化。Worker 已自然完成归档，分支已合并删除；PM00 #1296 已接通真实 router/app，merge `cf1a399b`。
+本轮仅文档：[任务 #1306](https://github.com/wcyws/xui/issues/1306)，总任务 [#1303](https://github.com/wcyws/xui/issues/1303)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。范围为本 README 与全部九份 workers 文档；逐份阅读与修订证据见 [复查记录](DOCUMENT_REVIEW.md)。无 Active Worker，不启动产品开发。
 
 ## 完成定义
 
@@ -99,7 +99,7 @@ C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始�
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-13）
+## 当前领域合同
 
 - 中心服务持久保存Node配置与修订，UI缓存不是唯一来源；保存返回已保存内容/标识但不更改节点运行配置。
 - PM17 保存并向 PM05 提供按 stable ID 对齐的完整 typed inbound/outbound carrier，包括实际 transport/security/advanced 及协议 arm；opaque Profile.Config 不自动成为字段 provider，不发明 profile 覆盖优先级。
@@ -110,7 +110,7 @@ C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始�
 
 ## 当前状态
 
-C02-F17 已合并于 PR #1294，PM 验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。Worker `01a09eb0` 在 Luna 403 与 Terra relay 断流后于同一任务恢复，最终自然完成并归档；任务分支已合并删除。验收命令及结果见上方[本轮交付](#本轮交付)。
+C02-F17 已合并于 PR #1294，PM 验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。任务已收口，Worker 已自然完成归档，任务分支已合并删除。验收命令、三项注入测试的边界和后续生产装配证据见 [F17 task](workers/c02-f17-get-draft-http.md)。PM00 #1296 已接通真实 router/app，merge `cf1a399b`。
 
 F20 [PM独立验收](https://github.com/wcyws/xui/pull/1284#issuecomment-5655362586) fixed `5a0dcb23bf1885ebb86830d44b64fe749cefd8a4`：assigned f96d fresh运行7项TestHandleCompileDraft*、gofmt/diff-check PASS。真实HTTP→F06→生产migration/SQLite/PM04→BuildNodeIR/CompileNode，最终JSON与config等价、真实UUID及Trace精确指针、成功和失败持久不变/reopen、缺Draft零插入、缺Profile真实失败均证明。Worker final与验收adapter树同为 `2c42acb624d4570a015ded961e2a38cd1bcf0233`；final与验收差异仅task文档，无产品变化。日志 `/tmp/xui-pm17-f20-evidence/pm-tests.log`。两产品文件compile.go/compile_test.go；domain drafts/store/既有PATCH/common/router/app/migration不变。
 
@@ -138,11 +138,11 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 - F22 固定验收 head `7e46aa629e73fa13b779b521c8f0cb8b995fd6a3`、Worker final `eadb0086b22faa37c7303b75087b543c64f1c7c4` 与 merge store/drafts tree 同为 `5f58fe7c9b7e6bc5e98fd02a70ade07103b76025`；真实迁移→创建→保存→reopen、typed/Core/patch、失败保行通过，证据见 [F22 task](workers/c01-f22-save-draft.md) / [PM 验收](https://github.com/wcyws/xui/pull/1259#issuecomment-5653885476)。旧 Role 归档、本轮旧分支已清理，不恢复。
 - 六级 stack exact heads/逐级独有提交及base关系见 [F21 task](workers/c01-f21-persistent-draft.md#旧-stack-保全) 和 [tracking保全记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)。F21/F22 保全时 bundle verify complete history，GitHub 与 refs exact；`/tmp/xui-pm17-f21-preservation` 和 `refs/pm17-preserve/pr-*` 保留。#197/#201 分支及后四级不自动 rebase/清理，不称已验收。
-- C10-F06 Reference 实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
+- C10-F06 Reference 证据实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
 
 ## 下游最小消费示例
 
-F01 为下一 C02-F17 提供读取接口（HTTP/router/app 尚待该后继交付）：
+F01 已由 C02-F17/#1294 消费，PM00 #1296 已接通 GET 的真实 HTTP/router/app：
 
 ```go
 tx := storecore.NewTransactor(db)
@@ -214,5 +214,3 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 ```
 
 `db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；F20消费该service，preview生产router/app已由PM00 #1286接入。
-
-Zcode 回执：`none`（F01为C02-F17下一必需provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
