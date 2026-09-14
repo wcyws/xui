@@ -112,6 +112,8 @@ ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://git
 
 现有 C17-F03/04/05/08 及 Transport/Security/Advanced 能力按真实源码与 current Function 合同使用；早期有效基础证据：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。
 
+[C17-F03 WireGuard 字段边界](workers/C17-F03.md#wireguard-neutral-and-output-boundary)：PM05 typed neutral IR 保留 `Interface`/`Workers`，当前 renderer 不输出二者，也不映射为 `noKernelTun` 或 Sockopt `Interface`。持久预览链已接通不代表这两个字段获得目标 Core 输出支持；有效模型字段和原 Reference 证据继续保留。
+
 ## 下游交接
 
 PM05 [#1242](https://github.com/wcyws/xui/pull/1242) 的 `BuildNodeIR(NodeBuildInput) (NodeIR,error)` 已由 C17-F01 实际消费。父包返回同次 Resolved neutral、typed Inbounds/Outbounds、Warnings/Validation 和仅覆盖 neutral 的 fingerprint；neutral 不能替代 typed 列表，也不能作为完整配置缓存键。Draft/carrier 来源规则见 [C11-F04 合同](../PM05/workers/C11-F04.md)。
@@ -141,3 +143,5 @@ Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口
 - Compiler：[C17-F03 — CompileOutbounds](workers/C17-F03.md)、[C17-F05 — CompilePolicyStats(ir)](workers/C17-F05.md)、[C17-F01 CompileNode](workers/c17-f01-compile-node.md)、[C17-F02 — Stable identities in actual inbound compilation](workers/c17-f02-stable-identities.md)、[C17-F04 CompileMinimalRouting](workers/c17-f04-compile-minimal-routing.md)、[C17-F06 — Compile explicit local API fragments](workers/c17-f06-local-api.md)、[C17-F07 — ApplyRawPatch](workers/c17-f07-raw-patch.md)、[C17-F08 — RenderCanonicalJSON](workers/c17-f08-render-canonical-json-851.md)、[C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)。
 
 文档整理 [#1299](https://github.com/wcyws/xui/issues/1299)：按 Transport、Security、Advanced、Compiler 分批全文读取本 README 与原有 32 个任务文件，定向读取上述 consumer、Draft Store GetTx/Save/Document、CompileNode，以及 C11-F04 合同；inbounds/outbounds 仅定向核对签名和 renderer 调用。完成本领域失效说明、Session/重复流水与索引清理，无产品修改或产品重验，不代表其他领域全文审查。无 Active Worker；本次未创建 Worker。跨域 catalog/PM05/全局问题及生命周期终态见 [tracking #298](https://github.com/wcyws/xui/issues/298)。
+
+[第二轮补漏范围与证据](DOCUMENT_REPAIR_1303.md)：沿用总 #1303 / PR #1304，补齐 WireGuard neutral/输出边界，删除相关旧指令；分别记录本次复读、沿用与未读范围，不将上一轮全文记录算成本轮重读。
