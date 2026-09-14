@@ -221,3 +221,7 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 `db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；F20消费该service，preview生产router/app已由PM00 #1286接入。
 
 Zcode 回执：`none`（F01为C02-F17下一必需provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
+
+### C02-F17 当前交付（2026-09-14）
+
+GET `/api/v1/nodes/{id}/draft` 已由 PR #1294 合并（产品树 `8b7f97d1`）。Worker `01a09eb0` 在 Luna 403 后按既有授权于同一任务切换 Terra/max，最终自然完成并归档。PM fixed head `8b7f97d1` 独立运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/httpapi/drafts`（全部通过）及 `git diff --check`。适配器一次调用 F01，返回真实 DraftView；F01 缺行初始化、F08 失败保留初始化，适配器自身不新增副作用。PM00 后续负责 router 装配。Zcode: none（该 provider 已由 Codex 主线完成，无需投递）。
