@@ -88,10 +88,7 @@
 
 ## 本轮交付
 
-本轮已实现并通过PM独立验收 [C10-F01 GetOrCreateDraft / #1289](workers/c10-f01-get-or-create-draft.md)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)。冻结读取服务返回持久Draft与独立只读NodeClients视图；F21初始化明确未配置，F08身份不写回Document，不承诺跨调用原子性。仅get.go/get_test.go，后继C02-F17消费。
-
-C02-F20 [#1284](https://github.com/wcyws/xui/pull/1284)已交付，生产preview router/app已由 [PM00 #1286](https://github.com/wcyws/xui/pull/1286) 实际消费，merge `0f51283ff59d1a2a54b32f2c850b9ae55b550571`；POST从同一已迁移DB/tx构造PreviewService并返回真实完整产物与Trace。
-PATCH已由 [F18 #1278](https://github.com/wcyws/xui/pull/1278) 和 [PM00 #1280](https://github.com/wcyws/xui/pull/1280) 接入真实BuildController/BuildRouter；不是Push或节点Apply。F02/F03/F06/F21/F22有效接口和证据继续保留，不恢复旧stack或旧Role。
+C10-F01 已由 #1290 合并并由本任务消费，保留其真实 DraftView、F21 初始化与 F08 错误边界证据。C02-F17 已由 PR #1294 合并，产品验收 commit `8b7f97d1`；PM 在该 fixed head 运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/httpapi/drafts`（全部通过）与 `git diff --check`。测试覆盖成功 envelope/字段、真实 F01 读取链、NOT_FOUND 映射及 provider/writer cause；HTTP 测试使用真实 F01 service 与最小测试依赖，未做生产 SQLite 集成。适配器自身不新增副作用，但 F01 缺行会初始化且 F08 失败保留初始化。Worker `01a09eb0` 在 Luna 403、Terra relay 断流后于同一任务恢复，最终自然完成并归档；分支已合并删除。PM00 后续负责 router 装配。
 
 ## 完成定义
 
@@ -224,4 +221,4 @@ Zcode 回执：`none`（F01为C02-F17下一必需provider；fresh #287仅新增R
 
 ### C02-F17 当前交付（2026-09-14）
 
-GET `/api/v1/nodes/{id}/draft` 已由 PR #1294 合并（产品树 `8b7f97d1`）。Worker `01a09eb0` 在 Luna 403 后按既有授权于同一任务切换 Terra/max，最终自然完成并归档。PM fixed head `8b7f97d1` 独立运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/httpapi/drafts`（全部通过）及 `git diff --check`。适配器一次调用 F01，返回真实 DraftView；F01 缺行初始化、F08 失败保留初始化，适配器自身不新增副作用。PM00 后续负责 router 装配。Zcode: none（该 provider 已由 Codex 主线完成，无需投递）。
+GET `/api/v1/nodes/{id}/draft` 已由 PR #1294 合并（产品树 `8b7f97d1`）。Worker `01a09eb0` 在 Luna 403 后按既有授权于同一任务切换 Terra/max，最终自然完成并归档。PM fixed head `8b7f97d1` 独立运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/httpapi/drafts`（全部通过）及 `git diff --check`。适配器一次调用 F01，返回真实 DraftView；F01 缺行初始化、F08 失败保留初始化，适配器自身不新增副作用。PM00 后续负责 router 装配。Zcode: none（F17 是 PM00 必需 provider；#287 未触发新 Reference ID，本轮无新增可投递任务）。

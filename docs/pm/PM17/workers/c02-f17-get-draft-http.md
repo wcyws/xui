@@ -6,7 +6,7 @@
 
 本 Worker 已从 assigned cwd 严格读取 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md` 索引 → `docs/archive/README.md` 索引 → 本 task；并按需读取 PM17 README、`DELIVERY.md`、`GITHUB.md`、C02-F17/F01 current contract、F01 task、现有 Draft HTTP adapter 与实际 Reference。当前用户 `capi` 自有 HOME/CODEX_HOME、配置/认证 ownership、`sudo -n` 与 GitHub 身份已 fresh 核验，未输出凭据。
 
-默认 Worker 模型仍是 Luna/max；本 task 的首次 Luna 调用因 token model-group 403 未 materialize，用户随后明确授权同一 Worker 以 Terra/max 恢复。一次 Terra relay 断流后，用户再次授权仅恢复同一 worktree/任务链；不创建替代 Worker、不切换任务或模型。恢复时该 task 文件、产品改动、Worker 提交和 PR 均不存在，Issue #1292 OPEN。
+默认 Worker 模型为 Luna/max；首次调用因 token model-group 403 失败。Session 已 materialize；Supervisor 在既有授权内让同一 Worker 以 Terra/max 恢复；一次 Terra relay 断流后再次恢复同一任务链。不创建替代 Worker。恢复时该 task 文件、产品改动、Worker 提交和 PR 均不存在，Issue #1292 OPEN。
 
 仅允许新增或修改：
 
