@@ -1,10 +1,4 @@
-# Wave 2 下一切片复核：C04-F04 ResolveAuth（2026-08-09）
-
-## 结论
-
-从指定基线 `0439fcd196ccb4fe83eb4d7b979ad5f4a0eaf00b` 唯一启动 **PM02 `C04-F04 ResolveAuth`**。
-
-这不是按编号续排。真实代码现已提供：
+# 技术合同：C04-F04 ResolveAuth（2026-08-09）
 
 ```text
 OpenControllerDB + RunControllerMigrations
@@ -12,18 +6,15 @@ OpenControllerDB + RunControllerMigrations
   -> CredentialRepo.Get(credential ID)
   -> SecretCodec.Decode(ciphertext)
   -> AuthMaterial{Username, exactly one of Password/PrivateKey}
-  -> PM03 transport boundary (future signer construction)
+  -> PM03 transport boundary (signer construction)
 ```
 
-
-## Fresh 事实与 provider/consumer graph
+## Provider/consumer graph
 
 - `internal/controller/credentials/types.go` 已有 `CredentialRef{ID string}` 和 `AuthMaterial{Username string, Password []byte, PrivateKey []byte}`；注释已经冻结 C04-F04 读取并解密、PM03 只消费内存材料的方向。
 - `SecretCodec.Decode` 已真实使用 AES-256-GCM 校验并解密；zero codec 返回 invalid-key，截断、未知版本、wrong key 与 tamper 则统一折叠为同一个安全 `credentials.secret_decode`，成功返回与 ciphertext 独立的 plaintext bytes。
 - `store/credentials.Repository.Get` 已在 caller-owned DB 上用单条固定七列查询返回 `SSHCredential`，不使用 TxRunner，不写、不迁移，并保存 not-found/context/query/timestamp cause。
 - version 2001 credentials migration、C01-F57 Create、C00-F03 migration composition 与真实 close/reopen integration 已合入；C04-F04 不需要新的 entity、migration、repository provider 或 DB lifecycle。
-- `internal/controller/sshtransport` 与 `cmd/xpanel-controller` 仍不存在；因此本切片只能交付真实 credential-to-memory provider，不能声称 SSH 或进程闭环。
-- `internal/xraymodel/ir` 仍只有 C11-F01/F02/F03/F05；PM06 compiler package、Node Slot schema/repository 和 N08-F03..F08 仍不存在，不能把孤立 factory/apply leaf当作更完整主链。
 
 ```text
 C01-F58 Repository.Get ----\
@@ -34,11 +25,9 @@ C04-F07 SecretCodec.Decode-/                    \
 
 本 Function 解锁下游接口，但不实现图中任何 PM03 consumer。
 
-## 唯一 Function、owner 与冻结 Go seam
+## 冻结 Go seam
 
 - Function：`C04-F04 ResolveAuth`，既有 3 points。
-- PM/interface owner：**PM02**；implementation owner：**Worker**；active Worker unit只有 C04-F04。
-- 产品路径：`internal/controller/credentials/resolve_auth.go`（文件名可按同包清晰性微调）与同包 focused/integration tests。
 - constructor 与窄依赖接口是实现该 service 的 composition plumbing，不新增 Function ID，也不改变 direct-call graph。
 
 冻结 public seam：
@@ -89,29 +78,10 @@ func (r *AuthResolver) ResolveAuth(
 - 不修改 ref、repository entity或 ciphertext；成功 decoded buffer直接转移给 caller，resolver 不保留第二份 plaintext。
 - 不主动记录成功 AuthMaterial；可选 success debug event只能包含 event与 credential_id。
 
-## 允许与禁止路径
-
-允许产品路径：
-
-- `internal/controller/credentials/**`，只实现 C04-F04、窄 getter seam、resolver composition与 focused/integration tests；
-- PM02 Worker note与 `docs/pm/PM02/README.md` 状态，由后续 PM/Worker按职责维护。
-
-禁止：
-
-- 修改 `internal/controller/store/credentials/**`、`migrations/controller/credentials/**`、PM00 core/app、`cmd/xpanel-controller`、`go.mod/go.sum`；
-- `internal/controller/sshtransport/**`、Node/Client/Draft/Xray/Slot/Bundle/HTTP paths；
-- C04-F01/F02/F03/F05/F08/F09、C01-F59..F61、C01-F06..F10、C05-F01/F02；
-- 新 `SSHAuth`/signer 类型、SSH library import、DB lifecycle、SQL直读、fake/map persistence、cache、pool invalidation、通用 DI/crypto/security framework。
-
 ## 测试与真实 integration acceptance
 
-1. 必须有一个位于外部测试包 `credentials_test` 的 caller-side integration test，真实调用 public resolver seam，并走通 `OpenControllerDB -> RunControllerMigrations -> NewSecretCodec -> Encode -> core.NewTransactor -> C01-F57 Create -> close/reopen -> NewRepository -> NewAuthResolver -> C04-F04 ResolveAuth`。这满足原始合同“至少一个调用方集成测试”：测试是 public API 的真实调用方；合同没有要求尚未实现的 catalog direct caller C03-F06/C05-F02 必须在本切片同时落地。不得 fake 两个 caller或宣称它们已完成。
+1. 外部测试包 `credentials_test` 通过 public resolver seam 串接 `OpenControllerDB -> RunControllerMigrations -> NewSecretCodec -> Encode -> core.NewTransactor -> C01-F57 Create -> close/reopen -> NewRepository -> NewAuthResolver -> C04-F04 ResolveAuth`，证明包外 caller 能消费真实 providers；该验证与 catalog direct caller 的产品集成分开。
 2. 真实链覆盖 password 与 private-key 两种 kind；各自返回 exact username、只填充对应的 fresh material bytes，另一字段为 nil，且不携带 persistence metadata或 ciphertext。
 3. DB schema/rows 在 resolve 前后不变；重复 resolve 结果稳定且 material bytes相互独立，修改一次返回不影响后续调用或持久化 ciphertext。
 4. invalid context/ref/dependency不 panic且返回 zero material；repository errors保留既有 code/op/phase/cause，Decode 对 zero codec与 malformed/wrong-key/tamper保持既有安全分类，所有错误与日志不泄漏认证材料。
 5. 无法表达 AuthMaterial 的 persisted username/kind在 Decode 前失败；不得用异常 fixture替代第 1 项真实成功链。
-6. diff只包含 C04-F04 所需 PM02 credentials path、其测试以及 PM02 自有交接文档；不得出现 SSH signer、catalog caller实现、repository/schema/DB lifecycle或禁止路径变更。
-7. 除第 1 项为证明 public seam 的外部 caller boundary 外，PM 依据上述可观察行为选择其余测试组织、fake/fixture细节和 RED/GREEN 工作方式，并提供足以复查的 focused 与 caller-side integration evidence；不把次数、其他测试文件布局、race/lint/coverage或辅助工具设为永久启动 Gate。
-8. PM/PR交接明确只完成 C04-F04。PM03 signer/Dial/GetConnection、Node endpoint/repository、Credential CRUD/REST和真实 Controller entrypoint仍未完成，不得宣称 SSH或用户闭环。
-
-这里没有豁免原始 required verification。原始 catalog 将 `Direct caller(s)` 与 `Required verification` 分列，后者只写“至少一个调用方集成测试”，没有写“必须同时实现一个 catalog direct caller”。当前已合入的 N03-F05/N08-F02 Stage 也把“最小调用方集成”定义为外部消费者通过 public seam 串接真实 providers，同时明确不冒充尚缺 production caller/provider。故本切片用 `credentials_test` 证明包外 caller 可消费 AuthMaterial；C03-F06/C05-F02 的产品集成仍作为明确 remaining gate。

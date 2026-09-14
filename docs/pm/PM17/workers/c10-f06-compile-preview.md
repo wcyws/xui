@@ -8,7 +8,7 @@ PM17 / [Function #1263](https://github.com/wcyws/xui/issues/1263) / [tracking #1
 
 Worker 只允许新增 `internal/controller/drafts/preview.go`、`preview_test.go` 与 `internal/controller/store/drafts/get.go`、`get_test.go`；现有 repository.go 仅确有必要复用读取辅助，不改 F21 行为。只允许修改本文档；PM 维护 README/tracking/catalog。不改 types/document/schema/migration/app/router、PM04/05/06 产品、go.mod/sum；不删除业务/fallback/兼容。若必要变化超出允许路径，先给 PM 精确理由。
 
-全文读 accepted [#1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)；精读 [F21](c01-f21-persistent-draft.md)、[F22](c01-f22-save-draft.md)、[PM05 F04](../../PM05/workers/C11-F04.md)、[PM06 F01](../../PM06/workers/c17-f01-compile-node.md)、[PM04 provider task](../../PM04/workers/c01-f12-f18-tx-read.md)。交接 `core/SUPERVISOR_HANDOFF_2026-09-13_DRAFT_STORE.md` 的后继/保全段按相关性展开，其余历史不扫。旧 #209/#211/#213/#215 不是当前队列；/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*、旧 #197/#201 暂停 base、原 c002 ref/完整归档及历任指定资源全部保全。
+全文读 accepted [#1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)；精读 [F21](c01-f21-persistent-draft.md)、[F22](c01-f22-save-draft.md)、[PM05 F04](../../PM05/workers/C11-F04.md)、[PM06 F01](../../PM06/workers/c17-f01-compile-node.md)、[PM04 provider task](../../PM04/workers/c01-f12-f18-tx-read.md)。保全依据见 [F21 旧 stack 保全](c01-f21-persistent-draft.md#旧-stack-保全)，其余历史不扫。旧 #209/#211/#213/#215 不是当前队列；/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*、旧 #197/#201 暂停 base、原 c002 ref/完整归档及历任指定资源全部保全。
 
 Worker 阶段性直接替换本文过时状态，保留有效接口、Reference 与证据；README/索引/历史或其他 current 的缺口给 PM 精确建议，不越权落盘。冲突链 Worker→PM17→Supervisor，普通技术自主解决，不猜产品。Worker 不读取、管理或等待 Zcode。不创建正式下级或替代 Worker，不开下一 Function。
 

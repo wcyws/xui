@@ -27,15 +27,11 @@ modernc v1.54.0 的 public `*sqlite.Error.Code()` 返回 SQLite result code。�
 - `RowsAffected()==0`仍为`CodeNotFound`并保留`sql.ErrNoRows`；
 - begin/delete/rows-affected/commit其他cause不误分类，继续使用既有repository failure与cause chain；
 - DB由caller拥有，repository不open/migrate/close；不做standalone `COUNT`、reference prelookup或fake lookup；
-- C04-F03仍只在后续把repository `CodeConflict`映射为`CREDENTIAL_IN_USE`。
+- C04-F03 将 repository `CodeConflict` 映射为 `CREDENTIAL_IN_USE`。
 
 ## Fresh minimal reproduction
 
-Reviewer在clean worktree创建并删除throwaway Go command；command只调用existing production composition，未修改产品代码：
-
-```text
-go run ./.reviewer-repro
-```
+通过 existing production composition 执行一次性 Go 复现，结果如下：
 
 关键结果：
 
@@ -50,8 +46,4 @@ missing_domain_code=not_found phase=delete tx_calls=1 is_sql_no_rows=true
 missing_rows=0 caller_db_usable=true
 ```
 
-复现同时证明：当前main尚未分类，driver cause已穿过DomainError保留；真实RESTRICT失败回滚且caller DB继续可用；missing语义没有合同冲突。throwaway source与临时SQLite目录均已清理，worktree恢复clean。
-
-## Explicit exclusions
-
-本Reviewer不改产品代码、tests、schema、migrations、go.mod/go.sum、catalog/source或其他PM文档；不读取/提交/测试/覆盖Worker dirty实现；不创建或联系Worker；不实现C04-F03/C02-F75，不merge、不启动下一Function，不运行broad gates。
+该复现基线尚未分类，但 driver cause 已穿过 DomainError 保留；真实 RESTRICT 失败回滚且 caller DB 继续可用，missing 语义保持不变。

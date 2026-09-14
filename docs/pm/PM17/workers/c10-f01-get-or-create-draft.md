@@ -8,7 +8,7 @@ Worker从实际assigned cwd严格走 docs/README.md → USER_REQUIREMENTS → US
 
 唯一允许代码为 internal/controller/drafts/get.go、get_test.go；唯一允许文档为本task。任何其他精确文件需求先报PM→Supervisor；不改既有types/document/store/migration/compiler/clients/httpapi/router/app/go.mod。阶段性整理本task实现、调用关系、测试和证据，直接替换失效状态；仍有效接口/技术证据保留。需要跨权属索引/历史修改时给PM精确建议，不越权改README/catalog。Worker不读取、管理或等待Zcode。
 
-需展开历史仅：SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md后继/保全段、c01-f21-persistent-draft.md未配置typed空态与Reference段、下述实际Reference源码。禁止默认通读历史或重验已完成F21/F22/F06/F03/F02/F18/F20及其装配。冲突沿Worker→PM17→Supervisor，普通技术先实际Reference再自主择优，不因旧合同未写细节就问用户；关键产品/ownership/业务删除须上报。
+需展开历史仅：[F21 旧 stack 保全](c01-f21-persistent-draft.md#旧-stack-保全)、c01-f21-persistent-draft.md未配置typed空态与Reference段、下述实际Reference源码。禁止默认通读历史或重验已完成F21/F22/F06/F03/F02/F18/F20及其装配。冲突沿Worker→PM17→Supervisor，普通技术先实际Reference再自主择优，不因旧合同未写细节就问用户；关键产品/ownership/业务删除须上报。
 
 ## 冻结合同
 

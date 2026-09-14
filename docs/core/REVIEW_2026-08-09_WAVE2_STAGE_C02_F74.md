@@ -49,22 +49,9 @@ Constructor/`ServeHTTP` selection mechanics may follow the existing package patt
 - No router/process/app registration and no public REST closure claim.
 - No other credential/Node CRUD, repository, schema, migration, codec or projection change.
 - No PM00 common refactor, immutable source rewrite, new shared DTO system or custom JSON presence framework.
-- No product/test code in this Reviewer PR; a future Worker owns the smallest focused handler implementation and tests.
-
-## Allowed paths and minimal verification
-
-This Reviewer delivery changes only:
-
-- `docs/catalog/active_function_ownership.csv`
-- `docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C02_F74.md`
-- `docs/core/STATUS.md`
-- `docs/pm/PM02/README.md`
-
-Required checks are limited to `git diff --check`, exact four-path audit, active ownership/call integrity and exact C02-F74 row/edges, immutable source diff/audit/hash integrity. No product tests, full/race/vet/security/build or unrelated gates.
-
 Fresh Reviewer results:
 
-- `git diff --check`: PASS; exact changed-path set is the four paths above.
+- `git diff --check`: PASS.
 - active calls: 647 rows / 647 unique edges / zero missing endpoints; C02-F74 direct callees exact and ordered as C04-F02/C02-F02/C02-F03, with no incoming active edge.
 - C02-F74 active row: PM02, exact optional path/body input, `CredentialView` output and unchanged direct calls: PASS.
 - immutable source audit: 22/22 PASS; source hash manifest: 23/23 OK; `docs/source/planning_v2.0/` diff against `origin/main`: empty.

@@ -14,7 +14,7 @@
 - `internal/controller/app/migrations_test.go`
 - 本 Worker note
 
-冻结依据：`docs/core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md:45-50,90`。Nodes provider 已合入为 version `2002` / name `create_nodes`。
+冻结依据：[Nodes 持久层合同](../../../core/REVIEW_2026-08-09_WAVE2_STAGE_C01_F06.md)。Nodes provider 已合入为 version `2002` / name `create_nodes`。
 
 严格 TDD：只在公开 seam 增补一个真实 composition 断言。先提交 RED，证明当前 `RunControllerMigrations` 未创建 `nodes` 且未记录 `2002/create_nodes`；停止并把 RED commit 与唯一 focused test 输出交 PM00 观察。收到 PM00 指令后，GREEN 只允许新增 Nodes import 与 credentials 后的一条 append，再运行同一条 focused test。
 

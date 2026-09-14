@@ -139,6 +139,6 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 
 - [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 保留稳定身份 provider 依据；[#1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 保留事务 ownership 裁决。普通 Get/List 直接读取 DB，外包 WithTx 不会使它们加入同一事务。
 - [PM06 C17-F02](../PM06/workers/c17-f02-stable-identities.md) 的投影 helper 保留为最初验证示例；真实生产 consumer 现为上述 PM17 PreviewService。
-- 待 Supervisor 协调 catalog owner：`docs/catalog/active_call_edges.csv` 的 C02-F27→C02-F02 是 bodyless GET 的错误 DecodeJSON 边；C20-F03→C09-F01 是尚无生产实现的旧 Relay 身份调用边，需结合 PM11 产品合同核对。相应 `FUNCTION_CONTRACTS.md` 的 C02-F02 caller 与 C02-F27/C09-F01/C20-F03 行需一并核对，PM04 不越权修改。
+- Catalog 调用关系由本轮 [#1297](https://github.com/wcyws/xui/issues/1297) 统一修正：删除 bodyless GET 的 C02-F27→C02-F02 错误边并同步反向 caller；Reviewer 对照 PRODUCT 身份合同及 CreateClient 源码确认删除旧 C20-F03→C09-F01 依赖，同步 CSV 与完整合同。保留 C20-F03 Function、点数及 C20-F01→C20-F03 规划关系，不补造未来 provider。
 
 2026-09-14 本领域整理全文覆盖 README 与上表全部 10 份 task，按相关性分批阅读并对照实际 provider/consumer 和合并 metadata；跨 PM 文档仅定向扫描，不算全文审查。删除旧 Session/启动/派遣指令、重复阶段日志和错误待实现状态，保留有效合同、Reference pin、固定提交与独有验证（包括当时 full-suite 环境限制）。本轮只检查文档链接、diff 和允许路径，不重跑产品测试。

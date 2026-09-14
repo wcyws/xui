@@ -1,6 +1,6 @@
 # 2026-09-12 独立最终文档复核
 
-本次核对当前文档与Git HEAD中的原产品spec有效行为，仅修改明确授权的PM00技术说明和三份旧core技术报告，删除一份失效启动报告；没有修改产品代码或运行产品测试。并发修订中的文件以本报告描述的检查点为准，不将待裁决的用户B跨周期归属和SSH首次信任本身列为缺陷。
+本次核对当前文档与Git HEAD中的原产品spec有效行为，仅修改明确授权的PM00技术说明和三份旧core技术报告，删除一份失效启动报告；没有修改产品代码或运行产品测试。
 
 ## 已解决
 
@@ -17,17 +17,14 @@
 
 确定发现的遗漏是原C21模块“业务证书私钥在节点生成”；主任务已接收并补入PRODUCT/PM12及相关函数职责，区别于Controller HTTPS的显式PEM来源和REALITY密钥中心生成。除此以外，本次按用户流程及重点字段核对未发现另一项确定的重要产品能力遗漏；这不是对所有历史实现细节逐字无损迁移的声明。
 
-## 当前目录需收口的确定问题
+## 补充复核证据
 
-1. N06-F03的`Result / debug`仍写“独立额度”，与PRODUCT取消入站第三层独立额度冲突。修CSV对应说明并重新生成函数合同；只保留节点限制继承和入站启停语义。
-2. 主任务已清理其余旧Stage报告的未来派发、候选、gates、Ready与PM kickoff，删除被新CredentialView合同覆盖的四份报告和过时Codex研究。本复核再读N02-F01与C05-F02 POST，发现批处理曾覆盖局部修改并删掉Close行为，现已恢复有效Close/cache边界并重新删除旧计数、固定基线和source维护指令；socket lock/stale/Close/error各具体子节仍完整。
-3. N08-F02旧报告已用`sudo -n cat`全文读取，确认包含旧Slot A/B/schema字段、全仓高次数测试Gate、旧node.id producer与Session额度阻塞。有效MetaReader/node.id/exact match/cause说明已有PM08现行Worker文档承接，已交主任务整删旧报告并清引用；不需要改文件权限。
-
-额外调用抽核指出N06-F01调用ApplyEnforcementPlan，而N08-F06/N09-F06又分别调用F01和F05；需由目录维护者明确评价和执行各一次的分工。N04-F04只列systemctl restart和runtime status，须与调用方重施加限制的职责吻合。两项为待核对的接口说明风险，不凭静态调用边直接认定运行时必然重复或循环。
+- 主任务已清理其余旧Stage报告的未来派发、候选、gates、Ready与PM kickoff，删除被新CredentialView合同覆盖的四份报告和过时Codex研究。本复核再读N02-F01与C05-F02 POST，发现批处理曾覆盖局部修改并删掉Close行为，现已恢复有效Close/cache边界并重新删除旧计数、固定基线和source维护指令；socket lock/stale/Close/error各具体子节仍完整。
+- N08-F02旧报告已用`sudo -n cat`全文读取，确认包含旧Slot A/B/schema字段、全仓高次数测试Gate、旧node.id producer与Session额度阻塞。有效MetaReader/node.id/exact match/cause说明已有PM08现行Worker文档承接。
 
 ## 验证边界
 
-本次执行定向文本/引用/合同核对及修改文件的`git diff --check`；未fresh核验远端PR状态，保留的SHA/PR只是证据定位，不称为当前OPEN/MERGED事实。以上确定问题交由主任务同轮收口后，本报告不再用于启动历史任务。
+本次执行定向文本/引用/合同核对及修改文件的`git diff --check`；未fresh核验远端PR状态，保留的SHA/PR只是证据定位，不称为当前OPEN/MERGED事实。
 
 ## 主任务最终收口核对
 

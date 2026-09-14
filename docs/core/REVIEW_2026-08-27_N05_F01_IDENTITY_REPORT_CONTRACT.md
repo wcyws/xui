@@ -1,32 +1,7 @@
 # N05-F01 identity、collector 与 report canonical Review
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
 - 日期：2026-08-27
-- Reviewer Session：`01a0421a-208b-7313-b30a-b297f6d2b794`
 - Fresh baseline：`origin/main@149f578291998b197a1f69523fe4fd946121e12f`
-- 范围：只冻结 N05-F01 `CollectTrafficOnce()` 的跨 PM identity、provider、写入与 report 合同；不实现产品代码，
-  不启动 Function/Worker，也不审批普通产品 PR。
-
-## 结论
-
-N05-F01 现在**不可启动**。既有 raw-stats、boot-id、delta、counter 和 usage-mode leaves 都已交付，但 fresh
-代码还缺三项真实 prerequisite：
-
-1. PM04 尚无产品代码；catalog 中的 `GlobalClient`、`NodeClientBinding`、`ClientRepo` 和 C09-F08
-   `ListNodeClients` 只是未实现合同。当前唯一真实 client typed seam 是 PM05 Neutral IR 的
-   `ir.GlobalClient.ID` / `ir.ClientRef.ClientID`，而 `Name`、`ClientRef.Email` 都明确只是 display 信息。
-2. PM10 `TrafficPolicyDocument` 与 N03-F24 目前只提供 `NodeUsageMode`，没有把 Xray user stat identity 显式
-   映射到 PM04 stable `client_id`。Node 不得依赖 Controller，因此 N05-F01 不能直接调用 PM04 repository，
-   也不能把 Xray `email`、完整 stat name 或 VLESS UUID/HY2 auth 当作数据库 `client_id`。
-3. N03-F12/N05-F04 当前把 `cycle_usage` 固定增加 `uplink+downlink`，无法持久化
-   `max_in_out`/`outbound_only` 的 node usage；且 active catalog 漏掉 N05-F01 对 N03-F10 baseline read 的
-   直接调用。先修正这两个 provider 合同，才能得到可重启、可重试且不丢失 node usage 的真实写链。
-
-不新增独立 Function ID。N03-F24 是唯一 node-local collection-policy read provider，但必须先从
-`CurrentNodeUsageMode(ctx)` 修正为返回同一份已验证的 typed collection policy；N05-F01 只消费该 PM10-owned
-node-local seam。PM04 C09-F08 仍是 Controller 侧 client identity provider，由 C23-F09 消费，不成为 Node 的
-runtime dependency。
 
 ## Canonical identity 合同
 
@@ -95,7 +70,7 @@ CollectTrafficOnce(ctx) (TrafficCollectReport, error)
    `bootChanged=true`；boot 变化或同 boot `currentRaw < lastRaw` 都令 `delta=currentRaw`，保留 XUI 历史累计。
    用户主动 cycle reset 不修改 raw baseline，后续仍按同一规则计算。
 7. node scope 使用本次全部 inbound raw/delta 与 outbound raw/delta 的各自总和，调 N05-F05 得到独立
-   `cycle_delta`。N03-F12/N05-F04 必须先修正为原子接受
+   `cycle_delta`。N03-F12/N05-F04 原子接受
    `scope + directional_delta + cycle_delta + current_raw + boot_id`：client/inbound/outbound 的
    `cycle_delta=uplink_delta+downlink_delta`；node 的 `cycle_delta=ComputeNodeUsage(...)`。不得把 node usage 塞进
    某个 directional total。
@@ -130,31 +105,13 @@ TrafficCollectReport {
 或 future metadata。N01-F03/N01-F06 只需要成功/error 与可记录的简短 report；N05-F07/N10-F04 后续 telemetry
 从持久化 counters 读取完整 snapshot，不复制 report 为第二份状态。
 
-## Prerequisites、Worker 与验证
+## 最小验证
 
-N05-F01 只有在以下产品 provider correction 全部合入并被真实调用链消费后可启动：
-
-1. PM04 实现 GlobalClient/Binding repository 与 C09-F08 typed read view，并明确 display/credential/stat identity
-   分离；PM05/PM06 最终 Xray JSON 使用同一 `xray_user_stat_identity`，in/out 使用与文档映射一致的 tag。
-2. C23-F09 生成含 mode 与三类 identity map 的完整 `TrafficPolicyDocument`；N08-F04→N03-F23 完整持久化，
-   N03-F24 单次返回 typed collection policy。
-3. N03-F12/N05-F04 correction 支持独立 `cycle_delta`；N05-F01→N03-F10 direct edge 已进入 active catalog。
-4. N04-F06、N04-F10、N05-F02/F03/F05 与修正后的 N03-F10/N03-F12/N03-F24/N05-F04 均在 fresh main 可用。
-
-完成上述 prerequisites 后，N05-F01 仍是一个 PM10-owned、5-point、单 Function Worker；允许产品路径只有
-`internal/node/traffic/**` 及其 PM10 task/current 文档。最小验证使用 typed fakes 证明 exact call count/order、
-policy/boot/query/baseline/write failure 停止点、首次 baseline、unknown identity ignore、boot change、same-boot
-reset、三种 node mode、deterministic partial write report，以及真实 N03-F10/N03-F12 repository-shaped integration。
-不得在本 Worker 顺带实现 scheduler、shutdown、quota/enforcement、policy apply/build、PM04 repository、
-compiler、telemetry、retry/fallback 或 Agent startup composition。
+验证 exact call count/order、policy/boot/query/baseline/write failure 停止点、首次 baseline、unknown identity ignore、boot change、same-boot reset、三种 node mode、deterministic partial write report，以及真实 N03-F10/N03-F12 repository-shaped integration。
 
 ## Fresh evidence 与 Reference
 
-- main code：PM05 `internal/xraymodel/ir/types.go` 明确 `ClientID/GlobalClient.ID` 是稳定 identity，`Email/Name`
-  仅 display；PM10 `stat_name.go` 返回 Xray name 中间 identity，`repository.go` 当前 hard-code cycle sum；PM04
-  产品目录/迁移不存在。
-- GitHub：PM10 tracking #715 OPEN；N05-F02 #716/#717（merge `32231e1`）、N05-F03 #722/#723
-  (`6c4161f`)、N04-F06 #734/#739 (`1083beb`)、N04-F10 #753/#754 (`297dc07`) fresh CLOSED/MERGED。
+- 已合入的依赖证据：N05-F02 #716/#717（merge `32231e1`）、N05-F03 #722/#723 (`6c4161f`)、N04-F06 #734/#739 (`1083beb`)、N04-F10 #753/#754 (`297dc07`)。
 - 官方 `XTLS/Xray-core`：`v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；精确读取
   `app/dispatcher/default.go`、`app/proxyman/inbound/always.go`、`app/proxyman/outbound/handler.go`、
   `app/stats/command/command.go`。采用 user counter 使用 `MemoryUser.Email`、in/out 使用 tag、QueryStats
@@ -163,16 +120,3 @@ compiler、telemetry、retry/fallback 或 Agent startup composition。
   `internal/database/model/node_client_traffic.go`、`client_global_traffic.go`、
   `internal/sub/service_orphaned_stats_test.go`。只观察其以 email 关联 traffic 的常见做法；因 XUI 有独立
   Global Client ID、多 Node binding 与 display 字段，拒绝复制 email-as-primary-identity 模型。
-- 未读取 `remnawave/panel` 产品文件：current 代码、官方 Xray 与 3x-ui focused evidence 已足够，本次不需要
-  用中心对象关系 Reference 扩大调查。
-
-## 跨授权路径交接
-
-本 Review 不修改 PM05/PM06/PM08 文档。Supervisor 后续启动相应 PM 时应把以下精确合同交给 owning PM：
-
-- PM05/PM06：`ir.GlobalClient.ID`、最终 Xray user `email` 与 inbound/outbound tags 必须产出上述 identity map；
-  display fields 不参与。
-- PM08：N08-F04 与 N03-F23 必须 apply/store 完整 typed document，而不是只保存 mode；Apply 仍不清零 usage。
-
-在这些 handoff 与 PM10 provider corrections 合入前，PM10 README/tracking 必须保持 N05-F01 blocked；文档或
-fake schema 本身不算 prerequisite 完成。
