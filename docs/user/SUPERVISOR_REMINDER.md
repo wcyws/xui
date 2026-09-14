@@ -4,7 +4,7 @@
 
 ## 当前工作
 
-第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)未完成。PM05/PM17/PM01已合并、最终返回并归档；Reviewer #1307已在原任务恢复并交付#1313，归档回收；PM00 #1310亦已恢复交付#1314并归档回收。继续PM06/07/09等领域补漏及PM00交来的三项catalog修订；优先复用适用原Role，后续文档集成在原总PR进行。继任已fresh接管并归档前任，按用户最新授权逐个恢复原链并核对实际工作质量，不重复创建；临时串行要求见本轮原文。剩余PM06/07/09及其他领域按实际范围推进，见[STATUS](../core/STATUS.md)。Supervisor可直接在共享 `/work/xui` 接续原文档分支，不需独立worktree。
+第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)未完成。PM05/PM17/PM01已合并、最终返回并归档；Reviewer #1307已在原任务恢复并交付#1313，归档回收；PM00 #1310亦已恢复交付#1314并归档回收。PM06/PM07补漏已提交本PR，继续PM09等领域、PM00三项catalog与Xboard报告修订；优先复用适用原Role，后续文档集成在原总PR进行。继任已fresh接管并归档前任，按用户最新授权逐个恢复原链并核对实际工作质量，不重复创建；临时串行要求见本轮原文。剩余PM06/07/09及其他领域按实际范围推进，见[STATUS](../core/STATUS.md)。Supervisor可直接在共享 `/work/xui` 接续原文档分支，不需独立worktree。
 
 ## 执行要点
 

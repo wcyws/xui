@@ -10,7 +10,7 @@
 
 PM00 [#1310](https://github.com/wcyws/xui/issues/1310)已由原任务恢复并交付[#1314](https://github.com/wcyws/xui/pull/1314)，39份原文全文复查、34份修订及[逐文件报告](../pm/PM00/DOCUMENT_REVIEW_1310.md)，90个本地链接/锚点与针对性验证通过。任务已归档、干净工作区回收。共享catalog三项配置字段、RegisterHandler返回值和Task List调用边仍待补齐，详见报告。
 
-用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
+用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06已补齐WireGuard neutral与renderer边界及三处旧指令；[报告](../pm/PM06/DOCUMENT_REPAIR_1303.md)记录README与13份task复读，另18份未重读。PM07已全文复核全部三份原文并整理tracking #7；[报告](../pm/PM07/DOCUMENT_REVIEW_1303.md)保留真实Apply缺口。两者已提交总PR，尚未随总PR合并。PM09持久Dashboard与polling状态仍待领域处理；其他领域只完成README初查，不能当作task全文清理。Xboard报告过期提问及PM00三项catalog发现交原Reviewer继续。
 
 Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 
