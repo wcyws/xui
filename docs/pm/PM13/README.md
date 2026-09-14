@@ -80,14 +80,6 @@
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 契约和 Debian/Linux 标准行为择优；记录 commit、文件及采用/不采用原因。
 
-## 建议起步
-
-1. `N11-F03` — `ListKernels()`
-2. `N11-F01` — `AptUpdate()`
-3. `C25-F01` — `GetSystemInfo(nodeID)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
-
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -99,14 +91,19 @@
 
 ## 当前领域合同（2026-09-12）
 
-- 系统操作通过既有Task/SSH/IPC返回真实阶段和结果；用户明确触发的危险操作保持目标明确，不因断连自动重复执行。
+- 已交付的内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；安装、升级、重启等写操作的 Task/IPC 链仍须分别实现并返回真实阶段和结果。用户明确触发的危险操作保持目标明确，不因断连自动重复执行。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
 
-本轮补齐运维与单配置/额度恢复接口责任，不宣称系统操作已实现或运行验收。
-
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；无未收口产品 Worker。
+- C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
+  [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
+  `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
+- 下游 [#1095](https://github.com/wcyws/xui/pull/1095) 已交付 C29-F13 只读内核列表页面；安装、升级、重启、
+  命令执行及其 Task/完整运维 UI 仍未闭合，不能把列表读取视为运维整链完成。
+- 当前仅沿 [#1303](https://github.com/wcyws/xui/issues/1303)/[#1304](https://github.com/wcyws/xui/pull/1304)
+  修正文档消费状态；既有验证证据见下列 task，本次未运行产品测试或恢复产品任务。
 
 ## 接口与任务证据
 
