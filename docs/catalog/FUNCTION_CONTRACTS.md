@@ -3415,20 +3415,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F01 — `GetOrCreateDraft(nodeID)`
+## C10-F01 — `GetOrCreateDraft(ctx context.Context, nodeID string) (drafts.DraftView,error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | service / 3 |
-| Responsibility | 返回当前 Draft。 |
-| Input | node_id |
-| Output | NodeDraft |
+| Responsibility | 返回当前中心持久Draft与PM04只读绑定/统计身份视图；NewGetService注入真实DraftGetter/NodeClientLister。 |
+| Input | 原node_id/context |
+| Output | DraftView{Draft drafts.Draft, NodeClients []clients.NodeClientView}；JSON draft/node_clients；Draft原实体/Document、身份顺序及字段原值保留。 |
 | Caller / actor | C02-F17;C08-F01;C08-F05;C10-F04;C27-F05 |
 | Calls | C01-F21;C09-F08 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 新节点生成默认 Draft |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | F21一次GetOrCreate后F08一次ListNodeClients；缺行只初始化version1未配置空态，不造Core/target/API/监听/用户。已有Draft不写；NodeClients不持久化、不含凭据、不形成第二份身份真相或编译快照。两个调用非原子，F08失败不回滚已提交初始化；不Save/编译/Push或改资格。 |
+| Result / debug | 失败零DraftView，保留provider错误/cause；F21失败不调F08；不回显配置或凭据。精确实现与验证见PM17 workers/c10-f01-get-or-create-draft.md / #1289。 |
+| Minimal verification | 真实migration/SQLite/F21/F08及其client repository，创建/重复读取/保存后reopen；最新绑定身份视图不改变持久Draft；最小错误及调用证据。 |
 
 
 ## C10-F02 — `PatchDraft(ctx context.Context, nodeID string, patch drafts.Patch) (drafts.Draft,error)`
