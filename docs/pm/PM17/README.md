@@ -84,7 +84,7 @@
 | Node/Config/Revision 关系 | `remnawave/panel` | 观察配置对象和版本关系 |
 | 编辑与 round-trip | `MHSanaei/3x-ui` | 字段编辑、Raw JSON 和预览 |
 
-只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+按 USER_REQUIREMENTS 的参考优先顺序，遇到实现细节先阅读适用 Reference 源码/模板，再结合 XUI 需求择优；仅在查证后仍存在具体产品取舍时上报。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
 ## 本轮交付
 
