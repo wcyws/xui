@@ -4,7 +4,7 @@
 
 ## 当前工作
 
-本次文档整理已完成，原始要求见[本次要求](../archive/2026-09-14_USER_DOCUMENT_CLEANUP_SYNC.md)。PM04/PM06领域清理与全局current/索引清理分别交付#1300/#1301/[#1302](https://github.com/wcyws/xui/pull/1302)，最终同步与生命周期回执见[#1297](https://github.com/wcyws/xui/issues/1297)。本次未派新产品任务；能力与真实依赖仍读[STATUS](../core/STATUS.md)，不用已删除交接恢复旧队列。
+第二轮文档修复已启动，按[#1303](https://github.com/wcyws/xui/issues/1303)处理已确认遗漏，优先PM05/PM17，再PM00及跨域通用规则。上轮#1300/#1301/#1302仅证明其实际范围交付，不能作为全仓内容清理完成的依据。每项发现须有修订和复核，未读范围与未处理项明确记录；不开发产品。当前能力与缺口仍读[STATUS](../core/STATUS.md)。
 
 ## 执行要点
 
