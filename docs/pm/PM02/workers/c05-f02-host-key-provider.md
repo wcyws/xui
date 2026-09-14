@@ -7,7 +7,7 @@
 - GitHub：PM tracking #38；Function-task #972；draft PR #973；唯一 branch
   `pm02/c05-f02-host-key-provider`。
 - source base：`6ec7104258479eb8aeb06cbc9e07a0694a73ec6b`。
-- Reference：无外部 pinned 项目；只以 current PRODUCT 合同和现有 C05-F01 mandatory `HostKeyVerifier` callback 为准。
+- Reference：原任务未记录外部 pinned 项目；PRODUCT 与 C05-F01 mandatory `HostKeyVerifier` callback 为接口依据。实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合冻结合同择优并记录来源；已有代码或合同不构成免读依据。
 
 ## 冻结合同
 
@@ -83,10 +83,8 @@ accept-all、memory-only、先接受后异步保存、fingerprint-only 和非原
 
 ## 启动、文档和冲突规则
 
-- 严格遵守 `docs/README.md` 唯一启动链。Worker 只读本 task、目标代码、#972/PR；历史证据：无。
-- fresh 核验独立 Session、模型 `gpt-5.6-luna/max`、Linux 用户 `wcyws`、`HOME=/home/wcyws`、
-  `CODEX_HOME=/home/wcyws/.codex`、filesystem unrestricted/approval disabled、实际 sudo/root、assigned cwd/worktree、
-  branch/base、GitHub `wcyws` auth、catalog/code 与 Issue/PR。
+- 按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
+- 模型、权限、实际 assigned cwd、当前用户自有配置认证与 fresh Git/GitHub 核验统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行，不从旧任务复制账号、目录或启动 gate。
 - Worker 维护本 task 的实现证据，清理自己引入的无效内容；不管理 #38、PM README 或 Zcode。
 - current/代码冲突不得猜测，立即按 Worker -> PM02 -> Supervisor 报告；不向用户请求审批。
 - 明确允许但尚未完成的技术债：只有后续 PM03 C05-F02 integration；无其他债或 fallback。

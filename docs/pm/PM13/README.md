@@ -112,4 +112,4 @@
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM13/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+[C25-F01 GetSystemInfo](workers/c25-f01-get-system-info.md)、[C25-F04 ListAvailableKernels](workers/C25-F04.md) 与 [C02-F50 HandleKernelList](workers/C02-F50.md) 保存现有 leaf/HTTP 接入证据，不表示安装、重启、Task/UI 运维整链完成。

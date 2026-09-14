@@ -90,7 +90,7 @@ Fresh commands:
 - Fresh 2026-08-31 checks passed: `go test -count=1 ./internal/controller/sshtransport`; `go test -race -count=1 ./internal/controller/sshtransport -run 'RunStream'`; `gofmt -l` on both implementation/test files; `git diff --check`.
 - Provider/consumer boundary remains `RunStream -> GetConnection -> persisted Node/Auth/HostKey providers -> authenticated pooled SSHConnection -> one new session`; no upper production consumer or out-of-scope Function was changed.
 
-Commit implementation and concise evidence to the existing unique branch, push the same PR, and report exact head, changed paths, results, provider/consumer boundary, and any conflict or current-document drift. Explicit allowed unfinished technical debt: none.
+Explicit allowed unfinished technical debt: none.
 
 ## Documentation and escalation
 

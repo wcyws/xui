@@ -8,7 +8,7 @@ Download failures use the safe `SSH_DOWNLOAD` family with fixed operation/event,
 
 ## Final evidence
 
-- Active gate: session/task `01a05a55-9820-73e3-8336-66c70520e88c`; `gpt-5.6-luna/max`; root/0; `HOME=/root`; `CODEX_HOME=/root/.codex`; unrestricted filesystem and approval `disabled/never`; independent worktree `/root/.codex/worktrees/e3c3/xui`; branch `pm03/c05-f07-download`; clean baseline `907a709eb00caef4bd899a88056d2e8841fd2541` descended from `origin/main@1c95317f36ec7989ffa09a942edea58c61142836`; GitHub active account `wcyws` using root auth.
+- 交付基线：`907a709eb00caef4bd899a88056d2e8841fd2541`，源自 `origin/main@1c95317f36ec7989ffa09a942edea58c61142836`；原分支 `pm03/c05-f07-download`。启动环境按现行 DELIVERY/GITHUB 核验。
 - Implementation commit: `34efd2d` (`feat(sshtransport): add pooled SFTP download`), pushed to the original branch for PR #1039.
 - Changed product paths: `internal/controller/sshtransport/download.go`, `internal/controller/sshtransport/download_test.go`.
 - Fixture/behavior: real SSH/SFTP fixture proves exact destination/content, truncation, distinct negative-control bytes and lengths, one SSH handshake for two downloads, and one SFTP session per call. Remote-open, local-open, copy partial, cancellation partial/cause, remote-close, provider passthrough, path-safety, and pooled-connection reuse are covered. The local-close error path is implemented.

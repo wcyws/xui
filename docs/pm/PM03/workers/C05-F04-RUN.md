@@ -74,8 +74,6 @@ Use the smallest proof set:
 - Fresh checks: `go test -count=1 ./internal/controller/sshtransport` and `go test -race -count=1 ./internal/controller/sshtransport` pass; `gofmt -l internal/controller/sshtransport/run.go internal/controller/sshtransport/run_test.go` is empty; `git diff --check` passes.
 - No upper production caller is connected by this Function. No approved unfinished technical debt.
 
-Commit the implementation and task evidence, push the unique branch, and open one PR linked to #980 and tracking #269. Report exact head, changed paths, fresh results, limitations, and any conflict/current-document drift to PM03. Worker does not read, manage, or wait for Zcode; report any candidate only as a short marker.
-
 ## Documentation responsibility
 
 Keep this file as the task's concise implementation evidence. Remove obsolete task state instead of appending a diary. Do not edit PM03 README; the PM owns tracking/current and the Issue/PR lifecycle. Historical documents are not required for this task.

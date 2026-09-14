@@ -46,7 +46,7 @@ Conflict keys：`path:internal/controller/sshtransport`、`shared:go.mod+go.sum`
 
 文档整理：本文件是本任务 current/证据位置；Ready handoff 前把证据自然收口到本文件，不追加无效流水。完全作废内容删除；没有需要另行归档的历史。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只读本任务文件、目标代码、Issue/PR 与上述 pinned Reference，不读取 PM route、PM README、Zcode 或历史。
+上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
 文档冲突：无；若发现 current/code/Issue 合同冲突，停止受影响实现并向 PM03 精确上报，不自行猜测产品行为。
 

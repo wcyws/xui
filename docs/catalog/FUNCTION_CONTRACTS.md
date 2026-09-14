@@ -1136,7 +1136,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
+| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F12;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
@@ -1229,11 +1229,11 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | transport / 3 |
-| Responsibility | Decode request, call Node service, encode response. |
-| Input | HTTP filter |
+| Responsibility | Bodyless GET /api/v1/nodes 调用 Node list service，输出七字段持久 Node summary；不解码 body 或读取 query。 |
+| Input | request context；无 body/filter/query |
 | Output | NodeSummary[] |
 | Caller / actor | C02-F01 |
-| Calls | C03-F05;C02-F02;C02-F03 |
+| Calls | C03-F05;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_LIST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -1313,9 +1313,9 @@
 | Input | node_id |
 | Output | SSHTestResult |
 | Caller / actor | C02-F01 |
-| Calls | C03-F06;C02-F02;C02-F03 |
+| Calls | C03-F06;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_NODE_TEST_SSH |
+| Result / debug | API_NODE_SSH_TEST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -2193,7 +2193,7 @@
 | Input | none |
 | Output | SSHCredentialView[] |
 | Caller / actor | C02-F01 |
-| Calls | C04-F09;C02-F02;C02-F03 |
+| Calls | C04-F09;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_CREDENTIAL_LIST；CredentialView包含id/name/type/updated_at，不回传秘密。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -2350,12 +2350,12 @@
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
 | Responsibility | Dashboard/Nodes 列表。 |
-| Input | filter/sort |
+| Input | context.Context、当前空 NodeFilter；filter/sort 扩展尚未实现 |
 | Output | []NodeSummary |
 | Caller / actor | C02-F08;C28-F02 |
 | Calls | C01-F10 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 状态来自最近 Snapshot |
+| Result / debug | 当前只投影七字段持久 Node 元数据并保持 repository ID 顺序；最近 Snapshot 状态展示是尚未接入的规划，不把缺少观测伪造成 online/ready。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -2369,7 +2369,7 @@
 | Input | node_id |
 | Output | SSHTestResult |
 | Caller / actor | C02-F13 |
-| Calls | C04-F04;C05-F01;C05-F04 |
+| Calls | C05-F04 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 显示 DNS、TCP、认证、命令阶段 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -2496,7 +2496,7 @@
 | Responsibility | 读取并解码认证材料；SSH signer由PM03构造。 |
 | Input | credential_id |
 | Output | SSHAuth |
-| Caller / actor | C03-F06;C05-F02 |
+| Caller / actor | C05-F02 |
 | Calls | C04-F07;C01-F58 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 不写日志明文 |
@@ -2592,7 +2592,7 @@
 | Responsibility | 首次连接自动记录SSH host key；后续变化由UI明确确认后才继续；按已记录信任建立连接，不启动keepalive。 |
 | Input | host/port/auth/timeout |
 | Output | SSHConnection |
-| Caller / actor | C03-F06;C05-F02 |
+| Caller / actor | C05-F02 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 分阶段错误 SSH_DNS/SSH_CONNECT/SSH_AUTH |

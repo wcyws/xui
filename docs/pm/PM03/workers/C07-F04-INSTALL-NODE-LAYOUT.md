@@ -75,8 +75,7 @@ concurrent-miss coalescing/output limits/truncation/fallback、C13-F06、C15-F03
 Worker 负责更新本文件的实现 commit、changed paths、fresh 验证和 remaining blocker；完全作废内容直接删除，
 不建立第二套 current。发现 current 冲突、超出 allowed paths 或需产品裁决时立即停止并只报 PM03，不自行猜测。
 
-Worker 从 `docs/README.md` 启动，按其 Worker route 只读本文件、目标代码与关联 Issue/PR；普通 Worker 不读取、
-管理或等待 Zcode，发现候选只向 PM03 返回短标记。明确允许但未完成技术债：无。
+按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。普通 Worker 不读取、管理或等待 Zcode，发现候选只向 PM03 返回短标记。明确允许但未完成技术债：无。
 
 ## 实现证据
 

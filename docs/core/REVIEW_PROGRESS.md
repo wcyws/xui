@@ -6,7 +6,7 @@
 
 [Reviewer #1307](https://github.com/wcyws/xui/issues/1307) 的[本批报告](REVIEW_2026-09-14_ROUND2.md)记录16份PM README全文、5份定向task全文及相关源码/catalog局部核对。修订14份README通用Reference规则（含追加授权PM13）、Task/Dashboard调用目录与Draft已装配状态；PM05/17修订已随main集成；PM01已由#1312修复且本批复核。PM00/07旧问题已修正；PM09及续批新发现交Supervisor协调owner。未展开的task、代码和catalog不计全文审查。以下2026-09-12覆盖是当时证据，不代表本次重读。
 
-[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)记录总任务 #1303 / PR #1304 上的三项 catalog 补漏、Xboard 现行裁决引用、通用规则清理，以及 PM09/11/12/13/14/15 的逐文件全文与其余未读清单；不把前批或目录扫描算作本批全文。
+[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)记录总任务 #1303 / PR #1304 上的三项 catalog 补漏、Xboard 现行裁决引用、通用规则清理，以及首批 PM09/11/12/13/14/15 的17份全文、本次 PM02/03/04 的56份全文（2300行）与剩余 PM08/10/16 的40份未读清单；不把前批或目录扫描算作本批全文。
 
 ## 授权与当前结果
 

@@ -76,7 +76,7 @@
 
 - PM02 提供 `CredentialRef` / `AuthMaterial`，PM03 不读取 Controller Repository 细节。
 - PM03 提供 `Dial/Run/Ping` interface，PM02 的连接测试直接消费。
-- 两个 PM 可从各自 Repository/transport 基础并行开始。
+- 两个 PM 按各自 Repository/transport 边界协作；并发和 Session 安排统一按 [DELIVERY](../../core/DELIVERY.md#全局并发规则)执行。
 
 ## Reference 提示
 

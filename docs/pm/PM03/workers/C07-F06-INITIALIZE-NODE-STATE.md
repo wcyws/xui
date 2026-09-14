@@ -130,7 +130,4 @@ Function.
   PM01's existing agent-unit/config boundary drift remains a separate
   complete-Bootstrap blocker.
 
-Follow `docs/README.md`'s unique startup chain, but as Worker use this file as
-the Role route/current. Historical lookup remains unnecessary unless current
-or code facts conflict; report any exact conflict to PM03 before reading one
-named historical object. Worker does not read, manage or wait for Zcode.
+启动与历史读取：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。 Worker does not read, manage or wait for Zcode.

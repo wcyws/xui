@@ -76,12 +76,9 @@ Active/完成能力，不堆积流水。
   live PR mergeability. No fifth PM00 path, product conflict, fallback or authorized debt was introduced。
 - Worker Session `01a054e9-0228-7522-b6ae-2c7311064b2c` completed its turn; PM owns merge and lifecycle cleanup。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链。Worker 不读取公共 PM 启动链或历史；本任务不需要历史。
+上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
-Active gate：Worker 第一条报告必须给出 session ID、`gpt-5.6-luna/max`、真实用户/uid、HOME/CODEX_HOME、
-unrestricted/approval disabled、`sudo -n id`、cwd/worktree、branch、HEAD/baseline、GitHub `wcyws` auth 和 clean
-status；不得进入或修改 `/work/xui` 或任何其他 Role worktree。启动失败时停止，不自行创建替代 Worker，
-不向用户求批，只报 PM。
+模型、权限、实际 assigned cwd、当前用户自有配置认证与 fresh Git/GitHub 核验统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行，不从旧任务复制账号、目录或启动 gate。
 
 文档冲突：无；若发现新产品冲突、current 漂移或路径授权不足，保持 blocked 并精确上报 PM，不自行猜测。
 

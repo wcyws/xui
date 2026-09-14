@@ -38,7 +38,7 @@
 
 需要保持的错误/日志行为：provider 与 Dial 原错误链不丢失；不得记录 auth material；`connect_count` 仅在成功 publish 后递增。不要新增无需求错误包装、防御层或 fallback。
 
-Reference 文件：无；当前仓库 provider、consumer、catalog 与冻结合同已经足够。
+Reference：原任务未记录独立外部源码研究。实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合冻结合同择优并记录来源；已有代码或合同不构成免读依据。
 
 完成后如何证明行为：
 
@@ -67,7 +67,7 @@ Branch / baseline：唯一分支 `pm03/c05-f02-connection-pool`，exact base `e4
 
 文档整理：本文件保存 Worker 当前合同与最终证据；发现完全作废内容可在本文件删除。PM README/tracking 由 PM 收口。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只读该入口、公共必读、本文、精确 catalog/代码与 live Issue/PR，不读取 Zcode、USER_DIALOGUE、archive 或 source。
+上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
 文档冲突：无；如发现 current/代码/Issue 冲突，精确报告路径、事实与影响给 PM03，不自行猜测或修改跨 ownership 内容。
 

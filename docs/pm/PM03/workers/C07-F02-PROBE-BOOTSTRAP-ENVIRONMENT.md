@@ -77,7 +77,7 @@ Conflict keys: `function:C07-F02`, `module:C07`, `path:internal/controller/boots
 
 ## Documentation and lifecycle
 
-Keep this file accurate as the Worker handoff and evidence record. Delete obsolete statements rather than appending conflicting lifecycle text. Historical material is read only when PM explicitly identifies one exact source. Worker does not read, manage, or wait for Zcode; report candidates only to PM. Report any current-document conflict to PM03 without inventing product behavior.
+Keep this file accurate as the Worker handoff and evidence record. Delete obsolete statements rather than appending conflicting lifecycle text. Startup and relevant historical lookup follow [the canonical entry](../../../README.md#唯一启动链). Worker does not read, manage, or wait for Zcode; report candidates only to PM. Report any current-document conflict to PM03 without inventing product behavior.
 
 ## Worker handoff evidence
 
