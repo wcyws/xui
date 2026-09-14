@@ -1,8 +1,8 @@
 # N06-F06 DisableVLESSClient — #1203
 
-[Function Issue](https://github.com/wcyws/xui/issues/1203) · [PM10 tracking](https://github.com/wcyws/xui/issues/715). Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`; PM `01a09936-0748-7d20-91fd-e366f6b84ff7`, assigned `/home/capi/.codex/worktrees/a878/xui`. Fresh branch baseline `914a6fd27463deacc187a09e58bda627d10c08c3`; unique branch `codex/pm10-n06-f06-1203`, [PR #1205](https://github.com/wcyws/xui/pull/1205). Worker independently reported capi UID 1002, own HOME/CODEX_HOME/gh wcyws, sudo UID 0 and verified Go1.27.1; clean branch at freeze before implementation. Worker `01a09938-0417-7ba0-ac53-6bde32750ce3`, assigned `/home/capi/.codex/worktrees/0e3d/xui`; formal list active, actual turn context `gpt-5.6-luna`/`max`, `danger-full-access`/approval `never`. Frozen task commit `333b1d9c`. PM hands the branch to Worker while detached; Worker commits/pushes and detaches for PM acceptance.
+[Function Issue](https://github.com/wcyws/xui/issues/1203) · [PM10 tracking](https://github.com/wcyws/xui/issues/715) · [PR #1205](https://github.com/wcyws/xui/pull/1205)。产品基线 `914a6fd27463deacc187a09e58bda627d10c08c3`；冻结 `333b1d9c`；交付分支 `codex/pm10-n06-f06-1203`。
 
-PM verified capi UID 1002, own HOME `/home/capi`, CODEX_HOME `/home/capi/.codex`, own config/auth/gh credentials (GitHub wcyws; no secrets exposed), actual `gpt-6-astra`/`medium`, `danger-full-access`/approval `never`, sudo UID 0, Go `/home/capi/.local/go1.27.1/bin/go` version go1.27.1. Worker must fresh verify its own model `gpt-5.6-luna`/`max`, user/environment/access and assigned worktree before implementation. Do not switch or modify shared `/work/xui` or another Role worktree.
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 ## Frozen interface and semantics
 
@@ -29,7 +29,7 @@ Worker may add only:
 - `internal/node/quota/disable_vless_client_test.go`
 - `internal/node/quota/disable_vless_client_integration_test.go`
 
-PM is this slice's sole documentation integrator: Worker returns exact evidence for this task and posts Function Issue/PR facts, without editing docs. PM maintains this task and `docs/pm/PM10/README.md`, only N06-F06 in `FUNCTION_CONTRACTS.md` and ownership CSV, and small reference_manifest evidence. No go.mod/go.sum or xray provider changes. Existing N06-F06→N04-F08 edge is correct and unchanged. Report cross-owner documentation needs precisely to PM; PM08 README/global status belong to owning Roles.
+本片产品交付的 PM 文档集成证据保留；后续 Worker 的文档责任按 [DELIVERY](../../../core/DELIVERY.md#文档与完成责任)执行，任务须显式指定可维护的证据路径，不沿用一律禁写文档的旧指令。 PM maintains this task and `docs/pm/PM10/README.md`, only N06-F06 in `FUNCTION_CONTRACTS.md` and ownership CSV, and small reference_manifest evidence. No go.mod/go.sum or xray provider changes. Existing N06-F06→N04-F08 edge is correct and unchanged. Report cross-owner documentation needs precisely to PM; PM08 README/global status belong to owning Roles.
 
 ## Actual Reference and minimal proof
 
@@ -37,13 +37,13 @@ PM read pinned official Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (v26.7.2
 
 Inherit provider authentication/wire evidence [PM08 #1200](https://github.com/wcyws/xui/pull/1200) and [fixed provider task](../../PM08/workers/n04-f08-remove-vless-user-1199.md), precisely received at [#715 comment](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710). Official binary `/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray`, SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`; verify before reuse. No need to repeat PM08 authentication matrix.
 
-Minimum consumer integration: isolated pinned Core with three VLESS inbounds and target/control identities; call N06-F06 through real N04-F08 for two explicit inbounds; inspect actual Core user lists before/after to prove both requested removals, retained control users and untouched third inbound. A short opt-in XRAY_BINARY test may inspect official `api inbounduser` JSON; it must call Go N06-F06 to remove. Focused local gRPC tests through the same concrete provider prove exact ordered request/context, failure/cancellation/cause preservation, and stop-after-error; no fake service success can replace real Core evidence. Use bounded local test startup/cleanup. PM independently runs `XRAY_BINARY=... /home/capi/.local/go1.27.1/bin/go test ./internal/node/quota -count=1 -v` at final head, reviews diff/paths and formatting. No systemd/production deployment claim.
+Minimum consumer integration: isolated pinned Core with three VLESS inbounds and target/control identities; call N06-F06 through real N04-F08 for two explicit inbounds; inspect actual Core user lists before/after to prove both requested removals, retained control users and untouched third inbound. A short opt-in XRAY_BINARY test may inspect official `api inbounduser` JSON; it must call Go N06-F06 to remove. Focused local gRPC tests through the same concrete provider prove exact ordered request/context, failure/cancellation/cause preservation, and stop-after-error; no fake service success can replace real Core evidence. Use bounded local test startup/cleanup. PM independently runs `XRAY_BINARY=... go test ./internal/node/quota -count=1 -v` at final head, reviews diff/paths and formatting. No systemd/production deployment claim.
 
 ## Documentation and lifecycle
 
 Unique startup chain: docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/task → scoped catalog/code; read DELIVERY/GITHUB. Only expand PM08 task, the linked receiver comment and Reviewer #41 comment 5651222086 if needed; no historical queues or Zcode. Worker reports interface, changed paths/dataflow, source provenance, exact commands/results, model/environment/baseline/commit/PR and limitations; PM integrates current/evidence and indexes only relevant history. Conflicts go Worker → PM → Supervisor; ordinary technical/environment choices stay local. No workaround; authorized undelivered scope is N06-F05/qualification/production composition/full restriction and Apply.
 
-Worker creates the only PR linked to #1203 and #715, commits/pushes, then detaches its clean assigned worktree and returns handoff. PM reviews/requests repairs on the same branch, independently accepts/merges, closes Issue, deletes remote task branch, archives Worker and reclaims clean Worker worktree/local branch. PM remains clean/detached for Supervisor archival. Final lifecycle URLs belong in tracking after merge.
+后续交付按上述 GITHUB 生命周期执行；本片固定验收与来源如下。
 
 ## Cross-owner handoff
 
@@ -53,10 +53,10 @@ After this PR merges, Supervisor/owning PM08 should refresh the stale “N06-F06
 
 PM independently reviewed Worker product commit `e7c32325` from freeze `333b1d9c`: exactly the three allowed product files, 33-line production implementation; no xray provider, go.mod/go.sum, policy/state/Agent edits or business deletion. Context/email/tags pass unchanged into concrete N04-F08, `%w` preserves the failed provider error, ordered first-error stop leaves prior successful removals in place. Empty targets fail before a provider call.
 
-Verified binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`, version Xray 26.7.28 / 5ca6f4b. PM ran independently in assigned a878 worktree:
+Verified binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`, version Xray 26.7.28 / 5ca6f4b. PM ran independently with Go 1.27.1:
 
 ```sh
-XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/quota -count=1 -timeout=30s -v
+XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray go test ./internal/node/quota -count=1 -timeout=30s -v
 ```
 
 PASS: pinned real Core before/after lists for three VLESS inbounds; target removed from both requested inbounds, control retained and third inbound unchanged. Four focused concrete-provider cases pass: exact ordered targets/email, first RPC failure with `errors.Is`/gRPC code and unattempted later target, in-flight cancellation, and empty-target rejection. Actual log `/home/capi/.codex/task-artifacts/xui-n06-f06-1203/pm-quota-tests.log`. Provider authentication behavior is inherited from PM08 #1200; this consumer does not repeat that matrix or claim systemd/production Agent/full restriction/Apply coverage. Catalog review confirms only N06-F06 changed and Function count is unchanged; direct call edge already existed and is preserved.

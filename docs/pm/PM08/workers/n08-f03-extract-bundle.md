@@ -1,7 +1,5 @@
 # PM08 Worker current: N08-F03 `ExtractBundle(path, staging)`
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 ## Task identity
 
 - Role: unique formal PM08 Worker; Function ID: N08-F03; points: 3.
@@ -9,19 +7,7 @@
 - Function Issue: [#786](https://github.com/wcyws/xui/issues/786).
 - Branch: `pm08/n08-f03-extract-bundle-786`.
 - Baseline: `91b52992d9da09790afeeda124f9488912b75854` (`origin/main`).
-- Product PR: created from this setup branch before implementation; Worker must keep the same branch/PR and make it Ready only after evidence is complete.
-
-## Startup intake and fresh verification (2026-08-26)
-
-- Worker Session: `01a039ba-1333-7992-be59-3103b82c1efb`; source PM08 Session: `01a039a4-6490-7f30-b28e-e0d7bd573959`; host: `remote-ssh-codex-managed:root`.
-- Role/model: unique formal PM08 Worker; delegated model `gpt-5.6-luna`, reasoning `max`; Worker does not read, manage,
-  or wait for Zcode and reports candidates only to PM.
-- Exact runtime identity: `uid=0(root) gid=0(root) groups=0(root)`; `HOME=/root`; `CODEX_HOME=/root/.codex`.
-- Permission profile: `danger-full-access`, approval policy `never`; root-level capability verified (`/etc/shadow` readable and `/etc` writable). Authentication/configuration remain the current user's own (`/root/.codex/config.toml` and `/root/.codex/auth.json`, values withheld).
-- Actual cwd/worktree: `/root/.codex/worktrees/d91c/xui`; setup was clean and detached at `73de243de2c651cbb791c1e94a227134dc9bac3e` (`docs(pm08): define N08-F03 Worker task`). After intake/fresh checks this worktree was attached to the existing local branch `pm08/n08-f03-extract-bundle-786`; no branch was created or renamed.
-- Branch evidence: local branch, `origin/pm08/n08-f03-extract-bundle-786`, and PR #787 HEAD all point to `73de243de2c651cbb791c1e94a227134dc9bac3e`; `origin/main` and the task baseline point to `91b52992d9da09790afeeda124f9488912b75854`. The target branch is not checked out by another listed worktree.
-- Fresh GitHub state: Issue #786 OPEN; PR #787 OPEN/Draft/MERGEABLE with the unique target branch; tracking Issue #41 OPEN. No second Issue, branch, or PR was created.
-- Intake result: the unique startup chain, listed Bundle/N08-F01/N08-F02 dependencies, active N08-F03 catalog row, and all files under `internal/contracts/bundle/**` and `internal/node/deploy/**` were read. No ownership, wire-format, staging-lifecycle, or failure-cleanup conflict was found. Next action is the first public-seam RED slice.
+- Product PR: [#787](https://github.com/wcyws/xui/pull/787).
 
 ## Goal and public seam
 
@@ -175,8 +161,7 @@ Do not turn baseline-unrelated failures into this Function's scope.
   #41 remains OPEN.
 - Merged-main focused `-count=100`, race, package/global vet, gofmt and diff-check pass. Full test retains only the same
   baseline root-only IPC permission-probe failure.
-- Worker Session `01a039ba-1333-7992-be59-3103b82c1efb` is archived. Clean assigned worktree
-  `/root/.codex/worktrees/d91c/xui` and local/remote `pm08/n08-f03-extract-bundle-786` branches are reclaimed.
+- Worker Session `01a039ba-1333-7992-be59-3103b82c1efb` is archived. Clean assigned worktree and local/remote `pm08/n08-f03-extract-bundle-786` branches are reclaimed.
 - No workaround, functional technical debt, adjacent Function, Zcode work or remaining blocker. N02-F09 remains the future
   sole caller and owns successful outer cleanup when its complete apply lifecycle is implemented.
 
@@ -186,11 +171,8 @@ N02-F09, N08-F04/F05..F08, Slot write/switch, Controller deployment, tar/zip, di
 contract changes, generalized extractors/registries, retries, multi-layer error recovery, unrelated validation/security work,
 or Zcode.
 
-## Role, environment, and conflicts
+## 文档与恢复
 
-Start from `docs/README.md` and its unique chain, then this Worker current and the explicitly listed dependency/history.
-Use only the Codex-created task's assigned cwd/worktree. Remain on the current Linux user's own `HOME=/root`,
-`CODEX_HOME=/root/.codex`, configuration, authentication and token; full access/root capability is required, but do not use
-another user as fallback. Stage current/evidence updates as work progresses, keep this file independently recoverable, and
-archive only relevant superseded material with the matching index update. Report ownership, Bundle format, staging lifecycle,
-failure cleanup or current conflicts immediately Worker -> PM08 -> Supervisor; do not invent a product contract.
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
+
+保留接口、独有验证与失败清理证据；失效内容直接删除，跨 ownership 问题报 PM08，不补造产品合同。

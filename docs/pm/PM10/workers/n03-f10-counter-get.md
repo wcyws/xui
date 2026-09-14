@@ -1,7 +1,5 @@
 # N03-F10 — CounterRepo.Get(scope)
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：实现 `N03-F10 CounterRepo.Get(scope)`，读取 exact Node-local traffic counter baseline。
 
 - 目标：从 caller-owned、已迁移的 Node state DB 读取一个 exact `(scope_type, scope_id)` row，并返回既有
@@ -14,12 +12,11 @@
 - 错误/日志：使用 catalog event `COUNTER_REPO_GET`；成功后 debug。not-found 必须使用既有
   `derrors.CodeNotFound` 并保留 `sql.ErrNoRows` cause；其他 dependency/read/return 失败保留底层 cause，
   不新增重试、多层包装或无需求校验。
-- Reference：无；active catalog、现有 counter schema 与 repository/error 风格足够。
+- Reference：实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际读适用源码、模板与调用流程，结合现行合同择优并记录来源；已有 provider/合同不构成免读依据。本次不新增外部研究声明。
 - 最小证明：SQLite 临时库测试 exact scope 与全部字段；not-found identity/cause；重开 DB 后仍可读取。
   运行 focused package/migration test、package vet、gofmt、diff/path check。
 - 数据流：exact TrafficScope → parameterized SQLite SELECT → full persisted TrafficCounter → future N05-F01 baseline。
-- GitHub：tracking #715；Function Issue #757；唯一 branch `pm10/n03-f10-counter-get-757`；唯一产品 PR 从该
-  branch 创建。
+- GitHub：tracking #715；Function Issue #757；唯一 branch `pm10/n03-f10-counter-get-757`；交付 PR #758。
 - 临时变通/技术债：无。
 - 不在本任务处理：N03-F11、N03-F12/N05-F04 raw+boot atomic writeback、N05-F01、policy reader、
   user→client/report、PM08 runtime、quota/enforcement、Agent wiring、schema/migration、Zcode。

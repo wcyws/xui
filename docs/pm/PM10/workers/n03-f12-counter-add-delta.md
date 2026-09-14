@@ -1,7 +1,5 @@
 # N03-F12 — CounterRepo.AddDelta
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：`N03-F12 CounterRepo.AddDelta(scope, delta)`
 
 目标：在 Node-local SQLite `state.db` 中按精确 `(scope_type, scope_id)` 唯一保存 traffic counter，并以单条原子写入累加 uplink/downlink delta；成功返回与已提交状态一致的 `TrafficCounter`。
@@ -42,9 +40,7 @@ GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function 
 
 文档整理：在本文件记录实现 head、验证和遗留项；无相关历史迁移。发现 current/catalog/source 冲突时列出精确路径、事实和影响，立即按 Worker → PM10 → Supervisor 上报，不自行改 shared contract 或猜测产品行为。
 
-上下文规则：从分配 cwd 的 `docs/README.md` 严格走唯一启动链，读取 Worker task/current、目标 code/migration 与 catalog 中 N03-F12/N05-F04 精确行；archive/source 只按本任务已经点名的 contract 片段使用。只在 Codex 实际分配的 cwd/worktree 工作，不得切换或修改共享 `/work/xui`。
-
-生命周期：正式 Worker Session `01a0324f-47b1-7691-8f5b-10441836fcbc`（`gpt-5.6-luna` / `max`）已归档；root 用户自己的环境、filesystem unrestricted、approval never 与 root 级权限已验收。clean allocated worktree `/root/.codex/worktrees/b194/xui`、本地/远端产品 branch 均已回收。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 实现 head：`2678909`（`feat(pm10): implement N03-F12 counter delta`）。实现路径为 `internal/node/state/counters/repository.go`、`internal/node/state/counters/repository_test.go`、`migrations/node/traffic/migrations.go`；使用显式 traffic migration 与单条 SQLite `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING`，保持 exact scope 唯一、total/cycle 原子累加、raw baseline/boot identity 不变，并返回同一 statement 的最终行。
 

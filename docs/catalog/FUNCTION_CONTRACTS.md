@@ -1232,7 +1232,7 @@
 | Responsibility | Bodyless GET /api/v1/nodes 调用 Node list service，输出七字段持久 Node summary；不解码 body 或读取 query。 |
 | Input | request context；无 body/filter/query |
 | Output | NodeSummary[] |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F02;C29-F13 |
 | Calls | C03-F05;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_LIST |
@@ -1856,7 +1856,7 @@
 | Responsibility | List kernels. |
 | Input | node_id |
 | Output | Kernel[] |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F13 |
 | Calls | C25-F04;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_KERNEL_LIST |
@@ -1984,7 +1984,7 @@
 | Responsibility | Return dashboard aggregate. |
 | Input | 无请求 body 或 range 参数 |
 | Output | DashboardSummary |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F01 |
 | Calls | C28-F01;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_DASHBOARD |
@@ -6225,7 +6225,7 @@
 | Input | API data |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | — |
+| Calls | C02-F58 |
 | State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
 | Result / debug | 加载错误按模块显示 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -6241,7 +6241,7 @@
 | Input | Node list |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | — |
+| Calls | C02-F08 |
 | State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
 | Result / debug | 不隐藏离线节点 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -6417,7 +6417,7 @@
 | Input | system ops |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | — |
+| Calls | C02-F08;C02-F50 |
 | State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
 | Result / debug | Web 控制 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -7647,7 +7647,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N05-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 从完整本地policy读取三模式之一；无缺失默认值。 |
+| Result / debug | 纯函数只按显式 mode/deltas 计算；完整本地 policy 属上层经 N03-F24 读取的职责，本函数不读存储，无缺失默认值。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

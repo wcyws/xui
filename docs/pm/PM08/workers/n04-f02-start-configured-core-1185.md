@@ -6,7 +6,7 @@
 
 2026-09-13，冻结实现基线 `dbf86a0153521779a337ad14f2f7e959e8ec54be`，含前置 #1188 / PR #1194 合并提交 `dfdac1a7092ad7753c5e8b229df9a089e27b5486`。N04-F02 实现提交为 `811e94532a4c912fdd734ca2db547fb94794fd81`，已通过 PM 独立验收，交付 [PR #1190](https://github.com/wcyws/xui/pull/1190)；最终 merge/Issue/分支与工作区回收事实记录于 tracking #41。
 
-PM `01a098df-4146-7210-92b1-d3ea9f00f187`；Worker `01a098f7-81be-72d2-9e64-a641edde41d9`；assigned `/home/capi/.codex/worktrees/71a8/xui`；唯一任务分支 `codex/pm08-n04-f02-1185`。PM 独立确认本 Worker 为 Luna/max、danger-full-access/never、正式列表独立可见；本地 fresh 核验 capi 自身 HOME/CODEX_HOME/config/auth/token、sudo、Go 1.27.1、Git/GH 通过。Worker 已自然 completed/idle，PM 归档并核验 archived 列表，无 Active Worker；PM assigned `/home/capi/.codex/worktrees/ea70/xui`。共享 `/work/xui` 只读，旧 PM/Worker 链不恢复。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 目标是启动调用方指定 binary 与唯一有效配置，复用 N04-F05 返回真实 RuntimeStatus。输入文件中的有效用户由上层按最新限制构造；本函数不生成资格、不执行 PM10 策略、不提交运行 revision。N07-F04/N08-F06、数据库确认 writer、下载/安装器及失败恢复均不在本任务实现范围。
 

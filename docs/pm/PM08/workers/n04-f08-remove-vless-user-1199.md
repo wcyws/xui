@@ -3,9 +3,10 @@
 ## Frozen task
 
 - Owner/integrating PM08; Function **only N04-F08**. [Issue #1199](https://github.com/wcyws/xui/issues/1199), [tracking #41](https://github.com/wcyws/xui/issues/41), [Reviewer decision](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086).
-- Supervisor `01a09913-773d-70f0-be5a-dd40a7e23fc1`; PM `01a0991a-20ca-7d72-b726-4887611ce0fa`, assigned `/home/capi/.codex/worktrees/6f49/xui`. Worker ID/cwd and startup evidence are recorded below after creation.
-- Initial/reviewer-observed product baseline is `45333d46fba84ad1b3307121c017ae4b855380d9`; the unique implementation branch `codex/pm08-n04-f08-1199` was actually created from `cb2ab109a6e982956a8b99a750d41ae169ab5614`, the parent of frozen task commit `4097201b7d20ee59f3678e9f142e17531ee901e2`. One PR only. PM hands this branch to Worker after freezing; PM stays detached during Worker edits. Worker commits/pushes then detaches at handoff; PM resumes same branch for independent acceptance/integration.
-- PM verified capi own `/home/capi` and `/home/capi/.codex`, capi-owned config/auth and own gh credentials (`wcyws`), actual session `gpt-6-astra`/`medium`, `danger-full-access`/approval `never`, `sudo -n id` UID 0, `/home/capi/.local/go1.27.1/bin/go version` go1.27.1. Worker must independently verify its current Linux user's own environment, model `gpt-5.6-luna`/`max`, permissions and assigned cwd without exposing secrets or borrowing another user's environment.
+
+交付基线：观察 `45333d46fba84ad1b3307121c017ae4b855380d9`；实际分支父提交 `cb2ab109a6e982956a8b99a750d41ae169ab5614`，冻结 `4097201b7d20ee59f3678e9f142e17531ee901e2`。
+
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 ## Interface and boundary
 
@@ -39,18 +40,6 @@ Minimum proof: official pinned Xray temporary local process enabling HandlerServ
 
 Unique startup chain: docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/task → relevant code/catalog; read DELIVERY/GITHUB. Only expand the linked Reviewer comment for task history. Maintain this task's interface, reference, commands/results, exact Worker/model/environment/baseline/commit/PR and limits. Report cross-owner documentation needs to PM; no invented product decisions. No separate historical report is needed while evidence is still consumed. Worker updates Function Issue/PR; PM maintains tracking/current and later archives Worker/reclaims clean worktree. Conflicts: Worker → PM → Supervisor; ordinary technical/environment decisions remain local. Workaround/debt: none.
 
-## Execution evidence
-
-### Worker startup verification (2026-09-13)
-
-- Worker Session: `01a0991c-24d0-75c1-9853-3579eddab91e` (formal Session, active); source PM Session: `01a0991a-20ca-7d72-b726-4887611ce0fa`.
-- Model/reasoning: `gpt-5.6-luna` / `max` (fresh Role turn-context verification).
-- Linux environment: user `capi` (UID 1002), own `HOME=/home/capi`, own `CODEX_HOME=/home/capi/.codex`; no other user environment used.
-- Access: `danger-full-access`, approval `never`; `sudo -n` succeeds and root UID is 0.
-- Toolchain: `/home/capi/.local/go1.27.1/bin/go version` reports `go1.27.1 linux/amd64`.
-- GitHub/Role: authenticated GitHub user `wcyws`; assigned Worker cwd is `/home/capi/.codex/worktrees/5759/xui`.
-- Git: fresh `git fetch --prune origin`; initial/reviewer-observed product baseline `45333d46fba84ad1b3307121c017ae4b855380d9`; actual branch-creation parent and current shared `origin/main` `cb2ab109a6e982956a8b99a750d41ae169ab5614`; unique branch `codex/pm08-n04-f08-1199` at frozen task commit `4097201b7d20ee59f3678e9f142e17531ee901e2`. The branch parent is `git show 4097201b^` = `cb2ab109`; no global document changes are made by this Worker.
-
 ## Implementation and verification (2026-09-13)
 
 - `UserProvider` dials the explicit endpoint with the same local insecure gRPC style as `StatsProvider`, sends one `HandlerService.AlterInbound` request containing the official full-name `RemoveUserOperation`, and wraps each actual dial/encode/RPC cause with `%w`. There is no pre-query, CLI removal, retry, restart, fallback, or production caller.
@@ -59,24 +48,23 @@ Unique startup chain: docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE ind
 - The opt-in integration test starts that official binary locally with `HandlerService`, an API inbound, and two explicit VLESS users. Before removal, both users complete a loopback TCP echo payload round-trip. The test removes only the target through the Go provider, checks the official `api inbounduser` list, proves a fresh target authentication/round-trip fails without reaching the loopback destination, and proves the control user's fresh round-trip still returns the exact payload. Unknown tag and unknown email calls preserve and log the exact Core causes `app/proxyman/command: failed to get handler: missing-inbound > app/proxyman/inbound: handler not found: missing-inbound` and `proxy/vless: User missing-user@example.test not found.`; assertions also require a non-nil unwrap, both wrapped/unwrapped `codes.Unknown`, and the exact cause text. Seam tests cover exact wire fields, an RPC status cause, `%w` preservation, and context cancellation.
 - Pinned Xray's default Freedom rules block private targets, so the test-only `direct` outbound has an explicit `finalRules` allow for TCP `127.0.0.0/8`; this is required solely for the local echo proof and does not alter the production provider. The process cleanup kills Xray, waits for `Wait` to finish, then reads captured logs.
 
-Reproducible minimum commands:
+Reproducible minimum commands (Go 1.27.1):
 
 ```text
-/home/capi/.local/go1.27.1/bin/go test ./internal/node/xray -run 'TestUserProviderRemoveVLESSUser|TestRemoveVLESSUserAgainstPinnedXray' -count=1 -v
-XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/xray -run '^TestRemoveVLESSUserAgainstPinnedXray$' -count=1 -v
+go test ./internal/node/xray -run 'TestUserProviderRemoveVLESSUser|TestRemoveVLESSUserAgainstPinnedXray' -count=1 -v
+XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray go test ./internal/node/xray -run '^TestRemoveVLESSUserAgainstPinnedXray$' -count=1 -v
 ```
 
 Focused seam and pinned-Core runs passed on this Worker. The opt-in Core run printed the pinned version and the two actual unknown-operation causes above. No systemd or production node deployment was used. This feature removes an authentication user only; it does not promise established connections are disconnected, does not close the all-user restriction/quota/Apply chain, and does not implement N06-F06.
 
 Worker implementation commits are `b48ef93a` (provider, protocol surface, seam/integration tests, and initial evidence) and `b3bd0bef` (exact Core-cause assertions, no-destination target proof, cleanup signal, and baseline clarification). The single PR is [#1200](https://github.com/wcyws/xui/pull/1200), linked to [#1199](https://github.com/wcyws/xui/issues/1199) and [tracking #41](https://github.com/wcyws/xui/issues/41); it was pushed from `codex/pm08-n04-f08-1199` at `b3bd0bef` before this task-record handoff update. PM independently reruns the final branch head and owns acceptance/merge. Worker handoff commit `e54792ed60fbed718a6cb2a53d7dec62023cbbad` was pushed and independently confirmed clean/detached in `5759/xui`; PM resumed the same implementation branch. No merge or branch deletion was performed by Worker.
 
-
 ## PM independent acceptance and consumer handoff
 
 PM independently reviewed final Worker head `e54792ed` and ran the complete xray package with the official binary at product commit `b3bd0bef`; `git diff b3bd0bef..e54792ed -- internal/node/xray` is empty. Command:
 
 ```text
-XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/xray/... -count=1 -v
+XRAY_BINARY=/home/capi/.codex/task-artifacts/xui-n04-f08-1199/xray go test ./internal/node/xray/... -count=1 -v
 ```
 
 PASS (including the real Core test, two-user data flow, missing tag/user exact cause and cancellation); gofmt and diff checks passed. Actual log is `/home/capi/.codex/task-artifacts/xui-n04-f08-1199/pm-xray-tests-final.log`; durable [PM acceptance](https://github.com/wcyws/xui/pull/1200#issuecomment-5651335873) records the command and observed causes. Eight product files plus this Worker task were the entire Worker delta from freeze. PM's later commit only integrates authorized documentation; no product behavior was changed after acceptance.

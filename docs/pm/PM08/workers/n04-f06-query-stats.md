@@ -1,7 +1,5 @@
 # N04-F06 — QueryStats(pattern, reset)
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 ## Current task
 
 - Function: `N04-F06`
@@ -62,39 +60,11 @@ Xray Reference `command.proto`, `command.pb.go`, and `command_grpc.pb.go` into a
 - Agent startup/config composition or sing-box/future Core adapters.
 - Claiming a complete traffic collector or user-reachable traffic workflow.
 
-## Role, environment, and conflict rules
+## 文档与恢复
 
-Start only through `docs/README.md`: current user requirements -> dialogue index -> archive index -> Worker route in this file -> target code/Git/GitHub facts. Work only in the cwd/worktree actually assigned by the Codex task creation flow; never switch shared `/work/xui` to this branch. Shared `/work/xui` may be checked read-only for fresh `main` facts unless it is the assigned cwd.
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
-The Worker must use its current Linux user's own `HOME`, Codex home, configuration, authentication, and token; verify root-level capability, full filesystem access, approval policy, model/reasoning, assigned cwd/worktree, branch, baseline, and GitHub state before implementation. Do not expose credential values.
-
-Maintain this task current at startup, implementation-ready/PR-ready, and handback. Archive only content that becomes weakly related or superseded, and update an index only when a real migration occurs. Document conflicts instead of inventing behavior. Conflict chain: Worker -> PM08 -> Supervisor -> user for product decisions. The Worker does not manage PM tracking or merge/close/reclaim lifecycle.
-
-## Startup status
-
-- Worker Session/task: `01a03210-1dc0-7171-aba2-f0db5953cc65`; archived after merge. Its clean worktree
-  `/root/.codex/worktrees/3208/xui` was reclaimed.
-- Model/reasoning: `gpt-5.6-luna` / `max`.
-- Linux environment: user `root` (UID 0), `HOME=/root`, `CODEX_HOME=/root/.codex`; the user's
-  `config.toml` and `auth.json` are present, with no credential values read or recorded.
-- Access: root-level system capability, filesystem unrestricted/full access, approval `never`; Worker does not read,
-  manage, or wait for Zcode and reports candidates only to PM.
-- Assigned cwd/worktree: `/root/.codex/worktrees/3208/xui`.
-- Git: branch `pm08/n04-f06-query-stats-734`, upstream
-  `origin/pm08/n04-f06-query-stats-734`, startup HEAD
-  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`; baseline
-  `origin/main@e669bb9b86590141dfee851af5af90658237579d` is an ancestor.
-- Startup gate: the first fresh check was RED because this assigned worktree was detached while the
-  existing unique local/remote branch was unoccupied; work stopped before implementation. PM08 confirmed
-  no other worktree occupied the branch and attached this same worktree to it without creating a second
-  Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
-  ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Accepted implementation: commits `00d4db1` (product implementation), `8ad7019` (current evidence),
-  `a5e1f20` (PR/current link), `8ea4f2d` (both reset forwarding proof), and `6386ce2` (accepted current evidence)
-  implement the real QueryStats gRPC client/service boundary and focused proof; product PR #739 is merged.
-- Document conflict: none.
-- Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
-  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
+维护本任务的接口和独有验证；失效内容直接删除，跨 ownership 问题报 PM08。
 
 ## Dependency decision
 
@@ -155,8 +125,6 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - Final PR head after acceptance current sync: `3aff2ffa3c226296740060371dbf38d4ddb1139b`.
 - Product merge: PR #739 -> `main` at `1083beb9786406b8e63a55d0717af282b7a62faf`.
 - Function Issue #734: CLOSED; PM08 tracking #41: OPEN.
-- Worker Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65`: archived.
-- Worker worktree `/root/.codex/worktrees/3208/xui`: clean before removal and reclaimed.
 - Product branch `pm08/n04-f06-query-stats-734`: remote and local refs deleted after merge ancestry verification.
 - Downstream handoff: PM10/N05-F01 may consume `NewStatsProvider(endpoint)` and
   `QueryStats(ctx, pattern, reset)` for raw Xray name/value records. N05-F01 still separately waits for

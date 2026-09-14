@@ -29,15 +29,13 @@ Catalog 共修改10个 Function 行的相关字段，删除2条假边、增加1�
 
 以下位置基于上述阅读基线，不是另一套派遣指令；由 Supervisor 协调 owner 在各自文档任务修正，使用前核对当前行号和是否已被并行清理。
 
-| Owner | 精确位置 | 证据与所需修订 |
-|---|---|---|
-| PM09 | `workers/dashboard-summary-read-contract-625.md:9`、`README.md:151` | 仍称真实 provider/read model 须实现及 offline 是未来输入。真实 PersistedSummaryReader 已处理 offline，`cmd/xpanel-controller/main.go:65`构造 Node/Snapshot repositories 并注入。区分已存在的 read model/HTTP 与尚未闭合的 polling，删除假缺口。 |
+本批原 PM09 待办已由 `5f39de74` 修正；本次定向核实实际修订和装配，见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md#已解决-owner-问题的复核)。
 
 原 PM01 N00-F03 消费说明问题已由 [#1312](https://github.com/wcyws/xui/pull/1312) 修正：恢复后逐字核对 README 与 task，均已说明 #1190 及真实 binder/start/进程核对。该项不再列为剩余问题；本 PR 相对最新 main 仅改变 PM01 通用 Reference 一行。PM00 两项已由 [#1314](https://github.com/wcyws/xui/pull/1314) 修正，PM07 后续依赖与旧 Slot 说明也已整理；恢复时实际核对对应任务正文与 PM07 README 相关段，见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
-PM09 的 provider/read-model 与 polling 混写问题仍待 owner 处理；续批已全文读该目录 README 和6份任务，并对照实际 command、reader 与 startup，精确定位见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
+PM09 的 provider/read-model 与 polling 混写、Task List与单运行collector旧说明已清理；后续范围与精确证据见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
-PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读文字，未完整核对 writer/provider，不判定已解决。PM08/10 README 中的旧 Session 流水已定位，但本批未展开其全部 task 或 Role lifecycle，不用一个时刻的活动状态推定完成或失败。其他领域 task 与未展开源码仍为后续按相关性复核范围。PM01 新增 agent.health 目标差距说明已保留；本批未重验该运行行为，未改动 catalog/API 产品目标。
+PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读文字，未完整核对 writer/provider，不判定已解决。PM08/10/16 的40份正文已由续批实际全文复核，通用指令已修、领域待办交owner；本报告原始阅读范围不随续批冒增。未展开源码仍按相关性复核。PM01 新增 agent.health 目标差距说明已保留；本批未重验该运行行为，未改动 catalog/API 产品目标。
 
 ## 验证与索引交接
 

@@ -32,17 +32,17 @@ PM 冻结前及正式 Worker 实现前各自实际读取固定 commit `e7ef35740
 
 ## 启动、实现与当前证据
 
-遵守 docs/README.md 唯一启动链；Worker route 为本文件。历史默认不展开，仅本任务涉及的已发布 migration 与 Reference 源码按需读取。冲突 Worker→PM08→Supervisor；普通环境问题自行解决。只在创建流程分配的 assigned worktree 工作，不操作共享 /work/xui；Reference 路径仅只读。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
-正式 Worker/session `01a098c8-d2f0-78d1-bfaa-1371d889f076`，PM `01a098c6-64a8-7bb0-8271-9c35d129b354`；assigned cwd `/home/capi/.codex/worktrees/92b6/xui`，Git branch `codex/pm08-running-state-1182`，启动 HEAD 与 origin 同为 `c68b2fbb05c0b9e0533d9088dee907bcb3b87e04`。运行核验：`gpt-5.6-luna/max`、`danger-full-access`、approval `never`；用户 `capi`，`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，config/auth 仅核验 `/home/capi/.codex/config.toml` 与 `auth.json` 存在且为 600 未读取内容；`sudo -n -l` 为 `capi NOPASSWD: ALL`；`/home/capi/.local/go1.27.1/bin/go version` 为 `go1.27.1 linux/amd64`。仅使用自身用户环境。
+实现冻结：`c68b2fbb05c0b9e0533d9088dee907bcb3b87e04`，沿用上述唯一交付分支。
 
 实现证据：`migrations/node/slots/migrations.go` 保留 v4 SQL/身份并追加最短 v6 `CREATE running_config → INSERT active metadata as unknown → DROP core_slots` 事务链；未修改 `migrate.go`。`internal/node/state/slots/` 提供显式 RunningConfig DTO、Get/Upsert、同事务读取当前状态与写前持久状态校验；`internal/node/slots/service.go`、`internal/node/ipc/deployment/slot_list_handler.go`、`internal/node/metrics/slot_snapshot.go` 分别闭合 service、`runtime.status` registry/handler、PM09 collector。未实现 Apply/Core 启动、PM10 或生产 composition。
 
-验证证据：`git diff --check` 通过；仅运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./migrations/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/slots ./internal/node/ipc/deployment ./internal/node/metrics`，六个受影响包全部 PASS。测试覆盖 fresh 空值、历史 active v6 未核实迁移、v4/v5 数据保留与 v6 失败回滚、非法 source+requested/status 原行不变且重开可读、Upsert confirmed/failed 语义、同 SQLite 重开后的 service/registry/PM09 collector 一致，以及 closed DB 的真实 registry 错误。提交/推送后由 PM 独立验收、处理已有 Draft PR #1184 与生命周期收口。
+验证证据：`git diff --check` 通过；使用 Go 1.27.1 运行 `go test -count=1 ./migrations/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/slots ./internal/node/ipc/deployment ./internal/node/metrics`，六个受影响包全部 PASS。测试覆盖 fresh 空值、历史 active v6 未核实迁移、v4/v5 数据保留与 v6 失败回滚、非法 source+requested/status 原行不变且重开可读、Upsert confirmed/failed 语义、同 SQLite 重开后的 service/registry/PM09 collector 一致，以及 closed DB 的真实 registry 错误。提交/推送后由 PM 独立验收、处理已有 Draft PR #1184 与生命周期收口。
 
 ## PM 独立验收与交付
 
-产品实现 `24c4ef8e90181cec8363a6cea7f9810626141071`，去除重复封装/校验 `c52d9038d7062870e9fc6f1c1bc87cf218bd724c`。PM 在自身 assigned `/home/capi/.codex/worktrees/e08c/xui` 核对精确 diff/允许路径、真实调用与数据流，并独立通过上述六包 `-count=1`；后续仅 repository 最小清理，再独立跑该包通过。gofmt 与 diff-check 通过。v4 三段已发布 SQL 逐项字节比对不变，v1-v3/v5 与 `migrate.go` 无改动。PM01 原有测试函数全部保留，仅更新直接合同断言并追加本片回滚证明。
+产品实现 `24c4ef8e90181cec8363a6cea7f9810626141071`，去除重复封装/校验 `c52d9038d7062870e9fc6f1c1bc87cf218bd724c`。PM 核对精确 diff/允许路径、真实调用与数据流，并独立通过上述六包 `-count=1`；后续仅 repository 最小清理，再独立跑该包通过。gofmt 与 diff-check 通过。v4 三段已发布 SQL 逐项字节比对不变，v1-v3/v5 与 `migrate.go` 无改动。PM01 原有测试函数全部保留，仅更新直接合同断言并追加本片回滚证明。
 
 预检中的 source 写入后不可读、失败 metadata 静默替换及 PM01 测试过宽改写已在同一 Worker/分支修正；无剩余功能 finding。最终代码路径仅 Issue 允许的 11 个实现/测试文件。active_call_edges 已逐项核对，仍为 N02-F10→N07-F01→N03-F07 及 N10-F03→N07-F01；未来 N07-F08/N08-F07→N03-F08 不表示已有 writer，图无需增加或删除边。catalog 只更新相关五 ID 合同，永久 ownership 不变。
 

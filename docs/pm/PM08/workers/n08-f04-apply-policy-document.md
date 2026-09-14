@@ -1,7 +1,5 @@
 # N08-F04 — full TrafficPolicyDocument apply correction
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：在 PM10 full typed contract 合入后，修正 PM08 旧 mode-only fixture/build failure，并证明从 PM07 Bundle
 opaque TrafficPolicy JSON 到 Node singleton current policy 的完整文档应用。
 
@@ -50,35 +48,19 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
 
 ## 启动与冲突规则
 
-- 唯一启动链：`docs/README.md` → USER_REQUIREMENTS → USER_DIALOGUE 索引 → archive 索引 → Worker task
-  route（本文件）→ fresh Role/Git/GitHub/catalog/代码事实。按需再读 PM08 README、core/DELIVERY、core/GITHUB。
 - 本任务需要精确展开：active N08-F04/N03-F23/N02-F09 catalog 与 call edges、PM10 typed contract/store、
   PM07 opaque `TrafficPolicy()`、现有 `internal/node/deploy/**`；旧 source 仅用于确认已被 active catalog 替代的
   `N03-F03` 历史线索。Worker 不读取、恢复、管理或等待 Zcode，候选只报 PM。
 - current 缺失、合同/ownership 冲突或实现需要越权修改时立即停止，按 Worker → PM08 → Supervisor 上报
   exact path、影响和待裁决项，不自行补造产品含义。
-- 正式 Worker 必须只使用系统为其实际分配的 cwd/worktree；不得 cd 或切换共享 `/work/xui` 到产品 branch。
-  共享 `/work/xui` 仅作 fresh read-only main 核验。保留当前 Linux 用户自己的 HOME、Codex HOME、配置、
-  认证和 token，并核验完全访问/root 级权限能力。
+
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 ## 当前状态
 
 - fresh correction baseline：`origin/main@3f48f0ef3ecc9148d0cece6aea05b4594e10a5cc`；PM10 full-policy #821
   merge 已在 main。旧 #779 production seam 仍存在；baseline `go test -count=1 ./internal/node/deploy`
   在 `apply_policy_test.go` 的含 slice typed struct 直接比较处 build fail，且未证明完整文档。
-- Worker startup 已 materialize：本 Session `01a04923-f417-7862-8eba-f2c6c0a121bb`，正式 Worker，
-  `gpt-5.6-luna` / `max`；root saved project/host，当前 root 用户自己的 `HOME=/root`、
-  `CODEX_HOME=/root/.codex`、配置与 GitHub auth；完全访问，filesystem unrestricted/danger-full-access，
-  sandbox disabled，approval never。assigned cwd/worktree 为
-  `/root/.codex/worktrees/dcae/xui`，未进入 PM 或其他 worktree。
-- 启动时该 cwd 曾 detached 于 setup head `77cea776026b637ada0c55614db2976bc0abb134`，因为目标分支
-  当时暂由 PM assigned worktree `/root/.codex/worktrees/6050/xui` checkout；PM 明确释放后，本 Session
-  仅在 assigned cwd 执行 `git switch pm08/n08-f04-full-policy-correction-778`，现已 materialize/attach：
-  branch 与 upstream 同名、HEAD/setup head 均为 `77cea776026b637ada0c55614db2976bc0abb134`，worktree
-  clean 后开始修改。该 detached → attach 是同一 Worker 启动状态，不是第二 Worker 或新分支。
-- Fresh Git/GitHub：`origin=https://github.com/wcyws/xui.git`，`origin/main` 仍为上述 baseline；Issue #778
-  为 OPEN（用户要求的 REOPENED），tracking #41 为 OPEN，目标 branch 与 Issue/PM 记录一致，目标 branch
-  尚无产品 PR。`gh auth status` 使用当前 root 环境的 wcyws auth；未读取、恢复或管理 Zcode。
 - Fresh active catalog/call edges：N08-F04 仅消费 PM10 N03-F23，N02-F09 调用 N08-F04；N05-F01、C23-F09
   仍为 PM10-owned adjacent functions，均未纳入本修改。实际代码确认 production 链为 Bundle opaque
   `TrafficPolicy()` → PM10 strict `UnmarshalJSON` → 显式 `Validate()` → 单次
@@ -126,6 +108,5 @@ UI、商业计费、retry、fallback、新抽象层、共享合同修改、其�
   `4b77fb4eeb4e9eef4aa52e30d2d06b95141d03fd`。
 - Function Issue #778 CLOSED；唯一产品 PR #824 MERGED。PM 独立 fixed-head review 与 focused ×100、race ×20、
   PM10 contract/store/deploy、affected vet、`go build ./...`、gofmt/diff/path checks 全部 PASS。
-- 正式 Worker Session `01a04923-f417-7862-8eba-f2c6c0a121bb` 已归档；clean assigned worktree
-  `/root/.codex/worktrees/dcae/xui`、本地/远端产品 branch 已回收。无 blocker、workaround 或 functional debt。
+- 正式 Worker Session `01a04923-f417-7862-8eba-f2c6c0a121bb` 已归档；clean assigned worktree、本地/远端产品 branch 已回收。无 blocker、workaround 或 functional debt。
 - tracking #41 保持 OPEN。N02-F09/C23-F09/N05-F01 与其余明确范围外工作均未启动；PM08 当前无 Active Worker。

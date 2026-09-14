@@ -2,7 +2,7 @@
 
 本批基线 `82bb9b110dc19ff56ace8b3efc79c11817cc4a06`；沿用 [#1303](https://github.com/wcyws/xui/issues/1303)、[PR #1304](https://github.com/wcyws/xui/pull/1304)、`codex/docs-repair-1303`，领域 [tracking #805](https://github.com/wcyws/xui/issues/805)。只修改 `docs/pm/PM09/**`，没有产品实现或测试运行；报告入口见 [README](README.md)。
 
-正式 PM09 任务 `01a09f95-0cb4-7943-b19a-9e2350fa79dc`；assigned cwd `/home/capi/.codex/worktrees/617e/xui`。运行记录确认 `gpt-6-astra/medium`、`danger-full-access/never`；capi 使用自身 HOME/CODEX_HOME/config/auth，GH 身份 wcyws，sudo 可用，未输出凭据。初始 detached HEAD 干净且与总 PR 远端基线一致；未创建 Worker、subagent 或其他任务。提交推送回执见 #1303/#805；总 PR 合并与全局收口由 Supervisor 完成，assigned worktree 保留。
+已核验正式 Role、当前用户自有环境、所需权限与 Git/GitHub 基线；未创建 Worker 或其他任务。提交推送回执见 #1303/#805；总 PR 合并与全局收口由 Supervisor 完成。
 
 ## 逐文件结果
 

@@ -42,11 +42,11 @@
 
 不处理：内核安装、系统升级、重启、命令执行、轮询、retry、cache、后端或 catalog/core、依赖升级、无关测试/安全/覆盖率。明确允许但尚未完成的技术债：无。
 
-## Worker 启动与上报
+## 文档与恢复
 
-唯一启动链：`docs/README.md → docs/user/USER_REQUIREMENTS.md → docs/core/DELIVERY.md → docs/core/GITHUB.md → 本文件`。普通 Worker 不读取、管理或等待 Zcode；发现候选只向 PM 返回短标记。历史：无，除非为解决明确冲突再精确读取。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
-Worker 启动后 fresh 核验 task/session ID、`gpt-5.6-luna`/`max`、当前 Linux 用户自己的 HOME/CODEX_HOME/认证、权限、独立 cwd/worktree、branch/baseline、GitHub 身份、Issue/PR、实际代码；不得进入或修改其他 Role worktree。承担本 task、允许路径内实现与文档证据整理责任；current 缺失/冲突/歧义不得自行猜测，按 Worker → PM 上报。Ready handoff 返回 Function ID、exact commit/PR、changed paths、验证结果、调用/数据链、遗留项；PM 是唯一控制者。
+维护允许路径内的接口与证据；跨 owner 冲突给 PM 精确定位，不补造业务语义。
 
 ## Worker 证据（2026-09-06）
 

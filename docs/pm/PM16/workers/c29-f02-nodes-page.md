@@ -1,8 +1,6 @@
 # C29-F02 — NodesPage persisted-node-list consumer
 
 - 状态：PM accepted / merge-ready。
-- 正式 task/session：`01a05501-f455-7113-875b-32dc9d6dbb2e`（host `remote-ssh-codex-managed:wcyws`，独立可见、可恢复；`gpt-5.6-luna` / `max`）。
-- Active gate（fresh）：`USER=wcyws`、`uid=1001`、`HOME=/home/wcyws`、`CODEX_HOME=/home/wcyws/.codex`；cwd 为本 worktree；branch `pm16/c29-f02-nodes-page`；HEAD `e7d8d35553742772c75a5051d5e71b029178ff50`，包含源基线 `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4`；filesystem unrestricted、approval disabled；sudo/root 能力与 GitHub wcyws auth 已核验。
 - PM / tracking / Worker Issue：PM16 / [#5](https://github.com/wcyws/xui/issues/5) / [#1008](https://github.com/wcyws/xui/issues/1008)
 - branch / base / target：`pm16/c29-f02-nodes-page` / `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4` / `main`
 
@@ -60,7 +58,7 @@
 
 文档整理：Ready handoff 前把本文件和 PM16 README 更新为准确 current/证据；无追溯价值的旧文字直接修正，不创建额外计划文档。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只读本 task、目标代码和关联 Issue/PR，不递归读取 docs，历史对象无。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 文档冲突：catalog 的状态语义与当前持久 DTO 漂移已由 frozen contract 裁决为“不筛除任何持久行”，本任务不改 catalog、不发明状态；其他冲突立即报 PM。
 

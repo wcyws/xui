@@ -1,7 +1,5 @@
 # N03-F12 / N05-F04 — Atomic raw and boot baseline correction
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：修正 `N03-F12 CounterRepo.AddDelta` 与 `N05-F04 ApplyCounterDelta` 的同一 cohesive seam，使一次成功 collection 的 directional delta、新 raw uplink/downlink baseline 与 Xray boot identity 原子提交。
 
 包含 Function IDs：N03-F12、N05-F04。Function Issue #759；PM tracking #715；唯一 branch `pm10/n03-f12-n05-f04-raw-boot-759`；只允许一个产品 PR。
@@ -18,7 +16,7 @@
 
 不在本任务：N03-F10、N05-F01、policy reader、user→client/report contract、PM08 provider、scheduler/Agent runtime、quota/enforcement、Controller/UI、shared migration wiring。
 
-启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，读取 USER_REQUIREMENTS、USER_DIALOGUE index、archive index、Worker route，再读本文件、PM10 README、live #715/#759、DELIVERY/GITHUB、active N03-F12/N05-F04/N05-F01 catalog/call edges 与真实代码。archive/source 只作线索，不恢复动态结论；Worker 不读取、管理或等待 Zcode，候选只报 PM。只使用系统实际分配 cwd/worktree，不得切换或修改共享 `/work/xui`。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 ## Final evidence
 

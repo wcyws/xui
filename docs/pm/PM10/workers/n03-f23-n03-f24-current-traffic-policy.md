@@ -1,7 +1,5 @@
 # N03-F23 / N03-F24 — Current Node TrafficPolicy
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：在一个 PM10-owned deep module 内实现 shared typed TrafficPolicy contract、Node-local singleton current-policy 原子替换与 typed mode reader。
 
 包含 Function IDs：N03-F23 `ReplaceCurrentTrafficPolicy(ctx, policy)`、N03-F24 `CurrentNodeUsageMode(ctx)`。Function Issue #768；PM tracking #715；唯一 branch `pm10/n03-f23-n03-f24-current-policy-768`；只允许一个产品 PR。
@@ -20,7 +18,7 @@
 
 不在本任务：N08-F04、C23-F01/C23-F09、C19-F01、N02-F09、identity/report seam、N05-F01、scheduler/Agent runtime、quota/enforcement、Controller/UI，以及任何商业计费、余额、订单、价格、套餐或支付语义。三值只表示节点流量用量计算/计量模式。
 
-启动链：从系统实际分配 cwd 的 `docs/README.md` 唯一链开始，完整读取 USER_REQUIREMENTS、USER_DIALOGUE 索引、archive 索引、Worker route、本文件、PM10 README、live #715/#768、DELIVERY/GITHUB、active N03-F23/N03-F24/N05-F01/N08-F04 catalog/call edges 与实际 state/migration/code。archive/source 只作线索，不恢复动态结论；Worker 不读取、管理或等待 Zcode，候选只报 PM。只使用实际分配 cwd/worktree，不切换或修改共享 `/work/xui`。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 ## Compatibility report
 
@@ -44,14 +42,13 @@ The repository never writes `traffic_counters`; missing rows return the generic 
 ## Ready handoff current (post-acceptance repair)
 
 - Fixed-head re-review target: `82f04308af3062cf8ace473ef317a16020cd3c57...e42ae33`. Standards self-review: PASS with no hard finding; the explicit allowlist covers the two mechanical counter test-helper updates, with no counter behavior/schema/assertion change. Spec self-review: PASS; canonical `Definitions()` now creates v2 `traffic_counters` then v3 `current_traffic_policy`, and the second migration seam is gone.
-- Auxiliary review window was bounded to two 30-second waits; both reviewers remained running without returning evidence and were interrupted. No further reviewer was created; equivalent same-fixed-head Standards/Spec evidence was completed locally.
 - Migration compatibility impact: canonical `Definitions()` changes from one to two ordered entries. Both existing PM10 counter consumers now apply the full list; all counter schema and behavior assertions remain unchanged. No production caller/API signature change was found in the fresh caller enumeration.
 - Startup head: `f43aaf3dee60d7d4c13fd4e6616a92381a249c4c`; implementation base/fixed point: `82f04308af3062cf8ace473ef317a16020cd3c57`; repaired implementation head: `e42ae33e36ce8a6ca0093ac7471d58e9c997922d`; Worker final pushed head: `a4e6e9990e13e8c1d30f79aa6ddd7cadb1d45b7f`. Worker detached-head fetch, non-force push, remote equality, and clean-worktree verification passed; PM acceptance then reran the focused tests/vet and diff checks before opening #769.
 
 ## Final lifecycle closeout
 
 - Function Issue #768 is CLOSED and product PR #769 is MERGED at exact merge commit `19306d965bd0b081d223e5daa7cab4d55a245e5a`; merged-main focused test/vet passed.
-- Formal Worker Session `01a0333a-5e82-7302-af9f-6152147fb4a5` is archived. Its clean worktree `/root/.codex/worktrees/4d3c/xui`, local product branch, and remote product branch were removed after merge.
+- Formal Worker Session `01a0333a-5e82-7302-af9f-6152147fb4a5` is archived. Its cleanassigned worktree, local product branch, and remote product branch were removed after merge.
 - PM tracking #715 remains open for the remaining PM10 domain. The next dependency is the stable user-to-client/report seam; N08-F04 and N05-F01 remain explicit future consumers and are not claimed complete here.
 
 文档责任：启动、关键节点和 Ready handoff 时按相关性整理本文件，保留可恢复的合同、状态、证据、阻塞、依赖与下一步；只有真实相关内容转历史时才向 PM 交接精确 archive/index 位置，不只追加。冲突按 Worker → PM10 → Supervisor 上报具体路径、影响与待裁决项，不自行补造产品含义。

@@ -1,7 +1,5 @@
 # N03-F23/N03-F24 — full collection policy contract and persistence correction
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：把 PM10-owned `TrafficPolicyDocument` collection contract 与 N03-F23/N03-F24 singleton store/read 从
 既有 mode-only v3 修正为完整 typed policy；这是同一不可拆 persistence seam，不新增 Function ID/points。
 
@@ -50,14 +48,9 @@ affected race/vet、gofmt、diff 和严格 path checks。
 PM08 路径。
 
 GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function correction Issue
-[#820](https://github.com/wcyws/xui/issues/820)；唯一 branch `pm10/n03-f23-n03-f24-full-policy-820`；PR 待 Worker
-实现后由 PM 创建和管理。
+[#820](https://github.com/wcyws/xui/issues/820)；唯一 branch `pm10/n03-f23-n03-f24-full-policy-820`；交付 PR #821。
 
-基线与 lifecycle：fresh `origin/main@70cfc9a2039af11c29735f7760650b2fdc477287`；replacement formal Worker Session
-`01a048d2-373a-7ac3-a137-1d917b5cef92`，`gpt-5.6-luna`/`max`，root saved project/host、完全访问/root own
-environment，Codex allocated cwd `/root/.codex/worktrees/6e98/xui`；clean startup
-`1c9cb20f1d7b6400fbd7faf7040da224bd6f6882`，同一 branch/任务链继续。前 Worker
-`01a04808-9829-7a01-a356-d04751b7473f` 已由 PM 归档；未读取其 worktree 或未提交内容作为事实。
+产品基线：`70cfc9a2039af11c29735f7760650b2fdc477287`；实现冻结 `1c9cb20f1d7b6400fbd7faf7040da224bd6f6882`。
 
 当前实现与验证：implementation commit `6ea99cd0d9c569f9fe8bd1ff977a1c44cca4f0c1`。
 
@@ -83,11 +76,9 @@ counter/cycle 行为修改。
 文档整理：本文件保存 task current/证据，PM10 README 保存 Active Worker、验收、PR/merge 和下游交接；只有
 真实迁移历史时才更新 archive/index。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链；精确读取
-`docs/core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md`；fresh 核验 #715/#820、active catalog 的
-N03-F23/N03-F24/N08-F04/N05-F01 与直接 edges、相关代码和 #817/#818/#819 production migration composition。
-共享 `/work/xui` 只读；只在 Codex 创建流程分配的 cwd/worktree 工作；不得跨 Linux 用户 fallback；Worker
-不读取、管理或等待 Zcode，候选只报 PM。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
+
+合同入口：[PRODUCT](../../../core/PRODUCT.md#两层流量与限制)、active N03-F23/N03-F24 与本任务实际 typed contract；原已删除 Review 不再作为启动依赖。
 
 文档冲突：无。发现新的 product/canonical 冲突时停止受影响实现并报 PM，不自行猜测。
 
@@ -100,8 +91,7 @@ N03-F23/N03-F24/N08-F04/N05-F01 与直接 edges、相关代码和 #817/#818/#819
 - Function Issue #820 CLOSED；唯一产品 PR #821 MERGED。PM 在 merged product head 独立复跑 focused
   test/race/vet、`go build ./...`、gofmt/diff/path checks，并核对 atomic replace、single read、v3 upgrade 与
   counter/cycle preservation，结果 PASS。
-- replacement Worker `01a048d2-373a-7ac3-a137-1d917b5cef92` 已归档；clean worktree
-  `/root/.codex/worktrees/6e98/xui`、本地/远端产品 branch 已回收。原外部中断 Worker 保持归档，其 worktree
+- replacement Worker `01a048d2-373a-7ac3-a137-1d917b5cef92` 已归档；cleanassigned worktree、本地/远端产品 branch 已回收。原外部中断 Worker 保持归档，其 worktree
   未作为实现来源读取或清理。
 - #715 保持 OPEN；N05-F01 仍等待 PM04 stable identity、compiler-applied identity/tag maps 与未来
   C23-F09→N08-F04 完整 apply consumer，不能因本 provider correction 单独声明 blocker 已解除。

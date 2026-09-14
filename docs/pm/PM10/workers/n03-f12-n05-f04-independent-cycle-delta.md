@@ -1,7 +1,5 @@
 # N03-F12 / N05-F04 — Independent cycle delta correction
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：只修正 N03-F12/N05-F04 的同一 cohesive seam，使 directional lifetime delta 与独立 `cycle_delta`
 在现有 raw/boot 原子写回中一起提交。
 
@@ -50,31 +48,15 @@ enforcement、Controller/UI、Agent startup、其他 Function、Zcode；不得�
 验证结果、错误/数据流证据、遗留项和 Ready handoff；不创建/关闭 Issue、不开 PR、不合并、不回收 branch/
 worktree/Session，这些由 PM10 完成。
 
-## 启动与事实规则
+## 文档与恢复
 
-从 Codex 实际分配 cwd 的 `docs/README.md` 唯一启动链开始；按 Worker 入口读取 current 要求/索引、本文件、
-PM10 README、DELIVERY/GITHUB、canonical
-`docs/core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md` 中 independent-cycle-delta 精确段、live
-#715/#813、active catalog 的 N03-F12/N05-F04/N05-F01 与精确 call edges，以及允许路径真实代码。archive/
-source/旧 task/旧 PM 状态只作线索；不得读取、恢复或管理 Zcode。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
-只在系统分配给本 Session 的 cwd/worktree 工作；不得 `cd`、切分支、进入其他 Role worktree、修改共享
-`/work/xui` 或跨 Linux 用户 fallback。必须使用 root saved project/host、当前 root 用户自己的 HOME、
-Codex HOME、配置、认证和 token。启动后先向 PM10 返回：exact Session ID、模型/reasoning、用户/HOME、
-cwd/worktree、filesystem/sandbox、approval、Git baseline/branch 状态、token/auth 可用性与 focused baseline；
-未核验完全访问或任一硬条件不满足则停止。
+合同入口：[PRODUCT 计量模式](../../../core/PRODUCT.md#node-usage-计量模式)及 active N03-F12/N05-F04；原已删除 Review 不再作为启动依赖。
 
 ## 当前 lifecycle
 
 - PM baseline：`origin/main@4930c253a9bfb3862eb48438055270e1aabcb803`。
-- PM10 Session：`01a045ee-a92a-7c11-a7a5-31406f58af3d`，`gpt-5.6-sol` / `medium`，root saved
-  project/host，allocated worktree `/root/.codex/worktrees/0613/xui`。
-- Worker：`01a045f3-94a7-7ff3-b30f-81ff97eaac5d`，`gpt-5.6-luna` / `max`，root 用户自己的
-  HOME/CODEX_HOME/GitHub auth，filesystem unrestricted、approval never，分配 cwd/worktree
-  `/root/.codex/worktrees/c0ac/xui`，detached clean startup HEAD
-  `16d37883e9fbd870e79aa32d7aebbe3f37f65c7b`。
-- Worker 已完成实现与 focused 验证；本地保持系统分配的 detached HEAD，不切换分支；唯一远端任务分支
-  `origin/pm10/n03-f12-n05-f04-independent-cycle-delta-813` 已显式推送并与实现 head 相等。
 - PR：唯一产品 PR [#814](https://github.com/wcyws/xui/pull/814) 已由 PM10 验收并合并。
 
 ## Implementation / Ready handoff

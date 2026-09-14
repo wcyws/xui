@@ -36,20 +36,21 @@ PM 维护 `docs/pm/PM08/README.md` 与 catalog 中 N07-F03 的精确说明。禁
 
 使用现有真实 N04-F01，无注入 mock tester；测试可用临时可执行进程 fixture 控制真实进程输出和退出码。证明成功、配置拒绝 exit 23、缺失 binary 启动失败的完整结果与 cause、本次标识及准确 binary/config argv 传递。测试中候选/有效配置与策略保持原样；不新增状态库测试工程。执行：
 
-`PATH=/home/capi/.local/go1.27.1/bin:$PATH go test ./internal/node/deploy ./internal/node/xray`
+Go 1.27.1：`go test ./internal/node/deploy ./internal/node/xray`
 
 同时检查新增 Go 文件 gofmt 与 `git diff --check`。记录实际修改链路、提交、验证及无越界结论。一个实现分支/PR；PM 审阅、合并、Issue 与 Worker/分支/worktree 收口。未授权变通/技术债：无。
 
 ## 文档与上下文责任
 
-按 `docs/README.md` 唯一启动链进入本任务，读取自己目标代码、#1173、PM08 README及 DELIVERY/GITHUB 必要规则。不展开历史；无需新 Reference，既有 provider 是直接接口依据。Worker 在本文件保留有效接口与验证证据，整理过时任务状态；跨 owner 索引/合同缺口给 PM 精确交接，不改全局 canonical。文档冲突按 Worker→PM→Supervisor 上报，不自行补造业务合同。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
+
+实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际读适用源码、模板与调用流程，结合现行合同择优并记录来源；已有 provider/合同不构成免读依据。本次不新增外部研究声明。
+
+维护本任务证据，跨 owner 文档需求报 PM08。
 
 ## 执行证据
 
-Worker Session `01a09895-6e04-7eb2-9cf0-914888a72d6f` 已在当前 capi 自身分配工作树启动，运行时核验为
-`gpt-5.6-luna` / `max`、`danger-full-access`、approval `never`；初始 detached HEAD 为基线
-`949124c7016fdb3bf3b236a801ffdf133675a53d`，随后按 PM 授权 checkout 唯一分支
-`codex/pm08-n07-f03-1173`，分支起点为冻结提交 `ad184a3e92829fd36efbd956e21ccd139503519b`。
+实现冻结：`ad184a3e92829fd36efbd956e21ccd139503519b`。
 
 实际修改链路仅新增：
 
@@ -61,7 +62,7 @@ Worker Session `01a09895-6e04-7eb2-9cf0-914888a72d6f` 已在当前 capi 自身�
 
 最小验证已通过：
 
-`PATH=/home/capi/.local/go1.27.1/bin:$PATH go test ./internal/node/deploy ./internal/node/xray`
+Go 1.27.1：`go test ./internal/node/deploy ./internal/node/xray`
 
 并通过新增 Go 文件 gofmt 与 `git diff --check`；当前无 workaround、技术债、业务状态修改或越界代码。
 
@@ -72,4 +73,4 @@ PM 已独立审阅并运行两个目标包测试通过，确认真实 N04-F01 �
 
 PM 已同步 `FUNCTION_CONTRACTS.md` 与 `active_function_ownership.csv` 的 N07-F03 精确接口及 deploy 文件路径，原 catalog 路径冲突已解决；Function数量/调用边/永久ownership不变。Supervisor两文件current补丁由PM原样纳入同一PR。
 
-Worker已在自身 `/home/capi/.codex/worktrees/d1c3/xui` clean detach，提交 `f097a4de58037f480764d9d853890fa1866f173e`；Worker正式任务completed后由PM归档；PM接管同一分支进行产品PR收口。合并及Session/worktree/分支回收的动态实况见 [tracking #41](https://github.com/wcyws/xui/issues/41)。本任务保留接口与验证证据，不作为新Worker执行入口。
+Worker已在自身 assigned worktree clean detach，提交 `f097a4de58037f480764d9d853890fa1866f173e`；Worker正式任务completed后由PM归档；PM接管同一分支进行产品PR收口。合并及Session/worktree/分支回收的动态实况见 [tracking #41](https://github.com/wcyws/xui/issues/41)。本任务保留接口与验证证据，不作为新Worker执行入口。

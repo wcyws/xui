@@ -36,21 +36,13 @@ Worker 不修改 PM16 README 或 tracking Issue；这些由 PM16 owning。
 - 所有 Go/backend、C02-F76 provider、schema/migration、Reference 源码、其他 Role worktree
 - Dashboard/Deployments 产品语义、无需求抽象/配置/兜底/分页/派生字段
 
-## Startup and fresh gate
+## 文档与恢复
 
-Worker 从 `docs/README.md` 开始，完整读取 `docs/user/USER_REQUIREMENTS.md`、
-`docs/core/DELIVERY.md`、`docs/core/GITHUB.md`，然后完整读取本文件作为唯一 Worker current。普通 Worker
-不读取、管理或等待 Zcode，发现合格候选只向 PM16 返回短标记。历史默认不读；仅本 current 明确不足或
-冲突时按入口精确路由一份证据。
-
-实现前向 PM16 返回 fresh gate：task/session ID、模型/reasoning、runtime、真实用户/uid/HOME/CODEX_HOME/
-root capability、filesystem/approval、cwd/独立 worktree、branch/clean、HEAD/base/origin/main、GitHub账号，
-以及 Issue/PR/branch/code/catalog/path conflict。必须 fetch，以本任务 branch 中记录的 fresh origin/main 基线
-核验；若 drift 或存在第二 Worker/Issue/PR/branch，保全现场并先报 PM16。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 ## Evidence and documentation responsibility
 
-- Worker 是唯一正式实现者，固定 `gpt-5.6-luna/max`；PM16 是唯一联系人和验收者。
+- PM16 管理实现者与验收；模型按上述 DELIVERY。
 - 修改本文件记录实际 changed paths、RED→GREEN、typecheck/build/focused test、调用/数据流、commit/PR、
   遗留（无则写无）。同一事实只在 owning canonical 展开；完全作废内容删除；Git/Issue/PR 可恢复的普通
   生命周期不复制成历史。

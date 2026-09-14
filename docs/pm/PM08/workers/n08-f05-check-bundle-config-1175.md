@@ -31,17 +31,15 @@ var ErrBundleCoreUnsupported = errors.New("bundle core type is unsupported")
 
 ## 启动与文档责任
 
-遵循 docs/README.md 唯一启动链；Worker route/current 就是本文件。只定向展开 `docs/core/REVIEW_2026-09-13_APPLY_CONTRACT.md` 与需要的 provider 接口，不读全历史。原 N07-F03 #1173 / PR #1174 已合并，不恢复旧任务。
+相关证据按需定向展开 `docs/core/REVIEW_2026-09-13_APPLY_CONTRACT.md` 与需要的 provider 接口，不读全历史。原 N07-F03 #1173 / PR #1174 已合并，不恢复旧任务。
 
-使用 capi 自身 HOME/CODEX_HOME/配置/认证，正式 Luna/max、完全访问/never，sudo 可用。在创建流程实际 assigned 的干净 worktree 工作；fresh 查询 Session/model/权限/Git/GitHub，仅由 PM 授权后接管上方唯一分支，禁止切换或清理共享 /work/xui 或其他 Role 工作区。PM Session `01a098aa-3324-75a3-940e-78f672e19cf0`。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 维护本文件内必要接口和验证证据，清理过时任务状态；只在有相关历史迁移时提出精确索引交接，不越权写 PM/global 文档。发现合同冲突或越界需求向 PM 提交路径、原因、影响，不自行猜测。完成提交后 clean detach 交回唯一分支，保持任务可恢复，由 PM 验收、合并、归档及回收。
 
 ## 当前证据
 
-Worker Session `01a098ab-eda4-7680-9a2e-deeb1db391a0` 已完成 assigned worktree 内实现；PM fresh 核验实际模型为 `gpt-5.6-luna / max`。当前 capi 环境为 `USER=capi`、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，App 权限为 `danger-full-access`、approval `never`，`sudo -n id -u` 返回 `0`，GitHub MCP 认证账号为 `wcyws`。
-
-Worker 接管 cwd `/home/capi/.codex/worktrees/1eca/xui`，仅在本地唯一分支 `codex/pm08-n08-f05-1175` 工作；接管前 HEAD 为 `f48a3fbea093087b2343a948e917fd352cb8f755`（产品基线 `31b9fddafdd07cf57a70f85745a08f78addfb8e9` 之上的 PM 任务冻结提交），工作树干净。实现 API 为 `CheckBundleConfig(bundle.Manifest, binary, configPath)`，调用边仍仅 `N08-F05 → CheckCandidateConfig`；改动仅为本文件及 `internal/node/deploy/check_bundle_config.go`、`internal/node/deploy/check_bundle_config_test.go`。
+交付冻结 HEAD 为 `f48a3fbea093087b2343a948e917fd352cb8f755`（产品基线 `31b9fddafdd07cf57a70f85745a08f78addfb8e9` 之上的 PM 任务冻结提交），工作树干净。实现 API 为 `CheckBundleConfig(bundle.Manifest, binary, configPath)`，调用边仍仅 `N08-F05 → CheckCandidateConfig`；改动仅为本文件及 `internal/node/deploy/check_bundle_config.go`、`internal/node/deploy/check_bundle_config_test.go`。
 
 已用 Go 1.27.1 执行 `go test ./internal/node/deploy ./internal/node/xray`，成功；`git diff --check` 成功。测试覆盖 Xray 成功、exit 23 拒绝、缺失 binary 的 RevisionID/TestResult/输出/错误类别与底层 cause 保留，成功/拒绝时候选配置、有效配置和策略字节不变，以及空/非 Xray 不执行 binary 并返回 unsupported。未运行真实发行版 Xray 或完整 Apply；Worker 不创建 PR、不合并；PM 已验收并创建 [PR #1176](https://github.com/wcyws/xui/pull/1176)，Issue及最终分支生命周期见 tracking #41。
 

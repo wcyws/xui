@@ -1,7 +1,5 @@
 # N05-F04 — ApplyCounterDelta
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
 任务：`N05-F04 ApplyCounterDelta(scope, delta)`
 
 目标：在 PM10 域内实现最薄的 traffic service/adapter，把 exact scope 与 directional delta 交给既有
@@ -30,7 +28,7 @@
 成功 debug event；不要为同一操作增加重复 wrapper 或日志。只有 fresh 现有风格证明 service 必须拥有独立
 错误/日志 identity 时，采用最小 wrapper 并先向 PM10说明依据。无重试、无多层捕获、无理论性校验。
 
-Reference 文件：无；current catalog 与已有 provider 足够。不要读取或管理 Zcode。
+Reference：实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际读适用源码、模板与调用流程，结合现行合同择优并记录来源；已有 provider/合同不构成免读依据。本次不新增外部研究声明。
 
 完成后如何证明行为：focused `go test -count=1` 与 `go vet`；至少一个真实
 traffic-service-to-SQLite-counter-repository 集成测试，证明 exact scope/delta 到达 N03-F12、total 与 cycle
@@ -54,23 +52,14 @@ baseline/boot identity 更新、counter reset、quota/enforcement、Controller�
 文档整理：本文件保留 Function current 与证据；Worker 在关键节点整理本文件和 PM README 中本任务相关
 内容，按相关性去重而非只追加。只有内容确实转为历史时才迁移并同步 archive 索引。
 
-上下文规则：从系统实际分配 cwd 的 `docs/README.md` 严格走唯一启动链，读取 Worker route、本任务 current、
-PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精确行；archive/source 只按点名
-片段使用。只在 Codex 创建流程实际分配的 cwd/worktree 工作，不得切换或修改共享 `/work/xui`。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
 文档冲突：fresh active catalog/current PM10 authoritative；source 中 PM04/PM00 ownership 是历史线索，不
 改写 source。若 fresh 事实冲突，停止扩张并向 PM10报告路径、影响与待裁决项，不自行猜测。
 
 ## Worker handoff
 
-- 状态：startup validation PASS；唯一正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a`
-  （`gpt-5.6-luna` / `max`）在启动验收时 fresh 显示 `active`，实际 worktree 为
-  `/root/.codex/worktrees/3ab2/xui`。未创建第二 Worker、Reviewer 或其他 Function。
-- 环境/Git：当前用户 `root`（uid/gid `0:0`），使用自己的 `HOME=/root`、`CODEX_HOME=/root/.codex`；
-  filesystem 为 unrestricted、permission profile 为 `danger-full-access`、approval 为 `never`，具备 root
-  级能力。allocated checkout 保持 detached，HEAD 与唯一远端分支
-  `pm10/n05-f04-apply-counter-delta-746` 在实现提交时同为 `b5a958d9`；Worker 整理 current 后的最终 handoff
-  head 为 `233617a4df707c00b67881277678057ed137d96d`。本地 branch 由 PM worktree 占用，未切换或 reset。
+- 原实现 `b5a958d9`，最终 handoff `233617a4df707c00b67881277678057ed137d96d`。
 - 实现：在 `internal/node/traffic/counter_service.go` 增加 `CounterService`；
   `NewCounterService` 注入现有 `*counters.CounterRepo`，`ApplyCounterDelta(scope, delta)` 直接调用并返回
   `CounterRepo.AddDelta` 的 committed `counters.TrafficCounter`，不增加 wrapper、日志、重试或输入校验。
@@ -93,7 +82,6 @@ PM10 README、DELIVERY/GITHUB，以及 catalog 中 N05-F04/N03-F12/N05-F01 精�
 - merged-main 数据流：N05-F01（未来 caller）→ `traffic.CounterService.ApplyCounterDelta` →
   `counters.CounterRepo.AddDelta` → SQLite 原子更新 lifetime total/cycle usage → 返回 committed
   `TrafficCounter`；本任务只完成 caller 之后的 service-to-repository 真实链，不宣称 N05-F01 已实现。
-- lifecycle：正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a` 已归档；clean allocated worktree
-  `/root/.codex/worktrees/3ab2/xui` 已回收；产品远端 branch 由 GitHub 自动删除，本地产品 branch 已删除。
+- lifecycle：正式 Worker Session `01a03276-ad6b-71c1-ad2c-1c935e53971a` 已归档；clean assigned worktree 已回收；产品远端 branch 由 GitHub 自动删除，本地产品 branch 已删除。
 - 遗留：无功能技术债或临时变通。N05-F01 的最后一个 provider 依赖已解除，但本轮不启动下一 Function；
   Zcode 未读取或管理。

@@ -89,13 +89,13 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## Reference 提示
 
-本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+既有 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
 | Dashboard/Node 信息架构 | `remnawave/panel` | 节点列表、详情和状态聚合 |
 | Xray/Client/Export UI | `MHSanaei/3x-ui` | 字段表单、round-trip、客户端和链接 |
-| Xray 字段事实 | `XTLS/Xray-core` | 只在字段语义不明确时查询 |
+| Xray 字段事实 | `XTLS/Xray-core` | 按当前问题实际读取字段、模板与生成调用流程 |
 | Relay/Certificate 产品流程 | `xeefei/X-Panel` | 只用于对应 Operations 页面 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
@@ -137,7 +137,10 @@ Deployments既有rich Task只读UI的production provider仍unavailable，不能�
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM16/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 
-  - [dashboard-rest-consumer-629](workers/dashboard-rest-consumer-629.md)
-  - [web-production-artifact-656](workers/web-production-artifact-656.md)
+- [c29-f02-nodes-page](workers/c29-f02-nodes-page.md)
+- [c29-f13-system-page](workers/c29-f13-system-page.md)
+- [c29-f17-tasks-page](workers/c29-f17-tasks-page.md)
+- [dashboard-rest-consumer-629](workers/dashboard-rest-consumer-629.md)
+- [web-production-artifact-656](workers/web-production-artifact-656.md)

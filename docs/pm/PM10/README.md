@@ -101,7 +101,7 @@
 - `C23-F08` 是 Client traffic reset 的唯一副作用执行者；PM04 `C09-F09` 最多构造目标明确的 request DTO，不得直接 reset。
 ## Reference 提示
 
-本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+既有 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
@@ -152,14 +152,22 @@
 
 N06-F05、资格、生产目标来源和 Agent 调用仍缺；本叶子的 nil 只表示给定目标全部移除。热移除不承诺存量连接立即终止，全部用户限制与完整 Apply 尚未闭合。PM08 [provider 交接](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)已接收，认证验证继承 #1200，不重复派 provider。
 
-正式 PM `01a09936-0748-7d20-91fd-e366f6b84ff7`（Astra medium，assigned `a878/xui`）；Worker `01a09938-0417-7ba0-ac53-6bde32750ce3`（Luna max，assigned `0e3d/xui`）已返回并归档，clean detached `e7c32325`，无 Active Worker 或待返修项。PM 管理本片合并/Worker 归档及唯一 `codex/pm10-n06-f06-1203` 分支与干净临时 worktree 回收；最终终态记录 tracking，PM 由 Supervisor 归档。无后续 Function 派遣。
+本片验收/交付与生命周期证据见 [tracking #715](https://github.com/wcyws/xui/issues/715)，不从历史 Session 记录恢复执行。
 
 ## 接口与任务证据
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 
-  - [n05-f02-parse-xray-stat-name](workers/n05-f02-parse-xray-stat-name.md)
-  - [n05-f03-compute-delta](workers/n05-f03-compute-delta.md)
-  - [n05-f05-compute-node-usage](workers/n05-f05-compute-node-usage.md)
+- [n03-f10-counter-get](workers/n03-f10-counter-get.md)
+- [n03-f12-counter-add-delta](workers/n03-f12-counter-add-delta.md)
+- [n03-f12-n05-f04-atomic-raw-boot](workers/n03-f12-n05-f04-atomic-raw-boot.md)
+- [n03-f12-n05-f04-independent-cycle-delta](workers/n03-f12-n05-f04-independent-cycle-delta.md)
+- [n03-f23-n03-f24-current-traffic-policy](workers/n03-f23-n03-f24-current-traffic-policy.md)
+- [n03-f23-n03-f24-full-collection-policy](workers/n03-f23-n03-f24-full-collection-policy.md)
+- [n05-f02-parse-xray-stat-name](workers/n05-f02-parse-xray-stat-name.md)
+- [n05-f03-compute-delta](workers/n05-f03-compute-delta.md)
+- [n05-f04-apply-counter-delta](workers/n05-f04-apply-counter-delta.md)
+- [n05-f05-compute-node-usage](workers/n05-f05-compute-node-usage.md)
+- [n06-f06-disable-vless-client-1203](workers/n06-f06-disable-vless-client-1203.md)
