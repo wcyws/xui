@@ -8,9 +8,9 @@
 
 跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)已由原任务恢复，交付[#1313](https://github.com/wcyws/xui/pull/1313)：14份README通用Reference段、10个函数条目、四处生产装配与正反向调用关系，253个本地链接/锚点通过；实际阅读范围见[报告](REVIEW_2026-09-14_ROUND2.md)。任务已归档、干净工作区已回收。
 
-PM00 [#1310](https://github.com/wcyws/xui/issues/1310)已由原任务恢复并交付[#1314](https://github.com/wcyws/xui/pull/1314)，39份原文全文复查、34份修订及[逐文件报告](../pm/PM00/DOCUMENT_REVIEW_1310.md)，90个本地链接/锚点与针对性验证通过。任务已归档、干净工作区回收。共享catalog三项配置字段、RegisterHandler返回值和Task List调用边仍待补齐，详见报告。
+PM00 [#1310](https://github.com/wcyws/xui/issues/1310)已由原任务恢复并交付[#1314](https://github.com/wcyws/xui/pull/1314)，39份原文全文复查、34份修订及[逐文件报告](../pm/PM00/DOCUMENT_REVIEW_1310.md)，90个本地链接/锚点与针对性验证通过。任务已归档、干净工作区回收。共享catalog三项配置字段、RegisterHandler返回值和Task List调用边已由Reviewer补入总PR；又删除Kernel GET的DecodeJSON假边。
 
-用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06已补齐WireGuard neutral与renderer边界及三处旧指令；[报告](../pm/PM06/DOCUMENT_REPAIR_1303.md)记录README与13份task复读，另18份未重读。PM07已全文复核全部三份原文并整理tracking #7；[报告](../pm/PM07/DOCUMENT_REVIEW_1303.md)保留真实Apply缺口。两者已提交总PR，尚未随总PR合并。PM09持久Dashboard与polling状态仍待领域处理；其他领域只完成README初查，不能当作task全文清理。Xboard报告过期提问及PM00三项catalog发现交原Reviewer继续。
+用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06已补齐WireGuard neutral与renderer边界及三处旧指令；[报告](../pm/PM06/DOCUMENT_REPAIR_1303.md)记录README与13份task复读，另18份未重读。PM07已全文复核全部三份原文并整理tracking #7；[报告](../pm/PM07/DOCUMENT_REVIEW_1303.md)保留真实Apply缺口。两者已提交总PR，尚未随总PR合并。PM09持久Dashboard与polling状态仍待领域处理；其他领域只完成README初查，不能当作task全文清理。Xboard报告过期提问及PM00三项catalog发现已修入总PR。Reviewer续批已全文读取PM09/PM11–15共17份，仍有96份未读；PM09读链/旧Slot、PM13真实consumer及PM12/13/14入口问题待修，见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
 Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 

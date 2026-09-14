@@ -108,6 +108,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [第二轮catalog与剩余领域续批](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)：补齐配置/registry/Task List/Kernel调用说明，清除Xboard过期提问；实际全文范围与owner待办、未读清单由该报告维护。
+
 - [PM06第二轮补漏](../pm/PM06/DOCUMENT_REPAIR_1303.md)、[PM07第二轮全文复查](../pm/PM07/DOCUMENT_REVIEW_1303.md)：在总PR #1304串行集成，具体读取/未读范围以各报告为准。
 
 - [PM00第二轮逐文件复查](../pm/PM00/DOCUMENT_REVIEW_1310.md)：#1310/#1314交付39份原文阅读、34份修订；共享catalog三项发现待全局集成，不计为已清理。
