@@ -104,9 +104,9 @@ PM02附带修订：C03-F02 responsibility精确为四字段Node PATCH，流量�
 | README 的笼统“旧规划已删除” | 同提交已改为限定已清范围、引用 REVIEW_PROGRESS 与 owner 报告，不再宣称全仓清零。 |
 | PR 模板只有产品 Role 字段 | 同提交已增加 Role、Task/document Issue，PM/Function/Worker 仅产品适用。 |
 | 提醒、STATUS、archive 索引与 PM02 catalog 请求 | 同提交及后续 `ac9310b5` 已登记治理结论、PM02 catalog 和全部 owner 返回。本次获授权同步五份 PM 报告的已解决请求，未改其领域合同。 |
-| Issue/PR 的“各 PM 新建 Issue/PR”旧指令 | 本次 live 核对 #1303/#1304 正文，均已采用原总分支集成。Issue 尚留“PM16待修”条目，需 Supervisor 在最终回执后删除；不能据此重启已交付任务。 |
+| Issue/PR 的“各 PM 新建 Issue/PR”旧指令 | 本次 live 核对 #1303/#1304 正文，均已采用原总分支集成。最终回执后Supervisor已同步PM16处理结果；不能据旧状态重启已交付任务。 |
 
-Supervisor 最后仅需将本次最终 Review、1Panel 清理和验证结果同步 STATUS/提醒/全局索引及 Issue/PR 状态；按其授权完成总 PR 合并、Issue 与分支/Role/main 生命周期，尚未发生的合并不能提前登记。另有5份历史原文/证据需补archive入链，及PM10索引条目旧待办需同步，见[续批索引补项](REVIEW_2026-09-14_ROUND2_BATCH2.md#最终验证结果与-supervisor-索引补项)。没有新的产品裁决请求。
+Supervisor已同步本次最终Review、1Panel清理、验证结果与五份历史入链，PM10索引旧待办已清。合并、main与Role生命周期终态见#1303最终回执；治理报告不把尚未发生的外部动作提前记为完成。没有新的产品裁决请求。
 
 USER_REQUIREMENTS、USER_DIALOGUE与PRODUCT的当前裁决无须为本次修正改变。全局原文与索引仍由Supervisor维护；不新增第二份治理总报告或长期临时规则。
 

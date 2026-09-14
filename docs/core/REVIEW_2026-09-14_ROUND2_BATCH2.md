@@ -257,9 +257,9 @@ Zcode: none（本批是跨域文档集成，没有交付新 Function 或触发�
 
 已确认的范围外建议保留三项：PM09/PM00 `internal/controller/dashboard/summary.go:44–45` 的旧 provider 注释；PM03 `internal/controller/bootstrap/node_state.go:31–33` 的 already-uploaded 注释；PM16 `web/src/api/restApiClient.ts:4–6` 的旧 REST 范围注释。三处均未改代码，不需要新产品取舍。
 
-产品缺口继续以 STATUS 与各 PM current 为准：host-key 确认/地址比较、CredentialView id；节点自下载/校验、Core/API传递与Agent config writer；完整采集/贡献账本/资格与限制/Apply/Agent装配；Web 写操作、rich Task/stream 等。原113份清单已读不等于这些能力完成；PM06另18份本轮未重读，全部源码、测试、历史与新增未列文档未作全文验收。本次允许路径内已确认内容发现均已处理；结构检查另有下述5项历史入链需 Supervisor 同步，不能声称全局索引已清零，仍不能保证未读内容或以后执行零问题。
+产品缺口继续以 STATUS 与各 PM current 为准：host-key 确认/地址比较、CredentialView id；节点自下载/校验、Core/API传递与Agent config writer；完整采集/贡献账本/资格与限制/Apply/Agent装配；Web 写操作、rich Task/stream 等。原113份清单已读不等于这些能力完成；PM06另18份本轮未重读，全部源码、测试、历史与新增未列文档未作全文验收。本次允许路径内已确认内容发现均已处理；结构检查发现的下述5项历史入链已由 Supervisor 补齐，仍不能保证未读内容或以后执行零问题。
 
-最终文档验证结果与 exact commit 见 #1303/#1304 同次回执；本次没有产品变更或测试，不增加流程 gate。Supervisor 仅需同步本次最终结果、删除 Issue 的 PM16 旧待修项，并完成总 PR/Issue/main/Role 生命周期；Reviewer 不合并或关闭总任务。Zcode none：公开 Reserve #287 没有新增 accepted Reference ID，#288 没有本轮独立离线场景包需求；文档复核没有可独立投递项，不改变已启用接口或制造任务。
+最终文档验证结果与 exact commit 见 #1303/#1304 同次回执；本次没有产品变更或测试，不增加流程 gate。Supervisor已同步最终结果、历史入链及Issue/PR旧待办；总PR/Issue/main/Role终态见#1303最终回执；Reviewer 不合并或关闭总任务。Zcode none：公开 Reserve #287 没有新增 accepted Reference ID，#288 没有本轮独立离线场景包需求；文档复核没有可独立投递项，不改变已启用接口或制造任务。
 
 
 ### 最终验证结果与 Supervisor 索引补项
@@ -268,14 +268,16 @@ Zcode: none（本批是跨域文档集成，没有交付新 Function 或触发�
 
 全量合同结构比对还显示129处既有文本差异，分布于43个Function：含1处Markdown竖线转义，其余为未改条目的详略、标点、链接或说明分置。已查看差异文本，不据此重写所有合同；这不是534个Function逐篇内容/源码验收，也不宣称两种表示逐字相同。相关本总PR21条均已单独校验。正文判断继续保留完整合同中的细节与验证，CSV简述不能用于抹去它们。
 
-完整376份docs Markdown结构扫描：排除代码块/行内Go泛型示例后，1367个本地链接（其中176个锚点）无失效；从docs/README按真实Markdown链接遍历，有5份未入链文件。该扫描不计全文。下列位置均由 Supervisor 维护 `docs/archive/README.md`，Reviewer只交定位，不越权加索引：
+完整376份docs Markdown结构扫描：排除代码块/行内Go泛型示例后，1367个本地链接（其中176个锚点）无失效；从docs/README按真实Markdown链接遍历，曾发现下列5份未入链文件，Supervisor已在 `docs/archive/README.md` 补齐并复验。该扫描不计全文；下表保留Reviewer的实际阅读范围：
 
-| 文件（相对docs） | 最小处理建议 / 本次阅读范围 |
+| 文件（相对docs） | 已落实索引 / Reviewer阅读范围 |
 |---|---|
-| `archive/2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md` | 在“用户原始表达”加链接；本次全文18行，原文保全不改。 |
-| `archive/2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md` | 同节加链接；本次全文12行，原文保全不改。 |
-| `core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md` | 在“仍有用的技术证据”按相关性登记历史身份/采集研究；本次仅读1–20行，不将旧报告设为current合同。 |
-| `core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md` | 同节登记原provider依赖证据；本次仅读1–18行，当前实现以active合同和PM04任务为准。 |
-| `core/REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md` | 同节登记原compiler身份映射研究；本次仅读1–18行，旧签名/状态不得覆盖当前PM06合同。 |
+| `archive/2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md` | 已在“用户原始表达”加链接；本次全文18行，原文保全不改。 |
+| `archive/2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md` | 已在同节加链接；本次全文12行，原文保全不改。 |
+| `core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md` | 已在“仍有用的技术证据”按相关性登记历史身份/采集研究；本次仅读1–20行，不将旧报告设为current合同。 |
+| `core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md` | 已在同节登记原provider依赖证据；本次仅读1–18行，当前实现以active合同和PM04任务为准。 |
+| `core/REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md` | 已在同节登记原compiler身份映射研究；本次仅读1–18行，旧签名/状态不得覆盖当前PM06合同。 |
 
-另将 archive/README 的 PM10本轮条目中“1Panel交Reviewer/Issue旧派遣要求待同步”改为已处理；STATUS、提醒及总Issue/PR记录本次完成状态。不得为了收口删除上述用户原文或未经全文核对的独有证据。总PR尚未merge；最终校验计数/提交与两处GitHub回执以本次返回为准。
+archive/README 的 PM10条目、STATUS、提醒与总Issue/PR旧待办已由Supervisor同步。不得为了收口删除上述用户原文或未经全文核对的独有证据。总PR尚未merge；最终校验计数/提交与两处GitHub回执以本次返回为准。
+
+Supervisor补链后复验：376份Markdown、1367个本地链接、175个锚点无失效，从docs/README可达全部文档；五项补链已闭合。最终5份全局current/索引/生命周期同步只改文档；总PR仍为108个允许文件。catalog相对Reviewer最终核验未变，534个Function与788条双向边再次通过，未重作内容全文审查。

@@ -10,6 +10,9 @@
 
 ## 用户原始表达
 
+- [2026-08-30 Zcode自然异步与非阻塞协作原文](2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md)
+- [2026-09-06 Zcode解锁可见性原文](2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md)
+
 - [2026-09-14 第二轮文档修复](2026-09-14_USER_DOCUMENT_REPAIR_ROUND2.md)
 
 - [2026-09-14 文档清理与本地远端同步](2026-09-14_USER_DOCUMENT_CLEANUP_SYNC.md)
@@ -108,19 +111,19 @@
 
 ## 本轮有效审查与修订记录
 
-- [PM16第二轮领域修复](../pm/PM16/DOCUMENT_REPAIR_1303.md)：原7份全文、四GET/rich Task和已合并状态已修，保留SSR/浏览器证据边界；总PR待合并。
+- [PM16第二轮领域修复](../pm/PM16/DOCUMENT_REPAIR_1303.md)：原7份全文、四GET/rich Task和已合并状态已修，保留SSR/浏览器证据边界；总任务交付状态见#1303最终回执。
 
-- [PM10第二轮领域修复](../pm/PM10/DOCUMENT_REPAIR_1303.md)：原12份全文、计量/policy/编译身份文档已修；1Panel报告旧措辞交Reviewer，总Issue旧派遣要求由Supervisor同步。
+- [PM10第二轮领域修复](../pm/PM10/DOCUMENT_REPAIR_1303.md)：原12份全文、计量/policy/编译身份文档已修；1Panel旧措辞与总Issue/PR旧派遣要求均已修正。
 
-- [PM08第二轮领域修复](../pm/PM08/DOCUMENT_REPAIR_1303.md)：原21份全文，三组provider/consumer/Apply规划待办已修；tracking旧disabled状态已清，总PR待合并。
+- [PM08第二轮领域修复](../pm/PM08/DOCUMENT_REPAIR_1303.md)：原21份全文，三组provider/consumer/Apply规划待办已修；tracking旧disabled状态已清，总任务交付状态见#1303最终回执。
 
-- [PM03第二轮领域修复](../pm/PM03/DOCUMENT_REPAIR_1303.md)：全部11份原文全文、9份修订，consumer与自下载/Agent目标及实现缺口已分开；总PR待合并，源码注释建议在本轮范围外。
+- [PM03第二轮领域修复](../pm/PM03/DOCUMENT_REPAIR_1303.md)：全部11份原文全文、9份修订，consumer与自下载/Agent目标及实现缺口已分开；总任务交付状态见#1303最终回执，源码注释建议在本轮范围外。
 
 - [第二轮全局治理收敛](../core/REVIEW_2026-09-14_ROUND2.md#全局治理收敛)：全文核对组织/框架/Role/用户要求/文档规则及启动模板，修正恢复、目录、合并、归档、Reference与shared ownership歧义；Supervisor已同步入口/模板/current。实际范围和剩余执行风险见报告，领域待办仍继续处理。
 
-- [PM02第二轮领域修复](../pm/PM02/DOCUMENT_REPAIR_1303.md)：17份原文全文、16份修订，目标/实现差距与已交付consumer状态已整理；两项共享catalog残留已由Reviewer修正，总PR尚未合并。
+- [PM02第二轮领域修复](../pm/PM02/DOCUMENT_REPAIR_1303.md)：17份原文全文、16份修订，目标/实现差距与已交付consumer状态已整理；两项共享catalog残留已由Reviewer修正，总任务交付状态见#1303最终回执。
 
-- [PM09第二轮领域修复](../pm/PM09/DOCUMENT_REPAIR_1303.md)：全部7份原文已复核修订，持久读链/Task List/运行状态说明与tracking #805同步；总PR #1304内尚待合并。
+- [PM09第二轮领域修复](../pm/PM09/DOCUMENT_REPAIR_1303.md)：全部7份原文已复核修订，持久读链/Task List/运行状态说明与tracking #805同步；总任务交付状态见#1303最终回执。
 
 - [第二轮catalog与剩余领域续批](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)：补齐配置/registry/Task List/Kernel调用说明，清除Xboard过期提问；实际全文范围与owner待办、未读清单由该报告维护。
 
@@ -130,7 +133,7 @@
 
 - [第二轮跨域Reference与目录复核](../core/REVIEW_2026-09-14_ROUND2.md)：#1307/#1313已交付，16份README与5份task全文及定向catalog/代码范围；不代表其余领域task已完成。
 
-- 第二轮领域内容修复：[PM05实际全文与修订](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17实际全文与修订](../pm/PM17/DOCUMENT_REVIEW.md)，以及[PM01实际全文与修订](../pm/PM01/DOC_REVIEW_1311.md)，分别交付#1309/#1308/#1312；不代表其他领域或全部catalog已完成，总任务#1303仍进行。
+- 第二轮领域内容修复：[PM05实际全文与修订](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17实际全文与修订](../pm/PM17/DOCUMENT_REVIEW.md)，以及[PM01实际全文与修订](../pm/PM01/DOC_REVIEW_1311.md)，分别交付#1309/#1308/#1312；不代表其他领域或全部catalog已完成，总任务交付状态见#1303最终回执。
 
 - [2026-09-14 文档清理 #1302](https://github.com/wcyws/xui/pull/1302)：删除失效交接/请求、精简Review、同步current/调用关系/引用；PM04/PM06分别由#1300/#1301清理，实际范围与最终回执见[Issue #1297](https://github.com/wcyws/xui/issues/1297)。
 
@@ -154,6 +157,12 @@
 - [Xboard源码](../core/REFERENCE_2026-09-12_XBOARD.md)、[1Panel源码](../core/REFERENCE_2026-09-12_1PANEL.md)：具体版本与采用边界，不能代替用户裁决。
 
 ## 仍有用的技术证据
+
+以下三份为固定基线的研究证据，按身份/采集/provider问题精确追溯；旧签名和状态不覆盖当前active合同及PM任务，不作为派遣入口。
+
+- [2026-08-27 身份、采集与报告合同研究](../core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md)
+- [2026-08-29 Node Client provider依赖研究](../core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md)
+- [2026-08-30 Compiler身份映射provider研究](../core/REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md)
 
 - [2026-09-13 单运行状态跨 PM Review](../core/REVIEW_2026-09-13_RUNNING_STATE.md)：基线 `913e15cc`，旧状态/IPC/PM09 读链与 Apply 依赖的定向检查、删除和旧库迁移建议；只读分析，不是产品终验；后续删除批准见同日用户原文。
 
