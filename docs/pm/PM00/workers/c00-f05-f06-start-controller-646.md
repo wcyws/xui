@@ -15,7 +15,7 @@ Implement `StartController(ctx context.Context, controller *Controller) error` a
 7. caller context cancellation is normal shutdown and logs `APP_SHUTDOWN`; rely on the existing concrete server's
    bounded shutdown/wait, and return its shutdown error if any.
 
-The Controller does not close DB, codec, SPA, reader, scheduler, certificate, or any other caller-owned resource.
+The Controller does not close DB, codec, SPA, reader, scheduler, certificate, or any other caller-owned resource. StartController closes the SSH connection manager constructed and owned by BuildController after the server exits.
 
 ## Minimum proof
 
@@ -47,5 +47,3 @@ inside tests. Run focused app tests, touched-Go `gofmt`, and `git diff --check`;
 - Call/data flow is `caller ctx → one child ctx/cancel → BuildRouter(Services) → optional
   ScheduleNodePolling(child ctx) → HTTPServer.Start(child ctx, handler) → bounded server exit`; Controller does not
   close DB, codec, SPA, reader, scheduler, certificate, server, or any other caller-owned resource.
-
-## Verification and handoff
