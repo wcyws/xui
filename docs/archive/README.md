@@ -114,7 +114,7 @@
 
 - [PM06第二轮补漏](../pm/PM06/DOCUMENT_REPAIR_1303.md)、[PM07第二轮全文复查](../pm/PM07/DOCUMENT_REVIEW_1303.md)：在总PR #1304串行集成，具体读取/未读范围以各报告为准。
 
-- [PM00第二轮逐文件复查](../pm/PM00/DOCUMENT_REVIEW_1310.md)：#1310/#1314交付39份原文阅读、34份修订；共享catalog三项发现待全局集成，不计为已清理。
+- [PM00第二轮逐文件复查](../pm/PM00/DOCUMENT_REVIEW_1310.md)：#1310/#1314交付39份原文阅读、34份修订；共享catalog三项发现已由Reviewer在总PR修正，见续批报告。
 
 - [第二轮跨域Reference与目录复核](../core/REVIEW_2026-09-14_ROUND2.md)：#1307/#1313已交付，16份README与5份task全文及定向catalog/代码范围；不代表其余领域task已完成。
 

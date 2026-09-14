@@ -4,7 +4,7 @@
 
 ## 当前工作
 
-第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)仍未完成。前任保全的Reviewer/PM00已复用原任务交付#1313/#1314；PM06/PM07/PM04/PM13补漏均复用原PM，PM09已完成本领域修订。后续补漏统一在原总分支集成，尚未merge总PR。当前无运行下级；原Reviewer保留供继续最后40份PM08/10/16复核，PM02/PM03领域待办另按证据串行处理。详见[STATUS](../core/STATUS.md)与[续批范围报告](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)。继任继续原链，不恢复已完成产品任务；Supervisor可在共享 `/work/xui` 工作。
+第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)仍未完成。前任保全的Reviewer/PM00已复用原任务交付#1313/#1314；PM06/PM07/PM04/PM13补漏均复用原PM，PM09已完成本领域修订。后续补漏统一在原总分支集成，尚未merge总PR。原Reviewer已完成最后40份PM08/10/16，既定113份清单无未读；PM02/03及新发现PM08/10/16领域待办仍须owner串行修正。详见[STATUS](../core/STATUS.md)与[续批范围报告](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)。继任继续原链，不恢复已完成产品任务；Supervisor可在共享 `/work/xui` 工作。
 
 ## 执行要点
 
