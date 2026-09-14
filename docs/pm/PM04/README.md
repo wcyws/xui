@@ -75,7 +75,7 @@
 
 ## Reference 提示
 
-本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+领域参考 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
@@ -83,14 +83,6 @@
 | Client 字段与交互 | `MHSanaei/3x-ui` | 观察常用字段和管理交互 |
 
 只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
-
-## 建议起步
-
-1. `C01-F11` — `ClientRepo.Create(ctx, client)`
-2. `C01-F12` — `ClientRepo.Get(ctx, clientID)`
-3. `C09-F01` — `CreateClient(input)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
 
 ## 完成定义
 
@@ -109,55 +101,44 @@
 
 ## 当前状态
 
-[Tracking #830](https://github.com/wcyws/xui/issues/830) / [事务读取补强 #1262](https://github.com/wcyws/xui/issues/1262) / [唯一 PR #1266](https://github.com/wcyws/xui/pull/1266) / [任务与验收](workers/c01-f12-f18-tx-read.md)。C01-F12/F18 的 GetTx/ListBindingsByNodeTx 已通过 PM 独立验收；原 Get/List/C09-F08 语义保持。本片没有新 Function。合并、Worker 归档与分支/干净临时树回收的动态终态见 tracking，不恢复旧 Worker。
+[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期；本轮仅做 [文档清理 #1298](https://github.com/wcyws/xui/issues/1298)，没有 Active Worker 或新产品任务。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
-PM `01a09b44-778a-7503-bf51-40389e879b34` 在 assigned `/home/capi/.codex/worktrees/ad75/xui`，Astra/medium/full-access/never、自有 capi 环境及 sudo 已核验。唯一 Worker `01a09b4a-903e-7341-b668-d524b32800bb`，assigned8f8a/xui，actual Luna/max/full-access/never。PM fixed-head `86e397c51ccfcac1b9488d463a6109f395efc83a` 独立运行两个受影响包通过；产品树 `d686215dd216f01086087edd3000c5d536dbb9da`。本片合入后的 PM17 生产消费仍待 #1263/#1264，不把 provider 交付记成 C10-F06 完成。
+| 已交付能力 | 接口与验证证据 | 合并 PR |
+|---|---|---|
+| C01-F11 Client Create | [创建与 migration 2003](workers/c01-f11-client-create.md) | [#834](https://github.com/wcyws/xui/pull/834) |
+| C01-F12 Client Get | [完整身份读取](workers/C01-F12.md) | [#843](https://github.com/wcyws/xui/pull/843) |
+| C01-F16 Binding Upsert | [绑定与 migration 2004](workers/c01-f16-client-binding-upsert.md) | [#837](https://github.com/wcyws/xui/pull/837) |
+| C01-F18 Binding List by Node | [真实绑定读取](workers/c01-f18-list-bindings-by-node.md) | [#840](https://github.com/wcyws/xui/pull/840) |
+| C01-F12/F18 事务读取补强 | [GetTx / ListBindingsByNodeTx](workers/c01-f12-f18-tx-read.md) | [#1266](https://github.com/wcyws/xui/pull/1266) |
+| C09-F01 / C09-F11 | [CreateClient](workers/C09-F01.md) / [GetClient](workers/C09-F11.md) | [#1057](https://github.com/wcyws/xui/pull/1057) / [#1053](https://github.com/wcyws/xui/pull/1053) |
+| C09-F08 | [ListNodeClients 身份视图](workers/C09-F08.md) | [#846](https://github.com/wcyws/xui/pull/846) |
+| C02-F26 / C02-F27 | [POST client](workers/C02-F26.md) / [GET client](workers/C02-F27.md)，均含真实装配 | [#1059](https://github.com/wcyws/xui/pull/1059) / [#1055](https://github.com/wcyws/xui/pull/1055) |
 
-[Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 在 `b1d25251` 核对：`clients.GlobalClient` 与 repository Create/Get 已持久保存并读取 VLESSUUID、HY2Auth、独立 XrayUserStatIdentity；ListBindingsByNode 与 C09-F08 ListNodeClients 已提供真实节点绑定/统计身份视图。不能再把身份 provider 写成不存在。
+本表之外的 Client 更新/删除/列表、绑定 Get/ListByClient/Delete、绑定编辑服务与其余 REST adapters 未由当前 main 实现。旧 Zcode PR 不等于 main 交付，本次不处置它们。
 
-C09-F08 返回 ClientID、Binding、XrayUserStatIdentity，不含 display/协议凭据，不读取最新节点状态，也不是跨 Draft/Client 的原子冻结快照。PM17 负责同次编译冻结与按实际 inbound/protocol 投影；需要补充 PM04 读接口时由 PM04 在自有路径提供，不能由 compiler 再读最新 Client 拼接。[Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 明确现有 Get/List 直接使用 DB，外包 WithTx 不会加入同一事务。PM04 本片已提供 GetTx/ListBindingsByNodeTx 显式事务读取，签名见任务；PM17 拥有自身 Draft 纯读、一次短事务冻结及结束后的投影/编译，生产 consumer 尚未实现。
+## PM17 生产消费
 
-## 接口与任务证据
+- **编译预览已消费事务读取**：[PM17 #1264](https://github.com/wcyws/xui/pull/1264) 已交付 Draft.GetTx 纯读与 `drafts.NewPreviewService(tx,draftReader,clientReader)`。在一个短 WithTx 中依次读取 Draft、PM04 `ListBindingsByNodeTx` 和每个完整 GlobalClient 的 `GetTx`；成功结束事务后才按 Enabled、显式 InboundIDs 和实际协议投影，调用 BuildNodeIR→CompileNode。凭据与独立统计身份保持分离。读取或提交失败返回零产物。
+- **真实 HTTP 已接通**：预览经 [#1284](https://github.com/wcyws/xui/pull/1284) / [#1286](https://github.com/wcyws/xui/pull/1286) 接入 `POST /api/v1/nodes/{id}/draft/compile`；[配置读取服务 #1290](https://github.com/wcyws/xui/pull/1290) 经 [GET adapter #1294](https://github.com/wcyws/xui/pull/1294) / [真实装配 #1296](https://github.com/wcyws/xui/pull/1296) 接入 `GET /api/v1/nodes/{id}/draft`。
+- **配置 GET 是独立视图**：`NewGetService(draftRepository, NewNodeClientListReader(clientRepository))` 先 GetOrCreate Draft，再调用 C09-F08，返回 `DraftView{Draft, NodeClients}`。NodeClients 仅含 ClientID/Binding/XrayUserStatIdentity，没有 display/协议凭据，不进入持久 Document，不读取节点运行状态，不承诺跨 Draft/Client 原子性。第二次读取失败返回零 view/原 error，已提交初始化保留。
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM04/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
-
-本次输入来源的源码及接口证据见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)；原 repository/view 到 compiler 的最小验证见 [PM06 C17-F02](../PM06/workers/c17-f02-stable-identities.md)。该验证中的投影 helper 是测试示例，不是已交付生产 adapter。新任务使用PM路由模板冻结输入输出、允许路径与证据。
-
-## PM17 同事务消费示例
-
-本片 `GetTx(ctx, tx, clientID) (clients.GlobalClient,error)` 与
-`ListBindingsByNodeTx(ctx, tx, nodeID) ([]clients.NodeClientBinding,error)` 只读传入事务。
-PM17 自己提供 Draft 纯读函数；不能在该 callback 内调用会另开事务的 GetOrCreate。
-下面的 `readDraft` 是 PM17 待实现的纯读函数参数，示例不代表 C10-F06 已交付：
+可直接使用已交付生产服务，无需再定义 `readDraft`：
 
 ```go
-func freeze(ctx context.Context, db *sql.DB, repo *storeclients.Repository,
-    readDraft func(context.Context, *sql.Tx, string) (drafts.Draft, error), nodeID string,
-) (drafts.Draft, []clients.NodeClientBinding, []clients.GlobalClient, error) {
-    var d drafts.Draft
-    var bindings []clients.NodeClientBinding
-    var globals []clients.GlobalClient
-    err := core.NewTransactor(db).WithTx(ctx, func(tx *sql.Tx) error {
-        var err error
-        d, err = readDraft(ctx, tx, nodeID)
-        if err != nil { return err }
-        bindings, err = repo.ListBindingsByNodeTx(ctx, tx, nodeID)
-        if err != nil { return err }
-        globals = make([]clients.GlobalClient, 0, len(bindings))
-        for _, b := range bindings {
-            g, err := repo.GetTx(ctx, tx, b.ClientID)
-            if err != nil { return err }
-            globals = append(globals, g)
-        }
-        return nil
-    })
-    if err != nil { return drafts.Draft{}, nil, nil, err }
-    return d, bindings, globals, nil
-}
+// db 为 caller 持有、已完成 Controller migrations 的数据库。
+transactor := core.NewTransactor(db)
+clientRepo := storeclients.NewRepository(db, transactor)
+draftRepo := storedrafts.NewRepository(db, transactor)
+preview := drafts.NewPreviewService(transactor, draftRepo, clientRepo)
+compiled, err := preview.CompilePreview(ctx, nodeID)
 ```
 
-成功返回后事务已结束；bindings 与 globals 同序，完整凭据/stat 保持原值，实际
-binding/inbound/protocol 的投影由 PM17 决定并传给既有 BuildNodeIR→CompileNode。
-任一读取或提交失败，示例丢弃全部输入。接口不生成身份、不做资格过滤、不复制 Draft SQL，
-C09-F08 view 继续只含 ClientID/Binding/stat。PM17 consumer 已在 [#1263 / PR #1264](https://github.com/wcyws/xui/pull/1264) 冻结，尚待实现；
-其 `docs/pm/PM17/workers/c10-f06-compile-preview.md` 与 README 由 PM17 自行更新。
+实际实现见 [preview.go](../../../internal/controller/drafts/preview.go)、[Draft GetTx](../../../internal/controller/store/drafts/get.go)、[GetService](../../../internal/controller/drafts/get.go)；真实装配见 [controller.go](../../../internal/controller/app/controller.go) 与 [router.go](../../../internal/controller/httpapi/router.go)。PM17 仍拥有冻结与协议投影，compiler 不读数据库、不临时生成身份。预览不创建缺失 Draft、不保存版本/运行状态；Profile provider、UI、Push/Apply 闭环仍属于后继范围。
+
+## 接口依据与跨域项
+
+- [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646) 保留稳定身份 provider 依据；[#1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308) 保留事务 ownership 裁决。普通 Get/List 直接读取 DB，外包 WithTx 不会使它们加入同一事务。
+- [PM06 C17-F02](../PM06/workers/c17-f02-stable-identities.md) 的投影 helper 保留为最初验证示例；真实生产 consumer 现为上述 PM17 PreviewService。
+- 待 Supervisor 协调 catalog owner：`docs/catalog/active_call_edges.csv` 的 C02-F27→C02-F02 是 bodyless GET 的错误 DecodeJSON 边；C20-F03→C09-F01 是尚无生产实现的旧 Relay 身份调用边，需结合 PM11 产品合同核对。相应 `FUNCTION_CONTRACTS.md` 的 C02-F02 caller 与 C02-F27/C09-F01/C20-F03 行需一并核对，PM04 不越权修改。
+
+2026-09-14 本领域整理全文覆盖 README 与上表全部 10 份 task，按相关性分批阅读并对照实际 provider/consumer 和合并 metadata；跨 PM 文档仅定向扫描，不算全文审查。删除旧 Session/启动/派遣指令、重复阶段日志和错误待实现状态，保留有效合同、Reference pin、固定提交与独有验证（包括当时 full-suite 环境限制）。本轮只检查文档链接、diff 和允许路径，不重跑产品测试。
