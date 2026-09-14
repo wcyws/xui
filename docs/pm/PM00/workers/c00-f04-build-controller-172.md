@@ -19,9 +19,9 @@ framework. It constructs the owned SSH connection manager; StartController close
 Dependency failures use the stable `APP_BUILD_COMPONENT` event and
 `phase=dependencies` context while retaining the underlying cause.
 
-## Exclusions
+## Original slice boundary
 
-No `BuildRouter`, HTTP server or scheduler invocation; no DB lifecycle,
+The original #173 change did not include `BuildRouter`, HTTP server or scheduler invocation, DB lifecycle,
 command/config/static filesystem, SSH, Compiler, TaskRunner, registry,
 plugin/lifecycle framework, fake/no-op production polling, C00-F05, C22-F01,
 C00-F01, event wiring, adjacent CRUD, security/governance, or broad tests.

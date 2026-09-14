@@ -6,7 +6,7 @@
 
 包含的 Function IDs：既有 C00-F03 correction；不新增 Function/points。
 
-输入/输出与调用接口：保持 `RunControllerMigrations(ctx, db) (storecore.MigrationReport, error)` 不变。调用链仅为 app composition → credentials definitions → nodes definitions → sole PM00 Migrator → caller-owned DB。
+输入/输出与调用接口：保持 `RunControllerMigrations(ctx, db) (storecore.MigrationReport, error)` 不变。此补强在 app composition 的 credentials definitions 后组合 nodes definitions，再交 sole PM00 Migrator → caller-owned DB；完整生产集合还包含后续已交付的领域 definitions。
 
 主要代码路径：
 

@@ -1,12 +1,12 @@
 # C05-F02-HOST-KEY-PROVIDER migration integration
 
-任务：修复 PM00-owned Controller migration composition test，使其匹配已冻结的 Node migration 2005。
+原交付：修复 PM00-owned Controller migration composition test，使其匹配当时新增的 Node migration 2005。
 
 目标：只更新测试期望；production composition 已通过 `nodemigrations.Definitions()` 自动消费 migration 2005，不修改任何 production code。
 
 包含的 Function IDs：C05-F02-HOST-KEY-PROVIDER 的跨 ownership integration repair；不是新 Function，不完成 C05-F02。
 
-输入/输出与调用接口：`app.RunControllerMigrations` 的既有真实 SQLite 调用边界；期望五个 migration、current 2005、metadata/table/log/empty-row 证据包含 `node_ssh_host_keys`。
+输入/输出与调用接口：`app.RunControllerMigrations` 的既有真实 SQLite 调用边界；原 fixed-head 测试期望五个 migration、current 2005、metadata/table/log/empty-row 证据包含 `node_ssh_host_keys`。
 
 主要代码路径：`internal/controller/app/migrations_test.go`。
 

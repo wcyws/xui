@@ -99,14 +99,14 @@
 
 - 平台提供 caller-owned DB、唯一迁移 runner、Task 及 HTTP composition；领域配置持久化由 PM17、额度账本由 PM10负责，PM00不吸收领域规则。
 - Push/API 的接收或 Task 建立不等于节点已生效；Task 必须承载 PM07/PM08 返回的真实阶段与结果，最终结果通过真实 HTTP/IPC 链路交给 PM16。
-- Controller 离线不使节点服务退出；polling/telemetry 缺失或初始化失败不阻塞 HTTP/API/SPA，read side 明确 unavailable。
+- Controller 离线不使节点服务退出；polling/telemetry 缺失或初始化失败不阻塞 HTTP/API/SPA；read side 按实际可信快照判断，缺少可信数据时明确 unavailable。
 
 ## 当前状态
 
 领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮仅文档修复 [#1310](https://github.com/wcyws/xui/issues/1310)，归属总任务 [#1303](https://github.com/wcyws/xui/issues/1303)；无 Active Worker，不增加产品功能计数。实际阅读、源码核对、修订与跨域剩余见 [本轮复查记录](DOCUMENT_REVIEW_1310.md)。任务/分支/PR生命周期只由 live tracking 查询，不从旧Session恢复。
 
 - **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。`web/build-production.sh` 已完成构建产物清理、复制、index检查与Go build；[启动合同](workers/controller-runnable-config-startup-contract-640.md)保留配置/资源边界。Controller只清理自身创建的SSH连接池，DB及注入资源由caller持有。
-- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts，当前至2008/create_node_drafts；节点2002早已接入，无旧RED等待。
+- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts，当前至2008/create_node_drafts；节点2002已接入。
 - **Task**：Repository Create/Get/UpdateStatus/List，CreateTask、registry、RunTask、Get/List与failed-task RetryTask均已有实现。RunTask调用真实Get/UpdateStatus，domain为queued/running/success/failed；handler失败时尝试持久化failed但返回原error，不能承诺failed写入一定成功。Retry保留旧Task，以原kind/nullable node ID/opaque payload建立新queued Task，不自动运行。
 - **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
 - **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性。
