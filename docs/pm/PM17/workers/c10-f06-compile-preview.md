@@ -1,16 +1,8 @@
 # C10-F06 — Persisted Draft compile preview
 
-PM17 / [Function #1263](https://github.com/wcyws/xui/issues/1263) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-1263`，唯一 [PR #1264](https://github.com/wcyws/xui/pull/1264)，target main。intake 基线 `08b73a365fc846e59e9c2898d0acc3a4c9c12326`；provider [#1262](https://github.com/wcyws/xui/issues/1262) / [#1266](https://github.com/wcyws/xui/pull/1266) 已合并 `be7189c665ef502b381a7c47d1903c1b475f00a2`，PM fresh 核验 task/方法及产品树 `d686215dd216f01086087edd3000c5d536dbb9da`，catalog 已释放。
+PM17；[Function #1263](https://github.com/wcyws/xui/issues/1263)；[已合并 PR #1264](https://github.com/wcyws/xui/pull/1264)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)。本文保留接口与验证证据，当前领域入口见 [README](../README.md)。
 
-## 唯一启动链与范围
-
-实际 assigned cwd 的 docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE 索引 → archive/README 索引 → 本 task（Worker route/current），再读 PM17 README、DELIVERY/GITHUB 和 PRODUCT/ARCHITECTURE 相关完整保存/编译合同。核验真实 Luna/max/danger-full-access/never、当前 Linux 用户自有 HOME/CODEX_HOME/config/auth ownership、sudo、cwd、fresh Git/GitHub，不输出密钥。只操作 assigned 树，不切换共享 /work/xui 或其他 Role 工作树。先返回启动证据，等 PM 核验后实现。
-
-Worker 只允许新增 `internal/controller/drafts/preview.go`、`preview_test.go` 与 `internal/controller/store/drafts/get.go`、`get_test.go`；现有 repository.go 仅确有必要复用读取辅助，不改 F21 行为。只允许修改本文档；PM 维护 README/tracking/catalog。不改 types/document/schema/migration/app/router、PM04/05/06 产品、go.mod/sum；不删除业务/fallback/兼容。若必要变化超出允许路径，先给 PM 精确理由。
-
-全文读 accepted [#1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)；精读 [F21](c01-f21-persistent-draft.md)、[F22](c01-f22-save-draft.md)、[PM05 F04](../../PM05/workers/C11-F04.md)、[PM06 F01](../../PM06/workers/c17-f01-compile-node.md)、[PM04 provider task](../../PM04/workers/c01-f12-f18-tx-read.md)。保全依据见 [F21 旧 stack 保全](c01-f21-persistent-draft.md#旧-stack-保全)，其余历史不扫。旧 #209/#211/#213/#215 不是当前队列；/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*、旧 #197/#201 暂停 base、原 c002 ref/完整归档及历任指定资源全部保全。
-
-Worker 阶段性直接替换本文过时状态，保留有效接口、Reference 与证据；README/索引/历史或其他 current 的缺口给 PM 精确建议，不越权落盘。冲突链 Worker→PM17→Supervisor，普通技术自主解决，不猜产品。Worker 不读取、管理或等待 Zcode。不创建正式下级或替代 Worker，不开下一 Function。
+PM04 provider [#1262](https://github.com/wcyws/xui/issues/1262) / [#1266](https://github.com/wcyws/xui/pull/1266) 已合并 `be7189c665ef502b381a7c47d1903c1b475f00a2`，验收时产品树 `d686215dd216f01086087edd3000c5d536dbb9da`；接口见 [PM04 provider task](../../PM04/workers/c01-f12-f18-tx-read.md)。冻结依据见 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)，保全依据见 [F21](c01-f21-persistent-draft.md#旧-stack-保全)。
 
 ## 冻结接口与数据链
 
@@ -38,11 +30,11 @@ func (r *Repository) GetTx(ctx context.Context, tx *sql.Tx, nodeID string) (draf
 7. RawPatch.Present=false 不消费 Value；true 用 encoding/json Decoder.UseNumber 将 RawMessage 解为真实 any 后传给 compiler。null 必须到真实 F07 并失败，不能直接把 []byte/RawMessage 传给 patch 或变成空对象。保留大整数文本/真实 JSON 类型。
 8. 恰好一次真实 BuildNodeIR→CompileNode；直接返回完整 CompiledNode：NodeID/CoreType/TargetVersion/APIAddress、Config/JSON、ClientIdentities/InboundBindings/OutboundIdentities、Warnings/Validation/Trace。所有错误零完整产物并保留已有 DomainError/cause；本地投影错误使用 `drafts.preview_invalid` 与准确 ID/path，不回显凭据。不重调 F10，不建缓存/不把 NeutralFingerprint 当完整 key，不为 PM10 重编译，不写版本/时间/applied/Revision/Push。
 
-生产形状是可直接注入真实 repositories 的 service；最小集成测试证明真实 caller 链。HTTP/app 全局装配、C10 编辑 service、Push/Revision、Agent API writer 留后继，不能称 UI→Push 端到端已完成。无 workaround。
+生产形状是可直接注入真实 repositories 的 service；最小集成测试证明真实 caller 链。C02-F20/#1284 与 PM00 #1286 已接通 HTTP/app；C10-F01/F02/F03 已交付，其他编辑服务、Push/Revision、Agent API writer 留后继，不能称 UI→Push 端到端已完成。无 workaround。
 
 ## Reference 实读与选择
 
-PM 实际下载并阅读既有 `3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145–368` 与 `setting.go:446`（自身 ignored reference_projects/MHSanaei__3x-ui）。保存模板→DB inbound→ListForInbound→按实际协议 credentials 装配是采用结构；拒绝 display email 统计身份、AddTraffic/资格过滤副作用、默认端口、ensure/healing/版本桥接和额外协议。Reference 的逐次 DB 读取不是原子快照证据。Worker 实现前实际复核同 commit 文件，可自行 exact raw 下载至 assigned ignored reference_projects，不切共享 Reference checkout。
+PM 实际下载并阅读既有 `3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145–368` 与 `setting.go:446`（自身 ignored reference_projects/MHSanaei__3x-ui）。保存模板→DB inbound→ListForInbound→按实际协议 credentials 装配是采用结构；拒绝 display email 统计身份、AddTraffic/资格过滤副作用、默认端口、ensure/healing/版本桥接和额外协议。Reference 的逐次 DB 读取不是原子快照证据。
 
 XUI 实读 `store/core/transactor.go`、Draft types/document/repository/save、PM04 types/get/list、xraymodel/node.go 与 compiler/compile_node.go；结合 #1249 使用已有 WithTx/typed arms/真实构建。没有新增 Reference ID 或 pin 变化。
 
@@ -51,11 +43,9 @@ XUI 实读 `store/core/transactor.go`、Draft types/document/repository/save、P
 - 真实 app.OpenControllerDB/RunControllerMigrations；F21 GetOrCreate→F22 Save，真实 PM04 repository 准备 node/client/binding（节点使用实际 store/nodes 创建或明确测试 seed，不能伪造 provider）。用 NewPreviewService(真实 transactor,真实 draft repo,真实 client repo)→CompilePreview 完整编译。包含同一 Client 跨 VLESS/HY2、只选指定入站/disabled 不加入、独立统计身份与展示标签不同、非默认 typed/显式 Core/API、合法 patch 到 final JSON 和真实 Trace 指针；验证所有返回字段同源且读取后 Draft 版本/时间/Document 不变。
 - 同次事务用真实单连接 DB 加轻量记录/委托 wrapper 验证所有 GetTx 共用 tx，wrapper 仍调用实际 repository；成功 commit 之后修改持久值，产物保持冻结旧值。至少一次回调成功但事务返回失败证明不产出完整编译结果，最小注入只用于失败语义，不当生产装配。
 - 缺 Draft 纯读不创建；GetTx 能读传入 tx 未提交记录（使用真实 migrated DB）且外部事务由 caller 结束。RawPatch absent/合法 object/null，null 真实错误、零产物，raw number 不截断。一个真实 builder/compiler 错误与一个 repository/transaction cause 足以证明错误传播，不复制已交付全套矩阵。缺 Profile provider 真实引用错误也准确记录局限。
-- `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/drafts ./internal/controller/store/drafts -run 'TestCompilePreview|TestGetTx'`，gofmt、git diff --check；不重跑 F21/F22/compiler 全套、全仓/安全/覆盖率工程。PM 自身 assigned 树独立执行，验收/final/merge 产品一致。
+- `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/drafts ./internal/controller/store/drafts -run 'TestCompilePreview|TestGetTx'`，gofmt、git diff --check；不重跑 F21/F22/compiler 全套、全仓/安全/覆盖率工程。验收/final/merge 产品一致性证据见下节。
 
-## 当前状态
-
-PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已核验本 Worker 为 assigned `8b98/xui`、clean detached HEAD `d50a8616f677087f1419b63101cc1b15e931351b`，并授权在该树提交；不创建第二分支/PR、不 push。Linux 用户自有环境、sudo、GH 与 rollout `gpt-5.6-luna/max/danger-full-access/never` 已回证，未输出密钥。PM04 provider 已在 `origin/main` 合入并由 PM fresh 核验。
+## 实现与验证证据
 
 本次已按冻结边界实现，实际变更仅为：
 
@@ -66,7 +56,7 @@ PM `01a09b4d-4dcd-75a2-b1e7-d76e98313381` 已核验本 Worker 为 assigned `8b98
 
 定向结果：
 
-`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts ./internal/controller/store/drafts -run '^(TestCompilePreview|TestGetTx)'` → Preview 7 项、GetTx 2 项全部 PASS；gofmt 与 `git diff --check` 通过。未运行全仓、compiler/F21/F22 全矩阵、安全或覆盖率工程，符合本 task 的最小验证授权。生产接线仍不包含 HTTP/app/Push/Revision/Agent，留后继明确边界；PM 已在自身树独立验收，并集成唯一 PR、同步 README/catalog。
+`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts ./internal/controller/store/drafts -run '^(TestCompilePreview|TestGetTx)'` → Preview 7 项、GetTx 2 项全部 PASS；gofmt 与 `git diff --check` 通过。未运行全仓、compiler/F21/F22 全矩阵、安全或覆盖率工程，符合本 task 的最小验证授权。生产 HTTP/app 已由 #1286 接通；Push/Revision/Agent writer 仍属后继；PM 已在自身树独立验收，并集成唯一 PR、同步 README/catalog。
 
 ### PM 固定验收与生命周期
 
@@ -74,4 +64,4 @@ Worker 固定提交 `d376c3d79f791790cd9816aa9de52f6438cc789a`；PM 集成/验�
 
 固定产品树：`internal/controller/drafts` = `be1773f2d6b7dc61317b8b86792d22516d02a57f`；`internal/controller/store/drafts` = `3ef2a243d20ab9058d70958da5b9a0a2477331bc`。验收后只改文档；final/merge 同树证明及分支/临时树清理回执写入 #1253/#1264，避免本文自引用最终 commit。
 
-唯一 Worker 已 native completed/error=null 后归档，archived list 已确认，无 Active Worker。本轮收口后停止；用户下轮手动启动，历史 stack 与保全资源不动。Zcode none：必需 provider/凭据/事务一致性不投递，无新 Reference ID 不触发 #287；#291/#1265由 Supervisor保全下轮待验收。
+唯一 Worker 已 native completed/error=null 后归档，archived list 已确认，无 Active Worker。历史 stack 与保全资源继续保留。
