@@ -6,7 +6,7 @@
 
 Start only at actual assigned cwd `docs/README.md` unique chain: USER_REQUIREMENTS → USER_DIALOGUE index → archive/README index → this Worker route/task, then PM00 README/current, related PRODUCT/ARCHITECTURE/catalog and DELIVERY/GITHUB. Use the app-assigned worktree, never create an alternative or switch another Role/shared directory. Verify current user-owned HOME/CODEX_HOME/config/auth ownership, sudo ability, actual Terra/max/danger-full-access/never and GitHub identity without secrets. Terra max explicitly authorized because current-user Luna 403 is already established; do not retry Luna.
 
-PM00 `01a09ebd-9efb-7891-9917-2747d2c4b790` owns Issue/branch/PR, README/catalog/tracking, independent acceptance, merge and Worker lifecycle. Worker works detached at PM freeze commit, commits only allowed paths, reports exact SHA; no branch creation/push/PR/merge. Ordinary implementation choices follow actual Reference/source first; critical product choices, scope conflicts and unauthorized business deletion use Worker → PM00 → Supervisor `01a09e94-c565-7d73-9579-3846fe7f9e8c`.
+PM00 `01a09ebd-9efb-7891-9917-2747d2c4b790` owns Issue/branch/PR, README/catalog/tracking, independent acceptance, merge and Worker lifecycle. Worker works detached at PM freeze commit, commits only allowed paths, reports exact SHA; no branch creation/push/PR/merge. Ordinary implementation choices follow actual Reference/source first; critical product choices, scope conflicts and unauthorized business deletion use Worker → PM00 → Supervisor `01a09edc-14b6-7fd0-b5b0-2650fad487c4`.
 
 Worker code only:
 - `internal/controller/app/controller.go`
@@ -34,4 +34,11 @@ Worker composed the existing `NewGetService(draftRepository, NewNodeClientListRe
 
 The new production-composition proof uses the existing migrated SQLite Controller: an existing Node returns a version-one explicit empty Draft and empty client view; a separately persisted complete Draft retains its Document/version/timestamps and returns the real Client/Binding identity view; a missing Node returns F08's `404 NOT_FOUND` after F21 initialization, and that initialized Draft remains after SQLite reopen. The router test proves the original request context and path ID reach the reader once. Passed `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/app ./internal/controller/httpapi -run 'TestBuildController|TestBuildRouter'`, gofmt, and `git diff --check`.
 
-Reference correction above was verified at the pinned 3x-ui commit. The Worker will return the exact detached commit to PM00; PM00 alone manages branch `codex/pm00-draft-get-composition-1295`, PR #1296, acceptance, merge, and catalog/README/tracking updates. No workaround or authorized incomplete debt.
+Reference correction above was verified at the pinned 3x-ui commit. Worker final is `f689b7681a595dc8fc6dee3414a2ca0f91206bd7`; PM00 alone manages branch `codex/pm00-draft-get-composition-1295`, PR #1296, acceptance, merge, and catalog/README/tracking updates. No workaround or authorized incomplete debt.
+
+
+## PM acceptance and lifecycle
+
+PM independent fixed head `9d7f56c05ada9504f1fb2b77d00f8825a53a5b88`: all four product paths reviewed; 19 focused top-level app/router tests PASS, gofmt/diff-check PASS. Actual read-only SQL checks prove first initialization and F08-error initialization exist before test GetOrCreate calls. No new matrix/Core/deployment work. [Durable acceptance](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091).
+
+Worker `01a09ed5-f57c-7a23-bb79-ebec2c8253cf` naturally completed/error=null, final clean detached verified, archive succeeded and archived-list confirmed. No Active Worker. Accepted/final app tree `b4f71628901cb5a649d5e4055fd05cbe304dfb2e`, httpapi tree `8e5d36642b10ec858bd2be72c73c09a1d799dcd7`. PM current and exact catalog/API consumption maintained in original PR; merge and branch/worktree closeout in tracking #17. Existing PATCH/compile evidence remains current; no history migration required, no global index changes. PM hands final result to successor Supervisor; no next Function.
