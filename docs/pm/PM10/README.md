@@ -48,7 +48,7 @@
 - PM08 Xray runtime control
 - PM09 snapshot/event contracts
 
-**主要交付：**
+**目标交付（实现状态见下方）：**
 - 实现中心全局Client B账本/限制、Node A独立额度、持久流量采集与本地enforcement。
 - 独立保存Node A与全局Client B策略/账本；setter 不调用 Draft 服务，`BuildTrafficPolicyBundle` 从独立策略状态生成部署文档。
 - 向 PM07 交付 `TrafficPolicyDocument`；PM07 将其作为 Bundle 的可选组成部分，PM08 Apply 后不得清零既有 usage。
@@ -111,14 +111,6 @@
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
-## 建议起步
-
-1. `N03-F10` — `CounterRepo.Get(scope)`
-2. `N05-F02` — `ParseXrayStatName(name)`
-3. `N05-F03` — `ComputeDelta(lastRaw, currentRaw, bootChanged)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
-
 ## 完成定义
 
 - 本范围的用户可见能力和核心内部能力已连通。
@@ -128,7 +120,7 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
 
@@ -140,23 +132,26 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前状态
+## 当前能力与剩余目标
 
-除ParseXrayStatName、ComputeDelta、ComputeNodeUsage外，远端已交付持久counter读取、N03-F12/N05-F04原子累计/raw+boot写回与[独立cycle_delta修正](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md)；N03-F23/N03-F24 [完整collection policy存取](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers/n03-f23-n03-f24-full-collection-policy.md)也已交付。不能再把持久counter整体写成未实现。
+- 计数链：ParseXrayStatName、ComputeDelta、三模式 ComputeNodeUsage 与持久 CounterRepo.Get 已交付。N05-F04 原样单次调用 N03-F12，按精确 scope 同条 SQLite statement 累计 directional lifetime totals、独立 cycleDelta，并替换 raw uplink/downlink 与 boot ID，返回 committed row。见[独立 cycle/原子写回](workers/n03-f12-n05-f04-independent-cycle-delta.md)。node 的 cycleDelta 采用 MAX/SUM/outbound-only 结果；`NodeUsageModeInboundOutbound` 仍为 SUM 兼容 alias。
+- 策略存取：[N03-F23/N03-F24](workers/n03-f23-n03-f24-full-collection-policy.md) 已完整保存/单次读取四字段 collection policy：mode 及 client/inbound/outbound identity maps。mode-only reader 仅兼容委托；production MigrateStateDB 已组合 traffic/slots migration，PM08 N08-F04 已调用真实 store，成功/失败不修改 counters/cycle。旧 build failure 已解决，不是当前 blocker。
+- 中心身份与编译：PM04 已提供稳定 `XrayUserStatIdentity` 和绑定视图。PM06 以显式统计身份覆盖 Core email，返回同次 JSON、ClientIdentities、InboundBindings，CompiledNode 也携带 OutboundIdentities；PM17 持久预览已从同次事务冻结输入并消费 compiler。编译产物不等于节点已应用事实，不能重新推断 display email 或伪造运行映射。
+- 热移除：[N06-F06 #1205](workers/n06-f06-disable-vless-client-1203.md) 已消费真实 N04-F08。`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 顺序处理给定目标，首错保 cause/失败 tag 并停止，先前成功不回滚；空目标报错。官方固定 Xray 验证证明两个指定入站移除、控制用户及未请求入站不动。PM08 consumer 交接已同步，不重复恢复产品任务。
 
-这些Node侧provider不等于全局B账本、采集调度或enforcement主链完成；N05-F01与真实build/apply消费须按现行单配置/全局B合同核对。reset离线迟报按 PRODUCT现行规则计入新周期；旧cycle字段的存在不自动满足该产品行为。
+仍未闭合：N05-F01 采集调度、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
 
-2026-09-13 [N06-F06 #1203 / PR #1205](https://github.com/wcyws/xui/pull/1205) 已由 PM10 独立验收；真实 N06-F06→N04-F08 调用已实现。接口/复现/最终生命周期见[本片任务](workers/n06-f06-disable-vless-client-1203.md)及 [tracking #715](https://github.com/wcyws/xui/issues/715)。
+热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
-`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 接收真实认证 email/入站 tags；按顺序移除，首错停止保留 cause 与失败 tag，先前成功不回滚。空目标报错，不从 collection metadata 推导 binding/资格。PM 用官方 Xray 26.7.28 独立验证两个目标入站移除、控制用户与第三入站不动，以及错误/取消传播。
+## 本轮文档修复
 
-N06-F05、资格、生产目标来源和 Agent 调用仍缺；本叶子的 nil 只表示给定目标全部移除。热移除不承诺存量连接立即终止，全部用户限制与完整 Apply 尚未闭合。PM08 [provider 交接](https://github.com/wcyws/xui/issues/715#issuecomment-5651349710)已接收，认证验证继承 #1200，不重复派 provider。
+原正式 PM10 按用户复用授权参与 [#1303](https://github.com/wcyws/xui/issues/1303) / [#1304](https://github.com/wcyws/xui/pull/1304)，仅在原总分支串行修正文档，不恢复产品 Worker。README 与全部 11 份 task 全文已核对；具体已改/未改、相关代码阅读边界和检查见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)。本批提交由 Supervisor 随总 PR 集成；[tracking #715](https://github.com/wcyws/xui/issues/715) 保存领域能力与本批回执。
 
-本片验收/交付与生命周期证据见 [tracking #715](https://github.com/wcyws/xui/issues/715)，不从历史 Session 记录恢复执行。
+Zcode: none（本轮仅修正文档，没有新增 Reference；相关 #287 的新增 Reference 触发未满足，traffic/quota enforcement 亦属协议禁止投递范围）。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM10/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 

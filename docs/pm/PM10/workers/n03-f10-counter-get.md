@@ -1,34 +1,13 @@
 # N03-F10 — CounterRepo.Get(scope)
 
-任务：实现 `N03-F10 CounterRepo.Get(scope)`，读取 exact Node-local traffic counter baseline。
+`CounterRepo.Get(scope TrafficScope) (TrafficCounter, error)` 从调用方已打开、已迁移的 Node state DB 读取精确 `(scope_type, scope_id)` 行。实现为 `internal/node/state/counters/repository.go`。
 
-- 目标：从 caller-owned、已迁移的 Node state DB 读取一个 exact `(scope_type, scope_id)` row，并返回既有
-  `TrafficCounter` 的全部字段，包括 lifetime/cycle、last raw uplink/downlink、Xray boot ID 与 updated_at。
-- 输入/输出：`counters.TrafficScope` → `counters.TrafficCounter, error`。
-- 调用关系：本 Function 只调用 SQLite；未来 N05-F01 消费 persisted raw/boot baseline。本任务不接入 caller。
-- 允许代码路径：`internal/node/state/counters/**`。
-- 允许文档路径：本文件与 `docs/pm/PM10/README.md`；只有直接相关内容确需迁移时才处理 PM10 领域
-  route/index/archive 并同步索引。
-- 错误/日志：使用 catalog event `COUNTER_REPO_GET`；成功后 debug。not-found 必须使用既有
-  `derrors.CodeNotFound` 并保留 `sql.ErrNoRows` cause；其他 dependency/read/return 失败保留底层 cause，
-  不新增重试、多层包装或无需求校验。
-- Reference：实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际读适用源码、模板与调用流程，结合现行合同择优并记录来源；已有 provider/合同不构成免读依据。本次不新增外部研究声明。
-- 最小证明：SQLite 临时库测试 exact scope 与全部字段；not-found identity/cause；重开 DB 后仍可读取。
-  运行 focused package/migration test、package vet、gofmt、diff/path check。
-- 数据流：exact TrafficScope → parameterized SQLite SELECT → full persisted TrafficCounter → future N05-F01 baseline。
-- GitHub：tracking #715；Function Issue #757；唯一 branch `pm10/n03-f10-counter-get-757`；交付 PR #758。
-- 临时变通/技术债：无。
-- 不在本任务处理：N03-F11、N03-F12/N05-F04 raw+boot atomic writeback、N05-F01、policy reader、
-  user→client/report、PM08 runtime、quota/enforcement、Agent wiring、schema/migration、Zcode。
-- 文档整理：启动、关键节点与 Ready handoff 时整理本任务 current/证据；按相关性归档并同步索引，不只追加。
-- 上下文规则：从系统分配 cwd 的 `docs/README.md` 严格走唯一启动链，读 Worker route、本文件、PM10 README、
-  live #715/#757、DELIVERY/GITHUB、active N03-F10/N03-F12/N05-F01 catalog、真实 counter code；archive/source
-  仅按需精确展开，不递归读取 docs，不读取或管理 Zcode。
-- 冲突上报：current/catalog/schema/error 语义出现冲突时立即停止受影响实现，按 Worker → PM10 → Supervisor
-  报告精确位置、影响与待裁决项，不自行猜测或扩张 shared contract。
+参数化 SELECT 返回 `Scope`、lifetime uplink/downlink、`CycleUsage`、`LastRawUplink`、`LastRawDownlink`、`XrayBootID`、`UpdatedAt`。本函数只读，不管理数据库生命周期；未来 N05-F01 从此取得持久 raw/boot baseline，N05-F01 尚未实现。
 
-## Final evidence
+成功记录 `COUNTER_REPO_GET` debug；missing 返回 domain not-found 并保留 `sql.ErrNoRows`，依赖、读取或时间解析失败保留 cause。写回由 [N03-F12/N05-F04](n03-f12-n05-f04-independent-cycle-delta.md) 完成，现已包含独立 cycle delta 与 raw/boot 原子更新。
 
-- `CounterRepo.Get(scope)` 使用参数化 `(scope_type, scope_id)` SELECT，返回全部持久字段；nil dependency、not-found cause/identity、read/parse failure 和 success debug 遵循现有 repository 风格。
-- 实现提交 `850f523bf471029a86802160e6d8fed4ba7d7745`；PR #758 与最终 lifecycle 查 GitHub/Git，不在本文件保存动态状态。
-- focused package/migration tests、vet、gofmt、diff/path check 已通过；current 行为仍以代码和 PM10 README 为准。
+## 固定版本证据
+
+[Issue #757](https://github.com/wcyws/xui/issues/757)、[PR #758](https://github.com/wcyws/xui/pull/758)、[tracking #715](https://github.com/wcyws/xui/issues/715)；实现 `850f523bf471029a86802160e6d8fed4ba7d7745`。原 focused package/migration tests、vet、gofmt、diff/path check 通过，证明 exact scope、全部返回字段、not-found identity/cause、重开 DB 后读取。该叶子验证不代表采集调度、额度或全局账本完成。
+
+验证记录对应所列固定交付版本；本轮仅文档核对，未重跑产品测试。当前领域目标、缺口与完整索引见 [PM10 README](../README.md)。

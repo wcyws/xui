@@ -1,49 +1,28 @@
 # N03-F12 — CounterRepo.AddDelta
 
-任务：`N03-F12 CounterRepo.AddDelta(scope, delta)`
+## 当前接口与数据流
 
-目标：在 Node-local SQLite `state.db` 中按精确 `(scope_type, scope_id)` 唯一保存 traffic counter，并以单条原子写入累加 uplink/downlink delta；成功返回与已提交状态一致的 `TrafficCounter`。
+```go
+AddDelta(scope TrafficScope, directionalDelta TrafficDelta,
+    cycleDelta, rawUplink, rawDownlink int64, xrayBootID string) (TrafficCounter, error)
+```
 
-包含的 Function IDs：仅 `N03-F12`。
+实现 `internal/node/state/counters/repository.go`；直接 caller 为 N05-F04。`TrafficScope{Type, ID}` 的类型为 `node|inbound|client|outbound`，`TrafficDelta{Uplink, Downlink}` 为 int64 bytes。一次 SQLite `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING` 按精确 scope 插入或累计：
 
-输入/输出与调用接口：
+- `UplinkTotal += directionalDelta.Uplink`、`DownlinkTotal += directionalDelta.Downlink`；
+- `CycleUsage += cycleDelta`，不在 repository 内固定为 directional sum 或重算模式；
+- 同时替换 `LastRawUplink`、`LastRawDownlink`、`XrayBootID` 和 `UpdatedAt`，返回同一 statement 的 committed row。
 
-- `TrafficScope`：`Type` 取 current 产品词汇 `node|inbound|client|outbound`，`ID` 保存对应标识。
-- directional delta：`Uplink`、`Downlink`，使用与现有 traffic provider 一致的 `int64` bytes。
-- 返回 `TrafficCounter`：至少承载 `Scope`、`UplinkTotal`、`DownlinkTotal`、`CycleUsage`、`LastRawUplink`、`LastRawDownlink`、`XrayBootID`、`UpdatedAt`；本函数只累加 lifetime totals 与 `CycleUsage`，不修改 raw baseline 或 boot identity。
-- 唯一直接 caller：`N05-F04 ApplyCounterDelta(scope, delta)`；本任务不实现 caller。无 catalog 上游 Function、无直接 callee。
+node 的 cycleDelta 由未来 caller 采用 [N05-F05](n05-f05-compute-node-usage.md) 的结果；其他计数 scope 按 directional sum 传入。原子写回和独立 cycle 的现行证明见 [N03-F12/N05-F04 修正](n03-f12-n05-f04-independent-cycle-delta.md)。未来 N05-F01 的完整采集链仍缺。
 
-主要代码路径：`internal/node/state/counters`、`migrations/node/traffic`。
+schema 位于 `migrations/node/traffic/migrations.go`，production `core.MigrateStateDB` 已组合该域 migration；repository 只绑定调用方的已迁移 DB。稳定 event 为 `COUNTER_REPO_DELTA`，failure code 为 `node.counter_repo_delta_failed`，写入/返回失败保留 cause；没有 retry/fallback。event 不等于 DomainError code。
 
-允许修改的代码路径：仅 `internal/node/state/counters/**`、`migrations/node/traffic/**`。
+## 初次交付的固定证据
 
-允许修改的文档路径：仅本文件；PM 负责 `docs/pm/PM10/README.md` 与 tracking #715。
+[Issue #742](https://github.com/wcyws/xui/issues/742) / [PR #743](https://github.com/wcyws/xui/pull/743)，merge `ff8b7bda2ced85f7678f9170a7c4821665f0e9a2`；基线 `3642e1396ded5ddc0f37744e8d3792f1725df189`、实现 `2678909`。产品文件为 repository、对应测试和 traffic migration。
 
-错误/日志行为：稳定 event/debug identity 为 `COUNTER_REPO_DELTA`；结构化失败 code 为 `node.counter_repo_delta_failed`；数据库不可用或写入/返回失败必须保留 cause。保持现有 Node state 风格，不新增配置、retry、fallback、多层异常捕获或理论性防御。
+该版本的 SQLite 验证证明首次创建、重复累计、scope 隔离、原子性/并发不丢增量、reopen、RETURNING 与持久行一致。`go test -count=1 ./internal/node/state/core ./internal/node/state/counters ./internal/node/traffic ./migrations/node/core ./migrations/node/traffic`、新增包 vet、gofmt、diff/path check 通过。原全仓运行只在 `internal/node/ipc/common` 的 `TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败并单独复现；这是固定版本环境证据，不是当前 blocker。
 
-迁移责任：counter schema 由 `migrations/node/traffic` 显式定义；不得修改 PM01-owned `migrations/node/core` runner/registry。测试可直接应用本域 migration，当前 Agent startup 尚未组合 domain migration 不属于本 Function。
+初次交付验证不能替代后来 raw/boot、独立 cycle 的证明；当前调用使用上方完整签名。
 
-最小实现语义：
-
-1. exact scope 由数据库唯一约束保证；首次 delta 原子创建 counter，后续 delta 原子累加同一行。
-2. `UplinkTotal += delta.Uplink`、`DownlinkTotal += delta.Downlink`、`CycleUsage += delta.Uplink + delta.Downlink`。
-3. 同一条 SQLite statement 完成 upsert/累加并返回最终行；不得 read-modify-write。
-4. raw baseline 与 boot ID 在首次创建使用零值，后续 AddDelta 保持不变。
-
-完成证明：SQLite 临时文件测试覆盖首次创建、重复累加、scope 唯一隔离、事务原子性/并发不丢增量、关闭并重开库后持久化、返回值与持久状态一致；运行 focused package tests、package vet、gofmt 和允许路径 diff check。只保留证明这些高价值状态转换的最小测试。
-
-GitHub：PM tracking [#715](https://github.com/wcyws/xui/issues/715)；Function Issue [#742](https://github.com/wcyws/xui/issues/742) 已关闭；唯一产品 PR [#743](https://github.com/wcyws/xui/pull/743) 已合并为 `main@ff8b7bda2ced85f7678f9170a7c4821665f0e9a2`。
-
-基线：`origin/main@3642e1396ded5ddc0f37744e8d3792f1725df189`。
-
-不在本任务处理：N03-F10/F11/F13/F14、N05-F04/N05-F01、scheduler、quota、enforcement、Controller、Agent wiring、shared migration composition、Zcode。
-
-文档整理：在本文件记录实现 head、验证和遗留项；无相关历史迁移。发现 current/catalog/source 冲突时列出精确路径、事实和影响，立即按 Worker → PM10 → Supervisor 上报，不自行改 shared contract 或猜测产品行为。
-
-启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
-
-实现 head：`2678909`（`feat(pm10): implement N03-F12 counter delta`）。实现路径为 `internal/node/state/counters/repository.go`、`internal/node/state/counters/repository_test.go`、`migrations/node/traffic/migrations.go`；使用显式 traffic migration 与单条 SQLite `INSERT ... ON CONFLICT ... DO UPDATE ... RETURNING`，保持 exact scope 唯一、total/cycle 原子累加、raw baseline/boot identity 不变，并返回同一 statement 的最终行。
-
-验证：`go test -count=1 ./internal/node/state/core ./internal/node/state/counters ./internal/node/traffic ./migrations/node/core ./migrations/node/traffic` 通过；新增包 `go vet`、gofmt、diff/path check 通过。`go test -count=1 ./...` 仅在未修改的 `internal/node/ipc/common` 的 root 权限探测测试 `TestListenUnixSocketRejectsSymlinkAndAmbiguousProbe/permission_probe` 失败，已单独复现，不属于本任务路径。
-
-遗留项：PM10 已裁决保持 current Node state error style：`COUNTER_REPO_DELTA` 为稳定 event/debug identity，`node.counter_repo_delta_failed` 为结构化 failure code；不要求以 uppercase identity 做 `errors.Is`/`CodeOf` 匹配。旧 source catalog 的角色编排已删除；current ownership 只认 active catalog。未新增第二 Function Issue/产品 PR，未修改 core runner/registry、caller 或 shared contract。
+验证记录对应所列固定交付版本；本轮仅文档核对，未重跑产品测试。当前领域目标、缺口与完整索引见 [PM10 README](../README.md)。
