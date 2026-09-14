@@ -19,6 +19,7 @@
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17 |
 
+
 `GET /api/v1/nodes/{id}/draft` has no request body and returns real `DraftView` (`draft`, `node_clients`) through the common envelope. It calls C10-F01 once; missing Draft initialization and F08 failure retention follow that service. Router registration remains a PM00 consumer responsibility.
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
@@ -94,6 +95,10 @@
 | GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### C02-F17 Draft GET HTTP冻结
+
+`GET /api/v1/nodes/{id}/draft` 无 request body，返回真实 `DraftView`（`draft`、`node_clients`）common envelope；单次调用 C10-F01。缺行初始化及 F08 失败保留初始化由 F01 负责，router 尚待 PM00。
 
 ### C02-F18 Draft PATCH HTTP冻结
 
