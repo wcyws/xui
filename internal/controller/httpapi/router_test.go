@@ -16,6 +16,7 @@ import (
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
 	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
@@ -230,8 +231,48 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=18") {
+	if !strings.Contains(logs.String(), "route_count=19") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
+	}
+}
+
+func TestBuildRouterDraftGetUsesExactPathIDAndContext(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerDraftGetContextKey{}, "caller")
+	reader := &routerDraftReader{}
+	router := BuildRouter(Services{
+		DraftReader: reader,
+		SPA:         http.NotFoundHandler(),
+	})
+	request := httptest.NewRequest(
+		http.MethodGet,
+		"/api/v1/nodes/route-node-id/draft?node_id=query-node-id",
+		nil,
+	).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("Draft GET route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if reader.calls != 1 {
+		t.Fatalf("Draft reader calls = %d, want 1", reader.calls)
+	}
+	if reader.ctx != ctx {
+		t.Fatalf("Draft reader context = %p, want exact context %p", reader.ctx, ctx)
+	}
+	if reader.nodeID != "route-node-id" {
+		t.Fatalf("Draft reader node ID = %q, want route-node-id", reader.nodeID)
+	}
+	var envelope struct {
+		OK   bool                   `json:"ok"`
+		Data domaindrafts.DraftView `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode Draft GET response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || envelope.Data.Draft.NodeID != "route-node-id" {
+		t.Fatalf("Draft GET response = %#v, want successful route view", envelope)
 	}
 }
 
@@ -546,6 +587,21 @@ type routerTestServices struct {
 	creator    routerCredentialCreator
 	updater    routerCredentialUpdater
 	deleter    routerCredentialDeleter
+}
+
+type routerDraftGetContextKey struct{}
+
+type routerDraftReader struct {
+	calls  int
+	ctx    context.Context
+	nodeID string
+}
+
+func (r *routerDraftReader) GetOrCreateDraft(ctx context.Context, nodeID string) (domaindrafts.DraftView, error) {
+	r.calls++
+	r.ctx = ctx
+	r.nodeID = nodeID
+	return domaindrafts.DraftView{Draft: domaindrafts.Draft{NodeID: nodeID}}, nil
 }
 
 type routerDraftCompileContextKey struct{}

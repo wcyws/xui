@@ -72,7 +72,7 @@
 
 ## 协作关系
 
-**实现依赖：** 平台基础无业务 PM 前置；本次 Draft compile composition 依赖已合并 PM17 C02-F20 / C10-F06，与同一 DB 的既有 Draft/Client repositories。
+**实现依赖：** 平台基础无业务 PM 前置；本次 Draft GET composition 依赖已合并 PM17 C02-F17 / C10-F01及 PM04 C09-F08，与同一 DB 的既有 Draft/Client repositories。
 
 直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
 
@@ -84,7 +84,7 @@
 |---|---|---|
 | Controller 状态与任务信息流 | `remnawave/panel` | 观察中心化节点管理对象和任务反馈；不采用其通信拓扑 |
 
-只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+实现前先实际查阅适用参考源码/模板，优先复用已登记缓存；结合 XUI 合同择优，记录 commit、文件与采用/拒绝原因。参考冲突或查后仍无法决定才沿 Role 链升级。
 
 ## 建议起步
 
@@ -118,11 +118,13 @@
 
 [Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) / [PR #1280](https://github.com/wcyws/xui/pull/1280) 已合并，保留同一 DB/transactor → Draft repository/service → Services → BuildRouter → `PATCH /api/v1/nodes/{id}/draft` 的保存能力。完整接口及独立验收见 [任务证据](workers/draft-patch-composition.md)；保存只表示中心持久化，不表示节点应用。本轮不重做。
 
-本轮 [#1285](https://github.com/wcyws/xui/issues/1285) / [tracking #17](https://github.com/wcyws/xui/issues/17) 补强 C00-F04/C02-F01，把已合并 PM17 [#1284](https://github.com/wcyws/xui/pull/1284) 的编译预览接入真实 Controller。Supervisor 已明确放行，provider merge `3788b987ac21ce16236f9c3c74dad3d73f375f1c`、catalog 释放均已 fresh 核验。唯一实现分支 `codex/pm00-draft-compile-composition-1285`；唯一正式 Worker `01a09c2f-72b0-7be1-824d-f226bbf6dcac` 已自然 completed/error=null 并归档，无 Active Worker；assigned `215d/xui` 的最终 detached `3d89c49a50cca89e77243b489d9034d04ba94a0e` 在归档前确认干净且产品树与验收一致。实际 Luna/max/danger-full-access/never、capi 自有环境/sudo/GH 已核验。原 [PR #1286](https://github.com/wcyws/xui/pull/1286) 已实施并通过验收，合并与分支收口事实同轮记录于 [tracking #17](https://github.com/wcyws/xui/issues/17)。不启动下一 Function。
+本轮 [#1295](https://github.com/wcyws/xui/issues/1295) / [PR #1296](https://github.com/wcyws/xui/pull/1296) 补强 C00-F04/C02-F01，已完成真实 Draft GET 装配并通过独立验收；合并及分支收口事实见 [tracking #17](https://github.com/wcyws/xui/issues/17)。同一 DB/transactor/Draft+Client repositories → NewGetService（NewNodeClientListReader）→ Services.DraftReader → NewGetHandler → GET /api/v1/nodes/{id}/draft。响应沿 provider DraftView；缺行初始化 version1，已有完整 Draft 不变；F08失败保留已提交初始化，不承诺跨读取快照或节点应用。精确范围、接口、验证见 [本次任务](workers/draft-get-composition.md)。
 
-已实施并通过验收的链：已有同 DB/transactor 的 Draft/Client repositories → `NewPreviewService` → `Services.DraftCompiler` → `NewCompileHandler` → `POST /api/v1/nodes/{id}/draft/compile`。请求 `{}`，目标/Core/API/patch 仅读保存 Document；响应完整编译产物/JSON/Trace，成功与失败均不写 Draft、不推进版本/applied。只做装配，不新增 DTO、领域编译/保存规则、默认端口、Profile 或 override。[独立验收](https://github.com/wcyws/xui/pull/1286#issuecomment-5655586117)在 fixed `af29b73f9d7a9e6b03029809784748018fec42d8` 通过17项相关顶层测试及格式/路径检查，证明真实PATCH保存、Client/Binding编译为JSON/Trace、成功/失败后完整Draft不变及数据库重开；app树 `3511699b7ebb3f46f9d835ac1c2808e273c65e2b`、httpapi树 `a80899207a89d3ce1bda54b2b5ea56c80ade526e` 与Worker一致。接口与证据维护于 [本次任务](workers/draft-compile-composition.md)。
+[独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)固定 `9d7f56c05ada9504f1fb2b77d00f8825a53a5b88`，19项 app/router 顶层测试及格式/范围检查通过；真实生产迁移SQLite初始化、完整Draft不变、绑定视图、F08 404与初始化保留/reopen均有证据。先用只读SQL证明行已存在，避免测试GetOrCreate自行补行。唯一Worker `01a09ed5-f57c-7a23-bb79-ebec2c8253cf`，actual assigned `f6d8/xui`、Terra/max/danger-full-access/never，自然 completed/error=null后归档且archived list确认；最终 `f689b7681a595dc8fc6dee3414a2ca0f91206bd7` 干净detached，无 Active Worker。验收/Worker-final产品树 app `b4f71628901cb5a649d5e4055fd05cbe304dfb2e`、httpapi `8e5d36642b10ec858bd2be72c73c09a1d799dcd7`一致。无workaround或授权未完成债。
 
-正式 PM00 `01a09c14-7297-7182-9a1e-e853ac2793f9` 使用实际 assigned `e4e2/xui`；真实 rollout Astra/medium/danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth/GH ownership、sudo uid0、GitHub wcyws 已核验。未操作共享工作树或保全资源。无 workaround 或授权未完成债。
+已交付编译预览链（#1286）：已有同 DB/transactor 的 Draft/Client repositories → `NewPreviewService` → `Services.DraftCompiler` → `NewCompileHandler` → `POST /api/v1/nodes/{id}/draft/compile`。请求 `{}`，目标/Core/API/patch 仅读保存 Document；响应完整编译产物/JSON/Trace，成功与失败均不写 Draft、不推进版本/applied。只做装配，不新增 DTO、领域编译/保存规则、默认端口、Profile 或 override。[独立验收](https://github.com/wcyws/xui/pull/1286#issuecomment-5655586117)在 fixed `af29b73f9d7a9e6b03029809784748018fec42d8` 通过17项相关顶层测试及格式/路径检查，证明真实PATCH保存、Client/Binding编译为JSON/Trace、成功/失败后完整Draft不变及数据库重开；app树 `3511699b7ebb3f46f9d835ac1c2808e273c65e2b`、httpapi树 `a80899207a89d3ce1bda54b2b5ea56c80ade526e` 与Worker一致。接口与证据维护于 [本次任务](workers/draft-compile-composition.md)。
+
+正式 PM00 `01a09ebd-9efb-7891-9917-2747d2c4b790` 使用实际 assigned `b78e/xui`；Astra/medium/danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth、sudo uid0、GitHub wcyws 已核验。上一轮 compile #1286 已交付，不重做；有效接口与验证索引保留。
 
 Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserve #287 的新增 ID 条件未触发）。
 
@@ -132,6 +134,7 @@ Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserv
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [Draft GET 真实 Controller 装配](workers/draft-get-composition.md)
   - [编译预览真实 Controller 装配](workers/draft-compile-composition.md)
   - [Draft PATCH 真实 Controller 装配](workers/draft-patch-composition.md)
   - [c00-f01-controller-config-644](workers/c00-f01-controller-config-644.md)

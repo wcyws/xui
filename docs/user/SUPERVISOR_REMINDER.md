@@ -4,16 +4,13 @@
 
 ## 当前执行
 
-本任务 `01a09e94-c565-7d73-9579-3846fe7f9e8c` 已接管，实际 assigned cwd 是 `/work/xui`。Supervisor 不以独立
-worktree 为启动条件；前轮停止仅约束前轮。用户要求仔细修正文档歧义并开始工作，[原文](../archive/2026-09-14_USER_SUPERVISOR_SCOPE.md)已保全。
-前任01a09c55最终完成后已归档；#1288/#1287与#1290/#1289终态已核验。
+当前 Supervisor `01a09edc-14b6-7fd0-b5b0-2650fad487c4` 按用户要求接替前任上下文故障，实际 assigned cwd 为 `/work/xui`；[用户原文](../archive/2026-09-14_USER_SUPERVISOR_CONTEXT_RECOVERY.md)已保全。不以独立 worktree 为接管条件。
 
-本轮全局文档[#1291](https://github.com/wcyws/xui/issues/1291)与[发现清单](../core/REVIEW_2026-09-14_ROLE_WORDING.md)同步。
-Supervisor可完成自身文档PR合并，产品实现、终验、返修、合并和Worker管理仍归PM。
+用户最新要求本轮完成后手动交接：不再新建任务、不中断已派 PM/Worker；等待当前任务自然收口后完成文档和完整提示，不自动创建继任。
 
-已派新PM17 `01a09ead-fcd3-7732-88ae-992dcec52956` / C02-F17 #1292；原Worker403模型组不含Luna，PM已在原任务切Terra max恢复，
-由PM继续等待、验收及自然收口，不重复创建。后续PM00装配真实GET入口，provider未完成前不启动实现。
-已有F01及PATCH/compile不重复；能力和依赖见[STATUS](../core/STATUS.md)，实现估算32.9%不是端到端完成率。
+接续唯一全局文档 [#1291 / #1293](https://github.com/wcyws/xui/pull/1293)，整理职责歧义、真实状态及 owning PM 提供的精确文档补丁；[原检查范围](../core/REVIEW_2026-09-14_ROLE_WORDING.md)保留，不冒称全部文档审核。
+
+配置读取适配器 #1294 与真实Controller装配 #1296 已合并，两个PM产品任务已最终返回；PM00已归档，PM17文档分支与归档随文档PR收口。最终Role状态见[#1291收口](https://github.com/wcyws/xui/issues/1291)。本轮停止新任务，完成[手动交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_GET.md)后由用户新开继任；本任务保持可见。既有GET/PATCH/compile不重复；能力与剩余依赖见[STATUS](../core/STATUS.md)。
 
 ## 执行边界
 

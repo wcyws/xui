@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-14 Supervisor 上下文故障接替](2026-09-14_USER_SUPERVISOR_CONTEXT_RECOVERY.md)
+
 - [2026-09-14 Supervisor 目录、职责与文档纠正](2026-09-14_USER_SUPERVISOR_SCOPE.md)
 
 - [2026-09-14 编译预览 HTTP 接通后持续继任](2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)
@@ -101,6 +103,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-14 配置读取HTTP与真实装配手动交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_GET.md)：上下文故障接替、原任务自然收口、文档纠正与继任边界。
 
 - [2026-09-14 启动与职责歧义修订](../core/REVIEW_2026-09-14_ROLE_WORDING.md)：本轮实际全文/局部阅读范围、具体误导和修正，不代表全产品文档审查。
 
