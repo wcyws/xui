@@ -88,7 +88,7 @@
 
 ## 本轮交付
 
-C10-F01 已由 #1290 合并并由本任务消费，保留其真实 DraftView、F21 初始化与 F08 错误边界证据。C02-F17 已由 PR #1294 合并，产品验收 commit `8b7f97d1`；PM 在该 fixed head 运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/httpapi/drafts`（全部通过）与 `git diff --check`。测试覆盖成功 envelope/字段、真实 F01 读取链、NOT_FOUND 映射及 provider/writer cause；HTTP 测试使用真实 F01 service 与最小测试依赖，未做生产 SQLite 集成。适配器自身不新增副作用，但 F01 缺行会初始化且 F08 失败保留初始化。Worker `01a09eb0` 在 Luna 403、Terra relay 断流后于同一任务恢复，最终自然完成并归档；分支已合并删除。PM00 后续负责 router 装配。
+C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始化与 F08 边界证据。C02-F17 由 PR #1294 合并；PM 当前验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f3`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。验证命令 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/httpapi/drafts -run '^TestHandleGetDraft'`：3项匹配测试全部 PASS（ReturnsProviderView、MapsProviderError、PreservesProviderAndWriterCauses），以及 `git diff --check`；测试为最小注入依赖，未做生产SQLite集成。adapter 不新增副作用，F01 缺行初始化且 F08 失败保留初始化。Worker 已自然完成归档，分支已合并删除；PM00 后续负责 router 装配。
 
 ## 完成定义
 
@@ -219,6 +219,3 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 
 Zcode 回执：`none`（F01为C02-F17下一必需provider；fresh #287仅新增Reference ID触发，本次沿用3x-ui，无新ID）。既有#291/#1265已由PM06独立验收合mirror，不是本片依赖。
 
-### C02-F17 当前交付（2026-09-14）
-
-GET `/api/v1/nodes/{id}/draft` 已由 PR #1294 合并（产品树 `8b7f97d1`）。Worker `01a09eb0` 在 Luna 403 后按既有授权于同一任务切换 Terra/max，最终自然完成并归档。PM fixed head `8b7f97d1` 独立运行 `/home/capi/.local/go1.27.1/bin/go test -count=1 ./internal/controller/httpapi/drafts`（全部通过）及 `git diff --check`。适配器一次调用 F01，返回真实 DraftView；F01 缺行初始化、F08 失败保留初始化，适配器自身不新增副作用。PM00 后续负责 router 装配。Zcode: none（F17 是 PM00 必需 provider；#287 未触发新 Reference ID，本轮无新增可投递任务）。
