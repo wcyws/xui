@@ -8,9 +8,9 @@
 
 跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)已由原任务恢复，交付[#1313](https://github.com/wcyws/xui/pull/1313)：14份README通用Reference段、10个函数条目、四处生产装配与正反向调用关系，253个本地链接/锚点通过；实际阅读范围见[报告](REVIEW_2026-09-14_ROUND2.md)。任务已归档、干净工作区已回收。
 
-PM00 [#1310](https://github.com/wcyws/xui/issues/1310)全文读取39份文档，34份未提交修改保全，接续原任务完成内容核验与交付。
+PM00 [#1310](https://github.com/wcyws/xui/issues/1310)已由原任务恢复并交付[#1314](https://github.com/wcyws/xui/pull/1314)，39份原文全文复查、34份修订及[逐文件报告](../pm/PM00/DOCUMENT_REVIEW_1310.md)，90个本地链接/锚点与针对性验证通过。任务已归档、干净工作区回收。共享catalog三项配置字段、RegisterHandler返回值和Task List调用边仍待补齐，详见报告。
 
-用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer已交付，继续原PM00；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
+用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
 
 Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 
