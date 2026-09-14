@@ -72,7 +72,7 @@
 
 ## 协作关系
 
-**实现依赖：** 平台基础无业务 PM 前置；本次 Draft GET composition 依赖已合并 PM17 C02-F17 / C10-F01及 PM04 C09-F08，与同一 DB 的既有 Draft/Client repositories。
+**实现依赖：** 平台基础无业务 PM 前置；已交付 Draft GET/PATCH/compile 装配消费 PM17 HTTP/service 及 PM04 Client/Binding provider，与同一 DB 的 Draft/Client repositories。
 
 直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
 
@@ -85,15 +85,6 @@
 | Controller 状态与任务信息流 | `remnawave/panel` | 观察中心化节点管理对象和任务反馈；不采用其通信拓扑 |
 
 实现前先实际查阅适用参考源码/模板，优先复用已登记缓存；结合 XUI 合同择优，记录 commit、文件与采用/拒绝原因。参考冲突或查后仍无法决定才沿 Role 链升级。
-
-## 建议起步
-
-0. `GO-SCAFFOLD` — 初始化 `go.mod`、三个 `cmd/` 入口目录和最小包树；不实现领域行为。
-1. `C00-F01` — `LoadControllerConfig(path, env)`
-2. `C01-F01` — `Migrate(ctx)`
-3. `C01-F02` — `WithTx(ctx, fn)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
 
 ## 完成定义
 
@@ -108,52 +99,64 @@
 
 - 平台提供 caller-owned DB、唯一迁移 runner、Task 及 HTTP composition；领域配置持久化由 PM17、额度账本由 PM10负责，PM00不吸收领域规则。
 - Push/API 的接收或 Task 建立不等于节点已生效；Task 必须承载 PM07/PM08 返回的真实阶段与结果，最终结果通过真实 HTTP/IPC 链路交给 PM16。
-- Controller 离线不使节点服务退出；polling/telemetry 缺失或初始化失败不阻塞 HTTP/API/SPA，read side 明确 unavailable。
+- Controller 离线不使节点服务退出；polling/telemetry 缺失或初始化失败不阻塞 HTTP/API/SPA；read side 按实际可信快照判断，缺少可信数据时明确 unavailable。
 
 ## 当前状态
 
-已交付 runnable Controller/config/key/HTTPS/embed/HTTP composition、共享错误/结果与 SQLite 基础；有效启动合同见 [runnable contract](workers/controller-runnable-config-startup-contract-640.md)。远端已交付 Task repository、创建、handler registry、runner、读取/列表与 failed-task retry；通用 `GET /api/v1/tasks?limit=N`（C02-F76，必填正整数 limit）及详情已接真实持久化链。[RetryTask 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C06-F08.md)保留旧 failed Task，仅以原 kind、nullable node ID、opaque payload 创建新 queued Task；不据此推断调度、取消、日志或 artifact 已完成。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮仅文档修复 [#1310](https://github.com/wcyws/xui/issues/1310)，归属总任务 [#1303](https://github.com/wcyws/xui/issues/1303)；无 Active Worker，不增加产品功能计数。实际阅读、源码核对、修订与跨域剩余见 [本轮复查记录](DOCUMENT_REVIEW_1310.md)。任务/分支/PR生命周期只由 live tracking 查询，不从旧Session恢复。
 
-[Dashboard production composition 证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers/C28-F01-production-composition.md)确认 migration 2007 与 persisted Snapshot reader 已接入真实 Controller/HTTP。可信 Snapshot 缺失时仍为 unavailable；持续采集/polling是否闭合须按真实 provider另核。
+- **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。`web/build-production.sh` 已完成构建产物清理、复制、index检查与Go build；[启动合同](workers/controller-runnable-config-startup-contract-640.md)保留配置/资源边界。Controller只清理自身创建的SSH连接池，DB及注入资源由caller持有。
+- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts，当前至2008/create_node_drafts；节点2002已接入。
+- **Task**：Repository Create/Get/UpdateStatus/List，CreateTask、registry、RunTask、Get/List与failed-task RetryTask均已有实现。RunTask调用真实Get/UpdateStatus，domain为queued/running/success/failed；handler失败时尝试持久化failed但返回原error，不能承诺failed写入一定成功。Retry保留旧Task，以原kind/nullable node ID/opaque payload建立新queued Task，不自动运行。
+- **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
+- **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性。
+- **Draft HTTP**：[PATCH #1280](https://github.com/wcyws/xui/pull/1280)、[compile #1286](https://github.com/wcyws/xui/pull/1286)、[GET #1296](https://github.com/wcyws/xui/pull/1296)均已装配。GET初始化缺行且F08失败保留已提交初始化；PATCH只保存中心；compile读取保存Document并保持Draft/version/applied不变。完整接口、独有Reference与固定验证分别留在下方任务，不能扩大为网页/Push/节点Apply完成。
 
-[Draft PATCH composition #1279](https://github.com/wcyws/xui/issues/1279) / [PR #1280](https://github.com/wcyws/xui/pull/1280) 已合并，保留同一 DB/transactor → Draft repository/service → Services → BuildRouter → `PATCH /api/v1/nodes/{id}/draft` 的保存能力。完整接口及独立验收见 [任务证据](workers/draft-patch-composition.md)；保存只表示中心持久化，不表示节点应用。本轮不重做。
+## 尚未闭合的主链
 
-本轮 [#1295](https://github.com/wcyws/xui/issues/1295) / [PR #1296](https://github.com/wcyws/xui/pull/1296) 补强 C00-F04/C02-F01，已完成真实 Draft GET 装配并通过独立验收；合并及分支收口事实见 [tracking #17](https://github.com/wcyws/xui/issues/17)。同一 DB/transactor/Draft+Client repositories → NewGetService（NewNodeClientListReader）→ Services.DraftReader → NewGetHandler → GET /api/v1/nodes/{id}/draft。响应沿 provider DraftView；缺行初始化 version1，已有完整 Draft 不变；F08失败保留已提交初始化，不承诺跨读取快照或节点应用。精确范围、接口、验证见 [本次任务](workers/draft-get-composition.md)。
-
-[独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)固定 `9d7f56c05ada9504f1fb2b77d00f8825a53a5b88`，19项 app/router 顶层测试及格式/范围检查通过；真实生产迁移SQLite初始化、完整Draft不变、绑定视图、F08 404与初始化保留/reopen均有证据。先用只读SQL证明行已存在，避免测试GetOrCreate自行补行。唯一Worker `01a09ed5-f57c-7a23-bb79-ebec2c8253cf`，actual assigned `f6d8/xui`、Terra/max/danger-full-access/never，自然 completed/error=null后归档且archived list确认；最终 `f689b7681a595dc8fc6dee3414a2ca0f91206bd7` 干净detached，无 Active Worker。验收/Worker-final产品树 app `b4f71628901cb5a649d5e4055fd05cbe304dfb2e`、httpapi `8e5d36642b10ec858bd2be72c73c09a1d799dcd7`一致。无workaround或授权未完成债。
-
-已交付编译预览链（#1286）：已有同 DB/transactor 的 Draft/Client repositories → `NewPreviewService` → `Services.DraftCompiler` → `NewCompileHandler` → `POST /api/v1/nodes/{id}/draft/compile`。请求 `{}`，目标/Core/API/patch 仅读保存 Document；响应完整编译产物/JSON/Trace，成功与失败均不写 Draft、不推进版本/applied。只做装配，不新增 DTO、领域编译/保存规则、默认端口、Profile 或 override。[独立验收](https://github.com/wcyws/xui/pull/1286#issuecomment-5655586117)在 fixed `af29b73f9d7a9e6b03029809784748018fec42d8` 通过17项相关顶层测试及格式/路径检查，证明真实PATCH保存、Client/Binding编译为JSON/Trace、成功/失败后完整Draft不变及数据库重开；app树 `3511699b7ebb3f46f9d835ac1c2808e273c65e2b`、httpapi树 `a80899207a89d3ce1bda54b2b5ea56c80ade526e` 与Worker一致。接口与证据维护于 [本次任务](workers/draft-compile-composition.md)。
-
-正式 PM00 `01a09ebd-9efb-7891-9917-2747d2c4b790` 使用实际 assigned `b78e/xui`；Astra/medium/danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth、sudo uid0、GitHub wcyws 已核验。上一轮 compile #1286 已交付，不重做；有效接口与验证索引保留。
-
-Zcode: none（composition root 禁投；复用现有 3x-ui Reference ID，Reserve #287 的新增 ID 条件未触发）。
+- Task registry/runner底座不等于生产调度：`BuildController`/命令尚未装配Task创建、注册及执行，Retry尚未注册HTTP。SetPhase、Task日志/events/artifact、取消与相应持久化/HTTP仍为有效规划，不能因未实现删除。
+- Dashboard持久读侧已接通，当前命令仍注入nil polling scheduler；持续采集与可信快照写入主链需由对应provider闭合。
+- 已有Draft GET/PATCH/compile不重复派遣；其余编辑/校验/差异入口、UI/Profile来源，以及固定revision/Bundle→Apply→真实运行/限制结果→中心已应用确认仍由跨PM主链完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM00/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+以下索引包含本领域所有任务说明。有效函数签名、输入输出、错误、Reference与固定验证保留；旧执行权限和阶段状态不形成第二启动链。原始交付差异可按各任务Issue/PR固定提交追溯。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
-
-  - [Draft GET 真实 Controller 装配](workers/draft-get-composition.md)
-  - [编译预览真实 Controller 装配](workers/draft-compile-composition.md)
-  - [Draft PATCH 真实 Controller 装配](workers/draft-patch-composition.md)
-  - [c00-f01-controller-config-644](workers/c00-f01-controller-config-644.md)
-  - [c00-f02-foreign-keys-correction-130](workers/c00-f02-foreign-keys-correction-130.md)
-  - [c00-f03-nodes-composition-140](workers/c00-f03-nodes-composition-140.md)
-  - [c00-f03-run-controller-migrations-78](workers/c00-f03-run-controller-migrations-78.md)
-  - [c00-f04-build-controller-172](workers/c00-f04-build-controller-172.md)
-  - [c00-f05-f06-embedded-command-652](workers/c00-f05-f06-embedded-command-652.md)
-  - [c00-f05-f06-start-controller-646](workers/c00-f05-f06-start-controller-646.md)
-  - [c00-f05-https-coordinator-650](workers/c00-f05-https-coordinator-650.md)
-  - [c00-f05-startup-preflight-648](workers/c00-f05-startup-preflight-648.md)
-  - [c01-f01-migrate-45](workers/c01-f01-migrate-45.md)
-  - [c01-f02-withtx-52](workers/c01-f02-withtx-52.md)
-  - [c01-f05-health-48](workers/c01-f05-health-48.md)
-  - [c02-f01-build-router-165](workers/c02-f01-build-router-165.md)
-  - [c02-f01-c00-f04-node-create-composition-320](workers/c02-f01-c00-f04-node-create-composition-320.md)
-  - [common-result-error](workers/common-result-error.md)
-  - [concrete-http-server-631](workers/concrete-http-server-631.md)
-  - [controller-runnable-config-startup-contract-640](workers/controller-runnable-config-startup-contract-640.md)
-  - [dashboard-summary-router-wiring-627](workers/dashboard-summary-router-wiring-627.md)
-  - [http-common-adapters](workers/http-common-adapters.md)
-  - [c00-f02-open-controller-db-50](c00-f02-open-controller-db-50.md)
+- [c00-f02-open-controller-db-50](c00-f02-open-controller-db-50.md)
+- [C01-F27](workers/C01-F27.md)
+- [C01-F28](workers/C01-F28.md)
+- [C01-F29](workers/C01-F29.md)
+- [C01-F34](workers/C01-F34.md)
+- [C02-F56](workers/C02-F56.md)
+- [C02-F76](workers/C02-F76.md)
+- [C06-F01](workers/C06-F01.md)
+- [C06-F02](workers/C06-F02.md)
+- [C06-F03](workers/C06-F03.md)
+- [C06-F08](workers/C06-F08.md)
+- [C06-F09](workers/C06-F09.md)
+- [C06-F10](workers/C06-F10.md)
+- [C28-F01-production-composition](workers/C28-F01-production-composition.md)
+- [c00-f01-controller-config-644](workers/c00-f01-controller-config-644.md)
+- [c00-f02-foreign-keys-correction-130](workers/c00-f02-foreign-keys-correction-130.md)
+- [c00-f03-nodes-composition-140](workers/c00-f03-nodes-composition-140.md)
+- [c00-f03-run-controller-migrations-78](workers/c00-f03-run-controller-migrations-78.md)
+- [c00-f04-build-controller-172](workers/c00-f04-build-controller-172.md)
+- [c00-f05-f06-embedded-command-652](workers/c00-f05-f06-embedded-command-652.md)
+- [c00-f05-f06-start-controller-646](workers/c00-f05-f06-start-controller-646.md)
+- [c00-f05-https-coordinator-650](workers/c00-f05-https-coordinator-650.md)
+- [c00-f05-startup-preflight-648](workers/c00-f05-startup-preflight-648.md)
+- [c01-f01-migrate-45](workers/c01-f01-migrate-45.md)
+- [c01-f02-withtx-52](workers/c01-f02-withtx-52.md)
+- [c01-f03-backup-controller-db](workers/c01-f03-backup-controller-db.md)
+- [c01-f05-health-48](workers/c01-f05-health-48.md)
+- [c02-f01-build-router-165](workers/c02-f01-build-router-165.md)
+- [c02-f01-c00-f04-node-create-composition-320](workers/c02-f01-c00-f04-node-create-composition-320.md)
+- [c05-f02-host-key-provider-migration-integration](workers/c05-f02-host-key-provider-migration-integration.md)
+- [common-result-error](workers/common-result-error.md)
+- [concrete-http-server-631](workers/concrete-http-server-631.md)
+- [controller-runnable-config-startup-contract-640](workers/controller-runnable-config-startup-contract-640.md)
+- [dashboard-summary-router-wiring-627](workers/dashboard-summary-router-wiring-627.md)
+- [draft-compile-composition](workers/draft-compile-composition.md)
+- [draft-get-composition](workers/draft-get-composition.md)
+- [draft-patch-composition](workers/draft-patch-composition.md)
+- [http-common-adapters](workers/http-common-adapters.md)

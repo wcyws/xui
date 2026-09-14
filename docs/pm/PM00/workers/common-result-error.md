@@ -68,9 +68,6 @@
 - 测试覆盖：success、failure、零值/nil 边界、`errors.Is`（含 sentinel 与 code 不匹配负例）、`errors.As`、`Wrap` 不重复包装、`Context` 追加与空 key 跳过、`Map`/`MapErr`/`AndThen`/`MustGet` 行为、消费证明 example。
 - 工具链：Go 1.25.0（`/tmp/xui-go1.25.0/go/bin/go`）。
 
-## 临时变通与技术债
+## 消费边界
 
-- 无功能性变通。
-- 技术债（已在 PM00 README 记录）：
-  1. `DomainError` 携带 `json` tag，但本任务不承诺稳定的 error wire schema；如需要，留给 C02-F03/F04 或后续显式契约任务。
-  2. 未提供 HTTP status / logging / audit 映射（按产品边界不扩张）。
+DomainError 内部字段不作为 HTTP wire；已交付 C02-F03/F04 使用专用 envelope/APIError 投影，见 [HTTP common](http-common-adapters.md)。本共享契约不定义日志或审计框架；无授权未完成债。

@@ -84,8 +84,7 @@ This makes the same external key usable across rebuilt containers while retainin
 - The executable performs no runtime read of `web/dist` or the staging directory. Tests may inject a tiny fixture handler,
   but no fixture, mock client, empty filesystem, or unavailable provider is production-readiness evidence.
 
-The later implementation may need a narrowly coordinated PM16 build-script change, but PM00 remains the sole owner of the
-Go embed/provider and final executable composition.
+`web/build-production.sh` implements the PM16 clean/copy/index-check/build producer. PM00 owns the Go embed/provider and final executable composition.
 
 ## Exact startup and shutdown chain
 
@@ -95,8 +94,8 @@ Go embed/provider and final executable composition.
 3. Call `OpenControllerDB(ctx, cfg)`, retain caller ownership, and `defer db.Close()`.
 4. Call `RunControllerMigrations(ctx, db)` and stop on failure.
 5. Construct the selected real HTTP/HTTPS server(s), then call `BuildController` once with the migrated DB, real
-   `SecretCodec`, concrete embedded SPA handler, real server coordinator, optional real `DashboardSummaryReader`, and
-   optional real `NodePollingScheduler`.
+   `SecretCodec`, concrete embedded SPA handler, real server coordinator, the persisted Node/Snapshot `DashboardSummaryReader`, and
+   optional `NodePollingScheduler` (the current command passes nil).
 6. `StartController(ctx, controller)` calls `BuildRouter(controller.Services)` exactly once. If a polling scheduler exists,
    call it once with the same child context. Its absence or synchronous initialization error is logged as
    unavailable/not-ready and does not block listeners. Then call the blocking `HTTPServer.Start` once.
@@ -104,7 +103,7 @@ Go embed/provider and final executable composition.
    their bounded exit, and return the original cause. Parent signal cancellation is normal shutdown.
 8. Context cancellation drives each concrete server's existing five-second graceful bound and final Serve wait. After
    `StartController` returns, the command closes its caller-owned DB and exits; Controller does not close DB, codec, SPA,
-   reader, scheduler, certificate, or other caller-owned resources.
+   reader, scheduler, certificate, or other caller-owned resources. StartController does close the SSH connection manager created and owned by BuildController.
 
 No separate stateful `ShutdownController`, mutex, retry loop, process manager, or readiness framework is required. The
 blocking `StartController` plus caller-owned signal cancellation is the minimal C00-F05/C00-F06 behavior.
@@ -119,7 +118,7 @@ blocking `StartController` plus caller-owned signal cancellation is the minimal 
 - Existing DB events/errors remain canonical: `APP_DB_OPEN`, `DB_OPEN_FAILED`, `APP_DB_MIGRATION_START`, and
   `APP_DB_MIGRATION_DONE`.
 - Optional polling initialization failure logs `APP_COMPONENT_UNAVAILABLE` with component `node_polling` and its cause;
-  the Dashboard/read side remains the existing `503 UNAVAILABLE` path.
+  Dashboard availability is independently determined by the injected persisted Snapshot reader; missing/untrusted snapshots return `503 UNAVAILABLE`, and trusted snapshots may return ready/not_ready even when polling is absent.
 - Listener hard failures return `APP_START` with component `http` or `https` and preserve the cause. Normal signal
   cancellation logs `APP_SHUTDOWN`; a bounded-shutdown failure returns/logs `APP_SHUTDOWN` with its cause and exits
   non-zero after owned cleanup.
@@ -135,8 +134,8 @@ blocking `StartController` plus caller-owned signal cancellation is the minimal 
 - One embedded-SPA build/provider smoke proves an asset and browser-route fallback from the executable filesystem and API
   separation. The production build command must prove fresh PM16 output is staged before `go build`.
 - One command-level smoke with temporary DB and high ports proves config -> key -> DB/migrations -> codec ->
-  BuildController -> BuildRouter -> real listener -> cancellation/bounded exit. Use nil optional polling and assert the
-  Dashboard route is honestly `503 UNAVAILABLE`.
+  BuildController -> BuildRouter -> real listener -> cancellation/bounded exit. With nil optional polling and no trusted persisted Snapshot, assert the
+  Dashboard route is honestly `503 UNAVAILABLE`; trusted Snapshot behavior is covered by the #1156 composition evidence.
 
 No full matrix, coverage target, security suite, retry test, sing-box test, or low-probability fallback is part of this
 contract.
