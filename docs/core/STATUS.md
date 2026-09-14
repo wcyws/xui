@@ -8,11 +8,11 @@
 
 用户优先关注的组织架构、项目框架、Role职责、用户要求与文档规则已完成本次全文复核和静态场景核对，见[治理结论](REVIEW_2026-09-14_ROUND2.md#全局治理收敛)。已修正新建/恢复混淆、文档与产品合并权限、PM归档责任、共享契约ownership及Reference免读旧豁免；Supervisor已同步README启动语句、PR模板、提醒和索引。本结论限于报告所列正文与场景，不保证未来零错误；工具状态延迟、状态漏同步和上下文漂移仍须按既有职责处理。
 
-已合并的独立文档交付：PM05 #1309、PM17 #1308、PM01 #1312、跨域Reviewer #1313、PM00 #1314；原Role已返回并完成对应归档/干净工作区回收。后续PM06/07/09/04/13/02/03及Reviewer修订均已进入总PR，尚未随总PR合并。详细范围和独有证据从[archive索引](../archive/README.md#本轮有效审查与修订记录)定位，不以PR状态替代全文审查。
+已合并的独立文档交付：PM05 #1309、PM17 #1308、PM01 #1312、跨域Reviewer #1313、PM00 #1314；原Role已返回并完成对应归档/干净工作区回收。后续PM06/07/09/04/13/02/03/08及Reviewer修订均已进入总PR，尚未随总PR合并。详细范围和独有证据从[archive索引](../archive/README.md#本轮有效审查与修订记录)定位，不以PR状态替代全文审查。
 
 [续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)的既定113份README/task/WEB已全部全文读取；PM09/04/13/02指定文档待办及PM02两项共享catalog残留已清。PM06本轮仅重读README及13份task，另18份沿前轮证据未重读，不计为本轮全文。其他独立批次范围以各owner报告为准。
 
-PM03自下载/Agent/consumer文档已修，见[领域报告](../pm/PM03/DOCUMENT_REPAIR_1303.md)；源码内旧注释保留为本轮范围外建议。剩余文档修订：PM08已接consumer与Apply规划上层；PM10计量/策略/身份的过时合同和状态；PM16实际REST范围与已合并状态。由各owner串行处理，精确位置见续批报告；之后收敛报告/current/索引与链接、catalog/CSV，并完成总PR/Issue、本地远端main及Role生命周期。原Reviewer保留供本轮收敛，已派PM均已返回；不得据旧快照重启产品任务。
+PM03自下载/Agent/consumer文档已修，见[领域报告](../pm/PM03/DOCUMENT_REPAIR_1303.md)；源码内旧注释保留为本轮范围外建议。PM08三组指定文档待办已由[领域报告](../pm/PM08/DOCUMENT_REPAIR_1303.md)记录修正。剩余文档修订：PM10计量/策略/身份的过时合同和状态；PM16实际REST范围与已合并状态。由各owner串行处理，精确位置见续批报告；之后收敛报告/current/索引与链接、catalog/CSV，并完成总PR/Issue、本地远端main及Role生命周期。原Reviewer保留供本轮收敛，已派PM均已返回；不得据旧快照重启产品任务。
 
 ## 上轮已交付范围
 

@@ -108,6 +108,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [PM08第二轮领域修复](../pm/PM08/DOCUMENT_REPAIR_1303.md)：原21份全文，三组provider/consumer/Apply规划待办已修；tracking旧disabled状态已清，总PR待合并。
+
 - [PM03第二轮领域修复](../pm/PM03/DOCUMENT_REPAIR_1303.md)：全部11份原文全文、9份修订，consumer与自下载/Agent目标及实现缺口已分开；总PR待合并，源码注释建议在本轮范围外。
 
 - [第二轮全局治理收敛](../core/REVIEW_2026-09-14_ROUND2.md#全局治理收敛)：全文核对组织/框架/Role/用户要求/文档规则及启动模板，修正恢复、目录、合并、归档、Reference与shared ownership歧义；Supervisor已同步入口/模板/current。实际范围和剩余执行风险见报告，领域待办仍继续处理。
