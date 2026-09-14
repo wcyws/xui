@@ -13,8 +13,8 @@ remote command 链验证一个 Node 的 SSH 可用性。
 阶段结果以及 `uname`、`/etc/os-release` stdout；不得判断 Bootstrap 支持矩阵或复制 C07-F02。
 
 主要代码路径：`internal/controller/nodes/**`。真实 provider 链为
-`C03-F06 -> C05-F04 Run -> C05-F02 GetConnection -> NodeRepo.Get -> AuthResolver.ResolveAuth ->
-HostKeyProvider.VerifyHostKey -> C05-F01 Dial`；后续 direct consumer 是未实现的 PM02 `C02-F13`。
+`C03-F06 -> C05-F04 Run -> C05-F02 GetConnection -> NodeRepo.Get / AuthResolver.ResolveAuth ->
+C05-F01 Dial（callback 调用 HostKeyProvider.VerifyHostKey）`；direct consumer [C02-F13](c02-f13-handle-test-node-ssh.md) 已接入生产 HTTP。host-key 变化确认仍有[独立产品缺口](c05-f02-host-key-provider.md)，SSH 基础链交付不表示确认目标完成。
 
 允许修改的代码路径：`internal/controller/nodes/**`。
 
@@ -40,10 +40,9 @@ branch `pm02/c03-f06-test-node-ssh`；PR [#996](https://github.com/wcyws/xui/pul
 
 明确允许但尚未完成的技术债及退出条件：无。
 
-## Ready 证据
+## 原交付证据
 
-- Worker 状态：Ready；最新修复 commit `9e695ffa71e46388ecd81570e88db76cd427a680` 已 push 到唯一 branch
-  `pm02/c03-f06-test-node-ssh`，PR [#996](https://github.com/wcyws/xui/pull/996) 待 PM02 exact-head 验收。
+- PR [#996](https://github.com/wcyws/xui/pull/996) 已合并为 `523a30308dbad7cdfa80255b456d35c354f3c1c1`；原修复 commit `9e695ffa71e46388ecd81570e88db76cd427a680` 的实现及验证证据如下。
 - 修改路径仅为 `internal/controller/nodes/test_ssh.go`、`internal/controller/nodes/test_ssh_test.go` 与
   `internal/controller/nodes/test_ssh_integration_test.go`。
 - Fresh 验证：`gofmt`、`go test -count=1 ./internal/controller/nodes` 与
@@ -55,12 +54,10 @@ branch `pm02/c03-f06-test-node-ssh`；PR [#996](https://github.com/wcyws/xui/pul
 - 错误证据：`SSH_DNS`、`SSH_CONNECT`、`SSH_AUTH`、`SSH_RUN` 分别稳定映射 `dns`、`connect`、`auth`、
   `command` phase 并保留 cause；未知 provider error 原样传播；取消/deadline 可检测并停止后续命令；错误
   文本/context 不包含 credential、secret、配置、stderr 或命令输出。
-- 遗留项：无；未 merge、关闭 Issue、删除 branch/worktree 或归档 Session。
 
 不在本任务处理：`internal/controller/sshtransport/**`、credential/store provider、Bootstrap、C02-F13 handler、
 PM01 agent/systemd、catalog/core/status；C05-F06、C07-F03 或任何其他 Function；retry、keepalive、health、
-eviction、coalescing、output limit、fallback。catalog 将 C04-F04/C05-F01列作 direct callees 的漂移只交回
-Supervisor，本 PR 不修。
+eviction、coalescing、output limit、fallback。catalog 的直接 callee 已为 C05-F04；C04-F04/C05-F01 是经过 pool 的间接依赖。
 
 文档整理：本文件保存冻结合同与 Ready 证据；Worker 同步本文件和 PM02 README，删除完全作废内容，不把
 普通流水追加进 current。

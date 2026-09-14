@@ -1,9 +1,8 @@
 # C03-F05 ListNodes(filter)
 
-## PM02 accepted handoff
+## 交付与原验收证据
 
-- Status: PM02 accepted product head `bd519c74455c1d1f0d9b41ae86ca12fa814ca212` on
-  `pm02/c03-f05-list-nodes`; original PR [#1002](https://github.com/wcyws/xui/pull/1002) is ready for normal merge.
+- PR [#1002](https://github.com/wcyws/xui/pull/1002) 已合并为 `4c5358ace741c6918941531d5763df914005e964`；原 PM02 accepted product head 为 `bd519c74455c1d1f0d9b41ae86ca12fa814ca212`。
 - Changed paths: `internal/controller/nodes/types.go`, `internal/controller/nodes/list.go`,
   `internal/controller/nodes/list_test.go`, and `internal/controller/nodes/list_integration_test.go`.
 - Call chain verified: `context + empty NodeFilter -> C03-F05 NodeListReader.ListNodes -> exactly one C01-F10
@@ -15,13 +14,11 @@
   `go test -race -count=1 ./internal/controller/nodes` (`1.155s`), touched-Go `gofmt -l` empty,
   `git diff --check origin/main...HEAD` clean, exact 6-path audit clean, and forbidden defensive machinery absent.
 - The sole PM finding removed uncontracted nil/typed-nil/reflection diagnostics on the same PR in `bd519c7`; frozen
-  behavior is unchanged. No authorized debt. Catalog filter/sort/Snapshot drift remains unmodified and returns to
-  Supervisor/future authorized catalog integration.
+  behavior is unchanged. No authorized debt.
 
 任务：实现 PM02 的 Node list service provider。
 
-目标：把已交付的 C01-F10 `NodeRepo.List` 接入 PM02 service 层，为后续 C02-F08
-`GET /api/v1/nodes` 和 NodesPage 提供真实持久 Node 列表；本任务不实现 consumer。
+目标：把 C01-F10 `NodeRepo.List` 接入 PM02 service 层，为 C02-F08 `GET /api/v1/nodes` 提供真实持久 Node 列表。该 HTTP consumer 已由 PR #1005 接通；本任务原实现范围仅为 service。
 
 包含的 Function IDs：仅 `C03-F05`。
 
@@ -35,8 +32,7 @@
 - provider 失败时保留 exact error cause/identity，不增加包装、retry 或 fallback。context cancellation 走同一
   exact provider chain。
 
-直接 consumer：后续 `C02-F08`、`C28-F01`、`C28-F02`；下一纵向 consumer 优先 `C02-F08`。本 Worker
-不得实现任何 consumer。
+直接 consumer：已接入 [C02-F08](c02-f08-handle-list-nodes.md)；C28-F02 保留为有效规划。C28-F01 的实际 `PersistedSummaryReader` 直接调用 C01-F10，不经过本 service。filter/sort、最近 Snapshot 状态展示仍未接入，不伪造观测状态或新增不存在的 provider。
 
 主要代码路径：`internal/controller/nodes/**`。
 
@@ -49,7 +45,7 @@
 
 需要保持的错误/日志行为：provider error exact identity/cause；无需求新增日志。
 
-Reference 文件：无。current 代码与冻结 Issue 足够。
+Reference：本任务未记录独立外部源码研究。实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合冻结合同择优并记录来源；已有代码或合同不构成免读依据。
 
 完成后如何证明行为：
 
@@ -63,7 +59,7 @@ Reference 文件：无。current 代码与冻结 Issue 足够。
 persisted []Node -> exact []NodeSummary mapping`。不得将 consumer 或 Snapshot 拼入此链。
 
 GitHub PM issue / Worker issue / PR：tracking #38；Function Issue #1001；branch
-`pm02/c03-f05-list-nodes`；Draft PR #1002，由 PM 创建并维护。
+`pm02/c03-f05-list-nodes`；已合并 PR #1002。
 
 明确允许但尚未完成的技术债及退出条件：无。
 
@@ -73,18 +69,12 @@ GitHub PM issue / Worker issue / PR：tracking #38；Function Issue #1001；bran
 文档整理：维护本 task 的 current/证据；Ready 前把本文件改为可复查 handoff，并同步 PM02 README。
 完全作废内容删除；普通生命周期不另建 archive。
 
-上下文规则：从本文件启动，并遵守 `docs/README.md` 唯一启动链中 Worker 适用部分；完整读取
-`docs/core/DELIVERY.md`、`docs/core/GITHUB.md`，再读本文件、Issue #1001、目标代码和 PR。历史读取：无。
+上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
-文档冲突：catalog 的 filter/sort 与“状态来自最近 Snapshot”不符合当前空 `NodeFilter`，且缺少 C01-F36
-edge/provider。不得自行改 catalog 或猜产品语义；作为精确 drift 交回 PM -> Supervisor/未来获授权 catalog 集成。
+当前 [catalog](../../../catalog/FUNCTION_CONTRACTS.md#c03-f05--listnodesfilter)已区分空 NodeFilter、七字段投影与后续 filter/sort/Snapshot 规划；没有待补的 Snapshot 直接调用边。
 
 冲突上报链：Worker 只向 PM02 报告；不得向用户或 Supervisor 请求批准。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
 
-正式 Worker gate：必须为独立 `gpt-5.6-luna` / reasoning `max` Session，Linux 用户 `wcyws`，保留
-`HOME=/home/wcyws` 与自己的 `CODEX_HOME`/认证/token；filesystem unrestricted、approval disabled、`sudo -n`
-与 GitHub `wcyws` auth 可用。只在创建流程分配的独立 worktree/cwd 与本 branch 工作，不进入、修改或清理
-`/work/xui` 或任何其他 Role worktree。启动先 fresh 报告 task/session、model/reasoning、cwd、branch、HEAD/base、
-用户/HOME/CODEX_HOME、权限、sudo、GitHub auth；任一失败立即停并只报 PM。
+模型、权限、实际 assigned cwd、当前用户自有配置认证与 fresh Git/GitHub 核验统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行，不从旧任务复制账号、目录或启动 gate。

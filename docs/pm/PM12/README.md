@@ -130,7 +130,7 @@ Node ACME领域实现按fresh代码核对；Controller HTTPS来源已由PM00合�
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM12/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+[N09-F06 ReloadXrayAfterRenew](workers/N09-F06.md) 提供已交付的 restart 适配 leaf，不表示签发、续签与限制重施加整链完成。
 
 ## 证书私钥边界
 

@@ -2,7 +2,7 @@
 
 任务：C05-F02 `GetConnection(ctx, nodeID)`。
 
-目标：把 PM02 已持久化的 Node、credential auth 与 host-key trust provider 绑定到 C05-F01 authenticated Dial，成功后发布到最小 per-node pool。当前没有下游 production caller；本切片只建立真实 trust → authenticated Dial → pool publish seam，供 C05-F04…C05-F10 后续消费，不宣称 SSH 用户链闭环。
+目标：把 PM02 已持久化的 Node、credential auth 与 host-key trust provider 绑定到 C05-F01 authenticated Dial，成功后发布到最小 per-node pool。现已被 C05-F04 Run、C05-F05 RunStream、C05-F06 Upload 与 C05-F07 Download 消费；Run 已经由 Controller 装配供 SSH 测试和内核列表 HTTP 使用。C05-F08…F10 仍为规划。catalog 的健康复用/重连目标保留，当前 cache hit 直接返回缓存连接，尚无健康探测或失效重连。
 
 包含的 Function IDs：C05-F02。
 
@@ -26,28 +26,18 @@
 
 主要代码路径：`internal/controller/sshtransport/manager.go`。
 
-允许修改的代码路径：
-
-- `internal/controller/sshtransport/manager.go`
-- `internal/controller/sshtransport/manager_test.go`
-- `internal/controller/sshtransport/manager_external_test.go`（仅确有必要时新增）
-
-允许修改的文档路径：仅本文件。PM03 README 由 PM 维护，Worker 不修改。
-
-禁止路径：`internal/controller/sshtransport/dial.go`、PM02 nodes/credentials/store、migrations、app/cmd composition、bootstrap/httpapi、catalog、`docs/core/PRODUCT.md`、`docs/core/STATUS.md`、其他 PM 文档及 C05-F04…F10。
-
 需要保持的错误/日志行为：provider 与 Dial 原错误链不丢失；不得记录 auth material；`connect_count` 仅在成功 publish 后递增。不要新增无需求错误包装、防御层或 fallback。
 
-Reference 文件：无；当前仓库 provider、consumer、catalog 与冻结合同已经足够。
+Reference：原任务未记录独立外部源码研究。实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合冻结合同择优并记录来源；已有代码或合同不构成免读依据。
 
 完成后如何证明行为：
 
 - 真实本地 SSH 链覆盖 Node/Auth/HostKey/Dial、首次持久化与 cache hit。
 - provider/Dial/cancel 均不 publish；concurrent loser 关闭；per-node `CloseConnection` 与 manager `Close` 幂等。
 - fresh 执行 `go test -count=1 ./internal/controller/sshtransport ./internal/controller/nodes ./internal/controller/store/nodes ./internal/controller/credentials`。
-- 运行 `gofmt`、`git diff --check`，核对只修改 allowed paths。
+- 运行 `gofmt`、`git diff --check`，核对原交付 changed paths。
 
-Worker completion evidence (2026-08-31):
+原交付验证证据（2026-08-31 记录）：
 
 - Implemented `ConnectionManager.GetConnection(ctx, nodeID)` with caller-owned Node/Auth dependencies, a per-operation host-key callback bound to the same `ctx` and `nodeID`, authenticated Dial, race-safe per-node publication, post-publish `connect_count`, loser cleanup, and shutdown publication rejection.
 - Preserved per-node `CloseConnection`; added idempotent manager `Close` that detaches and closes all published connections without holding the cache lock.
@@ -59,18 +49,6 @@ Worker completion evidence (2026-08-31):
 
 GitHub PM issue / Worker issue：#269 / #977。
 
-Branch / baseline：唯一分支 `pm03/c05-f02-connection-pool`，exact base `e41ae6fbf41e6d1aa5d436636f185e5ad49019b9`，target `main`。
+交付基线：`e41ae6fbf41e6d1aa5d436636f185e5ad49019b9`；[PR #978](https://github.com/wcyws/xui/pull/978) 已合并。原切片未修改上层装配；后续真实 consumer 见上方目标。
 
-明确允许但尚未完成的技术债及退出条件：无。
-
-不在本任务处理：production composition/caller、C05-F04…C05-F10、keepalive、retry/backoff、health probe、concurrent miss coalescing、产品配置。
-
-文档整理：本文件保存 Worker 当前合同与最终证据；发现完全作废内容可在本文件删除。PM README/tracking 由 PM 收口。
-
-上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只读该入口、公共必读、本文、精确 catalog/代码与 live Issue/PR，不读取 Zcode、USER_DIALOGUE、archive 或 source。
-
-文档冲突：无；如发现 current/代码/Issue 冲突，精确报告路径、事实与影响给 PM03，不自行猜测或修改跨 ownership 内容。
-
-冲突上报链：Worker → PM03；只有 PM03 管理、联系、返修、验收、合并与归档本 Worker。不得把问题直接上交 Supervisor/用户。
-
-Zcode：Worker 不读取、管理或等待；发现候选只向 PM03 返回短标记。
+验证仅对应所列原交付版本；本轮为文档修复，未重跑产品测试。当前状态与入口见 [PM README](../README.md)。

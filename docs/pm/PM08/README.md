@@ -85,17 +85,18 @@
 
 - 运行配置状态、Core process wrapper和基础应用状态可以在 PM01 的 Node core 完成后开始。
 - PM08 是共享 Bundle contract 的评审方和消费者；在 N08 Bundle Apply 开始前评审 PM07 提供的最小 contract，但不在自己的路径复制或另建 Bundle 类型。
-- Bundle Apply、manifest校验和运行结果确认必须等待 PM07 最小 Bundle contract，并接 PM06 的 compiler output；不需要等待整个 PM06 或 PM07 Wave 3 编排完成。
+- PM07 Bundle v2 与 N08-F02 直接迁移已由 PR #1172 交付，不再等待最小 Bundle contract。完整 Apply 仍需 N08-F06/N07-F04 将现有检查、运行 provider、compiler 产物与最新资格/限制、结果 writer 接通；叶子完成不表示编排完成。
+
 ## Reference 提示
 
-本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+既有 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
 | Xray 进程/Stats/API | `XTLS/Xray-core` | 配置测试、运行和统计 |
 | Node 安装布局 | `XTLS/Xray-install` | service和目录；不采用旧双Slot管理 |
 
-围绕当前实现问题精读参考源码；需要本地副本时放到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+实现细节按 [参考项目与提问顺序](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合 XUI 择优并记录 commit、文件及采用/不采用原因；本地副本放在 `reference_projects/<owner>__<repository>/`。
 
 ## 完成定义
 
@@ -106,49 +107,77 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
-- `N08-F06 ApplyBundle(path)`是明确Apply主入口，串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
+- `N08-F06 ApplyBundle(path)`是规划中的 Apply 主入口，尚未实现；应串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
 - 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
 
 ## 当前状态
 
+本轮为 [#1303](https://github.com/wcyws/xui/issues/1303) / 总 [PR #1304](https://github.com/wcyws/xui/pull/1304)
+的 PM08 文档修复，原 PM08 `01a0991a-20ca-7d72-b726-4887611ce0fa` 复用，Supervisor
+`01a09faf-573f-7843-8e8e-b68563c61d41`。串行使用授权 `/work/xui` 的 `codex/docs-repair-1303`；
+只改 PM08 文档及 tracking，不恢复旧 Worker/产品任务，不运行产品测试。逐文件阅读、PM08-A/B/C 修复与
+静态验证见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)。无 Active Worker；总 PR 合并及 PM 归档由 Supervisor 收口。
+Zcode 本轮无投递：#287 的新 Reference ID 条件未由本轮触发；#292 为 PM15 formatter 样例，与本轮领域修复无关；
+其余 open Reserve 是 UI 语料/资产。未改变任何 Reserve/ready 状态，不能沿用旧“Zcode disabled”。
+
+下列测试均是原交付版本的证据，本轮未重跑。
+
 [N04-F08 / #1199](https://github.com/wcyws/xui/issues/1199) 已通过 PM 独立验收，交付 [PR #1200](https://github.com/wcyws/xui/pull/1200)，[接口与复现证据](workers/n04-f08-remove-vless-user-1199.md)、[PM 验收](https://github.com/wcyws/xui/pull/1200#issuecomment-5651335873)、[Reviewer 原结论](https://github.com/wcyws/xui/issues/41#issuecomment-5651222086)。`NewUserProvider(endpoint).RemoveVLESSUser(ctx, inboundTag, email)` 通过真实 Xray HandlerService 热移除指定认证用户，实际 dial/encode/RPC error 保留 cause。PM 独立使用官方 pinned Xray 26.7.28 验证双用户初始数据往返、目标移除后 Core 列表/新认证失效、对照用户仍可用及未知 tag/user/取消错误；xray 包测试、gofmt/diff 检查通过。
 
-PM `01a0991a-20ca-7d72-b726-4887611ce0fa`（assigned `6f49/xui`，Astra medium）；Worker `01a0991c-24d0-75c1-9853-3579eddab91e`（assigned `5759/xui`，Luna max）已完成交接并归档，无 Active Worker；收口见 [tracking #41](https://github.com/wcyws/xui/issues/41)。双方 capi 自身环境、完全访问/never、sudo UID 0、Go1.27.1 和 GitHub wcyws 经核验。初始观察 `45333d46`，实际分支基线 `cb2ab109`、冻结 `4097201b`；实现 `b48ef93a`，验证补强 `b3bd0bef`，Worker handoff `e54792ed`。唯一分支 `codex/pm08-n04-f08-1199`，最终 merge/Issue、Worker/分支/干净工作区回收证据见 tracking。
+交付初始观察 `45333d46`，实际分支基线 `cb2ab109`、冻结 `4097201b`；实现 `b48ef93a`，验证补强 `b3bd0bef`，Worker handoff `e54792ed`。唯一分支 `codex/pm08-n04-f08-1199`，最终 merge/Issue、Worker/分支/干净工作区回收证据见 [tracking #41](https://github.com/wcyws/xui/issues/41)。
 
 N06-F06 真实消费者已通过 [PR #1205](https://github.com/wcyws/xui/pull/1205) 实现并调用 N04-F08；N06-F05/production Agent 调用仍缺，生产目标映射不由本片推导。[PM10 最终证据](https://github.com/wcyws/xui/issues/715#issuecomment-5651415472) 已确认 provider 消费；catalog 调用边不变。仅移除认证用户，不承诺存量连接全部断开，不降低全部用户限制要求，也不代表完整配额/Apply 或真实节点上线。
 
 [N04-F02 / #1185](https://github.com/wcyws/xui/issues/1185) 已通过 PM 独立验收，交付 [PR #1190](https://github.com/wcyws/xui/pull/1190)，[唯一接口与证据](workers/n04-f02-start-configured-core-1185.md)。`NewRuntimeStatusProvider().StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})` 消费 PM01 已合并的 N00-F03 binding（#1194，`dfdac1a7`），确认停止/首次未安装后启动固定 xray.service，复用 N04-F05 并核对真实 executable、单配置 argv 和 confdir。inactive/不匹配返回错误，保留 provider 实际快照/cause；不自动恢复或声称完整 Apply/业务 ready。
 
-PM `01a098df-4146-7210-92b1-d3ea9f00f187`，assigned `/home/capi/.codex/worktrees/ea70/xui`；唯一 Worker `01a098f7-81be-72d2-9e64-a641edde41d9`，assigned `71a8/xui`，已完成并归档，无 Active Worker。双方 capi 自身环境、Astra medium/Luna max、完全访问/never、sudo、Go1.27.1 均经实测，冻结 `dbf86a01`；实现 `811e9453`，测试隔离 `28603298`。PM 独立 install+xray 联测、trafficpolicy 指定回归、gofmt/diff-check 通过。两项 Supervisor 测试例外分别保留原 #1184 v6 迁移行为与 Bootstrapper→MetaRepository→validator 证明，未改 PM01/PM10 生产。最终 merge/Issue 与分支/干净临时工作区回收见 [tracking #41](https://github.com/wcyws/xui/issues/41)；唯一交付分支 `codex/pm08-n04-f02-1185`。
+交付冻结 `dbf86a01`；实现 `811e9453`，测试隔离 `28603298`。PM 独立 install+xray 联测、trafficpolicy 指定回归、gofmt/diff-check 通过。两项 Supervisor 测试例外分别保留原 #1184 v6 迁移行为与 Bootstrapper→MetaRepository→validator 证明，未改 PM01/PM10 生产。最终 merge/Issue 与分支/干净临时工作区回收见 [tracking #41](https://github.com/wcyws/xui/issues/41)；唯一交付分支 `codex/pm08-n04-f02-1185`。
 
 单运行状态五 ID 组 N03-F07/F08、N07-F01、N02-F10、PM09 N10-F03 已由 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并为 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`，[#1182](https://github.com/wcyws/xui/issues/1182) CLOSED。旧 PM/Worker 均归档且临时工作区/分支已回收；[接口与验证](workers/running-state-1182.md)继续可用，不恢复旧执行链。读取事实不等于 Core 启动或 revision 确认。
 
 N08-F05 [PR #1176](https://github.com/wcyws/xui/pull/1176) 已合并为 `fff391646abb456b0875f938148261b32c41566b`，#1175 CLOSED；旧 PM/Worker 均已归档且干净工作区/分支回收。[候选检查证据](workers/n08-f05-check-bundle-config-1175.md)保留：真实 Bundle→候选检查，结果/error/cause及unsupported行为、候选/有效配置/策略不变通过 Go1.27.1 deploy/xray 验证，不代表完整 Apply。
 
-N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已由 [PR #1174](https://github.com/wcyws/xui/pull/1174) 合并至 `31b9fdda`，Issue关闭，旧 PM/Worker 已归档且干净工作区/分支回收。其[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)仍可消费，不恢复旧任务。
+N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已由 [PR #1174](https://github.com/wcyws/xui/pull/1174) 合并至 `31b9fdda`，Issue关闭，旧 PM/Worker 已归档且干净工作区/分支回收。其[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)已由 N08-F05 CheckBundleConfig 在 production 源码直接消费；N08-F06 上层仍未实现，不恢复旧任务。
 
-已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存 PM10 policy，Applied=true 只代表存储成功，不证明限制已经执行。读取链已由 #1182 迁移为 runtime.status。
+已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存 PM10 policy，Applied=true 只代表存储成功，不证明限制已经执行。读取链已由 #1182 迁移为 runtime.status。当前规划直接 Apply 上层为 N08-F06：N02-F09 → N08-F06 → N08-F03/N08-F04；Extract 的旧 N02-F09-shaped harness 仅是测试 helper。N08-F04 catalog 另有 N02-F03 registry 关系，也不证明实际接线。
+
+[GetXrayBootID production provider](workers/n04-f10-production-provider.md) 已从 systemctl MainPID、/proc starttime
+读取进程事实并调用 [纯 formatter](workers/n04-f10-get-xray-boot-id.md)；N05-F01 规划调用只传 context。
+[QueryStats](workers/n04-f06-query-stats.md) 的显式 endpoint/context gRPC provider 已交付。
+PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814) 闭合独立 cycle delta、raw/boot
+同次原子写回，不再是等待项；N05-F01 采集编排及 production Agent 接线仍缺。
 
 2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 授权 PM07 作为唯一 integrating owner 迁移共享 Bundle 与本领域 target/直接 fixture；永久 ownership 不变，无新 PM08/Worker Session。新合同为 bundle.xui/v2、revisionId 与真实运行/恢复结果，N08-F02 移除 A/B 校验并仅接受新 schema/目标 Node；精确合同见 [目标校验说明](workers/n08-f02-validate-bundle-target.md) 与 [PM07 唯一任务](../PM07/workers/bundle-single-config-1171.md)。本片实现提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b` 已通过 PM 验收：新 Bundle→Inspect→真实 MetaRepository target→Extract、错误 schema/Node、真实结果 round-trip 与原有 policy/counter 测试通过；交付 [PR #1172](https://github.com/wcyws/xui/pull/1172)，tracking #41 同步合并及直接消费事实。
 
-N08-F06、N07-F04、真实运行核对与 PM10 资格/限制执行仍是后继依赖；现有叶子能力及 collection-policy 落库不证明完整 Apply、限制重施加或生产 IPC 编排完成。#1182 仅迁移单状态存取和两条直接读链；其他 state、文件/服务与必要失败恢复继续保留。
+N08-F06、N07-F04、完整流程的运行确认/结果 writer 与 PM10 资格/限制编排仍是后继依赖；现有叶子能力及 collection-policy 落库不证明完整 Apply、限制重施加或生产 IPC 编排完成。#1182 仅迁移单状态存取和两条直接读链；其他 state、文件/服务与必要失败恢复继续保留。
 
 ## 接口与任务证据
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM08/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
+以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 
-  - [N04-F01-test-config](workers/N04-F01-test-config.md)
-  - [n04-f03-stop-active](workers/n04-f03-stop-active.md)
-  - [n04-f04-restart-active](workers/n04-f04-restart-active.md)
-  - [n04-f05-get-runtime-status](workers/n04-f05-get-runtime-status.md)
-  - [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
-  - [n04-f11-read-recent-logs](workers/n04-f11-read-recent-logs.md)
-  - [n08-f01-inspect-bundle](workers/n08-f01-inspect-bundle.md)
-  - [n08-f02-validate-bundle-target](workers/n08-f02-validate-bundle-target.md)
+- [N04-F01-test-config](workers/N04-F01-test-config.md)
+- [n02-f10-handle-slot-list](workers/n02-f10-handle-slot-list.md)
+- [n03-f06-slot-repo-get-pair](workers/n03-f06-slot-repo-get-pair.md)
+- [n04-f02-start-configured-core-1185](workers/n04-f02-start-configured-core-1185.md)
+- [n04-f03-stop-active](workers/n04-f03-stop-active.md)
+- [n04-f04-restart-active](workers/n04-f04-restart-active.md)
+- [n04-f05-get-runtime-status](workers/n04-f05-get-runtime-status.md)
+- [n04-f06-query-stats](workers/n04-f06-query-stats.md)
+- [n04-f08-remove-vless-user-1199](workers/n04-f08-remove-vless-user-1199.md)
+- [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
+- [n04-f10-production-provider](workers/n04-f10-production-provider.md)
+- [n04-f11-read-recent-logs](workers/n04-f11-read-recent-logs.md)
+- [n07-f01-get-slots](workers/n07-f01-get-slots.md)
+- [n07-f03-check-candidate-config-1173](workers/n07-f03-check-candidate-config-1173.md)
+- [n08-f01-inspect-bundle](workers/n08-f01-inspect-bundle.md)
+- [n08-f02-validate-bundle-target](workers/n08-f02-validate-bundle-target.md)
+- [n08-f03-extract-bundle](workers/n08-f03-extract-bundle.md)
+- [n08-f04-apply-policy-document](workers/n08-f04-apply-policy-document.md)
+- [n08-f05-check-bundle-config-1175](workers/n08-f05-check-bundle-config-1175.md)
+- [running-state-1182](workers/running-state-1182.md)

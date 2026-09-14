@@ -13,13 +13,13 @@
 |---|---|
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | service / 3 |
-| Responsibility | 读取监听地址、DB 路径、SSH 超时、轮询周期、工作目录。 |
-| Input | 配置路径、环境变量 |
-| Output | ControllerConfig |
+| Responsibility | 读取可选 JSON 与显式环境映射中的 database、HTTP/HTTPS 和 SecretCodec 密钥来源配置；完整字段/默认值见 [runnable 配置合同](../pm/PM00/workers/controller-runnable-config-startup-contract-640.md#frozen-configuration-wire)。 |
+| Input | path string（空表示无配置文件）、env map[string]string |
+| Output | ControllerConfig, error |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 日志 APP_CONFIG_LOADED；缺少字段使用默认值 |
+| Result / debug | APP_CONFIG_LOADED；默认值→JSON→已提供的环境变量；启用的 transport 必须显式提供 bind address，HTTPS 还须提供证书/私钥路径，至少启用一个 transport；无效输入返回 APP_CONFIG_FAILED，不以默认值替代。密钥内容加载与 TLS 文件校验由后续启动 preflight 完成。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -1121,7 +1121,7 @@
 | Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler 与 SPA handler |
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
-| Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
+| Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
 | State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06；保持 API/SPA 分离，不另写 DTO/领域逻辑。 |
 | Result / debug | 启动时打印路由数量 |
 | Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 |
@@ -1136,7 +1136,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
+| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F12;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
@@ -1152,7 +1152,7 @@
 | Responsibility | 统一 JSON envelope。 |
 | Input | Result |
 | Output | 无 |
-| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75 |
+| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18使用WriteAPIResultContext输出真实Draft Result并传播request_id与writer error；成功200，失败沿现有common映射。 F20输出CompileDraftResponse完整产物；json以RawMessage传输，request_id与错误沿现有common。 |
 | Result / debug | 附 request_id |
@@ -1229,11 +1229,11 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | transport / 3 |
-| Responsibility | Decode request, call Node service, encode response. |
-| Input | HTTP filter |
+| Responsibility | Bodyless GET /api/v1/nodes 调用 Node list service，输出七字段持久 Node summary；不解码 body 或读取 query。 |
+| Input | request context；无 body/filter/query |
 | Output | NodeSummary[] |
-| Caller / actor | C02-F01 |
-| Calls | C03-F05;C02-F02;C02-F03 |
+| Caller / actor | C02-F01;C29-F02;C29-F13 |
+| Calls | C03-F05;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_LIST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -1313,9 +1313,9 @@
 | Input | node_id |
 | Output | SSHTestResult |
 | Caller / actor | C02-F01 |
-| Calls | C03-F06;C02-F02;C02-F03 |
+| Calls | C03-F06;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_NODE_TEST_SSH |
+| Result / debug | API_NODE_SSH_TEST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -1856,8 +1856,8 @@
 | Responsibility | List kernels. |
 | Input | node_id |
 | Output | Kernel[] |
-| Caller / actor | C02-F01 |
-| Calls | C25-F04;C02-F02;C02-F03 |
+| Caller / actor | C02-F01;C29-F13 |
+| Calls | C25-F04;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_KERNEL_LIST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -1984,7 +1984,7 @@
 | Responsibility | Return dashboard aggregate. |
 | Input | 无请求 body 或 range 参数 |
 | Output | DashboardSummary |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F01 |
 | Calls | C28-F01;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_DASHBOARD |
@@ -2193,7 +2193,7 @@
 | Input | none |
 | Output | SSHCredentialView[] |
 | Caller / actor | C02-F01 |
-| Calls | C04-F09;C02-F02;C02-F03 |
+| Calls | C04-F09;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_CREDENTIAL_LIST；CredentialView包含id/name/type/updated_at，不回传秘密。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -2272,8 +2272,8 @@
 | Responsibility | 读取正整数limit，返回最近任务的九字段wire；不增加filter或解释opaque payload。 |
 | Input | positive limit query |
 | Output | []Task |
-| Caller / actor | C29-F17 |
-| Calls | C28-F04 |
+| Caller / actor | C02-F01; C29-F17 |
+| Calls | C02-F03; C28-F04 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | API_TASK_LIST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -2301,7 +2301,7 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 更新别名、SSH、流量模式等。 |
+| Responsibility | 仅更新 patch 中显式提供的 Alias、Host、SSHPort、CredentialID；NodeUsageMode 归独立 TrafficPolicy，不属于 Node patch。 |
 | Input | 节点字段 patch |
 | Output | Node |
 | Caller / actor | C02-F11 |
@@ -2350,12 +2350,12 @@
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
 | Responsibility | Dashboard/Nodes 列表。 |
-| Input | filter/sort |
+| Input | context.Context、当前空 NodeFilter；filter/sort 扩展尚未实现 |
 | Output | []NodeSummary |
 | Caller / actor | C02-F08;C28-F02 |
 | Calls | C01-F10 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 状态来自最近 Snapshot |
+| Result / debug | 当前只投影七字段持久 Node 元数据并保持 repository ID 顺序；最近 Snapshot 状态展示是尚未接入的规划，不把缺少观测伪造成 online/ready。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -2369,7 +2369,7 @@
 | Input | node_id |
 | Output | SSHTestResult |
 | Caller / actor | C02-F13 |
-| Calls | C04-F04;C05-F01;C05-F04 |
+| Calls | C05-F04 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 显示 DNS、TCP、认证、命令阶段 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -2496,7 +2496,7 @@
 | Responsibility | 读取并解码认证材料；SSH signer由PM03构造。 |
 | Input | credential_id |
 | Output | SSHAuth |
-| Caller / actor | C03-F06;C05-F02 |
+| Caller / actor | C05-F02 |
 | Calls | C04-F07;C01-F58 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 不写日志明文 |
@@ -2515,7 +2515,7 @@
 | Caller / actor | C04-F01;C04-F02;C04-F08;C04-F09 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 只显示类型、名称、更新时间；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Result / debug | CredentialView 目标包含 id/name/type/updated_at，不回传秘密；当前 view.go 仍缺 id，不能以三字段实现替代目标。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -2592,7 +2592,7 @@
 | Responsibility | 首次连接自动记录SSH host key；后续变化由UI明确确认后才继续；按已记录信任建立连接，不启动keepalive。 |
 | Input | host/port/auth/timeout |
 | Output | SSHConnection |
-| Caller / actor | C03-F06;C05-F02 |
+| Caller / actor | C05-F02 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 分阶段错误 SSH_DNS/SSH_CONNECT/SSH_AUTH |
@@ -2767,11 +2767,11 @@
 | Kind / points | service / 3 |
 | Responsibility | 启动时注册任务处理器。 |
 | Input | kind/handler |
-| Output | 无 |
+| Output | error |
 | Caller / actor | C00-F05 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 重复 kind 启动失败 |
+| Result / debug | 成功返回 nil；重复 kind 返回 controller.task_handler_already_registered 并保留原 handler；启动 caller 须传播注册失败，不能当作启动成功。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -6225,7 +6225,7 @@
 | Input | API data |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | — |
+| Calls | C02-F58 |
 | State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
 | Result / debug | 加载错误按模块显示 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -6241,7 +6241,7 @@
 | Input | Node list |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | — |
+| Calls | C02-F08 |
 | State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
 | Result / debug | 不隐藏离线节点 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -6417,7 +6417,7 @@
 | Input | system ops |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | — |
+| Calls | C02-F08;C02-F50 |
 | State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
 | Result / debug | Web 控制 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -7647,7 +7647,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N05-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 从完整本地policy读取三模式之一；无缺失默认值。 |
+| Result / debug | 纯函数只按显式 mode/deltas 计算；完整本地 policy 属上层经 N03-F24 读取的职责，本函数不读存储，无缺失默认值。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

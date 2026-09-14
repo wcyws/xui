@@ -92,7 +92,7 @@
 
 ## Reference 提示
 
-本轮已实际阅读的 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
+既有 [Xboard流量/用户同步](../../core/REFERENCE_2026-09-12_XBOARD.md) 与 [1Panel配置应用](../../core/REFERENCE_2026-09-12_1PANEL.md) 提供固定commit、文件与采用/拒绝理由；按具体接口问题精读，不照搬商业模型或通信拓扑。
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
@@ -126,15 +126,18 @@
 
 ## 当前状态
 
-Dashboard summary read-side/handler、共享route、production REST与HTTP composition已交付。远端已具备 [C01-F35/F36 SnapshotRepo](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c01-f35-f36-snapshot-repository.md)、[C28-F01 persisted reader](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c28-f01-persisted-summary-reader.md)，PM00已接migration 2007和production injection；不得再将store/read model整体标为未实现。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮仅处理 [#1303](https://github.com/wcyws/xui/issues/1303) 第二轮文档修复，沿用总 [PR #1304](https://github.com/wcyws/xui/pull/1304)；无 Active Worker，不启动产品开发。逐文件结果、阅读范围与跨域交接见 [修复报告](DOCUMENT_REPAIR_1303.md)。
 
-既有最小NodeSnapshot为 node_id/state/observed_at；reader枚举完整已配置Node集合，固定90秒freshness，缺失/不可信/未来/过期或读取失败均unavailable；完整可信集合有offline/not_ready则not_ready，否则ready，来源时间取最早观察。[C28-F04 Task read证据](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers/c28-f04-recent-tasks.md)属于独立Task链，不能作为summary来源。真实polling/collection/parser仍须单独核对；N10-F03 单运行状态 collector 由 PM08 在 #1182 获授权作直接适配，永久 owner 仍为 PM09。
+- **持久 Dashboard 读链已装配**：C01-F35/F36 [SnapshotRepo](workers/c01-f35-f36-snapshot-repository.md)（#1150）、C28-F01 [PersistedSummaryReader](workers/c28-f01-persisted-summary-reader.md)（#1153）均已合并。PM00 `RunControllerMigrations` 注册 migration 2007；`cmd/xpanel-controller/main.go` 用同一 DB 构造 NodeRepo/SnapshotRepo 和 reader，经 `BuildController` → `Services` → `BuildRouter` → C02-F58 对外服务，PM16 production REST 消费真实 summary。
+- **polling 独立未闭合**：command 的 `NodePollingScheduler` 仍为 nil。`StartController` 记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling`，继续启动 HTTP；它没有使已注入的 persisted reader 强制 unavailable。reader 是否可信由配置 Node 全集及每份 Snapshot 的实际内容与 freshness 决定，不能据有 reader 宣称 polling 正常，也不能据 scheduler nil 宣称持久层/reader 不存在。
+- **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
+- **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；完整 Node snapshot/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由本轮文档修复代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
-这是 Issue #625 的 canonical PM09 consumer contract；PR #626 合入时关闭 Issue #625。PM09 本次只冻结真实 read-side 边界，不伪造 provider、snapshot、统计或用户可达 endpoint。
+本节保存 summary consumer 合同；#625/#626 为 seam/handler 的交付来源，后继实现与装配见上方当前状态。
 
 #### Contract IDs
 
@@ -146,10 +149,11 @@ Dashboard summary read-side/handler、共享route、production REST与HTTP compo
 
 #### HTTP and DTO contract
 
-- Exact route: `GET /api/v1/dashboard/summary`。
-- Success uses the existing common success envelope and HTTP 200. `data` contains only `state` (`ready` or `not_ready`), `generated_at`, and `source.kind` / `source.observed_at` provenance. The only legal first-version source kind is `persisted_node_snapshots`; times are Go `time.Time` on the seam and RFC3339/RFC3339Nano on the wire.
-- `offline` is a future single-node/read-model input state. A trusted aggregate containing an offline node becomes `not_ready`; it is not exposed as a top-level DTO state and does not justify fabricated node counts.
-- Missing/typed-nil reader, provider/read-model failure, or missing/untrusted provenance is domain `CodeUnavailable`, written by the existing common envelope as HTTP 503 with `error.code=UNAVAILABLE`. `ready`/`not_ready` are trusted 200 states; `offline` maps into trusted `not_ready`; `unavailable` maps to 503 and never to an empty or fake success.
+- Exact route：`GET /api/v1/dashboard/summary`。成功经 common envelope 返回 HTTP 200；`data` 仅含 `state=ready|not_ready`、`generated_at`、`source.kind=persisted_node_snapshots` 与 `source.observed_at`。时间为 Go `time.Time`，wire 为 RFC3339/RFC3339Nano；不虚构统计数量。
+- 已实现的 `telemetry.NodeSnapshot` 为 `node_id/state/observed_at`，单节点 `state` 接受 `ready/not_ready/offline`；`offline` 参与可信聚合时产生 `not_ready`，不成为顶层 DTO state。
+- reader 枚举完整配置 Node 集合，freshness 固定 90 秒。无配置 Node、任一观测缺失/不完整/未来/过期、不可信或 list/read failure 均返回 `CodeUnavailable`；完整 fresh 集合任一 `offline/not_ready` 则 `not_ready`，否则 `ready`。`source.observed_at` 取最早观察；`generated_at` 为本次生成时间。
+- reader 缺失/typed-nil、失败或不可信 provenance 不得变为空成功；domain `CodeUnavailable` 经公共映射为 HTTP 503 / `UNAVAILABLE`。handler 保留 reader 和 response-writer cause。
+- readiness 产品目标以 [PRODUCT](../../core/PRODUCT.md#dashboard-persisted-snapshot-readiness) 为准；持久数据可读不证明采集持续正常或真实运行已确认。
 
 #### Signatures
 
@@ -161,89 +165,56 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 #### Handoffs and reachability
 
-- PM00 must inject the `SummaryReader` into shared `Services` and register `GET /api/v1/dashboard/summary` in `BuildRouter`; PM00 retains HTTPServer lifecycle, composition, cancel/wait, and resource ownership.
-- PM16 calls `GET /api/v1/dashboard/summary` and parses the existing common envelope. A 200 `data` payload is readiness-only and must not be decoded as the existing mock count DTO. A 503 with `error.code=UNAVAILABLE` renders visible `unavailable`; PM16 adds no fallback and invents no polling or retry.
-- 该历史合同随后已由 PR #628 注册 route、PR #630 接入 production Web consumer、PR #632 接入 concrete
-  HTTP lifecycle；后续PM00/PM16已交付真实 `cmd/xpanel-controller` 与embedded生产产物。
+- PM00 已完成 `SummaryReader` → `Services` → `BuildRouter` 注册；HTTPServer lifecycle、composition、cancel/wait 和资源责任仍由 PM00 管理。
+- PM16 production REST 已消费本 route 和 common envelope；200 显示 readiness/provenance，503 显示 unavailable，不使用 mock counts、fallback 或新增轮询重试。
+- route、REST 与 concrete HTTP lifecycle 分别由 #628、#630、#632 接通；后继真实 command 与 embedded 生产产物已经交付。接口证据见 [summary task](workers/dashboard-summary-read-contract-625.md)。
 
 ### C22-F01 polling/provider availability contract — Issue #621
 
-本节是 PM09 对 C22-F01 的唯一当前合同。Issue #621 是本合同唯一 tracking；本节不新增 route、DTO 或 schema，也不把未裁决的 `NodeSnapshot` 字段、JSON key/type、版本编码或 persistence shape 变成隐含设计。
+#621 是已结束的 polling seam 合同来源；PM00 consumer 的固定来源为 #619/#620、merge `36f172102f5708af395dfb2aa67b6e25a46fba82`。当前领域 tracking 为 #805。本节不以该 Issue 的旧实现状态替代现行代码。最小三字段 Snapshot 已存在；完整采集 JSON/version/parser 的后继目标见 catalog，不在此补造字段。
 
 #### Contract IDs
 
-- `C22-F01-PROVIDER-SEAM`：provider 的同步初始化/注册 seam。
-- `PM09-READINESS-SOURCE`：PM09 provider/read-model 的真实可用性来源。
-- `PM09-CONSUMER-CONTRACT`：PM00 与 PM16 的最小消费边界。
+- `C22-F01-PROVIDER-SEAM`：provider 同步初始化/注册 seam。
+- `PM09-READINESS-SOURCE`：持久 read model 的真实可用性来源。
+- `PM09-CONSUMER-CONTRACT`：PM00/PM16 消费边界。
 
 #### C22-F01-PROVIDER-SEAM
 
-- seam 精确为 `ScheduleNodePolling(context.Context) error`。传入的 `context.Context` 是 caller-owned lifecycle context；provider 只观察其取消，不取得额外的生命周期所有权。
-- 返回值只报告同步初始化/注册结果。返回 `nil` 仅表示 provider 已接受该 context，真实 node source 与 poll dependency 已完成同步初始化/注册，后台工作已开始，并由该 context 的取消驱动停止。
-- 返回 `nil` 不表示已有 snapshot、任一节点 online、telemetry fresh 或 dashboard ready。
-- provider 不新增生命周期 handle；HTTP lifecycle、cancel、wait 和 resource close 仍由 PM00 的既有边界处理。
-
-#### Provider availability and failure semantics
-
-- **Provider missing**：可选 dependency 为 `nil` 或 typed-nil。Controller、HTTP、API 和 SPA 仍可启动；telemetry/dashboard read side 必须真实报告 `unavailable`。
-- **Initialization failure**：provider 调用返回非 `nil` error。该错误不能阻止 Controller、HTTP、API 或 SPA 启动；composition/startup diagnostics 必须保留原始 cause，read side 同样为 `unavailable`。
-- **单节点运行期 poll failure**：由未来 C22-F02 形成该节点的真实 `offline`/`not-ready` 状态，并继续处理其他节点；本合同不定义具体 node-state schema。
-- **Provider-wide runtime failure**：若该失败使 read side 无法提供可信的已持久化 read model，则 `PM09-READINESS-SOURCE` 标记为 `unavailable`，API 返回 domain `CodeUnavailable`。本合同不定义恢复策略。
-- 本合同不发明 retry、backoff、timer 或额外 lifecycle handle，也不实现 full polling。
+- `ScheduleNodePolling(context.Context) error` 使用 caller-owned lifecycle context；provider 观察取消，不取得额外生命周期所有权。
+- 返回 nil 只表示真实 node source/poll dependency 完成同步初始化/注册、后台工作开始并随 context 取消停止；不表示已有 Snapshot、节点 online、telemetry fresh 或 Dashboard ready。
+- 缺失或 typed-nil scheduler、同步初始化失败均不阻塞 Controller HTTP/API/SPA；PM00 diagnostics 保留原始 cause。HTTP lifecycle/cancel/wait/resource close 仍由 PM00 管理，不新增 handle。
+- C22-F02 仍需形成真实单节点 offline/not_ready 观察并继续其他节点；provider-wide 故障若导致持久 read model 不可信或过期，读侧按实际数据返回 unavailable。scheduler 初始化结果不能代替独立 reader 的可信性判断。
+- catalog 保留每节点 polling 默认 30 秒的规划；该周期不同于 reader 的 90 秒 freshness。本节不新增 retry/backoff 或冻结额外恢复策略，也不宣称 full polling 已实现。
 
 #### PM09-READINESS-SOURCE
 
-- 唯一真实来源是 PM09-owned provider/read-model state，加上 persistence 已实现后的 persisted snapshot provenance/freshness。
-- 只有 provider 自身成功初始化，且 read model 存在真实、可服务状态时，readiness 才是 `ready`。
-- `not-ready` 必须对应可识别的真实 node/read-model state，例如 C22-F02 报告的单节点 offline 状态；它不是用空结果代替数据。
-- `unavailable` 表示 provider 或 read side 缺失、失败或不可信；不得用 empty snapshot、mock/no-op、fake ready 或其他伪造状态代替。
-- API/domain `CodeUnavailable` 沿现有 PM00 common mapping 映射为 HTTP 503，wire code 为 `UNAVAILABLE`。PM16 production UI 必须按真实 API error 显示 `unavailable`/`not-ready`，不得回退 mock data。
+- Dashboard 的现行来源是 C01-F10 配置 Node 全集与 C01-F36 persisted Snapshot provenance/freshness，按上方状态机判断；不是 scheduler 返回值、空 snapshot 或 mock/no-op。
+- polling 组件自身缺失/失败仍须如实显示 unavailable/not-ready，不能用可信历史观察冒充后台组件健康。当前 startup 仅记录诊断，summary DTO 只表述持久 Snapshot readiness；完整采集和组件状态展示仍需后续闭合。
+- `CodeUnavailable` → HTTP 503 / `UNAVAILABLE`；PM16 只显示真实 API 结果。
 
 #### Ownership boundary
 
-**PM09 owned**
-
-- C22-F01 provider orchestration contract。
-- 未来 C22-F02 runtime node state。
-- C22-F03 parser。
-- C22-F04/C01-F35 persistence、read-model provenance 与 readiness source。
-
-**明确不属于 PM09 provider ownership**
-
-- PM00 composition root，以及 HTTP lifecycle、cancel、wait、resource close。
-- PM16 production REST consumer 与 UI；mock removal 已完成。
-- PM03 SSH。
-- C00-F05/C00-F06 与 concrete HTTP lifecycle 属于 PM00；PR #632 已让 concrete server 自有 cancel/shutdown/
-  wait；command/config后来已由PM00交付。PM09不能越权扩展Controller lifecycle state machine。
-
-**本合同不实现或冻结**
-
-- timer、retry、backoff 和 full polling implementation；本任务只冻结 provider seam 与 availability boundary，不在此处实现或冻结这些机制。
+- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 parser、C22-F04 存储编排、C01-F35/F36 persistence、read-model provenance 与 readiness。
+- PM00：composition root、HTTP lifecycle/cancel/wait/resource close；PM16：production REST/UI；PM03：SSH。已有 command/lifecycle/REST 不再列作未来 blocker。
+- C01-F35/F36 已实现不代表 C22-F04、历史图表、PM10 入账或 PM07 applied 核对已完成。后继仍需真实来源，不扩为第二份账本。
 
 #### PM09-CONSUMER-CONTRACT
 
-下一步 PM00/PM16 只消费以下最小合同：
+PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader`；前者的启动诊断不覆盖后者可信数据，HTTP 不因 polling 缺失停止。PM16 通过 C02-F58 读取 readiness，区分 ready/not_ready/unavailable；本合同不新增 endpoint、DTO 或 schema。
 
-- PM00 以可选 provider dependency 注入并调用 `ScheduleNodePolling(context.Context) error`；缺失或同步初始化失败都不阻塞 HTTP/API/SPA，结果只作为 PM09 read-side availability 的输入。
-- telemetry endpoint 只读 PM09 状态；unavailable 严格返回 HTTP 503 / `UNAVAILABLE`。本合同不新增 route、DTO 或 schema。
-- PM16 UI 区分 `ready`、`not-ready`、`unavailable`，只显示真实 API 结果，不使用 mock fallback。
+## N10-F03 单运行状态交接（#1182 / #1184）
 
-#### 接口基线与实现边界
-
-- 已冻结PM00 consumer seam（`NodePollingScheduler.ScheduleNodePolling(context.Context) error`）和通用错误映射（`CodeUnavailable` → HTTP 503 / `UNAVAILABLE`）。PM00 #619、PR #620 及 merge `36f172102f5708af395dfb2aa67b6e25a46fba82`（`36f1721`）是历史合同锚点；current启动行为以PRODUCT和PM00 README为准。
-- 已有 `internal/controller/telemetry/snapshot.go` 的最小 NodeSnapshot（node_id/state/observed_at）与 `internal/controller/store/snapshots` 的 UpsertLatest/GetLatest 持久化 read model。完整生产 polling/collection/parser 仍未闭合；Dashboard backend/route 与 production REST consumer 已存在，无可信来源时仍返回/显示 unavailable。
-- Web production path 已移除 mock fallback；显式 dev/test fixture 不是 PM09 readiness 或 production
-  telemetry 的证据。
-- Issue #621 是本合同唯一 tracking；本节不借用或展开历史索引。
-
-## N10-F03 单运行状态交接（#1182）
-
-PM08 为本片 integrating owner，只修改 `internal/node/metrics/slot_snapshot.go` 的单配置替代与测试，永久 ownership 不变。新 `RunningConfigSnapshotCollector.CollectRunningConfigSnapshot()` 通过同一个 `RunningConfigService.GetRunningConfig()` 返回 `*RunningConfigState,error`，缺记录为 nil,nil，未核实来源和读取错误如实传递，不把旧 active 当作运行成功。完整字段、验证和 PR 见 [PM08 唯一任务](../PM08/workers/running-state-1182.md) 与 [tracking #805](https://github.com/wcyws/xui/issues/805)。本片不接中心 polling、Dashboard 或生产 Agent composition。
+`RunningConfigSnapshotCollector.CollectRunningConfigSnapshot()` 经 `RunningConfigService.GetRunningConfig()` 返回原始 `*RunningConfigState,error`；缺记录 nil,nil，未核实 source 与读取错误原样保留，不把旧 active 当作运行成功。完整字段与迁移依据见 [PM08 唯一任务](../PM08/workers/running-state-1182.md)，PM09 当前 collector 合同与固定历史证据见 [N10-F03](workers/n10-f03-collect-slot-snapshot.md)。本片未接中心 polling、Dashboard 或生产 Agent composition；其他 state、raw baseline、配置/二进制和必要失败恢复合同保持有效。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM09/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+以下六份本地技术说明可直接恢复相关接口；固定历史验证仅证明对应提交，不是本轮产品测试或现行整链验收。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
-
-  - [dashboard-summary-read-contract-625](workers/dashboard-summary-read-contract-625.md)
+- [SnapshotRepo C01-F35/F36](workers/c01-f35-f36-snapshot-repository.md)
+- [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
+- [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
+- [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F03 单运行配置 collector](workers/n10-f03-collect-slot-snapshot.md)
+- [N10-F03 migration consumer 断言修正证据](workers/n10-f03-v5-consumer-assertion.md)
+- [第二轮逐文件修复报告](DOCUMENT_REPAIR_1303.md)

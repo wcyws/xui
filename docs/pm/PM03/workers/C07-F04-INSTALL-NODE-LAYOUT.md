@@ -1,6 +1,6 @@
 # C07-F04 — InstallNodeLayout
 
-状态：PM03 exact-head review 通过，等待 PR merge/lifecycle 收口。
+状态：[PR #990](https://github.com/wcyws/xui/pull/990) 已合并为 `a56f0b87478ef6c92881e1ce9f777f943f8f7caa`，Function Issue #989 已关闭。
 
 ## 目标与 Function
 
@@ -22,7 +22,7 @@
   umask 022; mkdir -p -- /usr/local/bin /etc/xui /etc/xui/agent /var/lib/xui /opt/xui /run/xui /var/log/xui
   ```
 
-- 目录唯一事实源是 PM01 `internal/node/install.Layout/CreateNodeDirectories`：上述七项均 0755；不得创建
+- 目录唯一事实源是 PM01 `internal/node/install/layout.go` 的 Layout 路径与 `CreateNodeDirectories`：上述七项均 0755；不得创建
   `/etc/systemd/system`，不得采用旧 `/opt/xnode`、`/var/lib/xnode`、`/etc/xnode`。
 - `mkdir -p` 保证重复调用幂等；本 Function 不上传、安装、启动服务或初始化状态。
 
@@ -40,26 +40,8 @@
 
 - Function Issue：[#989](https://github.com/wcyws/xui/issues/989)
 - PM tracking：[#269](https://github.com/wcyws/xui/issues/269)
-- Branch：`pm03/c07-f04-install-node-layout`
 - Exact source baseline：`origin/main@2df292e502c412682486d2d16896b10562a7a22e`
 - PR：[#990](https://github.com/wcyws/xui/pull/990)，target `main`。
-
-## 允许与禁止路径
-
-Worker 只允许修改：
-
-- `internal/controller/bootstrap/layout.go`
-- `internal/controller/bootstrap/layout_test.go`
-- `docs/pm/PM03/workers/C07-F04-INSTALL-NODE-LAYOUT.md`
-
-PM 验收收口可另改 `docs/pm/PM03/README.md` 与 tracking/Issue/PR metadata。禁止修改
-`internal/controller/sshtransport/**`、`internal/node/install/**`、HTTP/app、contracts、migration、catalog/core/source、
-其他 PM 路径、`go.mod`、`go.sum`。
-
-禁止顺带 C07-F01/F03/F05/F06/F07/F08/F09、C05-F06/F08/F09、artifact/arch matrix、Task runtime、HTTP/app
-composition、systemd unit、state 初始化、双 Slot、keepalive/retry/backoff/health/dead-connection eviction/
-concurrent-miss coalescing/output limits/truncation/fallback、C13-F06、C15-F03、C16-F04、#17、#298。不得删除
-业务、fallback 或兼容代码。
 
 ## 必须证明
 
@@ -69,14 +51,6 @@ concurrent-miss coalescing/output limits/truncation/fallback、C13-F06、C15-F03
 - fresh：`go test -count=1 ./internal/controller/bootstrap ./internal/controller/sshtransport ./internal/node/install`。
 - focused RunStream 集成 `-race`、touched Go `gofmt -l` 为空、`git diff --check`。
 - 修改链：persisted Node/Auth/HostKey → C05-F02 pool → C05-F05 RunStream → C07-F04 layout command → typed sink。
-
-## 文档与上报
-
-Worker 负责更新本文件的实现 commit、changed paths、fresh 验证和 remaining blocker；完全作废内容直接删除，
-不建立第二套 current。发现 current 冲突、超出 allowed paths 或需产品裁决时立即停止并只报 PM03，不自行猜测。
-
-Worker 从 `docs/README.md` 启动，按其 Worker route 只读本文件、目标代码与关联 Issue/PR；普通 Worker 不读取、
-管理或等待 Zcode，发现候选只向 PM03 返回短标记。明确允许但未完成技术债：无。
 
 ## 实现证据
 
@@ -91,9 +65,11 @@ Worker 从 `docs/README.md` 启动，按其 Worker route 只读本文件、目�
   - `go test -count=1 ./internal/controller/bootstrap ./internal/controller/sshtransport ./internal/node/install`
   - `go test -race -count=1 ./internal/controller/bootstrap -run '^TestLayoutInstallerInstallNodeLayoutUsesPersistedConnectionManagerRunStream$' -v`
   - `go test -race -count=1 ./internal/controller/bootstrap -run '^TestLayoutInstaller' -v`
-  - touched Go `gofmt -l` 为空；`git diff --check` 待提交前复核。
+  - touched Go `gofmt -l` 为空；PM 验收 diff-check 结果见下。
 - 调用链：persisted Node/Auth/HostKey → C05-F02 authenticated pool → C05-F05 `RunStream` → C07-F04 layout
   command → caller typed sink。
 - PM03 acceptance：exact head `c9e81ccd14696ab6fd2f1a0eb7cd9a717291d14b`，0 findings；PM 独立 fresh 三包
   测试、全部 `TestLayoutInstaller*` race、gofmt 与 diff-check 均通过。
-- remaining blocker：无技术或产品 blocker；只剩 PR merge/lifecycle 收口。C07-F09 及其消费者仍不在本任务声明范围内。
+- 原目录创建切片无未完成债；C07-F09 与 C02-F15/C26-F06 尚未实现，不把目录创建视为一键 Bootstrap 完成。
+
+验证仅对应所列原交付版本；本轮为文档修复，未重跑产品测试。当前状态与入口见 [PM README](../README.md)。

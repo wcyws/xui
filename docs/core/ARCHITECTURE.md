@@ -51,7 +51,7 @@ Browser
 - deployment `bundle`
 - telemetry `snapshot`
 
-共享包不承载业务流程，不成为“万能 common”。PM00 负责保持共享契约简洁，但领域错误、状态机和业务规则留在各自包内。
+共享包不承载业务流程，不成为“万能 common”。PM00 维护 result/errors/task 等平台契约；command 归 PM01，bundle 归 PM07，其他领域共享类型按 active ownership 指定唯一落盘者。共享位置不赋予 PM00 对全部契约的修改权；领域错误、状态机和业务规则留在各自包内。
 
 ### 2. Controller 使用垂直领域包
 

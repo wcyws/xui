@@ -1,8 +1,6 @@
 # N04-F06 — QueryStats(pattern, reset)
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
-
-## Current task
+## 交付来源
 
 - Function: `N04-F06`
 - PM owner: PM08
@@ -18,42 +16,29 @@
 
 ## Goal and contract
 
-Implement the PM08-owned Xray stats provider used directly by PM10/N05-F01:
+The implemented PM08 Xray stats provider exposes:
 
-```text
-QueryStats(pattern, reset) -> []RawStat
+```go
+func NewStatsProvider(endpoint string) *StatsProvider
+func (p *StatsProvider) QueryStats(ctx context.Context, pattern string, reset bool) ([]RawStat, error)
 ```
 
 - Input: Xray stats name `pattern` and the Xray Stats API `reset` flag.
 - Output: raw statistic name/value records; the minimum owned DTO is `RawStat{Name string, Value int64}`.
-- Direct caller: PM10/N05-F01 `CollectTrafficOnce`.
+- Planned direct caller: PM10/N05-F01 `CollectTrafficOnce`; collector orchestration and production Agent wiring are not implemented.
 - Runtime boundary: call the explicit loopback Xray gRPC API endpoint supplied to the PM08 service/client; do not read Agent config or add Agent wiring in this slice.
 - Data flow: caller pattern/reset -> Xray Stats API query -> returned Xray stat name/value records -> `[]RawStat`.
 - Error semantics: preserve the real query failure with `module=xray`, `function=QueryStats`, endpoint/phase context. A failed query returns an error and no success-shaped stats; it must not mutate or clear XUI local metering state. This package does not own local metering state.
 - Reset semantics: forward `reset` exactly to Xray. Do not add XUI cycle-reset, raw-baseline, persistence, retry, fallback, or compensation behavior.
 
-The active catalog is authoritative for the Function ID, owner, signature, caller, and error rule. The original source catalog only confirms the concrete Xray behavior: query its local gRPC Stats API. The registered Xray reference is `XTLS/Xray-core` at tag `v26.7.28`, commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c`; inspect only the Stats API client/request/response files needed to confirm wire semantics.
+Current Function ownership and planned calls follow the active catalog; the concrete Go signature above includes context and error. The implemented transport queries the local Xray gRPC Stats API. The original delivery used Xray reference `XTLS/Xray-core` at tag `v26.7.28`, commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c`; the actual source files read for that delivery are listed below.
 
-## Allowed scope
+## 原交付范围
 
-- Temporary code: `internal/node/xray/**`
-- Temporary shared dependency files: `go.mod`, `go.sum`
-- Documents: this file and `docs/pm/PM08/README.md`
-- GitHub: Function Issue #734 and the single product PR for this branch
-
-Do not modify Agent config/wiring, PM10 paths, shared contracts, database schema, API routes, catalog, global
-current docs, or Zcode. The temporary dependency exception is limited to direct pins of
-`google.golang.org/grpc v1.82.1` and `google.golang.org/protobuf v1.36.11`, plus an exact sync of the registered
-Xray Reference `command.proto`, `command.pb.go`, and `command_grpc.pb.go` into a PM08-private subpackage under
-`internal/node/xray`. Do not import the Xray module, hand-write transport, add retry, or use fake/no-op behavior.
-
-## Minimal definition of done
-
-1. A minimal production service/client boundary exists in `internal/node/xray`; no no-op or fake production provider.
-2. A focused service test proves exact pattern/reset forwarding and raw name/value mapping.
-3. A focused failure test proves the real cause is preserved with QueryStats context and no stats are returned as success.
-4. `go test -count=1 ./internal/node/xray`, `go test -race -count=1 ./internal/node/xray`, `go vet ./internal/node/xray`, gofmt, `git diff --check`, and the allowed-path check pass. Broader tests are only run when directly useful to this change.
-5. Worker updates this current with exact head, changed paths, verification results, Reference files/commit used, and any unresolved boundary; PM08 performs fixed-head Standards/Spec review and lifecycle closeout.
+实现位于 `internal/node/xray/stats.go`、对应测试和私有 `stats/command` wire 包。
+原 #734 的共享依赖例外仅用于 gRPC `v1.82.1` / protobuf `v1.36.11` pins；不是当前修改权限。
+未导入 Xray module、手写传输、增加 retry/fallback 或 Agent/PM10 接线。
+以下验证均属于原交付固定版本，本轮只修文档、未重跑产品测试。
 
 ## Not in this task
 
@@ -62,39 +47,11 @@ Xray Reference `command.proto`, `command.pb.go`, and `command_grpc.pb.go` into a
 - Agent startup/config composition or sing-box/future Core adapters.
 - Claiming a complete traffic collector or user-reachable traffic workflow.
 
-## Role, environment, and conflict rules
+## 文档与恢复
 
-Start only through `docs/README.md`: current user requirements -> dialogue index -> archive index -> Worker route in this file -> target code/Git/GitHub facts. Work only in the cwd/worktree actually assigned by the Codex task creation flow; never switch shared `/work/xui` to this branch. Shared `/work/xui` may be checked read-only for fresh `main` facts unless it is the assigned cwd.
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
 
-The Worker must use its current Linux user's own `HOME`, Codex home, configuration, authentication, and token; verify root-level capability, full filesystem access, approval policy, model/reasoning, assigned cwd/worktree, branch, baseline, and GitHub state before implementation. Do not expose credential values.
-
-Maintain this task current at startup, implementation-ready/PR-ready, and handback. Archive only content that becomes weakly related or superseded, and update an index only when a real migration occurs. Document conflicts instead of inventing behavior. Conflict chain: Worker -> PM08 -> Supervisor -> user for product decisions. The Worker does not manage PM tracking or merge/close/reclaim lifecycle.
-
-## Startup status
-
-- Worker Session/task: `01a03210-1dc0-7171-aba2-f0db5953cc65`; archived after merge. Its clean worktree
-  `/root/.codex/worktrees/3208/xui` was reclaimed.
-- Model/reasoning: `gpt-5.6-luna` / `max`.
-- Linux environment: user `root` (UID 0), `HOME=/root`, `CODEX_HOME=/root/.codex`; the user's
-  `config.toml` and `auth.json` are present, with no credential values read or recorded.
-- Access: root-level system capability, filesystem unrestricted/full access, approval `never`; Worker does not read,
-  manage, or wait for Zcode and reports candidates only to PM.
-- Assigned cwd/worktree: `/root/.codex/worktrees/3208/xui`.
-- Git: branch `pm08/n04-f06-query-stats-734`, upstream
-  `origin/pm08/n04-f06-query-stats-734`, startup HEAD
-  `3664b4420a6ca063c17ffea5c5d845f39a9a8e6e`; baseline
-  `origin/main@e669bb9b86590141dfee851af5af90658237579d` is an ancestor.
-- Startup gate: the first fresh check was RED because this assigned worktree was detached while the
-  existing unique local/remote branch was unoccupied; work stopped before implementation. PM08 confirmed
-  no other worktree occupied the branch and attached this same worktree to it without creating a second
-  Worker, branch, Issue, or PR. The recheck passed with active Session, clean branch/upstream, baseline
-  ancestry, Issue #734 and tracking #41 OPEN, and no task product PR.
-- Accepted implementation: commits `00d4db1` (product implementation), `8ad7019` (current evidence),
-  `a5e1f20` (PR/current link), `8ea4f2d` (both reset forwarding proof), and `6386ce2` (accepted current evidence)
-  implement the real QueryStats gRPC client/service boundary and focused proof; product PR #739 is merged.
-- Document conflict: none.
-- Reference checkout: local ignored checkout at `reference_projects/Xray-core`, exact commit
-  `5ca6f4b7d4dc20a881d4330e498892697627ec0c` (`v26.7.28`); it is not tracked or submitted.
+维护本任务的接口和独有验证；失效内容直接删除，跨 ownership 问题报 PM08。
 
 ## Dependency decision
 
@@ -104,8 +61,6 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - Wire conclusion: Xray exposes `StatsService.QueryStats` at
   `/xray.app.stats.command.StatsService/QueryStats`; `QueryStatsRequest.Pattern` and `Reset_` are
   forwarded exactly, and the response contains repeated `Stat{Name, Value}` records.
-- Reviewer/Supervisor resolved the dependency decision without a new user product choice: PM08 has temporary
-  shared-path ownership for this Function, while long-term catalog ownership remains PM00.
 - The fixed solution is to direct pin gRPC `v1.82.1` and protobuf `v1.36.11` in `go.mod`/`go.sum`, and copy
   the exact registered Reference proto/generated client files into a PM08-private subpackage under
   `internal/node/xray`. Do not import the Xray module, hand-write HTTP/2/gRPC/protobuf transport, add retry,
@@ -142,7 +97,7 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - PM08 fixed-head acceptance is GREEN: independent Standards review `0 hard / 0 smell`; independent Spec review
   `PASS / 0 blockers`. PM validation accepted product head `6386ce2a7619efbff6fad37d87e583d50207a20c` and found no
   implementation or scope blocker.
-- Full-suite boundary: `go test ./...` has only the pre-existing N02-F01 root permission-probe failure; PM reproduced
+- Original full-suite boundary: `go test ./...` had only the pre-existing N02-F01 root permission-probe failure; PM reproduced
   the same failure unchanged on clean `origin/main@bcc149b359032511a5341935194a81d07ef3b1fa`. This is not an
   N04-F06 regression.
 - Product PR #739 is the only product PR and was merged as
@@ -155,10 +110,10 @@ Maintain this task current at startup, implementation-ready/PR-ready, and handba
 - Final PR head after acceptance current sync: `3aff2ffa3c226296740060371dbf38d4ddb1139b`.
 - Product merge: PR #739 -> `main` at `1083beb9786406b8e63a55d0717af282b7a62faf`.
 - Function Issue #734: CLOSED; PM08 tracking #41: OPEN.
-- Worker Session/task `01a03210-1dc0-7171-aba2-f0db5953cc65`: archived.
-- Worker worktree `/root/.codex/worktrees/3208/xui`: clean before removal and reclaimed.
 - Product branch `pm08/n04-f06-query-stats-734`: remote and local refs deleted after merge ancestry verification.
 - Downstream handoff: PM10/N05-F01 may consume `NewStatsProvider(endpoint)` and
-  `QueryStats(ctx, pattern, reset)` for raw Xray name/value records. N05-F01 still separately waits for
-  N05-F04 -> N03-F12; no complete traffic collector is claimed.
+  `QueryStats(ctx, pattern, reset)` for raw Xray name/value records. N05-F04 → N03-F12 已由
+  [PR #814](https://github.com/wcyws/xui/pull/814) 闭合：directional totals、独立 cycle delta、raw baseline 与 boot ID
+  在同一 SQLite statement 提交，service 原样单次转发；见 [PM10 接口与证据](../../PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md)。
+  该 provider 依赖不再等待；N05-F01 采集编排与 Agent 接线仍缺，不能宣称完整采集链。
 - No next Function was started.

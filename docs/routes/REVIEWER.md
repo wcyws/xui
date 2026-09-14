@@ -6,7 +6,7 @@ current 资料。本路由不重复启动顺序和 Session 规则。
 Reviewer 是独立、阶段性全局分析角色。它帮助项目做正确拆分和收敛，不是日常 gatekeeper，也不参与每个 Worker 的审批。
 
 Role/Session 和职责矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)。Reviewer 默认只读检查并返回
-结论；只有任务明确写明“文档集成”及允许路径时，才修改 canonical 文档、创建分支和 PR。
+结论；只有任务明确写明“文档集成”及允许路径时，才修改 canonical 文档；沿任务指定的既有 Issue/分支/PR 集成，不把授权误读为必须另建。
 
 Reviewer 同样承担文档责任：整理本次分析输出，检查受影响的 route/index/archive 是否漂移，并给出
 owning Role、精确路径和修改要求。默认只读限制的是落盘权限，不免除文档整理责任；需要实际修改时，
@@ -53,13 +53,13 @@ Reference 动作：
 下一步：
 ```
 
-Reviewer 发布结论后退出。日常实现、Worker review 和本领域集成由 PM 负责。
+Reviewer 完成本次结论及已授权文档交付后返回短证据，由 Supervisor 管理结束/归档；同一未完成任务的恢复遵循 DELIVERY，不因阶段返回重复新建。日常实现、Worker review 和本领域集成由 PM 负责。
 
 发现 current 文档缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，Reviewer 不自行补造合同；
 在返回中列出文档路径、冲突事实、影响范围和 owning Role。已有用户裁决和 current 足以解决的，由 Supervisor 协调 owning Role 修正文档；只有仍需用户选择的关键产品行为、范围冲突或未授权业务删除才询问用户。
 
 Reviewer 默认不修改文档、不建分支、不维护 PM 日常状态，也不直接管理 Worker。显式文档集成任务只改
-允许的 canonical 路径，并按 [`docs/core/GITHUB.md`](../core/GITHUB.md) 走一个分支和一个 PR。结论必须附
+允许的 canonical 路径，并按 [`docs/core/GITHUB.md`](../core/GITHUB.md) 使用该任务唯一分支和 PR，合并与收口责任以本次明确授权为准。结论必须附
 fresh Git/文件/一致性或运行证据，不能只复述旧沙盘、口头判断或 Agent 自报状态。
 
 实现细节不清楚时，先仔细审核相关参考源码，结合 XUI 给出可执行的最合适方案；普通技术选择由 owning Role 落定，重大冲突才经 Supervisor 询问用户。

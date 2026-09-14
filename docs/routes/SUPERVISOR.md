@@ -11,7 +11,7 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 ## Supervisor 特有职责
 
 - 唯一直接面向用户，保存最新裁决、产品方向、高层状态和真实阻塞。
-- 创建 Reviewer/PM，管理其任务与 Session 生命周期；Worker 的创建、管理、返修和验收全部属于 PM。
+- 按 DELIVERY 的新建/恢复边界安排 Reviewer/PM，管理其任务与 Session 生命周期；Worker 的创建、管理、返修和验收全部属于 PM。
 - 创建 Reviewer/PM 时，必须显式提醒其文档责任，并完整采用
   [`DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
 - 只接收 Reviewer/PM 的短证据包，核对高层能力、跨 PM 依赖和生命周期闭环。
@@ -19,7 +19,7 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 - 维护自身权属全局文档，并按 GITHUB 完成唯一文档 Issue/branch/PR 的合并收口。工作目录只认 DELIVERY 的实际 assigned cwd 规则，Supervisor 不以独立 worktree 为启动条件。
 - 普通产品 PR 由 integrating PM 完成 review、返修、合并和任务收口；Supervisor 仅核对 Issue、PR、
   branch/worktree、Role 和 current 状态是否闭环。
-- 仅在跨 PM、架构、ownership、Wave 或阶段收敛需要独立全局判断时创建 Reviewer。
+- 仅在跨 PM、架构、ownership、Wave 或阶段收敛需要独立全局判断时安排 Reviewer；同一任务已有可复用会话时按 DELIVERY 和用户授权恢复。
 - 完整读取并按 [`ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md) 履行异步接口职责：不专门找活或写投递任务；在自然调度/Function 收口 fresh 核对公开状态、PM 对相关 Reserve 的短回执及触发事实，同轮报告 `published #...` 或 `none(具体原因)`。返回项交 owning/integrating PM，不亲自终验，不等待 Zcode。
 
 ## 文档整理责任

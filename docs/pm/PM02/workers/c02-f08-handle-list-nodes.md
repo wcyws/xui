@@ -43,15 +43,14 @@ core/catalog/STATUS、filter/sort/retry/fallback、相邻 Function；禁止伪�
 BuildController 真实 SQLite integration；dynamic persisted-row negative control；focused/race、gofmt、diff check、
 exact-path audit。
 
-GitHub：PM tracking #38；Function Issue #1004；draft PR #1005。
+GitHub：PM tracking #38；Function Issue #1004；PR [#1005](https://github.com/wcyws/xui/pull/1005) 已合并为 `5a36b5c058d5eec22ab49e331f81a04be365555f`。
 
-明确允许但尚未完成的技术债及退出条件：无。Catalog 的 C02-F02/body/filter/Snapshot edge 漂移不在本产品 PR
-修改，继续交 Supervisor/未来获授权 catalog integration。
+明确允许但尚未完成的技术债及退出条件：无。当前 catalog 已与 bodyless、无 query/filter、七字段持久投影一致；filter/sort 与最近 Snapshot 展示仍为后续规划，不属于现有 HTTP 能力。
 
 文档整理：Ready handoff 前把本文件更新为 exact head、changed paths、验证和遗留项；PM README 只维护当前
 Active/完成能力，不堆积流水。
 
-## Ready handoff evidence
+## 原交付证据
 
 - Exact implementation head: `0b43fc4d2c624118da91759c9a85ccf03eb7f04e`。
 - Changed paths: `internal/controller/httpapi/nodes/handler.go`、
@@ -65,23 +64,17 @@ Active/完成能力，不堆积流水。
 - Verification passed: focused `go test ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`;
   focused `go test -race ./internal/controller/httpapi/nodes ./internal/controller/httpapi ./internal/controller/app`;
   repository `go test ./...`; `gofmt -d`; `git diff --check`; exact-path audit。
-- Remaining: no work remains inside the frozen C02-F08 contract. Catalog C02-F02 body/filter/Snapshot edge drift remains
-  explicitly outside this product PR and is handed to Supervisor/future catalog integration. Draft PR #1005 remains
-  unmerged for PM closeout.
+- Remaining: no work remains inside the frozen C02-F08 contract；已解决的 catalog body/间接边待办已清除，后续状态展示规划不作为本片未交付。
 
 ## PM acceptance
 
 - PM independently reviewed Worker handoff head `99465c9592e9fa9cf981482d8f354e3faf49deb1`; Standards 0 / Spec 0。
 - Fresh PM checks passed: focused tests, focused race, full `go test ./...`, gofmt, diff check, exact nine-path audit and
   live PR mergeability. No fifth PM00 path, product conflict, fallback or authorized debt was introduced。
-- Worker Session `01a054e9-0228-7522-b6ae-2c7311064b2c` completed its turn; PM owns merge and lifecycle cleanup。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链。Worker 不读取公共 PM 启动链或历史；本任务不需要历史。
+上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
-Active gate：Worker 第一条报告必须给出 session ID、`gpt-5.6-luna/max`、真实用户/uid、HOME/CODEX_HOME、
-unrestricted/approval disabled、`sudo -n id`、cwd/worktree、branch、HEAD/baseline、GitHub `wcyws` auth 和 clean
-status；不得进入或修改 `/work/xui` 或任何其他 Role worktree。启动失败时停止，不自行创建替代 Worker，
-不向用户求批，只报 PM。
+模型、权限、实际 assigned cwd、当前用户自有配置认证与 fresh Git/GitHub 核验统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行，不从旧任务复制账号、目录或启动 gate。
 
 文档冲突：无；若发现新产品冲突、current 漂移或路径授权不足，保持 blocked 并精确上报 PM，不自行猜测。
 

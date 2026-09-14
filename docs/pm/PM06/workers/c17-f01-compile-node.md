@@ -40,7 +40,7 @@ func CompileNode(input CompileInput) (CompiledNode, error)
 
 - `Node` 必须为同次真实 `BuildNodeIR(NodeBuildInput)` 产物；其 Draft/carrier 唯一来源规则见 [PM05 合同](../../PM05/workers/C11-F04.md)。不重做 aggregation、不从 opaque profile 猜 typed 输入，不使用 NeutralFingerprint 作完整配置缓存键。
 - P0 仅 `CoreType="xray"`；当前实现支持并验证 target `26.7.28`（接受官方 tag 写法 `v26.7.28` 并规范输出 `26.7.28`）。缺失或当前未实现的其他 Core/version 显式错误零产物，不默用最新、不创建 capability registry。现有 TLS/transport/协议 renderer 的版本映射和错误原样保留。
-- 按真实 C17-F02/F03 渲染 typed 列表；C17-F04/F05 用同次 Resolved，C17-F06 用显式 APIAddress。组装 API/inbounds/outbounds/routing/policy/stats；管理 API rule 必须第一条，保留用户业务映射，内部 xui-api 不进入业务身份表。
+- 按真实 C17-F02/F03 渲染 typed 列表；字段输出受 [C17-F03 WireGuard 边界](C17-F03.md#wireguard-neutral-and-output-boundary)约束，neutral IR 保留的 `Interface`/`Workers` 不由该 renderer 输出。C17-F04/F05 用同次 Resolved，C17-F06 用显式 APIAddress。组装 API/inbounds/outbounds/routing/policy/stats；管理 API rule 必须第一条，保留用户业务映射，内部 xui-api 不进入业务身份表。
 - RawPatchPresent=false 跳过 F07，值不消费；true 将同次组装 JSON/APIAddress/CompiledInbounds 交 F07，nil 为 JSON null，按原错误失败。不得以空对象 patch 冒充缺省，也不静默修复冲突。
 - 缺省分支仍核对既有 API/统计/managed 身份不变量，可直接复用包内 `validateRawPatchFinal`（需要标准 JSON tree 时用已有 canonical renderer/UseNumber 解码，不另写合并器）。patch 分支复用 F07 已有核对，不复制检查矩阵。
 - 最终 maps 是经 final JSON 验证的实际 client/email、inbound/tag/protocol/成员及 outbound ID/tag/protocol。客户端与入站复用 F02 数据但必须在最终配置确认一致；每个模型 outbound 必须唯一定位到 final tag/protocol，不用旧下标，缺失/歧义错误。raw-only outbound 无模型稳定ID则不造映射；高级 patch 不得让模型身份表变成旧快照。

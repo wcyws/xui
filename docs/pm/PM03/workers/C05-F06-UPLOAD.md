@@ -15,39 +15,20 @@
 
 主要代码路径：`internal/controller/sshtransport/upload.go`、`internal/controller/sshtransport/upload_test.go`。
 
-允许修改：
-
-- `internal/controller/sshtransport/upload.go`
-- `internal/controller/sshtransport/upload_test.go`；只有 public seam 确有必要时，才可在同目录新增一个最小 external test
-- `go.mod`、`go.sum`，仅用于引入 `github.com/pkg/sftp v1.13.11`，不得改变其他依赖
-- 本文件
-
-禁止修改：其他代码、consumer、composition、catalog/core/source、migration、其他 PM 文档和 PM03 README。
-
 错误行为：稳定 code/event 为 `SSH_UPLOAD`，错误 context 至少提供 phase 与 node_id，不泄露本地或远端完整路径内容；provider error 原样保持 provider contract，进入本 Function 后的 open/create/copy/close failure 保留底层 cause。
 
 Reference：`github.com/pkg/sftp v1.13.11` 的 public API/实现；只围绕每调用一个 client、`Create`/copy/close 与取消边界查阅，不导入其额外能力。
 
 完成证明：真实 in-process SSH+SFTP happy path、exact bytes/content、provider/cancellation/local-open/remote-create/copy/remote-close failure、partial result、pool 后续仍可用；不得用 mock/no-op 冒充 SFTP。最小 fresh 命令至少包括 `go test -count=1 ./internal/controller/sshtransport`、针对 Upload 的 race 测试、touched Go `gofmt -l`、`git diff --check`，并核对 `go.mod`/`go.sum` 只新增指定依赖所需变化。
 
-Ready 证据（2026-08-31）：RED commit `cc2340bf2852fd03a0eb1d2afc545b652a15e949`；GREEN implementation commit `ad682cdc900536ced176d592a0cbdc054ece4238`；PR #1021。fresh `go test -count=1 ./internal/controller/sshtransport`、`go test -race -run 'TestConnectionManagerUpload' -count=1 ./internal/controller/sshtransport`、touched Go `gofmt -l`、`go mod tidy -diff`、`git diff --check` 均通过。额外 `go test -count=1 ./...` 仅在无关的 root-only `internal/node/ipc/common` permission probe 失败；未修改该路径，不构成 C05-F06 blocker。依赖仅为 pinned `github.com/pkg/sftp v1.13.11` 及其 go module 要求的 `github.com/kr/fs`/MVS 变化；无其他业务依赖或路径变更。剩余 C05-F06 blocker/debt：无。
+原交付证据（2026-08-31）：RED commit `cc2340bf2852fd03a0eb1d2afc545b652a15e949`；GREEN implementation commit `ad682cdc900536ced176d592a0cbdc054ece4238`；PR #1021。fresh `go test -count=1 ./internal/controller/sshtransport`、`go test -race -run 'TestConnectionManagerUpload' -count=1 ./internal/controller/sshtransport`、touched Go `gofmt -l`、`go mod tidy -diff`、`git diff --check` 均通过。额外 `go test -count=1 ./...` 仅在无关的 root-only `internal/node/ipc/common` permission probe 失败；未修改该路径，不构成 C05-F06 blocker。依赖仅为 pinned `github.com/pkg/sftp v1.13.11` 及其 go module 要求的 `github.com/kr/fs`/MVS 变化；无其他业务依赖或路径变更。剩余 C05-F06 blocker/debt：无。
 
 PM03 fixed-head 验收：在 `1ccbd318e7024c8a89f392772fd181de09dcb50e` 独立核对 frozen contract、allowed paths、真实 SSH/SFTP fixture、partial-result/error/pool 调用链与必要 module graph，并 fresh 复跑 focused package、Upload race、format/tidy/diff checks，结果通过。
 
-修改链路与数据流：persisted Node/Auth/HostKey → C05-F02 pooled authenticated SSH → per-call SFTP client/handles → exact remote file → `TransferResult`。直接下游优先 C07-F03，随后 C19-F02/C21-F06/C27-F04；本轮不实现 consumer。
+修改链路与数据流：persisted Node/Auth/HostKey → C05-F02 pooled authenticated SSH → per-call SFTP client/handles → exact remote file → `TransferResult`。catalog 规划的直接下游为 C19-F02/C21-F06/C27-F04，原切片未实现这些 consumer。C07-F03 按 [PRODUCT](../../../core/PRODUCT.md#节点自下载与执行前校验) 由节点自行下载并校验二进制，不消费 Upload；通用 SFTP 交付不代表节点自下载链完成。
 
-GitHub：PM tracking #269；Worker Issue #1020；唯一 branch `pm03/c05-f06-upload`；PR target `main`。
+GitHub：PM tracking [#269](https://github.com/wcyws/xui/issues/269)；Worker Issue #1020；PR #1021 已合并为 `b5aba5e3a85fa4c83218c08f99eeda8fbd7a7b30`。
 
-Conflict keys：`path:internal/controller/sshtransport`、`shared:go.mod+go.sum`、`api:ConnectionManager/SSHConnection`、`contract:C05-F06/TransferResult`、`provider:C05-F02`。
+本接口不含 retry/fallback、自动 mkdir、atomic rename、chmod、progress callback 或额外输出缓冲；原切片未完成债为无。
 
-明确允许但尚未完成的技术债：无。
-
-不在本任务处理：retry/fallback/自动 mkdir/atomic rename/chmod/progress callback/output buffering、C07-F03 与其他 consumer、C05-F07…F10。
-
-文档整理：本文件是本任务 current/证据位置；Ready handoff 前把证据自然收口到本文件，不追加无效流水。完全作废内容删除；没有需要另行归档的历史。
-
-上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只读本任务文件、目标代码、Issue/PR 与上述 pinned Reference，不读取 PM route、PM README、Zcode 或历史。
-
-文档冲突：无；若发现 current/code/Issue 合同冲突，停止受影响实现并向 PM03 精确上报，不自行猜测产品行为。
-
-Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+验证仅对应所列原交付版本；本轮为文档修复，未重跑产品测试。当前状态与入口见 [PM README](../README.md)。

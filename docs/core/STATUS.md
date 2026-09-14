@@ -2,9 +2,19 @@
 
 最近核对：2026-09-14。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
-## 本次工作
+## 本次文档修复结果
 
-本次文档清理已完成：PM04 [#1300](https://github.com/wcyws/xui/pull/1300)、PM06 [#1301](https://github.com/wcyws/xui/pull/1301)清理领域说明；全局 [#1302](https://github.com/wcyws/xui/pull/1302)删除18份失效交接/请求，精简30份Review，修正current、索引、三处错误调用关系与精确消费说明。用户原文、有效合同与必要验证证据保留；本次未修改产品代码或增加功能完成数。
+第二轮限定范围的文档内容修订与复核已完成，证据集中在 [#1303](https://github.com/wcyws/xui/issues/1303) / [#1304](https://github.com/wcyws/xui/pull/1304)。本页记录文档结果；合并、main同步及Role/分支回收的实际终态以#1303最终回执与fresh事实为准，不从历史状态恢复任务。本轮没有产品开发或产品测试。
+
+用户优先关注的组织架构、项目框架、Role职责、用户要求与文档规则已全文复核，并核对新建/恢复、共享目录、产品/文档合并、PM归档、Reference与shared ownership等实际执行场景。确定性歧义、入口启动语句与PR模板已修，见[治理结论](REVIEW_2026-09-14_ROUND2.md#全局治理收敛)。这些结论限于报告所列正文和场景；不保证未来零错误，工具状态延迟、漏同步和上下文漂移仍按既有职责处理。
+
+原PM05/17/01/Reviewer/PM00独立修订及后续各领域补漏均有逐项证据；[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)的113份README/task/WEB已全文读取，已确认owner待办全部修正并定向复核。PM06另18份本轮未重读、沿前轮证据，不虚增覆盖；其他批次实际范围见[唯一索引](../archive/README.md#本轮有效审查与修订记录)。1Panel已决离线语义、报告旧待办与五项历史证据入链均已同步。
+
+最终结构验证覆盖全部docs链接/锚点及catalog图；534个Function、788条双向调用边、ownership/points一致。本轮改动合同字段与CSV一致；其余表示存在历史详略差异，未冒称所有合同逐字相等或全部源码审查。新增改动仅文档与PR协作模板，产品缺口仍见下方；三处源码旧注释仅作为范围外建议留报告，没有改产品代码。
+
+## 上轮已交付范围
+
+上一轮限定范围的文档清理已交付：PM04 [#1300](https://github.com/wcyws/xui/pull/1300)、PM06 [#1301](https://github.com/wcyws/xui/pull/1301)清理领域说明；全局 [#1302](https://github.com/wcyws/xui/pull/1302)删除18份失效交接/请求，精简30份Review，修正current、索引、三处错误调用关系与精确消费说明。用户原文、有效合同与必要验证证据保留；本次未修改产品代码或增加功能完成数。
 
 旧共享文档已在仓库外备份并更新，原224项文档差异已消除，不再冻结在06ccb0e3。本地main与远端同步、任务归档/分支回收的最终回执见[Issue #1297](https://github.com/wcyws/xui/issues/1297)。本次范围为相关全局文档和PM04/PM06领域文档，其他PM仅精确引用/消费说明同步，不冒充全仓全文审查；未派遣新的产品任务。
 
@@ -28,6 +38,8 @@
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM07/08固定revision与Bundle、节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
 4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。计数与policy存储已有，不能写成持久层整体缺失。
+
+5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；本轮只记录差距，不改产品。
 
 上述是产品缺口，不是恢复旧stack的任务队列。下一产品任务须按真实依赖和用户授权选取；本轮仅整理文档。
 

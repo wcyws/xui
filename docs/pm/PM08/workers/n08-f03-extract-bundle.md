@@ -1,31 +1,17 @@
-# PM08 Worker current: N08-F03 `ExtractBundle(path, staging)`
+# N08-F03 `ExtractBundle(path, staging)`
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+## 交付来源
 
-## Task identity
-
-- Role: unique formal PM08 Worker; Function ID: N08-F03; points: 3.
+- Owner: PM08; Function ID: N08-F03; points: 3.
 - PM tracking: [#41](https://github.com/wcyws/xui/issues/41).
 - Function Issue: [#786](https://github.com/wcyws/xui/issues/786).
 - Branch: `pm08/n08-f03-extract-bundle-786`.
 - Baseline: `91b52992d9da09790afeeda124f9488912b75854` (`origin/main`).
-- Product PR: created from this setup branch before implementation; Worker must keep the same branch/PR and make it Ready only after evidence is complete.
-
-## Startup intake and fresh verification (2026-08-26)
-
-- Worker Session: `01a039ba-1333-7992-be59-3103b82c1efb`; source PM08 Session: `01a039a4-6490-7f30-b28e-e0d7bd573959`; host: `remote-ssh-codex-managed:root`.
-- Role/model: unique formal PM08 Worker; delegated model `gpt-5.6-luna`, reasoning `max`; Worker does not read, manage,
-  or wait for Zcode and reports candidates only to PM.
-- Exact runtime identity: `uid=0(root) gid=0(root) groups=0(root)`; `HOME=/root`; `CODEX_HOME=/root/.codex`.
-- Permission profile: `danger-full-access`, approval policy `never`; root-level capability verified (`/etc/shadow` readable and `/etc` writable). Authentication/configuration remain the current user's own (`/root/.codex/config.toml` and `/root/.codex/auth.json`, values withheld).
-- Actual cwd/worktree: `/root/.codex/worktrees/d91c/xui`; setup was clean and detached at `73de243de2c651cbb791c1e94a227134dc9bac3e` (`docs(pm08): define N08-F03 Worker task`). After intake/fresh checks this worktree was attached to the existing local branch `pm08/n08-f03-extract-bundle-786`; no branch was created or renamed.
-- Branch evidence: local branch, `origin/pm08/n08-f03-extract-bundle-786`, and PR #787 HEAD all point to `73de243de2c651cbb791c1e94a227134dc9bac3e`; `origin/main` and the task baseline point to `91b52992d9da09790afeeda124f9488912b75854`. The target branch is not checked out by another listed worktree.
-- Fresh GitHub state: Issue #786 OPEN; PR #787 OPEN/Draft/MERGEABLE with the unique target branch; tracking Issue #41 OPEN. No second Issue, branch, or PR was created.
-- Intake result: the unique startup chain, listed Bundle/N08-F01/N08-F02 dependencies, active N08-F03 catalog row, and all files under `internal/contracts/bundle/**` and `internal/node/deploy/**` were read. No ownership, wire-format, staging-lifecycle, or failure-cleanup conflict was found. Next action is the first public-seam RED slice.
+- Product PR: [#787](https://github.com/wcyws/xui/pull/787).
 
 ## Goal and public seam
 
-Implement only:
+已实现接口：
 
 ```go
 type ExtractReport struct {
@@ -36,9 +22,9 @@ type ExtractReport struct {
 func ExtractBundle(path, staging string) (ExtractReport, error)
 ```
 
-The pre-agreed TDD seams are the exported `ExtractBundle` API and one N02-F09-shaped caller helper in tests that calls
+The original delivery tested the exported `ExtractBundle` API and one N02-F09-shaped caller helper in tests that calls
 `ExtractBundle`, observes the report/files, and removes successful staging. Tests observe public filesystem results and errors;
-they do not assert private helpers or internal call counts.
+they do not assert private helpers or internal call counts. `callExtractBundleAsN02F09` is a test-only helper, not a production caller. The current planned Apply chain is N02-F09 → N08-F06 → N08-F03; N08-F06 ApplyBundle is not implemented.
 
 ## Canonical behavior
 
@@ -56,18 +42,14 @@ they do not assert private helpers or internal call counts.
   - unknown Kind -> not materialized and absent from report.
 - Preserve each known component's decoded opaque `json.RawMessage` bytes when writing. A missing known component leaves the
   corresponding report field empty. Do not interpret Core or Traffic fields.
-- On success ownership transfers to the sole caller N02-F09; the N02-F09-shaped test caller performs outer cleanup. Do not
-  implement N02-F09.
+- On success staging ownership transfers to the invoking caller for outer cleanup. The planned direct Apply caller is N08-F06; N02-F09 initiates that flow indirectly. The old N02-F09-shaped test helper proves successful handoff/cleanup only; no production ApplyBundle caller exists.
 
-## Paths and ownership
+## 实现与当前调用合同
 
-- Allowed product/tests: `internal/node/deploy/**`.
-- Allowed docs: this file and `docs/pm/PM08/README.md`. Suggest any archive-index change to PM; do not modify global route,
-  canonical/catalog, PM07 contract/code, other PM code/current, or unrelated PM08 functions.
-- Current canonical: active N08-F03 row merged by Reviewer PR #784 at
-  `533d29f67a514d7494fb5574761e538a243385fe`.
-- Read-only dependencies/history: `internal/contracts/bundle/**`, N08-F01 `InspectBundle`, N08-F02 target validation,
-  `docs/pm/PM08/workers/n08-f01-inspect-bundle.md`, and PM07 Bundle current/contract history only as needed.
+实现与验证文件：`internal/node/deploy/extract_bundle.go`、`extract_bundle_test.go`；只读消费 PM07 Bundle。
+当前直接上层以 [active N08-F03](../../../catalog/FUNCTION_CONTRACTS.md#n08-f03--extractbundlepath-staging)
+及 [调用边](../../../catalog/active_call_edges.csv)为准。原 PR #784 的 `533d29f6` 是当时合同来源，
+不再用它恢复旧 sole N02-F09 关系。本轮文档范围见 [PM README](../README.md)。
 
 ## Minimal errors and cleanup
 
@@ -78,8 +60,7 @@ component Name as a filesystem path or add request/task/Node context unavailable
 
 ## TDD and proof
 
-Use vertical red -> green slices at the two pre-agreed public seams. Record the first RED and final GREEN evidence here.
-Minimum proof:
+原交付按上述两条公开 seam 完成 RED → GREEN；以下是固定版本记录，本轮未重跑产品测试。证明范围：
 
 - fixed known paths and exact opaque JSON bytes;
 - missing known component and unknown Kind behavior;
@@ -103,7 +84,7 @@ undefined: ExtractReport
 
 The first slice test is `internal/node/deploy/extract_bundle_test.go`; it uses hostile display names and observes only the exported report plus exact files under the fixed Kind paths. The remaining vertical slices and final validation are recorded below.
 
-Current implementation evidence:
+原实现 GREEN 证据：
 
 ```text
 $ go test -run '^TestExtractBundleWritesKnownComponentsToFixedPaths$' -count=1 ./internal/node/deploy/...
@@ -126,7 +107,7 @@ $ go vet ./...
 pass
 ```
 
-The final full test command currently has one unrelated baseline failure outside ownership:
+原交付的全仓测试有以下范围外基线失败：
 
 ```text
 $ go test ./...
@@ -135,26 +116,18 @@ FAIL github.com/wcyws/xui/internal/node/ipc/common
     listen_unix_socket_test.go:589: ListenUnixSocket(permission probe) error = nil
 ```
 
-All other packages, including `internal/node/deploy`, pass. This root-permission probe failure is not part of N08-F03 and is not expanded into this task.
+当时其余包（含 deploy）通过；PM 又在基线 `91b5299` 复现相同 root permission-probe 失败。此记录不是当前测试结论。
 
-Run focused test repeatedly, package race, package vet, gofmt/diff check, and one final full `go test ./...` / `go vet ./...`.
-Do not turn baseline-unrelated failures into this Function's scope.
-
-## Ready handoff (2026-08-26)
+## 原交付实现 (2026-08-26)
 
 - Product implementation commit: `56d5c3c37b8281eef5b4918421e3099585c32b98`; pushed to the unique
   `pm08/n08-f03-extract-bundle-786` branch. The commit changes only `internal/node/deploy/extract_bundle.go`,
   `internal/node/deploy/extract_bundle_test.go`, this Worker current, and the necessary PM08 README status.
 - Provider/consumer flow is closed at this Function: PM07 `bundle.Bundle` JSON wire -> full decode -> opaque
   fixed-path materialization -> PM08-local `ExtractReport`; successful staging ownership then transfers to the
-  future N02-F09 caller for outer cleanup.
+  invoking caller for outer cleanup. 当前规划 direct caller 为 N08-F06；原 N02-F09-shaped harness 仅属测试。
 - Final package focused, repeated, race, package/global vet, gofmt, and diff checks pass. `go test ./...` passes
   every other package and retains only the recorded root-permission `internal/node/ipc/common` baseline failure.
-- GitHub state after push: Issue #786 OPEN; PR #787 OPEN/Ready on the unique branch; tracking #41 OPEN. No
-  merge, issue close, branch/worktree deletion, adjacent Function, or Zcode action was taken.
-- Documentation status: this Worker current and `docs/pm/PM08/README.md` contain startup, RED/GREEN, validation,
-  baseline, boundary, and next-step evidence. No archive or catalog/index change is required; no cross-ownership
-  conflict or blocker remains for PM fixed-head Standards/Spec review and acceptance.
 
 ## PM fixed-head acceptance
 
@@ -175,22 +148,17 @@ Do not turn baseline-unrelated failures into this Function's scope.
   #41 remains OPEN.
 - Merged-main focused `-count=100`, race, package/global vet, gofmt and diff-check pass. Full test retains only the same
   baseline root-only IPC permission-probe failure.
-- Worker Session `01a039ba-1333-7992-be59-3103b82c1efb` is archived. Clean assigned worktree
-  `/root/.codex/worktrees/d91c/xui` and local/remote `pm08/n08-f03-extract-bundle-786` branches are reclaimed.
-- No workaround, functional technical debt, adjacent Function, Zcode work or remaining blocker. N02-F09 remains the future
-  sole caller and owns successful outer cleanup when its complete apply lifecycle is implemented.
+- Worker Session `01a039ba-1333-7992-be59-3103b82c1efb` is archived. Clean assigned worktree and local/remote `pm08/n08-f03-extract-bundle-786` branches are reclaimed.
+- 原叶子交付无 workaround 或 functional technical debt；完整 Apply 仍未实现。规划 N08-F06 负责调用与成功 staging 的外围清理，不据测试 helper 声称已接入。
 
 ## Not in this task
 
-N02-F09, N08-F04/F05..F08, Slot write/switch, Controller deployment, tar/zip, directory atomic replacement, PM07 wire or
+原叶子交付不含 N02-F09、N08-F06 Apply 编排、有效配置/状态写入、Controller deployment、tar/zip、directory atomic replacement、PM07 wire or
 contract changes, generalized extractors/registries, retries, multi-layer error recovery, unrelated validation/security work,
 or Zcode.
 
-## Role, environment, and conflicts
+## 文档与恢复
 
-Start from `docs/README.md` and its unique chain, then this Worker current and the explicitly listed dependency/history.
-Use only the Codex-created task's assigned cwd/worktree. Remain on the current Linux user's own `HOME=/root`,
-`CODEX_HOME=/root/.codex`, configuration, authentication and token; full access/root capability is required, but do not use
-another user as fallback. Stage current/evidence updates as work progresses, keep this file independently recoverable, and
-archive only relevant superseded material with the matching index update. Report ownership, Bundle format, staging lifecycle,
-failure cleanup or current conflicts immediately Worker -> PM08 -> Supervisor; do not invent a product contract.
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
+
+保留接口、独有验证与失败清理证据；失效内容直接删除，跨 ownership 问题报 PM08，不补造产品合同。

@@ -30,4 +30,4 @@
   ./internal/xraymodel/compiler`、gofmt 与 staged `git diff --check`。
 - 未删除任何业务代码、fallback、兼容、备用或降级逻辑；未扩张到合同外 Function。
 - 产品 PR：[#855](https://github.com/wcyws/xui/pull/855)，由 branch head
-  `040776e226e1c391b1aaf60a9c2bf0e92d69c75e` 创建；本次 docs-only 证据同步后以远端实际 head 为准。
+  `040776e226e1c391b1aaf60a9c2bf0e92d69c75e` 创建，已合并为 `93d3160c1bda7d2e4597baee6211057f30ae0d34`。

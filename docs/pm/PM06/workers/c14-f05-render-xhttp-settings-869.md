@@ -15,7 +15,7 @@
 - GitHub：PM tracking #298；Function Issue #869；唯一 branch
   `pm06/c14-f05-render-xhttp-settings`；唯一产品 PR [#870](https://github.com/wcyws/xui/pull/870) 已合并，
   由同一 branch 创建并关联 #869/#298。
-- Reference：无需额外读取；本任务精确合同与现有 C14-F01/F03 代码已足够。
+- Reference：后续实现或修订遵循 [PM06 Reference 提示](../README.md#reference-提示)；本任务的既有交付证据如下。
 - Implementation commit：`203d2e861e6788d07e77223fe686bff46701c1a5`。
 - 实现：新增严格 `Side`（仅 `inbound`/`outbound`）、typed `XHTTPSettingsJSON`（仅 JSON `mode`）、
   `RenderXHTTPSettings`；先调用 `ValidateTransport(KindXHTTP, config)`，空 mode 规范化为 `auto`，四个明确

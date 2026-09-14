@@ -37,7 +37,7 @@ PM 精确报告，不自行扩权。
 需要保持的错误/日志行为：沿用 C02-F03/C02-F04 HTTP envelope/status；内部错误链保留 C03 phase/cause；
 wire 只给安全 phase。不得新增 shared HTTP error seam。
 
-Reference 文件：无；现有代码与已交付 C03-F06 是合同来源。
+合同来源为现有代码与已交付 C03-F06。实现细节按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合冻结合同择优并记录来源；已有代码或合同不构成免读依据。
 
 完成后如何证明行为：handler 成功、四类安全阶段错误映射、取消、最小稳定 writer failure；router route；
 production composition 与 manager shutdown；复用现有真实 persisted SSH integration 根链；fresh focused tests/race、
@@ -46,7 +46,7 @@ production composition 与 manager shutdown；复用现有真实 persisted SSH i
 修改链路、调用关系与数据流闭环：成功 DTO 必须从 C03-F06 输出显式转换为 string；错误不得丢失内部 cause；
 production service 必须由实际 migrated DB 与 SecretCodec 构造，并由 StartController 关闭其 manager。
 
-GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；draft PR `#999`。
+GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；PR [#999](https://github.com/wcyws/xui/pull/999) 已合并为 `083d67cdc17133e96d184a5afa1d7935732a23cf`。
 
 明确允许但尚未完成的技术债及退出条件：无。
 
@@ -66,15 +66,10 @@ catalog/core/status；不添加 retry/backoff/keepalive/health/eviction/coalesci
 文档整理：本文件保存 Worker current/证据；收口时更新结果并清除 PM README 的 Active 状态。完全作废内容
 删除；普通生命周期不另建 archive。
 
-上下文规则：遵守 `docs/README.md` 唯一启动链；Worker 只读本任务文件、目标代码和关联 Issue/PR，不读
-Zcode、USER_DIALOGUE、archive/source 或其他 PM 文档。
+上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
-文档冲突：active catalog 仍列 `C02-F13 → C02-F02`，但本 path-only POST 不调用 decoder；本 PR 禁止改
-catalog，作为 drift 交回 Supervisor/owning 文档链。其他冲突无；如出现会改变产品行为或超出路径授权的
-冲突，停止并报 PM，不自行猜测。
+当前 catalog 已移除 `C02-F13 → C02-F02` 假边，与 path-only POST 一致。真实链仍使用会自动替换变化 key 的 provider；[host-key UI 确认目标与实现差距](c05-f02-host-key-provider.md)继续保留，本 HTTP 交付不证明该目标完成。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
 
-正式环境：Worker 必须是独立可见可恢复的 `gpt-5.6-luna/max` Session；Linux 用户 `wcyws`，保留
-`HOME=/home/wcyws`、`CODEX_HOME=/home/wcyws/.codex` 与自身 auth/token，root/sudo 仅作权限。只在创建流程
-分配的独立 cwd/worktree/branch 工作，完全访问，approval disabled；普通环境问题自行解决，不向用户请求批准。
+模型、权限、实际 assigned cwd、当前用户自有配置认证与 fresh Git/GitHub 核验统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行，不从旧任务复制账号、目录或启动 gate。

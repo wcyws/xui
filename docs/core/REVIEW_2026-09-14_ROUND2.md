@@ -1,6 +1,6 @@
 # 第二轮跨域文档复核
 
-本批为 [Reviewer #1307](https://github.com/wcyws/xui/issues/1307)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)。首批阅读与代码核对基线 `4fe503f2d6766d3b5bb7c873f14911e813565163`；恢复后已集成 `1a6d65f4bae24dbeab70a0439a551a084396d1c7`，核对两基线间 `internal/`、`cmd/`、`migrations/` 无差异，以下源码证据继续适用。本报告记录本批实际范围、修订及交给 owning PM 的具体问题，不代表全部文档或产品验收。
+首批为 [Reviewer #1307](https://github.com/wcyws/xui/issues/1307)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)。首批阅读与代码核对基线 `4fe503f2d6766d3b5bb7c873f14911e813565163`；恢复后已集成 `1a6d65f4bae24dbeab70a0439a551a084396d1c7`，核对两基线间 `internal/`、`cmd/`、`migrations/` 无差异，以下源码证据继续适用。本报告记录本批实际范围、修订及交给 owning PM 的具体问题，不代表全部文档或产品验收。
 
 ## 实际阅读范围
 
@@ -27,24 +27,93 @@ Catalog 共修改10个 Function 行的相关字段，删除2条假边、增加1�
 
 ## 交给 owning PM 的已确认问题
 
-以下位置基于上述阅读基线，不是另一套派遣指令；由 Supervisor 协调 owner 在各自文档任务修正，使用前核对当前行号和是否已被并行清理。
+以下位置基于上述阅读基线，不是另一套派遣指令；由 Supervisor 协调 owner 在各自文档任务修正，使用前核对当前行号和是否已被后续修订。
 
-| Owner | 精确位置 | 证据与所需修订 |
-|---|---|---|
-| PM00 | `workers/c00-f03-nodes-composition-140.md:19` | 已结束的 RED 提交后停止/等待 GREEN 指令；#140 已关闭，`app/migrations.go:40` 已接 Nodes definitions。删除旧执行段，保留 credentials→nodes→唯一 Migrator 的合同与必要证明。 |
-| PM00 | `workers/C01-F29.md:29` | RunTask 已在 `tasks/run.go:35` 实现并调用 UpdateStatus；Task HTTP `handler.go:149` 已明确 success→succeeded。修正“RunTask 尚未实现/terminal drift 待裁决”，保留 repository 事务合同；SetPhase 是否实现不能随 RunTask 一并推断。 |
-| PM07 | `README.md:98,119,123` | #1171 已由 #1172 合并 `949124c7`；#1184 已合并 `0b19d8bd`，v6迁移已替代旧 core_slots。删除当前派遣/迁移仍为后继/slot.list继续保留的失效措辞；完整 Apply、PM10限制等有效后继仍保留。 |
-| PM07 | `workers/bundle-single-config-1171.md:38,59`及生命周期段 | 旧“slot.list/SlotRepo/GetSlots 不删除”“Zcode 未启用”和独立启动/交付指令已失效；按用户当前规则与后续迁移清理。保留 v2 manifest、RuntimeState、失败恢复合同、固定实现提交与独有测试证据；执行记录中“当片未触碰”不等于永久保留裁决。 |
-| PM09 | `workers/dashboard-summary-read-contract-625.md:9`、`README.md:151` | 仍称真实 provider/read model 须实现及 offline 是未来输入。真实 PersistedSummaryReader 已处理 offline，`cmd/xpanel-controller/main.go:65`构造 Node/Snapshot repositories 并注入。区分已存在的 read model/HTTP 与尚未闭合的 polling，删除假缺口。 |
+本批原 PM09 待办已由 `5f39de74` 修正；本次定向核实实际修订和装配，见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md#已解决-owner-问题的复核)。
 
-原 PM01 N00-F03 消费说明问题已由 [#1312](https://github.com/wcyws/xui/pull/1312) 修正：恢复后逐字核对 README 与 task，均已说明 #1190 及真实 binder/start/进程核对。该项不再列为剩余问题；本 PR 相对最新 main 仅改变 PM01 通用 Reference 一行。PM00 两项由原 [#1310](https://github.com/wcyws/xui/issues/1310) 继续处理，本批读取其 Issue 正文与评论，未读取该 PM 的未提交文件。
+原 PM01 N00-F03 消费说明问题已由 [#1312](https://github.com/wcyws/xui/pull/1312) 修正：恢复后逐字核对 README 与 task，均已说明 #1190 及真实 binder/start/进程核对。该项不再列为剩余问题；首批 #1313 相对当时 main 仅改变 PM01 通用 Reference 一行；该交付已进入本总 PR 的 main 基线。PM00 两项已由 [#1314](https://github.com/wcyws/xui/pull/1314) 修正，PM07 后续依赖与旧 Slot 说明也已整理；恢复时实际核对对应任务正文与 PM07 README 相关段，见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
-PM09 README 的 C22-F01 availability 长段与已存在的 Snapshot/read model 有交叠：本批确认 command 仍注入 nil scheduler，但有独立 persisted reader；owner 需据完整任务与测试核对“只有 provider 初始化才 ready”等语句，不能据这次局部读链自行改变 readiness 产品行为。
+PM09 的 provider/read-model 与 polling 混写、Task List与单运行collector旧说明已清理；后续范围与精确证据见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
-PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读文字，未完整核对 writer/provider，不判定已解决。PM08/10 README 中的旧 Session 流水已定位，但本批未展开其全部 task 或 Role lifecycle，不用一个时刻的活动状态推定完成或失败。其他领域 task 与未展开源码仍为后续按相关性复核范围。PM01 新增 agent.health 目标差距说明已保留；本批未重验该运行行为，未改动 catalog/API 产品目标。
+PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读文字，未完整核对 writer/provider，不判定已解决。PM08/10/16 的40份正文已由续批实际全文复核，通用指令及领域文档发现均已由对应 owner 修正，本次定向核实见续批处理表；本报告原始阅读范围不随续批冒增。未展开源码仍按相关性复核。PM01 新增 agent.health 目标差距说明已保留；本批未重验该运行行为，未改动 catalog/API 产品目标。
 
 ## 验证与索引交接
 
 本批只验证文档。恢复后自查通过：19个允许文件；14份 README 各仅 Reference 段一行有差异；10个 Function 的指定字段与完整合同对应一致；相关 caller/callee 与 edge 正反向一致；只删除2条假边、增加1条真实边，其余调用边内容不变；534个 Function 的数量、点数、ownership及其余字段不变。253个本地链接/锚点检查通过，`git diff --check` 通过。相对最新 main 未修改业务代码。有效规划、领域 Reference 表、用户原文和保全资源保持。没有运行产品测试、宣称端到端验收或制造 Zcode 投递。
 
 [REVIEW_PROGRESS](REVIEW_PROGRESS.md)登记本批实际范围。全局 `docs/archive/README.md`“本轮有效审查与修订记录”由 Supervisor 增加本报告入口，不由 Reviewer 越权修改。最终 PR、分支和任务收口回执见 #1307。
+
+## 全局治理收敛
+
+本节是同一第二轮总任务 #1303 / PR #1304 的治理复核，基线 `ee966aed875cc1e321de6db245fe36d3821b1114`；不以先前113份领域阅读代替结论。用户关注的组织、项目框架、职责和文档规则已有一致的主干，治理批次曾发现会诱发重复新建、越权收口或跳过参考源码的文字。下述修正已在允许路径落盘；Supervisor 的 `582551d0` 已同步入口、模板与 current/索引，本次逐项复核通过。已知领域文档发现亦已由 owner 修正；允许路径内已确认内容问题已处理；最终结构检查发现5项历史入链缺口，位置见续批报告，交 Supervisor 补全。总 PR 尚未合并，结论不覆盖未读范围，也不能保证以后绝不出错。
+
+### 逐文件实际范围
+
+以下23份均在治理批次全文读取；本次最终收敛仅按变化定向复核，不重复计为全文，目录定位不计阅读：
+
+| 文件 | 核对结论/处理 |
+|---|---|
+| [docs/README](../README.md) | 唯一启动链、权威顺序与职责主干一致；末尾启动语句与过度完成声明已由 582551d0 修正，本次定向核实。 |
+| [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md) | 全文；最新复用授权、当前治理优先级、Reference顺序、文档删除/原文保全与产品目标明确；无需改产品裁决。 |
+| [USER_DIALOGUE](../user/USER_DIALOGUE.md) | 全文；最新用户关注点已进入专题索引，历史仍按需展开。 |
+| [SUPERVISOR_REMINDER](../user/SUPERVISOR_REMINDER.md) | 全文；职责/临时任务正确，PM02与治理结论已由 Supervisor 同步；总任务终态仍待最终回执。 |
+| [archive/README](../archive/README.md) | 全文；原文/必要证据与失效指令分界正确；治理入口及PM02 catalog结果已由 582551d0 登记。 |
+| [routes/SUPERVISOR](../routes/SUPERVISOR.md) | 全文；改为按新建/恢复边界安排Reviewer/PM，避免把“安排”一律解释为新建。 |
+| [routes/REVIEWER](../routes/REVIEWER.md) | 全文；澄清阶段返回不等于新任务、既有总PR集成不另建、授权文档交付完成后由Supervisor管理生命周期。 |
+| [routes/PM_INDEX](../routes/PM_INDEX.md) | 全文含真实Worker模板；Reference栏不再只填“无”，须按canonical记录已查范围与实际依据。 |
+| [DELIVERY](DELIVERY.md) | 全文；修复恢复/assigned cwd、文档共享目录、PM Session归档和高层验证责任歧义，默认并发与本轮限制分开。 |
+| [GITHUB](GITHUB.md) | 全文；产品生命周期与文档集成者分开，同一总PR参与者不得自行merge/另建；额度恢复不免除正常fresh核对。 |
+| [ZCODE_COLLABORATION](ZCODE_COLLABORATION.md) | 全文；接口启用、外部运行未知、自然发布/返回验收边界一致；禁止投递项旧“Slot apply”改为当前节点配置Apply。 |
+| [ARCHITECTURE](ARCHITECTURE.md) | 全文；主链与PRODUCT的中心保存、单配置、A/B额度、Core边界一致；澄清共享包不等于全部归PM00。 |
+| [PRODUCT](PRODUCT.md) | 全文；保留既有业务目标、离线/恢复、身份、Node PATCH、host-key确认等裁决；本次不改。 |
+| [REFERENCES](REFERENCES.md) | 全文；删除契约明确免读、Supervisor一律不查源码和默认经Reviewer入链的歧义；实际阅读与是否clone分开。 |
+| [STATUS](STATUS.md) | 全文；明确只是最近观察与产品缺口；PM02两项catalog和治理结论已同步，ac9310b5 已登记所有 owner 返回；最终 Review 结果待本次回执同步。 |
+| [catalog/README](../catalog/README.md) | 全文；字段、函数目标、调用边与live状态边界正确，不把边存在等于生产已接通。 |
+| [source/README](../source/README.md) | 全文；只指向current，无第二套Role入口；未将旧字段名当用户当前目标。 |
+| [交付技能](../skills/xui-multi-agent-delivery/SKILL.md) | 全文；只引用canonical，没有独立模型/并发矩阵；其Reference入口随本次canonical修正生效，无需新增技能。 |
+| [.github/ISSUE_TEMPLATE/config.yml](../../.github/ISSUE_TEMPLATE/config.yml) | 全文；允许blank issue，可承载文档任务，不强造Function。 |
+| [.github/ISSUE_TEMPLATE/function-task.yml](../../.github/ISSUE_TEMPLATE/function-task.yml) | 全文；仅Function用途，目标/路径/最小证明与GITHUB一致。 |
+| [.github/ISSUE_TEMPLATE/pm-tracking.yml](../../.github/ISSUE_TEMPLATE/pm-tracking.yml) | 全文；领域tracking、current与交接字段一致。 |
+| [.github/ISSUE_TEMPLATE/zcode-frozen.yml](../../.github/ISSUE_TEMPLATE/zcode-frozen.yml) | 全文；与协议frozen字段一致；填表不代替PM准入判断，不实际投递。 |
+| [.github/pull_request_template.md](../../.github/pull_request_template.md) | 治理批次全文；582551d0 已改为 Role/Task 或 document Issue，产品 PM/Function/Worker 字段按适用填写，本次定向核实。 |
+
+另全文读本报告、REVIEW_PROGRESS、BATCH2及PM02领域修复报告；历史仅全文展开本次第二轮用户原文与2026-09-14 Supervisor职责纠正原文，用于核对复用、目录及模型裁决，没有通读历史。PM02 `068d80e5` 的16份修订正文定向核对，不计新全文；此前40份PM08/10/16未重做。
+
+代码仅全文读 `internal/controller/nodes/update.go` 与 `internal/controller/credentials/view.go`；catalog完整读C03-F02/C04-F05，API_COMMANDS只读HTTP目标段，module map仅读PM00/01段及相关shared owned paths定位。其他源码、测试、catalog、历史目标没有全文审查；本次是规则一致性和静态场景检查，不是全产品终验或新的外部源码研究。
+
+### 已修根因与静态场景推演
+
+| 场景 | 发现及修正后的路径 |
+|---|---|
+| 新建独立产品任务 | 仍由Supervisor安排PM、PM管理唯一Worker；模型矩阵与默认并发上限不变。启动提示含唯一链/owned current/代码及文档路径；产品合并仍由integrating PM。没有增加Reviewer常驻审批。 |
+| 额度中断后继续同一任务 | 原“每个新任务必须新Session”容易吞掉同任务恢复。DELIVERY明确恢复/返修不属于新建，沿原Issue/branch/PR，按最新复用授权；GITHUB的“继续”只免重复额度询问，不能省略fresh任务/路径核对。已交付产品不重复做，文档总任务后续复核可继续。 |
+| 恢复分配为共享cwd | assigned指创建或恢复实际分配，文档Reviewer/PM不因Role名被强迫另建worktree；明确写入归属并保护他人成果。产品PM/Worker仍默认隔离；目录许可不等于产品或他人文件写权限。 |
+| 产品PR验收/合并 | 删除DELIVERY将PM Session一起交integrating PM收口的混写：PM验收、merge、收口Worker及其临时工作区，Supervisor管理PM结束/归档。Wave能力由PM给运行证据，Supervisor核对，不能据“抽查关键测试”转为自行产品终验。 |
+| Reviewer向既有总文档PR提交 | GITHUB/Reviewer route明确沿指定对象、只写允许路径，按任务指定集成者merge；本次Reviewer只commit/push，总PR由Supervisor收口。获独立文档PR合并授权的Reviewer可完成自身交付，不再把产品禁merge误用为文档禁merge。 |
+| 实现细节或参考冲突 | REFERENCES旧“契约清楚不拉源码”与用户顺序冲突；现为先实际读适用源码，再按XUI择优，clone是可选读取方式。模板、技能、PM路由均回到同一canonical，不把未指定Reference或本地无缓存当免读理由。 |
+| 跨域shared contract修改 | ARCHITECTURE不再泛称PM00负责所有共享契约；按module map区分result/errors/task、command、bundle及领域类型，仍指定唯一落盘者；consumer可评审但不自动取得写权。 |
+| 临时限制、旧状态与Zcode | 本轮限制按用户指定范围优先，未把临时串行/上下文数字写进长期矩阵。用户要求决定目标，fresh代码只证明实现，STATUS/历史只提供观察。Zcode协议继续启用；none必须说明具体未触发/不可投递原因，不能写成全局禁用。 |
+
+PM02附带修订：C03-F02 responsibility精确为四字段Node PATCH，流量模式仍归独立TrafficPolicy；C04-F05保留含id目标并明确当前三字段实现差距。完整合同/CSV同步，调用及反向边不改。BATCH2已同步PM02与随后PM03/08/10/16的处理结果；产品缺口不因文档修正变成已实现。
+
+### Supervisor 同步核验与最终收口
+
+| 原请求 | 实际核验结果 |
+|---|---|
+| README 启动语句的新建/恢复边界 | `582551d0` 已引用 DELIVERY，并明确同任务用户复用授权；本次核对 diff/正文。 |
+| README 的笼统“旧规划已删除” | 同提交已改为限定已清范围、引用 REVIEW_PROGRESS 与 owner 报告，不再宣称全仓清零。 |
+| PR 模板只有产品 Role 字段 | 同提交已增加 Role、Task/document Issue，PM/Function/Worker 仅产品适用。 |
+| 提醒、STATUS、archive 索引与 PM02 catalog 请求 | 同提交及后续 `ac9310b5` 已登记治理结论、PM02 catalog 和全部 owner 返回。本次获授权同步五份 PM 报告的已解决请求，未改其领域合同。 |
+| Issue/PR 的“各 PM 新建 Issue/PR”旧指令 | 本次 live 核对 #1303/#1304 正文，均已采用原总分支集成。最终回执后Supervisor已同步PM16处理结果；不能据旧状态重启已交付任务。 |
+
+Supervisor已同步本次最终Review、1Panel清理、验证结果与五份历史入链，PM10索引旧待办已清。合并、main与Role生命周期终态见#1303最终回执；治理报告不把尚未发生的外部动作提前记为完成。没有新的产品裁决请求。
+
+USER_REQUIREMENTS、USER_DIALOGUE与PRODUCT的当前裁决无须为本次修正改变。全局原文与索引仍由Supervisor维护；不新增第二份治理总报告或长期临时规则。
+
+### 验证与仍需注意的执行风险
+
+静态推演已消除本次授权文件内的上述矛盾，沿入口可判断谁读、谁改、谁验收、谁合并以及谁归档。治理提交 `46479658` 的结构验证通过：13个允许文档，455个本地链接/35个锚点；534行CSV仅两处指定字段变化，完整合同一致、相关正反向关系有效，edge文件逐字节不变；PM数量/点数映射与diff-check通过。产品目录相对main无差异；exact提交回执见#1303。规则核对本身没有启动新Role、Worker、产品测试或流程gate。最终总 PR 的结构验证、实际新增阅读与未读范围见 [续批最终核验](REVIEW_2026-09-14_ROUND2_BATCH2.md#最终定向核验与范围)。
+
+文档不能保证模型每次执行正确：恢复工具可能返回延迟/错误状态；多份current可能再次漏同步；共享cwd的新写入可能改变归属；代码与产品目标可能继续不一致；长会话仍可能从旧摘要错误恢复。应按已有fresh核对、唯一写入者、PM证据验收、同轮文档责任与Supervisor防漂移规则执行，不新建一套脚本审批。已定位的PM03/08/10/16文档残留已核实修正；原有产品缺口仍在STATUS，不属于治理已解决的能力。三处源码旧注释仍在文档授权范围外，见续批报告最终核验。主干更明确，不等于未来零风险。
+
+Zcode: none（本次只修治理文字及既有catalog两字段，没有新增Reference manifest ID，#287未触发；没有新增稳定DTO或独立场景包需求，#288不因文档复核自动触发。已自然读取相关Reserve触发条件及公开labels，动态查询回执只留#1303，不把队列状态固化为治理规则。没有制造投递，也没有关闭已启用接口）。

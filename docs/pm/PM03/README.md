@@ -24,7 +24,7 @@
 **负责：**
 - `internal/controller/sshtransport`
 - `internal/controller/bootstrap`
-- `internal/controller/httpapi/bootstrap`
+- `internal/controller/httpapi/bootstrap`（规划路径，当前尚未创建）
 
 **不负责：**
 - 节点业务对象建模
@@ -76,7 +76,7 @@
 
 - PM02 提供 `CredentialRef` / `AuthMaterial`，PM03 不读取 Controller Repository 细节。
 - PM03 提供 `Dial/Run/Ping` interface，PM02 的连接测试直接消费。
-- 两个 PM 可从各自 Repository/transport 基础并行开始。
+- 两个 PM 按各自 Repository/transport 边界协作；并发和 Session 安排统一按 [DELIVERY](../../core/DELIVERY.md#全局并发规则)执行。
 
 ## Reference 提示
 
@@ -85,14 +85,6 @@
 | Bootstrap 安装结果 | `XTLS/Xray-install` | 观察目录、systemd 和安装幂等；SSH transport 自行实现 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
-
-## 建议起步
-
-1. `C05-F01` — `Dial(ctx, endpoint, auth)`
-2. `C05-F03` — `CloseConnection(nodeID)`
-3. `C05-F02` — `GetConnection(nodeID)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
 
 ## 完成定义
 
@@ -103,7 +95,7 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。
 
@@ -113,15 +105,30 @@
 
 ## 当前状态
 
-已交付context-aware authenticated SSH Dial、mandatory host-key verifier与幂等Close，以及exact per-node cached connection eviction/Close；具体接口和验收见 [Dial](workers/C05-F01-SSH-DIAL-184.md) 与 [Close](workers/C05-F03-CLOSE-CONNECTION-270.md)。远端另已交付C05-F02 authenticated pool、Run/RunStream、Upload/Download，以及Bootstrap环境探测、布局和状态初始化provider；这些provider不等于完整C07-F09一键Bootstrap已闭合。二进制自下载和host-key信任按 PRODUCT现行规则执行。
+2026-09-14 在文档总分支基线 `582551d0` 核对代码与 GitHub；下列“已交付”只指相应接口和消费者，不代表完整产品验收。
 
-本次编译输入衔接仍缺 C07-F06 的 Core/API 传递：`internal/controller/bootstrap/node_state.go` 的 InitializeNodeStatePlan 当前只有 NodeID/AgentBinary，尚未把显式 Core/API 地址传给 PM01 N00-F01 写 canonical Agent config。后继 PM03 消费中心本次冻结的同源元数据，不在 transport/compiler 内另找地址或补默认值；PM01 writer 与中心 provider 也尚未实现，见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
+- [长期 tracking #269](https://github.com/wcyws/xui/issues/269)；本轮仅参与 [#1303](https://github.com/wcyws/xui/issues/1303) / [草稿 PR #1304](https://github.com/wcyws/xui/pull/1304)，总分支 `codex/docs-repair-1303`。PM03 本批文档已整理，待总 PR 集成；无 Active Worker，不启动产品任务。
+- C05-F01/F03 已交付 authenticated Dial 与 per-node eviction/Close；C05-F02 连接池已被 Run、RunStream、Upload、Download 实际消费。Controller 将 Run 接入 Node SSH 测试与内核列表 HTTP，将 CloseConnection 接入 Node 更新；不能再称 pool 无生产 consumer。连接池的健康检查/失效重连目标尚未实现，cache hit 直接复用，C05-F08…F10 仍待实现。
+- C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09、Bootstrap HTTP 与 DD 恢复调用仍未实现，不把 provider 交付当一键安装完成，也不把流式 sink 当 Task 页面实时日志已接通。
+- 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。当前 init 接收的是节点本地产物路径，尚无节点自下载/校验编排，不能据路径参数声明校验已完成。
+- Agent unit 已是无参数 `ExecStart`，旧 config-only 阻塞已解决。C07-F06 `InitializeNodeStatePlan` 仍只有 NodeID/AgentBinary，缺少与中心本次冻结输入同源的 Core 类型/显式 API 地址传递；PM01 `InitNodeConfig`/`InitNode` 的 canonical Agent config writer 及上游来源仍待接通。已有 reader/unit 不替代 writer，不能另找地址或补默认端口，见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
+- C07-F02 当前五命令识别 Debian 12/13、内核、架构、systemd 与 UID；磁盘/内存/端口仍是 catalog 有效目标而未实现。识别 arm/386 不意味着允许发布或安装；P0 仅 amd64/arm64，下载前拒绝其他架构的责任仍在节点部署链。
+
+本批逐文件范围、验证与精确交接见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)。普通领域产品缺口保留在本页与对应 task，不以删除目标掩盖实现差距。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM03/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+全部本地任务说明由此进入。正文保存有效接口与原版本验证证据；后续开发仍从唯一启动链 fresh 核对，不恢复旧分支/派遣指令。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
-
-  - [C05-F01-SSH-DIAL-184](workers/C05-F01-SSH-DIAL-184.md)
-  - [C05-F03-CLOSE-CONNECTION-270](workers/C05-F03-CLOSE-CONNECTION-270.md)
+| Function | 技术说明 |
+|---|---|
+| C05-F01 | [SSH Dial](workers/C05-F01-SSH-DIAL-184.md) |
+| C05-F02 | [Authenticated pool](workers/C05-F02-CONNECTION-POOL.md) |
+| C05-F03 | [CloseConnection](workers/C05-F03-CLOSE-CONNECTION-270.md) |
+| C05-F04 | [Run](workers/C05-F04-RUN.md) |
+| C05-F05 | [RunStream](workers/C05-F05-RUN-STREAM.md) |
+| C05-F06 | [Upload](workers/C05-F06-UPLOAD.md) |
+| C05-F07 | [Download](workers/C05-F07-DOWNLOAD.md) |
+| C07-F02 | [ProbeBootstrapEnvironment](workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) |
+| C07-F04 | [InstallNodeLayout](workers/C07-F04-INSTALL-NODE-LAYOUT.md) |
+| C07-F06 | [InitializeNodeState](workers/C07-F06-INITIALIZE-NODE-STATE.md) |

@@ -1,7 +1,4 @@
-# Worker — C07-F02 Probe Bootstrap Environment
-
-> **Closed task evidence after PR #984 merge.** Startup, Session, branch and review-state text below records this
-> lifecycle only and is not current instruction. Resume PM03 work from `docs/README.md` and the PM03 README.
+# C07-F02 Probe Bootstrap Environment
 
 ## Task
 
@@ -9,7 +6,6 @@
 - Function: `C07-F02 ProbeBootstrapEnvironment`
 - Worker issue: [#983](https://github.com/wcyws/xui/issues/983)
 - PM tracking: [#269](https://github.com/wcyws/xui/issues/269)
-- Branch: `pm03/c07-f02-probe-bootstrap-environment`
 - Base: `origin/main@9c5e4ce47694f11b599992f2a206aa0889346aa7`
 
 ## Goal and interface
@@ -23,7 +19,7 @@ ProbeBootstrapEnvironment(ctx context.Context, nodeID string) (install.Environme
 Reuse the stable `internal/node/install/types.go` `EnvironmentReport`. Do not create a DTO or modify PM01 types.
 
 Provider chain: `C07-F02 -> C05-F04 Run -> C05-F02 GetConnection -> persisted Node/Auth/HostKey -> C05-F01 Dial`.
-The only direct consumer is C07-F09 `RunOneClickBootstrap`; downstream consumers are C02-F15 and C26-F06.
+The planned direct consumer is C07-F09 `RunOneClickBootstrap`; downstream targets are C02-F15 and C26-F06. These upper bootstrap functions are not implemented.
 
 ## Frozen behavior
 
@@ -44,25 +40,11 @@ Populate:
 - `Paths = install.Layout{}.Paths()` without remote probing or creation.
 - `IsRoot` is true only for `id -u == 0`; `DetectedAt` is controller current UTC.
 
-Only Debian 12 and 13 succeed. Other OS/version returns a filled report plus `bootstrap.environment_unsupported`. Known `amd64`, `arm64`, `arm`, and `386` are not rejected here; `unknown` is rejected with the same unsupported code. Artifact support remains C07-F03.
+Only Debian 12 and 13 succeed. Other OS/version returns a filled report plus `bootstrap.environment_unsupported`. Known `amd64`, `arm64`, `arm`, and `386` are not rejected here; `unknown` is rejected with the same unsupported code. This is detection, not artifact eligibility: PRODUCT supports only amd64/arm64; the pending C07-F03 node-side download chain must reject other architectures before download/install/execute. The catalog disk/memory/port probe targets remain valid but are not implemented by these five commands.
 
 Run or parse failure returns `bootstrap.environment_probe_failed` with the cause preserved. Error context contains only `event`, `phase`, and `node_id`. Cancellation or deadline is returned unchanged and stops all later commands. Do not expose full command, stdout, stderr, os-release source, or credentials. No success log is required.
 
 Side effects are limited to a possible first connection/publish in the existing pool and one read-only SSH session per command. Do not write remote files, DB, or state.
-
-## Allowed paths
-
-- `internal/controller/bootstrap/environment.go`
-- `internal/controller/bootstrap/environment_test.go`
-- `docs/pm/PM03/workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md`
-
-## Forbidden and out of scope
-
-Do not modify `internal/controller/sshtransport/**`, `internal/node/install/**`, `internal/controller/httpapi/bootstrap/**`, `internal/controller/app/**`, `cmd/**`, contracts, catalog/core, migrations, `go.mod`, `go.sum`, other PM docs, or other C07 Functions. Do not implement C07-F01 or C07-F03 through F10. Do not add retry/backoff, health, keepalive, coalescing, output limits, fallback, or probes for disk, memory, ports, packages, security, hardware, or tuning. Do not install or bootstrap anything.
-
-C03-F06 duplicate edge remains for PM02/PM03 later. C13/C15 unresolved chains, C16 drift, #17, and #298 are unrelated.
-
-Conflict keys: `function:C07-F02`, `module:C07`, `path:internal/controller/bootstrap`, `contract:install.EnvironmentReport`, `provider:C05-F04`, `consumer:C07-F09`, `docs:PM03`.
 
 ## Proof required
 
@@ -75,18 +57,16 @@ Conflict keys: `function:C07-F02`, `module:C07`, `path:internal/controller/boots
 - changed Go files produce no output from `gofmt -l`;
 - `git diff --check`.
 
-## Documentation and lifecycle
-
-Keep this file accurate as the Worker handoff and evidence record. Delete obsolete statements rather than appending conflicting lifecycle text. Historical material is read only when PM explicitly identifies one exact source. Worker does not read, manage, or wait for Zcode; report candidates only to PM. Report any current-document conflict to PM03 without inventing product behavior.
-
 ## Worker handoff evidence
 
 - Implementation is limited to `internal/controller/bootstrap/environment.go` and its focused tests in `environment_test.go`; PM01 types and C05 transport files are unchanged.
 - Implementation commit: `26a15ce7364afea20a62370322c35e80f707f25e`; unique PR: [#984](https://github.com/wcyws/xui/pull/984), accepted and merged to `main` from `pm03/c07-f02-probe-bootstrap-environment`.
-- Relative to the frozen HEAD, the Worker diff is limited to the three allowed paths listed above. The PR comparison also shows the inherited `docs/pm/PM03/README.md` change from the freeze commit; this Worker did not modify that PM-owned file.
+- Relative to the frozen HEAD, the Worker diff is limited to environment.go, environment_test.go and this evidence file. The PR comparison also shows the inherited `docs/pm/PM03/README.md` change from the freeze commit; this Worker did not modify that PM-owned file.
 - The probe calls the five frozen commands in order with nil stdin, maps Debian 12/13 and all four known architecture classes, returns filled reports for unsupported environments, and preserves safe failure/cancellation semantics.
 - Fresh verification on 2026-08-31: `go test -count=1 ./internal/controller/bootstrap ./internal/controller/sshtransport ./internal/node/install` passed; `go test -race -count=1 ./internal/controller/bootstrap` passed; `gofmt -l` on both changed Go files was empty; `git diff --check` passed.
 - The integration test uses persisted Node/auth/host-key providers, a real `ConnectionManager.Run`, and an in-process SSH server; it observed one pooled handshake, five exact sessions, and zero remote writes.
 - PM03 independently reviewed fixed Worker head `f126141faf04b463d61621d4b30ec8f6b30d240b` and reran the required three-package test, changed-Go formatting check, and diff check before merge; no review finding remained.
 
-Explicitly permitted unfinished debt: none.
+The original five-command leaf recorded no unfinished debt; the wider target and missing upper composition are distinguished above.
+
+验证仅对应所列原交付版本；本轮为文档修复，未重跑产品测试。当前状态与入口见 [PM README](../README.md)。
