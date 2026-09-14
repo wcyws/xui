@@ -21,7 +21,7 @@
 
 禁止路径：`web/**`、`internal/controller/store/**`、`migrations/**`、`internal/controller/nodes/**`、`internal/controller/httpapi/**`、`internal/controller/app/**`、`cmd/xpanel-controller/**`、Task/C06-F09、polling/parser/collector、其他 PM/Node path、catalog/global current。
 
-Reference：只使用 PM 已冻结结论；无需读取外部源码。Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`、1Panel `2fcfe56a30a1c30ff29be2666dc082f5c7c61291` 与 manifest 既有 remnawave/3x-ui 证据；不复制 callback/商业拓扑。
+Reference：按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合已冻结合同择优并记录来源；不以已有 PM 结论免除实际阅读。Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`、1Panel `2fcfe56a30a1c30ff29be2666dc082f5c7c61291` 与 manifest 既有 remnawave/3x-ui 证据；不复制 callback/商业拓扑。
 
 完成证明：vertical RED→GREEN，通过 public `GetDashboardSummary` seam；使用 real migrated SQLite NodeRepo + SnapshotRepo 集成与 fixed clock，覆盖无 Nodes、missing Snapshot、fresh all-ready、offline/not_ready、最早 provenance、stale、future、provider/read cause、invalid dependency/context。禁止 private-helper/call-count 测试和无关矩阵。运行 focused dashboard tests、dashboard vet、gofmt、`git diff --check` 与 exact allowlist。
 
@@ -33,9 +33,7 @@ GitHub：tracking [#805](https://github.com/wcyws/xui/issues/805)，Function [#1
 
 文档整理：Worker 只维护本 task evidence；PM 负责 README/tracking/Issue/PR/lifecycle 收口。
 
-上下文/隔离：完整遵守 `docs/README.md` 唯一启动链。项目代码、项目文档和 Git 修改只在 App 分配的独立 assigned worktree；可只读使用机器级公共工具/skill。不得进入/修改其他 Role worktree、读取其未提交 diff，或读取/修改个人 Codex 认证、token、memory；不进入 `/work/xui`。保留当前用户自己的 HOME/CODEX_HOME，具 root 权限但不切换用户。
-
-启动核验：fresh 报告 task/session、model/reasoning/runtime、用户/uid/HOME/CODEX_HOME/root capability、filesystem/approval、cwd/worktree、branch/clean/HEAD/baseline/origin/main、GitHub identity、live Issue/PR/branch/code/catalog；不一致先报 PM。
+环境与启动核验按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行；使用实际 assigned cwd 与当前用户自有配置认证，不自行另建或改用他人 worktree。
 
 文档冲突：无；真实冲突写明路径/事实/影响报 PM，不自行猜测。
 

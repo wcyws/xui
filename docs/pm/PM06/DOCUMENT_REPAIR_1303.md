@@ -27,6 +27,6 @@ PM05 已保留相同字段边界，其报告中的 PM06 consumer 文档遗漏由
 
 修订内容按上述源码、固定 Reference 和原 PR 事实人工核对；PM06 共 72 个本地链接（含 12 个锚点）通过，README 索引覆盖现存 31 份任务；无旧交接链接，diff-check 和本次 7 条文档路径允许范围通过。未修改产品代码，未运行产品测试；既有测试 PASS 均仍指其原交付。提交与推送回执写在 #1303，总 PR 的合并由 Supervisor 收口。
 
-当前环境核验：用户 `capi`，自有 `/home/capi`、`/home/capi/.codex`、config/auth；GH `wcyws`，sudo 可用；实际 `gpt-6-astra / medium / danger-full-access / never`，provider `xingyun`。本次未创建 Worker、subagent、Issue、branch 或 PR。
+本次已核验当前用户自有环境和所需权限；未创建 Worker、subagent、Issue、branch 或 PR。
 
 Zcode: none（本次仅修既有文档，未新增已接受 Reference manifest ID，#287 Reserve 未触发；#291 / #1265 已验收关闭/合并，不重复接管，也无新 Function 投递）。

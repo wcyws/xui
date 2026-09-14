@@ -29,13 +29,8 @@ N10-F03 新能力。
 - GitHub：PM tracking #805；复用的 Function correction Issue #806；一个实现 branch、一个产品 PR。
 - 文档整理：本文件只保留本次 active/Ready handoff；PM 在验收时完成 PM09 current、相关历史迁移与
   archive index 收口。发现重复、过时或冲突时给出精确路径和建议。
-- 上下文：严格从 `docs/README.md` 唯一启动链开始，依次读 USER_REQUIREMENTS、USER_DIALOGUE 索引、archive
-  索引、`docs/routes/PM_INDEX.md`，再读 PM09 README 和本文件；按任务精确读取 DELIVERY、GITHUB、catalog、
-  provider code/tests。source/archive/STATUS 只作线索，动态事实 fresh 核验。
-- 环境：只在创建流程实际分配的 root saved project 独立 cwd/worktree 工作；不得 `cd` 到 `/work/xui`、
-  Supervisor/PM/旧 Worker 或其他 Role worktree，不得跨 Linux 用户/HOME/Codex HOME/认证/token fallback。
-  启动时 fresh 报告 user/HOME/CODEX_HOME/cwd、完全访问/filesystem/approval、Git/origin/main、GitHub auth、
-  assigned baseline 和实际 failing test。
+- 上下文：按 [docs/README](../../../README.md) 唯一启动链与 [PM/Worker 路由](../../../routes/PM_INDEX.md)恢复，再读取本任务技术证据；历史只按相关性展开。
+- 环境与启动核验按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行；使用实际 assigned cwd 与当前用户自有配置认证，不自行另建或改用他人 worktree。
 - 冲突上报：任何 current/code/GitHub/ownership 冲突立即报唯一 PM09；不自行猜测合同或扩大范围。
 
 ## Worker handoff

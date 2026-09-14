@@ -31,15 +31,11 @@ Catalog 共修改10个 Function 行的相关字段，删除2条假边、增加1�
 
 | Owner | 精确位置 | 证据与所需修订 |
 |---|---|---|
-| PM00 | `workers/c00-f03-nodes-composition-140.md:19` | 已结束的 RED 提交后停止/等待 GREEN 指令；#140 已关闭，`app/migrations.go:40` 已接 Nodes definitions。删除旧执行段，保留 credentials→nodes→唯一 Migrator 的合同与必要证明。 |
-| PM00 | `workers/C01-F29.md:29` | RunTask 已在 `tasks/run.go:35` 实现并调用 UpdateStatus；Task HTTP `handler.go:149` 已明确 success→succeeded。修正“RunTask 尚未实现/terminal drift 待裁决”，保留 repository 事务合同；SetPhase 是否实现不能随 RunTask 一并推断。 |
-| PM07 | `README.md:98,119,123` | #1171 已由 #1172 合并 `949124c7`；#1184 已合并 `0b19d8bd`，v6迁移已替代旧 core_slots。删除当前派遣/迁移仍为后继/slot.list继续保留的失效措辞；完整 Apply、PM10限制等有效后继仍保留。 |
-| PM07 | `workers/bundle-single-config-1171.md:38,59`及生命周期段 | 旧“slot.list/SlotRepo/GetSlots 不删除”“Zcode 未启用”和独立启动/交付指令已失效；按用户当前规则与后续迁移清理。保留 v2 manifest、RuntimeState、失败恢复合同、固定实现提交与独有测试证据；执行记录中“当片未触碰”不等于永久保留裁决。 |
 | PM09 | `workers/dashboard-summary-read-contract-625.md:9`、`README.md:151` | 仍称真实 provider/read model 须实现及 offline 是未来输入。真实 PersistedSummaryReader 已处理 offline，`cmd/xpanel-controller/main.go:65`构造 Node/Snapshot repositories 并注入。区分已存在的 read model/HTTP 与尚未闭合的 polling，删除假缺口。 |
 
-原 PM01 N00-F03 消费说明问题已由 [#1312](https://github.com/wcyws/xui/pull/1312) 修正：恢复后逐字核对 README 与 task，均已说明 #1190 及真实 binder/start/进程核对。该项不再列为剩余问题；本 PR 相对最新 main 仅改变 PM01 通用 Reference 一行。PM00 两项由原 [#1310](https://github.com/wcyws/xui/issues/1310) 继续处理，本批读取其 Issue 正文与评论，未读取该 PM 的未提交文件。
+原 PM01 N00-F03 消费说明问题已由 [#1312](https://github.com/wcyws/xui/pull/1312) 修正：恢复后逐字核对 README 与 task，均已说明 #1190 及真实 binder/start/进程核对。该项不再列为剩余问题；本 PR 相对最新 main 仅改变 PM01 通用 Reference 一行。PM00 两项已由 [#1314](https://github.com/wcyws/xui/pull/1314) 修正，PM07 后续依赖与旧 Slot 说明也已整理；恢复时实际核对对应任务正文与 PM07 README 相关段，见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
-PM09 README 的 C22-F01 availability 长段与已存在的 Snapshot/read model 有交叠：本批确认 command 仍注入 nil scheduler，但有独立 persisted reader；owner 需据完整任务与测试核对“只有 provider 初始化才 ready”等语句，不能据这次局部读链自行改变 readiness 产品行为。
+PM09 的 provider/read-model 与 polling 混写问题仍待 owner 处理；续批已全文读该目录 README 和6份任务，并对照实际 command、reader 与 startup，精确定位见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
 PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读文字，未完整核对 writer/provider，不判定已解决。PM08/10 README 中的旧 Session 流水已定位，但本批未展开其全部 task 或 Role lifecycle，不用一个时刻的活动状态推定完成或失败。其他领域 task 与未展开源码仍为后续按相关性复核范围。PM01 新增 agent.health 目标差距说明已保留；本批未重验该运行行为，未改动 catalog/API 产品目标。
 

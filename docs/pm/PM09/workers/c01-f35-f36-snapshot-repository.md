@@ -26,7 +26,7 @@ Freshness/aggregate handoff：后续 C28-F01 使用固定 90 秒 freshness。无
 
 禁止路径：`web/**`、`cmd/xpanel-controller/**`、`internal/controller/app/**`、`internal/controller/httpapi/**`、PM00 task/store/composition、C02-F58、其他 PM/Node path、catalog/global current、aliases/fallback/mock/fake-ready。
 
-Reference 文件：只使用 PM 已冻结结论；无需读取外部源码。Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`、1Panel `2fcfe56a30a1c30ff29be2666dc082f5c7c61291`，以及 manifest 中既有 3x-ui/remnawave 证据；拒绝 callback/商业拓扑。
+Reference 文件：按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合已冻结合同择优并记录来源；不以已有 PM 结论免除实际阅读。Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`、1Panel `2fcfe56a30a1c30ff29be2666dc082f5c7c61291`，以及 manifest 中既有 3x-ui/remnawave 证据；拒绝 callback/商业拓扑。
 
 完成后如何证明行为：按 vertical RED→GREEN，通过 public repository seams 与真实 migrated temp SQLite 验证 schema migration/idempotence/rollback、insert/get、newer replace、equal idempotence、stale/conflict 不覆盖、missing Node/Snapshot、invalid/nil dependency/closed DB cause、reopen persistence；运行 focused packages、changed Go packages `go vet`、`gofmt`、`git diff --check`、exact allowlist。禁止 private-helper/call-count 测试与无关矩阵。
 
@@ -42,9 +42,7 @@ GitHub PM issue / Worker issue：[#805](https://github.com/wcyws/xui/issues/805)
 
 上下文规则：完整遵守 `docs/README.md` 唯一启动链；Worker 读本 task、目标代码与关联 Issue/PR。历史精确对象仅 `docs/archive/2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md` 和 `docs/archive/2026-09-11_USER_REFERENCE_FIRST_UNAVAILABLE.md`，但本实现无需恢复其他历史。
 
-路径隔离：项目代码、项目文档和 Git 修改只在 App 分配的独立 assigned worktree；可正常只读调用机器级工具和公共 skill。不得进入/修改其他 Role worktree、读取其未提交 diff，或读取/修改个人 Codex 认证、token、memory。保留当前 Linux 用户自己的 `HOME`/`CODEX_HOME`，具 root 权限但不切换用户。
-
-启动核验：fresh 报告 task/session、model/reasoning、runtime、用户/uid/HOME/CODEX_HOME/root capability、filesystem/approval、cwd/独立 worktree、clean/branch/baseline/origin/main、GitHub identity、live Issue/PR/branch/code/catalog；失败立即回 PM，不创建替代链。
+环境与启动核验按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行；使用实际 assigned cwd 与当前用户自有配置认证，不自行另建或改用他人 worktree。
 
 文档冲突：无；发现真实冲突时写明路径、事实和影响后报 PM，不自行猜测。
 

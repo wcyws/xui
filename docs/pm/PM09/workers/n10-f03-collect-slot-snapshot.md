@@ -68,8 +68,7 @@ schema、fallback/retry/防御性扩张、Zcode。
 文档整理：启动、Ready handoff 前检查本任务 current 与证据；只迁移直接相关内容，历史位置与索引由 PM09
 验收时处理。不得只追加日期或“待整理”。
 
-上下文规则：从 `docs/README.md` 唯一启动链开始；Worker route 为本文件。只在冲突或证据不足时展开
-`docs/archive/2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md`，正常实现无需读取旧 Dashboard/polling 历史。
+上下文规则：按 [docs/README](../../../README.md) 唯一启动链与 [PM/Worker 路由](../../../routes/PM_INDEX.md)恢复，再读取本任务技术证据；相关历史对象 `docs/archive/2026-08-27_PM09_DASHBOARD_POLLING_CONTRACTS.md` 只按相关性展开。
 
 文档冲突：无。发现新 schema/signature/shared ownership/产品含义需求时立即停止，写明路径、影响和所需
 裁决，沿 Worker → PM09 → Supervisor 上报，不自行猜测。
