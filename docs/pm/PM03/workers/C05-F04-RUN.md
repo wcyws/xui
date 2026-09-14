@@ -2,10 +2,10 @@
 
 ## Task
 
-- Role: PM03 Worker; Function: `C05-F04`.
+- Function: `C05-F04`.
 - Baseline: `5ba9aa286cfe5236b0c6351bdf79848afa14e6f5` (`origin/main` at freeze).
-- Issue: [#980](https://github.com/wcyws/xui/issues/980); branch: `pm03/c05-f04-run`; PR target: `main`.
-- Goal: make `ConnectionManager.Run` the first production-capable consumer of the C05-F02 authenticated connection pool. No real upper production caller is connected by this task.
+- Issue: [#980](https://github.com/wcyws/xui/issues/980); merged PR: [#981](https://github.com/wcyws/xui/pull/981).
+- Goal: execute remote commands through the C05-F02 authenticated pool. Current consumers include the bootstrap environment probe, Node SSH tester, system-info reader and kernel-list reader. Controller/HTTP composition connects the SSH tester and kernel list; the original leaf delivery did not modify these upper paths.
 
 ## Frozen interface and behavior
 
@@ -33,26 +33,6 @@ The exact chain is `Run -> GetConnection -> NodeRepo.Get / ResolveAuth / HostKey
 
 Do not add keepalive, retry/backoff, health checks, dead-connection eviction, concurrent-miss coalescing, output limits, fallback, a shared abstraction, or a dependency.
 
-## Paths
-
-Allowed only:
-
-- `internal/controller/sshtransport/run.go`
-- `internal/controller/sshtransport/run_test.go`
-- `docs/pm/PM03/workers/C05-F04-RUN.md`
-
-Forbidden:
-
-- `dial.go`, `manager.go`, and C05-F01/F02/F03 tests;
-- `bootstrap/**`, `httpapi/bootstrap/**`, `app/**`, `cmd/**`;
-- `internal/contracts/**`, PM02 nodes/credentials/store, migrations;
-- `go.mod`, `go.sum`, `docs/catalog/**`, `docs/core/**`, other PM docs;
-- C05-F05 through C05-F10 and every upper consumer/composition path.
-
-Do not delete or replace existing business or fallback behavior. Drift in #17 belongs to PM00 and drift in #298 belongs to PM06; neither belongs in this PR.
-
-Conflict keys: `function:C05-F04`, `module:C05`, `path:internal/controller/sshtransport`, `contract:sshtransport.CommandResult`, `provider:C05-F02`, `docs:PM03`.
-
 ## Proof and handoff
 
 Use the smallest proof set:
@@ -72,8 +52,6 @@ Use the smallest proof set:
 - `ctx` cancellation closes the current session, waits for the execution goroutine, returns the context cause with captured output, and leaves the pooled connection available for another session.
 - `internal/controller/sshtransport/run_test.go` uses a real in-process SSH server and persisted Node, credential, and host-key repositories to prove exact command/stdin, separated output, exit 0/non-zero behavior, safe diagnostics, cancellation cleanup, and pooled-connection reuse.
 - Fresh checks: `go test -count=1 ./internal/controller/sshtransport` and `go test -race -count=1 ./internal/controller/sshtransport` pass; `gofmt -l internal/controller/sshtransport/run.go internal/controller/sshtransport/run_test.go` is empty; `git diff --check` passes.
-- No upper production caller is connected by this Function. No approved unfinished technical debt.
+- The original leaf changed no upper consumer; current consumption is described above. No unfinished debt was recorded for that delivery.
 
-## Documentation responsibility
-
-Keep this file as the task's concise implementation evidence. Remove obsolete task state instead of appending a diary. Do not edit PM03 README; the PM owns tracking/current and the Issue/PR lifecycle. Historical documents are not required for this task.
+验证仅对应所列原交付版本；本轮为文档修复，未重跑产品测试。当前状态与入口见 [PM README](../README.md)。
