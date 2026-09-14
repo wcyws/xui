@@ -104,7 +104,7 @@
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。本轮仅领域文档修复 [#1305](https://github.com/wcyws/xui/issues/1305)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)；没有产品 Worker。实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。领域文档复查 [#1305](https://github.com/wcyws/xui/issues/1305) / [PR #1309](https://github.com/wcyws/xui/pull/1309)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)；没有产品 Worker。实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。
 
 [C11-F04 #1241](https://github.com/wcyws/xui/issues/1241) 已通过 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付；[精确合同与任务证据](workers/C11-F04.md)。
 

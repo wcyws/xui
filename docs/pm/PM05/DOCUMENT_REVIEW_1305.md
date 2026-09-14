@@ -1,6 +1,6 @@
 # PM05 文档复查 #1305
 
-日期：2026-09-14；基线 `4fe503f2d6766d3b5bb7c873f14911e813565163`。领域 [Issue #1305](https://github.com/wcyws/xui/issues/1305)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)，[tracking #22](https://github.com/wcyws/xui/issues/22)。本轮仅修改 `docs/pm/PM05/**`，功能增量为零。
+日期：2026-09-14；基线 `4fe503f2d6766d3b5bb7c873f14911e813565163`。领域 [Issue #1305](https://github.com/wcyws/xui/issues/1305) / [PR #1309](https://github.com/wcyws/xui/pull/1309)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)，[tracking #22](https://github.com/wcyws/xui/issues/22)。本轮仅修改 `docs/pm/PM05/**`，功能增量为零。
 
 ## 实际全文范围与修订
 
