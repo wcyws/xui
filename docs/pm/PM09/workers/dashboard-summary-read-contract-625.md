@@ -6,7 +6,7 @@
 
 reader缺失/失败或provenance不可信返回domain CodeUnavailable→HTTP503/UNAVAILABLE；service与writer cause按既有handler方式保留。ready/not_ready不得映射成fake空成功。
 
-实现路径 `internal/controller/dashboard`、`internal/controller/httpapi/dashboard`；PR #626提供reader seam与handler，PM00 PR #628注册route，PM16 PR #630接入REST，后续真实command已交付。真实provider/read model仍须实现；不能复用旧“endpoint未注册”作为blocker。
+实现路径 `internal/controller/dashboard`、`internal/controller/httpapi/dashboard`；PR #626提供reader seam与handler，PM00 PR #628注册route，PM16 PR #630接入REST，后续真实command已交付。C01-F35/F36 SnapshotRepo（#1150）与 C28-F01 PersistedSummaryReader（#1153）已实现；PM00 migration 2007 注册、command 同库 NodeRepo/SnapshotRepo 构造及 BuildController 注入已接通。reader 按全部已配置 Node 的三字段 Snapshot 与固定 90 秒 freshness 聚合，缺失/未来/过期/不可信优先返回 unavailable。command 的 scheduler 仍独立为 nil；polling/collection/parser 未闭合，不据此否定已装配读侧，也不据可信持久读数宣称采集正常。
 
 必要证明：exact DTO/envelope/context、nil/typed-nil及provider error的503/cause；不凭reader seam宣称统计主链。
 

@@ -17,27 +17,17 @@
 - nil context 为 typed invalid；nil/typed-nil dependency/clock 或 clock zero 为 typed unavailable；canceled/provider error 保留 cause。
 - event/op 固定 `DASHBOARD_SUMMARY_READ` / `dashboard.PersistedSummaryReader.GetDashboardSummary`。无 retry、fallback、cache、polling、live SSH 或 fake success。
 
-主要代码路径与允许修改：`internal/controller/dashboard/**`；本 task 文档。PM README/tracking 由 PM 管理，Worker 不修改。
-
-禁止路径：`web/**`、`internal/controller/store/**`、`migrations/**`、`internal/controller/nodes/**`、`internal/controller/httpapi/**`、`internal/controller/app/**`、`cmd/xpanel-controller/**`、Task/C06-F09、polling/parser/collector、其他 PM/Node path、catalog/global current。
+实现路径：`internal/controller/dashboard/**`。原 leaf 未修改 store、migration、HTTP、command 或 Web；现行后继装配见下方调用链。polling/parser/collector 仍为独立缺口。
 
 Reference：按 [参考项目与提问顺序](../../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)先实际阅读适用源码、模板与调用流程，结合已冻结合同择优并记录来源；不以已有 PM 结论免除实际阅读。Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`、1Panel `2fcfe56a30a1c30ff29be2666dc082f5c7c61291` 与 manifest 既有 remnawave/3x-ui 证据；不复制 callback/商业拓扑。
 
-完成证明：vertical RED→GREEN，通过 public `GetDashboardSummary` seam；使用 real migrated SQLite NodeRepo + SnapshotRepo 集成与 fixed clock，覆盖无 Nodes、missing Snapshot、fresh all-ready、offline/not_ready、最早 provenance、stale、future、provider/read cause、invalid dependency/context。禁止 private-helper/call-count 测试和无关矩阵。运行 focused dashboard tests、dashboard vet、gofmt、`git diff --check` 与 exact allowlist。
+原交付验证范围：通过 public `GetDashboardSummary` seam；使用 real migrated SQLite NodeRepo + SnapshotRepo 集成与 fixed clock，覆盖无 Nodes、missing Snapshot、fresh all-ready、offline/not_ready、最早 provenance、stale、future、provider/read cause、invalid dependency/context。实际通过记录见下方。
 
-调用链：`C01-F35/C01-F36 → C28-F01 → C02-F58 → C29-F01`；配置全集只读使用现有 C01-F10。PM00 production migration/composition 是独立后续 gate；Task/C06-F09 不参与。
+调用链：`C01-F35/C01-F36 → C28-F01 → C02-F58 → C29-F01`；配置全集只读使用现有 C01-F10。PM00 已注册 Snapshot migration，command 用同库 NodeRepo/SnapshotRepo 构造本 reader，经 BuildController/Services/BuildRouter 注入 C02-F58；Task/C06-F09 不参与。
 
 GitHub：tracking [#805](https://github.com/wcyws/xui/issues/805)，Function [#1152](https://github.com/wcyws/xui/issues/1152)，predecessor contract #625；branch `pm09/c28-f01-persisted-summary-reader`，baseline `f3dd244798f76616800de9eb523376b5ae665ce6`。
 
 明确允许但尚未完成的技术债及退出条件：无。
-
-文档整理：Worker 只维护本 task evidence；PM 负责 README/tracking/Issue/PR/lifecycle 收口。
-
-环境与启动核验按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行；使用实际 assigned cwd 与当前用户自有配置认证，不自行另建或改用他人 worktree。
-
-文档冲突：无；真实冲突写明路径/事实/影响报 PM，不自行猜测。
-
-Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
 
 ## Worker evidence
 
@@ -46,5 +36,5 @@ Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标�
 - 最终验证 PASS：`go test ./internal/controller/dashboard ./internal/controller/httpapi/dashboard`、`go vet ./internal/controller/dashboard`、gofmt、`git diff --check`；`setup...HEAD` 精确 allowlist 只有本 task 文档与 `internal/controller/dashboard/**`。
 - 首轮双轴 review：Spec 0 finding；Standards 无硬违规，仅指出生产错误构造与测试断言的重复形状，已由 `3a0323f` 合并最小共享 helper。
 - 修复后双轴复审：Spec 0 finding；Standards 0 hard finding；仅保留测试边界适配器的一行委托作为非行动性 judgement call。明确技术债与限制：无。
-- Ready handoff：Worker exact handoff head `5aa9d2e069b4766172388f682e2462a4f7f909f6`；PR [#1153](https://github.com/wcyws/xui/pull/1153)，base `main`。Worker 未合并、未关闭 Issue、未删除 branch/worktree。
-- PM fixed-head acceptance：fresh PR head/base/mergeability 核验通过；独立重跑 focused tests、dashboard vet、gofmt、diff check 与 exact setup allowlist 全部 PASS。Worker Session 已归档；merge、Issue 与 branch/worktree 回收由 PM 收口。
+- 交付 head `5aa9d2e069b4766172388f682e2462a4f7f909f6`；PR [#1153](https://github.com/wcyws/xui/pull/1153) 已合并，merge `e3bcbe46016407fd72210625c2489d709304ec42`。
+- PM fixed-head acceptance：fresh PR head/base/mergeability 核验通过；独立重跑 focused tests、dashboard vet、gofmt、diff check 与 exact setup allowlist 全部 PASS。本轮未重跑产品测试；领域现状见 [PM09 README](../README.md)。

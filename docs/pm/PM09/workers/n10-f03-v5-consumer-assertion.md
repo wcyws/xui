@@ -1,77 +1,32 @@
-# PM09 Worker task — N10-F03 production migration v5 consumer assertion correction
+# N10-F03 — migration consumer 断言修正证据
 
-> **Closed task evidence; not current.** Task-era startup, Role/Session, status, next-step, Zcode and workaround instructions below are inactive. Confirm any retained implementation contract against the PM README, active catalog and current code.
+本文件保留 [#828](https://github.com/wcyws/xui/pull/828) 的独有失败、修复和验收证据；当前 N10-F03 合同见 [单运行配置 collector](n10-f03-collect-slot-snapshot.md)。#1184 已替换旧 collector 和其测试，不能把这里的 v5 固定断言当作当前 migration 目标。
 
-任务：维护既有 N10-F03 production composition test，使其准确消费现有 state migration v5 contract；不计为
-N10-F03 新能力。
+## 原问题与修复
 
-- 目标：只修 `TestSlotSnapshotCollectorUsesProductionStateComposition` 的旧断言，准确证明 production
-  `MigrateStateDB` 应用 core v1、traffic v2/v3、slots v4、traffic full-policy v5，current version 为 v5，
-  并继续经真实 `SlotRepo`、`SlotService` 验证 fresh A/B slot snapshot。
-- Function ID：N10-F03（既有能力的 consumer assertion correction；不新增 Function/points）。
-- 输入/输出与调用链：`statecore.MigrateStateDB(db)` → N03-F06 `SlotRepo.GetPair()` → N07-F01
-  `SlotService.GetSlots()` → N10-F03 `CollectSlotSnapshot()` → exact fresh empty A/B `SlotPair`。
-- 允许修改的代码路径：仅 `internal/node/metrics/slot_snapshot_test.go`。
-- 允许修改的文档路径：仅本文件，用于记录 committed Ready handoff 和验证证据。PM09 README、archive/index、
-  tracking #805、Issue #806 与 PR lifecycle 由 PM 管理；如发现需要改动，给 PM 精确建议，不越权落盘。
-- 只读依赖：`internal/node/state/core/migrate.go`、`migrations/node/{core,traffic,slots}/**`、PM01/PM10 current、
-  active N10-F03/N03-F02 catalog/call edges。
-- 实现边界：优先引用已有 migration version/name constants；只纠正 applied v1→v5/current v5 断言，不修改
-  production code、migration definitions、schema、PM01 state/core、PM10 contract/migrations、PM08 deploy、
-  IPC permission probe或其他 Function。
-- 完成证据：non-cached focused metrics test；相关 state/slots/traffic migration consumer tests；affected
-  package build/vet/race；gofmt 与 `git diff --check`；提交后报告 exact commit、diff paths、命令与结果。
-- 明确不做：N05-F01、C23-F09、PM04 identity/compiler maps、N10-F06 与其他 metrics/telemetry collectors、
-  scheduler/quota、其他 Function、跨 PM 代码、global canonical、Zcode；不得因 `go test ./...` 的 IPC
-  permission probe 扩大范围。
-- 删除边界：不得删除业务、fallback、备用、降级或兼容逻辑；若意外发现确需删除，立即停止并向 PM 报告
-  作用、原因和影响，由 PM 上报 Supervisor 等待用户确认。本任务预计无需删除。
-- GitHub：PM tracking #805；复用的 Function correction Issue #806；一个实现 branch、一个产品 PR。
-- 文档整理：本文件只保留本次 active/Ready handoff；PM 在验收时完成 PM09 current、相关历史迁移与
-  archive index 收口。发现重复、过时或冲突时给出精确路径和建议。
-- 上下文：按 [docs/README](../../../README.md) 唯一启动链与 [PM/Worker 路由](../../../routes/PM_INDEX.md)恢复，再读取本任务技术证据；历史只按相关性展开。
-- 环境与启动核验按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)和 [GITHUB](../../../core/GITHUB.md)执行；使用实际 assigned cwd 与当前用户自有配置认证，不自行另建或改用他人 worktree。
-- 冲突上报：任何 current/code/GitHub/ownership 冲突立即报唯一 PM09；不自行猜测合同或扩大范围。
+当时 `TestSlotSnapshotCollectorUsesProductionStateComposition` 只预期 core v1 与 slots v4；真实 `MigrateStateDB` 已应用 v1/core、v2/traffic counters、v3/current traffic policy、v4/core slots、v5/full traffic policy，CurrentVersion 为 5。非缓存 focused 命令明确暴露了这一差异。
 
-## Worker handoff
+实现 `d4d11d4` 只将 consumer 断言改为引用现有 migration constants，并验证该版本完整的 applied version/name 顺序及 current v5；没有修改生产代码、migration definitions、schema、其他 state、counter/raw baseline 或业务恢复逻辑。原数据读取链的合同已由 #1184 单运行状态替代，不在此保留双槽执行目标。
 
-Ready handoff — committed implementation:
+- 产品基线：`cae81c5fb438eefeb993737ff769f912f6064a0d`。
+- 代码修改仅 `internal/node/metrics/slot_snapshot_test.go`；文档修改仅本文件。
+- PR 初始 head：`d3b325d16f4ec135480ee8abe9b5a4f4f05cb2be`；PM 最终 reviewed head：`cff49ef04fa073c89be8d6f8ce275ba4eb45fcec`；merge：`7c5667065044834496bfc10f691fcbbeba33da3e`。
+- Function [#806](https://github.com/wcyws/xui/issues/806)，领域 [tracking #805](https://github.com/wcyws/xui/issues/805)。该修正不计为新增 Function/points。
 
-- Session: `01a04aec-6925-7f70-9b20-7c9936c3b8d3`; model/reasoning `gpt-5.6-luna / max`; user `root`; HOME
-  `/root`; CODEX_HOME `/root/.codex`; full access, no filesystem sandbox, approval disabled.
-- Assigned cwd/worktree: `/root/.codex/worktrees/6666/xui`; unique branch
-  `pm09/n10-f03-v5-consumer-assertion`; pre-Worker docs HEAD and branch baseline
-  `865fa6107c32ade9ce779d0a9af63c6d78ee1628`; product baseline
-  `origin/main@cae81c5fb438eefeb993737ff769f912f6064a0d`.
-- Startup conflict: the unique branch was initially attached to the PM worktree. PM detached that worktree at the
-  same baseline without changes; this Worker then attached the branch only in the assigned cwd. No other worktree
-  was entered, migrated, or cleaned.
-- Initial focused failure: `go test -count=1 ./internal/node/metrics -run
-  '^TestSlotSnapshotCollectorUsesProductionStateComposition$' -v` reported production Applied v1/v2/v3/v4/v5
-  and CurrentVersion 5 while the test expected only core v1 and slots v4.
-- Implementation commit: `d4d11d4` (`test(node): align slot snapshot migration assertion with v5`). Product path changed:
-  `internal/node/metrics/slot_snapshot_test.go`; this task file is the only documentation path changed.
-- Correction: the existing consumer assertion now uses the core/traffic/slots migration constants to require the
-  exact applied v1/core, v2/traffic counters, v3/current traffic policy, v4/core slots, and v5/full traffic policy
-  version/name sequence, plus current v5. It still constructs the real `SlotRepo` → `SlotService` →
-  `SlotSnapshotCollector` chain and requires the fresh empty A/B `SlotPair`.
-- Verification passed non-cached:
-  - `go test -count=1 ./internal/node/metrics -run '^TestSlotSnapshotCollectorUsesProductionStateComposition$' -v`
-  - `go test -count=1 ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
-  - `go test -race -count=1 ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
-  - `go build ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
-  - `go vet ./internal/node/metrics ./internal/node/slots ./internal/node/state/core ./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters ./migrations/node/slots ./migrations/node/core ./migrations/node/traffic`
-- `gofmt -w internal/node/metrics/slot_snapshot_test.go`
-- No production code, migration implementation, PM01/PM10 contract, fallback, compatibility, or business logic was
-  changed or deleted; no blocker or technical debt remains. PR lifecycle remained with PM09.
-- Product PR: [#828](https://github.com/wcyws/xui/pull/828), created on the same branch with head
-  `d3b325d16f4ec135480ee8abe9b5a4f4f05cb2be`; it links Function Issue #806 and PM tracking #805. The final handoff
-  document update is pushed to this same PR; no second PR or branch exists.
+## 固定版本验证
 
-## PM closeout
+原失败命令及修复后的 focused 复验为：
 
-- PM final reviewed head: `cff49ef04fa073c89be8d6f8ce275ba4eb45fcec`; fixed-head review had no findings.
-- Product PR #828 merged as `7c5667065044834496bfc10f691fcbbeba33da3e`; Function Issue #806 is CLOSED;
-  tracking #805 remains OPEN for the PM09 domain.
-- Worker Session is archived. Its assigned worktree was verified clean and removed; the merged local branch and
-  GitHub remote head were deleted. No replacement Worker, second implementation branch, or second product PR existed.
+```sh
+go test -count=1 ./internal/node/metrics -run '^TestSlotSnapshotCollectorUsesProductionStateComposition$' -v
+```
+
+修复后以下相关包的 `go test -count=1`、`go test -race -count=1`、`go build`、`go vet` 均通过：
+
+```text
+./internal/node/metrics ./internal/node/slots ./internal/node/state/core
+./internal/node/state/slots ./internal/node/state/trafficpolicy ./internal/node/state/counters
+./migrations/node/slots ./migrations/node/core ./migrations/node/traffic
+```
+
+gofmt 与 diff-check 通过，PM fixed-head review 无 finding。以上是 #828 对应版本的证据，本轮未重跑；现行 v6 单运行迁移与 collector 的证明由 [PM08 #1182](../../PM08/workers/running-state-1182.md)保存，当前入口见 [PM09 README](../README.md)。
