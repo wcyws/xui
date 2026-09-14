@@ -98,7 +98,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 | Xray 字段事实 | `XTLS/Xray-core` | 只在字段语义不明确时查询 |
 | Relay/Certificate 产品流程 | `xeefei/X-Panel` | 只用于对应 Operations 页面 |
 
-只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
 ## 建议起步
 
