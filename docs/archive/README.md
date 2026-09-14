@@ -108,6 +108,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [PM09第二轮领域修复](../pm/PM09/DOCUMENT_REPAIR_1303.md)：全部7份原文已复核修订，持久读链/Task List/运行状态说明与tracking #805同步；总PR #1304内尚待合并。
+
 - [第二轮catalog与剩余领域续批](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)：补齐配置/registry/Task List/Kernel调用说明，清除Xboard过期提问；实际全文范围与owner待办、未读清单由该报告维护。
 
 - [PM06第二轮补漏](../pm/PM06/DOCUMENT_REPAIR_1303.md)、[PM07第二轮全文复查](../pm/PM07/DOCUMENT_REVIEW_1303.md)：在总PR #1304串行集成，具体读取/未读范围以各报告为准。
