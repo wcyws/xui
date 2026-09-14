@@ -6,54 +6,12 @@
 - Output on one successful call: only `xnode-<version>-linux-amd64`, `xnode-<version>-linux-arm64`, and `SHA256SUMS` in `outDir`.
 - Build contract: `GOOS=linux`, `GOARCH=amd64|arm64`, `CGO_ENABLED=0`, `-trimpath`, `-X main.xnodeVersion=<version>`.
 - Failure contract: missing or empty version fails before build and leaves no assets; success removes stale target-directory assets.
-- Allowed code: `tools/release/xnode/build-artifacts.sh`, `tools/release/xnode/build-artifacts_test.sh`.
-- Allowed evidence: this file only.
-- Read-only: `cmd/xnode/**`, `go.mod`, `go.sum`.
-- Forbidden: `.github/workflows/**`, `cmd/xnode/**`, `cmd/xnode-agent/**`, `internal/controller/bootstrap/**`, `internal/controller/sshtransport/**`, catalog, `docs/core/PRODUCT.md`, `docs/core/STATUS.md`, and all other PM documents.
 - Evidence: public-command RED→GREEN; exact asset listing; amd64 execution with exact version; arm64 metadata/string version proof without execution; exact manifest and `sha256sum -c`; empty-version/no-assets and stale-target cleanup; focused test, `git diff --check`, allowed-path audit, clean/dirty state, commit and PR.
 - GitHub: tracking Issue [#21](https://github.com/wcyws/xui/issues/21), Worker Issue [#1027](https://github.com/wcyws/xui/issues/1027).
-- Branch/base: `pm01/node-artifact-build` from `f53c3724b962e639ae2e8eab4477abf31617df23`; PR target `main`.
 - Non-goals: tag/Release/workflow, `xnode-agent`, N01-F01/scheduler/Agent composition, C07-F03/platform detection/remote download/Xray, proxy/retry/fallback/multi-package-manager/extra architecture/signing, C05-F06, catalog changes.
 - Approved debt: none.
-- Document responsibility: keep only reproducible task evidence here; delete invalid material, and report any current conflict to PM01 without inventing behavior.
-- Context: follow `docs/README.md`; Worker does not read/manage/wait for Zcode and reports only a short candidate marker if discovered.
 
-## Worker evidence
-
-### Startup gate
-
-Command:
-
-```text
-pwd
-id
-printf 'HOME=%s\nCODEX_HOME=%s\n' "$HOME" "$CODEX_HOME"
-git branch --show-current
-git rev-parse HEAD
-git status --short
-git rev-parse origin/main
-gh auth status
-```
-
-Result:
-
-```text
-/root/.codex/worktrees/pm01-node-artifact/xui
-uid=0(root) gid=0(root) groups=0(root)
-HOME=/root
-CODEX_HOME=/root/.codex
-pm01/node-artifact-build
-36348e13fc945cc3fcf6a2a721e7f08a0c90ad8d
-(clean)
-f53c3724b962e639ae2e8eab4477abf31617df23
-active GitHub account: wcyws
-filesystem: unrestricted; approval: disabled
-```
-
-The complete Worker current, live Issue #1027, absence of a branch PR, all of
-`cmd/xnode/**`, `go.mod`, and `go.sum` were read before implementation. The
-current and Issue contract matched, and `main.xnodeVersion` was confirmed as
-the existing build-time seam.
+## 固定提交下的构建验证证据
 
 ### Public RED
 
@@ -162,5 +120,4 @@ build-artifacts focused test: PASS
 - PR diff from `f53c3724b962e639ae2e8eab4477abf31617df23` additionally contains
   `docs/pm/PM01/README.md`, which was already present in the PM-owned startup
   commit; the Worker did not modify it.
-- Status immediately after the production/test commit: clean.
 - Approved debt: none.

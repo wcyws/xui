@@ -6,6 +6,8 @@
 
 `bootstrap` 与 `init` 共用 parser/config/printer；`--json` 成功只在 stdout 输出 InitResult，失败写 stderr 并退出非零。
 
+目标尚未闭合：canonical Agent config writer 仍缺；当前 InitNodeConfig 不含 Core/API 输入，InitNode 不写 `/etc/xui/agent/config.json`。上游须传入与本次中心编译同源的显式地址，不能用已有严格 reader 或默认端口替代。
+
 验证来源：代码修正 `750cf4d8c94bcb32dd589f6c14d7f7e3663b8a46`；真实 CLI 测试构建 xnode、以临时 Root 执行 init、重开 state.db、重放同 ID、拒绝不同 ID，并通过 BundleTargetValidator 消费持久身份。`go test -run '^TestBootstrapper_InitNode_' -count=100 ./internal/node/install`、CLI `TestRun_/TestRealCLI_`、race、vet 和当次全量测试通过。
 
 交付来源：[PR #70](https://github.com/wcyws/xui/pull/70)。
