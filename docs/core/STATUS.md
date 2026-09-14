@@ -4,11 +4,13 @@
 
 ## 本次工作
 
-第二轮文档修复进行中：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。PM05 [#1309](https://github.com/wcyws/xui/pull/1309)、PM17 [#1308](https://github.com/wcyws/xui/pull/1308)已合并，分别全文复查原17份、10份领域文档，实际范围见[PM05记录](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17记录](../pm/PM17/DOCUMENT_REVIEW.md)。两PM任务已自然完成归档，本次干净工作区已回收；保全资源未动。
+第二轮文档修复未完成：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。PM05 [#1309](https://github.com/wcyws/xui/pull/1309)、PM17 [#1308](https://github.com/wcyws/xui/pull/1308)、PM01 [#1312](https://github.com/wcyws/xui/pull/1312)已合并，分别全文复查原17、10、24份领域文档。实际范围见[PM05](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17](../pm/PM17/DOCUMENT_REVIEW.md)、[PM01](../pm/PM01/DOC_REVIEW_1311.md)。三PM已返回最终证据并归档，干净工作区回收；PM01最终回执后再次402不改变已核验交付终态。保全资源未动。
 
-PM00 [#1310](https://github.com/wcyws/xui/issues/1310)全文读取39份文档并修订后遇账户额度402中断，未提交文档与原任务已保全；PM01 [#1311](https://github.com/wcyws/xui/issues/1311)全文阅读后遇账户额度402中断，原任务与干净领域分支保留，尚无内容提交；PM07、PM09失效任务/消费状态及PM06 WireGuard renderer文档边界仍待对应领域处理。其余领域只完成README初查，不能当作任务全文清理。跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)因账户额度402中断，原任务和未提交文档已保全。用户随后授权继续，现先恢复该原任务，再串行恢复PM00、PM01，避免并发额度消耗；不记产品阻塞，不创建替代Role。Reference通用规则、catalog修订与跨域复核尚未交付。
+PM00 [#1310](https://github.com/wcyws/xui/issues/1310)全文读取39份文档，34份未提交修改在原工作区保全；跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)保留19份未提交文档。两原任务均因账户402中断，按用户授权各自串行恢复后仍失败，尚无PR交付。Reference规则、catalog生产装配/调用关系与覆盖报告仍待Reviewer收口；不能用其草稿覆盖PM01已合并的其他README修改。
 
-Supervisor在共享 `/work/xui` 接续唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，不关闭尚有待办的总任务。任务标识、实际环境与最新恢复记录由#1303/领域Issue保存。
+用户随后要求停止新调度、准备提示词手动切换。继任Supervisor按一次只启动/恢复一个任务继续两条原链；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
+
+Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 
 ## 上轮已交付范围
 
