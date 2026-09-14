@@ -108,6 +108,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [第二轮跨域Reference与目录复核](../core/REVIEW_2026-09-14_ROUND2.md)：#1307/#1313已交付，16份README与5份task全文及定向catalog/代码范围；不代表其余领域task已完成。
+
 - 第二轮领域内容修复：[PM05实际全文与修订](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17实际全文与修订](../pm/PM17/DOCUMENT_REVIEW.md)，以及[PM01实际全文与修订](../pm/PM01/DOC_REVIEW_1311.md)，分别交付#1309/#1308/#1312；不代表其他领域或全部catalog已完成，总任务#1303仍进行。
 
 - [2026-09-14 文档清理 #1302](https://github.com/wcyws/xui/pull/1302)：删除失效交接/请求、精简Review、同步current/调用关系/引用；PM04/PM06分别由#1300/#1301清理，实际范围与最终回执见[Issue #1297](https://github.com/wcyws/xui/issues/1297)。

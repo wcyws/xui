@@ -6,9 +6,11 @@
 
 第二轮文档修复未完成：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。PM05 [#1309](https://github.com/wcyws/xui/pull/1309)、PM17 [#1308](https://github.com/wcyws/xui/pull/1308)、PM01 [#1312](https://github.com/wcyws/xui/pull/1312)已合并，分别全文复查原17、10、24份领域文档。实际范围见[PM05](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17](../pm/PM17/DOCUMENT_REVIEW.md)、[PM01](../pm/PM01/DOC_REVIEW_1311.md)。三PM已返回最终证据并归档，干净工作区回收；PM01最终回执后再次402不改变已核验交付终态。保全资源未动。
 
-PM00 [#1310](https://github.com/wcyws/xui/issues/1310)全文读取39份文档，34份未提交修改在原工作区保全；跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)保留19份未提交文档。两原任务均因账户402中断，按用户授权各自串行恢复后仍失败，尚无PR交付。Reference规则、catalog生产装配/调用关系与覆盖报告仍待Reviewer收口；不能用其草稿覆盖PM01已合并的其他README修改。
+跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)已由原任务恢复，交付[#1313](https://github.com/wcyws/xui/pull/1313)：14份README通用Reference段、10个函数条目、四处生产装配与正反向调用关系，253个本地链接/锚点通过；实际阅读范围见[报告](REVIEW_2026-09-14_ROUND2.md)。任务已归档、干净工作区已回收。
 
-用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，先恢复原Reviewer，再处理PM00；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
+PM00 [#1310](https://github.com/wcyws/xui/issues/1310)全文读取39份文档，34份未提交修改保全，接续原任务完成内容核验与交付。
+
+用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer已交付，继续原PM00；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
 
 Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 
