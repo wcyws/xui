@@ -18,9 +18,7 @@ worktree。前任 `01a09c55` 最终 completed/error=null 后已归档；#1288 ME
 [检查范围和发现](REVIEW_2026-09-14_ROLE_WORDING.md)保留可复核证据。共享 HEAD/index/dirty 内容保持不变。
 
 新 PM17 `01a09ead-fcd3-7732-88ae-992dcec52956` 已实际分配 `f5b7/xui`，真实 Astra/medium/full-access/never
-已核验，负责 [C02-F17 / #1292](https://github.com/wcyws/xui/issues/1292)。PM 报告原 Worker 创建后 systemError，
-当前由原 PM 只读核对具体错误及恢复条件；停止重复创建，不归档未完成链，不声称已实现。PM00 真实GET装配
-仍等待该 provider。原C10-F01 #1290 MERGED/#1289 CLOSED及独立5项证据保留在[前轮交付](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_READ.md)，不重做。
+已核验，负责 [C02-F17 / #1292](https://github.com/wcyws/xui/issues/1292)。原 Worker 启动403，PM已确认token模型组不含Luna；按用户授权在原Worker任务切换Terra max后已恢复运行，未重复创建。PM负责继续验收与收口，不以阶段final代替持续监控。PM00真实GET装配仍等待该provider。原C10-F01 #1290 MERGED/#1289 CLOSED及独立5项证据保留在[前轮交付](SUPERVISOR_HANDOFF_2026-09-14_DRAFT_READ.md)，不重做。
 
 ## Zcode 返回验收
 

@@ -11,8 +11,8 @@ worktree 为启动条件；前轮停止仅约束前轮。用户要求仔细修�
 本轮全局文档[#1291](https://github.com/wcyws/xui/issues/1291)与[发现清单](../core/REVIEW_2026-09-14_ROLE_WORDING.md)同步。
 Supervisor可完成自身文档PR合并，产品实现、终验、返修、合并和Worker管理仍归PM。
 
-已派新PM17 `01a09ead-fcd3-7732-88ae-992dcec52956` / C02-F17 #1292；原Worker启动报systemError，由PM只读核实具体错误，
-不重复创建、不归档未完成链。后续PM00装配真实GET入口，provider未完成前不启动实现。
+已派新PM17 `01a09ead-fcd3-7732-88ae-992dcec52956` / C02-F17 #1292；原Worker403模型组不含Luna，PM已在原任务切Terra max恢复，
+由PM继续等待、验收及自然收口，不重复创建。后续PM00装配真实GET入口，provider未完成前不启动实现。
 已有F01及PATCH/compile不重复；能力和依赖见[STATUS](../core/STATUS.md)，实现估算32.9%不是端到端完成率。
 
 ## 执行边界

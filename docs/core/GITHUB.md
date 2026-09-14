@@ -31,8 +31,8 @@ PM README 与 PM tracking issue 必须互相链接；Worker 文件、issue 和 P
 
 - 新分支默认 `codex/pmXX-<function-id>-<slug>`；工程壳和文档任务也使用 `codex/` 前缀。已存在或用户明确指定的分支沿原名，不为格式改名。
 - 一个正式任务只允许一个实现分支和一个 PR；不得为同一任务额外创建“评审记录”“最终版”“修复版”等旁支。需要修复时继续推送原 PR 分支，确需替换时先关闭旧 PR 并在 Issue 中记录继承关系。
-- PR 标题包含 PM 和 Function ID，例如 `[PM17][C02-F17] read Draft over HTTP`。
-- PR 必须关联 Worker issue，并链接 PM tracking issue。
+- 普通产品 PR 标题包含 PM 和 Function ID，例如 `[PM17][C02-F17] read Draft over HTTP`。
+- 普通产品 PR 关联 Worker issue，并链接 PM tracking issue；Supervisor/Reviewer 文档 PR 标明负责 Role，关联对应文档 Issue，不要求虚构 PM/Worker 关联。
 - PR 描述写明变更、原因、完成证据、已知限制，以及用户或冻结合同明确允许的未完成债；无则写“无”。
 - integrating PM 负责普通产品 PR 的 review、返修、合并和同轮收口；跨 PM、架构、ownership、阶段收敛
   或确需独立全局判断时由 Supervisor 创建 fresh Reviewer，结论仍交 integrating PM 执行。Supervisor

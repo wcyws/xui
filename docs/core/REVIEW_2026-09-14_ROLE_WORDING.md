@@ -23,6 +23,15 @@
 可能脱离作用域被复制；这些为领域ownership，由本次owning PM在正常任务整理，Supervisor不改领域文件。
 旧PM04/PM06下游文档责任继续按前轮交接，未因本次检查另开领域任务。
 
+## 独立复核
+
+正式Reviewer `01a09eb6-d479-7353-8282-713492e699e9`，assigned `11cf/xui`，真实Astra medium/full-access/never及自有环境已核验。全文检查PR#1293 fixed `0564eb9309d4352426fb1ee216301f4b5131c430` 的14份修改文档，对照main `129fa143`，PM_INDEX仅定向读取；未展开其他历史/catalog/产品。自然completed/error=null后返回两项已采纳发现：
+
+1. README可复制启动语句仍笼统禁止“合并”，同步限定产品PR并明确自身文档收口。
+2. GITHUB标题/关联规则未区分产品与文档PR，同步限定普通产品PR；文档PR只关联负责Role与文档Issue，不制造Worker。
+
+其余所查修订未发现扩大授权/丢失有效证据，链接与diff检查通过。以上两项由Supervisor在原PR修正，不另设产品审批层。Reviewer只读自然结束后归档。
+
 用户另授权Worker的Luna max不可用时改用Terra max，无需重复询问；已同步DELIVERY、用户要求/提醒、原文及长期记忆更新。
 
 ## 实际范围与验证
