@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-14 编译预览 HTTP 接通后持续继任](2026-09-14_USER_COMPILE_HTTP_CONTINUATION.md)
+
 - [2026-09-14 配置保存 HTTP 接通后持续继任](2026-09-14_USER_DRAFT_HTTP_CONTINUATION.md)
 
 - [2026-09-14 局部 Draft 保存交付后持续继任](2026-09-14_USER_DRAFT_PATCH_CONTINUATION.md)
@@ -97,6 +99,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-14 配置读取服务与手动交接](../core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_READ.md)：C10-F01真实Draft/绑定视图、独立验收、全部Role自然收口、用户最新手动交接要求及下一GET边界。
 
 - [2026-09-14 编译预览 HTTP 实际入口交接](../core/SUPERVISOR_HANDOFF_2026-09-14_COMPILE_HTTP.md)：F20与真实Controller装配、独立7/17项验证、全部Role最终归档及后继边界。
 
