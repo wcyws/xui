@@ -22,12 +22,14 @@
 ## 边界
 
 **负责：**
+
 - `internal/xraymodel/ir`
 - `internal/xraymodel/inbound`
 - `internal/xraymodel/outbound`
 - `internal/xraymodel/node.go`、`internal/xraymodel/node_test.go`：C11-F04 已交付薄聚合；不扩大到父目录其他文件
 
 **不负责：**
+
 - Transport/Security 最终渲染
 - SSH/部署
 - Web 表单
@@ -36,10 +38,12 @@
 ## 输入与交付
 
 **主要输入：**
+
 - PM00 common result/error contracts
 - PM17 同次冻结的 Draft/引用、按 stable ID 对齐的 typed inbound/outbound carrier，以及按实际入站协议投影的 PM04 持久身份；不是由 IR 读取 DB
 
 **主要交付：**
+
 - 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
 - 自有路径中的接口、实现、迁移和必要验证说明。
 - 给下游的短交接：可调用接口、DTO/command、已知限制和示例。
@@ -78,15 +82,7 @@
 | 协议字段和默认值 | `XTLS/Xray-core` | 权威来源 |
 | 管理字段覆盖 | `MHSanaei/3x-ui` | 用于查漏；冲突时 Xray-core 优先 |
 
-只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
-
-## 建议起步
-
-1. `C11-F01` — `NormalizeDraft(draft)`
-2. `C11-F02` — `ResolveReferences(draft, clients, profiles)`
-3. `C11-F03` — `ValidateGraph(ir)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+参考与提问顺序只按 [USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优执行并记录 commit、文件及采用/拒绝理由；本地无缓存不等于无参考。仍有需用户取舍的冲突或无适用参考时，携带证据报 Supervisor。
 
 ## 完成定义
 
@@ -97,7 +93,7 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - C11-F04 聚合包含同次 `ir.NodeIR`、`[]inbound.InboundIR`、`[]outbound.OutboundIR` 与 warnings/validation 信息，交给 PM06 渲染；不携带 Node A/B Slot产品选择。精确签名与输入来源已在 [C11-F04](workers/C11-F04.md) 冻结。
 - 输入复用 `inbound.ResolvedInbound` 的 Transport/Security/Sockopt/FinalMask/XMUX，以及 `outbound.ResolvedOutbound` 的 Sockopt/XMUX/Mux 和相应协议 arm；不能从 opaque ProtocolConfig/Profile.Config、tag 或空值补出这些字段。VLESS/HY2 outbound arm 内的 stream/security/finalmask、Relay 内部 ServiceUUID 均由实际领域来源提供。
@@ -108,27 +104,44 @@
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。[C11-F04 #1241](https://github.com/wcyws/xui/issues/1241) 在唯一 [PR #1242](https://github.com/wcyws/xui/pull/1242) 完成实现与 PM 独立验收；[精确合同与任务证据](workers/C11-F04.md)。PM `01a09ab0-7225-7a92-9733-0b98c553e3ef`（assigned b77d/xui，实际 Astra medium/full-access/never）；Worker `01a09ab5-3485-79e3-8dc0-225ceabf4447`（assigned 3a3f/xui，实际 Luna/max/full-access/never）均核验当前 capi 自有环境与 sudo。Worker 已自然最终返回；native wait 核验 completed/final，无错误，归档成功。无 Active 或待返回 Worker；分支/worktree 终态见 #22。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。本轮仅领域文档修复 [#1305](https://github.com/wcyws/xui/issues/1305)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)；没有产品 Worker。实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。
+
+[C11-F04 #1241](https://github.com/wcyws/xui/issues/1241) 已通过 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付；[精确合同与任务证据](workers/C11-F04.md)。
 
 `xraymodel.BuildNodeIR(input NodeBuildInput) (NodeIR, error)` 已实现：Draft/Profiles + 按 stable ID 对齐的既有 typed carrier；入站 carrier.Clients 提供按入站协议投影的引用目录，仅 Draft.ClientRefs 选中成员。Draft 是 neutral 配置唯一来源，carrier 的其他 embedded neutral 字段不作为第二份配置。输出同次 Resolved、typed Inbounds/Outbounds、Warnings、Validation、NeutralFingerprint。
 
 [PM 独立验收](https://github.com/wcyws/xui/pull/1242#issuecomment-5653320167) 固定 Worker head `d9f0e37a`，`internal/xraymodel` tree `d2d80b410f83ea898aa0201d4c2f756316a3f524`：Go1.27.1 的 `go test -count=1 ./internal/xraymodel`、`go test -run '^$' ./internal/xraymodel/compiler` 通过，gofmt/diff 检查通过。真实同 Client VLESS/HY2 成员、stream/advanced、七出站均可供现有 compiler 直接消费；stable ID 重排、引用/graph/builder 失败零产物与输入不变成立。未重跑 F10 或官方完整 Core 配置验收；后续文档集成保持产品树不变。merge SHA 与分支/worktree 最终清理由 #22 记录。
 
-已交付 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[合同与证据](workers/C11-F07.md)；旧 Worker 已自然最终返回并归档，本次不恢复旧 Role。
+已交付 [C11-F07 #1225](https://github.com/wcyws/xui/issues/1225)，[合同与证据](workers/C11-F07.md)。
 C11-F07 接口 `ir.MergeRawPatch(rendered, patch any) (any, error)` 返回独立 JSON 值树，支持完整 RFC7396 对象递归/null 删除/非对象替换，保留输入与 JSON 数字精度。[PM 独立验收](https://github.com/wcyws/xui/pull/1226#issuecomment-5652365130)：Go1.27.1 `go test -count=1 ./internal/xraymodel/ir ./internal/xraymodel/compiler`、gofmt 与 diff 检查通过；外部包示例证明 helper 返回值可直接由 compiler.RenderCanonicalJSON 消费。验收 ir tree `2de5d8ced8b1d797f019b9562eaa74d7fd6ae62b`。
 
 PM06/C17-F07 已在 [PR #1228](https://github.com/wcyws/xui/pull/1228) 消费唯一 MergeRawPatch helper 并保护必需 API/统计/稳定身份；nil patch 表示 JSON null，并非未提供。
 
-后继 PM06/C17-F01 消费本次聚合，另由 caller 提供同次 `ClientStatIdentity`、Core/version/APIAddress 和 patch presence/value；neutral Resolved 留给 routing/stats/trace。PM17 持久 Draft/typed 投影、同次凭据/统计身份冻结及中心 metadata provider、Agent 同源配置写入仍未接线；PM04 身份仓库和 C09-F08 已存在，但后者不返回凭据。本片仅完成显式完整输入纯构建，不能宣称保存到 Push 或完整配置编译已闭合。无 workaround。
+PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`、Core/version/APIAddress 和 patch presence/value。[PM17 CompilePreview #1264](https://github.com/wcyws/xui/pull/1264) 在同一事务读取持久 Draft、PM04 binding/完整客户端凭据及稳定统计身份；Core/target/API 来自同次持久 Document，初始允许未配置并由真实 compiler 报错。生产调用为 `PreviewService.CompilePreview → BuildNodeIR → CompileNode`；HTTP/app 装配已由 [#1286](https://github.com/wcyws/xui/pull/1286) 接通。C09-F08 是无凭据视图，不是该编译输入来源。
 
-Zcode: none(#291完整编译及最终输出尚未验收；#287本次仅补既有Reference ID证据，无新增ID)。
+两入站与七出站 builder 已在 `node.go` 实际调用，typed carrier 已由 PM06 C17-F02/F03 消费。WireGuard 的 `Interface/Workers` 继续保留中性字段，当前 pinned compiler 不输出二者；[精确边界及Reference](workers/c13-f08-build-wireguard-outbound-ir-939.md)。
+
+仍未闭合：真实 Profile 来源、Agent 同源 API 配置传写及完整 Push/Apply/运行确认。当前编译预览不保存 Draft、不产生节点应用成功。C11-F06、C12-F01–F06、C13-F01–F04 的未实现规划继续保留在本页 Function 索引与 catalog；没有实现不等于规划失效，本轮不启动开发。无 workaround。
+
+Zcode 协议见 [ZCODE_COLLABORATION](../../core/ZCODE_COLLABORATION.md)；自然调度/收口时 fresh 核验并向 Supervisor 回执，动态队列不保存在本页。[#291/#1265 已验收的 mirror 证据](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)仅为既有编译样例来源，不是待接任务或新产品交付。
+
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM05/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
+以下链接直达本领域全部任务技术说明；函数签名/字段、Reference 与固定提交验证保留在各自文档。原始用户表达只按全局对话索引追溯。
 
-以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
-
-  - [neutral-ir-foundation](workers/neutral-ir-foundation.md)
-
-- [C11-F04 BuildNodeIR 合同与验证](workers/C11-F04.md)
-- [C11-F07 MergeRawPatch 合同与验证](workers/C11-F07.md)
+- [C11-F04 BuildNodeIR](workers/C11-F04.md)
+- [C11-F07 — MergeRawPatch](workers/C11-F07.md)
+- [C12-F08 — ValidateInboundCombination](workers/c12-f08-validate-inbound-combination-860.md)
+- [C12-F09 — BuildVLESSInboundIR](workers/c12-f09-build-vless-inbound-ir-863.md)
+- [C12-F10 — BuildHysteria2InboundIR](workers/c12-f10-build-hysteria2-inbound-ir-866.md)
+- [C13-F05 — BuildFreedomOutboundIR](workers/c13-f05-build-freedom-outbound-ir-915.md)
+- [C13-F06 — BuildVLESSOutboundIR](workers/c13-f06-build-vless-outbound-ir-1016.md)
+- [C13-F07 — BuildHysteria2OutboundIR](workers/c13-f07-build-hysteria2-outbound-ir-933.md)
+- [C13-F08 — BuildWireGuardOutboundIR](workers/c13-f08-build-wireguard-outbound-ir-939.md)
+- [C13-F09 — BuildSocksOutboundIR](workers/c13-f09-build-socks-outbound-ir-942.md)
+- [C13-F10 — BuildHTTPOutboundIR](workers/c13-f10-build-http-outbound-ir-945.md)
+- [C13-F11 — BuildBlackholeOutboundIR](workers/c13-f11-build-blackhole-outbound-ir-920.md)
+- [C13-F12 — ValidateOutboundCombination](workers/c13-f12-validate-outbound-combination-910.md)
+- [PM05 inbound advanced-stream carrier correction](workers/inbound-advanced-stream-carrier-1071.md)
+- [C11 Neutral IR基础接口](workers/neutral-ir-foundation.md)
+- [PM05 shared outbound typed carrier correction](workers/outbound-typed-carrier-1087.md)
