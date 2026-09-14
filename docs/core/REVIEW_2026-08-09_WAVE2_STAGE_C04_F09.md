@@ -17,22 +17,18 @@ C01-F60 Repository.List
 - `CredentialView` 是已发布的唯一 public projection，精确只有 JSON `name/type/updated_at`；ID、username、ciphertext/secret、createdAt被明确排除。
 - `Repository.List` 的职责是返回 entity，并已保证 deterministic `ORDER BY id ASC`、non-nil empty slice、opaque bytes isolation、read-only及失败时无 partial rows；它不拥有 public projection。
 - `MaskCredential` 是现有无 error、无副作用的唯一 entity→view provider；既有 C04-F08 已真实采用相同 composition。
-- C04-F09 原 active callee只有 C01-F60，却要求输出 view。若不登记 C04-F05，Worker只能泄漏 entity、在 C04-F09复制 projection，或添加 fake/no-op调用。三者都违反 active contract或既有唯一 provider seam。
-
-因此这不是为了恢复计数而添加的边，而是实际可执行路径所必需。Reviewer介入理由是 **active catalog 与已合并 provider/consumer contract发生真实矛盾**，符合 Reviewer route 的跨 PM/interface conflict职责；不是日常实现审批。
+- C04-F09 的 active callee 必须包含 C01-F60 与 C04-F05，才能沿唯一 provider seam 将 persistence entities 投影为 public views；不能泄漏 entity、复制 projection 或添加 fake/no-op 调用。
 
 ## Frozen cross-boundary behavior
 
-Reviewer只冻结可观察的跨 provider/caller行为：
+跨 provider/caller 行为：
 
 1. C04-F09 调用 C01-F60读取 entities；不直接读 SQL，不拥有 DB、transaction、migration或 lifecycle。
 2. 对每一项精确消费现有 C04-F05 `MaskCredential` 语义，返回现有 `CredentialView`，保持 repository提供的顺序；不得 sort、filter、deduplicate、normalize或重新生成时间。
 3. 空列表保持成功的 non-nil empty view slice；repository失败保持 error与无 partial output语义，不 swallow、wrap成新不兼容错误或继续 projection。
 4. 整条 service路径read-only，无 secret decode/log/cache/HTTP/SSH side effect。
 5. 输出不得含 ID、username、EncryptedSecret/secret/ciphertext或CreatedAt，也不得通过 entity embedding、parallel DTO、map/custom marshaler或 debug metadata旁路携带。
-6. C02-F71、router与 process不是 C04-F09 Worker范围；完成 C04-F09不等于用户可见 REST闭环。
-
-PM02自主决定 constructor签名、窄 repository interface、internal helper、nil/typed-nil与context mechanics、测试文件/fixture/call-count组织及 RED/GREEN顺序。只要 observable behavior与上述边界相同，Reviewer不规定具体实现。
+6. C04-F09 仅承担 list service；HTTP adapter、router 与 process composition 分别由对应调用层负责。
 
 ## Fresh verification
 
@@ -42,4 +38,4 @@ PM02自主决定 constructor签名、窄 repository interface、internal helper�
 - `python3 docs/source/planning_v2.0/tools/audit_spec.py`：**22/22 checks passed**；source `call_edges.csv`保持 **641** rows。
 - 在 `docs/source/planning_v2.0` 执行 `sha256sum -c ../../catalog/source_planning_v2.0.sha256`：**23/23 entries OK**；`docs/source/` diff为空。
 - `go vet ./...` 与 `go test -count=1 ./...`：全仓通过。
-- PR [#96](https://github.com/wcyws/xui/pull/96) 已发布为 Ready；remediation head `c7f7c49e53ee239c3318d9b94be67864fa518771` 的 fresh metadata为 **OPEN/CLEAN/MERGEABLE/unmerged**，local HEAD、upstream与 GitHub `headRefOid`三者相等，worktree clean。其后的 terminal record commit只追加本段已执行证据与review chronology，不改变 catalog、scope或冻结合同；交接前再次外部核验最终 local=remote、clean与 PR metadata。
+- PR [#96](https://github.com/wcyws/xui/pull/96) remediation head `c7f7c49e53ee239c3318d9b94be67864fa518771` 的验证记录：local HEAD、upstream 与 GitHub `headRefOid` 三者相等，worktree clean。

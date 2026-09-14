@@ -16,7 +16,7 @@
 | 大量旧启动、账号、Session、Supervisor合并指令混在“当前状态” | PM00/01/02/03/06/08等原README的当前状态与任务正文 | README清除冗余流水，保留有效能力摘要；本agent负责的25任务删除过时治理文字，21份保留短技术说明、4份直接删除 |
 | 部署职责仍以双Slot管理为目标 | PM07原README:11/37、PM08原README:10/37 | PM07中心显式Push，PM08单运行配置检查/应用/结果；Bundle唯一owner仍PM07；新版ID/数量随catalog同步 |
 | 用户额度未落实跨节点账本owner | PM10原README:29/40等，PM04缺跨节点B交接 | PM10独占中心B账本、节点A/本地贡献与限制执行；PM04只供身份/关联，PM09只搬运观察；明确离线继续、恢复补账去重与限制同步 |
-| 中心启动/HTTPS仍被旧blocker阻塞 | PM09原README:204、PM12原README:112 | current解除已解决的command/config及Controller HTTPS来源blocker；保留真实provider、reset离线边界和SSH host-key待决 |
+| 中心启动/HTTPS仍被旧blocker阻塞 | PM09原README:204、PM12原README:112 | current解除已解决的command/config及Controller HTTPS来源blocker；保留真实provider记录 |
 | 纯leaf被旧文字包装成派遣或完整主链 | N04/N05/Bundle任务的旧Current/Ready状态 | 保留精确API与最小证据，明确哪些caller/应用/计数链尚未由leaf完成证明，不保留旧启动/等待命令 |
 | Web说明在docs外、任务stream表述过度且报告链接失效 | 原web/README.md:70-71/88 | 正文迁PM16/WEB.md；production仅Dashboard真实REST，watchTask仍unavailable；修复证据链接，web/README只留导航 |
 | 任务文档本地相对链接错误 | PM02/workers/c01-f61-fk-conflict-145.md的SQLite review引用 | ../../core修为../../../core；仅修导航，不改业务事实 |

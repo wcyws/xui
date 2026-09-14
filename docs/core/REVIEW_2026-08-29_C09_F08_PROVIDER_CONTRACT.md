@@ -1,12 +1,7 @@
 # C09-F08 Node Client provider contract Review
 
-> **Historical Review evidence; not current.** Task-era status, blocker, ownership, next-step and dispatch instructions below are inactive. Confirm retained contract evidence against current canonical, active catalog and code.
-
 - 日期：2026-08-29
-- Reviewer Session：`01a04d50-7b6c-7282-8edc-135b4187e63b`
 - Fresh baseline：`origin/main@4665242bc73f065f928189a7d0e41e99ebf14ce0`
-- 范围：只收敛 C09-F08 前的 PM04 Global Client/binding read provider 与 C23-F09 consumer edge；不实现
-  产品代码，不审批普通产品 PR，不解锁 compiler maps、C23-F09 或 N05-F01。
 
 ## 结论
 
@@ -24,9 +19,6 @@ C01-F12 ClientRepo.Get
   → C09-F08 ListNodeClients
   → C23-F09 BuildTrafficPolicyBundle
 ```
-
-下一条可直接派发的单 Function 是 **C01-F12**。C01-F12 合入前不得启动 C09-F08；C09-F08 合入也只解除
-PM04 client identity provider 这一项，不解除 compiler-applied identity/tag maps、C23-F09→N08-F04 或 N05-F01。
 
 ## C09-F08 frozen provider/DTO contract
 
@@ -87,21 +79,10 @@ C09-F08 不再增加重复校验、fallback 或另一套 identity 规则。
 
 ## 跨 PM 边界
 
-- PM04：保持 C01-F18/`NodeClientBinding` 冻结；先交付 C01-F12，再以单 Function Worker 交付 C09-F08。
-- PM10/C23-F09：只消费 `[]NodeClientView` 生成 `ClientTrafficIdentity{client_id,
-  xray_user_stat_identity}`；不得读取 PM04 DB、display/credential 或猜 identity。C23-F09 继续等待独立的
-  compiler-applied inbound/outbound/user identity/tag provider。
-- N05-F01：仍只消费 node-local N03-F24 policy，不直接依赖 PM04。只有 C09-F08、compiler maps、C23-F09
-  构建与 N08-F04→N03-F23/N03-F24 真实 apply/read 全链闭合后，才可重新核验是否解锁。
+- PM10/C23-F09 只消费 `[]NodeClientView` 生成 `ClientTrafficIdentity{client_id, xray_user_stat_identity}`；不读取 PM04 DB、display/credential 或猜 identity，并消费独立的 compiler-applied inbound/outbound/user identity/tag provider。
+- N05-F01 只消费 node-local N03-F24 policy，不直接依赖 PM04。
 
 ## Fresh evidence
 
-- Git/Role：Reviewer assigned worktree `/root/.codex/worktrees/05a6/xui`，root 自有 HOME/Codex HOME、full
-  access；Reviewer 与源 Supervisor 均为独立 Active Session；共享 `/work/xui` 只读核验为落后且 dirty。
-- GitHub：#830 OPEN；C01-F18 #838 CLOSED；产品 PR #840 MERGED，merge/current
-  `4665242bc73f065f928189a7d0e41e99ebf14ce0`。
-- code：`GlobalClient` 独立持有 stable ID、display、credentials 与 `XrayUserStatIdentity`；现有 clients store
-  只有 C01-F11 Create、C01-F16 UpsertBinding、C01-F18 ListBindingsByNode，没有 GlobalClient Get/List read
-  实现。focused clients/migration/app tests 在 baseline 通过。
-- catalog：C01-F12 已登记为唯一 `client_id → GlobalClient` repository Function；本 Review 只补齐
-  `C09-F08 → C01-F12` 与对应 ownership metadata，保持 543 Functions / 1602 points 不变。
+- C01-F18 产品 PR #840 的 merge 为 `4665242bc73f065f928189a7d0e41e99ebf14ce0`；该基线 focused clients/migration/app tests 通过。
+- `GlobalClient` 独立持有 stable ID、display、credentials 与 `XrayUserStatIdentity`；C01-F12 为 `client_id → GlobalClient` repository Function。

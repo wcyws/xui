@@ -1,17 +1,8 @@
-# Wave 2 下一切片复核：C01-F58 CredentialRepo.Get（2026-08-09）
+# 技术合同：C01-F58 CredentialRepo.Get（2026-08-09）
 
-## 结论
-
-从指定代码基线 `25e40547e0625fd7366967da74ed96823376bee5`（`origin/main` 随后仅增加 Active Reviewer 状态提交 `2fb5f14810e96244ad86f3bf8b7c621e37da0c10`）唯一启动 **PM02 `C01-F58 CredentialRepo.Get(ctx, credentialID)`**。
-
-这是既有 2-point repository Function。它复用已经合并的 `credentials.SSHCredential`、version 2001 `ssh_credentials` schema、`Repository`、C01-F57 Create 和 C00-F03 app migration composition，以最小只读 seam 让三个真实 consumer 能在后续继续：C04-F02 UpdateCredential、C04-F04 ResolveAuth、C04-F08 GetCredential。
-
-
-## 唯一 Function、owner 与冻结 API
+## 冻结 API
 
 - Function：`C01-F58 CredentialRepo.Get(ctx, credentialID)`，既有 2 points。
-- PM/interface owner：**PM02**；implementation owner：**Worker**；active Worker unit只有 `C01-F58`。
-- 路径：复用 `internal/controller/store/credentials/repository.go`（可按清晰性拆同包文件）和 focused tests；不改 entity/schema/codec/core/app。
 - 冻结 public seam：
 
 ```go
@@ -57,34 +48,14 @@ type AuthMaterial struct {
 }
 ```
 
-后续 C04-F04 必须采用当前 `credentials.AuthMaterial` 作为 public output：读取 C01-F58 entity，调用现有 SecretCodec.Decode，并依据 `CredentialKind` 恰好填充 Password或PrivateKey之一。它不把 ciphertext、repository或persistence metadata带到 PM03，也不在 PM02 import SSH library或构造 transport-native signer。PM03 C05-F01在 transport-owned边界把 `AuthMaterial` 转为库原生 password/key signer。
-
-这是对原始抽象名称的当前架构实现解释，不改变 Function ID、points、active calls或 ownership，**不需要再开一个 Reviewer纠偏**。若实现时发现 PM03 library必须改变字段/所有权或 `AuthMaterial` 无法表达 P0 password/private-key auth，PM02停止 C04-F04并把具体 incompatibility上报 Supervisor，再由新 Reviewer处理；不得静默改回跨 PM signer type。
-
-本段只冻结后续消费方向；本 C01-F58 Worker禁止实现 ResolveAuth、调用 Decode或返回 AuthMaterial。
-
-## 允许与禁止路径
-
-允许产品路径：
-
-- `internal/controller/store/credentials/**`，只实现 C01-F58及 focused/integration tests；
-- PM02 Worker note与 `docs/pm/PM02/README.md` 状态，由后续 PM/Worker维护。
-
-禁止：
-
-- 修改 `internal/controller/credentials` entity/codec/AuthMaterial、`migrations/controller/credentials`、PM00 core/app、`cmd/xpanel-controller`或 `go.mod/go.sum`；
-- Node、SSH、Client、Draft、Xray、Slot、Bundle、HTTP paths；
-- C01-F59..F61、C04-F01/F02/F04/F05/F08/F09、C01-F06..F10；
-- SQL seed/fake repository、in-memory map、decrypt/mask/signer、transaction、write/cache、第二套 DB/migration lifecycle或通用 abstraction。
+C04-F04 使用 `credentials.AuthMaterial` 作为 public output：读取 C01-F58 entity，调用 SecretCodec.Decode，并依据 `CredentialKind` 恰好填充 Password 或 PrivateKey 之一。它不把 ciphertext、repository 或 persistence metadata 带到 PM03，也不在 PM02 import SSH library 或构造 transport-native signer。PM03 C05-F01 在 transport-owned 边界将 `AuthMaterial` 转为库原生 password/key signer。
 
 ## Acceptance
 
-1. TDD RED证明 `Repository.Get` 不存在；GREEN只在现有 store credentials包实现上述 public seam。
-2. 真实 success integration执行 `OpenControllerDB -> RunControllerMigrations -> SecretCodec.Encode -> core.NewTransactor -> C01-F57 Create -> close/reopen -> NewRepository(reopened, nil) -> C01-F58 Get`。不得 raw INSERT/seed/fake Create；返回七字段与 committed entity一致，timestamps解析为相同 UTC instants。
-3. Get在 nil TxRunner下成功；前后 metadata、schema、row count/内容 exact snapshots保持不变，这是 no-write权威证据。若增加 SQLite `query_only` 辅助测试，必须固定单物理连接；instrumented runner若存在保持零调用，证明 no tx。
-4. 输入 ID exact查询且不修改；空、全空白、首尾空白在 query前返回 invalid。missing ID返回 CodeNotFound并 `errors.Is(sql.ErrNoRows)`；不得先查再分类。
-5. 返回 ciphertext bytes不与任何可观察的内部/前次返回共享：修改第一次返回 bytes后，第二次 Get与重开 DB仍返回原 ciphertext；Get不解密、不验证codec、不泄漏材料。
-6. valid RFC3339Nano timestamps被解析并返回 UTC；test-only在真实 Create后破坏单个 timestamp列时精确返回对应 parse phase、保留 cause、zero entity，且 Get本身无写。不得用 SQL seed建立成功路径。
-7. pre-cancel、nil context、nil/typed-nil DB、closed DB与 query/scan failure按本文分类；底层 cause保持 `errors.Is/errors.As`可见，失败均返回 zero entity。
-8. error/log断言不包含 ciphertext、plaintext、codec key、name、username或完整 entity，structured Context/log不主动加入 timestamp原文；parse failure仍保留可 `errors.As` 的 `*time.ParseError`及其标准文本，不扩张成 sanitize/security framework。
-10. PM/PR交接明确只完成 C01-F58。C04-F04 ResolveAuth、C04-F02/F08、C04-F01、Node endpoint/repository、SSH、真实 Controller entrypoint和用户可见 REST仍未完成。
+1. 真实 success integration执行 `OpenControllerDB -> RunControllerMigrations -> SecretCodec.Encode -> core.NewTransactor -> C01-F57 Create -> close/reopen -> NewRepository(reopened, nil) -> C01-F58 Get`。不得 raw INSERT/seed/fake Create；返回七字段与 committed entity一致，timestamps解析为相同 UTC instants。
+2. Get在 nil TxRunner下成功；前后 metadata、schema、row count/内容 exact snapshots保持不变，这是 no-write权威证据。若增加 SQLite `query_only` 辅助测试，必须固定单物理连接；instrumented runner若存在保持零调用，证明 no tx。
+3. 输入 ID exact查询且不修改；空、全空白、首尾空白在 query前返回 invalid。missing ID返回 CodeNotFound并 `errors.Is(sql.ErrNoRows)`；不得先查再分类。
+4. 返回 ciphertext bytes不与任何可观察的内部/前次返回共享：修改第一次返回 bytes后，第二次 Get与重开 DB仍返回原 ciphertext；Get不解密、不验证codec、不泄漏材料。
+5. valid RFC3339Nano timestamps被解析并返回 UTC；test-only在真实 Create后破坏单个 timestamp列时精确返回对应 parse phase、保留 cause、zero entity，且 Get本身无写。不得用 SQL seed建立成功路径。
+6. pre-cancel、nil context、nil/typed-nil DB、closed DB与 query/scan failure按本文分类；底层 cause保持 `errors.Is/errors.As`可见，失败均返回 zero entity。
+7. error/log断言不包含 ciphertext、plaintext、codec key、name、username或完整 entity，structured Context/log不主动加入 timestamp原文；parse failure仍保留可 `errors.As` 的 `*time.ParseError`及其标准文本，不扩张成 sanitize/security framework。
