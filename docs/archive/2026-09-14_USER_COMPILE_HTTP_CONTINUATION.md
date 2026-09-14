@@ -30,3 +30,9 @@ Supervisor仅允许全局STATUS/ARCHITECTURE、本轮交接、USER_REQUIREMENTS/
 创建前最终fresh补充：文档#1283 MERGED/#1281 CLOSED，origin/main=e8fd55a93c347eea84eb4121c9e047e937a2e1fc，final/merge全树0d8e032fa7b3933150e47323d7d95b1befd02183；唯一文档分支local/remote已无，前任assigned a53d clean detached。最终持久回执 https://github.com/wcyws/xui/issues/1281#issuecomment-5655706994 已回读。创建成功后前任停止履职，仅核验你materialize；你完成fresh接管后短确认并归档前任，随后持续推进，不等回复。</input>
 </codex_delegation>
 ```
+
+## 本轮收尾与手动交接要求
+
+```text
+继续, 本次尽快收尾(不中断), 给我提示词 我手动交接
+```
