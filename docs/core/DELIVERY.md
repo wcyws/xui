@@ -54,10 +54,7 @@ Supervisor（长期、轻量、面向用户）
   只读 Reviewer 不因角色名称被要求另建工作树。各 Role 不得自行换到他人目录或另建 worktree 替代 assigned cwd。
 - 启动提示只写“实际分配 cwd”，不得预写未分配的目录或把前任的隔离方式变成继任硬条件。目录/状态与
   提示不一致时先查本节、实际任务元数据及用户最新要求；已有规则能解决的环境差异由对应 Role 自行处理。
-- 目录使用权不授权覆盖已有成果。保全共享 `/work/xui` 的 HEAD、index、dirty 内容和明确指定资源，禁止
-  reset/clean/checkout/merge/rebase 覆盖它们或把共享目录切到自己的产品分支；fetch、读取最新 ref、GitHub
-  协调及不覆盖保全内容的文档交付可以继续。旧共享 checkout 不代表最新 main；按同一 fresh ref 沿唯一启动链
-  读取 current。文档交付方式按 GITHUB，不把保全扩大为停止全部 Supervisor 工作。
+- 目录使用权不授权覆盖他人未提交成果。共享 main 在自然收口时应与 origin/main 同步；更新前核对活动Role、工作树和本地提交，干净且可快进时直接更新。存在未交付修改时先查归属并保全或集成，不盲目reset/clean。用户已授权的旧文档覆盖同步可执行，不将一次历史保全变成永久冻结checkout。仍明确指定的worktree/ref/证据包保留至其解除条件满足。
 - 所有 Role 在各自 Linux Docker/隔离开发容器内必须具备 root 级系统操作能力，同时保留当前 Linux 用户
   自己的 HOME、Codex HOME、配置、认证和 token。这里约束的是权限能力，不把 Supervisor/Reviewer/PM/
   Worker 映射到特定 Linux 用户名，也不要求有效 UID 必须为 `root`；当前用户通过完全访问、sudo 等方式

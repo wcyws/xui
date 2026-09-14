@@ -30,7 +30,7 @@ docs/catalog/README.md,current,本轮撰写或修订；待集成复核,docs/core
 docs/core/ARCHITECTURE.md,current,全文审查及修订/清理,docs/core/REVIEW_2026-09-12_CORE_DOCS.md
 docs/core/CONFIG_FIELDS.md,current,本轮撰写并集成核对；字段/职责迁自已读有效合同或本轮明确裁决,docs/core/REVIEW_2026-09-12_OVERALL.md
 docs/core/DELIVERY.md,current,全文审查及修订/清理,docs/core/REVIEW_2026-09-12_ROLE_GOVERNANCE.md
-docs/core/DOCUMENT_HANDOFF.md,current,本轮撰写并集成核对；字段/职责迁自已读有效合同或本轮明确裁决,docs/core/REVIEW_2026-09-12_OVERALL.md
+docs/core/DOCUMENT_HANDOFF.md,removed,本轮撰写并集成核对；字段/职责迁自已读有效合同或本轮明确裁决,docs/core/REVIEW_2026-09-12_OVERALL.md
 docs/core/GITHUB.md,current,全文审查及修订/清理,docs/core/REVIEW_2026-09-12_ROLE_GOVERNANCE.md
 docs/core/PRODUCT.md,current,全文审查及修订/清理,docs/core/REVIEW_2026-09-12_CORE_DOCS.md
 docs/core/READINESS.md,removed,已删除失效/过时/冗余内容；有效细节迁入current，不保留旧执行指令,docs/core/REVIEW_2026-09-12_OVERALL.md

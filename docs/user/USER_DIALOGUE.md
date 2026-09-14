@@ -9,7 +9,9 @@
 
 ## 专题入口
 
-- **2026-09-14 Supervisor 上下文故障接替**：用户指定新 Supervisor 接管并熟读文档；原文见 archive 同日专题。
+- **2026-09-14 文档清理与本地远端同步**：直接删除失效内容，覆盖同步旧本地文档，派对应Role完成下游整理；原文见 archive 同日专题。
+
+- **2026-09-14 Supervisor 上下文故障接替**：用户两次指定新 Supervisor 接管并熟读文档，后一次继续未完成的文档清理；原文见 archive 同日专题。
 
 - **2026-09-14 Supervisor 目录与职责纠正**：用户指出 Supervisor 不承担产品合并，要求核对 worktree 条件，仔细检查相关隐藏歧义并开始工作；随后授权Worker的Luna max不可用时改用Terra max，无需重复询问。原文见 archive 同日专题。
 

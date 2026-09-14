@@ -8,7 +8,7 @@
 
 仅实际assigned树工作，不手工另建替代树、不操作共享/work/xui或其他Role树。Worker允许产品仅internal/controller/httpapi/drafts/**、文档仅本task；PM整理README/catalog。不得修改domain/store/common/router/app/其他领域或go.mod/migrations，不删除业务代码。普通技术先实读Reference再自主择优；关键业务选择、路径冲突、未授权业务删除沿Worker→PM17→Supervisor。
 
-每阶段及收口直接整理本task current/实现/验证，保留有效合同和证据，不只追加顶部；超权限的领域/全局索引与历史迁移给PM精确位置。必要历史仅docs/core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_PATCH.md接口证据及PM17 c10-f02-patch-draft.md，不恢复旧Role。#1253 comment5653647172只在触及旧stack时精确读；共享/work/xui、c002 ref/归档、/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*全部保全。Worker不读取、管理或等待Zcode。
+每阶段及收口直接整理本task current/实现/验证，保留有效合同和证据，不只追加顶部；超权限的领域/全局索引与历史迁移给PM精确位置。接口证据见 [C10-F02](c10-f02-patch-draft.md) 与 [PM独立验收](https://github.com/wcyws/xui/pull/1274#issuecomment-5654761002)，不恢复旧Role。#1253 comment5653647172只在触及旧stack时精确读；共享/work/xui、c002 ref/归档、/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*全部保全。Worker不读取、管理或等待Zcode。
 
 ## 冻结实现合同
 

@@ -1136,7 +1136,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
+| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
@@ -1534,11 +1534,11 @@
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | transport / 3 |
 | Responsibility | Return client. |
-| Input | client_id |
+| Input | r.PathValue("id")与原context；无请求body |
 | Output | GlobalClient |
 | Caller / actor | C02-F01 |
-| Calls | C02-F02;C02-F03;C09-F11 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Calls | C02-F03;C09-F11 |
+| State / side effect | 只调用C09-F11一次，完整GlobalClient经common envelope返回；不调用DecodeJSON，不构造持久依赖。 |
 | Result / debug | API_CLIENT_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3229,13 +3229,13 @@
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 生成或接受 VLESS UUID、HY2 auth。 |
-| Input | name/协议身份字段 |
+| Responsibility | 原样转交一次C01-F11，返回完整持久对象，不生成身份。 |
+| Input | caller显式GlobalClient：ID/Name/Email/VLESSUUID/HY2Auth/XrayUserStatIdentity |
 | Output | GlobalClient |
-| Caller / actor | C02-F26;C20-F03 |
+| Caller / actor | C02-F26 |
 | Calls | C01-F11 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 身份唯一性检查 |
+| Result / debug | provider错误原样返回，失败零GlobalClient；唯一冲突由repository负责。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -4448,7 +4448,7 @@
 | Responsibility | 生成 outbound mux。 |
 | Input | Mux/XUDP config |
 | Output | JSON object |
-| Caller / actor | C17-F02;C17-F03 |
+| Caller / actor | C17-F03 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | XUDP 策略按版本能力 |
@@ -4494,10 +4494,10 @@
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
 | Responsibility | 逐入站按 ClientIR.ID 精确连接显式持久统计身份，复用 typed renderer，在同次编译中产生 JSON 与实际身份/成员映射；保留调用方输入和展示 label。 |
-| Input | typed InboundIR 列表；ClientStatIdentity{ClientID, XrayUserStatIdentity}，由调用方从同次冻结 C09-F08 view 投影；不读取 DB、不从 label/UUID 生成身份。 |
+| Input | typed InboundIR 列表；ClientStatIdentity{ClientID, XrayUserStatIdentity}，由调用方从同次冻结完整 PM04 记录投影；生产 PM17 CompilePreview 在同一事务读 Document、bindings、完整凭据与统计身份，C09-F08 仅为独立无凭据视图；Compiler 不读取 DB、不从 label/UUID 生成身份。 |
 | Output | CompiledInbounds{JSON, ClientIdentities, InboundBindings}；JSON 为 []map[string]any，client 映射为 ClientID/CoreEmail 且去重，binding 为 InboundID/Tag/实际 Core Protocol/ClientIDs，均按实际编译顺序。 |
 | Caller / actor | C17-F01 |
-| Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
+| Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08 |
 | State / side effect | 只变换传入值/生成产物，不直接落 DB 或 SSH；产物不证明节点 applied，持久化由调用方领域负责。 |
 | Result / debug | 错误包含 inbound_id；缺所需身份/tag、矛盾映射或 renderer 失败均返回零产物，不 fallback/生成/静默跳过。跨入站同 client 使用身份原值；case-fold 冲突只限制同一 VLESS 入站实际用户。 |
 | Minimal verification | 真实 PM04 repository/view → typed inbound → 本次产物；跨入站身份一致、label 独立、输入不变、失败零产物；VLESS/HY2 官方 26.7.28 配置检查，返回 CoreEmail/Tag 驱动 N06-F06→N04-F08 后目标新认证失效而控制用户/未选入站保持。 |
@@ -4861,7 +4861,7 @@
 |---|---|
 | Owner | PM11 / Encrypted Relay & Repository |
 | Kind / points | service / 3 |
-| Responsibility | 创建 service client、落地入站、源出站并绑定。 |
+| Responsibility | 生成内部 relay credential、落地入站、源出站并绑定。 |
 | Input | source/landing/source inbounds/mode |
 | Output | RelayLink |
 | Caller / actor | C02-F42 |
@@ -4893,11 +4893,11 @@
 |---|---|
 | Owner | PM11 / Encrypted Relay & Repository |
 | Kind / points | service / 3 |
-| Responsibility | 生成专用 UUID/Auth。 |
+| Responsibility | 生成 RelayLink 专用内部协议凭据；当前 P0 为 VLESS UUID，不创建普通 GlobalClient。 |
 | Input | 模式 |
-| Output | Global/managed credential |
+| Output | RelayLink 内部协议凭据 |
 | Caller / actor | C20-F01 |
-| Calls | C09-F01 |
+| Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | managed service identity与普通用户分开，不消耗普通用户B。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -4915,7 +4915,7 @@
 | Caller / actor | C20-F01 |
 | Calls | C12-F01;C10-F02 |
 | State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 默认只允许 service client |
+| Result / debug | 默认只接受该 RelayLink 的内部 service identity |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
