@@ -6,6 +6,8 @@ handler 用 json.Unmarshal 解码完整 CommandRequest，不重复版本验证�
 
 共享 DTO 的 core-neutral 更名见 [N01-F02](n01-f02-load-agent-config.md)；N02-F03 在最终失败 envelope 中忽略 partial bytes。
 
+目标与实现差距：[API 目标](../../../catalog/API_COMMANDS.md#node-commands) 要求组件 unhealthy 随已知字段成功返回；当前 `HealthService.AgentHealth` 对 probe error 返回 partial + error，adapter 透传 error，`HandleCommand` 随即丢弃 partial bytes。该目标尚未闭合，不能把现有错误链当作目标合同；已交 Supervisor 记录，本轮仅修文档。
+
 验证来源：实现 `df93c5d0cbb7930c2258c82806fa34916e505280`，accepted head `c114b28ba163aead269c6da0c4f415cab7ce1bec`。真实 N01 provider→N02 adapter boundary 及成功/partial/malformed/exact-once 测试通过；affected tests、race、vet 和当次全量测试通过。
 
 交付来源：[PR #678](https://github.com/wcyws/xui/pull/678)。
