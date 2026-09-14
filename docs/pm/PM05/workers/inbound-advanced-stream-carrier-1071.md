@@ -3,7 +3,7 @@
 ## Final contract
 
 - C12-F09 `BuildVLESSInboundIR` 与 C12-F10 `BuildHysteria2InboundIR` 共用的 `ResolvedInbound` / `InboundIR` 增加 exact typed `advanced.SockoptConfig`、`advanced.FinalMaskConfig`、`advanced.XMUXConfig`。
-- 输入由未来 C11-F04 caller 供应；两个 builder 原样深拷贝 mutable slices/pointers，不解析 source、不查存储、不设默认、不推导值。
+- 输入由已实现的 C11-F04 caller 供应；两个 builder 原样深拷贝 mutable slices/pointers，不解析 source、不查存储、不设默认、不推导值。
 - 现有 protocol/transport/security/client validation、错误、determinism、input-preserving 与 invalid-input zero-output 保持不变。
 
 ## Implementation and verification
@@ -19,5 +19,5 @@
 
 ## Downstream and residuals
 
-- 该 provider seam 可供 PM06/C17-F02 调用 C16-F03 `RenderSockopt`、C16-F06 `RenderFinalMask`、C16-F08 `RenderXMUX`；本任务未实现 C11-F04 或 C17-F02。
+- 该 provider seam 已供 PM06/C17-F02 调用 C16-F03 `RenderSockopt`、C16-F06 `RenderFinalMask`、C16-F08 `RenderXMUX`；C11-F04 与 C17-F02 均已有独立实现。
 - 明确遗留/技术债：无。

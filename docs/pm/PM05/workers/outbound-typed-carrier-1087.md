@@ -12,7 +12,7 @@
 
 ## Evidence
 
-- Data flow: caller/future C11-F04 → `ResolvedOutbound` typed carriers → C13-F05–F11 builder → typed `OutboundIR` → PM06/C17-F03 renderer after downstream integration.
+- Data flow: C11-F04 → `ResolvedOutbound` typed carriers → C13-F05–F11 builder → typed `OutboundIR` → PM06/C17-F03 renderer（已接入）.
 - Changed product paths are limited to `internal/xraymodel/outbound/**`; no compiler, transport, security, advanced, core/catalog, C11-F04, deployment, HTTP/UI, dependency, or PM06 files changed.
 - PM fixed-head review found and corrected neutral-carrier serialization loss. Fresh Standards review has no hard code finding; explicit per-builder mapping is retained as the smallest clear implementation. Fresh Spec review has no finding.
 - PASS: `go test -count=1 ./internal/xraymodel/outbound/...`.
@@ -21,4 +21,4 @@
 - Focused tests cover all seven builders, exact carrier propagation, neutral serialization, deep-copy/no-alias and nil/empty behavior, missing encryption, stable no-leak error context, and existing P0 VLESS behavior.
 - No business code, fallback, alternate flow, degradation behavior, or historical compatibility was deleted. No authorized unfinished debt remains in this provider correction.
 
-Downstream PM06 remains responsible for rebasing and consuming this accepted provider in C17-F03 and for independently proving the real compiler/final output.
+PM06 C17-F03 已通过 PR #1086 消费该 provider；C17-F01 已进一步组合最终输出，详见 [PM06](../../PM06/README.md)。
