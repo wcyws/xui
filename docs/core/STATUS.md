@@ -4,13 +4,15 @@
 
 ## 本次工作
 
+用户最新优先关注全局组织架构、项目框架、Role职责、用户要求与文档规则。当前先安排该范围的最终一致性复核，领域待办保留串行推进；不能把领域阅读数或历史报告视为这部分本次最终结论。
+
 第二轮文档修复未完成：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。PM05 [#1309](https://github.com/wcyws/xui/pull/1309)、PM17 [#1308](https://github.com/wcyws/xui/pull/1308)、PM01 [#1312](https://github.com/wcyws/xui/pull/1312)已合并，分别全文复查原17、10、24份领域文档。实际范围见[PM05](../pm/PM05/DOCUMENT_REVIEW_1305.md)、[PM17](../pm/PM17/DOCUMENT_REVIEW.md)、[PM01](../pm/PM01/DOC_REVIEW_1311.md)。三PM已返回最终证据并归档，干净工作区回收；PM01最终回执后再次402不改变已核验交付终态。保全资源未动。
 
 跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)已由原任务恢复，交付[#1313](https://github.com/wcyws/xui/pull/1313)：14份README通用Reference段、10个函数条目、四处生产装配与正反向调用关系，253个本地链接/锚点通过；实际阅读范围见[报告](REVIEW_2026-09-14_ROUND2.md)。原干净工作区已回收；原Reviewer已复用到共享工作区，继续同一文档复核。
 
 PM00 [#1310](https://github.com/wcyws/xui/issues/1310)已由原任务恢复并交付[#1314](https://github.com/wcyws/xui/pull/1314)，39份原文全文复查、34份修订及[逐文件报告](../pm/PM00/DOCUMENT_REVIEW_1310.md)，90个本地链接/锚点与针对性验证通过。任务已归档、干净工作区回收。共享catalog三项配置字段、RegisterHandler返回值和Task List调用边已由Reviewer补入总PR；又删除Kernel GET的DecodeJSON假边。
 
-用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06已补齐WireGuard neutral与renderer边界及三处旧指令；[报告](../pm/PM06/DOCUMENT_REPAIR_1303.md)记录README与13份task复读，另18份未重读。PM07已全文复核全部三份原文并整理tracking #7；[报告](../pm/PM07/DOCUMENT_REVIEW_1303.md)保留真实Apply缺口。两者已提交总PR，尚未随总PR合并。PM09已全文核对并修订全部7份原文、同步tracking #805，已提交本PR；[报告](../pm/PM09/DOCUMENT_REPAIR_1303.md)保留polling/采集/Agent真实缺口。Xboard报告过期提问及PM00三项catalog发现已修入总PR。Reviewer续批已完成PM02/03/04/08/09/10/11–16既定113份全文（末批40份），无剩余未读；不包含全部源码或其他独立批次。PM12/13/14入口已修，PM04过期catalog待办和PM13旧consumer/只读UI状态亦已由原PM修订。PM02 host-key确认、CredentialView目标与实现差距、过时consumer，以及PM03自下载/Agent/consumer文档仍待领域owner处理；位置见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)，已解决的PM09/PM04/PM13表项已同步清除；新发现PM08旧consumer/Apply上层、PM10旧计量/策略/身份状态、PM16旧REST/合并状态仍待owner串行修正。
+用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，原Reviewer与PM00已交付，继续已知领域补漏；不创建重复Role/Issue/branch/PR。PM06已补齐WireGuard neutral与renderer边界及三处旧指令；[报告](../pm/PM06/DOCUMENT_REPAIR_1303.md)记录README与13份task复读，另18份未重读。PM07已全文复核全部三份原文并整理tracking #7；[报告](../pm/PM07/DOCUMENT_REVIEW_1303.md)保留真实Apply缺口。两者已提交总PR，尚未随总PR合并。PM09已全文核对并修订全部7份原文、同步tracking #805，已提交本PR；[报告](../pm/PM09/DOCUMENT_REPAIR_1303.md)保留polling/采集/Agent真实缺口。Xboard报告过期提问及PM00三项catalog发现已修入总PR。Reviewer续批已完成PM02/03/04/08/09/10/11–16既定113份全文（末批40份），无剩余未读；不包含全部源码或其他独立批次。PM12/13/14入口已修，PM04过期catalog待办和PM13旧consumer/只读UI状态亦已由原PM修订。PM02指定host-key目标/实现差距、CredentialView与consumer文档已修，见[报告](../pm/PM02/DOCUMENT_REPAIR_1303.md)，共享catalog两项残留交Reviewer；PM03自下载/Agent/consumer文档仍待领域owner处理；位置见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)，已解决的PM09/PM04/PM13表项已同步清除；新发现PM08旧consumer/Apply上层、PM10旧计量/策略/身份状态、PM16旧REST/合并状态仍待owner串行修正。
 
 Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 
