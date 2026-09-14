@@ -88,7 +88,7 @@
 
 ## 本轮交付
 
-C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始化与 F08 边界证据。C02-F17 由 PR #1294 合并；PM 当前验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f3`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。验证命令 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/httpapi/drafts -run '^TestHandleGetDraft'`：3项匹配测试全部 PASS（ReturnsProviderView、MapsProviderError、PreservesProviderAndWriterCauses），以及 `git diff --check`；测试为最小注入依赖，未做生产SQLite集成。adapter 不新增副作用，F01 缺行初始化且 F08 失败保留初始化。Worker 已自然完成归档，分支已合并删除；PM00 后续负责 router 装配。
+C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始化与 F08 边界证据。 C10-F06/F20 已由 PM00 #1286 实际装配，保留其验收链接与证据。C02-F17 由 PR #1294 合并；PM 当前验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f3`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。验证命令 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/httpapi/drafts -run '^TestHandleGetDraft'`：3项匹配测试全部 PASS（ReturnsProviderView、MapsProviderError、PreservesProviderAndWriterCauses），以及 `git diff --check`；测试为最小注入依赖，未做生产SQLite集成。adapter 不新增副作用，F01 缺行初始化且 F08 失败保留初始化。Worker 已自然完成归档，分支已合并删除；PM00 后续负责 router 装配。
 
 ## 完成定义
 
@@ -110,7 +110,7 @@ C10-F01 已由 #1290 合并并由 F17 消费，保留其 DraftView、F21 初始�
 
 ## 当前状态
 
-C02-F17 已合并于 PR #1294，PM 验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f3`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。Worker `01a09eb0` 在 Luna 403 与 Terra relay 断流后于同一任务恢复，最终自然完成并归档；任务分支已合并删除。验收命令及结果见下方“本轮交付”。
+C02-F17 已合并于 PR #1294，PM 验收 HEAD `3f220d107a1f5802f92f23fc9111153605645b6f3`，adapter tree `8b7f97d1a8a894e22153bbab7fc5d51734840aa9`。Worker `01a09eb0` 在 Luna 403 与 Terra relay 断流后于同一任务恢复，最终自然完成并归档；任务分支已合并删除。验收命令及结果见上方[本轮交付](#本轮交付)。
 
 F20 [PM独立验收](https://github.com/wcyws/xui/pull/1284#issuecomment-5655362586) fixed `5a0dcb23bf1885ebb86830d44b64fe749cefd8a4`：assigned f96d fresh运行7项TestHandleCompileDraft*、gofmt/diff-check PASS。真实HTTP→F06→生产migration/SQLite/PM04→BuildNodeIR/CompileNode，最终JSON与config等价、真实UUID及Trace精确指针、成功和失败持久不变/reopen、缺Draft零插入、缺Profile真实失败均证明。Worker final与验收adapter树同为 `2c42acb624d4570a015ded961e2a38cd1bcf0233`；final与验收差异仅task文档，无产品变化。日志 `/tmp/xui-pm17-f20-evidence/pm-tests.log`。两产品文件compile.go/compile_test.go；domain drafts/store/既有PATCH/common/router/app/migration不变。
 
