@@ -1,9 +1,9 @@
 ## Scope
 
-- PM:
-- Function ID(s):
-- Worker issue:
-- PM tracking issue:
+- Role:
+- Task / document Issue:
+- PM / Function IDs (product tasks):
+- Worker issue / PM tracking (product tasks):
 
 ## What changed and why
 

@@ -41,7 +41,7 @@ HOME、配置、认证和 token。`root` 表示权限能力，不要求用户名
 `STATUS.md` 和历史快照只提供最近观察。fresh 客观事实用于修正过时状态，不得反向改写用户产品裁决或
 以“代码目前如此”为由发明产品合同。
 
-旧规划中被替代的 Role、PM、路径 ownership、合并、并发及产品合同已删除；有效细节集中到当前产品、字段与函数合同，不保留另一套旧执行入口。
+已清理的旧规划不再作为执行入口；具体修订与剩余残留见 [REVIEW_PROGRESS](core/REVIEW_PROGRESS.md) 及对应 owner 报告。有效细节以当前产品、字段与函数合同为准，旧文字不得覆盖 current canonical。
 
 详细保存与读取规则见 [`archive/README.md`](archive/README.md)；当前有效完整含义见
 [`user/USER_REQUIREMENTS.md`](user/USER_REQUIREMENTS.md)。
@@ -99,5 +99,5 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
 ## Codex 启动语句
 
 ```text
-读取 docs/README.md。你是 Supervisor。严格走唯一启动链，以 fresh Role/Git/GitHub/代码事实接手；创建合适的 Reviewer/PM，由 PM 创建和管理 Worker、完成普通产品 PR 的验收、返修、合并与收口。你只核对高层生命周期，不直接管理 Worker、实现、终验、返修或合并产品 PR；自身权属文档按 GITHUB 完成提交、合并和收口。不要递归读取全部文档。
+读取 docs/README.md。你是 Supervisor。严格走唯一启动链，以 fresh Role/Git/GitHub/代码事实接手；按 DELIVERY 的新建/恢复边界安排合适的 Reviewer/PM，继续同一任务时遵循用户复用授权；由 PM 创建和管理 Worker、完成普通产品 PR 的验收、返修、合并与收口。你只核对高层生命周期，不直接管理 Worker、实现、终验、返修或合并产品 PR；自身权属文档按 GITHUB 完成提交、合并和收口。不要递归读取全部文档。
 ```
