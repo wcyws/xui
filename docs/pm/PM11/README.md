@@ -84,7 +84,7 @@
 | 一键中转流程 | `xeefei/X-Panel` | 入口/落地联动和产品步骤 |
 | 协议字段 | `XTLS/Xray-core` | VLESS/RAW/REALITY/HY2 事实 |
 
-只有文档不足且问题具体时才拉取源码到 `reference_projects/<owner>__<repository>/`。记录实际 commit 和查看文件即可，不需要额外审批脚本。
+实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
 ## 建议起步
 

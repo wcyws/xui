@@ -78,7 +78,7 @@
 
 ## Reference 提示
 
-本 PM 默认不需要外部源码。优先依据 XUI 契约和 Debian/Linux 标准行为实现。
+实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 契约和 Debian/Linux 标准行为择优；记录 commit、文件及采用/不采用原因。
 
 ## 建议起步
 

@@ -288,7 +288,7 @@
 | Responsibility | 查询节点列表。 |
 | Input | NodeFilter |
 | Output | []Node |
-| Caller / actor | C03-F05;C22-F01 |
+| Caller / actor | C03-F05;C22-F01;C28-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_REPO_LIST |
@@ -1136,7 +1136,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
+| Caller / actor | C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F74 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
@@ -1394,7 +1394,7 @@
 | Output | common Result envelope；data为F02真实持久drafts.Draft（node_id/draft_version/document/created_at/updated_at），request_id贯通；HandlePatchDraft返回error |
 | Caller / actor | C02-F01 |
 | Calls | C10-F02;C02-F02;C02-F03 |
-| State / side effect | NewPatchHandler(DraftPatcher)提供ServeHTTP/HandlePatchDraft；DecodeJSON→一次PatchDraft→WriteAPIResultContext。四组按显式值映射drafts.Patch，RawPatch内部present/value三态与大数保持；未知字段沿既有JSON惯例忽略，不映射Version/schema/Traffic Policy/Quota/身份body。空对象仍由F02保存递增；Core空对象保存未配置态。C02-F01全局router/app装配留PM00后继，不计本片。 |
+| State / side effect | NewPatchHandler(DraftPatcher)提供ServeHTTP/HandlePatchDraft；DecodeJSON→一次PatchDraft→WriteAPIResultContext。四组按显式值映射drafts.Patch，RawPatch内部present/value三态与大数保持；未知字段沿既有JSON惯例忽略，不映射Version/schema/Traffic Policy/Quota/身份body。空对象仍由F02保存递增；Core空对象保存未配置态。PM00 [#1280](https://github.com/wcyws/xui/pull/1280) 已接通真实 BuildController/BuildRouter，同一 DB/transactor 构造 Draft repository/service；保存不表示 Push 或节点 Apply。 |
 | Result / debug | API_DRAFT_PATCH为事件；空body/非对象/组null/类型错误/尾随JSON经DecodeJSON为API_BAD_JSON；provider错误沿common映射，handler保留provider与writer cause。 |
 | Minimal verification | HTTP JSON→ServeMux→真实F02/repository/migration保存并读回；显式替换/未选保留、列表清空、RawPatch三态大数、空patch版本；错误输入不改原行及必要cause。 |
 
@@ -1426,7 +1426,7 @@
 | Output | CompileDraftResponse：CompiledNode全部12字段顶层snake_case；json为RawMessage最终JSON对象，其余值和嵌套类型原样保留；common envelope/request_id |
 | Caller / actor | C02-F01 |
 | Calls | C10-F06;C02-F02;C02-F03 |
-| State / side effect | 只读适配，不创建/保存Draft、不改version/applied、不Push；preview生产router/app留PM00后继。 |
+| State / side effect | 只读适配，不创建/保存Draft、不改version/applied、不Push；PM00 [#1286](https://github.com/wcyws/xui/pull/1286) 已接通生产 router/app，同一 DB/transactor 与 Draft/Client repositories 构造 PreviewService 并注入 POST handler。 |
 | Result / debug | API_DRAFT_COMPILE仅事件标识；坏body API_BAD_JSON；provider错误沿common映射，保留cause/writer error |
 | Minimal verification | 最小真实HTTP→F06→迁移/SQLite/PM04→BuildNodeIR/CompileNode；可读JSON/Trace同源、重开无写、缺Draft不建行、必要失败/context/cause。 |
 
@@ -1953,7 +1953,7 @@
 | Input | task_id |
 | Output | Task |
 | Caller / actor | C02-F01 |
-| Calls | C02-F02;C02-F03;C06-F10 |
+| Calls | C02-F03;C06-F10 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_TASK_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -1982,10 +1982,10 @@
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | transport / 3 |
 | Responsibility | Return dashboard aggregate. |
-| Input | range |
+| Input | 无请求 body 或 range 参数 |
 | Output | DashboardSummary |
 | Caller / actor | C02-F01 |
-| Calls | C28-F01;C02-F02;C02-F03 |
+| Calls | C28-F01;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_DASHBOARD |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -2783,11 +2783,11 @@
 | Kind / points | service / 3 |
 | Responsibility | 按 Handler 执行并管理状态。 |
 | Input | task_id |
-| Output | TaskResult |
+| Output | Task |
 | Caller / actor | C06-F01 |
 | Calls | C01-F28;C01-F29 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 真实queued/running/succeeded/failed；启动识别中断任务不自动重放副作用，结果未知先核对。 |
+| Result / debug | 持久状态 queued/running/success/failed；HTTP adapter 将 success 映射为 succeeded。启动识别中断任务不自动重放副作用，结果未知先核对。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -3443,7 +3443,7 @@
 | Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C09-F03;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
 | Calls | C01-F21;C01-F22 |
 | State / side effect | F21读取/创建明确空态→仅修改显式字段组→已读Version加1→F22保存；新行首次patch返回2，空patch仍保存加1。两个既有repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 |
-| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；不修改schema/显式目标，不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18按其冻结HTTP DTO直接消费本签名，全局router/app和其余caller留后继。 |
+| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；不修改schema/显式目标，不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18 按其冻结 HTTP DTO 消费本签名，PM00 #1280 已完成真实 router/app 装配；其余 caller 仍须按真实实现核对，不据此宣称全部接通。 |
 | Minimal verification | 真实migration与repository连续局部编辑、未选字段保持、typed/RawPatch三态大数、版本+1及数据库重开；编码失败已有行不变、provider cause；见task。 |
 
 
@@ -3506,7 +3506,7 @@
 | Output | compiler.CompiledNode{NodeID,CoreType,TargetVersion,APIAddress,Config,JSON,ClientIdentities,InboundBindings,OutboundIdentities,Warnings,Validation,Trace}；错误零产物 |
 | Caller / actor | C02-F20;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04;C17-F01 |
-| State / side effect | 只读；不创建 Draft、不更新版本/时间/applied，不写身份/绑定；F20消费本接口返回完整HTTP预览；preview生产装配、Push/Revision/Agent writer留后继。 |
+| State / side effect | 只读；不创建 Draft、不更新版本/时间/applied，不写身份/绑定；F20 消费本接口返回完整 HTTP 预览，PM00 #1286 已完成 preview 生产装配；Push/Revision/Agent writer 仍为后继范围。 |
 | Result / debug | 保留 provider/builder/compiler code/cause，失败零完整产物；不回显凭据。不重调 F10、不独立重编译或建缓存；无 Profile provider 的引用由真实 resolver 报错。 |
 | Minimal verification | 真实 app migration→GetOrCreate/Save→真实 repositories→CompilePreview→BuildNodeIR/CompileNode；同tx/提交后冻结、实际成员与独立身份、typed/Core/patch到final JSON/Trace、纯读无写与失败零产物。 |
 
@@ -6145,7 +6145,7 @@
 | Input | 无 |
 | Output | DashboardSummary |
 | Caller / actor | C02-F58 |
-| Calls | C01-F36 |
+| Calls | C01-F10;C01-F36 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | persisted Snapshot readiness only; no Task data or live SSH |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
