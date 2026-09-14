@@ -1375,10 +1375,10 @@
 | Kind / points | transport / 3 |
 | Responsibility | Return editable Draft. |
 | Input | node_id |
-| Output | NodeDraft |
+| Output | DraftView (`draft`, `node_clients`) |
 | Caller / actor | C02-F01 |
-| Calls | C10-F01;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Calls | C10-F01;C02-F03 |
+| State / side effect | 无请求体；adapter 不新增副作用；C10-F01 可能初始化缺失 Draft，F08 失败仍保留初始化。 |
 | Result / debug | API_DRAFT_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

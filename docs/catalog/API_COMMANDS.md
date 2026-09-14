@@ -18,6 +18,8 @@
 | POST | `/api/v1/nodes/{id}/bootstrap` | C02-F15 | C07-F09 | PM03 |
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17 |
+
+`GET /api/v1/nodes/{id}/draft` has no request body and returns real `DraftView` (`draft`, `node_clients`) through the common envelope. It calls C10-F01 once; missing Draft initialization and F08 failure retention follow that service. Router registration remains a PM00 consumer responsibility.
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
