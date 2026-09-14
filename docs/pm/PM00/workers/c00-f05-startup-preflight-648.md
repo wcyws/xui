@@ -56,8 +56,7 @@ readiness/state/plugin framework, or sing-box.
 The process consumer calls `LoadControllerConfig`, then calls `LoadControllerSecretCodec` and
 `LoadControllerTLSCertificate` while no DB/listener side effect exists. On success it passes the real codec and the
 optional preloaded certificate into the subsequent Controller composition; on failure the structured
-`APP_CONFIG_FAILED` result stops startup. The current slice does not add that `cmd` caller, DB/migration work, listener,
-TLS coordinator, or `StartController` behavior.
+`APP_CONFIG_FAILED` result stops startup. The `cmd/xpanel-controller/main.go` caller is now implemented; this preflight helper does not own DB/migration, listener, coordinator or StartController behavior.
 
 ### Verification and limits
 

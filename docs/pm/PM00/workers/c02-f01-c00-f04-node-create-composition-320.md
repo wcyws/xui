@@ -8,8 +8,7 @@ one `core.Transactor` for the caller-owned, already-migrated DB, passes that
 same transactor to the existing credential repository and the real C01-F06
 Node repository, constructs the real C03-F01 `NodeCreator`, and stores it in
 `httpapi.Services`. `BuildRouter` registers the exact `POST /api/v1/nodes`
-route through the existing C02-F09 handler and updates the construction log
-from the credential-only six routes to `route_count=7`.
+route through the existing C02-F09 handler and participates in the current router construction log (19 routes including SPA).
 
 The chain is:
 
@@ -17,8 +16,7 @@ The chain is:
 
 The composition does not open, migrate, close, or own the DB; start HTTP or
 polling; or implement C00-F05, other Node CRUD, SSH, deploy, probe, snapshot,
-telemetry, or a shared abstraction. It does not claim a user-reachable REST
-process.
+telemetry, or a shared abstraction. The Node-create seam is now consumed by the runnable Controller process.
 
 ## Direct interfaces and error/logging boundaries
 
@@ -27,8 +25,8 @@ process.
 - `BuildRouter(Services) -> http.Handler` consumes the existing exported
   `httpapi/nodes.NodeCreator` seam and registers only exact `POST /api/v1/nodes`
   for this addition.
-- Construction emits the existing `HTTP_ROUTER_BUILT` event with exact
-  `route_count=7`; the C02-F09 handler retains its existing request decode,
+- Construction emits the existing `HTTP_ROUTER_BUILT` event with the current full
+  route count; the C02-F09 handler retains its existing request decode,
   context, service-error mapping, response-writer cause, and once-only call
   semantics.
 - Build dependency failures retain the existing `APP_BUILD_FAILED` /
@@ -45,7 +43,7 @@ process.
 - `docs/pm/PM00/README.md`
 - this Worker note
 
-## Focused evidence so far
+## Focused implementation evidence
 
 - `gofmt` applied to all four product/test files.
 - `go test ./internal/controller/httpapi -run '^TestBuildRouter$' -count=1` — PASS.

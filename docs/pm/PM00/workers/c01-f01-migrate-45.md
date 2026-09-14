@@ -40,10 +40,10 @@ Worker issue [#45](https://github.com/wcyws/xui/issues/45)。
 
 分支：`codex/pm00-c01-f01-migrate-45`。
 
-PM 集成：Ready PR [#46](https://github.com/wcyws/xui/pull/46)，关联 tracking #17
+PM 交付：PR [#46](https://github.com/wcyws/xui/pull/46)，关联 tracking #17
 
 实现状态：Worker 提交 `7782ec7e99a53eb0d6d2732cb32e5bba0614a2bb`
-已由 PM 现场接受；Worker 按任务要求未 push、未创建 PR、未合并。
+已由 PM 接受并通过 #46 交付。
 
 已交付接口：`core.NewMigrator(db, migrations).Migrate(ctx)`；报告含本次
 `Applied` 记录和 `CurrentVersion`，失败通过 `*core.MigrationError` 保留
@@ -61,7 +61,7 @@ metadata table 为 `schema_migrations(version, name, applied_at)`。
 
 上述命令均通过。风险/技术债：`Up` seam 是 `func(*sql.Tx) error`，runner
 在调用前后检查 context；长时间运行且不自行使用 context 的 Up 函数无法被
-runner 强制中断，后续若需要可在 PM-owned contract 中增加 context-aware seam。
+runner 强制中断。
 
 PM 接受证据：完整审查指定 baseline `e3767170860b50ec5eb643b4d72a02562a9eef88`
 到 Worker HEAD 的 diff 与允许路径；第一轮 Standards review 发现 Worker 提前修改

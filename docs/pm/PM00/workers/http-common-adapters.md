@@ -29,8 +29,8 @@
 - **依赖方向**：仅标准库（`net/http`、`encoding/json`、`context`、`errors`、`fmt`、`crypto/rand`、`encoding/hex`、`io`、`strings`）+ PM00 共享契约（`internal/contracts/result`、`internal/contracts/errors`）。无环、无业务包导入。
 - **C02-F02 DecodeJSON**：`json.Decoder` 解码一次到 `dst`；第二次 `Decode` 必须返回 `io.EOF`，否则视为尾随非空内容（含第二个 value）一律 `API_BAD_JSON`。空 body（`io.EOF`）、`SyntaxError`、`UnmarshalTypeError`、`io.ErrUnexpectedEOF`、`MaxBytesError` 全部映射为 `API_BAD_JSON`。错误类型 `badJSONError_` 同时携带 transport `APIError` 与底层 cause（`Unwrap()`），满足“保留定位信息”且不引入校验框架。body 上限 `MaxJSONBody`（1 MiB），用 `http.MaxBytesReader` 防 unbounded read。
 - **C02-F04 MapDomainError**：用 `errors.As` 取出 `*derrors.DomainError`（穿过 wrap 链），按 `codeOf(code)` 把 5 个共享 code（invalid→400 `INVALID_ARGUMENT`、not_found→404 `NOT_FOUND`、conflict→409 `CONFLICT`、unavailable→503 `UNAVAILABLE`、internal→500 `INTERNAL_ERROR`）映射；未知 code（含领域私有 code）一律 `500 INTERNAL_ERROR`，**不泄漏** 原始 code。非 domain 错误与 `nil` 错误也统一 `INTERNAL_ERROR`；`CodeInternal`/私有 domain code 与 non-domain 原始 message 不写入 wire，仅 invalid/not_found/conflict/unavailable 可保留 `DomainError.Message`。
-- **C02-F03 WriteAPIResult**：稳定泛型入口 `WriteAPIResult[T any](w, result.Result[T])` 保持 Catalog 的两参数、无返回值契约，并自动生成非空 request id；`WriteAPIResultContext[T any](w, ctx, result.Result[T]) error` 接受 context，供需要 request-id 传递和 marshal/write error observability 的调用方使用。两者共用 envelope：`{ok, request_id, data?, error?}`。失败经 `apiErrorOf`（识别 C02-F02 的 `badJSONError_`→`API_BAD_JSON`，其余走 `MapDomainError`）。设置 `Content-Type: application/json; charset=utf-8`、写 status、在 `X-Request-Id` 头与 envelope 同时回写 request id。编码失败回退为 500 `INTERNAL_ERROR` envelope（绝不让客户端拿到截断/空 body）并由 helper 返回 marshal error；写失败（如 client 断开）也由 helper 返回。
-- **request id 边界**：最小 `context.Context` helper（`WithRequestID`/`RequestIDFrom`/`NewRequestID`）+ `RequestIDHeader` 常量。无 middleware framework、无全局单例、无认证语义；router（C02-F01）或测试通过 `WriteAPIResultContext` 注入/读取 id。nil/空 context value 与稳定入口都 fallback 到非空生成 id；删除无真实生产调用方的公开 `WriteOption`、`WithRequestIDOption`、`WithIDFallback`。
+- **C02-F03 WriteAPIResult**：稳定泛型入口 `WriteAPIResult[T any](w, result.Result[T])` 保持 Catalog 的两参数、无返回值契约，并自动生成非空 request id；`WriteAPIResultContext[T any](w, ctx, result.Result[T]) error` 接受 context，供需要 request-id 传递和 marshal/write error observability 的调用方使用。两者共用 envelope：`{ok, request_id, data?, error?}`。失败经 `apiErrorOf`（识别 C02-F02 的 `badJSONError_`→`API_BAD_JSON`，其余走 `MapDomainError`）。设置 `Content-Type: application/json; charset=utf-8`、写 status、在 `X-Request-Id` 头与 envelope 同时回写 request id。编码失败回退为 500 `INTERNAL_ERROR` envelope（编码在写出前完成；底层写失败仍可能产生不完整响应）并由 helper 返回 marshal error；写失败（如 client 断开）也由 helper 返回。
+- **request id 边界**：最小 `context.Context` helper（`WithRequestID`/`RequestIDFrom`/`NewRequestID`）+ `RequestIDHeader` 常量。无 middleware framework、无全局单例、无认证语义；router（C02-F01）或测试通过 `WriteAPIResultContext` 注入/读取 id。nil/空 context value 与稳定入口都 fallback 到非空生成 id。
 
 ## API 示例（未来 handler 调用点）
 
@@ -74,11 +74,8 @@ func makeHandler() http.Handler {
 - 未实现 C02-F01 `BuildRouter`/`ServeSPA`、C02-F05 SSE、C02-F06 artifact、C02-F07 SPA、Task handlers 或任何领域 API；`APIError`/envelope DTO 只服务 C02-F02/F03/F04。
 - 未引入认证、middleware framework、全局单例、审计、安全过滤或 schema/validator；request id 仅以最小 context helper 传递。
 - `MaxJSONBody` 固定为 1 MiB；本任务不提供配置层，超出上限的 payload 由 `DecodeJSON` 拒绝。
-- 不修改 `go.mod`（仍 `module github.com/wcyws/xui`、`go 1.25.0`、无第三方依赖）。
+- 不修改 `go.mod`（该切片未变更 module 依赖）。
 
-## 临时变通与技术债
+## 当前消费与边界
 
-- 无功能性变通。
-- 技术债/待后续：
-  1. wire envelope 目前是约定（`ok`/`request_id`/`data`/`error`），未在 OpenAPI/JSON Schema 固化；待 router/handler 落地后统一文档。
-  2. `codeOf` 对未知 domain code 一律 `INTERNAL_ERROR`；若未来需要把领域私有 code 透传成 wire code，再在 `error.go` 的映射表显式扩展（仍是单点）。
+wire 已在 [API_COMMANDS 公共字段](../../../catalog/API_COMMANDS.md#公共-wire-字段) 定义，真实领域 handlers 已消费。Task GET/List 与 Dashboard GET 无 JSON body，不调用 DecodeJSON；Draft PATCH/compile 使用 decoder，Draft GET 不使用。未知私有错误保持 INTERNAL_ERROR，不据旧“后续扩映射”措辞引入额外产品行为。无授权未完成债。

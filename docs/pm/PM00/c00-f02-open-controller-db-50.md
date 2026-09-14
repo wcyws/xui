@@ -1,7 +1,7 @@
 # C00-F02 — OpenControllerDB
 
 - Function ID：C00-F02（3 points）。
-- GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，任务 issue [#50](https://github.com/wcyws/xui/issues/50)，Ready PR [#51](https://github.com/wcyws/xui/pull/51)。
+- GitHub：PM tracking [#17](https://github.com/wcyws/xui/issues/17)，任务 issue [#50](https://github.com/wcyws/xui/issues/50)，交付 PR [#51](https://github.com/wcyws/xui/pull/51)。
 - 输入/输出：有效进程 `context.Context`、最小 PM-owned `ControllerConfig`；成功返回 `*sql.DB`。
 - 调用边：只调用已合入的 `core.NewHealthChecker(db).Health(ctx)`。
 - 主要路径：`internal/controller/app/**`；本文件只记录 PM 任务、验证与交接。
@@ -9,7 +9,7 @@
 - 完成证明：临时文件成功打开，由 Health 精确观察 WAL/正数 busy timeout；配置、路径、只读、Health 失败均释放新 DB；取消 context 不遗留资源；重开持久化；最小调用方集成；fixed-diff Standards/Spec 双轴评审；fresh focused ×100、race、vet、full。
 - 不在本任务：migration、C00-F03、C01-F02、领域 repository/schema、Node、HTTP/UI、`go.mod`/`go.sum`。
 
-## Ready PR evidence
+## 交付 PR evidence
 
 - 基线：`69594d01d47a711efa55eb49fd04275704d9a221`
 - 实现提交：`193fffb`；首轮 Spec finding 修正：`08704bc`。
@@ -19,4 +19,4 @@
 - 评审：首轮 Standards 0 findings；Spec 2 findings，均由 `08704bc` 修正；最终 Standards/Spec 各 0 findings。
 - Fresh gate：`gofmt`、固定 diff check、focused ×100、focused race、`go vet ./...`、`go test -count=1 ./...`、允许路径与 `go.mod`/`go.sum` 零差异审计全部通过。
 - 交接：调用 `app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: timeout})`；调用方在进程关闭阶段负责关闭成功返回的 `*sql.DB`。
-- 技术债：无。C00-F03 与 C01-F02 仍为独立后续任务。
+- 技术债：无。C00-F03 migration 与 C01-F02 transaction 已独立交付；本入口不代管它们。

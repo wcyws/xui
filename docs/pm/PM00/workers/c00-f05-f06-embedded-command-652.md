@@ -9,7 +9,7 @@ Implement the real fail-closed compile-time embedded SPA provider and final PM00
    staged `index.html` is a structured startup/config failure; never provide fake, no-op, mock, or runtime `web/dist` fallback.
 3. Open the configured DB, retain caller ownership, and close it after startup returns; run Controller migrations first.
 4. Construct exactly the configured real HTTP/HTTPS transport(s) and the fixed coordinator; call `BuildController` once
-   with the migrated DB, real codec, real SPA, optional dashboard reader `nil`, and optional polling scheduler `nil`.
+   with the migrated DB, real codec, real SPA, the persisted Node/Snapshot dashboard reader, and optional polling scheduler `nil`.
 5. Call `StartController` once. Signal cancellation is normal shutdown; hard startup/listener failures exit non-zero with
    the existing structured cause. Do not add retry, reload, readiness, daemonization, state machine, registry, plugin, or
    sing-box behavior.
@@ -21,10 +21,12 @@ Implement the real fail-closed compile-time embedded SPA provider and final PM00
 - composition: preflight before DB, open → migrate → build once → start once, HTTP-only/HTTPS-only/both, caller DB close,
   listener hard error, and cancellation/signal path;
 - manually run the existing PM16 web producer and copy its real output only into ignored staging for one real binary build/
-  smoke; remove it from the submitted diff and do not claim the absent PM16 production script is complete;
+  smoke; remove it from the submitted diff and use the delivered `web/build-production.sh` for production staging/build;
 - focused tests, managed Go packages, relevant race test, touched-Go gofmt, `git diff --check`, and strict allowlist.
 
-## Current implementation and evidence
+## Original implementation smoke evidence
+
+The fixed smoke below predates #1156 persisted-reader injection: its 503 proves the then-absent optional reader boundary, not that the current command lacks the reader. No new smoke was run for this document repair.
 
   ```sh
   npm --prefix web ci && npm --prefix web run build
@@ -49,10 +51,8 @@ Implement the real fail-closed compile-time embedded SPA provider and final PM00
   returned exit `0`. Generated assets were removed afterward, leaving only tracked `.gitignore`/`.gitkeep` staging
   markers.
 - Boundary remains strict: no `web/**`, build script, catalog/core/user/routes/archive, other PM docs, polling provider,
-  fake/no-op/mock production dependency, retry/reload/readiness/daemon/state-machine/plugin/sing-box work. PM16's
-  production clean/copy/index preflight/build script remains the outstanding #5 handoff and is not claimed here.
+  fake/no-op/mock production dependency, retry/reload/readiness/daemon/state-machine/plugin/sing-box work. PM16's `web/build-production.sh` now performs clean/copy/index preflight and builds the executable.
 - Dual-axis fixed-head review used brief head `eba66941b2a862391985862ae932b6deae8ca392`: Standards found no hard
   violation; Spec found no runtime mismatch after the extra event was removed and command preflight proof was added.
   The full HTTP/HTTPS/signal/listener command proof is retained as reproducible real-binary smoke evidence rather than
-  a committed integration harness; adding a staging-test harness remains unnecessary technical debt unless PM00 requires
-  automated command-level coverage beyond this contract's minimum smoke.
+  a committed integration harness. The current command also has persisted-reader composition tests.
