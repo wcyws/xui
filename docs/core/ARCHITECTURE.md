@@ -93,7 +93,7 @@ PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立�
 
 PM17读取服务依次调用F21 GetOrCreate和F08 ListNodeClients，返回Draft与独立NodeClients只读视图；缺行初始化version1，已有内容不变，F08失败保留已完成初始化，不承诺跨读取原子性。F03完整替换保存使用caller显式Version；F02局部保存从F21读值、替换提交组、Version加一后F22保存，两个repo调用无跨调用原子性/CAS。绑定不写回Document，保存不推进applied。
 
-PM00已使用同一已迁移DB/transactor及真实Draft/Client repositories，经Services将GET、PATCH与compile接入BuildRouter。GET返回DraftView，PATCH返回真实持久Draft，compile返回完整产物/RawMessage JSON/Trace，成功失败均不保存Draft。具体HTTP合同和证据见[PM17](../pm/PM17/README.md)、[PM00](../pm/PM00/README.md)与[API目录](../catalog/API_COMMANDS.md)。这不代表UI、Push/Apply、同源Agent配置传写或中心运行确认已闭合，当前缺口只在[STATUS](STATUS.md)维护。
+PM00已使用同一已迁移DB/transactor及真实Draft/Client repositories，经Services将GET、PATCH与compile接入BuildRouter。GET返回DraftView，PATCH返回真实持久Draft，compile返回完整产物/RawMessage JSON/Trace；编译成功或失败均不保存Draft。具体HTTP合同和证据见[PM17](../pm/PM17/README.md)、[PM00](../pm/PM00/README.md)与[API目录](../catalog/API_COMMANDS.md)。这不代表UI、Push/Apply、同源Agent配置传写或中心运行确认已闭合，当前缺口只在[STATUS](STATUS.md)维护。
 
 - Web 不直接拼 Xray JSON。
 - REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。

@@ -30,4 +30,4 @@
 
 [Role](REVIEW_2026-09-12_ROLE_GOVERNANCE.md)、[core](REVIEW_2026-09-12_CORE_DOCS.md)、[PM](REVIEW_2026-09-12_PM_WORKER_DOCS.md)、[任务合同](REVIEW_2026-09-12_HISTORICAL_WORKERS.md)、[独立复核](REVIEW_2026-09-12_FINAL_CHECK.md)分别保留实际范围与修改证据。未声称历史对话/全部业务源码全读，前轮未执行GitHub发布；正式继任的文档Git生命周期见 [Issue #1167](https://github.com/wcyws/xui/issues/1167)。
 
-正式继任集成保留远端4个有效Function与新增交付证据，该次集成核验为534函数/1571点/788边；具体范围与验证以[进度](REVIEW_PROGRESS.md#正式接管与远端文档集成)为准。
+正式继任集成保留远端4个有效Function与新增交付证据，该次集成核验为534函数/1571点/788边；具体范围与验证以[进度](REVIEW_PROGRESS.md#证据边界)为准。
