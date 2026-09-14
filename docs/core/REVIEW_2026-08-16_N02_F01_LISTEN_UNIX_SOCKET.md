@@ -83,7 +83,7 @@ owner使用 `phase=lock_acquire` 并保留 `EWOULDBLOCK`/`EAGAIN`。若 close、
 
 ### 7. Minimum implementation proof
 
-PM01 Worker只需最小 focused proof：
+最小验证行为：
 
 1. canonical default/explicit override导出 exact `lockPath=path+".lock"`，不创建 parent；
 2. safe parent + absent lock创建 `0600` regular file；symlink、non-regular、wrong owner/mode和unsafe parent均在 socket mutation前fail closed；
@@ -92,8 +92,6 @@ PM01 Worker只需最小 focused proof：
 5. active listener、stale socket、non-socket path及probe ambiguity保持既定fail-closed行为；
 6. Close持锁覆盖 listening close与owned cleanup，正常删除owned socket但保留 lock file；tampered replacement不删除，且cleanup失败后仍unlock；
 7. close/cleanup/unlock/lock-close双重或多重失败保留全部 cause，repeated/concurrent Close无重复副作用并返回同一结果。
-
-不要求 broad race/coverage/security matrix，不实现 N01 caller、command router或handler。
 
 ### 8. Ownership
 

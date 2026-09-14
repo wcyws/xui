@@ -1,10 +1,6 @@
-# Wave 2 下一切片复核：N00-F01 合同补正（2026-08-09）
+# 技术合同：N00-F01 合同补正（2026-08-09）
 
-## 结论
-
-从不早于 `main` `46d348f064fc24ff32bd69ae97c874aa77e0a9bd` 的干净基线，唯一启动 PM01 既有 `N00-F01 InitNode(config)` 合同补正。该 Function 已随 PR #31 计入完成，本切片不新增 Function ID、不重复增加 1 个完成 Function，也不重复增加 3 points；只把原始合同仍缺失的权威 Node ID、`state.db` 和最小默认 meta 接入现有生产 CLI。
-
-不得把已合入的 `N03-F05` 当作 production writer。它只是 generic `SetMeta` provider；只有 `N00-F01` 的真实 CLI 生命周期完成 `OpenStateDB -> MigrateStateDB -> NewMetaRepository -> SetMeta("node.id", nodeID)`，并通过重开 DB 与 `N08-F02` consumer 验证，`node.id` producer blocker 才解除。
+`N03-F05` 是 generic `SetMeta` provider；`N00-F01` 的真实 CLI 生命周期负责 `OpenStateDB -> MigrateStateDB -> NewMetaRepository -> SetMeta("node.id", nodeID)`，并通过重开 DB 与 `N08-F02` consumer 验证。
 
 ## 既有接口与兼容性冻结
 
@@ -23,15 +19,15 @@
 - 保留 `xnode bootstrap`，保留现有 flags 和 human-readable 输出；这是兼容入口，不改名删除。
 - `bootstrap` 增加 `--node-id`（必填）、`--state-db`（可选）和 `--root`（可选）；缺少 Node ID 必须在任何主机写入前稳定失败，不能再返回“成功但无身份”。
 - 同一 N00-F01 adapter 新增规范入口 `xnode init`；它与 `bootstrap` 使用同一个解析后 config 和同一个 `InitNode`，不得复制编排。
-- `xnode init --json` 是 PM03 `C07-F06` 的后续稳定 provider seam：`--json` 表示 stdout 输出 `InitResult` JSON；Node ID、路径和既有 installer 参数仍通过 flags 传入，不在本切片发明第二套 stdin schema。错误写 stderr、进程非零退出，stdout 不混入 human 文本。
-- `bootstrap --json` 与 `init --json` 都使用同一 JSON printer；不得让两个命令产生两套 schema 或行为。未来 C07-F06 应向 `init` 同时传入 Controller-owned Node ID 与已上传的 agent binary path；不得依赖隐式 hostname/ID 或第二套 state initializer。
+- `xnode init --json` 是 PM03 `C07-F06` 的稳定 provider seam：`--json` 表示 stdout 输出 `InitResult` JSON；Node ID、路径和既有 installer 参数仍通过 flags 传入，不使用第二套 stdin schema。错误写 stderr、进程非零退出，stdout 不混入 human 文本。
+- `bootstrap --json` 与 `init --json` 都使用同一 JSON printer；不得让两个命令产生两套 schema 或行为。C07-F06 向 `init` 同时传入 Controller-owned Node ID 与已上传的 agent binary path；不得依赖隐式 hostname/ID 或第二套 state initializer。
 
 ## Node ID 与 default meta 冻结
 
-- 权威 Node ID 只能来自 `InitNodeConfig.NodeID`，最终由未来 PM03 `C07-F06 InitializeNodeState(plan)` 从 Controller Bootstrap plan 传给远端 CLI。Node 端不得生成 UUID、读取 hostname 代替、trim 后静默改值或沿用 Bundle 中的 ID。
+- 权威 Node ID 只能来自 `InitNodeConfig.NodeID`，最终由 PM03 `C07-F06 InitializeNodeState(plan)` 从 Controller Bootstrap plan 传给远端 CLI。Node 端不得生成 UUID、读取 hostname 代替、trim 后静默改值或沿用 Bundle 中的 ID。
 - 输入必须非空且无首尾空白；合法值逐字节保存。重入时 same exact ID 成功；若 DB 已有不同 `node.id`，必须在任何覆盖前以结构化 identity-conflict 失败。
-- exact metadata vocabulary 是 `node.id`。PM01 state core 应声明 provider-owned常量供 installer 使用；PM08 现有 `deploy.NodeIDMetaKey` public 名称与值保持兼容，不要求本切片重写 PM08 行为。
-- 本切片 default meta 的精确最小集合只有一行：`node.id = <exact NodeID>`。
+- exact metadata vocabulary 是 `node.id`。PM01 state core 提供常量供 installer 使用；PM08 的 `deploy.NodeIDMetaKey` 保持相同值。
+- default meta 的精确最小集合只有一行：`node.id = <exact NodeID>`。
 - 不新增 `node.schema`、`schema`、`api.port`、`node.api_port`、hostname、版本、slot 或时间戳 meta。DB schema version 已由 `schema_migrations` 权威维护；API port 与 UDS-only 产品边界冲突；其余字段没有已冻结合同。
 
 ## State DB 编排、ownership 与恢复
@@ -61,29 +57,11 @@ validate config (zero writes)
 - This is fail-forward, not a host-wide transaction。Directory/schema/meta artifacts are not removed on downstream agent/unit failure；agent install already uses atomic rename and units keep their current per-file behavior。Retry with the same config resumes idempotently。No rollback may delete a pre-existing DB, overwrite a prior Node ID, remove a live binary or erase an existing unit。
 - Unit install remains last。`daemon-reload` failure returns the units step error；committed identity remains for retry and must not be compensated away。
 
-## Function owner、路径与边界
+## 真实 CLI 集成与验收
 
-- Active ownership is PM01。`N00-F01` catalog implementation owner remains **Worker** (`WP-PM01-004` historical source), so PM01 creates one Worker for this existing Function correction；PM handles integration/review, not a second Function implementation。
-- Allowed product paths：
-  - `internal/node/install/bootstrap.go`、`bootstrap_test.go`、`types.go`，以及同包为注入 state lifecycle / identity error 所必需的最小文件；
-  - `cmd/xnode/bootstrap.go`、`version.go`、`cli_test.go`；
-  - `internal/node/state/core/meta.go`、`meta_test.go` only for the stable `node.id` provider vocabulary constant, with no repository behavior change；
-  - PM01 Worker note、PM01 README status。
-- Allowed catalog sync：只更新 `N00-F01 -> N03-F01/F02/F04/F05` active calls；不改 Function ownership/count/points。
-- Forbidden：PM03 SSH/bootstrap implementation、PM08 Bundle/Slot behavior、N03-F03、任何 N01/N02/N07/N08 Function、domain migrations/schema、Controller code、Xray code、`go.mod/go.sum`、system user creation、service enable/start、layout rename or `/var/lib/xui` to `/var/lib/xnode` migration。
-- Do not fold N00-F02..F06 fixes into this slice。现有文件/agent/unit行为除为插入 state step 所需外保持不变。
-
-## TDD、真实 CLI 集成与验收
-
-1. RED first：blank/whitespace Node ID fails before detect/dirs/agent/unit；default DB path and explicit override are exact。
+1. blank/whitespace Node ID fails before detect/dirs/agent/unit；default DB path and explicit override are exact。
 2. Verify order and stop points with injected fakes：`detect -> dirs -> open -> migrate -> repo -> get/set -> close -> agent -> units`；每个 state phase 失败后 agent/unit均未调用，DB close occurs exactly once when a handle exists。
 3. Fresh DB：只创建 `schema_migrations`/`node_meta`，default meta只有 exact `node.id`；close/reopen 后值保持，PM08 validator exact-match succeeds。
 4. Replay same config twice succeeds with one `node.id` row；different Node ID fails and old bytes remain unchanged。Migration/meta/close、agent、unit failure均可用同 ID 重试；不得靠测试 SQL seed证明 production writer。
-5. Existing bootstrap CLI flags/output compatibility tests remain。Add `init --json` success/error tests and JSON-only stdout assertion。
+5. CLI 验证覆盖既有 bootstrap flags/output 兼容性、`init --json` 成功/错误及 JSON-only stdout。
 6. Real CLI integration：build real `xnode`，以 temp root、real executable agent source and `--dry-run` run `xnode init --node-id <id> --root <tmp> --json`；inspect/reopen `<tmp>/var/lib/xui/state.db`，rerun same ID，then prove different ID is rejected without mutation。不得触碰 host production paths or real systemd。
-7. Fresh `gofmt -l`、`git diff --check`、focused `-count=100`、focused race、`go vet ./...`、`go test -count=1 ./...`、allowed/forbidden path audit全部通过。
-8. PR/PM handoff必须明确：这是 N00-F01 correction；Function declarations/completed count不变；N03-F05不是 writer；只有真实 CLI evidence解除 N08-F02 blocker。
-
-## Reference 需求
-
-本切片不改变 FHS layout、unit模板、systemd user、Xray安装语义或外部协议，因此不需要新增 Reference checkout，也不修改 `reference_manifest.yaml`。若实现试图改变目录、unit或安装恢复语义，必须停止扩张并由 PM 另行提出具体 Xray-install Reference 问题；不能借本修复顺手重做 installer。

@@ -22,19 +22,18 @@ Constructor and `ServeHTTP` selector mechanics may extend the existing package s
 
 ## Minimal focused verification boundary
 
-The future Worker should add only the smallest focused C02-F75 handler cases needed to prove:
+最小 handler 验证行为：
 
 - body is not read; exact path ID/context reach C04-F03 once; success serializes exact `DeleteReport`;
 - dependency diagnostics use the frozen event/operation/phase and perform zero service calls;
 - a representative service error, including existing `CREDENTIAL_IN_USE`, is passed unchanged to the serializer and returned unchanged when writing succeeds;
 - one broken-writer case preserves both a service cause and writer cause through existing `joinErrors`.
 
-Do not repeat repository/SQLite/FK integration already proven by C04-F03, and do not inherit the source catalog's generic stream-disconnect/replay/broad error matrix as a mandatory suite. Nil request/writer mechanics need no combinatorial expansion beyond the existing handler pattern.
-
 ## Fresh Reviewer verification
 
-- startup/base: remote root Linux, clean detached worktree, `HEAD==origin/main==9d76cc7479d403601049b95c1d8c7ff8c759b3c7` before branch creation;
+- 验证基线：`9d76cc7479d403601049b95c1d8c7ff8c759b3c7`。
 - `python3 docs/source/planning_v2.0/tools/audit_spec.py`: 22/22 PASS, source call edges remain 641;
 - `(cd docs/source/planning_v2.0 && sha256sum -c ../../catalog/source_planning_v2.0.sha256)`: 23/23 OK; source diff against `origin/main` empty;
-- `git diff --check`: PASS; exact changed paths are the two active catalogs, this review, `docs/core/STATUS.md`, and `docs/pm/PM02/README.md`;
-- no product tests, full/race/vet/security/build/coverage or unrelated gates were run because this is a docs/catalog-only conflict correction.
+- `git diff --check`：PASS。
+
+该次未运行产品测试。

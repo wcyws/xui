@@ -60,7 +60,7 @@
 - 删除被后续合同替代的产品文字：N02-F01 各轮已拒绝的 bind/cleanup 实验及中间 blocker，只保留最终 direct-bind/lifecycle-flock 接受边界；N02-F03 不再列旧 slot.list/slot.activate 为 current；安装基础改为指向 N00-F01 完整 NodeID/DB 编排；N01-F04 指向 N01-F02 的 core-neutral DTO；N02-F04/F06/F07 不再声称 N02-F03 未实现。
 - 删除旧测试矩阵的执行命令要求、反复“必须/不得”的交付步骤与无效范围禁令；保留真正执行过的 focused/集成验证及必要限制。特别保留 N02-F03 当次全量测试的 root-sensitive 既有失败、C01-F58 task-note 顺序例外、C01-F06/F60 post-GREEN characterization 和 C04-F09 replacement Worker 未重跑全量的事实，未把它们改写为全绿或完整 RED/GREEN。
 - C03-F01 保留最终修正恢复的 Issue-required dependency stop，删除互相覆盖的中间指令；没有借文档清理删除真实业务保护。SecretCodec、credential bytes isolation、transaction rollback/cause 和 Node FK 等有功能价值的接口证据保留。
-- 修复 PM02 C01-F61 FK 文档损坏的相对链接，现正确指向 [SQLite RESTRICT 合同](REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md)。所有现有任务文件名保留，因此 PM README 任务链接不需删除；主任务/PM 文档 owner 负责同步“历史原文全留”等已失效的索引描述。
+- 修复 PM02 C01-F61 FK 文档损坏的相对链接，现正确指向 [SQLite RESTRICT 合同](REVIEW_2026-08-11_PM02_C01_F61_SQLITE_RESTRICT.md)。所有现有任务文件名保留，因此 PM README 任务链接不需删除。
 
 ## 验证与未覆盖边界
 

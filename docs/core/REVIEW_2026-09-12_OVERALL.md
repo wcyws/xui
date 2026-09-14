@@ -10,7 +10,7 @@
 
 | 范围 | 最终处理 |
 |---|---|
-| Role与启动 | 唯一入口、Astra medium/Luna max矩阵、Supervisor轻量职责、PM管理Worker并验收/合并、四Role文档义务、继任者确认后归档旧Supervisor；删除技能中的相反规则 |
+| Role与启动 | Role与启动规范已修订，具体修订证据见[Role报告](REVIEW_2026-09-12_ROLE_GOVERNANCE.md)，现行规则见[DELIVERY](DELIVERY.md) |
 | 状态与索引 | 删除旧工作锁、过期进度与冗余快照；用户原文保留。所有Role必须直接清理错误/过时内容，不能只加历史标记 |
 | 配置保存与应用 | 中心持久化、显式Push、节点单运行配置；配置标识贯穿上传/测试/实际应用/回读；失败显示真实运行与恢复结果 |
 | 流量 | 节点A独立、用户B中心跨节点累计，贡献去重、资格下发/执行回报；离线执行已有本地限制，恢复补账并同步，接受可能超额；重启/Push不得复活已受限用户 |
@@ -30,4 +30,4 @@
 
 [Role](REVIEW_2026-09-12_ROLE_GOVERNANCE.md)、[core](REVIEW_2026-09-12_CORE_DOCS.md)、[PM](REVIEW_2026-09-12_PM_WORKER_DOCS.md)、[任务合同](REVIEW_2026-09-12_HISTORICAL_WORKERS.md)、[独立复核](REVIEW_2026-09-12_FINAL_CHECK.md)分别保留实际范围与修改证据。未声称历史对话/全部业务源码全读，前轮未执行GitHub发布；正式继任的文档Git生命周期见 [Issue #1167](https://github.com/wcyws/xui/issues/1167)。
 
-正式继任集成保留远端4个有效Function与新增交付证据，当前534函数/1571点/788边；具体范围与验证以[进度](REVIEW_PROGRESS.md#正式接管与远端文档集成)为准。
+正式继任集成保留远端4个有效Function与新增交付证据，该次集成核验为534函数/1571点/788边；具体范围与验证以[进度](REVIEW_PROGRESS.md#正式接管与远端文档集成)为准。

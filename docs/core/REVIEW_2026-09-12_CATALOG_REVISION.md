@@ -4,10 +4,10 @@
 
 ## 范围与结果
 
-- 当前目录为530个Function、1562 points、783条唯一调用边。9个纯手工槽重复职责及4个独立入站额度职责退役；新增2个真正缺失的PM10职责：C23-F11贡献入账、C23-F12用户资格同步。
+- 本次修订检查点为530个Function、1562 points、783条唯一调用边。9个纯手工槽重复职责及4个独立入站额度职责退役；新增2个真正缺失的PM10职责：C23-F11贡献入账、C23-F12用户资格同步。
 - PM07由22项83点调整为18项66点，PM08由34项110点调整为29项97点，PM10由43项127点调整为42项124点，PM05由29项74点调整为28项71点；其余PM数量/点数不变。module map、active ownership和调用边同步。
 - 退役文件只保留ID→替代ID/原因，不保留失效签名与合同。退役仅改变文档目标，不删除业务实现。N07-F04保留本次失败恢复职责，N03-F08只按真实应用结果保存唯一配置状态。
-- active的name/input/output/debug实际移除旧手工槽、GetPair、StageOnly、用户节点独立B与展示总和限制语义；旧legacy ownership列移除。现有含slots的代码目录仅是待迁移实现位置，不表示旧产品流程继续有效。
+- active的name/input/output/debug实际移除旧手工槽、GetPair、StageOnly、用户节点独立B与展示总和限制语义；旧legacy ownership列移除。
 - `FUNCTION_CONTRACTS.md`逐项覆盖全部530项，迁入有效职责和具体协议字段职责，采用当前输入/输出/调用/状态责任/最小验证。原541节source03的有效职责已逐项对照迁移；其3类前置模板、4类后置模板及过时副作用模板按当前所有权收敛，旧审批和固定测试不复制，旧文件删除。
 - `API_COMMANDS.md`替代旧API表，完整列现有Handler路由、修订runtime/全局reset、19条补齐HTTP和9条结构化命令接入。简单adapter沿既有router/registry接领域service，不为了表格数量新增Function ID。
 

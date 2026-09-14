@@ -5,7 +5,7 @@
 - Immutable product Node fields begin with `id`, `alias`, `host`, `ssh_port`, `credential_id`; C03-F01 logical input is alias/host/port/credential and creates only a central record, while C03-F09 creates a new record from source metadata and overrides.
 - C01-F06 has exactly C03-F01/C03-F09 as callers and no Function callee. Repository-internal parameterized SQL and injected TxRunner therefore remain inside the existing call graph.
 - C04-F03 may delete a credential only when no Node references it and must return `CREDENTIAL_IN_USE` otherwise. A non-null `RESTRICT` FK is the atomic database truth for that relationship; an application-only precheck would race and would not protect other writers.
-- SQLite parses FK declarations but disables enforcement by default for each connection. XUI's `OpenControllerDB` DSN currently adds only `_pragma=busy_timeout=...`, and its explicit connection setup only enables WAL. Executing `PRAGMA foreign_keys=ON` once after `sql.Open`, inside a migration transaction, or only in migration tests does not configure every pooled production connection.
+- SQLite FK enforcement 必须对每个物理连接启用；`OpenControllerDB` 的 DSN 配置 `foreign_keys=ON`，与 per-connection `busy_timeout` 一起生效。一次 `PRAGMA foreign_keys=ON` 或 migration/test-only 配置不足以保证连接池。
 - Merged credential persistence already establishes the local pattern: domain `Definitions()` provider, version `2001`, explicit app composition, caller-owned `*sql.DB`, injected PM00 TxRunner, caller-owned ID, repository-owned UTC timestamps, `ON CONFLICT(id) DO NOTHING`, stable conflict/not-found/transaction phases, and preserved causes.
 
 ## Frozen minimal Node persistence entity
@@ -37,7 +37,7 @@ PM02 provides one fresh migration list from `migrations/controller/nodes.Definit
 - version `2002`;
 - name `create_nodes`;
 - no `schema_migrations`, DB open/close, global registry, package `init()`, `IF NOT EXISTS`, or second migration runner;
-- C01-F06 focused evidence explicitly passes credentials plus nodes `Definitions()` to the PM00 Migrator; it does not modify app composition. After the provider exists, PM00 C00-F03 separately appends nodes `Definitions()` after credentials, while the Migrator still sorts and atomically records versions.
+- credentials 与 nodes `Definitions()` 由 PM00 Migrator 消费；app composition root 显式追加各领域 provider，Migrator 统一排序并原子记录版本。
 
 The schema is logically fixed as:
 
@@ -60,7 +60,7 @@ CREATE INDEX idx_nodes_credential_id ON nodes(credential_id);
 
 The FK is immediate, not deferred, and has no cascade/set-null behavior. The child-key index is part of the same `2002/create_nodes` migration so future credential delete checks do not scan the full nodes table.
 
-PM00 C00-F02 must first amend the production `OpenControllerDB` connection policy so the modernc SQLite DSN enables `foreign_keys=ON` for every pooled connection, alongside the existing per-connection `busy_timeout`; it must directly prove `PRAGMA foreign_keys` is `1` on separately acquired connections and after reopen. A one-off `db.Exec(PRAGMA...)`, migration callback pragma, or test helper DSN is explicitly insufficient. C01-F06 remains blocked until that correction is merged.
+`OpenControllerDB` 必须保证每个 pooled connection 的 `PRAGMA foreign_keys` 为 `1`，并覆盖分别获取连接与重开 DB 的验证；不能用一次 `db.Exec(PRAGMA...)`、migration callback 或 test helper DSN 替代生产策略。
 
 ## Frozen C01-F06 Create behavior
 
@@ -77,19 +77,13 @@ PM00 C00-F02 must first amend the production `OpenControllerDB` connection polic
 
 - C03-F01 may later validate its request, generate the opaque ID, construct the minimal Node, and call C01-F06 exactly once. It does not deploy, SSH, probe, create Draft/Revision, or manage snapshots.
 - C03-F09 may later Get the source, apply only its owned metadata overrides, generate a distinct ID, and call C01-F06. Configuration copy remains PM15/PM17 work.
-- C01-F06 delivery does not by itself make the Node table production-composed. After PM02 delivers the provider, PM00 C00-F03 must explicitly append it in `RunControllerMigrations`; no registry/`init()` shortcut is allowed.
+- Node table 由 `RunControllerMigrations` 显式消费 nodes `Definitions()`；没有 registry 或 `init()` shortcut。
 - Enforced `ON DELETE RESTRICT` is the authoritative atomic protection for future C04-F03; C04-F03 must not use a race-prone standalone `COUNT` as the sole guard and no new call edge is added now.
-- Current C01-F61 wraps delete constraint failures as generic repository failure. Before C04-F03 starts, a narrow C01-F61 correction must classify the concrete FK-restrict cause as stable conflict/in-use repository semantics while preserving the driver cause; C04-F03 then maps that stable classification to `CREDENTIAL_IN_USE`. Missing credential remains not-found. This Reviewer does not implement or claim that boundary complete.
-
-## Explicit exclusions and minimal verification
-
-No product/test code; no Node Get/Update/Delete/List, C03 service implementation, HTTP/router/process, SSH, snapshots, Draft/Revision, C04-F03, C01-F61 product change, unrelated migration, Reference checkout, PM/Worker or next Function. Active call edges remain unchanged.
-
-This Reviewer delivery changes only the new review document, `docs/core/STATUS.md`, `docs/pm/PM02/README.md`, and the two directly corrected C00-F02/C01-F06 rows in `docs/catalog/active_function_ownership.csv`. Checks are limited to diff/path integrity, exact affected rows/edges, active ownership/call integrity, and immutable source audit/hash/diff. Product/full/race/vet/security/build/unrelated gates are not run.
+- C01-F61 将具体 FK-restrict cause 分类为稳定 conflict/in-use repository 语义并保留 driver cause；C04-F03 映射为 `CREDENTIAL_IN_USE`。Missing credential 保持 not-found。
 
 Fresh Reviewer results:
 
-- `git diff --check`: PASS; exact changed-path set is the four allowed paths above.
+- `git diff --check`: PASS.
 - active calls: 647 rows / 647 unique edges / zero missing endpoints; C01-F06 has no outgoing edge and exact incoming callers C03-F01/C03-F09; C04-F03 still calls only C01-F61.
 - C00-F02/C01-F06 corrected row fields: PASS.
 - immutable source audit: 22/22 PASS; source hash manifest: 23/23 OK; `docs/source/planning_v2.0/` diff against `origin/main`: empty.

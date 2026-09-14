@@ -1,8 +1,7 @@
 # C05-F01 SSH Dial transport contract review
 
-- Reviewer Session: `019ff045-aae7-7182-9004-0736a642c18e`
 - GitHub: [Issue #181](https://github.com/wcyws/xui/issues/181)
-- Baseline: `main == origin/main == 1586796cd3728c2f5b1da2afbb0c590a2fec029c`
+- 验证基线：`1586796cd3728c2f5b1da2afbb0c590a2fec029c`
 - Function: PM03 `C05-F01 Dial(ctx, endpoint, auth)`
 
 ## 检查范围
@@ -21,19 +20,11 @@ host-key callback，完成认证 handshake，并在失败时关闭传入的 `net
 
 ## 结论
 
-C05-F01 已具备最小真实实现条件。唯一下一切片是一个 PM03 Worker，仅实现
-`internal/controller/sshtransport` 下的 Dial primitive、focused tests，并把
-`golang.org/x/crypto/ssh v0.53.0` 加为 direct dependency。该版本支持当前 Go
-1.25，且与仓库既有 `golang.org/x/sys v0.46.0` 对齐；不需要为本切片升级
-`x/sys` 或引入第二个 SSH/SFTP library。
-
-本切片不是 Node→Credential→SSH 产品闭环。C05-F02 仍需把 Node endpoint、
-CredentialRef、ResolveAuth 与连接池接起来；C05-F04、Run/SFTP/bootstrap 均保持
-未实现。
+C05-F01 使用 `internal/controller/sshtransport` Dial primitive 与 `golang.org/x/crypto/ssh v0.53.0`。该版本支持 Go 1.25，并与 `golang.org/x/sys v0.46.0` 对齐。
 
 ## 冻结 Go seam
 
-允许 PM 在同包内按清晰性拆文件，但 public contract 保持以下形状：
+Go seam：
 
 ```go
 type Endpoint struct {
@@ -82,10 +73,7 @@ func (c *SSHConnection) Close() error
   discovery 或多认证 fallback。
 - `HostKeyVerifier` 是 mandatory dependency。transport 把 SSH callback 收到的
   host:port、remote address、algorithm 和 `key.Marshal()` 交给它；nil/typed-nil
-  verifier 在任何网络调用前失败。不得在 production 使用
-  `ssh.InsecureIgnoreHostKey`、静默接受、自动 TOFU、写 known_hosts 或发明 Node
-  host-key persistence。真正的 trust-source/persistence 仍是 C05-F02 之前需由
-  后续产品合同解决的 integration blocker。
+  verifier 在任何网络调用前失败。transport 不使用 `ssh.InsecureIgnoreHostKey`、静默接受、自动 TOFU、写 known_hosts 或自行增加 Node host-key persistence；首次信任由 [PRODUCT](PRODUCT.md#产品裁决与边界) 定义。
 - `golang.org/x/crypto/ssh` 类型不越过 `internal/controller/sshtransport` public
   seam。PM02 继续只拥有 `AuthMaterial`，不 import SSH library 或构造 signer。
 
@@ -144,7 +132,7 @@ classification 不依赖 resolver/platform 的包装细节。
 
 ## Focused deterministic proof
 
-PM 自行选择最简 test layout，但必须证明：
+最小验证行为：
 
 1. 一个 package-external caller test 以 in-process TCP SSH server 分别走通 password
    和 unencrypted private-key auth，验证 exact host/port/username、mandatory fixed
@@ -157,10 +145,6 @@ PM 自行选择最简 test layout，但必须证明：
 4. host-key reject和server auth reject均为 `SSH_AUTH`并保留原 cause；失败不返回
    connection。成功 transfer后 Close 并发/重复调用时底层 close至多一次且返回
    稳定结果。
-
-只运行 `internal/controller/sshtransport` focused test、必要的 package-external
-caller test、`gofmt -l` 和 `git diff --check`。不要求真实 host、全仓测试、race/coverage/
-security matrix、Run/SFTP/pool/bootstrap integration或无关 package验证。
 
 ## Adopted / rejected
 
