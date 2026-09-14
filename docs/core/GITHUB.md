@@ -39,12 +39,14 @@ PM README 与 PM tracking issue 必须互相链接；Worker 文件、issue 和 P
   只核对短证据和高层生命周期。跨 PM 契约变更同时通知 provider/consumer PM。
 - Reviewer 只处理 ownership、共享架构、Wave 或全局契约冲突，不审批普通 PR。
 - Reviewer 默认只读，在目标 PR 返回 Review/Comment，不创建分支。只有收到显式文档集成任务及允许
-  路径时，才为 canonical 文档创建一个分支和一个 PR；Reviewer 不承担产品代码修复。
+  路径时，才修改 canonical 文档；优先沿用任务指定的 Issue/分支/PR，没有既有对象时按授权建立唯一文档交付。Reviewer 不承担产品代码修复。
 
 ### Supervisor 自身文档交付
 
 Supervisor 修改本 Role 权属的全局文档，并负责该文档任务唯一 Issue、分支、PR 的合并和收口；
 “不合并”指普通产品 PR，不排除自身已授权文档交付。领域代码和领域文档仍由 owning PM 负责。
+
+文档任务的合并/关闭由该任务指定的集成者负责：Supervisor 收口自身全局文档，PM 收口领域文档，Reviewer 在明确授权下收口自己的文档 PR。参与既有总 PR 只授权允许路径的提交/推送时，由总任务集成者合并，参与者不另建 PR 或自行收口总任务。
 
 正常文档任务使用实际分配工作区的唯一文档分支提交；共享 main 干净时无需临时index。确需保留他人未提交成果时才选不覆盖文件/index的集成方式，不把特殊保全手段作为所有后继的固定流程。
 
@@ -54,7 +56,7 @@ Supervisor 修改本 Role 权属的全局文档，并负责该文档任务唯一
 
 GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任务分支、以及在 tracking issue 明确记录阻塞原因的暂停分支。没有 Open PR、没有阻塞记录且未合入的分支属于孤儿分支。
 
-每个任务按以下状态闭环：
+普通产品任务按以下状态闭环；文档任务沿用同一对象唯一性与证据要求，管理/合并责任按上方文档交付授权，不虚构 Worker：
 
 1. **创建**：Issue 已存在；分支记录 Role、任务/Function IDs、基线 commit 和允许路径。
 2. **活动**：PM README 与 tracking issue 的已指派 Worker/branch/PR 必须一致，且正式任务独立可见、可恢复；运行、自然完成待验收与异常按 DELIVERY 的 lifecycle truth 区分。同一 PM 只有一个未收口 Worker；branch 或文档文本不能替代真实任务/turn 状态。
@@ -64,7 +66,7 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 5. **回收**：integrating PM 在合并后确认远端 head branch 删除，并回收干净的临时 worktree 和已合并
    本地分支；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
 
-Worker 创建返回排队回执时只读核验原请求是否 materialize，不重复创建。启动明确失败、prompt conflict，或回读确认任务异常中断且尚未完成时，PM 才把该链记为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。等待超时、查询错误、idle 或自然 completed 本身不是失败；先按 DELIVERY 核对最新 turn 与最终返回。Luna模型不可用且Terra可用时先按DELIVERY在原任务切换，不重新创建。若 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用且无可用的已授权模型：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再询问或额外探测。GitHub 状态是恢复记录，不得反向证明 Role Active；若确认PM任务也异常中断且尚未完成，由Supervisor按DELIVERY处理原PM恢复，不能越级处理Worker。
+Worker 创建返回排队回执时只读核验原请求是否 materialize，不重复创建。启动明确失败、prompt conflict，或回读确认任务异常中断且尚未完成时，PM 才把该链记为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。等待超时、查询错误、idle 或自然 completed 本身不是失败；先按 DELIVERY 核对最新 turn 与最终返回。Luna模型不可用且Terra可用时先按DELIVERY在原任务切换，不重新创建。若 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用且无可用的已授权模型：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再重复询问额度或作额外额度探测；恢复仍按唯一启动链核对任务、Git/GitHub 和允许路径。GitHub 状态是恢复记录，不得反向证明 Role Active；若确认PM任务也异常中断且尚未完成，由Supervisor按DELIVERY处理原PM恢复，不能越级处理Worker。
 
 Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上的旧副本不代表任务可以重复
 启动。integrating PM 以 fresh PR metadata、exact head 和 PR 分支 README 为准完成合并收口；Supervisor

@@ -7,7 +7,7 @@ User
   ↓
 Supervisor（长期、轻量、面向用户）
   ├─ Reviewer（仅在需要全局判断时创建；结论后退出）
-  └─ PM（一个完整领域的持久工作区）
+  └─ PM（一个完整领域的持久文档与任务上下文）
        └─ Worker（一个函数或最小内聚任务的短会话）
 ```
 
@@ -43,15 +43,15 @@ Supervisor（长期、轻量、面向用户）
   新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
   完成启动交接。Supervisor/PM 启动提示必须链接 ZCODE_COLLABORATION 并提醒自然调度/Function 收口时的 Reserve 判断及短回执责任。
-- 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。旧轮停止/交接要求须注明适用任务；用户已开启新一轮并授权继续时，直接替换失效 current，原文留 archive，不把旧轮停止继承为新轮禁令。
+- 新 Role 或独立新任务使用新正式 Session，不把旧 Session 改派为另一 Role。恢复、返修或继续同一未完成任务不属于新建，应沿原任务及 Issue/branch/PR 核对；用户明确要求复用时按该授权执行，不因旧 turn 已结束就重复创建。已交付能力不重复实施；同一文档总任务的后续复核不等于重做已交付产品。旧轮停止/交接要求须注明适用任务；用户已开启新一轮并授权继续时，直接替换失效 current，原文留 archive，不把旧轮停止继承为新轮禁令。
 - 用户已明确授权按实际需要直接 create_thread，无需逐次批准。若新建失败且未收到任何回复，立即停止创建，不重试新建、不另建替代 Session；保留原请求和回执，只读查询是否已有结果，避免冗余。排队 clientThreadId 只证明请求已接受，仍须核验实际任务；这不是产品方向确认要求。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
 - 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
-- 正式 Role 使用创建流程实际分配给本任务的 cwd；“assigned cwd”不等于“必须是隔离 worktree”。
+- 正式 Role 使用创建或恢复流程实际分配给本任务的 cwd；“assigned cwd”不等于“必须是隔离 worktree”。
   Supervisor 的用户协调、调度、只读核对与权属文档维护不以独立 worktree 为前提；本任务实际分配为
   `/work/xui` 时可在那里履职。新建需要产品分支修改的 PM/Worker 默认选择 App 分配的隔离 worktree；
-  只读 Reviewer 不因角色名称被要求另建工作树。各 Role 不得自行换到他人目录或另建 worktree 替代 assigned cwd。
+  只读 Reviewer 不因角色名称被要求另建工作树；获明确文档集成权的 Reviewer/PM 也按实际 assigned cwd 和允许路径工作，共享目录须明确唯一写入归属。各 Role 不得自行换到他人目录或另建 worktree 替代 assigned cwd。
 - 启动提示只写“实际分配 cwd”，不得预写未分配的目录或把前任的隔离方式变成继任硬条件。目录/状态与
   提示不一致时先查本节、实际任务元数据及用户最新要求；已有规则能解决的环境差异由对应 Role 自行处理。
 - 目录使用权不授权覆盖他人未提交成果。共享 main 在自然收口时应与 origin/main 同步；更新前核对活动Role、工作树和本地提交，干净且可快进时直接更新。存在未交付修改时先查归属并保全或集成，不盲目reset/clean。用户已授权的旧文档覆盖同步可执行，不将一次历史保全变成永久冻结checkout。仍明确指定的worktree/ref/证据包保留至其解除条件满足。
@@ -103,6 +103,8 @@ Supervisor（长期、轻量、面向用户）
 ## 实施顺序
 
 ### 全局并发规则
+
+以下是默认上限；用户对当前任务的明确收紧要求优先，按其适用轮次执行，不把临时运行限制改写为长期矩阵。
 
 - 非 Zcode 场景下，活动正式 Session 总数最多 5 个并包含 Supervisor：`1 Supervisor + 最多 2 PM + 每个 PM 最多 1 Worker`。允许 `Supervisor + 2 PM + 2 Worker` 两条完整链并行；Reviewer 也计入总数，创建 Reviewer 时必须保证总数不超过 5，并由 Supervisor 判断是否暂停一条实现链以避免全局判断与冲突实现同时推进。
 - Supervisor 在上述总额度内安排 Role；Wave 表示依赖阶段，不表示同一 Wave 的全部 PM 必须同时启动。最多只能有 2 个活动 PM，每个 PM 只能有 1 个 Active Worker。Subagent 不能作为绕过正式 Session、PM 数或 Active Worker 上限的替代 Role。
@@ -243,7 +245,7 @@ Type/interface/DTO/command：
 - Reviewer → Supervisor：全局拆分、依赖、Reference 和真实风险。
 - Supervisor → 用户：产品能力、关键决定、阻塞和下一步，不汇报逐函数流水账。
 - Worker → PM：Function IDs、commit/PR、实际修改路径、验证命令与结果、遗留项；PM 现场核对后才更新本领域进度。
-- PM → Supervisor：短证据包包含 branch/commit 或 PR、README 状态变化、可复查验证和跨 PM 交接。Supervisor 在 Wave/contract 边界抽查真实 Git 和关键测试，不以口头汇报代替完成证据。
+- PM → Supervisor：短证据包包含 branch/commit 或 PR、README 状态变化、可复查验证和跨 PM 交接。Supervisor 在 Wave/contract 边界抽查真实 Git 和 PM 已提交的关键验证证据；需要补充运行验证时交 PM 执行，不亲自做产品终验，也不以口头汇报代替完成证据。
 
 GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
@@ -266,7 +268,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 - Subagent 只向父 Session 返回结果，不拥有独立 Role 状态。
 
 任何“完成”声明都必须有实际差异、GitHub 状态和可复现验证证据。普通产品 PR 由 integrating PM 合并并
-同步收口 Issue、PM current、Worker/PM Session、远端分支和 worktree；Supervisor 只核对高层生命周期，
+同步收口 Issue、PM current、Worker Session、远端分支和其管理的临时 worktree；PM Session 的结束/归档由 Supervisor 管理。Supervisor 核对高层生命周期，
 不执行产品 PR 合并或代码终验。
 
 ## Supervisor 高层核对
@@ -275,7 +277,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 2. 依据 owned paths、共享 contract 和调用边选择最多 2 个无冲突 PM，每个 PM 最多运行 1 个 Worker；
 3. 对照 PM 短证据、PR、Function IDs 和验证结果确认真实完成度，不做逐行终验；
 4. 检查 provider/consumer 交接是否已经被实际调用方消费，而不是只定义空接口；
-5. 出现 ownership、共享状态、Wave 或产品范围冲突时，新建阶段性 Reviewer Session；
+5. 出现 ownership、共享状态、Wave 或产品范围冲突时，按任务连续性安排阶段性 Reviewer；同一任务恢复不重复新建；
 6. 每批任务启动前和 integrating PM 收口后核对 Open PR、远端分支、worktree、本地分支与正式 Role；
    脏 worktree 只登记阻塞、不强删；
-7. 每个 Wave 结束验证可运行的端到端用户能力，不以函数数量或 PR 数量代替产品进度。
+7. 每个 Wave 结束由对应 PM 提供可运行的端到端用户能力证据，Supervisor 核对其范围与缺口，不以函数数量或 PR 数量代替产品进度。

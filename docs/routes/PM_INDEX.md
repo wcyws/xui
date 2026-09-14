@@ -80,7 +80,7 @@ PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
 允许修改的代码路径：
 允许修改的文档路径：
 需要保持的错误/日志行为：
-Reference 文件（没有则写无）：
+Reference：按 USER_REQUIREMENTS“参考项目与提问顺序”实际读取；列 commit/文件及采用/不采用原因，无适用参考时列已查范围与未决问题：
 完成后如何证明行为：
 修改链路、调用关系与数据流闭环：
 GitHub PM issue / Worker issue：

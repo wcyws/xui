@@ -2301,7 +2301,7 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 更新别名、SSH、流量模式等。 |
+| Responsibility | 仅更新 patch 中显式提供的 Alias、Host、SSHPort、CredentialID；NodeUsageMode 归独立 TrafficPolicy，不属于 Node patch。 |
 | Input | 节点字段 patch |
 | Output | Node |
 | Caller / actor | C02-F11 |
@@ -2515,7 +2515,7 @@
 | Caller / actor | C04-F01;C04-F02;C04-F08;C04-F09 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 只显示类型、名称、更新时间；CredentialView包含id/name/type/updated_at，不回传秘密。 |
+| Result / debug | CredentialView 目标包含 id/name/type/updated_at，不回传秘密；当前 view.go 仍缺 id，不能以三字段实现替代目标。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

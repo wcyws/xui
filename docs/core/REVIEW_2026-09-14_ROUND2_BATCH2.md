@@ -53,6 +53,7 @@
 - PM09 `5f39de74`：定向核对七份文档的实际修订正文与差异，并全文读 [领域报告](../pm/PM09/DOCUMENT_REPAIR_1303.md)。reader/polling 分离、真实 Task List consumer、单运行 collector 及旧 assertion 证据均已整理；四条原待办已删除。本次仅把其报告启动账号/home/cwd流水改为中性描述，领域原文不变。
 - PM04 `5c39cdfb`：实际 diff 已删除 C02-F27 已解决 catalog 待办；对应 current edge 仍无 DecodeJSON 假边，原 bodyless GET/验证保留。
 - PM13 `8a26d805`：逐项读取 README、C02-F50、C25-F04 的修订 diff；已改为真实 HTTP/只读 UI consumer，并区分写操作/Task 后继。结合本次 Web/route/app 代码再次确认接入，不以 commit 声明替代内容核对。
+- PM02 `068d80e5`：全文读领域修复报告，定向核对16份改动文档的修订正文，确认 host-key、CredentialView、已接入 consumer 与旧 catalog 待办已整理；不是重做34份全文。四条旧文档待办从本报告删除，逐文件状态同步。host-key 确认链与 CredentialView 缺 id 仍是产品差距。按 PRODUCT“Node 修改合同”、API_COMMANDS HTTP目标及完整 `nodes/update.go`、`credentials/view.go`，本次同步修正 C03-F02 responsibility 四字段范围、C04-F05 debug 的含 id 目标/三字段事实；完整合同与 CSV 一致，调用/反向关系未变。PM02报告中两项 catalog 请求至此已处理，其只读报告与全局索引交 Supervisor 同步。
 - PM09 报告指出的 `internal/controller/dashboard/summary.go:44–45` 旧 provider 注释仍在允许文档范围外；交 PM09/PM00 后续获授权时处理，不计作产品或文档业务缺口已清零。
 
 N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI 目标均保留：现有 leaf 未覆盖并不等于目标错误。PM11/PM15 本批只有 README、没有 task；已理解产品边界，未开展对应全领域代码审计，不声称领域清零或实现完成。
@@ -70,9 +71,9 @@ N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI �
 
 | 文件 | 本次处理 |
 |---|---|
-| [pm/PM02/README.md](../pm/PM02/README.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/C02-F11.md](../pm/PM02/workers/C02-F11.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM02/workers/C03-F02.md](../pm/PM02/workers/C03-F02.md) | 全文；仅修通用规则，领域问题见后表。 |
+| [pm/PM02/README.md](../pm/PM02/README.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/C02-F11.md](../pm/PM02/workers/C02-F11.md) | 前批全文；通用规则修订证据保留；相关PM02文档待办已清，本次未重读。 |
+| [pm/PM02/workers/C03-F02.md](../pm/PM02/workers/C03-F02.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM02/workers/C04-F06-F07-secret-codec.md](../pm/PM02/workers/C04-F06-F07-secret-codec.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM02/workers/c01-f06-node-repo-create-136.md](../pm/PM02/workers/c01-f06-node-repo-create-136.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM02/workers/c01-f07-node-repo-get-190.md](../pm/PM02/workers/c01-f07-node-repo-get-190.md) | 全文；未修改，不冒充逐函数实现验收。 |
@@ -85,25 +86,25 @@ N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI �
 | [pm/PM02/workers/c01-f60-list-94.md](../pm/PM02/workers/c01-f60-list-94.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM02/workers/c01-f61-credential-repo-delete-125.md](../pm/PM02/workers/c01-f61-credential-repo-delete-125.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM02/workers/c01-f61-fk-conflict-145.md](../pm/PM02/workers/c01-f61-fk-conflict-145.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c02-f08-handle-list-nodes.md](../pm/PM02/workers/c02-f08-handle-list-nodes.md) | 全文；仅修通用规则，领域问题见后表。 |
+| [pm/PM02/workers/c02-f08-handle-list-nodes.md](../pm/PM02/workers/c02-f08-handle-list-nodes.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM02/workers/c02-f09-handle-create-node-314.md](../pm/PM02/workers/c02-f09-handle-create-node-314.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c02-f13-handle-test-node-ssh.md](../pm/PM02/workers/c02-f13-handle-test-node-ssh.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM02/workers/c02-f71-list-credentials-101.md](../pm/PM02/workers/c02-f71-list-credentials-101.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c02-f72-handle-create-credential-109.md](../pm/PM02/workers/c02-f72-handle-create-credential-109.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c02-f73-get-credential-92.md](../pm/PM02/workers/c02-f73-get-credential-92.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c02-f74-update-credential-122.md](../pm/PM02/workers/c02-f74-update-credential-122.md) | 全文；未修改，不冒充逐函数实现验收。 |
+| [pm/PM02/workers/c02-f13-handle-test-node-ssh.md](../pm/PM02/workers/c02-f13-handle-test-node-ssh.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c02-f71-list-credentials-101.md](../pm/PM02/workers/c02-f71-list-credentials-101.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c02-f72-handle-create-credential-109.md](../pm/PM02/workers/c02-f72-handle-create-credential-109.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c02-f73-get-credential-92.md](../pm/PM02/workers/c02-f73-get-credential-92.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c02-f74-update-credential-122.md](../pm/PM02/workers/c02-f74-update-credential-122.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM02/workers/c02-f75-delete-credential-161.md](../pm/PM02/workers/c02-f75-delete-credential-161.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM02/workers/c03-f01-create-node-311.md](../pm/PM02/workers/c03-f01-create-node-311.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c03-f05-list-nodes.md](../pm/PM02/workers/c03-f05-list-nodes.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM02/workers/c03-f06-test-node-ssh.md](../pm/PM02/workers/c03-f06-test-node-ssh.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c04-f01-create-credential-106.md](../pm/PM02/workers/c04-f01-create-credential-106.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c04-f02-update-credential-117.md](../pm/PM02/workers/c04-f02-update-credential-117.md) | 全文；未修改，不冒充逐函数实现验收。 |
+| [pm/PM02/workers/c03-f05-list-nodes.md](../pm/PM02/workers/c03-f05-list-nodes.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c03-f06-test-node-ssh.md](../pm/PM02/workers/c03-f06-test-node-ssh.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c04-f01-create-credential-106.md](../pm/PM02/workers/c04-f01-create-credential-106.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c04-f02-update-credential-117.md](../pm/PM02/workers/c04-f02-update-credential-117.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM02/workers/c04-f03-delete-credential-155.md](../pm/PM02/workers/c04-f03-delete-credential-155.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM02/workers/c04-f04-resolve-auth-84.md](../pm/PM02/workers/c04-f04-resolve-auth-84.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c04-f05-mask-credential-87.md](../pm/PM02/workers/c04-f05-mask-credential-87.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c04-f08-get-credential-89.md](../pm/PM02/workers/c04-f08-get-credential-89.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c04-f09-list-credentials-97.md](../pm/PM02/workers/c04-f09-list-credentials-97.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM02/workers/c05-f02-host-key-provider.md](../pm/PM02/workers/c05-f02-host-key-provider.md) | 全文；仅修通用规则，领域问题见后表。 |
+| [pm/PM02/workers/c04-f05-mask-credential-87.md](../pm/PM02/workers/c04-f05-mask-credential-87.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c04-f08-get-credential-89.md](../pm/PM02/workers/c04-f08-get-credential-89.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c04-f09-list-credentials-97.md](../pm/PM02/workers/c04-f09-list-credentials-97.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
+| [pm/PM02/workers/c05-f02-host-key-provider.md](../pm/PM02/workers/c05-f02-host-key-provider.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM03/README.md](../pm/PM03/README.md) | 全文；仅修通用规则，领域问题见后表。 |
 | [pm/PM03/workers/C05-F01-SSH-DIAL-184.md](../pm/PM03/workers/C05-F01-SSH-DIAL-184.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM03/workers/C05-F02-CONNECTION-POOL.md](../pm/PM03/workers/C05-F02-CONNECTION-POOL.md) | 全文；仅修通用规则，领域问题见后表。 |
@@ -142,10 +143,6 @@ N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI �
 
 | Owner | 位置 | 事实与建议 |
 |---|---|---|
-| PM02 | `workers/c05-f02-host-key-provider.md:14–25,47,94,110` | 仍把 changed key 自动替换成功、禁止 manual confirm 当冻结目标，并称 PM03 pool 未实现。真实 provider `host_key_provider.go:76–128`、repo `host_key.go:134–178` 仍自动替换，manager `manager.go:130–150` 已绑定；PRODUCT:252 已要求 key/地址变化经 UI 确认。owner 应区分历史实现与现行目标、删除过时目标/未接入状态，保留首次/相同/持久化/失败不变等验证；实际确认链缺口留产品任务，不反向放宽用户裁决。 |
-| PM02 | `workers/c02-f71-list-credentials-101.md:3–5`、`workers/c02-f72-handle-create-credential-109.md:5`、`workers/c02-f73-get-credential-92.md:5`、`workers/c02-f74-update-credential-122.md:5`、`workers/c04-f01-create-credential-106.md:3`、`workers/c04-f05-mask-credential-87.md:3`、`workers/c04-f08-get-credential-89.md:7`、`workers/c04-f09-list-credentials-97.md:5–7` | CredentialView 的有效当前 API 目标要求 id/name/type/updated_at（API_COMMANDS:7、C02-F71 debug）；真实 `credentials/view.go:8–21` 和 List handler 只有三字段，没有 id。owner 对齐相关 task 的目标/实现缺口并保留既有三字段验证记录；本批没有把 catalog/API 的 id 目标倒改掉。 |
-| PM02 | `workers/C03-F02.md:30–31,81`；`workers/c03-f06-test-node-ssh.md:17,42–57`；`workers/c03-f05-list-nodes.md:6,23–24,38–39`；`workers/c02-f08-handle-list-nodes.md:66–68` | C02-F11 PATCH、C02-F13 SSH test、C02-F08 list 已在 app/router 注入注册。删除“consumer 未实现”和已合并 PR 仍待验收/merge 的 current 说法，保留对应 leaf 原边界。C28-F01 真实 persisted reader直接用 C01-F10，不把它误列成已接通 C03-F05；C28-F02 等规划保留。 |
-| PM02 | `workers/c02-f08-handle-list-nodes.md:47–48,66–68`；`workers/c02-f13-handle-test-node-ssh.md`“文档冲突”；`workers/c03-f05-list-nodes.md:78–79`；`workers/c03-f06-test-node-ssh.md:62–63` | 本次 catalog 已修 bodyless/间接假边和当前 Node list 描述；owner 删除已解决的“未来 catalog integration”旧待办，保留尚未接入的 Snapshot/筛选规划，不凭它新增 provider。 |
 | PM03 | `workers/C05-F02-CONNECTION-POOL.md:5`；`workers/C05-F05-RUN-STREAM.md:45` | pool 已由 Run/RunStream 等消费，Bootstrap layout 与 state initializer 已消费 RunStream；`app/controller.go` 已接 SSH test/Kernel HTTP，不能继续以“当前没有上层 production caller”描述领域现状。任务原“本片没改上层”仍是可保留历史范围。 |
 | PM03 | `workers/C05-F06-UPLOAD.md:37`；`workers/C07-F06-INITIALIZE-NODE-STATE.md:23,31,35,55` | “优先 C07-F03 Upload”与“already-uploaded agent”仍是旧 Bootstrap 输入说明。PRODUCT:190–206 已要求节点自下载且执行前校验；真实 `node_state.go:35–38,156–161` 只有 NodeID/AgentBinary 与 init命令。owner 改为节点本地已校验产物路径，区分尚缺下载/校验编排；保留通用 SFTP 与现有 init 参数，不开发或假称自下载完成。 |
 | PM03 | `workers/C07-F06-INITIALIZE-NODE-STATE.md:61–62,129–131`；`workers/C07-F04-INSTALL-NODE-LAYOUT.md:3,98` | Agent unit 已是 `templates.go:77` 的无参数 ExecStart，旧“unit违反config-only”阻塞应删除；`InitNodeConfig`/C07-F06 没有 Core/API 传递与 writer 的缺口仍有效，PM03 README:113、PM01 README:105 已区分。#993/#990 已 merged，删除仍待验收/merge 的旧状态；保留 C07-F09 未闭合的真实范围。 |
@@ -231,7 +228,7 @@ C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不�
 
 ## 第二部分未读范围
 
-原113份 README/task/WEB 逐文件清单已全部全文读取，没有剩余文件。这个分母不包括 PM00/01/05/17 已另交付范围、PM06/07其他领域任务、后续新增文件、全部源码/测试、全部 catalog 或历史索引目标；未读代码范围如上，不据此宣称全产品文档或端到端验收完成。PM02/03与本批PM08/10/16领域问题仍待owner，本总任务保持进行。
+原113份 README/task/WEB 逐文件清单已全部全文读取，没有剩余文件。这个分母不包括 PM00/01/05/17 已另交付范围、PM06/07其他领域任务、后续新增文件、全部源码/测试、全部 catalog 或历史索引目标；未读代码范围如上，不据此宣称全产品文档或端到端验收完成。PM03与本批PM08/10/16领域问题仍待owner，本总任务保持进行。
 
 ## 验证与交接
 

@@ -69,7 +69,7 @@ UI 展示、read-only CLI、准确局部 Bug。
 
 - schema、migration 编号/注册、composition root、shared contract；
 - 跨 PM ownership/架构裁决或 Codex 下一步必须等待的 provider；
-- 密钥、危险删除/恢复、事务一致性、并发、生命周期、polling、Slot apply、traffic/quota enforcement；
+- 密钥、危险删除/恢复、事务一致性、并发、生命周期、polling、节点配置 Apply、traffic/quota enforcement；
 - 需要猜产品语义、扩类型、发明默认值或先做专项实验的任务；
 - 覆盖率、fuzz、安全/合规专项、重复索引、低价值 mock/test 矩阵或其他 busywork。
 
