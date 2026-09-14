@@ -37,6 +37,8 @@ Supervisor在共享 `/work/xui` 接续唯一草稿PR [#1304](https://github.com/
 3. PM07/08固定revision与Bundle、节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
 4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。计数与policy存储已有，不能写成持久层整体缺失。
 
+5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；本轮只记录差距，不改产品。
+
 上述是产品缺口，不是恢复旧stack的任务队列。下一产品任务须按真实依赖和用户授权选取；本轮仅整理文档。
 
 ## 协作与保全
