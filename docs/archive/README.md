@@ -106,6 +106,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-14 文档清理 #1302](https://github.com/wcyws/xui/pull/1302)：删除失效交接/请求、精简Review、同步current/调用关系/引用；PM04/PM06分别由#1300/#1301清理，实际范围与最终回执见[Issue #1297](https://github.com/wcyws/xui/issues/1297)。
+
 - [2026-09-14 启动与职责歧义修订](../core/REVIEW_2026-09-14_ROLE_WORDING.md)：本轮实际全文/局部阅读范围、具体误导和修正，不代表全产品文档审查。
 
 - [2026-09-13 中心持久配置与同次读取边界](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)：PM17 C01-F21 首片、生产 migration 特许、后继 PM04 事务读入口与 PM17 冻结责任、历史六级 stack 的 exact heads 和保全交接；定向判断，不是产品验收。
