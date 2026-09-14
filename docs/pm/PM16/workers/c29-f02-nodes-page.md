@@ -1,8 +1,8 @@
 # C29-F02 — NodesPage persisted-node-list consumer
 
-- 状态：PM accepted / merge-ready。
+- 状态：只读持久 Node 列表已交付；PR #1009 已合并。
 - PM / tracking / Worker Issue：PM16 / [#5](https://github.com/wcyws/xui/issues/5) / [#1008](https://github.com/wcyws/xui/issues/1008)
-- branch / base / target：`pm16/c29-f02-nodes-page` / `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4` / `main`
+- 原交付 branch / base / target：`pm16/c29-f02-nodes-page` / `17b5a231cd7e2c82fd8c7e37454e9ac39bcbb0f4` / `main`
 
 ## 任务
 
@@ -16,31 +16,11 @@
 
 禁止：retry、polling、fallback、mock fallback、第二 API；不得推导、过滤或展示 online/health/latency/region/Xray version/inbound count/Snapshot/offline。catalog 的“不隐藏离线节点”只解释为不筛除任何持久行。status-rich mock 保留为显式 dev/test/demo negative control，production 不引用 mock。
 
-允许修改的代码路径：
+范围边界：本交付只读持久列表，不实现 Node detail、后端或状态派生。Nodes 新增、SSH 测试、复制与 Bootstrap 仍是未完成的页面目标；只读子集无遗留不代表完整 C29-F02 完成。
 
-- `web/src/api/types.ts`
-- `web/src/api/ApiClient.ts`
-- `web/src/api/restApiClient.ts`
-- `web/src/api/unavailableApiClient.ts`
-- `web/src/api/mockApiClient.ts`
-- `web/src/api/mockData.ts`
-- `web/src/api/index.ts`
-- `web/src/hooks/useApiData.ts`
-- `web/src/pages/NodesPage.tsx`
-- `web/README.md`
-- 为证明 frozen contract 必需的精确 web 测试文件
+## 原交付验证证据
 
-允许修改的文档路径：本文件、`docs/pm/PM16/README.md`。Worker 不改 tracking Issue；PM 负责 GitHub 生命周期。
-
-不在本任务处理：任何 Go/backend、Dashboard、Node detail、Xray、catalog；C03-F05/C02-F08 filter/sort/Snapshot/DecodeJSON/C01-F36 漂移；覆盖率、安全或无关矩阵；额外抽象与相邻功能。
-
-完成证据：fresh `npm ci`、`npm run typecheck`、`npm run build`；动态两行顺序与七字段、`[]`、loading、network、合法 backend error、malformed JSON/envelope/row、status-rich mock negative control、production 不引用 mock且只发一次 GET；真实 Controller/SQLite + built SPA browser smoke。测试只证明本功能。
-
-修改链路、调用关系与数据流闭环：必须从真实 HTTP response 到 browser DOM 可复查；不得以 fixture、静态 HTML 或 source assertion 代替真实 smoke。
-
-明确允许但尚未完成的技术债及退出条件：无。
-
-## Ready handoff evidence
+以下 npm、contract 和浏览器结果属于原交付版本，本轮文档修复未重跑。原修改路径中的 `web/README.md` 已迁为 [WEB](../WEB.md)，不是当前文件入口。
 
 - 修改路径：`web/src/api/types.ts`、`web/src/api/errors.ts`、`web/src/api/restApiClient.ts`、`web/src/api/mockApiClient.ts`、`web/src/api/mockData.ts`、`web/src/pages/NodesPage.tsx`、`web/README.md`、`web/tests/restApiClient.contract.test.mjs`，以及本 task/PM16 current 文档。
 - Fresh checks：`npm ci`、`npm run typecheck`、`npm run build`、`bash web/build-production.sh` 均通过；contract test `node tests/restApiClient.contract.test.mjs` 通过。
@@ -49,17 +29,11 @@
 - Synthetic socket-reset network harness 中 Chromium 对幂等 GET 发生了传输层重试；这是浏览器网络栈行为，应用仅执行一次 `fetch`，由 contract test 的 invocation count 复核。
 - 遗留项/blocker：无。为 browser smoke 补装了当前用户环境缺失的 Chromium 运行库，不改变仓库代码或产品行为。
 
-## PM acceptance / merge-ready
+## 原 PM 验收与合并
 
 - PM 独立验收：exact head `ab9081bd`（`ab9081bd148457447a0e36b0a9d0ea570b9797e2`）已通过 review，无代码 finding。
 - Fresh 验收：`npm ci`、`npm run typecheck`、`npm run build`、`node tests/restApiClient.contract.test.mjs` 均通过。
 - 真实验收：Controller/SQLite + embedded built SPA browser smoke 通过，真实数据库两行节点按七列顺序展示；无 blocker、无 tech debt。
-- 生命周期：由 [PR #1009](https://github.com/wcyws/xui/pull/1009) merge 完成；此处不伪造 merge SHA。
+- 生命周期：由 [PR #1009](https://github.com/wcyws/xui/pull/1009) merge 完成，merge SHA `c5b0afe9af1c690a1e16e074e95e01e3e6368cc1`（本轮 fresh GitHub 核验为 MERGED）。
 
-文档整理：Ready handoff 前把本文件和 PM16 README 更新为准确 current/证据；无追溯价值的旧文字直接修正，不创建额外计划文档。
-
-启动按 [docs/README 唯一链](../../../README.md#唯一启动链)及 [PM/Worker 路由](../../../routes/PM_INDEX.md)执行；按相关性读取本任务与直接依赖。模型、权限、实际 assigned cwd、自有配置认证和 Git/GitHub 生命周期统一按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)及 [GITHUB](../../../core/GITHUB.md)核验，不沿用旧账号、目录或 Session 指令。
-
-文档冲突：catalog 的状态语义与当前持久 DTO 漂移已由 frozen contract 裁决为“不筛除任何持久行”，本任务不改 catalog、不发明状态；其他冲突立即报 PM。
-
-Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
+当前 REST 范围见 [WEB](../WEB.md#api-boundary)，领域目标与后续恢复入口见 [PM16 README](../README.md)。
