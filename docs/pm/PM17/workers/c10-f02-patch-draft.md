@@ -1,14 +1,6 @@
 # C10-F02 — Structured Draft patch persistence
 
-PM17 / [Function #1273](https://github.com/wcyws/xui/issues/1273) / [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f02-1273`，target main，baseline `20c8ef48f7266566a3b7f865bff1e6153ed193b4`。PM建立唯一PR；Worker在实际assigned树detached提交，不创建分支/PR、不push。
-
-## Worker route/current 与边界
-
-唯一启动链：实际assigned cwd `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md`索引 → `docs/archive/README.md`索引 → 本task（Worker route/current）；再读PM17 README、完整DELIVERY/GITHUB、PRODUCT相关中心保存/身份边界、F02和F21/F22直接合同与代码。核验真实Session、Luna/max/danger-full-access/never、当前Linux用户自有HOME/CODEX_HOME/config/auth ownership、sudo、Git/GitHub身份，不输出密钥。先commentary回报启动短包，PM核验后再实施。
-
-仅在创建流程assigned工作树操作，不手工另建、不操作共享/work/xui或其他Role树。产品只新增 `internal/controller/drafts/patch.go`、`patch_test.go`；文档只修改本task。确需store改动先交PM判断；不改types/document/replace/preview、HTTP/app/PM04/PM10/compiler/deployment/shared contracts/go.mod/migrations。不得删除业务代码/fallback。关键产品选择、路径冲突、未授权业务删除沿 Worker→PM17→Supervisor 上报，普通实现细节先实际参考源码自主择优。
-
-阶段性直接整理本task current/实现/最小验证，保留有效合同及证据，不只堆顶部。历史/索引超权限时给PM准确位置，由PM整理README/catalog；不读全史。必要历史仅F21/F22/F03 task中的既有接口证据；#1253 comment5653647172只用于旧stack保全，不恢复旧Role。/tmp/xui-pm17-f21-preservation、refs/pm17-preserve/pr-*以及#197/#201和#209→211→213→215旧base/独有提交全部保留，不rebase/delete。Worker不读取、管理或等待Zcode。
+PM17；[Function #1273](https://github.com/wcyws/xui/issues/1273)；[已合并 PR #1274](https://github.com/wcyws/xui/pull/1274)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)。本文保留接口与验证证据，当前领域入口见 [README](../README.md)。
 
 ## 冻结接口与语义
 
@@ -20,7 +12,7 @@ PM17 / [Function #1273](https://github.com/wcyws/xui/issues/1273) / [tracking #1
 
 编码/typed结构验证复用F22，错误零Draft且保留provider code/cause，不回显document/凭据。基础ctx/依赖诊断沿replace风格保持最小；不增加理论防御/测试矩阵。编码失败不得修改已有行；缺行时F21已创建空态是既有F21语义，不声称整个F02事务回滚。保存可编译性仍由preview检查；不调用编译、SSH、Push、applied，不造Profile provider。
 
-18条F02直接边保持：callee F21/F22；16个caller以active catalog为准，本片不实现/宣称caller接入。C10-F10后继将raw merge-patch作为Document.RawPatch值保存，不把它当本服务结构化patch。
+F02直接callee为F21/F22；caller以active catalog为准，其中C02-F18/#1278及PM00 #1280已接通真实PATCH，其余规划不等于已实现。C10-F10后继将raw merge-patch作为Document.RawPatch值保存，不把它当本服务结构化patch。
 
 ## 实读Reference
 
@@ -34,14 +26,9 @@ PM实读缓存 `/tmp/xui-pm17-f03-evidence/reference/xray_setting.go`、`/tmp/xu
 
 真实app.OpenControllerDB/RunControllerMigrations→real storedrafts Repository→F02连续patch→close/reopen读回，证明未选typed字段保留、选中字段替换/清空、Core/RawPatch三态大数保持、版本逐次+1和数据库时间。证明实际编码失败已有行不变、provider错误零结果/cause；不重验前序F21/F22/compiler，不做全仓/安全/覆盖率矩阵。可复用replace_test已有真实DB fixture。
 
-`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`，gofmt、git diff --check。Worker提交后自然返回final、实际路径、命令与限制；PM在自身assigned树独立检查fixed head并验收合并。无workaround/授权未完成债。
+`/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`，gofmt、git diff --check。独立验收见下节。无workaround/授权未完成债。
 
 ## 已交付实现与验证（2026-09-14）
-
-实际 Worker session `01a09bb6-e4d6-7a33-bcf5-6b04aeb84196` 在 assigned
-`/home/capi/.codex/worktrees/07ff/xui`，按 Luna/max、danger-full-access/never 从冻结提交
-`ce7d10dd` detached 实施；当前用户 `capi` 的 HOME/CODEX_HOME/config/auth ownership、sudo 和 GitHub
-身份 `wcyws` 已 fresh 核验。未创建工作树、分支或 PR，未 push，也未操作共享 `/work/xui`、其他 Role 树或保全资源；唯一 PR #1274 与分支仍由 PM 管理。
 
 已实现且仅修改两个产品文件：`internal/controller/drafts/patch.go` 定义四字段 `Patch`、复用
 `DraftWriter` 的 `PatchRepository` 与 `NewPatchService`；`PatchDraft` 先经 F21 `GetOrCreate`，只替换
@@ -53,8 +40,7 @@ patch→close/reopen、未选字段保留、列表替换/清空、Core 零值、
 
 当前 focused 验证已通过：
 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/drafts -run '^TestPatchDraft'`。
-格式化使用 `/home/capi/.local/go1.27.1/bin/gofmt`，`git diff --cached --check` 通过；Worker 已在
-detached HEAD 提交且未 push，PM 在自身 assigned 树独立核验固定提交、验收、合并和生命周期收口。
+格式化使用 `/home/capi/.local/go1.27.1/bin/gofmt`，`git diff --cached --check` 通过；固定提交、独立验收和收口见下节。
 
 ## PM独立验收与生命周期
 
@@ -62,4 +48,4 @@ PM在assigned 5bf9/xui验收fixed head `e9d8987f1cad827208075243d23e679f2e088df5
 
 drafts产品树 `e6b71099bc899a11d84d4fb820464d992a73c979`；store/drafts树 `3ef2a243d20ab9058d70958da5b9a0a2477331bc` 与baseline不变。验收后只有文档变化；README提供真实构造与caller边界。F02及18条直接边的双方catalog已同步，existing edge拓扑无变化；本次Reference证据保留本task，不新增ID或改变pin。
 
-Worker已自然native completed/error=null，提交时assigned07ff干净detached；PM归档并核对archived list，无Active Worker。唯一PR #1274合并、#1273关闭及本轮branch/干净临时worktree终态见[tracking #1253](https://github.com/wcyws/xui/issues/1253)，不展开下一Function。旧stack/preservation目录/refs及共享工作树全部保全。Zcode: none(F02主线必需保存provider；#287仅新Reference ID触发，本次沿用3x-ui，无新增ID)。
+Worker已自然native completed/error=null，提交时assigned07ff干净detached；PM归档并核对archived list，无Active Worker。唯一PR #1274合并、#1273关闭及本轮branch/干净临时worktree终态见[tracking #1253](https://github.com/wcyws/xui/issues/1253)，旧stack/preservation目录/refs及共享工作树全部保全。
