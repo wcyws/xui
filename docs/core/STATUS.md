@@ -4,7 +4,7 @@
 
 ## 本次工作
 
-第二轮文档修复已启动：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。已确认PM05/PM17/PM00仍有旧消费状态与Role指令，14个PM README还有参考规则重复模板；按对应owner分批修订并复核，其他领域按实际检查范围记录。首批PM05、PM17已在各自assigned环境开始领域全文复查；Reviewer处理其余13份README的通用参考规则、相关catalog及后续领域定位。Supervisor在共享 `/work/xui` 接续唯一草稿PR #1304；PM00和其余领域分批修复尚待推进。任务标识与启动证据由#1303记录。
+第二轮文档修复已启动：[Issue #1303](https://github.com/wcyws/xui/issues/1303)。已确认PM05/PM17/PM00仍有旧消费状态与Role指令，14个PM README还有参考规则重复模板；按对应owner分批修订并复核，其他领域按实际检查范围记录。首批PM05、PM17已在各自assigned环境开始领域全文复查；Reviewer处理其余13份README的通用参考规则、相关catalog及后续领域定位。Supervisor在共享 `/work/xui` 接续唯一草稿PR #1304；PM00、PM01、PM07、PM09已确认仍有失效任务或消费状态，待对应领域分批修复；其余领域仅README初查，不能视为任务全文完成。任务标识与启动证据由#1303记录。
 
 ## 上轮已交付范围
 
