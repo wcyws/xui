@@ -46,7 +46,7 @@ production composition 与 manager shutdown；复用现有真实 persisted SSH i
 修改链路、调用关系与数据流闭环：成功 DTO 必须从 C03-F06 输出显式转换为 string；错误不得丢失内部 cause；
 production service 必须由实际 migrated DB 与 SecretCodec 构造，并由 StartController 关闭其 manager。
 
-GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；draft PR `#999`。
+GitHub PM issue / Worker issue：PM tracking `#38`；Function Issue `#998`；PR [#999](https://github.com/wcyws/xui/pull/999) 已合并为 `083d67cdc17133e96d184a5afa1d7935732a23cf`。
 
 明确允许但尚未完成的技术债及退出条件：无。
 
@@ -68,9 +68,7 @@ catalog/core/status；不添加 retry/backoff/keepalive/health/eviction/coalesci
 
 上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
-文档冲突：active catalog 仍列 `C02-F13 → C02-F02`，但本 path-only POST 不调用 decoder；本 PR 禁止改
-catalog，作为 drift 交回 Supervisor/owning 文档链。其他冲突无；如出现会改变产品行为或超出路径授权的
-冲突，停止并报 PM，不自行猜测。
+当前 catalog 已移除 `C02-F13 → C02-F02` 假边，与 path-only POST 一致。真实链仍使用会自动替换变化 key 的 provider；[host-key UI 确认目标与实现差距](c05-f02-host-key-provider.md)继续保留，本 HTTP 交付不证明该目标完成。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
 

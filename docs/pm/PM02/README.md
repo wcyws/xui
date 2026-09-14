@@ -108,24 +108,32 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - 中心持久化 Node 与 Credential，向 PM03提供精确 endpoint、CredentialRef 与内存 AuthMaterial；不承载配置草稿、用户额度或用量账本。
 - 凭据变更后的连接失效由事件/节点映射、PM00 C00-F08 与 PM03 C05-F03接通，不能把已完成的 CloseConnection leaf误报为整条失效链完成。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；不得把旧阶段的全部 transport细节一概当成待用户审批。
+- CredentialView 的 [API 目标](../../catalog/API_COMMANDS.md#http)统一为 `id/name/type/updated_at`，不得输出秘密；当前三字段实现缺少 `id`，不能据旧验证取消该目标。
 
 ## 当前状态
 
-已交付 Node/Credential repository、codec与基础 service/adapter；远端另有 Node list、SSH test/host-key provider，以及 [C02-F11 PATCH 接入](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM02/workers/C02-F11.md)、[C03-F02 update service](https://github.com/wcyws/xui/blob/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM02/workers/C03-F02.md)。PATCH仅接受已冻结的 alias、host、ssh_port、credential_id 合同，不从旧任务扩展输入。SSH invalidation事件来源、credential-to-node映射及C00-F08集成仍须fresh核对；host-key 信任按 PRODUCT 现行规则执行，已有provider证据不等于变化确认UI已交付。
+已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id；[C03-F02](workers/C03-F02.md) 已在连接字段实际变化且保存成功后清理旧 pool connection。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+真实产品缺口：host-key provider 已被 pool/HTTP 消费，但仍自动替换变化 key，尚无 key/地址变化的 UI 确认链；CredentialView 缺少目标 `id`；凭据内容更新后的 event-source、credential-to-node 映射及 C00-F08 失效链仍未接通，不能与已完成的 Node PATCH 清连接混淆。前两项详见 [host-key](workers/c05-f02-host-key-provider.md) 和 [CredentialView](workers/c04-f05-mask-credential-87.md)。
+
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。本轮 PM02 仅修 [#1303](https://github.com/wcyws/xui/issues/1303) 文档，提交同一总 [PR #1304](https://github.com/wcyws/xui/pull/1304)；无 Active Worker。实际全文范围、修订、证据、未读和跨 owner 发现见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。活动任务与 GitHub 终态使用前仍须 fresh 查询。
 
 ## 接口与任务证据
 
-远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM02/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
-
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [C02-F11 PATCH](workers/C02-F11.md)
+  - [C03-F02 UpdateNode](workers/C03-F02.md)
+  - [C02-F08 Node List HTTP](workers/c02-f08-handle-list-nodes.md)
+  - [C03-F05 Node List service](workers/c03-f05-list-nodes.md)
+  - [C02-F13 SSH test HTTP](workers/c02-f13-handle-test-node-ssh.md)
+  - [C03-F06 SSH test service](workers/c03-f06-test-node-ssh.md)
+  - [C05-F02 host-key provider](workers/c05-f02-host-key-provider.md)
   - [C04-F06-F07-secret-codec](workers/C04-F06-F07-secret-codec.md)
   - [c01-f06-node-repo-create-136](workers/c01-f06-node-repo-create-136.md)
   - [c01-f07-node-repo-get-190](workers/c01-f07-node-repo-get-190.md)
