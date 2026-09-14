@@ -1,6 +1,10 @@
 # 全面文档处理进度
 
-本报告保存2026-09-12文档审查的实际覆盖证据。
+本文件索引各批文档审查的实际覆盖证据；不同批次的阅读范围不互相冒充。
+
+## 2026-09-14 第二轮跨域复核
+
+[Reviewer #1307](https://github.com/wcyws/xui/issues/1307) 的[本批报告](REVIEW_2026-09-14_ROUND2.md)记录16份PM README全文、5份定向task全文及相关源码/catalog局部核对。修订14份README通用Reference规则（含追加授权PM13）、Task/Dashboard调用目录与Draft已装配状态；PM05/17由活动PM自修，已确认PM00/01/07/09领域问题交Supervisor协调owner。未展开的task、代码和catalog不计全文审查。以下2026-09-12覆盖是当时证据，不代表本次重读。
 
 ## 授权与当前结果
 
