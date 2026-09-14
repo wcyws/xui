@@ -6,7 +6,7 @@
 
 第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)仍未收口。用户优先关注的全局治理正文与场景已复核修正，入口/模板/current已同步，见[治理结论](../core/REVIEW_2026-09-14_ROUND2.md#全局治理收敛)；不承诺未来零执行风险。
 
-既定113份领域清单已全文读完；PM02指定修订及两项catalog残留已清。剩余PM03/08/10/16领域文档由owner串行修，之后完成总PR/Issue/main/Role闭环。实际范围与待办见[STATUS](../core/STATUS.md)、[续批报告](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)。继续原任务链、优先适用原Role，不恢复已完成产品任务；Supervisor在授权共享目录工作，旧保全资源不动。
+既定113份领域清单已全文读完；PM02指定修订及两项catalog残留已清。PM03领域文档已修；剩余PM08/10/16领域文档由owner串行修，之后完成总PR/Issue/main/Role闭环。实际范围与待办见[STATUS](../core/STATUS.md)、[续批报告](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)。继续原任务链、优先适用原Role，不恢复已完成产品任务；Supervisor在授权共享目录工作，旧保全资源不动。
 
 ## 执行要点
 
