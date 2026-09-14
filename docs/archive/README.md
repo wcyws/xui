@@ -108,6 +108,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [PM10第二轮领域修复](../pm/PM10/DOCUMENT_REPAIR_1303.md)：原12份全文、计量/policy/编译身份文档已修；1Panel报告旧措辞交Reviewer，总Issue旧派遣要求由Supervisor同步。
+
 - [PM08第二轮领域修复](../pm/PM08/DOCUMENT_REPAIR_1303.md)：原21份全文，三组provider/consumer/Apply规划待办已修；tracking旧disabled状态已清，总PR待合并。
 
 - [PM03第二轮领域修复](../pm/PM03/DOCUMENT_REPAIR_1303.md)：全部11份原文全文、9份修订，consumer与自下载/Agent目标及实现缺口已分开；总PR待合并，源码注释建议在本轮范围外。
