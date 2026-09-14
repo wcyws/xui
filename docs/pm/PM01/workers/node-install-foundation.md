@@ -6,6 +6,8 @@ N00-F02 InstallAgent 先写同目录 xnode-agent.install-new，再 chmod/原子 
 
 N00-F06 UpgradeNodePackage 使用同目录 xnode-agent.upgrade-new，经校验/chmod 后一次 Rename 覆盖 live target；不先移走 live target。swap 失败旧 target 存在且内容不变，RolledBack=false，staging cleanup error 返回。InitNode 后续完整身份/DB 编排见 [N00-F01](n00-f01-init-node-contract.md)，不再保留最初缺失 DB 步骤的旧编排合同。
 
+实现边界：当前 Install/Upgrade 目标均为 xnode-agent；catalog 中 xnode 自身安装/替换与 Agent 重启仍是有效待接通范围，不能由这些 binary leaf 或构建产物宣称完成。
+
 Reference 来源：XTLS/Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` 的 install-release.sh，采用 FHS/systemd 检测与基本 unit 字段，不复制 Xray 安装/模板实例或包管理。
 
 验证来源：PR #31 的 2026-08-08 修正覆盖升级 rename failure、安装 src==dst、copy/chmod/rename failure、opt 路径、默认/自定义 Root。`go test -count=1 ./internal/node/install ./cmd/xnode`、当次全量测试和只读 xnode version/detect 通过；没有修改宿主关键安装目录。
