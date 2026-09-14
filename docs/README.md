@@ -1,6 +1,9 @@
 # XUI 文档入口
 
-所有新 Codex/Agent 会话从这里开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
+所有新 Codex/Agent 会话从实际分配 cwd 的本入口开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
+目录与 Role 权限以 [DELIVERY](core/DELIVERY.md#role-模型与-session-生命周期) 为准；assigned cwd 不等于必需隔离 worktree。
+若实际 cwd 是保全中的旧共享 checkout，fetch 后从同一最新 `origin/main` 沿下列链读取 current，不覆盖本地文件。
+Supervisor 可以在实际分配的共享 cwd 协调及交付自身文档，产品修改由 PM/Worker 在各自 assigned 工作区完成。
 
 ## 唯一启动链
 

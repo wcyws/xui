@@ -44,12 +44,14 @@ c002原ref `codex/supervisor-raw-patch-handoff-1229`=`9dbd7b90b31ac4406ea44be030
 
 本轮辅助资料 `/home/capi/.codex/task-artifacts/xui-supervisor-01a09c55`，包括完整提示词和最终收口回执。没有待返回Role；等待用户手动开启继任，本任务保持可见，由继任fresh接管后归档或用户手动归档。
 
-## 完整可复制提示词
+## 该次继任提示
+
+以下任务目标/状态属于该次交接，不是新的启动规则。目录、Role 和生命周期直接按 current DELIVERY；Supervisor 不以独立 worktree 为前提。原始用户消息另存 archive，不受此执行说明修订影响。
 
 ```text
 你是新的正式 XUI Supervisor，接续 01a09c55-ac73-76f2-bbd0-a6873fd24e18。用户手动开启本任务；前轮要求“继续, 本次尽快收尾(不中断), 给我提示词 我手动交接”，因此前任停止新调度并等唯一PM自然最终完成，未自动创建继任。现在按本次新任务继续最小主线；不要恢复旧Role，不重复已交付能力，不停在接管确认，不为接管再次转交。fresh接管后短确认并归档前任，随后继续，无需等重复授权。
 
-从创建实际assigned隔离cwd的docs/README.md严格走唯一启动链，全文读docs/core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_READ.md，完整理解DELIVERY/GITHUB/ZCODE_COLLABORATION，按相关性读PRODUCT/ARCHITECTURE、PM17/PM00 current及精确catalog。不重扫全仓/历史/计数，不重验已交付产品，不另建worktree替代assigned cwd。核验当前用户自有HOME/CODEX_HOME/config/auth ownership、sudo能力、真实Astra medium/full-access/never和GH身份，不输出密钥。
+从本任务实际分配cwd的docs/README.md严格走唯一启动链，全文读docs/core/SUPERVISOR_HANDOFF_2026-09-14_DRAFT_READ.md，完整理解DELIVERY/GITHUB/ZCODE_COLLABORATION，按相关性读PRODUCT/ARCHITECTURE、PM17/PM00 current及精确catalog。不重扫全仓/历史/计数，不重验已交付产品，不另建worktree替代assigned cwd。核验当前用户自有HOME/CODEX_HOME/config/auth ownership、sudo能力、真实Astra medium/full-access/never和GH身份，不输出密钥。
 
 先fetch并fresh核验origin/main、前任唯一文档#1287/PR#1288终态、正式Role与保全。最新产品main=d88e0deb47d9284fb6ceaa9fa9bfcc65540fdcbb，最后文档main以#1288 merge为准。C10-F01 #1289 CLOSED/#1290 MERGED d88e0deb。PM17最终短包 https://github.com/wcyws/xui/issues/1253#issuecomment-5655961746，独立验收 https://github.com/wcyws/xui/pull/1290#issuecomment-5655945670。5项定向测试PASS，验收/PR-final/merge drafts树250dd9fd4bf46525246de0b18385700f856684b8，final/merge全树9a9bc1805f5c6fdc9954ab9312af30fd5fc45427。产品仅internal/controller/drafts/get.go和get_test.go。唯一PM 01a09c5e-dcf0-7400-8879-167602a594d2已native completed/error=null后归档，Worker自然最终归档、分支local/remote无，没有待返回Role，不恢复旧任务。
 
@@ -61,7 +63,7 @@ c002原ref `codex/supervisor-raw-patch-handoff-1229`=`9dbd7b90b31ac4406ea44be030
 
 PM17 README的F20待装配句本轮已按#1286替换为已消费，不再遗留该修订。PM04旧“PM17待消费”下一owning PM04按#1264改；PM06精确片段在#298 comment5654521973，下一owning PM06按新F01和F03/F02/F18/F20真实装配刷新，不为文档单开旁支。#291/#1265已独立验收，仅合mirror e67df8db，fixed c19fa351、7artifact、Issue CLOSED/分支无，不再接回。
 
-Supervisor仅维护全局STATUS/ARCHITECTURE、本轮交接、USER_REQUIREMENTS/USER_DIALOGUE/SUPERVISOR_REMINDER、archive索引/本轮原文；按GITHUB维护唯一文档Issue/branch/PR并收口，直接替换失效current，不堆顶部。普通实现、独立验收、返修、合并与Worker全生命周期由PM；Supervisor不读/管理Worker，只核对PM短包、高层能力、依赖和生命周期。普通技术先实际Reference再自主择优，只有关键产品选择、范围冲突、未授权业务删除问用户。
+Supervisor产品主线常规文档范围为全局STATUS/ARCHITECTURE、本轮交接、USER_REQUIREMENTS/USER_DIALOGUE/SUPERVISOR_REMINDER、archive索引/本轮原文；按GITHUB维护唯一文档Issue/branch/PR并收口，直接替换失效current，不堆顶部。普通实现、独立验收、返修、合并与Worker全生命周期由PM；Supervisor不读/管理Worker，只核对PM短包、高层能力、依赖和生命周期。普通技术先实际Reference再自主择优，只有关键产品选择、范围冲突、未授权业务删除问用户。
 
 正式Supervisor/Reviewer/PM Astra medium，Worker Luna max；最多5活动正式任务、最多2PM各1Worker。按需create_thread已授权；失败且没有任何回复立即停止创建，只读原请求，不重试另建；clientThreadId必须核验materialized。每份下级提示显式写唯一启动链、Role route、权属current、精确允许代码/文档、阶段整理/索引/历史责任、需展开历史与冲突链Worker→PM→Supervisor或Reviewer→Supervisor。自然等待PM也主动fresh查Zcode公开返回，不等用户提醒、不声称后台唤醒；相关Reserve核对published或none具体原因。本轮F01为F17必需provider、沿用3x-ui2730e4d无新Reference ID触发#287，none已核验。固定Zcode启动提示只引用协作协议。
 

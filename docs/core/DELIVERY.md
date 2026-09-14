@@ -18,7 +18,7 @@ Supervisor（长期、轻量、面向用户）
 
 | Role | 创建/管理对象 | 负责 | 不负责 |
 |---|---|---|---|
-| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局路由/索引一致性、下级文档责任提醒与生命周期核对 | 创建或管理 Worker、包办领域文档、实现、代码终验、返修、普通 PR 合并 |
+| Supervisor | 创建 Reviewer/PM，管理其 Session 生命周期 | 用户裁决、产品方向、高层状态、跨 PM 冲突、全局路由/索引一致性、自身权属文档的提交与收口、下级文档责任提醒与生命周期核对 | 创建或管理 Worker、包办领域文档、实现、代码终验、返修、普通产品 PR 合并 |
 | Reviewer | 无下级 Role | 阶段性全局分析；整理本次分析输出并指出受影响 route/index/archive；允许路径明确时落盘文档集成 | 普通 PR 审批、PM 日常进度、Worker 管理、领域实现、越权修改未授权文档 |
 | PM | 创建并管理自己的 Worker | 领域拆解、Worker 启动/指导/返修/验收、本领域集成、普通产品 PR 合并与收口、领域 current/route/index/archive、PM README/tracking | 其他 PM 状态、把 Worker 管理或领域文档整理上交 Supervisor |
 | Worker | 无正式下级 Role | 自己的最小任务、实现、最小验证、任务 current/证据；在允许路径内标记和整理本任务历史/索引 | PM tracking、ownership、其他 PM 或全局 canonical 状态、越权迁移历史 |
@@ -33,9 +33,9 @@ Supervisor（长期、轻量、面向用户）
 | Supervisor | `gpt-6-astra` | `medium` | 用户；或当前 Supervisor（正式交接） |
 | Reviewer | `gpt-6-astra` | `medium` | Supervisor |
 | PM | `gpt-6-astra` | `medium` | Supervisor |
-| Worker | `gpt-5.6-luna` | `max` | 所属 PM |
+| Worker | 默认 `gpt-5.6-luna`；不可用时 `gpt-5.6-terra` | `max` | 所属 PM |
 
-- 本表仅适用于 XUI；后续模型升级必须由用户明确通知。
+- 本表仅适用于 XUI。2026-09-14 用户已授权 Worker 的 Luna max 确认不可用时由 PM 在原任务切换 Terra max，后续无需重复询问；PM 记录实际模型和不可用原因，不把未查明的 systemError 一概当作模型故障，也不据此重复创建。其他模型变更仍须用户明确通知。
 - 本表与本节只适用于 Codex 正式 Role。Zcode 已启用的公开异步接口只按 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 执行，不表示外部执行端正在运行。Supervisor/PM 必须按其职责读取；Worker 不读取、管理或等待，Reviewer 只在相关全局判断中读取。本文件不复制其内部规则。
 - 正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
@@ -43,14 +43,21 @@ Supervisor（长期、轻量、面向用户）
   新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
   完成启动交接。Supervisor/PM 启动提示必须链接 ZCODE_COLLABORATION 并提醒自然调度/Function 收口时的 Reserve 判断及短回执责任。
-- 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。
+- 每个正式 Role 的新任务必须创建新 Session，旧 Session 不改派为新的 Role 任务。旧轮停止/交接要求须注明适用任务；用户已开启新一轮并授权继续时，直接替换失效 current，原文留 archive，不把旧轮停止继承为新轮禁令。
 - 用户已明确授权按实际需要直接 create_thread，无需逐次批准。若新建失败且未收到任何回复，立即停止创建，不重试新建、不另建替代 Session；保留原请求和回执，只读查询是否已有结果，避免冗余。排队 clientThreadId 只证明请求已接受，仍须核验实际任务；这不是产品方向确认要求。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
 - 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
-- 正式 Role 只在创建流程实际分配给该 Session 的 cwd/worktree 工作。启动提示中的项目路径不能覆盖分配
-  的 cwd，也不得把共享 `/work/xui` 或其他 Role 的 worktree 切到自己的产品分支；需要核验共享 main 时只做
-  fresh 只读检查。只有 Session 本身明确以 `/work/xui` 为分配 cwd 时，才可在那里执行本 Role 的允许操作。
+- 正式 Role 使用创建流程实际分配给本任务的 cwd；“assigned cwd”不等于“必须是隔离 worktree”。
+  Supervisor 的用户协调、调度、只读核对与权属文档维护不以独立 worktree 为前提；本任务实际分配为
+  `/work/xui` 时可在那里履职。新建需要产品分支修改的 PM/Worker 默认选择 App 分配的隔离 worktree；
+  只读 Reviewer 不因角色名称被要求另建工作树。各 Role 不得自行换到他人目录或另建 worktree 替代 assigned cwd。
+- 启动提示只写“实际分配 cwd”，不得预写未分配的目录或把前任的隔离方式变成继任硬条件。目录/状态与
+  提示不一致时先查本节、实际任务元数据及用户最新要求；已有规则能解决的环境差异由对应 Role 自行处理。
+- 目录使用权不授权覆盖已有成果。保全共享 `/work/xui` 的 HEAD、index、dirty 内容和明确指定资源，禁止
+  reset/clean/checkout/merge/rebase 覆盖它们或把共享目录切到自己的产品分支；fetch、读取最新 ref、GitHub
+  协调及不覆盖保全内容的文档交付可以继续。旧共享 checkout 不代表最新 main；按同一 fresh ref 沿唯一启动链
+  读取 current。文档交付方式按 GITHUB，不把保全扩大为停止全部 Supervisor 工作。
 - 所有 Role 在各自 Linux Docker/隔离开发容器内必须具备 root 级系统操作能力，同时保留当前 Linux 用户
   自己的 HOME、Codex HOME、配置、认证和 token。这里约束的是权限能力，不把 Supervisor/Reviewer/PM/
   Worker 映射到特定 Linux 用户名，也不要求有效 UID 必须为 `root`；当前用户通过完全访问、sudo 等方式
@@ -69,11 +76,19 @@ Supervisor（长期、轻量、面向用户）
 
 ### Role lifecycle truth
 
-- Role 只有在正式 Session 列表中独立可见、可恢复且状态为 `active` 时才计为 Active。worktree、dirty diff、进程、branch、commit、Issue/PR 或文档文字只能证明持久/Git 状态，不能替代 Session 活动证据；正式 Session 停止或不可见而这些状态仍存在时，判 Role lifecycle RED。
-- PM 创建 Worker 后必须完成启动验收，并在自己的 README/tracking 中记录 exact task/session ID、模型/reasoning、权限、cwd/worktree 和 baseline。启动未 materialize、prompt conflict、`stopped` 或 `systemError` 都是启动失败，不得记为 Active。
-- PM 等待 Worker 使用 bounded wait；timeout 或工具错误后立即重查正式 Session 终态。发现 conflict/stopped/systemError 时保全现有 worktree 和 branch，不读取为“进度”、不再创建第二个 Worker；PM 更新 README/tracking 并向 Supervisor 返回 blocker 与恢复条件。
+- `active` 只表示工具报告的当前活动状态，不等于整个任务生命周期。正式任务必须独立可见、可恢复；
+  worktree、branch、commit、Issue/PR 或文档文字不能替代任务/turn 状态。创建已排队、正常运行、自然完成、
+  等待验收、归档与异常必须区分。`idle`、`notLoaded` 或非 `active` 本身不证明失败；回读最新 turn 的
+  completion/error 与最终证据包后判断。未收到最终返回且任务确已异常中断/不可恢复时才记录 lifecycle 阻塞。
+  尚待最终返回或处理异常的已指派任务仍占原并发槽，不能利用暂时 idle 另派第二个 Worker。
+- PM 创建 Worker 后必须完成启动验收，并在自己的 README/tracking 中记录 exact task/session ID、模型/reasoning、权限、cwd/worktree 和 baseline。排队尚未 materialize 时记为启动待核验，不记 Active 或失败；只有原请求明确失败、prompt conflict 或 turn error 证明未启动成功时才记启动失败。
+- PM 等待 Worker 使用 bounded wait；timeout/查询错误不是任务失败，先重查最新 turn 和最终返回。
+  自然 completed 且已返回证据时进入验收；只有确认 conflict/interrupted/systemError 且任务未完成时保全
+  worktree/branch，停止创建第二个 Worker，并按 GITHUB 记录实际阻塞与恢复条件。额度/token 例外也只认 GITHUB。
 - PM 是 Worker 的唯一控制者，负责联系、继续、返修、停止、恢复、替换和验收。Supervisor 只收 PM 短证据包并管理 PM lifecycle；不得读取 Worker 未提交 diff、观察测试进程、联系/重启/替换/验收 Worker。
-- 若 PM 未汇报且正式 PM Session 已停止或不可见，Supervisor 判定 PM 链失联，保全 branch/worktree/Issue 状态并恢复或替换 PM Session；恢复后的 PM 再处理 Worker。Supervisor 不因链失联而越级成为 Worker 控制者。
+- PM 未汇报时先回读其最新 turn/最终包；仅在确认任务异常中断或不可恢复后判定失联，保全
+  branch/worktree/Issue 并按原任务恢复或替换 PM，由 PM 继续处理 Worker。不得因 idle/未加载或单次查询失败
+  恢复已自然完成的任务；Supervisor 不越级成为 Worker 控制者。
 - 以上是轻量文档规则：不增加脚本硬 gate、后台轮询、审计专项或逐次启动 Reviewer。Reviewer 仍只在全局边界或阶段收敛时临时创建，结论后退出。
 
 ## PM 划分
@@ -199,7 +214,7 @@ PM 子包必须能独立恢复领域上下文：README 保存范围和高层状�
 
 PM 在任务说明中写明 Function IDs、允许路径、输入输出和完成标准即可，不使用脚本式审批。
 
-普通 CRUD 和薄 adapter 只需编译、smoke 或最小调用方证据；Compiler、Slot、Counter、Quota、恢复等高价值状态行为只保留证明其核心状态转换的最小针对性测试。测试范围以当前明确需求、改动链路和真实高价值风险为边界，不为理论输入、低概率场景或无需求防御增加排列组合。不得为了测试数量、覆盖率、全量 lint、低价值边界或与当前功能无关的回归矩阵增加工作；这些不得阻塞功能合并。
+普通 CRUD 和薄 adapter 只需编译、smoke 或最小调用方证据；Compiler、Apply、Counter、Quota、恢复等高价值状态行为只保留证明其核心状态转换的最小针对性测试。测试范围以当前明确需求、改动链路和真实高价值风险为边界，不为理论输入、低概率场景或无需求防御增加排列组合。不得为了测试数量、覆盖率、全量 lint、低价值边界或与当前功能无关的回归矩阵增加工作；这些不得阻塞功能合并。
 
 功能实现、可运行主链和鲁棒恢复始终优先；任何钻牛角尖或延迟功能推进的行为都不允许。安全只保留凭据不泄露、危险操作目标明确且可恢复、错误输入不破坏核心状态这类直接影响功能正确性的最低边界，其余安全类工作一律不做。禁止把任务扩张为独立安全、攻击防御、权限治理、合规、形式审计或非功能测试工程，也禁止无需求引入过度防御代码、无限重试、多层异常捕获、理论性输入校验或基本不会发生场景的复杂兜底。只有用户或冻结产品合同明确授权时才保留未完成债，并记录范围和退出条件。
 
@@ -242,7 +257,8 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 - 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、route/index、历史迁移
   与交接：去重、修正过时“当前”、保留有效事实，并按 [`archive/README.md`](../archive/README.md#维护规则)
   判断是否迁移历史。文档责任不扩大路径权限；跨 ownership 问题必须给 owning Role 精确交接。
-- Supervisor 更新用户裁决、Supervisor current、高层状态和全局路由/索引一致性，并检查创建的 Reviewer/PM
+- Supervisor 负责自己权属文档的修改、唯一文档 Issue/branch/PR 与合并收口；这不授予产品 PR 合并权。
+  更新用户裁决、Supervisor current、高层状态和全局路由/索引一致性，并检查创建的 Reviewer/PM
   是否完成各自文档收口；不替它们整理领域细节。
 - Reviewer 整理本次分析输出，列出需要修正的 route/index/archive 和 owning Role。普通只读 Review 不直接
   改未授权文件；若结论需要落盘，创建者必须明确文档集成任务和允许路径后再结束该链。
@@ -254,7 +270,7 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 
 任何“完成”声明都必须有实际差异、GitHub 状态和可复现验证证据。普通产品 PR 由 integrating PM 合并并
 同步收口 Issue、PM current、Worker/PM Session、远端分支和 worktree；Supervisor 只核对高层生命周期，
-不执行合并或代码终验。
+不执行产品 PR 合并或代码终验。
 
 ## Supervisor 高层核对
 

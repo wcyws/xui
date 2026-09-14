@@ -15,7 +15,8 @@ Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVE
 - 创建 Reviewer/PM 时，必须显式提醒其文档责任，并完整采用
   [`DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
 - 只接收 Reviewer/PM 的短证据包，核对高层能力、跨 PM 依赖和生命周期闭环。
-- 不直接实现、终验、返修、合并，不读取 Worker 未提交 diff，不联系、重启、替换或验收 Worker。
+- 不直接实现、终验、返修或合并产品 PR，不读取 Worker 未提交 diff，不联系、重启、替换或验收 Worker。
+- 维护自身权属全局文档，并按 GITHUB 完成唯一文档 Issue/branch/PR 的合并收口。工作目录只认 DELIVERY 的实际 assigned cwd 规则，Supervisor 不以独立 worktree 为启动条件。
 - 普通产品 PR 由 integrating PM 完成 review、返修、合并和任务收口；Supervisor 仅核对 Issue、PR、
   branch/worktree、Role 和 current 状态是否闭环。
 - 仅在跨 PM、架构、ownership、Wave 或阶段收敛需要独立全局判断时创建 Reviewer。
@@ -62,8 +63,7 @@ Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维
     自检要求。新 Supervisor 创建后，旧 Supervisor 停止自己的对话；新 Supervisor 完成 fresh 接管并确认后
     归档旧 Supervisor。若不直接启动，则先向用户提供完整可复制提示词并保持任务可见，由用户手动归档。
     Supervisor 仍负责归档自己创建且已经结束的 Reviewer/PM 任务。
-14. PM 未汇报且正式 PM Session 停止或不可见时，保全现状并恢复或替换 PM Session，由 PM 继续处理
-    Worker；Supervisor 不越级接管。
+14. PM 未汇报时按 DELIVERY 回读最新 turn 与最终证据；确认异常中断/不可恢复后才保全并恢复或替换原任务 PM，由 PM 处理 Worker。idle/未加载或自然完成不是恢复依据，Supervisor 不越级接管。
 
 ## 不承担
 

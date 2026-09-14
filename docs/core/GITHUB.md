@@ -29,9 +29,9 @@ PM README 与 PM tracking issue 必须互相链接；Worker 文件、issue 和 P
 
 ## 分支与 PR
 
-- 分支建议：`pmXX/<function-id>-<slug>`；工程壳任务使用 `pmXX/<task>-<slug>`。
+- 新分支默认 `codex/pmXX-<function-id>-<slug>`；工程壳和文档任务也使用 `codex/` 前缀。已存在或用户明确指定的分支沿原名，不为格式改名。
 - 一个正式任务只允许一个实现分支和一个 PR；不得为同一任务额外创建“评审记录”“最终版”“修复版”等旁支。需要修复时继续推送原 PR 分支，确需替换时先关闭旧 PR 并在 Issue 中记录继承关系。
-- PR 标题包含 PM 和 Function ID，例如 `[PM05][C10-F01] build VLESS inbound IR`。
+- PR 标题包含 PM 和 Function ID，例如 `[PM17][C02-F17] read Draft over HTTP`。
 - PR 必须关联 Worker issue，并链接 PM tracking issue。
 - PR 描述写明变更、原因、完成证据、已知限制，以及用户或冻结合同明确允许的未完成债；无则写“无”。
 - integrating PM 负责普通产品 PR 的 review、返修、合并和同轮收口；跨 PM、架构、ownership、阶段收敛
@@ -41,6 +41,16 @@ PM README 与 PM tracking issue 必须互相链接；Worker 文件、issue 和 P
 - Reviewer 默认只读，在目标 PR 返回 Review/Comment，不创建分支。只有收到显式文档集成任务及允许
   路径时，才为 canonical 文档创建一个分支和一个 PR；Reviewer 不承担产品代码修复。
 
+### Supervisor 自身文档交付
+
+Supervisor 修改本 Role 权属的全局文档，并负责该文档任务唯一 Issue、分支、PR 的合并和收口；
+“不合并”指普通产品 PR，不排除自身已授权文档交付。领域代码和领域文档仍由 owning PM 负责。
+
+实际分配 cwd 是需保全的共享工作区时，不为交付文档切分支或覆盖已有文件/index。可在该 cwd 中以
+最新 `origin/main` 为父提交，用独立临时 Git index 和本次明确修改的文档构造提交，再推送唯一文档分支；
+这是提交材料，不是另一个 checkout/worktree。合并前核对仅本次允许文档路径，合并后 fetch 核验，保持
+共享 HEAD、原 index 和既有 dirty 内容。没有共享保全冲突时按正常 assigned 工作树提交即可；不强制工具方案。
+
 ## 分支生命周期与回收
 
 GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任务分支、以及在 tracking issue 明确记录阻塞原因的暂停分支。没有 Open PR、没有阻塞记录且未合入的分支属于孤儿分支。
@@ -48,14 +58,14 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 每个任务按以下状态闭环：
 
 1. **创建**：Issue 已存在；分支记录 Role、任务/Function IDs、基线 commit 和允许路径。
-2. **活动**：PM README 与 tracking issue 的 Active Worker/branch/PR 必须一致，且正式 Session 独立可见、可恢复、状态为 `active`；同一 PM 只有一个 Active Worker。worktree、dirty diff、进程、branch 或 Issue/PR 文本不能代替 Session 活动证据。
+2. **活动**：PM README 与 tracking issue 的已指派 Worker/branch/PR 必须一致，且正式任务独立可见、可恢复；运行、自然完成待验收与异常按 DELIVERY 的 lifecycle truth 区分。同一 PM 只有一个未收口 Worker；branch 或文档文本不能替代真实任务/turn 状态。
 3. **评审**：评审直接落在原 PR；不得另开只保存评审文字的分支。
 4. **结束**：integrating PM 合并或关闭 PR，并在同一轮更新 Issue/PM 状态、停止 Worker；需要结束或重建
    PM Session 时向 Supervisor 交接。
 5. **回收**：integrating PM 在合并后确认远端 head branch 删除，并回收干净的临时 worktree 和已合并
    本地分支；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
 
-Worker 启动未 materialize、prompt conflict、`stopped`、`systemError`，或 bounded wait 后重查发现 Session 非 active 时，PM 必须把该链标为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。唯一例外是 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再询问或额外探测。GitHub 状态是恢复记录，不得反向证明 Role Active；若 PM Session 也停止或不可见，由 Supervisor 恢复/替换 PM，不能越级处理 Worker。
+Worker 创建返回排队回执时只读核验原请求是否 materialize，不重复创建。启动明确失败、prompt conflict，或回读确认任务异常中断且尚未完成时，PM 才把该链记为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。等待超时、查询错误、idle 或自然 completed 本身不是失败；先按 DELIVERY 核对最新 turn 与最终返回。Luna模型不可用且Terra可用时先按DELIVERY在原任务切换，不重新创建。若 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用且无可用的已授权模型：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再询问或额外探测。GitHub 状态是恢复记录，不得反向证明 Role Active；若确认PM任务也异常中断且尚未完成，由Supervisor按DELIVERY处理原PM恢复，不能越级处理Worker。
 
 Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上的旧副本不代表任务可以重复
 启动。integrating PM 以 fresh PR metadata、exact head 和 PR 分支 README 为准完成合并收口；Supervisor
@@ -74,7 +84,7 @@ Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，
   项目 Role 不绑定 Linux 用户名，也不要求有效 UID 必须为 `root`。缺少依赖、包、工具或权限时直接修复；
   功能需要时可安装/删除包或调整系统设置，无需用户确认，不得把普通权限或环境问题变成 blocker。
   PR 只需记录影响可复现开发环境的变更。
-- Compiler、Slot、Counter、Quota、恢复等关键状态行为只需要证明当前功能的最小针对性验证。
+- Compiler、Apply、Counter、Quota、恢复等关键状态行为只需要证明当前功能的最小针对性验证。
 - 与当前功能无关的测试、覆盖率、全量 lint、安全扫描、攻击防御、合规和形式化审计一律不做，也不得成为功能合并 Gate。安全只保留凭据不泄露、核心状态不被错误输入破坏、危险操作目标明确且可恢复的最低功能边界。
 - 默认不允许 workaround、备用流程或降级实现；只有用户或冻结产品合同明确授权时才可保留，并在 PR 与关联 Issue 中写明范围和退出条件。
 - PR 必须优先保持最小修改并延续现有架构和代码风格，不得主动增加无需求抽象层、配置项、扩展机制、过度防御、无限重试、多层异常捕获、理论性输入校验或低概率复杂兜底。
