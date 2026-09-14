@@ -4,7 +4,7 @@
 
 ## 当前工作
 
-第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)未完成。PM05/PM17/PM01已合并、最终返回并归档；PM00 #1310和Reviewer #1307因402保留原任务及未提交文档，串行恢复后仍中断。用户现要求停止新调度、写提示词手动切换；继任按一次启动/恢复一个任务继续原链，不重复创建。剩余PM06/07/09及其他领域按实际范围推进，见[STATUS](../core/STATUS.md)。Supervisor可直接在共享 `/work/xui` 接续原文档分支，不需独立worktree。
+第二轮总任务[#1303](https://github.com/wcyws/xui/issues/1303)/唯一草稿PR[#1304](https://github.com/wcyws/xui/pull/1304)未完成。PM05/PM17/PM01已合并、最终返回并归档；PM00 #1310和Reviewer #1307因402保留原任务及未提交文档，串行恢复后仍中断。继任已fresh接管并归档前任，按用户最新授权逐个恢复原链并核对实际工作质量，不重复创建；临时串行要求见本轮原文。剩余PM06/07/09及其他领域按实际范围推进，见[STATUS](../core/STATUS.md)。Supervisor可直接在共享 `/work/xui` 接续原文档分支，不需独立worktree。
 
 ## 执行要点
 

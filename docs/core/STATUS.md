@@ -8,7 +8,7 @@
 
 PM00 [#1310](https://github.com/wcyws/xui/issues/1310)全文读取39份文档，34份未提交修改在原工作区保全；跨域Reviewer [#1307](https://github.com/wcyws/xui/issues/1307)保留19份未提交文档。两原任务均因账户402中断，按用户授权各自串行恢复后仍失败，尚无PR交付。Reference规则、catalog生产装配/调用关系与覆盖报告仍待Reviewer收口；不能用其草稿覆盖PM01已合并的其他README修改。
 
-用户随后要求停止新调度、准备提示词手动切换。继任Supervisor按一次只启动/恢复一个任务继续两条原链；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
+用户已手动切换并授权继续。继任Supervisor完成fresh核对并归档前任，先恢复原Reviewer，再处理PM00；不创建重复Role/Issue/branch/PR。PM06 WireGuard renderer文档边界、PM07旧迁移/派遣、PM09持久Dashboard与polling状态仍待对应领域处理；其他领域只完成README初查，不能当作task全文清理。
 
 Supervisor在共享 `/work/xui` 维护唯一草稿PR [#1304](https://github.com/wcyws/xui/pull/1304)，保留OPEN，不关闭总任务；最后同步共享main与origin/main。任务ID、路径、保全与恢复证据见#1303及各领域Issue。
 
