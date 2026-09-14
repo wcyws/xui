@@ -6,7 +6,7 @@
 
 本 Worker 已从 assigned cwd 严格读取 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md` 索引 → `docs/archive/README.md` 索引 → 本 task；并按需读取 PM17 README、`DELIVERY.md`、`GITHUB.md`、C02-F17/F01 current contract、F01 task、现有 Draft HTTP adapter 与实际 Reference。当前用户 `capi` 自有 HOME/CODEX_HOME、配置/认证 ownership、`sudo -n` 与 GitHub 身份已 fresh 核验，未输出凭据。
 
-默认 Worker 模型仍是 Luna/max；本 task 的首次 Luna 调用因 token model-group 403 未 materialize，用户随后明确授权同一 Worker 以 Terra/max 恢复。一次 Terra relay 断流后，用户再次授权仅恢复同一 worktree/任务链；不创建替代 Worker、不切换任务或模型。恢复时该 task 文件、产品改动、Worker 提交和 PR 均不存在，Issue #1292 OPEN。
+默认 Worker 模型为 Luna/max；首次调用因 token model-group 403 失败。Session 已 materialize；Supervisor 在既有授权内让同一 Worker 以 Terra/max 恢复；一次 Terra relay 断流后再次恢复同一任务链。不创建替代 Worker。恢复时该 task 文件、产品改动、Worker 提交和 PR 均不存在，Issue #1292 OPEN。
 
 仅允许新增或修改：
 
@@ -20,7 +20,7 @@
 
 实现 `GET /api/v1/nodes/{id}/draft` 的独立 HTTP adapter，不注册全局路由。提供 `NewGetHandler(DraftReader) *GetHandler`、`ServeHTTP` 与 `HandleGetDraft(http.ResponseWriter, *http.Request) error`；`DraftReader` 只暴露一次 `GetOrCreateDraft(context.Context, string) (drafts.DraftView, error)`。
 
-`HandleGetDraft` 只读取 `r.Context()` 与 `r.PathValue("id")`，原样调用 C10-F01 一次。成功时用 `common.WriteAPIResultContext` 写 common Result envelope，data 直接为 provider 的 `drafts.DraftView`：顶层 JSON 固定 `draft`、`node_clients`，持久 Draft、绑定顺序和身份视图保持 provider 原值。F01 的缺行初始化、非原子 F21/F08 边界均由真实 service 承担；adapter 不构造 repository/transaction/service，不默认配置，不过滤/写回身份，不保存、编译、Push 或推进 applied。
+`HandleGetDraft` 只读取 `r.Context()` 与 `r.PathValue("id")`，原样调用 C10-F01 一次。成功时用 `common.WriteAPIResultContext` 写 common Result envelope，data 直接为 provider 的 `drafts.DraftView`：顶层 JSON 固定 `draft`、`node_clients`，持久 Draft、绑定顺序和身份视图保持 provider 原值。F01 的缺行初始化、非原子 F21/F08 边界均由真实 service 承担；adapter 不构造 repository/transaction/service；F01 可能初始化缺失 Draft，F08 失败仍保留初始化，不默认配置，不过滤/写回身份，不保存、编译、Push 或推进 applied。
 
 provider error 使用现有 common domain mapping；直接 handler 方法同时保留 provider 和 response-writer cause。`API_DRAFT_GET` 仅为事件标识，不新增公共错误码。没有 body DTO、router wiring、app composition 或额外校验。
 
@@ -42,4 +42,4 @@ provider error 使用现有 common domain mapping；直接 handler 方法同时�
 
 `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/httpapi/drafts`
 
-只新增本 task 与两个批准代码文件；`git diff --check` 通过。未运行无关全仓测试；未改 router/app、domain/store/common、migration 或 `go.mod`，未删除业务代码、未创建 PR/push。Issue #1292 在提交前仍为 OPEN，PM17 取得本 Worker exact detached commit 后负责唯一 PR、独立验收、合并和 lifecycle 收口。
+只新增本 task 与两个批准代码文件；`git diff --check` 通过。未运行无关全仓测试；未改 router/app、domain/store/common、migration 或 `go.mod`，未删除业务代码、未创建 PR/push。Worker Session 已 materialized；首个 turn 因 Luna 403 失败，Terra turn 曾 relay 断流后在同一任务恢复成功。Issue #1292 在提交前仍为 OPEN，PM17 取得本 Worker exact detached commit 后负责唯一 PR、独立验收、合并和 lifecycle 收口。

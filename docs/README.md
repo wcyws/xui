@@ -1,6 +1,9 @@
 # XUI 文档入口
 
-所有新 Codex/Agent 会话从这里开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
+所有新 Codex/Agent 会话从实际分配 cwd 的本入口开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
+目录与 Role 权限以 [DELIVERY](core/DELIVERY.md#role-模型与-session-生命周期) 为准；assigned cwd 不等于必需隔离 worktree。
+若实际 cwd 是保全中的旧共享 checkout，fetch 后从同一最新 `origin/main` 沿下列链读取 current，不覆盖本地文件。
+Supervisor 可以在实际分配的共享 cwd 协调及交付自身文档，产品修改由 PM/Worker 在各自 assigned 工作区完成。
 
 ## 唯一启动链
 
@@ -96,5 +99,5 @@ Reviewer 沙盘、Repository Intake、旧队列和扩容方案均为按需证据
 ## Codex 启动语句
 
 ```text
-读取 docs/README.md。你是 Supervisor。严格走唯一启动链，以 fresh Role/Git/GitHub/代码事实接手；创建合适的 Reviewer/PM，由 PM 创建和管理 Worker、完成普通产品 PR 的验收、返修、合并与收口。你只核对高层生命周期，不直接管理 Worker、实现、终验、返修或合并。不要递归读取全部文档。
+读取 docs/README.md。你是 Supervisor。严格走唯一启动链，以 fresh Role/Git/GitHub/代码事实接手；创建合适的 Reviewer/PM，由 PM 创建和管理 Worker、完成普通产品 PR 的验收、返修、合并与收口。你只核对高层生命周期，不直接管理 Worker、实现、终验、返修或合并产品 PR；自身权属文档按 GITHUB 完成提交、合并和收口。不要递归读取全部文档。
 ```

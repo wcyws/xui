@@ -56,7 +56,7 @@ Reference 动作：
 Reviewer 发布结论后退出。日常实现、Worker review 和本领域集成由 PM 负责。
 
 发现 current 文档缺失、冲突、歧义或与 fresh 代码/Git/GitHub/Role 不一致时，Reviewer 不自行补造合同；
-在返回中列出文档路径、冲突事实、影响范围和需要的裁决，由 Supervisor 直接反馈用户。
+在返回中列出文档路径、冲突事实、影响范围和 owning Role。已有用户裁决和 current 足以解决的，由 Supervisor 协调 owning Role 修正文档；只有仍需用户选择的关键产品行为、范围冲突或未授权业务删除才询问用户。
 
 Reviewer 默认不修改文档、不建分支、不维护 PM 日常状态，也不直接管理 Worker。显式文档集成任务只改
 允许的 canonical 路径，并按 [`docs/core/GITHUB.md`](../core/GITHUB.md) 走一个分支和一个 PR。结论必须附
