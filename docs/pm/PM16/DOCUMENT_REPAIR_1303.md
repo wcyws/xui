@@ -28,10 +28,10 @@
 
 ## 跨 owner 残留与回执
 
-- `docs/core/STATUS.md:15` 仍列 PM16 为剩余；`docs/core/REVIEW_2026-09-14_ROUND2_BATCH2.md:218–219,231` 的 PM16 待办/待 owner 状态由 Supervisor/Reviewer 收敛，本轮不改全局报告。
-- PR #1304 body 末段“PM领域任务各自唯一Issue/PR”与本轮复用原总分支授权不一致，交 Supervisor 修正文案；不新建领域 Issue/PR。
+- Supervisor 已在 STATUS 登记 PM16 返回；Reviewer 已核实 `acd43555` 并同步 [BATCH2 PM16-A/B 处理结果](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#pm081016-发现处理结果)，本领域未改全局报告。
+- Supervisor 已修正 #1303 / PR #1304 正文的总分支集成规则，Reviewer live 核对不再要求各 PM 新建 Issue/PR；总任务最终状态仍由 Supervisor 收口。
 - `web/src/api/restApiClient.ts:4–6` 顶部注释遗漏已接通的 TaskRecord GET；产品/源码不在本轮允许修改范围，仅报告，不改代码。
 - 原 tracking #5 同步 current、四 GET 与剩余目标；#1303 返回 exact commit 和本报告链接。无新产品 finding 需要本轮实现；上述已有产品缺口保留，不阻塞本次文档修复。
 - Zcode published：**none**。fresh #288 仍 Reserve：虽相关 DTO 已交付，本轮没有具体离线 corpus 消费需求或完整冻结包，不制造工作；#289 仍 Reserve：没有已接受的非关键 asset brief。#291 已 CLOSED，不恢复旧等待或重复投递；未触碰旧 stack/保全 refs。
 
-本批提交推送后交 Supervisor 收敛总任务及归档原 PM；本报告不宣称 #1303/#1304 已完成。
+本批已提交推送并最终返回，Supervisor 已登记原 PM 归档；总任务仍由 Supervisor 收敛，本报告不宣称 #1303/#1304 已完成。

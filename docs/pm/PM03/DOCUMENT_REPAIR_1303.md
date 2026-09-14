@@ -35,7 +35,7 @@ BATCH2 三条 PM03 文档待办均已处理；原产品接口与独有固定版�
 
 新增精确发现：`internal/controller/bootstrap/node_state.go:31–33` 的源码注释仍写 already-uploaded；本轮产品路径不授权修改，交 Supervisor 登记后续 PM03 注释修订。实际 plan/命令不承担下载或校验，文档已按 PRODUCT 校正；不是新增业务裁决或已完成的产品修复。
 
-Supervisor 收口时同步 `core/REVIEW_2026-09-14_ROUND2_BATCH2.md:146–148` 的 PM03 待办及 `core/STATUS.md` 对应剩余项，并按全局索引责任登记本报告；本 PM 不改全局 current/catalog/索引或其他 PM。
+Reviewer 已定向核实 `cb261384` 的三项修订并同步 [BATCH2 处理结果](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#pm03-发现处理结果)；Supervisor 已登记领域结果及索引，总任务最终状态仍由 Supervisor 收口。上述源码注释建议和产品缺口保留；本 PM 未修改全局 current/catalog/索引或其他 PM。
 
 ## 验证
 

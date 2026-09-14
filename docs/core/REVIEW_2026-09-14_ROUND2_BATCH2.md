@@ -53,7 +53,7 @@
 - PM09 `5f39de74`：定向核对七份文档的实际修订正文与差异，并全文读 [领域报告](../pm/PM09/DOCUMENT_REPAIR_1303.md)。reader/polling 分离、真实 Task List consumer、单运行 collector 及旧 assertion 证据均已整理；四条原待办已删除。本次仅把其报告启动账号/home/cwd流水改为中性描述，领域原文不变。
 - PM04 `5c39cdfb`：实际 diff 已删除 C02-F27 已解决 catalog 待办；对应 current edge 仍无 DecodeJSON 假边，原 bodyless GET/验证保留。
 - PM13 `8a26d805`：逐项读取 README、C02-F50、C25-F04 的修订 diff；已改为真实 HTTP/只读 UI consumer，并区分写操作/Task 后继。结合本次 Web/route/app 代码再次确认接入，不以 commit 声明替代内容核对。
-- PM02 `068d80e5`：全文读领域修复报告，定向核对16份改动文档的修订正文，确认 host-key、CredentialView、已接入 consumer 与旧 catalog 待办已整理；不是重做34份全文。四条旧文档待办从本报告删除，逐文件状态同步。host-key 确认链与 CredentialView 缺 id 仍是产品差距。按 PRODUCT“Node 修改合同”、API_COMMANDS HTTP目标及完整 `nodes/update.go`、`credentials/view.go`，本次同步修正 C03-F02 responsibility 四字段范围、C04-F05 debug 的含 id 目标/三字段事实；完整合同与 CSV 一致，调用/反向关系未变。PM02报告中两项 catalog 请求至此已处理，其只读报告与全局索引交 Supervisor 同步。
+- PM02 `068d80e5`：全文读领域修复报告，定向核对16份改动文档的修订正文，确认 host-key、CredentialView、已接入 consumer 与旧 catalog 待办已整理；不是重做34份全文。四条旧文档待办从本报告删除，逐文件状态同步。host-key 确认链与 CredentialView 缺 id 仍是产品差距。按 PRODUCT“Node 修改合同”、API_COMMANDS HTTP目标及完整 `nodes/update.go`、`credentials/view.go`，本次同步修正 C03-F02 responsibility 四字段范围、C04-F05 debug 的含 id 目标/三字段事实；完整合同与 CSV 一致，调用/反向关系未变。PM02报告中两项 catalog 请求已处理；本次按追加授权同步其报告请求状态，全局索引已由 Supervisor 登记。
 - PM09 报告指出的 `internal/controller/dashboard/summary.go:44–45` 旧 provider 注释仍在允许文档范围外；交 PM09/PM00 后续获授权时处理，不计作产品或文档业务缺口已清零。
 
 N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI 目标均保留：现有 leaf 未覆盖并不等于目标错误。PM11/PM15 本批只有 README、没有 task；已理解产品边界，未开展对应全领域代码审计，不声称领域清零或实现完成。
@@ -105,17 +105,17 @@ N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI �
 | [pm/PM02/workers/c04-f08-get-credential-89.md](../pm/PM02/workers/c04-f08-get-credential-89.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM02/workers/c04-f09-list-credentials-97.md](../pm/PM02/workers/c04-f09-list-credentials-97.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
 | [pm/PM02/workers/c05-f02-host-key-provider.md](../pm/PM02/workers/c05-f02-host-key-provider.md) | 前批全文；本次定向核对 068d80e5 修订正文，已解决对应文档待办；产品差距保留。 |
-| [pm/PM03/README.md](../pm/PM03/README.md) | 全文；仅修通用规则，领域问题见后表。 |
+| [pm/PM03/README.md](../pm/PM03/README.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [pm/PM03/workers/C05-F01-SSH-DIAL-184.md](../pm/PM03/workers/C05-F01-SSH-DIAL-184.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM03/workers/C05-F02-CONNECTION-POOL.md](../pm/PM03/workers/C05-F02-CONNECTION-POOL.md) | 全文；仅修通用规则，领域问题见后表。 |
+| [pm/PM03/workers/C05-F02-CONNECTION-POOL.md](../pm/PM03/workers/C05-F02-CONNECTION-POOL.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md](../pm/PM03/workers/C05-F03-CLOSE-CONNECTION-270.md) | 全文；未修改，不冒充逐函数实现验收。 |
-| [pm/PM03/workers/C05-F04-RUN.md](../pm/PM03/workers/C05-F04-RUN.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM03/workers/C05-F05-RUN-STREAM.md](../pm/PM03/workers/C05-F05-RUN-STREAM.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM03/workers/C05-F06-UPLOAD.md](../pm/PM03/workers/C05-F06-UPLOAD.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM03/workers/C05-F07-DOWNLOAD.md](../pm/PM03/workers/C05-F07-DOWNLOAD.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM03/workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md](../pm/PM03/workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM03/workers/C07-F04-INSTALL-NODE-LAYOUT.md](../pm/PM03/workers/C07-F04-INSTALL-NODE-LAYOUT.md) | 全文；仅修通用规则，领域问题见后表。 |
-| [pm/PM03/workers/C07-F06-INITIALIZE-NODE-STATE.md](../pm/PM03/workers/C07-F06-INITIALIZE-NODE-STATE.md) | 全文；仅修通用规则，领域问题见后表。 |
+| [pm/PM03/workers/C05-F04-RUN.md](../pm/PM03/workers/C05-F04-RUN.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [pm/PM03/workers/C05-F05-RUN-STREAM.md](../pm/PM03/workers/C05-F05-RUN-STREAM.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [pm/PM03/workers/C05-F06-UPLOAD.md](../pm/PM03/workers/C05-F06-UPLOAD.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [pm/PM03/workers/C05-F07-DOWNLOAD.md](../pm/PM03/workers/C05-F07-DOWNLOAD.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [pm/PM03/workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md](../pm/PM03/workers/C07-F02-PROBE-BOOTSTRAP-ENVIRONMENT.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [pm/PM03/workers/C07-F04-INSTALL-NODE-LAYOUT.md](../pm/PM03/workers/C07-F04-INSTALL-NODE-LAYOUT.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [pm/PM03/workers/C07-F06-INITIALIZE-NODE-STATE.md](../pm/PM03/workers/C07-F06-INITIALIZE-NODE-STATE.md) | 前批全文；本次定向核对 cb261384 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [pm/PM04/README.md](../pm/PM04/README.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM04/workers/C01-F12.md](../pm/PM04/workers/C01-F12.md) | 全文；未修改，不冒充逐函数实现验收。 |
 | [pm/PM04/workers/C02-F26.md](../pm/PM04/workers/C02-F26.md) | 全文；未修改，不冒充逐函数实现验收。 |
@@ -137,15 +137,15 @@ N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI �
 - Catalog 全段定向读 C02-F02/F08/F13/F71、C03-F05/F06、C04-F04、C05-F01、C07-F02；其余直接相关 CSV/edge 定向核对。API_COMMANDS 的 Node/SSH/Credential 路由与 CredentialView 目标只局部读取；其他 API、代码和测试未完整审查。
 - Fresh GitHub 已核对 #973/#978/#981/#987/#990/#993/#996/#999/#1002/#1005/#1126/#1132 merged；只为已读正文/代码提供生命周期旁证，不据此宣称整条业务验收。未运行产品测试或读取/操作旧 stack、保全 refs。
 
-### 新增 owner 精确待办
+### PM03 发现处理结果
 
-路径相对各 PM 目录，行号按本次修订后文件；未改领域业务或状态。所列实现差距不是删除产品目标的理由。
+定向核对 `cb261384` 的修订正文与必要代码，不重做前批11份全文；[PM03 报告](../pm/PM03/DOCUMENT_REPAIR_1303.md)保留其独立全文范围与原验证。
 
-| Owner | 位置 | 事实与建议 |
+| 原发现 | 已解决的文档问题与证据 | 保留的产品边界 |
 |---|---|---|
-| PM03 | `workers/C05-F02-CONNECTION-POOL.md:5`；`workers/C05-F05-RUN-STREAM.md:45` | pool 已由 Run/RunStream 等消费，Bootstrap layout 与 state initializer 已消费 RunStream；`app/controller.go` 已接 SSH test/Kernel HTTP，不能继续以“当前没有上层 production caller”描述领域现状。任务原“本片没改上层”仍是可保留历史范围。 |
-| PM03 | `workers/C05-F06-UPLOAD.md:37`；`workers/C07-F06-INITIALIZE-NODE-STATE.md:23,31,35,55` | “优先 C07-F03 Upload”与“already-uploaded agent”仍是旧 Bootstrap 输入说明。PRODUCT:190–206 已要求节点自下载且执行前校验；真实 `node_state.go:35–38,156–161` 只有 NodeID/AgentBinary 与 init命令。owner 改为节点本地已校验产物路径，区分尚缺下载/校验编排；保留通用 SFTP 与现有 init 参数，不开发或假称自下载完成。 |
-| PM03 | `workers/C07-F06-INITIALIZE-NODE-STATE.md:61–62,129–131`；`workers/C07-F04-INSTALL-NODE-LAYOUT.md:3,98` | Agent unit 已是 `templates.go:77` 的无参数 ExecStart，旧“unit违反config-only”阻塞应删除；`InitNodeConfig`/C07-F06 没有 Core/API 传递与 writer 的缺口仍有效，PM03 README:113、PM01 README:105 已区分。#993/#990 已 merged，删除仍待验收/merge 的旧状态；保留 C07-F09 未闭合的真实范围。 |
+| pool/RunStream 无 consumer 旧状态 | C05-F02/F04/F05 与 README 已写明真实 consumer；`app/controller.go:93–117` 接入 pool、SSH test、Kernel reader，Bootstrap layout/state 实际调用 RunStream。 | 健康复用/重连、完整 Bootstrap 与 Task UI stream 未闭合。 |
+| Upload / already-uploaded 旧输入 | C05-F06、C07-F06 已按 PRODUCT 节点自下载目标整理；`node_state.go:35–38,156–161` 仍只携带 NodeID/本地产物路径，不把路径当校验证据。 | 下载/校验编排和 C07-F09 仍缺；源码旧注释列为范围外建议。 |
+| config-only 与待 merge 旧阻塞 | C07-F04/F06 已记录 #990/#993 合并；`templates.go:77` 无参数 ExecStart 与文档一致。 | Core/API 同源传递及 PM01 canonical config writer 仍缺。 |
 
 C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不同；本批只定位代码入口，未把这些规划删掉，也未把 arm/386 的探测识别误作产品发布支持。P0 双架构与下载前拒绝其他架构仍以 PRODUCT 为准。
 
@@ -162,7 +162,7 @@ C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不�
 
 | 文件 | 本次结果 |
 |---|---|
-| [PM08/README.md](../pm/PM08/README.md) | 全文；修通用 Reference/旧环境流水与完整任务入口；领域合同未改。 |
+| [PM08/README.md](../pm/PM08/README.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [PM08/workers/N04-F01-test-config.md](../pm/PM08/workers/N04-F01-test-config.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 | [PM08/workers/n02-f10-handle-slot-list.md](../pm/PM08/workers/n02-f10-handle-slot-list.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 | [PM08/workers/n03-f06-slot-repo-get-pair.md](../pm/PM08/workers/n03-f06-slot-repo-get-pair.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
@@ -170,53 +170,53 @@ C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不�
 | [PM08/workers/n04-f03-stop-active.md](../pm/PM08/workers/n04-f03-stop-active.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 | [PM08/workers/n04-f04-restart-active.md](../pm/PM08/workers/n04-f04-restart-active.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 | [PM08/workers/n04-f05-get-runtime-status.md](../pm/PM08/workers/n04-f05-get-runtime-status.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
-| [PM08/workers/n04-f06-query-stats.md](../pm/PM08/workers/n04-f06-query-stats.md) | 全文；修通用指令；旧 N05-F04 依赖状态交 PM08-A。 |
-| [PM08/workers/n04-f08-remove-vless-user-1199.md](../pm/PM08/workers/n04-f08-remove-vless-user-1199.md) | 全文；修通用指令；已接入消费者旧状态交 PM08-B。 |
-| [PM08/workers/n04-f10-get-xray-boot-id.md](../pm/PM08/workers/n04-f10-get-xray-boot-id.md) | 全文；未改；formatter/provider 分工旧描述交 PM08-A。 |
-| [PM08/workers/n04-f10-production-provider.md](../pm/PM08/workers/n04-f10-production-provider.md) | 全文；修通用指令；有效接口、规划与独有验证保留。 |
+| [PM08/workers/n04-f06-query-stats.md](../pm/PM08/workers/n04-f06-query-stats.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM08/workers/n04-f08-remove-vless-user-1199.md](../pm/PM08/workers/n04-f08-remove-vless-user-1199.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM08/workers/n04-f10-get-xray-boot-id.md](../pm/PM08/workers/n04-f10-get-xray-boot-id.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM08/workers/n04-f10-production-provider.md](../pm/PM08/workers/n04-f10-production-provider.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [PM08/workers/n04-f11-read-recent-logs.md](../pm/PM08/workers/n04-f11-read-recent-logs.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 | [PM08/workers/n07-f01-get-slots.md](../pm/PM08/workers/n07-f01-get-slots.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
-| [PM08/workers/n07-f03-check-candidate-config-1173.md](../pm/PM08/workers/n07-f03-check-candidate-config-1173.md) | 全文；修 Reference/通用指令；后继检查已存在交 PM08-B。 |
+| [PM08/workers/n07-f03-check-candidate-config-1173.md](../pm/PM08/workers/n07-f03-check-candidate-config-1173.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [PM08/workers/n08-f01-inspect-bundle.md](../pm/PM08/workers/n08-f01-inspect-bundle.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 | [PM08/workers/n08-f02-validate-bundle-target.md](../pm/PM08/workers/n08-f02-validate-bundle-target.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
-| [PM08/workers/n08-f03-extract-bundle.md](../pm/PM08/workers/n08-f03-extract-bundle.md) | 全文；修通用指令；旧唯一上层交 PM08-C，保留文件/清理验证。 |
-| [PM08/workers/n08-f04-apply-policy-document.md](../pm/PM08/workers/n08-f04-apply-policy-document.md) | 全文；修通用指令；旧上层描述交 PM08-C，保留完整策略验证。 |
-| [PM08/workers/n08-f05-check-bundle-config-1175.md](../pm/PM08/workers/n08-f05-check-bundle-config-1175.md) | 全文；修通用指令；有效接口、规划与独有验证保留。 |
+| [PM08/workers/n08-f03-extract-bundle.md](../pm/PM08/workers/n08-f03-extract-bundle.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM08/workers/n08-f04-apply-policy-document.md](../pm/PM08/workers/n08-f04-apply-policy-document.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM08/workers/n08-f05-check-bundle-config-1175.md](../pm/PM08/workers/n08-f05-check-bundle-config-1175.md) | 前批全文；本次定向核对 d719d495 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [PM08/workers/running-state-1182.md](../pm/PM08/workers/running-state-1182.md) | 全文；修通用指令；有效接口、规划与独有验证保留。 |
-| [PM10/README.md](../pm/PM10/README.md) | 全文；修旧 Role 流水及完整任务入口；两层额度目标未改。 |
-| [PM10/workers/n03-f10-counter-get.md](../pm/PM10/workers/n03-f10-counter-get.md) | 全文；修通用指令；有效接口、规划与独有验证保留。 |
-| [PM10/workers/n03-f12-counter-add-delta.md](../pm/PM10/workers/n03-f12-counter-add-delta.md) | 全文；修通用指令；旧参数/raw/cycle 合同交 PM10-A。 |
-| [PM10/workers/n03-f12-n05-f04-atomic-raw-boot.md](../pm/PM10/workers/n03-f12-n05-f04-atomic-raw-boot.md) | 全文；修通用指令；已解决 current 缺口与 cycle 参数交 PM10-A。 |
-| [PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md](../pm/PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md) | 全文；修通用指令；有效接口、规划与独有验证保留。 |
-| [PM10/workers/n03-f23-n03-f24-current-traffic-policy.md](../pm/PM10/workers/n03-f23-n03-f24-current-traffic-policy.md) | 全文；修通用指令；mode-only/current migration/consumer 旧状态交 PM10-B。 |
-| [PM10/workers/n03-f23-n03-f24-full-collection-policy.md](../pm/PM10/workers/n03-f23-n03-f24-full-collection-policy.md) | 全文；修旧 Role/失效入口；已具备 identity 与编译映射交 PM10-C。 |
+| [PM10/README.md](../pm/PM10/README.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n03-f10-counter-get.md](../pm/PM10/workers/n03-f10-counter-get.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n03-f12-counter-add-delta.md](../pm/PM10/workers/n03-f12-counter-add-delta.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n03-f12-n05-f04-atomic-raw-boot.md](../pm/PM10/workers/n03-f12-n05-f04-atomic-raw-boot.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md](../pm/PM10/workers/n03-f12-n05-f04-independent-cycle-delta.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n03-f23-n03-f24-current-traffic-policy.md](../pm/PM10/workers/n03-f23-n03-f24-current-traffic-policy.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n03-f23-n03-f24-full-collection-policy.md](../pm/PM10/workers/n03-f23-n03-f24-full-collection-policy.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [PM10/workers/n05-f02-parse-xray-stat-name.md](../pm/PM10/workers/n05-f02-parse-xray-stat-name.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
-| [PM10/workers/n05-f03-compute-delta.md](../pm/PM10/workers/n05-f03-compute-delta.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
-| [PM10/workers/n05-f04-apply-counter-delta.md](../pm/PM10/workers/n05-f04-apply-counter-delta.md) | 全文；修 Reference/通用指令；旧签名/写回边界交 PM10-A。 |
-| [PM10/workers/n05-f05-compute-node-usage.md](../pm/PM10/workers/n05-f05-compute-node-usage.md) | 全文；未改领域语义；bool/两模式旧说明交 PM10-A。 |
-| [PM10/workers/n06-f06-disable-vless-client-1203.md](../pm/PM10/workers/n06-f06-disable-vless-client-1203.md) | 全文；修通用指令/文档责任；旧 compiler 身份说明及已清 catalog 待办交 PM10-C。 |
-| [PM16/README.md](../pm/PM16/README.md) | 全文；修通用 Reference措辞与完整任务入口；领域语义未改。 |
-| [PM16/WEB.md](../pm/PM16/WEB.md) | 全文；未改；生产仅 Dashboard 旧说明交 PM16-A。 |
-| [PM16/workers/c29-f02-nodes-page.md](../pm/PM16/workers/c29-f02-nodes-page.md) | 全文；修通用指令；merge-ready 旧状态交 PM16-B。 |
-| [PM16/workers/c29-f13-system-page.md](../pm/PM16/workers/c29-f13-system-page.md) | 全文；修通用指令；未合并旧状态交 PM16-B。 |
-| [PM16/workers/c29-f17-tasks-page.md](../pm/PM16/workers/c29-f17-tasks-page.md) | 全文；修启动/model通用指令；九字段任务与 opaque payload 保留。 |
-| [PM16/workers/dashboard-rest-consumer-629.md](../pm/PM16/workers/dashboard-rest-consumer-629.md) | 全文；未改；生产唯一请求旧说明交 PM16-A，原 Dashboard 证明保留。 |
+| [PM10/workers/n05-f03-compute-delta.md](../pm/PM10/workers/n05-f03-compute-delta.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n05-f04-apply-counter-delta.md](../pm/PM10/workers/n05-f04-apply-counter-delta.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n05-f05-compute-node-usage.md](../pm/PM10/workers/n05-f05-compute-node-usage.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM10/workers/n06-f06-disable-vless-client-1203.md](../pm/PM10/workers/n06-f06-disable-vless-client-1203.md) | 前批全文；本次定向核对 492e9249 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM16/README.md](../pm/PM16/README.md) | 前批全文；本次定向核对 acd43555 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM16/WEB.md](../pm/PM16/WEB.md) | 前批全文；本次定向核对 acd43555 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM16/workers/c29-f02-nodes-page.md](../pm/PM16/workers/c29-f02-nodes-page.md) | 前批全文；本次定向核对 acd43555 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM16/workers/c29-f13-system-page.md](../pm/PM16/workers/c29-f13-system-page.md) | 前批全文；本次定向核对 acd43555 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM16/workers/c29-f17-tasks-page.md](../pm/PM16/workers/c29-f17-tasks-page.md) | 前批全文；本次定向核对 acd43555 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
+| [PM16/workers/dashboard-rest-consumer-629.md](../pm/PM16/workers/dashboard-rest-consumer-629.md) | 前批全文；本次定向核对 acd43555 对应修订，原文档发现已解决；产品边界及固定验证保留。 |
 | [PM16/workers/web-production-artifact-656.md](../pm/PM16/workers/web-production-artifact-656.md) | 全文；未修改；保留有效接口、规划及独有验证，不等于全部代码验收。 |
 
-### 新增 owner 精确待办
+### PM08/10/16 发现处理结果
 
-下列位置为末批修改后的相应 PM 相对路径；领域业务/状态不在 Reviewer 修改权限，交 Supervisor 协调对应 owner。旧合同应直接整理，保留有效规划和独有验证，不搬到新快照。
+本次按下表定向核对 owner 修订与必要代码；前40份全文证据属于上批，不在本次重复计数。
 
-| 项目/Owner | 精确位置 | 证据与所需修订 |
+| 原发现 | owner 修订与核实证据 | 保留的产品边界 |
 |---|---|---|
-| PM08-A | `workers/n04-f10-get-xray-boot-id.md:9`；`workers/n04-f06-query-stats.md` Lifecycle closeout 的 N05-F04 等待句 | `xray/get_xray_boot_id_provider.go:12–34` 已从 systemctl MainPID、/proc stat 读取并调用 formatter；N05-F01 只传 context，不自行发现进程。`traffic/counter_service.go:21`/`state/counters/repository.go:166` 已闭合独立 cycle/raw/boot，#814 已 merge。删除已解决 provider 缺口，保留 N05-F01 未实现与原 formatter/QueryStats 验证。 |
-| PM08-B | `workers/n04-f08-remove-vless-user-1199.md` Interface、Implementation、PM acceptance 的 no production consumer；`workers/n07-f03-check-candidate-config-1173.md:22` | `quota/disable_vless_client.go:22–33` 真实循环调用 N04-F08（#1205），catalog/README 已正确；`deploy/check_bundle_config.go:16–22` 已调用 N07-F03（#1176）。区分原 leaf 没改上层与现行上层已存在；资格、Agent/完整 Apply 仍缺，不承诺存量连接立即断开。 |
-| PM08-C | `workers/n08-f03-extract-bundle.md` Canonical behavior/Ready handoff/Lifecycle 的 sole N02-F09；`workers/n08-f04-apply-policy-document.md:51,64` | PRODUCT 单配置应用与 catalog 已是 N02-F09→N08-F06→Extract/Policy。代码目前只有可调用 leaf，没有 ApplyBundle 编排；应写有效规划 N08-F06 是直接上层，不能声称已接入。保留旧 N02-F09-shaped harness 的独有验证，区分测试 helper 与产品 caller。 |
-| PM10-A | `workers/n03-f12-counter-add-delta.md:5–31`；`workers/n05-f04-apply-counter-delta.md` 输入/调用与 raw 排除段；`workers/n03-f12-n05-f04-atomic-raw-boot.md:7–11`；`workers/n05-f05-compute-node-usage.md:3–5` | 当前 repo/service 已接 scope、directional delta、独立 cycleDelta、rawUplink/rawDownlink、bootID；同一 UPSERT 累计并替换 baseline。`traffic/node_usage.go:5–40` alias string-backed 三模式 MAX/SUM/outbound-only，非 bool 两模式。以现行独立 cycle 合同取代错误说明，保留原固定版本验证；不删除 SUM compatibility alias，不把 pure leaf 当采集/账本链完成。 |
-| PM10-B | `workers/n03-f23-n03-f24-current-traffic-policy.md:7,25`、Implementation current、Residual handoff；`workers/n03-f23-n03-f24-full-collection-policy.md` 旧下游 build-failure交接 | `contracts/trafficpolicy/trafficpolicy.go:16–35` 已是四字段完整 typed 文档；`state/trafficpolicy/repository.go:75–167` 完整单行替换/读取，mode-only 方法仅兼容委托；`state/core/migrate.go:80–82` 已组合 traffic/slots，`deploy/apply_policy.go:24–37` 已真实消费。#821/#824/#1184 证据区分原失败与已修断言，删除尚待接通的假缺口；N05-F01及资格/全局B目标保留。 |
-| PM10-C | `workers/n03-f23-n03-f24-full-collection-policy.md` 末尾等待 PM04/compiled maps；`workers/n06-f06-disable-vless-client-1203.md:21,50` | PM04 `clients/types.go:9–18`/`list_node_clients.go:55–78` 已给稳定统计身份。PM06 `compiler/inbounds.go:26–55,84–118,178,317–318` 用显式 XrayUserStatIdentity 覆盖 Core email，返回同次 ClientIdentities/InboundBindings；`drafts/preview.go:106–132` 已消费编译输入，不能再写只输出 display ClientIR.Email。Node已应用映射/资格/N06-F05/Agent仍未闭合，不能据编译输出造成功。N04-F08 catalog/README已接N06-F06，删除重复交接，仅PM08 task残留由PM08-B处理。 |
-| PM16-A | `WEB.md:52–58,70–77`；`workers/dashboard-rest-consumer-629.md:3` | `restApiClient.ts:267–364` 有 summary/nodes/kernels/tasks 四条 GET，页面/hooks/ApiProvider 与 router/app 均接通。删除“唯一 Dashboard/其余全部 unavailable”；保留 rich listTasks/getTask/watchTask 在 `restApiClient.ts:373–382` 仍 unavailable 与无stream边界，通用 TaskRecord 列表不等于 rich Task。 |
-| PM16-B | `workers/c29-f02-nodes-page.md:3` 与 merge-ready 标题；`workers/c29-f13-system-page.md:56` | fresh #1009 merge `c5b0afe9`、#1095 merge `a96f911e`；实际 Node/System 页面及 REST/provider 存在。owner 清理已合并却待merge状态，保留旧测试/浏览器scope；catalog中的新增/SSH/Bootstrap和系统写操作目标未被当前只读实现替代。 |
+| PM08-A | `d719d495`：BootID formatter/provider 分工及 QueryStats 等待句已修；`get_xray_boot_id_provider.go:12–34` 实际发现进程，counter service/repo 已传独立 cycle/raw/boot。 | N05-F01 与 Agent 采集仍缺。 |
+| PM08-B | 同提交：N04-F08/N07-F03 task 已说明真实 consumer；`quota/disable_vless_client.go:22–33` 和 `deploy/check_bundle_config.go:16–22` 直接调用存在。 | 资格、全部用户限制、Agent/完整 Apply 尚未闭合。 |
+| PM08-C | 同提交：N08-F03/F04 task 已改为 N08-F06 直接规划上层；旧 N02-F09-shaped harness 明确只为测试。完整合同/CSV 保留 N02-F09→N08-F06→leaf。 | ApplyBundle 尚未实现，保留 N02-F03 registry 目标关系。 |
+| PM10-A | `492e9249`：repo/service 完整六参数、raw/boot 同次写回与三模式 alias 已一致；`counter_service.go:21`、`counters/repository.go:166`、`node_usage.go` 与修订相符。`delta.go` 也支持负值说明限于非负 raw 输入。 | 独立 cycle provider 完成不等于完整采集或账本。 |
+| PM10-B | 同提交：四字段完整 policy、mode-only 兼容委托、已组合 migration/Apply consumer 已修；`trafficpolicy/repository.go:75–167`、`core/migrate.go:80–82`、`deploy/apply_policy.go:24–37` 相符。 | 存储成功不代表运行确认与限制执行。 |
+| PM10-C | 同提交：稳定身份与同次编译映射已说明；`compiler/inbounds.go:26–55,84–118`、`drafts/preview.go:106–132` 与原 PM04 provider 证据相符；N04-F08 重复交接已删。 | 节点实际已应用映射、资格/N06-F05、跨节点账本与 Agent 仍缺。 |
+| PM16-A | `acd43555`：WEB/Dashboard task 已列四 GET 及五个 unavailable 方法；`restApiClient.ts:267–382`、`router.go:64–74`、app 装配相符。 | 普通 TaskRecord 不等于 rich Task/stream，页面写操作仍待实现。 |
+| PM16-B | 同提交：Nodes/System 已合并状态与固定验证分开，Tasks #1140 状态亦同步；原 System SSR 证据未夸大成浏览器交互证明。 | 没有重跑 UI/浏览器测试或宣称整页目标完成。 |
 
 ### 末批其他阅读与限制
 
@@ -228,7 +228,7 @@ C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不�
 
 ## 第二部分未读范围
 
-原113份 README/task/WEB 逐文件清单已全部全文读取，没有剩余文件。这个分母不包括 PM00/01/05/17 已另交付范围、PM06/07其他领域任务、后续新增文件、全部源码/测试、全部 catalog 或历史索引目标；未读代码范围如上，不据此宣称全产品文档或端到端验收完成。PM03与本批PM08/10/16领域问题仍待owner，本总任务保持进行。
+原113份 README/task/WEB 逐文件清单已全部全文读取，没有剩余文件。这个分母不包括 PM00/01/05/17 已另交付范围、PM06/07其他领域任务、后续新增文件、全部源码/测试、全部 catalog 或历史索引目标；未读代码范围如上，不据此宣称全产品文档或端到端验收完成。上述 owner 已修正文档并经本次定向核实；本总任务尚待 Supervisor 合并及生命周期收口。PM06 另18份沿前轮证据、本轮未重读，不属于113份清单。
 
 ## 验证与交接
 
@@ -238,6 +238,44 @@ C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不�
 
 末批 `ef993714` 后验证：30个允许文档；534个 Function 中仅7行指定字段同步完整合同/CSV，精确新增4条 Web 消费边，没有删除边；相关 Calls/Caller/edge 正反向及 ownership 一致，其他所有字段与既有调用边保持。40份全文清单的基线2386行、累计113份清单及 README 本地任务入口逐项核对；修改文件与本批40份范围内340个本地链接（含58个锚点）、PM09仅指定环境段变更、允许路径与 `git diff --check` 通过。逐项 diff 自审确认仅通用指令/目录及获授权 catalog/current 修订；产品目标、独有验证和有效规划保留。计数与链接用于验证文档结构，内容结论由实际全文和上述代码证据支撑；没有运行产品测试。
 
-REVIEW_PROGRESS 与前批 Reviewer 报告已引用本文件。全局 archive/README 已由 Supervisor 的 `bcd37000` 增加本报告入口；本次新覆盖数量由 Supervisor 更新高层索引/STATUS，USER_REQUIREMENTS/STATUS/全局索引未改。保留原总分支/PR，由 Supervisor 决定总 PR 后续；不操作旧 stack/保全 refs、不创建其他 Role 或任务。
+REVIEW_PROGRESS 与前批 Reviewer 报告已引用本文件。全局 archive/README 已由 Supervisor 的 `bcd37000` 增加本报告入口；既有覆盖已由 Supervisor 登记；最终结果与总任务状态由 Supervisor 更新高层索引/STATUS，USER_REQUIREMENTS/STATUS/全局索引未改。保留原总分支/PR，由 Supervisor 决定总 PR 后续；不操作旧 stack/保全 refs、不创建其他 Role 或任务。
 
 Zcode: none（本批是跨域文档集成，没有交付新 Function 或触发领域 Reserve 的产品实现；现有用户授权禁止额外投递，所发现领域问题交原 owner，不制造独立任务）。
+
+## 最终定向核验与范围
+
+读取基线 `ac9310b5d6c2a073d03199e45288fe244654ce1f`，总分支仍为 `codex/docs-repair-1303`，main/origin/main 为 `7a6bf1ec37a0d43e42075abb4585bda02c20e251`。本次核实 PM02 `068d80e5`、PM03 `cb261384`、PM08 `d719d495`、PM10 `492e9249`、PM16 `acd43555` 与治理同步 `582551d0`；此前 PM09/04/13 的实际修订证据承接上批。上述 owner 发现的文档修订已完成，处理结果与逐文件状态已同步；没有把产品缺口或有效未来调用边删除。
+
+| 本次范围 | 实际读取/核对方式 |
+|---|---|
+| 启动链 | 全文 fresh 读 docs/README、USER_REQUIREMENTS、USER_DIALOGUE 索引、archive/README、routes/REVIEWER；三份 owned current 承接已读版本并定向核对变化。DELIVERY/GITHUB/ZCODE 相对治理提交无差异，复用完整阅读。 |
+| 五份 PM 修复报告 | 全文读 PM02/03/08/10/16 的 DOCUMENT_REPAIR_1303；仅同步已解决跨owner请求和总任务措辞，PM08环境段改为中性一句，原验证和领域目标不变。 |
+| 1Panel 报告 | 全文；删除旧产品差异/离线待确认口吻并引用 PRODUCT 当前裁决，保留固定版本源码事实、失败限制及未研究商业组件的边界。未重新研究外部源码。 |
+| owner 原文与治理入口 | 按发现定向核对上述提交的相关 diff/修订正文；PM02内容核验承接治理批，catalog两字段再次核对；README、PR模板、提醒/索引核对582551d0及当前状态。没有重读或新增113份全文计数。 |
+| 必要产品事实 | 本次全文：Node traffic 的 counter_service、delta、node_usage，Xray get_xray_boot_id_provider，deploy/check_bundle_config，quota/disable_vless_client。局部：Controller app:80–127、router:52–82、bootstrap/node_state:30–42,145–166，Node install/templates:64–85、counters/repository:148–207、trafficpolicy/repository:70–167、core/migrate:72–91、deploy/apply_policy:16–45，compiler/inbounds:24–55,84–118、drafts/preview:104–134，Web restApiClient:265–388；其余相关事实承接前批代码证据，产品树相对main未变。 |
+| 合同与结构 | PRODUCT 中心保存、两层限制、Node修改、节点自下载段定向读取；catalog/CSV/边按下述结构校验，不称全部合同正文重审。完整docs本地链接/锚点与入口扫描仅证明结构可达。 |
+
+已确认的范围外建议保留三项：PM09/PM00 `internal/controller/dashboard/summary.go:44–45` 的旧 provider 注释；PM03 `internal/controller/bootstrap/node_state.go:31–33` 的 already-uploaded 注释；PM16 `web/src/api/restApiClient.ts:4–6` 的旧 REST 范围注释。三处均未改代码，不需要新产品取舍。
+
+产品缺口继续以 STATUS 与各 PM current 为准：host-key 确认/地址比较、CredentialView id；节点自下载/校验、Core/API传递与Agent config writer；完整采集/贡献账本/资格与限制/Apply/Agent装配；Web 写操作、rich Task/stream 等。原113份清单已读不等于这些能力完成；PM06另18份本轮未重读，全部源码、测试、历史与新增未列文档未作全文验收。本次允许路径内已确认内容发现均已处理；结构检查另有下述5项历史入链需 Supervisor 同步，不能声称全局索引已清零，仍不能保证未读内容或以后执行零问题。
+
+最终文档验证结果与 exact commit 见 #1303/#1304 同次回执；本次没有产品变更或测试，不增加流程 gate。Supervisor 仅需同步本次最终结果、删除 Issue 的 PM16 旧待修项，并完成总 PR/Issue/main/Role 生命周期；Reviewer 不合并或关闭总任务。Zcode none：公开 Reserve #287 没有新增 accepted Reference ID，#288 没有本轮独立离线场景包需求；文档复核没有可独立投递项，不改变已启用接口或制造任务。
+
+
+### 最终验证结果与 Supervisor 索引补项
+
+临时校验命令 `python3 /tmp/reviewer-final-doc-check.py` 与 `git diff --check`：本次9个允许文档；总 PR 相对 main 共108个文件，仅 docs/** 与 PR模板。534个Function的ID、owner、points及其他非合同字段不变；本总PR修改21行32字段，与完整合同对应字段一致（Markdown竖线转义归一），调用图精确新增6条/删除6条，剩余边内容不变。788条边与全部CSV Calls/Caller的ID集合双向一致，module/active ownership与PM数量/点数映射通过。本次未修改catalog。
+
+全量合同结构比对还显示129处既有文本差异，分布于43个Function：含1处Markdown竖线转义，其余为未改条目的详略、标点、链接或说明分置。已查看差异文本，不据此重写所有合同；这不是534个Function逐篇内容/源码验收，也不宣称两种表示逐字相同。相关本总PR21条均已单独校验。正文判断继续保留完整合同中的细节与验证，CSV简述不能用于抹去它们。
+
+完整376份docs Markdown结构扫描：排除代码块/行内Go泛型示例后，1367个本地链接（其中176个锚点）无失效；从docs/README按真实Markdown链接遍历，有5份未入链文件。该扫描不计全文。下列位置均由 Supervisor 维护 `docs/archive/README.md`，Reviewer只交定位，不越权加索引：
+
+| 文件（相对docs） | 最小处理建议 / 本次阅读范围 |
+|---|---|
+| `archive/2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md` | 在“用户原始表达”加链接；本次全文18行，原文保全不改。 |
+| `archive/2026-09-06_USER_ZCODE_UNLOCK_VISIBILITY.md` | 同节加链接；本次全文12行，原文保全不改。 |
+| `core/REVIEW_2026-08-27_N05_F01_IDENTITY_REPORT_CONTRACT.md` | 在“仍有用的技术证据”按相关性登记历史身份/采集研究；本次仅读1–20行，不将旧报告设为current合同。 |
+| `core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md` | 同节登记原provider依赖证据；本次仅读1–18行，当前实现以active合同和PM04任务为准。 |
+| `core/REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md` | 同节登记原compiler身份映射研究；本次仅读1–18行，旧签名/状态不得覆盖当前PM06合同。 |
+
+另将 archive/README 的 PM10本轮条目中“1Panel交Reviewer/Issue旧派遣要求待同步”改为已处理；STATUS、提醒及总Issue/PR记录本次完成状态。不得为了收口删除上述用户原文或未经全文核对的独有证据。总PR尚未merge；最终校验计数/提交与两处GitHub回执以本次返回为准。

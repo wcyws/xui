@@ -10,9 +10,7 @@
 无 Worker/subagent、无产品变更/测试、无新 Issue/branch/PR，不合并或关闭总任务，不操作旧 stack/保全 refs。
 最终 exact commit 由同次 #41/#1303 回执定位，避免文件自引用提交哈希。
 
-实际 session 为 gpt-6-astra/medium、danger-full-access/approval never；capi 自有
-HOME=/home/capi、CODEX_HOME=/home/capi/.codex，config/auth/GH 文件存在且属当前用户；
-GH=wcyws，sudo -n 到 UID 0。未输出凭据，未借其他用户环境。旧产品任务环境不是本轮权限来源。
+已核验本轮实际模型、权限、分配目录及当前用户自有配置认证，未输出凭据；旧产品任务环境不是本轮权限来源。
 
 ## 实际逐文件阅读与改动
 
@@ -76,7 +74,7 @@ GH=wcyws，sudo -n 到 UID 0。未输出凭据，未借其他用户环境。旧�
 - 静态检查通过：22 份 Markdown 共 106 个本地链接/锚点，README 的 20 任务 + 本报告入口完整；12 条相关
   calls/called_by/edge 双向一致；仓内没有指向本次改名标题的旧片段引用。`git diff --check` 和相对起点
   10 个本目录 Markdown 的路径检查通过。不运行 Go/build/race/vet/smoke，未修改测试。
-- 本轮没有新产品选择或跨 owner 合同冲突。Supervisor 需据本回执更新 BATCH2 PM08-A/B/C 状态及全局索引；
+- 本轮没有新产品选择或跨 owner 合同冲突。Reviewer 已核实 `d719d495` 并同步 [BATCH2 PM08-A/B/C 处理结果](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#pm081016-发现处理结果)，Supervisor 已登记领域结果与索引；
   本 PM 未改全局报告/catalog/索引/其他 PM。保留原全部用户限制、资格、Agent、运行确认 writer 和完整 Apply 缺口。
 
 ## Zcode 与交接
@@ -84,5 +82,4 @@ GH=wcyws，sudo -n 到 UID 0。未输出凭据，未借其他用户环境。旧�
 Zcode: none，原因明确：fresh open Reserve 为 #287/#288/#289/#292；已读相关 #287/#292 正文及 live labels。
 #287 要求 main 接受新增 Reference manifest ID，本轮没有新增 Reference；#292 要求 PM15 formatter/格式稳定，
 与本轮 PM08 文档修复无关；#288/#289 为 UI 语料/资产，不属本领域。没有可独立投递项，不新建任务或改变队列。
-旧产品 Worker 不恢复；本 PM 提交/push 后交还原总分支，等待 Supervisor 归档。
-Git status 的既有 Edge Profile 2 目录权限警告在接管时已存在；该范围外目录未访问或修改，不处理其权限。
+旧产品 Worker 不恢复；本 PM 已提交/push 并最终返回，Supervisor 已登记原 PM 归档；总 PR 尚待最终收口。

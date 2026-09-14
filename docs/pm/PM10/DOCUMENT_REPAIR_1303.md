@@ -40,9 +40,9 @@ BATCH2 的 PM10-A/B/C 已在上述正文逐项修正。未改 global catalog/cur
 
 保留产品缺口：N05-F01、节点实际已应用映射、资格/N06-F05、跨节点贡献/去重/资格同步、完整部署/Apply 与 Agent 装配。计数、policy 存取和中心编译映射的存在不等于上述链路完成。
 
-跨 owner 精确发现（本批不修改）：
+跨 owner 请求处理结果：
 
-1. `docs/core/REFERENCE_2026-09-12_1PANEL.md:15,64` 仍要求主任务同步旧产品差异/明确离线语义；current PRODUCT:12,63–70,250 已接受离线继续服务、恢复补账、可能超额。建议 owning Reviewer 保留固定来源事实，删除已解决待确认口吻并引用 current。
-2. #1303 body 执行/完成段仍写“PM领域任务各自唯一Issue/PR”；本轮用户已授权原总分支串行汇总。由 Supervisor 同步总任务说明，避免后继误建重复任务。
+1. Reviewer 已全文核对 [1Panel 报告](../../core/REFERENCE_2026-09-12_1PANEL.md)，按 PRODUCT 现行裁决清理旧产品差异/离线待确认口吻；固定来源、外部事实和研究限制保留，没有新增外部研究。
+2. Supervisor 已将 #1303 / PR #1304 正文改为本轮原总分支汇总，不另建领域 Issue/PR；Reviewer 已 live 核对。PM10-A/B/C 修订 `492e9249` 的定向复核见 [BATCH2](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#pm081016-发现处理结果)。
 
 Zcode: none（公开 Reserve #287 要求 accepted main 出现新 Reference manifest ID；本批仅修正文档，未新增 Reference，该触发未满足。traffic/quota enforcement 本身亦在禁止投递范围，未制造任务）。

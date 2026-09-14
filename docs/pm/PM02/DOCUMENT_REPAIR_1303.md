@@ -1,6 +1,6 @@
 # PM02 第二轮文档修复
 
-任务 [#1303](https://github.com/wcyws/xui/issues/1303) / 总 [PR #1304](https://github.com/wcyws/xui/pull/1304)，领域 tracking [#38](https://github.com/wcyws/xui/issues/38)。读取/修改基线 `4b4d3779da355fba2060f8d887fb8462e4545d04`，产品基线 `main=7a6bf1ec37a0d43e42075abb4585bda02c20e251`。按 [BATCH2 的 PM02 owner 表](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#新增-owner-精确待办)修订；仅文档，无产品测试或产品变更。
+任务 [#1303](https://github.com/wcyws/xui/issues/1303) / 总 [PR #1304](https://github.com/wcyws/xui/pull/1304)，领域 tracking [#38](https://github.com/wcyws/xui/issues/38)。读取/修改基线 `4b4d3779da355fba2060f8d887fb8462e4545d04`，产品基线 `main=7a6bf1ec37a0d43e42075abb4585bda02c20e251`。按 [BATCH2 的 PM02 owner 表](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#已解决-owner-问题的复核)修订；仅文档，无产品测试或产品变更。
 
 ## 逐项修订与证据
 
@@ -48,16 +48,13 @@ GitHub fresh 查询 #973/#978/#996/#999/#1002/#1005/#1126/#1132 均 merged，只
 
 本领域其余17份原文未全文重读，均在 `workers/`：`C04-F06-F07-secret-codec.md`、`c01-f06-node-repo-create-136.md`、`c01-f07-node-repo-get-190.md`、`c01-f08-node-repo-update-617.md`、`c01-f09-node-repo-delete-407.md`、`c01-f10-node-repo-list-178.md`、`c01-f57-credential-repo-create-75.md`、`c01-f58-credential-repo-get-81.md`、`c01-f59-credential-repo-update-112.md`、`c01-f60-list-94.md`、`c01-f61-credential-repo-delete-125.md`、`c01-f61-fk-conflict-145.md`、`c02-f09-handle-create-node-314.md`、`c02-f75-delete-credential-161.md`、`c03-f01-create-node-311.md`、`c04-f03-delete-credential-155.md`、`c04-f04-resolve-auth-84.md`。其他 PM、未列出的源码/测试/Reference 与历史索引目标未做全文审查；不声明全领域或全产品清零。
 
-## 跨 owner 新发现
+## 跨 owner 请求处理结果
 
-交 Supervisor/获授权 catalog owner，PM02 未修改共享文件：
-
-- `docs/catalog/FUNCTION_CONTRACTS.md` C03-F02 Responsibility（基线2304行）及 `active_function_ownership.csv` C03-F02 `responsibility`（145行）仍写“更新别名、SSH、流量模式等”。与 PRODUCT“Node 修改合同”、C03-F02 task 和 `nodes/update.go` 的四字段范围冲突，应删除其中流量模式；TrafficPolicy 有效规划仍保留。
-- 同文件 C04-F05 Result/debug（基线2518行）及 CSV `debug_event`（158行）仍把“只显示类型、名称、更新时间”和四字段目标并列。应去掉前三字段独占说法，保留含 id 的目标与本领域已记录的实现差距。
+Reviewer 已在 `46479658` 同步完整合同与 CSV：C03-F02 Responsibility 为四字段 Node PATCH，流量模式仍归独立 TrafficPolicy；C04-F05 Result/debug 保留含 id 目标并明确当前三字段实现差距。两项请求已解决，证据见 [BATCH2](../../core/REVIEW_2026-09-14_ROUND2_BATCH2.md#已解决-owner-问题的复核)；本领域目标及原验证范围不变。
 
 ## 验证与交接
 
-本次验证通过：35份领域 Markdown 的104个本地链接/31个锚点；README全部33份本地task入口；五组已修直接调用集合及 Dashboard 依赖分流；九项 CredentialView 的 API/CSV 目标；精确16份原文修改加本报告、全部位于PM02文档路径；`git diff --check`；`git diff --exit-code main -- . ':(exclude)docs/**'`（产品树字节不变）。这些结构检查不计为全文阅读或产品验收。上述两处共享 catalog 文字仍待其 owner 修订，不能据局部通过声称全局一致。exact commit/push 与 tracking 更新见 #38 / #1303 的本轮短回执；总 PR 的合并和任务收口由 Supervisor 继续。
+本次验证通过：35份领域 Markdown 的104个本地链接/31个锚点；README全部33份本地task入口；五组已修直接调用集合及 Dashboard 依赖分流；九项 CredentialView 的 API/CSV 目标；精确16份原文修改加本报告、全部位于PM02文档路径；`git diff --check`；`git diff --exit-code main -- . ':(exclude)docs/**'`（产品树字节不变）。这些结构检查不计为全文阅读或产品验收。两处共享 catalog 请求已按上节解决；这些结构检查不替代全局内容审查。exact commit/push 与 tracking 更新见 #38 / #1303 的本轮短回执；总 PR 的合并和任务收口由 Supervisor 继续。
 
 仅使用当前用户自有环境与认证；实际任务元数据证明 assigned `/work/xui`、Astra/medium、full-access/never。App 任务查询接口失败，本轮以本机任务元数据和原任务实际恢复执行核对，不伪称获得 live 列表。串行执行，无新 Worker/任务、分支或 worktree；原保全 refs/旧 stack 未操作。
 
