@@ -88,13 +88,17 @@
 
 ## 本轮交付
 
-[C10-F05 / #1319](workers/c10-f05-validate-draft.md) 由唯一 [PR #1320](https://github.com/wcyws/xui/pull/1320) 交付，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。PM 独立验收产品提交 `d3cf61de56591ea6b233b206ac618733503f68f7`；Worker final `fd1554aacc00f5a9da34da66b572d2428c687189` 与其 drafts 树相同：`a524edcdff387ce6ce1ba954b5a97b383aadb661`。新增只读 ValidationService，成功保留 warning，配置失败返回首个真实 finding+原 error；真实读取/事务失败零 report+原 error。HTTP/Push caller 留后继。
+本轮仅 [C02-F19 / #1321](workers/c02-f19-validate-draft-http.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c02-f19-validate-draft-http`，产品基线 `81230521`，冻结 task `3f552dd8`。交付已保存配置的只读校验 HTTP adapter，生产 router/app 由 PM00 后继负责。
 
-PM `01a0b525-a97f-7332-8485-58ccb24d430d` 实际 Astra/medium；唯一 Worker `01a0b52a-2756-72f3-9d1a-67bd64122ef0` 实际 Luna/max，均完全访问/never，使用自身环境。Worker 已自然完成，无 Active Worker；App assigned 工作区、唯一分支清理与归档终态见 tracking 最终回执，PM 生命周期由 Supervisor 管理。PM 原工作区的恢复保护未改变任务/分支/产品范围。
+PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8`，实测 Astra/medium、完全访问/never、自有 capi 环境，assigned 2916；唯一 Worker `01a0b53a-fa25-7890-b89f-9d5f9530be5d`，实际 Luna/max、完全访问/never，assigned af0c，已完成实现并交付唯一 [PR #1322](https://github.com/wcyws/xui/pull/1322)，进入收口。Worker 仅 handler/必要验证和本 task；PM 独立验收、README 与授权 F19 catalog 集成、产品 PR 与生命周期收口。
 
-同一 PR 已精确化 F05 catalog 与四条读取调用边及对应 provider caller 字段，未改 Function 数量/点数/ownership。PM 定向 11 项顶层测试（含四个配置失败子例）及文档/双向关系检查通过；具体命令与证据见 F05 task。
+PM 在 assigned 2916 独立验收 `108af825ee9931b2e62fdb5ecf942e735bf220d1`，10 项 `TestHandleValidateDraft` 全部 PASS；产品树 `7edc1169466bf22273d3b2f81f60560e123f9fa6` 与 Worker final `f6be0157fa20c66cc301d8433e564762917692ca` 一致。[验收记录](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041) 与 [F19 task](workers/c02-f19-validate-draft-http.md) 保留命令、真实 HTTP/SQLite/F05、配置 finding/object/path、闭库 cause、只读/reopen 和注入测试的证据边界。合并与生命周期终态以 tracking 最终回执为准。
 
-上一文档专项 #1306/#1308 已结束，逐份修订与有效验证证据仍见 [复查记录](DOCUMENT_REVIEW.md)。Zcode: none（相关 #287 需要新 Reference ID，本项复用既有 pin，未触发；UI/export Reserve 与本项无关）。
+同一 PR 仅精确化 F19 catalog/API wire，以及 Supervisor 补充授权的 F05 两处 consumer 状态；调用边、534 Function IDs、points、ownership 不变。无额外债务或 workaround。
+
+前项 [C10-F05 / #1319](workers/c10-f05-validate-draft.md) 已由 [#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`。只读 ValidationService 已可消费，warning/首个配置 finding+原 error/运行失败零 report 已验证；固定验收与产品树见 F05 task，旧 PM/Worker 已结束归档，不恢复。
+
+本轮复用已有 3x-ui pin，不新增 Reference ID。Zcode: none（#287 新 Reference 触发条件不满足；#288/#289/#292 UI/export Reserve 与本项无关）。上一文档专项 #1306/#1308 已结束，逐份修订与有效验证证据仍见 [复查记录](DOCUMENT_REVIEW.md)。
 
 ## 完成定义
 
@@ -148,7 +152,7 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
-C10-F05 已交付的校验 service（HTTP/Push caller 仍为后继）：
+C10-F05 校验 service 已由本轮 C02-F19 HTTP handler 消费；生产 router/app 与 Push caller 仍为后继：
 
 ```go
 tx := storecore.NewTransactor(db)
@@ -157,6 +161,15 @@ report, err := validator.ValidateDraft(ctx, nodeID)
 ```
 
 必须已有持久 Draft。服务同一事务读取 Draft/PM04 身份，结束后复用协议投影并调用 BuildNodeIR；成功原样返回 `ir.ValidationReport{Valid,Findings}`，包含 provider 的 warning。配置失败返回 `Valid:false`、首个真实 finding 与原 error；读取/事务等运行失败返回零 report 与原 error。finding 含 severity/code/message/object_id/object_type/path；provider 的 `validation_code` 优先，明确的 inbound_id/outbound_id 薄映射对象，路径保持 provider 的 JSON-ish/UI field 表示。调用者必须处理 error，不能只看 report.Valid；不承诺全部错误聚合。缺 Profile 保留真实 resolver 错误，不编造来源。校验不运行 CompileNode、不保存/初始化、不推进 applied；成功不表示 Core/API/raw patch 或 Push 已通过。见 [F05 task](workers/c10-f05-validate-draft.md)。
+
+C02-F19 的 caller 装配形状（本片测试中已按此链路验证；生产装配由 PM00 后继完成）：
+
+```go
+validator := drafts.NewValidationService(tx, storedrafts.NewRepository(db, tx), storeclients.NewRepository(db, tx))
+mux.Handle("POST /api/v1/nodes/{id}/draft/validate", httpdrafts.NewValidateHandler(validator))
+```
+
+请求 `{}`，只读已保存配置。200 common data 为 `ir.ValidationReport`；有配置错误时 `valid:false` 与首个 finding 原样返回，成功 warning 保留。`ok` 表示取得报告，不表示配置通过；无报告的读取/事务故障仍为 common error。直接 `HandleValidateDraft` 保留 provider/writer cause，不回显运行故障文本。接口不编译/保存/初始化/applied/Push，完整 wire 见 [F19 task](workers/c02-f19-validate-draft-http.md)。
 
 F01 已由 C02-F17/#1294 消费，PM00 #1296 已接通 GET 的真实 HTTP/router/app：
 
