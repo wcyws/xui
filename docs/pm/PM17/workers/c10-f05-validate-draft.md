@@ -3,7 +3,7 @@
 ## 任务与恢复
 
 - Function Issue [#1319](https://github.com/wcyws/xui/issues/1319)，PM [tracking #1253](https://github.com/wcyws/xui/issues/1253)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)。
-- 唯一分支 `codex/pm17-c10-f05-validate-draft`；基线 `7e5be673666c26f8c57695eaa235d46b4b9c5c3c`。PM `01a0b525-a97f-7332-8485-58ccb24d430d`。Worker 启动待创建核验，产品 PR 待实现。
+- 唯一分支 `codex/pm17-c10-f05-validate-draft`；产品基线 `7e5be673666c26f8c57695eaa235d46b4b9c5c3c`，冻结 task 提交 `1dd564e86df045c9c0d6e1c6e88ee92de57b8b22`。PM `01a0b525-a97f-7332-8485-58ccb24d430d`；Worker `01a0b52a-2756-72f3-9d1a-67bd64122ef0`，实际 `gpt-5.6-luna/max`、完全访问/never，assigned cwd `/home/capi/.codex/worktrees/f65c/xui`，已切换唯一分支并通过启动核验。
 - 从 [docs/README](../../../README.md) 唯一启动链进入本 Worker route；current 为本任务文件及真实 Issue/branch/provider，不展开旧历史任务。新轮产品授权在 #1317，旧仅文档状态已经结束。
 
 ## 冻结合同
@@ -25,8 +25,15 @@ BuildNodeIR 失败只提供首个错误，故本片不承诺全部错误聚合�
 - 文档冲突按 Worker→PM→Supervisor 精确上报；普通技术先读 Reference 自主择优，不因旧 catalog 简写要求用户设计。超权限索引/current/历史整理交 PM，不自行扩大路径。
 - Worker 不读取、管理或等待 Zcode；普通实现自然发现候选仅告知 PM。
 
+## 当前实现与真实修改链路
+
+- `ValidationService.ValidateDraft` 先执行本域最小 context/node/dependency 检查，再通过共用 `readPreviewSnapshot` 在一个 caller-owned `WithTx` 中按 `Draft.GetTx → ListBindingsByNodeTx → binding 顺序 GlobalClient.GetTx` 冻结输入。
+- `previewSnapshot.buildInput` 继续负责 Enabled/显式 InboundIDs 过滤和按真实协议投影 VLESS UUID/Hysteria2 auth；F05 随后只调用真实 `xraymodel.BuildNodeIR` 并返回 `node.Validation`，不 decode RawPatch、不调用 CompileNode、不保存或推进 applied。
+- F06 `CompilePreview` 已改为复用同一事务读取 helper；读取顺序、错误传播、事务边界和后续编译行为保持不变。F05 对结构化配置失败仅取首个 DomainError 的 code/message/path；`validation_code` 优先，provider 的 `inbound_id/outbound_id` 薄映射为 finding 的 object_id/object_type；读取/事务失败仍返回零 report+原 error/cause。
+- 当前产品修改仅为 `internal/controller/drafts/preview.go`、`validate.go`、`validate_test.go`；PM04/PM05/PM06、shared contract、store schema/migration、HTTP/app/router 均未修改。
+
 ## Reference 与验证
 
-PM 已实读 `MHSanaei/3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145-255`、`setting.go:446`（副本 `/tmp/pm17-f05-reference`）。采用持久配置读取和中心身份按实际协议装配；拒绝 AddTraffic/资格过滤、healing/defaults、版本兼容和最终配置生成副作用。Worker 自行读实际源码并记录采用证据，不只复制这段结论。
+PM 已实读 `MHSanaei/3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145-255`、`setting.go:446`；Worker 复核了 assigned 环境中的副本 `/tmp/pm17-f05-reference/xray.go:145-255`、`setting.go:446`（副本为平铺文件，不是 task 文本中的子目录）。采用持久配置读取和中心身份按实际协议装配；拒绝 AddTraffic/资格过滤、healing/defaults、版本兼容和最终配置生成副作用。
 
-最小验证：真实 app migrations/SQLite 保存 typed Draft 与真实 PM04 身份→ValidateDraft→BuildNodeIR 成功；代表性引用、端口、组合、必填失败及字段定位；缺 Draft 不插入，运行错误 cause 保留；成功/失败读前后持久值不变。运行已有 preview 测试证明搬移复用无行为变化，不扩张覆盖率矩阵。无 workaround 或明确允许的未完成债。
+已通过的最小验证：`go test ./internal/controller/drafts -run '^TestValidateDraft|^TestCompilePreview' -count=1`。覆盖真实 app migrations/SQLite 保存 typed Draft 与 PM04 身份→ValidateDraft→BuildNodeIR 成功、成功 warning 原样返回、缺 Profile/端口/组合/出站必填失败的首个 finding 及 path/object 映射、缺 Draft 不插入、事务 cause、失败后持久值不变，以及现有 CompilePreview 定向回归。最终包级命令待收口后复跑；未做全仓测试、覆盖率工程或通用 code-review/额外 Agent。无 workaround 或明确允许的未完成债。
