@@ -6,7 +6,7 @@
 
 2026-09-18 接管及全局状态修订已由 #1315/#1316 完成，前任正常完成并归档，保全资源继续保留。用户随后回复“开始吧”，恢复产品开发主线；不再等待范围确认，也不继承旧文档专项的仅文档/临时串行限制。
 
-本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 先推进 PM17 的已保存 Draft 校验 C10-F05，随后按真实依赖接 C02-F19 和 PM00 装配。PM17 负责查 Reference、冻结最小合同、Worker 与产品验收/合并；Supervisor 不接管实现。已有 GET/PATCH/compile 不重复派遣，尚未闭合的领域能力继续在 STATUS 记录。
+本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 PM17 C10-F05/#1320，原PM/Worker已归档，临时目录和锁已回收；现在接 C02-F19 校验HTTP，之后按真实接口接PM00装配。PM17负责Reference、最小合同、Worker与产品验收/合并；Supervisor不接管实现。已有GET/PATCH/compile不重复派遣，最新能力和正式任务定位见STATUS。
 
 ## 已交付文档结果
 

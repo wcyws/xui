@@ -10,7 +10,9 @@
 
 ## 当前产品推进
 
-本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 首项为 PM17 C10-F05 已保存 Draft 校验。fresh 代码/catalog 已确认该服务未实现，现有同次 Draft/PM04身份读取与 C11-F04 BuildNodeIR 可作为依赖。正式 PM `01a0b525-a97f-7332-8485-58ccb24d430d` 已在 assigned `/home/capi/.codex/worktrees/79cd/xui` 启动，Astra/medium/完全访问/never 已核实，由 PM 核对 Reference 与实际接口后冻结最小任务。后续 C02-F19 HTTP 与 PM00 composition 按实际依赖逐项接入，不提前声明可用，也不重复已有 GET/PATCH/compile。任务是否仍活动须查询实际 turn，最终交付以 #1317 和 PM17 tracking 的回执为准。
+本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 C10-F05 校验服务：[#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`，#1319 关闭，PM/Worker 已最终返回归档，临时目录/锁及分支已回收。独立验收与 merge 的产品树一致；原服务 PM 不恢复。
+
+后继正式 PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8` 已启动 C02-F19 校验 HTTP，assigned `/home/capi/.codex/worktrees/2916/xui`，Astra/medium/完全访问/never 已核实。该片只做 handler，PM00 生产装配在其后按真实接口接续；已有 GET/PATCH/compile 不重复派遣。任务是否仍活动须查询实际 turn，最终交付以 #1317 和 PM17 tracking 的回执为准。
 
 ## 2026-09-14 文档修复结果
 
@@ -36,11 +38,12 @@
 | 持久Draft与绑定读取 | F21/F22真实初始化/保存；PM04显式事务读已供PM17同次冻结，绑定/凭据不复制为第二份Draft真相；[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md) |
 | 配置生成与预览 | 完整typed聚合、CompileNode、raw patch保护与最终Trace已被真实持久预览消费；[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)、[#1264](https://github.com/wcyws/xui/pull/1264) |
 | 中心读取/保存/编译HTTP | GET、PATCH、compile均接真实Controller/Services/router；分别[#1294/#1296](https://github.com/wcyws/xui/pull/1296)、[#1278/#1280](https://github.com/wcyws/xui/pull/1280)、[#1284/#1286](https://github.com/wcyws/xui/pull/1286)。GET缺行可初始化，F08失败仍保留该初始化；不承诺跨读取快照。保存不推进节点已应用状态，编译不保存Draft |
+| 已保存配置校验服务 | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320)：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置失败返回首个字段finding与原error，运行错误零report；只读、不初始化/保存/编译。HTTP与Push消费尚待接入；[PM验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-实现覆盖估算为193/534项、520/1571点（33.1%），来自[固定基线统计](PROGRESS_2026-09-13.md)加已交付增量；装配补强不重复计数。这不是全产品端到端完成率，本次文档整理不重新计数。
+前次实现覆盖估算为193/534项、520/1571点（33.1%），来自[固定基线统计](PROGRESS_2026-09-13.md)加9月14日前已交付增量；不包含本轮新交付。该历史估算不是全产品端到端完成率，本轮先以实际能力与PR证据跟踪，不重复计算装配补强。
 
 ## 尚未闭合的主链
 
