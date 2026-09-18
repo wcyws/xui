@@ -1,6 +1,6 @@
 # XUI 当前状态
 
-最近核对：2026-09-18。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-19。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前接管
 
@@ -12,7 +12,9 @@
 
 本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 C10-F05 校验服务：[#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`，#1319 关闭，PM/Worker 已最终返回归档，临时目录/锁及分支已回收。独立验收与 merge 的产品树一致；原服务 PM 不恢复。
 
-后继正式 PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8` 已启动 C02-F19 校验 HTTP，assigned `/home/capi/.codex/worktrees/2916/xui`，Astra/medium/完全访问/never 已核实。该片只做 handler，PM00 生产装配在其后按真实接口接续；已有 GET/PATCH/compile 不重复派遣。任务是否仍活动须查询实际 turn，最终交付以 #1317 和 PM17 tracking 的回执为准。
+C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合并 `554d7702`，#1321 关闭，PM/Worker 最终返回并归档，任务目录与分支已回收；[验收](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041)证明真实持久数据到校验报告的 handler 链路，生产装配另由 PM00 接续。
+
+当前 PM00 `01a0b54a-841c-7d72-92cb-097a10d4e026` / [#1323](https://github.com/wcyws/xui/issues/1323) 负责 C00-F04/C02-F01 校验生产装配，原 Worker `01a0b54c-8c34-7a70-ba77-9fd343ad8ccc` 继续本项。用户已要求本轮手动交接：等该 PM 完整收口后暂停，不启动下一项或自动创建继任。任务实际状态须查询最新 turn；未验收的接通文档草稿不能作为生产已接通证据。
 
 ## 2026-09-14 文档修复结果
 
@@ -38,7 +40,7 @@
 | 持久Draft与绑定读取 | F21/F22真实初始化/保存；PM04显式事务读已供PM17同次冻结，绑定/凭据不复制为第二份Draft真相；[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md) |
 | 配置生成与预览 | 完整typed聚合、CompileNode、raw patch保护与最终Trace已被真实持久预览消费；[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)、[#1264](https://github.com/wcyws/xui/pull/1264) |
 | 中心读取/保存/编译HTTP | GET、PATCH、compile均接真实Controller/Services/router；分别[#1294/#1296](https://github.com/wcyws/xui/pull/1296)、[#1278/#1280](https://github.com/wcyws/xui/pull/1280)、[#1284/#1286](https://github.com/wcyws/xui/pull/1286)。GET缺行可初始化，F08失败仍保留该初始化；不承诺跨读取快照。保存不推进节点已应用状态，编译不保存Draft |
-| 已保存配置校验服务 | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320)：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置失败返回首个字段finding与原error，运行错误零report；只读、不初始化/保存/编译。HTTP与Push消费尚待接入；[PM验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
+| 已保存配置校验服务与HTTP handler | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320)：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置失败返回首个字段finding与原error，运行错误零report。C02-F19/[#1322](https://github.com/wcyws/xui/pull/1322) 已消费：配置无效仍以200保留 valid:false/findings，零report运行失败走common错误；只读、不初始化/保存/编译。生产装配与Push消费尚待接入；[服务验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
