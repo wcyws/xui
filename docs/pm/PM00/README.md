@@ -103,7 +103,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮仅文档修复 [#1310](https://github.com/wcyws/xui/issues/1310)，归属总任务 [#1303](https://github.com/wcyws/xui/issues/1303)；无 Active Worker，不增加产品功能计数。实际阅读、源码核对、修订与跨域剩余见 [本轮复查记录](DOCUMENT_REVIEW_1310.md)。任务/分支/PR生命周期只由 live tracking 查询，不从旧Session恢复。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。当前任务为 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323)，增强 C00-F04/C02-F01，不增加 Function 计数；消费已合并 F05/#1320 与 F19/#1322。唯一分支 `codex/pm00-draft-validate-composition-1323`，基线 `554d7702e6a4c482d9aff5cf7cb7932dc7c3b4f1`。PM `01a0b54a-841c-7d72-92cb-097a10d4e026`，Astra/medium、完全访问/never，自有用户环境/认证与 sudo 已核验，App assigned 隔离工作区 511f。唯一 Worker 待创建核验。任务合同与允许路径见 [task](workers/draft-validate-composition.md)。旧文档复查的有效证据保留在 [复查记录](DOCUMENT_REVIEW_1310.md)，不恢复旧 Session。
 
 - **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。`web/build-production.sh` 已完成构建产物清理、复制、index检查与Go build；[启动合同](workers/controller-runnable-config-startup-contract-640.md)保留配置/资源边界。Controller只清理自身创建的SSH连接池，DB及注入资源由caller持有。
 - **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts，当前至2008/create_node_drafts；节点2002已接入。
@@ -158,5 +158,6 @@
 - [dashboard-summary-router-wiring-627](workers/dashboard-summary-router-wiring-627.md)
 - [draft-compile-composition](workers/draft-compile-composition.md)
 - [draft-get-composition](workers/draft-get-composition.md)
+- [draft-validate-composition](workers/draft-validate-composition.md)
 - [draft-patch-composition](workers/draft-patch-composition.md)
 - [http-common-adapters](workers/http-common-adapters.md)
