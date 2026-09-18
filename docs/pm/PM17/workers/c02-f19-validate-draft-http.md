@@ -45,3 +45,4 @@ Worker does not edit the catalog.
 - 产品代码仅为 `internal/controller/httpapi/drafts/validate.go`；测试仅为本文件允许的 `internal/controller/httpapi/drafts/validate_test.go`。未改 common/result、domain/store/migration、router/app 或其他 PM 文件。
 - `gofmt`、`git diff --check` 与 `PATH=/usr/local/go/bin:$PATH go test ./internal/controller/httpapi/drafts -run 'TestHandleValidateDraft' -count=1 -v` 已通过。注入测试证明原 context/path 单次调用、body contract、两种 report/error 分支及 writer cause；真实 HTTP 测试复用 `seedCompileFixture`，覆盖成功 warning 的真实 PM04/Draft/BuildNodeIR 链、配置失败 finding/object/path、缺 Draft 404 零插入和 closed-DB 运行故障 500 无 data。
 - 成功 warning 路径核对 Draft 的 version/time/document、PM04 client identity，并在 reopen 后再次核对均不变。配置失败路径核对 Draft 不变并 reopen；本项不把失败路径声明为已验证身份不变。
+- 产品实现固定 head 为 `108af825`；唯一产品 PR [#1322](https://github.com/wcyws/xui/pull/1322)（`PM17/C02-F19 Validate saved Draft over HTTP`）已创建，`Closes #1321`、关联 PM tracking `#1253`。后续本分支仅追加本 task 文档交付记录，产品代码固定 head 不变。
