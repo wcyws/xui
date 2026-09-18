@@ -72,7 +72,7 @@
 
 ## 协作关系
 
-**实现依赖：** 平台基础无业务 PM 前置；已交付 Draft GET/PATCH/compile 装配消费 PM17 HTTP/service 及 PM04 Client/Binding provider，与同一 DB 的 Draft/Client repositories。
+**实现依赖：** 平台基础无业务 PM 前置；已交付 Draft GET/PATCH/validate/compile 装配消费 PM17 HTTP/service 及 PM04 Client/Binding provider，与同一 DB 的 Draft/Client repositories。
 
 直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
 
@@ -103,20 +103,20 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮仅文档修复 [#1310](https://github.com/wcyws/xui/issues/1310)，归属总任务 [#1303](https://github.com/wcyws/xui/issues/1303)；无 Active Worker，不增加产品功能计数。实际阅读、源码核对、修订与跨域剩余见 [本轮复查记录](DOCUMENT_REVIEW_1310.md)。任务/分支/PR生命周期只由 live tracking 查询，不从旧Session恢复。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本项 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323) 已完成实现与 PM 独立验收，由唯一 [PR #1324](https://github.com/wcyws/xui/pull/1324) 交付；增强 C00-F04/C02-F01，不增加 Function 计数。产品固定 `b9e211b51a2d7f25d80388f821d0fb6cde0fe1e5`，Worker final `3868bb3cb726089bf4a8c09887fa993619f0597b` 仅多任务文档，产品树一致。21 项 focused app/router 测试通过，见 [验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458) 与 [task](workers/draft-validate-composition.md)。无 Active 实现任务；合并、Worker归档与分支/worktree终态以 tracking 最终回执为准。按用户纠正，本项完整收口即为暂停接口，不启动下一项；PM 自身由 Supervisor 管理。旧文档复查有效证据留在 [复查记录](DOCUMENT_REVIEW_1310.md)。
 
 - **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。`web/build-production.sh` 已完成构建产物清理、复制、index检查与Go build；[启动合同](workers/controller-runnable-config-startup-contract-640.md)保留配置/资源边界。Controller只清理自身创建的SSH连接池，DB及注入资源由caller持有。
 - **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts，当前至2008/create_node_drafts；节点2002已接入。
 - **Task**：Repository Create/Get/UpdateStatus/List，CreateTask、registry、RunTask、Get/List与failed-task RetryTask均已有实现。RunTask调用真实Get/UpdateStatus，domain为queued/running/success/failed；handler失败时尝试持久化failed但返回原error，不能承诺failed写入一定成功。Retry保留旧Task，以原kind/nullable node ID/opaque payload建立新queued Task，不自动运行。
 - **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
 - **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性。
-- **Draft HTTP**：[PATCH #1280](https://github.com/wcyws/xui/pull/1280)、[compile #1286](https://github.com/wcyws/xui/pull/1286)、[GET #1296](https://github.com/wcyws/xui/pull/1296)均已装配。GET初始化缺行且F08失败保留已提交初始化；PATCH只保存中心；compile读取保存Document并保持Draft/version/applied不变。完整接口、独有Reference与固定验证分别留在下方任务，不能扩大为网页/Push/节点Apply完成。
+- **Draft HTTP**：[PATCH #1280](https://github.com/wcyws/xui/pull/1280)、[compile #1286](https://github.com/wcyws/xui/pull/1286)、[GET #1296](https://github.com/wcyws/xui/pull/1296)及[validate #1324](https://github.com/wcyws/xui/pull/1324)均已装配。GET初始化缺行且F08失败保留已提交初始化；PATCH只保存中心；compile读取保存Document并保持Draft/version/applied不变；validate只读保存配置与同事务PM04身份，返回模型报告（配置失败仍为200/data.valid=false/findings，缺Draft404且不创建）。完整接口、独有Reference与固定验证分别留在下方任务，不能扩大为网页/Push/节点Apply完成。
 
 ## 尚未闭合的主链
 
 - Task registry/runner底座不等于生产调度：`BuildController`/命令尚未装配Task创建、注册及执行，Retry尚未注册HTTP。SetPhase、Task日志/events/artifact、取消与相应持久化/HTTP仍为有效规划，不能因未实现删除。
 - Dashboard持久读侧已接通，当前命令仍注入nil polling scheduler；持续采集与可信快照写入主链需由对应provider闭合。
-- 已有Draft GET/PATCH/compile不重复派遣；其余编辑/校验/差异入口、UI/Profile来源，以及固定revision/Bundle→Apply→真实运行/限制结果→中心已应用确认仍由跨PM主链完成。保存、上传、接受命令或unknown不等于节点生效。
+- 已有Draft GET/PATCH/validate/compile不重复派遣；其余编辑/差异入口、UI/Profile来源，以及固定revision/Bundle→Apply→真实运行/限制结果→中心已应用确认仍由跨PM主链完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
 
@@ -158,5 +158,6 @@
 - [dashboard-summary-router-wiring-627](workers/dashboard-summary-router-wiring-627.md)
 - [draft-compile-composition](workers/draft-compile-composition.md)
 - [draft-get-composition](workers/draft-get-composition.md)
+- [draft-validate-composition](workers/draft-validate-composition.md)
 - [draft-patch-composition](workers/draft-patch-composition.md)
 - [http-common-adapters](workers/http-common-adapters.md)

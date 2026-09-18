@@ -63,10 +63,10 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 显式依赖注入并注册模块。 |
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选 |
-| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftReader、DraftPatcher 与 DraftCompiler |
+| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftReader、DraftPatcher、DraftCompiler 与 DraftValidator |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | — |
-| State / side effect | 复用现有 DB/transactor、Draft/Client repositories 构造 drafts.GetService（注入 clients.NewNodeClientListReader）、PatchService 与 PreviewService 并注入 Services；不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
+| State / side effect | 复用现有 DB/transactor、Draft/Client repositories 构造 drafts.GetService（注入 clients.NewNodeClientListReader）、PatchService、PreviewService 与 ValidationService 并注入 Services；不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
 | Minimal verification | 真实 BuildController→BuildRouter→HTTP GET 初始化/读取 SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。见PM00 draft-get-composition、draft-patch-composition、draft-compile-composition。 |
 
@@ -1118,11 +1118,11 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | transport / 3 |
 | Responsibility | 注册 `/api/v1` 和 SPA。 |
-| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler 与 SPA handler |
+| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler |
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06；保持 API/SPA 分离，不另写 DTO/领域逻辑。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 |
 | Result / debug | 启动时打印路由数量 |
 | Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 |
 
@@ -1410,7 +1410,7 @@
 | Output | 200 common data 为原样 ir.ValidationReport{valid,findings}；配置失败含首个 finding 且 valid=false；无报告运行失败返回 common error envelope；HandleValidateDraft 返回 provider/writer error。 |
 | Caller / actor | C02-F01 |
 | Calls | C10-F05;C02-F02;C02-F03 |
-| State / side effect | 单次 DraftValidator.ValidateDraft 消费 C10-F05；不编译、不保存/初始化、不推进 applied、不 Push。成功或配置失败报告走 data，ok 仅表示取得报告，配置结果读 valid；零报告运行失败保持失败。router/app 由 PM00 后继装配。 |
+| State / side effect | 单次 DraftValidator.ValidateDraft 消费 C10-F05；不编译、不保存/初始化、不推进 applied、不 Push。成功或配置失败报告走 data，ok 仅表示取得报告，配置结果读 valid；零报告运行失败保持失败。PM00 BuildController/BuildRouter 已生产装配同库 ValidationService 与本 POST 路由，见 PM00 draft-validate-composition。 |
 | Result / debug | API_DRAFT_VALIDATE 仅事件标识；坏 body 400 API_BAD_JSON；零报告错误按 common 映射（缺 Draft 404、invalid 400、unavailable 503、私有码/未知 500）；配置报告保留 warning/首个 finding 的 severity/code/message/object_id/object_type/path，直接方法保留原 cause 并 join writer error。 |
 | Minimal verification | 真实 HTTP→F05→生产 migrations/SQLite/Draft/PM04→BuildNodeIR；warning、配置失败真实 object/path、缺 Draft 零创建、真实闭库运行故障失败、成功失败 Draft 不变/reopen、成功身份不变/reopen；注入仅证明 context/path/单次调用及 provider/writer cause。见 PM17 F19 task。 |
 
@@ -3490,7 +3490,7 @@
 | Output | ir.ValidationReport{Valid,Findings}；成功原样返回 BuildNodeIR.Validation；配置失败返回首个真实 finding 与原 error，读取/事务运行失败零 report 与原 error |
 | Caller / actor | C02-F19;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04 |
-| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19 HTTP handler 已消费，PM00 生产 router/app 尚待装配；C19-F01 仍待后继消费。 |
+| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19 HTTP handler 与 PM00 BuildController/BuildRouter 已生产接通同库 ValidationService；C19-F01 仍待后继消费。 |
 | Result / debug | 保留 provider code/cause；配置 finding 使用真实 code/message/object/path，validation_code 优先，inbound_id/outbound_id 可映射对象；保留 JSON-ish/UI field 路径，不解析错误文本或回显凭据。首个失败即停止，不承诺全部错误聚合。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

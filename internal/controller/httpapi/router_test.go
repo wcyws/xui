@@ -21,6 +21,7 @@ import (
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	"github.com/wcyws/xui/internal/xraymodel/compiler"
+	"github.com/wcyws/xui/internal/xraymodel/ir"
 )
 
 func TestBuildRouter(t *testing.T) {
@@ -231,7 +232,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=19") {
+	if !strings.Contains(logs.String(), "route_count=20") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -313,6 +314,46 @@ func TestBuildRouterDraftCompileUsesExactPathIDAndContext(t *testing.T) {
 	}
 	if !envelope.OK || envelope.Data.NodeID != "route-node-id" {
 		t.Fatalf("Draft compile response = %#v, want successful route-node artifact", envelope)
+	}
+}
+
+func TestBuildRouterDraftValidateUsesExactPathIDAndContext(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerDraftValidateContextKey{}, "caller")
+	validator := &routerDraftValidator{}
+	router := BuildRouter(Services{
+		DraftValidator: validator,
+		SPA:            http.NotFoundHandler(),
+	})
+	request := httptest.NewRequest(
+		http.MethodPost,
+		"/api/v1/nodes/route-node-id/draft/validate?node_id=query-node-id",
+		strings.NewReader(`{}`),
+	).WithContext(ctx)
+	recorder := httptest.NewRecorder()
+
+	router.ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("Draft validate route status = %d, want %d; body=%s", recorder.Code, http.StatusOK, recorder.Body.String())
+	}
+	if validator.calls != 1 {
+		t.Fatalf("Draft validator calls = %d, want 1", validator.calls)
+	}
+	if validator.ctx != ctx {
+		t.Fatalf("Draft validator context = %p, want exact context %p", validator.ctx, ctx)
+	}
+	if validator.nodeID != "route-node-id" {
+		t.Fatalf("Draft validator node ID = %q, want route-node-id", validator.nodeID)
+	}
+	var envelope struct {
+		OK   bool                `json:"ok"`
+		Data ir.ValidationReport `json:"data"`
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode Draft validate response: %v; body=%s", err, recorder.Body.String())
+	}
+	if !envelope.OK || !envelope.Data.Valid || len(envelope.Data.Findings) != 1 || envelope.Data.Findings[0].Code != "router.validation" {
+		t.Fatalf("Draft validate response = %#v, want successful validation report", envelope)
 	}
 }
 
@@ -617,6 +658,26 @@ func (c *routerDraftCompiler) CompilePreview(ctx context.Context, nodeID string)
 	c.ctx = ctx
 	c.nodeID = nodeID
 	return compiler.CompiledNode{NodeID: nodeID, JSON: []byte(`{}`)}, nil
+}
+
+type routerDraftValidateContextKey struct{}
+
+type routerDraftValidator struct {
+	calls  int
+	ctx    context.Context
+	nodeID string
+}
+
+func (v *routerDraftValidator) ValidateDraft(ctx context.Context, nodeID string) (ir.ValidationReport, error) {
+	v.calls++
+	v.ctx = ctx
+	v.nodeID = nodeID
+	return ir.ValidationReport{
+		Valid: true,
+		Findings: []ir.Validation{{
+			Code: "router.validation",
+		}},
+	}, nil
 }
 
 type routerCredentialReader struct {

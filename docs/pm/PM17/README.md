@@ -88,7 +88,7 @@
 
 ## 本轮交付
 
-本轮仅 [C02-F19 / #1321](workers/c02-f19-validate-draft-http.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c02-f19-validate-draft-http`，产品基线 `81230521`，冻结 task `3f552dd8`。交付已保存配置的只读校验 HTTP adapter，生产 router/app 由 PM00 后继负责。
+本轮仅 [C02-F19 / #1321](workers/c02-f19-validate-draft-http.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c02-f19-validate-draft-http`，产品基线 `81230521`，冻结 task `3f552dd8`。交付已保存配置的只读校验 HTTP adapter；PM00 [#1323](https://github.com/wcyws/xui/issues/1323) 已在 BuildController/BuildRouter 生产接通，验收与合并证据见 [PM00 task](../PM00/workers/draft-validate-composition.md) 及 tracking #17。
 
 PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8`，实测 Astra/medium、完全访问/never、自有 capi 环境，assigned 2916；唯一 Worker `01a0b53a-fa25-7890-b89f-9d5f9530be5d`，实际 Luna/max、完全访问/never，assigned af0c，已完成实现并交付唯一 [PR #1322](https://github.com/wcyws/xui/pull/1322)，自然 completed、error=null，无 Active Worker。Worker 仅 handler/必要验证和本 task；PM 独立验收、README 与授权 F19 catalog 集成、产品 PR 与生命周期收口。
 
@@ -152,7 +152,7 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
-C10-F05 校验 service 已由本轮 C02-F19 HTTP handler 消费；生产 router/app 与 Push caller 仍为后继：
+C10-F05 校验 service 已由 C02-F19 HTTP handler 消费，PM00 #1323 已生产装配到 BuildController/BuildRouter；Push caller 仍为后继：
 
 ```go
 tx := storecore.NewTransactor(db)
@@ -162,7 +162,7 @@ report, err := validator.ValidateDraft(ctx, nodeID)
 
 必须已有持久 Draft。服务同一事务读取 Draft/PM04 身份，结束后复用协议投影并调用 BuildNodeIR；成功原样返回 `ir.ValidationReport{Valid,Findings}`，包含 provider 的 warning。配置失败返回 `Valid:false`、首个真实 finding 与原 error；读取/事务等运行失败返回零 report 与原 error。finding 含 severity/code/message/object_id/object_type/path；provider 的 `validation_code` 优先，明确的 inbound_id/outbound_id 薄映射对象，路径保持 provider 的 JSON-ish/UI field 表示。调用者必须处理 error，不能只看 report.Valid；不承诺全部错误聚合。缺 Profile 保留真实 resolver 错误，不编造来源。校验不运行 CompileNode、不保存/初始化、不推进 applied；成功不表示 Core/API/raw patch 或 Push 已通过。见 [F05 task](workers/c10-f05-validate-draft.md)。
 
-C02-F19 的 caller 装配形状（本片测试中已按此链路验证；生产装配由 PM00 后继完成）：
+C02-F19 的 caller 装配形状（PM00 #1323 已复用同一 DB/transactor 和 Draft/Client repositories 生产接通）：
 
 ```go
 validator := drafts.NewValidationService(tx, storedrafts.NewRepository(db, tx), storeclients.NewRepository(db, tx))
