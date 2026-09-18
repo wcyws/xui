@@ -111,7 +111,7 @@
 
 F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接 `HandleValidateDraft` 方法仍返回原 provider error/cause；writer 失败与其 join。error 且无 finding 的读取/事务/服务运行失败走 common error envelope，绝不伪装为成功报告。缺 Draft 404 且不创建；其他沿 common 映射，私有码/未知 500。公共 Result/envelope 不改，不新增 API_DRAFT_VALIDATE 错误码；该标识仅事件名。
 
-`NewValidateHandler(DraftValidator)` 消费 caller 构造的真实 ValidationService；本片不注册 router/app。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
+`BuildController` 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造真实 ValidationService，注入 `Services.DraftValidator`；`BuildRouter` 已将 `NewValidateHandler(DraftValidator)` 注册到本 POST，生产接线见 [PM00 task](../pm/PM00/workers/draft-validate-composition.md)。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
 
 ### C02-F20 Draft compile HTTP冻结
 

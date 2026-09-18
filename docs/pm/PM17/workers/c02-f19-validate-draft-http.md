@@ -29,7 +29,7 @@ Worker负责在本task保留真实接口、Reference、修改链路、最小验�
 PM integration addendum: Supervisor additionally authorizes PM to update, within
 the same product PR, `FUNCTION_CONTRACTS` C10-F05 State/side effect and the
 active CSV F05 `state_contract`. The PM may mark C02-F19 as consumed by the HTTP
-handler while production router/app integration remains with PM00; C19-F01
+handler; production router/app integration is now supplied by PM00 #1323; C19-F01
 remains a successor. Other fields, calls, and ownership stay unchanged. The
 Worker does not edit the catalog.
 
@@ -55,6 +55,6 @@ PM assigned 2916 固定产品 `108af825ee9931b2e62fdb5ecf942e735bf220d1`，独�
 
 Worker final `f6be0157fa20c66cc301d8433e564762917692ca` 只增 task 文档，验收和 final 的 adapter 树同为 `7edc1169466bf22273d3b2f81f60560e123f9fa6`。PM 后续仅集成 README/task 与授权 catalog：F19 的输入/输出/状态/错误/验证、API 本 endpoint wire，以及 F05 两处 consumer 状态。534 IDs/points/ownership/calls/调用边不变；表与 CSV 对应字段一致，相关本地链接通过。
 
-下游用同一 caller-owned DB/transactor 构造 F05 ValidationService 并传给 `httpdrafts.NewValidateHandler`，注册本 POST。body `{}`；data.valid/findings 是报告；运行故障 common error。生产 router/app 仍待 PM00，由 Supervisor 按依赖安排，本 PM 不主动启动。无编译/保存/初始化/applied/Push。
+PM00 [#1323](https://github.com/wcyws/xui/issues/1323) 已在 BuildController 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造 F05 ValidationService，注入 Services.DraftValidator，由 BuildRouter 将 `httpdrafts.NewValidateHandler` 注册到本 POST。body `{}`；data.valid/findings 是报告；运行故障 common error。装配验收与实际 merge 证据见 [PM00 task](../../PM00/workers/draft-validate-composition.md) 及 [tracking #17](https://github.com/wcyws/xui/issues/17)。无编译/保存/初始化/applied/Push。
 
 唯一 Issue #1321、PR #1322；实际合并 SHA、产品树比较、Worker 归档、分支/worktree 清理以 tracking #1253 最终回执为准。PM 工作区 2916 本轮没有缺失/恢复或新增锁，由 Supervisor 管理其生命周期。c002、六 preservation refs、旧 stack 未改。Zcode: none（#287 需要新增 Reference ID，本片复用既有证据；#288/#289/#292 UI/export Reserve 不相关）。
