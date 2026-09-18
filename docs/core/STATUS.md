@@ -10,7 +10,7 @@
 
 ## 当前产品推进
 
-本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 首项为 PM17 C10-F05 已保存 Draft 校验。fresh 代码/catalog 已确认该服务未实现，现有同次 Draft/PM04身份读取与 C11-F04 BuildNodeIR 可作为依赖；先由 PM17 核对 Reference 与实际接口后冻结本次最小任务。后续 C02-F19 HTTP 与 PM00 composition 按实际依赖逐项接入，不提前声明可用，也不重复已有 GET/PATCH/compile。正式任务状态以 #1317 和 PM17 tracking 的实际回执为准。
+本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 首项为 PM17 C10-F05 已保存 Draft 校验。fresh 代码/catalog 已确认该服务未实现，现有同次 Draft/PM04身份读取与 C11-F04 BuildNodeIR 可作为依赖。正式 PM `01a0b525-a97f-7332-8485-58ccb24d430d` 已在 assigned `/home/capi/.codex/worktrees/79cd/xui` 启动，Astra/medium/完全访问/never 已核实，由 PM 核对 Reference 与实际接口后冻结最小任务。后续 C02-F19 HTTP 与 PM00 composition 按实际依赖逐项接入，不提前声明可用，也不重复已有 GET/PATCH/compile。任务是否仍活动须查询实际 turn，最终交付以 #1317 和 PM17 tracking 的回执为准。
 
 ## 本次文档修复结果
 
