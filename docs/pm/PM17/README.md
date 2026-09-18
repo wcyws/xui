@@ -86,9 +86,11 @@
 
 按 USER_REQUIREMENTS 的参考优先顺序，遇到实现细节先阅读适用 Reference 源码/模板，再结合 XUI 需求择优；仅在查证后仍存在具体产品取舍时上报。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 本轮文档维护
+## 本轮任务
 
-本轮仅文档：[任务 #1306](https://github.com/wcyws/xui/issues/1306)，总任务 [#1303](https://github.com/wcyws/xui/issues/1303)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。范围为本 README 与全部九份 workers 文档；逐份阅读与修订证据见 [复查记录](DOCUMENT_REVIEW.md)。无 Active Worker，不启动产品开发。
+本轮恢复产品开发，仅交付 [C10-F05 / #1319](workers/c10-f05-validate-draft.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。PM Session `01a0b525-a97f-7332-8485-58ccb24d430d`，Astra/medium、完全访问/never；App assigned 隔离工作区，基线 `7e5be673666c26f8c57695eaa235d46b4b9c5c3c`，唯一分支 `codex/pm17-c10-f05-validate-draft`。Worker 待创建核验；本次只读校验，HTTP/Push 留后继。
+
+上一文档专项 #1306/#1308 已结束，逐份修订与有效验证证据仍见 [复查记录](DOCUMENT_REVIEW.md)，不恢复旧派遣。PM 在同一产品 PR 内精确化 F05 catalog 与读取调用边；不改其他语义/ownership。Zcode: none（相关 #287 需要新 Reference ID，本项复用既有 pin，未触发；UI/export Reserve 与本项无关）。
 
 ## 完成定义
 
