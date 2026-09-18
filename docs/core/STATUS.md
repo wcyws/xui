@@ -14,7 +14,9 @@
 
 C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合并 `554d7702`，#1321 关闭，PM/Worker 最终返回并归档，任务目录与分支已回收；[验收](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041)证明真实持久数据到校验报告的 handler 链路，生产装配另由 PM00 接续。
 
-当前 PM00 `01a0b54a-841c-7d72-92cb-097a10d4e026` / [#1323](https://github.com/wcyws/xui/issues/1323) 负责 C00-F04/C02-F01 校验生产装配，原 Worker `01a0b54c-8c34-7a70-ba77-9fd343ad8ccc` 继续本项。用户已要求本轮手动交接：等该 PM 完整收口后暂停，不启动下一项或自动创建继任。任务实际状态须查询最新 turn；未验收的接通文档草稿不能作为生产已接通证据。
+PM00 C00-F04/C02-F01 校验生产装配已由 [#1324](https://github.com/wcyws/xui/pull/1324) 合并 `7d82495d`，#1323 关闭。[独立验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458)的21项 app/router 测试通过，验收与 merge 产品树一致；[完整回执](https://github.com/wcyws/xui/issues/17#issuecomment-5733005734)记录真实链路、11条变更路径和边界。PM/Worker 已自然完成并归档，任务分支与干净目录已回收，无待返回 PM。
+
+已到用户指定的暂停接口：本轮当前任务全部收口后由用户手动交接，Supervisor 停止新增调度，不自动创建继任。继任须从唯一入口 fresh 接管，以实际能力和依赖选择后继，不恢复已完成角色或重复校验接线。
 
 ## 2026-09-14 文档修复结果
 
@@ -40,7 +42,7 @@ C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合�
 | 持久Draft与绑定读取 | F21/F22真实初始化/保存；PM04显式事务读已供PM17同次冻结，绑定/凭据不复制为第二份Draft真相；[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md) |
 | 配置生成与预览 | 完整typed聚合、CompileNode、raw patch保护与最终Trace已被真实持久预览消费；[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)、[#1264](https://github.com/wcyws/xui/pull/1264) |
 | 中心读取/保存/编译HTTP | GET、PATCH、compile均接真实Controller/Services/router；分别[#1294/#1296](https://github.com/wcyws/xui/pull/1296)、[#1278/#1280](https://github.com/wcyws/xui/pull/1280)、[#1284/#1286](https://github.com/wcyws/xui/pull/1286)。GET缺行可初始化，F08失败仍保留该初始化；不承诺跨读取快照。保存不推进节点已应用状态，编译不保存Draft |
-| 已保存配置校验服务与HTTP handler | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320)：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置失败返回首个字段finding与原error，运行错误零report。C02-F19/[#1322](https://github.com/wcyws/xui/pull/1322) 已消费：配置无效仍以200保留 valid:false/findings，零report运行失败走common错误；只读、不初始化/保存/编译。生产装配与Push消费尚待接入；[服务验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
+| 已保存配置校验HTTP | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320) 经 C02-F19/[#1322](https://github.com/wcyws/xui/pull/1322)、生产装配 [#1324](https://github.com/wcyws/xui/pull/1324) 接通 POST `/api/v1/nodes/{id}/draft/validate`：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置无效仍以200返回 valid:false/findings，零report运行失败走common错误。只读、不初始化/保存/编译，缺Draft返回404且不插入；Push消费仍待后继；[服务验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
@@ -49,7 +51,7 @@ C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合�
 
 ## 尚未闭合的主链
 
-1. 其余Draft编辑/校验/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/compile不得重复派遣。
+1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM07/08固定revision与Bundle、节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
 4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。计数与policy存储已有，不能写成持久层整体缺失。
