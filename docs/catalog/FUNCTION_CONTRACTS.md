@@ -1405,14 +1405,14 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | transport / 3 |
-| Responsibility | Validate Draft and IR. |
-| Input | node_id |
-| Output | ValidationReport |
+| Responsibility | 通过薄 HTTP adapter 返回已保存 Draft 的真实校验报告；配置结果与运行失败分开。 |
+| Input | POST /api/v1/nodes/{id}/draft/validate；原 request context/path id；body {} 经 common.DecodeJSON 空 struct，无配置 override。 |
+| Output | 200 common data 为原样 ir.ValidationReport{valid,findings}；配置失败含首个 finding 且 valid=false；无报告运行失败返回 common error envelope；HandleValidateDraft 返回 provider/writer error。 |
 | Caller / actor | C02-F01 |
 | Calls | C10-F05;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_DRAFT_VALIDATE |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 单次 DraftValidator.ValidateDraft 消费 C10-F05；不编译、不保存/初始化、不推进 applied、不 Push。成功或配置失败报告走 data，ok 仅表示取得报告，配置结果读 valid；零报告运行失败保持失败。router/app 由 PM00 后继装配。 |
+| Result / debug | API_DRAFT_VALIDATE 仅事件标识；坏 body 400 API_BAD_JSON；零报告错误按 common 映射（缺 Draft 404、invalid 400、unavailable 503、私有码/未知 500）；配置报告保留 warning/首个 finding 的 severity/code/message/object_id/object_type/path，直接方法保留原 cause 并 join writer error。 |
+| Minimal verification | 真实 HTTP→F05→生产 migrations/SQLite/Draft/PM04→BuildNodeIR；warning、配置失败真实 object/path、缺 Draft 零创建、真实闭库运行故障失败、成功失败 Draft 不变/reopen、成功身份不变/reopen；注入仅证明 context/path/单次调用及 provider/writer cause。见 PM17 F19 task。 |
 
 
 ## C02-F20 — `HandleCompileDraft(w,r)`
@@ -3490,7 +3490,7 @@
 | Output | ir.ValidationReport{Valid,Findings}；成功原样返回 BuildNodeIR.Validation；配置失败返回首个真实 finding 与原 error，读取/事务运行失败零 report 与原 error |
 | Caller / actor | C02-F19;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04 |
-| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19/C19-F01 仍待后继消费。 |
+| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19 HTTP handler 已消费，PM00 生产 router/app 尚待装配；C19-F01 仍待后继消费。 |
 | Result / debug | 保留 provider code/cause；配置 finding 使用真实 code/message/object/path，validation_code 优先，inbound_id/outbound_id 可映射对象；保留 JSON-ish/UI field 路径，不解析错误文本或回显凭据。首个失败即停止，不承诺全部错误聚合。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

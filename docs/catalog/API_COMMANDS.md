@@ -103,6 +103,16 @@
 
 `{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
 
+### C02-F19 Draft validate HTTP冻结
+
+`POST /api/v1/nodes/{id}/draft/validate` 使用原 request context/path id，单次调用 `DraftValidator.ValidateDraft`（C10-F05）。body `{}` 用 common.DecodeJSON 空 struct；null/unknown 字段按既有 decoder 接受且无 override 含义，空 body/错误类型/尾随值返回 400 API_BAD_JSON，不调用服务。
+
+成功以及配置失败得到的报告均为 200 common envelope，data 原样 `ir.ValidationReport`：`valid` 与 `findings`，finding 保留 `severity/code/message/object_id/object_type/path`（可选字段按 provider tag 省略）。例如配置失败为 `{"ok":true,"request_id":"...","data":{"valid":false,"findings":[...]}}`；`ok` 表示取得报告，配置是否通过必须看 `data.valid`。成功 warning 原样返回；配置失败仅首个真实 finding，不承诺全错误聚合。
+
+F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接 `HandleValidateDraft` 方法仍返回原 provider error/cause；writer 失败与其 join。error 且无 finding 的读取/事务/服务运行失败走 common error envelope，绝不伪装为成功报告。缺 Draft 404 且不创建；其他沿 common 映射，私有码/未知 500。公共 Result/envelope 不改，不新增 API_DRAFT_VALIDATE 错误码；该标识仅事件名。
+
+`NewValidateHandler(DraftValidator)` 消费 caller 构造的真实 ValidationService；本片不注册 router/app。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
+
 ### C02-F20 Draft compile HTTP冻结
 
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
