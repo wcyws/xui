@@ -73,7 +73,7 @@ type Controller struct {
 	connectionManager    *sshtransport.ConnectionManager
 }
 
-// BuildController composes the real client, credential, Draft get/patch/preview,
+// BuildController composes the real client, credential, Draft get/patch/validate/preview,
 // and Task repositories and services plus the real Node repository, list reader,
 // creator, and updater over the caller-owned, already-migrated database. It
 // opens, migrates, or closes no resource and starts no consumer.
@@ -107,6 +107,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
 		DraftReader:            domaindrafts.NewGetService(draftRepository, domainclients.NewNodeClientListReader(clientRepository)),
 		DraftPatcher:           domaindrafts.NewPatchService(draftRepository),
+		DraftValidator:         domaindrafts.NewValidationService(transactor, draftRepository, clientRepository),
 		DraftCompiler:          domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository),
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
