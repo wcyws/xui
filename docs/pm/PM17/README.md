@@ -90,7 +90,7 @@
 
 本轮仅 [C02-F19 / #1321](workers/c02-f19-validate-draft-http.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c02-f19-validate-draft-http`，产品基线 `81230521`，冻结 task `3f552dd8`。交付已保存配置的只读校验 HTTP adapter，生产 router/app 由 PM00 后继负责。
 
-PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8`，实测 Astra/medium、完全访问/never、自有 capi 环境，assigned 2916；唯一 Worker `01a0b53a-fa25-7890-b89f-9d5f9530be5d`，实际 Luna/max、完全访问/never，assigned af0c，已完成实现并交付唯一 [PR #1322](https://github.com/wcyws/xui/pull/1322)，进入收口。Worker 仅 handler/必要验证和本 task；PM 独立验收、README 与授权 F19 catalog 集成、产品 PR 与生命周期收口。
+PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8`，实测 Astra/medium、完全访问/never、自有 capi 环境，assigned 2916；唯一 Worker `01a0b53a-fa25-7890-b89f-9d5f9530be5d`，实际 Luna/max、完全访问/never，assigned af0c，已完成实现并交付唯一 [PR #1322](https://github.com/wcyws/xui/pull/1322)，自然 completed、error=null，无 Active Worker。Worker 仅 handler/必要验证和本 task；PM 独立验收、README 与授权 F19 catalog 集成、产品 PR 与生命周期收口。
 
 PM 在 assigned 2916 独立验收 `108af825ee9931b2e62fdb5ecf942e735bf220d1`，10 项 `TestHandleValidateDraft` 全部 PASS；产品树 `7edc1169466bf22273d3b2f81f60560e123f9fa6` 与 Worker final `f6be0157fa20c66cc301d8433e564762917692ca` 一致。[验收记录](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041) 与 [F19 task](workers/c02-f19-validate-draft-http.md) 保留命令、真实 HTTP/SQLite/F05、配置 finding/object/path、闭库 cause、只读/reopen 和注入测试的证据边界。合并与生命周期终态以 tracking 最终回执为准。
 
