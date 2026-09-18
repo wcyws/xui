@@ -36,4 +36,10 @@ BuildNodeIR 失败只提供首个错误，故本片不承诺全部错误聚合�
 
 PM 已实读 `MHSanaei/3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145-255`、`setting.go:446`；Worker 复核了 assigned 环境中的副本 `/tmp/pm17-f05-reference/xray.go:145-255`、`setting.go:446`（副本为平铺文件，不是 task 文本中的子目录）。采用持久配置读取和中心身份按实际协议装配；拒绝 AddTraffic/资格过滤、healing/defaults、版本兼容和最终配置生成副作用。
 
-已通过的最小验证：`go test ./internal/controller/drafts -run '^TestValidateDraft|^TestCompilePreview' -count=1`。覆盖真实 app migrations/SQLite 保存 typed Draft 与 PM04 身份→ValidateDraft→BuildNodeIR 成功、成功 warning 原样返回、缺 Profile/端口/组合/出站必填失败的首个 finding 及 path/object 映射、缺 Draft 不插入、事务 cause、失败后持久值不变，以及现有 CompilePreview 定向回归。最终包级命令待收口后复跑；未做全仓测试、覆盖率工程或通用 code-review/额外 Agent。无 workaround 或明确允许的未完成债。
+已通过的最小验证：`go test ./internal/controller/drafts -run '^TestValidateDraft|^TestCompilePreview' -count=1` 与 `go test ./internal/controller/drafts -count=1`。覆盖真实 app migrations/SQLite 保存 typed Draft 与 PM04 身份→ValidateDraft→BuildNodeIR 成功、成功 warning 原样返回、缺 Profile/端口/组合/出站必填失败的首个 finding 及 path/object 映射、缺 Draft 不插入、事务 cause、失败后持久值不变，以及现有 CompilePreview 定向回归。未做全仓测试、覆盖率工程或通用 code-review/额外 Agent。无 workaround 或明确允许的未完成债。
+
+## 交付记录
+
+- Worker 实现提交：`d3cf61de`（`[PM17][C10-F05] validate saved Draft`）；包含本 task 文档、`internal/controller/drafts/preview.go` helper 搬移、`validate.go` 和 `validate_test.go`。
+- 唯一产品 PR：[PR #1320](https://github.com/wcyws/xui/pull/1320)，标题 `[PM17][C10-F05] Validate saved Draft without side effects`，`Closes #1319`，tracking `#1253`；当前等待 PM 独立验收，不合并。
+- 已知边界：成功 report 可保留 BuildNodeIR 的 warning；失败仅返回首个结构化 finding；本服务不代表 CompileNode/Core/API/raw patch/Push 或真实 Profile provider 已通过。
