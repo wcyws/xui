@@ -6,7 +6,11 @@
 
 新 Supervisor 已核实第二轮总 PR #1304 于 2026-09-14 合并、#1303 关闭；接管基线 `8e9cf549be432a76e3d2786ddc09fb445d4dee54`，共享 main 与 origin/main 一致。前任最新 turn 正常完成、最终回执存在，现已归档；没有待返回的已指派 PM。接管文档任务 [#1315](https://github.com/wcyws/xui/issues/1315)清除 REVIEW_PROGRESS、ROUND2/BATCH2 中已失效的待合并、待补索引文字，原审查范围与验证证据保持。
 
-本次已完成相关入口、职责、产品/架构、治理报告与 Git/GitHub/Role 的接管核对，不宣称重新全文审查所有领域或运行产品终验。用户已要求开始工作；下一产品任务范围的澄清尚待回复，当前没有新增产品派遣。已交付文档专项不重复启动，下方实际产品缺口继续保留。
+本次已完成相关入口、职责、产品/架构、治理报告与 Git/GitHub/Role 的接管核对，不宣称重新全文审查所有领域或运行产品终验。#1315/#1316 已合并收口，用户随后回复“开始吧”，本轮恢复产品开发；旧文档专项不重复启动。
+
+## 当前产品推进
+
+本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 首项为 PM17 C10-F05 已保存 Draft 校验。fresh 代码/catalog 已确认该服务未实现，现有同次 Draft/PM04身份读取与 C11-F04 BuildNodeIR 可作为依赖；先由 PM17 核对 Reference 与实际接口后冻结本次最小任务。后续 C02-F19 HTTP 与 PM00 composition 按实际依赖逐项接入，不提前声明可用，也不重复已有 GET/PATCH/compile。正式任务状态以 #1317 和 PM17 tracking 的实际回执为准。
 
 ## 本次文档修复结果
 
