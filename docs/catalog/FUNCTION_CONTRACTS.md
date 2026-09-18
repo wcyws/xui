@@ -160,7 +160,7 @@
 | Responsibility | 提交或回滚。 |
 | Input | 事务函数 |
 | Output | error |
-| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22;C10-F06 |
+| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22;C10-F06;C10-F05 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 日志 tx_id 与耗时 |
@@ -320,7 +320,7 @@
 | Responsibility | 按原语义读取客户端；GetTx 仅使用传入事务，不生成或修改身份。 |
 | Input | client_id；GetTx 显式接收 caller-owned *sql.Tx |
 | Output | GlobalClient（含真实 VLESSUUID/HY2Auth/独立 XrayUserStatIdentity）；失败零值 |
-| Caller / actor | C09-F02;C09-F08;C09-F11;C10-F06 |
+| Caller / actor | C09-F02;C09-F08;C09-F11;C10-F06;C10-F05 |
 | Calls | — |
 | State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
 | Result / debug | CLIENT_REPO_GET；NotFound 与 sql.ErrNoRows/cause 保留 |
@@ -416,7 +416,7 @@
 | Responsibility | 查询节点真实绑定；事务入口的 node lookup 与 binding query 均使用传入事务，不做资格过滤。 |
 | Input | node_id；ListBindingsByNodeTx 显式接收 caller-owned *sql.Tx |
 | Output | []NodeClientBinding；client_id ASC，含 disabled；存在 node 无绑定为非 nil 空 slice，失败 nil |
-| Caller / actor | C09-F08;C10-F06 |
+| Caller / actor | C09-F08;C10-F06;C10-F05 |
 | Calls | — |
 | State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 |
 | Result / debug | BINDING_REPO_LIST_NODE；缺 node NotFound，保留 cause，失败无 partial |
@@ -464,7 +464,7 @@
 | Responsibility | 单次 WithTx 读取或持久创建 typed Draft；命中保持内容、版本与原时间，失败零结果。 GetTx 复用同表/解码纯读，NotFound 不创建；不拥有事务生命周期。 |
 | Input | nodeID；caller-owned DB 与同库 TxRunner；精确持久 Document 见 PM17 workers/c01-f21-persistent-draft.md；GetTx 使用 caller-owned *sql.Tx 纯读现有行 |
 | Output | drafts.Draft{NodeID, Version, Document, CreatedAt, UpdatedAt}；Document含typed Inbounds/Outbounds、Core metadata、RawPatch Present/Value；新建版本1、Core未配置、无业务默认用户/监听 |
-| Caller / actor | C10-F01;C10-F02;C10-F06 |
+| Caller / actor | C10-F01;C10-F02;C10-F06;C10-F05 |
 | Calls | C01-F02 |
 | State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 GetTx 由 C10-F06 在同一短事务消费，不调用 GetOrCreate。 |
 | Result / debug | C10-F02消费GetOrCreate后自行递增版本；F21本身不更新已有行。  DRAFT_REPO_GET_OR_CREATE；GetTx: DRAFT_REPO_GET，not_found/sql.ErrNoRows 或 drafts.repo_get_failed/cause，错误零 Draft |
@@ -3479,19 +3479,19 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F05 — `ValidateDraft(nodeID)`
+## C10-F05 — `ValidateDraft(ctx context.Context, nodeID string) (ir.ValidationReport, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 跨引用、端口、组合和必填检查。 |
-| Input | Draft |
-| Output | ValidationReport |
+| Responsibility | 只读冻结已保存 typed Draft 与真实身份，复用既有投影后调用 BuildNodeIR，检查跨引用、端口、组合和必填字段。 |
+| Input | nodeID；NewValidationService(tx,DraftReader,ClientReader) 注入同库读取依赖；同一事务读取已保存 typed Draft 与 PM04 bindings/GlobalClient |
+| Output | ir.ValidationReport{Valid,Findings}；成功原样返回 BuildNodeIR.Validation；配置失败返回首个真实 finding 与原 error，读取/事务运行失败零 report 与原 error |
 | Caller / actor | C02-F19;C19-F01 |
-| Calls | C11-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 错误定位到 JSON path/UI field |
+| Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04 |
+| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19/C19-F01 仍待后继消费。 |
+| Result / debug | 保留 provider code/cause；配置 finding 使用真实 code/message/object/path，validation_code 优先，inbound_id/outbound_id 可映射对象；保留 JSON-ish/UI field 路径，不解析错误文本或回显凭据。首个失败即停止，不承诺全部错误聚合。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
