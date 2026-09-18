@@ -86,11 +86,15 @@
 
 按 USER_REQUIREMENTS 的参考优先顺序，遇到实现细节先阅读适用 Reference 源码/模板，再结合 XUI 需求择优；仅在查证后仍存在具体产品取舍时上报。记录实际 commit 和查看文件即可，不需要额外审批脚本。
 
-## 本轮任务
+## 本轮交付
 
-本轮恢复产品开发，仅交付 [C10-F05 / #1319](workers/c10-f05-validate-draft.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。PM Session `01a0b525-a97f-7332-8485-58ccb24d430d`，Astra/medium、完全访问/never；App assigned 隔离工作区，基线 `7e5be673666c26f8c57695eaa235d46b4b9c5c3c`，唯一分支 `codex/pm17-c10-f05-validate-draft`。Worker 待创建核验；本次只读校验，HTTP/Push 留后继。
+[C10-F05 / #1319](workers/c10-f05-validate-draft.md) 由唯一 [PR #1320](https://github.com/wcyws/xui/pull/1320) 交付，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。PM 独立验收产品提交 `d3cf61de56591ea6b233b206ac618733503f68f7`；Worker final `fd1554aacc00f5a9da34da66b572d2428c687189` 与其 drafts 树相同：`a524edcdff387ce6ce1ba954b5a97b383aadb661`。新增只读 ValidationService，成功保留 warning，配置失败返回首个真实 finding+原 error；真实读取/事务失败零 report+原 error。HTTP/Push caller 留后继。
 
-上一文档专项 #1306/#1308 已结束，逐份修订与有效验证证据仍见 [复查记录](DOCUMENT_REVIEW.md)，不恢复旧派遣。PM 在同一产品 PR 内精确化 F05 catalog 与读取调用边；不改其他语义/ownership。Zcode: none（相关 #287 需要新 Reference ID，本项复用既有 pin，未触发；UI/export Reserve 与本项无关）。
+PM `01a0b525-a97f-7332-8485-58ccb24d430d` 实际 Astra/medium；唯一 Worker `01a0b52a-2756-72f3-9d1a-67bd64122ef0` 实际 Luna/max，均完全访问/never，使用自身环境。Worker 已自然完成，无 Active Worker；App assigned 工作区、唯一分支清理与归档终态见 tracking 最终回执，PM 生命周期由 Supervisor 管理。PM 原工作区的恢复保护未改变任务/分支/产品范围。
+
+同一 PR 已精确化 F05 catalog 与四条读取调用边及对应 provider caller 字段，未改 Function 数量/点数/ownership。PM 定向 11 项顶层测试（含四个配置失败子例）及文档/双向关系检查通过；具体命令与证据见 F05 task。
+
+上一文档专项 #1306/#1308 已结束，逐份修订与有效验证证据仍见 [复查记录](DOCUMENT_REVIEW.md)。Zcode: none（相关 #287 需要新 Reference ID，本项复用既有 pin，未触发；UI/export Reserve 与本项无关）。
 
 ## 完成定义
 
@@ -143,6 +147,16 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 - C10-F06 Reference 证据实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
 
 ## 下游最小消费示例
+
+C10-F05 已交付的校验 service（HTTP/Push caller 仍为后继）：
+
+```go
+tx := storecore.NewTransactor(db)
+validator := drafts.NewValidationService(tx, storedrafts.NewRepository(db, tx), storeclients.NewRepository(db, tx))
+report, err := validator.ValidateDraft(ctx, nodeID)
+```
+
+必须已有持久 Draft。服务同一事务读取 Draft/PM04 身份，结束后复用协议投影并调用 BuildNodeIR；成功原样返回 `ir.ValidationReport{Valid,Findings}`，包含 provider 的 warning。配置失败返回 `Valid:false`、首个真实 finding 与原 error；读取/事务等运行失败返回零 report 与原 error。finding 含 severity/code/message/object_id/object_type/path；provider 的 `validation_code` 优先，明确的 inbound_id/outbound_id 薄映射对象，路径保持 provider 的 JSON-ish/UI field 表示。调用者必须处理 error，不能只看 report.Valid；不承诺全部错误聚合。缺 Profile 保留真实 resolver 错误，不编造来源。校验不运行 CompileNode、不保存/初始化、不推进 applied；成功不表示 Core/API/raw patch 或 Push 已通过。见 [F05 task](workers/c10-f05-validate-draft.md)。
 
 F01 已由 C02-F17/#1294 消费，PM00 #1296 已接通 GET 的真实 HTTP/router/app：
 

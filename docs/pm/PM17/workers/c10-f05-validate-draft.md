@@ -3,7 +3,7 @@
 ## 任务与恢复
 
 - Function Issue [#1319](https://github.com/wcyws/xui/issues/1319)，PM [tracking #1253](https://github.com/wcyws/xui/issues/1253)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)。
-- 唯一分支 `codex/pm17-c10-f05-validate-draft`；产品基线 `7e5be673666c26f8c57695eaa235d46b4b9c5c3c`，冻结 task 提交 `1dd564e86df045c9c0d6e1c6e88ee92de57b8b22`。PM `01a0b525-a97f-7332-8485-58ccb24d430d`；Worker `01a0b52a-2756-72f3-9d1a-67bd64122ef0`，实际 `gpt-5.6-luna/max`、完全访问/never，assigned cwd `/home/capi/.codex/worktrees/f65c/xui`，已切换唯一分支并通过启动核验。
+- 唯一分支 `codex/pm17-c10-f05-validate-draft`；产品基线 `7e5be673666c26f8c57695eaa235d46b4b9c5c3c`，冻结 task 提交 `1dd564e86df045c9c0d6e1c6e88ee92de57b8b22`。PM `01a0b525-a97f-7332-8485-58ccb24d430d`；Worker `01a0b52a-2756-72f3-9d1a-67bd64122ef0`，实际 `gpt-5.6-luna/max`、完全访问/never，App assigned 隔离工作区 f65c，已完成启动核验和实现，自然结束，生命周期终态见 tracking。
 - 从 [docs/README](../../../README.md) 唯一启动链进入本 Worker route；current 为本任务文件及真实 Issue/branch/provider，不展开旧历史任务。新轮产品授权在 #1317，旧仅文档状态已经结束。
 
 ## 冻结合同
@@ -41,5 +41,13 @@ PM 已实读 `MHSanaei/3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e` 
 ## 交付记录
 
 - Worker 实现提交：`d3cf61de`（`[PM17][C10-F05] validate saved Draft`）；包含本 task 文档、`internal/controller/drafts/preview.go` helper 搬移、`validate.go` 和 `validate_test.go`。
-- 唯一产品 PR：[PR #1320](https://github.com/wcyws/xui/pull/1320)，标题 `[PM17][C10-F05] Validate saved Draft without side effects`，`Closes #1319`，tracking `#1253`；当前等待 PM 独立验收，不合并。
+- 唯一产品 PR：[PR #1320](https://github.com/wcyws/xui/pull/1320)，标题 `[PM17][C10-F05] Validate saved Draft without side effects`，`Closes #1319`，tracking `#1253`；PM 已独立验收，产品与本片 catalog/PM 文档在同一 PR 集成。
 - 已知边界：成功 report 可保留 BuildNodeIR 的 warning；失败仅返回首个结构化 finding；本服务不代表 CompileNode/Core/API/raw patch/Push 或真实 Profile provider 已通过。
+
+## PM 独立验收与文档集成
+
+PM 在自己的 assigned 工作区固定 `d3cf61de56591ea6b233b206ac618733503f68f7`，运行 `PATH=/usr/local/go/bin:$PATH go test ./internal/controller/drafts -run 'Test(ValidateDraft|CompilePreview)' -count=1 -v`，11 个顶层测试及 4 个配置失败子例全部 PASS；日志 `/tmp/pm17-f05-acceptance.log`。现场审阅全部三份产品文件，事务读取块仅搬移复用，未改变 F06 顺序/错误/行为；无业务删除、额外抽象或范围漂移。gofmt 与 diff-check 通过。环境仅补充现有 Go 工具链 PATH，无安装或系统变更。
+
+Worker final `fd1554aacc00f5a9da34da66b572d2428c687189` 只比固定验收提交多本 task 文档；两者产品树 `a524edcdff387ce6ce1ba954b5a97b383aadb661` 相同。后续 PM 提交仅文档，合并产品树按 tracking/PR 最终证据核实，不在本文件虚构尚未生成的 merge SHA。
+
+Supervisor 已授权 PM 唯一集成三个 catalog 文件。本片仅修改 C10-F05 的 name/input/output/calls/debug_event/responsibility/state_contract；C01-F02/F12/F18/F21 仅补 caller C10-F05，新增四条 F05→provider 边。534 个 Function、点数、ownership 与原 caller C02-F19/C19-F01、callee C11-F04 不变；解析 CSV 对比固定基线并核对合同表、caller/callee 双向集合和新增边通过。无新增 Reference ID。唯一分支/Worker 清理与实际 merge 见 tracking 最终回执，不恢复旧 stack/c002/preservation refs。
