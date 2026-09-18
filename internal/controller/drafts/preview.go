@@ -74,32 +74,8 @@ func (s *PreviewService) CompilePreview(ctx context.Context, nodeID string) (com
 		return compiler.CompiledNode{}, previewError(derrors.CodeUnavailable, "preview service is unavailable", "dependencies", nodeID, "service", nil)
 	}
 
-	var snapshot previewSnapshot
-	if err := s.tx.WithTx(ctx, func(tx *sql.Tx) error {
-		persisted, err := s.drafts.GetTx(ctx, tx, nodeID)
-		if err != nil {
-			return err
-		}
-		bindings, err := s.clients.ListBindingsByNodeTx(ctx, tx, nodeID)
-		if err != nil {
-			return err
-		}
-
-		globals := make(map[string]controllerclients.GlobalClient, len(bindings))
-		for _, binding := range bindings {
-			global, err := s.clients.GetTx(ctx, tx, binding.ClientID)
-			if err != nil {
-				return err
-			}
-			globals[binding.ClientID] = global
-		}
-		snapshot = previewSnapshot{
-			draft:    persisted,
-			bindings: bindings,
-			globals:  globals,
-		}
-		return nil
-	}); err != nil {
+	snapshot, err := readPreviewSnapshot(ctx, nodeID, s.tx, s.drafts, s.clients)
+	if err != nil {
 		return compiler.CompiledNode{}, err
 	}
 
@@ -129,6 +105,44 @@ func (s *PreviewService) CompilePreview(ctx context.Context, nodeID string) (com
 		return compiler.CompiledNode{}, err
 	}
 	return compiled, nil
+}
+
+func readPreviewSnapshot(
+	ctx context.Context,
+	nodeID string,
+	txRunner TxRunner,
+	draftReader DraftReader,
+	clientReader ClientReader,
+) (previewSnapshot, error) {
+	var snapshot previewSnapshot
+	if err := txRunner.WithTx(ctx, func(tx *sql.Tx) error {
+		persisted, err := draftReader.GetTx(ctx, tx, nodeID)
+		if err != nil {
+			return err
+		}
+		bindings, err := clientReader.ListBindingsByNodeTx(ctx, tx, nodeID)
+		if err != nil {
+			return err
+		}
+
+		globals := make(map[string]controllerclients.GlobalClient, len(bindings))
+		for _, binding := range bindings {
+			global, err := clientReader.GetTx(ctx, tx, binding.ClientID)
+			if err != nil {
+				return err
+			}
+			globals[binding.ClientID] = global
+		}
+		snapshot = previewSnapshot{
+			draft:    persisted,
+			bindings: bindings,
+			globals:  globals,
+		}
+		return nil
+	}); err != nil {
+		return previewSnapshot{}, err
+	}
+	return snapshot, nil
 }
 
 type previewSnapshot struct {
