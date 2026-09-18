@@ -12,9 +12,9 @@
 
 本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 首项为 PM17 C10-F05 已保存 Draft 校验。fresh 代码/catalog 已确认该服务未实现，现有同次 Draft/PM04身份读取与 C11-F04 BuildNodeIR 可作为依赖。正式 PM `01a0b525-a97f-7332-8485-58ccb24d430d` 已在 assigned `/home/capi/.codex/worktrees/79cd/xui` 启动，Astra/medium/完全访问/never 已核实，由 PM 核对 Reference 与实际接口后冻结最小任务。后续 C02-F19 HTTP 与 PM00 composition 按实际依赖逐项接入，不提前声明可用，也不重复已有 GET/PATCH/compile。任务是否仍活动须查询实际 turn，最终交付以 #1317 和 PM17 tracking 的回执为准。
 
-## 本次文档修复结果
+## 2026-09-14 文档修复结果
 
-第二轮限定范围的文档内容修订与复核已完成，证据集中在 [#1303](https://github.com/wcyws/xui/issues/1303) / [#1304](https://github.com/wcyws/xui/pull/1304)。本页记录文档结果；合并、main同步及Role/分支回收的实际终态以#1303最终回执与fresh事实为准，不从历史状态恢复任务。本轮没有产品开发或产品测试。
+第二轮限定范围的文档内容修订与复核已完成，证据集中在 [#1303](https://github.com/wcyws/xui/issues/1303) / [#1304](https://github.com/wcyws/xui/pull/1304)。该批合并、main同步及Role/分支回收的终态以#1303最终回执为证据，不从历史状态恢复任务。该文档专项没有产品开发或产品测试；本轮产品推进见上节。
 
 用户优先关注的组织架构、项目框架、Role职责、用户要求与文档规则已全文复核，并核对新建/恢复、共享目录、产品/文档合并、PM归档、Reference与shared ownership等实际执行场景。确定性歧义、入口启动语句与PR模板已修，见[治理结论](REVIEW_2026-09-14_ROUND2.md#全局治理收敛)。这些结论限于报告所列正文和场景；不保证未来零错误，工具状态延迟、漏同步和上下文漂移仍按既有职责处理。
 
@@ -49,12 +49,12 @@
 3. PM07/08固定revision与Bundle、节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
 4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。计数与policy存储已有，不能写成持久层整体缺失。
 
-5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；本轮只记录差距，不改产品。
+5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
 上述是产品缺口，不是恢复旧stack的任务队列。下一产品任务须按真实依赖和本轮明确范围选取，不从已结束文档专项的旧待办直接派遣。
 
 ## 协作与保全
 
-Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本次文档清理不满足独立低成本产品投递条件。
+Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮 Draft 校验复用既有 Reference，未触发 #287；UI/export 场景 Reserve 与本项无关，具体回执见 #1317/#1319。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
