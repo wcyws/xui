@@ -1,6 +1,6 @@
 # 第二轮跨域文档复核续批：catalog 与其余 PM 任务
 
-沿用 [#1303](https://github.com/wcyws/xui/issues/1303)、`codex/docs-repair-1303`、[PR #1304](https://github.com/wcyws/xui/pull/1304)。首批读取/修改基线 `a236c4e3a01f14e28bbf57dd28daab9e1fede2bd`，fresh `origin/main` 为 `7a6bf1ec37a0d43e42075abb4585bda02c20e251`。只集成获授权文档；前批 [#1307 报告](REVIEW_2026-09-14_ROUND2.md) 的阅读范围与本批分别记录。续读 PM02/03/04 的基线为 `bcd370002511bcb158cc5c17c40f4d0aaff57266`，包含前次 `3f2848f7` 与 Supervisor 索引更新。末批 PM08/10/16 基线为 `ef99371464a5ed264d10d78402bec5f1ecfe082d`。本报告累计记录各批实际范围，不代表总任务完成；不合并总 PR。
+本批在 [#1303](https://github.com/wcyws/xui/issues/1303)、`codex/docs-repair-1303`、[PR #1304](https://github.com/wcyws/xui/pull/1304) 交付，已由 Supervisor 完成合并与收口。首批读取/修改基线 `a236c4e3a01f14e28bbf57dd28daab9e1fede2bd`，当时 `origin/main` 为 `7a6bf1ec37a0d43e42075abb4585bda02c20e251`。只集成获授权文档；前批 [#1307 报告](REVIEW_2026-09-14_ROUND2.md) 的阅读范围与本批分别记录。续读 PM02/03/04 的基线为 `bcd370002511bcb158cc5c17c40f4d0aaff57266`，包含前次 `3f2848f7` 与 Supervisor 索引更新。末批 PM08/10/16 基线为 `ef99371464a5ed264d10d78402bec5f1ecfe082d`。本报告累计记录各批实际范围；总任务生命周期见[#1303最终回执](https://github.com/wcyws/xui/issues/1303#issuecomment-5664495295)，不将报告范围扩大为全产品验收。
 
 ## 已修订及依据
 
@@ -228,7 +228,7 @@ C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不�
 
 ## 第二部分未读范围
 
-原113份 README/task/WEB 逐文件清单已全部全文读取，没有剩余文件。这个分母不包括 PM00/01/05/17 已另交付范围、PM06/07其他领域任务、后续新增文件、全部源码/测试、全部 catalog 或历史索引目标；未读代码范围如上，不据此宣称全产品文档或端到端验收完成。上述 owner 已修正文档并经本次定向核实；本总任务尚待 Supervisor 合并及生命周期收口。PM06 另18份沿前轮证据、本轮未重读，不属于113份清单。
+原113份 README/task/WEB 逐文件清单已全部全文读取，没有剩余文件。这个分母不包括 PM00/01/05/17 已另交付范围、PM06/07其他领域任务、后续新增文件、全部源码/测试、全部 catalog 或历史索引目标；未读代码范围如上，不据此宣称全产品文档或端到端验收完成。上述 owner 已修正文档并经本次定向核实；本总任务已由 Supervisor 合并及收口，见 #1303 最终回执。PM06 另18份沿前轮证据、本轮未重读，不属于113份清单。
 
 ## 验证与交接
 
@@ -278,6 +278,6 @@ Zcode: none（本批是跨域文档集成，没有交付新 Function 或触发�
 | `core/REVIEW_2026-08-29_C09_F08_PROVIDER_CONTRACT.md` | 已在同节登记原provider依赖证据；本次仅读1–18行，当前实现以active合同和PM04任务为准。 |
 | `core/REVIEW_2026-08-30_C17_COMPILER_IDENTITY_MAP_PROVIDER.md` | 已在同节登记原compiler身份映射研究；本次仅读1–18行，旧签名/状态不得覆盖当前PM06合同。 |
 
-archive/README 的 PM10条目、STATUS、提醒与总Issue/PR旧待办已由Supervisor同步。不得为了收口删除上述用户原文或未经全文核对的独有证据。总PR尚未merge；最终校验计数/提交与两处GitHub回执以本次返回为准。
+archive/README 的 PM10条目、STATUS、提醒与总Issue/PR旧待办已由Supervisor同步。上述用户原文和独有证据继续保留。总 PR #1304 已合并；最终校验计数/提交见本报告验证结果，生命周期终态见 #1303 最终回执。
 
 Supervisor补链后复验：376份Markdown、1367个本地链接、175个锚点无失效，从docs/README可达全部文档；五项补链已闭合。最终5份全局current/索引/生命周期同步只改文档；总PR仍为108个允许文件。catalog相对Reviewer最终核验未变，534个Function与788条双向边再次通过，未重作内容全文审查。

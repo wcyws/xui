@@ -45,7 +45,7 @@ PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读�
 
 ## 全局治理收敛
 
-本节是同一第二轮总任务 #1303 / PR #1304 的治理复核，基线 `ee966aed875cc1e321de6db245fe36d3821b1114`；不以先前113份领域阅读代替结论。用户关注的组织、项目框架、职责和文档规则已有一致的主干，治理批次曾发现会诱发重复新建、越权收口或跳过参考源码的文字。下述修正已在允许路径落盘；Supervisor 的 `582551d0` 已同步入口、模板与 current/索引，本次逐项复核通过。已知领域文档发现亦已由 owner 修正；允许路径内已确认内容问题已处理；最终结构检查发现5项历史入链缺口，位置见续批报告，交 Supervisor 补全。总 PR 尚未合并，结论不覆盖未读范围，也不能保证以后绝不出错。
+本节是同一第二轮总任务 #1303 / PR #1304 的治理复核，基线 `ee966aed875cc1e321de6db245fe36d3821b1114`；不以先前113份领域阅读代替结论。用户关注的组织、项目框架、职责和文档规则已有一致的主干，治理批次曾发现会诱发重复新建、越权收口或跳过参考源码的文字。下述修正已在允许路径落盘；Supervisor 的 `582551d0` 已同步入口、模板与 current/索引，本次逐项复核通过。已知领域文档发现亦已由 owner 修正；允许路径内已确认内容问题已处理；最终结构检查发现的5项历史入链缺口已由 Supervisor 补全并复验，位置见续批报告。总 PR #1304 已合并，生命周期终态见[#1303最终回执](https://github.com/wcyws/xui/issues/1303#issuecomment-5664495295)；结论不覆盖未读范围，也不能保证以后绝不出错。
 
 ### 逐文件实际范围
 
@@ -56,7 +56,7 @@ PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读�
 | [docs/README](../README.md) | 唯一启动链、权威顺序与职责主干一致；末尾启动语句与过度完成声明已由 582551d0 修正，本次定向核实。 |
 | [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md) | 全文；最新复用授权、当前治理优先级、Reference顺序、文档删除/原文保全与产品目标明确；无需改产品裁决。 |
 | [USER_DIALOGUE](../user/USER_DIALOGUE.md) | 全文；最新用户关注点已进入专题索引，历史仍按需展开。 |
-| [SUPERVISOR_REMINDER](../user/SUPERVISOR_REMINDER.md) | 全文；职责/临时任务正确，PM02与治理结论已由 Supervisor 同步；总任务终态仍待最终回执。 |
+| [SUPERVISOR_REMINDER](../user/SUPERVISOR_REMINDER.md) | 全文；职责/临时任务正确，PM02与治理结论已由 Supervisor 同步；总任务终态已在 #1303 最终回执闭合。 |
 | [archive/README](../archive/README.md) | 全文；原文/必要证据与失效指令分界正确；治理入口及PM02 catalog结果已由 582551d0 登记。 |
 | [routes/SUPERVISOR](../routes/SUPERVISOR.md) | 全文；改为按新建/恢复边界安排Reviewer/PM，避免把“安排”一律解释为新建。 |
 | [routes/REVIEWER](../routes/REVIEWER.md) | 全文；澄清阶段返回不等于新任务、既有总PR集成不另建、授权文档交付完成后由Supervisor管理生命周期。 |
@@ -67,7 +67,7 @@ PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读�
 | [ARCHITECTURE](ARCHITECTURE.md) | 全文；主链与PRODUCT的中心保存、单配置、A/B额度、Core边界一致；澄清共享包不等于全部归PM00。 |
 | [PRODUCT](PRODUCT.md) | 全文；保留既有业务目标、离线/恢复、身份、Node PATCH、host-key确认等裁决；本次不改。 |
 | [REFERENCES](REFERENCES.md) | 全文；删除契约明确免读、Supervisor一律不查源码和默认经Reviewer入链的歧义；实际阅读与是否clone分开。 |
-| [STATUS](STATUS.md) | 全文；明确只是最近观察与产品缺口；PM02两项catalog和治理结论已同步，ac9310b5 已登记所有 owner 返回；最终 Review 结果待本次回执同步。 |
+| [STATUS](STATUS.md) | 全文；明确只是最近观察与产品缺口；PM02两项catalog和治理结论已同步，ac9310b5 已登记所有 owner 返回；最终 Review 结果已同步。 |
 | [catalog/README](../catalog/README.md) | 全文；字段、函数目标、调用边与live状态边界正确，不把边存在等于生产已接通。 |
 | [source/README](../source/README.md) | 全文；只指向current，无第二套Role入口；未将旧字段名当用户当前目标。 |
 | [交付技能](../skills/xui-multi-agent-delivery/SKILL.md) | 全文；只引用canonical，没有独立模型/并发矩阵；其Reference入口随本次canonical修正生效，无需新增技能。 |
@@ -106,7 +106,7 @@ PM02附带修订：C03-F02 responsibility精确为四字段Node PATCH，流量�
 | 提醒、STATUS、archive 索引与 PM02 catalog 请求 | 同提交及后续 `ac9310b5` 已登记治理结论、PM02 catalog 和全部 owner 返回。本次获授权同步五份 PM 报告的已解决请求，未改其领域合同。 |
 | Issue/PR 的“各 PM 新建 Issue/PR”旧指令 | 本次 live 核对 #1303/#1304 正文，均已采用原总分支集成。最终回执后Supervisor已同步PM16处理结果；不能据旧状态重启已交付任务。 |
 
-Supervisor已同步本次最终Review、1Panel清理、验证结果与五份历史入链，PM10索引旧待办已清。合并、main与Role生命周期终态见#1303最终回执；治理报告不把尚未发生的外部动作提前记为完成。没有新的产品裁决请求。
+Supervisor已同步本次最终Review、1Panel清理、验证结果与五份历史入链，PM10索引旧待办已清。合并、main与Role生命周期终态见#1303最终回执。没有新的产品裁决请求。
 
 USER_REQUIREMENTS、USER_DIALOGUE与PRODUCT的当前裁决无须为本次修正改变。全局原文与索引仍由Supervisor维护；不新增第二份治理总报告或长期临时规则。
 
