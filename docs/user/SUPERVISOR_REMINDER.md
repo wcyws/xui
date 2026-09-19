@@ -4,11 +4,11 @@
 
 ## 当前接管
 
-2026-09-18 接管及全局状态修订已由 #1315/#1316 完成，前任正常完成并归档，保全资源继续保留。用户随后回复“开始吧”，恢复产品开发主线；不再等待范围确认，也不继承旧文档专项的仅文档/临时串行限制。
+2026-09-19 用户手动指定新 Supervisor；本轮协调 [#1325](https://github.com/wcyws/xui/issues/1325)。已完成唯一启动链和相关产品/架构阅读，fresh 核验接管基线 main=origin/main=`398d2c75`、tracked clean、capi 自有环境、Astra/medium、完全访问/never。前任最新 turn 正常完成且无待返回 PM，接管确认后已归档；保全资源继续保留。
 
-本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 PM17 C10-F05/#1320、C02-F19/#1322 和 PM00 C00-F04/C02-F01 生产装配 #1324；三个 PM 及各自 Worker 已自然完成并归档，任务目录与分支已回收。POST Draft 校验已生产接通，21项 app/router 独立验收通过；证据及能力边界见 STATUS。
+上轮 #1317/#1318、PM17 校验服务 #1320、HTTP #1322 与 PM00 生产装配 #1324 均已合并收口，校验完整证据和边界见 STATUS。旧暂停只约束前任，本轮继续产品主线；不重复 GET/PATCH/validate/compile，不恢复已交付角色，不自动创建另一 Supervisor。
 
-2026-09-19 用户指定手动交接，明确等当前 PM 完成本项后再暂停。此前误发的立即暂停已纠正，原 PM/Worker 已完成 #1323；现已到暂停接口，无待返回 PM，停止新增调度并提供手动交接材料，不自动创建继任。继任不重复已有 GET/PATCH/validate/compile；按唯一入口核对现状后再推进真实后继。
+当前先由正式 Reviewer 定向核实 Push 固定输入、不可变 revision 和 Bundle 的直接依赖，返回唯一可实施后继及 owning PM；不把旧 stack 当队列，不一次扩张成完整部署实现。Supervisor 维护全局状态，产品任务由后续 owning PM 管理和验收。
 
 ## 已交付文档结果
 

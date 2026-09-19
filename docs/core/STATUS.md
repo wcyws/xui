@@ -4,19 +4,19 @@
 
 ## 当前接管
 
-新 Supervisor 已核实第二轮总 PR #1304 于 2026-09-14 合并、#1303 关闭；接管基线 `8e9cf549be432a76e3d2786ddc09fb445d4dee54`，共享 main 与 origin/main 一致。前任最新 turn 正常完成、最终回执存在，现已归档；没有待返回的已指派 PM。接管文档任务 [#1315](https://github.com/wcyws/xui/issues/1315)清除 REVIEW_PROGRESS、ROUND2/BATCH2 中已失效的待合并、待补索引文字，原审查范围与验证证据保持。
+2026-09-19 用户手动指定新 Supervisor，本轮协调 [#1325](https://github.com/wcyws/xui/issues/1325)。按唯一入口完成用户要求、索引、Supervisor 路由/current、DELIVERY/GITHUB、产品/架构及 Zcode 协议阅读；fresh 核验 main=origin/main=`398d2c753fa4eb53179b84994dcfb0efdffcad2c`、tracked clean，当前任务 Astra/medium、capi 自有 HOME/CODEX_HOME/GitHub 认证、完全访问/never。
 
-本次已完成相关入口、职责、产品/架构、治理报告与 Git/GitHub/Role 的接管核对，不宣称重新全文审查所有领域或运行产品终验。#1315/#1316 已合并收口，用户随后回复“开始吧”，本轮恢复产品开发；旧文档专项不重复启动。
+前任 `01a0b50a-8fc3-7f60-9b23-189c4457394f` 最新 turn completed/error=null、最终回执存在，无待返回 PM；接管确认后已归档。#1318/#1320/#1322/#1324 与对应 Issue 的合并/关闭状态已重新核验，已有校验生产接线也已定向确认；未重跑产品终验，不宣称全文审查所有领域。
 
 ## 当前产品推进
 
-本轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 C10-F05 校验服务：[#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`，#1319 关闭，PM/Worker 已最终返回归档，临时目录/锁及分支已回收。独立验收与 merge 的产品树一致；原服务 PM 不恢复。
+上轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 C10-F05 校验服务：[#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`，#1319 关闭，PM/Worker 已最终返回归档，临时目录/锁及分支已回收。独立验收与 merge 的产品树一致；原服务 PM 不恢复。
 
 C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合并 `554d7702`，#1321 关闭，PM/Worker 最终返回并归档，任务目录与分支已回收；[验收](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041)证明真实持久数据到校验报告的 handler 链路，生产装配另由 PM00 接续。
 
 PM00 C00-F04/C02-F01 校验生产装配已由 [#1324](https://github.com/wcyws/xui/pull/1324) 合并 `7d82495d`，#1323 关闭。[独立验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458)的21项 app/router 测试通过，验收与 merge 产品树一致；[完整回执](https://github.com/wcyws/xui/issues/17#issuecomment-5733005734)记录真实链路、11条变更路径和边界。PM/Worker 已自然完成并归档，任务分支与干净目录已回收，无待返回 PM。
 
-已到用户指定的暂停接口：本轮当前任务全部收口后由用户手动交接，Supervisor 停止新增调度，不自动创建继任。继任须从唯一入口 fresh 接管，以实际能力和依赖选择后继，不恢复已完成角色或重复校验接线。
+本轮继续产品主线。正式 Reviewer `01a0b8a0-ad49-7fb3-9b5e-8382d6a8ffa4` 正在 #1325 定向核实 Push 固定输入、revision 与 Bundle 的直接依赖及下一 owning PM；本轮尚未派实现 PM。旧 stack 仅为保全证据，不是任务队列，已有 GET/PATCH/validate/compile 不重复安排。
 
 ## 2026-09-14 文档修复结果
 
