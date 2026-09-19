@@ -33,3 +33,13 @@ PM 已实际读取 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `interna
 Worker阶段性整理本task的current、接口和真实验证证据；不堆旧状态。旧preview task仍被消费，不搬历史；本片无需扩大历史，只展开本task点名的旧preview合同、Reviewer精确结论和F21保全节（必要时）。新发现过时或跨ownership文档，列精确位置/原因/影响报PM，由PM整理索引或交owner；冲突链 Worker→PM→Supervisor，普通技术先Reference后择优，不自行决定业务。Worker不读/管/等Zcode，不专门找活。无 workaround 或允许未完成债。
 
 PM `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9`（host `remote-ssh-codex-managed:capi`），自有capi环境、Astra/medium/full/never，assigned c4ee。Worker完成后提交/推送本唯一分支，返回 exact head/产品路径/命令/结果/cause与只读证据，自然结束等待PM管理归档；不自行合并或接下一Function。
+
+## Worker current evidence（2026-09-19）
+
+- 实现提交：`0a55e8798918fcd681fcc5bf8b89dd1f0f293799`，唯一分支 `codex/pm17-c10-f06-frozen-compilation`；代码/测试/本 task 文档之外无本片修改。
+- `internal/controller/drafts/frozen_compilation.go` 新增 `FrozenCompilation` 与 `PreviewService.CompileFrozen`。它复用既有一次 `WithTx` 的 Draft、bindings、完整 GlobalClient 读取，按 binding 顺序返回 source carrier，并在事务成功后沿既有 Enabled/InboundIDs、VLESS/HY2 与独立 XrayUserStatIdentity 投影，恰好一次 `BuildNodeIR` 与 `CompileNode`；任一读取、投影、构建或编译失败返回零整体并保留 cause。
+- `CompilePreview` 仅委托 `CompileFrozen` 取 `Compiled`，保留原签名、HTTP consumer、operation/code/cause；不写 Draft/Client，不创建 revision ID，不推进 applied。HTTP/router、PM04/compiler/store/migration 等路径未修改。
+- `frozen_compilation_test.go` 使用真实 app migration/SQLite/Draft/Client/Binding repositories：主成功测试证明单次 committed transaction、提交后源 Draft/Client 改变而返回 Draft/Bindings/Clients、HY2 与 final JSON/maps 仍为旧值，且 Config↔JSON 一致；失败测试证明真实 `raw_patch_invalid` 返回零 carrier、Draft 不变、同连接 SQLite `total_changes()` 不变；缺 Draft 证明 `sql.ErrNoRows` cause、零结果和无初始化写入。既有 preview 测试保持通过。
+- Worker 定向验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`、`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/httpapi/drafts -run 'TestCompilePreview|TestHandleCompileDraft' -count=1 -v` 均通过；`gofmt` 与 `git diff --check` 通过。PM 已在自身 assigned cwd 对同一 head 独立执行 task 建议定向命令，17 个顶层测试通过；未做全仓/覆盖率工程。
+- Worker 实读并采用 `/tmp/pm17-f06-evidence/reference-xray.go`（3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，对应 `internal/web/service/xray.go:145–240,275–368`）的源配置/实际成员身份投影分离；未引入其流量过滤副作用、display email 身份、ensure/healing、兼容桥接或多次 DB 读取原子性假设。
+- 本片无新增跨 ownership 缺口或未完成债；F23→F08、revision/Push/Apply 仍为后继，不在本片实现。待 PM 继续完成唯一 PR #1328 的验收、合并与生命周期收口。
