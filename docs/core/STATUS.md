@@ -16,7 +16,7 @@ C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合�
 
 PM00 C00-F04/C02-F01 校验生产装配已由 [#1324](https://github.com/wcyws/xui/pull/1324) 合并 `7d82495d`，#1323 关闭。[独立验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458)的21项 app/router 测试通过，验收与 merge 产品树一致；[完整回执](https://github.com/wcyws/xui/issues/17#issuecomment-5733005734)记录真实链路、11条变更路径和边界。PM/Worker 已自然完成并归档，任务分支与干净目录已回收，无待返回 PM。
 
-本轮继续产品主线。正式 Reviewer `01a0b8a0-ad49-7fb3-9b5e-8382d6a8ffa4` 正在 #1325 定向核实 Push 固定输入、revision 与 Bundle 的直接依赖及下一 owning PM；本轮尚未派实现 PM。旧 stack 仅为保全证据，不是任务队列，已有 GET/PATCH/validate/compile 不重复安排。
+本轮继续产品主线。[正式 Reviewer 结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)已持久化，其任务自然 completed/error=null 后归档。首片已指派 PM17 `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9` 扩展 C10-F06，统一返回同次 Draft、引用身份与编译产物，保持现有 CompilePreview/HTTP；不独立重读拼接，不新增快照存储。后继 C01-F23→C10-F08 消费该整体，再衔接 PM10 真实策略与 PM06 Bundle builder，当前不先开 C19-F01。旧 stack 仅保全，已有 GET/PATCH/validate/compile 不重复实现。
 
 ## 2026-09-14 文档修复结果
 

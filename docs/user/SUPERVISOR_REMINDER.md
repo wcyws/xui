@@ -8,7 +8,7 @@
 
 上轮 #1317/#1318、PM17 校验服务 #1320、HTTP #1322 与 PM00 生产装配 #1324 均已合并收口，校验完整证据和边界见 STATUS。旧暂停只约束前任，本轮继续产品主线；不重复 GET/PATCH/validate/compile，不恢复已交付角色，不自动创建另一 Supervisor。
 
-当前先由正式 Reviewer 定向核实 Push 固定输入、不可变 revision 和 Bundle 的直接依赖，返回唯一可实施后继及 owning PM；不把旧 stack 当队列，不一次扩张成完整部署实现。Supervisor 维护全局状态，产品任务由后续 owning PM 管理和验收。
+[Reviewer 依赖结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)已返回并归档。唯一首片由 PM17 扩展 C10-F06：一次返回保存配置、引用身份与同次编译产物，现有预览 HTTP 不变；其后才是 C01-F23→C10-F08，不先开完整 Push。Supervisor 管理 PM 高层生命周期，PM 负责实现、独立验收和合并；不把旧 stack 当任务队列。
 
 ## 已交付文档结果
 
