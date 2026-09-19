@@ -493,12 +493,12 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
-| Responsibility | 插入不可变 Revision。 |
-| Input | NodeRevision |
-| Output | NodeRevision |
+| Responsibility | 后继插入不可变 typed Revision；当前main尚未实现，不接管旧#208/#209或自动恢复stack。 |
+| Input | 后继NodeRevision：显式revision_id及C10-F06同次FrozenCompilation整体（source Draft/version、引用Bindings/Clients、同次最终Compiled）；不能以最新Draft与旧compiled拼接或重读补全 |
+| Output | 后继已保存的不可变NodeRevision；本次C10-F06不提供revision存储或ID |
 | Caller / actor | C10-F08 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继append-only INSERT，重复revision_id不得覆盖；不混入策略/usage/applied。先实现本repository，再由C10-F08生成ID并调用；旧opaque Payload/revision_number/schema 3002/3003不作为当前typed合同。 |
 | Result / debug | REVISION_REPO_CREATE |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3495,20 +3495,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F06 — `CompilePreview(ctx context.Context, nodeID string) (compiler.CompiledNode, error)`
+## C10-F06 — `CompileFrozen(ctx context.Context, nodeID string) (FrozenCompilation, error); CompilePreview(ctx context.Context, nodeID string) (compiler.CompiledNode, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 一次短事务纯读冻结；结束事务后按 Enabled/显式 InboundIDs/实际协议投影凭据与独立统计身份，再真实 BuildNodeIR→CompileNode。精确合同见 PM17 workers/c10-f06-compile-preview.md。 |
-| Input | nodeID；NewPreviewService(tx,DraftReader,ClientReader) 注入真实依赖；同一事务冻结已保存 typed Draft 和 PM04 bindings/GlobalClient；Core/TargetVersion/APIAddress/RawPatch 来自同次 Document，无 target override |
-| Output | compiler.CompiledNode{NodeID,CoreType,TargetVersion,APIAddress,Config,JSON,ClientIdentities,InboundBindings,OutboundIdentities,Warnings,Validation,Trace}；错误零产物 |
+| Responsibility | 一次短事务纯读冻结 Draft/Bindings/Clients，事务结束后按既有 Enabled/显式 InboundIDs/实际协议投影，再各一次 BuildNodeIR→CompileNode。CompilePreview 委托 CompileFrozen 只取 Compiled；精确合同见 PM17 workers/c10-f06-frozen-compilation.md。 |
+| Input | nodeID；NewPreviewService(tx,DraftReader,ClientReader) 注入真实依赖；同一事务读取已保存 typed Draft 和 PM04 bindings/完整 GlobalClient；Core/TargetVersion/APIAddress/RawPatch 来自同次 Document，无 target override |
+| Output | FrozenCompilation{Draft,Bindings,Clients,Compiled}，保留同次源 Document/version、引用身份与完整 CompiledNode（Config/JSON/maps/Warnings/Validation/Trace）；CompilePreview 仅返回其中 Compiled；任何失败零完整结果 |
 | Caller / actor | C02-F20;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04;C17-F01 |
-| State / side effect | 只读；不创建 Draft、不更新版本/时间/applied，不写身份/绑定；F20 消费本接口返回完整 HTTP 预览，PM00 #1286 已完成 preview 生产装配；Push/Revision/Agent writer 仍为后继范围。 |
-| Result / debug | 保留 provider/builder/compiler code/cause，失败零完整产物；不回显凭据。不重调 F10、不独立重编译或建缓存；无 Profile provider 的引用由真实 resolver 报错。 |
-| Minimal verification | 真实 app migration→GetOrCreate/Save→真实 repositories→CompilePreview→BuildNodeIR/CompileNode；同tx/提交后冻结、实际成员与独立身份、typed/Core/patch到final JSON/Trace、纯读无写与失败零产物。 |
+| State / side effect | 纯读；不初始化/保存 Draft、不更新版本/时间/applied、不生成 revision ID、不写身份/绑定。carrier 仅本次返回值，无快照存储/缓存/第二份可编辑身份真相；F20/HTTP仍只返回Compiled，不暴露完整GlobalClient。后继C01-F23→C10-F08消费固定整体，尚未实现；Push/Agent writer仍后继。 |
+| Result / debug | 保持现有 error op/code/cause，读取/事务/投影/构建/编译失败零完整结果；不回显凭据。不重调F10、不独立重编译/重读补全；Profile provider缺口仍由真实resolver报错。 |
+| Minimal verification | 真实SQLite/repositories同tx读取；事务结束后修改源Draft/Client，返回源/身份/final JSON/maps仍为原值；缺行/编译失败零整体且无写/原cause；既有CompilePreview与HTTP定向回归。 |
 
 
 ## C10-F07 — `DiffAgainstApplied(nodeID)`
@@ -3527,18 +3527,18 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F08 — `CreateRevision(nodeID, compiled)`
+## C10-F08 — `CreateRevision(frozen) [后继接口，尚未实现]`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | service / 4 |
-| Responsibility | 保存不可变 Revision。 |
-| Input | 编译结果 |
-| Output | NodeRevision |
+| Responsibility | 后继消费C10-F06同次FrozenCompilation整体，生成revision_id并调用C01-F23保存不可变Revision；当前尚未实现。 |
+| Input | 一次CompileFrozen返回的FrozenCompilation整体：Draft/version、Bindings/Clients与同次Compiled（含Validation）；不独立调用F05/F06重读拼接，不以任意最新Draft补全旧产物 |
+| Output | 后继NodeRevision；固定源配置/引用身份/最终产物及新revision_id，不表示节点已应用 |
 | Caller / actor | C19-F01 |
 | Calls | C01-F23 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 依赖C01-F23真实typed revision持久化；仅保存该固定整体，不推进applied、不恢复旧策略/usage/资格；F23→F08为后继，不在本次C10-F06实现。 |
 | Result / debug | 生成 revision_id |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

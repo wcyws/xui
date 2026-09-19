@@ -88,17 +88,17 @@
 
 ## 本轮交付
 
-本轮仅 [C02-F19 / #1321](workers/c02-f19-validate-draft-http.md)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c02-f19-validate-draft-http`，产品基线 `81230521`，冻结 task `3f552dd8`。交付已保存配置的只读校验 HTTP adapter；PM00 [#1323](https://github.com/wcyws/xui/issues/1323) 已在 BuildController/BuildRouter 生产接通，验收与合并证据见 [PM00 task](../PM00/workers/draft-validate-composition.md) 及 tracking #17。
+本轮仅 [C10-F06 / #1327](workers/c10-f06-frozen-compilation.md)，协调 [#1325](https://github.com/wcyws/xui/issues/1325)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-frozen-compilation`，基线 `398d2c753fa4eb53179b84994dcfb0efdffcad2c`。沿既有 PreviewService 返回同次 Draft/Bindings/Clients/Compiled，CompilePreview 与 HTTP 合同保持；F23→F08 后继不在本片实现。
 
-PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8`，实测 Astra/medium、完全访问/never、自有 capi 环境，assigned 2916；唯一 Worker `01a0b53a-fa25-7890-b89f-9d5f9530be5d`，实际 Luna/max、完全访问/never，assigned af0c，已完成实现并交付唯一 [PR #1322](https://github.com/wcyws/xui/pull/1322)，自然 completed、error=null，无 Active Worker。Worker 仅 handler/必要验证和本 task；PM 独立验收、README 与授权 F19 catalog 集成、产品 PR 与生命周期收口。
+PM `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9` 已核验 Astra/medium、完全访问/never、自有 capi HOME/CODEX_HOME、gh wcyws、assigned c4ee。唯一正式 Worker `01a0b8a7-4eed-7950-a323-12822d12bdc4`，assigned d4bd，rollout实测 Luna/max、完全访问/never；唯一 [PR #1328](https://github.com/wcyws/xui/pull/1328)，冻结 task `290cce9f`。Worker已自然 completed/error=null 后归档，无 Active Worker。
 
-PM 在 assigned 2916 独立验收 `108af825ee9931b2e62fdb5ecf942e735bf220d1`，10 项 `TestHandleValidateDraft` 全部 PASS；产品树 `7edc1169466bf22273d3b2f81f60560e123f9fa6` 与 Worker final `f6be0157fa20c66cc301d8433e564762917692ca` 一致。[验收记录](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041) 与 [F19 task](workers/c02-f19-validate-draft-http.md) 保留命令、真实 HTTP/SQLite/F05、配置 finding/object/path、闭库 cause、只读/reopen 和注入测试的证据边界。合并与生命周期终态以 tracking 最终回执为准。
+[PM独立验收](https://github.com/wcyws/xui/pull/1328#issuecomment-5740359557) fixed `0a55e8798918fcd681fcc5bf8b89dd1f0f293799`，drafts产品树 `34050542077524ff71963bf38b287af286fe5058`。PM在assigned c4ee独立运行 Frozen/Preview/HTTP compile 17项定向测试全部PASS，真实SQLite源值修改后仍同源、失败零整体/无写、原HTTP输出保持；命令与证据边界见task及验收评论。最终PR/merge产品树与分支/Worker回收终态见tracking最终回执。
 
-同一 PR 仅精确化 F19 catalog/API wire，以及 Supervisor 补充授权的 F05 两处 consumer 状态；调用边、534 Function IDs、points、ownership 不变。无额外债务或 workaround。
+本PR集成README/task/旧preview精确后继链接及授权catalog F06/F08/F23真实输入输出和后继边界；534 IDs/points/ownership/调用边不变，无workaround。跨ownership的PM07/06/10及future调用说明仍由对应owner按[#1325已采纳结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)在后继同步，本片不扩修。
 
-前项 [C10-F05 / #1319](workers/c10-f05-validate-draft.md) 已由 [#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`。只读 ValidationService 已可消费，warning/首个配置 finding+原 error/运行失败零 report 已验证；固定验收与产品树见 F05 task，旧 PM/Worker 已结束归档，不恢复。
+前项 [F19/#1322](workers/c02-f19-validate-draft-http.md) 及 [F05/#1320](workers/c10-f05-validate-draft.md) 已交付，F19由 PM00 #1324在生产接通；旧Role不恢复。固定验收与生命周期见各task及tracking原回执。旧文档专项 #1306/#1308 的有效复查见 [DOCUMENT_REVIEW](DOCUMENT_REVIEW.md)。
 
-本轮复用已有 3x-ui pin，不新增 Reference ID。Zcode: none（#287 新 Reference 触发条件不满足；#288/#289/#292 UI/export Reserve 与本项无关）。上一文档专项 #1306/#1308 已结束，逐份修订与有效验证证据仍见 [复查记录](DOCUMENT_REVIEW.md)。
+Zcode: none（本片是 Codex 必需 provider 与事务边界，不可投；#287 新Reference ID条件未触发，#288/#289/#292 UI/export Reserve不相关）。c002与锁、六preservation refs及证据包继续保全，旧#208/#209及后续stack不接管。
 
 ## 完成定义
 
@@ -151,6 +151,17 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 - C10-F06 Reference 证据实读 3x-ui `2730e4d` 的 xray.go/setting.go，采用持久配置与中心身份分离、逐入站协议投影，拒绝默认端口/展示身份/资格副作用/healing；详见本次 task。无新 Reference ID、无 pin 变更、无 workaround。
 
 ## 下游最小消费示例
+
+C10-F06 的内部整体入口供后继 revision 使用，现有 HTTP 仍只消费 CompilePreview：
+
+```go
+tx := storecore.NewTransactor(db)
+preview := drafts.NewPreviewService(tx, storedrafts.NewRepository(db, tx), storeclients.NewRepository(db, tx))
+frozen, err := preview.CompileFrozen(ctx, nodeID)
+// 成功后 frozen.Draft / Bindings / Clients / Compiled 来自同一次读取与编译。
+```
+
+该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。后继顺序为 C01-F23 typed revision持久化→C10-F08生成ID并保存这个整体；二者尚未实现。未来Push使用整体及同次Validation，不把独立F05/F06重读拼接。旧#208/#209不由本片接管；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
 
 C10-F05 校验 service 已由 C02-F19 HTTP handler 消费，PM00 #1323 已生产装配到 BuildController/BuildRouter；Push caller 仍为后继：
 
