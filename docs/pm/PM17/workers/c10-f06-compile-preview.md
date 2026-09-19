@@ -2,6 +2,8 @@
 
 PM17；[Function #1263](https://github.com/wcyws/xui/issues/1263)；[已合并 PR #1264](https://github.com/wcyws/xui/pull/1264)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)。本文保留接口与验证证据，当前领域入口见 [README](../README.md)。
 
+内部整体输出已由 [同次配置与编译产物后继](c10-f06-frozen-compilation.md) 扩展：`CompileFrozen` 返回同次 Draft/Bindings/Clients/Compiled；本页 `CompilePreview` 委托该实现只取 Compiled，HTTP与错误语义保持。该返回值供后继 C01-F23→C10-F08消费，不是revision存储或第二份身份真相。
+
 PM04 provider [#1262](https://github.com/wcyws/xui/issues/1262) / [#1266](https://github.com/wcyws/xui/pull/1266) 已合并 `be7189c665ef502b381a7c47d1903c1b475f00a2`，验收时产品树 `d686215dd216f01086087edd3000c5d536dbb9da`；接口见 [PM04 provider task](../../PM04/workers/c01-f12-f18-tx-read.md)。冻结依据见 [Review #1249](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)，保全依据见 [F21](c01-f21-persistent-draft.md#旧-stack-保全)。
 
 ## 冻结接口与数据链

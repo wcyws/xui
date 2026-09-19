@@ -22,17 +22,21 @@ PM 验收时维护 README、本 task、旧 preview task的精确后继链接；�
 
 ## Reference 与验证
 
-PM 已实际读取 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145–240,275–368`，临时只读副本 `/tmp/pm17-f06-evidence/reference-xray.go`。采用模板/源与身份分离、按实际入站成员投影的结构；不采用多次 DB 读作原子性证明、display email统计身份、流量过滤副作用、ensure/healing 或兼容桥接。Worker 必须自己实读适用部分再择优，不只引用旧结论；不新增 Reference ID。XUI 复用已有 TxRunner/readPreviewSnapshot/buildInput，普通实现细节自主择优。
+PM 已实际读取 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go:145–240,275–368`，临时只读副本 `/tmp/pm17-f06-evidence/reference-xray.go`。采用模板/源与身份分离、按实际入站成员投影的结构；不采用多次 DB 读作原子性证明、display email统计身份、流量过滤副作用、ensure/healing 或兼容桥接。Worker也已自己实读适用部分后择优；不新增 Reference ID。XUI 复用已有 TxRunner/readPreviewSnapshot/buildInput，普通实现细节自主择优。
 
 最小验证复用真实 app migration/SQLite/Draft 与 PM04 repositories。读取事务结束后修改源 Draft 与 Client，证明返回 Draft/Bindings/Clients 与 final JSON/maps仍为原读取；缺 Draft或引用Client、真实编译失败均零整体且无写/保留 cause；事务失败只在必要处用委托 wrapper 注入，注明边界。既有 CompilePreview 测试和 HTTP compile 定向回归保持，测试不改 HTTP 路径。建议 `go test ./internal/controller/drafts ./internal/controller/httpapi/drafts -run 'TestCompileFrozen|TestCompilePreview|TestHandleCompileDraft' -count=1 -v`，gofmt/diff-check；PM 在自己 assigned cwd 对固定 head独立执行。不扩全仓/覆盖率。
 
-## Role 启动、文档与交接
+## PM 独立验收与生命周期
 
-唯一启动链：实际 assigned cwd 的 docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE索引 → archive索引 → 本 Worker task，再读 DELIVERY/GITHUB 与相关代码。当前任务从实际分配 cwd工作；核验自己的 Linux用户/HOME/CODEX_HOME、GitHub认证、模型/effort、完全访问/never、HEAD/branch和本Issue/PR。不借用他人HOME、不另建替代worktree。Worker默认Luna/max，不可用由PM在同一任务切Terra/max并记录原因。
+PM `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9`，assigned c4ee，实测 Astra/medium/full/never；唯一正式 Worker `01a0b8a7-4eed-7950-a323-12822d12bdc4`，assigned d4bd，实测 Luna/max/full/never。均为自有 capi HOME/CODEX_HOME、gh wcyws。完整启动合同见冻结commit `290cce9f` 与本Function Issue；不恢复旧Role。
 
-Worker阶段性整理本task的current、接口和真实验证证据；不堆旧状态。旧preview task仍被消费，不搬历史；本片无需扩大历史，只展开本task点名的旧preview合同、Reviewer精确结论和F21保全节（必要时）。新发现过时或跨ownership文档，列精确位置/原因/影响报PM，由PM整理索引或交owner；冲突链 Worker→PM→Supervisor，普通技术先Reference后择优，不自行决定业务。Worker不读/管/等Zcode，不专门找活。无 workaround 或允许未完成债。
+[PM验收](https://github.com/wcyws/xui/pull/1328#issuecomment-5740359557) fixed `0a55e8798918fcd681fcc5bf8b89dd1f0f293799`，Worker final `dbe04bd248cdd70ac01d187ca0b306a5bda0f737`；两者产品树均为 `34050542077524ff71963bf38b287af286fe5058`。PM在自身assigned c4ee以Go1.25.0独立运行上节定向命令，17项顶层测试PASS（Frozen 3、Preview 7、HTTP 7）；gofmt/diff-check通过。日志 `/tmp/pm17-f06-evidence/pm-tests.log`。原Preview事务失败验证使用真实读取后注入rollback sentinel，证明原cause/零产物；不声称新Frozen全部错误分支都已独立运行。
 
-PM `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9`（host `remote-ssh-codex-managed:capi`），自有capi环境、Astra/medium/full/never，assigned c4ee。Worker完成后提交/推送本唯一分支，返回 exact head/产品路径/命令/结果/cause与只读证据，自然结束等待PM管理归档；不自行合并或接下一Function。
+Worker已自然 completed/error=null 后归档，无Active Worker。PM负责唯一PR #1328合并、README/tracking/catalog与分支/干净Worker目录回收；final/merge同产品树及实际回收终态见[tracking最终回执](https://github.com/wcyws/xui/issues/1253)。PM任务由Supervisor归档。
+
+本task与旧preview合同仍被下游消费，不迁移历史；README→本task→Issue/PR保持可达。catalog仅三项授权合同，未改ID/points/ownership/调用边。跨ownership的PM07/06/10与future调用说明仍按[#1325 Reviewer精确列表](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)交对应owner在后继同步，不扩大本片修全域。
+
+Zcode: none（本片是Codex必需provider/事务边界不可投；#287新增Reference ID未触发，#288/#289/#292 UI/export Reserve不相关）。旧stack与c002/锁、六preservation refs、证据包未动。
 
 ## Worker current evidence（2026-09-19）
 
@@ -40,6 +44,6 @@ PM `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9`（host `remote-ssh-codex-managed:capi`
 - `internal/controller/drafts/frozen_compilation.go` 新增 `FrozenCompilation` 与 `PreviewService.CompileFrozen`。它复用既有一次 `WithTx` 的 Draft、bindings、完整 GlobalClient 读取，按 binding 顺序返回 source carrier，并在事务成功后沿既有 Enabled/InboundIDs、VLESS/HY2 与独立 XrayUserStatIdentity 投影，恰好一次 `BuildNodeIR` 与 `CompileNode`；任一读取、投影、构建或编译失败返回零整体并保留 cause。
 - `CompilePreview` 仅委托 `CompileFrozen` 取 `Compiled`，保留原签名、HTTP consumer、operation/code/cause；不写 Draft/Client，不创建 revision ID，不推进 applied。HTTP/router、PM04/compiler/store/migration 等路径未修改。
 - `frozen_compilation_test.go` 使用真实 app migration/SQLite/Draft/Client/Binding repositories：主成功测试证明单次 committed transaction、提交后源 Draft/Client 改变而返回 Draft/Bindings/Clients、HY2 与 final JSON/maps 仍为旧值，且 Config↔JSON 一致；失败测试证明真实 `raw_patch_invalid` 返回零 carrier、Draft 不变、同连接 SQLite `total_changes()` 不变；缺 Draft 证明 `sql.ErrNoRows` cause、零结果和无初始化写入。既有 preview 测试保持通过。
-- Worker 定向验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`、`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/httpapi/drafts -run 'TestCompilePreview|TestHandleCompileDraft' -count=1 -v` 均通过；`gofmt` 与 `git diff --check` 通过。PM 已在自身 assigned cwd 对同一 head 独立执行 task 建议定向命令，17 个顶层测试通过；未做全仓/覆盖率工程。
+- Worker 定向验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`、`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/httpapi/drafts -run 'TestCompilePreview|TestHandleCompileDraft' -count=1 -v` 均通过；`gofmt` 与 `git diff --check` 通过。PM 已在自身 assigned cwd 对同一 head 独立执行 task 建议定向命令，17 个顶层测试通过。Worker另报告额外执行了一次 `go test ./...` 通过，超出本task明确的最小验证范围；PM已纠正、不复跑，也不据此扩大验收声明。未做覆盖率工程。
 - Worker 实读并采用 `/tmp/pm17-f06-evidence/reference-xray.go`（3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，对应 `internal/web/service/xray.go:145–240,275–368`）的源配置/实际成员身份投影分离；未引入其流量过滤副作用、display email 身份、ensure/healing、兼容桥接或多次 DB 读取原子性假设。
-- 本片无新增跨 ownership 缺口或未完成债；F23→F08、revision/Push/Apply 仍为后继，不在本片实现。待 PM 继续完成唯一 PR #1328 的验收、合并与生命周期收口。
+- 本片无新增跨 ownership 缺口或未完成债；F23→F08、revision/Push/Apply 仍为后继，不在本片实现。PM独立验收与生命周期见上节，最终合并回执由tracking记录。
