@@ -10,13 +10,11 @@
 
 ## 当前产品推进
 
-上轮协调 [#1317](https://github.com/wcyws/xui/issues/1317) 已交付 C10-F05 校验服务：[#1320](https://github.com/wcyws/xui/pull/1320) 合并 `81230521`，#1319 关闭，PM/Worker 已最终返回归档，临时目录/锁及分支已回收。独立验收与 merge 的产品树一致；原服务 PM 不恢复。
+已保存配置校验链由 PM17 服务 [#1320](https://github.com/wcyws/xui/pull/1320)、HTTP [#1322](https://github.com/wcyws/xui/pull/1322) 和 PM00 生产装配 [#1324](https://github.com/wcyws/xui/pull/1324) 完整接通，对应 Issue/Role/分支均已收口。[生产独立验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458)的21项 app/router 测试通过，[完整回执](https://github.com/wcyws/xui/issues/17#issuecomment-5733005734)记录链路、只读边界与产品树；不重复实施。
 
-C02-F19 校验 HTTP 已由 [#1322](https://github.com/wcyws/xui/pull/1322) 合并 `554d7702`，#1321 关闭，PM/Worker 最终返回并归档，任务目录与分支已回收；[验收](https://github.com/wcyws/xui/pull/1322#issuecomment-5732751041)证明真实持久数据到校验报告的 handler 链路，生产装配另由 PM00 接续。
+本轮按[Reviewer 依赖结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)交付 PM17 C10-F06：[#1328](https://github.com/wcyws/xui/pull/1328) 合并 `8378ac5c`，#1327 CLOSED。CompileFrozen 一次返回同次 Draft、Bindings/Clients 与 Compiled，现有 CompilePreview/HTTP 不变；纯读、失败零整体、原cause保留。[17项独立验收](https://github.com/wcyws/xui/pull/1328#issuecomment-5740359557)及[完整回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5740376958)已核对，验收与merge产品树均 `34050542077524ff71963bf38b287af286fe5058`。PM/Worker已自然完成归档，干净目录与唯一任务分支已回收。Worker多跑一次全仓测试的范围偏差已由PM纠正并入task，不扩张本轮验收。
 
-PM00 C00-F04/C02-F01 校验生产装配已由 [#1324](https://github.com/wcyws/xui/pull/1324) 合并 `7d82495d`，#1323 关闭。[独立验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458)的21项 app/router 测试通过，验收与 merge 产品树一致；[完整回执](https://github.com/wcyws/xui/issues/17#issuecomment-5733005734)记录真实链路、11条变更路径和边界。PM/Worker 已自然完成并归档，任务分支与干净目录已回收，无待返回 PM。
-
-本轮继续产品主线。[正式 Reviewer 结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)已持久化，其任务自然 completed/error=null 后归档。首片已指派 PM17 `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9` 扩展 C10-F06（[任务 #1327](https://github.com/wcyws/xui/issues/1327) / [PR #1328](https://github.com/wcyws/xui/pull/1328)），统一返回同次 Draft、引用身份与编译产物，保持现有 CompilePreview/HTTP；不独立重读拼接，不新增快照存储。后继 C01-F23→C10-F08 消费该整体，再衔接 PM10 真实策略与 PM06 Bundle builder，当前不先开 C19-F01。旧 stack 仅保全，已有 GET/PATCH/validate/compile 不重复实现。
+当前接续 PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 的 C01-F23：仅持久保存 caller 提供 revision_id 和已固定配置/身份/产物整体，随后才是 C10-F08 生成ID及调用。旧 #208/#209 须先核验并记录替代/保全关系，旧提交、原分支及六refs保持；不恢复后续stack。完整策略、Bundle与Push仍分别由PM10/06/07接续，不把这次repository视为已应用或部署完成。Reviewer已自然完成并归档，其余跨PM文档建议仍由后继owner在相关实现时处理。
 
 ## 2026-09-14 文档修复结果
 
@@ -43,6 +41,7 @@ PM00 C00-F04/C02-F01 校验生产装配已由 [#1324](https://github.com/wcyws/x
 | 配置生成与预览 | 完整typed聚合、CompileNode、raw patch保护与最终Trace已被真实持久预览消费；[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)、[#1264](https://github.com/wcyws/xui/pull/1264) |
 | 中心读取/保存/编译HTTP | GET、PATCH、compile均接真实Controller/Services/router；分别[#1294/#1296](https://github.com/wcyws/xui/pull/1296)、[#1278/#1280](https://github.com/wcyws/xui/pull/1280)、[#1284/#1286](https://github.com/wcyws/xui/pull/1286)。GET缺行可初始化，F08失败仍保留该初始化；不承诺跨读取快照。保存不推进节点已应用状态，编译不保存Draft |
 | 已保存配置校验HTTP | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320) 经 C02-F19/[#1322](https://github.com/wcyws/xui/pull/1322)、生产装配 [#1324](https://github.com/wcyws/xui/pull/1324) 接通 POST `/api/v1/nodes/{id}/draft/validate`：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置无效仍以200返回 valid:false/findings，零report运行失败走common错误。只读、不初始化/保存/编译，缺Draft返回404且不插入；Push消费仍待后继；[服务验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
+| 同次配置与编译整体 | C10-F06 [#1328](https://github.com/wcyws/xui/pull/1328) 新增 CompileFrozen，保留一次读取的完整源Draft、Bindings/Clients与同次Compiled，原预览HTTP不暴露完整身份；尚非不可变存储或Push，见[PM17](../pm/PM17/README.md) |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
