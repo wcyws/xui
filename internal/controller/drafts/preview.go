@@ -6,7 +6,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	controllerclients "github.com/wcyws/xui/internal/controller/clients"
@@ -61,50 +60,11 @@ func NewPreviewService(tx TxRunner, drafts DraftReader, clients ClientReader) *P
 // does it project protocol identities and run BuildNodeIR followed by exactly
 // one CompileNode.
 func (s *PreviewService) CompilePreview(ctx context.Context, nodeID string) (compiler.CompiledNode, error) {
-	if ctx == nil {
-		return compiler.CompiledNode{}, previewError(derrors.CodeInvalid, "preview input is invalid", "context", nodeID, "context", nil)
-	}
-	if err := ctx.Err(); err != nil {
-		return compiler.CompiledNode{}, previewError(CodePreviewInvalid, "preview input is invalid", "context", nodeID, "context", err)
-	}
-	if nodeID == "" || strings.TrimSpace(nodeID) != nodeID {
-		return compiler.CompiledNode{}, previewError(derrors.CodeInvalid, "preview input is invalid", "entity", nodeID, "node_id", nil)
-	}
-	if s == nil || s.tx == nil || s.drafts == nil || s.clients == nil {
-		return compiler.CompiledNode{}, previewError(derrors.CodeUnavailable, "preview service is unavailable", "dependencies", nodeID, "service", nil)
-	}
-
-	snapshot, err := readPreviewSnapshot(ctx, nodeID, s.tx, s.drafts, s.clients)
+	frozen, err := s.CompileFrozen(ctx, nodeID)
 	if err != nil {
 		return compiler.CompiledNode{}, err
 	}
-
-	input, identities, err := snapshot.buildInput(nodeID)
-	if err != nil {
-		return compiler.CompiledNode{}, err
-	}
-	rawPatch, err := decodeRawPatch(snapshot.draft.Document.RawPatch)
-	if err != nil {
-		return compiler.CompiledNode{}, previewError(CodePreviewInvalid, "raw patch is invalid", "projection", nodeID, "document.raw_patch.value", err)
-	}
-
-	node, err := xraymodel.BuildNodeIR(input)
-	if err != nil {
-		return compiler.CompiledNode{}, err
-	}
-	compiled, err := compiler.CompileNode(compiler.CompileInput{
-		Node:                 node,
-		ClientStatIdentities: identities,
-		CoreType:             snapshot.draft.Document.Core.CoreType,
-		TargetVersion:        snapshot.draft.Document.Core.TargetVersion,
-		APIAddress:           snapshot.draft.Document.Core.APIAddress,
-		RawPatchPresent:      snapshot.draft.Document.RawPatch.Present,
-		RawPatch:             rawPatch,
-	})
-	if err != nil {
-		return compiler.CompiledNode{}, err
-	}
-	return compiled, nil
+	return frozen.Compiled, nil
 }
 
 func readPreviewSnapshot(
@@ -126,16 +86,19 @@ func readPreviewSnapshot(
 		}
 
 		globals := make(map[string]controllerclients.GlobalClient, len(bindings))
+		clients := make([]controllerclients.GlobalClient, 0, len(bindings))
 		for _, binding := range bindings {
 			global, err := clientReader.GetTx(ctx, tx, binding.ClientID)
 			if err != nil {
 				return err
 			}
 			globals[binding.ClientID] = global
+			clients = append(clients, global)
 		}
 		snapshot = previewSnapshot{
 			draft:    persisted,
 			bindings: bindings,
+			clients:  clients,
 			globals:  globals,
 		}
 		return nil
@@ -148,6 +111,7 @@ func readPreviewSnapshot(
 type previewSnapshot struct {
 	draft    Draft
 	bindings []controllerclients.NodeClientBinding
+	clients  []controllerclients.GlobalClient
 	globals  map[string]controllerclients.GlobalClient
 }
 
