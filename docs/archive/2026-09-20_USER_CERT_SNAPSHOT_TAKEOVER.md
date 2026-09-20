@@ -97,3 +97,5 @@ Zcode：none。公开协议完整已读，本片是主线必需provider不可投
 PM启动短包确认assigned a047，rollout实核Astra/medium、danger-full-access/never，自有capi环境与gh/sudo；启动链、点名历史及Reference/provider调查在原任务内完成。latest turn01a0bf0f-4e89-7202-b341-d9c3351c0835已inProgress/error=null，非排队回执。PM自行冻结、创建并管理唯一Worker；领域文档由其完成。
 
 调度前fresh核35个Open PR及远端heads：只有公开协议docs-mirror和三个明确保全的PM17旧分支没有Open PR，保留；其余head有对应Open PR，不当孤儿。旧本地分支/工作区不做广泛回收。
+
+PM12已冻结唯一[Function #1373](https://github.com/wcyws/xui/issues/1373)，分支`codex/pm12-n09-f07-certificate-snapshot`、冻结d383428e；其短包确认唯一Worker已实际启动于898b，真实Luna/max、完全访问/never，由PM管理。合同为同库一次Meta读取、明确PEM/fullchain解析、按profile排序的同一CertificateSnapshot列表；无记录为空列表，Meta/decode/file/parse失败nil+typed cause。具体实现和终验仍交PM。Zcode四Reserve的none回执与本任fresh事实一致，无需用户产品裁决。
