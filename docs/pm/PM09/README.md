@@ -126,14 +126,16 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮仅处理 [#1303](https://github.com/wcyws/xui/issues/1303) 第二轮文档修复，沿用总 [PR #1304](https://github.com/wcyws/xui/pull/1304)；无 Active Worker，不启动产品开发。逐文件结果、阅读范围与跨域交接见 [修复报告](DOCUMENT_REPAIR_1303.md)。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357) 已在原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 完成 PM 独立验收，合并与生命周期最终事实见 #805；两项最小用例 PASS（0.019s，无 SKIP）。直接消费 N05-F07 同一 `TrafficContributionSnapshot/error`，真实 Node SQLite/provider 已验证。第二轮文档修复的有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
+
+Active Worker：none。唯一 Worker `01a0bea0-7888-7d63-80e0-40d00d16dbc4`（assigned88dd，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null，PM 已原生归档并回核。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 在 assigned f2ea（实际 Astra/medium、同权限、自有 capi 环境）负责本 PR 最终合并与唯一分支/clean Worker 目录回收，最终事实见 #805；PM自身任务和目录保留交Supervisor核对。
 
 - **持久 Dashboard 读链已装配**：C01-F35/F36 [SnapshotRepo](workers/c01-f35-f36-snapshot-repository.md)（#1150）、C28-F01 [PersistedSummaryReader](workers/c28-f01-persisted-summary-reader.md)（#1153）均已合并。PM00 `RunControllerMigrations` 注册 migration 2007；`cmd/xpanel-controller/main.go` 用同一 DB 构造 NodeRepo/SnapshotRepo 和 reader，经 `BuildController` → `Services` → `BuildRouter` → C02-F58 对外服务，PM16 production REST 消费真实 summary。
 - **polling 独立未闭合**：command 的 `NodePollingScheduler` 仍为 nil。`StartController` 记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling`，继续启动 HTTP；它没有使已注入的 persisted reader 强制 unavailable。reader 是否可信由配置 Node 全集及每份 Snapshot 的实际内容与 freshness 决定，不能据有 reader 宣称 polling 正常，也不能据 scheduler nil 宣称持久层/reader 不存在。
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；完整 Node snapshot/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由本轮文档修复代替实现。
+仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；完整 Node snapshot/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
@@ -190,7 +192,7 @@ httpapi/dashboard.NewSummaryHandler(reader)
 #### PM09-READINESS-SOURCE
 
 - Dashboard 的现行来源是 C01-F10 配置 Node 全集与 C01-F36 persisted Snapshot provenance/freshness，按上方状态机判断；不是 scheduler 返回值、空 snapshot 或 mock/no-op。
-- polling 组件自身缺失/失败仍须如实显示 unavailable/not-ready，不能用可信历史观察冒充后台组件健康。当前 startup 仅记录诊断，summary DTO 只表述持久 Snapshot readiness；完整采集和组件状态展示仍需后续闭合。
+- polling 组件自身缺失/失败仍须如实显示 unavailable/not-ready，不能用可信历史观察冒充后台组件健康。当前 startup 仅记录诊断，summary DTO 只表述持久 Snapshot readiness；完整采集和组件状态展示仍需后续闭合。N10-F04 的持久累计贡献不适用上述 90 秒 freshness：旧累计仍可能尚未入账，三字段 readiness 不承载这些贡献。
 - `CodeUnavailable` → HTTP 503 / `UNAVAILABLE`；PM16 只显示真实 API 结果。
 
 #### Ownership boundary
@@ -209,12 +211,19 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 
 ## 接口与任务证据
 
-以下六份本地技术说明可直接恢复相关接口；固定历史验证仅证明对应提交，不是本轮产品测试或现行整链验收。
+以下本地技术说明可直接恢复相关接口；固定历史验证仅证明对应提交，不是本轮产品测试或现行整链验收。
 
 - [SnapshotRepo C01-F35/F36](workers/c01-f35-f36-snapshot-repository.md)
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F04 累计贡献 collector](workers/n10-f04-collect-traffic-snapshot.md)
 - [N10-F03 单运行配置 collector](workers/n10-f03-collect-slot-snapshot.md)
 - [N10-F03 migration consumer 断言修正证据](workers/n10-f03-v5-consumer-assertion.md)
 - [第二轮逐文件修复报告](DOCUMENT_REPAIR_1303.md)
+
+## N10-F04 累计贡献边界
+
+N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTrafficSnapshot()` 只委托同一 provider，直接保留 PM10 `TrafficContributionSnapshot` 与 error。caller 从同库 node.id 构造真实 snapshotter，collector 不管理 DB、不覆盖 NodeID。四 scope lifetime/cycle/逐行 UpdatedAt 原值保留；node 两 total 是 inbound-total/outbound-total，client 本地 cycle 不代表中心 B 周期。正常 node:null/三[] 表示没有持久观察，不能推定 ready 或实际零流量；失败不能掩盖为空成功。旧行、解绑 client、缺 node 的 client 均保留。Source/UpdatedAt 仅持久来源/逐行写入时间，不证明在线、实时、完整批次或统一采样时间。
+
+外层 N10-F06 Snapshot/readiness/error-duration 与采集传输编排仍由 PM09 后续闭合；本片不扩三字段 readiness，不宣称 IPC/SSH/production polling/中心持久贡献已通。PM10 拥有累计源及中心 B 账本，F11 lifetime 水位/F12 资格与完整策略/Push/Apply 独立，不能把旧累计按 raw-reset ComputeDelta 重加。
