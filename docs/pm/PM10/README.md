@@ -148,7 +148,9 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`、[PR #1349](https://github.com/wcyws/xui/pull/1349)；Worker `01a0be44-791c-7623-be4d-df6f6668c236` 已实际启动，assigned `/home/capi/.codex/worktrees/bacd/xui`；PM 从 rollout turn_context 核验 Luna/max、danger-full-access/never，冻结提交 `9f53553197608005c59aad162b370f7fb36be8c2`，在独立 assigned cwd detached 开发后交 PM 唯一分支集成。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
+本片 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md) 经 PM 验收随 [PR #1349](https://github.com/wcyws/xui/pull/1349) 交付，[Issue #1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346；合并及分支/目录回收的最终事实见 tracking 收口记录。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一交付分支 `codex/pm10-n05-f01-collect-1347`。
+
+Worker `01a0be44-791c-7623-be4d-df6f6668c236`（PM实核 Luna/max、danger-full-access/never，assigned bacd）产品 `53258846`、末次仅文档 `6df0e5f7` 均已集成。最新 turn 自然 completed/error=null，clean detached；PM已原生归档并回核。无 Active Worker，不恢复旧 Role；PM 自身归档由 Supervisor 负责。
 
 可调用 `traffic.NewTrafficCollector(nodeID, policyProvider, bootProvider, statsProvider, counterReader, deltaApplier).CollectTrafficOnce(ctx)`，返回五字段 `TrafficCollectReport` 与 error。绑定现有 `state/trafficpolicy.Repository`、`xray.RuntimeStatusProvider`/`StatsProvider`、`counters.CounterRepo` 和 `traffic.CounterService`；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id，串行调用并保证持久 maps 与实际运行 Core 匹配。无新身份或 schema。
 
