@@ -5319,19 +5319,19 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C22-F03 — `ParseNodeSnapshot(raw)`
+## C22-F03 — `ParseNodeSnapshot(raw []byte) (NodeObservation, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 契约版本校验与映射。 |
-| Input | JSON |
-| Output | NodeSnapshot |
+| Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 |
+| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。 |
 | Caller / actor | C03-F08;C22-F02 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 原始 JSON 可供 Debug 下载 |
+| State / side effect | 纯解析，无采集、状态写入、cache、默认版本或兼容转换；核 response type、显式 ok/request_id、实际 data.schema_version=snapshot.xui/v1 及五段必要字段；不复制来源模型、不重建 Go cause、不合成 node_id/observed_at/ready/applied/confirmed-zero。 |
+| Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -5342,11 +5342,11 @@
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | 更新 latest 与可选历史。 |
-| Input | snapshot |
+| Input | 完整 NodeObservation 与 caller 掌握的真实节点/采集关联；不同于现 node_id/state/observed_at 三字段 readiness NodeSnapshot。 |
 | Output | error |
 | Caller / actor | C03-F08;C22-F02 |
 | Calls | C01-F35;C23-F11;C19-F06;C01-F37 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继存储编排尚未实现；已有 C01-F35/F36 readiness repo 不代表完整 observation 已持久化。原调用边保留，PM10 独立入账、PM07 仅按真实实际配置确认；不得从 ok/解析成功推导 ready/applied，或按90秒readiness丢弃未入账旧累计。 |
 | Result / debug | 保存latest与图表历史；PM10独立入账；仅明确实际配置标识可修正applied。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -6800,8 +6800,8 @@
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | transport / 3 |
 | Responsibility | Build snapshot JSON. |
-| Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；版本/信封/分帧由 N02-F03/F04负责。 |
-| Output | 五段 system/xray/running_config/traffic/certificates JSON；各段 value 保留原DTO、duration_ns 为 int64 纳秒、error 为 null 或原 Err.Error() 文本；返回 []byte,error 适配 command.Handler。 |
+| Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；request 版本/公共信封/分帧由 N02-F03/F04负责，data 版本由本 handler 提供。 |
+| Output | data.schema_version=snapshot.xui/v1 和五段 system/xray/running_config/traffic/certificates JSON；各段 value 保留原DTO、duration_ns 为 int64 纳秒、error 为 null 或原 Err.Error() 文本；返回 []byte,error 适配 command.Handler。 |
 | Caller / actor | N02-F03 |
 | Calls | N10-F07 |
 | State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；多源及DB/文件观察非原子。 |

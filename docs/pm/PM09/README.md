@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390)，协调 #1387；包含 N02-F08 唯一必要的 data 版本补充，不重复 F08 点数。PM `01a0bfa4-3987-7552-af4e-bf296656aa75`，assigned ef3f，actual gpt-6-astra/medium、danger-full-access/never、capi 自有环境/gh/sudo；fresh 基线 `bf1ca3e0`，唯一分支 `codex/pm09-c22-f03-parse-node-snapshot`。正式 Worker 启动待核验。完整 response raw→原五段 typed NodeObservation；仅解析，不改三字段 readiness，生产 polling/store/Agent 独立。本轮自动持续授权替换上轮手动停止状态，不恢复旧 Role。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390)，协调 #1387；包含 N02-F08 唯一必要的 data 版本补充，不重复 F08 点数。PM `01a0bfa4-3987-7552-af4e-bf296656aa75`，assigned ef3f，actual gpt-6-astra/medium、danger-full-access/never、capi 自有环境/gh/sudo；fresh 基线 `bf1ca3e0`，唯一分支 `codex/pm09-c22-f03-parse-node-snapshot`。唯一正式 Worker `01a0bfa6-7aca-7e91-94b4-61074a91e5c2`，assigned 12f3，rollout 核实 actual gpt-5.6-luna/max、danger-full-access/never；自有环境按启动记录回核。原 PR [#1391](https://github.com/wcyws/xui/pull/1391)。完整 response raw→原五段 typed NodeObservation；仅解析，不改三字段 readiness，生产 polling/store/Agent 独立。本轮自动持续授权替换上轮手动停止状态，不恢复旧 Role。
 
 [N02-F08](workers/n02-f08-handle-snapshot.md) 原 #1385/#1386 已合并 `1be5af57505f8386102abbde511ce5859f3932cf`；[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)及[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750914656)保存原五段 wire、4 PASS/0 SKIP、自然归档及资源回收。旧 PR 未提供 data.schema_version；版本补充只属于本次 #1390。
 
