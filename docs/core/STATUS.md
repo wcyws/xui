@@ -24,7 +24,7 @@ PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359) 已交付：一次 
 
 N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux 八段系统观察：CPU 调用内 100ms，容量及逐网卡累计 bytes、uptime 秒、kernel release；根文件系统仅 `/`，全部接口含 loopback/virtual。失败段 nil+Unavailable 原因，不影响成功段；近邻观察不是统一原子时刻，不增加 cache/EMA/后台/公网探测。新增 gopsutil/v4 v4.26.8 及两个必要间接依赖，旧库未升级。[独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)两项定向测试及临时 native-source 对照 PASS、无 SKIP；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)保存九文件、真实错误/采样口径、可重现证据及自然生命周期。PM 正常双父 Git merge 后 GitHub 确认 MERGED，与 Git 一致；Supervisor 未重跑终验。
 
-这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，本任 Core 指标已交付，完整外层仍待证书等真实来源。
+这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，Core 指标与证书安装均已交付，完整外层仍待证书只读状态等真实来源。
 
 已交付的真实采集[#1349](https://github.com/wcyws/xui/pull/1349)、持久列表[#1351](https://github.com/wcyws/xui/pull/1351)、贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)是F04的真实来源，不重复实施或终验。F07 [PM验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明同次compiler双入口同用户真实Core→SQLite→出口、纯读/reopen与部分提交；PM10永久唯一拥有共享TrafficContributionSnapshot，PM09直接消费并拥有外层。node两total为inbound-total/outbound-total；client lifetime、本地cycle和中心B周期分开。逐行UpdatedAt只是持久写入时间，source不证明Core在线/完整采集/新鲜度；正常node:null/三[]不是ready或确认零用量，缺node和已解绑client行仍保留。raw/boot不输出不改变。
 
