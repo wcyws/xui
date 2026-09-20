@@ -102,3 +102,5 @@ PM启动短包及本地rollout交叉核实assigned4116，actual Astra/medium、d
 PM实读3x-ui2730e4d的server.go Status/GetStatus（67-142、462-676），采用具名独立组合，拒绝零值吞错、cache/history/public-IP。PM09旧F05执行状态在自己分支已修为已交付与F06 current；main副本不作为重复派遣依据。Worker创建及实际模型权限启动验收由PM负责，Supervisor不越级管理。
 
 Zcode: none（#287没有新增accepted Reference ID；#288仅本地Go外层，未形成accepted稳定Dashboard/Nodes/Task DTO或独立语料需求；#289无PM16brief；#292无formatter/version；本片为主线依赖不可投）。PM短回执与Supervisor自然节点fresh事实一致。
+
+PM补包确认Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` 已在assigned9b10实际启动，Luna/max、danger-full-access/never，自有环境；无fallback或重复创建。PM已将启动与本Function catalog同步于c4dd5f49，唯一产品[PR #1380](https://github.com/wcyws/xui/pull/1380)，由PM负责固定提交独立验收及完整生命周期。
