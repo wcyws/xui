@@ -110,7 +110,9 @@ N00-F03 指定 Xray binary/config 服务绑定见 [PR #1194](https://github.com/
 
 健康查询仍有目标差距：[API 目标](../../catalog/API_COMMANDS.md#node-commands) 要求组件 unhealthy 随已知字段成功返回；实际 `HealthService.AgentHealth` 对 probe error 返回 partial + error，N02 adapter 透传，dispatcher 丢弃 partial data。当前基础交付不等于该目标已闭合；本轮已交 Supervisor 记录，不倒改 catalog/API 目标。
 
-领域 tracking [#21](https://github.com/wcyws/xui/issues/21)。本轮文档清理 [#1311](https://github.com/wcyws/xui/issues/1311)，仅 PM01 文档；Active Worker：无。完整阅读、修订与剩余范围见 [本轮复查证据](DOC_REVIEW_1311.md)。Role、PR 与分支生命周期以 live tracking 为准，不从旧 Session 文本恢复任务。
+领域 tracking [#21](https://github.com/wcyws/xui/issues/21)。当前 [#1388](https://github.com/wcyws/xui/issues/1388) 仅实施 N01-F01 的 `xnode snapshot --json` CLI 子片，冻结合同见 [snapshot CLI task](workers/n01-f01-snapshot-cli.md)，协调 [#1387](https://github.com/wcyws/xui/issues/1387)。不计整项 N01-F01 或其5点完成。唯一分支 `codex/pm01-n01-f01-snapshot-cli`；Worker 启动待核验。
+
+本片 integrating PM `01a0bf99-78de-77b1-9eb5-2d31bf8bab2f`，assigned `/home/capi/.codex/worktrees/87d9/xui`，actual Astra/medium、danger-full-access/never，capi 自有环境及 sudo 已核；fetch 基线 `bf1ca3e0a2f2476730d646ee1934722df8429b4e`。领域 ownership 属于 PM01，Role/PR/分支状态以 live tracking 为准。历史文档清理 [#1311](https://github.com/wcyws/xui/issues/1311)/[#1312](https://github.com/wcyws/xui/pull/1312) 已交付，完整阅读、修订与仍有效证据见 [复查记录](DOC_REVIEW_1311.md)，不作为当前派遣。
 
 ## 接口与任务证据
 
@@ -137,6 +139,7 @@ N00-F03 指定 Xray binary/config 服务绑定见 [PR #1194](https://github.com/
   - [n00-f03-xray-service-1188](workers/n00-f03-xray-service-1188.md)
   - [n00-f03-agent-config-only-unit](workers/n00-f03-agent-config-only-unit.md)
   - [n01-f01-serve-agent-ipc](workers/n01-f01-serve-agent-ipc.md)
+  - [n01-f01-snapshot-cli](workers/n01-f01-snapshot-cli.md)
   - [n03-f02-slot-migration-composition](workers/n03-f02-slot-migration-composition.md)
   - [n03-f02-traffic-migration-composition](workers/n03-f02-traffic-migration-composition.md)
   - [n03-f02-v5-consumer-assertions](workers/n03-f02-v5-consumer-assertions.md)
