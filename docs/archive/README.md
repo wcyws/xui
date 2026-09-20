@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-19～20 Supervisor 手动接管与恢复](2026-09-19_USER_SUPERVISOR_TAKEOVER.md)
+
 - [2026-09-18 Supervisor 接管](2026-09-18_USER_SUPERVISOR_TAKEOVER.md)
 
 - [2026-08-30 Zcode自然异步与非阻塞协作原文](2026-08-30_USER_DIALOGUE_ZCODE_ASYNC_NONBLOCKING.md)
@@ -112,6 +114,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-19 Push 固定输入与 revision 依赖判断](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)：基线398d2c75，定向核实配置/身份/编译同源、revision、策略及Bundle边界；首片PM17 C10-F06固定整体输出，其后C01-F23→C10-F08。只读依赖判断，不是产品验收，实际阅读与Reference范围见评论。
 
 - [PM16第二轮领域修复](../pm/PM16/DOCUMENT_REPAIR_1303.md)：原7份全文、四GET/rich Task和已合并状态已修，保留SSR/浏览器证据边界；总任务交付状态见#1303最终回执。
 
