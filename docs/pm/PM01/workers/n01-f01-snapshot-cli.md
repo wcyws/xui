@@ -1,6 +1,6 @@
 # N01-F01 snapshot CLI forwarding slice
 
-[PM01 README](../README.md) · [Function #1388](https://github.com/wcyws/xui/issues/1388) · [tracking #21](https://github.com/wcyws/xui/issues/21) · [coordination #1387](https://github.com/wcyws/xui/issues/1387).
+[PM01 README](../README.md) · [Function #1388](https://github.com/wcyws/xui/issues/1388) · [PR #1389](https://github.com/wcyws/xui/pull/1389) · [tracking #21](https://github.com/wcyws/xui/issues/21) · [coordination #1387](https://github.com/wcyws/xui/issues/1387).
 
 ## Route, ownership and current
 
@@ -8,7 +8,7 @@ Start in actual App assigned cwd: docs/README.md → USER_REQUIREMENTS → USER_
 
 PM01 is permanent domain owner; this slice's integrating PM is 01a0bf99-78de-77b1-9eb5-2d31bf8bab2f, assigned /home/capi/.codex/worktrees/87d9/xui, actual Astra/medium with danger-full-access/never and capi's own environment. Fetched source base bf1ca3e0a2f2476730d646ee1934722df8429b4e. F08 #1386 merged 1be5af57505f8386102abbde511ce5859f3932cf; do not reimplement F08/F07 or restore prior Roles.
 
-One Function Issue, one PM-owned implementation branch `codex/pm01-n01-f01-snapshot-cli`, one product PR. Worker stays detached at the PM setup commit in its own App assigned worktree and returns committed changes; PM integrates them on the original branch. No second branch/PR. PM owns review, repair, merge, complete README/tracking, natural Worker archival/readback and clean resource reclamation.
+The slice used one Function Issue and product PR on PM-owned `codex/pm01-n01-f01-snapshot-cli`. Worker delivered detached from setup `e1485ddfeb0866f79979659a6bc005fd192750e3`; PM integrated the fixed commit on that original branch. PM owns review, merge, complete README/tracking and natural Worker archival/readback and clean resource reclamation; final Git lifecycle is recorded in #21.
 
 Worker allowed files, exactly: `cmd/xnode/version.go`, new `cmd/xnode/snapshot.go`, new `cmd/xnode/snapshot_test.go`, this task. PM additionally owns `docs/pm/PM01/README.md`. Do not modify catalog/DTO/common/agent/metrics/PM10/PM12/SSH/controller/go.mod/go.sum or other paths. No new Function, points or call edges. Business deletion requires escalation before action.
 
@@ -47,6 +47,12 @@ Run `/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=90s -v ./cmd/xnod
 - Verification passed in assigned cwd `649a`: `/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=90s -v ./cmd/xnode` (all tests pass), `gofmt`, and `git diff --check`. The isolated process uses a temporary static binary/chroot and temporary config only; host `/etc/xui` was not created or modified. Parent N01-F01 Agent lifecycle/RunAgent/scheduler/config-writer and all separate PM ownership remain incomplete.
 
 ## Documentation and preservation
+
+PM independent acceptance: Worker fixed/final `7543bea702596d8ed1dd4afb49d9950bb3a59f8e` integrated as `b4cd491e84e8be6a5556a5a2201d6eea616b09ec`; both cmd/xnode trees `ef8fe68bf0d13db31ab373fdcb3f34e166ddc3d8`. PM read all three changed CLI files, the task, command/config/serve and real source chain, and independently ran the frozen cmd/xnode command in assigned 87d9 with Go1.25.0: 16 top-level PASS, 0 SKIP, 3.581s. Exactly five total allowed paths; gofmt/diff-check and local document target checks pass. No product change after fixed head. During implementation PM removed an unnecessary new generic write loop and narrowed test-only data decoding to the five named observations, so opaque additional data fields are not constrained by the CLI test.
+
+Worker `01a0bf9c-74f7-7d91-846b-5965b97877ac` actual Luna/max, danger-full-access/never, capi own HOME/CODEX_HOME/gh and sudo -n id verified; assigned 649a. Latest turn `01a0bf9c-774a-7060-b6d1-3afbfe4c6173` naturally completed/error=null, final commit and clean detached state checked, then native archived and archived-list read back. PM owns exact clean worktree/branch reclamation after merge; Supervisor owns this PM's lifecycle.
+
+Zcode: none (#287 no new accepted manifest ID; #288 no independent Dashboard/Nodes/Task corpus value created by this CLI; #289 no PM16 brief; #292 no formatter/version change; this is a mainline-required consumer). No external dependency or wait. Subsequent PM09 data version/parser work is independent and requires no CLI/common changes; this slice retains opaque data bytes.
 
 Worker maintains only this task's current/API/Reference/implementation/verification evidence and returns exact commit, paths and actual session/environment. PM maintains README current/index and tracking, removes stale #1311 dispatch wording while retaining real evidence, and includes the complete final domain README in the same product PR before merge. No post-merge README debt. Cross-owner conflict or required expansion: give PM exact path/fact/impact; PM escalates genuine scope/product conflicts to Supervisor. Do not ask user to design ordinary Go fields.
 
