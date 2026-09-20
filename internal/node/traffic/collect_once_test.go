@@ -262,6 +262,16 @@ func TestTrafficCollectorNodeLanesHandleRawDropAndNodeWriteRetry(t *testing.T) {
 	if failedClient.UplinkTotal != 160 || failedClient.DownlinkTotal != 100 || failedClient.CycleUsage != 260 || failedClient.LastRawUplink != 10 || failedClient.LastRawDownlink != 10 {
 		t.Fatalf("client after failed node write = %#v, want committed totals/raw (160,100)/(10,10), cycle 260", failedClient)
 	}
+	snapshot, err := NewTrafficSnapshotter("node-a", counterRepository).SnapshotTraffic()
+	if err != nil {
+		t.Fatalf("SnapshotTraffic() after partial commit error = %v", err)
+	}
+	if len(snapshot.Clients) != 1 || snapshot.Clients[0].ScopeID != "client-a" || snapshot.Clients[0].UplinkTotal != failedClient.UplinkTotal || snapshot.Clients[0].DownlinkTotal != failedClient.DownlinkTotal || snapshot.Clients[0].CycleUsage != failedClient.CycleUsage || snapshot.Clients[0].UpdatedAt != failedClient.UpdatedAt {
+		t.Fatalf("partial-commit client snapshot = %#v, want newly committed client %#v", snapshot.Clients, failedClient)
+	}
+	if snapshot.Node == nil || snapshot.Node.InboundTotal != sameBootNode.UplinkTotal || snapshot.Node.OutboundTotal != sameBootNode.DownlinkTotal || snapshot.Node.CycleUsage != sameBootNode.CycleUsage || snapshot.Node.UpdatedAt != sameBootNode.UpdatedAt {
+		t.Fatalf("partial-commit node snapshot = %#v, want old node %#v", snapshot.Node, sameBootNode)
+	}
 
 	if _, err := db.Exec(`DROP TRIGGER fail_node_traffic_insert`); err != nil {
 		t.Fatalf("drop node insert failure trigger: %v", err)
@@ -312,6 +322,16 @@ func TestTrafficCollectorNodeLanesHandleRawDropAndNodeWriteRetry(t *testing.T) {
 	}
 	if node.UplinkTotal != 620 || node.DownlinkTotal != 100 || node.CycleUsage != 720 || node.LastRawUplink != 260 || node.LastRawDownlink != 50 || node.XrayBootID != "boot-b" {
 		t.Fatalf("node after retry = %#v, want lifetime lanes (620,100), cycle 720, raw (260,50), boot-b", node)
+	}
+	recoveredSnapshot, err := NewTrafficSnapshotter("node-a", reopenedCounters).SnapshotTraffic()
+	if err != nil {
+		t.Fatalf("SnapshotTraffic() after recovered collection error = %v", err)
+	}
+	if len(recoveredSnapshot.Clients) != 1 || recoveredSnapshot.Clients[0].ScopeID != client.Scope.ID || recoveredSnapshot.Clients[0].UplinkTotal != client.UplinkTotal || recoveredSnapshot.Clients[0].DownlinkTotal != client.DownlinkTotal || recoveredSnapshot.Clients[0].CycleUsage != client.CycleUsage || recoveredSnapshot.Clients[0].UpdatedAt != client.UpdatedAt {
+		t.Fatalf("recovered client snapshot = %#v, want persisted client %#v", recoveredSnapshot.Clients, client)
+	}
+	if recoveredSnapshot.Node == nil || recoveredSnapshot.Node.InboundTotal != node.UplinkTotal || recoveredSnapshot.Node.OutboundTotal != node.DownlinkTotal || recoveredSnapshot.Node.CycleUsage != node.CycleUsage || recoveredSnapshot.Node.UpdatedAt != node.UpdatedAt {
+		t.Fatalf("recovered node snapshot = %#v, want persisted node %#v", recoveredSnapshot.Node, node)
 	}
 }
 
