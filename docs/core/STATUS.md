@@ -6,7 +6,7 @@
 
 2026-09-20 用户要求“自动交接吧”，新 Supervisor 在实际 assigned cwd 接管，协调 [#1330](https://github.com/wcyws/xui/issues/1330)。完成唯一启动链及相关产品/架构阅读；fresh核验实际Astra/medium、完全访问/never、自有环境和GitHub认证，HEAD=main=origin/main=`ee08b0f3b6c9a2a16cd3f5f57fc708de4367a7cf`、工作树干净。
 
-前任 `01a0b89e-64fe-78e1-a817-40c7f723a84b` 最新turn自然completed/error=null且无活动工作，接管确认后已归档；#1326/#1328/#1329合并和#1325关闭状态已核验。旧包手动接续要求被本次自动授权替代，不创建第三个Supervisor；[完整原文与接管边界](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。没有重跑产品终验或宣称全仓全文审查。
+前任 `01a0b89e-64fe-78e1-a817-40c7f723a84b` 最新turn自然completed/error=null且无活动工作，接管确认后已归档；#1326/#1328/#1329合并和#1325关闭状态已核验。最新用户裁决为除非明确要求手动，否则一律自动交接；[完整原文与接管边界](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。没有重跑产品终验或宣称全仓全文审查。
 
 ## 当前产品推进
 
@@ -20,7 +20,7 @@ PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8
 
 配置冻结与版本保存之后，按[Reviewer定向结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)交付PM06 C17-F09：[#1335](https://github.com/wcyws/xui/pull/1335)合并`d36caf8e`，#1334 CLOSED。纯函数接revision ID、同次compiled及caller opaque policy，复用既有v2容器；真实SQLite→CompileFrozen→CreateRevision→Bundle wire→Inspect/Extract已通过[PM独立验收](https://github.com/wcyws/xui/pull/1335#issuecomment-5748700110)的4项测试与3个错误子例。Supervisor已核fixed92a185a6与merge compiler树同为`b6cc4b6352fd7288c8ea72be8015799ecd629396`。policy只证明原值传输，不是完整资格或Apply成功；[最终包](https://github.com/wcyws/xui/issues/298#issuecomment-5748710953)。PM/Worker均自然完成后归档，2515/8677干净目录及唯一分支回收。
 
-本轮全部已派PM/Reviewer已最终返回并自然完成归档，无待返回任务。Supervisor因上下文开始混合多轮状态已停止新调度，全局文档沿[#1331](https://github.com/wcyws/xui/pull/1331)收口，正式交接与最终Git/Role状态见[#1330](https://github.com/wcyws/xui/issues/1330)最终回执。本次禁止自动创建第三个Supervisor，因此提供完整手动接续材料并保持本任务可见；不是用户永久停止主线要求。
+本轮全部已派PM/Reviewer已最终返回并自然完成归档，无待返回任务。Supervisor因上下文开始混合多轮状态已停止新调度，全局文档沿[#1331](https://github.com/wcyws/xui/pull/1331)收口，正式交接与最终Git/Role状态见[#1330](https://github.com/wcyws/xui/issues/1330)最终回执。用户随后明确“除非我说手动交接, 不然一律自动交接”，替代此前不创建第三个Supervisor的限制。本次沿[#1336](https://github.com/wcyws/xui/issues/1336)同步规则并自动启动继任；原生启动确认后旧任务结束，继任fresh接管并确认旧任务自然完成后归档，不要求用户复制提示词。
 
 下一轮优先按真实依赖补PM10独立A/B策略及资格来源的最小必要前置，具体owner/Function与待修文档见上述Reviewer结论，须fresh再选。现有四字段collection policy与Node严格消费不等于完整额度/资格；缺少真实来源与消费闭环前，不启动完整PrepareDeployment，不用空策略或全放行冒充。GetRevision、PM07 Push、节点Apply/真实回报仍为独立后继。
 
@@ -57,7 +57,7 @@ PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-前次实现覆盖估算为193/534项、520/1571点（33.1%），来自[固定基线统计](PROGRESS_2026-09-13.md)加9月14日前已交付增量；不包含本轮新交付。该历史估算不是全产品端到端完成率，本轮先以实际能力与PR证据跟踪，不重复计算装配补强。
+2026-09-20 实现覆盖估算为 **539/1571功能点（34.3%，约三分之一）**，对应 **198/534个Function（37.1%）**。依据[固定基线](PROGRESS_2026-09-13.md)的181项/479点，定向核对其后main合并历史与current catalog，新增17个原未计入Function共60点；既有Function的补强/装配与文档不重复计数。当前ID/点数分母与基线一致，增量明细见[#1336](https://github.com/wcyws/xui/issues/1336)。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不能换算成完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
 
 ## 尚未闭合的主链
 

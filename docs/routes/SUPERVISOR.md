@@ -59,9 +59,9 @@ Supervisor 对全局路由和索引闭环负首要责任，但所有 Role 都维
     冻结时全部尚未返回的已指派 PM 返回后，再完成 fresh 持久化和正式 Supervisor 交接。PM 返回是指向
     Supervisor 提交最终短证据包或明确 blocker，不以某一时刻是否显示 running 判断；期间只可恢复/替换
     同一任务链，不得启动新 Function。
-13. Supervisor 可以启动新的 Supervisor 完成交接；启动提示必须明确 Supervisor 职责、禁止漂移和上述
-    自检要求。新 Supervisor 创建后，旧 Supervisor 停止自己的对话；新 Supervisor 完成 fresh 接管并确认后
-    归档旧 Supervisor。若不直接启动，则先向用户提供完整可复制提示词并保持任务可见，由用户手动归档。
+13. Supervisor 交接一律自动完成；只有用户明确说“手动交接”时才提供完整可复制提示词并保持任务可见，
+    不自行改为手动或让用户再次确认。按上述自然收口条件创建新Supervisor，提示必须明确职责、防漂移和自检要求。
+    新任务实际启动后旧Supervisor停止自己的对话；继任者fresh接管并确认旧任务自然完成、无活动工作后归档旧任务。
     Supervisor 仍负责归档自己创建且已经结束的 Reviewer/PM 任务。
 14. PM 未汇报时按 DELIVERY 回读最新 turn 与最终证据；确认异常中断/不可恢复后才保全并恢复或替换原任务 PM，由 PM 处理 Worker。idle/未加载或自然完成不是恢复依据，Supervisor 不越级接管。
 

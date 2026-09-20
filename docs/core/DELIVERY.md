@@ -66,10 +66,10 @@ Supervisor（长期、轻量、面向用户）
   先暂停新调度，但不催促、中断或强停已指派 PM/Worker；允许 PM 完成当前指派任务，并等待冻结时全部
   尚未返回的已指派 PM 返回。PM 返回是指向 Supervisor 提交最终短证据包或明确 blocker，不以某一时刻
   是否显示 running 判断；生命周期异常时可恢复/替换同一任务链，但不得启动新 Function。PM 全部返回后，
-  把用户要求、真实 Git/GitHub、Role、阻塞和下一步同步到持久文档，再由当前 Supervisor 创建新的正式
-  Supervisor，或提供完整提示词由用户创建。当前 Supervisor 直接创建时，新 Supervisor 创建后，旧
-  Supervisor 停止自己的对话；继任者完成 fresh 接管并确认后归档旧 Supervisor。若提供提示词，则保持
-  任务可见，由用户手动归档。没有待返回 PM 时可直接进入持久化与交接。
+  把用户要求、真实 Git/GitHub、Role、阻塞和下一步同步到持久文档，再由当前 Supervisor 自动创建新的正式
+  Supervisor；只有用户明确说“手动交接”时，才提供完整提示词由用户创建。不得自行改为手动交接或让用户再确认。
+  新 Supervisor 实际启动后，旧 Supervisor 停止自己的对话；继任者完成 fresh 接管并确认旧任务自然完成、
+  无活动工作后归档旧 Supervisor。用户明确要求手动时保持旧任务可见。没有待返回 PM 时可直接进入持久化与自动交接。
 
 ### Role lifecycle truth
 
