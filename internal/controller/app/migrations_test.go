@@ -42,7 +42,7 @@ const (
 	wantNodeQuotaName      = "create_node_quota_policies"
 )
 
-func TestRunControllerMigrations_RegistersPersistedNodeDraftMigration(t *testing.T) {
+func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t *testing.T) {
 	db := openControllerDB(t)
 
 	report, err := app.RunControllerMigrations(context.Background(), db)
