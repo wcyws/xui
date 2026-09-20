@@ -14,7 +14,7 @@
 
 本轮按[Reviewer 依赖结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)交付 PM17 C10-F06：[#1328](https://github.com/wcyws/xui/pull/1328) 合并 `8378ac5c`，#1327 CLOSED。CompileFrozen 一次返回同次 Draft、Bindings/Clients 与 Compiled，现有 CompilePreview/HTTP 不变；纯读、失败零整体、原cause保留。[17项独立验收](https://github.com/wcyws/xui/pull/1328#issuecomment-5740359557)及[完整回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5740376958)已核对，验收与merge产品树均 `34050542077524ff71963bf38b287af286fe5058`。PM/Worker已自然完成归档，干净目录与唯一任务分支已回收。Worker多跑一次全仓测试的范围偏差已由PM纠正并入task，不扩张本轮验收。
 
-PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 的 C01-F23 原任务曾仅因额度不足中断；2026-09-20 用户回复“继续”，已向原任务发送恢复指令。恢复前fresh核验 main/origin/main=`8378ac5c`、assigned 7474干净，旧#208/#209仍OPEN、原head和保全refs未变，未发现新Worker或替代PR。本项范围不变：仅持久保存 caller 提供 revision_id 和已固定配置/身份/产物整体，随后才是 C10-F08 生成ID及调用。旧 #208/#209 须先核验并记录替代/保全关系，旧提交、原分支及六refs保持；不恢复后续stack。完整策略、Bundle与Push仍分别由PM10/06/07接续，不把这次repository视为已应用或部署完成。Reviewer已自然完成并归档，其余跨PM文档建议仍由后继owner在相关实现时处理。
+PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 已按2026-09-20用户“继续”恢复同一 C01-F23 任务，assigned7474，Astra/medium/完全访问/never；不是新建替代PM。[Issue #208](https://github.com/wcyws/xui/issues/208)已重冻，[替代PR #1329](https://github.com/wcyws/xui/pull/1329)进行中。旧#209已按[继承与保全记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并，原head/branch、六refs及旧stack保持。本项仅保存caller提供的revision_id与固定整体，ID生成仍留C10-F08；不实现策略、Bundle或Push。Reviewer其余跨PM建议由后继owner在相关实现时处理。
 
 ## 2026-09-14 文档修复结果
 
