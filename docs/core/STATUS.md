@@ -8,9 +8,9 @@
 
 前任 `01a0be3f-9d0c-7e83-926f-537225da24cf` 最新turn自然completed/error=null、有最终启动确认且无活动工作，已原生归档并回核，clean/detached 7d30回收。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。#1346已关闭；#1348平台CLOSED/merged=false，但真实Git merge `b4fb84fb`已包含核验文档head `2565cc0a`，详见[异常回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)，不重复交付。
 
-PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。[定向Reviewer结论](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)确认下一片N05-F07：PM10独占共享流量DTO，逐行导出持久累计/cycle/写入时间；PM09拥有外层快照并消费同一DTO。Reviewer自然completed/error=null后已归档回核，clean f3b5回收；PM10 `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`已实际启动于assigned 4c4d，实核Astra/medium、danger-full-access/never，已沿[#1354](https://github.com/wcyws/xui/issues/1354)/[#1355](https://github.com/wcyws/xui/pull/1355)交付该最小片，Worker已由PM自然归档；PM正在完成最终包与资源收口。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
+PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。[定向Reviewer结论](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)确认下一片N05-F07：PM10独占共享流量DTO，逐行导出持久累计/cycle/写入时间；PM09拥有外层快照，后继直接消费同一DTO。Reviewer自然completed/error=null后已归档回核，clean f3b5回收；PM10 `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`已实际启动于assigned 4c4d，实核Astra/medium、danger-full-access/never，已沿[#1354](https://github.com/wcyws/xui/issues/1354)/[#1355](https://github.com/wcyws/xui/pull/1355)交付该最小片，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)已返回；Worker由PM自然归档，130a与唯一产品分支回收；PM自然completed/error=null后Supervisor原生归档回核，clean/detached 4c4d回收。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
 
-本轮多轮接管与跨PM通信后上下文已较长，停止新增Function调度，等待当前PM10自然返回并完成高层收口，再沿本轮唯一文档PR自动交接。此冻结仅约束本任务，不延伸给继任。
+本轮多轮接管与跨PM通信后上下文已较长，停止新增Function调度，当前PM10已自然返回且高层收口完成，沿本轮唯一文档PR完成持久化后自动交接。此冻结仅约束本任务，不延伸给继任。
 
 ## 当前产品推进
 
@@ -108,6 +108,6 @@ C23-F01额度/模式、C23-F03额度/启用/到期持久化均只是部分前置
 
 ## 协作与保全
 
-Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮采集是主线必需累计源且涉及状态一致性，列表是下一步必需provider，均不可投递；两PM短回执与#287无新Reference ID、#288/#289/#292无本片DTO/UI/export触发已由Supervisor核对。前轮A/B存储回执见[#1342最终包](https://github.com/wcyws/xui/issues/1342#issuecomment-5749081729)。前轮F08/F09回执见#1330/#1332/#1334。前轮F06/F23证据见#1325、#1327和#208。
+Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。前轮采集/列表回执见#1346；本轮N05-F07是主线必需provider且涉及共享合同，不可投递。#287无新accepted Reference ID；#288本片只交付流量DTO，尚无新的Dashboard/Nodes/Task已验收provider或PM09外层消费；#289无PM16资产brief，#292无formatter/version变化。PM短回执与公开返回已fresh核对。前轮A/B存储回执见[#1342最终包](https://github.com/wcyws/xui/issues/1342#issuecomment-5749081729)。前轮F08/F09回执见#1330/#1332/#1334。前轮F06/F23证据见#1325、#1327和#208。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。

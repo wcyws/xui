@@ -14,7 +14,7 @@ PM10 N05-F01已由[#1349](https://github.com/wcyws/xui/pull/1349)合并`ef1f43d2
 
 N03-F13持久计数列表由[#1351](https://github.com/wcyws/xui/pull/1351)合并`7ea205ce`、#1350关闭。[独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)真实SQLite3主例/4筛选子例PASS，无SKIP；全字段/精确scope筛选/顺序/重开不变与错误保因成立，fixed/final/merge产品树一致。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)。两份旧counter文档只修过期采集caller状态。Worker与PM均自然完成归档，6137/7a5d及唯一分支回收，无待返回Role。
 
-N05-F07已由[#1355](https://github.com/wcyws/xui/pull/1355)合并`700dc635`，#1354 CLOSED。[PM独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)6主例/5子例PASS、无SKIP；真实双入口Core→SQLite→四scope贡献出口、纯读/reopen/部分提交恢复成立。fixed/final/merge两产品树一致，Supervisor未重跑终验。PM10唯一维护共享流量DTO，PM09仍拥有外层快照；两项合同、F13消费末句及44行重复路径已定向同步。PM最终包/生命周期正在收口。
+N05-F07已由[#1355](https://github.com/wcyws/xui/pull/1355)合并`700dc635`，#1354 CLOSED。[PM独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)6主例/5子例PASS、无SKIP；真实双入口Core→SQLite→四scope贡献出口、纯读/reopen/部分提交恢复成立。fixed/final/merge两产品树一致，Supervisor未重跑终验。PM10唯一维护共享流量DTO，PM09仍拥有外层快照；两项合同、F13消费末句及44行重复路径已定向同步。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)已返回；Worker/PM均自然completed/error=null后归档，130a/4c4d与唯一产品分支回收，无待返回Role。
 
 本轮新增1项/3点，实现覆盖549/1571点（34.9%）、201/534项（37.6%），继承基线估算而非端到端完成率。下一自然候选是PM09消费同一DTO的最小片，须fresh provider/catalog/Reference，不直接开整条账本/资格；周期调用、完整策略与Push/Apply仍独立。
 
@@ -22,7 +22,7 @@ PM09旧#1303禁开发措辞已交[#805](https://github.com/wcyws/xui/issues/805#
 
 c002曾缺失后恢复；本次目录/锁/tracked clean、六refs与bundle已核，旧分支和stack继续保全，未重做全字节核验，禁止广泛prune。
 
-本轮已完成接管与跨PM边界判断，当前PM10独立验收通过并在自然收口。多轮通信后上下文已较长，停止新增Function调度，等PM最终返回后持久化并自动交接；不催停当前PM/Worker。普通产品由PM验收/合并，Supervisor只核高层与维护全局文档。
+本轮已完成接管与跨PM边界判断，当前PM10独立验收通过，产品与Role已自然收口。多轮通信后上下文已较长，停止新增Function调度，全部已派Role已最终返回，完成持久化后自动交接。普通产品由PM验收/合并，Supervisor只核高层与维护全局文档。
 
 ## 已交付文档结果
 
