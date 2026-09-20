@@ -1,6 +1,6 @@
 # N10-F04 — CollectTrafficSnapshot
 
-PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：合同已冻结，Worker 待原生创建核验。
+PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：Worker 已在 setup SHA `7e9abda7cb208b0c60df5ab072cc637f791c74a3` 完成实现、测试和提交，待 PM 独立验收与 cherry-pick。
 
 ## 合同与边界
 
@@ -35,3 +35,14 @@ PM已实际读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Jobs/T
 一个精简真实存储用例：production `OpenStateDB`/`MigrateStateDB`；同库SetMeta/GetMeta node.id；CounterRepo真实写入并构造真实SnapshotTraffic→collector。先正常空JSON node:null/三[]；client-only旧行保留（无绑定/policy依赖），再四scope精确DTO与不同旧逐行时间；读取前后List全部字段（含raw/boot/time）相等，或reopen一致。用真实List解析错误（例如仅测试DB中不合法updated_at）证实cause仍可errors.As到time.ParseError且不变空成功。fixture可在测试库定向调整时间以证明旧累计不筛，不重跑Core/采集/F07全部测试。
 
 必要单次委托例：带DTO及error的provider，assert一次调用、same Node pointer、same slice backing、exact error/cause，不引入防御矩阵。命令 `/usr/local/go/bin/go test ./internal/node/metrics -run TestTrafficSnapshot -count=1 -v`，gofmt、git diff --check；不跑go test ./.../全量lint。PM固定head独立读diff与重跑以上最小命令。F07已交付真实Core证据作为生产来源，不在本片复演。
+
+## Worker current / implementation evidence (2026-09-20)
+
+Fresh startup facts: assigned cwd `/home/capi/.codex/worktrees/88dd/xui`, detached HEAD `7e9abda7cb208b0c60df5ab072cc637f791c74a3`, clean before implementation. The PM-confirmed Worker rollout is `gpt-5.6-luna/max` with `danger-full-access/never`; Linux user is `capi`, using `HOME=/home/capi` and `CODEX_HOME=/home/capi/.codex`. `gh auth status` is authenticated as `wcyws` from the current user's configuration. `sudo -n id` returned `uid=0(root) gid=0(root) groups=0(root)` and `sudo -n -l` showed `(ALL : ALL) ALL` plus `(ALL) NOPASSWD: ALL`.
+
+Implemented only the two allowed product paths:
+
+- `internal/node/metrics/traffic_snapshot.go` adds the provider/collector seam and directly returns the provider DTO/error after exactly one `SnapshotTraffic()` call.
+- `internal/node/metrics/traffic_snapshot_test.go` contains the two minimal proofs: exact DTO pointer/slice/error delegation and a real same-database Node state flow covering empty, client-only, all four scopes, per-row timestamps, unchanged persisted raw/boot/cycle/time fields, and a real `time.ParseError` cause.
+
+Validation from this assigned cwd: `/usr/local/go/bin/go test ./internal/node/metrics -run TestTrafficSnapshot -count=1 -v` PASS; `gofmt` applied; `git diff --check` PASS. No full repository tests/lint, Core replay, F07 suite, or unrelated paths were run or changed. PM owns independent rerun, catalog/README integration, product PR #1359, and merge/closeout.
