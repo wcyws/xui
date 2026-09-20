@@ -16,6 +16,12 @@ const (
 	// NodeDraftsMigrationName is the stable migration name paired with the
 	// version in schema_migrations.
 	NodeDraftsMigrationName = "create_node_drafts"
+	// NodeRevisionsMigrationVersion is the stable Controller migration ID for
+	// immutable typed NodeRevision rows.
+	NodeRevisionsMigrationVersion = 2009
+	// NodeRevisionsMigrationName is the stable migration name paired with the
+	// version in schema_migrations.
+	NodeRevisionsMigrationName = "create_node_revisions"
 )
 
 // CreateNodeDraftsSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -30,6 +36,17 @@ CREATE TABLE node_drafts (
     updated_at    TEXT NOT NULL
 )`
 
+// CreateNodeRevisionsSQL stores one complete typed FrozenCompilation per
+// caller-provided revision ID. The migration intentionally has no mutable or
+// policy state and no uniqueness constraint beyond the revision ID.
+const CreateNodeRevisionsSQL = `
+CREATE TABLE node_revisions (
+    revision_id TEXT PRIMARY KEY,
+    node_id     TEXT NOT NULL,
+    frozen      TEXT NOT NULL CHECK (json_valid(frozen) AND json_type(frozen) = 'object'),
+    created_at  TEXT NOT NULL
+)`
+
 // Definitions returns a fresh list of the drafts domain migration. The caller
 // passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -39,6 +56,14 @@ func Definitions() []storecore.Migration {
 			Name:    NodeDraftsMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateNodeDraftsSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeRevisionsMigrationVersion,
+			Name:    NodeRevisionsMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateNodeRevisionsSQL)
 				return err
 			},
 		},
