@@ -16,9 +16,9 @@
 
 PM17 C01-F23 已沿原任务恢复并交付：[#1329](https://github.com/wcyws/xui/pull/1329) 合并 `2c6d6718`，#208 CLOSED。新增 typed NodeRevision 与真实SQLite append-only CreateRevision，保存显式revision_id和完整Frozen，不重读/编译/推进applied，重复ID不覆盖。migration2009由既有app动态组合；获批的单一app测试文件只同步版本期望。[26项独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239)与[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748498792)已核验，四处产品树与固定验收9146737b一致。PM/Worker均自然completed/error=null并归档，7474/297c干净目录与新任务分支已回收。旧#209按[继承记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并；原head/branch、六refs/旧stack保留，后四级不自动接管。
 
-PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8da4e`，#1332 CLOSED。`NewRevisionService(writer).CreateRevision(ctx,frozen)` 生成一次随机ID并把完整同次Frozen交F23保存，返回repository真实结果；不重读/编译、保存Draft或推进applied。[PM独立验收](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198)的8项定向测试通过，真实SQLite/reopen与源后续编辑分离、失败无新增记录及cause成立；Supervisor已核固定验收与merge的drafts树同为`7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`。Worker已由PM自然完成后归档，PM正完成高层生命周期收口，最终记录见#1330/领域#1253。
+PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8da4e`，#1332 CLOSED。`NewRevisionService(writer).CreateRevision(ctx,frozen)` 生成一次随机ID并把完整同次Frozen交F23保存，返回repository真实结果；不重读/编译、保存Draft或推进applied。[PM独立验收](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198)的8项定向测试通过，真实SQLite/reopen与源后续编辑分离、失败无新增记录及cause成立；Supervisor已核固定验收与merge的drafts树同为`7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`。Worker已由PM自然完成后归档，PM最终返回且自然completed/error=null后已归档，3627/39c7干净目录和唯一任务分支均回收；[最终记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5748622931)。
 
-配置冻结与版本保存已闭合；下一步按完整策略输入和Bundle组装的真实依赖选择最小切片。GetRevision、PM10完整策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继，不能以版本保存代替部署成功。
+配置冻结与版本保存已闭合；已请求正式Reviewer定向核对完整策略输入和Bundle组装的跨PM依赖，推荐下一最小切片，结论进入#1330；当前无待返回PM。GetRevision、PM10完整策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继，不能以版本保存代替部署成功。
 
 ## 2026-09-14 文档修复结果
 

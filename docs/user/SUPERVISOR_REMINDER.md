@@ -6,7 +6,7 @@
 
 2026-09-20 用户要求“自动交接吧”，本轮协调 [#1330](https://github.com/wcyws/xui/issues/1330)。新 Supervisor 在实际 assigned cwd 完成唯一启动链与fresh核验：Astra/medium、完全访问/never、自有环境及GitHub认证；接管基线HEAD=main=origin/main=`ee08b0f3`、工作树干净。前任最新turn自然completed/error=null且无活动工作，接管确认后已归档；[原文及事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。旧手动接续/停止调度状态已被本次授权替代，不自动创建第三个Supervisor。
 
-F06/#1328、F23/#1329与前轮全局#1326均已合并；本轮正式PM17沿#1332交付C10-F08，产品[#1333](https://github.com/wcyws/xui/pull/1333)已合并`51f8da4e`。8项PM独立定向测试通过、验收与merge产品树一致；Worker已自然完成后归档，PM正收口，终态见#1330/#1253。服务生成ID并保存同次整体，不代表节点applied；下一步按完整策略输入和Bundle组装依赖选择最小切片，不恢复完成角色或先开完整Push。
+F06/#1328、F23/#1329与前轮全局#1326均已合并；本轮正式PM17沿#1332交付C10-F08，产品[#1333](https://github.com/wcyws/xui/pull/1333)已合并`51f8da4e`。8项PM独立定向测试通过、验收与merge产品树一致；PM/Worker均自然完成后归档，本项分支和干净目录已回收，终态见#1330/#1253。服务生成ID并保存同次整体，不代表节点applied；已请求正式Reviewer只读核对完整策略输入和Bundle组装依赖、推荐下一最小切片，不恢复完成角色或先开完整Push。
 
 c002曾在前任最终核验时发现目录缺失，已从校验归档恢复；本轮目录/锁/HEAD及tracked clean已核对。六个preservation refs、旧分支与stack证据包继续保留，禁止广泛prune；不声称目录始终存在。
 
