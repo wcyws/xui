@@ -126,7 +126,7 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 | Command | Handler/registry | Target | 输入/结果 |
 |---|---|---|---|
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
-| `snapshot` | N02-F08 | N10-F07 | 结构化Snapshot → IPC编码 → CLI输出；含累计贡献、实际配置、字段可用性 |
+| `snapshot` | N02-F08 | N10-F07 | 五段 typed snapshot → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
 | `deploy.apply` | N02-F09 | N08-F06 | Bundle路径 → 本次/实际配置标识、Core类型、阶段、应用/恢复结果 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
@@ -170,5 +170,7 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 HTTP 沿已有 common response：`ok`、`request_id`、成功 `data` 或失败 `error {code,message,details?}`。领域DTO由提供方定义，HTTP handler不泄露内部cause。Task至少可按返回的 `task_id` 定位；GET返回持久化状态，payload保持领域原值，Task存储旧 `success` 只在对外状态投影为 `succeeded`。
 
 Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、`data` 或 `error {code,message,context}`。这沿用当前 `internal/contracts/command` wire，领域payload仍由各命令负责。健康组件unhealthy放入成功data；只有无法完成检查才走失败envelope。当前unary实现不等于长任务流式日志已实现。
+
+`snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
 
 新增用户资格payload至少表达 `client_id`、允许/限制结果、原因与本次策略标识；返回同一身份/标识和实际执行结果。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。

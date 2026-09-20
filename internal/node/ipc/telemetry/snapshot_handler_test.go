@@ -306,9 +306,26 @@ func validSnapshotRequest() []byte {
 
 func decodeSnapshotSections(t *testing.T, raw []byte) map[string]wireSnapshotSection {
 	t.Helper()
-	var sections map[string]wireSnapshotSection
-	if err := json.Unmarshal(raw, &sections); err != nil {
-		t.Fatalf("decode snapshot sections: %v; raw = %q", err, raw)
+	var data map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &data); err != nil {
+		t.Fatalf("decode snapshot data: %v; raw = %q", err, raw)
+	}
+	var schemaVersion string
+	if err := json.Unmarshal(data["schema_version"], &schemaVersion); err != nil {
+		t.Fatalf("decode snapshot schema_version: %v; raw = %q", err, raw)
+	}
+	if schemaVersion != telemetry.SnapshotSchemaVersion {
+		t.Fatalf("snapshot schema_version = %q, want %q", schemaVersion, telemetry.SnapshotSchemaVersion)
+	}
+	delete(data, "schema_version")
+
+	sections := make(map[string]wireSnapshotSection, len(data))
+	for key, sectionRaw := range data {
+		var section wireSnapshotSection
+		if err := json.Unmarshal(sectionRaw, &section); err != nil {
+			t.Fatalf("decode snapshot section %q: %v; raw = %q", key, err, raw)
+		}
+		sections[key] = section
 	}
 	wantKeys := []string{"system", "xray", "running_config", "traffic", "certificates"}
 	if len(sections) != len(wantKeys) {
