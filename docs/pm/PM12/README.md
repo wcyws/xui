@@ -122,13 +122,15 @@
 
 ## 当前状态
 
-N09-F05 已通过 PM 独立验收，唯一 Function [#1369](https://github.com/wcyws/xui/issues/1369) / PR [#1370](https://github.com/wcyws/xui/pull/1370)；领域 [tracking #1030](https://github.com/wcyws/xui/issues/1030) 与全局 [#1367](https://github.com/wcyws/xui/issues/1367)。可恢复技术合同与来源见 [N09-F05 任务](workers/N09-F05.md)，[PM 验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)保存真实验证及范围限制。
+N09-F05 真实安装已交付：[Function #1369](https://github.com/wcyws/xui/issues/1369) / [PR #1370](https://github.com/wcyws/xui/pull/1370)。[F05 任务](workers/N09-F05.md)与[验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)保留安装/恢复材料合同及证据。`NewCertificateInstaller(meta).InstallCertificateFiles(input)` 验证本地 PEM/fullchain、配对私钥与预期域名，保存旧文件备份并安装，再通过同库 Meta 生产 `cert.installations`。PM12 永久拥有 `CertificateInstallations` / `CertificateInstallation` / `InstallationResult`；只记录固定 profile 路径与最近持久安装结果，不缓存域名/到期。文件对与 SQLite 非跨介质原子，caller 负责串行安装、备份与外层恢复；成功只表示文件及相应记录成功。
 
-`NewCertificateInstaller(meta).InstallCertificateFiles(input)` 验证本地 PEM/fullchain、配对私钥与显式预期域名，保存本次旧文件备份后安装，并经同一 Node SQLite 的 Meta Get/Set 生产 `cert.installations`。PM12 永久拥有 `CertificateInstallations` / `CertificateInstallation` / `InstallationResult`。按 profile 保固定路径及最近持久化 install 结果，保留其他 profile；文件与 SQLite 非跨介质原子，失败保真实 cause/恢复材料，持久失败不能冒称本次已记录。成功仅表示文件与安装记录成功。
+N09-F07 真实读侧已通过 PM 独立验收：[Function #1373](https://github.com/wcyws/xui/issues/1373) / [PR #1374](https://github.com/wcyws/xui/pull/1374)，[任务合同与证据](workers/N09-F07.md)，[PM 验收及可重现 overlay](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)。`NewCertificateSnapshotReader(meta).GetCertificateSnapshot() ([]CertificateSnapshot, error)` 一次读取同库安装索引，按 profile 排序读取关联 PEM/fullchain，返回 `ProfileID/CertificatePath/DNSNames/NotAfter/LastResult`；LastResult 复用原类型，内容事实取当前 leaf。无记录为非nil空列表；Meta/decode/read/parse 错误返回 nil 与 `CertificateSnapshotError{ProfileID,Step,Err}`，保留 cause，无部分成功。首次失败无目标、旧 success 但当前文件缺失/损坏均不折空成功。
 
-本片 PM `01a0bf0f-4c9a-74d2-8a29-72f6cdf8b004`，assigned `a047/xui`，实核 Astra/medium、danger-full-access/never、自有 capi HOME/CODEX_HOME/gh/sudo，fetch 基线 `47d87c3b`。唯一当前任务 [N09-F07](workers/N09-F07.md) / [#1373](https://github.com/wcyws/xui/issues/1373)，分支 `codex/pm12-n09-f07-certificate-snapshot`；唯一 Worker 待创建核验。本片负责真实同库只读快照与原 PR 验收/merge/收口；F05 终态保留在其任务与 tracking 历史证据，旧 Role 不恢复。
+本片 PM `01a0bf0f-4c9a-74d2-8a29-72f6cdf8b004`，assigned `a047/xui`，实际 Astra/medium、danger-full-access/never、自有 capi 环境，fetch 基线 `47d87c3b`。唯一 Worker `01a0bf11-a018-7c90-adfd-6e5a93676531`，assigned `898b/xui`，实际 Luna/max、同权限；产品 fixed `6ac18feaeac5ec298a8d15235e4c13d54008f533`，Worker final `9071e3deadf3bf231f09cda13339984655544d92`。Worker latest turn `01a0bf11-a2b2-7c71-a060-1fda275d6bd2` 已自然 completed/error=null，PM 已归档并回核，无活动 Worker；merge、唯一分支与工作树回收最终证据见 [tracking #1030](https://github.com/wcyws/xui/issues/1030)，本次全局 [#1371](https://github.com/wcyws/xui/issues/1371)。旧 F05 Role 不恢复。
 
-后继分别为 F07 同库 Meta + 指定 PEM 只读、PM09 N10-F05 消费同一 DTO、F06 外层恢复/限制重施加。域名/到期取真实 PEM 的 DNSNames/NotAfter，不造缓存；本片和既有 restart leaf 均不表示完整签发/续签/业务就绪。调用方负责串行安装、保管恢复上下文及备份回收，尚未接入生产 Agent。Controller HTTPS 继续使用 PM00 显式 PEM 合同。
+PM 独立 6 项 F07 测试 PASS，另 1 个真实 F05/SQLite/文件 overlay PASS：持久失败后新 PEM 与旧结果分离、私钥缺失仍可读、只读/reopen、文件缺失和具体 SQLite cause。读侧不扫描任意目录，不写状态/到期缓存，不重试/后台/恢复；非跨 DB/文件原子快照。最近持久结果不冒称未持久尝试、签发/续签/重载或 Core ready。没有外部 CA/DNS 或生产安装验证，授权范围内未完成债为无。
+
+后继 PM09 N10-F05 直接消费 PM12 同一 `[]cert.CertificateSnapshot` / error，保留空/失败与真实 cause，不另建 DTO、猜 Meta key 或扫描文件；该后继仍需在自身片同步现有粗粒度 catalog，当前片只改 F07。N10-F06 外层、F06 恢复/限制重施加、完整 ACME 与生产 Agent 装配仍独立；既有 restart leaf 不表示整链完成。Controller HTTPS 继续消费 PM00 显式 PEM 合同。
 
 ## 接口与任务证据
 
