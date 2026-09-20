@@ -1,6 +1,6 @@
 # N10-F04 — CollectTrafficSnapshot
 
-PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：N10-F04 已通过 PM 固定独立验收，原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 待合并收口；Worker 已自然完成并归档，最终 merge/分支/目录事实见 #805。
+PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：N10-F04 已通过 PM 固定独立验收，原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 已验收；合并与生命周期最终事实见 #805，Worker 已自然完成并归档，最终 merge/分支/目录事实见 #805。
 
 ## 合同与边界
 

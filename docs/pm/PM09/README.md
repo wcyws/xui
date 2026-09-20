@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357) 已在原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 完成 PM 独立验收，待本 PR 合并收口；两项最小用例 PASS（0.019s，无 SKIP）。直接消费 N05-F07 同一 `TrafficContributionSnapshot/error`，真实 Node SQLite/provider 已验证。第二轮文档修复的有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357) 已在原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 完成 PM 独立验收，合并与生命周期最终事实见 #805；两项最小用例 PASS（0.019s，无 SKIP）。直接消费 N05-F07 同一 `TrafficContributionSnapshot/error`，真实 Node SQLite/provider 已验证。第二轮文档修复的有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
 
 Active Worker：none。唯一 Worker `01a0bea0-7888-7d63-80e0-40d00d16dbc4`（assigned88dd，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null，PM 已原生归档并回核。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 在 assigned f2ea（实际 Astra/medium、同权限、自有 capi 环境）负责本 PR 最终合并与唯一分支/clean Worker 目录回收，最终事实见 #805；PM自身任务和目录保留交Supervisor核对。
 
