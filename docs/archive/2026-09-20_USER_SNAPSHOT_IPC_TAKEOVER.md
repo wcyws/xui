@@ -106,3 +106,11 @@ PM补包确认唯一Worker已在assigned41c5实际Luna/max、完全访问启动�
 ## 下游依赖定向Review
 
 已派正式只读Reviewer `01a0bf84-07ad-7381-b23c-492a6ad4fbfe` 在assigned0530判断F08后续Agent/CLI/SSH/parser跨PM最小依赖，actual Astra/medium、danger-full-access/never已核。仅实际current/catalog/Reference/已推送合同与代码读取，结论发布#1383；无文件/产品审批/Worker管理权，不改变PM09当前范围。全局保持4个正式活动Role上限内，等待PM与Reviewer自然最终返回。
+
+## 本轮手动交接裁决
+
+用户在当前PM09与只读Reviewer执行期间明确：
+
+> 本轮完成我手动交接
+
+本轮改为手动交接，停止新增调度；等待已派PM09 N02-F08及只读Reviewer自然最终返回，fresh核实产品、文档和Role生命周期后完成唯一全局#1383/#1384并提供完整可复制提示词。不创建继任Supervisor，本任保持可见。此裁决不催促或中断现有Role，也不取消其已授权交付与自然收口。
