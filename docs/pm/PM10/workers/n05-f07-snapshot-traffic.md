@@ -15,7 +15,7 @@ PM10 / N05-F07 SnapshotTraffic 持久累计贡献出口。tracking #715，协调
 
 ## Worker route / current
 
-唯一 Function Issue [#1354](https://github.com/wcyws/xui/issues/1354)，唯一 branch `codex/pm10-n05-f07-snapshot-traffic-1354`。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`，Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`。产品 baseline `b4fb84fb0c41fa824982117d1fd185afad01a00f`；Worker 提交 `bcf276c6` 已由 PM 集成至 `c18f99f05309b38c921839d4abbe397717db8394`，PR #1355 当前 OPEN/DRAFT；本任务文档最终证据待随本次回执交付。
+唯一 Function Issue [#1354](https://github.com/wcyws/xui/issues/1354)，唯一 branch `codex/pm10-n05-f07-snapshot-traffic-1354`。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`，Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`。产品 baseline `b4fb84fb0c41fa824982117d1fd185afad01a00f`；Worker 提交 `bcf276c6` 已由 PM 集成至 `c18f99f05309b38c921839d4abbe397717db8394`，[PR #1355](https://github.com/wcyws/xui/pull/1355) 已通过 PM 独立验收；合并与分支/目录最终状态见 [tracking #715](https://github.com/wcyws/xui/issues/715)。
 
 Worker 仅改五个产品文件和本任务文件。PM 独占 README/catalog；Worker 不改 tracking、不创建其他 Issue/branch/PR、不接触 Zcode。Worker 在 assigned cwd detached 从 PM 冻结提交开发并提交；PM cherry-pick 到唯一分支。不另建替代工作区、不回共享目录。按 README→USER_REQUIREMENTS→USER_DIALOGUE 索引→archive 索引→本任务 route/current→fresh Role/Git/GitHub/catalog/源码启动，再读 DELIVERY/GITHUB 相关职责。Luna/max、danger-full-access/never，当前用户自有 HOME/CODEX_HOME/gh/sudo；先报告真实身份/模型/权限/cwd/baseline。仅 PM 确认 Luna 不可用才原任务切 Terra/max。阶段性整理本文件 current/证据，保留有效历史；跨路径索引/合同冲突报 PM，不自造含义。业务删除沿 PM→Supervisor→用户。
 
@@ -40,7 +40,7 @@ PM 已读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` `app/Services/Server
 已在冻结基线实现并保持 allowlist：
 
 - `internal/contracts/traffic/snapshot.go` 新增唯一共享 `TrafficContributionSnapshot`、Node 观察和方向观察 DTO；JSON 使用 `node_id/source/node/clients/inbounds/outbounds`，逐行 `time.Time` 使用默认 RFC3339Nano wire 表示。
-- `internal/node/traffic/snapshot.go` 新增 `CounterLister`、`NewTrafficSnapshotter` 和 `SnapshotTraffic`。每次只调用一次 `List(CounterFilter{})`，保留 List 顺序，映射 client/inbound/outbound 四 scope；node 行只接受 caller nodeID，缺 node 行保留其他 client，未知 scope/List/入口错误返回零 DTO 并保留 cause；不读 Core、policy、raw/boot，不重算、不写状态。
+- `internal/node/traffic/snapshot.go` 新增 `CounterLister`、`NewTrafficSnapshotter` 和 `SnapshotTraffic`。每次只调用一次 `List(CounterFilter{})`，保留 List 顺序，映射 node/client/inbound/outbound 四 scope；node 行只接受 caller nodeID，缺 node 行保留其他 client，未知 scope/List/入口错误返回零 DTO 并保留 cause；不读 Core、policy、raw/boot，不重算、不写状态。
 - `internal/node/traffic/snapshot_test.go` 覆盖逐行映射/时间/JSON、空库 `node:null` 与三个 `[]`、client-only、List cause/零 DTO、node identity/未知 scope 和依赖边界。
 - `collect_once_test.go` 仅在原部分提交位置断言新 client 与旧 node 的出口值/时间，并在恢复 collect 成功末尾断言 client/node 与已读取持久行（含 `UpdatedAt`）一致；`collect_once_integration_test.go` 仅在现有真实采集链增加首次 Snapshot 两次、生产 SQLite reopen 后且再次 CollectTrafficOnce 前 Snapshot，再 List 全字段与 `beforeSnapshotCounters` 比较、逐行 DTO、List 顺序、raw/boot/cycle/time 不变及不调用 Stats 的断言。
 
@@ -52,8 +52,13 @@ PM 已读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` `app/Services/Server
 
 ## 最终交接证据（2026-09-20）
 
-fresh GitHub 查询：PR [#1355](https://github.com/wcyws/xui/pull/1355) 为 `OPEN`、`DRAFT`，base `main`，head `codex/pm10-n05-f07-snapshot-traffic-1354`；PR 内 PM 产品提交为 `c18f99f05309b38c921839d4abbe397717db8394`，当前 PR head 为 PM 后续文档提交 `724a6911eb89d900b968e408254d582b946127df`。只读 review 的 Spec 轴未发现 DTO 映射、一次 List、顺序、空状态、零 DTO 错误或只读语义问题；catalog/README 差异属于 PM 独占路径并由 PM 处理。review 提到的 nil-receiver guard/用例经 PM 裁定保留为既有入口依赖失败风格，`bcf276c6` 产品树保持不变；Worker 已提交的临时 follow-up `1519d2ad` 未由 PM 集成，随后本地 `5eff6d61` 已恢复产品树。最终仅交付本任务文档修正。
+只读 review 的 Spec 轴未发现 DTO 映射、一次 List、顺序、空状态、零 DTO 错误或只读语义问题；catalog/README 差异属于 PM 独占路径并由 PM 处理。review 提到的 nil-receiver guard/用例经 PM 裁定保留为既有入口依赖失败风格，`bcf276c6` 产品树保持不变；Worker 已提交的临时 follow-up `1519d2ad` 未由 PM 集成，随后本地 `5eff6d61` 已恢复产品树。最终文档提交 `78e23272` 已集成；该往返没有进入产品 PR，产品树始终为已验收的 `bcf276c6`。
+
+
+PM 独立验收固定 head `c18f99f05309b38c921839d4abbe397717db8394`，[公开命令/结果](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)：6主例/5子例 PASS 0.214s，无 SKIP；真实 Core PID1419409/starttime78443396，client54/54/cycle108、node106/108/cycle214，逐行时间精确保留。测试进程与临时数据库目录已自然清理。固定验收、Worker最终与集成后产品树一致：`internal/node/traffic` = `e61c5a3d814a2576fda099639d09939d9f32d385`，`internal/contracts/traffic` = `644d1990ae235af5e65e1e2e05cbbdd61178ba09`。之后只改文档，无需重跑产品测试。
+
+唯一正式 Worker `01a0be87-be89-7741-94db-405612f96777` 最新 turn 自然 `completed/error=null`，PM 已原生归档并在 archived list 回核；无待恢复 Worker。Worker干净目录130a与唯一分支最终回收事实随产品合并记录于 #715；PM自身assigned4c4d保留，归档交Supervisor。PM完成README/索引及两行catalog合同、44行重复PM10 ownership机械同步；Supervisor另精确授权N03-F13两份catalog state末句承认本PR的F07消费，F06仍待交付，旧F13 task历史证据未改。Calls/ID/points/owner不变。
 
 ## 跨 owner 交接
 
-PM09 README:121–136,174–204 由 PM09 同步单一 DTO/时间/空状态/外层边界；129行旧 #1303 禁开发执行措辞须清除并保留报告。全局 STATUS/reminder/archive/user 原文由 Supervisor 更新。PM10 不越权修改。
+Supervisor 已在 [#805 评论](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208) 公开精确交接。PM09 README:121–136,174–204 由 PM09 同步单一 DTO/时间/空状态/外层边界；129行旧 #1303 禁开发执行措辞须清除并保留报告。全局 STATUS/reminder/archive/user 原文由 Supervisor 更新。PM10 不越权修改。

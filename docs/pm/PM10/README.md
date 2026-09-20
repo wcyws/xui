@@ -147,9 +147,9 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
-## 当前任务
+## 最近交付
 
-N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) / [PR #1355](https://github.com/wcyws/xui/pull/1355) 已通过 [PM 固定 head 独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)，等待产品 merge 与 Worker 自然终态归档/资源回收；最终事实由 [tracking #715](https://github.com/wcyws/xui/issues/715) 收口记录保存。协调 #1352，[合同/实现/Reference](workers/n05-f07-snapshot-traffic.md)。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` assigned 4c4d 实核 Astra/medium；唯一 Worker `01a0be87-be89-7741-94db-405612f96777` assigned 130a 实核 Luna/max。均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，无模型降级；唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。
+N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) / [PR #1355](https://github.com/wcyws/xui/pull/1355) 已通过 [PM 固定 head 独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)；产品 merge 与资源终态由 [tracking #715](https://github.com/wcyws/xui/issues/715) 收口记录保存。协调 #1352，[合同/实现/Reference](workers/n05-f07-snapshot-traffic.md)。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` assigned 4c4d 实核 Astra/medium；唯一 Worker `01a0be87-be89-7741-94db-405612f96777` assigned 130a 实核 Luna/max。均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，无模型降级。Worker 最新 turn 已自然 completed/error=null，PM 原生归档并回核，无 Active Worker；唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。
 
 ## 当前交付与下游接口
 
