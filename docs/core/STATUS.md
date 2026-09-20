@@ -4,15 +4,11 @@
 
 ## 当前接管
 
-2026-09-20 依默认自动交接规则继续主线，协调[#1356](https://github.com/wcyws/xui/issues/1356)。Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d` 在 assigned 800f 完成唯一启动链、完整交接及定向产品/架构/catalog/provider核对，实际Astra/medium、danger-full-access/never、自有环境及gh/sudo。接管时fetch后HEAD/main/origin/main=`fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`，clean。
+2026-09-20 按默认自动继任持续主线。Supervisor `01a0bec7-c92a-7630-897b-e057ee578ff7` 在 assigned 01ef 完成唯一启动链和完整交接，实际 Astra/medium、danger-full-access/never、自有环境及 gh/sudo。fetch 后 HEAD/main/origin/main=`a6134534480158d17871bbc0a703697f792ea774`，clean；唯一全局协调 [#1363](https://github.com/wcyws/xui/issues/1363)。
 
-前任 `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 最新turn自然completed/error=null，已确认继任启动，有最终包且无活动工作，已原生归档回核；clean/detached 4a62回收。[完整委派与接管证据](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)。前轮全局#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已集成，不重复交付。
+前任 `01a0be9b-a87d-7153-b70f-8f900d38a89d` latest turn 自然 completed/error=null、最终包确认继任实际启动；接管报告后已原生归档回核，无活动工作，fresh clean/detached 800f 定向回收。c002/锁、六 preservation refs、旧 stack 分支与 bundle 严格保全。[完整原文与事实](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)。前轮全局 #1358 MERGED/#1356 CLOSED；Dependabot #1362 有 Open PR，保留。
 
-N05-F07 #1355已交付；其同一DTO已由PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359)消费，#1357 CLOSED。PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已提交[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)，latest turn自然completed/error=null后原生归档回核；clean f2ea回收，Worker88dd和唯一产品分支由PM先行回收。该片收口时main/origin/main已ff同步至merge `4ca131a0`。共享DTO永久归PM10，外层快照归PM09，Supervisor未重跑产品终验。
-
-PM09 N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361)已合并、#1360 CLOSED，产品main/origin/main已ff同步至`71b8be35`。PM `01a0beac-4d56-7162-a6b3-83aaed762b70` 已提交[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)，latest turn自然completed/error=null后原生归档回核；clean 1c16回收。Worker a8ba与唯一产品分支由PM收口。本轮全部已派Role自然最终返回，没有待恢复或待验收任务。
-
-本任接管资料和两轮协调后已停止新增Function调度，现完成六份全局文档唯一[#1358](https://github.com/wcyws/xui/pull/1358)收口后自动交接。继任fresh接管后持续主线，不把本任冻结当禁令；不因接管立即再次交接。系统/流量collector和running-config collector已存在，完整F06仍须按真实Core/证书provider和Reference确定剩余最小依赖，不直接打包外层、IPC/SSH/polling或中心账本。Supervisor未实现、终验、返修或合并产品；c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
+N10-F01/F03/F04 已交付，PM09 N10-F02 本机 Core 指标正式任务 `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 assigned 39f5 实际启动（Astra/medium、完全访问/never）。N04-F05 仅有 PID/RSS/start/exit，版本、重启计数及监听来源由 PM 按真实 Reference 自主冻结；跨 owner/shared contract 变化才上报。N09-F07 仍无实际证书出口，完整 F06/IPC/SSH/polling/Agent 和中心账本不因此闭合。Supervisor 保持高层协调与全局文档职责，不实现、终验、返修或合并产品。
 
 ## 当前产品推进
 
