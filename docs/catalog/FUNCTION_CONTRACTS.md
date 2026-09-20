@@ -8275,8 +8275,8 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | node/inbound/outbound/client。 |
-| Input | 注入 N05-F07 SnapshotTraffic provider；调用方保证外层目标与同库 node.id 来源一致 |
-| Output | (trafficcontract.TrafficContributionSnapshot, error)；直接消费 PM10 internal/contracts/traffic DTO，不复制 TrafficSnapshot 结构 |
+| Input | NewTrafficSnapshotCollector 注入 SnapshotTraffic() (trafficcontract.TrafficContributionSnapshot, error) provider；caller 从同库 node.id 构造真实 N05-F07 snapshotter |
+| Output | (trafficcontract.TrafficContributionSnapshot, error)；一次调用原样返回 PM10 同一 DTO 和 exact error/cause，不复制结构或切片 |
 | Caller / actor | N10-F06 |
 | Calls | N05-F07 |
 | State / side effect | 后继尚未实现；只搬运 N05-F07 同一 DTO/error，不覆盖来源 node_id，不以 readiness 阈值拒收累计。保留正常 []/node:null、逐行持久写入时间和失败区别；不声明统一采样时间/freshness/完整采集。PM09 继续拥有外层 Snapshot/readiness/error-duration 与传输编排；不负责中心水位入账。 |
