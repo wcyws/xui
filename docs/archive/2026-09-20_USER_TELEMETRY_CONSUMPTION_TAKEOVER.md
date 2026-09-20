@@ -48,3 +48,13 @@ A#1341/B#1345与2010/2011、采集#1349/列表#1351、同次Frozen/typedRevision
 Reference 定向实际读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Jobs/TrafficFetchJob.php`：保留稳定用户身份与方向区分，不采用直接增量入账、倍率与队列拓扑；本片沿现有 Node metrics 单 provider 委托样式。既有 [Reviewer 边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315) 足够，不重复启动 Reviewer。
 
 Zcode 四公开队列已 fresh 查询无返回；本片为主线必需 provider 不可投递。#287 无新增 Reference ID，#288 尚无新增已验收 Dashboard/Nodes/Task provider，#289 无 PM16 资产 brief，#292 无 formatter/version 变化；本记录不代表实时后台通知。
+
+## N10-F04 交付与自然后继
+
+PM09 N10-F04 [#1357](https://github.com/wcyws/xui/issues/1357) CLOSED、[#1359](https://github.com/wcyws/xui/pull/1359) MERGED，fixed `0b7b645acfd670de247b2f81578f50f347d2c340`、final `4cb46a411a97a057f2d3acbb35c8468c107bf4b5`、merge `4ca131a09c02cea59fcca84132a9b76f2fd4e0de`。两项真实生产SQLite独立验收PASS，无SKIP；[验收](https://github.com/wcyws/xui/pull/1359#issuecomment-5749620204)与[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)保存范围和具体命令。Supervisor核fixed/final/merge metrics树同为`4447bccc55dfccbd8aebf1e9547a17975b9aa91d`，未重跑产品终验。PM在原Worker内修正四个未来fixture日期后验收，产品实现未变。
+
+六个允许文件已入main，PM09旧#1303禁开发措辞清除，领域报告保留；N10-F04 catalog仅改三字段，DTO永久归PM10。Worker由PM自然归档回核，88dd/唯一branch回收。PM latest turn `01a0be9e-006e-7a81-862f-35d4645897f9` 自然completed/error=null并最终返回后，Supervisor原生归档回核，clean/detached f2ea回收。共享main已ff同步，c002/旧stack不动。
+
+新增1项/3点至552/1571点（35.1%）、202/534项（37.8%），继承基线估算，不是完整用户流程完成率。Zcode none：本机薄collector没有新增Dashboard/Nodes/Task provider或可选语料价值，其他Reserve未触发；公开返回自然复查为空。
+
+后续定向核catalog与实际代码，完整F06尚缺系统/Core/证书采集段。选N10-F01本机系统指标为独立前置，不打包F06或中心账本。实际读已登记3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/server.go` Status/GetStatus及CPU取样片段，采用本机系统观察，拒绝其持久缓存/EMA/公网探测及失败零值。新PM09 `01a0beac-4d56-7162-a6b3-83aaed762b70` 已实际启动于assigned 1c16，latest turn inProgress/error=null、rollout实核Astra/medium及danger-full-access/never。具体字段/单位/取样和失败表示由owning PM按Reference自主冻结，Supervisor不接管实现。
