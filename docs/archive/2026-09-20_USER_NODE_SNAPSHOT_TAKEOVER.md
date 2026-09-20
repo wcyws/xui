@@ -92,3 +92,13 @@ Supervisor唯一全局分支`codex/supervisor-node-snapshot-1377`，只改六全
 最小证明消费真实五来源及生产Node SQLite/Meta/运行状态/流量和F05安装→F07→collector；保留真实空/失败、独立成功段、同DTO/cause/耗时。当前非systemd与历史IPv6fixture限制保留，不宣称完整生产Agent、远程传输或业务ready。
 
 Zcode：none（主线必需外层不可投；相关Reserve无新增manifest ID、已验收Dashboard/Nodes/Task DTO独立语料价值、PM16brief或formatter/version触发）。自然节点fresh查公开返回，不声称后台通知。
+
+## PM09冻结与实际启动
+
+PM启动短包及本地rollout交叉核实assigned4116，actual Astra/medium、danger-full-access/never，capi own HOME/CODEX_HOME/gh/sudo；fetch source f028dc41。唯一[Function #1379](https://github.com/wcyws/xui/issues/1379)，分支`codex/pm09-n10-f06-build-node-snapshot`，冻结76151dfb已推送。
+
+`BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot`同步F01→F05各一次，五typed `SnapshotSection{Value,Duration,Err}`。F03-F05原值与exact error，F01/F02 outer Err=nil但内部Unavailable原样，不能推导ready。本片是Go调用合同，无wire编码、统一时间或identity推断。两新增产品文件，PM09 README/task与两catalog仅F06五字段，534项/原调用边不变。
+
+PM实读3x-ui2730e4d的server.go Status/GetStatus（67-142、462-676），采用具名独立组合，拒绝零值吞错、cache/history/public-IP。PM09旧F05执行状态在自己分支已修为已交付与F06 current；main副本不作为重复派遣依据。Worker创建及实际模型权限启动验收由PM负责，Supervisor不越级管理。
+
+Zcode: none（#287没有新增accepted Reference ID；#288仅本地Go外层，未形成accepted稳定Dashboard/Nodes/Task DTO或独立语料需求；#289无PM16brief；#292无formatter/version；本片为主线依赖不可投）。PM短回执与Supervisor自然节点fresh事实一致。
