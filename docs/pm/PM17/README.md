@@ -88,17 +88,15 @@
 
 ## 本轮交付
 
-本轮仅 [C10-F06 / #1327](workers/c10-f06-frozen-compilation.md)，协调 [#1325](https://github.com/wcyws/xui/issues/1325)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f06-frozen-compilation`，基线 `398d2c753fa4eb53179b84994dcfb0efdffcad2c`。沿既有 PreviewService 返回同次 Draft/Bindings/Clients/Compiled，CompilePreview 与 HTTP 合同保持；F23→F08 后继不在本片实现。
+本轮唯一 [C01-F23 / #208](workers/c01-f23-create-revision.md)，协调 [#1325](https://github.com/wcyws/xui/issues/1325)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c01-f23-typed-revision`，基线 `8378ac5c31db786f466ed17ec2780a9871a945ee`。消费整个FrozenCompilation保存typed immutable NodeRevision；ID由caller提供，F08仍后继。
 
-PM `01a0b8a5-29af-7f60-9f3b-8f8dd7a6dca9` 已核验 Astra/medium、完全访问/never、自有 capi HOME/CODEX_HOME、gh wcyws、assigned c4ee。唯一正式 Worker `01a0b8a7-4eed-7950-a323-12822d12bdc4`，assigned d4bd，rollout实测 Luna/max、完全访问/never；唯一 [PR #1328](https://github.com/wcyws/xui/pull/1328)，冻结 task `290cce9f`。Worker已自然 completed/error=null 后归档，无 Active Worker。
+PM `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3`，assigned7474，已核Astra/medium/full/never、自有capi环境。额度中断后9月20日用户“继续”恢复原任务，无产品blocker。Issue/branch/task已冻结，尚未创建Worker。PM负责独立验收、合并及收口。
 
-[PM独立验收](https://github.com/wcyws/xui/pull/1328#issuecomment-5740359557) fixed `0a55e8798918fcd681fcc5bf8b89dd1f0f293799`，drafts产品树 `34050542077524ff71963bf38b287af286fe5058`。PM在assigned c4ee独立运行 Frozen/Preview/HTTP compile 17项定向测试全部PASS，真实SQLite源值修改后仍同源、失败零整体/无写、原HTTP输出保持；命令与证据边界见task及验收评论。最终PR/merge产品树与分支/Worker回收终态见tracking最终回执。
+旧 [#209](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851) 已保全后关闭，由#208当前typed范围继承；原head/branch因旧#211依赖保留，不合并/rebase旧stack，不删除代码/六refs/证据包/c002锁。精确记录见task与tracking。
 
-本PR集成README/task/旧preview精确后继链接及授权catalog F06/F08/F23真实输入输出和后继边界；534 IDs/points/ownership/调用边不变，无workaround。跨ownership的PM07/06/10及future调用说明仍由对应owner按[#1325已采纳结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)在后继同步，本片不扩修。
+前置 [F06/#1328](workers/c10-f06-frozen-compilation.md)已MERGED `8378ac5c`，原PM/Worker已归档不恢复；[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5740376958)保留独立验证和生命周期。F19/F05及PM00生产校验装配已交付，证据仍由各task索引。旧文档专项有效复查见 [DOCUMENT_REVIEW](DOCUMENT_REVIEW.md)。
 
-前项 [F19/#1322](workers/c02-f19-validate-draft-http.md) 及 [F05/#1320](workers/c10-f05-validate-draft.md) 已交付，F19由 PM00 #1324在生产接通；旧Role不恢复。固定验收与生命周期见各task及tracking原回执。旧文档专项 #1306/#1308 的有效复查见 [DOCUMENT_REVIEW](DOCUMENT_REVIEW.md)。
-
-Zcode: none（本片是 Codex 必需 provider 与事务边界，不可投；#287 新Reference ID条件未触发，#288/#289/#292 UI/export Reserve不相关）。c002与锁、六preservation refs及证据包继续保全，旧#208/#209及后续stack不接管。
+Zcode: none（本项schema/migration与下一步必需provider不可投；#287未新增Reference ID，#288/#289/#292 UI/export不相关）。
 
 ## 完成定义
 
@@ -161,7 +159,7 @@ frozen, err := preview.CompileFrozen(ctx, nodeID)
 // 成功后 frozen.Draft / Bindings / Clients / Compiled 来自同一次读取与编译。
 ```
 
-该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。后继顺序为 C01-F23 typed revision持久化→C10-F08生成ID并保存这个整体；二者尚未实现。未来Push使用整体及同次Validation，不把独立F05/F06重读拼接。旧#208/#209不由本片接管；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
+该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。C01-F23 typed revision持久化由本轮#208实现；C10-F08生成ID并保存这个整体仍未实现。未来Push使用整体及同次Validation，不把独立F05/F06重读拼接。旧#209已保全关闭，由本轮#208重新冻结typed范围；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
 
 C10-F05 校验 service 已由 C02-F19 HTTP handler 消费，PM00 #1323 已生产装配到 BuildController/BuildRouter；Push caller 仍为后继：
 
