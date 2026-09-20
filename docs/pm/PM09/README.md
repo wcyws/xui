@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385) / [PR #1386](https://github.com/wcyws/xui/pull/1386)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。Worker final `3c238dbd`、PM fixed `26fbcccc` 已[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)：4 PASS、0 SKIP、0.665s，产品树 `99975e939345a8ba5458fc2ea67f8bed36934b5b` 一致，无固定后产品返修。唯一正式 Worker `01a0bf7e-27fd-7b52-ab64-8781cb3646ef`（assigned 41c5，实际 Luna/max、danger-full-access/never、自有环境及 sudo uid0）已自然 completed/error=null 并归档回核，无活动 Worker 或待返修。产品已合并 `1be5af57505f8386102abbde511ce5859f3932cf`，精确资源回收最终事实见 #805 最终包；本 PM 不派下一 Function，向 Supervisor 返回后自然结束，本轮按用户最新要求手动交接。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390)，协调 #1387；包含 N02-F08 唯一必要的 data 版本补充，不重复 F08 点数。PM `01a0bfa4-3987-7552-af4e-bf296656aa75`，assigned ef3f，actual gpt-6-astra/medium、danger-full-access/never、capi 自有环境/gh/sudo；fresh 基线 `bf1ca3e0`，唯一分支 `codex/pm09-c22-f03-parse-node-snapshot`。正式 Worker 启动待核验。完整 response raw→原五段 typed NodeObservation；仅解析，不改三字段 readiness，生产 polling/store/Agent 独立。本轮自动持续授权替换上轮手动停止状态，不恢复旧 Role。
+
+[N02-F08](workers/n02-f08-handle-snapshot.md) 原 #1385/#1386 已合并 `1be5af57505f8386102abbde511ce5859f3932cf`；[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)及[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750914656)保存原五段 wire、4 PASS/0 SKIP、自然归档及资源回收。旧 PR 未提供 data.schema_version；版本补充只属于本次 #1390。
 
 [N10-F07](workers/n10-f07-get-node-snapshot.md) 已沿 #1381/#1382 交付，merge `551861995ac6c567de2a8295e76992124452b1ef`；[独立验收](https://github.com/wcyws/xui/pull/1382#issuecomment-5750760469)证明真实五源服务，2 PASS、0 SKIP。原 PM/Worker 自然完成归档、50c4/a2f0 与唯一分支已回收；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750773385)保留 fixed/final/merge、额度恢复及自然生命周期，不恢复旧 Role。
 
@@ -226,6 +228,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md)
 - [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md)
 - [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md)
 - [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md)
