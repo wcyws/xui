@@ -16,6 +16,8 @@
 
 PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 已按2026-09-20用户“继续”恢复同一 C01-F23 任务，assigned7474，Astra/medium/完全访问/never；不是新建替代PM。[Issue #208](https://github.com/wcyws/xui/issues/208)已重冻，[替代PR #1329](https://github.com/wcyws/xui/pull/1329)进行中。旧#209已按[继承与保全记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并，原head/branch、六refs及旧stack保持。本项仅保存caller提供的revision_id与固定整体，ID生成仍留C10-F08；不实现策略、Bundle或Push。Reviewer其余跨PM建议由后继owner在相关实现时处理。
 
+本 Supervisor 因跨日上下文和多轮 Role 协调开始增加范围混淆风险，已停止新增调度；当前 PM17 C01-F23 继续自然完成本项。收到最终包后再核验、收口全局文档并提供手动接续材料，不中断PM、不自动创建继任；后继恢复时不把此轮收尾当永久停止要求。
+
 ## 2026-09-14 文档修复结果
 
 第二轮限定范围的文档内容修订与复核已完成，证据集中在 [#1303](https://github.com/wcyws/xui/issues/1303) / [#1304](https://github.com/wcyws/xui/pull/1304)。该批合并、main同步及Role/分支回收的终态以#1303最终回执为证据，不从历史状态恢复任务。该文档专项没有产品开发或产品测试；本轮产品推进见上节。
