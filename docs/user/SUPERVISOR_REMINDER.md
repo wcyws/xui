@@ -4,13 +4,15 @@
 
 ## 当前接管
 
-2026-09-20 默认自动交接已生效；本Supervisor在assigned e58f完成fresh接管，Astra/medium、完全访问/never、capi自有环境及GitHub认证，基线HEAD/main/origin/main=`d1aad9a8`、clean。前任`01a0bdd4-dfcc-7e60-b321-9a16216fa0c5`已确认自然completed/error=null、无活动工作并原生归档；[完整原文与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#默认自动方式下的后继接管)。本轮协调[#1338](https://github.com/wcyws/xui/issues/1338)，继续主线，不因接管再次交接。
+2026-09-20 默认自动交接继续生效；本Supervisor在assigned f3e1完成fresh接管，实际Astra/medium、完全访问/never、capi自有环境及GitHub认证，fetch后HEAD/main/origin/main=`b8b500ae`、clean。前任`01a0be06-8624-7822-9cdb-f0f3f0cc2cf8`已确认自然completed/error=null、无活动工作后原生归档，并回核。[完整委派与接管事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#策略存储后的自动接续)。本轮协调[#1342](https://github.com/wcyws/xui/issues/1342)，继续主线。
 
-F06/#1328、F23/#1329、F08/#1333及纯Bundle F09/#1335均已交付，前轮Role全部完成归档。本轮PM10节点A的NodeID/QuotaBytes/Mode独立存储与生产migration2010由[#1341](https://github.com/wcyws/xui/pull/1341)合并`04156b96`，#1340已关闭；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)已核。Worker/PM均自然完成后归档，f016/6c5c及唯一任务分支已回收。无待返回Role。
+F06/#1328、F23/#1329、F08/#1333及纯Bundle F09/#1335均已交付，前轮Role全部完成归档。PM10节点A的NodeID/QuotaBytes/Mode独立存储与生产migration2010由[#1341](https://github.com/wcyws/xui/pull/1341)合并`04156b96`，#1340已关闭；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)已核。Worker/PM均自然完成后归档，f016/6c5c及唯一任务分支已回收。该片Role均已结束，不恢复旧任务。
 
-三模式、A独立/B跨节点、策略独立于Draft/revision及离线语义已决。C23-F01仍缺reset表示/执行和完整setter/下发；0仅作为存储值，不定义执行语义。四字段collection policy和绑定视图不是完整资格。下一片fresh选择PM10 B策略/资格来源或Node策略剩余最小前置；不重复2010迁移接入、不先开整条Push。实现覆盖保持539/1571点、198/534项，部分前置不增加完整Function数。
+本轮C23-F03全局用户B策略持久化由[#1345](https://github.com/wcyws/xui/pull/1345)合并`427a893d`，#1343关闭；真实Put/Get与生产2011保存额度/启用/可空到期。[独立验收](https://github.com/wcyws/xui/pull/1345#issuecomment-5749019487)的2项SQLite、8项app迁移（含2子例）通过，Supervisor核fixed464ff1dd/final67a20f44/merge六产品文件一致。A/B均无业务service/runtime caller，0和nil到期不定义资格，reset/完整setter/下发仍未完成；部分前置不增加539/1571点、198/534项完成数。
 
-本轮上下文积累多轮状态，已停止新调度并等待唯一PM自然收口；沿[#1339](https://github.com/wcyws/xui/pull/1339)持久化后按默认规则自动创建继任并核验启动，继续主线。旧任务启动确认后自然结束，归档由继任fresh确认后执行；不要求用户复制提示或再说开始。
+[只读Reviewer](https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624)推荐唯一下一片PM10 N05-F01单次真实采集，先闭合Stats/持久身份maps/既有counter源；不先开账本/资格、polling或Push/Apply。Reviewer自然完成后已归档，clean ea16回收。PM10已修README单次入口表述；PM09旧#1303禁开发措辞交[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)由owner自然整理，不作为当前禁令。
+
+本轮接管、工具发布故障及多轮PM/Reviewer通信已积累上下文，已停止新调度；唯一PM[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749064953)已返回，自然completed/error=null后归档，clean 9927及PM管理的7d36/唯一产品分支已回收；无待返回Role。沿[#1344](https://github.com/wcyws/xui/pull/1344)持久化并自动创建/核验继任。旧任务在新任务实际启动后自然结束，继任fresh确认后归档；不用用户复制提示或再说开始。
 
 c002曾缺失后恢复；本次目录/锁/HEAD与tracked clean已核，六refs、旧分支和stack证据包继续保全，禁止广泛prune，不能声称目录始终存在。
 
