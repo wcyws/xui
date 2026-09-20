@@ -1,0 +1,93 @@
+//go:build linux
+
+// Package telemetry contains Node snapshot IPC command handlers.
+package telemetry
+
+import (
+	"context"
+	"encoding/json"
+
+	"github.com/wcyws/xui/internal/contracts/command"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/node/cert"
+	"github.com/wcyws/xui/internal/node/metrics"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+)
+
+const (
+	// CommandSnapshot is the registered name for the Node snapshot command.
+	CommandSnapshot = "snapshot"
+	// EventCommandSnapshot identifies the Node snapshot command in diagnostics.
+	EventCommandSnapshot = "CMD_SNAPSHOT"
+	// CodeSnapshotRequestInvalid identifies a snapshot request that cannot be decoded.
+	CodeSnapshotRequestInvalid derrors.Code = "node.ipc_snapshot_request_invalid"
+
+	snapshotHandlerOperation = "ipc.HandleSnapshot"
+)
+
+// NodeSnapshotProvider is the read-only N10-F07 service consumed by the
+// snapshot command handler.
+type NodeSnapshotProvider interface {
+	GetNodeSnapshot(context.Context) metrics.NodeSnapshot
+}
+
+// snapshotSection is the wire view of one typed Node snapshot section. The
+// source value remains typed while the source error becomes readable JSON.
+type snapshotSection[T any] struct {
+	Value      T       `json:"value"`
+	DurationNS int64   `json:"duration_ns"`
+	Error      *string `json:"error"`
+}
+
+type snapshotResponse struct {
+	System        snapshotSection[metrics.SystemMetrics]                       `json:"system"`
+	Xray          snapshotSection[metrics.XrayMetrics]                         `json:"xray"`
+	RunningConfig snapshotSection[*stateslots.RunningConfigState]              `json:"running_config"`
+	Traffic       snapshotSection[trafficcontract.TrafficContributionSnapshot] `json:"traffic"`
+	Certificates  snapshotSection[[]cert.CertificateSnapshot]                  `json:"certificates"`
+}
+
+// NewSnapshotHandler adapts the caller-owned Node snapshot service to the
+// shared unary command handler contract. Request framing and version
+// validation remain owned by the common command dispatcher.
+func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
+	return func(ctx context.Context, payload []byte) ([]byte, error) {
+		var request command.CommandRequest
+		if err := json.Unmarshal(payload, &request); err != nil {
+			return nil, derrors.New(CodeSnapshotRequestInvalid, "snapshot request is invalid").
+				WithOp(snapshotHandlerOperation).
+				WithContext("event", EventCommandSnapshot).
+				WithWrap(err)
+		}
+
+		snapshot := provider.GetNodeSnapshot(ctx)
+		response, err := json.Marshal(snapshotResponse{
+			System:        wireSnapshotSection(snapshot.System),
+			Xray:          wireSnapshotSection(snapshot.Xray),
+			RunningConfig: wireSnapshotSection(snapshot.RunningConfig),
+			Traffic:       wireSnapshotSection(snapshot.Traffic),
+			Certificates:  wireSnapshotSection(snapshot.Certificates),
+		})
+		if err != nil {
+			return nil, err
+		}
+		return response, nil
+	}
+}
+
+func wireSnapshotSection[T any](section metrics.SnapshotSection[T]) snapshotSection[T] {
+	return snapshotSection[T]{
+		Value:      section.Value,
+		DurationNS: section.Duration.Nanoseconds(),
+		Error:      snapshotErrorText(section.Err),
+	}
+}
+
+func snapshotErrorText(err error) *string {
+	if err == nil {
+		return nil
+	}
+	message := err.Error()
+	return &message
+}
