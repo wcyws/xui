@@ -4,15 +4,17 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bf0d-9250-7f11-9429-96f8ab6f6a81` 在 App assigned2997 fresh接管，实际Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。fetch后HEAD/main/origin/main同为47d87c3b。完整原文与证据见[证书快照接管专题](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1371](https://github.com/wcyws/xui/issues/1371)。
+2026-09-20 本任 `01a0bf0d-9250-7f11-9429-96f8ab6f6a81` 在 App assigned2997 fresh接管，实际Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。fetch后HEAD/main/origin/main同为47d87c3b。完整原文与证据见[证书快照接管专题](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1371](https://github.com/wcyws/xui/issues/1371)/[#1372](https://github.com/wcyws/xui/pull/1372)。
 
 先报告接管，再确认前任01a0bef3 latest01a0bef3-1ccf-7ad2-b246-ffeda954ec05自然completed/error=null且无活动工作，原生归档并列表回核；clean/detached e1dd定向回收。c002及锁、六preservation refs、旧stack/bundle继续保全；没有广泛prune或重做全字节校验。
 
-PM12正式任务 `01a0bf0f-4c9a-74d2-8a29-72f6cdf8b004` 已在assigned a047实际启动，Astra/medium、danger-full-access/never；负责N09-F07读取真实F05生产的同库Meta与指定PEM，域名/到期取DNSNames/NotAfter及最近持久install结果。PM12永久拥有cert类型，并是本片唯一catalog集成者：两合同载体只同步F07签名/input/output/state/error，保持原Get边及534项。具体Go合同由PM实读Reference/provider后自主冻结；无新repository/migration/shared或PM09实现。PM12 README旧“只有restart leaf”由其自然intake修正。
+PM12 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已合并3b74fa3f，#1373 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)与[独立验收](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)完整。一次同库Meta及关联PEM/fullchain读取返回PM12的CertificateSnapshot列表，域名/到期取当前leaf，LastResult保留最近持久事实；无记录非nil空，真实失败nil+typed cause，无部分成功。七文件、534项、原调用关系不变，PM12旧restart-only措辞已修。PM与Worker均自然收口，PM已归档回核、clean/detached a047回收；共享main已ff同步。Supervisor只核高层/树/公开证据，未重跑产品终验。
 
-N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已合并9904ca47，[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)与[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)齐全，不恢复旧Role或重做安装。后继PM09 N10-F05直接消费同DTO/error，再后续N10-F06外层，分别推进。缺记录与真实文件/DB失败区分；旧安装成功不证明当前可读、签发/续签/Core加载或ready。Supervisor保持轻量，只核高层证据和生命周期，不实施或终验产品。
+正式PM09 `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 已在assigned efbb启动N10-F05证书遥测consumer，直接一次委托PM12同DTO/error；PM09是该片两catalog中F05签名/input/output/state/error唯一集成owner。产品仅metrics/certificate_snapshot.go及test、PM09 README/task；不改PM12或其他合同/shared/依赖，完整N10-F06外层/IPC/SSH/polling/Agent仍独立。PM09自然intake修正README旧F02当前状态及“证书producer尚缺”，保留真实能力/限制；实现和验收由PM负责。
 
 ## 当前产品推进
+
+N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已交付真实证书读侧：[验收](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)六项PASS0.099s、一个独立overlayPASS0.017s无SKIP，真实F05→生产Node migration/Meta→F07。证实新PEM与旧持久LastResult分离、私钥删除不影响读取、query_only只读、reopen、文件缺失及具体SQLite cause。无CA/DNS/生产安装或完整ACME/Core ready证明；DB/文件非原子。fixed/final/merge cert树同为9652a67b，final/merge整树dff1c228。[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)保存API、七文件与自然生命周期；后继PM09同类型消费正在推进。
 
 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已交付：真实候选fullchain/配对私钥/预期域名验证，固定目标文件安装、受保护旧文件备份和同库cert.installations生产。PM12拥有profile路径关联与最近持久install stage/outcome/time，其他profile保留；成功仅表示文件和相应记录成功。文件对/SQLite非跨介质原子，持久失败保真实cause与恢复上下文，旧JSON不冒称本次结果；caller负责串行调用、备份生命周期和外层恢复。无签发/续签/重载/限制ready或生产Agent接入。三新产品文件、三PM文档及四catalog共10文件；F05新增Get边与F04反向caller、已有acme.sh Reference项已同步。
 
@@ -68,12 +70,13 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 | 累计贡献遥测collector | PM09 N10-F04[#1359](https://github.com/wcyws/xui/pull/1359)：同一共享DTO/error只读委托，真实SQLite验收通过，外层和传输待接 |
 | 本机系统指标 | PM09 N10-F01[#1361](https://github.com/wcyws/xui/pull/1361)：真实Linux八段单次观察、分段unavailable，系统网卡累计不代表Core流量或用户B账本；完整外层/传输待接 |
 | Core本机运行指标 | PM09 N10-F02[#1366](https://github.com/wcyws/xui/pull/1366)：真实PID/RSS/版本/所属监听与自动重启观察，分段失败；不证明部署ready，systemd成功及IPv6证据限制见上方 |
+| 证书真实内容读取 | PM12 N09-F07[#1374](https://github.com/wcyws/xui/pull/1374)：同库索引与当前PEM域名/到期、最近持久结果，空与真实失败区分；遥测consumer在途 |
 | 证书真实文件安装 | PM12 N09-F05[#1370](https://github.com/wcyws/xui/pull/1370)：验证候选、固定目标安装、恢复材料及同库安装记录；读取/遥测/签发/重载与生产caller仍独立 |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-2026-09-20 实现覆盖估算为 **561/1571功能点（35.7%）**，对应 **205/534个Function（38.4%）**。沿[固定基线](PROGRESS_2026-09-13.md)181项/479点，后续已交付净增24项/82点；前轮[#1363](https://github.com/wcyws/xui/issues/1363)累计558点/204项，本轮[#1367](https://github.com/wcyws/xui/issues/1367)完整N09-F05再增1项/3点。catalog分母未变；既有能力装配/补强、文档及C23-F01/F03部分存储前置不重复计数。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不是完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
+2026-09-20 实现覆盖估算为 **564/1571功能点（35.9%）**，对应 **206/534个Function（38.6%）**。沿[固定基线](PROGRESS_2026-09-13.md)181项/479点，后续净增25项/85点；前轮#1367累计561点/205项，本轮#1371完整N09-F07再增1项/3点。catalog分母未变；既有能力补强、文档及部分策略存储前置不重复计数。这是继承基线的实现覆盖估算，未重做全仓验收，不是用户流程完成率；完整策略、Push/Apply与回报、流量账本及UI仍未闭环。
 
 ## 尚未闭合的主链
 

@@ -99,3 +99,15 @@ PM启动短包确认assigned a047，rollout实核Astra/medium、danger-full-acce
 调度前fresh核35个Open PR及远端heads：只有公开协议docs-mirror和三个明确保全的PM17旧分支没有Open PR，保留；其余head有对应Open PR，不当孤儿。旧本地分支/工作区不做广泛回收。
 
 PM12已冻结唯一[Function #1373](https://github.com/wcyws/xui/issues/1373)，分支`codex/pm12-n09-f07-certificate-snapshot`、冻结d383428e；其短包确认唯一Worker已实际启动于898b，真实Luna/max、完全访问/never，由PM管理。合同为同库一次Meta读取、明确PEM/fullchain解析、按profile排序的同一CertificateSnapshot列表；无记录为空列表，Meta/decode/file/parse失败nil+typed cause。具体实现和终验仍交PM。Zcode四Reserve的none回执与本任fresh事实一致，无需用户产品裁决。
+
+## N09-F07交付与自然收口
+
+PM12 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已合并3b74fa3f，#1373 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)与[独立验收](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)完整。一次同库Meta及关联PEM/fullchain读取返回PM12的CertificateSnapshot列表，域名/到期取当前leaf，LastResult保留最近持久事实；无记录非nil空，真实失败nil+typed cause，无部分成功。七文件、534项、原调用关系不变，PM12旧restart-only措辞已修。PM与Worker均自然收口，PM已归档回核、clean/detached a047回收；共享main已ff同步。Supervisor只核高层/树/公开证据，未重跑产品终验。
+
+正式PM09 `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 已在assigned efbb启动N10-F05证书遥测consumer，直接一次委托PM12同DTO/error；PM09是该片两catalog中F05签名/input/output/state/error唯一集成owner。产品仅metrics/certificate_snapshot.go及test、PM09 README/task；不改PM12或其他合同/shared/依赖，完整N10-F06外层/IPC/SSH/polling/Agent仍独立。PM09自然intake修正README旧F02当前状态及“证书producer尚缺”，保留真实能力/限制；实现和验收由PM负责。
+
+fixed产品6ac18feaeac5ec298a8d15235e4c13d54008f533；Worker final9071e3deadf3bf231f09cda13339984655544d92；final f5eb37642ac21b7b5affc24e06ad3f4629557821；merge3b74fa3f121a4db971761783cbc1a8c06fd3ff6f。cert树9652a67b0de3e66c435bff2aecb570bc65823ea3一致，final/merge整树dff1c228086bacf03aadff6eb2ef496ea3aa89d8一致。PM独立六项PASS0.099s、一overlayPASS0.017s，无SKIP；真实F05安装产生来源、拒写后的当前PEM与旧结果区分、只读/reopen、文件和SQLite cause，完整复现源码见公开验收。无CA/DNS/生产安装或完整ACME/Core ready证明。
+
+PM latest01a0bf0f-4e89-7202-b341-d9c3351c0835自然completed/error=null且最终包完整后归档并archived list回核；a047 clean/detached回收。Worker由PM自然归档回核，898b及唯一产品分支/精确tracking ref回收。GitHub REST合并502/in-progress且fresh确认未合并后，PM用正常双父Git merge与非force push main，GitHub确认同SHA MERGED；Supervisor未执行产品merge。共享main由Supervisor正常ff同步。
+
+本片+1项/3点，继承覆盖564/1571点、206/534项；不是端到端完成率。Zcode fresh none：主线依赖不可投，四Reserve无新Reference ID/UI DTO独立语料/brief/formatter触发。
