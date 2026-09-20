@@ -4,18 +4,17 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bf78-c85a-7ab1-9c81-0db20028f4e6` 在 App assigned1981 fresh自动接管；实际 Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME/gh/sudo已核。fetch后HEAD/main/origin/main为0bba274cc27d67143c2483ca75aaee1814b181a9。唯一全局链[#1383](https://github.com/wcyws/xui/issues/1383)/[#1384](https://github.com/wcyws/xui/pull/1384)，完整委派与证据见[本次接管记录](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)。
+2026-09-20～21 本任 `01a0bf78-c85a-7ab1-9c81-0db20028f4e6` 在App assigned1981 fresh接管，actual Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME/gh/sudo已核。初始fetch HEAD/main/origin/main为0bba274c；唯一全局链[#1383](https://github.com/wcyws/xui/issues/1383)/[#1384](https://github.com/wcyws/xui/pull/1384)。完整委派、用户最新裁决与本轮证据见[快照IPC接管记录](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)。
 
-完整读取#1377最终回执、临时交接与前轮archive全文；fresh确认#1378/#1380/#1382已MERGED。先报告接管，再确认前任01a0bf33 latest01a0bf70-e5a4-7d42-9cc5-0c83ec7ca07d自然completed/error=null且无活动工作后原生归档及列表回核；clean/detached d614定向回收。c002目录/锁/HEAD9dbd7b90及tracked clean、六preservation refs、旧PM17分支和bundle存在保持，未重做完整字节校验，不广泛prune。
+先报告接管，再确认前任01a0bf33 latest01a0bf70-e5a4-7d42-9cc5-0c83ec7ca07d自然completed/error=null且无活动工作后归档回核，clean/detached d614定向回收。c002目录/锁/HEAD9dbd7b90及tracked clean、六preservation refs和bundle保持，旧PM17分支未动，不广泛prune。
 
-正式PM09 `01a0bf7b-b1fb-7212-9a20-2e676d375262` 已在App assigned ef80实际启动唯一N02-F08快照命令JSON出口，actual Astra/medium、danger-full-access/never已核。唯一[Function #1385](https://github.com/wcyws/xui/issues/1385)/[PR #1386](https://github.com/wcyws/xui/pull/1386)，setup45447a84；PM已核Worker在assigned41c5实际Luna/max启动。PM实读固定3x-ui状态handler及真实接口，已冻结snapshot命令、五段原value/整数纳秒duration_ns/可空错误文本，消费F07并经现有command.Handler/registry返回。PM唯一集成两catalog仅F08五类字段，原534项/points/owner/调用边不变；不重复F06/F07，不恢复已交付Role。Supervisor仅协调高层和生命周期，不管理Worker或产品终验/merge。
+本轮PM09 N02-F08 [#1385](https://github.com/wcyws/xui/issues/1385)/[#1386](https://github.com/wcyws/xui/pull/1386)已交付，merge1be5af57；[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)4 PASS/0 SKIP/0.665s，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750914656)完整。五段原value/纳秒duration_ns/可空错误文本经真实F07和command入口输出，正常空、Unavailable、真实cause与独立成功保留，ok非ready。Supervisor未做产品终验或产品merge。
 
-分段error不能默认JSON成空对象，不能提升顶层失败而丢独立成功段；原五Value DTO、内部Unavailable、正常空/真实失败与耗时保留。旧累计与解绑client/逐行时间保留；当前PEM与最近持久安装结果分离，不推导ready/统一时间/原子性。Controller三字段readiness不覆写。生产Agent注册/composition、CLI/SSH/polling/parser/中心存储、完整ACME/限制及B账本独立推进。
+PM09 01a0bf7b latest01a0bf7b-b449-78f0-9147-a3d79cafc01e自然completed/error=null，完整包后已归档回核、clean/detached ef80回收。Worker41c5及唯一产品branch/tracking ref由PM自然收口。PM自己完成的README-only763c64e5由全局#1384承接03c84f7b，唯一精确文档集成例外；不改旧task或产品。只读Reviewer01a0bf84 latest01a0bf84-0a14-7092-b069-1d4232b5fb8e也自然completed/error=null、归档回核，clean/detached0530回收。无待返回、待验收、返修或恢复Role。
 
+[定向Review](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)推荐后继PM01 / N01-F01现有snapshot CLI转发子片，保留完整CommandResponse NDJSON，不计整项5点或完整Agent完成。实际Reference、建议路径、scheduler/config writer/parser版本与DTO缺口，以及PM09旧task/PM03旧README文档残留的自然owner交接见评论。生产注册、CLI/SSH/polling/parser/中心存储、完整ACME/限制及B账本仍独立；不覆写中心三字段readiness、不推导ready或统一原子时间。
 
-只读Reviewer01a0bf84已[公开完成](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)依赖判断并自然completed/error=null，原生归档回核、clean/detached0530回收。推荐后继PM01 N01-F01的snapshot CLI转发子片，不计完整Agent或整项5点；生产scheduler/config writer及中心parser版本/DTO仍独立。Reference、建议allowlist与owner文档残留见评论。本轮不派后续实现，仍等PM09最终返回。
-
-用户最新要求“本轮完成我手动交接”：本轮停止新增调度，等待已派PM09和只读Reviewer自然最终返回后fresh持久化并完成#1383/#1384，提供完整可复制提示词；不创建继任Supervisor，本任保持可见，不催停当前Role。[原文](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md#本轮手动交接裁决)。
+用户最新要求“本轮完成我手动交接”：本轮已停止新增调度，全部已派Role自然最终返回后完成本轮持久化与唯一全局链，提供完整可复制提示词。不创建继任Supervisor，本任保持可见，等待用户手动接续；新Supervisor按fresh事实接管，不继承本轮停止新调度。[原文](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md#本轮手动交接裁决)。
 
 ## 已交付文档结果
 

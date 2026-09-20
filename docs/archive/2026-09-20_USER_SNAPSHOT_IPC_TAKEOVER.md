@@ -128,3 +128,21 @@ Reviewer01a0bf84 latest01a0bf84-0a14-7092-b069-1d4232b5fb8e自然completed/error
 ## PM09文档收口集成
 
 产品#1386已正常合并1be5af57505f8386102abbde511ce5859f3932cf，#1385 CLOSED。PM在合并后确认README仍误列“Node snapshot wire”待办，自己在assigned ef80完成README-only提交763c64e5ab0bd5683ca69e1d052921e972eb3811，parent为产品merge；仅三行改为merged/wire已交付并保留生产注册、CLI/SSH、events、Agent及parser缺口。Supervisor沿既有#1384定向承接为03c84f7b，保留PM作者，无新branch/PR、不改旧task。此为六全局文档之外唯一精确PM-owned文档集成例外，仅docs/pm/PM09/README.md；产品代码与验收不变，PM09继续负责内容正确性。
+
+## N02-F08交付证据
+
+[产品#1386](https://github.com/wcyws/xui/pull/1386)已正常合并1be5af57505f8386102abbde511ce5859f3932cf，#1385 CLOSED。[PM最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750914656)和[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)完整。Worker fixed/final3c238dbd7970fa6be6d8a771c699f356f5ecef5e，PM fixed26fbcccc5c2c9c9138295a8bd0f7bcdd8f091207，final83c811e99691aa1695d5fbfec02890e17c107db2；四telemetry树99975e939345a8ba5458fc2ea67f8bed36934b5b一致，final/merge整树38529f4d79e2647d6fc1860831e416931d6cc615一致。Supervisor只核高层/公开证据/树及实际入口调用，没有产品终验或产品merge。
+
+`NewSnapshotHandler(NodeSnapshotProvider) command.Handler`消费真实F07一次，snapshot命令沿command.xui/v1信封。五段system/xray/running_config/traffic/certificates均含原value、int64纳秒duration_ns、null或exact Error()文本；内部Unavailable保留，分段失败仍保data与独立成功，ok只表示JSON输出而非ready。没有新shared类型、collector修改或业务删除。
+
+PM在assigned ef80独立 `/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/node/ipc/telemetry`：4 PASS、0 SKIP、0.665s。真实同库Node migration/Meta node.id、running service/collector、CounterRepo累计出口、真实本地PEM/key安装→证书reader/collector→F07→handler→现有registry.HandleCommand/net.Pipe。正常空/填充/缺PEM/真实SQLite错误及独立成功在JSON中保留；原证书安装时间、旧/解绑累计/逐行时间、query_only/readback，另ctx/once/精确duration/可空error与编码失败证明。早期错误类型引用在固定实现前由原Worker修正，固定后无产品返修。仅六路径，两catalog仅F08五类字段、534项/points/owner/调用边不变；46本地链接、gofmt/diff通过。
+
+Worker01a0bf7e latest01a0bf7e-2a68-74f2-8b8f-b9cb62d7a9a2自然completed/error=null后由PM归档回核、clean/detached41c5及唯一产品branch/tracking ref回收。PM latest01a0bf7b-b449-78f0-9147-a3d79cafc01e自然completed/error=null且完整最终包后已原生归档回核，clean/detached ef80定向回收；共享main已由PM正常ff至1be5af57。README-only763c64e5→03c84f7b由全局#1384回main，不形成产品债或另一个PR。
+
+本片只证明本机Go服务→JSON handler→现command入口，生产注册/CLI/SSH/polling/parser/中心存储/完整Agent仍独立；不宣称实际systemd/CA/full ACME/Core-loaded。五源/当前PEM与持久LastResult非原子；PM10账本/资格/完整策略不被覆盖。Zcode none：本片主线必需，#287无新manifest，#288无独立Dashboard/Nodes/Task语料需求，#289无brief，#292无formatter；fresh公开返回空。
+
+实现覆盖继承基线后为575/1571点（36.6%）、210/534项（39.3%），本片净增1项/3点；不是端到端完成率。CLI子片尚未实施，不计整项N01-F01。
+
+## 本轮最终自然收口与手动接续
+
+2026-09-21（Asia/Shanghai）全部已派PM09/Reviewer自然最终返回，均completed/error=null并归档回核；其工作区ef80/0530及PM管理的Worker41c5已定向回收。没有待返回、待验收、返修或需恢复Role；不恢复旧任务、不派CLI实现。本任保持可见，不创建继任，按用户明确要求给完整手动提示词。全局#1383/#1384交付六全局文档及PM-authored README唯一精确集成，最终SHA/merge和资源回收回执留#1383。
