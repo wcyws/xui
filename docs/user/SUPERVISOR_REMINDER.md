@@ -6,7 +6,7 @@
 
 2026-09-20 用户要求“自动交接吧”，本轮协调 [#1330](https://github.com/wcyws/xui/issues/1330)。新 Supervisor 在实际 assigned cwd 完成唯一启动链与fresh核验：Astra/medium、完全访问/never、自有环境及GitHub认证；接管基线HEAD=main=origin/main=`ee08b0f3`、工作树干净。前任最新turn自然completed/error=null且无活动工作，接管确认后已归档；[原文及事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。旧手动接续/停止调度状态已被本次授权替代，不自动创建第三个Supervisor。
 
-F06/#1328、F23/#1329与全局#1326均已合并，原角色已收口，不恢复。fresh排重确认C10-F08尚未实现且无同项Issue/PR/活动角色；其FrozenCompilation与typed append-only provider已具备，正式PM17接续该最小服务，任务启动及生命周期见#1330。只生成ID并保存同次整体，不扩展到GetRevision、完整Push或节点applied。
+F06/#1328、F23/#1329与全局#1326均已合并，原角色已收口，不恢复。fresh排重确认C10-F08尚未实现且无同项Issue/PR/活动角色；其FrozenCompilation与typed append-only provider已具备，正式PM17沿[#1332](https://github.com/wcyws/xui/issues/1332)接续该最小服务，Worker已由PM启动，任务生命周期见#1330。只生成ID并保存同次整体，不扩展到GetRevision、完整Push或节点applied。
 
 c002曾在前任最终核验时发现目录缺失，已从校验归档恢复；本轮目录/锁/HEAD及tracked clean已核对。六个preservation refs、旧分支与stack证据包继续保留，禁止广泛prune；不声称目录始终存在。
 

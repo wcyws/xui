@@ -16,7 +16,7 @@
 
 PM17 C01-F23 已沿原任务恢复并交付：[#1329](https://github.com/wcyws/xui/pull/1329) 合并 `2c6d6718`，#208 CLOSED。新增 typed NodeRevision 与真实SQLite append-only CreateRevision，保存显式revision_id和完整Frozen，不重读/编译/推进applied，重复ID不覆盖。migration2009由既有app动态组合；获批的单一app测试文件只同步版本期望。[26项独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239)与[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748498792)已核验，四处产品树与固定验收9146737b一致。PM/Worker均自然completed/error=null并归档，7474/297c干净目录与新任务分支已回收。旧#209按[继承记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并；原head/branch、六refs/旧stack保留，后四级不自动接管。
 
-当前按fresh排重与直接依赖核对接续PM17 C10-F08：消费已交付的完整Frozen，生成revision ID并调用F23。新正式PM17 `01a0bdd6-e400-72c1-952c-4e5ebf410f2b` 已实际启动，Astra/medium、完全访问/never已核；具体生命周期由#1330记录，不恢复F06/F23或其他完成角色。当前源码仍只有repository CreateRevision，服务尚未交付；GetRevision、PM10策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继。
+当前按fresh排重与直接依赖核对接续PM17 C10-F08：消费已交付的完整Frozen，生成revision ID并调用F23。新正式PM17 `01a0bdd6-e400-72c1-952c-4e5ebf410f2b` 已实际启动，Astra/medium、完全访问/never已核；唯一Function [#1332](https://github.com/wcyws/xui/issues/1332)，由PM管理正式Worker及验收/合并；具体生命周期由#1330记录，不恢复F06/F23或其他完成角色。当前源码仍只有repository CreateRevision，服务尚未交付；GetRevision、PM10策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继。
 
 ## 2026-09-14 文档修复结果
 
