@@ -12,7 +12,7 @@ N05-F07 #1355已交付；其同一DTO已由PM09 N10-F04 [#1359](https://github.c
 
 下一片选择无未交付provider前置的PM09 N10-F01本机系统指标，新正式PM09 `01a0beac-4d56-7162-a6b3-83aaed762b70` 已实际启动于assigned 1c16，rollout实核Astra/medium、danger-full-access/never，latest turn正常进行。只读CPU/load/memory/swap/disk/network/uptime/kernel，失败段明确unavailable；字段与取样技术由PM实际Reference后自主冻结。外层Snapshot/IPC/SSH/polling、中心账本/资格仍分别推进，不打包。产品/领域文档和N10-F01两catalog input/output/state由PM09唯一落盘；六份全局文档仍沿#1358由Supervisor维护。
 
-接管及普通Function收口不是停点；当前无新冻结或交接要求。Supervisor保持轻量，不实现、终验、返修或合并产品。c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
+本任完成接管、F04收口及F01派遣后，上下文已较长，停止新增Function调度；只等待已派N10-F01 PM自然最终返回，再核验、持久化并自动交接。该冻结仅约束本任，不中断PM/Worker，也不成为继任禁令。Supervisor保持轻量，不实现、终验、返修或合并产品；c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
 
 ## 当前产品推进
 

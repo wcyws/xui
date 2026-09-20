@@ -58,3 +58,9 @@ PM09 N10-F04 [#1357](https://github.com/wcyws/xui/issues/1357) CLOSED、[#1359](
 新增1项/3点至552/1571点（35.1%）、202/534项（37.8%），继承基线估算，不是完整用户流程完成率。Zcode none：本机薄collector没有新增Dashboard/Nodes/Task provider或可选语料价值，其他Reserve未触发；公开返回自然复查为空。
 
 后续定向核catalog与实际代码，完整F06尚缺系统/Core/证书采集段。选N10-F01本机系统指标为独立前置，不打包F06或中心账本。实际读已登记3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/server.go` Status/GetStatus及CPU取样片段，采用本机系统观察，拒绝其持久缓存/EMA/公网探测及失败零值。新PM09 `01a0beac-4d56-7162-a6b3-83aaed762b70` 已实际启动于assigned 1c16，latest turn inProgress/error=null、rollout实核Astra/medium及danger-full-access/never。具体字段/单位/取样和失败表示由owning PM按Reference自主冻结，Supervisor不接管实现。
+
+## 上下文收口边界
+
+本任已完成接管、N10-F04完整收口并启动新的N10-F01 PM。接管资料和两轮协调累积后，停止新增Function调度，仅保持高层监控，等待已派PM自然最终返回；之后fresh核验、持久化并按默认规则自动创建及核验继任实际启动。不催促/中断PM或Worker，不将本任冻结延伸为继任禁令。
+
+N10-F01 PM已返回完整fresh gate：自有环境、gh/sudo与模型权限通过，唯一[#1360](https://github.com/wcyws/xui/issues/1360)、branch `codex/pm09-n10-f01-collect-system-metrics-1360`，task基线提交`9a6a5038`。PM实际读固定3x-ui及gopsutil/v4 v4.26.8 (`7d254a02800683e5a322b09e1843d3399f66f307`)源码，自主冻结CPU调用内100ms、memory/root disk/逐网卡累计、Sysinfo load/swap/uptime和Uname kernel；八段nullable+unavailable，失败互不短路。不增加缓存/后台/公网探测或外层/流量/readiness功能；必要依赖仅本片新增。

@@ -10,13 +10,13 @@ N05-F01采集[#1349](https://github.com/wcyws/xui/pull/1349)、N03-F13列表[#13
 
 PM09 N10-F04已由[#1359](https://github.com/wcyws/xui/pull/1359)合并`4ca131a0`、#1357 CLOSED；同DTO/error一次委托，真实SQLite两例独立PASS无SKIP，fixed/final/merge metrics树一致。[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)与README/task/catalog已入main；旧#1303禁开发由owner清除。PM01a0be9d自然completed/error=null后已归档回核，clean f2ea回收；Worker88dd/唯一产品分支由PM收口。共享main与origin/main已同步。
 
-下一片为N10-F01本机系统指标，新PM09 `01a0beac-4d56-7162-a6b3-83aaed762b70` 已实际启动于assigned 1c16，实核Astra/medium、完全访问/never；只读CPU/load/memory/swap/disk/network/uptime/kernel，失败段保留unavailable。具体技术先Reference后由PM自主冻结，不引入缓存/后台监控/公网探测。完整外层Snapshot、IPC/SSH/生产polling和中心水位/资格仍独立，当前不冻结新调度。
+下一片为N10-F01本机系统指标，新PM09 `01a0beac-4d56-7162-a6b3-83aaed762b70` 已实际启动于assigned 1c16，实核Astra/medium、完全访问/never；只读CPU/load/memory/swap/disk/network/uptime/kernel，失败段保留unavailable。具体技术先Reference后由PM自主冻结，不引入缓存/后台监控/公网探测。完整外层Snapshot、IPC/SSH/生产polling和中心水位/资格仍独立。接管资料及两轮协调后上下文较长，停止新增Function调度，等已派F01 PM自然最终返回后核验、持久化并自动交接，不中断或催促PM/Worker。
 
 A/B真实策略repository与2010/2011、同次Frozen/typedRevision/C10-F08及纯Bundle均已交付，不重做。完整setter/reset/资格/下发仍缺，0和nil不定义运行资格；不能空策略/全放行。node两total不是用户上传下载；client本地cycle不是中心B周期；空[]/node:null不是ready或已确认零消费。中心F11不得以raw-reset算法重加旧累计。
 
 继承实现覆盖552/1571点（35.1%）、202/534项（37.8%），不是端到端完成率。Zcode公开协议启用，自然调度/等待/收口fresh核返回与Reserve；本片必需provider不可投递，目前没有新增相关触发。c002曾缺失后恢复，本任核目录/锁/tracked clean、六refs与bundle，未重做全字节校验，禁止广泛prune/旧stack修改。
 
-#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已包含文档，不重复交付。普通产品由PM验收/合并，Supervisor保持高层协调与全局文档责任。当前没有新冻结或交接要求，持续主线。
+#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已包含文档，不重复交付。普通产品由PM验收/合并，Supervisor保持高层协调与全局文档责任。本轮冻结只约束本任，继任fresh接管后持续主线。
 
 ## 已交付文档结果
 
