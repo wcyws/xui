@@ -124,3 +124,7 @@ PM补包确认唯一Worker已在assigned41c5实际Luna/max、完全访问启动�
 Reference实际读取3x-ui2730e4d与Tailscale v1.88.3 pin9961c097b1781891e3c6b96e5e1194355ff06a6d的CLI→local daemon；具体路径/采用拒绝、真实阅读范围与owner交接见评论。PM09当前wire状态在原F08范围收口；PM09旧F07 task的“session permanent owner”、PM03 README旧#1304草稿/禁止开发文字交owner未来自然intake，不为此新增任务或扩大当前allowlist。
 
 Reviewer01a0bf84 latest01a0bf84-0a14-7092-b069-1d4232b5fb8e自然completed/error=null且完整包后已原生归档与列表回核；clean/detached0530定向回收。无文件改动、产品测试/审批、Worker管理或新branch/PR。用户手动交接裁决已落实；仍等待当前PM09自然最终返回。
+
+## PM09文档收口集成
+
+产品#1386已正常合并1be5af57505f8386102abbde511ce5859f3932cf，#1385 CLOSED。PM在合并后确认README仍误列“Node snapshot wire”待办，自己在assigned ef80完成README-only提交763c64e5ab0bd5683ca69e1d052921e972eb3811，parent为产品merge；仅三行改为merged/wire已交付并保留生产注册、CLI/SSH、events、Agent及parser缺口。Supervisor沿既有#1384定向承接为03c84f7b，保留PM作者，无新branch/PR、不改旧task。此为六全局文档之外唯一精确PM-owned文档集成例外，仅docs/pm/PM09/README.md；产品代码与验收不变，PM09继续负责内容正确性。
