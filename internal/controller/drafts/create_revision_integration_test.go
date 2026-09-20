@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -88,6 +89,38 @@ WHERE id = ?`,
 		t.Fatalf("repository CreatedAt values = %v and %v, want non-zero values", first.CreatedAt, second.CreatedAt)
 	}
 
+	beforeFailureRows := revisionServiceRows(t, db, nodeID)
+	var beforeFailureDocument, beforeFailureUUID string
+	if err := db.QueryRowContext(ctx, `SELECT document FROM node_drafts WHERE node_id = ?`, nodeID).Scan(&beforeFailureDocument); err != nil {
+		t.Fatalf("read Draft before encoding failure: %v", err)
+	}
+	if err := db.QueryRowContext(ctx, `SELECT vless_uuid FROM clients WHERE id = ?`, "client-main").Scan(&beforeFailureUUID); err != nil {
+		t.Fatalf("read client before encoding failure: %v", err)
+	}
+	encodingFailureFrozen := frozen
+	encodingFailureFrozen.Compiled.Config = map[string]any{"unsupported": func() {}}
+	failed, err := service.CreateRevision(ctx, encodingFailureFrozen)
+	if !reflect.DeepEqual(failed, controllerdrafts.NodeRevision{}) {
+		t.Fatalf("encoding failure result = %#v, want zero result", failed)
+	}
+	var unsupportedType *json.UnsupportedTypeError
+	if !errors.As(err, &unsupportedType) || unsupportedType == nil {
+		t.Fatalf("encoding failure = %v, want json.UnsupportedTypeError cause", err)
+	}
+	if got := revisionServiceRows(t, db, nodeID); !reflect.DeepEqual(got, beforeFailureRows) {
+		t.Fatalf("encoding failure changed revision rows: got %#v, want %#v", got, beforeFailureRows)
+	}
+	var afterFailureDocument, afterFailureUUID string
+	if err := db.QueryRowContext(ctx, `SELECT document FROM node_drafts WHERE node_id = ?`, nodeID).Scan(&afterFailureDocument); err != nil {
+		t.Fatalf("read Draft after encoding failure: %v", err)
+	}
+	if err := db.QueryRowContext(ctx, `SELECT vless_uuid FROM clients WHERE id = ?`, "client-main").Scan(&afterFailureUUID); err != nil {
+		t.Fatalf("read client after encoding failure: %v", err)
+	}
+	if afterFailureDocument != beforeFailureDocument || afterFailureUUID != beforeFailureUUID {
+		t.Fatalf("encoding failure changed source values: Draft %q -> %q, UUID %q -> %q", beforeFailureDocument, afterFailureDocument, beforeFailureUUID, afterFailureUUID)
+	}
+
 	if err := db.Close(); err != nil {
 		t.Fatalf("close controller DB: %v", err)
 	}
@@ -127,7 +160,7 @@ WHERE id = ?`,
 	if err := reopened.QueryRowContext(ctx, `SELECT document FROM node_drafts WHERE node_id = ?`, nodeID).Scan(&persistedDocument); err != nil {
 		t.Fatalf("read mutated Draft after reopen: %v", err)
 	}
-	if !containsRevisionServiceText(persistedDocument, "127.0.0.1:19086") {
+	if !strings.Contains(persistedDocument, "127.0.0.1:19086") {
 		t.Fatalf("mutated Draft source was not preserved across reopen: %s", persistedDocument)
 	}
 	var persistedUUID string
@@ -137,6 +170,38 @@ WHERE id = ?`,
 	if persistedUUID != "99999999-9999-4999-8999-999999999999" {
 		t.Fatalf("mutated client UUID after reopen = %q", persistedUUID)
 	}
+}
+
+type revisionServiceRow struct {
+	revisionID string
+	frozen     string
+	createdAt  string
+}
+
+func revisionServiceRows(t *testing.T, db *sql.DB, nodeID string) []revisionServiceRow {
+	t.Helper()
+	rows, err := db.Query(`
+SELECT revision_id, frozen, created_at
+FROM node_revisions
+WHERE node_id = ?
+ORDER BY revision_id`, nodeID)
+	if err != nil {
+		t.Fatalf("query revision rows: %v", err)
+	}
+	defer rows.Close()
+
+	var result []revisionServiceRow
+	for rows.Next() {
+		var row revisionServiceRow
+		if err := rows.Scan(&row.revisionID, &row.frozen, &row.createdAt); err != nil {
+			t.Fatalf("scan revision row: %v", err)
+		}
+		result = append(result, row)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatalf("iterate revision rows: %v", err)
+	}
+	return result
 }
 
 func openRevisionServiceDB(t *testing.T) (*sql.DB, string) {
@@ -180,8 +245,4 @@ func decodeRevisionServiceFrozen(raw string) (controllerdrafts.FrozenCompilation
 		return controllerdrafts.FrozenCompilation{}, err
 	}
 	return frozen, nil
-}
-
-func containsRevisionServiceText(raw, want string) bool {
-	return strings.Contains(raw, want)
 }

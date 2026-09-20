@@ -37,7 +37,7 @@ func TestRevisionServiceCreatesOneRevisionFromTheCompleteFrozenValue(t *testing.
 	if generated != 1 || writer.calls != 1 {
 		t.Fatalf("calls = generator:%d writer:%d, want 1/1", generated, writer.calls)
 	}
-	if writer.ctx == nil || writer.ctx.Value(revisionServiceTestKey("request")) != "same-context" {
+	if writer.ctx != ctx {
 		t.Fatal("CreateRevision() did not pass the original context")
 	}
 	wantInput := NodeRevision{RevisionID: "generated-revision", Frozen: frozen}
@@ -69,7 +69,14 @@ func TestRevisionServiceReturnsGeneratorFailureWithoutWriting(t *testing.T) {
 
 func TestRevisionServiceReturnsWriterFailureWithoutChangingCause(t *testing.T) {
 	cause := errors.New("revision persistence failed")
-	writer := &revisionServiceWriter{err: cause}
+	writer := &revisionServiceWriter{
+		result: NodeRevision{
+			RevisionID: "partial-revision",
+			Frozen:     FrozenCompilation{Draft: Draft{NodeID: "partial-node", Version: 1}},
+			CreatedAt:  time.Date(2026, 9, 20, 8, 1, 0, 0, time.UTC),
+		},
+		err: cause,
+	}
 	generated := 0
 	service := newRevisionService(writer, func() (string, error) {
 		generated++

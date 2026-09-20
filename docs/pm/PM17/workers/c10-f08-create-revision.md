@@ -50,20 +50,22 @@ prune、checkout、rebase、merge 或删除旧 stack。
 
 ## Worker current evidence (2026-09-20)
 
-- 产品提交 `9c61ca50`（完整 SHA 以 GitHub PR head 为准）新增 `RevisionWriter`、
+- 产品提交 `9c61ca50`（补强提交后的完整 SHA 以 GitHub PR head 为准）新增 `RevisionWriter`、
   `NewRevisionService(writer)` 和 `CreateRevision(ctx, frozen)`。服务一次生成 16 字节
   `crypto/rand` opaque hex ID，一次把完整 `FrozenCompilation` 传给 F23 writer；输入 `CreatedAt`
   保持零值，由 repository 生成；生成失败不调用 writer，provider 错误返回零值并保留原 cause，成功
   原样返回 provider 持久结果。没有重读 Draft/Client、重编译、重试、缓存或额外事务。
-- `internal/controller/drafts/create_revision_test.go` 覆盖一次调用、原 context/完整冻结值、生成失败、
-  provider 原 cause/零值和 unavailable 依赖；
+- `internal/controller/drafts/create_revision_test.go` 覆盖一次调用、直接传递原 context、完整冻结值、生成失败、
+  provider 返回非零 partial 时仍返回零值、原 cause 和 unavailable 依赖；生成失败由注入私有 generator
+  stub 证明不调用 writer。
   `create_revision_integration_test.go` 使用真实 app migrations、Draft/PM04 repositories、
   `CompileFrozen`、F23 SQLite repository，冻结后修改源 Draft/Client，同一 Frozen 两次追加不同 ID，
-  关闭并 reopen 后直接 SQL 读回两行完整 Frozen 及变更后的源表。
-- 定向验证通过：
-  `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -run '^(TestRevisionService|TestCreateRevision|TestCompileFrozen)' -count=1 -v`；
-  `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`；gofmt 与
-  `git diff --check` 通过。未运行全仓测试、全量 lint 或覆盖率工程。
+  关闭并 reopen 后直接 SQL 读回两行完整 Frozen 及变更后的源表；成功保存后另以副本
+  `Compiled.Config` 含 `func` 触发真实 F23 JSON 编码错误，验证 service 零值、`errors.As` 保留
+  `json.UnsupportedTypeError`、revision 行和既有 Draft/Client 源值不变。该失败仅验证编码边界，未扩展事务矩阵。
+- 补强后定向验证通过：
+  `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -run '^(TestRevisionService|TestCompileFrozen)' -count=1 -v`；
+  gofmt 与 `git diff --check` 通过。未重复全包测试，未运行全仓测试、全量 lint 或覆盖率工程。
 - Reference 实读并采用 `/tmp/pm17-f23-evidence/reference/config-profile.entity.ts` 与
   `config-profile.repository.ts` 的显式实体/ID/时间与 repository 返回边界；拒绝 mutable update、
   关联重读及 Nest/Prisma 框架。并实读 `internal/controller/nodes/create.go`，采用其私有生成器、
