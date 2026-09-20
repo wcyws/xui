@@ -134,6 +134,7 @@
 
 ## 当前能力与剩余目标
 
+- 单次真实采集：[N05-F01](workers/n05-f01-collect-traffic-once.md) 已实现并通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)，随 [PR #1349](https://github.com/wcyws/xui/pull/1349) 交付。完整持久 policy → 同一 Core boot 前后核对/一次非 reset Stats → canonical Client/inbound/outbound 与 node 累计；provider/read 失败零写，write 首错返回已提交 report。生产周期调用/完整已应用映射匹配仍是后继。
 - 计数链：ParseXrayStatName、ComputeDelta、三模式 ComputeNodeUsage 与持久 CounterRepo.Get 已交付。N05-F04 原样单次调用 N03-F12，按精确 scope 同条 SQLite statement 累计 directional lifetime totals、独立 cycleDelta，并替换 raw uplink/downlink 与 boot ID，返回 committed row。见[独立 cycle/原子写回](workers/n03-f12-n05-f04-independent-cycle-delta.md)。node 的 cycleDelta 采用 MAX/SUM/outbound-only 结果；`NodeUsageModeInboundOutbound` 仍为 SUM 兼容 alias。
 - 策略存取：[N03-F23/N03-F24](workers/n03-f23-n03-f24-full-collection-policy.md) 已完整保存/单次读取四字段 collection policy：mode 及 client/inbound/outbound identity maps。mode-only reader 仅兼容委托；production MigrateStateDB 已组合 traffic/slots migration，PM08 N08-F04 已调用真实 store，成功/失败不修改 counters/cycle。旧 build failure 已解决，不是当前 blocker。
 - 中心身份与编译：PM04 已提供稳定 `XrayUserStatIdentity` 和绑定视图。PM06 以显式统计身份覆盖 Core email，返回同次 JSON、ClientIdentities、InboundBindings，CompiledNode 也携带 OutboundIdentities；PM17 持久预览已从同次事务冻结输入并消费 compiler。编译产物不等于节点已应用事实，不能重新推断 display email 或伪造运行映射。
@@ -141,7 +142,7 @@
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 当前尚无真实完整状态来源，不能用最新 view 或空 provider 补齐。PM17 同次 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交付；本领域后继应直接消费其真实产物。
 
-仍未闭合：N05-F01 单次采集入口、独立的周期调用/生产装配、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
+仍未闭合：独立的周期调用/生产装配、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
@@ -149,7 +150,11 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`、[PR #1349](https://github.com/wcyws/xui/pull/1349)；Worker `01a0be44-791c-7623-be4d-df6f6668c236` 已实际启动，assigned `/home/capi/.codex/worktrees/bacd/xui`；PM 从 rollout turn_context 核验 Luna/max、danger-full-access/never，冻结提交 `9f53553197608005c59aad162b370f7fb36be8c2`，在独立 assigned cwd detached 开发后交 PM 唯一分支集成。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
 
-本片消费完整 collection policy、真实 Xray boot/Stats 和既有 counters；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id 构造绑定，串行调用并保证 policy/maps 与运行 Core 匹配。查询前后 boot 一致；全部 baseline 预读后 canonical scope 顺序写、node 最后。provider/read 失败零写，中途 write 失败返回真实已提交五字段 report，保留 cause/前行提交，不做跨 scope 事务或重试。真实官方 Core/同次 compiler maps/两入口同用户/生产 SQLite 证明是验收必需。周期调用、生产装配、贡献出口/中心账本、资格、完整策略与 Push/Apply 不在本片。
+可调用 `traffic.NewTrafficCollector(nodeID, policyProvider, bootProvider, statsProvider, counterReader, deltaApplier).CollectTrafficOnce(ctx)`，返回五字段 `TrafficCollectReport` 与 error。绑定现有 `state/trafficpolicy.Repository`、`xray.RuntimeStatusProvider`/`StatsProvider`、`counters.CounterRepo` 和 `traffic.CounterService`；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id，串行调用并保证持久 maps 与实际运行 Core 匹配。无新身份或 schema。
+
+全部 baseline 预读后按 canonical scope 顺序写，node 最后。client/inbound/outbound 保留上传/下载 lifetime/raw 及 directional sum cycle；node 两字段专用于 inbound-total/outbound-total，以每个 source 的累计加本轮增量减 node 已提交累计续计，三 mode 只改变 node cycle。provider/read/boot 变化失败零写，中途 write 失败保 cause/前行提交且 report 如实，不跨 scope 事务/回滚/重试。
+
+PM 在固定 head `30e6e4df46d54c03aff5d1c6d148b37ef233b9d5` 独立审阅三产品文件并运行五项主用例/三mode子例，全部 PASS、无 SKIP；产品树 `6e91498aed0be8e3b81165f4408b78d3e2d5d864` 与 Worker `53258846` 相同。同次 compiler JSON/maps 启动 pinned Xray 26.7.28/5ca6f4b，两个入口同用户经真实 Stats 入 production SQLite；Client 与 Core raw 精确为54/54、cycle108，node106/108、cycle214。重开零新增；同boot下降、重启保历史、真实SQLite部分提交/reopen续计、三mode及错误零写/保因均有证据。[完整命令/资源/验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)。不宣称周期调用、Agent生产装配、贡献出口/中心账本、资格、reset/额度执行、完整策略或Push/Apply完成。
 
 已交付 [C23-F03 typed B policy repository 前置](workers/c23-f03-client-policy-repository.md)：[#1343](https://github.com/wcyws/xui/issues/1343) CLOSED、[PR #1345](https://github.com/wcyws/xui/pull/1345) MERGED，final head `67a20f44454a0561cf49d0dfc61e1c647bc184ea`，merge `427a893d2a173b1a0d7b85c602446a920381e6eb`。旧 PM/Worker 已自然完成归档，目录与唯一分支回收，不恢复。
 
