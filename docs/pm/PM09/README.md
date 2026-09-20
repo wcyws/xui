@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。当前唯一任务 [N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357)：直接消费 PM10 已交付的同一 TrafficContributionSnapshot。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，assigned f2ea，实际 Astra/medium、danger-full-access/never、自有 capi 环境。唯一分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`，baseline `fb255274`；唯一 Worker `01a0bea0-7888-7d63-80e0-40d00d16dbc4` 已原生 materialize 于 assigned `88dd`，rollout 实核 Luna/max、danger-full-access/never；其自有环境与 detached setup `7e9abda7` 已核验；实现已提交，PM 正在独立最小验收。[原产品 PR #1359](https://github.com/wcyws/xui/pull/1359)。第二轮文档修复已结束，仍有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357) 已在原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 完成 PM 独立验收，待本 PR 合并收口；两项最小用例 PASS（0.019s，无 SKIP）。直接消费 N05-F07 同一 `TrafficContributionSnapshot/error`，真实 Node SQLite/provider 已验证。第二轮文档修复的有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
+
+Active Worker：none。唯一 Worker `01a0bea0-7888-7d63-80e0-40d00d16dbc4`（assigned88dd，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null，PM 已原生归档并回核。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 在 assigned f2ea（实际 Astra/medium、同权限、自有 capi 环境）负责本 PR 最终合并与唯一分支/clean Worker 目录回收，最终事实见 #805；PM自身任务和目录保留交Supervisor核对。
 
 - **持久 Dashboard 读链已装配**：C01-F35/F36 [SnapshotRepo](workers/c01-f35-f36-snapshot-repository.md)（#1150）、C28-F01 [PersistedSummaryReader](workers/c28-f01-persisted-summary-reader.md)（#1153）均已合并。PM00 `RunControllerMigrations` 注册 migration 2007；`cmd/xpanel-controller/main.go` 用同一 DB 构造 NodeRepo/SnapshotRepo 和 reader，经 `BuildController` → `Services` → `BuildRouter` → C02-F58 对外服务，PM16 production REST 消费真实 summary。
 - **polling 独立未闭合**：command 的 `NodePollingScheduler` 仍为 nil。`StartController` 记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling`，继续启动 HTTP；它没有使已注入的 persisted reader 强制 unavailable。reader 是否可信由配置 Node 全集及每份 Snapshot 的实际内容与 freshness 决定，不能据有 reader 宣称 polling 正常，也不能据 scheduler nil 宣称持久层/reader 不存在。
@@ -222,6 +224,6 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 
 ## N10-F04 累计贡献边界
 
-N05-F07 已交付；N10-F04 只委托同一 provider，直接保留 PM10 `TrafficContributionSnapshot` 与 error。caller 从同库 node.id 构造真实 snapshotter，collector 不管理 DB、不覆盖 NodeID。四 scope lifetime/cycle/逐行 UpdatedAt 原值保留；node 两 total 是 inbound-total/outbound-total，client 本地 cycle 不代表中心 B 周期。正常 node:null/三[] 表示没有持久观察，不能推定 ready 或实际零流量；失败不能掩盖为空成功。旧行、解绑 client、缺 node 的 client 均保留。Source/UpdatedAt 仅持久来源/逐行写入时间，不证明在线、实时、完整批次或统一采样时间。
+N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTrafficSnapshot()` 只委托同一 provider，直接保留 PM10 `TrafficContributionSnapshot` 与 error。caller 从同库 node.id 构造真实 snapshotter，collector 不管理 DB、不覆盖 NodeID。四 scope lifetime/cycle/逐行 UpdatedAt 原值保留；node 两 total 是 inbound-total/outbound-total，client 本地 cycle 不代表中心 B 周期。正常 node:null/三[] 表示没有持久观察，不能推定 ready 或实际零流量；失败不能掩盖为空成功。旧行、解绑 client、缺 node 的 client 均保留。Source/UpdatedAt 仅持久来源/逐行写入时间，不证明在线、实时、完整批次或统一采样时间。
 
 外层 N10-F06 Snapshot/readiness/error-duration 与采集传输编排仍由 PM09 后续闭合；本片不扩三字段 readiness，不宣称 IPC/SSH/production polling/中心持久贡献已通。PM10 拥有累计源及中心 B 账本，F11 lifetime 水位/F12 资格与完整策略/Push/Apply 独立，不能把旧累计按 raw-reset ComputeDelta 重加。

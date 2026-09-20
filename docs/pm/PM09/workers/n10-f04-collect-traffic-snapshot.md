@@ -1,6 +1,6 @@
 # N10-F04 — CollectTrafficSnapshot
 
-PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：Worker 已在 setup SHA `7e9abda7cb208b0c60df5ab072cc637f791c74a3` 完成实现、测试和提交，待 PM 独立验收与 cherry-pick。
+PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：N10-F04 已通过 PM 固定独立验收，原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 待合并收口；Worker 已自然完成并归档，最终 merge/分支/目录事实见 #805。
 
 ## 合同与边界
 
@@ -46,3 +46,17 @@ Implemented only the two allowed product paths:
 - `internal/node/metrics/traffic_snapshot_test.go` contains the two minimal proofs: exact DTO pointer/slice/error delegation and a real same-database Node state flow covering empty, client-only, all four scopes, per-row timestamps, unchanged persisted raw/boot/cycle/time fields, and a real `time.ParseError` cause.
 
 Validation from this assigned cwd: `/usr/local/go/bin/go test ./internal/node/metrics -run TestTrafficSnapshot -count=1 -v` PASS; `gofmt` applied; `git diff --check` PASS. No full repository tests/lint, Core replay, F07 suite, or unrelated paths were run or changed. PM owns independent rerun, catalog/README integration, product PR #1359, and merge/closeout.
+
+## PM 独立验收与最终交接
+
+Worker 初始提交 `a28f2c65f518d8f41a3e5913803bd1560ea569f5`，最终 `bc9e3f55b04882644adf9ec251c8f9ce4c49ae61`；PM 集成后固定验收 `0b7b645acfd670de247b2f81578f50f347d2c340`。[原 PR 验收](https://github.com/wcyws/xui/pull/1359#issuecomment-5749620204)。PM首次发现2026-09-20 12:00 UTC fixture仍晚于实际运行时间，要求原Worker仅改四个日期为2020-01-01，纳秒差异/值不变；复核后两项最小用例PASS 0.019s，无SKIP。产品执行体未变。
+
+实际命令 `/usr/local/go/bin/go test ./internal/node/metrics -run TestTrafficSnapshot -count=1 -v`。真实OpenStateDB/MigrateStateDB→同库node.id→CounterRepo.AddDelta/List→SnapshotTraffic→collector；正常空以非nil空切片及nil Node断言，shared DTO的既有JSON标签不变；旧client-only及四scope完整DTO、不同逐行时间、读前后全字段含raw/boot/cycle/time不变、真实List的time.ParseError cause均PASS。另一次委托精确验证Node指针、三个slice backing、DTO和exact error。不重演Core/F07整套终验，不跑全仓tests/lint。
+
+固定验收与Worker最终 `internal/node/metrics` 树均 `4447bccc55dfccbd8aebf1e9547a17975b9aa91d`；后续只改PM文档。gofmt/diff-check及本地链接/锚点PASS。六文件allowlist和两个catalog逐字段比较PASS：仅N10-F04 input/output/state，其他Function/owner/paths/Calls/Caller/ID/points不变；shared DTO/provider/state/composition未改。无业务删除、workaround或技术债。
+
+唯一Worker最新turn `01a0bea0-7b3f-7d60-b043-bfb513ba1454` 自然completed/error=null，PM原生归档并在archived list回核。PM/Worker均实际使用规定模型/权限与capi自有环境，sudo -n id成功；PM负责合并后精确回收clean88dd和唯一产品分支，在#805记录最终SHA/路径/状态。PM自身f2ea保留，不自行归档。
+
+Zcode: none（#287无新accepted Reference ID；#288本片仅薄流量collector，无新增Dashboard/Nodes/Task provider及可选语料消费价值；#289无PM16资产brief；#292无formatter/version变动）。自然调度/收口fresh核Reserve，不为Zcode制造工作。c002/锁、六refs/pm17-preserve、旧branches/bundle保持原样。
+
+PM09 README旧#1303禁开发已清除，修复报告保留；领域索引、DTO/逐行时间/正常空/外层边界与两catalog已同步。N10-F06外层Snapshot/readiness/error-duration、IPC/SSH/production polling、中心F11水位/F12资格、完整策略/Push/Apply独立待交付；本片不宣称整条遥测或中心持久贡献已通。Supervisor只收本PM短包并管理PM归档。
