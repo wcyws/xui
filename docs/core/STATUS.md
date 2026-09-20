@@ -4,17 +4,15 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bf0d-9250-7f11-9429-96f8ab6f6a81` 在 App assigned2997 fresh接管，实际Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。初始fetch后HEAD/main/origin/main同为47d87c3b。完整原文与证据见[证书快照接管专题](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1371](https://github.com/wcyws/xui/issues/1371)/[#1372](https://github.com/wcyws/xui/pull/1372)。
+2026-09-20 本任 `01a0bf33-e30f-7290-8f28-f56ffe6a781d` 在 App assigned d614 fresh自动接管，实际 Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。fetch后HEAD/main/origin/main为f028dc41。完整委派与证据见[节点快照接管专题](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1377](https://github.com/wcyws/xui/issues/1377)。
 
-先报告接管，再确认前任01a0bef3 latest01a0bef3-1ccf-7ad2-b246-ffeda954ec05自然completed/error=null且无活动工作，原生归档并列表回核；clean/detached e1dd定向回收。c002及锁、六preservation refs、旧stack/bundle继续保全；没有广泛prune或重做全字节校验。
+先报告接管，再确认前任01a0bf0d latest01a0bf0d-951e-7bb1-acb2-9e0110c180eb自然completed/error=null、无活动工作，原生归档及列表回核；assigned2997 fresh clean/detached后定向回收。c002目录/锁/HEAD与tracked clean、六preservation refs和bundle存在已核，旧分支保留；不做广泛prune或声称重做完整字节校验。
 
-本轮已交付PM12证书真实读侧[#1374](https://github.com/wcyws/xui/pull/1374)和PM09同DTO遥测消费[#1376](https://github.com/wcyws/xui/pull/1376)。产品能力与验证边界见下节；PM12/PM09旧措辞已由各owner修正，两片都只同步自身合同，未扩其他Function/shared/依赖。
+前任证书读侧[#1374](https://github.com/wcyws/xui/pull/1374)、同DTO collector[#1376](https://github.com/wcyws/xui/pull/1376)及全局[#1372](https://github.com/wcyws/xui/pull/1372)已fresh确认MERGED；[完整最终包](https://github.com/wcyws/xui/issues/1371#issuecomment-5750390343)与临时交接逐字一致。已收口Role不恢复，证书安装/读侧/consumer不重做。
 
-PM09及其Worker已自然最终返回、归档回核，clean/detached efbb、9c4e及唯一产品分支/精确tracking ref回收；PM12链也已自然收口。共享main已ff同步db93e933。Supervisor只核高层/树与持久证据，没有产品终验。
+正式PM09 `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 已在App assigned4116启动唯一N10-F06单次节点快照组合。复用现有系统/Core/运行配置/累计贡献/证书五来源，保留各段耗时、成功/正常空/失败与来源内部Unavailable；具体最小Go接口由PM实际Reference/provider后冻结。PM09永久拥有外层并唯一集成两catalog仅F06五字段，原调用边/534项不变。PM自行创建管理Worker、验收/返修/合并产品；Supervisor只核高层证据和生命周期。
 
-本任接管和两条证书链协调资料累积后停止新增派遣，现已等待全部已派Role自然返回；完成唯一全局#1371/#1372后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；2997无保全要求，归档后fresh clean/detached可回收，c002严禁回收。
-
-下一自然候选是PM09 N10-F06外层：已交付F01/F02/F03/F04/F05可供组合，具体DTO/段duration/error与实际依赖仍须fresh核current/catalog/provider及Reference后由owner冻结，不把现有中心三字段readiness Snapshot当完整Node快照或随意扩shared。只有真实跨PM/架构/ownership冲突才定向Review。N10-F07/IPC/SSH/polling/生产Agent、完整ACME/重载/限制/中心B账本仍独立，不能把collector交付当整链ready。继任持续主线，不继承本任冻结、不因接管立即再交接。
+现中心三字段readiness Snapshot不作为完整Node采集DTO或覆写目标；不以空数据断言ready、不吞真实错误、不将多源观察说成原子，不复制PM10流量或PM12证书真相。F07/IPC/SSH/polling/Agent、完整ACME/限制和中心B账本仍分片实现。继任持续主线，不继承前任冻结、不因接管立即交接。
 
 ## 当前产品推进
 
