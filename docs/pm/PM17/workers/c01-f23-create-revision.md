@@ -22,6 +22,8 @@ Worker 从实际 assigned cwd 的 docs/README.md 严格走唯一启动链：USER
 
 产品：`internal/controller/drafts/revision.go`（必要领域type文件）、`internal/controller/store/drafts/revision.go`与对应最小测试，必要时同目录repository.go；`migrations/controller/drafts/`本Function新migration/definitions及必要测试。其他路径须先给实际原因报PM。保持Frozen/preview原行为。
 
+2026-09-20 Supervisor 一次性批准的最小跨 owner 额外路径：`internal/controller/app/migrations_test.go`。仅同步新增 migration 2009 导致的最新版本、应用数量、current_version、metadata 与表列表期望；保留既有 2008 行为检查，不改 app 实现、初始化流程或其他测试范围，不另开 PM00 任务。
+
 Worker文档仅本task。PM维护 [README](../README.md) 当前索引、精确前置 [F06后继链接](c10-f06-frozen-compilation.md)、tracking；一次授权catalog只改C01-F23实际合同及C10-F08真实provider已交付/自身未实现说明，不改IDs/points/ownership/调用边。阶段性整理过时状态；仍有效合同/证据原位保留并由README索引，不为归档另造文件或越权。
 
 ## 历史继承与Reference
@@ -30,8 +32,16 @@ Worker文档仅本task。PM维护 [README](../README.md) 当前索引、精确�
 
 PM实读 remnawave/backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 `src/modules/config-profiles/entities/config-profile.entity.ts:1–17`、`repositories/config-profile.repository.ts:35–85,152–195`（本地 `/tmp/pm17-f23-evidence/reference/`）：采用显式实体ID、配置与创建时间、caller事务；不采用可变update、关联重读、Nest/Prisma框架。其可变profile不是immutable revision现成实现。XUI repo的Save/GetOrCreate及迁移风格是本次SQLite直接参考；旧F23只参考INSERT conflict/时间形状，不复用opaque/schema。Worker须实读适用源码、在本task记实际采用/拒绝理由；不新增Reference ID。
 
+Worker 2026-09-20 实读上述两个本地 Reference 文件：采用显式 caller ID、完整配置与创建时间、caller-owned transaction 的最小形状；拒绝其 mutable `update`、关系重读和 Nest/Prisma 框架。结合 XUI 当前 typed Draft/FrozenCompilation、Repository/TxRunner 与动态 migration 组合，选择单次 JSON typed INSERT，不实现旧 opaque payload、revision number 或关联查询。
+
 ## 最小验证与交付
 
-真实SQLite/app migration→现有Draft/PM04 repositories→CompileFrozen→CreateRevision，源随后改变并重开数据库，直接SQL读回证明保存完整同次源/身份/产物；同源version可用不同ID保存，不引入revision_number约束。重复ID不能覆盖，失败零值、事务回滚/cause和Draft/身份/applied不变；直接SQL可查证，不为未实现Get另开功能。编译/序列化数值按实际JSON语义验证，保留大数。
+真实SQLite/app migration→现有Draft/PM04 repositories→CompileFrozen→CreateRevision，源随后改变并重开数据库，直接SQL读回证明保存完整同次源/身份/产物；同源version可用不同ID保存，不引入revision_number约束。重复ID不能覆盖，失败零值、事务回滚/cause和Draft/身份/已有节点状态记录不变；直接SQL可查证，不为未实现Get另开功能。编译/序列化数值按实际JSON语义验证，保留大数。
 
 只跑本函数实际需要的repository/migration集：建议 `go test ./internal/controller/store/drafts ./migrations/controller/drafts -count=1`，确需app migration编译时 `go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`。禁止全仓go test ./...、全量lint、覆盖率及无关矩阵。gofmt/diff-check。Worker提交并推送唯一分支，在唯一替代PR给exact head/路径/最小验证/限制，完成后自然结束待PM独立验收；PM负责review/merge/归档与分支回收，不自行接F08。
+
+## 本轮授权证据
+
+2026-09-20 Supervisor 已批准上述一次性跨 owner 最小同步；PM 将独立执行 `go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`。该授权不改变 C01-F23 的产品边界，也不授权修改 app 生产代码、初始化流程或其他测试文件。
+
+本轮真实链路测试只读取并比较当前 `node_drafts`、`clients`、`node_client_bindings`、`nodes` 与已有 `node_snapshots` 的持久行，以及成功/失败前后的 `node_revisions` 行。当前 schema 没有独立的 applied 字段或 applied 表；`node_snapshots.state='ready'` 也不被解释为已应用配置，因此本测试对 applied 的证据边界仅能如实表述为“无 applied provider 调用、无独立 applied 持久状态可比较”，不造表、不扩展 fixture。
