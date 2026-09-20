@@ -4,9 +4,11 @@
 
 ## 当前接管
 
-2026-09-20 按用户默认自动交接规则接续主线，协调[#1342](https://github.com/wcyws/xui/issues/1342)。本Supervisor在assigned f3e1完成唯一启动链与相关产品/架构读取；实际Astra/medium、完全访问/never、capi自有环境与GitHub认证，fetch后HEAD/main/origin/main=`b8b500aed7ed57ad462738b11921677696e213fa`、工作树干净。
+2026-09-20 依用户默认自动交接规则继续主线，协调 [#1346](https://github.com/wcyws/xui/issues/1346)。本 Supervisor `01a0be3f-9d0c-7e83-926f-537225da24cf` 在 assigned 7d30 完成唯一启动链及定向产品/架构/catalog/provider 核对；实际 Astra/medium、完全访问/never、capi 自有环境与认证，fetch 后 HEAD/main/origin/main=`eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`、clean。
 
-前任`01a0be06-8624-7822-9cdb-f0f3f0cc2cf8`已核最新turn自然completed/error=null、无活动工作；接管确认后原生归档并回核。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#策略存储后的自动接续)。#1339已合并、#1338关闭，旧轮冻结不延伸为本轮禁令，不恢复已交付Role。
+前任 `01a0be21-0c85-7951-8650-d8f10c3c58a5` 已核最新 turn 自然 completed/error=null、无活动工作，原生归档并回核，clean/detached f3e1回收。#1344 MERGED/#1342 CLOSED；不恢复已结束 Role，旧轮冻结不延伸为本轮禁令。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#用户策略后真实采集的自动接续)。
+
+新正式 PM10 `01a0be41-f2bf-7730-8bbe-36dfaa393836` 已启动于 assigned af97，实核 Astra/medium、完全访问/never；按固定 Reviewer 结论推进 N05-F01 单次真实采集。PM 唯一负责该项 catalog input/state 与领域文档、Worker 和产品独立验收/合并；Supervisor只核高层生命周期。定时调用、贡献出口、中心账本/资格与 Push/Apply 仍是独立后继。
 
 ## 当前产品推进
 
@@ -32,7 +34,7 @@ PM10 C23-F03全局用户B策略持久化前置已由[#1345](https://github.com/w
 
 [Reviewer依赖结论](https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624)唯一推荐下一片为PM10 N05-F01真实单次采集：使用匹配实际Core的持久身份maps，把真实Stats写入既有Node SQLite累计。真实Stats/boot/policy/counter provider已具备，但尚无采集主入口，不能从测试种行或三字段readiness Snapshot直接宣称中心贡献来源已闭合。构造依赖、稳定node.id、部分提交/重开边界和最小官方Core验证见固定评论；不是定时采集、贡献出口、PM09搬运、中心账本/资格或Push/Apply。该片不执行额度，不依赖reset调度或0执行语义的产品选择。
 
-Reviewer已最终返回、自然completed/error=null后归档，干净ea16回收；PM09过期文档限制已在[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)交owner自然intake整理，不作为当前禁开发命令。PM10[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749064953)已返回，最新turn自然completed/error=null后已归档，clean 9927回收；Worker由PM归档、7d36及唯一产品分支均已回收。无待返回或需恢复Role。本轮因接管、发布故障与多轮Role通信积累上下文已停止新增调度，沿#1344持久化并自动交接；继任须fresh后再派采集任务，不能把本轮冻结当后继禁令。
+Reviewer已最终返回、自然completed/error=null后归档，干净ea16回收；PM09过期文档限制已在[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)交owner自然intake整理，不作为当前禁开发命令。PM10[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749064953)已返回，最新turn自然completed/error=null后已归档，clean 9927回收；Worker由PM归档、7d36及唯一产品分支均已回收。前轮无待返回或需恢复Role。前轮已沿#1344完成全局文档交付与自动交接；本轮真实采集已派给新PM10，见当前接管。
 
 C23-F01额度/模式、C23-F03额度/启用/到期持久化均只是部分前置；完整reset/setter/下发仍缺，不发明周期或默认放行，不另派PM00重做2010/2011生产注册。
 
@@ -87,6 +89,6 @@ C23-F01额度/模式、C23-F03额度/启用/到期持久化均只是部分前置
 
 ## 协作与保全
 
-Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。当前#1340为主线必需provider/schema，不可投递；#287无新增已接受Reference ID，#288/#289/#292的UI/export触发与本片无关，PM短回执已与公开条件核对，见[#1338](https://github.com/wcyws/xui/issues/1338#issuecomment-5748815676)。前轮F08/F09回执见#1330/#1332/#1334。前轮F06/F23证据见#1325、#1327和#208。
+Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮N05-F01是主线必需累计源且涉及状态一致性，不可投递；相关Reserve触发由PM自然核对并返回短回执，Supervisor同时核公开事实。前轮A/B存储回执见[#1342最终包](https://github.com/wcyws/xui/issues/1342#issuecomment-5749081729)。前轮F08/F09回执见#1330/#1332/#1334。前轮F06/F23证据见#1325、#1327和#208。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
