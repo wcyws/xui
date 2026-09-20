@@ -4,13 +4,19 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bef3-1a6a-7f13-9a2d-74199702e8c0` 在 App assigned e1dd fresh接管，实际Astra/medium、danger-full-access/never、自有环境与gh/sudo；初始fetch基线3bf48109。先报告后确认前任自然完成并归档回核，clean/detached01ef回收；完整委派与证据见[证书安装专题](../archive/2026-09-20_USER_CERT_INSTALL_TAKEOVER.md)。唯一全局链为[#1367](https://github.com/wcyws/xui/issues/1367)/[#1368](https://github.com/wcyws/xui/pull/1368)。
+2026-09-20 本任 `01a0bf0d-9250-7f11-9429-96f8ab6f6a81` 在 App assigned2997 fresh接管，实际Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。初始fetch后HEAD/main/origin/main同为47d87c3b。完整原文与证据见[证书快照接管专题](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1371](https://github.com/wcyws/xui/issues/1371)/[#1372](https://github.com/wcyws/xui/pull/1372)。
 
-PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已合并9904ca47，#1369 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)与[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)齐全。原Worker由PM自然收口，40fb和唯一产品branch回收。PM latest turn自然completed/error=null后已归档回核，clean/detached456d回收；共享main已ff同步。Supervisor只核高层/树与持久证据，没有产品终验。
+先报告接管，再确认前任01a0bef3 latest01a0bef3-1ccf-7ad2-b246-ffeda954ec05自然completed/error=null且无活动工作，原生归档并列表回核；clean/detached e1dd定向回收。c002及锁、六preservation refs、旧stack/bundle继续保全；没有广泛prune或重做全字节校验。
 
-下一最小依赖为PM12 N09-F07：读取真实F05生产的同库Meta与指定PEM，域名/到期取DNSNames/NotAfter，再由PM09 N10-F05原样消费同DTO/error。PM12永久拥有cert.installations与安装类型，不新增repository/migration/PM00注册，不伪造签发/续签/Core已加载状态。F07具体最小合同由owning PM按Reference冻结，未实现读侧合同/错误需在该片明确授权同步。PM12 README Reference行仍误写“当前实际代码只有restart leaf”，真正F07 intake应精确修正为已交付安装producer与restart leaf；不为旧句另开专项。此前Review仍为[定向依赖依据](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)，已交付F05不重做。
+PM12 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已合并3b74fa3f，#1373 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)与[独立验收](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)完整。一次同库Meta及关联PEM/fullchain读取返回PM12的CertificateSnapshot列表，域名/到期取当前leaf，LastResult保留最近持久事实；无记录非nil空，真实失败nil+typed cause，无部分成功。七文件、534项、原调用关系不变，PM12旧restart-only措辞已修。PM与Worker均自然收口，PM已归档回核、clean/detached a047回收；共享main已ff同步。Supervisor只核高层/树/公开证据，未重跑产品终验。
 
-本任接管与证书验收协调累积后停止新增调度，已等待全部已派Role自然最终返回；完成全局文档收口后按默认规则自动创建并核验继任实际启动，再自然结束。继任持续F07最小主线，不继承本任冻结、不因接管立即再交接。c002及锁、六preservation refs、旧stack/bundle保全；有Open PR的自动及旧分支继续保留。
+N10-F05 [#1376](https://github.com/wcyws/xui/pull/1376)已合并db93e933，#1375 CLOSED；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)及[独立验收](https://github.com/wcyws/xui/pull/1376#issuecomment-5750347263)完整。`NewCertificateSnapshotCollector(provider).CollectCertificateSnapshot()`一次调用F07，返回同一`[]cert.CertificateSnapshot,error`，不复制/包装/扫描或推断ready。PM在自己assigned efbb独立2项PASS0.018s无SKIP，真实F05→生产Node SQLite/Meta→F07→collector、原切片/error身份、只读/reopen与真实文件/DB cause。六文件、两catalog仅F05五字段及534项/原调用边；PM09旧当前状态/producer缺失措辞已修。
+
+PM09及其Worker已自然最终返回、归档回核，clean/detached efbb、9c4e及唯一产品分支/精确tracking ref回收；PM12链也已自然收口。共享main已ff同步db93e933。Supervisor只核高层/树与持久证据，没有产品终验。
+
+本任接管和两条证书链协调资料累积后停止新增派遣，现已等待全部已派Role自然返回；完成唯一全局#1371/#1372后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；2997无保全要求，归档后fresh clean/detached可回收，c002严禁回收。
+
+下一自然候选是PM09 N10-F06外层：已交付F01/F02/F03/F04/F05可供组合，具体DTO/段duration/error与实际依赖仍须fresh核current/catalog/provider及Reference后由owner冻结，不把现有中心三字段readiness Snapshot当完整Node快照或随意扩shared。只有真实跨PM/架构/ownership冲突才定向Review。N10-F07/IPC/SSH/polling/生产Agent、完整ACME/重载/限制/中心B账本仍独立，不能把collector交付当整链ready。继任持续主线，不继承本任冻结、不因接管立即再交接。
 
 ## 已交付文档结果
 
