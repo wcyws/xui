@@ -4592,27 +4592,27 @@
 | Responsibility | 稳定缩进与键顺序（可选）。 |
 | Input | JSON tree |
 | Output | []byte |
-| Caller / actor | C17-F01;C17-F09 |
+| Caller / actor | C17-F01 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 便于 Diff |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C17-F09 — `BuildDeploymentBundle(revision, compiled)`
+## C17-F09 — `BuildDeploymentBundle(revisionID string, compiled CompiledNode, policy json.RawMessage) (*bundle.Bundle, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 8 |
-| Responsibility | 生成含schema、目标node、本次配置标识、Core类型/版本、core/config.json及匹配策略的Bundle。 |
-| Input | Revision/JSON/策略 |
-| Output | Bundle |
+| Responsibility | 通过现有 NewBundle/AddComponent 组装 Bundle v2 JSON 容器；schema 固定 v2，node/Core/version 来自同次 compiled，直接复用 final JSON 与 caller 显式 opaque policy。 |
+| Input | revisionID string、CompiledNode、policy json.RawMessage；PM07 从同一 NodeRevision.RevisionID/Frozen.Compiled 投影，不让 compiler import controller/drafts。 |
+| Output | *bundle.Bundle, error；错误返回 nil Bundle 并保留 provider cause。 |
 | Caller / actor | C19-F01 |
-| Calls | C17-F08 |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | core-neutral manifest + core/config.json；P0 core_type=xray；不承载 SSH 凭据或暴露 XrayJSON consumer API |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | — |
+| State / side effect | 纯组装，不读 DB/SSH、不生成 ID、不重编译或调用 RenderCanonicalJSON、不保存状态。 |
+| Result / debug | core-neutral metadata 与 core-config/traffic-policy 组件；core/config.json 是既有 Node ExtractBundle 路径，不是 tar/zip。nil policy 仅表示未提供；非 nil JSON 由 AddComponent 校验，不解释策略或补默认，不授权缺所需策略部署。 |
+| Minimal verification | 真实 CompileFrozen→CreateRevision 返回值→builder→wire roundtrip→InspectBundle/ExtractBundle；核 ID/node/Core/version/final JSON 与 policy 原值、nil policy 和非法 JSON 零产物。collection policy 仅证明 opaque 传输，不代表完整额度/资格/Apply。 |
 
 
 ## C17-F10 — `BuildCompileTrace(node ir.NodeIR, config map[string]any) (TraceMap, error)`

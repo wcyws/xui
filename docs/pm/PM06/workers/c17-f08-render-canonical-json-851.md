@@ -17,4 +17,4 @@
 - PM 终验：fixed-head `go test -count=1`、`go test -count=1 -race`、`go vet`、`go build`（均限本 package）与
   `git diff --check` PASS。
 
-当前 C17-F01 实际消费本函数；[PR #852](https://github.com/wcyws/xui/pull/852) / [tracking #298](https://github.com/wcyws/xui/issues/298)。它只序列化 JSON，不替代 Xray 业务校验或节点 Apply。
+当前 C17-F01 实际消费本函数；[C17-F09](c17-f09-deployment-bundle.md)直接复用同次 CompiledNode.JSON，不重复调用本函数；[PR #852](https://github.com/wcyws/xui/pull/852) / [tracking #298](https://github.com/wcyws/xui/issues/298)。它只序列化 JSON，不替代 Xray 业务校验或节点 Apply。
