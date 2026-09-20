@@ -16,6 +16,8 @@ PM09 F06任务01a0bf36 latest01a0bf36-d42d-7fb1-83d6-7c21b44d0c23自然completed
 
 新正式PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 已在assigned50c4实际启动N10-F07结构化快照出口，actual Astra/medium、danger-full-access/never与自有环境按启动链核验。仅复用F06、绑定真实collector并返回同一Go DTO；PM已实读Reference/provider并冻结[Function #1381](https://github.com/wcyws/xui/issues/1381)：NewNodeSnapshotService保存绑定，GetNodeSnapshot(ctx)调用一次F06并每次重新观察；catalog唯一集成仍只F07五字段。产品仅metrics/get_node_snapshot.go及test，PM09 README/task；不扩IPC/JSON/CLI/Agent或覆写Controller readiness。PM自己管理Worker与产品验收/合并。
 
+用户“继续”到达后fresh发现F07 PM上一turn因403额度不足中断，按GITHUB额度例外已沿原PM/Worker及#1381/#1382恢复，未创建替代任务；Worker核验恢复由PM负责，不记产品RED或追加额度探测。[恢复回执](https://github.com/wcyws/xui/issues/1377#issuecomment-5750755003)。
+
 现中心三字段readiness Snapshot不作为完整Node采集DTO或覆写目标；不以空数据断言ready、不吞真实错误、不将多源观察说成原子，不复制PM10流量或PM12证书真相。F07/IPC/SSH/polling/Agent、完整ACME/限制和中心B账本仍分片实现。继任持续主线，不继承前任冻结、不因接管立即交接。
 
 ## 已交付文档结果

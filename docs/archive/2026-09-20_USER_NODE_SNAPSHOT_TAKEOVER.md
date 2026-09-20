@@ -134,3 +134,5 @@ PM实际启动补包：正式Worker01a0bf4a-3b23-7480-9acb-de88561bcd95在assign
 > 继续
 
 沿原Supervisor、当前PM09/Worker与#1381/#1382继续实现、独立验收和自然收口；已交付F06不重做，不创建替代任务。
+
+用户“继续”到达后fresh发现F07 PM上一turn因403额度不足中断，按GITHUB额度例外已沿原PM/Worker及#1381/#1382恢复，未创建替代任务；Worker核验恢复由PM负责，不记产品RED或追加额度探测。[恢复回执](https://github.com/wcyws/xui/issues/1377#issuecomment-5750755003)。
