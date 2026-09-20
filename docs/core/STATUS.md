@@ -12,6 +12,8 @@ PM12 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已合并3b74fa3f，
 
 正式PM09 `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 已在assigned efbb启动N10-F05证书遥测consumer，直接一次委托PM12同DTO/error；PM09是该片两catalog中F05签名/input/output/state/error唯一集成owner。产品仅metrics/certificate_snapshot.go及test、PM09 README/task；不改PM12或其他合同/shared/依赖，完整N10-F06外层/IPC/SSH/polling/Agent仍独立。PM09自然intake修正README旧F02当前状态及“证书producer尚缺”，保留真实能力/限制；实现和验收由PM负责。
 
+本任接管与两条证书链协调资料累积后停止新增派遣，已交付F07，继续等待已派PM09完成F05并自然最终返回；不催促或中断。之后fresh持久化本任全局链并按默认规则自动接续，不把当前冻结传给继任。
+
 ## 当前产品推进
 
 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已交付真实证书读侧：[验收](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)六项PASS0.099s、一个独立overlayPASS0.017s无SKIP，真实F05→生产Node migration/Meta→F07。证实新PEM与旧持久LastResult分离、私钥删除不影响读取、query_only只读、reopen、文件缺失及具体SQLite cause。无CA/DNS/生产安装或完整ACME/Core ready证明；DB/文件非原子。fixed/final/merge cert树同为9652a67b，final/merge整树dff1c228。[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)保存API、七文件与自然生命周期；后继PM09同类型消费正在推进。
@@ -26,7 +28,7 @@ PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359) 已交付：一次 
 
 N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux 八段系统观察：CPU 调用内 100ms，容量及逐网卡累计 bytes、uptime 秒、kernel release；根文件系统仅 `/`，全部接口含 loopback/virtual。失败段 nil+Unavailable 原因，不影响成功段；近邻观察不是统一原子时刻，不增加 cache/EMA/后台/公网探测。新增 gopsutil/v4 v4.26.8 及两个必要间接依赖，旧库未升级。[独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)两项定向测试及临时 native-source 对照 PASS、无 SKIP；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)保存九文件、真实错误/采样口径、可重现证据及自然生命周期。PM 正常双父 Git merge 后 GitHub 确认 MERGED，与 Git 一致；Supervisor 未重跑终验。
 
-这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，Core 指标与证书安装均已交付，完整外层仍待证书只读状态等真实来源。
+这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，Core指标、证书安装及真实读侧均已交付，证书collector正在接入，完整外层仍需独立装配。
 
 已交付的真实采集[#1349](https://github.com/wcyws/xui/pull/1349)、持久列表[#1351](https://github.com/wcyws/xui/pull/1351)、贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)是F04的真实来源，不重复实施或终验。F07 [PM验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明同次compiler双入口同用户真实Core→SQLite→出口、纯读/reopen与部分提交；PM10永久唯一拥有共享TrafficContributionSnapshot，PM09直接消费并拥有外层。node两total为inbound-total/outbound-total；client lifetime、本地cycle和中心B周期分开。逐行UpdatedAt只是持久写入时间，source不证明Core在线/完整采集/新鲜度；正常node:null/三[]不是ready或确认零用量，缺node和已解绑client行仍保留。raw/boot不输出不改变。
 
@@ -91,6 +93,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不宣称实时通知。本片证书安装与下一片证书状态读取均是主线必需provider；#287无新manifest ID，#288无新增已验收Dashboard/Nodes/Task DTO或独立corpus价值，#289无PM16brief，#292无formatter/version。PM具体none回执与触发事实已核；原#291/#1265已验收不重接。本轮证据见[#1367](https://github.com/wcyws/xui/issues/1367)。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不宣称实时通知。本轮证书读侧与遥测consumer均是主线必需依赖；#287无新manifest ID，#288无新增已验收Dashboard/Nodes/Task DTO或独立corpus价值，#289无PM16brief，#292无formatter/version。PM具体none回执与触发事实已核；原#291/#1265已验收不重接。本轮证据见[#1371](https://github.com/wcyws/xui/issues/1371)。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。

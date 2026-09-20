@@ -117,3 +117,7 @@ PM latest01a0bf0f-4e89-7202-b341-d9c3351c0835自然completed/error=null且最终
 PM09 `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 在efbb实际启动，rollout实核Astra/medium、danger-full-access/never，自有capi HOME/CODEX_HOME/gh/sudo。fetch基线3b74fa3f。唯一[Function #1375](https://github.com/wcyws/xui/issues/1375)、分支`codex/pm09-n10-f05-certificate-snapshot`，冻结task3e8d758b，领域tracking #805已同步。PM只实现一次F07同DTO/error委托，保留未接外层/生产Agent边界；其短包确认正式Worker已materialize，实际模型/权限启动验收及完整生命周期由PM完成。
 
 全局main STATUS尚为前任副本，本任唯一#1372已同步F07交付及F05消费在途，最终合并后进入main；不是重复派遣依据。PM09的Zcode none回执与本任fresh Reserve事实一致。
+
+## 自然收口边界
+
+本任接管与两条证书链协调资料累积后停止新增派遣，已交付F07，继续等待已派PM09完成F05并自然最终返回；不催促或中断。之后fresh持久化本任全局链并按默认规则自动接续，不把当前冻结传给继任。

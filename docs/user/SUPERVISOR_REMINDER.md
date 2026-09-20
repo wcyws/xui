@@ -12,6 +12,8 @@ PM12 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已合并3b74fa3f，
 
 正式PM09 `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 已在assigned efbb启动N10-F05证书遥测consumer，直接一次委托PM12同DTO/error；PM09是该片两catalog中F05签名/input/output/state/error唯一集成owner。产品仅metrics/certificate_snapshot.go及test、PM09 README/task；不改PM12或其他合同/shared/依赖，完整N10-F06外层/IPC/SSH/polling/Agent仍独立。PM09自然intake修正README旧F02当前状态及“证书producer尚缺”，保留真实能力/限制；实现和验收由PM负责。
 
+本任接管与两条证书链协调资料累积后停止新增派遣，已交付F07，继续等待已派PM09完成F05并自然最终返回；不催促或中断。之后fresh持久化本任全局链并按默认规则自动接续，不把当前冻结传给继任。
+
 ## 已交付文档结果
 
 第二轮限定范围的文档内容修订与复核已完成；用户优先关注的全局治理、启动入口与模板已一致，已知领域文档发现及报告/索引残留已清。结果见[STATUS](../core/STATUS.md)、[治理结论](../core/REVIEW_2026-09-14_ROUND2.md#全局治理收敛)与[范围报告](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)。不把这次文档完成当作产品完成或未来零错误保证。
