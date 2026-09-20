@@ -235,16 +235,58 @@ func parseCertificateChain(certificatePEM []byte) ([]*x509.Certificate, error) {
 		if !bytes.HasPrefix(trimmed, []byte("-----BEGIN CERTIFICATE-----")) {
 			return nil, errors.New("certificate candidate contains non-certificate PEM data")
 		}
-		block, next := pem.Decode(trimmed)
-		if block == nil || block.Type != "CERTIFICATE" {
+		beginLineEnd := bytes.IndexByte(trimmed, '\n')
+		if beginLineEnd < 0 || string(bytes.TrimSuffix(trimmed[:beginLineEnd], []byte{'\r'})) != "-----BEGIN CERTIFICATE-----" {
+			return nil, errors.New("certificate candidate contains an invalid certificate PEM block")
+		}
+
+		const endMarker = "-----END CERTIFICATE-----"
+		cursor := beginLineEnd + 1
+		blockEnd := 0
+		nextStart := 0
+		for cursor <= len(trimmed) {
+			lineEnd := bytes.IndexByte(trimmed[cursor:], '\n')
+			if lineEnd < 0 {
+				lineEnd = len(trimmed)
+			} else {
+				lineEnd += cursor
+			}
+			line := bytes.TrimSuffix(trimmed[cursor:lineEnd], []byte{'\r'})
+			if bytes.HasPrefix(line, []byte("-----BEGIN ")) {
+				return nil, errors.New("certificate candidate contains a nested PEM block")
+			}
+			if bytes.HasPrefix(line, []byte("-----END ")) && string(line) != endMarker {
+				return nil, errors.New("certificate candidate contains an invalid PEM end block")
+			}
+			if string(line) == endMarker {
+				blockEnd = lineEnd
+				if lineEnd < len(trimmed) {
+					nextStart = lineEnd + 1
+				}
+				break
+			}
+			if lineEnd == len(trimmed) {
+				break
+			}
+			cursor = lineEnd + 1
+		}
+		if blockEnd == 0 {
+			return nil, errors.New("certificate candidate contains an unterminated certificate PEM block")
+		}
+
+		block, blockRest := pem.Decode(trimmed[:blockEnd])
+		if block == nil || len(blockRest) != 0 || block.Type != "CERTIFICATE" {
 			return nil, errors.New("certificate candidate contains an invalid certificate PEM block")
 		}
 		certificate, err := x509.ParseCertificate(block.Bytes)
 		if err != nil {
 			return nil, fmt.Errorf("parse certificate chain: %w", err)
 		}
+		if len(certificate.Raw) != len(block.Bytes) {
+			return nil, errors.New("certificate candidate contains trailing certificate data")
+		}
 		certificates = append(certificates, certificate)
-		rest = next
+		rest = trimmed[nextStart:]
 	}
 	if len(certificates) == 0 {
 		return nil, errors.New("certificate candidate contains no certificate PEM block")

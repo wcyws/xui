@@ -253,6 +253,7 @@ func TestCertificateInstallerRejectsDamagedOrMixedFullchainBeforeChangingFiles(t
 	writeFile(t, privateKeyTarget, oldPrivateKey, 0o640)
 
 	badCandidates := map[string][]byte{
+		"damaged leading PEM":   append([]byte("-----BEGIN CERTIFICATE-----\n damaged\n-----END CERTIFICATE-----\n"), certificatePEM...),
 		"damaged trailing PEM":  append(append([]byte(nil), certificatePEM...), []byte("-----BEGIN CERTIFICATE-----\n damaged\n-----END CERTIFICATE-----\n")...),
 		"mixed private-key PEM": append(append([]byte(nil), certificatePEM...), pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: []byte("not a certificate")})...),
 	}
