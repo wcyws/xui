@@ -273,3 +273,12 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 `NewNodeSnapshotService(collectors NodeSnapshotCollectors)` 只绑定 caller 提供的五个非nil真实 collector；`GetNodeSnapshot(ctx) NodeSnapshot` 每次直接调用一次 F06，原样传递本次 context，重新观察。constructor 不采样，service 不拥有 DB/provider 生命周期。返回同一五段 Go DTO/Duration/Err，保留 F01/F02 内部 Unavailable、F03-F05 原值与 error、正常空及独立成功；不推导 ready、统一时间或原子性。
 
 同一 service 的真实空→填充→缺 PEM→SQLite cause 与最小 context/once/identity 用例已独立验证。来源为本机 OS/Core 真实观察或 Unavailable、同库 Node migration/Meta node.id/运行配置/CounterRepo，以及实际本地安装→PM12 F07→证书 collector；旧累计/解绑行、逐行时间、原证书安装结果保留，query_only 与 readback 证明只读。仅本机结构化 Go 服务，不含 JSON/error codec、stdout、IPC/SSH/polling/生产 Agent、CA/full ACME/Core-loaded 或实际 systemd 部署。实现、Reference、固定证据与生命周期见 [task](workers/n10-f07-get-node-snapshot.md)。
+
+
+## N02-F08 命令 JSON 出口
+
+`telemetry.NewSnapshotHandler(NodeSnapshotProvider) command.Handler` 绑定真实 `*metrics.NodeSnapshotService`，一次请求调用一次 `GetNodeSnapshot(ctx)`。命令 `snapshot` 使用既有 `command.xui/v1` 信封，示例 `{"schema_version":"command.xui/v1","request_id":"snapshot-1","command":"snapshot","payload":{}}`；无业务参数。caller 用现有 registry 注册该 handler，信封/版本/分帧仍由 PM01 common 处理；生产注册与 Agent 装配另行闭合。
+
+JSON 五段 `system/xray/running_config/traffic/certificates` 各含 `value`、`duration_ns`（int64 纳秒）、`error`（null 或原 Error() 文本）。Value 使用原 DTO/JSON 字段和单位，不复制 PM10/PM12 来源真相。F01/F02 的内部 Unavailable 保留；正常空与实际错误区分，段错误和其他成功数据一起传输。handler 只在请求解码或 JSON 编码失败时返回 error；正常输出的 command `ok=true` 不代表节点 ready。Current PEM 与持久 LastResult.Time、旧累计/解绑 client/逐行 UpdatedAt 原样保留，多源与 DB/文件非原子，无90秒过滤或完整 NodeDTO 覆写三字段 readiness。
+
+冻结合同、实际实现/验收与固定生命周期由 [本片 task](workers/n02-f08-handle-snapshot.md) 和 #805/#1386 保存。当前实现尚在途，独立验收完成后更新本页当前状态；不将合同声明当作验证通过。
