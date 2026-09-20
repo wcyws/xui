@@ -8284,19 +8284,19 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N10-F05 — `CollectCertificateSnapshot()`
+## N10-F05 — `CollectCertificateSnapshot() ([]cert.CertificateSnapshot, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | 证书状态。 |
-| Input | 无 |
-| Output | CertSnapshot |
+| Input | 无参数；NewCertificateSnapshotCollector(provider CertificateSnapshotProvider) 绑定 N09-F07 GetCertificateSnapshot provider，caller 使用同库 Meta 构造真实 reader |
+| Output | PM12 同一 []cert.CertificateSnapshot 与 error；ProfileID、CertificatePath、DNSNames、NotAfter、LastResult InstallationResult 原样保留；正常无记录为非nil空列表 |
 | Caller / actor | N10-F06 |
 | Calls | N09-F07 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | State DB/文件 |
+| State / side effect | 一次直接委托 N09-F07，不复制切片/DTO、不管理 DB/文件、不猜 Meta key 或扫描目录。PM12 永久拥有 DTO/error/安装结果；当前 PEM 事实与最近持久安装结果原值保留，非跨DB/文件原子。不读私钥、不缓存/重试/fallback，不推断签发/续签/Core-loaded/ready；N10-F06 外层、IPC/SSH/polling/生产 Agent 独立。 |
+| Result / debug | 原样返回 N09-F07 error；Meta/decode/read/parse 失败为 nil 加 CertificateSnapshotError，保留 ProfileID/Step 与真实 cause，不包装/吞错或折成空成功。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
