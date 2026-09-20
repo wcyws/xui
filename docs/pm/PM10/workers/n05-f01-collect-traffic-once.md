@@ -54,6 +54,10 @@ The Xboard reference at commit `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` was re
 
 Pinned official Xray source commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` was read at `app/dispatcher/default.go:155-183` and `app/stats/command/command.go:163-180`. It confirms `user.Email` → one global `user>>>...>>>traffic>>>uplink/downlink` counter via `GetOrRegisterCounter`, and `reset=false` reads `Value()` while reset=true calls `Set(0)`. Adopted non-destructive one-user aggregation; rejected reset reads and per-binding summing.
 
+### PM disposition of read-only review findings
+
+The read-only Spec review raised two general-contract concerns. PM disposition keeps the product tree at `53258846`: (1) no duplicate-raw rejection or new test is added because the same pinned official Xray source uses `map[string]*Counter` (`app/stats/stats.go:15`), registers/gets counters by unique name (`:38-62`), and `VisitCounters` iterates that map under its read lock (`:89-97`); together with `command.go` this makes the concrete provider’s returned names unique, so defensive duplicate handling is outside this frozen slice. (2) an existing baseline for a mapped scope with no raw entry in this call does not upgrade `BootChanged`; this slice reports boot changes for scopes actually observed and written, plus the node baseline used by the node write, while an unobserved scope does not participate in this round’s metering. The historical review wording was not promoted into a new product requirement. PM independently accepted the unchanged product commit and focused real-Core evidence at [PR #1349 acceptance comment](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957).
+
 ## Verification evidence
 
 Focused commands (Go `1.25.0` at `/usr/local/go/bin/go`):
