@@ -829,6 +829,7 @@
   - PM05/PM06 Xray contracts
   - PM08 Xray reload
   references:
+  - acmesh-official/acme.sh
   - go-acme/lego
   - xeefei/X-Panel
   reference_policy: targeted_only

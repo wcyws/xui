@@ -7092,7 +7092,7 @@
 | Responsibility | 读取节点元数据。 |
 | Input | key |
 | Output | value |
-| Caller / actor | N00-F01;N08-F02;N09-F07 |
+| Caller / actor | N00-F01;N08-F02;N09-F05;N09-F07 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_META_GET |
@@ -8176,12 +8176,12 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 安装到固定路径。 |
-| Input | 候选证书、目标固定路径及旧文件恢复上下文 |
-| Output | error |
+| Responsibility | 验证本机候选后安装到显式固定路径，并生产 PM12 安装记录。 |
+| Input | 显式 profileID、预期域名、本机候选 PEM/fullchain 与配对私钥路径、固定目标路径及本次旧文件恢复上下文 |
+| Output | error（保留实际步骤与文件/Meta cause）；调用方恢复上下文记录本次备份及替换事实 |
 | Caller / actor | N09-F03 |
-| Calls | N03-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | N03-F04;N03-F05 |
+| State / side effect | PM12 在现有 cert 包永久拥有 cert.installations 单 key JSON；同库 Meta Get/Set 按 profile 保路径及最近持久化 install stage/outcome/time，保留其他 profile。文件与 SQLite 非跨介质原子；持久失败返回真实 cause，不冒称该尝试已记录。成功仅表示文件与安装记录成功；保留恢复材料，不表示签发/续签/Core 加载/限制 ready。域名和到期由后继读真实 PEM，不缓存。 |
 | Result / debug | 验证候选后替换；保留本次失败恢复上下文。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

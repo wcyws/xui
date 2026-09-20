@@ -91,8 +91,8 @@
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
-| Node ACME适配 | `acmesh-official/acme.sh` | N09现存适配入口、策略保存与renew/install/reload；固定commit见Reference Manifest |
-| ACME/DNS接口对照 | `go-acme/lego` | 签发、续签和错误分类，不据参考直接更换现存adapter |
+| Node ACME适配 | `acmesh-official/acme.sh` | 已选 acme.sh 合同与安装/恢复源码；当前实际代码只有 restart leaf，固定 commit 见 Reference Manifest |
+| ACME/DNS接口对照 | `go-acme/lego` | 证书文件/资源写入和真实 PEM 读取对照；不据参考更换已选 ACME 框架 |
 | 域名/证书产品流程 | `xeefei/X-Panel` | 交互步骤；保留 Node 自治 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
@@ -122,9 +122,13 @@
 
 ## 当前状态
 
-Node ACME领域实现按fresh代码核对；Controller HTTPS来源已由PM00合同解决，不再是PM12待决或开工前置。
+N09-F05 已通过 PM 独立验收，唯一 Function [#1369](https://github.com/wcyws/xui/issues/1369) / PR [#1370](https://github.com/wcyws/xui/pull/1370)；领域 [tracking #1030](https://github.com/wcyws/xui/issues/1030) 与全局 [#1367](https://github.com/wcyws/xui/issues/1367)。可恢复技术合同与来源见 [N09-F05 任务](workers/N09-F05.md)，[PM 验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)保存真实验证及范围限制。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+`NewCertificateInstaller(meta).InstallCertificateFiles(input)` 验证本地 PEM/fullchain、配对私钥与显式预期域名，保存本次旧文件备份后安装，并经同一 Node SQLite 的 Meta Get/Set 生产 `cert.installations`。PM12 永久拥有 `CertificateInstallations` / `CertificateInstallation` / `InstallationResult`。按 profile 保固定路径及最近持久化 install 结果，保留其他 profile；文件与 SQLite 非跨介质原子，失败保真实 cause/恢复材料，持久失败不能冒称本次已记录。成功仅表示文件与安装记录成功。
+
+本轮 PM `01a0bef5-0cab-79f1-86d2-b399740192f2`，assigned `456d/xui`，实核 Astra/medium、danger-full-access/never、自有 capi 环境。唯一 Worker `01a0bef7-b05a-70b3-86b6-f02c2761c57a`，assigned `40fb/xui`，实核 Luna/max、danger-full-access/never，已自然 completed/error=null 并释放分支；无活动 Worker。fixed 产品 `725beac8`、Worker final `5e52b92cbbdf729519407e0bdbb03abee96d0ea7`；合并/归档/分支及工作树终态以 tracking 最终回执为准。
+
+后继分别为 F07 同库 Meta + 指定 PEM 只读、PM09 N10-F05 消费同一 DTO、F06 外层恢复/限制重施加。域名/到期取真实 PEM 的 DNSNames/NotAfter，不造缓存；本片和既有 restart leaf 均不表示完整签发/续签/业务就绪。调用方负责串行安装、保管恢复上下文及备份回收，尚未接入生产 Agent。Controller HTTPS 继续使用 PM00 显式 PEM 合同。
 
 ## 接口与任务证据
 
