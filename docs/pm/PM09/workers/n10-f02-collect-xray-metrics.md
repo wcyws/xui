@@ -2,7 +2,7 @@
 
 ## 任务与唯一链
 
-PM09 tracking [#805](https://github.com/wcyws/xui/issues/805)，Function [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`，基线 `a6134534480158d17871bbc0a703697f792ea774`，一个 PR。PM `01a0beca-bf1e-7193-af8d-5873d130d547`，assigned39f5。Worker 实际为 `gpt-5.6-luna/max`、assigned cwd `a45d`、`danger-full-access/never`；`capi` 自有 HOME/CODEX_HOME，`gh`/sudo 已实核（`sudo -n -l` 为 `(ALL : ALL) ALL` 与 `(ALL) NOPASSWD: ALL`，`sudo -n id` 为 uid=0 root）。Worker 已在既有远端分支接管，未新建工作树。
+PM09 tracking [#805](https://github.com/wcyws/xui/issues/805)，Function [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`，基线 `a6134534480158d17871bbc0a703697f792ea774`，一个 PR。PM `01a0beca-bf1e-7193-af8d-5873d130d547`，assigned39f5。正式 Worker ID `01a0bece-2f47-7762-a898-382b6886673e`，实际为 `gpt-5.6-luna/max`、assigned cwd `a45d`、`danger-full-access/never`；`capi` 自有 HOME/CODEX_HOME，`gh`/sudo 已实核（`sudo -n -l` 为 `(ALL : ALL) ALL` 与 `(ALL) NOPASSWD: ALL`，`sudo -n id` 为 uid=0 root）。Worker 已在既有远端分支接管，未新建工作树。
 
 所有恢复从实际 assigned cwd 的 `docs/README.md` → USER_REQUIREMENTS → USER_DIALOGUE 专题索引 → archive/README 索引 → 本 Worker task → fresh Role/Git/GitHub/代码。Role/模型/权限/生命周期按 DELIVERY，GitHub 按 GITHUB。不得换到其他人的目录编辑或自行另建工作树。
 
@@ -42,6 +42,7 @@ PM 唯一集成 `docs/pm/PM09/README.md` 和两 catalog 中 N10-F02 input/output
 - `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test -mod=readonly ./internal/node/metrics -run '^TestXrayMetricsCollectorAgainstPinnedXray$' -count=1 -v` 通过。该测试启动上述真实官方 Core loopback fixture，实际读取 N04-F05 PID/RSS、`/proc/<pid>/exe version`、同 PID fd/net TCP/UDP，并排除当前测试进程控制 socket；systemctl 仅为 protocol fixture，不是 systemd 服务验收。
 - `XUI_EXPECT_SYSTEMD_UNAVAILABLE=1 /usr/local/go/bin/go test -mod=readonly ./internal/node/metrics -run '^TestXrayMetricsCollectorReportsRealSystemdFailure$' -count=1 -v` 通过。当前 PID1 是 `supervisord`；未注入时生产 `systemctl` 真实失败被保留为 runtime 与 `NRestarts` 的独立 cause，未宣称真实 systemd 服务部署通过。
 - 证据边界：测试 fixture 仅 loopback 且自动清理；未改系统服务、未探测公网。collector 不提供跨段原子快照、readiness、配置端口推断、完整 Push 或 F06 外层错误/时延。
+- 正式实现提交为 `8bd47787daaa8d70763412f486b22f84c72188fe`；唯一 PR [#1366](https://github.com/wcyws/xui/pull/1366) 已创建并保持 OPEN，当前实现 head 为该提交。task 文档本次收尾提交会仅补充最终 Worker/PR 证据，不改变产品代码。
 
 ## 最小验证与证据边界
 
