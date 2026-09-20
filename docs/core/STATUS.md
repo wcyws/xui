@@ -18,7 +18,9 @@ PM17 C01-F23 已沿原任务恢复并交付：[#1329](https://github.com/wcyws/x
 
 PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8da4e`，#1332 CLOSED。`NewRevisionService(writer).CreateRevision(ctx,frozen)` 生成一次随机ID并把完整同次Frozen交F23保存，返回repository真实结果；不重读/编译、保存Draft或推进applied。[PM独立验收](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198)的8项定向测试通过，真实SQLite/reopen与源后续编辑分离、失败无新增记录及cause成立；Supervisor已核固定验收与merge的drafts树同为`7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`。Worker已由PM自然完成后归档，PM最终返回且自然completed/error=null后已归档，3627/39c7干净目录和唯一任务分支均回收；[最终记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5748622931)。
 
-配置冻结与版本保存已闭合；[Reviewer定向结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)已返回并自然完成归档：下一唯一切片为PM06 C17-F09纯Bundle组装，已请求正式PM06。builder接显式revision ID、同次compiled及caller opaque policy，复用现有v2容器；PM10完整A/B策略与资格来源仍缺，Node当前只消费四字段collection policy，故不启动完整PrepareDeployment。GetRevision、PM10完整策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继，不能以版本保存代替部署成功。
+配置冻结与版本保存已闭合；[Reviewer定向结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)已返回并自然完成归档：下一唯一切片为PM06 C17-F09纯Bundle组装，正式PM06 `01a0bde9-af0c-7a31-9a47-b701567c6170` 已实际启动，Astra/medium/full/never已核；唯一[#1334](https://github.com/wcyws/xui/issues/1334)/[#1335](https://github.com/wcyws/xui/pull/1335)，Worker由PM管理。builder接显式revision ID、同次compiled及caller opaque policy，复用现有v2容器；PM10完整A/B策略与资格来源仍缺，Node当前只消费四字段collection policy，故不启动完整PrepareDeployment。GetRevision、PM10完整策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继，不能以版本保存代替部署成功。
+
+本Supervisor因上下文开始混合多轮状态，已停止新增调度；当前唯一待返回PM为PM06/#1334，允许自然完成后再fresh持久化和交接，不中断其Worker。本次用户禁止自动创建第三个Supervisor，因此提供完整手动接续材料；该轮收尾不约束后继经用户指定后的产品主线。
 
 ## 2026-09-14 文档修复结果
 
