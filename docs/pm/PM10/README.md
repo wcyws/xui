@@ -141,15 +141,17 @@
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 当前尚无真实完整状态来源，不能用最新 view 或空 provider 补齐。PM17 同次 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交付；本领域后继应直接消费其真实产物。
 
-仍未闭合：N05-F01 采集调度、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
+仍未闭合：N05-F01 单次采集入口、独立的周期调用/生产装配、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
 ## 当前交付与下游接口
 
-本轮 [C23-F03 typed B policy repository 前置](workers/c23-f03-client-policy-repository.md)，[#1343](https://github.com/wcyws/xui/issues/1343)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1342。PM `01a0be23-9e65-78b0-afe0-995f984fb4f2`，Astra/medium，assigned `/home/capi/.codex/worktrees/9927/xui`，capi 自有 HOME/CODEX_HOME/gh，danger-full-access/never；基线 `b8b500aed7ed57ad462738b11921677696e213fa`。唯一分支 `codex/pm10-c23-f03-client-policy-1343`；最小合同已冻结，唯一 Worker 待创建/启动核验。
+本轮 [C23-F03 typed B policy repository 前置](workers/c23-f03-client-policy-repository.md)，[#1343](https://github.com/wcyws/xui/issues/1343)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1342。PM `01a0be23-9e65-78b0-afe0-995f984fb4f2`，Astra/medium，assigned `/home/capi/.codex/worktrees/9927/xui`，capi 自有 HOME/CODEX_HOME/gh，danger-full-access/never；基线 `b8b500aed7ed57ad462738b11921677696e213fa`。唯一分支 `codex/pm10-c23-f03-client-policy-1343`；唯一 Worker `01a0be26-7832-7152-b604-c6d48029b848` 已实际启动，Luna/max、danger-full-access/never、assigned `/home/capi/.codex/worktrees/7d36/xui`，创建基线 `b8b500ae`，产品提交 `464ff1dd`、文档交付 `b2eccc2b`，已自然 completed/error=null、干净 detach，并由 PM 归档；[PR #1345](https://github.com/wcyws/xui/pull/1345)。PM 已从实际 turn_context 核对模型/权限/目录。
 
 本片只保存全局 ClientID/QuotaBytes/Enabled/可空 ExpiresAt，真实 SQLite Put/Get 和 production migration 2011；不是完整 setter 或资格，不增加完整 Function 计数。reset 表示/执行、资格计算/同步与完整策略仍为后继依赖；0 只保存，不定义运行含义。详情与精确 allowlist 见任务文件，PM 唯一拥有 C23-F03 catalog 文档集成。
+
+[PM 独立验收](https://github.com/wcyws/xui/pull/1345#issuecomment-5749019487)在固定产品 head `464ff1ddd92552f6ce005ce0077e7554b4c56012` 独立核验六个产品路径并运行两项 SQLite repository 用例及八项 app migration 用例（另含两子例），均 PASS。2010→2011 仅新增一项，重开零新增；UTC 纳秒到期与 NULL、显式 0/Enabled、替换隔离、非空 Client/Binding/Draft/Node/A 原值不变以及错误保因均有证据。旧 Node A 实现、2010 定义和 production 注册未改；没有全仓测试或全 lint。
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
