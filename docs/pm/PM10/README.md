@@ -148,9 +148,11 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-本片 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md) 经 PM 验收随 [PR #1349](https://github.com/wcyws/xui/pull/1349) 交付，[Issue #1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346；合并及分支/目录回收的最终事实见 tracking 收口记录。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一交付分支 `codex/pm10-n05-f01-collect-1347`。
+当前任务：[N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md)，[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。PM `01a0be64-a34a-71c1-91a2-07694492392e`，assigned 7a5d，已核 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，基线 `ef1f43d22d010c4a3882ceeabc124b885b195353`；唯一分支 `codex/pm10-n03-f13-counter-list-1350`。Worker 待启动核验。
 
-Worker `01a0be44-791c-7623-be4d-df6f6668c236`（PM实核 Luna/max、danger-full-access/never，assigned bacd）产品 `53258846`、末次仅文档 `6df0e5f7` 均已集成。最新 turn 自然 completed/error=null，clean detached；PM已原生归档并回核。无 Active Worker，不恢复旧 Role；PM 自身归档由 Supervisor 负责。
+冻结 `CounterRepo.List(CounterFilter{ScopeType, ScopeID string}) ([]TrafficCounter,error)`：空字段不限、非空精确 AND，按 scope_type/id 升序，全字段原值读取；正常空集合，失败保 cause 且不返回部分列表。仅补齐 N05-F06/F07 的既有直接 provider，不承诺贡献出口已消费；无 schema/迁移、重计量、周期调用、额度/reset/资格或生产装配。
+
+已交付 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)：[PR #1349](https://github.com/wcyws/xui/pull/1349) MERGED、[Issue #1347](https://github.com/wcyws/xui/issues/1347) CLOSED，merge `ef1f43d22d010c4a3882ceeabc124b885b195353`。原 PM/Worker 已自然完成归档，目录和唯一任务分支已回收；[最终证据](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)。不恢复已结束采集 Role。
 
 可调用 `traffic.NewTrafficCollector(nodeID, policyProvider, bootProvider, statsProvider, counterReader, deltaApplier).CollectTrafficOnce(ctx)`，返回五字段 `TrafficCollectReport` 与 error。绑定现有 `state/trafficpolicy.Repository`、`xray.RuntimeStatusProvider`/`StatsProvider`、`counters.CounterRepo` 和 `traffic.CounterService`；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id，串行调用并保证持久 maps 与实际运行 Core 匹配。无新身份或 schema。
 
@@ -172,6 +174,7 @@ Zcode: none（本片是节点主线必需累计源及状态一致性；#287 没�
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n03-f13-counter-list](workers/n03-f13-counter-list.md)
 - [n05-f01-collect-traffic-once](workers/n05-f01-collect-traffic-once.md)
 - [c23-f03-client-policy-repository](workers/c23-f03-client-policy-repository.md)
 - [c23-f01-node-quota-repository](workers/c23-f01-node-quota-repository.md)
