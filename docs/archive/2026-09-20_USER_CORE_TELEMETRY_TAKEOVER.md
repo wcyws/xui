@@ -127,3 +127,5 @@ PM 最终启动短包给出唯一分支 `codex/pm09-n10-f02-collect-xray-metrics
 > 额度问题中断, 请继续(原班人马)
 
 原 Reviewer latest `01a0bed4-25a4-79f2-83ac-a601b913108f` 与原 PM 最新 `01a0bee2-4146-73e3-ad5d-355d608e3e21` 均 fresh 确认为 403 用户额度不足而 failed，尚未最终交付。收到用户“继续”后直接向这两个原任务发恢复指令，不归档、不替代、不重复新建，不把额度限制记为项目 RED；Worker 仍由原 PM 核实并恢复/验收。fetch 后产品 PR #1366 Open，head `8bd47787daaa8d70763412f486b22f84c72188fe`；全局 #1363/#1364 与原分支保持，保留当前三份未提交全局文档修改。
+
+恢复已实际启动：原 PM 最新 turn `01a0bee4-ccfd-7853-a363-55c0f90c0d65`、原 Reviewer 最新 turn `01a0bee5-29af-75c2-a823-6e5f18273765` 均 inProgress/error=null。PM fresh 回执确认 assigned39f5、自有环境/sudo和原 #1365/#1366；原 Worker 最新 interrupted/error=null 且缺最终包，PM只恢复原Worker完成已有代码/test/task收尾，不重做实现。后续独立验收与README/catalog集成仍由原PM负责。

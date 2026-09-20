@@ -4,7 +4,7 @@
 
 ## 当前接管
 
-用户已明确额度中断后“原班人马”继续。原 PM09 与只读 Reviewer 因额度 403 中断，现已向同一任务发送恢复指令；产品沿 #1365/#1366、全局沿 #1363/#1364 继续，不创建替代 Role，Worker 仍由原 PM 管理。恢复实际启动与最终交付分别 fresh 核验。
+用户已明确额度中断后“原班人马”继续。原 PM09 与只读 Reviewer 因额度 403 中断，现已在同一任务实际恢复（latest turn inProgress/error=null）；产品沿 #1365/#1366、全局沿 #1363/#1364 继续，不创建替代 Role，Worker 仍由原 PM 管理。最终交付仍须独立验收及 fresh 生命周期核验。
 
 2026-09-20 按默认自动继任持续主线。Supervisor `01a0bec7-c92a-7630-897b-e057ee578ff7` 在 assigned 01ef 完成唯一启动链和完整交接，实际 Astra/medium、danger-full-access/never、自有环境及 gh/sudo。fetch 后 HEAD/main/origin/main=`a6134534480158d17871bbc0a703697f792ea774`，clean；唯一全局协调 [#1363](https://github.com/wcyws/xui/issues/1363)。
 
