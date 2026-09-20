@@ -126,9 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357) 已在原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 完成 PM 独立验收，合并与生命周期最终事实见 #805；两项最小用例 PASS（0.019s，无 SKIP）。直接消费 N05-F07 同一 `TrafficContributionSnapshot/error`，真实 Node SQLite/provider 已验证。第二轮文档修复的有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md) / [#1360](https://github.com/wcyws/xui/issues/1360)，PM `01a0beac-4d56-7162-a6b3-83aaed762b70`（assigned1c16，实际 Astra/medium、danger-full-access/never，capi 自有环境与 sudo）。基线 `4ca131a09c02cea59fcca84132a9b76f2fd4e0de`；唯一分支 `codex/pm09-n10-f01-collect-system-metrics-1360`。Active Worker：尚未创建，task/Reference/合同先持久化。
 
-Active Worker：none。唯一 Worker `01a0bea0-7888-7d63-80e0-40d00d16dbc4`（assigned88dd，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null，PM 已原生归档并回核。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 在 assigned f2ea（实际 Astra/medium、同权限、自有 capi 环境）负责本 PR 最终合并与唯一分支/clean Worker 目录回收，最终事实见 #805；PM自身任务和目录保留交Supervisor核对。
+[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) 已沿 #1357/#1359 交付并完整收口，真实 Node SQLite/provider 两项验证与旧 Role 生命周期见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)；本轮不重验。第二轮文档修复有效证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
 
 - **持久 Dashboard 读链已装配**：C01-F35/F36 [SnapshotRepo](workers/c01-f35-f36-snapshot-repository.md)（#1150）、C28-F01 [PersistedSummaryReader](workers/c28-f01-persisted-summary-reader.md)（#1153）均已合并。PM00 `RunControllerMigrations` 注册 migration 2007；`cmd/xpanel-controller/main.go` 用同一 DB 构造 NodeRepo/SnapshotRepo 和 reader，经 `BuildController` → `Services` → `BuildRouter` → C02-F58 对外服务，PM16 production REST 消费真实 summary。
 - **polling 独立未闭合**：command 的 `NodePollingScheduler` 仍为 nil。`StartController` 记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling`，继续启动 HTTP；它没有使已注入的 persisted reader 强制 unavailable。reader 是否可信由配置 Node 全集及每份 Snapshot 的实际内容与 freshness 决定，不能据有 reader 宣称 polling 正常，也不能据 scheduler nil 宣称持久层/reader 不存在。
@@ -217,6 +217,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md)
 - [N10-F04 累计贡献 collector](workers/n10-f04-collect-traffic-snapshot.md)
 - [N10-F03 单运行配置 collector](workers/n10-f03-collect-slot-snapshot.md)
 - [N10-F03 migration consumer 断言修正证据](workers/n10-f03-v5-consumer-assertion.md)
