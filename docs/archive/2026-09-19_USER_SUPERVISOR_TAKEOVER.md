@@ -28,3 +28,11 @@ Zcode 以当前 docs/core/ZCODE\_COLLABORATION.md 为准，当前启用；旧 me
 前任 Supervisor `01a0b50a-8fc3-7f60-9b23-189c4457394f`，host `remote-ssh-codex-managed:capi`。新任务 fresh确认接管后再归档前任，不在前任仍有活动工作时归档。原手动暂停包位于 `/home/capi/.codex/task-artifacts/pm00-draft-validation-1323-paused/`，只作历史证据，不能据其“PAUSED”恢复旧状态。
 
 ```
+
+## 2026-09-20 原任务恢复
+
+PM17 C01-F23 的原任务因用户额度不足中断；用户在本 Supervisor 任务中回复：
+
+> 继续
+
+按既有额度恢复规则沿原 PM/Issue 继续，不新建替代角色。当前执行事实见 [STATUS](../core/STATUS.md) 与 [协调 Issue #1325](https://github.com/wcyws/xui/issues/1325)。
