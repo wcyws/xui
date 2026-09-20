@@ -30,6 +30,7 @@
 - `internal/node/quota`
 - `internal/node/ipc/traffic`
 - `internal/node/state/counters`
+- `internal/contracts/traffic`（共享累计观察 DTO，PM10 唯一落盘）
 - `internal/contracts/trafficpolicy`
 - `internal/node/state/trafficpolicy`
 - `internal/node/state/enforcement`
@@ -46,7 +47,7 @@
 - PM01 node state core
 - PM04 client contract
 - PM08 Xray runtime control
-- PM09 snapshot/event contracts
+- PM09 外层 Snapshot/Event contracts；流量 DTO 由 PM10 自有 shared traffic 提供
 
 **目标交付（实现状态见下方）：**
 - 实现中心全局Client B账本/限制、Node A独立额度、持久流量采集与本地enforcement。
@@ -84,7 +85,7 @@
 - PM01 node state core
 - PM04 client contract
 - PM08 Xray runtime control
-- PM09 snapshot/event contracts
+- PM09 外层 Snapshot/Event contracts；流量 DTO 由 PM10 自有 shared traffic 提供
 - PM07 Bundle contract（仅部署文档接入阶段）
 
 直接caller/callee与跨PM归属按 [active调用边](../../catalog/active_call_edges.csv)精确查询，避免在本页重复维护易漂移计数。
@@ -148,7 +149,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前任务
 
-N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) 已冻结[最小合同](workers/n05-f07-snapshot-traffic.md)，协调 #1352。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` 实核 Astra/medium、danger-full-access/never、capi 自有环境；assigned 4c4d，baseline b4fb84fb，唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。唯一正式 Worker 待创建/启动核验，PR 待创建。只交付持久累计出口，后继 F06/F11/F12/PM09/Push 不启动。
+N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) 已冻结[最小合同](workers/n05-f07-snapshot-traffic.md)，协调 #1352。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` 实核 Astra/medium、danger-full-access/never、capi 自有环境；assigned 4c4d，baseline b4fb84fb，唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。唯一正式 Worker `01a0be87-be89-7741-94db-405612f96777` 已在 assigned 130a 启动，rollout 实核 Luna/max、danger-full-access/never 与 capi 自有 HOME/CODEX_HOME/gh；sudo 权限定向核对中。PR 待创建。只交付持久累计出口，后继 F06/F11/F12/PM09/Push 不启动。
 
 ## 当前交付与下游接口
 

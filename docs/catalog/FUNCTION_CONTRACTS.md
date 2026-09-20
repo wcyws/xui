@@ -7674,11 +7674,11 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 生成 Controller 拉取结构。 |
-| Input | 无 |
-| Output | TrafficContributionSnapshot |
+| Input | 构造注入同库 node.id 与 CounterLister；SnapshotTraffic() 无参数，一次 List(CounterFilter{}) |
+| Output | (trafficcontract.TrafficContributionSnapshot, error)；PM10 唯一共享 DTO：node_id/source/node/clients/inbounds/outbounds；正常空为 node:null 与三个 []，错误为零 DTO 并保 cause |
 | Caller / actor | N10-F04 |
 | Calls | N03-F13 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 只读已提交四 scope 原值；node 映射 inbound_total/outbound_total，方向组保留 scope_id/lifetime/cycle/逐行 updated_at（持久写入时间，非完整采集或 freshness）。保留解绑 client 与缺 node 时的 client；raw/boot 不输出不修改。不采集/查 policy/重算 cycle/管理 DB。缺身份或依赖、node 身份冲突、不支持 scope/List 错误失败；PM09/中心账本/生产装配另行交付。 |
 | Result / debug | 稳定node/user身份、来源、累计与采集信息；节点A周期不改全局用户贡献累计。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -8275,11 +8275,11 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | node/inbound/outbound/client。 |
-| Input | 无 |
-| Output | TrafficSnapshot |
+| Input | 注入 N05-F07 SnapshotTraffic provider；调用方保证外层目标与同库 node.id 来源一致 |
+| Output | (trafficcontract.TrafficContributionSnapshot, error)；直接消费 PM10 internal/contracts/traffic DTO，不复制 TrafficSnapshot 结构 |
 | Caller / actor | N10-F06 |
 | Calls | N05-F07 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 后继尚未实现；只搬运 N05-F07 同一 DTO/error，不覆盖来源 node_id，不以 readiness 阈值拒收累计。保留正常 []/node:null、逐行持久写入时间和失败区别；不声明统一采样时间/freshness/完整采集。PM09 继续拥有外层 Snapshot/readiness/error-duration 与传输编排；不负责中心水位入账。 |
 | Result / debug | State DB |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
