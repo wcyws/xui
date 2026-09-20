@@ -2,7 +2,7 @@
 
 ## Current and scope
 
-Issue [#1340](https://github.com/wcyws/xui/issues/1340), PM tracking [#715](https://github.com/wcyws/xui/issues/715), coordination [#1338](https://github.com/wcyws/xui/issues/1338). Baseline `d1aad9a8c28c8d2c14f477bcd9c0b6a86a478505`; unique branch `codex/pm10-c23-f01-node-quota-1340`; PR pending. PM `01a0be08-d8de-7851-9cb5-431b18a52dc6`, Astra/medium, capi own environment, assigned `6c5c/xui`, danger-full-access/never. Worker creation pending.
+Issue [#1340](https://github.com/wcyws/xui/issues/1340), PM tracking [#715](https://github.com/wcyws/xui/issues/715), coordination [#1338](https://github.com/wcyws/xui/issues/1338). Baseline `d1aad9a8c28c8d2c14f477bcd9c0b6a86a478505`; unique branch `codex/pm10-c23-f01-node-quota-1340`; PR pending. PM `01a0be08-d8de-7851-9cb5-431b18a52dc6`, Astra/medium; Worker `01a0be0c-d0cc-7192-92d3-fc5222a84057`, Luna/max, capi own environment, assigned `/home/capi/.codex/worktrees/f016/xui`, danger-full-access/never. Worker is active; implementation and focused verification are in progress.
 
 This is a **partial prerequisite of C23-F01**, not complete SetNodeQuota or complete TrafficPolicy. Complete setter still owns quota/resetPolicy/mode persistence and C23-F09/SSH dispatch. Reset representation/execution, downstream policy/eligibility and dispatch are explicit remaining dependencies; no completed Function count is added.
 
@@ -48,6 +48,15 @@ Only startup chain: actual assigned cwd `docs/README.md` -> `docs/user/USER_REQU
 
 At each meaningful phase maintain this task's current interface, evidence and remaining scope; remove stale startup/execution claims while preserving useful fixed evidence. If an index/current outside this file needs change, report precise lines to PM; do not edit them. Use own capi HOME/CODEX_HOME/auth and assigned cwd, full access/never, no shared /work/xui or other Role checkout writes. PM owns final README/tracking/catalog/index closure.
 
-## Evidence
+## Current implementation and evidence (2026-09-20)
 
-Pending implementation and independent PM acceptance.
+- `internal/controller/traffic/node_quota.go` defines the three-field `NodeQuotaPolicy` and validates nonempty NodeID, nonnegative bytes, and the existing three-mode `NodeUsageMode.Valid()` values.
+- `internal/controller/store/traffic/node_quota.go` binds caller-owned `*sql.DB` and implements `PutNodeQuota` with one SQLite `INSERT ... ON CONFLICT ... RETURNING` statement plus read-only `GetNodeQuota`; missing rows return NotFound wrapping `sql.ErrNoRows`, and invalid/DB/context paths return zero values while retaining causes where present.
+- `migrations/controller/traffic/migrations.go` defines migration 2010 `create_node_quota_policies` with one scalar row per Node, explicit `NOT NULL` NodeID, nonnegative quota and the three mode checks. `internal/controller/app/migrations.go` composes the traffic definitions after the existing domains.
+- `internal/controller/store/traffic/node_quota_test.go` uses a real temporary SQLite file through production `RunControllerMigrations` and proves all three modes, zero round-trip, per-Node replacement isolation, missing-row non-creation, invalid replacement preservation, context cancellation cause, and close/reopen persistence.
+- `internal/controller/app/migrations_test.go` preserves the existing Draft/Revision table and metadata assertions while checking migration 2010, ten applied migrations, idempotent reopen, and the new quota table.
+- Focused verification currently passes: `/usr/local/go/bin/go test ./internal/controller/store/traffic ./internal/controller/app`; `git diff --check` passes. Worker direct `sudo -n -v` requires a password; no system change is needed for this task, and this is not recorded as a direct sudo capability proof.
+
+## Remaining delivery boundary
+
+Worker still must complete final allowlist/diff review, commit and push the unique branch, create the one PR linked to #1340 and #715, record the exact head and final focused commands here, then switch to detached clean state. PM independently reviews, accepts/repairs/merges and closes this bounded prerequisite. Complete setter/reset representation/execution, policy dispatch, eligibility, usage ledger, Node integration and all other C23-F01/TrafficPolicy work remain outside this slice.
