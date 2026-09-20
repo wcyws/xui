@@ -98,3 +98,5 @@ Zcode：none，本片是主线必需且涉及私钥/恢复的 provider，不可�
 正式 PM `01a0bef5-0cab-79f1-86d2-b399740192f2` 在 assigned456d 已实际启动，latest turn `01a0bef5-0efc-7571-a1e2-12408887d7b1` inProgress/error=null；rollout实核 Astra/medium、danger-full-access/never。产品allowlist与六全局文档隔离，PM自行处理普通Reference/实现与Worker生命周期。
 
 PM启动短包进一步确认自有环境、gh/sudo、tracking #1030无待恢复Worker和F05无重复任务；唯一产品分支 `codex/pm12-n09-f05-install-certificate-files`。PM负责其README旧句与F06 leaf文档整理，Supervisor没有接管领域设计。全局文档已提交 `eef86f60`，唯一[PR #1368](https://github.com/wcyws/xui/pull/1368)；六文件allowlist、完整原始委派逐字保全、181处本地链接/锚点及diff检查通过。
+
+PM再次短包确认唯一Worker已实际启动，真实Luna/max、danger-full-access/never，由PM管理；[Function #1369](https://github.com/wcyws/xui/issues/1369)、[冻结task](https://github.com/wcyws/xui/blob/codex/pm12-n09-f05-install-certificate-files/docs/pm/PM12/workers/N09-F05.md)与#1030已互链，冻结提交`ec514d6a`。Supervisor仅收PM启动证据，不读取Worker未提交实现或测试进程。

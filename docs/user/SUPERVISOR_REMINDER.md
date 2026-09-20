@@ -6,7 +6,7 @@
 
 2026-09-20 本任 `01a0bef3-1a6a-7f13-9a2d-74199702e8c0` 在 App assigned e1dd 完成唯一启动链，实际 Astra/medium、danger-full-access/never、自有环境与 gh/sudo；fetch 基线 `3bf481099c7b0c16b479d67069b54538fbe4af45`。完整委派、前任最终回执与 fresh 核验见[证书接管专题](../archive/2026-09-20_USER_CERT_INSTALL_TAKEOVER.md)。前任 latest turn 自然 completed/error=null、无活动工作后已归档回核，clean/detached 01ef 定向回收；c002及锁、六preservation refs和旧stack/bundle继续保全。唯一全局链为[#1367](https://github.com/wcyws/xui/issues/1367)/[#1368](https://github.com/wcyws/xui/pull/1368)。
 
-[证书依赖Review](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)与fresh实现一致：PM12 N09-F05先完成真实证书安装及记录生产，后继分别N09-F07→PM09 N10-F05。正式PM `01a0bef5-0cab-79f1-86d2-b399740192f2` 已在assigned456d实际启动；具体字段、Reference选择、Worker和产品验收/合并由PM负责。PM12唯一集成本片两catalog字段、F05新增GetMeta调用及反向caller/edge、module-map的PM12 acme.sh Reference；不改F07/F06等未实施合同，不扩repository/migration/PM00注册或PM01代码。
+[证书依赖Review](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)与fresh实现一致：PM12 N09-F05先完成真实证书安装及记录生产，后继分别N09-F07→PM09 N10-F05。正式PM `01a0bef5-0cab-79f1-86d2-b399740192f2` 已在assigned456d实际启动，唯一[Function #1369](https://github.com/wcyws/xui/issues/1369)及Worker已由PM核验；具体字段、Reference选择、Worker和产品验收/合并由PM负责。PM12唯一集成本片两catalog字段、F05新增GetMeta调用及反向caller/edge、module-map的PM12 acme.sh Reference；不改F07/F06等未实施合同，不扩repository/migration/PM00注册或PM01代码。
 
 本任持续主线，不继承前任冻结，也不因接管立即交接。Core指标#1366已真实合并，原班额度恢复任务均自然交付，不恢复已结束Role。继承覆盖558/1571点（35.5%）、204/534项（38.2%），不是端到端完成率；本次安装尚未完成，不预增计数。Supervisor不实现、终验、返修或合并产品。
 
