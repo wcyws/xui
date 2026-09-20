@@ -4,9 +4,9 @@
 
 N03-F12 `AddDelta(scope, directionalDelta, cycleDelta, rawUplink, rawDownlink, xrayBootID)` 返回 `(TrafficCounter, error)`。同一 SQLite statement 以 directional delta 累计 uplink/downlink lifetime totals，以独立 `cycleDelta` 累计 `cycle_usage`，并替换 raw uplink/downlink、boot ID 和更新时间；RETURNING 返回已提交行。
 
-N05-F04 `CounterService.ApplyCounterDelta` 按上述参数序列原样、恰一次转发，直接返回 committed row 或原 provider error identity/cause；不重算 mode、不增加 wrapper/retry/fallback。future node caller 传 [N05-F05](n05-f05-compute-node-usage.md) 计算结果，client/inbound/outbound scope 传 directional sum。
+N05-F04 `CounterService.ApplyCounterDelta` 按上述参数序列原样、恰一次转发，直接返回 committed row 或原 provider error identity/cause；不重算 mode、不增加 wrapper/retry/fallback。已交付的 N05-F01 对 node scope 传 [N05-F05](n05-f05-compute-node-usage.md) 计算结果，client/inbound/outbound scope 传 directional sum。
 
-调用目标为 N05-F01 → N05-F04 → N03-F12；后一个实际调用已存在，N05-F01 尚未实现。现有 schema 已有 cycle/raw/boot 列，本修正未新增 migration。完整 policy 存取及中心稳定身份/编译映射也已存在，不能从本片原交付范围推断它们尚缺；节点已应用映射、资格、采集调度、跨节点账本与 Agent 主链仍须闭合。
+N05-F01 → N05-F04 → N03-F12 实际调用链已由 [#1349](https://github.com/wcyws/xui/pull/1349) 闭合。现有 schema 已有 cycle/raw/boot 列，本修正未新增 migration。完整 policy 存取及中心稳定身份/编译映射也已存在，不能从本片原交付范围推断它们尚缺；节点已应用映射、资格、采集调度、跨节点账本与 Agent 主链仍须闭合。
 
 ## 固定版本交付与验证
 

@@ -148,7 +148,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-当前任务：[N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md)，[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。PM `01a0be64-a34a-71c1-91a2-07694492392e`，assigned 7a5d，已核 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，基线 `ef1f43d22d010c4a3882ceeabc124b885b195353`；唯一分支 `codex/pm10-n03-f13-counter-list-1350`。Worker 待启动核验。
+当前任务：[N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md)，[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。PM `01a0be64-a34a-71c1-91a2-07694492392e`，assigned 7a5d，已核 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，基线 `ef1f43d22d010c4a3882ceeabc124b885b195353`；唯一分支 `codex/pm10-n03-f13-counter-list-1350`。唯一 Worker `01a0be67-275b-7462-8841-7a3daea6b0a3` 已实际启动于 assigned 6137；PM 从 rollout 核 Luna/max、danger-full-access/never，Worker 核 capi 自有 HOME/CODEX_HOME/gh/sudo；基线 ef1f43d2，冻结任务 d4d94859。
 
 冻结 `CounterRepo.List(CounterFilter{ScopeType, ScopeID string}) ([]TrafficCounter,error)`：空字段不限、非空精确 AND，按 scope_type/id 升序，全字段原值读取；正常空集合，失败保 cause 且不返回部分列表。仅补齐 N05-F06/F07 的既有直接 provider，不承诺贡献出口已消费；无 schema/迁移、重计量、周期调用、额度/reset/资格或生产装配。
 
@@ -166,7 +166,7 @@ PM 在固定 head `30e6e4df46d54c03aff5d1c6d148b37ef233b9d5` 独立审阅三产�
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-Zcode: none（本片是节点主线必需累计源及状态一致性；#287 没有新增已接受 Reference ID，#288/#289/#292 的 UI DTO/资产/export 触发条件未因本片改变）。
+Zcode: none（本片是下一步贡献出口主线必需的列表 provider；#287 没有新增已接受 Reference ID，#288/#289/#292 的 UI DTO/资产/export 触发条件未因本片改变）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 

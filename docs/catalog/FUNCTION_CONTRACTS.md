@@ -7208,11 +7208,11 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
 | Responsibility | 列出计数器。 |
-| Input | CounterFilter |
-| Output | []TrafficCounter |
+| Input | CounterFilter{ScopeType, ScopeID string}；空字段不限，非空字段精确相等并以 AND 组合 |
+| Output | []TrafficCounter, error；按 scope_type ASC、scope_id ASC 返回全部已存字段；空匹配为非 nil 空集合，失败为 nil 集合并保留 cause |
 | Caller / actor | N05-F06;N05-F07 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 只读 caller 已打开并迁移的同一 Node SQLite traffic_counters；不管理库、不重计量、不改变累计/cycle/raw/boot/time。读/扫描/迭代/时间解析失败不返回部分列表；N05-F06/F07 消费另行交付。 |
 | Result / debug | COUNTER_REPO_LIST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
