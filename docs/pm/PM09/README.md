@@ -126,9 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md) / [#1360](https://github.com/wcyws/xui/issues/1360) 已完成 [原 PR #1361](https://github.com/wcyws/xui/pull/1361) 的 PM 独立验收，fixed head `d8589dbb41bb422b94a9aab9d17491e73110aa06`；两项定向测试 PASS（0.209s，无 SKIP），另一次临时原生来源对照 PASS。实际 CPU/load/memory/swap/root disk/逐网卡/uptime/kernel 与失败段保留已验证，详细口径与可复查证据见 task；合并与生命周期最终事实见 #805。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md) / [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。PM `01a0beca-bf1e-7193-af8d-5873d130d547`（assigned39f5，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/sudo/gh）已 fresh 核对基线 `a6134534` 与只读来源。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`；Worker 创建待核验，PR待实现。N04-F05复用、实际 executable version、systemd自动重启计数、进程socket合同和Reference见task；不扩F06/装配/readiness。
 
-Active Worker：none（已自然返回且无待返修）。唯一正式 Worker `01a0beaf-5c0c-70f1-8098-691fbd544c1a`（assigneda8ba，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null。PM `01a0beac-4d56-7162-a6b3-83aaed762b70`（assigned1c16，实际 Astra/medium、同权限、capi 自有环境与 sudo）负责原 PR 合并后原生归档回核、唯一分支/clean Worker 目录回收；最终状态由 #805 同轮同步。PM 保持可见、assigned workspace clean/detached 返回 Supervisor，不开下一 Function。
+[N10-F01](workers/n10-f01-collect-system-metrics.md) 已沿 #1360/#1361 交付并自然完整收口，真实系统来源和验证限制见 task，[最终生命周期包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)。
 
 [N10-F04](workers/n10-f04-collect-traffic-snapshot.md) 已沿 #1357/#1359 交付并完整收口，真实 Node SQLite/provider 两项验证与旧 Role 生命周期见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)；本轮不重验。第二轮文档修复有效证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
 
@@ -219,6 +219,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md)
 - [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md)
 - [N10-F04 累计贡献 collector](workers/n10-f04-collect-traffic-snapshot.md)
 - [N10-F03 单运行配置 collector](workers/n10-f03-collect-slot-snapshot.md)
