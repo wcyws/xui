@@ -1,6 +1,6 @@
 # N10-F01 — CollectSystemMetrics
 
-PM09 唯一任务；[Function #1360](https://github.com/wcyws/xui/issues/1360)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。基线 `4ca131a09c02cea59fcca84132a9b76f2fd4e0de`，唯一分支 `codex/pm09-n10-f01-collect-system-metrics-1360`；Worker 已在实际 assigned cwd 开始实现，PR 在提交后建立。PM Session `01a0beac-4d56-7162-a6b3-83aaed762b70`。
+PM09 唯一任务；[Function #1360](https://github.com/wcyws/xui/issues/1360)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。基线 `4ca131a09c02cea59fcca84132a9b76f2fd4e0de`，唯一分支 `codex/pm09-n10-f01-collect-system-metrics-1360`；[唯一 PR #1361](https://github.com/wcyws/xui/pull/1361) 已完成 PM 固定 head 独立验收，合并与生命周期最终事实见 #805。PM Session `01a0beac-4d56-7162-a6b3-83aaed762b70`。
 
 ## 唯一启动链及责任
 
@@ -47,12 +47,26 @@ PM 文档额外仅 `docs/pm/PM09/README.md`。PM 唯一 catalog 集成权仅 `do
 
 修改链：本机真实 OS provider → 独立段值/失败 → SystemMetrics；未来外层消费者未接。没有假 provider/no-op 产品完成、债或临时变通。Worker 完成时补 exact commit/PR、实际路径/依赖、命令结果、样例值、来源与尚未闭合外层边界。
 
-## Worker current（2026-09-20）
+## Worker 交付与环境证据（2026-09-20）
 
-- Fresh 实际环境：cwd `/home/capi/.codex/worktrees/a8ba/xui`，Linux 用户 `capi`；已从 App detached HEAD 切回唯一分支，当前实现基线仍为 task commit `9a6a50383a17717ab9ef59a0bb0f5af4530dd6bb`，与远端同名分支一致；产品基线 `origin/main=4ca131a09c02cea59fcca84132a9b76f2fd4e0de`。未编辑共享 `/work/xui` 或其他保全资源。
+- Fresh 实际环境：cwd `/home/capi/.codex/worktrees/a8ba/xui`，Linux 用户 `capi`；已从 App detached HEAD 切回唯一分支，启动基线为 task commit `9a6a50383a17717ab9ef59a0bb0f5af4530dd6bb`，启动时与远端同名分支一致；产品基线 `origin/main=4ca131a09c02cea59fcca84132a9b76f2fd4e0de`。未编辑共享 `/work/xui` 或其他保全资源。
 - 当前用户环境证据：`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`；`gh auth status --hostname github.com` 显示当前账号 `wcyws` 已登录、active、HTTPS、repo scope；`sudo -n id` 返回 `uid=0(root) gid=0(root) groups=0(root)`。
-- 实际新增：`internal/node/metrics/system_metrics.go` 定义 Linux `SystemMetrics` 与八个 nullable typed sections；`system_metrics_linux.go` 依次读取 CPU、一次 `unix.Sysinfo` 的 load/swap/uptime、gopsutil memory/root disk/逐接口 network、一次 `unix.Uname` kernel；`system_metrics_test.go` 覆盖真实八段范围/单位、成功空列表的非 nil 表示以及 `HOST_PROC` 文件失败后 memory nil + 原因保留、disk/uptime/kernel 保留。
+- 实际新增：`internal/node/metrics/system_metrics.go` 定义 Linux `SystemMetrics` 与八个 nullable typed sections；`system_metrics_linux.go` 依次读取 CPU、一次 `unix.Sysinfo` 的 load/swap/uptime、gopsutil memory/root disk/逐接口 network、一次 `unix.Uname` kernel；`system_metrics_test.go` 覆盖真实八段范围/单位以及 `HOST_PROC` 文件失败后 memory nil + 原因保留、disk/uptime/kernel 保留。
 - Worker 复读并采用 Reference：MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `/tmp/xui-system-metrics-reference-server.go` 对应 `internal/web/service/server.go` Status 67–142、GetStatus 462–605、CPU 约 730–810；保留其 gopsutil 选型，不采用缓存/EMA、虚拟接口过滤、速率历史、公网探测、后台刷新或失败归零。Worker 同时实读 gopsutil/v4 `v4.26.8` exact `7d254a02800683e5a322b09e1843d3399f66f307` 的 `cpu/cpu.go`、`cpu/cpu_linux.go`、`mem/mem_linux.go`、`disk/disk_unix.go`、`net/net_linux.go`、`load/load_linux.go`、`host/host_linux.go`；load/swap/uptime 采用本片明确的单次 `x/sys/unix.Sysinfo`，kernel 采用 `unix.Uname`。
 - 依赖变更：直接新增 `github.com/shirou/gopsutil/v4 v4.26.8`；Linux CPU 编译链新增间接 `github.com/tklauser/go-sysconf v0.3.16`、`github.com/tklauser/numcpus v0.11.0`；复用既有 `golang.org/x/sys v0.47.0`。未升级无关库，未加入 gopsutil 其他 OS/测试依赖。
 - 定向验证（当前 shell 未把 `go` 放入 PATH，使用当前用户缓存的 Go 1.25.0）：`/home/capi/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64/bin/go test -mod=readonly ./internal/node/metrics -run TestSystemMetrics -count=1 -v`、gofmt 与 `git diff --check` 均 PASS。一次真实输出：`cpu=0.84% load=(0.96,0.90,0.69) memory=(6343622656/10148290560/16491913216 bytes) swap=(379072512/6063370240/6442442752 bytes) disk=(14563618816/952508805120/967089201152 bytes) network_interfaces=3 uptime=787178s kernel=6.18.15`；失败证明保留 `memory="couldn't read .../missing-proc/meminfo: ... no such file or directory"`，同时 disk/uptime/kernel 非 nil。该样例是单次当前 Linux 观测，不代表固定值。
-- 交付证据：实现与首轮 task/环境/验证记录提交为 `59f5d6a29dc426240af8d62bfab1bc09a5050bf3`，已推送唯一分支 `codex/pm09-n10-f01-collect-system-metrics-1360`；唯一产品 PR [#1361](https://github.com/wcyws/xui/pull/1361) 当前 OPEN，正文关联 `Closes #1360`、tracking `#805`、协调 `#1356`。N10-F06 外层组合、IPC/SSH、polling、Agent composition、readiness 与其他 collector 仍由后继 Function/PM 负责；PM 固定 head 验收前不合并。Worker 不修改 PM README、catalog 或其他 Function 文件。
+- 交付证据：实现与首轮 task/环境/验证记录提交为 `59f5d6a29dc426240af8d62bfab1bc09a5050bf3`，已推送唯一分支 `codex/pm09-n10-f01-collect-system-metrics-1360`；唯一产品 PR [#1361](https://github.com/wcyws/xui/pull/1361)，正文关联 `Closes #1360`、tracking `#805`、协调 `#1356`。N10-F06 外层组合、IPC/SSH、polling、Agent composition、readiness 与其他 collector 仍由后继 Function/PM 负责；PM 独立验收与生命周期见下方及 #805。Worker 不修改 PM README、catalog 或其他 Function 文件。
+
+## PM 固定 head 独立验收
+
+- Fixed head / Worker final：`d8589dbb41bb422b94a9aab9d17491e73110aa06`；实现提交 `59f5d6a29dc426240af8d62bfab1bc09a5050bf3`。PM 在 assigned1c16 checkout 此 head，产品 `internal/node/metrics` tree=`da9b4e144a71ff2a375b8bf1e2eccdb890be5307`；全文复核三个新文件、依赖差异、调用链与分段失败，无产品返修、业务删除或债。
+- 实际正式 Worker `01a0beaf-5c0c-70f1-8098-691fbd544c1a`，assigneda8ba，PM 实读 turn_context 为 Luna/max、danger-full-access/never；最新 turn `01a0beaf-5d63-7ee1-91e2-a1f8f349b458` 自然 completed/error=null。原生归档/目录分支回收在原 PR 合并后由 PM 完成，最终事实见 #805；PM 自身保持可见。
+- `/usr/local/go/bin/go test -mod=readonly ./internal/node/metrics -run TestSystemMetrics -count=1 -v`：2 PASS，0.209s，无 SKIP；真实 eight sections 与 HOST_PROC 文件失败测试通过。失败时 memory=nil，Unavailable 保留具体 missing-proc/meminfo 打开失败，disk/uptime/kernel 非 nil；该读取失败也影响 CPU/network，不把它误称为只损坏 memory 的注入。
+- PM 额外一次临时只读 test overlay 调用同一固定产品代码，对照原生来源；未修改产品或加入永久测试矩阵。CPU 调用耗时 `101.634676ms`，usage=`1.6528926777547355%`；memory total=`16491913216`、available=`10157395968`、used=`6334517248` bytes；swap total=`6442442752`、free=`6063353856`、used=`379088896` bytes；disk total=`967089201152`、free=`952508817408`、used=`14563606528` bytes；load=`1.1318359375/0.7080078125/0.64453125`；uptime=`787506s`；kernel=`6.18.15`。
+- 来源校验：`/proc/meminfo` MemTotal/SwapTotal ×1024 与结果相等；`statfs /` Blocks=`236105762` × Bsize=`4096` 与 disk total 相等；kernel 对照 `/proc/sys/kernel/osrelease`，uptime 对照 `/proc/uptime`（sysinfo 整秒与文件小数允许秒级差）；`/proc/loadavg=1.13 0.71 0.64` 与 sysinfo 精度相符。动态 available/used/load 是近邻观察，不要求后读数相等。
+- 逐网卡原生前后夹验通过：`lo rx/tx=761710133/761710133`，`ztjlh2gtdq=2035976995/16113941373`，`eth0=14655674810/27231451379` bytes；全部 names 与 `/proc/net/dev` 一致，每个值位于调用前后同源 counter 范围内，包括虚拟网卡与 loopback。临时校验命令/源码随 PR 的 PM 验收评论保全，可按 assigned cwd 重放。
+- gopsutil CPU Linux Times 对某些读取失败返回空 slice 而非底层 cause；本实现把空 percent 转成明确 `cpu percent returned no samples` unavailable，不冒充 0。Memory errors 保留库错误文本；所有段按现有 provider 精度，不扩监控产品。
+- Standards/Spec：仅本片允许文件；新直接依赖 gopsutil v4.26.8、两个 Linux CPU 间接依赖，go 指令与原库版本/校验和均未改；只读 API→真实 OS→typed 段值/Unavailable 闭合；无 cache/daemon/EMA/retry/公网探测，无流量账本含义。gofmt/diff-check PASS。Worker 初始 PR 正文 shell 引号问题已原 PR 修正，不影响产品。
+- PM 整理本 task 的启动时态与一条无依据的“成功空列表已测试”措辞，保留实际测试覆盖；README current/索引与两个 catalog 的 N10-F01 input/output/state 精确同步，不改任何其他行或字段。Zcode: none（#287 无新 Reference manifest ID；#288 本片未交付 Dashboard/Nodes/Task DTO 或新增可选 corpus 价值；#289 无 PM16 brief；#292 无 formatter/version；本 collector 是主线必需 provider）。
+
+本片只交付 N10-F01；N10-F06 外层/readiness/error-duration、IPC/SSH/production polling/Agent composition、中心 F11 水位/F12 资格及完整策略/Push/Apply 仍独立未闭合，不能以系统网卡累计代替 Core 贡献或用户 B 账本。最终 Issue/PR/final/merge SHA、归档与回收回核统一见 #805 本片最终包。
