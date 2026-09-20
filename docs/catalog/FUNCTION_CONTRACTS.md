@@ -8316,19 +8316,19 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N10-F07 — `GetNodeSnapshot()`
+## N10-F07 — `(*NodeSnapshotService).GetNodeSnapshot(ctx context.Context) NodeSnapshot`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | 返回结构化NodeSnapshot，IPC负责编码，CLI负责stdout。 |
-| Input | 无 |
-| Output | NodeSnapshot |
+| Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理 |
+| Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型 |
 | Caller / actor | N02-F08 |
 | Calls | N10-F06 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | Agent返回结构化快照，IPC编码，CLI才输出stdout JSON。 |
+| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。生产装配、IPC/SSH/CLI/polling独立。 |
+| Result / debug | F06五段 Value/Duration/Err 原样返回：F01/F02内部Unavailable保留且nil外层Err不代表ready；F03-F05原DTO和exact error/cause同时保留，失败不短路独立成功、不伪装空成功。仅结构化Go返回，无JSON/error codec或stdout，IPC编码另片。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md) / [#1379](https://github.com/wcyws/xui/issues/1379) / [PR #1380](https://github.com/wcyws/xui/pull/1380)，协调 #1377。PM `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 在 assigned4116，实际 Astra/medium；唯一原生 Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` 在 assigned9b10，实际 Luna/max；均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。基线 `f028dc41`，唯一分支 `codex/pm09-n10-f06-build-node-snapshot`。Worker final `59bab169`，PM 固定集成 `60074e2b` 已[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)：3 PASS、0 SKIP、0.598s。Worker 已自然 completed/error=null 并归档回核，无活动 Worker或待返修；原 PR 合并与最终 Git/回收事实见 #805。本 PM 不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md) / [#1381](https://github.com/wcyws/xui/issues/1381) / [PR #1382](https://github.com/wcyws/xui/pull/1382)，协调 #1377。PM `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 在 assigned50c4，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。源基线 `40f41f8b`，唯一分支 `codex/pm09-n10-f07-get-node-snapshot`。Worker final `afce5699`，PM 固定集成 `dcdeb17d` 已[独立验收](https://github.com/wcyws/xui/pull/1382#issuecomment-5750760469)：2 PASS、0 SKIP、0.446s，无返修。唯一正式 Worker `01a0bf4a-3b23-7480-9acb-de88561bcd95`（assigned a2f0，实际 Luna/max、danger-full-access/never、自有环境）已自然 completed/error=null 并归档回核，无活动 Worker 或待返修。PM 额度中断后按用户“继续”沿原任务恢复，Worker 已完成故未重启或替换；原 PR 合并及精确资源回收见 #805 最终包。本 PM 不派下一 Function。
+
+[N10-F06](workers/n10-f06-build-node-snapshot.md) 已沿 #1379/#1380 交付，merge `40f41f8b930767d8c961f61125aa96c0c6c1886d`；[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)证明真实五来源与原 DTO/error，3 PASS、0 SKIP。原 PM/Worker 已自然完成归档、4116/9b10 与唯一分支已回收，详见 [最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)，不得恢复重做。
 
 [N10-F05](workers/n10-f05-collect-certificate-snapshot.md) 已沿 #1375/#1376 交付并自然收口，merge `db93e933b31cc0e8f582ea2a681167469f3a174a`；原 Worker/PM 均已自然完成归档，最终 Git/回收证据见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)。同 DTO/error、真实安装→F07→collector 和限制见 task。
 [N10-F02](workers/n10-f02-collect-xray-metrics.md) 已沿 #1365/#1366 交付并自然收口，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)保留固定树与生命周期；实际 Core/proc 及 systemd/IPv6 验证限制仍见本页末和 task。
@@ -222,6 +224,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md)
 - [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md)
 - [N10-F05 证书快照 collector](workers/n10-f05-collect-certificate-snapshot.md)
 - [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md)
@@ -261,3 +264,9 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 `BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot` 同步调用已绑定的 System/Xray/RunningConfig/Traffic/Certificates 五来源各一次。五个 `SnapshotSection[T]` 保留原 `Value`、独立 `Duration` 与 `Err`；F03/F04/F05 原值与 exact error 同时保留，失败不短路。F01/F02 没有返回 error，外层 Err=nil，但内部 Unavailable 原样保留，不能据此判定完整成功或 ready。PM10/PM12 DTO、切片、指针和原 cause 不转换；正常空与真实失败保持区别。
 
 真实生产 Node SQLite/Meta node.id→运行配置 service/collector、CounterRepo→累计出口/collector，与本机系统/Core 和真实本地证书安装→F07→证书collector，已经由三个定向用例及 PM 独立运行证明组合调用。包含原持久证书结果/时间、旧四scope累计及不同逐行时间、只读、缺 PEM、具体 SQLite cause、独立成功和一次调用/耗时证据。此 Go DTO 没有 wire/error 编码或新身份/统一时间；未改 Controller `node_id/state/observed_at` readiness，不宣称原子观察、完整遥测/Agent/ACME/Core-loaded 或真实 systemd 部署。Reference、固定提交、命令及生命周期见 [task](workers/n10-f06-build-node-snapshot.md)。
+
+## N10-F07 结构化快照服务出口
+
+`NewNodeSnapshotService(collectors NodeSnapshotCollectors)` 只绑定 caller 提供的五个非nil真实 collector；`GetNodeSnapshot(ctx) NodeSnapshot` 每次直接调用一次 F06，原样传递本次 context，重新观察。constructor 不采样，service 不拥有 DB/provider 生命周期。返回同一五段 Go DTO/Duration/Err，保留 F01/F02 内部 Unavailable、F03-F05 原值与 error、正常空及独立成功；不推导 ready、统一时间或原子性。
+
+同一 service 的真实空→填充→缺 PEM→SQLite cause 与最小 context/once/identity 用例已独立验证。来源为本机 OS/Core 真实观察或 Unavailable、同库 Node migration/Meta node.id/运行配置/CounterRepo，以及实际本地安装→PM12 F07→证书 collector；旧累计/解绑行、逐行时间、原证书安装结果保留，query_only 与 readback 证明只读。仅本机结构化 Go 服务，不含 JSON/error codec、stdout、IPC/SSH/polling/生产 Agent、CA/full ACME/Core-loaded 或实际 systemd 部署。实现、Reference、固定证据与生命周期见 [task](workers/n10-f07-get-node-snapshot.md)。
