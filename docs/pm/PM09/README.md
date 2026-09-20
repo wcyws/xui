@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。合同已冻结，[PR #1386](https://github.com/wcyws/xui/pull/1386) 在途；唯一正式 Worker `01a0bf7e-27fd-7b52-ab64-8781cb3646ef` 已实际启动，assigned 41c5、rollout 核 Luna/max、danger-full-access/never，setup `45447a84`。PM 独占 catalog 集成，待固定 head 独立验收；不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385) / [PR #1386](https://github.com/wcyws/xui/pull/1386)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。Worker final `3c238dbd`、PM fixed `26fbcccc` 已[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)：4 PASS、0 SKIP、0.665s，产品树 `99975e939345a8ba5458fc2ea67f8bed36934b5b` 一致，无固定后产品返修。唯一正式 Worker `01a0bf7e-27fd-7b52-ab64-8781cb3646ef`（assigned 41c5，实际 Luna/max、danger-full-access/never、自有环境及 sudo uid0）已自然 completed/error=null 并归档回核，无活动 Worker 或待返修。合并与精确资源回收最终事实见 #805 最终包；本 PM 不派下一 Function，向 Supervisor 返回后自然结束，本轮按用户最新要求手动交接。
 
 [N10-F07](workers/n10-f07-get-node-snapshot.md) 已沿 #1381/#1382 交付，merge `551861995ac6c567de2a8295e76992124452b1ef`；[独立验收](https://github.com/wcyws/xui/pull/1382#issuecomment-5750760469)证明真实五源服务，2 PASS、0 SKIP。原 PM/Worker 自然完成归档、50c4/a2f0 与唯一分支已回收；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750773385)保留 fixed/final/merge、额度恢复及自然生命周期，不恢复旧 Role。
 
@@ -281,4 +281,4 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 JSON 五段 `system/xray/running_config/traffic/certificates` 各含 `value`、`duration_ns`（int64 纳秒）、`error`（null 或原 Error() 文本）。Value 使用原 DTO/JSON 字段和单位，不复制 PM10/PM12 来源真相。F01/F02 的内部 Unavailable 保留；正常空与实际错误区分，段错误和其他成功数据一起传输。handler 只在请求解码或 JSON 编码失败时返回 error；正常输出的 command `ok=true` 不代表节点 ready。Current PEM 与持久 LastResult.Time、旧累计/解绑 client/逐行 UpdatedAt 原样保留，多源与 DB/文件非原子，无90秒过滤或完整 NodeDTO 覆写三字段 readiness。
 
-冻结合同、实际实现/验收与固定生命周期由 [本片 task](workers/n02-f08-handle-snapshot.md) 和 #805/#1386 保存。当前实现尚在途，独立验收完成后更新本页当前状态；不将合同声明当作验证通过。
+冻结合同、实际实现/验收与固定生命周期由 [本片 task](workers/n02-f08-handle-snapshot.md) 和 #805/#1386 保存。真实生产 SQLite/本地证书安装→F07→handler→registry/net.Pipe 已独立验证正常空、原数据/持久时间、真实文件和 SQLite cause 及独立成功；4 PASS、0 SKIP。生产注册/Agent、CLI/SSH/polling/parser/中心持久化仍独立。
