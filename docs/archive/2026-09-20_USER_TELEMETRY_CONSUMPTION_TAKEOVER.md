@@ -43,7 +43,7 @@ A#1341/B#1345与2010/2011、采集#1349/列表#1351、同次Frozen/typedRevision
 
 [#1353](https://github.com/wcyws/xui/pull/1353) 正常 MERGED，#1352 CLOSED；[#1355](https://github.com/wcyws/xui/pull/1355) 正常 MERGED，#1354 CLOSED。N05-F07 的既有 PM 验收与最终包作为已交付来源，不重跑产品终验。旧 #1348 平台 CLOSED/merged=false 与真实 Git 已集成的区别仍保留。
 
-本任全局文档唯一链为 [#1356](https://github.com/wcyws/xui/issues/1356)，分支 `codex/supervisor-telemetry-consumption-1356`。下一片确定为 PM09 N10-F04，只消费共享 DTO；新PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，latest turn inProgress/error=null；rollout实核Astra/medium、danger-full-access/never。完整外层 Snapshot/IPC/SSH/polling、中心水位和资格独立。
+本任全局文档唯一链为 [#1356](https://github.com/wcyws/xui/issues/1356)，分支 `codex/supervisor-telemetry-consumption-1356`。下一片确定为 PM09 N10-F04，只消费共享 DTO；新PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，latest turn inProgress/error=null；rollout实核Astra/medium、danger-full-access/never。PM回执确认自有环境与gh/sudo，唯一产品链为[#1357](https://github.com/wcyws/xui/issues/1357)/[#1359](https://github.com/wcyws/xui/pull/1359)。完整外层 Snapshot/IPC/SSH/polling、中心水位和资格独立。
 
 Reference 定向实际读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Jobs/TrafficFetchJob.php`：保留稳定用户身份与方向区分，不采用直接增量入账、倍率与队列拓扑；本片沿现有 Node metrics 单 provider 委托样式。既有 [Reviewer 边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315) 足够，不重复启动 Reviewer。
 

@@ -8,7 +8,7 @@
 
 N05-F01采集[#1349](https://github.com/wcyws/xui/pull/1349)、N03-F13列表[#1351](https://github.com/wcyws/xui/pull/1351)、N05-F07贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)均已交付，PM/Worker已自然收口。F07 [PM固定验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明真实Core→SQLite→只读出口；Supervisor不重复终验。PM10永久唯一拥有共享TrafficContributionSnapshot，PM09拥有外层快照。
 
-下一片为PM09 N10-F04最小collector，正式PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，实核Astra/medium、完全访问/never，latest turn正常进行。只接收同一DTO/error，保留node身份、四scope累计/cycle、逐行持久写入时间、正常空与失败区别。完整外层Snapshot、IPC/SSH/生产polling和中心水位/资格另行闭合。PM09在本片自然整理旧#1303禁开发措辞；旧轮要求不约束本任。
+下一片为PM09 N10-F04最小collector，正式PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，实核Astra/medium、完全访问/never，latest turn正常进行，唯一产品[#1357](https://github.com/wcyws/xui/issues/1357)/[#1359](https://github.com/wcyws/xui/pull/1359)。只接收同一DTO/error，保留node身份、四scope累计/cycle、逐行持久写入时间、正常空与失败区别。完整外层Snapshot、IPC/SSH/生产polling和中心水位/资格另行闭合。PM09在本片自然整理旧#1303禁开发措辞；旧轮要求不约束本任。
 
 A/B真实策略repository与2010/2011、同次Frozen/typedRevision/C10-F08及纯Bundle均已交付，不重做。完整setter/reset/资格/下发仍缺，0和nil不定义运行资格；不能空策略/全放行。node两total不是用户上传下载；client本地cycle不是中心B周期；空[]/node:null不是ready或已确认零消费。中心F11不得以raw-reset算法重加旧累计。
 

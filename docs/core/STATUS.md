@@ -8,7 +8,7 @@
 
 前任 `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 最新turn自然completed/error=null，已确认继任启动，有最终包且无活动工作，已原生归档回核；clean/detached 4a62回收。[完整委派与接管证据](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)。前轮全局#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已集成，不重复交付。
 
-N05-F07 #1355已交付，PM/Worker均自然完成归档，无待恢复Role；既有[Reviewer边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)足够。唯一下一片为PM09 N10-F04，把同一TrafficContributionSnapshot只读委托到Node metrics。正式PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，rollout实核Astra/medium、danger-full-access/never，latest turn正常进行；产品及领域文档归PM09，catalog仅授权其同步F04 input/output/state，其他合同不变。共享DTO仍唯一归PM10；全局文档归Supervisor。完整外层/传输/polling/中心水位及资格分别按真实依赖推进，不打包本轮。
+N05-F07 #1355已交付，PM/Worker均自然完成归档，无待恢复Role；既有[Reviewer边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)足够。唯一下一片为PM09 N10-F04，把同一TrafficContributionSnapshot只读委托到Node metrics。正式PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，rollout实核Astra/medium、danger-full-access/never，latest turn正常进行，唯一产品[#1357](https://github.com/wcyws/xui/issues/1357)/[#1359](https://github.com/wcyws/xui/pull/1359)；产品及领域文档归PM09，catalog仅授权其同步F04 input/output/state，其他合同不变。共享DTO仍唯一归PM10；全局文档归Supervisor。完整外层/传输/polling/中心水位及资格分别按真实依赖推进，不打包本轮。
 
 接管及普通Function收口不是停点；当前无新冻结或交接要求。Supervisor保持轻量，不实现、终验、返修或合并产品。c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
 
