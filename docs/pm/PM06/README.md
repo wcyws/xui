@@ -94,6 +94,14 @@
 - 输入 PM05规范化配置与明确 Core元数据，输出该次中心配置的目标 Core JSON、校验结果与差异，供 PM17预览和 PM07 Push。
 - 编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
 
+## C17-F09 交付
+
+[Function #1334](https://github.com/wcyws/xui/issues/1334) / [产品 PR #1335](https://github.com/wcyws/xui/pull/1335)，[task](workers/c17-f09-deployment-bundle.md)，[tracking #298](https://github.com/wcyws/xui/issues/298)。[PM 独立验收](https://github.com/wcyws/xui/pull/1335#issuecomment-5748700110) fixed `92a185a69a942b7437a9076e795e3d3650015408`，compiler tree `b6cc4b6352fd7288c8ea72be8015799ecd629396`；四个定向测试与错误表三项通过，真实持久 revision→Bundle wire→Node Inspect/Extract 闭环。
+
+`BuildDeploymentBundle(revisionID string, compiled CompiledNode, policy json.RawMessage) (*bundle.Bundle,error)` 直接组装既有 Bundle v2；metadata、final JSON 与显式 opaque policy 保留，失败 nil 产物并保 cause。不重编译、不读 DB、不生成 ID；缺策略不授权部署。PM07 完整 PrepareDeployment/Push 与 PM10 完整策略仍待其真实依赖，详见下游交接。
+
+唯一 Worker `01a0bdeb-f5a2-7031-b4a7-733f044f885f` 使用 Luna/max、完全访问/never，在 assigned `8677/xui` 自然 completed/error=null，最终返回并由 PM 归档；无 Active Worker。PM assigned `2515/xui`、Astra/medium、完全访问/never，双方当前用户自身环境已核验。唯一分支 `codex/pm06-c17-f09-deployment-bundle` 的 merge、回收及实际路径终态以 tracking 最终回执为准。
+
 ## 已交付能力
 
 [C17-F01 CompileNode](workers/c17-f01-compile-node.md) 已通过 PM 独立验收：[Function #1245](https://github.com/wcyws/xui/issues/1245) / [PR #1246](https://github.com/wcyws/xui/pull/1246) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileNode(CompileInput) (CompiledNode,error)` 消费同次 PM05 聚合与显式身份/Core/version/APIAddress/patch presence/value，返回同一 final Config/JSON、ClientIdentities、InboundBindings、OutboundIdentities、Warnings/Validation 与 Trace。当前renderer支持并验证26.7.28（接受v前缀），不代表产品永久版本限制。
@@ -127,11 +135,31 @@ PM17 [C10-F06 / #1264](https://github.com/wcyws/xui/pull/1264) 已在一次短�
 | 编译预览 HTTP | C02-F20 与实际装配 [#1286](https://github.com/wcyws/xui/pull/1286)：POST /api/v1/nodes/{id}/draft/compile 调用同次持久预览 |
 | 配置读取 HTTP | C10-F01 [#1290](https://github.com/wcyws/xui/pull/1290)、C02-F17 [#1294](https://github.com/wcyws/xui/pull/1294)、实际装配 [#1296](https://github.com/wcyws/xui/pull/1296)：GET /api/v1/nodes/{id}/draft 返回持久 Draft 和独立只读绑定视图；该 GET 不提供编译原子快照 |
 
+PM17 [C10-F06 CompileFrozen / #1328](https://github.com/wcyws/xui/pull/1328)、[C01-F23 / #1329](https://github.com/wcyws/xui/pull/1329) 与 [C10-F08 / #1333](https://github.com/wcyws/xui/pull/1333) 已交付：同次完整 Frozen 可真实持久化为 immutable NodeRevision，F08 生成 ID 并返回 repository 结果。[下游完整示例与最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748622931)。后继 PM07 从同一返回值投影 `revision.RevisionID` 与 `revision.Frozen.Compiled` 给本片，不让 compiler import controller/drafts。
+
+供 PM07 接入的最小调用形状（`preview`/`repository` 使用 PM17 示例中的同一真实 DB/transactor；`policy` 由 caller 显式取得，不从 revision 恢复）：
+
+```go
+frozen, err := preview.CompileFrozen(ctx, nodeID)
+if err != nil {
+    return nil, err
+}
+revision, err := drafts.NewRevisionService(repository).CreateRevision(ctx, frozen)
+if err != nil {
+    return nil, err
+}
+return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compiled, policy)
+```
+
+此处是下游接入示例，C19-F01 生产编排尚未实现；同次 Compiled.Validation 可供 caller 使用，builder 不另做业务校验。
+
+独立 policy 由 caller 显式传入。现有 collection policy 只有采集 mode/maps，不能证明完整 A/B 额度、到期、用量或资格；PM10 完整状态 provider/策略链仍缺，C09-F08 关系视图不能替代。`nil` 仅表达容器未提供策略，不授权缺所需策略部署或补全放行；C19-F01 待真实策略依赖齐全后推进。精确依据为 [Reviewer](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)，不把其他 owner 的缺口算成本片实现债。
+
 实际消费代码：`internal/controller/drafts/{preview,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；PM10 C23-F09 按合同须消费同次 compiled artifact，仍不能称已接通。
 
-仍缺真实 Profile provider（有引用时保持真实解析错误）、其余编辑/HTTP/UI 能力、PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写，以及资格/N06-F05、revision/Bundle/Push/Apply 和中心运行确认。完整替换服务已存在不等于全部入口已接入；内部预览与 HTTP 可用不等于节点部署成功。无新增 workaround 债。
+仍缺真实 Profile provider（有引用时保持真实解析错误）、其余编辑/HTTP/UI 能力、PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写，以及完整资格策略/N06-F05、Push/Apply 和中心运行确认。完整替换服务已存在不等于全部入口已接入；内部预览与 HTTP 可用不等于节点部署成功。无新增 workaround 债。
 
-Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；#291/#1265 的已验收隔离成果不重复接管。#287 只在正常工作产生已接受的新 Reference manifest ID 时判断，本次文档清理没有新增 ID。
+Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；#291/#1265 的已验收隔离成果不重复接管。#287 只在正常工作产生已接受的新 Reference manifest ID 时判断，本片复用已登记 Reference，没有新增 ID。
 
 ## 接口与任务证据
 
@@ -140,8 +168,8 @@ Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口
 - Transport：[C14-F04 — RenderRawSettings](workers/C14-F04.md)、[C14-F06 — RenderWebSocketSettings](workers/C14-F06.md)、[C14-F07 — RenderGRPCSettings](workers/C14-F07.md)、[C14-F08 — RenderHysteriaSettings](workers/C14-F08.md)、[C14-F01 CreateTransport](workers/c14-f01-create-transport-299.md)、[C14-F03 ValidateTransport](workers/c14-f03-validate-transport-337.md)、[C14-F05 — RenderXHTTPSettings(config, side)](workers/c14-f05-render-xhttp-settings-869.md)。
 - Security：[C15-F02 — ValidateSecurity](workers/C15-F02.md)、[C15-F03 — RenderTLSSettings(config, side)](workers/C15-F03.md)、[C15-F04 — RenderRealitySettings(config, side)](workers/C15-F04.md)、[C15-F08 — RenderVLESSEncryption](workers/C15-F08.md)、[C15-F01 — CreateSecurity(kind)](workers/c15-f01-create-security-857.md)、[C15-F06 GenerateRealityShortID](workers/c15-f06-generate-reality-short-id-305.md)。
 - Advanced：[C16-F01 — NormalizeSockopt](workers/C16-F01.md)、[C16-F02 — ValidateSockopt](workers/C16-F02.md)、[C16-F03 — RenderSockopt](workers/C16-F03.md)、[C16-F04 — NormalizeHappyEyeballs](workers/C16-F04.md)、[C16-F05 — ValidateFinalMask](workers/C16-F05.md)、[C16-F06 — RenderFinalMask](workers/C16-F06.md)、[C16-F07 — ValidateXMUX(config)](workers/C16-F07.md)、[C16-F08 — RenderXMUX(config)](workers/C16-F08.md)、[C16-F09 — RenderMux(config)](workers/C16-F09.md)。
-- Compiler：[C17-F03 — CompileOutbounds](workers/C17-F03.md)、[C17-F05 — CompilePolicyStats(ir)](workers/C17-F05.md)、[C17-F01 CompileNode](workers/c17-f01-compile-node.md)、[C17-F02 — Stable identities in actual inbound compilation](workers/c17-f02-stable-identities.md)、[C17-F04 CompileMinimalRouting](workers/c17-f04-compile-minimal-routing.md)、[C17-F06 — Compile explicit local API fragments](workers/c17-f06-local-api.md)、[C17-F07 — ApplyRawPatch](workers/c17-f07-raw-patch.md)、[C17-F08 — RenderCanonicalJSON](workers/c17-f08-render-canonical-json-851.md)、[C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)。
+- Compiler：[C17-F03 — CompileOutbounds](workers/C17-F03.md)、[C17-F05 — CompilePolicyStats(ir)](workers/C17-F05.md)、[C17-F01 CompileNode](workers/c17-f01-compile-node.md)、[C17-F02 — Stable identities in actual inbound compilation](workers/c17-f02-stable-identities.md)、[C17-F04 CompileMinimalRouting](workers/c17-f04-compile-minimal-routing.md)、[C17-F06 — Compile explicit local API fragments](workers/c17-f06-local-api.md)、[C17-F07 — ApplyRawPatch](workers/c17-f07-raw-patch.md)、[C17-F08 — RenderCanonicalJSON](workers/c17-f08-render-canonical-json-851.md)、[C17-F09 BuildDeploymentBundle](workers/c17-f09-deployment-bundle.md)、[C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)。
 
-文档整理 [#1299](https://github.com/wcyws/xui/issues/1299)：按 Transport、Security、Advanced、Compiler 分批全文读取本 README 与原有 32 个任务文件，定向读取上述 consumer、Draft Store GetTx/Save/Document、CompileNode，以及 C11-F04 合同；inbounds/outbounds 仅定向核对签名和 renderer 调用。完成本领域失效说明、Session/重复流水与索引清理，无产品修改或产品重验，不代表其他领域全文审查。无 Active Worker；本次未创建 Worker。跨域 catalog/PM05/全局问题及生命周期终态见 [tracking #298](https://github.com/wcyws/xui/issues/298)。
+文档整理 [#1299](https://github.com/wcyws/xui/issues/1299)：按 Transport、Security、Advanced、Compiler 分批全文读取本 README 与原有 32 个任务文件，定向读取上述 consumer、Draft Store GetTx/Save/Document、CompileNode，以及 C11-F04 合同；inbounds/outbounds 仅定向核对签名和 renderer 调用。完成本领域失效说明、Session/重复流水与索引清理，无产品修改或产品重验，不代表其他领域全文审查。该次文档整理未创建 Worker；本轮活动状态见上方 C17-F09。跨域 catalog/PM05/全局问题及生命周期终态见 [tracking #298](https://github.com/wcyws/xui/issues/298)。
 
 [第二轮补漏范围与证据](DOCUMENT_REPAIR_1303.md)：沿用总 #1303 / PR #1304，补齐 WireGuard neutral/输出边界，删除相关旧指令；分别记录本次复读、沿用与未读范围，不将上一轮全文记录算成本轮重读。
