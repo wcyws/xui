@@ -147,7 +147,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`；Worker 待启动核验。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
+当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`；Worker `01a0be44-791c-7623-be4d-df6f6668c236` 已实际启动，assigned `/home/capi/.codex/worktrees/bacd/xui`；PM 从 rollout turn_context 核验 Luna/max、danger-full-access/never，冻结提交 `9f53553197608005c59aad162b370f7fb36be8c2`，在独立 assigned cwd detached 开发后交 PM 唯一分支集成。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
 
 本片消费完整 collection policy、真实 Xray boot/Stats 和既有 counters；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id 构造绑定，串行调用并保证 policy/maps 与运行 Core 匹配。查询前后 boot 一致；全部 baseline 预读后 canonical scope 顺序写、node 最后。provider/read 失败零写，中途 write 失败返回真实已提交五字段 report，保留 cause/前行提交，不做跨 scope 事务或重试。真实官方 Core/同次 compiler maps/两入口同用户/生产 SQLite 证明是验收必需。周期调用、生产装配、贡献出口/中心账本、资格、完整策略与 Push/Apply 不在本片。
 

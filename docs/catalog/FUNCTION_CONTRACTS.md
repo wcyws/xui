@@ -7578,11 +7578,11 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | orchestrator / 5 |
 | Responsibility | policy-first；QueryStats("", false) 恰一次；display email/Xray identity/canonical ID 显式映射；全部 baseline pre-read 后计算；canonical scope 顺序逐行写且 node 最后；缺失/非法 policy 无 fallback；provider/read 失败零写，write 失败停止并返回已提交 report |
-| Input | context |
+| Input | caller-owned context；构造时绑定完整 collection-policy reader、匹配同一实际 Core 的 boot/Stats providers、同一已迁移 Node DB 的 CounterRepo/CounterService，以及 caller 从 MetaRepository.GetMeta(core.NodeIDMetaKey="node.id") 取得的稳定 nodeID；caller 串行调用并保证持久 maps 匹配运行配置 |
 | Output | (TrafficCollectReport, error)：raw_stats int、ignored_stats int、counters_updated int、committed_node_usage_delta int64、boot_changed bool |
 | Caller / actor | N01-F03;N01-F06 |
 | Calls | N03-F24;N04-F10;N04-F06;N05-F02;N03-F10;N05-F03;N05-F04;N05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | policy-first，boot 前后核对同一进程，中间 QueryStats(ctx,"",false) 恰一次；稳定 maps 映射 canonical scope，同用户多入站只计一次聚合统计；全部 baseline pre-read，只有真实 NotFound 为首次零基线；按 canonical scope 顺序逐行累计 lifetime/cycle/raw/boot，node 最后。provider/read/boot 变化失败零写；write 首错停止，report 仅反映真实提交且保 cause，先前行不回滚。不 reset Core，无跨 scope 事务/重试；仅单次入口，不含周期调用、贡献出口、账本/资格、完整已应用匹配或 Agent 生产装配。 |
 | Result / debug | policy-first；QueryStats("", false) 恰一次；display email/Xray identity/canonical ID 显式映射；全部 baseline pre-read 后计算；canonical scope 顺序逐行写且 node 最后；缺失/非法 policy 无 fallback；provider/read 失败零写，write 失败停止并返回已提交 report |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
