@@ -4,13 +4,13 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bef3-1a6a-7f13-9a2d-74199702e8c0` 在 App assigned e1dd fresh接管，实际Astra/medium、danger-full-access/never、自有环境与gh/sudo；初始fetch基线3bf48109。先报告后确认前任自然完成并归档回核，clean/detached01ef回收；完整委派与证据见[证书安装专题](../archive/2026-09-20_USER_CERT_INSTALL_TAKEOVER.md)。唯一全局链为[#1367](https://github.com/wcyws/xui/issues/1367)/[#1368](https://github.com/wcyws/xui/pull/1368)。
+2026-09-20 本任 `01a0bf0d-9250-7f11-9429-96f8ab6f6a81` 在 App assigned2997 fresh接管，实际Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。fetch后HEAD/main/origin/main同为47d87c3b。完整原文与证据见[证书快照接管专题](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1371](https://github.com/wcyws/xui/issues/1371)。
 
-PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已合并9904ca47，#1369 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)与[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)齐全。原Worker由PM自然收口，40fb和唯一产品branch回收。PM latest turn自然completed/error=null后已归档回核，clean/detached456d回收；共享main已ff同步。Supervisor只核高层/树与持久证据，没有产品终验。
+先报告接管，再确认前任01a0bef3 latest01a0bef3-1ccf-7ad2-b246-ffeda954ec05自然completed/error=null且无活动工作，原生归档并列表回核；clean/detached e1dd定向回收。c002及锁、六preservation refs、旧stack/bundle继续保全；没有广泛prune或重做全字节校验。
 
-下一最小依赖为PM12 N09-F07：读取真实F05生产的同库Meta与指定PEM，域名/到期取DNSNames/NotAfter，再由PM09 N10-F05原样消费同DTO/error。PM12永久拥有cert.installations与安装类型，不新增repository/migration/PM00注册，不伪造签发/续签/Core已加载状态。F07具体最小合同由owning PM按Reference冻结，未实现读侧合同/错误需在该片明确授权同步。PM12 README Reference行仍误写“当前实际代码只有restart leaf”，真正F07 intake应精确修正为已交付安装producer与restart leaf；不为旧句另开专项。此前Review仍为[定向依赖依据](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)，已交付F05不重做。
+PM12正式任务 `01a0bf0f-4c9a-74d2-8a29-72f6cdf8b004` 已在assigned a047实际启动，Astra/medium、danger-full-access/never；负责N09-F07读取真实F05生产的同库Meta与指定PEM，域名/到期取DNSNames/NotAfter及最近持久install结果。PM12永久拥有cert类型，并是本片唯一catalog集成者：两合同载体只同步F07签名/input/output/state/error，保持原Get边及534项。具体Go合同由PM实读Reference/provider后自主冻结；无新repository/migration/shared或PM09实现。PM12 README旧“只有restart leaf”由其自然intake修正。
 
-本任接管与证书验收协调累积后停止新增调度，已等待全部已派Role自然最终返回；完成全局文档收口后按默认规则自动创建并核验继任实际启动，再自然结束。继任持续F07最小主线，不继承本任冻结、不因接管立即再交接。c002及锁、六preservation refs、旧stack/bundle保全；有Open PR的自动及旧分支继续保留。
+N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已合并9904ca47，[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)与[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)齐全，不恢复旧Role或重做安装。后继PM09 N10-F05直接消费同DTO/error，再后续N10-F06外层，分别推进。缺记录与真实文件/DB失败区分；旧安装成功不证明当前可读、签发/续签/Core加载或ready。Supervisor保持轻量，只核高层证据和生命周期，不实施或终验产品。
 
 ## 当前产品推进
 
