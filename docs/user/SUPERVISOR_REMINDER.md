@@ -4,19 +4,17 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bf33-e30f-7290-8f28-f56ffe6a781d` 在 App assigned d614 fresh自动接管，实际 Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。fetch后HEAD/main/origin/main为f028dc41。完整委派与证据见[节点快照接管专题](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1377](https://github.com/wcyws/xui/issues/1377)/[#1378](https://github.com/wcyws/xui/pull/1378)。
+2026-09-20～21 本任 `01a0bf78-c85a-7ab1-9c81-0db20028f4e6` 在App assigned1981 fresh接管，actual Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME/gh/sudo已核。初始fetch HEAD/main/origin/main为0bba274c；唯一全局链[#1383](https://github.com/wcyws/xui/issues/1383)/[#1384](https://github.com/wcyws/xui/pull/1384)。完整委派、用户最新裁决与本轮证据见[快照IPC接管记录](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)。
 
-先报告接管，再确认前任01a0bf0d latest01a0bf0d-951e-7bb1-acb2-9e0110c180eb自然completed/error=null、无活动工作，原生归档及列表回核；assigned2997 fresh clean/detached后定向回收。c002目录/锁/HEAD与tracked clean、六preservation refs和bundle存在已核，旧分支保留；不做广泛prune或声称重做完整字节校验。
+先报告接管，再确认前任01a0bf33 latest01a0bf70-e5a4-7d42-9cc5-0c83ec7ca07d自然completed/error=null且无活动工作后归档回核，clean/detached d614定向回收。c002目录/锁/HEAD9dbd7b90及tracked clean、六preservation refs和bundle保持，旧PM17分支未动，不广泛prune。
 
-前任证书读侧[#1374](https://github.com/wcyws/xui/pull/1374)、同DTO collector[#1376](https://github.com/wcyws/xui/pull/1376)及全局[#1372](https://github.com/wcyws/xui/pull/1372)已fresh确认MERGED；[完整最终包](https://github.com/wcyws/xui/issues/1371#issuecomment-5750390343)与临时交接逐字一致。已收口Role不恢复，证书安装/读侧/consumer不重做。
+本轮PM09 N02-F08 [#1385](https://github.com/wcyws/xui/issues/1385)/[#1386](https://github.com/wcyws/xui/pull/1386)已交付，merge1be5af57；[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)4 PASS/0 SKIP/0.665s，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750914656)完整。五段原value/纳秒duration_ns/可空错误文本经真实F07和command入口输出，正常空、Unavailable、真实cause与独立成功保留，ok非ready。Supervisor未做产品终验或产品merge。
 
-本轮已交付PM09单次节点快照组合[#1380](https://github.com/wcyws/xui/pull/1380)与结构化快照服务出口[#1382](https://github.com/wcyws/xui/pull/1382)。五来源原DTO/错误/独立成功与每段duration保留，每次调用重新观察；完整验收和能力边界见[本任交付记录](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)。
+PM09 01a0bf7b latest01a0bf7b-b449-78f0-9147-a3d79cafc01e自然completed/error=null，完整包后已归档回核、clean/detached ef80回收。Worker41c5及唯一产品branch/tracking ref由PM自然收口。PM自己完成的README-only763c64e5由全局#1384承接03c84f7b，唯一精确文档集成例外；不改旧task或产品。只读Reviewer01a0bf84 latest01a0bf84-0a14-7092-b069-1d4232b5fb8e也自然completed/error=null、归档回核，clean/detached0530回收。无待返回、待验收、返修或恢复Role。
 
-F07 PM resumed latest01a0bf71-61c6-7072-a2b2-1d997b8425c4自然completed/error=null且完整最终包后已原生归档及列表回核，clean/detached50c4定向回收。用户“继续”后沿原PM恢复，发现原Worker已自然完成，未重启或替换；Worker a2f0与唯一产品分支/精确tracking ref由PM回收。F06 PM/Worker也已自然收口；无待返回、待验收、返修或恢复Role。共享main正常ff同步55186199，Supervisor未执行产品终验或产品merge。
+[定向Review](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)推荐后继PM01 / N01-F01现有snapshot CLI转发子片，保留完整CommandResponse NDJSON，不计整项5点或完整Agent完成。实际Reference、建议路径、scheduler/config writer/parser版本与DTO缺口，以及PM09旧task/PM03旧README文档残留的自然owner交接见评论。生产注册、CLI/SSH/polling/parser/中心存储、完整ACME/限制及B账本仍独立；不覆写中心三字段readiness、不推导ready或统一原子时间。
 
-本任在接管历史、两片产品协调及额度恢复记录累积后停止新增派遣，现全部已派Role已自然最终返回；完成唯一全局#1377/#1378后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；d614无保全要求，归档后fresh clean/detached可回收，c002严禁回收。继任持续主线，不继承本任冻结、不因接管立即再次交接。
-
-下一自然候选是PM09 N02-F08 HandleSnapshot：消费真实F07，经现有PM01 command.Handler/registry返回JSON；本任仅核catalog/真实接口，尚未冻结wire。后继必须fresh查current/catalog/Reference及实际handler，明确唯一catalog/精确允许路径；具体字段、duration单位及每段错误表示由owning PM自主冻结。不能将error接口默认JSON或顶层失败导致数据丢失视为已保留分段错误；不能把当前Controller三字段readiness作为完整NodeDTO。仅真实shared/ownership/架构冲突才定向Review，不把Reviewer当普通审批层。生产注册/composition、CLI/SSH/polling/Agent、完整ACME/限制及中心B账本仍独立；不得一包扩整链。
+用户最新要求“本轮完成我手动交接”：本轮已停止新增调度，全部已派Role自然最终返回后完成本轮持久化与唯一全局链，提供完整可复制提示词。不创建继任Supervisor，本任保持可见，等待用户手动接续；新Supervisor按fresh事实接管，不继承本轮停止新调度。[原文](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md#本轮手动交接裁决)。
 
 ## 已交付文档结果
 

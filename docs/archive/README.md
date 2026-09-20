@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-20 节点快照服务交付后的IPC自动接续](2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)
+
 - [2026-09-20 证书观察交付后的节点快照外层自动接管](2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)
 
 - [2026-09-20 证书安装后的快照读取自动接管](2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)
@@ -126,6 +128,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-20 快照命令后的跨域最小依赖](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)：固定0bba274c与F08在途合同，推荐PM01 N01-F01的CLI转发子片，非整项Agent完成；真实UDS/完整响应、scheduler/config writer/parser缺口、3x-ui/Tailscale证据和自然owner文档交接见评论。只读依赖判断，非产品终验，本轮按用户要求只留手动交接。
 
 - [2026-09-20 证书生产状态与遥测最小依赖](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)：基线a6134534；Meta Get/Set已有但无证书producer，唯一下一片PM12 N09-F05真实安装/记录，后继F07→PM09 N10-F05。固定acme.sh/lego证据与owner交接见评论；定向只读，非产品终验。
 
