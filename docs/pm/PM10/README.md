@@ -148,9 +148,13 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-当前任务：[N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md)，[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。PM `01a0be64-a34a-71c1-91a2-07694492392e`，assigned 7a5d，已核 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，基线 `ef1f43d22d010c4a3882ceeabc124b885b195353`；唯一分支 `codex/pm10-n03-f13-counter-list-1350`。唯一 Worker `01a0be67-275b-7462-8841-7a3daea6b0a3` 已实际启动于 assigned 6137；PM 从 rollout 核 Luna/max、danger-full-access/never，Worker 核 capi 自有 HOME/CODEX_HOME/gh/sudo；基线 ef1f43d2，冻结任务 d4d94859。
+[N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)，由 [PR #1351](https://github.com/wcyws/xui/pull/1351) 交付；[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。最终合并/分支与目录回收事实见 tracking 收口记录。
 
-冻结 `CounterRepo.List(CounterFilter{ScopeType, ScopeID string}) ([]TrafficCounter,error)`：空字段不限、非空精确 AND，按 scope_type/id 升序，全字段原值读取；正常空集合，失败保 cause 且不返回部分列表。仅补齐 N05-F06/F07 的既有直接 provider，不承诺贡献出口已消费；无 schema/迁移、重计量、周期调用、额度/reset/资格或生产装配。
+接口 `counters.NewCounterRepo(db).List(counters.CounterFilter{ScopeType: "client"}) ([]TrafficCounter,error)`；另可用 `ScopeID` 精确筛选，空字段不限，非空字段 AND 组合。按 scope_type/id 升序返回全部字段，正常空集合非 nil，失败保 cause 且无部分列表。caller 负责同一 Node SQLite 的打开、迁移与关闭；List 不修改累计/cycle/raw/boot/time，不重新计量 node 两通道。`List(CounterFilter{})` 读取全量。N05-F06/F07 的既有直接 provider 已具备，两个 consumer 仍待交付。
+
+验收固定 head `da79f1b116fb20eba5345b6290dfca1804928390`；与 Worker 产品 `25f7e109e7a638f67cbd149657237de930b362ed` 的 counters 子树均为 `f5400de6ceb50fee959a5c6454c9eddcbd64c57c`。PM 在 assigned 7a5d 运行 `/usr/local/go/bin/go test ./internal/node/state/counters -run '^TestCounterRepoList' -count=1 -v`：3 主用例/4 筛选子例 PASS（0.023s），无 SKIP；production MigrateStateDB 真实 SQLite、字段/顺序/过滤/空集合、List 后 reopen/Get 原值及迁移不变、SQLite/time.ParseError 原因和无部分结果均已验证。没有全仓测试/lint 或重跑采集 Core。
+
+PM `01a0be64-a34a-71c1-91a2-07694492392e` 实核 Astra/medium，Worker `01a0be67-275b-7462-8841-7a3daea6b0a3` 实核 Luna/max；均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。Worker assigned 6137 的产品与文档提交已集成，latest turn 自然 completed/error=null，PM 已原生归档并回核；无 Active Worker。唯一分支 `codex/pm10-n03-f13-counter-list-1350`；最终资源回收见 #715，PM 自身归档由 Supervisor 负责。
 
 已交付 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)：[PR #1349](https://github.com/wcyws/xui/pull/1349) MERGED、[Issue #1347](https://github.com/wcyws/xui/issues/1347) CLOSED，merge `ef1f43d22d010c4a3882ceeabc124b885b195353`。原 PM/Worker 已自然完成归档，目录和唯一任务分支已回收；[最终证据](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)。不恢复已结束采集 Role。
 
