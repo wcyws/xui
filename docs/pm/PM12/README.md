@@ -91,8 +91,8 @@
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
-| Node ACME适配 | `acmesh-official/acme.sh` | N09现存适配入口、策略保存与renew/install/reload；固定commit见Reference Manifest |
-| ACME/DNS接口对照 | `go-acme/lego` | 签发、续签和错误分类，不据参考直接更换现存adapter |
+| Node ACME适配 | `acmesh-official/acme.sh` | 已选 acme.sh 合同与安装/恢复源码；当前实际代码只有 restart leaf，固定 commit 见 Reference Manifest |
+| ACME/DNS接口对照 | `go-acme/lego` | 证书文件/资源写入和真实 PEM 读取对照；不据参考更换已选 ACME 框架 |
 | 域名/证书产品流程 | `xeefei/X-Panel` | 交互步骤；保留 Node 自治 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
@@ -124,7 +124,9 @@
 
 Node ACME领域实现按fresh代码核对；Controller HTTPS来源已由PM00合同解决，不再是PM12待决或开工前置。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+本轮正式 PM12（`01a0bef5-0cab-79f1-86d2-b399740192f2`）在 assigned cwd 接管 N09-F05，已 fetch 基线 `3bf481099c7b0c16b479d67069b54538fbe4af45`。实际模型 `gpt-6-astra/medium`、`danger-full-access/never`，capi 自有环境和 sudo 已核。唯一 Worker 尚未创建，待冻结任务后启动。
+
+领域 tracking：[#1030](https://github.com/wcyws/xui/issues/1030)；全局 [#1367](https://github.com/wcyws/xui/issues/1367)。本片任务与精确合同见 [N09-F05](workers/N09-F05.md)。现有 Meta Get/Set 可复用，尚无证书安装生产者；后继分别为 F07 同库 Meta + 指定 PEM 只读、PM09 N10-F05 同 DTO 消费、F06 外层恢复/限制重施加。不得把当前 restart leaf 或本片安装成功称为完整自治/业务就绪。
 
 ## 接口与任务证据
 
