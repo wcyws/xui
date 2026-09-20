@@ -4,13 +4,13 @@
 
 ## 当前接管
 
-2026-09-20 依用户默认自动交接规则继续主线，协调 [#1352](https://github.com/wcyws/xui/issues/1352)。Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 在 assigned 4a62 完成唯一启动链、指定完整交接与定向产品/架构/catalog/provider核对；实际Astra/medium、完全访问/never、当前用户自有环境及认证。fetch后HEAD/main/origin/main=`b4fb84fb0c41fa824982117d1fd185afad01a00f`、clean。
+2026-09-20 依默认自动交接规则继续主线，协调[#1356](https://github.com/wcyws/xui/issues/1356)。Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d` 在 assigned 800f 完成唯一启动链、完整交接及定向产品/架构/catalog/provider核对，实际Astra/medium、danger-full-access/never、自有环境及gh/sudo。fetch后HEAD/main/origin/main=`fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`，clean。
 
-前任 `01a0be3f-9d0c-7e83-926f-537225da24cf` 最新turn自然completed/error=null、有最终启动确认且无活动工作，已原生归档并回核，clean/detached 7d30回收。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。#1346已关闭；#1348平台CLOSED/merged=false，但真实Git merge `b4fb84fb`已包含核验文档head `2565cc0a`，详见[异常回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)，不重复交付。
+前任 `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 最新turn自然completed/error=null，已确认继任启动，有最终包且无活动工作，已原生归档回核；clean/detached 4a62回收。[完整委派与接管证据](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)。前轮全局#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已集成，不重复交付。
 
-PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。[定向Reviewer结论](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)确认下一片N05-F07：PM10独占共享流量DTO，逐行导出持久累计/cycle/写入时间；PM09拥有外层快照，后继直接消费同一DTO。Reviewer自然completed/error=null后已归档回核，clean f3b5回收；PM10 `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`已实际启动于assigned 4c4d，实核Astra/medium、danger-full-access/never，已沿[#1354](https://github.com/wcyws/xui/issues/1354)/[#1355](https://github.com/wcyws/xui/pull/1355)交付该最小片，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)已返回；Worker由PM自然归档，130a与唯一产品分支回收；PM自然completed/error=null后Supervisor原生归档回核，clean/detached 4c4d回收。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
+N05-F07 #1355已交付，PM/Worker均自然完成归档，无待恢复Role；既有[Reviewer边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)足够。唯一下一片为PM09 N10-F04，把同一TrafficContributionSnapshot只读委托到Node metrics。正式PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，rollout实核Astra/medium、danger-full-access/never，latest turn正常进行；产品及领域文档归PM09，catalog仅授权其同步F04 input/output/state，其他合同不变。共享DTO仍唯一归PM10；全局文档归Supervisor。完整外层/传输/polling/中心水位及资格分别按真实依赖推进，不打包本轮。
 
-本轮多轮接管与跨PM通信后上下文已较长，停止新增Function调度，当前PM10已自然返回且高层收口完成，沿本轮唯一文档PR完成持久化后自动交接。此冻结仅约束本任务，不延伸给继任。
+接管及普通Function收口不是停点；当前无新冻结或交接要求。Supervisor保持轻量，不实现、终验、返修或合并产品。c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
 
 ## 当前产品推进
 

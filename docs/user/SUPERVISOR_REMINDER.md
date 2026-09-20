@@ -4,25 +4,17 @@
 
 ## 当前接管
 
-2026-09-20 默认自动交接继续生效。本Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`在assigned 4a62 fresh接管，实核Astra/medium、完全访问/never、自有环境及认证；fetch后HEAD/main/origin/main=`b4fb84fb`、clean。前任01a0be3f已自然completed/error=null并确认继任启动，原生归档回核，clean/detached 7d30回收。[完整委派与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。本轮协调[#1352](https://github.com/wcyws/xui/issues/1352)，[Reviewer](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)已确认最小出口并自然结束归档，f3b5回收；新PM10 `01a0be85`已实际启动于assigned 4c4d，实核Astra/medium、完全访问/never。共享流量DTO由PM10唯一维护，PM09独占外层快照。
+2026-09-20 默认自动交接继续生效。本任 `01a0be9b-a87d-7153-b70f-8f900d38a89d` 在 assigned 800f 完成唯一启动链与完整交接，实核 Astra/medium、完全访问/never、自有环境及 gh/sudo。fetch 后 HEAD/main/origin/main=`fb255274`、clean。前任01a0be7c自然completed/error=null并确认继任启动后，已原生归档回核，clean/detached 4a62回收。[完整委派与事实](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)。本任全局协调[#1356](https://github.com/wcyws/xui/issues/1356)。
 
-#1348平台CLOSED/merged=false，真实Git merge b4fb84fb已包含文档head2565cc0a；[最终回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)说明异常，不因平台标记重复交付。
+N05-F01采集[#1349](https://github.com/wcyws/xui/pull/1349)、N03-F13列表[#1351](https://github.com/wcyws/xui/pull/1351)、N05-F07贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)均已交付，PM/Worker已自然收口。F07 [PM固定验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明真实Core→SQLite→只读出口；Supervisor不重复终验。PM10永久唯一拥有共享TrafficContributionSnapshot，PM09拥有外层快照。
 
-A节点额度/模式[#1341](https://github.com/wcyws/xui/pull/1341)、B全局用户额度/启用/可空到期[#1345](https://github.com/wcyws/xui/pull/1345)及生产2010/2011均已交付。A/B repository仍无业务runtime caller，reset/完整setter/资格/下发未完成，0和nil到期不定义资格；部分前置不单独增加完整Function覆盖。前轮PM/Reviewer/Worker均已收口，不恢复旧任务。
+下一片为PM09 N10-F04最小collector，正式PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已实际启动于assigned f2ea，实核Astra/medium、完全访问/never，latest turn正常进行。只接收同一DTO/error，保留node身份、四scope累计/cycle、逐行持久写入时间、正常空与失败区别。完整外层Snapshot、IPC/SSH/生产polling和中心水位/资格另行闭合。PM09在本片自然整理旧#1303禁开发措辞；旧轮要求不约束本任。
 
-PM10 N05-F01已由[#1349](https://github.com/wcyws/xui/pull/1349)合并`ef1f43d2`、#1347关闭。[独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)5主用例/3mode子例PASS，无SKIP；同次compiler双入口真实Core→Stats→production SQLite/reopen及部分提交恢复已证明，验收/final/merge产品树一致。README/task/N05-F01 input/state已入main，调用/归属不变；[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)。Worker自然完成后由PM归档，bacd与唯一产品分支回收；PM最终返回并自然completed/error=null后，Supervisor已原生归档并回核，clean af97回收。
+A/B真实策略repository与2010/2011、同次Frozen/typedRevision/C10-F08及纯Bundle均已交付，不重做。完整setter/reset/资格/下发仍缺，0和nil不定义运行资格；不能空策略/全放行。node两total不是用户上传下载；client本地cycle不是中心B周期；空[]/node:null不是ready或已确认零消费。中心F11不得以raw-reset算法重加旧累计。
 
-N03-F13持久计数列表由[#1351](https://github.com/wcyws/xui/pull/1351)合并`7ea205ce`、#1350关闭。[独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)真实SQLite3主例/4筛选子例PASS，无SKIP；全字段/精确scope筛选/顺序/重开不变与错误保因成立，fixed/final/merge产品树一致。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)。两份旧counter文档只修过期采集caller状态。Worker与PM均自然完成归档，6137/7a5d及唯一分支回收，无待返回Role。
+继承实现覆盖549/1571点（34.9%）、201/534项（37.6%），不是端到端完成率。Zcode公开协议启用，自然调度/等待/收口fresh核返回与Reserve；本片必需provider不可投递，目前没有新增相关触发。c002曾缺失后恢复，本任核目录/锁/tracked clean、六refs与bundle，未重做全字节校验，禁止广泛prune/旧stack修改。
 
-N05-F07已由[#1355](https://github.com/wcyws/xui/pull/1355)合并`700dc635`，#1354 CLOSED。[PM独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)6主例/5子例PASS、无SKIP；真实双入口Core→SQLite→四scope贡献出口、纯读/reopen/部分提交恢复成立。fixed/final/merge两产品树一致，Supervisor未重跑终验。PM10唯一维护共享流量DTO，PM09仍拥有外层快照；两项合同、F13消费末句及44行重复路径已定向同步。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)已返回；Worker/PM均自然completed/error=null后归档，130a/4c4d与唯一产品分支回收，无待返回Role。
-
-本轮新增1项/3点，实现覆盖549/1571点（34.9%）、201/534项（37.6%），继承基线估算而非端到端完成率。下一自然候选是PM09消费同一DTO的最小片，须fresh provider/catalog/Reference，不直接开整条账本/资格；周期调用、完整策略与Push/Apply仍独立。
-
-PM09旧#1303禁开发措辞已交[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)由owner自然整理，不作为当前禁令。Zcode按已启用协议自然检查公开返回与相关Reserve，不为主线采集状态源投递。
-
-c002曾缺失后恢复；本次目录/锁/tracked clean、六refs与bundle已核，旧分支和stack继续保全，未重做全字节核验，禁止广泛prune。
-
-本轮已完成接管与跨PM边界判断，当前PM10独立验收通过，产品与Role已自然收口。多轮通信后上下文已较长，停止新增Function调度，全部已派Role已最终返回，完成持久化后自动交接。普通产品由PM验收/合并，Supervisor只核高层与维护全局文档。
+#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已包含文档，不重复交付。普通产品由PM验收/合并，Supervisor保持高层协调与全局文档责任。当前没有新冻结或交接要求，持续主线。
 
 ## 已交付文档结果
 
