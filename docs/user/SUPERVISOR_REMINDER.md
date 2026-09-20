@@ -7,13 +7,14 @@
 2026-09-20 默认自动交接继续生效。本Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`在assigned 4a62 fresh接管，实核Astra/medium、完全访问/never、自有环境及认证；fetch后HEAD/main/origin/main=`b4fb84fb`、clean。前任01a0be3f已自然completed/error=null并确认继任启动，原生归档回核，clean/detached 7d30回收。[完整委派与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。本轮协调[#1352](https://github.com/wcyws/xui/issues/1352)，定向Reviewer01a0be7e只读判断贡献出口与PM09遥测边界，再交PM10实现最小片。
 
 #1348平台CLOSED/merged=false，真实Git merge b4fb84fb已包含文档head2565cc0a；[最终回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)说明异常，不因平台标记重复交付。
+
 A节点额度/模式[#1341](https://github.com/wcyws/xui/pull/1341)、B全局用户额度/启用/可空到期[#1345](https://github.com/wcyws/xui/pull/1345)及生产2010/2011均已交付。A/B repository仍无业务runtime caller，reset/完整setter/资格/下发未完成，0和nil到期不定义资格；部分前置不单独增加完整Function覆盖。前轮PM/Reviewer/Worker均已收口，不恢复旧任务。
 
 PM10 N05-F01已由[#1349](https://github.com/wcyws/xui/pull/1349)合并`ef1f43d2`、#1347关闭。[独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)5主用例/3mode子例PASS，无SKIP；同次compiler双入口真实Core→Stats→production SQLite/reopen及部分提交恢复已证明，验收/final/merge产品树一致。README/task/N05-F01 input/state已入main，调用/归属不变；[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)。Worker自然完成后由PM归档，bacd与唯一产品分支回收；PM最终返回并自然completed/error=null后，Supervisor已原生归档并回核，clean af97回收。
 
 N03-F13持久计数列表由[#1351](https://github.com/wcyws/xui/pull/1351)合并`7ea205ce`、#1350关闭。[独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)真实SQLite3主例/4筛选子例PASS，无SKIP；全字段/精确scope筛选/顺序/重开不变与错误保因成立，fixed/final/merge产品树一致。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)。两份旧counter文档只修过期采集caller状态。Worker与PM均自然完成归档，6137/7a5d及唯一分支回收，无待返回Role。
 
-本轮N05-F01与N03-F13新增2项/7点，实现覆盖现546/1571点（34.8%）、200/534项（37.5%），仍是继承基线估算，不是端到端完成率。下一候选N05-F07需fresh冻结最小贡献出口及必要跨PM合同，不能直接开整条账本/资格；周期调用、PM09搬运、完整策略与Push/Apply仍独立。
+前轮N05-F01与N03-F13新增2项/7点，实现覆盖现546/1571点（34.8%）、200/534项（37.5%），仍是继承基线估算，不是端到端完成率。下一候选N05-F07需fresh冻结最小贡献出口及必要跨PM合同，不能直接开整条账本/资格；周期调用、PM09搬运、完整策略与Push/Apply仍独立。
 
 PM09旧#1303禁开发措辞已交[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)由owner自然整理，不作为当前禁令。Zcode按已启用协议自然检查公开返回与相关Reserve，不为主线采集状态源投递。
 
