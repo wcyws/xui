@@ -116,3 +116,11 @@ PM09 F06任务01a0bf36 latest01a0bf36-d42d-7fb1-83d6-7c21b44d0c23自然completed
 新正式PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 已在assigned50c4实际启动N10-F07结构化快照出口，actual Astra/medium、danger-full-access/never与自有环境按启动链核验。仅复用F06、绑定真实collector并返回同一Go DTO；具体最小方法/constructor由PM实读Reference/provider后冻结，catalog唯一集成仍只F07五字段。产品仅metrics/get_node_snapshot.go及test，PM09 README/task；不扩IPC/JSON/CLI/Agent或覆写Controller readiness。PM自己管理Worker与产品验收/合并。
 
 本片净增1项/2点，继承569/1571点、208/534项；不是端到端完成率。Zcode none回执与fresh Reserve一致，无新增Reference ID/UI wire DTO独立语料/brief/formatter触发。
+
+## N10-F07冻结与启动
+
+PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 在assigned50c4，actual Astra/medium、danger-full-access/never已由本地rollout核实；PM短包确认capi own HOME/CODEX_HOME/gh/sudo，fetch基线40f41f8b，clean。唯一[Function #1381](https://github.com/wcyws/xui/issues/1381)，分支`codex/pm09-n10-f07-get-node-snapshot`，冻结setup4766cc94。
+
+`NewNodeSnapshotService(NodeSnapshotCollectors) *NodeSnapshotService`只保存绑定，`GetNodeSnapshot(ctx) NodeSnapshot`原传ctx并调用F06一次，每次新观察；无wire/默认/cache/额外执行层。PM实际读取固定3x-ui2730e4d的server.go Status/ServerService/LastStatus/RefreshStatus/GetStatus，采用bound service结构化返回，拒绝缓存历史/后台/publicIP/log-only补零，沿XUI已有constructor风格。
+
+仅两新增get_node_snapshot*.go、PM09 README/task、两catalog中F07五字段，534项/points/owner/原调用边不变；Worker实际启动/验收/自然生命周期由PM管理。Zcode none：无新manifest ID、UI JSON DTO独立语料价值、brief或formatter/version触发，主线必需provider不可投。
