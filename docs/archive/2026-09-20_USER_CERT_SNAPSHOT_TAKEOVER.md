@@ -121,3 +121,19 @@ PM09 `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 在efbb实际启动，rollout实核A
 ## 自然收口边界
 
 本任接管与两条证书链协调资料累积后停止新增派遣，已交付F07，继续等待已派PM09完成F05并自然最终返回；不催促或中断。之后fresh持久化本任全局链并按默认规则自动接续，不把当前冻结传给继任。
+
+## N10-F05交付与最终自然收口
+
+N10-F05 [#1376](https://github.com/wcyws/xui/pull/1376)已合并db93e933，#1375 CLOSED；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)及[独立验收](https://github.com/wcyws/xui/pull/1376#issuecomment-5750347263)完整。`NewCertificateSnapshotCollector(provider).CollectCertificateSnapshot()`一次调用F07，返回同一`[]cert.CertificateSnapshot,error`，不复制/包装/扫描或推断ready。PM在自己assigned efbb独立2项PASS0.018s无SKIP，真实F05→生产Node SQLite/Meta→F07→collector、原切片/error身份、只读/reopen与真实文件/DB cause。六文件、两catalog仅F05五字段及534项/原调用边；PM09旧当前状态/producer缺失措辞已修。
+
+fixed实现4aba2b8cc59cebc1094445626c5879910483dfbe；Worker final442a8f42c2a866d8da9d5d5dc9c6ed41b3f5ae38；final9a8665bc575013ac66e8de63bd24576372b72b91；mergedb93e933b31cc0e8f582ea2a681167469f3a174a。三处metrics树fde95b6a8a7667bde6fddd2f02b6a5ccaeb6cf69一致，final/merge整树060de3c3228a9344949bb1ac1aa319dedac47208一致。PM独立命令和两项真实来源/原样委托证明见公开验收；无CA/DNS/生产安装、全仓矩阵或F06/传输/Agent证明，无产品finding/返修。
+
+Worker latest01a0bf24-91c2-7561-ac36-bdcacaf119a6自然completed/error=null，由PM归档回核并定向回收9c4e/唯一分支及tracking ref。PM latest01a0bf22-570c-7bc0-bead-ebc60d83838b自然completed/error=null且完整包返回后，由Supervisor归档并列表回核；clean/detached efbb及非保全ignored Reference/Serena缓存定向回收。共享main已正常ff同步db93e933，c002等保全不动。两条链没有待返回/待验收/返修/恢复Role。
+
+Supervisor只核高层/树与持久证据，没有产品终验。
+
+本任接管和两条证书链协调资料累积后停止新增派遣，现已等待全部已派Role自然返回；完成唯一全局#1371/#1372后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；2997无保全要求，归档后fresh clean/detached可回收，c002严禁回收。
+
+下一自然候选是PM09 N10-F06外层：已交付F01/F02/F03/F04/F05可供组合，具体DTO/段duration/error与实际依赖仍须fresh核current/catalog/provider及Reference后由owner冻结，不把现有中心三字段readiness Snapshot当完整Node快照或随意扩shared。只有真实跨PM/架构/ownership冲突才定向Review。N10-F07/IPC/SSH/polling/生产Agent、完整ACME/重载/限制/中心B账本仍独立，不能把collector交付当整链ready。继任持续主线，不继承本任冻结、不因接管立即再交接。
+
+本轮净增2项/6点，继承实现覆盖567/1571点（36.1%）、207/534项（38.8%）；不是端到端完成率。Zcode收口none，四Reserve无新增Reference ID/UI DTO独立语料/brief/formatter触发；返回仍按自然节点fresh查，不声称后台通知。
