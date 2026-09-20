@@ -61,6 +61,6 @@ Worker 2026-09-20 实读上述两个本地 Reference 文件：采用显式 calle
 
 Worker `01a0bdba-5b18-7dd2-8a3f-e3d05c5b73ac`，assigned297c、实际Luna/max/full/never、自有capi；native最新turn completed/error=null且最终返回已核，已归档，无Active Worker。PM接管唯一分支集成README/catalog与本task；Worker未改PM文档。此前新加callback/reflect防御已按PM意见在本轮实现中简化；未删除已有业务/兼容。两项自查无需要返修的新结论。无全仓测试/全量lint/覆盖率，无未完成债。
 
-本task合同仍被F08后继消费，原位保留；README→task→Issue/PR已连通，F06 task只加精确后继链接，不迁移仍有用证据。catalog仅C01-F23及C10-F08授权字段，534 IDs/points/ownership/调用边不变；跨owner app测试授权见[#208记录](https://github.com/wcyws/xui/issues/208#issuecomment-5748423194)。全局索引由Supervisor维护。
+本task合同已被 [C10-F08/#1332](c10-f08-create-revision.md) 消费，原位保留；README→task→Issue/PR已连通，F06 task只加精确后继链接，不迁移仍有用证据。catalog仅C01-F23及C10-F08授权字段，534 IDs/points/ownership/调用边不变；跨owner app测试授权见[#208记录](https://github.com/wcyws/xui/issues/208#issuecomment-5748423194)。全局索引由Supervisor维护。
 
-Zcode: none（本项schema/migration与下步必需provider禁止投递；#287新Reference ID未触发，#288/#289/#292 UI/export Reserve无关）。不把旧#209当ready；原stack/c002/六refs/证据包继续保全。F08 ID生成/调用、GetRevision、Push/Bundle/策略/Apply/Agent writer仍为后继，本PM完成本项后自然结束，不自行接续。
+Zcode: none（本项schema/migration与下步必需provider禁止投递；#287新Reference ID未触发，#288/#289/#292 UI/export Reserve无关）。不把旧#209当ready；原stack/c002/六refs/证据包继续保全。C10-F08 ID生成/调用已由独立后继#1332交付；GetRevision、Push/Bundle/策略/Apply/Agent writer仍为后继。原F23 PM已完成，不恢复旧Role。

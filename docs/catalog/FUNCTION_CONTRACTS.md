@@ -498,7 +498,7 @@
 | Output | 已保存NodeRevision独立副本；CreatedAt由repository单次UTC now生成，源Draft时间保留；所有失败零值 |
 | Caller / actor | C10-F08 |
 | Calls | — |
-| State / side effect | 单次WithTx append-only INSERT node_revisions（migration2009）；重复revision_id返回Conflict且不覆盖，无revision_number约束。drafts.Definitions已被app动态组合；不写Draft/身份/策略/usage/applied，无缓存。C10-F08生成ID与调用仍未实现。 |
+| State / side effect | 单次WithTx append-only INSERT node_revisions（migration2009）；重复revision_id返回Conflict且不覆盖，无revision_number约束。drafts.Definitions已被app动态组合；不写Draft/身份/策略/usage/applied，无缓存。C10-F08已实现生成ID并调用本provider保存整体；读取/Push仍后继。 |
 | Result / debug | REVISION_REPO_CREATE；基础ID/源version/NodeID一致性失败Invalid、依赖Unavailable、重复IDConflict；编码/SQL/事务错误drafts.revision_repo_create_failed，保留cause且不回显配置/凭据；UTC RFC3339Nano。 |
 | Minimal verification | 真实SQLite/app migration→同次CompileFrozen→CreateRevision→源修改/reopen，完整源/身份/Config/JSON/maps/Validation/Trace保持；重复ID无覆盖、同源不同ID可追加，失败零值且Draft/身份/applied不变；必要事务回滚与cause。 |
 
@@ -3506,7 +3506,7 @@
 | Output | FrozenCompilation{Draft,Bindings,Clients,Compiled}，保留同次源 Document/version、引用身份与完整 CompiledNode（Config/JSON/maps/Warnings/Validation/Trace）；CompilePreview 仅返回其中 Compiled；任何失败零完整结果 |
 | Caller / actor | C02-F20;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04;C17-F01 |
-| State / side effect | 纯读；不初始化/保存 Draft、不更新版本/时间/applied、不生成 revision ID、不写身份/绑定。carrier 仅本次返回值，无快照存储/缓存/第二份可编辑身份真相；F20/HTTP仍只返回Compiled，不暴露完整GlobalClient。C01-F23已由#1329交付固定整体的不可变持久化；C10-F08生成revision ID并调用repository仍未实现，Push/Agent writer仍后继。 |
+| State / side effect | 纯读；不初始化/保存 Draft、不更新版本/时间/applied、不生成 revision ID、不写身份/绑定。carrier 仅本次返回值，无快照存储/缓存/第二份可编辑身份真相；F20/HTTP仍只返回Compiled，不暴露完整GlobalClient。C01-F23已由#1329交付固定整体的不可变持久化；C10-F08已消费返回整体生成revision ID并调用repository；Push/Agent writer仍后继。 |
 | Result / debug | 保持现有 error op/code/cause，读取/事务/投影/构建/编译失败零完整结果；不回显凭据。不重调F10、不独立重编译/重读补全；Profile provider缺口仍由真实resolver报错。 |
 | Minimal verification | 真实SQLite/repositories同tx读取；事务结束后修改源Draft/Client，返回源/身份/final JSON/maps仍为原值；缺行/编译失败零整体且无写/原cause；既有CompilePreview与HTTP定向回归。 |
 
@@ -3527,20 +3527,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C10-F08 — `CreateRevision(frozen) [后继接口，尚未实现]`
+## C10-F08 — `CreateRevision(ctx context.Context, frozen FrozenCompilation) (NodeRevision, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | service / 4 |
-| Responsibility | 后继消费C10-F06同次FrozenCompilation整体，生成revision_id并调用C01-F23保存不可变Revision；当前尚未实现。 |
-| Input | 一次CompileFrozen返回的FrozenCompilation整体：Draft/version、Bindings/Clients与同次Compiled（含Validation）；不独立调用F05/F06重读拼接，不以任意最新Draft补全旧产物 |
-| Output | 后继NodeRevision；固定源配置/引用身份/最终产物及新revision_id，不表示节点已应用 |
+| Responsibility | 消费C10-F06同次FrozenCompilation整体，生成revision_id并调用C01-F23保存不可变NodeRevision；NewRevisionService注入单一RevisionWriter。 |
+| Input | 一次CompileFrozen返回的FrozenCompilation整体：Draft/version、Bindings/Clients与同次Compiled（含Validation）；不独立调用F05/F06重读拼接，不以最新Draft补全旧产物；原ctx传递writer |
+| Output | provider实际返回的完整NodeRevision，含新revision_id、完整Frozen及repository生成的CreatedAt；所有失败零值，不表示节点已应用 |
 | Caller / actor | C19-F01 |
 | Calls | C01-F23 |
-| State / side effect | 真实typed provider C01-F23已由#208/#1329交付，接收NodeRevision{RevisionID,Frozen,CreatedAt}并只追加；本service的ID生成与调用仍未实现。后继仅保存固定整体，不推进applied、不恢复旧策略/usage/资格。 |
-| Result / debug | 生成 revision_id |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 一次crypto/rand生成16字节并hex为opaque ID，一次调用C01-F23；不设置CreatedAt、不重试、不再读源或编译，不保存Draft、不推进applied、不保存策略/usage/资格。直接provider已交付；GetRevision/HTTP/Push/Bundle/Apply仍后继。 |
+| Result / debug | nil/取消ctx为Invalid并保留cause；ID生成失败不写；provider失败原error/cause，均零NodeRevision；nil服务/依赖Unavailable，无凭据或配置日志。 |
+| Minimal verification | 真实CompileFrozen→服务→SQLite/reopen；冻结后改源仍保存原完整整体，同源两次服务调用不同ID可追加；生成失败不写、provider失败零值/cause与必要持久不变。 |
 
 
 ## C10-F09 — `ResetDraftToRevision(nodeID, revisionID)`
