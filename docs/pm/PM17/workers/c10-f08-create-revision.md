@@ -50,7 +50,9 @@ prune、checkout、rebase、merge 或删除旧 stack。
 
 ## Worker current evidence (2026-09-20)
 
-- 产品提交 `9c61ca50`（补强提交后的完整 SHA 以 GitHub PR head 为准）新增 `RevisionWriter`、
+- 产品固定验收 HEAD 为
+  `39b1d0cfaff3c9657e186bd7c70548ce0e18f54a`，产品 `internal/controller/drafts` tree 为
+  `7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`；该 head 新增 `RevisionWriter`、
   `NewRevisionService(writer)` 和 `CreateRevision(ctx, frozen)`。服务一次生成 16 字节
   `crypto/rand` opaque hex ID，一次把完整 `FrozenCompilation` 传给 F23 writer；输入 `CreatedAt`
   保持零值，由 repository 生成；生成失败不调用 writer，provider 错误返回零值并保留原 cause，成功
@@ -71,4 +73,6 @@ prune、checkout、rebase、merge 或删除旧 stack。
   关联重读及 Nest/Prisma 框架。并实读 `internal/controller/nodes/create.go`，采用其私有生成器、
   16-byte `crypto/rand` + hex、一次持久化的最小形状。
 - 允许路径仅本 service、定向测试和本 task；store/migration/app/HTTP/compiler、旧 F23、旧 stack、
-  PM README/catalog/tracking 均未修改。无本项未完成债；PR 创建后在此补充唯一 PR head/链接。
+  PM README/catalog/tracking 均未修改。唯一产品 [PR #1333](https://github.com/wcyws/xui/pull/1333)
+  已关联 `Closes #1332` 与 tracking `#1253`；PM 独立验收见
+  [comment 5748600198](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198)。无本项未完成债。
