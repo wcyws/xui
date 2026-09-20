@@ -8225,11 +8225,11 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | CPU/load/memory/swap/disk/network/uptime/kernel。 |
-| Input | 无 |
-| Output | SystemMetrics |
+| Input | 无参数；CollectSystemMetrics() 在当前 Linux 本机调用内读取 OS，CPU 请求 100ms 取样窗口，不依赖历史调用或下游 provider |
+| Output | SystemMetrics；八个 nullable 段：CPU usage_percent/sample_interval_ms；Load load1/load5/load15；Memory total_bytes/available_bytes/used_bytes；Swap total_bytes/free_bytes/used_bytes；Disk path=/ 与 total_bytes/free_bytes/used_bytes；Network 全部接口逐项 name/received_bytes/sent_bytes；Uptime seconds；Kernel release；Unavailable map[string]string 保存失败段原因 |
 | Caller / actor | N10-F06 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 单次只读近邻观察，非原子统一时刻。CPU aggregate busy 排除 idle/iowait、guest 不重复；正 interval 本次两次 /proc/stat。load 为 1/5/15 分钟原值；memory used=total-available；swap 按 Sysinfo Unit 换算 bytes；根文件系统 free=Bavail，used=Blocks-Bfree；全部网卡含 loopback/virtual 逐项累计，不合计或计速率，不代表 Core/B 账本。失败段 nil+unavailable 原因、成功段保留含真实零；Sysinfo 失败仅影响 load/swap/uptime。无持久 cache/EMA/后台/重试/网络探测/系统修改；N10-F06 外层、IPC/SSH/polling/Agent composition 另片。 |
 | Result / debug | 命令/文件读取失败字段标记 unavailable |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

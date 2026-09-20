@@ -4,12 +4,15 @@ go 1.25.0
 
 require (
 	github.com/pkg/sftp v1.13.11
+	github.com/shirou/gopsutil/v4 v4.26.8
 	golang.org/x/crypto v0.54.0
 	modernc.org/sqlite v1.54.0
 )
 
 require (
 	github.com/kr/fs v0.1.0 // indirect
+	github.com/tklauser/go-sysconf v0.3.16 // indirect
+	github.com/tklauser/numcpus v0.11.0 // indirect
 	golang.org/x/net v0.56.0 // indirect
 	golang.org/x/text v0.40.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260414002931-afd174a4e478 // indirect
