@@ -6,11 +6,13 @@
 
 2026-09-20 用户要求“自动交接吧”，本轮协调 [#1330](https://github.com/wcyws/xui/issues/1330)。新 Supervisor 在实际 assigned cwd 完成唯一启动链与fresh核验：Astra/medium、完全访问/never、自有环境及GitHub认证；接管基线HEAD=main=origin/main=`ee08b0f3`、工作树干净。前任最新turn自然completed/error=null且无活动工作，接管确认后已归档；[原文及事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。旧手动接续/停止调度状态已被本次授权替代，不自动创建第三个Supervisor。
 
-F06/#1328、F23/#1329与前轮全局#1326均已合并；本轮正式PM17沿#1332交付C10-F08，产品[#1333](https://github.com/wcyws/xui/pull/1333)已合并`51f8da4e`。8项PM独立定向测试通过、验收与merge产品树一致；PM/Worker均自然完成后归档，本项分支和干净目录已回收，终态见#1330/#1253。服务生成ID并保存同次整体，不代表节点applied；[Reviewer结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)已收口，现接续正式PM06 C17-F09纯Bundle组装；完整策略来源和消费仍缺，不能宣称PrepareDeployment完成，不恢复完成角色或先开完整Push。
+F06/#1328、F23/#1329与前轮全局#1326均已合并；本轮PM17 C10-F08 [#1333](https://github.com/wcyws/xui/pull/1333)合并`51f8da4e`，8项PM独立定向测试通过。按[Reviewer结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)再交付PM06 C17-F09 [#1335](https://github.com/wcyws/xui/pull/1335)，合并`d36caf8e`，4项测试与3个错误子例通过。两项验收与merge产品树已核一致；具体边界与证据见STATUS及领域tracking。
+
+本轮PM/Worker/Reviewer均已最终返回、自然完成后归档，相关干净目录和唯一任务分支已回收，无待返回任务。因上下文混合多轮状态，本Supervisor已停止新调度，自身文档沿[#1331](https://github.com/wcyws/xui/pull/1331)收口、[#1330](https://github.com/wcyws/xui/issues/1330)给最终回执与完整手动接续材料；保持本任务可见，不自动创建第三个Supervisor。本轮收尾不约束后继获用户指定后的主线。
+
+下一轮fresh选择PM10独立A/B策略及资格来源的最小必要前置；四字段collection policy不是完整资格，纯Bundle成功不代表PrepareDeployment/Push/Apply。Reviewer评论列出精确owner/Function与文档待修位置，不重复已交付能力或恢复旧角色。
 
 c002曾在前任最终核验时发现目录缺失，已从校验归档恢复；本轮目录/锁/HEAD及tracked clean已核对。六个preservation refs、旧分支与stack证据包继续保留，禁止广泛prune；不声称目录始终存在。
-
-本Supervisor因多轮状态开始混合已停止新增调度；仅等待已派PM06完成#1334/#1335并返回最终包，再fresh收口与提供完整手动接续材料。不催促或中断PM/Worker；这是本轮上下文保护，不是用户永久停止主线要求。本次明确禁止自动创建第三个Supervisor，后继需由用户指定。
 
 ## 已交付文档结果
 

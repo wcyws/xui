@@ -106,7 +106,7 @@
 
 ## 当前接管与文档维护
 
-- 2026-09-20 用户要求“自动交接吧”，授权新 Supervisor 在实际 assigned cwd 自动接管并继续产品主线，替代旧包手动交接方式；fresh确认前任自然完成后归档，不要求再次说开始，不自动创建第三个 Supervisor。C10-F08须fresh排重与依赖核验后派正式PM，不恢复已完成角色或先开整个Push。c002曾缺失后恢复，继续保全原目录/锁、六refs、旧分支与证据；[原文与接管事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。
+- 2026-09-20 用户要求“自动交接吧”，授权新 Supervisor 在实际 assigned cwd 自动接管并继续产品主线，替代旧包手动交接方式；fresh确认前任自然完成后归档，不要求再次说开始，不自动创建第三个 Supervisor。后继须fresh排重与依赖核验后派正式PM，不恢复已完成角色或先开整个Push；本轮交付状态见STATUS与GitHub。c002曾缺失后恢复，继续保全原目录/锁、六refs、旧分支与证据；[原文与接管事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。
 
 - 2026-09-18 用户指定新的 Supervisor，要求先仔细阅读文档、弄清当前状态并开始工作；接管完成后回复“开始吧”，明确恢复产品开发主线；[原文](../archive/2026-09-18_USER_SUPERVISOR_TAKEOVER.md)。按现行职责和真实依赖自主安排 PM 推进，不重复已交付能力或恢复已结束的文档专项；旧轮仅文档与临时串行限制不延伸为本轮禁令。
 - 用户关注组织架构、项目框架、Role职责、用户要求和文档规则的质量；应说明实际修正、证据范围和剩余风险，不能以领域task阅读数代替治理结论。第二轮文档修复已由 [#1303 最终回执](https://github.com/wcyws/xui/issues/1303#issuecomment-5664495295)收口；该轮仅文档、临时串行及复用原任务的要求按[原文](../archive/2026-09-14_USER_DOCUMENT_REPAIR_ROUND2.md)追溯，不作为新的在途派遣。
