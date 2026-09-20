@@ -76,3 +76,25 @@ prune、checkout、rebase、merge 或删除旧 stack。
   PM README/catalog/tracking 均未修改。唯一产品 [PR #1333](https://github.com/wcyws/xui/pull/1333)
   已关联 `Closes #1332` 与 tracking `#1253`；PM 独立验收见
   [comment 5748600198](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198)。无本项未完成债。
+
+## PM独立验收与生命周期
+
+PM `01a0bdd6-e400-72c1-952c-4e5ebf410f2b` / assigned3627 已核 Astra/medium/full/never；Worker `01a0bdd9-d994-78b0-95c7-afc459efadb7` / assigned39c7，PM读取实际rollout核实 **gpt-5.6-luna/max/danger-full-access/never**，自有capi HOME/CODEX_HOME与gh wcyws。Worker最终自述未暴露细分模型不替代这份实际元数据；无模型切换。Worker最新turn自然completed/error=null，final `ac1e82cd0646aba2a3d2831481d8699be0f82a7f`，已由PM归档，无Active Worker。PM接管原分支，未创建其他Worker/分支/PR。
+
+[独立验收](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198) fixed `39b1d0cfaff3c9657e186bd7c70548ce0e18f54a`；Worker final仅task变化，drafts产品树均 `7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`。PM在自己的assigned cwd以Go1.25.0执行：
+
+```sh
+/usr/local/go/bin/go test ./internal/controller/drafts -run '^(TestRevisionService|TestCompileFrozen)' -count=1 -v
+/usr/local/go/bin/gofmt -l internal/controller/drafts/create_revision*.go
+git diff --check
+```
+
+8项顶层测试PASS，格式/diff-check通过，日志 `/tmp/pm17-f08-evidence/pm-tests.log`。独立读三个产品/测试新文件与直接F06/F23 provider，主链一次ID/一次writer，完整数据闭合。测试具体边界见上节；真实错误检查比较已有revision行、源Document和Client UUID，不冒称比较全库或不存在的applied字段。无全仓测试/全量lint/覆盖率；Worker初次额外跑过同一drafts全包，PM未重复，补强后只跑定向集。
+
+本次PM只集成README、本task、F06/F23精确下游状态与两catalog的C10-F08及F06/F23相关句；534 IDs/points/ownership/calls不变，原F08→F23调用边无需改动。相对链接和diff-check已核，无新增跨owner缺口/未完成债。PR初次描述shell引用误执行定向测试并产生两个空文件，Worker已清理并以JSON body-file修复原PR，产品树不变；无第二PR。
+
+PR #1333合并前核对final与验收产品树一致；merge SHA、分支及干净Worker目录回收终态由 [tracking #1253](https://github.com/wcyws/xui/issues/1253) 最终回执记录。PM目录/任务生命周期由Supervisor收口。保留旧stack/c002恢复后目录与锁、六refs和原证据包，不广泛prune。
+
+下游按README示例先处理CompileFrozen错误，再 `drafts.NewRevisionService(repository).CreateRevision(ctx,frozen)`，返回的`revision.RevisionID/Frozen/CreatedAt`可供后继选择。GetRevision/HTTP/Push/Bundle/策略/Apply仍独立后继，本PM不接新Function。
+
+Zcode: none（F08为当前Codex必需provider且同路径任务；#287无新增Reference ID，#288/#289/#292 UI/export Reserve未因本项触发）。

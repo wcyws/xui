@@ -2,7 +2,7 @@
 
 PM17；[Function #1327](https://github.com/wcyws/xui/issues/1327)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)；协调 [#1325](https://github.com/wcyws/xui/issues/1325)。[领域入口](../README.md)，[既有预览合同](c10-f06-compile-preview.md)。
 
-后继状态：C01-F23 typed immutable repository 已沿 [#208/#1329](c01-f23-create-revision.md)接续，消费整个FrozenCompilation；旧#209保全后关闭。C10-F08生成ID并调用repository仍未实现。本文F06合同与验收保持。
+后继状态：C01-F23 typed immutable repository 已沿 [#208/#1329](c01-f23-create-revision.md)接续，消费整个FrozenCompilation；旧#209保全后关闭。C10-F08已由 [#1332](c10-f08-create-revision.md)接续生成ID并调用repository；本文F06合同与验收保持。
 
 ## 冻结范围
 
@@ -14,7 +14,7 @@ PM17；[Function #1327](https://github.com/wcyws/xui/issues/1327)；[tracking #1
 
 源 Document/Core/target/API/raw patch presence/value、Draft.Version、引用身份与最终 JSON/maps来自这一调用。继续保留 VLESS UUID/HY2 Auth、独立 XrayUserStatIdentity、Enabled/InboundIDs 既有语义及真实 Profile provider 缺口；不重新校验、编译或回读拼接。
 
-后继仅交接：C01-F23 将落盘已固定整体的 typed revision，再由 C10-F08 生成 revision ID/调用 repository；后续 Push 应消费此整体及同次 Validation，不把独立 F05/F06 重读拼起来。F23/F08、策略/Bundle/Apply/applied 均未实现于本片。旧 #208/#209 及 stack不是本任务，不接管/关闭/重建；c002锁、六个 refs/pm17-preserve 与 `/tmp/xui-pm17-f21-preservation` 继续保全。
+下游交接：C01-F23已交付固定整体的typed revision持久化，C10-F08已接续生成revision ID/调用repository；后续 Push 应消费此整体及同次 Validation，不把独立 F05/F06 重读拼起来。F23/F08、策略/Bundle/Apply/applied 均未实现于本片。旧 #208/#209 及 stack不是本任务，不接管/关闭/重建；c002锁、六个 refs/pm17-preserve 与 `/tmp/xui-pm17-f21-preservation` 继续保全。
 
 ## 路径与职责
 
@@ -48,4 +48,4 @@ Zcode: none（本片是Codex必需provider/事务边界不可投；#287新增Ref
 - `frozen_compilation_test.go` 使用真实 app migration/SQLite/Draft/Client/Binding repositories：主成功测试证明单次 committed transaction、提交后源 Draft/Client 改变而返回 Draft/Bindings/Clients、HY2 与 final JSON/maps 仍为旧值，且 Config↔JSON 一致；失败测试证明真实 `raw_patch_invalid` 返回零 carrier、Draft 不变、同连接 SQLite `total_changes()` 不变；缺 Draft 证明 `sql.ErrNoRows` cause、零结果和无初始化写入。既有 preview 测试保持通过。
 - Worker 定向验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`、`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/httpapi/drafts -run 'TestCompilePreview|TestHandleCompileDraft' -count=1 -v` 均通过；`gofmt` 与 `git diff --check` 通过。PM 已在自身 assigned cwd 对同一 head 独立执行 task 建议定向命令，17 个顶层测试通过。Worker另报告额外执行了一次 `go test ./...` 通过，超出本task明确的最小验证范围；PM已纠正、不复跑，也不据此扩大验收声明。未做覆盖率工程。
 - Worker 实读并采用 `/tmp/pm17-f06-evidence/reference-xray.go`（3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，对应 `internal/web/service/xray.go:145–240,275–368`）的源配置/实际成员身份投影分离；未引入其流量过滤副作用、display email 身份、ensure/healing、兼容桥接或多次 DB 读取原子性假设。
-- 本片无新增跨 ownership 缺口或未完成债；F23→F08、revision/Push/Apply 仍为后继，不在本片实现。PM独立验收与生命周期见上节，最终合并回执由tracking记录。
+- 本片无新增跨 ownership 缺口或未完成债；F23/F08已由独立后继交付，Push/Apply仍未接入；本片实现边界不变。PM独立验收与生命周期见上节，最终合并回执由tracking记录。
