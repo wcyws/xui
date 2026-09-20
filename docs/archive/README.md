@@ -10,7 +10,7 @@
 
 ## 用户原始表达
 
-- [2026-09-20 Supervisor 自动交接与默认方式纠正](2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)
+- [2026-09-20 Supervisor 自动交接、默认方式纠正与后继接管](2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)
 
 - [2026-09-19～20 Supervisor 手动接管与恢复](2026-09-19_USER_SUPERVISOR_TAKEOVER.md)
 

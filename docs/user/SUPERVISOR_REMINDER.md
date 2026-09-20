@@ -4,15 +4,13 @@
 
 ## 当前接管
 
-2026-09-20 用户要求“自动交接吧”，本轮协调 [#1330](https://github.com/wcyws/xui/issues/1330)。新 Supervisor 在实际 assigned cwd 完成唯一启动链与fresh核验：Astra/medium、完全访问/never、自有环境及GitHub认证；接管基线HEAD=main=origin/main=`ee08b0f3`、工作树干净。前任最新turn自然completed/error=null且无活动工作，接管确认后已归档；[原文及事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。最新默认方式已由用户纠正：除非明确说“手动交接”，一律自动交接。
+2026-09-20 默认自动交接已生效；本Supervisor在assigned e58f完成fresh接管，Astra/medium、完全访问/never、capi自有环境及GitHub认证，基线HEAD/main/origin/main=`d1aad9a8`、clean。前任`01a0bdd4-dfcc-7e60-b321-9a16216fa0c5`已确认自然completed/error=null、无活动工作并原生归档；[完整原文与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#默认自动方式下的后继接管)。本轮协调[#1338](https://github.com/wcyws/xui/issues/1338)，继续主线，不因接管再次交接。
 
-F06/#1328、F23/#1329与前轮全局#1326均已合并；本轮PM17 C10-F08 [#1333](https://github.com/wcyws/xui/pull/1333)合并`51f8da4e`，8项PM独立定向测试通过。按[Reviewer结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)再交付PM06 C17-F09 [#1335](https://github.com/wcyws/xui/pull/1335)，合并`d36caf8e`，4项测试与3个错误子例通过。两项验收与merge产品树已核一致；具体边界与证据见STATUS及领域tracking。
+F06/#1328、F23/#1329、F08/#1333及纯Bundle F09/#1335均已交付，前轮Role全部完成归档，不恢复或重做。按[Reviewer结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)，当前由PM10选择并交付中心独立策略与资格的一个最小真实前置，优先节点A持久化；部分前置不计为完整Function交付。PM负责具体合同、Worker与产品生命周期；Supervisor仅高层核对和自身文档。
 
-本轮PM/Worker/Reviewer均已最终返回、自然完成后归档，相关干净目录和唯一任务分支已回收，无待返回任务。因上下文混合多轮状态，本Supervisor已停止新调度，产品轮文档已沿[#1331](https://github.com/wcyws/xui/pull/1331)收口、[#1330](https://github.com/wcyws/xui/issues/1330)留最终回执。用户最新要求一律自动交接（明确手动除外），本次沿[#1336](https://github.com/wcyws/xui/issues/1336)同步规则并自动启动继任，不让用户复制提示词。新Supervisor实际启动后旧任务结束，继任fresh确认后归档；继续产品主线。
+三种计量模式、A独立/B跨节点、策略独立于Draft/revision及离线语义已决。四字段collection policy和绑定视图不是完整资格；来源未齐前不启动整条Push/Apply，不用空provider。实现覆盖仍沿539/1571点、198/534项的基线口径，不能当端到端完成率或重复计装配。
 
-下一轮fresh选择PM10独立A/B策略及资格来源的最小必要前置；四字段collection policy不是完整资格，纯Bundle成功不代表PrepareDeployment/Push/Apply。Reviewer评论列出精确owner/Function与文档待修位置，不重复已交付能力或恢复旧角色。
-
-c002曾在前任最终核验时发现目录缺失，已从校验归档恢复；本轮目录/锁/HEAD及tracked clean已核对。六个preservation refs、旧分支与stack证据包继续保留，禁止广泛prune；不声称目录始终存在。
+c002曾缺失后恢复；本次目录/锁/HEAD与tracked clean已核，六refs、旧分支和stack证据包继续保全，禁止广泛prune，不能声称目录始终存在。
 
 ## 已交付文档结果
 

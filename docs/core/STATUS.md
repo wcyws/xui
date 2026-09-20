@@ -4,9 +4,9 @@
 
 ## 当前接管
 
-2026-09-20 用户要求“自动交接吧”，新 Supervisor 在实际 assigned cwd 接管，协调 [#1330](https://github.com/wcyws/xui/issues/1330)。完成唯一启动链及相关产品/架构阅读；fresh核验实际Astra/medium、完全访问/never、自有环境和GitHub认证，HEAD=main=origin/main=`ee08b0f3b6c9a2a16cd3f5f57fc708de4367a7cf`、工作树干净。
+2026-09-20 按用户“除非我说手动交接, 不然一律自动交接”接续主线，协调[#1338](https://github.com/wcyws/xui/issues/1338)。本Supervisor在assigned e58f完成唯一启动链与相关产品/架构阅读；实际Astra/medium、完全访问/never、capi自有环境与GitHub认证，fetch后HEAD/main/origin/main均为`d1aad9a8c28c8d2c14f477bcd9c0b6a86a478505`，工作树干净。
 
-前任 `01a0b89e-64fe-78e1-a817-40c7f723a84b` 最新turn自然completed/error=null且无活动工作，接管确认后已归档；#1326/#1328/#1329合并和#1325关闭状态已核验。最新用户裁决为除非明确要求手动，否则一律自动交接；[完整原文与接管边界](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。没有重跑产品终验或宣称全仓全文审查。
+前任`01a0bdd4-dfcc-7e60-b321-9a16216fa0c5`已核最新turn自然completed/error=null且无活动工作，接管确认后原生归档并回核。#1331/#1333/#1335/#1337已合并，旧轮冻结不延伸为本轮禁令；[本次完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#默认自动方式下的后继接管)。本轮不重复已交付能力，不重做产品终验。
 
 ## 当前产品推进
 
@@ -20,9 +20,11 @@ PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8
 
 配置冻结与版本保存之后，按[Reviewer定向结论](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)交付PM06 C17-F09：[#1335](https://github.com/wcyws/xui/pull/1335)合并`d36caf8e`，#1334 CLOSED。纯函数接revision ID、同次compiled及caller opaque policy，复用既有v2容器；真实SQLite→CompileFrozen→CreateRevision→Bundle wire→Inspect/Extract已通过[PM独立验收](https://github.com/wcyws/xui/pull/1335#issuecomment-5748700110)的4项测试与3个错误子例。Supervisor已核fixed92a185a6与merge compiler树同为`b6cc4b6352fd7288c8ea72be8015799ecd629396`。policy只证明原值传输，不是完整资格或Apply成功；[最终包](https://github.com/wcyws/xui/issues/298#issuecomment-5748710953)。PM/Worker均自然完成后归档，2515/8677干净目录及唯一分支回收。
 
-本轮全部已派PM/Reviewer已最终返回并自然完成归档，无待返回任务。Supervisor因上下文开始混合多轮状态已停止新调度，全局文档沿[#1331](https://github.com/wcyws/xui/pull/1331)收口，正式交接与最终Git/Role状态见[#1330](https://github.com/wcyws/xui/issues/1330)最终回执。用户随后明确“除非我说手动交接, 不然一律自动交接”，替代此前不创建第三个Supervisor的限制。本次沿[#1336](https://github.com/wcyws/xui/issues/1336)同步规则并自动启动继任；原生启动确认后旧任务结束，继任fresh接管并确认旧任务自然完成后归档，不要求用户复制提示词。
+前轮PM/Reviewer均已自然完成归档，产品终态见[#1330](https://github.com/wcyws/xui/issues/1330#issuecomment-5748726024)，规则与进度见[#1336](https://github.com/wcyws/xui/issues/1336#issuecomment-5748792354)。没有待恢复的旧角色。
 
-下一轮优先按真实依赖补PM10独立A/B策略及资格来源的最小必要前置，具体owner/Function与待修文档见上述Reviewer结论，须fresh再选。现有四字段collection policy与Node严格消费不等于完整额度/资格；缺少真实来源与消费闭环前，不启动完整PrepareDeployment，不用空策略或全放行冒充。GetRevision、PM07 Push、节点Apply/真实回报仍为独立后继。
+当前正式PM10 `01a0be08-d8de-7851-9cb5-431b18a52dc6` 已实际启动，assigned 6c5c、Astra/medium、完全访问/never已核；推进中心独立策略与资格来源的最小真实前置，已收窄为C23-F01的节点A策略repository持久化；由正式PM冻结具体切片、管理Worker并完成产品验收与合并。持久前置不声明完整setter或整个Function已完成，三种计量模式按PRODUCT，不受catalog旧“两种”文字限制。真实任务与生命周期回执沿[#1338](https://github.com/wcyws/xui/issues/1338)和[PM10 tracking](https://github.com/wcyws/xui/issues/715)核对。
+
+四字段collection policy与Node严格消费不等于完整额度/资格；C09-F08只有绑定与身份。完整C23-F09须消费真实独立策略、资格与caller同次compiled；依赖未闭合前不启动完整PrepareDeployment/Push，不用空策略或全放行冒充。GetRevision、PM07 Push、节点Apply/真实回报仍为独立后继。
 
 ## 2026-09-14 文档修复结果
 
