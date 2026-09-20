@@ -1,6 +1,7 @@
 package cert
 
 import (
+	"bytes"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
@@ -29,6 +30,7 @@ func TestCertificateInstallerInstallsFullchainAndPersistsAcrossReopen(t *testing
 	candidateKey := filepath.Join(root, "candidate-key.pem")
 	otherCandidateCertificate := filepath.Join(root, "other-candidate.pem")
 	otherCandidateKey := filepath.Join(root, "other-key.pem")
+	certificatePEM = bytes.TrimSuffix(certificatePEM, []byte("\n"))
 	writeFile(t, candidateCertificate, certificatePEM, 0o644)
 	writeFile(t, candidateKey, privateKeyPEM, 0o600)
 	writeFile(t, otherCandidateCertificate, otherCertificatePEM, 0o644)

@@ -227,56 +227,25 @@ func validateCertificateMaterial(certificatePEM, privateKeyPEM []byte, expectedD
 func parseCertificateChain(certificatePEM []byte) ([]*x509.Certificate, error) {
 	var certificates []*x509.Certificate
 	rest := certificatePEM
+	const beginMarker = "-----BEGIN CERTIFICATE-----"
 	for {
 		trimmed := bytes.TrimLeftFunc(rest, unicode.IsSpace)
 		if len(trimmed) == 0 {
 			break
 		}
-		if !bytes.HasPrefix(trimmed, []byte("-----BEGIN CERTIFICATE-----")) {
+		if !bytes.HasPrefix(trimmed, []byte(beginMarker)) {
 			return nil, errors.New("certificate candidate contains non-certificate PEM data")
 		}
-		beginLineEnd := bytes.IndexByte(trimmed, '\n')
-		if beginLineEnd < 0 || string(bytes.TrimSuffix(trimmed[:beginLineEnd], []byte{'\r'})) != "-----BEGIN CERTIFICATE-----" {
+		block, next := pem.Decode(trimmed)
+		if block == nil {
 			return nil, errors.New("certificate candidate contains an invalid certificate PEM block")
 		}
-
-		const endMarker = "-----END CERTIFICATE-----"
-		cursor := beginLineEnd + 1
-		blockEnd := 0
-		nextStart := 0
-		for cursor <= len(trimmed) {
-			lineEnd := bytes.IndexByte(trimmed[cursor:], '\n')
-			if lineEnd < 0 {
-				lineEnd = len(trimmed)
-			} else {
-				lineEnd += cursor
-			}
-			line := bytes.TrimSuffix(trimmed[cursor:lineEnd], []byte{'\r'})
-			if bytes.HasPrefix(line, []byte("-----BEGIN ")) {
-				return nil, errors.New("certificate candidate contains a nested PEM block")
-			}
-			if bytes.HasPrefix(line, []byte("-----END ")) && string(line) != endMarker {
-				return nil, errors.New("certificate candidate contains an invalid PEM end block")
-			}
-			if string(line) == endMarker {
-				blockEnd = lineEnd
-				if lineEnd < len(trimmed) {
-					nextStart = lineEnd + 1
-				}
-				break
-			}
-			if lineEnd == len(trimmed) {
-				break
-			}
-			cursor = lineEnd + 1
+		consumedLength := len(trimmed) - len(next)
+		if consumedLength <= 0 || bytes.Count(trimmed[:consumedLength], []byte("-----BEGIN ")) != 1 {
+			return nil, errors.New("certificate candidate contains skipped or nested PEM data")
 		}
-		if blockEnd == 0 {
-			return nil, errors.New("certificate candidate contains an unterminated certificate PEM block")
-		}
-
-		block, blockRest := pem.Decode(trimmed[:blockEnd])
-		if block == nil || len(blockRest) != 0 || block.Type != "CERTIFICATE" {
-			return nil, errors.New("certificate candidate contains an invalid certificate PEM block")
+		if block.Type != "CERTIFICATE" {
+			return nil, errors.New("certificate candidate contains a non-certificate PEM block")
 		}
 		certificate, err := x509.ParseCertificate(block.Bytes)
 		if err != nil {
@@ -286,7 +255,7 @@ func parseCertificateChain(certificatePEM []byte) ([]*x509.Certificate, error) {
 			return nil, errors.New("certificate candidate contains trailing certificate data")
 		}
 		certificates = append(certificates, certificate)
-		rest = trimmed[nextStart:]
+		rest = next
 	}
 	if len(certificates) == 0 {
 		return nil, errors.New("certificate candidate contains no certificate PEM block")
