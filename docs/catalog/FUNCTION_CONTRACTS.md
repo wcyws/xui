@@ -8202,19 +8202,19 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N09-F07 — `GetCertificateSnapshot()`
+## N09-F07 — `GetCertificateSnapshot() ([]CertificateSnapshot, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 域名、路径、到期、最近结果。 |
-| Input | 无 |
-| Output | []CertificateState |
+| Input | 无参数；NewCertificateSnapshotReader(meta *core.MetaRepository) 绑定调用方同库 Meta |
+| Output | []CertificateSnapshot：ProfileID、CertificatePath、DNSNames、NotAfter、LastResult InstallationResult；snake_case JSON；按 ProfileID 排序；无记录为非nil空列表 |
 | Caller / actor | N10-F05 |
 | Calls | N03-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | Controller 拉取 |
+| State / side effect | 一次 N03-F04 读取 cert.installations，复用 CertificateInstallations/CertificateInstallation/InstallationResult；指定 PEM/fullchain 解析后取 leaf DNSNames/NotAfter，最近持久结果及操作时间原样保留。只读且非跨DB/文件原子快照；不读私钥、不扫描目录、不缓存/重试/恢复，不表示签发/续签/Core加载/ready；未持久尝试不冒称已记录。 |
+| Result / debug | 缺 key/空 map 返回空列表,nil；Meta/decode/read/parse 失败返回 nil,error，无部分成功。CertificateSnapshotError{ProfileID,Step,Err} 保留底层 cause；首次失败无目标、旧success但文件缺失/损坏均显式报错。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
