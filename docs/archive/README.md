@@ -121,6 +121,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-20 证书生产状态与遥测最小依赖](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)：基线a6134534；Meta Get/Set已有但无证书producer，唯一下一片PM12 N09-F05真实安装/记录，后继F07→PM09 N10-F05。固定acme.sh/lego证据与owner交接见评论；定向只读，非产品终验。
+
 - [2026-09-20 累计贡献出口与遥测边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)：基线b4fb84fb；定向只读，非产品终验。下一片N05-F07：PM10独占流量DTO，PM09消费同一结构并拥有外层快照；逐行持久写入时间、累计/cycle、空状态、解绑贡献及后继水位边界见评论。
 
 - [2026-09-20 独立策略后的真实贡献与资格最小依赖](https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624)：基线b8b500ae；唯一推荐PM10 N05-F01单次真实采集，区分已有计数存储与生产累计来源、PM09观察搬运与中心账本；只读依赖判断，非产品验收，实际范围与Reference见评论。PM09旧文档措辞交接见[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)。

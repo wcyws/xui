@@ -129,3 +129,13 @@ PM 最终启动短包给出唯一分支 `codex/pm09-n10-f02-collect-xray-metrics
 原 Reviewer latest `01a0bed4-25a4-79f2-83ac-a601b913108f` 与原 PM 最新 `01a0bee2-4146-73e3-ad5d-355d608e3e21` 均 fresh 确认为 403 用户额度不足而 failed，尚未最终交付。收到用户“继续”后直接向这两个原任务发恢复指令，不归档、不替代、不重复新建，不把额度限制记为项目 RED；Worker 仍由原 PM 核实并恢复/验收。fetch 后产品 PR #1366 Open，head `8bd47787daaa8d70763412f486b22f84c72188fe`；全局 #1363/#1364 与原分支保持，保留当前三份未提交全局文档修改。
 
 恢复已实际启动：原 PM 最新 turn `01a0bee4-ccfd-7853-a363-55c0f90c0d65`、原 Reviewer 最新 turn `01a0bee5-29af-75c2-a823-6e5f18273765` 均 inProgress/error=null。PM fresh 回执确认 assigned39f5、自有环境/sudo和原 #1365/#1366；原 Worker 最新 interrupted/error=null 且缺最终包，PM只恢复原Worker完成已有代码/test/task收尾，不重做实现。后续独立验收与README/catalog集成仍由原PM负责。
+
+## Reviewer 最终结论与自然归档
+
+[正式定向证据](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665) 已完整读取。唯一下一片为 PM12 N09-F05 真实文件安装与安装记录生产，之后分别交付 N09-F07 → PM09 N10-F05。通用 Meta Get/Set 已存在但没有证书 producer；不通过测试预填 JSON 假装生产链已通。PM12 在现有 cert 包永久拥有 `cert.installations` 单 key JSON/证书 DTO，保留 profileID→目标路径及最近持久化安装 stage/outcome/time，后继从真实 PEM 取 DNSNames/NotAfter；不另建 repository/migration/PM00 注册。
+
+需由后继指定唯一 catalog 集成者增加 N09-F05→N03-F04 及反向 caller，保留其 Set 和 F07 Get 边；不得现在借 F02 越权修改。F05 显式候选证书/配对私钥、预期域名、固定目标和旧文件恢复上下文，成功只代表文件安装及安装记录；不等于签发/续签/Core reload/限制就绪。文件与 SQLite 非跨介质原子，不新增通用事务/后台补偿/retry。真实失败保 cause/阶段，持久失败不能冒称已记录该尝试。
+
+Reviewer 实读 acme.sh `181425b3c8373ca23c0664948b97edf5ed84e9c5`、lego `30c97b159cd7c595b01fdddecec41507cc8f75e3`：安装路径可能早于安装成功保存，续签计划不是 NotAfter；采用真实 PEM/显式路径/阶段记录，拒绝目录猜测、任意reload旁路及替换ACME框架。具体阅读文件行、最小真实文件+SQLite验证、PM12 README/F06 leaf、PM09依赖和module-map Reference项的精确修订交接均在评论。本判断非产品终验，无需用户新产品裁决；PM09相关只读依赖已交活动原PM顺手整理，不扩本片代码/catalog。
+
+Reviewer 原任务恢复后 latest turn `01a0bee5-29af-75c2-a823-6e5f18273765` 自然 completed/error=null，已提交完整公开包；Supervisor原生归档并由archived list回核，assigned62b5 fresh clean/detached后定向回收。未创建替代Reviewer，未触及保全资源。Zcode none：本片为主线必需且涉及私钥/恢复的provider，未新增Reference manifest ID，公开返回无待验收。

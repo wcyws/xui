@@ -10,7 +10,7 @@
 
 前任 `01a0be9b-a87d-7153-b70f-8f900d38a89d` latest turn 自然 completed/error=null、最终包确认继任实际启动；接管报告后已原生归档回核，无活动工作，fresh clean/detached 800f 定向回收。c002/锁、六 preservation refs、旧 stack 分支与 bundle 严格保全。[完整原文与事实](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)。前轮全局 #1358 MERGED/#1356 CLOSED；Dependabot #1362 有 Open PR，保留。
 
-N10-F01/F03/F04 已交付，PM09 [N10-F02 本机 Core 指标 #1365](https://github.com/wcyws/xui/issues/1365) 正式任务 `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 assigned 39f5 实际启动（Astra/medium、完全访问/never）。N04-F05 仅有 PID/RSS/start/exit，版本、重启计数及监听来源由 PM 按真实 Reference 自主冻结；跨 owner/shared contract 变化才上报。N09-F07 仍无实际证书出口；只读 Reviewer `01a0bed4-2376-7df1-8c79-7e9d0bbbeabf` 正核对真实状态来源与最小前置（assigned 62b5，Astra/medium、完全访问/never），不审批在途 F02。完整 F06/IPC/SSH/polling/Agent 和中心账本不因此闭合。Supervisor 保持高层协调与全局文档职责，不实现、终验、返修或合并产品。
+N10-F01/F03/F04 已交付，PM09 [N10-F02 本机 Core 指标 #1365](https://github.com/wcyws/xui/issues/1365) 正式任务 `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 assigned 39f5 实际启动（Astra/medium、完全访问/never）。N04-F05 仅有 PID/RSS/start/exit，版本、重启计数及监听来源由 PM 按真实 Reference 自主冻结；跨 owner/shared contract 变化才上报。N09-F07 仍无实际证书出口；[只读 Reviewer 结论](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)确定下一片 PM12 N09-F05 真实安装及Meta记录，再分别F07→PM09 N10-F05；无需新repository/migration。Reviewer已自然完成后归档，62b5定向回收；不审批在途F02。完整 F06/IPC/SSH/polling/Agent 和中心账本不因此闭合。Supervisor 保持高层协调与全局文档职责，不实现、终验、返修或合并产品。
 
 ## 当前产品推进
 
