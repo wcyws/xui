@@ -100,3 +100,5 @@ PM09 `01a0bf7b-b1fb-7212-9a20-2e676d375262` 的启动包及rollout交叉核实as
 `NewSnapshotHandler(provider) command.Handler`绑定真实F07，命令`snapshot`沿现有command信封、无业务参数。五段各含原value、整数纳秒duration_ns、null或exact Error()文本；原Value DTO/Unavailable保留，分段失败仍保data，顶层ok只表示JSON输出成功，不是ready。wire类型同handler文件，产品仅两个新增文件；PM09 README/F08task和两catalog仅本Function五类字段，六文件范围。
 
 PM实际获取3x-ui2730e4d的controller/server.go:43-109及service/server.go状态链，采用薄adapter，拒绝cache/后台/零值吞错。已核公开Issue/task与短包一致；Worker创建与实际启动验收由PM负责。Zcode none：主线必需不可投，四Reserve无新manifest、独立Dashboard/Nodes/Task语料、PM16brief或formatter触发；公开返回fresh为空。
+
+PM补包确认唯一Worker已在assigned41c5实际Luna/max、完全访问启动，唯一产品[PR #1386](https://github.com/wcyws/xui/pull/1386)。PM完成两catalog限定字段集成，原534项/owner/points/调用边不变；Supervisor只核公开PR路径和高层回执，不读取Worker未提交修改。
