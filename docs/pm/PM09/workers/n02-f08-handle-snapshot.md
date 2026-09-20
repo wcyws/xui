@@ -4,7 +4,7 @@
 
 ## Ownership and current wire
 
-PM09 owns this handler. Original #1385/#1386 was integrated by PM session `01a0bf7b-b1fb-7212-9a20-2e676d375262` on `codex/pm09-n02-f08-handle-snapshot`, from base `0bba274cc27d67143c2483ca75aaee1814b181a9`; the fixed validation and natural lifecycle below remain historical evidence. The active successor is [C22-F03](c22-f03-parse-node-snapshot.md), #1390/#1391, which alone adds the response data version. New work follows [PM README](../README.md) and its current task, not the completed role instructions.
+PM09 owns this handler. Original #1385/#1386 was integrated by PM session `01a0bf7b-b1fb-7212-9a20-2e676d375262` on `codex/pm09-n02-f08-handle-snapshot`, from base `0bba274cc27d67143c2483ca75aaee1814b181a9`; the fixed validation and natural lifecycle below remain historical evidence. The successor is [C22-F03](c22-f03-parse-node-snapshot.md), #1390/#1391, which alone adds the response data version. New work follows [PM README](../README.md) and its current task, not the completed role instructions.
 
 ## Frozen API and wire contract
 
@@ -47,7 +47,7 @@ Original #1386 changed only the handler/tests and authorized PM09/catalog docume
 - Real integration proof uses one migrated production Node SQLite database, reads back `node.id`, binds running repository/service, `CounterRepo`/traffic snapshotter, and local generated PEM/key through production `InstallCertificateFiles` → PM12 reader → F05 collector. Through the existing `CommandRegistry.HandleCommand` and `net.Pipe`, the test covers empty state, populated running/old four-scope traffic with original row `UpdatedAt`, current certificate facts plus persisted `LastResult.Time`, query-only readback, missing PEM, and dropped `node_meta` SQLite cause while retaining independent running/traffic successes. F01/F02 require an actual observation or truthful nonempty `Unavailable` cause.
 - Controlled proof covers no constructor call, exact context and one provider call, five always-present sections, exact nanosecond durations, value plus error, empty error text, internal F01/F02 `Unavailable`, malformed request without provider invocation, and JSON marshal failure.
 - Actual Reference read: `MHSanaei/3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e`, `internal/web/controller/server.go:43-109` and `internal/web/service/server.go:67-142,258-272,462-535` through GitHub API. Adopted a thin named structured adapter; rejected `LastStatus` cache/background refresh, log-only zero errors, public-IP/history fields, and the panel envelope.
-- Fixed verification from this cwd: `/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/node/ipc/telemetry` — 4 PASS, 0 SKIP, 0.704s; `gofmt` and `git diff --check` pass. No full-repository tests/lint, actual systemd, production Agent, remote SSH, polling, parser, or central persistence claim was made. PM owns the original #1386 PR and independently verifies/integrates the returned fixed commit.
+- Fixed verification from this cwd: `/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/node/ipc/telemetry` — 4 PASS, 0 SKIP, 0.704s; `gofmt` and `git diff --check` pass. No full-repository tests/lint, actual systemd, production Agent, remote SSH, polling, parser, or central persistence claim was made. The original PM independently verified and integrated the fixed commit through #1386.
 
 
 ## PM independent acceptance and natural handoff

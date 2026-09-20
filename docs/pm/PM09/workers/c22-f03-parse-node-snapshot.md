@@ -1,48 +1,70 @@
 # C22-F03 Versioned NodeObservation parser
 
-[PM README](../README.md) · [Function #1390](https://github.com/wcyws/xui/issues/1390) · [tracking #805](https://github.com/wcyws/xui/issues/805) · [coordination #1387](https://github.com/wcyws/xui/issues/1387).
+[PM README](../README.md) · [Function #1390](https://github.com/wcyws/xui/issues/1390) · [PR #1391](https://github.com/wcyws/xui/pull/1391) · [tracking #805](https://github.com/wcyws/xui/issues/805) · [coordination #1387](https://github.com/wcyws/xui/issues/1387).
 
-## Frozen scope
+## Ownership and delivery
 
-PM09 / C22-F03 (2 points); necessary N02-F08 producer version addition only, no repeated completion points. Tracking #805, coordination #1387. Adopted [Review](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864).
+PM09 owns C22-F03 and the N02-F08 producer. This delivery adds C22-F03 (2 points) and only the necessary F08 data version, without recounting F08. Adopted [Review 5751060864](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864); [prior final 5750940270](https://github.com/wcyws/xui/issues/1383#issuecomment-5750940270) is fixed history. [F08](n02-f08-handle-snapshot.md) / #1386 delivered the five-segment wire without a data version; [F07](n10-f07-get-node-snapshot.md) remains the real service provider. Prior Roles and their manual-stop instruction are not current work.
 
-Parse one complete actual CommandResponse NDJSON raw into a small typed NodeObservation; add actual data.schema_version="snapshot.xui/v1" in F08. Validate response type/explicit ok/request_id, actual data version and five required sections/fields. Preserve original raw/request association, int64 duration_ns, nullable error (including empty string), original metrics/stateslots/traffic/cert DTOs and internal Unavailable. ok=false preserves existing CommandError code/message/context and fails. No inferred ready/applied/node_id/observed_at/confirmed-zero, no reconstructed Go cause or request-version fallback.
+Recovery starts from actual assigned cwd/docs/README.md and its unique Role chain, then this task and live #1390/#1391/#805. No alternate workspace or old Role restoration. PM alone integrates catalog/README; Worker implementation is complete, independently accepted and naturally archived. Merge and exact resource-reclamation facts are recorded in #805/#1391.
 
-Product allowlist: internal/node/ipc/telemetry/snapshot_handler.go and snapshot_handler_test.go (version addition/proof only); new internal/controller/telemetry/parse_node_snapshot.go and parse_node_snapshot_test.go. Worker additionally edits only docs/pm/PM09/workers/c22-f03-parse-node-snapshot.md. PM owns README, F08 current-wire task, F07 line9 owner correction, and only N02-F08/C22-F03 implementation/version fields plus C22-F04 observation/readiness clarification in FUNCTION_CONTRACTS.md/active_function_ownership.csv, snapshot row/adjacent wire version explanation in API_COMMANDS.md. IDs/owners/points/calls unchanged.
+## Actual API and contract
 
-Minimum proof: real same SQLite migration/Meta node.id, running repository/CounterRepo, local PEM production installer/reader, five-source F07→versioned F08→registry response→parser. Empty/populated/real source failures retain independent successes, old/unbound cumulative rows/times, PEM/LastResult.Time and large integers/raw. Compact invalid version/envelope/missing-section negatives. Only two directly affected packages, no upstream/full-repository matrix or lint. PM independently accepts fixed head.
+```go
+const SnapshotSchemaVersion = "snapshot.xui/v1"
+func ParseNodeSnapshot(raw []byte) (NodeObservation, error)
+```
 
-Reference pins: 3x-ui 2730e4d071ae7d05225d44930463fccfa89b630e controller/server.go and service/server.go; CNI v1.3.0 a28faab92684aed3af64d5085733c34550ce9877 pkg/types/100/types.go, pkg/types/create/create.go, pkg/version/conf.go. Adopt thin typed observation and actual result version; reject cache/background/default version/converter registry/map-float64 roundtrip. No dependency/manifest additions.
+Linux `internal/controller/telemetry` accepts one complete actual CommandResponse JSON/NDJSON raw. The caller handles transport error/ExitCode before parsing; parser performs no CLI/SSH, collection, DB or file access. It checks response type, explicit ok and nonempty request_id. For ok=false, `*NodeSnapshotCommandError` preserves Raw, RequestID and existing `command.CommandError` code/message/context; no observation is fabricated. It does not rebuild a Go cause chain.
 
-PM session 01a0bfa4-3987-7552-af4e-bf296656aa75, assigned ef3f, actual gpt-6-astra/medium, danger-full-access/never, capi own environment/gh/sudo. Fresh base bf1ca3e0a2f2476730d646ee1934722df8429b4e. One branch codex/pm09-c22-f03-parse-node-snapshot and one PR; one formal Worker to be created after frozen task commit. No business deletion or authorized incomplete debt. No production Agent/SSH/polling/store/B-accounting/CA/systemd deployment claim. PM01 #1388/#1389 stays independently owned.
+For ok=true, only the actual `data.schema_version="snapshot.xui/v1"` is supported. Missing/unknown versions and missing/invalid five sections or required section fields fail. Request `command.xui/v1` cannot supply the response version. F08 now emits this data field; common command envelope/CLI remain unchanged, with no default, fallback, registry or negotiation.
 
-Zcode: none (this response schema/provider and mainline consumer are ineligible; #287 no accepted new manifest, #288 no independent stable Dashboard/Nodes/Task corpus demand, #289 no PM16 brief, #292 no formatter/version trigger).
+`NodeObservation` carries SchemaVersion, RequestID, complete original Raw and five `NodeObservationSection[T]` fields, each retaining Value, int64 DurationNS and nullable *string Error:
 
-## Worker route and ownership
+| Section | Existing source type |
+|---|---|
+| System | metrics.SystemMetrics |
+| Xray | metrics.XrayMetrics |
+| RunningConfig | *stateslots.RunningConfigState |
+| Traffic | traffic.TrafficContributionSnapshot (PM10) |
+| Certificates | []cert.CertificateSnapshot (PM12) |
 
-Start only from actual assigned cwd/docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this task as Worker route/current → fresh Role/Git/GitHub/catalog/necessary real code. Read DELIVERY/GITHUB completely. Read the full Review linked above, #1383 final comment 5750940270, and F08/F07 tasks for current wire and fixed history; do not inherit stopped prior Roles. PM09 is permanent domain owner; old sessions are historical integrators.
+Direct type references preserve units, JSON fields, internal Unavailable and PM12 InstallationResult.Time. No copied/moved DTO or cross-platform expansion. Required duration_ns cannot be null. RunningConfig and Certificates retain legitimate null values; System/Xray/Traffic struct values cannot silently turn null into zero observations. error:null and error:"" differ. Normal empty, value with error and independent successes survive. Only required outer fields are checked, not an invented nested validation matrix.
 
-Default actual gpt-5.6-luna/max, full access (danger-full-access/never). Use current Linux user's own HOME/CODEX_HOME/config/gh/token and sudo. Only use App assigned cwd; do not edit /work/xui or create replacement worktrees. On clean assigned checkout fetch the PM branch and switch detached to its frozen setup commit. PM owns sole branch/PR; Worker commits only four product files above plus this task, returns commit, no branch/PR or catalog/README edits. PM integrates committed results. No concurrent shared-file edits.
+Raw is copied verbatim, including whitespace/newline. RequestID is association/debug data, not a claim of matching the originating request. No debug-download endpoint. The parser does not synthesize node_id, observed_at, readiness, applied or confirmed-zero. Duration is call elapsed time, not observation time. Old/unbound traffic cumulative values and each row's UpdatedAt remain; 90-second readiness cannot discard unaccounted contributions. Current PEM and latest persisted installation result remain non-atomic observations.
 
-Read actual Reference source (cached pin files at /tmp/xui-pm09-c22-f03-reference or exact remote URLs), and record adopted/rejected behavior. Read current command/common, metrics snapshot service/collectors, original types and real F08 integration fixture. The parser has raw only: request_id is association data, not a claim it matched the originating request. Only contract-required fields are checked; valid null/empty source values and error:null versus error:"" must survive. Reference/default/registry/cache behavior is not authorized. Linux target may directly import source types, with no DTO copying, model moves or cross-platform work.
+## Exact scope
 
-Tests use real producers through registry.HandleCommand. Existing snapshot_handler_test.go real fixture is a guide; minimal test-local assembly in new parser test is allowed. No fake/noop provider may replace the real chain. F08 tests change only to prove version field; controlled parser cases can prove exact large int64, error/null and necessary failures. Run /usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/telemetry ./internal/node/ipc/telemetry with -run limited to ParseNodeSnapshot/SnapshotHandler test names when appropriate. Do not test other packages or PM01 CLI suite.
+Product: `internal/node/ipc/telemetry/snapshot_handler.go` and `snapshot_handler_test.go` (data version and necessary proof only); new `internal/controller/telemetry/parse_node_snapshot.go` and `parse_node_snapshot_test.go`.
 
-Maintain this task current, exact interface, implementation, pinned Reference decisions and verification. Remove stale current instructions at closeout; retain useful frozen contract and fixed evidence. PM handles README/index, F08 wire history, F07 owner correction, catalog, tracking and lifecycle. Cross-owner docs or product/ownership conflicts report exact path/fact/impact to PM; ordinary Go decisions independently follow real Reference. Business deletion requires escalation before action. Worker does not read/manage/wait for Zcode.
+Worker additionally changed only this task. PM changed README/index, F08 current wire while retaining #1386 fixed history, and only F07 line 9 to distinguish permanent PM09 ownership from its historical session integrator. Authorized catalog edits are N02-F08/C22-F03 implementation/version fields and C22-F04 observation/readiness clarification in FUNCTION_CONTRACTS.md/active_function_ownership.csv, plus snapshot row and adjacent wire-version text in API_COMMANDS.md. All 534 IDs, owners, points and original calls/edges are unchanged; no module-map/manifest change.
 
-Preserve c002/lock, six refs/pm17-preserve, old PM17 branches, /tmp/xui-pm17-f21-preservation/old-stack.bundle. No broad prune or old-stack merge/rebase/delete. Return final fixed commit and actual environment, paths, test results, limits. PM reviews/repairs, independently accepts, merges, verifies natural completed/error=null, archives/readbacks and reclaims only exact clean Worker resources; no next Function.
+Readiness snapshot.go, metrics sources, PM01 command/common/CLI, PM10/PM12 products, repository/migration and go.mod/sum are untouched. C22-F04 persistence, production Agent/scheduler/config writer, SSH/polling, PM10 B accounting and PM07 applied confirmation remain independent. No business deletion or authorized incomplete debt.
 
-## Worker current (2026-09-21)
+## Actual Reference decisions
 
-The assigned Worker session was `01a0bfa6-7aca-7e91-94b4-61074a91e5c2`, using the actual `gpt-5.6-luna/effort=max` model with `danger-full-access/never` in `/home/capi/.codex/worktrees/12f3/xui`. The Linux user was `capi` (`uid=1002`), with `HOME=/home/capi`, `CODEX_HOME=/home/capi/.codex`; `gh` was authenticated as `wcyws` with repo scope and `sudo -n id -u` returned `0`. No other worktree or `/work/xui` was edited.
+- MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`: internal/web/controller/server.go:43–112, internal/web/service/server.go:67–130,258–275,462–535. Adopt named thin observation adaptation and typed values; reject LastStatus/cache/background refresh, log-only zero errors and the panel envelope.
+- CNI v1.3.0 `a28faab92684aed3af64d5085733c34550ce9877`: pkg/types/100/types.go (Result.CNIVersion/NewResult and MarshalJSON), pkg/types/create/create.go (DecodeVersion/CreateFromBytes), pkg/version/conf.go. Adopt actual result carrying a version and typed decoder checking that value. Reject missing-version 0.1.0 default, multi-version/converter registry and map[string]interface{} re-encoding. No CNI dependency or new manifest ID.
 
-Fresh setup was detached at `1b3a7e750e4dc45e2b789ebf790676d6f2c2e7b3` after fetching the PM branch. The implementation remains within the four product paths: F08 emits `data.schema_version="snapshot.xui/v1"`; the Linux parser accepts only that data version, validates the response envelope and five sections, decodes original typed source values, preserves raw/request association, exact `int64` duration, `error:null` versus empty text, and failed `CommandError` code/message/context. It rejects missing/unknown versions, missing required fields, `duration_ns:null`, and `value:null` for system/xray/traffic; only running_config/certificates retain their typed nullable values. It does not infer request matching, readiness, identity, timestamps, zero confirmation, or a Go cause.
+Actual pinned source was read from targeted remote downloads; absence of a cache did not bypass Reference. Existing XUI command/registry and original F08 test/provider chain supplied local conventions.
 
-The parser test exercises the real five-source F07 collectors through the production F08 handler and command registry, using migrated SQLite/Meta `node.id`, running repository, CounterRepo, local PEM installer/reader, empty/populated values, old/unbound traffic timestamps, large integer values, PEM removal, SQLite source failure, raw/request preservation, and the compact contract negatives. The existing F08 test was changed only to assert the new schema field. Verification passed:
+## Fixed implementation and independent acceptance
+
+PM session `01a0bfa4-3987-7552-af4e-bf296656aa75`, assigned ef3f: rollout gpt-6-astra/medium, danger-full-access/never. Worker `01a0bfa6-7aca-7e91-94b4-61074a91e5c2`, assigned 12f3: rollout gpt-5.6-luna/max, danger-full-access/never. Both used capi's own HOME=/home/capi, CODEX_HOME=/home/capi/.codex, gh=wcyws, sudo uid0; no fallback/replacement. Source main bf1ca3e0; sole branch codex/pm09-c22-f03-parse-node-snapshot and setup 1b3a7e75.
+
+Worker fixed/final `db00b718a72bd3279e6cff9d1073fffe61934c22`, PM integrated fixed `e31f08e8e2556ea707ce3ea6b08e2a3415a17b24`. Both Controller telemetry trees `9fc88a89ee8d2ff2f9ba906e78568621f2a8afe7`, Node IPC telemetry trees `798c88467da7ec4fc1c76c26f3b05ed8a3a31ce1`. [PM independent acceptance](https://github.com/wcyws/xui/pull/1391#issuecomment-5751158115) records full product review and this fresh command in assigned ef3f:
 
 ```text
 /usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/telemetry ./internal/node/ipc/telemetry
-PASS: both packages and all tests
+3 parser + 4 handler top-level PASS; 0 SKIP; 0.450s / 0.657s
 ```
 
-`git diff --check` also passed. No full-repository test, lint, upstream matrix, deployment, Agent/systemd/SSH/polling/store integration, or other-owner change was claimed. The Worker has made no branch, PR, merge, catalog, README, F07, or F08 task-document change; this detached commit is ready for PM09 review/cherry-pick.
+Real production migration/Meta node.id, running service/repository, CounterRepo/traffic snapshotter and actual local PEM/key installation→reader feed five real F07 collectors→versioned F08→registry.HandleCommand/net.Pipe→production parser. Empty/populated, four-scope cumulative/cycle/original row times, old/unbound clients, exact 9007199254740993, current PEM/full LastResult.Time, raw and request association are checked. Actual PEM removal and dropped node_meta yield readable errors while successful running/traffic values stay unchanged. Internal system/Core observations or Unavailable remain. Existing F08 query_only/readback proof stays intact. Controlled duration/error text/CommandError plus 11 compact invalid-contract subcases complete this adapter proof. No upstream/full-repository matrix or lint.
+
+Early draft review corrected null-to-zero duration/struct handling, simplified JSON decode, removed three trivial test wrappers and completed assertions within the existing real case. All changes preceded the fixed Worker commit; no post-fixed product repair. gofmt/diff and document/catalog checks passed.
+
+Before acceptance, the PM fetched and merged PM01 #1389 main `a789d0c9e3c3031a72a0d649b43eac99fb9fa5ea`. [PM01 evidence](https://github.com/wcyws/xui/pull/1389#issuecomment-5751106541) and fresh merged cmd/xnode/snapshot.go show forwardSnapshot returns original response bytes, the CLI envelope contains no data field, and writeSnapshotResponse writes those bytes. This proves the added data version is not decoded/re-encoded/filtered by CLI; no PM01 test rerun or new CLI change. Test assembly is not production polling/Agent, actual systemd or CA deployment.
+
+Worker latest turn `01a0bfa6-7ca1-70a1-b212-b880cfdbc322` naturally completed/error=null and returned its final fixed package, then native archival was read back. Exact clean-worktree reclamation and final branch state are recorded in #805 after product merge; no new Function. PM lifecycle is managed by Supervisor. c002/lock, six refs/pm17-preserve, old PM17 branches and old-stack.bundle remain preserved; no broad prune or old-stack merge/rebase/delete.
+
+Zcode: none — schema/provider and mainline consumer are ineligible; #287 no accepted new manifest ID, #288 no independent stable Dashboard/Nodes/Task corpus need, #289 no PM16 brief, #292 no formatter/version trigger. Natural public-return/Reserve checks belong to PM/Supervisor, not Worker; no manufactured work or external notification claim.
