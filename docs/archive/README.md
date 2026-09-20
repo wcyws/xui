@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-20 Core指标交付后的证书安装自动接管](2026-09-20_USER_CERT_INSTALL_TAKEOVER.md)
+
 - [2026-09-20 节点遥测采集后的 Core 指标自动接管](2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)
 
 - [2026-09-20 累计贡献出口后的遥测消费自动接管](2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)
