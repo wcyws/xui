@@ -12,15 +12,11 @@ N10-F01/F03/F04 已交付，PM09 [N10-F02 本机 Core 指标 #1365](https://gith
 
 ## 当前产品推进
 
-PM09 N10-F04已由[#1359](https://github.com/wcyws/xui/pull/1359)合并`4ca131a0`，#1357 CLOSED。`NewTrafficSnapshotCollector(provider).CollectTrafficSnapshot()`一次N05-F07委托，直接返回PM10同一DTO/error；不复制、不重贴node身份、不筛旧累计/解绑行，不改逐行时间或持久值。正常空和真实失败保留，外层Snapshot、IPC/SSH/production polling、Agent及中心F11/F12仍未接通。
+PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359) 已交付：一次 N05-F07 委托，返回 PM10 同一 DTO/error，保留来源 node_id、四 scope、旧累计/解绑行及逐行时间。[独立验收](https://github.com/wcyws/xui/pull/1359#issuecomment-5749620204)证明真实生产 SQLite→node.id→CounterRepo/SnapshotTraffic→collector 两例 PASS、无 SKIP；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)保存固定/最终/合并树、六文件与 Role 收口。Supervisor 已核高层一致性，未重跑产品终验；旧 #1303 禁开发文字已由 owner 清除。
 
-[PM独立验收](https://github.com/wcyws/xui/pull/1359#issuecomment-5749620204)固定`0b7b645a`，真实Node生产SQLite→同库node.id→CounterRepo/SnapshotTraffic→collector两例PASS0.019s无SKIP；旧client-only/完整四scope/不同逐行时间/全部持久字段不变/真实List cause及单次DTO/error直传成立。PM修正四个未来fixture日期后独立重验。Supervisor核fixed/final`4cb46a41`/merge的metrics树同为`4447bccc55dfccbd8aebf1e9547a17975b9aa91d`，未重跑产品验收。[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)及PM09 README/task、N10-F04两catalog三字段已入main，旧#1303禁开发由owner清除，修复报告保留；Role/资源已自然收口。
+N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux 八段系统观察：CPU 调用内 100ms，容量及逐网卡累计 bytes、uptime 秒、kernel release；根文件系统仅 `/`，全部接口含 loopback/virtual。失败段 nil+Unavailable 原因，不影响成功段；近邻观察不是统一原子时刻，不增加 cache/EMA/后台/公网探测。新增 gopsutil/v4 v4.26.8 及两个必要间接依赖，旧库未升级。[独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)两项定向测试及临时 native-source 对照 PASS、无 SKIP；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)保存九文件、真实错误/采样口径、可重现证据及自然生命周期。PM 正常双父 Git merge 后 GitHub 确认 MERGED，与 Git 一致；Supervisor 未重跑终验。
 
-N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361)已交付`CollectSystemMetrics() SystemMetrics`：Linux八段单次观察，CPU调用内100ms，容量和逐网卡累计bytes、uptime秒、kernel release；根文件系统仅`/`，全部接口含loopback/virtual分别报告。失败段nil并保留Unavailable原因，成功段和真实0保留；邻近读取不承诺统一原子时间，无缓存/EMA/后台/公网探测。新增gopsutil/v4 v4.26.8及go-sysconf v0.3.16/numcpus v0.11.0，旧依赖和checksum未改。
-
-[PM独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)固定`d8589dbb`：两项定向测试PASS0.209s、无SKIP，真实missing-proc错误保留原因且无关段成功；临时只读native-source验证PASS0.108s，采样101.634676ms、内存/swap/根盘总量及kernel/uptime匹配，三网卡累计位于前后读数之间。该临时证明可从公开验收重现，不新增产品测试文件。Supervisor核fixed/final`f3c8a35b`/merge `71b8be35` metrics树同为`da9b4e144a71ff2a375b8bf1e2eccdb890be5307`，go.mod/sum亦相同；final/merge整树一致，未重跑终验。
-
-[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)记录九文件范围、README/task及N10-F01两catalog三字段，27链接与字段镜像检查通过。产品无需返修，PM修正task中过度表述的测试说明；最初PR正文shell格式错误已在原PR纠正。合并API502/in-progress后，PM在assigned cwd fresh核accepted head/base并执行正常双父Git merge、非强推main；GitHub已确认同一merge与Issue关闭，没有遗留平台状态歧义。Role和资源已自然收口。
+这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，本任的 Core 指标交付仍在进行。
 
 已交付的真实采集[#1349](https://github.com/wcyws/xui/pull/1349)、持久列表[#1351](https://github.com/wcyws/xui/pull/1351)、贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)是F04的真实来源，不重复实施或终验。F07 [PM验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明同次compiler双入口同用户真实Core→SQLite→出口、纯读/reopen与部分提交；PM10永久唯一拥有共享TrafficContributionSnapshot，PM09直接消费并拥有外层。node两total为inbound-total/outbound-total；client lifetime、本地cycle和中心B周期分开。逐行UpdatedAt只是持久写入时间，source不证明Core在线/完整采集/新鲜度；正常node:null/三[]不是ready或确认零用量，缺node和已解绑client行仍保留。raw/boot不输出不改变。
 

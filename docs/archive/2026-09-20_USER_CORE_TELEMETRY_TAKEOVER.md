@@ -111,3 +111,7 @@ PM 接管回执已核 capi 自有环境/认证/sudo。初步来源为 N04-F05 �
 N10-F02 唯一任务 [#1365](https://github.com/wcyws/xui/issues/1365) 已建立。PM 源码调查发现 gopsutil 进程连接查询可能掩盖 fd 读取错误，选择最小必要 proc 观察以保留失败；具体方案和验证由 PM task 持久化，本任不逐行终验。
 
 Supervisor 后继依赖定向读取 PM12 README、N09-F01～F07 合同和实际 `internal/node/cert`/state 路径。当前仅有 renewal restart 适配 leaf；没有现成证书状态出口或完整签发/状态来源。这是后继选择线索，不冻结新的证书合同，也不据此把 F06 假实现为完整。
+
+PM 最终启动短包给出唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`、冻结文档 `61e0db71`，Worker `01a0bece-2f47-7762-a898-382b6886673e` 已 materialize 于 a45d，PM 实核 Luna/max/full-never 并同步 #805。Supervisor 只接收 PM 生命周期证据，不直接管理 Worker。
+
+本任整理 STATUS 中上轮 F01/F04 重复过程细节，保留有效能力、字段/错误边界、公开验收和最终包入口；完整固定证据仍由前任专题和 #1356 保存，不重做产品终验。
