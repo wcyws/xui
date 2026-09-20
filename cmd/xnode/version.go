@@ -5,6 +5,7 @@
 // Commands:
 //
 //	xnode version                      - print the xnode binary version
+//	xnode snapshot --json              - forward the Agent snapshot response
 //	xnode detect                       - N00-F05: print the detected environment
 //	xnode init [flags]                 - N00-F01: initialize identity/state and install
 //	xnode bootstrap [flags]            - N00-F01: compatibility alias for init
@@ -14,8 +15,8 @@
 //	xnode upgrade -agent-binary string - N00-F06: atomically upgrade the agent
 //
 // The CLI deliberately depends only on the standard library and the internal
-// install + contracts packages. It does not import any controller, agent, ipc,
-// or state code.
+// install, agent, and contracts packages. It does not import any controller,
+// IPC, or state code.
 package main
 
 import (
@@ -56,6 +57,8 @@ func run(args []string) error {
 	case "help", "-h", "--help":
 		printUsage(stdout)
 		return nil
+	case "snapshot":
+		return cmdSnapshot(args[1:])
 	case "detect":
 		return cmdDetect(args[1:])
 	case "init":
@@ -74,6 +77,7 @@ func printUsage(w io.Writer) {
 
 commands:
   version                print the xnode version
+  snapshot --json        forward the Agent snapshot response
   detect                 detect and print the node environment (read-only)
   init                   initialize the node and persist its exact identity
   bootstrap              compatibility alias for init
