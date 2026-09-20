@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-20 节点快照服务交付后的IPC自动接续](2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)
+
 - [2026-09-20 证书观察交付后的节点快照外层自动接管](2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)
 
 - [2026-09-20 证书安装后的快照读取自动接管](2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)
