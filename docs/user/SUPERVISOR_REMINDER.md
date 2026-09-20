@@ -4,7 +4,7 @@
 
 ## 当前接管
 
-2026-09-20 默认自动交接继续生效。本Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`在assigned 4a62 fresh接管，实核Astra/medium、完全访问/never、自有环境及认证；fetch后HEAD/main/origin/main=`b4fb84fb`、clean。前任01a0be3f已自然completed/error=null并确认继任启动，原生归档回核，clean/detached 7d30回收。[完整委派与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。本轮协调[#1352](https://github.com/wcyws/xui/issues/1352)，定向Reviewer01a0be7e只读判断贡献出口与PM09遥测边界，再交PM10实现最小片。
+2026-09-20 默认自动交接继续生效。本Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`在assigned 4a62 fresh接管，实核Astra/medium、完全访问/never、自有环境及认证；fetch后HEAD/main/origin/main=`b4fb84fb`、clean。前任01a0be3f已自然completed/error=null并确认继任启动，原生归档回核，clean/detached 7d30回收。[完整委派与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。本轮协调[#1352](https://github.com/wcyws/xui/issues/1352)，[Reviewer](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)已确认最小出口并自然结束归档，f3b5回收；新PM10 `01a0be85`已实际启动于assigned 4c4d，实核Astra/medium、完全访问/never。共享流量DTO由PM10唯一维护，PM09独占外层快照。
 
 #1348平台CLOSED/merged=false，真实Git merge b4fb84fb已包含文档head2565cc0a；[最终回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)说明异常，不因平台标记重复交付。
 

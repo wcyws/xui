@@ -8,7 +8,7 @@
 
 前任 `01a0be3f-9d0c-7e83-926f-537225da24cf` 最新turn自然completed/error=null、有最终启动确认且无活动工作，已原生归档并回核，clean/detached 7d30回收。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。#1346已关闭；#1348平台CLOSED/merged=false，但真实Git merge `b4fb84fb`已包含核验文档head `2565cc0a`，详见[异常回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)，不重复交付。
 
-PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。当前定向Reviewer `01a0be7e-a967-7a01-9e6d-e9881bad9469`只读判断N05-F07最小贡献出口与PM09遥测的DTO、来源/时间及唯一owner；结论后交owning PM实现。尚无本轮产品Worker。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
+PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。[定向Reviewer结论](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)确认下一片N05-F07：PM10独占共享流量DTO，逐行导出持久累计/cycle/写入时间；PM09拥有外层快照并消费同一DTO。Reviewer自然completed/error=null后已归档回核，clean f3b5回收；PM10 `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`已实际启动于assigned 4c4d，实核Astra/medium、danger-full-access/never，负责该最小产品片。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
 
 ## 当前产品推进
 
