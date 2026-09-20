@@ -6793,19 +6793,19 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N02-F08 — `HandleSnapshot(req)`
+## N02-F08 — `NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | transport / 3 |
 | Responsibility | Build snapshot JSON. |
-| Input | CommandRequest |
-| Output | NodeSnapshot |
+| Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；版本/信封/分帧由 N02-F03/F04负责。 |
+| Output | 五段 system/xray/running_config/traffic/certificates JSON；各段 value 保留原DTO、duration_ns 为 int64 纳秒、error 为 null 或原 Err.Error() 文本；返回 []byte,error 适配 command.Handler。 |
 | Caller / actor | N02-F03 |
 | Calls | N10-F07 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | CMD_SNAPSHOT |
+| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；多源及DB/文件观察非原子。 |
+| Result / debug | CMD_SNAPSHOT；段失败保留value与可读cause且handler返回nil error，command ok仅表示JSON输出成功；F01/F02内部Unavailable保留，nil外error不代表ready；请求解码/编码失败才返回handler error。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
