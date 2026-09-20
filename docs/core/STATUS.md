@@ -4,15 +4,19 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bec7-c92a-7630-897b-e057ee578ff7` 在 App assigned01ef fresh接管，实际Astra/medium、danger-full-access/never、自有环境与gh/sudo；初始fetch基线a6134534。前任自然完成后已归档回核，clean800f回收；完整原文与证据见[本次专题](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)。唯一全局链为[#1363](https://github.com/wcyws/xui/issues/1363)/[#1364](https://github.com/wcyws/xui/pull/1364)。
+2026-09-20 本任 `01a0bef3-1a6a-7f13-9a2d-74199702e8c0` 在 App assigned e1dd fresh接管，实际Astra/medium、danger-full-access/never、自有环境与gh/sudo；初始fetch基线3bf48109。先报告后确认前任自然完成并归档回核，clean/detached01ef回收；完整委派与证据见[证书安装专题](../archive/2026-09-20_USER_CERT_INSTALL_TAKEOVER.md)。唯一全局链为[#1367](https://github.com/wcyws/xui/issues/1367)/[#1368](https://github.com/wcyws/xui/pull/1368)。
 
-用户“额度问题中断, 请继续(原班人马)”已执行：原PM/Worker/Reviewer沿原任务恢复，未创建替代Role。PM09 N10-F02 [#1366](https://github.com/wcyws/xui/pull/1366)已合并8db2f74c、#1365 CLOSED；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)齐全。原PM/Reviewer latest turn均自然completed/error=null后归档回核，clean39f5/62b5回收；Worker a45d与产品唯一分支由原PM先行收口。共享main已ff同步，全部已派Role最终返回，无待恢复任务。
+PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已合并9904ca47，#1369 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)与[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)齐全。原Worker由PM自然收口，40fb和唯一产品branch回收。PM latest turn自然completed/error=null后已归档回核，clean/detached456d回收；共享main已ff同步。Supervisor只核高层/树与持久证据，没有产品终验。
 
-[证书依赖Review](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)确定下一片PM12 N09-F05真实文件安装与安装记录生产，再分别N09-F07→PM09 N10-F05。同库Meta可复用，PM12永久拥有记录/证书DTO；不新增repository/migration/PM00注册。后继需显式授权catalog新增F05→N03-F04及反向caller，普通具体字段由owning PM按Reference冻结。PM09对应依赖已进入最终README，PM12 current精确修订交接见Review。
+下一最小依赖为PM12 N09-F07：读取真实F05生产的同库Meta与指定PEM，域名/到期取DNSNames/NotAfter，再由PM09 N10-F05原样消费同DTO/error。PM12永久拥有cert.installations与安装类型，不新增repository/migration/PM00注册，不伪造签发/续签/Core已加载状态。F07具体最小合同由owning PM按Reference冻结，未实现读侧合同/错误需在该片明确授权同步。PM12 README Reference行仍误写“当前实际代码只有restart leaf”，真正F07 intake应精确修正为已交付安装producer与restart leaf；不为旧句另开专项。此前Review仍为[定向依赖依据](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)，已交付F05不重做。
 
-本任停止新增派遣，完成原全局文档链后按默认规则自动创建并核验继任实际启动，再自然结束；继任fresh接管后持续主线，不继承本任冻结、不因接管立即再交接。Supervisor没有实现、终验、返修或合并产品。c002/锁、六preservation refs、旧stack分支/bundle严格保全；Dependabot#1362有Open PR，保留。
+本任接管与证书验收协调累积后停止新增调度，已等待全部已派Role自然最终返回；完成全局文档收口后按默认规则自动创建并核验继任实际启动，再自然结束。继任持续F07最小主线，不继承本任冻结、不因接管立即再交接。c002及锁、六preservation refs、旧stack/bundle保全；有Open PR的自动及旧分支继续保留。
 
 ## 当前产品推进
+
+N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)已交付：真实候选fullchain/配对私钥/预期域名验证，固定目标文件安装、受保护旧文件备份和同库cert.installations生产。PM12拥有profile路径关联与最近持久install stage/outcome/time，其他profile保留；成功仅表示文件和相应记录成功。文件对/SQLite非跨介质原子，持久失败保真实cause与恢复上下文，旧JSON不冒称本次结果；caller负责串行调用、备份生命周期和外层恢复。无签发/续签/重载/限制ready或生产Agent接入。三新产品文件、三PM文档及四catalog共10文件；F05新增Get边与F04反向caller、已有acme.sh Reference项已同步。
+
+[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)7项PASS0.075s、2临时overlayPASS0.031s，无SKIP；真实测试证书/生产SQLite、目标字节/权限/多profile/reopen、真实文件/数据库错误，query_only拒写保旧JSON和备份、双cause；正常无尾换行PEM循环问题已在原Worker/PR修复重验。FS失败证明限替换前staging，第二rename部分flags仅代码核对；无外部CA/DNS、生产证书安装、信任/到期策略或crash原子证明。[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)保存fixed/final/merge树一致与自然生命周期。后继F07→N10-F05→外层仍独立。
 
 N10-F02 [#1366](https://github.com/wcyws/xui/pull/1366) 已交付：一次N04-F05基础状态，活PID实际exe版本，同PID所属TCP LISTEN/未连接bound UDP，systemd原始自动重启计数。四nullable段与Unavailable原因区分inactive/正常空/真实失败；无状态修改、cache/retry或业务ready断言。[独立验收](https://github.com/wcyws/xui/pull/1366#issuecomment-5749958549)6项PASS无SKIP及临时真实空/失败overlay通过，fixed/final/merge metrics树一致；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)保存六文件及自然生命周期。当前容器无systemd：StartedAt/NRestarts成功值是协议fixture，真实Core/proc/socket为IPv4，IPv6仅fixture；不宣称真实服务部署成功。外层/Agent和遥测传输仍独立。
 
@@ -20,7 +24,7 @@ PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359) 已交付：一次 
 
 N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux 八段系统观察：CPU 调用内 100ms，容量及逐网卡累计 bytes、uptime 秒、kernel release；根文件系统仅 `/`，全部接口含 loopback/virtual。失败段 nil+Unavailable 原因，不影响成功段；近邻观察不是统一原子时刻，不增加 cache/EMA/后台/公网探测。新增 gopsutil/v4 v4.26.8 及两个必要间接依赖，旧库未升级。[独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)两项定向测试及临时 native-source 对照 PASS、无 SKIP；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)保存九文件、真实错误/采样口径、可重现证据及自然生命周期。PM 正常双父 Git merge 后 GitHub 确认 MERGED，与 Git 一致；Supervisor 未重跑终验。
 
-这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，本任 Core 指标已交付，完整外层仍待证书等真实来源。
+这两片及既有 running-config collector 不代表完整 F06、IPC/SSH、production polling/Agent、中心水位或完整策略已接通。详细固定证据见[前任交付记录](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)，Core 指标与证书安装均已交付，完整外层仍待证书只读状态等真实来源。
 
 已交付的真实采集[#1349](https://github.com/wcyws/xui/pull/1349)、持久列表[#1351](https://github.com/wcyws/xui/pull/1351)、贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)是F04的真实来源，不重复实施或终验。F07 [PM验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明同次compiler双入口同用户真实Core→SQLite→出口、纯读/reopen与部分提交；PM10永久唯一拥有共享TrafficContributionSnapshot，PM09直接消费并拥有外层。node两total为inbound-total/outbound-total；client lifetime、本地cycle和中心B周期分开。逐行UpdatedAt只是持久写入时间，source不证明Core在线/完整采集/新鲜度；正常node:null/三[]不是ready或确认零用量，缺node和已解绑client行仍保留。raw/boot不输出不改变。
 
@@ -64,11 +68,12 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 | 累计贡献遥测collector | PM09 N10-F04[#1359](https://github.com/wcyws/xui/pull/1359)：同一共享DTO/error只读委托，真实SQLite验收通过，外层和传输待接 |
 | 本机系统指标 | PM09 N10-F01[#1361](https://github.com/wcyws/xui/pull/1361)：真实Linux八段单次观察、分段unavailable，系统网卡累计不代表Core流量或用户B账本；完整外层/传输待接 |
 | Core本机运行指标 | PM09 N10-F02[#1366](https://github.com/wcyws/xui/pull/1366)：真实PID/RSS/版本/所属监听与自动重启观察，分段失败；不证明部署ready，systemd成功及IPv6证据限制见上方 |
+| 证书真实文件安装 | PM12 N09-F05[#1370](https://github.com/wcyws/xui/pull/1370)：验证候选、固定目标安装、恢复材料及同库安装记录；读取/遥测/签发/重载与生产caller仍独立 |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-2026-09-20 实现覆盖估算为 **558/1571功能点（35.5%）**，对应 **204/534个Function（38.2%）**。沿[固定基线](PROGRESS_2026-09-13.md)181项/479点，后续已交付净增23项/79点；前轮[#1356](https://github.com/wcyws/xui/issues/1356)累计555点/203项，本轮[#1363](https://github.com/wcyws/xui/issues/1363)完整N10-F02再增1项/3点。catalog分母未变；既有能力装配/补强、文档及C23-F01/F03部分存储前置不重复计数。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不是完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
+2026-09-20 实现覆盖估算为 **561/1571功能点（35.7%）**，对应 **205/534个Function（38.4%）**。沿[固定基线](PROGRESS_2026-09-13.md)181项/479点，后续已交付净增24项/82点；前轮[#1363](https://github.com/wcyws/xui/issues/1363)累计558点/204项，本轮[#1367](https://github.com/wcyws/xui/issues/1367)完整N09-F05再增1项/3点。catalog分母未变；既有能力装配/补强、文档及C23-F01/F03部分存储前置不重复计数。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不是完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
 
 ## 尚未闭合的主链
 
@@ -83,6 +88,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不宣称实时通知。本片Core collector与下一片证书安装均是主线必需provider；#287无新manifest ID，#288无新增已验收Dashboard/Nodes/Task DTO或独立corpus价值，#289无PM16brief，#292无formatter/version。PM与Reviewer具体none回执已核；原#291/#1265已验收不重接。本轮证据见[#1363](https://github.com/wcyws/xui/issues/1363)。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不宣称实时通知。本片证书安装与下一片证书状态读取均是主线必需provider；#287无新manifest ID，#288无新增已验收Dashboard/Nodes/Task DTO或独立corpus价值，#289无PM16brief，#292无formatter/version。PM具体none回执与触发事实已核；原#291/#1265已验收不重接。本轮证据见[#1367](https://github.com/wcyws/xui/issues/1367)。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
