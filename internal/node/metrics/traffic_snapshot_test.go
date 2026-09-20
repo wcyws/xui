@@ -90,7 +90,7 @@ func TestTrafficSnapshotCollectorUsesRealSnapshotTrafficProvider(t *testing.T) {
 		t.Fatalf("empty CollectTrafficSnapshot() = %#v, want %#v", empty, wantEmpty)
 	}
 
-	clientTime := time.Date(2026, 9, 20, 12, 0, 1, 1, time.UTC)
+	clientTime := time.Date(2020, 1, 1, 12, 0, 1, 1, time.UTC)
 	if _, err := repo.AddDelta(
 		counters.TrafficScope{Type: "client", ID: "client-old"},
 		counters.TrafficDelta{Uplink: 100, Downlink: 60},
@@ -137,15 +137,15 @@ func TestTrafficSnapshotCollectorUsesRealSnapshotTrafficProvider(t *testing.T) {
 	}{
 		{
 			scope: counters.TrafficScope{Type: "inbound", ID: "inbound-a"}, delta: counters.TrafficDelta{Uplink: 30, Downlink: 40},
-			cycle: 5, rawUplink: 31, rawDownlink: 41, bootID: "boot-inbound", updatedAt: time.Date(2026, 9, 20, 12, 0, 2, 2, time.UTC),
+			cycle: 5, rawUplink: 31, rawDownlink: 41, bootID: "boot-inbound", updatedAt: time.Date(2020, 1, 1, 12, 0, 2, 2, time.UTC),
 		},
 		{
 			scope: counters.TrafficScope{Type: "outbound", ID: "outbound-a"}, delta: counters.TrafficDelta{Uplink: 50, Downlink: 70},
-			cycle: 6, rawUplink: 51, rawDownlink: 71, bootID: "boot-outbound", updatedAt: time.Date(2026, 9, 20, 12, 0, 3, 3, time.UTC),
+			cycle: 6, rawUplink: 51, rawDownlink: 71, bootID: "boot-outbound", updatedAt: time.Date(2020, 1, 1, 12, 0, 3, 3, time.UTC),
 		},
 		{
 			scope: counters.TrafficScope{Type: "node", ID: nodeID}, delta: counters.TrafficDelta{Uplink: 300, Downlink: 180},
-			cycle: 40, rawUplink: 301, rawDownlink: 181, bootID: "boot-node", updatedAt: time.Date(2026, 9, 20, 12, 0, 4, 4, time.UTC),
+			cycle: 40, rawUplink: 301, rawDownlink: 181, bootID: "boot-node", updatedAt: time.Date(2020, 1, 1, 12, 0, 4, 4, time.UTC),
 		},
 	}
 	for _, row := range rows {
