@@ -1,0 +1,37 @@
+# N10-F04 — CollectTrafficSnapshot
+
+PM09 唯一任务；[Function #1357](https://github.com/wcyws/xui/issues/1357)、[tracking #805](https://github.com/wcyws/xui/issues/805)、协调 #1356。唯一产品分支 `codex/pm09-n10-f04-collect-traffic-snapshot-1357`；基线 `fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe`，Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d`。当前：合同已冻结，Worker 待原生创建核验。
+
+## 合同与边界
+
+新增 `TrafficSnapshotProvider` / `TrafficSnapshotCollector` / `NewTrafficSnapshotCollector(provider)`，`CollectTrafficSnapshot() (trafficcontract.TrafficContributionSnapshot,error)` 直接返回 `provider.SnapshotTraffic()`，恰好调用一次。沿 `RunningConfigSnapshotCollector` 最小风格，不 wrap/error 转换、无复制/分类/第二 DTO、新字段、缓存、重试、nil/typed-nil反射防御。来源 NodeID 与 DTO 指针/切片/error 原样保留。
+
+caller 从同一 production Node SQLite 的 `core.NewMetaRepository(db).GetMeta(core.NodeIDMetaKey)` 取得稳定身份，构造 `traffic.NewTrafficSnapshotter(nodeID,counters.NewCounterRepo(db))`。collector 不打开/迁移/关闭 DB、不覆盖或重贴目标 NodeID。共享 DTO 永久 owner PM10，仅消费 `internal/contracts/traffic/snapshot.go`。
+
+四 scope lifetime/cycle/逐行 UpdatedAt 保留；node 两通道为 inbound-total/outbound-total，非用户上传/下载；client本地cycle不等于中心B周期。旧行/已解绑client/缺node的client保留，不按policy/readiness90秒筛掉。正常 node:null/三个[]与错误区别保留；Source/UpdatedAt不证明Core在线、实时、完整批次或统一采样时间，不加time.Now/完整性状态。
+
+N10-F06 外层 Snapshot/readiness/error-duration 仍 PM09 所有但本片不实施。IPC/SSH/production polling/中心持久贡献尚未接通；中心F11水位/F12资格、完整策略/Push/Apply独立，旧累计不能raw-reset ComputeDelta重加。
+
+## 路径与职责
+
+Worker 产品 allowlist 仅 `internal/node/metrics/traffic_snapshot.go`、`internal/node/metrics/traffic_snapshot_test.go`；测试合入同一文件即可，无额外integration文件。Worker 文档仅本文件。PM 独占 `docs/pm/PM09/README.md` 与本 task 的集成/验收部分，以及 `docs/catalog/FUNCTION_CONTRACTS.md`、`docs/catalog/active_function_ownership.csv` 的 N10-F04 input/output/state 三字段；不改其他Function/owner/paths/Calls/Caller/ID/points/module-map/call edges。
+
+禁止改共享DTO、F07/List/采集生产及测试、state/schema、Controller/readiness、IPC、composition、go.mod、其他PM/global文档。不得删除范围外fallback/兼容业务；任何未授权业务删除先上报。无临时变通/技术债。精确越界位置/原因/最小扩展沿Worker→PM→Supervisor，普通技术查Reference后自主实现。
+
+Worker 在 App 实际 assigned cwd detached 开发/提交；先 fetch 并 checkout PM 指定 setup SHA，禁止创建第二分支或替代worktree。PM cherry-pick到唯一产品分支并管理唯一PR。Worker自然返回代码commit、实际路径、验证与限制，不自行合并/归档/删除工作区。PM独立验收、必要原任务返修、原PR合并、Issue关闭、latest自然completed/error=null后归档回核、clean Worker目录与唯一产品分支精确回收；PM自身assigned工作区保留至Supervisor核对。
+
+## 唯一启动链与文档责任
+
+从 assigned cwd `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md`索引 → `docs/archive/README.md`索引 → 本task route/current → fresh Role/Git/GitHub/catalog/provider；再读DELIVERY/GITHUB相关职责。旧#1303禁开发已失效，不恢复旧Role。阶段性整理本task current/必要技术证据；索引/迁移超本文件时精确交PM，不擅改PM README/global。只保留有效合同与证据，不追加失效执行状态。
+
+正式Worker默认gpt-5.6-luna/max、danger-full-access/never，当前Linux用户自有HOME/CODEX_HOME/gh/sudo；创建后PM核验实际模型/权限/cwd。只有PM确认Luna不可用才原任务切Terra/max；排队/idle/timeout不算失败、不重复创建。Worker不读取/管理/等待Zcode。c002目录/锁、六refs/pm17-preserve、旧branches和/tmp/xui-pm17-f21-preservation/old-stack.bundle严格保全，不prune/merge/rebase/delete旧stack。
+
+按需历史：[Reviewer冻结](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)、[PM09精确交接](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)、[F07最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)、[F07 task](../../PM10/workers/n05-f07-snapshot-traffic.md)、[同类N10-F03](n10-f03-collect-slot-snapshot.md)。实际源码 `metrics/slot_snapshot.go`、`traffic/snapshot.go`、共享DTO、`state/counters/{repository,list}.go`、`state/core/meta.go`及production Node migrations。
+
+## Reference 与最小验证
+
+PM已实际读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Jobs/TrafficFetchJob.php`、`app/Services/ServerService.php:90–145`。Worker同样读固定源码；采用稳定用户身份与节点区别，拒绝可用用户过滤、增量扣账、倍率、队列拓扑。现有RunningConfigSnapshotCollector作为单provider委托模板。
+
+一个精简真实存储用例：production `OpenStateDB`/`MigrateStateDB`；同库SetMeta/GetMeta node.id；CounterRepo真实写入并构造真实SnapshotTraffic→collector。先正常空JSON node:null/三[]；client-only旧行保留（无绑定/policy依赖），再四scope精确DTO与不同旧逐行时间；读取前后List全部字段（含raw/boot/time）相等，或reopen一致。用真实List解析错误（例如仅测试DB中不合法updated_at）证实cause仍可errors.As到time.ParseError且不变空成功。fixture可在测试库定向调整时间以证明旧累计不筛，不重跑Core/采集/F07全部测试。
+
+必要单次委托例：带DTO及error的provider，assert一次调用、same Node pointer、same slice backing、exact error/cause，不引入防御矩阵。命令 `/usr/local/go/bin/go test ./internal/node/metrics -run TestTrafficSnapshot -count=1 -v`，gofmt、git diff --check；不跑go test ./.../全量lint。PM固定head独立读diff与重跑以上最小命令。F07已交付真实Core证据作为生产来源，不在本片复演。
