@@ -143,3 +143,38 @@ Supervisor `01a0be3f-9d0c-7e83-926f-537225da24cf` 在实际 assigned `/home/capi
 本轮采集交付：[PM最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)记录#1349 merge `ef1f43d2`、#1347关闭、真实Core与SQLite独立验收。PM `01a0be41` 最新turn `01a0be41-f4ce-7821-9bd7-67f0eac9eaf5` 自然completed/error=null，Supervisor原生归档并回核，clean/detached af97回收；Worker及bacd/分支由PM收口。Supervisor核验收/final/merge产品树一致，未重跑产品终验。共享main已ff-only同步。后继根据fresh catalog直接依赖与实际缺口，创建新PM10 `01a0be64-a34a-71c1-91a2-07694492392e` 实现N03-F13只读计数列表；assigned 7a5d、实际Astra/medium、完全访问/never，仍沿#1346协调。
 
 列表后继已由#1351合并`7ea205ce`、#1350关闭，PM最终包见[固定回执](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)。PM `01a0be64` latest turn `01a0be64-a5ba-7bc1-9e8c-accc28cf871f` 自然completed/error=null，Supervisor原生归档并回核；6137/7a5d及唯一分支已由PM核clean后回收。原文保全不变；本轮因接管与两条PM链上下文较长，在全部已派角色自然返回后完成全局文档并自动交接，不将当前冻结延伸给继任。
+
+## 真实采集与列表后的贡献出口接续
+
+以下保全本次完整委派原文，历史状态仅作追溯。
+
+```text
+<codex_delegation>
+  <source_thread_id>01a0be3f-9d0c-7e83-926f-537225da24cf</source_thread_id>
+  <input>你是XUI新正式Supervisor。用户持续裁决：“除非我说手动交接, 不然一律自动交接”。本次已授权自动继任并继续主线，无需再说开始；不要因接管立即再次交接。未来确需交接须先等已派Role自然返回、持久化，再原生创建并核实继任，不只给提示词。
+
+从实际assigned cwd/docs/README.md完整执行唯一启动链：USER_REQUIREMENTS→USER_DIALOGUE索引→archive索引→routes/SUPERVISOR→SUPERVISOR_REMINDER/STATUS→fresh Role/Git/GitHub/catalog/必要实际代码。然后完整读 /tmp/xui-supervisor-collection-list-handoff-1346.md 和最终回执 https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763 。最新main b4fb84fb0c41fa824982117d1fd185afad01a00f仅是线索，必须fetch，历史SHA/旧STATUS/旧轮冻结不替代真实状态。工作目录只认App实际assigned cwd，不回共享/work/xui编辑、不另建替代工作区。
+
+实核Astra/medium、danger-full-access/never，capi自身HOME=/home/capi、CODEX_HOME=/home/capi/.codex及GitHub认证/sudo。Supervisor轻量，只管理正式PM/Reviewer、全局文档及高层生命周期，不创建管理Worker、不接管产品实现/独立终验/返修/merge。PM/Reviewer Astra/medium；Worker Luna/max，所属PM确认不可用才原Worker切Terra/max并记原因/实际模型，不重复建无回复任务。所有Role维护自身current/route/index/必要历史；创建下级写完整唯一启动链、Role route/current、具体代码文档allowlist、文档责任、必要历史、冲突上报和模型权限/自有环境。Supervisor自身可修改STATUS/要求/摘要/原文索引/全局routes等权属文档，沿唯一Issue/branch/PR收口；领域/catalog必须指定唯一owner。普通技术先读Reference实际源码/provider后自主择优，真正产品取舍或未授权业务删除才问用户。监控上下文污染，尤其多轮PM/Reviewer通信后自检职责漂移，不把局部结论当全局规则。
+
+本轮已交付：
+1. PM10 N05-F01 #1349 MERGED/#1347 CLOSED，final cce2860c91656b64541669ce2b2ee014043385e2，merge ef1f43d22d010c4a3882ceeabc124b885b195353。固定30e6e4df/final/merge traffic树均6e91498aed0be8e3b81165f4408b78d3e2d5d864。PM独立验收 https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957 ，最终包 https://github.com/wcyws/xui/issues/715#issuecomment-5749263393 。NewTrafficCollector(...).CollectTrafficOnce(ctx)已真实Stats→持久稳定身份maps→Node SQLite累计；5主例/3mode子例PASS无SKIP，同次compiler启动官方pinned Core双入口同用户，client54/54/cycle108，node106/108/cycle214，reopen不重加，部分写/node最后失败恢复与cause成立。caller稳定node.id/匹配实际Core maps/串行；provider/read/boot变化零写，中途写真实已提交report，不宣称跨scope原子。不含timer/Agent生产装配/贡献出口/资格或Push。node两个累计通道是inbound-total/outbound-total，不是用户上传下载。
+2. N03-F13 #1351 MERGED/#1350 CLOSED，final6bcb8773ac3552d2522010241e0f14fa251ef83b，merge7ea205cee51ddf8447dfc085f369f12062591e3f。fixed da79f1b1/final/merge counters树均f5400de6ceb50fee959a5c6454c9eddcbd64c57c。验收 https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273 ，最终包 https://github.com/wcyws/xui/issues/715#issuecomment-5749341266 。List(CounterFilter{ScopeType,ScopeID string})([]TrafficCounter,error)，空字段不限，非空exact AND，scope_type/id ASC，全字段只读/正常空集合，错误保因零部分结果。真实SQLite3主例/4filter子例PASS无SKIP，List→reopen/Get不变，SQLite/time cause。没有重做Core验证。两catalog只本项input/output/state，Calls/ID/points/owner保持。额外精确授权PM修Get任务line5/cycle任务line7,9过期采集caller句，固定历史证据保留。八文件边界详见最终包。
+
+两PM01a0be41/01a0be64均最终返回、native latest turn自然completed/error=null后Supervisor原生归档并回核，Worker由PM归档。bacd/af97/6137/7a5d及唯一产品分支均回收；列表PM自己clean/detached后回收7a5d，勿重建。无待返回/需恢复Role，不恢复已交付任务。Supervisor核产品树与生命周期，未重跑产品终验。覆盖新增2项/7点至546/1571点34.8%、200/534项37.5%，继承基线估算不是端到端完成率。
+
+唯一自然后继候选PM10 N05-F07 SnapshotTraffic，现N03-F13直接provider已有；贡献DTO/采集信息及跨PM消费具体合同尚未冻结。fresh读真实catalog、List/collector/相关Reference后选择最小贡献出口；跨PM/wire/ownership确需全局判断时再安排定向Reviewer，不重验已交付产品。不把N05-F07、PM09 N10-F04/采集搬运、中心F11水位入账/F12资格/完整策略/Push合成一包。只读Reviewer https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624 保留身份/累计来源与中心水位原则：nodeID+ClientID去重，仅加累计新增，旧快照不倒退，不用raw-reset ComputeDelta把旧累计当清零重加；reset保留lifetime/raw和水位，迟报计中心收到时新周期。该评论发布时A/B、采集未齐的旧状态已由后续交付替换，不重复派前置，不拿seeded counters/三字段readiness冒充贡献链。
+
+A #1341/B #1345及生产2010/2011已交付repository，不另派PM00、不重做。A/B仍无业务runtime完整setter/reset/资格/下发；0仅保存、不定义运行含义，nil expiry非资格。同次Frozen/revision/F08/纯Bundle此前已交付，完整C23-F09需真实独立策略/资格+同次compiled，不能空策略/全放行。PM09旧#1303禁开发措辞已交 https://github.com/wcyws/xui/issues/805#issuecomment-5749024474 给owner自然intake清理，不作为禁令、不专为此起任务。C23-F09标题nodeID-only残留由真正冻结F09的owner修。
+
+全局特殊事实必须准确：#1348平台CLOSED、merged=false，但真实main已存在Merge pull request #1348提交b4fb84fb（parents原main7ea205ce与已核文档head2565cc0a86fd0643d37cd3cec384c12b6929587c），六文档与head一致，174链接锚点/完整原文校验通过。GitHub merge服务写main后502，PR metadata仍OPEN/CONFLICTING；确认head已是main祖先后手动关闭同一PR/#1346，未强推main、无替代PR。异常证据 https://github.com/wcyws/xui/pull/1348#issuecomment-5749379235 ，最终#1346回执如上。不要误称平台MERGED，也不要因merged=false重做已经实际入main的文档。HEAD/main/origin/main已同步b4fb84fb，7d30clean/detached，共享mainff-only同步，唯一全局分支回收。工具线索在完整包。
+
+保留/home/capi/.codex/worktrees/c002/xui及锁、六refs/pm17-preserve、旧branches和/tmp/xui-pm17-f21-preservation/old-stack.bundle；c002曾缺失后恢复，不能称始终存在。本轮只核目录/锁/tracked clean/refs/bundle，未重做全字节核验。禁止广泛prune/旧stack merge/rebase/删除。完整读已启用docs/core/ZCODE_COLLABORATION.md，正常调度/等待/收口fresh查公开返回及相关Reserve，PM短回执published或none具体原因；不专门找活、不宣称实时通知。本轮采集状态源/列表是主线必需provider不可投递，#287无新accepted Reference ID，#288/#289/#292无本片DTO/UI/export触发；后继fresh核。
+
+旧Supervisor即01a0be3f-9d0c-7e83-926f-537225da24cf（host remote-ssh-codex-managed:capi）只等你实际启动确认后自然结束，不再编辑/调度。你先fresh接管并报告，再确认它latest turn自然completed/error=null、无活动工作后归档，不能在等待你启动时归档。其clean7d30没有保全要求，可归档后fresh核查回收；c002严格保留。前任01a0be21已归档且clean f3e1回收。接管及旧Supervisor归档事实由你在自身全局文档持久化。现在自主继续主线，无需用户再次开始。</input>
+</codex_delegation>
+```
+
+Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 在 assigned 4a62 完成唯一启动链、完整交接包与#1346最终回执及相关catalog/provider核对；实际Astra/medium、danger-full-access/never，当前用户自有环境、GitHub认证及sudo可用。fetch后HEAD/main/origin/main=`b4fb84fb0c41fa824982117d1fd185afad01a00f`、clean。前任 `01a0be3f-9d0c-7e83-926f-537225da24cf` 最新turn `01a0be3f-9ef6-7803-88f0-9ee1aed5c0ca` 自然completed/error=null，最终回复确认继任已启动；本次接管报告后原生归档并回核，clean/detached 7d30回收。c002目录/锁、tracked clean、六refs与bundle现存，未做全字节重验、不动旧stack。
+
+#1348平台CLOSED/merged=false，但真实main已包含merge `b4fb84fb`，其父提交是旧main `7ea205ce`与文档head `2565cc0a`；本次已fresh核对祖先关系，不重复文档交付。异常证据及前轮终态见[#1346最终回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)。本轮协调[#1352](https://github.com/wcyws/xui/issues/1352)，定向Reviewer `01a0be7e-a967-7a01-9e6d-e9881bad9469` 已实际启动于assigned f3b5，只读判断累计贡献与PM09遥测边界；不重验已有产品。

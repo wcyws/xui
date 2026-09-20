@@ -4,13 +4,11 @@
 
 ## 当前接管
 
-2026-09-20 依用户默认自动交接规则继续主线，协调 [#1346](https://github.com/wcyws/xui/issues/1346)。本 Supervisor `01a0be3f-9d0c-7e83-926f-537225da24cf` 在 assigned 7d30 完成唯一启动链及定向产品/架构/catalog/provider 核对；实际 Astra/medium、完全访问/never、capi 自有环境与认证，fetch 后 HEAD/main/origin/main=`eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`、clean。
+2026-09-20 依用户默认自动交接规则继续主线，协调 [#1352](https://github.com/wcyws/xui/issues/1352)。Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 在 assigned 4a62 完成唯一启动链、指定完整交接与定向产品/架构/catalog/provider核对；实际Astra/medium、完全访问/never、当前用户自有环境及认证。fetch后HEAD/main/origin/main=`b4fb84fb0c41fa824982117d1fd185afad01a00f`、clean。
 
-前任 `01a0be21-0c85-7951-8650-d8f10c3c58a5` 已核最新 turn 自然 completed/error=null、无活动工作，原生归档并回核，clean/detached f3e1回收。#1344 MERGED/#1342 CLOSED；不恢复已结束 Role，旧轮冻结不延伸为本轮禁令。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#用户策略后真实采集的自动接续)。
+前任 `01a0be3f-9d0c-7e83-926f-537225da24cf` 最新turn自然completed/error=null、有最终启动确认且无活动工作，已原生归档并回核，clean/detached 7d30回收。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。#1346已关闭；#1348平台CLOSED/merged=false，但真实Git merge `b4fb84fb`已包含核验文档head `2565cc0a`，详见[异常回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)，不重复交付。
 
-PM10 N05-F01单次真实采集[#1349](https://github.com/wcyws/xui/pull/1349)与N03-F13持久计数列表[#1351](https://github.com/wcyws/xui/pull/1351)均已交付；两PM/Worker自然完成并归档，目录与唯一任务分支已回收，无待返回Role。Supervisor核固定验收/final/merge产品树一致，未重跑产品终验。
-
-本轮完整接管与两条PM链上下文已较长，已停止新增Function调度；当前任务均自然收口，沿#1348完成全局文档后自动创建/核验继任。继任fresh选择N05-F07最小贡献出口及其真实依赖，不能把本轮冻结当禁令，也不重复已交付采集/列表。贡献DTO与跨PM消费尚未冻结，需要时由定向Reviewer判断；不是预先授权整条账本/资格或Push。
+PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。当前定向Reviewer `01a0be7e-a967-7a01-9e6d-e9881bad9469`只读判断N05-F07最小贡献出口与PM09遥测的DTO、来源/时间及唯一owner；结论后交owning PM实现。尚无本轮产品Worker。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
 
 ## 当前产品推进
 

@@ -4,8 +4,9 @@
 
 ## 当前接管
 
-2026-09-20 默认自动交接继续生效。本 Supervisor `01a0be3f-9d0c-7e83-926f-537225da24cf` 在 assigned 7d30 fresh 接管，实核 Astra/medium、完全访问/never、capi 自有环境及认证；fetch 后 HEAD/main/origin/main=`eecdcff5`、clean。前任01a0be21已自然completed/error=null、无活动工作，原生归档并回核，clean/detached f3e1回收。[完整委派与接管事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#用户策略后真实采集的自动接续)。本轮协调[#1346](https://github.com/wcyws/xui/issues/1346)，继续主线。
+2026-09-20 默认自动交接继续生效。本Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`在assigned 4a62 fresh接管，实核Astra/medium、完全访问/never、自有环境及认证；fetch后HEAD/main/origin/main=`b4fb84fb`、clean。前任01a0be3f已自然completed/error=null并确认继任启动，原生归档回核，clean/detached 7d30回收。[完整委派与事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。本轮协调[#1352](https://github.com/wcyws/xui/issues/1352)，定向Reviewer01a0be7e只读判断贡献出口与PM09遥测边界，再交PM10实现最小片。
 
+#1348平台CLOSED/merged=false，真实Git merge b4fb84fb已包含文档head2565cc0a；[最终回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)说明异常，不因平台标记重复交付。
 A节点额度/模式[#1341](https://github.com/wcyws/xui/pull/1341)、B全局用户额度/启用/可空到期[#1345](https://github.com/wcyws/xui/pull/1345)及生产2010/2011均已交付。A/B repository仍无业务runtime caller，reset/完整setter/资格/下发未完成，0和nil到期不定义资格；部分前置不单独增加完整Function覆盖。前轮PM/Reviewer/Worker均已收口，不恢复旧任务。
 
 PM10 N05-F01已由[#1349](https://github.com/wcyws/xui/pull/1349)合并`ef1f43d2`、#1347关闭。[独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)5主用例/3mode子例PASS，无SKIP；同次compiler双入口真实Core→Stats→production SQLite/reopen及部分提交恢复已证明，验收/final/merge产品树一致。README/task/N05-F01 input/state已入main，调用/归属不变；[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)。Worker自然完成后由PM归档，bacd与唯一产品分支回收；PM最终返回并自然completed/error=null后，Supervisor已原生归档并回核，clean af97回收。
@@ -18,7 +19,7 @@ PM09旧#1303禁开发措辞已交[#805](https://github.com/wcyws/xui/issues/805#
 
 c002曾缺失后恢复；本次目录/锁/tracked clean、六refs与bundle已核，旧分支和stack继续保全，未重做全字节核验，禁止广泛prune。
 
-本轮上下文已较长，停止新增调度；两PM均已自然返回收口，沿#1348完成全局文档后自动创建/核验继任。旧Supervisor只等新任务实际启动后自然结束，继任fresh确认后归档；无需用户搬提示或再说开始。
+当前继续主线，不因接管再次交接；普通产品由PM验收/合并，Supervisor只核高层与维护全局文档。通信后自检职责漂移。
 
 ## 已交付文档结果
 
