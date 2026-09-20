@@ -115,3 +115,15 @@ Supervisor 后继依赖定向读取 PM12 README、N09-F01～F07 合同和实际 
 PM 最终启动短包给出唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`、冻结文档 `61e0db71`，Worker `01a0bece-2f47-7762-a898-382b6886673e` 已 materialize 于 a45d，PM 实核 Luna/max/full-never 并同步 #805。Supervisor 只接收 PM 生命周期证据，不直接管理 Worker。
 
 本任整理 STATUS 中上轮 F01/F04 重复过程细节，保留有效能力、字段/错误边界、公开验收和最终包入口；完整固定证据仍由前任专题和 #1356 保存，不重做产品终验。
+
+## 证书来源的定向跨领域判断
+
+由于 N09-F07 的生产状态来源尚不存在，本任创建正式只读 Reviewer `01a0bed4-2376-7df1-8c79-7e9d0bbbeabf`，App assigned 62b5，latest turn `01a0bed4-25a4-79f2-83ac-a601b913108f` inProgress/error=null；rollout 实核 Astra/medium、danger-full-access/never。只读 PM12 状态来源、PM01 Meta provider 与 PM09 消费边界，输出 #1363 评论，不改代码/catalog、不审批在途 F02。初核 MetaRepository 真实可用，但实际生产只有 node.id，没有证书记录 producer；具体建议待固定 Reference 源码核对后返回。
+
+## 额度中断后的原班恢复
+
+用户原文（2026-09-20）：
+
+> 额度问题中断, 请继续(原班人马)
+
+原 Reviewer latest `01a0bed4-25a4-79f2-83ac-a601b913108f` 与原 PM 最新 `01a0bee2-4146-73e3-ad5d-355d608e3e21` 均 fresh 确认为 403 用户额度不足而 failed，尚未最终交付。收到用户“继续”后直接向这两个原任务发恢复指令，不归档、不替代、不重复新建，不把额度限制记为项目 RED；Worker 仍由原 PM 核实并恢复/验收。fetch 后产品 PR #1366 Open，head `8bd47787daaa8d70763412f486b22f84c72188fe`；全局 #1363/#1364 与原分支保持，保留当前三份未提交全局文档修改。
