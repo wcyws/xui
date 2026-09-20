@@ -487,20 +487,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C01-F23 — `DraftRepo.CreateRevision(ctx, revision)`
+## C01-F23 — `CreateRevision(ctx context.Context, input drafts.NodeRevision) (drafts.NodeRevision, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
-| Responsibility | 后继插入不可变 typed Revision；当前main尚未实现，不接管旧#208/#209或自动恢复stack。 |
-| Input | 后继NodeRevision：显式revision_id及C10-F06同次FrozenCompilation整体（source Draft/version、引用Bindings/Clients、同次最终Compiled）；不能以最新Draft与旧compiled拼接或重读补全 |
-| Output | 后继已保存的不可变NodeRevision；本次C10-F06不提供revision存储或ID |
+| Responsibility | 保存C10-F06同次FrozenCompilation为typed不可变配置历史；沿#208/#1329交付，旧#209保全关闭，不恢复旧stack。 |
+| Input | NodeRevision{RevisionID string, Frozen FrozenCompilation, CreatedAt time.Time}；caller显式ID与一次CompileFrozen整体，包含源Draft/Document/version、Bindings/Clients和完整Compiled；忽略caller CreatedAt，不重读补全或重编译 |
+| Output | 已保存NodeRevision独立副本；CreatedAt由repository单次UTC now生成，源Draft时间保留；所有失败零值 |
 | Caller / actor | C10-F08 |
 | Calls | — |
-| State / side effect | 后继append-only INSERT，重复revision_id不得覆盖；不混入策略/usage/applied。先实现本repository，再由C10-F08生成ID并调用；旧opaque Payload/revision_number/schema 3002/3003不作为当前typed合同。 |
-| Result / debug | REVISION_REPO_CREATE |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 单次WithTx append-only INSERT node_revisions（migration2009）；重复revision_id返回Conflict且不覆盖，无revision_number约束。drafts.Definitions已被app动态组合；不写Draft/身份/策略/usage/applied，无缓存。C10-F08生成ID与调用仍未实现。 |
+| Result / debug | REVISION_REPO_CREATE；基础ID/源version/NodeID一致性失败Invalid、依赖Unavailable、重复IDConflict；编码/SQL/事务错误drafts.revision_repo_create_failed，保留cause且不回显配置/凭据；UTC RFC3339Nano。 |
+| Minimal verification | 真实SQLite/app migration→同次CompileFrozen→CreateRevision→源修改/reopen，完整源/身份/Config/JSON/maps/Validation/Trace保持；重复ID无覆盖、同源不同ID可追加，失败零值且Draft/身份/applied不变；必要事务回滚与cause。 |
 
 
 ## C01-F24 — `DraftRepo.GetRevision(ctx, revisionID)`
@@ -3538,7 +3538,7 @@
 | Output | 后继NodeRevision；固定源配置/引用身份/最终产物及新revision_id，不表示节点已应用 |
 | Caller / actor | C19-F01 |
 | Calls | C01-F23 |
-| State / side effect | 依赖C01-F23真实typed revision持久化；仅保存该固定整体，不推进applied、不恢复旧策略/usage/资格；F23→F08为后继，不在本次C10-F06实现。 |
+| State / side effect | 真实typed provider C01-F23已由#208/#1329交付，接收NodeRevision{RevisionID,Frozen,CreatedAt}并只追加；本service的ID生成与调用仍未实现。后继仅保存固定整体，不推进applied、不恢复旧策略/usage/资格。 |
 | Result / debug | 生成 revision_id |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

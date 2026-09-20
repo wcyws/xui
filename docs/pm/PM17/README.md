@@ -90,7 +90,9 @@
 
 本轮唯一 [C01-F23 / #208](workers/c01-f23-create-revision.md)，协调 [#1325](https://github.com/wcyws/xui/issues/1325)，领域 [tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c01-f23-typed-revision`，基线 `8378ac5c31db786f466ed17ec2780a9871a945ee`。消费整个FrozenCompilation保存typed immutable NodeRevision；ID由caller提供，F08仍后继。
 
-PM `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3`，assigned7474，已核Astra/medium/full/never、自有capi环境。额度中断后9月20日用户“继续”恢复原任务，无产品blocker。Issue/branch/task已冻结，尚未创建Worker。PM负责独立验收、合并及收口。
+PM `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3`，assigned7474，已核Astra/medium/full/never、自有capi环境。额度中断后9月20日用户“继续”恢复原任务，无产品blocker。唯一正式Worker `01a0bdba-5b18-7dd2-8a3f-e3d05c5b73ac`，assigned297c，已核Luna/max/full/never、自有capi环境，[PR #1329](https://github.com/wcyws/xui/pull/1329) 产品已完成，Worker final `9be1eb0e` 自然completed/error=null后已归档，无Active Worker。PM负责本PR合并和分支/干净目录回收，终态见tracking最终回执。
+
+[PM独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239) fixed `9146737b4f44bb8ffd3f1d370dac79829e0e19e7`：assigned7474/Go1.25.0，repository/migration18项与app migration8项定向测试PASS，格式/diff-check通过。真实CompileFrozen→revision→源变更/reopen、重复ID不覆盖、失败零值/持久状态不变成立；测试中先变更源再保存，证明没有重读补全。手工fixture仅补全字段/大数与副本独立性；事务失败是实际SQLite写入后注入rollback，不冒称真实磁盘commit故障。当前schema无独立applied字段，不将snapshot状态当应用证明。完整命令/固定树/后续merge对照见task和验收评论。
 
 旧 [#209](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851) 已保全后关闭，由#208当前typed范围继承；原head/branch因旧#211依赖保留，不合并/rebase旧stack，不删除代码/六refs/证据包/c002锁。精确记录见task与tracking。
 
@@ -150,6 +152,18 @@ PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，
 
 ## 下游最小消费示例
 
+C01-F23 保存已冻结的完整输入，caller显式提供ID：
+
+```go
+repository := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+revision, err := repository.CreateRevision(ctx, drafts.NodeRevision{
+    RevisionID: revisionID,
+    Frozen: frozen,
+})
+```
+
+`frozen` 必须是一次 `CompileFrozen` 返回的整体；本repository不重读、补全或重编译。返回 `NodeRevision{RevisionID,Frozen,CreatedAt}`，重复ID冲突且不覆盖。数据库保存不可变记录，Go返回值本身仍可编辑但不改变持久记录；UTC创建时间由repository生成，源Draft时间/version不变。C10-F08生成ID并调用该provider仍为后继；本项不提供GetRevision/Push/applied或策略快照。精确合同与验证见 [F23 task](workers/c01-f23-create-revision.md)。
+
 C10-F06 的内部整体入口供后继 revision 使用，现有 HTTP 仍只消费 CompilePreview：
 
 ```go
@@ -159,7 +173,7 @@ frozen, err := preview.CompileFrozen(ctx, nodeID)
 // 成功后 frozen.Draft / Bindings / Clients / Compiled 来自同一次读取与编译。
 ```
 
-该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。C01-F23 typed revision持久化由本轮#208实现；C10-F08生成ID并保存这个整体仍未实现。未来Push使用整体及同次Validation，不把独立F05/F06重读拼接。旧#209已保全关闭，由本轮#208重新冻结typed范围；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
+该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。C01-F23 typed revision持久化已由本轮#208/#1329交付；C10-F08生成ID并保存这个整体仍未实现。未来Push使用整体及同次Validation，不把独立F05/F06重读拼接。旧#209已保全关闭，由本轮#208重新冻结typed范围；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
 
 C10-F05 校验 service 已由 C02-F19 HTTP handler 消费，PM00 #1323 已生产装配到 BuildController/BuildRouter；Push caller 仍为后继：
 

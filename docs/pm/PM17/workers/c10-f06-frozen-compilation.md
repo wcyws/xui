@@ -2,6 +2,8 @@
 
 PM17；[Function #1327](https://github.com/wcyws/xui/issues/1327)；[tracking #1253](https://github.com/wcyws/xui/issues/1253)；协调 [#1325](https://github.com/wcyws/xui/issues/1325)。[领域入口](../README.md)，[既有预览合同](c10-f06-compile-preview.md)。
 
+后继状态：C01-F23 typed immutable repository 已沿 [#208/#1329](c01-f23-create-revision.md)接续，消费整个FrozenCompilation；旧#209保全后关闭。C10-F08生成ID并调用repository仍未实现。本文F06合同与验收保持。
+
 ## 冻结范围
 
 基线 `398d2c753fa4eb53179b84994dcfb0efdffcad2c`；唯一分支 `codex/pm17-c10-f06-frozen-compilation` → main。仅 C10-F06，不新增 Function ID。精确依据为[已采用 Reviewer 结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)。

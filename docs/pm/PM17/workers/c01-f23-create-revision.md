@@ -42,7 +42,7 @@ Worker 2026-09-20 实读上述两个本地 Reference 文件：采用显式 calle
 
 ## 本轮授权证据
 
-2026-09-20 Supervisor 已批准上述一次性跨 owner 最小同步；PM 将独立执行 `go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`。该授权不改变 C01-F23 的产品边界，也不授权修改 app 生产代码、初始化流程或其他测试文件。
+2026-09-20 Supervisor 已批准上述一次性跨 owner 最小同步；PM 已独立执行 `go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`。该授权不改变 C01-F23 的产品边界，也不授权修改 app 生产代码、初始化流程或其他测试文件。
 
 本轮真实链路测试只读取并比较当前 `node_drafts`、`clients`、`node_client_bindings`、`nodes` 与已有 `node_snapshots` 的持久行，以及成功/失败前后的 `node_revisions` 行。当前 schema 没有独立的 applied 字段或 applied 表；`node_snapshots.state='ready'` 也不被解释为已应用配置，因此本测试对 applied 的证据边界仅能如实表述为“无 applied provider 调用、无独立 applied 持久状态可比较”，不造表、不扩展 fixture。
 
@@ -51,3 +51,16 @@ Worker 2026-09-20 实读上述两个本地 Reference 文件：采用显式 calle
 2026-09-20 Worker交付提交 `9146737b4f44bb8ffd3f1d370dac79829e0e19e7`（后续仅本task证据更新），唯一分支 `codex/pm17-c01-f23-typed-revision`。变更路径为本task允许的 typed domain/repository/migration/test，以及已获一次性批准的 `internal/controller/app/migrations_test.go`；未改 app 生产代码、Frozen/preview、旧 migration、applied 状态或其他 owner 文档。
 
 已通过并记录：`go test ./internal/controller/store/drafts ./migrations/controller/drafts -count=1`、`go test ./internal/controller/app -run '^TestRunControllerMigrations' -count=1`、gofmt 与 `git diff --check`。真实链路覆盖 app migration→Draft/PM04 repositories→CompileFrozen→CreateRevision、源表变更/reopen 原 Frozen 深比较、重复 ID/编码/事务失败的源表与 `node_snapshots`/`node_revisions` 不变；没有独立 applied 持久状态可验证。
+
+
+## PM 独立验收与收口
+
+唯一 [PR #1329](https://github.com/wcyws/xui/pull/1329)，[PM独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239) fixed `9146737b4f44bb8ffd3f1d370dac79829e0e19e7`；Worker final `9be1eb0e550e2526b4a908330eaf051fe44b7234`，仅task文档变化。PM在assigned7474以Go1.25.0运行上节两个定向命令（加-v），repository/migration18项与app migration8项顶层测试均PASS，gofmt/diff-check通过。日志 `/tmp/pm17-f23-evidence/pm-repository-migration-tests.log`、`pm-app-migration-tests.log`。
+
+验收和Worker final产品树一致：domain drafts `cef604a79c76acd9494a9230bb057973726248ed`，store drafts `2355de43a163267d41caae30cd350b8486038908`，drafts migrations `1bc7f9f52f92304d79f15af3101ccb32ed7b91b5`，app `c18fca353d3f24bfe73fd961122952217019f6da`。最终PR/merge对照及回收结果记录在[tracking #1253](https://github.com/wcyws/xui/issues/1253)。真实SQLite事务写入后注入rollback证明cause/零值/无写；不是磁盘commit故障模拟。手工fixture只补充完整字段/大数与副本独立性，不替代真实CompileFrozen链。
+
+Worker `01a0bdba-5b18-7dd2-8a3f-e3d05c5b73ac`，assigned297c、实际Luna/max/full/never、自有capi；native最新turn completed/error=null且最终返回已核，已归档，无Active Worker。PM接管唯一分支集成README/catalog与本task；Worker未改PM文档。此前新加callback/reflect防御已按PM意见在本轮实现中简化；未删除已有业务/兼容。两项自查无需要返修的新结论。无全仓测试/全量lint/覆盖率，无未完成债。
+
+本task合同仍被F08后继消费，原位保留；README→task→Issue/PR已连通，F06 task只加精确后继链接，不迁移仍有用证据。catalog仅C01-F23及C10-F08授权字段，534 IDs/points/ownership/调用边不变；跨owner app测试授权见[#208记录](https://github.com/wcyws/xui/issues/208#issuecomment-5748423194)。全局索引由Supervisor维护。
+
+Zcode: none（本项schema/migration与下步必需provider禁止投递；#287新Reference ID未触发，#288/#289/#292 UI/export Reserve无关）。不把旧#209当ready；原stack/c002/六refs/证据包继续保全。F08 ID生成/调用、GetRevision、Push/Bundle/策略/Apply/Agent writer仍为后继，本PM完成本项后自然结束，不自行接续。
