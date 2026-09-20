@@ -1,24 +1,70 @@
 # N05-F01 — 单次真实流量采集
 
-PM10 N05-F01 actual intake: Session 01a0be41-f2bf-7730-8bbe-36dfaa393836, assigned /home/capi/.codex/worktrees/af97/xui; rollout confirms gpt-6-astra/medium, danger-full-access/never, capi HOME=/home/capi and CODEX_HOME=/home/capi/.codex, gh wcyws and sudo -n verified. Fetch HEAD/origin/main=eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a, clean detached. Only Supervisor and this PM currently active; no previous Role restored.
+Issue #1347 / tracking #715 / coordination #1346；PM task `01a0be41-f2bf-7730-8bbe-36dfaa393836`；唯一 PR #1349（PM draft）。本 Worker 实际 turn `01a0be44-791c-7623-be4d-df6f6668c236`，实际模型 `gpt-5.6-luna/max`，`danger-full-access/never`，assigned cwd `/home/capi/.codex/worktrees/bacd/xui`，工作树 detached 于冻结提交 `9f53553197608005c59aad162b370f7fb36be8c2`。PM 产品分支当前为 `codex/pm10-n05-f01-collect-1347`、提交 `8f3b6e21`；Worker 不切 PM 分支、不建第二分支、不 merge/建 PR。
 
-Frozen slice: N05-F01 synchronous CollectTrafficOnce; complete persisted collection policy first, actual Core boot before/after exactly one concrete QueryStats(ctx,"",false), stable maps, all baseline reads before writes, canonical scopes/node last. Only true NotFound is first zero baseline. Client/inbound/outbound directional sum cycle; node uses three existing modes. Preserve real cause and committed-only five-field report, partial commits on write failure, no rollback/retry. Caller supplies stable nodeID from MetaRepository.GetMeta(NodeIDMetaKey="node.id"), serial invocation and matching actual Core/policy. Same-user multi-inbound stats count once.
-
-Product allowlist: internal/node/traffic/collect_once.go, collect_once_test.go, optional collect_once_integration_test.go. Worker owns docs/pm/PM10/workers/n05-f01-collect-traffic-once.md. PM owns PM10 README and only N05-F01 input/state/accurate interface in FUNCTION_CONTRACTS.md and active_function_ownership.csv; Calls/ID/5 points/owner unchanged. No schema/migration/shared policy/other PM/Agent/Controller changes, no business deletion, no timer/ledger/eligibility/reset/enforcement/Push/Apply.
-
-Acceptance requires pinned official Core real VLESS traffic through same user on two inbounds from same compiler JSON/maps, concrete Stats, production MigrateStateDB real SQLite/reopen; no seeded counters or skipped main proof. Minimal failures/reset/restart/partial-write retry checks only. Reference and contract source: https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624 . Correction: B #1345 now MERGED at 427a893d2a173b1a0d7b85c602446a920381e6eb; A #1341 and migrations 2010/2011 already delivered, not repeated. PM independently accepts and merges then archives naturally completed Worker and reclaims only owned clean resources. No allowed workaround/debt.
-
-Zcode: none (mandatory cumulative source/state consistency; #287 no new accepted Reference ID; #288/#289/#292 UI/asset/export triggers unaffected, fresh read confirms Reserve). Existing c002/lock/six preservation refs/old stack and /tmp/xui-pm17-f21-preservation untouched.
-
+本片只改产品 allowlist：`internal/node/traffic/collect_once.go`、`collect_once_test.go`、`collect_once_integration_test.go`；文档仅本文件。未改 schema/migration/shared trafficpolicy、PM08/09、Controller、Agent composition、其他 Function、README/catalog 或既有业务/兼容代码。c002/锁/六 refs/旧 stack 与 `/tmp/xui-pm17-f21-preservation` 未 prune、删除、rebase 或管理；不读取、等待或管理 Zcode。#1341/#1345 与 migrations 2010/2011 已合并，本片未重做。
 
 ## Worker route / owned current
 
-从实际 assigned cwd 的 docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE 索引 → archive/README 索引 → 本任务文件（Worker route/current）→ fresh Role/Git/GitHub/catalog/代码；读 DELIVERY/GITHUB 相关规则。仅展开 PM10 README 直达 counter Get、独立 cycleDelta、full collection policy、node usage 与固定评论，官方 Core 真实流量参考 remove_vless_user_integration_test.go。不读取管理等待 Zcode。
+启动链实际按 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md` 索引 → `docs/archive/README.md` 索引 → 本任务 → fresh Git/Role/GitHub/catalog/代码读取；随后读取 DELIVERY/GITHUB、PRODUCT/ARCHITECTURE 及 PM10 直达的 CounterRepo.Get、独立 cycleDelta、CurrentTrafficCollectionPolicy、ComputeNodeUsage、ParseXrayStatName、ComputeDelta 与相关 provider。
 
-Worker 只改三个允许产品文件和本任务文件；PM 独占 README/catalog。阶段性整理本任务接口/状态/证据，直接替换失效描述，保留有用合同/固定证据；跨 ownership 索引或历史迁移需交 PM，不另改文档。普通实现缺口先读实际 Reference/provider 自主最小实现；关键产品/路径冲突给 PM 精确证据。
+环境证据：`pwd` 为上述 assigned cwd，`git rev-parse HEAD` 为冻结 SHA，`git branch --show-current` 为空（detached）；`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，`gh auth status` 为 wcyws，scope `repo`。本地早期 `sudo -n -v` 曾返回 `sudo: a password is required`；发布前重新执行 `sudo -n -l && sudo -n id`，实际显示 devbox `(ALL) NOPASSWD: ALL` 且 `uid=0(root) gid=0(root)`，初始结果不是长期环境限制。本片无需系统改权。
 
-唯一产品分支 codex/pm10-n05-f01-collect-1347，Issue #1347，tracking #715，协调 #1346；仅一个 PR。Worker 在 assigned cwd fetch 后 detach 到 PM 冻结提交开发，提交后返回 exact head，PM 在唯一分支集成。不得另建 worktree/第二分支。
+唯一来源评论完整读取：[Issue #1342 comment](https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624)；其中 B 未合并修正为已合并 `427a893d2a173b1a0d7b85c602446a920381e6eb`。PM 独占 PM10 README/catalog；跨 ownership 的历史迁移/route/index 只以证据交接，不在本片越权。
 
-## 实现与验收记录
+## Frozen contract and exact interface
 
-Worker 尚待启动；PM 后续核验 actual turn_context。最终需精确接口、Reference exact commit/文件/采用拒绝理由、真实 Core 版本与测试命令结果、error/report/SQLite证明。
+一次 `CollectTrafficOnce` 是 caller 串行执行的同步入口：先读完整 `CurrentTrafficCollectionPolicy` 并校验；Core boot 前读；对实际 Stats provider 恰调用一次 `QueryStats(ctx, "", false)`；boot 后再次读，相同才继续，变化返回可识别 error 且零写。所有 mapped client/inbound/outbound baseline 在任何写入前读取；仅真实 `NotFound` 表示首轮零，其余 read/provider 错误零写。统计按显式 identity/tag map 解析，未映射如实 `ignored`；canonical 顺序为 client、inbound、outbound，node 最后。写失败立即停止，返回已成功提交的 report 与原始 cause，不回滚、不在本片重试。
+
+实现的 public seam：
+
+```go
+type TrafficCollectReport struct {
+    RawStats                int
+    IgnoredStats            int
+    CountersUpdated         int
+    CommittedNodeUsageDelta int64
+    BootChanged             bool
+}
+
+func NewTrafficCollector(
+    nodeID string,
+    policyProvider TrafficCollectionPolicyProvider,
+    bootProvider XrayBootProvider,
+    statsProvider TrafficStatsProvider,
+    counterReader CounterReader,
+    deltaApplier CounterDeltaApplier,
+) *TrafficCollector
+
+func (c *TrafficCollector) CollectTrafficOnce(ctx context.Context) (TrafficCollectReport, error)
+```
+
+Provider methods are the existing seams: `CurrentTrafficCollectionPolicy(context.Context)`, `GetXrayBootID(context.Context)`, `QueryStats(context.Context, string, bool)`, `Get(counters.TrafficScope)`, and `ApplyCounterDelta(counters.TrafficScope, counters.TrafficDelta, cycleDelta, rawUplink, rawDownlink, bootID)`. Caller must obtain `nodeID` from `MetaRepository.GetMeta(core.NodeIDMetaKey)`; the collector does not infer identity.
+
+Client/inbound/outbound counters use directional `ComputeDelta`, directional lifetime totals, and cycle equal to uplink+downlink. The node’s existing two directional fields have a deliberate node-only meaning:
+
+- `TrafficDelta.Uplink`, its raw lane, and its lifetime lane are `inbound-total`: the sum of `uplink+downlink` for every mapped inbound scope.
+- `TrafficDelta.Downlink`, its raw lane, and its lifetime lane are `outbound-total`: the sum of `uplink+downlink` for every mapped outbound scope.
+
+The node delta for each lane is the sum of each source scope’s own `ComputeDelta` plus `(mapped source lifetime baseline - node lifetime baseline)` for that lane. This keeps a per-tag raw decline visible even when another tag grows, while the lifetime difference resumes after source rows committed and node write failed. The node’s cycle is then `ComputeNodeUsage` over those two lanes (`sum`, `max`, or `outbound_only`). Node baseline boot is included in `BootChanged`; node raw/lifetime fields are not treated as a second truth source. Same-user multi-inbound compiler bindings share one global Xray user counter and are counted once; email is never used as canonical ClientID.
+
+## Reference decisions
+
+The Xboard reference at commit `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` was read at `ServerService.php:90-141`, `UserService.php:117-131`, and `TrafficFetchJob.php:20-49`. Adopted only the stable identity versus observation separation and directional observation shape. Rejected direct duplicate increments, plan/expiry/quota/qualification semantics, topology assumptions, and any center ledger behavior.
+
+Pinned official Xray source commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c` was read at `app/dispatcher/default.go:155-183` and `app/stats/command/command.go:163-180`. It confirms `user.Email` → one global `user>>>...>>>traffic>>>uplink/downlink` counter via `GetOrRegisterCounter`, and `reset=false` reads `Value()` while reset=true calls `Set(0)`. Adopted non-destructive one-user aggregation; rejected reset reads and per-binding summing.
+
+## Verification evidence
+
+Focused commands (Go `1.25.0` at `/usr/local/go/bin/go`):
+
+- `/usr/local/go/bin/go test ./internal/node/traffic -count=1` — passed (integration test skips only when `XRAY_BINARY` is absent).
+- `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test ./internal/node/traffic -count=1` — passed, including the real Core integration.
+- `/usr/local/go/bin/go test ./internal/node/traffic -run 'TestTrafficCollector(NodeUsageModesUseAsymmetricLanes|NodeLanesHandleRawDropAndNodeWriteRetry|ProviderAndBaselineFailuresWriteNothing|CollectTrafficOnceMapsAndCommitsCanonicalScopes)$' -count=1 -v` — passed.
+- `gofmt` was run on all three product files; `git diff --check` passed. No full-repository test/lint was run.
+
+The asymmetric mode table uses node lanes `(inbound-total=10, outbound-total=5)` and proves `sum=15`, `max=10`, `outbound_only=5`. The real SQLite partial-write test first forms baselines through a successful collection, then executes a same-boot asymmetric raw-drop/growth round: node raw changes from `(200,40)` to `(260,50)`, and the persisted node delta is `170` (`160` inbound-total plus `10` outbound-total), not a single aggregate raw difference that would hide the tag drop. It then uses `BEFORE INSERT/UPDATE ... RAISE(ABORT)` only for the node row after a new Core boot: client plus three source writes commit, node write stops with report `CountersUpdated=4`; the client is already `(160,100)`, raw `(10,10)`, cycle `260`. After dropping the trigger and reopening the same DB, retry succeeds with node usage `310`, does not duplicate that client, and final node lanes are `(620,100)`, raw `(260,50)`, cycle `720`, boot `boot-b`. The test uses production `MigrateStateDB`, real `CounterRepo`/`CounterService`, asserts the concrete SQLite cause with `errors.As`, and proves migration reopen is a no-op. Missing/invalid policy, provider/read failure, and boot change before writes all produce zero writes.
+
+The real integration uses pinned binary `/tmp/xui-pm06-c17-f02/core/xray`, version `26.7.28`, Core commit `5ca6f4b`, SHA-256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`. `CompileNode` produced the actual JSON and maps: one `collect-client` → `collect-once@example.test`, two inbound bindings both containing only `collect-client`, and one `collect-direct` outbound. Two real VLESS round trips used that same UUID through both inbounds and the production `xray.StatsProvider` gRPC path. One observed raw user identity had exactly one uplink and one downlink, both `54`; the persisted client row was exactly `(uplink=54, downlink=54, raw=54/54, cycle=108)`, proving no binding double count. In the latest run the real Core process was PID `1402474`, `/proc/1402474/stat` starttime `78089139`, boot ID `1402474:78089139`; mapped rows were inbound A `(53,0)`, inbound B `(53,0)`, outbound `(54,54)`, and node `(106,108)`, with node raw/boot matching those lanes and the process. Reopen and repeated collection made five zero-delta writes, node usage zero, and kept client/node cumulative, raw, and boot fields unchanged. The test also asserts both collection calls are concrete `QueryStats("", false)` and that the raw response contains only one user identity row per direction.
+
+This proves only the single collection entrance and its existing persistence seams. It does not claim production timer/polling, Agent assembly, contribution export/ledger, qualification, reset, quota, Push, Apply, or cross-node behavior. PM independently verifies the detached commit, cherry-picks it into the sole product branch, performs acceptance, and owns merge/PR/terminal archive.
