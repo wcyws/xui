@@ -5,20 +5,42 @@ import (
 	"database/sql"
 	"errors"
 	"path/filepath"
+	"reflect"
 	"testing"
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	trafficpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/controller/app"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
+	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
+	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
+	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
+	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
+	snapshotmigrations "github.com/wcyws/xui/migrations/controller/snapshots"
+	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
 )
 
 func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	ctx := context.Background()
 	dbPath := filepath.Join(t.TempDir(), "controller.db")
-	db := openMigratedControllerDB(t, dbPath)
+	db := openControllerDB(t, dbPath)
+	base := runPreQuotaMigrations(t, db)
+	if base.CurrentVersion != 2009 || len(base.Applied) != 9 {
+		t.Fatalf("pre-quota migration report = %#v, want nine migrations/current 2009", base)
+	}
+	first, err := app.RunControllerMigrations(ctx, db)
+	if err != nil {
+		t.Fatalf("RunControllerMigrations() upgrade error = %v", err)
+	}
+	if !reflect.DeepEqual(first, storecore.MigrationReport{
+		Applied:        []storecore.AppliedMigration{{Version: 2010, Name: "create_node_quota_policies"}},
+		CurrentVersion: 2010,
+	}) {
+		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want only 2010", first)
+	}
 	repository := storetraffic.NewRepository(db)
 
 	wants := []controllertraffic.NodeQuotaPolicy{
@@ -107,7 +129,14 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	if err := db.Close(); err != nil {
 		t.Fatalf("close first database: %v", err)
 	}
-	reopened := openMigratedControllerDB(t, dbPath)
+	reopened := openControllerDB(t, dbPath)
+	second, err := app.RunControllerMigrations(ctx, reopened)
+	if err != nil {
+		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
+	}
+	if len(second.Applied) != 0 || second.CurrentVersion != 2010 {
+		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 2010", second)
+	}
 	repository = storetraffic.NewRepository(reopened)
 	for _, want := range []controllertraffic.NodeQuotaPolicy{replacement, wants[1], wants[2]} {
 		got, err := repository.GetNodeQuota(ctx, want.NodeID)
@@ -134,7 +163,7 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	}
 }
 
-func openMigratedControllerDB(t *testing.T, path string) *sql.DB {
+func openControllerDB(t *testing.T, path string) *sql.DB {
 	t.Helper()
 	db, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{
 		DatabasePath:        path,
@@ -144,12 +173,21 @@ func openMigratedControllerDB(t *testing.T, path string) *sql.DB {
 		t.Fatalf("OpenControllerDB() error = %v", err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
-	report, err := app.RunControllerMigrations(context.Background(), db)
-	if err != nil {
-		t.Fatalf("RunControllerMigrations() error = %v", err)
-	}
-	if report.CurrentVersion != 2010 {
-		t.Fatalf("RunControllerMigrations() current version = %d, want 2010", report.CurrentVersion)
-	}
 	return db
+}
+
+func runPreQuotaMigrations(t *testing.T, db *sql.DB) storecore.MigrationReport {
+	t.Helper()
+	definitions := make([]storecore.Migration, 0)
+	definitions = append(definitions, credentialmigrations.Definitions()...)
+	definitions = append(definitions, nodemigrations.Definitions()...)
+	definitions = append(definitions, clientmigrations.Definitions()...)
+	definitions = append(definitions, taskmigrations.Definitions()...)
+	definitions = append(definitions, snapshotmigrations.Definitions()...)
+	definitions = append(definitions, draftmigrations.Definitions()...)
+	report, err := storecore.NewMigrator(db, definitions).Migrate(context.Background())
+	if err != nil {
+		t.Fatalf("pre-quota migrations: %v", err)
+	}
+	return report
 }
