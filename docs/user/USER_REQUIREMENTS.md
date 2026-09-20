@@ -106,9 +106,7 @@
 
 ## 当前接管与文档维护
 
-- 2026-09-20 用户回复“继续”，恢复额度中断的原 PM17 C01-F23 任务；按 GITHUB 原任务续跑规则处理，不创建替代 PM，也不再次询问额度。[原文](../archive/2026-09-19_USER_SUPERVISOR_TAKEOVER.md#2026-09-20-原任务恢复)。
-
-- 2026-09-19 用户手动指定新 Supervisor，要求从唯一入口仔细阅读并 fresh 核验后继续产品主线；前任等待 PM00/#1323 完成后的暂停只约束前任收尾，不作为新轮禁令。新 Supervisor 接管确认后归档已完成前任，不自动创建另一 Supervisor；不重复已有 GET/PATCH/validate/compile，不恢复已结束任务。继续保全 c002 及其锁、PM17 六个 preservation refs 和旧 stack/证据包；[本次完整原文](../archive/2026-09-19_USER_SUPERVISOR_TAKEOVER.md)，[前任暂停与纠正](../archive/2026-09-18_USER_SUPERVISOR_TAKEOVER.md)。
+- 2026-09-20 用户要求“自动交接吧”，授权新 Supervisor 在实际 assigned cwd 自动接管并继续产品主线，替代旧包手动交接方式；fresh确认前任自然完成后归档，不要求再次说开始，不自动创建第三个 Supervisor。后继须fresh排重与依赖核验后派正式PM，不恢复已完成角色或先开整个Push；本轮交付状态见STATUS与GitHub。c002曾缺失后恢复，继续保全原目录/锁、六refs、旧分支与证据；[原文与接管事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。
 
 - 2026-09-18 用户指定新的 Supervisor，要求先仔细阅读文档、弄清当前状态并开始工作；接管完成后回复“开始吧”，明确恢复产品开发主线；[原文](../archive/2026-09-18_USER_SUPERVISOR_TAKEOVER.md)。按现行职责和真实依赖自主安排 PM 推进，不重复已交付能力或恢复已结束的文档专项；旧轮仅文档与临时串行限制不延伸为本轮禁令。
 - 用户关注组织架构、项目框架、Role职责、用户要求和文档规则的质量；应说明实际修正、证据范围和剩余风险，不能以领域task阅读数代替治理结论。第二轮文档修复已由 [#1303 最终回执](https://github.com/wcyws/xui/issues/1303#issuecomment-5664495295)收口；该轮仅文档、临时串行及复用原任务的要求按[原文](../archive/2026-09-14_USER_DOCUMENT_REPAIR_ROUND2.md)追溯，不作为新的在途派遣。

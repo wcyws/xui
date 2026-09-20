@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-20 Supervisor 自动交接](2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)
+
 - [2026-09-19～20 Supervisor 手动接管与恢复](2026-09-19_USER_SUPERVISOR_TAKEOVER.md)
 
 - [2026-09-18 Supervisor 接管](2026-09-18_USER_SUPERVISOR_TAKEOVER.md)
@@ -114,6 +116,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-20 配置版本后策略与Bundle依赖判断](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)：基线51f8da4e；推荐PM06 C17-F09纯组装，明确PM10完整策略来源及Node消费缺口，不把builder当PrepareDeployment。定向只读、非产品验收；实际阅读与Reference范围见评论。
 
 - [2026-09-19 Push 固定输入与 revision 依赖判断](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)：基线398d2c75，定向核实配置/身份/编译同源、revision、策略及Bundle边界；首片PM17 C10-F06固定整体输出，其后C01-F23→C10-F08。只读依赖判断，不是产品验收，实际阅读与Reference范围见评论。
 
