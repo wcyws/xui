@@ -81,6 +81,6 @@ PM09 N10-F04已由[#1359](https://github.com/wcyws/xui/pull/1359)合并`4ca131a0
 
 ## 协作与保全
 
-Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。前轮采集/列表回执见#1346；本轮N05-F07是主线必需provider且涉及共享合同，不可投递。#287无新accepted Reference ID；#288本片只交付流量DTO，尚无新的Dashboard/Nodes/Task已验收provider或PM09外层消费；#289无PM16资产brief，#292无formatter/version变化。PM短回执与公开返回已fresh核对。前轮A/B存储回执见[#1342最终包](https://github.com/wcyws/xui/issues/1342#issuecomment-5749081729)。前轮F08/F09回执见#1330/#1332/#1334。前轮F06/F23证据见#1325、#1327和#208。
+Zcode公开协议继续启用；Supervisor/PM在自然调度、等待和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮F04与F01均为主线必需collector，不能投递；#287无新增Reference manifest ID，#288未新增已验收Dashboard/Nodes/Task DTO或可选语料消费价值，#289无PM16资产brief，#292无formatter/version变化。PM短回执已核，公开返回在自然监控时fresh查询；本记录不代表实时后台通知。两片及全局收口以[#1356](https://github.com/wcyws/xui/issues/1356)和对应PM最终包为证据。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
