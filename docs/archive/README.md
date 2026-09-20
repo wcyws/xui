@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-20 节点遥测采集后的 Core 指标自动接管](2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)
+
 - [2026-09-20 累计贡献出口后的遥测消费自动接管](2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)
 
 - [2026-09-20 Supervisor 自动交接、默认方式纠正与策略存储/真实采集/贡献出口接续](2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)
@@ -118,6 +120,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-20 证书生产状态与遥测最小依赖](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)：基线a6134534；Meta Get/Set已有但无证书producer，唯一下一片PM12 N09-F05真实安装/记录，后继F07→PM09 N10-F05。固定acme.sh/lego证据与owner交接见评论；定向只读，非产品终验。
 
 - [2026-09-20 累计贡献出口与遥测边界](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)：基线b4fb84fb；定向只读，非产品终验。下一片N05-F07：PM10独占流量DTO，PM09消费同一结构并拥有外层快照；逐行持久写入时间、累计/cycle、空状态、解绑贡献及后继水位边界见评论。
 
