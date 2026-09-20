@@ -8279,7 +8279,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | (trafficcontract.TrafficContributionSnapshot, error)；一次调用原样返回 PM10 同一 DTO 和 exact error/cause，不复制结构或切片 |
 | Caller / actor | N10-F06 |
 | Calls | N05-F07 |
-| State / side effect | 后继尚未实现；只搬运 N05-F07 同一 DTO/error，不覆盖来源 node_id，不以 readiness 阈值拒收累计。保留正常 []/node:null、逐行持久写入时间和失败区别；不声明统一采样时间/freshness/完整采集。PM09 继续拥有外层 Snapshot/readiness/error-duration 与传输编排；不负责中心水位入账。 |
+| State / side effect | 已实现单次 N05-F07 委托，直接返回同一 DTO/error；不覆盖来源 node_id，不以 policy/readiness 阈值拒收旧累计或解绑 client。保留四 scope lifetime/cycle、正常 []/node:null、逐行持久写入时间和失败区别；不声明统一采样时间/freshness/完整采集。collector 不管理 DB；N10-F06 外层 Snapshot/readiness/error-duration、IPC/传输/production polling 与中心水位入账另行交付。 |
 | Result / debug | State DB |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
