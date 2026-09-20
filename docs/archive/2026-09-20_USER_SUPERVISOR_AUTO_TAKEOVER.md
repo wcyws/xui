@@ -46,3 +46,30 @@ c002 在前任最终核查时曾目录缺失、登记及锁仍在，缺失原因
 > 额外问一下当前项目总进度
 
 本次按既有统计基线加已合并新增Function去重估算，结果与方法见STATUS及#1336；没有重做全仓逐项终验，不把实现覆盖当作端到端完成率。
+
+## 默认自动方式下的后继接管
+
+以下保全本次收到的完整委派原文；旧SHA与具体目录仅为该次证据。
+
+```text
+<codex_delegation>
+  <source_thread_id>01a0bdd4-dfcc-7e60-b321-9a16216fa0c5</source_thread_id>
+  <input>你是XUI新正式Supervisor，用户最新明确裁决：“除非我说手动交接, 不然一律自动交接”。本次已授权自动继任并继续产品主线；该裁决覆盖旧包“不自动创建第三个Supervisor”、让用户指定/复制提示词的失效限制。不要为本次接管再次立即交接；以后确需交接时除非用户明确手动，一律自动创建并核实继任，不能只给提示词。
+
+从实际assigned cwd的docs/README.md完成唯一启动链，然后读取最新完整交接入口 /tmp/xui-supervisor-auto-handoff-1336.md。先fresh确认接管再自主继续，无需用户再次说开始。当前main最近d1aad9a8c28c8d2c14f477bcd9c0b6a86a478505，但历史SHA不能替代fetch/当前文档与事实。
+
+角色实核Astra/medium、完全访问/never，使用capi自己的HOME=/home/capi、CODEX_HOME=/home/capi/.codex和GitHub认证。新assigned目录就是正式工作目录，不要求回共享/work/xui修改。Supervisor只管理正式PM/Reviewer、全局文档与高层生命周期，不接管Worker、产品实现/独立验收/返修/产品PR合并。PM/Reviewer Astra/medium，Worker Luna/max；仅所属PM证实不可用才在同一Worker改Terra/max。各Role负责自有current/route/index与相关历史；创建下级写全启动链、allowlist、文档职责、必要历史、冲突上报与环境要求。主动监控上下文和职责漂移，不把局部结论当全局命令；普通技术读Reference实源码后自主择优。
+
+本轮F08 #1333、纯Bundle F09 #1335、全局#1331及最新规则#1337均合并；所有已派PM/Reviewer/Worker自然完成并归档，无待返回或需恢复角色。最新文档回执 https://github.com/wcyws/xui/issues/1336#issuecomment-5748792354 ，前轮产品终态 https://github.com/wcyws/xui/issues/1330#issuecomment-5748726024 。下一步沿Reviewer https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629 ，fresh排重与依赖后选择PM10独立A/B策略及资格来源的最小必要前置，不重复F08/F09或先开整条Push。
+
+用户还问了总进度，已回答实现覆盖约34%（539/1571点，198/534个Function=37.1%），明细 https://github.com/wcyws/xui/issues/1336#issuecomment-5748785902 。这是基线加17项已合并增量，不是端到端完成率；中心配置链具备，完整策略、Push/Apply/回报、贡献账本和相关UI仍未闭合。持久化下一轮新进度时延续口径，不重复计装配/同Function补强。
+
+严格保留c002原目录/锁、六refs/pm17-preserve、旧branch和stack证据；c002曾缺失后恢复，不能声称始终存在。禁止广泛prune和旧stack merge/rebase/删除。Zcode以current协议为准已启用，自然调度/收口核公开返回与Reserve，不专门找活。
+
+旧Supervisor 01a0bdd4-dfcc-7e60-b321-9a16216fa0c5（host remote-ssh-codex-managed:capi）只等待本次原生启动确认后自然结束，不再编辑仓库或调度。你fresh接管并确认旧任务latest turn已completed且无活动工作后归档它，不能在其等待你的启动确认时归档。新接管/归档事实由你在自身全局文档工作中持久化。</input>
+</codex_delegation>
+```
+
+Supervisor `01a0be06-8624-7822-9cdb-f0f3f0cc2cf8` 在 assigned `/home/capi/.codex/worktrees/e58f/xui` 完成唯一启动链；实际 turn 为 `gpt-6-astra/medium`、`danger-full-access/never`，capi 自有 HOME/CODEX_HOME，GitHub 为 wcyws。fetch 后 HEAD/main/origin/main 均为 `d1aad9a8c28c8d2c14f477bcd9c0b6a86a478505`，工作树干净。前任最新 turn `01a0be01-2454-7382-8d1a-1729907195aa` 自然 completed/error=null，末次工具已完成、无活动工作；本次接管确认后已原生归档，并从 archived 列表回核。未恢复已结束PM/Reviewer。
+
+c002目录/锁及tracked clean、六个preservation refs和旧stack证据包现存；本次未重做归档逐文件校验，也没有执行广泛prune。最新规则已生效，本次继续中心独立策略的最小前置，不因接管立即再次交接；协调与后续证据见[#1338](https://github.com/wcyws/xui/issues/1338)。读取范围限启动链、相关产品/架构、PM10与直接依赖、指定交接与Reviewer证据；不称为全仓审查或产品终验。
