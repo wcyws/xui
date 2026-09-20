@@ -147,11 +147,13 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-本轮 [C23-F03 typed B policy repository 前置](workers/c23-f03-client-policy-repository.md)，[#1343](https://github.com/wcyws/xui/issues/1343)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1342。PM `01a0be23-9e65-78b0-afe0-995f984fb4f2`，Astra/medium，assigned `/home/capi/.codex/worktrees/9927/xui`，capi 自有 HOME/CODEX_HOME/gh，danger-full-access/never；基线 `b8b500aed7ed57ad462738b11921677696e213fa`。唯一分支 `codex/pm10-c23-f03-client-policy-1343`；唯一 Worker `01a0be26-7832-7152-b604-c6d48029b848` 已实际启动，Luna/max、danger-full-access/never、assigned `/home/capi/.codex/worktrees/7d36/xui`，创建基线 `b8b500ae`，产品提交 `464ff1dd`、文档交付 `b2eccc2b`，已自然 completed/error=null、干净 detach，并由 PM 归档；[PR #1345](https://github.com/wcyws/xui/pull/1345)。PM 已从实际 turn_context 核对模型/权限/目录。
+当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`；Worker 待启动核验。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
 
-本片只保存全局 ClientID/QuotaBytes/Enabled/可空 ExpiresAt，真实 SQLite Put/Get 和 production migration 2011；不是完整 setter 或资格，不增加完整 Function 计数。reset 表示/执行、资格计算/同步与完整策略仍为后继依赖；0 只保存，不定义运行含义。详情与精确 allowlist 见任务文件，PM 唯一拥有 C23-F03 catalog 文档集成。
+本片消费完整 collection policy、真实 Xray boot/Stats 和既有 counters；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id 构造绑定，串行调用并保证 policy/maps 与运行 Core 匹配。查询前后 boot 一致；全部 baseline 预读后 canonical scope 顺序写、node 最后。provider/read 失败零写，中途 write 失败返回真实已提交五字段 report，保留 cause/前行提交，不做跨 scope 事务或重试。真实官方 Core/同次 compiler maps/两入口同用户/生产 SQLite 证明是验收必需。周期调用、生产装配、贡献出口/中心账本、资格、完整策略与 Push/Apply 不在本片。
 
-[PM 独立验收](https://github.com/wcyws/xui/pull/1345#issuecomment-5749019487)在固定产品 head `464ff1ddd92552f6ce005ce0077e7554b4c56012` 独立核验六个产品路径并运行两项 SQLite repository 用例及八项 app migration 用例（另含两子例），均 PASS。2010→2011 仅新增一项，重开零新增；UTC 纳秒到期与 NULL、显式 0/Enabled、替换隔离、非空 Client/Binding/Draft/Node/A 原值不变以及错误保因均有证据。旧 Node A 实现、2010 定义和 production 注册未改；没有全仓测试或全 lint。
+已交付 [C23-F03 typed B policy repository 前置](workers/c23-f03-client-policy-repository.md)：[#1343](https://github.com/wcyws/xui/issues/1343) CLOSED、[PR #1345](https://github.com/wcyws/xui/pull/1345) MERGED，final head `67a20f44454a0561cf49d0dfc61e1c647bc184ea`，merge `427a893d2a173b1a0d7b85c602446a920381e6eb`。旧 PM/Worker 已自然完成归档，目录与唯一分支回收，不恢复。
+
+`storetraffic.NewRepository(db).PutClientPolicy(ctx, policy)` / `GetClientPolicy(ctx, clientID)` 返回 `(traffic.GlobalClientPolicy,error)`，保存全局 ClientID/QuotaBytes/Enabled/可空 ExpiresAt；missing 为 NotFound/sql.ErrNoRows，无默认创建。production migration 2011 已交付。[独立验收](https://github.com/wcyws/xui/pull/1345#issuecomment-5749019487)固定产品 head `464ff1ddd92552f6ce005ce0077e7554b4c56012` 的两项 SQLite repository、八项 app migration（另含两子例）PASS：2010→2011只新增一项，reopen零新增，UTC纳秒/NULL、显式0/Enabled、替换隔离和原有身份/Binding/Draft/Node/A不变及cause。完整 setter/reset/资格不是该持久前置，不增加完整 Function 数；[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749064953)。
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
@@ -163,6 +165,7 @@ Zcode: none（本片是中心主线必需 provider/schema；#287 没有新增已
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n05-f01-collect-traffic-once](workers/n05-f01-collect-traffic-once.md)
 - [c23-f03-client-policy-repository](workers/c23-f03-client-policy-repository.md)
 - [c23-f01-node-quota-repository](workers/c23-f01-node-quota-repository.md)
 
