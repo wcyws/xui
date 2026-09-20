@@ -4,9 +4,9 @@
 
 ## 当前接管
 
-2026-09-19 用户手动指定新 Supervisor，本轮协调 [#1325](https://github.com/wcyws/xui/issues/1325)。按唯一入口完成用户要求、索引、Supervisor 路由/current、DELIVERY/GITHUB、产品/架构及 Zcode 协议阅读；fresh 核验 main=origin/main=`398d2c753fa4eb53179b84994dcfb0efdffcad2c`、tracked clean，当前任务 Astra/medium、capi 自有 HOME/CODEX_HOME/GitHub 认证、完全访问/never。
+2026-09-20 用户要求“自动交接吧”，新 Supervisor 在实际 assigned cwd 接管，协调 [#1330](https://github.com/wcyws/xui/issues/1330)。完成唯一启动链及相关产品/架构阅读；fresh核验实际Astra/medium、完全访问/never、自有环境和GitHub认证，HEAD=main=origin/main=`ee08b0f3b6c9a2a16cd3f5f57fc708de4367a7cf`、工作树干净。
 
-前任 `01a0b50a-8fc3-7f60-9b23-189c4457394f` 最新 turn completed/error=null、最终回执存在，无待返回 PM；接管确认后已归档。#1318/#1320/#1322/#1324 与对应 Issue 的合并/关闭状态已重新核验，已有校验生产接线也已定向确认；未重跑产品终验，不宣称全文审查所有领域。
+前任 `01a0b89e-64fe-78e1-a817-40c7f723a84b` 最新turn自然completed/error=null且无活动工作，接管确认后已归档；#1326/#1328/#1329合并和#1325关闭状态已核验。旧包手动接续要求被本次自动授权替代，不创建第三个Supervisor；[完整原文与接管边界](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。没有重跑产品终验或宣称全仓全文审查。
 
 ## 当前产品推进
 
@@ -16,7 +16,7 @@
 
 PM17 C01-F23 已沿原任务恢复并交付：[#1329](https://github.com/wcyws/xui/pull/1329) 合并 `2c6d6718`，#208 CLOSED。新增 typed NodeRevision 与真实SQLite append-only CreateRevision，保存显式revision_id和完整Frozen，不重读/编译/推进applied，重复ID不覆盖。migration2009由既有app动态组合；获批的单一app测试文件只同步版本期望。[26项独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239)与[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748498792)已核验，四处产品树与固定验收9146737b一致。PM/Worker均自然completed/error=null并归档，7474/297c干净目录与新任务分支已回收。旧#209按[继承记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并；原head/branch、六refs/旧stack保留，后四级不自动接管。
 
-本 Supervisor 已停止新增调度，当前已派PM全部返回最终包，无待返回任务。本轮Reviewer/PM/Worker均已归档，全局文档沿[#1326](https://github.com/wcyws/xui/pull/1326)交付，终态与手动接续以[#1325](https://github.com/wcyws/xui/issues/1325)最终回执为准，不自动创建继任；这不是新的永久停止产品要求。明确下一最小候选为PM17 C10-F08，消费已交付的完整Frozen并生成ID、调用F23；先fresh核验，不重复F06/F23。GetRevision及PM10策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继。
+当前按fresh排重与直接依赖核对接续PM17 C10-F08：消费已交付的完整Frozen，生成revision ID并调用F23。新正式PM17 `01a0bdd6-e400-72c1-952c-4e5ebf410f2b` 已实际启动，Astra/medium、完全访问/never已核；具体生命周期由#1330记录，不恢复F06/F23或其他完成角色。当前源码仍只有repository CreateRevision，服务尚未交付；GetRevision、PM10策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继。
 
 ## 2026-09-14 文档修复结果
 
@@ -66,4 +66,4 @@ PM17 C01-F23 已沿原任务恢复并交付：[#1329](https://github.com/wcyws/x
 
 Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮F06/F23复用既有Reference，未新增Reference ID；必需provider/事务/schema/migration不投递，UI/export Reserve未触发。具体回执见#1325、#1327和#208。
 
-本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
+本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。

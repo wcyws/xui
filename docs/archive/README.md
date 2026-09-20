@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-20 Supervisor 自动交接](2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)
+
 - [2026-09-19～20 Supervisor 手动接管与恢复](2026-09-19_USER_SUPERVISOR_TAKEOVER.md)
 
 - [2026-09-18 Supervisor 接管](2026-09-18_USER_SUPERVISOR_TAKEOVER.md)

@@ -4,13 +4,11 @@
 
 ## 当前接管
 
-2026-09-19 用户手动指定新 Supervisor；本轮协调 [#1325](https://github.com/wcyws/xui/issues/1325)。已完成唯一启动链和相关产品/架构阅读，fresh 核验接管基线 main=origin/main=`398d2c75`、tracked clean、capi 自有环境、Astra/medium、完全访问/never。前任最新 turn 正常完成且无待返回 PM，接管确认后已归档；保全资源继续保留。
+2026-09-20 用户要求“自动交接吧”，本轮协调 [#1330](https://github.com/wcyws/xui/issues/1330)。新 Supervisor 在实际 assigned cwd 完成唯一启动链与fresh核验：Astra/medium、完全访问/never、自有环境及GitHub认证；接管基线HEAD=main=origin/main=`ee08b0f3`、工作树干净。前任最新turn自然completed/error=null且无活动工作，接管确认后已归档；[原文及事实](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md)。旧手动接续/停止调度状态已被本次授权替代，不自动创建第三个Supervisor。
 
-上轮 #1317/#1318、PM17 校验服务 #1320、HTTP #1322 与 PM00 生产装配 #1324 均已合并收口，校验完整证据和边界见 STATUS。旧暂停只约束前任，本轮继续产品主线；不重复 GET/PATCH/validate/compile，不恢复已交付角色，不自动创建另一 Supervisor。
+F06/#1328、F23/#1329与全局#1326均已合并，原角色已收口，不恢复。fresh排重确认C10-F08尚未实现且无同项Issue/PR/活动角色；其FrozenCompilation与typed append-only provider已具备，正式PM17接续该最小服务，任务启动及生命周期见#1330。只生成ID并保存同次整体，不扩展到GetRevision、完整Push或节点applied。
 
-[Reviewer 依赖结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)已收口。C10-F06/#1328同次整体返回与C01-F23/#1329不可变版本持久化均已合并，分别17项/26项PM独立验收通过且merge产品树一致。9月20日用户“继续”恢复的是原F23 PM，未创建替代角色。旧#209保全关闭，原branch/ref/后续stack保持；F06摘要的F23/F08阶段歧义由全局#1326同步。下一候选仅C10-F08，不重复已有功能或先开完整Push。
-
-本 Supervisor因上下文累积已停止新增调度；当前PM已返回最终包并自然完成归档，干净目录已回收，无待返回任务。全局文档沿[#1326](https://github.com/wcyws/xui/pull/1326)交付并提供手动接续材料，终态见[#1325](https://github.com/wcyws/xui/issues/1325)，不自动创建继任；下一轮fresh恢复产品主线，不沿用此轮停止要求。
+c002曾在前任最终核验时发现目录缺失，已从校验归档恢复；本轮目录/锁/HEAD及tracked clean已核对。六个preservation refs、旧分支与stack证据包继续保留，禁止广泛prune；不声称目录始终存在。
 
 ## 已交付文档结果
 
