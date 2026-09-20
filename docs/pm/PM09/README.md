@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md) / [#1381](https://github.com/wcyws/xui/issues/1381)，协调 #1377。PM `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 在 assigned50c4，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。基线 `40f41f8b`，唯一分支 `codex/pm09-n10-f07-get-node-snapshot`；合同已冻结，唯一正式 Worker 启动待核验。PM 管理独立验收、原任务返修、merge 及完整收口，不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md) / [#1381](https://github.com/wcyws/xui/issues/1381)，协调 #1377。PM `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 在 assigned50c4，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。基线 `40f41f8b`，唯一分支 `codex/pm09-n10-f07-get-node-snapshot`；合同已冻结，唯一正式 Worker `01a0bf4a-3b23-7480-9acb-de88561bcd95` 在 assigned `/home/capi/.codex/worktrees/a2f0/xui`，原生启动及 rollout 已核实际 Luna/max、danger-full-access/never，源基线 `40f41f8b`、冻结 setup `4766cc94`；[PR #1382](https://github.com/wcyws/xui/pull/1382) 实现中。PM 管理独立验收、原任务返修、merge 及完整收口，不派下一 Function。
 
 [N10-F06](workers/n10-f06-build-node-snapshot.md) 已沿 #1379/#1380 交付，merge `40f41f8b930767d8c961f61125aa96c0c6c1886d`；[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)证明真实五来源与原 DTO/error，3 PASS、0 SKIP。原 PM/Worker 已自然完成归档、4116/9b10 与唯一分支已回收，详见 [最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)，不得恢复重做。
 
