@@ -14,9 +14,9 @@
 
 本轮按[Reviewer 依赖结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)交付 PM17 C10-F06：[#1328](https://github.com/wcyws/xui/pull/1328) 合并 `8378ac5c`，#1327 CLOSED。CompileFrozen 一次返回同次 Draft、Bindings/Clients 与 Compiled，现有 CompilePreview/HTTP 不变；纯读、失败零整体、原cause保留。[17项独立验收](https://github.com/wcyws/xui/pull/1328#issuecomment-5740359557)及[完整回执](https://github.com/wcyws/xui/issues/1253#issuecomment-5740376958)已核对，验收与merge产品树均 `34050542077524ff71963bf38b287af286fe5058`。PM/Worker已自然完成归档，干净目录与唯一任务分支已回收。Worker多跑一次全仓测试的范围偏差已由PM纠正并入task，不扩张本轮验收。
 
-PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 已按2026-09-20用户“继续”恢复同一 C01-F23 任务，assigned7474，Astra/medium/完全访问/never；不是新建替代PM。[Issue #208](https://github.com/wcyws/xui/issues/208)已重冻，[替代PR #1329](https://github.com/wcyws/xui/pull/1329)进行中。旧#209已按[继承与保全记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并，原head/branch、六refs及旧stack保持。本项仅保存caller提供的revision_id与固定整体，ID生成仍留C10-F08；不实现策略、Bundle或Push。Reviewer其余跨PM建议由后继owner在相关实现时处理。
+PM17 C01-F23 已沿原任务恢复并交付：[#1329](https://github.com/wcyws/xui/pull/1329) 合并 `2c6d6718`，#208 CLOSED。新增 typed NodeRevision 与真实SQLite append-only CreateRevision，保存显式revision_id和完整Frozen，不重读/编译/推进applied，重复ID不覆盖。migration2009由既有app动态组合；获批的单一app测试文件只同步版本期望。[26项独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239)与[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748498792)已核验，四处产品树与固定验收9146737b一致。PM/Worker均自然completed/error=null并归档，7474/297c干净目录与新任务分支已回收。旧#209按[继承记录](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)关闭未合并；原head/branch、六refs/旧stack保留，后四级不自动接管。
 
-本 Supervisor 因跨日上下文和多轮 Role 协调开始增加范围混淆风险，已停止新增调度；当前 PM17 C01-F23 继续自然完成本项。收到最终包后再核验、收口全局文档并提供手动接续材料，不中断PM、不自动创建继任；后继恢复时不把此轮收尾当永久停止要求。
+本 Supervisor 已停止新增调度，当前已派PM全部返回最终包，无待返回任务。本轮Reviewer/PM/Worker均已归档，全局文档沿[#1326](https://github.com/wcyws/xui/pull/1326)交付，终态与手动接续以[#1325](https://github.com/wcyws/xui/issues/1325)最终回执为准，不自动创建继任；这不是新的永久停止产品要求。明确下一最小候选为PM17 C10-F08，消费已交付的完整Frozen并生成ID、调用F23；先fresh核验，不重复F06/F23。GetRevision及PM10策略、PM06 Bundle、PM07 Push、节点Apply/真实回报仍为独立后继。
 
 ## 2026-09-14 文档修复结果
 
@@ -44,6 +44,7 @@ PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 已按2026-09-20用户“继续”�
 | 中心读取/保存/编译HTTP | GET、PATCH、compile均接真实Controller/Services/router；分别[#1294/#1296](https://github.com/wcyws/xui/pull/1296)、[#1278/#1280](https://github.com/wcyws/xui/pull/1280)、[#1284/#1286](https://github.com/wcyws/xui/pull/1286)。GET缺行可初始化，F08失败仍保留该初始化；不承诺跨读取快照。保存不推进节点已应用状态，编译不保存Draft |
 | 已保存配置校验HTTP | C10-F05/[#1320](https://github.com/wcyws/xui/pull/1320) 经 C02-F19/[#1322](https://github.com/wcyws/xui/pull/1322)、生产装配 [#1324](https://github.com/wcyws/xui/pull/1324) 接通 POST `/api/v1/nodes/{id}/draft/validate`：同次真实 Draft/PM04读取、身份投影与 BuildNodeIR；保留成功warning，配置无效仍以200返回 valid:false/findings，零report运行失败走common错误。只读、不初始化/保存/编译，缺Draft返回404且不插入；Push消费仍待后继；[服务验收](https://github.com/wcyws/xui/pull/1320#issuecomment-5732506449) |
 | 同次配置与编译整体 | C10-F06 [#1328](https://github.com/wcyws/xui/pull/1328) 新增 CompileFrozen，保留一次读取的完整源Draft、Bindings/Clients与同次Compiled，原预览HTTP不暴露完整身份；尚非不可变存储或Push，见[PM17](../pm/PM17/README.md) |
+| 不可变配置版本持久化 | C01-F23 [#1329](https://github.com/wcyws/xui/pull/1329) 保存显式ID及完整Frozen，migration2009与重复ID不覆盖已验证；repository不生成ID、不代表节点已应用，C10-F08调用仍未实现；见[PM17](../pm/PM17/README.md) |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
@@ -54,7 +55,7 @@ PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 已按2026-09-20用户“继续”�
 
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
-3. PM07/08固定revision与Bundle、节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
+3. PM17 C10-F08生成ID并调用已交付F23、PM07 Bundle/Push编排、PM08节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
 4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。计数与policy存储已有，不能写成持久层整体缺失。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
@@ -63,6 +64,6 @@ PM17 `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3` 已按2026-09-20用户“继续”�
 
 ## 协作与保全
 
-Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮 Draft 校验复用既有 Reference，未触发 #287；UI/export 场景 Reserve 与本项无关，具体回执见 #1317/#1319。
+Zcode公开协议继续启用；Supervisor/PM在自然调度和收口按[协议](ZCODE_COLLABORATION.md)查询返回及Reserve触发，不因队列空制造工作。#291/#1265已验收并合入mirror，不重接。本轮F06/F23复用既有Reference，未新增Reference ID；必需provider/事务/schema/migration不投递，UI/export Reserve未触发。具体回执见#1325、#1327和#208。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
