@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md) / [#1379](https://github.com/wcyws/xui/issues/1379)，协调 #1377。PM `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 在 assigned4116，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。fresh 基线 `f028dc41`；唯一分支 `codex/pm09-n10-f06-build-node-snapshot`。最小 Go 合同已冻结；正式 Worker 等待原生创建及实际启动验收。PM 负责独立验收、原 PR 返修/合并与生命周期收口，不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md) / [#1379](https://github.com/wcyws/xui/issues/1379)，协调 #1377。PM `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 在 assigned4116，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。fresh 基线 `f028dc41`；唯一分支 `codex/pm09-n10-f06-build-node-snapshot`。最小 Go 合同已冻结；唯一原生正式 Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` 已实际启动于 assigned9b10，rollout 独立核实 Luna/max、danger-full-access/never，capi 自有 HOME/CODEX_HOME/gh。Worker 从 clean f028dc41 detached 到 setup `76151dfb` 实现。PM 负责独立验收、原 PR 返修/合并与生命周期收口，不派下一 Function。
 
 [N10-F05](workers/n10-f05-collect-certificate-snapshot.md) 已沿 #1375/#1376 交付并自然收口，merge `db93e933b31cc0e8f582ea2a681167469f3a174a`；原 Worker/PM 均已自然完成归档，最终 Git/回收证据见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)。同 DTO/error、真实安装→F07→collector 和限制见 task。
 [N10-F02](workers/n10-f02-collect-xray-metrics.md) 已沿 #1365/#1366 交付并自然收口，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)保留固定树与生命周期；实际 Core/proc 及 systemd/IPv6 验证限制仍见本页末和 task。
