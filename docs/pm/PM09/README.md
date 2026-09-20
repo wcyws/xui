@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。合同已冻结，唯一正式 Worker 启动待核验，PM 独占 catalog 集成；不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。合同已冻结，[PR #1386](https://github.com/wcyws/xui/pull/1386) 在途；唯一正式 Worker `01a0bf7e-27fd-7b52-ab64-8781cb3646ef` 已实际启动，assigned 41c5、rollout 核 Luna/max、danger-full-access/never，setup `45447a84`。PM 独占 catalog 集成，待固定 head 独立验收；不派下一 Function。
 
 [N10-F07](workers/n10-f07-get-node-snapshot.md) 已沿 #1381/#1382 交付，merge `551861995ac6c567de2a8295e76992124452b1ef`；[独立验收](https://github.com/wcyws/xui/pull/1382#issuecomment-5750760469)证明真实五源服务，2 PASS、0 SKIP。原 PM/Worker 自然完成归档、50c4/a2f0 与唯一分支已回收；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750773385)保留 fixed/final/merge、额度恢复及自然生命周期，不恢复旧 Role。
 
