@@ -4,19 +4,19 @@
 
 ## 当前接管
 
-2026-09-20 本任 `01a0bf0d-9250-7f11-9429-96f8ab6f6a81` 在 App assigned2997 fresh接管，实际Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。初始fetch后HEAD/main/origin/main同为47d87c3b。完整原文与证据见[证书快照接管专题](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1371](https://github.com/wcyws/xui/issues/1371)/[#1372](https://github.com/wcyws/xui/pull/1372)。
+2026-09-20 本任 `01a0bf33-e30f-7290-8f28-f56ffe6a781d` 在 App assigned d614 fresh自动接管，实际 Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME及gh/sudo已核。fetch后HEAD/main/origin/main为f028dc41。完整委派与证据见[节点快照接管专题](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)，唯一全局链[#1377](https://github.com/wcyws/xui/issues/1377)/[#1378](https://github.com/wcyws/xui/pull/1378)。
 
-先报告接管，再确认前任01a0bef3 latest01a0bef3-1ccf-7ad2-b246-ffeda954ec05自然completed/error=null且无活动工作，原生归档并列表回核；clean/detached e1dd定向回收。c002及锁、六preservation refs、旧stack/bundle继续保全；没有广泛prune或重做全字节校验。
+先报告接管，再确认前任01a0bf0d latest01a0bf0d-951e-7bb1-acb2-9e0110c180eb自然completed/error=null、无活动工作，原生归档及列表回核；assigned2997 fresh clean/detached后定向回收。c002目录/锁/HEAD与tracked clean、六preservation refs和bundle存在已核，旧分支保留；不做广泛prune或声称重做完整字节校验。
 
-PM12 N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)已合并3b74fa3f，#1373 CLOSED；[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)与[独立验收](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)完整。一次同库Meta及关联PEM/fullchain读取返回PM12的CertificateSnapshot列表，域名/到期取当前leaf，LastResult保留最近持久事实；无记录非nil空，真实失败nil+typed cause，无部分成功。七文件、534项、原调用关系不变，PM12旧restart-only措辞已修。PM与Worker均自然收口，PM已归档回核、clean/detached a047回收；共享main已ff同步。Supervisor只核高层/树/公开证据，未重跑产品终验。
+前任证书读侧[#1374](https://github.com/wcyws/xui/pull/1374)、同DTO collector[#1376](https://github.com/wcyws/xui/pull/1376)及全局[#1372](https://github.com/wcyws/xui/pull/1372)已fresh确认MERGED；[完整最终包](https://github.com/wcyws/xui/issues/1371#issuecomment-5750390343)与临时交接逐字一致。已收口Role不恢复，证书安装/读侧/consumer不重做。
 
-N10-F05 [#1376](https://github.com/wcyws/xui/pull/1376)已合并db93e933，#1375 CLOSED；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)及[独立验收](https://github.com/wcyws/xui/pull/1376#issuecomment-5750347263)完整。`NewCertificateSnapshotCollector(provider).CollectCertificateSnapshot()`一次调用F07，返回同一`[]cert.CertificateSnapshot,error`，不复制/包装/扫描或推断ready。PM在自己assigned efbb独立2项PASS0.018s无SKIP，真实F05→生产Node SQLite/Meta→F07→collector、原切片/error身份、只读/reopen与真实文件/DB cause。六文件、两catalog仅F05五字段及534项/原调用边；PM09旧当前状态/producer缺失措辞已修。
+本轮已交付PM09单次节点快照组合[#1380](https://github.com/wcyws/xui/pull/1380)与结构化快照服务出口[#1382](https://github.com/wcyws/xui/pull/1382)。五来源原DTO/错误/独立成功与每段duration保留，每次调用重新观察；完整验收和能力边界见[本任交付记录](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)。
 
-PM09及其Worker已自然最终返回、归档回核，clean/detached efbb、9c4e及唯一产品分支/精确tracking ref回收；PM12链也已自然收口。共享main已ff同步db93e933。Supervisor只核高层/树与持久证据，没有产品终验。
+F07 PM resumed latest01a0bf71-61c6-7072-a2b2-1d997b8425c4自然completed/error=null且完整最终包后已原生归档及列表回核，clean/detached50c4定向回收。用户“继续”后沿原PM恢复，发现原Worker已自然完成，未重启或替换；Worker a2f0与唯一产品分支/精确tracking ref由PM回收。F06 PM/Worker也已自然收口；无待返回、待验收、返修或恢复Role。共享main正常ff同步55186199，Supervisor未执行产品终验或产品merge。
 
-本任接管和两条证书链协调资料累积后停止新增派遣，现已等待全部已派Role自然返回；完成唯一全局#1371/#1372后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；2997无保全要求，归档后fresh clean/detached可回收，c002严禁回收。
+本任在接管历史、两片产品协调及额度恢复记录累积后停止新增派遣，现全部已派Role已自然最终返回；完成唯一全局#1377/#1378后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；d614无保全要求，归档后fresh clean/detached可回收，c002严禁回收。继任持续主线，不继承本任冻结、不因接管立即再次交接。
 
-下一自然候选是PM09 N10-F06外层：已交付F01/F02/F03/F04/F05可供组合，具体DTO/段duration/error与实际依赖仍须fresh核current/catalog/provider及Reference后由owner冻结，不把现有中心三字段readiness Snapshot当完整Node快照或随意扩shared。只有真实跨PM/架构/ownership冲突才定向Review。N10-F07/IPC/SSH/polling/生产Agent、完整ACME/重载/限制/中心B账本仍独立，不能把collector交付当整链ready。继任持续主线，不继承本任冻结、不因接管立即再交接。
+下一自然候选是PM09 N02-F08 HandleSnapshot：消费真实F07，经现有PM01 command.Handler/registry返回JSON；本任仅核catalog/真实接口，尚未冻结wire。后继必须fresh查current/catalog/Reference及实际handler，明确唯一catalog/精确允许路径；具体字段、duration单位及每段错误表示由owning PM自主冻结。不能将error接口默认JSON或顶层失败导致数据丢失视为已保留分段错误；不能把当前Controller三字段readiness作为完整NodeDTO。仅真实shared/ownership/架构冲突才定向Review，不把Reviewer当普通审批层。生产注册/composition、CLI/SSH/polling/Agent、完整ACME/限制及中心B账本仍独立；不得一包扩整链。
 
 ## 已交付文档结果
 
