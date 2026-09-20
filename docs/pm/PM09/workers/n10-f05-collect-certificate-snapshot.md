@@ -45,5 +45,23 @@ One branch codex/pm09-n10-f05-certificate-snapshot and one PR linked to #1375/#8
 
 ### PR and limits
 
-- Original implementation [PR #1376](https://github.com/wcyws/xui/pull/1376) is open from `codex/pm09-n10-f05-certificate-snapshot` with `Closes #1375` and `Refs #805`; implementation commit is `4aba2b8cc59cebc1094445626c5879910483dfbe` and the task-evidence update is on the same PR branch. Repair, if needed, remains on this branch and PR only. Fixed-point review from `3e8d758ba88d612fb5497f23f77e55c942fc112b` found no Standards violation, no missing/incorrect Spec behavior, and no scope creep. No catalog/PM README/shared dependency/migration/IPC/SSH/composition files were changed.
+- Original implementation [PR #1376](https://github.com/wcyws/xui/pull/1376) uses `codex/pm09-n10-f05-certificate-snapshot` with `Closes #1375` and `Refs #805`; implementation commit is `4aba2b8cc59cebc1094445626c5879910483dfbe` and the task-evidence update is on the same PR branch. Repair, if needed, remains on this branch and PR only. Fixed-point review from `3e8d758ba88d612fb5497f23f77e55c942fc112b` found no Standards violation, no missing/incorrect Spec behavior, and no scope creep. Worker did not change catalog/PM README/shared dependencies/migrations/IPC/SSH/composition. PM documentation integration is recorded below.
 - This proves the local PM09 collector can call the real PM12 F07 provider and preserve its DTO/error. It does not claim F06, transport, Agent production assembly, polling, complete ACME issuance/renewal, Core-loaded state, readiness, or end-to-end Node snapshot completion. No authorized incomplete debt.
+
+## PM independent acceptance and lifecycle
+
+[Public independent acceptance](https://github.com/wcyws/xui/pull/1376#issuecomment-5750347263) accepts exact implementation `4aba2b8cc59cebc1094445626c5879910483dfbe`; Worker final `442a8f42c2a866d8da9d5d5dc9c6ed41b3f5ae38` changes only task evidence. Both metrics trees are `fde95b6a8a7667bde6fddd2f02b6a5ccaeb6cf69`.
+
+PM independently read the new production/test files, provider/producer/DTO and existing collector calls, then ran in assigned efbb:
+
+```sh
+/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=30s -v ./internal/node/metrics -run '^TestCertificateSnapshotCollector'
+```
+
+Two tests PASS 0.018s, no SKIP; real installation/SQLite/F07/collector data flow and original typed file/SQLite causes meet the frozen contract. No required product repair. gofmt/diff checks pass. This consumer proof does not repeat the producer matrix or assert unimplemented outer integration.
+
+PM integrated README/current/route links plus only N10-F05 name/input/output/state/error fields in FUNCTION_CONTRACTS and active_function_ownership. 534 rows, other fields/Functions and existing calls/callers remain unchanged. Final union allowlist: two metrics files, PM09 README/task, two catalogs. The old F02-current and missing-certificate-producer statements are corrected while all effective F01/F02/F03/F04 capabilities and limitations, F06/transport/Agent gaps, center B watermark and cumulative boundaries remain. No new history file was needed. Cross-owner STATUS refresh was handed to Supervisor #1371/#1372.
+
+Worker latest turn `01a0bf24-91c2-7561-ac36-bdcacaf119a6` naturally completed/error=null with final package; clean/detached at final, archived through App with archived-list readback. No active Worker or pending repair. PM owns original PR merge and exact branch/worktree cleanup; final GitHub/merge/tree and cleanup facts live in [tracking #805](https://github.com/wcyws/xui/issues/805). PM lifecycle belongs to Supervisor.
+
+Zcode: none (#287 no new accepted manifest ID; #288 this is not a newly accepted Dashboard/Nodes/Task DTO independent corpus; #289 no PM16 brief; #292 no formatter/version; required mainline collector ineligible). Relevant Reserve conditions were fresh-read at intake and closeout; no manufactured work. All designated preservation resources remain unchanged. Authorized incomplete debt: none.
