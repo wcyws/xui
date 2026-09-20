@@ -103,3 +103,11 @@ Zcode 协议已完整读取，公开返回自然查询无待验收项；#287 没
 正式 PM `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 App assigned 39f5 启动，latest turn `01a0beca-c1c1-7582-88b2-a1db4c9dc0b1` inProgress/error=null；rollout 实核 Astra/medium、danger-full-access/never。任务限 N10-F02，PM 自主冻结本机来源与最小验证，负责 Worker 及产品生命周期。两 catalog 本片三字段由 PM09 唯一集成，不改 owner/Calls/ID/points。Supervisor 六份全局文档与产品路径分离。
 
 Reserve #289 未出现 PM16 资产 brief，#292 未出现 formatter/version 变化；与已核 #287/#288 一起，当前无新增自然触发，主线必需 provider 不投递。
+
+PM 接管回执已核 capi 自有环境/认证/sudo。初步来源为 N04-F05 基础状态、活进程 `/proc/PID/exe` 版本、PID 所属 TCP LISTEN/UDP bound socket、systemd NRestarts；后者明确仅自动重启计数及 reset 语义，不宣称历史总重启。当前容器 PID1=supervisord，PM 将区分真实官方 Xray/proc/socket 证据、systemd 接口模拟及生产无 systemd 错误，最终范围由公开验收证明。PM08 README 仍有旧 #1303 当前状态，已作为真正 owner 后继 intake 线索登记，不在本片越权修改或恢复旧任务。
+
+本任全局文档已提交 `3145d7c45740a424d8fe95bfc3b9a3c25ea3d163`，唯一 [PR #1364](https://github.com/wcyws/xui/pull/1364)；六文件 allowlist、177 相对链接/锚点、完整原始委派逐字保全和 diff 检查通过。待 PM 收口继续同步最终事实。
+
+N10-F02 唯一任务 [#1365](https://github.com/wcyws/xui/issues/1365) 已建立。PM 源码调查发现 gopsutil 进程连接查询可能掩盖 fd 读取错误，选择最小必要 proc 观察以保留失败；具体方案和验证由 PM task 持久化，本任不逐行终验。
+
+Supervisor 后继依赖定向读取 PM12 README、N09-F01～F07 合同和实际 `internal/node/cert`/state 路径。当前仅有 renewal restart 适配 leaf；没有现成证书状态出口或完整签发/状态来源。这是后继选择线索，不冻结新的证书合同，也不据此把 F06 假实现为完整。

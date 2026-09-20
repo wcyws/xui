@@ -8,7 +8,7 @@
 
 前任 `01a0be9b-a87d-7153-b70f-8f900d38a89d` latest turn 自然 completed/error=null、最终包确认继任实际启动；接管报告后已原生归档回核，无活动工作，fresh clean/detached 800f 定向回收。c002/锁、六 preservation refs、旧 stack 分支与 bundle 严格保全。[完整原文与事实](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)。前轮全局 #1358 MERGED/#1356 CLOSED；Dependabot #1362 有 Open PR，保留。
 
-N10-F01/F03/F04 已交付，PM09 N10-F02 本机 Core 指标正式任务 `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 assigned 39f5 实际启动（Astra/medium、完全访问/never）。N04-F05 仅有 PID/RSS/start/exit，版本、重启计数及监听来源由 PM 按真实 Reference 自主冻结；跨 owner/shared contract 变化才上报。N09-F07 仍无实际证书出口，完整 F06/IPC/SSH/polling/Agent 和中心账本不因此闭合。Supervisor 保持高层协调与全局文档职责，不实现、终验、返修或合并产品。
+N10-F01/F03/F04 已交付，PM09 [N10-F02 本机 Core 指标 #1365](https://github.com/wcyws/xui/issues/1365) 正式任务 `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 assigned 39f5 实际启动（Astra/medium、完全访问/never）。N04-F05 仅有 PID/RSS/start/exit，版本、重启计数及监听来源由 PM 按真实 Reference 自主冻结；跨 owner/shared contract 变化才上报。N09-F07 仍无实际证书出口，完整 F06/IPC/SSH/polling/Agent 和中心账本不因此闭合。Supervisor 保持高层协调与全局文档职责，不实现、终验、返修或合并产品。
 
 继承实现覆盖555/1571点（35.3%）、203/534项（38.0%），不是端到端完成率。PM10独占共享累计贡献和中心B账本，PM09只观察/搬运；逐行时间、空状态、旧累计与水位边界见STATUS。Zcode按已启用协议自然查询与返回短回执，本片主线必需provider不可投递，不专门找活。
 
