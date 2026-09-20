@@ -14,6 +14,12 @@ const (
 	// NodeQuotaPoliciesMigrationName is the stable migration name paired with
 	// the version in schema_migrations.
 	NodeQuotaPoliciesMigrationName = "create_node_quota_policies"
+	// ClientQuotaPoliciesMigrationVersion is the stable Controller migration ID
+	// for the independent global Client B policy table.
+	ClientQuotaPoliciesMigrationVersion = 2011
+	// ClientQuotaPoliciesMigrationName is the stable migration name paired with
+	// the version in schema_migrations.
+	ClientQuotaPoliciesMigrationName = "create_client_quota_policies"
 )
 
 // CreateNodeQuotaPoliciesSQL is intentionally a plain CREATE TABLE statement.
@@ -26,6 +32,16 @@ CREATE TABLE node_quota_policies (
     mode       TEXT NOT NULL CHECK (mode IN ('max_in_out', 'sum_in_out', 'outbound_only'))
 )`
 
+// CreateClientQuotaPoliciesSQL is intentionally a plain CREATE TABLE
+// statement. PM00's migration runner owns metadata and atomic execution.
+const CreateClientQuotaPoliciesSQL = `
+CREATE TABLE client_quota_policies (
+    client_id   TEXT NOT NULL PRIMARY KEY CHECK (client_id <> ''),
+    quota_bytes INTEGER NOT NULL CHECK (quota_bytes >= 0),
+    enabled     INTEGER NOT NULL CHECK (enabled IN (0, 1)),
+    expires_at  TEXT
+)`
+
 // Definitions returns the traffic domain migrations for the Controller
 // composition root. It owns no database lifecycle.
 func Definitions() []storecore.Migration {
@@ -35,6 +51,14 @@ func Definitions() []storecore.Migration {
 			Name:    NodeQuotaPoliciesMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateNodeQuotaPoliciesSQL)
+				return err
+			},
+		},
+		{
+			Version: ClientQuotaPoliciesMigrationVersion,
+			Name:    ClientQuotaPoliciesMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateClientQuotaPoliciesSQL)
 				return err
 			},
 		},

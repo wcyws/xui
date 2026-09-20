@@ -36,10 +36,13 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 		t.Fatalf("RunControllerMigrations() upgrade error = %v", err)
 	}
 	if !reflect.DeepEqual(first, storecore.MigrationReport{
-		Applied:        []storecore.AppliedMigration{{Version: 2010, Name: "create_node_quota_policies"}},
-		CurrentVersion: 2010,
+		Applied: []storecore.AppliedMigration{
+			{Version: 2010, Name: "create_node_quota_policies"},
+			{Version: 2011, Name: "create_client_quota_policies"},
+		},
+		CurrentVersion: 2011,
 	}) {
-		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want only 2010", first)
+		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want 2010 and 2011", first)
 	}
 	repository := storetraffic.NewRepository(db)
 
@@ -134,8 +137,8 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != 2010 {
-		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 2010", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != 2011 {
+		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 2011", second)
 	}
 	repository = storetraffic.NewRepository(reopened)
 	for _, want := range []controllertraffic.NodeQuotaPolicy{replacement, wants[1], wants[2]} {

@@ -141,23 +141,21 @@
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 当前尚无真实完整状态来源，不能用最新 view 或空 provider 补齐。PM17 同次 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交付；本领域后继应直接消费其真实产物。
 
-仍未闭合：N05-F01 采集调度、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
+仍未闭合：N05-F01 单次采集入口、独立的周期调用/生产装配、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心跨节点贡献账本/去重和资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；B reset 后迟报计入新周期的产品要求仍须由后续账本/执行链闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
 ## 当前交付与下游接口
 
-[C23-F01 Node A quota/mode repository 前置](workers/c23-f01-node-quota-repository.md)，[#1340](https://github.com/wcyws/xui/issues/1340)，[tracking #715](https://github.com/wcyws/xui/issues/715)。交付分支 `codex/pm10-c23-f01-node-quota-1340`，基线 `d1aad9a8`。本片仅 typed NodeID/QuotaBytes/Mode 的独立 Put/Get 和生产迁移，不是完整 TrafficPolicy；resetPolicy 表示/执行、完整 setter 下发仍是后继依赖，不增加完整 Function 计数。零额度只保存原值，本片不定义执行含义。
+本轮 [C23-F03 typed B policy repository 前置](workers/c23-f03-client-policy-repository.md)，[#1343](https://github.com/wcyws/xui/issues/1343)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1342。PM `01a0be23-9e65-78b0-afe0-995f984fb4f2`，Astra/medium，assigned `/home/capi/.codex/worktrees/9927/xui`，capi 自有 HOME/CODEX_HOME/gh，danger-full-access/never；基线 `b8b500aed7ed57ad462738b11921677696e213fa`。唯一分支 `codex/pm10-c23-f03-client-policy-1343`；唯一 Worker `01a0be26-7832-7152-b604-c6d48029b848` 已实际启动，Luna/max、danger-full-access/never、assigned `/home/capi/.codex/worktrees/7d36/xui`，创建基线 `b8b500ae`，产品提交 `464ff1dd`、文档交付 `b2eccc2b`，已自然 completed/error=null、干净 detach，并由 PM 归档；[PR #1345](https://github.com/wcyws/xui/pull/1345)。PM 已从实际 turn_context 核对模型/权限/目录。
 
-PM `01a0be08-d8de-7851-9cb5-431b18a52dc6`：Astra/medium，assigned `/home/capi/.codex/worktrees/6c5c/xui`；capi 自有 HOME/CODEX_HOME/gh，danger-full-access/never。唯一 Worker `01a0be0c-d0cc-7192-92d3-fc5222a84057`（Luna/max，danger-full-access/never，assigned `f016/xui`）已自然 completed/error=null、clean detached，并由 PM 归档。交付 [PR #1341](https://github.com/wcyws/xui/pull/1341)；PM 独立验收已通过，最终 merge/唯一分支与目录回收证据见 [#715](https://github.com/wcyws/xui/issues/715)。无 Active Worker，不启动第二个 Function。
+本片只保存全局 ClientID/QuotaBytes/Enabled/可空 ExpiresAt，真实 SQLite Put/Get 和 production migration 2011；不是完整 setter 或资格，不增加完整 Function 计数。reset 表示/执行、资格计算/同步与完整策略仍为后继依赖；0 只保存，不定义运行含义。详情与精确 allowlist 见任务文件，PM 唯一拥有 C23-F03 catalog 文档集成。
 
-`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`。caller 持有数据库；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 `create_node_quota_policies` 已由 `app.RunControllerMigrations` 注册，生产启动具备表；repository 尚无业务 service/runtime caller。
+[PM 独立验收](https://github.com/wcyws/xui/pull/1345#issuecomment-5749019487)在固定产品 head `464ff1ddd92552f6ce005ce0077e7554b4c56012` 独立核验六个产品路径并运行两项 SQLite repository 用例及八项 app migration 用例（另含两子例），均 PASS。2010→2011 仅新增一项，重开零新增；UTC 纳秒到期与 NULL、显式 0/Enabled、替换隔离、非空 Client/Binding/Draft/Node/A 原值不变以及错误保因均有证据。旧 Node A 实现、2010 定义和 production 注册未改；没有全仓测试或全 lint。
 
-PM 独立验证固定产品提交：真实 SQLite 2009→2010 仅新增一项、重开无新增迁移；三 mode/0 原值、目标替换隔离、缺行与错误边界通过；8 项 app 迁移测试保留 Draft/revision 表检查。未运行全仓测试或全量 lint。
+已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-[明确授权](https://github.com/wcyws/xui/issues/1338#issuecomment-5748815676)仅扩 `app/migrations.go` 与 `migrations_test.go` 的 traffic 注册和必要检查，不接 runtime provider/router。现有生产入口显式组合 domain Definitions，新 traffic 不能依赖目录自动发现。
-
-Zcode: none（本片是中心主线必需 provider/schema；#287 没有新增已接受 Reference ID，相关 UI/export Reserve 无本片触发）。
+Zcode: none（本片是中心主线必需 provider/schema；#287 没有新增已接受 Reference ID，#288/#289/#292 的 UI DTO/资产/export 触发条件未因本片改变）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 
@@ -165,6 +163,7 @@ Zcode: none（本片是中心主线必需 provider/schema；#287 没有新增已
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [c23-f03-client-policy-repository](workers/c23-f03-client-policy-repository.md)
 - [c23-f01-node-quota-repository](workers/c23-f01-node-quota-repository.md)
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。

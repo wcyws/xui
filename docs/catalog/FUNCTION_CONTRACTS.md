@@ -5442,8 +5442,8 @@
 | Output | GlobalClientPolicy |
 | Caller / actor | C02-F01 |
 | Calls | C23-F12 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 中心只保存一份B，不写Draft或给每节点复制独立额度；保存后同步资格。 |
+| State / side effect | repository 前置：storetraffic.NewRepository(db).PutClientPolicy(ctx, GlobalClientPolicy) / GetClientPolicy(ctx, clientID)，返回 (GlobalClientPolicy, error)；仅保存全局 ClientID/QuotaBytes/Enabled/可空 ExpiresAt，migration 2011 由既有 production RunControllerMigrations 组合。完整 setter 的同步目标仍见 Calls。 |
+| Result / debug | 中心只保存一份B，不写Draft或给每节点复制独立额度；完整 setter 保存后同步资格。#1343 仅交付 typed policy repository 与生产迁移前置；reset 表示/执行、资格计算/同步尚未交付，不计完整 Function 完成。0 与到期仅存值，不推导运行资格。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
