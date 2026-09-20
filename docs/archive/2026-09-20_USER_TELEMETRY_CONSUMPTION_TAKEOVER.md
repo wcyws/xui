@@ -64,3 +64,19 @@ PM09 N10-F04 [#1357](https://github.com/wcyws/xui/issues/1357) CLOSED、[#1359](
 本任已完成接管、N10-F04完整收口并启动新的N10-F01 PM。接管资料和两轮协调累积后，停止新增Function调度，仅保持高层监控，等待已派PM自然最终返回；之后fresh核验、持久化并按默认规则自动创建及核验继任实际启动。不催促/中断PM或Worker，不将本任冻结延伸为继任禁令。
 
 N10-F01 PM已返回完整fresh gate：自有环境、gh/sudo与模型权限通过，唯一[#1360](https://github.com/wcyws/xui/issues/1360)、branch `codex/pm09-n10-f01-collect-system-metrics-1360`，task基线提交`9a6a5038`。PM实际读固定3x-ui及gopsutil/v4 v4.26.8 (`7d254a02800683e5a322b09e1843d3399f66f307`)源码，自主冻结CPU调用内100ms、memory/root disk/逐网卡累计、Sysinfo load/swap/uptime和Uname kernel；八段nullable+unavailable，失败互不短路。不增加缓存/后台/公网探测或外层/流量/readiness功能；必要依赖仅本片新增。
+
+## N10-F01 最终交付与本任收口
+
+[#1361](https://github.com/wcyws/xui/pull/1361) MERGED、#1360 CLOSED；fixed `d8589dbb41bb422b94a9aab9d17491e73110aa06`、final `f3c8a35b85202bde3b458c47510dfc4b568bbd6a`、merge `71b8be35528375e94d069bfc33982b1ab2343a57`。三处metrics树同为`da9b4e144a71ff2a375b8bf1e2eccdb890be5307`，go.mod/sum一致，final/merge整树同为`02042ff1071bc09a8ae5eebc99e541173d14597f`。Supervisor只核树和高层证据，未重跑产品终验。
+
+[独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)两项定向测试PASS0.209s无SKIP，另有可重现临时只读native-source对照PASS0.108s：CPU101.634676ms、内存/swap/root总量、kernel/uptime和三接口前后累计夹验。真实missing-proc使失败段nil+原因、无关段仍成功；实际覆盖由[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)和task说明，不把未执行的空网卡fixture称已测试。无产品返修，PM只修正过度测试表述；原PR正文shell格式错误已纠正。
+
+实际九文件：三system_metrics文件、go.mod/go.sum、PM09 README/task及N10-F01两catalog三字段。新增gopsutil/v4 v4.26.8和go-sysconf v0.3.16/numcpus v0.11.0、6行sum，旧库未升级。只读Linux八段，邻近观察非原子统一时间；无cache/EMA/daemon/probe。系统网卡累计不是Core贡献或B账本；完整F06/IPC/SSH/polling/Agent/中心F11-F12/策略与Push仍独立。
+
+合并REST502/GraphQL in-progress后main未推进；PM在assigned1c16 fresh核clean、exact accepted head/base后执行正常双父Git merge并非强推main。GitHub随后明确MERGED/Issue CLOSED，merge parents为`4ca131a0`及final`f3c8a35b`；平台与Git一致，不沿用旧#1348的平台异常结论。
+
+Worker `01a0beaf-5c0c-70f1-8098-691fbd544c1a` 实际Luna/max/full-never，latest `01a0beaf-5d63-7ee1-91e2-a1f8f349b458` 自然completed/error=null后由PM归档回核，clean a8ba及唯一产品branch/tracking ref回收。PM最新turn `01a0beac-4f66-7163-85c0-4de0da15ad43` 自然completed/error=null并最终返回后，Supervisor原生归档回核，clean/detached 1c16回收。共享main已ff同步至71b8be35。前片F04 PM/Worker同样自然收口，无待返回或待恢复Role。
+
+本轮新增两项/六点，继承估算555/1571点（35.3%）、203/534项（38.0%），不是端到端完成率。Zcode none：主线必需collector，#287未新增manifest ID，#288无已验收Dashboard/Nodes/Task外层DTO或可选语料新增价值，#289无brief、#292无formatter/version。c002目录/锁、六refs、旧branch/stack/bundle严格保全。
+
+全局STATUS已清除重复旧轮调度文字，保留仍消费的合同、能力、未闭合依赖及公开验收来源；六份全局文档沿唯一#1356/#1358收口。下一步只完成该链最终验证/合并与公开回执，再原生创建继任并核实际启动。此后本任停止编辑/调度并自然结束，由继任fresh接管、确认自然终态及无活动工作后归档本任。800f无保全要求，可在归档后fresh clean/detached回收；c002不得回收。

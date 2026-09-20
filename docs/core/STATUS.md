@@ -4,15 +4,15 @@
 
 ## 当前接管
 
-2026-09-20 依默认自动交接规则继续主线，协调[#1356](https://github.com/wcyws/xui/issues/1356)。Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d` 在 assigned 800f 完成唯一启动链、完整交接及定向产品/架构/catalog/provider核对，实际Astra/medium、danger-full-access/never、自有环境及gh/sudo。fetch后HEAD/main/origin/main=`fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`，clean。
+2026-09-20 依默认自动交接规则继续主线，协调[#1356](https://github.com/wcyws/xui/issues/1356)。Supervisor `01a0be9b-a87d-7153-b70f-8f900d38a89d` 在 assigned 800f 完成唯一启动链、完整交接及定向产品/架构/catalog/provider核对，实际Astra/medium、danger-full-access/never、自有环境及gh/sudo。接管时fetch后HEAD/main/origin/main=`fb2552747e8e0c749e35b8d6e4bde4f65c3176f9`，clean。
 
 前任 `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5` 最新turn自然completed/error=null，已确认继任启动，有最终包且无活动工作，已原生归档回核；clean/detached 4a62回收。[完整委派与接管证据](../archive/2026-09-20_USER_TELEMETRY_CONSUMPTION_TAKEOVER.md)。前轮全局#1353正常MERGED/#1352 CLOSED；旧#1348平台CLOSED/merged=false但真实Git已集成，不重复交付。
 
-N05-F07 #1355已交付；其同一DTO已由PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359)消费，#1357 CLOSED。PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已提交[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)，latest turn自然completed/error=null后原生归档回核；clean f2ea回收，Worker88dd和唯一产品分支由PM先行回收。main/origin/main已ff同步至merge `4ca131a0`。共享DTO永久归PM10，外层快照归PM09，Supervisor未重跑产品终验。
+N05-F07 #1355已交付；其同一DTO已由PM09 N10-F04 [#1359](https://github.com/wcyws/xui/pull/1359)消费，#1357 CLOSED。PM09 `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 已提交[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)，latest turn自然completed/error=null后原生归档回核；clean f2ea回收，Worker88dd和唯一产品分支由PM先行回收。该片收口时main/origin/main已ff同步至merge `4ca131a0`。共享DTO永久归PM10，外层快照归PM09，Supervisor未重跑产品终验。
 
-下一片选择无未交付provider前置的PM09 N10-F01本机系统指标，新正式PM09 `01a0beac-4d56-7162-a6b3-83aaed762b70` 已实际启动于assigned 1c16，rollout实核Astra/medium、danger-full-access/never，latest turn正常进行。只读CPU/load/memory/swap/disk/network/uptime/kernel，失败段明确unavailable；字段与取样技术由PM实际Reference后自主冻结。外层Snapshot/IPC/SSH/polling、中心账本/资格仍分别推进，不打包。产品/领域文档和N10-F01两catalog input/output/state由PM09唯一落盘；六份全局文档仍沿#1358由Supervisor维护。
+PM09 N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361)已合并、#1360 CLOSED，产品main/origin/main已ff同步至`71b8be35`。PM `01a0beac-4d56-7162-a6b3-83aaed762b70` 已提交[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)，latest turn自然completed/error=null后原生归档回核；clean 1c16回收。Worker a8ba与唯一产品分支由PM收口。本轮全部已派Role自然最终返回，没有待恢复或待验收任务。
 
-本任完成接管、F04收口及F01派遣后，上下文已较长，停止新增Function调度；只等待已派N10-F01 PM自然最终返回，再核验、持久化并自动交接。该冻结仅约束本任，不中断PM/Worker，也不成为继任禁令。Supervisor保持轻量，不实现、终验、返修或合并产品；c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
+本任接管资料和两轮协调后已停止新增Function调度，现完成六份全局文档唯一[#1358](https://github.com/wcyws/xui/pull/1358)收口后自动交接。继任fresh接管后持续主线，不把本任冻结当禁令；不因接管立即再次交接。系统/流量collector和running-config collector已存在，完整F06仍须按真实Core/证书provider和Reference确定剩余最小依赖，不直接打包外层、IPC/SSH/polling或中心账本。Supervisor未实现、终验、返修或合并产品；c002/锁、六preservation refs、旧branches/stack/bundle继续严格保全。
 
 ## 当前产品推进
 
@@ -20,7 +20,11 @@ PM09 N10-F04已由[#1359](https://github.com/wcyws/xui/pull/1359)合并`4ca131a0
 
 [PM独立验收](https://github.com/wcyws/xui/pull/1359#issuecomment-5749620204)固定`0b7b645a`，真实Node生产SQLite→同库node.id→CounterRepo/SnapshotTraffic→collector两例PASS0.019s无SKIP；旧client-only/完整四scope/不同逐行时间/全部持久字段不变/真实List cause及单次DTO/error直传成立。PM修正四个未来fixture日期后独立重验。Supervisor核fixed/final`4cb46a41`/merge的metrics树同为`4447bccc55dfccbd8aebf1e9547a17975b9aa91d`，未重跑产品验收。[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)及PM09 README/task、N10-F04两catalog三字段已入main，旧#1303禁开发由owner清除，修复报告保留；Role/资源已自然收口。
 
-当前N10-F01 [#1360](https://github.com/wcyws/xui/issues/1360)只实现本机系统观察。owning PM根据固定3x-ui/gopsutil Reference冻结CPU调用内100ms、memory、根文件系统、逐网卡累计，Linux Sysinfo提供load/swap/uptime，Uname提供kernel；八段值与unavailable原因分别保留。必要直接依赖允许随本片加入，不升级无关库。不是后台监控、代理用量或完整NodeSnapshot；实际完成须以最终PM验收与merge为准。
+N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361)已交付`CollectSystemMetrics() SystemMetrics`：Linux八段单次观察，CPU调用内100ms，容量和逐网卡累计bytes、uptime秒、kernel release；根文件系统仅`/`，全部接口含loopback/virtual分别报告。失败段nil并保留Unavailable原因，成功段和真实0保留；邻近读取不承诺统一原子时间，无缓存/EMA/后台/公网探测。新增gopsutil/v4 v4.26.8及go-sysconf v0.3.16/numcpus v0.11.0，旧依赖和checksum未改。
+
+[PM独立验收](https://github.com/wcyws/xui/pull/1361#issuecomment-5749730850)固定`d8589dbb`：两项定向测试PASS0.209s、无SKIP，真实missing-proc错误保留原因且无关段成功；临时只读native-source验证PASS0.108s，采样101.634676ms、内存/swap/根盘总量及kernel/uptime匹配，三网卡累计位于前后读数之间。该临时证明可从公开验收重现，不新增产品测试文件。Supervisor核fixed/final`f3c8a35b`/merge `71b8be35` metrics树同为`da9b4e144a71ff2a375b8bf1e2eccdb890be5307`，go.mod/sum亦相同；final/merge整树一致，未重跑终验。
+
+[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)记录九文件范围、README/task及N10-F01两catalog三字段，27链接与字段镜像检查通过。产品无需返修，PM修正task中过度表述的测试说明；最初PR正文shell格式错误已在原PR纠正。合并API502/in-progress后，PM在assigned cwd fresh核accepted head/base并执行正常双父Git merge、非强推main；GitHub已确认同一merge与Issue关闭，没有遗留平台状态歧义。Role和资源已自然收口。
 
 已交付的真实采集[#1349](https://github.com/wcyws/xui/pull/1349)、持久列表[#1351](https://github.com/wcyws/xui/pull/1351)、贡献出口[#1355](https://github.com/wcyws/xui/pull/1355)是F04的真实来源，不重复实施或终验。F07 [PM验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)与[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)证明同次compiler双入口同用户真实Core→SQLite→出口、纯读/reopen与部分提交；PM10永久唯一拥有共享TrafficContributionSnapshot，PM09直接消费并拥有外层。node两total为inbound-total/outbound-total；client lifetime、本地cycle和中心B周期分开。逐行UpdatedAt只是持久写入时间，source不证明Core在线/完整采集/新鲜度；正常node:null/三[]不是ready或确认零用量，缺node和已解绑client行仍保留。raw/boot不输出不改变。
 
@@ -62,11 +66,12 @@ PM09 N10-F04已由[#1359](https://github.com/wcyws/xui/pull/1359)合并`4ca131a0
 | 持久计数列表读取 | PM10 N03-F13[#1351](https://github.com/wcyws/xui/pull/1351)：已有SQLite全字段只读、scope筛选及稳定顺序；F07已消费；[PM10](../pm/PM10/README.md) |
 | 持久累计贡献出口 | PM10 N05-F07[#1355](https://github.com/wcyws/xui/pull/1355)：真实采集累计只读导出，保留逐行时间与四scope；PM09本机collector已消费，尚无外层远程搬运或中心水位入账 |
 | 累计贡献遥测collector | PM09 N10-F04[#1359](https://github.com/wcyws/xui/pull/1359)：同一共享DTO/error只读委托，真实SQLite验收通过，外层和传输待接 |
+| 本机系统指标 | PM09 N10-F01[#1361](https://github.com/wcyws/xui/pull/1361)：真实Linux八段单次观察、分段unavailable，系统网卡累计不代表Core流量或用户B账本；完整外层/传输待接 |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-2026-09-20 实现覆盖估算为 **552/1571功能点（35.1%，约三分之一）**，对应 **202/534个Function（37.8%）**。依据[固定基线](PROGRESS_2026-09-13.md)的181项/479点，定向核对其后main合并历史与current catalog，新增21个原未计入Function共73点；既有Function的补强/装配与文档不重复计数；此前#1341/#1345仅为C23-F01/F03部分持久前置，不增加完成数；前轮#1349完整N05-F01与#1351完整N03-F13新增2项/7点，前轮#1355完整N05-F07新增1项/3点，本轮#1359完整N10-F04新增1项/3点。当前ID/点数分母与基线一致，此前增量见[#1336](https://github.com/wcyws/xui/issues/1336)，前轮增量见[#1346](https://github.com/wcyws/xui/issues/1346)，前轮见[#1352](https://github.com/wcyws/xui/issues/1352)，本轮见[#1356](https://github.com/wcyws/xui/issues/1356)。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不能换算成完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
+2026-09-20 实现覆盖估算为 **555/1571功能点（35.3%，约三分之一）**，对应 **203/534个Function（38.0%）**。依据[固定基线](PROGRESS_2026-09-13.md)的181项/479点，定向核对其后main合并历史与current catalog，新增22个原未计入Function共76点；既有Function的补强/装配与文档不重复计数；此前#1341/#1345仅为C23-F01/F03部分持久前置，不增加完成数；前轮#1349完整N05-F01与#1351完整N03-F13新增2项/7点，前轮#1355完整N05-F07新增1项/3点，本轮#1359完整N10-F04和#1361完整N10-F01新增2项/6点。当前ID/点数分母与基线一致，此前增量见[#1336](https://github.com/wcyws/xui/issues/1336)，前轮增量见[#1346](https://github.com/wcyws/xui/issues/1346)，前轮见[#1352](https://github.com/wcyws/xui/issues/1352)，本轮见[#1356](https://github.com/wcyws/xui/issues/1356)。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不能换算成完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
 
 ## 尚未闭合的主链
 
