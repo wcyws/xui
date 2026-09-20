@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md) / [#1379](https://github.com/wcyws/xui/issues/1379) / [PR #1380](https://github.com/wcyws/xui/pull/1380)，协调 #1377。PM `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 在 assigned4116，实际 Astra/medium；唯一原生 Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` 在 assigned9b10，实际 Luna/max；均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。基线 `f028dc41`，唯一分支 `codex/pm09-n10-f06-build-node-snapshot`。Worker final `59bab169`，PM 固定集成 `60074e2b` 已[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)：3 PASS、0 SKIP、0.598s。Worker 已自然 completed/error=null 并归档回核，无活动 Worker或待返修；原 PR 合并与最终 Git/回收事实见 #805。本 PM 不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md) / [#1381](https://github.com/wcyws/xui/issues/1381)，协调 #1377。PM `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 在 assigned50c4，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。基线 `40f41f8b`，唯一分支 `codex/pm09-n10-f07-get-node-snapshot`；合同已冻结，唯一正式 Worker 启动待核验。PM 管理独立验收、原任务返修、merge 及完整收口，不派下一 Function。
+
+[N10-F06](workers/n10-f06-build-node-snapshot.md) 已沿 #1379/#1380 交付，merge `40f41f8b930767d8c961f61125aa96c0c6c1886d`；[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)证明真实五来源与原 DTO/error，3 PASS、0 SKIP。原 PM/Worker 已自然完成归档、4116/9b10 与唯一分支已回收，详见 [最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)，不得恢复重做。
 
 [N10-F05](workers/n10-f05-collect-certificate-snapshot.md) 已沿 #1375/#1376 交付并自然收口，merge `db93e933b31cc0e8f582ea2a681167469f3a174a`；原 Worker/PM 均已自然完成归档，最终 Git/回收证据见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)。同 DTO/error、真实安装→F07→collector 和限制见 task。
 [N10-F02](workers/n10-f02-collect-xray-metrics.md) 已沿 #1365/#1366 交付并自然收口，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)保留固定树与生命周期；实际 Core/proc 及 systemd/IPv6 验证限制仍见本页末和 task。
@@ -222,6 +224,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md)
 - [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md)
 - [N10-F05 证书快照 collector](workers/n10-f05-collect-certificate-snapshot.md)
 - [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md)
