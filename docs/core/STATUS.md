@@ -22,7 +22,7 @@ PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8
 
 前轮PM/Reviewer均已自然完成归档，产品终态见[#1330](https://github.com/wcyws/xui/issues/1330#issuecomment-5748726024)，规则与进度见[#1336](https://github.com/wcyws/xui/issues/1336#issuecomment-5748792354)。没有待恢复的旧角色。
 
-当前正式PM10 `01a0be08-d8de-7851-9cb5-431b18a52dc6` 已实际启动，assigned 6c5c、Astra/medium、完全访问/never已核；推进中心独立策略与资格来源的最小真实前置，已收窄为C23-F01的节点A策略repository持久化；由正式PM冻结具体切片、管理Worker并完成产品验收与合并。持久前置不声明完整setter或整个Function已完成，三种计量模式按PRODUCT，不受catalog旧“两种”文字限制。真实任务与生命周期回执沿[#1338](https://github.com/wcyws/xui/issues/1338)和[PM10 tracking](https://github.com/wcyws/xui/issues/715)核对。
+当前正式PM10 `01a0be08-d8de-7851-9cb5-431b18a52dc6` 已实际启动，assigned 6c5c、Astra/medium、完全访问/never已核；推进中心独立策略与资格来源的最小真实前置，已沿[#1340](https://github.com/wcyws/xui/issues/1340)冻结C23-F01的节点A策略repository持久化，只保存/读取NodeID、显式额度字节数和三mode；由PM管理Worker并完成产品验收与合并。生产migration仅接入app/migrations.go和对应测试；重置字段/执行与下发仍为后继，零额度的执行含义不在存储层发明。持久前置不声明完整setter或整个Function已完成，三种计量模式按PRODUCT，不受catalog旧“两种”文字限制。真实任务与生命周期回执沿[#1338](https://github.com/wcyws/xui/issues/1338)和[PM10 tracking](https://github.com/wcyws/xui/issues/715)核对。
 
 四字段collection policy与Node严格消费不等于完整额度/资格；C09-F08只有绑定与身份。完整C23-F09须消费真实独立策略、资格与caller同次compiled；依赖未闭合前不启动完整PrepareDeployment/Push，不用空策略或全放行冒充。GetRevision、PM07 Push、节点Apply/真实回报仍为独立后继。
 
