@@ -684,6 +684,7 @@
   - internal/node/state/counters
   - internal/node/state/enforcement
   - migrations/node/traffic
+  - internal/contracts/traffic
   - internal/contracts/trafficpolicy
   - internal/node/state/trafficpolicy
   implementation_dependencies:

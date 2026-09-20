@@ -12,11 +12,13 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
 	"time"
 
+	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	trafficpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -225,6 +227,36 @@ func TestCollectTrafficOnceAgainstPinnedXrayAndReopenedState(t *testing.T) {
 		t.Fatalf("real node raw/boot = (%d,%d,%q), want mapped lanes (%d,%d) and process boot %q", nodeCounter.LastRawUplink, nodeCounter.LastRawDownlink, nodeCounter.XrayBootID, inboundACounter.LastRawUplink+inboundACounter.LastRawDownlink+inboundBCounter.LastRawUplink+inboundBCounter.LastRawDownlink, outboundCounter.LastRawUplink+outboundCounter.LastRawDownlink, bootID)
 	}
 	t.Logf("real mapped counters: inbound-a=%#v inbound-b=%#v outbound=%#v node=%#v", inboundACounter, inboundBCounter, outboundCounter, nodeCounter)
+	beforeSnapshotCounters, err := counterRepository.List(counters.CounterFilter{})
+	if err != nil {
+		t.Fatalf("CounterRepo.List() before SnapshotTraffic() error = %v", err)
+	}
+	snapshotter := NewTrafficSnapshotter(nodeID, counterRepository)
+	firstSnapshot, err := snapshotter.SnapshotTraffic()
+	if err != nil {
+		t.Fatalf("first SnapshotTraffic() error = %v", err)
+	}
+	wantSnapshot := trafficContributionSnapshotFromCounters(nodeID, clientCounter, inboundACounter, inboundBCounter, outboundCounter, nodeCounter)
+	if !reflect.DeepEqual(firstSnapshot, wantSnapshot) {
+		t.Fatalf("first SnapshotTraffic() = %#v, want %#v", firstSnapshot, wantSnapshot)
+	}
+	secondSnapshot, err := snapshotter.SnapshotTraffic()
+	if err != nil {
+		t.Fatalf("second SnapshotTraffic() error = %v", err)
+	}
+	if !reflect.DeepEqual(secondSnapshot, firstSnapshot) {
+		t.Fatalf("second SnapshotTraffic() = %#v, want unchanged first snapshot %#v", secondSnapshot, firstSnapshot)
+	}
+	afterSnapshotCounters, err := counterRepository.List(counters.CounterFilter{})
+	if err != nil {
+		t.Fatalf("CounterRepo.List() after SnapshotTraffic() error = %v", err)
+	}
+	if !reflect.DeepEqual(afterSnapshotCounters, beforeSnapshotCounters) {
+		t.Fatalf("counters changed across pure snapshots: before=%#v after=%#v", beforeSnapshotCounters, afterSnapshotCounters)
+	}
+	if len(statsProvider.calls) != 1 {
+		t.Fatalf("SnapshotTraffic() changed QueryStats calls = %#v, want one collection call", statsProvider.calls)
+	}
 	beforeClient := clientCounter
 	beforeNode := nodeCounter
 
@@ -245,6 +277,23 @@ func TestCollectTrafficOnceAgainstPinnedXrayAndReopenedState(t *testing.T) {
 	}
 	reopenedCounters := counters.NewCounterRepo(reopened)
 	beforeRetry := mustIntegrationCounter(t, reopenedCounters, counters.TrafficScope{Type: "node", ID: nodeID})
+	reopenedSnapshot, err := NewTrafficSnapshotter(nodeID, reopenedCounters).SnapshotTraffic()
+	if err != nil {
+		t.Fatalf("SnapshotTraffic() after reopen before collection error = %v", err)
+	}
+	if !reflect.DeepEqual(reopenedSnapshot, firstSnapshot) {
+		t.Fatalf("reopened SnapshotTraffic() = %#v, want first persisted snapshot %#v", reopenedSnapshot, firstSnapshot)
+	}
+	afterReopenSnapshotCounters, err := reopenedCounters.List(counters.CounterFilter{})
+	if err != nil {
+		t.Fatalf("CounterRepo.List() after reopen SnapshotTraffic() error = %v", err)
+	}
+	if !reflect.DeepEqual(afterReopenSnapshotCounters, beforeSnapshotCounters) {
+		t.Fatalf("counters changed across reopen SnapshotTraffic(): before=%#v after=%#v", beforeSnapshotCounters, afterReopenSnapshotCounters)
+	}
+	if len(statsProvider.calls) != 1 {
+		t.Fatalf("reopened SnapshotTraffic() changed QueryStats calls = %#v, want one collection call before retry", statsProvider.calls)
+	}
 	reopenedPolicy := statepolicy.NewRepository(reopened)
 	reopenedCollector := NewTrafficCollector(
 		nodeID,
@@ -276,6 +325,31 @@ func TestCollectTrafficOnceAgainstPinnedXrayAndReopenedState(t *testing.T) {
 	}
 	if afterRetry.LastRawUplink != beforeNode.LastRawUplink || afterRetry.LastRawDownlink != beforeNode.LastRawDownlink || afterRetry.XrayBootID != beforeNode.XrayBootID {
 		t.Fatalf("repeated real node raw/boot changed: before=%#v after=%#v", beforeNode, afterRetry)
+	}
+}
+
+func trafficContributionSnapshotFromCounters(nodeID string, client, inboundA, inboundB, outbound, node counters.TrafficCounter) trafficcontract.TrafficContributionSnapshot {
+	observation := func(counter counters.TrafficCounter) trafficcontract.DirectionalTrafficObservation {
+		return trafficcontract.DirectionalTrafficObservation{
+			ScopeID:       counter.Scope.ID,
+			UplinkTotal:   counter.UplinkTotal,
+			DownlinkTotal: counter.DownlinkTotal,
+			CycleUsage:    counter.CycleUsage,
+			UpdatedAt:     counter.UpdatedAt,
+		}
+	}
+	return trafficcontract.TrafficContributionSnapshot{
+		NodeID: nodeID,
+		Source: "persisted_node_counters",
+		Node: &trafficcontract.NodeTrafficObservation{
+			InboundTotal:  node.UplinkTotal,
+			OutboundTotal: node.DownlinkTotal,
+			CycleUsage:    node.CycleUsage,
+			UpdatedAt:     node.UpdatedAt,
+		},
+		Clients:   []trafficcontract.DirectionalTrafficObservation{observation(client)},
+		Inbounds:  []trafficcontract.DirectionalTrafficObservation{observation(inboundA), observation(inboundB)},
+		Outbounds: []trafficcontract.DirectionalTrafficObservation{observation(outbound)},
 	}
 }
 
