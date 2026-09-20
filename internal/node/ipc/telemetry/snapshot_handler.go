@@ -22,6 +22,8 @@ const (
 	EventCommandSnapshot = "CMD_SNAPSHOT"
 	// CodeSnapshotRequestInvalid identifies a snapshot request that cannot be decoded.
 	CodeSnapshotRequestInvalid derrors.Code = "node.ipc_snapshot_request_invalid"
+	// SnapshotSchemaVersion identifies the version of the complete snapshot data.
+	SnapshotSchemaVersion = "snapshot.xui/v1"
 
 	snapshotHandlerOperation = "ipc.HandleSnapshot"
 )
@@ -41,6 +43,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	SchemaVersion string                                                       `json:"schema_version"`
 	System        snapshotSection[metrics.SystemMetrics]                       `json:"system"`
 	Xray          snapshotSection[metrics.XrayMetrics]                         `json:"xray"`
 	RunningConfig snapshotSection[*stateslots.RunningConfigState]              `json:"running_config"`
@@ -63,6 +66,7 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 
 		snapshot := provider.GetNodeSnapshot(ctx)
 		response, err := json.Marshal(snapshotResponse{
+			SchemaVersion: SnapshotSchemaVersion,
 			System:        wireSnapshotSection(snapshot.System),
 			Xray:          wireSnapshotSection(snapshot.Xray),
 			RunningConfig: wireSnapshotSection(snapshot.RunningConfig),

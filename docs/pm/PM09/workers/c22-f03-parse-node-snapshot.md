@@ -31,3 +31,18 @@ Tests use real producers through registry.HandleCommand. Existing snapshot_handl
 Maintain this task current, exact interface, implementation, pinned Reference decisions and verification. Remove stale current instructions at closeout; retain useful frozen contract and fixed evidence. PM handles README/index, F08 wire history, F07 owner correction, catalog, tracking and lifecycle. Cross-owner docs or product/ownership conflicts report exact path/fact/impact to PM; ordinary Go decisions independently follow real Reference. Business deletion requires escalation before action. Worker does not read/manage/wait for Zcode.
 
 Preserve c002/lock, six refs/pm17-preserve, old PM17 branches, /tmp/xui-pm17-f21-preservation/old-stack.bundle. No broad prune or old-stack merge/rebase/delete. Return final fixed commit and actual environment, paths, test results, limits. PM reviews/repairs, independently accepts, merges, verifies natural completed/error=null, archives/readbacks and reclaims only exact clean Worker resources; no next Function.
+
+## Worker current (2026-09-21)
+
+The assigned Worker session was `01a0bfa6-7aca-7e91-94b4-61074a91e5c2`, using the actual `gpt-5.6-luna/effort=max` model with `danger-full-access/never` in `/home/capi/.codex/worktrees/12f3/xui`. The Linux user was `capi` (`uid=1002`), with `HOME=/home/capi`, `CODEX_HOME=/home/capi/.codex`; `gh` was authenticated as `wcyws` with repo scope and `sudo -n id -u` returned `0`. No other worktree or `/work/xui` was edited.
+
+Fresh setup was detached at `1b3a7e750e4dc45e2b789ebf790676d6f2c2e7b3` after fetching the PM branch. The implementation remains within the four product paths: F08 emits `data.schema_version="snapshot.xui/v1"`; the Linux parser accepts only that data version, validates the response envelope and five sections, decodes original typed source values, preserves raw/request association, exact `int64` duration, `error:null` versus empty text, and failed `CommandError` code/message/context. It rejects missing/unknown versions, missing required fields, `duration_ns:null`, and `value:null` for system/xray/traffic; only running_config/certificates retain their typed nullable values. It does not infer request matching, readiness, identity, timestamps, zero confirmation, or a Go cause.
+
+The parser test exercises the real five-source F07 collectors through the production F08 handler and command registry, using migrated SQLite/Meta `node.id`, running repository, CounterRepo, local PEM installer/reader, empty/populated values, old/unbound traffic timestamps, large integer values, PEM removal, SQLite source failure, raw/request preservation, and the compact contract negatives. The existing F08 test was changed only to assert the new schema field. Verification passed:
+
+```text
+/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/telemetry ./internal/node/ipc/telemetry
+PASS: both packages and all tests
+```
+
+`git diff --check` also passed. No full-repository test, lint, upstream matrix, deployment, Agent/systemd/SSH/polling/store integration, or other-owner change was claimed. The Worker has made no branch, PR, merge, catalog, README, F07, or F08 task-document change; this detached commit is ready for PM09 review/cherry-pick.
