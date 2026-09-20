@@ -1,0 +1,38 @@
+# N05-F07 — SnapshotTraffic
+
+PM10 / N05-F07 SnapshotTraffic 持久累计贡献出口。tracking #715，协调 #1352。
+
+目标：一次 CounterRepo.List(CounterFilter{}) 只读导出四 scope 的持久累计。冻结依据：https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315 （完整 DTO/JSON/错误/空状态），PM10 是 internal/contracts/traffic/snapshot.go 永久唯一落盘 owner；PM09 只消费该 DTO 并继续拥有外层 Snapshot/readiness。
+
+接口：NewTrafficSnapshotter(nodeID,lister).SnapshotTraffic() (trafficcontract.TrafficContributionSnapshot,error)。caller 从同库 node.id 取得身份。source=persisted_node_counters；node 两通道 inbound_total/outbound_total；三个方向列表 scope_id/uplink_total/downlink_total/cycle_usage/updated_at 原值。正常空库 node:null 与三个 []；无统一采样时间/freshness声明。缺 node 行保留 client；已解绑行不滤。入口/身份冲突/不支持 scope/List 错误零 DTO，保 cause。raw/boot 不输出也不修改；不重新 collect/查 policy/重算 cycle。Relay producer 保证 managed service identity 不进普通 client maps，本片不扩 Relay。
+
+产品 allowlist（唯一五文件）：internal/contracts/traffic/snapshot.go；internal/node/traffic/snapshot.go；internal/node/traffic/snapshot_test.go；internal/node/traffic/collect_once_integration_test.go、collect_once_test.go 仅加必要出口断言，旧生产采集和用例语义不改。
+文档：docs/pm/PM10/README.md、workers/n05-f07-snapshot-traffic.md；PM 独占 FUNCTION_CONTRACTS.md、active_function_ownership.csv 的 N05-F07/N10-F04 input/output/state，N05-F07 paths；active_module_map.yaml PM10 owned_paths 新增 shared traffic。CSV 重复 PM10 owned_paths 仅机械一致化，其他 Function 语义与调用/owner/points不变。
+
+验证：复用 TestCollectTrafficOnceAgainstPinnedXrayAndReopenedState 官方 pinned Xray→同次 compiler 双入站同用户→CollectTrafficOnce→production SQLite/reopen，加真实出口逐行/时间/只读/不重复断言；不接受 SKIP。原部分提交用例加新 client/旧 node 出口断言。少量纯出口空、错误保因/零整体、分组边界。PM 固定 head 独立审阅和重跑新增验证。不跑全仓 tests/lint。
+
+禁止 F06/F11/F12、PM09/controller/composition/schema/migration/policy/enforcement；业务删除先沿 Supervisor 问用户。无 workaround/技术债。PM 管理唯一正式 Worker、独立验收、merge/close/branch 和 clean Worker worktree 回收；PM 自己 assigned 目录不删。
+
+## Worker route / current
+
+唯一 Function Issue [#1354](https://github.com/wcyws/xui/issues/1354)，唯一 branch `codex/pm10-n05-f07-snapshot-traffic-1354`，PR 待创建。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`，Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`。产品 baseline `b4fb84fb0c41fa824982117d1fd185afad01a00f`；Worker 待启动，不表示 Active。
+
+Worker 仅改五个产品文件和本任务文件。PM 独占 README/catalog；Worker 不改 tracking、不创建其他 Issue/branch/PR、不接触 Zcode。Worker 在 assigned cwd detached 从 PM 冻结提交开发并提交；PM cherry-pick 到唯一分支。不另建替代工作区、不回共享目录。按 README→USER_REQUIREMENTS→USER_DIALOGUE 索引→archive 索引→本任务 route/current→fresh Role/Git/GitHub/catalog/源码启动，再读 DELIVERY/GITHUB 相关职责。Luna/max、danger-full-access/never，当前用户自有 HOME/CODEX_HOME/gh/sudo；先报告真实身份/模型/权限/cwd/baseline。仅 PM 确认 Luna 不可用才原任务切 Terra/max。阶段性整理本文件 current/证据，保留有效历史；跨路径索引/合同冲突报 PM，不自造含义。业务删除沿 PM→Supervisor→用户。
+
+必须完整读 Reviewer 评论及 n05-f01-collect-traffic-once.md、n03-f13-counter-list.md。前两片 #1349/#1351 已交付，不继承旧采集未交付状态，不恢复旧 Role。保全 c002/锁、六 refs/pm17-preserve、旧 branches/old-stack.bundle，不 prune/merge/rebase/delete。
+
+## 冻结 DTO
+
+`TrafficContributionSnapshot{NodeID string, Source string, Node *NodeTrafficObservation, Clients/Inbounds/Outbounds []DirectionalTrafficObservation}`；JSON 为 `node_id/source/node/clients/inbounds/outbounds`，不 omitempty。`NodeTrafficObservation{InboundTotal,OutboundTotal,CycleUsage int64; UpdatedAt time.Time}`，JSON `inbound_total/outbound_total/cycle_usage/updated_at`。`DirectionalTrafficObservation{ScopeID string; UplinkTotal,DownlinkTotal,CycleUsage int64; UpdatedAt time.Time}`，JSON `scope_id/uplink_total/downlink_total/cycle_usage/updated_at`。time.Time wire RFC3339Nano。CounterLister 的唯一方法 `List(counters.CounterFilter) ([]counters.TrafficCounter,error)`；无 context。只按四 scope 分组并保留 List 顺序；真实 node scope ID 不等构造 nodeID 则失败。缺 nodeID/lister 为入口错误；采用已有 traffic 的简单 fmt.Errorf 包裹 cause 风格，不加校验框架、排序、缓存、事务或 duplicate 防御。
+
+Node UpdatedAt 是本行持久写入时间，零增量写也刷新；不能说明完整采集。部分提交允许不同时间/新client旧node。Client lifetime 独立于本地 cycle 和中心 B 周期。未来 F11 只消费 nodeID+ClientID lifetime 水位，不能复用 raw-reset ComputeDelta；reset 不清 lifetime/raw/水位。未来 F04 直接搬此 DTO/error，不覆写 NodeID、不用 readiness 90s拒收累计，不扩三字段 readiness。
+
+## 实际 Reference / 最小验证
+
+PM 已读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` `app/Services/ServerService.php:90-141`、`app/Jobs/TrafficFetchJob.php:1-51`；Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `app/dispatcher/default.go:155-183`、`app/stats/command/command.go:164-181`。Worker 同样从固定 raw.githubusercontent.com 读取实际源码。采纳稳定用户聚合及方向观察；拒绝 Xboard 可用用户过滤/直接重复增量/商业倍率/周期作为 lifetime；拒绝出口重读或清 Xray raw。
+
+已有二进制 `/tmp/xui-pm06-c17-f02/core/xray`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；Go `/usr/local/go/bin/go`。定向命令：`XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test ./internal/node/traffic -run 'Test(TrafficSnapshot|CollectTrafficOnceAgainstPinnedXrayAndReopenedState|TrafficCollectorNodeLanesHandleRawDropAndNodeWriteRetry)' -count=1 -v`。只新增出口必要断言：首次 collect 后 Snapshot 两次及 reopen/再次collect前 Snapshot，全行包括 raw/boot/time不变；逐行 DTO 精确映射，client 单行，node JSON方向命名；部分提交与恢复的已提交原值。不扩旧测试矩阵。真实链为主要证据，纯样本仅映射边界。最终返回提交/完整命令与 PASS/SKIP/路径/限制/文档证据，自然结束等 PM验收；不自归档或删除 assigned。
+
+## 跨 owner 交接
+
+PM09 README:121–136,174–204 由 PM09 同步单一 DTO/时间/空状态/外层边界；129行旧 #1303 禁开发执行措辞须清除并保留报告。全局 STATUS/reminder/archive/user 原文由 Supervisor 更新。PM10 不越权修改。

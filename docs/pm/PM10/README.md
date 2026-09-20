@@ -146,6 +146,10 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
+## 当前任务
+
+N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) 已冻结[最小合同](workers/n05-f07-snapshot-traffic.md)，协调 #1352。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` 实核 Astra/medium、danger-full-access/never、capi 自有环境；assigned 4c4d，baseline b4fb84fb，唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。唯一正式 Worker 待创建/启动核验，PR 待创建。只交付持久累计出口，后继 F06/F11/F12/PM09/Push 不启动。
+
 ## 当前交付与下游接口
 
 [N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)，由 [PR #1351](https://github.com/wcyws/xui/pull/1351) 交付；[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。最终合并/分支与目录回收事实见 tracking 收口记录。
