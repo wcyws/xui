@@ -15,13 +15,15 @@ import (
 
 func TestDefinitionsCreateNodeDraftsMigrationAndAreIdempotent(t *testing.T) {
 	first := draftmigrations.Definitions()
-	if len(first) != 1 || first[0].Version != draftmigrations.NodeDraftsMigrationVersion || first[0].Name != draftmigrations.NodeDraftsMigrationName || first[0].Up == nil {
-		t.Fatalf("Definitions() = %#v, want one 2008/create_node_drafts/up migration", first)
+	if len(first) != 2 || first[0].Version != draftmigrations.NodeDraftsMigrationVersion || first[0].Name != draftmigrations.NodeDraftsMigrationName || first[0].Up == nil || first[1].Version != draftmigrations.NodeRevisionsMigrationVersion || first[1].Name != draftmigrations.NodeRevisionsMigrationName || first[1].Up == nil {
+		t.Fatalf("Definitions() = %#v, want 2008/create_node_drafts and 2009/create_node_revisions up migrations", first)
 	}
 	first[0].Version = 99
 	first[0].Name = "mutated"
+	first[1].Version = 98
+	first[1].Name = "mutated-too"
 	second := draftmigrations.Definitions()
-	if len(second) != 1 || second[0].Version != draftmigrations.NodeDraftsMigrationVersion || second[0].Name != draftmigrations.NodeDraftsMigrationName || &first[0] == &second[0] {
+	if len(second) != 2 || second[0].Version != draftmigrations.NodeDraftsMigrationVersion || second[0].Name != draftmigrations.NodeDraftsMigrationName || second[1].Version != draftmigrations.NodeRevisionsMigrationVersion || second[1].Name != draftmigrations.NodeRevisionsMigrationName || &first[0] == &second[0] || &first[1] == &second[1] {
 		t.Fatalf("Definitions() shares mutable definition: %#v", second)
 	}
 
@@ -31,7 +33,7 @@ func TestDefinitionsCreateNodeDraftsMigrationAndAreIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("first Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 1 || report.Applied[0].Version != draftmigrations.NodeDraftsMigrationVersion || report.Applied[0].Name != draftmigrations.NodeDraftsMigrationName || report.CurrentVersion != draftmigrations.NodeDraftsMigrationVersion {
+	if len(report.Applied) != 2 || report.Applied[0].Version != draftmigrations.NodeDraftsMigrationVersion || report.Applied[0].Name != draftmigrations.NodeDraftsMigrationName || report.Applied[1].Version != draftmigrations.NodeRevisionsMigrationVersion || report.Applied[1].Name != draftmigrations.NodeRevisionsMigrationName || report.CurrentVersion != draftmigrations.NodeRevisionsMigrationVersion {
 		t.Fatalf("first migration report = %#v", report)
 	}
 
@@ -53,18 +55,41 @@ func TestDefinitionsCreateNodeDraftsMigrationAndAreIdempotent(t *testing.T) {
 		}
 	}
 
+	var revisionTableSQL string
+	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'node_revisions'`).Scan(&revisionTableSQL); err != nil {
+		t.Fatalf("observe node_revisions schema: %v", err)
+	}
+	for _, fragment := range []string{
+		"revision_id TEXT PRIMARY KEY",
+		"node_id     TEXT NOT NULL",
+		"frozen      TEXT NOT NULL",
+		"created_at  TEXT NOT NULL",
+		"json_valid(frozen)",
+		"json_type(frozen) = 'object'",
+	} {
+		if !strings.Contains(revisionTableSQL, fragment) {
+			t.Fatalf("node_revisions schema = %q, missing %q", revisionTableSQL, fragment)
+		}
+	}
+
 	if _, err := db.Exec(`INSERT INTO node_drafts (node_id, draft_version, document, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`, "valid-document", 1, `{"schema_version":"xui-draft/v1"}`, "2026-09-13T00:00:00Z", "2026-09-13T00:00:00Z"); err != nil {
 		t.Fatalf("valid JSON object insert: %v", err)
 	}
 	if _, err := db.Exec(`INSERT INTO node_drafts (node_id, draft_version, document, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`, "invalid-document", 1, `[]`, "2026-09-13T00:00:00Z", "2026-09-13T00:00:00Z"); err == nil {
 		t.Fatal("invalid JSON object insert error = nil")
 	}
+	if _, err := db.Exec(`INSERT INTO node_revisions (revision_id, node_id, frozen, created_at) VALUES (?, ?, ?, ?)`, "revision-1", "node-1", `{"Draft":{}}`, "2026-09-13T00:00:00Z"); err != nil {
+		t.Fatalf("valid frozen object insert: %v", err)
+	}
+	if _, err := db.Exec(`INSERT INTO node_revisions (revision_id, node_id, frozen, created_at) VALUES (?, ?, ?, ?)`, "revision-invalid", "node-1", `[]`, "2026-09-13T00:00:00Z"); err == nil {
+		t.Fatal("invalid frozen object insert error = nil")
+	}
 
 	report, err = storecore.NewMigrator(db, draftmigrations.Definitions()).Migrate(context.Background())
 	if err != nil {
 		t.Fatalf("idempotent Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != draftmigrations.NodeDraftsMigrationVersion {
+	if len(report.Applied) != 0 || report.CurrentVersion != draftmigrations.NodeRevisionsMigrationVersion {
 		t.Fatalf("idempotent report = %#v", report)
 	}
 }
