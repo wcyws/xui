@@ -126,9 +126,11 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) / [#1357](https://github.com/wcyws/xui/issues/1357) 已在原产品 [PR #1359](https://github.com/wcyws/xui/pull/1359) 完成 PM 独立验收，合并与生命周期最终事实见 #805；两项最小用例 PASS（0.019s，无 SKIP）。直接消费 N05-F07 同一 `TrafficContributionSnapshot/error`，真实 Node SQLite/provider 已验证。第二轮文档修复的有效技术证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md) / [#1360](https://github.com/wcyws/xui/issues/1360) 已完成 [原 PR #1361](https://github.com/wcyws/xui/pull/1361) 的 PM 独立验收，fixed head `d8589dbb41bb422b94a9aab9d17491e73110aa06`；两项定向测试 PASS（0.209s，无 SKIP），另一次临时原生来源对照 PASS。实际 CPU/load/memory/swap/root disk/逐网卡/uptime/kernel 与失败段保留已验证，详细口径与可复查证据见 task；合并与生命周期最终事实见 #805。
 
-Active Worker：none。唯一 Worker `01a0bea0-7888-7d63-80e0-40d00d16dbc4`（assigned88dd，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null，PM 已原生归档并回核。PM `01a0be9d-fd76-7ff2-b980-8ad0aab8d4fe` 在 assigned f2ea（实际 Astra/medium、同权限、自有 capi 环境）负责本 PR 最终合并与唯一分支/clean Worker 目录回收，最终事实见 #805；PM自身任务和目录保留交Supervisor核对。
+Active Worker：none（已自然返回且无待返修）。唯一正式 Worker `01a0beaf-5c0c-70f1-8098-691fbd544c1a`（assigneda8ba，实际 Luna/max、danger-full-access/never）latest turn 自然 completed/error=null。PM `01a0beac-4d56-7162-a6b3-83aaed762b70`（assigned1c16，实际 Astra/medium、同权限、capi 自有环境与 sudo）负责原 PR 合并后原生归档回核、唯一分支/clean Worker 目录回收；最终状态由 #805 同轮同步。PM 保持可见、assigned workspace clean/detached 返回 Supervisor，不开下一 Function。
+
+[N10-F04](workers/n10-f04-collect-traffic-snapshot.md) 已沿 #1357/#1359 交付并完整收口，真实 Node SQLite/provider 两项验证与旧 Role 生命周期见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)；本轮不重验。第二轮文档修复有效证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
 
 - **持久 Dashboard 读链已装配**：C01-F35/F36 [SnapshotRepo](workers/c01-f35-f36-snapshot-repository.md)（#1150）、C28-F01 [PersistedSummaryReader](workers/c28-f01-persisted-summary-reader.md)（#1153）均已合并。PM00 `RunControllerMigrations` 注册 migration 2007；`cmd/xpanel-controller/main.go` 用同一 DB 构造 NodeRepo/SnapshotRepo 和 reader，经 `BuildController` → `Services` → `BuildRouter` → C02-F58 对外服务，PM16 production REST 消费真实 summary。
 - **polling 独立未闭合**：command 的 `NodePollingScheduler` 仍为 nil。`StartController` 记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling`，继续启动 HTTP；它没有使已注入的 persisted reader 强制 unavailable。reader 是否可信由配置 Node 全集及每份 Snapshot 的实际内容与 freshness 决定，不能据有 reader 宣称 polling 正常，也不能据 scheduler nil 宣称持久层/reader 不存在。
@@ -217,6 +219,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md)
 - [N10-F04 累计贡献 collector](workers/n10-f04-collect-traffic-snapshot.md)
 - [N10-F03 单运行配置 collector](workers/n10-f03-collect-slot-snapshot.md)
 - [N10-F03 migration consumer 断言修正证据](workers/n10-f03-v5-consumer-assertion.md)
@@ -227,3 +230,9 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTrafficSnapshot()` 只委托同一 provider，直接保留 PM10 `TrafficContributionSnapshot` 与 error。caller 从同库 node.id 构造真实 snapshotter，collector 不管理 DB、不覆盖 NodeID。四 scope lifetime/cycle/逐行 UpdatedAt 原值保留；node 两 total 是 inbound-total/outbound-total，client 本地 cycle 不代表中心 B 周期。正常 node:null/三[] 表示没有持久观察，不能推定 ready 或实际零流量；失败不能掩盖为空成功。旧行、解绑 client、缺 node 的 client 均保留。Source/UpdatedAt 仅持久来源/逐行写入时间，不证明在线、实时、完整批次或统一采样时间。
 
 外层 N10-F06 Snapshot/readiness/error-duration 与采集传输编排仍由 PM09 后续闭合；本片不扩三字段 readiness，不宣称 IPC/SSH/production polling/中心持久贡献已通。PM10 拥有累计源及中心 B 账本，F11 lifetime 水位/F12 资格与完整策略/Push/Apply 独立，不能把旧累计按 raw-reset ComputeDelta 重加。
+
+## N10-F01 本机系统指标边界
+
+`CollectSystemMetrics() SystemMetrics` 返回八段 nullable typed 观察和分段 `Unavailable` 原因；读取失败不伪装 0、不短路无关段。CPU 为本次 100ms aggregate busy（排除 idle/iowait）；load 为 1/5/15 分钟原值；memory/swap/根文件系统为 bytes，disk free 使用 Bavail；全部网卡逐项累计 rx/tx bytes，含 loopback/virtual、不合计；uptime 秒、kernel release。Linux sysinfo 为 load/swap/uptime 来源，uname 为 kernel 来源；CPU/memory/disk/net 使用固定 gopsutil v4.26.8，详细 provider 口径、依赖和 Reference 采用/拒绝见 task。
+
+系统各段为近邻只读观察，不宣称原子统一时刻、完整遥测已通或用户 B 账本值；无历史缓存/EMA/daemon/重试/网络探测。N10-F06 外层、IPC/SSH/polling/生产 Agent 装配仍独立，原 N10-F03/F04 与 readiness/TrafficContributionSnapshot 不变。
