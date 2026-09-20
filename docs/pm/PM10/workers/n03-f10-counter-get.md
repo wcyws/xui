@@ -2,7 +2,7 @@
 
 `CounterRepo.Get(scope TrafficScope) (TrafficCounter, error)` 从调用方已打开、已迁移的 Node state DB 读取精确 `(scope_type, scope_id)` 行。实现为 `internal/node/state/counters/repository.go`。
 
-参数化 SELECT 返回 `Scope`、lifetime uplink/downlink、`CycleUsage`、`LastRawUplink`、`LastRawDownlink`、`XrayBootID`、`UpdatedAt`。本函数只读，不管理数据库生命周期；未来 N05-F01 从此取得持久 raw/boot baseline，N05-F01 尚未实现。
+参数化 SELECT 返回 `Scope`、lifetime uplink/downlink、`CycleUsage`、`LastRawUplink`、`LastRawDownlink`、`XrayBootID`、`UpdatedAt`。本函数只读，不管理数据库生命周期；[N05-F01](n05-f01-collect-traffic-once.md) 已随 [#1349](https://github.com/wcyws/xui/pull/1349) 交付，从此取得持久 raw/boot baseline。
 
 成功记录 `COUNTER_REPO_GET` debug；missing 返回 domain not-found 并保留 `sql.ErrNoRows`，依赖、读取或时间解析失败保留 cause。写回由 [N03-F12/N05-F04](n03-f12-n05-f04-independent-cycle-delta.md) 完成，现已包含独立 cycle delta 与 raw/boot 原子更新。
 
