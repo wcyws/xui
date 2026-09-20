@@ -139,3 +139,25 @@ PM 最终启动短包给出唯一分支 `codex/pm09-n10-f02-collect-xray-metrics
 Reviewer 实读 acme.sh `181425b3c8373ca23c0664948b97edf5ed84e9c5`、lego `30c97b159cd7c595b01fdddecec41507cc8f75e3`：安装路径可能早于安装成功保存，续签计划不是 NotAfter；采用真实 PEM/显式路径/阶段记录，拒绝目录猜测、任意reload旁路及替换ACME框架。具体阅读文件行、最小真实文件+SQLite验证、PM12 README/F06 leaf、PM09依赖和module-map Reference项的精确修订交接均在评论。本判断非产品终验，无需用户新产品裁决；PM09相关只读依赖已交活动原PM顺手整理，不扩本片代码/catalog。
 
 Reviewer 原任务恢复后 latest turn `01a0bee5-29af-75c2-a823-6e5f18273765` 自然 completed/error=null，已提交完整公开包；Supervisor原生归档并由archived list回核，assigned62b5 fresh clean/detached后定向回收。未创建替代Reviewer，未触及保全资源。Zcode none：本片为主线必需且涉及私钥/恢复的provider，未新增Reference manifest ID，公开返回无待验收。
+
+## 本任自然收口边界
+
+本轮接管、额度恢复、PM验收通信及证书跨域判断累积后，Supervisor停止新增产品派遣，继续等待原PM09自然最终返回；不催促/中断原Worker或PM，不更换原班人马。Reviewer已完成。待全部原任务返回后，fresh核验并持久化完整证据，按用户默认自动交接创建和核验继任实际启动；继任继续已确定最小依赖，不继承本任冻结。
+
+PM原#1366验收通过，fixed实现8bd47787、产品final d1417d93；合并REST502后平台报告进行中，结果须由PM在原链核实，不能提前宣称MERGED。Reviewer给PM09的证书README补充到达合并进行中之后；若fixed head已合并，可由#805精确交接并在真正下次PM09 intake补入，不为新说明另开产品PR，全局已保存其公开来源。
+
+## N10-F02 最终交付与本任收口
+
+[#1366](https://github.com/wcyws/xui/pull/1366) MERGED、#1365 CLOSED；[PM最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541) 已完整读取。实现/固定验收 `8bd47787daaa8d70763412f486b22f84c72188fe`，Worker final `1a5120263dd2a5e708efd71cbd9aa22a1ca71cc7`，产品 final `9fde837e1d0ef95675f4ca7278d6c6b798318a94`，merge `8db2f74c665ee050df0f49a8c725eec9a8d7a8d3`。三处metrics树同为`d14a2df338197de0d21609feef6dc1d0f51d6ee7`；final/merge整树同为`6dc86d0082075ff99a78a24b06f5f4368fab9618`。Supervisor fresh核Git/GitHub、路径/树、PM README/task及公开证据，未重跑产品终验。
+
+`NewXrayMetricsCollector().CollectXrayMetrics(ctx) XrayMetrics` 一次复用N04-F05，四nullable段保存runtime原始PID/RSS/start/exit、版本、systemd自动重启数、进程所属监听；Unavailable保存具体cause文本，非可供errors.Is的error对象。版本来自活PID exe，socket从同PID fd/net读取，限TCP LISTEN与未连接且绑定端口UDP，inactive/正常空监听/真实读取失败区分。近邻观察不是原子时间，不改状态、不缓存或重试，不宣称配置应用/业务ready；无PM08/shared/calls/依赖/F01/F03/F04改动。
+
+[PM独立验收](https://github.com/wcyws/xui/pull/1366#issuecomment-5749958549)：6项定向PASS0.060s无SKIP，真实官方Xray26.7.28/PID/proc/version/TCP/UDP及控制进程socket排除，未注入时systemctl真实失败；临时overlay2项PASS0.063s，正常无socket活进程非nil空列表，真实fd/net ENOTDIR错误保留path/cause。固定官方zip digest与binary核验通过。StartedAt和NRestarts=3是协议fixture，live Core为IPv4、IPv6映射仅fixture；不证明真实systemd成功/自动重启生命周期/部署ready。PM在原Worker修正了PID网络命名空间和未绑定UDP两项，未扩大测试或另建返修任务。
+
+产品仅metrics/xray_metrics.go及test，README/task与两catalog只改N10-F02 input/output/state，共六文件；证书F05→F07→N10-F05依赖及公开来源已安全进入最终PM09 README，不再遗留该补充待办。两合并API持续502/in-progress且main未推进后，PM在原assigned工作区执行标准双父Git merge与非force main push；GitHub真实登记同一merge/Issue关闭并删远端head，无平台状态歧义。
+
+用户“原班人马”恢复已完整兑现：原Worker latest `01a0bee5-6a31-7741-98bf-ed4602ec7cd7` 自然completed/error=null，由原PM原生归档回核，clean/detached a45d和唯一本地/远端branch及精确tracking ref回收。原PM latest `01a0bee4-ccfd-7853-a363-55c0f90c0d65` 自然completed/error=null、最终包齐全后，Supervisor原生归档回核，clean/detached39f5定向回收。Reviewer同样原任务自然收口。共享main已ff-only同步8db2f74c且tracked clean；c002等保全资源未动。
+
+本片完整N10-F02新增1项/3点，继承估算558/1571点（35.5%）、204/534项（38.2%），非端到端完成率。Zcode none：必需provider，#287无新manifest ID、#288无新Dashboard/Nodes/Task DTO或独立语料价值、#289无brief、#292无formatter；无待接回结果。完整F06/IPC/SSH/polling/Agent、中心B水位/资格/完整Push仍未闭合。
+
+所有已派Role已自然最终返回，无待恢复、待返修或待验收任务。本任只完成六份全局文档的原#1363/#1364最终验证和合并，再原生创建并核验继任实际启动；以后不再编辑或调度，由继任先fresh接管报告、确认本任自然completed/error=null且无活动工作后归档。assigned01ef无保全要求，归档后fresh clean/detached可回收，c002严禁回收。下一任按Reviewer公开结论fresh确认PM12 N09-F05及唯一catalog授权，不因接管立即再交接、不继承本任冻结。

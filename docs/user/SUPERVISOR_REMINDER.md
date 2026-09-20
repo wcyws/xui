@@ -4,15 +4,15 @@
 
 ## 当前接管
 
-用户已明确额度中断后“原班人马”继续。原 PM09 与只读 Reviewer 因额度 403 中断，现已在同一任务实际恢复（latest turn inProgress/error=null）；产品沿 #1365/#1366、全局沿 #1363/#1364 继续，不创建替代 Role，Worker 仍由原 PM 管理。最终交付仍须独立验收及 fresh 生命周期核验。
+2026-09-20 本任 `01a0bec7-c92a-7630-897b-e057ee578ff7` 在 App assigned01ef fresh接管，实际Astra/medium、danger-full-access/never、自有环境与gh/sudo；初始fetch基线a6134534。前任自然完成后已归档回核，clean800f回收；完整原文与证据见[本次专题](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)。唯一全局链为[#1363](https://github.com/wcyws/xui/issues/1363)/[#1364](https://github.com/wcyws/xui/pull/1364)。
 
-2026-09-20 按默认自动继任持续主线。Supervisor `01a0bec7-c92a-7630-897b-e057ee578ff7` 在 assigned 01ef 完成唯一启动链和完整交接，实际 Astra/medium、danger-full-access/never、自有环境及 gh/sudo。fetch 后 HEAD/main/origin/main=`a6134534480158d17871bbc0a703697f792ea774`，clean；唯一全局协调 [#1363](https://github.com/wcyws/xui/issues/1363)。
+用户“额度问题中断, 请继续(原班人马)”已执行：原PM/Worker/Reviewer沿原任务恢复，未创建替代Role。PM09 N10-F02 [#1366](https://github.com/wcyws/xui/pull/1366)已合并8db2f74c、#1365 CLOSED；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)齐全。原PM/Reviewer latest turn均自然completed/error=null后归档回核，clean39f5/62b5回收；Worker a45d与产品唯一分支由原PM先行收口。共享main已ff同步，全部已派Role最终返回，无待恢复任务。
 
-前任 `01a0be9b-a87d-7153-b70f-8f900d38a89d` latest turn 自然 completed/error=null、最终包确认继任实际启动；接管报告后已原生归档回核，无活动工作，fresh clean/detached 800f 定向回收。c002/锁、六 preservation refs、旧 stack 分支与 bundle 严格保全。[完整原文与事实](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md)。前轮全局 #1358 MERGED/#1356 CLOSED；Dependabot #1362 有 Open PR，保留。
+[证书依赖Review](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)确定下一片PM12 N09-F05真实文件安装与安装记录生产，再分别N09-F07→PM09 N10-F05。同库Meta可复用，PM12永久拥有记录/证书DTO；不新增repository/migration/PM00注册。后继需显式授权catalog新增F05→N03-F04及反向caller，普通具体字段由owning PM按Reference冻结。PM09对应依赖已进入最终README，PM12 current精确修订交接见Review。
 
-N10-F01/F03/F04 已交付，PM09 [N10-F02 本机 Core 指标 #1365](https://github.com/wcyws/xui/issues/1365) 正式任务 `01a0beca-bf1e-7193-af8d-5873d130d547` 已在 assigned 39f5 实际启动（Astra/medium、完全访问/never）。N04-F05 仅有 PID/RSS/start/exit，版本、重启计数及监听来源由 PM 按真实 Reference 自主冻结；跨 owner/shared contract 变化才上报。N09-F07 仍无实际证书出口；[只读 Reviewer 结论](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)确定下一片 PM12 N09-F05 真实安装及Meta记录，再分别F07→PM09 N10-F05；无需新repository/migration。Reviewer已自然完成后归档，62b5定向回收；不审批在途F02。完整 F06/IPC/SSH/polling/Agent 和中心账本不因此闭合。Supervisor 保持高层协调与全局文档职责，不实现、终验、返修或合并产品。
+本任停止新增派遣，完成原全局文档链后按默认规则自动创建并核验继任实际启动，再自然结束；继任fresh接管后持续主线，不继承本任冻结、不因接管立即再交接。Supervisor没有实现、终验、返修或合并产品。c002/锁、六preservation refs、旧stack分支/bundle严格保全；Dependabot#1362有Open PR，保留。
 
-继承实现覆盖555/1571点（35.3%）、203/534项（38.0%），不是端到端完成率。PM10独占共享累计贡献和中心B账本，PM09只观察/搬运；逐行时间、空状态、旧累计与水位边界见STATUS。Zcode按已启用协议自然查询与返回短回执，本片主线必需provider不可投递，不专门找活。
+继承覆盖558/1571点（35.5%）、204/534项（38.2%），非端到端完成率。PM10独占共享贡献与中心B水位账本，PM09观察/搬运不能替代资格/入账；空状态、旧累计与逐行时间边界仍见STATUS。Zcode协议保持启用，本片及下一证书前置均不可投递，相关Reserve无新增触发。
 
 ## 已交付文档结果
 
