@@ -103,6 +103,6 @@ c002目录/锁及tracked clean、六个preservation refs和旧stack证据包现�
 </codex_delegation>
 ```
 
-Supervisor `01a0be21-0c85-7951-8650-d8f10c3c58a5` 在 assigned `/home/capi/.codex/worktrees/f3e1/xui` 完成唯一启动链，实际 Astra/medium、danger-full-access/never，使用 capi 自有 HOME/CODEX_HOME 与 GitHub wcyws 认证。fetch 后 HEAD/main/origin/main 均为 `b8b500aed7ed57ad462738b11921677696e213fa`、clean。前任最新 turn `01a0be06-8898-7961-892b-c9063489d322` 自然 completed/error=null、末次工具完成且无活动工作；接管确认后原生归档，并从 archived 列表回核。
+Supervisor `01a0be21-0c85-7951-8650-d8f10c3c58a5` 在 assigned `/home/capi/.codex/worktrees/f3e1/xui` 完成唯一启动链，实际 Astra/medium、danger-full-access/never，使用 capi 自有 HOME/CODEX_HOME 与 GitHub wcyws 认证。fetch 后 HEAD/main/origin/main 均为 `b8b500aed7ed57ad462738b11921677696e213fa`、clean。前任最新 turn `01a0be06-8898-7961-892b-c9063489d322` 自然 completed/error=null、末次工具完成且无活动工作；接管确认后原生归档，并从 archived 列表回核；clean/detached e58f随后回收。
 
 #1341 MERGED/#1340 CLOSED、#1339 MERGED/#1338 CLOSED已fresh核对。c002目录和锁、tracked clean、六refs及old-stack.bundle存在；未重做归档逐文件字节验证，无广泛prune或旧stack修改。本次继续主线，PM10 `01a0be23-9e65-78b0-afe0-995f984fb4f2` 已实际启动于assigned 9927，Astra/medium、danger-full-access/never，负责C23-F03用户B策略持久来源最小前置。Supervisor仅核对高层生命周期，不接管产品验收；协调与后续事实见[#1342](https://github.com/wcyws/xui/issues/1342)。

@@ -26,7 +26,15 @@ PM10 C23-F01节点A额度/模式repository前置已由[#1341](https://github.com
 
 [最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)与PM README/task已合入main；Worker由PM自然完成后归档并回收f016与唯一任务分支。PM `01a0be08-d8de-7851-9cb5-431b18a52dc6` 已最终返回，最新turn自然completed/error=null，Supervisor已归档并回收干净6c5c。该片PM/Worker生命周期已闭合，#1339全局文档已合并；产品独立验收仍由PM负责，Supervisor未重做。
 
-本轮PM10 `01a0be23-9e65-78b0-afe0-995f984fb4f2` 已实际启动于assigned 9927，Astra/medium、完全访问/never；负责先查Reference与真实依赖，再冻结并交付C23-F03全局用户B策略持久来源最小前置。唯一Worker由PM创建管理，PM承担产品验收、merge和领域文档；本轮Supervisor不修改产品。C23-F01仅额度/模式持久化已具备，resetPolicy表示/执行、0额度的运行含义、完整setter与下发均未交付；不发明周期选项、默认放行或opaque reset。部分前置不计整个Function完成，不另派PM00重做2010生产迁移接入。
+PM10 C23-F03全局用户B策略持久化前置已由[#1345](https://github.com/wcyws/xui/pull/1345)合并`427a893d`，#1343 CLOSED。typed `GlobalClientPolicy{ClientID,QuotaBytes,Enabled,ExpiresAt}`与真实SQLite PutClientPolicy/GetClientPolicy已具备，新增2011经既有traffic.Definitions接入生产。显式0、启用状态、可空到期原值持久化；nil只表示无已保存到期，不定义资格，repository没有业务service/runtime caller。完整setter/reset表示与执行、账本和资格下发仍未交付，不增加完整Function数。
+
+[PM独立验收](https://github.com/wcyws/xui/pull/1345#issuecomment-5749019487)通过2项真实SQLite存取与8项生产迁移（含2子例）：2010→2011仅新增一项、重开不重复迁移、非空到期/NULL和0/启用值保留，非空身份/Binding/Draft/Node A保持原值；[最终head说明](https://github.com/wcyws/xui/pull/1345#issuecomment-5749048042)。Supervisor已核固定464ff1dd、最终67a20f44与merge六个产品路径相同，未重跑产品终验。PM README/task与C23-F03定向catalog已合入；N05-F01已准确改为单次入口，周期调用/生产装配单列缺口。
+
+[Reviewer依赖结论](https://github.com/wcyws/xui/issues/1342#issuecomment-5749020624)唯一推荐下一片为PM10 N05-F01真实单次采集：使用匹配实际Core的持久身份maps，把真实Stats写入既有Node SQLite累计。真实Stats/boot/policy/counter provider已具备，但尚无采集主入口，不能从测试种行或三字段readiness Snapshot直接宣称中心贡献来源已闭合。构造依赖、稳定node.id、部分提交/重开边界和最小官方Core验证见固定评论；不是定时采集、贡献出口、PM09搬运、中心账本/资格或Push/Apply。该片不执行额度，不依赖reset调度或0执行语义的产品选择。
+
+Reviewer已最终返回、自然completed/error=null后归档，干净ea16回收；PM09过期文档限制已在[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)交owner自然intake整理，不作为当前禁开发命令。PM10[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749064953)已返回，最新turn自然completed/error=null后已归档，clean 9927回收；Worker由PM归档、7d36及唯一产品分支均已回收。无待返回或需恢复Role。本轮因接管、发布故障与多轮Role通信积累上下文已停止新增调度，沿#1344持久化并自动交接；继任须fresh后再派采集任务，不能把本轮冻结当后继禁令。
+
+C23-F01额度/模式、C23-F03额度/启用/到期持久化均只是部分前置；完整reset/setter/下发仍缺，不发明周期或默认放行，不另派PM00重做2010/2011生产注册。
 
 四字段collection policy与Node严格消费不等于完整额度/资格；C09-F08只有绑定与身份。完整C23-F09须消费真实独立策略、资格与caller同次compiled；依赖未闭合前不启动完整PrepareDeployment/Push，不用空策略或全放行冒充。GetRevision、PM07 Push、节点Apply/真实回报仍为独立后继。
 
@@ -59,19 +67,19 @@ PM10 C23-F01节点A额度/模式repository前置已由[#1341](https://github.com
 | 不可变配置版本持久化 | C01-F23 [#1329](https://github.com/wcyws/xui/pull/1329) 保存显式ID及完整Frozen，migration2009与重复ID不覆盖已验证；repository不生成ID、不代表节点已应用，C10-F08已由#1333消费；见[PM17](../pm/PM17/README.md) |
 | 配置版本创建服务 | C10-F08 [#1333](https://github.com/wcyws/xui/pull/1333) 消费同次Frozen、生成ID并调用F23；失败零值且原cause，保存不等于节点应用；见[PM17](../pm/PM17/README.md) |
 | 部署Bundle纯组装 | C17-F09 [#1335](https://github.com/wcyws/xui/pull/1335) 接同次revision/compiled与显式opaque policy，真实wire及Node检查/提取通过；无完整策略、SSH或Apply；见[PM06](../pm/PM06/README.md) |
-| 节点额度/模式独立持久化 | PM10 C23-F01部分前置[#1341](https://github.com/wcyws/xui/pull/1341)，Put/Get与生产migration2010具备；无业务runtime接入、reset或下发，不计完整Function；[PM10](../pm/PM10/README.md) |
+| 独立节点与全局用户策略存储 | PM10 C23-F01[#1341](https://github.com/wcyws/xui/pull/1341)和C23-F03[#1345](https://github.com/wcyws/xui/pull/1345)部分前置：A额度/模式，B额度/启用/可空到期，真实Put/Get与生产2010/2011具备；无业务runtime/完整reset/下发，不计完整Function；[PM10](../pm/PM10/README.md) |
 | 单运行配置基础 | Bundle v2、目标检查、运行状态存取/IPC、服务绑定、Core启动与VLESS热移除已交付；[PM07](../pm/PM07/README.md)、[PM08](../pm/PM08/README.md)。这些基础不等于完整Apply或资格执行 |
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-2026-09-20 实现覆盖估算为 **539/1571功能点（34.3%，约三分之一）**，对应 **198/534个Function（37.1%）**。依据[固定基线](PROGRESS_2026-09-13.md)的181项/479点，定向核对其后main合并历史与current catalog，新增17个原未计入Function共60点；既有Function的补强/装配与文档不重复计数；本轮#1341只是C23-F01部分前置，不增加该完成数。当前ID/点数分母与基线一致，增量明细见[#1336](https://github.com/wcyws/xui/issues/1336)。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不能换算成完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
+2026-09-20 实现覆盖估算为 **539/1571功能点（34.3%，约三分之一）**，对应 **198/534个Function（37.1%）**。依据[固定基线](PROGRESS_2026-09-13.md)的181项/479点，定向核对其后main合并历史与current catalog，新增17个原未计入Function共60点；既有Function的补强/装配与文档不重复计数；本轮#1341/#1345仅为C23-F01/F03部分持久前置，不增加该完成数。当前ID/点数分母与基线一致，增量明细见[#1336](https://github.com/wcyws/xui/issues/1336)。这是继承基线的实现覆盖估算，未重做全仓逐项验收，不能换算成完整用户流程完成率；完整策略、Push/Apply与回报、流量账本及相关UI仍未闭环。
 
 ## 尚未闭合的主链
 
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装已交付；PM07完整策略装配/Push编排、PM08节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。节点计数与四字段采集policy存储已有；中心A额度/模式repository与生产migration2010已交付；重置、完整setter、B策略/账本及资格仍缺，不能混为同一存储能力。
+4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。节点计数与四字段采集policy存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、重置、完整setter、账本及资格仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
