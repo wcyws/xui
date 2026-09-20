@@ -10,10 +10,14 @@ A节点额度/模式[#1341](https://github.com/wcyws/xui/pull/1341)、B全局用
 
 PM10 N05-F01已由[#1349](https://github.com/wcyws/xui/pull/1349)合并`ef1f43d2`、#1347关闭。[独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)5主用例/3mode子例PASS，无SKIP；同次compiler双入口真实Core→Stats→production SQLite/reopen及部分提交恢复已证明，验收/final/merge产品树一致。README/task/N05-F01 input/state已入main，调用/归属不变；[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749263393)。Worker自然完成后由PM归档，bacd与唯一产品分支回收；PM最终返回并自然completed/error=null后，Supervisor已原生归档并回核，clean af97回收。
 
-实现覆盖新增N05-F01的1项/5点，现544/1571点（34.6%）、199/534项（37.3%），仍是继承基线的实现估算，不是端到端完成率。fresh N05-F07依赖尚缺的N03-F13计数列表读，新正式PM10 `01a0be64-a34a-71c1-91a2-07694492392e` 已在assigned 7a5d启动，只补此最小前置（实核Astra/medium、完全访问/never）；周期调用、贡献出口、中心账本/资格、完整策略与Push/Apply仍独立。
+N03-F13持久计数列表由[#1351](https://github.com/wcyws/xui/pull/1351)合并`7ea205ce`、#1350关闭。[独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)真实SQLite3主例/4筛选子例PASS，无SKIP；全字段/精确scope筛选/顺序/重开不变与错误保因成立，fixed/final/merge产品树一致。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)。两份旧counter文档只修过期采集caller状态。Worker与PM均自然完成归档，6137/7a5d及唯一分支回收，无待返回Role。
+
+本轮N05-F01与N03-F13新增2项/7点，实现覆盖现546/1571点（34.8%）、200/534项（37.5%），仍是继承基线估算，不是端到端完成率。下一候选N05-F07需fresh冻结最小贡献出口及必要跨PM合同，不能直接开整条账本/资格；周期调用、PM09搬运、完整策略与Push/Apply仍独立。
 PM09旧#1303禁开发措辞已交[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)由owner自然整理，不作为当前禁令。Zcode按已启用协议自然检查公开返回与相关Reserve，不为主线采集状态源投递。
 
 c002曾缺失后恢复；本次目录/锁/tracked clean、六refs与bundle已核，旧分支和stack继续保全，未重做全字节核验，禁止广泛prune。
+
+本轮上下文已较长，停止新增调度；两PM均已自然返回收口，沿#1348完成全局文档后自动创建/核验继任。旧Supervisor只等新任务实际启动后自然结束，继任fresh确认后归档；无需用户搬提示或再说开始。
 
 ## 已交付文档结果
 
