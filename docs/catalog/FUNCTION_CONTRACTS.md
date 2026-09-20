@@ -8241,11 +8241,11 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | PID/RSS/version/start/restart/listeners。 |
-| Input | 无 |
-| Output | XrayMetrics |
+| Input | context.Context；NewXrayMetricsCollector绑定真实N04-F05与本机systemctl/proc，只读固定xray.service |
+| Output | XrayMetrics：nullable Runtime(PID/RSSBytes/StartedAt/ExitStatus)、Version、AutomaticRestartCount、Listeners(Protocol/Address/Port)；Unavailable按段保留底层cause文本 |
 | Caller / actor | N10-F06 |
 | Calls | N04-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 单次复用N04-F05；活PID的/proc/PID/exe version与同PID fd/net观察TCP LISTEN和未连接bound UDP；systemd NRestarts仅自动重启计数，可被非自动start/reset-failed重置，非历史总数。PID0保留runtime，version/listeners不可用；成功空listeners为非nil空列表，失败段nil且独立成功保留。不缓存/重试/改系统，不证明配置应用或业务ready，非原子跨源快照。 |
 | Result / debug | 不依赖公网 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

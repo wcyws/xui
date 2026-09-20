@@ -42,7 +42,7 @@ PM 唯一集成 `docs/pm/PM09/README.md` 和两 catalog 中 N10-F02 input/output
 - `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test -mod=readonly ./internal/node/metrics -run '^TestXrayMetricsCollectorAgainstPinnedXray$' -count=1 -v` 通过。该测试启动上述真实官方 Core loopback fixture，实际读取 N04-F05 PID/RSS、`/proc/<pid>/exe version`、同 PID fd/net TCP/UDP，并排除当前测试进程控制 socket；systemctl 仅为 protocol fixture，不是 systemd 服务验收。
 - `XUI_EXPECT_SYSTEMD_UNAVAILABLE=1 /usr/local/go/bin/go test -mod=readonly ./internal/node/metrics -run '^TestXrayMetricsCollectorReportsRealSystemdFailure$' -count=1 -v` 通过。当前 PID1 是 `supervisord`；未注入时生产 `systemctl` 真实失败被保留为 runtime 与 `NRestarts` 的独立 cause，未宣称真实 systemd 服务部署通过。
 - 证据边界：测试 fixture 仅 loopback 且自动清理；未改系统服务、未探测公网。collector 不提供跨段原子快照、readiness、配置端口推断、完整 Push 或 F06 外层错误/时延。
-- 正式实现提交为 `8bd47787daaa8d70763412f486b22f84c72188fe`；唯一 PR [#1366](https://github.com/wcyws/xui/pull/1366) 已创建并保持 OPEN，当前实现 head 为该提交。task 文档本次收尾提交会仅补充最终 Worker/PR 证据，不改变产品代码。
+- 正式实现提交为 `8bd47787daaa8d70763412f486b22f84c72188fe`；唯一 PR [#1366](https://github.com/wcyws/xui/pull/1366) 已创建并保持 OPEN，Worker收尾提交为 `1a5120263dd2a5e708efd71cbd9aa22a1ca71cc7`，仅补task证据，产品树不变。
 
 ## 最小验证与证据边界
 
@@ -51,3 +51,13 @@ PM 唯一集成 `docs/pm/PM09/README.md` 和两 catalog 中 N10-F02 input/output
 记录最小命令、实际值、来源对照与限制；不运行全仓 go test/lint/无关矩阵。Worker 提交并 push 原分支、创建唯一 PR 关联 #1365/#805，返回 fixed head、路径、验证、真实 Role/权限/cwd 后自然结束，待 PM 独立验收；同一 PR 返修。PM 完成合并/Worker自然终态归档回核和精确干净工作树/分支回收，PM保持可见交Supervisor归档。
 
 Worker 不读取、管理或等待 Zcode。PM intake 已完整读协议及 #287/#288/#289/#292：none（本片主线必需provider，无新manifest ID/新Dashboard Nodes Task DTO/PM16资产brief/formatter）。
+
+## PM 独立验收与交接
+
+实现 fixed head `8bd47787daaa8d70763412f486b22f84c72188fe` 在 PM assigned39f5 独立验收通过，[原PR验收记录及可复现补充测试](https://github.com/wcyws/xui/pull/1366#issuecomment-5749958549)。`XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray XUI_EXPECT_SYSTEMD_UNAVAILABLE=1 /usr/local/go/bin/go test -mod=readonly ./internal/node/metrics -run TestXrayMetrics -count=1 -v`：6 PASS、0.060s、无SKIP。生产构造器/N04-F05/实际exe/proc链和失败语义已逐行核对；PM初读发现的collector自身netns路径、未绑定UDP两项已在同一实现修正，未改其他Function。
+
+一次临时Go overlay额外证正常socket-free活子进程返回非nil空列表、真实fd/net ENOTDIR失败保留nil与准确path/cause；2 PASS、0.063s，未修改产品文件。真实Core样本PID1449245、RSS33517568 bytes、version26.7.28、TCP127.0.0.1:37525、UDP127.0.0.1:58521，控制进程socket排除。StartedAt与NRestarts=3是明确systemctl协议fixture值，不是活systemd证据。官方zip SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40` 与GitHub release digest一致，binary与其zip entry校验一致。
+
+实际runtime/systemctl失败含phase=systemd及exit status 1，NRestarts独立失败同样保留；cause为文本，不保留可供errors.Is的error对象。IPv6地址映射由fixture验证，本轮live Core为IPv4。当前容器不证明真实systemd服务成功、自动重启生命周期或业务ready；不把测试fixture的重启数/时间当产品观察。F06/IPC/SSH/polling/生产Agent/中心水位资格与完整Push仍独立。
+
+用户额度中断后明确“原班人马”恢复；同一PM/Worker/Issue/branch/PR继续，无替代Role或额外额度探测。Worker最新turn `01a0bee5-6a31-7741-98bf-ed4602ec7cd7` 已自然completed/error=null，assigneda45d clean/detached，最终包已交PM。PM已接管原分支，README领域索引与两catalog仅N10-F02 input/output/state字段同步；原PR合并与Worker归档/精确回收最终事实写#805。PM保持visible，assigned clean/detached后交Supervisor归档，不自行下一Function。

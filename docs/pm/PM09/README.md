@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md) / [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。PM `01a0beca-bf1e-7193-af8d-5873d130d547`（assigned39f5，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/sudo/gh）已 fresh 核对基线 `a6134534` 与只读来源。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`；Worker 创建待核验，PR待实现。N04-F05复用、实际 executable version、systemd自动重启计数、进程socket合同和Reference见task；不扩F06/装配/readiness。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md) / [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。PM `01a0beca-bf1e-7193-af8d-5873d130d547`（assigned39f5，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/sudo/gh）已 fresh 核对基线 `a6134534` 与只读来源。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`；正式 Worker `01a0bece-2f47-7762-a898-382b6886673e`（assigneda45d，实际 Luna/max、同权限/自有环境）已交付 [PR #1366](https://github.com/wcyws/xui/pull/1366)，实现 fixed head `8bd47787daaa8d70763412f486b22f84c72188fe` 已经 PM 在 assigned39f5 独立验收：六项定向测试全部通过、无SKIP，另证正常空监听与真实fd/net读取失败。额度中断后按用户“原班人马”授权恢复同一任务，Worker 已自然返回（latest turn `01a0bee5-6a31-7741-98bf-ed4602ec7cd7` completed/error=null）；PM负责原PR集成/合并及归档回核、精确干净工作树/分支回收，最终生命周期见#805。N04-F05复用、实际 executable version、systemd自动重启计数、进程socket合同和Reference见task；不扩F06/装配/readiness。
 
 [N10-F01](workers/n10-f01-collect-system-metrics.md) 已沿 #1360/#1361 交付并自然完整收口，真实系统来源和验证限制见 task，[最终生命周期包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)。
 
@@ -237,3 +237,9 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 `CollectSystemMetrics() SystemMetrics` 返回八段 nullable typed 观察和分段 `Unavailable` 原因；读取失败不伪装 0、不短路无关段。CPU 为本次 100ms aggregate busy（排除 idle/iowait）；load 为 1/5/15 分钟原值；memory/swap/根文件系统为 bytes，disk free 使用 Bavail；全部网卡逐项累计 rx/tx bytes，含 loopback/virtual、不合计；uptime 秒、kernel release。Linux sysinfo 为 load/swap/uptime 来源，uname 为 kernel 来源；CPU/memory/disk/net 使用固定 gopsutil v4.26.8，详细 provider 口径、依赖和 Reference 采用/拒绝见 task。
 
 系统各段为近邻只读观察，不宣称原子统一时刻、完整遥测已通或用户 B 账本值；无历史缓存/EMA/daemon/重试/网络探测。N10-F06 外层、IPC/SSH/polling/生产 Agent 装配仍独立，原 N10-F03/F04 与 readiness/TrafficContributionSnapshot 不变。
+
+## N10-F02 本机 Core 指标边界
+
+`NewXrayMetricsCollector().CollectXrayMetrics(ctx) XrayMetrics` 只读固定 `xray.service`，单次复用 PM08 N04-F05 的 PID/RSSBytes/StartedAt/ExitStatus。活进程版本来自 `/proc/<pid>/exe version`；同PID fd inode及net表给出IPv4/IPv6 TCP LISTEN和未连接、已绑定端口的UDP，不含其他进程socket。`AutomaticRestartCount` 是systemd NRestarts的自动重启计数，非手动/历史重启总数，服务下次非自动start或reset-failed可清零；collector不改计数。
+
+四个nullable段加`Unavailable`原因文本：失败不伪装0，独立成功保留；PID0是合法runtime，版本和监听明确不可用；正常无socket是非nil空列表。近邻观察非跨源原子快照，PID/版本/监听不证明配置应用或业务ready。无新依赖/cache/daemon/retry/公网探测/系统修改；F01/F03/F04不变。真实官方Core/proc验证已通过，当前容器PID1为supervisord，systemd成功接口使用明确protocol fixture，未注入真实失败另验；不宣称真实systemd部署验收。完整接口、Reference及可复查证据见[本片task](workers/n10-f02-collect-xray-metrics.md)。F06外层及传输/Agent装配仍独立。
