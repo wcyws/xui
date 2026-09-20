@@ -92,3 +92,11 @@ N10-F02当前容器非systemd，成功systemd时间/重启与IPv6历史证据为
 Supervisor唯一全局分支`codex/supervisor-snapshot-ipc-1383`，仅六全局文档。PM09独立Function Issue/branch/PR，产品限新增telemetry snapshot handler/test与必要同目录wire文件，README/F08task及两catalog本Function字段。无业务删除或未完成债。
 
 Zcode: none（本片是主线必需依赖；Reserve尚无新Reference ID、accepted Dashboard/Nodes/Task独立语料消费价值、PM16brief或formatter/version触发）。公开队列在自然调度/等待/收口fresh核验，不声称后台通知。
+
+## PM09冻结与启动
+
+PM09 `01a0bf7b-b1fb-7212-9a20-2e676d375262` 的启动包及rollout交叉核实assigned ef80，Astra/medium、danger-full-access/never，capi自有环境、gh=wcyws与sudo。fetch基线0bba274c，唯一[Function #1385](https://github.com/wcyws/xui/issues/1385)、分支`codex/pm09-n02-f08-handle-snapshot`，setup45447a84。
+
+`NewSnapshotHandler(provider) command.Handler`绑定真实F07，命令`snapshot`沿现有command信封、无业务参数。五段各含原value、整数纳秒duration_ns、null或exact Error()文本；原Value DTO/Unavailable保留，分段失败仍保data，顶层ok只表示JSON输出成功，不是ready。wire类型同handler文件，产品仅两个新增文件；PM09 README/F08task和两catalog仅本Function五类字段，六文件范围。
+
+PM实际获取3x-ui2730e4d的controller/server.go:43-109及service/server.go状态链，采用薄adapter，拒绝cache/后台/零值吞错。已核公开Issue/task与短包一致；Worker创建与实际启动验收由PM负责。Zcode none：主线必需不可投，四Reserve无新manifest、独立Dashboard/Nodes/Task语料、PM16brief或formatter触发；公开返回fresh为空。
