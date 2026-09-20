@@ -40,4 +40,33 @@ XUI基线 `internal/controller/nodes/create.go:29–47,65–82,121–128` 已采
 
 ## 当前状态
 
-PM `01a0bdd6-e400-72c1-952c-4e5ebf410f2b`，assigned3627；实际Astra/medium/danger-full-access/never，capi HOME=/home/capi、CODEX_HOME=/home/capi/.codex、gh wcyws、sudo -n true已核；fresh fetch无prune，main/origin/main/HEAD均为上述基线。Worker待创建。
+PM `01a0bdd6-e400-72c1-952c-4e5ebf410f2b`，assigned3627；Worker实际 assigned cwd 为
+`/home/capi/.codex/worktrees/39c7/xui`，唯一分支为本文件指定的
+`codex/pm17-c10-f08-create-revision`，基线与当前任务冻结提交已 fresh 核对。当前 Linux 用户为
+`capi`，`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，gh 身份为 `wcyws`；本会话工具环境为
+完全访问、approval `never`。当前环境通过 `/home/capi/.local/go1.27.1/bin/go` 提供 Go 工具链。旧
+c002/锁、六个 `refs/pm17-preserve`、旧分支与 `/tmp/xui-pm17-f21-preservation/` 均已核对保留，未
+prune、checkout、rebase、merge 或删除旧 stack。
+
+## Worker current evidence (2026-09-20)
+
+- 产品提交 `9c61ca50`（完整 SHA 以 GitHub PR head 为准）新增 `RevisionWriter`、
+  `NewRevisionService(writer)` 和 `CreateRevision(ctx, frozen)`。服务一次生成 16 字节
+  `crypto/rand` opaque hex ID，一次把完整 `FrozenCompilation` 传给 F23 writer；输入 `CreatedAt`
+  保持零值，由 repository 生成；生成失败不调用 writer，provider 错误返回零值并保留原 cause，成功
+  原样返回 provider 持久结果。没有重读 Draft/Client、重编译、重试、缓存或额外事务。
+- `internal/controller/drafts/create_revision_test.go` 覆盖一次调用、原 context/完整冻结值、生成失败、
+  provider 原 cause/零值和 unavailable 依赖；
+  `create_revision_integration_test.go` 使用真实 app migrations、Draft/PM04 repositories、
+  `CompileFrozen`、F23 SQLite repository，冻结后修改源 Draft/Client，同一 Frozen 两次追加不同 ID，
+  关闭并 reopen 后直接 SQL 读回两行完整 Frozen 及变更后的源表。
+- 定向验证通过：
+  `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -run '^(TestRevisionService|TestCreateRevision|TestCompileFrozen)' -count=1 -v`；
+  `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/drafts -count=1`；gofmt 与
+  `git diff --check` 通过。未运行全仓测试、全量 lint 或覆盖率工程。
+- Reference 实读并采用 `/tmp/pm17-f23-evidence/reference/config-profile.entity.ts` 与
+  `config-profile.repository.ts` 的显式实体/ID/时间与 repository 返回边界；拒绝 mutable update、
+  关联重读及 Nest/Prisma 框架。并实读 `internal/controller/nodes/create.go`，采用其私有生成器、
+  16-byte `crypto/rand` + hex、一次持久化的最小形状。
+- 允许路径仅本 service、定向测试和本 task；store/migration/app/HTTP/compiler、旧 F23、旧 stack、
+  PM README/catalog/tracking 均未修改。无本项未完成债；PR 创建后在此补充唯一 PR head/链接。
