@@ -75,13 +75,11 @@ func (r *CounterRepo) List(filter CounterFilter) ([]TrafficCounter, error) {
 			&xrayBootID,
 			&updatedAtRaw,
 		); err != nil {
-			_ = rows.Close()
 			return nil, counterRepoListFailure(filter, "scan", err)
 		}
 
 		counter.UpdatedAt, err = time.Parse(time.RFC3339Nano, updatedAtRaw)
 		if err != nil {
-			_ = rows.Close()
 			return nil, counterRepoListFailure(filter, "parse_updated_at", err)
 		}
 		counter.Scope = TrafficScope{Type: scopeType, ID: scopeID}
@@ -89,7 +87,6 @@ func (r *CounterRepo) List(filter CounterFilter) ([]TrafficCounter, error) {
 		items = append(items, counter)
 	}
 	if err := rows.Err(); err != nil {
-		_ = rows.Close()
 		return nil, counterRepoListFailure(filter, "rows", err)
 	}
 	if err := rows.Close(); err != nil {

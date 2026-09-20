@@ -10,6 +10,8 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
+	sqlite "modernc.org/sqlite"
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 func TestCounterRepoListFiltersOrdersAndPreservesFields(t *testing.T) {
@@ -143,6 +145,13 @@ func TestCounterRepoListPersistsAcrossReopenAndMigrateIsUnchanged(t *testing.T) 
 	if err != nil {
 		t.Fatalf("AddDelta(first): %v", err)
 	}
+	firstList, err := NewCounterRepo(first).List(CounterFilter{ScopeType: scope.Type, ScopeID: scope.ID})
+	if err != nil {
+		t.Fatalf("List(first): %v", err)
+	}
+	if !reflect.DeepEqual(firstList, []TrafficCounter{want}) {
+		t.Fatalf("List(first) = %#v, want %#v", firstList, []TrafficCounter{want})
+	}
 	beforeMigrations := readCounterMigrationState(t, first)
 	if err := first.Close(); err != nil {
 		t.Fatalf("Close(first): %v", err)
@@ -165,12 +174,20 @@ func TestCounterRepoListPersistsAcrossReopenAndMigrateIsUnchanged(t *testing.T) 
 		t.Fatalf("migration state after reopen = %#v, want %#v", afterMigrations, beforeMigrations)
 	}
 
-	got, err := NewCounterRepo(reopened).List(CounterFilter{ScopeType: scope.Type, ScopeID: scope.ID})
+	reopenedRepo := NewCounterRepo(reopened)
+	got, err := reopenedRepo.List(CounterFilter{ScopeType: scope.Type, ScopeID: scope.ID})
 	if err != nil {
 		t.Fatalf("List(reopened) error = %v", err)
 	}
 	if !reflect.DeepEqual(got, []TrafficCounter{want}) {
 		t.Fatalf("List(reopened) = %#v, want %#v", got, []TrafficCounter{want})
+	}
+	reopenedGet, err := reopenedRepo.Get(scope)
+	if err != nil {
+		t.Fatalf("Get(reopened) error = %v", err)
+	}
+	if !reflect.DeepEqual(reopenedGet, want) {
+		t.Fatalf("Get(reopened) = %#v, want %#v", reopenedGet, want)
 	}
 }
 
@@ -186,6 +203,13 @@ func TestCounterRepoListPreservesSQLiteReadAndTimestampCauses(t *testing.T) {
 		t.Fatalf("List(unmigrated) result = %#v, want nil", got)
 	}
 	assertCounterRepoListFailure(t, err, "query")
+	var sqliteErr *sqlite.Error
+	if !errors.As(err, &sqliteErr) || sqliteErr == nil {
+		t.Fatalf("List(unmigrated) error = %T %v, want concrete *sqlite.Error cause", err, err)
+	}
+	if sqliteErr.Code() != sqlite3.SQLITE_ERROR {
+		t.Fatalf("List(unmigrated) sqlite error code = %d, want SQLITE_ERROR (%d)", sqliteErr.Code(), sqlite3.SQLITE_ERROR)
+	}
 
 	db := openCounterListProductionDB(t)
 	repo := NewCounterRepo(db)
