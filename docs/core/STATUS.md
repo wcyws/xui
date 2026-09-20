@@ -20,6 +20,8 @@ PM09 F06任务01a0bf36 latest01a0bf36-d42d-7fb1-83d6-7c21b44d0c23自然completed
 
 现中心三字段readiness Snapshot不作为完整Node采集DTO或覆写目标；不以空数据断言ready、不吞真实错误、不将多源观察说成原子，不复制PM10流量或PM12证书真相。F07/IPC/SSH/polling/Agent、完整ACME/限制和中心B账本仍分片实现。继任持续主线，不继承前任冻结、不因接管立即交接。
 
+本任接管历史、两片产品协调与额度恢复记录累积后停止新增派遣；已交付F06，继续等待当前F07 PM完成合并并自然最终返回，不催促或中断。全部已派Role返回后fresh持久化唯一全局#1377/#1378，再按默认规则自动创建并核验继任实际启动；继任不继承本任冻结。
+
 ## 当前产品推进
 
 N10-F06 [#1380](https://github.com/wcyws/xui/pull/1380)已合并40f41f8b，#1379 CLOSED。[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)三项PASS/0SKIP/0.598s与[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)完整。真实五来源同步各一次，typed Value/Duration/Err保留原DTO、正常空、内部Unavailable与exact cause，独立成功段不因其他段失败丢失；只读近邻观察，无ready/统一时间/缓存或wire编码。六文件、534项及原调用边不变。
