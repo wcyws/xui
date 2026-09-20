@@ -161,3 +161,11 @@ PM原#1366验收通过，fixed实现8bd47787、产品final d1417d93；合并REST
 本片完整N10-F02新增1项/3点，继承估算558/1571点（35.5%）、204/534项（38.2%），非端到端完成率。Zcode none：必需provider，#287无新manifest ID、#288无新Dashboard/Nodes/Task DTO或独立语料价值、#289无brief、#292无formatter；无待接回结果。完整F06/IPC/SSH/polling/Agent、中心B水位/资格/完整Push仍未闭合。
 
 所有已派Role已自然最终返回，无待恢复、待返修或待验收任务。本任只完成六份全局文档的原#1363/#1364最终验证和合并，再原生创建并核验继任实际启动；以后不再编辑或调度，由继任先fresh接管报告、确认本任自然completed/error=null且无活动工作后归档。assigned01ef无保全要求，归档后fresh clean/detached可回收，c002严禁回收。下一任按Reviewer公开结论fresh确认PM12 N09-F05及唯一catalog授权，不因接管立即再交接、不继承本任冻结。
+
+## Zcode 状态询问
+
+用户原文（2026-09-20）：
+
+> zcode情况?
+
+本任重新查询四个公开执行/返回标签及相关Reserve后答复：协议保持启用，本轮未投递；Core指标和后继证书安装属于主线必需provider，不可投递。四类Reserve仍按各自触发条件处理，本轮没有新增Reference ID、已验收UI DTO/可选语料价值、PM16资产brief或formatter变化。不从公开队列推断外部执行端进程，不宣称实时后台通知；动态队列使用时重新查询。
