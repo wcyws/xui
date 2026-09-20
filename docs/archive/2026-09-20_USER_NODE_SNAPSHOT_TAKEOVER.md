@@ -104,3 +104,15 @@ PM实读3x-ui2730e4d的server.go Status/GetStatus（67-142、462-676），采用
 Zcode: none（#287没有新增accepted Reference ID；#288仅本地Go外层，未形成accepted稳定Dashboard/Nodes/Task DTO或独立语料需求；#289无PM16brief；#292无formatter/version；本片为主线依赖不可投）。PM短回执与Supervisor自然节点fresh事实一致。
 
 PM补包确认Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` 已在assigned9b10实际启动，Luna/max、danger-full-access/never，自有环境；无fallback或重复创建。PM已将启动与本Function catalog同步于c4dd5f49，唯一产品[PR #1380](https://github.com/wcyws/xui/pull/1380)，由PM负责固定提交独立验收及完整生命周期。
+
+## N10-F06交付及自然终态
+
+N10-F06 [#1380](https://github.com/wcyws/xui/pull/1380)已合并40f41f8b，#1379 CLOSED。[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)三项PASS/0SKIP/0.598s与[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)完整。真实五来源同步各一次，typed Value/Duration/Err保留原DTO、正常空、内部Unavailable与exact cause，独立成功段不因其他段失败丢失；只读近邻观察，无ready/统一时间/缓存或wire编码。六文件、534项及原调用边不变。
+
+Worker fixed/final59bab169；PM fixed60074e2b；finalfc3d1d37；merge40f41f8b。metrics树6dd3cad44f14fcf0805b6caa639d4ebdbcf1ca74一致，final/merge整树d20ed62c1067f1f21e12803a346396455a37e744一致。Supervisor fresh核MERGED/CLOSED、实际六路径及真实F06调用五collector，只核高层，不重跑产品终验。PM独立三例的真实来源/空/错误/只读及cause边界见公开验收；证书和流量原owner不变。
+
+PM09 F06任务01a0bf36 latest01a0bf36-d42d-7fb1-83d6-7c21b44d0c23自然completed/error=null且完整包返回后已归档回核，clean/detached4116定向回收；Worker9b10和唯一产品分支由PM收口。共享main已正常ff同步40f41f8b。Supervisor只核高层/树/公开证据，没有产品终验。
+
+新正式PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 已在assigned50c4实际启动N10-F07结构化快照出口，actual Astra/medium、danger-full-access/never与自有环境按启动链核验。仅复用F06、绑定真实collector并返回同一Go DTO；具体最小方法/constructor由PM实读Reference/provider后冻结，catalog唯一集成仍只F07五字段。产品仅metrics/get_node_snapshot.go及test，PM09 README/task；不扩IPC/JSON/CLI/Agent或覆写Controller readiness。PM自己管理Worker与产品验收/合并。
+
+本片净增1项/2点，继承569/1571点、208/534项；不是端到端完成率。Zcode none回执与fresh Reserve一致，无新增Reference ID/UI wire DTO独立语料/brief/formatter触发。

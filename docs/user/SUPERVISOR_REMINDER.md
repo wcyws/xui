@@ -10,7 +10,11 @@
 
 前任证书读侧[#1374](https://github.com/wcyws/xui/pull/1374)、同DTO collector[#1376](https://github.com/wcyws/xui/pull/1376)及全局[#1372](https://github.com/wcyws/xui/pull/1372)已fresh确认MERGED；[完整最终包](https://github.com/wcyws/xui/issues/1371#issuecomment-5750390343)与临时交接逐字一致。已收口Role不恢复，证书安装/读侧/consumer不重做。
 
-正式PM09 `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 已在App assigned4116启动唯一N10-F06单次节点快照组合。复用现有系统/Core/运行配置/累计贡献/证书五来源，保留各段耗时、成功/正常空/失败与来源内部Unavailable；PM已实际Reference/provider后冻结[Function #1379](https://github.com/wcyws/xui/issues/1379)：BuildNodeSnapshot(ctx,collectors)，每段原值/Duration/Err；F01/F02内部Unavailable保留，Go调用合同无wire编码。PM09永久拥有外层并唯一集成两catalog仅F06五字段，原调用边/534项不变。PM自行创建管理Worker、验收/返修/合并产品；Supervisor只核高层证据和生命周期。
+N10-F06 [#1380](https://github.com/wcyws/xui/pull/1380)已合并40f41f8b，#1379 CLOSED。[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)三项PASS/0SKIP/0.598s与[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)完整。真实五来源同步各一次，typed Value/Duration/Err保留原DTO、正常空、内部Unavailable与exact cause，独立成功段不因其他段失败丢失；只读近邻观察，无ready/统一时间/缓存或wire编码。六文件、534项及原调用边不变。
+
+PM09 F06任务01a0bf36 latest01a0bf36-d42d-7fb1-83d6-7c21b44d0c23自然completed/error=null且完整包返回后已归档回核，clean/detached4116定向回收；Worker9b10和唯一产品分支由PM收口。共享main已正常ff同步40f41f8b。Supervisor只核高层/树/公开证据，没有产品终验。
+
+新正式PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 已在assigned50c4实际启动N10-F07结构化快照出口，actual Astra/medium、danger-full-access/never与自有环境按启动链核验。仅复用F06、绑定真实collector并返回同一Go DTO；具体最小方法/constructor由PM实读Reference/provider后冻结，catalog唯一集成仍只F07五字段。产品仅metrics/get_node_snapshot.go及test，PM09 README/task；不扩IPC/JSON/CLI/Agent或覆写Controller readiness。PM自己管理Worker与产品验收/合并。
 
 现中心三字段readiness Snapshot不作为完整Node采集DTO或覆写目标；不以空数据断言ready、不吞真实错误、不将多源观察说成原子，不复制PM10流量或PM12证书真相。F07/IPC/SSH/polling/Agent、完整ACME/限制和中心B账本仍分片实现。继任持续主线，不继承前任冻结、不因接管立即交接。
 
