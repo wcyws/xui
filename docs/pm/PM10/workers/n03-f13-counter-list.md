@@ -1,23 +1,29 @@
 # N03-F13 — CounterRepo.List
 
-PM10 / N03-F13 (2 points), tracking #715, coordination #1346.
+PM10 / N03-F13 (2 points), tracking #715, coordination #1346, Issue #1350.
 
-Provide the real read-only SQLite CounterRepo.List prerequisite for N05-F06/F07. Existing collection #1349 remains delivered; F07 is not delivered here.
+## Current contract
 
-Frozen interface: `List(filter CounterFilter) ([]TrafficCounter, error)`; package-local exported `CounterFilter{ScopeType string; ScopeID string}`. Empty fields mean unrestricted, nonempty fields are exact parameterized equality combined with AND (no trimming, case conversion, or scope enum validation). Order `scope_type ASC, scope_id ASC`. Return all persisted fields, non-nil empty collection on no match, nil collection on query/scan/iteration/time parse failure with original cause. Use existing CounterRepo DB ownership and diagnostics style; no new context argument. Never remeasure node inbound/outbound lanes as user upload/download.
+`List(filter CounterFilter) ([]TrafficCounter, error)` is a read-only prerequisite for N05-F06/F07. `CounterFilter` is package-local and exported with `ScopeType string` and `ScopeID string`. Empty fields are unrestricted; nonempty fields use exact parameterized equality combined with `AND` (no trimming, case conversion, or scope enum validation). Results are ordered by `scope_type ASC, scope_id ASC` and contain every persisted `traffic_counters` field. A no-match result is a non-nil empty collection. Query, scan, iteration, or RFC3339Nano timestamp parse failures return a nil collection and a DomainError that preserves the original cause. The method uses the caller-owned, already-open and migrated DB, has no context argument, and never remeasures node inbound/outbound lanes as user upload/download.
 
-Worker allowlist: internal/node/state/counters/list.go, list_test.go; docs/pm/PM10/workers/n03-f13-counter-list.md. PM only: docs/pm/PM10/README.md and N03-F13 input/output/state entries in docs/catalog/FUNCTION_CONTRACTS.md and active_function_ownership.csv. Calls/Caller/ID/points/owner unchanged. No other Function/shared DTO/schema/migration/Get/AddDelta/collection changes or business deletion.
+The Worker allowlist was `internal/node/state/counters/list.go`, `internal/node/state/counters/list_test.go`, and this task file. No Get/AddDelta, schema/migration, collection, shared DTO, or other Function code was changed. PM owns `docs/pm/PM10/README.md` and the N03-F13 input/output/state entries in `docs/catalog/FUNCTION_CONTRACTS.md` and `docs/catalog/active_function_ownership.csv`; Calls/Caller/ID/points/owner remain unchanged.
 
-Evidence: production MigrateStateDB real SQLite; seed a few existing scopes with Get/AddDelta, list all/filter/AND in explicit order with every field preserved, empty collection, close/reopen unchanged counters and migration state; genuine SQLite read and timestamp parse errors preserve cause and return no partial list. Focused counter package only, no full-repo test/lint or official Core rerun.
+## Implementation and evidence
 
-Reference: XUI actual internal/controller/store/tasks/list.go at 300480efa9dff25eb0da1524fcd1d7b32bfc1cd7 for optional exact filters/AND and nil-on-error; internal/controller/store/nodes/list.go at baseline ef1f43d22d010c4a3882ceeabc124b885b195353 for stable identity order. Existing counters/repository.go, migration traffic_counters and PM10 Get/independent cycle docs fix fields/error/ownership semantics. Do not copy Task status validation, context, paging or unrelated lifecycle machinery.
+Implementation commits: `924e24f36722674433c272db81d8645da6361258` (implementation and first evidence) and final product head `25f7e109e7a638f67cbd149657237de930b362ed` (reopen/cause evidence and rows-close cleanup), on the detached `codex/pm10-n03-f13-counter-list-1350` delivery checkout based on frozen task commit `d4d94859b586080971978eccf2d0d105d512a236`.
 
-PM 01a0be64-a34a-71c1-91a2-07694492392e: assigned 7a5d, verified Astra/medium, danger-full-access/never, capi own HOME/CODEX_HOME/gh/sudo; baseline ef1f43d2. One formal Luna/max Worker will be created and verified. PM independently accepts/merges and closes Worker resources. No workaround/debt. No N05-F06/F07, PM09/IPC, ledger, eligibility, reset/quota, timer, Push/Apply.
+`list.go` builds only the two optional exact predicates, scans all nine stored columns, parses `updated_at` with `time.Parse(time.RFC3339Nano, ...)`, returns a non-nil empty slice on success, and discards partial rows on every read/parse failure while wrapping the cause in the package diagnostic event/code. `list_test.go` uses production `OpenStateDB` and `MigrateStateDB` with real SQLite and proves shuffled scopes, all/filter/AND/exact matching, stable order, all fields including independent cycle/raw/boot/time values, empty results, pre-close and post-reopen List/Get equality, unchanged migration metadata, a genuine unmigrated SQLite `*sqlite.Error` with `SQLITE_ERROR`, and malformed timestamp cause/no-partial-result behavior.
 
-Zcode: none (next required provider; #287 no new accepted Reference ID, #288/#289/#292 UI/asset/export triggers unchanged). Existing preservation resources untouched.
+Verification results:
 
-## Worker route/current
+- `/usr/local/go/bin/go test -count=1 ./internal/node/state/counters` — PASS.
+- `/usr/local/go/bin/go vet ./internal/node/state/counters` — PASS.
+- `/usr/local/go/bin/gofmt -w internal/node/state/counters/list.go internal/node/state/counters/list_test.go` and `git diff --check` — PASS.
 
-Follow docs/README.md unique startup chain: requirements → dialogue index → archive index → this Worker task route/current → fresh Role/Git/GitHub/code. Issue #1350; unique branch codex/pm10-n03-f13-counter-list-1350. Read only relevant Get and independent cycle technical evidence; older unimplemented N05-F01 wording is superseded by #1349. PM owns correcting those two files. Maintain this task with actual implementation, command/results, commit and handoff; report needed README/index changes to PM. Worker does not read/manage/wait for Zcode. Conflicts go Worker → PM → Supervisor, not guessed product behavior.
+The shell did not expose `go` on `PATH`; `/usr/local/go/bin/go` was present and used for the reproducible focused commands. No full-repository test/lint, official Core rerun, PR, or Issue mutation was performed by the Worker.
 
-State: frozen; Worker startup pending verification.
+## Reference and handoff
+
+The implementation follows XUI `internal/controller/store/tasks/list.go` at `300480efa9dff25eb0da1524fcd1d7b32bfc1cd7` for optional exact filters/AND and nil-on-error, and `internal/controller/store/nodes/list.go` at baseline `ef1f43d22d010c4a3882ceeabc124b885b195353` for deterministic ordering. `internal/node/state/counters/repository.go`, the production `traffic_counters` migration, [N03-F10 Get](n03-f10-counter-get.md), and [N03-F12/N05-F04 independent cycle/raw writeback](n03-f12-n05-f04-independent-cycle-delta.md) define the fields, errors, DB ownership, and persisted lane semantics. Existing collection #1349 remains delivered; N05-F06/F07, PM09/IPC, ledger, eligibility, reset/quota, timer, Push, and Apply are outside this task.
+
+PM must independently review this commit, update the PM README/catalog/Issue state, create and manage any product PR, and perform final acceptance. The Worker did not create a branch, PR, Issue, migration, workaround, or Zcode task.
