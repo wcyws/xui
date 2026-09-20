@@ -100,3 +100,25 @@ Zcode：none，本片是主线必需且涉及私钥/恢复的 provider，不可�
 PM启动短包进一步确认自有环境、gh/sudo、tracking #1030无待恢复Worker和F05无重复任务；唯一产品分支 `codex/pm12-n09-f05-install-certificate-files`。PM负责其README旧句与F06 leaf文档整理，Supervisor没有接管领域设计。全局文档已提交 `eef86f60`，唯一[PR #1368](https://github.com/wcyws/xui/pull/1368)；六文件allowlist、完整原始委派逐字保全、181处本地链接/锚点及diff检查通过。
 
 PM再次短包确认唯一Worker已实际启动，真实Luna/max、danger-full-access/never，由PM管理；[Function #1369](https://github.com/wcyws/xui/issues/1369)、[冻结task](https://github.com/wcyws/xui/blob/codex/pm12-n09-f05-install-certificate-files/docs/pm/PM12/workers/N09-F05.md)与#1030已互链，冻结提交`ec514d6a`。Supervisor仅收PM启动证据，不读取Worker未提交实现或测试进程。
+
+PM首轮验收在原Worker链发现并修正空预期域名及PEM损坏块跳过问题；PM实测标准库解码行为后处理候选完整性，未扩展签发/CA验证。已有成功记录后的真实SQLite拒写与恢复材料证明由PM独立验收，最终通过与限制以最终公开包为准。Supervisor只接收短包，不接管实现或终验。
+
+## F05 最终交付与自然生命周期
+
+[#1370](https://github.com/wcyws/xui/pull/1370) MERGED / #1369 CLOSED，正常GitHub merge成功。fixed产品 `725beac841d1ad8180eabb70b429e0449048afb2`，Worker final `5e52b92cbbdf729519407e0bdbb03abee96d0ea7`，final `0e701305f8492177a6de92aa5b4e223bbd18779d`，merge `9904ca470d4ae8a5ed96b9d630e54df6fb8d1b84`。Supervisor fresh核三处cert树同为`3385602b6a23dd7c840f21d63aea66b8a5cfefa7`，final/merge整树同为`d6c64f38208780072348588db4c269e774767fb0`，并核PM README/task、catalog范围与GitHub状态；没有重跑产品终验。
+
+[独立验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)：7定向PASS0.075s、2临时overlayPASS0.031s无SKIP。真实测试fullchain/key与生产Node migration/Meta调用F05，证明目标字节、0600 key/backup、其他profile、reopen与真实文件/SQLite错误；已有成功后query_only拒写保旧JSON、确切备份、replacement flags和SQLite code8，随后缺文件与拒写保留双cause。正常无尾换行PEM死循环由PM复现并在原Worker/PR简化修复重验，详见[先前finding](https://github.com/wcyws/xui/pull/1370#issuecomment-5750117710)。FS故障限替换前staging，第二rename部分flags仅代码核对；无CA/DNS/生产证书安装、信任/到期策略、自动恢复或crash原子/完整ACME/Core ready证明。
+
+产品仅`internal/node/cert/{install_certificate_files.go,install_certificate_files_test.go,certificate_installation.go}`；PM README/F05task/F06leaf和授权四catalog，共10文件。两catalog只F05合同/F04caller，唯一新增Get边，module-map仅已有acme.sh Reference项；无F07/F06/N10-F05合同或产品扩张。PM12永久拥有`CertificateInstallations`/`CertificateInstallation`/`InstallationResult`和`CertificateInstallationsMetaKey`；caller负责串行、备份生命周期及外层恢复。安装成功不等于签发/续签/重载/ready；持久失败后的旧记录只称最近已持久事实。
+
+[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)完整。Worker latest `01a0bef7-b274-7971-9dcc-af2d1107a90e` 自然completed/error=null，由PM归档回核，clean/detached40fb与本片缓存、唯一本地/远端产品branch及精确tracking ref回收。PM latest `01a0bef5-0efc-7571-a1e2-12408887d7b1` 自然completed/error=null、完整返回后由Supervisor归档并列表回核；clean/detached456d及无保全的ignored Reference缓存定向回收。共享main已按GITHUB ff-only同步9904ca47；c002/锁、六refs/旧stack/bundle未动。
+
+本片+1项/3点，继承实现覆盖561/1571点（35.7%）、205/534项（38.4%），不是端到端完成率。Zcode none：本片主线必需、私钥与恢复不可投，四Reserve无新manifest ID、已验收UI DTO独立语料价值、PM16brief或formatter/version触发。返回仍按自然节点fresh核，不宣称实时通知。
+
+## 后继与自动接续
+
+本轮完整接管资料与验收往返累积后，Supervisor停止新增调度，全部已派Role已自然最终返回；先完成唯一#1367/#1368全局文档链，再原生创建并核验继任实际启动，不只留排队回执或要求用户再次开始。继任先fresh接管报告，再确认本任自然completed/error=null且无活动工作后归档。e1dd无保全要求，归档后fresh clean/detached可回收；c002严禁回收。
+
+下一片PM12 N09-F07读真实F05记录与指定PEM，域名/到期来自DNSNames/NotAfter，后继PM09 N10-F05直接消费PM12同DTO/error，不自建第二份证书状态。没有记录与记录存在但文件失败必须区分；未实现阶段不能冒称成功。具体字段/错误与最小证明交owning PM按真实Reference自主冻结，Supervisor只明确唯一catalog owner与allowlist。F05已交付，不重做；完整ACME/恢复/限制/IPC/SSH/polling/Agent仍独立。
+
+精确领域残留：PM最终短包称无待改，但main PM12 README Reference行仍有“当前实际代码只有restart leaf”，与本片新安装provider不一致。已由Supervisor明确交真正F07 PM自然intake顺手修正，不为旧句另开专项或恢复已交付Role。PM08 README旧#1303措辞仍留其真正owner后继；其余Reference来源和F06 leaf边界保留。
