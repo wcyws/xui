@@ -5426,8 +5426,8 @@
 | Output | TrafficPolicy |
 | Caller / actor | C02-F01;C03-F10 |
 | Calls | C23-F09;C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 独立持久化 Node policy；mode 仅两种；不得修改 Draft |
+| State / side effect | repository 前置：storetraffic.NewRepository(db).PutNodeQuota(ctx, NodeQuotaPolicy) / GetNodeQuota(ctx, nodeID)，返回 (NodeQuotaPolicy, error)；仅保存 NodeID/QuotaBytes/Mode，migration 2010 由 production RunControllerMigrations 组合。完整 setter 调用目标仍见 Calls。 |
+| Result / debug | 独立持久化 Node policy；mode 为 max_in_out、sum_in_out、outbound_only；不得修改 Draft。完整 setter 的 resetPolicy 与策略下发职责保留；#1340 仅交付 typed NodeID/QuotaBytes/Mode repository 与生产迁移前置，不计完整 Function 完成 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
