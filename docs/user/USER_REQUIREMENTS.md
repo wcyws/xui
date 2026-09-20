@@ -104,7 +104,7 @@
 
 ## 当前接管与文档维护
 
-- 2026-09-20 默认自动交接持续有效；本任按完整委派在实际assigned cwd fresh接管，先报告、再确认前任自然完成无活动工作后归档，沿#1377持续PM09节点快照外层主线；本轮F07实施期间用户再次明确“继续”，沿原活动任务推进。不因接管立即交接、不恢复已交付Role；后续确需交接仍等已派Role自然最终返回、持久化后创建并核验继任实际启动。c002及锁、六refs、旧分支和证据保全。[本次完整委派与事实](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)，[前任证书观察交付](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，[默认方式原文](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#默认交接方式纠正)。
+- 2026-09-20 默认自动交接持续有效；本任按完整委派在实际assigned cwd fresh接管，先报告、再确认前任自然完成无活动工作后归档，沿#1377交付PM09节点快照组合及结构化服务；本轮用户“继续”后沿原PM恢复额度中断，未重启已完成Worker，全部已派Role自然收口后按默认规则自动接续。不因接管立即交接、不恢复已交付Role；后续确需交接仍等已派Role自然最终返回、持久化后创建并核验继任实际启动。c002及锁、六refs、旧分支和证据保全。[本次完整委派与事实](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)，[前任证书观察交付](../archive/2026-09-20_USER_CERT_SNAPSHOT_TAKEOVER.md)，[默认方式原文](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#默认交接方式纠正)。
 
 - 2026-09-20 用户在额度中断后要求“额度问题中断, 请继续(原班人马)”。沿原 Supervisor/PM/Reviewer/Worker 及原 Issue/branch/PR 恢复，已交付能力不重做、不创建替代 Role；原文和 fresh 终态见[本次接管记录](../archive/2026-09-20_USER_CORE_TELEMETRY_TAKEOVER.md#额度中断后的原班恢复)。
 

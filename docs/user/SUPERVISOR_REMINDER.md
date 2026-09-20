@@ -10,17 +10,13 @@
 
 前任证书读侧[#1374](https://github.com/wcyws/xui/pull/1374)、同DTO collector[#1376](https://github.com/wcyws/xui/pull/1376)及全局[#1372](https://github.com/wcyws/xui/pull/1372)已fresh确认MERGED；[完整最终包](https://github.com/wcyws/xui/issues/1371#issuecomment-5750390343)与临时交接逐字一致。已收口Role不恢复，证书安装/读侧/consumer不重做。
 
-N10-F06 [#1380](https://github.com/wcyws/xui/pull/1380)已合并40f41f8b，#1379 CLOSED。[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)三项PASS/0SKIP/0.598s与[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750497059)完整。真实五来源同步各一次，typed Value/Duration/Err保留原DTO、正常空、内部Unavailable与exact cause，独立成功段不因其他段失败丢失；只读近邻观察，无ready/统一时间/缓存或wire编码。六文件、534项及原调用边不变。
+本轮已交付PM09单次节点快照组合[#1380](https://github.com/wcyws/xui/pull/1380)与结构化快照服务出口[#1382](https://github.com/wcyws/xui/pull/1382)。五来源原DTO/错误/独立成功与每段duration保留，每次调用重新观察；完整验收和能力边界见[本任交付记录](../archive/2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)。
 
-PM09 F06任务01a0bf36 latest01a0bf36-d42d-7fb1-83d6-7c21b44d0c23自然completed/error=null且完整包返回后已归档回核，clean/detached4116定向回收；Worker9b10和唯一产品分支由PM收口。共享main已正常ff同步40f41f8b。Supervisor只核高层/树/公开证据，没有产品终验。
+F07 PM resumed latest01a0bf71-61c6-7072-a2b2-1d997b8425c4自然completed/error=null且完整最终包后已原生归档及列表回核，clean/detached50c4定向回收。用户“继续”后沿原PM恢复，发现原Worker已自然完成，未重启或替换；Worker a2f0与唯一产品分支/精确tracking ref由PM回收。F06 PM/Worker也已自然收口；无待返回、待验收、返修或恢复Role。共享main正常ff同步55186199，Supervisor未执行产品终验或产品merge。
 
-新正式PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 已在assigned50c4实际启动N10-F07结构化快照出口，actual Astra/medium、danger-full-access/never与自有环境按启动链核验。仅复用F06、绑定真实collector并返回同一Go DTO；PM已实读Reference/provider并冻结[Function #1381](https://github.com/wcyws/xui/issues/1381)：NewNodeSnapshotService保存绑定，GetNodeSnapshot(ctx)调用一次F06并每次重新观察；catalog唯一集成仍只F07五字段。产品仅metrics/get_node_snapshot.go及test，PM09 README/task；不扩IPC/JSON/CLI/Agent或覆写Controller readiness。PM自己管理Worker与产品验收/合并。
+本任在接管历史、两片产品协调及额度恢复记录累积后停止新增派遣，现全部已派Role已自然最终返回；完成唯一全局#1377/#1378后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；d614无保全要求，归档后fresh clean/detached可回收，c002严禁回收。继任持续主线，不继承本任冻结、不因接管立即再次交接。
 
-用户“继续”到达后fresh发现F07 PM上一turn因403额度不足中断，按GITHUB额度例外已沿原PM/Worker及#1381/#1382恢复，未创建替代任务；Worker核验恢复由PM负责，不记产品RED或追加额度探测。[恢复回执](https://github.com/wcyws/xui/issues/1377#issuecomment-5750755003)。
-
-现中心三字段readiness Snapshot不作为完整Node采集DTO或覆写目标；不以空数据断言ready、不吞真实错误、不将多源观察说成原子，不复制PM10流量或PM12证书真相。F07/IPC/SSH/polling/Agent、完整ACME/限制和中心B账本仍分片实现。继任持续主线，不继承前任冻结、不因接管立即交接。
-
-本任接管历史、两片产品协调与额度恢复记录累积后停止新增派遣；已交付F06，继续等待当前F07 PM完成合并并自然最终返回，不催促或中断。全部已派Role返回后fresh持久化唯一全局#1377/#1378，再按默认规则自动创建并核验继任实际启动；继任不继承本任冻结。
+下一自然候选是PM09 N02-F08 HandleSnapshot：消费真实F07，经现有PM01 command.Handler/registry返回JSON；本任仅核catalog/真实接口，尚未冻结wire。后继必须fresh查current/catalog/Reference及实际handler，明确唯一catalog/精确允许路径；具体字段、duration单位及每段错误表示由owning PM自主冻结。不能将error接口默认JSON或顶层失败导致数据丢失视为已保留分段错误；不能把当前Controller三字段readiness作为完整NodeDTO。仅真实shared/ownership/架构冲突才定向Review，不把Reviewer当普通审批层。生产注册/composition、CLI/SSH/polling/Agent、完整ACME/限制及中心B账本仍独立；不得一包扩整链。
 
 ## 已交付文档结果
 

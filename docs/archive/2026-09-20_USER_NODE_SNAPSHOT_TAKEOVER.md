@@ -140,3 +140,17 @@ PM实际启动补包：正式Worker01a0bf4a-3b23-7480-9acb-de88561bcd95在assign
 ## 自然收口边界
 
 本任接管历史、两片产品协调与额度恢复记录累积后停止新增派遣；已交付F06，继续等待当前F07 PM完成合并并自然最终返回，不催促或中断。全部已派Role返回后fresh持久化唯一全局#1377/#1378，再按默认规则自动创建并核验继任实际启动；继任不继承本任冻结。
+
+## N10-F07交付及最终自然终态
+
+N10-F07 [#1382](https://github.com/wcyws/xui/pull/1382)已合并55186199，#1381 CLOSED。[独立验收](https://github.com/wcyws/xui/pull/1382#issuecomment-5750760469)2项PASS/0SKIP/0.446s、[final-head审查](https://github.com/wcyws/xui/pull/1382#issuecomment-5750767993)及[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750773385)完整。NewNodeSnapshotService仅绑定五collector，GetNodeSnapshot(ctx)每次调用一次F06，保留同一Go DTO/context/各段原error与Unavailable，无constructor采样或缓存。真实同service空→填充→缺PEM→SQLite失败证明每次重新观察、只读及独立成功段；六文件、534项和原调用边不变，无返修。仅本机Go出口，无wire/IPC/SSH/CLI/polling/Agent或ready声明。
+
+Worker fixed/final afce5699b1eb42d2e667eac07147d1d1cde6c402；PM fixed dcdeb17d9976e6b1f06f5d02733f93a8324c7a5b；final1ded6d1f4b8897229260a11f20eee49ec0f3eaea；merge551861995ac6c567de2a8295e76992124452b1ef。四处metrics树674257630999cae30dc899fe40c214d504be61d0一致，final/merge整树a883f8d25701f2531dc88ea41d01e883fb378f3a一致。Supervisor fresh核六路径/真实F07→F06接口和持久证据，未重跑产品终验。
+
+F07 PM resumed latest01a0bf71-61c6-7072-a2b2-1d997b8425c4自然completed/error=null且完整最终包后已原生归档及列表回核，clean/detached50c4定向回收。用户“继续”后沿原PM恢复，发现原Worker已自然完成，未重启或替换；Worker a2f0与唯一产品分支/精确tracking ref由PM回收。F06 PM/Worker也已自然收口；无待返回、待验收、返修或恢复Role。共享main正常ff同步55186199，Supervisor未执行产品终验或产品merge。
+
+本任在接管历史、两片产品协调及额度恢复记录累积后停止新增派遣，现全部已派Role已自然最终返回；完成唯一全局#1377/#1378后按默认规则自动创建并核验继任实际启动，再自然结束。继任先报告接管，再确认本任自然completed/error=null且无活动工作后归档；d614无保全要求，归档后fresh clean/detached可回收，c002严禁回收。继任持续主线，不继承本任冻结、不因接管立即再次交接。
+
+下一自然候选是PM09 N02-F08 HandleSnapshot：消费真实F07，经现有PM01 command.Handler/registry返回JSON；本任仅核catalog/真实接口，尚未冻结wire。后继必须fresh查current/catalog/Reference及实际handler，明确唯一catalog/精确允许路径；具体字段、duration单位及每段错误表示由owning PM自主冻结。不能将error接口默认JSON或顶层失败导致数据丢失视为已保留分段错误；不能把当前Controller三字段readiness作为完整NodeDTO。仅真实shared/ownership/架构冲突才定向Review，不把Reviewer当普通审批层。生产注册/composition、CLI/SSH/polling/Agent、完整ACME/限制及中心B账本仍独立；不得一包扩整链。
+
+本轮净增2项/5点，继承实现覆盖572/1571点（36.4%）、209/534项（39.1%）；不是端到端完成率。Zcode收口none：两片均主线必需，四Reserve无新accepted Reference ID/UI wire DTO独立语料/brief/formatter触发；公开返回按自然节点fresh核，不宣称后台通知。
