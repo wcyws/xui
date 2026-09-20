@@ -124,3 +124,13 @@ PM09 `01a0bf47-b60c-79f1-815d-eea9dd6809fc` 在assigned50c4，actual Astra/mediu
 `NewNodeSnapshotService(NodeSnapshotCollectors) *NodeSnapshotService`只保存绑定，`GetNodeSnapshot(ctx) NodeSnapshot`原传ctx并调用F06一次，每次新观察；无wire/默认/cache/额外执行层。PM实际读取固定3x-ui2730e4d的server.go Status/ServerService/LastStatus/RefreshStatus/GetStatus，采用bound service结构化返回，拒绝缓存历史/后台/publicIP/log-only补零，沿XUI已有constructor风格。
 
 仅两新增get_node_snapshot*.go、PM09 README/task、两catalog中F07五字段，534项/points/owner/原调用边不变；Worker实际启动/验收/自然生命周期由PM管理。Zcode none：无新manifest ID、UI JSON DTO独立语料价值、brief或formatter/version触发，主线必需provider不可投。
+
+PM实际启动补包：正式Worker01a0bf4a-3b23-7480-9acb-de88561bcd95在assigned a2f0，actual Luna/max、danger-full-access/never，原生inProgress/error=null；唯一产品[PR #1382](https://github.com/wcyws/xui/pull/1382)。PM负责其全部生命周期，Supervisor不越级管理。全局main尚为前任副本，本任#1378协调分支维护真实接管/产品状态，不因时差重复调度。
+
+## 持续推进原文
+
+本轮F07实施期间，用户再次明确：
+
+> 继续
+
+沿原Supervisor、当前PM09/Worker与#1381/#1382继续实现、独立验收和自然收口；已交付F06不重做，不创建替代任务。
