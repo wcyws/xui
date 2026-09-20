@@ -15,11 +15,11 @@ PM10 / N05-F07 SnapshotTraffic 持久累计贡献出口。tracking #715，协调
 
 ## Worker route / current
 
-唯一 Function Issue [#1354](https://github.com/wcyws/xui/issues/1354)，唯一 branch `codex/pm10-n05-f07-snapshot-traffic-1354`，PR 待创建。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`，Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`。产品 baseline `b4fb84fb0c41fa824982117d1fd185afad01a00f`；Worker 已完成实现、定向验证和本任务文档更新，当前等待 PM 固定 head 独立验收，PR 仍待创建。
+唯一 Function Issue [#1354](https://github.com/wcyws/xui/issues/1354)，唯一 branch `codex/pm10-n05-f07-snapshot-traffic-1354`。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`，Supervisor `01a0be7c-1e49-7a30-90ab-1d0b2a3f8ed5`。产品 baseline `b4fb84fb0c41fa824982117d1fd185afad01a00f`；Worker 提交 `bcf276c6` 已由 PM 集成至 `c18f99f05309b38c921839d4abbe397717db8394`，PR #1355 当前 OPEN/DRAFT；本任务文档最终证据待随本次回执交付。
 
 Worker 仅改五个产品文件和本任务文件。PM 独占 README/catalog；Worker 不改 tracking、不创建其他 Issue/branch/PR、不接触 Zcode。Worker 在 assigned cwd detached 从 PM 冻结提交开发并提交；PM cherry-pick 到唯一分支。不另建替代工作区、不回共享目录。按 README→USER_REQUIREMENTS→USER_DIALOGUE 索引→archive 索引→本任务 route/current→fresh Role/Git/GitHub/catalog/源码启动，再读 DELIVERY/GITHUB 相关职责。Luna/max、danger-full-access/never，当前用户自有 HOME/CODEX_HOME/gh/sudo；先报告真实身份/模型/权限/cwd/baseline。仅 PM 确认 Luna 不可用才原任务切 Terra/max。阶段性整理本文件 current/证据，保留有效历史；跨路径索引/合同冲突报 PM，不自造含义。业务删除沿 PM→Supervisor→用户。
 
-本次 Worker 实际启动核验：当前用户 `capi`，`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，assigned cwd `/home/capi/.codex/worktrees/130a/xui`，detached baseline `586401482c01214d90f19ea6e13affe222637f65`；`gh` 为自身 HOME 下的 `wcyws` repo 认证；`sudo -n -l` 实际为 `(ALL : ALL) ALL` 与 `(ALL) NOPASSWD: ALL`，`sudo -n id` 实际为 `uid=0(root) gid=0(root) groups=0(root)`。已先 `git fetch origin`，未创建第二分支/工作区。
+本次 Worker 实际启动核验：PM rollout fresh 确认本 Worker 为 `gpt-5.6-luna/max`、`danger-full-access/never`；当前用户 `capi`，`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`，assigned cwd `/home/capi/.codex/worktrees/130a/xui`，detached baseline `586401482c01214d90f19ea6e13affe222637f65`；`gh` 为自身 HOME 下的 `wcyws` repo 认证；`sudo -n -l` 实际为 `(ALL : ALL) ALL` 与 `(ALL) NOPASSWD: ALL`，`sudo -n id` 实际为 `uid=0(root) gid=0(root) groups=0(root)`。已先 `git fetch origin`，未创建第二分支/工作区。
 
 必须完整读 Reviewer 评论及 n05-f01-collect-traffic-once.md、n03-f13-counter-list.md。前两片 #1349/#1351 已交付，不继承旧采集未交付状态，不恢复旧 Role。保全 c002/锁、六 refs/pm17-preserve、旧 branches/old-stack.bundle，不 prune/merge/rebase/delete。
 
@@ -33,7 +33,7 @@ Node UpdatedAt 是本行持久写入时间，零增量写也刷新；不能说�
 
 PM 已读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` `app/Services/ServerService.php:90-141`、`app/Jobs/TrafficFetchJob.php:1-51`；Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `app/dispatcher/default.go:155-183`、`app/stats/command/command.go:164-181`。Worker 同样从固定 raw.githubusercontent.com 读取实际源码。采纳稳定用户聚合及方向观察；拒绝 Xboard 可用用户过滤/直接重复增量/商业倍率/周期作为 lifetime；拒绝出口重读或清 Xray raw。
 
-已有二进制 `/tmp/xui-pm06-c17-f02/core/xray`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；Go `/usr/local/go/bin/go`。定向命令：`XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test ./internal/node/traffic -run 'Test(TrafficSnapshot|CollectTrafficOnceAgainstPinnedXrayAndReopenedState|TrafficCollectorNodeLanesHandleRawDropAndNodeWriteRetry)' -count=1 -v`。只新增出口必要断言：首次 collect 后 Snapshot 两次及 reopen/再次collect前 Snapshot，全行包括 raw/boot/time不变；逐行 DTO 精确映射，client 单行，node JSON方向命名；部分提交与恢复的已提交原值。不扩旧测试矩阵。真实链为主要证据，纯样本仅映射边界。最终返回提交/完整命令与 PASS/SKIP/路径/限制/文档证据，自然结束等 PM验收；不自归档或删除 assigned。
+已有二进制 `/tmp/xui-pm06-c17-f02/core/xray`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；Go `/usr/local/go/bin/go`。定向命令：`XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test ./internal/node/traffic -run 'Test(TrafficSnapshot|CollectTrafficOnceAgainstPinnedXrayAndReopenedState|TrafficCollectorNodeLanesHandleRawDropAndNodeWriteRetry)' -count=1 -v`。只新增出口必要断言：首次 collect 后 Snapshot 两次及 reopen 后、再次 CollectTrafficOnce 前 Snapshot，全行包括 raw/boot/time不变；逐行 DTO 精确映射，client 单行，node JSON方向命名；部分提交与恢复的已提交原值。不扩旧测试矩阵。真实链为主要证据，纯样本仅映射边界。最终返回提交/完整命令与 PASS/SKIP/路径/限制/文档证据，自然结束等 PM验收；不自归档或删除 assigned。
 
 ## Worker current / 实施证据（2026-09-20）
 
@@ -42,13 +42,17 @@ PM 已读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` `app/Services/Server
 - `internal/contracts/traffic/snapshot.go` 新增唯一共享 `TrafficContributionSnapshot`、Node 观察和方向观察 DTO；JSON 使用 `node_id/source/node/clients/inbounds/outbounds`，逐行 `time.Time` 使用默认 RFC3339Nano wire 表示。
 - `internal/node/traffic/snapshot.go` 新增 `CounterLister`、`NewTrafficSnapshotter` 和 `SnapshotTraffic`。每次只调用一次 `List(CounterFilter{})`，保留 List 顺序，映射 client/inbound/outbound 四 scope；node 行只接受 caller nodeID，缺 node 行保留其他 client，未知 scope/List/入口错误返回零 DTO 并保留 cause；不读 Core、policy、raw/boot，不重算、不写状态。
 - `internal/node/traffic/snapshot_test.go` 覆盖逐行映射/时间/JSON、空库 `node:null` 与三个 `[]`、client-only、List cause/零 DTO、node identity/未知 scope 和依赖边界。
-- `collect_once_test.go` 仅在原部分提交位置断言新 client 与旧 node 的出口值/时间，并在恢复 collect 成功末尾断言 client/node 与已读取持久行（含 `UpdatedAt`）一致；`collect_once_integration_test.go` 仅在现有真实采集链增加首次 Snapshot 两次、生产 SQLite reopen 前 Snapshot 后再 List 全字段与 `beforeSnapshotCounters` 比较、逐行 DTO、List 顺序、raw/boot/cycle/time 不变及不调用 Stats 的断言。
+- `collect_once_test.go` 仅在原部分提交位置断言新 client 与旧 node 的出口值/时间，并在恢复 collect 成功末尾断言 client/node 与已读取持久行（含 `UpdatedAt`）一致；`collect_once_integration_test.go` 仅在现有真实采集链增加首次 Snapshot 两次、生产 SQLite reopen 后且再次 CollectTrafficOnce 前 Snapshot，再 List 全字段与 `beforeSnapshotCounters` 比较、逐行 DTO、List 顺序、raw/boot/cycle/time 不变及不调用 Stats 的断言。
 
 验证（当前 assigned cwd，Go `/usr/local/go/bin/go`，无 SKIP）：
 
 `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /usr/local/go/bin/go test ./internal/node/traffic -run 'Test(TrafficSnapshot|CollectTrafficOnceAgainstPinnedXrayAndReopenedState|TrafficCollectorNodeLanesHandleRawDropAndNodeWriteRetry)' -count=1 -v` — PASS；真实 pinned Xray `26.7.28` / commit `5ca6f4b` / SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，全部定向用例通过。此前未设置环境变量的同一命令出现过 integration SKIP，仅作启动检查，不计入证据。
 
-`git diff --check` — PASS。未运行全仓 tests/lint，未修改 schema/migration、F01/List 生产实现、PM09/controller/composition/policy/enforcement、README/catalog/tracking 或其他兼容业务代码。最终独立提交由本 Worker 回执给 PM，PM 负责 cherry-pick、验收、merge 和资源收口。
+`git diff --check` — PASS。PM 在 assigned `4c4d` 独立重跑冻结命令的 6 主例/5 子例为 PASS（0.214s，无 SKIP）。未运行全仓 tests/lint，未修改 schema/migration、F01/List 生产实现、PM09/controller/composition/policy/enforcement、README/catalog/tracking 或其他兼容业务代码。PM 独占的 README/catalog 及 PR #1355 状态由 PM 维护。
+
+## 最终交接证据（2026-09-20）
+
+fresh GitHub 查询：PR [#1355](https://github.com/wcyws/xui/pull/1355) 为 `OPEN`、`DRAFT`，base `main`，head `codex/pm10-n05-f07-snapshot-traffic-1354`；PR 内 PM 产品提交为 `c18f99f05309b38c921839d4abbe397717db8394`，当前 PR head 为 PM 后续文档提交 `724a6911eb89d900b968e408254d582b946127df`。只读 review 的 Spec 轴未发现 DTO 映射、一次 List、顺序、空状态、零 DTO 错误或只读语义问题；catalog/README 差异属于 PM 独占路径并由 PM 处理。review 提到的 nil-receiver guard/用例经 PM 裁定保留为既有入口依赖失败风格，`bcf276c6` 产品树保持不变；Worker 已提交的临时 follow-up `1519d2ad` 未由 PM 集成，随后本地 `5eff6d61` 已恢复产品树。最终仅交付本任务文档修正。
 
 ## 跨 owner 交接
 
