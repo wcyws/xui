@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385) / [PR #1386](https://github.com/wcyws/xui/pull/1386)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。Worker final `3c238dbd`、PM fixed `26fbcccc` 已[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)：4 PASS、0 SKIP、0.665s，产品树 `99975e939345a8ba5458fc2ea67f8bed36934b5b` 一致，无固定后产品返修。唯一正式 Worker `01a0bf7e-27fd-7b52-ab64-8781cb3646ef`（assigned 41c5，实际 Luna/max、danger-full-access/never、自有环境及 sudo uid0）已自然 completed/error=null 并归档回核，无活动 Worker 或待返修。合并与精确资源回收最终事实见 #805 最终包；本 PM 不派下一 Function，向 Supervisor 返回后自然结束，本轮按用户最新要求手动交接。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本任唯一 [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md) / [#1385](https://github.com/wcyws/xui/issues/1385) / [PR #1386](https://github.com/wcyws/xui/pull/1386)，协调 #1383。PM `01a0bf7b-b1fb-7212-9a20-2e676d375262` 在 assigned ef80，实际 Astra/medium、danger-full-access/never、capi 自有环境；fetch 基线 `0bba274c`，唯一产品分支 `codex/pm09-n02-f08-handle-snapshot`。Worker final `3c238dbd`、PM fixed `26fbcccc` 已[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)：4 PASS、0 SKIP、0.665s，产品树 `99975e939345a8ba5458fc2ea67f8bed36934b5b` 一致，无固定后产品返修。唯一正式 Worker `01a0bf7e-27fd-7b52-ab64-8781cb3646ef`（assigned 41c5，实际 Luna/max、danger-full-access/never、自有环境及 sudo uid0）已自然 completed/error=null 并归档回核，无活动 Worker 或待返修。产品已合并 `1be5af57505f8386102abbde511ce5859f3932cf`，精确资源回收最终事实见 #805 最终包；本 PM 不派下一 Function，向 Supervisor 返回后自然结束，本轮按用户最新要求手动交接。
 
 [N10-F07](workers/n10-f07-get-node-snapshot.md) 已沿 #1381/#1382 交付，merge `551861995ac6c567de2a8295e76992124452b1ef`；[独立验收](https://github.com/wcyws/xui/pull/1382#issuecomment-5750760469)证明真实五源服务，2 PASS、0 SKIP。原 PM/Worker 自然完成归档、50c4/a2f0 与唯一分支已回收；[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750773385)保留 fixed/final/merge、额度恢复及自然生命周期，不恢复旧 Role。
 
@@ -144,7 +144,7 @@
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；Node snapshot wire/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
+N02-F08 snapshot JSON wire 已沿 #1386 合并 `1be5af57`，本地 F07→handler→现有 command 入口已独立验证。仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；Node 生产注册、CLI/SSH、事件导出及 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
@@ -182,7 +182,7 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 ### C22-F01 polling/provider availability contract — Issue #621
 
-#621 是已结束的 polling seam 合同来源；PM00 consumer 的固定来源为 #619/#620、merge `36f172102f5708af395dfb2aa67b6e25a46fba82`。当前领域 tracking 为 #805。本节不以该 Issue 的旧实现状态替代现行代码。最小三字段 Snapshot 已存在；完整采集 JSON/version/parser 的后继目标见 catalog，不在此补造字段。
+#621 是已结束的 polling seam 合同来源；PM00 consumer 的固定来源为 #619/#620、merge `36f172102f5708af395dfb2aa67b6e25a46fba82`。当前领域 tracking 为 #805。本节不以该 Issue 的旧实现状态替代现行代码。最小三字段 Snapshot 已存在；N02-F08 已冻结并交付完整五段命令 JSON，见本页命令出口合同；生产接入及 parser 的后继目标见 catalog。
 
 #### Contract IDs
 
