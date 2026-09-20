@@ -12,6 +12,9 @@
 
 分段error不能默认JSON成空对象，不能提升顶层失败而丢独立成功段；原五Value DTO、内部Unavailable、正常空/真实失败与耗时保留。旧累计与解绑client/逐行时间保留；当前PEM与最近持久安装结果分离，不推导ready/统一时间/原子性。Controller三字段readiness不覆写。生产Agent注册/composition、CLI/SSH/polling/parser/中心存储、完整ACME/限制及B账本独立推进。
 
+
+已派正式只读Reviewer `01a0bf84-07ad-7381-b23c-492a6ad4fbfe` 在assigned0530判断F08后续Agent/CLI/SSH/parser跨PM最小依赖，actual Astra/medium、danger-full-access/never已核。仅实际current/catalog/Reference/已推送合同与代码读取，结论发布#1383；无文件/产品审批/Worker管理权，不改变PM09当前范围。全局保持4个正式活动Role上限内，等待PM与Reviewer自然最终返回。
+
 本任持续主线，不继承前任冻结、不因接管立即交接。以后确需交接仍先停止新增调度、等已派Role自然最终返回、持久化，再创建并核验继任实际启动；不得催停或只提供排队回执。
 
 ## 已交付文档结果

@@ -102,3 +102,7 @@ PM09 `01a0bf7b-b1fb-7212-9a20-2e676d375262` 的启动包及rollout交叉核实as
 PM实际获取3x-ui2730e4d的controller/server.go:43-109及service/server.go状态链，采用薄adapter，拒绝cache/后台/零值吞错。已核公开Issue/task与短包一致；Worker创建与实际启动验收由PM负责。Zcode none：主线必需不可投，四Reserve无新manifest、独立Dashboard/Nodes/Task语料、PM16brief或formatter触发；公开返回fresh为空。
 
 PM补包确认唯一Worker已在assigned41c5实际Luna/max、完全访问启动，唯一产品[PR #1386](https://github.com/wcyws/xui/pull/1386)。PM完成两catalog限定字段集成，原534项/owner/points/调用边不变；Supervisor只核公开PR路径和高层回执，不读取Worker未提交修改。
+
+## 下游依赖定向Review
+
+已派正式只读Reviewer `01a0bf84-07ad-7381-b23c-492a6ad4fbfe` 在assigned0530判断F08后续Agent/CLI/SSH/parser跨PM最小依赖，actual Astra/medium、danger-full-access/never已核。仅实际current/catalog/Reference/已推送合同与代码读取，结论发布#1383；无文件/产品审批/Worker管理权，不改变PM09当前范围。全局保持4个正式活动Role上限内，等待PM与Reviewer自然最终返回。
