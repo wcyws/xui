@@ -30,4 +30,20 @@ One branch codex/pm09-n10-f05-certificate-snapshot and one PR linked to #1375/#8
 
 ## Execution evidence
 
-Worker startup and actual evidence pending.
+### Startup and source evidence
+
+- Fresh assigned cwd: `/home/capi/.codex/worktrees/9c4e/xui`; Linux user `capi`, uid `1002`, own `HOME=/home/capi` and `CODEX_HOME=/home/capi/.codex`; `gh` is authenticated as `wcyws`. `sudo -n id` returned uid 0, `sudo -n -l` showed `(ALL) NOPASSWD: ALL`, and `sudo -n true` passed. PM independently verified the actual Worker rollout as `gpt-5.6-luna/max`, `danger-full-access/never`. No shared `/work/xui` or replacement worktree was used, and Worker did not read/manage/wait for Zcode.
+- The target branch was fetched and switched from detached `3b74fa3f121a4db971761783cbc1a8c06fd3ff6f` to the frozen Worker branch `codex/pm09-n10-f05-certificate-snapshot` at clean `3e8d758ba88d612fb5497f23f77e55c942fc112b`. No duplicate PR existed at implementation intake; the unique Function Issue is [#1375](https://github.com/wcyws/xui/issues/1375) and PM tracking is [#805](https://github.com/wcyws/xui/issues/805).
+- Read the pinned References in ignored assigned `reference_projects/`: acme.sh `181425b3c8373ca23c0664948b97edf5ed84e9c5`, `acme.sh:6239-6259,7027-7160`, and lego `30c97b159cd7c595b01fdddecec41507cc8f75e3`, `cmd/cmd_certificates_list.go:102-143` plus `cmd/internal/storage/storage_certificates_reader.go`. Adopted explicit installed paths and factual PEM DNSNames/NotAfter. Rejected renewal scheduling as expiry, profile/directory guessing, scans, SDK/storage replacement, private-key reads, retry/cache/fallback and reload/cron machinery.
+- Read the PM12 F07 task and the designated [#1030 evidence](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006), [#1374 acceptance](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702), and [#1363 review](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665). The actual caller contract is PM12's `cert.NewCertificateSnapshotReader(meta)` over the same Node DB; PM12 permanently owns `CertificateSnapshot`, `CertificateSnapshotError`, and `InstallationResult`.
+
+### Implementation and verification
+
+- Added only `internal/node/metrics/certificate_snapshot.go` and `internal/node/metrics/certificate_snapshot_test.go`. The collector defines `CertificateSnapshotProvider` with `GetCertificateSnapshot() ([]cert.CertificateSnapshot, error)`, binds it in `NewCertificateSnapshotCollector`, and directly returns `provider.GetCertificateSnapshot()` exactly once. It does not copy, wrap, suppress, scan, read keys, cache, retry, or add a Meta/schema/composition path.
+- The delegation test proves one provider call, exact slice backing identity, and exact error identity. The real test generates a local PEM/key, runs production `OpenStateDB` plus `MigrateStateDB`, calls production F05 `NewCertificateInstaller(meta).InstallCertificateFiles`, then calls the same-DB production F07 reader through the collector. It verifies the actual profile/path/DNSNames/NotAfter, persisted successful `InstallationResult` and time, candidate bytes installed at the target, nonnil empty state before installation, `PRAGMA query_only` read-only collection with unchanged Meta/file bytes, close/reopen equivalence, a real missing-file `CertificateSnapshotError` preserving `os.ErrNotExist`, and a real dropped-`node_meta` SQLite cause through `errors.As`.
+- Verification: `PATH=/usr/local/go/bin:$PATH go test -count=1 -timeout=60s ./internal/node/metrics` — PASS (`0.261s`); `git diff --check` — PASS. No full repository test matrix, full lint, external CA/DNS, production certificate operation, or F06/Agent/IPC/composition verification was run.
+
+### PR and limits
+
+- Original implementation PR: pending creation on `codex/pm09-n10-f05-certificate-snapshot`; repair, if needed, remains on this branch and PR only. No catalog/PM README/shared dependency/migration/IPC/SSH/composition files were changed.
+- This proves the local PM09 collector can call the real PM12 F07 provider and preserve its DTO/error. It does not claim F06, transport, Agent production assembly, polling, complete ACME issuance/renewal, Core-loaded state, readiness, or end-to-end Node snapshot completion. No authorized incomplete debt.
