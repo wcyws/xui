@@ -14,7 +14,7 @@ PM10 N05-F01已由[#1349](https://github.com/wcyws/xui/pull/1349)合并`ef1f43d2
 
 N03-F13持久计数列表由[#1351](https://github.com/wcyws/xui/pull/1351)合并`7ea205ce`、#1350关闭。[独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)真实SQLite3主例/4筛选子例PASS，无SKIP；全字段/精确scope筛选/顺序/重开不变与错误保因成立，fixed/final/merge产品树一致。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)。两份旧counter文档只修过期采集caller状态。Worker与PM均自然完成归档，6137/7a5d及唯一分支回收，无待返回Role。
 
-前轮N05-F01与N03-F13新增2项/7点，实现覆盖现546/1571点（34.8%）、200/534项（37.5%），仍是继承基线估算，不是端到端完成率。下一候选N05-F07需fresh冻结最小贡献出口及必要跨PM合同，不能直接开整条账本/资格；周期调用、PM09搬运、完整策略与Push/Apply仍独立。
+前轮N05-F01与N03-F13新增2项/7点，实现覆盖现546/1571点（34.8%）、200/534项（37.5%），仍是继承基线估算，不是端到端完成率。N05-F07已沿[#1354](https://github.com/wcyws/xui/issues/1354)冻结并实施最小贡献出口，PM10独占共享流量DTO与定向catalog，不能直接开整条账本/资格；周期调用、PM09搬运、完整策略与Push/Apply仍独立。
 
 PM09旧#1303禁开发措辞已交[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5749024474)由owner自然整理，不作为当前禁令。Zcode按已启用协议自然检查公开返回与相关Reserve，不为主线采集状态源投递。
 

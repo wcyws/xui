@@ -8,7 +8,7 @@
 
 前任 `01a0be3f-9d0c-7e83-926f-537225da24cf` 最新turn自然completed/error=null、有最终启动确认且无活动工作，已原生归档并回核，clean/detached 7d30回收。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#真实采集与列表后的贡献出口接续)。#1346已关闭；#1348平台CLOSED/merged=false，但真实Git merge `b4fb84fb`已包含核验文档head `2565cc0a`，详见[异常回执](https://github.com/wcyws/xui/issues/1346#issuecomment-5749384763)，不重复交付。
 
-PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。[定向Reviewer结论](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)确认下一片N05-F07：PM10独占共享流量DTO，逐行导出持久累计/cycle/写入时间；PM09拥有外层快照并消费同一DTO。Reviewer自然completed/error=null后已归档回核，clean f3b5回收；PM10 `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`已实际启动于assigned 4c4d，实核Astra/medium、danger-full-access/never，负责该最小产品片。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
+PM10 N05-F01真实采集与N03-F13计数列表均已交付，旧PM/Worker全部收口，不恢复。[定向Reviewer结论](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)确认下一片N05-F07：PM10独占共享流量DTO，逐行导出持久累计/cycle/写入时间；PM09拥有外层快照并消费同一DTO。Reviewer自然completed/error=null后已归档回核，clean f3b5回收；PM10 `01a0be85-5cb2-7c11-bcf8-1c33dce7c337`已实际启动于assigned 4c4d，实核Astra/medium、danger-full-access/never，沿[#1354](https://github.com/wcyws/xui/issues/1354)与唯一分支实施该最小片，冻结head58640148、正式Worker由PM管理。周期采集、搬运、中心账本/资格和Push分别按真实依赖推进，不合成一包；旧轮冻结不延伸为本轮禁令。
 
 ## 当前产品推进
 
@@ -44,7 +44,7 @@ N05-F07直接依赖的PM10 N03-F13现已由[#1351](https://github.com/wcyws/xui/
 
 [PM独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)固定`da79f1b1`的3主例/4筛选子例PASS、无SKIP，真实production SQLite证明原值/顺序/空集合、List后重开/Get不变、SQLite与时间解析cause。Supervisor核fixed/final`6bcb8773`/merge counters树同为`f5400de6ceb50fee959a5c6454c9eddcbd64c57c`，未重跑产品终验。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749341266)及README/task、N03-F13 input/output/state已入main；两旧counter任务文档仅按精确追加授权修正采集caller已交付状态，固定历史证据不变。Worker由PM自然终态归档，6137和唯一分支回收；PM最终返回并自然completed/error=null后由Supervisor归档回核，7a5d已由PM在clean/detached后回收。
 
-下一候选N05-F07仍需从这些真实已存累计生成最小贡献出口，随后PM09搬运、中心F11水位去重/F12资格；本轮未定义其完整DTO或消费装配，不能用三字段readiness替代贡献。
+N05-F07已沿#1354冻结最小DTO与只读出口，正在实施；持久行逐条保留累计/cycle/UpdatedAt，解绑Client不滤，不能声明完整采集批次或实时新鲜度。后继PM09搬运、中心F11水位去重/F12资格仍未交付，不能用三字段readiness替代贡献。
 
 C23-F01额度/模式、C23-F03额度/启用/到期持久化均只是部分前置；完整reset/setter/下发仍缺，不发明周期或默认放行，不另派PM00重做2010/2011生产注册。
 
