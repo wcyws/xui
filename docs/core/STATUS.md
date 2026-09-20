@@ -4,9 +4,9 @@
 
 ## 当前接管
 
-2026-09-20 按用户“除非我说手动交接, 不然一律自动交接”接续主线，协调[#1338](https://github.com/wcyws/xui/issues/1338)。本Supervisor在assigned e58f完成唯一启动链与相关产品/架构阅读；实际Astra/medium、完全访问/never、capi自有环境与GitHub认证，fetch后HEAD/main/origin/main均为`d1aad9a8c28c8d2c14f477bcd9c0b6a86a478505`，工作树干净。
+2026-09-20 按用户默认自动交接规则接续主线，协调[#1342](https://github.com/wcyws/xui/issues/1342)。本Supervisor在assigned f3e1完成唯一启动链与相关产品/架构读取；实际Astra/medium、完全访问/never、capi自有环境与GitHub认证，fetch后HEAD/main/origin/main=`b8b500aed7ed57ad462738b11921677696e213fa`、工作树干净。
 
-前任`01a0bdd4-dfcc-7e60-b321-9a16216fa0c5`已核最新turn自然completed/error=null且无活动工作，接管确认后原生归档并回核。#1331/#1333/#1335/#1337已合并，旧轮冻结不延伸为本轮禁令；[本次完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#默认自动方式下的后继接管)。本轮不重复已交付能力，不重做产品终验。
+前任`01a0be06-8624-7822-9cdb-f0f3f0cc2cf8`已核最新turn自然completed/error=null、无活动工作；接管确认后原生归档并回核。[完整委派与接管证据](../archive/2026-09-20_USER_SUPERVISOR_AUTO_TAKEOVER.md#策略存储后的自动接续)。#1339已合并、#1338关闭，旧轮冻结不延伸为本轮禁令，不恢复已交付Role。
 
 ## 当前产品推进
 
@@ -24,9 +24,9 @@ PM17 C10-F08 已由 [#1333](https://github.com/wcyws/xui/pull/1333) 合并 `51f8
 
 PM10 C23-F01节点A额度/模式repository前置已由[#1341](https://github.com/wcyws/xui/pull/1341)合并`04156b96`，#1340 CLOSED。typed NodeID/QuotaBytes/Mode可独立Put/Get，migration2010已接入生产RunControllerMigrations；业务service/runtime尚未调用repository。[PM独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)通过1个真实SQLite主用例、8项app迁移测试（含2子例），覆盖2009升级仅新增2010、重开不重复迁移、三模式和0原值、节点隔离与错误保因。固定855e40ec后只有一处测试改名，改名用例独立重验；Supervisor核3f134a35/最终head32e08ec0/merge六个产品路径一致，未重跑产品终验。catalog只修C23-F01三mode及部分交付边界，完整setter目标/签名/calls/ID/points/owner保留。
 
-[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)与PM README/task已合入main；Worker由PM自然完成后归档并回收f016与唯一任务分支。PM `01a0be08-d8de-7851-9cb5-431b18a52dc6` 已最终返回，最新turn自然completed/error=null，Supervisor已归档并回收干净6c5c。无待返回PM/Reviewer。因上下文积累多轮接管/保全与本片回执，本Supervisor停止新调度，沿[#1339](https://github.com/wcyws/xui/pull/1339)持久化后自动交接；新Supervisor实际启动后旧任务自然结束，继任fresh确认后归档。
+[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)与PM README/task已合入main；Worker由PM自然完成后归档并回收f016与唯一任务分支。PM `01a0be08-d8de-7851-9cb5-431b18a52dc6` 已最终返回，最新turn自然completed/error=null，Supervisor已归档并回收干净6c5c。该片PM/Worker生命周期已闭合，#1339全局文档已合并；产品独立验收仍由PM负责，Supervisor未重做。
 
-下一片fresh选择PM10独立B策略/资格来源或Node策略剩余最小前置。C23-F01仅额度/模式持久化已具备，resetPolicy表示/执行、0额度的运行含义、完整setter与下发均未交付；不发明周期选项、默认放行或opaque reset。部分前置不计整个Function完成，不另派PM00重做2010生产迁移接入。
+本轮PM10 `01a0be23-9e65-78b0-afe0-995f984fb4f2` 已实际启动于assigned 9927，Astra/medium、完全访问/never；负责先查Reference与真实依赖，再冻结并交付C23-F03全局用户B策略持久来源最小前置。唯一Worker由PM创建管理，PM承担产品验收、merge和领域文档；本轮Supervisor不修改产品。C23-F01仅额度/模式持久化已具备，resetPolicy表示/执行、0额度的运行含义、完整setter与下发均未交付；不发明周期选项、默认放行或opaque reset。部分前置不计整个Function完成，不另派PM00重做2010生产迁移接入。
 
 四字段collection policy与Node严格消费不等于完整额度/资格；C09-F08只有绑定与身份。完整C23-F09须消费真实独立策略、资格与caller同次compiled；依赖未闭合前不启动完整PrepareDeployment/Push，不用空策略或全放行冒充。GetRevision、PM07 Push、节点Apply/真实回报仍为独立后继。
 
