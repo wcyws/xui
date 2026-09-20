@@ -147,7 +147,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前交付与下游接口
 
-当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`；Worker `01a0be44-791c-7623-be4d-df6f6668c236` 已实际启动，assigned `/home/capi/.codex/worktrees/bacd/xui`；PM 从 rollout turn_context 核验 Luna/max、danger-full-access/never，冻结提交 `9f53553197608005c59aad162b370f7fb36be8c2`，在独立 assigned cwd detached 开发后交 PM 唯一分支集成。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
+当前唯一任务 [N05-F01 单次真实采集](workers/n05-f01-collect-traffic-once.md)，[#1347](https://github.com/wcyws/xui/issues/1347)，[tracking #715](https://github.com/wcyws/xui/issues/715)，协调 #1346。PM `01a0be41-f2bf-7730-8bbe-36dfaa393836`，actual Astra/medium、danger-full-access/never，assigned `/home/capi/.codex/worktrees/af97/xui`，capi 自有 HOME/CODEX_HOME/gh/sudo；fetch 基线 `eecdcff5d29d58a652f8fe874dcbd25a8e4cea6a`。唯一分支 `codex/pm10-n05-f01-collect-1347`、[PR #1349](https://github.com/wcyws/xui/pull/1349)；Worker `01a0be44-791c-7623-be4d-df6f6668c236` 已实际启动，assigned `/home/capi/.codex/worktrees/bacd/xui`；PM 从 rollout turn_context 核验 Luna/max、danger-full-access/never，冻结提交 `9f53553197608005c59aad162b370f7fb36be8c2`，在独立 assigned cwd detached 开发后交 PM 唯一分支集成。合同与允许路径见任务文件，PM 独立验收/合并并收口 Worker；不恢复旧 Role。
 
 本片消费完整 collection policy、真实 Xray boot/Stats 和既有 counters；caller 从 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 node.id 构造绑定，串行调用并保证 policy/maps 与运行 Core 匹配。查询前后 boot 一致；全部 baseline 预读后 canonical scope 顺序写、node 最后。provider/read 失败零写，中途 write 失败返回真实已提交五字段 report，保留 cause/前行提交，不做跨 scope 事务或重试。真实官方 Core/同次 compiler maps/两入口同用户/生产 SQLite 证明是验收必需。周期调用、生产装配、贡献出口/中心账本、资格、完整策略与 Push/Apply 不在本片。
 
@@ -157,7 +157,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-Zcode: none（本片是中心主线必需 provider/schema；#287 没有新增已接受 Reference ID，#288/#289/#292 的 UI DTO/资产/export 触发条件未因本片改变）。
+Zcode: none（本片是节点主线必需累计源及状态一致性；#287 没有新增已接受 Reference ID，#288/#289/#292 的 UI DTO/资产/export 触发条件未因本片改变）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 

@@ -7582,7 +7582,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | (TrafficCollectReport, error)：raw_stats int、ignored_stats int、counters_updated int、committed_node_usage_delta int64、boot_changed bool |
 | Caller / actor | N01-F03;N01-F06 |
 | Calls | N03-F24;N04-F10;N04-F06;N05-F02;N03-F10;N05-F03;N05-F04;N05-F05 |
-| State / side effect | policy-first，boot 前后核对同一进程，中间 QueryStats(ctx,"",false) 恰一次；稳定 maps 映射 canonical scope，同用户多入站只计一次聚合统计；全部 baseline pre-read，只有真实 NotFound 为首次零基线；按 canonical scope 顺序逐行累计 lifetime/cycle/raw/boot，node 最后。provider/read/boot 变化失败零写；write 首错停止，report 仅反映真实提交且保 cause，先前行不回滚。不 reset Core，无跨 scope 事务/重试；仅单次入口，不含周期调用、贡献出口、账本/资格、完整已应用匹配或 Agent 生产装配。 |
+| State / side effect | policy-first，boot 前后核对同一进程，中间 QueryStats(ctx,"",false) 恰一次；稳定 maps 映射 canonical scope，同用户多入站只计一次聚合统计；全部 baseline pre-read，只有真实 NotFound 为首次零基线；按 canonical scope 顺序逐行累计 lifetime/cycle/raw/boot，node 最后；node 两通道分别表示映射 inbound/outbound 的双向总量，按各 scope 持久 lifetime 加本次 delta 与 node 已累计的差额续计，三 mode 只决定 node cycleDelta。provider/read/boot 变化失败零写；write 首错停止，report 仅反映真实提交且保 cause，先前行不回滚。不 reset Core，无跨 scope 事务/重试；仅单次入口，不含周期调用、贡献出口、账本/资格、完整已应用匹配或 Agent 生产装配。 |
 | Result / debug | policy-first；QueryStats("", false) 恰一次；display email/Xray identity/canonical ID 显式映射；全部 baseline pre-read 后计算；canonical scope 顺序逐行写且 node 最后；缺失/非法 policy 无 fallback；provider/read 失败零写，write 失败停止并返回已提交 report |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
