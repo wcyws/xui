@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md) / [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。PM `01a0beca-bf1e-7193-af8d-5873d130d547`（assigned39f5，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/sudo/gh）已 fresh 核对基线 `a6134534` 与只读来源。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`；正式 Worker `01a0bece-2f47-7762-a898-382b6886673e`（assigneda45d，实际 Luna/max、同权限/自有环境）已交付 [PR #1366](https://github.com/wcyws/xui/pull/1366)，实现 fixed head `8bd47787daaa8d70763412f486b22f84c72188fe` 已经 PM 在 assigned39f5 独立验收：六项定向测试全部通过、无SKIP，另证正常空监听与真实fd/net读取失败。额度中断后按用户“原班人马”授权恢复同一任务，Worker 已自然返回（latest turn `01a0bee5-6a31-7741-98bf-ed4602ec7cd7` completed/error=null）；PM负责原PR集成/合并及归档回核、精确干净工作树/分支回收，最终生命周期见#805。N04-F05复用、实际 executable version、systemd自动重启计数、进程socket合同和Reference见task；不扩F06/装配/readiness。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F05 证书快照消费](workers/n10-f05-collect-certificate-snapshot.md) / [#1375](https://github.com/wcyws/xui/issues/1375)，协调 #1371。PM `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 在 assigned efbb，实际 Astra/medium、danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo；fresh fetch 基线 `3b74fa3f121a4db971761783cbc1a8c06fd3ff6f`。唯一分支 `codex/pm09-n10-f05-certificate-snapshot`，Worker 启动待核验。冻结一次 F07 委托，同一 DTO/error；PM 负责独立验收、原 PR 返修/合并与生命周期收口，不扩 N10-F06。
+
+[N10-F02](workers/n10-f02-collect-xray-metrics.md) 已沿 #1365/#1366 交付并自然收口，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)保留固定树与生命周期；实际 Core/proc 及 systemd/IPv6 验证限制仍见本页末和 task。
 
 [N10-F01](workers/n10-f01-collect-system-metrics.md) 已沿 #1360/#1361 交付并自然完整收口，真实系统来源和验证限制见 task，[最终生命周期包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)。
 
@@ -137,7 +139,7 @@
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；完整 Node snapshot/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书观察尚缺真实producer：[定向依赖结论](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)明确后继为 PM12 N09-F05 文件安装及Meta记录生产 → PM12 N09-F07 同库Meta与指定目标PEM只读 → PM09 N10-F05原样委托同DTO/error。安装记录与证书DTO永久归PM12，不新增migration/repository；本F02不实现这些后继。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
+仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；完整 Node snapshot/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。本片 N10-F05 原样委托同一 DTO/error，尚待实现验收；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
@@ -219,6 +221,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F05 证书快照 collector](workers/n10-f05-collect-certificate-snapshot.md)
 - [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md)
 - [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md)
 - [N10-F04 累计贡献 collector](workers/n10-f04-collect-traffic-snapshot.md)
