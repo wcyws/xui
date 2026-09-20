@@ -126,8 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F05 证书快照消费](workers/n10-f05-collect-certificate-snapshot.md) / [#1375](https://github.com/wcyws/xui/issues/1375) / [PR #1376](https://github.com/wcyws/xui/pull/1376)，协调 #1371。PM `01a0bf22-54f6-70a3-82c1-92b26b18c1c7` 在 assigned efbb，实际 Astra/medium；唯一正式 Worker `01a0bf24-8fb4-7f00-aebc-bfd1c8f65508` 在 assigned9c4e，实际 Luna/max；均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。fresh 基线 `3b74fa3f`；唯一分支 `codex/pm09-n10-f05-certificate-snapshot`。固定实现 `4aba2b8cc59cebc1094445626c5879910483dfbe` 已经 PM 在 efbb [独立验收](https://github.com/wcyws/xui/pull/1376#issuecomment-5750347263)：两项定向验证 PASS 0.018s，无 SKIP；Worker 已自然 completed/error=null 并归档回核，无活动 Worker；原 PR 合并与最终 Git/回收证据见 #805。本 PM 不派下一 Function。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本轮唯一 [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md) / [#1379](https://github.com/wcyws/xui/issues/1379) / [PR #1380](https://github.com/wcyws/xui/pull/1380)，协调 #1377。PM `01a0bf36-d195-78f2-801b-ef1389b4c5d0` 在 assigned4116，实际 Astra/medium；唯一原生 Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` 在 assigned9b10，实际 Luna/max；均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo。基线 `f028dc41`，唯一分支 `codex/pm09-n10-f06-build-node-snapshot`。Worker final `59bab169`，PM 固定集成 `60074e2b` 已[独立验收](https://github.com/wcyws/xui/pull/1380#issuecomment-5750483090)：3 PASS、0 SKIP、0.598s。Worker 已自然 completed/error=null 并归档回核，无活动 Worker或待返修；原 PR 合并与最终 Git/回收事实见 #805。本 PM 不派下一 Function。
 
+[N10-F05](workers/n10-f05-collect-certificate-snapshot.md) 已沿 #1375/#1376 交付并自然收口，merge `db93e933b31cc0e8f582ea2a681167469f3a174a`；原 Worker/PM 均已自然完成归档，最终 Git/回收证据见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750368332)。同 DTO/error、真实安装→F07→collector 和限制见 task。
 [N10-F02](workers/n10-f02-collect-xray-metrics.md) 已沿 #1365/#1366 交付并自然收口，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541)保留固定树与生命周期；实际 Core/proc 及 systemd/IPv6 验证限制仍见本页末和 task。
 
 [N10-F01](workers/n10-f01-collect-system-metrics.md) 已沿 #1360/#1361 交付并自然完整收口，真实系统来源和验证限制见 task，[最终生命周期包](https://github.com/wcyws/xui/issues/805#issuecomment-5749752428)。
@@ -139,7 +140,7 @@
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；完整 Node snapshot/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。本片 N10-F05 已实现并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
+仍需闭合：Controller polling/collection/parser 与 StoreNodeSnapshot 编排；Node snapshot wire/事件导出及生产 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
@@ -221,6 +222,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [N10-F06 单次节点快照组合](workers/n10-f06-build-node-snapshot.md)
 - [N10-F05 证书快照 collector](workers/n10-f05-collect-certificate-snapshot.md)
 - [N10-F02 本机 Core 指标](workers/n10-f02-collect-xray-metrics.md)
 - [N10-F01 本机系统指标](workers/n10-f01-collect-system-metrics.md)
@@ -233,22 +235,29 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 
 N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTrafficSnapshot()` 只委托同一 provider，直接保留 PM10 `TrafficContributionSnapshot` 与 error。caller 从同库 node.id 构造真实 snapshotter，collector 不管理 DB、不覆盖 NodeID。四 scope lifetime/cycle/逐行 UpdatedAt 原值保留；node 两 total 是 inbound-total/outbound-total，client 本地 cycle 不代表中心 B 周期。正常 node:null/三[] 表示没有持久观察，不能推定 ready 或实际零流量；失败不能掩盖为空成功。旧行、解绑 client、缺 node 的 client 均保留。Source/UpdatedAt 仅持久来源/逐行写入时间，不证明在线、实时、完整批次或统一采样时间。
 
-外层 N10-F06 Snapshot/readiness/error-duration 与采集传输编排仍由 PM09 后续闭合；本片不扩三字段 readiness，不宣称 IPC/SSH/production polling/中心持久贡献已通。PM10 拥有累计源及中心 B 账本，F11 lifetime 水位/F12 资格与完整策略/Push/Apply 独立，不能把旧累计按 raw-reset ComputeDelta 重加。
+外层 N10-F06 已组合原贡献 DTO/error 与各段 duration，见下方接口；采集传输编排仍独立，不扩三字段 readiness，不宣称 IPC/SSH/production polling/中心持久贡献已通。PM10 拥有累计源及中心 B 账本，F11 lifetime 水位/F12 资格与完整策略/Push/Apply 独立，不能把旧累计按 raw-reset ComputeDelta 重加。
 
 ## N10-F01 本机系统指标边界
 
 `CollectSystemMetrics() SystemMetrics` 返回八段 nullable typed 观察和分段 `Unavailable` 原因；读取失败不伪装 0、不短路无关段。CPU 为本次 100ms aggregate busy（排除 idle/iowait）；load 为 1/5/15 分钟原值；memory/swap/根文件系统为 bytes，disk free 使用 Bavail；全部网卡逐项累计 rx/tx bytes，含 loopback/virtual、不合计；uptime 秒、kernel release。Linux sysinfo 为 load/swap/uptime 来源，uname 为 kernel 来源；CPU/memory/disk/net 使用固定 gopsutil v4.26.8，详细 provider 口径、依赖和 Reference 采用/拒绝见 task。
 
-系统各段为近邻只读观察，不宣称原子统一时刻、完整遥测已通或用户 B 账本值；无历史缓存/EMA/daemon/重试/网络探测。N10-F06 外层、IPC/SSH/polling/生产 Agent 装配仍独立，原 N10-F03/F04 与 readiness/TrafficContributionSnapshot 不变。
+系统各段为近邻只读观察，不宣称原子统一时刻、完整遥测已通或用户 B 账本值；无历史缓存/EMA/daemon/重试/网络探测。N10-F06 已原样组合系统观察，IPC/SSH/polling/生产 Agent 装配仍独立，原 N10-F03/F04 与 readiness/TrafficContributionSnapshot 不变。
 
 ## N10-F02 本机 Core 指标边界
 
 `NewXrayMetricsCollector().CollectXrayMetrics(ctx) XrayMetrics` 只读固定 `xray.service`，单次复用 PM08 N04-F05 的 PID/RSSBytes/StartedAt/ExitStatus。活进程版本来自 `/proc/<pid>/exe version`；同PID fd inode及net表给出IPv4/IPv6 TCP LISTEN和未连接、已绑定端口的UDP，不含其他进程socket。`AutomaticRestartCount` 是systemd NRestarts的自动重启计数，非手动/历史重启总数，服务下次非自动start或reset-failed可清零；collector不改计数。
 
-四个nullable段加`Unavailable`原因文本：失败不伪装0，独立成功保留；PID0是合法runtime，版本和监听明确不可用；正常无socket是非nil空列表。近邻观察非跨源原子快照，PID/版本/监听不证明配置应用或业务ready。无新依赖/cache/daemon/retry/公网探测/系统修改；F01/F03/F04不变。真实官方Core/proc验证已通过，当前容器PID1为supervisord，systemd成功接口使用明确protocol fixture，未注入真实失败另验；不宣称真实systemd部署验收。完整接口、Reference及可复查证据见[本片task](workers/n10-f02-collect-xray-metrics.md)。F06外层及传输/Agent装配仍独立。
+四个nullable段加`Unavailable`原因文本：失败不伪装0，独立成功保留；PID0是合法runtime，版本和监听明确不可用；正常无socket是非nil空列表。近邻观察非跨源原子快照，PID/版本/监听不证明配置应用或业务ready。无新依赖/cache/daemon/retry/公网探测/系统修改；F01/F03/F04不变。真实官方Core/proc验证已通过，当前容器PID1为supervisord，systemd成功接口使用明确protocol fixture，未注入真实失败另验；不宣称真实systemd部署验收。完整接口、Reference及可复查证据见[本片task](workers/n10-f02-collect-xray-metrics.md)。F06 已原样组合 Core 观察；传输/Agent装配仍独立。
 
 ## N10-F05 证书快照消费边界
 
 `NewCertificateSnapshotCollector(provider).CollectCertificateSnapshot() ([]cert.CertificateSnapshot, error)` 一次调用 N09-F07，保留同一切片、字段与原 error；PM12 永久拥有 DTO/CertificateSnapshotError/InstallationResult。caller 用同库 Meta 构造 `cert.NewCertificateSnapshotReader(meta)`；collector 不直接碰 Meta 或文件、不复制类型、不扫描、不读 key、不缓存/重试/fallback。正常无记录保非 nil 空；Meta/decode/read/parse 失败保 nil 与 typed cause。
 
-真实本地生成 PEM/key → 生产 F05 安装 → 同库 Node migration/Meta → F07 → collector 的测试及 PM 独立运行证明实际字段、持久结果时间、正常空、query_only 只读/字节不变、reopen、缺文件与真实 SQLite 错误。切片和错误身份/一次调用另有最小薄委托证据；未重做 F05/F07 全矩阵，未做 CA/DNS/生产安装。当前证书内容与最近持久安装结果不是跨 DB/文件原子观察，不推断签发/续签/Core-loaded/ready。N10-F06 外层、IPC/SSH/polling/完整 Agent 与自治仍独立；本片只让证书观察可供本机 collector 调用。完整 Reference、证据和收口见 [task](workers/n10-f05-collect-certificate-snapshot.md) 与 #805。
+真实本地生成 PEM/key → 生产 F05 安装 → 同库 Node migration/Meta → F07 → collector 的测试及 PM 独立运行证明实际字段、持久结果时间、正常空、query_only 只读/字节不变、reopen、缺文件与真实 SQLite 错误。切片和错误身份/一次调用另有最小薄委托证据；未重做 F05/F07 全矩阵，未做 CA/DNS/生产安装。当前证书内容与最近持久安装结果不是跨 DB/文件原子观察，不推断签发/续签/Core-loaded/ready。N10-F06 已原样组合证书观察；IPC/SSH/polling/完整 Agent 与自治仍独立，collector 与外层仅提供本机调用能力。完整 Reference、证据和收口见 [task](workers/n10-f05-collect-certificate-snapshot.md) 与 #805。
+
+
+## N10-F06 单次节点快照组合
+
+`BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot` 同步调用已绑定的 System/Xray/RunningConfig/Traffic/Certificates 五来源各一次。五个 `SnapshotSection[T]` 保留原 `Value`、独立 `Duration` 与 `Err`；F03/F04/F05 原值与 exact error 同时保留，失败不短路。F01/F02 没有返回 error，外层 Err=nil，但内部 Unavailable 原样保留，不能据此判定完整成功或 ready。PM10/PM12 DTO、切片、指针和原 cause 不转换；正常空与真实失败保持区别。
+
+真实生产 Node SQLite/Meta node.id→运行配置 service/collector、CounterRepo→累计出口/collector，与本机系统/Core 和真实本地证书安装→F07→证书collector，已经由三个定向用例及 PM 独立运行证明组合调用。包含原持久证书结果/时间、旧四scope累计及不同逐行时间、只读、缺 PEM、具体 SQLite cause、独立成功和一次调用/耗时证据。此 Go DTO 没有 wire/error 编码或新身份/统一时间；未改 Controller `node_id/state/observed_at` readiness，不宣称原子观察、完整遥测/Agent/ACME/Core-loaded 或真实 systemd 部署。Reference、固定提交、命令及生命周期见 [task](workers/n10-f06-build-node-snapshot.md)。

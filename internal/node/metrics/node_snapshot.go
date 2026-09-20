@@ -1,0 +1,68 @@
+//go:build linux
+
+package metrics
+
+import (
+	"context"
+	"time"
+
+	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/node/cert"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+)
+
+// NodeSnapshotCollectors contains the five existing Node-local snapshot
+// collectors composed by BuildNodeSnapshot.
+type NodeSnapshotCollectors struct {
+	System        func() SystemMetrics
+	Xray          func(context.Context) XrayMetrics
+	RunningConfig func() (*stateslots.RunningConfigState, error)
+	Traffic       func() (trafficcontract.TrafficContributionSnapshot, error)
+	Certificates  func() ([]cert.CertificateSnapshot, error)
+}
+
+// SnapshotSection retains one collector's value, elapsed call duration, and
+// any error returned by that collector.
+type SnapshotSection[T any] struct {
+	Value    T
+	Duration time.Duration
+	Err      error
+}
+
+// NodeSnapshot is the typed composition of the five independent Node-local
+// observations. It does not add identity, readiness, or a shared timestamp.
+type NodeSnapshot struct {
+	System        SnapshotSection[SystemMetrics]
+	Xray          SnapshotSection[XrayMetrics]
+	RunningConfig SnapshotSection[*stateslots.RunningConfigState]
+	Traffic       SnapshotSection[trafficcontract.TrafficContributionSnapshot]
+	Certificates  SnapshotSection[[]cert.CertificateSnapshot]
+}
+
+// BuildNodeSnapshot invokes each supplied collector once, in F01 through F05
+// order, retaining each value, call duration, and returned error separately.
+func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) NodeSnapshot {
+	var snapshot NodeSnapshot
+
+	startedAt := time.Now()
+	snapshot.System.Value = collectors.System()
+	snapshot.System.Duration = time.Since(startedAt)
+
+	startedAt = time.Now()
+	snapshot.Xray.Value = collectors.Xray(ctx)
+	snapshot.Xray.Duration = time.Since(startedAt)
+
+	startedAt = time.Now()
+	snapshot.RunningConfig.Value, snapshot.RunningConfig.Err = collectors.RunningConfig()
+	snapshot.RunningConfig.Duration = time.Since(startedAt)
+
+	startedAt = time.Now()
+	snapshot.Traffic.Value, snapshot.Traffic.Err = collectors.Traffic()
+	snapshot.Traffic.Duration = time.Since(startedAt)
+
+	startedAt = time.Now()
+	snapshot.Certificates.Value, snapshot.Certificates.Err = collectors.Certificates()
+	snapshot.Certificates.Duration = time.Since(startedAt)
+
+	return snapshot
+}

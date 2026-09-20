@@ -8300,19 +8300,19 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N10-F06 — `BuildNodeSnapshot()`
+## N10-F06 — `BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) NodeSnapshot`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 组合统一契约。 |
-| Input | 全部采集器 |
-| Output | NodeSnapshot |
+| Input | context.Context 与五个已绑定现有 collector 的 NodeSnapshotCollectors 函数字段：System/Xray/RunningConfig/Traffic/Certificates；caller 提供全部非nil函数及同库真实 provider |
+| Output | metrics.NodeSnapshot 五段 SnapshotSection[T]{Value, Duration time.Duration, Err error}；Value 原样保留 SystemMetrics、XrayMetrics、*stateslots.RunningConfigState、PM10 TrafficContributionSnapshot、PM12 []cert.CertificateSnapshot |
 | Caller / actor | N10-F07 |
 | Calls | N10-F01;N10-F02;N10-F03;N10-F04;N10-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 每段带 duration/error |
+| State / side effect | 同步 F01→F02→F03→F04→F05 各调用一次，ctx 原样交 F02，每段独立计时。只读近邻观察，原值/指针/切片和逐行 UpdatedAt 保留，旧累计与解绑行不按90秒readiness丢弃。无统一采样时间/原子/ready判定、cache/retry/background；不改Controller三字段readiness。仅本机Go组合，wire编码/IPC/SSH/polling/Agent装配独立。 |
+| Result / debug | F03/F04/F05 原值与 exact error/cause 同时保留，失败不短路其他段或伪装空成功。F01/F02 外层 Err=nil，内部 Unavailable 原样保留，nil Err 不代表完整成功或ready。Duration 为各次调用耗时，不是数据freshness或操作时间。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
