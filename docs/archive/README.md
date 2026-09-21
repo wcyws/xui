@@ -133,7 +133,7 @@
 
 ## 本轮有效审查与修订记录
 
-- [2026-09-21 快照解析之后的事务入账前置](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)：固定6df3be62，真实provider/consumer与Xboard源码判断；推荐PM10 C23-F11入账repository子片，保留F12/完整F11未完成，精确测试路径特许及owner文档责任见评论。非产品终验。
+- [2026-09-21 快照解析之后的事务入账前置](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)：固定6df3be62，真实provider/consumer与Xboard源码判断；推荐PM10 C23-F11入账repository子片，保留F12/完整F11未完成，精确测试路径特许及owner文档责任见评论。非产品终验；PM10已沿#1396交付repository子片，不重复派遣。
 
 - [2026-09-21 快照响应到中心解析的最小合同衔接](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864)：固定bf1ca3e0，PM09同owner给F08 data加真实版本并实现C22-F03五段纯解析，原DTO及readiness分开；实际Reference/范围/各owner文档交接见评论。非产品终验；PM09已沿#1391交付，不重复调度。
 

@@ -73,7 +73,7 @@ ZCODE_COLLABORATION已启用，完整读协议，正常调度/等待/收口fresh
 
 ## 主线依赖判断启动
 
-正式只读 Reviewer 01a0c1b4-e63c-7b11-bd10-5fcbc29db2d7 已在 App assigned 0f75 实际启动，rollout 核 Astra/medium、danger-full-access/never。范围仅实际代码/Reference/cross-PM 依赖判断，公开 #1393，禁止产品实现、终验、编辑及 Worker 管理；目标是已交付 CLI/parser 后唯一最小后继。文档已发布 63378c60 / #1394（待合并），提示列全七路径，取得回执待核。
+正式只读 Reviewer 01a0c1b4-e63c-7b11-bd10-5fcbc29db2d7 已在 App assigned 0f75 实际启动，rollout 核 Astra/medium、danger-full-access/never。范围仅实际代码/Reference/cross-PM 依赖判断，公开 #1393，禁止产品实现、终验、编辑及 Worker 管理；目标是已交付 CLI/parser 后唯一最小后继。当时文档发布为 63378c60 / #1394，提示列全七路径；随后实际取得 db02008f 回执已核，最终角色状态见下文。
 
 ## 用户补充：ZSB-R06 工具缓存同样归位
 
@@ -113,3 +113,29 @@ fresh 核 /work/zsb-r06 包含 Go 1.25.0、Xray 26.7.28 / 5ca6f4b、下载包及
 Reviewer完整结论已发布[#1393评论](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)，实际Xboard pinned源码与依赖判断推荐唯一PM10 C23-F11事务入账repository前置。完整F11→F12资格同步未具备，不计整项3点。取得db02008f文档后，latest01a0c1b4-e88d-79f3-8297-51cce59c0657自然completed/error=null，原生归档回核，clean/detached0f75定向回收。
 
 PM10 task01a0c1bb-fbe9-7df3-851f-55fac9f6a332在assigned9f17实际启动，rollout Astra/medium、danger-full-access/never、自有环境短包已核。精确九路径按Review，唯一额外PM00测试特许为app/migrations_test.go随新迁移更新旧2011/表集断言；生产composition不改。允许其产品分支精确取得owner-authored63378c60/78a29dab/db02008f七份全局文档，不包办编辑全局内容；Worker由PM取得并回执。PM负责产品实现、独立验收、merge和完整领域文档，Supervisor只核高层。
+
+PM10已精确取得be23f140为ff403498，无全局正文编辑；唯一产品#1395/#1396，分支codex/pm10-c23-f11-contribution-ledger-1395。PM报告原Worker已实际Luna/max/full access，版本取得由PM核。其fresh发现两个自有旧测试也硬编码2011，Supervisor授权原PR新增internal/controller/store/traffic/node_quota_test.go和client_policy_test.go，仅同步新增2012的版本/列表/metadata期待，不改业务语义或生产范围。此为普通实现配套，不是新产品裁决。
+
+## 本轮收敛与自动交接条件
+
+目录追溯/用户纠正/资源修复与跨Role记录累积后，Supervisor停止新增调度，等待唯一已派PM10自然完成当前产品、文档和生命周期收口，再fresh持久化并自动启动继任。不是用户要求暂停主线，也不催停/中断PM或Worker；继任继续fresh选择下一项，不继承本轮交接停点。目录核验与修复工作已完成，PM独立6项最小验收通过，产品已合并；完整生命周期及最终证据见下方收口记录。
+
+
+## PM10 产品交付与文档取得终态
+
+[#1396](https://github.com/wcyws/xui/pull/1396)已由PM合并，#1395 CLOSED；final cbb9bde68e1f849bdb16f5ad2a9b3de4946e2424，merge 23e81b8d6a400cd3161edd2ac9245e8df6038183。PM固定7f1e9cff与Worker eaa5cb52七产品/测试文件一致。接口为 `storetraffic.NewContributionRepository(db).IngestClientContributions(ctx,snapshot)`，复用同一TrafficContributionSnapshot并返回独立ContributionIngestResult，不冒充完整GlobalUsageUpdate。迁移2012创建Client水位与全局历史/B周期两表；不改变旧迁移、DTO、production root或其他owner生产路径。
+
+[独立验收](https://github.com/wcyws/xui/pull/1396#issuecomment-5754634404)真实Node迁移/Meta node.id/CounterRepo→F07与实际F08/registry/parser→同DTO→中心生产迁移/repo，4+2项PASS/0SKIP（0.273s/0.092s）。shared累计150/120与node-a水位120/50，既有history1000/2000与cycle7/8只加25/64，2020来源行未丢，reopen/重报无重加；已有Client成功SQL后第二Client真实写失败，所有水位/用量全回滚，保SQLite cause，恢复重报一次。F08其他段为测试空provider，未证明完整五源采集/生产Agent或SSH/polling。旧/解绑、缺node、逐行来源时间与中心收到时间保留；90秒readiness不能丢未入账累计。完整F11→F12资格同步仍缺，不增加整项/3点；估算211/534项、577/1571点保持，非端到端完成率。
+
+PM README/task/catalog与[PM09 #805交接](https://github.com/wcyws/xui/issues/805#issuecomment-5754647996)、[PM00 #17测试特许交接](https://github.com/wcyws/xui/issues/17#issuecomment-5754648141)均在产品merge前完成，无领域文档债。PM取得be23f140→ff403498520b9f53e26f36474fc59aa13a7ac6c7，Worker取得→bb5b8bb6540f9b37fbd6be33b0a4ccc3e3bd1c88；PM逐一比对七全局文件blob一致。Supervisor后续7acb3bf7/da94fc11仅动态状态，无需污染正在固定的产品树；产品main七份全局文件与be23f140完全相同。正常集成已合并产品时仅三份Supervisor状态文档因cherry-pick祖先重复冲突，保留自身较新版本，产品/领域内容沿origin/main，无产品改写或终验。
+
+本任临时清点清单、GitHub正文及校验输入收在 `/work/xui/.local/directory-1393/`，已从/tmp定向移入并排除Git提交。项目专属资料继续按归属/价值/影响/修复一起处理，不凭名字搬其他项目；固定工具和证据保留、可重建缓存与已合入无独有成果工作副本已定向回收。
+
+
+## Role 与本任全局收口
+
+[PM10最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5754676412)已fresh读取，final/merge整树均为43bd0e214c2029d1784d70299464a717540f987d。PM latest turn 01a0c1bb-fe53-73e1-ac29-c78743148052 自然completed/error=null，无活动工作；Supervisor原生归档后read_thread及本机archived=1回核。9f17为clean detached merge23e81b8d，本片缓存由PM清除，仅余自动生成的Serena空项目配置，无独有成果，正常git worktree remove回收。Worker自然归档及dd41/产品分支回收由PM负责并公开回执，Supervisor未管理Worker。Reviewer/PM均不恢复；本任共享/work/xui是项目根，不回收。
+
+本任只合并自己的全局文档PR #1394，并按GITHUB正常ff共享main；最终commit/merge/精确任务ref回收与继任真实启动回执在[#1393](https://github.com/wcyws/xui/issues/1393)公开，避免在待提交文件内伪造未来SHA。已合并产品和领域文档保持原树。接续者从唯一启动链读本记录及#1393最终包后fresh接管，不因目录任务/Review或当前产品完成而再交接；继续最小主线，完整F11/F12及生产调用链仍须独立判断。
+
+本轮七份全局文档208个本地链接目标全部可达，完整初始委派和两条后续纠正逐字核对通过；diff检查无误，无产品测试重跑。末次公开四标签Issue/PR均空，具体none和四Reserve触发由Reviewer/PM10公开，未把历史无标签stack当新返回。c002/锁/HEAD与clean、六refs及bundle哈希再次核验保持。
