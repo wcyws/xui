@@ -20,6 +20,12 @@ const (
 	// ClientQuotaPoliciesMigrationName is the stable migration name paired with
 	// the version in schema_migrations.
 	ClientQuotaPoliciesMigrationName = "create_client_quota_policies"
+	// ClientContributionLedgerMigrationVersion is the Controller migration
+	// that adds per-Node high-water marks and the global Client usage ledger.
+	ClientContributionLedgerMigrationVersion = 2012
+	// ClientContributionLedgerMigrationName is the stable migration name paired
+	// with ClientContributionLedgerMigrationVersion.
+	ClientContributionLedgerMigrationName = "create_client_contribution_ledger"
 )
 
 // CreateNodeQuotaPoliciesSQL is intentionally a plain CREATE TABLE statement.
@@ -42,6 +48,34 @@ CREATE TABLE client_quota_policies (
     expires_at  TEXT
 )`
 
+// CreateClientContributionWatermarksSQL stores the lifetime high-water mark
+// for one Client as observed from one Node. Source and source_updated_at are
+// Node-row provenance; received_at is Controller receipt time.
+const CreateClientContributionWatermarksSQL = `
+CREATE TABLE client_contribution_watermarks (
+    node_id                 TEXT NOT NULL CHECK (node_id <> ''),
+    client_id               TEXT NOT NULL CHECK (client_id <> ''),
+    uplink_high_watermark   INTEGER NOT NULL CHECK (uplink_high_watermark >= 0),
+    downlink_high_watermark INTEGER NOT NULL CHECK (downlink_high_watermark >= 0),
+    source                  TEXT NOT NULL,
+    source_updated_at       TEXT NOT NULL,
+    received_at             TEXT NOT NULL,
+    PRIMARY KEY (node_id, client_id)
+)`
+
+// CreateClientTrafficUsageSQL stores global lifetime history and the
+// independent current B-cycle totals. A future reset may clear only the cycle
+// columns; this repository never performs that reset.
+const CreateClientTrafficUsageSQL = `
+CREATE TABLE client_traffic_usage (
+    client_id         TEXT NOT NULL PRIMARY KEY CHECK (client_id <> ''),
+    lifetime_uplink   INTEGER NOT NULL CHECK (lifetime_uplink >= 0),
+    lifetime_downlink INTEGER NOT NULL CHECK (lifetime_downlink >= 0),
+    cycle_uplink      INTEGER NOT NULL CHECK (cycle_uplink >= 0),
+    cycle_downlink    INTEGER NOT NULL CHECK (cycle_downlink >= 0),
+    received_at       TEXT NOT NULL
+)`
+
 // Definitions returns the traffic domain migrations for the Controller
 // composition root. It owns no database lifecycle.
 func Definitions() []storecore.Migration {
@@ -59,6 +93,17 @@ func Definitions() []storecore.Migration {
 			Name:    ClientQuotaPoliciesMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateClientQuotaPoliciesSQL)
+				return err
+			},
+		},
+		{
+			Version: ClientContributionLedgerMigrationVersion,
+			Name:    ClientContributionLedgerMigrationName,
+			Up: func(tx *sql.Tx) error {
+				if _, err := tx.Exec(CreateClientContributionWatermarksSQL); err != nil {
+					return err
+				}
+				_, err := tx.Exec(CreateClientTrafficUsageSQL)
 				return err
 			},
 		},

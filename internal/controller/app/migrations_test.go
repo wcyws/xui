@@ -20,28 +20,30 @@ import (
 )
 
 const (
-	wantCredentialsVersion = 2001
-	wantCredentialsName    = "create_ssh_credentials"
-	wantNodesVersion       = 2002
-	wantNodesName          = "create_nodes"
-	wantClientsVersion     = 2003
-	wantClientsName        = "create_clients"
-	wantBindingsVersion    = 2004
-	wantBindingsName       = "create_node_client_bindings"
-	wantHostKeysVersion    = 2005
-	wantHostKeysName       = "create_node_ssh_host_keys"
-	wantTasksVersion       = 2006
-	wantTasksName          = "create_tasks"
-	wantSnapshotsVersion   = 2007
-	wantSnapshotsName      = "create_node_snapshots"
-	wantDraftsVersion      = 2008
-	wantDraftsName         = "create_node_drafts"
-	wantRevisionsVersion   = 2009
-	wantRevisionsName      = "create_node_revisions"
-	wantNodeQuotaVersion   = 2010
-	wantNodeQuotaName      = "create_node_quota_policies"
-	wantClientQuotaVersion = 2011
-	wantClientQuotaName    = "create_client_quota_policies"
+	wantCredentialsVersion        = 2001
+	wantCredentialsName           = "create_ssh_credentials"
+	wantNodesVersion              = 2002
+	wantNodesName                 = "create_nodes"
+	wantClientsVersion            = 2003
+	wantClientsName               = "create_clients"
+	wantBindingsVersion           = 2004
+	wantBindingsName              = "create_node_client_bindings"
+	wantHostKeysVersion           = 2005
+	wantHostKeysName              = "create_node_ssh_host_keys"
+	wantTasksVersion              = 2006
+	wantTasksName                 = "create_tasks"
+	wantSnapshotsVersion          = 2007
+	wantSnapshotsName             = "create_node_snapshots"
+	wantDraftsVersion             = 2008
+	wantDraftsName                = "create_node_drafts"
+	wantRevisionsVersion          = 2009
+	wantRevisionsName             = "create_node_revisions"
+	wantNodeQuotaVersion          = 2010
+	wantNodeQuotaName             = "create_node_quota_policies"
+	wantClientQuotaVersion        = 2011
+	wantClientQuotaName           = "create_client_quota_policies"
+	wantContributionLedgerVersion = 2012
+	wantContributionLedgerName    = "create_client_contribution_ledger"
 )
 
 func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t *testing.T) {
@@ -54,14 +56,14 @@ func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t
 	if len(report.Applied) == 0 {
 		t.Fatal("RunControllerMigrations() applied no migrations, want persisted draft and node quota migrations")
 	}
-	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantClientQuotaVersion, Name: wantClientQuotaName}) {
-		t.Fatalf("last applied migration = %#v, want 2011/create_client_quota_policies", got)
+	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName}) {
+		t.Fatalf("last applied migration = %#v, want 2012/create_client_contribution_ledger", got)
 	}
-	if report.CurrentVersion != wantClientQuotaVersion {
-		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantClientQuotaVersion)
+	if report.CurrentVersion != wantContributionLedgerVersion {
+		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantContributionLedgerVersion)
 	}
-	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantClientQuotaVersion, Name: wantClientQuotaName}) {
-		t.Fatalf("last migration metadata = %#v, want 2011/create_client_quota_policies", got[len(got)-1])
+	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName}) {
+		t.Fatalf("last migration metadata = %#v, want 2012/create_client_contribution_ledger", got[len(got)-1])
 	}
 	if got := countRows(t, db, "node_snapshots"); got != 0 {
 		t.Fatalf("node_snapshots rows after migration = %d, want 0", got)
@@ -77,6 +79,12 @@ func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t
 	}
 	if got := countRows(t, db, "client_quota_policies"); got != 0 {
 		t.Fatalf("client_quota_policies rows after migration = %d, want 0", got)
+	}
+	if got := countRows(t, db, "client_contribution_watermarks"); got != 0 {
+		t.Fatalf("client_contribution_watermarks rows after migration = %d, want 0", got)
+	}
+	if got := countRows(t, db, "client_traffic_usage"); got != 0 {
+		t.Fatalf("client_traffic_usage rows after migration = %d, want 0", got)
 	}
 }
 
@@ -109,12 +117,13 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: wantRevisionsVersion, Name: wantRevisionsName},
 			{Version: wantNodeQuotaVersion, Name: wantNodeQuotaName},
 			{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
+			{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 		},
-		CurrentVersion: wantClientQuotaVersion,
+		CurrentVersion: wantContributionLedgerVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_quota_policies", "clients", "node_client_bindings", "node_drafts", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "tasks"}) {
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "tasks"}) {
 		t.Fatalf("first tables = %#v, want controller tables including node_drafts and node_revisions", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
@@ -135,6 +144,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: wantRevisionsVersion, Name: wantRevisionsName},
 		{Version: wantNodeQuotaVersion, Name: wantNodeQuotaName},
 		{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
+		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
 	}
@@ -152,8 +162,8 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if err != nil {
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != wantClientQuotaVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 2011", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != wantContributionLedgerVersion {
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 2012", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -191,6 +201,12 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	if got := countRows(t, reopened, "client_quota_policies"); got != 0 {
 		t.Fatalf("client quota policy rows after rerun = %d, want 0", got)
 	}
+	if got := countRows(t, reopened, "client_contribution_watermarks"); got != 0 {
+		t.Fatalf("client contribution watermark rows after rerun = %d, want 0", got)
+	}
+	if got := countRows(t, reopened, "client_traffic_usage"); got != 0 {
+		t.Fatalf("client traffic usage rows after rerun = %d, want 0", got)
+	}
 }
 
 func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
@@ -200,12 +216,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantClientQuotaVersion || len(report.Applied) != 11 {
-			t.Fatalf("migration report = %#v, want eleven applied/current 2011", report)
+		if report.CurrentVersion != wantContributionLedgerVersion || len(report.Applied) != 12 {
+			t.Fatalf("migration report = %#v, want twelve applied/current 2012", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=11") || !strings.Contains(output, "current_version=2011") {
+	if !strings.Contains(output, "applied_count=12") || !strings.Contains(output, "current_version=2012") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -294,8 +310,8 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		if err == nil {
 			t.Fatal("conflicting metadata error = nil")
 		}
-		if report.CurrentVersion != wantClientQuotaVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 2011/no applied", report)
+		if report.CurrentVersion != wantContributionLedgerVersion || len(report.Applied) != 0 {
+			t.Fatalf("conflicting metadata report = %#v, want current 2012/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -313,6 +329,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: wantRevisionsVersion, Name: wantRevisionsName},
 		{Version: wantNodeQuotaVersion, Name: wantNodeQuotaName},
 		{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
+		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
 	}

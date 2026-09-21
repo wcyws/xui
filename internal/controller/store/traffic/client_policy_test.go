@@ -42,10 +42,13 @@ func TestRepositoryClientPolicyRoundTripReplaceAndReopen(t *testing.T) {
 		t.Fatalf("RunControllerMigrations() upgrade error = %v", err)
 	}
 	if !reflect.DeepEqual(first, storecore.MigrationReport{
-		Applied:        []storecore.AppliedMigration{{Version: 2011, Name: "create_client_quota_policies"}},
-		CurrentVersion: 2011,
+		Applied: []storecore.AppliedMigration{
+			{Version: 2011, Name: "create_client_quota_policies"},
+			{Version: 2012, Name: "create_client_contribution_ledger"},
+		},
+		CurrentVersion: 2012,
 	}) {
-		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want only 2011", first)
+		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want 2011 and 2012", first)
 	}
 
 	seedClientPolicyIsolationRows(t, db)
@@ -212,8 +215,8 @@ func TestRepositoryClientPolicyRoundTripReplaceAndReopen(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != 2011 {
-		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 2011", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != 2012 {
+		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 2012", second)
 	}
 	repository = storetraffic.NewRepository(reopened)
 	for _, want := range []controllertraffic.GlobalClientPolicy{replacement, secondReplacement} {
