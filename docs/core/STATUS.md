@@ -4,22 +4,13 @@
 
 ## 当前接管
 
-2026-09-21 本任 `01a0bf95-a42b-7653-9aca-48117bc120ca` 按用户手动继任，actual Astra/medium、danger-full-access/never，自有用户环境/gh/sudo已核。唯一全局链[#1387](https://github.com/wcyws/xui/issues/1387)/[#1392](https://github.com/wcyws/xui/pull/1392)，[完整委派与本轮证据](../archive/2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)。用户要求尽量自动化、持续迭代；前任手动停止不延伸到本轮，普通接管、汇报和PM/Function收口不是停点。
+2026-09-21 本任 `01a0c1b0-c1a8-70e2-bc57-7f984522d3bc` 在 App 实际 `/work/xui` 自动接管，Astra/medium、danger-full-access/never、自有环境已核。fetch 并取得 #1392 文档同步规则；前任 latest 自然 completed/error=null 后已原生归档回核。唯一全局链 [#1393](https://github.com/wcyws/xui/issues/1393)，[完整原文与目录证据](../archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md)。
 
-本轮已交付PM01快照CLI子片[#1389](https://github.com/wcyws/xui/pull/1389)和PM09版本化快照纯解析[#1391](https://github.com/wcyws/xui/pull/1391)。两个PM均完成独立验收，领域README/task/catalog随各自产品PR进入main；无后置文档债。CLI不计完整N01-F01/5点；C22-F03净增1项/2点，F08版本补充不重复计分。
+用户指定的两个 XUI 散落目录已归位：旧文档工作树在 `/work/xui/.worktrees/docs-midterm`，Zcode 镜像工作树在 `/work/xui/.worktrees/zcode-mirror-docs`；两树全部文件、分支和镜像隔离边界保留，Git 登记已更新，原目录说明收进 docs。其他 /work 项目与 HOME 保全资源不动；c002/锁/六 refs/旧 PM17 分支/bundle 已核保持。
 
-前任、两个PM及定向Reviewer均在latest turn自然completed/error=null、完整返回后归档回核；1981/87d9/25cd/ef3f干净工作区定向回收，Worker649a/12f3及各产品branch由所属PM自然收口。无待返回、返修、恢复或验收Role。c002/锁/HEAD9dbd7b90、六preservation refs、旧PM17分支和bundle保留，不广泛prune。
+前轮快照 CLI 和版本化解析已沿 #1389/#1391 交付，本轮不重复实现或计分。目录整理后继续核实际依赖并推进最小主线；生产 Agent/scheduler/config writer、SSH/polling/store、PM10 账本与 PM07 applied 仍独立，不能用 nil/noop、空策略或默认版本凑链。五源原 DTO、旧/解绑累计与逐行时间保留，当前 PEM 与最近持久结果分开，观察非原子、ok 非 ready。
 
-产品收口基线70d7e6cab37986352cc814de830f778e559666ee已正常同步shared main。用户随后明确允许本任在App实际assigned `/work/xui`完成全局文档，并要求本轮准备交接；停止新增产品调度，沿#1387唯一文档分支/PR完成后自动启动新Supervisor。最终merge与新任务启动回执见#1387，继任须fetch，不能把此产品基线当作最新main。
-
-[本轮Review](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864)确定PM09自有data版本与纯解析责任，已由#1391兑现。五源原DTO/内部Unavailable/部分失败/大整数/逐行时间保留，当前PEM与最近持久结果分开，观察非原子、ok非ready。生产Agent/scheduler/config writer、SSH/polling/持久编排、PM10账本和PM07applied仍独立，不以nil/noop、空策略或默认版本凑链。PM03 README旧#1304当前措辞留真正owner自然intake，不为此新开专项。
-
-### 最新用户要求与下一轮任务
-
-- 文档更新必须及时供涉及其内容的每个在工作Role及分支取得。发布者按Role链发送准确路径、commit/PR及变化，接收者在继续相关工作前fetch、读取并按GITHUB同步到自己分支，回执已读版本和集成状态；不等任务收口才告知。当前其他已派Role均已归档，本次更新由新Supervisor启动时取得。
-- `/work`是多项目父目录，XUI资料归入`/work/xui`，项目文档归入其`docs/`。下一轮先核对并整理父目录中的XUI相关散落目录；已见`/work/xui-docs-midterm`、`/work/xui-zcode`，须核实际Git工作树/未提交成果/引用再移动或合并。其他目录不能凭名字认领；不触碰其他项目、c002/锁/旧PM17 refs/分支/bundle，不扩大为HOME工作树清理。
-- 用户要求“说人话”，汇报先说实际能做什么、还缺什么、下一步；技术证据保留链接，不堆缩写。
-- 本轮自动交接后，继任完成上述明确目录任务并fresh继续主线，不继承本轮交接停止新调度。
+文档更新须立即发布精确路径/commit/PR，沿 Supervisor→PM/Reviewer、PM→Worker 通知；相关工作分支继续前取得适用版本并回执。当前无活动下级；后续新 Role 取得本链版本。普通接管、汇报和任务收口均非停点，只有用户明确停点或正式交接条件才停止新增调度。
 
 
 ## 当前产品推进
