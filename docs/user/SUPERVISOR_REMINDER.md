@@ -4,7 +4,7 @@
 
 ## 当前接管
 
-2026-09-21 本任 `01a0bf95-a42b-7653-9aca-48117bc120ca` 按用户手动继任，actual Astra/medium、danger-full-access/never，自有用户环境/gh/sudo已核。唯一全局链[#1387](https://github.com/wcyws/xui/issues/1387)，[完整委派与本轮证据](../archive/2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)。用户要求尽量自动化、持续迭代；前任手动停止不延伸到本轮，普通接管、汇报和PM/Function收口不是停点。
+2026-09-21 本任 `01a0bf95-a42b-7653-9aca-48117bc120ca` 按用户手动继任，actual Astra/medium、danger-full-access/never，自有用户环境/gh/sudo已核。唯一全局链[#1387](https://github.com/wcyws/xui/issues/1387)/[#1392](https://github.com/wcyws/xui/pull/1392)，[完整委派与本轮证据](../archive/2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)。用户要求尽量自动化、持续迭代；前任手动停止不延伸到本轮，普通接管、汇报和PM/Function收口不是停点。
 
 本轮已交付PM01快照CLI子片[#1389](https://github.com/wcyws/xui/pull/1389)和PM09版本化快照纯解析[#1391](https://github.com/wcyws/xui/pull/1391)。两个PM均完成独立验收，领域README/task/catalog随各自产品PR进入main；无后置文档债。CLI不计完整N01-F01/5点；C22-F03净增1项/2点，F08版本补充不重复计分。
 

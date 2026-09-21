@@ -119,4 +119,4 @@ HOME下App分配worktree及已有/tmp保全bundle不属于本次/work父目录�
 
 目录整理后fresh选择下一最小产品依赖；CLI和C22-F03已经交付，不重做。不得为串全链使用nil/noop、空策略或默认版本。自然调度/等待/收口核Zcode公开返回和Reserve，由owning PM验收，published或none写具体原因。
 
-全局文档唯一#1387及对应PR保存本轮最终merge/共享main/自动继任启动回执。该回执是动态终态入口；本文件在提交时只记录真实已完成的产品和Role，不预言继任已经运行或本任已经归档。
+全局文档唯一[#1387](https://github.com/wcyws/xui/issues/1387)/[#1392](https://github.com/wcyws/xui/pull/1392)保存本轮最终merge/共享main/自动继任启动回执。该回执是动态终态入口；本文件在提交时只记录真实已完成的产品和Role，不预言继任已经运行或本任已经归档。
