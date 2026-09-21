@@ -149,7 +149,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前任务
 
-[C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395)，tracking [#715](https://github.com/wcyws/xui/issues/715)，全局 #1393/#1394。PM `01a0c1bb-fbe9-7df3-851f-55fac9f6a332` assigned 9f17，实核 Astra/medium、danger-full-access/never、自有capi环境；唯一分支 `codex/pm10-c23-f11-contribution-ledger-1395`，继承main6df3be62及Supervisor纯文档db02008f，be23f140增量精确集成为ff403498。唯一产品[PR #1396](https://github.com/wcyws/xui/pull/1396)。唯一Worker `01a0c1be-c922-7f23-a495-f76b3851e96d` 已materialize于assigned dd41，rollout实核Luna/max、danger-full-access/never；启动/版本回执待核。交付仅事务入账，不计完整F11/3点；F12/reset/生产消费仍后继。PM独立验收、合并并收口领域文档/资源。
+[C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395)，tracking [#715](https://github.com/wcyws/xui/issues/715)，全局 #1393/#1394。PM `01a0c1bb-fbe9-7df3-851f-55fac9f6a332` assigned 9f17，实核 Astra/medium、danger-full-access/never、自有capi环境；唯一分支 `codex/pm10-c23-f11-contribution-ledger-1395`，继承main6df3be62及Supervisor纯文档db02008f，be23f140增量精确集成为ff403498。唯一产品[PR #1396](https://github.com/wcyws/xui/pull/1396)。唯一Worker `01a0c1be-c922-7f23-a495-f76b3851e96d` 已materialize于assigned dd41，rollout实核Luna/max、danger-full-access/never；capi自有HOME/CODEX_HOME/gh/sudo已核，be23f140已取得为bb5b8bb6，七全局文档与PM版本一致。交付仅事务入账，不计完整F11/3点；F12/reset/生产消费仍后继。PM独立验收、合并并收口领域文档/资源。
 
 ## 最近交付
 
