@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-21 入账仓库交付后自动接续](2026-09-21_USER_LEDGER_CONTINUATION.md)
+
 - [2026-09-21 项目目录归位与自动接管](2026-09-21_USER_DIRECTORY_TAKEOVER.md)
 
 - [2026-09-21 快照CLI/解析交付与文档同步、自动交接](2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)
