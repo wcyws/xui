@@ -6,7 +6,7 @@
 
 2026-09-21 本任 `01a0c1b0-c1a8-70e2-bc57-7f984522d3bc` 在 App 实际 `/work/xui` 自动接管，Astra/medium、danger-full-access/never、自有环境已核。fetch 并取得 #1392 文档同步规则；前任 latest 自然 completed/error=null 后已原生归档回核。唯一全局链 [#1393](https://github.com/wcyws/xui/issues/1393)，[完整原文与目录证据](../archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md)。
 
-用户指定的两个 XUI 散落目录已归位：旧文档工作树在 `/work/xui/.worktrees/docs-midterm`，Zcode 镜像工作树在 `/work/xui/.worktrees/zcode-mirror-docs`；两树全部文件、分支和镜像隔离边界保留，Git 登记已更新，原目录说明收进 docs。其他 /work 项目与 HOME 保全资源不动；c002/锁/六 refs/旧 PM17 分支/bundle 已核保持。
+用户指定的两个 XUI 散落目录已归位：旧文档工作树在 `/work/xui/.worktrees/docs-midterm`，Zcode 镜像工作树在 `/work/xui/.worktrees/zcode-mirror-docs`；两树全部文件、分支和镜像隔离边界保留，Git 登记已更新，原目录说明收进 docs。用户随后点名的 `/work/zsb-r06` 已核为 XUI 旧示例工具/缓存，完整迁至 `/work/xui/.local/zsb-r06`，17324 条目内容/权限保持。其他 /work 项目与 HOME 保全资源不动；c002/锁/六 refs/旧 PM17 分支/bundle 已核保持。
 
 前轮快照 CLI 和版本化解析已沿 #1389/#1391 交付，本轮不重复实现或计分。目录整理后继续核实际依赖并推进最小主线；生产 Agent/scheduler/config writer、SSH/polling/store、PM10 账本与 PM07 applied 仍独立，不能用 nil/noop、空策略或默认版本凑链。五源原 DTO、旧/解绑累计与逐行时间保留，当前 PEM 与最近持久结果分开，观察非原子、ok 非 ready。
 

@@ -6,7 +6,7 @@
 Supervisor 可以在实际分配的共享 cwd 协调及交付自身文档，产品修改由 PM/Worker 在各自 assigned 工作区完成。
 
 项目资料以 `/work/xui/` 为根，文档集中在 `docs/`；`/work` 是多项目父目录，不在其中散放XUI资料。
-本机保留工作树已归入项目 `.worktrees/`，布局及镜像保全边界见[目录记录](archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md#已执行目录迁移)；它们不是另一套 current 文档入口。
+本机保留工作树已归入项目 `.worktrees/`，旧示例工具/缓存归入 `.local/zsb-r06/`，布局及镜像保全边界见[目录记录](archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md#已执行目录迁移)；它们不是另一套 current 文档入口。
 涉及在工作任务的文档更新必须及时传达并取得，按 [DELIVERY](core/DELIVERY.md#文档与完成责任) 和 [GITHUB](core/GITHUB.md#相关文档的及时同步) 执行，不等收口才同步。
 
 ## 唯一启动链
