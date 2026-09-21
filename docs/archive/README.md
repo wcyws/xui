@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-21 入账仓库交付后自动接续](2026-09-21_USER_LEDGER_CONTINUATION.md)
+
 - [2026-09-21 项目目录归位与自动接管](2026-09-21_USER_DIRECTORY_TAKEOVER.md)
 
 - [2026-09-21 快照CLI/解析交付与文档同步、自动交接](2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)
@@ -132,6 +134,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-21 入账后账本读侧最小前置](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)：固定8ad24b77，PM10 C23-F05 repository只读history/current-cycle及节点已入账水位，缺usage与零水位分开；不含同步状态、不计完整F05。精确路径、Reference与owner后继见评论，非产品终验。
 
 - [2026-09-21 快照解析之后的事务入账前置](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)：固定6df3be62，真实provider/consumer与Xboard源码判断；推荐PM10 C23-F11入账repository子片，保留F12/完整F11未完成，精确测试路径特许及owner文档责任见评论。非产品终验；PM10已沿#1396交付repository子片，不重复派遣。
 

@@ -4,13 +4,13 @@
 
 ## 当前接管
 
-2026-09-21 本任 `01a0c1b0-c1a8-70e2-bc57-7f984522d3bc` 在 App 实际 `/work/xui` 自动接管，Astra/medium、danger-full-access/never、自有环境已核。fetch 并取得 #1392 文档同步规则；前任 latest 自然 completed/error=null 后已原生归档回核。唯一全局链 [#1393](https://github.com/wcyws/xui/issues/1393)，[完整原文与目录证据](../archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md)。
+2026-09-21 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 在 App 实际 `/work/xui` fresh 接管；Astra/medium、完全访问、自有环境与fetch已核，取得最新目录及即时文档规则。前任自然completed/error=null后已原生归档回核，共享根由本任唯一维护。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)，[完整委派与接管证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
 
-目录整理已按来源、保留价值和影响收口：旧文档工作树对应已合并 #958/#961，无独有成果，迁入后已定向回收，分支/提交保留；明确保全的 Zcode 镜像留在 `/work/xui/.worktrees/zcode-mirror-docs`。#291/#1265 的固定 Go/Xray 工具与验证样例留在 `/work/xui/.local/zsb-r06`，72 MB 可重建缓存已清理；旧临时验证脚本/样例已收进项目，失效绝对路径改为相对路径，原四个JSON与固定产物一致且机械核对通过。其他 /work 项目和指定 c002/锁/refs/bundle 不动。
+目录来源、保留价值与路径修复已沿 [#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475) 完成，本任不重复搬迁。镜像和固定工具留在项目内，其他项目及指定 c002/锁/refs/bundle 保全。
 
-前轮快照 CLI 和版本化解析已沿 #1389/#1391 交付，本轮不重复实现或计分。目录整理后已推进 PM10 累计贡献事务入账 repository，#1396 已由 owning PM 合并；完整 F11→F12 资格同步、生产 Agent/scheduler/config writer、SSH/polling/store 与 PM07 applied 仍独立，不能用 nil/noop、空策略或默认版本凑链。五源原 DTO、旧/解绑累计与逐行时间保留，当前 PEM 与最近持久结果分开，观察非原子、ok 非 ready。
+PM10 [#1396](https://github.com/wcyws/xui/pull/1396) 已交付累计贡献事务入账仓库。完整资格同步、用户视图未同步状态、生产Agent/scheduler/config writer、SSH/polling/store与PM07 applied仍独立；[只读依赖判断](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)已完成，下一片为PM10 C23-F05持久账本读取repository：读取历史/B周期与节点已入账水位，保留无usage但有零水位的真实状态，不含虚构同步结果、不计完整F05。已派正式PM10 `01a0c1e0-b016-7c72-9a00-b1e0284190bc`，assigned cd2a的Astra/medium与完全访问已核，由其创建唯一Worker并独立验收/合并。只读Reviewer已自然归档，clean1196定向回收；不恢复已完成Role，不以空provider或默认策略凑链。
 
-文档更新须立即发布精确路径/commit/PR，沿 Supervisor→PM/Reviewer、PM→Worker 通知；相关工作分支继续前取得适用版本并回执。Reviewer 的[公开判断](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)已由 PM10 [#1395](https://github.com/wcyws/xui/issues/1395)/[#1396](https://github.com/wcyws/xui/pull/1396)兑现，不重复派遣。PM 与 Worker 已分别取得 be23f140 的精确文档版本，七份全局文件 blob 一致；全局正文仍由 Supervisor 维护。Reviewer 已自然归档回核并回收 clean 0f75；PM10 已合并产品并完成 Worker 生命周期；PM latest 自然 completed/error=null 后已原生归档回核，clean detached 9f17 已定向回收。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5754676412)完整，无活动下级或待返修任务。因上下文累积，本轮收口后自动交接；继任继续 fresh 选择最小后继，不把普通汇报或本轮交接条件当作主线停令。
+相关文档修改立即发布精确路径/commit/PR，沿Supervisor→PM/Reviewer、PM→Worker取得并回执，发布者核实际版本。当前无需用户裁决，接管与普通收口不是停点，继续最小主线。
 
 
 ## 已交付文档结果
