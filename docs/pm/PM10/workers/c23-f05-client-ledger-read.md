@@ -49,3 +49,21 @@ Worker阶段性整理本task的current/实际链路/验证/遗留，完成后保
 - 只跑新方法必要测试，不全仓test/lint/coverage或新并发矩阵。项目资料/cache只在assigned树或/work/xui内。
 
 Worker提交固定head和实际结果供PM独立验收，PM原PR合并、关闭Issue并自然归档Worker/回收干净树。PM自身生命周期由Supervisor负责。
+
+## Worker current / 实现证据（2026-09-21）
+
+本轮 Worker 已在 assigned `/home/capi/.codex/worktrees/8044/xui` 以 capi 自有 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、GH `wcyws` 认证和可用 `sudo -n` 工作；实际模型 Luna/max、danger-full-access/never。代码从 `8ad24b77` fresh fetch 后切到冻结 detached `dde299d5`。Supervisor 六个全局 blob 已从 owner `a8d0adc6dcf67a4d45419bc5c0e1ceb148a5a6cd` 经 PM 集成 `e1a5cb02c330926688b93c0759329f530ca046ce` 精确取得且逐路径一致；PM owner README `f88d60d67865732d2b903332aee705f0c8d06cc2` 已按授权 cherry-pick 为 Worker 文档提交 `cf6e935e`，未改正文，后续产品提交不重复携带。
+
+已实际读取 pinned Xboard `/work/xui/reference_projects/xboard-20260912-4f48e61`，HEAD `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`：`TrafficFetchJob.php` 的持久用量与资格队列分离，`UserService.php` 的 `getUserTrafficInfo` 会触发 reset，`User.php` 的用量/资格方法分离，`UserController.php` 的订阅读取持久 u/d。采用唯一持久来源与资格分工；拒绝读取触发 reset、缺行补 0、商业 plan/倍率、队列或 Redis 机制。
+
+实现链路已闭合为：生产 `RunControllerMigrations`（既有 2012 两表）→既有 `NewContributionRepository(db).IngestClientContributions` 写入→新增 `GetClientLedger(ctx, clientID)` 单条 CTE/LEFT JOIN 查询→`controllertraffic.ClientLedger`。新方法只读取目标 Client 的 usage 与全部 watermark，同一 SQL 视图保留 `Usage=nil` 与实际零 usage 的区别，并按 `NodeID` 返回稳定顺序；不访问 policy、binding、Client 表、latest/readiness，不写状态、不刷新时间、不触发 ingest/reset/资格。
+
+本轮仅新增 allowlist 内三项产品/测试文件和本 task；没有修改现有 `contributions.go`/旧测试、migration/app、shared DTO、Node、其他 PM 路径或业务代码。新增 API 不含同步、enforcement、applied、资格或节点 B 周期分摊字段；完整 C23-F05/3 点、F12 计算与绑定/provider、节点持久执行回报及生产调度/HTTP/UI/Agent 仍后继。
+
+定向验证命令：
+
+```sh
+/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/store/traffic -run '^TestContributionRepositoryGetClientLedger'
+```
+
+结果：`TestContributionRepositoryGetClientLedger` 与 `TestContributionRepositoryGetClientLedgerErrors` PASS，包 PASS，约 `0.056s`，无 SKIP。主例实际证明双 Node 同 Client 与其他 Client 隔离、预置 lifetime/current cycle、旧/重复入账后读回、水位 Source/SourceUpdatedAt/ReceivedAt 和纳秒时间、首次零累计 watermark 无 usage、真实零 usage、完全空、query-only 前后两表不变及 Controller DB reopen；错误例证明 canceled context、真实 closed DB 和时间解析失败均返回零整体并保留 cause。PM负责在原 PR 固定 head 上独立复核、验收、合并和生命周期收口。
