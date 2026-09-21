@@ -147,6 +147,10 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
+## 当前任务
+
+[C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395)，tracking [#715](https://github.com/wcyws/xui/issues/715)，全局 #1393/#1394。PM `01a0c1bb-fbe9-7df3-851f-55fac9f6a332` assigned 9f17，实核 Astra/medium、danger-full-access/never、自有capi环境；唯一分支 `codex/pm10-c23-f11-contribution-ledger-1395`，继承main6df3be62及Supervisor纯文档db02008f。唯一Worker待创建核验。交付仅事务入账，不计完整F11/3点；F12/reset/生产消费仍后继。PM独立验收、合并并收口领域文档/资源。
+
 ## 最近交付
 
 N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) / [PR #1355](https://github.com/wcyws/xui/pull/1355) 已通过 [PM 固定 head 独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)；产品 merge 与资源终态由 [tracking #715](https://github.com/wcyws/xui/issues/715) 收口记录保存。协调 #1352，[合同/实现/Reference](workers/n05-f07-snapshot-traffic.md)。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` assigned 4c4d 实核 Astra/medium；唯一 Worker `01a0be87-be89-7741-94db-405612f96777` assigned 130a 实核 Luna/max。均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，无模型降级。Worker 最新 turn 已自然 completed/error=null，PM 原生归档并回核，无 Active Worker；唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。
@@ -192,6 +196,7 @@ Zcode: none（N05-F07 是主线下一步必需 provider 且属于 shared contrac
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [c23-f11-contribution-ledger](workers/c23-f11-contribution-ledger.md)
 - [n05-f07-snapshot-traffic](workers/n05-f07-snapshot-traffic.md)
 - [n03-f13-counter-list](workers/n03-f13-counter-list.md)
 - [n05-f01-collect-traffic-once](workers/n05-f01-collect-traffic-once.md)
