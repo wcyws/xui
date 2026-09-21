@@ -57,4 +57,4 @@ ZCODE_COLLABORATION已启用，完整读协议，正常调度/等待/收口fresh
 
 2012入账repo已具备，F11→F12尚未闭合。中心政策与账本已有，资格计算/发送、完整用户视图的未同步状态、生产Agent与PM09存储仍有各自依赖。安排限定跨域判断选择入账之后最小可实施前置，不重复前轮repository建议或产品终验。普通实现先实际Reference自主择优，不以默认值填补关键业务语义。
 
-正式Reviewer 01a0c1db-0cdf-7c32-82f1-2f0c2f0f0df6 已在assigned1196真实启动，rollout核Astra/medium、danger-full-access/never；限定只读入账后依赖与Reference判断，公开结果归#1397，不重复前轮结论、不做产品终验。启动指定文档992fd796/#1398，实际取得回执待核。
+正式Reviewer 01a0c1db-0cdf-7c32-82f1-2f0c2f0f0df6 已在assigned1196真实启动，rollout核Astra/medium、danger-full-access/never；限定只读入账后依赖与Reference判断，公开结果归#1397，不重复前轮结论、不做产品终验。启动指定文档992fd796/#1398；Reviewer回执已在继续判断前fetch/read该五路径与8364b23d三路径增量，detached只读无集成commit，无冲突，创建者已核实际取得。
