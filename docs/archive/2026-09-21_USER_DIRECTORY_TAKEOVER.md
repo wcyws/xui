@@ -70,3 +70,7 @@ ZCODE_COLLABORATION已启用，完整读协议，正常调度/等待/收口fresh
 /work/autogen、cf.optimize、codex-env、nas.net、tmp、zcode-env、zsb-r06 未确认属于 XUI，全部保留；尤其 /work/tmp 是其他项目。HOME 工作树不在本次目录范围。c002 目录、锁、HEAD 9dbd7b90b31ac4406ea44be030233511b4fd7ce5 与 tracked clean，六 refs/pm17-preserve、旧 PM17 分支保留；bundle SHA256 fresh 为 c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746。没有广泛 prune、业务代码删除或产品验收。
 
 本任唯一全局链 [#1393](https://github.com/wcyws/xui/issues/1393)，分支 codex/supervisor-directory-1393。目录任务完成后继续 fresh 判断最小产品依赖，不继承前任的交接停点。相关文档更新立即沿 Role 链发布、取得并回执；本次迁移时无活动下级待通知，新 Role 启动须取得本链指定版本。
+
+## 主线依赖判断启动
+
+正式只读 Reviewer 01a0c1b4-e63c-7b11-bd10-5fcbc29db2d7 已在 App assigned 0f75 实际启动，rollout 核 Astra/medium、danger-full-access/never。范围仅实际代码/Reference/cross-PM 依赖判断，公开 #1393，禁止产品实现、终验、编辑及 Worker 管理；目标是已交付 CLI/parser 后唯一最小后继。文档已发布 63378c60 / #1394（待合并），提示列全七路径，取得回执待核。

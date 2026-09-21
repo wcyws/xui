@@ -10,7 +10,7 @@
 
 前轮快照 CLI 和版本化解析已沿 #1389/#1391 交付，本轮不重复实现或计分。目录整理后继续核实际依赖并推进最小主线；生产 Agent/scheduler/config writer、SSH/polling/store、PM10 账本与 PM07 applied 仍独立，不能用 nil/noop、空策略或默认版本凑链。五源原 DTO、旧/解绑累计与逐行时间保留，当前 PEM 与最近持久结果分开，观察非原子、ok 非 ready。
 
-文档更新须立即发布精确路径/commit/PR，沿 Supervisor→PM/Reviewer、PM→Worker 通知；相关工作分支继续前取得适用版本并回执。当前无活动下级；后续新 Role 取得本链版本。普通接管、汇报和任务收口均非停点，只有用户明确停点或正式交接条件才停止新增调度。
+文档更新须立即发布精确路径/commit/PR，沿 Supervisor→PM/Reviewer、PM→Worker 通知；相关工作分支继续前取得适用版本并回执。只读 Reviewer `01a0c1b4-e63c-7b11-bd10-5fcbc29db2d7` 已在 assigned 0f75 以 Astra/medium、完全访问实际启动，判断快照链唯一最小后继；已提供本链精确文档版本，等待取得回执与公开结论。普通接管、汇报和任务收口均非停点，只有用户明确停点或正式交接条件才停止新增调度。
 
 
 ## 已交付文档结果
