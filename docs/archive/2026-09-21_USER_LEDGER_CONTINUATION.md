@@ -64,3 +64,5 @@ ZCODE_COLLABORATION已启用，完整读协议，正常调度/等待/收口fresh
 [Reviewer完整结论](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)已读：唯一推荐PM10 C23-F05账本读取repository子片，现有2012两表提供历史/B周期与各node已入账水位；缺usage但零watermark保留，完整F05未同步状态与F12/执行链仍缺。三新产品/测试文件、四领域文档路径，无迁移/跨owner生产特许。实际Xboard源码采用只读唯一账本、拒绝getUserTrafficInfo触发reset；无新增业务裁决。
 
 Reviewer latest01a0c1db-0f89-72d3-ab14-7cfe3e449a04自然completed/error=null后原生归档并回读，归档前无活动工作。无产品验收或仓库修改。后继PM负责自己的Worker、实现/验收/merge与领域文档，Supervisor只核高层。
+
+正式PM10 01a0c1e0-b016-7c72-9a00-b1e0284190bc 已在assigned cd2a实际启动，rollout核Astra/medium、danger-full-access/never。任务为Review精确3新产品/测试文件及4领域文档路径；另授权精确集成Supervisor的6全局文件，不编辑其正文。PM负责Worker、独立验收/merge与领域收口。Reviewer归档后本机archived=1再次核实，1196 tracked/untracked clean，仅工具生成Serena配置，正常worktree remove定向回收。
