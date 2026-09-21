@@ -5,6 +5,9 @@
 本地 main 与远端保持同步，更新方式按 GITHUB；存在尚未交付修改时先确认归属，不从陈旧 checkout 推断当前状态。
 Supervisor 可以在实际分配的共享 cwd 协调及交付自身文档，产品修改由 PM/Worker 在各自 assigned 工作区完成。
 
+项目资料以 `/work/xui/` 为根，文档集中在 `docs/`；`/work` 是多项目父目录，不在其中散放XUI资料。
+涉及在工作任务的文档更新必须及时传达并取得，按 [DELIVERY](core/DELIVERY.md#文档与完成责任) 和 [GITHUB](core/GITHUB.md#相关文档的及时同步) 执行，不等收口才同步。
+
 ## 唯一启动链
 
 所有正式 Role 每次新建或恢复都只按以下顺序启动，其他文档不得另建或改写启动链：

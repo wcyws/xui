@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-21 快照CLI/解析交付与文档同步、自动交接](2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)
+
 - [2026-09-20 节点快照服务交付后的IPC自动接续](2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)
 
 - [2026-09-20 证书观察交付后的节点快照外层自动接管](2026-09-20_USER_NODE_SNAPSHOT_TAKEOVER.md)
@@ -129,7 +131,9 @@
 
 ## 本轮有效审查与修订记录
 
-- [2026-09-20 快照命令后的跨域最小依赖](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)：固定0bba274c与F08在途合同，推荐PM01 N01-F01的CLI转发子片，非整项Agent完成；真实UDS/完整响应、scheduler/config writer/parser缺口、3x-ui/Tailscale证据和自然owner文档交接见评论。只读依赖判断，非产品终验，本轮按用户要求只留手动交接。
+- [2026-09-21 快照响应到中心解析的最小合同衔接](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864)：固定bf1ca3e0，PM09同owner给F08 data加真实版本并实现C22-F03五段纯解析，原DTO及readiness分开；实际Reference/范围/各owner文档交接见评论。非产品终验；PM09已沿#1391交付，不重复调度。
+
+- [2026-09-20 快照命令后的跨域最小依赖](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)：固定0bba274c与F08在途合同，推荐PM01 N01-F01的CLI转发子片，非整项Agent完成；真实UDS/完整响应、scheduler/config writer/parser缺口、3x-ui/Tailscale证据和自然owner文档交接见评论。只读依赖判断，非产品终验；#1383按用户要求只留手动交接，继任#1387已fresh采用CLI子片。
 
 - [2026-09-20 证书生产状态与遥测最小依赖](https://github.com/wcyws/xui/issues/1363#issuecomment-5749962665)：基线a6134534；Meta Get/Set已有但无证书producer，唯一下一片PM12 N09-F05真实安装/记录，后继F07→PM09 N10-F05。固定acme.sh/lego证据与owner交接见评论；定向只读，非产品终验。
 
