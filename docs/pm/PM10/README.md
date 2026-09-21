@@ -147,6 +147,12 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
+## 当前任务
+
+C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github.com/wcyws/xui/issues/1399)、[任务合同](workers/c23-f05-client-ledger-read.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned `/home/capi/.codex/worktrees/cd2a/xui`，rollout实核Astra/medium、danger-full-access/never；capi自有HOME/CODEX_HOME/gh/token与sudo已核。唯一产品分支 `codex/pm10-c23-f05-client-ledger-read-1399`，Worker待创建。代码基线8ad24b77；Supervisor六全局文件a8d0adc6已精确取得为e1a5cb02，未改正文。
+
+只读2012两表，显式区分缺usage/零水位/真实零usage，返回历史、当前B周期与各node已入账水位及原来源时间。本片不含同步/执行状态、不计完整F05/3点；F12资格、绑定provider与节点持久执行回报仍后继。实际Reference和最小验证见task。
+
 ## 当前交付
 
 [C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395) / [PR #1396](https://github.com/wcyws/xui/pull/1396) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1396#issuecomment-5754634404)，最终合并与资源回收记录见 [tracking #715](https://github.com/wcyws/xui/issues/715)。仅交付 repository，不计完整 F11/3 点；完整 F11→F12、reset 与生产消费仍后继。
@@ -206,6 +212,7 @@ Zcode: none（本片是主线必需 provider，且涉及schema/事务/traffic，
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [c23-f05-client-ledger-read](workers/c23-f05-client-ledger-read.md)
 - [c23-f11-contribution-ledger](workers/c23-f11-contribution-ledger.md)
 - [n05-f07-snapshot-traffic](workers/n05-f07-snapshot-traffic.md)
 - [n03-f13-counter-list](workers/n03-f13-counter-list.md)

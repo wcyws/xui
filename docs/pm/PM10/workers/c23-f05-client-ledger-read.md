@@ -1,0 +1,51 @@
+# C23-F05 持久 Client B 账本读取 repository
+
+## 当前任务与边界
+
+PM10 [#715](https://github.com/wcyws/xui/issues/715)，唯一 Function [#1399](https://github.com/wcyws/xui/issues/1399)，协调 [#1397](https://github.com/wcyws/xui/issues/1397)。产品基线 `8ad24b7722b20922ca9a69a31f05db73a9d0a955`；唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。本片只交付可调用 repository；完整 C23-F05/3点尚未完成。
+
+准确范围：[本次Review](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)。必要历史仅[入账边界](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)、[#1396](https://github.com/wcyws/xui/pull/1396)、[前次最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5754676412)，旧Role已结束，不恢复。
+
+## 最小接口
+
+复用 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)`，返回 `(controllertraffic.ClientLedger,error)`。caller拥有DB打开/迁移/关闭。
+
+- `ClientLedger`：ClientID、可空 `Usage *ClientLedgerUsage`、正常非nil的 `Watermarks []ClientLedgerWatermark`。
+- Usage：LifetimeUplink/LifetimeDownlink、CycleUplink/CycleDownlink、ReceivedAt，原值映射2012 usage。
+- Watermark：NodeID、UplinkHighWatermark/DownlinkHighWatermark、Source、SourceUpdatedAt、ReceivedAt，按NodeID排序。
+- 两表一次SQL查询取得同一已提交SQLite视图。只读取指定client；无绑定/policy/资格/90秒过滤，不读latest、不重计、不写任何状态或时间。
+- Usage=nil表示无usage记录，仍保留首次零累计产生的水位；真实零usage与缺行不同。完全空返回ClientID、nil usage和空集合，不判断Client存在，不建Client/policy/usage，不伪造ReceivedAt。
+- 真实ctx/DB/时间解析错误零整体结果，保留cause。水位是已入账lifetime，不是节点B周期分摊，不含synced/enforced/applied字段。
+
+## Allowlist与文档责任
+
+Worker只新增三个产品/测试文件及维护本task：
+
+- `internal/controller/traffic/client_ledger.go`
+- `internal/controller/store/traffic/client_ledger.go`
+- `internal/controller/store/traffic/client_ledger_test.go`
+- `docs/pm/PM10/workers/c23-f05-client-ledger-read.md`
+
+PM独占 `docs/pm/PM10/README.md`、`docs/catalog/FUNCTION_CONTRACTS.md`、`docs/catalog/active_function_ownership.csv`。Catalog仅C23-F05的子片/API/路径/限制，534 IDs/owner/points/calls/caller不变。
+
+Supervisor六全局文件只精确取得：`docs/archive/2026-09-21_USER_LEDGER_CONTINUATION.md`、`docs/archive/README.md`、`docs/core/STATUS.md`、`docs/user/SUPERVISOR_REMINDER.md`、`docs/user/USER_DIALOGUE.md`、`docs/user/USER_REQUIREMENTS.md`。owner版本 `a8d0adc6dcf67a4d45419bc5c0e1ceb148a5a6cd` → PM集成 `e1a5cb02c330926688b93c0759329f530ca046ce`，六blob一致；Worker启动须取得并回执。相关更新即时发布/fetch/read/集成/回执；冲突保全并Worker→PM→Supervisor，不能改owner正文。
+
+禁止现contributions.go/旧测试、migration/app/go.mod/shared DTO、Node/SSH和其他PM路径；无业务代码删除授权。HTTP/UI/Agent/scheduler/config writer/SSH/polling/store、PM07 applied、PM04绑定provider、F12资格/持久执行回报仍后继，不用nil/noop/default policy补链。PM10唯一traffic DTO/B ownership、PM12证书DTO和PEM/最近结果、五源非原子与ok非ready保持。
+
+Worker阶段性整理本task的current/实际链路/验证/遗留，完成后保留真实API和证据，移除失效派遣状态；领域索引由PM同步，必要历史仅链接，不堆旧指令。按 docs/README.md 唯一启动链，Worker route就是本task；不展开全部docs/catalog。Worker不读/管理/等待Zcode。
+
+## Reference
+
+实际固定源码 `/work/xui/reference_projects/xboard-20260912-4f48e61` @ `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`：`app/Jobs/TrafficFetchJob.php`、`app/Services/UserService.php` getUserTrafficInfo/availability、`app/Models/User.php` isActive/getTotalUsedTraffic/getRemainingTraffic、`app/Http/Controllers/V1/User/UserController.php` getSubscribe。PM已读；Worker实际读同一源码。采用唯一持久来源与用量/资格分工；拒绝读取触发checkAndReset、缺行补0、plan/商业条件、Redis队列。不得重开Reference工程；普通SQL/Go实现自主择优。
+
+## 最小验证与完成证据
+
+`/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/store/traffic -run '^TestContributionRepositoryGetClientLedger'`
+
+- production Controller migrations→真实Ingest→Get：双node同Client/其他Client隔离，各方向水位/Source/纳秒时间、history/current cycle不同；重复/旧报和reopen读回一致。
+- 一条真实Node SQLite/Meta/CounterRepo→N05-F07来源即可；不重跑Core/F08/parser上游。测试SQL预置不同cycle/history仅证明读侧，不宣称reset API。
+- 完全空、首次零累计水位且无usage、真实零usage三种；未绑定/无policy/旧时间仍保留。
+- query_only下可读，前后两表完整值/纳秒时间不变；真实DB或ctx错误零整体并保cause，解析失败若涉及须保原cause。
+- 只跑新方法必要测试，不全仓test/lint/coverage或新并发矩阵。项目资料/cache只在assigned树或/work/xui内。
+
+Worker提交固定head和实际结果供PM独立验收，PM原PR合并、关闭Issue并自然归档Worker/回收干净树。PM自身生命周期由Supervisor负责。
