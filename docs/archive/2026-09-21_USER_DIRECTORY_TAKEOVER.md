@@ -86,3 +86,30 @@ fresh 核 /work/zsb-r06 包含 Go 1.25.0、Xray 26.7.28 / 5ca6f4b、下载包及
 该目录不是 Git 工作树，未发现使用其 cwd/exe 的活动进程或符号链接。已完整移动到 /work/xui/.local/zsb-r06，17324 条目的 inode、权限及内容 SHA256 全部不变，旧路径已不存在；工具仍可执行。此本机依赖目录在 .git/info/exclude 精确排除，未提交工具或缓存。相关 main/mirror 文档与脚本未发现需要改写的当前运行引用；旧用户原文保持原样，缓存中的历史编译路径不是运行配置，不改写缓存。没有重跑示例产品验收，也没有重新领取已完成 #291。
 
 用户“不要超出项目目录”同样适用于工具、下载包和缓存等项目专用资源，不能只整理以 xui 命名的目录；其他父目录资产仍须先核归属。
+
+## 用户纠正：来源、保留价值、影响与修复须闭环
+
+```text
+你移动目录最好搞清楚什么任务留的, 需不需要保留, 以及会影响什么, 别只移动. 前因后果, 影响, 怎么修复要一起做了
+```
+
+补查与最终处置如下，替代上方迁移中间状态的保留决定：
+
+| 资源 | 原任务与保留价值 | 影响和最终处理 |
+|---|---|---|
+| docs-midterm 工作树 | #958/#961 的历史全局治理修订，HEAD已在origin/main ancestry，无未提交、未跟踪或ignored独有文件，无活动任务 | 不需保留工作副本；用git worktree remove定向回收，codex/docs-midterm-audit与全部Git提交保留，可从ab9a6992恢复；没有删除仓库中的业务实现或历史 |
+| zcode-mirror-docs 工作树 | #956镜像异步规则修订，目标zcode/docs-mirror；原目录README明确保全ZSB工具/产物/回执且不并入main | 保留完整工作树与分支，Git登记改为项目内路径；该旧分支并非最新镜像，当前协议从fetch后的origin/main与origin/zcode/docs-mirror读，不把旧checkout docs当current、不擅自改变其HEAD |
+| ZSB-R06工具/缓存 | #291/#1265 compiler示例验证，正式receipts在固定c19fa351明确记录旧/work/zsb-r06工具和src路径；Go/Xray版本及二进制哈希一致 | 固定Go1.25与Xray26.7.28/原下载包有重现价值，留项目.local/zsb-r06；gocache仅可重建中间产物，无成果/凭据/配置，清理72MB，下次按项目内新GOCACHE重建 |
+| 临时trace-check与run1 | /tmp/zsb-r06-trace-check.py及/tmp/zsb-r06-run1属于同一固定示例；四个输入/输出JSON与c19fa351逐字一致 | 原helper BASE指向早已不存在的/work/zsb-r06/verify-src，不是本次移动删除了src。两资源迁至.local/zsb-r06/trace-check.py与recorded-run；BASE改为脚本相邻相对路径，机械trace/maps核对通过，两种输出各6个trace pointers，无产品重新验收 |
+
+迁移影响核对覆盖main/mirror的相关文档和脚本、本用户shell启动文件、系统profile、Git配置、Codex配置及当前进程cwd/exe：无当前运行配置依赖旧路径；发现的临时helper已修。正式receipts里的旧绝对路径是当次真实执行证据，保持原文，不能修改它伪称旧验收使用了新目录。仅tmp→work跨文件系统与tmp sticky权限需要复制校验及定向sudo移除原入口；新文件内容已核，不改用户环境。
+
+本机恢复入口：`python3 /work/xui/.local/zsb-r06/trace-check.py` 可验证留存样例；完整历史重现仍按固定c19fa351的README，从f5b411fc源码和该提交的ZSB-R06目录恢复到项目内临时目录，指定`ZSB_R06_XRAY=/work/xui/.local/zsb-r06/xray/xray`及项目内GOCACHE，使用`.local/zsb-r06/tools/go/bin/go`。原src/verify-src工作副本已在本次接管前不存在，不新造常驻源码副本；Git固定对象与重现输入都可取得。
+
+只有明确保全对象不清理。目录限制仍不授权删除独有业务成果；以上工作副本回收保留Git对象，缓存删除不涉及业务源码。未移动其他/work项目或c002/旧stack/bundle。
+
+## Review自然收口与PM10实施启动
+
+Reviewer完整结论已发布[#1393评论](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)，实际Xboard pinned源码与依赖判断推荐唯一PM10 C23-F11事务入账repository前置。完整F11→F12资格同步未具备，不计整项3点。取得db02008f文档后，latest01a0c1b4-e88d-79f3-8297-51cce59c0657自然completed/error=null，原生归档回核，clean/detached0f75定向回收。
+
+PM10 task01a0c1bb-fbe9-7df3-851f-55fac9f6a332在assigned9f17实际启动，rollout Astra/medium、danger-full-access/never、自有环境短包已核。精确九路径按Review，唯一额外PM00测试特许为app/migrations_test.go随新迁移更新旧2011/表集断言；生产composition不改。允许其产品分支精确取得owner-authored63378c60/78a29dab/db02008f七份全局文档，不包办编辑全局内容；Worker由PM取得并回执。PM负责产品实现、独立验收、merge和完整领域文档，Supervisor只核高层。
