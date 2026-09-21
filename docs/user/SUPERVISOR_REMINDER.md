@@ -4,17 +4,23 @@
 
 ## 当前接管
 
-2026-09-20～21 本任 `01a0bf78-c85a-7ab1-9c81-0db20028f4e6` 在App assigned1981 fresh接管，actual Astra/medium、danger-full-access/never，capi自有HOME/CODEX_HOME/gh/sudo已核。初始fetch HEAD/main/origin/main为0bba274c；唯一全局链[#1383](https://github.com/wcyws/xui/issues/1383)/[#1384](https://github.com/wcyws/xui/pull/1384)。完整委派、用户最新裁决与本轮证据见[快照IPC接管记录](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md)。
+2026-09-21 本任 `01a0bf95-a42b-7653-9aca-48117bc120ca` 按用户手动继任，actual Astra/medium、danger-full-access/never，自有用户环境/gh/sudo已核。唯一全局链[#1387](https://github.com/wcyws/xui/issues/1387)，[完整委派与本轮证据](../archive/2026-09-21_USER_SNAPSHOT_CLI_TAKEOVER.md)。用户要求尽量自动化、持续迭代；前任手动停止不延伸到本轮，普通接管、汇报和PM/Function收口不是停点。
 
-先报告接管，再确认前任01a0bf33 latest01a0bf70-e5a4-7d42-9cc5-0c83ec7ca07d自然completed/error=null且无活动工作后归档回核，clean/detached d614定向回收。c002目录/锁/HEAD9dbd7b90及tracked clean、六preservation refs和bundle保持，旧PM17分支未动，不广泛prune。
+本轮已交付PM01快照CLI子片[#1389](https://github.com/wcyws/xui/pull/1389)和PM09版本化快照纯解析[#1391](https://github.com/wcyws/xui/pull/1391)。两个PM均完成独立验收，领域README/task/catalog随各自产品PR进入main；无后置文档债。CLI不计完整N01-F01/5点；C22-F03净增1项/2点，F08版本补充不重复计分。
 
-本轮PM09 N02-F08 [#1385](https://github.com/wcyws/xui/issues/1385)/[#1386](https://github.com/wcyws/xui/pull/1386)已交付，merge1be5af57；[独立验收](https://github.com/wcyws/xui/pull/1386#issuecomment-5750889644)4 PASS/0 SKIP/0.665s，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5750914656)完整。五段原value/纳秒duration_ns/可空错误文本经真实F07和command入口输出，正常空、Unavailable、真实cause与独立成功保留，ok非ready。Supervisor未做产品终验或产品merge。
+前任、两个PM及定向Reviewer均在latest turn自然completed/error=null、完整返回后归档回核；1981/87d9/25cd/ef3f干净工作区定向回收，Worker649a/12f3及各产品branch由所属PM自然收口。无待返回、返修、恢复或验收Role。c002/锁/HEAD9dbd7b90、六preservation refs、旧PM17分支和bundle保留，不广泛prune。
 
-PM09 01a0bf7b latest01a0bf7b-b449-78f0-9147-a3d79cafc01e自然completed/error=null，完整包后已归档回核、clean/detached ef80回收。Worker41c5及唯一产品branch/tracking ref由PM自然收口。PM自己完成的README-only763c64e5由全局#1384承接03c84f7b，唯一精确文档集成例外；不改旧task或产品。只读Reviewer01a0bf84 latest01a0bf84-0a14-7092-b069-1d4232b5fb8e也自然completed/error=null、归档回核，clean/detached0530回收。无待返回、待验收、返修或恢复Role。
+产品收口基线70d7e6cab37986352cc814de830f778e559666ee已正常同步shared main。用户随后明确允许本任在App实际assigned `/work/xui`完成全局文档，并要求本轮准备交接；停止新增产品调度，沿#1387唯一文档分支/PR完成后自动启动新Supervisor。最终merge与新任务启动回执见#1387，继任须fetch，不能把此产品基线当作最新main。
 
-[定向Review](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)推荐后继PM01 / N01-F01现有snapshot CLI转发子片，保留完整CommandResponse NDJSON，不计整项5点或完整Agent完成。实际Reference、建议路径、scheduler/config writer/parser版本与DTO缺口，以及PM09旧task/PM03旧README文档残留的自然owner交接见评论。生产注册、CLI/SSH/polling/parser/中心存储、完整ACME/限制及B账本仍独立；不覆写中心三字段readiness、不推导ready或统一原子时间。
+[本轮Review](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864)确定PM09自有data版本与纯解析责任，已由#1391兑现。五源原DTO/内部Unavailable/部分失败/大整数/逐行时间保留，当前PEM与最近持久结果分开，观察非原子、ok非ready。生产Agent/scheduler/config writer、SSH/polling/持久编排、PM10账本和PM07applied仍独立，不以nil/noop、空策略或默认版本凑链。PM03 README旧#1304当前措辞留真正owner自然intake，不为此新开专项。
 
-用户最新要求“本轮完成我手动交接”：本轮已停止新增调度，全部已派Role自然最终返回后完成本轮持久化与唯一全局链，提供完整可复制提示词。不创建继任Supervisor，本任保持可见，等待用户手动接续；新Supervisor按fresh事实接管，不继承本轮停止新调度。[原文](../archive/2026-09-20_USER_SNAPSHOT_IPC_TAKEOVER.md#本轮手动交接裁决)。
+### 最新用户要求与下一轮任务
+
+- 文档更新必须及时供涉及其内容的每个在工作Role及分支取得。发布者按Role链发送准确路径、commit/PR及变化，接收者在继续相关工作前fetch、读取并按GITHUB同步到自己分支，回执已读版本和集成状态；不等任务收口才告知。当前其他已派Role均已归档，本次更新由新Supervisor启动时取得。
+- `/work`是多项目父目录，XUI资料归入`/work/xui`，项目文档归入其`docs/`。下一轮先核对并整理父目录中的XUI相关散落目录；已见`/work/xui-docs-midterm`、`/work/xui-zcode`，须核实际Git工作树/未提交成果/引用再移动或合并。其他目录不能凭名字认领；不触碰其他项目、c002/锁/旧PM17 refs/分支/bundle，不扩大为HOME工作树清理。
+- 用户要求“说人话”，汇报先说实际能做什么、还缺什么、下一步；技术证据保留链接，不堆缩写。
+- 本轮自动交接后，继任完成上述明确目录任务并fresh继续主线，不继承本轮交接停止新调度。
+
 
 ## 已交付文档结果
 

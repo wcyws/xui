@@ -39,7 +39,7 @@ Supervisor（长期、轻量、面向用户）
 - 本表与本节只适用于 Codex 正式 Role。Zcode 已启用的公开异步接口只按 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 执行，不表示外部执行端正在运行。Supervisor/PM 必须按其职责读取；Worker 不读取、管理或等待，Reviewer 只在相关全局判断中读取。本文件不复制其内部规则。
 - 正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
-  允许的代码与文档路径、阶段性整理责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
+  允许的代码与文档路径、阶段性整理责任、相关文档更新的及时发布/取得/回执责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
   新 Supervisor 的提示还必须明确其轻量职责边界、主动监控上下文污染、与 Reviewer/PM 多轮通信后的
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
   完成启动交接。Supervisor/PM 启动提示必须链接 ZCODE_COLLABORATION 并提醒自然调度/Function 收口时的 Reserve 判断及短回执责任。
@@ -256,6 +256,8 @@ GitHub 的具体 Issue、分支和 PR 规则见 `docs/core/GITHUB.md`。
 - 所有 Role 都必须在启动、执行关键节点和收口时检查自己 ownership 内的 current、route/index、历史迁移
   与交接：去重、修正过时“当前”、保留有效事实，并按 [`archive/README.md`](../archive/README.md#维护规则)
   判断是否迁移历史。文档责任不扩大路径权限；跨 ownership 问题必须给 owning Role 精确交接。
+- 文档更新涉及在工作任务时，发布者必须立即提供可取得的路径、commit/PR及变化，并沿Role链通知所有受影响的活动Role：Supervisor联系PM/Reviewer，PM负责传给Worker；跨PM由Supervisor协调。不得只留在未发布的本地分支，或等任务结束才传播。
+- 接收Role在继续依赖该内容的工作前，按[GITHUB](GITHUB.md#相关文档的及时同步)取得最新文档、更新自己工作分支并回执版本与集成状态。创建者核回执，不把“已发消息”当成“已取得”；有冲突给owning Role处理，不扩大路径权限、不越级管理Worker。
 - Supervisor 负责自己权属文档的修改、唯一文档 Issue/branch/PR 与合并收口；这不授予产品 PR 合并权。
   更新用户裁决、Supervisor current、高层状态和全局路由/索引一致性，并检查创建的 Reviewer/PM
   是否完成各自文档收口；不替它们整理领域细节。
