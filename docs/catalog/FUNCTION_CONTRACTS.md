@@ -5550,12 +5550,13 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
-| Input | node/user稳定身份、累计贡献、来源与采集信息 |
-| Output | GlobalUsageUpdate |
+| Input | 原共享 TrafficContributionSnapshot；仅 Clients 的 nodeID+ScopeID、directional lifetime、Source/逐行UpdatedAt入账，caller负责外层成功traffic段及真实目标/request匹配。 |
+| Output | 完整目标 GlobalUsageUpdate 仍待资格同步；已交repository返回 controllertraffic.ContributionIngestResult（NodeID/ReceivedAt/正新增Updates及提交后lifetime/current-cycle），error时零结果。 |
 | Caller / actor | C22-F04 |
 | Calls | C23-F12 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | #1395/#1396 repository子片：storetraffic.NewContributionRepository(db).IngestClientContributions(ctx、snapshot)，core.Transactor同事务保存node/client方向高水位与全局历史/B当前cycle；migration2012追加client_contribution_watermarks、client_traffic_usage。仅Clients lifetime正新增，重复/旧报不倒退或刷新来源；Source/原UpdatedAt与中心received分开，迟报计当前cycle，不按readiness/绑定/资格过滤。完整F11→F12、reset及生产消费未实现，不计整项3点。 |
 | Result / debug | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
+| Implementation paths | internal/controller/traffic/contributions.go; internal/controller/store/traffic/contributions.go; migrations/controller/traffic/migrations.go |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
