@@ -133,6 +133,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-21 快照解析之后的事务入账前置](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)：固定6df3be62，真实provider/consumer与Xboard源码判断；推荐PM10 C23-F11入账repository子片，保留F12/完整F11未完成，精确测试路径特许及owner文档责任见评论。非产品终验。
+
 - [2026-09-21 快照响应到中心解析的最小合同衔接](https://github.com/wcyws/xui/issues/1387#issuecomment-5751060864)：固定bf1ca3e0，PM09同owner给F08 data加真实版本并实现C22-F03五段纯解析，原DTO及readiness分开；实际Reference/范围/各owner文档交接见评论。非产品终验；PM09已沿#1391交付，不重复调度。
 
 - [2026-09-20 快照命令后的跨域最小依赖](https://github.com/wcyws/xui/issues/1383#issuecomment-5750899691)：固定0bba274c与F08在途合同，推荐PM01 N01-F01的CLI转发子片，非整项Agent完成；真实UDS/完整响应、scheduler/config writer/parser缺口、3x-ui/Tailscale证据和自然owner文档交接见评论。只读依赖判断，非产品终验；#1383按用户要求只留手动交接，继任#1387已fresh采用CLI子片。
