@@ -115,3 +115,7 @@ Reviewer完整结论已发布[#1393评论](https://github.com/wcyws/xui/issues/1
 PM10 task01a0c1bb-fbe9-7df3-851f-55fac9f6a332在assigned9f17实际启动，rollout Astra/medium、danger-full-access/never、自有环境短包已核。精确九路径按Review，唯一额外PM00测试特许为app/migrations_test.go随新迁移更新旧2011/表集断言；生产composition不改。允许其产品分支精确取得owner-authored63378c60/78a29dab/db02008f七份全局文档，不包办编辑全局内容；Worker由PM取得并回执。PM负责产品实现、独立验收、merge和完整领域文档，Supervisor只核高层。
 
 PM10已精确取得be23f140为ff403498，无全局正文编辑；唯一产品#1395/#1396，分支codex/pm10-c23-f11-contribution-ledger-1395。PM报告原Worker已实际Luna/max/full access，版本取得由PM核。其fresh发现两个自有旧测试也硬编码2011，Supervisor授权原PR新增internal/controller/store/traffic/node_quota_test.go和client_policy_test.go，仅同步新增2012的版本/列表/metadata期待，不改业务语义或生产范围。此为普通实现配套，不是新产品裁决。
+
+## 本轮收敛与自动交接条件
+
+目录追溯/用户纠正/资源修复与跨Role记录累积后，Supervisor停止新增调度，等待唯一已派PM10自然完成当前产品、文档和生命周期收口，再fresh持久化并自动启动继任。不是用户要求暂停主线，也不催停/中断PM或Worker；继任继续fresh选择下一项，不继承本轮交接停点。目录核验与修复工作已完成，当前PM独立6项最小验收通过、最终产品merge/PM终态仍待其返回。
