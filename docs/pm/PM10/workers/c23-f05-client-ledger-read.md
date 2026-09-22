@@ -67,3 +67,11 @@ Worker提交固定head和实际结果供PM独立验收，PM原PR合并、关闭I
 ```
 
 结果：`TestContributionRepositoryGetClientLedger` 与 `TestContributionRepositoryGetClientLedgerErrors` PASS，包 PASS，约 `0.056s`，无 SKIP。主例实际证明双 Node 同 Client 与其他 Client 隔离、预置 lifetime/current cycle、旧/重复入账后读回、水位 Source/SourceUpdatedAt/ReceivedAt 和纳秒时间、首次零累计 watermark 无 usage、真实零 usage、完全空、query-only 前后两表不变及 Controller DB reopen；错误例证明 canceled context、真实 closed DB 和时间解析失败均返回零整体并保留 cause。PM负责在原 PR 固定 head 上独立复核、验收、合并和生命周期收口。
+
+## 返修 current（2026-09-22）
+
+独立审阅发现 Client ID 合同只要求非空；2012 schema 与既有 Ingest 均原样保留首尾空格，因此 Get 读侧不再做 `TrimSpace` 归一化/拒绝，只保留空字符串无效约束。同步移除 2012 `NOT NULL` 已保证字段对应的两处分支防御；usage 存在由 `Usage == nil` 判断，watermark 存在由 LEFT JOIN 的 `node_id` 判断。
+
+主例的其他 Client 已改为 `" client-other "`，由真实 Node SQLite/Meta/CounterRepo→N05-F07 snapshot→既有 Ingest→`GetClientLedger` 验证原样 ID、历史时间和隔离读取。PM 将在原产品 PR 中集成本返修提交；本返修不改变完整 F05、F12 或任何下游合同。
+
+本返修按上方定向命令验证通过：`TestContributionRepositoryGetClientLedger` 与 `TestContributionRepositoryGetClientLedgerErrors` 均 PASS，包 PASS，约 `0.069s`，无 SKIP。

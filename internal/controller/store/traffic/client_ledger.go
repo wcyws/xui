@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"strings"
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -55,7 +54,7 @@ func (r *ContributionRepository) GetClientLedger(ctx context.Context, clientID s
 	if err := ctx.Err(); err != nil {
 		return controllertraffic.ClientLedger{}, failedClientLedgerError(clientID, "context", err)
 	}
-	if clientID == "" || strings.TrimSpace(clientID) != clientID {
+	if clientID == "" {
 		return controllertraffic.ClientLedger{}, invalidClientLedgerError(clientID, "entity")
 	}
 	if r == nil || r.db == nil {
@@ -72,7 +71,6 @@ func (r *ContributionRepository) GetClientLedger(ctx context.Context, clientID s
 		ClientID:   clientID,
 		Watermarks: make([]controllertraffic.ClientLedgerWatermark, 0),
 	}
-	usageFound := false
 	for rows.Next() {
 		var (
 			lifetimeUplink   sql.NullInt64
@@ -104,14 +102,7 @@ func (r *ContributionRepository) GetClientLedger(ctx context.Context, clientID s
 		}
 
 		if usageReceivedAt.Valid {
-			if !lifetimeUplink.Valid || !lifetimeDownlink.Valid || !cycleUplink.Valid || !cycleDownlink.Valid {
-				return controllertraffic.ClientLedger{}, failedClientLedgerError(
-					clientID,
-					"scan",
-					errors.New("client traffic usage row is incomplete"),
-				)
-			}
-			if !usageFound {
+			if ledger.Usage == nil {
 				parsedReceivedAt, err := parseClientLedgerTime(usageReceivedAt.String)
 				if err != nil {
 					return controllertraffic.ClientLedger{}, failedClientLedgerError(clientID, "parse_usage_received_at", err)
@@ -123,19 +114,11 @@ func (r *ContributionRepository) GetClientLedger(ctx context.Context, clientID s
 					CycleDownlink:    cycleDownlink.Int64,
 					ReceivedAt:       parsedReceivedAt,
 				}
-				usageFound = true
 			}
 		}
 
 		if !nodeID.Valid {
 			continue
-		}
-		if !uplinkHigh.Valid || !downlinkHigh.Valid || !source.Valid || !sourceUpdatedAt.Valid || !receivedAt.Valid {
-			return controllertraffic.ClientLedger{}, failedClientLedgerError(
-				clientID,
-				"scan",
-				errors.New("client contribution watermark row is incomplete"),
-			)
 		}
 		sourceUpdatedAtValue, err := parseClientLedgerTime(sourceUpdatedAt.String)
 		if err != nil {

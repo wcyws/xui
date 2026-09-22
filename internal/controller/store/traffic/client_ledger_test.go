@@ -29,7 +29,7 @@ func TestContributionRepositoryGetClientLedger(t *testing.T) {
 
 	nodeADB, snapshotA := makeNodeSnapshot(t, "node-a", []nodeCounterSeed{
 		{scope: counters.TrafficScope{Type: "client", ID: "client-shared"}, delta: counters.TrafficDelta{Uplink: 100, Downlink: 50}, cycle: 150, rawUplink: 100, rawDownlink: 50, bootID: "boot-a"},
-		{scope: counters.TrafficScope{Type: "client", ID: "client-other"}, delta: counters.TrafficDelta{Uplink: 9, Downlink: 8}, cycle: 17, rawUplink: 9, rawDownlink: 8, bootID: "boot-a"},
+		{scope: counters.TrafficScope{Type: "client", ID: " client-other "}, delta: counters.TrafficDelta{Uplink: 9, Downlink: 8}, cycle: 17, rawUplink: 9, rawDownlink: 8, bootID: "boot-a"},
 	})
 	defer nodeADB.Close()
 	if _, err := repository.IngestClientContributions(ctx, snapshotA); err != nil {
@@ -82,7 +82,7 @@ VALUES (?, 0, 0, 0, 0, ?)`, "client-zero-usage", zeroUsageReceivedAt); err != ni
 	if _, err := db.Exec(`
 UPDATE client_contribution_watermarks
 SET source_updated_at = ?, received_at = ?
-WHERE node_id = ? AND client_id = ?`, oldSourceTime, oldSourceTime, "node-a", "client-other"); err != nil {
+WHERE node_id = ? AND client_id = ?`, oldSourceTime, oldSourceTime, "node-a", " client-other "); err != nil {
 		t.Fatalf("set old source time: %v", err)
 	}
 
@@ -165,7 +165,7 @@ WHERE node_id = ? AND client_id = ?`, oldSourceTime, oldSourceTime, "node-a", "c
 		t.Fatalf("client-history watermarks = %#v, want node-b 30/70", history.Watermarks)
 	}
 
-	other, err := repository.GetClientLedger(ctx, "client-other")
+	other, err := repository.GetClientLedger(ctx, " client-other ")
 	if err != nil {
 		t.Fatalf("GetClientLedger(client-other) error = %v", err)
 	}
