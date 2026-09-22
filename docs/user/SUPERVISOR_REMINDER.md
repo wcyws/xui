@@ -10,7 +10,7 @@
 
 PM10 [#1396](https://github.com/wcyws/xui/pull/1396) 已交付累计贡献事务入账仓库。完整资格同步、用户视图未同步状态、生产Agent/scheduler/config writer、SSH/polling/store与PM07 applied仍独立；[只读依赖判断](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)已完成，下一片为PM10 C23-F05持久账本读取repository：读取历史/B周期与节点已入账水位，保留无usage但有零水位的真实状态，不含虚构同步结果、不计完整F05。已派正式PM10 `01a0c1e0-b016-7c72-9a00-b1e0284190bc`，assigned cd2a的Astra/medium与完全访问已核，由其创建唯一Worker并独立验收/合并。只读Reviewer已自然归档，clean1196定向回收；不恢复已完成Role，不以空provider或默认策略凑链。
 
-相关文档修改立即发布精确路径/commit/PR，沿Supervisor→PM/Reviewer、PM→Worker取得并回执，发布者核实际版本。当前无需用户裁决，接管与普通收口不是停点，继续最小主线。
+相关文档修改立即发布精确路径/commit/PR，沿Supervisor→PM/Reviewer、PM→Worker取得并回执，发布者核实际版本。用户2026-09-22明确本轮结束后手动交接：停止新增任务，沿原PM10 #1399/#1400完成后给提示和Zcode/总体进度，保留本任务可见，不自动创建继任。PM最新turn因额度403中断，当前沿原链恢复；不重复建Role、不把额度异常当产品blocker。
 
 
 ## 已交付文档结果
