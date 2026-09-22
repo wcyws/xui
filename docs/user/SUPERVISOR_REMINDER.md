@@ -4,13 +4,15 @@
 
 ## 当前接管
 
-2026-09-21 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 在 App 实际 `/work/xui` fresh 接管；Astra/medium、完全访问、自有环境与fetch已核，取得最新目录及即时文档规则。前任自然completed/error=null后已原生归档回核，共享根由本任唯一维护。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)，[完整委派与接管证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
+2026-09-22 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 已完成本轮接管及PM10账本读侧交付。实际 `/work/xui`、Astra/medium、完全访问、自有环境与fetch均已核；前任自然归档，共享根保留。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)/[#1398](https://github.com/wcyws/xui/pull/1398)，[完整委派、用户手动收尾原文及证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
 
-目录来源、保留价值与路径修复已沿 [#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475) 完成，本任不重复搬迁。镜像和固定工具留在项目内，其他项目及指定 c002/锁/refs/bundle 保全。
+目录整理沿前任[#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475)完成，本任未重复搬迁。镜像与固定工具留项目内；其他项目及指定c002/锁/六refs/旧stack/bundle保持。
 
-PM10 [#1396](https://github.com/wcyws/xui/pull/1396) 已交付累计贡献事务入账仓库。完整资格同步、用户视图未同步状态、生产Agent/scheduler/config writer、SSH/polling/store与PM07 applied仍独立；[只读依赖判断](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)已完成，下一片为PM10 C23-F05持久账本读取repository：读取历史/B周期与节点已入账水位，保留无usage但有零水位的真实状态，不含虚构同步结果、不计完整F05。已派正式PM10 `01a0c1e0-b016-7c72-9a00-b1e0284190bc`，assigned cd2a的Astra/medium与完全访问已核，由其创建唯一Worker并独立验收/合并。只读Reviewer已自然归档，clean1196定向回收；不恢复已完成Role，不以空provider或默认策略凑链。
+PM10 [#1400](https://github.com/wcyws/xui/pull/1400)已合并，#1399关闭：读取中心历史/B周期及各节点已入账水位，缺usage与零水位如实区分。[独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)2 PASS/0 SKIP/0.161s，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)完整。只交repository子片，不计完整F05/3点；F12资格/绑定provider/节点持久限制执行回报、生产Agent与SSH/polling/store、PM07 applied仍独立。
 
-相关文档修改立即发布精确路径/commit/PR，沿Supervisor→PM/Reviewer、PM→Worker取得并回执，发布者核实际版本。用户2026-09-22明确本轮结束后手动交接：停止新增任务，沿原PM10 #1399/#1400完成后给提示和Zcode/总体进度，保留本任务可见，不自动创建继任。PM最新turn因额度403中断，当前沿原链恢复；不重复建Role、不把额度异常当产品blocker。
+额度中断后沿原PM/Worker恢复，一次最小返修修正读写标识不一致，无替代Role。原Worker由PM自然归档并回收8044/产品分支；PM latest自然completed/error=null后由Supervisor原生归档回核、clean cd2a定向回收。Reviewer自然归档及1196回收已完成，无活动下级、待返回或返修。
+
+文档即时取得闭环：owner c9bea277→PM7349c810→Worker5c287a6e六blob一致，PM与Supervisor各自核验；最终领域文档亦在merge前取得。后续全局终态仅本任整理，相关Role已结束。用户明确本轮结束后手动交接，现不再调度、不自动创建继任，保留本任务可见，提供完整提示由用户开启下一轮。
 
 
 ## 已交付文档结果
