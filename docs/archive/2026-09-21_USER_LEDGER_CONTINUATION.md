@@ -66,3 +66,11 @@ ZCODE_COLLABORATION已启用，完整读协议，正常调度/等待/收口fresh
 Reviewer latest01a0c1db-0f89-72d3-ab14-7cfe3e449a04自然completed/error=null后原生归档并回读，归档前无活动工作。无产品验收或仓库修改。后继PM负责自己的Worker、实现/验收/merge与领域文档，Supervisor只核高层。
 
 正式PM10 01a0c1e0-b016-7c72-9a00-b1e0284190bc 已在assigned cd2a实际启动，rollout核Astra/medium、danger-full-access/never。任务为Review精确3新产品/测试文件及4领域文档路径；另授权精确集成Supervisor的6全局文件，不编辑其正文。PM负责Worker、独立验收/merge与领域收口。Reviewer归档后本机archived=1再次核实，1196 tracked/untracked clean，仅工具生成Serena配置，正常worktree remove定向回收。
+
+## 2026-09-22 用户指定本轮手动交接
+
+```text
+本轮结束后我手动交接, 告知zcode情况和项目大体进度
+```
+
+本轮停止新增派遣，不自动创建继任；等唯一PM10原#1399/#1400自然完成，核产品/文档/Role终态后给完整手动提示。fresh核PM最新turn01a0c1ea-2a22-7991-9424-6f0a19fddeec因额度403失败，#1400仍OPEN、head f88d60d67865732d2b903332aee705f0c8d06cc2；沿原任务恢复当前收口，不创建替代Role，不越级管理Worker。额度异常不当项目产品blocker。
