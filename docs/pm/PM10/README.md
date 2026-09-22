@@ -147,11 +147,27 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
-## 当前交付
+## 当前账本读侧交付
+
+C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github.com/wcyws/xui/issues/1399)、[PR #1400](https://github.com/wcyws/xui/pull/1400)、[任务与验证](workers/c23-f05-client-ledger-read.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。已通过[PM独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)；完整F05/3点不计完成。
+
+`storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
+
+节点水位表示已入账lifetime，不是节点B周期分摊。后续PM10 F12中心计算可以结合当前B cycle与既有GetClientPolicy；F12绑定provider、节点持久限制执行回报及完整F05未同步状态仍缺。本类型不含synced/enforced/applied；HTTP/UI、Agent/scheduler/config writer、SSH/polling/store及PM07 applied尚未接入。
+
+PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
+
+全局六文档owner a8d0adc6→PM e1a5cb02，Worker dde299d5已取得同六blob；PM README f88d60d6→Worker cf6e935e。最新手动收尾owner c9bea277→PM7349c810→Worker5c287a6e六blob一致；领域8e2beb94→Worker a88728b7三blob一致，PM现场核实。用户本轮结束后手动交接，不新增派遣；PM负责原PR验收/合并/Worker回收，自身归档由Supervisor负责。
+
+固定验收 `93491722e1979a24570b6525aeeed46816505ff7` 的三个产品/测试blob与Worker381e1654一致；PM在assigned cd2a运行新方法两项测试，2 PASS/0 SKIP/0.161s。真实production migrations→Node SQLite/Meta/CounterRepo→F07→Ingest→Get，双node/其他client、不同history/cycle、三种空/零状态、旧/重复/reopen、query_only/纳秒不变与真实错误保因均通过；无全仓test/lint或Core/F08重跑。最终merge与资源回收见#715。
+
+跨owner后续建议已持久交接：[PM09 #805](https://github.com/wcyws/xui/issues/805#issuecomment-5754787993)区分入账repository和完整F04/history/applied，[PM07 #7](https://github.com/wcyws/xui/issues/7#issuecomment-5754783155)区分已交PM17版本provider和部署调用，[PM04 #830](https://github.com/wcyws/xui/issues/830#issuecomment-5754783295)清理旧文档任务当前派遣。由各owner下次自然intake处理，无新文档专项或越权修改。
+
+## 已交付入账 repository
 
 [C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395) / [PR #1396](https://github.com/wcyws/xui/pull/1396) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1396#issuecomment-5754634404)，最终合并与资源回收记录见 [tracking #715](https://github.com/wcyws/xui/issues/715)。仅交付 repository，不计完整 F11/3 点；完整 F11→F12、reset 与生产消费仍后继。
 
-PM `01a0c1bb-fbe9-7df3-851f-55fac9f6a332` assigned9f17，实核 Astra/medium；唯一 Worker `01a0c1be-c922-7f23-a495-f76b3851e96d` assigneddd41，实核 Luna/max；均 danger-full-access/never，capi自有HOME/CODEX_HOME/gh/sudo，无模型降级。Worker已自然completed/error=null并原生归档回核，无Active Worker；干净工作区在merge后定向回收。唯一分支 `codex/pm10-c23-f11-contribution-ledger-1395`。main基线6df3be62；双方已取得Supervisor纯文档63378c60/78a29dab/db02008f及be23f140（PM ff403498、Worker bb5b8bb6，七文件一致）。
+[#1396最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5754676412)保存原PM/Worker终态与资源回收；旧Role已结束，不恢复。
 
 实际 API：`storetraffic.NewContributionRepository(db).IngestClientContributions(ctx, snapshot)` 返回 `(controllertraffic.ContributionIngestResult, error)`。输入为原共享 `TrafficContributionSnapshot`；返回NodeID、中心ReceivedAt和正新增Updates（ClientID、UplinkDelta/DownlinkDelta及提交后LifetimeUplink/Downlink、CycleUplink/Downlink）。仅成功事务后返回结果；重复/旧值无Updates，失败零结果且保原cause。caller拥有DB生命周期，外层负责成功traffic段与真实目标/request匹配。
 
@@ -165,15 +181,15 @@ PM09下次自然消费本API并维护自己的F04/README，已留[#805交接](ht
 
 N05-F07 [#1354](https://github.com/wcyws/xui/issues/1354) / [PR #1355](https://github.com/wcyws/xui/pull/1355) 已通过 [PM 固定 head 独立验收](https://github.com/wcyws/xui/pull/1355#issuecomment-5749483884)；产品 merge 与资源终态由 [tracking #715](https://github.com/wcyws/xui/issues/715) 收口记录保存。协调 #1352，[合同/实现/Reference](workers/n05-f07-snapshot-traffic.md)。PM `01a0be85-5cb2-7c11-bcf8-1c33dce7c337` assigned 4c4d 实核 Astra/medium；唯一 Worker `01a0be87-be89-7741-94db-405612f96777` assigned 130a 实核 Luna/max。均 danger-full-access/never、capi 自有 HOME/CODEX_HOME/gh/sudo，无模型降级。Worker 最新 turn 已自然 completed/error=null，PM 原生归档并回核，无 Active Worker；唯一分支 `codex/pm10-n05-f07-snapshot-traffic-1354`。
 
-## 当前交付与下游接口
+## 累计出口与下游接口
 
-N05-F07 `traffic.NewTrafficSnapshotter(nodeID, counters.NewCounterRepo(db)).SnapshotTraffic()` 返回 `(trafficcontract.TrafficContributionSnapshot,error)`；caller 从同一 Node DB 的 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 nodeID。PM10 永久拥有 `internal/contracts/traffic`，PM09 N10-F04 后继直接消费这个 DTO/error，继续独占外层 Snapshot/readiness/error-duration，不能复制结构或覆盖来源身份。
+N05-F07 `traffic.NewTrafficSnapshotter(nodeID, counters.NewCounterRepo(db)).SnapshotTraffic()` 返回 `(trafficcontract.TrafficContributionSnapshot,error)`；caller 从同一 Node DB 的 `MetaRepository.GetMeta(core.NodeIDMetaKey)` 取得 nodeID。PM10 永久拥有 `internal/contracts/traffic`，PM09 N10-F04 已直接消费这个 DTO/error，继续独占外层 Snapshot/readiness/error-duration，不能复制结构或覆盖来源身份。
 
 一次 `List(CounterFilter{})` 只读四 scope：node 为 `inbound_total/outbound_total`（非用户上传/下载），client/inbound/outbound 为 `scope_id/uplink_total/downlink_total`，cycle 与逐行 UpdatedAt 均原值。`source=persisted_node_counters` 只说明持久来源，UpdatedAt 只是本行写入时间，无统一采样/完整采集/freshness声明；client lifetime 与本地 cycle/中心 B 周期分离。正常空为三个 `[]` 与 `node:null`；保留解绑 Client，缺 node 也不丢 client，部分提交可新 client/旧 node。入口、scope/节点身份冲突与 List 错误返回零 DTO 并保 cause；raw/boot 不输出不修改，不查 policy、不重新采集或重算 node。
 
 PM 固定验收 `c18f99f05309b38c921839d4abbe397717db8394` 与 Worker `bcf276c6` 产品一致：node traffic 树 `e61c5a3d814a2576fda099639d09939d9f32d385`、shared traffic 树 `644d1990ae235af5e65e1e2e05cbbdd61178ba09`。按 task 冻结命令运行6主例/5子例 PASS（0.214s），无 SKIP。官方 pinned Xray→同次 compiler 双入口同用户→真实 Stats→production SQLite/reopen，证明逐行 DTO/时间、client 一份、node 命名；重复及重开读取全部 counter/raw/boot/cycle/time 不变。原部分提交/恢复、空/保因与零整体通过；未全仓test/lint或重跑无关 List/策略验收。
 
-中心 F11 repository 已按 nodeID+ClientID 的 lifetime 保存/推进水位，不能将 raw-reset `ComputeDelta` 用于贡献去重，不能再以 node/inbound/outbound 给 B 扣量；B reset 保留 lifetime/raw/已入账水位。Relay producer 仍须保证 managed service identity 不入普通 client maps；本片不证明完整 Relay。PM09 后续生产消费、F06、完整 F11/F12、周期调用/Agent 与 Push 仍待独立交付；只读出口加本次repository不等于生产端到端入账。PM09 文档交接已由 Supervisor 发布 [#805 精确位置](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)。
+中心 F11 repository 已按 nodeID+ClientID 的 lifetime 保存/推进水位，不能将 raw-reset `ComputeDelta` 用于贡献去重，不能再以 node/inbound/outbound 给 B 扣量；B reset 保留 lifetime/raw/已入账水位。Relay producer 仍须保证 managed service identity 不入普通 client maps；本片不证明完整 Relay。PM09 N10-F06 本机组合已交付；远端生产消费、完整 F11/F12、周期调用/Agent 与 Push 仍待独立交付；只读出口加本次repository不等于生产端到端入账。PM09 文档交接已由 Supervisor 发布 [#805 精确位置](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)。
 
 
 [N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)，由 [PR #1351](https://github.com/wcyws/xui/pull/1351) 交付；[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。最终合并/分支与目录回收事实见 tracking 收口记录。
@@ -198,7 +214,7 @@ PM 在固定 head `30e6e4df46d54c03aff5d1c6d148b37ef233b9d5` 独立审阅三产�
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-Zcode: none（本片是主线必需 provider，且涉及schema/事务/traffic，不可投递；#287 无新accepted Reference manifest；#288 未新增Dashboard/Nodes/Task独立corpus需求；#289 无PM16资产brief；#292 无formatter/version变化）。
+Zcode: none（C23-F05本片为主线必需账本provider，不可投递；fresh核#287无新accepted Reference manifest，#288无新增Dashboard/Nodes/Task独立corpus需求，#289无PM16资产brief，#292无formatter/version变化）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 
@@ -206,6 +222,7 @@ Zcode: none（本片是主线必需 provider，且涉及schema/事务/traffic，
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [c23-f05-client-ledger-read](workers/c23-f05-client-ledger-read.md)
 - [c23-f11-contribution-ledger](workers/c23-f11-contribution-ledger.md)
 - [n05-f07-snapshot-traffic](workers/n05-f07-snapshot-traffic.md)
 - [n03-f13-counter-list](workers/n03-f13-counter-list.md)
