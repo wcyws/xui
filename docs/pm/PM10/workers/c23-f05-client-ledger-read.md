@@ -1,8 +1,8 @@
 # C23-F05 持久 Client B 账本读取 repository
 
-## 当前任务与边界
+## 交付范围
 
-PM10 [#715](https://github.com/wcyws/xui/issues/715)，唯一 Function [#1399](https://github.com/wcyws/xui/issues/1399)，协调 [#1397](https://github.com/wcyws/xui/issues/1397)。产品基线 `8ad24b7722b20922ca9a69a31f05db73a9d0a955`；唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。本片只交付可调用 repository；完整 C23-F05/3点尚未完成。
+PM10 [#715](https://github.com/wcyws/xui/issues/715)，唯一 Function [#1399](https://github.com/wcyws/xui/issues/1399) / [PR #1400](https://github.com/wcyws/xui/pull/1400)，协调 [#1397](https://github.com/wcyws/xui/issues/1397)。产品基线 `8ad24b7722b20922ca9a69a31f05db73a9d0a955`；唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。本片只交付可调用 repository；完整 C23-F05/3点尚未完成。
 
 准确范围：[本次Review](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)。必要历史仅[入账边界](https://github.com/wcyws/xui/issues/1393#issuecomment-5754501795)、[#1396](https://github.com/wcyws/xui/pull/1396)、[前次最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5754676412)，旧Role已结束，不恢复。
 
@@ -28,7 +28,7 @@ Worker只新增三个产品/测试文件及维护本task：
 
 PM独占 `docs/pm/PM10/README.md`、`docs/catalog/FUNCTION_CONTRACTS.md`、`docs/catalog/active_function_ownership.csv`。Catalog仅C23-F05的子片/API/路径/限制，534 IDs/owner/points/calls/caller不变。
 
-Supervisor六全局文件只精确取得：`docs/archive/2026-09-21_USER_LEDGER_CONTINUATION.md`、`docs/archive/README.md`、`docs/core/STATUS.md`、`docs/user/SUPERVISOR_REMINDER.md`、`docs/user/USER_DIALOGUE.md`、`docs/user/USER_REQUIREMENTS.md`。owner版本 `a8d0adc6dcf67a4d45419bc5c0e1ceb148a5a6cd` → PM集成 `e1a5cb02c330926688b93c0759329f530ca046ce`，六blob一致；Worker启动须取得并回执。相关更新即时发布/fetch/read/集成/回执；冲突保全并Worker→PM→Supervisor，不能改owner正文。
+Supervisor六全局文件只精确取得：`docs/archive/2026-09-21_USER_LEDGER_CONTINUATION.md`、`docs/archive/README.md`、`docs/core/STATUS.md`、`docs/user/SUPERVISOR_REMINDER.md`、`docs/user/USER_DIALOGUE.md`、`docs/user/USER_REQUIREMENTS.md`。owner版本 `a8d0adc6dcf67a4d45419bc5c0e1ceb148a5a6cd` → PM集成 `e1a5cb02c330926688b93c0759329f530ca046ce`，六blob一致；Worker dde299d5已取得并由PM核回执。相关更新即时发布/fetch/read/集成/回执；冲突保全并Worker→PM→Supervisor，不能改owner正文。
 
 禁止现contributions.go/旧测试、migration/app/go.mod/shared DTO、Node/SSH和其他PM路径；无业务代码删除授权。HTTP/UI/Agent/scheduler/config writer/SSH/polling/store、PM07 applied、PM04绑定provider、F12资格/持久执行回报仍后继，不用nil/noop/default policy补链。PM10唯一traffic DTO/B ownership、PM12证书DTO和PEM/最近结果、五源非原子与ok非ready保持。
 
@@ -36,7 +36,7 @@ Worker阶段性整理本task的current/实际链路/验证/遗留，完成后保
 
 ## Reference
 
-实际固定源码 `/work/xui/reference_projects/xboard-20260912-4f48e61` @ `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`：`app/Jobs/TrafficFetchJob.php`、`app/Services/UserService.php` getUserTrafficInfo/availability、`app/Models/User.php` isActive/getTotalUsedTraffic/getRemainingTraffic、`app/Http/Controllers/V1/User/UserController.php` getSubscribe。PM已读；Worker实际读同一源码。采用唯一持久来源与用量/资格分工；拒绝读取触发checkAndReset、缺行补0、plan/商业条件、Redis队列。不得重开Reference工程；普通SQL/Go实现自主择优。
+实际固定源码 `/work/xui/reference_projects/xboard-20260912-4f48e61` @ `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`：`app/Jobs/TrafficFetchJob.php`、`app/Services/UserService.php` getUserTrafficInfo/availability、`app/Models/User.php` isActive/getTotalUsedTraffic/getRemainingTraffic、`app/Http/Controllers/V1/User/UserController.php` getSubscribe。PM和Worker均已实际读同一源码。采用唯一持久来源与用量/资格分工；拒绝读取触发checkAndReset、缺行补0、plan/商业条件、Redis队列。不得重开Reference工程；普通SQL/Go实现自主择优。
 
 ## 最小验证与完成证据
 
@@ -50,7 +50,7 @@ Worker阶段性整理本task的current/实际链路/验证/遗留，完成后保
 
 Worker提交固定head和实际结果供PM独立验收，PM原PR合并、关闭Issue并自然归档Worker/回收干净树。PM自身生命周期由Supervisor负责。
 
-## Worker current / 实现证据（2026-09-21）
+## 固定实现证据
 
 本轮 Worker 已在 assigned `/home/capi/.codex/worktrees/8044/xui` 以 capi 自有 `HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、GH `wcyws` 认证和可用 `sudo -n` 工作；实际模型 Luna/max、danger-full-access/never。代码从 `8ad24b77` fresh fetch 后切到冻结 detached `dde299d5`。Supervisor 六个全局 blob 已从 owner `a8d0adc6dcf67a4d45419bc5c0e1ceb148a5a6cd` 经 PM 集成 `e1a5cb02c330926688b93c0759329f530ca046ce` 精确取得且逐路径一致；PM owner README `f88d60d67865732d2b903332aee705f0c8d06cc2` 已按授权 cherry-pick 为 Worker 文档提交 `cf6e935e`，未改正文，后续产品提交不重复携带。
 
@@ -68,10 +68,15 @@ Worker提交固定head和实际结果供PM独立验收，PM原PR合并、关闭I
 
 结果：`TestContributionRepositoryGetClientLedger` 与 `TestContributionRepositoryGetClientLedgerErrors` PASS，包 PASS，约 `0.056s`，无 SKIP。主例实际证明双 Node 同 Client 与其他 Client 隔离、预置 lifetime/current cycle、旧/重复入账后读回、水位 Source/SourceUpdatedAt/ReceivedAt 和纳秒时间、首次零累计 watermark 无 usage、真实零 usage、完全空、query-only 前后两表不变及 Controller DB reopen；错误例证明 canceled context、真实 closed DB 和时间解析失败均返回零整体并保留 cause。PM负责在原 PR 固定 head 上独立复核、验收、合并和生命周期收口。
 
-## 返修 current（2026-09-22）
+## 一次返修与独立验收（2026-09-22）
 
 独立审阅发现 Client ID 合同只要求非空；2012 schema 与既有 Ingest 均原样保留首尾空格，因此 Get 读侧不再做 `TrimSpace` 归一化/拒绝，只保留空字符串无效约束。同步移除 2012 `NOT NULL` 已保证字段对应的两处分支防御；usage 存在由 `Usage == nil` 判断，watermark 存在由 LEFT JOIN 的 `node_id` 判断。
 
-主例的其他 Client 已改为 `" client-other "`，由真实 Node SQLite/Meta/CounterRepo→N05-F07 snapshot→既有 Ingest→`GetClientLedger` 验证原样 ID、历史时间和隔离读取。PM 将在原产品 PR 中集成本返修提交；本返修不改变完整 F05、F12 或任何下游合同。
+主例的其他 Client 已改为 `" client-other "`，由真实 Node SQLite/Meta/CounterRepo→N05-F07 snapshot→既有 Ingest→`GetClientLedger` 验证原样 ID、历史时间和隔离读取。PM已将原产品12901b3a与返修381e1654集成为验收固定93491722；本返修不改变完整 F05、F12 或任何下游合同。
 
 本返修按上方定向命令验证通过：`TestContributionRepositoryGetClientLedger` 与 `TestContributionRepositoryGetClientLedgerErrors` 均 PASS，包 PASS，约 `0.069s`，无 SKIP。
+
+
+PM固定 `93491722e1979a24570b6525aeeed46816505ff7` 已通过[独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)：相同定向命令，项目内 `GOCACHE=$PWD/.local/pm10-c23-f05/gocache` 与 `TMPDIR=$PWD/.local/pm10-c23-f05/tmp`，Go1.25.0，2 PASS/0 SKIP/0.161s。三个产品/测试blob与Worker381e1654一致（DTO e56e8a8f、repository2f975632、test a5b278d3）。未运行全仓test/lint或重做Core/F08；没有额外产品缺口或临时变通。完整F05及下游链仍未交，不能据repository验收宣称端到端完成。
+
+最新全局owner `c9bea2774161260d67d60a0f2663ddfa5bb940dd` → PM `7349c81087f1c0216a4efe97b1e2620ca23f7d84` → Worker `5c287a6e` 六blob一致；领域README/catalog `8e2beb94` → Worker `a88728b7`三blob一致，PM均现场核实。用户本轮结束后手动交接；原任务继续收口，无新派遣或替代Role。最终merge/Worker自然归档及分支/干净树回收由[#715最终回执](https://github.com/wcyws/xui/issues/715)记录，PM自身由Supervisor管理。

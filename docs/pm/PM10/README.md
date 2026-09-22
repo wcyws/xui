@@ -149,7 +149,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 ## 当前账本读侧交付
 
-C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github.com/wcyws/xui/issues/1399)、[PR #1400](https://github.com/wcyws/xui/pull/1400)、[任务与验证](workers/c23-f05-client-ledger-read.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。Worker已提交实现，PM独立验收中；完整F05/3点不计完成。
+C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github.com/wcyws/xui/issues/1399)、[PR #1400](https://github.com/wcyws/xui/pull/1400)、[任务与验证](workers/c23-f05-client-ledger-read.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。已通过[PM独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)；完整F05/3点不计完成。
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
@@ -157,7 +157,9 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a已自然返回，沿原任务完成一次最小返修；PM额度中断后原链恢复，没有替代Role。
 
-全局六文档owner a8d0adc6→PM e1a5cb02，Worker dde299d5已取得同六blob；PM README f88d60d6→Worker cf6e935e。最新手动收尾owner c9bea277→PM7349c810，精确同步正文，Worker取得回执见task。用户本轮结束后手动交接，不新增派遣；PM负责原PR验收/合并/Worker回收，自身归档由Supervisor负责。
+全局六文档owner a8d0adc6→PM e1a5cb02，Worker dde299d5已取得同六blob；PM README f88d60d6→Worker cf6e935e。最新手动收尾owner c9bea277→PM7349c810→Worker5c287a6e六blob一致；领域8e2beb94→Worker a88728b7三blob一致，PM现场核实。用户本轮结束后手动交接，不新增派遣；PM负责原PR验收/合并/Worker回收，自身归档由Supervisor负责。
+
+固定验收 `93491722e1979a24570b6525aeeed46816505ff7` 的三个产品/测试blob与Worker381e1654一致；PM在assigned cd2a运行新方法两项测试，2 PASS/0 SKIP/0.161s。真实production migrations→Node SQLite/Meta/CounterRepo→F07→Ingest→Get，双node/其他client、不同history/cycle、三种空/零状态、旧/重复/reopen、query_only/纳秒不变与真实错误保因均通过；无全仓test/lint或Core/F08重跑。最终merge与资源回收见#715。
 
 跨owner后续建议已持久交接：[PM09 #805](https://github.com/wcyws/xui/issues/805#issuecomment-5754787993)区分入账repository和完整F04/history/applied，[PM07 #7](https://github.com/wcyws/xui/issues/7#issuecomment-5754783155)区分已交PM17版本provider和部署调用，[PM04 #830](https://github.com/wcyws/xui/issues/830#issuecomment-5754783295)清理旧文档任务当前派遣。由各owner下次自然intake处理，无新文档专项或越权修改。
 
