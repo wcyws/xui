@@ -5470,12 +5470,13 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 读取持久用户B账本、节点贡献与未同步状态。 |
-| Input | client_id |
-| Output | GlobalClientUsageView |
+| Input | 完整服务输入client_id；已交repository使用ctx/clientID与caller-owned Controller DB |
+| Output | 完整目标GlobalClientUsageView仍待同步/执行来源；repository返回(controllertraffic.ClientLedger,error)：ClientID、可空Usage、按NodeID排序的Watermarks；失败零整体保cause |
 | Caller / actor | C02-F40;C24-F01;C28-F03 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | #1399/#1400 repository子片：storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)单条SQL只读2012两表同一已提交视图；Usage为history/current B cycle/原ReceivedAt，Watermarks保双方向high watermark、Source/SourceUpdatedAt/ReceivedAt。缺usage保零水位，真实零usage不同，完全空不判断Client不存在或建行；不按绑定/policy/90秒过滤、不刷新时间或触发reset/入账/资格。完整F05/3点、F12/节点持久执行回报未完成，无synced/enforced/applied假字段。 |
 | Result / debug | 读取PM10持久B账本、各节点贡献与未同步状态，不以latest snapshot求和替代账本。 |
+| Implementation paths | internal/controller/traffic/client_ledger.go; internal/controller/store/traffic/client_ledger.go |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
