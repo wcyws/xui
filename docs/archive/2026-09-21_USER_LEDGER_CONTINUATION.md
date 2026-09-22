@@ -74,3 +74,33 @@ Reviewer latest01a0c1db-0f89-72d3-ab14-7cfe3e449a04自然completed/error=null后
 ```
 
 本轮停止新增派遣，不自动创建继任；等唯一PM10原#1399/#1400自然完成，核产品/文档/Role终态后给完整手动提示。fresh核PM最新turn01a0c1ea-2a22-7991-9424-6f0a19fddeec因额度403失败，#1400仍OPEN、head f88d60d67865732d2b903332aee705f0c8d06cc2；沿原任务恢复当前收口，不创建替代Role，不越级管理Worker。额度异常不当项目产品blocker。
+
+## PM10完成与本轮手动收口
+
+额度异常已沿原PM/Worker恢复，不是项目产品blocker。PM发现新读方法额外TrimSpace限制与现Ingest合同不一致，沿原Worker最小返修；未删除既有业务代码或增加无关测试。固定验收93491722e1979a24570b6525aeeed46816505ff7与Worker381e165458f56a43cb7b34cbac8214d852986899三产品blob一致；[独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)2 PASS/0 SKIP/0.161s。真实生产迁移/Node SQLite→F07→Ingest→Get，双node与其他Client、不同history/cycle、三种空零状态、query_only/reopen及ctx/SQLite/time.ParseError保cause均有证据。没有全仓test/lint/并发专项或Core/F08重跑，Supervisor未产品终验。
+
+#1399 CLOSED/#1400 MERGED：final3afebdb394305d3921a03da80fbc746f5374e68b、mergefea02c25479a5fac72df2b2fc2faf90f8e14f4c7，全树同17b76f69df5e90c4e493980e1aad6f543444d328，fixed后产品文件未变。[PM最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)完整。实际GetClientLedger返回ClientLedger，可空Usage与非nil Watermarks保缺行/零值与原时间；同一提交视图、原样ID、只读无reset/资格或虚构synced。仅C23-F05子片，完整F05/3点及F12/生产执行链未完成，继承211/534项、577/1571点估算不变，非端到端完成率。
+
+领域README/task/catalog在merge前完整；PM09/PM07/PM04精确建议已交各tracking，PM09合并后[API交付](https://github.com/wcyws/xui/issues/805#issuecomment-5770384742)。owner c9bea277→PM7349c810→Worker5c287a6e六全局blob一致，Supervisor核PM版本、PM核Worker当前树；最终领域文档8931ee27→Worker66e9eeeb133fadd487e1ed77254d4420b7ac1dbf取得，产品不变。六全局正文由Supervisor提供并随PM合并，无未验收产品夹带或ownership改变。
+
+Worker最后turn01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM原生归档回核，clean8044、产品本地/远端/精确tracking refs定向回收。PM最后turn01a0c6ec-6c8e-71f1-9be0-3c83151718d4自然completed/error=null，无活动工作；Supervisor原生归档/read_thread及archived=1回核，cd2a clean detached merge，仅自动Serena配置，正常worktree remove回收。无活动下级、待返修/验收/恢复任务，不恢复已完成角色。
+
+Supervisor正常集成已合并origin/main，未修改产品或领域内容；最终全局PR仅剩本任终态/索引，最终merge与主分支同步证据在#1397发布。相关Role已结束，后续全局终态由继任fresh取得。c002/锁/HEAD9dbd7b90/clean、六preservation refs与旧PM17分支、bundle SHA256 c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746保持。9月22日公开四标签Issue/PR均0，四Reserve无相关新触发，本片主线必需traffic provider不投。
+
+本轮按用户指定手动交接：停止新增派遣，不创建继任，不归档本Supervisor。用户下一轮开启新Supervisor后从唯一入口fresh接管；本轮手动停点不延伸为下一轮禁令。已完成目录任务与读写repository不重做；资格、绑定读侧/节点执行、生产Agent/SSH/polling/store/applied仍按真实依赖选择，旧stack不作可用provider。
+
+## 手动继任提示
+
+```text
+你是XUI新正式Supervisor。本轮由用户手动交接，现在fresh接管并继续最小主线，不因刚接管再次交接。先用通俗中文说明实际结果、缺口和下一步。
+从App实际assigned cwd/docs/README.md走唯一启动链：USER_REQUIREMENTS→USER_DIALOGUE索引→archive索引→routes/SUPERVISOR→SUPERVISOR_REMINDER/STATUS→fresh Role/Git/GitHub/catalog/必要代码；完整读DELIVERY/GITHUB/ZCODE_COLLABORATION。完整读docs/archive/2026-09-21_USER_LEDGER_CONTINUATION.md及#1397最终包；目录专题只按相关证据展开，不递归历史。
+前任task 01a0c1d7-92f4-7252-aaf5-bc37dbb27343，host remote-ssh-codex-managed:capi，实际/work/xui。先回接管包，核前任latest自然completed/error=null且无活动工作后才原生归档并回读；共享/work/xui永不回收。当前所有下级已自然结束并归档，不恢复。用户只指定上一轮手动收尾，不是本轮禁令。
+Supervisor实际Astra/medium、danger-full-access/never；使用当前Linux用户自有HOME/CODEX_HOME/gh/token/sudo，核App/rollout实际assigned与完全访问，必须fetch。项目保存目录/work/xui可承担全局文档，不另建替代树；干净时正常同步main，遇他人未提交内容先保全归属。建立本任唯一全局Issue/codex分支/PR，不续改关闭#1397。全局允许docs/README、core/DELIVERY/GITHUB/STATUS、user/USER_REQUIREMENTS/USER_DIALOGUE/SUPERVISOR_REMINDER、archive索引与自己的原文接管记录；领域内容交owner。
+已完成须fresh核：目录归位#1393/#1394；入账#1396；读取#1399 CLOSED/#1400 MERGED，final3afebdb394305d3921a03da80fbc746f5374e68b，mergefea02c25479a5fac72df2b2fc2faf90f8e14f4c7。PM最终https://github.com/wcyws/xui/issues/715#issuecomment-5770381584；独验2 PASS/0 SKIP/0.161s。GetClientLedger读2012同一提交视图，缺usage与零水位分开、原样ID/时间、只读无reset/假同步。仅读写repository子片，不计完整F05/F11；继承211/534项、577/1571点约36.7%，不是端到端完成率。
+F12资格、PM04按Client绑定provider、节点持久限制/命令执行回报、生产Agent/scheduler/config writer、SSH/polling/store和PM07 applied仍缺；按新Review与实际Reference选择最小后继，不用nil/noop/空策略/默认版本凑链，不恢复旧stack。普通技术先实际Reference后自主择优，关键业务裁决才问用户。PM10唯一traffic DTO/B账本、PM12证书DTO和PEM/最近结果、旧/解绑累计、五源非原子/ok非ready保持。
+Supervisor只管正式PM/Reviewer、高层状态和全局文档，不管Worker或产品实现/终验/返修/合并；PM独占这些职责。Reviewer/PM Astra/medium；Worker Luna/max，实证不可用由PM原任务改Terra/max。每个新Role提示写全唯一启动链、当前文档、精确代码/文档allowlist、阶段文档/索引/历史责任、必要历史、自有环境和冲突链；不重复无回复创建。
+文档更新立即发布路径/commit/PR并沿Supervisor→PM/Reviewer、PM→Worker通知；相关分支继续前fetch/read/精确集成并回执，发布者核实际取得，不夹带未验收产品或覆盖成果。已合并版本正常集成main，不声称独立分支自动同步。
+保全c002目录及锁HEAD9dbd7b90b31ac4406ea44be030233511b4fd7ce5、六refs/pm17-preserve与旧PM17分支、/tmp/xui-pm17-f21-preservation/old-stack.bundle SHA256 c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746；不广泛prune或旧stack merge/rebase/delete。目录任务不重搬，镜像与固定工具在/work/xui/.worktrees与.local，/work/tmp等其他项目不动。
+Zcode协议已启用，正常调度/等待/收口fresh核公开返回和Reserve；末次四标签Issue/PR各0，#287无新manifest、#288无独立corpus、#289无PM16brief、#292无formatter/version触发，本片主线traffic provider不投。返回交owning PM验收，不找活/等待/声称后台通知。
+多轮通信后自检职责漂移；上下文开始影响判断时停止新派遣，等所有已派PM自然最终返回再持久化交接，不中断。除用户再次明确手动外仍遵循默认自动交接规则。现在开始，不询问是否开始。
+```

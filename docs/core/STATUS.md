@@ -1,19 +1,23 @@
 # XUI 当前状态
 
-最近核对：2026-09-21。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-22。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前接管
 
-2026-09-21 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 在 App 实际 `/work/xui` fresh 接管；Astra/medium、完全访问、自有环境与fetch已核，取得最新目录及即时文档规则。前任自然completed/error=null后已原生归档回核，共享根由本任唯一维护。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)，[完整委派与接管证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
+2026-09-22 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 已完成本轮接管及PM10账本读侧交付。实际 `/work/xui`、Astra/medium、完全访问、自有环境与fetch均已核；前任自然归档，共享根保留。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)/[#1398](https://github.com/wcyws/xui/pull/1398)，[完整委派、用户手动收尾原文及证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
 
-目录来源、保留价值与路径修复已沿 [#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475) 完成，本任不重复搬迁。镜像和固定工具留在项目内，其他项目及指定 c002/锁/refs/bundle 保全。
+目录整理沿前任[#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475)完成，本任未重复搬迁。镜像与固定工具留项目内；其他项目及指定c002/锁/六refs/旧stack/bundle保持。
 
-PM10 [#1396](https://github.com/wcyws/xui/pull/1396) 已交付累计贡献事务入账仓库。完整资格同步、用户视图未同步状态、生产Agent/scheduler/config writer、SSH/polling/store与PM07 applied仍独立；[只读依赖判断](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)已完成，下一片为PM10 C23-F05持久账本读取repository：读取历史/B周期与节点已入账水位，保留无usage但有零水位的真实状态，不含虚构同步结果、不计完整F05。已派正式PM10 `01a0c1e0-b016-7c72-9a00-b1e0284190bc`，assigned cd2a的Astra/medium与完全访问已核，由其创建唯一Worker并独立验收/合并。只读Reviewer已自然归档，clean1196定向回收；不恢复已完成Role，不以空provider或默认策略凑链。
+PM10 [#1400](https://github.com/wcyws/xui/pull/1400)已合并，#1399关闭：读取中心历史/B周期及各节点已入账水位，缺usage与零水位如实区分。[独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)2 PASS/0 SKIP/0.161s，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)完整。只交repository子片，不计完整F05/3点；F12资格/绑定provider/节点持久限制执行回报、生产Agent与SSH/polling/store、PM07 applied仍独立。
 
-相关文档修改立即发布精确路径/commit/PR，沿Supervisor→PM/Reviewer、PM→Worker取得并回执，发布者核实际版本。用户2026-09-22明确本轮结束后手动交接：停止新增任务，沿原PM10 #1399/#1400完成后给提示和Zcode/总体进度，保留本任务可见，不自动创建继任。PM最新turn因额度403中断，当前沿原链恢复；不重复建Role、不把额度异常当产品blocker。
+额度中断后沿原PM/Worker恢复，一次最小返修修正读写标识不一致，无替代Role。原Worker由PM自然归档并回收8044/产品分支；PM latest自然completed/error=null后由Supervisor原生归档回核、clean cd2a定向回收。Reviewer自然归档及1196回收已完成，无活动下级、待返回或返修。
+
+文档即时取得闭环：owner c9bea277→PM7349c810→Worker5c287a6e六blob一致，PM与Supervisor各自核验；最终领域文档亦在merge前取得。后续全局终态仅本任整理，相关Role已结束。用户明确本轮结束后手动交接，现不再调度、不自动创建继任，保留本任务可见，提供完整提示由用户开启下一轮。
 
 
 ## 当前产品推进
+
+PM10 C23-F05 持久账本读取repository子片[#1400](https://github.com/wcyws/xui/pull/1400)已合并fea02c25，#1399 CLOSED。`storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)`以一条查询读取2012两表同一提交视图：可空Usage含全局history/current B cycle/原received；节点水位稳定排序，保留方向值及原Source/时间。首次零水位无usage、真实零usage、全空分开，原样ID且不按policy/绑定/readiness过滤，不写库/reset/资格，不含synced/enforced/applied。PM独立2例PASS/0SKIP/0.161s，真实Node SQLite→F07→Ingest→Get、重复/旧报、重开、query_only与原cause均证明；一次最小返修去掉额外trim限制。final3afebdb3与merge整树17b76f69一致，验收后3产品文件未变。README/task/catalog与PM09/07/04交接齐备；[PM09实际API交付](https://github.com/wcyws/xui/issues/805#issuecomment-5770384742)。只有repository完成，完整F05/F12及生产消费仍缺，不计整项3点，Supervisor未重跑终验。
 
 PM10 C23-F11 累计贡献事务入账 repository 子片[#1396](https://github.com/wcyws/xui/pull/1396)已合并23e81b8d，#1395 CLOSED。复用同一 TrafficContributionSnapshot，仅按 nodeID+ClientID 的逐方向 lifetime 高水位计正新增，在真实 Controller SQLite 事务内共同写水位、全局历史累计与 B 当前周期；重复/旧报不重加，迟报计当前中心周期，旧/解绑及缺 node 观察不因 readiness 丢弃。生产迁移2012已注册，旧2010/2011保持。[PM独立验收](https://github.com/wcyws/xui/pull/1396#issuecomment-5754634404)4项repo+2项迁移PASS/0SKIP（0.273s/0.092s），真实Node持久来源→F07及一条实际F08/registry/parser→同DTO→repository，第二client写入失败证明整批回滚、保原SQLite cause。F08其他段为测试空provider，不冒称完整采集/生产传输。README/task/catalog及[PM09](https://github.com/wcyws/xui/issues/805#issuecomment-5754647996)/[PM00](https://github.com/wcyws/xui/issues/17#issuecomment-5754648141)交接在merge前完成；仅子片，无F12/资格/完整F11或整项3点。Supervisor核公开证据与整树，不重跑产品终验。
 
@@ -73,6 +77,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 | 能力 | 当前边界与主要证据 |
 |---|---|
+| 持久用户账本读取 | PM10 C23-F05 repository子片[#1400](https://github.com/wcyws/xui/pull/1400)：全局history/B周期与各node已入账水位同视图只读；缺行与零值分开，无同步/执行状态 |
 | 累计贡献事务入账 | PM10 C23-F11 repository子片[#1396](https://github.com/wcyws/xui/pull/1396)：跨node的Client lifetime水位、全局历史与B周期同事务；F12/资格/完整F11仍缺 |
 | Controller与通用API | 启动、SQLite、密钥/HTTPS、嵌入SPA、Task读写/列表/重试及Dashboard持久快照装配；[PM00](../pm/PM00/README.md) |
 | 持久Draft与绑定读取 | F21/F22真实初始化/保存；PM04显式事务读已供PM17同次冻结，绑定/凭据不复制为第二份Draft真相；[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md) |
@@ -101,14 +106,14 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 最近GET装配的[PM独立验收](https://github.com/wcyws/xui/pull/1296#issuecomment-5660742091)与[最终包](https://github.com/wcyws/xui/issues/17#issuecomment-5660775887)证明真实SQLite初始化、既有完整Draft不变、绑定视图和错误后的初始化保留/reopen；验收与merge产品树一致。adapter三项注入依赖测试的边界及更正见[PM17证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5660603270)，不冒充生产集成。
 
-2026-09-21 实现覆盖估算为 **577/1571功能点（36.7%）**，对应 **211/534个Function（39.5%）**。沿[固定基线](PROGRESS_2026-09-13.md)181项/479点，后续净增30项/98点；前轮#1383累计575点/210项，前轮C22-F03净增1项/2点，N01-F01 CLI子片和F08版本补强不重复计数；本轮C23-F11 repository子片不计父Function3点，估算保持。catalog分母fresh保持534项/1571点；这是继承基线的实现覆盖估算，未重做全仓验收，不是用户流程完成率。完整策略、Push/Apply与回报、流量账本及UI仍未闭环。
+2026-09-22 实现覆盖估算为 **577/1571功能点（36.7%）**，对应 **211/534个Function（39.5%）**。沿[固定基线](PROGRESS_2026-09-13.md)181项/479点，后续净增30项/98点；前轮#1383累计575点/210项，前轮C22-F03净增1项/2点，N01-F01 CLI子片和F08版本补强不重复计数；C23-F11入账和本轮C23-F05读取均为repository子片，各不计父Function3点，估算保持。catalog分母fresh保持534项/1571点；这是继承基线的实现覆盖估算，未重做全仓验收，不是用户流程完成率。完整策略、Push/Apply与回报、流量账本及UI仍未闭环。
 
 ## 尚未闭合的主链
 
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装已交付；PM07完整策略装配/Push编排、PM08节点Apply、限制重施加、真实运行回报与中心已应用确认。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。节点计数与四字段采集policy存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；周期调用、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10同次编译产物/身份/资格消费、限制评估执行、跨节点贡献账本与资格同步，以及生产Agent装配。节点计数与四字段采集policy存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository已交付；周期调用、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
@@ -116,6 +121,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮 Reviewer/PM10 已给具体 none：入账属于主线必需 provider/schema/事务/traffic，不投递；四公开返回标签 Issue/PR 均空。#287无accepted新manifest，#288无独立Dashboard/Nodes/Task corpus需求，#289无PM16brief，#292无formatter/version触发。公开动态回执见[#1393](https://github.com/wcyws/xui/issues/1393)与[#1396](https://github.com/wcyws/xui/pull/1396)，原#291/#1265不重复验收。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。2026-09-22本轮fresh四公开标签Issue/PR均空，PM10具体none已由Supervisor核：本片为主线必需traffic provider；#287无新accepted manifest、#288无新增Dashboard/Nodes/Task独立corpus需求、#289无PM16 brief、#292无formatter/version触发。公开回执见[#1397](https://github.com/wcyws/xui/issues/1397)与[PM10最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)，历史无标签stack不算新返回。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
