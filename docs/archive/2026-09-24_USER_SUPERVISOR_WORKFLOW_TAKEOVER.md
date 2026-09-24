@@ -45,3 +45,29 @@ completed/error=null。前任 `01a0d130-2963-7610-a746-499389b1ba29` 最新 turn
 共享根、c002 登记/锁、六个 `refs/pm17-preserve/`、旧 stack/bundle 与其他指定保全资源保持；
 此次没有重新整理父目录、删除业务代码或清理历史工作树。原Reviewer已在 #1403 返回依赖判断并自然收口；
 后续按用户新增文档范围执行，未派产品PM。精简范围、测量和保持验证见[本轮报告](2026-09-24_STARTUP_CONTEXT_REVIEW.md)。
+
+## 自动交接与继续项目
+
+文档专项交付后，用户新增原文：
+
+```text
+启动交接流程继续项目吧
+```
+
+按现行自动交接规则执行，不要求用户搬运提示。此次交接见
+[#1409](https://github.com/wcyws/xui/issues/1409)；该 Issue 的最终回执保存实际继任 thread/turn、配置、
+合并基线和启动证据。旧 Supervisor 在核启动后自然结束，继任确认旧任务最新 turn 完成、无活动工作后归档。
+此前“仅文档”专项已完成，不作为继任停令；业务接续仍在 [#1403](https://github.com/wcyws/xui/issues/1403)。
+
+交接前已核 #1408 MERGED（`34437ec661e5f835878791c3dbf2e8ad2917565a`），#1407 CLOSED，
+main 与 origin/main 一致、tracked clean。Reviewer 最新 turn `01a0d20b-22d4-7c50-97b5-e820f85182f6`
+completed/error=null，已归档；没有在途 PM/Worker 或待返回下级。四个 Zcode 公开队列为空；
+Reserve `none(本轮仅交接，无新产品任务触发)`，不从空队列推导停止主线。共享根 `.local/`、c002/锁、
+六个 `refs/pm17-preserve/`、旧 stack/bundle 和试验资源继续保留；不恢复或清理其他历史 Role。
+
+继任从 [README](../README.md) 唯一启动链取当前规则，默认不重读全历史与业务文档。先核自身环境、
+Git/GitHub/Role 和 #1403 的[固定判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707)，
+再按实际依赖派独立 PM04 接续 C01-F19；不为重复已有判断另建 Reviewer。PM04 负责最小合同、真实 Reference、
+Worker、定向验证、产品合并和领域收口。若授权 catalog，只覆盖 F19 对应条目；计划消费者不得写成已接通。
+旧 #222/#223 不恢复、合并或改写；0 额度与缺 policy 的后续资格语义仍未裁决，但不阻塞只读绑定 repository。
+完成该片后继续依赖选择，普通收口不是停止点；需要关键业务裁决时再沿 Role 链提交用户。
