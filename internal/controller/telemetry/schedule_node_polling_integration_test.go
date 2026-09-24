@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"database/sql"
+	"errors"
 	"log"
 	"log/slog"
 	"net"
@@ -16,8 +17,10 @@ import (
 	"testing"
 	"time"
 
+	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/controller/clients"
 	controllernodes "github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/controller/sshtransport"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	store "github.com/wcyws/xui/internal/controller/store/core"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
@@ -34,6 +37,31 @@ const (
 type scheduleSyncBuffer struct {
 	mu sync.Mutex
 	b  bytes.Buffer
+}
+
+type scheduleIngestCompletion struct {
+	result controllertraffic.ContributionIngestResult
+	err    error
+}
+
+// This observer forwards every call to the real F11 repository and signals
+// only after its transaction has returned.
+type scheduleNotifyingIngester struct {
+	repository *storetraffic.ContributionRepository
+	completed  chan scheduleIngestCompletion
+}
+
+type scheduleForbiddenRunner struct{ calls chan struct{} }
+
+func (r *scheduleForbiddenRunner) Run(context.Context, string, string, []byte) (sshtransport.CommandResult, error) {
+	r.calls <- struct{}{}
+	return sshtransport.CommandResult{}, errors.New("unexpected poll")
+}
+
+func (i *scheduleNotifyingIngester) IngestClientContributions(ctx context.Context, snapshot trafficcontract.TrafficContributionSnapshot) (controllertraffic.ContributionIngestResult, error) {
+	result, err := i.repository.IngestClientContributions(ctx, snapshot)
+	i.completed <- scheduleIngestCompletion{result: result, err: err}
+	return result, err
 }
 
 func (b *scheduleSyncBuffer) Write(data []byte) (int, error) {
@@ -77,7 +105,8 @@ func TestScheduleNodePollingRealTwoNodesAndDefaultInterval(t *testing.T) {
 		t.Fatal(err)
 	}
 	ledger := storetraffic.NewContributionRepository(controllerDB)
-	poller := controllertelemetry.NewNodeSnapshotPoller(manager, controllertelemetry.NewNodeSnapshotStore(ledger))
+	ingester := &scheduleNotifyingIngester{repository: ledger, completed: make(chan scheduleIngestCompletion, 3)}
+	poller := controllertelemetry.NewNodeSnapshotPoller(manager, controllertelemetry.NewNodeSnapshotStore(ingester))
 	scheduler := controllertelemetry.NewNodePollingScheduler(source, poller)
 	var logs scheduleSyncBuffer
 	oldLogger := slog.Default()
@@ -92,8 +121,12 @@ func TestScheduleNodePollingRealTwoNodesAndDefaultInterval(t *testing.T) {
 		t.Fatalf("start real polling: %v", err)
 	}
 	waitScheduleSSHExecs(t, goodServer, badServer, 1, 1, 10*time.Second)
-	waitScheduleLedger(t, ledger, "client-disabled", pollIntegrationLarge, 23, 5*time.Second)
+	firstIngest := receiveScheduleIngest(t, ingester.completed)
+	if firstIngest.err != nil || firstIngest.result.NodeID != pollIntegrationNodeID || len(firstIngest.result.Updates) != 2 {
+		t.Fatalf("first real F11 completion=%+v, err=%v", firstIngest.result, firstIngest.err)
+	}
 	firstLedger := readSnapshotLedger(t, ledger, "client-disabled")
+	assertSnapshotUsage(t, firstLedger, pollIntegrationLarge, 23)
 	if len(firstLedger.Watermarks) != 1 || firstLedger.Watermarks[0].NodeID != pollIntegrationNodeID || firstLedger.Watermarks[0].UplinkHighWatermark != pollIntegrationLarge {
 		t.Fatalf("F05 committed watermark=%+v", firstLedger.Watermarks)
 	}
@@ -117,7 +150,10 @@ func TestScheduleNodePollingRealTwoNodesAndDefaultInterval(t *testing.T) {
 	}
 	waitScheduleLog(t, &logs, failedScheduleNodeID, 2, 5*time.Second)
 	waitScheduleLog(t, &logs, newScheduleNodeID, 1, 5*time.Second)
-	time.Sleep(time.Second) // Let the successful second SSH command finish before reading unchanged B.
+	secondIngest := receiveScheduleIngest(t, ingester.completed)
+	if secondIngest.err != nil || secondIngest.result.NodeID != pollIntegrationNodeID || len(secondIngest.result.Updates) != 0 {
+		t.Fatalf("repeat real F11 completion=%+v, err=%v", secondIngest.result, secondIngest.err)
+	}
 	secondLedger := readSnapshotLedger(t, ledger, "client-disabled")
 	assertSnapshotUsage(t, secondLedger, pollIntegrationLarge, 23)
 	if len(secondLedger.Watermarks) != 1 || !secondLedger.Watermarks[0].ReceivedAt.Equal(firstLedger.Watermarks[0].ReceivedAt) || !secondLedger.Usage.ReceivedAt.Equal(firstLedger.Usage.ReceivedAt) {
@@ -135,6 +171,29 @@ func TestScheduleNodePollingRealTwoNodesAndDefaultInterval(t *testing.T) {
 	}
 	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-disabled"), pollIntegrationLarge, 23)
 	t.Logf("PASS initial two persisted Nodes plus dynamic third, two isolated Agent/CLI roots, authenticated SSH execs good=%d bad=%d, default interval >=30s, F05/F07 committed B, repeat unchanged, cancellation stopped", goodBefore, badBefore)
+}
+
+func TestScheduleNodePollingRealRepositoryFirstListFailure(t *testing.T) {
+	controllerDB := openSnapshotControllerDB(t)
+	seedSnapshotNode(t, controllerDB, "list-malformed")
+	if _, err := controllerDB.Exec(`UPDATE nodes SET created_at = ? WHERE id = ?`, "not-rfc3339", "list-malformed"); err != nil {
+		t.Fatal(err)
+	}
+	runner := &scheduleForbiddenRunner{calls: make(chan struct{}, 1)}
+	scheduler := controllertelemetry.NewNodePollingScheduler(
+		storenodes.NewRepository(controllerDB, nil),
+		controllertelemetry.NewNodeSnapshotPoller(runner, nil),
+	)
+	err := scheduler.ScheduleNodePolling(context.Background())
+	var parseCause *time.ParseError
+	if err == nil || !errors.As(err, &parseCause) || !strings.Contains(err.Error(), "parse_created_at") {
+		t.Fatalf("synchronous real repository List failure lost timestamp cause: %v", err)
+	}
+	select {
+	case <-runner.calls:
+		t.Fatal("poll began after synchronous repository List failure")
+	case <-time.After(50 * time.Millisecond):
+	}
 }
 
 func persistScheduleNode(t *testing.T, db *sql.DB, server *pollIntegrationSSHServer, nodeID string) {
@@ -164,18 +223,14 @@ func waitScheduleSSHExecs(t *testing.T, good, bad *pollIntegrationSSHServer, wan
 	}
 }
 
-func waitScheduleLedger(t *testing.T, repo *storetraffic.ContributionRepository, clientID string, up, down int64, timeout time.Duration) {
+func receiveScheduleIngest(t *testing.T, completed <-chan scheduleIngestCompletion) scheduleIngestCompletion {
 	t.Helper()
-	deadline := time.Now().Add(timeout)
-	for {
-		ledger, err := repo.GetClientLedger(context.Background(), clientID)
-		if err == nil && ledger.Usage != nil && ledger.Usage.LifetimeUplink == up && ledger.Usage.LifetimeDownlink == down {
-			return
-		}
-		if time.Now().After(deadline) {
-			t.Fatalf("F05 ledger never received expected B %d/%d: %+v, err=%v", up, down, ledger, err)
-		}
-		time.Sleep(10 * time.Millisecond)
+	select {
+	case completion := <-completed:
+		return completion
+	case <-time.After(5 * time.Second):
+		t.Fatal("real F11 repository did not complete")
+		return scheduleIngestCompletion{}
 	}
 }
 
