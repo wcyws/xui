@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。当前正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034`，唯一任务 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427)；产品分支 `codex/pm09-c22-f04-store-traffic-1427` 已集成 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`。PM 按完整合同、真实 F03/F11/F05/F07 和 pinned Xboard 源码冻结两产品文件与 task，发布 `c05747489761bcac81fdaf0b21feffabbd2201c8`。唯一正式 Worker `WORKER-PM09-1427` / thread `01a0d29e-25a1-7401-b3df-6af3d1bafb67` 已在项目内 `/work/xui/.worktrees/pm09-c22-f04-worker-1427` detached/clean 从该提交启动，非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a`，创建响应与 live/list 实核 gpt-6-sol/high、danger-full-access/never。Worker 正在现场核验和实现，尚未交付或验收；本片不能写成完整 F04 或生产 polling。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本次 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427) / [唯一产品 PR #1429](https://github.com/wcyws/xui/pull/1429) 由正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034` 集成。分支 `codex/pm09-c22-f04-store-traffic-1427` 已取得 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`，冻结 task `c05747489761bcac81fdaf0b21feffabbd2201c8`。唯一正式 Worker `WORKER-PM09-1427` / thread `01a0d29e-25a1-7401-b3df-6af3d1bafb67` 在项目内 detached 工作树交付 fixed `e714aa54fdacb960379684e7c9746ca9a5963008`；非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a` 自然 completed/error=null，模型/权限/列表与 capi 自有环境已核，PM 在消息箱 accepted。PM [固定产品验收](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614) 独立运行三项定向 PASS、0 SKIP、包 0.321s；合并与精确资源终态见 #805/#1429。本片不代表完整 F04 或生产 polling。
 
 前次 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390) / [PR #1391](https://github.com/wcyws/xui/pull/1391) 已结束，包含 N02-F08 唯一必要的 data 版本补充，只新增 C22-F03 的2点。完整 response raw→同源五段 typed NodeObservation 已通过 [PM独立验收](https://github.com/wcyws/xui/pull/1391#issuecomment-5751158115)：3 parser + 4 handler顶层PASS、0 SKIP，0.450s/0.657s。Worker fixed `db00b718`，PM fixed `e31f08e8`，两处产品树一致；合并/精确回收终态见 #805/#1391。
 
@@ -152,7 +152,7 @@ PM01 snapshot CLI已由 [#1389](https://github.com/wcyws/xui/pull/1389)交付，
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-N02-F08 snapshot JSON wire 已沿 #1386 合并 `1be5af57`，本地 F07→handler→现有 command 入口已独立验证。C22-F03纯解析与PM01 snapshot CLI已具备。仍需闭合：Controller polling/collection 与 StoreNodeSnapshot 编排；Node 生产注册、SSH、事件导出及 Agent 装配；实际运行确认、回报与中心 applied 核对。 证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
+N02-F08 snapshot JSON wire 已沿 #1386 合并 `1be5af57`，本地 F07→handler→现有 command 入口已独立验证。C22-F03纯解析、PM01 snapshot CLI与本次 F04 成功 traffic 入账步骤已具备。仍需闭合：Controller production polling/collection 与完整 StoreNodeSnapshot latest/history/applied 编排；Node 生产注册、SSH、事件导出及 Agent 装配；实际运行确认、回报与中心 applied 核对。证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 
@@ -214,9 +214,9 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 #### Ownership boundary
 
-- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 readiness persistence、read-model provenance。完整observation与三字段readiness分开，现有repo不代表F04已完成。
+- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 readiness persistence、read-model provenance。F04 已交成功 traffic 段到 PM10 F11 的可调用步骤；完整observation latest/history/applied与三字段readiness分开，现有repo和本步骤都不代表完整F04。
 - PM00：composition root、HTTP lifecycle/cancel/wait/resource close；PM16：production REST/UI；PM03：SSH。已有 command/lifecycle/REST 不再列作未来 blocker。
-- C01-F35/F36 已实现不代表 C22-F04、历史图表、PM10 入账或 PM07 applied 核对已完成。后继仍需真实来源，不扩为第二份账本。
+- C01-F35/F36 已实现不代表完整 C22-F04、历史图表、完整 PM10 F11→F12 或 PM07 applied 核对已完成。后继仍需真实来源，不扩为第二份账本。
 
 #### PM09-CONSUMER-CONTRACT
 
@@ -234,6 +234,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [C22-F04 成功 traffic 段入账](workers/c22-f04-store-traffic-observation.md)
 - [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md)
 - [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md)
 - [N10-F07 结构化快照服务](workers/n10-f07-get-node-snapshot.md)
@@ -290,10 +291,18 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 实际 `data.schema_version="snapshot.xui/v1"` 由本次 #1390/#1391 增补，区别于request的 `command.xui/v1`，不追记为旧#1386提供。JSON 五段 `system/xray/running_config/traffic/certificates` 各含 `value`、`duration_ns`（int64 纳秒）、`error`（null 或原 Error() 文本）。Value 使用原 DTO/JSON 字段和单位，不复制 PM10/PM12 来源真相。F01/F02 的内部 Unavailable 保留；正常空与实际错误区分，段错误和其他成功数据一起传输。handler 只在请求解码或 JSON 编码失败时返回 error；正常输出的 command `ok=true` 不代表节点 ready。Current PEM 与持久 LastResult.Time、旧累计/解绑 client/逐行 UpdatedAt 原样保留，多源与 DB/文件非原子，无90秒过滤或完整 NodeDTO 覆写三字段 readiness。
 
-冻结合同、实际实现/验收与固定生命周期由 [本片 task](workers/n02-f08-handle-snapshot.md) 和 #805/#1386 保存。真实生产 SQLite/本地证书安装→F07→handler→registry/net.Pipe 已独立验证正常空、原数据/持久时间、真实文件和 SQLite cause 及独立成功；4 PASS、0 SKIP。CLI已由PM01 #1389交付，C22-F03纯解析见下节；生产注册/Agent、SSH/polling/中心持久化仍独立。
+冻结合同、实际实现/验收与固定生命周期由 [本片 task](workers/n02-f08-handle-snapshot.md) 和 #805/#1386 保存。真实生产 SQLite/本地证书安装→F07→handler→registry/net.Pipe 已独立验证正常空、原数据/持久时间、真实文件和 SQLite cause 及独立成功；4 PASS、0 SKIP。CLI已由PM01 #1389交付，C22-F03纯解析及F04成功traffic入账见下节；生产注册/Agent、SSH/polling/端到端中心持久化仍独立。
 
 ## C22-F03 版本化纯解析
 
 `ParseNodeSnapshot(raw []byte) (NodeObservation, error)` 在Linux直接引用现metrics、stateslots、PM10 traffic与PM12 cert类型。输入实际完整CommandResponse raw，核type/显式ok/request_id、实际data版本及五段必要字段。缺/未知版本或不完整数据报错；失败信封保留现CommandError code/message/context及raw/request_id，不构造观察。五段Value/int64 DurationNS/nullable Error保内部Unavailable、合法空、部分失败与独立成功；无default/fallback、采集、状态写入或Go cause重建。
 
-完整Raw和RequestID供关联，不宣称已与发出request匹配。NodeObservation不合成node_id/observed_at/ready/applied/confirmed-zero，不改变三字段readiness。保PM10旧/解绑累计与逐行UpdatedAt、PM12当前PEM和完整LastResult.Time，多源非原子；duration不是采样时间。真实生产五源/F07→版本化F08→registry→parser已独立验证，具体签名、Reference、错误与固定证据见[本片task](workers/c22-f03-parse-node-snapshot.md)。C22-F02/C03-F08 caller、F04/store、入账/applied与完整Agent/SSH/polling后继仍独立。
+完整Raw和RequestID供关联，不宣称已与发出request匹配。NodeObservation不合成node_id/observed_at/ready/applied/confirmed-zero，不改变三字段readiness。保PM10旧/解绑累计与逐行UpdatedAt、PM12当前PEM和完整LastResult.Time，多源非原子；duration不是采样时间。真实生产五源/F07→版本化F08→registry→parser已独立验证，具体签名、Reference、错误与固定证据见[本片task](workers/c22-f03-parse-node-snapshot.md)。C22-F04成功traffic段已直接消费既有PM10 F11 repository；C22-F02/C03-F08 production caller、完整F04 latest/history/applied与Agent/SSH/polling仍后继。
+
+## C22-F04 成功 traffic 段入账子片
+
+`NewNodeSnapshotStore(ingester).StoreNodeSnapshot(ctx, targetNodeID, observation) error` 位于 `internal/controller/telemetry`。输入是外层已处理 transport/ExitCode/本次采集关联后，由 C22-F03 成功解析的完整 `NodeObservation` 和 caller 掌握的真实目标 NodeID；回包 RequestID 不能代替外层关联。`Traffic.Error != nil` 或目标为空/与 `Traffic.Value.NodeID` 不符时返回错误、不调用 F11。匹配时原 `Traffic.Value` 与 ctx 恰好一次交 `storetraffic.NewContributionRepository(db).IngestClientContributions`，原 repository error/cause 直接返回；其他段 Error/Unavailable 不否定独立成功 traffic。无 90 秒过滤、policy/绑定/资格读取、第二账本、parser/协议重写或 readiness/applied 推断。
+
+同一真实 Node SQLite/Meta/CounterRepo→N05-F07/N10-F04/F07→版本化 N02-F08/registry→C22-F03→本步骤→同一 Controller SQLite F11→F05/F07 读回已由 [PM 固定验收](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614)证明：>90 秒来源仍入当前 B cycle，disabled/无当前绑定/缺 policy 的已发生贡献保留，旧/重复不重加；失败 traffic/目标不符不调用，repo 原 SQLite cause 保留。3项 PASS、0 SKIP、0.321s；其他段错误在本步定向注入，F03 wire/解析由其已交证据证明。Reference 实读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 TrafficFetchJob/UserService/StatServerJob/NodeSyncService，采用中心单账本与节点累计分工，拒绝直接增量、Redis队列、商业倍率和推送即应用；详见[任务证据](workers/c22-f04-store-traffic-observation.md)。
+
+此片不新增 ID、不计完整 F04 的3点。latest/可选 history/仅真实运行配置修正 applied、production polling/Agent/SSH、完整 PM10 F05/F11/F12 与资格/节点执行、HTTP/UI 均未闭合；测试组装不证明这些生产链。最终 PR merge、Worker归档和精确资源终态见 #805/#1429；不恢复已验收的旧Role。

@@ -128,7 +128,7 @@
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
 - `C09-F07 ListClientNodes` 归 PM10：只组合 PM04 C01-F19 的完整当前 Binding 与 C23-F05 已交 repository 的可空已入账 lifetime 水位；保留 disabled/顺序/空与缺 Client 区别。全局 B cycle 与历史解绑贡献仍只从 F05 读，不映射为每节点 B 周期；F07 不给资格、同步或实际应用状态。
-- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，完整 F11/F12 资格同步仍未实现。
+- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用；production poll 与完整 F11/F12 资格同步仍未实现。
 - PM10拥有中心B账本、节点A/本地贡献、策略/到期/reset与enforcement；PM04只给身份/关联，PM09搬运观察，PM07/PM08负责策略传输/应用。旧Inbound独立额度与每节点独立B不作为当前需求。
 - 节点保留持久累计贡献，中心保留已入账进度，重复采集/重连不能重复计入；连接恢复后补齐用量、重新汇总B并同步限制。具体wire/schema由对应实现任务冻结，不为此另造通用协议。
 - 中心离线继续服务并执行本地A及最近下发B限制，接受延迟或离线期间可能超额，不要求实时全局硬限额；中心离线不能清账或解除已下发限制。
@@ -149,7 +149,7 @@
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 当前尚无真实完整状态来源，不能用最新 view 或空 provider 补齐。PM17 同次 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交付；本领域后继应直接消费其真实产物。
 
-仍未闭合：独立的周期调用/生产装配、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心账本的生产消费与资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；本片已证明正新增只加当前B cycle；reset API与后续限制执行链仍须独立闭合。
+仍未闭合：独立的周期调用/生产装配、同次编译产物到节点实际已应用映射的消费、Node A/最近下发 B 的资格评估与 N06-F05、中心账本的 production poll 消费与资格同步、完整 C23-F09/部署/Apply 与生产 Agent 装配。F04 成功 traffic 可调用步骤已接 F11 repository，测试组装不等于生产轮询。上述目标有效；已有 counter/policy/编译 provider 不能替代它们，也不能继续被写成整体未实现。中心离线继续服务、恢复补账并同步限制；本片已证明正新增只加当前B cycle；reset API与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
@@ -159,7 +159,7 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
-节点水位表示已入账lifetime，不是节点B周期分摊。F07 已提供完整当前 Binding 与可空已入账水位；后续 F12 仍需组合 F07、F05 全局 B cycle 与既有 GetClientPolicy，资格计算、节点持久限制执行回报及完整 F05 未同步状态仍缺。本类型不含synced/enforced/applied；HTTP/UI、Agent/scheduler/config writer、SSH/polling/store及PM07 applied尚未接入。
+节点水位表示已入账lifetime，不是节点B周期分摊。F07 已提供完整当前 Binding 与可空已入账水位；后续 F12 仍需组合 F07、F05 全局 B cycle 与既有 GetClientPolicy，资格计算、节点持久限制执行回报及完整 F05 未同步状态仍缺。本类型不含synced/enforced/applied；HTTP/UI、Agent/scheduler/config writer、SSH/production polling/完整 Store及PM07 applied尚未接入。
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
 
@@ -171,17 +171,17 @@ PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一W
 
 ## 已交付入账 repository
 
-[C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395) / [PR #1396](https://github.com/wcyws/xui/pull/1396) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1396#issuecomment-5754634404)，最终合并与资源回收记录见 [tracking #715](https://github.com/wcyws/xui/issues/715)。仅交付 repository，不计完整 F11/3 点；完整 F11→F12、reset 与生产消费仍后继。
+[C23-F11 累计贡献事务入账 repository](workers/c23-f11-contribution-ledger.md) / [#1395](https://github.com/wcyws/xui/issues/1395) / [PR #1396](https://github.com/wcyws/xui/pull/1396) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1396#issuecomment-5754634404)，最终合并与资源回收记录见 [tracking #715](https://github.com/wcyws/xui/issues/715)。PM09 [#1427](https://github.com/wcyws/xui/issues/1427) 的可调用 F04 成功 traffic 步骤已直接消费该 repository；F11 仍不计完整3点，production poll、完整 F11→F12 与 reset 仍后继。
 
 [#1396最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5754676412)保存原PM/Worker终态与资源回收；旧Role已结束，不恢复。
 
-实际 API：`storetraffic.NewContributionRepository(db).IngestClientContributions(ctx, snapshot)` 返回 `(controllertraffic.ContributionIngestResult, error)`。输入为原共享 `TrafficContributionSnapshot`；返回NodeID、中心ReceivedAt和正新增Updates（ClientID、UplinkDelta/DownlinkDelta及提交后LifetimeUplink/Downlink、CycleUplink/Downlink）。仅成功事务后返回结果；重复/旧值无Updates，失败零结果且保原cause。caller拥有DB生命周期，外层负责成功traffic段与真实目标/request匹配。
+实际 API：`storetraffic.NewContributionRepository(db).IngestClientContributions(ctx, snapshot)` 返回 `(controllertraffic.ContributionIngestResult, error)`。输入为原共享 `TrafficContributionSnapshot`；返回NodeID、中心ReceivedAt和正新增Updates（ClientID、UplinkDelta/DownlinkDelta及提交后LifetimeUplink/Downlink、CycleUplink/Downlink）。仅成功事务后返回结果；重复/旧值无Updates，失败零结果且保原cause。caller拥有DB生命周期；PM09 F04 已核成功traffic段与真实目标并一次转交原值，外层 SSH/CLI 与本次请求关联仍属 production caller。
 
 2012 `create_client_contribution_ledger` 追加两表：`client_contribution_watermarks` 以node_id+client_id保存双方向高水位、Source、最后推进报告的原UpdatedAt及中心received；`client_traffic_usage` 保存每Client历史累计和独立B当前cycle。同一真实core.Transactor事务同时提交全部水位/用量，仅Clients lifetime正新增计B；缺node/旧或未绑定Client保留，不查policy/启用/到期/绑定，不创建Client/policy。其他scope与Node CycleUsage不计B。重复/旧报不刷新来源；迟报新增计当前cycle，reset后继只能清cycle，不能清history/水位。
 
 固定产品验收 `7f1e9cff712e9a3e9eccc910d855eb52540856f9` 与Worker `eaa5cb528755cdbea4737f1de1712799d2f5b046` 的七产品/测试文件一致。PM运行新repo两主例、两受影响策略原例和app两迁移例，共6 PASS、0 SKIP（repo0.273s/app0.092s）。真实Node SQLite/Meta/CounterRepo→N05-F07→F08/command/parser Traffic.Value→Controller账本；两node同Client、四scope、旧时间/缺node、混合方向、不同cycle/history、失败后全回滚/恢复一次、2011升级/reopen均已证明。F08其他段使用测试provider空值，无全仓test/lint、Core安装或生产polling完成声明。
 
-PM09下次自然消费本API并维护自己的F04/README，已留[#805交接](https://github.com/wcyws/xui/issues/805#issuecomment-5754647996)；完整latest/history/applied仍独立。PM00永久拥有production composition；本片仅特许app迁移测试的版本/表集/metadata同步，已留[#17交付](https://github.com/wcyws/xui/issues/17#issuecomment-5754648141)，未另开PM00任务。
+PM09 已在 [#1427](https://github.com/wcyws/xui/issues/1427) 直接消费本 API 并维护自己的 F04/README；原[#805交接](https://github.com/wcyws/xui/issues/805#issuecomment-5754647996)已兑现其 traffic 子片，完整 latest/history/applied 与 production poll 仍独立。PM00永久拥有production composition；原F11片仅特许app迁移测试的版本/表集/metadata同步，已留[#17交付](https://github.com/wcyws/xui/issues/17#issuecomment-5754648141)，未另开PM00任务。
 
 ## 最近交付
 
@@ -195,7 +195,7 @@ N05-F07 `traffic.NewTrafficSnapshotter(nodeID, counters.NewCounterRepo(db)).Snap
 
 PM 固定验收 `c18f99f05309b38c921839d4abbe397717db8394` 与 Worker `bcf276c6` 产品一致：node traffic 树 `e61c5a3d814a2576fda099639d09939d9f32d385`、shared traffic 树 `644d1990ae235af5e65e1e2e05cbbdd61178ba09`。按 task 冻结命令运行6主例/5子例 PASS（0.214s），无 SKIP。官方 pinned Xray→同次 compiler 双入口同用户→真实 Stats→production SQLite/reopen，证明逐行 DTO/时间、client 一份、node 命名；重复及重开读取全部 counter/raw/boot/cycle/time 不变。原部分提交/恢复、空/保因与零整体通过；未全仓test/lint或重跑无关 List/策略验收。
 
-中心 F11 repository 已按 nodeID+ClientID 的 lifetime 保存/推进水位，不能将 raw-reset `ComputeDelta` 用于贡献去重，不能再以 node/inbound/outbound 给 B 扣量；B reset 保留 lifetime/raw/已入账水位。Relay producer 仍须保证 managed service identity 不入普通 client maps；本片不证明完整 Relay。PM09 N10-F06 本机组合已交付；远端生产消费、完整 F11/F12、周期调用/Agent 与 Push 仍待独立交付；只读出口加本次repository不等于生产端到端入账。PM09 文档交接已由 Supervisor 发布 [#805 精确位置](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)。
+中心 F11 repository 已按 nodeID+ClientID 的 lifetime 保存/推进水位，不能将 raw-reset `ComputeDelta` 用于贡献去重，不能再以 node/inbound/outbound 给 B 扣量；B reset 保留 lifetime/raw/已入账水位。Relay producer 仍须保证 managed service identity 不入普通 client maps；本片不证明完整 Relay。PM09 N10-F06 本机组合及 F04 成功 traffic 可调用消费已交付；远端 production poll、完整 F11/F12、周期调用/Agent 与 Push 仍待独立交付；只读出口加本步骤不等于生产端到端入账。PM09 文档交接已由 Supervisor 发布 [#805 精确位置](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)。
 
 
 [N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)，由 [PR #1351](https://github.com/wcyws/xui/pull/1351) 交付；[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。最终合并/分支与目录回收事实见 tracking 收口记录。

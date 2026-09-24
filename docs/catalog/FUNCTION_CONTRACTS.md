@@ -5347,7 +5347,7 @@
 | Output | error |
 | Caller / actor | C03-F08;C22-F02 |
 | Calls | C01-F35;C23-F11;C19-F06;C01-F37 |
-| State / side effect | 后继存储编排尚未实现；已有 C01-F35/F36 readiness repo 不代表完整 observation 已持久化。原调用边保留，PM10 独立入账、PM07 仅按真实实际配置确认；不得从 ok/解析成功推导 ready/applied，或按90秒readiness丢弃未入账旧累计。 |
+| State / side effect | #1427 已交可调用的成功 traffic 子片：`NewNodeSnapshotStore(ingester).StoreNodeSnapshot(ctx, targetNodeID, observation) error` 在 traffic 段无错、真实目标匹配时将原 `Traffic.Value` 一次交现有 F11 repository，原 error/cause 保留；其他段失败不阻断。完整 observation latest/history/applied 与 production poll 仍缺；C01-F35/F36 readiness repo 不代表完整 observation 已持久化。原调用边保留，PM07 仅按真实实际配置确认；不得从 ok/解析成功推导 ready/applied，或按90秒readiness丢弃未入账旧累计。 |
 | Result / debug | 保存latest与图表历史；PM10独立入账；仅明确实际配置标识可修正applied。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -5556,7 +5556,7 @@
 | Output | 完整目标 GlobalUsageUpdate 仍待资格同步；已交repository返回 controllertraffic.ContributionIngestResult（NodeID/ReceivedAt/正新增Updates及提交后lifetime/current-cycle），error时零结果。 |
 | Caller / actor | C22-F04 |
 | Calls | C23-F12 |
-| State / side effect | #1395/#1396 repository子片：storetraffic.NewContributionRepository(db).IngestClientContributions(ctx、snapshot)，core.Transactor同事务保存node/client方向高水位与全局历史/B当前cycle；migration2012追加client_contribution_watermarks、client_traffic_usage。仅Clients lifetime正新增，重复/旧报不倒退或刷新来源；Source/原UpdatedAt与中心received分开，迟报计当前cycle，不按readiness/绑定/资格过滤。完整F11→F12、reset及生产消费未实现，不计整项3点。 |
+| State / side effect | #1395/#1396 repository子片：storetraffic.NewContributionRepository(db).IngestClientContributions(ctx、snapshot)，core.Transactor同事务保存node/client方向高水位与全局历史/B当前cycle；migration2012追加client_contribution_watermarks、client_traffic_usage。仅Clients lifetime正新增，重复/旧报不倒退或刷新来源；Source/原UpdatedAt与中心received分开，迟报计当前cycle，不按readiness/绑定/资格过滤。#1427 可调用 F04 成功 traffic 子片已直接消费该 repository；production poll、完整F11→F12与reset仍缺，不计整项3点。 |
 | Result / debug | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
 | Implementation paths | internal/controller/traffic/contributions.go; internal/controller/store/traffic/contributions.go; migrations/controller/traffic/migrations.go |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |

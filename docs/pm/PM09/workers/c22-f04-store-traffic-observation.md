@@ -66,4 +66,10 @@ git diff --cached --check
 git diff --check
 ```
 
-三项 `TestStoreNodeSnapshot...` 已 PASS，0 SKIP，最终 Go 测试包用时 0.284s；`gofmt -l` 无输出，staged 与 unstaged `git diff --check` 均通过。未运行上游 F03/F11 全矩阵、全仓测试/lint/coverage，未做真实 SSH、Agent、Core 或生产 polling 验收。Worker fixed commit SHA 与最终精确检查由交付消息报告，PM 在唯一产品分支独立固定 head 验收。本片无新 schema、migration、第二账本或业务删除；完整 F04、latest/history/applied、F12 资格/执行、HTTP/UI 等后继仍缺。
+三项 `TestStoreNodeSnapshot...` 已 PASS，0 SKIP，最终 Go 测试包用时 0.284s；`gofmt -l` 无输出，staged 与 unstaged `git diff --check` 均通过。未运行上游 F03/F11 全矩阵、全仓测试/lint/coverage，未做真实 SSH、Agent、Core 或生产 polling 验收。Worker fixed commit 为 `e714aa54fdacb960379684e7c9746ca9a5963008`，PM 独立固定验收见下节。本片无新 schema、migration、第二账本或业务删除；完整 F04、latest/history/applied、F12 资格/执行、HTTP/UI 等后继仍缺。
+
+## PM 固定产品验收
+
+Worker detached/clean fixed `e714aa54fdacb960379684e7c9746ca9a5963008`，父 `dd687f550d05dd037f40c87c7b77db70a70b3dd5`，只改冻结的两新 Go 文件与本 task；非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a` 自然 completed/error=null。PM 在唯一产品分支快进该提交，审读实现与三个定向测试，在自己的 assigned cwd fresh 运行同一 `go test -mod=readonly -count=1 -timeout=90s -v ./internal/controller/telemetry -run '^TestStoreNodeSnapshot'`，三顶层 PASS、0 SKIP、包 0.321s；`gofmt -l` 无输出、`git diff --check dd687f55...HEAD` PASS。GOCACHE/TMPDIR 均置于项目 `.local/pm09-c22-f04-1427/`。真实 Node/Controller 来源、段错误/目标闸门、一次原值调用、F05/F07 读回及 repository SQLite cause 均核过；其他段错误为本步定向注入，不冒称新生产 wire 验收。
+
+[PR #1429 固定验收评论](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614)保存准确命令、路径、调用链与未完边界；Worker delivered 消息 22 已由 PM 实际验收为 accepted。PM 负责本 PR 的领域 README、两 catalog 节/行与 PM10 必要交接，最终 merge/归档/资源回收证据在 #805/#1429；没有后继 Function 自派。
