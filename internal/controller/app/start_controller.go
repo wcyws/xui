@@ -34,8 +34,8 @@ var errNodePollingUnavailable = errors.New("node polling scheduler is unavailabl
 // server exits.
 func StartController(ctx context.Context, controller *Controller) error {
 	childCtx, cancel := context.WithCancel(ctx)
-	defer cancel()
 	defer closeControllerConnectionManager(controller)
+	defer cancel()
 
 	handler := httpapi.BuildRouter(controller.Services)
 	if isNilLike(controller.NodePollingScheduler) {
