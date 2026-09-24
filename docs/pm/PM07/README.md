@@ -95,7 +95,7 @@
 
 ## 后续依赖
 
-共享 Bundle v2 与现有 Node 直接消费者已经交付，不重复派遣 #1171。中心部署仍需把 PM17 的持久内容与引用身份固定为本次部署 revision，经 PM06 编译、PM10 匹配策略、PM03 传输和 PM08 Apply，依据真实运行回报推进中心已应用状态。已有 Draft 保存/编译预览不等于部署 revision 与 Push 闭环；已有运行状态表/IPC 也不能替代 Apply writer 和确认流程。
+共享 Bundle v2 与现有 Node 直接消费者已经交付，不重复派遣 #1171。PM17 同次 `CompileFrozen`、typed 不可变 revision repository 和 `CreateRevision`，PM06 `BuildDeploymentBundle`，PM10 四字段 `BuildCollectionPolicy` 均已交付。本次 [#1474](workers/c19-f01-collection-bundle.md) 只消费已持久 revision 与显式 NodeQuotaPolicy，把同次 Core JSON 和 collection policy 装入 Bundle。完整部署准备仍需资格/额度及后续生产编排，再经 PM03 传输、PM08 实际 Apply 和运行回报推进中心已应用状态。已有 Draft 保存、编译预览、Bundle 或运行状态表/IPC 都不等于 Push/Apply 闭环。
 
 ## 完成定义
 
@@ -113,15 +113,21 @@
 - PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；v2 精确 wire、目标校验及结果词汇见 [#1171 接口与交付证据](workers/bundle-single-config-1171.md)，旧协议不兼容。
 - 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。回执未知交由 PM09读实际标识核对，不虚报成功。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
+- C19-F01 的本次子片只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。完整资格/额度、Push/Apply/applied 仍属后继，不计完整 F01/F09。
 
 ## 当前状态
 
 - **Bundle 已交付**：[PR #1172](https://github.com/wcyws/xui/pull/1172) 合并 `949124c7016fdb3bf3b236a801ffdf133675a53d`，完成 BUNDLE-CONTRACT + N08-F02 及直接消费者迁移；[Issue #1171](https://github.com/wcyws/xui/issues/1171) 已关闭。共享 Bundle owner 仍为 PM07，Node target owner 仍为 PM08，未新增 Function 或调用边。领域 tracking 为 [#7](https://github.com/wcyws/xui/issues/7)，其中旧交付回执只证明对应版本。
 - **单运行状态与读取基础已交付**：后续 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。v6 前向迁移已以 `running_config` 替换 `core_slots`，旧 SlotRepo/GetSlots/slot.list 与 A/B collector 已由单运行状态服务、`runtime.status` 和 PM09 collector 替代，不保留旧 API 别名。历史 migration 身份保留；唯一旧 active 元数据仅作 unknown 来源，不冒充已确认运行。
 - **消费边界**：PM08 已有 Bundle target、提取、候选配置检查与 policy 存储；运行状态仓库消费共享 RuntimeState/Status，状态服务供 IPC 与 PM09 读取。结果 DTO、仓库 Upsert 和语法检查均不证明真实配置已运行，policy 落库也不证明限制已执行。
-- **仍未闭合**：部署 revision 固定及 Bundle 生产链、完整 Apply/失败恢复编排、PM10 资格和限制重施加、运行回报与中心已应用确认。节点其他 state、计数/raw baseline、配置/二进制以及必要失败恢复能力继续保留；已交付的运行状态迁移不能再列为待开发。
+- **本轮已验收子片**：[C19-F01 同次 revision 与 collection Bundle #1474](https://github.com/wcyws/xui/issues/1474) 在唯一[产品 PR #1477](https://github.com/wcyws/xui/pull/1477)；固定产品 head `a9f1ef098eb6e56484eba7fa5ef1b5f1c3f88e96`，PM07 [独立验收](https://github.com/wcyws/xui/pull/1477#issuecomment-5816007836)通过真实同库→wire→Node 读取与错误零产物定向证明。正式 PM `PM07-1474` / thread `01a0d3bf-2b25-77e1-9cee-4be2603b24a0`，唯一产品分支 `codex/pm07-c19-f01-collection-bundle`；Worker `WORKER-PM07-1474`/thread `01a0d3c6-b623-7a82-9a22-c19d66dfd2a2` 已 accepted、自然 final、归档并回收干净 detached 树。接口、Reference、精确证据与生命周期见[本片 task](workers/c19-f01-collection-bundle.md)；PR/Issue 最终状态见[tracking #7](https://github.com/wcyws/xui/issues/7)。
+- **仍未闭合**：完整 C19-F01 `PrepareDeployment`、PM10 资格/额度、Push、节点实际 Core/maps 配对与 Apply/失败恢复、限制重施加、运行回报和中心已应用确认。PM17 frozen/revision、PM06 builder、PM10 四字段投影是已交付 provider，不重复开发。节点其他 state、计数/raw baseline、配置/二进制以及必要失败恢复能力继续保留；已交付的运行状态迁移不能再列为待开发。
 
-本轮仅补本领域文档遗漏，实际全文范围、依据和跨域剩余见 [第二轮报告](DOCUMENT_REVIEW_1303.md)，总任务 [#1303](https://github.com/wcyws/xui/issues/1303)、[PR #1304](https://github.com/wcyws/xui/pull/1304)。不恢复已完成产品任务或旧 Worker。
+旧文档专项 [#1303](https://github.com/wcyws/xui/issues/1303) 的[第二轮报告](DOCUMENT_REVIEW_1303.md)仅作既有证据，本轮不恢复该任务或旧 Worker。
+
+## 本片下游交接
+
+caller 先用同一次 `CompileFrozen` 的整体经 `CreateRevision` 保存，再显式 `GetNodeQuota(ctx, revision.Frozen.Compiled.NodeID)`；成功后调用 `deployment.BuildCollectionBundle(revision, quota)`。返回 Bundle v2 的 manifest 使用该 revision ID/node/Core/version，两个组件分别是原 final Core JSON 与严格四字段 collection policy。缺 Node A 原样停止于 `GetNodeQuota` NotFound；本函数错 Node/mode/maps/Core JSON 返回 nil Bundle 并保 cause。下游只能把它当同次 Bundle 组装输入，不能据此宣称资格、额度、实际 Core/maps 配对、Push、Apply 或 applied 完成。
 
 ## 接口与任务证据
 
@@ -129,3 +135,4 @@
 
   - [bundle-single-config-1171](workers/bundle-single-config-1171.md)
   - [bundle-core-neutral-correction](workers/bundle-core-neutral-correction.md)
+  - [c19-f01-collection-bundle](workers/c19-f01-collection-bundle.md)
