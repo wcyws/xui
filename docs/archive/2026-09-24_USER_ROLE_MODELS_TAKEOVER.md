@@ -77,4 +77,23 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 已经重启了再试一次
 ```
 
-先fresh核原生列表与本机state，原失败请求仍未生成Reviewer。按用户本次明确授权，以同一#1403任务、同一XUI项目及Sol/max/worktree配置重试一次；新请求`client-new-thread:d2d81c4e-f804-4460-9dc5-3e7f3cd321d8`，host `remote-ssh-codex-managed:capi`。当前只得到请求接收回执，真实task/worktree及启动配置仍需核验；不把回执当成功、不再自动重试。
+先fresh核原生列表与本机state，原失败请求仍未生成Reviewer。按用户本次明确授权，以同一#1403任务、同一XUI项目及Sol/max/worktree配置重试一次；新请求`client-new-thread:d2d81c4e-f804-4460-9dc5-3e7f3cd321d8`，host `remote-ssh-codex-managed:capi`。当时只得到请求接收回执；用户随后确认相同报错，第二次创建也失败，没有真实Reviewer启动证据，不再自动重试。
+
+
+## CLI 0.156.1兼容性调查
+
+用户原文：
+
+```text
+依然是那个错误, 我建议你去搜索一下这是怎么回事, 我升级了codex CLI 版本到0.156.1, 是否是方式变了
+```
+
+用户确认重启后的第二请求仍报相同错误。官方发布记录与本机只读检查：
+
+- [0.156.1发布记录](https://github.com/openai/codex/releases/tag/rust-v0.156.1)仅列Sol/Luna模型目录和切换提示；[#47405改动](https://github.com/openai/codex/pull/47405/files)未修改app-server传输实现。
+- [0.156.0发布记录](https://github.com/openai/codex/releases/tag/rust-v0.156.0)包含daemon与worktree调整；[#46498](https://github.com/openai/codex/pull/46498)允许CLI工作树会话使用既有daemon，不能据此认定桌面创建故障的根因。
+- 实际`codex app-server --help`仍支持默认stdio、unix与ws监听、daemon和proxy；[官方app-server文档](https://developers.openai.com/codex/app-server)说明Unix控制套接字使用WebSocket。此前直接向proxy发送裸JSON的探测不适用于该传输，现有Desktop daemon/proxy启动形式没有被移除。
+- 重启后`codex app-server daemon version`返回`status=running, cliVersion=0.156.1, appServerVersion=0.156.1`；实际进程来自当前npm二进制，不是升级后旧daemon仍驻留。`managedCodexVersion=null`只说明该字段未返回版本，不推翻running与服务版本。
+- [公开报告#32524](https://github.com/openai/codex/issues/32524)在0.144.1时代已有同样报错，报告远端服务健康但Desktop错误主机路由/任务映射；是排查线索，未证明本环境同因。[#47495](https://github.com/openai/codex/issues/47495)的0.156.1未启动daemon案例不符合本机running证据，不照搬其启动操作。
+
+当前结论：不能归因为0.156.1取消旧启动方式，也未排除特定Desktop/CLI版本组合问题。缺Desktop About版本和失败时的Desktop连接日志，下一步核hostId/连接客户端是否与`remote-ssh-codex-managed:capi`一致，以及SSH proxy断开记录。已向用户索取Desktop版本；未降级、重启服务、改Git配置或再次创建任务。#1403/#1404仍保持未完成。
