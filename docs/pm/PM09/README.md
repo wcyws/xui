@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。当前正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034`，唯一任务 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427)；产品分支 `codex/pm09-c22-f04-store-traffic-1427` 已集成 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`。PM 已按完整合同、真实 F03/F11/F05/F07 和 pinned Xboard 源码冻结 Worker 的两产品文件与 task；尚未派遣/实现/验收，不能写成完整 F04 或生产 polling。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。当前正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034`，唯一任务 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427)；产品分支 `codex/pm09-c22-f04-store-traffic-1427` 已集成 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`。PM 按完整合同、真实 F03/F11/F05/F07 和 pinned Xboard 源码冻结两产品文件与 task，发布 `c05747489761bcac81fdaf0b21feffabbd2201c8`。唯一正式 Worker `WORKER-PM09-1427` / thread `01a0d29e-25a1-7401-b3df-6af3d1bafb67` 已在项目内 `/work/xui/.worktrees/pm09-c22-f04-worker-1427` detached/clean 从该提交启动，非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a`，创建响应与 live/list 实核 gpt-6-sol/high、danger-full-access/never。Worker 正在现场核验和实现，尚未交付或验收；本片不能写成完整 F04 或生产 polling。
 
 前次 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390) / [PR #1391](https://github.com/wcyws/xui/pull/1391) 已结束，包含 N02-F08 唯一必要的 data 版本补充，只新增 C22-F03 的2点。完整 response raw→同源五段 typed NodeObservation 已通过 [PM独立验收](https://github.com/wcyws/xui/pull/1391#issuecomment-5751158115)：3 parser + 4 handler顶层PASS、0 SKIP，0.450s/0.657s。Worker fixed `db00b718`，PM fixed `e31f08e8`，两处产品树一致；合并/精确回收终态见 #805/#1391。
 
