@@ -135,13 +135,13 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前任务：C23-F09 四字段 collection policy 投影
+## 当前交付：C23-F09 四字段 collection policy 投影
 
 [Function #1464](https://github.com/wcyws/xui/issues/1464) · [tracking #715](https://github.com/wcyws/xui/issues/715) · [Worker 冻结合同](workers/c23-f09-collection-policy-projection.md) · [Reviewer 修正](https://github.com/wcyws/xui/issues/1403#issuecomment-5815132957)。唯一分支 `codex/pm10-c23-f09-collection-policy`；PM10 独占集成、验收和合并。输入显式 NodeQuotaPolicy 与 caller 同次 `FrozenCompilation.Compiled`/已创建 revision 的 `Frozen.Compiled`，核 NodeID 相同；输出既有 TrafficPolicyDocument 的原 mode 与三组 final ID/CoreEmail/tag 映射，保留原序，使用现有严格 Validate/MarshalJSON。缺 A 由现有 GetNodeQuota 报 NotFound；缺/非法 mode、错 Node、非法映射零文档保 cause。Worker 仅可改 task 与 `internal/controller/traffic/collection_policy*.go` 定向文件，PM 同 PR 负责 README 与 C23-F09 精确 catalog 状态。
 
 本片只交可调用纯投影；不决定 quota bytes、B 资格或 0 额度，不重编译/读最新 view/反推 JSON，不组 Bundle、下发或确认实际 Core 匹配，不计完整 F09 的 2 points。PM07 C19-F01、PM08 Apply/配对与 PM01 周期采集仍需独立消费。本轮正式 Controller 贡献轮询已由 PM00 #1459 接通，本片不重复实现。
 
-冻结 task/README 从 `4523c7251fbb63200e3b4980b43a3331cb1e4759` 发布；唯一 [Draft PR #1467](https://github.com/wcyws/xui/pull/1467) 已建立。PM 分配唯一 Worker `WORKER-PM10-1464` / thread `01a0d3a5-6a82-7b20-aaf1-daf3f4302a72` 至 `/work/xui/.worktrees/pm10-c23-f09-worker-1464`，实际 detached 基线同 `4523c725`、非空 turn `01a0d3a5-caf7-7ed3-93a3-846f229fd06d` 已 inProgress/error=null，thread/start 与 live/read/list 均核 `gpt-6-sol/high`、`danger-full-access/never`、同 cwd/HEAD。Worker 自有环境与成果以其回执和 PM 后续验收为准；PM 独占其后续生命周期。
+冻结 task/README 从 `4523c7251fbb63200e3b4980b43a3331cb1e4759` 发布；唯一 [PR #1467](https://github.com/wcyws/xui/pull/1467) 集成本片。唯一 Worker `WORKER-PM10-1464` / thread `01a0d3a5-6a82-7b20-aaf1-daf3f4302a72` 从同版 detached 树启动，实际 `gpt-6-sol/high`、`danger-full-access/never`；原交付 `6b9fe0fa` 与连接级 SQLite `total_changes()` 测试修正 `b0c4a81a`、task 证据 `0f004d51` 均已集入，三产品文件及 task 的 blob 与 Worker 一致。其最新 turn `01a0d3ab-656c-77a0-bf1e-059a73c770ae` 自然 completed/error=null，交付树为干净 detached HEAD `0f004d51`。PM 在集成 head `6a1d3d86` 独立运行两主例及 14 子例，全部 PASS、0 SKIP；gofmt 与 diff 检查通过。固定 PR head、合并与资源终态见 [tracking #715](https://github.com/wcyws/xui/issues/715)。
 
 ## 当前能力与剩余目标
 
@@ -155,7 +155,7 @@
 - 中心身份与编译：PM04 已提供稳定 `XrayUserStatIdentity` 和绑定视图。PM06 以显式统计身份覆盖 Core email，返回同次 JSON、ClientIdentities、InboundBindings，CompiledNode 也携带 OutboundIdentities；PM17 持久预览已从同次事务冻结输入并消费 compiler。编译产物不等于节点已应用事实，不能重新推断 display email 或伪造运行映射。
 - 热移除：[N06-F06 #1205](workers/n06-f06-disable-vless-client-1203.md) 已消费真实 N04-F08。`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 顺序处理给定目标，首错保 cause/失败 tag 并停止，先前成功不回滚；空目标报错。官方固定 Xray 验证证明两个指定入站移除、控制用户及未请求入站不动。PM08 consumer 交接已同步，不重复恢复产品任务。
 
-PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 当前尚无真实完整状态来源，不能用最新 view 或空 provider 补齐。PM17 同次 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交付；本领域后继应直接消费其真实产物。
+PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 本片已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段；完整 F09 的资格来源仍缺，不能用最新 view 或空 provider 补齐。PM17 同次 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交付；后继应直接消费其真实产物。
 
 仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到节点策略应用的消费、Node A/最近下发 B 的资格评估与 N06-F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
@@ -228,7 +228,7 @@ PM 在固定 head `30e6e4df46d54c03aff5d1c6d148b37ef233b9d5` 独立审阅三产�
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-Zcode: none（C23-F05本片为主线必需账本provider，不可投递；fresh核#287无新accepted Reference manifest，#288无新增Dashboard/Nodes/Task独立corpus需求，#289无PM16资产brief，#292无formatter/version变化）。
+Zcode: none（C23-F09 本片是主线必需的同次 compiled maps provider，不可投递；2026-09-24 fresh 核四公开队列均空，Reserve #287 无新 accepted Reference manifest，#288 无本轮稳定 Dashboard/Nodes/Task DTO corpus 需求，#289 无 PM16 accepted 资产 brief，#292 无 PM15 accepted formatter/version 触发）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 
