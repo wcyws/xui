@@ -102,6 +102,8 @@
 
 ## 当前状态
 
+本轮 [#1433](https://github.com/wcyws/xui/issues/1433) 冻结 N01-F01 的生产 `snapshot` Agent入口最小子片，合同见 [任务](workers/n01-f01-production-snapshot-agent.md)；唯一产品分支 `codex/pm01-n01-f01-production-snapshot-agent` 从 `ad2b0ddf` 起，已在Worker启动前集成全局文档 #1434 merge `d1a5fbf8`。目标是已加载严格配置→同一已迁移Node DB/Meta `node.id`→真实五源/N10-F07/N02-F08→registry/UDS，由进程信号取消并释放资源。当前只冻结任务，产品实现与固定验收尚未发生；Worker启动回执和PR在取得后补记。本片不计完整N01-F01五点，不代表Bootstrap自动部署、周期采集、其他命令或Controller polling已接通。
+
 本次编译输入衔接仍缺 N00-F01 的 canonical Agent config writer：`internal/node/install/bootstrap.go` 的 InitNodeConfig 尚无 Core/API 输入，InitNode 尚未写 `/etc/xui/agent/config.json`。已有严格 Agent config reader 是消费者，不能冒充 writer。后继 PM01 应消费 PM03 传来的、与中心本次编译同源的显式 Core/API 地址，不猜默认端口；来源与责任见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
 
 已交付安装基础、state core/Meta、UDS listener/registry/version/panic、单连接 dispatch、持续 accept 的 ServeCommands、Agent 配置 reader/health 基础、config-only Agent unit 与双架构 versioned xnode/SHA256SUMS 构建。`xnode snapshot --json` 已接通下述 CLI 子片；源码仍无 `cmd/xnode-agent`、`RunAgent` 与 scheduler，ServeCommands/reader 没有生产 Agent caller。完整生命周期、配置重载/关闭、其他 CLI 转发及长任务日志仍待接通。N00-F02/F06 的 xnode 自身安装/升级与 Agent 重启目标仍保留，当前 binary leaf 只处理 xnode-agent。
@@ -143,6 +145,7 @@ Active Worker：无。唯一正式 Worker `01a0bf9c-74f7-7d91-846b-5965b97877ac`
   - [n00-f03-xray-service-1188](workers/n00-f03-xray-service-1188.md)
   - [n00-f03-agent-config-only-unit](workers/n00-f03-agent-config-only-unit.md)
   - [n01-f01-serve-agent-ipc](workers/n01-f01-serve-agent-ipc.md)
+  - [n01-f01-production-snapshot-agent](workers/n01-f01-production-snapshot-agent.md)
   - [n01-f01-snapshot-cli](workers/n01-f01-snapshot-cli.md)
   - [n03-f02-slot-migration-composition](workers/n03-f02-slot-migration-composition.md)
   - [n03-f02-traffic-migration-composition](workers/n03-f02-traffic-migration-composition.md)
