@@ -102,9 +102,11 @@
 
 ## 当前状态
 
+本轮 [#1433](https://github.com/wcyws/xui/issues/1433) / [PR #1435](https://github.com/wcyws/xui/pull/1435) 已交付 N01-F01 的生产 `snapshot` Agent入口最小子片，冻结合同和实证见 [任务](workers/n01-f01-production-snapshot-agent.md)。唯一产品分支 `codex/pm01-n01-f01-production-snapshot-agent` 从 `ad2b0ddf` 起，在 Worker 启动前集成全局文档 #1434 merge `d1a5fbf8`；Worker 最终 detached head `b45c5982` 已集成为 PM 代码 head `940dc332`。`main` 只从 canonical 配置路径严格加载一次，`RunAgent` 以同一已迁移 Node DB/Meta `node.id` 绑定真实五源→N10-F07→N02-F08→registry/UDS，并由进程信号取消、释放 listener/DB。PM 固定 head 的聚焦 Go 测试 3 PASS、0 SKIP，隔离真实 `xnode-agent`→`xnode snapshot --json` 进程链及失败/停止实证通过。本片不计完整 N01-F01 五点；配置、DB、PEM 与 socket 权限须外部预备，Bootstrap 自动部署、周期采集、其他命令和 Controller polling 均未接通。
+
 本次编译输入衔接仍缺 N00-F01 的 canonical Agent config writer：`internal/node/install/bootstrap.go` 的 InitNodeConfig 尚无 Core/API 输入，InitNode 尚未写 `/etc/xui/agent/config.json`。已有严格 Agent config reader 是消费者，不能冒充 writer。后继 PM01 应消费 PM03 传来的、与中心本次编译同源的显式 Core/API 地址，不猜默认端口；来源与责任见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
 
-已交付安装基础、state core/Meta、UDS listener/registry/version/panic、单连接 dispatch、持续 accept 的 ServeCommands、Agent 配置 reader/health 基础、config-only Agent unit 与双架构 versioned xnode/SHA256SUMS 构建。`xnode snapshot --json` 已接通下述 CLI 子片；源码仍无 `cmd/xnode-agent`、`RunAgent` 与 scheduler，ServeCommands/reader 没有生产 Agent caller。完整生命周期、配置重载/关闭、其他 CLI 转发及长任务日志仍待接通。N00-F02/F06 的 xnode 自身安装/升级与 Agent 重启目标仍保留，当前 binary leaf 只处理 xnode-agent。
+已交付安装基础、state core/Meta、UDS listener/registry/version/panic、单连接 dispatch、持续 accept 的 ServeCommands、Agent 配置 reader/health 基础、config-only Agent unit 与双架构 versioned xnode/SHA256SUMS 构建。`xnode snapshot --json` 已接通下述 CLI 子片；新增 `cmd/xnode-agent/main.go` 和 `RunAgent` 为 `snapshot` 提供生产 Agent caller。scheduler、完整生命周期、配置重载、其他 CLI 转发及长任务日志仍待接通。N00-F02/F06 的 xnode 自身安装/升级与 Agent 重启目标仍保留，当前 binary leaf 只处理 xnode-agent。
 
 N00-F03 指定 Xray binary/config 服务绑定见 [PR #1194](https://github.com/wcyws/xui/pull/1194)、[#1188](https://github.com/wcyws/xui/issues/1188)。`install.NewUnitInstaller().BindXrayService(binary, configPath)` 默认写 `/etc/systemd/system/xray.service`，reload 后核对加载来源；仅绑定不启停。PM08 [PR #1190](https://github.com/wcyws/xui/pull/1190) 已合并为 `399c001d1cacc83930c39baa39ba37945d7bad5f`：生产 `NewRuntimeStatusProvider` 注入 installer，`StartConfiguredCore` 实际消费绑定，再 start 并核对进程。该接通不表示完整 Apply、业务 ready、PM10 限制或运行 revision 写入已完成。
 
@@ -114,9 +116,9 @@ N00-F03 指定 Xray binary/config 服务绑定见 [PR #1194](https://github.com/
 
 PM 在集成固定 `b4cd491e84e8be6a5556a5a2201d6eea616b09ec` 独立运行 `go test -mod=readonly -count=1 -timeout=90s -v ./cmd/xnode`：16项顶层 PASS、0 SKIP、3.581s，Go1.25.0。真实 Unix→ServeCommands/registry→F08/F07、同库 migration/Meta node.id、running/CounterRepo、本地 PEM 安装→reader→collector 及缺 PEM 的独立成功段保留通过；精确大整数原字节和静态 binary/chroot 中固定配置、错误退出也通过。测试装配不是生产 RunAgent，没有创建宿主配置或替代 daemon。PM10/PM12 DTO、旧/解绑累计及逐行时间、LastResult.Time、五源非原子边界保持；无本片未完成债。
 
-Active Worker：无。唯一正式 Worker `01a0bf9c-74f7-7d91-846b-5965b97877ac` 在 assigned `/home/capi/.codex/worktrees/649a/xui` 以 actual Luna/max、danger-full-access/never、自有 capi 环境及 sudo 交付 `7543bea702596d8ed1dd4afb49d9950bb3a59f8e`；latest turn `01a0bf9c-774a-7060-b6d1-3afbfe4c6173` 自然 completed/error=null 后已原生归档回核。唯一产品分支 `codex/pm01-n01-f01-snapshot-cli` 的合并及干净资源回收回执由 PM 留在 #21；不恢复旧 Role。
+本轮正式 Worker `WORKER-PM01-1433` / thread `01a0d2c2-de83-78d2-9e7e-f2856fcbed34` 在 assigned detached `/work/xui/.worktrees/worker-pm01-1433-snapshot-agent` 以 actual Sol/high、danger-full-access/never、自有 capi 环境及 sudo 交付初版 `534c7563` 和一行测试返修 `b45c5982`；最终 turn `01a0d2cb-3aa1-7a20-abfd-59060f15ac1d` 自然 completed/error=null、工作树干净，PM 已按最终 head 验收并在 role-mailbox 接受交付。原 thread 的归档与独立树回收在产品 PR 合并后核对，并由 #21 保存最终回执。先前 CLI 子片 Worker `01a0bf9c-74f7-7d91-846b-5965b97877ac` 的归档和唯一旧产品分支 `codex/pm01-n01-f01-snapshot-cli` 收口证据仍见 #21；不恢复旧 Role。
 
-本片 integrating PM `01a0bf99-78de-77b1-9eb5-2d31bf8bab2f`，assigned `/home/capi/.codex/worktrees/87d9/xui`，actual Astra/medium、danger-full-access/never，capi 自有环境及 sudo 已核；fetch 基线 `bf1ca3e0a2f2476730d646ee1934722df8429b4e`。领域 ownership 属于 PM01，Role/PR/分支状态以 live tracking 为准。历史文档清理 [#1311](https://github.com/wcyws/xui/issues/1311)/[#1312](https://github.com/wcyws/xui/pull/1312) 已交付，完整阅读、修订与仍有效证据见 [复查记录](DOC_REVIEW_1311.md)，不作为当前派遣。
+本轮 integrating PM `PM01-1433` / thread `01a0d2be-2ea6-7430-8b34-41cef544c75a`，assigned `/work/xui/.worktrees/pm01-1433-snapshot-agent`，actual Sol/max、danger-full-access/never，capi 自有环境及 sudo 已核；领域 ownership 属于 PM01，Role/PR/分支状态以 live tracking 为准。先前 CLI 子片 integrating PM `01a0bf99-78de-77b1-9eb5-2d31bf8bab2f` 已随该片收口；历史文档清理 [#1311](https://github.com/wcyws/xui/issues/1311)/[#1312](https://github.com/wcyws/xui/pull/1312) 的原证据见 [复查记录](DOC_REVIEW_1311.md)，不作为当前派遣。
 
 ## 接口与任务证据
 
@@ -143,6 +145,7 @@ Active Worker：无。唯一正式 Worker `01a0bf9c-74f7-7d91-846b-5965b97877ac`
   - [n00-f03-xray-service-1188](workers/n00-f03-xray-service-1188.md)
   - [n00-f03-agent-config-only-unit](workers/n00-f03-agent-config-only-unit.md)
   - [n01-f01-serve-agent-ipc](workers/n01-f01-serve-agent-ipc.md)
+  - [n01-f01-production-snapshot-agent](workers/n01-f01-production-snapshot-agent.md)
   - [n01-f01-snapshot-cli](workers/n01-f01-snapshot-cli.md)
   - [n03-f02-slot-migration-composition](workers/n03-f02-slot-migration-composition.md)
   - [n03-f02-traffic-migration-composition](workers/n03-f02-traffic-migration-composition.md)

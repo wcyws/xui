@@ -6588,19 +6588,19 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## N01-F01 — `RunAgent(ctx, cfg)`
+## N01-F01 — `RunAgent(ctx context.Context, cfg AgentConfig) error`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 打开 DB、启动 UDS、启动周期任务。 |
-| Input | NodeConfig |
+| Responsibility | 打开 Node DB、启动 UDS；#1433 子片装配生产 `snapshot`，完整目标仍包括启动周期任务。 |
+| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 |
 | Output | error |
 | Caller / actor | systemd xnode-agent service |
-| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 加载配置、注册实际handler、接受连接并启动scheduler；CLI转发NDJSON。 |
+| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07 |
+| State / side effect | #1433 子片在同一已迁移 Node DB 读取 Meta `node.id`，绑定真实 system/xray/running_config/traffic/certificates 五源至 N10-F07，构造 N02-F08 并注册唯一 `snapshot` handler；ServeCommands 承载 UDS，进程 context 取消时关闭 listener 与 DB。缺失/空身份失败启动，不生成身份、不重置 Core 计数；DB/PEM/配置由外部预备。其余命令、scheduler、Bootstrap writer 与部署仍待后续。 |
+| Result / debug | `snapshot` 保留 `command.xui/v1` 请求关联及 `snapshot.xui/v1` 五段原值/耗时/分段错误；`ok=true` 仅表示 JSON 输出。CLI 已原样转发 NDJSON；完整 Agent 生命周期和周期任务仍未闭合。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -6805,9 +6805,9 @@
 | Responsibility | Build snapshot JSON. |
 | Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；request 版本/公共信封/分帧由 N02-F03/F04负责，data 版本由本 handler 提供。 |
 | Output | data.schema_version=snapshot.xui/v1 和五段 system/xray/running_config/traffic/certificates JSON；各段 value 保留原DTO、duration_ns 为 int64 纳秒、error 为 null 或原 Err.Error() 文本；返回 []byte,error 适配 command.Handler。 |
-| Caller / actor | N02-F03 |
+| Caller / actor | N02-F03;N01-F01 |
 | Calls | N10-F07 |
-| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；多源及DB/文件观察非原子。 |
+| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；N01-F01 负责生产构造、registry 注册及 DB/provider 生命周期；多源及DB/文件观察非原子。 |
 | Result / debug | CMD_SNAPSHOT；段失败保留value与可读cause且handler返回nil error，command ok仅表示JSON输出成功；F01/F02内部Unavailable保留，nil外error不代表ready；请求解码/编码失败才返回handler error。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -7095,9 +7095,9 @@
 | Responsibility | 读取节点元数据。 |
 | Input | key |
 | Output | value |
-| Caller / actor | N00-F01;N08-F02;N09-F05;N09-F07 |
+| Caller / actor | N00-F01;N01-F01;N08-F02;N09-F05;N09-F07 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | N01-F01 从同一已迁移 Node DB 只读 `NodeIDMetaKey`；缺失或空值由启动 caller 判错，不生成身份。其他调用仍沿原 Meta repository 合同。 |
 | Result / debug | NODE_META_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -8328,9 +8328,9 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 返回结构化NodeSnapshot，IPC负责编码，CLI负责stdout。 |
 | Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理 |
 | Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型 |
-| Caller / actor | N02-F08 |
+| Caller / actor | N02-F08;N01-F01 |
 | Calls | N10-F06 |
-| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。生产装配、IPC/SSH/CLI/polling独立。 |
+| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。N01-F01 已绑定生产五源与 snapshot IPC；SSH/polling、其他 Agent 命令及完整调度独立。 |
 | Result / debug | F06五段 Value/Duration/Err 原样返回：F01/F02内部Unavailable保留且nil外层Err不代表ready；F03-F05原DTO和exact error/cause同时保留，失败不短路独立成功、不伪装空成功。仅结构化Go返回，无JSON/error codec或stdout，IPC编码另片。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
