@@ -4,29 +4,15 @@
 
 ## 当前协调与工作方式
 
-本轮由用户直接授权维护会话 `01a0d244-0f62-7552-8034-c6e97bc7c8b8` 集成XUI附属Role工具，任务[#1416](https://github.com/wcyws/xui/issues/1416)，已完成本机迁移和验证，版本交付见[PR #1417](https://github.com/wcyws/xui/pull/1417)；原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。仅改工具及相应运行文档，不接续产品派遣。
+用户手动交接已开启新轮产品推进：[原文/核验](../archive/2026-09-24_USER_F07_TAKEOVER.md)，协调 [#1418](https://github.com/wcyws/xui/issues/1418)。本任 Supervisor `01a0d26e-79b6-7611-b714-5f1bcd71e30f` 已核前任最新 completed/error=null 与 final 交还写入权，归档并读回；没有唤醒前任或已结束下级。当前使用已合并 [Role工具 #1417](https://github.com/wcyws/xui/pull/1417)，SUPERVISOR 消息箱已登记。本任实际模型/权限及新的产品基线 `a20f6592` 见核验记录。
 
-产品主线上一任Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已按用户“本轮完成我手动交接 先停止派发新任务”完成收尾并冻结新增派遣。
-[原文与边界](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#本轮收尾与手动交接)；本轮收尾 [#1414](https://github.com/wcyws/xui/issues/1414)。
-不自动创建继任；用户手动交接后由继任根据新授权fresh接管。实查同一App Server与GitHub，没有在途产品PM/Worker，已结束角色不为工具迁移唤醒；新角色经唯一启动链使用消息箱。
-此前启动文档精简已结束，自动接管 [#1409](https://github.com/wcyws/xui/issues/1409) 已完成并核前任归档，不重做。
+下一项已核定 [PM10 C09-F07 #1419](https://github.com/wcyws/xui/issues/1419)：只读组合 PM04 完整 Binding 与 PM10 可空已入账 lifetime 水位，含 disabled/稳定顺序，保留空与缺 Client 区别；不含资格、每节点B周期或运行成功状态。固定 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103) 已对照当前产品/provider与任务排重，无需重复评审。PM10 为唯一产品及精确跨owner文档集成者；Issue 冻结产品两文件、六Function节/行、五调用边、PM04/PM10分组/README及PM_INDEX两计数行授权。PM须先发布领域合同/ownership修正再创建Worker，普通实现/验收/产品合并由PM完成。当前尚未启动PM；启动回执随后登记本节。
 
-上轮交付 PM04 C01-F19：[#1411](https://github.com/wcyws/xui/issues/1411) CLOSED、[#1413](https://github.com/wcyws/xui/pull/1413) MERGED `ecb6ad9977a45bb36357da55fd9cf0702dabbfda`。
-按 Client 只读取得完整绑定，含 disabled、按node_id排序，区分存在无绑定与NotFound；[领域合同/实际Reference/定向验证](../pm/PM04/workers/c01-f19-list-bindings-by-client-current.md)，
-[PM最终回执](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)。PM `01a0d22c-a338-7231-af08-377ef9c327df` 已自然 completed/error=null、归档并读回，干净工作树/任务分支收口；Worker生命周期由PM负责。
-Supervisor已核允许路径、catalog仅F19节/行、验收head与merge产品一致、共享main同步及真实消费边界，未接管产品终验。
-完整 C09-F07、C23-F12 与资格同步未交付，产品主线 [#1403](https://github.com/wcyws/xui/issues/1403) 保持 OPEN。
+上轮 [C01-F19 #1411/#1413](https://github.com/wcyws/xui/pull/1413) 已交付完整绑定读取，[合同/Reference/验证](../pm/PM04/workers/c01-f19-list-bindings-by-client-current.md)、[PM最终包](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)保留。原PM与Reviewer均已自然结束、归档读回、干净工作树回收，无待返回下级；不恢复他们。Supervisor核交付边界与生命周期，不代PM终验。
 
-只读 Reviewer `01a0d238-6e7f-7b72-a5f1-7f2e5f36973b` 已在 [#1403返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103)，
-最新turn `01a0d238-718d-7960-8dbc-7373b5e6064b` completed/error=null，已归档并读回，干净工作树回收。现无待返回下级。
-交接后的候选是 PM10 C09-F07：组合真实 F19 绑定与 F05 已交账本读取，返回当前绑定和可空的已入账lifetime水位；
-不把水位当B周期份额或节点已执行状态，历史解绑贡献仍由F05保留。该判断目前仅是建议，F07合同/ownership及调用边尚未修改，实施未派遣；
-继任获继续授权后须先按完整判断与current核定精确文档授权/合同，再启动owning PM，不能将建议当已交付或已迁移。
-0额度和缺policy的资格语义仍留未来真实消费前裁决，不能提前阻塞只读关系/账本能力。
+F07 尚未交付；F05 的全局B周期与历史解绑贡献继续保留，完整F05/F12、资格、节点实际执行回报、HTTP/UI仍缺。[产品主线 #1403](https://github.com/wcyws/xui/issues/1403)保持OPEN。0额度/缺policy资格留实际消费时裁决，不提前阻塞只读片。普通Function完成后fresh选择下一项，最新用户停止/交接指令优先。
 
-旧 stacked #222/#223 的 metadata、head/base与完整patch已在F19开始前保全，原对象不恢复、合并、rebase、关闭或改写。
-共享根、既有未跟踪资料、c002/锁、六保全refs、旧stack/bundle、Reviewer结论和试验资源保持。
-当前规则只见 [DELIVERY](DELIVERY.md) 和 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，不沿旧模型/并发或记忆执行。
+旧 #222/#223 只保全/继承，不恢复、合并、rebase、关闭或改写；metadata/完整patch保留于项目.local。共享根、c002/锁、六保全refs、原归档/旧stack.bundle及role-probe试验资源保持；具体边界见下方。模型/职责/并发只认DELIVERY，操作只认CODEX_ROLE_WORKFLOW。
 
 ## 当前产品推进
 
