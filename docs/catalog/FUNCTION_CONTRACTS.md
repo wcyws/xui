@@ -429,14 +429,14 @@
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | repository / 2 |
-| Responsibility | 查询客户端节点绑定。 |
+| Responsibility | 查询已存在全局 Client 的完整节点绑定；不做资格过滤。 |
 | Input | client_id |
-| Output | []NodeClientBinding |
+| Output | []NodeClientBinding；node_id ASC，含 disabled；存在 Client 无绑定为非 nil 空 slice，失败 nil |
 | Caller / actor | C09-F03;C09-F07 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | BINDING_REPO_LIST_CLIENT |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯读当前生产 clients/node_client_bindings；不经 TxRunner、不增事务变体/migration，不读额度/policy/Draft。C09-F03/C09-F07 为计划 caller，尚未接入；不计完整 C09-F07/C23-F12。 |
+| Result / debug | BINDING_REPO_LIST_CLIENT；缺 Client 为 NotFound 且保留 sql.ErrNoRows cause；repository 查询/解码失败保留原 cause，无 partial |
+| Minimal verification | 真实 Controller migrations + SQLite：完整字段/disabled/node_id 顺序/跨 Client 隔离、空/缺失、重开及只读；repository 定向测试。 |
 
 
 ## C01-F20 — `ClientRepo.DeleteBinding(ctx, nodeID, clientID)`

@@ -101,7 +101,7 @@
 
 ## 当前状态
 
-[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期；本轮仅做 [文档清理 #1298](https://github.com/wcyws/xui/issues/1298)，没有 Active Worker 或新产品任务。已实现能力与证据如下，不能按旧起步顺序重复派遣。
+[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。当前唯一产品任务是 [#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md)：按全局 Client 只读枚举完整节点绑定，含 disabled，按 node_id 排序；计划调用方 C09-F03/C09-F07 尚未接入。PM assigned `/work/xui/.worktrees/pm04-c01-f19-1411`，唯一分支 `codex/pm04-c01-f19-list-bindings-1411`，基线 `2b08d816bcaca90ba1caa2e50f3836863f007b27`；正式 Worker 启动回执见任务文件。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |
 |---|---|---|
@@ -114,7 +114,7 @@
 | C09-F08 | [ListNodeClients 身份视图](workers/C09-F08.md) | [#846](https://github.com/wcyws/xui/pull/846) |
 | C02-F26 / C02-F27 | [POST client](workers/C02-F26.md) / [GET client](workers/C02-F27.md)，均含真实装配 | [#1059](https://github.com/wcyws/xui/pull/1059) / [#1055](https://github.com/wcyws/xui/pull/1055) |
 
-本表之外的 Client 更新/删除/列表、绑定 Get/ListByClient/Delete、绑定编辑服务与其余 REST adapters 未由当前 main 实现。旧 Zcode PR 不等于 main 交付，本次不处置它们。
+本表之外的 Client 更新/删除/列表、绑定 Get/ListByClient/Delete、绑定编辑服务与其余 REST adapters 未由当前 main 实现；F19 是在途任务，验收合并前不列已交付。旧 Zcode PR 不等于 main 交付，本次不处置它们。
 
 ## PM17 生产消费
 
@@ -141,4 +141,4 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 - [PM06 C17-F02](../PM06/workers/c17-f02-stable-identities.md) 的投影 helper 保留为最初验证示例；真实生产 consumer 现为上述 PM17 PreviewService。
 - Catalog 调用关系由本轮 [#1297](https://github.com/wcyws/xui/issues/1297) 统一修正：删除 bodyless GET 的 C02-F27→C02-F02 错误边并同步反向 caller；Reviewer 对照 PRODUCT 身份合同及 CreateClient 源码确认删除旧 C20-F03→C09-F01 依赖，同步 CSV 与完整合同。保留 C20-F03 Function、点数及 C20-F01→C20-F03 规划关系，不补造未来 provider。
 
-2026-09-14 本领域整理全文覆盖 README 与上表全部 10 份 task，按相关性分批阅读并对照实际 provider/consumer 和合并 metadata；跨 PM 文档仅定向扫描，不算全文审查。删除旧 Session/启动/派遣指令、重复阶段日志和错误待实现状态，保留有效合同、Reference pin、固定提交与独有验证（包括当时 full-suite 环境限制）。本轮只检查文档链接、diff 和允许路径，不重跑产品测试。
+2026-09-14 的 #1298 文档整理覆盖当时 README 与上表 10 份 task，按相关性分批阅读并对照实际 provider/consumer 和合并 metadata；跨 PM 文档仅定向扫描。删除旧 Session/启动/派遣指令、重复阶段日志和错误待实现状态，保留有效合同、Reference pin、固定提交与独有验证（包括当时 full-suite 环境限制）。当轮只检查文档链接、diff 和允许路径，未重跑产品测试。

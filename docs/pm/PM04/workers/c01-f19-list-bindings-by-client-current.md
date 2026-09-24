@@ -1,24 +1,34 @@
 # C01-F19 当前主线按 Client 读取绑定
 
 - Owner：PM04；任务 [#1411](https://github.com/wcyws/xui/issues/1411)，tracking [#830](https://github.com/wcyws/xui/issues/830)，Supervisor 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。
-- 创建者分配基线：`2b08d816bcaca90ba1caa2e50f3836863f007b27`；唯一实现分支 `codex/pm04-c01-f19-list-bindings-1411`。
-- 本文件是 PM 的冻结入口；PM 先按 README 唯一启动链和 Issue 读取完整适用合同、真实 provider/Reference，补齐 Worker 输入后再创建 Worker。
+- 创建者分配基线：`2b08d816bcaca90ba1caa2e50f3836863f007b27`；PM assigned cwd `/work/xui/.worktrees/pm04-c01-f19-1411`，唯一实现分支 `codex/pm04-c01-f19-list-bindings-1411`。已集成 Supervisor 文档 `docs/core/STATUS.md@0720d2e0` / main merge `6d359085`，集成提交 `1696b74993d8e9ab02841ef756716888d4e42ccb`。
+- 本文件是冻结的 Worker route。启动仍从 `docs/README.md` 唯一链进入，读取 `USER_REQUIREMENTS`、`DELIVERY`、本任务、相关 PRODUCT/ARCHITECTURE、catalog 完整 C01-F19 及直接 provider/caller；普通实现按 `REFERENCES` 和实际源码。Worker 不读、管理或等待 Zcode。
 
-## 交付范围
+## 冻结合同与交付范围
 
-完整 repository Function `ListBindingsByClient(ctx, clientID) ([]NodeClientBinding, error)`：返回该 Client 完整绑定，含 disabled，按 node_id 排序；存在 Client 无绑定给非 nil 空集，缺 Client 给 NotFound。只读，复用当前类型/decoder与同类错误日志约定，保留 cause，不做额度/资格过滤。
-生产 provider 为 2003/2004 的 clients/node_client_bindings。C09-F03/C09-F07 是计划调用方；本片不计完整 C09-F07 或 C23-F12 消费完成。
+完整 repository Function `(*storeclients.Repository).ListBindingsByClient(ctx context.Context, clientID string) ([]clients.NodeClientBinding, error)`。用 `clients` 表先确认 Client 存在，再从 `node_client_bindings` 按 `client_id` 读全部字段 `node_id/client_id/inbound_ids/enabled/created_at/updated_at`，按 `node_id ASC` 返回，包含 disabled。存在 Client 无绑定返回非 nil 空 slice；缺 Client 返回 `CodeNotFound`，错误链保留 `sql.ErrNoRows`。所有失败返回 nil slice，不返回 partial；只读，不经 `TxRunner`，不做额度/资格过滤。
+
+生产 provider：Controller migrations `2003/2004` 的 `clients`、`node_client_bindings`；当前 `internal/controller/clients/types.go` 的 `NodeClientBinding`；`store/clients/binding.go` 的 `selectBindingClientSQL` 与 `decodeBinding`；`store/clients/list.go` 的 F18 同类读取。复用 F18 的 context/实体/不可用/查询/扫描/迭代/解码错误分类与只记录 opaque ID 的日志约定；本 Function 使用 catalog 事件 `BINDING_REPO_LIST_CLIENT`、自身 op/code、`client_id` 上下文，原 cause 可由 `errors.Is/As` 取得。不要新建事务变体、迁移或另一套 decoder。
+
+直接计划 caller 为 C09-F03/C09-F07；`C23-F12` 只经计划 C09-F07 间接依赖。本片不接入这些 caller，也不计 C09-F07/C23-F12/资格同步完成。0 额度和缺 policy 的业务语义留给未来真实资格消费。
 
 产品允许路径：`internal/controller/store/clients/list.go`、`internal/controller/store/clients/list_test.go`。
 PM 文档允许本文件和 `docs/pm/PM04/README.md`；catalog 仅 `FUNCTION_CONTRACTS.md` 的 C01-F19 章节及 `active_function_ownership.csv` 的 function_id=C01-F19 行。Worker 文档只限本文件；其余路径只读。
 不加迁移、事务变体、policy/额度/Draft行为或未授权业务删除。最小真实 SQLite/Controller migrations 验证覆盖完整字段、disabled、排序、隔离、空/缺失、重开和只读；PM 验收 exact head并完成唯一产品 PR/Issue/Worker生命周期。
 
+Worker 的最小证明：复用 `openClientDB`、`seedBindingClient`、`seedBindingNode` 与真实 `UpsertBinding`；多节点、另一 Client 及 disabled 样本在关闭重开后断言完整 typed 字段与 `node_id ASC`，读后绑定数据不变；验证存在无绑定为非 nil 空集、缺 Client 的 NotFound/原 cause、未迁移 DB 的原 cause 与失败无 partial。定向运行 `go test -count=1 ./internal/controller/store/clients`、`git diff --check`，只在具体风险仍在时追加测试。Worker 提交允许路径内代码与任务证据，以 detached commit 交 PM 集成，不另建产品 PR/分支。
+
+## Reference 与实现取舍
+
+- `remnawave/panel@79a7542f5929734a67b8bfb5c381261aff0d9584` 的 `docs/learn-en/users.md`、`docs/learn-en/nodes.md` 展示中心用户、节点和入站管理；该仓库当前是文档站。为核实际源码，另读同组织 `remnawave/backend@b22970cc88481a7e278b5767721672a18f8b2ada` 的 `prisma/schema.prisma`、`src/modules/users/repositories/users.repository.ts:getUserAccessibleNodes`、`src/modules/users/users.service.ts:getUserAccessibleNodes`：服务先确认用户存在，关联查询按节点顺序返回。采用“身份存在性与关联集合区分”；拒绝其 squad/active profile/可达性过滤、PostgreSQL/队列/节点通信，因为 F19 必须保留 disabled 且只读当前 SQLite binding 表。
+- `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/database/model/model.go:ClientRecord/ClientInbound`、`internal/web/service/client_portable.go:ExportAll`、`internal/web/service/client_link.go:ListForInbound` 与 `internal/web/service/xray.go:GetXrayConfig`：中央 Client 与关联行分离，关联枚举显式排序；配置投影才按启用/限额筛选。采用“完整关联按明确 key 排序，过滤留到后续消费”；拒绝 GORM/面板字段、显示 email 身份、额度和配置投影逻辑。未复制 Reference 代码；实际 SQL、类型和错误语义以 XUI 当前 schema/F18 为准。
+
 ## 继承与保全
 
 [固定 Reviewer 结论](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707) 已指向本片，无需重做判断。
-旧 [#222](https://github.com/wcyws/xui/issues/222)/[#223](https://github.com/wcyws/xui/pull/223) 只保全：head `3ecbebe4981c7ca5d815536d05439fc7daedb6b4`，base `2d1a0007d5f33b7cb77ad48bec9be20aeae5ee5a`（旧 F18 分支）。创建本新片前已保存原 metadata/完整 patch，patch SHA256 `ac665e0cd95116d7991e4edd7efadd05c69061358bd145ebbf12c5eca9010ac7`；原 refs/PR不改写、不恢复、不合并、不rebase或关闭。
-继承按 Client 枚举绑定的意图；实现以当前类型/schema为准，不移植旧 opaque repository。0额度及缺policy资格语义仍留未来裁决，不阻塞本片。
+旧 [#222](https://github.com/wcyws/xui/issues/222)/[#223](https://github.com/wcyws/xui/pull/223) 只保全：head `3ecbebe4981c7ca5d815536d05439fc7daedb6b4`，base `2d1a0007d5f33b7cb77ad48bec9be20aeae5ee5a`（旧 F18 分支）。新片创建前已保存 `/work/xui/.local/supervisor-f19-20260924/old-222.json`、`old-223.json`、`old-223.patch`；本次只读核其 metadata 仍为上述 head/base、open/unmerged，完整 patch SHA256 `ac665e0cd95116d7991e4edd7efadd05c69061358bd145ebbf12c5eca9010ac7`。继承“按 Client 枚举绑定”的意图与引用证据；原 refs/PR 不改写、不恢复、不合并、不 rebase 或关闭。
+实现以当前类型/schema为准，不移植旧 opaque repository。
 
-## PM 待补证据
+## Worker/PM 回执与收口
 
-实际 Reference commit/源码/采用与拒绝理由、Worker冻结合同及启动回执、最小验证、产品exact head/PR、领域收口和Zcode Reserve判断由PM在本任务中补齐；不把此准备文档写成已交付。
+Worker cwd、detached HEAD、threadId/turnId、实际 model/effort/权限与列表可见回执，文档版本 fetch/read/集成回执，代码提交及定向验证由 PM 在启动与返回时补录。Worker 只改本文件的自身证据；跨路径缺口给 PM 精确交接。产品 exact head/唯一 PR/Issue、领域收口、Worker 归档与 Zcode Reserve 判断在 PM 验收后记录；冻结合同不冒充已交付。
