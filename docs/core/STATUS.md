@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-本轮由用户直接授权维护会话 `01a0d244-0f62-7552-8034-c6e97bc7c8b8` 集成XUI附属Role工具，任务[#1416](https://github.com/wcyws/xui/issues/1416)，已完成本机迁移和验证，版本交付见该Issue；原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。仅改工具及相应运行文档，不接续产品派遣。
+本轮由用户直接授权维护会话 `01a0d244-0f62-7552-8034-c6e97bc7c8b8` 集成XUI附属Role工具，任务[#1416](https://github.com/wcyws/xui/issues/1416)，已完成本机迁移和验证，版本交付见[PR #1417](https://github.com/wcyws/xui/pull/1417)；原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。仅改工具及相应运行文档，不接续产品派遣。
 
 产品主线上一任Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已按用户“本轮完成我手动交接 先停止派发新任务”完成收尾并冻结新增派遣。
 [原文与边界](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#本轮收尾与手动交接)；本轮收尾 [#1414](https://github.com/wcyws/xui/issues/1414)。

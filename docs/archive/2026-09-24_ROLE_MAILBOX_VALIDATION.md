@@ -60,3 +60,5 @@
 本机完整结果在 `.local/role-mailbox/integration-20260924/results.json`，独立测试DB在同目录；正式 `state.sqlite3` 已初始化且没有伪造/导入历史Role。产品STATUS其余章节逐字不变，产品代码/catalog/原工作树和认证未改。
 
 本轮16份变更/新增Markdown的291个本地链接/锚点检查通过，用户两次原文与本任务实际输入逐字一致。无在途Role需要取得新版本；原导航skill与既有Worker入口继续经唯一启动链消费DELIVERY，无需复制规则。
+
+原文专题保留输入自带的CRLF和末尾空格，单独与本任务输入逐字核对；其余变更通过 `git diff --check`。这是用户原始文本的保全，不将格式提示当作删改原文的理由。发布版本见 [PR #1417](https://github.com/wcyws/xui/pull/1417)。

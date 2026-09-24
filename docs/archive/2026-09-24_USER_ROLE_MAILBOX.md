@@ -193,3 +193,7 @@
 
 [#1416](https://github.com/wcyws/xui/issues/1416)仅将已验证工具及全局操作链纳入XUI，不恢复产品派遣；所有Role经唯一入口采用，已结束角色不为迁移唤醒。
 调查与验证按archive唯一索引定位，不另建项目合同或第二份规则。
+
+## 交付入口
+
+工具与运行框架由 [PR #1417](https://github.com/wcyws/xui/pull/1417) 交付；当前使用入口为 CODEX_ROLE_WORKFLOW。本次未接管产品主线、唤醒旧Role或修改认证。
