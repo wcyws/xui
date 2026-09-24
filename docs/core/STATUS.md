@@ -8,7 +8,11 @@
 
 PM09 [C22-F04 成功traffic入账子片 #1427/#1429](https://github.com/wcyws/xui/pull/1429) 已合并 `4783da2a6190ad3ff642426c90bdd859c0496f21`，#1427 CLOSED；完整合同、PM独立验证和七文件授权见[task](../pm/PM09/workers/c22-f04-store-traffic-observation.md)及下方交付。PM `01a0d299-3eb9-7d82-8b2d-c887ef598034` / `PM09-1427` 已accepted，最新turn `01a0d299-448a-70d1-9b13-9b12103794d4` completed/error=null且final返回；归档列表读回、干净PM树回收、任务本地/远端分支删除均已核。Worker由PM完成验收/自然终态/归档读回/干净树回收，[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5811187434)。不恢复任何已结束Role。
 
-只读 Reviewer `REVIEWER-1403-POSTF04` / thread `01a0d2aa-e831-7272-a333-bcc31a1e91a2` 已在项目detached只读树、产品基线4783da2a启动；实际非空turn `01a0d2aa-edbc-7c70-ad0b-6a51322ad5df`、gpt-6-sol/max、danger-full-access/never及列表可见已核。仅判断F04交付后生产采集、可信readiness/applied、入账/资格链的真实下一依赖，向#1403给一个owner/任务/最小合同/精确文档范围；不重验F04/F19/F07、不运行产品测试或实现。当前没有其他活动产品PM/Worker，没有新增后继产品派遣；等待这项跨域判断后继续自然选题。
+[只读Reviewer固定结论](https://github.com/wcyws/xui/issues/1403#issuecomment-5811383173)已接受，唯一下一候选为 PM01 / N01-F01 生产 `snapshot` Agent入口最小子片：从canonical `/etc/xui/agent/config.json`加载既有严格配置，同一Node DB迁移/持久node.id及真实五源→N10-F07→N02-F08，注册snapshot并用既有UDS服务随context停止释放资源。配置/DB/身份/注册/监听错误保cause；分段错误保留其他成功观察。不新增wire/策略/第二账本，不计完整N01-F01的5点，不包含周期任务、其他命令、Bootstrap/config writer/自动部署、productionpoll或完整F04/F12。当前无业务裁决阻塞；完整候选、实际前置及必要文档范围以固定判断为准，尚未派遣或修改canonical。继任先fresh核PM01 current/tracking、Issue/PR及完整合同，再核定精确代码/caller边/catalog和PM09直接消费文档授权，由PM01冻结任务、独占Worker和产品验收合并。
+
+Reviewer `REVIEWER-1403-POSTF04` / thread `01a0d2aa-e831-7272-a333-bcc31a1e91a2`、turn `01a0d2aa-edbc-7c70-ad0b-6a51322ad5df`已自然completed/error=null且final返回，accepted、归档列表读回和干净只读树回收完成。[验收与一处Xboard源码URL补正](https://github.com/wcyws/xui/issues/1430#issuecomment-5811404141)，原文副本`.local/supervisor-f04-20260924/reviewer-next-conclusion.md`；不恢复原Reviewer或重做F04/F19/F07评审。现在没有活动产品PM/Worker或待返回Reviewer。
+
+本任因长上下文已冻结新增产品派遣，所有已派角色自然完成并收口；按route自动交接继续#1403主线，[安排](https://github.com/wcyws/xui/issues/1430#issuecomment-5811248523)。继任可先只读启动；共享目录/GitHub写入、消息箱takeover或产品派遣前，用同一App Server `thread/read(includeTurns=true)`核本任最新turn `01a0d295-2847-7c93-961d-6db7363412d7` completed/error=null及最后final明确交还写入权，再归档读回。SUPERVISOR仍映射本任；继任随后takeover并读inbox/outbox，保留历史已验收角色关系。不凭idle/notLoaded判终态，不为回传启动前任，未终止时有界等待，不重复创建。自动交接不是用户停止主线。
 
 完整F04 latest/history/applied、productionpoll/Agent、完整F05/F11/F12、资格/节点实际执行/HTTP/UI仍缺，子片不计完整F04的3点。F07绑定/水位不是synced/enforced/applied/eligible，四字段collection policy不是完整额度/资格。API_COMMANDS eligibility→N08-F04目标/现状落差与0额度/缺policy资格只在真正消费者需要时处理，不提前阻塞无关片。
 
