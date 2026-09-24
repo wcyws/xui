@@ -14,7 +14,7 @@ PM09 `PM09-1447` / thread `01a0d345-b650-7d63-b85e-423c3072129b`、最新turn `0
 
 此前[单节点SSH snapshot #1439/#1441](https://github.com/wcyws/xui/pull/1441)的真实Run→F03/F04/F11成果、PM[固定验收](https://github.com/wcyws/xui/pull/1441#issuecomment-5812529626)/[最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5812580561)继续保留；原PM与Reviewer已自然终态、accepted、归档读回和精确回收，[F01前置判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5812744588)及[接受边界](https://github.com/wcyws/xui/issues/1442#issuecomment-5812761638)是已消费历史，不恢复重评。Agent snapshot入口#1435、F04/F19/F07/repository均保留，不重复已交付。
 
-下一候选是PM00正式生产组装：`cmd/xpanel-controller/main.go`仍注入nil，现`app.NodePollingScheduler`/`StartController`已有消费入口，#17已收新provider。尚未派遣、实现或冻结PM00具体constructor/代码路径；本任没有新Reviewer判断。继任先fresh核PM09/#805、PM00/#17、产品/完整适用catalog、真实app/cmd/SSH资源生命周期和Reference，再确定最小Function/路径/证据；普通实现交owning PM自主，只有真实跨owner/架构未决才用Reviewer，不因一般接口细节请求用户设计。PM00 README的旧暂停仅属旧轮，不能覆盖用户继续。Agent周期采集/maps仍未生产装配，不能由本次调度推出实时Core采集。
+下一候选为PM00正式生产组装：`cmd/xpanel-controller/main.go`仍注入nil，现`app.NodePollingScheduler`/`StartController`已有消费入口，#17已收provider。已fresh核合同/源码与Reference，待在唯一Function任务中冻结生产caller、复用现Controller SSH manager和同库Node/F11、资源所有权、允许路径及真实命令证据。普通实现交owner自主；PM00 README/#17旧暂停是历史，后续由PM00同轮清理领域current。Agent周期采集/maps仍未生产装配，不能由本次Controller调度推出实时Core采集。
 
 完整F01/F02/events.list/ack/offline观察、PM00生产注入、完整F04 observation latest/history/实际applied/三字段readiness、Agent周期/其他命令/限制、Bootstrap同次Core/API writer/User=xui权限/发布自下载、完整F05/F11/F12/资格/节点执行/HTTP/UI仍缺。成功观察不是ready/applied/确认零用量，Binding.Enabled/水位不是synced/enforced/eligible；四字段collection policy不是完整额度资格，0额度/缺policy与API_COMMANDS eligibility落差留真正消费者需要时核决。
 
