@@ -46,3 +46,24 @@ PM 独占 `docs/pm/PM09/README.md`、#805/#1427、产品 PR 和跨 owner 文档�
 Worker 从实际 assigned cwd 完整读 [唯一入口](../../../README.md)→[USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md)→[DELIVERY](../../../core/DELIVERY.md)，以本任务为 Worker route；按动作读 GITHUB 与 CODEX_ROLE_WORKFLOW 对应章节。必读 [PRODUCT](../../../core/PRODUCT.md) 的中心保存与节点应用、两层流量、清零、readiness，[ARCHITECTURE](../../../core/ARCHITECTURE.md) 的依赖方向和领域组织，catalog C22-F03/F04/C23-F11 完整合同与相应调用边；读 F03 parser、PM10 [F11 任务](../../PM10/workers/c23-f11-contribution-ledger.md)、真实 F11/F05/F07 和 Node 来源。Reviewer 结论仅作固定本片选题，不恢复其 Role 或 F19/F07 评审。普通技术先按 [REFERENCES](../../../core/REFERENCES.md) 和 manifest 核 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `TrafficFetchJob.php`、`UserService.php`、`StatServerJob.php`、`NodeSyncService.php` 等实际调用；记录文件/采用与拒绝。采用中心单账本与节点累计分工，不复制其增量直接加账、Redis 队列、商业倍率或推送即 applied。共享参考 checkout 只读，必要时仅对该精确路径用 `git -c safe.directory=...`。
 
 相关文档发布后按 [GITHUB 同步](../../../core/GITHUB.md#相关文档的及时同步)在继续依赖前 fetch/read/实际集成并回执 commit、HEAD、blob；Worker 仅更新本 task，越权索引缺口给 PM 精确位置。Worker 返回 fixed commit、路径、API/数据流、Reference、测试命令/PASS/SKIP、未完边界和自然终态；PM 在唯一产品分支独立固定 head 验收、合并并负责 Worker 归档/干净树与分支回收。PM 自身会话及工作树由 Supervisor 管理。
+
+## Worker 实现与定向证据
+
+实际 `capi` 自有环境、当前非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a` 实核 `gpt-6-sol/high`、`danger-full-access/never`；指定 worktree 起点为 detached/clean `c05747489761bcac81fdaf0b21feffabbd2201c8`。PM 的 README 纯启动记录发布后，Worker 已读 `dd687f550d05dd037f40c87c7b77db70a70b3dd5`、快进集成至同一 detached HEAD，所读 README blob 为 `799fd5cfae78bc0545e93696ea9631d8b975ac6a`，消息箱指令 `f04-pm09-readme-startup-dd687` 已回执 received/handled。它未改变本任务合同。
+
+新增 `internal/controller/telemetry/store_node_snapshot.go`：`NewNodeSnapshotStore` 绑定 caller 提供的 `ClientContributionIngester`；`StoreNodeSnapshot(ctx, targetNodeID, observation)` 在 traffic 段 `Error != nil`（含空文本）或真实目标为空/不等于 `Traffic.Value.NodeID` 时返回 error 且不调用 repository。匹配时把原 `Traffic.Value` 与原 `ctx` 恰好一次交 `IngestClientContributions`，原 repository error 不包裹地返回；其他四段的错误不干涉成功 traffic。本片不读取或推断 RequestID 关联、readiness、applied、资格、policy 或绑定。
+
+新增同目录定向测试：真实 Node SQLite migration、`MetaRepository(node.id)`、`CounterRepo.AddDelta`，经 N05-F07/N10-F04/N10-F07、N02-F08 版本 handler 与现有 command registry，送 C22-F03 得完整 `NodeObservation`，再经本步进入同一已迁移 Controller SQLite 的真实 F11 repository。F05 `GetClientLedger` 读到 disabled 且无 policy 的 Client、无当前绑定的 Client 的已发生贡献；F07 `ListClientNodes` 保留 disabled 当前绑定并对无绑定 Client 返回空视图，账本仍保留其历史。Node、inbound、outbound 行未作为 B 重加；来源行早于中心接收超过 90 秒仍计当前 B cycle。随后新方向累计只加正差，旧/重复观察不再加账。窄计次包裹核每次成功 traffic 恰好一次、原值和 ctx；独立四段错误、traffic 错误空文本与目标不匹配核不误入账。真实 SQLite trigger 失败核返回即 repository 同一个 error，且保留 `*sqlite.Error` cause。测试组装不是 production Agent/SSH/polling 或发出请求的关联证据。
+
+固定 Reference：`cedar2025/Xboard@4f48e61a2cbc6db5338872b6bdb45ef954ec1256`，实际读 `app/Jobs/TrafficFetchJob.php`、`app/Services/UserService.php`、`app/Jobs/StatServerJob.php`、`app/Services/NodeSyncService.php`。采用中心单份用户账本与节点流量分开、资格分发独立于计量的方向；XUI 实际高水位、原始累计和迟报当前周期由 PRODUCT/F11 决定。拒绝 Xboard 收到增量直接加账、商业 rate 倍率、Redis/队列及 WebSocket 推送拓扑，也不把推送当实际执行确认。未复制参考代码。
+
+定向命令：
+
+```sh
+/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=90s -v ./internal/controller/telemetry -run '^TestStoreNodeSnapshot'
+/usr/local/go/bin/gofmt -l internal/controller/telemetry/store_node_snapshot.go internal/controller/telemetry/store_node_snapshot_test.go
+git diff --cached --check
+git diff --check
+```
+
+三项 `TestStoreNodeSnapshot...` 已 PASS，0 SKIP，最终 Go 测试包用时 0.284s；`gofmt -l` 无输出，staged 与 unstaged `git diff --check` 均通过。未运行上游 F03/F11 全矩阵、全仓测试/lint/coverage，未做真实 SSH、Agent、Core 或生产 polling 验收。Worker fixed commit SHA 与最终精确检查由交付消息报告，PM 在唯一产品分支独立固定 head 验收。本片无新 schema、migration、第二账本或业务删除；完整 F04、latest/history/applied、F12 资格/执行、HTTP/UI 等后继仍缺。
