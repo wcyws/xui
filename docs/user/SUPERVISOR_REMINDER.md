@@ -11,6 +11,8 @@
 模型规则优先项[#1401](https://github.com/wcyws/xui/issues/1401)/[#1402](https://github.com/wcyws/xui/pull/1402)已完成合并：Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余获准Codex辅助角色Sol/max，12份Worker入口及PM模板同步，21份文档进入main。唯一矩阵见[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮原文/验证](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)保留。之后按授权继续[#1403](https://github.com/wcyws/xui/issues/1403)账本读写后的最小跨域依赖判断，旧轮手动收尾不构成本轮停令。
 
 
+后继Reviewer创建待核验：原生请求`client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`尚无真实threadId或启动turn，不能记作Active；只读核原请求，不重复创建。公开状态和恢复入口见[#1403回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5806313018)，全局Draft[#1404](https://github.com/wcyws/xui/pull/1404)未收口。模型优先项已完成，产品后继尚未派遣；未指定继任或停止主线授权。
+
 ## 已交付文档结果
 
 第二轮限定范围的文档内容修订与复核已完成；用户优先关注的全局治理、启动入口与模板已一致，已知领域文档发现及报告/索引残留已清。结果见[STATUS](../core/STATUS.md)、[治理结论](../core/REVIEW_2026-09-14_ROUND2.md#全局治理收敛)与[范围报告](../core/REVIEW_2026-09-14_ROUND2_BATCH2.md)。不把这次文档完成当作产品完成或未来零错误保证。

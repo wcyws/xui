@@ -11,6 +11,8 @@
 模型规则优先项[#1401](https://github.com/wcyws/xui/issues/1401)/[#1402](https://github.com/wcyws/xui/pull/1402)已完成合并：Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余获准Codex辅助角色Sol/max，12份Worker入口及PM模板同步，21份文档进入main。唯一矩阵见[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮原文/验证](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)保留。之后按授权继续[#1403](https://github.com/wcyws/xui/issues/1403)账本读写后的最小跨域依赖判断，旧轮手动收尾不构成本轮停令。
 
 
+后继Reviewer创建待核验：原生请求`client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`尚无真实threadId或启动turn，不能记作Active；只读核原请求，不重复创建。公开状态和恢复入口见[#1403回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5806313018)，全局Draft[#1404](https://github.com/wcyws/xui/pull/1404)未收口。模型优先项已完成，产品后继尚未派遣；未指定继任或停止主线授权。
+
 ## 当前产品推进
 
 PM10 C23-F05 持久账本读取repository子片[#1400](https://github.com/wcyws/xui/pull/1400)已合并fea02c25，#1399 CLOSED。`storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)`以一条查询读取2012两表同一提交视图：可空Usage含全局history/current B cycle/原received；节点水位稳定排序，保留方向值及原Source/时间。首次零水位无usage、真实零usage、全空分开，原样ID且不按policy/绑定/readiness过滤，不写库/reset/资格，不含synced/enforced/applied。PM独立2例PASS/0SKIP/0.161s，真实Node SQLite→F07→Ingest→Get、重复/旧报、重开、query_only与原cause均证明；一次最小返修去掉额外trim限制。final3afebdb3与merge整树17b76f69一致，验收后3产品文件未变。README/task/catalog与PM09/07/04交接齐备；[PM09实际API交付](https://github.com/wcyws/xui/issues/805#issuecomment-5770384742)。只有repository完成，完整F05/F12及生产消费仍缺，不计整项3点，Supervisor未重跑终验。

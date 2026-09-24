@@ -45,3 +45,9 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 [#1402](https://github.com/wcyws/xui/pull/1402) MERGED、#1401 CLOSED，final `16151d4a0d3a6eacb0412a266b46d3b2606e2b8c`，merge `5db166056e437a763e89e65c398b59066f103cde`；21份文档进入main，fetch后HEAD/main/origin/main一致且干净，唯一模型文档分支已回收。[最终回执](https://github.com/wcyws/xui/issues/1401#issuecomment-5806284264)留证。
 
 按用户先完成优先项的顺序，之后建立独立产品接续协调[#1403](https://github.com/wcyws/xui/issues/1403)。安排限定只读Reviewer判断账本读写之后的真实跨PM依赖，创建指定Sol/max；以实际任务启动回执核model/effort，不把排队当作已运行。Reviewer无仓库写入/产品终验/Worker创建权，完整结论落#1403。后续产品及领域文档由owning PM负责。
+
+## 后继创建待核验
+
+原生Reviewer创建返回 `clientThreadId=client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`，host `remote-ssh-codex-managed:capi`。多次有界等待后，原生list_threads和本机只读state均未取得真实threadId/启动turn；没有失败原因，不能判定模型/额度问题，也不能将请求记为已运行或已完成。无替代Role、重复创建或产品派遣。
+
+[公开待核验回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5806313018)记录原请求；本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)仍未完成。后续先只读查询原请求是否已materialize，取得真实task后核最新turn、Sol/max和完全访问，通知其取得本链最新current，再接收原Review结论；禁止因暂无回复新建第二任务。该等待不是上一轮手动停令，也不是产品合同blocker；本任未交接、未归档自身，共享根保留。
