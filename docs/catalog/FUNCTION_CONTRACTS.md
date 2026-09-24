@@ -5519,14 +5519,14 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 生成节点A策略和最近用户资格文档，消费同次 compiled artifact 的最终身份映射；随配置匹配应用或独立明确下发。 |
-| Input | 节点A策略、全局用户资格、节点/入站绑定，以及 caller 提供的同次 compiled artifact/final identity maps；不独立重编译 |
-| Output | TrafficPolicyDocument：节点A模式、统计身份映射和当前合同所需用户资格；不引入独立入站额度或节点独立B |
+| Responsibility | 生成节点A策略和最近用户资格文档，消费同次 compiled artifact 的最终身份映射；随配置匹配应用或独立明确下发。#1464 仅交 `BuildCollectionPolicy(quota, compiled)` 纯投影到既有四字段 collection policy；完整资格/额度及下发保持后继。 |
+| Input | 节点A策略、全局用户资格、节点/入站绑定，以及 caller 提供的同次 compiled artifact/final identity maps；不独立重编译。#1464 子片仅输入显式 NodeQuotaPolicy（由 GetNodeQuota 提供）与 caller 同次 FrozenCompilation.Compiled/NodeRevision.Frozen.Compiled，非空 NodeID 必须相同；不取 quota bytes/资格。 |
+| Output | TrafficPolicyDocument：节点A模式、统计身份映射和当前合同所需用户资格；不引入独立入站额度或节点独立B。#1464 子片只输出既有四字段：原 Mode，以及 compiled final ClientID/CoreEmail、InboundID/Tag、OutboundID/Tag 映射，保持原序；不输出/判断资格。 |
 | Caller / actor | C19-F01;C23-F01 |
 | Calls | C09-F08 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 只读解析绑定，不复制独立B、不改变usage、不读取Draft或调用CompileNode；统计身份取自同次最终编译产物，不能用最新view或凭据替代。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 完整 F09 的资格/配置匹配应用仍待后继；#1464 子片仅纯投影并调用 Validate，不读写持久状态，不补默认/重编译/读最新 C09-F08 补 map/从 JSON 反推，不改 Draft、usage、资格或 applied。 |
+| Result / debug | 完整目标只读解析绑定，不复制独立B、不改变usage、不读取Draft或调用CompileNode；统计身份取自同次最终编译产物，不能用最新view或凭据替代。#1464 缺/非法 mode、错 Node 或非法 maps 返回零文档和具体 cause；缺 A 由 GetNodeQuota 原 NotFound。 |
+| Minimal verification | #1464 最小验证：同一已迁移 ControllerDB 显式 NodeQuota/Get 与持久 Draft/Client/Binding 一次 CompileFrozen，双入站同 Client/一出站/CoreEmail 区别 display，三 mode 与 final maps 原序、严格四字段 JSON 往返；错 Node/非法 maps 零文档保因且输入/持久状态不动，缺 A 保持 NotFound。本片不计完整 F09 验收；完整 F09 后续按实际资格/部署链核验。 |
 
 
 ## C23-F10 — `ExplainUnavailable(nodeID, clientID, inboundID)`
