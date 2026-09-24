@@ -5304,20 +5304,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C22-F02 — `PollNode(nodeID)`
+## C22-F02 — `NewNodeSnapshotPoller(...).PollNode(ctx, nodeID)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | SSH 执行 `xnode snapshot --json`。 |
-| Input | 节点 |
-| Output | NodeSnapshot |
+| Responsibility | 单节点主动 SSH 执行一次 `xnode snapshot --json`，把成功五段观察交既有 F03/F04，并由 F04 接入 F11 的成功 traffic 入账子片；events 与调度仍属后继。 |
+| Input | `ctx`、持久目标 `nodeID`、注入的 `NodeSnapshotRunner`（实际 `*sshtransport.ConnectionManager.Run`）及 `*NodeSnapshotStore`；固定命令、nil stdin，不生成 Controller request ID。 |
+| Output | 成功返回原完整 `NodeObservation`；transport、ExitCode、F03 或 F04/F11 失败返回零观察及保留原 cause 的 error。不是三字段 readiness `NodeSnapshot`。 |
 | Caller / actor | C22-F01;C26-F08 |
 | Calls | C05-F04;C22-F03;C22-F04;C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 快照与events.list主动拉取，中心保存事件后events.ack；区分离线、字段unavailable和provider缺失。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | #1439 已交单次 `Run(ctx,nodeID,"xnode snapshot --json",nil)` → 原 stdout 一次 F03 → 原观察/目标/ctx 一次 F04；唯一持久副作用为既有 F11 同事务的 client B 水位/历史/当前周期。F04 核成功 traffic 与真实目标 NodeID；旧、解绑、disabled、无 policy 的累计仍入账，重复/旧报不重计。完整 events.list/ack、scheduler、latest/history/applied/readiness 和 Agent 其他命令仍缺，本子片不计整项 3 点。 |
+| Result / debug | 先 transport/ExitCode，再 F03/F04；失败不从 stdout 补成功、不入账。CLI 自核本次 request_id，原 Raw/RequestID、五段 DTO/int64/duration/逐行时间与独立 Error/Unavailable 保留；其他段失败不阻断成功 traffic。后继主动事件拉取/保存/ack、离线和 provider 状态语义保持原目标，不由本片宣称完成。 |
+| Minimal verification | #1439/#1441 定向证明真实 Agent/CLI 经持久 Node、加密凭据、host key、SSH Run 到同一 Controller DB F11/F05/F07；含大整数、旧解绑、重复、远端失败、独立源错误与事务回滚。实现限 `poll_node_snapshot.go` 和两项定向测试；不把既有上游矩阵设为本片 Gate。 |
 
 
 ## C22-F03 — `ParseNodeSnapshot(raw []byte) (NodeObservation, error)`
@@ -5347,7 +5347,7 @@
 | Output | error |
 | Caller / actor | C03-F08;C22-F02 |
 | Calls | C01-F35;C23-F11;C19-F06;C01-F37 |
-| State / side effect | #1427 已交可调用的成功 traffic 子片：`NewNodeSnapshotStore(ingester).StoreNodeSnapshot(ctx, targetNodeID, observation) error` 在 traffic 段无错、真实目标匹配时将原 `Traffic.Value` 一次交现有 F11 repository，原 error/cause 保留；其他段失败不阻断。完整 observation latest/history/applied 与 production poll 仍缺；C01-F35/F36 readiness repo 不代表完整 observation 已持久化。原调用边保留，PM07 仅按真实实际配置确认；不得从 ok/解析成功推导 ready/applied，或按90秒readiness丢弃未入账旧累计。 |
+| State / side effect | #1427 已交可调用的成功 traffic 子片：`NewNodeSnapshotStore(ingester).StoreNodeSnapshot(ctx, targetNodeID, observation) error` 在 traffic 段无错、真实目标匹配时将原 `Traffic.Value` 一次交现有 F11 repository，原 error/cause 保留；其他段失败不阻断。#1439 的单节点 SSH PollNode 已实际消费此子片。完整 observation latest/history/applied 与 production scheduler/完整 polling 仍缺；C01-F35/F36 readiness repo 不代表完整 observation 已持久化。原调用边保留，PM07 仅按真实实际配置确认；不得从 ok/解析成功推导 ready/applied，或按90秒readiness丢弃未入账旧累计。 |
 | Result / debug | 保存latest与图表历史；PM10独立入账；仅明确实际配置标识可修正applied。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -5556,7 +5556,7 @@
 | Output | 完整目标 GlobalUsageUpdate 仍待资格同步；已交repository返回 controllertraffic.ContributionIngestResult（NodeID/ReceivedAt/正新增Updates及提交后lifetime/current-cycle），error时零结果。 |
 | Caller / actor | C22-F04 |
 | Calls | C23-F12 |
-| State / side effect | #1395/#1396 repository子片：storetraffic.NewContributionRepository(db).IngestClientContributions(ctx、snapshot)，core.Transactor同事务保存node/client方向高水位与全局历史/B当前cycle；migration2012追加client_contribution_watermarks、client_traffic_usage。仅Clients lifetime正新增，重复/旧报不倒退或刷新来源；Source/原UpdatedAt与中心received分开，迟报计当前cycle，不按readiness/绑定/资格过滤。#1427 可调用 F04 成功 traffic 子片已直接消费该 repository；production poll、完整F11→F12与reset仍缺，不计整项3点。 |
+| State / side effect | #1395/#1396 repository子片：storetraffic.NewContributionRepository(db).IngestClientContributions(ctx、snapshot)，core.Transactor同事务保存node/client方向高水位与全局历史/B当前cycle；migration2012追加client_contribution_watermarks、client_traffic_usage。仅Clients lifetime正新增，重复/旧报不倒退或刷新来源；Source/原UpdatedAt与中心received分开，迟报计当前cycle，不按readiness/绑定/资格过滤。#1427 可调用 F04 成功 traffic 子片及 #1439 单节点 SSH PollNode 已依次实际消费该 repository；production scheduler/完整 polling、完整F11→F12与reset仍缺，不计整项3点。 |
 | Result / debug | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
 | Implementation paths | internal/controller/traffic/contributions.go; internal/controller/store/traffic/contributions.go; migrations/controller/traffic/migrations.go |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
