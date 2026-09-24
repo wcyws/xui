@@ -245,8 +245,8 @@
   title: Clients, Node Bindings & Repositories
   outcome: 实现全局 Client、节点绑定及 Client Repository/REST adapters。
   wave: Wave 2
-  function_count: 29
-  function_points: 77
+  function_count: 28
+  function_points: 74
   function_ids_by_module:
     C01:
     - C01-F11
@@ -274,7 +274,6 @@
     - C09-F04
     - C09-F05
     - C09-F06
-    - C09-F07
     - C09-F08
     - C09-F09
     - C09-F10
@@ -620,14 +619,16 @@
   title: Traffic, Quota & Node Autonomy
   outcome: 节点A本地计量/执行；中心用户B跨节点账本、资格同步，离线继续本地限制并恢复补账。
   wave: Wave 3
-  function_count: 44
-  function_points: 128
+  function_count: 45
+  function_points: 131
   function_ids_by_module:
     C02:
     - C02-F32
     - C02-F37
     - C02-F38
     - C02-F40
+    C09:
+    - C09-F07
     C23:
     - C23-F01
     - C23-F03
