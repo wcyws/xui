@@ -33,3 +33,12 @@ PM07 已实读 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `ma
 只跑本片 `go test ./internal/controller/deployment -run '^TestBuildCollectionBundle' -count=1 -v`、gofmt 和 `git diff --check`；PM07 对固定产品 head 独立执行。Worker 提交 detached commit，回报精确 commit/路径、PASS/SKIP、Reference、调用与数据流、限制，并在本 task 写实现证据；PM07 独占验收/返修、集成、唯一 PR 合并、README/catalog/tracking 与 Worker 生命周期。不得把测试数量或 Bundle 组装当作实际 Apply。
 
 保全共享 `/work/xui` 与 `.local`、c002 目录/锁、六个 PM17 preservation refs、旧 stack、role-probe、旧 #222/#223；不广泛 prune、移动或回收他人资源。
+
+## Worker 实施与验证证据
+
+- 文档取得：从 detached `52b3577b51f49416ca8c1b58240c47942eceb93c` 启动并 fetch；本 task 与 PM07 README 取该提交（blobs `9a984ea0`、`2f49f3b9`），STATUS 取已合并 #1476 的 `6a09d6627e82a4534a17cbae3f4b99456246a267`（blob `dcf9bf57`）。三者均已在本树，`origin/main` 的 `a3db9ae21f65b513a3861d03fcb02e522fe45e3f` 为祖先；已通过 Worker 消息箱给 PM07 精确版本回执。
+- 新增 `internal/controller/deployment/collection_bundle.go`：`BuildCollectionBundle` 从已持久返回的同一 `NodeRevision` 取得 `RevisionID` 与 `Frozen.Compiled`，依次一次 `BuildCollectionPolicy`、文档原 `MarshalJSON`、一次 `BuildDeploymentBundle`；每段失败 nil Bundle，`%w` 保留 provider cause。函数不读库、不重编译、不补最新身份或默认 quota，不写状态。当前 `BuildCollectionPolicy` 成功后已 Validate，`MarshalJSON` 的错误出口按合同保留，但现有真实 provider 无可构造的正常输入失败例。
+- 真实链：生产 Controller SQLite 迁移至 2012，同库持久 Node/Quota/Draft/GlobalClient/Binding；一次 `CompileFrozen` → `CreateRevision` 的已持久返回值 → 显式 `GetNodeQuota` → 本函数 → Bundle v2 JSON wire 往返 → Node `InspectBundle`/`ExtractBundle`。双入站同一 Client、一出站、CoreEmail 异于展示身份；检查 revision/node/Core/version、final Core JSON、严格四字段 policy 的三组 ID/identity/tag 原值与顺序及三种 mode。冻结后实际修改 Draft/Client/Binding，输出仍只取旧 revision；输入 revision 不变，组装期同一连接 `total_changes()` 不变。
+- 反例：缺 A policy 停在原 `GetNodeQuota` NotFound/`sql.ErrNoRows`，未调用组装；错 Node、缺/非法 mode、非法/冲突 maps 与非法 Core JSON 均 nil Bundle、阶段和具体 cause 可追溯。单测检查输入不变，真实同库反例检查持久状态不变。不解释 QuotaBytes/0 或资格，未做 Push/Apply、实际 Core/maps 配对、运行确认或 Agent 周期。
+- Reference 实读 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go`：`startXray` 加载配置并构造 server，`-test` 在 `server.Start` 前返回。采用已生成 final Core JSON 供既有 Bundle/Node 后继检查的边界；拒绝 CLI 默认文件、环境、stdin 查找作为 XUI fallback，拒绝将 `-test` 视作已应用。Bundle wire 仍以本仓 `internal/contracts/bundle/bundle.go` 和 Node Inspect/Extract 为准。
+- 定向命令 `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/deployment -run '^TestBuildCollectionBundle' -count=1 -v`：2 顶层、12 子例 PASS，0 SKIP；仅本片测试。格式与 diff 检查随 detached 提交前完成；PM07 在固定产品 head 独立验收。本片没有新增 workaround 债，不计完整 C19-F01/F09。
