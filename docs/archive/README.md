@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-24 节点定时拉取主线接管](2026-09-24_USER_NODE_POLLING_TAKEOVER.md)：原线程额度恢复、最新turn交权与C22-F01精确调度边界。
+
 - [2026-09-24 SSH snapshot 主线自动接管](2026-09-24_USER_SSH_SNAPSHOT_TAKEOVER.md)：Agent入口交付后的正式继任、前任交权门槛与PM09最小SSH拉取入账边界。
 
 - [2026-09-24 snapshot Agent入口自动接管](2026-09-24_USER_AGENT_ENTRY_TAKEOVER.md)：F04子片收口后的正式继任、交权门槛、PM01候选与保全边界。
