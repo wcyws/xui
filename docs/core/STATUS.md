@@ -12,7 +12,12 @@ PM09 [C22-F02单节点SSH snapshot拉取→既有traffic入账 #1439/#1441](http
 
 PM09 `PM09-1439` / thread `01a0d2f2-1fe7-73e1-9114-447cb01dcfbe` 已自然completed/error=null与final返回，delivery43 accepted，原生归档列表读回、精确干净PM树回收和产品本地/远端branch删除完成；[Supervisor核对](https://github.com/wcyws/xui/issues/1438#issuecomment-5812601631)。产品fixed `a62b9c35`/final `b20e7000`/merge三Go blob一致，final/merge整树`3a5858c47d0299e7466652af0693f5856a641e97`一致。Worker由PM独占验收、归档和精确回收，Supervisor未联系/查看Worker或重跑产品终验。先前PM01生产snapshot入口[#1435](https://github.com/wcyws/xui/pull/1435)及F04/F19/F07/repository交付保留，所有已完成Role不恢复。
 
-唯一在途Role为只读Reviewer `REVIEWER-1403-POSTPOLL` / thread `01a0d306-4ab9-7d53-ba5d-64f4d38587df`，非空turn `01a0d306-50b7-7393-bbac-f36caf0153bd`，实际gpt-6-sol/max、danger-full-access/never、detached68c600ae、assigned `/work/xui/.worktrees/reviewer-postpoll-1442`及列表已核。问题是#1441后唯一下一最小产品子片及真实依赖/ownership；只在#1403返回结论，不改产品或canonical，不恢复旧Reviewer，不直接管理Worker。当前没有活动产品PM/Worker；下一产品尚未派遣。本任已累积长上下文，冻结新增产品派遣，让本次Reviewer自然返回后按route持久化判断并自动交接继续主线，不中断或催促。
+[只读Reviewer唯一下一判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5812744588)已接受：PM09/C22-F01持久贡献默认30秒定时拉取子片。以caller-owned context、每轮真实C01-F10 Node全集和既有F02为输入；启动失败/运行期list及单节点失败保cause诊断，单节点失败继续其他Node，取消停止。只对节点已持久贡献定时补账，PM00生产注入和Agent周期采集仍后继，不计完整F01三点；无新业务裁决。精确输入输出/constructor、启动首轮/失败/诊断、代码与catalog字段授权由继任完整读合同/Reference后冻结，不从高层建议扩大写权限。建议新telemetry schedule_node_polling.go及必要定向测试、PM09 README/task，C22-F01/C22-F02实际状态字段；原图边/ID/owner/points保持。最小两真实持久Node、默认30秒轮次、一节点失败另一节点入账、重复不重计、取消停止证据由新PM独立验收。尚未派遣、实现或修改canonical。
+
+Reviewer `REVIEWER-1403-POSTPOLL` / thread `01a0d306-4ab9-7d53-ba5d-64f4d38587df`、turn `01a0d306-50b7-7393-bbac-f36caf0153bd` 已自然completed/error=null、final返回，delivery45 accepted、原生归档列表读回、精确干净只读树回收。[接受边界及生命周期](https://github.com/wcyws/xui/issues/1442#issuecomment-5812761638)，原文`.local/supervisor-poll-20260924/reviewer-next-conclusion.md`，SHA256`625334d7ee9b0ba000838ef289446f16bffee866ac717cfa03f56928582dd9bb`与GitHub同文一致。当前无活动产品PM/Worker或待返回Reviewer，不恢复已完成Role。
+
+本任因长上下文已冻结新增产品，已派Role全部自然完成并收口，按route自动创建正式继任继续#1403。继任可先只读启动；共享目录/GitHub写入、消息箱takeover或产品派遣前，必须用同一App Server `thread/read(includeTurns=true)`核本任最新turn `01a0d2db-47c6-7fd0-9f6a-327c20f5c97f` completed/error=null及最后agentMessage `phase=final_answer`明确交还共享写入权，再归档读回、takeover SUPERVISOR并读inbox/outbox。仍inProgress则有界等待，不凭idle/notLoaded、不为回传启动前任、不重复创建；保留既有accepted关系，旧goal文字不能推导新派遣。
+
 
 完整C22-F02/events.list/ack前置、C22-F01 30秒调度/PM00注入、完整F04 observation latest/history/实际applied/三字段readiness写入、Agent周期/其他命令/限制、Bootstrap同次Core/API/config writer/User=xui写DB权限/发布自下载、完整F05/F11/F12与资格/节点执行/HTTP/UI仍缺。成功观察不是ready/applied/确认零用量；Binding.Enabled/已入账水位不是synced/enforced/eligible，四字段collection policy不是完整额度/资格。0额度/缺policy及eligibility落差留真正消费者需要时处理。
 
