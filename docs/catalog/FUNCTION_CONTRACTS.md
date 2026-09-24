@@ -5585,12 +5585,12 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 展开可用连接。 |
-| Input | F07 完整当前 Binding/入站选择、F05 的全局 B 用量与未来真实同步事实、C23-F10 不可用原因，以及真实已应用配置；不能由 Binding.Enabled 或水位推断可用/已应用。 |
-| Output | []Endpoint；仅在真实已应用配置及资格/节点限制证据齐备时展开，未应用、离线或不可用保留真实原因与时间。 |
+| Input | 客户端/节点/入站选择；F07 提供当前 Binding，F05 提供全局 B 用量/未来真实同步事实，C23-F10 提供不可用原因，真实已应用配置另取来源；不由 Binding.Enabled 或水位推断资格或 applied。 |
+| Output | []Endpoint |
 | Caller / actor | C24-F04;C24-F06;C24-F07;C24-F08 |
 | Calls | C09-F07;C01-F24;C23-F05;C23-F10 |
-| State / side effect | 计划只读组合；F07 只给当前绑定与已入账 lifetime，F05 完整同步事实及实际应用配置来源尚待后继，不从中心保存或发送成功推断节点运行。 |
-| Result / debug | 结合全局资格、C23-F10 原因和真实已应用配置生成同一 endpoint 快照；不可用返回原因，Draft 标未应用，离线标数据时间。 |
+| State / side effect | 计划只读组合；F07 只给当前绑定与已入账 lifetime，不由 Binding.Enabled 或水位推断资格或 applied；全局同步及实际应用事实各由其真实来源补充。 |
+| Result / debug | 默认已应用配置，结合全局资格和节点限制生成同一endpoint快照；不可用返回原因，Draft标未应用，离线标数据时间。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
