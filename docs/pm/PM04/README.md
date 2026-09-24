@@ -1,7 +1,7 @@
 # PM04 — Clients, Node Bindings & Repositories
 
 - 建议波次：Wave 2
-- 范围规模：29 个 Function ID / 77 Function Points
+- 范围规模：28 个 Function ID / 74 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
@@ -31,6 +31,7 @@
 - Draft/Revision 生命周期
 - Xray JSON 编译
 - Traffic Policy/Quota 的保存、额度/到期/reset 生命周期
+- C09-F07 当前绑定与已入账 lifetime 只读视图（归 PM10；本 PM 保留 C01-F19 provider）
 - Node 本地配额执行
 
 ## 输入与交付
@@ -48,7 +49,7 @@
 ## 开发分段
 
 1. **Client/Binding Repository** — C01-F11, C01-F12, C01-F13, C01-F14, C01-F15, C01-F16, C01-F17, C01-F18, C01-F19, C01-F20
-2. **Client 与节点绑定服务** — C09-F01, C09-F02, C09-F03, C09-F04, C09-F05, C09-F06, C09-F07, C09-F08, C09-F09, C09-F10, C09-F11, C09-F12
+2. **Client 与节点绑定服务** — C09-F01, C09-F02, C09-F03, C09-F04, C09-F05, C09-F06, C09-F08, C09-F09, C09-F10, C09-F11, C09-F12
 3. **Client REST adapters** — C02-F25, C02-F26, C02-F27, C02-F28, C02-F29, C02-F30, C02-F31
 
 这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
@@ -59,7 +60,7 @@
 |---|---:|---|
 | C01 | 10 | C01-F11, C01-F12, C01-F13, C01-F14, C01-F15, C01-F16, C01-F17, C01-F18, C01-F19, C01-F20 |
 | C02 | 7 | C02-F25, C02-F26, C02-F27, C02-F28, C02-F29, C02-F30, C02-F31 |
-| C09 | 12 | C09-F01, C09-F02, C09-F03, C09-F04, C09-F05, C09-F06, C09-F07, C09-F08, C09-F09, C09-F10, C09-F11, C09-F12 |
+| C09 | 11 | C09-F01, C09-F02, C09-F03, C09-F04, C09-F05, C09-F06, C09-F08, C09-F09, C09-F10, C09-F11, C09-F12 |
 
 详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
 
@@ -97,11 +98,12 @@
 
 - 一个全局 Client身份可绑定多个节点；Binding只负责 Client/Inbound关联与启用状态，用户 B总额度按全局 Client跨节点累计，不能复制为每节点独立额度。
 - PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。
+- C09-F07 的当前绑定 + 已入账 lifetime 只读组合已按 [#1419](https://github.com/wcyws/xui/issues/1419) 转属 PM10；本领域 C01-F19 只提供完整 Binding，不解释 B 账本或节点运行状态。
 - 保存 Client/Binding不隐式改写节点运行配置；配置相关变更经中心持久化与明确 Push生效，运行限制同步由 PM10合同定义。
 
 ## 当前状态
 
-[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；计划调用方 C09-F03/C09-F07 尚未接入。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
+[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；C09-F03 仍是计划 caller，PM10 [C09-F07 #1419](../PM10/workers/c09-f07-client-node-view.md) 正在接入本 provider。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |
 |---|---|---|
@@ -119,7 +121,7 @@
 
 ### C01-F19 下游交接
 
-生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。`C09-F03`/`C09-F07` 仍需各自真实接入，本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。
+生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。PM10 #1419 用此完整 Binding 与其 `GetClientLedger` 独立组合，C09-F03 仍需真实接入；本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。
 
 ## PM17 生产消费
 

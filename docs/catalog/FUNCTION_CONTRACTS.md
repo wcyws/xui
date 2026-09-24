@@ -434,7 +434,7 @@
 | Output | []NodeClientBinding；node_id ASC，含 disabled；存在 Client 无绑定为非 nil 空 slice，失败 nil |
 | Caller / actor | C09-F03;C09-F07 |
 | Calls | — |
-| State / side effect | 纯读当前生产 clients/node_client_bindings；不经 TxRunner、不增事务变体/migration，不读额度/policy/Draft。C09-F03/C09-F07 为计划 caller，尚未接入；不计完整 C09-F07/C23-F12。 |
+| State / side effect | 纯读当前生产 clients/node_client_bindings；不经 TxRunner、不增事务变体/migration，不读额度/policy/Draft。C09-F03 仍为计划 caller；PM10 C09-F07 #1419 正在接入本真实 provider，不计 C23-F12。 |
 | Result / debug | BINDING_REPO_LIST_CLIENT；缺 Client 为 NotFound 且保留 sql.ErrNoRows cause；repository 查询/解码失败保留原 cause，无 partial |
 | Minimal verification | 真实 Controller migrations + SQLite：完整字段/disabled/node_id 顺序/跨 Client 隔离、空/缺失、重开及只读；repository 定向测试。 |
 
@@ -1693,12 +1693,12 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | transport / 3 |
-| Responsibility | Return user usage by node. |
+| Responsibility | 向调用方传输一份全局 Client B 用量、各节点已入账 lifetime 贡献及后续真实同步状态；不按节点分配 B cycle。 |
 | Input | client_id |
-| Output | CrossNodeTraffic |
+| Output | 目标 CrossNodeTraffic：全局 B 与节点已入账 lifetime 分列；synced/enforced/applied 须等待真实同步和节点执行来源，当前不可伪造。 |
 | Caller / actor | C02-F01 |
 | Calls | C23-F05;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 计划传输适配；副作用由所列领域 callee 负责。F05 已交读侧只给账本与水位，完整状态尚未交付；不能把 F07 的当前绑定水位当节点 B 周期或运行结果。 |
 | Result / debug | API_TRAFFIC_CLIENT_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3319,20 +3319,21 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C09-F07 — `ListClientNodes(clientID)`
+## C09-F07 — `ListClientNodes(ctx, clientID)`
 
 | Field | Current contract |
 |---|---|
-| Owner | PM04 / Clients, Node Bindings & Repositories |
+| Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 展示各节点用量与状态。 |
-| Input | client_id |
-| Output | []ClientNodeUsage |
+| Responsibility | 只读组合已存在全局 Client 的完整当前绑定与中心已入账的各绑定节点 Client lifetime 水位。 |
+| Input | ctx, clientID；caller 为 F19/F05 窄 reader 提供同一个已迁移 Controller DB |
+| Output | []ClientNodeView{Binding clients.NodeClientBinding, BookedLifetime *ClientLedgerWatermark}；保留 F19 的 NodeID 升序和 disabled；存在 Client 无绑定为非 nil 空集合，当前绑定无水位为 nil，已入账零水位为非 nil 零值。 |
 | Caller / actor | C23-F12;C24-F01 |
-| Calls | C01-F19 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 返回节点绑定/节点贡献引用；全局额度与总用量由C23-F05读取。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C01-F19;C23-F05 |
+| State / side effect | 先以 F19 判 Client 存在，再按 NodeID 关联 F05 水位；纯读、不刷新/reset/ingest、不做 policy/资格/90秒过滤，不增加跨读取事务。两次读取不承诺同一时刻快照。Binding.Enabled 只是中心关联开关，BookedLifetime 不是节点 B cycle、远端实时用量或 synced/enforced/applied。全局 B cycle 和历史解绑贡献仍由 F05 原样提供。 |
+| Result / debug | F19 缺 Client 保留 NotFound/sql.ErrNoRows；任一 provider 失败返回 nil slice 和原 cause、无 partial。无数据不伪造零/资格/状态。 |
+| Implementation paths | internal/controller/traffic/client_nodes.go; internal/controller/traffic/client_nodes_test.go |
+| Minimal verification | 真实 Controller migrations/SQLite 与 F11 入账链：多节点含 disabled/未入账/历史解绑、完整字段和时间、空/缺失、零水位无 Usage/真实零 Usage、B cycle 与 lifetime 分离、纯读和原 cause；仅本服务定向测试。 |
 
 
 ## C09-F08 — `ListNodeClients(nodeID)`
@@ -5472,10 +5473,10 @@
 | Responsibility | 读取持久用户B账本、节点贡献与未同步状态。 |
 | Input | 完整服务输入client_id；已交repository使用ctx/clientID与caller-owned Controller DB |
 | Output | 完整目标GlobalClientUsageView仍待同步/执行来源；repository返回(controllertraffic.ClientLedger,error)：ClientID、可空Usage、按NodeID排序的Watermarks；失败零整体保cause |
-| Caller / actor | C02-F40;C24-F01;C28-F03 |
+| Caller / actor | C02-F40;C09-F07;C23-F12;C24-F01;C28-F03 |
 | Calls | — |
-| State / side effect | #1399/#1400 repository子片：storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)单条SQL只读2012两表同一已提交视图；Usage为history/current B cycle/原ReceivedAt，Watermarks保双方向high watermark、Source/SourceUpdatedAt/ReceivedAt。缺usage保零水位，真实零usage不同，完全空不判断Client不存在或建行；不按绑定/policy/90秒过滤、不刷新时间或触发reset/入账/资格。完整F05/3点、F12/节点持久执行回报未完成，无synced/enforced/applied假字段。 |
-| Result / debug | 读取PM10持久B账本、各节点贡献与未同步状态，不以latest snapshot求和替代账本。 |
+| State / side effect | #1399/#1400 仅交付 repository 子片：storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)单条SQL只读2012两表同一已提交视图；Usage为history/current B cycle/原ReceivedAt，Watermarks保双方向high watermark、Source/SourceUpdatedAt/ReceivedAt。缺 Usage 保零水位，真实零 Usage 不同，完全空不判断 Client 不存在或建行；不按绑定/policy/90秒过滤、不刷新时间或触发 reset/入账/资格。C09-F07 #1419 正在对接水位，C23-F12 的全局 B read 仍为计划；完整 F05/3点、F12/节点持久执行回报未完成，无 synced/enforced/applied 假字段。 |
+| Result / debug | 已交读侧只返回持久全局 B 账本和每节点已入账 lifetime；完整目标的未同步状态须有后续真实来源，不以 latest snapshot 求和替代账本。 |
 | Implementation paths | internal/controller/traffic/client_ledger.go; internal/controller/store/traffic/client_ledger.go |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -5568,12 +5569,12 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 中心计算资格，经既有SSH命令下发；节点持久化并执行后回传。离线保留最近限制，恢复补账再同步，接受超额。 |
-| Input | 全局B、启用/到期及节点绑定 |
+| Input | F05 `GetClientLedger` 的一份全局 B current cycle、既有 `GetClientPolicy` repository 的额度/启用/到期，以及 F07 的完整当前绑定；不把 C23-F03 setter 当作策略读取。 |
 | Output | PerNodeEnforcementResults |
 | Caller / actor | C23-F03;C23-F08;C23-F11 |
-| Calls | C09-F07;C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 中心计算资格，经既有SSH命令下发；节点持久化并执行后回传。离线保留最近限制，恢复补账再同步，接受超额。 |
+| Calls | C09-F07;C23-F05;C05-F05 |
+| State / side effect | 仍为计划服务：F07 保留 disabled 的候选关系，不代裁剪同步目标或判断资格；F05 水位不代表每节点 B 周期。中心计算、SSH下发与节点持久执行回报须在本 Function 真实消费时闭合；0 额度/缺 policy 资格留该消费时裁决。 |
+| Result / debug | 返回真实 PerNodeEnforcementResults；发送成功不得冒充节点已执行，离线继续最近限制、恢复补账后再同步。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -5584,12 +5585,12 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 展开可用连接。 |
-| Input | 客户端/节点/入站选择 |
-| Output | []Endpoint |
+| Input | F07 完整当前 Binding/入站选择、F05 的全局 B 用量与未来真实同步事实、C23-F10 不可用原因，以及真实已应用配置；不能由 Binding.Enabled 或水位推断可用/已应用。 |
+| Output | []Endpoint；仅在真实已应用配置及资格/节点限制证据齐备时展开，未应用、离线或不可用保留真实原因与时间。 |
 | Caller / actor | C24-F04;C24-F06;C24-F07;C24-F08 |
 | Calls | C09-F07;C01-F24;C23-F05;C23-F10 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 默认已应用配置，结合全局资格和节点限制生成同一endpoint快照；不可用返回原因，Draft标未应用，离线标数据时间。 |
+| State / side effect | 计划只读组合；F07 只给当前绑定与已入账 lifetime，F05 完整同步事实及实际应用配置来源尚待后继，不从中心保存或发送成功推断节点运行。 |
+| Result / debug | 结合全局资格、C23-F10 原因和真实已应用配置生成同一 endpoint 快照；不可用返回原因，Draft 标未应用，离线标数据时间。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

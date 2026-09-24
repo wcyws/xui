@@ -12,13 +12,13 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 | [PM01](../pm/PM01/README.md) | Node Platform Foundation | 24 | 68 | Wave 1 | XTLS/Xray-install |
 | [PM02](../pm/PM02/README.md) | Node Inventory, Credentials & Repositories | 41 | 113 | Wave 2 | remnawave/panel |
 | [PM03](../pm/PM03/README.md) | SSH Transport & Node Bootstrap | 20 | 65 | Wave 2 | XTLS/Xray-install |
-| [PM04](../pm/PM04/README.md) | Clients, Node Bindings & Repositories | 29 | 77 | Wave 2 | remnawave/panel / MHSanaei/3x-ui |
+| [PM04](../pm/PM04/README.md) | Clients, Node Bindings & Repositories | 28 | 74 | Wave 2 | remnawave/panel / MHSanaei/3x-ui |
 | [PM05](../pm/PM05/README.md) | Xray Domain & Protocol Model | 28 | 71 | Wave 1 | XTLS/Xray-core / MHSanaei/3x-ui |
 | [PM06](../pm/PM06/README.md) | Xray Stream, Security & Compiler | 37 | 108 | Wave 2 | XTLS/Xray-core / MHSanaei/3x-ui |
 | [PM07](../pm/PM07/README.md) | Controller Deployment & Push Planning | 18 | 66 | Wave 3 | XTLS/Xray-install / XTLS/Xray-core |
 | [PM08](../pm/PM08/README.md) | Node Core Runtime & Deployment Apply | 29 | 97 | Wave 2 | XTLS/Xray-core / XTLS/Xray-install |
 | [PM09](../pm/PM09/README.md) | Telemetry, Events & Dashboard Read Models | 42 | 113 | Wave 3 | remnawave/panel / MHSanaei/3x-ui |
-| [PM10](../pm/PM10/README.md) | Traffic, Quota & Node Autonomy | 44 | 128 | Wave 3 | XTLS/Xray-core / MHSanaei/3x-ui / remnawave/panel |
+| [PM10](../pm/PM10/README.md) | Traffic, Quota & Node Autonomy | 45 | 131 | Wave 3 | XTLS/Xray-core / MHSanaei/3x-ui / remnawave/panel |
 | [PM11](../pm/PM11/README.md) | Encrypted Relay & Repository | 23 | 63 | Wave 4 | xeefei/X-Panel / XTLS/Xray-core |
 | [PM12](../pm/PM12/README.md) | Domain, Cloudflare & Certificate Autonomy | 39 | 109 | Wave 4 | go-acme/lego / xeefei/X-Panel |
 | [PM13](../pm/PM13/README.md) | System Operations | 30 | 90 | Wave 4 | 无默认外部项目 |

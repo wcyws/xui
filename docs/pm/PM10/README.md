@@ -1,7 +1,7 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
 - 建议波次：Wave 3
-- 范围规模：44 个 Function ID / 128 Function Points
+- 范围规模：45 个 Function ID / 131 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 默认处理一个函数；确实不可分割时可处理一个最小内聚任务，并在任务说明中写清包含的 Function IDs。
 
@@ -61,7 +61,7 @@
 1. **Counter/Enforcement State** — N03-F10, N03-F11, N03-F12, N03-F13, N03-F14, N03-F15, N03-F16, N03-F17, N03-F23, N03-F24
 2. **Xray 流量采集** — N05-F01, N05-F02, N05-F03, N05-F04, N05-F05, N05-F06, N05-F07, N05-F08
 3. **配额/到期判定与本地执行** — N06-F01, N06-F02, N06-F03, N06-F04, N06-F05, N06-F06, N06-F07, N06-F08, N06-F09, N06-F10, N06-F11
-4. **Controller Traffic Policy/View** — C23-F01, C23-F03, C23-F04, C23-F05, C23-F06, C23-F08, C23-F09, C23-F10, C23-F11, C23-F12
+4. **Controller Traffic Policy/View** — C09-F07, C23-F01, C23-F03, C23-F04, C23-F05, C23-F06, C23-F08, C23-F09, C23-F10, C23-F11, C23-F12
 5. **Traffic adapters** — N02-F12, C02-F32, C02-F37, C02-F38, C02-F40
 
 这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
@@ -71,6 +71,7 @@
 | 模块 | 数量 | Function IDs |
 |---|---:|---|
 | C02 | 4 | C02-F32, C02-F37, C02-F38, C02-F40 |
+| C09 | 1 | C09-F07 |
 | C23 | 10 | C23-F01, C23-F03, C23-F04, C23-F05, C23-F06, C23-F08, C23-F09, C23-F10, C23-F11, C23-F12 |
 | N02 | 1 | N02-F12 |
 | N03 | 10 | N03-F10, N03-F11, N03-F12, N03-F13, N03-F14, N03-F15, N03-F16, N03-F17, N03-F23, N03-F24 |
@@ -126,6 +127,7 @@
 - Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
+- `C09-F07 ListClientNodes` 归 PM10：只组合 PM04 C01-F19 的完整当前 Binding 与 C23-F05 已交 repository 的可空已入账 lifetime 水位；保留 disabled/顺序/空与缺 Client 区别。全局 B cycle 与历史解绑贡献仍只从 F05 读，不映射为每节点 B 周期；F07 不给资格、同步或实际应用状态。
 - `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，完整 F11/F12 资格同步仍未实现。
 - PM10拥有中心B账本、节点A/本地贡献、策略/到期/reset与enforcement；PM04只给身份/关联，PM09搬运观察，PM07/PM08负责策略传输/应用。旧Inbound独立额度与每节点独立B不作为当前需求。
 - 节点保留持久累计贡献，中心保留已入账进度，重复采集/重连不能重复计入；连接恢复后补齐用量、重新汇总B并同步限制。具体wire/schema由对应实现任务冻结，不为此另造通用协议。
@@ -134,6 +136,8 @@
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
 ## 当前能力与剩余目标
+
+当前唯一产品任务为 [C09-F07 #1419](workers/c09-f07-client-node-view.md)，由本任 PM10 在 `codex/pm10-c09-f07-client-node-view-1419` 集成。固定 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103) 已确认 F19 和 F05 repository 在 main 可用；Worker 仅在冻结合同与跨 owner 文档发布后启动。本任务只交可调用只读服务，完整 F05/F12、节点持久执行回报、HTTP/UI 仍后继。
 
 - 单次真实采集：[N05-F01](workers/n05-f01-collect-traffic-once.md) 已实现并通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)，随 [PR #1349](https://github.com/wcyws/xui/pull/1349) 交付。完整持久 policy → 同一 Core boot 前后核对/一次非 reset Stats → canonical Client/inbound/outbound 与 node 累计；provider/read 失败零写，write 首错返回已提交 report。生产周期调用/完整已应用映射匹配仍是后继。
 - 计数链：ParseXrayStatName、ComputeDelta、三模式 ComputeNodeUsage 与持久 CounterRepo.Get 已交付。N05-F04 原样单次调用 N03-F12，按精确 scope 同条 SQLite statement 累计 directional lifetime totals、独立 cycleDelta，并替换 raw uplink/downlink 与 boot ID，返回 committed row。见[独立 cycle/原子写回](workers/n03-f12-n05-f04-independent-cycle-delta.md)。node 的 cycleDelta 采用 MAX/SUM/outbound-only 结果；`NodeUsageModeInboundOutbound` 仍为 SUM 兼容 alias。
@@ -222,6 +226,7 @@ Zcode: none（C23-F05本片为主线必需账本provider，不可投递；fresh�
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [c09-f07-client-node-view](workers/c09-f07-client-node-view.md)
 - [c23-f05-client-ledger-read](workers/c23-f05-client-ledger-read.md)
 - [c23-f11-contribution-ledger](workers/c23-f11-contribution-ledger.md)
 - [n05-f07-snapshot-traffic](workers/n05-f07-snapshot-traffic.md)
