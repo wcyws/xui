@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/controller/app"
 	"github.com/wcyws/xui/internal/controller/clients"
@@ -36,7 +37,7 @@ func TestClientNodeReaderListClientNodes(t *testing.T) {
 	for _, clientID := range []string{"client-main", "client-empty", "client-zero-missing-usage", "client-zero-real-usage"} {
 		seedClientNodeTestClient(t, db, clientID)
 	}
-	for _, nodeID := range []string{"node-a", "node-b", "node-zero"} {
+	for _, nodeID := range []string{"node-a", "node-b", "node-old", "node-zero"} {
 		seedClientNodeTestNode(t, db, nodeID)
 	}
 	bindings := storeclients.NewRepository(db, core.NewTransactor(db))
@@ -55,6 +56,20 @@ func TestClientNodeReaderListClientNodes(t *testing.T) {
 	if err != nil {
 		t.Fatalf("bind node-a: %v", err)
 	}
+	for _, clientID := range []string{"client-main", "client-empty"} {
+		if _, err := bindings.UpsertBinding(ctx, clients.NodeClientBinding{
+			NodeID: "node-old", ClientID: clientID, Enabled: true,
+		}); err != nil {
+			t.Fatalf("bind historical Node to %q: %v", clientID, err)
+		}
+	}
+	for _, clientID := range []string{"client-zero-missing-usage", "client-zero-real-usage"} {
+		if _, err := bindings.UpsertBinding(ctx, clients.NodeClientBinding{
+			NodeID: "node-zero", ClientID: clientID, Enabled: true,
+		}); err != nil {
+			t.Fatalf("bind zero Client %q: %v", clientID, err)
+		}
+	}
 
 	sourceTime := time.Date(2020, 1, 2, 3, 4, 5, 123456789, time.UTC)
 	ingest := func(nodeID, clientID string, up, down int64) controllertraffic.ContributionIngestResult {
@@ -72,8 +87,11 @@ func TestClientNodeReaderListClientNodes(t *testing.T) {
 		return result
 	}
 	booked := ingest("node-b", "client-main", 120, 45)
-	ingest("node-old", "client-main", 7, 9) // Historical contribution without a current binding.
+	ingest("node-old", "client-main", 7, 9)
 	ingest("node-old", "client-empty", 3, 4)
+	if _, err := db.Exec(`DELETE FROM node_client_bindings WHERE node_id = ?`, "node-old"); err != nil {
+		t.Fatalf("remove historical bindings: %v", err)
+	}
 	zeroMissing := ingest("node-zero", "client-zero-missing-usage", 0, 0)
 	ingest("node-zero", "client-zero-real-usage", 0, 0)
 	if _, err := db.Exec(`UPDATE client_traffic_usage SET cycle_uplink = 2, cycle_downlink = 3 WHERE client_id = ?`, "client-main"); err != nil {
@@ -123,8 +141,12 @@ func TestClientNodeReaderListClientNodes(t *testing.T) {
 	if err != nil || empty == nil || len(empty) != 0 {
 		t.Fatalf("existing unbound Client = %#v, %v, want nonnil empty", empty, err)
 	}
+	emptyLedger, err := ledger.GetClientLedger(ctx, "client-empty")
+	if err != nil || len(emptyLedger.Watermarks) != 1 || emptyLedger.Watermarks[0].NodeID != "node-old" {
+		t.Fatalf("historical contribution for unbound Client = %#v, %v", emptyLedger, err)
+	}
 	missing, err := reader.ListClientNodes(ctx, "client-missing")
-	if missing != nil || !errors.Is(err, sql.ErrNoRows) {
+	if missing != nil || !errors.Is(err, derrors.ErrNotFound) || !errors.Is(err, sql.ErrNoRows) {
 		t.Fatalf("missing Client = %#v, %v, want nil and F19 sql.ErrNoRows", missing, err)
 	}
 	for _, tc := range []struct {
@@ -135,8 +157,12 @@ func TestClientNodeReaderListClientNodes(t *testing.T) {
 		{"client-zero-real-usage", true},
 	} {
 		entries, err := reader.ListClientNodes(ctx, tc.clientID)
-		if err != nil || len(entries) != 0 {
-			t.Fatalf("unbound zero Client %q = %#v, %v", tc.clientID, entries, err)
+		if err != nil || len(entries) != 1 || entries[0].BookedLifetime == nil {
+			t.Fatalf("zero Client view %q = %#v, %v, want one nonnil booked watermark", tc.clientID, entries, err)
+		}
+		if entries[0].BookedLifetime.NodeID != "node-zero" || entries[0].BookedLifetime.UplinkHighWatermark != 0 ||
+			entries[0].BookedLifetime.DownlinkHighWatermark != 0 {
+			t.Fatalf("zero Client booked lifetime %q = %#v", tc.clientID, entries[0].BookedLifetime)
 		}
 		state, err := ledger.GetClientLedger(ctx, tc.clientID)
 		if err != nil || len(state.Watermarks) != 1 || (state.Usage != nil) != tc.usage {
