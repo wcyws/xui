@@ -4,23 +4,27 @@
 
 ## 当前协调与工作方式
 
-Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已正式接管并继续产品主线。
-[自动交接 #1409](https://github.com/wcyws/xui/issues/1409#issuecomment-5809209030) 已核前任最新 turn completed/error=null、final 交还写入权，且归档状态已读回；没有继承待返回下级。
-启动文档精简 [#1407](https://github.com/wcyws/xui/issues/1407)/[#1408](https://github.com/wcyws/xui/pull/1408) 已结束，不重做，也不限制后续产品推进。
-用户原文及边界见[接管记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#自动交接与继续项目)。
+Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已按用户最新“本轮完成我手动交接 先停止派发新任务”冻结新增派遣。
+[原文与边界](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#本轮收尾与手动交接)；本轮收尾 [#1414](https://github.com/wcyws/xui/issues/1414)。
+只收口已派工作，不自动创建继任；用户手动交接后由继任根据新授权fresh接管。没有在途产品PM/Worker。
+此前启动文档精简已结束，自动接管 [#1409](https://github.com/wcyws/xui/issues/1409) 已完成并核前任归档，不重做。
 
-账本后继仍属 [#1403](https://github.com/wcyws/xui/issues/1403)。固定 [Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707) 已 fresh 核验，无需重复评审。
-正式 PM04 `01a0d22c-a338-7231-af08-377ef9c327df` 已独立启动，任务 [#1411](https://github.com/wcyws/xui/issues/1411)，
-领域 tracking [#830](https://github.com/wcyws/xui/issues/830)，唯一分支 `codex/pm04-c01-f19-list-bindings-1411`。
-基线 `2b08d816bcaca90ba1caa2e50f3836863f007b27`，创建者已提交冻结入口 `8952ed2b266ed304c5cde78897182779efc06094`。
-本片交付 C01-F19 按 Client 读取完整节点绑定的 repository；PM负责冻结合同、实际 Reference、Worker、产品验收/合并与领域收口。
-允许 catalog 更新仅 C01-F19 章节/行；完整 C09-F07、C23-F12 与资格同步仍未实现，不计为本片已消费。
-0额度和缺policy的资格语义留到后续真实消费前裁决，不阻塞只读 F19。
+本任交付 PM04 C01-F19：[#1411](https://github.com/wcyws/xui/issues/1411) CLOSED、[#1413](https://github.com/wcyws/xui/pull/1413) MERGED `ecb6ad9977a45bb36357da55fd9cf0702dabbfda`。
+按 Client 只读取得完整绑定，含 disabled、按node_id排序，区分存在无绑定与NotFound；[领域合同/实际Reference/定向验证](../pm/PM04/workers/c01-f19-list-bindings-by-client-current.md)，
+[PM最终回执](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)。PM `01a0d22c-a338-7231-af08-377ef9c327df` 已自然 completed/error=null、归档并读回，干净工作树/任务分支收口；Worker生命周期由PM负责。
+Supervisor已核允许路径、catalog仅F19节/行、验收head与merge产品一致、共享main同步及真实消费边界，未接管产品终验。
+完整 C09-F07、C23-F12 与资格同步未交付，产品主线 [#1403](https://github.com/wcyws/xui/issues/1403) 保持 OPEN。
 
-旧 stacked [#222](https://github.com/wcyws/xui/issues/222)/[#223](https://github.com/wcyws/xui/pull/223) 的 metadata、head/base与完整patch已在新片开始前保全；
-继承边界见 #1411 冻结入口，不恢复、合并、rebase、关闭或改写旧对象。当前规则只在 [DELIVERY](DELIVERY.md) 和 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)。
-共享根、既有未跟踪资料、c002/锁、六保全refs、旧stack/bundle、Reviewer结论和试验资源继续保持。
-本页默认只取当前协调、主链缺口及保全章节；其余逐项能力按相关依赖读取。
+只读 Reviewer `01a0d238-6e7f-7b72-a5f1-7f2e5f36973b` 已在 [#1403返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103)，
+最新turn `01a0d238-718d-7960-8dbc-7373b5e6064b` completed/error=null，已归档并读回，干净工作树回收。现无待返回下级。
+交接后的候选是 PM10 C09-F07：组合真实 F19 绑定与 F05 已交账本读取，返回当前绑定和可空的已入账lifetime水位；
+不把水位当B周期份额或节点已执行状态，历史解绑贡献仍由F05保留。该判断目前仅是建议，F07合同/ownership及调用边尚未修改，实施未派遣；
+继任获继续授权后须先按完整判断与current核定精确文档授权/合同，再启动owning PM，不能将建议当已交付或已迁移。
+0额度和缺policy的资格语义仍留未来真实消费前裁决，不能提前阻塞只读关系/账本能力。
+
+旧 stacked #222/#223 的 metadata、head/base与完整patch已在F19开始前保全，原对象不恢复、合并、rebase、关闭或改写。
+共享根、既有未跟踪资料、c002/锁、六保全refs、旧stack/bundle、Reviewer结论和试验资源保持。
+当前规则只见 [DELIVERY](DELIVERY.md) 和 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，不沿旧模型/并发或记忆执行。
 
 ## 当前产品推进
 

@@ -71,3 +71,33 @@ Git/GitHub/Role 和 #1403 的[固定判断](https://github.com/wcyws/xui/issues/
 Worker、定向验证、产品合并和领域收口。若授权 catalog，只覆盖 F19 对应条目；计划消费者不得写成已接通。
 旧 #222/#223 不恢复、合并或改写；0 额度与缺 policy 的后续资格语义仍未裁决，但不阻塞只读绑定 repository。
 完成该片后继续依赖选择，普通收口不是停止点；需要关键业务裁决时再沿 Role 链提交用户。
+
+
+## 本轮收尾与手动交接
+
+F19交付、后继接口判断已启动后，用户最新原文：
+
+```text
+本轮完成我手动交接 先停止派发新任务
+```
+
+Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 据此立即冻结新增派遣，仅让已指派的
+C09-F07 Reviewer自然返回并收口。此次由用户手动交接，不自动创建继任；这是一轮明确边界，
+将来的继续授权须由继任fresh核对，不从此前自动交接要求推导本轮继续派遣。
+收尾文档见 [#1414](https://github.com/wcyws/xui/issues/1414)，产品主线 [#1403](https://github.com/wcyws/xui/issues/1403) 保持开放。
+
+本任已交付 PM04 C01-F19：[#1411](https://github.com/wcyws/xui/issues/1411) CLOSED，
+[#1413](https://github.com/wcyws/xui/pull/1413) MERGED `ecb6ad9977a45bb36357da55fd9cf0702dabbfda`。
+[PM最终包](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)保留实际Reference、定向SQLite验证和领域收口。
+Supervisor核了六文件allowlist、catalog仅F19节/行、PM验收head与merge产品一致及真实caller缺口；未重跑产品终验。
+PM最新turn completed/error=null与final已核，已归档并读回，干净工作树正常回收；Worker由PM收口。
+旧#222/#223在新片前已保全metadata/完整patch并保持原head/base，不恢复或改写。
+
+F19后仅已派一个只读Reviewer，问题固定于 [#1403接口范围](https://github.com/wcyws/xui/issues/1403#issuecomment-5809377190)，
+用于澄清C09-F07“节点用量与状态”输出与仅调用绑定repo之间的冲突，不重复F19终验、不派产品实现。
+[最终判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103)建议后续由PM10组合当前绑定和可空的已入账lifetime水位，
+保留全局B周期、历史解绑贡献和未来真实同步/执行状态的各自owner。仅记录候选；本轮未修改F07合同、ownership或调用边，也未派实施。
+Reviewer `01a0d238-6e7f-7b72-a5f1-7f2e5f36973b` 最新turn `01a0d238-718d-7960-8dbc-7373b5e6064b`
+completed/error=null与final已核，已归档并读回，干净工作树正常回收。本任无待返回下级；保持本任会话可见，供用户手动交接。
+本轮新增原文已无损保留，current与唯一索引同步；提醒和原文导航已有对应路由，不重复写动态状态。
+共享根、`.local/`、c002/锁、六refs、旧stack/bundle及试验资源保持，未自动创建继任。
