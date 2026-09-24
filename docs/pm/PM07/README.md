@@ -120,10 +120,14 @@
 - **Bundle 已交付**：[PR #1172](https://github.com/wcyws/xui/pull/1172) 合并 `949124c7016fdb3bf3b236a801ffdf133675a53d`，完成 BUNDLE-CONTRACT + N08-F02 及直接消费者迁移；[Issue #1171](https://github.com/wcyws/xui/issues/1171) 已关闭。共享 Bundle owner 仍为 PM07，Node target owner 仍为 PM08，未新增 Function 或调用边。领域 tracking 为 [#7](https://github.com/wcyws/xui/issues/7)，其中旧交付回执只证明对应版本。
 - **单运行状态与读取基础已交付**：后续 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。v6 前向迁移已以 `running_config` 替换 `core_slots`，旧 SlotRepo/GetSlots/slot.list 与 A/B collector 已由单运行状态服务、`runtime.status` 和 PM09 collector 替代，不保留旧 API 别名。历史 migration 身份保留；唯一旧 active 元数据仅作 unknown 来源，不冒充已确认运行。
 - **消费边界**：PM08 已有 Bundle target、提取、候选配置检查与 policy 存储；运行状态仓库消费共享 RuntimeState/Status，状态服务供 IPC 与 PM09 读取。结果 DTO、仓库 Upsert 和语法检查均不证明真实配置已运行，policy 落库也不证明限制已执行。
-- **本轮活动任务**：[C19-F01 同次 revision 与 collection Bundle 子片 #1474](https://github.com/wcyws/xui/issues/1474)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)，tracking [#7](https://github.com/wcyws/xui/issues/7)。正式 PM `PM07-1474` / thread `01a0d3bf-2b25-77e1-9cee-4be2603b24a0`，assigned cwd `/work/xui/.worktrees/pm07-c19-f01-1474`，唯一产品分支 `codex/pm07-c19-f01-collection-bundle`；最短接口、错误与证据见[冻结 task](workers/c19-f01-collection-bundle.md)。基线为 `f17bc3ac1893bfceba22434cec34edb0291135d6`，已集入上级协调文档 #1476；Worker 启动/验收和最终 PR 以本 task 与 tracking 的实证更新。
+- **本轮已验收子片**：[C19-F01 同次 revision 与 collection Bundle #1474](https://github.com/wcyws/xui/issues/1474) 在唯一[产品 PR #1477](https://github.com/wcyws/xui/pull/1477)；固定产品 head `a9f1ef098eb6e56484eba7fa5ef1b5f1c3f88e96`，PM07 [独立验收](https://github.com/wcyws/xui/pull/1477#issuecomment-5816007836)通过真实同库→wire→Node 读取与错误零产物定向证明。正式 PM `PM07-1474` / thread `01a0d3bf-2b25-77e1-9cee-4be2603b24a0`，唯一产品分支 `codex/pm07-c19-f01-collection-bundle`；Worker `WORKER-PM07-1474`/thread `01a0d3c6-b623-7a82-9a22-c19d66dfd2a2` 已 accepted、自然 final、归档并回收干净 detached 树。接口、Reference、精确证据与生命周期见[本片 task](workers/c19-f01-collection-bundle.md)；PR/Issue 最终状态见[tracking #7](https://github.com/wcyws/xui/issues/7)。
 - **仍未闭合**：完整 C19-F01 `PrepareDeployment`、PM10 资格/额度、Push、节点实际 Core/maps 配对与 Apply/失败恢复、限制重施加、运行回报和中心已应用确认。PM17 frozen/revision、PM06 builder、PM10 四字段投影是已交付 provider，不重复开发。节点其他 state、计数/raw baseline、配置/二进制以及必要失败恢复能力继续保留；已交付的运行状态迁移不能再列为待开发。
 
 旧文档专项 [#1303](https://github.com/wcyws/xui/issues/1303) 的[第二轮报告](DOCUMENT_REVIEW_1303.md)仅作既有证据，本轮不恢复该任务或旧 Worker。
+
+## 本片下游交接
+
+caller 先用同一次 `CompileFrozen` 的整体经 `CreateRevision` 保存，再显式 `GetNodeQuota(ctx, revision.Frozen.Compiled.NodeID)`；成功后调用 `deployment.BuildCollectionBundle(revision, quota)`。返回 Bundle v2 的 manifest 使用该 revision ID/node/Core/version，两个组件分别是原 final Core JSON 与严格四字段 collection policy。缺 Node A 原样停止于 `GetNodeQuota` NotFound；本函数错 Node/mode/maps/Core JSON 返回 nil Bundle 并保 cause。下游只能把它当同次 Bundle 组装输入，不能据此宣称资格、额度、实际 Core/maps 配对、Push、Apply 或 applied 完成。
 
 ## 接口与任务证据
 

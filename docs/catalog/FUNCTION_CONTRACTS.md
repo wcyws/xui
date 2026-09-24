@@ -4734,14 +4734,14 @@
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
-| Responsibility | Validate、Compile、CreateRevision、BuildBundle。 |
-| Input | 中心已保存配置及本次身份/策略输入 |
-| Output | DeploymentPlan |
+| Responsibility | 完整 F01 仍需 Validate、Compile、CreateRevision、BuildBundle。#1474 已交 `BuildCollectionBundle` 子片：同次已持久 revision 的 Compiled 经 PM10 `BuildCollectionPolicy`、既有 `MarshalJSON`、PM06 `BuildDeploymentBundle` 组装 Core+collection Bundle。 |
+| Input | 完整目标为中心已保存配置及本次身份/策略输入。#1474 子片接收 caller 已持久 `NodeRevision{RevisionID,Frozen.Compiled}` 与显式 `NodeQuotaPolicy`（由 `GetNodeQuota` 取得）；不回读最新 Draft/身份补 maps。 |
+| Output | 完整目标为 DeploymentPlan。#1474 子片返回既有 Bundle v2：同一 revision/node/Core/version、final Core JSON、原 mode 与 ClientID/CoreEmail、InboundID/Tag、OutboundID/Tag 三组原序 final maps 的严格四字段 collection policy；不含资格/额度或 applied。 |
 | Caller / actor | C19-F04 |
 | Calls | C10-F05;C10-F06;C10-F08;C17-F09;C23-F09 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 固定本次配置标识、Core配置与匹配策略；准备失败不连接节点。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | #1474 纯组装，不读写 DB/SSH/Node、不生成 ID 或重编译；revision 已由 caller 持久，Node A policy 显式传入。完整 PrepareDeployment、B 资格/额度/0 额度、Push/Apply/applied 仍待后继。 |
+| Result / debug | #1474 三段任一失败返回 nil Bundle，以 `%w` 保留 provider cause 与阶段；错 Node、mode/maps、Core JSON 报具体原因，不回显配置/凭据。缺 A policy 保留 caller 的 `GetNodeQuota` NotFound；不报告节点 applied。 |
+| Minimal verification | #1474 真实生产迁移同库持久 Draft/Client/Binding/Quota → 一次 CompileFrozen → CreateRevision → GetNodeQuota → 本片 → wire → 既有 Inspect/Extract；核同一 revision/final JSON/三 mode/原序 maps，源变更后不补最新值；错误 nil 产物、保 cause、输入与持久状态不变。仅本片定向验证，不重复下游终验。 |
 
 
 ## C19-F02 — `UploadDeployment(plan)`
