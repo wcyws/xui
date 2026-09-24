@@ -11,7 +11,7 @@
 模型规则优先项[#1401](https://github.com/wcyws/xui/issues/1401)/[#1402](https://github.com/wcyws/xui/pull/1402)已完成合并：Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余获准Codex辅助角色Sol/max，12份Worker入口及PM模板同步，21份文档进入main。唯一矩阵见[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮原文/验证](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)保留。之后按授权继续[#1403](https://github.com/wcyws/xui/issues/1403)账本读写后的最小跨域依赖判断，旧轮手动收尾不构成本轮停令。
 
 
-后继Reviewer工作树初始化失败：用户提供`Codex app-server is not available`，原请求`client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`无真实task/turn或新工作树。现有远端app-server通过WebSocket握手/initialize/thread-read只读核验；故障在桌面创建流程取得连接这一层，具体客户端原因尚未确认。需要桌面重新连接capi后重试原请求，工具无该重置/重试接口；不重复新建。原错误、核验和恢复入口见[本轮记录](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md#后继创建失败与连接核验)，[#1403](https://github.com/wcyws/xui/issues/1403)/Draft[#1404](https://github.com/wcyws/xui/pull/1404)未收口。模型优先项已完成，产品后继尚未启动。
+原Reviewer工作树创建报`Codex app-server is not available`，未生成task或新工作树；既有远端app-server已通过只读WebSocket握手/initialize/thread-read。用户明确“已经重启了再试一次”后，fresh确认无原Reviewer，按授权重试一次；新请求`client-new-thread:d2d81c4e-f804-4460-9dc5-3e7f3cd321d8`尚待真实启动核验，不能记Active或成功，不再自动重试。完整原文/错误及恢复记录见[本轮记录](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md#重启后的一次授权重试)，[#1403](https://github.com/wcyws/xui/issues/1403)/Draft[#1404](https://github.com/wcyws/xui/pull/1404)未收口。模型优先项已完成，产品后继尚未启动。
 
 ## 当前产品推进
 

@@ -68,3 +68,13 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 定位边界：桌面工作树创建流程报告app-server不可用，但远端服务当前可响应；尚无桌面日志能区分客户端连接绑定、主机选择或瞬时连接失效。Git仓库/origin/main可读、空间充足；origin/HEAD缺失没有本次因果证据，不修改它。当前工具没有重置桌面SSH连接或重试clientThreadId的接口，需要桌面端重新连接capi并重试原失败请求；不重新创建或改用替代Role。
 
 本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)仍未完成。恢复后先取得原请求对应真实task，核最新turn、Sol/max与完全访问，取得本链最新current，再接收原Review结论。该工具故障不是用户停令、产品合同或模型额度blocker。模型优先项#1402保持完成；Supervisor未交接或归档自身，共享根与指定保全资源保持。
+
+## 重启后的一次授权重试
+
+用户原文：
+
+```text
+已经重启了再试一次
+```
+
+先fresh核原生列表与本机state，原失败请求仍未生成Reviewer。按用户本次明确授权，以同一#1403任务、同一XUI项目及Sol/max/worktree配置重试一次；新请求`client-new-thread:d2d81c4e-f804-4460-9dc5-3e7f3cd321d8`，host `remote-ssh-codex-managed:capi`。当前只得到请求接收回执，真实task/worktree及启动配置仍需核验；不把回执当成功、不再自动重试。
