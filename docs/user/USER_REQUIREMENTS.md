@@ -50,8 +50,7 @@
 
 ## Role 与委派原则
 
-- 2026-09-12 用户升级默认模型：Supervisor、Reviewer、PM 使用 `gpt-6-astra` / `medium`；Worker
-  默认 `gpt-5.6-luna` / `max`；2026-09-14 用户授权该模型不可用时改用 `gpt-5.6-terra` / `max`，以后无需重复提醒或批准。其余 Role 规则不变，唯一模型矩阵仍在 `DELIVERY.md`。
+- 2026-09-24 用户优先要求统一所有当前文档/规则：Supervisor使用`gpt-6-astra` / `high`，Worker使用`gpt-6-sol` / `high`，Reviewer、PM及其余Codex辅助角色使用`gpt-6-sol` / `max`；`HIGN`更正为`high`。新矩阵替代旧默认和Luna→Terra切换规则；先完成此项再继续主线，唯一模型矩阵见`DELIVERY.md`。原文见[本轮接管记录](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)。
 - Supervisor 保持轻量，只管理全局入口、高层状态、PM 派遣、冲突和文档路由；不越级管理 Worker，
   不亲自实现、终验、返修或合并产品代码。
 - PM 管理并验收自己的 Worker；Reviewer 只用于真实的跨 PM、架构、ownership、Reference 或阶段收敛
@@ -106,7 +105,7 @@
 
 ## 当前接管与文档维护
 
-- 2026-09-22 用户明确本轮完成后由其手动交接，并要求说明Zcode情况和项目大体进度。本轮停止新增派遣，等待已派PM自然收口后提供完整可复制提示，保留本任务可见、不自动创建继任；[原文](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md#2026-09-22-用户指定本轮手动交接)。不改变未来未指定时默认自动交接规则。
+- 2026-09-24 用户指定新正式Supervisor接管，完整读取前轮入账接续记录及手动继任提示，fresh核对#1397最终包、Git/GitHub与Role，确认前任自然完成且无活动工作后归档。共享`/work/xui`永不回收；不重做已交付能力，不把上一轮手动收尾当成本轮停令。优先统一模型规则后继续最小主线；[完整原文](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)。
 
 - 2026-09-21 目录归位及入账仓库交付后自动继任，fresh接管并持续最小主线，不重复已完成目录整理或恢复旧Role。目录来源/保留/影响修复见[目录记录](../archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md)，本任完整委派与自然接管见[入账接续记录](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。文档即时取得和项目目录边界继续有效，前轮交接不是继任停令。
 

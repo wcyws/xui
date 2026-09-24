@@ -74,7 +74,7 @@ GitHub 远端允许长期存在的分支只有：`main`、仍有 Open PR 的任�
 5. **回收**：integrating PM 在合并后确认远端 head branch 删除，并回收干净的临时 worktree 和已合并
    本地分支；存在未提交内容时禁止强删，必须在 tracking issue 记录文件、负责人和处理条件。
 
-Worker 创建返回排队回执时只读核验原请求是否 materialize，不重复创建。启动明确失败、prompt conflict，或回读确认任务异常中断且尚未完成时，PM 才把该链记为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。等待超时、查询错误、idle 或自然 completed 本身不是失败；先按 DELIVERY 核对最新 turn 与最终返回。Luna模型不可用且Terra可用时先按DELIVERY在原任务切换，不重新创建。若 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用且无可用的已授权模型：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再重复询问额度或作额外额度探测；恢复仍按唯一启动链核对任务、Git/GitHub 和允许路径。GitHub 状态是恢复记录，不得反向证明 Role Active；若确认PM任务也异常中断且尚未完成，由Supervisor按DELIVERY处理原PM恢复，不能越级处理Worker。
+Worker 创建返回排队回执时只读核验原请求是否 materialize，不重复创建。启动明确失败、prompt conflict，或回读确认任务异常中断且尚未完成时，PM 才把该链记为 blocker/RED，保全分支与 worktree 并停止创建新 Worker。等待超时、查询错误、idle 或自然 completed 本身不是失败；先按 DELIVERY 核对最新 turn 与最终返回。模型与reasoning按DELIVERY当前矩阵核对，继续原任务时显式传入；不从历史模型切换记录推导新的替代授权。若 fresh 错误明确仅为当前用户 token、credits 或 usage limit 不可用且无可用的已授权模型：不记项目 blocker/RED，保留原 Session 且不归档、不创建替代 Role，等待用户重置；用户发送“继续”即表示同一 Linux 用户下额度已恢复，直接续跑同一任务链，不再重复询问额度或作额外额度探测；恢复仍按唯一启动链核对任务、Git/GitHub 和允许路径。GitHub 状态是恢复记录，不得反向证明 Role Active；若确认PM任务也异常中断且尚未完成，由Supervisor按DELIVERY处理原PM恢复，不能越级处理Worker。
 
 Ready handoff 的 PM README 更新在合并前只存在于目标 PR 分支时，`main` 上的旧副本不代表任务可以重复
 启动。integrating PM 以 fresh PR metadata、exact head 和 PR 分支 README 为准完成合并收口；Supervisor

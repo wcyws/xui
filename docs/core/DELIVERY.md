@@ -30,13 +30,14 @@ Supervisor（长期、轻量、面向用户）
 
 | Role | 固定模型 | Reasoning | 新 Session 创建者 |
 |---|---|---|---|
-| Supervisor | `gpt-6-astra` | `medium` | 用户；或当前 Supervisor（正式交接） |
-| Reviewer | `gpt-6-astra` | `medium` | Supervisor |
-| PM | `gpt-6-astra` | `medium` | Supervisor |
-| Worker | 默认 `gpt-5.6-luna`；不可用时 `gpt-5.6-terra` | `max` | 所属 PM |
+| Supervisor | `gpt-6-astra` | `high` | 用户；或当前 Supervisor（正式交接） |
+| Reviewer | `gpt-6-sol` | `max` | Supervisor |
+| PM | `gpt-6-sol` | `max` | Supervisor |
+| Worker | `gpt-6-sol` | `high` | 所属 PM |
 
-- 本表仅适用于 XUI。2026-09-14 用户已授权 Worker 的 Luna max 确认不可用时由 PM 在原任务切换 Terra max，后续无需重复询问；PM 记录实际模型和不可用原因，不把未查明的 systemError 一概当作模型故障，也不据此重复创建。其他模型变更仍须用户明确通知。
-- 本表与本节只适用于 Codex 正式 Role。Zcode 已启用的公开异步接口只按 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 执行，不表示外部执行端正在运行。Supervisor/PM 必须按其职责读取；Worker 不读取、管理或等待，Reviewer 只在相关全局判断中读取。本文件不复制其内部规则。
+- 本表仅适用于 XUI，按2026-09-24用户最新裁决执行；`GPT-6-SOL-HIGN`规范为模型`gpt-6-sol`与reasoning `high`两个配置项。此矩阵替代旧默认及其Luna→Terra切换规则；不据旧授权推导Sol不可用时的替代模型。其余Codex辅助角色（含获准使用的subagent）使用`gpt-6-sol` / `max`。其他模型变更须用户明确通知。
+- 创建、恢复或继续任务时显式传入对应model与reasoning，并核对实际任务/turn元数据；未查明的systemError不能当作模型故障，不据此重复创建。历史原文和已完成任务的实际模型保留为证据，不是新启动规则。
+- 本表定义Codex正式Role，辅助agent的模型规则仅按上方补充执行。Zcode 已启用的公开异步接口只按 [`ZCODE_COLLABORATION.md`](ZCODE_COLLABORATION.md) 执行，不表示外部执行端正在运行。Supervisor/PM 必须按其职责读取；Worker 不读取、管理或等待，Reviewer 只在相关全局判断中读取。本文件不复制其内部规则。
 - 正式 Codex Role 链：Supervisor 创建独立 Reviewer/PM Session，PM 创建独立 Worker Session；模型、reasoning、ownership、文档和 GitHub 规则按本节执行。
 - 创建者必须在每个 Supervisor/Reviewer/PM/Worker 启动提示中显式写明：唯一启动链、Role route、权属 current、
   允许的代码与文档路径、阶段性整理责任、相关文档更新的及时发布/取得/回执责任、按相关性归档及同步索引责任、需要展开的历史对象和冲突上报链。
@@ -46,7 +47,7 @@ Supervisor（长期、轻量、面向用户）
 - 新 Role 或独立新任务使用新正式 Session，不把旧 Session 改派为另一 Role。恢复、返修或继续同一未完成任务不属于新建，应沿原任务及 Issue/branch/PR 核对；用户明确要求复用时按该授权执行，不因旧 turn 已结束就重复创建。已交付能力不重复实施；同一文档总任务的后续复核不等于重做已交付产品。旧轮停止/交接要求须注明适用任务；用户已开启新一轮并授权继续时，直接替换失效 current，原文留 archive，不把旧轮停止继承为新轮禁令。
 - 用户已明确授权按实际需要直接 create_thread，无需逐次批准。若新建失败且未收到任何回复，立即停止创建，不重试新建、不另建替代 Session；保留原请求和回执，只读查询是否已有结果，避免冗余。排队 clientThreadId 只证明请求已接受，仍须核验实际任务；这不是产品方向确认要求。
 - “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
-- Subagent 是正式 Session 内的辅助单元，不是正式 Role，不受本表模型和 Session 限制；Worker 也可以调用自己的 Subagent。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
+- Subagent 是正式 Session 内的辅助单元，不是正式 Role；模型按上方辅助角色规则，Session身份不替代正式Role。父任务获准使用辅助agent时，Worker也可在自身范围内调用。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
 - 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
 - 正式 Role 使用创建或恢复流程实际分配给本任务的 cwd；“assigned cwd”不等于“必须是隔离 worktree”。
   Supervisor 的用户协调、调度、只读核对与权属文档维护不以独立 worktree 为前提；本任务实际分配为

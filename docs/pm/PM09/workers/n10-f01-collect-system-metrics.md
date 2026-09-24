@@ -6,7 +6,7 @@ PM09 唯一任务；[Function #1360](https://github.com/wcyws/xui/issues/1360)�
 
 实际 assigned cwd 的 docs/README.md → docs/user/USER_REQUIREMENTS.md → docs/user/USER_DIALOGUE.md 索引 → docs/archive/README.md 索引 → 本 Worker task/current → fresh Session/Git/GitHub/catalog/实际代码。读 docs/core/DELIVERY.md、GITHUB.md。Worker 仅展开本片 Reference 与现有 metrics 两个 collector 接口；F04 最终历史证据 #805 issuecomment-5749632046 按需，不通读旧 task/全部 catalog。旧 Supervisor 冻结只属前轮，本轮用户已授权开发。
 
-正式 Worker：独立原生可见可恢复 Session，gpt-5.6-luna/max、danger-full-access/never；使用当前 Linux 用户自己的 HOME/CODEX_HOME/gh 认证与 sudo 能力，启动现场记录实际模型/权限/cwd/基线。不借用他人环境、不另建替代 workspace、不编辑共享 /work/xui。Luna 确认不可用由 PM 在原任务切 Terra/max；不重复新建。Worker → PM → Supervisor 冲突链；普通实现技术自主解决，越界先报 PM。Worker 不读取/管理/等待 Zcode。
+正式 Worker：独立原生可见可恢复 Session，模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never；使用当前 Linux 用户自己的 HOME/CODEX_HOME/gh 认证与 sudo 能力，启动现场记录实际模型/权限/cwd/基线。不借用他人环境、不另建替代 workspace、不编辑共享 /work/xui。继续原任务时由PM核当前配置；不重复新建。Worker → PM → Supervisor 冲突链；普通实现技术自主解决，越界先报 PM。Worker 不读取/管理/等待 Zcode。
 
 Worker 维护本 task current、实现/验证/Reference 证据及唯一 Issue/PR，阶段性清理失效 current，保留有效来源；需要领域/全局 route/index/历史迁移时给 PM 精确位置，不扩大允许路径。PM 管 README/tracking/catalog、独立验收/原任务返修/原 PR 合并/归档回核和分支目录回收。Worker 完成提交推送、PR 后自然最终返回并停止修改；不自行合并、归档、回收或开启下一 Function。
 

@@ -6,7 +6,7 @@ PM17；[Function #1332](https://github.com/wcyws/xui/issues/1332)；[tracking #1
 
 从实际 assigned cwd 的 docs/README.md 唯一链开始：USER_REQUIREMENTS → USER_DIALOGUE索引 → archive索引 → 本Worker task；再读 DELIVERY/GITHUB 和相关实际代码。仅按需展开 [F06](c10-f06-frozen-compilation.md)、[F23](c01-f23-create-revision.md) 与 [Reviewer精确结论](https://github.com/wcyws/xui/issues/1325#issuecomment-5740303066)。不恢复已结束F06/F23，不通读历史。
 
-正式 Worker 使用 Luna/max、完全访问/never，核实当前Linux用户自己的HOME/CODEX_HOME/认证与sudo能力；不可用时由PM确认并在同一任务切Terra/max。使用实际分配目录，不自行另建/替换工作树。Worker维护本task current/接口/Reference/证据，阶段性清理过时状态，保留有效证据与链接；不管理README/catalog/tracking或Zcode。普通选择先读Reference并自主择优；真实合同/ownership冲突沿 Worker→PM→Supervisor，不擅自扩界。
+正式 Worker 模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)、完全访问/never，核实当前Linux用户自己的HOME/CODEX_HOME/认证与sudo能力；继续原任务时由PM核当前配置。使用实际分配目录，不自行另建/替换工作树。Worker维护本task current/接口/Reference/证据，阶段性清理过时状态，保留有效证据与链接；不管理README/catalog/tracking或Zcode。普通选择先读Reference并自主择优；真实合同/ownership冲突沿 Worker→PM→Supervisor，不擅自扩界。
 
 ## 冻结最小合同
 

@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-24 正式接管与Role模型规则统一](2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)
+
 - [2026-09-21 入账仓库交付后自动接续](2026-09-21_USER_LEDGER_CONTINUATION.md)
 
 - [2026-09-21 项目目录归位与自动接管](2026-09-21_USER_DIRECTORY_TAKEOVER.md)
