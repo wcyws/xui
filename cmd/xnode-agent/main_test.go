@@ -21,7 +21,7 @@ import (
 
 func TestAgentProcessSignalStopsCanonicalConfig(t *testing.T) {
 	if err := exec.Command("sudo", "-n", "true").Run(); err != nil {
-		t.Fatalf("isolated chroot requires noninteractive sudo: %v", err)
+		t.Skipf("isolated chroot requires noninteractive sudo: %v", err)
 	}
 	root := t.TempDir()
 	for _, directory := range []string{"etc/xui/agent", "var/lib/xui", "run/xui"} {
