@@ -31,4 +31,5 @@ Worker 的最小证明：复用 `openClientDB`、`seedBindingClient`、`seedBind
 
 ## Worker/PM 回执与收口
 
-Worker cwd、detached HEAD、threadId/turnId、实际 model/effort/权限与列表可见回执，文档版本 fetch/read/集成回执，代码提交及定向验证由 PM 在启动与返回时补录。Worker 只改本文件的自身证据；跨路径缺口给 PM 精确交接。产品 exact head/唯一 PR/Issue、领域收口、Worker 归档与 Zcode Reserve 判断在 PM 验收后记录；冻结合同不冒充已交付。
+- Worker 已分配 `/work/xui/.worktrees/pm04-c01-f19-worker-1411`，detached/clean HEAD `67880f314beb8f51ad35289f2d85b1393ec247b5`，无第二实现分支。现有 App Server `0.156.1` 创建回执：正式 thread `01a0d230-6154-7322-b603-b8b2af706ecf`、非空 turn `01a0d230-8366-7291-8e79-187ff1c29574`；`thread/list` 按 cwd 查询一条且可见，`thread/read` 为 `inProgress/error=null`；实际 `turn_context` 为 `gpt-6-sol/high`、该 cwd、`danger-full-access/never`。原始回执保存在项目 `/work/xui/.local/pm04-f19-1411/worker-{created,started}.json`。
+- Worker 文档新版本 fetch/read/集成回执、代码提交及定向验证待其在原 thread 返回。Worker 只改本文件的自身证据；跨路径缺口给 PM 精确交接。产品 exact head/唯一 PR/Issue、领域收口、Worker 归档与 Zcode Reserve 判断在 PM 验收后记录；启动回执不冒充已交付。

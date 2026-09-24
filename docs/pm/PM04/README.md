@@ -101,7 +101,7 @@
 
 ## 当前状态
 
-[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。当前唯一产品任务是 [#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md)：按全局 Client 只读枚举完整节点绑定，含 disabled，按 node_id 排序；计划调用方 C09-F03/C09-F07 尚未接入。PM assigned `/work/xui/.worktrees/pm04-c01-f19-1411`，唯一分支 `codex/pm04-c01-f19-list-bindings-1411`，基线 `2b08d816bcaca90ba1caa2e50f3836863f007b27`；正式 Worker 启动回执见任务文件。已实现能力与证据如下，不能按旧起步顺序重复派遣。
+[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。当前唯一产品任务是 [#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md)：按全局 Client 只读枚举完整节点绑定，含 disabled，按 node_id 排序；计划调用方 C09-F03/C09-F07 尚未接入。PM assigned `/work/xui/.worktrees/pm04-c01-f19-1411`，唯一分支 `codex/pm04-c01-f19-list-bindings-1411`，基线 `2b08d816bcaca90ba1caa2e50f3836863f007b27`；正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已从冻结提交 `67880f31` 在独立 detached 工作树启动，实际配置与可见性回执见任务文件。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |
 |---|---|---|
