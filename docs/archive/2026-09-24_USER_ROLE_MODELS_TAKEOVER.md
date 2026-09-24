@@ -39,3 +39,9 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 优先项交付后继续账本之后的最小依赖判断：资格计算、按Client绑定读取、节点限制及执行回报、生产Agent/SSH/polling/store/applied仍有独立缺口；不得用nil/noop、空策略或默认版本拼成已完成链。Zcode在自然调度/等待/收口fresh核公开返回，主线必需provider不投，仍不专门找活或声称后台通知。
 
 验证：本次相关文档244个本地链接目标可达，新DELIVERY锚点存在；12份领域task各仅一个模型规则段变化，原手动交接全文字节不变，产品代码无差异，git diff --check通过。模型残留均归原始表达或已发生运行证据；未声称全局文档全文审核。
+
+## 优先项合并与主线继续
+
+[#1402](https://github.com/wcyws/xui/pull/1402) MERGED、#1401 CLOSED，final `16151d4a0d3a6eacb0412a266b46d3b2606e2b8c`，merge `5db166056e437a763e89e65c398b59066f103cde`；21份文档进入main，fetch后HEAD/main/origin/main一致且干净，唯一模型文档分支已回收。[最终回执](https://github.com/wcyws/xui/issues/1401#issuecomment-5806284264)留证。
+
+按用户先完成优先项的顺序，之后建立独立产品接续协调[#1403](https://github.com/wcyws/xui/issues/1403)。安排限定只读Reviewer判断账本读写之后的真实跨PM依赖，创建指定Sol/max；以实际任务启动回执核model/effort，不把排队当作已运行。Reviewer无仓库写入/产品终验/Worker创建权，完整结论落#1403。后续产品及领域文档由owning PM负责。

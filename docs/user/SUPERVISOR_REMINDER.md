@@ -8,7 +8,7 @@
 
 前任最新turn自然completed/error=null、无待返回工作，已处于归档状态；原Reviewer/PM也已归档，无活动下级，不重复恢复或归档。共享`/work/xui`永不回收；c002/锁、六refs、旧stack/bundle继续保全。目录整理和账本读写子片均已合并，不重做。
 
-模型规则优先交付[#1401](https://github.com/wcyws/xui/issues/1401)：统一Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余Codex辅助角色Sol/max；HIGN更正为high，模型与reasoning分别配置。唯一矩阵在[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮完整原文与核验范围](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)留证。规则改动与引用核验已完成，合并后按fresh跨域依赖选择账本之后的最小后继；前轮手动收尾不构成本轮停令。
+模型规则优先项[#1401](https://github.com/wcyws/xui/issues/1401)/[#1402](https://github.com/wcyws/xui/pull/1402)已完成合并：Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余获准Codex辅助角色Sol/max，12份Worker入口及PM模板同步，21份文档进入main。唯一矩阵见[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮原文/验证](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)保留。之后按授权继续[#1403](https://github.com/wcyws/xui/issues/1403)账本读写后的最小跨域依赖判断，旧轮手动收尾不构成本轮停令。
 
 
 ## 已交付文档结果
