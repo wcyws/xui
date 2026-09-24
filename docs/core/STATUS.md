@@ -8,7 +8,7 @@
 
 PM→Worker→PM 的两轮执行已自然完成，两个试验会话/工作树保留作证据，不再派新试验。当前方式不依赖桌面创建工具；桌面缓存滞后时直接读 App Server。用户不要求继续定位旧客户端故障；原错误不再阻塞采用已验证路径，原文与证据见 [本轮记录](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。
 
-既有账本后继 [#1403](https://github.com/wcyws/xui/issues/1403)/[文档 PR #1404](https://github.com/wcyws/xui/pull/1404)仍须由原任务按新规则同步和接续；本轮只交付工作方式文档，不启动产品后继，不把试验 PM 当作产品 PM。共享 `/work/xui`、c002/锁、六 refs、旧 stack/bundle 及其他明确保全资源保持；不恢复已交付产品或已结束 Role。
+既有账本后继 [#1403](https://github.com/wcyws/xui/issues/1403)/[文档 PR #1404](https://github.com/wcyws/xui/pull/1404)保留原任务归属，后继按新规则接续，精确文档取得/集成回执见 #1405；本轮只交付工作方式文档，不启动产品后继，不把试验 PM 当作产品 PM。共享 `/work/xui`、c002/锁、六 refs、旧 stack/bundle 及其他明确保全资源保持；不恢复已交付产品或已结束 Role。
 
 
 ## 当前产品推进

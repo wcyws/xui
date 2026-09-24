@@ -137,7 +137,7 @@ started = call("turn/start", {
 直接读取，不密集轮询、不新建后台监控。超时、idle/notLoaded 或缓存陈旧都不是重派依据。
 
 恢复不创建新 ID；参数使用 `thread/start` 同名 model、config、approvalPolicy、sandbox，只增加原
-`threadId`，保持已分配 cwd。随后发非空 `turn/start`。创建者重连不代表子任务必须重启，先读实际状态。
+`threadId`，保持已分配 cwd。随后发非空 `turn/start`，显式 `effort` 覆盖恢复回执中可能仍保留的旧值，并核对实际 turn；不能仅凭 `thread/resume.config` 推定 reasoning 已改变。创建者重连不代表子任务必须重启，先读实际状态。
 所有发消息动作仍按 Supervisor→PM/Reviewer、PM→Worker 的职责链执行；下级完成后留下 final 与持久
 证据，由上级读取，禁止为“回传”主动启动父任务的新 turn、让已结束主线意外复工。
 
