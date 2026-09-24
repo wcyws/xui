@@ -141,6 +141,8 @@
 
 本片只交可调用纯投影；不决定 quota bytes、B 资格或 0 额度，不重编译/读最新 view/反推 JSON，不组 Bundle、下发或确认实际 Core 匹配，不计完整 F09 的 2 points。PM07 C19-F01、PM08 Apply/配对与 PM01 周期采集仍需独立消费。本轮正式 Controller 贡献轮询已由 PM00 #1459 接通，本片不重复实现。
 
+冻结 task/README 从 `4523c7251fbb63200e3b4980b43a3331cb1e4759` 发布；唯一 [Draft PR #1467](https://github.com/wcyws/xui/pull/1467) 已建立。PM 分配唯一 Worker `WORKER-PM10-1464` / thread `01a0d3a5-6a82-7b20-aaf1-daf3f4302a72` 至 `/work/xui/.worktrees/pm10-c23-f09-worker-1464`，实际 detached 基线同 `4523c725`、非空 turn `01a0d3a5-caf7-7ed3-93a3-846f229fd06d` 已 inProgress/error=null，thread/start 与 live/read/list 均核 `gpt-6-sol/high`、`danger-full-access/never`、同 cwd/HEAD。Worker 自有环境与成果以其回执和 PM 后续验收为准；PM 独占其后续生命周期。
+
 ## 当前能力与剩余目标
 
 已交付 [C09-F07 #1419](workers/c09-f07-client-node-view.md) 的可调用只读服务由唯一 [PR #1423](https://github.com/wcyws/xui/pull/1423) 交付，当时由 PM10 在 `codex/pm10-c09-f07-client-node-view-1419` 集成。固定 [Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103) 所核 F19/F05 repository 已在 main；合同与跨 owner 文档先于原 Worker 从 `7daf963c4967cfc2a94524c37cda6b12a01218a6` 发布，C24 展示边界经 `d866d651a23f43e8d55144b1cdf06cc9f4dbff12` 精确修正。服务 `NewClientNodeReader(bindings, ledger).ListClientNodes(ctx, clientID)` 先读完整当前 Binding，再关联可空已入账 lifetime；全局 B cycle 与解绑历史仍留 F05。
