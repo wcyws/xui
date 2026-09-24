@@ -70,6 +70,7 @@ type Controller struct {
 	Services             httpapi.Services
 	HTTPServer           HTTPServer
 	NodePollingScheduler NodePollingScheduler
+	nodeRepository       *storenodes.Repository
 	connectionManager    *sshtransport.ConnectionManager
 }
 
@@ -124,6 +125,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		Services:             services,
 		HTTPServer:           deps.HTTPServer,
 		NodePollingScheduler: deps.NodePollingScheduler,
+		nodeRepository:       nodeRepository,
 		connectionManager:    connectionManager,
 	}, nil
 }

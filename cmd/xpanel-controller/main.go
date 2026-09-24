@@ -86,6 +86,7 @@ func runController(ctx context.Context, args, environment []string) error {
 	if err != nil {
 		return err
 	}
+	controller.NodePollingScheduler = app.NewProductionNodePollingScheduler(controller, db)
 
 	return app.StartController(ctx, controller)
 }
