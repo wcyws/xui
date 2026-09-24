@@ -40,6 +40,7 @@ func TestBuildCollectionPolicyFromOnePersistedFrozenCompilation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	db.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = db.Close() })
 	if _, err := app.RunControllerMigrations(ctx, db); err != nil {
 		t.Fatal(err)
