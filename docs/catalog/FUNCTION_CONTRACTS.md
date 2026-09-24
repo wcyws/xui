@@ -5568,14 +5568,14 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 中心计算资格，经既有SSH命令下发；节点持久化并执行后回传。离线保留最近限制，恢复补账再同步，接受超额。 |
-| Input | F05 `GetClientLedger` 的一份全局 B current cycle、既有 `GetClientPolicy` repository 的额度/启用/到期，以及 F07 的完整当前绑定；不把 C23-F03 setter 当作策略读取。 |
-| Output | PerNodeEnforcementResults |
+| Responsibility | 完整 F12 仍由中心计算、SSH 下发并取得节点持久执行回报；#1482 只读子片给后继 F09/F12 一份全局 Client B 资格判定。 |
+| Input | 完整目标仍组合 F07 当前绑定候选；#1482 输入显式 ctx/clientID/now、现有 GetClientPolicy 的 QuotaBytes/Enabled/可空 ExpiresAt 和 GetClientLedger 的全局 current cycle；不调用 C23-F03 setter 或按节点水位求 B。 |
+| Output | 完整目标 PerNodeEnforcementResults 仍后继；#1482 返回 (ClientEligibility,error)：原样 ClientID、Eligible、单一 Reason、可空 ExpiresAt；任一读取错误零结果并保原 cause。 |
 | Caller / actor | C23-F03;C23-F08;C23-F11 |
 | Calls | C09-F07;C23-F05;C05-F05 |
-| State / side effect | 仍为计划服务：F07 保留 disabled 的候选关系，不代裁剪同步目标或判断资格；F05 水位不代表每节点 B 周期。中心计算、SSH下发与节点持久执行回报须在本 Function 真实消费时闭合；0 额度/缺 policy 资格留该消费时裁决。 |
-| Result / debug | 返回真实 PerNodeEnforcementResults；发送成功不得冒充节点已执行，离线继续最近限制、恢复补账后再同步。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | #1482 NewClientEligibilityService(policy,ledger).GetClientEligibility 先读真实 policy 再读真实 ledger，各一次、无跨读取事务或写入。缺 policy 保 NotFound/sql.ErrNoRows；缺 Usage 按当前周期 0；QuotaBytes=0 不可用；now 等于或晚于 ExpiresAt 已到期。只用 CycleUplink/CycleDownlink 与全局 policy，不读 lifetime、水位、Binding.Enabled、节点 A；不生成默认 policy、第二账本、synced/enforced/applied。 |
+| Result / debug | #1482 单一拒绝原因依次 disabled、expired、quota_exhausted；可用时 Reason 为空，始终保可空 ExpiresAt。完整 F12 的绑定目标裁剪、SSH、节点持久执行与真实结果仍未交付，发送成功不能冒充已执行；离线保留最近限制。 |
+| Minimal verification | #1482 真实生产迁移 SQLite→显式 Put/GetClientPolicy 与跨节点 IngestClientContributions→GetClientLedger→本服务；证明 current cycle 与 lifetime/水位分开、启用/到期等号/零及额度边界、缺 policy/usage 和真实读取 cause；零错误结果、持久状态及 total_changes 不变。固定产品 head 由 PM 独立复核；不计完整 F12/3 points。 |
 
 
 ## C24-F01 — `BuildClientEndpoints(clientID, selection)`
