@@ -29,3 +29,10 @@ Reference 实际源码起点：`XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697
 Worker 消息箱 `WORKER-PM10-1464`，直接上级 `PM10-1464` / thread `01a0d3a0-f210-72f0-90a4-6b8b386b7ad9`，再上级 `SUPERVISOR` / thread `01a0d38f-5594-75e3-91dd-e234992a3fd5`。统一入口 `/work/xui/tools/role-mailbox/role-mailbox` 与共享 `/work/xui/.local/role-mailbox/state.sqlite3`；首次核验后 `report status`，临时指令 `ack`，阻塞/待裁决/交付用对应 report。普通技术自主处理，真实产品或授权冲突沿 Worker→PM→Supervisor。相关文档新版本发布后按 GITHUB fetch/read/实际集成并给 PM 精确回执。Worker 提交 detached commit、列精确路径、Reference、命令/PASS/SKIP、数据流与剩余边界；PM 独立验收并登记 accept。
 
 Worker 实际 thread、turn、基线、配置与交付证据在启动和验收后补记，不凭预分配路径宣称已启动。
+
+## Worker 实施证据（待 PM 验收）
+
+- `BuildCollectionPolicy` 只读取显式 quota Mode/NodeID 与 caller 同次 `CompiledNode` 的 NodeID/三组 final maps，新建四字段切片并调用既有 `TrafficPolicyDocument.Validate`；缺 A 仍由 `GetNodeQuota` 报 NotFound。未解释 QuotaBytes 或 B 资格，未读写持久状态。
+- 定向命令：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/traffic -run 'TestBuildCollectionPolicy' -count=1`，PASS、0 SKIP。真实迁移至 2012 的同一 Controller SQLite 中持久写入 Node/Quota/Draft/Client/Binding，只调用一次 `CompileFrozen`，双入站同 Client、一出站、CoreEmail 区别展示值；三 mode 经 `GetNodeQuota` 投影、逐项比对原序 final maps 和严格四字段 JSON 往返。错 Node/冲突映射零结果保因，输入及数据库 `total_changes()` 不动；缺 A 保留 `ErrNotFound` 与 `sql.ErrNoRows`。
+- Reference 实读：`XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/dispatcher/default.go`、`app/proxyman/inbound/always.go`、`app/proxyman/outbound/handler.go`、`app/stats/command/command.go`；`MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/xray/api.go`、`inbound.go`、`client_traffic.go`。采用 Xray 原 user email 与 inbound/outbound tag 统计身份、`reset=false` 只读事实；不把 3x-ui 的 email/额度字段当作 XUI 稳定 ID、资格或已应用状态，未复制源码。
+- PM 未合并纯文档版本已按通知读并集入 detached 树：README `d7b9eb7b`→`880f27bb`（blob `f8815ea6`）；catalog `ce660baf`→`8432e77f`（blobs `fdec9c65`、`4ba908f1`），已由消息箱精确回执。产品 task 合同仍冻结于 `4523c725`。
