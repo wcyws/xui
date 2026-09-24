@@ -135,13 +135,17 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前交付：C23-F09 四字段 collection policy 投影
+## 当前任务：C23-F12 中心资格只读判定子片
 
-[Function #1464](https://github.com/wcyws/xui/issues/1464) · [tracking #715](https://github.com/wcyws/xui/issues/715) · [Worker 冻结合同](workers/c23-f09-collection-policy-projection.md) · [Reviewer 修正](https://github.com/wcyws/xui/issues/1403#issuecomment-5815132957)。唯一分支 `codex/pm10-c23-f09-collection-policy`；PM10 独占集成、验收和合并。输入显式 NodeQuotaPolicy 与 caller 同次 `FrozenCompilation.Compiled`/已创建 revision 的 `Frozen.Compiled`，核 NodeID 相同；输出既有 TrafficPolicyDocument 的原 mode 与三组 final ID/CoreEmail/tag 映射，保留原序，使用现有严格 Validate/MarshalJSON。缺 A 由现有 GetNodeQuota 报 NotFound；缺/非法 mode、错 Node、非法映射零文档保 cause。Worker 仅可改 task 与 `internal/controller/traffic/collection_policy*.go` 定向文件，PM 同 PR 负责 README 与 C23-F09 精确 catalog 状态。
+[Function #1482](https://github.com/wcyws/xui/issues/1482) · [tracking #715](https://github.com/wcyws/xui/issues/715) · [主线 #1403](https://github.com/wcyws/xui/issues/1403) · [冻结 Worker task](workers/c23-f12-client-eligibility.md)。唯一产品分支 codex/pm10-c23-f12-client-eligibility；PM10-1482 负责冻结、唯一 Worker、固定 head 验收、合并、领域文档和下游交接。
 
-本片只交可调用纯投影；不决定 quota bytes、B 资格或 0 额度，不重编译/读最新 view/反推 JSON，不组 Bundle、下发或确认实际 Core 匹配，不计完整 F09 的 2 points。PM07 C19-F01、PM08 Apply/配对与 PM01 周期采集仍需独立消费。本轮正式 Controller 贡献轮询已由 PM00 #1459 接通，本片不重复实现。
+本片给后继 F09/F12 一个可直接调用的全局 B 资格只读判定：显式 clientID/now，分别读取真实 GetClientPolicy 与 GetClientLedger，只用 Enabled、可空 ExpiresAt、全局当前 CycleUplink/CycleDownlink 和 QuotaBytes。缺 policy 保原 NotFound/cause；缺 usage 视当前周期零；0 额度不可用；到期时刻起不可用。返回原样 ClientID、资格、单一原因及可空到期；读取错误零结果。Xboard 固定 commit 4f48e61 的 User.php 与 ServerService.php 在等于到期时有差异，采用 User.php 的严格边界，拒绝套餐/HTTP/WS和节点筛选；详细证据与签名见 task。两次读取不虚构原子性，不读取 Binding 或节点 A，不输出 synced/enforced/applied。
 
-冻结 task/README 从 `4523c7251fbb63200e3b4980b43a3331cb1e4759` 发布；唯一 [PR #1467](https://github.com/wcyws/xui/pull/1467) 集成本片。唯一 Worker `WORKER-PM10-1464` / thread `01a0d3a5-6a82-7b20-aaf1-daf3f4302a72` 从同版 detached 树启动，实际 `gpt-6-sol/high`、`danger-full-access/never`；原交付 `6b9fe0fa` 与连接级 SQLite `total_changes()` 测试修正 `b0c4a81a`、task 证据 `0f004d51` 均已集入，三产品文件及 task 的 blob 与 Worker 一致。其最新 turn `01a0d3ab-656c-77a0-bf1e-059a73c770ae` 自然 completed/error=null，交付树为干净 detached HEAD `0f004d51`。PM 在集成 head `6a1d3d86` 独立运行两主例及 14 子例，全部 PASS、0 SKIP；gofmt 与 diff 检查通过。固定 PR head、合并与资源终态见 [tracking #715](https://github.com/wcyws/xui/issues/715)。
+先发布本 task 与 README 冻结版本，再从同版本分配项目 .worktrees/ detached Worker；实际 thread/turn/配置及固定产品 head 由本节和 task 的后续回执记录。本片不计完整 C23-F12/3 points；F07绑定候选、SSH命令、节点持久执行回报、F11自动触发、完整F09/Bundle/Apply仍属后继。无获准未完成债。
+
+## 已交付：C23-F09 四字段 collection policy 投影
+
+[Function #1464](https://github.com/wcyws/xui/issues/1464) CLOSED、[PR #1467](https://github.com/wcyws/xui/pull/1467) MERGED；后续纯文档更正 [#1468/#1469](https://github.com/wcyws/xui/pull/1469) 已完成。BuildCollectionPolicy(quota, compiled) 仅从显式 NodeQuotaPolicy 与 caller 同次 CompiledNode 投影原 mode 和三组 final ID/CoreEmail/tag 映射，严格校验并保原序；缺 A 由 GetNodeQuota 报 NotFound。无 quota bytes、B 资格、Bundle/Apply 或实际 Core 匹配，不计完整 F09 的 2 points。[冻结合同与验收](workers/c23-f09-collection-policy-projection.md)、[PM tracking 最终证据](https://github.com/wcyws/xui/issues/715#issuecomment-5815522148)保存 fixed/final/merge 与 Worker 生命周期；旧 Worker 已收口，不作为当前任务派遣。
 
 ## 当前能力与剩余目标
 
@@ -161,7 +165,7 @@ PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与�
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
-## 当前账本读侧交付
+## 已交付账本读侧
 
 C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github.com/wcyws/xui/issues/1399)、[PR #1400](https://github.com/wcyws/xui/pull/1400)、[任务与验证](workers/c23-f05-client-ledger-read.md)，[tracking #715](https://github.com/wcyws/xui/issues/715)。已通过[PM独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)；完整F05/3点不计完成。
 
