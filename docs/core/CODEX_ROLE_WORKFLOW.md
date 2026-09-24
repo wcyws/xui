@@ -9,6 +9,10 @@ DELIVERY 唯一定义，启动链仍只在 [docs/README](../README.md#唯一启�
 → 下级返回证据 → 按 Role 验收与 Git 收口 → 归档及精确回收。Supervisor 管理 PM/Reviewer，PM 管理
 Worker；工具可用不改变 ownership。此链不依赖桌面 `create_thread`、自动工作树或用户搬运消息。
 
+按当前动作读取：首次连接读“连接现有 App Server”；创建者读“准备与分配工作树/创建与启动”；
+管理原任务读“通信等待与续跑”；完成时读“收口与自动交接”。已掌握且版本未变的示例无需重复加载，
+不创建下级的 Worker 不因通用启动而读取本手册。Role/权限判断仍只认 DELIVERY。
+
 ## 准备与分配工作树
 
 1. 先走唯一启动链，核对当前用户自己的环境、实际任务、Git/GitHub、已分配 Role、允许路径及冻结基线。

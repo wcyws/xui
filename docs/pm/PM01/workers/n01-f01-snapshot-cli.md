@@ -4,7 +4,7 @@
 
 ## Route, ownership and current
 
-Start in actual PM-assigned cwd: docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/current → fresh Role/Git/GitHub/catalog/necessary code. Read DELIVERY/GITHUB completely. Use current Linux user's own HOME/CODEX_HOME/config/gh/token/sudo, danger-full-access/never. Do not replace assigned cwd or edit /work/xui. Worker model and reasoning follow the current [DELIVERY matrix](../../../core/DELIVERY.md#role-模型与-session-生命周期). Worker does not read/manage/wait for Zcode.
+Start with the [unique docs/README route](../../../README.md#唯一启动链), then this task and its direct code/contracts; load Git procedures when acting. Use current Linux user's own HOME/CODEX_HOME/config/gh/token/sudo, danger-full-access/never. Do not replace assigned cwd or edit /work/xui. Worker model and reasoning follow the current [DELIVERY matrix](../../../core/DELIVERY.md#role-模型与-session-生命周期). Worker does not read/manage/wait for Zcode.
 
 PM01 is permanent domain owner; this slice's integrating PM is 01a0bf99-78de-77b1-9eb5-2d31bf8bab2f, assigned /home/capi/.codex/worktrees/87d9/xui, actual Astra/medium with danger-full-access/never and capi's own environment. Fetched source base bf1ca3e0a2f2476730d646ee1934722df8429b4e. F08 #1386 merged 1be5af57505f8386102abbde511ce5859f3932cf; do not reimplement F08/F07 or restore prior Roles.
 

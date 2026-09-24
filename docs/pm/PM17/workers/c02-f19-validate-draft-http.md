@@ -4,7 +4,7 @@
 
 Function [#1321](https://github.com/wcyws/xui/issues/1321)，PM [tracking #1253](https://github.com/wcyws/xui/issues/1253)，协调 [#1317](https://github.com/wcyws/xui/issues/1317)。唯一实现分支 `codex/pm17-c02-f19-validate-draft-http`，基线 `81230521df6494158ead3a6be52693fd24c32ba6`。PM `01a0b538-7bf0-7af2-9882-06445c9c5fb8`，Astra/medium、完全访问/never，自有 capi 环境，assigned 2916。唯一 Worker `01a0b53a-fa25-7890-b89f-9d5f9530be5d`，实际 Luna/max、完全访问/never、自有 capi 环境，assigned af0c，已实现并返回最终包；生命周期终态见 tracking。
 
-启动按 [docs/README](../../../README.md) 唯一链：USER_REQUIREMENTS → USER_DIALOGUE 索引 → archive 索引 → 本 Worker route/current；读取 DELIVERY/GITHUB 的相关职责；目标代码/Issue/分支 fresh 核对。无需要展开的历史原文，F05 task 与相邻 F20 task 仅按需读取接口/验证证据。旧文档专项已结束，最新授权 #1317/#1318。
+启动按 [docs/README 唯一链](../../../README.md#唯一启动链)进入本Worker task，目标代码/Issue/分支fresh核对；Git操作时读GITHUB。无需要展开的历史原文，F05 task 与相邻 F20 task 仅按需读取接口/验证证据。旧文档专项已结束，最新授权 #1317/#1318。
 
 ## 冻结最小合同
 

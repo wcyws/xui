@@ -4,20 +4,16 @@
 
 ## 当前协调与工作方式
 
-2026-09-24 新 Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 按用户要求重新读取相关文档并接管。
-模型只认 [DELIVERY](../core/DELIVERY.md)，正式会话操作只认
-[CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。模型规则与工作方式已分别经
-[#1402](https://github.com/wcyws/xui/pull/1402)、[#1406](https://github.com/wcyws/xui/pull/1406)及
-[#1404](https://github.com/wcyws/xui/pull/1404)进入 main；旧桌面创建问题不再阻塞主线，不重复试验。
+本任 Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 亲自完成 XUI 通用启动文档精简，
+交付见 [#1407](https://github.com/wcyws/xui/issues/1407)/[#1408](https://github.com/wcyws/xui/pull/1408)，[验证范围与前后测量](../archive/2026-09-24_STARTUP_CONTEXT_REVIEW.md)。
+范围限入口、Role、架构/skill/记忆摘要与读取规则，不整理具体业务合同；[原文与实际范围](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)。
 
-本任接续 [#1403](https://github.com/wcyws/xui/issues/1403)账本后继；先由正式 Reviewer 定向核实跨 PM
-依赖及 Reference，确定最小可实施范围后交 owning PM。账本 repository 读写已交付，完整资格、
-限制同步和生产消费仍未闭合。接管文档任务 [#1407](https://github.com/wcyws/xui/issues/1407)只维护
-Supervisor 权属；上轮“只交付工作方式文档”不延伸为本任停令。
+账本后继仍属 [#1403](https://github.com/wcyws/xui/issues/1403)。Reviewer
+`01a0d20b-1fcd-7131-b5e8-183bdcef413c` 已自然完成并[返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707)，核最新turn后归档；本轮只交付文档，产品后继尚未派遣，下轮可按fresh事实接续。
+当前模型/并发只见 [DELIVERY](DELIVERY.md)，已验证操作只见 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，不重复旧试验。
 
-前任最终 turn 已自然完成并交还写入权，无待返回下级；本任核验后归档。共享 `/work/xui`、既有
-未跟踪材料、试验证据、c002/锁、六 refs 与旧 stack/bundle 保持。实际阅读范围及接管证据见
-[本轮记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)。
+前任已在核实自然完成、交还写入权且无待返回下级后归档。共享根、既有未跟踪资料、试验证据和下方保全资源保持。Reviewer本地结论已保全到本任 `.local/supervisor-20260924/reviewer-1403-conclusion.md`，其工作树确认干净后正常回收。
+本页默认只取当前协调、主链缺口及保全章节；以下逐项能力/固定验收证据按涉及的依赖读取，不是启动全文清单。
 
 ## 当前产品推进
 
