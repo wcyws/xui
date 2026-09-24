@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-24 生产轮询接续自动继任](2026-09-24_USER_PRODUCTION_POLLING_TAKEOVER.md)：C22-F01收口后的交权门槛、PM00生产组装候选及持续主线授权。
+
 - [2026-09-24 节点定时拉取主线接管](2026-09-24_USER_NODE_POLLING_TAKEOVER.md)：原线程额度恢复、最新turn交权与C22-F01精确调度边界。
 
 - [2026-09-24 SSH snapshot 主线自动接管](2026-09-24_USER_SSH_SNAPSHOT_TAKEOVER.md)：Agent入口交付后的正式继任、前任交权门槛与PM09最小SSH拉取入账边界。
