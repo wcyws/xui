@@ -51,3 +51,13 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 原生Reviewer创建返回 `clientThreadId=client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`，host `remote-ssh-codex-managed:capi`。多次有界等待后，原生list_threads和本机只读state均未取得真实threadId/启动turn；没有失败原因，不能判定模型/额度问题，也不能将请求记为已运行或已完成。无替代Role、重复创建或产品派遣。
 
 [公开待核验回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5806313018)记录原请求；本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)仍未完成。后续先只读查询原请求是否已materialize，取得真实task后核最新turn、Sol/max和完全访问，通知其取得本链最新current，再接收原Review结论；禁止因暂无回复新建第二任务。该等待不是上一轮手动停令，也不是产品合同blocker；本任未交接、未归档自身，共享根保留。
+
+## 用户追问工作树初始化
+
+用户原文：
+
+```text
+请你检查一下对话, 工作树初始化失败?
+```
+
+回读原创建调用为completed/success=true，但只包含clientThreadId，不能证明工作树或正式任务创建成功。随后fresh原生任务列表及本机state仍无该Reviewer；工作树目录也没有本次新增记录。应按“创建未成功、初始化结果待核实”处理，不继续将其称为已确认的正常排队。远端Git可访问、origin/main存在、磁盘空间充足；origin/HEAD引用缺失，但没有原始初始化日志证明其为本次原因，不作推测性修复。App任务卡片的完整错误尚待取得；原请求保留，不创建第二Role。
