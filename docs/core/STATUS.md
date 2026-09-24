@@ -4,18 +4,23 @@
 
 ## 当前协调与工作方式
 
-Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 已亲自完成 XUI 通用启动文档精简，
-交付见 [#1407](https://github.com/wcyws/xui/issues/1407)/[#1408](https://github.com/wcyws/xui/pull/1408)，[验证范围与前后测量](../archive/2026-09-24_STARTUP_CONTEXT_REVIEW.md)。
-用户现要求自动交接并继续项目；[原文与交接边界](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#自动交接与继续项目)，
-交接任务 [#1409](https://github.com/wcyws/xui/issues/1409) 保存继任身份与实际启动回执。已结束文档专项的范围不限制后续产品推进。
+Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已正式接管并继续产品主线。
+[自动交接 #1409](https://github.com/wcyws/xui/issues/1409#issuecomment-5809209030) 已核前任最新 turn completed/error=null、final 交还写入权，且归档状态已读回；没有继承待返回下级。
+启动文档精简 [#1407](https://github.com/wcyws/xui/issues/1407)/[#1408](https://github.com/wcyws/xui/pull/1408) 已结束，不重做，也不限制后续产品推进。
+用户原文及边界见[接管记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#自动交接与继续项目)。
 
-账本后继仍属 [#1403](https://github.com/wcyws/xui/issues/1403)。Reviewer
-`01a0d20b-1fcd-7131-b5e8-183bdcef413c` 已自然完成并[返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707)，核最新turn后归档；没有待返回的下级。
-继任 fresh 核对后优先接续 PM04 C01-F19 按 Client 读取绑定的 repository；产品 PM/Worker 尚未派遣，具体合同由 owning PM 冻结。现有账本读写不等于完整资格/同步链完成，旧 stacked #222/#223 只作保全/继承证据。
-当前模型/并发只见 [DELIVERY](DELIVERY.md)，已验证操作只见 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，不重复旧试验。
+账本后继仍属 [#1403](https://github.com/wcyws/xui/issues/1403)。固定 [Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707) 已 fresh 核验，无需重复评审。
+正式 PM04 `01a0d22c-a338-7231-af08-377ef9c327df` 已独立启动，任务 [#1411](https://github.com/wcyws/xui/issues/1411)，
+领域 tracking [#830](https://github.com/wcyws/xui/issues/830)，唯一分支 `codex/pm04-c01-f19-list-bindings-1411`。
+基线 `2b08d816bcaca90ba1caa2e50f3836863f007b27`，创建者已提交冻结入口 `8952ed2b266ed304c5cde78897182779efc06094`。
+本片交付 C01-F19 按 Client 读取完整节点绑定的 repository；PM负责冻结合同、实际 Reference、Worker、产品验收/合并与领域收口。
+允许 catalog 更新仅 C01-F19 章节/行；完整 C09-F07、C23-F12 与资格同步仍未实现，不计为本片已消费。
+0额度和缺policy的资格语义留到后续真实消费前裁决，不阻塞只读 F19。
 
-前任已在核实自然完成、交还写入权且无待返回下级后归档。共享根、既有未跟踪资料、试验证据和下方保全资源保持。Reviewer本地结论已保全到本任 `.local/supervisor-20260924/reviewer-1403-conclusion.md`，其工作树确认干净后正常回收。
-本页默认只取当前协调、主链缺口及保全章节；以下逐项能力/固定验收证据按涉及的依赖读取，不是启动全文清单。
+旧 stacked [#222](https://github.com/wcyws/xui/issues/222)/[#223](https://github.com/wcyws/xui/pull/223) 的 metadata、head/base与完整patch已在新片开始前保全；
+继承边界见 #1411 冻结入口，不恢复、合并、rebase、关闭或改写旧对象。当前规则只在 [DELIVERY](DELIVERY.md) 和 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)。
+共享根、既有未跟踪资料、c002/锁、六保全refs、旧stack/bundle、Reviewer结论和试验资源继续保持。
+本页默认只取当前协调、主链缺口及保全章节；其余逐项能力按相关依赖读取。
 
 ## 当前产品推进
 
