@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本次 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427) / [唯一产品 PR #1429](https://github.com/wcyws/xui/pull/1429) 由正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034` 集成。分支 `codex/pm09-c22-f04-store-traffic-1427` 已取得 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`，冻结 task `c05747489761bcac81fdaf0b21feffabbd2201c8`。唯一正式 Worker `WORKER-PM09-1427` / thread `01a0d29e-25a1-7401-b3df-6af3d1bafb67` 在项目内 detached 工作树交付 fixed `e714aa54fdacb960379684e7c9746ca9a5963008`；非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a` 自然 completed/error=null，模型/权限/列表与 capi 自有环境已核，PM 在消息箱 accepted。PM [固定产品验收](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614) 独立运行三项定向 PASS、0 SKIP、包 0.321s；合并与精确资源终态见 #805/#1429。本片不代表完整 F04 或生产 polling。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本次 [C22-F02 单节点 SSH snapshot→既有 traffic 入账](workers/c22-f02-poll-node-snapshot.md) / [#1439](https://github.com/wcyws/xui/issues/1439) 由正式独立 PM `PM09-1439` / thread `01a0d2f2-1fe7-73e1-9114-447cb01dcfbe` 集成，唯一产品分支 `codex/pm09-c22-f02-ssh-snapshot-1439`。源基线 `f749884b` 经启动文档 `39225a3f`，已从合并的 Supervisor [#1440](https://github.com/wcyws/xui/pull/1440) fast-forward 到 `0a7c20ae`，STATUS blob `ff8f31c9`；task 先冻结提交，再分配唯一 detached Worker。目标只闭合真实单节点 Run→F03→F04→F11 traffic 子片，PM 独立验收真实 SSH/Agent/CLI 进程与同库 F05/F07 读回；不计完整 F02 的3点，不宣称 scheduler/latest/readiness/applied。
+
+前次 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427) / [唯一产品 PR #1429](https://github.com/wcyws/xui/pull/1429) 由正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034` 集成。分支 `codex/pm09-c22-f04-store-traffic-1427` 已取得 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`，冻结 task `c05747489761bcac81fdaf0b21feffabbd2201c8`。唯一正式 Worker `WORKER-PM09-1427` / thread `01a0d29e-25a1-7401-b3df-6af3d1bafb67` 在项目内 detached 工作树交付 fixed `e714aa54fdacb960379684e7c9746ca9a5963008`；非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a` 自然 completed/error=null，模型/权限/列表与 capi 自有环境已核，PM 在消息箱 accepted。PM [固定产品验收](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614) 独立运行三项定向 PASS、0 SKIP、包 0.321s；合并与精确资源终态见 #805/#1429。本片不代表完整 F04 或生产 polling。
 
 前次 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390) / [PR #1391](https://github.com/wcyws/xui/pull/1391) 已结束，包含 N02-F08 唯一必要的 data 版本补充，只新增 C22-F03 的2点。完整 response raw→同源五段 typed NodeObservation 已通过 [PM独立验收](https://github.com/wcyws/xui/pull/1391#issuecomment-5751158115)：3 parser + 4 handler顶层PASS、0 SKIP，0.450s/0.657s。Worker fixed `db00b718`，PM fixed `e31f08e8`，两处产品树一致；合并/精确回收终态见 #805/#1391。
 
@@ -234,6 +236,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
 - [Dashboard summary HTTP](workers/dashboard-summary-read-contract-625.md)
+- [C22-F02 单节点 SSH snapshot 与 traffic 入账](workers/c22-f02-poll-node-snapshot.md)
 - [C22-F04 成功 traffic 段入账](workers/c22-f04-store-traffic-observation.md)
 - [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md)
 - [N02-F08 命令 JSON 出口](workers/n02-f08-handle-snapshot.md)
