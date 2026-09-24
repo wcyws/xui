@@ -13,6 +13,12 @@
 接下来同步所有文档/规则到最新的工作方式, 请注意文档同步规矩(自己先读规矩, 再去动文档)
 ```
 
+用户补充文档清理要求：
+
+```text
+过时/错误的东西不要保留, 我要文档保持干净
+```
+
 ## 采用范围
 
 用户接受可用的正式 Role 工作链并要求更新相关项目文档；不再为桌面表现继续创建试验任务。以现有
@@ -42,26 +48,24 @@ App Server、创建者预分配 Git 工作树、独立持久 thread、原会话�
   最终显示两者 idle；桌面 read/wait 曾停留在较早内容，而直接 App Server read 可取得最新完整结果。
   不把旧缓存判为卡死，不声称桌面原生创建错误或自动弹窗已修复。
 - 本地原始证据在项目 `.local/role-probe-20260924/` 及 PM 试验工作树 `.local/role-probe/`，本记录
-  保存可跨工作区读取的必要事实；这些临时目录不是启动规则来源，不需要未来 Role 依赖它们。两个
-  试验工作树/会话保留，不重派产品任务；未来如需回收仍先核归属和未提交证据。
+  保存可跨工作区读取的必要事实。工作区和证据保全按 [DELIVERY](../core/DELIVERY.md) 与
+  [GITHUB](../core/GITHUB.md)，临时目录不是启动规则来源。
 
-## 文档同步与收口
+## 文档交付证据
 
-唯一任务 [#1405](https://github.com/wcyws/xui/issues/1405)，分支 `codex/supervisor-role-workflow-1405`。
-修改前重读入口、当前要求、原文/历史索引、Role 路由、DELIVERY 的文档责任、GITHUB 的发布/取得/回执
-与分支收口规则。相关条款全文核对，全仓关键词定位只用于发现引用，不冒称所有产品文档全文审查。
+工作方式由[#1405](https://github.com/wcyws/xui/issues/1405)/[#1406](https://github.com/wcyws/xui/pull/1406)
+交付，合并提交`7bfbdd95a9d66bf2f62bd221d469fee4c6809e54`，文档final
+`b175268fc0fec2b36fbf62564b4bf7cf2ee252b8`。唯一操作说明是
+[CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)；入口、Role路由、DELIVERY/GITHUB、
+用户要求与摘要、原文索引和五份Worker入口同步，领域合同和历史运行证据保持。
 
-新操作说明统一在 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)；DELIVERY、入口、三条
-Role 路由、requirements/reminder/status、原文索引和五份 Worker 入口同步适用措辞。领域合同和历史
-运行证据保持。仓库 skill、GitHub 模板已引用 canonical，不复制另一份生命周期或模型矩阵。
+当次验证覆盖18份变更文档、297个本地链接/锚点；最小Python客户端实际model/list和已完成PM的
+thread/read通过。五份领域任务仅替换工作区分配者措辞。文档通知使用原Supervisor的thread/resume
+及显式Astra/high turn/start，实际turn_context核high、完全访问/never；恢复回执曾返回旧medium，
+故操作说明要求核显式turn参数和实际turn，不能仅凭resume配置推定reasoning已改变。
 
-既有 [#1403](https://github.com/wcyws/xui/issues/1403)/[#1404](https://github.com/wcyws/xui/pull/1404)
-需取得本次精确版本并清理其待合并分支上的旧创建阻塞结论，历史用户原文及错误证据保留。该产品后继
-没有因机制试验而完成，本次文档同步不启动产品实施。已结束的领域任务/历史分支不批量唤醒；仍在途
-任务的实际取得/集成回执保存在文档 Issue 和对应原任务中。
+## 文档清理范围
 
-本次验证覆盖18份变更文档、297个本地链接/锚点；文档中的最小 Python 客户端实际 model/list 和已完成
-PM 的 thread/read 通过，未新建试验会话。所有差异限于 docs；五份领域任务仅替换工作区分配者措辞，
-历史原始对话/实际模型/基线/验收证据不变。同期通过原 Supervisor 的 thread/resume + 显式 Astra/high
-turn/start 发送文档通知，实际 turn_context 核 high、完全访问/never；恢复回执曾返回旧 medium，已在
-操作说明要求以显式 turn 参数和实际 turn 为准。原任务的读取与分支集成回执在 #1405 收口记录核对。
+[#1404](https://github.com/wcyws/xui/pull/1404)清理模型接管专题中的拟创建Reviewer安排、重复阶段状态、
+桌面工具可用性推断、等待版本/连接及重试步骤，删除已无后继用途的调查线索与执行结论。用户原文、
+原始错误响应和必要实测证据保留，执行方式只引用canonical；本专题同时清除已完成的同步待办。
