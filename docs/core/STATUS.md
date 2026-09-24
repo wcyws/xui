@@ -4,12 +4,14 @@
 
 ## 当前协调与工作方式
 
-本任 Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 亲自完成 XUI 通用启动文档精简，
+Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 已亲自完成 XUI 通用启动文档精简，
 交付见 [#1407](https://github.com/wcyws/xui/issues/1407)/[#1408](https://github.com/wcyws/xui/pull/1408)，[验证范围与前后测量](../archive/2026-09-24_STARTUP_CONTEXT_REVIEW.md)。
-范围限入口、Role、架构/skill/记忆摘要与读取规则，不整理具体业务合同；[原文与实际范围](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)。
+用户现要求自动交接并继续项目；[原文与交接边界](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#自动交接与继续项目)，
+交接任务 [#1409](https://github.com/wcyws/xui/issues/1409) 保存继任身份与实际启动回执。已结束文档专项的范围不限制后续产品推进。
 
 账本后继仍属 [#1403](https://github.com/wcyws/xui/issues/1403)。Reviewer
-`01a0d20b-1fcd-7131-b5e8-183bdcef413c` 已自然完成并[返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707)，核最新turn后归档；本轮只交付文档，产品后继尚未派遣，下轮可按fresh事实接续。
+`01a0d20b-1fcd-7131-b5e8-183bdcef413c` 已自然完成并[返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707)，核最新turn后归档；没有待返回的下级。
+继任 fresh 核对后优先接续 PM04 C01-F19 按 Client 读取绑定的 repository；产品 PM/Worker 尚未派遣，具体合同由 owning PM 冻结。现有账本读写不等于完整资格/同步链完成，旧 stacked #222/#223 只作保全/继承证据。
 当前模型/并发只见 [DELIVERY](DELIVERY.md)，已验证操作只见 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，不重复旧试验。
 
 前任已在核实自然完成、交还写入权且无待返回下级后归档。共享根、既有未跟踪资料、试验证据和下方保全资源保持。Reviewer本地结论已保全到本任 `.local/supervisor-20260924/reviewer-1403-conclusion.md`，其工作树确认干净后正常回收。

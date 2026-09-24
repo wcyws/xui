@@ -48,8 +48,8 @@ Supervisor 保持轻量，PM 管理 Worker，Reviewer 只做必要的跨域判�
 
 ## 当前接管与文档维护
 
-用户要求本任亲自精简 XUI 通用架构、Role、skill、memo/spec 启动文档，不整理具体业务细节；减少上下文而不丢重要信息。
-本次范围和原文见[本轮记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)，执行状态见 STATUS。
+XUI 通用启动文档精简已交付。用户随后要求自动交接并继续项目；此前“仅文档”范围属于已结束专项，不作为继任停止产品推进的指令。
+原文、交付与交接边界见[本轮记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)，动态接续见 STATUS。
 其他重要近期裁决：[模型矩阵更新](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)、
 [独立会话工作方式](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。它们是来源证据，执行只读 current。
 
