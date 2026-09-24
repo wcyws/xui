@@ -103,7 +103,7 @@
 
 ## 当前状态
 
-[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；C09-F03 仍是计划 caller，PM10 [C09-F07 #1419](../PM10/workers/c09-f07-client-node-view.md) 正在接入本 provider。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
+[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；C09-F03 仍是计划 caller，PM10 [C09-F07 #1419](../PM10/workers/c09-f07-client-node-view.md) 已在 [PR #1423](https://github.com/wcyws/xui/pull/1423) 真实调用本 provider。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |
 |---|---|---|
@@ -121,7 +121,7 @@
 
 ### C01-F19 下游交接
 
-生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。PM10 #1419 用此完整 Binding 与其 `GetClientLedger` 独立组合，C09-F03 仍需真实接入；本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。
+生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。PM10 #1419 已在 [client_nodes.go](../../../internal/controller/traffic/client_nodes.go) 用此完整 Binding 与 `GetClientLedger` 独立组合；C09-F03 仍需真实接入。本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。
 
 ## PM17 生产消费
 

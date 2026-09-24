@@ -434,7 +434,7 @@
 | Output | []NodeClientBinding；node_id ASC，含 disabled；存在 Client 无绑定为非 nil 空 slice，失败 nil |
 | Caller / actor | C09-F03;C09-F07 |
 | Calls | — |
-| State / side effect | 纯读当前生产 clients/node_client_bindings；不经 TxRunner、不增事务变体/migration，不读额度/policy/Draft。C09-F03 仍为计划 caller；PM10 C09-F07 #1419 正在接入本真实 provider，不计 C23-F12。 |
+| State / side effect | 纯读当前生产 clients/node_client_bindings；不经 TxRunner、不增事务变体/migration，不读额度/policy/Draft。C09-F03 仍为计划 caller；PM10 C09-F07 #1419/#1423 已真实调用本 provider，不计 C23-F12。 |
 | Result / debug | BINDING_REPO_LIST_CLIENT；缺 Client 为 NotFound 且保留 sql.ErrNoRows cause；repository 查询/解码失败保留原 cause，无 partial |
 | Minimal verification | 真实 Controller migrations + SQLite：完整字段/disabled/node_id 顺序/跨 Client 隔离、空/缺失、重开及只读；repository 定向测试。 |
 
@@ -5475,7 +5475,7 @@
 | Output | 完整目标GlobalClientUsageView仍待同步/执行来源；repository返回(controllertraffic.ClientLedger,error)：ClientID、可空Usage、按NodeID排序的Watermarks；失败零整体保cause |
 | Caller / actor | C02-F40;C09-F07;C23-F12;C24-F01;C28-F03 |
 | Calls | — |
-| State / side effect | #1399/#1400 仅交付 repository 子片：storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)单条SQL只读2012两表同一已提交视图；Usage为history/current B cycle/原ReceivedAt，Watermarks保双方向high watermark、Source/SourceUpdatedAt/ReceivedAt。缺 Usage 保零水位，真实零 Usage 不同，完全空不判断 Client 不存在或建行；不按绑定/policy/90秒过滤、不刷新时间或触发 reset/入账/资格。C09-F07 #1419 正在对接水位，C23-F12 的全局 B read 仍为计划；完整 F05/3点、F12/节点持久执行回报未完成，无 synced/enforced/applied 假字段。 |
+| State / side effect | #1399/#1400 仅交付 repository 子片：storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)单条SQL只读2012两表同一已提交视图；Usage为history/current B cycle/原ReceivedAt，Watermarks保双方向high watermark、Source/SourceUpdatedAt/ReceivedAt。缺 Usage 保零水位，真实零 Usage 不同，完全空不判断 Client 不存在或建行；不按绑定/policy/90秒过滤、不刷新时间或触发 reset/入账/资格。C09-F07 #1419/#1423 已调用水位读侧，C23-F12 的全局 B read 仍为计划；完整 F05/3点、F12/节点持久执行回报未完成，无 synced/enforced/applied 假字段。 |
 | Result / debug | 已交读侧只返回持久全局 B 账本和每节点已入账 lifetime；完整目标的未同步状态须有后续真实来源，不以 latest snapshot 求和替代账本。 |
 | Implementation paths | internal/controller/traffic/client_ledger.go; internal/controller/store/traffic/client_ledger.go |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
