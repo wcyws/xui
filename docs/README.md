@@ -38,7 +38,8 @@
 事实与裁决分开：代码、Git/GitHub、Role 必须 fresh 核对；STATUS/交接 SHA 只是最近观察，不能据旧快照重派，
 也不能以“代码如此”改写产品含义。旧任务、skill 或 memo 中的启动清单不得覆盖本入口。
 
-项目资料放在 `/work/xui/`，文档在 `docs/`；`.worktrees/`、`.local/`、`reference_projects/` 是工作资源，
+项目资料放在 `/work/xui/`，文档在 `docs/`；Role附属工具源码在 `tools/role-mailbox/`，统一操作见 CODEX_ROLE_WORKFLOW。
+`.worktrees/`、`.local/`、`reference_projects/` 是工作资源，
 不是第二套 current 入口，不在 `/work` 父目录散放 XUI 内容。指定保全资源按 STATUS/原指派保留。
 
 ## 文档维护

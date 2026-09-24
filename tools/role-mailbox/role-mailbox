@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+tool_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+common_dir=$(git -C "$tool_dir" rev-parse --path-format=absolute --git-common-dir)
+project_root=$(dirname -- "$common_dir")
+exec "$project_root/.local/role-mailbox/venv/bin/python" "$tool_dir/mailbox.py" "$@"

@@ -1,165 +1,149 @@
-# Codex 独立会话与工作树操作方式
+# Codex Role 工具与会话操作
 
-本文件说明怎样执行 [DELIVERY](DELIVERY.md) 的正式 Role 模型；职责、模型、并发、权限和完成责任仍由
-DELIVERY 唯一定义，启动链仍只在 [docs/README](../README.md#唯一启动链)。Git 文档同步与收口按
-[GITHUB](GITHUB.md)。2026-09-24 用户接受本方式替代旧桌面创建依赖，原文及实测见
-[采用记录](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。
+职责、模型、并发、回执与验收边界只见 [DELIVERY](DELIVERY.md)，启动只见 [docs/README](../README.md#唯一启动链)，
+Git 与文档同步只见 [GITHUB](GITHUB.md)。所有正式 Role 使用项目附属工具
+[role-mailbox](../../tools/role-mailbox/README.md) 登记、通信、读取摘要和交接；工具不替 Role 判断业务。
 
-正式工作链为：创建者分配工作树 → 现有 App Server 创建持久会话 → 启动与配置核验 → 原会话通信/续跑
-→ 下级返回证据 → 按 Role 验收与 Git 收口 → 归档及精确回收。Supervisor 管理 PM/Reviewer，PM 管理
-Worker；工具可用不改变 ownership。此链不依赖桌面 `create_thread`、自动工作树或用户搬运消息。
+工作链：创建者分配工作树 → 现有 App Server 创建独立持久会话并登记 → 非空 turn 与配置核验 →
+原会话指令/回执 → 下级交付摘要与持久证据 → 上级实际验收、Git 收口 → 归档及精确回收。
+创建与 Git 机制沿用现有方式，不依赖桌面创建按钮，也不自动重派。
 
-按当前动作读取：首次连接读“连接现有 App Server”；创建者读“准备与分配工作树/创建与启动”；
-管理原任务读“通信等待与续跑”；完成时读“收口与自动交接”。已掌握且版本未变的示例无需重复加载，
-不创建下级的 Worker 不因通用启动而读取本手册。Role/权限判断仍只认 DELIVERY。
-
-## 准备与分配工作树
-
-1. 先走唯一启动链，核对当前用户自己的环境、实际任务、Git/GitHub、已分配 Role、允许路径及冻结基线。
-   新任务先排重；同一未完成任务保留原 threadId、Issue、分支、PR 和 cwd。
-2. 在目标主机以当前用户运行 `codex app-server daemon version`，取得实际 `status`、`socketPath` 和版本。
-   连接该用户现有 daemon，不为每个 Role 启动一套服务，不改 HOME/CODEX_HOME 或借另一用户认证。
-   daemon 不可用时先核实际错误；本说明不授权重启其他活动任务依赖的服务。
-3. 创建者给需要隔离写入的下级分配项目 `.worktrees/<task>/`，核对目录/分支尚未被占用。新实现分支使用
-   `git worktree add -b <唯一任务分支> <已确定绝对路径> <冻结提交>`；同一产品任务的 Worker 可使用
-   `git worktree add --detach <Worker绝对路径> <已含任务文档的冻结提交>`，由 PM 将返回提交集成到原
-   唯一实现分支/PR。不为 PM 与 Worker 各建一条产品实现分支。使用已有分支时先检查 worktree 登记。
-4. `thread/start.cwd` 填写已经存在的分配路径。启动提示记录该路径、分支或 detached HEAD、基线、直接
-   上级、任务文件与允许路径；接收者现场核对。Supervisor 可继续在共享 assigned cwd 履职；只读
-   Reviewer 可使用明确只读的既有 cwd。分配下级工作树不等于替换创建者自己的 assigned cwd。
-5. 工作树应已经包含冻结任务文件和适用文档提交。普通交付使用 Git 取得版本，不用共享可写文件或自动
-   覆盖来模拟跨分支同步。记录写入归属，保留其他人的未提交成果及指定保全资源。
+按动作读取：首次使用读“连接现有 App Server”；创建者再读“准备与分配工作树/创建与启动”；
+所有 Role 读“通信等待与续跑”，管理者收尾读“收口与自动交接”。不递归加载调查或历史试验。
 
 ## 连接现有 App Server
 
-[官方协议](https://developers.openai.com/codex/app-server)使用双向 JSON-RPC；当前验证版本是
-CLI/daemon 0.156.1。Unix 控制 socket 承载 WebSocket，不能直接往 `codex app-server proxy` 的字节流
-写裸 JSON 并据超时认定服务故障。每个连接先 `initialize`，成功后发 `initialized`，再调用生命周期方法。
-升级后按实际版本的 `codex app-server generate-ts --out <项目内临时目录>` 核对字段，不凭旧记忆改协议。
-
-下面是可复制的最小调用示例，不是项目硬 gate 或常驻调度服务。依赖可安装到项目内的临时 venv：
+共享主工作区 `/work/xui` 的维护者首次执行：
 
 ```sh
-python3 -m venv .local/codex-role/venv
-.local/codex-role/venv/bin/python -m pip install websocket-client
+/work/xui/tools/role-mailbox/setup.sh
 ```
 
-将下段保存为项目内 `.local/codex-role/rpc.py`，使用该 venv 的 Python 运行。每次调用原样返回结果或报错，
-不自动重试任何创建/消息操作；请求 JSON 从 stdin 读取，避免把多行提示插入 shell 命令。连接成功不等于
-任务完成，结果仍按下面的启动/回执步骤核验。
+源码在 `tools/role-mailbox/`；依赖、唯一消息箱在主工作区 `.local/role-mailbox/venv`、
+`.local/role-mailbox/state.sqlite3`。入口通过 Git common-dir 定位同一运行区，各 linked worktree 不另建消息箱。
+运行数据不提交 Git；它只保存角色映射、摘要、指令/回执和处理状态，合同及交付事实继续引用文档/GitHub。
+只读 Reviewer 也可向该消息箱写自己回执/报告，不因此获得产品或文档写权限。
 
-```python
-import json
-import socket
-import subprocess
-import sys
+下文命令中的入口：
 
-import websocket
-
-
-def call(method, params):
-    daemon = json.loads(subprocess.check_output(
-        ["codex", "app-server", "daemon", "version"], text=True))
-    if daemon["status"] != "running":
-        raise RuntimeError("当前用户的 App Server 未运行")
-    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    sock.settimeout(45)
-    sock.connect(daemon["socketPath"])
-    ws = websocket.create_connection("ws://localhost/", socket=sock, timeout=45)
-
-    def request(request_id, name, arguments):
-        ws.send(json.dumps({"id": request_id, "method": name, "params": arguments}))
-        while True:
-            message = json.loads(ws.recv())
-            if message.get("id") == request_id:
-                if "error" in message:
-                    raise RuntimeError(message["error"])
-                return message["result"]
-
-    try:
-        request(1, "initialize", {
-            "clientInfo": {"name": "xui_role_client", "version": "1.0"}})
-        ws.send(json.dumps({"method": "initialized", "params": {}}))
-        return request(2, method, params)
-    finally:
-        ws.close()
-
-
-if __name__ == "__main__":
-    print(json.dumps(call(sys.argv[1], json.load(sys.stdin)), ensure_ascii=False))
+```sh
+RM=/work/xui/tools/role-mailbox/role-mailbox
 ```
 
-这个短连接示例用于请求/回执及直接读取；它不持续订阅事件、不处理需要用户批准的额外请求、不提供
-后台唤醒。正式任务已按 DELIVERY 配置完全访问/never；遇到额外批准或不支持的方法时报告原请求状态，
-不得用猜测回复或重复新建来规避。使用事件流客户端时可保持连接读取 `turn/completed` 等通知。
+工具用 `codex app-server daemon version` 取得当前用户已有 daemon 的 socket，按[官方协议](https://developers.openai.com/codex/app-server)
+在 Unix socket 上执行 WebSocket/JSON-RPC initialize。不会启动/重启 daemon、更换用户或 HOME/CODEX_HOME/认证。
+当前验证版本 0.156.1；升级不支持接口时直接报告错误，不退回全量聊天。批准或额外交互请求仍由原客户端处理，工具不猜测批准。
+
+`rpc METHOD --file params.json` 保留创建、命名、定位和归档等原有机械接口；只在本 Role 权限内使用。
+JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。日常通信使用下文语义命令，不反复拼 RPC。
+
+## 准备与分配工作树
+
+1. 按唯一启动链核任务、直接上级、当前 Git/GitHub/Role、基线和允许路径，先排除已有交付。同一未完成任务保留原 threadId、Issue、分支与 PR。
+2. 创建者用 `git worktree add -b <唯一任务分支> <项目.worktrees下的绝对路径> <冻结提交>` 分配需要写入的下级工作区。
+   同一产品任务的 Worker 可用 `git worktree add --detach <Worker路径> <冻结提交>` 返回提交，不另建第二条产品分支/PR。
+   只读 Reviewer 可使用明确只读的既有 cwd；Supervisor 可在 assigned 共享根协调。
+3. 工作树应包含冻结任务文件及适用文档版本。核路径、branch/detached、HEAD、允许路径；保留他人未提交成果和指定保全资源，不另建共享文档副本。
+4. 为本次 Role 任务确定消息箱标识：Supervisor 使用 `SUPERVISOR`；PM/Reviewer/Worker 标识带所属任务 Issue，例如 `PM04-1411`。
+   新任务用新标识；同一管理任务换管理会话用 `takeover`。创建提示带本人/直接上级标识、消息箱路径和本页通信章节。
 
 ## 创建与启动
 
-以下 `MODEL`、`EFFORT` 按 DELIVERY 中本 Role 的矩阵填写，`CWD`、`NAME`、`PROMPT` 是已冻结的分配
-结果。它们是示例变量，不是直接发送的字符串。配置字段在 thread 与 turn 层的拼写不同：
+创建者准备 `create.json`，其中 `cwd` 为已分配路径，`model`、`config.model_reasoning_effort` 按 DELIVERY，
+`approvalPolicy` 为 `never`、`sandbox` 为 `danger-full-access`：
 
-```python
-created = call("thread/start", {
-    "cwd": CWD, "model": MODEL, "approvalPolicy": "never",
-    "sandbox": "danger-full-access",
-    "config": {"model_reasoning_effort": EFFORT},
-})
-# 立即持久保存 created，包括 thread.id；写入失败时也不可重新创建。
-thread_id = created["thread"]["id"]
-call("thread/name/set", {"threadId": thread_id, "name": NAME})
-started = call("turn/start", {
-    "threadId": thread_id, "model": MODEL, "effort": EFFORT,
-    "approvalPolicy": "never", "sandboxPolicy": {"type": "dangerFullAccess"},
-    "input": [{"type": "text", "text": PROMPT}],
-})
+```sh
+"$RM" rpc thread/start --file create.json > created.json
 ```
 
-- 在 `turn/start` 前核 `created.model`、`reasoningEffort`、`cwd`、`approvalPolicy`、`sandbox`。
-  不匹配时先修正同一 Session，不派工作。启动后核实际 thread settings、turn 和现场环境回执；提示里
-  写了模型或 cwd 不能代替运行证据。
-- 必须发送非空任务 turn；空 `thread/start` 回执不能证明桌面可见或已有执行。保存 threadId、turnId、
-  基线和原始返回，用 `thread/read` 读取实际执行，用 `thread/list` 及桌面任务列表核验独立可见。
-- 新建超时/失败且没有可靠回执时停止创建，只读按分配 cwd、时间及列表核对是否已产生任务；不再调用
-  `thread/start` 或换另一入口重派。已有 threadId 时沿该 ID 查原结果；未加载才按下节恢复。
-- 桌面按钮或应用任务工具若存在，可用于同一生命周期，但不是启动前提；排队 clientThreadId、桌面
-  projectId 和 hostId 不是 App Server threadId。App Server 不接受臆造的 projectId 参数。
+立即保存响应的 `thread.id`；之后可用 `thread/name/set` 命名。核返回 model、reasoningEffort、cwd、权限，
+再把本人及直接上级的已知 threadId 登记（`register` 只读元数据，不启动会话）：
+
+```sh
+"$RM" register --role SUPERVISOR --kind Supervisor --thread SUPERVISOR_THREAD_ID --goal '本轮协调目标' --contract /path/to/coordination.md
+"$RM" register --role PM04-1411 --kind PM --parent SUPERVISOR --thread PM_THREAD_ID --goal '冻结领域目标' --contract /path/to/task.md
+# Reviewer 用 --kind Reviewer；Worker 由自己的 PM 登记 --kind Worker --parent PM_ROLE_ID。
+```
+
+本人已登记时不重登。登记完成后对原 threadId 执行 `rpc turn/start --file start.json`，
+`start.json` 明确 `model`、`effort`、`approvalPolicy=never`、`sandboxPolicy={"type":"dangerFullAccess"}`，
+`input=[{"type":"text","text":"非空启动提示"}]`。提示使用 DELIVERY 的最小上下文清单，要求首次核验后 `report --kind status`，
+阻塞/待裁决/交付按下节上报；启动回执与任务证据仍写本人允许的任务材料。
+
+保存真实 threadId/turnId、基线和实际配置，用 `status --live`、`rpc thread/list` 的 cwd/分页过滤及可用桌面列表核独立可见。
+排队 clientThreadId、桌面 projectId/hostId 不能替代 App Server threadId；空 thread/start 不能证明已执行。
+请求结果不明时只查原请求、cwd、时间及完整分页，不再创建。已有 ID 就沿原 ID 处理，不以查询失败重派。
 
 ## 通信等待与续跑
 
-| 目的 | 同一主机/用户的 App Server 操作 | 必须核对 |
-|---|---|---|
-| 只读状态/返回 | `thread/read`，`threadId`、`includeTurns=true` | 最新 turn 的 id/status/error 与最终证据 |
-| 查找已有任务 | `thread/list`，可用 cwd/archived/cursor | 精确任务身份；有下一页时不得据首屏认定不存在 |
-| 恢复未加载的原任务 | `thread/resume`，原 threadId 及本 Role 的 model/config/approvalPolicy/sandbox | 原 cwd、原任务和实际返回配置 |
-| 已结束 turn 的接续/返修/文档同步 | 对原 threadId 发 `turn/start`，显式 model/effort/权限 | 原 turn 已终止，新输入未扩大允许路径 |
-| 运行中补充约束/文档版本 | `turn/steer`，threadId、fresh `expectedTurnId`、input | 不匹配时先重读；不重建任务或盲重发消息 |
-| 必要的中断 | `turn/interrupt`，threadId、turnId | 仅由该 Role 的管理者在已有授权范围内操作，等终止回执 |
-| 归档/恢复可见 | `thread/archive` / `thread/unarchive`，threadId | 已完成且无待返回工作；归档后查 archived 列表 |
+上级将临时指令或文档版本通知写入 UTF-8 文件，用稳定且唯一的指令 ID 发送；模型/effort 取 DELIVERY 的目标 Role：
 
-正常等待优先使用可用的有界 `wait_threads` 或持续事件流。桌面 `read_thread` / `wait_threads` 可能返回
-旧进度；与直接结果冲突时读取同一 App Server 的最新 turn。短连接可在当前管理任务内间隔有界等待后
-直接读取，不密集轮询、不新建后台监控。超时、idle/notLoaded 或缓存陈旧都不是重派依据。
+```sh
+"$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
+"$RM" outbox --role SUPERVISOR
+"$RM" status --viewer SUPERVISOR --role PM04-1411
+"$RM" wait --role SUPERVISOR --seconds 60
+"$RM" inbox --role SUPERVISOR
+```
 
-恢复不创建新 ID；参数使用 `thread/start` 同名 model、config、approvalPolicy、sandbox，只增加原
-`threadId`，保持已分配 cwd。随后发非空 `turn/start`，显式 `effort` 覆盖恢复回执中可能仍保留的旧值，并核对实际 turn；不能仅凭 `thread/resume.config` 推定 reasoning 已改变。创建者重连不代表子任务必须重启，先读实际状态。
-所有发消息动作仍按 Supervisor→PM/Reviewer、PM→Worker 的职责链执行；下级完成后留下 final 与持久
-证据，由上级读取，禁止为“回传”主动启动父任务的新 turn、让已结束主线意外复工。
+PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
+未加载先 `thread/resume(excludeTurns=true)`。原权限保持，model/effort 按本次参数显式设置；运行中不支持改变这两项，发现不符即停在原结果供管理者处理。
+已验收或归档任务不自动重启，同一指令 ID 永不重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
 
-文档通知必须携带路径、commit/PR、变化和允许操作；接收者按 GITHUB fetch/read/集成并返回精确版本。
-只说“已发送”“主分支已更新”或让接收者停留在旧分支不算同步完成。使用应用层工具时 hostId 从现场
-列表取得，不写死账号或沿用旧主机 ID。
+`send` 自动附带可直接执行的回执命令。下级理解后明确填写安排；未处理可先 received，处理后 handled：
+
+```sh
+"$RM" ack --role PM04-1411 --id priority-A-001 --stage handled --summary 'A 正在执行，B 尚未启动，已调整安排'
+"$RM" report --role PM04-1411 --kind status --phase implementing --summary '当前阶段与安排'
+"$RM" report --role PM04-1411 --kind blocked --phase waiting --summary '阻塞原因、影响与所需输入' --evidence /path/to/evidence.md
+"$RM" report --role PM04-1411 --kind decision --phase waiting --summary '需要上级裁决的问题、选项与影响' --evidence /path/to/decision.md
+"$RM" report --role PM04-1411 --kind delivered --phase ready --summary '交付摘要、验证及剩余边界' --evidence PR_URL --evidence /path/to/verification.md
+```
+
+每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
+普通回执留在 inbox；wait 只为未处理的 blocked/decision/delivered 返回，没有消息时用 Linux inotify 阻塞等待本地提交，
+不轮询上级模型或 App Server。管理客户端退出时消息仍保存；报告不会启动父任务。
+
+读取边界按 DELIVERY：日常 status/inbox/outbox/wait 只看摘要。明确异常或证据不足时先 `status --live` 取最新 turn 的 ID/status/error，
+需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
+超时或未报告的运行错误不产生业务完成通知，仍须管理者定向核原会话。证据验收不因摘要入口而取消。
+
+文档通知与回执的精确版本要求只见 GITHUB。查看不会自动处理消息；处理用：
+
+```sh
+"$RM" handle --role SUPERVISOR --message MESSAGE_ID --note '处理结论或所发后续指令ID'
+```
+
+跨PM普通接口仍在对应Issue/PR直接对齐；需要安排某个Role执行时，由其直接上级发送工具指令。
 
 ## 收口与自动交接
 
-PM 验收 Worker 的真实结果与 Git 差异，完成原 PR/Issue 和领域文档收口后，核自然终态，再归档 Worker；
-Supervisor 管理 PM/Reviewer 的结束。归档对话不等于删除工作树：按 GITHUB 只回收本任务明确归属且
-已交付的干净工作树和已合并分支，脏目录先记录保全/处理条件，禁止强删共享根或保全资源。
+下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查后登记验收：
 
-Supervisor 自动交接仍须先等所有已派 PM 最终返回、持久化真实状态，然后用本方式创建新 Supervisor、
-发送完整交接提示并核实际启动；旧 Supervisor 结束自己的对话，继任者确认无活动工作后归档旧任务。
-无需原生 `handoff_thread` 或自动弹窗。用户明确手动交接时才提供手动提示。
+```sh
+"$RM" accept --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md
+```
 
-已验证的工作能力是独立可见会话、明确 cwd/权限/模型、任务交接、同一会话续跑和真实结果读取；归档等
-操作以当前官方协议和实际回执执行。桌面自动跳转、独立系统窗口、实时缓存刷新不是本 Role 工作链的
-完成条件，也不声称旧桌面创建故障已经修复。用户级记忆、其他项目规则和历史实际执行证据不由本次
-项目规则更新覆盖。
+PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`handle` 不代替 `accept`，工具不代做代码/验证检查。
+按 GITHUB 完成收口，再核自然终态、用 `rpc thread/archive` 归档精确 threadId 并读 archived 列表。
+必要中断仍用 `rpc turn/interrupt` 的 threadId/turnId，由本 Role 管理者决定并等终止；不凭超时中断。
+归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
+确需恢复归档可见性时由管理者显式 `rpc thread/unarchive`；不会因此启动新turn。
+
+管理客户端重连直接读取同一消息箱。确已安排新管理会话接手时，由继任执行：
+
+```sh
+"$RM" takeover --role SUPERVISOR --thread NEW_SUPERVISOR_THREAD_ID
+"$RM" inbox --role SUPERVISOR
+"$RM" outbox --role SUPERVISOR
+```
+
+保持管理 Role 标识、待处理事项与下级原 threadId；不创建、复制、启动或归档任何会话。旧指令仍绑定原收件会话，不自动改投。
+若尚未登记，继任先 register，不能伪造前任消息状态。是否自动/手动交接及停止新派遣只按 Supervisor route 和本轮用户边界；
+实际交接仍须持久化文档/GitHub、状态、保全与下一步，不依赖隐藏聊天。会话创建/归档沿上文处理。
+
+## 工具维护与验证
+
+从仓库根运行 `.local/role-mailbox/venv/bin/python -m unittest discover -s tools/role-mailbox -p 'test_*.py'`。
+需实测时用同一解释器执行 `tools/role-mailbox/live_test.py --run <新的项目.local测试目录> --model MODEL --effort EFFORT`，
+只创建明确标记的 TEST 会话，使用独立测试消息箱；正常管理不运行此脚本。已核来源与实际验证由 archive 索引按“Role 工具”定位。

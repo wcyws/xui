@@ -1,0 +1,202 @@
+import json
+import os
+from pathlib import Path
+import sqlite3
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+from mailbox import SCHEMA, Store, wait
+
+
+class Server:
+    """Only protocol edge cases are simulated; persistence and wait use real OS/SQLite."""
+    def __init__(self):
+        self.calls = []
+        self.running = False
+        self.archived = False
+        self.fail_read = False
+        self.lose_reply = False
+        self.prompt = ""
+
+    def call(self, method, params):
+        self.calls.append((method, params))
+        if method == "thread/read":
+            if self.fail_read:
+                raise TimeoutError("read timed out")
+            return {"thread": {"id": params["threadId"], "cwd": "/tmp/test-role",
+                               "status": {"type": "active" if self.running else "idle"},
+                               "model": "caller-model", "reasoningEffort": "high"}}
+        if method == "thread/list":
+            return {"data": [] if self.archived else [{"id": "pm-thread"}], "nextCursor": None}
+        if method == "thread/turns/list":
+            return {"data": [{"id": "steered" if self.running else "old", "status": "inProgress" if self.running else "completed"}], "nextCursor": None}
+        if method in ("turn/start", "turn/steer"):
+            self.prompt = params["input"][0]["text"]
+            if self.lose_reply:
+                raise TimeoutError("reply lost")
+            return {"turnId": "steered"} if method == "turn/steer" else {"turn": {"id": "new"}}
+        if method == "thread/items/list":
+            return {"data": [{"turnId": "steered", "item": {"type": "userMessage", "content": [{"type": "text", "text": self.prompt}]}}], "nextCursor": None}
+        raise AssertionError("Unexpected method " + method)
+
+
+class MailboxTests(unittest.TestCase):
+    def setUp(self):
+        self.env = patch.dict(os.environ)
+        self.env.start()
+        os.environ.pop("CODEX_THREAD_ID", None)  # Emulate a human terminal, not another role.
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = Path(self.temp.name) / "mail.sqlite3"
+        with sqlite3.connect(self.path) as db:
+            db.executescript(SCHEMA)
+        self.store = Store(self.path)
+        self.server = Server()
+        self.store.register("S", "Supervisor", None, "s-thread", "test", "contract.md", self.server)
+        self.store.register("P", "PM", "S", "pm-thread", "A then B", "contract.md", self.server)
+        self.server.calls.clear()
+
+    def tearDown(self):
+        self.store.db.close()
+        self.temp.cleanup()
+        self.env.stop()
+
+    def test_dispatch_and_receipt_are_separate_and_no_repeat(self):
+        sent = self.store.send("S", "P", "priority-1", "A first", self.server)
+        self.assertEqual((sent["transport"], sent["method"], sent["receipt"]), ("accepted", "turn/start", None))
+        self.assertEqual(self.store.role("P")["state"], "working")
+        count = len(self.server.calls)
+        self.store.send("S", "P", "priority-1", "A first", self.server)
+        self.assertEqual(len(self.server.calls), count)
+        self.store.ack("P", "priority-1", "handled", "A executing; B not started")
+        self.assertEqual(self.store.inbox("S")[0]["instruction_id"], "priority-1")
+        self.assertEqual(self.store.role("P")["state"], "working")
+        for method, params in self.server.calls:
+            if method == "thread/read":
+                self.assertFalse(params["includeTurns"])
+            if method == "thread/turns/list":
+                self.assertEqual(params["itemsView"], "notLoaded")
+
+    def test_running_turn_steer_and_unknown_reconciliation(self):
+        self.server.running = True
+        self.server.lose_reply = True
+        sent = self.store.send("S", "P", "priority-2", "A first", self.server)
+        self.assertEqual(sent["transport"], "unknown")
+        method, params = self.server.calls[-1]
+        self.assertEqual((method, params["threadId"], params["expectedTurnId"]), ("turn/steer", "pm-thread", "steered"))
+        result = self.store.reconcile("priority-2", self.server)
+        self.assertEqual((result["transport"], result["turn_id"], result["receipt"]), ("accepted", "steered", None))
+        self.store.send("S", "P", "priority-2", "A first", self.server)
+        self.assertEqual(sum(m.startswith("turn/") for m, _ in self.server.calls), 1)
+
+    def test_query_failure_does_not_send_or_replace(self):
+        self.server.fail_read = True
+        result = self.store.send("S", "P", "unreadable", "A first", self.server)
+        self.assertEqual(result["transport"], "not_sent")
+        self.assertEqual([m for m, _ in self.server.calls], ["thread/read"])
+        self.assertEqual(self.store.role("P")["thread_id"], "pm-thread")
+
+    def test_archived_thread_is_not_resumed(self):
+        self.server.archived = True
+        result = self.store.send("S", "P", "archived", "A first", self.server)
+        self.assertEqual(result["transport"], "not_sent")
+        self.assertNotIn("thread/resume", [m for m, _ in self.server.calls])
+        self.assertFalse(any(m.startswith("turn/") for m, _ in self.server.calls))
+
+    def test_quiet_receipts_and_status_but_wait_wakes_for_block(self):
+        self.store.send("S", "P", "quiet", "A first", self.server)
+        self.store.ack("P", "quiet", "received", "Got instruction")
+        self.store.report("P", "status", "working", "A running", [])
+        self.assertTrue(wait(self.store, "S", 0.05)["timed_out"])
+        process = subprocess.Popen([sys.executable, str(Path(__file__).with_name("mailbox.py")),
+            "--db", str(self.path), "wait", "--role", "S", "--seconds", "3"], stdout=subprocess.PIPE, text=True)
+        time.sleep(0.2)
+        self.assertIsNone(process.poll())
+        self.store.report("P", "blocked", "waiting", "Missing test value", [])
+        output, _ = process.communicate(timeout=3)
+        result = json.loads(output)
+        self.assertEqual([m["kind"] for m in result["messages"]], ["blocked"])
+        self.assertFalse(result["timed_out"])
+
+    def test_reopen_and_takeover_preserve_unhandled_messages(self):
+        result = self.store.report("P", "decision", "waiting", "Choose test value", ["contract.md"])
+        self.store.db.close()
+        self.store = Store(self.path)
+        self.store.takeover("S", "successor-thread", self.server)
+        messages = self.store.inbox("S")
+        self.assertEqual(messages[0]["id"], result["message_id"])
+        self.assertEqual(self.store.role("P")["thread_id"], "pm-thread")
+        self.store.handle("S", messages[0]["id"], "Use value 7")
+        self.assertEqual(self.store.inbox("S"), [])
+
+    def test_delivery_requires_explicit_manager_acceptance(self):
+        result = self.store.report("P", "delivered", "ready", "A done, B not started", ["result.json"])
+        self.assertEqual(self.store.role("P")["state"], "delivered")
+        self.store.handle("S", result["message_id"], "read only")
+        self.assertEqual(self.store.role("P")["state"], "delivered")
+        self.store.accept("S", "P", result["message_id"], "review.md")
+        self.assertEqual(self.store.role("P")["state"], "accepted")
+        with self.assertRaises(ValueError):
+            self.store.send("S", "P", "restart", "Do it again", self.server)
+
+    def test_direct_manager_and_original_thread_identity(self):
+        self.store.register("W", "Worker", "P", "w-thread", "test", "contract.md", self.server)
+        with self.assertRaises(ValueError):
+            self.store.send("S", "W", "bypass", "do it", self.server)
+        self.store.send("S", "P", "original", "do it", self.server)
+        with self.assertRaises(ValueError):
+            self.store.ack("W", "original", "handled", "wrong recipient")
+        os.environ["CODEX_THREAD_ID"] = "wrong-thread"
+        with self.assertRaises(ValueError):
+            self.store.ack("P", "original", "handled", "wrong session")
+
+    def test_explicit_model_effort_and_no_active_model_switch(self):
+        self.store.send("S", "P", "configured", "do it", self.server, "selected-model", "max")
+        self.assertEqual(self.server.calls[-1][1]["model"], "selected-model")
+        self.assertEqual(self.server.calls[-1][1]["effort"], "max")
+        self.server.running = True
+        self.server.calls.clear()
+        result = self.store.send("S", "P", "mismatch", "do it", self.server, "selected-model", "max")
+        self.assertEqual(result["transport"], "not_sent")
+        self.assertFalse(any(m.startswith("turn/") for m, _ in self.server.calls))
+
+    def test_supervisor_local_status_has_no_parent_notification(self):
+        self.store.report("S", "status", "coordinating", "A before B", [])
+        self.assertEqual(self.store.role("S")["summary"], "A before B")
+        self.assertEqual(self.store.inbox("S"), [])
+
+    def test_linked_worktrees_share_default_mailbox_and_runtime(self):
+        root = Path(self.temp.name) / "repo"
+        tool = root / "tools/role-mailbox"
+        tool.mkdir(parents=True)
+        for name in ("mailbox.py", "rpc.py", "role-mailbox"):
+            shutil.copy2(Path(__file__).with_name(name), tool / name)
+        def git(*args):
+            subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+        git("init", "--quiet")
+        git("add", "tools")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture")
+        linked = Path(self.temp.name) / "linked"
+        git("worktree", "add", "--detach", str(linked))
+        runtime = root / ".local/role-mailbox"
+        runtime.mkdir(parents=True)
+        (runtime / "venv").symlink_to(Path(sys.executable).parent.parent)
+        def run(checkout, *args):
+            output = subprocess.check_output([str(checkout / "tools/role-mailbox/role-mailbox"), *args], text=True)
+            return json.loads(output)
+        result = run(linked, "init")
+        self.assertEqual(result["db"], str(runtime / "state.sqlite3"))
+        shared = Store(runtime / "state.sqlite3")
+        shared.register("S", "Supervisor", None, "s-thread", "test", "contract", self.server)
+        shared.db.close()
+        run(linked, "report", "--role", "S", "--kind", "status", "--phase", "working", "--summary", "shared")
+        self.assertEqual(run(root, "status", "--role", "S", "--viewer", "S")["role"]["summary"], "shared")
+        self.assertFalse((linked / ".local/role-mailbox/state.sqlite3").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

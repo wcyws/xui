@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-24 Role工具集成](2026-09-24_USER_ROLE_MAILBOX.md)：首版需求与纳入XUI附属产品的逐字原文；[选型依据](2026-09-24_ROLE_MAILBOX_RESEARCH.md)、[实际验证](2026-09-24_ROLE_MAILBOX_VALIDATION.md)。执行只读current，不使用初版历史路径。
+
 - [2026-09-24 新模型与工作方式下的 Supervisor 接管](2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)：用户原文、职责核对、自动接续及本轮手动交接/停止新增派遣边界；不替代 current 状态。
 
 - [2026-09-24 独立会话与工作树工作方式替换](2026-09-24_USER_ROLE_WORKFLOW.md)：创建与两轮回执实测、用户采用裁决、文档同步范围；仅在追溯本次机制与替换边界时读取。
