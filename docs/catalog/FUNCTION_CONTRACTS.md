@@ -5310,12 +5310,12 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 单节点主动 SSH 执行一次 `xnode snapshot --json`，把成功五段观察交现 F03/F04 与既有 F11 成功 traffic 入账；已由 #1447 可调用 30 秒调度消费，PM00 生产注入与 events 仍后继。 |
+| Responsibility | 单节点主动 SSH 执行一次 `xnode snapshot --json`，把成功五段观察交既有 F03/F04，并由 F04 接入 F11 的成功 traffic 入账子片；events 与 PM00 生产注入仍属后继；#1447 可调用默认 30 秒调度已消费本 poller。 |
 | Input | `ctx`、持久目标 `nodeID`、注入的 `NodeSnapshotRunner`（实际 `*sshtransport.ConnectionManager.Run`）及 `*NodeSnapshotStore`；固定命令、nil stdin，不生成 Controller request ID。 |
 | Output | 成功返回原完整 `NodeObservation`；transport、ExitCode、F03 或 F04/F11 失败返回零观察及保留原 cause 的 error。不是三字段 readiness `NodeSnapshot`。 |
 | Caller / actor | C22-F01;C26-F08 |
 | Calls | C05-F04;C22-F03;C22-F04;C05-F05 |
-| State / side effect | #1439 已交单次 `Run(ctx,nodeID,"xnode snapshot --json",nil)` → 原 stdout 一次 F03 → 原观察/目标/ctx 一次 F04，唯一持久副作用为既有 F11 同事务 client B 水位/历史/当前周期；旧/重复/解绑贡献按 F11 规则入账。#1447 C22-F01 已按持久 Node 全集默认 30 秒调用现 PollNode，失败只作保 cause 诊断并继续，不推 offline/ready/applied；生产 main 仍为 nil scheduler。完整 events.list/ack、latest/history/applied/readiness 及 Agent 周期/其他命令仍缺，本子片不计整项 3 点。 |
+| State / side effect | #1439 已交单次 `Run(ctx,nodeID,"xnode snapshot --json",nil)` → 原 stdout 一次 F03 → 原观察/目标/ctx 一次 F04；唯一持久副作用为既有 F11 同事务的 client B 水位/历史/当前周期。F04 核成功 traffic 与真实目标 NodeID；旧、解绑、disabled、无 policy 的累计仍入账，重复/旧报不重计。完整 events.list/ack、PM00 生产注入、latest/history/applied/readiness 和 Agent 其他命令仍缺，本子片不计整项 3 点。 #1447 C22-F01 可调用默认 30 秒调度已消费现 PollNode；PM00 生产 main 仍注入 nil scheduler。 |
 | Result / debug | 先 transport/ExitCode，再 F03/F04；失败不从 stdout 补成功、不入账。CLI 自核本次 request_id，原 Raw/RequestID、五段 DTO/int64/duration/逐行时间与独立 Error/Unavailable 保留；其他段失败不阻断成功 traffic。后继主动事件拉取/保存/ack、离线和 provider 状态语义保持原目标，不由本片宣称完成。 |
 | Minimal verification | #1439/#1441 定向证明真实 Agent/CLI 经持久 Node、加密凭据、host key、SSH Run 到同一 Controller DB F11/F05/F07；含大整数、旧解绑、重复、远端失败、独立源错误与事务回滚。实现限 `poll_node_snapshot.go` 和两项定向测试；不把既有上游矩阵设为本片 Gate。 |
 
