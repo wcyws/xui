@@ -4,17 +4,19 @@
 
 ## 当前协调与工作方式
 
-用户手动交接已开启新轮产品推进：[原文/核验](../archive/2026-09-24_USER_F07_TAKEOVER.md)，协调 [#1418](https://github.com/wcyws/xui/issues/1418)。本任 Supervisor `01a0d26e-79b6-7611-b714-5f1bcd71e30f` 已核前任最新 completed/error=null 与 final 交还写入权，归档并读回；没有唤醒前任或已结束下级。当前使用已合并 [Role工具 #1417](https://github.com/wcyws/xui/pull/1417)，SUPERVISOR 消息箱已登记。本任实际模型/权限及新的产品基线 `a20f6592` 见核验记录。
+本轮 Supervisor `01a0d26e-79b6-7611-b714-5f1bcd71e30f` 已按[用户手动接管原文](../archive/2026-09-24_USER_F07_TAKEOVER.md)完成接管及F07交付；[#1418/#1420](https://github.com/wcyws/xui/pull/1420)、[#1421/#1422](https://github.com/wcyws/xui/pull/1422)均收口。因上下文积累已冻结新增实现派遣，已派角色全部自然返回并收口，现无待返回下级。按route默认自动交接继续主线，交接记录[#1424](https://github.com/wcyws/xui/issues/1424)；不是用户要求停止产品推进，也不是再次手动交接。
 
-[PM10 C09-F07 #1419](https://github.com/wcyws/xui/issues/1419) 已由 [#1423](https://github.com/wcyws/xui/pull/1423) 合并 `985b59434460be06ae2f57a1b111e20f2851d8dc`。可调用 `NewClientNodeReader(bindings,ledger).ListClientNodes(ctx,clientID)`，保留完整 Binding/disabled/顺序及可空已入账 lifetime 水位；[合同/Reference](../pm/PM10/workers/c09-f07-client-node-view.md)、[PM定向验收](https://github.com/wcyws/xui/pull/1423#issuecomment-5810491776)。PM固定a3a30280两项真实SQLite测试PASS/0 SKIP，合并head fd0abede及merge产品两文件一致；Supervisor只核产品边界、精确允许路径、六合同/五边/PM归属与证据，不重跑终验。F07归PM10的迁移已落canonical；C24原Draft/离线展示语义保留。[PM最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5810626243)已由Supervisor高层核验并登记accepted；PM最新turn completed/error=null，已归档并在archived列表读回，干净detached工作树已回收，任务本地/远端分支均已删除。Worker终态/归档/回收由PM完成。owner文档cca249f2保留为协调分支祖先，PM与Reviewer均实际取得并回执。
+继任先只读启动，开始共享目录/GitHub写入、消息箱takeover或产品派遣前，用同一App Server核本任最新turn `01a0d26e-7f01-7dd2-beef-f462f1210bbe` completed/error=null及final交还写入权，再归档并读回。本任尚运行时有界等待，不凭idle/notLoaded判断、不为回传启动前任。SUPERVISOR消息箱当前映射本任；继任确认终态后按CODEX_ROLE_WORKFLOW执行takeover，保留现有消息/回执关系。
 
-下一步只读 Reviewer `REVIEWER-1403-POSTF07` 已启动：thread `01a0d284-5d20-7b82-8809-172854a98cfe`、turn `01a0d284-62d7-7f90-ab1e-74b84c6315ca`，实际gpt-6-sol/max、danger-full-access/never，独立列表可见，assigned `.worktrees/reviewer-post-f07-1403` 从F07 merge分配。[固定问题/只读授权](https://github.com/wcyws/xui/issues/1403#issuecomment-5810582719)：核F05/F12/资格/节点执行回报真实前置，给唯一最小下一Function及必要产品未决项，不重评F19/F07、不实施。后继产品任务尚未派遣。
+本任交付 [PM10 C09-F07 #1419/#1423](https://github.com/wcyws/xui/pull/1423)，产品merge `985b59434460be06ae2f57a1b111e20f2851d8dc`。`NewClientNodeReader(bindings,ledger).ListClientNodes(ctx,clientID)`真实消费F19和F05 repo，保留完整Binding/disabled/顺序及可空已入账lifetime；存在无绑定非nil空、缺Client/错误保原cause、无partial。全局B周期与历史解绑贡献仍在F05；没有每节点B周期或synced/enforced/applied。[合同/Reference](../pm/PM10/workers/c09-f07-client-node-view.md)、[PM独立SQLite两例PASS/0SKIP](https://github.com/wcyws/xui/pull/1423#issuecomment-5810491776)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5810626243)。F07转PM10的六合同/五边/分组已入canonical；C24原Draft/离线展示保留。Supervisor已核允许路径、固定a3a30280/最终fd0abede/merge两产品文件一致及生命周期，未代终验。
 
-上轮 [C01-F19 #1411/#1413](https://github.com/wcyws/xui/pull/1413) 已交付完整绑定读取，[合同/Reference/验证](../pm/PM04/workers/c01-f19-list-bindings-by-client-current.md)、[PM最终包](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)保留。该交付的原PM与Reviewer均已自然结束、归档读回、干净工作树回收；不恢复他们。Supervisor核交付边界与生命周期，不代PM终验。
+PM10 `01a0d272-7ce0-7661-8acf-dfa12cc65366`已accepted、最新turn completed/error=null、归档读回、干净树回收，任务本地/远端分支已删除；Worker由PM完成相同收口。owner文档cca249f2保留为#1422祖先，旧F12绑定provider缺口/旧轮停令及Xboard pin已修；相关在途Role均实际取得并回执。原F19及更早已结束Role不恢复。
 
-F07 仅交付可调用只读服务；F05 的全局B周期与历史解绑贡献继续保留，完整F05/F12、资格、节点实际执行回报、HTTP/UI仍缺。[产品主线 #1403](https://github.com/wcyws/xui/issues/1403)保持OPEN。0额度/缺policy资格留实际消费时裁决，不提前阻塞只读片。普通Function完成后fresh选择下一项，最新用户停止/交接指令优先。
+后继唯一候选来自[本轮只读Reviewer固定判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5810769206)：PM09 C22-F04 `StoreNodeSnapshot`成功traffic段→现有PM10 F11入账repo。输入ctx、caller掌握的真实目标nodeID及完整NodeObservation，仅本次命令成功、traffic段无错且NodeID匹配才原样一次入账；其他段失败不否定独立成功traffic，重复/旧/迟报及解绑贡献按既有高水位合同处理。本片不读policy，不涉及0额度/缺policy资格裁决；不新增ID、不计完整F04的3点。完整latest/history/applied、生产poll、F05/F11/F12/资格/节点实际执行回报/HTTP/UI仍未交。候选尚未实施或派遣，继任须先fresh核固定判断、真实provider及任务排重，再核定最小合同与精确文档授权交PM09；不能把建议当已迁移。必要MD/CSV仅F04/F11两节/行实现状态，PM10 README仅直接消费事实；原ID/点数/调用边不改。API_COMMANDS中eligibility→N08-F04的目标与实现落差留真正F12/节点命令任务处理，不扩大当前片。
 
-旧 #222/#223 只保全/继承，不恢复、合并、rebase、关闭或改写；metadata/完整patch保留于项目.local。共享根、c002/锁、六保全refs、原归档/旧stack.bundle及role-probe试验资源保持；具体边界见下方。模型/职责/并发只认DELIVERY，操作只认CODEX_ROLE_WORKFLOW。
+Reviewer `01a0d284-5d20-7b82-8809-172854a98cfe`、turn `01a0d284-62d7-7f90-ab1e-74b84c6315ca`已自然completed/error=null，accepted、归档读回、干净只读树回收；[判断验收及三处源码链接补正](https://github.com/wcyws/xui/issues/1424#issuecomment-5810796564)。原文副本`.local/supervisor-f07-20260924/reviewer-next-conclusion.md`，不恢复Reviewer或重做F19/F07评审。[产品主线#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN。
+
+共享根、.local、c002/锁、六保全refs、完整归档/旧stack.bundle及role-probe试验资源保持；旧#222/#223只保全/继承，不恢复、合并、rebase、关闭或改写。当前模型/职责/并发只认DELIVERY，所有正式Role使用role-mailbox，操作只认CODEX_ROLE_WORKFLOW。Zcode公开协议有效；本轮自然收口核四队列空，Reserve none（无新accepted Reference ID、相关Dashboard/Nodes/Task DTO、PM16 brief或PM15formatter版本），继任自然调度时fresh核，不为空队列找活或停止主线。
 
 ## 当前产品推进
 
