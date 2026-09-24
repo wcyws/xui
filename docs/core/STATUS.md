@@ -2,13 +2,13 @@
 
 最近核对：2026-09-24。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
-## 当前接管
+## 当前协调与工作方式
 
-2026-09-24 本任 `01a0d130-2963-7610-a746-499389b1ba29` 已从实际 `/work/xui` 完成唯一启动链与[前轮完整交接记录](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)读取，fresh核对[#1397最终包](https://github.com/wcyws/xui/issues/1397#issuecomment-5770412404)。实际Astra/high、完全访问/never、自有环境和fetch均已核；接管基线main/origin/main为0f67f4f1且干净。
+2026-09-24 本任务 `01a0d17f-4794-7db0-8352-911e629097b3` 已完成独立会话/工作树实测，用户接受该方式并指定先同步规则。唯一文档任务 [#1405](https://github.com/wcyws/xui/issues/1405)；正式操作见 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)，模型矩阵已由 [#1402](https://github.com/wcyws/xui/pull/1402)交付，仍以 DELIVERY 为准。
 
-前任最新turn自然completed/error=null、无待返回工作，已处于归档状态；原Reviewer/PM也已归档，无活动下级，不重复恢复或归档。共享`/work/xui`永不回收；c002/锁、六refs、旧stack/bundle继续保全。目录整理和账本读写子片均已合并，不重做。
+PM→Worker→PM 的两轮执行已自然完成，两个试验会话/工作树保留作证据，不再派新试验。当前方式不依赖桌面创建工具；桌面缓存滞后时直接读 App Server。用户不要求继续定位旧客户端故障；原错误不再阻塞采用已验证路径，原文与证据见 [本轮记录](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。
 
-模型规则优先交付[#1401](https://github.com/wcyws/xui/issues/1401)：统一Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余Codex辅助角色Sol/max；HIGN更正为high，模型与reasoning分别配置。唯一矩阵在[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮完整原文与核验范围](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)留证。规则改动与引用核验已完成，合并后按fresh跨域依赖选择账本之后的最小后继；前轮手动收尾不构成本轮停令。
+既有账本后继 [#1403](https://github.com/wcyws/xui/issues/1403)/[文档 PR #1404](https://github.com/wcyws/xui/pull/1404)保留原任务归属，后继按新规则接续，精确文档取得/集成回执见 #1405；本轮只交付工作方式文档，不启动产品后继，不把试验 PM 当作产品 PM。共享 `/work/xui`、c002/锁、六 refs、旧 stack/bundle 及其他明确保全资源保持；不恢复已交付产品或已结束 Role。
 
 
 ## 当前产品推进

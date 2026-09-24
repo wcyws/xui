@@ -3,7 +3,8 @@
 GitHub 仓库：`wcyws/xui`。GitHub 保存开发事实、讨论、代码差异和验证证据，但不建立额外审批层。
 
 正式 Role/Session 与职责只认 [`DELIVERY.md`](DELIVERY.md)。Issue/PR 记录任务、Role、Session 和
-Function IDs；Subagent 不是正式 Role。
+Function IDs；Subagent 不是正式 Role。会话创建、消息、真实 turn 查询与归档操作见
+[CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，GitHub 状态不能代替 App Server 运行回执。
 
 Zcode 公开异步接口已启用，准入、自然解锁、发布、短回执与返回验收只认 [ZCODE_COLLABORATION](ZCODE_COLLABORATION.md)。PM 正常工作中合格即发布，Supervisor 在自然调度/收口核验；不逐项向用户申请，不等待外部执行端。
 
@@ -57,6 +58,8 @@ Supervisor 修改本 Role 权属的全局文档，并负责该文档任务唯一
 文档有影响在工作任务的更新时，发布者在自己的唯一任务分支提交并推送，提供精确路径、commit/PR和变化说明，按DELIVERY的Role链立即通知相关活动Role，不等整个产品PR收口。未合并内容明确标注待合并；不能只说“main已更新”而不提供可定位版本。
 
 接收者在继续相关工作前fetch并读取指定版本，结合最新用户裁决识别当前有效内容；已合并更新正常集成origin/main，未合并但当前任务需要的文档由其owner提供精确文档提交或在允许路径内同步。每个相关活动工作分支都须取得适用版本，接收者回执所读commit/PR、自己的集成commit或具体冲突和处理方。仅阅读而分支仍用过时合同不能记作同步完成；不得为取文档顺带合入未验收产品改动。
+
+通知通过 [会话通信](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)发送到原 Role：运行中补充到原 turn，已结束且仍有同步责任时在同一 thread 发同步请求，明确只读/允许写入路径和版本。接收者返回所读 commit、分支集成 commit 或冲突；发送方读真实完成回执。已结束且无在途工作的历史分支不为“同步所有文档”而批量唤醒或改写；未来恢复前按启动链取得最新规则。
 
 有未提交成果或路径/合同冲突时先保全、交owning Role解决，暂停依赖冲突内容的操作；不覆盖其他成果、不越权改领域文档。文档权威顺序与产品验收/合并责任保持不变。此规则使用现有Git和Role通信，不引入共享可写文档副本、后台自动覆盖或同步服务，也不宣称独立工作树会自动实时变化。
 

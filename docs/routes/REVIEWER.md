@@ -5,6 +5,8 @@ current 资料。本路由不重复启动顺序和 Session 规则。
 
 Reviewer 是独立、阶段性全局分析角色。它帮助项目做正确拆分和收敛，不是日常 gatekeeper，也不参与每个 Worker 的审批。
 
+会话创建/读取/续跑按 [Codex Role 操作方式](../core/CODEX_ROLE_WORKFLOW.md)；只读 Reviewer 不要求另建工作树。
+
 Role/Session 和职责矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)。Reviewer 默认只读检查并返回
 结论；只有任务明确写明“文档集成”及允许路径时，才修改 canonical 文档；沿任务指定的既有 Issue/分支/PR 集成，不把授权误读为必须另建。
 

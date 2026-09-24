@@ -2,6 +2,7 @@
 
 所有新 Codex/Agent 会话从实际分配 cwd 的本入口开始。先识别角色，再沿对应路由读取；不要递归加载整个 `docs/`。
 目录与 Role 权限以 [DELIVERY](core/DELIVERY.md#role-模型与-session-生命周期) 为准；assigned cwd 不等于必需隔离 worktree。
+创建者按 [Codex Role 操作方式](core/CODEX_ROLE_WORKFLOW.md)预分配工作树并通过 App Server 创建/管理独立会话；不依赖桌面自动创建入口。
 本地 main 与远端保持同步，更新方式按 GITHUB；存在尚未交付修改时先确认归属，不从陈旧 checkout 推断当前状态。
 Supervisor 可以在实际分配的共享 cwd 协调及交付自身文档，产品修改由 PM/Worker 在各自 assigned 工作区完成。
 

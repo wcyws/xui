@@ -10,6 +10,8 @@ PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 的高层阶段/�
 实际代码为当前任务事实，不得据 `main` 的旧副本或 STATUS 的历史观察重复启动同一 Function。integrating PM
 合并后，Supervisor 同轮核对 PM README 已随 PR 回到 `main` 且生命周期已收口。
 
+PM 创建 Worker 前按 [Codex Role 操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配其工作树并保存真实 threadId；继续同一任务使用原会话。
+
 Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)，GitHub
 规则见 [`docs/core/GITHUB.md`](../core/GITHUB.md)。
 
@@ -74,6 +76,7 @@ PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
 ```text
 任务：<Function ID 或最小任务名>
 模型与Reasoning：按 DELIVERY 当前矩阵填写，并核对实际任务/turn配置：
+Session与工作区：直接上级、真实threadId（创建后补记）、已分配cwd、唯一实现分支或detached HEAD、冻结基线；创建/续跑见 CODEX_ROLE_WORKFLOW：
 目标：
 包含的 Function IDs：
 输入/输出与调用接口：
