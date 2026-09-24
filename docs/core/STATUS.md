@@ -4,12 +4,16 @@
 
 ## 当前协调与工作方式
 
-2026-09-24 本任务 `01a0d17f-4794-7db0-8352-911e629097b3` 已完成独立会话/工作树实测，用户接受该方式并指定先同步规则。唯一文档任务 [#1405](https://github.com/wcyws/xui/issues/1405)；正式操作见 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)，模型矩阵已由 [#1402](https://github.com/wcyws/xui/pull/1402)交付，仍以 DELIVERY 为准。
+本任 Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 亲自完成 XUI 通用启动文档精简，
+交付见 [#1407](https://github.com/wcyws/xui/issues/1407)/[#1408](https://github.com/wcyws/xui/pull/1408)，[验证范围与前后测量](../archive/2026-09-24_STARTUP_CONTEXT_REVIEW.md)。
+范围限入口、Role、架构/skill/记忆摘要与读取规则，不整理具体业务合同；[原文与实际范围](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)。
 
-PM→Worker→PM 的两轮执行已自然完成，两个试验会话/工作树保留作证据，不再派新试验。当前方式不依赖桌面创建工具；桌面缓存滞后时直接读 App Server。用户不要求继续定位旧客户端故障；原错误不再阻塞采用已验证路径，原文与证据见 [本轮记录](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。
+账本后继仍属 [#1403](https://github.com/wcyws/xui/issues/1403)。Reviewer
+`01a0d20b-1fcd-7131-b5e8-183bdcef413c` 已自然完成并[返回判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5808879707)，核最新turn后归档；本轮只交付文档，产品后继尚未派遣，下轮可按fresh事实接续。
+当前模型/并发只见 [DELIVERY](DELIVERY.md)，已验证操作只见 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)，不重复旧试验。
 
-既有账本后继 [#1403](https://github.com/wcyws/xui/issues/1403)/[文档 PR #1404](https://github.com/wcyws/xui/pull/1404)保留原任务归属，后继按新规则接续，精确文档取得/集成回执见 #1405；本轮只交付工作方式文档，不启动产品后继，不把试验 PM 当作产品 PM。共享 `/work/xui`、c002/锁、六 refs、旧 stack/bundle 及其他明确保全资源保持；不恢复已交付产品或已结束 Role。
-
+前任已在核实自然完成、交还写入权且无待返回下级后归档。共享根、既有未跟踪资料、试验证据和下方保全资源保持。Reviewer本地结论已保全到本任 `.local/supervisor-20260924/reviewer-1403-conclusion.md`，其工作树确认干净后正常回收。
+本页默认只取当前协调、主链缺口及保全章节；以下逐项能力/固定验收证据按涉及的依赖读取，不是启动全文清单。
 
 ## 当前产品推进
 

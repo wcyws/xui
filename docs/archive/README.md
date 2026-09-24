@@ -1,6 +1,6 @@
 # 用户原文与有效证据索引
 
-本索引只保存仍有用的用户原文与技术/验证证据入口，不收容已失效的角色指令、旧状态锁或重复合同。当前规则、行为与进度分别返回对应current文档。
+本索引仅在追溯裁决、解决冲突或恢复具体残留时按关键词查阅，非每次启动全文必读。只保存仍有用的用户原文与技术/验证证据入口，不收容已失效的角色指令、旧状态锁或重复合同；当前规则、行为与进度返回对应current。
 
 ## 返回 current 链
 
@@ -9,6 +9,8 @@
 - [当前函数合同与API](../catalog/README.md)、[PM路由](../routes/PM_INDEX.md)、[文档审查进度](../core/REVIEW_PROGRESS.md)
 
 ## 用户原始表达
+
+- [2026-09-24 新模型与工作方式下的 Supervisor 接管](2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)：本任用户原文、职责核对与现场接管证据；不替代 current 状态。
 
 - [2026-09-24 独立会话与工作树工作方式替换](2026-09-24_USER_ROLE_WORKFLOW.md)：创建与两轮回执实测、用户采用裁决、文档同步范围；仅在追溯本次机制与替换边界时读取。
 
@@ -138,6 +140,8 @@
 - [2026-09-12_USER_RESUME_AFTER_C17_F05](2026-09-12_USER_RESUME_AFTER_C17_F05.md)
 
 ## 本轮有效审查与修订记录
+
+- [2026-09-24 通用启动文档精简](2026-09-24_STARTUP_CONTEXT_REVIEW.md)：限定治理/Role/skill/记忆摘要范围、启动正文估算与关键约束保留证明；不代表业务合同或产品验收。
 
 - [2026-09-21 入账后账本读侧最小前置](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)：固定8ad24b77，PM10 C23-F05 repository只读history/current-cycle及节点已入账水位，缺usage与零水位分开；不含同步状态、不计完整F05。精确路径、Reference与owner后继见评论，非产品终验；PM10已沿#1400交付，不重复派遣。
 

@@ -4,7 +4,7 @@
 
 PM09 tracking [#805](https://github.com/wcyws/xui/issues/805)，Function [#1365](https://github.com/wcyws/xui/issues/1365)，协调 #1363。唯一分支 `codex/pm09-n10-f02-collect-xray-metrics-1365`，基线 `a6134534480158d17871bbc0a703697f792ea774`，一个 PR。PM `01a0beca-bf1e-7193-af8d-5873d130d547`，assigned39f5。正式 Worker ID `01a0bece-2f47-7762-a898-382b6886673e`，实际为 `gpt-5.6-luna/max`、assigned cwd `a45d`、`danger-full-access/never`；`capi` 自有 HOME/CODEX_HOME，`gh`/sudo 已实核（`sudo -n -l` 为 `(ALL : ALL) ALL` 与 `(ALL) NOPASSWD: ALL`，`sudo -n id` 为 uid=0 root）。Worker 已在既有远端分支接管，未新建工作树。
 
-所有恢复从实际 assigned cwd 的 `docs/README.md` → USER_REQUIREMENTS → USER_DIALOGUE 专题索引 → archive/README 索引 → 本 Worker task → fresh Role/Git/GitHub/代码。Role/模型/权限/生命周期按 DELIVERY，GitHub 按 GITHUB。不得换到其他人的目录编辑或自行另建工作树。
+恢复按实际 assigned cwd 的 [docs/README 唯一链](../../../README.md#唯一启动链)进入本任务并核fresh事实。Role/模型/权限/生命周期按 DELIVERY，GitHub 按 GITHUB。不得换到其他人的目录编辑或自行另建工作树。
 
 ## 冻结最小合同
 

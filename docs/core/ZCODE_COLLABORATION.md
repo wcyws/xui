@@ -6,6 +6,13 @@ Checker、返修和运行锁，只由 `zcode/docs-mirror:zcode_docs/WORKING_RULE
 项目入口仍是 [`docs/README.md`](../README.md)。产品、架构、Function 和完成标准与普通 Codex 工作完全相同；
 Zcode 没有产品决策权，也不能降低质量标准。
 
+## 按职责读取
+
+- Supervisor：自然调度/等待/收口读“Codex侧职责”中的Supervisor、“工具边界”“公开状态”“返回与验收”；核发布是否合理时再读准入条件。不要默认加载Frozen Issue字段和外部启动提示。
+- PM：正常工作读自己的职责、准入条件及公开状态；准备发布或验收时再读Frozen合同/返回规则，发布前必须完整满足合同。
+- Reviewer：仅本次判断涉及协作ownership或排重时读相关部分。Worker不读取、管理或等待本接口。
+- 用户需要启动外部执行端时才给文末原样提示；本协议不证明外部已运行。
+
 ## 一句话流程
 
 PM 把已经写清楚、与主线隔离的任务放到 `zcode-ready`，然后立即继续 Codex 主线；Zcode 有空时自行领取，

@@ -1,0 +1,84 @@
+# XUI 阶段与跨领域交付链
+
+本页保存阶段规划和产品能力分工，按调度或集成问题读取，不是每次启动必读。
+当前职责、模型、并发和生命周期返回 [DELIVERY](DELIVERY.md)；实际进度使用 [STATUS](STATUS.md) 并核 fresh 事实。
+
+### Repository Intake
+
+Reviewer 查看真实仓库、工具链和现有代码，核对 Git 基线，确认代码目录和 Wave 1 起步方式。基线缺失时先报告；只有明确授权文档集成及允许路径后才落盘。Reviewer 不代写领域实现。
+
+### Wave 1 — 基础骨架
+
+- PM00：Controller 启动、SQLite core、Task、HTTP common。
+- PM01：Node install/agent/UDS/state core。
+- PM05：Xray Neutral IR、Inbound、Outbound 和基础校验。
+- PM16：历史 Wave 1 仅建立 React/Vite 壳、路由和 API client 边界；production mock 已移除。测试 fixture
+  只能用于验证，不得进入生产 read path 或冒充真实状态。
+
+推荐顺序：PM00先明确 Go module、result/error/task 的最小形态；PM01、PM05 可并行。PM16 的前端壳独立进行，不等待后端 API。
+
+### Wave 2 — 配置与节点执行主链
+
+- PM02：Node/Credential。
+- PM03：SSH/SFTP/Bootstrap。
+- PM04：Client/Binding。
+- PM17：Draft/Revision/Workspace。
+- PM06：Transport/Security/Compiler。
+- PM08：Node Core runtime/Bundle Apply（单运行配置）。
+
+关键协作：
+
+- PM02 与 PM03 对齐 `AuthMaterial` 和 SSH executor 接口；
+- PM05/PM06 提供 IR 和编译结果，PM17 做 Draft 预览，PM08 消费部署产物；
+- PM01 提供 Node command 注册方式，各 Node 领域实现自己的 handler。
+- PM07 在 PM08 开始 Bundle Apply 前提前落盘最小 `internal/contracts/bundle` contract；PM08 评审 Node Apply 语义并消费该 contract，不能自行维护第二份 Bundle 类型。PM07 的 Controller deployment 实现仍留在 Wave 3。
+
+### Wave 3 — 部署、状态和核心 UI
+
+- PM07：Controller deployment 和中心 Push 编排。
+- PM09：Telemetry/Event/Dashboard read model。
+- PM10：Traffic/Quota/Node autonomy。
+- PM16 里程碑 A：SPA shell、Dashboard、Node、Xray 配置页面。
+
+UI 的开发预览/测试可以使用隔离 fixture，但 production 必须消费真实 API；provider 暂缺或状态未就绪时
+如实显示 unavailable，不得使用 mock/fake 状态填充。
+
+### Wave 4 — 扩展核心能力
+
+- PM11：Encrypted Relay。
+- PM12：Domain/Cloudflare/Certificate。
+- PM13：System Operations。
+- PM15：Template/Copy/Static Export。
+- PM16 里程碑 B：Client、Template、Export UI。
+
+### Wave 5 — 恢复与运维界面
+
+- PM14：DD/Reinstall、Backup/Restore。
+- PM16 里程碑 C：Deployment、Statistics、Certificate、System、DD UI。
+
+### Program Integration
+
+Reviewer复核产品主链：
+
+1. Node 添加和 Bootstrap；
+2. Client + Draft + Xray 编译；
+3. 中心保存配置并 Push，节点原子应用单套运行配置；
+4. Controller 离线时 Node 继续服务并执行本地节点限制及最近下发的用户限制；恢复后补账、汇总跨节点用户用量并同步限制，接受可能超额；证书按已下发策略自治；
+5. Relay、Template、Export、System、DD/Restore；
+6. UI 能看到最终 JSON、Diff、Task 阶段、日志和状态。
+
+这是一轮全局复核，不扩张为独立治理工程。
+
+## 关键纵向链路
+
+| 用户能力 | 主要 PM 链路 | 边界说明 |
+|---|---|---|
+| 添加并接管 Node | PM16 UI → PM02 Node/Credential → PM03 SSH/Bootstrap → PM01 Node Platform → PM09 Snapshot | Node 不主动回连；Bootstrap 完成后通过 SSH/IPC 读取状态 |
+| 编辑并部署 Xray | PM16 UI → PM17 Draft/Revision → PM05 IR → PM06 Compiler → PM07 Controller Deployment → PM03 SSH → PM08 Node Apply | Web 不拼 JSON；Compiler 不连 SSH；PM07 落盘共享 Bundle contract，PM08 评审并消费；中心持久保存配置并 Push；Node 只有一套运行配置，负责原子应用 |
+| 流量、配额和到期自治 | PM10 Policy/Counter/Quota/Enforcement → PM07 Bundle contract/Deployment → PM08 Apply/Xray runtime → PM09 Snapshot/Dashboard → PM16 UI | 节点额度独立，耗尽禁用本节点全部用户；用户额度跨节点累计；Node 执行本地及最近下发限制，中心恢复连接后补账汇总并同步限制；离线继续服务并接受可能超额 |
+| 域名和证书 | PM16 UI → PM12 Controller policy/Cloudflare → PM03 transport → PM12 Node ACME → PM08 Xray reload → PM09 status | 首次策略由中心 Push，续签由 Node 自治 |
+| DD/重装和恢复 | PM16 UI → PM14 Backup/DD plan → PM03 SSH/reconnect → PM01 Bootstrap foundation → PM08/PM12/PM10 恢复运行状态 | 破坏性动作仍由用户显式触发，但不增加额外治理系统 |
+| Template/Copy/Export | PM16 UI → PM15 Template/Export → PM04 Client → PM17 Draft → PM05/PM06 config semantics | Template 不自动覆盖已存在 Draft；导出保持静态/LAN 使用 |
+
+这些链路用于理解端到端责任，不表示每次调用都要经过 Reviewer。普通接口由相关 PM 直接对齐。
+

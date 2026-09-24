@@ -4,7 +4,7 @@
 
 PM17；Function [#208](https://github.com/wcyws/xui/issues/208)，[tracking #1253](https://github.com/wcyws/xui/issues/1253)，协调 [#1325](https://github.com/wcyws/xui/issues/1325)。唯一实现分支 `codex/pm17-c01-f23-typed-revision`，基线 `8378ac5c31db786f466ed17ec2780a9871a945ee`。PM `01a0b8b5-56aa-75f1-8f2e-a9b7408701a3`，assigned 7474，实测 Astra/medium/full/never、自有 capi HOME/CODEX_HOME/gh wcyws。9月19日仅因额度中断，9月20日用户“继续”沿原任务恢复；未重复创建Role。
 
-Worker 从实际 assigned cwd 的 docs/README.md 严格走唯一启动链：USER_REQUIREMENTS→USER_DIALOGUE索引→archive索引→本task，再读 DELIVERY/GITHUB 与本任务实际代码。只展开旧 #208/#209及 #1253 指定保全记录；其他历史不通读。Worker模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)，由PM核实际配置；完全访问/never、当前Linux用户自有HOME/CODEX_HOME/配置/认证，不能借其他用户环境。Worker只维护产品允许路径与本task current/证据，不维护README/catalog/tracking，不读管等Zcode。文档缺口和冲突沿 Worker→PM→Supervisor；普通细节先实读Reference择优，关键业务/范围疑问才上报。
+Worker 从实际 assigned cwd 按 [docs/README 唯一启动链](../../../README.md#唯一启动链)进入本任务与代码，Git操作时读GITHUB。只展开旧 #208/#209及 #1253 指定保全记录；其他历史不通读。Worker模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)，由PM核实际配置；完全访问/never、当前Linux用户自有HOME/CODEX_HOME/配置/认证，不能借其他用户环境。Worker只维护产品允许路径与本task current/证据，不维护README/catalog/tracking，不读管等Zcode。文档缺口和冲突沿 Worker→PM→Supervisor；普通细节先实读Reference择优，关键业务/范围疑问才上报。
 
 ## 冻结合同
 

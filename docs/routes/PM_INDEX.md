@@ -1,19 +1,8 @@
 # PM 路由索引
 
-PM 与 Worker 只按 [`docs/README.md` 的“唯一启动链”](../README.md#唯一启动链) 启动。PM 进入本文件后
-只选自己的 README，默认不读取其他 PM 工作包；PM 给 Worker 的任务文件必须包含完成当前任务所需的
-业务目标、接口、路径、边界和证据。
-
-PM 开始或恢复任务前，必须把 `docs/core/STATUS.md` 的高层阶段/阻塞/最近观察、自己 README、fresh Git
-和 live GitHub Issue/PR metadata 交叉核对。Ready handoff 尚未合并时，PR 分支可能已经包含最新 PM README，
-而 `main` 上的副本仍短暂停留在启动前状态；此时以 fresh PR metadata、exact PR head、PR 分支 README 和
-实际代码为当前任务事实，不得据 `main` 的旧副本或 STATUS 的历史观察重复启动同一 Function。integrating PM
-合并后，Supervisor 同轮核对 PM README 已随 PR 回到 `main` 且生命周期已收口。
-
-PM 创建 Worker 前按 [Codex Role 操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配其工作树并保存真实 threadId；继续同一任务使用原会话。
-
-Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)，GitHub
-规则见 [`docs/core/GITHUB.md`](../core/GITHUB.md)。
+按 [唯一启动链](../README.md#唯一启动链)读取通用规则，然后只取自己的README当前任务/能力/合同与live tracking Issue/PR。
+从[STATUS当前协调](../core/STATUS.md#当前协调与工作方式)取得本轮限制；仅在本领域依赖需要时读对应交付证据。
+PR分支可能比main上的PM README更新，必须结合exact head、实际代码和最新turn排重，不从旧副本恢复已结束任务。
 
 ## PM 列表
 
@@ -38,62 +27,33 @@ Role/Session、责任、并发和 Worker 生命周期统一见 [`docs/core/DELIV
 | [PM16](../pm/PM16/README.md) | Web Application & Operations UI | 17 | 40 | Wave 1 foundation; Wave 3–5 features | remnawave/panel / MHSanaei/3x-ui / XTLS/Xray-core / xeefei/X-Panel |
 | [PM17](../pm/PM17/README.md) | Drafts, Revisions & Configuration Workspace | 23 | 65 | Wave 2 | remnawave/panel / MHSanaei/3x-ui |
 
-## 选择原则
+## PM 执行责任
 
-- PM 按产品领域和状态生命周期划分，不按参考仓库数量划分。
-- Repository/State 随业务领域垂直归属，避免横跨全项目的持久化 PM。
-- Client/Binding 与 Draft/Revision 分开；Telemetry 与 Traffic/Quota 分开。
-- Web UI 为一个 PM、三个里程碑，避免为少量页面创建多个微型 PM。
-- PM 工作区持久，Agent 会话可重建；PM 数量不等于同时运行的 Agent 数量。
-
-## PM 通用约定
-
-1. 只维护自己 README 列出的领域和路径；读取其他领域接口不等于拥有其实现。
-2. 同时聚焦一个 Active Worker；Worker 默认一个函数，也可处理不可再拆的最小内聚任务。
-3. PM 自己 review Worker，并维护本领域集成和下游交接。
-4. 一般跨 PM 接口由相关 PM 直接对齐；只有 ownership 或全局架构冲突才调用 Reviewer。
-5. 实现细节统一按 [参考项目与提问顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)：先读适用参考源码/模板，结合 XUI 择优执行；参考冲突、无适用参考或查后仍无法决定时，携带实际 commit、文件、已知事实和具体选择报 Supervisor。合同未写具体实现不是跳过调查的理由。
-6. GitHub PM tracking issue 保存领域进度；Worker issue 默认对应一个 Function ID 或不可拆最小组，PR 必须关联两者并写明完成证据与技术债。
-7. 系统或权限操作需要特权时直接使用 root/`sudo -n`；不要把权限问题扩张成设计任务。
-8. PM 默认隔离 owned paths 和状态生命周期。共享 contract 由一个 PM 唯一落盘，其他 PM 作为 reviewer/consumer；当前 Bundle contract 由 PM07 落盘、PM08 评审和消费。
-9. PM 每接收或完成一个 Worker，都更新自己的 README/PLAN、tracking issue、Active Worker/branch/PR、
-   已完成能力、阻塞、交接和技术债；Worker 只更新自己的任务文件、实现和证据。
-10. PM 接受 Worker 时现场核对 diff、允许路径、调用链、数据流和最小验证；没有可复查证据的口头完成
-    不计入进度。
-11. PM 是 Worker 的唯一直接管理者。发现 Worker 扩张范围、增加无需求防御或偏离用户目标时，由 PM
-    纠正、返修、停止或替换，并向 Supervisor 只返回短证据和真实 blocker。
-12. PM 创建 Worker 时，必须显式提醒其文档责任，并完整采用
-    [`docs/core/DELIVERY.md`](../core/DELIVERY.md#role-模型与-session-生命周期) 的启动提示清单；不得只给实现目标。
-13. PM 按 [`docs/core/DELIVERY.md`](../core/DELIVERY.md#文档与完成责任) 维护领域文档责任，按
-    [`docs/archive/README.md`](../archive/README.md#维护规则) 判断归档；禁止只追加不优化。
-14. PM 完整读取并执行已启用的 [`docs/core/ZCODE_COLLABORATION.md`](../core/ZCODE_COLLABORATION.md)：在正常领域工作、自然调度和 Function 收口时顺手判断相关 Reserve；合格则补齐 frozen Issue 并直接发布，未触发/不可投递则返回具体短原因。每次给 Supervisor 一行 `Zcode: published #...` 或 `Zcode: none(...)`，然后继续 Codex 主线，不等 Supervisor 专门选题或逐项批准。准入、成本和返回验收只认协议。
-15. current 文档缺失、冲突或与 fresh 事实不一致时，Worker 报 PM；普通实现缺口先按第 5 条调查、择优并同步文档。涉及关键业务选择且仍无法解决时，PM 才携带路径、参考证据、影响和具体选择报 Supervisor，由其反馈用户；只暂停依赖未决选择的实现，不自行补造产品合同。
+- 领域范围及路径取自己的README和active catalog；[DELIVERY](../core/DELIVERY.md)已定义模型/并发/Role，不在此重复矩阵。
+- 同时一个未收口Worker。先冻结最小任务/允许路径/输入输出/直接依赖/最小证明，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配其工作树、创建或续跑独立Session并核实际配置。
+- PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。自己验收真实diff、调用链、数据流和最小证据，完成产品PR合并、领域状态、Worker归档及资源收口，给Supervisor短包。
+- 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一owner，普通接口双方对齐，ownership/产品冲突才上报。
+- 文档更新及时发布给Supervisor/相关PM并传给Worker，核各在途分支实际取得/集成回执；按[GITHUB](../core/GITHUB.md#相关文档的及时同步)执行，不能等收口才同步。
+- 普通实现细节按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)处理，缺合同细节不是直接提问理由；范围外/关键业务选择沿PM→Supervisor上报。
+- 在自然调度和Function收口按[Zcode职责](../core/ZCODE_COLLABORATION.md#按职责读取)判断相关Reserve，合格即发布，否则给具体短原因；不专门选题、不等待外部结果。
 
 ## Worker 任务说明模板
 
-PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
+在 `docs/pm/<PM>/workers/` 保存可独立执行的最小合同，不粘贴通用规则或全部历史。模板按任务删去不适用项：
 
 ```text
-任务：<Function ID 或最小任务名>
-模型与Reasoning：按 DELIVERY 当前矩阵填写，并核对实际任务/turn配置：
-Session与工作区：直接上级、真实threadId（创建后补记）、已分配cwd、唯一实现分支或detached HEAD、冻结基线；创建/续跑见 CODEX_ROLE_WORKFLOW：
-目标：
-包含的 Function IDs：
-输入/输出与调用接口：
-主要代码路径：
-允许修改的代码路径：
-允许修改的文档路径：
-需要保持的错误/日志行为：
-Reference：按 USER_REQUIREMENTS“参考项目与提问顺序”实际读取；列 commit/文件及采用/不采用原因，无适用参考时列已查范围与未决问题：
-完成后如何证明行为：
-修改链路、调用关系与数据流闭环：
-GitHub PM issue / Worker issue：
-允许的临时变通和后续技术债：
-不在本任务处理：
-文档整理：本任务 current/证据保留位置；仅有相关内容需要迁移时填写历史位置与索引：
-上下文规则：遵守 docs/README.md“唯一启动链”；本任务需要展开的历史对象：
-文档冲突：无；如有，写明路径、冲突事实、影响和已上报对象，不自行猜测：
-Zcode：Worker 不读取、管理或等待；正常实现中发现候选只告知 PM，不另行找活：
+目标 / Function ID或不可拆组及理由：
+直接上级 / Issue / tracking / 唯一branch或PR：
+已分配cwd / branch或detached / 冻结基线 / threadId与实际配置回执：
+输入输出 / provider-consumer / 完整适用合同及必要PRODUCT章节：
+允许代码路径 / 允许文档路径 / 明确不做：
+错误和日志 / 最小行为证明 / 修改链与数据流闭环：
+Reference起点及实际commit/文件/采用或拒绝原因：
+文档责任 / 新版本取得回执 / 跨路径owner交接：
+必要历史对象及读取原因（没有则不展开）：
+未决冲突与上报对象 / 明确获准的债及退出条件（无则无）：
+启动：docs/README唯一链；Role规则只引DELIVERY。Worker不读/管理/等待Zcode。
 ```
 
-模板是上下文传递工具，不是审批表。实际代码清楚时可以保持很短。
+创建提示还必须满足[DELIVERY的上下文清单](../core/DELIVERY.md#role-模型与-session-生命周期)；
+任务文件已有完整内容时只传路径、版本和本次差异，不再全文复制一遍。
