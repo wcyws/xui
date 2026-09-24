@@ -101,7 +101,7 @@
 
 ## 当前状态
 
-[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。当前唯一产品任务是 [#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md)：按全局 Client 只读枚举完整节点绑定，含 disabled，按 node_id 排序；计划调用方 C09-F03/C09-F07 尚未接入。PM assigned `/work/xui/.worktrees/pm04-c01-f19-1411`，唯一分支 `codex/pm04-c01-f19-list-bindings-1411`，基线 `2b08d816bcaca90ba1caa2e50f3836863f007b27`；正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已从冻结提交 `67880f31` 在独立 detached 工作树启动，实际配置与可见性回执见任务文件。已实现能力与证据如下，不能按旧起步顺序重复派遣。
+[Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；计划调用方 C09-F03/C09-F07 尚未接入。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |
 |---|---|---|
@@ -109,12 +109,17 @@
 | C01-F12 Client Get | [完整身份读取](workers/C01-F12.md) | [#843](https://github.com/wcyws/xui/pull/843) |
 | C01-F16 Binding Upsert | [绑定与 migration 2004](workers/c01-f16-client-binding-upsert.md) | [#837](https://github.com/wcyws/xui/pull/837) |
 | C01-F18 Binding List by Node | [真实绑定读取](workers/c01-f18-list-bindings-by-node.md) | [#840](https://github.com/wcyws/xui/pull/840) |
+| C01-F19 Binding List by Client | [完整跨节点绑定读取](workers/c01-f19-list-bindings-by-client-current.md) | [#1413](https://github.com/wcyws/xui/pull/1413) |
 | C01-F12/F18 事务读取补强 | [GetTx / ListBindingsByNodeTx](workers/c01-f12-f18-tx-read.md) | [#1266](https://github.com/wcyws/xui/pull/1266) |
 | C09-F01 / C09-F11 | [CreateClient](workers/C09-F01.md) / [GetClient](workers/C09-F11.md) | [#1057](https://github.com/wcyws/xui/pull/1057) / [#1053](https://github.com/wcyws/xui/pull/1053) |
 | C09-F08 | [ListNodeClients 身份视图](workers/C09-F08.md) | [#846](https://github.com/wcyws/xui/pull/846) |
 | C02-F26 / C02-F27 | [POST client](workers/C02-F26.md) / [GET client](workers/C02-F27.md)，均含真实装配 | [#1059](https://github.com/wcyws/xui/pull/1059) / [#1055](https://github.com/wcyws/xui/pull/1055) |
 
-本表之外的 Client 更新/删除/列表、绑定 Get/ListByClient/Delete、绑定编辑服务与其余 REST adapters 未由当前 main 实现；F19 是在途任务，验收合并前不列已交付。旧 Zcode PR 不等于 main 交付，本次不处置它们。
+本表之外的 Client 更新/删除/列表、绑定 Get/Delete、绑定编辑服务与其余 REST adapters 尚未交付。旧 Zcode PR 不等于 main 交付，本次不处置它们。
+
+### C01-F19 下游交接
+
+生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。`C09-F03`/`C09-F07` 仍需各自真实接入，本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。
 
 ## PM17 生产消费
 

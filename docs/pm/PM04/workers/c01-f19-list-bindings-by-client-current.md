@@ -32,7 +32,9 @@ Worker 的最小证明：复用 `openClientDB`、`seedBindingClient`、`seedBind
 ## Worker/PM 回执与收口
 
 - Worker 已分配 `/work/xui/.worktrees/pm04-c01-f19-worker-1411`，detached/clean HEAD `67880f314beb8f51ad35289f2d85b1393ec247b5`，无第二实现分支。现有 App Server `0.156.1` 创建回执：正式 thread `01a0d230-6154-7322-b603-b8b2af706ecf`、非空 turn `01a0d230-8366-7291-8e79-187ff1c29574`；`thread/list` 按 cwd 查询一条且可见，`thread/read` 为 `inProgress/error=null`；实际 `turn_context` 为 `gpt-6-sol/high`、该 cwd、`danger-full-access/never`。原始回执保存在项目 `/work/xui/.local/pm04-f19-1411/worker-{created,started}.json`。
-- Worker 文档新版本 fetch/read/集成回执、代码提交及定向验证待其在原 thread 返回。Worker 只改本文件的自身证据；跨路径缺口给 PM 精确交接。产品 exact head/唯一 PR/Issue、领域收口、Worker 归档与 Zcode Reserve 判断在 PM 验收后记录；启动回执不冒充已交付。
+- Worker 在原 turn 已回执实际读取 `docs/pm/PM04/README.md` 与本文件 `@bde454cdf11ec160ed4b778c814259a957528401`，在干净 detached 工作树集成提交 `9954030faf4539f723531dddceaa4dbec3a37713`；PM 比对两份文档树完全一致。Worker 最终 turn `completed/error=null`，实现提交 `035c7e63257e8688e380f335025de2b6112de0c9`，工作树干净；仅修改本文件及两个允许代码文件。
+- PM 将 Worker 提交 cherry-pick 到唯一产品分支 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，核代码/任务文件与 Worker 提交相同。PM 在该 exact head 独立运行 `PATH=/usr/local/go/bin:$PATH /usr/local/go/bin/go test -count=1 ./internal/controller/store/clients` 与 `git diff --check origin/main...HEAD` 均通过；相对 main 的变更仅为两个允许代码文件、PM04 README/本文件和 C01-F19 catalog 章节/行。唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413)；合并与 Issue/Worker/分支收口以 #830 最终回执为准。
+- Zcode: none(本片是 Codex 主线立即依赖的生产 provider；公开 `zcode-reserve` 中无 PM04 相关 Reserve，#287 仅在 main 新增已接受 Reference manifest ID 时触发，本片未改 manifest)。
 
 ## Worker 实现与验证证据
 
