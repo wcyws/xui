@@ -4,12 +4,14 @@
 
 ## 当前协调与工作方式
 
-Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已按用户最新“本轮完成我手动交接 先停止派发新任务”冻结新增派遣。
+本轮由用户直接授权维护会话 `01a0d244-0f62-7552-8034-c6e97bc7c8b8` 集成XUI附属Role工具，任务[#1416](https://github.com/wcyws/xui/issues/1416)，已完成本机迁移和验证，版本交付见该Issue；原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。仅改工具及相应运行文档，不接续产品派遣。
+
+产品主线上一任Supervisor `01a0d229-591a-75a3-8ef5-86b5d2f02c88` 已按用户“本轮完成我手动交接 先停止派发新任务”完成收尾并冻结新增派遣。
 [原文与边界](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md#本轮收尾与手动交接)；本轮收尾 [#1414](https://github.com/wcyws/xui/issues/1414)。
-只收口已派工作，不自动创建继任；用户手动交接后由继任根据新授权fresh接管。没有在途产品PM/Worker。
+不自动创建继任；用户手动交接后由继任根据新授权fresh接管。实查同一App Server与GitHub，没有在途产品PM/Worker，已结束角色不为工具迁移唤醒；新角色经唯一启动链使用消息箱。
 此前启动文档精简已结束，自动接管 [#1409](https://github.com/wcyws/xui/issues/1409) 已完成并核前任归档，不重做。
 
-本任交付 PM04 C01-F19：[#1411](https://github.com/wcyws/xui/issues/1411) CLOSED、[#1413](https://github.com/wcyws/xui/pull/1413) MERGED `ecb6ad9977a45bb36357da55fd9cf0702dabbfda`。
+上轮交付 PM04 C01-F19：[#1411](https://github.com/wcyws/xui/issues/1411) CLOSED、[#1413](https://github.com/wcyws/xui/pull/1413) MERGED `ecb6ad9977a45bb36357da55fd9cf0702dabbfda`。
 按 Client 只读取得完整绑定，含 disabled、按node_id排序，区分存在无绑定与NotFound；[领域合同/实际Reference/定向验证](../pm/PM04/workers/c01-f19-list-bindings-by-client-current.md)，
 [PM最终回执](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)。PM `01a0d22c-a338-7231-af08-377ef9c327df` 已自然 completed/error=null、归档并读回，干净工作树/任务分支收口；Worker生命周期由PM负责。
 Supervisor已核允许路径、catalog仅F19节/行、验收head与merge产品一致、共享main同步及真实消费边界，未接管产品终验。

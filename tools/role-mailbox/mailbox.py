@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""Small, local role mailbox. Business reports are explicit, never inferred."""
+import argparse
+import ctypes
+import json
+import os
+from pathlib import Path
+import select
+import shlex
+import sqlite3
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+from rpc import RPC, Rejected, snapshot, require_unarchived
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
+def project_root():
+    common = subprocess.check_output([
+        "git", "-C", str(Path(__file__).resolve().parent), "rev-parse",
+        "--path-format=absolute", "--git-common-dir"], text=True).strip()
+    return Path(common).parent
+
+
+SCHEMA = """
+CREATE TABLE roles (
+ id TEXT PRIMARY KEY, kind TEXT NOT NULL, parent TEXT REFERENCES roles(id),
+ thread_id TEXT UNIQUE NOT NULL, cwd TEXT NOT NULL, goal TEXT NOT NULL,
+ contract_ref TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'working',
+ phase TEXT NOT NULL DEFAULT 'registered', summary TEXT NOT NULL DEFAULT '',
+ blocker TEXT, decision TEXT, evidence TEXT NOT NULL DEFAULT '[]', updated_at TEXT NOT NULL
+);
+CREATE TABLE instructions (
+ id TEXT PRIMARY KEY, sender TEXT NOT NULL REFERENCES roles(id),
+ recipient TEXT NOT NULL REFERENCES roles(id), thread_id TEXT NOT NULL,
+ body TEXT NOT NULL, transport TEXT NOT NULL DEFAULT 'prepared', method TEXT,
+ baseline_turn TEXT, turn_id TEXT, error TEXT, receipt TEXT,
+ created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+);
+CREATE TABLE messages (
+ id INTEGER PRIMARY KEY, sender TEXT NOT NULL REFERENCES roles(id),
+ recipient TEXT NOT NULL REFERENCES roles(id), kind TEXT NOT NULL,
+ instruction_id TEXT REFERENCES instructions(id), summary TEXT NOT NULL,
+ evidence TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL,
+ handled_at TEXT, handled_by_thread TEXT, handling_note TEXT,
+ UNIQUE(instruction_id, kind)
+);
+"""
+
+
+class Store:
+    def __init__(self, path):
+        self.path = Path(path).resolve()
+        self.db = sqlite3.connect(f"file:{self.path}?mode=rw", uri=True)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys=ON")
+
+    def one(self, sql, args=()):
+        row = self.db.execute(sql, args).fetchone()
+        if row is None:
+            raise ValueError("No matching registered role, instruction or message")
+        return dict(row)
+
+    def role(self, role):
+        return self.one("SELECT * FROM roles WHERE id=?", (role,))
+
+    def actor(self, role):
+        record = self.role(role)
+        current = os.environ.get("CODEX_THREAD_ID")
+        if current and current != record["thread_id"]:
+            raise ValueError("This Codex thread is not the registered actor")
+        return record
+
+    def child(self, parent, child):
+        self.actor(parent)
+        record = self.role(child)
+        if record["parent"] != parent:
+            raise ValueError("Only the direct manager can perform this operation")
+        return record
+
+    def instruction(self, key):
+        return self.one("SELECT * FROM instructions WHERE id=?", (key,))
+
+    def message(self, sender, recipient, kind, summary, evidence=(), instruction=None):
+        cur = self.db.execute(
+            "INSERT INTO messages(sender,recipient,kind,instruction_id,summary,evidence,created_at) "
+            "VALUES(?,?,?,?,?,?,?)", (sender, recipient, kind, instruction, summary, encoded(evidence), now()))
+        return cur.lastrowid
+
+    def register(self, role, kind, parent, thread_id, goal, contract, rpc):
+        if kind == "Supervisor":
+            if parent:
+                raise ValueError("Supervisor has no parent")
+        else:
+            owner = self.actor(parent)
+            expected = "PM" if kind == "Worker" else "Supervisor"
+            if owner["kind"] != expected:
+                raise ValueError("Use Supervisor -> PM/Reviewer or PM -> Worker")
+        info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
+        with self.db:
+            self.db.execute(
+                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at) "
+                "VALUES(?,?,?,?,?,?,?,?)",
+                (role, kind, parent, info["id"], info["cwd"], goal, contract, now()))
+        return self.role(role)
+
+    def guide(self, role, instruction):
+        command = shlex.join([str(project_root() / "tools/role-mailbox/role-mailbox"), "--db", str(self.path)])
+        role_arg, key_arg = shlex.quote(role), shlex.quote(instruction)
+        return (f"[role-mailbox instruction {instruction}]\n"
+                "这是向你原任务发送的临时指令。理解后显式回执，继续原任务；不启动父任务。\n"
+                f"回执命令：{command} ack --role {role_arg} --id {key_arg} "
+                "--stage handled --summary '你已理解并采取的安排'\n"
+                "尚未处理时可先用 --stage received；回执不代表任务完成。\n"
+                f"阶段变化用：{command} report --role {role_arg} --kind status "
+                "--phase '当前阶段' --summary '简短状态'\n"
+                "阻塞/待裁决/交付时将 --kind 分别设为 blocked/decision/delivered，"
+                "summary 写问题和影响或交付摘要；用可重复的 --evidence '路径或URL' 引用真实证据。\n"
+                "每次 report 替换当前状态；正常执行不定时汇报；交付仍由直接上级验收。\n")
+
+    def send(self, sender, recipient, key, body, rpc, model=None, effort=None):
+        role = self.child(sender, recipient)
+        existing = self.db.execute("SELECT * FROM instructions WHERE id=?", (key,)).fetchone()
+        if existing:
+            if (existing["sender"], existing["recipient"], existing["body"]) != (sender, recipient, body):
+                raise ValueError("Instruction ID already belongs to different content")
+            return dict(existing)  # Same ID never sends twice, including unknown outcomes.
+        if role["state"] == "accepted":
+            raise ValueError("Task already accepted; no automatic reopening")
+        with self.db:
+            self.db.execute(
+                "INSERT INTO instructions(id,sender,recipient,thread_id,body,created_at,updated_at) "
+                "VALUES(?,?,?,?,?,?,?)", (key, sender, recipient, role["thread_id"], body, now(), now()))
+        submitted = False
+        try:
+            info = snapshot(rpc, role["thread_id"])
+            require_unarchived(rpc, role["thread_id"], role["cwd"])
+            if info["cwd"] != role["cwd"]:
+                raise ValueError("Registered cwd differs from original thread")
+            latest = info["turn"]
+            running = latest and latest["status"] == "inProgress"
+            if running and ((model and model != info["model"]) or (effort and effort != info["effort"])):
+                raise ValueError("Active turn settings differ; steer cannot change model or effort")
+            if info["runtime"]["type"] == "systemError":
+                raise ValueError("Original thread reports systemError; inspect it")
+            if info["runtime"]["type"] == "active" and not running:
+                raise ValueError("Runtime and latest turn disagree; inspect original state")
+            if info["runtime"]["type"] == "notLoaded":
+                resume = {"threadId": role["thread_id"], "excludeTurns": True}
+                if model:
+                    resume["model"] = model
+                if effort:
+                    resume["config"] = {"model_reasoning_effort": effort}
+                rpc.call("thread/resume", resume)
+            params = {"threadId": role["thread_id"], "input": [
+                {"type": "text", "text": self.guide(recipient, key) + "\n指令正文：\n" + body}]}
+            method = "turn/steer" if running else "turn/start"
+            if running:
+                params["expectedTurnId"] = latest["id"]
+            else:
+                # Preserve the target's effective configuration; no role/model matrix here.
+                if model or info["model"]:
+                    params["model"] = model or info["model"]
+                if effort or info["effort"]:
+                    params["effort"] = effort or info["effort"]
+            with self.db:
+                self.db.execute("UPDATE instructions SET method=?,baseline_turn=?,transport='unknown' WHERE id=?",
+                                (method, latest["id"] if latest else None, key))
+            submitted = True
+            result = rpc.call(method, params)
+            turn_id = result["turnId"] if running else result["turn"]["id"]
+            with self.db:
+                self.db.execute("UPDATE instructions SET transport='accepted',turn_id=?,updated_at=? WHERE id=?",
+                                (turn_id, now(), key))
+        except Exception as error:
+            state = "rejected" if isinstance(error, Rejected) and submitted else "unknown" if submitted else "not_sent"
+            with self.db:
+                self.db.execute("UPDATE instructions SET transport=?,error=?,updated_at=? WHERE id=?",
+                                (state, str(error), now(), key))
+        return self.instruction(key)
+
+    def ack(self, role, key, stage, summary):
+        record = self.actor(role)
+        instruction = self.instruction(key)
+        if instruction["recipient"] != role or instruction["thread_id"] != record["thread_id"]:
+            raise ValueError("Receipt must come from the original recipient thread")
+        kind = "ack_" + stage
+        with self.db:
+            previous = self.db.execute("SELECT * FROM messages WHERE instruction_id=? AND kind=?", (key, kind)).fetchone()
+            if previous:
+                return dict(previous)
+            if instruction["receipt"] == "handled":
+                raise ValueError("Instruction already handled")
+            mid = self.message(role, instruction["sender"], kind, summary, instruction=key)
+            self.db.execute("UPDATE instructions SET receipt=?,updated_at=? WHERE id=?", (stage, now(), key))
+        return self.one("SELECT * FROM messages WHERE id=?", (mid,))
+
+    def report(self, role, kind, phase, summary, evidence):
+        record = self.actor(role)
+        if not record["parent"] and kind != "status":
+            raise ValueError("Supervisor reports decisions/delivery to the user; mailbox status is local")
+        if record["state"] == "accepted":
+            raise ValueError("Task already accepted")
+        if kind == "delivered" and not evidence:
+            raise ValueError("Delivery needs an evidence reference for manager review")
+        state = {"status": "working", "blocked": "blocked", "decision": "needs_decision", "delivered": "delivered"}[kind]
+        with self.db:
+            self.db.execute(
+                "UPDATE roles SET state=?,phase=?,summary=?,blocker=?,decision=?,evidence=?,updated_at=? WHERE id=?",
+                (state, phase, summary, summary if kind == "blocked" else None,
+                 summary if kind == "decision" else None, encoded(evidence), now(), role))
+            mid = None
+            if kind != "status":
+                mid = self.message(role, record["parent"], kind, summary, evidence)
+        return {"role": self.role(role), "message_id": mid}
+
+    def inbox(self, role, attention=False):
+        self.actor(role)
+        sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL"
+        if attention:
+            sql += " AND kind IN ('blocked','decision','delivered')"
+        return [dict(r) for r in self.db.execute(sql + " ORDER BY id", (role,))]
+
+    def handle(self, role, mid, note):
+        actor = self.actor(role)
+        with self.db:
+            self.db.execute(
+                "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? "
+                "WHERE id=? AND recipient=? AND handled_at IS NULL", (now(), actor["thread_id"], note, mid, role))
+        return self.one("SELECT * FROM messages WHERE id=? AND recipient=?", (mid, role))
+
+    def accept(self, manager, role, delivery, evidence):
+        record = self.child(manager, role)
+        package = self.one("SELECT * FROM messages WHERE id=? AND sender=? AND recipient=? AND kind='delivered'",
+                           (delivery, role, manager))
+        latest = self.one("SELECT MAX(id) AS id FROM messages WHERE sender=? AND kind='delivered'", (role,))
+        if record["state"] != "delivered" or latest["id"] != package["id"]:
+            raise ValueError("Accept only the current delivery after reviewing its evidence")
+        with self.db:
+            self.db.execute("UPDATE roles SET state='accepted',updated_at=? WHERE id=?", (now(), role))
+            self.db.execute(
+                "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? WHERE id=?",
+                (now(), self.role(manager)["thread_id"], evidence, delivery))
+        return self.role(role)
+
+    def takeover(self, role, thread_id, rpc):
+        record = self.role(role)
+        if record["kind"] not in ("Supervisor", "PM"):
+            raise ValueError("Only a manager can hand over its mailbox")
+        current = os.environ.get("CODEX_THREAD_ID")
+        if current and current != thread_id:
+            raise ValueError("Takeover must be performed by the new manager thread or a human terminal")
+        info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
+        with self.db:
+            self.db.execute("UPDATE roles SET thread_id=?,cwd=?,updated_at=? WHERE id=?",
+                            (info["id"], info["cwd"], now(), role))
+        return {"previous_thread": record["thread_id"], "role": self.role(role)}
+
+    def reconcile(self, key, rpc):
+        instruction = self.instruction(key)
+        self.child(instruction["sender"], instruction["recipient"])
+        if instruction["transport"] != "unknown":
+            return instruction
+        marker = f"[role-mailbox instruction {key}]"
+        cursor = None
+        while True:
+            page = rpc.call("thread/turns/list", {"threadId": instruction["thread_id"], "limit": 10,
+                "itemsView": "notLoaded", "sortDirection": "desc", "cursor": cursor})
+            for turn in page["data"]:
+                if turn["id"] == instruction["baseline_turn"] and instruction["method"] == "turn/start":
+                    return instruction
+                item_cursor = None
+                while True:
+                    items = rpc.call("thread/items/list", {"threadId": instruction["thread_id"],
+                        "turnId": turn["id"], "limit": 50, "cursor": item_cursor})
+                    for entry in items["data"]:
+                        item = entry["item"]
+                        if item["type"] == "userMessage" and any(
+                                c.get("text", "").startswith(marker + "\n") for c in item["content"]):
+                            with self.db:
+                                self.db.execute("UPDATE instructions SET transport='accepted',turn_id=?,error=NULL,updated_at=? WHERE id=?",
+                                                (turn["id"], now(), key))
+                            return self.instruction(key)
+                    item_cursor = items.get("nextCursor")
+                    if not item_cursor:
+                        break
+                if turn["id"] == instruction["baseline_turn"]:
+                    return instruction
+            cursor = page.get("nextCursor")
+            if not cursor:
+                return instruction  # Absence is not proof of rejection; never resend.
+
+
+def wait(store, role, seconds):
+    """Linux inotify blocks on local commits, with no model or App Server polling."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    fd = libc.inotify_init1(os.O_CLOEXEC | os.O_NONBLOCK)
+    if fd < 0:
+        raise OSError(ctypes.get_errno(), "inotify_init1")
+    try:
+        if libc.inotify_add_watch(fd, os.fsencode(store.path.parent), 0x00000FCE) < 0:
+            raise OSError(ctypes.get_errno(), "inotify_add_watch")
+        deadline = time.monotonic() + seconds
+        while True:
+            messages = store.inbox(role, attention=True)
+            if messages:
+                return {"messages": messages, "timed_out": False}
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not select.select([fd], [], [], remaining)[0]:
+                return {"messages": [], "timed_out": True}
+            os.read(fd, 65536)
+    finally:
+        os.close(fd)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", type=Path, default=project_root() / ".local/role-mailbox/state.sqlite3")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
+    p = sub.add_parser("rpc", help="Existing App Server lifecycle operations; JSON file input, no retries")
+    p.add_argument("method")
+    p.add_argument("--file", required=True, help="JSON parameters file, or - for stdin")
+    p = sub.add_parser("register")
+    p.add_argument("--role", required=True)
+    p.add_argument("--kind", choices=["Supervisor", "PM", "Reviewer", "Worker"], required=True)
+    p.add_argument("--parent")
+    p.add_argument("--thread", required=True)
+    p.add_argument("--goal", required=True)
+    p.add_argument("--contract", required=True)
+    p = sub.add_parser("send")
+    p.add_argument("--from", dest="sender", required=True)
+    p.add_argument("--to", required=True)
+    p.add_argument("--id", required=True, help="Stable instruction ID; same ID never sends twice")
+    p.add_argument("--file", required=True, help="UTF-8 instruction file, or - for stdin")
+    p.add_argument("--model", help="Target model selected by current DELIVERY")
+    p.add_argument("--effort", help="Target effort selected by current DELIVERY")
+    p = sub.add_parser("ack")
+    p.add_argument("--role", required=True)
+    p.add_argument("--id", required=True)
+    p.add_argument("--stage", choices=["received", "handled"], required=True)
+    p.add_argument("--summary", required=True)
+    p = sub.add_parser("report")
+    p.add_argument("--role", required=True)
+    p.add_argument("--kind", choices=["status", "blocked", "decision", "delivered"], required=True)
+    p.add_argument("--phase", required=True)
+    p.add_argument("--summary", required=True)
+    p.add_argument("--evidence", action="append", default=[])
+    for name in ("status", "inbox", "outbox", "wait", "handle", "accept", "takeover"):
+        p = sub.add_parser(name)
+        p.add_argument("--role", required=True)
+        if name == "status":
+            p.add_argument("--viewer", required=True)
+            p.add_argument("--live", action="store_true", help="Read runtime/latest turn without chat items")
+        if name == "wait":
+            p.add_argument("--seconds", type=float, default=60)
+        if name == "handle":
+            p.add_argument("--message", type=int, required=True)
+            p.add_argument("--note", required=True)
+        if name == "accept":
+            p.add_argument("--from", dest="sender", required=True)
+            p.add_argument("--delivery", type=int, required=True)
+            p.add_argument("--evidence", required=True, help="Manager's actual review evidence reference")
+        if name == "takeover":
+            p.add_argument("--thread", required=True)
+    p = sub.add_parser("reconcile")
+    p.add_argument("--id", required=True)
+    args = parser.parse_args()
+    if args.cmd == "rpc":
+        params = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
+        with RPC() as rpc:
+            result = rpc.call(args.method, params)
+    elif args.cmd == "init":
+        args.db.parent.mkdir(parents=True, exist_ok=True)
+        # Explicit initialization; never overwrite an existing mailbox.
+        fd = os.open(args.db, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+        with sqlite3.connect(args.db) as db:
+            db.executescript(SCHEMA)
+        result = {"db": str(args.db.resolve())}
+    else:
+        store = Store(args.db)
+        try:
+            if args.cmd in ("register", "send", "takeover", "reconcile"):
+                with RPC() as rpc:
+                    if args.cmd == "register":
+                        result = store.register(args.role, args.kind, args.parent, args.thread, args.goal, args.contract, rpc)
+                    elif args.cmd == "send":
+                        body = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
+                        if not body.strip():
+                            raise ValueError("Instruction cannot be empty")
+                        result = store.send(args.sender, args.to, args.id, body, rpc, args.model, args.effort)
+                    elif args.cmd == "takeover":
+                        result = store.takeover(args.role, args.thread, rpc)
+                    else:
+                        result = store.reconcile(args.id, rpc)
+            elif args.cmd == "ack":
+                result = store.ack(args.role, args.id, args.stage, args.summary)
+            elif args.cmd == "report":
+                result = store.report(args.role, args.kind, args.phase, args.summary, args.evidence)
+            elif args.cmd == "status":
+                store.actor(args.viewer)
+                role = store.role(args.role)
+                if args.viewer not in (args.role, role["parent"]):
+                    raise ValueError("Read only self or direct child status")
+                result = {"role": role}
+                if args.live:
+                    with RPC() as rpc:
+                        result["live"] = snapshot(rpc, role["thread_id"])
+            elif args.cmd == "inbox":
+                result = store.inbox(args.role)
+            elif args.cmd == "outbox":
+                store.actor(args.role)
+                result = [dict(r) for r in store.db.execute(
+                    "SELECT id,recipient,thread_id,transport,method,turn_id,error,receipt,updated_at "
+                    "FROM instructions WHERE sender=? ORDER BY created_at", (args.role,))]
+            elif args.cmd == "wait":
+                result = wait(store, args.role, args.seconds)
+            elif args.cmd == "handle":
+                result = store.handle(args.role, args.message, args.note)
+            elif args.cmd == "accept":
+                result = store.accept(args.sender, args.role, args.delivery, args.evidence)
+        finally:
+            store.db.close()
+    print(encoded(result))
+    if isinstance(result, dict) and result.get("transport") in ("unknown", "not_sent", "rejected"):
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (ValueError, RuntimeError, OSError, sqlite3.Error) as error:
+        print(encoded({"error": str(error)}), file=sys.stderr)
+        sys.exit(1)
