@@ -126,7 +126,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本次 [C22-F02 单节点 SSH snapshot→既有 traffic 入账](workers/c22-f02-poll-node-snapshot.md) / [#1439](https://github.com/wcyws/xui/issues/1439) / [唯一产品 PR #1441](https://github.com/wcyws/xui/pull/1441) 由正式独立 PM `PM09-1439` / thread `01a0d2f2-1fe7-73e1-9114-447cb01dcfbe` 集成，唯一产品分支 `codex/pm09-c22-f02-ssh-snapshot-1439`。源基线 `f749884b` 经启动文档 `39225a3f` 与已合并 Supervisor [#1440](https://github.com/wcyws/xui/pull/1440) 到 `0a7c20ae`，STATUS blob `ff8f31c9`。task 冻结 `3c285663`；唯一 Worker `WORKER-PM09-1439` / thread `01a0d2f6-5ed7-7aa2-a535-2314bba9755e` 在项目内 detached 树自然交付 fixed `a62b9c35fb627de7d7cbec06d783981b1e7f8720`，非空 turn `01a0d2fc-101c-7d70-b609-71b76c734649` completed/error=null。PM 已将其四个允许路径逐一按 blob 集成到 `74ae159279755bf1850b88769fef6a6a3386a8fd`，独立运行真实 SSH/Agent/CLI→同 Controller DB F05/F07 的定向证明：3 个顶层测试、6 个失败子场景 PASS，0 SKIP，包 2.244s；[PM 固定验收](https://github.com/wcyws/xui/pull/1441#issuecomment-5812529626)已正式接受 Worker 交付。最终合并与生命周期见 #805/#1441。只闭合单节点 Run→F03→F04→F11 traffic 子片，不计完整 F02 的 3 点，不宣称 scheduler/latest/readiness/applied。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。当前唯一 [C22-F01 已持久节点贡献默认 30 秒定时拉取子片](workers/c22-f01-schedule-node-polling.md) / [#1447](https://github.com/wcyws/xui/issues/1447) 由独立 `PM09-1447` / thread `01a0d345-b650-7d63-b85e-423c3072129b` 在唯一分支 `codex/pm09-c22-f01-schedule-1447` 承担；冻结源基线 `98532277` 已取得 Supervisor 仅 STATUS `6884661d`，实际接口/首轮/周期/错误/允许路径与独立验收见 task。当前仍在 task 冻结阶段，未宣称 Worker 已启动或产品已交付。该子片只让调用方组装后定时拉取已持久贡献；生产 PM00 注入、Agent 实际周期与完整 F01 三点仍后继。
+
+前次 [C22-F02 单节点 SSH snapshot→既有 traffic 入账](workers/c22-f02-poll-node-snapshot.md) / [#1439](https://github.com/wcyws/xui/issues/1439) / [唯一产品 PR #1441](https://github.com/wcyws/xui/pull/1441) 已完成并合并。正式独立 PM `PM09-1439` / thread `01a0d2f2-1fe7-73e1-9114-447cb01dcfbe` 集成的产品 fixed/head、真实 SSH/Agent/CLI→同 Controller DB F05/F07 的 3 顶层+6 子场景 PASS、0 SKIP、Worker 自然归档与资源收口见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5812580561)及[固定验收](https://github.com/wcyws/xui/pull/1441#issuecomment-5812529626)。只闭合单节点 Run→F03→F04→F11 traffic 子片，不计完整 F02 的 3 点，不宣称 scheduler/latest/readiness/applied。
 
 前次 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427) / [唯一产品 PR #1429](https://github.com/wcyws/xui/pull/1429) 由正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034` 集成。分支 `codex/pm09-c22-f04-store-traffic-1427` 已取得 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`，冻结 task `c05747489761bcac81fdaf0b21feffabbd2201c8`。唯一正式 Worker `WORKER-PM09-1427` / thread `01a0d29e-25a1-7401-b3df-6af3d1bafb67` 在项目内 detached 工作树交付 fixed `e714aa54fdacb960379684e7c9746ca9a5963008`；非空 turn `01a0d29e-7c8a-7d91-87c9-ef3b515a0e8a` 自然 completed/error=null，模型/权限/列表与 capi 自有环境已核，PM 在消息箱 accepted。PM [固定产品验收](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614) 独立运行三项定向 PASS、0 SKIP、包 0.321s；合并与精确资源终态见 #805/#1429。本片不代表完整 F04 或生产 polling。
 
@@ -150,7 +152,7 @@ PM01 snapshot CLI已由 [#1389](https://github.com/wcyws/xui/pull/1389)交付，
 [N10-F04](workers/n10-f04-collect-traffic-snapshot.md) 已沿 #1357/#1359 交付并完整收口，真实 Node SQLite/provider 两项验证与旧 Role 生命周期见 [#805 最终包](https://github.com/wcyws/xui/issues/805#issuecomment-5749632046)；本轮不重验。第二轮文档修复有效证据保留于 [修复报告](DOCUMENT_REPAIR_1303.md)。
 
 - **持久 Dashboard 读链已装配**：C01-F35/F36 [SnapshotRepo](workers/c01-f35-f36-snapshot-repository.md)（#1150）、C28-F01 [PersistedSummaryReader](workers/c28-f01-persisted-summary-reader.md)（#1153）均已合并。PM00 `RunControllerMigrations` 注册 migration 2007；`cmd/xpanel-controller/main.go` 用同一 DB 构造 NodeRepo/SnapshotRepo 和 reader，经 `BuildController` → `Services` → `BuildRouter` → C02-F58 对外服务，PM16 production REST 消费真实 summary。
-- **polling 独立未闭合**：command 的 `NodePollingScheduler` 仍为 nil。`StartController` 记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling`，继续启动 HTTP；它没有使已注入的 persisted reader 强制 unavailable。reader 是否可信由配置 Node 全集及每份 Snapshot 的实际内容与 freshness 决定，不能据有 reader 宣称 polling 正常，也不能据 scheduler nil 宣称持久层/reader 不存在。
+- **polling 生产接入未闭合**：当前 `cmd/xpanel-controller/main.go` 的 `NodePollingScheduler` 仍为 nil。本次 #1447 正交付可由调用方组装的定时拉取子片，未改变现状。`StartController` 对缺失的可选组件记录 `APP_COMPONENT_UNAVAILABLE/component=node_polling` 并继续 HTTP；persisted reader 的可信性由 Node 全集和实际 Snapshot/freshness 独立决定。
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
@@ -232,6 +234,7 @@ PM00 以两个独立依赖接入可选 `NodePollingScheduler` 和 `SummaryReader
 
 以下本地技术说明可直接恢复相关接口；固定历史验证仅证明对应提交，不是本轮产品测试或现行整链验收。
 
+- [C22-F01 已持久节点贡献 30 秒定时拉取](workers/c22-f01-schedule-node-polling.md)
 - [SnapshotRepo C01-F35/F36](workers/c01-f35-f36-snapshot-repository.md)
 - [PersistedSummaryReader C28-F01](workers/c28-f01-persisted-summary-reader.md)
 - [RecentTaskReader C28-F04](workers/c28-f04-recent-tasks.md)
