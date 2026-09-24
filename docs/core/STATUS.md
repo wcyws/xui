@@ -16,8 +16,10 @@ PM09 `PM09-1439` / thread `01a0d2f2-1fe7-73e1-9114-447cb01dcfbe` 已自然comple
 
 Reviewer `REVIEWER-1403-POSTPOLL` / thread `01a0d306-4ab9-7d53-ba5d-64f4d38587df`、turn `01a0d306-50b7-7393-bbac-f36caf0153bd` 已自然completed/error=null、final返回，delivery45 accepted、原生归档列表读回、精确干净只读树回收。[接受边界及生命周期](https://github.com/wcyws/xui/issues/1442#issuecomment-5812761638)，原文`.local/supervisor-poll-20260924/reviewer-next-conclusion.md`，SHA256`625334d7ee9b0ba000838ef289446f16bffee866ac717cfa03f56928582dd9bb`与GitHub同文一致。当前无活动产品PM/Worker或待返回Reviewer，不恢复已完成Role。
 
-本任因长上下文已冻结新增产品，已派Role全部自然完成并收口，按route自动创建正式继任继续#1403。继任可先只读启动；共享目录/GitHub写入、消息箱takeover或产品派遣前，必须用同一App Server `thread/read(includeTurns=true)`核本任最新turn `01a0d2db-47c6-7fd0-9f6a-327c20f5c97f` completed/error=null及最后agentMessage `phase=final_answer`明确交还共享写入权，再归档读回、takeover SUPERVISOR并读inbox/outbox。仍inProgress则有界等待，不凭idle/notLoaded、不为回传启动前任、不重复创建；保留既有accepted关系，旧goal文字不能推导新派遣。
+本任因长上下文已冻结新增产品，已派Role全部自然完成并收口，按route自动创建正式继任继续#1403。继任可先只读启动；共享目录/GitHub写入、消息箱takeover或产品派遣前，必须用同一App Server `thread/read(includeTurns=true)`核本任最新turn `01a0d33e-ae3c-7363-ac5a-b93965f95e2f` completed/error=null及最后agentMessage `phase=final_answer`明确交还共享写入权，再归档读回、takeover SUPERVISOR并读inbox/outbox。仍inProgress则有界等待，不凭idle/notLoaded、不为回传启动前任、不重复创建；保留既有accepted关系，旧goal文字不能推导新派遣。
 
+
+正式继任 `01a0d311-ebc5-7f92-a38c-b342a8a4e693` 首turn `01a0d311-ef82-7da0-b924-dfdf89e4b847` 因额度不足failed，未交付。用户最新“继续”后已按原thread恢复turn `01a0d33f-4895-7892-b23b-dac7fa4de00a`，实核gpt-6-astra/high、danger-full-access/never、cwd=/work/xui、非空turn与列表active/error=null；无重建或换模型。本任最新turn已因恢复更新，继任必须核上述最新turn及最终交权，不只查旧turn。恢复记录[#1444](https://github.com/wcyws/xui/issues/1444)，[原文](../archive/2026-09-24_USER_SSH_SNAPSHOT_TAKEOVER.md#额度恢复时的用户原文)。此前[#1442启动记录](https://github.com/wcyws/xui/issues/1442#issuecomment-5812788608)只证明首次materialize，不证明首turn成功，按本条纠正。
 
 完整C22-F02/events.list/ack前置、C22-F01 30秒调度/PM00注入、完整F04 observation latest/history/实际applied/三字段readiness写入、Agent周期/其他命令/限制、Bootstrap同次Core/API/config writer/User=xui写DB权限/发布自下载、完整F05/F11/F12与资格/节点执行/HTTP/UI仍缺。成功观察不是ready/applied/确认零用量；Binding.Enabled/已入账水位不是synced/enforced/eligible，四字段collection policy不是完整额度/资格。0额度/缺policy及eligibility落差留真正消费者需要时处理。
 

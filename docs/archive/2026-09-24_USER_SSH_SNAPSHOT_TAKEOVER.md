@@ -29,3 +29,9 @@ Supervisor轻量，只管理PM/必要Reviewer和高层依赖/全局文档/生命
 保全共享/work/xui与.local、/home/capi/.codex/worktrees/c002/xui及锁（本轮最终复核HEAD9dbd7b90b31ac4406ea44be030233511b4fd7ce5/clean）、六refs/pm17-preserve/pr-{197,201,209,211,213,215}、完整归档/旧stack.bundle、.worktrees/role-probe-{pm,worker}-20260924。旧F19#222/#223只保全/继承，本輪API复核head3ecbebe4981c7ca5d815536d05439fc7daedb6b4/base2d1a0007d5f33b7cb77ad48bec9be20aeae5ee5a仍open，metadata/patch在.local/supervisor-f19-20260924/old-*；不恢复/merge/rebase/关闭/改写。PM17旧stack三个远端head有明确保全，不当孤儿删除。只回收本任完成Role的精确干净树/任务分支，共享根永不回收。
 
 Zcode公开协议启用，最终fresh四公开队列为空，Reserve none（无新accepted Reference ID、相关Dashboard/Nodes/Task DTO、PM16brief或PM15formatter变化；本片主线composition/lifecycle及下一SSH拉取依赖不适合投递）。自然调度仍fresh核返回/Reserve，不为队列找活、不从空队列停止主线。请直接按交权门槛接管继续，无需逐项向用户重请普通接管、派遣或文档收口批准。
+
+## 额度恢复时的用户原文
+
+继续
+
+处理事实见 [STATUS](../core/STATUS.md#当前协调与工作方式)与[#1444](https://github.com/wcyws/xui/issues/1444)：保留原继任thread续跑，更新前任最新turn交权门槛；产品任务范围不变。
