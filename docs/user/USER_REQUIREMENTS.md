@@ -106,6 +106,8 @@
 
 ## 当前接管与文档维护
 
+- 2026-09-24 用户因模型与工作方式更换指定新 Supervisor，要求重新仔细阅读文档、明确职责并开始工作。本任按最新 DELIVERY/CODEX_ROLE_WORKFLOW 与 fresh 事实接续；前一工作方式文档任务的“只交付文档”不作为本任停令。原文与实际读取边界见[接管记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)。
+
 - 2026-09-24 用户指定新正式Supervisor接管，完整读取前轮入账接续记录及手动继任提示，fresh核对#1397最终包、Git/GitHub与Role，确认前任自然完成且无活动工作后归档。共享`/work/xui`永不回收；不重做已交付能力，不把上一轮手动收尾当成本轮停令。优先统一模型规则后继续最小主线；[完整原文](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)。
 
 - 2026-09-21 目录归位及入账仓库交付后自动继任，fresh接管并持续最小主线，不重复已完成目录整理或恢复旧Role。目录来源/保留/影响修复见[目录记录](../archive/2026-09-21_USER_DIRECTORY_TAKEOVER.md)，本任完整委派与自然接管见[入账接续记录](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。文档即时取得和项目目录边界继续有效，前轮交接不是继任停令。

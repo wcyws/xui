@@ -1,0 +1,37 @@
+# 新模型与工作方式下的 Supervisor 接管
+
+## 用户原文
+
+```text
+你是新的supervisor, 因为更换了模型和工作方式, 你需要重新仔细阅读文档, 搞清楚你的职责, 不要犯错.  现在开始工作
+```
+
+## 接管与阅读证据
+
+本任任务 `01a0d206-bf96-7853-9a6d-d8bdc3fda9da`，assigned `/work/xui`，实际 turn 为
+`gpt-6-astra/high`、完全访问/never，使用 capi 自有 HOME/CODEX_HOME 和认证，sudo 能力已核。
+接管文档由 [#1407](https://github.com/wcyws/xui/issues/1407)交付；产品接续保留
+[#1403](https://github.com/wcyws/xui/issues/1403)。
+
+按唯一启动链实际读取入口、当前用户要求、对话与历史索引、Supervisor 路由、提醒和状态；完整读取
+DELIVERY、GITHUB、CODEX_ROLE_WORKFLOW、ZCODE_COLLABORATION、PRODUCT 与 ARCHITECTURE，
+并精确核对同日模型/工作方式原文、#1403/#1405 最终回执和 #1397 最终包。Reviewer/PM 路由、catalog
+导航及相关账本接口仅用于派遣前依赖定位，不据此声称全部领域文档或产品代码已经审核。
+
+模型矩阵和操作规则分别只认 DELIVERY 与 CODEX_ROLE_WORKFLOW；旧记忆中的模型、并发、Zcode
+停用及手动交接规则不得覆盖当前用户裁决。Supervisor 只管理 PM/Reviewer、高层依赖与全局文档，
+Worker 管理、产品终验、返修和合并仍由 owning PM 负责。
+
+2026-09-24 fresh 核验 `main=origin/main=63a69935f7f7bf434c97ba0344aca0d7e2b3b270`，tracked
+干净；`.local/` 是已有未跟踪材料，未覆盖或清理。#1402/#1404/#1406 均已合并，#1405 CLOSED；
+#1403 OPEN 的含义是账本后继尚未开始，旧桌面创建错误不再是执行阻塞。#1397 最终包和 #1400
+合并记录确认仅账本 repository 读写已交付，完整资格/同步/生产消费仍缺，未重跑产品终验。
+
+直接 App Server 的完整未归档列表没有活动 PM/Reviewer；工作方式试验协调任务已归档且 latest
+completed/error=null。前任 `01a0d130-2963-7610-a746-499389b1ba29` 最新 turn
+`01a0d192-60da-7861-a437-97f6fe0924eb` completed/error=null，最终包明确交还写入权、产品未启动；
+本任确认无待返回下级后归档，并在 archived 列表读回同一 ID。未恢复旧创建请求或试验 Role。
+
+共享根、c002 登记/锁、六个 `refs/pm17-preserve/`、旧 stack/bundle 与其他指定保全资源保持；
+此次没有重新整理父目录、删除业务代码或清理历史工作树。下一产品范围由 #1403 的 fresh 跨领域
+依赖判断确定，再交 owning PM，普通接管汇报不构成停止指令。

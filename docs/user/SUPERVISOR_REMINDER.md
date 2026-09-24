@@ -4,12 +4,20 @@
 
 ## 当前协调与工作方式
 
-2026-09-24 本任务 `01a0d17f-4794-7db0-8352-911e629097b3` 已完成独立会话/工作树实测，用户接受该方式并指定先同步规则。唯一文档任务 [#1405](https://github.com/wcyws/xui/issues/1405)；正式操作见 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)，模型矩阵已由 [#1402](https://github.com/wcyws/xui/pull/1402)交付，仍以 DELIVERY 为准。
+2026-09-24 新 Supervisor `01a0d206-bf96-7853-9a6d-d8bdc3fda9da` 按用户要求重新读取相关文档并接管。
+模型只认 [DELIVERY](../core/DELIVERY.md)，正式会话操作只认
+[CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。模型规则与工作方式已分别经
+[#1402](https://github.com/wcyws/xui/pull/1402)、[#1406](https://github.com/wcyws/xui/pull/1406)及
+[#1404](https://github.com/wcyws/xui/pull/1404)进入 main；旧桌面创建问题不再阻塞主线，不重复试验。
 
-PM→Worker→PM 的两轮执行已自然完成，两个试验会话/工作树保留作证据，不再派新试验。当前方式不依赖桌面创建工具；桌面缓存滞后时直接读 App Server。用户不要求继续定位旧客户端故障；原错误不再阻塞采用已验证路径，原文与证据见 [本轮记录](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。
+本任接续 [#1403](https://github.com/wcyws/xui/issues/1403)账本后继；先由正式 Reviewer 定向核实跨 PM
+依赖及 Reference，确定最小可实施范围后交 owning PM。账本 repository 读写已交付，完整资格、
+限制同步和生产消费仍未闭合。接管文档任务 [#1407](https://github.com/wcyws/xui/issues/1407)只维护
+Supervisor 权属；上轮“只交付工作方式文档”不延伸为本任停令。
 
-既有账本后继 [#1403](https://github.com/wcyws/xui/issues/1403)/[文档 PR #1404](https://github.com/wcyws/xui/pull/1404)保留原任务归属，后继按新规则接续，精确文档取得/集成回执见 #1405；本轮只交付工作方式文档，不启动产品后继，不把试验 PM 当作产品 PM。共享 `/work/xui`、c002/锁、六 refs、旧 stack/bundle 及其他明确保全资源保持；不恢复已交付产品或已结束 Role。
-
+前任最终 turn 已自然完成并交还写入权，无待返回下级；本任核验后归档。共享 `/work/xui`、既有
+未跟踪材料、试验证据、c002/锁、六 refs 与旧 stack/bundle 保持。实际阅读范围及接管证据见
+[本轮记录](../archive/2026-09-24_USER_SUPERVISOR_WORKFLOW_TAKEOVER.md)。
 
 ## 已交付文档结果
 
