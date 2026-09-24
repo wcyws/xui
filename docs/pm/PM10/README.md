@@ -159,11 +159,11 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
-节点水位表示已入账lifetime，不是节点B周期分摊。后续PM10 F12中心计算可以结合当前B cycle与既有GetClientPolicy；F12绑定provider、节点持久限制执行回报及完整F05未同步状态仍缺。本类型不含synced/enforced/applied；HTTP/UI、Agent/scheduler/config writer、SSH/polling/store及PM07 applied尚未接入。
+节点水位表示已入账lifetime，不是节点B周期分摊。F07 已提供完整当前 Binding 与可空已入账水位；后续 F12 仍需组合 F07、F05 全局 B cycle 与既有 GetClientPolicy，资格计算、节点持久限制执行回报及完整 F05 未同步状态仍缺。本类型不含synced/enforced/applied；HTTP/UI、Agent/scheduler/config writer、SSH/polling/store及PM07 applied尚未接入。
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
 
-全局六文档owner a8d0adc6→PM e1a5cb02，Worker dde299d5已取得同六blob；PM README f88d60d6→Worker cf6e935e。最新手动收尾owner c9bea277→PM7349c810→Worker5c287a6e六blob一致；领域8e2beb94→Worker a88728b7三blob一致，PM现场核实。用户本轮结束后手动交接，不新增派遣；PM负责原PR验收/合并/Worker回收，自身归档由Supervisor负责。
+全局六文档owner a8d0adc6→PM e1a5cb02，Worker dde299d5已取得同六blob；PM README f88d60d6→Worker cf6e935e。最新手动收尾owner c9bea277→PM7349c810→Worker5c287a6e六blob一致；领域8e2beb94→Worker a88728b7三blob一致，PM现场核实。
 
 固定验收 `93491722e1979a24570b6525aeeed46816505ff7` 的三个产品/测试blob与Worker381e1654一致；PM在assigned cd2a运行新方法两项测试，2 PASS/0 SKIP/0.161s。真实production migrations→Node SQLite/Meta/CounterRepo→F07→Ingest→Get，双node/其他client、不同history/cycle、三种空/零状态、旧/重复/reopen、query_only/纳秒不变与真实错误保因均通过；无全仓test/lint或Core/F08重跑。最终merge与资源回收见#715。
 
