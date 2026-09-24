@@ -103,7 +103,9 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。当前唯一活动任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、唯一Worker精确路径与命令级验收已冻结，Worker实际启动/代码/PR结果在任务执行记录和#17更新。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。当前唯一活动任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、五条产品允许路径与命令级验收在 `2abb96aa6cdddb99c3a82a16b604c78b593c7120` 冻结。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。
+
+唯一实际执行Worker为 `WORKER-PM00-1456-R2` / thread `01a0d373-95e6-7331-9de7-368c2750ca03`，非空turn `01a0d373-9753-7990-804c-afde8c7f04b8`；已核 `gpt-6-sol/high`、`danger-full-access/never`、`capi`自有环境、App Server原生列表与干净detached `/work/xui/.worktrees/worker-pm00-c00-f04-1456` HEAD `2abb96aa6cdddb99c3a82a16b604c78b593c7120`。最初空会话 `01a0d371-364a-7322-882b-28aef03b70d2` 在首个非空turn前丢失rollout，原ID无turn、resume/archive均报无rollout；其消息箱登记仅为未materialize异常证据，不是第二个活动Worker，未据空会话声称执行。实际代码、fixed验收和唯一产品PR待本轮完成后更新。
 
 前项 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323) 已由唯一 [PR #1324](https://github.com/wcyws/xui/pull/1324) 交付，增强 C00-F04/C02-F01 而不增加 Function 计数。产品固定 `b9e211b51a2d7f25d80388f821d0fb6cde0fe1e5`，Worker final `3868bb3cb726089bf4a8c09887fa993619f0597b` 仅多任务文档，产品树一致。21 项 focused app/router 测试通过，见 [验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458) 与 [task](workers/draft-validate-composition.md)。旧文档复查有效证据留在 [复查记录](DOCUMENT_REVIEW_1310.md)。
 
