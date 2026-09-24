@@ -35,6 +35,7 @@ import (
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 	"golang.org/x/crypto/ssh"
 	"modernc.org/sqlite"
 )
@@ -79,6 +80,9 @@ func TestPollNodeRealSSHAgentCLIAndControllerLedger(t *testing.T) {
 	if first.Traffic.Error != nil || first.Traffic.Value.NodeID != pollIntegrationNodeID || first.Traffic.Value.Source != "persisted_node_counters" || len(first.Traffic.Value.Clients) != 2 || len(first.Traffic.Value.Inbounds) != 1 || len(first.Traffic.Value.Outbounds) != 1 || first.Traffic.Value.Node == nil {
 		t.Fatalf("real five-section traffic = %+v / %v", first.Traffic.Value, first.Traffic.Error)
 	}
+	if first.RunningConfig.Error != nil {
+		t.Fatalf("running_config failed before fixture fault: %s", *first.RunningConfig.Error)
+	}
 	if len(first.Xray.Value.Unavailable) == 0 || len(first.System.Value.Unavailable) == 0 {
 		t.Fatalf("isolated node should retain independent source unavailable details: xray=%+v system=%+v", first.Xray, first.System)
 	}
@@ -120,11 +124,27 @@ func TestPollNodeRealSSHAgentCLIAndControllerLedger(t *testing.T) {
 		t.Fatalf("F07 unbound view=%+v, err=%v", unboundNodes, err)
 	}
 
+	if _, err := nodeDB.Exec(`DROP TABLE running_config`); err != nil {
+		t.Fatal(err)
+	}
+	_, runningCause := stateslots.NewRunningConfigRepo(nodeDB).Get()
+	if runningCause == nil || !strings.Contains(runningCause.Error(), "no such table: running_config") {
+		t.Fatalf("real running_config source cause=%v", runningCause)
+	}
+	if _, err := nodeDB.Exec(`UPDATE traffic_counters SET uplink_total=8 WHERE scope_type='client' AND scope_id='client-unbound'`); err != nil {
+		t.Fatal(err)
+	}
 	second, err := poller.PollNode(ctx, pollIntegrationNodeID)
-	if err != nil || second.RequestID == first.RequestID {
-		t.Fatalf("repeat PollNode=%+v, %v", second, err)
+	if err != nil || second.RequestID == first.RequestID || second.RunningConfig.Error == nil || *second.RunningConfig.Error != runningCause.Error() || second.Traffic.Error != nil {
+		t.Fatalf("real running_config failure must preserve successful traffic: running=%+v traffic=%+v request=%q err=%v", second.RunningConfig, second.Traffic, second.RequestID, err)
 	}
 	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-disabled"), pollIntegrationLarge, 23)
+	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-unbound"), 8, 9)
+	repeated, err := poller.PollNode(ctx, pollIntegrationNodeID)
+	if err != nil || repeated.RequestID == second.RequestID {
+		t.Fatalf("repeat PollNode=%+v, %v", repeated, err)
+	}
+	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-unbound"), 8, 9)
 	if _, err := nodeDB.Exec(`UPDATE traffic_counters SET uplink_total=100, downlink_total=1, updated_at='2019-01-01T00:00:00Z' WHERE scope_type='client' AND scope_id='client-disabled'`); err != nil {
 		t.Fatal(err)
 	}
@@ -139,7 +159,7 @@ func TestPollNodeRealSSHAgentCLIAndControllerLedger(t *testing.T) {
 	if _, err := nodeDB.Exec(`UPDATE traffic_counters SET uplink_total=?, downlink_total=24 WHERE scope_type='client' AND scope_id='client-disabled'`, pollIntegrationLarge+10); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := nodeDB.Exec(`UPDATE traffic_counters SET uplink_total=8 WHERE scope_type='client' AND scope_id='client-unbound'`); err != nil {
+	if _, err := nodeDB.Exec(`UPDATE traffic_counters SET uplink_total=9 WHERE scope_type='client' AND scope_id='client-unbound'`); err != nil {
 		t.Fatal(err)
 	}
 	failedLedgerObservation, err := poller.PollNode(ctx, pollIntegrationNodeID)
@@ -151,7 +171,7 @@ func TestPollNodeRealSSHAgentCLIAndControllerLedger(t *testing.T) {
 		t.Fatalf("lost F11 SQLite cause: %v", err)
 	}
 	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-disabled"), pollIntegrationLarge, 23)
-	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-unbound"), 7, 9)
+	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-unbound"), 8, 9)
 
 	// The remote CLI now fails to load its only canonical config. It still runs
 	// through the authenticated SSH session and must not book the successful old traffic.
@@ -167,8 +187,8 @@ func TestPollNodeRealSSHAgentCLIAndControllerLedger(t *testing.T) {
 		t.Fatalf("lost remote SSH exit cause: %v", err)
 	}
 	assertSnapshotUsage(t, readSnapshotLedger(t, ledger, "client-disabled"), pollIntegrationLarge, 23)
-	if server.execCount() != 5 {
-		t.Fatalf("actual remote exec count=%d, want 5", server.execCount())
+	if server.execCount() != 6 {
+		t.Fatalf("actual remote exec count=%d, want 6", server.execCount())
 	}
 	t.Logf("PASS real processes: xnode-agent chroot, xnode SSH execs=%d; canonical config mode=0600; hostkey persisted; request IDs=%s/%s", server.execCount(), first.RequestID, second.RequestID)
 }
