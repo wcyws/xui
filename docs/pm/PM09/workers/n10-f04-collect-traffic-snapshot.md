@@ -18,7 +18,7 @@ Worker 产品 allowlist 仅 `internal/node/metrics/traffic_snapshot.go`、`inter
 
 禁止改共享DTO、F07/List/采集生产及测试、state/schema、Controller/readiness、IPC、composition、go.mod、其他PM/global文档。不得删除范围外fallback/兼容业务；任何未授权业务删除先上报。无临时变通/技术债。精确越界位置/原因/最小扩展沿Worker→PM→Supervisor，普通技术查Reference后自主实现。
 
-Worker 在 App 实际 assigned cwd detached 开发/提交；先 fetch 并 checkout PM 指定 setup SHA，禁止创建第二分支或替代worktree。PM cherry-pick到唯一产品分支并管理唯一PR。Worker自然返回代码commit、实际路径、验证与限制，不自行合并/归档/删除工作区。PM独立验收、必要原任务返修、原PR合并、Issue关闭、latest自然completed/error=null后归档回核、clean Worker目录与唯一产品分支精确回收；PM自身assigned工作区保留至Supervisor核对。
+Worker 在 PM 实际分配的 cwd detached 开发/提交；先 fetch 并 checkout PM 指定 setup SHA，禁止创建第二分支或替代worktree。PM cherry-pick到唯一产品分支并管理唯一PR。Worker自然返回代码commit、实际路径、验证与限制，不自行合并/归档/删除工作区。PM独立验收、必要原任务返修、原PR合并、Issue关闭、latest自然completed/error=null后归档回核、clean Worker目录与唯一产品分支精确回收；PM自身assigned工作区保留至Supervisor核对。
 
 ## 唯一启动链与文档责任
 

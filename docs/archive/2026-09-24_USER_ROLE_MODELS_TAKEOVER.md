@@ -44,7 +44,7 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 
 [#1402](https://github.com/wcyws/xui/pull/1402) MERGED、#1401 CLOSED，final `16151d4a0d3a6eacb0412a266b46d3b2606e2b8c`，merge `5db166056e437a763e89e65c398b59066f103cde`；21份文档进入main，fetch后HEAD/main/origin/main一致且干净，唯一模型文档分支已回收。[最终回执](https://github.com/wcyws/xui/issues/1401#issuecomment-5806284264)留证。
 
-按用户先完成优先项的顺序，之后建立独立产品接续协调[#1403](https://github.com/wcyws/xui/issues/1403)。安排限定只读Reviewer判断账本读写之后的真实跨PM依赖，创建指定Sol/max；以实际任务启动回执核model/effort，不把排队当作已运行。Reviewer无仓库写入/产品终验/Worker创建权，完整结论落#1403。后续产品及领域文档由owning PM负责。
+按用户先完成优先项的顺序，之后建立独立产品接续协调[#1403](https://github.com/wcyws/xui/issues/1403)。原定由限定只读Reviewer判断账本读写之后的真实跨PM依赖，创建指定Sol/max；以下创建尝试均未取得实际启动证据。Reviewer无仓库写入/产品终验/Worker创建权，完整结论落#1403。后续产品及领域文档由owning PM负责。
 
 ## 后继创建失败与连接核验
 
@@ -63,11 +63,11 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 [stderr] Codex app-server is not available
 ```
 
-错误发生在工作树创建流程取得app-server的阶段，Reviewer模型尚未运行。远端当前codex-cli 0.156.1，既有app-server监听本用户控制套接字，既有proxy和当前任务仍活动。对原Unix套接字按WebSocket协议执行只读握手（HTTP101）→initialize→thread/read，三步成功，返回当前Supervisor task及/work/xui、active/error=null；没有创建任务或启动第二server，也未重启现有进程。初次按stdio直接送JSON的proxy探测超时，Unix接口的HTTP健康探测为空响应；改用实际WebSocket协议后确认服务可响应，不能把前两次协议不匹配当作daemon故障。
+错误发生在工作树创建流程取得app-server的阶段，Reviewer模型尚未运行。当时远端codex-cli 0.156.1，既有app-server监听本用户控制套接字，既有proxy和本任务仍活动。对原Unix套接字按WebSocket协议执行只读握手（HTTP101）→initialize→thread/read，三步成功，返回当前Supervisor task及/work/xui、active/error=null；没有创建任务或启动第二server，也未重启现有进程。初次按stdio直接送JSON的proxy探测超时，Unix接口的HTTP健康探测为空响应；改用实际WebSocket协议后确认服务可响应，不能把前两次协议不匹配当作daemon故障。
 
-定位边界：桌面工作树创建流程报告app-server不可用，但远端服务当前可响应；尚无桌面日志能区分客户端连接绑定、主机选择或瞬时连接失效。Git仓库/origin/main可读、空间充足；origin/HEAD缺失没有本次因果证据，不修改它。当前工具没有重置桌面SSH连接或重试clientThreadId的接口，需要桌面端重新连接capi并重试原失败请求；不重新创建或改用替代Role。
+定位边界：桌面工作树创建流程报告app-server不可用，但当时远端服务可响应；未取得能区分客户端连接绑定、主机选择或瞬时连接失效的桌面日志，旧故障原因未获证明。Git仓库/origin/main可读、空间充足；origin/HEAD缺失没有本次因果证据，未修改它。
 
-本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)仍未完成。恢复后先取得原请求对应真实task，核最新turn、Sol/max与完全访问，取得本链最新current，再接收原Review结论。该工具故障不是用户停令、产品合同或模型额度blocker。模型优先项#1402保持完成；Supervisor未交接或归档自身，共享根与指定保全资源保持。
+本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)的产品后继尚未启动，原失败请求没有真实task回执。模型优先项#1402保持完成；Supervisor未交接或归档自身，共享根与指定保全资源保持。
 
 ## 重启后的一次授权重试
 
@@ -96,7 +96,7 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 - 重启后`codex app-server daemon version`返回`status=running, cliVersion=0.156.1, appServerVersion=0.156.1`；实际进程来自当前npm二进制，不是升级后旧daemon仍驻留。`managedCodexVersion=null`只说明该字段未返回版本，不推翻running与服务版本。
 - [公开报告#32524](https://github.com/openai/codex/issues/32524)在0.144.1时代已有同样报错，报告远端服务健康但Desktop错误主机路由/任务映射；是排查线索，未证明本环境同因。[#47495](https://github.com/openai/codex/issues/47495)的0.156.1未启动daemon案例不符合本机running证据，不照搬其启动操作。
 
-当前结论：不能归因为0.156.1取消旧启动方式，也未排除特定Desktop/CLI版本组合问题。缺Desktop About版本和失败时的Desktop连接日志，下一步核hostId/连接客户端是否与`remote-ssh-codex-managed:capi`一致，以及SSH proxy断开记录。已向用户索取Desktop版本；未降级、重启服务、改Git配置或再次创建任务。#1403/#1404仍保持未完成。
+调查结论：不能归因为0.156.1取消旧启动方式，也未排除特定Desktop/CLI版本组合问题；缺Desktop About版本和失败时的Desktop连接日志，未证明旧故障根因。该轮未降级、重启服务、改Git配置或再次创建任务。用户随后接受新工作方式，不再要求继续定位旧客户端故障。
 
 
 ## 桌面更新后的授权重试
@@ -113,6 +113,6 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 This app tool is no longer available through dynamic tools. Use the codex_app MCP server. If that server is unavailable on this host, task delegation is unavailable.
 ```
 
-本次没有返回clientThreadId或taskId，没有进入工作树创建。当前会话ALL_TOOLS只有旧`codex_app__`任务接口，没有`codex_app` MCP任务创建工具；`codex mcp list --json`仅列context7、github、memory、parallel-search、sequential-thinking、serena，未列codex_app。配置列表不代表桌面动态注入的全部能力，但结合当前实际工具注册与明确返回，可确认本会话没有可调用的新创建入口。再次只读查询state没有新task。
+本次没有返回clientThreadId或taskId，没有进入工作树创建。当时会话ALL_TOOLS只有旧`codex_app__`任务接口，没有`codex_app` MCP任务创建工具；`codex mcp list --json`仅列context7、github、memory、parallel-search、sequential-thinking、serena，未列codex_app。配置列表不代表桌面动态注入的全部能力；结合当时工具注册与明确返回，只能确认该轮没有可调用的桌面MCP创建入口。再次只读查询state没有新task。
 
-因此这次已确认任务创建入口迁移，不能继续按旧dynamic工具重试；也不能据此断言前两次`app-server is not available`就是同一原因。需要桌面为此远端会话提供codex_app MCP工具；当前没有已验证的配置地址或重载接口，不编造配置、不换后台协议绕过本次入口限制。#1403/#1404保持未完成。
+本次返回确认旧dynamic创建入口迁移，不能据此断言前两次`app-server is not available`同因。后续已取得并集成[#1406](https://github.com/wcyws/xui/pull/1406)合并版本`7bfbdd95a9d66bf2f62bd221d469fee4c6809e54`（文档final `b175268fc0fec2b36fbf62564b4bf7cf2ee252b8`），今后按[CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)由创建者分配工作区并直接使用当前用户现有App Server；恢复时显式传turn effort并核实际reasoning。桌面MCP注入或旧UI故障修复均不是采用新方式的前提。本轮仅同步原#1404文档，保持Draft/Open及#1403 Open，账本产品后继尚未开始；不把机制试验或文档集成当作产品完成。

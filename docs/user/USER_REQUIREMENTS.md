@@ -55,7 +55,8 @@
   不亲自实现、终验、返修或合并产品代码。
 - PM 管理并验收自己的 Worker；Reviewer 只用于真实的跨 PM、架构、ownership、Reference 或阶段收敛
   问题。subagent 只能辅助父 Session 的既有范围，不能冒充正式 Role 或改变 ownership。
-- 根据实际需求直接 create_thread，无需逐次批准；新建失败且没有任何回复时立即停止创建，不重复新建或另建替代任务，只读核对原请求结果。排队回执仍须核验实际任务；正式模型、并发和归属按 DELIVERY。
+- 2026-09-24 用户接受已验证的独立会话/工作树方式，要求正式替代旧工作方式并同步所有相关文档和规则，先读维护/同步规矩再修改。创建者预先分配工作树，通过现有 App Server 创建、通信、读取、续跑和收口正式会话；不依赖桌面创建工具或自动弹窗。唯一操作说明见 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)，Role/模型/并发仍只认 DELIVERY。文档发布、各在途分支取得与回执仍按 GITHUB，用户原文见 archive 同日专题。
+- 根据实际需求创建正式 Session，无需逐次批准；新建失败或响应不明时立即停止创建，不重复新建或另建替代任务，只读核对原请求结果。排队回执仍须核验真实 threadId；收到 threadId 后处理原 Session，不重派。
 - 文档维护是各Role主动履行的职责，不等待用户重复提醒。Supervisor、Reviewer、PM、Worker 都必须阶段性整理各自权属文档、路由内容、索引和历史交接；
   Supervisor 对全局一致性负首要责任，但不得包办其他 Role 的领域整理。
 - 普通 Function 的选择、PM 派遣、技术执行和生命周期收口由对应 Role 在既有产品合同与 ownership 内自主

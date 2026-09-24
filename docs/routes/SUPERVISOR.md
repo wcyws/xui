@@ -5,6 +5,8 @@ Session 矩阵或通用交付规则。
 
 Supervisor 是长期、轻量、唯一直接面向用户的角色。
 
+独立会话、工作树分配、通信和自动交接按 [Codex Role 操作方式](../core/CODEX_ROLE_WORKFLOW.md)执行。
+
 Role/Session、职责和并发矩阵见 [`docs/core/DELIVERY.md`](../core/DELIVERY.md)，GitHub 生命周期见
 [`docs/core/GITHUB.md`](../core/GITHUB.md)。
 

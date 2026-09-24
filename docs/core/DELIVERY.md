@@ -11,7 +11,8 @@ Supervisor（长期、轻量、面向用户）
        └─ Worker（一个函数或最小内聚任务的短会话）
 ```
 
-本文件是 Role、Session、责任、并发和交付矩阵的唯一 canonical。启动顺序只在
+本文件是 Role、Session、责任、并发和交付矩阵的唯一 canonical。正式会话与工作树的操作方式见
+[`CODEX_ROLE_WORKFLOW.md`](CODEX_ROLE_WORKFLOW.md)，不依赖特定桌面创建工具。启动顺序只在
 [`docs/README.md`](../README.md#唯一启动链) 定义，routes 只补充各 Role 特有动作。
 
 ## 责任矩阵
@@ -45,15 +46,15 @@ Supervisor（长期、轻量、面向用户）
   职责漂移自检，以及以 fresh Role/Git/GitHub/catalog/代码事实接管；口头假设“对方会自行知道”不算
   完成启动交接。Supervisor/PM 启动提示必须链接 ZCODE_COLLABORATION 并提醒自然调度/Function 收口时的 Reserve 判断及短回执责任。
 - 新 Role 或独立新任务使用新正式 Session，不把旧 Session 改派为另一 Role。恢复、返修或继续同一未完成任务不属于新建，应沿原任务及 Issue/branch/PR 核对；用户明确要求复用时按该授权执行，不因旧 turn 已结束就重复创建。已交付能力不重复实施；同一文档总任务的后续复核不等于重做已交付产品。旧轮停止/交接要求须注明适用任务；用户已开启新一轮并授权继续时，直接替换失效 current，原文留 archive，不把旧轮停止继承为新轮禁令。
-- 用户已明确授权按实际需要直接 create_thread，无需逐次批准。若新建失败且未收到任何回复，立即停止创建，不重试新建、不另建替代 Session；保留原请求和回执，只读查询是否已有结果，避免冗余。排队 clientThreadId 只证明请求已接受，仍须核验实际任务；这不是产品方向确认要求。
-- “正式 Session”是通过 Codex 新建任务/Session 流程创建、在任务列表中独立可见并可恢复的会话；spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
+- 用户已授权以 [App Server 工作方式](CODEX_ROLE_WORKFLOW.md)创建、通信、续跑和收口正式 Session，无需逐次批准；该方式替代对桌面 `create_thread`、App 自动工作树及界面权限选择的依赖。新建请求失败或响应不明时，保留请求与回执，只读核对原结果，不重复 `thread/start`、另建替代 Session 或为取得回复重派任务。已取得 threadId 时沿原 Session 处理；旧 clientThreadId 只证明排队接收，不能当作真实 Session。
+- “正式 Session”是有独立 threadId、持久 turn、在任务列表中可见并可按同一 ID 续跑的 Codex 会话；App Server 创建的会话符合此定义，不要求由桌面按钮创建或自动弹出系统窗口。spawn/subagent、同一会话内的辅助 agent 或仅切换模型均不算正式 Role Session。
 - Subagent 是正式 Session 内的辅助单元，不是正式 Role；模型按上方辅助角色规则，Session身份不替代正式Role。父任务获准使用辅助agent时，Worker也可在自身范围内调用。不得用 Subagent 冒充 Reviewer/PM/Worker、绕过新 Session 或并发限制、接管另一 Role 的 ownership，或替代持久交接。
-- 新建正式 Session 时必须在创建界面选择“完全访问”，启动后由创建者核验真实用户、HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；无法确认完全访问则不启动该 Role。
+- 新建/恢复正式 Session 时显式设置完全访问和 `approvalPolicy=never`，参数及返回字段按 [操作方式](CODEX_ROLE_WORKFLOW.md#创建与启动)填写。创建者核验返回配置和实际 turn 的 model/effort、真实用户、自有 HOME/CODEX_HOME、cwd/worktree、filesystem/sandbox 与 approval 状态；配置不符时先修正原 Session，再执行任务。无需依赖界面选项或截图。
 - 正式 Role 使用创建或恢复流程实际分配给本任务的 cwd；“assigned cwd”不等于“必须是隔离 worktree”。
   Supervisor 的用户协调、调度、只读核对与权属文档维护不以独立 worktree 为前提；本任务实际分配为
-  `/work/xui` 时可在那里履职。新建需要产品分支修改的 PM/Worker 默认选择 App 分配的隔离 worktree；
-  只读 Reviewer 不因角色名称被要求另建工作树；获明确文档集成权的 Reviewer/PM 也按实际 assigned cwd 和允许路径工作，共享目录须明确唯一写入归属。各 Role 不得自行换到他人目录或另建 worktree 替代 assigned cwd。
-- 启动提示只写“实际分配 cwd”，不得预写未分配的目录或把前任的隔离方式变成继任硬条件。目录/状态与
+  `/work/xui` 时可在那里履职。需要独立修改的 PM/Worker 由创建者先在项目 `.worktrees/` 下分配 Git 工作树，再把已存在的绝对路径作为 `thread/start.cwd`；不等待 App 自动分配。Supervisor 分配 PM 工作区，PM 分配其 Worker 工作区；同一产品任务仍只有一个实现分支/PR，Worker 可由 PM 从冻结提交分配 detached 工作树。
+  只读 Reviewer 可使用明确只读的既有 cwd；文档集成按实际 assigned cwd 和允许路径工作，共享目录须明确唯一写入归属。Role 不得自行换到他人目录或另建 worktree 替代自己的 assigned cwd；为其下级分配工作树属于创建者职责。
+- 启动提示写明实际已分配 cwd、branch 或 detached HEAD、基线和直接上级；不得把尚未创建的目录写成已分配，也不得把前任的隔离方式变成继任硬条件。目录/状态与
   提示不一致时先查本节、实际任务元数据及用户最新要求；已有规则能解决的环境差异由对应 Role 自行处理。
 - 目录使用权不授权覆盖他人未提交成果。共享 main 在自然收口时应与 origin/main 同步；更新前核对活动Role、工作树和本地提交，干净且可快进时直接更新。存在未交付修改时先查归属并保全或集成，不盲目reset/clean。用户已授权的旧文档覆盖同步可执行，不将一次历史保全变成永久冻结checkout。仍明确指定的worktree/ref/证据包保留至其解除条件满足。
 - 所有 Role 在各自 Linux Docker/隔离开发容器内必须具备 root 级系统操作能力，同时保留当前 Linux 用户
@@ -80,7 +81,7 @@ Supervisor（长期、轻量、面向用户）
   completion/error 与最终证据包后判断。未收到最终返回且任务确已异常中断/不可恢复时才记录 lifecycle 阻塞。
   尚待最终返回或处理异常的已指派任务仍占原并发槽，不能利用暂时 idle 另派第二个 Worker。
 - PM 创建 Worker 后必须完成启动验收，并在自己的 README/tracking 中记录 exact task/session ID、模型/reasoning、权限、cwd/worktree 和 baseline。排队尚未 materialize 时记为启动待核验，不记 Active 或失败；只有原请求明确失败、prompt conflict 或 turn error 证明未启动成功时才记启动失败。
-- PM 等待 Worker 使用 bounded wait；timeout/查询错误不是任务失败，先重查最新 turn 和最终返回。
+- PM 等待 Worker 使用有界等待；timeout/查询错误不是任务失败。桌面读取/等待接口返回旧进度时，按 [操作方式](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)直接读同一 App Server 的最新 turn 和最终返回，不依赖缓存判定失败、完成或重复派遣。
   自然 completed 且已返回证据时进入验收；只有确认 conflict/interrupted/systemError 且任务未完成时保全
   worktree/branch，停止创建第二个 Worker，并按 GITHUB 记录实际阻塞与恢复条件。额度/token 例外也只认 GITHUB。
 - PM 是 Worker 的唯一控制者，负责联系、继续、返修、停止、恢复、替换和验收。Supervisor 只收 PM 短证据包并管理 PM lifecycle；不得读取 Worker 未提交 diff、观察测试进程、联系/重启/替换/验收 Worker。

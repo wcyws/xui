@@ -4,7 +4,7 @@
 
 ## Route, ownership and current
 
-Follow assigned cwd docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/current → fresh Role/Git/GitHub/catalog/production code. Read DELIVERY/GITHUB fully. Use only App assigned cwd, never /work/xui or a replacement worktree. Use current Linux user's own HOME/CODEX_HOME/config/gh/sudo; danger-full-access/never. Worker model and reasoning follow the current [DELIVERY matrix](../../../core/DELIVERY.md#role-模型与-session-生命周期). Worker does not read/manage/wait for Zcode.
+Follow assigned cwd docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/current → fresh Role/Git/GitHub/catalog/production code. Read DELIVERY/GITHUB fully. Use only PM-assigned cwd, never /work/xui or a replacement worktree. Use current Linux user's own HOME/CODEX_HOME/config/gh/sudo; danger-full-access/never. Worker model and reasoning follow the current [DELIVERY matrix](../../../core/DELIVERY.md#role-模型与-session-生命周期). Worker does not read/manage/wait for Zcode.
 
 PM `01a0bf36-d195-78f2-801b-ef1389b4c5d0`, actual Astra/medium, assigned4116, capi own environment with sudo uid0. Source base `f028dc41be8022facac865d92558aed59ea588a5`. One branch `codex/pm09-n10-f06-build-node-snapshot`, one Function Issue and [product PR #1380](https://github.com/wcyws/xui/pull/1380). PM permanently owns this Function and exclusively integrates both catalog entries. Worker `01a0bf3a-0aa5-7f40-ad12-a5bd3c7a649d` naturally completed/error=null (latest turn `01a0bf3a-0d1c-70c0-8cc7-4ebcc70283a1`) and was archived with App readback; its assigned cwd was `/home/capi/.codex/worktrees/9b10/xui`, actual Luna/max and danger-full-access/never; implementation and evidence are recorded below.
 
