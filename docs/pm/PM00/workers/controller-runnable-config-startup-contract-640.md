@@ -92,18 +92,22 @@ This makes the same external key usable across rebuilt containers while retainin
 2. Before mutable side effects, resolve/validate the SecretCodec key, load the HTTPS key pair when enabled, and construct
    the embedded SPA provider. Any hard input failure exits non-zero.
 3. Call `OpenControllerDB(ctx, cfg)`, retain caller ownership, and `defer db.Close()`.
-4. Call `RunControllerMigrations(ctx, db)` and stop on failure.
+4. Call `RunControllerMigrations(ctx, db)` and stop on failure. The current runner composes through
+   traffic migration `2012/create_client_contribution_ledger`; the `2008/create_node_drafts` evidence remains historical.
 5. Construct the selected real HTTP/HTTPS server(s), then call `BuildController` once with the migrated DB, real
    `SecretCodec`, concrete embedded SPA handler, real server coordinator, the persisted Node/Snapshot `DashboardSummaryReader`, and
-   optional `NodePollingScheduler` (the current command passes nil).
+   optional `NodePollingScheduler`. The formal command passes nil to this optional BuildController input, then binds
+   `NewProductionNodePollingScheduler(controller, db)` to the returned Controller before startup. The constructor uses
+   BuildController's same Node repository and SSH manager plus the same migrated caller-owned DB for existing F11.
 6. `StartController(ctx, controller)` calls `BuildRouter(controller.Services)` exactly once. If a polling scheduler exists,
    call it once with the same child context. Its absence or synchronous initialization error is logged as
    unavailable/not-ready and does not block listeners. Then call the blocking `HTTPServer.Start` once.
 7. A listener/start/runtime failure is hard: cancel the shared child context, stop sibling transports/polling, wait for
    their bounded exit, and return the original cause. Parent signal cancellation is normal shutdown.
-8. Context cancellation drives each concrete server's existing five-second graceful bound and final Serve wait. After
+8. Context cancellation drives each concrete server's existing five-second graceful bound and final Serve wait. The
+   shared child context is cancelled before StartController closes BuildController's owned SSH manager. After
    `StartController` returns, the command closes its caller-owned DB and exits; Controller does not close DB, codec, SPA,
-   reader, scheduler, certificate, or other caller-owned resources. StartController does close the SSH connection manager created and owned by BuildController.
+   reader, scheduler, certificate, or other caller-owned resources.
 
 No separate stateful `ShutdownController`, mutex, retry loop, process manager, or readiness framework is required. The
 blocking `StartController` plus caller-owned signal cancellation is the minimal C00-F05/C00-F06 behavior.
@@ -133,9 +137,12 @@ blocking `StartController` plus caller-owned signal cancellation is the minimal 
   remain sufficient for plain HTTP.
 - One embedded-SPA build/provider smoke proves an asset and browser-route fallback from the executable filesystem and API
   separation. The production build command must prove fresh PM16 output is staged before `go build`.
-- One command-level smoke with temporary DB and high ports proves config -> key -> DB/migrations -> codec ->
-  BuildController -> BuildRouter -> real listener -> cancellation/bounded exit. With nil optional polling and no trusted persisted Snapshot, assert the
-  Dashboard route is honestly `503 UNAVAILABLE`; trusted Snapshot behavior is covered by the #1156 composition evidence.
+- The original command-level smoke with temporary DB and high ports proved config -> key -> DB/migrations -> codec ->
+  BuildController -> BuildRouter -> real listener -> cancellation/bounded exit. Its then-nil optional polling and absent
+  trusted Snapshot yielded `503 UNAVAILABLE`; trusted Snapshot behavior is covered by the #1156 composition evidence.
+- [#1456 production composition](c00-f04-production-node-polling.md) now proves formal `runController` uses the same
+  migrated DB/Node/SSH resources for real Agent/CLI polling and F11 booking, including the default 30-second repeat,
+  independent Dashboard readiness, HTTP/SPA, synchronous List failure, and cancellation before owned SSH close.
 
 No full matrix, coverage target, security suite, retry test, sing-box test, or low-probability fallback is part of this
 contract.

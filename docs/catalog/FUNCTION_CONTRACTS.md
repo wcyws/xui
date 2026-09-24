@@ -61,14 +61,14 @@
 |---|---|
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 显式依赖注入并注册模块。 |
-| Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选 |
-| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftReader、DraftPatcher、DraftCompiler 与 DraftValidator |
+| Responsibility | 显式依赖注入并注册模块；保留同一 Node repository 与共享 SSH manager 供正式命令构造生产调度。 |
+| Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler |
+| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftReader、DraftPatcher、DraftCompiler 与 DraftValidator，并保留同 DB Node repository 与共享 SSH manager |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | — |
-| State / side effect | 复用现有 DB/transactor、Draft/Client repositories 构造 drafts.GetService（注入 clients.NewNodeClientListReader）、PatchService、PreviewService 与 ValidationService 并注入 Services；不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
+| State / side effect | 复用现有 DB/transactor、Draft/Client repositories 构造 drafts.GetService（注入 clients.NewNodeClientListReader）、PatchService、PreviewService 与 ValidationService 并注入 Services；保留现 Node repository 与 owned SSH manager。正式 runController 在 BuildController 后用同一已迁移 DB 的现 F11 repository 构造并注入生产 C22-F01/F02；BuildController 不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 真实 BuildController→BuildRouter→HTTP GET 初始化/读取 SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。见PM00 draft-get-composition、draft-patch-composition、draft-compile-composition。 |
+| Minimal verification | 真实 BuildController→BuildRouter→HTTP GET 初始化/读取 SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。#1456 PM 在 fixed `96940303` 另验正式 runController→同库 Node/SSH/Agent/CLI→F11→F05/F07、默认第二轮与 HTTP/SPA/readiness，命令2项、app6项及既有2项 PASS、0 SKIP；见 PM00 production-node-polling task。 |
 
 
 ## C00-F05 — `StartController(ctx, controller)`
@@ -82,9 +82,9 @@
 | Output | error（阻塞至 context cancellation 或 listener hard failure） |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C02-F01;C22-F01;C06-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 沿原 childCtx 启动可选 NodePollingScheduler 并服务 HTTP/HTTPS；首次同步 List 失败记录 APP_COMPONENT_UNAVAILABLE 原 cause，listener 继续。正式命令已注入同库/共享SSH的真实 scheduler；StartController 不另建 pool/配置/队列/重试或 stop handle。退出先取消 childCtx 再关闭自身 SSH manager，caller DB 仍由命令在返回后关闭。 |
 | Result / debug | APP_START；polling 缺失或初始化失败仅记录 APP_COMPONENT_UNAVAILABLE 且不阻断 listener；listener hard failure 取消 sibling 并保留 cause |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | #1456 PM fixed `96940303` 真实 runController 两 Node 默认 30 秒轮次与同步 List 失败仍可服务 HTTP/SPA；现 StartController 六项定向 PASS 核 nil/typed-nil、失败保 cause、listener 失败取消和 owned SSH 关闭；不重跑上游全矩阵。 |
 
 
 ## C00-F06 — `Controller context cancellation and bounded shutdown`
@@ -98,9 +98,9 @@
 | Output | error（等待 HTTP/HTTPS coordinator bounded exit；DB 由 command 在返回后关闭） |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | caller ctx 取消驱动同一 childCtx 停止 HTTP/HTTPS 与现 C22-F01；先取消 childCtx，后关闭 BuildController 自有 SSH manager；命令返回后关闭 caller-owned DB。保留现 bounded server shutdown，不新增 scheduler stop handle 或第二生命周期。 |
 | Result / debug | APP_SHUTDOWN；不关闭 caller-owned DB/codec/SPA/reader/scheduler/certificate |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | #1456 PM fixed `96940303` 正式命令取消后再过完整 31 秒无新 SSH exec；既有 StartController 定向核 listener 硬失败取消、原 cause 与 owned SSH 关闭；不重跑上游全矩阵。 |
 
 
 ## C00-F07 — `GetBuildInfo()`
@@ -5294,12 +5294,12 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 每 30 秒重读已持久 Node 全集并串行调用现 PollNode，形成已持久贡献定时拉取子片；不计完整 F01 三点。 |
+| Responsibility | 每 30 秒重读已持久 Node 全集并串行调用现 PollNode，形成已持久贡献定时拉取子片；#1456 已由正式命令生产消费本子片，不计完整 F01 三点。 |
 | Input | caller-owned context、`nodes.NodeLister`（实际 C01-F10 全部持久 Node）与现 `*NodeSnapshotPoller`；调用方持有已迁移同一 Controller DB、SSH、F11 资源生命周期。 |
 | Output | `error`：ctx/依赖或同步首次 List 失败保 cause 且不启动；nil 仅表示后台任务已开始，不表示首轮完成、online、fresh、ready 或 applied。 |
 | Caller / actor | C00-F05;C27-F02 |
 | Calls | C01-F10;C22-F02 |
-| State / side effect | #1447 可调用调度：同步首次 C01-F10 全量 List 失败保 cause 且不启动；成功后首轮立即异步，后续每 30 秒重读全集/顺序 PollNode 不重叠，运行失败保原 cause 诊断并继续其他 Node，原 ctx 取消停止。持久副作用只沿 F02/F03/F04 进入既有同库 F11 水位/历史/当前 B，旧/重复不重计；不按 90 秒 readiness 或资格过滤，不写三字段 ready/applied。PM00 生产 main 仍注入 nil，Agent 周期及完整 F01/F02/F04 仍缺。 |
+| State / side effect | #1447 可调用调度：同步首次 C01-F10 全量 List 失败保 cause 且不启动；成功后首轮立即异步，后续每 30 秒重读全集/顺序 PollNode 不重叠，运行失败保原 cause 诊断并继续其他 Node，原 ctx 取消停止。持久副作用只沿 F02/F03/F04 进入既有同库 F11 水位/历史/当前 B，旧/重复不重计；不按 90 秒 readiness 或资格过滤，不写三字段 ready/applied。#1456 正式 main 已在 BuildController 后以同 DB、现 Node repository 与共享 SSH manager 注入生产 scheduler；Agent 周期及完整 F01/F02/F04 仍缺。 |
 | Result / debug | 固定 30 秒；运行失败用 slog `NODE_POLL_SCHEDULE`，`phase=list` 或 `phase=poll`，poll 含 `node_id`，`cause` 保原 error；List 失败本轮不 poll、下轮重读；单节点失败继续，取消停止。 |
 | Minimal verification | #1447 PM fixed `f6dbf159` 定向 4 顶层 PASS、0 SKIP：真实双持久 Node/同 Controller DB、隔离 Agent/CLI/SSH、实际 30 秒周期、F11 后 F05/F07 正 B 与水位、重复 0 新增/取消；真实 NodeRepo 首次 List cause、运行 List 失败/恢复及动态全集。实现限 `schedule_node_polling.go` 和两项定向测试，不重跑 #1441 全矩阵。 |
 
@@ -5310,12 +5310,12 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 单节点主动 SSH 执行一次 `xnode snapshot --json`，把成功五段观察交既有 F03/F04，并由 F04 接入 F11 的成功 traffic 入账子片；events 与 PM00 生产注入仍属后继；#1447 可调用默认 30 秒调度已消费本 poller。 |
+| Responsibility | 单节点主动 SSH 执行一次 `xnode snapshot --json`，把成功五段观察交既有 F03/F04，并由 F04 接入 F11 的成功 traffic 入账子片；#1447 可调用默认 30 秒调度与 #1456 正式命令已消费本 poller，events 仍属后继。 |
 | Input | `ctx`、持久目标 `nodeID`、注入的 `NodeSnapshotRunner`（实际 `*sshtransport.ConnectionManager.Run`）及 `*NodeSnapshotStore`；固定命令、nil stdin，不生成 Controller request ID。 |
 | Output | 成功返回原完整 `NodeObservation`；transport、ExitCode、F03 或 F04/F11 失败返回零观察及保留原 cause 的 error。不是三字段 readiness `NodeSnapshot`。 |
 | Caller / actor | C22-F01;C26-F08 |
 | Calls | C05-F04;C22-F03;C22-F04;C05-F05 |
-| State / side effect | #1439 已交单次 `Run(ctx,nodeID,"xnode snapshot --json",nil)` → 原 stdout 一次 F03 → 原观察/目标/ctx 一次 F04；唯一持久副作用为既有 F11 同事务的 client B 水位/历史/当前周期。F04 核成功 traffic 与真实目标 NodeID；旧、解绑、disabled、无 policy 的累计仍入账，重复/旧报不重计。完整 events.list/ack、PM00 生产注入、latest/history/applied/readiness 和 Agent 其他命令仍缺，本子片不计整项 3 点。 #1447 C22-F01 可调用默认 30 秒调度已消费现 PollNode；PM00 生产 main 仍注入 nil scheduler。 |
+| State / side effect | #1439 已交单次 `Run(ctx,nodeID,"xnode snapshot --json",nil)` → 原 stdout 一次 F03 → 原观察/目标/ctx 一次 F04；唯一持久副作用为既有 F11 同事务的 client B 水位/历史/当前周期。F04 核成功 traffic 与真实目标 NodeID；旧、解绑、disabled、无 policy 的累计仍入账，重复/旧报不重计。完整 events.list/ack、latest/history/applied/readiness 和 Agent 其他命令仍缺，本子片不计整项 3 点。#1447 C22-F01 可调用默认 30 秒调度已消费现 PollNode；#1456 正式 main 已以同库/共享SSH生产注入该调度。 |
 | Result / debug | 先 transport/ExitCode，再 F03/F04；失败不从 stdout 补成功、不入账。CLI 自核本次 request_id，原 Raw/RequestID、五段 DTO/int64/duration/逐行时间与独立 Error/Unavailable 保留；其他段失败不阻断成功 traffic。后继主动事件拉取/保存/ack、离线和 provider 状态语义保持原目标，不由本片宣称完成。 |
 | Minimal verification | #1439/#1441 定向证明真实 Agent/CLI 经持久 Node、加密凭据、host key、SSH Run 到同一 Controller DB F11/F05/F07；含大整数、旧解绑、重复、远端失败、独立源错误与事务回滚。实现限 `poll_node_snapshot.go` 和两项定向测试；不把既有上游矩阵设为本片 Gate。 |
 

@@ -103,16 +103,18 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。当前唯一活动任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、五条产品允许路径与命令级验收在 `2abb96aa6cdddb99c3a82a16b604c78b593c7120` 冻结。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮唯一任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同和交付证据见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、五条产品允许路径与命令级验收在 `2abb96aa6cdddb99c3a82a16b604c78b593c7120` 冻结。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。
 
-唯一实际执行Worker为 `WORKER-PM00-1456-R2` / thread `01a0d373-95e6-7331-9de7-368c2750ca03`，非空turn `01a0d373-9753-7990-804c-afde8c7f04b8`；已核 `gpt-6-sol/high`、`danger-full-access/never`、`capi`自有环境、App Server原生列表与干净detached `/work/xui/.worktrees/worker-pm00-c00-f04-1456` 启动HEAD `2abb96aa6cdddb99c3a82a16b604c78b593c7120`。Worker已fetch/read并实际集成PM00 README `f795196b5bc6d7d979eb474990dd56c8125321eb`，消息箱指令 `pm00-1456-readme-f795196b` handled且PM复核detached HEAD。唯一产品 [Draft PR #1459](https://github.com/wcyws/xui/pull/1459) 已建立，当前仅含冻结文档；实际代码与fixed验收待本轮完成后更新。
+唯一实际执行Worker为 `WORKER-PM00-1456-R2` / thread `01a0d373-95e6-7331-9de7-368c2750ca03`，非空turn `01a0d373-9753-7990-804c-afde8c7f04b8`；已核 `gpt-6-sol/high`、`danger-full-access/never`、`capi`自有环境、App Server原生列表与干净detached `/work/xui/.worktrees/worker-pm00-c00-f04-1456` 启动HEAD `2abb96aa6cdddb99c3a82a16b604c78b593c7120`。Worker已fetch/read并实际集成PM00 README `f795196b5bc6d7d979eb474990dd56c8125321eb` 与 `8b8917673bcdf73e932cb955d905d7ace32b87a0`，两条消息箱指令均handled。Worker仅五条授权产品路径及本task交付 fixed `969403033656584886579bbde246f473313b6baa`；原turn自然completed/error=null，PM按交付66独立验收并accepted。唯一产品 [PR #1459](https://github.com/wcyws/xui/pull/1459) 集成该固定产品与本轮领域文档。
+
+PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `StartController` 定向测试：命令2项、app6项PASS，0 SKIP；既有可信persisted readiness及`BuildController`再各1项PASS，0 SKIP。命令级两持久Node/加密凭据/host key经隔离Agent与真实CLI/SSH进入同库F11，F05/F07读回正B；第二个默认30秒轮次以后继Node真实SSH exec证明前一Node F04/F11已返回，再核前一Node的B、两向水位及`ReceivedAt`不变，取消后完整下一周期无新exec。HTTP/SPA可服务，同步首次List失败保cause且不阻断；贡献入账不伪造三字段readiness。仅交正式Controller已持久贡献轮询，Agent周期/maps、VPS自动部署、完整F01/F02/F04/latest/history/applied/readiness、资格/限制均未随本片完成。
 
 首个空会话的原 `rpc thread/start` 明确返回thread `01a0d371-364a-7322-882b-28aef03b70d2` / `gpt-6-sol/high` / never/full；原 `rpc turn/start` **直接**向此ID提交1条3064字的非空input和显式同配置，却同步返回 code `-32600`、message `thread not found: 01a0d371-364a-7322-882b-28aef03b70d2`，不是结果不明或`send`失败。定向`thread/read`为`notLoaded`、`turns=[]`，原rollout文件不存在，原`thread/turns/list`报`invalid paginated history lineage: missing source rollout`，`thread/resume`与`thread/archive`均报`no rollout found for thread id`；原工作树未有第二个执行者。确认无原turn后才在同一干净detached树用同任务启动R2，立即取得非空turn并核列表。原消息箱行保留为未materialize异常元数据，工具无法归档无rollout的原ID；不重发原请求、不创建第三会话或把原行计为活动Worker。
 
 前项 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323) 已由唯一 [PR #1324](https://github.com/wcyws/xui/pull/1324) 交付，增强 C00-F04/C02-F01 而不增加 Function 计数。产品固定 `b9e211b51a2d7f25d80388f821d0fb6cde0fe1e5`，Worker final `3868bb3cb726089bf4a8c09887fa993619f0597b` 仅多任务文档，产品树一致。21 项 focused app/router 测试通过，见 [验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458) 与 [task](workers/draft-validate-composition.md)。旧文档复查有效证据留在 [复查记录](DOCUMENT_REVIEW_1310.md)。
 
-- **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。`web/build-production.sh` 已完成构建产物清理、复制、index检查与Go build；[启动合同](workers/controller-runnable-config-startup-contract-640.md)保留配置/资源边界。Controller只清理自身创建的SSH连接池，DB及注入资源由caller持有。
-- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts，当前至2008/create_node_drafts；节点2002已接入。
+- **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。正式命令现以同一已迁移DB、`BuildController`的Node repository及共享SSH manager组装C22-F01/F02/F03/F04→F11已持久贡献轮询；现`StartController`以原child context启动，先取消再关闭自身SSH manager，DB及注入资源由caller持有。`web/build-production.sh`已验证真实SPA构建；配置/资源边界见[启动合同](workers/controller-runnable-config-startup-contract-640.md)。
+- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts/traffic，当前至2012/create_client_contribution_ledger；2008/create_node_drafts和节点2002的已交历史证据保持有效。
 - **Task**：Repository Create/Get/UpdateStatus/List，CreateTask、registry、RunTask、Get/List与failed-task RetryTask均已有实现。RunTask调用真实Get/UpdateStatus，domain为queued/running/success/failed；handler失败时尝试持久化failed但返回原error，不能承诺failed写入一定成功。Retry保留旧Task，以原kind/nullable node ID/opaque payload建立新queued Task，不自动运行。
 - **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
 - **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性；#1456只接生产贡献拉取，不由此生成三字段readiness。
@@ -121,7 +123,7 @@
 ## 尚未闭合的主链
 
 - Task registry/runner底座不等于生产调度：`BuildController`/命令尚未装配Task创建、注册及执行，Retry尚未注册HTTP。SetPhase、Task日志/events/artifact、取消与相应持久化/HTTP仍为有效规划，不能因未实现删除。
-- Dashboard持久读侧已接通；当前命令仍注入nil polling scheduler，#1456正在闭合其生产调用。持续采集与可信三字段快照写入仍由对应provider闭合，轮询贡献成功不推导ready。
+- Dashboard持久读侧已接通；正式命令现接入#1456已持久贡献轮询，仍独立读取可信三字段快照。持续采集与可信三字段快照写入、完整observation latest/history/applied仍由对应provider后继闭合，贡献入账不推导ready。
 - 已有Draft GET/PATCH/validate/compile不重复派遣；其余编辑/差异入口、UI/Profile来源，以及固定revision/Bundle→Apply→真实运行/限制结果→中心已应用确认仍由跨PM主链完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
