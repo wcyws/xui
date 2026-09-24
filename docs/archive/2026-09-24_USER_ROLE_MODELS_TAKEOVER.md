@@ -97,3 +97,22 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 - [公开报告#32524](https://github.com/openai/codex/issues/32524)在0.144.1时代已有同样报错，报告远端服务健康但Desktop错误主机路由/任务映射；是排查线索，未证明本环境同因。[#47495](https://github.com/openai/codex/issues/47495)的0.156.1未启动daemon案例不符合本机running证据，不照搬其启动操作。
 
 当前结论：不能归因为0.156.1取消旧启动方式，也未排除特定Desktop/CLI版本组合问题。缺Desktop About版本和失败时的Desktop连接日志，下一步核hostId/连接客户端是否与`remote-ssh-codex-managed:capi`一致，以及SSH proxy断开记录。已向用户索取Desktop版本；未降级、重启服务、改Git配置或再次创建任务。#1403/#1404仍保持未完成。
+
+
+## 桌面更新后的授权重试
+
+用户原文：
+
+```text
+你再试一次, 我更新了桌面客户端到最新版
+```
+
+先核原生列表和本机state，前两请求仍无Reviewer；fresh项目仍为`4326c184-3c25-4e6b-a3d7-6d168f2d6143`、remote capi、Git仓库。按本次授权以原#1403 Reviewer范围、Sol/max、worktree重试一次。`codex_app__create_thread`立即返回：
+
+```text
+This app tool is no longer available through dynamic tools. Use the codex_app MCP server. If that server is unavailable on this host, task delegation is unavailable.
+```
+
+本次没有返回clientThreadId或taskId，没有进入工作树创建。当前会话ALL_TOOLS只有旧`codex_app__`任务接口，没有`codex_app` MCP任务创建工具；`codex mcp list --json`仅列context7、github、memory、parallel-search、sequential-thinking、serena，未列codex_app。配置列表不代表桌面动态注入的全部能力，但结合当前实际工具注册与明确返回，可确认本会话没有可调用的新创建入口。再次只读查询state没有新task。
+
+因此这次已确认任务创建入口迁移，不能继续按旧dynamic工具重试；也不能据此断言前两次`app-server is not available`就是同一原因。需要桌面为此远端会话提供codex_app MCP工具；当前没有已验证的配置地址或重载接口，不编造配置、不换后台协议绕过本次入口限制。#1403/#1404保持未完成。
