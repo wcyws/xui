@@ -18,16 +18,27 @@ Owner PM00；主 Function C00-F04，直接消费 C00-F05/C00-F06 与已合并 C2
 
 基线：本次启动文档PR #1455 merge后的main；创建PM前记录精确SHA。唯一产品分支codex/pm00-c00-f04-production-polling，PM树/work/xui/.worktrees/pm00-production-polling；Worker由PM分配detached树，不另建实现分支/PR。
 
-允许产品路径：cmd/xpanel-controller/main.go、cmd/xpanel-controller/main_test.go、cmd/xpanel-controller/production_polling_integration_test.go（确需）、internal/controller/app/controller.go、internal/controller/app/controller_test.go、internal/controller/app/start_controller.go、internal/controller/app/start_controller_test.go、internal/controller/app/production_polling.go与production_polling_test.go（确需）。仅生产组装及现有取消/关闭顺序的必要变化。PM在派Worker前收窄精确文件集；不修改telemetry、sshtransport、nodes/traffic provider、Agent、router、go.mod、migrations或其他业务。
+唯一Worker精确产品允许路径：`cmd/xpanel-controller/main.go`、`cmd/xpanel-controller/production_polling_integration_test.go`、`internal/controller/app/controller.go`、`internal/controller/app/production_polling.go`、`internal/controller/app/start_controller.go`。另只可改本任务文件记录自己的实现与验证。现有 `main_test.go`、`controller_test.go`、`start_controller_test.go` 只读并定向运行；无须改上游provider/helper。仅生产组装及取消先于owned SSH关闭的必要变化；不修改telemetry、sshtransport、nodes/traffic provider、Agent、router、go.mod、migrations或其他业务。若证据表明确需扩大精确路径，先报PM收窄裁定，不能自行扩张。
 
 PM独占文档：docs/pm/PM00/README.md、新workers/c00-f04-production-node-polling.md及原controller-runnable-config-startup-contract-640.md的当前生产注入/资源语义；旧证据保留、旧暂停清理。授权同步docs/pm/PM09/README.md中生产nil/PM00接入状态的准确消费说明，保留全部provider语义与独立未完成边界；不改其历史任务证据。授权catalog CSV仅C00-F04 input/output/responsibility/state_contract/test、C00-F05/F06 state_contract/test、C22-F01/F02 responsibility/state_contract中的生产消费事实；MD仅对应五节同义字段。全部534 IDs/owner/points/calls/callers、edges/API保持；无跨层新直边。Worker仅本任务文件，README/tracking/catalog由PM。
 
 最小完成证据：PM exact head独立验证正式command runController（真实生产build入口，而非测试手工另装scheduler）→同库迁移Node/加密凭据/hostkey→同一SSH manager→实际隔离Agent/CLI→F01/F02/F03/F04/F11→F05/F07正B与水位；至少真实默认周期再执行且重复不重计。证明HTTP/SPA可服务，缺/失败poll不阻断HTTP、SummaryReader不伪造ready；退出取消及owned SSH关闭、caller DB边界以现有定向测试与必要集成证据覆盖。真实SSH server执行CLI，不手造snapshot JSON；可以复用现存测试准备方式但不改上游provider/helper。宿主canonical config不动，不将显式准备环境称为VPS自动部署或实时Core采集。定向检查足够，不重跑上游全矩阵或全仓。
 
-Reference起点：reference_projects/remnawave__backend@b22970cc88481a7e278b5767721672a18f8b2ada的src/scheduler/scheduler.module.ts、enqueue/record-nodes-usage/record-nodes-usage.task.ts，以及Go context/现有SSH lifecycle官方源码；采用明确模块装配、原context和周期职责分离，不采用queue/Redis/online过滤/倍率。PM/Worker各按current实际读取、记录精确文件与采用/拒绝。
+Reference起点：`/work/xui/reference_projects/remnawave__backend@b22970cc88481a7e278b5767721672a18f8b2ada` 的 `src/scheduler/scheduler.module.ts`、`src/scheduler/enqueue/record-nodes-usage/record-nodes-usage.task.ts`，本机 `/usr/local/go/src/context/context.go`，及现有 `internal/controller/sshtransport/{manager,run}.go` 生命周期源码；采用明确模块装配、原context和周期职责分离，不采用queue/Redis/online过滤/倍率。PM已逐文件实读，Worker实现前须自行实读并记录采用/拒绝。
 
 不做：Agent周期/maps、完整F01/F02/F04/events/offline/latest/history/applied/readiness、资格F12/限制执行、Bootstrap/发布、HTTP新增API/UI。无新增未完成债；既有未完成子链照实保留。PM独占Worker验收/产品合并/生命周期；向#805/#715/#38公开短交接，Supervisor只核PM最终包。Zcode none：composition/polling/lifecycle不可投；自然点fresh核四队列与相关Reserve触发条件。
 
 ## Worker冻结与证据
 
-PM在启动唯一Worker前，将上方允许集收窄为实际文件，冻结最小constructor/输入输出与assigned detached树；记录实际thread/非空turn/config/cwd/list、Reference、fixed-head验证与最终边界。此处不以预建task代表Worker已启动。
+PM在派遣前已核真实 `BuildController`、`runController`、`StartController`、`ConnectionManager.Run/Close`、C01-F10与C22-F01/F02/F04/F11源码及上述Reference。冻结最小接法如下；这是C00-F04与现C00-F05/F06不可拆的生产组装，不能把测试自行装配scheduler当作正式command已接通：
+
+```go
+func NewProductionNodePollingScheduler(controller *Controller, db *sql.DB) NodePollingScheduler
+```
+
+- `BuildController`仅把其**现有**`nodeRepository`和`connectionManager`保留在返回的Controller；不开始poll、不开/迁/关DB，不新建SSH pool。该constructor在BuildController成功后用这两个对象及同一已迁移caller-owned `db` 构造`storetraffic.NewContributionRepository(db)`→`telemetry.NewNodeSnapshotStore`→`NewNodeSnapshotPoller`→`NewNodePollingScheduler`，只返回真实scheduler，不启动它、不持有另一个资源生命周期。`runController`保留已有secret/SPA/DB/migration/server/独立persisted SummaryReader顺序，在BuildController后**显式赋值**`controller.NodePollingScheduler`为此constructor的结果，然后只经现`StartController(ctx, controller)`启动。既有`Dependencies.NodePollingScheduler`显式注入及nil/typed-nil行为保留。
+- `StartController`沿现有唯一childCtx启动scheduler与HTTP，保同步List错误的`APP_COMPONENT_UNAVAILABLE/component=node_polling`诊断并继续listener；关闭顺序须先取消childCtx，再关其创建的SSH manager。命令仍在StartController返回后关自己的DB；不加stop handle、等待框架或新配置。生产constructor无外部可变输入，不加低概率nil兜底。
+- 新命令级集成测试必须实际调用`runController`，在同一临时ControllerDB完成真实2012迁移、持久Node、加密Credential与自动记录/验证hostkey，使用真实生产constructor及BuildController的同一SSH manager，以隔离`xnode-agent`与`xnode snapshot --json`经认证SSH执行，观测现F11后由F05/F07读回正B及节点水位。等至少一次**实际默认30秒**第二轮真实CLI完成后再读账本，确认重复累计未增加B、水位/ReceivedAt不刷新；取消原runController context后等完整下一周期无新exec。SSH test server执行实际CLI，不手造snapshot JSON；可参考现`poll_node_snapshot_integration_test.go`与`schedule_node_polling_integration_test.go`准备方式，但这些上游文件只读。
+- 同一证据核真实production SPA/HTTP可服务、F11成功仍不伪造三字段Dashboard ready；真实C01-F10同步List失败时`APP_COMPONENT_UNAVAILABLE`保cause且HTTP/SPA继续；现有定向app/command测试核显式nil/typed-nil注入、listener硬失败、cancel/owned SSH与caller DB边界。用真实`web/build-production.sh`生成ignored SPA staging并确认本次定向集成0 SKIP，随后清理生成产物；不把没跑的skip或手动另装scheduler称作命令证据。只跑改动边定向验证、gofmt/diff-check，不重跑上游全矩阵。
+
+Worker由PM分配项目内干净detached树 `/work/xui/.worktrees/worker-pm00-c00-f04-1456`，从包含本冻结与最新main `9f43b1217ff22a04e7d8d781236d01a828782e7b`的提交启动；实际HEAD、thread/非空turn/config/list和后续文档版本在启动后补记。Worker只向`PM00-1456`报告fixed commit、精确路径、定向PASS/SKIP、Reference与剩余边界；PM独立exact-head验收、合并、#17与跨owner交接、生命周期收口。此处不以预建task代表Worker已启动。
