@@ -126,9 +126,11 @@
 
 ## 当前状态
 
-领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。本片 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390) / [PR #1391](https://github.com/wcyws/xui/pull/1391)，协调 #1387；包含 N02-F08 唯一必要的 data 版本补充，只新增 C22-F03 的2点。完整 response raw→同源五段 typed NodeObservation 已通过 [PM独立验收](https://github.com/wcyws/xui/pull/1391#issuecomment-5751158115)：3 parser + 4 handler顶层PASS、0 SKIP，0.450s/0.657s。Worker fixed `db00b718`，PM fixed `e31f08e8`，两处产品树一致；合并/精确回收终态见 #805/#1391。
+领域 tracking：[Issue #805](https://github.com/wcyws/xui/issues/805)。当前正式独立 PM `PM09-1427` / thread `01a0d299-3eb9-7d82-8b2d-c887ef598034`，唯一任务 [C22-F04 成功 traffic 段入账子片](workers/c22-f04-store-traffic-observation.md) / [#1427](https://github.com/wcyws/xui/issues/1427)；产品分支 `codex/pm09-c22-f04-store-traffic-1427` 已集成 Supervisor 纯 STATUS 的 main `dbe4e65447c1ac6128b21ba425301e91ae767134`。PM 已按完整合同、真实 F03/F11/F05/F07 和 pinned Xboard 源码冻结 Worker 的两产品文件与 task；尚未派遣/实现/验收，不能写成完整 F04 或生产 polling。
 
-PM `01a0bfa4-3987-7552-af4e-bf296656aa75`，assigned ef3f，actual gpt-6-astra/medium；唯一正式 Worker `01a0bfa6-7aca-7e91-94b4-61074a91e5c2`，assigned 12f3，actual gpt-5.6-luna/max。两者danger-full-access/never、capi自有环境/gh/sudo已核；Worker自然completed/error=null并归档回核，无活动Worker或待返修。PM不自派下一Function。完整README/task/catalog收口进入同一产品PR，原手动停止只属于旧轮。
+前次 [C22-F03 版本化纯解析](workers/c22-f03-parse-node-snapshot.md) / [#1390](https://github.com/wcyws/xui/issues/1390) / [PR #1391](https://github.com/wcyws/xui/pull/1391) 已结束，包含 N02-F08 唯一必要的 data 版本补充，只新增 C22-F03 的2点。完整 response raw→同源五段 typed NodeObservation 已通过 [PM独立验收](https://github.com/wcyws/xui/pull/1391#issuecomment-5751158115)：3 parser + 4 handler顶层PASS、0 SKIP，0.450s/0.657s。Worker fixed `db00b718`，PM fixed `e31f08e8`，两处产品树一致；合并/精确回收终态见 #805/#1391。
+
+前次 C22-F03 的 PM `01a0bfa4-3987-7552-af4e-bf296656aa75`、Worker `01a0bfa6-7aca-7e91-94b4-61074a91e5c2` 均已自然结束；其历史模型、路径、验收与归档证据见[任务记录](workers/c22-f03-parse-node-snapshot.md)和 #805，不作为当前派遣状态。原手动停止只属于旧轮。
 
 PM01 snapshot CLI已由 [#1389](https://github.com/wcyws/xui/pull/1389)交付，main `a789d0c9`已对齐。其公共envelope检查与原字节写出不解码或过滤data，因此可承载本片实际版本字段；未重复其验收。
 
