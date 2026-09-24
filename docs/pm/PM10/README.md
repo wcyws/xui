@@ -137,7 +137,7 @@
 
 ## 当前能力与剩余目标
 
-当前唯一产品任务为 [C09-F07 #1419](workers/c09-f07-client-node-view.md)，由本任 PM10 在 `codex/pm10-c09-f07-client-node-view-1419` 集成。固定 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103) 已确认 F19 和 F05 repository 在 main 可用；Worker 仅在冻结合同与跨 owner 文档发布后启动。本任务只交可调用只读服务，完整 F05/F12、节点持久执行回报、HTTP/UI 仍后继。
+当前唯一产品任务为 [C09-F07 #1419](workers/c09-f07-client-node-view.md)，由本任 PM10 在 `codex/pm10-c09-f07-client-node-view-1419` 集成。固定 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103) 已确认 F19 和 F05 repository 在 main 可用；完整合同/跨 owner 文档已从 `7daf963c4967cfc2a94524c37cda6b12a01218a6` 推送。唯一正式 Worker `WORKER-PM10-1419` 为 thread `01a0d278-7e2b-70c0-97d7-e1d5c201ae0f`、非空 turn `01a0d278-ec84-74c0-a698-ce1eda40dd12`，assigned `/work/xui/.worktrees/pm10-c09-f07-worker-1419` detached/clean 于该提交；App Server 实核 gpt-6-sol/high、danger-full-access/never、独立列表可见。Worker 仅改两产品文件与 task，PM 负责固定 head 验收/唯一 PR/合并/回收。本任务只交可调用只读服务，完整 F05/F12、节点持久执行回报、HTTP/UI 仍后继。
 
 - 单次真实采集：[N05-F01](workers/n05-f01-collect-traffic-once.md) 已实现并通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1349#issuecomment-5749223957)，随 [PR #1349](https://github.com/wcyws/xui/pull/1349) 交付。完整持久 policy → 同一 Core boot 前后核对/一次非 reset Stats → canonical Client/inbound/outbound 与 node 累计；provider/read 失败零写，write 首错返回已提交 report。生产周期调用/完整已应用映射匹配仍是后继。
 - 计数链：ParseXrayStatName、ComputeDelta、三模式 ComputeNodeUsage 与持久 CounterRepo.Get 已交付。N05-F04 原样单次调用 N03-F12，按精确 scope 同条 SQLite statement 累计 directional lifetime totals、独立 cycleDelta，并替换 raw uplink/downlink 与 boot ID，返回 committed row。见[独立 cycle/原子写回](workers/n03-f12-n05-f04-independent-cycle-delta.md)。node 的 cycleDelta 采用 MAX/SUM/outbound-only 结果；`NodeUsageModeInboundOutbound` 仍为 SUM 兼容 alias。
