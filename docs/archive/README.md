@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-24 snapshot Agent入口自动接管](2026-09-24_USER_AGENT_ENTRY_TAKEOVER.md)：F04子片收口后的正式继任、交权门槛、PM01候选与保全边界。
+
 - [2026-09-24 手动接管与F07接续](2026-09-24_USER_F07_TAKEOVER.md)：新轮继续授权、前任终态/归档、Role工具集成后的真实基线及PM10精确派遣。
 
 - [2026-09-24 Role工具集成](2026-09-24_USER_ROLE_MAILBOX.md)：首版需求与纳入XUI附属产品的逐字原文；[选型依据](2026-09-24_ROLE_MAILBOX_RESEARCH.md)、[实际验证](2026-09-24_ROLE_MAILBOX_VALIDATION.md)。执行只读current，不使用初版历史路径。
