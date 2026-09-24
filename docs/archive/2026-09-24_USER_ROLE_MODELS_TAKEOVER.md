@@ -46,13 +46,9 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 
 按用户先完成优先项的顺序，之后建立独立产品接续协调[#1403](https://github.com/wcyws/xui/issues/1403)。安排限定只读Reviewer判断账本读写之后的真实跨PM依赖，创建指定Sol/max；以实际任务启动回执核model/effort，不把排队当作已运行。Reviewer无仓库写入/产品终验/Worker创建权，完整结论落#1403。后续产品及领域文档由owning PM负责。
 
-## 后继创建待核验
+## 后继创建失败与连接核验
 
-原生Reviewer创建返回 `clientThreadId=client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`，host `remote-ssh-codex-managed:capi`。多次有界等待后，原生list_threads和本机只读state均未取得真实threadId/启动turn；没有失败原因，不能判定模型/额度问题，也不能将请求记为已运行或已完成。无替代Role、重复创建或产品派遣。
-
-[公开待核验回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5806313018)记录原请求；本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)仍未完成。后续先只读查询原请求是否已materialize，取得真实task后核最新turn、Sol/max和完全访问，通知其取得本链最新current，再接收原Review结论；禁止因暂无回复新建第二任务。该等待不是上一轮手动停令，也不是产品合同blocker；本任未交接、未归档自身，共享根保留。
-
-## 用户追问工作树初始化
+原生Reviewer创建返回 `clientThreadId=client-new-thread:2f52f5ce-f1b1-42ba-a9f4-8bb34c3faa07`，host `remote-ssh-codex-managed:capi`；调用completed/success=true仅代表请求接收。fresh原生列表和本机state没有真实Reviewer task/turn，工作树无本次新增记录。[最初待核验回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5806313018)与[核查更正](https://github.com/wcyws/xui/issues/1403#issuecomment-5806353142)保留调查范围；现按用户提供的明确报错认定该创建失败，不再称正常排队。
 
 用户原文：
 
@@ -60,4 +56,15 @@ docs/archive/2026-09-21\\\_USER\\\_LEDGER\\\_CONTINUATION.md，
 请你检查一下对话, 工作树初始化失败?
 ```
 
-回读原创建调用为completed/success=true，但只包含clientThreadId，不能证明工作树或正式任务创建成功。随后fresh原生任务列表及本机state仍无该Reviewer；工作树目录也没有本次新增记录。应按“创建未成功、初始化结果待核实”处理，不继续将其称为已确认的正常排队。远端Git可访问、origin/main存在、磁盘空间充足；origin/HEAD引用缺失，但没有原始初始化日志证明其为本次原因，不作推测性修复。App任务卡片的完整错误尚待取得；原请求保留，不创建第二Role。
+随后用户提供的完整错误：
+
+```text
+[info] Starting worktree creation
+[stderr] Codex app-server is not available
+```
+
+错误发生在工作树创建流程取得app-server的阶段，Reviewer模型尚未运行。远端当前codex-cli 0.156.1，既有app-server监听本用户控制套接字，既有proxy和当前任务仍活动。对原Unix套接字按WebSocket协议执行只读握手（HTTP101）→initialize→thread/read，三步成功，返回当前Supervisor task及/work/xui、active/error=null；没有创建任务或启动第二server，也未重启现有进程。初次按stdio直接送JSON的proxy探测超时，Unix接口的HTTP健康探测为空响应；改用实际WebSocket协议后确认服务可响应，不能把前两次协议不匹配当作daemon故障。
+
+定位边界：桌面工作树创建流程报告app-server不可用，但远端服务当前可响应；尚无桌面日志能区分客户端连接绑定、主机选择或瞬时连接失效。Git仓库/origin/main可读、空间充足；origin/HEAD缺失没有本次因果证据，不修改它。当前工具没有重置桌面SSH连接或重试clientThreadId的接口，需要桌面端重新连接capi并重试原失败请求；不重新创建或改用替代Role。
+
+本链[#1403](https://github.com/wcyws/xui/issues/1403)/[Draft #1404](https://github.com/wcyws/xui/pull/1404)仍未完成。恢复后先取得原请求对应真实task，核最新turn、Sol/max与完全访问，取得本链最新current，再接收原Review结论。该工具故障不是用户停令、产品合同或模型额度blocker。模型优先项#1402保持完成；Supervisor未交接或归档自身，共享根与指定保全资源保持。
