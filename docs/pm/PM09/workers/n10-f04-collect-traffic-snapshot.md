@@ -24,7 +24,7 @@ Worker 在 App 实际 assigned cwd detached 开发/提交；先 fetch 并 checko
 
 从 assigned cwd `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/user/USER_DIALOGUE.md`索引 → `docs/archive/README.md`索引 → 本task route/current → fresh Role/Git/GitHub/catalog/provider；再读DELIVERY/GITHUB相关职责。旧#1303禁开发已失效，不恢复旧Role。阶段性整理本task current/必要技术证据；索引/迁移超本文件时精确交PM，不擅改PM README/global。只保留有效合同与证据，不追加失效执行状态。
 
-正式Worker默认gpt-5.6-luna/max、danger-full-access/never，当前Linux用户自有HOME/CODEX_HOME/gh/sudo；创建后PM核验实际模型/权限/cwd。只有PM确认Luna不可用才原任务切Terra/max；排队/idle/timeout不算失败、不重复创建。Worker不读取/管理/等待Zcode。c002目录/锁、六refs/pm17-preserve、旧branches和/tmp/xui-pm17-f21-preservation/old-stack.bundle严格保全，不prune/merge/rebase/delete旧stack。
+正式Worker模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never，当前Linux用户自有HOME/CODEX_HOME/gh/sudo；创建后PM核验实际模型/权限/cwd。继续原任务时由PM核当前配置；排队/idle/timeout不算失败、不重复创建。Worker不读取/管理/等待Zcode。c002目录/锁、六refs/pm17-preserve、旧branches和/tmp/xui-pm17-f21-preservation/old-stack.bundle严格保全，不prune/merge/rebase/delete旧stack。
 
 按需历史：[Reviewer冻结](https://github.com/wcyws/xui/issues/1352#issuecomment-5749433315)、[PM09精确交接](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)、[F07最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5749514096)、[F07 task](../../PM10/workers/n05-f07-snapshot-traffic.md)、[同类N10-F03](n10-f03-collect-slot-snapshot.md)。实际源码 `metrics/slot_snapshot.go`、`traffic/snapshot.go`、共享DTO、`state/counters/{repository,list}.go`、`state/core/meta.go`及production Node migrations。
 

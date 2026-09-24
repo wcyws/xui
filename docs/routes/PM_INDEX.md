@@ -73,6 +73,7 @@ PM 在 `docs/pm/<PM>/workers/` 下写一个简短任务文件即可：
 
 ```text
 任务：<Function ID 或最小任务名>
+模型与Reasoning：按 DELIVERY 当前矩阵填写，并核对实际任务/turn配置：
 目标：
 包含的 Function IDs：
 输入/输出与调用接口：

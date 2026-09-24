@@ -1,18 +1,14 @@
 # XUI 当前状态
 
-最近核对：2026-09-22。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-24。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前接管
 
-2026-09-22 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 已完成本轮接管及PM10账本读侧交付。实际 `/work/xui`、Astra/medium、完全访问、自有环境与fetch均已核；前任自然归档，共享根保留。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)/[#1398](https://github.com/wcyws/xui/pull/1398)，[完整委派、用户手动收尾原文及证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
+2026-09-24 本任 `01a0d130-2963-7610-a746-499389b1ba29` 已从实际 `/work/xui` 完成唯一启动链与[前轮完整交接记录](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)读取，fresh核对[#1397最终包](https://github.com/wcyws/xui/issues/1397#issuecomment-5770412404)。实际Astra/high、完全访问/never、自有环境和fetch均已核；接管基线main/origin/main为0f67f4f1且干净。
 
-目录整理沿前任[#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475)完成，本任未重复搬迁。镜像与固定工具留项目内；其他项目及指定c002/锁/六refs/旧stack/bundle保持。
+前任最新turn自然completed/error=null、无待返回工作，已处于归档状态；原Reviewer/PM也已归档，无活动下级，不重复恢复或归档。共享`/work/xui`永不回收；c002/锁、六refs、旧stack/bundle继续保全。目录整理和账本读写子片均已合并，不重做。
 
-PM10 [#1400](https://github.com/wcyws/xui/pull/1400)已合并，#1399关闭：读取中心历史/B周期及各节点已入账水位，缺usage与零水位如实区分。[独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)2 PASS/0 SKIP/0.161s，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)完整。只交repository子片，不计完整F05/3点；F12资格/绑定provider/节点持久限制执行回报、生产Agent与SSH/polling/store、PM07 applied仍独立。
-
-额度中断后沿原PM/Worker恢复，一次最小返修修正读写标识不一致，无替代Role。原Worker由PM自然归档并回收8044/产品分支；PM latest自然completed/error=null后由Supervisor原生归档回核、clean cd2a定向回收。Reviewer自然归档及1196回收已完成，无活动下级、待返回或返修。
-
-文档即时取得闭环：owner c9bea277→PM7349c810→Worker5c287a6e六blob一致，PM与Supervisor各自核验；最终领域文档亦在merge前取得。后续全局终态仅本任整理，相关Role已结束。用户明确本轮结束后手动交接，现不再调度、不自动创建继任，保留本任务可见，提供完整提示由用户开启下一轮。
+模型规则优先交付[#1401](https://github.com/wcyws/xui/issues/1401)：统一Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余Codex辅助角色Sol/max；HIGN更正为high，模型与reasoning分别配置。唯一矩阵在[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮完整原文与核验范围](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)留证。规则改动与引用核验已完成，合并后按fresh跨域依赖选择账本之后的最小后继；前轮手动收尾不构成本轮停令。
 
 
 ## 当前产品推进
@@ -121,6 +117,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。2026-09-22本轮fresh四公开标签Issue/PR均空，PM10具体none已由Supervisor核：本片为主线必需traffic provider；#287无新accepted manifest、#288无新增Dashboard/Nodes/Task独立corpus需求、#289无PM16 brief、#292无formatter/version触发。公开回执见[#1397](https://github.com/wcyws/xui/issues/1397)与[PM10最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)，历史无标签stack不算新返回。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。当前公开状态使用前fresh查询；本轮模型规则不产生产品Reserve触发，主线依赖选择时由对应Role核具体结果。
 
 本地main在自然收口后与origin/main同步；存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。

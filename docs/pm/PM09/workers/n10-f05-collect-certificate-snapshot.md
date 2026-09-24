@@ -4,7 +4,7 @@
 
 [PM README](../README.md) · [tracking #805](https://github.com/wcyws/xui/issues/805) · [Function #1375](https://github.com/wcyws/xui/issues/1375).
 
-Follow assigned cwd docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/current → fresh Role/Git/GitHub/catalog/actual code. Read DELIVERY and GITHUB fully. Use only App assigned cwd; never /work/xui or a replacement worktree. Current Linux user uses their own HOME/CODEX_HOME/config/auth/gh and sudo; full access/never. Worker default Luna/max; only verified unavailable permits PM to resume this same task with Terra/max. Worker does not read/manage/wait for Zcode.
+Follow assigned cwd docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE index → archive index → this Worker route/current → fresh Role/Git/GitHub/catalog/actual code. Read DELIVERY and GITHUB fully. Use only App assigned cwd; never /work/xui or a replacement worktree. Current Linux user uses their own HOME/CODEX_HOME/config/auth/gh and sudo; full access/never. Worker model and reasoning follow the current [DELIVERY matrix](../../../core/DELIVERY.md#role-模型与-session-生命周期). Worker does not read/manage/wait for Zcode.
 
 PM09 N10-F05 CollectCertificateSnapshot; tracking #805; Supervisor #1371 / #1372.
 

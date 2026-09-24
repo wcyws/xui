@@ -29,7 +29,7 @@ Worker 从实际 assigned cwd 的 docs/README.md 完整走唯一启动链；Work
 
 只跑本片命名的定向 go test、gofmt、git diff --check；不全仓测试/lint、race/coverage工程。Worker 提交/push 唯一分支，回报 commit、路径、命令、局限和文档整理；不创建第二 Issue/PR，不合并。PM 自己审阅/返修、独立验收、合并和生命周期回收。
 
-保留 c002 原目录及锁、六 refs/pm17-preserve、旧 stack/branch 和既有证据包；禁止广泛 prune 或历史 stack merge/rebase/删除。环境要求为当前用户自身 HOME/CODEX_HOME/gh、完全访问/never，Worker 默认 Luna/max；实际不可用仅由 PM 在原任务切 Terra/max。
+保留 c002 原目录及锁、六 refs/pm17-preserve、旧 stack/branch 和既有证据包；禁止广泛 prune 或历史 stack merge/rebase/删除。环境要求为当前用户自身 HOME/CODEX_HOME/gh、完全访问/never，Worker模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)，由PM核实际配置。
 
 ## 实现与独立验收证据
 

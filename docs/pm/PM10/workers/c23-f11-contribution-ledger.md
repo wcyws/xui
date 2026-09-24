@@ -8,7 +8,7 @@ PM `01a0c1bb-fbe9-7df3-851f-55fac9f6a332`，assigned `/home/capi/.codex/worktree
 
 唯一Worker `01a0c1be-c922-7f23-a495-f76b3851e96d` 在assigned dd41实际Luna/max、danger-full-access/never，以capi自有HOME/CODEX_HOME/gh/sudo完成；固定提交 `eaa5cb528755cdbea4737f1de1712799d2f5b046` 已由PM集成为 `7f1e9cff712e9a3e9eccc910d855eb52540856f9`，七产品/测试文件一致。Worker最新turn `01a0c1be-cb8d-7962-bb74-7f42de18fcb2` 自然completed/error=null，PM原生归档并回核；无Active Worker、无替代任务。clean工作区于产品merge后定向回收，最终合并/资源事实见#715。双方已取得be23f140目录规则（PM ff403498、Worker bb5b8bb6），七全局文件一致，无正文越权。
 
-唯一启动链：实际 cwd/docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE索引 → archive索引 → 本 Worker task route/current → fresh Role/Git/GitHub/catalog/代码。完整读 DELIVERY/GITHUB，Worker 不读/管理/等待 Zcode。Luna/max、完全访问/never，自有Linux用户HOME/CODEX_HOME/gh/token/sudo；PM核实际rollout。仅实证Luna不可用时由PM在原任务切Terra/max，不重复创建。工具/下载/cache放本项目内，不在/work父目录散放。
+唯一启动链：实际 cwd/docs/README.md → USER_REQUIREMENTS → USER_DIALOGUE索引 → archive索引 → 本 Worker task route/current → fresh Role/Git/GitHub/catalog/代码。完整读 DELIVERY/GITHUB，Worker 不读/管理/等待 Zcode。模型与reasoning按[DELIVERY当前矩阵](../../../core/DELIVERY.md#role-模型与-session-生命周期)、完全访问/never，自有Linux用户HOME/CODEX_HOME/gh/token/sudo；PM核实际rollout。继续原任务时按当前矩阵核实际配置，不重复创建。工具/下载/cache放本项目内，不在/work父目录散放。
 
 必须完整读正式 Review；相关历史按需读 [N05-F07](n05-f07-snapshot-traffic.md)、[C23-F03](c23-f03-client-policy-repository.md)、[PM09 C22-F03](../../PM09/workers/c22-f03-parse-node-snapshot.md)。旧任务禁止范围只约束旧片，不复活旧Role。current产品读两层A/B、迟报/reset与readiness，保留共享DTO/source/来源时间/身份分类。阶段性整理本任务 current/接口/证据；索引与领域README/catalog由PM维护。相关全局文档更新须fetch/read/精确取得并回执自己的HEAD；不自行编辑。冲突沿Worker→PM→Supervisor，普通技术先Reference自主择优；无业务删除授权。
 

@@ -4,15 +4,11 @@
 
 ## 当前接管
 
-2026-09-22 本任 `01a0c1d7-92f4-7252-aaf5-bc37dbb27343` 已完成本轮接管及PM10账本读侧交付。实际 `/work/xui`、Astra/medium、完全访问、自有环境与fetch均已核；前任自然归档，共享根保留。全局链 [#1397](https://github.com/wcyws/xui/issues/1397)/[#1398](https://github.com/wcyws/xui/pull/1398)，[完整委派、用户手动收尾原文及证据](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)。
+2026-09-24 本任 `01a0d130-2963-7610-a746-499389b1ba29` 已从实际 `/work/xui` 完成唯一启动链与[前轮完整交接记录](../archive/2026-09-21_USER_LEDGER_CONTINUATION.md)读取，fresh核对[#1397最终包](https://github.com/wcyws/xui/issues/1397#issuecomment-5770412404)。实际Astra/high、完全访问/never、自有环境和fetch均已核；接管基线main/origin/main为0f67f4f1且干净。
 
-目录整理沿前任[#1393](https://github.com/wcyws/xui/issues/1393#issuecomment-5754695475)完成，本任未重复搬迁。镜像与固定工具留项目内；其他项目及指定c002/锁/六refs/旧stack/bundle保持。
+前任最新turn自然completed/error=null、无待返回工作，已处于归档状态；原Reviewer/PM也已归档，无活动下级，不重复恢复或归档。共享`/work/xui`永不回收；c002/锁、六refs、旧stack/bundle继续保全。目录整理和账本读写子片均已合并，不重做。
 
-PM10 [#1400](https://github.com/wcyws/xui/pull/1400)已合并，#1399关闭：读取中心历史/B周期及各节点已入账水位，缺usage与零水位如实区分。[独立验收](https://github.com/wcyws/xui/pull/1400#issuecomment-5770360685)2 PASS/0 SKIP/0.161s，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5770381584)完整。只交repository子片，不计完整F05/3点；F12资格/绑定provider/节点持久限制执行回报、生产Agent与SSH/polling/store、PM07 applied仍独立。
-
-额度中断后沿原PM/Worker恢复，一次最小返修修正读写标识不一致，无替代Role。原Worker由PM自然归档并回收8044/产品分支；PM latest自然completed/error=null后由Supervisor原生归档回核、clean cd2a定向回收。Reviewer自然归档及1196回收已完成，无活动下级、待返回或返修。
-
-文档即时取得闭环：owner c9bea277→PM7349c810→Worker5c287a6e六blob一致，PM与Supervisor各自核验；最终领域文档亦在merge前取得。后续全局终态仅本任整理，相关Role已结束。用户明确本轮结束后手动交接，现不再调度、不自动创建继任，保留本任务可见，提供完整提示由用户开启下一轮。
+模型规则优先交付[#1401](https://github.com/wcyws/xui/issues/1401)：统一Supervisor Astra/high、Worker Sol/high、Reviewer/PM及其余Codex辅助角色Sol/max；HIGN更正为high，模型与reasoning分别配置。唯一矩阵在[DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)，[本轮完整原文与核验范围](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)留证。规则改动与引用核验已完成，合并后按fresh跨域依赖选择账本之后的最小后继；前轮手动收尾不构成本轮停令。
 
 
 ## 已交付文档结果
