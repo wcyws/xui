@@ -18,6 +18,13 @@ const (
 	// iteration, decode, and timestamp failures while reading bindings.
 	CodeClientRepoListBindingsByNodeFailed derrors.Code = "clients.repo_list_bindings_by_node_failed"
 	operationListBindingsByNode                         = "storeclients.Repository.ListBindingsByNode"
+	// EventClientRepoListBindingsByClient identifies the client binding list
+	// operation. Only the opaque client ID is emitted.
+	EventClientRepoListBindingsByClient = "BINDING_REPO_LIST_CLIENT"
+	// CodeClientRepoListBindingsByClientFailed identifies query, scan,
+	// iteration, decode, and timestamp failures while reading bindings.
+	CodeClientRepoListBindingsByClientFailed derrors.Code = "clients.repo_list_bindings_by_client_failed"
+	operationListBindingsByClient                         = "storeclients.Repository.ListBindingsByClient"
 )
 
 const selectBindingListByNodeSQL = `
@@ -25,6 +32,12 @@ SELECT node_id, client_id, inbound_ids, enabled, created_at, updated_at
 FROM node_client_bindings
 WHERE node_id = ?
 ORDER BY client_id ASC`
+
+const selectBindingListByClientSQL = `
+SELECT node_id, client_id, inbound_ids, enabled, created_at, updated_at
+FROM node_client_bindings
+WHERE client_id = ?
+ORDER BY node_id ASC`
 
 // ListBindingsByNode reads all bindings for one existing node from the
 // caller-owned, already-migrated database. It does not use the transaction
@@ -155,4 +168,110 @@ func notFoundListBindingsByNodeError(nodeID string, cause error) error {
 
 func failedListBindingsByNodeError(nodeID, phase string, cause error) error {
 	return diagnosticListBindingsByNodeError(CodeClientRepoListBindingsByNodeFailed, "node binding repository list failed", phase, nodeID, cause)
+}
+
+// ListBindingsByClient reads every binding for one existing global client from
+// the caller-owned, already-migrated database. It does not use the transaction
+// runner or own any database lifecycle.
+func (r *Repository) ListBindingsByClient(ctx context.Context, clientID string) ([]client.NodeClientBinding, error) {
+	if ctx == nil {
+		return nil, invalidListBindingsByClientError(clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListBindingsByClientError(clientID, "context", err)
+	}
+	if !validBindingText(clientID) {
+		return nil, invalidListBindingsByClientError(clientID, "entity")
+	}
+	if r == nil || r.db == nil {
+		return nil, unavailableListBindingsByClientError(clientID)
+	}
+
+	var exists int
+	if err := r.db.QueryRowContext(ctx, selectBindingClientSQL, clientID).Scan(&exists); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, notFoundListBindingsByClientError(clientID, err)
+		}
+		return nil, failedListBindingsByClientError(clientID, "client_lookup", err)
+	}
+
+	rows, err := r.db.QueryContext(ctx, selectBindingListByClientSQL, clientID)
+	if err != nil {
+		phase := "query"
+		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			phase = "context"
+		}
+		return nil, failedListBindingsByClientError(clientID, phase, err)
+	}
+
+	items := make([]client.NodeClientBinding, 0)
+	for rows.Next() {
+		var (
+			rowNodeID, rowClientID string
+			inboundIDsRaw          string
+			enabledValue           int64
+			createdAtRaw           string
+			updatedAtRaw           string
+		)
+		if err := rows.Scan(
+			&rowNodeID,
+			&rowClientID,
+			&inboundIDsRaw,
+			&enabledValue,
+			&createdAtRaw,
+			&updatedAtRaw,
+		); err != nil {
+			_ = rows.Close()
+			return nil, failedListBindingsByClientError(clientID, "scan", err)
+		}
+
+		binding, err := decodeBinding(rowNodeID, rowClientID, inboundIDsRaw, enabledValue, createdAtRaw, updatedAtRaw)
+		if err != nil {
+			_ = rows.Close()
+			return nil, failedListBindingsByClientError(clientID, "decode", err)
+		}
+		items = append(items, binding)
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return nil, failedListBindingsByClientError(clientID, "rows", err)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, failedListBindingsByClientError(clientID, "rows", err)
+	}
+
+	slog.DebugContext(
+		ctx,
+		EventClientRepoListBindingsByClient,
+		"op", operationListBindingsByClient,
+		"client_id", clientID,
+	)
+	return items, nil
+}
+
+func diagnosticListBindingsByClientError(code derrors.Code, message, phase, clientID string, cause error) *derrors.DomainError {
+	return derrors.New(code, message).
+		WithOp(operationListBindingsByClient).
+		WithContext(
+			"event", EventClientRepoListBindingsByClient,
+			"phase", phase,
+			"client_id", clientID,
+		).
+		WithWrap(cause)
+}
+
+func invalidListBindingsByClientError(clientID, phase string) error {
+	return diagnosticListBindingsByClientError(derrors.CodeInvalid, "client binding list input is invalid", phase, clientID, nil)
+}
+
+func unavailableListBindingsByClientError(clientID string) error {
+	return diagnosticListBindingsByClientError(derrors.CodeUnavailable, "client binding repository is unavailable", "dependencies", clientID, nil)
+}
+
+func notFoundListBindingsByClientError(clientID string, cause error) error {
+	return diagnosticListBindingsByClientError(derrors.CodeNotFound, "client was not found", "lookup", clientID, cause)
+}
+
+func failedListBindingsByClientError(clientID, phase string, cause error) error {
+	return diagnosticListBindingsByClientError(CodeClientRepoListBindingsByClientFailed, "client binding repository list failed", phase, clientID, cause)
 }

@@ -33,3 +33,11 @@ Worker 的最小证明：复用 `openClientDB`、`seedBindingClient`、`seedBind
 
 - Worker 已分配 `/work/xui/.worktrees/pm04-c01-f19-worker-1411`，detached/clean HEAD `67880f314beb8f51ad35289f2d85b1393ec247b5`，无第二实现分支。现有 App Server `0.156.1` 创建回执：正式 thread `01a0d230-6154-7322-b603-b8b2af706ecf`、非空 turn `01a0d230-8366-7291-8e79-187ff1c29574`；`thread/list` 按 cwd 查询一条且可见，`thread/read` 为 `inProgress/error=null`；实际 `turn_context` 为 `gpt-6-sol/high`、该 cwd、`danger-full-access/never`。原始回执保存在项目 `/work/xui/.local/pm04-f19-1411/worker-{created,started}.json`。
 - Worker 文档新版本 fetch/read/集成回执、代码提交及定向验证待其在原 thread 返回。Worker 只改本文件的自身证据；跨路径缺口给 PM 精确交接。产品 exact head/唯一 PR/Issue、领域收口、Worker 归档与 Zcode Reserve 判断在 PM 验收后记录；启动回执不冒充已交付。
+
+## Worker 实现与验证证据
+
+- 文档同步：实际读取 PM04 提供的未合并提交 `bde454cdf11ec160ed4b778c814259a957528401` 中 `docs/pm/PM04/README.md` 与本文件，在干净 detached 工作树 cherry-pick 为 `9954030faf4539f723531dddceaa4dbec3a37713`；冻结合同未变。
+- F19 实现：仅在 `internal/controller/store/clients/list.go` 增加 `ListBindingsByClient`。先以现有 `selectBindingClientSQL` 确认 Client，再按 `client_id` 查询六个 binding 字段并以 `node_id ASC` 排序；复用 `decodeBinding`。包含 disabled；存在无绑定返回非 nil 空集；缺 Client 为 NotFound 并保留 `sql.ErrNoRows`；失败均返回 nil，保留查询/解码原 cause。沿 F18 的 context、实体、依赖、扫描/迭代、错误上下文与 opaque ID 日志约定，不调用 TxRunner。
+- `internal/controller/store/clients/list_test.go` 用真实 Controller migrations、SQLite 和现有 `UpsertBinding`，验证多节点完整 typed 字段、disabled、顺序、跨 Client 隔离、关闭重开及读后数据不变；另验证空/缺失、未迁移库 SQLite 原 cause，以及已有一条有效结果后解码失败仍无 partial。`/usr/local/go/bin/go version` 为 `go1.25.0 linux/amd64`；`/home/capi/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64/bin/go test -count=1 ./internal/controller/store/clients` 通过；`git diff --check` 通过。当前 shell 的 PATH 无 `go`，使用已安装工具链的绝对路径。
+- 实际核对固定 Reference：`remnawave/panel@79a7542f` 的 `docs/learn-en/users.md`、`nodes.md`，`remnawave/backend@b22970cc` 的 schema、`users.repository.ts:getUserAccessibleNodes`、`users.service.ts:getUserAccessibleNodes`；`MHSanaei/3x-ui@2730e4d0` 的 `model.go:ClientInbound`、`client_portable.go:ExportAll`、`client_link.go:ListForInbound`、`xray.go:GetXrayConfig`。沿已冻结取舍采用身份存在性与关联集合区分、显式排序；不引入 Reference 的配置/资格过滤或技术栈。
+- 本片仍只是 repository provider；计划 caller C09-F03/C09-F07 未接入，C23-F12 未消费。PM 负责 exact head 验收、唯一产品分支/PR/Issue 与领域索引收口。
