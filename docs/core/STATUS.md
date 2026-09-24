@@ -6,11 +6,13 @@
 
 用户手动交接已开启新轮产品推进：[原文/核验](../archive/2026-09-24_USER_F07_TAKEOVER.md)，协调 [#1418](https://github.com/wcyws/xui/issues/1418)。本任 Supervisor `01a0d26e-79b6-7611-b714-5f1bcd71e30f` 已核前任最新 completed/error=null 与 final 交还写入权，归档并读回；没有唤醒前任或已结束下级。当前使用已合并 [Role工具 #1417](https://github.com/wcyws/xui/pull/1417)，SUPERVISOR 消息箱已登记。本任实际模型/权限及新的产品基线 `a20f6592` 见核验记录。
 
-下一项已核定 [PM10 C09-F07 #1419](https://github.com/wcyws/xui/issues/1419)：只读组合 PM04 完整 Binding 与 PM10 可空已入账 lifetime 水位，含 disabled/稳定顺序，保留空与缺 Client 区别；不含资格、每节点B周期或运行成功状态。固定 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5809491103) 已对照当前产品/provider与任务排重，无需重复评审。PM10 为唯一产品及精确跨owner文档集成者；Issue 冻结产品两文件、六Function节/行、五调用边、PM04/PM10分组/README及PM_INDEX两计数行授权。PM须先发布领域合同/ownership修正再创建Worker，普通实现/验收/产品合并由PM完成。PM10-1419 已启动：thread `01a0d272-7ce0-7661-8acf-dfa12cc65366`、非空turn `01a0d273-0b40-7f11-8feb-ee7ba0acf426`，实际gpt-6-sol/max、danger-full-access/never，独立列表可见；[启动证据](https://github.com/wcyws/xui/issues/1419#issuecomment-5810313876)。assigned项目树 `.worktrees/pm10-c09-f07-1419`、唯一分支 `codex/pm10-c09-f07-client-node-view-1419`，基线53dfd975；本人/上级消息箱已登记。领域合同与Worker由PM继续处理，Supervisor仅从PM摘要接收高层证据。
+[PM10 C09-F07 #1419](https://github.com/wcyws/xui/issues/1419) 已由 [#1423](https://github.com/wcyws/xui/pull/1423) 合并 `985b59434460be06ae2f57a1b111e20f2851d8dc`。可调用 `NewClientNodeReader(bindings,ledger).ListClientNodes(ctx,clientID)`，保留完整 Binding/disabled/顺序及可空已入账 lifetime 水位；[合同/Reference](../pm/PM10/workers/c09-f07-client-node-view.md)、[PM定向验收](https://github.com/wcyws/xui/pull/1423#issuecomment-5810491776)。PM固定a3a30280两项真实SQLite测试PASS/0 SKIP，合并head fd0abede及merge产品两文件一致；Supervisor只核产品边界、精确允许路径、六合同/五边/PM归属与证据，不重跑终验。F07归PM10的迁移已落canonical；C24原Draft/离线展示语义保留。PM仍处理最终文档回执及自身干净资源收口；Worker由PM独占管理。
+
+下一步只读 Reviewer `REVIEWER-1403-POSTF07` 已启动：thread `01a0d284-5d20-7b82-8809-172854a98cfe`、turn `01a0d284-62d7-7f90-ab1e-74b84c6315ca`，实际gpt-6-sol/max、danger-full-access/never，独立列表可见，assigned `.worktrees/reviewer-post-f07-1403` 从F07 merge分配。[固定问题/只读授权](https://github.com/wcyws/xui/issues/1403#issuecomment-5810582719)：核F05/F12/资格/节点执行回报真实前置，给唯一最小下一Function及必要产品未决项，不重评F19/F07、不实施。后继产品任务尚未派遣。
 
 上轮 [C01-F19 #1411/#1413](https://github.com/wcyws/xui/pull/1413) 已交付完整绑定读取，[合同/Reference/验证](../pm/PM04/workers/c01-f19-list-bindings-by-client-current.md)、[PM最终包](https://github.com/wcyws/xui/issues/830#issuecomment-5809361470)保留。该交付的原PM与Reviewer均已自然结束、归档读回、干净工作树回收；不恢复他们。Supervisor核交付边界与生命周期，不代PM终验。
 
-F07 尚未交付；F05 的全局B周期与历史解绑贡献继续保留，完整F05/F12、资格、节点实际执行回报、HTTP/UI仍缺。[产品主线 #1403](https://github.com/wcyws/xui/issues/1403)保持OPEN。0额度/缺policy资格留实际消费时裁决，不提前阻塞只读片。普通Function完成后fresh选择下一项，最新用户停止/交接指令优先。
+F07 仅交付可调用只读服务；F05 的全局B周期与历史解绑贡献继续保留，完整F05/F12、资格、节点实际执行回报、HTTP/UI仍缺。[产品主线 #1403](https://github.com/wcyws/xui/issues/1403)保持OPEN。0额度/缺policy资格留实际消费时裁决，不提前阻塞只读片。普通Function完成后fresh选择下一项，最新用户停止/交接指令优先。
 
 旧 #222/#223 只保全/继承，不恢复、合并、rebase、关闭或改写；metadata/完整patch保留于项目.local。共享根、c002/锁、六保全refs、原归档/旧stack.bundle及role-probe试验资源保持；具体边界见下方。模型/职责/并发只认DELIVERY，操作只认CODEX_ROLE_WORKFLOW。
 
