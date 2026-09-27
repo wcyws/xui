@@ -41,4 +41,8 @@ Worker 提交产品和本 task 实际实施/验证，用统一消息箱 `deliver
 
 本人消息箱 `PM10-1546`，Worker `WORKER-PM10-1546`，直接上级 `SUPERVISOR`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一运行库 `/work/xui/.local/role-mailbox/state.sqlite3`。创建、回执、等待、验收和归档按 `docs/core/CODEX_ROLE_WORKFLOW.md`；Worker 首次报告真实 thread/非空 turn、Sol/high、danger-full-access/never、自有 capi 环境、assigned cwd/HEAD 和列表可见性。PM 启动已实核 Sol/max/full/never；实际 `CODEX_HOME=/home/capi/.codex` 且认证在该目录 `auth.json`，指派中的 `/auth` 是上级确认的文字笔误，不换环境。
 
-实施及 PM 固定 head 验收证据在完成后写入本节。
+Worker 实施：仅新增 `internal/node/state/enforcement/list.go` 与 `list_test.go`。`List` 用生产 v7 表一次有序 SELECT，复用 F16 的 repo/类型；空表返回非 nil 切片，`query/scan/rows/close` 失败均返回 nil 且保留 cause，扫描错误时关闭 rows 并优先报告扫描原因。成功仅记录 debug 事件。无当前 Core 状态推断，也无生产 F17 caller 接线。
+
+Worker 实核 Reference：Go `go1.25.0` 的 `database/sql/example_test.go:21-50` 与 `sql.go:1737-1756,3029-3148,3365-3404,3433-3470`；`modernc.org/sqlite@v1.54.0` 的 `conn.go:1096-1141`、`stmt.go:285-327,483-493`、`rows.go:85-115`；本仓 `counters/list.go`。外部 checkout 实核 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.go:38-102`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `inbound_disable.go:13-130`/`inbound_traffic_apply.go:29-82`、Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `User.php:159-171`/`ServerService.php:90-110`。采用 Go/现有 repo 的完整 SQL 错误检查；外部执行与资格流程只用于确认持久报告不等于运行态，不复制代码或扩展 F17。
+
+Worker 验证：`/usr/local/go/bin/go test ./internal/node/state/enforcement -run '^TestEnforcementRepoList' -count=1 -v`，4 PASS、0 FAIL/SKIP；`/usr/local/go/bin/gofmt -l` 两个新增 Go 文件与 `git diff --check` 均无输出。生产 `OpenStateDB→MigrateStateDB→Upsert→List` 证明非 nil 空表、四 scope、同 ID 不同 Type、空格原样、false、同 scope 最近覆盖和顺序，关闭重开读回，以及 List 前后旧 Counter/Policy/执行行不变。真实 SQLite 删除表产生 query 失败并保留 `sqlite.Error`；生产迁移库故意写坏第二行 `allowed` 产生 scan 失败，已读首行仍返回 nil 列表且保留 Go SQL bool 扫描原因。`Rows.Err/Close` 分支按上述官方 API 与源码检查；未造 mock/假 driver。PM 固定 head 验收由 PM 在交付后补记。
