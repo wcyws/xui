@@ -135,6 +135,14 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 在途子片：N03-F17 节点执行报告完整列表
+
+[Function #1546](https://github.com/wcyws/xui/issues/1546) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1546`，唯一分支 `codex/pm10-n03-f17-enforcement-list`，原启动基线 `43f1088363e7606a2e3a2562bf246d851b03ed25`。#1547 STATUS 文档 `200d5c39bcd2b4e81a0929d60b8bb804e056de6b` 已实读，并通过 main `d6aceccc4bd0aa935b5876f14121aa2ae25292ff` 安全快进集成；当前 STATUS blob `d975da1008d8efd49d63d5fcfb163dc1c4eebb41`。[冻结 task、实际 Reference 与 Worker 精确 allowlist](workers/n03-f17-enforcement-list.md)在派遣前发布，正式 Worker 启动/取得回执待核。
+
+本片仅补 `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).List() ([]enforcement.EnforcementState,error)`：单次只读生产 v7 `enforcement_states`，原样完整列出四种 scope 的最近 caller 报告、合法 `Allowed=false` 和 Reason，按 `(scope_type,scope_id)` 升序；空表为非 nil 空列表，真实 query/scan/iteration/close 错误均无部分结果且保 cause。复用 F16 的写入与生产迁移、F15 的类型/constructor，不改 schema、旧状态或 Core。当前没有 F17 的生产 caller；catalog 通用 actor/未来 F05 不能冒充现有调用边。F05 仍须真实动作成功后报告，Core 重建后完整重施加，不因报告相同跳过。
+
+Zcode 自然派遣点：`none(quota 主线必需的持久报告读取前置不可投)`；fresh 四个公开 `zcode-ready`/`codex-review` OPEN Issue/PR 队列为空，#287/#288/#289/#292 仍 OPEN Reserve，本片没有新 accepted Reference ID、相关稳定 UI DTO、PM16 asset brief 或 PM15 formatter/version 变化。收口点再 fresh 核。
+
 ## 已验收子片：N03-F15 节点执行状态精确读取
 
 [Function #1540](https://github.com/wcyws/xui/issues/1540) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1540`、唯一分支 `codex/pm10-n03-f15-enforcement-get`、原基线 `bd3911f09b16ac1792e919659d048d1a4859e47b`。#1541 STATUS 文档 `e9a17cde0a000690eded77648c777eaad363b0a1` 已实读并随 main `766624e4fb7ea685c132644c1b1cfb4635b0e752` 快进集成，blob `2de137fabc6dd1b4e61498d1f4396efc2f725125`。[冻结 task](workers/n03-f15-enforcement-get.md) 记录本轮官方 Go SQL/driver/Reference 实读、输入输出、错误与 Worker 精确 allowlist。
@@ -321,6 +329,7 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n03-f17-enforcement-list](workers/n03-f17-enforcement-list.md)
 - [n03-f15-enforcement-get](workers/n03-f15-enforcement-get.md)
 - [n03-f16-enforcement-upsert](workers/n03-f16-enforcement-upsert.md)
 - [n06-f04-evaluate-client-policy](workers/n06-f04-evaluate-client-policy.md)
