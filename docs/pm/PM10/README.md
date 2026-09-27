@@ -135,7 +135,7 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前任务：N06-F04 最近用户资格与本地到期纯判定
+## 已验收子片：N06-F04 最近用户资格与本地到期纯判定
 
 [Function #1514](https://github.com/wcyws/xui/issues/1514) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1514`，产品分支 `codex/pm10-n06-f04-client-policy-1514`。原基线 `b5b22b55`；已读并快进集成 Supervisor 的 STATUS #1516 文档 `d2777d69` / main `1cc9c641`。本次冻结合同、真实 Reference 与最小证明见 [N06-F04 task](workers/n06-f04-evaluate-client-policy.md)。
 
@@ -143,11 +143,13 @@
 
 本片只交可调用纯判定，不读写 DB/Core、不重算 B 额度或改变已存策略；F01 生产组合须在完整 reader/counter/F02 成功后才调用 F03/F04，错误保原 cause。旧四字段 collection 显式 Apply/store/采集继续有效，但不能作为完整限制输入；F01/F05、实际 enforced/Apply/Agent 与完整 F04 三点均后继。
 
-唯一 [draft PR #1517](https://github.com/wcyws/xui/pull/1517) 从冻结文档提交 `6e315270cc42446cb72dea337984c550de615b0e` 发布。唯一正式 Worker `WORKER-PM10-1514` 在干净 detached `/work/xui/.worktrees/pm10-n06-f04-worker-1514` 同 SHA 启动；原生 thread `01a0e2a8-6a87-7c20-8ec8-9751b934e8e0`、非空 turn `01a0e2a9-0119-7592-ba28-ad436af239bf`，实际 `gpt-6-sol/high`、danger-full-access/never、独立 cwd 列表可见。当前只完成冻结/正式启动，产品实现及 PM 固定 head 验收仍在后续补记；Worker 由 PM 独占管理。
+唯一 [PR #1517](https://github.com/wcyws/xui/pull/1517) 从冻结文档 `6e315270cc42446cb72dea337984c550de615b0e` 发布；Worker 产品/证据提交 `871fe74de6ebd5d4630d38f973ff38fda46ca5ae` 已快进到本产品分支。唯一正式 Worker `WORKER-PM10-1514` 从干净 detached 同冻结 SHA 启动；原生 thread `01a0e2a8-6a87-7c20-8ec8-9751b934e8e0`、非空 turn `01a0e2a9-0119-7592-ba28-ad436af239bf`，实际 `gpt-6-sol/high`、danger-full-access/never、独立 cwd 列表可见；README-only `ae9c55d8` 已由 Worker 实读并 fast-forward 集成，回执133经 PM 核 HEAD/blob。Worker 自然 `completed/error=null`，delivery134 已由 PM 独立验收并登记 accepted，原生归档与资源终态在 [tracking #715](https://github.com/wcyws/xui/issues/715) 收口记录。
+
+PM 在固定产品 head `871fe74de6ebd5d4630d38f973ff38fda46ca5ae` [独立验收](https://github.com/wcyws/xui/pull/1517#issuecomment-5855520405)：审阅四个 Worker 路径与七路径总差异，Go 1.25 定向 `TestEvaluateClientPolicy` 的 2 顶层/12 子例 PASS、0 FAIL/SKIP，gofmt 与 diff check 通过。production Controller SQLite 的真实 Client/Binding/Draft→CompileFrozen→中心政策/资格→七字段 BuildTrafficPolicy→Node SQLite 单例关闭重开/准确 node CycleUsage→F02/F03/F04 证明允许、中心 B 拒绝在时间推进后保持、到期等号、A 父限制、错配错误、输入与持久状态不变；真实 policy/counter/F02 上游错误由 test-only caller 返回零决定并保原 cause。此证明只到可调用子片；生产 F01、F05 与实际限制仍缺。
 
 ## 已验收子片：N06-F02 节点 A 纯判定
 
-[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1505](https://github.com/wcyws/xui/pull/1505)。`quota.EvaluateNodePolicy(policy trafficpolicy.TrafficPolicyDocument, nodeCycleUsage int64) (quota.Decision,error)` 是已交的纯判定：caller 先从同一 Node 的 `CurrentTrafficPolicy(ctx)` 读完整七字段，再以准确 `CounterRepo.Get({Type:"node",ID:nodeID})` 取持久 `CycleUsage`；读错保原 cause，不造默认。函数 `ValidateFull()` 后只比较显式 A；`usage>=quota` 拒绝 `node_quota`，含 A0/usage0，未达允许且原因空。无 DB/写入、mode 重算、manual 状态或执行动作。[冻结 task 与实施证据](workers/n06-f02-evaluate-node-policy.md)保存实际 Reference/路径；PM 在固定 head `7e7fb390c51321d29b1c0421b3a69a2740923852` [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)：production Node SQLite 重开双 reader、准确周期/阈值/旧四字段/真实读错/无持久修改，本包 2 顶层+8 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。N06-F03 可调用子片见下；生产 N06-F01 caller、F04/F05、实际限制执行、Apply 和 Agent 属后继；完整 F02 三点不计。
+[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1505](https://github.com/wcyws/xui/pull/1505)。`quota.EvaluateNodePolicy(policy trafficpolicy.TrafficPolicyDocument, nodeCycleUsage int64) (quota.Decision,error)` 是已交的纯判定：caller 先从同一 Node 的 `CurrentTrafficPolicy(ctx)` 读完整七字段，再以准确 `CounterRepo.Get({Type:"node",ID:nodeID})` 取持久 `CycleUsage`；读错保原 cause，不造默认。函数 `ValidateFull()` 后只比较显式 A；`usage>=quota` 拒绝 `node_quota`，含 A0/usage0，未达允许且原因空。无 DB/写入、mode 重算、manual 状态或执行动作。[冻结 task 与实施证据](workers/n06-f02-evaluate-node-policy.md)保存实际 Reference/路径；PM 在固定 head `7e7fb390c51321d29b1c0421b3a69a2740923852` [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)：production Node SQLite 重开双 reader、准确周期/阈值/旧四字段/真实读错/无持久修改，本包 2 顶层+8 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。N06-F03/F04 可调用子片见本页；生产 N06-F01 caller、F05、实际限制执行、Apply 和 Agent 属后继；完整 F02 三点不计。
 
 ## 已交付子片：N06-F03 编译成员与节点父限制纯判定
 
@@ -155,7 +157,7 @@
 
 真实成员来源：PM04 `NodeClientBinding.Enabled` 是每 Client/Node 关系，`drafts.previewSnapshot.projectInbound` 只投已启用且引用入站的成员，但保留每个 Draft 入站；同次 `CompiledNode.InboundBindings` 经已交 `BuildTrafficPolicy` 原序进入完整七字段的 `InboundMembership{InboundID,Protocol,ClientIDs}`。中心 B 拒绝的 Client 仍保成员；空成员入站仍可留 Core 配置。Node `CurrentTrafficPolicy` 从同一 singleton 严格读完整七字段；没有入站级 Enabled/manual、独立额度或第二真相。
 
-本片冻结 `quota.EvaluateInboundPolicy(binding trafficpolicy.InboundMembership, parent quota.Decision) quota.Decision`：`binding` 是上述已校验完整策略的一个成员项，`parent` 是同次完整策略与准确 node 周期成功执行 F02 的决定。父拒绝先给 `parent_disabled`；父允许且零编译成员给 `no_members`（只说明没有绑定业务成员，不停用入站）；其余允许/原因空，B 资格留后继 F04。无 reader/error/DB/Core/写入；上游读错/F02 错由未来 F01 保原 cause。3x-ui 实际有独立入站开关/额度，XUI 没有；Xray-core 入站与用户操作分离，Xboard 中心候选/商业默认不适用。实际 Reference commit/文件和采用拒绝理由见 task。生产 F01 caller 尚未接入，只交可调用子片，不计完整 F03 三点或实际 enforced/Apply/运行。F04/F01/F05、Core/maps 配对、Prepare/Push/Apply 与 Agent 保持后继；无获准未完成债。
+本片冻结 `quota.EvaluateInboundPolicy(binding trafficpolicy.InboundMembership, parent quota.Decision) quota.Decision`：`binding` 是上述已校验完整策略的一个成员项，`parent` 是同次完整策略与准确 node 周期成功执行 F02 的决定。父拒绝先给 `parent_disabled`；父允许且零编译成员给 `no_members`（只说明没有绑定业务成员，不停用入站）；其余允许/原因空，B 资格由本页 F04 已验收子片判定。无 reader/error/DB/Core/写入；上游读错/F02 错由未来 F01 保原 cause。3x-ui 实际有独立入站开关/额度，XUI 没有；Xray-core 入站与用户操作分离，Xboard 中心候选/商业默认不适用。实际 Reference commit/文件和采用拒绝理由见 task。生产 F01 caller 尚未接入，只交可调用子片，不计完整 F03 三点或实际 enforced/Apply/运行。F01/F05、Core/maps 配对、Prepare/Push/Apply 与 Agent 保持后继；无获准未完成债。
 
 唯一正式 Worker `WORKER-PM10-1508` 从冻结提交 `62e2ff65b4b6f83d5c35f4c811e771e4e474e2fd` 在独立干净 detached 工作树启动；thread `01a0e292-325a-7003-911b-2f69ea55cdd6`、非空 turn `01a0e292-878f-75d3-a3a4-884dda4cf632` 实核 `gpt-6-sol/high`、danger-full-access/never，最终自然 `completed/error=null`。产品提交 `db37192fc65787392be9254e81be9e4a50c2381e` 与证据提交 `1a46ad5d2dd5872112904beca4f70f0680d78c24` 已快进到唯一分支。PM 在 assigned 工作树独立读四个获准 Go 路径和文档/catalog 差异，运行 `PATH=/usr/local/go/bin:$PATH go test ./internal/node/quota -run '^TestEvaluateInboundPolicy' -count=1 -v`：真实来源链与纯判定 2 顶层/4 子例 PASS、0 FAIL/SKIP；`gofmt -l` 无输出、`git diff --check` 通过。真实 Controller SQLite Binding→Draft 编译→匹配七字段→Node SQLite 单例/准确 `CycleUsage`→F02→F03，证明允许、A 恰达额先拒绝、关闭绑定后空成员、B 拒绝仍保成员，以及持久状态/输入不变；缺计数、负周期和完整策略读错保 cause。固定 head PR 验收与合并证据记录在 PR 与 #715，不把测试用 caller 当生产 F01。
 
@@ -197,7 +199,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；运行 Core 与完整限制执行仍由后继闭合。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
 
-仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交节点 A 与入站可调用子片之后的 N06-F04→F01→F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
+仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交节点 A/入站/用户可调用判定子片之后的 N06-F01→F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
