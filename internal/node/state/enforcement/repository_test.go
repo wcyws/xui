@@ -17,6 +17,139 @@ import (
 	"modernc.org/sqlite"
 )
 
+func TestEnforcementRepoGet_ExactLatestReadOnlyAndReopened(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.db")
+	db := openMigratedStateDB(t, path)
+	repo := NewEnforcementRepo(db)
+
+	counterScope := counters.TrafficScope{Type: "node", ID: "node-a"}
+	wantCounter, err := counters.NewCounterRepo(db).AddDelta(counterScope, counters.TrafficDelta{Uplink: 11, Downlink: 7}, 18, 30, 40, "boot-a")
+	if err != nil {
+		t.Fatalf("seed counter: %v", err)
+	}
+	wantPolicy := contractpolicy.TrafficPolicyDocument{
+		NodeUsageMode:      contractpolicy.NodeUsageModeMaxInOut,
+		ClientIdentities:   []contractpolicy.ClientTrafficIdentity{},
+		InboundIdentities:  []contractpolicy.TaggedTrafficIdentity{},
+		OutboundIdentities: []contractpolicy.TaggedTrafficIdentity{},
+	}
+	if err := trafficpolicy.NewRepository(db).ReplaceCurrentTrafficPolicy(context.Background(), wantPolicy); err != nil {
+		t.Fatalf("seed collection policy: %v", err)
+	}
+
+	clientScope := counters.TrafficScope{Type: "client", ID: " client-a "}
+	sameIDOtherType := counters.TrafficScope{Type: "node", ID: " client-a "}
+	otherID := counters.TrafficScope{Type: "client", ID: "client-b"}
+	blocked := EnforcementState{Scope: clientScope, Allowed: false, Reason: "quota_exhausted"}
+	for _, state := range []EnforcementState{
+		blocked,
+		{Scope: sameIDOtherType, Allowed: false, Reason: "node_limit"},
+		{Scope: otherID, Allowed: true, Reason: "eligible"},
+	} {
+		if err := repo.Upsert(state); err != nil {
+			t.Fatalf("seed Upsert(%#v): %v", state, err)
+		}
+	}
+	if got, err := repo.Get(clientScope); err != nil || got != blocked {
+		t.Fatalf("Get(blocked) = %#v, %v; want %#v", got, err, blocked)
+	}
+
+	missing := counters.TrafficScope{Type: "client", ID: "client-a"}
+	gotMissing, err := repo.Get(missing)
+	if gotMissing != (EnforcementState{}) || !errors.Is(err, derrors.ErrNotFound) || !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("Get(missing) = %#v, %v; want zero and identifiable NotFound/ErrNoRows", gotMissing, err)
+	}
+	var notFound *derrors.DomainError
+	if !errors.As(err, &notFound) || notFound.Op != operationGet || !reflect.DeepEqual(notFound.Context, []derrors.KeyValue{
+		{Key: "event", Value: EventEnforcementRepoGet},
+		{Key: "phase", Value: "lookup"},
+		{Key: "scope_type", Value: missing.Type},
+		{Key: "scope_id", Value: missing.ID},
+	}) {
+		t.Fatalf("Get(missing) context = %#v; want original scope and lookup phase", notFound)
+	}
+
+	latest := EnforcementState{Scope: clientScope, Allowed: true, Reason: "quota_reset"}
+	if err := repo.Upsert(latest); err != nil {
+		t.Fatalf("Upsert(latest): %v", err)
+	}
+	beforeRows := readEnforcementStates(t, db)
+	for _, want := range []EnforcementState{
+		latest,
+		{Scope: sameIDOtherType, Allowed: false, Reason: "node_limit"},
+		{Scope: otherID, Allowed: true, Reason: "eligible"},
+	} {
+		if got, err := repo.Get(want.Scope); err != nil || got != want {
+			t.Fatalf("Get(%#v) = %#v, %v; want %#v", want.Scope, got, err, want)
+		}
+	}
+	if afterRows := readEnforcementStates(t, db); !reflect.DeepEqual(afterRows, beforeRows) {
+		t.Fatalf("Get changed enforcement rows: before %#v, after %#v", beforeRows, afterRows)
+	}
+	if got, err := counters.NewCounterRepo(db).Get(counterScope); err != nil || got != wantCounter {
+		t.Fatalf("counter after Get = %#v, %v; want %#v", got, err, wantCounter)
+	}
+	if got, err := trafficpolicy.NewRepository(db).CurrentTrafficCollectionPolicy(context.Background()); err != nil || !reflect.DeepEqual(got, wantPolicy) {
+		t.Fatalf("policy after Get = %#v, %v; want %#v", got, err, wantPolicy)
+	}
+
+	if err := db.Close(); err != nil {
+		t.Fatalf("close first database: %v", err)
+	}
+	reopened := openMigratedStateDB(t, path)
+	t.Cleanup(func() { _ = reopened.Close() })
+	if got, err := NewEnforcementRepo(reopened).Get(clientScope); err != nil || got != latest {
+		t.Fatalf("Get(reopened) = %#v, %v; want %#v", got, err, latest)
+	}
+}
+
+func TestEnforcementRepoGet_SQLiteSelectFailurePreservesCause(t *testing.T) {
+	db := openMigratedStateDB(t, filepath.Join(t.TempDir(), "state.db"))
+	t.Cleanup(func() { _ = db.Close() })
+	scope := counters.TrafficScope{Type: "client", ID: " client-a "}
+	repo := NewEnforcementRepo(db)
+	if err := repo.Upsert(EnforcementState{Scope: scope, Allowed: false, Reason: "blocked"}); err != nil {
+		t.Fatalf("seed Upsert: %v", err)
+	}
+	if _, err := db.Exec(`DROP TABLE enforcement_states`); err != nil {
+		t.Fatalf("remove table to induce SELECT failure: %v", err)
+	}
+
+	got, err := repo.Get(scope)
+	var domainErr *derrors.DomainError
+	var sqliteErr *sqlite.Error
+	if got != (EnforcementState{}) || !errors.As(err, &domainErr) || domainErr.Code != CodeEnforcementRepoGetFailed || !errors.As(err, &sqliteErr) || sqliteErr.Code()&0xff != 1 {
+		t.Fatalf("Get(failed SELECT) = %#v, %T %v; want zero and wrapped SQLite cause", got, err, err)
+	}
+	if domainErr.Op != operationGet || !reflect.DeepEqual(domainErr.Context, []derrors.KeyValue{
+		{Key: "event", Value: EventEnforcementRepoGet},
+		{Key: "phase", Value: "read"},
+		{Key: "scope_type", Value: scope.Type},
+		{Key: "scope_id", Value: scope.ID},
+	}) {
+		t.Fatalf("Get(failed SELECT) context = %#v; want original scope and read phase", domainErr)
+	}
+}
+
+func TestEnforcementRepoGet_NilDependency(t *testing.T) {
+	scope := counters.TrafficScope{Type: "client", ID: " client-a "}
+	for _, repo := range []*EnforcementRepo{nil, NewEnforcementRepo(nil)} {
+		got, err := repo.Get(scope)
+		var domainErr *derrors.DomainError
+		if got != (EnforcementState{}) || !errors.As(err, &domainErr) || domainErr.Code != CodeEnforcementRepoGetFailed || domainErr.Err == nil {
+			t.Fatalf("Get(nil dependency) = %#v, %T %v; want zero and dependency failure", got, err, err)
+		}
+		if !reflect.DeepEqual(domainErr.Context, []derrors.KeyValue{
+			{Key: "event", Value: EventEnforcementRepoGet},
+			{Key: "phase", Value: "dependencies"},
+			{Key: "scope_type", Value: scope.Type},
+			{Key: "scope_id", Value: scope.ID},
+		}) {
+			t.Fatalf("Get(nil dependency) context = %#v; want original scope and dependency phase", domainErr.Context)
+		}
+	}
+}
+
 func TestEnforcementRepoUpsert_PersistsExactScopesAndPreservesExistingState(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "state.db")
 	db := openMigratedStateDB(t, path)

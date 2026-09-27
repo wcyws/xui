@@ -42,4 +42,9 @@ Worker 提交仅允许文件，用消息箱 `delivered` 返回精确 commit、�
 
 ## Worker 实施与 PM 验收
 
-待 Worker 启动及提交后记录真实 thread/turn、冻结 HEAD/文档 blob、实现 commit、验证和 PM 固定 head 验收；未启动或仅冻结不计交付。
+- 正式 Worker 原生 thread `01a0e31d-b6a5-74c0-bedb-dd39b8d3330a`、非空 turn `01a0e31e-7a58-7c82-b0d3-65d4e5354658`，实际 `gpt-6-sol/high`、完全访问/never、`capi` 自有 HOME/CODEX_HOME/auth、assigned cwd 和原生列表可见。启动时干净 detached HEAD `79fa252f1a42d06c5b599911b1b4e10236a7a4a2`，实读冻结 task/README/STATUS，blob 分别为 `e00fa02af33fc7d8ac4aa3bd604ad7f83f734c53` / `8b728a6617db040318847176d6847f161684faa9` / `2de137fabc6dd1b4e61498d1f4396efc2f725125`。收到 PM 的 README-only 发布 `5d2d6abd5384db3cb1b973a90ef27b687657ca99` 后 fetch/实读，在保留两处未提交实现文件下快进原 detached HEAD；README/task/STATUS blob 变为 `59971531a25b202b0f6ff69f07010d486658a6bd` / `e00fa02af33fc7d8ac4aa3bd604ad7f83f734c53` / `2de137fabc6dd1b4e61498d1f4396efc2f725125`，消息箱指令 `f15-readme-start-5d2d6abd` 已显式回执。
+- `repository.go` 复用 F16 的 caller-owned DB、类型和 v7 表，用单条参数化 `QueryRow(...).Scan(...)` 从行中返回完整原样 `Scope/Allowed/Reason`。缺行返回零状态、`derrors.NotFound` 包 `sql.ErrNoRows`；依赖/SELECT 错误返回零状态和含原样 scope、event、phase、原 cause 的领域错误。成功仅记录读取调试事件，不改变 Core 或持久状态。
+- 实际 Reference 复核与上表取舍一致：Go 1.25.0 `database/sql` 的 `QueryRow/Scan` 延迟错误与 `ErrNoRows`，`modernc.org/sqlite@v1.54.0` 的 `QueryContext/Rows.Next` 支持真实底层错误；pinned `Xray-core@5ca6f4b7` 的 AlterInbound/Stats、`3x-ui@2730e4d` 的持久变化及后续 runtime 操作、`Xboard@4f48e61` 的中心资格筛选均与本仓库只读报告边界分开。采用现有 CounterRepo.Get 错误风格；拒绝从持久行推断当前 Core 已执行、3x-ui 的预写禁用/freshness、Xboard 的商业 plan 或同步拓扑。未复制外部代码。
+- `/usr/local/go/bin/go test ./internal/node/state/enforcement -run '^TestEnforcementRepoGet' -count=1 -v`：3 项 PASS、零 FAIL/SKIP。生产 `OpenStateDB→MigrateStateDB→F16 Upsert→F15 Get` 证明原样含空格 scope、阻断后允许的最近结果、不同 Type/ID 隔离、合法 false 与缺行区别、重开读回及读前后执行行/旧 Counter/Policy 不变。独立生产迁移库在真实已建表上诱发 SELECT 错，零状态且 `errors.As` 可见 `*sqlite.Error`；nil 依赖保结构化错误。`gofmt -l` 和 `git diff --check` 均无输出。
+
+PM 在唯一 PR 固定产品 head 独立验收并补记合并结果；F17 List、N06-F05 实际执行和当前 Core 状态仍属后继。
