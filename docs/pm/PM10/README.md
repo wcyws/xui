@@ -173,7 +173,7 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
-节点水位表示已入账lifetime，不是节点B周期分摊。F07 已提供完整当前 Binding 与可空已入账水位；后续 F12 仍需组合 F07、F05 全局 B cycle 与既有 GetClientPolicy，资格计算、节点持久限制执行回报及完整 F05 未同步状态仍缺。本类型不含synced/enforced/applied；正式 SSH/Controller polling 已按 #1459 消费 F11，HTTP/UI、Agent 周期/config writer、完整 latest/history/applied read model 及 PM07 applied 仍未接入。
+节点水位表示已入账lifetime，不是节点B周期分摊。F07 已提供完整当前 Binding 与可空已入账水位；F05 全局 B cycle 与既有 GetClientPolicy 已由 #1482 组合为全局资格只读服务 GetClientEligibility。后继 F12 仍需消费 F07 当前绑定候选，完成目标裁剪、SSH 下发和节点持久限制执行回报；完整 F05 未同步状态仍缺。本类型不含synced/enforced/applied；正式 SSH/Controller polling 已按 #1459 消费 F11，HTTP/UI、Agent 周期/config writer、完整 latest/history/applied read model 及 PM07 applied 仍未接入。
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
 
