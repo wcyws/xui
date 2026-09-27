@@ -8,7 +8,7 @@
 
 当前Supervisor `01a0e26d-fca7-7890-9646-cc5c1362bc4e` / turn `01a0e26d-fdf5-71a0-85f5-a9c3541d0275`，现场核Astra/high、danger-full-access/never、capi自有环境与 `/work/xui`。已完整取得[匹配策略交接](../archive/2026-09-27_MATCHED_POLICY_HANDOFF.md)及#1499 merge `f671760b`；前任最新turn自然completed/error=null且最后final明确交权后，原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1498#issuecomment-5855096403)；本任全局协调[#1500](https://github.com/wcyws/xui/issues/1500)。
 
-已派只读 `REVIEWER-1403-POSTMATCHED` / thread `01a0e271-9645-7991-86d0-63815e357537` / turn `01a0e271-9aa1-7081-8bc4-16c41c72a2ff`，Sol/max、full/never、非空turn与原生列表可见已核。任务仅判断PM07/08/10/01真实依赖，从七字段策略之后选择下一最小owner；不重复F09，不把完整Prepare/Push/Apply/全部限制及Agent一并塞进首片。当前无在途PM；正式Role终态仍以live消息箱/原turn为准。
+[Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5855141392)已自然completed/error=null/final、delivery123 accepted及原生归档；本次只核跨owner依赖，不是产品终验。当前唯一PM `PM10-1502` / thread `01a0e278-a640-74f2-88e6-44f9fb1fa01f` / turn `01a0e278-aac8-7e92-a456-7f60a4361841` 已实际Sol/max、full/never、非空turn和原生列表可见；assigned `/work/xui/.worktrees/pm10-n06-f02-1502`，唯一分支 `codex/pm10-n06-f02-node-policy-1502`，启动基线 `731f0abb`。[#1502](https://github.com/wcyws/xui/issues/1502)仅交N06-F02节点A纯判定：完整策略的显式A与准确node周期用量比较，返回决定、不执行Core，不计完整F02三点。PM独占Worker并负责产品合并/领域收口；本次全局状态由[#1503](https://github.com/wcyws/xui/issues/1503)同步。
 
 [#1494/#1497](https://github.com/wcyws/xui/pull/1497)已交七字段匹配策略/Bundle/Node单例持久接收，旧四字段显式Apply/store/collection业务保留；存储Applied不等于运行或限制成功。原PM10-1494与REVIEWER-1403-POSTELIG均自然completed/error=null/final、delivery121/110 accepted及原生归档读回；Worker由原PM独占收口，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5855026734)仍作证据，不恢复已结束角色。
 
@@ -67,7 +67,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 现有中心F11 repository仅从同一nodeID+ClientID的lifetime水位计新增，旧/重复累计不能倒退水位或用raw-reset ComputeDelta重加，不按boot/revision/新绑定另开账；node/inbound/outbound不能再扣用户B。B reset保留lifetime/raw/水位，迟报新增按中心收到时间计新周期，不能按UpdatedAt回填。PM09 latest/readiness或图表不是账本；90秒readiness阈值不得用于丢弃未入账旧累计。Relay producer仍须保证managed service identity不进入普通client maps，本轮不宣称完整Relay计量。
 
-上游同次Frozen、typed NodeRevision、C10-F08及纯Bundle均已交付；A节点额度/模式与B用户额度/启用/可空到期repository和生产2010/2011已具备，见下方能力表与对应PM证据，不重做迁移注册。A/B仍缺完整setter/reset/资格/下发，0仅保存、nil到期不定义资格。四字段collection policy不等于完整额度策略；完整C23-F09需真实独立策略/资格和caller同次compiled，不能空策略或全放行。生产timer、应用后maps匹配、完整Push/Apply与运行确认仍独立。
+上游同次Frozen、typed NodeRevision、C10-F08及纯Bundle已交；A额度/模式与B额度/启用/可空到期repository、生产2010/2011、中心全局B资格只读判定及七字段匹配策略/Bundle/Node持久接收均有对应PM证据，不重复派遣。完整setter/reset、F12独立资格同步、节点A/最近B评估执行仍须后继；#1502仅推进节点A纯判定。四字段显式collection业务保留，完整限制读侧拒绝缺字段。正式Controller每30秒同库SSH贡献入账已交，Agent周期、实际Core/maps配对、完整Push/Apply/限制重施加与运行确认仍独立。
 
 ## 2026-09-14 文档修复结果
 
