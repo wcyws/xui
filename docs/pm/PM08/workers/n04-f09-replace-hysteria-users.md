@@ -34,8 +34,6 @@ type ReplaceHysteriaUsersResult struct {
 - 核心证明是一条**真实官方 Core** 的用户认证与 payload 往返前后变化，覆盖保留/移除/新增的完整集合及未请求配置保持；再证明官方配置检查失败时有效文件和旧 Core 保持、零重启。受控命令环境只证明一次检查、至多一次重启及必要失败传播，须标明它并非生产 systemd。做必要编译和针对性回归；不做 OS/systemctl/status/proc/清理失败穷举矩阵，也不追覆盖率。
 - 不实现 N06-F08/F05/F09/F10、上层 Apply/Agent/策略/账本、其他协议重施加或完整恢复。关键产品/ownership 冲突或未授权删除沿 Worker→PM→Supervisor 处理；普通技术按 Reference 和现有代码自主完成。
 
-Worker 交付提交 SHA、路径、定向 PASS/FAIL/SKIP 和真实 Core/受控命令边界，经 mailbox `report delivered` 后自然 final。PM 在唯一 PR fixed head 独立验收、合并、同步领域/tracking/下游并收口资源。
-
 ## Worker 实施与证据
 
 - `ReplaceHysteriaUsers` 在有效文件同目录写候选，保留原访问模式；只调用一次 `TestConfig`。检查通过才原子替换文件并调用一次 `RestartActive`，成功返回其正 PID 状态。检查错误经 `TestConfigError` 保留官方结果和底层 cause；替换后失败带 `ConfigReplaced=true`。本函数不修改用户集合、策略、账本或运行 revision。
@@ -43,3 +41,4 @@ Worker 交付提交 SHA、路径、定向 PASS/FAIL/SKIP 和真实 Core/受控�
 - 固定官方 Xray `26.7.28/5ca6f4b` 的单条集成测试以同一完整配置中的 `auth/email/level` 生成前后两份过滤配置：保留用户前后认证与 payload 往返、移除用户前成功后失败、新增用户前失败后成功；未请求 Hysteria 入站及 VLESS 身份前后仍可往返，其他 JSON 配置相同。官方检查拒绝后有效文件字节和已运行 Core PID 保持、零重启，原允许用户继续往返。测试仅以本地脚本控制 `systemctl` 命令和临时进程；这证明真实 Core 行为，不是生产 systemd 部署证明。
 - 受控命令定向测试证明一次检查、检查拒绝零重启、替换后仅一次重启调用及原 `systemctl` 退出 cause 保留。命令：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/xray -run '^(TestReplaceHysteriaUsers|TestRuntimeStatusProviderRestartActive|TestTestConfig)' -count=1 -v`；10 个顶层测试 PASS、0 FAIL、0 SKIP。`gofmt` 与 `git diff --check` 通过。
 - 交接 N06-F08：输入须为同次真实配置的完整 JSON，全部 Hysteria `settings.clients` 已按当前限制过滤；`err==nil` 且 `RuntimeStatus.PID>0` 才表示本次 Core 已重建，`ConfigReplaced=true` 加错误表示有效文件已换但运行未确认。N06-F05 在重建后重施加全部当前限制才可报告业务 ready；两后继当前仍未实现。
+- PM 在唯一 PR 固定产品 head `e2c24126c505f363c9f864c7216cd3f8d0585cf0` 独立核三 Go/任务 blobs 与 Worker `81349004` 相同，并定向重跑官方 pinned Xray 的真实认证/payload、检查拒绝保旧/零重启及原重启 cause 三项测试：3 PASS、0 FAIL、0 SKIP。七个允许路径、catalog 534 行仅 N04-F09 六语义字段、`gofmt -l` 与 `git diff --check` 均通过；[固定验收记录](https://github.com/wcyws/xui/pull/1555#issuecomment-5857332175)。#1561 全局要求已由 PM 与 Worker 实际读入/集成，Worker delivery #200；真实产品能力仍止于本 provider。
