@@ -135,6 +135,12 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 在途子片：N03-F15 节点执行状态精确读取
+
+[Function #1540](https://github.com/wcyws/xui/issues/1540) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1540`、唯一分支 `codex/pm10-n03-f15-enforcement-get`、原基线 `bd3911f09b16ac1792e919659d048d1a4859e47b`。#1541 STATUS 文档 `e9a17cde0a000690eded77648c777eaad363b0a1` 已实读并随 main `766624e4fb7ea685c132644c1b1cfb4635b0e752` 快进集成，blob `2de137fabc6dd1b4e61498d1f4396efc2f725125`。[冻结 task](workers/n03-f15-enforcement-get.md) 记录本轮官方 Go SQL/driver/Reference 实读、输入输出、错误与 Worker 精确 allowlist。
+
+本片仅补 `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).Get(counters.TrafficScope{Type,ID}) (enforcement.EnforcementState,error)`：从已交 F16 的生产 v7 表按原样完整 `(scope_type,scope_id)` 读最近 caller 报告的 `Allowed/Reason`。缺行返回零状态与可识别 NotFound/`sql.ErrNoRows`，不同于合法 `Allowed=false`；真实 DB/扫描错误返回零状态并保原 cause。读取无副作用，不将持久报告当成当前 Core 执行证据，不补默认、不加 schema/第二 truth。F17 List、N06-F05 执行与 Core 重建后重施加仍属后继；本段冻结/派遣不计产品交付。Zcode 派遣点：`none(quota 主线必需读取前置不可投)`；fresh 四公开 ready/review Issue/PR 队列为空，#287/#288/#289/#292 的 Reference/UI DTO/PM16 asset/PM15 formatter 触发均未出现。
+
 ## 已验收子片：N03-F16 节点执行状态持久写入
 
 [Function #1536](https://github.com/wcyws/xui/issues/1536) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。正式 PM `PM10-1536`、唯一分支 `codex/pm10-n03-f16-enforcement-upsert`，原基线 `1e1340792322f886364baedd7456dd6b65c31b87`；已实读并快进集成全局 STATUS #1538 的文档 `a605275522764612ab0d893aa17f9f4b5df06660` / main `70a8eb5116a375340f4207093e41334d8b69a647`，STATUS blob `11f021912fb0dabcfc14860697912b3b3ed6e145`。本轮冻结合同和实际 Reference 见 [N03-F16 task](workers/n03-f16-enforcement-upsert.md)。
@@ -143,7 +149,7 @@
 
 产品状态：合同由 `44bd4122337d4bfd582ca9ae2d612b6f1cfc36e1` 冻结至唯一 [PR #1539](https://github.com/wcyws/xui/pull/1539)。唯一正式 Worker `WORKER-PM10-1536` 从干净 detached `fb6cadac599d963d77c3db03d08c11d2823f1fcf` 在独立项目工作树启动；原生 thread `01a0e308-b4a2-7241-9514-86a2d9b0e737` / 非空 turn `01a0e309-1b21-7df0-86a7-c78a817f69cf`，实核 Sol/high、danger-full-access/never、capi 自有环境及列表可见。Worker 实读冻结 task/README/STATUS；PM 核 task blob `35b2cad3fc3b36a28a5dfb2a163b8ca3bb172f55`、README blob `c9c0ec75fad2d7d001fbe4ca2aaf8f57b94586df`、STATUS blob `11f021912fb0dabcfc14860697912b3b3ed6e145` 且 `a6052755` 为祖先；之后 README-only `5658c9e8` 已传 Worker 并实核集成后 README blob `20dd7e88f6fd3da5a9d28e50b985d61de2effc5d`。Worker 仅在四条原 allowlist 提交 `b64e84e9d83b38d3686f438d7536db694ae8b134`，自然 completed/error=null，消息箱 delivered #163 已由 PM 在[固定产品 head 验收](https://github.com/wcyws/xui/pull/1539#issuecomment-5856291828)后接受。
 
-新增 v7 对旧测试的固定 v6/traffic 三定义期望产生[精确影响](https://github.com/wcyws/xui/issues/1536#issuecomment-5856252257)。PM 在 Worker 产品 head 定向复现失败，获 Supervisor 单 PR 精确授权后仅机械更新 `internal/node/state/core/migrate_test.go` 和 `internal/node/state/trafficpolicy/repository_test.go`，提交 `4cdef08253c854013daa0aaf1243f4e63910ece3`；PM01 对 Core 的永久 ownership 不变，Core/trafficpolicy 生产代码和旧迁移未改。PM 在干净固定 head 独立运行 core、trafficpolicy、enforcement 三个受影响包全部 PASS，其中定向迁移 9 项、策略迁移 2 项、Upsert 3 项全 PASS、零 FAIL/SKIP；真实 `OpenStateDB→MigrateStateDB→Upsert` 完成同 scope 更新、重开读回、旧 counter/policy 保持和 driver cause 证明，历史升级/失败重试仍通过。两 catalog 仅 N03-F16 六个获准语义字段改变。F15 Get、F17 List、F05 实际执行、Apply/Agent、Core/maps 配对、资格与额度判定均为后继。Zcode 派遣点 `none`（本片 schema/quota 主线前置禁止 sidecar；公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未触发）。
+新增 v7 对旧测试的固定 v6/traffic 三定义期望产生[精确影响](https://github.com/wcyws/xui/issues/1536#issuecomment-5856252257)。PM 在 Worker 产品 head 定向复现失败，获 Supervisor 单 PR 精确授权后仅机械更新 `internal/node/state/core/migrate_test.go` 和 `internal/node/state/trafficpolicy/repository_test.go`，提交 `4cdef08253c854013daa0aaf1243f4e63910ece3`；PM01 对 Core 的永久 ownership 不变，Core/trafficpolicy 生产代码和旧迁移未改。PM 在干净固定 head 独立运行 core、trafficpolicy、enforcement 三个受影响包全部 PASS，其中定向迁移 9 项、策略迁移 2 项、Upsert 3 项全 PASS、零 FAIL/SKIP；真实 `OpenStateDB→MigrateStateDB→Upsert` 完成同 scope 更新、重开读回、旧 counter/policy 保持和 driver cause 证明，历史升级/失败重试仍通过。两 catalog 仅 N03-F16 六个获准语义字段改变。唯一 PR #1539 已 MERGED 为 `bd3911f09b16ac1792e919659d048d1a4859e47b`，#1536 CLOSED；Worker 自然 final/accepted 后原生归档，两干净任务树及分支已精确回收。F15 Get 正在 #1540 独立实施；F17 List、F05 实际执行、Apply/Agent、Core/maps 配对仍为后继。Zcode 派遣点 `none`（本片 schema/quota 主线前置禁止 sidecar；公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未触发）。
 
 ## 已验收子片：N06-F07 VLESS 恢复消费者
 
@@ -228,7 +234,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 - 策略存取：[N03-F23/N03-F24](workers/n03-f23-n03-f24-full-collection-policy.md) 已完整保存/单次读取四字段 collection policy：mode 及 client/inbound/outbound identity maps。mode-only reader 仅兼容委托；production MigrateStateDB 已组合 traffic/slots migration，PM08 N08-F04 已调用真实 store，成功/失败不修改 counters/cycle。旧 build failure 已解决，不是当前 blocker。
 - 中心身份与编译：PM04 已提供稳定 `XrayUserStatIdentity` 和绑定视图。PM06 以显式统计身份覆盖 Core email，返回同次 JSON、ClientIdentities、InboundBindings，CompiledNode 也携带 OutboundIdentities；PM17 持久预览已从同次事务冻结输入并消费 compiler。编译产物不等于节点已应用事实，不能重新推断 display email 或伪造运行映射。
 - 热移除：[N06-F06 #1205](workers/n06-f06-disable-vless-client-1203.md) 已消费真实 N04-F08。`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 顺序处理给定目标，首错保 cause/失败 tag 并停止，先前成功不回滚；空目标报错。官方固定 Xray 验证证明两个指定入站移除、控制用户及未请求入站不动。PM08 consumer 交接已同步，不重复恢复产品任务。
-- 热添加前置：[PM08 N04-F07 #1524](../PM08/workers/n04-f07-add-vless-user.md) 已在唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 提供 `xray.NewUserProvider(endpoint).AddVLESSUser(ctx, inboundTag, xray.VLESSUser{UUID, CoreEmail, Flow})`，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)官方 pinned Xray 双入站真实认证/数据与原错误通过。endpoint/context/tag 及 UUID/实际 Core 统计身份/Flow 由后继 caller 从对应实际配置显式提供；已交 F01 Plan 只含目标/决定，policy maps 不含认证材料，不能由它们推导 UUID 或 Flow。N06-F07/F05 尚未实现，热添加 leaf 不等于限制已执行或 Apply 成功。
+- 热添加前置：[PM08 N04-F07 #1524](../PM08/workers/n04-f07-add-vless-user.md) 已在唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 提供 `xray.NewUserProvider(endpoint).AddVLESSUser(ctx, inboundTag, xray.VLESSUser{UUID, CoreEmail, Flow})`，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)官方 pinned Xray 双入站真实认证/数据与原错误通过。endpoint/context/tag 及 UUID/实际 Core 统计身份/Flow 由后继 caller 从对应实际配置显式提供；已交 F01 Plan 只含目标/决定，policy maps 不含认证材料，不能由它们推导 UUID 或 Flow。N06-F07 已由 #1533 消费该 provider，F05 尚未实现；这两个叶子不等于完整限制已执行或 Apply 成功。
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；运行 Core 与完整限制执行仍由后继闭合。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
 
@@ -311,6 +317,8 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n03-f15-enforcement-get](workers/n03-f15-enforcement-get.md)
+- [n03-f16-enforcement-upsert](workers/n03-f16-enforcement-upsert.md)
 - [n06-f04-evaluate-client-policy](workers/n06-f04-evaluate-client-policy.md)
 - [n06-f01-evaluate-all-policies](workers/n06-f01-evaluate-all-policies.md)
 - [n06-f03-evaluate-inbound-policy](workers/n06-f03-evaluate-inbound-policy.md)
