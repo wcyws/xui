@@ -7274,14 +7274,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 列出执行状态。 |
-| Input | 无 |
-| Output | []EnforcementState |
+| Responsibility | 原样完整列出最近调用方报告的 Node 持久执行结果；列表不证明当前 Core 执行状态。 |
+| Input | 无业务参数；constructor 接收调用方已打开并完成生产迁移的 Node SQLite。 |
+| Output | `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).List() ([]enforcement.EnforcementState,error)`；四种 scope 全量按 `(scope_type,scope_id)` 升序，保留原样 Type/ID/Allowed/Reason 与合法 `false`；空表为非 nil 空切片，失败 nil 列表且保原 cause。 |
 | Caller / actor | node modules through state interfaces |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | ENFORCEMENT_REPO_LIST |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读生产 Node v7 `enforcement_states` 的最近 caller 报告，不改 Counter/Policy/Core，不加 schema、筛选/分页或第二 truth。当前无 F17 生产 caller；F05 必须真实动作成功后写 F16，Core 重建后仍重施加全部限制，不能凭记录相同跳过。 |
+| Result / debug | `ENFORCEMENT_REPO_LIST` / `node.enforcement_repo_list_failed`；真实 query/scan/iteration/close 错误按 `phase=dependencies|query|scan|rows|close` 保原 cause，任何失败无部分列表。 |
+| Minimal verification | 生产 `OpenStateDB→MigrateStateDB→F16 Upsert→F17 List`；四 scope/原样值与 `false`、最近覆盖、排序、空表、关闭重开、只读不改旧 Counter/Policy/执行行，真实 SQLite 查询和扫描错误保 cause/无部分列表；定向本包测试。 |
 
 
 ## N03-F18 — `EventRepo.Append(event)`
