@@ -137,7 +137,19 @@
 
 ## 已验收子片：N06-F02 节点 A 纯判定
 
-[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1505](https://github.com/wcyws/xui/pull/1505)。`quota.EvaluateNodePolicy(policy trafficpolicy.TrafficPolicyDocument, nodeCycleUsage int64) (quota.Decision,error)` 是已交的纯判定：caller 先从同一 Node 的 `CurrentTrafficPolicy(ctx)` 读完整七字段，再以准确 `CounterRepo.Get({Type:"node",ID:nodeID})` 取持久 `CycleUsage`；读错保原 cause，不造默认。函数 `ValidateFull()` 后只比较显式 A；`usage>=quota` 拒绝 `node_quota`，含 A0/usage0，未达允许且原因空。无 DB/写入、mode 重算、manual 状态或执行动作。[冻结 task 与实施证据](workers/n06-f02-evaluate-node-policy.md)保存实际 Reference/路径；PM 在固定 head `7e7fb390c51321d29b1c0421b3a69a2740923852` [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)：production Node SQLite 重开双 reader、准确周期/阈值/旧四字段/真实读错/无持久修改，本包 2 顶层+8 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。生产 N06-F01 caller、F03/F04/F05、实际限制执行、Apply 和 Agent 属后继；完整 F02 三点不计。
+[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1505](https://github.com/wcyws/xui/pull/1505)。`quota.EvaluateNodePolicy(policy trafficpolicy.TrafficPolicyDocument, nodeCycleUsage int64) (quota.Decision,error)` 是已交的纯判定：caller 先从同一 Node 的 `CurrentTrafficPolicy(ctx)` 读完整七字段，再以准确 `CounterRepo.Get({Type:"node",ID:nodeID})` 取持久 `CycleUsage`；读错保原 cause，不造默认。函数 `ValidateFull()` 后只比较显式 A；`usage>=quota` 拒绝 `node_quota`，含 A0/usage0，未达允许且原因空。无 DB/写入、mode 重算、manual 状态或执行动作。[冻结 task 与实施证据](workers/n06-f02-evaluate-node-policy.md)保存实际 Reference/路径；PM 在固定 head `7e7fb390c51321d29b1c0421b3a69a2740923852` [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)：production Node SQLite 重开双 reader、准确周期/阈值/旧四字段/真实读错/无持久修改，本包 2 顶层+8 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。N06-F03 可调用子片见下；生产 N06-F01 caller、F04/F05、实际限制执行、Apply 和 Agent 属后继；完整 F02 三点不计。
+
+## 已交付子片：N06-F03 编译成员与节点父限制纯判定
+
+[Function #1508](https://github.com/wcyws/xui/issues/1508) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1511](https://github.com/wcyws/xui/pull/1511)；正式 PM10-1508 / thread `01a0e28c-ae75-7c71-9200-ddb1e81e7319`、唯一分支 `codex/pm10-n06-f03-inbound-policy-1508`。原产品基线 `0fbeb5e4`；已完整读取 #1510 STATUS `352b75a2` 并在本分支 fast-forward 集成 main `77df8473fe409fd34936ac6986bacd91483facb6`。[冻结 Worker task 与真实 Reference/实施证据](workers/n06-f03-evaluate-inbound-policy.md)先于派遣发布并随唯一产品分支集成。
+
+真实成员来源：PM04 `NodeClientBinding.Enabled` 是每 Client/Node 关系，`drafts.previewSnapshot.projectInbound` 只投已启用且引用入站的成员，但保留每个 Draft 入站；同次 `CompiledNode.InboundBindings` 经已交 `BuildTrafficPolicy` 原序进入完整七字段的 `InboundMembership{InboundID,Protocol,ClientIDs}`。中心 B 拒绝的 Client 仍保成员；空成员入站仍可留 Core 配置。Node `CurrentTrafficPolicy` 从同一 singleton 严格读完整七字段；没有入站级 Enabled/manual、独立额度或第二真相。
+
+本片冻结 `quota.EvaluateInboundPolicy(binding trafficpolicy.InboundMembership, parent quota.Decision) quota.Decision`：`binding` 是上述已校验完整策略的一个成员项，`parent` 是同次完整策略与准确 node 周期成功执行 F02 的决定。父拒绝先给 `parent_disabled`；父允许且零编译成员给 `no_members`（只说明没有绑定业务成员，不停用入站）；其余允许/原因空，B 资格留后继 F04。无 reader/error/DB/Core/写入；上游读错/F02 错由未来 F01 保原 cause。3x-ui 实际有独立入站开关/额度，XUI 没有；Xray-core 入站与用户操作分离，Xboard 中心候选/商业默认不适用。实际 Reference commit/文件和采用拒绝理由见 task。生产 F01 caller 尚未接入，只交可调用子片，不计完整 F03 三点或实际 enforced/Apply/运行。F04/F01/F05、Core/maps 配对、Prepare/Push/Apply 与 Agent 保持后继；无获准未完成债。
+
+唯一正式 Worker `WORKER-PM10-1508` 从冻结提交 `62e2ff65b4b6f83d5c35f4c811e771e4e474e2fd` 在独立干净 detached 工作树启动；thread `01a0e292-325a-7003-911b-2f69ea55cdd6`、非空 turn `01a0e292-878f-75d3-a3a4-884dda4cf632` 实核 `gpt-6-sol/high`、danger-full-access/never，最终自然 `completed/error=null`。产品提交 `db37192fc65787392be9254e81be9e4a50c2381e` 与证据提交 `1a46ad5d2dd5872112904beca4f70f0680d78c24` 已快进到唯一分支。PM 在 assigned 工作树独立读四个获准 Go 路径和文档/catalog 差异，运行 `PATH=/usr/local/go/bin:$PATH go test ./internal/node/quota -run '^TestEvaluateInboundPolicy' -count=1 -v`：真实来源链与纯判定 2 顶层/4 子例 PASS、0 FAIL/SKIP；`gofmt -l` 无输出、`git diff --check` 通过。真实 Controller SQLite Binding→Draft 编译→匹配七字段→Node SQLite 单例/准确 `CycleUsage`→F02→F03，证明允许、A 恰达额先拒绝、关闭绑定后空成员、B 拒绝仍保成员，以及持久状态/输入不变；缺计数、负周期和完整策略读错保 cause。固定 head PR 验收与合并证据记录在 PR 与 #715，不把测试用 caller 当生产 F01。
+
+Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`codex-review` 的 OPEN Issue/PR 均空；本片是主线必需的 quota enforcement 前置，协议禁止投递。Reserve #287 无新 accepted Reference manifest ID、#288 无本片已接受 UI DTO provider/corpus、#289 无 PM16 asset brief、#292 无 PM15 formatter/version 变化，四项仍为 OPEN `zcode-reserve`，均未触发本轮投递）。
 
 ## 已交付子片：C23-F12 中心资格只读判定
 
@@ -175,7 +187,7 @@
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；运行 Core 与完整限制执行仍由后继闭合。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
 
-仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交节点 A 父决定之后的 N06-F03/F04→F01→F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
+仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交节点 A 与入站可调用子片之后的 N06-F04→F01→F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
@@ -254,6 +266,7 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n06-f03-evaluate-inbound-policy](workers/n06-f03-evaluate-inbound-policy.md)
 - [n06-f02-evaluate-node-policy](workers/n06-f02-evaluate-node-policy.md)
 - [c09-f07-client-node-view](workers/c09-f07-client-node-view.md)
 - [c23-f09-collection-policy-projection](workers/c23-f09-collection-policy-projection.md)

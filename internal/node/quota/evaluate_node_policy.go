@@ -7,7 +7,8 @@ import (
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 )
 
-// Decision is the Node A parent decision for later local policy evaluation.
+// Decision is a local policy decision; Node A supplies the parent decision
+// consumed by later inbound and client policy evaluation.
 type Decision struct {
 	Allowed bool
 	Reason  string
