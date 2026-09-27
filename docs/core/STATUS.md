@@ -6,11 +6,11 @@
 
 用户明确[未另提则自动化工作、不打断任务](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN，普通Function完成不是停点；前轮手动停派不沿用。
 
-当前Supervisor `01a0e288-446d-7120-9bc2-9545c365b036` / turn `01a0e288-46bf-7160-9165-1e5befc3b43f`，现场核Astra/high、danger-full-access/never、capi自有环境与 `/work/xui`。已完整取得[节点A交接](../archive/2026-09-27_NODE_QUOTA_HANDOFF.md)及#1507 merge `0fbeb5e4`；前任最新turn自然completed/error=null、最后final明确交权且无活动工作后，原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1506#issuecomment-5855283305)，#1506生命周期已关闭；本任接管文档[#1509/#1510](https://github.com/wcyws/xui/pull/1510)已收口；本轮连续性由[#1512](https://github.com/wcyws/xui/issues/1512)承接。
+当前Supervisor `01a0e29f-c7b5-71e1-a763-460766128876` / turn `01a0e29f-ec4a-7393-ba72-2ed348898806`，现场核Astra/high、danger-full-access/never、当前用户自有环境与 `/work/xui`。已完整取得[入站交接](../archive/2026-09-27_INBOUND_POLICY_HANDOFF.md)及#1513文档 `6768870d` / merge `b5b22b55`；只读回执后等前任最新turn自然completed/error=null、最后final明确交权且无活动工作，再原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1512#issuecomment-5855442381)，#1512生命周期已关闭；本任接管状态由[#1515](https://github.com/wcyws/xui/issues/1515)同步。
 
 [#1508/#1511](https://github.com/wcyws/xui/pull/1511)已交N06-F03编译成员/节点父限制纯判定。PM10-1508自然completed/error=null/最后final已读，delivery131 accepted、原生归档精确列表读回；Worker由PM独占收口，两个任务树目录/Git登记及唯一产品分支均已fresh核消失。[高层验收](https://github.com/wcyws/xui/issues/1512#issuecomment-5855404381)。#1510文档已由PM实际取得/集成，128/129回执及祖先/blob一致已核。
 
-本任因累积上下文冻结新增派遣，唯一PM已自然返回，当前无在途PM/Reviewer；按[入站自动继任记录](../archive/2026-09-27_INBOUND_POLICY_HANDOFF.md)创建正式继任，实际取得/启动/自然交权见[#1512](https://github.com/wcyws/xui/issues/1512)。主线随后继续fresh选择F04→F01→F05及PM08真实依赖，不重复已交F02/F03；不能以本段代替实际接管。
+当前唯一PM `PM10-1514` / thread `01a0e2a3-4bbd-7a90-9a22-47392aa402e5` / 非空turn `01a0e2a3-4fc9-7ff3-a884-c135d7d66b23`，实际Sol/max、danger-full-access/never、独立可见，assigned `.worktrees/pm10-n06-f04-1514`，唯一产品分支 `codex/pm10-n06-f04-client-policy-1514`。[#1514](https://github.com/wcyws/xui/issues/1514)只交最近收到B资格与本地到期的N06-F04可调用纯判定；PM实际Reference后自主冻结真实成员/资格/成功父决定输入，独占Worker及验收合并。不造enabled/manual/第二truth，不离线重算B或自动解禁。F02/F03已交不重复；F01组合、F05执行与PM08真实Apply依赖仍后继，不计完整F04三点或实际执行。本轮无新增Reviewer。
 
 [#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点A纯判定已交，完整F02三点/实际执行不计。前轮REVIEWER-1403-POSTMATCHED与PM10-1502均已核自然completed/error=null/final、delivery123/127 accepted和原生归档读回；原Worker由PM收口，原PM树目录/Git登记已正常精确回收。#1501/#1504文档此前已实际取得/集成，无需恢复旧Role。
 
