@@ -6,7 +6,13 @@
 
 用户本轮使用[资格子片后的完整提示词](../archive/2026-09-27_ELIGIBILITY_HANDOFF.md)启动正式继任，并明确[未另提则自动化工作、不打断任务](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)仍OPEN；前轮手动交接已执行，其停派要求不沿用。当前继续fresh选择最小owner任务，普通Function完成不是停点。
 
-Supervisor `01a0e235-e6c2-7941-9568-df66f536885e`，实际turn `01a0e235-e8b9-7231-bc61-53e40b69d382` 已核Astra/high、danger-full-access/never、自有环境与/work/xui。前任 `01a0d3d8-eed2-7263-ba1e-29867a76d6cd` 最新turn `01a0e116-447e-75d0-a05a-3dec48e2bf8c` 经同一App Server thread/read(includeTurns=true)确认自然completed/error=null，最后final_answer明确交还共享写入权；原生归档及archived精确cwd读回完成，再takeover原SUPERVISOR映射，保留accepted关系，inbox空。前轮#1488/#1491已收口；本轮接管文档[#1492](https://github.com/wcyws/xui/issues/1492)。起点main=origin/main=`5b47957a2d41d5fcf30ad44249df6d9fdbd2618a`，tracked clean仅.local；无未返回PM/Reviewer，40远端heads/35openPR，余下4条均为已记录mirror/PM17保全，四公开Zcode队列空。
+Supervisor `01a0e235-e6c2-7941-9568-df66f536885e`，实际turn `01a0e235-e8b9-7231-bc61-53e40b69d382` 已核Astra/high、danger-full-access/never、自有环境与/work/xui。前任自然completed/error=null及final交权、原生归档读回、takeover原SUPERVISOR并保留accepted关系已完成，[接管实证#1492](https://github.com/wcyws/xui/issues/1492#issuecomment-5854705107)。#1493已合并fd840ff4，原始交接逐字核对及自动推进提醒均已入链。共享根/.local与指定保全资源保持。
+
+[Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5854789156)已验收：唯一下一项为PM10/C23-F09完整匹配策略→现有Bundle/Node存取的不可分直接消费子片，不先派完整Apply。REVIEWER-1403-POSTELIG原thread01a0e238-e701-7a20-8f1c-ec20861a02f5最新turn01a0e239-02d8-7793-8e73-7cbffbb1d903自然completed/error=null/final，delivery110 accepted，原生归档读回；不恢复旧Reviewer。
+
+当前产品[#1494](https://github.com/wcyws/xui/issues/1494)，tracking[#715](https://github.com/wcyws/xui/issues/715)，task `docs/pm/PM10/workers/c23-f09-matched-policy.md`。正式PM10-1494/thread01a0e246-46f7-7222-bb72-27603ae080c6已在原生managed worktree实际路径 `/home/capi/.codex/worktrees/traffic-policy-bundle/xui` 启动，唯一branch `codex/pm10-c23-f09-matched-policy-1494`、入口d676e6f3/source fd840ff4，非空turn01a0e246-64b2-76c1-adbd-2ca54d81a6c0、Sol/max/full/never及独立列表已核。工具不提供目标根参数，此路径为本次明确assigned；PM保持原树，Supervisor按managed artifact收口。PM冻结精确合同后独占唯一Worker及产品验收/合并；全局协调[#1495](https://github.com/wcyws/xui/issues/1495)。
+
+本片从同一已持久revision的Compiled、显式NodeQuota和真实ClientEligibilityService生成完整策略：原四字段maps/mode保持，增加A bytes、B资格/原因/可空到期、同次入站协议与成员。只对不同ClientID读一次资格，同一now；拒绝用户仍保留映射。旧v5四字段仅供采集，完整限制路径识别缺字段而失败；不补默认、不建第二truth/新表/policyID/事务回滚。明确授权PM10集成PM07 `collection_bundle.go`及两个定向测试、PM08必要`apply_policy_test.go`及#1494列明的精确current文档/catalog边；永久owner不变。真实Controller→F09→Bundle→Node单例重开证明只到策略持久接收，不能冒称enforced/applied、完整F09/Prepare/Push/Apply/F12/Agent。A0仅透传，执行留N06；任何业务删除仍先说明并请用户确认。正常Zcode核验none：本片主线shared contract/provider不可投，四公开Issue/PR队列为空，相关Reserve无新触发。
 
 PM10 C23-F12中心资格只读子片[#1482/#1485](https://github.com/wcyws/xui/pull/1485)已交：fixed产品261436f0b6e822efc055666932b8946dee039a63、exact final05e90af8a6dd953b21d4e22c779cb03999c15661、merge391b8d67e732e18fdc442b53b8ae5fc5953f64d7；final/merge整树e0989806fd872756cffafad3537afacb42bc0e85，fixed/final/merge的controller/traffic tree均974b6aa1cce1bb98a8597726140e363ee037c803。[task](../pm/PM10/workers/c23-f12-client-eligibility.md)、[PM验收](https://github.com/wcyws/xui/pull/1485#issuecomment-5852619418)、[Supervisor高层核对/生命周期](https://github.com/wcyws/xui/issues/1488#issuecomment-5852655720)。仅六路径；CSV只有C23-F12六字段，534 IDs/name/owner/points/calls/callers/edges/API不变。
 
@@ -14,11 +20,11 @@ PM10 C23-F12中心资格只读子片[#1482/#1485](https://github.com/wcyws/xui/p
 
 PM10 README原176行旧句通过[#1489/#1490](https://github.com/wcyws/xui/pull/1490)单行纯doc修正，merge24c2459b5caa21d7c5ef6fea6d3f1924372b7986，产品不变。最终包在[#715 body](https://github.com/wcyws/xui/issues/715)；PM07[#7](https://github.com/wcyws/xui/issues/7#issuecomment-5852628905)、PM08[#41](https://github.com/wcyws/xui/issues/41#issuecomment-5852629025)、PM09[#805](https://github.com/wcyws/xui/issues/805#issuecomment-5852629156)已收到精确公开接口，已读回，不唤醒已结束Role。
 
-PM10-1482原thread01a0d3dd-5d3b-7df0-ad6b-9f3d14fbfcef最新turn01a0e116-ce1e-7600-bb08-1abddf4fea02自然completed/error=null，desc首25items核最后final_answer；delivery108 accepted、原生归档列表读回，精确干净detached PM树已正常回收，目录/Git登记和产品/doc分支均无。Worker105由PM独占自然final/accepted/归档/回收，Supervisor未查看或联系Worker。当前无未返回PM/Reviewer；旧PM00空Worker仅未materialize保留，不恢复。
+PM10-1482原thread01a0d3dd-5d3b-7df0-ad6b-9f3d14fbfcef最新turn01a0e116-ce1e-7600-bb08-1abddf4fea02自然completed/error=null，desc首25items核最后final_answer；delivery108 accepted、原生归档列表读回，精确干净detached PM树已正常回收，目录/Git登记和产品/doc分支均无。Worker105由PM独占自然final/accepted/归档/回收，Supervisor未查看或联系Worker。该片无遗留未返回PM/Reviewer；本轮新PM见上，旧PM00空Worker仅未materialize保留，不恢复。
 
 已交F07绑定、F05账本、GetClientPolicy和F11入账不重做；本片资格判定也不再列为缺provider。完整F09组合资格与同次compiled maps、额度策略、F12目标裁剪/SSH/节点持久执行回报、F11生产触发、Push/Apply/实际Core-maps配对/Agent周期仍后继。PM07#1477同次revision+四字段Bundle、PM10#1467投影、PM17Frozen/revision、PM06builder及PM00#1459正式30秒同库/共享SSH贡献轮询均已交，不重派。单加tick不能保证配对，[Reviewer修正](https://github.com/wcyws/xui/issues/1403#issuecomment-5815132957)继续有效；不把多缺provider全链当首个叶子DoD。PM06旧task首段矛盾已交owner#298，勿为文字恢复旧Role。
 
-收口fresh40远端heads/35openPR，无孤儿；四Zcode公开队列空，none：本片主线必需资格provider不可投，#287无新Reference ID、#288无相关DTO、#289无PM16brief、#292无formatter变化。共享根/.local、c002及锁/HEAD9dbd7b90/clean、六refs/pm17-preserve、完整归档/旧stack.bundle、role-probe两树、旧#222/#223和PM17保全heads保持。共享/work/xui永不回收。
+上一片收口fresh40远端heads/35openPR，无孤儿；四Zcode公开队列空，none：本片主线必需资格provider不可投，#287无新Reference ID、#288无相关DTO、#289无PM16brief、#292无formatter变化。共享根/.local、c002及锁/HEAD9dbd7b90/clean、六refs/pm17-preserve、完整归档/旧stack.bundle、role-probe两树、旧#222/#223和PM17保全heads保持。共享/work/xui永不回收。
 
 ## 当前产品推进
 
