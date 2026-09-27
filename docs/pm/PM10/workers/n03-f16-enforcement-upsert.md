@@ -54,4 +54,12 @@ Worker 提交产品与本 task 的实际实施、Reference 复核、验证命令
 
 PM 收件箱 `PM10-1536`，Worker `WORKER-PM10-1536`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一 DB `/work/xui/.local/role-mailbox/state.sqlite3`。双方按 `docs/core/CODEX_ROLE_WORKFLOW.md` 的“通信等待与续跑/收口与自动交接”报告、回执、验收，不启动父 turn。Worker 首次核原生 thread/非空 turn、模型/effort/权限/cwd/HEAD/自有环境和独立列表可见并 report status；不读/管理/等待 Zcode，不展开 #1535 或归档 Role。
 
-待补：Worker 冻结提交及实际 thread/turn/版本回执、产品提交、固定 head 验收与最终边界。
+## Worker 实施证据
+
+- 原生独立 Worker thread `01a0e308-b4a2-7241-9514-86a2d9b0e737`、非空 turn `01a0e309-1b21-7df0-86a7-c78a817f69cf`，实际 `gpt-6-sol/high`、完全访问/never；`capi` 自有 HOME/CODEX_HOME/auth、列表可见。启动时干净 detached HEAD `fb6cadac599d963d77c3db03d08c11d2823f1fcf`，task/README/STATUS blob 分别为 `35b2cad3fc3b36a28a5dfb2a163b8ca3bb172f55` / `c9c0ec75fad2d7d001fbe4ca2aaf8f57b94586df` / `11f021912fb0dabcfc14860697912b3b3ed6e145`。收到 PM 发布的 README commit `5658c9e82b69ee860a9fefa123f8a8befbc9a85b` 后 fetch、实读并在不丢未提交产品文件的前提下快进原 detached HEAD；集成后 README blob `20dd7e88f6fd3da5a9d28e50b985d61de2effc5d`，task/STATUS blob 不变；消息箱已回执版本。
+- `migrations/node/traffic/migrations.go` 在既有 v2/v3/v5 定义尾部追加 v7 `create_enforcement_states`；`internal/node/state/enforcement/repository.go` 用 caller-owned `*sql.DB` 执行一条参数化 SQLite UPSERT，按原样复合 scope 仅替换 `allowed/reason`，结构化失败保 scope/phase/底层 cause，成功记录 `ENFORCEMENT_REPO_UPSERT`。
+- 实际 Reference 复核：`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.go:38-102` 与 `app/stats/command/command.go:30-60` 证明运行用户修改和 Stats 读取属 Core 操作，F16 不调用它们；`3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/inbound_disable.go:13-130`、`inbound_traffic.go:28-100`、`inbound_traffic_apply.go:29-100` 将持久变化与后续 runtime 操作分开，本片不采用其预写禁用、best-effort 重启或 freshness 解禁；`Xboard@4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Models/User.php:159-171`、`app/Services/ServerService.php:90-109` 仅说明中心资格筛选，本片不重算 B；`modernc.org/sqlite@v1.54.0` 的 `conn.go:1049-1063,1314-1322`、`stmt.go:95-125` 支持绑定单语句并保实际 driver 错误。未复制外部代码。
+- `/usr/local/go/bin/go test ./internal/node/state/enforcement -run '^TestEnforcementRepoUpsert' -count=1 -v`：三项 PASS、零 FAIL/SKIP。生产 `OpenStateDB→MigrateStateDB→Upsert` 覆盖同 scope 阻断后允许、不同 type/ID 隔离、首尾空格 ID 原样、关闭重开后直接 SQL 读三行和 v7 迁移记录；真实 CounterRepo、trafficpolicy Repository 种入并在重复迁移与重开后读回原值；生产 CHECK 触发的写错经 `errors.As` 到 `modernc.org/sqlite.Error`，既有行不变；nil 依赖返回结构化错误。
+- v7 会使旧 `internal/node/state/core/migrate_test.go` 的 v1-v6 固定期望及 `internal/node/state/trafficpolicy/repository_test.go` 的 traffic 三定义/CurrentVersion=6 固定期望过时。这两文件在 Worker allowlist 外，已向 PM 报精确位置；PM 已确认会在集成后按所获授权定向处理。F15/F17 读取、F05 真实动作、Core/Apply/Agent 接入仍为后继；本片落库只证明 caller 报告已提交。
+
+待 PM 固定产品 head 验收与最终收口。
