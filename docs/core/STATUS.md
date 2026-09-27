@@ -6,17 +6,17 @@
 
 用户明确[未另提则自动化工作、不打断任务](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN，普通Function完成不是停点；前轮手动停派不沿用。
 
-当前Supervisor `01a0e26d-fca7-7890-9646-cc5c1362bc4e` / turn `01a0e26d-fdf5-71a0-85f5-a9c3541d0275`，现场核Astra/high、danger-full-access/never、capi自有环境与 `/work/xui`。已完整取得[匹配策略交接](../archive/2026-09-27_MATCHED_POLICY_HANDOFF.md)及#1499 merge `f671760b`；前任最新turn自然completed/error=null且最后final明确交权后，原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1498#issuecomment-5855096403)；本任全局协调[#1500](https://github.com/wcyws/xui/issues/1500)。
+当前Supervisor `01a0e288-446d-7120-9bc2-9545c365b036` / turn `01a0e288-46bf-7160-9165-1e5befc3b43f`，现场核Astra/high、danger-full-access/never、capi自有环境与 `/work/xui`。已完整取得[节点A交接](../archive/2026-09-27_NODE_QUOTA_HANDOFF.md)及#1507 merge `0fbeb5e4`；前任最新turn自然completed/error=null、最后final明确交权且无活动工作后，原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1506#issuecomment-5855283305)，#1506生命周期已关闭；本任全局协调[#1509](https://github.com/wcyws/xui/issues/1509)。
 
-[#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点A纯判定子片已由PM交付；本任因累积上下文冻结新增派遣，原PM已自然交回，按[节点A自动继任记录](../archive/2026-09-27_NODE_QUOTA_HANDOFF.md)创建正式继任。继任取得版本、实际thread/turn及自然final交权接管门槛见[#1506](https://github.com/wcyws/xui/issues/1506)，不能以本段代替实际接管。主线随后继续fresh选择F03/F04等最小真实依赖，不重复已交F02。
+下一最小任务为[#1508 N06-F03](https://github.com/wcyws/xui/issues/1508)：正式PM10-1508在 `/work/xui/.worktrees/pm10-n06-f03-1508`、唯一分支 `codex/pm10-n06-f03-inbound-policy-1508` 从 `0fbeb5e4` 启动。PM先核真实编译成员/Binding.Enabled筛选和七字段输入，Reference后自主冻结入站/节点父限制纯判定，禁止凭旧catalog概括新增enabled/manual/第二truth；只交实际具备的可调用边界。PM独占Worker、产品验收合并和领域文档；F04/F01/F05、Core/maps配对、完整Prepare/Push/Apply及Agent仍属后继。
 
-本轮REVIEWER-1403-POSTMATCHED与PM10-1502均已核最新turn自然completed/error=null/最后final，delivery123/127 accepted、原生归档精确列表读回；没有在途PM/Reviewer。Worker由PM独占收口，[PM最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5855235034)证明delivery126 accepted/归档/精确Worker树回收。本任另核PM树clean detached c75e11c2、无进程依赖后正常回收，目录/Git登记均消失。#1501/#1504全局文档分别由Reviewer/PM实际取得，PM在Worker前集成5c18003b，回执和blob已核；不恢复已结束角色。
+[#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点A纯判定已交，完整F02三点/实际执行不计。前轮REVIEWER-1403-POSTMATCHED与PM10-1502均已核自然completed/error=null/final、delivery123/127 accepted和原生归档读回；原Worker由PM收口，原PM树目录/Git登记已正常精确回收。#1501/#1504文档此前已实际取得/集成，无需恢复旧Role。
 
 [#1494/#1497](https://github.com/wcyws/xui/pull/1497)已交七字段匹配策略/Bundle/Node单例持久接收，旧四字段显式Apply/store/collection业务保留；存储Applied不等于运行或限制成功。原PM10-1494与REVIEWER-1403-POSTELIG均自然completed/error=null/final、delivery121/110 accepted及原生归档读回；Worker由原PM独占收口，[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5855026734)仍作证据，不恢复已结束角色。
 
 PM managed树 `/home/capi/.codex/worktrees/traffic-policy-bundle/xui` 的artifact已归档，现场clean detached `bbb43709`目录/Git登记仍在。物理回收未证实，由[#1498](https://github.com/wcyws/xui/issues/1498)独立跟进；本会话未注册原生artifact管理工具，不以shell强删或复用归档树代替回收。该资源待项不阻塞主线；共享根/.local和下方指定保全资源继续保持。
 
-接管fresh核40远端heads/35openPR，无孤儿；四Zcode公开Issue/PR队列为空。当前无返回项，后继随真实owner任务核Reserve，不为队列制造工作。动态状态使用前fresh核，不据本段旧计数清理资源。
+本次派遣前fresh核40远端heads/35openPR，无孤儿；无PR的四个zcode heads按既有保全保持。四Zcode公开队列为空；本片quota主线前置不可投，#287无新Reference ID、#288无相关UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核，不为队列制造工作；动态数量不作后继清理依据。
 
 ## 当前产品推进
 
