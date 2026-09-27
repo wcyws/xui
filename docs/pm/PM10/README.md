@@ -135,6 +135,14 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前任务：N06-F07 VLESS 恢复消费者
+
+[Function #1530](https://github.com/wcyws/xui/issues/1530) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1530`，唯一产品分支 `codex/pm10-n06-f07-enable-vless-1530`，原基线 `9cd1441defe65fe7c5d8d16e40cfa332bd839f31`。全局 STATUS `7dce882d` 已实读并经 `origin/main` 的 `f37f2b61` 快进集成，STATUS blob `c1d4514a`。[#1530 冻结 task](workers/n06-f07-enable-vless-client.md) 已写明唯一 Worker 的精确文件 allowlist、生产签名、真实 Reference、错误边界和官方 Xray 最小证明；Worker 尚未启动。
+
+本片冻结 `quota.EnableVLESSClient(ctx, *xray.UserProvider, []quota.VLESSClientEnableTarget{InboundTag, User xray.VLESSUser{UUID,CoreEmail,Flow}}) error`。caller 绑定实际 Core endpoint 并逐目标显式给同一实际配置的认证/统计材料；quota 按顺序调用已交 [PM08 N04-F07](../PM08/workers/n04-f07-add-vless-user.md) 的生产 Add provider，首错保原 cause 与失败 tag，先前添加保留、后续不执行，空目标报错。XUI 编译中 UUID 来自全局 Client、Flow 来自每个入站的协议配置，所以目标逐项携带 User；F01 Plan/七字段 maps 没有 UUID/Flow，不从它们推导。已交 [N06-F06](workers/n06-f06-disable-vless-client-1203.md) 保持原样。F05、Core/maps 实际配对、上层 Apply/Agent、持久执行回报和 F12 同步仍属后继，不能把本叶子 nil 当作限制完成。
+
+PM 已现场读官方 `XTLS/Xray-core@5ca6f4b7` 的 HandlerService/Add/validator、VLESS 用户模板和 CLI 调用流程；采用 tag-specific RPC 与真实错误，拒绝 CLI 的配置读取、默认 endpoint 和吞错成功数。官方 pinned binary 的版本/hash 与具体文件见 task。自然调度点 fresh 核公开 `zcode-ready`/`codex-review` OPEN Issue/PR 均空；#287/#288/#289/#292 仍为 OPEN Reserve，本片无新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发，且 quota enforcement 主线前置不可投。Zcode: `none(quota 主线必需消费者前置不可投)`。
+
 ## 已验收子片：N06-F01 完整策略评估组合
 
 [Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)从 `8b7c34e2` 发布至唯一 [PR #1523](https://github.com/wcyws/xui/pull/1523)，保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。
