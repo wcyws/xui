@@ -141,7 +141,9 @@
 
 冻结 `quota.EvaluateClientPolicy(binding trafficpolicy.InboundMembership, received trafficpolicy.ClientEligibility, parent quota.Decision, now time.Time) (quota.Decision,error)`。`binding` 是同一 Node 完整七字段策略中的一个已编译入站成员；`received` 是其中该成员 `ClientIDs` 所列稳定 ClientID 的最近中心资格，按 ClientID 精确配对，不用 CoreEmail/数组位置另造身份。`parent` 是同次完整策略和准确 node `CycleUsage` 成功执行 F02、再执行 F03 的决定。配错成员返回零决定与错误；合法配对时父拒绝先为 `parent_disabled`，其次保留中心 `!Eligible` 的原 Reason，再以 `now >= ExpiresAt` 本地判 `expired`，否则允许。无到期时间不本地判过期；拒绝不能随离线时间自动解禁。
 
-本片只交可调用纯判定，不读写 DB/Core、不重算 B 额度或改变已存策略；F01 生产组合须在完整 reader/counter/F02 成功后才调用 F03/F04，错误保原 cause。旧四字段 collection 显式 Apply/store/采集继续有效，但不能作为完整限制输入；F01/F05、实际 enforced/Apply/Agent 与完整 F04 三点均后继。唯一 Worker 在冻结提交后启动，实施与 PM 固定 head 验收结果由本节和 task 补记。
+本片只交可调用纯判定，不读写 DB/Core、不重算 B 额度或改变已存策略；F01 生产组合须在完整 reader/counter/F02 成功后才调用 F03/F04，错误保原 cause。旧四字段 collection 显式 Apply/store/采集继续有效，但不能作为完整限制输入；F01/F05、实际 enforced/Apply/Agent 与完整 F04 三点均后继。
+
+唯一 [draft PR #1517](https://github.com/wcyws/xui/pull/1517) 从冻结文档提交 `6e315270cc42446cb72dea337984c550de615b0e` 发布。唯一正式 Worker `WORKER-PM10-1514` 在干净 detached `/work/xui/.worktrees/pm10-n06-f04-worker-1514` 同 SHA 启动；原生 thread `01a0e2a8-6a87-7c20-8ec8-9751b934e8e0`、非空 turn `01a0e2a9-0119-7592-ba28-ad436af239bf`，实际 `gpt-6-sol/high`、danger-full-access/never、独立 cwd 列表可见。当前只完成冻结/正式启动，产品实现及 PM 固定 head 验收仍在后续补记；Worker 由 PM 独占管理。
 
 ## 已验收子片：N06-F02 节点 A 纯判定
 
