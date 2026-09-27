@@ -76,4 +76,6 @@ XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./
 
 结果 3 PASS、0 FAIL、0 SKIP（含官方 Xray 集成测试，2.74 秒）。真实 Core 上两个请求入站添加前目标不能认证/到达 echo，添加后用户列表及新 UUID 认证/原 payload 往返成功；未请求入站无目标且不能认证，控制用户前后均可认证/往返。另一组 `[有效 A, 不存在 tag, 有效 B]` 证明 A 成功保留、真实 Core `handler not found` 的 gRPC cause 经两层 `%w` 保留、失败 tag 明确、B 未执行；预取消保 `errors.Is(context.Canceled)` 且目标未添加。辅助测试服务核逐目标 tag/UUID/CoreEmail/Flow 原样和顺序；空目标报错。新增 Go 文件 `/usr/local/go/bin/gofmt -l` 无输出，`git diff --check` 通过。
 
-本片没有生产 N06-F05/Agent caller；nil 仅证明给定热添加完成，Core/maps 配对、完整限制执行、Apply 与 F12 同步仍待各自后继。PM 须在唯一 PR fixed head 独立验收、合并和收口。
+PM 已把 Worker 产品提交纳入唯一分支的 `2f74703ef0305c4f612a05b7b685fc522d355643`，任务证据纳入 `ea0ff91ca17f37a8f96d16ec7ca134c69128d6ea`；生产文件 blob 与 Worker 原提交一致。PM 在该 [PR 固定产品 head 独立验收](https://github.com/wcyws/xui/pull/1533#issuecomment-5856093350)，于自己的 assigned 工作树重跑上述官方 Xray 命令，3 PASS、0 FAIL、0 SKIP，2.74 秒；gofmt 无输出、`git diff --check` 通过。唯一 Worker 交付消息 #152 已按该 review 接受，原生 turn 自然 completed/error=null。
+
+本片没有生产 N06-F05/Agent caller；nil 仅证明给定热添加完成，Core/maps 配对、完整限制执行、Apply 与 F12 同步仍待各自后继。最终合并与生命周期证据见唯一 PR、Function #1530 和 tracking #715。

@@ -7506,7 +7506,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N06-F07 |
 | Calls | — |
 | State / side effect | 只在 Core 指定入站添加一个认证用户；不写 policy/资格/账本/运行状态，不确认完整限制或 Apply。 |
-| Result / debug | 缺真实 Core 统计身份拒绝；未知 tag、重复或非法用户和取消不转成功；无 CLI、restart、retry 或 fallback。 |
+| Result / debug | 缺真实 Core 统计身份拒绝；未知 tag、重复或非法用户和取消不转成功；无 CLI、restart、retry 或 fallback。N06-F07 的 quota.EnableVLESSClient 已在 PR #1533 固定产品 head `ea0ff91c` 按给定目标调用此生产 provider。 |
 | Minimal verification | 官方 pinned Xray 临时进程 + 生产 Go provider：添加前目标新认证失败、添加后指定入站真实 Core 用户及 payload 往返成功；控制用户/未请求入站保持，真实错误/cause与取消定向证明。PM 固定 head `bb3cd3e7` 独立验收 Add/Remove 共 7 项 PASS、0 FAIL/SKIP，见 PR #1527。 |
 
 
@@ -7811,7 +7811,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Calls | N04-F07 |
 | State / side effect | 仅在 Core 给定 VLESS 入站逐项添加给定认证用户；先前成功保留，首错后的目标不执行。不写 policy、资格、账本、配置或运行状态。 |
 | Result / debug | 非空目标按输入顺序各调用一次 Add；首错停止，不回滚、重试、重启或 fallback。nil 只表示给定目标全部添加，不代表 Core/maps 配对、完整 F05 限制执行或 Apply 成功。 |
-| Minimal verification | 真实 quota 消费者→生产 Add provider→固定官方 Xray：两个请求入站添加前后目标认证、payload 与 Core 用户状态，控制和未请求入站不变；真实 Core 中途失败保 cause/失败 tag 且前项成功后项未动，取消保 cause。PM 固定 head 独立执行最小定向验证。 |
+| Minimal verification | 真实 quota 消费者→生产 Add provider→固定官方 Xray：两个请求入站添加前后目标认证、payload 与 Core 用户状态，控制和未请求入站不变；真实 Core 中途失败保 cause/失败 tag 且前项成功后项未动，取消保 cause。PM 固定产品 head `ea0ff91c` 独立执行定向验证，3 PASS、0 FAIL、0 SKIP；见 PR #1533 验收。 |
 
 
 ## N06-F08 — `ApplyHysteriaClientChanges(changes)`
