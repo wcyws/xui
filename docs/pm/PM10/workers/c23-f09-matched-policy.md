@@ -18,7 +18,7 @@
 
 保留原 mode/三组 final maps 的顺序和值；增加原 A QuotaBytes、每个 Client 的 Eligible/Reason/可空 ExpiresAt、同次 inbound 的 InboundID/Protocol/ClientIDs。每个不同 ClientID 用同一 now 调真实资格 reader 一次，不从最新绑定/展示身份或 Core JSON 反推，不重编译。缺 A/B、reader 错误或非法映射零文档/nil Bundle并保cause；拒绝用户仍保留成员映射。A 0只透传，其执行语义归后继N06；B 0沿已有判定。无policyID、B用量副本、第二truth、额外事务/回滚或隐式默认。
 
-现存 v5 四字段旧行保持采集读取；完整限制路径识别字段不全而失败，不能填全部允许或 0 额度。保留既有 `BuildCollectionPolicy`、`BuildCollectionBundle`、旧采集业务/兼容路径；如确需删除，先交作用/原因/影响，由 Supervisor 按用户规则处理。
+现存 v5 四字段旧行保持采集读取；已有四字段 Bundle→显式 `ApplyPolicyDocument`→同一 singleton store 的业务兼容路径也保持可用。新的完整限制读侧必须识别字段不全而失败，不能填全部允许或 0 额度；旧四字段存取成功不得冒充完整限制。保留既有 `BuildCollectionPolicy`、`BuildCollectionBundle`、旧采集业务/兼容路径；如确需删除，先交作用/原因/影响，由 Supervisor 按用户规则处理。
 
 ## 冻结 Go 签名与数据流
 
@@ -45,7 +45,7 @@ func (*statepolicy.Repository) CurrentTrafficPolicy(ctx context.Context) (traffi
 
 新根字段显式必需，`node_quota_bytes` 为非负 JSON/int64 整数且 0 原样保留；两个新集合为空也必须编码为 `[]`。资格与 client identities **同 ID/同序且恰一项**；可用时 `reason=""`，不可用时仅 `disabled`/`expired`/`quota_exhausted`；`expires_at` 键必有，值为 `null` 或 RFC3339Nano 字符串，保纳秒。成员与 inbound identities **同 ID/同序且恰一项**；协议仅实际 Core `vless`/`hysteria`，每个 `client_ids` 元素须在 client identities 中、同一 inbound 内不重复，跨 inbound 可重复；所有 client identity 必须来自成员。成员顺序保持编译产物原值。不复制 B 额度/账本用量，不新加入站额度。
 
-缺字段、未知/重复字段、null 数组/数值/bool、错类型、非法 reason/protocol、冲突/缺失身份或成员、尾随 JSON 均失败且无部分策略。保留 `TrafficCollectionPolicy` 现有 alias 与四字段采集 wire：codec 只接受**恰四**或**恰七**字段并分别严格校验；`ValidateCollection()` 检四字段，`Validate()` 检完整七字段。typed 文档区分新旧必须依据新增字段的显式存在，不能以 A=0 推断缺失；F09 即使无 Client/Inbound 也产出两个非 nil 空集合。旧 `BuildCollectionPolicy` 的 `MarshalJSON` 仍输出严格四字段，完整 F09 输出七字段。旧 v5 行继续经 `CurrentTrafficCollectionPolicy`/mode-only reader 读取，采集不要求资格；`CollectTrafficOnce` 现有 `policy.Validate()` 仅改为 `ValidateCollection()`，其同类测试 helper 同步，以保四字段采集。PM08 生产 `ApplyPolicyDocument` 原样 strict decode→`Validate()`，故四字段在存储前失败；新 `CurrentTrafficPolicy` 读**同一 singleton 行**并要求完整，旧行在此失败。不建 migration/新表，不改 counters。
+四字段或七字段各自缺字段、未知/重复字段、null 数组/数值/bool、错类型、非法 reason/protocol、冲突/缺失身份或成员、尾随 JSON 均失败且无部分策略；七字段残缺不得回退为旧四字段。保留 `TrafficCollectionPolicy` 现有 alias 与四字段采集 wire：codec 只接受**恰四**或**恰七**字段并分别严格校验；现有 `Validate()` 保持四字段 typed policy 可用，同时严格校验带新增字段的完整文档；新 `ValidateFull()` 明确要求七字段。typed 文档区分新旧依据新增字段显式存在，不能以 A=0 推断缺失；F09 即使无 Client/Inbound 也产出两个非 nil 空集合并经 `ValidateFull()`。旧 `BuildCollectionPolicy` 的 `MarshalJSON` 仍输出严格四字段，完整 F09 输出七字段。`CurrentTrafficCollectionPolicy`/mode-only reader、`CollectTrafficOnce` 与 `ReplaceCurrentTrafficPolicy` 沿现有 `Validate()` 保留四字段；PM08 生产 `ApplyPolicyDocument` 原样 strict decode→`Validate()`→store，因此旧四字段显式 Apply/存储仍可用，`Applied=true` 只表保存。新 `CurrentTrafficPolicy` 读**同一 singleton 行**并调用 `ValidateFull()`，旧行在此失败；下游完整限制消费者只能用该完整读侧。不建 migration/新表，不改 counters。
 
 ## 精确文件 allowlist 与责任
 
@@ -62,19 +62,17 @@ func (*statepolicy.Repository) CurrentTrafficPolicy(ctx context.Context) (traffi
 9. `internal/controller/deployment/collection_bundle_test.go`
 10. `internal/controller/deployment/collection_bundle_integration_test.go`
 11. `internal/node/deploy/apply_policy_test.go`（仅必要 fixture/直接证明）
-12. `internal/node/traffic/collect_once.go`（仅 `Validate()` → `ValidateCollection()` 一行，保旧采集）
-13. `internal/node/traffic/collect_once_integration_test.go`（仅旧四字段 helper 对应一行）
-14. 本 task（只写实施、验证与版本取得证据）
+12. 本 task（只写实施、验证与版本取得证据）
 
 PM10 独占 `docs/pm/PM10/README.md`、旧 F09 collection task 的 current 提示、`docs/pm/PM07/README.md`/`workers/c19-f01-collection-bundle.md`、`docs/pm/PM08/README.md`/`workers/n08-f04-apply-policy-document.md` 的精确接口更新；保留原固定验收。在 #7/#41 公布并读回精确 commit/PR；不唤醒历史 Role。永久 owner 不变。
 
 PM10 集成 `FUNCTION_CONTRACTS.md`/`active_function_ownership.csv` 中 C23-F09/C23-F12/C19-F01/N03-F23/N03-F24/N08-F04 六行的适用语义，F09→C09-F08 改为 F09→F12 并同步 F09 calls、C09-F08/F12 callers及 `active_call_edges.csv` 唯一对应边。不改 534 IDs/name/owner/points、其他边或 API_COMMANDS。Worker 不改 PM 独占文档/catalog/tracking；跨路径缺口给 PM 精确位置。
 
-PM08 生产 `apply_policy.go` 不在本次最终 allowlist。除第 12 项一行采集校验调用外，不改 Node 采集业务。禁止 migration/新表/Bundle schema/Agent/composition/SSH/HTTP/Core/enforcement/旧资格、账本、绑定生产代码及其他业务路径。无获准的片内未完成债；确需业务删除先由 PM 列作用、原因、影响经 Supervisor 请用户确认。
+PM08 生产 `apply_policy.go`、`internal/node/traffic/collect_once.go` 及其 integration test 不在本次最终 allowlist；其现有四字段业务调用保持原样。禁止 migration/新表/Bundle schema/Agent/composition/SSH/HTTP/Core/enforcement/旧资格、账本、绑定生产代码及其他业务路径。无获准的片内未完成债；确需业务删除先由 PM 列作用、原因、影响经 Supervisor 请用户确认。
 
 ## 最小真实证据与完成边界
 
-真实生产迁移 Controller/Node SQLite：显式 A/B policy、两个 Node 的累计贡献、持久 Draft/GlobalClient/Binding→一次 CompileFrozen/CreateRevision→真实 A/B 读侧→F09→PM07 matched Bundle→JSON wire/Inspect/Extract→ApplyPolicyDocument→同一 Node singleton 重开读取。证明三 mode、双入站同 Client 只读一次 B、另有拒绝 Client 仍在成员，原序 maps/成员/协议、CoreEmail 异于展示、A bytes 含 0、B 原原因/纳秒 expiry、同一 revision/Core。缺 A/B、真实 reader 错误、错 Node/成员、严格 JSON 均零文档/nil Bundle/保 cause；真实 SQLite Node 写失败旧 policy/counters 不变，v5 旧行仍采集而完整读/Apply 失败。计数 wrapper 只能透传真实资格 reader 来证明去重，不能用 fake/noop/mock 作为成功链。针对变更最小定向验证、gofmt/diff check，不重跑全仓/旧产品终验。
+真实生产迁移 Controller/Node SQLite：显式 A/B policy、两个 Node 的累计贡献、持久 Draft/GlobalClient/Binding→一次 CompileFrozen/CreateRevision→真实 A/B 读侧→F09→PM07 matched Bundle→JSON wire/Inspect/Extract→ApplyPolicyDocument→同一 Node singleton 重开读取。证明三 mode、双入站同 Client 只读一次 B、另有拒绝 Client 仍在成员，原序 maps/成员/协议、CoreEmail 异于展示、A bytes 含 0、B 原原因/纳秒 expiry、同一 revision/Core。缺 A/B、真实 reader 错误、错 Node/成员、严格 JSON 均零文档/nil Bundle/保 cause；真实 SQLite Node 写失败旧 policy/counters 不变。另证旧四字段 Bundle→Apply/store→collection/mode 读仍可用，而新完整读侧拒绝旧 v5 行；旧四字段不冒充完整限制。计数 wrapper 只能透传真实资格 reader 来证明去重，不能用 fake/noop/mock 作为成功链。针对变更最小定向验证、gofmt/diff check，不重跑全仓/旧产品终验。
 
 PM独立固定head验收、领域current/catalog/下游交接、唯一PR合并/Issue关闭、Worker自然final/accepted/归档精确回收由PM负责。Supervisor仅高层核对与PM lifecycle。仅策略持久接收，不计完整F09两点，不宣称synced/enforced/applied、完整Prepare/Push/Apply/F12/Agent周期。Zcode：主线shared contract/provider不可投，正常核相关Reserve并短回执。
 

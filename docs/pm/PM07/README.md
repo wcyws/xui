@@ -114,7 +114,7 @@
 - 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。回执未知交由 PM09读实际标识核对，不虚报成功。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
 - C19-F01 的本次子片只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。完整资格/额度、Push/Apply/applied 仍属后继，不计完整 F01/F09。
-- #1494 已冻结新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容，不作为完整限制。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
+- #1494 已冻结新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
 
 ## 当前状态
 

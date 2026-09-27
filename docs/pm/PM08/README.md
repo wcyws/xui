@@ -114,7 +114,7 @@
 - 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
-- PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已冻结七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/完整 `Validate()`→PM10 同一 singleton store；旧 v5 四字段保留采集读取，但完整限制读/Apply 要失败，不能补默认资格或 A=0。此直接消费子片尚未验收，PM08 生产 `apply_policy.go` 不改；`Applied=true` 仍只表示存储成功。
+- PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已冻结七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片尚未验收，PM08 生产 `apply_policy.go` 不改。
 
 ## 当前状态
 

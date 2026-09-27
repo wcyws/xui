@@ -5525,8 +5525,8 @@
 | Caller / actor | C19-F01;C23-F01 |
 | Calls | C23-F12 |
 | State / side effect | #1494 纯组装并从真实 F12 已交只读服务取资格，不读写持久状态，不补默认、重编译、复制 B 账本或改 Draft/usage/applied；不加事务/rollback。独立 F12 同步与实际限制执行后继。 |
-| Result / debug | 缺 A 由 GetNodeQuota 保原 NotFound；F09 错 Node/mode/maps/成员、reader 缺 B/错误或结果 ID 错配均零文档/具体 cause。完整策略七字段 strict encode/decode，旧四字段仅采集，不能冒称完整限制；Bundle 阶段失败 nil。 |
-| Minimal verification | #1464 四字段固定验收保留。#1494 冻结真实 Controller/Node 生产迁移 SQLite：显式 A/B/两 Node 贡献、持久 Draft/Client/Binding→一次 CompileFrozen/CreateRevision→真实资格→F09→PM07 Bundle→wire/Inspect/Extract→Apply/单例重开；核三 mode、原序 maps/成员/协议、A bytes 含 0、B 纳秒到期/拒绝仍在，重复成员仅一次 B read；错误零文档/nil Bundle/保 cause，旧 v5 采集可读而完整路径失败。不计完整 F09/Prepare/Push/Apply/执行。 |
+| Result / debug | 缺 A 由 GetNodeQuota 保原 NotFound；F09 错 Node/mode/maps/成员、reader 缺 B/错误或结果 ID 错配均零文档/具体 cause。完整策略七字段 strict encode/decode，旧四字段显式 Apply/store/采集仍可用但不能冒称完整限制；Bundle 阶段失败 nil。 |
+| Minimal verification | #1464 四字段固定验收保留。#1494 冻结真实 Controller/Node 生产迁移 SQLite：显式 A/B/两 Node 贡献、持久 Draft/Client/Binding→一次 CompileFrozen/CreateRevision→真实资格→F09→PM07 Bundle→wire/Inspect/Extract→Apply/单例重开；核三 mode、原序 maps/成员/协议、A bytes 含 0、B 纳秒到期/拒绝仍在，重复成员仅一次 B read；错误零文档/nil Bundle/保 cause，旧四字段显式 Apply/store/采集可用而新完整读侧失败。不计完整 F09/Prepare/Push/Apply/执行。 |
 
 
 ## C23-F10 — `ExplainUnavailable(nodeID, clientID, inboundID)`
@@ -7371,13 +7371,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
 | Responsibility | 在 state.db 原子替换唯一 singleton policy；#1494 完整七字段 matched policy 与既有四字段 collection 兼容存取共用该行，不清零 usage/counter。 |
-| Input | typed `TrafficPolicyDocument`：完整限制输入为严格七字段（原 mode/三组 maps + A bytes/B 资格/入站成员）；已有四字段 typed collection 写入只为旧采集兼容，不能当完整限制。 |
+| Input | typed `TrafficPolicyDocument`：七字段 matched 输入含原 mode/三组 maps + A bytes/B 资格/入站成员；已有四字段 typed collection 及显式 Apply 写入保持兼容，不能当完整限制。 |
 | Output | error |
 | Caller / actor | N08-F04 |
 | Calls | — |
-| State / side effect | 单条 SQLite statement 替换同一 `singleton_id=1` JSON/mode，无新表/migration/第二策略真相，不修改 usage/counter/raw baseline；PM08 完整 Apply 在 store 前拒绝四字段。 |
+| State / side effect | 单条 SQLite statement 替换同一 `singleton_id=1` JSON/mode，无新表/migration/第二策略真相，不修改 usage/counter/raw baseline；PM08 现有 Apply leaf 保留严格四/七字段存储，完整限制读侧拒绝四字段。 |
 | Result / debug | 校验或写入失败保原 cause，旧 singleton/counters 不变；成功存储不表示 Core/限制已执行。 |
-| Minimal verification | #1494 定向真实 Node production migration/reopen：完整七字段成功替换/读回；SQLite 写失败旧 policy/counters 保持，v5 四字段仍能采集读但完整限制读/Apply 拒绝。 |
+| Minimal verification | #1494 定向真实 Node production migration/reopen：完整七字段成功替换/读回；SQLite 写失败旧 policy/counters 保持，旧四字段 Bundle→Apply/store→采集读仍可用，完整限制读拒绝旧行。 |
 
 
 ## N03-F24 — `CurrentTrafficCollectionPolicy(ctx)`
@@ -7391,7 +7391,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | collection `(TrafficCollectionPolicy,error)`；完整 `(TrafficPolicyDocument,error)`。四字段旧行在完整读取失败，不补 A=0 或全允许。 |
 | Caller / actor | N05-F01 |
 | Calls | — |
-| State / side effect | 纯读同一 singleton JSON 与 mode；collection/full 只在严格字段校验边界不同，无第二策略状态或默认/fallback，不改 counters。 |
+| State / side effect | 纯读同一 singleton JSON 与 mode；collection 保留兼容 `Validate()`，新完整读侧加 `ValidateFull()`，无第二策略状态或默认/fallback，不改 counters。 |
 | Result / debug | 缺行保 NotFound/sql.ErrNoRows；损坏、mode mismatch、旧四字段作为完整策略均报具体 invalid/cause，失败零结果。 |
 | Minimal verification | #1494 定向读新七字段单例/reopen与旧 v5 四字段：旧行 collection/mode reader 继续成功，完整 reader 失败；错误不改 singleton/counters。 |
 
@@ -8034,14 +8034,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 已交严格 policy decode→PM10 singleton 保存 leaf；#1494 冻结七字段完整匹配策略直接消费，四字段仅供采集，不能作为限制 Apply。 |
-| Input | Bundle opaque `TrafficPolicyDocument` JSON：原 NodeUsageMode/三组 final maps + 显式 A bytes、每 Client 全局 B 资格/原因/可空到期、每 inbound 协议/成员；缺任一新字段或旧 v5 四字段在 store 前失败。 |
+| Responsibility | 已交严格四字段 policy decode→PM10 singleton 保存 leaf；#1494 冻结七字段匹配策略直接消费，两种 wire 均可显式 Apply/store，四字段不能冒充完整限制。 |
+| Input | Bundle opaque `TrafficPolicyDocument` JSON：严格旧四字段（原 NodeUsageMode/三组 final maps）或严格七字段（另有显式 A bytes、每 Client 全局 B 资格/原因/可空到期、每 inbound 协议/成员）；七字段残缺在 store 前失败，不回退旧格式。 |
 | Output | `PolicyApplyResult{Applied:true}` 只表示策略保存成功；不表示运行 Core、限制执行或完整 Apply。 |
 | Caller / actor | N02-F03;N08-F06 |
 | Calls | N03-F23 |
-| State / side effect | 现有 strict decode→完整 `Validate()`→PM10 N03-F23 单次写同一 singleton，PM08 生产函数不改；不清 usage/counters，不加事务/rollback。真正配置检查、限制重施加/运行确认在上层后继。 |
-| Result / debug | decode/validate 失败零 store，写失败保 cause 与旧 policy/counters；`Applied=true` 不能当已执行。独立 B 更新不得被旧 Bundle 绕过，留后继 F12/Apply 交会处理。 |
-| Minimal verification | #1494 定向七字段 Bundle→Node strict decode/Apply→同一 singleton reopen；四字段旧行/缺新字段零 store，真实 SQLite 写失败旧 policy/counters 不变。仅直接消费，不计完整 N08-F06/Apply。 |
+| State / side effect | 现有 strict decode→兼容四/七字段 `Validate()`→PM10 N03-F23 单次写同一 singleton，PM08 生产函数不改；不清 usage/counters，不加事务/rollback。真正配置检查、限制重施加/运行确认在上层后继。 |
+| Result / debug | decode/validate 失败零 store，写失败保 cause 与旧 policy/counters；`Applied=true` 不能当已执行，四字段成功也不是完整限制。独立 B 更新与旧 Bundle 的交会留后继 F12/Apply 处理。 |
+| Minimal verification | #1494 定向七字段 Bundle→Node strict decode/Apply→同一 singleton reopen；旧四字段 Bundle→Apply/store→collection 读仍成功而新完整读失败，残缺七字段零 store，真实 SQLite 写失败旧 policy/counters 不变。仅直接消费，不计完整 N08-F06/Apply。 |
 
 
 ## N08-F05 — `CheckBundleConfig(manifest, binary, configPath)`
