@@ -8,15 +8,17 @@
 
 当前Supervisor `01a0e2b8-84b1-7471-bc78-0ac04713c42c` / 实际turn `01a0e2b8-86f0-7640-8ddf-f8f7b03adb11`，已核Astra/high、danger-full-access/never、当前用户自有环境及assigned `/work/xui`。完整取得唯一启动链与[用户资格交接](../archive/2026-09-27_CLIENT_POLICY_HANDOFF.md)（文档d5d96689 / merge c655badb）；前任最新turn自然completed/error=null、最后final明确交还共享写入权且无活动工作后，原生归档精确thread/archived列表读回，再takeover原SUPERVISOR，逐值核accepted/messages/instructions保持。[接管实证](https://github.com/wcyws/xui/issues/1518#issuecomment-5855621687)，#1518 CLOSED。
 
-当前唯一指派 [PM10 #1520](https://github.com/wcyws/xui/issues/1520) / tracking [#715](https://github.com/wcyws/xui/issues/715)：N06-F01组合完整七字段策略、准确node CycleUsage和已交F02/F03/F04，返回可调用EnforcementPlan；普通签名/类型由PM真实Reference后冻结。PM10-1520原生thread `01a0e2bc-acad-7c71-9157-d6118e8e022d` / 非空turn `01a0e2bc-b0cd-7e52-989d-81f197b2d442`已核Sol/max、full/never与独立可见；assigned `.worktrees/pm10-n06-f01-1520`，唯一分支 `codex/pm10-n06-f01-evaluate-all-1520`，启动基线c655badb。PM独占Worker/固定head验收/产品合并及领域收口；本任无Reviewer。全局状态发布与PM实际取得见[#1521](https://github.com/wcyws/xui/issues/1521)。
+当前唯一指派 [PM08 #1524](https://github.com/wcyws/xui/issues/1524) / tracking [#41](https://github.com/wcyws/xui/issues/41)：N04-F07真实VLESS热添加provider，是后继PM10 N06-F07/F05的直接前置。PM08-1524 thread `01a0e2cc-af7f-7bc2-8a98-db0a76003dd4` / 非空turn `01a0e2cc-b396-76c0-bd2f-780943fcdd56`已核Sol/max、full/never、assigned `.worktrees/pm08-n04-f07-1524`和独立可见，唯一分支 `codex/pm08-n04-f07-add-vless-1524` 从d46525b6启动。PM独占Worker/验收/产品合并/领域及资源收口，先真实Reference冻结最短API与精确allowlist；本任无Reviewer。全局文档同步见[#1525](https://github.com/wcyws/xui/issues/1525)。
 
-F01的reader/counter/F02错误须保完整cause并返回零计划，不能零Decision冒充父拒绝；按稳定ClientID配对同次成员/最近资格，空成员不命令停用或删除入站。Plan不等于已执行；F05、实际Core/maps配对、Prepare/Push/上层Apply/Agent和F12仍后继，不塞入本片。旧四字段显式BuildCollectionBundle→Apply/store→collection业务保留。
+[#1520/#1523](https://github.com/wcyws/xui/pull/1523)已交F01可调用组合：一次完整七字段policy与准确node CycleUsage读取成功后执行F02/F03/F04，按稳定ClientID/InboundID配对同次资格/final身份/tag并保原序；空成员仍保入站，B拒绝成员仍保留，错误零Plan并保cause，无Core/DB写入。PM固定产品fd2229ce定向3顶层PASS、0FAIL/SKIP，final ca82f01c与merge d46525b6整树一致；[高层验收](https://github.com/wcyws/xui/issues/1403#issuecomment-5855739248)。PM10-1520最新turn自然completed/error=null/final、delivery140 accepted、[原生归档列表读回](https://github.com/wcyws/xui/issues/1403#issuecomment-5855740698)；Worker由PM独占收口，两任务树目录/Git登记与唯一产品分支均已核消失。#1522 STATUS文档087c8d1c/merge9ad3a7c8已由PM实读/ff并核祖先/blob，Worker由PM核含此版freeze8b7c34e2与README-only b745e3cd实际取得。
+
+F01 Plan不是已执行回报，也不含认证凭据；PM08添加provider须由caller显式给实际tag和真实用户认证/统计身份，不从Plan/显示email/位置推导。已交RemoveVLESSUser/N06-F06保持。N06-F07/F05、实际Core/maps配对、Prepare/Push/上层Apply/Agent和F12仍后继，不塞入本片；旧四字段显式BuildCollectionBundle→Apply/store→collection业务保留。PM08获本片明确的两catalog语义字段及PM10 README直接接口/F01事实整理权，永久owner不变，无其他在途writer。
 
 [#1514/#1517](https://github.com/wcyws/xui/pull/1517)已交最近B与本地到期F04可调用纯判定；此前[#1508/#1511](https://github.com/wcyws/xui/pull/1511)入站F03、[#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点AF02、[#1494/#1497](https://github.com/wcyws/xui/pull/1497)完整七字段匹配策略/Bundle/Node单例接收均已交，不重复。前PM/Reviewer已自然完成、accepted及原生归档，Worker由PM独占收口；精确固定验收、文档取得及资源证据按需从[完整交接](../archive/2026-09-27_CLIENT_POLICY_HANDOFF.md)取用，不恢复旧Role。
 
 [#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；本任真实工具无native artifact管理能力，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
 
-本轮派遣前fresh核远端heads/openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片quota主线前置不可投，#287无新accepted Reference ID、#288无相关稳定UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核；不为队列制造工作，动态事实使用前重查。
+本轮派遣前fresh核远端heads/openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota主线必需的runtime provider前置，不可投，#287无新accepted Reference ID、#288无相关稳定UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核；不为队列制造工作，动态事实使用前重查。
 
 ## 当前产品推进
 
@@ -134,7 +136,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定已交；F01组合与F05限制执行、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其真实runtime provider、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
