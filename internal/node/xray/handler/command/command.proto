@@ -4,6 +4,11 @@ package xray.app.proxyman.command;
 option go_package = "github.com/wcyws/xui/internal/node/xray/handler/command";
 
 import "internal/node/xray/handler/serial/typed_message.proto";
+import "internal/node/xray/handler/protocol/user.proto";
+
+message AddUserOperation {
+  xray.common.protocol.User user = 1;
+}
 
 message RemoveUserOperation {
   string email = 1;

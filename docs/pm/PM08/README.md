@@ -115,10 +115,17 @@
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
 - PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已交七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 通过 PM10 真实 Bundle→Node 单例重开、旧四字段显式写入及失败保旧策略/counters 验收；PM08 生产 `apply_policy.go` 未改。
+- PM10 [N06-F01 #1523](https://github.com/wcyws/xui/pull/1523) 已交可调用 `EvaluateAllPolicies`；Plan 保留 final tag/统计身份和决定，不含 VLESS UUID/Flow，也不是已执行回报。N04-F07 必须由 caller 显式给实际配置的入站 tag、UUID、Core 统计身份和 Flow；N06-F07/F05、运行 Core/maps 配对及完整 Apply/Agent 仍是后继。
 
 ## 当前状态
 
-历史 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 是已结束的 PM08 文档修复；逐文件证据见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复原 PM/Worker 或旧分支。下列固定测试均是原产品版本的证据，本次 #1494 未重跑其终验。当前 #1494 的产品和跨 owner 文档由 PM10 唯一集成，PM08 永久 owner 不变。
+本次正式任务 [N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1524 在唯一 `codex/pm08-n04-f07-add-vless-1524` 分支集成。官方固定 Xray/现有 provider 的[签名、九路径与真实 Core 证明](workers/n04-f07-add-vless-user.md)已由唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 实现，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)通过。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。Zcode: none（本片是 quota 主线必需的 runtime provider 前置，且相关 Reserve 未触发）。
+
+唯一正式 `WORKER-PM08-1524` 从冻结提交 `fe603419f2507ca0b80333deeb98cd07da93b917` 在独立干净 detached `.worktrees/pm08-n04-f07-worker-1524` 启动；原生 thread `01a0e2d2-6ac6-7650-ada8-69e92ebd8c5d`、非空 turn `01a0e2d3-1a46-75c1-a9cc-e28f665557de`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境、assigned cwd/HEAD 与独立列表可见。冻结树 STATUS blob `87b8016f61eeffd876c18692faeb6068ff8db0bc` 已核；README-only `a43130ac` 已由 Worker fetch/read/集成，blob `51ae7d84`。Worker 在干净 detached 树交付 `bb3cd3e736c650a0a14ae0f04c05b71982472b4c`，自然 completed/error=null，delivery 145 由 PM 固定 head 验收并登记 accepted；唯一 PR #1527 承载同一产品提交。
+
+PM 在 fixed head 独立读 Go provider、三层 protobuf 与双入站测试，三个生成 pb 由所提交 proto 用 `protoc 33.5`/`protoc-gen-go v1.36.11` 再生后逐字节一致。官方 Xray 26.7.28/`5ca6f4b` 的目标添加前失败、添加后真实 Core 用户/认证/payload 往返、两对照用户及未请求入站保持、unknown tag 原 cause/取消/空统计身份均通过；同次定向既有 Remove 回归共 7 项 PASS，0 FAIL/SKIP，gofmt/diff-check 通过。产品行为只到 N04-F07；PR/Issue 合并与 Worker 资源终态见 [tracking #41](https://github.com/wcyws/xui/issues/41)。
+
+历史 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 是已结束的 PM08 文档修复；逐文件证据见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复原 PM/Worker 或旧分支。下列固定测试均是原产品版本的证据，本次 #1494 未重跑其终验。#1494 的产品和跨 owner 文档当时由 PM10 唯一集成，PM08 永久 owner 不变。
 
 下列测试均是原交付版本的证据。
 
@@ -164,6 +171,7 @@ N08-F06、N07-F04、完整流程的运行确认/结果 writer 与 PM10 资格/�
 - [n04-f04-restart-active](workers/n04-f04-restart-active.md)
 - [n04-f05-get-runtime-status](workers/n04-f05-get-runtime-status.md)
 - [n04-f06-query-stats](workers/n04-f06-query-stats.md)
+- [n04-f07-add-vless-user](workers/n04-f07-add-vless-user.md)
 - [n04-f08-remove-vless-user-1199](workers/n04-f08-remove-vless-user-1199.md)
 - [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
 - [n04-f10-production-provider](workers/n04-f10-production-provider.md)
