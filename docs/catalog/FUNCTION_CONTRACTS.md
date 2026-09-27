@@ -7740,14 +7740,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 按入站绑定启用状态和父级限制判断可用性，不建立独立入站额度。 |
-| Input | 入站绑定启用状态、父级节点限制 |
-| Output | Decision |
+| Responsibility | #1508 可调用纯判定子片：从同次编译的真实入站成员与成功的节点 A 父决定判断业务成员可用性；无独立入站额度/开关，生产 F01 尚未接入，不计完整 F03 三点。 |
+| Input | `binding trafficpolicy.InboundMembership` 取同一 Node `CurrentTrafficPolicy(ctx)` 已校验完整七字段的一项；`parent quota.Decision` 取同次策略与准确 node `CycleUsage` 成功执行 N06-F02。中心 PM04 `Binding.Enabled` 已在 Draft 编译投影时筛选，Node 成员无另一个 enabled 字段；B 拒绝成员仍保留。 |
+| Output | `quota.Decision`；父拒绝 `Allowed=false,Reason=parent_disabled`；父允许且编译成员空为 `no_members`；父允许且有成员为 `Allowed=true,Reason=""`。无本函数 error。 |
 | Caller / actor | N06-F01 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 节点A不可用时继承parent_disabled；用户B按用户资格执行，入站不是第三层额度。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯判定，不读写 DB、Core 或持久限制，不修改输入；空成员不表示停用入站对象。完整 policy/计数读取或 F02 错误由后继 F01 保原 cause，不把零父决定传给本函数。 |
+| Result / debug | 父拒绝优先于空成员；`no_members` 只表示本次编译没有启用绑定成员，不能推断入站级启用状态或 B 资格。B 逐用户判定留 N06-F04。 |
+| Minimal verification | #1508 定向证明真实 enabled/disabled Binding→CompileFrozen→BuildTrafficPolicy→Node 完整单例/准确周期→F02→F03，允许/父拒绝/空成员/B拒绝仍保成员、输入和持久状态不变；本包定向测试，不重验前片。 |
 
 
 ## N06-F04 — `EvaluateClientPolicy(binding, receivedEligibility, parents, now)`
