@@ -49,3 +49,12 @@ PM 已核下列 checkout 的实际 HEAD 与文件，Worker 实施前按同一路
 ## 正式 Worker 通信
 
 本人消息箱 `WORKER-PM10-1508`，直接上级 `PM10-1508`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`。从 assigned cwd 按 `docs/README.md` 唯一链→Worker 本任务 route 启动；实际模型/effort/并发/权限只认 `docs/core/DELIVERY.md`，创建/状态/回执/交付按 `docs/core/CODEX_ROLE_WORKFLOW.md` 的通信章节。Worker 首次核 thread/非空 turn/cwd/detached HEAD、`gpt-6-sol/high`、danger-full-access/never、自有 capi 环境、列表可见后 `report --kind status`；阻塞/待决策/交付按对应 kind，收到 PM 指令显式 ack。Worker 不读、管理或等待 Zcode。必要历史对象无。
+
+## Worker 启动回执与实施证据（2026-09-27）
+
+- 启动：assigned cwd 干净 detached `62e2ff65b4b6f83d5c35f4c811e771e4e474e2fd`，用户 `capi` 自有 HOME/CODEX_HOME；现有 App Server 的独立列表可见 thread `01a0e292-325a-7003-911b-2f69ea55cdd6`、非空 inProgress turn `01a0e292-878f-75d3-a3a4-884dda4cf632`，实核 `gpt-6-sol/high`、danger-full-access/never。消息箱已向 `PM10-1508` 报启动 status。`git fetch origin` 后唯一 PM 远端分支仍在上述冻结 SHA；#1508 OPEN。
+- 代码提交 `db37192f`，仅新增本包 F03 函数、纯判定/真实来源测试，及 F02 `Decision` 用途注释。`EvaluateInboundPolicy` 先判父拒绝为 `parent_disabled`，再判零编译成员为 `no_members`，否则允许；无读写、Core 动作、B 判断或独立入站状态。
+- 真实链：production Controller SQLite migration 的启用与禁用 PM04 Binding、持久 Draft → `CompileFrozen` → 持久 Node A / Client B reader → `BuildTrafficPolicy`；已禁用的 Binding 不进入原序入站成员，B=`disabled` 的启用成员仍保留。完整策略写入 production Node SQLite 单例并重开，准确 node `CounterRepo.Get` 周期 4（与 lifetime/raw 不同）→ F02 → F03 的 test-only caller，分别证明成员允许、A 恰达额优先 `parent_disabled`、全部绑定关闭后空成员 `no_members`；每次判定前后策略/计数不变。缺 node counter 保 `sql.ErrNoRows`，负周期的 F02 错误和关闭 DB 的完整策略读错均返回零结果、保原 cause；未接生产 F01。
+- 验证：`PATH=/usr/local/go/bin:$PATH go test ./internal/node/quota -run '^TestEvaluateInboundPolicy' -count=1` PASS（一个真实链测试、四个纯判定子例）；四个获准 Go 文件 `gofmt -l` 无输出，`git diff --cached --check` PASS。未跑全仓或旧产品终验。
+- Reference 实读固定源码/commit：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.go`、`proxy/vless/inbound/inbound.go`，采用 tag 下用户操作与入站对象分离；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/database/model/model.go`、`internal/web/service/xray.go`，仅观察入站/用户各自启用字段；Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Models/Server.php`、`app/Services/ServerService.php`，仅观察节点额度与用户候选分层。均不采用其额外字段、商业规则、中心筛用户拓扑或进程内状态；未复制外部源码。
+- 剩余边界：仅交 N06-F01 可调用子片；F04 的 B 逐用户判定、F01 生产编排、F05 执行、Core/maps 配对、Prepare/Push/Apply/Agent 均未在本片执行，不计完整 F03 points。旧四字段路径未改；未完成债无。PM 负责唯一 PR、固定 head 验收与集成。
