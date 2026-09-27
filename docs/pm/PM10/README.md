@@ -135,6 +135,14 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前任务：N06-F04 最近用户资格与本地到期纯判定
+
+[Function #1514](https://github.com/wcyws/xui/issues/1514) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1514`，产品分支 `codex/pm10-n06-f04-client-policy-1514`。原基线 `b5b22b55`；已读并快进集成 Supervisor 的 STATUS #1516 文档 `d2777d69` / main `1cc9c641`。本次冻结合同、真实 Reference 与最小证明见 [N06-F04 task](workers/n06-f04-evaluate-client-policy.md)。
+
+冻结 `quota.EvaluateClientPolicy(binding trafficpolicy.InboundMembership, received trafficpolicy.ClientEligibility, parent quota.Decision, now time.Time) (quota.Decision,error)`。`binding` 是同一 Node 完整七字段策略中的一个已编译入站成员；`received` 是其中该成员 `ClientIDs` 所列稳定 ClientID 的最近中心资格，按 ClientID 精确配对，不用 CoreEmail/数组位置另造身份。`parent` 是同次完整策略和准确 node `CycleUsage` 成功执行 F02、再执行 F03 的决定。配错成员返回零决定与错误；合法配对时父拒绝先为 `parent_disabled`，其次保留中心 `!Eligible` 的原 Reason，再以 `now >= ExpiresAt` 本地判 `expired`，否则允许。无到期时间不本地判过期；拒绝不能随离线时间自动解禁。
+
+本片只交可调用纯判定，不读写 DB/Core、不重算 B 额度或改变已存策略；F01 生产组合须在完整 reader/counter/F02 成功后才调用 F03/F04，错误保原 cause。旧四字段 collection 显式 Apply/store/采集继续有效，但不能作为完整限制输入；F01/F05、实际 enforced/Apply/Agent 与完整 F04 三点均后继。唯一 Worker 在冻结提交后启动，实施与 PM 固定 head 验收结果由本节和 task 补记。
+
 ## 已验收子片：N06-F02 节点 A 纯判定
 
 [Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1505](https://github.com/wcyws/xui/pull/1505)。`quota.EvaluateNodePolicy(policy trafficpolicy.TrafficPolicyDocument, nodeCycleUsage int64) (quota.Decision,error)` 是已交的纯判定：caller 先从同一 Node 的 `CurrentTrafficPolicy(ctx)` 读完整七字段，再以准确 `CounterRepo.Get({Type:"node",ID:nodeID})` 取持久 `CycleUsage`；读错保原 cause，不造默认。函数 `ValidateFull()` 后只比较显式 A；`usage>=quota` 拒绝 `node_quota`，含 A0/usage0，未达允许且原因空。无 DB/写入、mode 重算、manual 状态或执行动作。[冻结 task 与实施证据](workers/n06-f02-evaluate-node-policy.md)保存实际 Reference/路径；PM 在固定 head `7e7fb390c51321d29b1c0421b3a69a2740923852` [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)：production Node SQLite 重开双 reader、准确周期/阈值/旧四字段/真实读错/无持久修改，本包 2 顶层+8 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。N06-F03 可调用子片见下；生产 N06-F01 caller、F04/F05、实际限制执行、Apply 和 Agent 属后继；完整 F02 三点不计。
@@ -266,6 +274,7 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n06-f04-evaluate-client-policy](workers/n06-f04-evaluate-client-policy.md)
 - [n06-f03-evaluate-inbound-policy](workers/n06-f03-evaluate-inbound-policy.md)
 - [n06-f02-evaluate-node-policy](workers/n06-f02-evaluate-node-policy.md)
 - [c09-f07-client-node-view](workers/c09-f07-client-node-view.md)

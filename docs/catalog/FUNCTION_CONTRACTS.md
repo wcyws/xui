@@ -7756,14 +7756,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 判断 enabled/quota/expiry/parent。 |
-| Input | 绑定、最近收到用户资格、父级限制/到期 |
-| Output | Decision |
+| Responsibility | #1514 最近 B 资格与本地到期可调用纯判定子片；继承已交 F02/F03 的成功父决定，不计完整 F04 三点或实际执行。 |
+| Input | `trafficpolicy.InboundMembership` 是同一 Node 已校验完整七字段的一项，`trafficpolicy.ClientEligibility` 是其 `ClientIDs` 中一个稳定 ClientID 的最近资格；`parent quota.Decision` 是同次策略、准确 node `CycleUsage` 成功执行 F02→F03 的结果，`now time.Time` 为本地评估时刻。F03 已包含节点 A，故只传一个父决定；不另读 Binding/中心/DB。 |
+| Output | `quota.EvaluateClientPolicy(binding,received,parent,now) (quota.Decision,error)`；资格 ClientID 不在成员内时零决定/error；合法配对的父拒绝为 `parent_disabled`，中心拒绝保其 Reason，已下发到期等号起为 `expired`，否则允许/Reason 空。 |
 | Caller / actor | N06-F01 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 节点执行本地A与最近B资格，不独立计算完整B；离线不自动解禁。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯判定，不修改入参、Node singleton/counter/Core，不重新计算 B 额度、用量或中心 Enabled，不引入第二 truth。完整 reader/counter/F02 错误由未来 F01 在调用 F03/F04 前保原 cause；零 Decision 不可冒充父拒绝。旧四字段 collection 业务保留。 |
+| Result / debug | 已校验配对下先继承父拒绝，再保留 `!Eligible` 的最近中心拒绝原因，最后仅以已下发 `ExpiresAt` 作本地截止（`now >= ExpiresAt`）；nil 不到期。离线不自动解禁已下发拒绝；`no_members` 不停用或删除入站对象。 |
+| Minimal verification | #1514 定向真实 Controller policy/资格→同次 CompileFrozen 成员/七字段→production Node SQLite 单例重开/准确 node cycle→F02/F03/F04；允许、最近拒绝保持、到期等号、父限制、身份错配、输入/持久不变及上游三段错误保 cause；仅本包定向，不计完整 F04/3 points。 |
 
 
 ## N06-F05 — `ApplyEnforcementPlan(plan)`
