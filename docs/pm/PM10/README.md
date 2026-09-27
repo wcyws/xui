@@ -141,7 +141,9 @@
 
 本片仅交 `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).Upsert(enforcement.EnforcementState{Scope: counters.TrafficScope{Type: "client", ID: stableClientID}, Allowed: false, Reason: reason}) error`：单条 SQLite UPSERT 按原样 `(scope_type, scope_id)` 存最近**调用方报告**的允许/阻断结果，覆盖同 scope 的 `Allowed/Reason`，其他 scope 独立；生产 Node `MigrateStateDB` 从既有 traffic `Definitions()` 自动装配新增 v7 表，不碰旧 counter/policy/历史 migration 或 PM01 composition root。F05 是预期直接消费者，必须在真实动作成功后决定是否提交该结果；仓库不探测 Core、不得由 F01 计划或策略已存推断已执行，Core 重建仍须后续 F05 重施加。
 
-当前状态：合同已从 `44bd4122337d4bfd582ca9ae2d612b6f1cfc36e1` 发布至唯一 [draft PR #1539](https://github.com/wcyws/xui/pull/1539)；唯一正式 Worker 待从含本 task/README/STATUS 的干净 detached 工作树启动，尚无 F16 产品提交或固定 head 验收。F15 Get、F17 List、F05 实际执行、Apply/Agent、Core/maps 配对、资格与额度判定均为后继。Zcode: `none`（本片 schema/quota 主线前置禁止 sidecar；派遣点公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未因本片触发）。
+当前状态：合同已从 `44bd4122337d4bfd582ca9ae2d612b6f1cfc36e1` 发布至唯一 [draft PR #1539](https://github.com/wcyws/xui/pull/1539)。唯一正式 Worker `WORKER-PM10-1536` 在干净 detached `/work/xui/.worktrees/pm10-n03-f16-worker-1536` 从 `fb6cadac599d963d77c3db03d08c11d2823f1fcf` 启动；原生 thread `01a0e308-b4a2-7241-9514-86a2d9b0e737` / 非空 turn `01a0e309-1b21-7df0-86a7-c78a817f69cf`，实核 Sol/high、danger-full-access/never、capi 自有环境及列表可见。Worker 已 report 取得冻结 task/README/STATUS，PM 核该 HEAD 的 task blob `35b2cad3fc3b36a28a5dfb2a163b8ca3bb172f55`、README blob `c9c0ec75fad2d7d001fbe4ca2aaf8f57b94586df`、STATUS blob `11f021912fb0dabcfc14860697912b3b3ed6e145` 且 `a6052755` 为祖先；当前实施中，尚无 F16 产品提交或固定 head 验收。
+
+新增 v7 后两处旧测试期望写死 v6/traffic 三定义：[精确路径及影响](https://github.com/wcyws/xui/issues/1536#issuecomment-5856252257)已交 owning Role；Worker 不越权修改，PM 待产品 head 定向复核并协调测试路径。F15 Get、F17 List、F05 实际执行、Apply/Agent、Core/maps 配对、资格与额度判定均为后继。Zcode: `none`（本片 schema/quota 主线前置禁止 sidecar；派遣点公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未因本片触发）。
 
 ## 已验收子片：N06-F07 VLESS 恢复消费者
 
