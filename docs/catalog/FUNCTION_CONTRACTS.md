@@ -7500,14 +7500,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 8 |
-| Responsibility | HandlerService 热添加。 |
-| Input | tag/user |
-| Output | error |
+| Responsibility | 复用显式 endpoint 的 Go UserProvider，以官方 HandlerService.AlterInbound(AddUserOperation) 向指定 VLESS 入站热添加认证用户。 |
+| Input | NewUserProvider(endpoint) 的实际 loopback host:port；方法接收 context、实际 inbound tag 与 VLESSUser{UUID, CoreEmail, Flow}，均由 caller 从对应实际配置显式提供；CoreEmail 是真实 Xray 统计身份。 |
+| Output | error；实际 dial、编码和 RPC 失败保留原 cause。 |
 | Caller / actor | N06-F07 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 失败可 fallback restart |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只在 Core 指定入站添加一个认证用户；不写 policy/资格/账本/运行状态，不确认完整限制或 Apply。 |
+| Result / debug | 缺真实 Core 统计身份拒绝；未知 tag、重复或非法用户和取消不转成功；无 CLI、restart、retry 或 fallback。 |
+| Minimal verification | 官方 pinned Xray 临时进程 + 生产 Go provider：添加前目标新认证失败、添加后指定入站真实 Core 用户及 payload 往返成功；控制用户/未请求入站保持，真实错误/cause与取消定向证明。 |
 
 
 ## N04-F08 — `UserProvider.RemoveVLESSUser(ctx, inboundTag, email)`
@@ -7804,13 +7804,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 调用 AddVLESSUser。 |
-| Input | 客户端/入站 |
+| Responsibility | 后继消费者：由调用方提供实际配置用户认证材料，再调用 N04-F07 AddVLESSUser；当前尚未实现。 |
+| Input | 显式 endpoint/context/实际入站 tag 及同一实际配置的 VLESS UUID、Core 统计身份、Flow；F01 Plan 与 policy maps 不含 UUID/Flow，不能作为认证数据来源。 |
 | Output | error |
 | Caller / actor | N06-F05 |
 | Calls | N04-F07 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 配置仍存在于本地 policy |
+| Result / debug | 不从本地 policy、Plan、展示 email 或数组位置推导凭据；不得把 N04-F07 叶子成功冒充本消费者或 F05 限制执行完成。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

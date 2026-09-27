@@ -115,10 +115,13 @@
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
 - PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已交七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 通过 PM10 真实 Bundle→Node 单例重开、旧四字段显式写入及失败保旧策略/counters 验收；PM08 生产 `apply_policy.go` 未改。
+- PM10 [N06-F01 #1523](https://github.com/wcyws/xui/pull/1523) 已交可调用 `EvaluateAllPolicies`；Plan 保留 final tag/统计身份和决定，不含 VLESS UUID/Flow，也不是已执行回报。N04-F07 必须由 caller 显式给实际配置的入站 tag、UUID、Core 统计身份和 Flow；N06-F07/F05、运行 Core/maps 配对及完整 Apply/Agent 仍是后继。
 
 ## 当前状态
 
-历史 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 是已结束的 PM08 文档修复；逐文件证据见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复原 PM/Worker 或旧分支。下列固定测试均是原产品版本的证据，本次 #1494 未重跑其终验。当前 #1494 的产品和跨 owner 文档由 PM10 唯一集成，PM08 永久 owner 不变。
+当前正式任务 [N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1524 在唯一 `codex/pm08-n04-f07-add-vless-1524` 分支负责。已按官方固定 Xray 和现有 provider 冻结 [签名、九路径与真实 Core 最小证明](workers/n04-f07-add-vless-user.md)，待唯一 Worker 实施及 PM 固定 head 验收。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。Zcode: none（本片是 quota 主线必需的 runtime provider 前置，且相关 Reserve 未触发）。
+
+历史 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 是已结束的 PM08 文档修复；逐文件证据见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复原 PM/Worker 或旧分支。下列固定测试均是原产品版本的证据，本次 #1494 未重跑其终验。#1494 的产品和跨 owner 文档当时由 PM10 唯一集成，PM08 永久 owner 不变。
 
 下列测试均是原交付版本的证据。
 
@@ -164,6 +167,7 @@ N08-F06、N07-F04、完整流程的运行确认/结果 writer 与 PM10 资格/�
 - [n04-f04-restart-active](workers/n04-f04-restart-active.md)
 - [n04-f05-get-runtime-status](workers/n04-f05-get-runtime-status.md)
 - [n04-f06-query-stats](workers/n04-f06-query-stats.md)
+- [n04-f07-add-vless-user](workers/n04-f07-add-vless-user.md)
 - [n04-f08-remove-vless-user-1199](workers/n04-f08-remove-vless-user-1199.md)
 - [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
 - [n04-f10-production-provider](workers/n04-f10-production-provider.md)
