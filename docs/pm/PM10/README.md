@@ -137,7 +137,9 @@
 
 ## 当前任务：N06-F07 VLESS 恢复消费者
 
-[Function #1530](https://github.com/wcyws/xui/issues/1530) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1530`，唯一产品分支 `codex/pm10-n06-f07-enable-vless-1530`，原基线 `9cd1441defe65fe7c5d8d16e40cfa332bd839f31`。全局 STATUS `7dce882d` 已实读并经 `origin/main` 的 `f37f2b61` 快进集成，STATUS blob `c1d4514a`。[#1530 冻结 task](workers/n06-f07-enable-vless-client.md) 已写明唯一 Worker 的精确文件 allowlist、生产签名、真实 Reference、错误边界和官方 Xray 最小证明；Worker 尚未启动。
+[Function #1530](https://github.com/wcyws/xui/issues/1530) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1530`，唯一产品分支 `codex/pm10-n06-f07-enable-vless-1530`，原基线 `9cd1441defe65fe7c5d8d16e40cfa332bd839f31`。全局 STATUS `7dce882d` 已实读并经 `origin/main` 的 `f37f2b61` 快进集成，STATUS blob `c1d4514a`。[#1530 冻结 task](workers/n06-f07-enable-vless-client.md) 从提交 `01d46ae1c7ed876103e7677a45cfdda26d13a692` 发布至唯一 [draft PR #1533](https://github.com/wcyws/xui/pull/1533)，写明 Worker 精确 allowlist、生产签名、真实 Reference、错误边界和官方 Xray 最小证明。
+
+唯一正式 Worker `WORKER-PM10-1530` 已从该冻结提交分配干净 detached `/work/xui/.worktrees/pm10-n06-f07-worker-1530`；原生 thread `01a0e2ec-0116-77c2-9739-29c7729f78b6`、非空 turn `01a0e2ec-c6b3-7d21-a4cf-cbd5e551e7c4`，创建与 live 实核 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境、assigned cwd/HEAD 和独立列表可见。冻结树的 STATUS blob `c1d4514a` 与 main 一致；Worker 本人首次启动回执及后续文档取得待核。PM 独占其指导、返修、固定产品 head 验收、合并与归档。
 
 本片冻结 `quota.EnableVLESSClient(ctx, *xray.UserProvider, []quota.VLESSClientEnableTarget{InboundTag, User xray.VLESSUser{UUID,CoreEmail,Flow}}) error`。caller 绑定实际 Core endpoint 并逐目标显式给同一实际配置的认证/统计材料；quota 按顺序调用已交 [PM08 N04-F07](../PM08/workers/n04-f07-add-vless-user.md) 的生产 Add provider，首错保原 cause 与失败 tag，先前添加保留、后续不执行，空目标报错。XUI 编译中 UUID 来自全局 Client、Flow 来自每个入站的协议配置，所以目标逐项携带 User；F01 Plan/七字段 maps 没有 UUID/Flow，不从它们推导。已交 [N06-F06](workers/n06-f06-disable-vless-client-1203.md) 保持原样。F05、Core/maps 实际配对、上层 Apply/Agent、持久执行回报和 F12 同步仍属后继，不能把本叶子 nil 当作限制完成。
 
