@@ -137,7 +137,9 @@
 
 ## 当前任务：N06-F01 完整策略评估组合
 
-[Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。唯一 PR 与 Worker 实际回执在发布/启动后补记。
+[Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)从 `8b7c34e2` 发布至唯一 draft [PR #1523](https://github.com/wcyws/xui/pull/1523)，保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。
+
+唯一正式 Worker `WORKER-PM10-1520` 从干净 detached 冻结 `8b7c34e2` 在独立 `.worktrees/pm10-n06-f01-worker-1520` 启动；原生 thread `01a0e2c0-e016-7f33-b4c8-360efa45ee4a`、非空 turn `01a0e2c1-1e33-79d1-beb8-5b045e56abaa`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境且 cwd/HEAD/独立列表可见。其冻结树 STATUS blob `b5d24023` 与 #1522 相同。Worker 实施与最终验收/归档状态待实际结果，PM 独占管理。
 
 本片将 Node 同一 singleton 的完整七字段 `CurrentTrafficPolicy(ctx)` 和准确 `{Type:"node",ID:nodeID}` 持久 `CycleUsage` 顺序读入，成功调用已交 F02→对每个编译入站调用 F03→按稳定 ClientID 对每个成员调用 F04，显式传 `now`。`EnforcementPlan` 分别保节点、入站和成员决定，并带同次 final 身份/入站 tag；空成员仍保入站计划，B 拒绝成员仍在原成员序列，同一 Client 跨入站复用同一最近资格。任何读错/F02/F04 错均零计划并保原 cause，不以零父决定假冒拒绝。只交可调用纯组合；F05、Core/maps 实际配对、上层 Apply/Agent 和已执行回报仍后继。旧四字段显式 collection 业务保留。
 
