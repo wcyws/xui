@@ -115,11 +115,18 @@
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
 - PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已交七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 通过 PM10 真实 Bundle→Node 单例重开、旧四字段显式写入及失败保旧策略/counters 验收；PM08 生产 `apply_policy.go` 未改。
-- PM10 [N06-F01 #1523](https://github.com/wcyws/xui/pull/1523) 已交可调用 `EvaluateAllPolicies`；Plan 保留 final tag/统计身份和决定，不含 VLESS UUID/Flow，也不是已执行回报。N04-F07 必须由 caller 显式给实际配置的入站 tag、UUID、Core 统计身份和 Flow；N06-F07/F05、运行 Core/maps 配对及完整 Apply/Agent 仍是后继。
+- PM10 [N06-F01 #1523](https://github.com/wcyws/xui/pull/1523) 已交可调用 `EvaluateAllPolicies`；Plan 保留 final tag/统计身份和决定，不含 VLESS UUID/Flow，也不是已执行回报。N04-F07 必须由 caller 显式给实际配置的入站 tag、UUID、Core 统计身份和 Flow；[N06-F07 #1533](https://github.com/wcyws/xui/pull/1533) 已消费 N04-F07。N06-F05、运行 Core/maps 配对及完整 Apply/Agent 仍是后继。
+- N04-F09 本轮冻结为 `NewRuntimeStatusProvider().ReplaceHysteriaUsers(ctx, ConfiguredCore{Binary, ConfigPath}, filteredConfig)`：caller 交同次真实配置生成的完整 Xray JSON，其中所有 Hysteria 入站的完整 `settings.clients` 已按限制过滤，Auth/Email 不从 F01 Plan/maps 推导；provider 在同目录候选复用一次 TestConfig、替换唯一有效文件、至多一次 RestartActive，成功须取得正 PID。结果只返回 `ConfigReplaced` 与 `RuntimeStatus`；失败保原 cause 和阶段，检查拒绝保旧文件、零重启。未请求配置由 caller 保持，provider 不过滤/评估/写策略；重建后 F05 重施加全部当前限制才可业务 ready。精确合同见[任务说明](workers/n04-f09-replace-hysteria-users.md)。
 
 ## 当前状态
 
-本次正式任务 [N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1524 在唯一 `codex/pm08-n04-f07-add-vless-1524` 分支集成。官方固定 Xray/现有 provider 的[签名、九路径与真实 Core 证明](workers/n04-f07-add-vless-user.md)已由唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 实现，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)通过。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。Zcode: none（本片是 quota 主线必需的 runtime provider 前置，且相关 Reserve 未触发）。
+本轮 [N04-F09 #1552](https://github.com/wcyws/xui/issues/1552) / [tracking #41](https://github.com/wcyws/xui/issues/41) 只由唯一 [PR #1555](https://github.com/wcyws/xui/pull/1555) 交付，原始基线 `aaf954c546c1389408778470df04b1ad3853dde9`。初版冻结 `f7bc335a`，按用户功能优先纠偏在 `4d50c67c` 原位精简合同；#1554、#1557、#1559、#1561 全局文档已沿 main 实际读入/集成，最新版 `7f215fe20c1f7809457d0043d749d540c93341d4`、USER_REQUIREMENTS blob `151cc0211ebf71b2ba0132ec5b00aca0b4b2b776`、STATUS blob `29560c6e75e0c316e3870efd51e061d2427d66f9`。接口、Reference、边界和证据在[任务说明](workers/n04-f09-replace-hysteria-users.md)；N06-F08/F05 与完整限制重施加仍是后继，不把本叶子当配额上线。
+
+唯一正式 `WORKER-PM08-1552` 由 PM 从冻结 `f7bc335a` 建立干净 detached `.worktrees/pm08-n04-f09-worker-1552`；原生 thread `01a0e374-4312-7b43-857f-f127fd2ccfbe`、非空 turn `01a0e374-d2ac-77a3-8d76-61cab7f50798`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境与指定 cwd/HEAD/列表可见。Worker clean 产品提交 `813490044b2e327eb6d35571d31487795176937c`、mailbox delivery #200；#1561 已由其 fetch/read 并集成至 `27870ba631c1411a6c89e04199f2651270b4a0bb`，USER_REQUIREMENTS/任务 blobs 为 `151cc021`/`b9a13e83`，原产品仍是祖先。PM 将产品原样集成到固定 `e2c24126c505f363c9f864c7216cd3f8d0585cf0`，三 Go/任务 blobs 与 Worker 完全一致；[独立验收](https://github.com/wcyws/xui/pull/1555#issuecomment-5857332175)重跑真实官方 Xray 核心三项 PASS、0 FAIL/SKIP，七允许路径及 catalog 534 行仅 F09 六语义字段通过。Zcode: none（本片为主线必需的 runtime/quota 前置不可投；#287 无新 Reference ID 触发，#288/#289/#292 无关；收口时公开 ready/review 四队列均空）。
+
+### 已交 N04-F07
+
+[N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) 的官方固定 Xray/现有 provider [签名、九路径与真实 Core 证明](workers/n04-f07-add-vless-user.md)已由唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 实现，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)通过。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。
 
 唯一正式 `WORKER-PM08-1524` 从冻结提交 `fe603419f2507ca0b80333deeb98cd07da93b917` 在独立干净 detached `.worktrees/pm08-n04-f07-worker-1524` 启动；原生 thread `01a0e2d2-6ac6-7650-ada8-69e92ebd8c5d`、非空 turn `01a0e2d3-1a46-75c1-a9cc-e28f665557de`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境、assigned cwd/HEAD 与独立列表可见。冻结树 STATUS blob `87b8016f61eeffd876c18692faeb6068ff8db0bc` 已核；README-only `a43130ac` 已由 Worker fetch/read/集成，blob `51ae7d84`。Worker 在干净 detached 树交付 `bb3cd3e736c650a0a14ae0f04c05b71982472b4c`，自然 completed/error=null，delivery 145 由 PM 固定 head 验收并登记 accepted；唯一 PR #1527 承载同一产品提交。
 
@@ -173,6 +180,7 @@ N08-F06、N07-F04、完整流程的运行确认/结果 writer 与 PM10 资格/�
 - [n04-f06-query-stats](workers/n04-f06-query-stats.md)
 - [n04-f07-add-vless-user](workers/n04-f07-add-vless-user.md)
 - [n04-f08-remove-vless-user-1199](workers/n04-f08-remove-vless-user-1199.md)
+- [n04-f09-replace-hysteria-users](workers/n04-f09-replace-hysteria-users.md)
 - [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
 - [n04-f10-production-provider](workers/n04-f10-production-provider.md)
 - [n04-f11-read-recent-logs](workers/n04-f11-read-recent-logs.md)
