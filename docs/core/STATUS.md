@@ -1,16 +1,18 @@
 # XUI 当前状态
 
-最近核对：2026-09-27。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-28（本轮收口证据含2026-09-27 UTC）。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前协调与工作方式
 
-用户明确[未另提则自动化工作、不打断任务](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN，普通Function完成不是停点；前轮手动停派不沿用。
+用户最新明确[本轮结束手动交接](../archive/2026-09-27_USER_FUNCTION_FIRST.md#第八条原文)。本任不再派新任务、不创建继任；当前产品与Role已自然收口，完成[#1562](https://github.com/wcyws/xui/issues/1562)文档后给完整手动接管提示并保持会话可见。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN，本轮停派不自动延伸至下一轮。
 
-当前Supervisor `01a0e34f-6736-7322-b3ca-64d03141f5d3` / 用户继续后的实际turn `01a0e364-ef45-7151-90e5-ce03f5ade1a3`，已核Astra/high、danger-full-access/never、capi自有环境及assigned `/work/xui`、原生独立可见。完整取得唯一启动链与[List继任记录](../archive/2026-09-27_ENFORCEMENT_LIST_HANDOFF.md)（#1551文档61884137 / mergeaaf954c5 / blobf47517d0）。用户[继续并询问总进度](../archive/2026-09-27_USER_CONTINUE_AND_PROGRESS.md)后，前任额度异常沿原thread恢复；最新turn `01a0e365-85a7-7de3-accb-6bf114809472` 自然completed/error=null、desc最后final明确交权且无活动工作，再精确原生归档/archived列表读回、takeover原SUPERVISOR。89条指令、186条消息及45个accepted Role逐值保持，[#1550接管实证](https://github.com/wcyws/xui/issues/1550#issuecomment-5857034764)，#1550 CLOSED。
+本任Supervisor `01a0e34f-6736-7322-b3ca-64d03141f5d3`，最近实核turn `01a0e364-ef45-7151-90e5-ce03f5ade1a3`、Astra/high、danger-full-access/never、capi自有环境与assigned `/work/xui`。接管前任、用户纠偏、精确版本取得、产品与Role终态、保全及下一步见[本轮完整记录](../archive/2026-09-27_HYSTERIA_FUNCTION_FIRST_HANDOFF.md)；动态事实须fresh核，不从消息箱旧goal恢复历史任务。
 
-当前唯一产品指派为PM08 [N04-F09 #1552](https://github.com/wcyws/xui/issues/1552)：caller已过滤完整Hysteria用户配置的一次检查/至多一次重启provider，依赖现有TestConfig/RestartActive；普通接口由PM实际Reference后冻结，F08/F05及完整限制重施加仍后继。PM08-1552 thread `01a0e369-f4db-7113-be34-8120d9c456ad` / turn `01a0e369-f905-7973-b164-571633687a62` 已核实际Sol/max、full-access/never、独立列表可见，assigned `.worktrees/pm08-n04-f09-1552`，唯一分支 `codex/pm08-n04-f09-hysteria-1552`，基线aaf954c5。PM独占Worker、固定head验收/产品合并及资源收口；Supervisor不读Worker会话或终验产品。全局状态同步由[#1553](https://github.com/wcyws/xui/issues/1553)承接精确版本取得，未派Reviewer。
+PM08 [N04-F09 #1552/#1555](https://github.com/wcyws/xui/pull/1555)已交：caller提供同次已过滤完整Hysteria用户配置，复用一次TestConfig，通过后替换唯一有效文件、至多一次RestartActive，成功返回文件替换事实与正PID运行状态；检查拒绝保旧/零重启，真实错误保cause。fixed `e2c24126`→final `d46f6ef9`产品零变，merge `c10a6d9a`与final整树`f2dbd7b0`一致；PM真实官方Xray认证/payload及拒绝保旧等核心3PASS/0FAIL-SKIP，不冒称生产systemd。七路径/534行catalog仅F09六语义字段，[高层证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5857440167)。F09没有production caller，完整限制执行仍后继。
 
-用户本轮再次明确[功能优先、最小验证、防止各Role反复复杂化](../archive/2026-09-27_USER_FUNCTION_FIRST.md)。Supervisor已承认#1552原多类失败证明要求过宽并收紧Issue；纠偏沿PM08→唯一Worker原链执行，任务继续，不新增专项。现有工作原则的澄清与在途实际版本取得由[#1556](https://github.com/wcyws/xui/issues/1556)承接；以实际实现和最小功能证据核落实，不以已读/已发送代替。
+PM08-1552 delivery213已accepted，最新turn `01a0e391-d9ef-78f3-bb9a-ee91db1e68fe`自然completed/error=null/最后final，精确原生归档并读回列表。Worker由PM独占，delivery200 accepted/自然final/归档及最终README/任务实际取得见[PM最终包](https://github.com/wcyws/xui/issues/1552#issuecomment-5857387290)；两本任务树目录/登记、唯一local/remote分支已回收。当前无在途PM/Reviewer，未派Reviewer。
+
+用户反复指出的职责、框架、spec和复杂化偏移，已原位落实到[任务决策与完成边界](DELIVERY.md#任务决策与完成边界)及现有任务模板；[八条原文](../archive/2026-09-27_USER_FUNCTION_FIRST.md)完整保全。F09实际精简与此前规则取得有证据；本次最终规则在PM结束后发布，不为取版唤醒已结束Role，后继启动时必须实际取得。未开展历史产品专项审核，不把通知/文档发布当作未来执行已验证。
 
 [#1524/#1527](https://github.com/wcyws/xui/pull/1527)已交N04-F07真实VLESS热添加provider：caller显式endpoint/context/实际tag与VLESSUser{UUID,CoreEmail,Flow}→一次官方HandlerService.AlterInbound，空CoreEmail在RPC前拒绝、真实错误保cause。PM fixed bb3cd3e7独立官方Xray双入站认证/payload前后与控制验证、Add/Remove定向7 PASS/0FAIL-SKIP，三个pb独立再生逐字节一致；final9e39a65b/merge9647da4c整树一致，[高层验收](https://github.com/wcyws/xui/issues/1528#issuecomment-5855855668)。PM08-1524最新turn自然completed/error=null/final、delivery146 accepted、[原生归档精确列表读回](https://github.com/wcyws/xui/issues/1528#issuecomment-5855857157)；Worker由PM独占收口，两任务树/Git登记及唯一产品分支均核消失。#1526文档b2b4ce68/97b68ba9、mergef896c9ef已由PM实读/ff，141/142回执和祖先/STATUS blob87b8016f一致；Worker由PM核含此版freeze fe603419及README-only a43130ac实际取得。
 
@@ -20,7 +22,7 @@
 
 [#1546/#1549](https://github.com/wcyws/xui/pull/1549)已交N03-F17 `EnforcementRepo.List`：复用caller-owned生产v7/F16，单次只读完整返回原样scope/false/Reason，按复合键排序；空表非nil，真实读取错误保cause且无部分结果。PM fixedf3dc68b8独立真实迁移→F16→F17/重开/只读保持/真实SELECT和扫描错4PASS/0FAIL-SKIP；finalfef0d2f4→mergebf4c13cf整树e23a1a6d一致，[高层核对](https://github.com/wcyws/xui/issues/1403#issuecomment-5856766819)。PM自然completed/error=null/最后final、delivery186 accepted、[原生归档精确读回](https://github.com/wcyws/xui/issues/1403#issuecomment-5856774003)，Worker由PM独占收口，两树/登记/唯一分支均消失。#1548 STATUS经PM182/183实读ff d6aceccc，Worker冻结da92bcaa及README-only4e0fb5aa取得由PM核三blob，[#1547](https://github.com/wcyws/xui/issues/1547#issuecomment-5856659884)已闭合。
 
-F15/F16/F17均已交，持久报告不是当前Core执行证明；前任停止新增派遣仅为已完成的自动交接阶段，现任继续#1552与#1403，不延续旧停派。完整[List交付继任记录](../archive/2026-09-27_ENFORCEMENT_LIST_HANDOFF.md)保留固定验收、自然Role终态、版本取得与资源证据；历史事实使用前fresh核。
+F15/F16/F17均已交，持久报告不是当前Core执行证明；不重派。完整[List交付记录](../archive/2026-09-27_ENFORCEMENT_LIST_HANDOFF.md)保留固定验收、自然Role终态、版本取得与资源证据；历史事实使用前fresh核，本轮交接安排只取本节开头。
 
 [#1536/#1539](https://github.com/wcyws/xui/pull/1539)已交N03-F16 caller-owned Node执行状态写入和生产v7迁移：原样scope复合键单UPSERT替换Allowed/Reason，真实DB错误保cause，成功只证明caller报告提交。PM fixed4cdef082独立三受影响包PASS，14项定向0FAIL/SKIP；finalf3f2ee31→mergebd3911f0整树f7876cb0一致，[高层核对](https://github.com/wcyws/xui/issues/1403#issuecomment-5856332865)。两处旧迁移测试仅按[#1536精确补充授权](https://github.com/wcyws/xui/issues/1536#issuecomment-5856255474)维护v7期望，不改PM01永久ownership或生产代码。PM自然completed/error=null/最后final、delivery165 accepted、[原生归档精确列表读回](https://github.com/wcyws/xui/issues/1403#issuecomment-5856336326)；Worker由PM独占收口，两树/登记/唯一分支均消失。#1538 STATUS文档a605/merge70a8由PM156/157实际ff，Worker在fb6cadac取得并集成README-only5658c9e8，PM158/159/164与三blob核证，[#1537](https://github.com/wcyws/xui/issues/1537#issuecomment-5856257001)已闭合。
 
@@ -32,7 +34,7 @@ F01 Plan不是已执行回报，也不含认证凭据；已交PM08添加provider
 
 [#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；本任真实工具无native artifact管理能力，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
 
-本轮派遣前fresh核40个远端heads/35个openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota主线必需的Hysteria runtime前置，不可投，#287无新accepted Reference ID、#288无相关稳定UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核；不为队列制造工作，动态事实使用前重查。
+产品收口fresh核（2026-09-27 15:56 UTC）40个远端heads/35个openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota主线必需的Hysteria runtime前置，不可投，#287无新accepted Reference ID、#288无相关稳定UI DTO、#289无PM16brief、#292无formatter变化。文档分支/PR随自身收口回收；不为队列制造工作，动态事实使用前重查。
 
 ## 当前产品推进
 
@@ -150,7 +152,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，Hysteria执行及F08/F09/F10仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08/F09/F10消费者及完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 

@@ -30,7 +30,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 ## PM 执行责任
 
 - 领域范围及路径取自己的README和active catalog；[DELIVERY](../core/DELIVERY.md)已定义模型/并发/Role，不在此重复矩阵。
-- 同时一个未收口Worker。先冻结最小任务/允许路径/输入输出/直接依赖/最小证明，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配工作树、登记消息箱关系、创建或续跑独立Session并核实际配置；日常从摘要/消息箱管理，最终成果仍由PM实际验收。
+- 同时一个未收口Worker。先按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)冻结最小结果/允许路径/输入输出/直接依赖/必要证明，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配工作树、登记消息箱关系、创建或续跑独立Session并核实际配置；日常从摘要/消息箱管理，最终成果仍由PM实际验收。
 - PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。自己验收真实diff、调用链、数据流和最小证据，完成产品PR合并、领域状态、Worker归档及资源收口，给Supervisor短包。
 - 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一owner，普通接口双方对齐，ownership/产品冲突才上报。
 - 文档更新及时发布给Supervisor/相关PM并传给Worker，核各在途分支实际取得/集成回执；按[GITHUB](../core/GITHUB.md#相关文档的及时同步)执行，不能等收口才同步。
@@ -42,13 +42,13 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 在 `docs/pm/<PM>/workers/` 保存可独立执行的最小合同，不粘贴通用规则或全部历史。模板按任务删去不适用项：
 
 ```text
-目标 / Function ID或不可拆组及理由：
+本片可交付行为 / Function ID或不可拆组及理由 / 后继owner与未完成边界：
 直接上级 / Issue / tracking / 唯一branch或PR：
 已分配cwd / branch或detached / 冻结基线 / threadId与实际配置回执：
 本人/直接上级消息箱标识 / 共享消息箱路径 / CODEX_ROLE_WORKFLOW通信章节：
-输入输出 / provider-consumer / 完整适用合同及必要PRODUCT章节：
+输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT行为与ARCHITECTURE依赖章节：
 允许代码路径 / 允许文档路径 / 明确不做：
-错误和日志 / 最小行为证明 / 修改链与数据流闭环：
+必要错误与日志 / 足以完成的最小行为证明 / 修改链与数据流闭环：
 Reference起点及实际commit/文件/采用或拒绝原因：
 文档责任 / 新版本取得回执 / 跨路径owner交接：
 必要历史对象及读取原因（没有则不展开）：
