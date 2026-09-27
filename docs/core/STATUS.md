@@ -6,11 +6,13 @@
 
 用户明确[未另提则自动化工作、不打断任务](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN，普通Function完成不是停点；前轮手动停派不沿用。
 
-当前Supervisor `01a0e29f-c7b5-71e1-a763-460766128876` / turn `01a0e29f-ec4a-7393-ba72-2ed348898806`，现场核Astra/high、danger-full-access/never、当前用户自有环境与 `/work/xui`。已完整取得[入站交接](../archive/2026-09-27_INBOUND_POLICY_HANDOFF.md)及#1513文档 `6768870d` / merge `b5b22b55`；只读回执后等前任最新turn自然completed/error=null、最后final明确交权且无活动工作，再原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1512#issuecomment-5855442381)，#1512生命周期已关闭；本任接管状态由[#1515](https://github.com/wcyws/xui/issues/1515)同步。
+当前Supervisor `01a0e29f-c7b5-71e1-a763-460766128876` / turn `01a0e29f-ec4a-7393-ba72-2ed348898806`，现场核Astra/high、danger-full-access/never、当前用户自有环境与 `/work/xui`。已完整取得[入站交接](../archive/2026-09-27_INBOUND_POLICY_HANDOFF.md)及#1513文档 `6768870d` / merge `b5b22b55`；只读回执后等前任最新turn自然completed/error=null、最后final明确交权且无活动工作，再原生归档读回并takeover原SUPERVISOR，保留inbox/outbox/accepted关系。[接管实证](https://github.com/wcyws/xui/issues/1512#issuecomment-5855442381)，#1512生命周期已关闭；本任接管状态[#1515/#1516](https://github.com/wcyws/xui/pull/1516)已同步；本轮连续性由[#1518](https://github.com/wcyws/xui/issues/1518)承接。
 
 [#1508/#1511](https://github.com/wcyws/xui/pull/1511)已交N06-F03编译成员/节点父限制纯判定。PM10-1508自然completed/error=null/最后final已读，delivery131 accepted、原生归档精确列表读回；Worker由PM独占收口，两个任务树目录/Git登记及唯一产品分支均已fresh核消失。[高层验收](https://github.com/wcyws/xui/issues/1512#issuecomment-5855404381)。#1510文档已由PM实际取得/集成，128/129回执及祖先/blob一致已核。
 
-当前唯一PM `PM10-1514` / thread `01a0e2a3-4bbd-7a90-9a22-47392aa402e5` / 非空turn `01a0e2a3-4fc9-7ff3-a884-c135d7d66b23`，实际Sol/max、danger-full-access/never、独立可见，assigned `.worktrees/pm10-n06-f04-1514`，唯一产品分支 `codex/pm10-n06-f04-client-policy-1514`。[#1514](https://github.com/wcyws/xui/issues/1514)只交最近收到B资格与本地到期的N06-F04可调用纯判定；PM实际Reference后自主冻结真实成员/资格/成功父决定输入，独占Worker及验收合并。不造enabled/manual/第二truth，不离线重算B或自动解禁。F02/F03已交不重复；F01组合、F05执行与PM08真实Apply依赖仍后继，不计完整F04三点或实际执行。本轮无新增Reviewer。
+[#1514/#1517](https://github.com/wcyws/xui/pull/1517)已交最近B资格与本地到期N06-F04可调用纯判定。PM10-1514最新turn自然completed/error=null/最后final已核，delivery135 accepted、原生归档精确列表读回；Worker由PM独占收口，两任务树目录/Git登记及唯一产品分支均已fresh核消失。[高层验收](https://github.com/wcyws/xui/issues/1518#issuecomment-5855578017)。#1516文档d2777d69/merge1cc9c641已由PM实际read/ff集成，132回执及祖先/STATUS blob一致，Worker从含该版的freeze6e315270启动。
+
+本任因累积上下文冻结新增派遣，唯一PM已自然返回，当前无在途PM/Reviewer；按[用户资格自动继任记录](../archive/2026-09-27_CLIENT_POLICY_HANDOFF.md)创建正式继任，实际取得/启动/自然交权见[#1518](https://github.com/wcyws/xui/issues/1518)。继任接管后fresh从F01组合→F05真执行及PM08真实依赖选择下一最小owner，不重复F02/F03/F04；本轮无新增Reviewer。
 
 [#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点A纯判定已交，完整F02三点/实际执行不计。前轮REVIEWER-1403-POSTMATCHED与PM10-1502均已核自然completed/error=null/final、delivery123/127 accepted和原生归档读回；原Worker由PM收口，原PM树目录/Git登记已正常精确回收。#1501/#1504文档此前已实际取得/集成，无需恢复旧Role。
 
@@ -18,13 +20,15 @@
 
 PM managed树 `/home/capi/.codex/worktrees/traffic-policy-bundle/xui` 的artifact已归档，现场clean detached `bbb43709`目录/Git登记仍在。物理回收未证实，由[#1498](https://github.com/wcyws/xui/issues/1498)独立跟进；本会话未注册原生artifact管理工具，不以shell强删或复用归档树代替回收。该资源待项不阻塞主线；共享根/.local和下方指定保全资源继续保持。
 
-本次派遣前fresh核40远端heads/35openPR，无孤儿；无PR的四个zcode heads按既有保全保持。四Zcode公开队列为空；本片quota主线前置不可投，#287无新Reference ID、#288无相关UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核，不为队列制造工作；动态数量不作后继清理依据。
+本次产品收口fresh核40远端heads/35openPR，无孤儿；无PR的四个zcode heads按既有保全保持。四Zcode公开队列为空；本片quota主线前置不可投，#287无新Reference ID、#288无相关UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核，不为队列制造工作；动态数量不作后继清理依据。
 
 ## 当前产品推进
 
+PM10 N06-F04 [#1517](https://github.com/wcyws/xui/pull/1517) merge `b638c812`，#1514 CLOSED；fixed产品 `871fe74d`→final `f39d6822` internal零变化，final/merge整树相同。`EvaluateClientPolicy(binding,received,parent,now)`从同次完整七字段取编译成员、按稳定ClientID配对最近资格，继承成功F02/F03父决定；错配零Decision/error，合法配对父拒绝优先、最近B拒绝保原Reason、`now>=ExpiresAt`本地expired，其余允许。纯判定无reader/DB/Core动作，不离线重算B或自动解禁，只交可调用子片，不计完整F04三点/F01/实际enforced/Apply/Agent。PM[固定验收](https://github.com/wcyws/xui/pull/1517#issuecomment-5855520405)真实Controller Client/Binding/Draft→CompileFrozen→政策/资格→七字段→Node SQLite单例/准确counter关闭重开→F02/F03/F04，2顶层+12子例PASS、0FAIL/SKIP，gofmt/diff通过；错误保cause、输入及持久状态不变。七路径与F04两catalog六字段闭环，534身份/owner/points/calls不变；[最终包](https://github.com/wcyws/xui/issues/1514#issuecomment-5855566614)及#41/#7下游已核，Supervisor未重跑产品终验。
+
 PM10 N06-F03 [#1511](https://github.com/wcyws/xui/pull/1511) merge `6a1edfb3`，#1508 CLOSED；fixed/final `903e5106` 与merge整树一致、product→fixed internal零变。`EvaluateInboundPolicy`消费完整七字段的同次编译成员与成功F02父决定：父拒绝优先 `parent_disabled`，父允许空成员 `no_members`，否则允许。Binding.Enabled已在Controller编译筛选；没有独立入站开关/额度/manual，B拒绝成员保留交F04，空成员不命令停用入站。无DB/Core动作，仅可调用子片，不计完整F03三点/实际执行。PM[固定验收](https://github.com/wcyws/xui/pull/1511#issuecomment-5855373147)真实Controller/Node SQLite、Binding→CompileFrozen→BuildTrafficPolicy→singleton重开/准确CycleUsage→F02/F03，2顶层+4子例PASS、0FAIL/SKIP，gofmt/diff通过；八路径与catalog六字段闭环，534 IDs/owner/points/calls不变。[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5855391705)及#41/#7下游已核，Supervisor未重跑产品终验。
 
-[#1505](https://github.com/wcyws/xui/pull/1505)已交N06-F02 `EvaluateNodePolicy(完整七字段policy,nodeCycleUsage)`：显式A与准确node持久周期值比较，usage>=quota拒绝/node_quota（含A0/usage0），低于允许；旧四字段/非法输入报错，不补默认或manual。纯函数无DB/Core动作。PM固定7e7fb390 [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)2顶层+8子例PASS/0FAIL/SKIP，真实production Node SQLite重开→既有双reader→判定；周期与lifetime/raw/同ID client scope不同、阈值/读错/持久值不变均有证据。final285f2304与merge c75e11c2整树相同，固定验收后internal无变；9路径、534 Function身份/计点/owner/边不变。只交可调用节点父决定，不计完整F02三点；F03可调用子片已交，F04→F01→F05及实际执行/Apply/Agent仍后继；接口和Reference见[task](../pm/PM10/workers/n06-f02-evaluate-node-policy.md)。
+[#1505](https://github.com/wcyws/xui/pull/1505)已交N06-F02 `EvaluateNodePolicy(完整七字段policy,nodeCycleUsage)`：显式A与准确node持久周期值比较，usage>=quota拒绝/node_quota（含A0/usage0），低于允许；旧四字段/非法输入报错，不补默认或manual。纯函数无DB/Core动作。PM固定7e7fb390 [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)2顶层+8子例PASS/0FAIL/SKIP，真实production Node SQLite重开→既有双reader→判定；周期与lifetime/raw/同ID client scope不同、阈值/读错/持久值不变均有证据。final285f2304与merge c75e11c2整树相同，固定验收后internal无变；9路径、534 Function身份/计点/owner/边不变。只交可调用节点父决定，不计完整F02三点；F03/F04可调用子片已交，F01→F05及实际执行/Apply/Agent仍后继；接口和Reference见[task](../pm/PM10/workers/n06-f02-evaluate-node-policy.md)。
 
 PM10 C23-F09完整匹配策略及Bundle/Node持久接收子片[#1497](https://github.com/wcyws/xui/pull/1497)已合并 `bbb43709e80b962cc1c71357ac952df8887fb59c`，#1494 CLOSED；fixed `ff8354cc6768dbb5448f1c41ed77047e6239f8c1`→exact final `1b8fdd1278fd2f056a12252fcf07321634caa54f`产品未变，final/merge整树 `3d99321f73675b69efe6b503df4d9d3e9db0119f` 一致。显式Node A + 真实全局B资格 + 同次已持久revision.Compiled→`BuildTrafficPolicy`→`BuildMatchedPolicyBundle`→既有wire/Inspect/Extract/Apply→Node同一singleton重开完整读。原mode/maps加A bytes、B资格/原因/可空纳秒到期、入站协议/成员；每个不同ClientID同一now一次资格，拒绝用户仍保成员，A0仅透传。旧四字段显式Apply/store/collection采集业务保留，完整读侧`ValidateFull`拒绝旧缺字段；无新表/第二truth/假默认/额外事务回滚。[PM固定验收](https://github.com/wcyws/xui/pull/1497#issuecomment-5854995440)真实生产迁移SQLite全链五包64 test/subtest PASS，返修恰好到期后同链11 PASS，均0FAIL/SKIP；Supervisor核提交与数据流，未重跑产品终验。18路径及授权六合同语义/C09-F08 caller、唯一F09→F12替代旧计划边已核；534 IDs/name/owner/points保持。领域[task](../pm/PM10/workers/c23-f09-matched-policy.md)和README已更新，[PM07](https://github.com/wcyws/xui/issues/7#issuecomment-5855015555)/[PM08](https://github.com/wcyws/xui/issues/41#issuecomment-5855016080)精确交接读回。只证明策略装配与持久接收，不计完整F09两点、实际enforced/running、完整Prepare/Push/Apply/F12/Agent。
 
@@ -75,7 +79,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 现有中心F11 repository仅从同一nodeID+ClientID的lifetime水位计新增，旧/重复累计不能倒退水位或用raw-reset ComputeDelta重加，不按boot/revision/新绑定另开账；node/inbound/outbound不能再扣用户B。B reset保留lifetime/raw/水位，迟报新增按中心收到时间计新周期，不能按UpdatedAt回填。PM09 latest/readiness或图表不是账本；90秒readiness阈值不得用于丢弃未入账旧累计。Relay producer仍须保证managed service identity不进入普通client maps，本轮不宣称完整Relay计量。
 
-上游同次Frozen、typed NodeRevision、C10-F08及纯Bundle已交；A额度/模式与B额度/启用/可空到期repository、生产2010/2011、中心全局B资格只读判定及七字段匹配策略/Bundle/Node持久接收均有对应PM证据，不重复派遣。完整setter/reset、F12独立资格同步、节点A/最近B评估执行仍须后继；#1502已交节点A纯判定、#1508已交编译成员/父限制纯判定，最近B/F04、组合评估与执行仍后继。四字段显式collection业务保留，完整限制读侧拒绝缺字段。正式Controller每30秒同库SSH贡献入账已交，Agent周期、实际Core/maps配对、完整Push/Apply/限制重施加与运行确认仍独立。
+上游同次Frozen、typed NodeRevision、C10-F08及纯Bundle已交；A额度/模式与B额度/启用/可空到期repository、生产2010/2011、中心全局B资格只读判定及七字段匹配策略/Bundle/Node持久接收均有对应PM证据，不重复派遣。完整setter/reset、F12独立资格同步、节点A/最近B评估执行仍须后继；#1502已交节点A、#1508已交编译成员/父限制、#1514已交最近B/本地到期纯判定，F01组合评估与F05执行仍后继。四字段显式collection业务保留，完整限制读侧拒绝缺字段。正式Controller每30秒同库SSH贡献入账已交，Agent周期、实际Core/maps配对、完整Push/Apply/限制重施加与运行确认仍独立。
 
 ## 2026-09-14 文档修复结果
 
@@ -134,7 +138,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制纯判定已交；最近B/F04、组合与限制执行、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定已交；F01组合与F05限制执行、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
