@@ -38,6 +38,14 @@ PM 已按 `docs/core/REFERENCES.md` 与 `docs/catalog/reference_manifest.yaml` �
 
 `PRODUCT` 的高级身份、中心保存/节点应用、两层流量/限制、清零与 Node usage mode，以及 `ARCHITECTURE` 总体框架/依赖方向是产品边界；current N06-F02 行与 N06-F01→F02 直接边不增删。实现后 Worker 在本文件写实际提交、验证、输入→输出数据流及剩余边界，不复制 Role 规则。
 
+## Worker 实施与最小证据（2026-09-27）
+
+- 产品提交 `d311f0650f95910be4f66eb15353c977672991e1`，只增加本包三个获准产品文件。`EvaluateNodePolicy` 先以 `ValidateFull()` 拒绝旧四字段/不完整或非法策略，随后拒绝负的 `nodeCycleUsage`；仅比较传入周期值与显式 `NodeQuotaBytes`，返回零结果加错误、`node_quota` 拒绝或空原因允许。不读写 DB、不重算 mode、不执行限制。
+- 数据流：后继 N06-F01 在同一 Node 读 `CurrentTrafficPolicy(ctx)` 完整单例 → 用稳定 `nodeID` 读 `CounterRepo.Get({Type:"node",ID:nodeID})` → 成功时仅传 `counter.CycleUsage` 给本函数；两个读错均由 caller 保 cause 返回。集成测试以同样读序构造 test-only caller，未把它接入生产 N06-F01。
+- `/usr/local/go/bin/go test ./internal/node/quota -run '^TestEvaluateNodePolicy' -count=1 -v`：两个顶层测试、八个纯判定子例全部 PASS。production `MigrateStateDB` 的真实 Node SQLite 写完整七字段与 `node-a` 周期 4、lifetime 100/80、raw 120/90，以及同 ID 非 node 周期 99；关闭重开后经现有两个 reader 验证 4<5 允许、4=4 拒绝、0=0 拒绝。四字段 collection reader 仍可读、完整 reader 拒绝并保校验 cause；缺 node counter 保 `sql.ErrNoRows`/NotFound，关闭 DB 后完整 reader 保原数据库错误；评估前后持久策略与计数相等。
+- `/usr/local/go/bin/gofmt -l` 对三个文件无输出；`git diff --cached --check` 通过。Reference 三个实际 checkout 已核为表中固定 commit；采用既有真实 Stats/持久周期来源与分层额度、恰达拒绝，拒绝 Xboard 的 0/null 无限及 3x-ui 的本地用户/入站额度和其他商业/中心拓扑。
+- 本片只交 N06-F01 可调用的节点 A 父决定，不计完整 N06-F02 三点。N06-F03/F04/F01/F05、Core 限制、Apply、Agent 与用户 B 执行仍由后继负责；旧四字段 Bundle→Apply/store→collection 业务保持。无获准未完成债。
+
 ## 正式 Worker 通信
 
 Worker Role 标识 `WORKER-PM10-1502`，直接上级 `PM10-1502`，上级的上级 `SUPERVISOR`。唯一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`；启动与状态/回执/交付使用 `docs/core/CODEX_ROLE_WORKFLOW.md` 的“连接现有 App Server”“通信等待与续跑”“收口与自动交接”。启动入口是 `docs/README.md` 唯一链及 Worker 的本任务文件；实际模型/权限只认 `docs/core/DELIVERY.md`，Worker 不读/管理/等待 Zcode。Worker 首次实核 cwd、detached HEAD、model/effort、权限及当前用户环境后报 status；交付以原会话 delivered、自然 final 和真实提交为准。
