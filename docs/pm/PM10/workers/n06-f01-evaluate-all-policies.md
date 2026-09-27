@@ -1,6 +1,6 @@
 # N06-F01 — 完整本地策略评估组合
 
-[Function #1520](https://github.com/wcyws/xui/issues/1520) / [PM10 tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating PM `PM10-1520`（thread `01a0e2bc-acad-7c71-9157-d6118e8e022d`），直接上级 `SUPERVISOR`。唯一产品分支 `codex/pm10-n06-f01-evaluate-all-1520`，原基线 `c655badbf9dabc959a734384ad181d2c02a1ef62`；已实读并快进集成全局 STATUS #1522 文档 `087c8d1c1bab03402fa1ddea5d25319d9386eb6f` / main `9ad3a7c8ec990a37a4877540e786d4ec465d2b69`，STATUS blob `b5d240238c60a353204c1b845d248959508c4ae8`。本 task 与 README 为派 Worker 前冻结合同；PR、Worker thread/turn、实施证据在实际发生后补记。
+[Function #1520](https://github.com/wcyws/xui/issues/1520) / [PM10 tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating PM `PM10-1520`（thread `01a0e2bc-acad-7c71-9157-d6118e8e022d`），直接上级 `SUPERVISOR`。唯一产品分支 `codex/pm10-n06-f01-evaluate-all-1520`，原基线 `c655badbf9dabc959a734384ad181d2c02a1ef62`；已实读并快进集成全局 STATUS #1522 文档 `087c8d1c1bab03402fa1ddea5d25319d9386eb6f` / main `9ad3a7c8ec990a37a4877540e786d4ec465d2b69`，STATUS blob `b5d240238c60a353204c1b845d248959508c4ae8`。本 task 与 README 为派 Worker 前冻结合同；唯一 [PR #1523](https://github.com/wcyws/xui/pull/1523)、正式 Worker thread `01a0e2c0-e016-7f33-b4c8-360efa45ee4a` / turn `01a0e2c1-1e33-79d1-beb8-5b045e56abaa`、产品与实施证据提交 `fd2229ce6af4031ceb1cf1c7a5de846113892770` 已补记。PM 在该固定产品 head [独立验收](https://github.com/wcyws/xui/pull/1523#issuecomment-5855695514)并接受正式 Worker 交付。
 
 ## 来源、消费者与最短生产 API
 

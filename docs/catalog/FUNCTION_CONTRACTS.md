@@ -7708,14 +7708,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 只评估节点A、入站绑定和已收到的用户B资格，返回EnforcementPlan。 |
-| Input | 当前时间、有效/本次配置身份与本地限制 |
-| Output | EnforcementPlan |
+| Responsibility | #1520生产可调用纯组合：同次完整七字段策略、准确node周期用量与显式now依序评估F02→F03→F04，返回含真实目标的EnforcementPlan；不计实际执行。 |
+| Input | `ctx`、原样`nodeID`、注入的完整策略reader `CurrentTrafficPolicy(ctx)`、准确node scope counter reader `Get({Type:"node",ID:nodeID})`的持久`CycleUsage`、显式`now`；同一Node，无默认策略/计数或虚构事务。 |
+| Output | `(EnforcementPlan,error)`；计划按原序含`NodeID`/节点决定、每入站`InboundID`/final `XrayTag`/`Protocol`/决定、每成员稳定`ClientID`/final `XrayUserStatIdentity`/决定；任一错误为零计划。 |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N07-F04;N08-F06;N09-F06;N12-F05 |
 | Calls | N06-F02;N06-F03;N06-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 纯评估，不执行Core变更；需要生效的调用方显式将计划交N06-F05。配置检查阶段可用此结果构造有效用户集合。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯评估只读注入的真实reader，无DB/Core/限制写入；读侧、F02或F04错误保原cause且返回零计划，不把零父Decision当拒绝。旧四字段collection业务保留；不声明实际enforced、Core/maps配对或上层Apply/Agent完成。 |
+| Result / debug | 节点A父拒绝先于成员B/到期；空成员仍保入站计划而不命令停用，B拒绝仍保成员；同一Client跨入站按原样稳定ClientID复用最近资格，final身份/tag只作后继限制目标。计划供后继F05及配置检查消费。 |
+| Minimal verification | #1523 PM固定产品head fd2229ce独立验收本包定向3顶层PASS、0FAIL/SKIP，gofmt/diff通过。production Controller Client/Binding/Draft/A/B ledger→CompileFrozen/BuildTrafficPolicy七字段→Node SQLite同单例和准确node周期持久/重开→真实reader/counter→F01/F02/F03/F04；证明跨入站ID与final身份/tag、A父限制、最近B拒绝保持、到期等号、空成员、错误零计划/保cause及无持久修改。 |
 
 
 ## N06-F02 — `EvaluateNodePolicy(policy, usage)`
@@ -7725,13 +7725,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | #1502 节点 A 纯判定子片：完整七字段策略的显式 A 与准确 node scope 持久周期用量比较，仅返回可调用父决定；不计完整 F02 三点。 |
-| Input | `trafficpolicy.TrafficPolicyDocument`（`ValidateFull()`）；`nodeCycleUsage int64`，caller 从同一单例 `CurrentTrafficPolicy(ctx)` 与准确 `CounterRepo.Get({Type:"node",ID:nodeID}).CycleUsage` 取得，读错原样返回、无默认。 |
+| Input | `trafficpolicy.TrafficPolicyDocument`（`ValidateFull()`）与非负`nodeCycleUsage int64`；生产F01从同一Node `CurrentTrafficPolicy(ctx)` 与准确`CounterRepo.Get({Type:"node",ID:nodeID}).CycleUsage`取得并传入，读错保原cause、无默认。 |
 | Output | `quota.Decision{Allowed bool, Reason string}, error`；非法/不完整策略或负周期用量为零结果和 error。 |
 | Caller / actor | N06-F01 |
 | Calls | — |
-| State / side effect | 纯判定，无 DB/reader/写入、mode 重算或 Core 动作；无 manual 输入就不造 manual 状态。旧四字段仅供既有 collection 业务，完整读侧拒绝。 |
+| State / side effect | 纯判定，无DB/reader/写入、mode重算或Core动作；无manual输入不造manual状态。生产F01在真实读侧和本函数成功后才调用F03/F04，错误保cause/零计划；旧四字段仅供既有collection业务，完整读侧拒绝。 |
 | Result / debug | `usage >= quota` 拒绝且 `reason=node_quota`，显式 A0/usage0 也拒绝；低于额度允许且 reason 空。只用 node `CycleUsage`，不用 lifetime/raw；错误不冒充决定。 |
-| Minimal verification | #1502 production `MigrateStateDB` 真实 Node SQLite：完整七字段与准确 node 周期持久/重开→既有双 reader→本函数，低于/恰达/A0、cycle 不同于 lifetime/raw、旧四字段完整读拒绝、真实读错保 cause、无持久修改；本包定向验证。 |
+| Minimal verification | #1502 production Node SQLite完整七字段/准确周期重开→真实双reader→本函数，证明阈值、cycle≠lifetime/raw、旧四字段拒绝、真实读错及无修改。#1523生产F01固定head fd2229ce将同次真实reader/counter的周期传给F02，再组合F03/F04；定向3顶层PASS、0FAIL/SKIP。 |
 
 
 ## N06-F03 — `EvaluateInboundPolicy(binding, parent)`
@@ -7740,14 +7740,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | #1508 可调用纯判定子片：从同次编译的真实入站成员与成功的节点 A 父决定判断业务成员可用性；无独立入站额度/开关，生产 F01 尚未接入，不计完整 F03 三点。 |
+| Responsibility | #1508可调用纯判定子片：同次编译入站成员继承成功的节点A父决定；#1523生产F01已逐入站调用本函数。无独立入站额度/开关，不计完整F03三点。 |
 | Input | `binding trafficpolicy.InboundMembership` 取同一 Node `CurrentTrafficPolicy(ctx)` 已校验完整七字段的一项；`parent quota.Decision` 取同次策略与准确 node `CycleUsage` 成功执行 N06-F02。中心 PM04 `Binding.Enabled` 已在 Draft 编译投影时筛选，Node 成员无另一个 enabled 字段；B 拒绝成员仍保留。 |
 | Output | `quota.Decision`；父拒绝 `Allowed=false,Reason=parent_disabled`；父允许且编译成员空为 `no_members`；父允许且有成员为 `Allowed=true,Reason=""`。无本函数 error。 |
 | Caller / actor | N06-F01 |
 | Calls | — |
-| State / side effect | 纯判定，不读写 DB、Core 或持久限制，不修改输入；空成员不表示停用入站对象。完整 policy/计数读取或 F02 错误由后继 F01 保原 cause，不把零父决定传给本函数。 |
+| State / side effect | 纯判定，不读写DB、Core或持久限制，不修改输入；空成员不表示停用入站对象。生产F01在完整policy/计数/F02成功后才调用本函数，上游错误保原cause/零计划，不传零父决定。 |
 | Result / debug | 父拒绝优先于空成员；`no_members` 只表示本次编译没有启用绑定成员，不能推断入站级启用状态或 B 资格。B 逐用户判定留 N06-F04。 |
-| Minimal verification | #1508 定向证明真实 enabled/disabled Binding→CompileFrozen→BuildTrafficPolicy→Node 完整单例/准确周期→F02→F03，允许/父拒绝/空成员/B拒绝仍保成员、输入和持久状态不变；本包定向测试，不重验前片。 |
+| Minimal verification | #1508真实Binding→CompileFrozen→BuildTrafficPolicy→Node完整单例/准确周期→F02→F03，证明父拒绝/空成员/B拒绝仍保成员及不修改。#1523生产F01固定head fd2229ce逐同次编译入站调用F03，并在计划中保留空成员入站；本包定向3顶层PASS、0FAIL/SKIP。 |
 
 
 ## N06-F04 — `EvaluateClientPolicy(binding, receivedEligibility, parents, now)`
@@ -7757,13 +7757,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | #1514 已验收最近 B 资格与本地到期可调用纯判定子片；继承已交 F02/F03 的成功父决定，不计完整 F04 三点或实际执行。 |
-| Input | `trafficpolicy.InboundMembership` 是同一 Node 已校验完整七字段的一项，`trafficpolicy.ClientEligibility` 是其 `ClientIDs` 中一个稳定 ClientID 的最近资格；`parent quota.Decision` 是同次策略、准确 node `CycleUsage` 成功执行 F02→F03 的结果，`now time.Time` 为本地评估时刻。F03 已包含节点 A，故只传一个父决定；不另读 Binding/中心/DB。 |
+| Input | `trafficpolicy.InboundMembership`为同一Node已校验完整七字段成员；其稳定ClientID对应最近`trafficpolicy.ClientEligibility`；父`quota.Decision`为同次准确node周期成功执行F02→F03的结果，另传显式`now time.Time`。生产F01按原样ClientID配对资格/final身份后逐成员调用；F03已包含A，只传一个父决定。 |
 | Output | `quota.EvaluateClientPolicy(binding,received,parent,now) (quota.Decision,error)`；资格 ClientID 不在成员内时零决定/error；合法配对的父拒绝为 `parent_disabled`，中心拒绝保其 Reason，已下发到期等号起为 `expired`，否则允许/Reason 空。 |
 | Caller / actor | N06-F01 |
 | Calls | — |
-| State / side effect | 纯判定，不修改入参、Node singleton/counter/Core，不重新计算 B 额度、用量或中心 Enabled，不引入第二 truth。完整 reader/counter/F02 错误由未来 F01 在调用 F03/F04 前保原 cause；零 Decision 不可冒充父拒绝。旧四字段 collection 业务保留。 |
+| State / side effect | 纯判定，不修改入参、Node singleton/counter/Core，不离线重算B或引入第二truth。生产F01在完整reader/counter/F02成功后才调用F03/F04，错误保原cause/零计划，不能以零Decision冒充父拒绝；旧四字段collection业务保留。 |
 | Result / debug | 已校验配对下先继承父拒绝，再保留 `!Eligible` 的最近中心拒绝原因，最后仅以已下发 `ExpiresAt` 作本地截止（`now >= ExpiresAt`）；nil 不到期。离线不自动解禁已下发拒绝；`no_members` 不停用或删除入站对象。 |
-| Minimal verification | #1514 PM 固定 head `871fe74de6ebd5d4630d38f973ff38fda46ca5ae` 独立验收本包定向 2 顶层/12 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。真实 Controller policy/资格→同次 CompileFrozen 成员/七字段→production Node SQLite 单例重开/准确 node cycle→F02/F03/F04；允许、最近拒绝保持、到期等号、父限制、身份错配、输入/持久不变及上游 reader/counter/F02 错误保 cause。仅可调用子片，不计完整 F04/3 points。 |
+| Minimal verification | #1514固定head 871fe74d独立验收真实Controller资格→同次编译成员/七字段→Node SQLite重开→F02/F03/F04，证明最近B拒绝、到期、父限制、错配及不修改。#1523生产F01固定head fd2229ce按稳定ClientID跨入站复用资格和final身份并逐成员调用F04；定向3顶层PASS、0FAIL/SKIP。 |
 
 
 ## N06-F05 — `ApplyEnforcementPlan(plan)`

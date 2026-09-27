@@ -135,15 +135,15 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前任务：N06-F01 完整策略评估组合
+## 已验收子片：N06-F01 完整策略评估组合
 
-[Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)从 `8b7c34e2` 发布至唯一 draft [PR #1523](https://github.com/wcyws/xui/pull/1523)，保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。
+[Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)从 `8b7c34e2` 发布至唯一 [PR #1523](https://github.com/wcyws/xui/pull/1523)，保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。
 
-唯一正式 Worker `WORKER-PM10-1520` 从干净 detached 冻结 `8b7c34e2` 在独立 `.worktrees/pm10-n06-f01-worker-1520` 启动；原生 thread `01a0e2c0-e016-7f33-b4c8-360efa45ee4a`、非空 turn `01a0e2c1-1e33-79d1-beb8-5b045e56abaa`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境且 cwd/HEAD/独立列表可见。其冻结树 STATUS blob `b5d24023` 与 #1522 相同。Worker 实施与最终验收/归档状态待实际结果，PM 独占管理。
+唯一正式 Worker `WORKER-PM10-1520` 从干净 detached 冻结 `8b7c34e2` 在独立 `.worktrees/pm10-n06-f01-worker-1520` 启动；原生 thread `01a0e2c0-e016-7f33-b4c8-360efa45ee4a`、非空 turn `01a0e2c1-1e33-79d1-beb8-5b045e56abaa`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境且 cwd/HEAD/独立列表可见。冻结树 STATUS blob `b5d24023` 与 #1522 相同；Worker 实读 README-only `b745e3cd` 后自然 completed/error=null，干净提交产品与 task `fd2229ce6af4031ceb1cf1c7a5de846113892770`，PM 在该固定 head [独立验收](https://github.com/wcyws/xui/pull/1523#issuecomment-5855695514)并接受交付。Worker 归档和资源回收回执见 tracking #715。
 
-本片将 Node 同一 singleton 的完整七字段 `CurrentTrafficPolicy(ctx)` 和准确 `{Type:"node",ID:nodeID}` 持久 `CycleUsage` 顺序读入，成功调用已交 F02→对每个编译入站调用 F03→按稳定 ClientID 对每个成员调用 F04，显式传 `now`。`EnforcementPlan` 分别保节点、入站和成员决定，并带同次 final 身份/入站 tag；空成员仍保入站计划，B 拒绝成员仍在原成员序列，同一 Client 跨入站复用同一最近资格。任何读错/F02/F04 错均零计划并保原 cause，不以零父决定假冒拒绝。只交可调用纯组合；F05、Core/maps 实际配对、上层 Apply/Agent 和已执行回报仍后继。旧四字段显式 collection 业务保留。
+本片实际交付 `quota.EvaluateAllPolicies(ctx,nodeID,policyReader,counterReader,now) (EnforcementPlan,error)`：将 Node 同一 singleton 的完整七字段 `CurrentTrafficPolicy(ctx)` 和准确 `{Type:"node",ID:nodeID}` 持久 `CycleUsage` 顺序读入，成功调用已交 F02→对每个编译入站调用 F03→按稳定 ClientID 对每个成员调用 F04，显式传 `now`。`EnforcementPlan` 分别保节点、入站和成员决定，并带同次 final 身份/入站 tag；空成员仍保入站计划，B 拒绝成员仍在原成员序列，同一 Client 跨入站复用同一最近资格。任何读错/F02/F04 错均零计划并保原 cause，不以零父决定假冒拒绝。只交可调用纯组合；F05、Core/maps 实际配对、上层 Apply/Agent 和已执行回报仍后继。旧四字段显式 collection 业务保留。PM 固定产品 head 的定向测试 3 顶层 PASS、0 FAIL/SKIP；真实 Controller→七字段→Node SQLite 重开→真实双 reader/F01/F02/F03/F04，证明 A 父限制、B 最近拒绝保持、到期等号、空成员、跨入站 final 身份/tag、错误保因/零计划及持久不变；gofmt/diff check 通过。
 
-Zcode 派遣时 fresh 核公开 `zcode-ready`/`codex-review` 的 OPEN Issue/PR 均空，#287/#288/#289/#292 仍为 OPEN `zcode-reserve` 且本片未触发相应 Reference ID/UI DTO/PM16 asset/PM15 formatter 条件；`none(quota 主线前置不可投)`，收口时再 fresh 核。
+Zcode 派遣及本片收口 fresh 核公开 `zcode-ready`/`codex-review` 的 OPEN Issue/PR 均空，#287/#288/#289/#292 仍为 OPEN `zcode-reserve` 且本片未触发相应 Reference ID/UI DTO/PM16 asset/PM15 formatter 条件；回执 `none(quota 主线前置不可投)`。
 
 ## 已验收子片：N06-F04 最近用户资格与本地到期纯判定
 
