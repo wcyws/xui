@@ -120,7 +120,9 @@
 
 ## 当前状态
 
-本轮正式任务 [N04-F09 #1552](https://github.com/wcyws/xui/issues/1552) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1552 在唯一 `codex/pm08-n04-f09-hysteria-1552` 分支集成。原始基线 `aaf954c546c1389408778470df04b1ad3853dde9`；#1554 全局文档已实际读入并快进至 `7c0ca042b7158544f33f7413c2cffd0770765763`，STATUS blob `60a93fecea3ada4b7ad26b8c1ab21e842211cd9f`。[#1552 允许路径与最小证明](workers/n04-f09-replace-hysteria-users.md)已经冻结；本页当前为 PM 冻结阶段，Worker、产品实现、PR fixed-head 验收和 merge 尚待进行。Zcode: none（本片是 quota 主线必需的 runtime/enforcement 前置，协议禁止投递；#287 新 Reference ID 条件未触发，#288/#289/#292 与本片无关；派遣前公开 ready/review 队列空）。
+本轮正式任务 [N04-F09 #1552](https://github.com/wcyws/xui/issues/1552) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1552 在唯一 `codex/pm08-n04-f09-hysteria-1552` 分支、唯一 draft [PR #1555](https://github.com/wcyws/xui/pull/1555) 集成。原始基线 `aaf954c546c1389408778470df04b1ad3853dde9`；#1554 全局文档已实际读入并快进至 `7c0ca042b7158544f33f7413c2cffd0770765763`，STATUS blob `60a93fecea3ada4b7ad26b8c1ab21e842211cd9f`。[#1552 允许路径与最小证明](workers/n04-f09-replace-hysteria-users.md)已在冻结提交 `f7bc335a34abfd484b197c43be0a3885930a9a08` 发布；产品实现、PM fixed-head 验收和 merge 尚待进行。Zcode: none（本片是 quota 主线必需的 runtime/enforcement 前置，协议禁止投递；#287 新 Reference ID 条件未触发，#288/#289/#292 与本片无关；派遣前公开 ready/review 队列空）。
+
+唯一正式 `WORKER-PM08-1552` 由 PM 从冻结提交 `f7bc335a` 建立干净 detached `.worktrees/pm08-n04-f09-worker-1552`；原生 thread `01a0e374-4312-7b43-857f-f127fd2ccfbe`、非空 turn `01a0e374-d2ac-77a3-8d76-61cab7f50798`，创建及实际读取为 `gpt-6-sol/high`、danger-full-access/never、指定 cwd/HEAD 且原生独立列表可见。冻结树 STATUS blob `60a93fecea3ada4b7ad26b8c1ab21e842211cd9f`、任务 blob `b225abffaf430a9f279163d528f7a66dab974542` 已由 PM 核对；Worker 自有环境与任务理解仍待其首报。后续 README 版本由 PM 及时通知 Worker 并核其实际取得。
 
 ### 已交 N04-F07
 
