@@ -62,4 +62,11 @@ Worker 只在 detached 树提交上述产品路径和本 task 的证据，向 PM
 
 ## 实施与验收证据
 
-待唯一 Worker 和 PM 在本任务同一产品分支补记实际结果。
+Worker 从 `a43130ac3f4e294d1e11864398f4f21f8c551e2d` 的精确 README 文档提交继续 detached 实施；README blob `51ae7d84b2a5e2b8fd12efefba07843b43bfa625`，STATUS blob 仍为 `87b8016f61eeffd876c18692faeb6068ff8db0bc`。PM 的产品验收与 PR 合并仍待执行。
+
+- `AddVLESSUser` 只在 `CoreEmail` 为空时本地拒绝；其余输入经现有显式 endpoint 的 gRPC `AlterInbound` 送入官方 `AddUserOperation → User → VLESS Account` 两层 TypedMessage。`User.level` 为官方默认零，`email`、`id`、`flow` 原样来自 caller。dial、两层编码和 RPC 错误带阶段并用 `%w` 保留 cause。
+- proto 取自固定 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.proto`、`common/protocol/user.proto`、`common/serial/typed_message.proto`、`proxy/vless/account.proto`；复核了 `command.go`、`proxy/vless/{account.go,validator.go,inbound/inbound.go}`、`infra/conf/vless.go` 与 `main/commands/all/api/inbound_user_add.go` 的 AddUser 调用和 Core 解析。采用官方字段号、完整类型名与 Core 错误；保持已有 serial、gRPC service 生成文件和 Remove provider 原样。窄 proto 用 `protoc 33.5`、`protoc-gen-go v1.36.11` 生成，未引入 Xray Go 依赖。
+- 官方本地 Xray `v26.7.28 / 5ca6f4b` 二进制 SHA256 为 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/xray -run 'TestUserProviderAddVLESSUser|TestAddVLESSUserAgainstPinnedXray' -count=1 -v`：3 项通过。双入站启动时目标认证及 echo 失败；生产 Go provider 添加后，目标只在请求入站的真实 Core 用户列表出现并完成原 payload 往返，另一入站仍拒绝目标，两名对照用户前后均可往返。真实未知 tag 的 gRPC `Unknown` 原 cause、预取消 context、空 CoreEmail 零 RPC 及 UUID/Flow/email 窄 wire 均通过。CLI 仅查询用户，未执行添加。
+- 同一二进制运行 `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/xray -run 'TestUserProviderRemoveVLESSUser|TestRemoveVLESSUserAgainstPinnedXray' -count=1 -v`：既有 Remove 的 4 项通过。`gofmt -l` 对新增 Go 与三个生成文件无输出；`git diff --check` 通过。
+
+本片仅交热添加 provider；后继 N06-F07/F05、运行配置材料与 Core 配对、Apply/Agent 和完整两层限制仍由各 owner 完成。

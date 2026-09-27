@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package xray.proxy.vless;
+option go_package = "github.com/wcyws/xui/internal/node/xray/handler/vless";
+
+message Account {
+  string id = 1;
+  string flow = 2;
+}

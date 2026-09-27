@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package xray.common.protocol;
+option go_package = "github.com/wcyws/xui/internal/node/xray/handler/protocol";
+
+import "internal/node/xray/handler/serial/typed_message.proto";
+
+message User {
+  uint32 level = 1;
+  string email = 2;
+  xray.common.serial.TypedMessage account = 3;
+}
