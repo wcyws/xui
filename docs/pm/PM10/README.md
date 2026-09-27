@@ -141,7 +141,9 @@
 
 本片给后继 F09/F12 一个可直接调用的全局 B 资格只读判定：显式 clientID/now，分别读取真实 GetClientPolicy 与 GetClientLedger，只用 Enabled、可空 ExpiresAt、全局当前 CycleUplink/CycleDownlink 和 QuotaBytes。缺 policy 保原 NotFound/cause；缺 usage 视当前周期零；0 额度不可用；到期时刻起不可用。返回原样 ClientID、资格、单一原因及可空到期；读取错误零结果。Xboard 固定 commit 4f48e61 的 User.php 与 ServerService.php 在等于到期时有差异，采用 User.php 的严格边界，拒绝套餐/HTTP/WS和节点筛选；详细证据与签名见 task。两次读取不虚构原子性，不读取 Binding 或节点 A，不输出 synced/enforced/applied。
 
-先发布本 task 与 README 冻结版本，再从同版本分配项目 .worktrees/ detached Worker；实际 thread/turn/配置及固定产品 head 由本节和 task 的后续回执记录。本片不计完整 C23-F12/3 points；F07绑定候选、SSH命令、节点持久执行回报、F11自动触发、完整F09/Bundle/Apply仍属后继。无获准未完成债。
+冻结 task/README 已从 8abddfaf6e5fb783f3669c93ff45b997f8fe7d0e 发布，C23-F12 catalog 六字段冻结于 0083dd936f26851550e4e1b91e9a852bdbf2893e；全局恢复文档 exact 90a493409c45adb9dd8bc26d2ed00451acbedb8d 已随 main merge 03e211a0 合入并在本产品分支集成 head 09db06b794ba7a06b6f19574b830a8974b308f59。唯一产品 [draft PR #1485](https://github.com/wcyws/xui/pull/1485) 沿原 branch 继续。
+
+唯一正式 Worker WORKER-PM10-1482 / thread 01a0e118-d4ea-78a1-8401-a3e447220a6e 从同版项目 .worktrees/pm10-c23-f12-worker-1482 干净 detached head 09db06b7 启动，非空 turn 01a0e119-1411-7502-9328-1bf2c5653ea2；实际 turn_context、status/live、native thread/list 均核 gpt-6-sol/high、danger-full-access/never、assigned cwd 和独立可见性。PM10 独占后续指导、固定 head 产品验收、合并及精确收口。本片不计完整 C23-F12/3 points；F07绑定候选、SSH命令、节点持久执行回报、F11自动触发、完整F09/Bundle/Apply仍属后继。无获准未完成债。用户2026-09-27明确本轮完成后手动交接，本任务收口后不派下一Function。
 
 ## 已交付：C23-F09 四字段 collection policy 投影
 
