@@ -4,7 +4,7 @@
 
 唯一 Function 为 **N03-F16 `EnforcementRepo.Upsert(state)`**。来源 [#1536](https://github.com/wcyws/xui/issues/1536)，领域 [#715](https://github.com/wcyws/xui/issues/715)，持续主线 [#1403](https://github.com/wcyws/xui/issues/1403)。integrating PM 为 `PM10-1536`（thread `01a0e302-b536-7461-b170-cd2bae26a7e4`），直接上级是 `SUPERVISOR`；唯一产品分支 `codex/pm10-n03-f16-enforcement-upsert`，原基线 `1e1340792322f886364baedd7456dd6b65c31b87`。全局 STATUS `a605275522764612ab0d893aa17f9f4b5df06660` 已实读并随 main `70a8eb5116a375340f4207093e41334d8b69a647` 快进集成，本分支 STATUS blob 为 `11f021912fb0dabcfc14860697912b3b3ed6e145`。
 
-唯一正式 Worker 标识 `WORKER-PM10-1536`，由 PM 从本 task 和 README 已提交的冻结 HEAD 分配独立 `/work/xui/.worktrees/pm10-n03-f16-worker-1536`，使用干净 detached HEAD 返回提交，不另建产品分支/PR。实际 thread/turn、冻结 SHA 与回执启动后补记。Worker 按 `docs/README.md` 唯一链和本 task 作为 route 启动；正式职责/模型/权限只认 `docs/core/DELIVERY.md`。Worker 模型 `gpt-6-sol/high`、`danger-full-access/never`，使用 capi 自有 HOME/CODEX_HOME/auth 与现有 App Server，不换用户/daemon/模型。
+本 task 的最小合同从 `44bd4122337d4bfd582ca9ae2d612b6f1cfc36e1` 发布至唯一 [draft PR #1539](https://github.com/wcyws/xui/pull/1539)。唯一正式 Worker 标识 `WORKER-PM10-1536`，由 PM 从本 task 和 README 已提交的冻结 HEAD 分配独立 `/work/xui/.worktrees/pm10-n03-f16-worker-1536`，使用干净 detached HEAD 返回提交，不另建产品分支/PR。实际 thread/turn、冻结 SHA 与回执启动后补记。Worker 按 `docs/README.md` 唯一链和本 task 作为 route 启动；正式职责/模型/权限只认 `docs/core/DELIVERY.md`。Worker 模型 `gpt-6-sol/high`、`danger-full-access/never`，使用 capi 自有 HOME/CODEX_HOME/auth 与现有 App Server，不换用户/daemon/模型。
 
 ## 完整输入输出与直接依赖
 
@@ -54,4 +54,4 @@ Worker 提交产品与本 task 的实际实施、Reference 复核、验证命令
 
 PM 收件箱 `PM10-1536`，Worker `WORKER-PM10-1536`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一 DB `/work/xui/.local/role-mailbox/state.sqlite3`。双方按 `docs/core/CODEX_ROLE_WORKFLOW.md` 的“通信等待与续跑/收口与自动交接”报告、回执、验收，不启动父 turn。Worker 首次核原生 thread/非空 turn、模型/effort/权限/cwd/HEAD/自有环境和独立列表可见并 report status；不读/管理/等待 Zcode，不展开 #1535 或归档 Role。
 
-待补：冻结提交、唯一 PR、Worker 实际 thread/turn/版本回执、产品提交、固定 head 验收与最终边界。
+待补：Worker 冻结提交及实际 thread/turn/版本回执、产品提交、固定 head 验收与最终边界。

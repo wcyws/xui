@@ -141,7 +141,7 @@
 
 本片仅交 `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).Upsert(enforcement.EnforcementState{Scope: counters.TrafficScope{Type: "client", ID: stableClientID}, Allowed: false, Reason: reason}) error`：单条 SQLite UPSERT 按原样 `(scope_type, scope_id)` 存最近**调用方报告**的允许/阻断结果，覆盖同 scope 的 `Allowed/Reason`，其他 scope 独立；生产 Node `MigrateStateDB` 从既有 traffic `Definitions()` 自动装配新增 v7 表，不碰旧 counter/policy/历史 migration 或 PM01 composition root。F05 是预期直接消费者，必须在真实动作成功后决定是否提交该结果；仓库不探测 Core、不得由 F01 计划或策略已存推断已执行，Core 重建仍须后续 F05 重施加。
 
-当前状态：合同已冻结，唯一正式 Worker 待从含本 task/README/STATUS 的干净 detached 工作树启动；尚无 F16 产品提交或 PR 验收。F15 Get、F17 List、F05 实际执行、Apply/Agent、Core/maps 配对、资格与额度判定均为后继。Zcode: `none`（本片 schema/quota 主线前置禁止 sidecar；派遣点公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未因本片触发）。
+当前状态：合同已从 `44bd4122337d4bfd582ca9ae2d612b6f1cfc36e1` 发布至唯一 [draft PR #1539](https://github.com/wcyws/xui/pull/1539)；唯一正式 Worker 待从含本 task/README/STATUS 的干净 detached 工作树启动，尚无 F16 产品提交或固定 head 验收。F15 Get、F17 List、F05 实际执行、Apply/Agent、Core/maps 配对、资格与额度判定均为后继。Zcode: `none`（本片 schema/quota 主线前置禁止 sidecar；派遣点公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未因本片触发）。
 
 ## 已验收子片：N06-F07 VLESS 恢复消费者
 
