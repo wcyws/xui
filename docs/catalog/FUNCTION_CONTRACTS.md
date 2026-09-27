@@ -7506,7 +7506,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N06-F07 |
 | Calls | — |
 | State / side effect | 只在 Core 指定入站添加一个认证用户；不写 policy/资格/账本/运行状态，不确认完整限制或 Apply。 |
-| Result / debug | 缺真实 Core 统计身份拒绝；未知 tag、重复或非法用户和取消不转成功；无 CLI、restart、retry 或 fallback。 |
+| Result / debug | 缺真实 Core 统计身份拒绝；未知 tag、重复或非法用户和取消不转成功；无 CLI、restart、retry 或 fallback。N06-F07 的 quota.EnableVLESSClient 已在 PR #1533 固定产品 head `ea0ff91c` 按给定目标调用此生产 provider。 |
 | Minimal verification | 官方 pinned Xray 临时进程 + 生产 Go provider：添加前目标新认证失败、添加后指定入站真实 Core 用户及 payload 往返成功；控制用户/未请求入站保持，真实错误/cause与取消定向证明。PM 固定 head `bb3cd3e7` 独立验收 Add/Remove 共 7 项 PASS、0 FAIL/SKIP，见 PR #1527。 |
 
 
@@ -7804,14 +7804,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 后继消费者：N04-F07 provider 已在 PR #1527 固定 head 验收；由调用方提供实际配置用户认证材料再调用 AddVLESSUser，N06-F07 当前尚未实现。 |
-| Input | 显式 endpoint/context/实际入站 tag 及同一实际配置的 VLESS UUID、Core 统计身份、Flow；F01 Plan 与 policy maps 不含 UUID/Flow，不能作为认证数据来源。 |
-| Output | error |
+| Responsibility | quota 层按调用方明确的目标顺序消费真实 N04-F07 `AddVLESSUser`，供后继 N06-F05 恢复 VLESS 认证用户；本函数不决定目标或资格。 |
+| Input | `ctx`、绑定实际 loopback endpoint 的 `*xray.UserProvider`、`[]VLESSClientEnableTarget{InboundTag, User xray.VLESSUser{UUID,CoreEmail,Flow}}`；每项目标及用户材料对应同一实际配置。F01 Plan 和七字段 policy maps 没有 UUID/Flow，不是凭据来源。 |
+| Output | `error`；空目标报错；失败带入站 tag，以 `%w` 保留真实 provider/Core/context cause。 |
 | Caller / actor | N06-F05 |
 | Calls | N04-F07 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 不从本地 policy、Plan、展示 email 或数组位置推导凭据；不得把 N04-F07 叶子成功冒充本消费者或 F05 限制执行完成。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 仅在 Core 给定 VLESS 入站逐项添加给定认证用户；先前成功保留，首错后的目标不执行。不写 policy、资格、账本、配置或运行状态。 |
+| Result / debug | 非空目标按输入顺序各调用一次 Add；首错停止，不回滚、重试、重启或 fallback。nil 只表示给定目标全部添加，不代表 Core/maps 配对、完整 F05 限制执行或 Apply 成功。 |
+| Minimal verification | 真实 quota 消费者→生产 Add provider→固定官方 Xray：两个请求入站添加前后目标认证、payload 与 Core 用户状态，控制和未请求入站不变；真实 Core 中途失败保 cause/失败 tag 且前项成功后项未动，取消保 cause。PM 固定产品 head `ea0ff91c` 独立执行定向验证，3 PASS、0 FAIL、0 SKIP；见 PR #1533 验收。 |
 
 
 ## N06-F08 — `ApplyHysteriaClientChanges(changes)`

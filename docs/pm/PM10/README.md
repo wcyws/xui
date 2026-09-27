@@ -135,6 +135,18 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 已验收子片：N06-F07 VLESS 恢复消费者
+
+[Function #1530](https://github.com/wcyws/xui/issues/1530) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1530`，唯一产品分支 `codex/pm10-n06-f07-enable-vless-1530`，原基线 `9cd1441defe65fe7c5d8d16e40cfa332bd839f31`。全局 STATUS `7dce882d` 已实读并经 `origin/main` 的 `f37f2b61` 快进集成，STATUS blob `c1d4514a`。[#1530 冻结 task](workers/n06-f07-enable-vless-client.md) 从提交 `01d46ae1c7ed876103e7677a45cfdda26d13a692` 发布至唯一 [PR #1533](https://github.com/wcyws/xui/pull/1533)，写明 Worker 精确 allowlist、生产签名、真实 Reference、错误边界和官方 Xray 最小证明。
+
+唯一正式 Worker `WORKER-PM10-1530` 从该冻结提交分配干净 detached `/work/xui/.worktrees/pm10-n06-f07-worker-1530`；原生 thread `01a0e2ec-0116-77c2-9739-29c7729f78b6`、非空 turn `01a0e2ec-c6b3-7d21-a4cf-cbd5e551e7c4`，实核 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境、assigned cwd/HEAD 和独立列表可见。冻结树 STATUS blob `c1d4514a` 与 main 一致；Worker 已实读 PM 的 README-only `d4a85a6d`，在本树 `54f73bbe` 安全集成，README blob `08d16534`、STATUS blob `c1d4514a` 并明确回执。Worker 仅在 allowlist 提交产品 `a3cc3ecb` 与 task 证据 `d1be3377`，自然 completed/error=null，PM 已按[固定产品 head 验收](https://github.com/wcyws/xui/pull/1533#issuecomment-5856093350)接受消息箱交付 #152。
+
+本片冻结 `quota.EnableVLESSClient(ctx, *xray.UserProvider, []quota.VLESSClientEnableTarget{InboundTag, User xray.VLESSUser{UUID,CoreEmail,Flow}}) error`。caller 绑定实际 Core endpoint 并逐目标显式给同一实际配置的认证/统计材料；quota 按顺序调用已交 [PM08 N04-F07](../PM08/workers/n04-f07-add-vless-user.md) 的生产 Add provider，首错保原 cause 与失败 tag，先前添加保留、后续不执行，空目标报错。XUI 编译中 UUID 来自全局 Client、Flow 来自每个入站的协议配置，所以目标逐项携带 User；F01 Plan/七字段 maps 没有 UUID/Flow，不从它们推导。已交 [N06-F06](workers/n06-f06-disable-vless-client-1203.md) 保持原样。F05、Core/maps 实际配对、上层 Apply/Agent、持久执行回报和 F12 同步仍属后继，不能把本叶子 nil 当作限制完成。
+
+后继 caller 使用时从其实际配置显式传值，例如 `quota.EnableVLESSClient(ctx, xray.NewUserProvider(actualCoreEndpoint), []quota.VLESSClientEnableTarget{{InboundTag: actualInboundTag, User: xray.VLESSUser{UUID: actualUUID, CoreEmail: actualCoreEmail, Flow: actualInboundFlow}}})`。本片没有生产 F05/Agent caller。PM 在 PR 固定产品 head `ea0ff91ca17f37a8f96d16ec7ca134c69128d6ea` 独立运行官方 pinned Xray 定向测试：3 PASS、0 FAIL、0 SKIP；两个请求入站热添加前后用户状态、真实认证与 payload 往返，控制与未请求入站不变；真实中途 Core 失败保 gRPC cause/失败 tag、前项成功后项未动，取消保原 cause。产品提交 `2f74703e` 与 Worker 产品内容一致；其后仅补本领域文档及允许的 N04-F07 caller 实现事实。
+
+PM 已现场读官方 `XTLS/Xray-core@5ca6f4b7` 的 HandlerService/Add/validator、VLESS 用户模板和 CLI 调用流程；采用 tag-specific RPC 与真实错误，拒绝 CLI 的配置读取、默认 endpoint 和吞错成功数。官方 pinned binary 的版本/hash 与具体文件见 task。收口 fresh 核公开 `zcode-ready`/`codex-review` OPEN Issue/PR 均空；#287/#288/#289/#292 仍为 OPEN Reserve，本片无新 Reference manifest ID、稳定 UI DTO/PM16 brief/PM15 formatter 触发，且 quota enforcement 主线前置不可投。Zcode: `none(quota 主线必需消费者前置不可投)`。
+
 ## 已验收子片：N06-F01 完整策略评估组合
 
 [Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)从 `8b7c34e2` 发布至唯一 [PR #1523](https://github.com/wcyws/xui/pull/1523)，保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。
