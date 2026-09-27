@@ -18,20 +18,21 @@ import (
 
 func TestCurrentPolicyMigrationDefinitionsUseUniqueVersions(t *testing.T) {
 	definitions := trafficmigrations.Definitions()
-	if len(definitions) != 3 {
-		t.Fatalf("traffic migration definitions = %d, want ordered v2, v3, and v5 definitions", len(definitions))
+	if len(definitions) != 4 {
+		t.Fatalf("traffic migration definitions = %d, want ordered v2, v3, v5, and v7 definitions", len(definitions))
 	}
 	wantVersions := []int{
 		trafficmigrations.TrafficCountersMigrationVersion,
 		trafficmigrations.CurrentTrafficPolicyMigrationVersion,
 		trafficmigrations.CurrentTrafficPolicyCollectionMigrationVersion,
+		trafficmigrations.EnforcementStatesMigrationVersion,
 	}
 	for i, want := range wantVersions {
 		if definitions[i].Version != want {
 			t.Fatalf("traffic migration definition[%d].Version = %d, want %d", i, definitions[i].Version, want)
 		}
 	}
-	if definitions[0].Version == definitions[1].Version || definitions[1].Version == definitions[2].Version {
+	if definitions[0].Version == definitions[1].Version || definitions[1].Version == definitions[2].Version || definitions[2].Version == definitions[3].Version {
 		t.Fatalf("traffic migration versions are not unique: %#v", wantVersions)
 	}
 }
@@ -239,8 +240,8 @@ func TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections(t *testing.T
 	if err != nil {
 		t.Fatalf("MigrateStateDB() historical v3 upgrade error = %v", err)
 	}
-	if report.CurrentVersion != 6 {
-		t.Fatalf("MigrateStateDB() CurrentVersion = %d, want %d", report.CurrentVersion, 6)
+	if report.CurrentVersion != trafficmigrations.EnforcementStatesMigrationVersion {
+		t.Fatalf("MigrateStateDB() CurrentVersion = %d, want %d", report.CurrentVersion, trafficmigrations.EnforcementStatesMigrationVersion)
 	}
 	want := emptyPolicy(contractpolicy.NodeUsageModeSumInOut)
 	repo := NewRepository(db)

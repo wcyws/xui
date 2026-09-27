@@ -32,6 +32,9 @@ const (
 	// CurrentTrafficPolicyCollectionMigrationName is the stable migration name
 	// paired with the complete collection-policy upgrade.
 	CurrentTrafficPolicyCollectionMigrationName = "upgrade_current_traffic_policy_collection"
+	// EnforcementStatesMigrationVersion follows the Node core and slot migrations.
+	EnforcementStatesMigrationVersion = 7
+	EnforcementStatesMigrationName    = "create_enforcement_states"
 )
 
 // CreateTrafficCountersSQL creates one counter row per exact traffic scope.
@@ -66,6 +69,16 @@ CREATE TABLE current_traffic_policy (
 const AddCurrentTrafficPolicyJSONSQL = `
 ALTER TABLE current_traffic_policy
 ADD COLUMN policy_json TEXT NOT NULL DEFAULT ''`
+
+// CreateEnforcementStatesSQL stores the last reported executed result for each exact scope.
+const CreateEnforcementStatesSQL = `
+CREATE TABLE enforcement_states (
+    scope_type TEXT NOT NULL CHECK (scope_type IN ('node', 'inbound', 'client', 'outbound')),
+    scope_id   TEXT NOT NULL,
+    allowed    INTEGER NOT NULL CHECK (allowed IN (0, 1)),
+    reason     TEXT NOT NULL,
+    PRIMARY KEY (scope_type, scope_id)
+)`
 
 type legacyCurrentTrafficPolicy struct {
 	NodeUsageMode      string     `json:"node_usage_mode"`
@@ -158,6 +171,14 @@ func Definitions() []nodemigrations.Migration {
 			Version: CurrentTrafficPolicyCollectionMigrationVersion,
 			Name:    CurrentTrafficPolicyCollectionMigrationName,
 			Up:      upgradeCurrentTrafficPolicyCollection,
+		},
+		{
+			Version: EnforcementStatesMigrationVersion,
+			Name:    EnforcementStatesMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(CreateEnforcementStatesSQL)
+				return err
+			},
 		},
 	}
 }
