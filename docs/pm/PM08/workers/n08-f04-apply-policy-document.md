@@ -1,5 +1,7 @@
 # N08-F04 — ApplyPolicyDocument 与完整策略验证
 
+当前 PM10 [#1494 冻结 task](../../PM10/workers/c23-f09-matched-policy.md) 将现有四字段 collection codec 扩为七字段完整匹配策略（新增 A bytes、每 Client 资格/原因/可空到期、每 inbound 协议/成员）。PM08 生产 `ApplyPolicyDocument` 仍用现有 strict decode→`Validate()`→PM10 singleton store；完整校验必须拒绝旧 v5 四字段，旧行仅由 collection reader 继续供采集。#1494 的直接 fixture/消费证明仅授权修改 `apply_policy_test.go`，由 PM10 唯一集成；本文件下述 #778/#824 固定四字段版本证据不重写，不把存储 Applied=true 当限制执行。#1494 产品尚待 Worker/PM 验收。
+
 PM08 已交付 [Issue #778](https://github.com/wcyws/xui/issues/778) /
 [PR #824](https://github.com/wcyws/xui/pull/824) 的 full typed policy 修正。
 原实现分支 `pm08/n08-f04-full-policy-correction-778` 已回收。当前文档任务见 [PM README](../README.md)。
