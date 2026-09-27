@@ -7242,14 +7242,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 读取执行状态。 |
-| Input | TrafficScope |
-| Output | EnforcementState |
+| Responsibility | 按原样完整 TrafficScope 读取最近调用方报告的已执行允许/阻断结果；持久记录不证明当前 Core 实际状态。 |
+| Input | `counters.TrafficScope{Type,ID}`；Type 沿既有 node/inbound/client/outbound，稳定 ID 原样保留，不 trim/case-fold 或由 email/tag 推导。 |
+| Output | `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).Get(scope) (enforcement.EnforcementState,error)`；命中返回原样 Scope/Allowed/Reason；缺行零状态加 NotFound/`sql.ErrNoRows`，与合法 `Allowed=false` 区分；其他错误零状态保原 cause。 |
 | Caller / actor | node modules through state interfaces |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | ENFORCEMENT_REPO_GET |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读生产 Node v7 `enforcement_states`，精确匹配 `(scope_type,scope_id)`；复用 F16 类型/constructor/迁移，不建行、不补默认、不改 Counter/Policy/Core。F17/F05 与 Core 重建后的重施加仍属后继。 |
+| Result / debug | `ENFORCEMENT_REPO_GET` / `node.enforcement_repo_get_failed`；NotFound 保 `sql.ErrNoRows`，真实 DB/扫描错保 driver cause、原样 scope 与 phase；不返回部分状态。 |
+| Minimal verification | 生产 OpenStateDB→MigrateStateDB→F16 Upsert→F15 Get；原样 scope/同 scope 最新值/不同 scope 隔离、合法 false 与缺行区别、重开及只读不变、真实 SQLite SELECT 错误保 cause；定向本包测试。 |
 
 
 ## N03-F16 — `EnforcementRepo.Upsert(state)`
