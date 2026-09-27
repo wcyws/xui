@@ -581,6 +581,31 @@ VALUES ('node', 'node-matched', 11, 13, 24, 101, 202, 'boot-a', '2026-09-27T00:0
 	if err != nil {
 		t.Fatal(err)
 	}
+	// At the exact expiry instant the real B reader rejects client-a, while
+	// the frozen Core identities and both inbound memberships stay intact.
+	expiredBundle, err := deployment.BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, expiry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	collectionBundleEqualJSON(t, expiredBundle.CoreConfig(), compiled.JSON)
+	var expiredPolicy trafficpolicy.TrafficPolicyDocument
+	if err := json.Unmarshal(expiredBundle.TrafficPolicy(), &expiredPolicy); err != nil {
+		t.Fatal(err)
+	}
+	if expiredBundle.Manifest().RevisionID != revision.RevisionID ||
+		len(expiredPolicy.ClientEligibilities) != 2 || expiredPolicy.ClientEligibilities[0].ClientID != "client-a" ||
+		expiredPolicy.ClientEligibilities[0].Eligible || expiredPolicy.ClientEligibilities[0].Reason != "expired" ||
+		expiredPolicy.ClientEligibilities[0].ExpiresAt == nil || !expiredPolicy.ClientEligibilities[0].ExpiresAt.Equal(expiry) ||
+		!reflect.DeepEqual(expiredPolicy.InboundMemberships[0].ClientIDs, []string{"client-a", "client-b"}) ||
+		!reflect.DeepEqual(expiredPolicy.InboundMemberships[1].ClientIDs, []string{"client-a"}) {
+		t.Fatalf("exact-expiry matched policy = %#v", expiredPolicy)
+	}
+	if result, err := deploy.ApplyPolicyDocument(ctx, expiredBundle.TrafficPolicy(), nodeRepo); err != nil || !result.Applied {
+		t.Fatalf("exact-expiry policy save = %#v, %v", result, err)
+	}
+	if stored, err := nodeRepo.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(stored, expiredPolicy) {
+		t.Fatalf("exact-expiry singleton = %#v, %v; want %#v", stored, err, expiredPolicy)
+	}
 	for _, tc := range []struct {
 		name   string
 		change func(*controllerdrafts.NodeRevision, *controllertraffic.NodeQuotaPolicy)
@@ -632,7 +657,7 @@ VALUES ('node', 'node-matched', 11, 13, 24, 101, 202, 'boot-a', '2026-09-27T00:0
 	}
 	nodeRepo = statepolicy.NewRepository(nodeDB)
 	full, err := nodeRepo.CurrentTrafficPolicy(ctx)
-	if err != nil || full.NodeUsageMode != trafficpolicy.NodeUsageModeOutboundOnly {
+	if err != nil || full.NodeUsageMode != trafficpolicy.NodeUsageModeOutboundOnly || !reflect.DeepEqual(full, expiredPolicy) {
 		t.Fatalf("reopened full policy = %#v, %v", full, err)
 	}
 	fullRaw, err := json.Marshal(full)
