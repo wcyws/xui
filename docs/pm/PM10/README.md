@@ -149,11 +149,13 @@
 
 [Function #1464](https://github.com/wcyws/xui/issues/1464) CLOSED、[PR #1467](https://github.com/wcyws/xui/pull/1467) MERGED；后续纯文档更正 [#1468/#1469](https://github.com/wcyws/xui/pull/1469) 已完成。BuildCollectionPolicy(quota, compiled) 仅从显式 NodeQuotaPolicy 与 caller 同次 CompiledNode 投影原 mode 和三组 final ID/CoreEmail/tag 映射，严格校验并保原序；缺 A 由 GetNodeQuota 报 NotFound。无 quota bytes、B 资格、Bundle/Apply 或实际 Core 匹配，不计完整 F09 的 2 points。[冻结合同与验收](workers/c23-f09-collection-policy-projection.md)、[PM tracking 最终证据](https://github.com/wcyws/xui/issues/715#issuecomment-5815522148)保存 fixed/final/merge 与 Worker 生命周期；旧 Worker 已收口，不作为当前任务派遣。
 
-## 当前任务：C23-F09 完整匹配策略到 Node 单例
+## 已验收子片：C23-F09 完整匹配策略到 Node 单例
 
-[Function #1494](https://github.com/wcyws/xui/issues/1494) / [tracking #715](https://github.com/wcyws/xui/issues/715)；唯一 integrating PM `PM10-1494`，产品分支 `codex/pm10-c23-f09-matched-policy-1494`，source main `fd840ff4fed10c02c6192fd9d729d5ac74633378`。已验收 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5854789156) 给出本片边界；[冻结 task](workers/c23-f09-matched-policy.md) 是 Worker 唯一精确签名、七字段 wire、路径和最小验收入口。STATUS 纯文档 #1496 的 `46a798ef` 已随 main merge `e375ba21` 取得并集成于本分支 `502b6de5`；本片产品仍待 Worker 实现与 PM 验收。
+[Function #1494](https://github.com/wcyws/xui/issues/1494) / [tracking #715](https://github.com/wcyws/xui/issues/715)；唯一 integrating PM `PM10-1494`，产品分支 `codex/pm10-c23-f09-matched-policy-1494`，source main `fd840ff4fed10c02c6192fd9d729d5ac74633378`。已验收 [Reviewer判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5854789156) 给出本片边界；[冻结 task](workers/c23-f09-matched-policy.md) 是 Worker 唯一精确签名、七字段 wire、路径和最小验收入口。STATUS 纯文档 #1496 的 `46a798ef` 已随 main merge `e375ba21` 取得并集成于本分支 `502b6de5`；产品实现 `0ed69f18209267db7da5df16cee0dc529d20faaf`、到期边界补证 `46541903059d9ffc32706526b4bda1461d95af5a` 已由 PM10 在固定 head `ff8354cc6768dbb5448f1c41ed77047e6239f8c1` 独立验收，见唯一 [PR #1497](https://github.com/wcyws/xui/pull/1497)。
 
 显式 `GetNodeQuota` + `NewClientEligibilityService(GetClientPolicy,GetClientLedger)` + caller 已持久 revision 同次 `Frozen.Compiled` → `BuildTrafficPolicy(ctx,quota,compiled,reader,now)`，每个不同 ClientID 一次真实 B 资格读取，同一 now；原 mode/三组 final maps 原序，加 A bytes、B Eligible/Reason/可空纳秒 ExpiresAt 与 inbound Protocol/ClientIDs。`deployment.BuildMatchedPolicyBundle(ctx,revision,quota,reader,now)` 只做现有 Bundle v2 薄装配；Node 现有 Apply 严格校验后存同一 singleton，新 `CurrentTrafficPolicy` 明确只读完整七字段。旧 `BuildCollectionPolicy`/`BuildCollectionBundle` 的四字段 Bundle→显式 Apply/store→collection/mode 读取及采集路径保留，原 `Validate()` 兼容严格四/七字段，新增 `ValidateFull()` 用于 F09 与完整读侧；`CollectTrafficOnce` 不改。旧四字段不能冒充完整限制，新完整读侧拒绝它；无第二 truth/migration/默认资格/0 A 执行解释。授权 PM07 装配三个产品文件及 PM08 仅必要 `apply_policy_test.go` fixture/证明；永久 owner 不变。此片只到持久接收，不计完整 F09 两点、N06执行、完整Prepare/Push/Apply/F12/Agent。
+
+正式 Worker `WORKER-PM10-1494` 在独立持久 thread `01a0e257-a11d-7282-a3e2-76bf7a2d65cb` 从已读合同 `1889dce9` 启动，两次交付 turn 自然 completed/error=null；PM 在干净固定 head 独立审阅九个变更路径，Go 1.25 五包定向 64 test/subtest PASS、0 FAIL/SKIP，返修恰好到期后同链 11 PASS、0 FAIL/SKIP，gofmt/diff check 通过。[验收评论](https://github.com/wcyws/xui/pull/1497#issuecomment-5854995440)已读回，delivery 120 已 accepted。真实 Controller/Node 生产迁移 SQLite、一遍 CompileFrozen/CreateRevision、A/B/跨节点贡献、Bundle wire/Node 单例重开、旧四字段显式 Apply/store/采集兼容及失败不破坏旧策略/counters 均有定向证据。
 
 ## 当前能力与剩余目标
 
@@ -167,9 +169,9 @@
 - 中心身份与编译：PM04 已提供稳定 `XrayUserStatIdentity` 和绑定视图。PM06 以显式统计身份覆盖 Core email，返回同次 JSON、ClientIdentities、InboundBindings，CompiledNode 也携带 OutboundIdentities；PM17 持久预览已从同次事务冻结输入并消费 compiler。编译产物不等于节点已应用事实，不能重新推断 display email 或伪造运行映射。
 - 热移除：[N06-F06 #1205](workers/n06-f06-disable-vless-client-1203.md) 已消费真实 N04-F08。`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 顺序处理给定目标，首错保 cause/失败 tag 并停止，先前成功不回滚；空目标报错。官方固定 Xray 验证证明两个指定入站移除、控制用户及未请求入站不动。PM08 consumer 交接已同步，不重复恢复产品任务。
 
-PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 冻结从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，尚未交付。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
+PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；运行 Core 与完整限制执行仍由后继闭合。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
 
-仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到节点策略应用的消费、Node A/最近下发 B 的资格评估与 N06-F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
+仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、Node A/最近下发 B 的资格评估与 N06-F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 

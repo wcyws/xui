@@ -114,7 +114,7 @@
 - 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
-- PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已冻结七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片尚未验收，PM08 生产 `apply_policy.go` 不改。
+- PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已交七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 通过 PM10 真实 Bundle→Node 单例重开、旧四字段显式写入及失败保旧策略/counters 验收；PM08 生产 `apply_policy.go` 未改。
 
 ## 当前状态
 
@@ -138,7 +138,7 @@ N08-F05 [PR #1176](https://github.com/wcyws/xui/pull/1176) 已合并为 `fff3916
 
 N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已由 [PR #1174](https://github.com/wcyws/xui/pull/1174) 合并至 `31b9fdda`，Issue关闭，旧 PM/Worker 已归档且干净工作区/分支回收。其[候选检查接口与证据](workers/n07-f03-check-candidate-config-1173.md)已由 N08-F05 CheckBundleConfig 在 production 源码直接消费；N08-F06 上层仍未实现，不恢复旧任务。
 
-已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存当时四字段 PM10 policy。#1494 仅冻结完整七字段 codec/同单例存取的直接消费证明，仍待验收。`Applied=true` 只代表存储成功，不证明限制已经执行。读取链已由 #1182 迁移为 runtime.status。当前规划直接 Apply 上层为 N08-F06：N02-F09 → N08-F06 → N08-F03/N08-F04；Extract 的旧 N02-F09-shaped harness 仅是测试 helper。N08-F04 catalog 另有 N02-F03 registry 关系，也不证明实际接线。
+已交付 TestConfig、StopActive、RestartActive、GetRuntimeStatus、GetXrayBootID、ReadRecentLogs，以及 N08-F01/F02/F03/F04 的 inspect/target/extract/policy 叶子能力。N08-F03 [PR #787](https://github.com/wcyws/xui/pull/787) 固定物化 `core/config.json` 与 `policy/traffic-policy.json`；N08-F04 [PR #824](https://github.com/wcyws/xui/pull/824) 原子保存当时四字段 PM10 policy。#1494 已交完整七字段 codec/同单例存取的直接消费证明，固定验收见 [PR #1497](https://github.com/wcyws/xui/pull/1497#issuecomment-5854995440)。`Applied=true` 只代表存储成功，不证明限制已经执行。读取链已由 #1182 迁移为 runtime.status。当前规划直接 Apply 上层为 N08-F06：N02-F09 → N08-F06 → N08-F03/N08-F04；Extract 的旧 N02-F09-shaped harness 仅是测试 helper。N08-F04 catalog 另有 N02-F03 registry 关系，也不证明实际接线。
 
 [GetXrayBootID production provider](workers/n04-f10-production-provider.md) 已从 systemctl MainPID、/proc starttime
 读取进程事实并调用 [纯 formatter](workers/n04-f10-get-xray-boot-id.md)；N05-F01 规划调用只传 context。

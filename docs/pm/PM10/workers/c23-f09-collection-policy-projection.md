@@ -1,6 +1,6 @@
 # C23-F09 — 同次编译映射到四字段 collection policy 投影
 
-当前完整匹配策略、真实资格、Bundle/Node 单例消费由后继 [#1494 冻结 task](c23-f09-matched-policy.md) 承接；本文件保存已交 #1464 的四字段 `BuildCollectionPolicy` 合同、固定验收和兼容用途。四字段 wire 仍供采集，但不代表完整限制；旧 Worker 不恢复。
+完整匹配策略、真实资格、Bundle/Node 单例消费已由后继 [#1494 已验收 task](c23-f09-matched-policy.md) 承接；本文件保存已交 #1464 的四字段 `BuildCollectionPolicy` 合同、固定验收和兼容用途。四字段 wire 仍供采集，但不代表完整限制；旧 Worker 不恢复。
 
 [Function #1464](https://github.com/wcyws/xui/issues/1464) · [PM10 tracking #715](https://github.com/wcyws/xui/issues/715) · [当前 Reviewer 修正](https://github.com/wcyws/xui/issues/1403#issuecomment-5815132957)。PM10 是唯一产品 PR 的集成、验收、合并 owner；本片不计完整 C23-F09 的 2 points。
 
