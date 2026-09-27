@@ -121,6 +121,8 @@
 
 当前正式任务 [N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1524 在唯一 `codex/pm08-n04-f07-add-vless-1524` 分支负责。已按官方固定 Xray 和现有 provider 冻结 [签名、九路径与真实 Core 最小证明](workers/n04-f07-add-vless-user.md)，待唯一 Worker 实施及 PM 固定 head 验收。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。Zcode: none（本片是 quota 主线必需的 runtime provider 前置，且相关 Reserve 未触发）。
 
+唯一正式 `WORKER-PM08-1524` 从冻结提交 `fe603419f2507ca0b80333deeb98cd07da93b917` 在独立干净 detached `.worktrees/pm08-n04-f07-worker-1524` 启动；原生 thread `01a0e2d2-6ac6-7650-ada8-69e92ebd8c5d`、非空 turn `01a0e2d3-1a46-75c1-a9cc-e28f665557de`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境、assigned cwd/HEAD 与独立列表可见。冻结树 STATUS blob `87b8016f61eeffd876c18692faeb6068ff8db0bc` 已核；唯一 [draft PR #1527](https://github.com/wcyws/xui/pull/1527) 对应同一产品分支。Worker 实施、交付及 PM 验收尚待完成。
+
 历史 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 是已结束的 PM08 文档修复；逐文件证据见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复原 PM/Worker 或旧分支。下列固定测试均是原产品版本的证据，本次 #1494 未重跑其终验。#1494 的产品和跨 owner 文档当时由 PM10 唯一集成，PM08 永久 owner 不变。
 
 下列测试均是原交付版本的证据。
