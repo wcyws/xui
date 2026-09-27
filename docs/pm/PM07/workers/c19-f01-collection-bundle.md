@@ -1,5 +1,7 @@
 # C19-F01 — 同次 revision 与四字段采集策略 Bundle 组装子片
 
+完整匹配策略直接消费已由 PM10 唯一 integrating 的 [#1494 已验收 task](../../PM10/workers/c23-f09-matched-policy.md) 承接：在本文件已交 `BuildCollectionBundle` 四字段兼容入口旁新增 `BuildMatchedPolicyBundle(ctx,revision,quota,reader,now)`，依同一已持久 revision、显式 A 和真实 B 资格组七字段策略，再走既有 PM06 builder。旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，但不能当完整限制；新完整读侧拒绝旧字段。#1474 的固定验收、原接口和本文件下述交付证据继续有效；#1494 在唯一 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 已由 PM10 独立验收；不代表完整 Prepare/Push/Apply。
+
 PM07；[Function #1474](https://github.com/wcyws/xui/issues/1474)；[tracking #7](https://github.com/wcyws/xui/issues/7)；主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm07-c19-f01-collection-bundle`，原始产品基线 `f17bc3ac1893bfceba22434cec34edb0291135d6`；Supervisor 纯文档 `50d4395ca139224d8794cb8dbf2eb448d36cd85f` 已在本分支集成为 `6a09d6627e82a4534a17cbae3f4b99456246a267`。PM07 从本 task 的已发布提交分配项目 `.worktrees/` 中的 detached Worker 树，启动提示给出其精确 HEAD、cwd、thread 与配置。
 
 ## Worker route、责任与路径

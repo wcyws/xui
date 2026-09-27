@@ -243,7 +243,11 @@ func TestRepositoryV3ModeOnlyStateForwardUpgradesToEmptyCollections(t *testing.T
 		t.Fatalf("MigrateStateDB() CurrentVersion = %d, want %d", report.CurrentVersion, 6)
 	}
 	want := emptyPolicy(contractpolicy.NodeUsageModeSumInOut)
-	assertCurrentPolicy(t, NewRepository(db), want)
+	repo := NewRepository(db)
+	assertCurrentPolicy(t, repo, want)
+	if got, err := repo.CurrentTrafficPolicy(context.Background()); !reflect.DeepEqual(got, contractpolicy.TrafficPolicyDocument{}) || err == nil || !strings.Contains(err.Error(), "required together") {
+		t.Fatalf("upgraded four-field row as complete policy = %#v, %v", got, err)
+	}
 
 	var raw string
 	if err := db.QueryRow(`SELECT policy_json FROM current_traffic_policy WHERE singleton_id = 1`).Scan(&raw); err != nil {

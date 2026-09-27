@@ -3345,7 +3345,7 @@
 | Responsibility | 读取中心 node bindings，再按 binding 顺序读取 GlobalClient，返回只读绑定/统计身份视图；不读取节点状态，不把 display/credential 当 counter key。 |
 | Input | node_id |
 | Output | []NodeClientView：ClientID、Binding、XrayUserStatIdentity；不含展示字段或协议凭据，也不是跨 Draft/Client 原子冻结快照 |
-| Caller / actor | C08-F04;C10-F01;C10-F07;C23-F09 |
+| Caller / actor | C08-F04;C10-F01;C10-F07 |
 | Calls | C01-F18;C01-F12 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 读取中心绑定/统计身份；失败无 partial view。PM17 负责同次编译冻结，所需补充读接口由 PM04 提供。 |
@@ -4734,14 +4734,14 @@
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
-| Responsibility | 完整 F01 仍需 Validate、Compile、CreateRevision、BuildBundle。#1474 已交 `BuildCollectionBundle` 子片：同次已持久 revision 的 Compiled 经 PM10 `BuildCollectionPolicy`、既有 `MarshalJSON`、PM06 `BuildDeploymentBundle` 组装 Core+collection Bundle。 |
-| Input | 完整目标为中心已保存配置及本次身份/策略输入。#1474 子片接收 caller 已持久 `NodeRevision{RevisionID,Frozen.Compiled}` 与显式 `NodeQuotaPolicy`（由 `GetNodeQuota` 取得）；不回读最新 Draft/身份补 maps。 |
-| Output | 完整目标为 DeploymentPlan。#1474 子片返回既有 Bundle v2：同一 revision/node/Core/version、final Core JSON、原 mode 与 ClientID/CoreEmail、InboundID/Tag、OutboundID/Tag 三组原序 final maps 的严格四字段 collection policy；不含资格/额度或 applied。 |
+| Responsibility | 完整 F01 仍需 Validate、Compile、CreateRevision、BuildBundle。#1474 已交四字段 `BuildCollectionBundle`；#1494 已交 `BuildMatchedPolicyBundle` 薄子片：同次已持久 revision 的 Compiled 经 PM10 真实资格/完整策略、既有 `MarshalJSON`、PM06 `BuildDeploymentBundle` 组装匹配 Core+policy。 |
+| Input | 完整目标为中心已保存配置及本次身份/策略输入。#1474 为 caller 已持久 `NodeRevision{RevisionID,Frozen.Compiled}` 与显式 `NodeQuotaPolicy`；#1494 新入口另收显式 ctx/now 与真实 PM10 ClientEligibilityReader，不回读最新 Draft/身份补 maps。 |
+| Output | 完整目标为 DeploymentPlan。#1474 返回四字段 collection Bundle v2；#1494 新入口返回同一 revision/node/Core/version、final Core JSON 与七字段匹配策略（原 mode/三组原序 final maps + A bytes、B 资格、入站协议/成员）的现有 Bundle v2；不含实际 applied。 |
 | Caller / actor | C19-F04 |
 | Calls | C10-F05;C10-F06;C10-F08;C17-F09;C23-F09 |
-| State / side effect | #1474 纯组装，不读写 DB/SSH/Node、不生成 ID 或重编译；revision 已由 caller 持久，Node A policy 显式传入。完整 PrepareDeployment、B 资格/额度/0 额度、Push/Apply/applied 仍待后继。 |
-| Result / debug | #1474 三段任一失败返回 nil Bundle，以 `%w` 保留 provider cause 与阶段；错 Node、mode/maps、Core JSON 报具体原因，不回显配置/凭据。缺 A policy 保留 caller 的 `GetNodeQuota` NotFound；不报告节点 applied。 |
-| Minimal verification | #1474 真实生产迁移同库持久 Draft/Client/Binding/Quota → 一次 CompileFrozen → CreateRevision → GetNodeQuota → 本片 → wire → 既有 Inspect/Extract；核同一 revision/final JSON/三 mode/原序 maps，源变更后不补最新值；错误 nil 产物、保 cause、输入与持久状态不变。仅本片定向验证，不重复下游终验。 |
+| State / side effect | 两入口均薄装配，不读写 DB/SSH/Node、不生成 ID 或重编译；revision 已由 caller 持久。#1494 使用外部真实资格 reader，不建第二真相/额外事务。完整 Prepare/Push/Apply/节点执行/applied 仍后继。 |
+| Result / debug | 三段任一失败 nil Bundle，`%w` 保 provider cause/阶段；错 Node、mode/maps/成员、资格或 Core JSON 报具体原因，不回显配置/凭据。缺 A 保留 caller `GetNodeQuota` NotFound；不报告节点 applied。 |
+| Minimal verification | #1474 固定四字段真实同库→wire→Inspect/Extract 证据保留。#1494 PM 固定 head ff8354cc 已验收真实 production SQLite A/B/跨节点贡献、一次 CompileFrozen/CreateRevision → 真实资格→匹配 Bundle→wire/Inspect/Extract→Node Apply/单例重开；核同 revision/Core、七字段，错误 nil 产物及 cause。不重复完整 Push/Apply/旧终验。 |
 
 
 ## C19-F02 — `UploadDeployment(plan)`
@@ -5519,14 +5519,14 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 生成节点A策略和最近用户资格文档，消费同次 compiled artifact 的最终身份映射；随配置匹配应用或独立明确下发。#1464 仅交 `BuildCollectionPolicy(quota, compiled)` 纯投影到既有四字段 collection policy；完整资格/额度及下发保持后继。 |
-| Input | 节点A策略、全局用户资格、节点/入站绑定，以及 caller 提供的同次 compiled artifact/final identity maps；不独立重编译。#1464 子片仅输入显式 NodeQuotaPolicy（由 GetNodeQuota 提供）与 caller 同次 FrozenCompilation.Compiled/NodeRevision.Frozen.Compiled，非空 NodeID 必须相同；不取 quota bytes/资格。 |
-| Output | TrafficPolicyDocument：节点A模式、统计身份映射和当前合同所需用户资格；不引入独立入站额度或节点独立B。#1464 子片只输出既有四字段：原 Mode，以及 compiled final ClientID/CoreEmail、InboundID/Tag、OutboundID/Tag 映射，保持原序；不输出/判断资格。 |
+| Responsibility | 生成节点 A 与最近用户 B 资格的匹配文档，消费同次 compiled artifact 最终身份/成员/协议。#1464 已交四字段 `BuildCollectionPolicy` 采集投影；#1494 已交 `BuildTrafficPolicy(ctx,quota,compiled,reader,now)`，经现有 PM07 Bundle/Node 存取直接消费，不计完整 F09 两点或独立资格下发。 |
+| Input | 显式 `NodeQuotaPolicy`（caller `GetNodeQuota`）与同次已持久 `NodeRevision.Frozen.Compiled`，ctx/now/真实 `ClientEligibilityService` reader。非空 NodeID 同一；每个不同 compiled ClientID 用同一 now 读一次 B，不回读最新 C09-F08/Draft/Binding、不重编译/反推 Core JSON。 |
+| Output | `TrafficPolicyDocument` 完整七字段：原 Mode、ClientID/CoreEmail、InboundID/Tag、OutboundID/Tag 三组 final maps 原序，加原 A `node_quota_bytes`、每 Client `Eligible/Reason/ExpiresAt`、每 inbound `InboundID/Protocol/ClientIDs`。拒绝用户保成员，A=0 仅透传；无 B 额度/用量副本或节点独立 B。旧四字段 collection 输出保持。 |
 | Caller / actor | C19-F01;C23-F01 |
-| Calls | C09-F08 |
-| State / side effect | 完整 F09 的资格/配置匹配应用仍待后继；#1464 子片仅纯投影并调用 Validate，不读写持久状态，不补默认/重编译/读最新 C09-F08 补 map/从 JSON 反推，不改 Draft、usage、资格或 applied。 |
-| Result / debug | 完整目标只读解析绑定，不复制独立B、不改变usage、不读取Draft或调用CompileNode；统计身份取自同次最终编译产物，不能用最新view或凭据替代。#1464 缺/非法 mode、错 Node 或非法 maps 返回零文档和具体 cause；缺 A 由 GetNodeQuota 原 NotFound。 |
-| Minimal verification | #1464 最小验证：同一已迁移 ControllerDB 显式 NodeQuota/Get 与持久 Draft/Client/Binding 一次 CompileFrozen，双入站同 Client/一出站/CoreEmail 区别 display，三 mode 与 final maps 原序、严格四字段 JSON 往返；错 Node/非法 maps 零文档保因且输入/持久状态不动，缺 A 保持 NotFound。本片不计完整 F09 验收；完整 F09 后续按实际资格/部署链核验。 |
+| Calls | C23-F12 |
+| State / side effect | #1494 纯组装并从真实 F12 已交只读服务取资格，不读写持久状态，不补默认、重编译、复制 B 账本或改 Draft/usage/applied；不加事务/rollback。独立 F12 同步与实际限制执行后继。 |
+| Result / debug | 缺 A 由 GetNodeQuota 保原 NotFound；F09 错 Node/mode/maps/成员、reader 缺 B/错误或结果 ID 错配均零文档/具体 cause。完整策略七字段 strict encode/decode，旧四字段显式 Apply/store/采集仍可用但不能冒称完整限制；Bundle 阶段失败 nil。 |
+| Minimal verification | #1464 四字段固定验收保留。#1494 PM 固定 head ff8354cc 已验收真实 Controller/Node 生产迁移 SQLite：显式 A/B/两 Node 贡献、持久 Draft/Client/Binding→一次 CompileFrozen/CreateRevision→真实资格→F09→PM07 Bundle→wire/Inspect/Extract→Apply/单例重开；核三 mode、原序 maps/成员/协议、A bytes 含 0、B 纳秒到期/拒绝仍在，重复成员仅一次 B read；错误零文档/nil Bundle/保 cause，旧四字段显式 Apply/store/采集可用而新完整读侧失败。不计完整 F09/Prepare/Push/Apply/执行。 |
 
 
 ## C23-F10 — `ExplainUnavailable(nodeID, clientID, inboundID)`
@@ -5568,12 +5568,12 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 完整 F12 仍由中心计算、SSH 下发并取得节点持久执行回报；#1482 已交可调用的全局 Client B 资格只读判定，供后继 F09/F12 消费。 |
+| Responsibility | 完整 F12 仍由中心计算、SSH 下发并取得节点持久执行回报；#1482 已交可调用的全局 Client B 资格只读判定，#1494 F09 已实证真实调用该服务组成匹配策略。 |
 | Input | 完整目标仍组合 F07 当前绑定候选；#1482 输入显式 ctx/clientID/now、现有 GetClientPolicy 的 QuotaBytes/Enabled/可空 ExpiresAt 和 GetClientLedger 的全局 current cycle；不调用 C23-F03 setter 或按节点水位求 B。 |
 | Output | 完整目标 PerNodeEnforcementResults 仍后继；#1482 返回 (ClientEligibility,error)：原样 ClientID、Eligible、单一 Reason、可空 ExpiresAt；任一读取错误零结果并保原 cause。 |
-| Caller / actor | C23-F03;C23-F08;C23-F11 |
+| Caller / actor | C23-F03;C23-F08;C23-F09;C23-F11 |
 | Calls | C09-F07;C23-F05;C05-F05 |
-| State / side effect | #1482 已交 NewClientEligibilityService(policy,ledger).GetClientEligibility：先读真实 policy 再读真实 ledger，各一次、无跨读取事务或写入。缺 policy 保 NotFound/sql.ErrNoRows；缺 Usage 按当前周期 0；QuotaBytes=0 不可用；now 等于或晚于 ExpiresAt 已到期。只用 CycleUplink/CycleDownlink 与全局 policy，不读 lifetime、水位、Binding.Enabled、节点 A；不生成默认 policy、第二账本、synced/enforced/applied。 |
+| State / side effect | #1482 已交 NewClientEligibilityService(policy,ledger).GetClientEligibility：先读真实 policy 再读真实 ledger，各一次、无跨读取事务或写入。缺 policy 保 NotFound/sql.ErrNoRows；缺 Usage 按当前周期 0；QuotaBytes=0 不可用；now 等于或晚于 ExpiresAt 已到期。只用 CycleUplink/CycleDownlink 与全局 policy，不读 lifetime、水位、Binding.Enabled、节点 A；不生成默认 policy、第二账本、synced/enforced/applied。#1494 F09 在固定 head ff8354cc 已实证每个不同 compiled ClientID 同一 now 调本已交只读服务一次；不代表完整 F12 已同步。 |
 | Result / debug | #1482 已交单一拒绝原因依次 disabled、expired、quota_exhausted；可用时 Reason 为空，始终保可空 ExpiresAt。完整 F12 的绑定目标裁剪、SSH、节点持久执行与真实结果仍未交付，发送成功不能冒充已执行；离线保留最近限制。 |
 | Minimal verification | #1482 PM 在固定产品 head 261436f0b6e822efc055666932b8946dee039a63 独立复核真实生产迁移 SQLite→显式 Put/GetClientPolicy 与跨节点 IngestClientContributions→GetClientLedger→本服务，3 顶层/11 子例 PASS、0 SKIP。证明 current cycle 与 lifetime/水位分开、启用/到期等号/零及额度边界、缺 policy/usage 和真实读取 cause；零错误结果、持久状态及 total_changes 不变。不计完整 F12/3 points。 |
 
@@ -7370,14 +7370,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 在 state.db 原子替换唯一完整 current policy；不清零或改写任何 usage/counter |
-| Input | 已解码并验证的完整 TrafficPolicyDocument：NodeUsageMode + client/inbound/outbound stats identity maps |
+| Responsibility | 在 state.db 原子替换唯一 singleton policy；#1494 完整七字段 matched policy 与既有四字段 collection 兼容存取共用该行，不清零 usage/counter。 |
+| Input | typed `TrafficPolicyDocument`：七字段 matched 输入含原 mode/三组 maps + A bytes/B 资格/入站成员；已有四字段 typed collection 及显式 Apply 写入保持兼容，不能当完整限制。 |
 | Output | error |
 | Caller / actor | N08-F04 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 在 state.db 原子替换唯一完整 current policy；不清零或改写任何 usage/counter |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 单条 SQLite statement 替换同一 `singleton_id=1` JSON/mode，无新表/migration/第二策略真相，不修改 usage/counter/raw baseline；PM08 现有 Apply leaf 保留严格四/七字段存储，完整限制读侧拒绝四字段。 |
+| Result / debug | 校验或写入失败保原 cause，旧 singleton/counters 不变；成功存储不表示 Core/限制已执行。 |
+| Minimal verification | #1494 PM 固定 head ff8354cc 已验收真实 Node production migration/reopen：完整七字段成功替换/读回；SQLite 写失败旧 policy/counters 保持，旧四字段 Bundle→Apply/store→采集读仍可用，完整限制读拒绝旧行。 |
 
 
 ## N03-F24 — `CurrentTrafficCollectionPolicy(ctx)`
@@ -7386,14 +7386,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 从 state.db singleton current policy 单次返回 typed node_usage_mode 与 client/inbound/outbound stat identity maps；缺失、重复、冲突或非法直接失败；无 default/fallback |
+| Responsibility | 从 state.db 同一 singleton 单次读 typed collection mode/三组 stats maps；旧 v5 四字段与新七字段均可供采集。#1494 新 `CurrentTrafficPolicy(ctx)` 在同一行要求完整七字段供后继限制使用。 |
 | Input | context |
-| Output | (TrafficCollectionPolicy, error) |
+| Output | collection `(TrafficCollectionPolicy,error)`；完整 `(TrafficPolicyDocument,error)`。四字段旧行在完整读取失败，不补 A=0 或全允许。 |
 | Caller / actor | N05-F01 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 从 state.db singleton current policy 单次返回 typed node_usage_mode 与 client/inbound/outbound stat identity maps；缺失、重复、冲突或非法直接失败；无 default/fallback |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯读同一 singleton JSON 与 mode；collection 保留兼容 `Validate()`，新完整读侧加 `ValidateFull()`，无第二策略状态或默认/fallback，不改 counters。 |
+| Result / debug | 缺行保 NotFound/sql.ErrNoRows；损坏、mode mismatch、旧四字段作为完整策略均报具体 invalid/cause，失败零结果。 |
+| Minimal verification | #1494 PM 固定 head ff8354cc 已验收读新七字段单例/reopen与旧 v5 四字段：旧行 collection/mode reader 继续成功，完整 reader 失败；错误不改 singleton/counters。 |
 
 
 ## N04-F01 — `TestConfig(binary, configPath)`
@@ -8034,14 +8034,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 事务写 state DB。 |
-| Input | 完整TrafficPolicyDocument JSON：NodeUsageMode及client/inbound/outbound统计身份映射；用户资格遵循中心全局B合同 |
-| Output | PolicyApplyResult |
+| Responsibility | 已交严格四字段 policy decode→PM10 singleton 保存 leaf；#1494 已交七字段匹配策略直接消费，两种 wire 均可显式 Apply/store，四字段不能冒充完整限制。 |
+| Input | Bundle opaque `TrafficPolicyDocument` JSON：严格旧四字段（原 NodeUsageMode/三组 final maps）或严格七字段（另有显式 A bytes、每 Client 全局 B 资格/原因/可空到期、每 inbound 协议/成员）；七字段残缺在 store 前失败，不回退旧格式。 |
+| Output | `PolicyApplyResult{Applied:true}` 只表示策略保存成功；不表示运行 Core、限制执行或完整 Apply。 |
 | Caller / actor | N02-F03;N08-F06 |
 | Calls | N03-F23 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 已确认本次配置可运行后提交匹配策略；失败恢复匹配有效状态；不清usage、不覆盖更新的用户限制。 strict decode/validate后调用PM10 N03-F23原子保存；不直接调用通用transaction。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 现有 strict decode→兼容四/七字段 `Validate()`→PM10 N03-F23 单次写同一 singleton，PM08 生产函数不改；不清 usage/counters，不加事务/rollback。真正配置检查、限制重施加/运行确认在上层后继。 |
+| Result / debug | decode/validate 失败零 store，写失败保 cause 与旧 policy/counters；`Applied=true` 不能当已执行，四字段成功也不是完整限制。独立 B 更新与旧 Bundle 的交会留后继 F12/Apply 处理。 |
+| Minimal verification | #1494 PM 固定 head ff8354cc 已验收七字段 Bundle→Node strict decode/Apply→同一 singleton reopen；旧四字段 Bundle→Apply/store→collection 读仍成功而新完整读失败，残缺七字段零 store，真实 SQLite 写失败旧 policy/counters 不变。仅直接消费，不计完整 N08-F06/Apply。 |
 
 
 ## N08-F05 — `CheckBundleConfig(manifest, binary, configPath)`

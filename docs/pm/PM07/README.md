@@ -95,7 +95,7 @@
 
 ## 后续依赖
 
-共享 Bundle v2 与现有 Node 直接消费者已经交付，不重复派遣 #1171。PM17 同次 `CompileFrozen`、typed 不可变 revision repository 和 `CreateRevision`，PM06 `BuildDeploymentBundle`，PM10 四字段 `BuildCollectionPolicy` 均已交付。本次 [#1474](workers/c19-f01-collection-bundle.md) 只消费已持久 revision 与显式 NodeQuotaPolicy，把同次 Core JSON 和 collection policy 装入 Bundle。完整部署准备仍需资格/额度及后续生产编排，再经 PM03 传输、PM08 实际 Apply 和运行回报推进中心已应用状态。已有 Draft 保存、编译预览、Bundle 或运行状态表/IPC 都不等于 Push/Apply 闭环。
+共享 Bundle v2 与现有 Node 直接消费者已经交付，不重复派遣 #1171。PM17 同次 `CompileFrozen`、typed 不可变 revision repository 和 `CreateRevision`，PM06 `BuildDeploymentBundle`，PM10 四字段 `BuildCollectionPolicy` 均已交付。[#1474](workers/c19-f01-collection-bundle.md) 已从持久 revision 与显式 A 装出同次 Core JSON 和四字段 collection policy。PM10 [#1494](../PM10/workers/c23-f09-matched-policy.md) 已交付真实 B 资格与 A bytes、同次成员/协议的完整匹配文档和本 PM07 薄 Bundle 直接消费，已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 通过 PM10 固定 head 验收。完整 Prepare/Push、节点实际 Apply/限制执行及运行回报仍后继；Draft 保存、编译预览、Bundle 或运行状态表/IPC 都不等于 Push/Apply 闭环。
 
 ## 完成定义
 
@@ -114,6 +114,7 @@
 - 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。回执未知交由 PM09读实际标识核对，不虚报成功。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
 - C19-F01 的本次子片只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。完整资格/额度、Push/Apply/applied 仍属后继，不计完整 F01/F09。
+- #1494 已交新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
 
 ## 当前状态
 
@@ -128,6 +129,8 @@
 ## 本片下游交接
 
 caller 先用同一次 `CompileFrozen` 的整体经 `CreateRevision` 保存，再显式 `GetNodeQuota(ctx, revision.Frozen.Compiled.NodeID)`；成功后调用 `deployment.BuildCollectionBundle(revision, quota)`。返回 Bundle v2 的 manifest 使用该 revision ID/node/Core/version，两个组件分别是原 final Core JSON 与严格四字段 collection policy。缺 Node A 原样停止于 `GetNodeQuota` NotFound；本函数错 Node/mode/maps/Core JSON 返回 nil Bundle 并保 cause。下游只能把它当同次 Bundle 组装输入，不能据此宣称资格、额度、实际 Core/maps 配对、Push、Apply 或 applied 完成。
+
+后继 #1494 的完整匹配调用另传 `ctx/now` 与真实资格 reader，`BuildMatchedPolicyBundle(ctx,revision,quota,reader,now)` 才产生原四映射加 `node_quota_bytes/client_eligibilities/inbound_memberships` 的七字段策略。A=0 只透传；拒绝 Client 不从成员删除。此接口已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 经 PM10 真实 A/B→Bundle→Node 单例重开验收，不覆盖上段 #1474 固定四字段证据，也不宣称完整 Prepare/Push/Apply。
 
 ## 接口与任务证据
 
