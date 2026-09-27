@@ -7507,7 +7507,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Calls | — |
 | State / side effect | 只在 Core 指定入站添加一个认证用户；不写 policy/资格/账本/运行状态，不确认完整限制或 Apply。 |
 | Result / debug | 缺真实 Core 统计身份拒绝；未知 tag、重复或非法用户和取消不转成功；无 CLI、restart、retry 或 fallback。 |
-| Minimal verification | 官方 pinned Xray 临时进程 + 生产 Go provider：添加前目标新认证失败、添加后指定入站真实 Core 用户及 payload 往返成功；控制用户/未请求入站保持，真实错误/cause与取消定向证明。 |
+| Minimal verification | 官方 pinned Xray 临时进程 + 生产 Go provider：添加前目标新认证失败、添加后指定入站真实 Core 用户及 payload 往返成功；控制用户/未请求入站保持，真实错误/cause与取消定向证明。PM 固定 head `bb3cd3e7` 独立验收 Add/Remove 共 7 项 PASS、0 FAIL/SKIP，见 PR #1527。 |
 
 
 ## N04-F08 — `UserProvider.RemoveVLESSUser(ctx, inboundTag, email)`
@@ -7804,7 +7804,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 后继消费者：由调用方提供实际配置用户认证材料，再调用 N04-F07 AddVLESSUser；当前尚未实现。 |
+| Responsibility | 后继消费者：N04-F07 provider 已在 PR #1527 固定 head 验收；由调用方提供实际配置用户认证材料再调用 AddVLESSUser，N06-F07 当前尚未实现。 |
 | Input | 显式 endpoint/context/实际入站 tag 及同一实际配置的 VLESS UUID、Core 统计身份、Flow；F01 Plan 与 policy maps 不含 UUID/Flow，不能作为认证数据来源。 |
 | Output | error |
 | Caller / actor | N06-F05 |

@@ -2,7 +2,7 @@
 
 ## 冻结任务
 
-唯一 Function 是 **N04-F07**；PM08-1524 是 integrating owner，直接上级是 SUPERVISOR。来源为 [#1524](https://github.com/wcyws/xui/issues/1524)，跟踪 [#41](https://github.com/wcyws/xui/issues/41)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm08-n04-f07-add-vless-1524`，原基线 `d46525b6d15641f4f0710a868c6902653c238326`；本分支已实读并快进集成全局 [#1526](https://github.com/wcyws/xui/pull/1526) 的 `b2b4ce68`、`97b68ba9`，集成 HEAD `f896c9efe4945c49865462506d4650d8a856b073`，`STATUS.md` blob `87b8016f61eeffd876c18692faeb6068ff8db0bc`。Worker 从本任务发布提交建立独立干净 detached 工作树；具体冻结提交、thread/turn 回执在启动后补记。
+唯一 Function 是 **N04-F07**；PM08-1524 是 integrating owner，直接上级是 SUPERVISOR。来源为 [#1524](https://github.com/wcyws/xui/issues/1524)，跟踪 [#41](https://github.com/wcyws/xui/issues/41)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm08-n04-f07-add-vless-1524`，原基线 `d46525b6d15641f4f0710a868c6902653c238326`；本分支已实读并快进集成全局 [#1526](https://github.com/wcyws/xui/pull/1526) 的 `b2b4ce68`、`97b68ba9`，集成 HEAD `f896c9efe4945c49865462506d4650d8a856b073`，`STATUS.md` blob `87b8016f61eeffd876c18692faeb6068ff8db0bc`。Worker 从含本 task 的冻结提交 `fe603419f2507ca0b80333deeb98cd07da93b917` 建立独立干净 detached 工作树；启动与验收实证见下文。
 
 目标只是在现有 `UserProvider` 上向指定 Xray VLESS 入站热添加一个真实认证用户。已交 N04-F08 `RemoveVLESSUser` 与 PM10 N06-F06 保持；PM10 N06-F07/F05、完整 Apply/Agent、运行 Core 与映射配对及已执行回报仍属后继。无获准未完成债。
 
@@ -62,7 +62,7 @@ Worker 只在 detached 树提交上述产品路径和本 task 的证据，向 PM
 
 ## 实施与验收证据
 
-Worker 从 `a43130ac3f4e294d1e11864398f4f21f8c551e2d` 的精确 README 文档提交继续 detached 实施；README blob `51ae7d84b2a5e2b8fd12efefba07843b43bfa625`，STATUS blob 仍为 `87b8016f61eeffd876c18692faeb6068ff8db0bc`。PM 的产品验收与 PR 合并仍待执行。
+唯一 Worker thread `01a0e2d2-6ac6-7650-ada8-69e92ebd8c5d`、非空 turn `01a0e2d3-1a46-75c1-a9cc-e28f665557de` 已核 `gpt-6-sol/high`、danger-full-access/never、独立列表可见，从干净 detached 冻结 `fe603419` 启动。Worker fetch/read 并实际集成 `a43130ac3f4e294d1e11864398f4f21f8c551e2d` 的精确 README 文档提交后继续 detached 实施；README blob `51ae7d84b2a5e2b8fd12efefba07843b43bfa625`，STATUS blob 仍为 `87b8016f61eeffd876c18692faeb6068ff8db0bc`。唯一产品提交 `bb3cd3e736c650a0a14ae0f04c05b71982472b4c` 已在 [PR #1527](https://github.com/wcyws/xui/pull/1527) 发布；Worker 自然 completed/error=null，delivery 145 由 PM 独立验收 accepted。
 
 - `AddVLESSUser` 只在 `CoreEmail` 为空时本地拒绝；其余输入经现有显式 endpoint 的 gRPC `AlterInbound` 送入官方 `AddUserOperation → User → VLESS Account` 两层 TypedMessage。`User.level` 为官方默认零，`email`、`id`、`flow` 原样来自 caller。dial、两层编码和 RPC 错误带阶段并用 `%w` 保留 cause。
 - proto 取自固定 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.proto`、`common/protocol/user.proto`、`common/serial/typed_message.proto`、`proxy/vless/account.proto`；复核了 `command.go`、`proxy/vless/{account.go,validator.go,inbound/inbound.go}`、`infra/conf/vless.go` 与 `main/commands/all/api/inbound_user_add.go` 的 AddUser 调用和 Core 解析。采用官方字段号、完整类型名与 Core 错误；保持已有 serial、gRPC service 生成文件和 Remove provider 原样。窄 proto 用 `protoc 33.5`、`protoc-gen-go v1.36.11` 生成，未引入 Xray Go 依赖。
@@ -70,3 +70,5 @@ Worker 从 `a43130ac3f4e294d1e11864398f4f21f8c551e2d` 的精确 README 文档提
 - 同一二进制运行 `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/xray -run 'TestUserProviderRemoveVLESSUser|TestRemoveVLESSUserAgainstPinnedXray' -count=1 -v`：既有 Remove 的 4 项通过。`gofmt -l` 对新增 Go 与三个生成文件无输出；`git diff --check` 通过。
 
 本片仅交热添加 provider；后继 N06-F07/F05、运行配置材料与 Core 配对、Apply/Agent 和完整两层限制仍由各 owner 完成。
+
+PM 在固定产品 head `bb3cd3e7` [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)：读九路径/调用链与本 task，确认官方字段号/完整类型名，使用 `protoc 33.5` 和 `protoc-gen-go v1.36.11` 从提交的三份 proto 再生并逐字节比对三个 pb 文件；官方固定 Xray 二进制独立执行 Add/Remove 七项定向测试全部 PASS、0 FAIL/SKIP，gofmt 空、diff-check 通过。PM 未把测试用 CLI 查询当作生产 Add provider，也未宣称 N06-F07/F05 或完整 Apply 已闭合。PR 合并及生命周期证据在 #41 收口。
