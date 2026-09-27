@@ -45,6 +45,7 @@ PM 已按 `docs/core/REFERENCES.md` 与 `docs/catalog/reference_manifest.yaml` �
 - `/usr/local/go/bin/go test ./internal/node/quota -run '^TestEvaluateNodePolicy' -count=1 -v`：两个顶层测试、八个纯判定子例全部 PASS。production `MigrateStateDB` 的真实 Node SQLite 写完整七字段与 `node-a` 周期 4、lifetime 100/80、raw 120/90，以及同 ID 非 node 周期 99；关闭重开后经现有两个 reader 验证 4<5 允许、4=4 拒绝、0=0 拒绝。四字段 collection reader 仍可读、完整 reader 拒绝并保校验 cause；缺 node counter 保 `sql.ErrNoRows`/NotFound，关闭 DB 后完整 reader 保原数据库错误；评估前后持久策略与计数相等。
 - `/usr/local/go/bin/gofmt -l` 对三个文件无输出；`git diff --cached --check` 通过。Reference 三个实际 checkout 已核为表中固定 commit；采用既有真实 Stats/持久周期来源与分层额度、恰达拒绝，拒绝 Xboard 的 0/null 无限及 3x-ui 的本地用户/入站额度和其他商业/中心拓扑。
 - 本片只交 N06-F01 可调用的节点 A 父决定，不计完整 N06-F02 三点。N06-F03/F04/F01/F05、Core 限制、Apply、Agent 与用户 B 执行仍由后继负责；旧四字段 Bundle→Apply/store→collection 业务保持。无获准未完成债。
+- 唯一正式 Worker `WORKER-PM10-1502` 在 assigned clean detached `cca250d6` 的 App Server thread `01a0e27d-a599-7fa3-9f99-f7ebc50086d9` / turn `01a0e27d-fc73-7580-80ea-29006c423741`，实核 Sol/high、danger-full-access/never、capi 自有环境；原 turn 自然 completed/error=null/final。delivery 126 已由 PM 在 [PR #1505 固定 head 验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)后 accepted；归档/工作树终态由 PM tracking 收口记录。
 
 ## 正式 Worker 通信
 

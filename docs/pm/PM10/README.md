@@ -135,9 +135,9 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前子片：N06-F02 节点 A 纯判定
+## 已验收子片：N06-F02 节点 A 纯判定
 
-[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一 PM `PM10-1502`、产品分支 `codex/pm10-n06-f02-node-policy-1502`；[冻结 task](workers/n06-f02-evaluate-node-policy.md)给出精确签名、真实完整策略/持久 node 周期 provider、阈值、Reference 与最小 SQLite 证明。此片只交可调用的节点 A 父决定；F03/F04/F01/F05、真实限制执行、Apply 和 Agent 仍须后继，完整 F02 三点不计。
+[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403) / 唯一 [PR #1505](https://github.com/wcyws/xui/pull/1505)。`quota.EvaluateNodePolicy(policy trafficpolicy.TrafficPolicyDocument, nodeCycleUsage int64) (quota.Decision,error)` 是已交的纯判定：caller 先从同一 Node 的 `CurrentTrafficPolicy(ctx)` 读完整七字段，再以准确 `CounterRepo.Get({Type:"node",ID:nodeID})` 取持久 `CycleUsage`；读错保原 cause，不造默认。函数 `ValidateFull()` 后只比较显式 A；`usage>=quota` 拒绝 `node_quota`，含 A0/usage0，未达允许且原因空。无 DB/写入、mode 重算、manual 状态或执行动作。[冻结 task 与实施证据](workers/n06-f02-evaluate-node-policy.md)保存实际 Reference/路径；PM 在固定 head `7e7fb390c51321d29b1c0421b3a69a2740923852` [独立验收](https://github.com/wcyws/xui/pull/1505#issuecomment-5855214819)：production Node SQLite 重开双 reader、准确周期/阈值/旧四字段/真实读错/无持久修改，本包 2 顶层+8 子例 PASS、0 FAIL/SKIP，gofmt/diff check 通过。生产 N06-F01 caller、F03/F04/F05、实际限制执行、Apply 和 Agent 属后继；完整 F02 三点不计。
 
 ## 已交付子片：C23-F12 中心资格只读判定
 
@@ -175,7 +175,7 @@
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；运行 Core 与完整限制执行仍由后继闭合。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
 
-仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、Node A/最近下发 B 的资格评估与 N06-F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
+仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交节点 A 父决定之后的 N06-F03/F04→F01→F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
@@ -246,7 +246,7 @@ PM 在固定 head `30e6e4df46d54c03aff5d1c6d148b37ef233b9d5` 独立审阅三产�
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-Zcode: none（#1502 自然派遣 fresh 核公开 Issue/PR 的 `zcode-ready`、`codex-review` 均无 OPEN 项；Reserve #287/#288/#289/#292 仍为 `zcode-reserve`。本片是主线必需的节点 A quota 判定，涉及 quota enforcement 前置，不可投递；#287 无新 accepted Reference manifest ID，#288 无本片 UI DTO corpus，#289 无 PM16 asset brief，#292 无 PM15 formatter/version 变化）。
+Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/PR 的 `zcode-ready`、`codex-review` 无 OPEN 项；Reserve #287/#288/#289/#292 仍为 `zcode-reserve`。本片是主线必需的节点 A quota 判定，涉及 quota enforcement 前置，不可投递；#287 无新 accepted Reference manifest ID，#288 无本片 UI DTO corpus，#289 无 PM16 asset brief，#292 无 PM15 formatter/version 变化）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 
