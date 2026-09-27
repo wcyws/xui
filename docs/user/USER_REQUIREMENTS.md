@@ -49,8 +49,7 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 
 ## 当前接管与文档维护
 
-用户已手动交接并授权新轮继续产品主线；此前停止新增派遣和工具集成的仅工具边界已结束。
-本轮原文见[手动接管与F07接续](../archive/2026-09-24_USER_F07_TAKEOVER.md)，动态指派和完成边界只见 STATUS；普通Function完成不是停点。
+用户已手动交接并授权新轮继续产品主线；2026-09-27再次明确“后面我没提你就自动化工作”，本次提醒不打断任务。未另行限定时持续推进并按Supervisor route自动交接；前轮完成后手动交接的停止新增派遣仅属前轮。原文见[本轮接管与自动推进](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)，动态指派和完成边界只见STATUS。
 工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。其他重要近期裁决：[模型矩阵更新](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)、
 [独立会话工作方式](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。它们是来源证据，执行只读 current。
 
