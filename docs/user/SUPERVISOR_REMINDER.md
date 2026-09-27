@@ -5,7 +5,7 @@
 - 当前任务与暂时限制：[STATUS当前协调](../core/STATUS.md#当前协调与工作方式)；产品后继只读[主链缺口](../core/STATUS.md#尚未闭合的主链)及有关owner证据。
 - 防漂移边界：[Supervisor route](../routes/SUPERVISOR.md)；模型、并发、正式Role与文档责任：[DELIVERY](../core/DELIVERY.md)。
 - 原会话通信、摘要等待与接手消息箱：[统一操作](../core/CODEX_ROLE_WORKFLOW.md)。
-- 最新裁决：[USER_REQUIREMENTS](USER_REQUIREMENTS.md)；本轮已获手动接管后的继续授权，旧轮停派不沿用；指定保全资源：[STATUS协作与保全](../core/STATUS.md#协作与保全)。
+- 最新裁决：[USER_REQUIREMENTS](USER_REQUIREMENTS.md)；本轮推进/交接限制只取上方 STATUS 当前协调，不从旧轮推导；指定保全资源：[STATUS协作与保全](../core/STATUS.md#协作与保全)。
 
 每次多轮Role通信后核职责和当前目标；发现上下文开始影响理解，按route冻结新增派遣、等已派PM自然返回再交接。
 不要在本页追加完成流水；需要证据时从当前Issue或archive索引定位。

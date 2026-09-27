@@ -35,7 +35,7 @@
 - 不覆盖他人未提交成果；main 干净可快进时同步 origin/main。明确保全的 worktree/ref/bundle 不因归档或旧文档删除而清理；共享 `/work/xui` 永不回收。
 
 创建者必须给下级的最小上下文：任务与直接上级、实际 cwd/分支或detached/基线、唯一启动入口、Role route、
-必须读取的 current 章节、允许代码/文档路径、完整适用输入输出与直接依赖、最小完成证据、文档整理/即时同步/索引责任、
+必须读取的 current 章节及本任务对应的产品行为/框架依赖、允许代码/文档路径、完整适用输入输出与直接依赖、最小交付结果和完成证据、文档整理/即时同步/索引责任、
 **确需**展开的历史对象及原因、冲突上报链、本人/上级的消息箱标识与统一通信章节。Supervisor 提示另含轻量职责、持续推进/交接与防漂移自检；
 Supervisor/PM 提示链接 Zcode 对应职责。不要复制整套规则、全部 PM 文档或历史到启动提示。
 
@@ -62,11 +62,13 @@ PM 任务索引应能取得签名、输入输出、调用边、路径、错误�
 Worker 默认一个 Function，或不可再拆的 encode/decode、小型constructor+validate、必须一起编译的薄adapter组；
 PM 写明理由与冻结边界。同一PM只维护一个未收口Worker。
 
-### 分析、修改与完成红线
+### 任务决策与完成边界
 
-实现与验证按 [用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)及[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)。
-完成需证明修改链、调用和数据流闭环、主流程未破坏，没有无意义代码；普通CRUD/adapter用编译、smoke或调用方证据，
-Compiler/Apply/Counter/Quota/恢复等只做核心状态转换的最小针对验证，不扩全量测试或治理专项。
+所有 Role 把以下判断放在现有任务、指派和交付中，不另建审批表或专项：
+
+- 选任务、派遣或冻结时，定位当前用户要求、本人的职责、[ARCHITECTURE](ARCHITECTURE.md)适用框架/依赖方向、[PRODUCT](PRODUCT.md)产品行为及完整适用 Function 合同；结合真实 provider/consumer 写清本片可交付结果、必要证明和仍由谁接续。只取相关章节，不能以 Function 名、局部签名、旧任务或历史验收清单代替。
+- 执行或通信使范围发生变化时，按[用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)判断新增工作的依据，并核原目标、ownership、调用链与文档影响；普通技术先按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)自主解决。下级发现上级指派/冻结与当前要求、职责、框架或 spec 冲突，暂停该冲突部分并沿原链纠正，其他独立工作继续；冻结本身不是覆盖上位要求的授权。已解决的偏移原位修正任务与相关 current，并同步实际版本，不只留一句提醒。
+- 完成时按同一范围判断修改链、调用和数据流闭环、主流程与产品含义相符、没有无意义代码，文档及下游交接完整。普通 CRUD/adapter 用编译、smoke 或调用方证据；Compiler/Apply/Counter/Quota/恢复等只证明核心状态转换。必要证据满足且没有新的具体问题即收口，不因换 Role 重开范围或重跑全部矩阵。PM 负责产品验收；Supervisor 只核高层成果和生命周期，Reviewer 只判断被指派的跨域问题。
 
 跨 PM 普通接口由双方直接对齐，短交接写 provider、consumer、类型/示例、兼容边界及owner；只有共享架构/ownership冲突才用Reviewer。
 [PM目录](../routes/PM_INDEX.md)与[阶段/纵向链](DELIVERY_STAGES.md)按调度需要读，不是默认全量上下文。
