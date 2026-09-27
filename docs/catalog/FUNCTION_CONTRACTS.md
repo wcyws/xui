@@ -7258,14 +7258,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 写入允许/阻断状态。 |
-| Input | EnforcementState |
-| Output | error |
+| Responsibility | 按原样 TrafficScope 写入调用方报告的最近已执行允许/阻断结果；不把判定计划或策略落库当作 Core 执行。 |
+| Input | `enforcement.EnforcementState{Scope:counters.TrafficScope{Type,ID},Allowed,Reason}`；Type 沿既有 node/inbound/client/outbound，稳定 ID 原样保留。 |
+| Output | `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).Upsert(state) error`；nil 仅表示单条记录已在 Node SQLite 提交，不证明运行 Core 当前状态。 |
 | Caller / actor | N06-F05 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | ENFORCEMENT_REPO_UPSERT |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 生产 MigrateStateDB 自动组合 traffic v7 `enforcement_states`，复合键 `(scope_type,scope_id)`；单条 UPSERT 仅覆盖 `allowed/reason`。F05 在真实动作成功后才决定写入；Core 重建仍须重施加。F15/F17/F05 不在本片。 |
+| Result / debug | `ENFORCEMENT_REPO_UPSERT` / `node.enforcement_repo_upsert_failed`；保原样 scope、phase 与真实 SQLite cause，不造 policyID/第二 truth。 |
+| Minimal verification | 生产 OpenStateDB→MigrateStateDB→真实 SQLite Upsert，同 scope 更新/不同 scope 隔离、重开直接 SQL 读回；真实 constraint 失败保 driver cause，旧 counter/policy 不变。定向本包测试，无全量专项。 |
 
 
 ## N03-F17 — `EnforcementRepo.List()`

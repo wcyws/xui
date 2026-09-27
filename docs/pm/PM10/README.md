@@ -135,6 +135,14 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前子片：N03-F16 节点执行状态持久写入
+
+[Function #1536](https://github.com/wcyws/xui/issues/1536) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。正式 PM `PM10-1536`、唯一分支 `codex/pm10-n03-f16-enforcement-upsert`，原基线 `1e1340792322f886364baedd7456dd6b65c31b87`；已实读并快进集成全局 STATUS #1538 的文档 `a605275522764612ab0d893aa17f9f4b5df06660` / main `70a8eb5116a375340f4207093e41334d8b69a647`，STATUS blob `11f021912fb0dabcfc14860697912b3b3ed6e145`。本轮冻结合同和实际 Reference 见 [N03-F16 task](workers/n03-f16-enforcement-upsert.md)。
+
+本片仅交 `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).Upsert(enforcement.EnforcementState{Scope: counters.TrafficScope{Type: "client", ID: stableClientID}, Allowed: false, Reason: reason}) error`：单条 SQLite UPSERT 按原样 `(scope_type, scope_id)` 存最近**调用方报告**的允许/阻断结果，覆盖同 scope 的 `Allowed/Reason`，其他 scope 独立；生产 Node `MigrateStateDB` 从既有 traffic `Definitions()` 自动装配新增 v7 表，不碰旧 counter/policy/历史 migration 或 PM01 composition root。F05 是预期直接消费者，必须在真实动作成功后决定是否提交该结果；仓库不探测 Core、不得由 F01 计划或策略已存推断已执行，Core 重建仍须后续 F05 重施加。
+
+当前状态：合同已冻结，唯一正式 Worker 待从含本 task/README/STATUS 的干净 detached 工作树启动；尚无 F16 产品提交或 PR 验收。F15 Get、F17 List、F05 实际执行、Apply/Agent、Core/maps 配对、资格与额度判定均为后继。Zcode: `none`（本片 schema/quota 主线前置禁止 sidecar；派遣点公开 ready/review Issue/PR 均空，#287/#288/#289/#292 未因本片触发）。
+
 ## 已验收子片：N06-F07 VLESS 恢复消费者
 
 [Function #1530](https://github.com/wcyws/xui/issues/1530) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；唯一 PM `PM10-1530`，唯一产品分支 `codex/pm10-n06-f07-enable-vless-1530`，原基线 `9cd1441defe65fe7c5d8d16e40cfa332bd839f31`。全局 STATUS `7dce882d` 已实读并经 `origin/main` 的 `f37f2b61` 快进集成，STATUS blob `c1d4514a`。[#1530 冻结 task](workers/n06-f07-enable-vless-client.md) 从提交 `01d46ae1c7ed876103e7677a45cfdda26d13a692` 发布至唯一 [PR #1533](https://github.com/wcyws/xui/pull/1533)，写明 Worker 精确 allowlist、生产签名、真实 Reference、错误边界和官方 Xray 最小证明。
