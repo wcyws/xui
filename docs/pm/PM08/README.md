@@ -144,7 +144,7 @@ N07-F03 [#1173](https://github.com/wcyws/xui/issues/1173) 已由 [PR #1174](http
 读取进程事实并调用 [纯 formatter](workers/n04-f10-get-xray-boot-id.md)；N05-F01 规划调用只传 context。
 [QueryStats](workers/n04-f06-query-stats.md) 的显式 endpoint/context gRPC provider 已交付。
 PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814) 闭合独立 cycle delta、raw/boot
-同次原子写回，不再是等待项；N05-F01 采集编排及 production Agent 接线仍缺。
+同次原子写回，不再是等待项；PM10 [N05-F01 单次真实采集](../PM10/workers/n05-f01-collect-traffic-once.md)已交，production Agent 的周期调用及实际 Core/maps 配对仍缺。
 
 2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 授权 PM07 作为唯一 integrating owner 迁移共享 Bundle 与本领域 target/直接 fixture；永久 ownership 不变，无新 PM08/Worker Session。新合同为 bundle.xui/v2、revisionId 与真实运行/恢复结果，N08-F02 移除 A/B 校验并仅接受新 schema/目标 Node；精确合同见 [目标校验说明](workers/n08-f02-validate-bundle-target.md) 与 [PM07 唯一任务](../PM07/workers/bundle-single-config-1171.md)。本片实现提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b` 已通过 PM 验收：新 Bundle→Inspect→真实 MetaRepository target→Extract、错误 schema/Node、真实结果 round-trip 与原有 policy/counter 测试通过；交付 [PR #1172](https://github.com/wcyws/xui/pull/1172)，tracking #41 同步合并及直接消费事实。
 

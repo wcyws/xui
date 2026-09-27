@@ -7724,14 +7724,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 判断总额度。 |
-| Input | 节点策略/用量 |
-| Output | Decision |
+| Responsibility | #1502 节点 A 纯判定子片：完整七字段策略的显式 A 与准确 node scope 持久周期用量比较，仅返回可调用父决定；不计完整 F02 三点。 |
+| Input | `trafficpolicy.TrafficPolicyDocument`（`ValidateFull()`）；`nodeCycleUsage int64`，caller 从同一单例 `CurrentTrafficPolicy(ctx)` 与准确 `CounterRepo.Get({Type:"node",ID:nodeID}).CycleUsage` 取得，读错原样返回、无默认。 |
+| Output | `quota.Decision{Allowed bool, Reason string}, error`；非法/不完整策略或负周期用量为零结果和 error。 |
 | Caller / actor | N06-F01 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | reason=node_quota/manual |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯判定，无 DB/reader/写入、mode 重算或 Core 动作；无 manual 输入就不造 manual 状态。旧四字段仅供既有 collection 业务，完整读侧拒绝。 |
+| Result / debug | `usage >= quota` 拒绝且 `reason=node_quota`，显式 A0/usage0 也拒绝；低于额度允许且 reason 空。只用 node `CycleUsage`，不用 lifetime/raw；错误不冒充决定。 |
+| Minimal verification | #1502 production `MigrateStateDB` 真实 Node SQLite：完整七字段与准确 node 周期持久/重开→既有双 reader→本函数，低于/恰达/A0、cycle 不同于 lifetime/raw、旧四字段完整读拒绝、真实读错保 cause、无持久修改；本包定向验证。 |
 
 
 ## N06-F03 — `EvaluateInboundPolicy(binding, parent)`

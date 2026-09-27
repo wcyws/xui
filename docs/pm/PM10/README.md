@@ -135,6 +135,10 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前子片：N06-F02 节点 A 纯判定
+
+[Function #1502](https://github.com/wcyws/xui/issues/1502) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一 PM `PM10-1502`、产品分支 `codex/pm10-n06-f02-node-policy-1502`；[冻结 task](workers/n06-f02-evaluate-node-policy.md)给出精确签名、真实完整策略/持久 node 周期 provider、阈值、Reference 与最小 SQLite 证明。此片只交可调用的节点 A 父决定；F03/F04/F01/F05、真实限制执行、Apply 和 Agent 仍须后继，完整 F02 三点不计。
+
 ## 已交付子片：C23-F12 中心资格只读判定
 
 [Function #1482](https://github.com/wcyws/xui/issues/1482) · [tracking #715](https://github.com/wcyws/xui/issues/715) · [主线 #1403](https://github.com/wcyws/xui/issues/1403) · [冻结 Worker task](workers/c23-f12-client-eligibility.md)。唯一产品分支 codex/pm10-c23-f12-client-eligibility；PM10-1482 负责冻结、唯一 Worker、固定 head 验收、合并、领域文档和下游交接。
@@ -242,7 +246,7 @@ PM 在固定 head `30e6e4df46d54c03aff5d1c6d148b37ef233b9d5` 独立审阅三产�
 
 已交付 [C23-F01 Node A repository](workers/c23-f01-node-quota-repository.md)：[#1341](https://github.com/wcyws/xui/pull/1341) merge `04156b963c876dbcc1298ffc149c4d776e511f28`，#1340 CLOSED；[独立验收](https://github.com/wcyws/xui/pull/1341#issuecomment-5748907489)、[最终包](https://github.com/wcyws/xui/issues/715#issuecomment-5748912678)。旧 PM/Worker 已自然完成归档，目录与唯一分支已回收，不恢复。`storetraffic.NewRepository(db).PutNodeQuota(ctx, policy)` / `GetNodeQuota(ctx, nodeID)` 返回 `(traffic.NodeQuotaPolicy, error)`；missing 为 NotFound/sql.ErrNoRows，无默认创建。migration 2010 已由 production `app.RunControllerMigrations` 注册，repository 尚无业务 service/runtime caller。完整 setter/reset/下发目标仍保留。
 
-Zcode: none（2026-09-27 fresh 核 Reserve #287/#288/#289/#292 仍为 `zcode-reserve`；#1494 是主线必需的 shared policy contract/真实 provider/跨 owner Bundle+Node 直接消费，不可投递。此任务仅实读已有 Reference，未新增 accepted manifest ID，#287 未触发；#288 UI DTO、#289 PM16 资产、#292 PM15 formatter 语料均不由本片触发）。
+Zcode: none（#1502 自然派遣 fresh 核公开 Issue/PR 的 `zcode-ready`、`codex-review` 均无 OPEN 项；Reserve #287/#288/#289/#292 仍为 `zcode-reserve`。本片是主线必需的节点 A quota 判定，涉及 quota enforcement 前置，不可投递；#287 无新 accepted Reference manifest ID，#288 无本片 UI DTO corpus，#289 无 PM16 asset brief，#292 无 PM15 formatter/version 变化）。
 
 文档专项 [#1303/#1304](https://github.com/wcyws/xui/pull/1304)已结束，固定证据保留于 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)，不恢复旧执行状态。
 
@@ -250,6 +254,7 @@ Zcode: none（2026-09-27 fresh 核 Reserve #287/#288/#289/#292 仍为 `zcode-res
 
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
+- [n06-f02-evaluate-node-policy](workers/n06-f02-evaluate-node-policy.md)
 - [c09-f07-client-node-view](workers/c09-f07-client-node-view.md)
 - [c23-f09-collection-policy-projection](workers/c23-f09-collection-policy-projection.md)
 - [c23-f09-matched-policy](workers/c23-f09-matched-policy.md)
