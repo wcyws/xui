@@ -115,11 +115,16 @@
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
 - PM10 [#1494 完整匹配策略](../PM10/workers/c23-f09-matched-policy.md) 已交七字段 `TrafficPolicyDocument`（原 mode/三映射 + `node_quota_bytes/client_eligibilities/inbound_memberships`）经现有 Bundle/Inspect/Extract→`ApplyPolicyDocument` strict decode/`Validate()`→PM10 同一 singleton store。`Validate()` 严格接受原四字段或完整七字段；旧四字段 Bundle 的显式 Apply/store 与采集读取保持可用，`Applied=true` 仍只表示保存。新 `CurrentTrafficPolicy` 用 `ValidateFull()` 拒绝缺 A/B/成员的旧行，不能补默认资格或 A=0。此直接消费子片已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 通过 PM10 真实 Bundle→Node 单例重开、旧四字段显式写入及失败保旧策略/counters 验收；PM08 生产 `apply_policy.go` 未改。
-- PM10 [N06-F01 #1523](https://github.com/wcyws/xui/pull/1523) 已交可调用 `EvaluateAllPolicies`；Plan 保留 final tag/统计身份和决定，不含 VLESS UUID/Flow，也不是已执行回报。N04-F07 必须由 caller 显式给实际配置的入站 tag、UUID、Core 统计身份和 Flow；N06-F07/F05、运行 Core/maps 配对及完整 Apply/Agent 仍是后继。
+- PM10 [N06-F01 #1523](https://github.com/wcyws/xui/pull/1523) 已交可调用 `EvaluateAllPolicies`；Plan 保留 final tag/统计身份和决定，不含 VLESS UUID/Flow，也不是已执行回报。N04-F07 必须由 caller 显式给实际配置的入站 tag、UUID、Core 统计身份和 Flow；[N06-F07 #1533](https://github.com/wcyws/xui/pull/1533) 已消费 N04-F07。N06-F05、运行 Core/maps 配对及完整 Apply/Agent 仍是后继。
+- N04-F09 本轮冻结为 `NewRuntimeStatusProvider().ReplaceHysteriaUsers(ctx, ConfiguredCore{Binary, ConfigPath}, filteredConfig)`：caller 交同次真实配置生成的完整 Xray JSON，其中所有 Hysteria 入站的完整 `settings.clients` 已按限制过滤，Auth/Email 不从 F01 Plan/maps 推导；provider 在同目录候选复用一次 TestConfig、替换唯一有效文件、至多一次 RestartActive 并核实际进程绑定。返回检查结果、文件替换/重启尝试/运行观察与 Core 重建事实；失败保原 cause 和阶段。未请求配置由 caller 保持，provider 不过滤/评估/写策略；重建后 F05 重施加全部当前限制才可业务 ready。精确合同见[任务说明](workers/n04-f09-replace-hysteria-users.md)。
 
 ## 当前状态
 
-本次正式任务 [N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1524 在唯一 `codex/pm08-n04-f07-add-vless-1524` 分支集成。官方固定 Xray/现有 provider 的[签名、九路径与真实 Core 证明](workers/n04-f07-add-vless-user.md)已由唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 实现，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)通过。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。Zcode: none（本片是 quota 主线必需的 runtime provider 前置，且相关 Reserve 未触发）。
+本轮正式任务 [N04-F09 #1552](https://github.com/wcyws/xui/issues/1552) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1552 在唯一 `codex/pm08-n04-f09-hysteria-1552` 分支集成。原始基线 `aaf954c546c1389408778470df04b1ad3853dde9`；#1554 全局文档已实际读入并快进至 `7c0ca042b7158544f33f7413c2cffd0770765763`，STATUS blob `60a93fecea3ada4b7ad26b8c1ab21e842211cd9f`。[#1552 允许路径与最小证明](workers/n04-f09-replace-hysteria-users.md)已经冻结；本页当前为 PM 冻结阶段，Worker、产品实现、PR fixed-head 验收和 merge 尚待进行。Zcode: none（本片是 quota 主线必需的 runtime/enforcement 前置，协议禁止投递；#287 新 Reference ID 条件未触发，#288/#289/#292 与本片无关；派遣前公开 ready/review 队列空）。
+
+### 已交 N04-F07
+
+[N04-F07 #1524](https://github.com/wcyws/xui/issues/1524) 的官方固定 Xray/现有 provider [签名、九路径与真实 Core 证明](workers/n04-f07-add-vless-user.md)已由唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 实现，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)通过。本片只交热添加 provider，不把可调用叶子写成 N06-F07/F05、限制执行或 Apply 已完成。
 
 唯一正式 `WORKER-PM08-1524` 从冻结提交 `fe603419f2507ca0b80333deeb98cd07da93b917` 在独立干净 detached `.worktrees/pm08-n04-f07-worker-1524` 启动；原生 thread `01a0e2d2-6ac6-7650-ada8-69e92ebd8c5d`、非空 turn `01a0e2d3-1a46-75c1-a9cc-e28f665557de`，实际 `gpt-6-sol/high`、danger-full-access/never、capi 自有环境、assigned cwd/HEAD 与独立列表可见。冻结树 STATUS blob `87b8016f61eeffd876c18692faeb6068ff8db0bc` 已核；README-only `a43130ac` 已由 Worker fetch/read/集成，blob `51ae7d84`。Worker 在干净 detached 树交付 `bb3cd3e736c650a0a14ae0f04c05b71982472b4c`，自然 completed/error=null，delivery 145 由 PM 固定 head 验收并登记 accepted；唯一 PR #1527 承载同一产品提交。
 
@@ -173,6 +178,7 @@ N08-F06、N07-F04、完整流程的运行确认/结果 writer 与 PM10 资格/�
 - [n04-f06-query-stats](workers/n04-f06-query-stats.md)
 - [n04-f07-add-vless-user](workers/n04-f07-add-vless-user.md)
 - [n04-f08-remove-vless-user-1199](workers/n04-f08-remove-vless-user-1199.md)
+- [n04-f09-replace-hysteria-users](workers/n04-f09-replace-hysteria-users.md)
 - [n04-f10-get-xray-boot-id](workers/n04-f10-get-xray-boot-id.md)
 - [n04-f10-production-provider](workers/n04-f10-production-provider.md)
 - [n04-f11-read-recent-logs](workers/n04-f11-read-recent-logs.md)

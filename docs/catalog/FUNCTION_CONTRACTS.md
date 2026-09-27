@@ -7526,19 +7526,19 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | pinned 官方 Xray 临时进程启用 HandlerService、两个用户；新 Go provider 移除目标后 Core 用户列表与新认证证明移除，另一用户仍可用；真实错误/cause 保留。非 systemd 部署或完整配额/Apply 验收。 |
 
 
-## N04-F09 — `ReplaceHysteriaUsers(config)`
+## N04-F09 — `RuntimeStatusProvider.ReplaceHysteriaUsers(ctx, core, filteredConfig)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 仅替换有效Hysteria用户集合并执行一次检查/重启，不创建独立部署真相。 |
-| Input | 新配置 |
-| Output | error |
+| Responsibility | 只应用 caller 已按限制过滤的完整 Hysteria 用户配置：官方检查、替换唯一有效文件、至多一次受控重启及进程观察；不构造策略或部署真相。 |
+| Input | `context.Context`、实际 `ConfiguredCore{Binary, ConfigPath}`（已绑定固定 xray.service 的有效文件、调用方独占应用窗口）、`filteredConfig []byte`（同次真实配置的完整 Xray JSON，所有 Hysteria 入站 `settings.clients` 为完整允许集合，Auth/Email/Level 来自该配置，未请求配置保持）。F01 Plan/maps 无认证材料。 |
+| Output | `(ReplaceHysteriaUsersResult{TestResult, ConfigReplaced, RestartAttempted, RuntimeStatus, CoreRebuilt}, error)`；只有实际正 PID 和 binary/单配置 argv 核验通过才 `CoreRebuilt=true`；错误按阶段 `%w` 保原 TestConfig/OS/systemctl/status/proc cause。 |
 | Caller / actor | N06-F08 |
 | Calls | N04-F01;N04-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 只应用调用方已按限制过滤的Hysteria用户集合；重建Core后由拥有完整EnforcementPlan的N06-F05重施加其他协议限制，不递归调用评估器。 |
+| State / side effect | 同目录候选只调用一次 N04-F01；检查拒绝时有效文件不变且零重启；通过后原子替换有效文件并至多调用一次 N04-F04。文件替换和重启/观察事实分别返回，失败不自动回滚或再重启；不写 policy/账本/revision。 |
+| Result / debug | 记录 read/write/check/replace/restart/observe 真实阶段和原 cause，不记录认证值或完整配置；重建 Core 后由拥有完整 EnforcementPlan 的 N06-F05 重施加其他协议全部当前限制且成功才业务 ready，不反调评估器。真实 Core 认证/数据流证据与受控命令环境分开。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
