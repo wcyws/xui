@@ -6,7 +6,9 @@
 
 用户明确[未另提则自动化工作、不打断任务](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)保持OPEN，普通Function完成不是停点；前轮手动停派不沿用。
 
-当前Supervisor `01a0e334-659b-7232-8baf-17c5611fd7da` / 实际turn `01a0e334-67e6-75a0-ba11-d601872f2a86`，已核Astra/high、danger-full-access/never、capi自有环境及assigned `/work/xui`、原生独立可见。完整取得唯一启动链与[执行状态读写继任记录](../archive/2026-09-27_ENFORCEMENT_STATE_HANDOFF.md)（#1545文档94ab58a1 / merge43f10883 / bloba8069a8b）。前任最新turn自然completed/error=null、desc最后final明确交权且无活动工作后，原生归档精确thread/archived列表读回，再takeover原SUPERVISOR，86条指令、180条消息及43个accepted Role逐值保持。[接管实证](https://github.com/wcyws/xui/issues/1544#issuecomment-5856619289)，#1544 CLOSED。
+当前Supervisor `01a0e34f-6736-7322-b3ca-64d03141f5d3` / 用户继续后的实际turn `01a0e364-ef45-7151-90e5-ce03f5ade1a3`，已核Astra/high、danger-full-access/never、capi自有环境及assigned `/work/xui`、原生独立可见。完整取得唯一启动链与[List继任记录](../archive/2026-09-27_ENFORCEMENT_LIST_HANDOFF.md)（#1551文档61884137 / mergeaaf954c5 / blobf47517d0）。用户[继续并询问总进度](../archive/2026-09-27_USER_CONTINUE_AND_PROGRESS.md)后，前任额度异常沿原thread恢复；最新turn `01a0e365-85a7-7de3-accb-6bf114809472` 自然completed/error=null、desc最后final明确交权且无活动工作，再精确原生归档/archived列表读回、takeover原SUPERVISOR。89条指令、186条消息及45个accepted Role逐值保持，[#1550接管实证](https://github.com/wcyws/xui/issues/1550#issuecomment-5857034764)，#1550 CLOSED。
+
+当前唯一产品指派为PM08 [N04-F09 #1552](https://github.com/wcyws/xui/issues/1552)：caller已过滤完整Hysteria用户配置的一次检查/至多一次重启provider，依赖现有TestConfig/RestartActive；普通接口由PM实际Reference后冻结，F08/F05及完整限制重施加仍后继。PM08-1552 thread `01a0e369-f4db-7113-be34-8120d9c456ad` / turn `01a0e369-f905-7973-b164-571633687a62` 已核实际Sol/max、full-access/never、独立列表可见，assigned `.worktrees/pm08-n04-f09-1552`，唯一分支 `codex/pm08-n04-f09-hysteria-1552`，基线aaf954c5。PM独占Worker、固定head验收/产品合并及资源收口；Supervisor不读Worker会话或终验产品。全局状态同步由[#1553](https://github.com/wcyws/xui/issues/1553)承接精确版本取得，未派Reviewer。
 
 [#1524/#1527](https://github.com/wcyws/xui/pull/1527)已交N04-F07真实VLESS热添加provider：caller显式endpoint/context/实际tag与VLESSUser{UUID,CoreEmail,Flow}→一次官方HandlerService.AlterInbound，空CoreEmail在RPC前拒绝、真实错误保cause。PM fixed bb3cd3e7独立官方Xray双入站认证/payload前后与控制验证、Add/Remove定向7 PASS/0FAIL-SKIP，三个pb独立再生逐字节一致；final9e39a65b/merge9647da4c整树一致，[高层验收](https://github.com/wcyws/xui/issues/1528#issuecomment-5855855668)。PM08-1524最新turn自然completed/error=null/final、delivery146 accepted、[原生归档精确列表读回](https://github.com/wcyws/xui/issues/1528#issuecomment-5855857157)；Worker由PM独占收口，两任务树/Git登记及唯一产品分支均核消失。#1526文档b2b4ce68/97b68ba9、mergef896c9ef已由PM实读/ff，141/142回执和祖先/STATUS blob87b8016f一致；Worker由PM核含此版freeze fe603419及README-only a43130ac实际取得。
 
@@ -16,7 +18,7 @@
 
 [#1546/#1549](https://github.com/wcyws/xui/pull/1549)已交N03-F17 `EnforcementRepo.List`：复用caller-owned生产v7/F16，单次只读完整返回原样scope/false/Reason，按复合键排序；空表非nil，真实读取错误保cause且无部分结果。PM fixedf3dc68b8独立真实迁移→F16→F17/重开/只读保持/真实SELECT和扫描错4PASS/0FAIL-SKIP；finalfef0d2f4→mergebf4c13cf整树e23a1a6d一致，[高层核对](https://github.com/wcyws/xui/issues/1403#issuecomment-5856766819)。PM自然completed/error=null/最后final、delivery186 accepted、[原生归档精确读回](https://github.com/wcyws/xui/issues/1403#issuecomment-5856774003)，Worker由PM独占收口，两树/登记/唯一分支均消失。#1548 STATUS经PM182/183实读ff d6aceccc，Worker冻结da92bcaa及README-only4e0fb5aa取得由PM核三blob，[#1547](https://github.com/wcyws/xui/issues/1547#issuecomment-5856659884)已闭合。
 
-本任因接管/多版文档/后继核对的上下文累积停止后续新增Function，唯一PM已自然完成，无在途PM/Reviewer，本任未派Reviewer。完整[List交付继任记录](../archive/2026-09-27_ENFORCEMENT_LIST_HANDOFF.md)由[#1550](https://github.com/wcyws/xui/issues/1550)承接发布/实际取得/自然交权；继任先只读完整取得，核本任最新turn自然final明确交权后归档/takeover。F15/F16/F17均已交，持久报告不是当前Core执行证明；后继fresh从Hysteria与F05其余真实依赖择最小owner，普通Reference后接口自主，不机械加Reviewer。
+F15/F16/F17均已交，持久报告不是当前Core执行证明；前任停止新增派遣仅为已完成的自动交接阶段，现任继续#1552与#1403，不延续旧停派。完整[List交付继任记录](../archive/2026-09-27_ENFORCEMENT_LIST_HANDOFF.md)保留固定验收、自然Role终态、版本取得与资源证据；历史事实使用前fresh核。
 
 [#1536/#1539](https://github.com/wcyws/xui/pull/1539)已交N03-F16 caller-owned Node执行状态写入和生产v7迁移：原样scope复合键单UPSERT替换Allowed/Reason，真实DB错误保cause，成功只证明caller报告提交。PM fixed4cdef082独立三受影响包PASS，14项定向0FAIL/SKIP；finalf3f2ee31→mergebd3911f0整树f7876cb0一致，[高层核对](https://github.com/wcyws/xui/issues/1403#issuecomment-5856332865)。两处旧迁移测试仅按[#1536精确补充授权](https://github.com/wcyws/xui/issues/1536#issuecomment-5856255474)维护v7期望，不改PM01永久ownership或生产代码。PM自然completed/error=null/最后final、delivery165 accepted、[原生归档精确列表读回](https://github.com/wcyws/xui/issues/1403#issuecomment-5856336326)；Worker由PM独占收口，两树/登记/唯一分支均消失。#1538 STATUS文档a605/merge70a8由PM156/157实际ff，Worker在fb6cadac取得并集成README-only5658c9e8，PM158/159/164与三blob核证，[#1537](https://github.com/wcyws/xui/issues/1537#issuecomment-5856257001)已闭合。
 
@@ -28,7 +30,7 @@ F01 Plan不是已执行回报，也不含认证凭据；已交PM08添加provider
 
 [#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；本任真实工具无native artifact管理能力，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
 
-本轮派遣前fresh核远端heads/openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota主线的持久报告读取前置，不可投，#287无新accepted Reference ID、#288无相关稳定UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核；不为队列制造工作，动态事实使用前重查。
+本轮派遣前fresh核40个远端heads/35个openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota主线必需的Hysteria runtime前置，不可投，#287无新accepted Reference ID、#288无相关稳定UI DTO、#289无PM16brief、#292无formatter变化。PM自然调度和收口仍fresh核；不为队列制造工作，动态事实使用前重查。
 
 ## 当前产品推进
 
