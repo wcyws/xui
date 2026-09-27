@@ -1,8 +1,8 @@
 # XUI 当前有效用户要求
 
-本文件保存跨任务稳定要求；动态任务只在 [STATUS](../core/STATUS.md)，产品细节只在
-[PRODUCT](../core/PRODUCT.md)。用户原文经[索引](../archive/README.md)按需追溯，旧接管记录不作为新任务指令。
-这些硬约束持续适用于每轮 Supervisor、Reviewer、PM 和 Worker；不随 Function 收口或会话交接失效，旧任务的过度要求不得覆盖当前原则。
+本文件保存持续适用于各轮 Supervisor、Reviewer、PM 和 Worker 的硬约束，不随 Function 收口或会话交接失效。
+动态任务只在 [STATUS](../core/STATUS.md)，产品细节只在 [PRODUCT](../core/PRODUCT.md)。
+用户原文经[索引](../archive/README.md)按需追溯；旧任务、接管记录不得覆盖当前要求。
 
 ## 工作原则
 
@@ -15,7 +15,7 @@
 
 ## 文档与事实边界
 
-- 文档是正式交付工作，必要耗时不视为浪费；功能优先不减免文档质量、原文保全、current/索引维护或在途实际同步责任。需要消除的是无需求实现与验证加码。
+- 文档是正式交付工作，必要耗时不视为浪费；功能优先不减免 [DELIVERY文档责任](../core/DELIVERY.md#文档与完成责任)。
 - 当前任务或恢复都核真实 Role/Git/GitHub/代码，不重做已交付工作，不从旧停止/交接要求推导本轮停令。
 - 修改前读完整相关内容及引用关系。无效、过时、错误、冗余文字直接删除；有效合同、必要证据和用户原文保留。不要把失效指令搬到 archive 假装完成清理。
 - 原始用户表达同轮无损保存并入索引；只将有效含义增量合入 canonical，相关状态与摘要同步。所有 Role 在 ownership 内主动维护，跨路径交给 owner；在途分支必须实际取得新版本并回执，见 [GITHUB](../core/GITHUB.md#相关文档的及时同步)。
@@ -52,8 +52,7 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 ## 当前接管与文档维护
 
 用户已手动交接并授权新轮继续产品主线；2026-09-27再次明确“后面我没提你就自动化工作”，本次提醒不打断任务。未另行限定时持续推进并按Supervisor route自动交接；前轮完成后手动交接的停止新增派遣仅属前轮。原文见[本轮接管与自动推进](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)，动态指派和完成边界只见STATUS。
-用户同日再次要求[功能第一、最小验证并防止各Role反复复杂化](../archive/2026-09-27_USER_FUNCTION_FIRST.md)；按上方工作原则在现有指派、实现和验收中落实，不另开专项审查或增加流程。
-工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。其他重要近期裁决：[模型矩阵更新](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)、
+工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。其他重要近期裁决：[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md)、[模型矩阵更新](../archive/2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)、
 [独立会话工作方式](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。它们是来源证据，执行只读 current。
 
 ## 未决事项
