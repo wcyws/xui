@@ -7532,13 +7532,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 只应用 caller 已按限制过滤的完整 Hysteria 用户配置：官方检查、替换唯一有效文件、至多一次受控重启及进程观察；不构造策略或部署真相。 |
+| Responsibility | 应用 caller 已按限制过滤的完整 Hysteria 配置：官方检查、替换唯一有效文件、至多一次重启并返回实际运行状态；不构造策略或部署真相。 |
 | Input | `context.Context`、实际 `ConfiguredCore{Binary, ConfigPath}`（已绑定固定 xray.service 的有效文件、调用方独占应用窗口）、`filteredConfig []byte`（同次真实配置的完整 Xray JSON，所有 Hysteria 入站 `settings.clients` 为完整允许集合，Auth/Email/Level 来自该配置，未请求配置保持）。F01 Plan/maps 无认证材料。 |
-| Output | `(ReplaceHysteriaUsersResult{TestResult, ConfigReplaced, RestartAttempted, RuntimeStatus, CoreRebuilt}, error)`；只有实际正 PID 和 binary/单配置 argv 核验通过才 `CoreRebuilt=true`；错误按阶段 `%w` 保原 TestConfig/OS/systemctl/status/proc cause。 |
+| Output | `(ReplaceHysteriaUsersResult{ConfigReplaced, RuntimeStatus}, error)`；成功需正 PID；检查错误通过 `TestConfigError` 可取结果/cause，其他错误保原 cause。 |
 | Caller / actor | N06-F08 |
 | Calls | N04-F01;N04-F04 |
-| State / side effect | 同目录候选只调用一次 N04-F01；检查拒绝时有效文件不变且零重启；通过后原子替换有效文件并至多调用一次 N04-F04。文件替换和重启/观察事实分别返回，失败不自动回滚或再重启；不写 policy/账本/revision。 |
-| Result / debug | 记录 read/write/check/replace/restart/observe 真实阶段和原 cause，不记录认证值或完整配置；重建 Core 后由拥有完整 EnforcementPlan 的 N06-F05 重施加其他协议全部当前限制且成功才业务 ready，不反调评估器。真实 Core 认证/数据流证据与受控命令环境分开。 |
+| State / side effect | 同目录候选只调用一次 N04-F01；检查拒绝时有效文件不变且零重启；通过后原子替换有效文件并至多调用一次 N04-F04，成功返回正 PID。替换后失败标记 `ConfigReplaced`，不自动恢复或再重启；不写 policy/账本/revision。 |
+| Result / debug | 简明写入/检查/替换/重启/状态阶段与原 cause，不输出认证值或完整配置；重建 Core 后由拥有完整 EnforcementPlan 的 N06-F05 重施加全部当前限制且成功才业务 ready。真实 Core 证据与受控命令环境分开。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
