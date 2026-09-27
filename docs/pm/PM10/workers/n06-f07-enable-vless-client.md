@@ -60,4 +60,20 @@ Worker 在 detached 树提交 allowlist 内产品与本 task 的实施证据，�
 
 ## 实施与验收证据
 
-待唯一 Worker 填写实际冻结 HEAD、原生 thread/turn、文档取得回执、产品提交、命令和结果；PM 独立固定 head 验收及合并收口随后补证。
+Worker `WORKER-PM10-1530` 在干净 detached `01d46ae1c7ed876103e7677a45cfdda26d13a692` 启动；冻结 task blob `a9c375f463a99e47ceaea17f970d3d6604f747af`，STATUS blob `c1d4514abe9f2afcbb90fc7f2a21d36a18c9186e` 随 main `f37f2b614a02a6325122fd034902dd288074e7c7` 已集成。原生独立 App Server thread `01a0e2ec-0116-77c2-9739-29c7729f78b6`、非空 turn `01a0e2ec-c6b3-7d21-a4cf-cbd5e551e7c4` 在列表可见；实际 turn 为 `gpt-6-sol/high`、`danger-full-access/never`，使用 capi 自有 HOME/CODEX_HOME/auth。首次 fresh 状态已报 PM 消息箱。
+
+PM 的 README-only 未合并文档 `d4a85a6da74ba3c49ff625961501d62fcead1c71` 已 fetch/read，仅该文件的发布差异被安全集成到本 detached 树 `54f73bbe77cfce3dc06672efbaabd05fe1ff966d`；README blob `08d1653409449f9954cd852c9ea28262c1653477`，STATUS blob 仍为 `c1d4514a`。指令 `readme-d4a85a6d` 已向 PM 明确 handled 回执。未编辑 PM README。
+
+产品提交 `a3cc3ecb365769cb41a8bbcd39cc1c99f31babed` 只新增允许的三个 `enable_vless_client*.go` 文件。生产函数对显式目标逐项调用 `UserProvider.AddVLESSUser`，空目标报错；失败以 `inbound_tag` 和 `%w` 传递原 cause，先前成功保留，后续不执行。
+
+Reference 复核：只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/{command.proto,command.go}`、`common/protocol/{user.proto,user.go}`、`proxy/vless/{account.proto,account.go,validator.go,inbound/inbound.go}`、`infra/conf/vless.go`、`main/commands/all/api/inbound_user_add.go`；XUI 本树 `internal/node/xray/add_vless_user.go`、`internal/node/quota/disable_vless_client.go`、`internal/xraymodel/inbound/vless.go`、`internal/xraymodel/compiler/inbounds.go`、`internal/controller/clients/types.go`。采用官方按 tag 的 `AlterInbound(AddUserOperation)` 与真实错误、F06 的顺序/首错边界、生产 provider 的显式 endpoint/context/UUID/CoreEmail/Flow；不采用官方 CLI 的配置读取、默认 endpoint、继续计数式错误处理，也不从 F01/七字段 maps 猜凭据或复制官方模块。
+
+已核官方二进制 `/work/xui/.local/pm08-n04-f07-1524/xray`：`version` 为 `26.7.28 / 5ca6f4b`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。运行：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/quota -run '^TestEnableVLESSClient' -count=1 -timeout=60s -v
+```
+
+结果 3 PASS、0 FAIL、0 SKIP（含官方 Xray 集成测试，2.74 秒）。真实 Core 上两个请求入站添加前目标不能认证/到达 echo，添加后用户列表及新 UUID 认证/原 payload 往返成功；未请求入站无目标且不能认证，控制用户前后均可认证/往返。另一组 `[有效 A, 不存在 tag, 有效 B]` 证明 A 成功保留、真实 Core `handler not found` 的 gRPC cause 经两层 `%w` 保留、失败 tag 明确、B 未执行；预取消保 `errors.Is(context.Canceled)` 且目标未添加。辅助测试服务核逐目标 tag/UUID/CoreEmail/Flow 原样和顺序；空目标报错。新增 Go 文件 `/usr/local/go/bin/gofmt -l` 无输出，`git diff --check` 通过。
+
+本片没有生产 N06-F05/Agent caller；nil 仅证明给定热添加完成，Core/maps 配对、完整限制执行、Apply 与 F12 同步仍待各自后继。PM 须在唯一 PR fixed head 独立验收、合并和收口。
