@@ -3,7 +3,9 @@ package trafficpolicy
 import (
 	"encoding/json"
 	"reflect"
+	"strings"
 	"testing"
+	"time"
 )
 
 func TestTrafficPolicyDocumentStrictJSONContract(t *testing.T) {
@@ -127,5 +129,65 @@ func TestNodeUsageModeValid(t *testing.T) {
 	}
 	if NodeUsageMode("invalid").Valid() {
 		t.Fatal(`NodeUsageMode("invalid").Valid() = true, want false`)
+	}
+}
+
+func TestMatchedPolicySevenFieldWireAndStrictFailures(t *testing.T) {
+	expiry := time.Date(2026, 9, 27, 10, 11, 0, 123456789, time.UTC)
+	quota := int64(0)
+	want := TrafficPolicyDocument{
+		NodeUsageMode:       NodeUsageModeSumInOut,
+		ClientIdentities:    []ClientTrafficIdentity{{"client-a", "core-a"}, {"client-b", "core-b"}},
+		InboundIdentities:   []TaggedTrafficIdentity{{"in-a", "tag-a"}, {"in-b", "tag-b"}},
+		OutboundIdentities:  []TaggedTrafficIdentity{},
+		NodeQuotaBytes:      &quota,
+		ClientEligibilities: []ClientEligibility{{"client-a", true, "", &expiry}, {"client-b", false, "quota_exhausted", nil}},
+		InboundMemberships:  []InboundMembership{{"in-a", "vless", []string{"client-a", "client-b"}}, {"in-b", "hysteria", []string{"client-a"}}},
+	}
+	if err := want.ValidateFull(); err != nil {
+		t.Fatal(err)
+	}
+	data, err := json.Marshal(want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil || len(fields) != 7 || string(fields["node_quota_bytes"]) != "0" || !strings.Contains(string(fields["client_eligibilities"]), "123456789Z") {
+		t.Fatalf("matched wire = %s, %v", data, err)
+	}
+	var decoded TrafficPolicyDocument
+	if err := json.Unmarshal(data, &decoded); err != nil || !reflect.DeepEqual(decoded, want) {
+		t.Fatalf("round trip = %#v, %v", decoded, err)
+	}
+	old := TrafficPolicyDocument{NodeUsageMode: NodeUsageModeSumInOut}
+	if err := old.Validate(); err != nil || old.ValidateFull() == nil {
+		t.Fatalf("four-field typed validation = %v, full validation = %v", err, old.ValidateFull())
+	}
+
+	base := string(data)
+	cases := map[string]string{
+		"missing quota":       strings.Replace(base, `,"node_quota_bytes":0`, "", 1),
+		"null quota":          strings.Replace(base, `"node_quota_bytes":0`, `"node_quota_bytes":null`, 1),
+		"fraction quota":      strings.Replace(base, `"node_quota_bytes":0`, `"node_quota_bytes":1.5`, 1),
+		"negative quota":      strings.Replace(base, `"node_quota_bytes":0`, `"node_quota_bytes":-1`, 1),
+		"null eligibilities":  strings.Replace(base, string(fields["client_eligibilities"]), "null", 1),
+		"missing memberships": strings.Replace(base, `,"inbound_memberships":`+string(fields["inbound_memberships"]), "", 1),
+		"null boolean":        strings.Replace(base, `"eligible":true`, `"eligible":null`, 1),
+		"invalid reason":      strings.Replace(base, `"reason":"quota_exhausted"`, `"reason":"unknown"`, 1),
+		"mismatched client":   strings.Replace(base, `"client_id":"client-b","eligible"`, `"client_id":"client-a","eligible"`, 1),
+		"unknown protocol":    strings.Replace(base, `"protocol":"vless"`, `"protocol":"unknown"`, 1),
+		"duplicate member":    strings.Replace(base, `"client_ids":["client-a","client-b"]`, `"client_ids":["client-a","client-a"]`, 1),
+		"unknown member":      strings.Replace(base, `"client_ids":["client-a","client-b"]`, `"client_ids":["client-a","missing"]`, 1),
+		"null members":        strings.Replace(base, `"client_ids":["client-a","client-b"]`, `"client_ids":null`, 1),
+		"duplicate root":      strings.Replace(base, `"node_quota_bytes":0`, `"node_quota_bytes":0,"node_quota_bytes":1`, 1),
+		"trailing value":      base + `{}`,
+	}
+	for name, input := range cases {
+		t.Run(name, func(t *testing.T) {
+			got := want
+			if err := json.Unmarshal([]byte(input), &got); err == nil || !reflect.DeepEqual(got, want) {
+				t.Fatalf("decode = %#v, %v; want unchanged on error", got, err)
+			}
+		})
 	}
 }

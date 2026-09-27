@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 )
 
 // NodeUsageMode selects how a Node's inbound and outbound traffic contribute
@@ -21,13 +22,31 @@ const (
 	NodeUsageModeOutboundOnly NodeUsageMode = "outbound_only"
 )
 
-// TrafficPolicyDocument is the complete current Node traffic policy wire
-// document.
+// TrafficPolicyDocument carries the four-field collection policy or the
+// seven-field matched policy. ValidateFull distinguishes complete restrictions.
 type TrafficPolicyDocument struct {
-	NodeUsageMode      NodeUsageMode           `json:"node_usage_mode"`
-	ClientIdentities   []ClientTrafficIdentity `json:"client_identities"`
-	InboundIdentities  []TaggedTrafficIdentity `json:"inbound_identities"`
-	OutboundIdentities []TaggedTrafficIdentity `json:"outbound_identities"`
+	NodeUsageMode       NodeUsageMode           `json:"node_usage_mode"`
+	ClientIdentities    []ClientTrafficIdentity `json:"client_identities"`
+	InboundIdentities   []TaggedTrafficIdentity `json:"inbound_identities"`
+	OutboundIdentities  []TaggedTrafficIdentity `json:"outbound_identities"`
+	NodeQuotaBytes      *int64                  `json:"node_quota_bytes,omitempty"`
+	ClientEligibilities []ClientEligibility     `json:"client_eligibilities,omitempty"`
+	InboundMemberships  []InboundMembership     `json:"inbound_memberships,omitempty"`
+}
+
+// ClientEligibility is one center B decision for a compiled client identity.
+type ClientEligibility struct {
+	ClientID  string     `json:"client_id"`
+	Eligible  bool       `json:"eligible"`
+	Reason    string     `json:"reason"`
+	ExpiresAt *time.Time `json:"expires_at"`
+}
+
+// InboundMembership retains the compiled inbound protocol and client order.
+type InboundMembership struct {
+	InboundID string   `json:"inbound_id"`
+	Protocol  string   `json:"protocol"`
+	ClientIDs []string `json:"client_ids"`
 }
 
 // TrafficCollectionPolicy is the typed collection-policy name used by the
@@ -47,9 +66,18 @@ type TaggedTrafficIdentity struct {
 	XrayTag  string `json:"xray_tag"`
 }
 
-// Validate accepts only the three PM10-owned Node usage modes and validates
-// every identity mapping in the complete collection policy.
+// Validate accepts a strict collection policy or a complete matched policy.
 func (d TrafficPolicyDocument) Validate() error {
+	if err := d.validateCollection(); err != nil {
+		return err
+	}
+	if d.NodeQuotaBytes != nil || d.ClientEligibilities != nil || d.InboundMemberships != nil {
+		return d.validateMatched()
+	}
+	return nil
+}
+
+func (d TrafficPolicyDocument) validateCollection() error {
 	if d.NodeUsageMode == "" {
 		return errors.New("node_usage_mode is required")
 	}
@@ -68,6 +96,166 @@ func (d TrafficPolicyDocument) Validate() error {
 	return nil
 }
 
+// ValidateFull requires the complete matched policy, including an explicit
+// zero quota and explicit empty eligibility and membership collections.
+func (d TrafficPolicyDocument) ValidateFull() error {
+	if err := d.validateCollection(); err != nil {
+		return err
+	}
+	return d.validateMatched()
+}
+
+func (d TrafficPolicyDocument) validateMatched() error {
+	if d.NodeQuotaBytes == nil || d.ClientEligibilities == nil || d.InboundMemberships == nil {
+		return errors.New("node_quota_bytes, client_eligibilities and inbound_memberships are required together")
+	}
+	if *d.NodeQuotaBytes < 0 {
+		return errors.New("node_quota_bytes must not be negative")
+	}
+	if len(d.ClientEligibilities) != len(d.ClientIdentities) {
+		return errors.New("client_eligibilities must match client_identities")
+	}
+	for i, eligibility := range d.ClientEligibilities {
+		if eligibility.ClientID != d.ClientIdentities[i].ClientID {
+			return fmt.Errorf("client_eligibilities[%d].client_id does not match client_identities", i)
+		}
+		if eligibility.Eligible {
+			if eligibility.Reason != "" {
+				return fmt.Errorf("client_eligibilities[%d].reason must be empty when eligible", i)
+			}
+		} else if eligibility.Reason != "disabled" && eligibility.Reason != "expired" && eligibility.Reason != "quota_exhausted" {
+			return fmt.Errorf("client_eligibilities[%d].reason is invalid", i)
+		}
+	}
+	if len(d.InboundMemberships) != len(d.InboundIdentities) {
+		return errors.New("inbound_memberships must match inbound_identities")
+	}
+	known := make(map[string]bool, len(d.ClientIdentities))
+	used := make(map[string]bool, len(d.ClientIdentities))
+	for _, identity := range d.ClientIdentities {
+		known[identity.ClientID] = true
+	}
+	for i, membership := range d.InboundMemberships {
+		if membership.InboundID != d.InboundIdentities[i].ObjectID {
+			return fmt.Errorf("inbound_memberships[%d].inbound_id does not match inbound_identities", i)
+		}
+		if membership.Protocol != "vless" && membership.Protocol != "hysteria" {
+			return fmt.Errorf("inbound_memberships[%d].protocol is invalid", i)
+		}
+		if membership.ClientIDs == nil {
+			return fmt.Errorf("inbound_memberships[%d].client_ids is required", i)
+		}
+		seen := make(map[string]bool, len(membership.ClientIDs))
+		for _, clientID := range membership.ClientIDs {
+			if !known[clientID] || seen[clientID] {
+				return fmt.Errorf("inbound_memberships[%d] has unknown or duplicate client_id %q", i, clientID)
+			}
+			seen[clientID] = true
+			used[clientID] = true
+		}
+	}
+	for clientID := range known {
+		if !used[clientID] {
+			return fmt.Errorf("client_id %q has no inbound membership", clientID)
+		}
+	}
+	return nil
+}
+
+func decodeClientEligibilities(data json.RawMessage) ([]ClientEligibility, error) {
+	items, err := decodeArrayItems(data, "client_eligibilities")
+	if err != nil {
+		return nil, err
+	}
+	result := make([]ClientEligibility, 0, len(items))
+	for i, item := range items {
+		name := fmt.Sprintf("client_eligibilities[%d]", i)
+		fields, err := decodeObjectFields(item, name)
+		if err != nil {
+			return nil, err
+		}
+		if err := requireObjectFields(fields, name, "client_id", "eligible", "reason", "expires_at"); err != nil {
+			return nil, err
+		}
+		clientID, err := decodeRequiredString(fields["client_id"], name+".client_id")
+		if err != nil {
+			return nil, err
+		}
+		var eligible bool
+		if string(fields["eligible"]) == "null" {
+			return nil, fmt.Errorf("%s.eligible must be a boolean", name)
+		}
+		if err := json.Unmarshal(fields["eligible"], &eligible); err != nil {
+			return nil, fmt.Errorf("%s.eligible: %w", name, err)
+		}
+		var reason string
+		if string(fields["reason"]) == "null" {
+			return nil, fmt.Errorf("%s.reason must be a string", name)
+		}
+		if err := json.Unmarshal(fields["reason"], &reason); err != nil {
+			return nil, fmt.Errorf("%s.reason: %w", name, err)
+		}
+		var expiresAt *time.Time
+		if string(fields["expires_at"]) != "null" {
+			var raw string
+			if err := json.Unmarshal(fields["expires_at"], &raw); err != nil {
+				return nil, fmt.Errorf("%s.expires_at: %w", name, err)
+			}
+			parsed, err := time.Parse(time.RFC3339Nano, raw)
+			if err != nil {
+				return nil, fmt.Errorf("%s.expires_at: %w", name, err)
+			}
+			expiresAt = &parsed
+		}
+		result = append(result, ClientEligibility{
+			ClientID: clientID, Eligible: eligible, Reason: reason, ExpiresAt: expiresAt,
+		})
+	}
+	return result, nil
+}
+
+func decodeInboundMemberships(data json.RawMessage) ([]InboundMembership, error) {
+	items, err := decodeArrayItems(data, "inbound_memberships")
+	if err != nil {
+		return nil, err
+	}
+	result := make([]InboundMembership, 0, len(items))
+	for i, item := range items {
+		name := fmt.Sprintf("inbound_memberships[%d]", i)
+		fields, err := decodeObjectFields(item, name)
+		if err != nil {
+			return nil, err
+		}
+		if err := requireObjectFields(fields, name, "inbound_id", "protocol", "client_ids"); err != nil {
+			return nil, err
+		}
+		inboundID, err := decodeRequiredString(fields["inbound_id"], name+".inbound_id")
+		if err != nil {
+			return nil, err
+		}
+		protocol, err := decodeRequiredString(fields["protocol"], name+".protocol")
+		if err != nil {
+			return nil, err
+		}
+		members, err := decodeArrayItems(fields["client_ids"], name+".client_ids")
+		if err != nil {
+			return nil, err
+		}
+		clientIDs := make([]string, 0, len(members))
+		for j, member := range members {
+			clientID, err := decodeRequiredString(member, fmt.Sprintf("%s.client_ids[%d]", name, j))
+			if err != nil {
+				return nil, err
+			}
+			clientIDs = append(clientIDs, clientID)
+		}
+		result = append(result, InboundMembership{
+			InboundID: inboundID, Protocol: protocol, ClientIDs: clientIDs,
+		})
+	}
+	return result, nil
+}
+
 // Valid reports whether the mode is one of the PM10-owned values.
 func (m NodeUsageMode) Valid() bool {
 	switch m {
@@ -78,8 +266,8 @@ func (m NodeUsageMode) Valid() bool {
 	}
 }
 
-// MarshalJSON emits all four required fields, including empty arrays, and
-// rejects an invalid typed document before it can be put on the wire.
+// MarshalJSON emits exactly four or seven required fields, including empty
+// arrays, and rejects invalid typed documents.
 func (d TrafficPolicyDocument) MarshalJSON() ([]byte, error) {
 	if err := d.Validate(); err != nil {
 		return nil, err
@@ -98,6 +286,17 @@ func (d TrafficPolicyDocument) MarshalJSON() ([]byte, error) {
 		outbounds = []TaggedTrafficIdentity{}
 	}
 
+	if d.NodeQuotaBytes != nil {
+		return json.Marshal(struct {
+			NodeUsageMode       NodeUsageMode           `json:"node_usage_mode"`
+			ClientIdentities    []ClientTrafficIdentity `json:"client_identities"`
+			InboundIdentities   []TaggedTrafficIdentity `json:"inbound_identities"`
+			OutboundIdentities  []TaggedTrafficIdentity `json:"outbound_identities"`
+			NodeQuotaBytes      int64                   `json:"node_quota_bytes"`
+			ClientEligibilities []ClientEligibility     `json:"client_eligibilities"`
+			InboundMemberships  []InboundMembership     `json:"inbound_memberships"`
+		}{d.NodeUsageMode, clients, inbounds, outbounds, *d.NodeQuotaBytes, d.ClientEligibilities, d.InboundMemberships})
+	}
 	return json.Marshal(struct {
 		NodeUsageMode      NodeUsageMode           `json:"node_usage_mode"`
 		ClientIdentities   []ClientTrafficIdentity `json:"client_identities"`
@@ -111,9 +310,8 @@ func (d TrafficPolicyDocument) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// UnmarshalJSON strictly decodes the complete policy document. It rejects
-// missing or unknown fields, duplicate fields, null/non-array identity
-// collections, duplicate identity mappings, and trailing JSON values.
+// UnmarshalJSON strictly decodes exactly four or seven fields without
+// accepting partial matched policies or trailing JSON values.
 func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 	if d == nil {
 		return errors.New("traffic policy document must not be nil")
@@ -123,9 +321,12 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	if err := requireObjectFields(fields, "traffic policy document",
-		"node_usage_mode", "client_identities", "inbound_identities", "outbound_identities",
-	); err != nil {
+	full := len(fields) != 4
+	required := []string{"node_usage_mode", "client_identities", "inbound_identities", "outbound_identities"}
+	if full {
+		required = append(required, "node_quota_bytes", "client_eligibilities", "inbound_memberships")
+	}
+	if err := requireObjectFields(fields, "traffic policy document", required...); err != nil {
 		return err
 	}
 
@@ -151,6 +352,25 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 		ClientIdentities:   clients,
 		InboundIdentities:  inbounds,
 		OutboundIdentities: outbounds,
+	}
+	if full {
+		var quota *int64
+		if string(fields["node_quota_bytes"]) == "null" {
+			return errors.New("node_quota_bytes must be an integer")
+		}
+		if err := json.Unmarshal(fields["node_quota_bytes"], &quota); err != nil {
+			return fmt.Errorf("node_quota_bytes: %w", err)
+		}
+		if quota == nil {
+			return errors.New("node_quota_bytes must be an integer")
+		}
+		document.NodeQuotaBytes = quota
+		if document.ClientEligibilities, err = decodeClientEligibilities(fields["client_eligibilities"]); err != nil {
+			return err
+		}
+		if document.InboundMemberships, err = decodeInboundMemberships(fields["inbound_memberships"]); err != nil {
+			return err
+		}
 	}
 	if err := document.Validate(); err != nil {
 		return err
