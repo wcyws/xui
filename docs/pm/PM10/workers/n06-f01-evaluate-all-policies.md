@@ -71,4 +71,12 @@ Worker 标识 `WORKER-PM10-1520`、直接上级 `PM10-1520`，唯一入口 `/wor
 
 ## Worker 启动与实施证据
 
-待实际启动与交付后记录。
+2026-09-27，正式 `WORKER-PM10-1520` 原生 thread `01a0e2c0-e016-7f33-b4c8-360efa45ee4a`、非空 turn `01a0e2c1-1e33-79d1-beb8-5b045e56abaa` 已核 `gpt-6-sol/high`、danger-full-access/never、capi 自有 HOME/CODEX_HOME/auth、独立列表可见；assigned cwd 是干净 detached `8b7c34e2`。`087c8d1c` 是该 HEAD 祖先，STATUS blob 为 `b5d240238c60a353204c1b845d248959508c4ae8`。PM 通知后 fetch、实读唯一 PR #1523 的 README-only `b745e3cd08c13cfb82894a6c62e0729e60a36fb7` 并干净 fast-forward 至该 detached HEAD；README blob `9c6d1fdd6ad4e67f1464b2b5405d408959231fd4`，STATUS blob 未变，消息箱指令 `pm10-1520-readme-b745e3cd` 已 handled 回执。冻结 task/API/allowlist 未变。
+
+实施只新增上述三个 `evaluate_all_policies*.go` 文件。`EvaluateAllPolicies` 由现有完整策略与准确 node scope counter 顺序读取，失败零计划并 `%w` 保因；F02 成功后才按同次成员顺序调用 F03/F04。按原样稳定 ClientID 查最近 B 资格和 final CoreEmail，按 InboundID 查 final tag；Node/入站/成员决定及 protocol 一并输出。空成员仍有入站计划，B 拒绝成员仍有成员计划；没有 Core/DB 写入或执行动作。
+
+最短证明：production Controller `OpenControllerDB`/migrations 中保存 Client、Binding、Draft、Node A 和全局 B policy，经真实 ledger `IngestClientContributions`、`GetClientEligibility`、`CompileFrozen`、`BuildTrafficPolicy` 产生双入站/跨入站同 Client 的完整七字段；production Node `OpenStateDB`/migrations 同单例写入策略与准确 node counter，关闭重开后由 Meta 原样 nodeID 和真实 policy/counter reader 调用 F01。测试覆盖允许、A 恰达阈值父拒绝、最近 B 额度拒绝随时间推进不解禁、到期等号、空成员保入站、跨入站稳定 ID 与 final 身份/tag、原序及 protocol；每次成功评估前后 policy/counter 与同连接 `total_changes()` 不变。缺策略、旧四字段、缺 node counter、关闭 DB 与负 cycle 均零计划且保读错/F02 cause；另定向证明 F04 配对错误。未用执行器。
+
+定向命令 `/usr/local/go/bin/go test ./internal/node/quota -run '^TestEvaluateAllPolicies' -count=1 -v`：3 顶层 PASS、0 FAIL/SKIP；`/usr/local/go/bin/gofmt -l` 三个新 Go 文件无输出，提交前 `git diff --check`。未跑全仓测试或宣称 F05、Core/maps 实际配对、上层 Apply/Agent 或已执行。
+
+Worker 定向复核 Reference 固定 checkout 与源码：`XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.go`、`app/stats/command/command.go` 与 `command.proto` 显示用户操作按入站 tag + email，非 reset 读与 reset 含义不同；本片仅保 final 目标，拒绝触 Core/reset。`MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `inbound_disable.go`、`inbound_traffic.go`、`inbound_node.go` 分开用户/入站限制并使用跨面板用量；本片采用分层决定，拒绝独立入站额度、DB 写入/重启和 24 小时 freshness 解禁。`cedar2025/Xboard@4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `User.php`、`ServerService.php`、`UniProxyController.php` 由中心筛选候选，且到期等号口径不一致；本片保完整本地成员和最近资格，拒绝直接过滤 B 拒绝、中心在线前提与其商业/HTTP 模型，按已交 F04 的 `now >= ExpiresAt`。未复制外部代码。
