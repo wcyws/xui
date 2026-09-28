@@ -244,30 +244,6 @@ func TestInstallMatchedBundleWithRunningRecordProductionBundleAndCore(t *testing
 		t.Fatalf("same DB running state = %#v, %v", got, err)
 	}
 
-	if _, err := db.Exec(`CREATE TRIGGER reject_running_config_update
-BEFORE UPDATE ON running_config
-BEGIN
-    SELECT RAISE(ABORT, 'running config write failure');
-END`); err != nil {
-		t.Fatal(err)
-	}
-	failedRecord, err := InstallMatchedBundleWithRunningRecord(ctx, input)
-	var domainErr *derrors.DomainError
-	if err == nil || failedRecord.FailurePhase != "record" || failedRecord.Recorded != nil ||
-		!errors.As(err, &domainErr) || domainErr.Err == nil ||
-		!strings.Contains(domainErr.Err.Error(), "running config write failure") ||
-		!failedRecord.SourceRetention.SourceRetained ||
-		!failedRecord.SourceRetention.PolicyCommit.Policy.Applied ||
-		!failedRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
-		failedRecord.SourceRetention.PolicyCommit.Enforcement.CoreBootID == "" ||
-		len(failedRecord.SourceRetention.PolicyCommit.Enforcement.Recorded) != 7 ||
-		failedRecord.SourceRetention.PolicyCommit.Matched.Install.RebuiltStatus.PID <= 0 {
-		t.Fatalf("real SQLite running write failure = %#v, %v", failedRecord, err)
-	}
-	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, wantRunning) {
-		t.Fatalf("record failure changed prior running row: %#v, %v", got, err)
-	}
-	assertPreviousAndCounter()
 	if err := db.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -289,5 +265,51 @@ END`); err != nil {
 	}
 	if got, err := counters.NewCounterRepo(reopened).Get(scope); err != nil || !reflect.DeepEqual(got, beforeCounter) {
 		t.Fatalf("reopened counter changed: %#v, %v", got, err)
+	}
+
+	const nextRevisionID = "next-revision"
+	nextBuilt := matchedInstallTestBundle(t, ctx, root, nodeID, nextRevisionID, complete, now)
+	nextReceived := matchedInstallTestWire(t, root, "next-received.json", nextBuilt)
+	nextWire, err := os.ReadFile(nextReceived)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nextInput := input
+	nextInput.Running = reopenedRunning
+	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.Target = NewBundleTargetValidator(core.NewMetaRepository(reopened))
+	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.Counter = counters.NewCounterRepo(reopened)
+	nextInput.SourceRetention.PolicyCommit.Enforcement.Reports = enforcement.NewEnforcementRepo(reopened)
+	nextInput.SourceRetention.PolicyCommit.PolicyStore = statepolicy.NewRepository(reopened)
+	if _, err := reopened.Exec(`CREATE TRIGGER reject_running_config_update
+BEFORE UPDATE ON running_config
+BEGIN
+    SELECT RAISE(ABORT, 'running config write failure');
+END`); err != nil {
+		t.Fatal(err)
+	}
+	failedRecord, err := InstallMatchedBundleWithRunningRecord(ctx, nextInput)
+	var domainErr *derrors.DomainError
+	if err == nil || failedRecord.FailurePhase != "record" || failedRecord.Recorded != nil ||
+		!errors.As(err, &domainErr) || domainErr.Err == nil ||
+		!strings.Contains(domainErr.Err.Error(), "running config write failure") ||
+		!failedRecord.SourceRetention.SourceRetained ||
+		!failedRecord.SourceRetention.PolicyCommit.Policy.Applied ||
+		!failedRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
+		failedRecord.SourceRetention.PolicyCommit.Enforcement.RevisionID != nextRevisionID ||
+		failedRecord.SourceRetention.PolicyCommit.Enforcement.CoreBootID == "" ||
+		len(failedRecord.SourceRetention.PolicyCommit.Enforcement.Recorded) != 7 ||
+		failedRecord.SourceRetention.PolicyCommit.Matched.Manifest.RevisionID != nextRevisionID ||
+		failedRecord.SourceRetention.PolicyCommit.Matched.Install.RebuiltStatus.PID <= 0 {
+		t.Fatalf("different-revision SQLite running write failure = %#v, %v", failedRecord, err)
+	}
+	if retainedNext, err := os.ReadFile(currentBundlePath(dbPath, nextRevisionID)); err != nil || !bytes.Equal(retainedNext, nextWire) {
+		t.Fatalf("second revision source not retained before record failure: %v", err)
+	}
+	if got, err := reopenedRunning.Get(); err != nil || !reflect.DeepEqual(got, wantRunning) {
+		t.Fatalf("record failure advanced prior running row: %#v, %v", got, err)
+	}
+	if got, err := counters.NewCounterRepo(reopened).Get(scope); err != nil || !reflect.DeepEqual(got, beforeCounter) {
+		t.Fatalf("record failure changed counter: %#v, %v", got, err)
 	}
 }
