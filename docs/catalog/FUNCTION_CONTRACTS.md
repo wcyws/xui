@@ -7147,13 +7147,13 @@
 | Output | error |
 | Caller / actor | N07-F08;N08-F07 |
 | Calls | — |
-| State / side effect | 原子Upsert；applied仅succeeded且requested=running；失败不得推进既有运行标识或metadata；unknown/unavailable无running；#1665 N08-F07成功子片已有同次真实成功链后的生产Upsert caller；repo自身仍不探测/确认运行，完整失败恢复writer后继。 |
+| State / side effect | 原子Upsert；applied仅succeeded且requested=running；失败不得推进既有运行标识或metadata；unknown/unavailable无running；#1665 N08-F07成功子片已有同次真实成功链后的生产Upsert caller；#1686又有现有FailureOutcome真实恢复/F05后的restored/failed Upsert caller；repo自身仍不探测/确认运行，其他失败记录/完整服务后继。 |
 | Result / debug | 只保存唯一运行配置状态，不把检查/安装成功写为已应用。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
 
-applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restored 不得推进已有已确认标识或替换其 Core/路径；unknown/unavailable 不携带 running，不得写 succeeded。事务校验或写入失败不修改记录。v1-v5 内容/身份保留，v6 通过现有 runner 迁移唯一 active 为未核实来源并删除旧表；缺 active 不种单例。#1665 N08-F07 成功子片已在同次真实成功链后调用 Upsert；完整失败/恢复记录及 N07-F08 仍后继，repository 自身不证明运行成功。
+applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restored 不得推进已有已确认标识或替换其 Core/路径；unknown/unavailable 不携带 running，不得写 succeeded。事务校验或写入失败不修改记录。v1-v5 内容/身份保留，v6 通过现有 runner 迁移唯一 active 为未核实来源并删除旧表；缺 active 不种单例。#1665 N08-F07 成功子片已在同次真实成功链后调用 Upsert；#1686 已交真实恢复后的 restored/failed 记录；其他失败记录及 N07-F08 仍后继，repository 自身不证明运行成功。
 
 
 ## N03-F10 — `CounterRepo.Get(scope)`
@@ -7777,7 +7777,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | (ApplyReport,error)；字段NodeID,RevisionID,Core,APIAddress,CoreBootID,CoreRebuilt,ConfigReplaced,Actions,Recorded,Complete。失败保成功Core动作/真实已提交F16行/原cause；Complete仅证明本次F05对已配对运行代完成限制，不表示完整Apply/Agent ready。 |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N08-F06;N09-F06;N12-F05;N07-F04 |
 | Calls | N03-F16;N03-F17;N04-F04;N04-F10;N06-F06;N06-F07;N06-F08;N06-F10;N07-F04 |
-| State / side effect | 先配对原始/有效P0 tag、协议、允许身份和完整client对象；预过滤启动及纯VLESS A恢复重启前读取实际有效文件并与当前候选逐字节相同，重建后读真实用户与前后boot再写F16。混合F08候选已过滤双协议，不事后补删；仅按用户批准清理旧重复VLESS循环。真实动作/已提交行/错误cause与日常F06/F07、F10保持。F05直接消费N07-F04名下GetInboundUserEmails，不直接调PrepareEffectiveConfig或完整Apply；#1644已有N08-F06生产内部caller仅在同次Bundle安装成功后传入原始/有效JSON、Plan、manifest revision/CoreType、实际Core/RebuiltStatus、显式API和生产EnforcementRepo；有效文件/真实用户/boot检查与F16写入仍由本F05执行。#1651上层内部caller已在本F05成功后提交匹配策略；本F05 Complete仍非完整Apply ready，#1658来源保留已由上层成功链接通，#1665上层成功运行记录已接，#1672 N07-F04恢复primitive又在旧确认源按当前策略重建后调用本F05；#1679已将该恢复primitive接入N08-F06同次内部失败选择；完整三态/失败记录与Agent/F12仍缺。 |
+| State / side effect | 先配对原始/有效P0 tag、协议、允许身份和完整client对象；预过滤启动及纯VLESS A恢复重启前读取实际有效文件并与当前候选逐字节相同，重建后读真实用户与前后boot再写F16。混合F08候选已过滤双协议，不事后补删；仅按用户批准清理旧重复VLESS循环。真实动作/已提交行/错误cause与日常F06/F07、F10保持。F05直接消费N07-F04名下GetInboundUserEmails，不直接调PrepareEffectiveConfig或完整Apply；#1644已有N08-F06生产内部caller仅在同次Bundle安装成功后传入原始/有效JSON、Plan、manifest revision/CoreType、实际Core/RebuiltStatus、显式API和生产EnforcementRepo；有效文件/真实用户/boot检查与F16写入仍由本F05执行。#1651上层内部caller已在本F05成功后提交匹配策略；本F05 Complete仍非完整Apply ready，#1658来源保留已由上层成功链接通，#1665上层成功运行记录已接，#1672 N07-F04恢复primitive又在旧确认源按当前策略重建后调用本F05；#1679已将该恢复primitive接入N08-F06同次内部失败选择；#1686在该恢复/F05无错后已接restored/failed必要记录；完整三态/其他失败记录与Agent/F12仍缺。 |
 | Result / debug | quota: ApplyEnforcementPlan分阶段包装原始/有效输入失配、文件/当前用户/boot及provider/SQLite错误，保cause和部分报告；Complete仅表示本片已配对运行代，不表示完整Apply ready。 |
 | Minimal verification | #1624 fixed9c8c9d3e→finald70e908b仅README/task，final/merge tree5e8a70b3一致；PM独立官方Xray26.7.28/5ca6f4b、生产Node DB/F01与真实provider，2组合+5定向PASS/0FAIL-SKIP。覆盖预过滤、混合重建、A恢复当前文件、日常动作及真实部分错误；受控systemctl非生产Agent/systemd。 |
 
@@ -7940,7 +7940,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | 完整RuntimeApplyResult仍后继。既有EffectiveInstallResult/纯准备/运行读取返回保持。恢复返回(ConfirmedConfigRecoveryResult{RevisionID,CoreType,CoreVersion,Core,Plan,Install,Enforcement,FailurePhase,Restored},error)；仅真实安装及F05无错才Restored=true。错误保阶段、原cause及已发生结果；不写外层running或返回完整Apply ready。 |
 | Caller / actor | N08-F06;N06-F05 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05;N07-F03;N08-F06;N06-F05 |
-| State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。完整三态/失败writer与Agent仍后继。 |
+| State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。#1686现有N08-F06入口又在真实恢复成功后保存restored/failed，原应用错及必要记录写错仍保留；完整三态/其他失败记录与Agent仍后继。 |
 | Result / debug | 恢复以input/source/evaluate/install/enforcement保真实%w cause；source/evaluate前错零配置动作，install/F05错保已置入/启动/部分限制报告且Restored=false。成功只证明本次真实恢复/当前限制完成。既有Install的prepare/write/check/stop/install/start阶段和读取错误保持，无新事件码。 |
 | Minimal verification | #1672/#1677 PM固定产品97a1c321→证据b1142cd9；Worker d3b4a6cd与PM证据b1142cd9三产品/任务blob及treeb1a62835相同，b1142cd9→final67438fa6仅README；final/merge a8a509cc的tree均a7e7d130。PM独立官方Xray26.7.28/生产持久revision与Bundle/Node DB/当前七字段策略/准确CycleUsage=8/F01，1PASS/0FAIL-SKIP。官方exit23候选拒绝后受控Stop→真实恢复旧源/新boot/7条F05，旧Bundle允许而当前策略拒绝用户不被放行；真实SQLite后续F05错保4条已提交报告/新boot/cause且Restored=false。counter/raw/policy/running保持，受控Start非生产systemd/Agent。 |
 
@@ -8068,17 +8068,20 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 拥有单配置Apply完整主流程（尚未完成）；#1665同次成功记录和#1672恢复primitive已由#1679 InstallMatchedBundleWithFailureOutcome在一个内部入口真实消费。检查成功后应用出错才恢复一次，返回真实applied/restored或缺观察时unknown；完整三态/失败writer与Agent仍后继。 |
+| Responsibility | 拥有单配置Apply完整主流程（尚未完成）；#1679内部失败选择已消费成功记录与恢复primitive，#1686又在真实恢复/当前限制完成后保存restored/failed单例。完整unchanged/unavailable观察、其他失败记录/公开结果及Agent仍后继。 |
 | Input | 完整Apply仍取本次Bundle路径。新增InstallMatchedBundleWithFailureOutcome(ctx,MatchedBundleFailureOutcomeInput{RunningRecord MatchedBundleRunningRecordInput,CurrentPolicy quota.FullTrafficPolicyReader})；既有RunningRecord保SourceRetention/Running，SourceRetention保PolicyCommit/StateDBPath，PolicyCommit保Enforcement/PolicyStore，Enforcement保Install/EnforcementRuntime/Reports/APIAddress，Install保ReceivedPath/Target/Counter/Runtime/Core/Now。Running/CurrentPolicy/PolicyStore/Reports/Counter与StateDBPath来自同一已迁移Node DB；caller持独占窗口、同次不可变Bundle及实际Core/API/时间配对。CurrentPolicy读当前持久完整策略，不能用旧Bundle policy代替。 |
-| Output | 内部返回(MatchedBundleFailureOutcomeResult{RunningRecord,Recovery *ConfirmedConfigRecoveryResult,RuntimeState bundle.RuntimeState,RunningRevisionID},error)。保完整成功链/恢复部分事实；成功用真实Recorded给applied/本次ID，Recovery=nil。原应用错且真实恢复无错才restored/旧ID，仍返回原应用错；检查前拒绝或恢复错为unknown/空ID，后者errors.Join保两cause。完整NodeApplyResult、unchanged/unavailable真实观察与失败持久记录后继。 |
+| Output | 内部返回(MatchedBundleFailureOutcomeResult{RunningRecord,Recovery *ConfirmedConfigRecoveryResult,FailureRecorded *RunningConfigState,RuntimeState bundle.RuntimeState,RunningRevisionID},error)。成功沿真实Recorded给applied/本次ID；原应用错且恢复无错为restored/旧ID，并在失败记录Upsert成功后才给FailureRecorded。写错仍保restored/旧ID/Recovery和原应用、restored-record两cause，FailureRecorded=nil。检查前或恢复错仍unknown/空ID且零失败写入，恢复错保两cause。完整NodeApplyResult、unchanged/unavailable观察与其他失败记录后继。 |
 | Caller / actor | N02-F09;N07-F04 |
 | Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08;N03-F07 |
-| State / side effect | #1679新入口调用InstallMatchedBundleWithRunningRecord一次；其同次Install/F05/匹配策略/原wire/Running.Upsert成功后直接沿Recorded返回，不重复成功gate或观察。原错时保原阶段/事实/cause，仅同次Matched.Install.Check.TestResult.Started且ExitCode=0后调用RestoreConfirmedConfig一次；旧running仍选旧源，恢复输入沿同次依赖，NodeID取已校验manifest，PolicyReader取当前持久完整策略。恢复Install/F05无错才restored，仍保原应用错；恢复错保两因/部分事实，缺真实观察不猜unchanged/unavailable。前链正常提交的新策略保留，恢复不额外写/回退策略，counter/raw保持，无新DB/事务/锁/cache/retry。实际新调用为本Function内部FailureOutcome→RunningRecord及N08-F06→N07-F04 Restore；既有反向N07-F04→N08-F06仅ReadCurrentBundle helper，不互递归完整Apply。N08-F06→N08-F07→N03-F08仍映射既有成功记录职责，未新增独立RecordDeployment或失败writer；本入口尚无Agent/IPC/完整Apply caller。 |
-| Result / debug | 完整保留RunningRecord.FailurePhase和嵌套安装/F05/策略/来源/record事实。检查前错原cause、Recovery=nil；需恢复时保Recovery.FailurePhase/已发生事实，恢复成功仍返回原应用错，恢复错errors.Join保原应用/恢复两cause。unknown仅表示本内部片缺足够观察，不表示完整Apply失败分类已完成；错误不输出认证/完整配置/策略payload。 |
-| Minimal verification | #1679/#1684 PM产品12759bc7→证据874f426c→finalea743c39；Worker最终3e87d46b与PM证据三产品/任务blob及tree80486b2d相同，874→final仅README；final/merge f01bc26f的tree均54cd33d9。PM固定独立官方Xray26.7.28/生产旧新不同持久revision和JSON/Bundle/迁移Node DB/当前完整policy/CycleUsage=8/F01/F05，经新入口1PASS、0FAIL-SKIP。旧版成功记录；官方exit23零Stop/恢复且unknown；新版前段成功后真实SQLite running UPDATE错，旧行选旧原始认证源，按已提交新策略真实恢复/新boot/7条F05，仍保原record错且restored旧ID。当前拒绝旧用户不放行，原wire、旧running、新policy、counter/raw重开保持；受控Start非生产systemd/Agent。 |
+| State / side effect | #1679新入口调用InstallMatchedBundleWithRunningRecord一次；其同次Install/F05/匹配策略/原wire/Running.Upsert成功后直接沿Recorded返回，不重复成功gate或观察。原错时保原阶段/事实/cause，仅同次Matched.Install.Check.TestResult.Started且ExitCode=0后调用RestoreConfirmedConfig一次；旧running仍选旧源，恢复输入沿同次依赖，NodeID取已校验manifest，PolicyReader取当前持久完整策略。恢复Install/F05无错才restored，仍保原应用错；恢复错保两因/部分事实，缺真实观察不猜unchanged/unavailable。前链正常提交的新策略保留，恢复不额外写/回退策略，counter/raw保持，无新DB/事务/锁/cache/retry。实际新调用为本Function内部FailureOutcome→RunningRecord及N08-F06→N07-F04 Restore；既有反向N07-F04→N08-F06仅ReadCurrentBundle helper，不互递归完整Apply。N08-F06→N08-F07→N03-F08现同时映射同次成功记录和#1686恢复成功后的必要失败记录职责；未新增独立RecordDeployment函数/Function边。#1686仅在Restore/Install/F05无错后，以本次manifest请求ID和恢复旧ID/Core元数据一次Running.Upsert保存restored/failed；成功才FailureRecorded非nil，仍保原应用错。失败写错保已发生restored/旧ID/Recovery与原应用和phase=restored-record两cause，FailureRecorded=nil。检查前/恢复错零失败写入，不先覆盖旧来源；本入口尚无Agent/IPC/完整Apply caller。 |
+| Result / debug | 保留RunningRecord.FailurePhase与嵌套安装/F05/策略/来源/record事实。检查前错保原cause、Recovery=nil；恢复错errors.Join保原应用/恢复两cause及unknown。真实恢复成功后即restored/旧ID，失败记录Upsert错另以phase=restored-record包装并与原应用错errors.Join，FailureRecorded=nil，不抹掉恢复事实或伪称持久。unknown不等于完成失败分类；错误不输出认证/完整配置/策略payload。 |
+| Minimal verification | #1686/#1691 Worker产品/任务74944e0f与PM固定ca38d259三blob及treecb140658相同；ca38→final983a1068仅README，final/merge4de52f1b各自tree453295d6。PM固定独立官方Xray26.7.28/生产旧新不同revision/JSON/Bundle/迁移Node DB/当前完整policy/准确CycleUsage=8/F01/F05，1PASS、0FAIL-SKIP。真实来源冲突在新Install/F05/policy成功后触发，旧源按新限制恢复新boot/实际用户/有效文件/7条F05，保存requested=新/running=旧/restored/failed。第二次真实SQLite applied/restored UPDATE错保两cause/恢复事实、FailureRecorded=nil和原失败单例；单例/策略/counter/raw/报告重开保持，旧源在关库前按失败行可读。受控Start非生产systemd/Agent。 |
 
 
 来源子片完整API、文件生命周期与验收见 [PM08 #1594](../pm/PM08/workers/n08-f06-current-bundle-source.md)；同次匹配策略到有效安装组合见 [PM08 #1637](../pm/PM08/workers/n08-f06-matched-bundle-install-1637.md)，安装结果到F05生产消费见 [PM08 #1644](../pm/PM08/workers/n08-f06-bundle-enforcement-1644.md)，同次匹配策略提交见 [PM08 #1651](../pm/PM08/workers/n08-f06-policy-commit-1651.md)与[固定验收](https://github.com/wcyws/xui/pull/1656#issuecomment-5875762297)；同次原始来源保留见[PM08 #1658](../pm/PM08/workers/n08-f06-source-retention-1658.md)及[固定验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)。同次成功运行记录见[PM08 #1665](../pm/PM08/workers/n08-f07-running-record-1665.md)与[固定验收](https://github.com/wcyws/xui/pull/1670#issuecomment-5876574268)。原完整ApplyBundle输入输出仍为后继目标；[#1679内部失败选择](../pm/PM08/workers/n08-f06-failure-outcome-1679.md)已在同次成功链错误后真实调用恢复primitive，完整三态及失败持久writer仍后继。
+
+真实恢复后的失败记录接口与证据见 [PM08 #1686](../pm/PM08/workers/n08-f06-restored-failure-record-1686.md)；既有成功记录见 [PM08 #1665](../pm/PM08/workers/n08-f07-running-record-1665.md)。其他失败分类/记录与完整公开Apply仍后继。
+
 
 ## N08-F07 — `RecordDeployment(result)`
 
@@ -8086,14 +8089,17 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 8 |
-| Responsibility | 保存真实应用/恢复结果的完整服务仍待后继；#1665已交同次成功链后的运行记录子片及必要N08-F06薄接线，成功才持久applied，失败/恢复记录不冒称已交。 |
-| Input | 完整RecordDeployment仍取本次/实际标识及应用/恢复结果。成功子片在InstallMatchedBundleWithRunningRecord内部消费同次SourceRetention无错返回的manifest、实际Install.Core及caller-owned同库RunningConfigRepo，不接受手造成功结果绕过生产前链。 |
-| Output | 完整DeploymentRecord后继。成功子片由MatchedBundleRunningRecordResult.Recorded返回实际已持久*RunningConfigState；Upsert成功前为nil，失败保前段结果与record阶段/cause，不生成完整NodeApplyResult。 |
+| Responsibility | 完整RecordDeployment服务仍后继；#1665成功链后保存applied已交，#1686在现有FailureOutcome真实恢复/当前F05成功后保存restored/failed必要子片已交。其他失败记录与公开结果不冒称完成。 |
+| Input | 完整RecordDeployment仍取本次/实际标识及应用/恢复结果。成功子片在InstallMatchedBundleWithRunningRecord内部消费同次SourceRetention无错返回的manifest、实际Install.Core及caller-owned同库RunningConfigRepo，不接受手造成功结果绕过生产前链。 #1686失败子片只从现有FailureOutcome同次已校验manifest与真实Restore结果构造本次请求ID、旧运行ID/Core元数据，不接受手造恢复成功输入绕过实际Install/F05。 |
+| Output | 完整DeploymentRecord后继。成功子片以MatchedBundleRunningRecordResult.Recorded返回已持久*RunningConfigState；恢复失败记录子片以MatchedBundleFailureOutcomeResult.FailureRecorded返回已持久restored/failed状态，写成功前均为nil。失败记录写错不抹去已发生的restored/旧ID/Recovery，保原应用与restored-record两cause；不生成完整NodeApplyResult。 |
 | Caller / actor | N08-F06 |
 | Calls | N03-F08 |
-| State / side effect | #1665同次Install→F05→策略→原wire无错后，取manifest revision/CoreType/CoreVersion和实际安装binary/config构造Requested=Running、空Source、applied/succeeded；一次调用现有N03-F08 Upsert，repo自行校验及事务保存，成功后才返回Recorded。nil repo在前链前拒绝，前错零写，记录错保前事实和旧持久行；Core可能已变化，不伪造恢复。既有N08-F06→N08-F07→N03-F08规划边保持；成功记录在同一新入口内完成，实际调用现有Running.Upsert，未新增独立RecordDeployment函数或调用边。#1672已有原始来源production读取caller与恢复primitive，但本Function完整失败/恢复记录及最终Apply结果仍后继。 |
-| Result / debug | input/原前段/record保真实阶段与%w cause，Recorded=nil不冒称持久成功；失败不得推进applied，旧行保持不能等同Core仍运行旧配置或已恢复。完整失败恢复后继。 |
-| Minimal verification | #1665/#1670 PM固定7856175a与Worker8551fc87入口/测试/任务blob相同，fixed→finalc08bf3d3仅README；final/merge e0fcf5b5的tree均104562a9。PM独立官方Xray26.7.28/生产持久revision/Bundle/Node DB/准确CycleUsage/F01经新入口1PASS/0FAIL-SKIP；同次运行/boot/7条F05、策略/原wire及running，重开Get/ReadCurrentBundle选回完整auth/email/level。官方exit23前拒绝不推进；不同持久revision前段成功后真实SQLite Upsert拒绝保旧running/counter与cause。受控Start非生产systemd/Agent，无XRAY_BINARY预期SKIP不计Core通过。 |
+| State / side effect | #1665同次Install→F05→策略→原wire无错后，取manifest revision/CoreType/CoreVersion和实际安装binary/config构造Requested=Running、空Source、applied/succeeded；一次调用现有N03-F08 Upsert，repo自行校验及事务保存，成功后才返回Recorded。nil repo在前链前拒绝，前错零写，记录错保前事实和旧持久行；Core可能已变化，不伪造恢复。既有N08-F06→N08-F07→N03-F08规划边保持；成功记录在同一新入口内完成，实际调用现有Running.Upsert，未新增独立RecordDeployment函数或调用边。#1686在现有N08-F06 FailureOutcome内，真实Restore/Install/F05无错后取manifest本次ID及恢复旧ID/Core元数据，一次调用同库Running.Upsert保存restored/failed，成功才FailureRecorded非nil，仍保原应用错。检查前/恢复错零失败写入，恢复选源前不覆盖旧行；写错保原应用/phase=restored-record两cause及已发生恢复事实，指针nil。既有职责边覆盖此直接Upsert调用，不新增独立writer或Function边；其他失败记录、完整服务和最终Apply结果仍后继。 |
+| Result / debug | 成功子片保input/原前段/record阶段与%w cause，Recorded=nil不冒称持久成功。#1686恢复成功后失败记录写错以phase=restored-record包装，与原应用错errors.Join保两cause、restored/旧ID及Recovery，FailureRecorded=nil。旧行保持不能单独证明Core运行；其他失败分类/记录仍后继。 |
+| Minimal verification | #1686/#1691 Worker产品/任务74944e0f与PM固定ca38d259三blob及treecb140658相同；ca38→final983a1068仅README，final/merge4de52f1b各自tree453295d6。PM固定独立官方Xray26.7.28/生产旧新不同revision/JSON/Bundle/迁移Node DB/当前完整policy/准确CycleUsage=8/F01/F05，1PASS、0FAIL-SKIP。真实来源冲突在新Install/F05/policy成功后触发，旧源按新限制恢复新boot/实际用户/有效文件/7条F05，保存requested=新/running=旧/restored/failed。第二次真实SQLite applied/restored UPDATE错保两cause/恢复事实、FailureRecorded=nil和原失败单例；单例/策略/counter/raw/报告重开保持，旧源在关库前按失败行可读。受控Start非生产systemd/Agent。 |
+
+
+真实恢复后的失败记录接口与证据见 [PM08 #1686](../pm/PM08/workers/n08-f06-restored-failure-record-1686.md)；既有成功记录见 [PM08 #1665](../pm/PM08/workers/n08-f07-running-record-1665.md)。其他失败分类/记录与完整公开Apply仍后继。
 
 
 ## N08-F08 — `CleanupInbox()`

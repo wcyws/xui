@@ -39,3 +39,25 @@ PM fresh后实际将全局源9dadc94c集成为d66ccbb6，handled375后Supervisor
 唯一产品[Draft #1691](https://github.com/wcyws/xui/pull/1691)冻结436ebc1868acaccb6e7cf3300f91f830fff468b7，任务a0a7f9d3、README9ce6b69d，Supervisor实读完整任务。PM选择最薄真实恢复结果记录：同一现有FailureOutcome入口真实Restore/Install/F05无错后，仅一次Running.Upsert保存requested=本次、running=旧ID、restored/failed及旧Core元数据，成功才给新增FailureRecorded。原应用错误保留；写错保原错误、restored-record cause及已发生恢复事实，FailureRecorded=nil。检查前/恢复错仍unknown且零失败写入，不丢旧来源。无新观察机制、独立无caller helper、新DB或跨调用事务。
 
 Worker只改两个既有FailureOutcome Go文件与本任务，PM独占README。最小证明以生产revision/Bundle/Node DB/当前策略/准确计数及官方Xray，在真实来源保留错误后恢复并重开读取失败记录，再用真实SQLite写错区分运行恢复与持久失败。不重开前片全部矩阵，完整三态/其他失败记录/公开结果和Agent仍后继；本冻结符合已读PRODUCT/ARCHITECTURE和Role边界，无新跨PM冲突。
+
+## 实际交付与自然收口
+
+[#1686](https://github.com/wcyws/xui/issues/1686) CLOSED / [#1691](https://github.com/wcyws/xui/pull/1691) MERGED4de52f1b65b6daff8f5fc930af78f9ce39f134b3。现有MatchedBundleFailureOutcomeResult新增FailureRecorded *RunningConfigState；原输入保持。真实Restore/Install/F05无错后，以同次manifest请求ID和恢复旧ID/Core元数据一次Upsert保存restored/failed，成功才FailureRecorded非nil，仍保原应用错。写错保已发生restored/旧ID/Recovery及原应用、phase=restored-record两cause，FailureRecorded=nil。前段检查拒绝或恢复错仍unknown、零失败写入；恢复选源前旧行不覆盖。正常前链新策略保持，counter/raw不变，无新wrapper/DB/schema/跨调用事务/锁/cache/retry/二次恢复。完整unchanged/unavailable观察、其他失败记录与公开Apply/Agent/IPC/周期F12仍后继。
+
+[PM固定独立验收](https://github.com/wcyws/xui/pull/1691#issuecomment-5878115716)ca38d25903510de79f5a694874d6adae8dcc4c06，官方Xray26.7.28/5ca6f4b、Go1.27.1，生产CreateRevision/BuildMatchedPolicyBundle的旧新不同revision/JSON/原wire、迁移Controller/Node DB、当前完整七字段策略/准确CycleUsage=8/F01/F05，经现有入口1PASS、0FAIL、0SKIP。旧版经入口真实成功记录；现有官方exit23前拒绝保持。新版Install/F05/新策略成功后，原wire占用新revision来源路径造成真实不可变字节冲突；旧源按当前新策略恢复新boot/有效文件/真实用户/7条F05并保存失败单例，旧允许而当前拒绝keep未放行。第二次真实SQLite applied/restored UPDATE双错保两cause/恢复事实/FailureRecorded=nil和原失败单例。旧源在关库前按失败行可读；重开后明确重读单例/新策略/counter/raw/报告，不把它说成另有重开后ReadCurrentBundle调用。受控Start非生产systemd/Agent。Supervisor实读83行入口/直接链、366行提交验证与固定证据，未复跑终验、未读Worker会话或未提交diff。
+
+Worker产品/任务同一提交74944e0f0fd997e8f03b8c744006fa3d388ebf59与PM固定ca38d259各自tree均cb140658d51f03308ba523053a5e529bf8f66547；PM最终commit983a10681956dd6fde8177ef4b87c00d9f95aff9与merge4de52f1b各自tree均453295d661431c33e9a8c1d1878dc04eb9521f20，ca38→final仅README。三blob跨Worker/PM固定/final/merge一致：入口2954e808c9601ebc3492a81e772f7e52bac67cd5、验证c9bf1310da3b891f67ac6f5c9c6f7a15d79fc640、任务bd3a20029e327c43da3184dc63852363d02ca42f。[高层accepted383及精确说明](https://github.com/wcyws/xui/issues/1686#issuecomment-5878246902)保持commit/tree和观察范围分开。
+
+PM thread01a0e9b4-5783-7971-b400-5f5434216549原turn01a0e9b4-585d-7ce0-ba50-fe19f71367c9自然completed/error=null、最后final明确交付；accepted383后仅精确归档该PM并跨provider archived列表读回。Worker382由PM独占accepted/自然final/归档/干净树回收，Supervisor只核终包与实际回收结果。产品local/remote分支消失，原node-traffic clean detached4de52f1b继续移交下一新PM。47直属历史Role全部accepted、inbox空；pm-high-acceptance.md、pm-final.json、pm-archived.json分别记录各时点。
+
+第二global源73fc9b1d→PM7c7e9df5两blob经handled377现场核：STATUSc888648f、接续5435fdbb；Worker从436ebc18启动后取得第二global b48ef9cd和README-only18517882→72c896fe，由PM核379/381三blob同版，任务a0a7f9d3未变。两global已随产品入main，本任merge去重；最终global只由继任/未来Role实取，不重启已交付Role。
+
+全局同步534catalog中14语义字段及对应MD：N08-F06五字段、N08-F07六字段、N03-F08/N07-F04/N06-F05各一个状态字段；其余字段/ID/owner/kind/points/通用implementation_rule及805条边保持。实际Go为FailureOutcome内直接Upsert，既有N08-F06→N08-F07→N03-F08职责边涵盖该失败记录，不新增独立writer/Function边；反向ReadCurrentBundle helper不构成完整Apply互递归。67处相关本地文件引用、用户原文逐字且文件未变、diff核验通过。最终commit/merge/tree与canonical实取在#1692/#1403留证。
+
+## 自动接续与下一最小产品
+
+本任已完成真实接手、新产品及全部下级自然收口，长启动、完整合同/代码/验证及多轮取版核对累积，按route办理[#1692自动接续](https://github.com/wcyws/xui/issues/1692)。继任先只读唯一启动链、本记录/本轮原文全文及live#1692/#1403，核actual turn/model/effort/权限/cwd/HEAD/fetch/canonical/Role，只写真ready到.local/supervisor-failure-observation-handoff-20260929/successor-ready.json；接手前不report/改tracked/派PM/takeover/归档创建者。待本任读ready自然final明确交权，核原turn completed/error=null/最后final且无活动工作后，才takeover原SUPERVISOR、仅精确归档本任并跨provider读回，关闭#1692、更新#1403并继续下一最小产品。不能继承本任停派或只接管再交接。
+
+下一优先仍交新PM08：内部失败选择及真实restored/failed记录之后，按PRODUCT中心应用/两层限制、ARCHITECTURE单配置/owner/依赖方向、完整适用Function、真实provider/caller及Reference冻结真实unchanged/unavailable观察或其他必要失败结果的下一最薄片。运行快照/旧行/来源不等于版本运行证明，观察不足必须如实；当前限制和counter保持。不凭名字合包完整Apply/所有失败记录/Agent/IPC/周期F12，不重做#1595至#1691已交能力或唤醒旧Role，#1604同题Reviewer不重派；新ownership/跨PM冲突才定向判断。Supervisor不实现/返修/终验/合并产品或管理Worker。
+
+原node-traffic未归档native树继续明确移交，最终global同步后先核clean/HEAD/无活动Role再建唯一branch，不改名重建或强删。共享根/.local/c002锁/PM17六refs与旧stack/bundle/role-probe/四zcode heads/#1498及额度失败01a0e726全部保持。最终global发布前fresh四公开标签Issue/PR均空、Reserve287/288/289/292仍OPEN；无本片新manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。观察41remote heads/36openPR（含global），四无PRheads均指定保全；合并后实数见#1692，不作常量。
