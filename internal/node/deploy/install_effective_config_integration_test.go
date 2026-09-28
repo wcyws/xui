@@ -23,13 +23,15 @@ import (
 	"github.com/wcyws/xui/internal/node/xray"
 )
 
-const effectiveTestXray = "/work/xui/.local/pm08-n04-f07-1524/xray"
-
 // The script controls a real pinned Core process and exposes its PID to the
 // production status provider. It isolates the host unit file and systemd; the
 // test does not claim to exercise production systemd deployment/binding.
 func TestInstallEffectiveConfigRealCoreAndF05(t *testing.T) {
-	version, err := exec.Command(effectiveTestXray, "version").Output()
+	binary := os.Getenv("XRAY_BINARY")
+	if binary == "" {
+		t.Skip("set XRAY_BINARY to the pinned official Xray binary")
+	}
+	version, err := exec.Command(binary, "version").Output()
 	if err != nil || !bytes.Contains(version, []byte("26.7.28")) || !bytes.Contains(version, []byte("5ca6f4b")) {
 		t.Fatalf("pinned official Xray: %v, %s", err, version)
 	}
@@ -64,7 +66,7 @@ func TestInstallEffectiveConfigRealCoreAndF05(t *testing.T) {
 	if err := os.WriteFile(active, complete, 0o640); err != nil {
 		t.Fatal(err)
 	}
-	core := xray.ConfiguredCore{Binary: effectiveTestXray, ConfigPath: active}
+	core := xray.ConfiguredCore{Binary: binary, ConfigPath: active}
 	apiAddress := net.JoinHostPort("127.0.0.1", strconv.Itoa(apiPort))
 	runtime := newEffectiveTestRuntime(t, root)
 	old, err := runtime.StartConfiguredCore(ctx, core)
