@@ -68,7 +68,7 @@ def main():
         ("supervisor", "TEST-S", "Supervisor", None, "测试全局管理"),
         ("pm", "TEST-P", "PM", "TEST-S", "完成 A，B 暂不开始"),
         # The successor is a separate TEST Supervisor thread used only for takeover.
-        ("successor", "TEST-S2", "Supervisor", None, "测试接班管理"),
+        ("successor", "TEST-S", "Supervisor", None, "测试接班管理"),
     )
     for name, role, kind, parent, goal in specs:
         cwd = root / name
@@ -87,10 +87,13 @@ def main():
         }
         if parent:
             request["parent"] = parent
+        if name == "successor":
+            request = {key: request[key] for key in ("role", "create", "start")}
         request_path = root / f"{name}-create.json"
         result_path = root / f"{name}-created.json"
         request_path.write_text(json.dumps(request, ensure_ascii=False, indent=2))
-        created = command("create", "--file", str(request_path), "--result", str(result_path),
+        created = command("create", *(["--successor"] if name == "successor" else []),
+                          "--file", str(request_path), "--result", str(result_path),
                           allow_unverified=True)
         assert created["role"] == role and created["thread_id"] and created["turn_id"]
         assert created["stage"] in ("turn_started", "turn_started_unverified")
@@ -150,15 +153,12 @@ def main():
     assert any(m["id"] == blocked["id"] for m in before)
     outbox = command("outbox", "--role", "TEST-S")
     assert all(m["receipt"] == "handled" for m in outbox)
-    # The successor was registered only so its thread could be created through the public CLI.
-    # Release that isolated fixture registration before moving TEST-S onto its unique thread ID.
-    with sqlite3.connect(db) as conn:
-        conn.execute("PRAGMA foreign_keys=ON")
-        released = conn.execute("DELETE FROM roles WHERE id='TEST-S2' AND thread_id=?", (successor,))
-        assert released.rowcount == 1
-    log["successor_fixture_released"] = True
-    save()
+    # The public successor mode leaves the original binding intact until takeover.
+    assert command("status", "--role", "TEST-S", "--viewer", "TEST-S")["role"]["thread_id"] == manager
     command("takeover", "--role", "TEST-S", "--thread", successor)
+    assert command("status", "--role", "TEST-S", "--viewer", "TEST-S")["role"]["thread_id"] == successor
+    assert command("status", "--role", "TEST-P", "--viewer", "TEST-S")["role"]["thread_id"] == pm
+    log["successor_public_cli_only"] = True
     after = command("inbox", "--role", "TEST-S")
     assert before == after
     for message in after:
@@ -182,6 +182,10 @@ def main():
     assert repeated["turn_id"] == resumed["turn_id"]
     with RPC() as rpc:
         assert snapshot(rpc, pm)["turn"]["id"] == resumed["turn_id"]
+        for name in ("supervisor", "successor"):
+            thread = log["threads"][name]
+            assert snapshot(rpc, thread["id"])["turn"]["id"] == thread["initial_turn"]
+        log["parents_not_awakened"] = True
         for thread in log["threads"].values():
             listing = rpc.call("thread/list", {"cwd": thread["cwd"], "sourceKinds": ["appServer", "vscode", "cli", "exec"], "limit": 100})
             assert [t["id"] for t in listing["data"]] == [thread["id"]]
