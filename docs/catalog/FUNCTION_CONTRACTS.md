@@ -7829,20 +7829,20 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Result / debug | 仅改 `protocol="hysteria"` 入站的 `settings.clients`；按允许 Decision 保留配置原 client 对象及顺序，允许集合可为空，未作用配置保持；provider 恰调用一次。`err=nil` 且 `RuntimeStatus.PID>0` 只表示 Core 重建事实，F05 随后重施加其他协议限制。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
-## N06-F09 — `DisableInbound(inboundID)`
+## N06-F09 — `DisableInbound(ctx, provider, request)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 重建配置或移除 handler。 |
-| Input | 入站 |
-| Output | error |
+| Responsibility | 从 caller 同次 `EnforcementPlan` 与完整 Xray JSON 按稳定 `InboundID` 解析唯一实际业务 `vless`/`hysteria` tag，并通过 PM08 已交付的窄 provider 移除当前 Core handler。 |
+| Input | `context.Context`；`InboundRemover`（PM08 `xray.UserProvider.RemoveInbound(ctx, actualTag)` seam）；`InboundDisableRequest{Plan EnforcementPlan, InboundID string, CompleteConfig []byte}`。Plan 与 CompleteConfig 必须来自同一 caller snapshot；F01 Plan/maps 不是认证凭据来源。 |
+| Output | `error`；输入/Plan/配置冲突在 provider 前失败且零调用；成功只代表本次运行 Core 的一次 RemoveInbound RPC 成功。真实 provider/Core/context cause 以 `%w` 保留。 |
 | Caller / actor | N06-F05 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 按支持能力选择 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | PM08 `UserProvider.RemoveInbound(ctx, actualTag)`（#1580 provider seam；该薄 provider 不新增 catalog Function ID，因此 `active_call_edges.csv` 不伪造 N04-F09 或其他编号边） |
+| State / side effect | 只移除当前 Core 的指定 handler；不删完整配置、不写 policy/账本/执行报告/runtime state，不重启、重试、回滚或 fallback。Core 重建后的完整限制重施加及 ready 由 N06-F05 负责。 |
+| Result / debug | 错误带稳定 `InboundID`、实际 tag 和 protocol 上下文；只接受 `vless`/`hysteria`，不作用 API 入站；未知 tag 与取消保持真实 cause。 |
+| Minimal verification | 真实 quota consumer→PM08 provider→pinned official Xray：目标调用前认证往返、调用后目标新连接失败，控制业务入站与 API 保持；非法输入零 provider 调用、provider cause 传播及同次 tag/protocol 校验由定向测试证明。 |
 
 
 ## N06-F10 — `DisableNodeTraffic()`
