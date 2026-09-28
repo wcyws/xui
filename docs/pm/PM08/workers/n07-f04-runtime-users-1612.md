@@ -44,4 +44,12 @@ Worker 从实际 assigned cwd 的 `docs/README.md` 唯一链完整读 `USER_REQU
 
 ## 实施与验收证据
 
-待唯一 Worker 实际交付及 PM 固定产品验收后填写。
+Worker 在干净 detached `c1ea84f2` 启动并首报真实 Sol/high、完全访问/never、capi 自有认证、sudo root、独立 thread `01a0e847-f28a-7c62-9d83-3c407b1eb1fb` 与非空 turn `01a0e847-f363-77f2-9b09-67bd21e47950`。PM 发布 README-only `2c2dee9f771b66565e966fa4e81f9743afce2827` 后，Worker fetch、实读并在无未提交成果时快进当前 detached 链；README blob `31d0407ef1f59dca003352cb67a7f99093b71777`，本任务 blob 在补证据前仍为 `0426e553b17e3dbcf7e0ed94dbaf0e3e28f88770`，已向 PM 回执。
+
+固定 Reference 实读 `/work/xui/reference_projects/Xray-core`，HEAD `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`app/proxyman/command/command.go:125-146` 对不存在 handler 返回错误，email 留空时遍历 `GetUsers`；`command.proto:48-55,95` 确定请求 `tag=1,email=2`、响应 `users=1` 和同名 RPC；`proxy/vless/inbound/inbound.go:250-263`、`proxy/hysteria/server.go:58-80` 均从当前 validator 取用户，`common/protocol/user.go:38-47` 将其 email 原样装入响应。采用该窄 RPC 与同包 `UserProvider` 的显式 context/endpoint/tag，保留官方错误 cause；不采用认证 account/level、CLI 配置/默认地址、用户计数替代身份或缓存。未复制官方业务源码。
+
+Worker 实现为 `get_inbound_user_emails.go`、两项定向测试和 `handler/command/command.proto` 加两生成文件，均在本任务精确 allowlist；没有修改 `N04-F05`、quota/deploy 或业务状态。生成使用本地 `protoc 33.5`、`protoc-gen-go 1.36.11`、`protoc-gen-go-grpc 1.6.0`，相同命令独立输出与两个已提交生成文件逐字节 `cmp` PASS；`gofmt -l` 空输出、`git diff --check` PASS。
+
+验证命令：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/xray/... -run '^TestGetInboundUserEmails' -count=1 -v`。固定二进制 SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，版本输出 `26.7.28 / 5ca6f4b`。最终 **4 PASS / 0 FAIL / 0 SKIP**：真实 Core 上 VLESS 热增删及合法空集、Hysteria 重建换人与合法空集均被 reader 读到；每次读取前后目标和对照入站保持，unknown tag 返回官方 `handler not found` cause，取消与截止保 `errors.Is`；单元 RPC 核一次无 email 过滤、原样顺序/重复/大小写及合法非 nil 空列表。首次真实 Core 运行曾因测试把 nil 期望与非 nil 空切片用 `reflect.DeepEqual` 比较而有 1 FAIL；修正为按元素比较后复测以上最终结果。
+
+本片仅交付只读运行身份 provider。PM10 N06-F05 的 production caller、同版原始 Bundle/有效配置/F01 Plan/实际 Core/API 配对及独占窗口、完整 Apply/ready 均仍由后继完成；PM 固定产品验收与唯一 PR/下游交接待 PM 填写。
