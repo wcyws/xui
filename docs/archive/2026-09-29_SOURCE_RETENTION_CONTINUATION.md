@@ -23,3 +23,11 @@ Supervisor 01a0e93c-a01d-7883-892d-5f2a7421cb8f / turn01a0e93c-a07f-74f0-a56d-4e
 原node-traffic树已核clean detached1dc4fe23、无活动Role依赖，按用户明确授权继续移交新PM，先准备唯一分支；不因名字重建。根使用本人唯一文档分支，收口回detached origin/main，main名占用旧归档managed树。共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads及额度失败01a0e726保持；#1498不复用/强删，不阻塞主线。
 
 派遣前fresh四公开Zcode标签均空；Reserve287/288/289/292仍OPEN，无本片新manifest ID/UI DTO/PM16 brief/PM15 formatter触发，Apply主线禁投，none。观察40remote heads/35openPR，四无PRheads为指定保全；数量为本次观察，不是live常量。
+
+## PM实际启动与取版
+
+全局[#1660](https://github.com/wcyws/xui/pull/1660)已合并f972259946b2082009073bcb0fa998905de18382（文档6a6a14e2d10c84fac300fe24c26866d07e63d628）；4文档/244本地文件引用、用户原文逐字及diff通过。根回detached，文档local/remote分支已回收。
+
+新PM08-1658 thread01a0e942-7cc9-7403-843c-cfd6a27f81dd / 首turn01a0e942-7d9c-7e10-aeb7-2189ea26aa5d已从该基线和唯一产品分支真实启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned原node-traffic树、rollout存在及modelProviders=[]列表可见。[启动证据](https://github.com/wcyws/xui/issues/1658#issuecomment-5876006639)只确认启动，产品仍待交付。
+
+PM fresh报告已实取#1660四blob：接续2fdfda04b72509820027c51c3672f0f9d0344ffe、原文9b66c206107e23d94a01da6d085ad2c600de57e7、archive索引9f4ef0291a01aa0c3399794d737612eda1bae0c4、STATUS e9b7c36712dbc042f237d68c53e36577fda7b0a9。Supervisor逐项与发布版本现场核相同，不把报告替代实际取版。
