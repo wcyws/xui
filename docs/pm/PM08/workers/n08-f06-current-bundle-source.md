@@ -1,6 +1,6 @@
 # N08-F06 当前已应用 Bundle 原始配置来源子片
 
-Issue [#1594](https://github.com/wcyws/xui/issues/1594)，PM08 tracking [#41](https://github.com/wcyws/xui/issues/41)，限制主线 [#1403](https://github.com/wcyws/xui/issues/1403)。本片只交给后继 PM10 N06-F05 一个可重开的、按当前已记录运行 revision 配对的原始 CoreConfig 来源；完整 N08-F06 ApplyBundle、F05、Agent 装配、资格同步与业务 ready 仍未接线。唯一产品分支 `codex/pm08-n08-f06-source-1594`，基线 `bb442ea5e0a37a104d8628588cacf937956ed699`；正式 Worker `WORKER-PM08-1594` 由 PM08-1594 独占管理，使用项目 `.worktrees/pm08-n08-f06-worker-1594` 的干净 detached 树，启动回执由 PM 补记。
+Issue [#1594](https://github.com/wcyws/xui/issues/1594)，PM08 tracking [#41](https://github.com/wcyws/xui/issues/41)，限制主线 [#1403](https://github.com/wcyws/xui/issues/1403)。本片只交给后继 PM10 N06-F05 一个可重开的、按当前已记录运行 revision 配对的原始 CoreConfig 来源；完整 N08-F06 ApplyBundle、F05、Agent 装配、资格同步与业务 ready 仍未接线。唯一产品分支 `codex/pm08-n08-f06-source-1594`，基线 `bb442ea5e0a37a104d8628588cacf937956ed699`；正式 Worker `WORKER-PM08-1594` 由 PM08-1594 独占管理，使用项目 `.worktrees/pm08-n08-f06-worker-1594` 的干净 detached 树，启动、文档取版和产品终验见 [PM08 README](../README.md) 与 [tracking #41](https://github.com/wcyws/xui/issues/41)。
 
 ## 真实边与最小结果
 
