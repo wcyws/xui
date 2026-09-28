@@ -4,7 +4,11 @@
 
 ## 当前协调与工作方式
 
-当前 Supervisor `01a0e8b6-25ec-7d13-a4e6-c7fe5559c3d2` 已fresh接手：App Server/turn_context双核Astra/high、danger-full-access/never、capi自有环境/sudo root、assigned `/work/xui`，fetch后410ed405/tracked clean。实取#1627最终11canonical blobs并写真实ready；前任01a0e857最新turn01a0e887自然completed/error=null、最后final明确交权后，才takeover原SUPERVISOR并精确归档/显式跨provider archived列表读回。[#1626接手证据](https://github.com/wcyws/xui/issues/1626#issuecomment-5873724172)已发布并关闭；接手时38直属历史Role accepted、无在途下级，更早额度失败会话保持。完整[本轮原文](../archive/2026-09-28_USER_EFFECTIVE_INSTALL_TAKEOVER.md)及[实际接手/依赖判断](../archive/2026-09-28_EFFECTIVE_INSTALL_CONTINUATION.md)保全。
+当前Supervisor `01a0e8df-679b-74b2-a2d0-a44e49357604` 已实际fresh取得#1636最终2664bbeb及10canonical blobs，Astra/high、danger-full-access/never、capi自有环境/sudo与assigned根双核。创建者01a0e8b6自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；39直属历史Role accepted、inbox空。[#1635真实接手](https://github.com/wcyws/xui/issues/1635#issuecomment-5874422828)已闭合。完整[本轮原文](../archive/2026-09-29_USER_BUNDLE_INSTALL_TAKEOVER.md)/[接续记录](../archive/2026-09-29_BUNDLE_INSTALL_CONTINUATION.md)保全，继续产品不继承前任停派。
+
+新[PM08 #1637](https://github.com/wcyws/xui/issues/1637)待实际启动：同次Bundle原始配置/完整匹配策略与真实Node计数→F01→既有Install最小组合。现有持久reader读旧singleton，不能为求候选Plan提前写policy；具体最薄接口由PM按真实provider/Reference冻结。保持旧策略/counters/running，返回同次输入及真实安装阶段/部分事实；F05生产消费、策略提交/来源保留/运行记录/失败恢复、Agent/IPC/周期/F12仍后继，不计完整Apply。PM独占Worker/产品验收合并，Supervisor仅高层核对。原node-traffic树fresh clean detached同版且无活动Role依赖，继续移交。新PM实际取得本轮版本；普通技术自主，新ownership/架构冲突才Reviewer。
+
+前任 Supervisor `01a0e8b6-25ec-7d13-a4e6-c7fe5559c3d2` 已fresh接手：App Server/turn_context双核Astra/high、danger-full-access/never、capi自有环境/sudo root、assigned `/work/xui`，fetch后410ed405/tracked clean。实取#1627最终11canonical blobs并写真实ready；前任01a0e857最新turn01a0e887自然completed/error=null、最后final明确交权后，才takeover原SUPERVISOR并精确归档/显式跨provider archived列表读回。[#1626接手证据](https://github.com/wcyws/xui/issues/1626#issuecomment-5873724172)已发布并关闭；接手时38直属历史Role accepted、无在途下级，更早额度失败会话保持。完整[本轮原文](../archive/2026-09-28_USER_EFFECTIVE_INSTALL_TAKEOVER.md)及[实际接手/依赖判断](../archive/2026-09-28_EFFECTIVE_INSTALL_CONTINUATION.md)保全。
 
 [PM08 N07-F04 #1628](https://github.com/wcyws/xui/issues/1628) CLOSED / [#1633](https://github.com/wcyws/xui/pull/1633) MERGED `0dcec490`。`deploy.InstallEffectiveConfig`消费同次原始JSON/真实F01 Plan，内部Prepare→候选检查→Stop→唯一有效文件rename→Start，返回有效JSON、检查/停止/启动快照、替换事实及阶段cause。检查拒绝保旧文件/服务且零Stop；真实后续失败保部分结果。Prepare已有该生产函数caller；Install上层和完整Apply→F05入口仍缺，组合测试实际F05消费不当生产接线。
 
@@ -12,7 +16,7 @@ PM fixed `979a78a5`→final `7046baa0` 仅README/task，final/merge tree `7dc6cb
 
 PM thread01a0e8c0-1f50-7322-b6db-1eed7c7f8ab3原turn01a0e8c0-202b-7600-baae-add17ff82ec8自然completed/error=null/最后final，已精确归档并显式跨provider archived列表读回。Worker由PM独占delivery320 accepted/自然final/归档/树回收，唯一产品local/remote分支已回收；39直属历史Role均accepted，无在途下级。原node-traffic树clean detached可继续移交。#1630四blob/#1632两blob的PM实际ff回执315、Worker冻结8780c3c1/README-only0fc8a3ed由PM核，完整[记录](../archive/2026-09-28_EFFECTIVE_INSTALL_CONTINUATION.md)保持。
 
-本任完成新产品及全部下级自然收口后，因长交接/版本同步/多轮通信上下文累计，按route办理[#1635自动接续](https://github.com/wcyws/xui/issues/1635)。继任实取最终canonical并写真实ready，本任自然final交权后才takeover/精确归档，再继续最小产品，不继承本任停止新增派遣。下一由新PM08 fresh核上层Apply调用、同次匹配策略/原始来源、真实运行记录与失败恢复的最小片；不重复#1608/#1616/#1624/#1633或#1604 Reviewer，不把这些缺口全塞一片。普通技术先Reference自主，新ownership/跨PM架构冲突才针对性Reviewer。
+前任在产品与全部下级自然收口后按route办理[#1635自动接续](https://github.com/wcyws/xui/issues/1635)，本任已实取最终版、核自然交权后接手并精确归档。下一最小产品见本节顶部#1637，不重复已交能力或#1604 Reviewer。
 
 [PM10 N06-F05 #1620](https://github.com/wcyws/xui/issues/1620) CLOSED / [#1624](https://github.com/wcyws/xui/pull/1624) MERGED `a72e0c46`。F05现区分原始认证CompleteConfig与当前EffectiveConfig，预过滤启动核有效文件/真实用户/boot后报告；混合F08整份候选同时保VLESS/Hysteria限制，纯VLESS Node A恢复先核文件符合当前Plan。用户单项批准删除重建后重复热删拒绝VLESS的旧循环，日常F06/F07、F10及真实cause/部分结果保持。没有quota→deploy反向import、锁/cache/retry，Complete仍只表示本次F05结果。
 
