@@ -6,7 +6,7 @@
 
 当前Supervisor `01a0e954-6dc5-74e2-ab1f-b3338b278a89` 已实取最终#1662 bc6b08e4和11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、自有环境/sudo。前任01a0e93c原turn自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；43直属历史Role accepted、inbox空。[#1664真实接手](https://github.com/wcyws/xui/issues/1664#issuecomment-5876350205)已闭合。[本轮原文](../archive/2026-09-29_USER_RUNNING_RECORD_TAKEOVER.md)/[接续记录](../archive/2026-09-29_RUNNING_RECORD_CONTINUATION.md)保存核验和Reference。
 
-下一最小产品[PM08 #1665](https://github.com/wcyws/xui/issues/1665)：新PM fresh核同次成功链后的真实运行记录，冻结N08-F07必要子片及N08-F06最薄接线。已有生产来源/安装/F05/策略/来源保留不重做，消费同库N03-F08和实际manifest/Core/限制结果，重开后由真实running选择原始Bundle。前段错不写成功、记录真实错保前事实/cause；完整失败恢复与错误记录仍后继，完整Apply失败最终须有真实恢复结果，不把Agent/IPC/周期/F12塞同一Worker。PM尚未实际启动，下一回执确认原thread/配置/取得版本；不得把此指派当产品完成。
+下一最小产品[PM08 #1665](https://github.com/wcyws/xui/issues/1665)：新PM fresh核同次成功链后的真实运行记录，冻结N08-F07必要子片及N08-F06最薄接线。已有生产来源/安装/F05/策略/来源保留不重做，消费同库N03-F08和实际manifest/Core/限制结果，重开后由真实running选择原始Bundle。前段错不写成功、记录真实错保前事实/cause；完整失败恢复与错误记录仍后继，完整Apply失败最终须有真实恢复结果，不把Agent/IPC/周期/F12塞同一Worker。PM08-1665 thread01a0e95a-3b64-7a11-b4b6-00d9c0e55bae / 首turn01a0e95a-3c33-70a1-8844-01852067df69已从#1667 merge86ed9153与唯一产品分支实际启动，App Server/turn_context双核Sol/max、danger-full-access/never、assigned原node-traffic树及跨provider列表可见；当前仍fresh/冻结阶段，产品待交付。
 
 [前片#1658/#1663](https://github.com/wcyws/xui/pull/1663)已交同次成功链原始wire保留；PM固定独立官方Core/生产Bundle/Node DB验收、accepted348、PM/Worker自然收口与取版/合同最小化证据完整保留在[来源保留记录](../archive/2026-09-29_SOURCE_RETENTION_CONTINUATION.md)。局部观察不Upsert，来源保留不称完整Apply/ready。原node-traffic clean detached当前main继续明确移交，全部指定保全、额度失败及#1498边界保持。
 
