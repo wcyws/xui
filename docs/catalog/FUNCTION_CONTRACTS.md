@@ -7713,7 +7713,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | `(EnforcementPlan,error)`；计划按原序含`NodeID`/节点决定、每入站`InboundID`/final `XrayTag`/`Protocol`/决定、每成员稳定`ClientID`/final `XrayUserStatIdentity`/决定；任一错误为零计划。 |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N07-F04;N08-F06;N09-F06;N12-F05 |
 | Calls | N06-F02;N06-F03;N06-F04 |
-| State / side effect | 纯评估只读注入的真实reader，无DB/Core/限制写入；读侧、F02或F04错误保原cause且返回零计划，不把零父Decision当拒绝。旧四字段collection业务保留；不声明实际enforced、Core/maps配对或上层Apply/Agent完成。 |
+| State / side effect | 纯评估只读注入的真实reader，无DB/Core/限制写入；读侧、F02或F04错误保原cause且返回零计划，不把零父Decision当拒绝。旧四字段collection业务保留；不声明实际enforced、Core/maps配对或上层Apply/Agent完成。 #1637已有N08-F06内部生产caller以同次收到的完整候选策略值reader、生产Node CounterRepo及显式now消费；PM10纯评估逻辑未改，不要求先持久化候选策略。 |
 | Result / debug | 节点A父拒绝先于成员B/到期；空成员仍保入站计划而不命令停用，B拒绝仍保成员；同一Client跨入站按原样稳定ClientID复用最近资格，final身份/tag只作后继限制目标。计划供后继F05及配置检查消费。 |
 | Minimal verification | #1523 PM固定产品head fd2229ce独立验收本包定向3顶层PASS、0FAIL/SKIP，gofmt/diff通过。production Controller Client/Binding/Draft/A/B ledger→CompileFrozen/BuildTrafficPolicy七字段→Node SQLite同单例和准确node周期持久/重开→真实reader/counter→F01/F02/F03/F04；证明跨入站ID与final身份/tag、A父限制、最近B拒绝保持、到期等号、空成员、错误零计划/保cause及无持久修改。 |
 
@@ -7935,12 +7935,12 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完整Apply与失败恢复尚未接线；已交纯有效候选准备、运行用户读取及#1628 InstallEffectiveConfig检查/单文件置入/受控启动必要组合。F05消费运行读取/有效候选已交，不表示完整F04完成。 |
+| Responsibility | 完整Apply与失败恢复尚未接线；已交纯有效候选准备、运行用户读取及#1628 InstallEffectiveConfig检查/单文件置入/受控启动必要组合。F05消费运行读取/有效候选已交，不表示完整F04完成。 #1637已有N08-F06内部候选Bundle调用Install，完整Apply/F05生产接线和提交/恢复仍缺。 |
 | Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文。已交InstallEffectiveConfig(ctx,runtime,EffectiveInstallInput{RevisionID,Core,CompleteConfig,Plan})：同次原始完整JSON、真实F01 Plan与显式实际Core路径，caller持独占窗口及恢复来源。已有Prepare与GetInboundUserEmails合同保持；原始/有效JSON、revision/Core/API/boot配对由caller负责，Plan/读取身份不是认证来源。 |
 | Output | 完整RuntimeApplyResult仍后继。Install返回(EffectiveInstallResult,error)：RevisionID/Core、EffectiveConfig、Check、StopStatus、ConfigReplaced、RebuiltStatus；错误保阶段/cause/已发生事实，仅err=nil的真实启动结果可供后继F05。纯准备与运行读取原返回语义保持。 |
 | Caller / actor | N08-F06;N06-F05 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05;N07-F03 |
-| State / side effect | Install内部真实Prepare→N07-F03检查→N04-F03 Stop且PID为零→同目录rename唯一有效文件→N04-F02 Start；检查前旧文件/服务不变，首次文件0600、已有权限保持，临时候选清理。Prepare已有此生产函数消费者；Install上层及完整Apply→F05 production caller仍缺。组合测试已将Install结果交生产F05并核真实用户/boot，不等于生产接线。无policy/F16/running写入、自动恢复/锁/cache/retry，不称ready；caller持原始认证及恢复上下文。原F05→本Function仅指GetInboundUserEmails；原规划边保持，新增本片→N07-F03真实检查边。 |
+| State / side effect | Install内部真实Prepare→N07-F03检查→N04-F03 Stop且PID为零→同目录rename唯一有效文件→N04-F02 Start；检查前旧文件/服务不变，首次文件0600、已有权限保持，临时候选清理。Prepare已有此生产函数消费者；Install已由#1637 N08-F06内部候选Bundle组合生产调用；该组合上层及完整Apply→F05 production caller/提交/恢复仍缺。组合测试已将Install结果交生产F05并核真实用户/boot，不等于生产接线。无policy/F16/running写入、自动恢复/锁/cache/retry，不称ready；caller持原始认证及恢复上下文。原F05→本Function仅指GetInboundUserEmails；原规划边保持，新增本片→N07-F03真实检查边。 |
 | Result / debug | Install以prepare/write/check/stop/install/start保真实cause及部分结果；检查拒绝保旧/零Stop，Stop非零PID拒置入，启动失败保ConfigReplaced和实际快照。原准备/读取错误语义保持，无新事件码。 |
 | Minimal verification | #1628 fixed979a78a5→final7046baa0仅README/task，final/merge0dcec490 tree7dc6cbef一致。PM独立生产Node DB/F01/官方Xray26.7.28，2顶层PASS/0FAIL-SKIP：混合候选→真实文件/受控Core→生产F05，拒绝保旧零Stop及后续真实错/部分事实。未设XRAY_BINARY为1PASS/1预期SKIP，不混入有Core验收；受控Start harness不代表生产systemd/绑定部署。前片准备/读取证明保持。 |
 
@@ -8068,17 +8068,17 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 拥有单配置Apply完整主流程（尚未实现）；#1594已交当前Bundle原始CoreConfig来源子能力，供后继限制恢复。 |
-| Input | 本次Bundle路径 |
-| Output | NodeApplyResult |
+| Responsibility | 拥有单配置Apply完整主流程（尚未完成）；已交#1594当前Bundle原始来源和#1637同次Bundle匹配策略到有效安装内部组合。 |
+| Input | 完整Apply仍取本次Bundle路径。已交InstallMatchedBundleConfig(ctx, MatchedBundleInstallInput{ReceivedPath,Target,Counter,Runtime,Core,Now})；Target由生产Node meta构造，Counter为生产准确Node周期读取，Runtime/Core/显式Now及独占窗口、同次配对和恢复上下文由caller提供。 |
+| Output | 完整NodeApplyResult仍后继。内部返回(MatchedBundleInstallResult,error)：ReceivedPath/Manifest、原始CompleteConfig、TrafficPolicyJSON/typed TrafficPolicy、Plan、Install及FailurePhase；安装错误保已核同次输入和真实Install部分事实，前段失败零候选/Plan。 |
 | Caller / actor | N02-F09 |
 | Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08;N03-F07 |
-| State / side effect | 已交RetainAppliedBundle(receivedPath,stateDBPath,observed,actualCore)按原wire保留收到的同版v2 Bundle；ReadCurrentBundle(stateDBPath,running,actualCore)经生产RunningConfigRepo.Get按原样RunningRevisionID返回CurrentBundleConfig{RevisionID,CoreType,CoreVersion,Core,CompleteConfig}。源位于state_db_path+.bundles的revision十六进制文件；缺源/错版/损坏零结果错误，无fallback，不确认Core运行、不写有效配置/policy/counter/running报告或ready；完整Apply/F05/Agent未接线。 |
-| Result / debug | 检查→按匹配策略及最新限制构造有效用户→应用配置→提交匹配策略→限制重协调→记录。任一步失败恢复匹配的有效配置/策略并返回真实恢复状态；只有全部成功推进applied。 |
-| Minimal verification | #1594 fixed75063544：真实BuildMatchedPolicyBundle→Inspect/Extract→生产Node SQLite→F08/N04-F09官方Xray过滤后，重开仍取原auth/email/level及同版绑定；错误不给可用配置，3PASS/0FAIL-SKIP。只证明来源子片。 |
+| State / side effect | 已交RetainAppliedBundle(receivedPath,stateDBPath,observed,actualCore)按原wire保留收到的同版v2 Bundle；ReadCurrentBundle(stateDBPath,running,actualCore)经生产RunningConfigRepo.Get按原样RunningRevisionID返回CurrentBundleConfig{RevisionID,CoreType,CoreVersion,Core,CompleteConfig}。源位于state_db_path+.bundles的revision十六进制文件；缺源/错版/损坏零结果错误，无fallback，不确认Core运行、不写有效配置/policy/counter/running报告或ready；完整Apply/F05/Agent未接线。 #1637 InstallMatchedBundleConfig单次读收到Bundle v2，公共解码/生产目标验证后取同版原始Core JSON和七字段策略；ValidateFull候选值reader加真实Node CycleUsage/显式now调用F01，再调用已有Install。无需提前写policy或读取旧singleton；原始来源/策略/Plan与真实安装结果供后继消费。Install已有本生产内部caller，但该组合上层、F05生产消费、策略/来源/运行结果提交和必要恢复仍缺；不写policy/counter/running/F16/来源，不自动恢复/锁/cache/retry。只真实消费既有N08-F02/N06-F01/N07-F04边，其他规划边不计已调用。 |
+| Result / debug | 完整Apply仍须检查/匹配策略提交/限制重协调/真实记录与必要恢复，全部成功才applied。内部组合以read/target/input/policy/evaluate/install保cause，内层Install阶段保持；拒绝检查保旧零Stop，启动失败保ConfigReplaced/检查与运行快照，不称ready。 |
+| Minimal verification | #1594 fixed75063544：真实BuildMatchedPolicyBundle→Inspect/Extract→生产Node SQLite→F08/N04-F09官方Xray过滤后，重开仍取原auth/email/level及同版绑定；错误不给可用配置，3PASS/0FAIL-SKIP。只证明来源子片。 #1637 fixed39a48dd1→finalf04332c0仅README/task，final/merge615b1462 tree808aa6b2一致；PM独立生产Bundle builder/已持久revision、Node DB/官方Xray1顶层PASS、0FAIL-SKIP：旧A=5与候选A=15、准确CycleUsage=8区别可见，双协议实际用户各剩一；原始认证/策略保持，旧policy/counters/running及DB写数不变，输入/检查拒绝零Stop、真实启动错保阶段/cause/部分事实。受控harness非生产systemd；无XRAY_BINARY时测试预期SKIP，不计Core通过。 |
 
 
-来源子片完整API、文件生命周期与验收见 [PM08 #1594](../pm/PM08/workers/n08-f06-current-bundle-source.md)；原完整ApplyBundle输入输出仍为后继目标。
+来源子片完整API、文件生命周期与验收见 [PM08 #1594](../pm/PM08/workers/n08-f06-current-bundle-source.md)；同次匹配策略到有效安装组合见 [PM08 #1637](../pm/PM08/workers/n08-f06-matched-bundle-install-1637.md)；原完整ApplyBundle输入输出仍为后继目标。
 
 ## N08-F07 — `RecordDeployment(result)`
 
