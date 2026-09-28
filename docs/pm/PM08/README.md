@@ -130,13 +130,21 @@
 
 ## 当前状态
 
+### 当前 #1665
+
+[N08-F07 真实运行记录成功子片 #1665](https://github.com/wcyws/xui/issues/1665) 正在本 PM 唯一产品分支 `codex/pm08-n08-f07-running-record-1665` 冻结，精确接口、前段/记录失败边界、允许路径与最小证据见[任务文件](workers/n08-f07-running-record-1665.md)。PM `PM08-1665` 原生 thread `01a0e95a-3b64-7a11-b4b6-00d9c0e55bae` 已实核 Sol/max、danger-full-access/never、assigned 原 node-traffic 树；从 #1667 merge `86ed9153` clean 起步。#1668 纯全局 `5e6853f` 两文档已实读并在本产品分支集成 `b05ac37f`，STATUS/接续 blob `711a64fa`/`586bd5b5` 相同；#1667 四 blob 实取为 STATUS `fc0d0b76`、archive 索引 `b05fe1c4`、接续 `063f8796`、原文 `de242c98`。
+
+本片只在既有同次 Install→F05→匹配策略提交→原 wire 保留全成功后，取返回 manifest 与实际安装 Core 写既有同库 `RunningConfigRepo.Upsert`；新入口要真实消费这条生产链。前段错不写本次成功，实际记录写错保前事实/cause 且不假称已持久。重开 `Get`/`ReadCurrentBundle` 选回原始配置是本片完成证据。完整 Apply 的失败恢复与错误结果、Agent/IPC、周期/F12 和生产读取 caller 仍缺，必须由后继独立片闭合；本片成功记录不冒称整体 Apply/UI ready。当前 Worker/产品交付尚未完成；#1665/#41 保持 OPEN。Zcode 四公开队列派遣前 fresh 空，Reserve #287/#288/#289/#292 OPEN 且无新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发；Apply 主线禁投，Zcode: none（未触发且不可投）。
+
+### 已交 #1658
+
 [#1658](https://github.com/wcyws/xui/issues/1658) / [tracking #41](https://github.com/wcyws/xui/issues/41) 的[来源保留最小组合](workers/n08-f06-source-retention-1658.md)已在唯一 [PR #1663](https://github.com/wcyws/xui/pull/1663) 固定产品独立验收；PR/Issue 的最终 GitHub 状态以这些链接及 tracking 收口回执为准。唯一产品分支 `codex/pm08-n08-f06-source-retention-1658` 从 #1660 merge `f972259946b2082009073bcb0fa998905de18382` 起步；正式 `PM08-1658` thread `01a0e942-7cc9-7403-843c-cfd6a27f81dd` / 首 turn `01a0e942-7d9c-7e10-aeb7-2189ea26aa5d` 已由 App Server/turn_context 实核 `gpt-6-sol/max`、danger-full-access/never、指定原 node-traffic 树与列表可见。#1660 四文档实际 blob：接续 `2fdfda04`、原文 `9b66c206`、archive 索引 `9f4ef029`、STATUS `e9b7c367`。当时独立的 #1662 纯全局文档 `a61c0e4a` 已由 PM 实读并 cherry-pick 为 `d4f1dad4`，两 blob 为 STATUS `3af4c782`、接续 `9c75f13e`；Worker 冻结基线包含此版。派遣时四公开 Zcode Issue/PR 标签为空，Reserve #287/#288/#289/#292 均 OPEN 且无本片新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发；本 Apply 主线不可投，Zcode: none（未触发且不可投）。
 
 冻结 `690b4f4e4265180d0c44a8e3f5cdf018728f03ae` 已推送并开唯一 [PR #1663](https://github.com/wcyws/xui/pull/1663)，任务 blob `4f5bef5a`、README blob `e58abaf1`；[Function 冻结回执](https://github.com/wcyws/xui/issues/1658#issuecomment-5876076632)与 [tracking 回执](https://github.com/wcyws/xui/issues/41#issuecomment-5876076634)已发布。PM 从该冻结提交分配干净 detached `/work/xui/.worktrees/pm08-n08-f06-source-retention-worker-1658` 并创建唯一正式 `WORKER-PM08-1658`：原生 thread `01a0e947-ad93-7380-ae0e-7e0ef3278a39` / 非空首 turn `01a0e947-ae62-7b53-8202-55f68c712a06`，App Server/turn_context 实核 `gpt-6-sol/high`、danger-full-access/never、assigned cwd/HEAD、rollout 与列表可见；冻结任务/README/两全局文档 blob 与 PM 发布版相同。
 
 PM 最小化修订 `89cb0a1501ee209387974cf8587e64b1eed50e74`（任务/README blob `3ffe9ca9`/`aace16b0`）已由 Worker 实读并集成为 detached `8b68235043702af1c5c292744ccc6bca9fee1e83`；[#1658](https://github.com/wcyws/xui/issues/1658#issuecomment-5876112901)/[#41](https://github.com/wcyws/xui/issues/41#issuecomment-5876113324) 的修订回执已发。Worker 产品 `ded51c4e12d66443cdbed0340cda680bf0a224f2` 与任务证据 `ca1e6f487403311cea0e70217e2cf6b957eec97b` 已由 PM 分别集成为 `cd844aefe8462998dc479ebcf23145880036fb91`/固定 `8fb0eb9164af09393b41d0b750581bfbcb056c0c`，三个文件 blob 与 Worker 版相同。PM [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)：官方固定 Xray/生产 Bundle/Node DB/F01/F05/策略/来源新入口 1 PASS、0 FAIL/SKIP，真实安装拒绝与来源冲突按阶段/cause 返回；gofmt/diff-check 干净。Worker `delivered #347` 已由 PM 登记 accepted，首 turn 自然 `completed/error=null` 且最后 `final_answer` 可见，精确 thread 已在 archived 列表，干净 detached Worker 树经 `git worktree remove` 正常回收。固定验收收口时四公开 Zcode Issue/PR 标签仍为空，Reserve #287/#288/#289/#292 仍 OPEN 且未触发；本片 Apply 主线禁投，Zcode: none（无触发且不可投）。最终 running writer、必要失败恢复及完整 Apply/ready 仍后继。
 
-### 已交前片
+### 已交更早前片
 
 [#1651](https://github.com/wcyws/xui/issues/1651) / [tracking #41](https://github.com/wcyws/xui/issues/41) 的[同次安装/F05 后策略提交子片](workers/n08-f06-policy-commit-1651.md) 已在唯一 [PR #1656](https://github.com/wcyws/xui/pull/1656) 固定产品并由 PM 独立验收。原 assigned node-traffic 树的唯一分支 `codex/pm08-n08-f06-policy-commit-1651` 从 #1653 merge `29573a40` 起步；正式 `PM08-1651` thread `01a0e929-cc5a-70b1-aeb6-bfe0bdad7b10` / 首 turn `01a0e929-cd2a-7383-a432-a0869b922ed4` 实核 Sol/max、danger-full-access/never。#1653 四文档实际读得 STATUS `db2164b8`、archive 索引 `d83acf83`、本轮接续 `9afaec0c`、用户原文 `c29dce95`；#1655 两纯全局文档 `c36021de` 已在本分支集成 `4a5cc300`，STATUS/接续 blob 为 `edb78eb4`/`a288fecc`。冻结 task `3f5a3b56`、README `d7f7aebe` 已发布，README-only 启动记录 `7dad450e` 的 blob 为 `648a3867`。
 
@@ -253,4 +261,5 @@ N08-F06、N07-F04 完整运行应用及结果 writer、已交 F05 的生产接�
 - [n08-f06-bundle-enforcement-1644](workers/n08-f06-bundle-enforcement-1644.md)
 - [n08-f06-policy-commit-1651](workers/n08-f06-policy-commit-1651.md)
 - [n08-f06-source-retention-1658](workers/n08-f06-source-retention-1658.md)
+- [n08-f07-running-record-1665](workers/n08-f07-running-record-1665.md)
 - [running-state-1182](workers/running-state-1182.md)
