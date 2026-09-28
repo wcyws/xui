@@ -181,6 +181,8 @@
 
 ## 本轮有效审查与修订记录
 
+- [2026-09-28 节点业务禁用交付与接续](2026-09-28_NODE_TRAFFIC_HANDOFF.md)：F10 固定验收/真实调用、F09 领域终态修正、Role 生命周期、保全及下一 Supervisor 的 fresh 接续入口。
+
 - [2026-09-24 通用启动文档精简](2026-09-24_STARTUP_CONTEXT_REVIEW.md)：限定治理/Role/skill/记忆摘要范围、启动正文估算与关键约束保留证明；不代表业务合同或产品验收。
 
 - [2026-09-21 入账后账本读侧最小前置](https://github.com/wcyws/xui/issues/1397#issuecomment-5754754587)：固定8ad24b77，PM10 C23-F05 repository只读history/current-cycle及节点已入账水位，缺usage与零水位分开；不含同步状态、不计完整F05。精确路径、Reference与owner后继见评论，非产品终验；PM10已沿#1400交付，不重复派遣。

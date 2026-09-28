@@ -20,11 +20,11 @@
 
 真实 `quota.DisableInbound` 按同次完整 Plan/JSON 解析稳定 ID 对应的唯一业务 tag/protocol，然后消费 PM08 RemoveInbound 一次。PM 固定 head 独立 pinned Xray 证明目标禁用、control/API 保持，quota 定向验证通过；[最终包](https://github.com/wcyws/xui/issues/1572#issuecomment-5867293098)、[#715 交接](https://github.com/wcyws/xui/issues/715#issuecomment-5867312736)与[#1403 交接](https://github.com/wcyws/xui/issues/1403#issuecomment-5867313218)一致。Supervisor 只核已提交代码/合同/证据和高层生命周期，没有复跑产品终验或查看 Worker 会话。
 
-PM10 最新 turn `01a0e729-a089-70c1-9b5e-614e4c1ed6d8` 自然 completed/error=null/final，当前 delivery265 补全 Zcode 说明并覆盖264。Worker 验收/自然归档/树回收由 PM 最终包负责。领域 README/task 的待创建、待合并、待收口旧句仍需 owner 原位修正；本轮新 PM10 先提交这一精确修正，Supervisor 取得后接受原交付并归档原 PM。产品已交与文档剩余项分别记录，不重开原实现或唤醒旧 Worker。
+PM10 最新 turn `01a0e729-a089-70c1-9b5e-614e4c1ed6d8` 自然 completed/error=null/final，当前 delivery265 补全 Zcode 说明并覆盖264。Worker 验收/自然归档/树回收由 PM 最终包负责。领域 README/task 的待创建、待合并、待收口旧句已由新 PM10 用纯文档 `729eae81` 原位修正，随 #1589 合并 `559c744e`；Supervisor 已实际取得。原 delivery265 已管理 accepted，原 PM 已精确归档并在 archived 列表读回，见 [管理收口](https://github.com/wcyws/xui/issues/1586#issuecomment-5868746098)。没有重开原实现或唤醒旧 Worker。
 
-## 最小后继
+## 本轮后继交付
 
-[PM10 N06-F10 #1587](https://github.com/wcyws/xui/issues/1587) 复用已交 F09/provider，完成节点额度耗尽时禁用全部业务流量并保持管理通道。冻结完整输入/输出和目标来源由 PM 结合实际 Reference/代码完成；允许路径、验证、catalog 集成与文档责任已在 Issue 指定。F05、Core 重建后完整限制重施加、Apply/Push/Agent 和资格同步仍未完成，不把叶子能力称为端到端 ready。
+[PM10 N06-F10 #1587](https://github.com/wcyws/xui/issues/1587) 已通过 [#1589](https://github.com/wcyws/xui/pull/1589) 合并 `559c744e`，复用 F09/provider 完成节点额度耗尽时禁用全部业务入站；真实固定 Xray 多目标/API 与部分失败证据通过。完整固定验收、文档版本及本轮继续安排见 [交付接续记录](2026-09-28_NODE_TRAFFIC_HANDOFF.md)。F05、Core 重建后完整限制重施加、Apply/Push/Agent 和资格同步仍未完成，不把叶子能力称为端到端 ready。
 
 ## 保全与公开状态
 

@@ -141,7 +141,7 @@
 
 F10 消费同次完整 `EnforcementPlan` 与真实 Xray JSON；只在节点决定为 `node_quota` 时，先核全体 P0 业务入站与 Plan 一一对应，再按 Plan 原序逐个调用已交 F09→PM08 RemoveInbound。返回本次已成功移除的原样稳定 `InboundID` 列表和 error；预核失败零调用，执行首错保真实 cause 和先前成功，不回滚/重试/缓存。所有业务入站当前运行 handler 移除后，API/Agent/SSH 管理保持；F05 仍负责 Core 重建后完整限制重施加和业务 ready，完整 Apply/Push/Agent/资格同步仍缺。本片不从 Plan 推导认证材料，不写配置、策略、账本或执行报告。
 
-PM 在固定产品 head `a4b9197a` [独立验收](https://github.com/wcyws/xui/pull/1589#issuecomment-5868837636)：定向 `^TestDisableNodeTraffic` 五项 PASS、零 FAIL/SKIP；真实 F10→F09→PM08 provider→固定官方 Xray 证明两个业务入站调用前认证往返、移除后均拒新连接且 API 仍响应，另一真实 Core 证明第二目标失败时首项成功列表与原 cause 保留。catalog 只同步 F10 六语义字段、真实签名与 F10→F09/F09 caller，ID/owner/points 不变。Zcode 为 `none`：F10 是 quota 主线必需依赖，四个公开 ready/review 队列为空，Reserve #287/#288/#289/#292 无触发。
+PM 在固定产品 head `a4b9197a` [独立验收](https://github.com/wcyws/xui/pull/1589#issuecomment-5868837636)：定向 `^TestDisableNodeTraffic` 五项 PASS、零 FAIL/SKIP；真实 F10→F09→PM08 provider→固定官方 Xray 证明两个业务入站调用前认证往返、移除后均拒新连接且 API 仍响应，另一真实 Core 证明第二目标失败时首项成功列表与原 cause 保留。catalog 只同步 F10 六语义字段、真实签名与 F10→F09/F09 caller，ID/owner/points 不变。Zcode 为 `none`：F10 是 quota enforcement 主线依赖，不可投递；Reserve #287/#288/#289/#292 分别以新 Reference manifest ID、稳定 UI DTO、PM16 非关键资产 brief、PM15 formatter/version 为触发条件，本片不产生这些输入。
 
 ## 已交付子片：N06-F09 真实入站禁用消费者
 
