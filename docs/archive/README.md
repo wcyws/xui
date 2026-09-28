@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-29 运行失败观察接续原文](2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md)：restored失败记录交付后的真实接手/自然归档及新PM08下一最薄运行观察；[执行记录](2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)。
+
 - [2026-09-29 失败观察接续原文](2026-09-29_USER_FAILURE_OBSERVATION_TAKEOVER.md)：内部失败结果交付后的真实接手/自然归档与新PM08下一最薄观察和记录；[执行记录](2026-09-29_FAILURE_OBSERVATION_CONTINUATION.md)。
 
 - [2026-09-29 真实失败结果接续原文](2026-09-29_USER_FAILURE_OUTCOME_TAKEOVER.md)：可调用恢复交付后的真实接手/自然归档与新PM08失败结果最薄片；[执行记录](2026-09-29_FAILURE_OUTCOME_CONTINUATION.md)。
