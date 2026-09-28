@@ -35,7 +35,7 @@ Worker 仅可新增/修改以下路径；PM 独占 `docs/pm/PM10/README.md`、tr
 8. `internal/node/deploy/xrayconfig/effective_core_config_f05_integration_test.go`（仅新建真实 provider→F05 组合证明，不改 PM08 产品实现）
 9. `docs/pm/PM10/workers/n06-f05-effective-inputs.md`（只补实施/Reference/验证证据）
 
-现有 quota 测试为 `package quota` 且导入 `deploy`；`xrayconfig` 已导入 `quota`，故不能在这些同包测试中再 import `xrayconfig` 形成环。窄组合证明放在现有 `xrayconfig` 测试包并复用可用 fixture；若有更小无环方案先向 PM 给精确变化并更新 allowlist。PM08 xray/deploy 产品、shared、Agent/IPC/周期/F12、schema/migration、`go.mod/go.sum`、全局 docs/catalog 均只读。不删除无关业务/备用流程；如确需删除，先报 PM 准确作用、原因、影响并沿原链处理。
+现有 quota 测试为 `package quota` 且导入 `deploy`；`xrayconfig` 已导入 `quota`，故不能在这些同包测试中再 import `xrayconfig` 形成环。窄组合证明放在现有 `xrayconfig` 测试包并复用可用 fixture；若有更小无环方案先向 PM 给精确变化并更新 allowlist。PM08 xray/deploy 产品、shared、Agent/IPC/周期/F12、schema/migration、`go.mod/go.sum`、全局 docs/catalog 均只读。删除业务代码或备用流程须先报告作用、原因、影响，按已有授权处理。
 
 最小真实证据：固定官方 Xray `26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`、现有二进制 `/work/xui/.local/pm08-n04-f07-1524/xray`（SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`）、生产 Node `OpenStateDB/MigrateStateDB` 与真实 F01、真实 `PrepareEffectiveConfig`/运行用户 reader/F08 provider。证明预过滤 VLESS 拒绝维持且零多余 F06/F08；混合重建前候选与重建后真实用户均无拒绝 VLESS、最多一次所需重启；纯 VLESS A 恢复旧文件先失败、当前有效文件或受控重建后成功；真实 provider/SQLite 失败保 cause/已完成部分。复用现有受控 systemctl/Core harness，只选新增行为的定向测试/编译、`gofmt`/diff-check；不重跑旧四片全矩阵。受控 harness 不证明生产 Agent/systemd ready。
 
