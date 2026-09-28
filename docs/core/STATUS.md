@@ -6,7 +6,7 @@
 
 当前Supervisor `01a0e93c-a01d-7883-892d-5f2a7421cb8f` 已实取最终#1655 1dc4fe23和11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根及capi自有环境/sudo。前任01a0e91f原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；42直属历史Role accepted、inbox空。[#1657真实接手](https://github.com/wcyws/xui/issues/1657#issuecomment-5875953005)已闭合。[本轮原文](../archive/2026-09-29_USER_SOURCE_RETENTION_TAKEOVER.md)/[接续记录](../archive/2026-09-29_SOURCE_RETENTION_CONTINUATION.md)保存实际核验与Reference。
 
-新[PM08 #1658](https://github.com/wcyws/xui/issues/1658)：fresh后冻结同次安装/F05/匹配策略成功到原始Bundle来源保留的最薄生产组合，只消费既有RetainAppliedBundle。保留同次原wire和真实阶段/cause，不写最终running状态、不实现恢复/Agent/IPC/周期/F12、不称完整Apply/ready；PM独占Worker/产品验收合并。原node-traffic树clean detached明确继续移交，真实启动及冻结另据后续回执。
+新[PM08 #1658](https://github.com/wcyws/xui/issues/1658)：fresh后冻结同次安装/F05/匹配策略成功到原始Bundle来源保留的最薄生产组合，只消费既有RetainAppliedBundle。保留同次原wire和真实阶段/cause，不写最终running状态、不实现恢复/Agent/IPC/周期/F12、不称完整Apply/ready；PM独占Worker/产品验收合并。原node-traffic树clean detached明确继续移交，实际PM thread01a0e942-7cc9-7403-843c-cfd6a27f81dd / 首turn01a0e942-7d9c-7e10-aeb7-2189ea26aa5d已从#1660 f9722599启动，双核Sol/max、danger-full-access/never，列表可见；PM fresh四blob与发布版现场相同，正在冻结，尚未产品交付。
 
 [PM08 #1651](https://github.com/wcyws/xui/issues/1651) CLOSED / [#1656](https://github.com/wcyws/xui/pull/1656) MERGED81d5a896a051cb0d82111e3b1178e1e0185da69f。新增InstallMatchedBundleWithPolicyCommit仅同次Install/F05成功后，以保留的完整TrafficPolicyJSON调用既有F04/PM10 singleton一次。缺store安装前拒绝，安装/F05错零策略提交，策略真实写错保成功安装/真实限制报告/旧策略与counter/原cause；来源/运行记录与必要恢复仍后继，不称完整Apply/ready。
 
