@@ -4,13 +4,15 @@
 
 ## 当前协调与工作方式
 
-本轮由用户提交[前任交接](../archive/2026-09-28_INBOUND_QUOTA_CONTINUATION.md)正式接续主线[#1403](https://github.com/wcyws/xui/issues/1403)。Supervisor `01a0e726-b830-7b93-bae4-96473a1ce353`已核前任自然completed/error=null/final交权并takeover原消息箱；前任会话保留可见。前轮仅工具修复/手动交接不延续为本轮停派。实际环境、保全与证据见[#1582本轮记录](../archive/2026-09-28_INBOUND_CONSUMER_RESUMPTION.md)。
+用户指定本任接手因额度不足停止的前任，继续主线 [#1403](https://github.com/wcyws/xui/issues/1403)。本任 `01a0e7af-778c-7182-a94e-80402c874d09` 已按 current 入口核实际环境、Git/GitHub/Role，并 takeover 原 SUPERVISOR 消息箱；前任 `01a0e726-b830-7b93-bae4-96473a1ce353` 最新 turn 为真实 HTTP 402 failed，保留可见，不冒称自然完成。用户原文、接手及收口证据见 [#1586 接管记录](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)。旧工具专项/手动交接不构成本轮停派。
 
-当前只续原PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) / [draft #1578](https://github.com/wcyws/xui/pull/1578)，thread `01a0e6a1-345b-7dc0-9c92-6a4d3b831452`，assigned `/home/capi/.codex/worktrees/inbound-quota/xui`、唯一分支 `codex/pm10-n06-f09-inbound-1572`。原合同保持：同次Plan和完整真实JSON按稳定InboundID核唯一业务vless/hysteria tag/protocol，调用真实RemoveInbound一次，不写状态或重启。PM拥有Worker、最小真实消费证明、验收合并和领域/catalog授权路径；Supervisor只管PM及全局一致性。F05/F10、Core重建后全部限制重施加、完整Apply/Agent/资格同步仍缺。
+PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR #1578](https://github.com/wcyws/xui/pull/1578) 已 MERGED `7e47ddcc`。消费者用同次 Plan/完整真实 JSON 按稳定 InboundID 核唯一业务 vless/hysteria tag/protocol，调用真实 RemoveInbound 一次，保留 cause，不写状态或重启。固定产品 `b9143809` 至 final `9d2b1351` 仅文档变化，final/merge 整树 `6c0b152f` 一致；PM 真实消费者→provider→固定 Xray 目标禁用、control/API 保持与 quota 验证 PASS。只证明当前 Core handler 被移除，不保证已有连接立即断开或重建后仍受限。
 
-真实provider [PM08 #1575/#1580](https://github.com/wcyws/xui/pull/1580)已合并 `505ec4e0`，本任已取得PM最终delivery253；固定产品caad31ee至final3cb66c39仅领域文档变化，final/merge整树76838b28一致，PM真实Core三项PASS/0FAIL-SKIP与proto再生cmp通过。PM已负责Worker验收/自然归档/树回收，Supervisor正在补前任指定工具取版并收口原PM `01a0e6a9-59f2-7602-a77b-3b7a40b6c3d3`，不重做产品。
+原 PM10 `01a0e6a1-345b-7dc0-9c92-6a4d3b831452` 最新 turn 自然 completed/error=null/final，delivery265 已取得；Worker 的验收、自然归档与树回收由 PM 完成。原领域 README/task 仍有待创建/待合并等旧动态句，由新 PM10 在自身文档内先纠正，Supervisor 取得后完成原 PM 管理验收和归档，不重做产品。原 PM08 provider [#1575/#1580](https://github.com/wcyws/xui/pull/1580) 已交 `505ec4e0`，其 delivery253/257、工具取版与自然归档已由前任核实；本轮不恢复该任务。
 
-工具[#1581](https://github.com/wcyws/xui/pull/1581)merge `e0b017ee`及交接#1577 merge `b3da18e8`已在共享入口可用。两个PM原会话已收到精确取版要求；PM10实际取得provider及工具并经直接核对前仍不创建Worker。正式创建只按canonical单命令同连接create，不将底层桌面短窗口称为已修复。消息箱旧goal和PM旧blocked摘要不是当前任务合同。
+下一最小片为 PM10 [N06-F10 #1587](https://github.com/wcyws/xui/issues/1587)：复用已交入站禁用链，让节点 A 耗尽时全部业务用户不可用并保留管理通道。PM 负责完整冻结、唯一 Worker、最小真实消费证明、产品验收合并和领域/catalog 授权路径；Supervisor 只管 PM 及全局一致性。正式启动与实际取版以接管记录和消息箱为准。F05、Core 重建后全部限制重施加、完整 Apply/Push/Agent/资格同步仍缺。
+
+角色工具 [#1585](https://github.com/wcyws/xui/pull/1585) merge `a4fa287d` 已在共享入口可用；新 PM 从包含该版本及本轮状态的基线启动。正式创建/继任/接手只按 [统一操作](CODEX_ROLE_WORKFLOW.md)，不将底层桌面短窗口称为已修复。消息箱旧 goal 和前任 blocked 摘要不是当前合同。
 
 PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)产品已交：初次[#1569](https://github.com/wcyws/xui/pull/1569) merge `f2907718`；真实运行/恢复补交[#1570](https://github.com/wcyws/xui/pull/1570) merge `e8424eec`；领域事实[#1571](https://github.com/wcyws/xui/pull/1571) merge `8b90087e`。`ApplyHysteriaClientChanges` 从同次完整真实配置与完整计划，按实际Hysteria tag/统计email构造全部完整允许用户集合（可空），保留原client认证字段和其他配置，一次调用生产N04-F09并直接传回真实结果/cause。Plan/maps不是认证来源。
 
@@ -44,7 +46,7 @@ F01 Plan不是已执行回报，也不含认证凭据；已交PM08添加provider
 
 [#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；前轮hysteria-consumer也已由真实native工具归档attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206`，clean `8b90087e`目录/Git登记及所附local分支仍在，远端已删除；本次接管native list_artifacts未附带两个旧artifact，无法跨chat以旧artifact identity回收，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
 
-本轮派遣前fresh核（2026-09-28 06:06 UTC）40个远端heads/35个openPR无未解释孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。N06-F09为quota enforcement主线必需依赖，不可投；本片相关Reserve由PM按实际Reference/接口变化自然复核后返回具体结果，不把前轮none当本轮回执。文档及产品分支随各自生命周期管理，动态事实使用前重查。
+本任派遣前 fresh 核（2026-09-28）40 个远端 heads/35 个 open PR，无未解释孤儿，四个无 PR 的 zcode heads 按既有保全保持；四 Zcode 公开标签的 Issue/PR 队列为空。F09 最终回执无新 Reference/UI corpus/asset/formatter 触发；F10 为 quota enforcement 主线必需依赖不可投，相关 Reserve 由本片 PM 自然复核。动态事实使用前重查。
 
 ## 当前产品推进
 
@@ -162,7 +164,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08消费者已交；N06-F09/F10消费者及完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08/F09消费者已交；N06-F10节点禁用及完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
