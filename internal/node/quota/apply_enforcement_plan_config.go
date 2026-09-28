@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"reflect"
 
 	"github.com/wcyws/xui/internal/node/xray"
 )
@@ -162,4 +163,81 @@ func jsonError(err error) error {
 		return err
 	}
 	return fmt.Errorf("missing or invalid value")
+}
+
+// matchEffectiveConfig checks that the caller's prepared candidate contains
+// exactly the users allowed by the plan, with authentication from the original.
+func matchEffectiveConfig(plan EnforcementPlan, original, effective []byte) error {
+	type inboundConfig struct {
+		Tag      string `json:"tag"`
+		Protocol string `json:"protocol"`
+		Settings struct {
+			Clients []json.RawMessage `json:"clients"`
+		} `json:"settings"`
+	}
+	var source, candidate struct {
+		Inbounds []inboundConfig `json:"inbounds"`
+	}
+	if err := json.Unmarshal(original, &source); err != nil {
+		return fmt.Errorf("decode original: %w", err)
+	}
+	if err := json.Unmarshal(effective, &candidate); err != nil || candidate.Inbounds == nil {
+		return fmt.Errorf("effective config needs an inbounds array: %w", jsonError(err))
+	}
+	byTag := make(map[string]inboundConfig, len(source.Inbounds))
+	for _, inbound := range source.Inbounds {
+		if inbound.Protocol == "vless" || inbound.Protocol == "hysteria" {
+			byTag[inbound.Tag] = inbound
+		}
+	}
+	plans := make(map[string]InboundPlan, len(plan.Inbounds))
+	for _, inbound := range plan.Inbounds {
+		plans[inbound.XrayTag] = inbound
+	}
+	seen := make(map[string]bool, len(plan.Inbounds))
+	for _, inbound := range candidate.Inbounds {
+		if inbound.Protocol != "vless" && inbound.Protocol != "hysteria" {
+			continue
+		}
+		planned, exists := plans[inbound.Tag]
+		if !exists || seen[inbound.Tag] || planned.Protocol != inbound.Protocol || inbound.Settings.Clients == nil {
+			return fmt.Errorf("effective inbound %q has unmatched tag, protocol or clients", inbound.Tag)
+		}
+		seen[inbound.Tag] = true
+		originalInbound := byTag[inbound.Tag]
+		originalClients := make(map[string]any, len(originalInbound.Settings.Clients))
+		for _, raw := range originalInbound.Settings.Clients {
+			var object map[string]any
+			if err := json.Unmarshal(raw, &object); err != nil {
+				return fmt.Errorf("original inbound %q client: %w", inbound.Tag, err)
+			}
+			originalClients[object["email"].(string)] = object
+		}
+		allowed := make(map[string]bool, len(planned.Members))
+		if plan.Node.Allowed && planned.Decision.Allowed {
+			for _, member := range planned.Members {
+				if member.Decision.Allowed {
+					allowed[member.XrayUserStatIdentity] = true
+				}
+			}
+		}
+		if len(inbound.Settings.Clients) != len(allowed) {
+			return fmt.Errorf("effective inbound %q client count differs from allowed plan", inbound.Tag)
+		}
+		for _, raw := range inbound.Settings.Clients {
+			var object map[string]any
+			if err := json.Unmarshal(raw, &object); err != nil {
+				return fmt.Errorf("effective inbound %q client: %w", inbound.Tag, err)
+			}
+			email, ok := object["email"].(string)
+			if !ok || !allowed[email] || !reflect.DeepEqual(object, originalClients[email]) {
+				return fmt.Errorf("effective inbound %q has extra, duplicate or changed authentication client", inbound.Tag)
+			}
+			delete(allowed, email)
+		}
+	}
+	if len(seen) != len(plans) {
+		return fmt.Errorf("effective config is missing a planned business inbound")
+	}
+	return nil
 }
