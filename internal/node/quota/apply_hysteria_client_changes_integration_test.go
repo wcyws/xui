@@ -174,6 +174,31 @@ func TestApplyHysteriaClientChangesAgainstPinnedXray(t *testing.T) {
 	runtimeAssertHysteriaRoundTrip(t, binary, targetPort, keep["auth"].(string), pin, echo, payload, true)
 	runtimeAssertHysteriaRoundTrip(t, binary, targetPort, drop["auth"].(string), pin, echo, payload, false)
 	runtimeAssertHysteriaRoundTrip(t, binary, controlPort, control["auth"].(string), pin, echo, payload, true)
+
+	recoveryChanges := HysteriaClientChanges{
+		Core:           core,
+		CompleteConfig: config,
+		Plan: EnforcementPlan{Inbounds: []InboundPlan{
+			{XrayTag: "target", Protocol: "hysteria", Members: []MemberPlan{
+				{XrayUserStatIdentity: keep["email"].(string), Decision: Decision{Allowed: true}},
+				{XrayUserStatIdentity: drop["email"].(string), Decision: Decision{Allowed: true}},
+			}},
+			{XrayTag: "control", Protocol: "hysteria", Members: []MemberPlan{
+				{XrayUserStatIdentity: control["email"].(string), Decision: Decision{Allowed: true}},
+			}},
+		}},
+	}
+	recoveryResult, recoveryErr := ApplyHysteriaClientChanges(context.Background(), xray.NewRuntimeStatusProvider(), recoveryChanges)
+	if recoveryErr != nil || !recoveryResult.ConfigReplaced || recoveryResult.RuntimeStatus.PID <= 0 {
+		t.Fatalf("quota→N04-F09 recovery runtime result=%#v error=%v", recoveryResult, recoveryErr)
+	}
+	if got := runtimeCountLines(t, serviceCommands); got != 4 {
+		t.Fatalf("controlled systemctl calls after recovery=%d, want two restarts and two status reads", got)
+	}
+
+	runtimeAssertHysteriaRoundTrip(t, binary, targetPort, keep["auth"].(string), pin, echo, payload, true)
+	runtimeAssertHysteriaRoundTrip(t, binary, targetPort, drop["auth"].(string), pin, echo, payload, true)
+	runtimeAssertHysteriaRoundTrip(t, binary, controlPort, control["auth"].(string), pin, echo, payload, true)
 }
 
 type pinnedHysteriaConfigProvider struct {
