@@ -1,9 +1,11 @@
 package quota
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
 
@@ -20,14 +22,15 @@ type EnforcementRuntime interface {
 }
 
 type ApplyEnforcementRequest struct {
-	Plan           EnforcementPlan
-	RevisionID     string
-	CoreType       string
-	Core           xray.ConfiguredCore
-	CompleteConfig []byte
-	APIAddress     string
-	Previous       *ApplyReport
-	RebuiltStatus  *xray.RuntimeStatus
+	Plan            EnforcementPlan
+	RevisionID      string
+	CoreType        string
+	Core            xray.ConfiguredCore
+	CompleteConfig  []byte
+	EffectiveConfig []byte
+	APIAddress      string
+	Previous        *ApplyReport
+	RebuiltStatus   *xray.RuntimeStatus
 }
 
 type ApplyAction struct {
@@ -73,6 +76,9 @@ func ApplyEnforcementPlan(ctx context.Context, runtime EnforcementRuntime, repor
 	if err != nil {
 		return result, fmt.Errorf("quota: ApplyEnforcementPlan: match plan and complete config: %w", err)
 	}
+	if err := matchEffectiveConfig(request.Plan, request.CompleteConfig, request.EffectiveConfig); err != nil {
+		return result, fmt.Errorf("quota: ApplyEnforcementPlan: match effective config: %w", err)
+	}
 	boot, err := runtime.GetXrayBootID(ctx)
 	if err != nil {
 		return result, fmt.Errorf("quota: ApplyEnforcementPlan: current Core boot: %w", err)
@@ -97,6 +103,14 @@ func ApplyEnforcementPlan(ctx context.Context, runtime EnforcementRuntime, repor
 	}
 
 	users := xray.NewUserProvider(request.APIAddress)
+	if result.CoreRebuilt {
+		if err := checkEffectiveFile(request.Core.ConfigPath, request.EffectiveConfig); err != nil {
+			return result, err
+		}
+		if err := checkRunningUsers(ctx, runtime, users, request.Plan, result.CoreBootID); err != nil {
+			return result, err
+		}
+	}
 	// A caller-observed rebuild always enters the full branch. Persisted rows
 	// are considered only with a complete same-boot receipt.
 	if !result.CoreRebuilt {
@@ -111,6 +125,9 @@ func ApplyEnforcementPlan(ctx context.Context, runtime EnforcementRuntime, repor
 			// RemoveInbound deletes whole handlers. Rebuild from the caller's
 			// same-revision active file, then apply every current restriction.
 			if !targets.hasHysteria {
+				if err := checkEffectiveFile(request.Core.ConfigPath, request.EffectiveConfig); err != nil {
+					return result, err
+				}
 				status, err := runtime.RestartActive(ctx)
 				if err != nil {
 					return result, fmt.Errorf("quota: ApplyEnforcementPlan: restore handlers: %w", err)
@@ -123,7 +140,10 @@ func ApplyEnforcementPlan(ctx context.Context, runtime EnforcementRuntime, repor
 				}
 				result.Actions = append(result.Actions, ApplyAction{Kind: "restart_active"})
 				result.CoreRebuilt = true
-				return applyFullAllowed(ctx, runtime, users, reports, request, targets, result)
+				if err := checkRunningUsers(ctx, runtime, users, request.Plan, result.CoreBootID); err != nil {
+					return result, err
+				}
+				return recordFullAllowed(ctx, runtime, reports, request, targets, result)
 			}
 			return applyFullAllowed(ctx, runtime, users, reports, request, targets, result)
 		}
@@ -174,7 +194,7 @@ func ApplyEnforcementPlan(ctx context.Context, runtime EnforcementRuntime, repor
 	if !request.Plan.Node.Allowed {
 		return applyDisabledNode(ctx, runtime, users, reports, request, targets, result)
 	}
-	return applyFullAllowed(ctx, runtime, users, reports, request, targets, result)
+	return recordFullAllowed(ctx, runtime, reports, request, targets, result)
 }
 
 type applyOldDecisions struct {
@@ -243,36 +263,30 @@ func applyDisabledNode(ctx context.Context, runtime EnforcementRuntime, users *x
 }
 
 func applyFullAllowed(ctx context.Context, runtime EnforcementRuntime, users *xray.UserProvider, reports *enforcement.EnforcementRepo, request ApplyEnforcementRequest, targets applyTargets, result ApplyReport) (ApplyReport, error) {
-	if targets.hasHysteria {
-		oldBoot := result.CoreBootID
-		replaced, err := ApplyHysteriaClientChanges(ctx, runtime, HysteriaClientChanges{Plan: request.Plan, Core: request.Core, CompleteConfig: request.CompleteConfig})
-		result.ConfigReplaced = replaced.ConfigReplaced
-		if replaced.ConfigReplaced {
-			result.Actions = append(result.Actions, ApplyAction{Kind: "replace_hysteria_users"})
-		}
-		if err != nil {
-			return result, fmt.Errorf("quota: ApplyEnforcementPlan: replace Hysteria users: %w", err)
-		}
-		if replaced.RuntimeStatus.PID <= 0 {
-			return result, fmt.Errorf("quota: ApplyEnforcementPlan: Hysteria restart returned non-positive PID")
-		}
-		if err := adoptRebuiltBoot(ctx, runtime, &result, oldBoot, replaced.RuntimeStatus.PID); err != nil {
-			return result, err
-		}
-		result.Actions = append(result.Actions, ApplyAction{Kind: "restart_active"})
-		result.CoreRebuilt = true
+	oldBoot := result.CoreBootID
+	replaced, err := ApplyHysteriaClientChanges(ctx, runtime, HysteriaClientChanges{Plan: request.Plan, Core: request.Core, CompleteConfig: request.CompleteConfig, EffectiveConfig: request.EffectiveConfig})
+	result.ConfigReplaced = replaced.ConfigReplaced
+	if replaced.ConfigReplaced {
+		result.Actions = append(result.Actions, ApplyAction{Kind: "replace_hysteria_users"})
 	}
-	for _, client := range targets.clients {
-		if client.decision.Allowed {
-			continue
-		}
-		for _, target := range client.vless {
-			if err := DisableVLESSClient(ctx, users, VLESSClientBinding{Email: target.email, InboundTags: []string{target.tag}}); err != nil {
-				return result, fmt.Errorf("quota: ApplyEnforcementPlan client_id=%q inbound_id=%q: %w", client.id, target.inboundID, err)
-			}
-			result.Actions = append(result.Actions, ApplyAction{Kind: "remove_vless_user", InboundID: target.inboundID, ClientID: client.id})
-		}
+	if err != nil {
+		return result, fmt.Errorf("quota: ApplyEnforcementPlan: replace Hysteria users: %w", err)
 	}
+	if replaced.RuntimeStatus.PID <= 0 {
+		return result, fmt.Errorf("quota: ApplyEnforcementPlan: Hysteria restart returned non-positive PID")
+	}
+	if err := adoptRebuiltBoot(ctx, runtime, &result, oldBoot, replaced.RuntimeStatus.PID); err != nil {
+		return result, err
+	}
+	result.Actions = append(result.Actions, ApplyAction{Kind: "restart_active"})
+	result.CoreRebuilt = true
+	if err := checkRunningUsers(ctx, runtime, users, request.Plan, result.CoreBootID); err != nil {
+		return result, err
+	}
+	return recordFullAllowed(ctx, runtime, reports, request, targets, result)
+}
+
+func recordFullAllowed(ctx context.Context, runtime EnforcementRuntime, reports *enforcement.EnforcementRepo, request ApplyEnforcementRequest, targets applyTargets, result ApplyReport) (ApplyReport, error) {
 	if err := checkApplyBoot(ctx, runtime, result.CoreBootID); err != nil {
 		return result, err
 	}
@@ -294,6 +308,47 @@ func applyFullAllowed(ctx context.Context, runtime EnforcementRuntime, users *xr
 	}
 	result.Complete = true
 	return result, nil
+}
+
+func checkEffectiveFile(path string, effective []byte) error {
+	active, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("quota: ApplyEnforcementPlan: read current effective file: %w", err)
+	}
+	if !bytes.Equal(active, effective) {
+		return fmt.Errorf("quota: ApplyEnforcementPlan: current effective file differs from plan candidate")
+	}
+	return nil
+}
+
+func checkRunningUsers(ctx context.Context, runtime EnforcementRuntime, users *xray.UserProvider, plan EnforcementPlan, boot string) error {
+	if err := checkApplyBoot(ctx, runtime, boot); err != nil {
+		return err
+	}
+	for _, inbound := range plan.Inbounds {
+		actual, err := users.GetInboundUserEmails(ctx, inbound.XrayTag)
+		if err != nil {
+			return fmt.Errorf("quota: ApplyEnforcementPlan: read running inbound %q users: %w", inbound.XrayTag, err)
+		}
+		allowed := make(map[string]bool, len(inbound.Members))
+		if plan.Node.Allowed && inbound.Decision.Allowed {
+			for _, member := range inbound.Members {
+				if member.Decision.Allowed {
+					allowed[member.XrayUserStatIdentity] = true
+				}
+			}
+		}
+		if len(actual) != len(allowed) {
+			return fmt.Errorf("quota: ApplyEnforcementPlan: running inbound %q user set differs from plan", inbound.XrayTag)
+		}
+		for _, email := range actual {
+			if !allowed[email] {
+				return fmt.Errorf("quota: ApplyEnforcementPlan: running inbound %q user set differs from plan", inbound.XrayTag)
+			}
+			delete(allowed, email)
+		}
+	}
+	return checkApplyBoot(ctx, runtime, boot)
 }
 
 func recordApply(reports *enforcement.EnforcementRepo, result *ApplyReport, kind, id string, decision Decision) error {

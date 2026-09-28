@@ -128,6 +128,12 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 		}
 		return p
 	}
+	effective := fixtureEffectiveClients(t, complete, map[string][]string{
+		"business-target": {}, "business-control": {controlEmail},
+	})
+	if err := os.WriteFile(active, effective, 0o600); err != nil {
+		t.Fatal(err)
+	}
 
 	process := exec.Command(binary, "run", "-c", active)
 	var logs bytes.Buffer
@@ -168,14 +174,14 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 	if err != nil || initial.PID != process.Process.Pid {
 		t.Fatalf("initial production runtime status = %#v, %v", initial, err)
 	}
-	request := ApplyEnforcementRequest{Plan: plan(), RevisionID: revision, CoreType: "xray", Core: core, CompleteConfig: fromBundle, APIAddress: api, RebuiltStatus: &initial}
+	request := ApplyEnforcementRequest{Plan: plan(), RevisionID: revision, CoreType: "xray", Core: core, CompleteConfig: fromBundle, EffectiveConfig: effective, APIAddress: api, RebuiltStatus: &initial}
 	unproven := request
 	unproven.RebuiltStatus = nil
 	if receipt, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, unproven); err == nil || receipt.Complete || len(receipt.Actions) != 0 || len(receipt.Recorded) != 0 {
 		t.Fatalf("unproven live PID was accepted: %#v, %v", receipt, err)
 	}
 	first, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, request)
-	if err != nil || !first.Complete || !first.CoreRebuilt || len(first.Actions) != 1 || first.Actions[0].Kind != "remove_vless_user" {
+	if err != nil || !first.Complete || !first.CoreRebuilt || len(first.Actions) != 0 {
 		t.Fatalf("first full apply = %#v, %v", first, err)
 	}
 	payload := []byte("f05-current-restrictions")
@@ -204,6 +210,7 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.Plan = plan()
+	request.EffectiveConfig = complete
 	restored, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, request)
 	if err != nil || !restored.Complete || restored.CoreRebuilt || len(restored.Actions) != 1 || restored.Actions[0].Kind != "add_vless_user" {
 		t.Fatalf("same-boot VLESS restoration = %#v, %v", restored, err)
@@ -218,13 +225,14 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.Plan = plan()
+	request.EffectiveConfig = effective
 	rebuilt, err := runtime.RestartActive(ctx)
 	if err != nil || rebuilt.PID <= 0 {
 		t.Fatalf("controlled production restart = %#v, %v", rebuilt, err)
 	}
 	request.RebuiltStatus = &rebuilt
 	fullAgain, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, request)
-	if err != nil || !fullAgain.Complete || !fullAgain.CoreRebuilt || fullAgain.CoreBootID == restored.CoreBootID || len(fullAgain.Actions) != 1 {
+	if err != nil || !fullAgain.Complete || !fullAgain.CoreRebuilt || fullAgain.CoreBootID == restored.CoreBootID || len(fullAgain.Actions) != 0 {
 		t.Fatalf("post-rebuild full restrictions = %#v, %v", fullAgain, err)
 	}
 	assertEnableVLESSAuthFails(t, target, targetUUID, echo, payload)
@@ -240,6 +248,7 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.Plan = plan()
+	request.EffectiveConfig = fixtureEffectiveClients(t, complete, map[string][]string{"business-target": {}, "business-control": {}})
 	if err := xray.NewUserProvider(api).RemoveInbound(ctx, "business-control"); err != nil {
 		t.Fatal(err)
 	}
@@ -266,6 +275,9 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 	if _, err := db.Exec(`CREATE TRIGGER fail_second_enforcement_row BEFORE UPDATE ON enforcement_states
 		WHEN NEW.scope_type = 'inbound' AND NEW.scope_id = 'control-inbound'
 		BEGIN SELECT RAISE(FAIL, 'second inbound report rejected'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(active, request.EffectiveConfig, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	rebuilt, err = runtime.RestartActive(ctx)
@@ -297,10 +309,14 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.Plan = plan()
+	request.EffectiveConfig = effective
 	request.Previous, request.RebuiltStatus = &nodeDisabled, nil
+	if err := os.WriteFile(active, effective, 0o600); err != nil {
+		t.Fatal(err)
+	}
 	restoredHandler, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, request)
 	if err != nil || !restoredHandler.Complete || !restoredHandler.CoreRebuilt || restoredHandler.CoreBootID == nodeDisabled.CoreBootID ||
-		len(restoredHandler.Actions) != 2 || restoredHandler.Actions[0].Kind != "restart_active" || restoredHandler.Actions[1].Kind != "remove_vless_user" {
+		len(restoredHandler.Actions) != 1 || restoredHandler.Actions[0].Kind != "restart_active" {
 		t.Fatalf("whole-handler recovery/full restrictions = %#v, %v", restoredHandler, err)
 	}
 	assertEnableVLESSAuthFails(t, target, targetUUID, echo, payload)
@@ -309,7 +325,40 @@ func TestApplyEnforcementPlanAgainstPinnedXray(t *testing.T) {
 
 func applyInt64(value int64) *int64 { return &value }
 
-func TestApplyEnforcementPlanHysteriaRestartReappliesVLESS(t *testing.T) {
+// fixtureEffectiveClients supplies known test inputs in this package. The
+// production preparation and F05 pairing are exercised together in xrayconfig.
+func fixtureEffectiveClients(t *testing.T, original []byte, keep map[string][]string) []byte {
+	t.Helper()
+	var config map[string]any
+	if err := json.Unmarshal(original, &config); err != nil {
+		t.Fatal(err)
+	}
+	for _, value := range config["inbounds"].([]any) {
+		inbound := value.(map[string]any)
+		emails, business := keep[inbound["tag"].(string)]
+		if !business {
+			continue
+		}
+		settings := inbound["settings"].(map[string]any)
+		clients := make([]any, 0, len(emails))
+		for _, value := range settings["clients"].([]any) {
+			client := value.(map[string]any)
+			for _, email := range emails {
+				if client["email"] == email {
+					clients = append(clients, client)
+				}
+			}
+		}
+		settings["clients"] = clients
+	}
+	result, err := json.Marshal(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return result
+}
+
+func TestApplyEnforcementPlanHysteriaRestartKeepsVLESSFiltered(t *testing.T) {
 	binary := os.Getenv("XRAY_BINARY")
 	if binary == "" {
 		t.Skip("set XRAY_BINARY to run the pinned official Xray integration test")
@@ -340,8 +389,11 @@ func TestApplyEnforcementPlanHysteriaRestartReappliesVLESS(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	initialEffective := fixtureEffectiveClients(t, complete, map[string][]string{
+		"target": {controlEmail}, "control": {}, "vless-denied": {},
+	})
 	active := filepath.Join(root, "active.json")
-	if err := os.WriteFile(active, complete, 0o600); err != nil {
+	if err := os.WriteFile(active, initialEffective, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := xray.TestConfig(binary, active); err != nil {
@@ -437,10 +489,10 @@ func TestApplyEnforcementPlanHysteriaRestartReappliesVLESS(t *testing.T) {
 		t.Fatalf("initial mixed runtime status = %#v, %v", initial, err)
 	}
 	request := ApplyEnforcementRequest{Plan: plan(), RevisionID: "mixed-revision", CoreType: "xray",
-		Core: xray.ConfiguredCore{Binary: binary, ConfigPath: active}, CompleteConfig: complete, APIAddress: api, RebuiltStatus: &initial}
+		Core: xray.ConfiguredCore{Binary: binary, ConfigPath: active}, CompleteConfig: complete, EffectiveConfig: initialEffective, APIAddress: api, RebuiltStatus: &initial}
 	stateRepo := enforcement.NewEnforcementRepo(db)
 	first, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, request)
-	if err != nil || !first.Complete || !first.ConfigReplaced || !first.CoreRebuilt || len(first.Actions) != 3 {
+	if err != nil || !first.Complete || first.ConfigReplaced || !first.CoreRebuilt || len(first.Actions) != 0 {
 		t.Fatalf("initial Hysteria/VLESS plan = %#v, %v", first, err)
 	}
 	payload := []byte("f05-hysteria-reapply")
@@ -452,15 +504,18 @@ func TestApplyEnforcementPlanHysteriaRestartReappliesVLESS(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.Plan = plan()
+	request.EffectiveConfig = fixtureEffectiveClients(t, complete, map[string][]string{
+		"target": {hyEmail, controlEmail}, "control": {}, "vless-denied": {},
+	})
 	request.Previous, request.RebuiltStatus = &first, nil
 	second, err := ApplyEnforcementPlan(ctx, runtime, stateRepo, request)
 	if err != nil || !second.Complete || !second.CoreRebuilt || !second.ConfigReplaced || second.CoreBootID == first.CoreBootID ||
-		!reflect.DeepEqual(second.Actions, []ApplyAction{{Kind: "replace_hysteria_users"}, {Kind: "restart_active"}, {Kind: "remove_vless_user", InboundID: "vless-id", ClientID: "vless-denied"}}) {
-		t.Fatalf("Hysteria change/full VLESS reapplication = %#v, %v", second, err)
+		!reflect.DeepEqual(second.Actions, []ApplyAction{{Kind: "replace_hysteria_users"}, {Kind: "restart_active"}}) {
+		t.Fatalf("Hysteria change/filtered VLESS restart = %#v, %v", second, err)
 	}
 	runtimeAssertHysteriaRoundTrip(t, binary, hyPort, "recover-auth", pin, hyEcho, payload, true)
 	assertEnableVLESSAuthFails(t, vless, vlessUUID, vlessEcho, payload)
-	if data, err := os.ReadFile(commands); err != nil || strings.Count(string(data), "restart\n") != 2 {
+	if data, err := os.ReadFile(commands); err != nil || strings.Count(string(data), "restart\n") != 1 {
 		t.Fatalf("wanted one controlled restart per Hysteria change: %v, %q", err, data)
 	}
 	// The real F08 provider has already replaced the active file when this
@@ -471,6 +526,7 @@ func TestApplyEnforcementPlanHysteriaRestartReappliesVLESS(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.Plan = plan()
+	request.EffectiveConfig = initialEffective
 	request.Previous = &second
 	failingSystemctl := `#!/bin/sh
 case "$1" in
@@ -555,7 +611,7 @@ func TestApplyEnforcementPlanSharedClientReportsOnlyAfterAllTargets(t *testing.T
 		t.Fatalf("shared-client Core status = %#v, %v", status, err)
 	}
 	request := ApplyEnforcementRequest{Plan: plan, RevisionID: "shared-revision", CoreType: "xray",
-		Core: xray.ConfiguredCore{Binary: binary, ConfigPath: active}, CompleteConfig: complete,
+		Core: xray.ConfiguredCore{Binary: binary, ConfigPath: active}, CompleteConfig: complete, EffectiveConfig: complete,
 		APIAddress: api, RebuiltStatus: &status}
 	receipt, err := ApplyEnforcementPlan(ctx, runtime, reports, request)
 	if err != nil || !receipt.Complete || len(receipt.Actions) != 0 {
@@ -568,6 +624,9 @@ func TestApplyEnforcementPlanSharedClientReportsOnlyAfterAllTargets(t *testing.T
 		plan.Inbounds[index].Members[0].Decision = Decision{Reason: "quota_exhausted"}
 	}
 	request.Plan, request.Previous, request.RebuiltStatus = plan, &receipt, nil
+	request.EffectiveConfig = fixtureEffectiveClients(t, complete, map[string][]string{
+		"vless-requested-a": {controlEmail}, "vless-requested-b": {controlEmail}, "vless-untouched": {controlEmail},
+	})
 	partial, err := ApplyEnforcementPlan(ctx, runtime, reports, request)
 	if err == nil || !strings.Contains(err.Error(), "vless-requested-b") || partial.Complete ||
 		!reflect.DeepEqual(partial.Actions, []ApplyAction{{Kind: "remove_vless_user", InboundID: "inbound-0", ClientID: "shared-target"}}) ||

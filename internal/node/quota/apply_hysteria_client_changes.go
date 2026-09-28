@@ -8,12 +8,13 @@ import (
 	"github.com/wcyws/xui/internal/node/xray"
 )
 
-// HysteriaClientChanges contains the complete plan and the complete Xray
-// configuration from the same caller snapshot.
+// HysteriaClientChanges keeps the original authentication source separate
+// from the optional whole effective candidate supplied by F05.
 type HysteriaClientChanges struct {
-	Plan           EnforcementPlan
-	Core           xray.ConfiguredCore
-	CompleteConfig []byte
+	Plan            EnforcementPlan
+	Core            xray.ConfiguredCore
+	CompleteConfig  []byte
+	EffectiveConfig []byte
 }
 
 // HysteriaUserReplacer is the narrow N04-F09 seam consumed by this function.
@@ -32,7 +33,11 @@ func ApplyHysteriaClientChanges(ctx context.Context, provider HysteriaUserReplac
 		return xray.ReplaceHysteriaUsersResult{}, fmt.Errorf("quota: ApplyHysteriaClientChanges: nil provider")
 	}
 
-	filtered, err := filterHysteriaConfig(changes.Plan, changes.CompleteConfig)
+	config := changes.CompleteConfig
+	if changes.EffectiveConfig != nil {
+		config = changes.EffectiveConfig
+	}
+	filtered, err := filterHysteriaConfig(changes.Plan, config)
 	if err != nil {
 		return xray.ReplaceHysteriaUsersResult{}, fmt.Errorf("quota: ApplyHysteriaClientChanges: %w", err)
 	}

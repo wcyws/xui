@@ -98,6 +98,31 @@ func TestApplyHysteriaClientChangesAllowsEmptySet(t *testing.T) {
 	}
 }
 
+func TestApplyHysteriaClientChangesUsesWholeEffectiveCandidate(t *testing.T) {
+	complete := []byte(`{"inbounds":[{"tag":"vless","protocol":"vless","settings":{"clients":[{"id":"keep","email":"keep@example.test"},{"id":"drop","email":"drop@example.test"}]}},{"tag":"hy","protocol":"hysteria","settings":{"clients":[{"auth":"keep-auth","email":"keep@example.test"},{"auth":"drop-auth","email":"drop@example.test"}]}}]}`)
+	effective := []byte(`{"inbounds":[{"tag":"vless","protocol":"vless","settings":{"clients":[{"id":"keep","email":"keep@example.test"}]}},{"tag":"hy","protocol":"hysteria","settings":{"clients":[{"auth":"keep-auth","email":"keep@example.test"}]}}]}`)
+	plan := EnforcementPlan{Inbounds: []InboundPlan{{XrayTag: "hy", Protocol: "hysteria", Members: []MemberPlan{{XrayUserStatIdentity: "keep@example.test", Decision: Decision{Allowed: true}}, {XrayUserStatIdentity: "drop@example.test", Decision: Decision{Reason: "quota_exhausted"}}}}}}
+	provider := &hysteriaChangesProvider{}
+	_, err := ApplyHysteriaClientChanges(context.Background(), provider, HysteriaClientChanges{Plan: plan, CompleteConfig: complete, EffectiveConfig: effective})
+	if err != nil || provider.calls != 1 {
+		t.Fatalf("effective candidate was not supplied once: calls=%d error=%v", provider.calls, err)
+	}
+	var root struct {
+		Inbounds []struct {
+			Settings struct {
+				Clients []json.RawMessage `json:"clients"`
+			} `json:"settings"`
+		} `json:"inbounds"`
+	}
+	if err := json.Unmarshal(provider.config, &root); err != nil || len(root.Inbounds) != 2 ||
+		len(root.Inbounds[0].Settings.Clients) != 1 || len(root.Inbounds[1].Settings.Clients) != 1 {
+		t.Fatalf("whole candidate reintroduced denied users: %s, %v", provider.config, err)
+	}
+	if !bytesEqual(complete, []byte(`{"inbounds":[{"tag":"vless","protocol":"vless","settings":{"clients":[{"id":"keep","email":"keep@example.test"},{"id":"drop","email":"drop@example.test"}]}},{"tag":"hy","protocol":"hysteria","settings":{"clients":[{"auth":"keep-auth","email":"keep@example.test"},{"auth":"drop-auth","email":"drop@example.test"}]}}]}`)) {
+		t.Fatal("original authentication source was changed")
+	}
+}
+
 func TestApplyHysteriaClientChangesRejectsInvalidInputWithoutProvider(t *testing.T) {
 	cause := errors.New("provider must not be called")
 	for _, test := range []struct {
