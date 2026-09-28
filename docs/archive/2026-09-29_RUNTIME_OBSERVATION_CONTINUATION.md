@@ -32,6 +32,6 @@ Reference实际核Xray-core5ca6f4b7 main/run.go73–108：test在server.Start前
 
 PM已fetch/read纯global源feeca6b06e8e740234978036ad139346efce97c3并原样集成为38c308fe43263761bcb35ff788c25941d820f4f9；handled385后Supervisor现场核两blob一致：STATUS da75e6f633ced8d17bb00fd0729656c6bd9674dc、接续0b632e8b9169acd3b75310dd5301f2bc5033595a。该时点Worker尚未创建，后续取得由PM核。
 
-唯一Draft[#1698](https://github.com/wcyws/xui/pull/1698)冻结fbbcc22cd244397c889dd15e9df0c04cf3eab31c；Supervisor实读33行完整[任务合同](../pm/PM08/workers/n08-f06-unavailable-observation-1693.md)与[冻结公开证据](https://github.com/wcyws/xui/issues/1693#issuecomment-5878559004)。现有FailureOutcome仅在候选检查已成功、一次恢复出错后直接调用真实N04-F05固定xray.service快照一次；零MainPID即时unavailable/空运行ID，正PID或读取错仍unknown，原应用/恢复/观察cause和部分事实保持，不猜旧revision。无新API字段/helper，成功/restored与记录分支保持。
+唯一Draft[#1698](https://github.com/wcyws/xui/pull/1698)冻结fbbcc22cd244397c889dd15e9df0c04cf3eab31c；Supervisor实读33行完整[任务合同](https://github.com/wcyws/xui/blob/fbbcc22cd244397c889dd15e9df0c04cf3eab31c/docs/pm/PM08/workers/n08-f06-unavailable-observation-1693.md)与[冻结公开证据](https://github.com/wcyws/xui/issues/1693#issuecomment-5878559004)。现有FailureOutcome仅在候选检查已成功、一次恢复出错后直接调用真实N04-F05固定xray.service快照一次；零MainPID即时unavailable/空运行ID，正PID或读取错仍unknown，原应用/恢复/观察cause和部分事实保持，不猜旧revision。无新API字段/helper，成功/restored与记录分支保持。
 
 不写unavailable单例，保留后继恢复选源所需的旧确认行；即时观察与持久事实分开，完整unchanged身份/其他失败记录/公开Apply/Agent/IPC/周期F12仍后继。Worker只可改两个既有FailureOutcome Go文件和任务，PM独占README。最小证据经真实入口/生产持久revision和Bundle/Node DB/完整策略及准确计数/官方Xray，真实应用与恢复失败后核零PID，以及正PID仍unknown；受控Start不称生产systemd/Agent，不重开前片全部矩阵。冻结符合已读产品、框架和职责，无新增跨PM冲突。
