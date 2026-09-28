@@ -6,7 +6,7 @@
 
 当前Supervisor `01a0e970-0920-7fa3-86ef-646b858dfd37` 已实取最终#1669 d68d48af与11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、自有环境/sudo。前任01a0e954原turn自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；44直属历史Role accepted、inbox空。[#1671真实接手](https://github.com/wcyws/xui/issues/1671#issuecomment-5876785220)已闭合。[本轮原文](../archive/2026-09-29_USER_FAILURE_RECOVERY_TAKEOVER.md)/[接续记录](../archive/2026-09-29_FAILURE_RECOVERY_CONTINUATION.md)保存核验与Reference。
 
-下一最小产品为[新PM08 #1672](https://github.com/wcyws/xui/issues/1672)：先按PRODUCT/框架/完整适用Function和真实provider/Reference，自主冻结成功记录之后的必要失败恢复/错误结果最薄可调用片。优先核既有已确认配置恢复及当前限制重施加，不合包完整Apply/全部失败记录/Agent/IPC/周期/F12。完整Apply最终须真实区分旧配置仍运行、已恢复和不可用；旧running行/来源可读不证明恢复，最新限制及counter保持。PM尚待实际创建；启动/交付以live证据更新。
+下一最小产品为[新PM08 #1672](https://github.com/wcyws/xui/issues/1672)：先按PRODUCT/框架/完整适用Function和真实provider/Reference，自主冻结成功记录之后的必要失败恢复/错误结果最薄可调用片。优先核既有已确认配置恢复及当前限制重施加，不合包完整Apply/全部失败记录/Agent/IPC/周期/F12。完整Apply最终须真实区分旧配置仍运行、已恢复和不可用；旧running行/来源可读不证明恢复，最新限制及counter保持。PM08-1672 thread01a0e975-dedf-7070-b649-36d4461a8eef/首turn01a0e975-dfaf-7a61-bc96-5f1d25c8be5f已实核Sol/max、danger-full-access/never、原node-traffic树/唯一分支及#1674基线e002dea3；正核合同/Reference，尚未交付产品。
 
 [PM08 #1665](https://github.com/wcyws/xui/issues/1665) CLOSED / [#1670](https://github.com/wcyws/xui/pull/1670) MERGED e0fcf5b5453718bb3a3259945481a9143b9b68d7。InstallMatchedBundleWithRunningRecord一次消费既有同次Install/F05/策略/原wire成功链，取返回manifest/实际Core经同库Running.Upsert保存，成功才Recorded非nil。前错零新记录，record真实错保此前事实/cause，不伪造恢复。完整失败恢复/错误记录、生产读取caller与Agent/最终Apply ready仍后继。
 

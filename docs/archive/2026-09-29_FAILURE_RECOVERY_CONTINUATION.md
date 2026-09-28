@@ -23,3 +23,9 @@ Reference实读：Xray-core 5ca6f4b7 main/run.go73–108区分配置test与serve
 原node-traffic树已核clean detachedd68d48af、44历史下级accepted无活动依赖，按用户明确授权继续移交新PM，不重建/改名/物理删native artifact。根本任使用唯一文档分支，收口回detached origin/main；main名占用旧归档managed树不处理。共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads、额度失败01a0e726保持；#1498不复用/强删、不阻塞产品。
 
 派遣前fresh四Zcode公开标签Issue/PR均空，Reserve287/288/289/292均OPEN；本片没有新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发，Apply主线禁投，none。观察40remote heads/35openPR，四无PRheads均指定保全；数量是本次观察。
+
+## 发布与实际启动
+
+[#1674](https://github.com/wcyws/xui/pull/1674)已合并e002dea3423ee86ff15fd1d9003a1f39fca4a0c6，doc0449789cd32dbe91ccd76223d247b478782d5904。4文档/250本地文件引用与用户原文逐字通过；提交前diff-check发现原文包装多一个尾空行，本次启动文档原位修正并重核，不把当时warning记为通过。原文正文不变。自身local/remote文档分支已回收，原node-traffic从clean detached同步后建唯一产品分支codex/pm08-n07-f04-recovery-1672。
+
+PM08-1672 thread01a0e975-dedf-7070-b649-36d4461a8eef / 首turn01a0e975-dfaf-7a61-bc96-5f1d25c8be5f已实际启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned原树与基线、真实rollout及modelProviders=[]列表可见。[启动回执](https://github.com/wcyws/xui/issues/1672#issuecomment-5876845249)只证明实际启动，产品和文档实取待后续证据。实际证据保存在.local/supervisor-failure-recovery-20260929/pm-start-verified.json。
