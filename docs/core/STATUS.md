@@ -4,9 +4,11 @@
 
 ## 当前协调与工作方式
 
-用户手动启动本轮继任后，最新明确[“PM自然停止后我手动交接”](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md#用户原文与本轮边界)。本任停止新增Function/PM/Reviewer派遣、不创建继任；#1564已完成已授权任务及唯一Worker链，PM最新自然final已验收/归档；本任收口并保留Supervisor可见，交用户手动接管。此停派只约束本轮。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一任手动交接已完成；本轮停派依据上方新指令。已完整取得[#1562发布版本](https://github.com/wcyws/xui/issues/1562#issuecomment-5857520999)与[Hysteria交接记录](../archive/2026-09-27_HYSTERIA_FUNCTION_FIRST_HANDOFF.md)；前任最新turn自然completed/error=null、最后final明确交还共享写入权，无在途PM/Reviewer后takeover原SUPERVISOR消息箱，保留历史记录和前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5861610703)。
+本轮由用户提交[前任完整交接](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md)手动启动，已授权继续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一轮“PM自然停止后我手动交接”已完成，仅约束上一轮；本轮按当前route持续推进。已实际取得[#1567最终发布](https://github.com/wcyws/xui/issues/1567#issuecomment-5864190647)：merge `0202b141`、交接blob `00bf18e969c27c9127d3405a625223e49563ef36`。前任最新turn自然completed/error=null且最后final明确交权；28个历史直属PM/Reviewer均accepted、未归档直属为零后takeover原SUPERVISOR消息箱，保留历史inbox/outbox及前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5864411847)。
 
-本任Supervisor `01a0e590-6ab1-7fd0-92c3-86966202b93e`，实核非空turn `01a0e590-6cb4-7ee0-8110-48f27a1d8161`、Astra/high、danger-full-access/never、capi自有环境、assigned `/work/xui`和独立列表可见。当前规则已实际读入；任务决策继续依据职责、框架/spec、真实依赖、最小结果与必要证明，不因上级冻结或已读而放宽。接管文档#1565/#1566已收口且PM实际取得；本轮手动交接由[#1567](https://github.com/wcyws/xui/issues/1567)记录，动态事实使用前fresh核，不从消息箱旧goal恢复历史任务。
+本任Supervisor `01a0e69c-4a25-7113-a5c5-f6cf4e537b65`，非空turn `01a0e69c-7fb5-72b1-94f2-ed1fc2e62dfe`；实际Astra/high、danger-full-access/never、capi自有环境、assigned `/work/xui`及独立列表可见。全局协调文档[#1573](https://github.com/wcyws/xui/issues/1573)，[本轮记录](../archive/2026-09-28_INBOUND_QUOTA_CONTINUATION.md)。
+
+当前唯一指派PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572)：真实入站禁用消费者，先实际读取Reference及已交provider，冻结最小输入输出和必要证据，PM独占Worker/产品验收合并。PM thread `01a0e6a1-345b-7dc0-9c92-6a4d3b831452`、启动turn `01a0e6a1-a7c9-7881-9290-6bc9365da20e`，实际Sol/max与完全访问/never；assigned native managed `/home/capi/.codex/worktrees/inbound-quota/xui`，唯一分支 `codex/pm10-n06-f09-inbound-1572`，起点 `0202b141`。真实turn已启动，产品尚未交付；不把登记/回执当完成。只允许本片quota文件/定向测试、PM10 README/task及Issue明定catalog行/直接边同步，不实现F05/F10或越权补PM08 provider；真正缺依赖沿原链报告。
 
 PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)产品已交：初次[#1569](https://github.com/wcyws/xui/pull/1569) merge `f2907718`；真实运行/恢复补交[#1570](https://github.com/wcyws/xui/pull/1570) merge `e8424eec`；领域事实[#1571](https://github.com/wcyws/xui/pull/1571) merge `8b90087e`。`ApplyHysteriaClientChanges` 从同次完整真实配置与完整计划，按实际Hysteria tag/统计email构造全部完整允许用户集合（可空），保留原client认证字段和其他配置，一次调用生产N04-F09并直接传回真实结果/cause。Plan/maps不是认证来源。
 
@@ -38,9 +40,9 @@ F01 Plan不是已执行回报，也不含认证凭据；已交PM08添加provider
 
 [#1514/#1517](https://github.com/wcyws/xui/pull/1517)已交最近B与本地到期F04可调用纯判定；此前[#1508/#1511](https://github.com/wcyws/xui/pull/1511)入站F03、[#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点AF02、[#1494/#1497](https://github.com/wcyws/xui/pull/1497)完整七字段匹配策略/Bundle/Node单例接收均已交，不重复。前PM/Reviewer已自然完成、accepted及原生归档，Worker由PM独占收口；精确固定验收、文档取得及资源证据按需从[完整交接](../archive/2026-09-27_CLIENT_POLICY_HANDOFF.md)取用，不恢复旧Role。
 
-[#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；本轮hysteria-consumer也已由真实native工具归档attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206`，clean `8b90087e`目录/Git登记及所附local分支仍在，远端已删除；本轮接管时native list_artifacts可用但未附带该旧artifact，无法跨chat以旧artifact identity回收，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
+[#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；前轮hysteria-consumer也已由真实native工具归档attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206`，clean `8b90087e`目录/Git登记及所附local分支仍在，远端已删除；本次接管native list_artifacts未附带两个旧artifact，无法跨chat以旧artifact identity回收，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
 
-本轮收口fresh核（2026-09-28 05:39 UTC）41个远端heads/36个openPR（含本轮文档#1568）无未解释孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota enforcement主线必需消费者，不可投；fresh核#287/#288/#289/#292，本片无新accepted Reference ID、相关稳定UI DTO、PM16brief或PM15formatter变化。文档及产品分支随各自生命周期管理，动态事实使用前重查。
+本轮派遣前fresh核（2026-09-28 06:06 UTC）40个远端heads/35个openPR无未解释孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。N06-F09为quota enforcement主线必需依赖，不可投；本片相关Reserve由PM按实际Reference/接口变化自然复核后返回具体结果，不把前轮none当本轮回执。文档及产品分支随各自生命周期管理，动态事实使用前重查。
 
 ## 当前产品推进
 
