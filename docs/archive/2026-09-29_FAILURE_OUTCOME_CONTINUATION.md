@@ -29,3 +29,11 @@ Reference实际源码：Xray-core5ca6f4b7 main/run.go73–108，配置test在ser
 启动文档[#1681](https://github.com/wcyws/xui/pull/1681)已合并f94387270cee26d550a936ac13e1a16d16ea8e28，doc522dc0e2cb81c84115393062b2c2b4d9898f97d2；四文档253本地文件引用、用户原文正文逐字及diff通过。原node-traffic clean detached同步后建唯一产品分支codex/pm08-n08-f06-failure-outcome-1679。
 
 新PM08-1679 thread01a0e994-27b9-76b2-97db-4dbcd1d67ecf / 首turn01a0e994-2881-7801-ac4a-a111592cb884已实际启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned原树/基线、真实rollout及modelProviders=[]列表可见。[真实启动回执](https://github.com/wcyws/xui/issues/1679#issuecomment-5877356719)只证明启动，PM正在fresh/冻结，实际文档取得与具体产品后续核。实际证据在.local/supervisor-failure-outcome-20260929/pm-start-verified.json。
+
+## 最小合同核对与取版
+
+PM冻结9e959904，任务blob3276af7c、README41064fea，唯一Draft #1684。Supervisor实读完整任务：新InstallMatchedBundleWithFailureOutcome输入既有RunningRecord及CurrentPolicy，消费成功链后按同次检查成功事实选择一次恢复。无错沿真实Recorded返回applied；原错且恢复成功返回restored/旧revision并保原错；恢复错保两条cause/部分事实，缺实际观察则unknown。完整三态/失败writer及外层Agent仍后继；不是无caller组装helper，也不冒称完整Apply。
+
+初始#1681四blob由PM实际fresh回执；纯全局b4a2b182→PM7447910b两blob经handled366现场核一致（STATUS e8eca9a7、接续bc47925d），[#1682取版证据](https://github.com/wcyws/xui/issues/1682#issuecomment-5877382920)。冻结含此版，Worker版本由PM核。
+
+多轮通信后按职责/框架/spec核范围：本片仍是PM08单一最薄内部调用。冻结把“本片不改policy”写得过宽，实际既有前链正常提交匹配策略、恢复应保其最新值；“后继原子边界”也不能引入未要求的事务承诺。Supervisor已发原位澄清指令failure-outcome1679-freeze-wording，要求PM明确正常前链提交、不额外回退policy，后继只负责真实失败记录/公开结果，Worker实际取得修订。此处记录已发指令，落实待实际回执，不增功能或测试矩阵。
