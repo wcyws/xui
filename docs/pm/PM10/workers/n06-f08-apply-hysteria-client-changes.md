@@ -148,7 +148,7 @@ PASS/FAIL/SKIP、官方 Core 证据、PR/验收评论、下游交接及自然终
 - 允许路径仅新增：`internal/node/quota/apply_hysteria_client_changes.go`、`internal/node/quota/apply_hysteria_client_changes_test.go`、`internal/node/quota/apply_hysteria_client_changes_integration_test.go`；本任务文件本次证据更新仍在 allowlist 内。未改 provider、go.mod/go.sum、其他产品路径或全局文档。
 - `export PATH=/usr/local/go/bin:$PATH; go test ./internal/node/quota -count=1`：PASS（本包 pinned 集成测试在未设置 `XRAY_BINARY` 时按合同 SKIP）。
 - `export PATH=/usr/local/go/bin:$PATH; go test ./internal/node/quota -run 'TestApplyHysteriaClientChanges' -count=1`：PASS；覆盖多 Hysteria 入站、允许/拒绝成员、空集合、未作用配置保持、输入错误零调用、provider 一次调用及结果/cause 传播。
-- `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run TestApplyHysteriaClientChangesAgainstPinnedXray -count=1`：PASS；实测 pinned official Xray `26.7.28 / 5ca6f4b` 接受 F08 生成的完整配置。该测试只做官方配置检查，不宣称 systemd/Core runtime ready。
+- `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run 'TestApplyHysteriaClientChangesAgainstPinnedXray(Config)?$' -count=1`：PASS；`...Config` 做配置检查，`TestApplyHysteriaClientChangesAgainstPinnedXray` 通过受控 `systemctl` harness 实际调用 `xray.NewRuntimeStatusProvider().ReplaceHysteriaUsers`，驱动 pinned official Xray `26.7.28 / 5ca6f4b` 重启，并证明允许用户成功、被拒用户失败、未作用 Hysteria 入站保持、真实 `ConfigReplaced` 与正 PID。
 - `export PATH=/usr/local/go/bin:$PATH; gofmt -w internal/node/quota/apply_hysteria_client_changes.go internal/node/quota/apply_hysteria_client_changes_test.go internal/node/quota/apply_hysteria_client_changes_integration_test.go`：PASS；`git diff --check`：PASS。
 - 边界：F08 只在内存中按真实 Hysteria `tag` 与真实 client `email` 过滤原始 client 对象，允许集合可为空；非 Hysteria 配置保持；输入/Plan 错误不调用 provider；成功校验后 provider 恰调用一次并直接返回其 result/error。F05 的其他协议重施加与业务 ready 仍由上游负责。
 
@@ -158,3 +158,9 @@ PASS/FAIL/SKIP、官方 Core 证据、PR/验收评论、下游交接及自然终
 - Worker 产品提交 `2aa9d902246ac36f034e68c462b826a758b0a264` 仅新增三个允许 Go 文件；任务证据提交 `6c486be9`。PM 集成产品固定 head 为 `c3f86930`，其相对冻结提交只含三个产品文件、本任务证据及 PM 已授权的领域/全局文档；provider、go.mod/go.sum、其他产品路径未变。唯一产品 PR 为 [#1569](https://github.com/wcyws/xui/pull/1569)。
 - PM 在固定产品 head 独立运行：`go test ./internal/node/quota -run '^TestApplyHysteriaClientChanges' -count=1 -timeout=60s -v`（本包测试 PASS；未设置环境的 pinned 子测试 SKIP），`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run '^TestApplyHysteriaClientChangesAgainstPinnedXray$' -count=1 -timeout=60s -v`（PASS），以及 `go test ./internal/node/quota -count=1 -timeout=120s`（PASS）。固定 Xray 为 `26.7.28 / 5ca6f4b`；官方配置检查接受 F08 生成的完整配置，覆盖两个 Hysteria 入站、保留/拒绝用户、空集合和未作用 VLESS/其他配置保持。`gofmt -l` 无输出，`git diff --check` 通过。
 - 独立代码/数据流核对确认：完整 JSON/Plan 错误返回零结果且 provider 零调用；按真实 Hysteria tag 与配置原始 client email 保留 allowed 原对象/顺序，允许集合可为空；非 Hysteria 配置保持；成功路径只调用一次 N04-F09 seam 并直接返回其 result/error cause。未把配置检查环境写成生产 systemd ready；F05 的其他协议重施加与业务 ready 仍是后继。
+
+### 原 Worker 修复 turn
+
+- Supervisor 发现旧 pinned 测试仅使用 `pinnedHysteriaConfigProvider` 做 `TestConfig`，未覆盖 N04-F09 真实 provider；本轮只修改获准的 integration-test 与本任务文件。
+- 修复提交：`914d2afdb54afee1afe1cd47b5953e6bc74fe8d7`。真实 runtime 测试使用临时 Xray server/client、TLS pin、两个 Hysteria 入站和受控 `systemctl restart/show`，不修改 provider 或生产代码。
+- 本轮验证：上述 pinned runtime 定向测试 PASS；`go test ./internal/node/quota -run 'TestApplyHysteriaClientChanges' -count=1` PASS；`go test ./internal/node/quota -count=1` PASS；`gofmt` 与 `git diff --check` PASS。最终 HEAD 为 `914d2afdb54afee1afe1cd47b5953e6bc74fe8d7`（随后证据文档提交另行记录）。
