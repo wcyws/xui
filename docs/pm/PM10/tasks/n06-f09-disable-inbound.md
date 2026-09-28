@@ -2,7 +2,7 @@
 
 ## 冻结目标与依赖
 
-唯一 Function 为 N06-F09，PM 为 `PM10-1572`，直接上级 `SUPERVISOR`；[Function #1572](https://github.com/wcyws/xui/issues/1572)、[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141a5829ef0a2ca0ac2cf1cfe2bad03a370`；已 fetch/read 并集成 origin/main `45c1b6a534ffc7161da2e479437e74ba85bba898`，当前合并提交 `1869c256b66de9e95fb5451fe965ecd54c6d3dee`。本文件是 Worker route；provider/tool 版本已取得，Supervisor 已解除 Worker 冻结，Worker 将从本次文档更新后的固定提交创建。
+唯一 Function 为 N06-F09，PM 为 `PM10-1572`，直接上级 `SUPERVISOR`；[Function #1572](https://github.com/wcyws/xui/issues/1572) CLOSED、[唯一 PR #1578](https://github.com/wcyws/xui/pull/1578) MERGED `7e47ddccf83a30a18b6fb446d9c54f678aaf45d3`；[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403) 保留后继。原冻结起点 `0202b141a5829ef0a2ca0ac2cf1cfe2bad03a370`；PM 固定产品 `b914380927024f9d6f6cac804598ed95fcfdc8b6` → final `9d2b1351a7b7a594a2b1431142ecde4c74e48854` 仅文档变化，final/merge 整树 `6c0b152f` 一致。本文件保存已完成 Worker route、合同和证据。
 
 本片让 quota 对 caller 指定的一个受管理业务入站执行真实运行时禁用，保留其他业务入站及 Core API/Agent/SSH 管理能力。只处理 P0 `vless`/`hysteria` 入站；不删除完整配置中的入站、不停止 Core、不写 policy/账本/执行报告。后继 N06-F05 在 Core 每次重建后重新施加完整当前计划（包括其他协议），全部真实动作成功才业务 ready。本片成功只表示本次运行中 handler 被移除，不表示旧连接已断、重启后仍被禁用或完整 Apply 已成功。
 
@@ -26,11 +26,11 @@ func DisableInbound(ctx context.Context, provider InboundRemover, request Inboun
 
 Caller N06-F05 拥有同次完整 `EnforcementPlan`、真实完整 Xray JSON、其对应的当前运行 Core API endpoint 与独占应用窗口；它按判定明确选稳定 `InboundID`，构造已绑定该 endpoint 的 PM08 provider。本函数在 Plan 中按稳定 ID 找唯一 `InboundPlan`，取得实际 `XrayTag`/`Protocol`，并在同次完整 JSON 的 `inbounds` 中核 tag 唯一且协议一致；只接受 `vless` 或 `hysteria`，不能作用 API 入站。F01 Plan 与七字段 maps 是最终 tag/成员身份映射，不提供用户认证材料；整入站移除不需要也不推导 UUID、Flow 或 Hysteria auth。目标不明、映射冲突或配置不符时返回错误且不调用 provider；匹配后只调用一次 `provider.RemoveInbound(ctx, actualTag)`。真实 provider/Core 错误带稳定 ID/tag 上下文并以 `%w` 保留 cause；不吞未知 handler，不重试、回滚、restart 或 fallback。返回 nil 只代表该 RPC 对本次运行 Core 成功，仍由 F05 判断其余限制与业务 ready。
 
-这个签名是 PM10 消费者冻结 seam，实际 provider 已按上述接口交付。Worker 只实现同次 Plan/完整 JSON 的稳定 `InboundID`→唯一实际 tag/protocol 校验及一次窄接口调用；PM 在固定实现路径后把 N06-F09 获准的 catalog 语义字段和真实直接调用边同步，不增加 Function ID/点数，不捏造 N04-F09 或新编号 active edge。PM10 不实施 N06-F05/F10、完整 Apply/Push/Agent、F12 资格同步、PM08 provider 或新 schema/第二配置来源；不删除业务代码或四字段 collection 链。无获准未完成债。
+这个签名是 PM10 消费者冻结 seam，实际 provider 已按上述接口交付。Worker 已实现同次 Plan/完整 JSON 的稳定 `InboundID`→唯一实际 tag/protocol 校验及一次窄接口调用；PM 已同步 N06-F09 获准的 catalog 语义字段和真实直接调用说明，未增加 Function ID/点数或捏造 N04-F09 active edge。本片未实施 N06-F05/F10、完整 Apply/Push/Agent、F12 资格同步、PM08 provider 或新 schema/第二配置来源；未删除业务代码或四字段 collection 链。无获准未完成债。
 
-## Worker 精确 allowlist 与启动条件
+## Worker 精确 allowlist 与完成状态
 
-唯一正式 Worker 将由 PM10 在项目 `.worktrees/` 分配干净 detached 树，模型 `gpt-6-sol/high`、完全访问/never，消息箱 `WORKER-PM10-1572`，直接上级 `PM10-1572`；Supervisor 已解冻，创建前固定提交须包含本次合同/版本更新，随后补本段实际 thread/turn/cwd/HEAD/ID。Worker 仅可新增或修改：
+唯一正式 Worker `WORKER-PM10-1572` 曾在项目 `.worktrees/` 的 detached 树执行，模型 `gpt-6-sol/high`、完全访问/never，直接上级 `PM10-1572`；交付已由原 PM 验收，原会话自然完成并归档，工作树已回收。Worker 实际修改仅限：
 
 1. `internal/node/quota/disable_inbound.go`
 2. `internal/node/quota/disable_inbound_test.go`
@@ -51,11 +51,11 @@ PM 独占 `docs/pm/PM10/README.md`、本片授权的 N06-F09 catalog 行/合同/
 
 ## 版本、通信与交付
 
-Worker 从 `docs/README.md` 唯一链读完整 `USER_REQUIREMENTS`/`DELIVERY`，按本 route 读取 PRODUCT 高级身份/中心应用/两层限制、ARCHITECTURE 总体框架/依赖方向与配置单一来源、N06-F09/F05/F01 和真实 PM08 provider 合同/调用边，再实际读上述 Reference 源码及已交实现；按动作读 `GITHUB`、`CODEX_ROLE_WORKFLOW` 的通信/创建/归档。唯一通信入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。首次核真实 thread/非空 turn/cwd/HEAD/模型/权限/文档版本并 report status；新文档实际 fetch/read/集成后回执 commit/blob。Worker 提交 allowlist 实现/必要证据，用 delivered 返回固定 commit、实际测试及剩余边界，然后自然 final；PM 独立验收、合并、Issue/下游及 Worker 收口。
+Worker 已沿 `docs/README.md` 唯一链取得本 route、产品/架构合同及真实 PM08 provider、Reference，使用 `/work/xui/tools/role-mailbox/role-mailbox` 向 `PM10-1572` 交付；原 PM 完成固定验收、合并、Issue/下游及 Worker 收口。
 
 ## 实施与验收证据
 
-PM08 provider 已交付并由 PM10 实取；唯一 Worker `WORKER-PM10-1572` 从 `aee452dc09ee1d54142947d828e58a9a83f4711d` 创建，thread `01a0e735-b35b-7632-83ff-56667b1d89ef`、首 turn `01a0e735-b446-7201-ae86-8bd4ca9efb57`，产品提交 `55f3ba96355a7be18c220b3c9506cee47e7742c8` 已由 PM 原样集成为固定产品 head `b9143809`；delivery `262/263` 已实际验收并 accepted，Worker turn 自然 completed/error=null。allowlist、固定 Reference/provider/pinned binary 及测试证据见下方；本片产品实现已完成，仍待 PM catalog/PR/Issue/#715 下游收口。provider 交付证据：[PM08 验收](https://github.com/wcyws/xui/pull/1580#issuecomment-5865460637)、[最终包](https://github.com/wcyws/xui/issues/1575#issuecomment-5865465083)。
+PM08 provider 已交付并由 PM10 实取；唯一 Worker `WORKER-PM10-1572` 从 `aee452dc09ee1d54142947d828e58a9a83f4711d` 创建，thread `01a0e735-b35b-7632-83ff-56667b1d89ef`、首 turn `01a0e735-b446-7201-ae86-8bd4ca9efb57`，产品提交 `55f3ba96355a7be18c220b3c9506cee47e7742c8` 已由 PM 原样集成为固定产品 head `b9143809`；delivery `262/263` 已实际验收并 accepted，Worker turn 自然 completed/error=null、原生归档、工作树回收。allowlist、固定 Reference/provider/pinned binary 及测试证据见下方；catalog/PR/Issue 已随 merge `7e47ddcc` 收口，[最终包](https://github.com/wcyws/xui/issues/1572#issuecomment-5867293098)已发布，#715/#1403 承接 F05/F10 等后继。provider 交付证据：[PM08 验收](https://github.com/wcyws/xui/pull/1580#issuecomment-5865460637)、[最终包](https://github.com/wcyws/xui/issues/1575#issuecomment-5865465083)。
 
 ## Worker 实施证据
 
@@ -66,4 +66,4 @@ PM08 provider 已交付并由 PM10 实取；唯一 Worker `WORKER-PM10-1572` 从
 - `export PATH=/usr/local/go/bin:$PATH; go test ./internal/node/quota -run '^TestDisableInbound' -count=1 -v`：4 个定向单测组 PASS；未设置 `XRAY_BINARY` 时 pinned 集成测试按合同 SKIP。
 - `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run '^TestDisableInboundAgainstPinnedXray$' -count=1 -timeout=180s -v`：PASS；真实 quota consumer→`xray.NewUserProvider(endpoint).RemoveInbound`→pinned Core，调用前目标/控制业务入站均认证往返且 API 响应，调用后目标新连接失败、控制业务入站与 API 仍可用。
 
-本片仍不实现 N06-F05/F10、完整 Apply/Push/Agent/资格同步或业务 ready；PM10 需在固定 commit 上独立验收并负责产品分支、PR、Issue/#715、下游交接及 Worker 收口。
+本片未实现 N06-F05/F10、完整 Apply/Push/Agent/资格同步或业务 ready；原 PM 已在固定 commit 上独立验收并完成产品 PR、Issue/#715 下游交接及 Worker 收口。
