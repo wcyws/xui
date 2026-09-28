@@ -135,6 +135,12 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前任务：N06-F10 节点 A 耗尽禁用全部业务流量
+
+[#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`，冻结起点 `31d02b76`。先行 F09 终态文档 `729eae81` 已推送并由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与最小真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)；唯一 Worker 待从冻结提交启动。
+
+F10 消费同次完整 `EnforcementPlan` 与真实 Xray JSON；只在节点决定为 `node_quota` 时，先核全体 P0 业务入站与 Plan 一一对应，再按 Plan 原序逐个调用已交 F09→PM08 RemoveInbound。返回本次已成功移除的原样稳定 `InboundID` 列表和 error；预核失败零调用，执行首错保真实 cause 和先前成功，不回滚/重试/缓存。所有业务入站当前运行 handler 移除后，API/Agent/SSH 管理保持；F05 仍负责 Core 重建后完整限制重施加和业务 ready，完整 Apply/Push/Agent/资格同步仍缺。本片不从 Plan 推导认证材料，不写配置、策略、账本或执行报告。
+
 ## 已交付子片：N06-F09 真实入站禁用消费者
 
 [#1572](https://github.com/wcyws/xui/issues/1572) CLOSED / [唯一 PR #1578](https://github.com/wcyws/xui/pull/1578) MERGED `7e47ddccf83a30a18b6fb446d9c54f678aaf45d3`；[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403) 继续承接后继。正式 PM `PM10-1572` 在唯一分支 `codex/pm10-n06-f09-inbound-1572` 完成固定产品验收 `b914380927024f9d6f6cac804598ed95fcfdc8b6`；final `9d2b1351a7b7a594a2b1431142ecde4c74e48854` 仅文档变化，与 merge 整树 `6c0b152f` 一致。完整消费者合同、Reference 与验证证据在[本任务](tasks/n06-f09-disable-inbound.md)，[最终交付包](https://github.com/wcyws/xui/issues/1572#issuecomment-5867293098)已发布。
@@ -143,7 +149,7 @@
 
 唯一 Worker `WORKER-PM10-1572` 从固定 `aee452dc` 创建，thread `01a0e735-b35b-7632-83ff-56667b1d89ef`、首 turn `01a0e735-b446-7201-ae86-8bd4ca9efb57`，产品提交 `55f3ba96` 已原样集成为 PM 固定产品 head `b9143809`；delivery 262/263 已由 PM 验收并 accepted，Worker 自然完成、原生归档及工作树回收。
 
-本叶子仅移除当前 Core 的指定 handler，不改持久配置/策略/账本/报告，也不保证旧连接立即断开或重建后仍受限；F05 持有完整计划，Core 重建后重施加全部当前限制才业务 ready。F05/F10、完整 Apply/Agent/资格同步和四字段 collection 链仍按原 owner/后继处理。固定产品 head 的真实 quota→PM08 RemoveInbound→pinned Xray 证明已通过：目标调用前认证往返、调用后目标新连接失败，控制入站与 API 保持；非法输入零调用与 provider cause 也已定向核验。provider 已真实交付但不新增 Function ID/点数；PM10 只同步本片获准 catalog 语义字段和实际直接调用说明，不捏造 N04-F09 或新编号 callee/edge。
+本叶子仅移除当前 Core 的指定 handler，不改持久配置/策略/账本/报告，也不保证旧连接立即断开或重建后仍受限；F05 持有完整计划，Core 重建后重施加全部当前限制才业务 ready。F10 由上段当前任务承接；F05、完整 Apply/Agent/资格同步和四字段 collection 链仍按原 owner/后继处理。固定产品 head 的真实 quota→PM08 RemoveInbound→pinned Xray 证明已通过：目标调用前认证往返、调用后目标新连接失败，控制入站与 API 保持；非法输入零调用与 provider cause 也已定向核验。provider 已真实交付但不新增 Function ID/点数；PM10 已同步本片获准 catalog 语义字段和实际直接调用说明，未捏造 N04-F09 或新编号 callee/edge。
 
 ## 已验收子片：N03-F17 节点执行报告完整列表
 

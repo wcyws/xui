@@ -1,0 +1,54 @@
+# N06-F10 DisableNodeTraffic — #1587
+
+## 目标与真实依赖
+
+唯一 Function N06-F10，owner `PM10-1587`，直接上级 `SUPERVISOR`；[任务 #1587](https://github.com/wcyws/xui/issues/1587)、[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f10-node-1587`，冻结起点 `31d02b76fe70239e0028f1e2ea073d50002b305c`；先行 F09 终态纯文档提交 `729eae818530820d09414e189a913968f80df9ef` 已推送并由 Supervisor 实际取得。本文件是唯一 Worker route，Worker 工作树/固定启动 HEAD/真实 thread 与 turn 在创建后补记。
+
+本片在节点 A 已耗尽时，从 caller 同次完整 `EnforcementPlan` 和真实完整 Xray JSON 找齐本节点所有 P0 `vless`/`hysteria` 业务入站，逐个复用已交 [N06-F09](n06-f09-disable-inbound.md) 的 `DisableInbound` → PM08 [真实 `UserProvider.RemoveInbound`](https://github.com/wcyws/xui/pull/1580) → 当前运行 Core。所有目标成功后，该 Core 中全部业务入站不能再接受新连接；Core API、Agent 和 SSH 管理保持。只移除运行中 handler，不修改完整配置、策略、账本、Node SQLite 执行报告或 Core 进程；不保证已有连接立即断开、重建后仍受限或业务 ready。N06-F05 后续持完整计划负责全部限制协调、Core 重建后重施加和 ready，完整 Apply/Push/Agent/中心 B 资格同步仍属后继。
+
+真实输入来源：N06-F01 `EvaluateAllPolicies` 从完整七字段策略和准确 node `CycleUsage` 返回原序 `EnforcementPlan{NodeID,Node,Inbounds}`；A 满额时 `Node=Decision{Allowed:false,Reason:"node_quota"}`。每个 `InboundPlan` 保留稳定 `InboundID`、最终 `XrayTag`、`Protocol`，包含空成员入站；它是目标映射，不是 UUID、Flow、Hysteria auth 或任何认证材料。caller N06-F05 拥有同次真实完整 Xray JSON、与当前运行 Core 匹配的显式 API endpoint 及独占执行窗口，并构造绑定该 endpoint 的 PM08 provider。本片不读取 DB、不重评额度、不从最终 JSON 反造计划或新配置来源。
+
+## 冻结 API、目标与结果
+
+```go
+type NodeTrafficDisableRequest struct {
+    Plan           EnforcementPlan
+    CompleteConfig []byte
+}
+
+func DisableNodeTraffic(ctx context.Context, provider InboundRemover, request NodeTrafficDisableRequest) ([]string, error)
+```
+
+返回的 `[]string` 是本次 RPC 已成功移除的**稳定 InboundID**，按 `Plan.Inbounds` 原序；不是 tag、成员、认证身份或持久已执行记录。只有所有目标的真实 `RemoveInbound` 均成功时 `err == nil`。caller 不能仅凭这个结果宣称完整 Apply 或 Core 重建后的限制已就绪。
+
+1. 在首个 RPC 前核 `ctx`、provider、`Plan.Node` 必须是 A 耗尽的 `Allowed=false, Reason="node_quota"`；拒绝零值/允许决定。完整 JSON 中所有 `protocol="vless"/"hysteria"` 业务入站须与 `Plan.Inbounds` 一一对应，稳定 ID、实际 tag、协议由已交 F09 按同次配置逐项验证；没有 Plan 外业务入站，也没有只在 Plan 中的目标。非业务入站（含 Core API）不进入目标。空业务目标、重复/缺失/冲突或坏配置均报错，返回 nil 列表且零 provider 调用。空成员业务入站在 A 耗尽时仍是目标；F03 的 `no_members` 不单独命令删除入站。
+2. 预核成功后依 `Plan.Inbounds` 原序，对每个稳定 `InboundID` 调用一次 `DisableInbound(ctx, provider, InboundDisableRequest{Plan, InboundID, CompleteConfig})`，始终传同一份 Plan 和 JSON；F09 对该目标只调用一次 PM08 provider。真实 Core 已缺 handler 仍是错误，不改成成功。
+3. 首次实际移除失败即停：返回此前成功的稳定 ID 列表与带失败 ID/tag 上下文、以 `%w` 保留 F09/provider/Core/context cause 的 error；失败项不计成功，后续项不执行，已成功项不回滚。不重试、不重启、不 fallback、不缓存或写第二 truth。预核错误无部分动作，执行中错误如实暴露部分结果。
+
+本片直接调用 N06-F09，真实 provider 由 F09 间接调用；不新增 PM08 Function ID。F05→F10、F05→F09 保持既有调用边，PM 在固定产品路径后同步 F10→F09、F09 的直接 caller 与 F10 精确 catalog 语义字段，其他 ID/owner/points 不动。真缺跨 PM provider 时只报告最小接口与 owner，不越权实现。
+
+## Worker 精确 allowlist 与最小证明
+
+PM 分配项目 `.worktrees/` 的干净 detached Worker 树，冻结提交须含本合同和 README。唯一 `WORKER-PM10-1587` 只可新增/修改：
+
+1. `internal/node/quota/disable_node_traffic.go`
+2. `internal/node/quota/disable_node_traffic_test.go`
+3. `internal/node/quota/disable_node_traffic_integration_test.go`
+4. 本任务文件（仅启动/实施/测试/取版证据）
+
+PM 独占 `docs/pm/PM10/README.md`、获准的 F10/F09 catalog 与直接调用边、Issue/#715/#1403、唯一 PR、固定 head 验收/合并和 Worker 生命周期。Worker 不改 F09/F01/F05/F06/F07/F08、PM08/xray、shared contract、迁移、go.mod、Agent 或全局文档；必要直接调整先报 PM 精确位置。无获准未完成债，不删业务代码或 fallback。
+
+最小证明：定向预核/部分失败测试证明 A 决定、空目标、同次完整配置覆盖与稳定 ID 原样、混合 VLESS/Hysteria 目标、API 排除、零调用输入错、按序首错/先前成功/后项不动及 wrapped cause。另以固定官方 Xray `26.7.28 / 5ca6f4b` 的真实完整配置启动至少两个业务入站和 API：调用前业务认证往返/API 响应，F10→F09→生产 PM08 provider 后两个目标新连接均失败，API 仍响应；以真实 Core 缺 handler 或 context cause 证明失败项及必要部分结果，不用 mock/noop 冒充该链。只跑本包 `^TestDisableNodeTraffic` 定向测试、`gofmt -l` 与 `git diff --check`；PM 在唯一 PR exact product head 独立复核真实链和必要定向证明，不重做前片矩阵或全仓专项。Agent/SSH 保持来自无操作管理通道的调用边界，不冒称已做端到端 SSH 测试。
+
+## Reference 实读与取舍
+
+- 官方 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`app/proxyman/command/command.go:81-83` 一次 `RemoveInboundRequest{Tag}` 到 `inbound.Manager.RemoveHandler`；`app/proxyman/inbound/inbound.go:72-91` 只关闭/删除该 tag 的 handler，缺 tag 报错；`main/commands/all/api/inbounds_remove.go` 对多个 tag 按序调用并在首错停止。采用按实际 tag 顺序执行和真实错误；不采用 CLI 默认 endpoint、从文件猜目标或停整个 Core。
+- `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/web/service/inbound_disable.go`、`inbound_traffic_apply.go` 将失效入站转运行时 `DelInbound`；`internal/xray/api.go:160-172` 发同一 RPC。`internal/web/service/inbound.go:1463-1493` 的批量删除继续处理失败并汇总 skipped；XUI 只采用运行时按 tag 移除机制，不复制其 DB `enable` 变更、独立入站额度、吞缺 handler、失败后重启或继续处理失败目标。F10 沿 XUI 已交 F06/F07 与官方 CLI 的首错边界报告部分结果，Node A 与中心 B 含义仍以 PRODUCT 为准。
+
+## 启动、通信与收口
+
+Worker 从 assigned cwd 按 `docs/README.md` 唯一启动链完整读 USER_REQUIREMENTS/DELIVERY，以本文件为 route；定向读 PRODUCT 的 P0/高级身份/中心应用/两层限制，ARCHITECTURE 的总体框架/Node边界/单配置/依赖方向、catalog N06-F10/F09/F05/F01、上述真实代码/provider 与 Reference。只按动作读 GITHUB、CODEX_ROLE_WORKFLOW 的连接/创建/通信/收口；F09 任务只作当前依赖和文档修正证据，不展开其他历史或全部 PM。本人消息箱 `WORKER-PM10-1587`，直接上级 `PM10-1587`；唯一入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享库 `/work/xui/.local/role-mailbox/state.sqlite3`。模型/effort `gpt-6-sol/high`、完全访问/never，自有 HOME/CODEX_HOME/auth。首次核真实 thread/非空 turn/cwd/HEAD/权限及文档版本并 report status；收到新文档后实际 fetch/read/集成并 ack 精确版本。最终提交允许路径、以 delivered 报固定 commit/实际测试/Reference/剩余边界并自然 final；PM 实际验收后才接受/归档。普通技术自主，冲突沿 Worker→PM10→Supervisor；Worker 不读、管理或等待 Zcode。
+
+## 实际启动与交付证据
+
+待唯一 Worker 启动后记录真实 thread/turn/路径/冻结 HEAD；产品实现与验收以之后的固定提交和真实结果填写。
