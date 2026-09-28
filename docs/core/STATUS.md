@@ -4,11 +4,11 @@
 
 ## 当前协调与工作方式
 
-用户手动启动本轮继任，继续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一任的“本轮结束手动交接”已完成，不延续为本轮停派。已完整取得[#1562发布版本](https://github.com/wcyws/xui/issues/1562#issuecomment-5857520999)与[Hysteria交接记录](../archive/2026-09-27_HYSTERIA_FUNCTION_FIRST_HANDOFF.md)；前任最新turn自然completed/error=null、最后final明确交还共享写入权，无在途PM/Reviewer后takeover原SUPERVISOR消息箱，保留历史记录和前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5861610703)。
+用户手动启动本轮继任后，最新明确[“PM自然停止后我手动交接”](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md#用户原文与本轮边界)。本任停止新增Function/PM/Reviewer派遣、不创建继任；当前#1564正常完成已授权任务及唯一Worker链，PM自然返回后收口并保留Supervisor可见，交用户手动接管。此停派只约束本轮。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一任手动交接已完成；本轮停派依据上方新指令。已完整取得[#1562发布版本](https://github.com/wcyws/xui/issues/1562#issuecomment-5857520999)与[Hysteria交接记录](../archive/2026-09-27_HYSTERIA_FUNCTION_FIRST_HANDOFF.md)；前任最新turn自然completed/error=null、最后final明确交还共享写入权，无在途PM/Reviewer后takeover原SUPERVISOR消息箱，保留历史记录和前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5861610703)。
 
-本任Supervisor `01a0e590-6ab1-7fd0-92c3-86966202b93e`，实核非空turn `01a0e590-6cb4-7ee0-8110-48f27a1d8161`、Astra/high、danger-full-access/never、capi自有环境、assigned `/work/xui`和独立列表可见。当前规则已实际读入；任务决策继续依据职责、框架/spec、真实依赖、最小结果与必要证明，不因上级冻结或已读而放宽。全局文档由[#1565](https://github.com/wcyws/xui/issues/1565)收口，动态事实使用前fresh核，不从消息箱旧goal恢复历史任务。
+本任Supervisor `01a0e590-6ab1-7fd0-92c3-86966202b93e`，实核非空turn `01a0e590-6cb4-7ee0-8110-48f27a1d8161`、Astra/high、danger-full-access/never、capi自有环境、assigned `/work/xui`和独立列表可见。当前规则已实际读入；任务决策继续依据职责、框架/spec、真实依赖、最小结果与必要证明，不因上级冻结或已读而放宽。接管文档#1565/#1566已收口且PM实际取得；本轮手动交接由[#1567](https://github.com/wcyws/xui/issues/1567)记录，动态事实使用前fresh核，不从消息箱旧goal恢复历史任务。
 
-已派PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)，唯一分支 `codex/pm10-n06-f08-hysteria-1564`、基线 `bcb76f3f`，native managed assigned cwd `/home/capi/.codex/worktrees/hysteria-consumer/xui`；本轮按工具实际返回路径分配，PM不另造替代树。PM thread `01a0e595-f2e0-7663-bf0c-22fc96502cde`、非空turn `01a0e595-f707-79f3-80ab-7948687d0073`已实核Sol/max、独立列表可见。PM独占Worker和产品验收/合并，Supervisor只管PM/Reviewer；未派Reviewer。
+已派PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)，唯一分支 `codex/pm10-n06-f08-hysteria-1564`、基线 `bcb76f3f`，native managed assigned cwd `/home/capi/.codex/worktrees/hysteria-consumer/xui`；本轮按工具实际返回路径分配，PM不另造替代树。PM thread `01a0e595-f2e0-7663-bf0c-22fc96502cde`、非空turn `01a0e595-f707-79f3-80ab-7948687d0073`已实核Sol/max、独立列表可见。原PM turn因relay timeout失败，已沿原thread恢复至 `01a0e5b2-f9be-7d80-b5ef-c17c1df06f10`；恢复后的重复启动读取/错误工具路径已原链纠正，落实以实际合同和交付核对。PM独占Worker和产品验收/合并，Supervisor只管PM/Reviewer；未派Reviewer。
 
 本片从同次完整真实配置与完整计划构造全部Hysteria入站的完整允许用户集合，消费已交N04-F09并传回真实文件替换/运行事实。Plan/maps不是认证来源；F05拥有Core重建后全部当前限制（含其他协议）重施加与最终ready，仍后继。普通接口由PM实际Reference后自主冻结；#1564限定路径与最小证明，不扩错误穷举、重试/回滚/第二truth，也不重做已交provider。
 

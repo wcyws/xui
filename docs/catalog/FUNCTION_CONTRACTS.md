@@ -7814,21 +7814,20 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | 真实 quota 消费者→生产 Add provider→固定官方 Xray：两个请求入站添加前后目标认证、payload 与 Core 用户状态，控制和未请求入站不变；真实 Core 中途失败保 cause/失败 tag 且前项成功后项未动，取消保 cause。PM 固定产品 head `ea0ff91c` 独立执行定向验证，3 PASS、0 FAIL、0 SKIP；见 PR #1533 验收。 |
 
 
-## N06-F08 — `ApplyHysteriaClientChanges(changes)`
+## N06-F08 — `ApplyHysteriaClientChanges(ctx, provider, changes)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 批量重建 users 并重启一次。 |
-| Input | HY2 变化集合 |
-| Output | error |
+| Responsibility | 从 caller 同次完整真实 Xray JSON 与完整 EnforcementPlan 按真实 Hysteria tag/统计身份构造每个 Hysteria 入站的完整允许 `settings.clients` 集合，仅消费一次 N04-F09 并直接返回其文件替换/运行结果；Plan/maps 不是认证来源，F05 在 Core 重建后重施加全部当前限制。 |
+| Input | `context.Context`；`HysteriaClientChanges{Plan EnforcementPlan, Core xray.ConfiguredCore, CompleteConfig []byte}`；Plan 含每个入站最终 `XrayTag` 及成员 `XrayUserStatIdentity/Decision`，CompleteConfig 是同次完整 Xray JSON，`auth/email/level` 只能从其中 Hysteria `settings.clients` 原始对象取得；provider 为窄 `ReplaceHysteriaUsers` seam。 |
+| Output | `(xray.ReplaceHysteriaUsersResult, error)`；输入/配置/Plan 错误返回零结果且不调用 provider，provider 结果与 error 直接返回并保留原 cause。 |
 | Caller / actor | N06-F05 |
 | Calls | N04-F09 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 根据完整计划构造Hysteria用户集合并最多重启一次；返回Core重建事实，N06-F05随后恢复其他协议限制。 |
+| State / side effect | 只在内存解析/变换 caller 同次完整配置；不写 policy/账本/DB/Core 状态。每个 Hysteria tag 必须匹配唯一 Plan，真实 email 取得原始 `auth/email/level`；配置、Plan、provider 失败保 cause；无重试、回滚、缓存、第二配置 truth 或恢复系统。 |
+| Result / debug | 仅改 `protocol="hysteria"` 入站的 `settings.clients`；按允许 Decision 保留配置原 client 对象及顺序，允许集合可为空，未作用配置保持；provider 恰调用一次。`err=nil` 且 `RuntimeStatus.PID>0` 只表示 Core 重建事实，F05 随后重施加其他协议限制。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
 
 ## N06-F09 — `DisableInbound(inboundID)`
 
