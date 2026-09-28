@@ -135,13 +135,21 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前任务：N06-F05 完整限制计划执行
+## 当前任务：N06-F05 有效输入消费
 
-[#1598](https://github.com/wcyws/xui/issues/1598) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。新正式 PM `PM10-1598` 在用户移交的唯一 `codex/pm10-n06-f05-execution-1598` 分支处理；基线已安全快进取得全局纯文档 `e2d88c2f`（STATUS blob `1fe55634`、接续 blob `08a093bc`）。[冻结任务与真实 Reference](workers/n06-f05-apply-enforcement-plan.md)从 `cf196103` 发布至唯一 [产品 PR #1601](https://github.com/wcyws/xui/pull/1601)。唯一 Worker `WORKER-PM10-1598` 从该提交的干净 detached `/work/xui/.worktrees/pm10-n06-f05-worker-1598` 启动，原生 thread `01a0e807-ed2e-7712-8d95-33935f8cecba`、首个非空 turn `01a0e807-ee09-79b1-8237-171c25fb7583`；实核 `gpt-6-sol/high`、danger-full-access/never。PM README-only `bbfa8508` 已由 Worker fetch/read/快进，README/task/STATUS blobs `d472e1c9`/`3bb6241d`/`1fe55634` 现场一致，ack #279 已处理。Worker 产品 `1e50d920` 与 task 证据 `dcb4f854` 已原样快进集成，delivery #280 经 PM [固定产品 head 验收](https://github.com/wcyws/xui/pull/1601#issuecomment-5870178749)接受；原生 turn 自然 `completed/error=null`。
+[#1620](https://github.com/wcyws/xui/issues/1620) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。正式 `PM10-1620` 在用户明确移交的原 node-traffic 树和唯一 `codex/pm10-n06-f05-effective-inputs-1620` 分支接续；原基线 `15fa2908`，已实际读取并快进 #1623 纯文档至 `36f70d30`。本片的[冻结合同与 Reference](workers/n06-f05-effective-inputs.md)从已交 F05、PM08 `xrayconfig.PrepareEffectiveConfig` 与 `xray.NewUserProvider(actualAPIEndpoint).GetInboundUserEmails` 出发，N06-F08 的必要输入调整属于同一直接调用片。
+
+F05 的新输入把同次原始完整 JSON 认证来源、当前 Plan 的有效候选与实际 Core/API/boot/revision 明确分开；caller 持独占窗口。预过滤启动核有效文件与真实用户集合，不多余 Remove 已缺 VLESS 或重复 F08 重建；混合 F08 以双协议均已过滤的整份候选置入、至多一次所需重启，再读真实用户核结果后写 F16/`Complete`。纯 VLESS Node A 恢复先核实际有效文件符合当前 Plan，否则由 PM08 caller 先置入或受控重建。日常 F06/F07 真错、F10 整 handler 禁用、部分动作/报告和 cause 保留。完整 N07-F04/N08-F06 文件检查/置入/启停/失败恢复、来源/F05 production caller/运行记录、Agent/IPC/周期/F12 仍属后继，不把 F05 `Complete` 当完整 Apply ready。Worker 启动和产品证据在本任务后续更新。
+
+## 已验收子片：N06-F05 完整限制计划执行
+
+[#1598](https://github.com/wcyws/xui/issues/1598) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。前任正式 PM `PM10-1598` 在用户移交的唯一 `codex/pm10-n06-f05-execution-1598` 分支处理；基线已安全快进取得全局纯文档 `e2d88c2f`（STATUS blob `1fe55634`、接续 blob `08a093bc`）。[冻结任务与真实 Reference](workers/n06-f05-apply-enforcement-plan.md)从 `cf196103` 发布至唯一 [产品 PR #1601](https://github.com/wcyws/xui/pull/1601)。唯一 Worker `WORKER-PM10-1598` 从该提交的干净 detached `/work/xui/.worktrees/pm10-n06-f05-worker-1598` 启动，原生 thread `01a0e807-ed2e-7712-8d95-33935f8cecba`、首个非空 turn `01a0e807-ee09-79b1-8237-171c25fb7583`；实核 `gpt-6-sol/high`、danger-full-access/never。PM README-only `bbfa8508` 已由 Worker fetch/read/快进，README/task/STATUS blobs `d472e1c9`/`3bb6241d`/`1fe55634` 现场一致，ack #279 已处理。Worker 产品 `1e50d920` 与 task 证据 `dcb4f854` 已原样快进集成，delivery #280 经 PM [固定产品 head 验收](https://github.com/wcyws/xui/pull/1601#issuecomment-5870178749)接受；原生 turn 自然 `completed/error=null`。
 
 本片可调用 `quota.ApplyEnforcementPlan(ctx, xray.NewRuntimeStatusProvider(), enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB), request) (quota.ApplyReport,error)`。`request` 显式携带同版 `EvaluateAllPolicies` 完整 Plan、原始 Bundle 或 `deploy.ReadCurrentBundle` 的 `RevisionID/CoreType/CompleteConfig`、实际 `ConfiguredCore{Binary,ConfigPath}`，以及已加载 Agent 配置的 `Core.APIAddress`；还须给同一绑定/同 boot 的上次 `Complete` 收据，或 PM08 刚完成的正 PID 重建结果。F05 不自行读取 Bundle、Agent 配置或有效文件；失败或部分动作后的旧收据须丢弃，再由上层完成受控重建。来源 helper 当前无 production caller，其可读性、持久报告或单个正 PID 都不独立证明当前 Core/ready。
 
 F05 先将全部业务入站与真实认证对象和 Plan 一一配对；日常只在同 Core 运行代用 F17 已报告允许位做差异，经 F06/F07 改 VLESS 用户。Hysteria 变化由 F08 一次过滤/重启后对当前 Plan 全量重施加；Node A 耗尽用 F10 移除全部业务 handler，从耗尽恢复先经 PM08 受控重建，不用 F07 恢复整 handler。重建后即使 F17 旧值相同也全量重施加，F16 只记成功动作，错误返回真实部分 `Actions/Recorded` 与 cause，`Complete` 只证明本次 F05 对该已配对 Core 运行代完成限制。纯 VLESS 整 handler 恢复调用 `RestartActive` 的前提是 caller 保证唯一有效文件仍是本 revision/实际 Core 绑定；若不能保证，PM08 N08-F06/N07-F04 须先准备该文件。完整 Apply/Agent/IPC/周期 caller、中心 F12 资格同步及 PM08 来源 helper 的生产调用仍由原 owner 接线，不以本片结果冒称业务 ready。
+
+上段是 #1598 当时交付与验收的事实；其“同 revision/path 即可裸重启”和混合重建后再移除 VLESS 的前提已由 #1620 的实际源码/官方行为判定不足，当前消费合同以上述 #1620 及本片任务为准。
 
 PM 在固定产品 head `dcb4f85404c47d409a89749137d489995d0254bf` 独立运行官方 pinned Xray 定向 `^TestApplyEnforcementPlan`：4 顶层 PASS、0 FAIL/SKIP，gofmt 无输出、diff check 通过。真实 Bundle v2/生产 Node SQLite/F01→F05→PM08 provider→官方 Xray 证明当前拒新认证、同 boot 单用户恢复、受控重建后全量限制、Hysteria 一次重启后 VLESS 重施加；真实 Core/SQLite 中途失败保部分结果和原 cause。systemctl 为受控 harness，结论只到实际 provider/Core 行为。catalog 的 F05 签名、语义字段及真实直接边 F05→N03-F16/F17、N04-F04/F10、N06-F06/F07/F08/F10 应由 Supervisor 按本片代码更新；F05→F09 是经 F10 的间接调用，既有上游 caller 仍未生产接线。PM 未获全局 catalog 写权限，精确建议另随交付回执。
 
@@ -286,11 +294,11 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 - 策略存取：[N03-F23/N03-F24](workers/n03-f23-n03-f24-full-collection-policy.md) 已完整保存/单次读取四字段 collection policy：mode 及 client/inbound/outbound identity maps。mode-only reader 仅兼容委托；production MigrateStateDB 已组合 traffic/slots migration，PM08 N08-F04 已调用真实 store，成功/失败不修改 counters/cycle。旧 build failure 已解决，不是当前 blocker。
 - 中心身份与编译：PM04 已提供稳定 `XrayUserStatIdentity` 和绑定视图。PM06 以显式统计身份覆盖 Core email，返回同次 JSON、ClientIdentities、InboundBindings，CompiledNode 也携带 OutboundIdentities；PM17 持久预览已从同次事务冻结输入并消费 compiler。编译产物不等于节点已应用事实，不能重新推断 display email 或伪造运行映射。
 - 热移除：[N06-F06 #1205](workers/n06-f06-disable-vless-client-1203.md) 已消费真实 N04-F08。`quota.DisableVLESSClient(ctx, xray.NewUserProvider(endpoint), quota.VLESSClientBinding{Email: actualCoreEmail, InboundTags: actualTags})` 顺序处理给定目标，首错保 cause/失败 tag 并停止，先前成功不回滚；空目标报错。官方固定 Xray 验证证明两个指定入站移除、控制用户及未请求入站不动。PM08 consumer 交接已同步，不重复恢复产品任务。
-- 热添加前置：[PM08 N04-F07 #1524](../PM08/workers/n04-f07-add-vless-user.md) 已在唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 提供 `xray.NewUserProvider(endpoint).AddVLESSUser(ctx, inboundTag, xray.VLESSUser{UUID, CoreEmail, Flow})`，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)官方 pinned Xray 双入站真实认证/数据与原错误通过。endpoint/context/tag 及 UUID/实际 Core 统计身份/Flow 由后继 caller 从对应实际配置显式提供；已交 F01 Plan 只含目标/决定，policy maps 不含认证材料，不能由它们推导 UUID 或 Flow。N06-F07 已由 #1533 消费该 provider，F05 尚未实现；这两个叶子不等于完整限制已执行或 Apply 成功。
+- 热添加前置：[PM08 N04-F07 #1524](../PM08/workers/n04-f07-add-vless-user.md) 已在唯一 [PR #1527](https://github.com/wcyws/xui/pull/1527) 的固定产品 head `bb3cd3e7` 提供 `xray.NewUserProvider(endpoint).AddVLESSUser(ctx, inboundTag, xray.VLESSUser{UUID, CoreEmail, Flow})`，PM [独立验收](https://github.com/wcyws/xui/pull/1527#issuecomment-5855817621)官方 pinned Xray 双入站真实认证/数据与原错误通过。endpoint/context/tag 及 UUID/实际 Core 统计身份/Flow 由后继 caller 从对应实际配置显式提供；已交 F01 Plan 只含目标/决定，policy maps 不含认证材料，不能由它们推导 UUID 或 Flow。N06-F07 已由 #1533 消费该 provider，F05 可调用由 #1601 交付；#1620 的有效输入消费与生产 caller 尚未交付，这些能力不等于完整 Apply 成功。
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；运行 Core 与完整限制执行仍由后继闭合。PM17 Frozen/typed revision/创建服务及 PM06 纯 Bundle builder 已交，不重新开发。
 
-仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交 N06-F01 完整策略评估组合之后的 N06-F05、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
+仍未闭合：Agent 单次采集的周期调用与实际 Core/持久 maps 配对、同次编译产物到完整节点策略应用与执行的消费、已交 F01/F05 的有效输入消费与生产 caller、完整 C23-F09/部署/Apply/生产 Agent 配置 writer，以及 F11→F12 资格同步。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
@@ -370,6 +378,7 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
 - [n03-f17-enforcement-list](workers/n03-f17-enforcement-list.md)
+- [n06-f05-effective-inputs](workers/n06-f05-effective-inputs.md)
 - [n06-f05-apply-enforcement-plan](workers/n06-f05-apply-enforcement-plan.md)
 - [n03-f15-enforcement-get](workers/n03-f15-enforcement-get.md)
 - [n03-f16-enforcement-upsert](workers/n03-f16-enforcement-upsert.md)
