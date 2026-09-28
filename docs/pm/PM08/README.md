@@ -127,13 +127,15 @@
 
 ## 当前状态
 
-[#1644](https://github.com/wcyws/xui/issues/1644) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由本任正式 `PM08-1644` 交付上述[生产限制消费子片](workers/n08-f06-bundle-enforcement-1644.md)。原生 thread `01a0e90a-ceec-7bb1-afb4-674d439434cb` / turn `01a0e90a-cfc0-77b1-937f-3a018faafbb6` 实核 `gpt-6-sol/max`、danger-full-access/never、assigned 原 node-traffic 树；唯一分支 `codex/pm08-n08-f06-bundle-enforcement-1644` 从 `e6e514756731abe2775a97d5376567bce28e7f41` 起。全局 #1646 的 `STATUS`、archive 索引、Bundle 接续、用户接管四 blob 分别为 `94155afc`、`66e82903`、`fbe18556`、`22502b01`，来自基线中的 `7d547751`；#1648 的纯全局文档 `f6b9a537` 已实读并集成 `19b5e654c2fadaa770d3de2bc9a3ab583507d4f7`，集成后 `STATUS`/Bundle 接续 blob 为 `9250bd3a`/`c79f6e98`。四公开 Zcode 队列 fresh 空，本片 Apply/traffic enforcement 主线禁投；Reserve #287 无新增 Reference ID、#288 无本片 UI DTO、#289 无 PM16 brief、#292 无 PM15 formatter，Zcode: none。
+[#1651](https://github.com/wcyws/xui/issues/1651) / [tracking #41](https://github.com/wcyws/xui/issues/41) 的 [N08-F06 同次安装与 F05 成功后策略提交最小片](workers/n08-f06-policy-commit-1651.md) 已按 PRODUCT 单配置与两层限制、完整 N08-F06/N08-F04/N03-F23/F05/Install 合同及真实调用冻结。正式 `PM08-1651` 的 assigned 原 node-traffic 树在唯一 `codex/pm08-n08-f06-policy-commit-1651` 从 #1653 merge `29573a40` clean 起步；原生 thread `01a0e929-cc5a-70b1-aeb6-bfe0bdad7b10` / 首 turn `01a0e929-cd2a-7383-a432-a0869b922ed4` 实核 `gpt-6-sol/max`、danger-full-access/never。#1653 四文档实读 blob：STATUS `db2164b8`、archive 索引 `d83acf83`、接续 `9afaec0c`、用户原文 `c29dce95`；#1655 纯全局文档 `c36021de` 已实读并集成 `4a5cc300`，STATUS/接续 blob 为 `edb78eb4`/`a288fecc`。唯一 Worker 与产品 PR 待启动/发布；策略提交尚未交付，完整 Apply 的来源/运行结果/必要恢复与 Agent/IPC ready 仍后继。Zcode: none（四公开队列空；本片 Apply/traffic 主线禁投，Reserve #287/#288/#289/#292 无本片新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发）。
+
+### 已交前片
+
+[#1644](https://github.com/wcyws/xui/issues/1644) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由前任正式 `PM08-1644` 交付上述[生产限制消费子片](workers/n08-f06-bundle-enforcement-1644.md)。原生 thread `01a0e90a-ceec-7bb1-afb4-674d439434cb` / turn `01a0e90a-cfc0-77b1-937f-3a018faafbb6` 实核 `gpt-6-sol/max`、danger-full-access/never、assigned 原 node-traffic 树；唯一分支 `codex/pm08-n08-f06-bundle-enforcement-1644` 从 `e6e514756731abe2775a97d5376567bce28e7f41` 起。全局 #1646 的 `STATUS`、archive 索引、Bundle 接续、用户接管四 blob 分别为 `94155afc`、`66e82903`、`fbe18556`、`22502b01`，来自基线中的 `7d547751`；#1648 的纯全局文档 `f6b9a537` 已实读并集成 `19b5e654c2fadaa770d3de2bc9a3ab583507d4f7`，集成后 `STATUS`/Bundle 接续 blob 为 `9250bd3a`/`c79f6e98`。四公开 Zcode 队列 fresh 空，本片 Apply/traffic enforcement 主线禁投；Reserve #287 无新增 Reference ID、#288 无本片 UI DTO、#289 无 PM16 brief、#292 无 PM15 formatter，Zcode: none。
 
 唯一 [PR #1649](https://github.com/wcyws/xui/pull/1649) 冻结提交 `13397154e2369e4cbaaf7bf48819cd796be13380`、产品提交 `3ef1cd2798b44fe5389e3e551492b1c62c9caa9f` 和 Worker 任务证据提交 `42140f2f57fe48f289c894ef7f3f8110656990f8` 均在同一分支。PM 在固定 `42140f2f` [独立验收](https://github.com/wcyws/xui/pull/1649#issuecomment-5875269981)：官方 Xray 26.7.28/5ca6f4b 下，生产 Bundle/Node DB/F01 经新入口 Install→F05 定向 1 PASS、0 FAIL/SKIP；双协议实际限制、同次 boot 和 7 条真实 F16 行成立，安装检查错零 F05，真实 F16 错保成功安装与 6 条已提交部分报告；`gofmt`/diff-check 干净。受控 Start harness 不证明生产 systemd/Agent 绑定。最终合并/Issue 与资源终态见 [tracking #41](https://github.com/wcyws/xui/issues/41)。
 
 唯一正式 `WORKER-PM08-1644` 在干净 detached `/work/xui/.worktrees/pm08-n08-f06-bundle-enforcement-worker-1644` 由 role-mailbox `create` 启动，原生 thread `01a0e910-e00b-7703-8ab2-79b05339c851` / 首 turn `01a0e910-e0eb-79e2-8716-f17212f3c612` 实核 `gpt-6-sol/high`、danger-full-access/never。README-only `ffcbe036` 在途通知后 Worker 已 fetch/read/快进并回执 blob `f709686a`。Worker `delivered #332` 后，PM 已按上述固定产品验收 `accept`；同一首 turn 实核自然 `completed/error=null/final`，精确 thread 已在 archived 列表，干净 detached Worker 树经 `git worktree remove` 回收。catalog 的 N08-F06→N06-F05 既有边只需标实际消费，字段与边建议交获授权全局文档集成者，本片不改 global catalog。
-
-### 已交前片
 
 [#1637](https://github.com/wcyws/xui/issues/1637) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由正式 `PM08-1637` 交付上述[同次 Bundle 到有效安装子片](workers/n08-f06-matched-bundle-install-1637.md)。assigned 树 `/home/capi/.codex/worktrees/node-traffic/xui` 在唯一分支 `codex/pm08-n08-f06-bundle-install-1637` 从 #1639 merge `df6d2a3f3b9ef601e768bb5e2204630b57c931e2` clean 起步；原生 thread `01a0e8e7-dc58-70a2-9e0b-1656cefe4457` / turn `01a0e8e7-dd2a-7a81-a80e-fe57f2aa15ba` 实核 `gpt-6-sol/max`、danger-full-access/never。#1639 四文档实际取得，其中用户原文 blob 为 `30f0cb974f2e6d39979e815bd1c6b8156eebbff3`；[#1641](https://github.com/wcyws/xui/pull/1641) 两份纯全局文档已读并集成 `2622cc628f07e0768d179a1e56ef8858664691f0`。冻结 `f514d40414a12e80007e791b0fd3589b7825c4d1` 已显式推送唯一产品分支并开 [PR #1642](https://github.com/wcyws/xui/pull/1642)；任务 blob `8e03f34e68419d983b0156311b47c48f6898d6a1`、README blob `5cc741ef8b82f3e96a5fd608c158c4c496a5381b`，[#1637 冻结回执](https://github.com/wcyws/xui/issues/1637#issuecomment-5874605865)与 [#41 领域回执](https://github.com/wcyws/xui/issues/41#issuecomment-5874606295) 已发布。PM 已在固定产品 `39a48dd18679ac0fcfa0cccaf650862d9f9968fe` [独立验收](https://github.com/wcyws/xui/pull/1642#issuecomment-5874731381)：生产 Bundle/Node DB/官方 Xray 定向 1 PASS、0 FAIL/SKIP，`gofmt`/diff-check 干净；唯一结果/资源终态见 tracking #41。
 
@@ -226,11 +228,15 @@ N08-F06、N07-F04 完整运行应用及结果 writer、已交 F05 的生产接�
 - [n07-f01-get-slots](workers/n07-f01-get-slots.md)
 - [n07-f03-check-candidate-config-1173](workers/n07-f03-check-candidate-config-1173.md)
 - [n07-f04-effective-core-config](workers/n07-f04-effective-core-config.md)
+- [n07-f04-effective-install-1628](workers/n07-f04-effective-install-1628.md)
+- [n07-f04-runtime-users-1612](workers/n07-f04-runtime-users-1612.md)
 - [n08-f01-inspect-bundle](workers/n08-f01-inspect-bundle.md)
 - [n08-f02-validate-bundle-target](workers/n08-f02-validate-bundle-target.md)
 - [n08-f03-extract-bundle](workers/n08-f03-extract-bundle.md)
 - [n08-f04-apply-policy-document](workers/n08-f04-apply-policy-document.md)
 - [n08-f05-check-bundle-config-1175](workers/n08-f05-check-bundle-config-1175.md)
 - [n08-f06-current-bundle-source](workers/n08-f06-current-bundle-source.md)
+- [n08-f06-matched-bundle-install-1637](workers/n08-f06-matched-bundle-install-1637.md)
 - [n08-f06-bundle-enforcement-1644](workers/n08-f06-bundle-enforcement-1644.md)
+- [n08-f06-policy-commit-1651](workers/n08-f06-policy-commit-1651.md)
 - [running-state-1182](workers/running-state-1182.md)
