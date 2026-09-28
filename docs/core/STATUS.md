@@ -4,15 +4,11 @@
 
 ## 当前协调与工作方式
 
-当前Supervisor `01a0e970-0920-7fa3-86ef-646b858dfd37` 已实取最终#1669 d68d48af与11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、自有环境/sudo。前任01a0e954原turn自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；44直属历史Role accepted、inbox空。[#1671真实接手](https://github.com/wcyws/xui/issues/1671#issuecomment-5876785220)已闭合。[本轮原文](../archive/2026-09-29_USER_FAILURE_RECOVERY_TAKEOVER.md)/[接续记录](../archive/2026-09-29_FAILURE_RECOVERY_CONTINUATION.md)保存核验与Reference。
+当前Supervisor `01a0e98c-3b16-7ec3-888d-aedbb55a2790` 已实取最终#1676 d36f7175及11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、自有环境/sudo。前任01a0e970原turn自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；45直属历史Role accepted、inbox空。[#1678真实接手](https://github.com/wcyws/xui/issues/1678#issuecomment-5877285579)已闭合。[本轮原文](../archive/2026-09-29_USER_FAILURE_OUTCOME_TAKEOVER.md)/[接续记录](../archive/2026-09-29_FAILURE_OUTCOME_CONTINUATION.md)保存实际核验与Reference。
 
-[PM08 #1672](https://github.com/wcyws/xui/issues/1672) CLOSED / [#1677](https://github.com/wcyws/xui/pull/1677) MERGED a8a509ccf1159531e6701ea68e59a5e4fb81cd21。RestoreConfirmedConfig已生产调用旧确认原始源reader→当前完整策略/准确计数F01→Install→F05，真实重建和当前限制无错才Restored=true；错误保阶段/部分事实/cause，policy/counter/raw/running不写。原始来源reader已有生产caller；恢复primitive尚无外层Apply caller，失败选择/unchanged-restored-unavailable分类与记录、Agent/IPC/周期/F12仍后继。
+新[PM08 #1679](https://github.com/wcyws/xui/issues/1679)已建，尚待正式启动：既有成功运行记录和恢复primitive之后，先按PRODUCT/ARCHITECTURE/完整Function/真实provider/Reference冻结一个最薄失败处理产品，优先外层必要恢复选择/真实错误结果，持久失败记录仅在最小闭环确需时纳入。完整Apply最终须真实区分unchanged/restored/unavailable、保持当前限制/counter；不凭旧行/PID推断，不合包Agent/IPC/周期/F12。原node-traffic clean detached基线继续明确移交，所有保全保持。
 
-PM固定产品97a1c321→证据b1142cd9→final67438fa6，后两者仅README；真实final/merge tree均a7e7d130。[PM独立验收](https://github.com/wcyws/xui/pull/1677#issuecomment-5877033368)官方Xray/生产revision/Bundle/Node DB/F01经恢复入口1PASS、0FAIL-SKIP，旧Bundle允许而当前限制拒绝者恢复后未放行；新boot/7条F05/原始认证保持，真实SQLite部分写错保4条报告/cause且Restored=false。测试旧running由fixture写真实repo后实际启动旧Core；受控Start非生产systemd/Agent。Supervisor实读86行入口/直接链/218行提交验证，未复跑终验。
-
-[高层accepted364](https://github.com/wcyws/xui/issues/1672#issuecomment-5877132557)已登记；PM08-1672 thread01a0e975-dedf-7070-b649-36d4461a8eef原turn自然completed/error=null/final后精确归档并跨provider读回。Worker362由PM独占accepted/自然收口，树与产品分支已回收；45直属历史Role accepted无在途下级。#1674四blob和fd5e48c0→PM55dfcb22三blob实际取得已核；Worker冻结/README-only版本由PM核。#1676同版global随产品入main后由本任去重，最终版由继任/未来Role实取。
-
-本任已完成真实接手、新最小产品及全部下级自然收口，按route办理[#1678自动接续](https://github.com/wcyws/xui/issues/1678)。继任实取最终canonical/写真ready、本任自然final后接手并精确归档，继续外层失败恢复选择/真实错误结果或持久记录的下一最薄片，不继承停派。原node-traffic clean detached最终main继续移交，全部保全/额度失败/#1498边界保持。
+前片[PM08 #1672](https://github.com/wcyws/xui/issues/1672) CLOSED / [#1677](https://github.com/wcyws/xui/pull/1677) MERGED a8a509cc：RestoreConfirmedConfig已生产消费旧确认原始源→当前完整策略/准确计数F01→Install→F05，真实重建和当前限制无错才Restored；外层失败选择/记录仍后继。[PM独立验收](https://github.com/wcyws/xui/pull/1677#issuecomment-5877033368)官方Xray/生产revision/Bundle/Node DB定向1PASS、0FAIL-SKIP，真实SQLite后错保已提交报告/cause且Restored=false。[高层accepted364](https://github.com/wcyws/xui/issues/1672#issuecomment-5877132557)、PM/Worker自然收口、精确commit/tree/blob及catalog边纠正完整保留于[前片记录](../archive/2026-09-29_FAILURE_RECOVERY_CONTINUATION.md)。不重做已交能力、不唤醒旧Role；Supervisor未复跑产品终验。
 
 [PM08 #1665](https://github.com/wcyws/xui/issues/1665) CLOSED / [#1670](https://github.com/wcyws/xui/pull/1670) MERGED e0fcf5b5453718bb3a3259945481a9143b9b68d7。InstallMatchedBundleWithRunningRecord一次消费既有同次Install/F05/策略/原wire成功链，取返回manifest/实际Core经同库Running.Upsert保存，成功才Recorded非nil。前错零新记录，record真实错保此前事实/cause，不伪造恢复。#1672已有原始来源production读取caller及恢复primitive；外层失败选择/记录和Agent/最终Apply ready仍后继。
 

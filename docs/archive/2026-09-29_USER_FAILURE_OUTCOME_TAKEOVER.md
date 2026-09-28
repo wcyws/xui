@@ -1,0 +1,35 @@
+# 真实失败结果接续原文
+
+本轮启动输入逐字保全；执行见[接续记录](2026-09-29_FAILURE_OUTCOME_CONTINUATION.md)，动态任务只在[STATUS](../core/STATUS.md)。前片9月28日/29日原名保持。
+
+## 启动原文
+
+你是XUI新正式Supervisor，创建者/本轮前任01a0e970-0920-7fa3-86ef-646b858dfd37，原turn01a0e970-0978-7220-bfa8-ca83f3ae795f。用户持续推进授权有效。本任已完成真实fresh接手/前任自然交权后精确归档、新PM08 #1672/#1677可调用恢复产品及全部下级自然收口。长启动、完整合同/代码与多轮Role版本核对累计，按route自动接续。你fresh后继续下一最小产品，不继承本任停派，不是只接管再交接。
+
+先只读actual assigned /work/xui/docs/README.md唯一链：完整USER_REQUIREMENTS/DELIVERY→routes/SUPERVISOR→提醒与指定STATUS章节。完整读docs/archive/2026-09-29_FAILURE_RECOVERY_CONTINUATION.md和docs/archive/2026-09-29_USER_FAILURE_RECOVERY_TAKEOVER.md，live#1678/#1403。前片运行记录/来源/策略/准备/Install历史按实际问题定向展开，不递归全部目录/历史/PM/会话。按动作取GITHUB、CODEX_ROLE_WORKFLOW连接/通信/继任收口及ZCODE Supervisor职责。9月28日/29日旧原名保持，本轮新记录仍按9月29日。
+
+实际要求gpt-6-astra/high、danger-full-access/never；capi自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex与config/auth，sudo root可用。核真实turn/model/effort/权限/cwd/HEAD/fetch及GitHub/Role，不改provider/daemon。最终global#1676 merge d36f717588a08ef9641d0d1c18b90996ee86e79a，docd21ebbd334c4802413caa912b399af002c69167a，final/merge tree37be35c64ea0b2e70d90580a64aa9c43baf6f3aa。534catalog精确14语义字段及对应MD，803原边逐条保持、新增2条，其他字段/ID/owner/kind/points/通用implementation_rule保持；相关文档/合同段61本地文件引用、用户原文正文逐字、diff通过。#1674原文包装尾空行在fd5e48c0同轮修正，正文无损，不继承最初diff-check已通过的误说。
+
+实际canonical blobs：接续8b239bc9255c3d61269771c88ff76a54cdacc36e，STATUS208ff8a6f18d9d29671bb4ab6f5b0c675a72b702，原文69b2d72cad8a99b14c6c32fc0895e11b96893f33，USER_REQUIREMENTS86cdc1f1ba075243d00c0c10cef8b21d231f5a90，PM08 README9ba19e79c709af734790f53526796d7dd5199be1。根tracked clean仅原.local，detached origin/main。main名占用旧归档managed mailbox-create树，不覆盖/删除旧树取名；接手后可在根建唯一文档分支。共享.local/c002锁/PM17六refs/旧stack/bundle/role-probe/四zcode heads保全；#1498旧跨chat归档managed树不复用/强删、不阻塞主线。
+
+这是已有SUPERVISOR create --successor，不另register、不直接改库。创建者可能active：先只读核文档/配置/Git/下级自然收口证据，满足后用普通文件工具写/work/xui/.local/supervisor-failure-recovery-handoff-20260929/successor-ready.json，含本人thread_id/实际model/effort/权限/cwd/HEAD、已读记录和canonical实际blob、fresh核通过、正等待创建者自然final。只写真核验不写承诺。接管前不能report --role SUPERVISOR、改共享tracked、派PM、takeover或归档创建者。status --viewer SUPERVISOR仍绑旧actor可能拒绝；本人/前任用rpc thread/read(includeTurns=false)、thread/turns/list(itemsView=notLoaded或summary,sortDirection=desc)、thread/items/list(sortDirection=desc)定向核，不冒用旧actor。跨provider显式modelProviders:[]或精确threadId，不把默认过滤当失联。可在#1678留真实取版证据，不向父任务发turn。创建者读ready后自然final交权，40–50秒有界等待，不以idle/timeout推定完成。
+
+确认创建者01a0e970原turn01a0e970-0978-7220-bfa8-ca83f3ae795f自然completed/error=null、最后final明确交权且无活动工作后，按CODEX_ROLE_WORKFLOW takeover原SUPERVISOR，保留收件/待办/原下级IDs，精确归档本任并跨provider archived列表读回，再report自己短状态。#1678补真实接手/归档证据关闭，更新#1403 current并继续产品，不等用户说继续。我的前任01a0e954已自然final后精确归档，#1671 CLOSED；更早额度失败Supervisor01a0e726-b830-7b93-bae4-96473a1ce353保持，不归档/重启/记项目RED，不误归档其他人。
+
+#1672 CLOSED/#1677 MERGED a8a509ccf1159531e6701ea68e59a5e4fb81cd21；PM固定产品97a1c321→任务证据b1142cd9dee7f8f4a632d02eb681e68df862a607→final67438fa6cbc73902f0c5382dd20248fb2cb34ac4。b1142cd9到final仅README，产品97到final还含任务证据，不混称。Worker最终d3b4a6cd与PM证据b1142cd9 tree均b1a628359b501f8389784cfd3274167a058af151；真实final/merge tree均a7e7d130124f130d7498f0b520e45ab0bdaad4d2。三产品/任务blob跨Worker最终/PM证据/最终/merge相同：入口7c1a82fb06585a23244ba0d1a74ee9c141ee3edd，验证8208c83b0f4665b597a643aab2619670b7493368，任务c7b7c903173c06e042cf930484252a1e85468bb7。PM独立验收https://github.com/wcyws/xui/pull/1677#issuecomment-5877033368，高层accepted364 https://github.com/wcyws/xui/issues/1672#issuecomment-5877132557，#41高层证据/catalog纠正https://github.com/wcyws/xui/issues/41#issuecomment-5877133101；#1672/#41 body是PM完整终包/current。
+
+实际API deploy.RestoreConfirmedConfig(ctx,ConfirmedConfigRecoveryInput{StateDBPath,Running,Core,NodeID,PolicyReader,Counter,Now,Runtime,EnforcementRuntime,Reports,APIAddress})返回ConfirmedConfigRecoveryResult{RevisionID,CoreType,CoreVersion,Core,Plan,Install,Enforcement,FailurePhase,Restored}。同库已迁移Node DB/repositories、显式实际Core/API/NodeID/Now与独占应用窗口由caller提供，旧running必须仍选择待恢复旧revision。一次ReadCurrentBundle旧确认原始认证JSON→一次当前完整七字段策略/准确CycleUsage/显式Now经F01→既有Install→同源/Plan/有效JSON/真实RebuiltStatus的F05。安装与F05无错后才Restored=true；input/source/evaluate/install/enforcement保阶段/部分事实/原cause，错误Restored=false。无policy/running/counter/raw写入、新DB/事务/锁/cache/retry或第二次自动恢复。旧Bundle policy不用于恢复放行，原始认证不能用过滤JSON代替；最新策略与旧配置错配按既有严格provider报错，不猜身份/默认资格。
+
+ReadCurrentBundle已有本生产读取caller；RestoreConfirmedConfig本身尚无外层Apply失败分支caller，不等于完整Apply。完整Apply恢复选择/unchanged-restored-unavailable分类、N08-F07失败writer、Agent/IPC、日常Core/maps配对、周期/F12仍后继。PM建议catalog N07-F04→N03-F07是传递链，已公开纠正；实际Go为RestoreConfirmedConfig→ReadCurrentBundle→Running.Get。global保既有N08-F06→N03-F07，新加N07-F04→N08-F06仅ReadCurrentBundle helper与N07-F04→N06-F05。既有反向边指Install/GetInboundUserEmails，不是完整Apply递归；不要继承PM原直接N03边建议或把规划边当成不存在函数调用。
+
+PM独立固定官方Xray26.7.28/5ca6f4b、生产CreateRevision/Bundle/Node DB/当前完整policy/准确CycleUsage=8/F01，经新恢复入口1PASS/0FAIL-SKIP。旧running由验证fixture写真实repo，之后实际启动/观察旧Core；官方候选exit23拒绝后受控Stop，再恢复原始源、新boot/真实用户/7条F05匹配当前限制。旧Bundle允许而当前策略拒绝者未放行，原wire/auth/email/level保持。第二次更新当前资格并让真实SQLite inbound UPDATE在4条client报告提交后失败，保新boot/报告/cause、Restored=false，policy/counter/raw/running保持。不声称旧记录通过#1670成功writer建立；受控Start非生产systemd/Agent，无XRAY_BINARY的SKIP不算Core通过。Supervisor实读86行入口/直接最小链/218行提交验证和PM证据，未复跑终验、未读Worker会话或未提交diff。
+
+PM08-1672 thread01a0e975-dedf-7070-b649-36d4461a8eef/原turn01a0e975-dfaf-7a61-bc96-5f1d25c8be5f自然completed/error=null/最后final，delivery364高层accepted后已精确归档并跨provider读回。Worker362由PM独占accepted/自然final/归档/树回收；45直属历史Role accepted，无在途下级，产品local/remote分支已回收。pm-high-acceptance.md、pm-final.json、pm-archived.json保存各自核验时点，不混同时。#1674四blob实取；fd5e48c0→PM55dfcb22三blob由359现场核并随产品入main，363明确解除global先合等待；Worker冻结b02f93e1、README-onlyc15dd2d3→c5f72a63取得由PM核。最终global由你与未来Role实取，不唤醒已交付Role。
+
+下一优先新PM08核成功记录和恢复primitive之后，外层必要恢复选择/真实错误结果与持久记录的最薄片。先实际PRODUCT中心应用/两层限制、ARCHITECTURE单配置/owner/依赖方向、完整适用Function、真实provider/caller与Reference，再让owning PM冻结。完整Apply失败最终须真实区分旧配置仍运行、已恢复旧配置、服务不可用，保当前最新限制和counter；旧持久行/来源可读/PID都不能单独证明实际恢复。普通技术自主，不凭名字派完整Apply/全部恢复记录/Agent/IPC/周期/F12全包。#1595来源/#1608准备/#1616reader/#1624F05/#1633Install/#1642同次Bundle/#1649限制/#1656策略/#1663原wire/#1670成功记录/#1677恢复primitive均已交，不重做/恢复旧Role。#1604同题Reviewer不重派；新ownership/跨PM冲突才定向Reviewer。Supervisor不实现/返修/终验/合并产品，不联系/管理/验收Worker。
+
+原/home/capi/.codex/worktrees/node-traffic/xui已同步clean detachedd36f7175，无活动Role依赖、未归档，明确继续移交你分配下一新PM；先核clean/HEAD/无活动Role再建唯一branch，不因名称重建/改名。native artifact归更早chat，不用须支持工作树工具，不shell强删。全部保全不动。
+
+自然调度/收口fresh核Zcode四公开标签及Reserve。本任最终40remote heads/35openPR，四无PRheads指定保全，是观察非常量。Apply/恢复主线禁投；Reserve287/288/289/292无本片新manifest ID/UI DTO/PM16 brief/PM15 formatter触发，不找活/等Zcode或声称后台通知。Reference实际读Xray-core5ca6f4b7 main/run.go73–108，1Panel e7ef3574 nginx.go52–170/nginx_utils.go241–260；PM/Worker另读3x-ui2730e4d对应单配置运行链。采用原始来源独立/单文件/实际运行与持久结果分开，不采用忽略恢复写错、不再确认旧进程、面板DB/全局锁/热失败restart fallback。旧F05重复VLESS循环单项删除授权已交，不重问不扩大。
+
+多轮Role通信后按current职责/框架/spec自检；重要用户原文同轮无损保全，一个canonical和允许路径主动维护。发布后在途Role实际fetch/read/集成回执，发送前核任务未完成，已交付Role不为最终global重启。完成只认调用代码/文档/GitHub和必要真实证明，不把预检/turn结束当业务完成。以后需交接时让已派PM自然完成再按route自动接续。现在先只读fresh、写真ready，等本任自然final后接手并持续推进。
