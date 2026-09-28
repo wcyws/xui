@@ -37,6 +37,8 @@ Worker 仅可新增/修改以下路径；PM 独占 `docs/pm/PM10/README.md`、tr
 
 现有 quota 测试为 `package quota` 且导入 `deploy`；`xrayconfig` 已导入 `quota`，故不能在这些同包测试中再 import `xrayconfig` 形成环。窄组合证明放在现有 `xrayconfig` 测试包并复用可用 fixture；若有更小无环方案先向 PM 给精确变化并更新 allowlist。PM08 xray/deploy 产品、shared、Agent/IPC/周期/F12、schema/migration、`go.mod/go.sum`、全局 docs/catalog 均只读。删除业务代码或备用流程须先报告作用、原因、影响，按已有授权处理。
 
+**本次唯一旧动作删除许可。** Supervisor `sup1620-deletion-approved` 已取得用户原文“同意，按这个最小方案继续（推荐）”。许可只覆盖基线 `36f70d30:internal/node/quota/apply_enforcement_plan.go:265-275`：`applyFullAllowed` 在重建后逐个对拒绝 VLESS 调 `DisableVLESSClient`，并记 `remove_vless_user` 的旧循环。它原用于启动后限制；现在当前 Plan 的有效候选已在启动前排除这些用户，官方 Xray 对缺失用户执行删除会报 `not found`。可删除这个重复循环，改为读取实际用户集合、核 Core boot，确认后记 F16；重建路径不再产生这些多余删除动作。日常同 boot F06/F07、Node A F10、真实错误与已有部分结果须保留。其他业务/备用流程删除仍受上一句约束。
+
 最小真实证据：固定官方 Xray `26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`、现有二进制 `/work/xui/.local/pm08-n04-f07-1524/xray`（SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`）、生产 Node `OpenStateDB/MigrateStateDB` 与真实 F01、真实 `PrepareEffectiveConfig`/运行用户 reader/F08 provider。证明预过滤 VLESS 拒绝维持且零多余 F06/F08；混合重建前候选与重建后真实用户均无拒绝 VLESS、最多一次所需重启；纯 VLESS A 恢复旧文件先失败、当前有效文件或受控重建后成功；真实 provider/SQLite 失败保 cause/已完成部分。复用现有受控 systemctl/Core harness，只选新增行为的定向测试/编译、`gofmt`/diff-check；不重跑旧四片全矩阵。受控 harness 不证明生产 Agent/systemd ready。
 
 ## Reference 与正式通信

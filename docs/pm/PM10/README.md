@@ -141,7 +141,9 @@
 
 F05 的新输入把同次原始完整 JSON 认证来源、当前 Plan 的有效候选与实际 Core/API/boot/revision 明确分开；caller 持独占窗口。预过滤启动核有效文件与真实用户集合，不多余 Remove 已缺 VLESS 或重复 F08 重建；混合 F08 以双协议均已过滤的整份候选置入、至多一次所需重启，再读真实用户核结果后写 F16/`Complete`。纯 VLESS Node A 恢复先核实际有效文件符合当前 Plan，否则由 PM08 caller 先置入或受控重建。日常 F06/F07 真错、F10 整 handler 禁用、部分动作/报告和 cause 保留。完整 N07-F04/N08-F06 文件检查/置入/启停/失败恢复、来源/F05 production caller/运行记录、Agent/IPC/周期/F12 仍属后继，不把 F05 `Complete` 当完整 Apply ready。
 
-冻结合同/README `5f719b7fd72d28d89b01ec48d78ea685e27a7590` 已发布唯一 draft [PR #1624](https://github.com/wcyws/xui/pull/1624)。唯一 `WORKER-PM10-1620` 从该提交的项目干净 detached `/work/xui/.worktrees/pm10-n06-f05-effective-worker-1620` 正式创建，原生 thread `01a0e899-82e0-71a1-a37f-d807380aa8c0`、首个非空 turn `01a0e899-83a6-7d81-95c2-fe75eee6410b`；工具实际返回 `gpt-6-sol/high`、danger-full-access/never、rollout 已落盘，App Server 原生 cwd 列表可见。冻结 README/task/STATUS blob 分别为 `460e0dfa`/`a1abe7e0`/`b7c9e3c4`；Worker 本人初报与产品证据待回。
+冻结合同/README `5f719b7fd72d28d89b01ec48d78ea685e27a7590` 已发布唯一 draft [PR #1624](https://github.com/wcyws/xui/pull/1624)。唯一 `WORKER-PM10-1620` 从该提交的项目干净 detached `/work/xui/.worktrees/pm10-n06-f05-effective-worker-1620` 正式创建，原生 thread `01a0e899-82e0-71a1-a37f-d807380aa8c0`、首个非空 turn `01a0e899-83a6-7d81-95c2-fe75eee6410b`；工具实际返回 `gpt-6-sol/high`、danger-full-access/never、rollout 已落盘，App Server 原生 cwd 列表可见。Worker 本人初报已核，已实际快进取得 README-only `8714f642` 和删除边界合同 `863c22c1`，产品证据待回。
+
+本次用户经 Supervisor 明确单项批准：仅替换旧 `applyFullAllowed` 重建后对已被启动前过滤的拒绝 VLESS 再逐个调用 F06/记录 `remove_vless_user` 的循环，以实际运行用户/boot 核验后记 F16；日常同 boot F06/F07、Node A F10、真实错误与部分结果保持。精确代码范围、原作用/原因/影响与用户原文见[本片合同](workers/n06-f05-effective-inputs.md)；其他业务/备用流程删除不因此获准。
 
 ## 已验收子片：N06-F05 完整限制计划执行
 
