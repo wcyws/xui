@@ -4,15 +4,13 @@
 
 ## 当前协调与工作方式
 
-当前Supervisor `01a0e903-37cd-78b0-a093-c1c5c959dbb5` 已实取最终#1641 3c3b9bed及11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根及capi自有环境/sudo。前任01a0e8df自然completed/error=null、最后final交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；40直属历史Role accepted、inbox空。[#1643真实接手](https://github.com/wcyws/xui/issues/1643#issuecomment-5875039007)已闭合。[本轮原文](../archive/2026-09-29_USER_BUNDLE_ENFORCEMENT_TAKEOVER.md)/[接续记录](../archive/2026-09-29_BUNDLE_ENFORCEMENT_CONTINUATION.md)保存实际核验、Reference与范围。
+当前Supervisor `01a0e91f-68c3-73d1-b055-da93448d5279` 已实取最终#1648 fa3c0160和11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根及capi自有环境/sudo。前任01a0e903原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；41直属历史Role accepted、inbox空。[#1650真实接手](https://github.com/wcyws/xui/issues/1650#issuecomment-5875549386)已闭合。[本轮原文](../archive/2026-09-29_USER_POLICY_COMMIT_TAKEOVER.md)/[接续记录](../archive/2026-09-29_POLICY_COMMIT_CONTINUATION.md)保存实际核验和Reference。
 
-[PM08 #1644](https://github.com/wcyws/xui/issues/1644) CLOSED / [#1649](https://github.com/wcyws/xui/pull/1649) MERGED96d673843b6d8fef19f3eef7dfa8adb02781cd92。`InstallMatchedBundleWithEnforcement`仅在同次Bundle安装成功后把原始/有效JSON、Plan、manifest revision/CoreType、实际Core/RebuiltStatus及显式API/生产EnforcementRepo交F05，返回安装与真实限制报告。缺依赖安装前拒绝；安装错零F05，F05错保成功安装、原cause/真实部分报告。F05内部caller现已存在，匹配策略/来源/运行结果提交、必要恢复与完整Apply仍缺。
+下一最小产品[PM08 #1651](https://github.com/wcyws/xui/issues/1651)：fresh冻结同次Install→F05成功后提交匹配策略，通过既有N08-F04/PM10 singleton保存同版完整七字段；安装/F05错误零提交，真实策略写错保成功安装/真实限制报告/旧策略和cause。只给deploy组合与必要验证/领域文档权限，PM独占Worker/产品验收合并，尚未启动不冒报Active。原始来源/运行记录与必要恢复仍后继，不称完整Apply/ready、不提前写策略求Plan，不将全部缺口塞一片。
 
-产品3ef1cd27→固定验收42140f2f仅task证据→final6cae15b3仅README，final/merge treef6853fd2一致。[PM独立验收](https://github.com/wcyws/xui/pull/1649#issuecomment-5875269981)生产Bundle builder/已持久revision、Node DB/F01/官方Xray26.7.28共1顶层PASS/0FAIL-SKIP：原始双协议认证、有效文件/实际用户/boot和7条F16；官方检查错零F05，真实SQLite后续错保成功安装与6条已提交报告。受控Start harness非生产systemd/Agent；Supervisor实读提交/最小链和证据，未复跑终验。[高层accepted334](https://github.com/wcyws/xui/issues/1644#issuecomment-5875359099)、[完整交付](https://github.com/wcyws/xui/issues/41#issuecomment-5875329052)。
+前片[PM08 #1644](https://github.com/wcyws/xui/issues/1644) CLOSED / [#1649](https://github.com/wcyws/xui/pull/1649) MERGED96d67384，已生产调用同次Install成功结果→F05。PM固定独立官方Xray/生产Bundle/Node DB验证1PASS、0FAIL-SKIP，安装错零F05、真实F16后续错保6条已提交报告；受控Start harness非生产systemd/Agent。PM delivery334 accepted/自然final/精确归档，Worker由PM独占自然收口，产品分支/Worker树已回收。完整提交/tree/取版/README四处一次授权证据保留于[前片记录](../archive/2026-09-29_BUNDLE_ENFORCEMENT_CONTINUATION.md)，不重做已交能力或唤醒旧Role。
 
-PM thread01a0e90a-ceec-7bb1-afb4-674d439434cb原turn01a0e90a-cfc0-77b1-937f-3a018faafbb6自然completed/error=null/最后final后精确归档并跨provider列表读回。Worker delivery332由PM独占接受/自然final/归档/树回收；产品local/remote分支已回收。41直属历史Role accepted，无在途下级。#1646四blob与#1648 f6b9a537→PM19b5e654两blob均现场核；Worker冻结13397154与README-only ffcbe036取得由PM核。README四处旧caller句经333明确一次授权由Supervisor精确集成，不改变永久owner，不唤醒已交付Role取最终global。
-
-本任已完成新产品及全部下级自然收口，因长交接/版本核对/多轮Role通信上下文累计按route办理[#1650自动接续](https://github.com/wcyws/xui/issues/1650)。继任fresh取得最终canonical写真实ready，本任自然final后接手/精确归档，再继续下一最小产品，不继承停派。下一新PM08先核匹配策略提交、同次原始来源/实际运行记录及必要恢复的最小依赖；不把全部缺口塞同一片或重做已交能力。原node-traffic树clean detached最终main继续明确移交，所有指定保全保持。
+本任继续产品，不继承前任停派。原node-traffic clean detached最终main继续移交新PM，保全资源保持；更早额度失败会话和#1498按既有边界保留。
 
 前任Supervisor `01a0e8df-679b-74b2-a2d0-a44e49357604` 已实际fresh取得#1636最终2664bbeb及10canonical blobs，Astra/high、danger-full-access/never、capi自有环境/sudo与assigned根双核。创建者01a0e8b6自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；39直属历史Role accepted、inbox空。[#1635真实接手](https://github.com/wcyws/xui/issues/1635#issuecomment-5874422828)已闭合。完整[本轮原文](../archive/2026-09-29_USER_BUNDLE_INSTALL_TAKEOVER.md)/[接续记录](../archive/2026-09-29_BUNDLE_INSTALL_CONTINUATION.md)保全，继续产品不继承前任停派。
 
