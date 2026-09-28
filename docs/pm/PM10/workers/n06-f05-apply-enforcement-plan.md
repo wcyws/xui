@@ -87,4 +87,16 @@ Worker 从本树 `docs/README.md` 唯一链读完整 USER_REQUIREMENTS/DELIVERY�
 
 ## 实施与验收证据
 
-待唯一 Worker 按真实结果填写。PM 独立固定产品 head 结论另记 README、PR 与 #1598；本节不以启动或测试 fixture 冒称生产 ready。
+Worker 产品提交 `1e50d92009123156398f723aab5ada10d23b3b69` 仅新增本任务允许的四个 Go 文件；本任务证据另在同一 detached 提交链保存。PM 独立固定产品 head 结论另记 README、PR 与 #1598。
+
+`ApplyEnforcementPlan` 先把完整原始 JSON 中全部 P0 业务 tag、协议、真实 `settings.clients` email 与 F01 Plan 的稳定 ID、成员决定一一配对，含空成员入站；额外认证用户、重复或冲突目标在 Core/报告前拒绝。真实 VLESS UUID/Flow 只取对应入站原对象，Hysteria auth/email/level 仍由现有 F08 从原对象过滤保留。每次读取 PM08 当前 PID/starttime boot；只有同 binding、同 boot 的 `Previous.Complete` 收据可用 F17 做日常允许位差异。无有效收据时只接受 caller 刚取得且 PID 匹配的新重建状态；持久行、原始来源或单个正 PID 不独立放行执行。
+
+同 boot 的 VLESS 用户变化逐目标调用已交 F06/F07；Hysteria 允许位变化由 F08 从原始完整配置一次过滤、替换、重启，再在新 boot 上全量重施加所有拒绝的 VLESS 用户。Node A 耗尽用 F10 移除全部业务 handler；从耗尽恢复时纯 VLESS 调用 PM08 `RestartActive`，含 Hysteria 时由 F08 重建，随后都直接进入全量分支，不递归重启。F16 在相应真实 Core 动作后逐行独立提交；跨入站 Client 的所有目标成功前不写该 Client。`Actions`、`Recorded`、`CoreRebuilt`、`ConfigReplaced` 分别保留已成功 Core 动作、已提交行和 PM08 实际部分结果，首错保原 cause、`Complete=false`。成功仍只表示本次 F05 对提供的同版运行代完成限制。
+
+实际 Reference：本人读取 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.go`，`RemoveInbound` 移除 handler、`AlterInbound` 必须先取得现存 handler，故整 handler 恢复走受控重建；读取 `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go` 完整配置构造用户集合与 `RestartXray` 热动作/重启分支，采用完整源和一次重建后的全量应用，不复制其商业 DB 状态、热修改失败后自动 fallback 或重新启动。本片直接调用现有 `quota` F06–F10、PM08 `xray.RuntimeStatusProvider`/`UserProvider` 和生产 `enforcement.EnforcementRepo`；集成证据用真实 F01 Plan 和 `deploy.ReadCurrentBundle` 取源。Agent `Core.APIAddress` 仍由上层已加载配置提供。
+
+验证命令：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray PATH=/usr/local/go/bin:$PATH go test ./internal/node/quota -run '^TestApplyEnforcementPlan' -count=1 -timeout=240s -v`，4 个顶层测试 PASS、0 FAIL/SKIP；`/usr/local/go/bin/gofmt -l` 对四个 Go 文件无输出，`git diff --cached --check` 通过。固定官方 Xray 为 `26.7.28/5ca6f4b`，二进制 SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
+
+真实链证据：本次 Bundle v2 原始完整 JSON 和同版生产 `deploy.ReadCurrentBundle` 来源、生产 `OpenStateDB/MigrateStateDB` 的完整策略/准确 Node 周期与 F01 Plan → F05 → PM08 生产运行和用户 provider → 官方 Xray 新认证/回显及生产 F16/F17 行。初次拒绝后新认证失败、控制用户可用；同 boot F07 恢复单个 VLESS 用户；受控重建后即使旧报告值相同仍重新拒绝；Node A 耗尽/整 handler 恢复后再次全量限制。真实 Core 第二 handler 缺失时 F10 首项成功、该入站 F16 已提交而 Node/Client 不冒报成功；Node DB 第二条报告真实 SQLite 失败时保留已完成两个 Core 移除和首条已提交行、原 cause；同一 Client 跨三个 VLESS 入站的第二目标真实 RPC 失败时首项动作保留而其 F16 行不提前更新。混合 Hysteria/VLESS 场景中 F08 每次一次受控重启，Hysteria 恢复后 VLESS 当前拒绝重新生效；重启命令失败时有效文件已替换事实、原命令 cause 与零新 F16 行均保留。
+
+测试的 `systemctl` 是受控命令 harness，Core 进程、认证和 PM08 provider 为真实固定二进制/生产代码；这证明 provider/Core 行为，不表示生产 Agent、真实 systemd 部署或业务 ready。当前 `RunAgent` 仍只装配 snapshot；完整 N08-F06 Apply、N07-F04 有效文件准备、Agent/IPC/周期 caller、中心 F12 资格同步及 PM08 原始来源 helper 的 production caller 仍由原 owner 接续。尤其纯 VLESS 整 handler 恢复的 `RestartActive` 依赖 caller 保证唯一有效文件仍是本 revision 与实际 Core binding；若不能保证，上层须先由 PM08 现有有效配置准备/重建入口完成该条件，F05 不写有效文件或创造第二配置来源。
