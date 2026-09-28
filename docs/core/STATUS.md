@@ -4,13 +4,11 @@
 
 ## 当前协调与工作方式
 
-本任 Supervisor `01a0e7cb-0db9-7340-8c3c-90196f30cc7c` 已按唯一入口完成 fresh 接管，实际 Astra/high、完全访问/never、自有环境，基线 `185fe4be`。创建者 `01a0e7af-778c-7182-a94e-80402c874d09` 自然 completed/error=null/final 明确交权后，已 takeover 原 SUPERVISOR 并精确归档、列表读回；旧消息与 PM IDs 保持。[#1590](https://github.com/wcyws/xui/issues/1590) 已 CLOSED。更早额度失败 Supervisor 保留可见，不重启、不记项目 RED；用户原文仍见[额度接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)。
+当前 Supervisor `01a0e7f9-0334-70f3-82f5-f6968681f9a1` 已完成fresh接管，实际Astra/high、danger-full-access/never、自有capi环境，基线 `561f18e4`。前任01a0e7cb最新turn自然completed/error=null/最后final明确交权后，已takeover原SUPERVISOR并精确归档列表读回；原收件/PM IDs保持。[#1596接手证据](https://github.com/wcyws/xui/issues/1596#issuecomment-5869825667)已发布、Issue CLOSED。更早额度失败会话现场已归档，依用户要求仅恢复可见，未启动turn。本轮[用户原文](../archive/2026-09-28_USER_BUNDLE_SOURCE_TAKEOVER.md)与[接续事实](../archive/2026-09-28_ENFORCEMENT_EXECUTION.md)已保存；持续推进，不继承前任交接冻结。
 
-本轮 [#1592/#1593](https://github.com/wcyws/xui/pull/1593) 已完成跨PM依赖判断；[PM08 N08-F06 #1594](https://github.com/wcyws/xui/issues/1594) 来源子片 CLOSED / [#1595](https://github.com/wcyws/xui/pull/1595) MERGED `4a073815`。`RetainAppliedBundle` 原字节保留收到的同版v2 Bundle，`ReadCurrentBundle` 经生产running repo按原样RunningRevisionID重开原始完整CoreConfig与实际binary/config绑定；F08过滤有效文件后仍可取原认证材料。仅可调用来源，不代表完整Apply/F05/Agent已接线，不确认当前Core运行或推进ready。
+当前已启动 [PM10 N06-F05 #1598](https://github.com/wcyws/xui/issues/1598)：在原始来源已交的基础上，先由PM核实际Reference/provider/consumer，自主冻结最小完整计划执行片及精确allowlist，再派唯一Worker。日常变化须有同一Core运行事实，重建后全部限制成功才成功；F07不恢复整个handler、F08一次重启后不再递归重启、不按相同持久报告跳过。仍缺跨PM依赖时精确上报owner与最小前置，不以mock/noop冒充闭环。完整Apply/Agent/资格同步不塞入本片。全局同步归[#1599](https://github.com/wcyws/xui/issues/1599)。 PM thread `01a0e800-c66c-7533-a5cf-79b58e10eaf1` 实核Sol/max/完全访问never，复用node-traffic树/唯一产品分支，从已取得纯文档61905988启动；尚在冻结阶段。
 
-PM固定产品 `75063544` 至 final `9848dfc8` 仅领域文档，final/merge tree `5aafe3b8` 一致；真实Bundle→生产SQLite→官方Xray过滤→重开原auth/email/level三项PASS/0FAIL-SKIP，测试running状态是caller观察fixture，不冒称生产ready。[固定证据](https://github.com/wcyws/xui/pull/1595#issuecomment-5869643530)已高层核对；PM delivery277 accepted，自然completed/error=null/final后精确归档读回，Worker由PM独占收口/文档取得/归档/树回收，唯一产品本地远端分支均删除。Reviewer delivery273也已accepted/自然归档，无在途下级。
-
-本任完成接管、针对性判断和来源产品前置后，因跨轮/跨域多版上下文按route冻结新增派遣并自动接续；本次全局收口归 [#1596](https://github.com/wcyws/xui/issues/1596)，完整证据及继任入口见[本轮接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。继任fresh继续F05最小主线，不继承本轮冻结；来源helper尚无production caller，不能将原始源可读称为完整恢复已闭合。PM独占Worker与产品终验合并，Supervisor仅高层/全局与生命周期。
+前置 [PM08 #1594](https://github.com/wcyws/xui/issues/1594) CLOSED / [#1595](https://github.com/wcyws/xui/pull/1595) MERGED `4a073815`，原始Bundle保留/重读已交。固定75063544→final9848dfc8仅领域文档、final/merge tree5aafe3b8一致；真实Bundle→SQLite→官方Xray过滤→重开原auth/email/level三PASS。测试running为caller观察fixture；来源helper无production caller、不确认Core活性或ready。PM delivery277及Reviewer273 accepted、自然final后精确归档；Worker由PM独占收口，来源产品local/remote分支已删。完整证据见[来源接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。
 
 PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR #1578](https://github.com/wcyws/xui/pull/1578) 已 MERGED `7e47ddcc`。消费者用同次 Plan/完整真实 JSON 按稳定 InboundID 核唯一业务 vless/hysteria tag/protocol，调用真实 RemoveInbound 一次，保留 cause，不写状态或重启。固定产品 `b9143809` 至 final `9d2b1351` 仅文档变化，final/merge 整树 `6c0b152f` 一致；PM 真实消费者→provider→固定 Xray 目标禁用、control/API 保持与 quota 验证 PASS。只证明当前 Core handler 被移除，不保证已有连接立即断开或重建后仍受限。
 
