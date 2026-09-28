@@ -123,7 +123,9 @@
 
 ## 当前状态
 
-当前 [#1607](https://github.com/wcyws/xui/issues/1607) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由正式 `PM08-1607` 在用户显式移交的活动树、唯一分支 `codex/pm08-n07-f04-effective-config-1607` 负责。先按[本次冻结任务](workers/n07-f04-effective-core-config.md)交纯准备，再由 PM 固定产品 head 独立验收并合并唯一 PR；完整 Apply 与 F05 生产消费调整不计本片完成。#1606 全局文档已在 `6d2f3c45` 实际快进取得。Worker 与最终证据在交付后补记。
+当前 [#1607](https://github.com/wcyws/xui/issues/1607) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由正式 `PM08-1607` 在用户显式移交的活动树、唯一分支 `codex/pm08-n07-f04-effective-config-1607` 负责。先按[本次冻结任务](workers/n07-f04-effective-core-config.md)交纯准备，再由 PM 固定产品 head 独立验收并合并唯一 PR；完整 Apply 与 F05 生产消费调整不计本片完成。#1606 全局文档已在 `6d2f3c45` 实际快进取得。
+
+唯一正式 `WORKER-PM08-1607` 从已发布冻结 `b5668b329e8363275c47c79d36f54ba1471d24b3` 在干净 detached `/work/xui/.worktrees/pm08-n07-f04-worker-1607` 启动；原生 thread `01a0e82d-f11c-7922-8d95-da1f38740612`、非空 turn `01a0e82d-f1f3-7cf3-9fc9-423443d5bb50`，实际 gpt-6-sol/high、danger-full-access/never、assigned cwd/HEAD 与独立列表可见。冻结任务 blob `60700189aaf27016f9c3c043425b54c4d0eff165`；Worker 首次取版与产品结果待其原链回执。
 
 前片 [N08-F06 当前已应用 Bundle 原始配置来源 #1594](https://github.com/wcyws/xui/issues/1594) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由 PM08-1594 在唯一 [PR #1595](https://github.com/wcyws/xui/pull/1595) 交付，基线 `bb442ea5e0a37a104d8628588cacf937956ed699`，固定产品提交 `75063544de46c39c7f37aff8f6116a9c1eb2785b`。`RetainAppliedBundle(receivedPath, stateDBPath, observed, actualCore)` 原字节保留已确认观察对应的 Bundle v2；`ReadCurrentBundle(stateDBPath, running, actualCore)` 经生产 running repo 按原样 `RunningRevisionID` 重开，返回完整未过滤 JSON 与同版实际 Core 绑定。API、持久位置、错误、Reference 和证明见[任务说明](workers/n08-f06-current-bundle-source.md)。来源读取不探测 Core、不推进 applied/ready；完整 ApplyBundle、已可调用 F05 的生产 caller 和 Agent caller 尚未接线。
 
