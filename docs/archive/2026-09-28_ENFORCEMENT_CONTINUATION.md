@@ -14,7 +14,9 @@ F09/F10、PM自然最终包及归档均已核；没有恢复已完成任务。F1
 
 F05的完整执行/恢复尚未实现。实际F09/F10经PM08移除handler；F07只给已有入站添加用户，不能直接恢复被移除的入站。F08从caller同次完整配置过滤Hysteria允许用户，N04-F09替换唯一有效文件并重启，不能由此推定后续完整认证来源已具备。Xray `5ca6f4b7` 的 `app/proxyman/command/command.go` 明确区分 AddInbound、RemoveInbound和AlterInbound；现有XUI leaf不等同于完整恢复编排。
 
-本轮只读Reviewer针对PM08/PM10恢复边界、实际可用/缺失provider与单配置来源给判断及一个推荐最小任务，结论发布#1592后由Supervisor选片。F05不得递归反调自身重启；Core重建后全部当前限制成功才ready。完整Apply/Agent/资格同步保持后继，不能用mock/noop或空provider冒充链路。
+[Reviewer判断](https://github.com/wcyws/xui/issues/1592#issuecomment-5869318275)已返回：现有PM08受控重建可以恢复被移除handler，无需先加AddInbound provider；缺口是离线/Agent重开后同一已应用版本的原始完整JSON来源。选择 [PM08 N08-F06 #1594](https://github.com/wcyws/xui/issues/1594) 必要子片，复用收到的同一Bundle，配对真实RunningConfigState，提供原始CoreConfig与实际Core绑定；不改变有效配置或推进ready，不复制wire/DB真相。具体API和文件生命周期由PM按Reference冻结，完整Apply/F05调用仍后继。
+
+Reviewer `01a0e7d3-7281-7911-b255-1c628c5eeeff` 实际Sol/max/完全访问never、只读shared cwd，取得 `7fd78725` 及两份blob。delivery273已accepted，最新turn `01a0e7d3-735c-7e82-985e-43a84043947c` 自然completed/error=null/最后final，精确归档并列表读回。实际Reference为Xray `5ca6f4b7` 的handler/用户边界、3x-ui `2730e4d0` 的完整配置重建和1Panel `e7ef3574` 的文件恢复不等于进程结果；采用/排除与精确源码均见永久判断。Supervisor只验收这份跨域判断，未做产品终验。F05不得递归反调自身重启；Core重建后全部当前限制成功才ready。完整Apply/Agent/资格同步保持后继，不能用mock/noop或空provider冒充链路。
 
 ## 资源与公开协作
 

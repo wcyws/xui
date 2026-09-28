@@ -6,7 +6,9 @@
 
 本任 Supervisor `01a0e7cb-0db9-7340-8c3c-90196f30cc7c` 已按唯一入口完成 fresh 接管，实际 Astra/high、完全访问/never、自有环境，基线 `185fe4be`。创建者 `01a0e7af-778c-7182-a94e-80402c874d09` 自然 completed/error=null/final 明确交权后，已 takeover 原 SUPERVISOR 并精确归档、列表读回；旧消息与 PM IDs 保持。[#1590](https://github.com/wcyws/xui/issues/1590) 已 CLOSED。更早额度失败 Supervisor 保留可见，不重启、不记项目 RED；用户原文仍见[额度接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)。
 
-本轮 [#1592](https://github.com/wcyws/xui/issues/1592) 继续 [#1403](https://github.com/wcyws/xui/issues/1403)，不继承前任交接冻结。下一步仅核 F05 完整执行/恢复的真实依赖：F09/F10 移除 handler 后的恢复、F08 过滤配置/重启后的完整输入来源与全限制重施加涉及 PM08/PM10 边界，交只读 Reviewer 针对判断，再选一个最小产品片。F01–F04/F06–F10 可调用不等于完整恢复链齐备；所有当前限制成功重施加后才 ready，不能以持久报告未变跳过或递归重启。实际接管与后继判断见[本轮接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。
+本轮 [#1592](https://github.com/wcyws/xui/issues/1592) 已完成 F05 真实依赖判断并选定下一最小片 [PM08 N08-F06 #1594](https://github.com/wcyws/xui/issues/1594)：保留/重读当前已应用版本的同一收到 Bundle，提供未过滤原始 CoreConfig 与实际 Core 绑定，供后继 PM10 F05 使用。F08 会覆盖有效文件中的 Hysteria 用户，故该文件不再含恢复所需完整认证材料；Plan/持久执行报告也不能替代原始配置。只读 Reviewer delivery273 已 accepted，自然 completed/error=null/final 后精确归档并列表读回；[判断证据](https://github.com/wcyws/xui/issues/1592#issuecomment-5869318275)及[本轮接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)齐全。新 PM 从发布后的文档基线启动，复用明确移交的 node-traffic 活动树。
+
+该来源子片不改有效配置/策略/计数/ready，不新建第二份用户可管理配置或 DB 真相；完整 Apply/F05/Agent/资格同步仍后继。Core 重建后所有当前限制成功重施加才 ready，不因持久报告未变跳过，不递归重启。不继承前任交接冻结；PM 独占 Worker/产品终验合并。
 
 PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR #1578](https://github.com/wcyws/xui/pull/1578) 已 MERGED `7e47ddcc`。消费者用同次 Plan/完整真实 JSON 按稳定 InboundID 核唯一业务 vless/hysteria tag/protocol，调用真实 RemoveInbound 一次，保留 cause，不写状态或重启。固定产品 `b9143809` 至 final `9d2b1351` 仅文档变化，final/merge 整树 `6c0b152f` 一致；PM 真实消费者→provider→固定 Xray 目标禁用、control/API 保持与 quota 验证 PASS。只证明当前 Core handler 被移除，不保证已有连接立即断开或重建后仍受限。
 
