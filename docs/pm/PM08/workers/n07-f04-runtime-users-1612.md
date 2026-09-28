@@ -2,7 +2,7 @@
 
 ## 冻结任务
 
-正式 owner `PM08-1612`，直属 `SUPERVISOR`；唯一产品分支 `codex/pm08-n07-f04-runtime-users-1612`，tracking [#41](https://github.com/wcyws/xui/issues/41)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。实际起点 `2e79a683519e46659838a34e3b750f809ba5954b` 已包含全局 #1613 四文档；本分支又实际 fast-forward 集成 #1615 未合并两文档 `8cae133efc8388a3e230ea5bb09cee0cd5177458`。唯一 Worker `WORKER-PM08-1612` 由 PM 从本文件的发布冻结提交分配干净 detached `/work/xui/.worktrees/pm08-n07-f04-runtime-users-worker-1612`；实际提交与 thread/turn 回执启动后补记。
+正式 owner `PM08-1612`，直属 `SUPERVISOR`；唯一产品分支 `codex/pm08-n07-f04-runtime-users-1612`，tracking [#41](https://github.com/wcyws/xui/issues/41)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。实际起点 `2e79a683519e46659838a34e3b750f809ba5954b` 已包含全局 #1613 四文档；本分支曾实读并快进 #1615 两文档 `8cae133efc8388a3e230ea5bb09cee0cd5177458`，其合并后 `origin/main` 为 `099bce5c43424ab06560406733eee854ddfec7e2`，PM 集成为 `4058bb9324eef5b49c4c95a7902b618358a9d807`。唯一 Worker `WORKER-PM08-1612` 由 PM 从发布冻结 `c1ea84f24f082e3baa2813023b3c80fac7bf0afd` 分配干净 detached `/work/xui/.worktrees/pm08-n07-f04-runtime-users-worker-1612`，实际 thread/turn 与取得版本见下文。
 
 本片关联 N07-F04 的 Apply 运行观测必要子能力，直接后继是 PM10 N06-F05。它是一个不可再拆的薄 adapter 组：官方 HandlerService 窄 protobuf wire、两个生成客户端文件与同包只读 provider 必须一起编译。**不新建 Function ID**，不改 N04-F05 `GetRuntimeStatus` 的 PID/RSS/StartedAt/ExitStatus 进程快照或 boot 含义。#1607 的纯有效配置准备、#1594 的原始 Bundle 来源及已交可调用 F05 保持；本片不声称完整 Apply、F05 预过滤/混合重建消费或业务 ready。
 
@@ -52,4 +52,6 @@ Worker 实现为 `get_inbound_user_emails.go`、两项定向测试和 `handler/c
 
 验证命令：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/xray/... -run '^TestGetInboundUserEmails' -count=1 -v`。固定二进制 SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，版本输出 `26.7.28 / 5ca6f4b`。最终 **4 PASS / 0 FAIL / 0 SKIP**：真实 Core 上 VLESS 热增删及合法空集、Hysteria 重建换人与合法空集均被 reader 读到；每次读取前后目标和对照入站保持，unknown tag 返回官方 `handler not found` cause，取消与截止保 `errors.Is`；单元 RPC 核一次无 email 过滤、原样顺序/重复/大小写及合法非 nil 空列表。首次真实 Core 运行曾因测试把 nil 期望与非 nil 空切片用 `reflect.DeepEqual` 比较而有 1 FAIL；修正为按元素比较后复测以上最终结果。
 
-本片仅交付只读运行身份 provider。PM10 N06-F05 的 production caller、同版原始 Bundle/有效配置/F01 Plan/实际 Core/API 配对及独占窗口、完整 Apply/ready 均仍由后继完成；PM 固定产品验收与唯一 PR/下游交接待 PM 填写。
+PM 在 Worker 固定产品提交 `448dc28b50028105c1e1de932e0de1ffbbb62854` 独立运行 `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/xray/... -run '^TestGetInboundUserEmails' -count=1 -v -timeout=180s`，四项顶层测试 PASS、0 FAIL/SKIP，handler 包编译通过；又独立再生两个 protobuf Go 文件逐字节比对通过，`gofmt -l` 无输出、`git diff --check` 通过。[固定产品验收](https://github.com/wcyws/xui/pull/1616#issuecomment-5871383901) 已记录官方 Xray 版本、真实协议变化/空集、只读保持及错误 cause。Worker 原交付 #293 经 PM 按该证据接受；其原实现 turn 与最终文档同步 turn 均自然 `completed/error=null`、最后一条为 final。Worker 已在同一 detached 树实读并快进 PM 集成 `4058bb93`，STATUS blob `b2c73b76`、接续记录 blob `60e51dbb`，README/task blob `31d0407e`/`9974fd98` 保持；文档同步没有新交付或产品变更。
+
+本片仅交付只读运行身份 provider，唯一产品 [PR #1616](https://github.com/wcyws/xui/pull/1616)。PM10 N06-F05 的 production caller、同版原始 Bundle/有效配置/F01 Plan/实际 Core/API 配对及独占窗口、完整 Apply/ready 均仍由后继完成；PR 合并、下游交接及资源终态在 [tracking #41](https://github.com/wcyws/xui/issues/41) 续记。
