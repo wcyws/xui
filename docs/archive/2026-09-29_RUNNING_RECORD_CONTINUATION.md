@@ -23,3 +23,9 @@ Reference实读：Xray-core 5ca6f4b7 main/run.go73–108区分test与server.Star
 原node-traffic树已核clean detachedbc6b08e4、无活动Role依赖，按用户明确授权继续移交新PM，先准备唯一产品分支。根使用本人文档分支，收口回detached origin/main；main名占用旧归档managed树不处理。共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads、额度失败01a0e726均保持；#1498不复用/强删、不阻塞产品。
 
 派遣前fresh四Zcode公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN，无本片新Reference ID/UI DTO/PM16 brief/PM15 formatter触发，Apply主线禁投none。观察40remote heads/35openPR，四无PRheads为指定保全；这是观察，不是live常量。
+
+## 发布与实际启动
+
+[#1667](https://github.com/wcyws/xui/pull/1667)已合并86ed9153798e0b5ef0b71a0f3e54e05b412dd9cd，doc946f14411c06450d850608103753d76b1e558c04。四文档/247本地文件引用、用户原文逐字和diff通过；自身local/remote文档分支已回收，根回detached。原node-traffic树从clean detached同步此版后准备唯一产品分支codex/pm08-n08-f07-running-record-1665。
+
+PM08-1665 thread01a0e95a-3b64-7a11-b4b6-00d9c0e55bae / 首turn01a0e95a-3c33-70a1-8844-01852067df69已实际启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned原树及基线、rollout与modelProviders=[]列表可见。[启动回执](https://github.com/wcyws/xui/issues/1665#issuecomment-5876398938)只确认启动，PM仍需取得当前合同并交付产品。真实启动证据在.local/supervisor-running-record-20260929/pm-start-verified.json。
