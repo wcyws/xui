@@ -23,3 +23,9 @@ Reference实际源码：Xray-core5ca6f4b7 main/run.go73–108，配置test在ser
 原node-traffic树clean detachedd36f7175且无活动Role依赖，按明确授权继续交新PM08；准备唯一产品分支前再核clean/HEAD，不重建、改名或删除native artifact。根仅使用本任唯一文档分支，收口回detached origin/main，main名占用旧managed树保持。共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads、额度失败01a0e726与#1498保持。
 
 派遣前fresh四公开Zcode标签Issue/PR均空，Reserve287/288/289/292仍OPEN；本片没有新manifest ID/UI DTO/PM16 brief/PM15 formatter触发，Apply/恢复主线禁投，none。观察40remote heads/35openPR，四无PRheads均明确保全；数量只是本次观察。后续在自然调度/收口再核。
+
+## 发布与实际启动
+
+启动文档[#1681](https://github.com/wcyws/xui/pull/1681)已合并f94387270cee26d550a936ac13e1a16d16ea8e28，doc522dc0e2cb81c84115393062b2c2b4d9898f97d2；四文档253本地文件引用、用户原文正文逐字及diff通过。原node-traffic clean detached同步后建唯一产品分支codex/pm08-n08-f06-failure-outcome-1679。
+
+新PM08-1679 thread01a0e994-27b9-76b2-97db-4dbcd1d67ecf / 首turn01a0e994-2881-7801-ac4a-a111592cb884已实际启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned原树/基线、真实rollout及modelProviders=[]列表可见。[真实启动回执](https://github.com/wcyws/xui/issues/1679#issuecomment-5877356719)只证明启动，PM正在fresh/冻结，实际文档取得与具体产品后续核。实际证据在.local/supervisor-failure-outcome-20260929/pm-start-verified.json。
