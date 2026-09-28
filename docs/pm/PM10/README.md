@@ -137,7 +137,7 @@
 
 ## 当前任务：N06-F09 真实入站禁用消费者
 
-[#1572](https://github.com/wcyws/xui/issues/1572) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。正式 PM `PM10-1572`、唯一分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141`；本树已实际读取并快进集成全局协调 [#1574](https://github.com/wcyws/xui/pull/1574) merge `56c1612d`，STATUS blob `7bd895a2`。完整消费者冻结与 Reference 证据在[本任务](tasks/n06-f09-disable-inbound.md)；当前没有 Worker 或产品 PR，不计 N06-F09 完成。
+[#1572](https://github.com/wcyws/xui/issues/1572) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。正式 PM `PM10-1572`、唯一分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141`；本树已实际读取并快进集成全局协调 [#1574](https://github.com/wcyws/xui/pull/1574) merge `56c1612d`，STATUS blob `7bd895a2`，另获准原样集成协调文档 `2d3decad` 两文件为 `8f8f8e8d`（blob一致）。[唯一 draft PR #1578](https://github.com/wcyws/xui/pull/1578) 当前只发布冻结文档；完整消费者合同与 Reference 证据在[本任务](tasks/n06-f09-disable-inbound.md)。没有 Worker 或产品实现，不计 N06-F09 完成。
 
 官方固定 Xray 提供按实际 tag 的 `HandlerService.RemoveInbound`，但当前 XUI PM08 provider/proto 仅暴露用户级 `AlterInbound` 和 Hysteria 专用完整集合替换。已沿原链报告缺口；PM08 [#1575](https://github.com/wcyws/xui/issues/1575) 负责独立交付显式当前 Core endpoint 的最小 `RemoveInbound(ctx, actualTag) error` 生产 provider，PM10 不实施该路径。PM10 消费者从同次真实完整配置与 `EnforcementPlan` 按稳定 `InboundID` 找最终业务 tag，仅准 `vless`/`hysteria`，一次调用 provider；真实失败保 cause，未知目标不当成功。官方/3x-ui 实读与采用/拒绝见 task。待 provider 实交并核对接口后派唯一 Worker，依原 #1572 分支做真实 quota→provider→官方 Core 限制、控制入站和 API 保持的最小证明，再由 PM 固定 head 独立验收/合并。
 
