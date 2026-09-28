@@ -137,11 +137,13 @@
 
 ## 当前任务：N06-F09 真实入站禁用消费者
 
-[#1572](https://github.com/wcyws/xui/issues/1572) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。正式 PM `PM10-1572`、唯一分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141`；本树已实际读取并快进集成全局协调 [#1574](https://github.com/wcyws/xui/pull/1574) merge `56c1612d`，STATUS blob `7bd895a2`，另获准原样集成协调文档 `2d3decad` 两文件为 `8f8f8e8d`（blob一致）。[唯一 draft PR #1578](https://github.com/wcyws/xui/pull/1578) 当前只发布冻结文档；完整消费者合同与 Reference 证据在[本任务](tasks/n06-f09-disable-inbound.md)。没有 Worker 或产品实现，不计 N06-F09 完成。
+#1572](https://github.com/wcyws/xui/issues/1572) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)。正式 PM `PM10-1572`、唯一分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141`；本树已 fetch/read 并集成 origin/main `45c1b6a5`，当前合并提交 `1869c256`，取得 `docs/core/STATUS.md` blob `4aecbdc6`、本轮接续记录 blob `7d299689` 与 `docs/archive/README.md` blob `1e1ef6a2`。此前协调版本 [#1574](https://github.com/wcyws/xui/pull/1574) merge `56c1612d` 和获准的 `2d3decad` 两文件集成为 `8f8f8e8d`（blob一致）。[唯一 draft PR #1578](https://github.com/wcyws/xui/pull/1578) 仍承载本片；完整消费者合同与 Reference 证据在[本任务](tasks/n06-f09-disable-inbound.md)。Supervisor 已解除 Worker 创建冻结，当前尚未有产品实现。
 
-官方固定 Xray 提供按实际 tag 的 `HandlerService.RemoveInbound`，但当前 XUI PM08 provider/proto 仅暴露用户级 `AlterInbound` 和 Hysteria 专用完整集合替换。已沿原链报告缺口；PM08 [#1575](https://github.com/wcyws/xui/issues/1575) 负责独立交付显式当前 Core endpoint 的最小 `RemoveInbound(ctx, actualTag) error` 生产 provider，PM10 不实施该路径。PM10 消费者从同次真实完整配置与 `EnforcementPlan` 按稳定 `InboundID` 找最终业务 tag，仅准 `vless`/`hysteria`，一次调用 provider；真实失败保 cause，未知目标不当成功。官方/3x-ui 实读与采用/拒绝见 task。待 provider 实交并核对接口后派唯一 Worker，依原 #1572 分支做真实 quota→provider→官方 Core 限制、控制入站和 API 保持的最小证明，再由 PM 固定 head 独立验收/合并。
+官方固定 Xray 提供按实际 tag 的 `HandlerService.RemoveInbound`；PM08 [#1575/#1580](https://github.com/wcyws/xui/pull/1580) 已交付并合并 `505ec4e0`，本树已取得其 `(*xray.UserProvider).RemoveInbound(ctx, actualTag string) error`、generated proto 与真实 pinned-Core 证据。该 provider 使用 caller 显式 endpoint/context，执行一次官方 RPC，保留 dial/RPC/context/Core cause，不改配置、不重启、不写策略/账本/运行状态。PM10 消费者从同次真实完整配置与 `EnforcementPlan` 按稳定 `InboundID` 找最终业务 tag，仅准 `vless`/`hysteria`，一次调用 provider；真实失败保 cause，未知目标不当成功。官方/3x-ui 实读、采用/拒绝与 provider 证据见[本任务](tasks/n06-f09-disable-inbound.md)。
 
-本叶子仅移除当前 Core 的指定 handler，不改持久配置/策略/账本/报告，也不保证旧连接立即断开或重建后仍受限；F05 持有完整计划，Core 重建后重施加全部当前限制才业务 ready。F05/F10、完整 Apply/Agent/资格同步和四字段 collection 链仍按原 owner/后继处理。catalog N06-F09 精确语义在生产 provider 实际签名交付后由 PM10 于本片授权字段同步；#1575 不新造 Function ID/点数，不能预填虚假 N04-F09 callee/edge。
+角色工具 [#1581](https://github.com/wcyws/xui/pull/1581) merge `e0b017ee` 已集成；canonical 单命令 `create` 会在同一连接中完成 thread/start、登记和首个非空 turn，保留原 result/thread/turn。Worker 现按该协议从固定提交创建，依原 #1572 分支做真实 quota→provider→官方 Core 限制、控制入站和 API 保持的最小证明，再由 PM 固定 head 独立验收/合并。
+
+本叶子仅移除当前 Core 的指定 handler，不改持久配置/策略/账本/报告，也不保证旧连接立即断开或重建后仍受限；F05 持有完整计划，Core 重建后重施加全部当前限制才业务 ready。F05/F10、完整 Apply/Agent/资格同步和四字段 collection 链仍按原 owner/后继处理。provider 已真实交付但不新增 Function ID/点数；PM10 在 Worker 固定实现路径后只同步本片获准 catalog 语义字段与实际直接调用边，不捏造 N04-F09 或新编号 callee/edge。
 
 ## 已验收子片：N03-F17 节点执行报告完整列表
 

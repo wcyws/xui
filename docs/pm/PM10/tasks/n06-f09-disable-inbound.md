@@ -2,11 +2,11 @@
 
 ## 冻结目标与依赖
 
-唯一 Function 为 N06-F09，PM 为 `PM10-1572`，直接上级 `SUPERVISOR`；[Function #1572](https://github.com/wcyws/xui/issues/1572)、[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141a5829ef0a2ca0ac2cf1cfe2bad03a370`；已实际取得并快进集成协调文档 [#1574](https://github.com/wcyws/xui/pull/1574) merge `56c1612d3612f5d48f305e7b0b4ad3c78d2881de`。本文件是 Worker route；Worker 尚未创建。
+唯一 Function 为 N06-F09，PM 为 `PM10-1572`，直接上级 `SUPERVISOR`；[Function #1572](https://github.com/wcyws/xui/issues/1572)、[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141a5829ef0a2ca0ac2cf1cfe2bad03a370`；已 fetch/read 并集成 origin/main `45c1b6a534ffc7161da2e479437e74ba85bba898`，当前合并提交 `1869c256b66de9e95fb5451fe965ecd54c6d3dee`。本文件是 Worker route；provider/tool 版本已取得，Supervisor 已解除 Worker 冻结，Worker 将从本次文档更新后的固定提交创建。
 
 本片让 quota 对 caller 指定的一个受管理业务入站执行真实运行时禁用，保留其他业务入站及 Core API/Agent/SSH 管理能力。只处理 P0 `vless`/`hysteria` 入站；不删除完整配置中的入站、不停止 Core、不写 policy/账本/执行报告。后继 N06-F05 在 Core 每次重建后重新施加完整当前计划（包括其他协议），全部真实动作成功才业务 ready。本片成功只表示本次运行中 handler 被移除，不表示旧连接已断、重启后仍被禁用或完整 Apply 已成功。
 
-**当前真实缺口：**官方 Xray `HandlerService.RemoveInbound(tag)` 已存在，但 XUI `internal/node/xray/handler/command/command.proto` 仅生成 `AlterInbound`，现有 PM08 N04-F07/F08 仅增减 VLESS 用户，N04-F09 `ReplaceHysteriaUsers` 合同仅处理完整 Hysteria 用户集合并重建 Core。没有可供本片调用的生产入站移除 provider。[PM08 前置 #1575](https://github.com/wcyws/xui/issues/1575) 独立负责此薄 provider：拟复用由 caller 显式绑定当前 Core API loopback endpoint 的 `UserProvider.RemoveInbound(ctx context.Context, actualTag string) error`，对官方 HandlerService 发一次 RemoveInbound RPC，保留真实 dial/RPC/context cause；未知 tag 不转成功。PM08 实际 Reference 后冻结具体 API；此前本片只冻结窄消费 seam。不新造 catalog Function ID/点数，不在 PM10 越权造 provider、改 generated proto 或冒称已有直接边。依赖交付后本任务继续，不改 Issue/分支。
+**provider 已交付：**PM08 [#1575/#1580](https://github.com/wcyws/xui/pull/1580) merge `505ec4e0dce83580aafa000f36b519e192ebc6a3` 提供 `(*xray.UserProvider).RemoveInbound(ctx context.Context, actualTag string) error`。实现使用 caller 显式 endpoint/context，以一次阻塞 gRPC dial 加一次官方 `HandlerService.RemoveInbound` RPC 发送 `RemoveInboundRequest{tag: actualTag}`；dial、RPC、context 与未知 tag 的真实 Core cause 均保留，无配置写入、Core 重启、策略/账本/runtime state、重试或 fallback。`command.proto` 及两个 generated Go 文件已再生并逐字节核对；固定官方 Xray 目标移除、控制入站/API 保持、未知 tag/context cause 与既有 Add/RemoveUser 回归均有真实 PASS 证据。PM10 不实施该 provider，仅消费此窄 seam。
 
 ## 消费者输入输出与直接调用
 
@@ -26,11 +26,11 @@ func DisableInbound(ctx context.Context, provider InboundRemover, request Inboun
 
 Caller N06-F05 拥有同次完整 `EnforcementPlan`、真实完整 Xray JSON、其对应的当前运行 Core API endpoint 与独占应用窗口；它按判定明确选稳定 `InboundID`，构造已绑定该 endpoint 的 PM08 provider。本函数在 Plan 中按稳定 ID 找唯一 `InboundPlan`，取得实际 `XrayTag`/`Protocol`，并在同次完整 JSON 的 `inbounds` 中核 tag 唯一且协议一致；只接受 `vless` 或 `hysteria`，不能作用 API 入站。F01 Plan 与七字段 maps 是最终 tag/成员身份映射，不提供用户认证材料；整入站移除不需要也不推导 UUID、Flow 或 Hysteria auth。目标不明、映射冲突或配置不符时返回错误且不调用 provider；匹配后只调用一次 `provider.RemoveInbound(ctx, actualTag)`。真实 provider/Core 错误带稳定 ID/tag 上下文并以 `%w` 保留 cause；不吞未知 handler，不重试、回滚、restart 或 fallback。返回 nil 只代表该 RPC 对本次运行 Core 成功，仍由 F05 判断其余限制与业务 ready。
 
-这个签名是 PM10 消费者冻结 seam；待 PM08 真 provider 交付后，把 N06-F09 的实际 Go callee 及直接关系同步至本片获准的 catalog 语义字段。#1575 不增加 Function ID，因此不能捏造 N04-F09 或新编号的 active Function edge。PM10 不实施 N06-F05/F10、完整 Apply/Push/Agent、F12 资格同步、PM08 provider 或新 schema/第二配置来源；不删除业务代码或四字段 collection 链。无获准未完成债。
+这个签名是 PM10 消费者冻结 seam，实际 provider 已按上述接口交付。Worker 只实现同次 Plan/完整 JSON 的稳定 `InboundID`→唯一实际 tag/protocol 校验及一次窄接口调用；PM 在固定实现路径后把 N06-F09 获准的 catalog 语义字段和真实直接调用边同步，不增加 Function ID/点数，不捏造 N04-F09 或新编号 active edge。PM10 不实施 N06-F05/F10、完整 Apply/Push/Agent、F12 资格同步、PM08 provider 或新 schema/第二配置来源；不删除业务代码或四字段 collection 链。无获准未完成债。
 
 ## Worker 精确 allowlist 与启动条件
 
-唯一正式 Worker 将由 PM10 在项目 `.worktrees/` 分配干净 detached 树，模型 `gpt-6-sol/high`、完全访问/never，消息箱 `WORKER-PM10-1572`，直接上级 `PM10-1572`；当前无 Worker thread/cwd，待 PM08 生产 provider 落地后补本段实际冻结 commit/路径/ID 并启动。Worker 仅可新增或修改：
+唯一正式 Worker 将由 PM10 在项目 `.worktrees/` 分配干净 detached 树，模型 `gpt-6-sol/high`、完全访问/never，消息箱 `WORKER-PM10-1572`，直接上级 `PM10-1572`；Supervisor 已解冻，创建前固定提交须包含本次合同/版本更新，随后补本段实际 thread/turn/cwd/HEAD/ID。Worker 仅可新增或修改：
 
 1. `internal/node/quota/disable_inbound.go`
 2. `internal/node/quota/disable_inbound_test.go`
@@ -55,4 +55,4 @@ Worker 从 `docs/README.md` 唯一链读完整 `USER_REQUIREMENTS`/`DELIVERY`，
 
 ## 实施与验收证据
 
-待生产 PM08 provider 与唯一 Worker 交付；本段在实际发生时记录，不把冻结或文档发布算完成。
+PM08 provider 已交付并由 PM10 实取；本片仍待唯一 Worker 的 allowlist 产品提交、PM 独立固定-head 验收和真实 quota→provider→pinned Core 消费证明。本段在实际发生时记录，不把冻结、工具发布或文档发布算完成。provider 交付证据：[PM08 验收](https://github.com/wcyws/xui/pull/1580#issuecomment-5865460637)、[最终包](https://github.com/wcyws/xui/issues/1575#issuecomment-5865465083)。
