@@ -35,3 +35,25 @@ Supervisor `01a0e8b6-25ec-7d13-a4e6-c7fe5559c3d2`、首turn `01a0e8b6-2659-78f1-
 启动全局#1630 merge `3d1b3b2db1cc2b7fc14a15a84924b55024d772d1`（doc291d40e2），四文档/230本地文件引用、原文逐字与diff检查通过。共享根已回detached最终main；本地/远端文档分支核已回收，main名称保全冲突仅影响gh本地切换，不影响实际merge。
 
 PM08-1628 thread `01a0e8c0-1f50-7322-b6db-1eed7c7f8ab3`、首turn `01a0e8c0-202b-7600-baae-add17ff82ec8` 已在原node-traffic树/唯一codex/pm08-n07-f04-effective-install-1628分支/3d1b3b2d实际启动。App Server/turn_context双核Sol/max、danger-full-access/never及assigned cwd；显式modelProviders=[]列表可见，rollout存在。实际启动证据 `.local/supervisor-effective-install-20260928/pm-start-verified.json`，[#1628回执](https://github.com/wcyws/xui/issues/1628#issuecomment-5873805612)。此时fresh/冻结，启动不等于完成；PM随后实际取版与冻结通过原消息箱回执。动态同步任务[#1631](https://github.com/wcyws/xui/issues/1631)。
+
+## 最终产品与自然收口
+
+#1628 CLOSED / [#1633](https://github.com/wcyws/xui/pull/1633) MERGED `0dcec490751437aa49e9d74fb750334ef483d934`。Worker初交dde93b7e，PM发现测试硬编码本机未提交Xray路径，沿原Worker返修为显式XRAY_BINARY；固定产品 `979a78a5117c5424e16f5012e00e848372cf802e` → final `7046baa06d32682fa26774bf524dfebdc027c299` 仅README/task，生产实现未因该返修改变。final/merge整树均 `7dc6cbefd87b8f398fb26231ef4f6d698b6f1df9`，五最终允许路径符合冻结。
+
+`InstallEffectiveConfig(ctx,runtime,EffectiveInstallInput{RevisionID,Core,CompleteConfig,Plan})` 返回本次有效JSON、检查/停止/启动快照与文件替换事实。真实Prepare→CheckCandidateConfig→Stop零PID→同目录rename→Start正PID；检查拒绝保旧/零Stop，真实失败保prepare/write/check/stop/install/start阶段、原cause与已发生事实。原始完整认证JSON保持，caller持独占窗口/配对及恢复来源。无新锁/cache/retry、policy/F16/running写入或自动恢复。Prepare已有Install生产函数caller；Install上层和完整Apply→F05 production caller仍缺，真实组合测试F05消费不能冒称生产接线。
+
+[PM固定验收](https://github.com/wcyws/xui/pull/1633#issuecomment-5874118934)显式官方Xray26.7.28/5ca6f4b、生产Node DB/F01共2顶层PASS/0FAIL-SKIP；未设XRAY_BINARY时1PASS/1预期SKIP另列。证明双协议允许/拒绝候选→实际文件/受控Core→生产F05 Complete、检查拒绝保旧、Stop非零PID拒置入、端口占用导致真实Start失败及部分事实；受控Start harness隔离宿主service，生产Stop/status真实调用，不等于生产systemd/完整Start绑定部署。Supervisor实读提交的生产函数/最小组合及PM证据，未复跑终验。[高层accepted321](https://github.com/wcyws/xui/issues/1628#issuecomment-5874244500)，[最终包](https://github.com/wcyws/xui/issues/41#issuecomment-5874211199)。
+
+PM原turn自然completed/error=null/最后final后，精确归档并以archived/modelProviders=[]同cwd列表读回。证据 `.local/supervisor-effective-install-20260928/pm-final.json`、`pm-archived.json`；高层包pm-high-acceptance.md记录验收时PM尚active，后续终态以本节为准。Worker delivery320由PM独占接受/自然final/归档/干净树回收；Supervisor核目录/登记及产品local/remote分支已消失，不读Worker会话/未提交diff。39直属历史Role accepted，无在途下级；node-traffic保clean detached最终main并继续移交新PM。
+
+#1632 merge1cd23ab4/doc96947b86已由PM回执315实读/ff，STATUS45a4ec46/记录7e7ee594及#1630四blob均现场匹配。冻结8780c3c1 task cceb9542、README-only0fc8a3ed/4aea39ce的Worker实际取得由PM核回执316。最终全局[#1634](https://github.com/wcyws/xui/issues/1634)在下级结束后发布，不唤醒取版；继任及未来Role实际取得。catalog仅N07-F04相关字段、N07-F03 caller及对应MD，新增唯一F04→F03检查边，其他ID/owner/kind/points/原边保持，不计完整F04完成。
+
+最终四Zcode公开标签空，Reserve287/288/289/292无新manifest/UI DTO/PM16 brief/PM15 formatter触发；Apply主线禁投，none。fresh观察40remote heads/35openPR，四无PR heads均指定保全引用；数字不是live常量。
+
+## 下一最小片与自动接续
+
+本任完成fresh接手、实际Reference/依赖判断、新PM08产品及全部下级自然收口后，因长交接、版本同步和多轮Role通信上下文累计，依Supervisor route自动接续[#1635](https://github.com/wcyws/xui/issues/1635)。继任先只读唯一启动链、本记录/原文及live#1635/#1403，核本人实际配置/权限/cwd/HEAD与canonical blob并写真实ready；本任自然final交权前不得takeover/report SUPERVISOR/改共享tracked/派PM。本任自然completed/error=null且final明确交权后，继任takeover原SUPERVISOR、精确归档本任并archived列表读回，再继续产品，不继承本任停止新增派遣。
+
+下一优先新PM08 fresh核N07-F04/N08-F06上层Apply生产调用、同次匹配策略/原始来源与真实运行记录、失败恢复中的最小片。当前Install只消费caller给的Plan/原始JSON并置入启动，不提交匹配策略/来源/运行标识，不调用F05或恢复；生产入口仍缺。不能为得到候选Plan提前提交新策略或偷读旧singleton冒充同次策略；完整Apply成功必须包括当前限制、真实运行记录和真实失败恢复。按PRODUCT/框架/实际provider/Reference定最短顺序，不把所有缺口塞一片，不重派已交能力或同一Reviewer。普通技术自主，新ownership/跨PM架构冲突才定向Reviewer。Agent/IPC/周期/F12仍后继。
+
+原node-traffic树最终同步后继续明确移交新PM，先核clean/HEAD/无活动Role再准备唯一分支，不因目录名重建。共享根只用本人文档分支，main名占用的旧归档managed树、共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads继续保全。更早额度失败Supervisor保持，不是本任归档对象，#1498不阻塞主线。

@@ -1,18 +1,22 @@
 # XUI 当前状态
 
-最近核对：2026-09-28。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-29。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前协调与工作方式
 
 当前 Supervisor `01a0e8b6-25ec-7d13-a4e6-c7fe5559c3d2` 已fresh接手：App Server/turn_context双核Astra/high、danger-full-access/never、capi自有环境/sudo root、assigned `/work/xui`，fetch后410ed405/tracked clean。实取#1627最终11canonical blobs并写真实ready；前任01a0e857最新turn01a0e887自然completed/error=null、最后final明确交权后，才takeover原SUPERVISOR并精确归档/显式跨provider archived列表读回。[#1626接手证据](https://github.com/wcyws/xui/issues/1626#issuecomment-5873724172)已发布并关闭；接手时38直属历史Role accepted、无在途下级，更早额度失败会话保持。完整[本轮原文](../archive/2026-09-28_USER_EFFECTIVE_INSTALL_TAKEOVER.md)及[实际接手/依赖判断](../archive/2026-09-28_EFFECTIVE_INSTALL_CONTINUATION.md)保全。
 
-本轮继续新[PM08 N07-F04 #1628](https://github.com/wcyws/xui/issues/1628)：先由owning PM冻结有效候选检查、唯一文件置入与受控启动的一个最小片，复用已有Prepare/Check/Stop/Start并给F05提供真实运行结果。普通技术自主，不重派#1604 Reviewer；完整Apply策略提交/失败恢复/来源与运行记录、production Apply→F05入口及Agent/IPC/周期/F12仍后继，不计父Function完成。PM08-1628已实际启动，thread01a0e8c0-1f50-7322-b6db-1eed7c7f8ab3/turn01a0e8c0-202b-7600-baae-add17ff82ec8，App Server/turn_context双核Sol/max、danger-full-access/never。assigned原node-traffic树/唯一codex/pm08-n07-f04-effective-install-1628分支，#1630基线3d1b3b2d，跨provider列表可见；当前fresh/冻结，产品未交。
+[PM08 N07-F04 #1628](https://github.com/wcyws/xui/issues/1628) CLOSED / [#1633](https://github.com/wcyws/xui/pull/1633) MERGED `0dcec490`。`deploy.InstallEffectiveConfig`消费同次原始JSON/真实F01 Plan，内部Prepare→候选检查→Stop→唯一有效文件rename→Start，返回有效JSON、检查/停止/启动快照、替换事实及阶段cause。检查拒绝保旧文件/服务且零Stop；真实后续失败保部分结果。Prepare已有该生产函数caller；Install上层和完整Apply→F05入口仍缺，组合测试实际F05消费不当生产接线。
+
+PM fixed `979a78a5`→final `7046baa0` 仅README/task，final/merge tree `7dc6cbef`一致。[固定独立验收](https://github.com/wcyws/xui/pull/1633#issuecomment-5874118934)真实Node DB/F01/官方Xray26.7.28共2顶层PASS/0FAIL-SKIP；无XRAY_BINARY时1PASS/1预期SKIP单独说明。受控Start harness隔离宿主，生产Stop/status真实调用，不代表生产systemd/绑定部署；Supervisor实读提交/最小链与证据，未复跑终验。[高层accepted321](https://github.com/wcyws/xui/issues/1628#issuecomment-5874244500)、[完整交付](https://github.com/wcyws/xui/issues/41#issuecomment-5874211199)。
+
+PM thread01a0e8c0-1f50-7322-b6db-1eed7c7f8ab3原turn01a0e8c0-202b-7600-baae-add17ff82ec8自然completed/error=null/最后final，已精确归档并显式跨provider archived列表读回。Worker由PM独占delivery320 accepted/自然final/归档/树回收，唯一产品local/remote分支已回收；39直属历史Role均accepted，无在途下级。原node-traffic树clean detached可继续移交。#1630四blob/#1632两blob的PM实际ff回执315、Worker冻结8780c3c1/README-only0fc8a3ed由PM核，完整[记录](../archive/2026-09-28_EFFECTIVE_INSTALL_CONTINUATION.md)保持。
+
+本任完成新产品及全部下级自然收口后，因长交接/版本同步/多轮通信上下文累计，按route办理[#1635自动接续](https://github.com/wcyws/xui/issues/1635)。继任实取最终canonical并写真实ready，本任自然final交权后才takeover/精确归档，再继续最小产品，不继承本任停止新增派遣。下一由新PM08 fresh核上层Apply调用、同次匹配策略/原始来源、真实运行记录与失败恢复的最小片；不重复#1608/#1616/#1624/#1633或#1604 Reviewer，不把这些缺口全塞一片。普通技术先Reference自主，新ownership/跨PM架构冲突才针对性Reviewer。
 
 [PM10 N06-F05 #1620](https://github.com/wcyws/xui/issues/1620) CLOSED / [#1624](https://github.com/wcyws/xui/pull/1624) MERGED `a72e0c46`。F05现区分原始认证CompleteConfig与当前EffectiveConfig，预过滤启动核有效文件/真实用户/boot后报告；混合F08整份候选同时保VLESS/Hysteria限制，纯VLESS Node A恢复先核文件符合当前Plan。用户单项批准删除重建后重复热删拒绝VLESS的旧循环，日常F06/F07、F10及真实cause/部分结果保持。没有quota→deploy反向import、锁/cache/retry，Complete仍只表示本次F05结果。
 
 PM固定 `9c8c9d3e`→final `d70e908b` 仅README/task，final/merge tree `5e8a70b3` 一致；[PM独立固定验收](https://github.com/wcyws/xui/pull/1624#issuecomment-5873312770)真实Node DB/F01/官方Xray26.7.28共2组合+5定向PASS，0FAIL/SKIP，[高层accepted314](https://github.com/wcyws/xui/issues/1620#issuecomment-5873509834)未复跑终验。PM thread01a0e88f-f8af-7f40-96b1-42df325a9a7d原turn自然completed/error=null/最后final，已精确归档并显式跨provider archived列表读回；Worker delivery312由PM独占接受/自然归档/树回收。唯一产品local/remote分支已回收，原node-traffic树clean detached可继续移交。完整[交付/生命周期](https://github.com/wcyws/xui/issues/715#issuecomment-5873432960)、[PM08接口交接](https://github.com/wcyws/xui/issues/41#issuecomment-5873366474)、启动文档#1621及派遣同步#1623实际取得/单项授权见[本轮记录](../archive/2026-09-28_F05_INPUT_CONSUMPTION.md)。
-
-下一优先由新PM08 fresh核N07-F04/N08-F06有效文件置入/检查/受控启停、来源与F05接线的最小片：已有StartConfiguredCore只启已存在文件，CheckCandidateConfig只检查，N04-F09服务Hysteria重建，不足以宣称完整Apply。保持同次原始/有效JSON、Plan、实际Core/API/boot配对及独占窗口；不重复纯准备/运行读取/F05消费或#1604 Reviewer。普通技术自主，只遇新ownership/架构冲突再定向上报。完整Apply恢复/真实运行记录、Agent/IPC/周期/F12仍缺。前任#1626自然继任已完成，当前新产品只见本节开头；不继承前任停止新增派遣。
 
 [PM08 #1612](https://github.com/wcyws/xui/issues/1612) CLOSED / [#1616](https://github.com/wcyws/xui/pull/1616) MERGEDb4a2a497，已交N07-F04所需窄运行用户读取 `NewUserProvider(actualAPIEndpoint).GetInboundUserEmails(ctx,actualTag)`。一次官方GetInboundUsers返回VLESS/Hysteria全体原样统计email；合法空集非nil，未知tag/RPC/context保cause，不返回认证或修改用户/状态，不改N04-F05进程快照、不增锁/缓存/重试。当前已由F05生产函数调用；reader本身不证明完整Apply/ready。
 
@@ -22,7 +26,7 @@ PM fixed448dc28b→4058bb93仅两global文档→final1a4697eb仅README/task，fi
 
 PM固定产品 `dcb4f854`→final `6c92e63a` 仅README变化，final/merge tree `3cc0d914`一致；官方pinned Xray/生产Node DB真实四项PASS、零FAIL/SKIP，[固定证据](https://github.com/wcyws/xui/pull/1601#issuecomment-5870178749)已高层核对，Supervisor未复跑终验。PM delivery281 accepted，最新turn自然completed/error=null/最后final后精确归档列表读回；Worker由PM独占验收/自然归档，树和唯一产品分支已回收。全局#1600 e2d88c2f已由PM实际ff/回执278，Worker取得冻结cf196103及README-only bbfa8508由PM核回执279。该 F05 任务没有在途 PM/Worker；本轮后续消费交付见本节顶部。
 
-[Reviewer #1604](https://github.com/wcyws/xui/issues/1604#issuecomment-5870597416) 已高层 accepted/自然归档；其首片 [PM08 N07-F04 #1607](https://github.com/wcyws/xui/issues/1607) CLOSED / [#1608](https://github.com/wcyws/xui/pull/1608) MERGED `588b993d`。`xrayconfig.PrepareEffectiveConfig(original, plan)` 已可调用：同次原始完整 JSON + 真实 F01 Plan，按 Node A/入站/成员同时过滤 VLESS/Hysteria，保允许认证与其他配置，空 clients 明确 `[]`，可观察错配 nil/error。它不写有效文件/策略/状态、不启停 Core、无 production caller；F05对预过滤/混合重建的消费已由#1624交付，完整Apply及Prepare的production caller仍缺。
+[Reviewer #1604](https://github.com/wcyws/xui/issues/1604#issuecomment-5870597416) 已高层 accepted/自然归档；其首片 [PM08 N07-F04 #1607](https://github.com/wcyws/xui/issues/1607) CLOSED / [#1608](https://github.com/wcyws/xui/pull/1608) MERGED `588b993d`。`xrayconfig.PrepareEffectiveConfig(original, plan)` 已可调用：同次原始完整 JSON + 真实 F01 Plan，按 Node A/入站/成员同时过滤 VLESS/Hysteria，保允许认证与其他配置，空 clients 明确 `[]`，可观察错配 nil/error。准备本身不写有效文件/策略/状态、不启停Core；#1633 Install已实际消费它。F05有效输入消费已交，Install上层/完整Apply production caller仍缺。
 
 PM fixed `f3022a16`→final `bfbb134a` 仅 README/task，final/merge 整树 `ff423121` 一致；[PM 独立验收](https://github.com/wcyws/xui/pull/1608#issuecomment-5870833231)真实完整策略/Node CycleUsage/F01→双协议候选→官方 Xray TestConfig，1 顶层 PASS/0 FAIL-SKIP，quota 测试包编译 PASS。[高层接受](https://github.com/wcyws/xui/issues/1607#issuecomment-5870922427)未复跑终验。PM delivery289 accepted、最新 turn 自然 completed/error=null/最后 final 后精确归档列表读回；Worker delivery288 由 PM 独占验收/自然归档和树回收，产品 local/remote 分支已删。全局 #1606 `6d2f3c45` 的 PM 实取回执286及四 blob 已核，Worker 冻结 `b5668b32`/README-only `c5d4354d` 的实际取得由 PM 核；无在途下级。
 
@@ -189,8 +193,8 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
-3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；PM08当前已应用Bundle原始CoreConfig来源子片#1595已交，但保留/读取尚无production caller；F05可调用限制执行/重施加#1601已交；PM08同次有效候选准备#1608和运行用户读取#1616已交，reader已被#1624 F05消费，Prepare和F05上层production caller仍缺；完整Prepare/Push编排、有效文件置入/上层Apply、F05生产调用、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；#1601 F05已组合VLESS/Hysteria/节点handler动作及enforcement报告，实现可调用的日常差异/重建后重施加；同次有效候选准备#1608、运行用户读取#1616及#1624 F05有效输入消费已交，F05已检查文件/boot/真实用户但上层有效文件置入与受控Apply、F05生产caller、跨节点资格同步、Agent其余命令和周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；PM08当前已应用Bundle原始CoreConfig来源子片#1595已交，但保留/读取尚无production caller；F05可调用限制执行/重施加#1601已交；PM08同次有效候选准备#1608和运行用户读取#1616已交，reader已被#1624 F05消费，#1633 Install已生产调用Prepare并交有效文件置入/受控启动；Install上层、完整Prepare/Push/Apply编排与恢复、F05生产调用、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；#1601 F05已组合VLESS/Hysteria/节点handler动作及enforcement报告，实现可调用的日常差异/重建后重施加；同次有效候选准备#1608、运行用户读取#1616及#1624 F05有效输入消费已交，F05已检查文件/boot/真实用户，#1633 Install已交候选检查/有效文件置入/受控启动；完整Apply及恢复/运行记录、上层F05生产caller、跨节点资格同步、Agent其余命令和周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
