@@ -179,6 +179,14 @@ Worker 仅提交两处 `enforcement` Go 文件和 [F15 task 实施证据](worker
 
 PM 已现场读官方 `XTLS/Xray-core@5ca6f4b7` 的 HandlerService/Add/validator、VLESS 用户模板和 CLI 调用流程；采用 tag-specific RPC 与真实错误，拒绝 CLI 的配置读取、默认 endpoint 和吞错成功数。官方 pinned binary 的版本/hash 与具体文件见 task。收口 fresh 核公开 `zcode-ready`/`codex-review` OPEN Issue/PR 均空；#287/#288/#289/#292 仍为 OPEN Reserve，本片无新 Reference manifest ID、稳定 UI DTO/PM16 brief/PM15 formatter 触发，且 quota enforcement 主线前置不可投。Zcode: `none(quota 主线必需消费者前置不可投)`。
 
+## 本轮进行中：N06-F08 Hysteria 完整用户集合消费者
+
+[#1564](https://github.com/wcyws/xui/issues/1564) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f08-hysteria-1564`，assigned cwd `/home/capi/.codex/worktrees/hysteria-consumer/xui`；全局协调文档 #1566 已集成，当前 STATUS blob 为 `7a3ff23e`，本轮手动交接文档 #1568 已仅集成为 `e9f21a4d`。原 PM relay timeout 已沿同一 thread 恢复，不创建替代 Role。
+
+冻结任务见 [N06-F08 task](workers/n06-f08-apply-hysteria-client-changes.md)。`ApplyHysteriaClientChanges` 从同次完整真实 Xray JSON 和完整 `EnforcementPlan` 取得真实 Hysteria 入站 tag、统计身份及 client 的 `auth/email/level`，只改每个 `protocol:"hysteria"` 入站的完整 `settings.clients` 允许集合，并只调用一次已交 PM08 N04-F09；允许集合可为空，未作用配置保持，provider 的真实替换/运行结果与 cause 直接返回。Plan/maps 不是认证来源，不添加第二配置 truth、缓存、回滚、重试或恢复系统。
+
+本片限定代码路径为 `internal/node/quota/apply_hysteria_client_changes.go`、同名 `_test.go`、同名 `_integration_test.go`；PM 独占本任务文档、README 与两 catalog 的 N06-F08 六语义字段。N06-F05 仍负责 Core 重建后重施加全部当前限制并在成功后判断业务 ready；本片没有生产 F05 caller，不实现 F05/F09/F10、上层 Apply/Agent 或资格同步。Reference 采用 Xray pinned `5ca6f4b7d4dc20a881d4330e498892697627ec0` 的 `infra/conf/hysteria.go`、`proxy/hysteria/server.go` 与 XUI `internal/xraymodel/compiler/inbounds.go` 的整组认证/真实身份边界。
+
 ## 已验收子片：N06-F01 完整策略评估组合
 
 [Function #1520](https://github.com/wcyws/xui/issues/1520) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)，唯一 PM `PM10-1520`，产品分支 `codex/pm10-n06-f01-evaluate-all-1520`。原基线 `c655badb`；#1522 全局 STATUS 文档 `087c8d1c` 已实读，分支已快进集成 main `9ad3a7c8`，STATUS blob `b5d24023` 一致。[冻结 task](workers/n06-f01-evaluate-all-policies.md)从 `8b7c34e2` 发布至唯一 [PR #1523](https://github.com/wcyws/xui/pull/1523)，保存本轮真实 Reference、精确 Worker allowlist、生产签名、Plan 类型、直接读侧/消费者、错误和最小证明。
