@@ -7127,7 +7127,7 @@
 | Responsibility | NODE_RUNNING_CONFIG_GET |
 | Input | 无 |
 | Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
-| Caller / actor | N07-F01;N07-F07 |
+| Caller / actor | N07-F01;N07-F07;N08-F06 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_RUNNING_CONFIG_GET |
@@ -7773,12 +7773,12 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 4 |
 | Responsibility | 日常应用变化项；Core重建后必须重施加当前全部限制。 |
-| Input | EnforcementPlan；同一已应用版本的原始完整Core JSON；实际Core endpoint/binary/config path；runtime重建事实 |
+| Input | EnforcementPlan；同一已应用revision的原始完整Core JSON及实际binary/config绑定可由PM08 ReadCurrentBundle交caller；Core API endpoint从实际Agent配置另取；runtime重建事实 |
 | Output | ApplyReport |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N08-F06;N09-F06;N12-F05 |
 | Calls | N06-F06;N06-F07;N06-F08;N06-F09;N06-F10;N03-F16 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 日常只处理变化；若计划执行导致Core重建，则在该重建完成后重施加完整计划（含VLESS等），全部成功才业务就绪。不从执行器反调评估/自身造成重启循环。 |
+| Result / debug | 日常只处理变化；Core重建后重施加全部当前限制（含VLESS等）且成功才ready，不因持久执行报告未变跳过，不从执行器递归重启。F07仅向现存handler加用户；整个handler恢复由后继受控重建承接。来源可读、RunningConfigState观察或正PID均不独立证明运行与ready。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -8066,15 +8066,17 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 拥有单配置Apply完整主流程；失败返回真实阶段与匹配配置/策略恢复结果。 |
+| Responsibility | 拥有单配置Apply完整主流程（尚未实现）；#1594已交当前Bundle原始CoreConfig来源子能力，供后继限制恢复。 |
 | Input | 本次Bundle路径 |
 | Output | NodeApplyResult |
 | Caller / actor | N02-F09 |
-| Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08;N03-F07 |
+| State / side effect | 已交RetainAppliedBundle(receivedPath,stateDBPath,observed,actualCore)按原wire保留收到的同版v2 Bundle；ReadCurrentBundle(stateDBPath,running,actualCore)经生产RunningConfigRepo.Get按原样RunningRevisionID返回CurrentBundleConfig{RevisionID,CoreType,CoreVersion,Core,CompleteConfig}。源位于state_db_path+.bundles的revision十六进制文件；缺源/错版/损坏零结果错误，无fallback，不确认Core运行、不写有效配置/policy/counter/running报告或ready；完整Apply/F05/Agent未接线。 |
 | Result / debug | 检查→按匹配策略及最新限制构造有效用户→应用配置→提交匹配策略→限制重协调→记录。任一步失败恢复匹配的有效配置/策略并返回真实恢复状态；只有全部成功推进applied。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | #1594 fixed75063544：真实BuildMatchedPolicyBundle→Inspect/Extract→生产Node SQLite→F08/N04-F09官方Xray过滤后，重开仍取原auth/email/level及同版绑定；错误不给可用配置，3PASS/0FAIL-SKIP。只证明来源子片。 |
 
+
+来源子片完整API、文件生命周期与验收见 [PM08 #1594](../pm/PM08/workers/n08-f06-current-bundle-source.md)；原完整ApplyBundle输入输出仍为后继目标。
 
 ## N08-F07 — `RecordDeployment(result)`
 
@@ -8098,13 +8100,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 清理旧 bundle。 |
+| Responsibility | 清理旧inbox Bundle，保护当前已记录运行revision的必要原始源。 |
 | Input | 无 |
 | Output | CleanupReport |
 | Caller / actor | N08-F06 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 保留最近 N 个 |
+| Result / debug | 最近N个的inbox清理不能删除state_db_path+.bundles下由RunningRevisionID选择的当前源；旧保留源不得自动fallback。CleanupInbox尚未实现，#1594没有删除旧源。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 

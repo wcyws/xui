@@ -6,9 +6,11 @@
 
 本任 Supervisor `01a0e7cb-0db9-7340-8c3c-90196f30cc7c` 已按唯一入口完成 fresh 接管，实际 Astra/high、完全访问/never、自有环境，基线 `185fe4be`。创建者 `01a0e7af-778c-7182-a94e-80402c874d09` 自然 completed/error=null/final 明确交权后，已 takeover 原 SUPERVISOR 并精确归档、列表读回；旧消息与 PM IDs 保持。[#1590](https://github.com/wcyws/xui/issues/1590) 已 CLOSED。更早额度失败 Supervisor 保留可见，不重启、不记项目 RED；用户原文仍见[额度接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)。
 
-本轮 [#1592](https://github.com/wcyws/xui/issues/1592) 已完成 F05 真实依赖判断并选定下一最小片 [PM08 N08-F06 #1594](https://github.com/wcyws/xui/issues/1594)：保留/重读当前已应用版本的同一收到 Bundle，提供未过滤原始 CoreConfig 与实际 Core 绑定，供后继 PM10 F05 使用。F08 会覆盖有效文件中的 Hysteria 用户，故该文件不再含恢复所需完整认证材料；Plan/持久执行报告也不能替代原始配置。只读 Reviewer delivery273 已 accepted，自然 completed/error=null/final 后精确归档并列表读回；[判断证据](https://github.com/wcyws/xui/issues/1592#issuecomment-5869318275)及[本轮接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)齐全。新 PM 从发布后的文档基线启动，复用明确移交的 node-traffic 活动树。
+本轮 [#1592/#1593](https://github.com/wcyws/xui/pull/1593) 已完成跨PM依赖判断；[PM08 N08-F06 #1594](https://github.com/wcyws/xui/issues/1594) 来源子片 CLOSED / [#1595](https://github.com/wcyws/xui/pull/1595) MERGED `4a073815`。`RetainAppliedBundle` 原字节保留收到的同版v2 Bundle，`ReadCurrentBundle` 经生产running repo按原样RunningRevisionID重开原始完整CoreConfig与实际binary/config绑定；F08过滤有效文件后仍可取原认证材料。仅可调用来源，不代表完整Apply/F05/Agent已接线，不确认当前Core运行或推进ready。
 
-该来源子片不改有效配置/策略/计数/ready，不新建第二份用户可管理配置或 DB 真相；完整 Apply/F05/Agent/资格同步仍后继。Core 重建后所有当前限制成功重施加才 ready，不因持久报告未变跳过，不递归重启。不继承前任交接冻结；PM 独占 Worker/产品终验合并。
+PM固定产品 `75063544` 至 final `9848dfc8` 仅领域文档，final/merge tree `5aafe3b8` 一致；真实Bundle→生产SQLite→官方Xray过滤→重开原auth/email/level三项PASS/0FAIL-SKIP，测试running状态是caller观察fixture，不冒称生产ready。[固定证据](https://github.com/wcyws/xui/pull/1595#issuecomment-5869643530)已高层核对；PM delivery277 accepted，自然completed/error=null/final后精确归档读回，Worker由PM独占收口/文档取得/归档/树回收，唯一产品本地远端分支均删除。Reviewer delivery273也已accepted/自然归档，无在途下级。
+
+本任完成接管、针对性判断和来源产品前置后，因跨轮/跨域多版上下文按route冻结新增派遣并自动接续；本次全局收口归 [#1596](https://github.com/wcyws/xui/issues/1596)，完整证据及继任入口见[本轮接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。继任fresh继续F05最小主线，不继承本轮冻结；来源helper尚无production caller，不能将原始源可读称为完整恢复已闭合。PM独占Worker与产品终验合并，Supervisor仅高层/全局与生命周期。
 
 PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR #1578](https://github.com/wcyws/xui/pull/1578) 已 MERGED `7e47ddcc`。消费者用同次 Plan/完整真实 JSON 按稳定 InboundID 核唯一业务 vless/hysteria tag/protocol，调用真实 RemoveInbound 一次，保留 cause，不写状态或重启。固定产品 `b9143809` 至 final `9d2b1351` 仅文档变化，final/merge 整树 `6c0b152f` 一致；PM 真实消费者→provider→固定 Xray 目标禁用、control/API 保持与 quota 验证 PASS。只证明当前 Core handler 被移除，不保证已有连接立即断开或重建后仍受限。
 
@@ -169,7 +171,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
-3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
+3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；PM08当前已应用Bundle原始CoreConfig来源子片#1595已交，但保留/读取尚无production caller；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
 4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08/F09消费者与N06-F10节点禁用已交；F05完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
