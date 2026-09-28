@@ -7838,27 +7838,27 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 从 caller 同次 `EnforcementPlan` 与完整 Xray JSON 按稳定 `InboundID` 解析唯一实际业务 `vless`/`hysteria` tag，并通过 PM08 已交付的窄 provider 移除当前 Core handler。 |
 | Input | `context.Context`；`InboundRemover`（PM08 `xray.UserProvider.RemoveInbound(ctx, actualTag)` seam）；`InboundDisableRequest{Plan EnforcementPlan, InboundID string, CompleteConfig []byte}`。Plan 与 CompleteConfig 必须来自同一 caller snapshot；F01 Plan/maps 不是认证凭据来源。 |
 | Output | `error`；输入/Plan/配置冲突在 provider 前失败且零调用；成功只代表本次运行 Core 的一次 RemoveInbound RPC 成功。真实 provider/Core/context cause 以 `%w` 保留。 |
-| Caller / actor | N06-F05 |
+| Caller / actor | N06-F05;N06-F10 |
 | Calls | PM08 `UserProvider.RemoveInbound(ctx, actualTag)`（#1580 provider seam；该薄 provider 不新增 catalog Function ID，因此 `active_call_edges.csv` 不伪造 N04-F09 或其他编号边） |
 | State / side effect | 只移除当前 Core 的指定 handler；不删完整配置、不写 policy/账本/执行报告/runtime state，不重启、重试、回滚或 fallback。Core 重建后的完整限制重施加及 ready 由 N06-F05 负责。 |
 | Result / debug | 错误带稳定 `InboundID`、实际 tag 和 protocol 上下文；只接受 `vless`/`hysteria`，不作用 API 入站；未知 tag 与取消保持真实 cause。 |
 | Minimal verification | 真实 quota consumer→PM08 provider→pinned official Xray：目标调用前认证往返、调用后目标新连接失败，控制业务入站与 API 保持；非法输入零 provider 调用、provider cause 传播及同次 tag/protocol 校验由定向测试证明。 |
 
 
-## N06-F10 — `DisableNodeTraffic()`
+## N06-F10 — `DisableNodeTraffic(ctx, provider, request)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 禁用业务入站/用户，不停止 Agent/SSH。 |
-| Input | 节点总额度满 |
-| Output | error |
+| Responsibility | Node A 耗尽时从同次完整 Plan/真实 Xray JSON 找齐全部 P0 `vless`/`hysteria` 业务入站，逐个复用 N06-F09 移除当前 Core handler；保留 API/Agent/SSH 管理。 |
+| Input | `context.Context`；`InboundRemover`（F09/PM08 provider seam）；`NodeTrafficDisableRequest{Plan EnforcementPlan, CompleteConfig []byte}`。Plan 与完整 JSON 来自同一 caller snapshot；`Plan.Node` 须为 `Allowed=false, Reason="node_quota"`，Plan/maps 不作认证材料。 |
+| Output | `([]string, error)`；按 Plan 原序返回已成功移除的原样稳定 `InboundID`。预核失败为 nil 列表、零 provider 调用；执行首错返回先前成功列表和保留真实 cause 的 error，后项不调用；nil error 仅表示本次运行 Core 的全部目标已移除。 |
 | Caller / actor | N06-F05 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 所有用户不可用 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | N06-F09 |
+| State / side effect | 首个 RPC 前核完整配置全部业务目标与 Plan 一一对应，含空成员入站并排除 API；空/冲突/坏输入零动作。只移除当前 Core handler，不写完整配置、policy、账本、执行报告或 runtime state；不重试/回滚/重启/缓存。F05 负责重建后完整重施加和 ready。 |
+| Result / debug | 按 Plan 顺序逐目标调用 F09 一次；失败带稳定 `InboundID`/实际 tag，以 `%w` 保留 F09/provider/Core/context cause 和先前成功列表。API/Agent/SSH 管理通道不作为业务目标；不保证旧连接立即断开、重建后仍受限或完整 Apply 成功。 |
+| Minimal verification | PM 固定产品 head `a4b9197a` 定向 5 项 PASS、0 FAIL/SKIP；真实 F10→F09→PM08 provider→固定官方 Xray，两个业务入站调用前认证往返、移除后新连接均失败且 API 响应；另一真实 Core 第二目标缺 handler 证明首项成功、首错 cause/部分结果和 API 保留。 |
 
 
 ## N06-F11 — `ProcessScheduledResets(now)`
