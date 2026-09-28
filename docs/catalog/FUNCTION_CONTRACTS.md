@@ -7920,13 +7920,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 真实消费 N04-F01，关联本次配置标识；临时候选不是备用配置。 |
 | Input | 本次 revisionID、调用方显式提供的 Xray binary 与临时候选 configPath，均为 string；无新默认或配置来源。 |
 | Output | `(ConfigCheckResult, error)`；结果含原样 `RevisionID string` 与 `TestResult xray.TestResult`。 |
-| Caller / actor | N08-F05 |
+| Caller / actor | N08-F05;N07-F04 |
 | Calls | N04-F01；直接调用 `xray.TestConfig(binary, configPath)` 一次。 |
 | State / side effect | 成功失败均不提交有效配置、策略或运行状态；不启停 Core。 |
 | Result / debug | 原样返回 provider error；保留 stdout/stderr、Started/ExitCode、失败类别与底层 cause，失败仍带本次 RevisionID。 |
 | Minimal verification | 真实 provider 进程调用：成功、exit23拒绝、缺失binary；标识/结果/cause与候选及有效配置/策略不变。 |
 
-实现与精确接口：[候选检查任务](../pm/PM08/workers/n07-f03-check-candidate-config-1173.md)，`internal/node/deploy/check_candidate_config.go`。现有调用边和永久 ownership 不变。
+实现与精确接口：[候选检查任务](../pm/PM08/workers/n07-f03-check-candidate-config-1173.md)，`internal/node/deploy/check_candidate_config.go`。永久ownership保持；#1628 InstallEffectiveConfig已新增真实N07-F04→N07-F03消费。
 
 
 ## N07-F04 — `ApplyRunningConfig(candidate, policy)`
@@ -7935,16 +7935,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完整Apply按最新限制构造有效用户后启动并报告失败恢复，尚未接线。#1607已交双协议纯有效候选准备，#1612已交真实入站email只读provider；#1624 F05已实际消费运行读取和caller提供的有效候选，不表示完整F04完成。 |
-| Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文；已交PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan)取同次未过滤完整Xray JSON与真实F01 Plan。已交NewUserProvider(actualAPIEndpoint).GetInboundUserEmails(ctx,actualTag)取caller显式context/实际API/tag。caller负责revision/Core/原始与有效配置/Plan同次配对及独占窗口；Plan与读取身份均不是认证来源。 |
-| Output | 完整RuntimeApplyResult仍后继。准备返回([]byte,error)有效候选、错配nil,error无部分产物；读取返回([]string,error)当前全体原样统计email，合法空集非nil，未知tag/dial/RPC/context保真实cause，顺序不保证、不归一化/去重。 |
+| Responsibility | 完整Apply与失败恢复尚未接线；已交纯有效候选准备、运行用户读取及#1628 InstallEffectiveConfig检查/单文件置入/受控启动必要组合。F05消费运行读取/有效候选已交，不表示完整F04完成。 |
+| Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文。已交InstallEffectiveConfig(ctx,runtime,EffectiveInstallInput{RevisionID,Core,CompleteConfig,Plan})：同次原始完整JSON、真实F01 Plan与显式实际Core路径，caller持独占窗口及恢复来源。已有Prepare与GetInboundUserEmails合同保持；原始/有效JSON、revision/Core/API/boot配对由caller负责，Plan/读取身份不是认证来源。 |
+| Output | 完整RuntimeApplyResult仍后继。Install返回(EffectiveInstallResult,error)：RevisionID/Core、EffectiveConfig、Check、StopStatus、ConfigReplaced、RebuiltStatus；错误保阶段/cause/已发生事实，仅err=nil的真实启动结果可供后继F05。纯准备与运行读取原返回语义保持。 |
 | Caller / actor | N08-F06;N06-F05 |
-| Calls | N06-F01;N04-F03;N04-F02;N04-F05 |
-| State / side effect | 纯准备保持原始JSON，只有组合测试调用，production Apply caller仍缺；运行读取经一次官方GetInboundUsers只投影email，现由F05真实调用。两provider自身不写有效文件/policy/F16/running、不启停Core、不证明ready；F05负责本次限制结果。P0准备在deploy/xrayconfig，F05不反向import它。新F05→N07-F04边仅代表名下GetInboundUserEmails，不代表调用完整ApplyRunningConfig或PrepareEffectiveConfig；原F04规划调用边保持。 |
-| Result / debug | 准备以effective Xray config上下文返回配对/JSON错误；读取以GetInboundUserEmails/endpoint/phase包装真实cause，不返回认证。无新事件码；完整Apply仍须报告真实运行与恢复结果。 |
-| Minimal verification | #1607准备fixedf3022a16和#1612读取fixed448dc28b的原真实证明保持；#1624 fixed9c8c9d3e→finald70e908b仅README/task，final/merge tree5e8a70b3一致，PM独立真实Node DB/F01/官方Core的2组合+5定向PASS。reader已有F05生产函数消费者，PrepareEffectiveConfig和F05的上层production Apply caller仍缺。 |
+| Calls | N06-F01;N04-F03;N04-F02;N04-F05;N07-F03 |
+| State / side effect | Install内部真实Prepare→N07-F03检查→N04-F03 Stop且PID为零→同目录rename唯一有效文件→N04-F02 Start；检查前旧文件/服务不变，首次文件0600、已有权限保持，临时候选清理。Prepare已有此生产函数消费者；Install上层及完整Apply→F05 production caller仍缺。组合测试已将Install结果交生产F05并核真实用户/boot，不等于生产接线。无policy/F16/running写入、自动恢复/锁/cache/retry，不称ready；caller持原始认证及恢复上下文。原F05→本Function仅指GetInboundUserEmails；原规划边保持，新增本片→N07-F03真实检查边。 |
+| Result / debug | Install以prepare/write/check/stop/install/start保真实cause及部分结果；检查拒绝保旧/零Stop，Stop非零PID拒置入，启动失败保ConfigReplaced和实际快照。原准备/读取错误语义保持，无新事件码。 |
+| Minimal verification | #1628 fixed979a78a5→final7046baa0仅README/task，final/merge0dcec490 tree7dc6cbef一致。PM独立生产Node DB/F01/官方Xray26.7.28，2顶层PASS/0FAIL-SKIP：混合候选→真实文件/受控Core→生产F05，拒绝保旧零Stop及后续真实错/部分事实。未设XRAY_BINARY为1PASS/1预期SKIP，不混入有Core验收；受控Start harness不代表生产systemd/绑定部署。前片准备/读取证明保持。 |
 
-具体签名、Reference与固定验收见 [PM08 N07-F04准备子片](../pm/PM08/workers/n07-f04-effective-core-config.md)；实现路径 `internal/node/deploy/xrayconfig/effective_core_config.go`。运行读取见 [PM08 #1612任务](../pm/PM08/workers/n07-f04-runtime-users-1612.md)，路径 `internal/node/xray/get_inbound_user_emails.go`。完整 `ApplyRunningConfig` 名称、owner及原规划调用边保持。新增F05消费边只指该Function名下窄reader；关联子能力不新造Function，完整Apply仍缺。
+具体接口与证据：[纯准备](../pm/PM08/workers/n07-f04-effective-core-config.md)、[运行读取](../pm/PM08/workers/n07-f04-runtime-users-1612.md)、[有效文件置入/受控启动](../pm/PM08/workers/n07-f04-effective-install-1628.md)。生产安装组合位于 `internal/node/deploy/install_effective_config.go`，只交上述子能力；完整 `ApplyRunningConfig` 名称、owner/points和后继责任保持。
 
 
 ## N07-F07 — `DeleteUnusedCoreVersion(version)`
