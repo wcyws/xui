@@ -51,11 +51,11 @@ func InstallEffectiveConfig(ctx context.Context, runtime EffectiveInstallRuntime
 
 ## Worker 实施与 PM 验收
 
-### Worker 交付（待 PM 固定产品验收）
+### Worker 交付与 PM 固定产品验收
 
 - `InstallEffectiveConfig` 消费已交纯准备、一次真实候选检查及 Stop/Start 接口；同目录临时文件按旧文件权限或首次 `0600` 写入，Stop 返回零 PID 后原子置入唯一有效路径。返回本次标识/Core、有效 JSON、检查与运行快照；所有阶段错误保原 cause 与已发生动作，失败不回滚。生产调用方使用 `xray.NewRuntimeStatusProvider()`，仅成功时可把 `&result.RebuiltStatus` 与同次未过滤 JSON/Plan/Core/实际 API endpoint 交生产 F05。
 - 定向验证：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestInstallEffectiveConfig' -count=1 -v -timeout=180s`，2 PASS、0 FAIL/SKIP；未设置 `XRAY_BINARY` 时只跳过官方 Core 集成例；`gofmt`、`git diff --check` 通过。生产 Node SQLite/七字段策略与计数经真实 F01 得混合双协议 Plan；官方 Xray `26.7.28/5ca6f4b` 的拒绝候选保旧文件与旧 PID、零 Stop，Stop 后仍报告旧 PID 阻止置入；成功候选单文件置入、真实 Core 正 PID/当前允许用户，生产 F05 消费原始 JSON + 有效 JSON + Plan + 正 PID 后 `Complete=true` 并记录限制；端口占用使置入后的真实 Core 启动失败，错误保 `start` 阶段与 `*exec.ExitError`，返回 `ConfigReplaced=true`、检查/停止/启动快照，当前文件仍为有效候选。首次置入 `0600` 与临时候选清理也已核。
 - 测试仅用受控 `systemctl` 脚本管理真实官方 Core 进程，生产 Stop/status provider 读取真实进程事实；受控 Start 隔离宿主 `/etc/systemd/system/xray.service`，不是生产 systemd/Agent 部署证明。完整 Apply、失败恢复、policy/running/result 提交与生产 Apply→F05 caller 仍由后继 owner 接线，本片不宣称 ready。
 - Reference 实读 `XTLS/Xray-core@5ca6f4b7` `main/run.go`：`-test` 在 `server.Start` 前返回；`MHSanaei/3x-ui@2730e4d` `internal/xray/process.go:577-660`、`internal/web/service/xray.go:1355-1412`：同目录候选写入与运行重建。采用检查后单文件置入和受控启动；未复制其全局锁、DB 流程或热应用失败重启 fallback。
 
-PM 固定 head 验收、唯一 PR 合并及本 Worker 自然收口由 PM08-1628 填写。
+PM 独立验收唯一 [PR #1633](https://github.com/wcyws/xui/pull/1633) 固定产品 head `979a78a5117c5424e16f5012e00e848372cf802e`：本片三个 Go 文件、PM README 与本任务共五个允许路径；`git diff --check`、`gofmt -l` 均干净。PM 在该提交用显式固定官方 Xray 重跑定向 2 PASS、0 FAIL/SKIP；无 `XRAY_BINARY` 时单元 1 PASS、官方 Core 集成例预期 1 SKIP、0 FAIL，避免普通 checkout 依赖本机未入 Git 的路径。验收包含生产 Node DB/F01→同次混合有效 JSON→真实唯一文件/受控 Core→已交生产 F05 的 `Complete=true`，检查拒绝保旧零 Stop、Stop 非零 PID 拒绝置入、置入后真实 Start 错保阶段/cause/部分事实；完整边界见 [PM 验收评论](https://github.com/wcyws/xui/pull/1633#issuecomment-5874118934)。Worker 最终 delivery #320 已登记 accepted，最后 turn `01a0e8cf-3adb-7972-be0c-14e520186e09` 自然 completed/error=null 并留下 final；产品合并、Issue 与精确资源回收见 [tracking #41](https://github.com/wcyws/xui/issues/41)。
