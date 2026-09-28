@@ -27,3 +27,9 @@ Reference实际核：官方Xray5ca6f4b7 main/run.go:73–99，test在server.Star
 新PM复用用户明确移交的node-traffic树，fresh核clean detached2664bbeb、无活动Role依赖后准备唯一分支；不因目录名重建。共享根用本人唯一文档分支后回detached，main名占用旧managed树保持。共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads保全；#1498不阻塞。
 
 派遣前fresh四公开Zcode标签空，Reserve287/288/289/292实读，无新manifest ID/UI DTO/PM16 brief/PM15 formatter触发；Apply主线必需禁投，none。观察40remote heads/35openPR，四无PR heads均明确保全。新PM实际取得本轮全局版本，未来通知前核接收者仍有未完成任务，不为最终文档唤醒已交付Role。
+
+## PM实际启动
+
+全局[#1639](https://github.com/wcyws/xui/pull/1639) merge df6d2a3f（doc7a64e877），final/merge tree1c005541一致；四文档235本地文件引用/原文逐字/diff通过，初次额外末尾空行已去除而原文内容保持。共享根已同步，唯一文档分支local/remote已回收。
+
+PM08-1637 thread01a0e8e7-dc58-70a2-9e0b-1656cefe4457、turn01a0e8e7-dd2a-7a81-a80e-fe57f2aa15ba，从原node-traffic树/唯一codex/pm08-n08-f06-bundle-install-1637分支/df6d2a3f实际启动，App Server/turn_context双核Sol/max、danger-full-access/never；rollout存在、显式modelProviders=[]列表可见。[启动回执](https://github.com/wcyws/xui/issues/1637#issuecomment-5874494799)，本地证据.local/supervisor-bundle-install-20260929/pm-start-verified.json。启动不是产品交付，冻结与实际取版由PM回执。
