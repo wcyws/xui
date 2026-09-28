@@ -47,6 +47,7 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 - [两层流量与限制](../core/PRODUCT.md#两层流量与限制)、[清零语义](../core/PRODUCT.md#流量计数清零语义)：节点 A/跨节点用户 B、离线继续服务/恢复补账、迟报当前周期和历史/raw保留。
 - [Agent配置](../core/PRODUCT.md#agent-配置合同)、[Core扩展](../core/PRODUCT.md#core-扩展边界)：唯一配置来源与明确不支持边界。
 - 已批准并交付的业务删除只覆盖 Bundle Slot字段/暂存切换、N08-F02的A/B校验与直接消费者，以及N03-F07/F08、N07-F01、N02-F10、N10-F03的旧A/B状态和slot.list兼容；不重问、不重做，范围外另确认。历史migration、其他state/计数/raw baseline、文件/二进制和失败恢复继续保留。精确证据见[运行状态迁移](../core/REVIEW_2026-09-13_RUNNING_STATE.md)及其[原文索引](../archive/README.md)。
+- 本轮另经用户明确批准：N06-F05 `applyFullAllowed` 重建后重复热删拒绝 VLESS 的旧循环可改为读取真实用户集合/核 boot 后报告；日常 F06/F07、Node A F10 和真实错误/部分结果保留。仅此一项，不扩大到其他业务或备用流程；[原文与授权](../archive/2026-09-28_USER_F05_INPUT_TAKEOVER.md#删除确认时的用户表达)。
 - Zcode 公开异步接口已启用；Supervisor/PM 自然履职，规则只在 [ZCODE_COLLABORATION](../core/ZCODE_COLLABORATION.md)。不能从旧记忆中的停用状态或空队列推导停止主线。
 
 ## 当前接管与文档维护
