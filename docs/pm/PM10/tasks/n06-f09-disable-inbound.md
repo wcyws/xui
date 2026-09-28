@@ -55,7 +55,7 @@ Worker 从 `docs/README.md` 唯一链读完整 `USER_REQUIREMENTS`/`DELIVERY`，
 
 ## 实施与验收证据
 
-PM08 provider 已交付并由 PM10 实取；本片仍待唯一 Worker 的 allowlist 产品提交、PM 独立固定-head 验收和真实 quota→provider→pinned Core 消费证明。本段在实际发生时记录，不把冻结、工具发布或文档发布算完成。provider 交付证据：[PM08 验收](https://github.com/wcyws/xui/pull/1580#issuecomment-5865460637)、[最终包](https://github.com/wcyws/xui/issues/1575#issuecomment-5865465083)。
+PM08 provider 已交付并由 PM10 实取；唯一 Worker `WORKER-PM10-1572` 从 `aee452dc09ee1d54142947d828e58a9a83f4711d` 创建，thread `01a0e735-b35b-7632-83ff-56667b1d89ef`、首 turn `01a0e735-b446-7201-ae86-8bd4ca9efb57`，产品提交 `55f3ba96355a7be18c220b3c9506cee47e7742c8` 已由 PM 原样集成为固定产品 head `b9143809`；delivery `262/263` 已实际验收并 accepted，Worker turn 自然 completed/error=null。allowlist、固定 Reference/provider/pinned binary 及测试证据见下方；本片产品实现已完成，仍待 PM catalog/PR/Issue/#715 下游收口。provider 交付证据：[PM08 验收](https://github.com/wcyws/xui/pull/1580#issuecomment-5865460637)、[最终包](https://github.com/wcyws/xui/issues/1575#issuecomment-5865465083)。
 
 ## Worker 实施证据
 
