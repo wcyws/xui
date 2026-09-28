@@ -4,15 +4,17 @@
 
 ## 当前协调与工作方式
 
-用户手动启动本轮继任后，最新明确[“PM自然停止后我手动交接”](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md#用户原文与本轮边界)。本任停止新增Function/PM/Reviewer派遣、不创建继任；当前#1564正常完成已授权任务及唯一Worker链，PM自然返回后收口并保留Supervisor可见，交用户手动接管。此停派只约束本轮。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一任手动交接已完成；本轮停派依据上方新指令。已完整取得[#1562发布版本](https://github.com/wcyws/xui/issues/1562#issuecomment-5857520999)与[Hysteria交接记录](../archive/2026-09-27_HYSTERIA_FUNCTION_FIRST_HANDOFF.md)；前任最新turn自然completed/error=null、最后final明确交还共享写入权，无在途PM/Reviewer后takeover原SUPERVISOR消息箱，保留历史记录和前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5861610703)。
+用户手动启动本轮继任后，最新明确[“PM自然停止后我手动交接”](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md#用户原文与本轮边界)。本任停止新增Function/PM/Reviewer派遣、不创建继任；#1564已完成已授权任务及唯一Worker链，PM最新自然final已验收/归档；本任收口并保留Supervisor可见，交用户手动接管。此停派只约束本轮。持续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一任手动交接已完成；本轮停派依据上方新指令。已完整取得[#1562发布版本](https://github.com/wcyws/xui/issues/1562#issuecomment-5857520999)与[Hysteria交接记录](../archive/2026-09-27_HYSTERIA_FUNCTION_FIRST_HANDOFF.md)；前任最新turn自然completed/error=null、最后final明确交还共享写入权，无在途PM/Reviewer后takeover原SUPERVISOR消息箱，保留历史记录和前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5861610703)。
 
 本任Supervisor `01a0e590-6ab1-7fd0-92c3-86966202b93e`，实核非空turn `01a0e590-6cb4-7ee0-8110-48f27a1d8161`、Astra/high、danger-full-access/never、capi自有环境、assigned `/work/xui`和独立列表可见。当前规则已实际读入；任务决策继续依据职责、框架/spec、真实依赖、最小结果与必要证明，不因上级冻结或已读而放宽。接管文档#1565/#1566已收口且PM实际取得；本轮手动交接由[#1567](https://github.com/wcyws/xui/issues/1567)记录，动态事实使用前fresh核，不从消息箱旧goal恢复历史任务。
 
-已派PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)，唯一分支 `codex/pm10-n06-f08-hysteria-1564`、基线 `bcb76f3f`，native managed assigned cwd `/home/capi/.codex/worktrees/hysteria-consumer/xui`；本轮按工具实际返回路径分配，PM不另造替代树。PM thread `01a0e595-f2e0-7663-bf0c-22fc96502cde`、非空turn `01a0e595-f707-79f3-80ab-7948687d0073`已实核Sol/max、独立列表可见。原PM turn因relay timeout失败，已沿原thread恢复至 `01a0e5b2-f9be-7d80-b5ef-c17c1df06f10`；恢复后的重复启动读取/错误工具路径已原链纠正，落实以实际合同和交付核对。PM独占Worker和产品验收/合并，Supervisor只管PM/Reviewer；未派Reviewer。
+PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)产品已交：初次[#1569](https://github.com/wcyws/xui/pull/1569) merge `f2907718`；真实运行/恢复补交[#1570](https://github.com/wcyws/xui/pull/1570) merge `e8424eec`；领域事实[#1571](https://github.com/wcyws/xui/pull/1571) merge `8b90087e`。`ApplyHysteriaClientChanges` 从同次完整真实配置与完整计划，按实际Hysteria tag/统计email构造全部完整允许用户集合（可空），保留原client认证字段和其他配置，一次调用生产N04-F09并直接传回真实结果/cause。Plan/maps不是认证来源。
 
-本片从同次完整真实配置与完整计划构造全部Hysteria入站的完整允许用户集合，消费已交N04-F09并传回真实文件替换/运行事实。Plan/maps不是认证来源；F05拥有Core重建后全部当前限制（含其他协议）重施加与最终ready，仍后继。普通接口由PM实际Reference后自主冻结；#1564限定路径与最小证明，不扩错误穷举、重试/回滚/第二truth，也不重做已交provider。
+PM固定 `07eb64dd`→final `5d5f58bc` 仅领域文档变化，final/merge整树 `18bd6e0f` 相同；独立pinned官方Xray配置检查和真实runtime均PASS，quota回归PASS。真实Core验证允许→拒绝→恢复、keep/control保持，每次一个restart并返回真实替换/正PID；受控systemctl harness不等于生产systemd部署。534条catalog仅F08六语义字段变化，owner/points/调用边保持。初次验收仅TestConfig的缺口与PM兼任测试实施曾沿原链纠正，原Worker返修后PM独立验收；完整事实见[本轮记录](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md#产品交付与验收纠正)。F05生产caller仍缺，Core重建后须重施加全部当前限制（含其他协议），全部成功才ready。
 
-PM08 [N04-F09 #1552/#1555](https://github.com/wcyws/xui/pull/1555)已交：caller提供同次已过滤完整Hysteria用户配置，复用一次TestConfig，通过后替换唯一有效文件、至多一次RestartActive，成功返回文件替换事实与正PID运行状态；检查拒绝保旧/零重启，真实错误保cause。fixed `e2c24126`→final `d46f6ef9`产品零变，merge `c10a6d9a`与final整树`f2dbd7b0`一致；PM真实官方Xray认证/payload及拒绝保旧等核心3PASS/0FAIL-SKIP，不冒称生产systemd。七路径/534行catalog仅F09六语义字段，[高层证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5857440167)。F09没有production caller，完整限制执行仍后继。
+PM thread `01a0e595-f2e0-7663-bf0c-22fc96502cde`，原relay timeout沿同thread恢复；最终turn `01a0e66e-3ae2-7032-8fd3-c6b5d92366e2` 自然completed/error=null，delivery229 accepted/原生归档读回；#1564 CLOSED，#715/#1403下游交接已发布，Worker由PM归档并回收任务树，无在途下级。PM独占Worker/产品验收合并，Supervisor仅高层核对与全局收口，未派Reviewer。
+
+PM08 [N04-F09 #1552/#1555](https://github.com/wcyws/xui/pull/1555)已交：caller提供同次已过滤完整Hysteria用户配置，复用一次TestConfig，通过后替换唯一有效文件、至多一次RestartActive，成功返回文件替换事实与正PID运行状态；检查拒绝保旧/零重启，真实错误保cause。fixed `e2c24126`→final `d46f6ef9`产品零变，merge `c10a6d9a`与final整树`f2dbd7b0`一致；PM真实官方Xray认证/payload及拒绝保旧等核心3PASS/0FAIL-SKIP，不冒称生产systemd。七路径/534行catalog仅F09六语义字段，[高层证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5857440167)。N06-F08已真实消费此provider；F05生产caller与完整限制执行仍后继。
 
 PM08-1552 delivery213已accepted，最新turn `01a0e391-d9ef-78f3-bb9a-ee91db1e68fe`自然completed/error=null/最后final，精确原生归档并读回列表。Worker由PM独占，delivery200 accepted/自然final/归档及最终README/任务实际取得见[PM最终包](https://github.com/wcyws/xui/issues/1552#issuecomment-5857387290)；两本任务树目录/登记、唯一local/remote分支已回收。该旧任务无在途PM/Worker；本轮新PM只见本节当前指派。
 
@@ -36,9 +38,9 @@ F01 Plan不是已执行回报，也不含认证凭据；已交PM08添加provider
 
 [#1514/#1517](https://github.com/wcyws/xui/pull/1517)已交最近B与本地到期F04可调用纯判定；此前[#1508/#1511](https://github.com/wcyws/xui/pull/1511)入站F03、[#1502/#1505](https://github.com/wcyws/xui/pull/1505)节点AF02、[#1494/#1497](https://github.com/wcyws/xui/pull/1497)完整七字段匹配策略/Bundle/Node单例接收均已交，不重复。前PM/Reviewer已自然完成、accepted及原生归档，Worker由PM独占收口；精确固定验收、文档取得及资源证据按需从[完整交接](../archive/2026-09-27_CLIENT_POLICY_HANDOFF.md)取用，不恢复旧Role。
 
-[#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；本轮接管时native list_artifacts可用但未附带该旧artifact，无法跨chat以旧artifact identity回收，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
+[#1498](https://github.com/wcyws/xui/issues/1498)资源待项独立OPEN：旧PM managed artifact已归档，但clean detached `bbb43709`目录/Git登记仍在；本轮hysteria-consumer也已由真实native工具归档attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206`，clean `8b90087e`目录/Git登记及所附local分支仍在，远端已删除；本轮接管时native list_artifacts可用但未附带该旧artifact，无法跨chat以旧artifact identity回收，未虚称物理回收，不shell强删/复用归档树，不阻塞产品。共享根/.local、c002及锁、PM17六refs/旧stack与旧#222/#223、role-probe和明确heads继续保全。
 
-本轮派遣前fresh核（2026-09-28 01:14 UTC）40个远端heads/35个openPR无孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota enforcement主线必需消费者，不可投；fresh核#287/#288/#289/#292，本片无新accepted Reference ID、相关稳定UI DTO、PM16brief或PM15formatter变化。文档及产品分支随各自生命周期管理，动态事实使用前重查。
+本轮收口fresh核（2026-09-28 05:39 UTC）41个远端heads/36个openPR（含本轮文档#1568）无未解释孤儿，四个无PR的zcode heads按既有保全保持；四Zcode公开标签Issue/PR队列空。Zcode none：本片是quota enforcement主线必需消费者，不可投；fresh核#287/#288/#289/#292，本片无新accepted Reference ID、相关稳定UI DTO、PM16brief或PM15formatter变化。文档及产品分支随各自生命周期管理，动态事实使用前重查。
 
 ## 当前产品推进
 
@@ -156,7 +158,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08/F09/F10消费者及完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08消费者已交；N06-F09/F10消费者及完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
