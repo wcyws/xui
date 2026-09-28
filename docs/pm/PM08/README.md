@@ -111,6 +111,7 @@
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
 - `N08-F06 ApplyBundle(path)`是规划中的 Apply 主入口，尚未实现；应串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
+- [#1679 冻结片](workers/n08-f06-failure-outcome-1679.md)在 `internal/node/deploy` 新增 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome`：一次消费现有成功运行记录链，候选检查已经成功、后续可能改变 Core 时才调用现有 `RestoreConfirmedConfig` 一次；保原阶段/原因与恢复部分事实，真实恢复无错才报告旧 revision `restored`。没有旧运行证据或恢复失败时 `unknown`，不凭旧行/PID补造 `unchanged/unavailable`。本片不写 N08-F07 失败记录或返回完整 Apply/Agent ready；最终三态和持久失败仍后继。
 - 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
@@ -129,6 +130,12 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 冻结实施 #1679：同次失败恢复选择与真实内部结果
+
+[#1679](https://github.com/wcyws/xui/issues/1679) / [tracking #41](https://github.com/wcyws/xui/issues/41) 的[冻结任务](workers/n08-f06-failure-outcome-1679.md)只纳入 N08-F06 一个内部入口及一份直接真实验证。实际成功链 `InstallMatchedBundleWithRunningRecord` 和恢复 `RestoreConfirmedConfig` 均已交；本片在同次错误后按真实候选检查结果决定是否恢复，并把旧运行行留作 `ReadCurrentBundle` 选源。`CurrentPolicy` 从同库当前完整 singleton 读取，其他 Core/DB/F01/F05 输入复用同次安装输入；无新 DB、策略回退、计数清零、重试或额外观察机制。完整 Apply 的 `unchanged/unavailable` 实际观察、N08-F07 失败 writer、Agent/IPC 与周期仍留后继，不以内部结果冒称业务 ready。
+
+正式 `PM08-1679` 首 turn `01a0e994-2881-7801-ac4a-a111592cb884` 实核 Sol/max、danger-full-access/never、capi 自有环境和 assigned 唯一分支；从 #1681 基线 `f9438727` clean 起步。Supervisor Draft [#1683](https://github.com/wcyws/xui/pull/1683) 的纯文档 `b4a2b182` 已 fetch/实读并原样 cherry-pick 为 `7447910b`，`STATUS`/接续 blob 为 `e8eca9a7`/`bc47925d`，收到的版本指令已 handled；冻结 Worker 须包含此版。此时 Worker 尚未启动、产品未交付。派遣点 fresh 八个公开 Zcode Issue/PR 标签队列均空，Reserve #287/#288/#289/#292 OPEN；本片无新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发，且 Apply 主线禁投，`Zcode: none（未触发且不可投）`。
 
 ### 固定验收 #1672：旧已确认配置恢复与当前限制
 
