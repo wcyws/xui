@@ -124,7 +124,9 @@
 
 ## 当前状态
 
-[#1612](https://github.com/wcyws/xui/issues/1612) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由新正式 `PM08-1612` 在唯一分支 `codex/pm08-n07-f04-runtime-users-1612` 执行。assigned `/home/capi/.codex/worktrees/node-traffic/xui` 从已含 #1613 的 `2e79a683` 起，实读并 fast-forward 集成 #1615 尚未合并的精确两文档 `8cae133e`（STATUS blob `671f1bd5`、接续 blob `e47766ac`）；#1613 archive 索引/原文仍为 `51aae88a`/`f86ed36e`。当前正在冻结唯一 Worker，未把文档同步或 Role 启动计为产品交付。Worker/固定产品验收、PR、下游与资源终态在本任务说明和本节续记。
+[#1612](https://github.com/wcyws/xui/issues/1612) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由新正式 `PM08-1612` 在唯一分支 `codex/pm08-n07-f04-runtime-users-1612` 执行。assigned `/home/capi/.codex/worktrees/node-traffic/xui` 从已含 #1613 的 `2e79a683` 起，实读并 fast-forward 集成 #1615 尚未合并的精确两文档 `8cae133e`（STATUS blob `671f1bd5`、接续 blob `e47766ac`）；#1613 archive 索引/原文仍为 `51aae88a`/`f86ed36e`。冻结任务与本 README 已在唯一分支发布 `c1ea84f24f082e3baa2813023b3c80fac7bf0afd`，任务 blob `0426e553`，[#1612 冻结回执](https://github.com/wcyws/xui/issues/1612#issuecomment-5871239619)可追溯。
+
+唯一正式 `WORKER-PM08-1612` 从冻结 `c1ea84f2` 在干净 detached `/work/xui/.worktrees/pm08-n07-f04-runtime-users-worker-1612` 创建；原生 thread `01a0e847-f28a-7c62-9d83-3c407b1eb1fb`、非空 turn `01a0e847-f363-77f2-9b09-67bd21e47950`，App Server/turn_context 实核 `gpt-6-sol/high`、danger-full-access/never、指定 cwd/HEAD 与独立非归档列表可见。Worker 首次身份/文档回执及产品实现尚待其自然报告；Role 启动和文档同步均不计产品交付。固定产品验收、PR、下游与资源终态在本任务说明和本节续记。
 
 [#1607](https://github.com/wcyws/xui/issues/1607) / [tracking #41](https://github.com/wcyws/xui/issues/41) 由正式 `PM08-1607` 在用户显式移交的活动树、唯一分支 `codex/pm08-n07-f04-effective-config-1607` 交付纯准备；唯一产品 [PR #1608](https://github.com/wcyws/xui/pull/1608) 承载固定 Worker 产品提交 `f3022a16c7b4a57b5ba6528ce181cf5bbfe67aaf` 和本 README/任务记录。PM 已独立验收固定产品，合并与最终资源终态记录于 tracking #41。完整 Apply 与 F05 生产消费调整不计本片完成。#1606 全局文档已在 `6d2f3c45` 实际快进取得。
 
