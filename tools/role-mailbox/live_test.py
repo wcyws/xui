@@ -35,14 +35,21 @@ def main():
     operator_env.pop("CODEX_THREAD_ID", None)
     cli = [sys.executable, str(Path(__file__).with_name("mailbox.py")), "--db", str(db)]
 
-    def command(*params):
+    def command(*params, allow_unverified=False):
         result = subprocess.run(cli + list(params), env=operator_env, text=True, capture_output=True)
-        if result.returncode:
+        try:
+            value = json.loads(result.stdout)
+        except json.JSONDecodeError:
             raise RuntimeError(result.stdout + result.stderr)
-        value = json.loads(result.stdout)
-        log["steps"].append({"command": list(params), "result": value})
+        unverified = (allow_unverified and params and params[0] == "create" and result.returncode == 2
+                      and value.get("stage") == "turn_started_unverified"
+                      and value.get("thread_id") and value.get("turn_id"))
+        if result.returncode and not unverified:
+            raise RuntimeError(result.stdout + result.stderr)
+        log["steps"].append({"command": list(params), "result": value, "exit_code": result.returncode})
         save()
-        print(json.dumps({"command": params[0], "ok": True}, ensure_ascii=False), flush=True)
+        print(json.dumps({"command": params[0], "ok": not result.returncode,
+                          "unverified": bool(unverified)}, ensure_ascii=False), flush=True)
         return value
 
     def wait_turn(thread_id):
@@ -57,39 +64,61 @@ def main():
         raise TimeoutError("TEST turn still pending; do not recreate")
 
     command("init")
-    for name in ("supervisor", "pm", "successor"):
+    specs = (
+        ("supervisor", "TEST-S", "Supervisor", None, "测试全局管理"),
+        ("pm", "TEST-P", "PM", "TEST-S", "完成 A，B 暂不开始"),
+        # The successor is a separate TEST Supervisor thread used only for takeover.
+        ("successor", "TEST-S2", "Supervisor", None, "测试接班管理"),
+    )
+    for name, role, kind, parent, goal in specs:
         cwd = root / name
         cwd.mkdir()
         log["creating"] = name
         save()
-        with RPC() as rpc:
-            created = rpc.call("thread/start", {
-                "cwd": str(cwd), "model": args.model, "config": {"model_reasoning_effort": args.effort},
-                "approvalPolicy": "never", "sandbox": "danger-full-access",
-            })
-            tid = created["thread"]["id"]
-            log["threads"][name] = {"id": tid, "cwd": str(cwd), "model": created["model"],
-                                     "effort": created.get("reasoningEffort")}
-            save()  # Save thread ID before any further request.
-            metadata = rpc.call("thread/read", {"threadId": tid, "includeTurns": False})["thread"]
-            assert metadata["id"] == tid  # Registration is possible before the first nonempty turn.
-            log["threads"][name]["metadata_before_first_turn"] = True
-            rpc.call("thread/name/set", {"threadId": tid, "name": "TEST role-mailbox " + name})
-            started = rpc.call("turn/start", {"threadId": tid, "model": args.model, "effort": args.effort,
-                "input": [{"type": "text", "text": "这是独立 role-mailbox 测试 fixture，不是 XUI 工作。不要派角色、读写项目或调用工具，只回复 TEST READY 并结束。"}]})
-            log["threads"][name]["initial_turn"] = started["turn"]["id"]
-            save()
+        request = {
+            "role": role, "kind": kind, "goal": goal, "contract": str(contract),
+            "create": {"cwd": str(cwd), "model": args.model,
+                        "config": {"model_reasoning_effort": args.effort},
+                        "approvalPolicy": "never", "sandbox": "danger-full-access"},
+            "start": {"model": args.model, "effort": args.effort, "approvalPolicy": "never",
+                       "sandboxPolicy": {"type": "dangerFullAccess"},
+                       "input": [{"type": "text", "text":
+                                  "这是独立 role-mailbox 测试 fixture，不是 XUI 工作。不要派角色、读写项目或调用工具，只回复 TEST READY 并结束。"}]},
+        }
+        if parent:
+            request["parent"] = parent
+        request_path = root / f"{name}-create.json"
+        result_path = root / f"{name}-created.json"
+        request_path.write_text(json.dumps(request, ensure_ascii=False, indent=2))
+        created = command("create", "--file", str(request_path), "--result", str(result_path),
+                          allow_unverified=True)
+        assert created["role"] == role and created["thread_id"] and created["turn_id"]
+        assert created["stage"] in ("turn_started", "turn_started_unverified")
+        actual = created["actual"]
+        assert (actual["cwd"], actual["model"], actual["effort"], actual["approvalPolicy"],
+                actual["sandbox"]["type"]) == (str(cwd), args.model, args.effort,
+                                                  "never", "dangerFullAccess")
+        tid = created["thread_id"]
+        log["threads"][name] = {"id": tid, "cwd": str(cwd), "model": actual["model"],
+                                 "effort": actual["effort"], "initial_turn": created["turn_id"],
+                                 "role": role, "creation_result": str(result_path),
+                                 "rollout_exists_at_create": created.get("rollout_exists")}
+        save()
     log.pop("creating")
     for name, thread in log["threads"].items():
         log["threads"][name]["initial_result"] = wait_turn(thread["id"])
+        created = json.loads(Path(thread["creation_result"]).read_text())
+        assert Path(created["rollout_path"]).is_file(), created
+        # A fresh connection must be able to restore the original persisted thread.
+        with RPC() as rpc:
+            rpc.call("thread/resume", {"threadId": thread["id"], "excludeTurns": True})
+            assert rpc.call("thread/read", {"threadId": thread["id"], "includeTurns": False})["thread"]["id"] == thread["id"]
+            rpc.call("thread/name/set", {"threadId": thread["id"], "name": "TEST role-mailbox " + name})
+        thread["resume_after_first_turn"] = True
         save()
     manager = log["threads"]["supervisor"]["id"]
     pm = log["threads"]["pm"]["id"]
     successor = log["threads"]["successor"]["id"]
-    command("register", "--role", "TEST-S", "--kind", "Supervisor", "--thread", manager,
-            "--goal", "测试全局管理", "--contract", str(contract))
-    command("register", "--role", "TEST-P", "--kind", "PM", "--parent", "TEST-S", "--thread", pm,
-            "--goal", "完成 A，B 暂不开始", "--contract", str(contract))
     first = root / "first.txt"
     first.write_text("独立通信测试，只允许本测试目录。先调用本消息给出的 ack handled 命令；再用 report status 记录 A 正在准备、B 尚未开始。"
                      "接着执行 sleep 20 保持本轮运行，供管理者发临时指令。之后报告 blocked：A 缺少测试值，B 未启动；结束本轮等待裁决，不报 delivered。不要派下级或读写 XUI。")
@@ -121,6 +150,14 @@ def main():
     assert any(m["id"] == blocked["id"] for m in before)
     outbox = command("outbox", "--role", "TEST-S")
     assert all(m["receipt"] == "handled" for m in outbox)
+    # The successor was registered only so its thread could be created through the public CLI.
+    # Release that isolated fixture registration before moving TEST-S onto its unique thread ID.
+    with sqlite3.connect(db) as conn:
+        conn.execute("PRAGMA foreign_keys=ON")
+        released = conn.execute("DELETE FROM roles WHERE id='TEST-S2' AND thread_id=?", (successor,))
+        assert released.rowcount == 1
+    log["successor_fixture_released"] = True
+    save()
     command("takeover", "--role", "TEST-S", "--thread", successor)
     after = command("inbox", "--role", "TEST-S")
     assert before == after

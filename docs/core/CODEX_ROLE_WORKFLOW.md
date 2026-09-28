@@ -32,9 +32,9 @@ RM=/work/xui/tools/role-mailbox/role-mailbox
 
 工具用 `codex app-server daemon version` 取得当前用户已有 daemon 的 socket，按[官方协议](https://developers.openai.com/codex/app-server)
 在 Unix socket 上执行 WebSocket/JSON-RPC initialize。不会启动/重启 daemon、更换用户或 HOME/CODEX_HOME/认证。
-当前验证版本 0.156.1；升级不支持接口时直接报告错误，不退回全量聊天。批准或额外交互请求仍由原客户端处理，工具不猜测批准。
+当前诊断版本 0.158.0；升级不支持接口时直接报告错误，不退回全量聊天。批准或额外交互请求仍由原客户端处理，工具不猜测批准。
 
-`rpc METHOD --file params.json` 保留创建、命名、定位和归档等原有机械接口；只在本 Role 权限内使用。
+`rpc METHOD --file params.json` 保留命名、定位和归档等机械接口；正式新 Role 只用下文 `create` 创建并启动。
 JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。日常通信使用下文语义命令，不反复拼 RPC。
 
 ## 准备与分配工作树
@@ -49,30 +49,54 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
 
 ## 创建与启动
 
-创建者准备 `create.json`，其中 `cwd` 为已分配路径，`model`、`config.model_reasoning_effort` 按 DELIVERY，
-`approvalPolicy` 为 `never`、`sandbox` 为 `danger-full-access`：
+创建前准备完整非空启动提示、分配好的 `cwd`、Role/直接上级/目标/合同与 DELIVERY 指定的 model/effort，写入一个 `request.json`：
 
-```sh
-"$RM" rpc thread/start --file create.json > created.json
+```json
+{
+  "role": "PM04-1411",
+  "kind": "PM",
+  "parent": "SUPERVISOR",
+  "goal": "冻结领域目标",
+  "contract": "/path/to/task.md",
+  "create": {
+    "cwd": "/path/to/assigned/worktree",
+    "model": "DELIVERY_MODEL",
+    "config": {"model_reasoning_effort": "DELIVERY_EFFORT"},
+    "approvalPolicy": "never",
+    "sandbox": "danger-full-access"
+  },
+  "start": {
+    "model": "DELIVERY_MODEL",
+    "effort": "DELIVERY_EFFORT",
+    "approvalPolicy": "never",
+    "sandboxPolicy": {"type": "dangerFullAccess"},
+    "input": [{"type": "text", "text": "非空启动提示；包含本人/直接上级和首次核验后的状态报告要求"}]
+  }
+}
 ```
 
-立即保存响应的 `thread.id`；之后可用 `thread/name/set` 命名。核返回 model、reasoningEffort、cwd、权限，
-再把本人及直接上级的已知 threadId 登记（`register` 只读元数据，不启动会话）：
+Worker 将 `kind` 设为 `Worker`、`parent` 设为自己的 PM 标识；Reviewer 的直接上级为 Supervisor。
+若创建的是新 Supervisor Role，省略 `parent`。创建者在自己的 Role 身份下执行：
 
 ```sh
-"$RM" register --role SUPERVISOR --kind Supervisor --thread SUPERVISOR_THREAD_ID --goal '本轮协调目标' --contract /path/to/coordination.md
-"$RM" register --role PM04-1411 --kind PM --parent SUPERVISOR --thread PM_THREAD_ID --goal '冻结领域目标' --contract /path/to/task.md
-# Reviewer 用 --kind Reviewer；Worker 由自己的 PM 登记 --kind Worker --parent PM_ROLE_ID。
+"$RM" create --file request.json --result /path/to/new-created-result.json
 ```
 
-本人已登记时不重登。登记完成后对原 threadId 执行 `rpc turn/start --file start.json`，
-`start.json` 明确 `model`、`effort`、`approvalPolicy=never`、`sandboxPolicy={"type":"dangerFullAccess"}`，
-`input=[{"type":"text","text":"非空启动提示"}]`。提示使用 DELIVERY 的最小上下文清单，要求首次核验后 `report --kind status`，
-阻塞/待裁决/交付按下节上报；启动回执与任务证据仍写本人允许的任务材料。
+工具在**同一 App Server 连接**中执行 `thread/start`、立即把返回的 threadId 写入独占结果文件并同步落盘、登记 Role、
+对该原 ID 执行首个非空 `turn/start`。成功结果含真实 `thread_id`、`turn_id` 和 `rollout_exists=true`；
+之后可用 `rpc thread/name/set` 给原 ID 命名。提示按 DELIVERY 的最小上下文清单，要求首次核验后 `report --kind status`；
+启动回执与任务证据仍写本人允许的任务材料。已登记的 Role 不再 create；管理会话换代只按下文 `takeover`。
+已有用户会话首次绑定 Supervisor 消息箱时，用 `register --role SUPERVISOR --kind Supervisor --thread <已有真实threadId> --goal <目标> --contract <合同>`；
+这是登记已有会话，不创建新会话。
 
-保存真实 threadId/turnId、基线和实际配置，用 `status --live`、`rpc thread/list` 的 cwd/分页过滤及可用桌面列表核独立可见。
-排队 clientThreadId、桌面 projectId/hostId 不能替代 App Server threadId；空 thread/start 不能证明已执行。
-请求结果不明时只查原请求、cwd、时间及完整分页，不再创建。已有 ID 就沿原 ID 处理，不以查询失败重派。
+核结果文件中的 threadId/turnId、基线和实际配置，用 `status --live`、`rpc thread/list` 的 cwd/分页过滤及可用桌面列表核独立可见。
+`thread/start` 先公布预定 rollout 路径，首次 turn 前该文件尚不存在；独立执行 `rpc thread/start`、再等人工登记/命名、最后 `rpc turn/start`
+会留下可被侧栏打开却无法恢复的空会话窗口，因此正式 Role 不采用该分步创建用法。工具把创建、登记、首 turn 连续执行，缩短这个窗口；
+App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 turn 落盘之间的极短窗口仍需上游修复。
+排队 clientThreadId、桌面 projectId/hostId 不能替代 App Server threadId。
+退出码2表示尚未确认完整成功：`stage` 可为 `pending`、`thread_created`、`registered` 或 `turn_started_unverified`，失败时还含 `error`/`outcome`。
+其中 `turn_started_unverified` 表示已有首turn ID但本次尚未确认文件，不等于首turn被拒绝。保留文件与原 ID，只查该请求、cwd、时间和完整分页；
+不改结果路径重派、不补造第二条会话。没有确认原首 turn 的情况下不把空 thread 当作已执行。
 
 ## 通信等待与续跑
 

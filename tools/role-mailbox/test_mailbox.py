@@ -8,9 +8,11 @@ import sys
 import tempfile
 import time
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from unittest.mock import patch
 
-from mailbox import SCHEMA, Store, wait
+from mailbox import SCHEMA, Store, main, wait
 
 
 class Server:
@@ -42,6 +44,44 @@ class Server:
             return {"turnId": "steered"} if method == "turn/steer" else {"turn": {"id": "new"}}
         if method == "thread/items/list":
             return {"data": [{"turnId": "steered", "item": {"type": "userMessage", "content": [{"type": "text", "text": self.prompt}]}}], "nextCursor": None}
+        raise AssertionError("Unexpected method " + method)
+
+
+class CreationServer:
+    def __init__(self, db, rollout):
+        self.db = db
+        self.rollout = rollout
+        self.calls = []
+        self.connections = 0
+        self.lose_turn_reply = False
+        self.empty_turn_id = False
+        self.materialize_rollout = True
+
+    def __enter__(self):
+        self.connections += 1
+        return self
+
+    def __exit__(self, *_):
+        pass
+
+    def call(self, method, params):
+        self.calls.append(method)
+        if method == "thread/start":
+            return {"thread": {"id": "new-thread", "path": str(self.rollout)},
+                    "cwd": params["cwd"], "model": params["model"],
+                    "reasoningEffort": params["config"]["model_reasoning_effort"],
+                    "approvalPolicy": params["approvalPolicy"],
+                    "sandbox": {"type": "dangerFullAccess"}}
+        if method == "thread/read":
+            return {"thread": {"id": params["threadId"], "cwd": "/tmp/test-role"}}
+        if method == "turn/start":
+            with sqlite3.connect(self.db) as db:
+                assert db.execute("SELECT thread_id FROM roles WHERE id='W'").fetchone() == ("new-thread",)
+            if self.lose_turn_reply:
+                raise TimeoutError("turn reply lost")
+            if self.materialize_rollout:
+                self.rollout.write_text("{}\n")
+            return {"turn": {"id": "" if self.empty_turn_id else "first-turn"}}
         raise AssertionError("Unexpected method " + method)
 
 
@@ -196,6 +236,100 @@ class MailboxTests(unittest.TestCase):
         run(linked, "report", "--role", "S", "--kind", "status", "--phase", "working", "--summary", "shared")
         self.assertEqual(run(root, "status", "--role", "S", "--viewer", "S")["role"]["summary"], "shared")
         self.assertFalse((linked / ".local/role-mailbox/state.sqlite3").exists())
+
+    def create_request(self):
+        return {"role": "W", "kind": "Worker", "parent": "P", "goal": "test task",
+                "contract": "contract.md",
+                "create": {"cwd": "/tmp/test-role", "model": "selected-model",
+                           "config": {"model_reasoning_effort": "high"},
+                           "approvalPolicy": "never", "sandbox": "danger-full-access"},
+                "start": {"model": "selected-model", "effort": "high",
+                          "approvalPolicy": "never", "sandboxPolicy": {"type": "dangerFullAccess"},
+                          "input": [{"type": "text", "text": "Start the assigned task"}]}}
+
+    def invoke_create(self, request, server, result_path):
+        request_path = Path(self.temp.name) / "create-request.json"
+        request_path.write_text(json.dumps(request))
+        argv = ["mailbox.py", "--db", str(self.path), "create", "--file", str(request_path),
+                "--result", str(result_path)]
+        output = StringIO()
+        with patch.object(sys, "argv", argv), patch("mailbox.RPC", return_value=server), redirect_stdout(output):
+            exit_code = main()
+        return exit_code, json.loads(output.getvalue())
+
+    def test_create_cli_registers_before_first_turn_on_one_connection(self):
+        result_path = Path(self.temp.name) / "created.json"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        code, result = self.invoke_create(self.create_request(), server, result_path)
+        self.assertEqual(code, 0)
+        self.assertEqual(server.connections, 1)
+        self.assertEqual(server.calls, ["thread/start", "thread/read", "turn/start"])
+        self.assertEqual((result["thread_id"], result["turn_id"], result["stage"], result["rollout_exists"]),
+                         ("new-thread", "first-turn", "turn_started", True))
+        self.assertEqual(json.loads(result_path.read_text()), result)
+        self.assertEqual(self.store.role("W")["parent"], "P")
+        with self.assertRaises(ValueError):
+            self.invoke_create(self.create_request(), server, Path(self.temp.name) / "duplicate.json")
+        self.assertEqual(server.calls, ["thread/start", "thread/read", "turn/start"])
+
+    def test_create_cli_rejects_incomplete_request_before_thread_start(self):
+        request = self.create_request()
+        request["start"]["input"] = [{"type": "text", "text": " "}]
+        result_path = Path(self.temp.name) / "created.json"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        with self.assertRaisesRegex(ValueError, "non-empty text prompt"):
+            self.invoke_create(request, server, result_path)
+        self.assertEqual(server.calls, [])
+        self.assertFalse(result_path.exists())
+        request = self.create_request()
+        request["parent"] = "S"  # Supervisor cannot create a Worker directly.
+        with self.assertRaisesRegex(ValueError, "Supervisor -> PM/Reviewer or PM -> Worker"):
+            self.invoke_create(request, server, result_path)
+        self.assertEqual(server.calls, [])
+
+    def test_create_cli_keeps_original_id_when_first_turn_reply_is_unknown(self):
+        result_path = Path(self.temp.name) / "created.json"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        server.lose_turn_reply = True
+        code, result = self.invoke_create(self.create_request(), server, result_path)
+        self.assertEqual(code, 2)
+        self.assertEqual((result["thread_id"], result["turn_id"], result["stage"], result["outcome"]),
+                         ("new-thread", None, "registered", "unknown"))
+        self.assertEqual(json.loads(result_path.read_text()), result)
+        self.assertEqual(self.store.role("W")["thread_id"], "new-thread")
+        self.assertEqual(server.calls, ["thread/start", "thread/read", "turn/start"])
+        with self.assertRaisesRegex(ValueError, "Role already registered"):
+            self.invoke_create(self.create_request(), server, result_path)
+        self.assertEqual(server.calls, ["thread/start", "thread/read", "turn/start"])
+
+    def test_create_cli_rejects_ephemeral_before_thread_start(self):
+        request = self.create_request()
+        request["create"]["ephemeral"] = True
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        with self.assertRaisesRegex(ValueError, "persistent thread"):
+            self.invoke_create(request, server, Path(self.temp.name) / "created.json")
+        self.assertEqual(server.calls, [])
+
+    def test_create_cli_does_not_accept_empty_turn_id(self):
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        server.empty_turn_id = True
+        code, result = self.invoke_create(self.create_request(), server, Path(self.temp.name) / "created.json")
+        self.assertEqual(code, 2)
+        self.assertEqual((result["stage"], result["thread_id"], result["turn_id"]),
+                         ("registered", "new-thread", ""))
+        self.assertIn("empty ID", result["error"])
+
+    def test_create_cli_keeps_id_when_turn_rollout_is_not_yet_materialized(self):
+        result_path = Path(self.temp.name) / "created.json"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        server.materialize_rollout = False
+        code, result = self.invoke_create(self.create_request(), server, result_path)
+        self.assertEqual(code, 2)
+        self.assertEqual((result["stage"], result["thread_id"], result["turn_id"], result["rollout_exists"]),
+                         ("turn_started_unverified", "new-thread", "first-turn", False))
+        self.assertEqual(json.loads(result_path.read_text()), result)
+        self.assertEqual(self.store.role("W")["thread_id"], "new-thread")
+        self.assertEqual(server.calls, ["thread/start", "thread/read", "turn/start"])
 
 
 if __name__ == "__main__":
