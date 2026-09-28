@@ -25,3 +25,17 @@ Reference实际核Xray-core5ca6f4b7 main/run.go73–108，test在server.Start前
 原/home/capi/.codex/worktrees/node-traffic/xui clean detached b3475aaa且无活动Role依赖，按明确授权继续分配给新PM，不改名/重建/删除native artifact。根使用本人唯一文档分支，收口回detached origin/main；旧managed树占main名保持。共享.local/c002锁、PM17六refs/旧stack/bundle/role-probe、四zcode heads和#1498均保持。
 
 派遣前fresh四公开Zcode标签Issue/PR均空，Reserve287/288/289/292仍OPEN，本片无新manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。观察40remote heads/35openPR，四无PRheads均指定保全；数量只是本时点观察。正式启动、版本取得与交付事实随后按真实结果增量记录。
+
+## 正式启动
+
+启动文档[#1688](https://github.com/wcyws/xui/pull/1688)已合并07de4f575d8705192adbfff3ae9e8a9e567e46df，doc6d7d24bde3c91faba6f3f1fd1b6fffde86c96850；四文件255本地文件引用、实际启动原文逐字和diff核验通过。原node-traffic核clean/无活动Role依赖后同步此基线并建唯一产品分支codex/pm08-n08-f06-failure-observation-1686。
+
+新PM08-1686 thread01a0e9b4-5783-7971-b400-5f5434216549 / 首turn01a0e9b4-585d-7ce0-ba50-fe19f71367c9已实际启动，App Server/turn_context双核Sol/max、danger-full-access/never、assigned原树及真实rollout，modelProviders=[]列表可见。[实际启动](https://github.com/wcyws/xui/issues/1686#issuecomment-5877904868)与.local/supervisor-failure-observation-20260929/pm-start-verified.json只证明启动时点，取版与产品完成另按实际回执。
+
+## 最小冻结与取版
+
+PM fresh后实际将全局源9dadc94c集成为d66ccbb6，handled375后Supervisor现场核四global blob一致：STATUS9e4212f5、接续b73db0a7、archive/README01ba9d87、原文b12046b7；[取版证据](https://github.com/wcyws/xui/issues/1689#issuecomment-5877939787)。
+
+唯一产品[Draft #1691](https://github.com/wcyws/xui/pull/1691)冻结436ebc1868acaccb6e7cf3300f91f830fff468b7，任务a0a7f9d3、README9ce6b69d，Supervisor实读完整任务。PM选择最薄真实恢复结果记录：同一现有FailureOutcome入口真实Restore/Install/F05无错后，仅一次Running.Upsert保存requested=本次、running=旧ID、restored/failed及旧Core元数据，成功才给新增FailureRecorded。原应用错误保留；写错保原错误、restored-record cause及已发生恢复事实，FailureRecorded=nil。检查前/恢复错仍unknown且零失败写入，不丢旧来源。无新观察机制、独立无caller helper、新DB或跨调用事务。
+
+Worker只改两个既有FailureOutcome Go文件与本任务，PM独占README。最小证明以生产revision/Bundle/Node DB/当前策略/准确计数及官方Xray，在真实来源保留错误后恢复并重开读取失败记录，再用真实SQLite写错区分运行恢复与持久失败。不重开前片全部矩阵，完整三态/其他失败记录/公开结果和Agent仍后继；本冻结符合已读PRODUCT/ARCHITECTURE和Role边界，无新跨PM冲突。
