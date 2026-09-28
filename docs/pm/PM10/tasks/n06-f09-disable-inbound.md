@@ -1,0 +1,58 @@
+# N06-F09 DisableInbound — #1572
+
+## 冻结目标与依赖
+
+唯一 Function 为 N06-F09，PM 为 `PM10-1572`，直接上级 `SUPERVISOR`；[Function #1572](https://github.com/wcyws/xui/issues/1572)、[tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f09-inbound-1572`，原冻结起点 `0202b141a5829ef0a2ca0ac2cf1cfe2bad03a370`；已实际取得并快进集成协调文档 [#1574](https://github.com/wcyws/xui/pull/1574) merge `56c1612d3612f5d48f305e7b0b4ad3c78d2881de`。本文件是 Worker route；Worker 尚未创建。
+
+本片让 quota 对 caller 指定的一个受管理业务入站执行真实运行时禁用，保留其他业务入站及 Core API/Agent/SSH 管理能力。只处理 P0 `vless`/`hysteria` 入站；不删除完整配置中的入站、不停止 Core、不写 policy/账本/执行报告。后继 N06-F05 在 Core 每次重建后重新施加完整当前计划（包括其他协议），全部真实动作成功才业务 ready。本片成功只表示本次运行中 handler 被移除，不表示旧连接已断、重启后仍被禁用或完整 Apply 已成功。
+
+**当前真实缺口：**官方 Xray `HandlerService.RemoveInbound(tag)` 已存在，但 XUI `internal/node/xray/handler/command/command.proto` 仅生成 `AlterInbound`，现有 PM08 N04-F07/F08 仅增减 VLESS 用户，N04-F09 `ReplaceHysteriaUsers` 合同仅处理完整 Hysteria 用户集合并重建 Core。没有可供本片调用的生产入站移除 provider。[PM08 前置 #1575](https://github.com/wcyws/xui/issues/1575) 独立负责此薄 provider：拟复用由 caller 显式绑定当前 Core API loopback endpoint 的 `UserProvider.RemoveInbound(ctx context.Context, actualTag string) error`，对官方 HandlerService 发一次 RemoveInbound RPC，保留真实 dial/RPC/context cause；未知 tag 不转成功。PM08 实际 Reference 后冻结具体 API；此前本片只冻结窄消费 seam。不新造 catalog Function ID/点数，不在 PM10 越权造 provider、改 generated proto 或冒称已有直接边。依赖交付后本任务继续，不改 Issue/分支。
+
+## 消费者输入输出与直接调用
+
+```go
+type InboundRemover interface {
+    RemoveInbound(context.Context, string) error
+}
+
+type InboundDisableRequest struct {
+    Plan           EnforcementPlan
+    InboundID      string
+    CompleteConfig []byte
+}
+
+func DisableInbound(ctx context.Context, provider InboundRemover, request InboundDisableRequest) error
+```
+
+Caller N06-F05 拥有同次完整 `EnforcementPlan`、真实完整 Xray JSON、其对应的当前运行 Core API endpoint 与独占应用窗口；它按判定明确选稳定 `InboundID`，构造已绑定该 endpoint 的 PM08 provider。本函数在 Plan 中按稳定 ID 找唯一 `InboundPlan`，取得实际 `XrayTag`/`Protocol`，并在同次完整 JSON 的 `inbounds` 中核 tag 唯一且协议一致；只接受 `vless` 或 `hysteria`，不能作用 API 入站。F01 Plan 与七字段 maps 是最终 tag/成员身份映射，不提供用户认证材料；整入站移除不需要也不推导 UUID、Flow 或 Hysteria auth。目标不明、映射冲突或配置不符时返回错误且不调用 provider；匹配后只调用一次 `provider.RemoveInbound(ctx, actualTag)`。真实 provider/Core 错误带稳定 ID/tag 上下文并以 `%w` 保留 cause；不吞未知 handler，不重试、回滚、restart 或 fallback。返回 nil 只代表该 RPC 对本次运行 Core 成功，仍由 F05 判断其余限制与业务 ready。
+
+这个签名是 PM10 消费者冻结 seam；待 PM08 真 provider 交付后，把 N06-F09 的实际 Go callee 及直接关系同步至本片获准的 catalog 语义字段。#1575 不增加 Function ID，因此不能捏造 N04-F09 或新编号的 active Function edge。PM10 不实施 N06-F05/F10、完整 Apply/Push/Agent、F12 资格同步、PM08 provider 或新 schema/第二配置来源；不删除业务代码或四字段 collection 链。无获准未完成债。
+
+## Worker 精确 allowlist 与启动条件
+
+唯一正式 Worker 将由 PM10 在项目 `.worktrees/` 分配干净 detached 树，模型 `gpt-6-sol/high`、完全访问/never，消息箱 `WORKER-PM10-1572`，直接上级 `PM10-1572`；当前无 Worker thread/cwd，待 PM08 生产 provider 落地后补本段实际冻结 commit/路径/ID 并启动。Worker 仅可新增或修改：
+
+1. `internal/node/quota/disable_inbound.go`
+2. `internal/node/quota/disable_inbound_test.go`
+3. `internal/node/quota/disable_inbound_integration_test.go`
+4. 本文件（仅实施、测试和版本取得证据）
+
+PM 独占 `docs/pm/PM10/README.md`、本片授权的 N06-F09 catalog 行/合同/直接调用双方和 edge、#1572/#715/下游、唯一 PR 与验收合并。Worker 不改 PM08/xray、其他 F06/F07/F08/F05/F10 文件、generated proto、go.mod、全局文档或范围外文件；确有缺口向 PM 报精确位置。Worker 不读/管理 Zcode，冲突经 Worker→PM10→Supervisor 原链。
+
+## 最小真实证明
+
+生产 quota 消费者 → PM08 真 provider → 固定官方 Xray 临时 Core：从真实完整 Xray 配置/Plan 指定一个业务入站，调用前目标与控制业务入站均可认证并往返；调用后目标新连接/认证失败，另一业务入站仍可用，Core API 仍能响应。真实未知 tag/Core RPC 或 context 错误须保 cause，不能以测试替身、单纯语法检查或自行构造成功值代替。定向核同次配置的稳定 ID/tag/协议匹配和错误时 provider 零调用即可；不扩 provider 错误矩阵、安全专项或全仓回归。PM 在唯一 PR 固定 head 独立运行上述真实消费测试，并核完整修改链与未完成边界。
+
+## Reference 实读与取舍
+
+- 官方 `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`app/proxyman/command/{command.proto,command.go}` 的 `RemoveInboundRequest{Tag}`/`handlerServer.RemoveInbound` 直达 `inbound.Manager.RemoveHandler`；`app/proxyman/inbound/inbound.go` 按 tag 关闭并删除 handler，缺 tag 返回错误；`main/commands/all/api/inbounds_remove.go` 是 CLI 调用过程。采用一次按真实 tag 的 RPC 及其真实错误，不采用 CLI 的默认 endpoint、从文件猜目标或流程替身。
+- `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/xray/api.go` 的 `DelInbound` 用同一 `RemoveInbound` RPC；`internal/web/service/{inbound_disable.go,inbound_traffic_apply.go}` 把额度/到期失效转成本地移除。XUI 只采用运行时按 tag 移除机制，不复制其本地额度/数据库启用字段、缺 handler 当成功或失败后重启 fallback；XUI 的 A/B 产品语义与 F05 重施加仍以 PRODUCT 为准。
+- XUI 已读 `internal/node/xray/{add_vless_user.go,remove_vless_user.go,replace_hysteria_users.go,handler/command/command.proto}`、`internal/node/quota/{evaluate_all_policies.go,apply_hysteria_client_changes.go}`、`internal/xraymodel/compiler/inbounds.go`。`InboundPlan` 持稳定 ID/最终 tag/协议，实际 JSON 为 `vless`/`hysteria`；不借 N04-F09 的 Hysteria 专用合同删除整个入站。
+
+## 版本、通信与交付
+
+Worker 从 `docs/README.md` 唯一链读完整 `USER_REQUIREMENTS`/`DELIVERY`，按本 route 读取 PRODUCT 高级身份/中心应用/两层限制、ARCHITECTURE 总体框架/依赖方向与配置单一来源、N06-F09/F05/F01 和真实 PM08 provider 合同/调用边，再实际读上述 Reference 源码及已交实现；按动作读 `GITHUB`、`CODEX_ROLE_WORKFLOW` 的通信/创建/归档。唯一通信入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。首次核真实 thread/非空 turn/cwd/HEAD/模型/权限/文档版本并 report status；新文档实际 fetch/read/集成后回执 commit/blob。Worker 提交 allowlist 实现/必要证据，用 delivered 返回固定 commit、实际测试及剩余边界，然后自然 final；PM 独立验收、合并、Issue/下游及 Worker 收口。
+
+## 实施与验收证据
+
+待生产 PM08 provider 与唯一 Worker 交付；本段在实际发生时记录，不把冻结或文档发布算完成。
