@@ -137,7 +137,7 @@
 
 ## 当前任务：N06-F10 节点 A 耗尽禁用全部业务流量
 
-[#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`，冻结起点 `31d02b76`。先行 F09 终态文档 `729eae81` 已推送并由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与最小真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)；唯一 Worker 待从冻结提交启动。
+[#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`、[draft PR #1589](https://github.com/wcyws/xui/pull/1589)，冻结起点 `31d02b76`、合同提交 `a93219d0`。先行 F09 终态文档 `729eae81` 已推送并由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与最小真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)。唯一 Worker `WORKER-PM10-1587` 已在 `/work/xui/.worktrees/pm10-n06-f10-worker-1587` 的干净 detached `a93219d0` 创建，原生 thread `01a0e7ba-b3a0-7223-ae9b-fbc7eb2c456b`、首个非空 turn `01a0e7ba-b477-70f3-b747-8a58a642874d`，已核 `gpt-6-sol/high`、danger-full-access/never、独立列表可见；Worker 自身阅读/文档取版回执待核。
 
 F10 消费同次完整 `EnforcementPlan` 与真实 Xray JSON；只在节点决定为 `node_quota` 时，先核全体 P0 业务入站与 Plan 一一对应，再按 Plan 原序逐个调用已交 F09→PM08 RemoveInbound。返回本次已成功移除的原样稳定 `InboundID` 列表和 error；预核失败零调用，执行首错保真实 cause 和先前成功，不回滚/重试/缓存。所有业务入站当前运行 handler 移除后，API/Agent/SSH 管理保持；F05 仍负责 Core 重建后完整限制重施加和业务 ready，完整 Apply/Push/Agent/资格同步仍缺。本片不从 Plan 推导认证材料，不写配置、策略、账本或执行报告。
 
