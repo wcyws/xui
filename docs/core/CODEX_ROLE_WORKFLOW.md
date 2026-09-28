@@ -85,13 +85,14 @@ Worker 将 `kind` 设为 `Worker`、`parent` 设为自己的 PM 标识；Reviewe
 工具在**同一 App Server 连接**中执行 `thread/start`、立即把返回的 threadId 写入独占结果文件并同步落盘、登记 Role、
 对该原 ID 执行首个非空 `turn/start`。成功结果含真实 `thread_id`、`turn_id` 和 `rollout_exists=true`；
 之后可用 `rpc thread/name/set` 给原 ID 命名。提示按 DELIVERY 的最小上下文清单，要求首次核验后 `report --kind status`；
-启动回执与任务证据仍写本人允许的任务材料。已登记的 Role 不再 create；管理会话换代只按下文 `takeover`。
+启动回执与任务证据仍写本人允许的任务材料。已登记的 Role 不重复普通 create；管理会话换代按下文 `create --successor` / `takeover`。
 已有用户会话首次绑定 Supervisor 消息箱时，用 `register --role SUPERVISOR --kind Supervisor --thread <已有真实threadId> --goal <目标> --contract <合同>`；
 这是登记已有会话，不创建新会话。
 
 核结果文件中的 threadId/turnId、基线和实际配置，用 `status --live`、`rpc thread/list` 的 cwd/分页过滤及可用桌面列表核独立可见。
 `thread/start` 先公布预定 rollout 路径，首次 turn 前该文件尚不存在；独立执行 `rpc thread/start`、再等人工登记/命名、最后 `rpc turn/start`
-会留下可被侧栏打开却无法恢复的空会话窗口，因此正式 Role 不采用该分步创建用法。工具把创建、登记、首 turn 连续执行，缩短这个窗口；
+可能在首 turn 前打开侧栏时遇到缺失文件；若连接已断开且空会话被卸载，后续首 turn 也可能失败。跨连接不等于必然失败，
+但正式 Role 不采用这种允许人为停顿的分步创建用法。工具把创建、登记、首 turn 连续执行，缩短这个窗口；
 App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 turn 落盘之间的极短窗口仍需上游修复。
 排队 clientThreadId、桌面 projectId/hostId 不能替代 App Server threadId。
 退出码2表示尚未确认完整成功：`stage` 可为 `pending`、`thread_created`、`registered` 或 `turn_started_unverified`，失败时还含 `error`/`outcome`。
@@ -154,7 +155,20 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
 确需恢复归档可见性时由管理者显式 `rpc thread/unarchive`；不会因此启动新turn。
 
-管理客户端重连直接读取同一消息箱。确已安排新管理会话接手时，由继任执行：
+管理客户端重连直接读取同一消息箱。同一管理任务需要新继任会话时，创建者使用已有 Role 标识，
+准备只含 `role`、`create`、`start` 的 `successor.json`；后两项结构、非空提示、配置及结果核验沿用“创建与启动”。
+Role 类型、直接上级、目标和合同沿用已有登记，不另填一套。Supervisor 继任由前任创建；PM 继任由其 Supervisor 创建：
+
+```sh
+"$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
+```
+
+此模式仍在同一连接创建并启动首 turn，保存原 ID/结果文件，但**不登记第二个 Role，也不立即更换原绑定**。
+结果含 `successor=true` 和 `previous_thread_id`；失败/未确认时保留该结果及原 ID 定向核查，不能改文件名重派。
+首 turn 提示应要求先核交接材料和实际配置，满足既定移交条件后才 takeover，再 report；接手前的 `status --live` 仍指向旧管理者，
+核新会话须用结果文件的 `thread_id` 定向 `rpc thread/read` / `thread/turns/list`。
+已有用户创建的继任会话可直接接手，无需再次 create。继任会话必须尚未绑定其他 Role；不要先 register 一个新 Role、删除登记或改库绕过。
+确认接手时，由继任执行：
 
 ```sh
 "$RM" takeover --role SUPERVISOR --thread NEW_SUPERVISOR_THREAD_ID
@@ -162,12 +176,20 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 "$RM" outbox --role SUPERVISOR
 ```
 
-保持管理 Role 标识、待处理事项与下级原 threadId；不创建、复制、启动或归档任何会话。旧指令仍绑定原收件会话，不自动改投。
-若尚未登记，继任先 register，不能伪造前任消息状态。是否自动/手动交接及停止新派遣只按 Supervisor route 和本轮用户边界；
+`takeover` 保持管理 Role 标识、待处理事项与下级原 threadId；不创建、复制、启动或归档任何会话。旧指令仍绑定原收件会话，不自动改投。
+只有消息箱中根本不存在该 Role 的首次接入才用 register；已有 Role 换会话只用 takeover。是否自动/手动交接及停止新派遣只按 Supervisor route 和本轮用户边界；
 实际交接仍须持久化文档/GitHub、状态、保全与下一步，不依赖隐藏聊天。会话创建/归档沿上文处理。
 
 ## 工具维护与验证
 
-从仓库根运行 `.local/role-mailbox/venv/bin/python -m unittest discover -s tools/role-mailbox -p 'test_*.py'`。
-需实测时用同一解释器执行 `tools/role-mailbox/live_test.py --run <新的项目.local测试目录> --model MODEL --effort EFFORT`，
-只创建明确标记的 TEST 会话，使用独立测试消息箱；正常管理不运行此脚本。已核来源与实际验证由 archive 索引按“Role 工具”定位。
+在待验证的仓库 checkout 根运行，解释器取共享运行区：
+
+```sh
+/work/xui/.local/role-mailbox/venv/bin/python -m unittest discover -s tools/role-mailbox -p 'test_*.py'
+/work/xui/.local/role-mailbox/venv/bin/python tools/role-mailbox/live_test.py \
+  --run /work/xui/.local/role-mailbox/NEW_TEST_RUN --model MODEL --effort EFFORT
+```
+
+第二条只在需要实测时执行：替换 MODEL/EFFORT，并选尚不存在的测试目录；创建三个明确标记的 TEST 会话和独立消息箱。
+创建/继任/通信/验收全程使用公开命令；reconcile 的丢失响应注入只改测试箱。正常管理不运行此脚本。
+已核来源与实际验证由 archive 索引按“Role 工具”定位。

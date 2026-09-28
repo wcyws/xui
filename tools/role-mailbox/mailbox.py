@@ -118,11 +118,23 @@ class Store:
             if owner["kind"] != expected:
                 raise ValueError("Use Supervisor -> PM/Reviewer or PM -> Worker")
 
-    def create(self, request, result_path, rpc):
-        role, kind, parent = request["role"], request["kind"], request.get("parent")
-        goal, contract = request["goal"], request["contract"]
+    def create(self, request, result_path, rpc, successor=False):
+        role = request["role"]
+        if successor:
+            record = self.role(role)
+            kind, parent = record["kind"], record["parent"]
+            if kind not in ("Supervisor", "PM"):
+                raise ValueError("Only a manager can have a successor")
+            if kind == "Supervisor":
+                self.actor(role)
+            else:
+                self.child(parent, role)
+            goal, contract = record["goal"], record["contract_ref"]
+        else:
+            kind, parent = request["kind"], request.get("parent")
+            goal, contract = request["goal"], request["contract"]
+            self.check_registration(role, kind, parent)
         create, start = request["create"], request["start"]
-        self.check_registration(role, kind, parent)
         if kind not in ("Supervisor", "PM", "Reviewer", "Worker"):
             raise ValueError("Invalid role kind")
         if not all((goal, contract, create.get("cwd"), create.get("model"),
@@ -148,6 +160,8 @@ class Store:
         result_path = Path(result_path).resolve()
         fd = os.open(result_path, os.O_CREAT | os.O_EXCL | os.O_RDWR, 0o600)
         result = {"role": role, "stage": "pending", "thread_id": None, "turn_id": None}
+        if successor:
+            result.update(successor=True, previous_thread_id=record["thread_id"])
 
         def save():
             data = (encoded(result) + "\n").encode()
@@ -177,9 +191,10 @@ class Store:
                     create["cwd"], create["model"], create["config"]["model_reasoning_effort"],
                     create["approvalPolicy"], sandbox_types[create["sandbox"]]):
                 raise ValueError("Created thread configuration differs from request")
-            self.register(role, kind, parent, result["thread_id"], goal, contract, rpc)
-            result["stage"] = "registered"
-            save()
+            if not successor:
+                self.register(role, kind, parent, result["thread_id"], goal, contract, rpc)
+                result["stage"] = "registered"
+                save()
             turn_attempted = True
             started = rpc.call("turn/start", {**start, "threadId": result["thread_id"]})
             result["turn_id"] = started["turn"]["id"]
@@ -423,6 +438,8 @@ def main():
     p = sub.add_parser("create", help="Create, register and start a Role on one App Server connection")
     p.add_argument("--file", required=True, help="JSON request with role/kind/parent/goal/contract/create/start")
     p.add_argument("--result", type=Path, required=True, help="New durable result file; never reused")
+    p.add_argument("--successor", action="store_true",
+                   help="Create an unregistered successor for an existing manager; JSON needs role/create/start")
     p = sub.add_parser("send")
     p.add_argument("--from", dest="sender", required=True)
     p.add_argument("--to", required=True)
@@ -480,7 +497,7 @@ def main():
                 with RPC() as rpc:
                     if args.cmd == "create":
                         request = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
-                        result = store.create(request, args.result, rpc)
+                        result = store.create(request, args.result, rpc, args.successor)
                     elif args.cmd == "register":
                         result = store.register(args.role, args.kind, args.parent, args.thread, args.goal, args.contract, rpc)
                     elif args.cmd == "send":

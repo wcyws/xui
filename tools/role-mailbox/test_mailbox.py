@@ -56,6 +56,8 @@ class CreationServer:
         self.lose_turn_reply = False
         self.empty_turn_id = False
         self.materialize_rollout = True
+        self.expected_role = "W"
+        self.expected_binding = "new-thread"
 
     def __enter__(self):
         self.connections += 1
@@ -76,7 +78,7 @@ class CreationServer:
             return {"thread": {"id": params["threadId"], "cwd": "/tmp/test-role"}}
         if method == "turn/start":
             with sqlite3.connect(self.db) as db:
-                assert db.execute("SELECT thread_id FROM roles WHERE id='W'").fetchone() == ("new-thread",)
+                assert db.execute("SELECT thread_id FROM roles WHERE id=?", (self.expected_role,)).fetchone() == (self.expected_binding,)
             if self.lose_turn_reply:
                 raise TimeoutError("turn reply lost")
             if self.materialize_rollout:
@@ -247,15 +249,75 @@ class MailboxTests(unittest.TestCase):
                           "approvalPolicy": "never", "sandboxPolicy": {"type": "dangerFullAccess"},
                           "input": [{"type": "text", "text": "Start the assigned task"}]}}
 
-    def invoke_create(self, request, server, result_path):
+    def invoke_create(self, request, server, result_path, successor=False):
         request_path = Path(self.temp.name) / "create-request.json"
         request_path.write_text(json.dumps(request))
         argv = ["mailbox.py", "--db", str(self.path), "create", "--file", str(request_path),
                 "--result", str(result_path)]
+        if successor:
+            argv.append("--successor")
         output = StringIO()
         with patch.object(sys, "argv", argv), patch("mailbox.RPC", return_value=server), redirect_stdout(output):
             exit_code = main()
         return exit_code, json.loads(output.getvalue())
+
+    def test_successor_cli_keeps_original_mailbox_until_explicit_takeover(self):
+        self.store.report("P", "blocked", "waiting", "Need manager decision", ["contract.md"])
+        before = self.store.inbox("S")
+        request = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        request["role"] = "S"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        server.expected_role, server.expected_binding = "S", "s-thread"
+        result_path = Path(self.temp.name) / "successor.json"
+        os.environ["CODEX_THREAD_ID"] = "s-thread"
+        code, result = self.invoke_create(request, server, result_path, successor=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(server.connections, 1)
+        self.assertEqual(server.calls, ["thread/start", "turn/start"])
+        self.assertEqual((result["successor"], result["previous_thread_id"]), (True, "s-thread"))
+        self.assertEqual(self.store.role("S")["thread_id"], "s-thread")
+        self.assertEqual(self.store.db.execute("SELECT COUNT(*) FROM roles").fetchone()[0], 2)
+        self.assertEqual(json.loads(result_path.read_text()), result)
+        with self.assertRaises(FileExistsError):
+            self.invoke_create(request, server, result_path, successor=True)
+        self.assertEqual(server.calls, ["thread/start", "turn/start"])
+        os.environ["CODEX_THREAD_ID"] = result["thread_id"]
+        self.store.takeover("S", result["thread_id"], server)
+        self.assertEqual(self.store.inbox("S"), before)
+        self.assertEqual(self.store.role("P")["thread_id"], "pm-thread")
+        self.store.handle("S", before[0]["id"], "Received by successor")
+        self.assertEqual(self.store.inbox("S"), [])
+        os.environ["CODEX_THREAD_ID"] = "s-thread"
+        with self.assertRaisesRegex(ValueError, "not the registered actor"):
+            self.store.inbox("S")
+
+    def test_pm_successor_is_created_only_by_its_supervisor(self):
+        request = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        request["role"] = "P"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        server.expected_role, server.expected_binding = "P", "pm-thread"
+        os.environ["CODEX_THREAD_ID"] = "pm-thread"
+        with self.assertRaisesRegex(ValueError, "not the registered actor"):
+            self.invoke_create(request, server, Path(self.temp.name) / "denied.json", successor=True)
+        self.assertEqual(server.calls, [])
+        os.environ["CODEX_THREAD_ID"] = "s-thread"
+        code, result = self.invoke_create(request, server, Path(self.temp.name) / "pm-successor.json", successor=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["previous_thread_id"], "pm-thread")
+        self.assertEqual(self.store.role("P")["thread_id"], "pm-thread")
+
+    def test_successor_unknown_first_turn_preserves_original_manager(self):
+        request = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        request["role"] = "S"
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        server.expected_role, server.expected_binding = "S", "s-thread"
+        server.lose_turn_reply = True
+        code, result = self.invoke_create(request, server, Path(self.temp.name) / "unknown.json", successor=True)
+        self.assertEqual(code, 2)
+        self.assertEqual((result["stage"], result["thread_id"], result["outcome"]),
+                         ("thread_created", "new-thread", "unknown"))
+        self.assertEqual(self.store.role("S")["thread_id"], "s-thread")
+        self.assertEqual(self.store.db.execute("SELECT COUNT(*) FROM roles").fetchone()[0], 2)
 
     def test_create_cli_registers_before_first_turn_on_one_connection(self):
         result_path = Path(self.temp.name) / "created.json"
