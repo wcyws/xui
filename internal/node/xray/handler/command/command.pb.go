@@ -199,6 +199,86 @@ func (*AlterInboundResponse) Descriptor() ([]byte, []int) {
 	return file_internal_node_xray_handler_command_command_proto_rawDescGZIP(), []int{3}
 }
 
+type RemoveInboundRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tag           string                 `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveInboundRequest) Reset() {
+	*x = RemoveInboundRequest{}
+	mi := &file_internal_node_xray_handler_command_command_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveInboundRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveInboundRequest) ProtoMessage() {}
+
+func (x *RemoveInboundRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_internal_node_xray_handler_command_command_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveInboundRequest.ProtoReflect.Descriptor instead.
+func (*RemoveInboundRequest) Descriptor() ([]byte, []int) {
+	return file_internal_node_xray_handler_command_command_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *RemoveInboundRequest) GetTag() string {
+	if x != nil {
+		return x.Tag
+	}
+	return ""
+}
+
+type RemoveInboundResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveInboundResponse) Reset() {
+	*x = RemoveInboundResponse{}
+	mi := &file_internal_node_xray_handler_command_command_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveInboundResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveInboundResponse) ProtoMessage() {}
+
+func (x *RemoveInboundResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_internal_node_xray_handler_command_command_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveInboundResponse.ProtoReflect.Descriptor instead.
+func (*RemoveInboundResponse) Descriptor() ([]byte, []int) {
+	return file_internal_node_xray_handler_command_command_proto_rawDescGZIP(), []int{5}
+}
+
 var File_internal_node_xray_handler_command_command_proto protoreflect.FileDescriptor
 
 const file_internal_node_xray_handler_command_command_proto_rawDesc = "" +
@@ -211,9 +291,13 @@ const file_internal_node_xray_handler_command_command_proto_rawDesc = "" +
 	"\x13AlterInboundRequest\x12\x10\n" +
 	"\x03tag\x18\x01 \x01(\tR\x03tag\x12>\n" +
 	"\toperation\x18\x02 \x01(\v2 .xray.common.serial.TypedMessageR\toperation\"\x16\n" +
-	"\x14AlterInboundResponse2\x83\x01\n" +
+	"\x14AlterInboundResponse\"(\n" +
+	"\x14RemoveInboundRequest\x12\x10\n" +
+	"\x03tag\x18\x01 \x01(\tR\x03tag\"\x17\n" +
+	"\x15RemoveInboundResponse2\xf9\x01\n" +
 	"\x0eHandlerService\x12q\n" +
-	"\fAlterInbound\x12..xray.app.proxyman.command.AlterInboundRequest\x1a/.xray.app.proxyman.command.AlterInboundResponse\"\x00B9Z7github.com/wcyws/xui/internal/node/xray/handler/commandb\x06proto3"
+	"\fAlterInbound\x12..xray.app.proxyman.command.AlterInboundRequest\x1a/.xray.app.proxyman.command.AlterInboundResponse\"\x00\x12t\n" +
+	"\rRemoveInbound\x12/.xray.app.proxyman.command.RemoveInboundRequest\x1a0.xray.app.proxyman.command.RemoveInboundResponse\"\x00B9Z7github.com/wcyws/xui/internal/node/xray/handler/commandb\x06proto3"
 
 var (
 	file_internal_node_xray_handler_command_command_proto_rawDescOnce sync.Once
@@ -227,22 +311,26 @@ func file_internal_node_xray_handler_command_command_proto_rawDescGZIP() []byte 
 	return file_internal_node_xray_handler_command_command_proto_rawDescData
 }
 
-var file_internal_node_xray_handler_command_command_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_internal_node_xray_handler_command_command_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_internal_node_xray_handler_command_command_proto_goTypes = []any{
-	(*AddUserOperation)(nil),     // 0: xray.app.proxyman.command.AddUserOperation
-	(*RemoveUserOperation)(nil),  // 1: xray.app.proxyman.command.RemoveUserOperation
-	(*AlterInboundRequest)(nil),  // 2: xray.app.proxyman.command.AlterInboundRequest
-	(*AlterInboundResponse)(nil), // 3: xray.app.proxyman.command.AlterInboundResponse
-	(*protocol.User)(nil),        // 4: xray.common.protocol.User
-	(*serial.TypedMessage)(nil),  // 5: xray.common.serial.TypedMessage
+	(*AddUserOperation)(nil),      // 0: xray.app.proxyman.command.AddUserOperation
+	(*RemoveUserOperation)(nil),   // 1: xray.app.proxyman.command.RemoveUserOperation
+	(*AlterInboundRequest)(nil),   // 2: xray.app.proxyman.command.AlterInboundRequest
+	(*AlterInboundResponse)(nil),  // 3: xray.app.proxyman.command.AlterInboundResponse
+	(*RemoveInboundRequest)(nil),  // 4: xray.app.proxyman.command.RemoveInboundRequest
+	(*RemoveInboundResponse)(nil), // 5: xray.app.proxyman.command.RemoveInboundResponse
+	(*protocol.User)(nil),         // 6: xray.common.protocol.User
+	(*serial.TypedMessage)(nil),   // 7: xray.common.serial.TypedMessage
 }
 var file_internal_node_xray_handler_command_command_proto_depIdxs = []int32{
-	4, // 0: xray.app.proxyman.command.AddUserOperation.user:type_name -> xray.common.protocol.User
-	5, // 1: xray.app.proxyman.command.AlterInboundRequest.operation:type_name -> xray.common.serial.TypedMessage
+	6, // 0: xray.app.proxyman.command.AddUserOperation.user:type_name -> xray.common.protocol.User
+	7, // 1: xray.app.proxyman.command.AlterInboundRequest.operation:type_name -> xray.common.serial.TypedMessage
 	2, // 2: xray.app.proxyman.command.HandlerService.AlterInbound:input_type -> xray.app.proxyman.command.AlterInboundRequest
-	3, // 3: xray.app.proxyman.command.HandlerService.AlterInbound:output_type -> xray.app.proxyman.command.AlterInboundResponse
-	3, // [3:4] is the sub-list for method output_type
-	2, // [2:3] is the sub-list for method input_type
+	4, // 3: xray.app.proxyman.command.HandlerService.RemoveInbound:input_type -> xray.app.proxyman.command.RemoveInboundRequest
+	3, // 4: xray.app.proxyman.command.HandlerService.AlterInbound:output_type -> xray.app.proxyman.command.AlterInboundResponse
+	5, // 5: xray.app.proxyman.command.HandlerService.RemoveInbound:output_type -> xray.app.proxyman.command.RemoveInboundResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
 	2, // [2:2] is the sub-list for extension extendee
 	0, // [0:2] is the sub-list for field type_name
@@ -259,7 +347,7 @@ func file_internal_node_xray_handler_command_command_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_internal_node_xray_handler_command_command_proto_rawDesc), len(file_internal_node_xray_handler_command_command_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
