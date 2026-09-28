@@ -135,6 +135,16 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前任务：N06-F05 完整限制计划执行
+
+[#1598](https://github.com/wcyws/xui/issues/1598) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。新正式 PM `PM10-1598` 在用户移交的唯一 `codex/pm10-n06-f05-execution-1598` 分支处理；基线已安全快进取得全局纯文档 `e2d88c2f`（STATUS blob `1fe55634`、接续 blob `08a093bc`）。[冻结任务与真实 Reference](workers/n06-f05-apply-enforcement-plan.md)从 `cf196103` 发布至唯一 [产品 PR #1601](https://github.com/wcyws/xui/pull/1601)。唯一 Worker `WORKER-PM10-1598` 从该提交的干净 detached `/work/xui/.worktrees/pm10-n06-f05-worker-1598` 启动，原生 thread `01a0e807-ed2e-7712-8d95-33935f8cecba`、首个非空 turn `01a0e807-ee09-79b1-8237-171c25fb7583`；实核 `gpt-6-sol/high`、danger-full-access/never。PM README-only `bbfa8508` 已由 Worker fetch/read/快进，README/task/STATUS blobs `d472e1c9`/`3bb6241d`/`1fe55634` 现场一致，ack #279 已处理。Worker 产品 `1e50d920` 与 task 证据 `dcb4f854` 已原样快进集成，delivery #280 经 PM [固定产品 head 验收](https://github.com/wcyws/xui/pull/1601#issuecomment-5870178749)接受；原生 turn 自然 `completed/error=null`。
+
+本片可调用 `quota.ApplyEnforcementPlan(ctx, xray.NewRuntimeStatusProvider(), enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB), request) (quota.ApplyReport,error)`。`request` 显式携带同版 `EvaluateAllPolicies` 完整 Plan、原始 Bundle 或 `deploy.ReadCurrentBundle` 的 `RevisionID/CoreType/CompleteConfig`、实际 `ConfiguredCore{Binary,ConfigPath}`，以及已加载 Agent 配置的 `Core.APIAddress`；还须给同一绑定/同 boot 的上次 `Complete` 收据，或 PM08 刚完成的正 PID 重建结果。F05 不自行读取 Bundle、Agent 配置或有效文件；失败或部分动作后的旧收据须丢弃，再由上层完成受控重建。来源 helper 当前无 production caller，其可读性、持久报告或单个正 PID 都不独立证明当前 Core/ready。
+
+F05 先将全部业务入站与真实认证对象和 Plan 一一配对；日常只在同 Core 运行代用 F17 已报告允许位做差异，经 F06/F07 改 VLESS 用户。Hysteria 变化由 F08 一次过滤/重启后对当前 Plan 全量重施加；Node A 耗尽用 F10 移除全部业务 handler，从耗尽恢复先经 PM08 受控重建，不用 F07 恢复整 handler。重建后即使 F17 旧值相同也全量重施加，F16 只记成功动作，错误返回真实部分 `Actions/Recorded` 与 cause，`Complete` 只证明本次 F05 对该已配对 Core 运行代完成限制。纯 VLESS 整 handler 恢复调用 `RestartActive` 的前提是 caller 保证唯一有效文件仍是本 revision/实际 Core 绑定；若不能保证，PM08 N08-F06/N07-F04 须先准备该文件。完整 Apply/Agent/IPC/周期 caller、中心 F12 资格同步及 PM08 来源 helper 的生产调用仍由原 owner 接线，不以本片结果冒称业务 ready。
+
+PM 在固定产品 head `dcb4f85404c47d409a89749137d489995d0254bf` 独立运行官方 pinned Xray 定向 `^TestApplyEnforcementPlan`：4 顶层 PASS、0 FAIL/SKIP，gofmt 无输出、diff check 通过。真实 Bundle v2/生产 Node SQLite/F01→F05→PM08 provider→官方 Xray 证明当前拒新认证、同 boot 单用户恢复、受控重建后全量限制、Hysteria 一次重启后 VLESS 重施加；真实 Core/SQLite 中途失败保部分结果和原 cause。systemctl 为受控 harness，结论只到实际 provider/Core 行为。catalog 的 F05 签名、语义字段及真实直接边 F05→N03-F16/F17、N04-F04/F10、N06-F06/F07/F08/F10 应由 Supervisor 按本片代码更新；F05→F09 是经 F10 的间接调用，既有上游 caller 仍未生产接线。PM 未获全局 catalog 写权限，精确建议另随交付回执。
+
 ## 已验收子片：N06-F10 节点 A 耗尽禁用全部业务流量
 
 [#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`、[PR #1589](https://github.com/wcyws/xui/pull/1589)，冻结起点 `31d02b76`、合同提交 `a93219d0`。先行 F09 终态纯文档 `729eae81` 已由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)。唯一 Worker `WORKER-PM10-1587` 从干净 detached `a93219d0` 启动，原生 thread `01a0e7ba-b3a0-7223-ae9b-fbc7eb2c456b`、首个非空 turn `01a0e7ba-b477-70f3-b747-8a58a642874d`，实核 `gpt-6-sol/high`、danger-full-access/never，并实际读取、集成 README-only `57a06234` 后回执。产品提交 `a4b9197a` 原样集成至 PM 固定产品 head；Worker delivery #268 已接受，turn 自然 `completed/error=null`。合并与资源终态以 #1587 交付包为准。
@@ -360,6 +370,7 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
 - [n03-f17-enforcement-list](workers/n03-f17-enforcement-list.md)
+- [n06-f05-apply-enforcement-plan](workers/n06-f05-apply-enforcement-plan.md)
 - [n03-f15-enforcement-get](workers/n03-f15-enforcement-get.md)
 - [n03-f16-enforcement-upsert](workers/n03-f16-enforcement-upsert.md)
 - [n06-f04-evaluate-client-policy](workers/n06-f04-evaluate-client-policy.md)
