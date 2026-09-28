@@ -7277,9 +7277,9 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 原样完整列出最近调用方报告的 Node 持久执行结果；列表不证明当前 Core 执行状态。 |
 | Input | 无业务参数；constructor 接收调用方已打开并完成生产迁移的 Node SQLite。 |
 | Output | `enforcement.NewEnforcementRepo(callerOwnedMigratedNodeDB).List() ([]enforcement.EnforcementState,error)`；四种 scope 全量按 `(scope_type,scope_id)` 升序，保留原样 Type/ID/Allowed/Reason 与合法 `false`；空表为非 nil 空切片，失败 nil 列表且保原 cause。 |
-| Caller / actor | node modules through state interfaces |
+| Caller / actor | node modules through state interfaces;N06-F05 |
 | Calls | — |
-| State / side effect | 只读生产 Node v7 `enforcement_states` 的最近 caller 报告，不改 Counter/Policy/Core，不加 schema、筛选/分页或第二 truth。当前无 F17 生产 caller；F05 必须真实动作成功后写 F16，Core 重建后仍重施加全部限制，不能凭记录相同跳过。 |
+| State / side effect | 只读生产Node v7 enforcement_states的最近caller报告，不改Counter/Policy/Core，不加schema、筛选/分页或第二truth。已有F05直接消费；F05尚未生产装配；F05必须真实动作成功后写F16，Core重建后仍重施加全部限制，不能凭记录相同跳过。 |
 | Result / debug | `ENFORCEMENT_REPO_LIST` / `node.enforcement_repo_list_failed`；真实 query/scan/iteration/close 错误按 `phase=dependencies|query|scan|rows|close` 保原 cause，任何失败无部分列表。 |
 | Minimal verification | 生产 `OpenStateDB→MigrateStateDB→F16 Upsert→F17 List`；四 scope/原样值与 `false`、最近覆盖、排序、空表、关闭重开、只读不改旧 Counter/Policy/执行行，真实 SQLite 查询和扫描错误保 cause/无部分列表；定向本包测试。 |
 
@@ -7455,7 +7455,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | systemctl restart。 |
 | Input | 无 |
 | Output | RuntimeStatus |
-| Caller / actor | N04-F09;N09-F06 |
+| Caller / actor | N04-F09;N09-F06;N06-F05 |
 | Calls | N04-F05 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 仅restart并返回运行状态，不单独声明业务就绪。调用方N09-F06或N06-F05经N06-F08/N04-F09负责全部限制重施加后才ready。 |
@@ -7551,7 +7551,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | provider 内部读取固定 xray.service MainPID 与 /proc starttime；PM10 不传 PID；防止重启 delta 错算 |
 | Input | context |
 | Output | (string, error) |
-| Caller / actor | N05-F01 |
+| Caller / actor | N05-F01;N06-F05 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | provider 内部读取固定 xray.service MainPID 与 /proc starttime；PM10 不传 PID；防止重启 delta 错算 |
@@ -7766,20 +7766,20 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Minimal verification | #1514固定head 871fe74d独立验收真实Controller资格→同次编译成员/七字段→Node SQLite重开→F02/F03/F04，证明最近B拒绝、到期、父限制、错配及不修改。#1523生产F01固定head fd2229ce按稳定ClientID跨入站复用资格和final身份并逐成员调用F04；定向3顶层PASS、0FAIL/SKIP。 |
 
 
-## N06-F05 — `ApplyEnforcementPlan(plan)`
+## N06-F05 — `quota.ApplyEnforcementPlan(ctx, runtime, reports, request)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 4 |
-| Responsibility | 日常应用变化项；Core重建后必须重施加当前全部限制。 |
-| Input | EnforcementPlan；同一已应用revision的原始完整Core JSON及实际binary/config绑定可由PM08 ReadCurrentBundle交caller；Core API endpoint从实际Agent配置另取；runtime重建事实 |
-| Output | ApplyReport |
+| Responsibility | 同绑定同boot完成收据加F17报告只执行允许位差异；Node A耗尽移除handler、恢复先受控重建；Hysteria F08一次过滤重启后全量重施加当前VLESS限制；Core重建不按旧报告跳过。 |
+| Input | context.Context；production EnforcementRuntime（*xray.RuntimeStatusProvider）、caller已迁移Node DB上的*enforcement.EnforcementRepo；ApplyEnforcementRequest{Plan,RevisionID,CoreType,Core,CompleteConfig,APIAddress,Previous,RebuiltStatus}。Plan/原始完整JSON/实际binary/config/API须同版配对；Previous只限同绑定同boot的上次Complete收据，或RebuiltStatus来自刚完成的PM08真实重建。来源helper无production caller，API由已加载Agent配置另取。 |
+| Output | (ApplyReport,error)；字段NodeID,RevisionID,Core,APIAddress,CoreBootID,CoreRebuilt,ConfigReplaced,Actions,Recorded,Complete。失败保成功Core动作/真实已提交F16行/原cause；Complete仅证明本次F05对已配对运行代完成限制，不表示完整Apply/Agent ready。 |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N08-F06;N09-F06;N12-F05 |
-| Calls | N06-F06;N06-F07;N06-F08;N06-F09;N06-F10;N03-F16 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 日常只处理变化；Core重建后重施加全部当前限制（含VLESS等）且成功才ready，不因持久执行报告未变跳过，不从执行器递归重启。F07仅向现存handler加用户；整个handler恢复由后继受控重建承接。来源可读、RunningConfigState观察或正PID均不独立证明运行与ready。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | N03-F16;N03-F17;N04-F04;N04-F10;N06-F06;N06-F07;N06-F08;N06-F10 |
+| State / side effect | F16只在真实动作成功后逐行报告，失败保部分动作/已提交行，不递归重启。纯VLESS整handler恢复经RestartActive，caller须保证有效文件仍匹配本revision/实际Core，否则PM08 N08-F06/N07-F04先准备。既有七个上游为计划caller，当前尚无production F05 caller；Apply/Agent/F12仍后继。 |
+| Result / debug | quota: ApplyEnforcementPlan分阶段包装，保真实provider/SQLite cause与部分报告；无新命名事件码。 |
+| Minimal verification | PM固定产品dcb4f854独立^TestApplyEnforcementPlan：4PASS/0FAIL-SKIP，真实Bundle/F01/Node DB→F05→PM08 provider→官方pinned Xray；systemctl为受控harness，非生产Agent/systemd ready。PR1601固定验收。 |
 
 
 ## N06-F06 — `DisableVLESSClient(ctx, provider, binding)`
@@ -7838,7 +7838,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 从 caller 同次 `EnforcementPlan` 与完整 Xray JSON 按稳定 `InboundID` 解析唯一实际业务 `vless`/`hysteria` tag，并通过 PM08 已交付的窄 provider 移除当前 Core handler。 |
 | Input | `context.Context`；`InboundRemover`（PM08 `xray.UserProvider.RemoveInbound(ctx, actualTag)` seam）；`InboundDisableRequest{Plan EnforcementPlan, InboundID string, CompleteConfig []byte}`。Plan 与 CompleteConfig 必须来自同一 caller snapshot；F01 Plan/maps 不是认证凭据来源。 |
 | Output | `error`；输入/Plan/配置冲突在 provider 前失败且零调用；成功只代表本次运行 Core 的一次 RemoveInbound RPC 成功。真实 provider/Core/context cause 以 `%w` 保留。 |
-| Caller / actor | N06-F05;N06-F10 |
+| Caller / actor | N06-F10 |
 | Calls | PM08 `UserProvider.RemoveInbound(ctx, actualTag)`（#1580 provider seam；该薄 provider 不新增 catalog Function ID，因此 `active_call_edges.csv` 不伪造 N04-F09 或其他编号边） |
 | State / side effect | 只移除当前 Core 的指定 handler；不删完整配置、不写 policy/账本/执行报告/runtime state，不重启、重试、回滚或 fallback。Core 重建后的完整限制重施加及 ready 由 N06-F05 负责。 |
 | Result / debug | 错误带稳定 `InboundID`、实际 tag 和 protocol 上下文；只接受 `vless`/`hysteria`，不作用 API 入站；未知 tag 与取消保持真实 cause。 |
