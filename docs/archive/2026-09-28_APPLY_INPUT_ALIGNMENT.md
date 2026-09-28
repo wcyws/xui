@@ -1,0 +1,25 @@
+# Apply 有效配置与限制执行输入衔接
+
+本轮[用户原文](2026-09-28_USER_F05_APPLY_TAKEOVER.md)已无损保存。协调文档归 [#1605](https://github.com/wcyws/xui/issues/1605)，动态安排归 [STATUS](../core/STATUS.md)，产品规则仍只认 PRODUCT。
+
+## 实际接手
+
+Supervisor `01a0e81b-dff0-78b3-b98a-c9b6612a7c00`，首 turn `01a0e81b-e059-79d2-9824-1376b7a68147`；App Server/turn_context 实核 Astra/high、danger-full-access/never、自有用户环境与 sudo root、assigned `/work/xui`。fetch 后 HEAD=origin/main `998331ddd3fcc8c8feb7a14a6ca249bdf86fec03`，tracked clean。完整启动链、指定历史记录和按动作 canonical 共 11 个实际 blob 已写 `.local/supervisor-f05-handoff-20260928/successor-ready.json`，前任实际核读后自然交权。
+
+前任 `01a0e7f9-0334-70f3-82f5-f6968681f9a1` 最新 turn `01a0e7f9-0398-7451-a3bf-ba3eefdf734c` 自然 completed/error=null，最后 final 明确交还共享写入权、无活动工作。随后才 takeover 原 SUPERVISOR，保留收件/指令和 PM 原 IDs；精确归档前任并在同一 App Server archived 列表读回。[#1602 接手证据](https://github.com/wcyws/xui/issues/1602#issuecomment-5870464564)已发布并关闭。34 个直属历史 PM/Reviewer 均 accepted；更早额度失败 Supervisor 保持可见，未重启或归档。旧 goal 字段保留历史，不替代 current。
+
+#1598 CLOSED/#1601 MERGED `b0d93bcb` 与 #1603 MERGED `998331dd` 已 live 核。F05 fixed `dcb4f854`→final `6c92e63a` 仅 PM10 README 变化，只有 final/merge tree `3cc0d914` 一致。PM 自然完成/精确归档与高层接受保持，不重跑产品终验。原始来源/F05 可调用能力均不重复派遣。
+
+## 衔接判断
+
+基线 `998331dd` 的完整 N07-F04/N08-F06/N04-F02 合同要求按最新限制构造有效用户后启动。F05 `applyFullAllowed` 对拒绝 VLESS 调 F06 Remove；官方 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `proxy/vless/validator.go` 47–58 对不存在用户返回 not found。混合 Hysteria 分支从原始完整 JSON 过滤 Hysteria、重启后再移除 VLESS。输入与顺序必须对齐，不能吞错或用 PID 代替 ready。
+
+[Reviewer #1604](https://github.com/wcyws/xui/issues/1604) 负责这一个跨 PM 判断：基于 PRODUCT 中心应用/两层限制和 ARCHITECTURE 单配置/owner、真实 provider-consumer 与 Reference，给最短产品片、owner/输入输出/顺序/路径和必要证明。只读正式 thread `01a0e820-c5b4-70d1-9f40-6d9e38e8698a`，首 turn `01a0e820-c68d-7ff2-bcf9-c8ee88717301`，实际 Sol/max、完全访问/never、assigned 共享根、列表可见。它不实现、不做普通 PR 审批、不管理 Worker。
+
+完整 Apply/Agent/IPC/周期/F12 保持后继；F05 Complete 只证明本片执行，来源 helper 和 F05 尚无 production caller，受控 systemctl harness 不表示生产 systemd/Agent ready。
+
+## 资源与公开协作
+
+用户显式移交的未归档 node-traffic 活动树已现场核 clean detached `998331dd`、无活动 Role 依赖，保留供下一新 PM；不因名称重建或改名。共享根以唯一文档分支工作，不为取得 main 名覆盖旧归档 managed 树。共享 `.local`、c002/锁、PM17 六 refs/旧 stack/bundle、role-probe 和四 zcode heads 保全；#1498 独立资源差异不阻塞产品。
+
+自然调度已 fresh 核公开四 Zcode 标签为空，四个无 PR heads 均为明确保全引用。Reserve #287/#288/#289/#292 无新 Reference manifest ID、稳定 UI DTO、PM16 brief 或 PM15 formatter 触发；quota/Apply 主线必需依赖不可投，不为队列找活或等待。
