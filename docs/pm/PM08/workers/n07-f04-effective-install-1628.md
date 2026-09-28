@@ -51,4 +51,12 @@ func InstallEffectiveConfig(ctx context.Context, runtime EffectiveInstallRuntime
 
 ## Worker 实施与 PM 验收
 
-待实际交付填写；冻结与启动不算产品完成。
+### Worker 交付（待 PM 固定产品验收）
+
+- 已从 README-only `0fc8a3edd66826a635c069b1ca4c7a71e895cfbd` 实际 fetch/read/fast-forward；README blob `4aea39ceb84e9636b1351abe9444bd0ef878a75e`，本 task 冻结 blob `cceb9542f84476478145b6f4d04bf8fae7a439f6` 未变，消息箱 handled #316。
+- `InstallEffectiveConfig` 消费已交纯准备、一次真实候选检查及 Stop/Start 接口；同目录临时文件按旧文件权限或首次 `0600` 写入，Stop 返回零 PID 后原子置入唯一有效路径。返回本次标识/Core、有效 JSON、检查与运行快照；所有阶段错误保原 cause 与已发生动作，失败不回滚。生产调用方使用 `xray.NewRuntimeStatusProvider()`，仅成功时可把 `&result.RebuiltStatus` 与同次未过滤 JSON/Plan/Core/实际 API endpoint 交生产 F05。
+- 定向验证：`/home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestInstallEffectiveConfig' -count=1 -v -timeout=180s`，2 PASS、0 FAIL/SKIP；`gofmt`、`git diff --check` 通过。生产 Node SQLite/七字段策略与计数经真实 F01 得混合双协议 Plan；官方 Xray `26.7.28/5ca6f4b` 的拒绝候选保旧文件与旧 PID、零 Stop，Stop 后仍报告旧 PID 阻止置入；成功候选单文件置入、真实 Core 正 PID/当前允许用户，生产 F05 消费原始 JSON + 有效 JSON + Plan + 正 PID 后 `Complete=true` 并记录限制；端口占用使置入后的真实 Core 启动失败，错误保 `start` 阶段与 `*exec.ExitError`，返回 `ConfigReplaced=true`、检查/停止/启动快照，当前文件仍为有效候选。首次置入 `0600` 与临时候选清理也已核。
+- 测试仅用受控 `systemctl` 脚本管理真实官方 Core 进程，生产 Stop/status provider 读取真实进程事实；受控 Start 隔离宿主 `/etc/systemd/system/xray.service`，不是生产 systemd/Agent 部署证明。完整 Apply、失败恢复、policy/running/result 提交与生产 Apply→F05 caller 仍由后继 owner 接线，本片不宣称 ready。
+- Reference 实读 `XTLS/Xray-core@5ca6f4b7` `main/run.go`：`-test` 在 `server.Start` 前返回；`MHSanaei/3x-ui@2730e4d` `internal/xray/process.go:577-660`、`internal/web/service/xray.go:1355-1412`：同目录候选写入与运行重建。采用检查后单文件置入和受控启动；未复制其全局锁、DB 流程或热应用失败重启 fallback。
+
+PM 固定 head 验收、唯一 PR 合并及本 Worker 自然收口由 PM08-1628 填写。
