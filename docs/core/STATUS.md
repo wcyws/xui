@@ -4,7 +4,9 @@
 
 ## 当前协调与工作方式
 
-当前 Supervisor `01a0e81b-dff0-78b3-b98a-c9b6612a7c00` 已完成 fresh 接手，实际 Astra/high、danger-full-access/never、自有用户环境与 sudo root、assigned `/work/xui`，基线 `998331dd`。前任 01a0e7f9 最新 turn 自然 completed/error=null/最后 final 明确交权后，已 takeover 原 SUPERVISOR 并精确归档列表读回，原收件/PM IDs 保持。[#1602 接手证据](https://github.com/wcyws/xui/issues/1602#issuecomment-5870464564)已发布、Issue CLOSED。本轮[用户原文](../archive/2026-09-28_USER_F05_APPLY_TAKEOVER.md)与[衔接记录](../archive/2026-09-28_APPLY_INPUT_ALIGNMENT.md)保全；持续推进，不继承前任交接冻结。更早额度失败会话保持可见，未重启。
+当前 Supervisor `01a0e83d-7f5e-7ce2-89bf-f6d7f9d1fba4` 已 fresh 接手：实际 Astra/high、danger-full-access/never、capi自有环境/sudo root、assigned `/work/xui`，HEAD=origin/mainf5e5c96f。前任01a0e81b最新turn自然completed/error=null/最后final明确交权后，才takeover原SUPERVISOR并精确归档列表读回，原收件/PM IDs保持；[#1609接手证据](https://github.com/wcyws/xui/issues/1609#issuecomment-5871080186)已发布并关闭。更早额度失败会话可见未重启。本轮[用户原文](../archive/2026-09-28_USER_EFFECTIVE_CONFIG_TAKEOVER.md)及[接续记录](../archive/2026-09-28_RUNTIME_USERS_CONTINUATION.md)保全，持续推进、不继承前任冻结。
+
+下一最小片已选 [PM08 #1612](https://github.com/wcyws/xui/issues/1612)：N07-F04 Apply 所需真实入站用户读取子能力，直接后继 N06-F05；新 PM/Worker 尚未启动。当前进程状态/boot不足以证明预过滤用户集合，官方固定 Xray GetInboundUsers 支持 VLESS/Hysteria，只读 provider 尚缺。由新 PM08 冻结窄 context/endpoint/tag→当前统计身份集合/真实错误，复用已移交 node-traffic clean树；保持 N04-F05 进程快照合同，不新增 Function/锁/缓存/验收层。本片不接完整 Apply/F05，不返回认证来源或声明 ready；PM 独占 Worker、产品终验合并。
 
 [PM10 N06-F05 #1598](https://github.com/wcyws/xui/issues/1598) CLOSED / [#1601](https://github.com/wcyws/xui/pull/1601) MERGED `b0d93bcb`。`ApplyEnforcementPlan` 已可调用：caller给同版Plan/原始JSON/实际Core/API与同boot完成收据或真实重建结果；同boot差异执行，Node A耗尽移除handler、恢复先受控重建，F08一次过滤重启后全量重施加当前VLESS限制，F16只记成功动作，错误保部分结果/cause。纯VLESS整handler恢复要求caller保证有效文件仍匹配本revision/实际Core；完整Apply/Agent/资格同步及来源/F05生产caller仍缺，Complete不等于业务ready。
 
@@ -14,7 +16,7 @@ PM固定产品 `dcb4f854`→final `6c92e63a` 仅README变化，final/merge tree 
 
 PM fixed `f3022a16`→final `bfbb134a` 仅 README/task，final/merge 整树 `ff423121` 一致；[PM 独立验收](https://github.com/wcyws/xui/pull/1608#issuecomment-5870833231)真实完整策略/Node CycleUsage/F01→双协议候选→官方 Xray TestConfig，1 顶层 PASS/0 FAIL-SKIP，quota 测试包编译 PASS。[高层接受](https://github.com/wcyws/xui/issues/1607#issuecomment-5870922427)未复跑终验。PM delivery289 accepted、最新 turn 自然 completed/error=null/最后 final 后精确归档列表读回；Worker delivery288 由 PM 独占验收/自然归档和树回收，产品 local/remote 分支已删。全局 #1606 `6d2f3c45` 的 PM 实取回执286及四 blob 已核，Worker 冻结 `b5668b32`/README-only `c5d4354d` 的实际取得由 PM 核；无在途下级。
 
-本任已交新纯准备产品片，跨轮来源/F05执行/预过滤及多版跨域上下文累计，按 route 停止新增派遣，完成 [#1609](https://github.com/wcyws/xui/issues/1609) 全局事实后自动接续。继任须实取最终版、等本任自然 final 交权再 takeover/精确归档并继续主线，不继承本轮冻结。下一优先 fresh 核有效候选实际消费与 F05 预过滤/混合重建衔接的最小直接依赖；Reviewer 的窄运行用户读取是待现场判断的后续建议，不自动变成附加机制或本片验收门槛。不重做来源/F05/纯准备，不吞 not found 或把 PID 当 ready，不将完整 Apply/Agent/F12 塞一片。完整证据与移交条件见[衔接记录](../archive/2026-09-28_APPLY_INPUT_ALIGNMENT.md)。
+前任已在纯准备产品及所有下级自然收口后，通过 #1610 发布全局基线f5e5c96f；本任实取最终版并完成接手/归档，#1609 CLOSED。前片[完整衔接证据](../archive/2026-09-28_APPLY_INPUT_ALIGNMENT.md)保持。#1604窄读取建议经本任依据 current/实际 provider/独占窗口/Reference 核为下一直接依赖，任务见本节顶部。不重做来源/F05/纯准备，不吞notfound、不把PID当ready，不把完整Apply/Agent/F12塞一片。
 
 前置 [PM08 #1594](https://github.com/wcyws/xui/issues/1594) CLOSED / [#1595](https://github.com/wcyws/xui/pull/1595) MERGED `4a073815`，原始Bundle保留/重读已交。固定75063544→final9848dfc8仅领域文档、final/merge tree5aafe3b8一致；真实Bundle→SQLite→官方Xray过滤→重开原auth/email/level三PASS。测试running为caller观察fixture；来源helper无production caller、不确认Core活性或ready。PM delivery277及Reviewer273 accepted、自然final后精确归档；Worker由PM独占收口，来源产品local/remote分支已删。完整证据见[来源接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。
 
