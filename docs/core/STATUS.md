@@ -6,7 +6,7 @@
 
 当前Supervisor `01a0e9ae-6491-77d2-9b11-d538d0fc654c` 已实取最终#1683 b3475aaa和12canonical，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根及capi自有环境/sudo。前任01a0e98c原turn自然completed/error=null、final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；46直属历史Role accepted、inbox空。[#1685真实接手](https://github.com/wcyws/xui/issues/1685#issuecomment-5877839017)已闭合。[本轮原文](../archive/2026-09-29_USER_FAILURE_OBSERVATION_TAKEOVER.md)/[接续记录](../archive/2026-09-29_FAILURE_OBSERVATION_CONTINUATION.md)保存核验与Reference。
 
-新[PM08 #1686](https://github.com/wcyws/xui/issues/1686)选择内部失败结果之后的下一最薄真实观察/结果记录，优先N08-F06，N08-F07只在同一最小闭环确需时纳入；owning PM按PRODUCT/ARCHITECTURE/完整Function/真实provider与Reference冻结。原node-traffic干净detached树继续移交；实际启动/取版只认新证据。完整三态、失败writer、Agent/IPC/周期/F12不凭名称一包派完。Supervisor不实现/终验/合并产品或管理Worker。
+新[PM08 #1686](https://github.com/wcyws/xui/issues/1686)选择内部失败结果之后的下一最薄真实观察/结果记录，优先N08-F06，N08-F07只在同一最小闭环确需时纳入；owning PM按PRODUCT/ARCHITECTURE/完整Function/真实provider与Reference冻结。新PM08-1686 thread01a0e9b4-5783-7971-b400-5f5434216549 / 首turn01a0e9b4-585d-7ce0-ba50-fe19f71367c9已在原node-traffic树、唯一分支从#1688 07de4f57真实启动；App Server/turn_context双核Sol/max、danger-full-access/never及跨provider可见。启动不等于取版/产品完成。完整三态、失败writer、Agent/IPC/周期/F12不凭名称一包派完。Supervisor不实现/终验/合并产品或管理Worker。
 
 [PM08 #1679](https://github.com/wcyws/xui/issues/1679) CLOSED / [#1684](https://github.com/wcyws/xui/pull/1684) MERGED f01bc26f：InstallMatchedBundleWithFailureOutcome一次调用同次成功记录链；原错且同次检查成功才恢复一次，真实Install/F05完成后返回restored/旧ID，仍保原应用错误。缺实际观察为unknown，恢复错保两因/部分事实。正常前链提交最新匹配策略，恢复不额外写/回退policy，counter/raw保持；完整unchanged/unavailable观察、N08-F07失败writer、外层Apply/Agent/IPC/周期/F12仍后继。
 
