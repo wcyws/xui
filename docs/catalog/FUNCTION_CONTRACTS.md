@@ -7935,14 +7935,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 按最新限制构造有效用户后启动；失败报告旧配置仍运行/已恢复/服务不可用。无永久双配置。 |
-| Input | 已检查候选配置、匹配策略与本次恢复上下文 |
-| Output | RuntimeApplyResult |
+| Responsibility | 完整Apply按最新限制构造有效用户后启动并报告失败恢复，尚未接线。#1607已交纯准备：按Node A/入站/成员决定同时过滤VLESS和Hysteria，保留允许用户原对象及其他配置，空clients明确[]。 |
+| Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文；已交纯准备xrayconfig.PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan)，输入为同次未过滤完整Xray JSON与真实F01完整Plan。caller负责revision/Core/策略来源配对，Plan不是认证来源。 |
+| Output | 完整Apply的RuntimeApplyResult仍后继；已交准备返回([]byte,error)有效候选，可观察tag/protocol/成员错配为nil,error，无部分产物。 |
 | Caller / actor | N08-F06 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 按最新限制构造有效用户后启动；失败报告旧配置仍运行/已恢复/服务不可用。无永久双配置。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 已交准备不改原始JSON、不写有效文件/policy/F16/running状态、不启停Core，不证明ready；无production caller。P0解析在deploy/xrayconfig避开现有quota测试→deploy→quota环，Bundle共享边界保持中立。完整Apply及F05预过滤消费仍后继，现有调用边保持规划关系。 |
+| Result / debug | 完整Apply仍须按限制启动并报告真实恢复状态；已交准备以effective Xray config上下文返回配对/JSON错误，不吞错、不输出认证；没有新增事件码。 |
+| Minimal verification | #1607 fixed f3022a16/final bfbb134a：PM独立生产七字段策略/Node CycleUsage/真实F01→双协议候选→官方Xray26.7.28 TestConfig，1PASS/0FAIL-SKIP；允许认证/其他配置/原始输入保持、A耗尽显式[]、错配零产物，quota测试包编译PASS。仅纯准备。 |
+
+具体签名、Reference与固定验收见 [PM08 N07-F04准备子片](../pm/PM08/workers/n07-f04-effective-core-config.md)；实现路径 `internal/node/deploy/xrayconfig/effective_core_config.go`。完整 `ApplyRunningConfig` 名称、owner及现有规划调用边保持。
 
 
 ## N07-F07 — `DeleteUnusedCoreVersion(version)`

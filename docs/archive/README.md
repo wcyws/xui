@@ -10,7 +10,7 @@
 
 ## 用户原始表达
 
-- [2026-09-28 F05 交付后 Apply 接续原文](2026-09-28_USER_F05_APPLY_TAKEOVER.md)：fresh 接手、前任自然交权、启动前用户过滤与 F05 执行衔接；实际过程见[Apply 输入衔接](2026-09-28_APPLY_INPUT_ALIGNMENT.md)。
+- [2026-09-28 F05 交付后 Apply 接续原文](2026-09-28_USER_F05_APPLY_TAKEOVER.md)：fresh 接手、前任自然交权、启动前用户过滤与 F05 执行衔接；Reviewer判断、PM08纯准备交付及自动接续见[Apply 输入衔接](2026-09-28_APPLY_INPUT_ALIGNMENT.md)。
 
 - [2026-09-28 限制计划执行接续](2026-09-28_ENFORCEMENT_EXECUTION.md)：来源交付后的fresh接手、F05真实交付/自然归档、Apply接续与完成边界；[本轮完整启动原文](2026-09-28_USER_BUNDLE_SOURCE_TAKEOVER.md)。
 
