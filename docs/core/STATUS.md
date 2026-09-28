@@ -6,7 +6,7 @@
 
 当前Supervisor `01a0e91f-68c3-73d1-b055-da93448d5279` 已实取最终#1648 fa3c0160和11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根及capi自有环境/sudo。前任01a0e903原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；41直属历史Role accepted、inbox空。[#1650真实接手](https://github.com/wcyws/xui/issues/1650#issuecomment-5875549386)已闭合。[本轮原文](../archive/2026-09-29_USER_POLICY_COMMIT_TAKEOVER.md)/[接续记录](../archive/2026-09-29_POLICY_COMMIT_CONTINUATION.md)保存实际核验和Reference。
 
-下一最小产品[PM08 #1651](https://github.com/wcyws/xui/issues/1651)：fresh冻结同次Install→F05成功后提交匹配策略，通过既有N08-F04/PM10 singleton保存同版完整七字段；安装/F05错误零提交，真实策略写错保成功安装/真实限制报告/旧策略和cause。只给deploy组合与必要验证/领域文档权限，PM独占Worker/产品验收合并，尚未启动不冒报Active。原始来源/运行记录与必要恢复仍后继，不称完整Apply/ready、不提前写策略求Plan，不将全部缺口塞一片。
+下一最小产品[PM08 #1651](https://github.com/wcyws/xui/issues/1651)：fresh冻结同次Install→F05成功后提交匹配策略，通过既有N08-F04/PM10 singleton保存同版完整七字段；安装/F05错误零提交，真实策略写错保成功安装/真实限制报告/旧策略和cause。只给deploy组合与必要验证/领域文档权限，PM独占Worker/产品验收合并。PM08-1651已由统一create实际启动，thread01a0e929-cc5a-70b1-aeb6-bfe0bdad7b10/首turn01a0e929-cd2a-7383-a432-a0869b922ed4，App Server/turn_context双核Sol/max、danger-full-access/never、assigned原node-traffic树和基线#1653 29573a40；当前fresh/冻结中，尚未产品交付。原始来源/运行记录与必要恢复仍后继，不称完整Apply/ready、不提前写策略求Plan，不将全部缺口塞一片。
 
 前片[PM08 #1644](https://github.com/wcyws/xui/issues/1644) CLOSED / [#1649](https://github.com/wcyws/xui/pull/1649) MERGED96d67384，已生产调用同次Install成功结果→F05。PM固定独立官方Xray/生产Bundle/Node DB验证1PASS、0FAIL-SKIP，安装错零F05、真实F16后续错保6条已提交报告；受控Start harness非生产systemd/Agent。PM delivery334 accepted/自然final/精确归档，Worker由PM独占自然收口，产品分支/Worker树已回收。完整提交/tree/取版/README四处一次授权证据保留于[前片记录](../archive/2026-09-29_BUNDLE_ENFORCEMENT_CONTINUATION.md)，不重做已交能力或唤醒旧Role。
 
