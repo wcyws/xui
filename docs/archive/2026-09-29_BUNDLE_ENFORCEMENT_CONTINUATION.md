@@ -29,3 +29,7 @@ Supervisor `01a0e903-37cd-78b0-a093-c1c5c959dbb5` / turn `01a0e903-3835-7e73-b2b
 原node-traffic树fresh为clean detached3c3b9bed，无未完成直属Role依赖，按用户明确移交准备新PM唯一分支，不因名称重建。共享根本人文档分支用后回detached；main名占用旧managed树、共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads保全，#1498不阻塞主线。
 
 派遣前fresh四公开Zcode标签均空，实读Reserve287/288/289/292，本片无新manifest ID/UI DTO/PM16 brief/PM15 formatter触发；Apply主线必需禁投，none。观察40remote heads/35openPR，四无PRheads为明确保全，数量非live常量。新PM从本轮发布版本实际取得，后续在途版本按统一通信核回执。
+
+## PM实际启动与版本
+
+全局[#1646](https://github.com/wcyws/xui/pull/1646) merge e6e514756731abe2775a97d5376567bce28e7f41（doc7d547751），四文档原文逐字/239本地文件引用/diff通过。共享根同步后文档local/remote分支已回收。新PM08-1644 thread01a0e90a-ceec-7bb1-afb4-674d439434cb/首turn01a0e90a-cfc0-77b1-937f-3a018faafbb6从该版本及唯一产品分支实际启动，App Server/turn_context双核Sol/max、danger-full-access/never、assigned原node-traffic树；rollout存在且显式modelProviders=[]列表可见。[真实启动回执](https://github.com/wcyws/xui/issues/1644#issuecomment-5875080185)，本地pm-start-verified.json。当前仅启动，精确取版、冻结和产品交付待PM报告。

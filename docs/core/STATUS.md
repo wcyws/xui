@@ -6,9 +6,7 @@
 
 当前Supervisor `01a0e903-37cd-78b0-a093-c1c5c959dbb5` 已实取最终#1641 3c3b9bed及11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根及capi自有环境/sudo。前任01a0e8df自然completed/error=null、最后final交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；40直属历史Role accepted、inbox空。[#1643真实接手](https://github.com/wcyws/xui/issues/1643#issuecomment-5875039007)已闭合。[本轮原文](../archive/2026-09-29_USER_BUNDLE_ENFORCEMENT_TAKEOVER.md)/[接续记录](../archive/2026-09-29_BUNDLE_ENFORCEMENT_CONTINUATION.md)保存实际核验、Reference与范围。
 
-新[PM08 #1644](https://github.com/wcyws/xui/issues/1644)准备派遣：N08-F06内部最小生产组合把同次Install成功结果交F05，消费原始/有效JSON、真实Plan/Core/API/boot并返回真实限制报告。PM fresh后冻结最薄接口；F05通过既有公开API写F16属于本片，策略/来源/运行记录提交与必要恢复仍后继。未启动/未交产品前不记完成。原node-traffic clean detached3c3b9bed继续明确移交。普通技术自主，新ownership/架构冲突才Reviewer，不继承前任停派。
-
-前任Supervisor `01a0e8df-679b-74b2-a2d0-a44e49357604` 的前片完成证据如下。
+新[PM08 #1644](https://github.com/wcyws/xui/issues/1644)已实际启动：N08-F06内部最小生产组合把同次Install成功结果交F05，消费原始/有效JSON、真实Plan/Core/API/boot并返回真实限制报告。PM正fresh并冻结最薄接口；F05通过既有公开API写F16属于本片，策略/来源/运行记录提交与必要恢复仍后继。thread01a0e90a-ceec-7bb1-afb4-674d439434cb/首turn01a0e90a-cfc0-77b1-937f-3a018faafbb6，Sol/max、danger-full-access/never、rollout与跨provider列表已核。原node-traffic树基线e6e51475/唯一codex/pm08-n08-f06-bundle-enforcement-1644分支，产品尚未交付。普通技术自主，新ownership/架构冲突才Reviewer，不继承前任停派。
 
 前任Supervisor `01a0e8df-679b-74b2-a2d0-a44e49357604` 已实际fresh取得#1636最终2664bbeb及10canonical blobs，Astra/high、danger-full-access/never、capi自有环境/sudo与assigned根双核。创建者01a0e8b6自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR、精确归档并跨provider archived列表读回；39直属历史Role accepted、inbox空。[#1635真实接手](https://github.com/wcyws/xui/issues/1635#issuecomment-5874422828)已闭合。完整[本轮原文](../archive/2026-09-29_USER_BUNDLE_INSTALL_TAKEOVER.md)/[接续记录](../archive/2026-09-29_BUNDLE_INSTALL_CONTINUATION.md)保全，继续产品不继承前任停派。
 
