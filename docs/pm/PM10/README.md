@@ -135,6 +135,12 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
+## 当前任务：N06-F05 完整限制计划执行
+
+[#1598](https://github.com/wcyws/xui/issues/1598) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。新正式 PM `PM10-1598` 在用户移交的唯一 `codex/pm10-n06-f05-execution-1598` 分支处理；基线已安全快进取得全局纯文档 `e2d88c2f`（STATUS blob `1fe55634`、接续 blob `08a093bc`）。本轮[冻结任务](workers/n06-f05-apply-enforcement-plan.md)给出具体 API、同 Core 运行代差异与重建全量分支、精确 Worker 路径、实际 Reference/provider-consumer、F16 报告边界和最小官方 Xray/生产 Node DB 证明。唯一 Worker 将从冻结提交的干净 detached 树启动；产品验收、唯一 PR 合并和下游交接由本 PM 完成。
+
+当前代码的 F01/F06–F10、F15/F16/F17 与 PM08 原始 Bundle 来源均已交；来源 helper 无 production caller，Plan 无认证，持久报告不是当前 Core 事实。F05 本片消费 caller 同版原始 JSON/实际 Core 与 Agent API 绑定、真实重建结果；日常仅凭同 boot 完成收据与 F17 报告做差异，Hysteria 变化经 F08 一次重启后转全量重施加，Node A 恢复整 handler 先重建而非 F07 加用户。完整 Apply/Agent/资格同步仍由后继 owner 接线，本片不以 `ApplyReport.Complete` 冒称产品 ready。catalog 的 F05 语义字段及 F05→F17/F04/F10 真实调用边由 PM 收口给 Supervisor 精确建议，未获路径授权不改全局 catalog。
+
 ## 已验收子片：N06-F10 节点 A 耗尽禁用全部业务流量
 
 [#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`、[PR #1589](https://github.com/wcyws/xui/pull/1589)，冻结起点 `31d02b76`、合同提交 `a93219d0`。先行 F09 终态纯文档 `729eae81` 已由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)。唯一 Worker `WORKER-PM10-1587` 从干净 detached `a93219d0` 启动，原生 thread `01a0e7ba-b3a0-7223-ae9b-fbc7eb2c456b`、首个非空 turn `01a0e7ba-b477-70f3-b747-8a58a642874d`，实核 `gpt-6-sol/high`、danger-full-access/never，并实际读取、集成 README-only `57a06234` 后回执。产品提交 `a4b9197a` 原样集成至 PM 固定产品 head；Worker delivery #268 已接受，turn 自然 `completed/error=null`。合并与资源终态以 #1587 交付包为准。
@@ -360,6 +366,7 @@ Zcode: none（#1502 自然派遣和本片验收收口均 fresh 核公开 Issue/P
 固定版本交付与独有验证由下列任务链接到原 Issue/PR/commit；日常接口说明以本地 current 文档为准，不从历史 Session/分支恢复已结束任务。
 
 - [n03-f17-enforcement-list](workers/n03-f17-enforcement-list.md)
+- [n06-f05-apply-enforcement-plan](workers/n06-f05-apply-enforcement-plan.md)
 - [n03-f15-enforcement-get](workers/n03-f15-enforcement-get.md)
 - [n03-f16-enforcement-upsert](workers/n03-f16-enforcement-upsert.md)
 - [n06-f04-evaluate-client-policy](workers/n06-f04-evaluate-client-policy.md)
