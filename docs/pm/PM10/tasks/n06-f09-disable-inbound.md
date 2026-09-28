@@ -56,3 +56,14 @@ Worker 从 `docs/README.md` 唯一链读完整 `USER_REQUIREMENTS`/`DELIVERY`，
 ## 实施与验收证据
 
 PM08 provider 已交付并由 PM10 实取；本片仍待唯一 Worker 的 allowlist 产品提交、PM 独立固定-head 验收和真实 quota→provider→pinned Core 消费证明。本段在实际发生时记录，不把冻结、工具发布或文档发布算完成。provider 交付证据：[PM08 验收](https://github.com/wcyws/xui/pull/1580#issuecomment-5865460637)、[最终包](https://github.com/wcyws/xui/issues/1575#issuecomment-5865465083)。
+
+## Worker 实施证据
+
+- 实际 Worker detached HEAD 基于冻结提交 `aee452dc09ee1d54142947d828e58a9a83f4711d`；实现范围仅新增 `internal/node/quota/disable_inbound.go`、`disable_inbound_test.go`、`disable_inbound_integration_test.go` 与本任务文件。
+- `DisableInbound` 保留冻结签名和 `InboundRemover` seam：从同次 `EnforcementPlan` 按稳定 `InboundID` 唯一解析实际 `XrayTag`/`Protocol`，在同次完整 JSON 的 `inbounds` 中核 tag 唯一、协议一致，仅接受 `vless`/`hysteria`；API/缺失/重复/冲突/非法输入在 provider 前返回错误。成功路径对实际 tag 只调用一次 `RemoveInbound`，provider cause 以 `%w` 保留并带稳定 ID/tag/protocol 上下文。
+- Reference/依赖版本实际取得：官方 Xray Reference `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；PM08 provider 已集成提交 `505ec4e0dce83580aafa000f36b519e192ebc6a3`；pinned binary `/work/xui/.local/pm08-n04-f07-1524/xray` 版本 `26.7.28 / 5ca6f4b`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
+- `export PATH=/usr/local/go/bin:$PATH; gofmt -w internal/node/quota/disable_inbound.go internal/node/quota/disable_inbound_test.go internal/node/quota/disable_inbound_integration_test.go`：PASS；`git diff --check`：PASS。
+- `export PATH=/usr/local/go/bin:$PATH; go test ./internal/node/quota -run '^TestDisableInbound' -count=1 -v`：4 个定向单测组 PASS；未设置 `XRAY_BINARY` 时 pinned 集成测试按合同 SKIP。
+- `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run '^TestDisableInboundAgainstPinnedXray$' -count=1 -timeout=180s -v`：PASS；真实 quota consumer→`xray.NewUserProvider(endpoint).RemoveInbound`→pinned Core，调用前目标/控制业务入站均认证往返且 API 响应，调用后目标新连接失败、控制业务入站与 API 仍可用。
+
+本片仍不实现 N06-F05/F10、完整 Apply/Push/Agent/资格同步或业务 ready；PM10 需在固定 commit 上独立验收并负责产品分支、PR、Issue/#715、下游交接及 Worker 收口。
