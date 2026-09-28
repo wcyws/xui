@@ -343,6 +343,137 @@ BEGIN SELECT RAISE(ABORT, 'restored record write failure'); END`); err != nil {
 	if source, err := os.ReadFile(conflictingSource); err != nil || !bytes.Equal(source, newWire) {
 		t.Fatalf("second attempt did not retain new original wire: %v", err)
 	}
+
+	var blockedAPI net.Listener
+	runtime.afterStop = func() error {
+		if blockedAPI != nil {
+			return nil
+		}
+		var listenErr error
+		blockedAPI, listenErr = net.Listen("tcp", apiAddress)
+		return listenErr
+	}
+	beforeStops, beforeStarts := runtime.stops, runtime.starts
+	commandsPath := filepath.Join(root, "systemctl.commands")
+	beforeCommands, err := os.ReadFile(commandsPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unavailable, unavailableErr := InstallMatchedBundleWithFailureOutcome(ctx, input)
+	joined, ok = unavailableErr.(interface{ Unwrap() []error })
+	if !ok || len(joined.Unwrap()) != 2 ||
+		!strings.Contains(joined.Unwrap()[0].Error(), "phase=start") ||
+		!strings.Contains(joined.Unwrap()[1].Error(), "phase=start") {
+		t.Fatalf("failed application and recovery causes: %v", unavailableErr)
+	}
+	if unavailable.RuntimeState != bundle.RuntimeStateUnavailable || unavailable.RunningRevisionID != "" ||
+		unavailable.FailureRecorded != nil || unavailable.RunningRecord.FailurePhase != "install" ||
+		unavailable.Recovery == nil || unavailable.Recovery.Restored || unavailable.Recovery.FailurePhase != "install" ||
+		unavailable.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check.TestResult.ExitCode != 0 ||
+		unavailable.Recovery.Install.Check.TestResult.ExitCode != 0 ||
+		unavailable.Recovery.RevisionID != oldID || unavailable.Recovery.Plan.NodeID != nodeID ||
+		runtime.stops != beforeStops+2 || runtime.starts != beforeStarts+2 {
+		t.Fatalf("zero PID after two real Start failures lost partial facts: %#v, %v", unavailable, unavailableErr)
+	}
+	if blockedAPI == nil {
+		t.Fatal("controlled API listener was not installed after stopping the old Core")
+	}
+	commands, err := os.ReadFile(commandsPath)
+	if err != nil || strings.Count(string(commands[len(beforeCommands):]), "show\n") != 5 {
+		t.Fatalf("expected one final status observation after two Stop/Start attempts: %q, %v", commands[len(beforeCommands):], err)
+	}
+	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
+		t.Fatalf("unavailable observation replaced old source row: %#v, %v", got, err)
+	}
+	if source, err := ReadCurrentBundle(dbPath, running, configured); err != nil ||
+		source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
+		t.Fatalf("unavailable observation lost the old original source: %v", err)
+	}
+	if got, err := policy.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(got, newPolicy) {
+		t.Fatalf("unavailable observation changed current policy: %#v, %v", got, err)
+	}
+	if got, err := counter.Get(scope); err != nil || !reflect.DeepEqual(got, beforeCounter) {
+		t.Fatalf("unavailable observation changed cycle, cumulative, or raw counter: %#v, %v", got, err)
+	}
+	if rows, err := reports.List(); err != nil || len(rows) != 7 {
+		t.Fatalf("unavailable observation changed F05 reports: %v", err)
+	}
+	if err := blockedAPI.Close(); err != nil {
+		t.Fatal(err)
+	}
+	runtime.afterStop = nil
+	if status, err := runtime.StartConfiguredCore(ctx, configured); err != nil || status.PID <= 0 {
+		t.Fatalf("restart controlled old Core for positive PID observation: %#v, %v", status, err)
+	}
+	activeBeforePositive, err := os.ReadFile(active)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("XUI_STOP_IGNORED", "1")
+	beforeStops, beforeStarts = runtime.stops, runtime.starts
+	positive, positiveErr := InstallMatchedBundleWithFailureOutcome(ctx, input)
+	joined, ok = positiveErr.(interface{ Unwrap() []error })
+	if !ok || len(joined.Unwrap()) != 2 || positive.RuntimeState != bundle.RuntimeStateUnknown ||
+		positive.RunningRevisionID != "" || positive.FailureRecorded != nil || positive.Recovery == nil ||
+		positive.RunningRecord.FailurePhase != "install" || positive.Recovery.FailurePhase != "install" ||
+		positive.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check.TestResult.ExitCode != 0 ||
+		positive.Recovery.Install.Check.TestResult.ExitCode != 0 ||
+		positive.Recovery.Install.StopStatus.PID <= 0 ||
+		runtime.stops != beforeStops+2 || runtime.starts != beforeStarts {
+		t.Fatalf("positive PID must remain unknown with both original causes: %#v, %v", positive, positiveErr)
+	}
+	if status, err := xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx); err != nil || status.PID <= 0 {
+		t.Fatalf("controlled Stop left the managed Core running: %#v, %v", status, err)
+	}
+	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, activeBeforePositive) {
+		t.Fatalf("positive PID failure changed effective config: %v", err)
+	}
+
+	systemctlPath := filepath.Join(root, "systemctl")
+	script, err := os.ReadFile(systemctlPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	showCount := filepath.Join(root, "observe-show-count")
+	if err := os.WriteFile(showCount, []byte("0\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("XUI_OBSERVE_SHOW_COUNT", showCount)
+	withReadError := strings.Replace(string(script), "show)\n  case", `show)
+  count=$(cat "$XUI_OBSERVE_SHOW_COUNT")
+  count=$((count + 1))
+  echo "$count" > "$XUI_OBSERVE_SHOW_COUNT"
+  if [ "$count" -eq 3 ]; then exit 37; fi
+  case`, 1)
+	if withReadError == string(script) {
+		t.Fatal("controlled systemctl show branch was not found")
+	}
+	if err := os.WriteFile(systemctlPath, []byte(withReadError), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	unknown, observeErr := InstallMatchedBundleWithFailureOutcome(ctx, input)
+	joined, ok = observeErr.(interface{ Unwrap() []error })
+	if !ok || len(joined.Unwrap()) != 3 || !strings.Contains(joined.Unwrap()[2].Error(), "phase=observe") ||
+		unknown.RuntimeState != bundle.RuntimeStateUnknown || unknown.RunningRevisionID != "" ||
+		unknown.FailureRecorded != nil || unknown.Recovery == nil || unknown.Recovery.Restored {
+		t.Fatalf("status read failure must retain all three causes and partial facts: %#v, %v", unknown, observeErr)
+	}
+	var exitErr *exec.ExitError
+	if !errors.As(joined.Unwrap()[2], &exitErr) || exitErr.ExitCode() != 37 {
+		t.Fatalf("status read cause was not preserved: %v", joined.Unwrap()[2])
+	}
+	if count, err := os.ReadFile(showCount); err != nil || strings.TrimSpace(string(count)) != "3" {
+		t.Fatalf("status read count: %q, %v", count, err)
+	}
+	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
+		t.Fatalf("observation read failure changed old row: %#v, %v", got, err)
+	}
+	if got, err := policy.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(got, newPolicy) {
+		t.Fatalf("observation read failure changed current policy: %#v, %v", got, err)
+	}
+	if got, err := counter.Get(scope); err != nil || !reflect.DeepEqual(got, beforeCounter) {
+		t.Fatalf("observation read failure changed counter: %#v, %v", got, err)
+	}
 	if err := db.Close(); err != nil {
 		t.Fatal(err)
 	}
