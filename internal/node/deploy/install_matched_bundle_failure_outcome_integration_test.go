@@ -185,7 +185,7 @@ func TestInstallMatchedBundleWithFailureOutcomeProductionRecovery(t *testing.T) 
 	}
 	old, err := InstallMatchedBundleWithFailureOutcome(ctx, input)
 	if err != nil || old.RuntimeState != bundle.RuntimeStateApplied || old.RunningRevisionID != oldID ||
-		old.Recovery != nil || old.RunningRecord.Recorded == nil ||
+		old.Recovery != nil || old.FailureRecorded != nil || old.RunningRecord.Recorded == nil ||
 		!old.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete {
 		t.Fatalf("old revision through new entry: state=%s id=%s phase=%s err=%v", old.RuntimeState, old.RunningRevisionID, old.RunningRecord.FailurePhase, err)
 	}
@@ -221,7 +221,7 @@ func TestInstallMatchedBundleWithFailureOutcomeProductionRecovery(t *testing.T) 
 	beforeStops := runtime.stops
 	bad, badErr := InstallMatchedBundleWithFailureOutcome(ctx, badInput)
 	if badErr == nil || !errors.Is(badErr, xray.ErrConfigInvalid) || bad.RuntimeState != bundle.RuntimeStateUnknown ||
-		bad.RunningRevisionID != "" || bad.Recovery != nil || bad.RunningRecord.FailurePhase != "install" ||
+		bad.RunningRevisionID != "" || bad.Recovery != nil || bad.FailureRecorded != nil || bad.RunningRecord.FailurePhase != "install" ||
 		bad.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check.TestResult.ExitCode != 23 || runtime.stops != beforeStops {
 		t.Fatalf("official pre-Stop rejection: state=%s phase=%s stops=%d err=%v", bad.RuntimeState, bad.RunningRecord.FailurePhase, runtime.stops, badErr)
 	}
@@ -230,17 +230,14 @@ func TestInstallMatchedBundleWithFailureOutcomeProductionRecovery(t *testing.T) 
 	}
 
 	input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = newReceived
-	if _, err := db.Exec(`CREATE TRIGGER reject_running_config_update BEFORE UPDATE ON running_config
-BEGIN SELECT RAISE(ABORT, 'running config write failure'); END`); err != nil {
+	conflictingSource := currentBundlePath(dbPath, newID)
+	if err := os.WriteFile(conflictingSource, oldWire, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	failed, applyErr := InstallMatchedBundleWithFailureOutcome(ctx, input)
-	var domainErr *derrors.DomainError
-	if applyErr == nil || !errors.As(applyErr, &domainErr) || domainErr.Err == nil ||
-		!errors.Is(applyErr, domainErr.Err) ||
-		!strings.Contains(domainErr.Err.Error(), "running config write failure") ||
-		failed.RunningRecord.FailurePhase != "record" || failed.RunningRecord.Recorded != nil ||
-		!failed.RunningRecord.SourceRetention.SourceRetained ||
+	if applyErr == nil || !errors.Is(applyErr, ErrCurrentBundleSourceMismatch) ||
+		failed.RunningRecord.FailurePhase != "source" || failed.RunningRecord.Recorded != nil ||
+		failed.RunningRecord.SourceRetention.SourceRetained ||
 		!failed.RunningRecord.SourceRetention.PolicyCommit.Policy.Applied ||
 		!failed.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
 		len(failed.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Recorded) != 7 ||
@@ -249,7 +246,7 @@ BEGIN SELECT RAISE(ABORT, 'running config write failure'); END`); err != nil {
 		!bytes.Contains(failed.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.EffectiveConfig, []byte(`"loglevel":"warning"`)) ||
 		!failed.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.ConfigReplaced ||
 		failed.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.RebuiltStatus.PID <= 0 {
-		t.Fatalf("record failure lost prior facts or SQLite cause: phase=%s err=%v", failed.RunningRecord.FailurePhase, applyErr)
+		t.Fatalf("source retention failure lost prior facts or cause: phase=%s err=%v", failed.RunningRecord.FailurePhase, applyErr)
 	}
 	if failed.Recovery == nil || !failed.Recovery.Restored || failed.Recovery.FailurePhase != "" ||
 		failed.Recovery.RevisionID != oldID || failed.RuntimeState != bundle.RuntimeStateRestored || failed.RunningRevisionID != oldID ||
@@ -259,11 +256,20 @@ BEGIN SELECT RAISE(ABORT, 'running config write failure'); END`); err != nil {
 		failed.Recovery.Enforcement.CoreBootID == failed.RunningRecord.SourceRetention.PolicyCommit.Enforcement.CoreBootID {
 		t.Fatalf("old revision was not truly recovered: state=%s id=%s phase=%s", failed.RuntimeState, failed.RunningRevisionID, failed.Recovery.FailurePhase)
 	}
-	if source, err := os.ReadFile(currentBundlePath(dbPath, newID)); err != nil || !bytes.Equal(source, newWire) {
-		t.Fatalf("new original wire was not retained before record failure: %v", err)
+	wantFailure := stateslots.RunningConfigState{
+		RequestedRevisionID: newID, RunningRevisionID: oldID,
+		CoreType: failed.Recovery.CoreType, CoreVersion: failed.Recovery.CoreVersion,
+		BinaryPath: failed.Recovery.Core.Binary, ConfigPath: failed.Recovery.Core.ConfigPath,
+		RuntimeState: bundle.RuntimeStateRestored, Status: bundle.StatusFailed,
 	}
-	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &oldRunning) {
-		t.Fatalf("record failure or recovery changed persistent old row: %#v, %v", got, err)
+	if !reflect.DeepEqual(failed.FailureRecorded, &wantFailure) {
+		t.Fatalf("restored failure was not reported as persisted: %#v", failed.FailureRecorded)
+	}
+	if source, err := os.ReadFile(conflictingSource); err != nil || !bytes.Equal(source, oldWire) {
+		t.Fatalf("conflicting new source was silently overwritten: %v", err)
+	}
+	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
+		t.Fatalf("restored failure record did not retain old running identity: %#v, %v", got, err)
 	}
 	if source, err := ReadCurrentBundle(dbPath, running, configured); err != nil ||
 		source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) ||
@@ -300,6 +306,43 @@ BEGIN SELECT RAISE(ABORT, 'running config write failure'); END`); err != nil {
 	if keep, err := reports.Get(counters.TrafficScope{Type: "client", ID: "keep"}); err != nil || keep.Allowed {
 		t.Fatalf("restored F05 did not persist current denial of formerly allowed keep: %#v, %v", keep, err)
 	}
+	if err := os.Remove(conflictingSource); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER reject_applied_running_update BEFORE UPDATE ON running_config
+WHEN NEW.runtime_state = 'applied'
+BEGIN SELECT RAISE(ABORT, 'running config write failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER reject_restored_running_update BEFORE UPDATE ON running_config
+WHEN NEW.runtime_state = 'restored'
+BEGIN SELECT RAISE(ABORT, 'restored record write failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	writeFailed, bothErr := InstallMatchedBundleWithFailureOutcome(ctx, input)
+	joined, ok := bothErr.(interface{ Unwrap() []error })
+	if !ok || len(joined.Unwrap()) != 2 {
+		t.Fatalf("application and restored-record causes were not joined: %v", bothErr)
+	}
+	causes := joined.Unwrap()
+	var applyCause, recordCause *derrors.DomainError
+	if !errors.As(causes[0], &applyCause) || !errors.As(causes[1], &recordCause) ||
+		!strings.Contains(applyCause.Err.Error(), "running config write failure") ||
+		!strings.Contains(recordCause.Err.Error(), "restored record write failure") ||
+		!errors.Is(bothErr, &derrors.DomainError{Code: stateslots.CodeRunningConfigUpsertFailed}) ||
+		!strings.Contains(causes[1].Error(), "phase=restored-record") ||
+		writeFailed.RunningRecord.FailurePhase != "record" || writeFailed.RunningRecord.Recorded != nil ||
+		writeFailed.FailureRecorded != nil || writeFailed.Recovery == nil || !writeFailed.Recovery.Restored ||
+		writeFailed.RuntimeState != bundle.RuntimeStateRestored || writeFailed.RunningRevisionID != oldID ||
+		!writeFailed.Recovery.Enforcement.Complete || len(writeFailed.Recovery.Enforcement.Recorded) != 7 {
+		t.Fatalf("restored record write failure lost causes or recovery facts: %#v, %v", writeFailed, bothErr)
+	}
+	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
+		t.Fatalf("restored record write failure changed previous singleton: %#v, %v", got, err)
+	}
+	if source, err := os.ReadFile(conflictingSource); err != nil || !bytes.Equal(source, newWire) {
+		t.Fatalf("second attempt did not retain new original wire: %v", err)
+	}
 	if err := db.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -308,7 +351,7 @@ BEGIN SELECT RAISE(ABORT, 'running config write failure'); END`); err != nil {
 		t.Fatal(err)
 	}
 	defer reopened.Close()
-	if got, err := stateslots.NewRunningConfigRepo(reopened).Get(); err != nil || !reflect.DeepEqual(got, &oldRunning) {
+	if got, err := stateslots.NewRunningConfigRepo(reopened).Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
 		t.Fatalf("reopened running row changed: %#v, %v", got, err)
 	}
 	if got, err := statepolicy.NewRepository(reopened).CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(got, newPolicy) {

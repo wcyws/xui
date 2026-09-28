@@ -3,9 +3,11 @@ package deploy
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/node/quota"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
 
 type MatchedBundleFailureOutcomeInput struct {
@@ -16,6 +18,7 @@ type MatchedBundleFailureOutcomeInput struct {
 type MatchedBundleFailureOutcomeResult struct {
 	RunningRecord     MatchedBundleRunningRecordResult
 	Recovery          *ConfirmedConfigRecoveryResult
+	FailureRecorded   *stateslots.RunningConfigState
 	RuntimeState      bundle.RuntimeState
 	RunningRevisionID string
 }
@@ -62,5 +65,19 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 	}
 	result.RuntimeState = bundle.RuntimeStateRestored
 	result.RunningRevisionID = recovery.RevisionID
+	state := stateslots.RunningConfigState{
+		RequestedRevisionID: matched.Manifest.RevisionID,
+		RunningRevisionID:   recovery.RevisionID,
+		CoreType:            recovery.CoreType,
+		CoreVersion:         recovery.CoreVersion,
+		BinaryPath:          recovery.Core.Binary,
+		ConfigPath:          recovery.Core.ConfigPath,
+		RuntimeState:        bundle.RuntimeStateRestored,
+		Status:              bundle.StatusFailed,
+	}
+	if recordErr := input.RunningRecord.Running.Upsert(state); recordErr != nil {
+		return result, errors.Join(err, fmt.Errorf("deploy.InstallMatchedBundleWithFailureOutcome phase=restored-record: %w", recordErr))
+	}
+	result.FailureRecorded = &state
 	return result, err
 }
