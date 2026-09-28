@@ -7935,16 +7935,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完整Apply按最新限制构造有效用户后启动并报告失败恢复，尚未接线。#1607已交纯准备：按Node A/入站/成员决定同时过滤VLESS和Hysteria，保留允许用户原对象及其他配置，空clients明确[]。 |
-| Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文；已交纯准备xrayconfig.PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan)，输入为同次未过滤完整Xray JSON与真实F01完整Plan。caller负责revision/Core/策略来源配对，Plan不是认证来源。 |
-| Output | 完整Apply的RuntimeApplyResult仍后继；已交准备返回([]byte,error)有效候选，可观察tag/protocol/成员错配为nil,error，无部分产物。 |
+| Responsibility | 完整Apply按最新限制构造有效用户后启动并报告失败恢复，尚未接线。#1607已交纯准备：按Node A/入站/成员同时过滤VLESS/Hysteria，保允许用户原对象及其他配置，空clients明确[]。#1612已交真实入站统计身份只读provider，F05消费仍后继。 |
+| Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文；已交PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan)取同次未过滤完整Xray JSON与真实F01 Plan。已交NewUserProvider(actualAPIEndpoint).GetInboundUserEmails(ctx,actualTag)取caller显式context/实际API/tag。caller负责revision/Core/原始与有效配置/Plan同次配对及独占窗口；Plan与读取身份均不是认证来源。 |
+| Output | 完整RuntimeApplyResult仍后继。准备返回([]byte,error)有效候选、错配nil,error无部分产物；读取返回([]string,error)当前全体原样统计email，合法空集非nil，未知tag/dial/RPC/context保真实cause，顺序不保证、不归一化/去重。 |
 | Caller / actor | N08-F06 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05 |
-| State / side effect | 已交准备不改原始JSON、不写有效文件/policy/F16/running状态、不启停Core，不证明ready；无production caller。P0解析在deploy/xrayconfig避开现有quota测试→deploy→quota环，Bundle共享边界保持中立。完整Apply及F05预过滤消费仍后继，现有调用边保持规划关系。 |
-| Result / debug | 完整Apply仍须按限制启动并报告真实恢复状态；已交准备以effective Xray config上下文返回配对/JSON错误，不吞错、不输出认证；没有新增事件码。 |
-| Minimal verification | #1607 fixed f3022a16/final bfbb134a：PM独立生产七字段策略/Node CycleUsage/真实F01→双协议候选→官方Xray26.7.28 TestConfig，1PASS/0FAIL-SKIP；允许认证/其他配置/原始输入保持、A耗尽显式[]、错配零产物，quota测试包编译PASS。仅纯准备。 |
+| State / side effect | 纯准备保持原始JSON；运行读取经一次官方HandlerService.GetInboundUsers只投影email，不返回认证或改变用户。两子能力不写有效文件/policy/F16/running，不启停Core、不证明ready，无production caller。P0准备在deploy/xrayconfig避开现有测试导入环，Bundle中立；读取不改N04-F05进程快照，不新加锁/缓存/重试。完整Apply及F05预过滤/混合重建消费仍后继，已有调用边保持规划关系。 |
+| Result / debug | 准备以effective Xray config上下文返回配对/JSON错误；读取以GetInboundUserEmails/endpoint/phase包装真实cause，不返回认证。无新事件码；完整Apply仍须报告真实运行与恢复结果。 |
+| Minimal verification | #1607 fixedf3022a16/finalbfbb134a真实F01/Node计数→双协议候选→官方Xray检查1PASS。#1612 fixed448dc28b→4058bb93仅global docs→final1a4697eb仅README/task，final/mergeb605c57b树一致；PM独立官方Xray26.7.28用户变化/空集/只读保持/错误cause定向4PASS/0FAIL-SKIP，两个生成文件逐字节再生。两子能力均无production caller。 |
 
-具体签名、Reference与固定验收见 [PM08 N07-F04准备子片](../pm/PM08/workers/n07-f04-effective-core-config.md)；实现路径 `internal/node/deploy/xrayconfig/effective_core_config.go`。完整 `ApplyRunningConfig` 名称、owner及现有规划调用边保持。
+具体签名、Reference与固定验收见 [PM08 N07-F04准备子片](../pm/PM08/workers/n07-f04-effective-core-config.md)；实现路径 `internal/node/deploy/xrayconfig/effective_core_config.go`。运行读取见 [PM08 #1612任务](../pm/PM08/workers/n07-f04-runtime-users-1612.md)，路径 `internal/node/xray/get_inbound_user_emails.go`。完整 `ApplyRunningConfig` 名称、owner及现有规划调用边保持，关联子能力不新造Function。
 
 
 ## N07-F07 — `DeleteUnusedCoreVersion(version)`
