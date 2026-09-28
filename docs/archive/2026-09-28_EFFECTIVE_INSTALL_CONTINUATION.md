@@ -29,3 +29,9 @@ Supervisor `01a0e8b6-25ec-7d13-a4e6-c7fe5559c3d2`、首turn `01a0e8b6-2659-78f1-
 本轮派遣前fresh观察40remote heads/35openPR，四无PR zcode heads为指定保全，无未解释孤儿。四公开标签空；Reserve287/288/289/292实读，无新Reference manifest/UI DTO/PM16 brief/PM15 formatter触发；Apply为主线必需且禁止投递，Zcode none。数字只是观察。
 
 本轮全局版本由新PM实际fetch/read/集成回执；未来发送前核接收Role仍有未完成任务，不为全局最终文档唤醒已交付Role。已批准的旧F05循环删除只在原授权范围有效，不重问也不扩大。
+
+## 新PM实际启动
+
+启动全局#1630 merge `3d1b3b2db1cc2b7fc14a15a84924b55024d772d1`（doc291d40e2），四文档/230本地文件引用、原文逐字与diff检查通过。共享根已回detached最终main；本地/远端文档分支核已回收，main名称保全冲突仅影响gh本地切换，不影响实际merge。
+
+PM08-1628 thread `01a0e8c0-1f50-7322-b6db-1eed7c7f8ab3`、首turn `01a0e8c0-202b-7600-baae-add17ff82ec8` 已在原node-traffic树/唯一codex/pm08-n07-f04-effective-install-1628分支/3d1b3b2d实际启动。App Server/turn_context双核Sol/max、danger-full-access/never及assigned cwd；显式modelProviders=[]列表可见，rollout存在。实际启动证据 `.local/supervisor-effective-install-20260928/pm-start-verified.json`，[#1628回执](https://github.com/wcyws/xui/issues/1628#issuecomment-5873805612)。此时fresh/冻结，启动不等于完成；PM随后实际取版与冻结通过原消息箱回执。动态同步任务[#1631](https://github.com/wcyws/xui/issues/1631)。
