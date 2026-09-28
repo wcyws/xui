@@ -135,15 +135,17 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前任务：N06-F05 有效输入消费
+## 已验收子片：N06-F05 有效输入消费
 
 [#1620](https://github.com/wcyws/xui/issues/1620) / tracking [#715](https://github.com/wcyws/xui/issues/715) / 主线 [#1403](https://github.com/wcyws/xui/issues/1403)。正式 `PM10-1620` 在用户明确移交的原 node-traffic 树和唯一 `codex/pm10-n06-f05-effective-inputs-1620` 分支接续；原基线 `15fa2908`，已实际读取并快进 #1623 纯文档至 `36f70d30`。本片的[冻结合同与 Reference](workers/n06-f05-effective-inputs.md)从已交 F05、PM08 `xrayconfig.PrepareEffectiveConfig` 与 `xray.NewUserProvider(actualAPIEndpoint).GetInboundUserEmails` 出发，N06-F08 的必要输入调整属于同一直接调用片。
 
 F05 的新输入把同次原始完整 JSON 认证来源、当前 Plan 的有效候选与实际 Core/API/boot/revision 明确分开；caller 持独占窗口。预过滤启动核有效文件与真实用户集合，不多余 Remove 已缺 VLESS 或重复 F08 重建；混合 F08 以双协议均已过滤的整份候选置入、至多一次所需重启，再读真实用户核结果后写 F16/`Complete`。纯 VLESS Node A 恢复先核实际有效文件符合当前 Plan，否则由 PM08 caller 先置入或受控重建。日常 F06/F07 真错、F10 整 handler 禁用、部分动作/报告和 cause 保留。完整 N07-F04/N08-F06 文件检查/置入/启停/失败恢复、来源/F05 production caller/运行记录、Agent/IPC/周期/F12 仍属后继，不把 F05 `Complete` 当完整 Apply ready。
 
-冻结合同/README `5f719b7fd72d28d89b01ec48d78ea685e27a7590` 已发布唯一 draft [PR #1624](https://github.com/wcyws/xui/pull/1624)。唯一 `WORKER-PM10-1620` 从该提交的项目干净 detached `/work/xui/.worktrees/pm10-n06-f05-effective-worker-1620` 正式创建，原生 thread `01a0e899-82e0-71a1-a37f-d807380aa8c0`、首个非空 turn `01a0e899-83a6-7d81-95c2-fe75eee6410b`；工具实际返回 `gpt-6-sol/high`、danger-full-access/never、rollout 已落盘，App Server 原生 cwd 列表可见。Worker 本人初报已核，已实际快进取得 README-only `8714f642` 和删除边界合同 `863c22c1`，产品证据待回。
+冻结合同/README `5f719b7fd72d28d89b01ec48d78ea685e27a7590` 已发布唯一 [PR #1624](https://github.com/wcyws/xui/pull/1624)。唯一 `WORKER-PM10-1620` 从该提交的项目干净 detached `/work/xui/.worktrees/pm10-n06-f05-effective-worker-1620` 正式创建，原生 thread `01a0e899-82e0-71a1-a37f-d807380aa8c0`、首个非空 turn `01a0e899-83a6-7d81-95c2-fe75eee6410b`；工具实际返回 `gpt-6-sol/high`、danger-full-access/never、rollout 已落盘，App Server 原生 cwd 列表可见。Worker 实际快进取得 README-only `8714f642`、删除边界合同 `863c22c1` 和授权合同 `039e971e`，产品/测试 `efc5d866e310c4aeb1278b01a1206a04b1c9d1b5`、任务证据 `9c8c9d3eb72e44d9740e71161941d7810f56299d` 在干净 detached 树交付；原 turn 自然 `completed/error=null`，PM 原样快进至 `9c8c9d3e`。
 
 本次用户经 Supervisor 明确单项批准：仅替换旧 `applyFullAllowed` 重建后对已被启动前过滤的拒绝 VLESS 再逐个调用 F06/记录 `remove_vless_user` 的循环，以实际运行用户/boot 核验后记 F16；日常同 boot F06/F07、Node A F10、真实错误与部分结果保持。精确代码范围、原作用/原因/影响与用户原文见[本片合同](workers/n06-f05-effective-inputs.md)；其他业务/备用流程删除不因此获准。
+
+PM 在固定产品 head `9c8c9d3eb72e44d9740e71161941d7810f56299d` 独立验收：固定官方 Xray `26.7.28/5ca6f4b`、SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；真实 `PrepareEffectiveConfig`→F05 的两个生产 Node DB/F01/Core 组合例 2 PASS，quota 定向五项（含预过滤配对、混合重建、日常热动作、F10/SQLite 部分失败与 F08 失败）5 PASS，均 0 FAIL/SKIP。`gofmt -l` 空、`git diff --check` 通过；PM quota 产品树 `3000342f0f5a080eb3d2840d039f8c2a5a201000` 与 Worker `efc5d866` 相同，新增组合测试 blob `0afd4559377a1ac70e7f86719c0c9796e923b074` 相同。受控 systemctl 仅管理测试 Core；完整有效文件置入/启停/失败恢复、来源/F05 production caller/运行记录、Agent/F12 仍由原 owner 接线，不称完整 Apply ready。
 
 ## 已验收子片：N06-F05 完整限制计划执行
 
