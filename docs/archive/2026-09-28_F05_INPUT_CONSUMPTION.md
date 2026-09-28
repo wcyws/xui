@@ -20,7 +20,7 @@
 
 PM允许产品路径限quota的apply_enforcement_plan*.go、必要apply_hysteria_client_changes*.go和本片窄配对/调用证明，及PM10 README/新worker任务，exact allowlist由PM冻结。PM独占Worker、固定产品独立验收/返修/唯一PR合并与Worker自然收口；Supervisor仅高层核对、文档与PM生命周期。没有授权旧业务删除。必要证明只覆盖预过滤VLESS、混合重建前后限制、A恢复前提及真实错误/部分报告，不重复旧片全矩阵。
 
-完整N07-F04/N08-F06的有效文件置入/检查/受控启停/失败恢复、F05 production caller、来源保留/真实运行记录、Agent/IPC/周期及F12继续由原owner后继，本片不包办；普通技术自主，新ownership/产品冲突才再上报或用针对性Reviewer。当前只创建了产品Issue，正式PM在启动文档合并和工作树准备后创建，启动事实另以真实回执更新。
+完整N07-F04/N08-F06的有效文件置入/检查/受控启停/失败恢复、F05 production caller、来源保留/真实运行记录、Agent/IPC/周期及F12继续由原owner后继，本片不包办；普通技术自主，新ownership/产品冲突才再上报或用针对性Reviewer。启动文档#1621已合15fa29087a8c4d2df47a79eba862fa7f81f496c5（doc dea3e387），四文档原文逐字比对、226本地引用/diff通过。随后在原node-traffic树准备唯一codex/pm10-n06-f05-effective-inputs-1620分支，新PM10-1620 thread01a0e88f-f8af-7f40-96b1-42df325a9a7d、首turn01a0e88f-f97c-7c52-926c-aa8795ad8ec1实际启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned cwd/基线一致，并显式跨provider列表读回。当前PM fresh/冻结中，尚无新产品交付，实际文档取得由PM回执。动态启动同步任务[#1622](https://github.com/wcyws/xui/issues/1622)。
 
 ## 资源与协作
 
