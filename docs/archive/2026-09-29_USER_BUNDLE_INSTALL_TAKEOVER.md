@@ -33,4 +33,3 @@ PM08-1628 thread01a0e8c0-1f50-7322-b6db-1eed7c7f8ab3、turn01a0e8c0-202b-7600-ba
 本轮已实际读官方Xray5ca6f4b7 main/run.go区分test/server.Start，3x-ui2730e4d internal/xray/process.go577-660、internal/web/service/xray.go1355-1412，采用候选检查后单文件置入与受控启动，不采用全局锁/商业DB/热应用失败重启fallback。先前用户只批准旧F05 applyFullAllowed重建后重复热删VLESS循环，已交#1624；不再询问该许可，也不扩大到新业务删除。完整单项原话保在USER_F05_INPUT_TAKEOVER，通俗解释不意味着技术选型都要用户设计。
 
 多轮Role通信后按current职责/框架/spec自检，重要用户原文同轮无损保全，文档一个canonical、允许路径主动维护，发布后相关在途Role实际fetch/read/集成回执；发送前先核接收Role仍有未完成任务，不为最终全局重启已交付Role。完成只认代码/文档/GitHub/真实调用和最小证明，不把预检/百分比/turn结束当业务完成。你后续需要交接时让已派PM自然完成，按Supervisor route。现在先只读fresh gate、写真实ready，等本任自然final后接手并持续推进。
-
