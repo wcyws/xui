@@ -51,4 +51,14 @@ Worker 从 assigned cwd 按 `docs/README.md` 唯一启动链完整读 USER_REQUI
 
 ## 实际启动与交付证据
 
-待唯一 Worker 启动后记录真实 thread/turn/路径/冻结 HEAD；产品实现与验收以之后的固定提交和真实结果填写。
+唯一 Worker `WORKER-PM10-1587` 的真实 thread 为 `01a0e7ba-b3a0-7223-ae9b-fbc7eb2c456b`，首个非空 turn 为 `01a0e7ba-b477-70f3-b747-8a58a642874d`。实际 assigned cwd 是 `/work/xui/.worktrees/pm10-n06-f10-worker-1587`；启动时干净 detached HEAD `a93219d0ac4065b47b866f805868965c4b4bdf48`，本 task blob `35cccae2f4099f227f9179f803ff69aa93a27a02`。App Server 原 thread/list 可见，实际 `gpt-6-sol/high`、danger-full-access/never，使用 `capi` 自有 HOME/CODEX_HOME/auth。F09 终态文档 `729eae818530820d09414e189a913968f80df9ef` 与工具 `a4fa287de8733f3a7babbd37837d1429a9fcc040` 均为启动 HEAD 祖先；live #1587 OPEN、唯一 #1589 OPEN。
+
+PM 在同一 PR 发布 README-only 启动事实 `57a06234924ba6a9b8d62271d3bac553f32ff154`。Worker 收到原会话指令 `pm10-1587-readme-57a06234` 后从唯一分支 fetch，核仅 `docs/pm/PM10/README.md` 改变，实际读当前任务及依赖段、核 blob `92d24d714240ace8f07e7d0f67e7d670e299fcde`，在干净 detached 树 fast-forward 集成至该 HEAD，并用该指令 ID 回执版本；task 原 blob 当时不变。
+
+实施仅新增 allowlist 中三个 F10 Go 文件并补本节证据。F10 首个 RPC 前核 Node A 的 `false/node_quota`、上下文/provider、同次完整 JSON 中全部 `vless`/`hysteria` 业务入站与 Plan 的稳定 ID/tag/协议一一对应；空成员仍是目标，API 排除。逐项复用 F09 的 `resolveInbound` 预核及 `DisableInbound` 执行，按 Plan 原序返回成功的原样稳定 ID；输入错零调用，首个真实错误保之前成功并以 `%w` 保留 F09/provider/Core/context cause，后项不执行。
+
+Reference 实际读取：`XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/proxyman/command/command.go`、`app/proxyman/inbound/inbound.go`、`main/commands/all/api/inbounds_remove.go`，采用按实际 tag 顺序移除、缺 handler 报错、首错停止；不采用 CLI 默认 endpoint 或从文件猜目标。`MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/xray/api.go`、`internal/web/service/inbound_disable.go`、`inbound_traffic_apply.go`、`inbound.go`，采用运行时按 tag 移除机制；不采用 DB enable 变更、失败后继续/重启、吞缺 handler 或其本地额度语义。未复制 Reference 代码。实际生产依赖是本树已交 F09 与 PM08 `internal/node/xray/remove_inbound.go`，没有修改 provider。
+
+验证环境：固定官方 binary `/work/xui/.local/pm08-n04-f07-1524/xray` 为 `Xray 26.7.28 / 5ca6f4b`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /usr/local/go/bin/go test ./internal/node/quota -run '^TestDisableNodeTraffic' -count=1 -timeout=180s -v`：PASS，5 个顶层定向测试、0 FAIL/SKIP。真实 F10→F09→生产 PM08 provider→该 Core：两个 VLESS 业务入站调用前认证往返，全部移除后两者新连接失败且 API 响应；另一真实 Core 用预先移除的第二 handler 证明首项成功 ID、第二项 RPC 错误及 API 保留。单测核混合 VLESS/Hysteria、空成员、API 排除、全集预核零调用、稳定 ID 原样/Plan 顺序、首错后项不动及 wrapped cause/context。`gofmt -l` 与 `git diff --check` 均 PASS。
+
+结果只证明当前 Core 的业务 handler 移除，不证明旧连接断开、重建后仍受限、Agent/SSH 端到端或业务 ready。F05 负责完整计划重施加和 ready；完整 Apply/Push/Agent/中心 B 同步仍是后继，PM 独占产品验收与目录、Issue/PR 收口。
