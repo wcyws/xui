@@ -21,6 +21,13 @@ message AlterInboundRequest {
 
 message AlterInboundResponse {}
 
+message RemoveInboundRequest {
+  string tag = 1;
+}
+
+message RemoveInboundResponse {}
+
 service HandlerService {
   rpc AlterInbound(AlterInboundRequest) returns (AlterInboundResponse) {}
+  rpc RemoveInbound(RemoveInboundRequest) returns (RemoveInboundResponse) {}
 }
