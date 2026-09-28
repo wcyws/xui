@@ -25,3 +25,7 @@ PM 允许路径限本次 xray reader/必要测试、最小 HandlerService proto/
 显式移交的 node-traffic 未归档活动树已核 clean detachedf5e5c96f，无活动 Role 依赖；由本任准备唯一新产品分支，复用原目录。共享根在自身唯一文档分支工作，不为取得 main 名触碰旧归档 managed 树。共享.local/c002锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads保全；#1498独立差异不阻塞。
 
 派遣前 GitHub fresh 40 remote heads/35 open PR，四个无 PR 的 zcode 引用均明确保全。四公开标签队列为空；Reserve287/288/289/292已实读，本片无新 Reference ID/UI DTO/PM16 brief/PM15 formatter，且为 quota/Apply 主线直接依赖，Zcode none。数量是本次观察，不作为后继常量。本任继续产品，不继承前任停派。
+
+## 新 PM 实际启动
+
+PM08-1612 已由统一 create 新建，thread `01a0e843-7dec-73f3-aa1e-b9b89755eb3f`、首 turn `01a0e843-7eca-7731-a875-5d25cb3e7794`；App Server/turn_context 双核 Sol/max、danger-full-access/never、assigned node-traffic，显式跨 provider 非归档列表可见。唯一分支 `codex/pm08-n07-f04-runtime-users-1612` 从已合启动文档 #1613 的 `2e79a683519e46659838a34e3b750f809ba5954b` 创建；当前先由 PM fresh 读版本并冻结，未报告 Worker 启动或产品交付。[启动证据](https://github.com/wcyws/xui/issues/1612#issuecomment-5871154101)在产品 Issue，后续全局协调归 [#1614](https://github.com/wcyws/xui/issues/1614)。
