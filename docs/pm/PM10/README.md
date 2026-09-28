@@ -135,11 +135,13 @@
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
 - `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
 
-## 当前任务：N06-F10 节点 A 耗尽禁用全部业务流量
+## 已验收子片：N06-F10 节点 A 耗尽禁用全部业务流量
 
-[#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`、[draft PR #1589](https://github.com/wcyws/xui/pull/1589)，冻结起点 `31d02b76`、合同提交 `a93219d0`。先行 F09 终态文档 `729eae81` 已推送并由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与最小真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)。唯一 Worker `WORKER-PM10-1587` 已在 `/work/xui/.worktrees/pm10-n06-f10-worker-1587` 的干净 detached `a93219d0` 创建，原生 thread `01a0e7ba-b3a0-7223-ae9b-fbc7eb2c456b`、首个非空 turn `01a0e7ba-b477-70f3-b747-8a58a642874d`，已核 `gpt-6-sol/high`、danger-full-access/never、独立列表可见；Worker 自身阅读/文档取版回执待核。
+[#1587](https://github.com/wcyws/xui/issues/1587) / [tracking #715](https://github.com/wcyws/xui/issues/715) / [主线 #1403](https://github.com/wcyws/xui/issues/1403)；正式 PM `PM10-1587`，唯一分支 `codex/pm10-n06-f10-node-1587`、[PR #1589](https://github.com/wcyws/xui/pull/1589)，冻结起点 `31d02b76`、合同提交 `a93219d0`。先行 F09 终态纯文档 `729eae81` 已由 Supervisor 实取。完整输入输出、目标覆盖、空目标、首错部分结果、Reference、Worker 精确路径与真实证明见[本任务](tasks/n06-f10-disable-node-traffic.md)。唯一 Worker `WORKER-PM10-1587` 从干净 detached `a93219d0` 启动，原生 thread `01a0e7ba-b3a0-7223-ae9b-fbc7eb2c456b`、首个非空 turn `01a0e7ba-b477-70f3-b747-8a58a642874d`，实核 `gpt-6-sol/high`、danger-full-access/never，并实际读取、集成 README-only `57a06234` 后回执。产品提交 `a4b9197a` 原样集成至 PM 固定产品 head；Worker delivery #268 已接受，turn 自然 `completed/error=null`。合并与资源终态以 #1587 交付包为准。
 
 F10 消费同次完整 `EnforcementPlan` 与真实 Xray JSON；只在节点决定为 `node_quota` 时，先核全体 P0 业务入站与 Plan 一一对应，再按 Plan 原序逐个调用已交 F09→PM08 RemoveInbound。返回本次已成功移除的原样稳定 `InboundID` 列表和 error；预核失败零调用，执行首错保真实 cause 和先前成功，不回滚/重试/缓存。所有业务入站当前运行 handler 移除后，API/Agent/SSH 管理保持；F05 仍负责 Core 重建后完整限制重施加和业务 ready，完整 Apply/Push/Agent/资格同步仍缺。本片不从 Plan 推导认证材料，不写配置、策略、账本或执行报告。
+
+PM 在固定产品 head `a4b9197a` [独立验收](https://github.com/wcyws/xui/pull/1589#issuecomment-5868837636)：定向 `^TestDisableNodeTraffic` 五项 PASS、零 FAIL/SKIP；真实 F10→F09→PM08 provider→固定官方 Xray 证明两个业务入站调用前认证往返、移除后均拒新连接且 API 仍响应，另一真实 Core 证明第二目标失败时首项成功列表与原 cause 保留。catalog 只同步 F10 六语义字段、真实签名与 F10→F09/F09 caller，ID/owner/points 不变。Zcode 为 `none`：F10 是 quota 主线必需依赖，四个公开 ready/review 队列为空，Reserve #287/#288/#289/#292 无触发。
 
 ## 已交付子片：N06-F09 真实入站禁用消费者
 
@@ -149,7 +151,7 @@ F10 消费同次完整 `EnforcementPlan` 与真实 Xray JSON；只在节点决�
 
 唯一 Worker `WORKER-PM10-1572` 从固定 `aee452dc` 创建，thread `01a0e735-b35b-7632-83ff-56667b1d89ef`、首 turn `01a0e735-b446-7201-ae86-8bd4ca9efb57`，产品提交 `55f3ba96` 已原样集成为 PM 固定产品 head `b9143809`；delivery 262/263 已由 PM 验收并 accepted，Worker 自然完成、原生归档及工作树回收。
 
-本叶子仅移除当前 Core 的指定 handler，不改持久配置/策略/账本/报告，也不保证旧连接立即断开或重建后仍受限；F05 持有完整计划，Core 重建后重施加全部当前限制才业务 ready。F10 由上段当前任务承接；F05、完整 Apply/Agent/资格同步和四字段 collection 链仍按原 owner/后继处理。固定产品 head 的真实 quota→PM08 RemoveInbound→pinned Xray 证明已通过：目标调用前认证往返、调用后目标新连接失败，控制入站与 API 保持；非法输入零调用与 provider cause 也已定向核验。provider 已真实交付但不新增 Function ID/点数；PM10 已同步本片获准 catalog 语义字段和实际直接调用说明，未捏造 N04-F09 或新编号 callee/edge。
+本叶子仅移除当前 Core 的指定 handler，不改持久配置/策略/账本/报告，也不保证旧连接立即断开或重建后仍受限；F05 持有完整计划，Core 重建后重施加全部当前限制才业务 ready。F10 由上段已验收子片承接；F05、完整 Apply/Agent/资格同步和四字段 collection 链仍按原 owner/后继处理。固定产品 head 的真实 quota→PM08 RemoveInbound→pinned Xray 证明已通过：目标调用前认证往返、调用后目标新连接失败，控制入站与 API 保持；非法输入零调用与 provider cause 也已定向核验。provider 已真实交付但不新增 Function ID/点数；PM10 已同步本片获准 catalog 语义字段和实际直接调用说明，未捏造 N04-F09 或新编号 callee/edge。
 
 ## 已验收子片：N03-F17 节点执行报告完整列表
 
