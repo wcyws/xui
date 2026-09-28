@@ -97,6 +97,18 @@ class Store:
         return cur.lastrowid
 
     def register(self, role, kind, parent, thread_id, goal, contract, rpc):
+        self.check_registration(role, kind, parent)
+        info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
+        with self.db:
+            self.db.execute(
+                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at) "
+                "VALUES(?,?,?,?,?,?,?,?)",
+                (role, kind, parent, info["id"], info["cwd"], goal, contract, now()))
+        return self.role(role)
+
+    def check_registration(self, role, kind, parent):
+        if self.db.execute("SELECT 1 FROM roles WHERE id=?", (role,)).fetchone():
+            raise ValueError("Role already registered; use its original thread")
         if kind == "Supervisor":
             if parent:
                 raise ValueError("Supervisor has no parent")
@@ -105,13 +117,84 @@ class Store:
             expected = "PM" if kind == "Worker" else "Supervisor"
             if owner["kind"] != expected:
                 raise ValueError("Use Supervisor -> PM/Reviewer or PM -> Worker")
-        info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
-        with self.db:
-            self.db.execute(
-                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at) "
-                "VALUES(?,?,?,?,?,?,?,?)",
-                (role, kind, parent, info["id"], info["cwd"], goal, contract, now()))
-        return self.role(role)
+
+    def create(self, request, result_path, rpc):
+        role, kind, parent = request["role"], request["kind"], request.get("parent")
+        goal, contract = request["goal"], request["contract"]
+        create, start = request["create"], request["start"]
+        self.check_registration(role, kind, parent)
+        if kind not in ("Supervisor", "PM", "Reviewer", "Worker"):
+            raise ValueError("Invalid role kind")
+        if not all((goal, contract, create.get("cwd"), create.get("model"),
+                    create.get("config", {}).get("model_reasoning_effort"))):
+            raise ValueError("Role goal, contract, cwd, model and effort are required")
+        if create.get("ephemeral"):
+            raise ValueError("Formal Role creation requires a persistent thread")
+        if start.get("threadId") is not None:
+            raise ValueError("First turn threadId is supplied by create")
+        if not any(item.get("type") == "text" and item.get("text", "").strip()
+                   for item in start.get("input", [])):
+            raise ValueError("First turn needs a non-empty text prompt")
+        if (start.get("model"), start.get("effort")) != (
+                create["model"], create["config"]["model_reasoning_effort"]):
+            raise ValueError("First turn model and effort must match thread/start")
+        sandbox_types = {"read-only": "readOnly", "workspace-write": "workspaceWrite",
+                         "danger-full-access": "dangerFullAccess"}
+        if (not create.get("approvalPolicy") or not create.get("sandbox") or
+                start.get("approvalPolicy") != create["approvalPolicy"] or
+                start.get("sandboxPolicy", {}).get("type") != sandbox_types.get(create["sandbox"])):
+            raise ValueError("First turn approval and sandbox must match thread/start")
+
+        result_path = Path(result_path).resolve()
+        fd = os.open(result_path, os.O_CREAT | os.O_EXCL | os.O_RDWR, 0o600)
+        result = {"role": role, "stage": "pending", "thread_id": None, "turn_id": None}
+
+        def save():
+            data = (encoded(result) + "\n").encode()
+            os.lseek(fd, 0, os.SEEK_SET)
+            remaining = data
+            while remaining:
+                remaining = remaining[os.write(fd, remaining):]
+            os.ftruncate(fd, len(data))
+            os.fsync(fd)
+
+        turn_attempted = False
+        try:
+            save()
+            created = rpc.call("thread/start", create)
+            result["thread_id"] = created["thread"]["id"]
+            result["rollout_path"] = created["thread"].get("path")
+            result["actual"] = {"cwd": created.get("cwd"), "model": created.get("model"),
+                                "effort": created.get("reasoningEffort"),
+                                "approvalPolicy": created.get("approvalPolicy"),
+                                "sandbox": created.get("sandbox")}
+            result["stage"] = "thread_created"
+            save()  # Preserve the original ID before any later request.
+            if not result["rollout_path"]:
+                raise ValueError("Created thread has no persisted rollout path")
+            if (created.get("cwd"), created.get("model"), created.get("reasoningEffort"),
+                    created.get("approvalPolicy"), created.get("sandbox", {}).get("type")) != (
+                    create["cwd"], create["model"], create["config"]["model_reasoning_effort"],
+                    create["approvalPolicy"], sandbox_types[create["sandbox"]]):
+                raise ValueError("Created thread configuration differs from request")
+            self.register(role, kind, parent, result["thread_id"], goal, contract, rpc)
+            result["stage"] = "registered"
+            save()
+            turn_attempted = True
+            started = rpc.call("turn/start", {**start, "threadId": result["thread_id"]})
+            result["turn_id"] = started["turn"]["id"]
+            if not result["turn_id"]:
+                raise ValueError("First turn returned an empty ID; inspect original thread")
+            result["rollout_exists"] = bool(result["rollout_path"] and Path(result["rollout_path"]).is_file())
+            result["stage"] = "turn_started" if result["rollout_exists"] else "turn_started_unverified"
+            save()
+        except Exception as error:
+            result["error"] = str(error)
+            result["outcome"] = ("rejected" if isinstance(error, Rejected) else "unknown") if turn_attempted else "unknown"
+            save()
+        finally:
+            os.close(fd)
+        return result
 
     def guide(self, role, instruction):
         command = shlex.join([str(project_root() / "tools/role-mailbox/role-mailbox"), "--db", str(self.path)])
@@ -337,6 +420,9 @@ def main():
     p.add_argument("--thread", required=True)
     p.add_argument("--goal", required=True)
     p.add_argument("--contract", required=True)
+    p = sub.add_parser("create", help="Create, register and start a Role on one App Server connection")
+    p.add_argument("--file", required=True, help="JSON request with role/kind/parent/goal/contract/create/start")
+    p.add_argument("--result", type=Path, required=True, help="New durable result file; never reused")
     p = sub.add_parser("send")
     p.add_argument("--from", dest="sender", required=True)
     p.add_argument("--to", required=True)
@@ -390,9 +476,12 @@ def main():
     else:
         store = Store(args.db)
         try:
-            if args.cmd in ("register", "send", "takeover", "reconcile"):
+            if args.cmd in ("create", "register", "send", "takeover", "reconcile"):
                 with RPC() as rpc:
-                    if args.cmd == "register":
+                    if args.cmd == "create":
+                        request = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
+                        result = store.create(request, args.result, rpc)
+                    elif args.cmd == "register":
                         result = store.register(args.role, args.kind, args.parent, args.thread, args.goal, args.contract, rpc)
                     elif args.cmd == "send":
                         body = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
@@ -432,6 +521,8 @@ def main():
         finally:
             store.db.close()
     print(encoded(result))
+    if isinstance(result, dict) and result.get("stage") in ("pending", "thread_created", "registered", "turn_started_unverified"):
+        return 2
     if isinstance(result, dict) and result.get("transport") in ("unknown", "not_sent", "rejected"):
         return 2
     return 0
