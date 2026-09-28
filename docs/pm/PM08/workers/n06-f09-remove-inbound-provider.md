@@ -73,3 +73,12 @@ Worker 生命周期核验（2026-09-28）：PM 从冻结 `b8cdd41d5f7a4a7d74e01c
 在上述原对象明确未物化后，PM 又以分离的 `role-mailbox rpc` CLI 创建了 R2；这是偏离 current DELIVERY“请求失败或结果不明保留原请求、禁止重复新建/另派替代”的本次操作事实，不能写成规则允许的流程。上级随后明确禁止继续创建第三对象或以新对象赌成功；因 R2 已实际落盘、已有非空 turn 和产品工作，保留其成果并不打断。R2 创建回包为 thread `01a0e6c3-3112-7e32-bc7d-67eece5aa459`，实际 `gpt-6-sol/high`、`danger-full-access/never`、cwd/HEAD 正确；非空 turn `01a0e6c6-c5c4-7972-a751-5281eea55d47` 已启动，`thread/read`、`thread/turns/list` 与 App Server cwd 列表可见，当前 `inProgress/error=null`。消息箱角色 `WORKER-PM08-1575-R2` 仅记录这一既有物化对象；不再创建第三对象。正式产品/任务交付仍待该 R2 自然完成并由 PM 独立验收。
 
 待 Worker 交付后填写实际冻结/产品/final/merge commit、PR/Issue 状态、测试日志、Core 版本、生成证明、PM10 取得回执、Worker 终态和资源回收。此处未声明 provider 或 N06-F09 消费者已完成。
+
+## Worker 实施与验证（2026-09-28）
+
+- 在 `internal/node/xray/remove_inbound.go` 为现有 `UserProvider` 实现 `RemoveInbound(context.Context, actualTag string) error`：使用 caller 显式 endpoint/context，以一次阻塞 gRPC dial 加一次官方 `HandlerService.RemoveInbound` RPC 发送 `RemoveInboundRequest{tag=actualTag}`；dial、RPC 与 context 失败均带 `function=RemoveInbound`、endpoint、phase 并以 `%w` 保留 cause。未修改配置、Core 进程、策略/账本/runtime state，也未加入重试、恢复、fallback 或目标识别。
+- 实读 Reference `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`app/proxyman/command/{command.proto,command.go}`、`app/proxyman/inbound/inbound.go`、`main/commands/all/api/inbounds_remove.go`；采用官方 request 字段/服务方法与按 tag 删除 handler 语义，不采用 CLI 默认 endpoint、配置读取、多 tag 计数或 `AlterInbound`。
+- pinned binary `/work/xui/.local/pm08-n04-f07-1524/xray` 实核为 `Xray 26.7.28 ... 5ca6f4b`，SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
+- `command.pb.go` 与 `command_grpc.pb.go` 由提交的 `command.proto` 用 `protoc 33.5`、`protoc-gen-go v1.36.11`、`protoc-gen-go-grpc v1.6.0` 再生；临时目录逐字节 `cmp` 两文件均 PASS。`gofmt -l` 无输出，`git diff --check` PASS。
+- 定向 seam 与既有回归：`go test ./internal/node/xray/... -count=1` PASS（未设置 `XRAY_BINARY` 的可选 pinned-Core 测试按设计 SKIP）；`TestUserProviderRemoveInbound*`、既有 AddVLESSUser/RemoveVLESSUser seam 均 PASS。真实 Core 命令 `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/xray -run '^(TestAddVLESSUserAgainstPinnedXray|TestRemoveVLESSUserAgainstPinnedXray|TestUserProviderRemoveInboundAgainstPinnedXray)$' -count=1 -v` 三项 PASS、0 FAIL/SKIP：目标业务入站移除后新认证失败，控制业务入站 payload 往返继续成功，API `lsi` 仍响应；未知 tag 保留 pinned Core cause `common: not enough information for making a decision`，取消 context 保留 `context.Canceled`。
+- Worker 交付仍止于 PM08 provider；PM10 目标选择、同次配置映射、quota consumer、F05/F10/Apply/Agent、策略/账本/runtime state 及完整 enforcement 不在本片。
