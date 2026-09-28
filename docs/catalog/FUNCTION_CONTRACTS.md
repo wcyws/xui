@@ -7773,7 +7773,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 4 |
 | Responsibility | 日常应用变化项；Core重建后必须重施加当前全部限制。 |
-| Input | EnforcementPlan及runtime重建标记 |
+| Input | EnforcementPlan；同一已应用版本的原始完整Core JSON；实际Core endpoint/binary/config path；runtime重建事实 |
 | Output | ApplyReport |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N08-F06;N09-F06;N12-F05 |
 | Calls | N06-F06;N06-F07;N06-F08;N06-F09;N06-F10;N03-F16 |
