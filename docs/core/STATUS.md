@@ -4,7 +4,9 @@
 
 ## 当前协调与工作方式
 
-用户指定本任接手因额度不足停止的前任，继续主线 [#1403](https://github.com/wcyws/xui/issues/1403)。本任 `01a0e7af-778c-7182-a94e-80402c874d09` 已按 current 入口核实际环境、Git/GitHub/Role，并 takeover 原 SUPERVISOR 消息箱；前任 `01a0e726-b830-7b93-bae4-96473a1ce353` 最新 turn 为真实 HTTP 402 failed，保留可见，不冒称自然完成。用户原文、接手及收口证据见 [#1586 接管记录](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)。旧工具专项/手动交接不构成本轮停派。
+本任 Supervisor `01a0e7cb-0db9-7340-8c3c-90196f30cc7c` 已按唯一入口完成 fresh 接管，实际 Astra/high、完全访问/never、自有环境，基线 `185fe4be`。创建者 `01a0e7af-778c-7182-a94e-80402c874d09` 自然 completed/error=null/final 明确交权后，已 takeover 原 SUPERVISOR 并精确归档、列表读回；旧消息与 PM IDs 保持。[#1590](https://github.com/wcyws/xui/issues/1590) 已 CLOSED。更早额度失败 Supervisor 保留可见，不重启、不记项目 RED；用户原文仍见[额度接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)。
+
+本轮 [#1592](https://github.com/wcyws/xui/issues/1592) 继续 [#1403](https://github.com/wcyws/xui/issues/1403)，不继承前任交接冻结。下一步仅核 F05 完整执行/恢复的真实依赖：F09/F10 移除 handler 后的恢复、F08 过滤配置/重启后的完整输入来源与全限制重施加涉及 PM08/PM10 边界，交只读 Reviewer 针对判断，再选一个最小产品片。F01–F04/F06–F10 可调用不等于完整恢复链齐备；所有当前限制成功重施加后才 ready，不能以持久报告未变跳过或递归重启。实际接管与后继判断见[本轮接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。
 
 PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR #1578](https://github.com/wcyws/xui/pull/1578) 已 MERGED `7e47ddcc`。消费者用同次 Plan/完整真实 JSON 按稳定 InboundID 核唯一业务 vless/hysteria tag/protocol，调用真实 RemoveInbound 一次，保留 cause，不写状态或重启。固定产品 `b9143809` 至 final `9d2b1351` 仅文档变化，final/merge 整树 `6c0b152f` 一致；PM 真实消费者→provider→固定 Xray 目标禁用、control/API 保持与 quota 验证 PASS。只证明当前 Core handler 被移除，不保证已有连接立即断开或重建后仍受限。
 
@@ -12,7 +14,7 @@ PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR 
 
 PM10 [N06-F10 #1587](https://github.com/wcyws/xui/issues/1587) CLOSED / [PR #1589](https://github.com/wcyws/xui/pull/1589) MERGED `559c744e`。同次完整 Plan/JSON 在 Node A 耗尽时覆盖全部 P0 业务入站，按 Plan 原序消费 F09/真实 provider，返回成功的原样稳定 InboundID 列表；首错保之前成功及真实 cause，后项不执行，无配置/状态写入或重启。固定产品 `a4b9197a` 至 final `4cfe5d2a` 仅文档变化，final/merge 整树 `f778574b` 一致；PM 独立固定官方 Xray 两业务目标禁用/API 保持与真实 Core 部分失败共五项 PASS、零 FAIL/SKIP。只交当前 Core handler 动作，未证明旧连接立即断开或 Agent/SSH 端到端。
 
-本轮 PM10 delivery272 已 accepted，最新 turn 自然 completed/error=null/final，精确归档并列表读回；Worker 由 PM 独占验收/归档/树回收，产品分支已删除，无在途下级。PM 的一行领域文档修正已由 Supervisor 依授权集成，managed PM 树保留为后续可复用活动树。本任冻结新增 Function，按 [#1590 交付接续记录](../archive/2026-09-28_NODE_TRAFFIC_HANDOFF.md) 自动交接；普通等待不作为停点。下一 Supervisor fresh 从 F05 全部限制编排及其真实执行/恢复依赖选择最小片，不能仅凭 F06–F10 都已有可调用函数就假定完整恢复链已具备。F05、Core 重建后全部限制重施加、完整 Apply/Push/Agent/资格同步仍缺。PM 独占 Worker/产品验收合并，Supervisor 只核高层成果与生命周期。
+本轮 PM10 delivery272 已 accepted，最新 turn 自然 completed/error=null/final，精确归档并列表读回；Worker 由 PM 独占验收/归档/树回收，产品分支已删除，无在途下级。PM 的一行领域文档修正已由 Supervisor 依授权集成，managed PM 树保留为后续可复用活动树。前任按 [#1590 交付接续记录](../archive/2026-09-28_NODE_TRAFFIC_HANDOFF.md) 已完成自动交接，本轮安排见本节开头。F05、Core 重建后全部限制重施加、完整 Apply/Push/Agent/资格同步仍缺。PM 独占 Worker/产品验收合并，Supervisor 只核高层成果与生命周期。
 
 角色工具 [#1585](https://github.com/wcyws/xui/pull/1585) merge `a4fa287d` 已在共享入口可用；本轮 PM 已实际取得该版本及接管基线 `31d02b76`，Worker 取得冻结 `a93219d0` 及 README-only `57a06234`，PM 已核对应版本。正式创建/继任/接手只按 [统一操作](CODEX_ROLE_WORKFLOW.md)，不将底层桌面短窗口称为已修复。消息箱旧 goal 和前任 blocked 摘要不是当前合同。
 
