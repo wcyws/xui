@@ -21,3 +21,9 @@ Reference实际核Xray-core5ca6f4b7 main/run.go73–108：test在server.Start前
 原/home/capi/.codex/worktrees/node-traffic/xui clean detached9668200e、无活动Role依赖，按用户明确授权继续分配新PM，启动前同步本轮global再建唯一branch；不改名/重建/强删native树。根用本人唯一文档分支，旧main占用树、共享.local/c002锁、PM17六refs/旧stack/bundle/role-probe、四zcode heads/#1498全部保持。
 
 派遣前fresh四公开Zcode标签Issue/PR为空，Reserve287/288/289/292仍OPEN；无新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。观察40remote heads/35openPR，四无PRheads均指定保全；数量仅本时点。正式启动/取版/冻结/交付随后按真实结果增量记录。
+
+## 正式启动
+
+启动文档[#1695](https://github.com/wcyws/xui/pull/1695)合并33fe500a8a89fb45ed13886592bdd53daf5ca3e8，docb2e28a8fd6a8d5a60ea9426e7b5e48902110ddc0；四文件258本地引用、实际启动原文逐字与diff核验通过。根回detached origin/main，自身文档local/remote分支回收；旧main占用树保持。原node-traffic核clean/无活动Role依赖后同步基线并建唯一codex/pm08-n08-f06-runtime-observation-1693。
+
+新PM08-1693 thread01a0e9d2-3dae-7e63-9996-82de42fa1241 / 首turn01a0e9d2-3e80-7690-b1bf-a8f0262e9509已实际启动，App Server/turn_context双核Sol/max、danger-full-access/never、assigned原树及真实rollout，modelProviders=[]列表可见。[启动证据](https://github.com/wcyws/xui/issues/1693#issuecomment-5878481414)与.local/supervisor-runtime-observation-20260929/pm-start-verified.json只证明启动时点，取版和产品完成另按真实回执。
