@@ -164,3 +164,10 @@ PASS/FAIL/SKIP、官方 Core 证据、PR/验收评论、下游交接及自然终
 - Supervisor 发现旧 pinned 测试仅使用 `pinnedHysteriaConfigProvider` 做 `TestConfig`，未覆盖 N04-F09 真实 provider；本轮只修改获准的 integration-test 与本任务文件。
 - 修复提交：`914d2afdb54afee1afe1cd47b5953e6bc74fe8d7`。真实 runtime 测试使用临时 Xray server/client、TLS pin、两个 Hysteria 入站和受控 `systemctl restart/show`，不修改 provider 或生产代码。
 - 本轮验证：上述 pinned runtime 定向测试 PASS；`go test ./internal/node/quota -run 'TestApplyHysteriaClientChanges' -count=1` PASS；`go test ./internal/node/quota -count=1` PASS；`gofmt` 与 `git diff --check` PASS。最终 HEAD 为 `914d2afdb54afee1afe1cd47b5953e6bc74fe8d7`（随后证据文档提交另行记录）。
+
+### 第二个必要修复 turn
+
+- 修复提交：`9926fcab984813cc798a25475686a3a4e2d9af98`。在同一 `TestApplyHysteriaClientChangesAgainstPinnedXray` 中复用同一完整 `CompleteConfig`，第一次过滤后确认 drop 失败、keep/control 成功；随后仅将 drop 的 `Decision.Allowed` 改为 `true`，再次通过真实 `xray.NewRuntimeStatusProvider().ReplaceHysteriaUsers` 应用。
+- 第二次结果断言 `ConfigReplaced=true`、`RuntimeStatus.PID>0`，受控 systemctl 总调用为 4（两次 restart、两次 show）；官方 pinned Xray 再次证明 drop 恢复，keep/control 仍成功。
+- 本 turn 命令结果：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run '^TestApplyHysteriaClientChangesAgainstPinnedXray$' -count=1 -v` PASS；`go test ./internal/node/quota -run '^TestApplyHysteriaClientChanges' -count=1` PASS；`go test ./internal/node/quota -count=1` PASS；`gofmt` PASS；`git diff --check` PASS。无 FAIL；未设置 `XRAY_BINARY` 的其他环境门控测试不属于本次真实 runtime 命令。
+- 最终工作树 HEAD 为 `9926fcab984813cc798a25475686a3a4e2d9af98`；本证据文档提交后会产生新的最终 HEAD。范围仍仅为本 integration-test 与本任务证据文件，未改业务实现/provider/README/catalog/全局文档。
