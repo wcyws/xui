@@ -7772,14 +7772,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 4 |
-| Responsibility | 同绑定同boot完成收据加F17报告只执行允许位差异；Node A耗尽移除handler、恢复先受控重建；Hysteria F08一次过滤重启后全量重施加当前VLESS限制；Core重建不按旧报告跳过。 |
-| Input | context.Context；production EnforcementRuntime（*xray.RuntimeStatusProvider）、caller已迁移Node DB上的*enforcement.EnforcementRepo；ApplyEnforcementRequest{Plan,RevisionID,CoreType,Core,CompleteConfig,APIAddress,Previous,RebuiltStatus}。Plan/原始完整JSON/实际binary/config/API须同版配对；Previous只限同绑定同boot的上次Complete收据，或RebuiltStatus来自刚完成的PM08真实重建。来源helper无production caller，API由已加载Agent配置另取。 |
+| Responsibility | 分别消费同次原始认证JSON与当前Plan有效候选；预过滤启动核有效文件/真实用户/boot后报告，混合F08以双协议已过滤候选一次重建后核用户；日常同boot F06/F07与Node A F10保持。 |
+| Input | context.Context；production EnforcementRuntime、caller已迁移Node DB上的*enforcement.EnforcementRepo；ApplyEnforcementRequest{Plan,RevisionID,CoreType,Core,CompleteConfig,EffectiveConfig,APIAddress,Previous,RebuiltStatus}。CompleteConfig是同版未过滤认证来源，EffectiveConfig由caller消费PM08 PrepareEffectiveConfig生成；Plan/实际binary/config/API/revision/boot由caller配对并持独占窗口。Previous仅匹配同boot Complete收据，或RebuiltStatus为刚完成受控重建的真实正PID。 |
 | Output | (ApplyReport,error)；字段NodeID,RevisionID,Core,APIAddress,CoreBootID,CoreRebuilt,ConfigReplaced,Actions,Recorded,Complete。失败保成功Core动作/真实已提交F16行/原cause；Complete仅证明本次F05对已配对运行代完成限制，不表示完整Apply/Agent ready。 |
 | Caller / actor | N01-F03;N02-F03;N05-F08;N06-F11;N08-F06;N09-F06;N12-F05 |
-| Calls | N03-F16;N03-F17;N04-F04;N04-F10;N06-F06;N06-F07;N06-F08;N06-F10 |
-| State / side effect | F16只在真实动作成功后逐行报告，失败保部分动作/已提交行，不递归重启。纯VLESS整handler恢复经RestartActive，caller须保证有效文件仍匹配本revision/实际Core，否则PM08 N08-F06/N07-F04先准备。既有七个上游为计划caller，当前尚无production F05 caller；Apply/Agent/F12仍后继。 |
-| Result / debug | quota: ApplyEnforcementPlan分阶段包装，保真实provider/SQLite cause与部分报告；无新命名事件码。 |
-| Minimal verification | PM固定产品dcb4f854独立^TestApplyEnforcementPlan：4PASS/0FAIL-SKIP，真实Bundle/F01/Node DB→F05→PM08 provider→官方pinned Xray；systemctl为受控harness，非生产Agent/systemd ready。PR1601固定验收。 |
+| Calls | N03-F16;N03-F17;N04-F04;N04-F10;N06-F06;N06-F07;N06-F08;N06-F10;N07-F04 |
+| State / side effect | 先配对原始/有效P0 tag、协议、允许身份和完整client对象；预过滤启动及纯VLESS A恢复重启前读取实际有效文件并与当前候选逐字节相同，重建后读真实用户与前后boot再写F16。混合F08候选已过滤双协议，不事后补删；仅按用户批准清理旧重复VLESS循环。真实动作/已提交行/错误cause与日常F06/F07、F10保持。F05直接消费N07-F04名下GetInboundUserEmails，不直接调PrepareEffectiveConfig或完整Apply；上层production F05 caller、来源/运行记录、Agent/F12仍缺。 |
+| Result / debug | quota: ApplyEnforcementPlan分阶段包装原始/有效输入失配、文件/当前用户/boot及provider/SQLite错误，保cause和部分报告；Complete仅表示本片已配对运行代，不表示完整Apply ready。 |
+| Minimal verification | #1624 fixed9c8c9d3e→finald70e908b仅README/task，final/merge tree5e8a70b3一致；PM独立官方Xray26.7.28/5ca6f4b、生产Node DB/F01与真实provider，2组合+5定向PASS/0FAIL-SKIP。覆盖预过滤、混合重建、A恢复当前文件、日常动作及真实部分错误；受控systemctl非生产Agent/systemd。 |
 
 
 ## N06-F06 — `DisableVLESSClient(ctx, provider, binding)`
@@ -7820,14 +7820,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 从 caller 同次完整真实 Xray JSON 与完整 EnforcementPlan 按真实 Hysteria tag/统计身份构造每个 Hysteria 入站的完整允许 `settings.clients` 集合，仅消费一次 N04-F09 并直接返回其文件替换/运行结果；Plan/maps 不是认证来源，F05 在 Core 重建后重施加全部当前限制。 |
-| Input | `context.Context`；`HysteriaClientChanges{Plan EnforcementPlan, Core xray.ConfiguredCore, CompleteConfig []byte}`；Plan 含每个入站最终 `XrayTag` 及成员 `XrayUserStatIdentity/Decision`，CompleteConfig 是同次完整 Xray JSON，`auth/email/level` 只能从其中 Hysteria `settings.clients` 原始对象取得；provider 为窄 `ReplaceHysteriaUsers` seam。 |
+| Responsibility | 从同次Plan与caller完整配置构造Hysteria完整允许clients，一次消费N04-F09。F05现可传双协议已过滤的整份EffectiveConfig，避免混合重建带回拒绝VLESS；原直接CompleteConfig过滤能力保留。 |
+| Input | context.Context；HysteriaClientChanges{Plan EnforcementPlan,Core xray.ConfiguredCore,CompleteConfig []byte,EffectiveConfig []byte}；EffectiveConfig非nil时作为整份变换/替换来源，否则保留原CompleteConfig路径。F05先以原始CompleteConfig配对真实认证/同次Plan并核候选；直接caller须保证当前有效候选正确。provider为窄ReplaceHysteriaUsers seam，Plan/运行email不是认证来源。 |
 | Output | `(xray.ReplaceHysteriaUsersResult, error)`；输入/配置/Plan 错误返回零结果且不调用 provider，provider 结果与 error 直接返回并保留原 cause。 |
 | Caller / actor | N06-F05 |
 | Calls | N04-F09 |
-| State / side effect | 只在内存解析/变换 caller 同次完整配置；不写 policy/账本/DB/Core 状态。每个 Hysteria tag 必须匹配唯一 Plan，真实 email 取得原始 `auth/email/level`；配置、Plan、provider 失败保 cause；无重试、回滚、缓存、第二配置 truth 或恢复系统。 |
-| Result / debug | 仅改 `protocol="hysteria"` 入站的 `settings.clients`；按允许 Decision 保留配置原 client 对象及顺序，允许集合可为空，未作用配置保持；provider 恰调用一次。`err=nil` 且 `RuntimeStatus.PID>0` 只表示 Core 重建事实，F05 随后重施加其他协议限制。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 仅内存解析/过滤选定的完整配置，文件检查/替换/一次重启由N04-F09完成；保允许Hysteria原client对象和其他配置（含候选已过滤VLESS）。配置、Plan和provider错误保cause/原结果，不写policy/账本/执行报告，无新重试/回滚/缓存。 |
+| Result / debug | 只过滤选定完整配置的Hysteria clients，允许空集；传入有效候选时保持VLESS已过滤内容。provider恰调用一次，结果只表示文件替换/重建事实，F05再读真实用户/boot后报告，不能按PID宣称完整ready。 |
+| Minimal verification | #1624 PM固定9c8c9d3e的真实混合重建及整份候选定向验证PASS；候选和重建后用户均无拒绝VLESS，至多一次所需重启，真实替换后失败cause保持。既有CompleteConfig直接过滤能力保留。 |
 
 ## N06-F09 — `DisableInbound(ctx, provider, request)`
 
@@ -7935,16 +7935,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完整Apply按最新限制构造有效用户后启动并报告失败恢复，尚未接线。#1607已交纯准备：按Node A/入站/成员同时过滤VLESS/Hysteria，保允许用户原对象及其他配置，空clients明确[]。#1612已交真实入站统计身份只读provider，F05消费仍后继。 |
+| Responsibility | 完整Apply按最新限制构造有效用户后启动并报告失败恢复，尚未接线。#1607已交双协议纯有效候选准备，#1612已交真实入站email只读provider；#1624 F05已实际消费运行读取和caller提供的有效候选，不表示完整F04完成。 |
 | Input | 完整Apply仍取已检查候选/匹配策略/恢复上下文；已交PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan)取同次未过滤完整Xray JSON与真实F01 Plan。已交NewUserProvider(actualAPIEndpoint).GetInboundUserEmails(ctx,actualTag)取caller显式context/实际API/tag。caller负责revision/Core/原始与有效配置/Plan同次配对及独占窗口；Plan与读取身份均不是认证来源。 |
 | Output | 完整RuntimeApplyResult仍后继。准备返回([]byte,error)有效候选、错配nil,error无部分产物；读取返回([]string,error)当前全体原样统计email，合法空集非nil，未知tag/dial/RPC/context保真实cause，顺序不保证、不归一化/去重。 |
-| Caller / actor | N08-F06 |
+| Caller / actor | N08-F06;N06-F05 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05 |
-| State / side effect | 纯准备保持原始JSON；运行读取经一次官方HandlerService.GetInboundUsers只投影email，不返回认证或改变用户。两子能力不写有效文件/policy/F16/running，不启停Core、不证明ready，无production caller。P0准备在deploy/xrayconfig避开现有测试导入环，Bundle中立；读取不改N04-F05进程快照，不新加锁/缓存/重试。完整Apply及F05预过滤/混合重建消费仍后继，已有调用边保持规划关系。 |
+| State / side effect | 纯准备保持原始JSON，只有组合测试调用，production Apply caller仍缺；运行读取经一次官方GetInboundUsers只投影email，现由F05真实调用。两provider自身不写有效文件/policy/F16/running、不启停Core、不证明ready；F05负责本次限制结果。P0准备在deploy/xrayconfig，F05不反向import它。新F05→N07-F04边仅代表名下GetInboundUserEmails，不代表调用完整ApplyRunningConfig或PrepareEffectiveConfig；原F04规划调用边保持。 |
 | Result / debug | 准备以effective Xray config上下文返回配对/JSON错误；读取以GetInboundUserEmails/endpoint/phase包装真实cause，不返回认证。无新事件码；完整Apply仍须报告真实运行与恢复结果。 |
-| Minimal verification | #1607 fixedf3022a16/finalbfbb134a真实F01/Node计数→双协议候选→官方Xray检查1PASS。#1612 fixed448dc28b→4058bb93仅global docs→final1a4697eb仅README/task，final/mergeb605c57b树一致；PM独立官方Xray26.7.28用户变化/空集/只读保持/错误cause定向4PASS/0FAIL-SKIP，两个生成文件逐字节再生。两子能力均无production caller。 |
+| Minimal verification | #1607准备fixedf3022a16和#1612读取fixed448dc28b的原真实证明保持；#1624 fixed9c8c9d3e→finald70e908b仅README/task，final/merge tree5e8a70b3一致，PM独立真实Node DB/F01/官方Core的2组合+5定向PASS。reader已有F05生产函数消费者，PrepareEffectiveConfig和F05的上层production Apply caller仍缺。 |
 
-具体签名、Reference与固定验收见 [PM08 N07-F04准备子片](../pm/PM08/workers/n07-f04-effective-core-config.md)；实现路径 `internal/node/deploy/xrayconfig/effective_core_config.go`。运行读取见 [PM08 #1612任务](../pm/PM08/workers/n07-f04-runtime-users-1612.md)，路径 `internal/node/xray/get_inbound_user_emails.go`。完整 `ApplyRunningConfig` 名称、owner及现有规划调用边保持，关联子能力不新造Function。
+具体签名、Reference与固定验收见 [PM08 N07-F04准备子片](../pm/PM08/workers/n07-f04-effective-core-config.md)；实现路径 `internal/node/deploy/xrayconfig/effective_core_config.go`。运行读取见 [PM08 #1612任务](../pm/PM08/workers/n07-f04-runtime-users-1612.md)，路径 `internal/node/xray/get_inbound_user_emails.go`。完整 `ApplyRunningConfig` 名称、owner及原规划调用边保持。新增F05消费边只指该Function名下窄reader；关联子能力不新造Function，完整Apply仍缺。
 
 
 ## N07-F07 — `DeleteUnusedCoreVersion(version)`

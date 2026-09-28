@@ -10,7 +10,7 @@
 
 ## 用户原始表达
 
-- [2026-09-28 F05有效输入消费接手原文](2026-09-28_USER_F05_INPUT_TAKEOVER.md)：额度异常沿原会话恢复后的自然交权、真实接管和新PM10最小消费指派；[执行记录](2026-09-28_F05_INPUT_CONSUMPTION.md)。
+- [2026-09-28 F05有效输入消费接手原文](2026-09-28_USER_F05_INPUT_TAKEOVER.md)：额度异常沿原会话恢复后的自然交权、真实接管、新PM10最小消费指派与用户单项旧循环删除授权；[执行记录](2026-09-28_F05_INPUT_CONSUMPTION.md)。
 
 - [2026-09-28 有效配置后正式接续原文](2026-09-28_USER_EFFECTIVE_CONFIG_TAKEOVER.md)：真实fresh/自然交权、窄运行读取#1616交付及自然收口/同步偏差纠正/F05后继，执行事实见[运行用户读取接续](2026-09-28_RUNTIME_USERS_CONTINUATION.md)。
 - [2026-09-28 F05 交付后 Apply 接续原文](2026-09-28_USER_F05_APPLY_TAKEOVER.md)：fresh 接手、前任自然交权、启动前用户过滤与 F05 执行衔接；Reviewer判断、PM08纯准备交付及自动接续见[Apply 输入衔接](2026-09-28_APPLY_INPUT_ALIGNMENT.md)。
