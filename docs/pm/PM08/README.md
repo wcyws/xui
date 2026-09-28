@@ -110,6 +110,7 @@
 ## 当前领域合同
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
+- 当前 [#1693 真实服务不可用观察](workers/n08-f06-unavailable-observation-1693.md) 已冻结为 N08-F06 现有内部失败入口的一名 Worker 任务：只在一次真实恢复返回错误后读固定 `xray.service` N04-F05 状态，零 MainPID 才返回即时 `unavailable`/空运行 ID，正 PID 或读取错误保 `unknown` 与原 cause；不据旧行/源/PID推旧 revision，不写 N08-F07 失败单例。具体启动/产品/验收以本任务与 #1693/#41 的实际证据增量记录，完整 Apply/Agent 仍后继。
 - `N08-F06 ApplyBundle(path)`是规划中的 Apply 主入口，尚未实现；应串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
 - [#1679 已交片](workers/n08-f06-failure-outcome-1679.md)在 `internal/node/deploy` 新增 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome`：一次消费现有成功运行记录链，候选检查已经成功、后续可能改变 Core 时才调用现有 `RestoreConfirmedConfig` 一次；保原阶段/原因与恢复部分事实，真实恢复无错才报告旧 revision `restored`。前段既有成功链会提交本次匹配策略，后续记录失败时恢复使用并保留这份最新策略；本片不额外写入或回退策略，也不清零/回退 Counter 和 raw baseline。没有旧运行证据或恢复失败时 `unknown`，不凭旧行/PID补造 `unchanged/unavailable`。#1679 当时未写 N08-F07 失败记录或返回完整 Apply/Agent ready；#1686 已接恢复成功后的 restored/failed 单例，其余失败持久记录与真实 unchanged/unavailable 观察仍后继。
 - [#1686 已验收片](workers/n08-f06-restored-failure-record-1686.md)只为上述真实 restored 结果接一次现有单例失败运行记录：旧源真实重装及当前限制 F05 无错后保存 requested=本次、running=旧 ID、restored/failed 与旧 Core 元数据；成功才返回 FailureRecorded，原应用错误仍返回，记录写错另保 cause 和恢复事实。N04-F05 快照没有加载的 revision 身份，故 unchanged/unavailable 观察、其他失败记录和公开完整 Apply 继续后继。本片已在固定 head ca38d259 独立验收；不表示完整 Apply/Agent ready。
@@ -296,5 +297,6 @@ PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814)
 - [n08-f06-source-retention-1658](workers/n08-f06-source-retention-1658.md)
 - [n08-f06-failure-outcome-1679](workers/n08-f06-failure-outcome-1679.md)
 - [n08-f06-restored-failure-record-1686](workers/n08-f06-restored-failure-record-1686.md)
+- [n08-f06-unavailable-observation-1693](workers/n08-f06-unavailable-observation-1693.md)
 - [n08-f07-running-record-1665](workers/n08-f07-running-record-1665.md)
 - [running-state-1182](workers/running-state-1182.md)
