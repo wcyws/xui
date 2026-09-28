@@ -6,7 +6,7 @@
 
 当前Supervisor `01a0e9cb-c605-7d93-a708-f1c945020da6` 已实取#1690最终9668200e及12canonical，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、capi自有环境/sudo。创建者01a0e9ae原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR，精确归档并跨provider读回；47直属历史Role accepted、inbox空。[#1692接手](https://github.com/wcyws/xui/issues/1692#issuecomment-5878401147)已闭合。[本轮原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md)/[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)保存证据。
 
-下一新[PM08 #1693](https://github.com/wcyws/xui/issues/1693)：沿现有N08-F06交付真实失败运行观察的下一最薄片，owning PM按完整合同/provider/Reference冻结；必要失败记录只在同一闭环确需时纳入。旧行/来源/单PID不能证明旧revision仍运行；观察不足保unknown、读取错误保cause，当前策略/counter/raw和已有恢复事实保持。完整Apply/全部三态记录/Agent/IPC/周期F12不合包。正式启动/取版只认后续实际回执，不继承前任停派。
+下一新[PM08 #1693](https://github.com/wcyws/xui/issues/1693)：沿现有N08-F06交付真实失败运行观察的下一最薄片，owning PM按完整合同/provider/Reference冻结；必要失败记录只在同一闭环确需时纳入。旧行/来源/单PID不能证明旧revision仍运行；观察不足保unknown、读取错误保cause，当前策略/counter/raw和已有恢复事实保持。完整Apply/全部三态记录/Agent/IPC/周期F12不合包。启动文档#1695合并33fe500a；新PM08-1693 thread01a0e9d2/首turn01a0e9d2-3e80已双核Sol/max、完全访问/never、原node-traffic树及跨provider可见，正在fresh/冻结；取版和产品完成另核。不继承前任停派。
 
 [PM08 #1686](https://github.com/wcyws/xui/issues/1686) CLOSED / [#1691](https://github.com/wcyws/xui/pull/1691) MERGED4de52f1b：现有FailureOutcome在真实旧源恢复/当前F05无错后，一次Running.Upsert保存requested=本次、running=旧、restored/failed及旧Core元数据，成功才FailureRecorded非nil；原应用错保留。失败记录写错仍保已发生restored/旧ID/Recovery、原应用与restored-record两cause，指针nil。检查前/恢复错unknown且零失败写入；最新policy/counter/raw保持。完整unchanged/unavailable观察、其他失败记录/公开Apply及Agent/IPC/周期F12仍后继。
 
