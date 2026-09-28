@@ -27,3 +27,9 @@ Supervisor `01a0e91f-68c3-73d1-b055-da93448d5279` / turn `01a0e91f-6927-7ac2-a10
 原node-traffic树已核clean detached fa3c0160、无活动Role依赖，用户明确继续移交，准备新PM唯一产品分支；不因名称重建。共享根本人唯一文档分支用后回detached，main名占用旧归档managed树。共享.local/c002及锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads保持；#1498不复用/强删归档树，不阻塞主线。
 
 派遣前fresh四公开Zcode标签均空，实读Reserve287/288/289/292：无新manifest ID/UI DTO/PM16 brief/PM15 formatter触发，Apply主线禁投，none。观察40remote heads/35openPR，四无PRheads均明确保全；动态数字非live常量。
+
+## PM实际启动与文档版本
+
+全局[#1653](https://github.com/wcyws/xui/pull/1653) merge29573a40a9ad46c150050658ba226808670c2790，文档6941b2f13f694f90633cc36791639a576eb25624。四文档/242本地文件引用、用户原文逐字与diff检查通过，根同步后文档local/remote分支已回收。
+
+正式PM08-1651 thread01a0e929-cc5a-70b1-aeb6-bfe0bdad7b10/首turn01a0e929-cd2a-7383-a432-a0869b922ed4已从该基线及唯一产品分支实际启动；App Server/turn_context双核Sol/max、danger-full-access/never、assigned原node-traffic树，rollout存在且modelProviders=[]列表可见。本地pm-start-verified.json保存真实核验；此时只确认启动，产品未交，PM实际取得/冻结与交付另据后续回执。
