@@ -111,6 +111,7 @@
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
 - `N08-F06 ApplyBundle(path)`是规划中的 Apply 主入口，尚未实现；应串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
+- [#1679 冻结片](workers/n08-f06-failure-outcome-1679.md)在 `internal/node/deploy` 新增 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome`：一次消费现有成功运行记录链，候选检查已经成功、后续可能改变 Core 时才调用现有 `RestoreConfirmedConfig` 一次；保原阶段/原因与恢复部分事实，真实恢复无错才报告旧 revision `restored`。前段既有成功链会提交本次匹配策略，后续记录失败时恢复使用并保留这份最新策略；本片不额外写入或回退策略，也不清零/回退 Counter 和 raw baseline。没有旧运行证据或恢复失败时 `unknown`，不凭旧行/PID补造 `unchanged/unavailable`。本片不写 N08-F07 失败记录或返回完整 Apply/Agent ready；最终三态和持久失败仍后继。
 - 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
@@ -129,6 +130,14 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 固定验收 #1679：同次失败恢复选择与真实内部结果
+
+[#1679](https://github.com/wcyws/xui/issues/1679) / [tracking #41](https://github.com/wcyws/xui/issues/41) 的[冻结任务](workers/n08-f06-failure-outcome-1679.md)只纳入 N08-F06 一个内部入口及一份直接真实验证。实际成功链 `InstallMatchedBundleWithRunningRecord` 和恢复 `RestoreConfirmedConfig` 均已交；本片在同次错误后按真实候选检查结果决定是否恢复，并把旧运行行留作 `ReadCurrentBundle` 选源。前段成功链的策略提交事实保留；`CurrentPolicy` 从同库当前完整 singleton 读取，其他 Core/DB/F01/F05 输入复用同次安装输入；本片无额外策略写入、策略回退、计数清零、新 DB、重试或额外观察机制。完整 Apply 的 `unchanged/unavailable` 实际观察、N08-F07 失败 writer、Agent/IPC 与周期仍留后继，不以内部结果冒称业务 ready。
+
+正式 `PM08-1679` 首 turn `01a0e994-2881-7801-ac4a-a111592cb884` 实核 Sol/max、danger-full-access/never、capi 自有环境和 assigned 唯一分支；从 #1681 基线 `f9438727` clean 起步。原冻结 `9e959904` 的策略/后继措辞由 `80691150` 原位澄清；Supervisor Draft [#1683](https://github.com/wcyws/xui/pull/1683) 的纯文档源 `b4a2b182`→PM `7447910b`、源 `c6731c4b`→PM `6267666c` 已 fetch/实读/原样集成，最新 `STATUS`/接续 blob 为 `91310e56`/`6bbedf7f`。唯一 `WORKER-PM08-1679` 在干净 detached `/work/xui/.worktrees/pm08-n08-f06-failure-outcome-worker-1679` 从 `6267666c` 正式启动，原生 thread `01a0e99d-e48e-7482-ac3f-1d4a474e9a3c`、首 turn `01a0e99d-e562-7d30-909b-359525fbaef9`；PM 核 create/result、rollout turn_context、live status 与独立列表，实际 Sol/high、danger-full-access/never、cwd/HEAD/detached 一致，冻结任务/README/两全局 blob 为 `1b06904e`/`60480a1f`/`91310e56`/`6bbedf7f`。Worker 随后 fetch/实读 PM README-only `af3edac2` 并集成为 detached `fd633dc2`，PM 现场核 README/任务/两全局 blob `e074cc3c`/`1b06904e`/`91310e56`/`6bbedf7f` 与源同版，回执 #371 handled。派遣点 fresh 八个公开 Zcode Issue/PR 标签队列均空，Reserve #287/#288/#289/#292 OPEN；本片无新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发，且 Apply 主线禁投，`Zcode: none（未触发且不可投）`。
+
+Worker 产品 `6e946022`、任务证据 `3e87d46b` 已原样集成为 PM 固定产品 `12759bc7`、证据 `874f426c`；双方 tree 同为 `80486b2d`，生产/test/任务 blob `17cba1f5`/`d0c8db36`/`02a388ec`。PM [独立验收](https://github.com/wcyws/xui/pull/1684#issuecomment-5877596968)固定 head `874f426c`，生产 Controller revision/Bundle、同一迁移 Node DB、当前完整策略/准确 Counter/F01、官方 Xray `26.7.28/5ca6f4b` 与真实 F05 经新入口定向 **1 PASS、0 FAIL、0 SKIP**，`gofmt`/diff-check clean：官方 exit23 前错零 Stop/恢复且 unknown；新 revision 前段 Install/F05/策略/来源成功后真实 SQLite running 写错，保原阶段/cause/部分事实，旧行选旧原始认证源并按**已提交的新策略**重装/F05，结果仍有原应用错误且为 `restored`/旧 ID；运行配置/用户/boot/F05 报告与持久旧 running、新 policy、counter/raw 分证。受控 Start 不证明生产 systemd/Agent；完整 Apply 的 `unchanged/unavailable` 观察、N08-F07 失败 writer、Agent/IPC、日常 Core/maps 配对、周期/F12 均后继。Worker delivery #372 已 accepted，首 turn 自然 `completed/error=null/final`；精确归档与树回收在产品合并后核。
 
 ### 固定验收 #1672：旧已确认配置恢复与当前限制
 
