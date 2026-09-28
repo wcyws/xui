@@ -16,6 +16,10 @@ Supervisor `01a0e81b-dff0-78b3-b98a-c9b6612a7c00`，首 turn `01a0e81b-e059-79d2
 
 [Reviewer #1604](https://github.com/wcyws/xui/issues/1604) 负责这一个跨 PM 判断：基于 PRODUCT 中心应用/两层限制和 ARCHITECTURE 单配置/owner、真实 provider-consumer 与 Reference，给最短产品片、owner/输入输出/顺序/路径和必要证明。只读正式 thread `01a0e820-c5b4-70d1-9f40-6d9e38e8698a`，首 turn `01a0e820-c68d-7ff2-bcf9-c8ee88717301`，实际 Sol/max、完全访问/never、assigned 共享根、列表可见。它不实现、不做普通 PR 审批、不管理 Worker。
 
+Reviewer [结论](https://github.com/wcyws/xui/issues/1604#issuecomment-5870597416)无需新增产品裁决：先交 PM08 同次有效配置准备，再按实际依赖选择窄运行读取与 F05 输入消费调整。第一片只处理原始完整 JSON + 真实 F01 Plan → 双协议有效候选 JSON；同时过滤 VLESS/Hysteria、空 clients 明确 `[]`，原始来源/允许认证和其他配置保持，错配零产物。Hysteria 官方 adapter 在 clients 非 nil 时覆盖 users，不能用 null 让旧 users 恢复。它不启动 Core、不写任何策略/状态或报告。
+
+本任只采用首片 [PM08 N07-F04 #1607](https://github.com/wcyws/xui/issues/1607)，后续读取/F05 方案作为下游候选，不追加到本片验收。PM08 先实际 Reference/provider-consumer，再冻结精确新文件与最小验证；PM 独占 Worker 和产品固定验收/合并。领域 README 的 F05 过期状态由 PM08 修正，catalog 逐字段建议交 Supervisor。Reviewer delivery284 已高层 accepted；最新 turn 自然 completed/error=null/final，精确归档并 archived 列表读回，#1604 CLOSED。文档 a3b8855a 已由其回执283实际取得并核四 blob；后续最终版不唤醒已结束 Reviewer。
+
 完整 Apply/Agent/IPC/周期/F12 保持后继；F05 Complete 只证明本片执行，来源 helper 和 F05 尚无 production caller，受控 systemctl harness 不表示生产 systemd/Agent ready。
 
 ## 资源与公开协作
