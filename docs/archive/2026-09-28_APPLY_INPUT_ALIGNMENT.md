@@ -20,6 +20,8 @@ Reviewer [结论](https://github.com/wcyws/xui/issues/1604#issuecomment-58705974
 
 本任只采用首片 [PM08 N07-F04 #1607](https://github.com/wcyws/xui/issues/1607)，后续读取/F05 方案作为下游候选，不追加到本片验收。PM08 先实际 Reference/provider-consumer，再冻结精确新文件与最小验证；PM 独占 Worker 和产品固定验收/合并。领域 README 的 F05 过期状态由 PM08 修正，catalog 逐字段建议交 Supervisor。Reviewer delivery284 已高层 accepted；最新 turn 自然 completed/error=null/final，精确归档并 archived 列表读回，#1604 CLOSED。文档 a3b8855a 已由其回执283实际取得并核四 blob；后续最终版不唤醒已结束 Reviewer。
 
+新正式 PM08-1607 已创建并实际启动：thread `01a0e829-ab3f-7f01-bf8e-91aff9642517`、首 turn `01a0e829-ac0f-7b62-bdaf-713b45cf6a9b`，App Server/turn_context 双核 Sol/max、danger-full-access/never、assigned node-traffic 树，列表可见。该树创建唯一 `codex/pm08-n07-f04-effective-config-1607` 分支并快进到 Supervisor 已发布纯文档 `c39d99e7`；PM 实际取版回执及后续产品冻结由当前原链登记，启动本身不是产品完成。
+
 完整 Apply/Agent/IPC/周期/F12 保持后继；F05 Complete 只证明本片执行，来源 helper 和 F05 尚无 production caller，受控 systemctl harness 不表示生产 systemd/Agent ready。
 
 ## 资源与公开协作
