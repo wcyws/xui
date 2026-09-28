@@ -16,6 +16,10 @@ Supervisor `01a0e7f9-0334-70f3-82f5-f6968681f9a1`，首 turn `01a0e7f9-0398-7451
 
 下一任务为 [PM10 N06-F05 #1598](https://github.com/wcyws/xui/issues/1598)：PM先核Reference和真实consumer/provider，自主冻结最小执行片、具体签名/精确allowlist/日常差异与重建顺序，再派唯一Worker。F07不能恢复整个handler；F08重启后全部限制成功才有执行成功，不能按持久报告相同跳过、不能递归重启。若仍缺跨PM有效配置准备/重建provider，给精确owner与最小前置，不能造空provider或声称完整恢复；完整Apply/Push/Agent/资格同步仍后继。PM独占Worker、固定验收和产品合并，Supervisor只高层/全局及生命周期。
 
+## PM启动
+
+新PM10-1598独立thread `01a0e800-c66c-7533-a5cf-79b58e10eaf1`、非空turn `01a0e800-c74f-7003-aa94-d9a6b93b1a19` 已实际materialize；创建结果与App Server/turn_context核得Sol/max、danger-full-access/never、assigned node-traffic树、原生列表可见。启动前本树已从561f18e4快进取得Supervisor纯文档61905988，产品分支唯一。PM先读合同并冻结，实际读版回执和产品生命周期以后续真实结果为准，不以创建成功作业务完成。
+
 ## 资源与公开协作
 
 复用用户显式移交、未归档的 `/home/capi/.codex/worktrees/node-traffic/xui`，派遣前clean detached561f18e4、无活动Role依赖，为新任务准备唯一产品分支；旧PM不复活。共享根用唯一文档分支，不为取得被旧归档managed树占用的main名称覆盖/删除旧树。c002/锁、PM17六refs/旧stack/bundle、role-probe、四zcode heads及.local保全；#1498资源差异不阻塞主线。

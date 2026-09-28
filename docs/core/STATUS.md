@@ -6,7 +6,7 @@
 
 当前 Supervisor `01a0e7f9-0334-70f3-82f5-f6968681f9a1` 已完成fresh接管，实际Astra/high、danger-full-access/never、自有capi环境，基线 `561f18e4`。前任01a0e7cb最新turn自然completed/error=null/最后final明确交权后，已takeover原SUPERVISOR并精确归档列表读回；原收件/PM IDs保持。[#1596接手证据](https://github.com/wcyws/xui/issues/1596#issuecomment-5869825667)已发布、Issue CLOSED。更早额度失败会话现场已归档，依用户要求仅恢复可见，未启动turn。本轮[用户原文](../archive/2026-09-28_USER_BUNDLE_SOURCE_TAKEOVER.md)与[接续事实](../archive/2026-09-28_ENFORCEMENT_EXECUTION.md)已保存；持续推进，不继承前任交接冻结。
 
-当前安排 [PM10 N06-F05 #1598](https://github.com/wcyws/xui/issues/1598)：在原始来源已交的基础上，先由PM核实际Reference/provider/consumer，自主冻结最小完整计划执行片及精确allowlist，再派唯一Worker。日常变化须有同一Core运行事实，重建后全部限制成功才成功；F07不恢复整个handler、F08一次重启后不再递归重启、不按相同持久报告跳过。仍缺跨PM依赖时精确上报owner与最小前置，不以mock/noop冒充闭环。完整Apply/Agent/资格同步不塞入本片。全局同步归[#1599](https://github.com/wcyws/xui/issues/1599)。
+当前已启动 [PM10 N06-F05 #1598](https://github.com/wcyws/xui/issues/1598)：在原始来源已交的基础上，先由PM核实际Reference/provider/consumer，自主冻结最小完整计划执行片及精确allowlist，再派唯一Worker。日常变化须有同一Core运行事实，重建后全部限制成功才成功；F07不恢复整个handler、F08一次重启后不再递归重启、不按相同持久报告跳过。仍缺跨PM依赖时精确上报owner与最小前置，不以mock/noop冒充闭环。完整Apply/Agent/资格同步不塞入本片。全局同步归[#1599](https://github.com/wcyws/xui/issues/1599)。 PM thread `01a0e800-c66c-7533-a5cf-79b58e10eaf1` 实核Sol/max/完全访问never，复用node-traffic树/唯一产品分支，从已取得纯文档61905988启动；尚在冻结阶段。
 
 前置 [PM08 #1594](https://github.com/wcyws/xui/issues/1594) CLOSED / [#1595](https://github.com/wcyws/xui/pull/1595) MERGED `4a073815`，原始Bundle保留/重读已交。固定75063544→final9848dfc8仅领域文档、final/merge tree5aafe3b8一致；真实Bundle→SQLite→官方Xray过滤→重开原auth/email/level三PASS。测试running为caller观察fixture；来源helper无production caller、不确认Core活性或ready。PM delivery277及Reviewer273 accepted、自然final后精确归档；Worker由PM独占收口，来源产品local/remote分支已删。完整证据见[来源接续](../archive/2026-09-28_ENFORCEMENT_CONTINUATION.md)。
 
