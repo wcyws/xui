@@ -151,3 +151,10 @@ PASS/FAIL/SKIP、官方 Core 证据、PR/验收评论、下游交接及自然终
 - `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run TestApplyHysteriaClientChangesAgainstPinnedXray -count=1`：PASS；实测 pinned official Xray `26.7.28 / 5ca6f4b` 接受 F08 生成的完整配置。该测试只做官方配置检查，不宣称 systemd/Core runtime ready。
 - `export PATH=/usr/local/go/bin:$PATH; gofmt -w internal/node/quota/apply_hysteria_client_changes.go internal/node/quota/apply_hysteria_client_changes_test.go internal/node/quota/apply_hysteria_client_changes_integration_test.go`：PASS；`git diff --check`：PASS。
 - 边界：F08 只在内存中按真实 Hysteria `tag` 与真实 client `email` 过滤原始 client 对象，允许集合可为空；非 Hysteria 配置保持；输入/Plan 错误不调用 provider；成功校验后 provider 恰调用一次并直接返回其 result/error。F05 的其他协议重施加与业务 ready 仍由上游负责。
+
+## PM 独立验收
+
+- 唯一 Worker `WORKER-PM10-1564` 从冻结提交 `633de1b6ad555723c33c93791bab096cf898f822` 在 detached `/work/xui/.worktrees/pm10-n06-f08-worker-1564` 启动；原生 thread `01a0e5fa-18e8-7a33-a237-f2c7705b81af`、非空 turn `01a0e5fa-1b9a-7823-b50e-31342ab11887`，实际 `gpt-6-sol/high`、`danger-full-access/never`、capi 自有环境和独立列表可见。Worker 自然 `completed/error=null`，交付消息 #223 已由 PM 接受。
+- Worker 产品提交 `2aa9d902246ac36f034e68c462b826a758b0a264` 仅新增三个允许 Go 文件；任务证据提交 `6c486be9`。PM 集成产品固定 head 为 `c3f86930`，其相对冻结提交只含三个产品文件、本任务证据及 PM 已授权的领域/全局文档；provider、go.mod/go.sum、其他产品路径未变。唯一产品 PR 为 [#1569](https://github.com/wcyws/xui/pull/1569)。
+- PM 在固定产品 head 独立运行：`go test ./internal/node/quota -run '^TestApplyHysteriaClientChanges' -count=1 -timeout=60s -v`（本包测试 PASS；未设置环境的 pinned 子测试 SKIP），`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/node/quota -run '^TestApplyHysteriaClientChangesAgainstPinnedXray$' -count=1 -timeout=60s -v`（PASS），以及 `go test ./internal/node/quota -count=1 -timeout=120s`（PASS）。固定 Xray 为 `26.7.28 / 5ca6f4b`；官方配置检查接受 F08 生成的完整配置，覆盖两个 Hysteria 入站、保留/拒绝用户、空集合和未作用 VLESS/其他配置保持。`gofmt -l` 无输出，`git diff --check` 通过。
+- 独立代码/数据流核对确认：完整 JSON/Plan 错误返回零结果且 provider 零调用；按真实 Hysteria tag 与配置原始 client email 保留 allowed 原对象/顺序，允许集合可为空；非 Hysteria 配置保持；成功路径只调用一次 N04-F09 seam 并直接返回其 result/error cause。未把配置检查环境写成生产 systemd ready；F05 的其他协议重施加与业务 ready 仍是后继。
