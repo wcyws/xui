@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-29 匹配策略提交接续原文](2026-09-29_USER_POLICY_COMMIT_TAKEOVER.md)：同次安装/F05交付后真实接手、自然归档与新PM08匹配策略提交最小片；[执行记录](2026-09-29_POLICY_COMMIT_CONTINUATION.md)。
+
 - [2026-09-29 Bundle限制消费接手原文](2026-09-29_USER_BUNDLE_ENFORCEMENT_TAKEOVER.md)：同次Bundle安装交付后真实接手/自然归档、新PM08安装结果到F05生产消费；[执行记录](2026-09-29_BUNDLE_ENFORCEMENT_CONTINUATION.md)。
 
 - [2026-09-29 Bundle安装接续原文](2026-09-29_USER_BUNDLE_INSTALL_TAKEOVER.md)：有效置入交付后真实接手/自然归档、新PM08同次候选匹配策略到安装最小指派；[执行记录](2026-09-29_BUNDLE_INSTALL_CONTINUATION.md)。
