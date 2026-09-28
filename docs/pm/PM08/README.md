@@ -130,7 +130,13 @@
 
 ## 当前状态
 
-### 本轮已验收 #1665
+### 在办 #1672：旧已确认配置恢复与当前限制
+
+[#1672](https://github.com/wcyws/xui/issues/1672) / [tracking #41](https://github.com/wcyws/xui/issues/41) 冻结 [N07-F04 恢复子片](workers/n07-f04-recovery-1672.md)：同一独占应用窗口内，生产 `ReadCurrentBundle` 读取旧已确认 revision 的原始完整配置；从当前 Node 七字段策略与准确持久 node 周期计数调用 F01，复用既有 `InstallEffectiveConfig` 受控重建，再以同源/当前 Plan/实际 boot 调 F05 重施加限制。只有真实启动及 F05 完成才返回恢复成功；完整 Apply 的 `unchanged/restored/unavailable` 选择、失败记录与 Agent/IPC 仍后继。最新策略与旧配置映射不合时按现有严格 provider 报错，不从旧 Bundle policy 解禁或从过滤配置反造认证。本片的四段必须一起才能证明恢复，不重做已交 provider。
+
+新正式 `PM08-1672` thread `01a0e975-dedf-7070-b649-36d4461a8eef` / 首 turn `01a0e975-dfaf-7a61-bc96-5f1d25c8be5f` 已实核 `gpt-6-sol/max`、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth/sudo、assigned 原 node-traffic 树及唯一分支 `codex/pm08-n07-f04-recovery-1672`；首次 clean 基线 `e002dea3423ee86ff15fd1d9003a1f39fca4a0c6` 与 fetch 后 `origin/main` 相同。已合并 [#1674](https://github.com/wcyws/xui/pull/1674) 的四实际 blob：STATUS `afd0af82`、archive 索引 `0d1b1a55`、接续 `c7416428`、原文 `56755ccb`。Supervisor 纯全局未合并提交 `fd5e48c0` 已由 PM fetch/实读/cherry-pick 为本产品分支 `55dfcb22`，三 blob 为 STATUS `60c1c8fc`、接续 `daa0ce39`、原文 `69b2d72c`，Worker 冻结将包含此版。#1672/#41 live OPEN，#1670 已 MERGED；唯一 Worker 尚待从冻结提交创建。派遣前四公开 Zcode Issue/PR 标签 fresh 为空，Reserve #287/#288/#289/#292 OPEN，均无本片新 Reference ID/UI DTO/PM16 brief/PM15 formatter 触发，且配置 Apply/恢复禁投：Zcode: none（未触发且不可投）。
+
+### 已验收 #1665
 
 [N08-F07 真实运行记录成功子片 #1665](https://github.com/wcyws/xui/issues/1665) 已在唯一 [PR #1670](https://github.com/wcyws/xui/pull/1670) 的 PM 固定产品 head `7856175a4530cdb1588c2690c0bd3ae2e5b44691` [独立验收](https://github.com/wcyws/xui/pull/1670#issuecomment-5876574268)；精确接口、允许路径、Reference 与证据见[任务文件](workers/n08-f07-running-record-1665.md)。PM `PM08-1665` 原生 thread `01a0e95a-3b64-7a11-b4b6-00d9c0e55bae` 已实核 Sol/max、danger-full-access/never、assigned 原 node-traffic 树；从 #1667 merge `86ed9153` clean 起步。#1668 纯全局 `5e6853f` 两文档已实读并在本产品分支集成 `b05ac37f`，STATUS/接续 blob `711a64fa`/`586bd5b5` 相同；#1667 四 blob 实取为 STATUS `fc0d0b76`、archive 索引 `b05fe1c4`、接续 `063f8796`、原文 `de242c98`。
 
@@ -252,6 +258,7 @@ N08-F06、N07-F04 的完整失败恢复/错误结果及生产 Agent/IPC、周期
 - [n07-f03-check-candidate-config-1173](workers/n07-f03-check-candidate-config-1173.md)
 - [n07-f04-effective-core-config](workers/n07-f04-effective-core-config.md)
 - [n07-f04-effective-install-1628](workers/n07-f04-effective-install-1628.md)
+- [n07-f04-recovery-1672](workers/n07-f04-recovery-1672.md)
 - [n07-f04-runtime-users-1612](workers/n07-f04-runtime-users-1612.md)
 - [n08-f01-inspect-bundle](workers/n08-f01-inspect-bundle.md)
 - [n08-f02-validate-bundle-target](workers/n08-f02-validate-bundle-target.md)
