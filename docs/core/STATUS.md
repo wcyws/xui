@@ -4,7 +4,9 @@
 
 ## 当前协调与工作方式
 
-当前Supervisor `01a0e954-6dc5-74e2-ab1f-b3338b278a89` 已实取最终#1662 bc6b08e4和11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、自有环境/sudo。前任01a0e93c原turn自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；43直属历史Role accepted、inbox空。[#1664真实接手](https://github.com/wcyws/xui/issues/1664#issuecomment-5876350205)已闭合。[本轮原文](../archive/2026-09-29_USER_RUNNING_RECORD_TAKEOVER.md)/[接续记录](../archive/2026-09-29_RUNNING_RECORD_CONTINUATION.md)保存核验和Reference。
+当前Supervisor `01a0e970-0920-7fa3-86ef-646b858dfd37` 已实取最终#1669 d68d48af与11canonical blobs，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、自有环境/sudo。前任01a0e954原turn自然completed/error=null、最后final明确交权后才takeover原SUPERVISOR，精确归档并跨provider读回；44直属历史Role accepted、inbox空。[#1671真实接手](https://github.com/wcyws/xui/issues/1671#issuecomment-5876785220)已闭合。[本轮原文](../archive/2026-09-29_USER_FAILURE_RECOVERY_TAKEOVER.md)/[接续记录](../archive/2026-09-29_FAILURE_RECOVERY_CONTINUATION.md)保存核验与Reference。
+
+下一最小产品为[新PM08 #1672](https://github.com/wcyws/xui/issues/1672)：先按PRODUCT/框架/完整适用Function和真实provider/Reference，自主冻结成功记录之后的必要失败恢复/错误结果最薄可调用片。优先核既有已确认配置恢复及当前限制重施加，不合包完整Apply/全部失败记录/Agent/IPC/周期/F12。完整Apply最终须真实区分旧配置仍运行、已恢复和不可用；旧running行/来源可读不证明恢复，最新限制及counter保持。PM尚待实际创建；启动/交付以live证据更新。
 
 [PM08 #1665](https://github.com/wcyws/xui/issues/1665) CLOSED / [#1670](https://github.com/wcyws/xui/pull/1670) MERGED e0fcf5b5453718bb3a3259945481a9143b9b68d7。InstallMatchedBundleWithRunningRecord一次消费既有同次Install/F05/策略/原wire成功链，取返回manifest/实际Core经同库Running.Upsert保存，成功才Recorded非nil。前错零新记录，record真实错保此前事实/cause，不伪造恢复。完整失败恢复/错误记录、生产读取caller与Agent/最终Apply ready仍后继。
 
@@ -12,7 +14,7 @@ PM固定7856175a→finalc08bf3d3仅README，final/merge真实tree104562a9一致�
 
 PM08-1665 thread01a0e95a-3b64-7a11-b4b6-00d9c0e55bae / 原turn01a0e95a-3c33-70a1-8844-01852067df69自然completed/error=null/最后final后精确归档并跨provider读回；Worker delivery356由PM独占accepted/自然final/归档/树回收，产品local/remote分支已删。[完整终包](https://github.com/wcyws/xui/issues/41#issuecomment-5876641309)与上述SHA纠正共同保留，44直属历史Role accepted无在途下级。#1667四blob/#1668两blob已实际取得，PM原位修正同revision失败证据并由原Worker完成；最终global由继任/未来Role实取，不唤醒已交付Role。
 
-本任已完成真实接手、新最小产品与全部下级自然收口；长启动/完整合同和多轮Role/版本核对累计，按route办理[#1671自动接续](https://github.com/wcyws/xui/issues/1671)。继任实取最终canonical写真ready，本任自然final后接手/精确归档并继续最小失败恢复/错误结果片，不继承停派。完整Apply失败最终须有真实恢复结果，不把恢复/Agent/IPC/周期/F12塞一Worker。原node-traffic clean detached最终main继续明确移交，指定保全/额度失败/#1498边界保持。
+前任完成#1665产品与全部下级自然收口后经#1671自然接续，本任已实取最终版并接手/精确归档。下一任务见本节顶部#1672；[前片完整记录](../archive/2026-09-29_RUNNING_RECORD_CONTINUATION.md)保持，不继承前任停派或重做已交能力。
 
 [前片#1658/#1663](https://github.com/wcyws/xui/pull/1663)已交同次成功链原始wire保留；PM固定独立官方Core/生产Bundle/Node DB验收、accepted348、PM/Worker自然收口与取版/合同最小化证据完整保留在[来源保留记录](../archive/2026-09-29_SOURCE_RETENTION_CONTINUATION.md)。局部观察不Upsert，来源保留不称完整Apply/ready。原node-traffic clean detached当前main继续明确移交，全部指定保全、额度失败及#1498边界保持。
 

@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-29 失败恢复接续原文](2026-09-29_USER_FAILURE_RECOVERY_TAKEOVER.md)：成功记录交付后的真实接手/自然归档与新PM08必要失败恢复最薄片；[执行记录](2026-09-29_FAILURE_RECOVERY_CONTINUATION.md)。
+
 - [2026-09-29 真实运行记录接续原文](2026-09-29_USER_RUNNING_RECORD_TAKEOVER.md)：来源保留交付后真实接手/自然归档与新PM08成功链运行记录最薄片；[执行记录](2026-09-29_RUNNING_RECORD_CONTINUATION.md)。
 
 - [2026-09-29 原始来源保留接续原文](2026-09-29_USER_SOURCE_RETENTION_TAKEOVER.md)：策略提交交付后真实接手/自然归档与新PM08同次来源保留最小片；[执行记录](2026-09-29_SOURCE_RETENTION_CONTINUATION.md)。
