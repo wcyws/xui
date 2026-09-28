@@ -8,11 +8,13 @@
 
 PM10 [N06-F09 #1572](https://github.com/wcyws/xui/issues/1572) 已 CLOSED，[PR #1578](https://github.com/wcyws/xui/pull/1578) 已 MERGED `7e47ddcc`。消费者用同次 Plan/完整真实 JSON 按稳定 InboundID 核唯一业务 vless/hysteria tag/protocol，调用真实 RemoveInbound 一次，保留 cause，不写状态或重启。固定产品 `b9143809` 至 final `9d2b1351` 仅文档变化，final/merge 整树 `6c0b152f` 一致；PM 真实消费者→provider→固定 Xray 目标禁用、control/API 保持与 quota 验证 PASS。只证明当前 Core handler 被移除，不保证已有连接立即断开或重建后仍受限。
 
-原 PM10 `01a0e6a1-345b-7dc0-9c92-6a4d3b831452` 最新 turn 自然 completed/error=null/final，delivery265 已取得；Worker 的验收、自然归档与树回收由 PM 完成。原领域 README/task 仍有待创建/待合并等旧动态句，由新 PM10 在自身文档内先纠正，Supervisor 取得后完成原 PM 管理验收和归档，不重做产品。原 PM08 provider [#1575/#1580](https://github.com/wcyws/xui/pull/1580) 已交 `505ec4e0`，其 delivery253/257、工具取版与自然归档已由前任核实；本轮不恢复该任务。
+原 PM10 `01a0e6a1-345b-7dc0-9c92-6a4d3b831452` 的自然 completed/error=null/final 与 delivery265 已核，领域 README/task 过期动态句由新 PM10 以纯文档 `729eae81` 纠正并随 #1589 入 main；原交付已管理 accepted，原 PM 已精确归档并在 archived 列表读回。旧 PM08 provider [#1575/#1580](https://github.com/wcyws/xui/pull/1580) 已交 `505ec4e0`，其最终包/取版/自然归档已完成；两项都不重派。
 
-下一最小片为 PM10 [N06-F10 #1587](https://github.com/wcyws/xui/issues/1587)：复用已交入站禁用链，让节点 A 耗尽时全部业务用户不可用并保留管理通道。PM 负责完整冻结、唯一 Worker、最小真实消费证明、产品验收合并和领域/catalog 授权路径；Supervisor 只管 PM 及全局一致性。正式启动与实际取版以接管记录和消息箱为准。F05、Core 重建后全部限制重施加、完整 Apply/Push/Agent/资格同步仍缺。
+PM10 [N06-F10 #1587](https://github.com/wcyws/xui/issues/1587) CLOSED / [PR #1589](https://github.com/wcyws/xui/pull/1589) MERGED `559c744e`。同次完整 Plan/JSON 在 Node A 耗尽时覆盖全部 P0 业务入站，按 Plan 原序消费 F09/真实 provider，返回成功的原样稳定 InboundID 列表；首错保之前成功及真实 cause，后项不执行，无配置/状态写入或重启。固定产品 `a4b9197a` 至 final `4cfe5d2a` 仅文档变化，final/merge 整树 `f778574b` 一致；PM 独立固定官方 Xray 两业务目标禁用/API 保持与真实 Core 部分失败共五项 PASS、零 FAIL/SKIP。只交当前 Core handler 动作，未证明旧连接立即断开或 Agent/SSH 端到端。
 
-角色工具 [#1585](https://github.com/wcyws/xui/pull/1585) merge `a4fa287d` 已在共享入口可用；新 PM 从包含该版本及本轮状态的基线启动。正式创建/继任/接手只按 [统一操作](CODEX_ROLE_WORKFLOW.md)，不将底层桌面短窗口称为已修复。消息箱旧 goal 和前任 blocked 摘要不是当前合同。
+本轮 PM10 delivery272 已 accepted，最新 turn 自然 completed/error=null/final，精确归档并列表读回；Worker 由 PM 独占验收/归档/树回收，产品分支已删除，无在途下级。PM 的一行领域文档修正已由 Supervisor 依授权集成，managed PM 树保留为后续可复用活动树。本任冻结新增 Function，按 [#1590 交付接续记录](../archive/2026-09-28_NODE_TRAFFIC_HANDOFF.md) 自动交接；普通等待不作为停点。下一 Supervisor fresh 从 F05 全部限制编排及其真实执行/恢复依赖选择最小片，不能仅凭 F06–F10 都已有可调用函数就假定完整恢复链已具备。F05、Core 重建后全部限制重施加、完整 Apply/Push/Agent/资格同步仍缺。PM 独占 Worker/产品验收合并，Supervisor 只核高层成果与生命周期。
+
+角色工具 [#1585](https://github.com/wcyws/xui/pull/1585) merge `a4fa287d` 已在共享入口可用；本轮 PM 已实际取得该版本及接管基线 `31d02b76`，Worker 取得冻结 `a93219d0` 及 README-only `57a06234`，PM 已核对应版本。正式创建/继任/接手只按 [统一操作](CODEX_ROLE_WORKFLOW.md)，不将底层桌面短窗口称为已修复。消息箱旧 goal 和前任 blocked 摘要不是当前合同。
 
 PM10 [N06-F08 #1564](https://github.com/wcyws/xui/issues/1564)产品已交：初次[#1569](https://github.com/wcyws/xui/pull/1569) merge `f2907718`；真实运行/恢复补交[#1570](https://github.com/wcyws/xui/pull/1570) merge `e8424eec`；领域事实[#1571](https://github.com/wcyws/xui/pull/1571) merge `8b90087e`。`ApplyHysteriaClientChanges` 从同次完整真实配置与完整计划，按实际Hysteria tag/统计email构造全部完整允许用户集合（可空），保留原client认证字段和其他配置，一次调用生产N04-F09并直接传回真实结果/cause。Plan/maps不是认证来源。
 
@@ -164,7 +166,7 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
 3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；完整Prepare/Push编排、PM08上层节点Apply、限制重施加、真实运行回报与中心已应用确认仍缺。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08/F09消费者已交；N06-F10节点禁用及完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；F05限制执行及其余真实依赖（VLESS Add/Remove providers与F06/F07消费者已交；enforcement F15读取/F16写入/F17列出已交，N04-F09 Hysteria替换provider已交；N06-F08/F09消费者与N06-F10节点禁用已交；F05完整限制执行仍缺）、跨节点资格同步，以及Agent其余命令与周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
