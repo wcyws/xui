@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-本轮由用户提交[前任完整交接](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md)手动启动，已授权继续主线[#1403](https://github.com/wcyws/xui/issues/1403)。上一轮“PM自然停止后我手动交接”已完成，仅约束上一轮；本轮按当前route持续推进。已实际取得[#1567最终发布](https://github.com/wcyws/xui/issues/1567#issuecomment-5864190647)：merge `0202b141`、交接blob `00bf18e969c27c9127d3405a625223e49563ef36`。前任最新turn自然completed/error=null且最后final明确交权；28个历史直属PM/Reviewer均accepted、未归档直属为零后takeover原SUPERVISOR消息箱，保留历史inbox/outbox及前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5864411847)。
+本轮由用户提交[前任完整交接](../archive/2026-09-28_HYSTERIA_CONSUMER_HANDOFF.md)手动启动，已授权继续主线[#1403](https://github.com/wcyws/xui/issues/1403)。用户随后明确本轮只解决工具问题，项目交下一Supervisor；本任不新增产品派遣。现有PM/Worker保留，工具修复与完整接手提示见[本轮交接](../archive/2026-09-28_INBOUND_QUOTA_CONTINUATION.md#交给下一supervisor的提示词)。已实际取得[#1567最终发布](https://github.com/wcyws/xui/issues/1567#issuecomment-5864190647)：merge `0202b141`、交接blob `00bf18e969c27c9127d3405a625223e49563ef36`。前任最新turn自然completed/error=null且最后final明确交权；28个历史直属PM/Reviewer均accepted、未归档直属为零后takeover原SUPERVISOR消息箱，保留历史inbox/outbox及前任会话可见，[接管证据](https://github.com/wcyws/xui/issues/1403#issuecomment-5864411847)。
 
 本任Supervisor `01a0e69c-4a25-7113-a5c5-f6cf4e537b65`，非空turn `01a0e69c-7fb5-72b1-94f2-ed1fc2e62dfe`；实际Astra/high、danger-full-access/never、capi自有环境、assigned `/work/xui`及独立列表可见。全局协调文档[#1573](https://github.com/wcyws/xui/issues/1573)，[本轮记录](../archive/2026-09-28_INBOUND_QUOTA_CONTINUATION.md)。
 
