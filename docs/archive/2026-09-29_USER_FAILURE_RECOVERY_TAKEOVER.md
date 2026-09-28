@@ -33,4 +33,3 @@ PM08-1665 thread01a0e95a-3b64-7a11-b4b6-00d9c0e55bae/原turn01a0e95a-3c33-70a1-8
 自然调度/收口fresh核Zcode四公开标签与Reserve。本任最终40remote heads/35openPR、四无PRheads指定保全，是观察非常量。Apply主线不可投；Reserve287/288/289/292无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发，不找活/等Zcode或声称后台通知。Reference实读Xray-core5ca6f4b7 main/run.go73–108与MHSanaei__3x-ui2730e4d xray.go145–238/1355–1412、process.go577–660，采用原始来源独立/单文件/真实运行与持久结果分开，不照搬面板DB/忽略错误/全局锁/热失败restart fallback；PM还实读1Panel e7ef3574的单配置/失败回写边界，见任务。旧F05重复VLESS循环单项删除批准已交，不重问或扩大。
 
 多轮Role通信后按current职责/框架/spec自检；重要用户原文同轮无损保全、一个canonical和允许路径主动维护。发布后相关在途Role实际fetch/read/集成回执，发送前核任务未完成，不为最终global重启已交付Role。完成只认可调用代码/文档/GitHub及必要证明，不把预检/turn结束当业务完成。后续需交接时让已派PM自然完成再按route自动接续。现在先只读fresh、写真ready，等本任自然final后接手并持续推进。
-
