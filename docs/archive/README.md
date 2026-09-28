@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-28 有效文件置入接续原文](2026-09-28_USER_EFFECTIVE_INSTALL_TAKEOVER.md)：F05消费交付后真实fresh/自然交权、精确接管归档与新PM08最小片；[执行记录](2026-09-28_EFFECTIVE_INSTALL_CONTINUATION.md)。
+
 - [2026-09-28 F05有效输入消费接手原文](2026-09-28_USER_F05_INPUT_TAKEOVER.md)：额度异常沿原会话恢复后的自然交权、真实接管、新PM10最小消费指派与用户单项旧循环删除授权；[执行记录](2026-09-28_F05_INPUT_CONSUMPTION.md)。
 
 - [2026-09-28 有效配置后正式接续原文](2026-09-28_USER_EFFECTIVE_CONFIG_TAKEOVER.md)：真实fresh/自然交权、窄运行读取#1616交付及自然收口/同步偏差纠正/F05后继，执行事实见[运行用户读取接续](2026-09-28_RUNTIME_USERS_CONTINUATION.md)。
