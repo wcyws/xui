@@ -68,4 +68,8 @@ Worker 交付必须包含干净产品 commit、实际修改路径、Reference co
 
 ## 实施与验收证据
 
+Worker 生命周期核验（2026-09-28）：PM 从冻结 `b8cdd41d5f7a4a7d74e01c345a3aee985e59bbd4` 分配唯一干净 detached 工作树 `/home/capi/.codex/worktrees/inbound-provider/.worktrees/pm08-n06-f09-worker-1575`。首次创建回包返回 thread `01a0e6be-cfd7-70c3-a5a8-3c0b0071224e`，但定向 `thread/read` 为 `notLoaded`、`turns=[]`、无 environments/rollout；直接 `turn/start` 返回 `-32600 thread not found`，`thread/resume` 返回 `no rollout found`，`thread/turns/list` 返回 `invalid paginated history lineage: missing source rollout`，对应 session 文件不存在，因此该对象从未有非空 turn 或执行，不伪称完成或归档。
+
+按 current lifecycle 只在确认上述原对象未物化后，同一工作树建立一次 R2 创建回包：thread `01a0e6c3-3112-7e32-bc7d-67eece5aa459`，实际 `gpt-6-sol/high`、`danger-full-access/never`、cwd/HEAD 正确；非空 turn `01a0e6c6-c5c4-7972-a751-5281eea55d47` 已启动，`thread/read`、`thread/turns/list` 与 App Server cwd 列表可见，当前 `inProgress/error=null`。消息箱角色 `WORKER-PM08-1575-R2` 仅标注同一 Worker 的物化重试；不再创建第三对象，不打断 R2。正式产品/任务交付仍待该 R2 自然完成并由 PM 独立验收。
+
 待 Worker 交付后填写实际冻结/产品/final/merge commit、PR/Issue 状态、测试日志、Core 版本、生成证明、PM10 取得回执、Worker 终态和资源回收。此处未声明 provider 或 N06-F09 消费者已完成。
