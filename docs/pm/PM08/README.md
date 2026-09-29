@@ -85,7 +85,7 @@
 
 - 运行配置状态、Core process wrapper和基础应用状态可以在 PM01 的 Node core 完成后开始。
 - PM08 是共享 Bundle contract 的评审方和消费者；在 N08 Bundle Apply 开始前评审 PM07 提供的最小 contract，但不在自己的路径复制或另建 Bundle 类型。
-- PM07 Bundle v2 与 N08-F02 直接迁移已由 PR #1172 交付，不再等待最小 Bundle contract。N08-F06 已复用 N07-F04 有效安装并接通同次 F05/策略/来源/成功运行记录的内部链；内部失败恢复选择已由 #1679 接通，真实恢复后的失败单例记录已由 #1686 接通；完整 Apply 仍需真实 unchanged/unavailable 观察、其他失败记录、公开结果、生产 Agent/IPC 和周期调用；叶子完成不表示编排完成。
+- PM07 Bundle v2 与 N08-F02 直接迁移已由 PR #1172 交付，不再等待最小 Bundle contract。N08-F06 已复用 N07-F04 有效安装并接通同次 F05/策略/来源/成功运行记录的内部链；#1679 接通内部失败恢复选择，#1686 接通真实恢复后的失败单例，#1693 接通恢复错误后零 MainPID 的即时不可用观察。完整 Apply 的运行身份判定、其他失败分支/记录、公开结果、生产 Agent/IPC 和周期调用仍后继；叶子完成不表示编排完成。
 
 ## Reference 提示
 
@@ -110,11 +110,11 @@
 ## 当前领域合同
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
-- 当前 [#1693 真实服务不可用观察](workers/n08-f06-unavailable-observation-1693.md) 已冻结为 N08-F06 现有内部失败入口的一名 Worker 任务：只在一次真实恢复返回错误后读固定 `xray.service` N04-F05 状态，零 MainPID 才返回即时 `unavailable`/空运行 ID，正 PID 或读取错误保 `unknown` 与原 cause；不据旧行/源/PID推旧 revision，不写 N08-F07 失败单例。具体启动/产品/验收以本任务与 #1693/#41 的实际证据增量记录，完整 Apply/Agent 仍后继。
-- 唯一正式 `WORKER-PM08-1693` 从干净 detached 冻结 `fbbcc22cd244397c889dd15e9df0c04cf3eab31c` 在 `/work/xui/.worktrees/pm08-n08-f06-unavailable-worker-1693` 启动；原生 thread `01a0e9d7-31ae-73d3-876d-968049c529d3`、非空首 turn `01a0e9d7-3263-7dc1-817e-6d310c2f01b2`，实际 `gpt-6-sol/high`、danger-full-access/never、指定 cwd/HEAD 与独立 unarchived 列表可见。启动回执只证明会话与冻结取版，产品交付、PM 固定验收和自然收口另按实际结果记录。
+- [#1693 真实服务不可用观察](workers/n08-f06-unavailable-observation-1693.md) 已在固定产品头 `bd0cf341` [独立验收](https://github.com/wcyws/xui/pull/1698#issuecomment-5883204857)：现有 N08-F06 内部失败入口只在一次真实恢复返回错误后读固定 `xray.service` N04-F05 状态；零 MainPID 返回即时 `unavailable`/空运行 ID，正 PID 或读取错误保 `unknown`，读取错将 `phase=observe` cause 与原应用、恢复两 cause 一同返回。旧行/源/PID 不证明旧 revision 仍运行；不写 N08-F07 不可用失败单例，保留恢复选源所需旧确认行。完整 Apply/Agent、其他运行身份与失败分支仍后继。
+- 唯一正式 `WORKER-PM08-1693` 从干净 detached 冻结 `fbbcc22c` 在 `/work/xui/.worktrees/pm08-n08-f06-unavailable-worker-1693` 启动，原生 thread `01a0e9d7-31ae-73d3-876d-968049c529d3` / 首 turn `01a0e9d7-3263-7dc1-817e-6d310c2f01b2`，实际 `gpt-6-sol/high`、danger-full-access/never。首 turn 因额度 403 中断，原树 WIP 保留；同一 thread 的续跑 turn `01a0eb3f-57cf-7481-be64-a9687f36cce3` 自然 `completed/error=null/final_answer`。Worker 最终 `d452fa95` 与 PM 固定 `bd0cf341` 各自 tree 均 `7f5d896c`、三产品/任务 blob 相同，delivery #392 已由 PM 独立验收并 accepted。精确归档与树终态在 [tracking #41](https://github.com/wcyws/xui/issues/41) 续记。
 - `N08-F06 ApplyBundle(path)`是规划中的 Apply 主入口，尚未实现；应串联校验、候选配置检查、应用、限制确认与结果记录；`N08-F05 CheckBundleConfig`不单独提交运行状态。
-- [#1679 已交片](workers/n08-f06-failure-outcome-1679.md)在 `internal/node/deploy` 新增 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome`：一次消费现有成功运行记录链，候选检查已经成功、后续可能改变 Core 时才调用现有 `RestoreConfirmedConfig` 一次；保原阶段/原因与恢复部分事实，真实恢复无错才报告旧 revision `restored`。前段既有成功链会提交本次匹配策略，后续记录失败时恢复使用并保留这份最新策略；本片不额外写入或回退策略，也不清零/回退 Counter 和 raw baseline。没有旧运行证据或恢复失败时 `unknown`，不凭旧行/PID补造 `unchanged/unavailable`。#1679 当时未写 N08-F07 失败记录或返回完整 Apply/Agent ready；#1686 已接恢复成功后的 restored/failed 单例，其余失败持久记录与真实 unchanged/unavailable 观察仍后继。
-- [#1686 已验收片](workers/n08-f06-restored-failure-record-1686.md)只为上述真实 restored 结果接一次现有单例失败运行记录：旧源真实重装及当前限制 F05 无错后保存 requested=本次、running=旧 ID、restored/failed 与旧 Core 元数据；成功才返回 FailureRecorded，原应用错误仍返回，记录写错另保 cause 和恢复事实。N04-F05 快照没有加载的 revision 身份，故 unchanged/unavailable 观察、其他失败记录和公开完整 Apply 继续后继。本片已在固定 head ca38d259 独立验收；不表示完整 Apply/Agent ready。
+- [#1679 已交片](workers/n08-f06-failure-outcome-1679.md)在 `internal/node/deploy` 新增 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome`：一次消费现有成功运行记录链，候选检查已经成功、后续可能改变 Core 时才调用现有 `RestoreConfirmedConfig` 一次；保原阶段/原因与恢复部分事实，真实恢复无错才报告旧 revision `restored`。前段既有成功链会提交本次匹配策略，后续记录失败时恢复使用并保留这份最新策略；本片不额外写入或回退策略，也不清零/回退 Counter 和 raw baseline。#1679 当时缺真实观察而保 `unknown`，不凭旧行/PID补造运行身份；#1686 已接恢复成功后的 restored/failed 单例，#1693 已接恢复错误后零 MainPID 的即时不可用观察，其余失败记录与完整身份判断仍后继。
+- [#1686 已验收片](workers/n08-f06-restored-failure-record-1686.md)只为上述真实 restored 结果接一次现有单例失败运行记录：旧源真实重装及当前限制 F05 无错后保存 requested=本次、running=旧 ID、restored/failed 与旧 Core 元数据；成功才返回 FailureRecorded，原应用错误仍返回，记录写错另保 cause 和恢复事实。N04-F05 快照没有加载的 revision 身份；#1693 仅在恢复错误且零 MainPID 时给即时不可用观察，完整身份判断、其他失败记录和公开 Apply 仍后继。本片已在固定 head ca38d259 独立验收；不表示完整 Apply/Agent ready。
 - 检查通过前不提交有效配置或策略；允许短暂断流。应用失败准确区分仍运行旧配置、已恢复旧配置与不可用，返回实际运行标识；不能把文件写入或命令接受当作成功。
 - 配置应用、重启与恢复后重新施加 PM10已知限制，确认后再成功；禁止Push恢复已被额度停用的用户。Traffic策略、累计用量和raw baseline不由PM08重置。
 - PM07拥有共享 Bundle类型，PM10拥有策略/账本，PM09读取运行结果；PM08不复制这三者的状态owner。slots 路径保留现有 ownership，承载单运行状态，不保留 A/B 产品流程。
@@ -134,7 +134,15 @@
 
 ## 当前状态
 
-### 当前 #1686：已验收的真实恢复失败记录
+### 当前 #1693：恢复错误后的真实不可用观察
+
+[#1693](https://github.com/wcyws/xui/issues/1693) / 唯一 [PR #1698](https://github.com/wcyws/xui/pull/1698) 的[任务](workers/n08-f06-unavailable-observation-1693.md)仅在现有 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome` 中，候选检查成功且一次恢复返回错误后消费固定 `xray.service` 的真实 N04-F05 状态一次。MainPID 零时即时返回 `unavailable`/空运行 ID；正 PID 或状态读取错误保 `unknown`，读取错以 `phase=observe` 包裹并加入原应用/恢复两 cause。既有成功、候选前拒绝、恢复成功和 restored/failed 单例路径不变。本片不保存 unavailable 单例，旧确认行仍供恢复选源；最新完整策略、准确周期/累计/raw 与已有 F05 报告按实际阶段保持，完整身份判断、其他失败记录与公开 Apply/Agent 仍后继。
+
+Worker 最终 `d452fa95cb62ed92719c3097f2410e3ce4b11db4` 与 PM 固定验收 `bd0cf341b1e74374fde81d2aafb343cb78e7dd65` 各自 tree `7f5d896ca0d6525c3d519b232b64cfb0ca732ba9` 相同，生产/验证/任务 blob `4d09456a`/`fad53b9b`/`cd55575b` 同版。[PM 独立验收](https://github.com/wcyws/xui/pull/1698#issuecomment-5883204857)用官方 Xray `26.7.28/5ca6f4b`、生产旧新持久 revision/Bundle、迁移 Node DB、当前完整策略、`CycleUsage=8`/F01/F05，经现有入口定向 **1 PASS、0 FAIL、0 SKIP**；真实双 Start 失败后零 PID、正 PID 未停与状态读取错三场景各保其证据，gofmt/diff-check clean。受控 Start 隔离宿主，不证明生产 systemd/Agent。Worker delivery #392 已 accepted；自然完成的续跑 turn、文档取版与最终归档/树终态由 [tracking #41](https://github.com/wcyws/xui/issues/41) 定位。
+
+未合并纯 global Draft [#1697](https://github.com/wcyws/xui/pull/1697) 的最新源 `58f93009b9bf582c591099044dbbe7fa1a80f105` 已由 PM fetch/read，并仅将 STATUS、运行接续、本轮原文三文件原样集成 `3bc901a6`；三 blob `905f6f5e`/`9ca4e5f2`/`28217e1b`。Worker 在未完成时实际 fetch/read/集成到 `c625ea1e`，连同 PM README-only 启动版 blob `cedb9ea4` 均与 PM 版本一致，handled #390/#391；本轮用户手动交接要求不改变 #1693 合同，不新派后继。
+
+### 前片 #1686：已验收的真实恢复失败记录
 
 [#1686](https://github.com/wcyws/xui/issues/1686) / [tracking #41](https://github.com/wcyws/xui/issues/41) 的[任务](workers/n08-f06-restored-failure-record-1686.md)已在 N08-F06 现有生产内部入口交付必要的 N08-F07 restored 失败记录一步。`RestoreConfirmedConfig` 真实重建旧源并完成当前策略 F05 后，原入口才以本次请求 ID、旧运行 ID/实际 Core 元数据调用现有 `RunningConfigRepo.Upsert` 一次保存 `restored/failed`；成功才返回 `FailureRecorded`，仍保原应用错误。写错保原阶段/恢复事实和原应用、记录两个 cause，`FailureRecorded=nil`；旧 running 行在恢复选源前不覆盖。无孤立 helper、schema 或跨调用事务。N04-F05 快照没有加载的 revision 身份；真实 `unchanged/unavailable` 观察、其他失败记录、完整 Apply/Agent/IPC、日常 Core/maps 配对及周期/F12 仍后继。
 
@@ -258,7 +266,7 @@ PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814)
 
 2026-09-13，Issue [#1171](https://github.com/wcyws/xui/issues/1171) 授权 PM07 作为唯一 integrating owner 迁移共享 Bundle 与本领域 target/直接 fixture；永久 ownership 不变，无新 PM08/Worker Session。新合同为 bundle.xui/v2、revisionId 与真实运行/恢复结果，N08-F02 移除 A/B 校验并仅接受新 schema/目标 Node；精确合同见 [目标校验说明](workers/n08-f02-validate-bundle-target.md) 与 [PM07 唯一任务](../PM07/workers/bundle-single-config-1171.md)。本片实现提交 `9742ddefbc88318aba72bc16e87170274b0c9e3b` 已通过 PM 验收：新 Bundle→Inspect→真实 MetaRepository target→Extract、错误 schema/Node、真实结果 round-trip 与原有 policy/counter 测试通过；交付 [PR #1172](https://github.com/wcyws/xui/pull/1172)，tracking #41 同步合并及直接消费事实。
 
-#1672 已交 N07-F04 旧源恢复与当前限制；#1679 已在 N08-F06 内部入口消费同次成功记录链与该恢复，并在真实恢复后返回旧 ID/restored、保原应用错误。#1686 已由同一入口在确认恢复后保存 requested=本次/running=旧 ID 的 restored/failed 单例，成功才返回 FailureRecorded，写错仍保恢复事实和两 cause；真实 unchanged/unavailable 观察、其他失败记录、公开 Apply 结果及生产 Agent/IPC、周期/F12 仍后继。#1182 单状态存取与两条直接读链保留；旧行与 PID 不自证当前运行。
+#1672 已交 N07-F04 旧源恢复与当前限制；#1679 已在 N08-F06 内部入口消费同次成功记录链与该恢复，并在真实恢复后返回旧 ID/restored、保原应用错误。#1686 已由同一入口在确认恢复后保存 requested=本次/running=旧 ID 的 restored/failed 单例，成功才返回 FailureRecorded，写错仍保恢复事实和两 cause。#1693 又在恢复错误后读取真实受管服务状态，零 MainPID 即时报 unavailable/空运行 ID，正 PID 或观察错仍 unknown，不覆盖旧确认行；完整 unchanged 身份、其他失败分支/记录、公开 Apply 结果及生产 Agent/IPC、周期/F12 仍后继。#1182 单状态存取与两条直接读链保留；旧行与 PID 不自证当前运行。
 
 ## 接口与任务证据
 
