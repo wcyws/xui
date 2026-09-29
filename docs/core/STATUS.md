@@ -4,9 +4,11 @@
 
 ## 当前协调与工作方式
 
+**本轮结束由用户手动交接。** [最新原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md#本轮结束手动交接原文)已保全；本任不再新增派遣，已派PM08-1693及其Worker自然完成后收口并给完整手动交接提示词，保持本任可见，不创建继任。此限制仅本轮，不约束未来接管者继续产品。
+
 当前Supervisor `01a0e9cb-c605-7d93-a708-f1c945020da6` 已实取#1690最终9668200e及12canonical，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、capi自有环境/sudo。创建者01a0e9ae原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR，精确归档并跨provider读回；47直属历史Role accepted、inbox空。[#1692接手](https://github.com/wcyws/xui/issues/1692#issuecomment-5878401147)已闭合。[本轮原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md)/[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)保存证据。
 
-下一新[PM08 #1693](https://github.com/wcyws/xui/issues/1693)：沿现有N08-F06交付真实失败运行观察的下一最薄片，owning PM按完整合同/provider/Reference冻结；必要失败记录只在同一闭环确需时纳入。旧行/来源/单PID不能证明旧revision仍运行；观察不足保unknown、读取错误保cause，当前策略/counter/raw和已有恢复事实保持。完整Apply/全部三态记录/Agent/IPC/周期F12不合包。正式启动/取版只认后续实际回执，不继承前任停派。
+新[PM08 #1693](https://github.com/wcyws/xui/issues/1693)已冻结fbbcc22c / 唯一Draft[#1698](https://github.com/wcyws/xui/pull/1698)：现有FailureOutcome仅在候选检查成功、一次恢复返回错误后读真实N04-F05固定xray.service快照；零MainPID即时unavailable/空运行ID，正PID或读取错仍unknown，原应用/恢复/观察cause及部分事实保持。不写unavailable单例以保旧确认行恢复选源，既有成功/restored分支原样，完整unchanged身份/其他记录/公开Apply/Agent/IPC/周期F12后继。Supervisor已实读完整冻结合同，符合PRODUCT/ARCHITECTURE与允许路径，无新跨PM冲突。PM thread01a0e9d2/首turn01a0e9d2-3e80已双核Sol/max、完全访问/never、原node-traffic树及跨provider可见；PM独占Worker/终验/产品合并。global源feeca6b0→PM38c308fe两blob经385现场核一致，产品完成另核。
 
 [PM08 #1686](https://github.com/wcyws/xui/issues/1686) CLOSED / [#1691](https://github.com/wcyws/xui/pull/1691) MERGED4de52f1b：现有FailureOutcome在真实旧源恢复/当前F05无错后，一次Running.Upsert保存requested=本次、running=旧、restored/failed及旧Core元数据，成功才FailureRecorded非nil；原应用错保留。失败记录写错仍保已发生restored/旧ID/Recovery、原应用与restored-record两cause，指针nil。检查前/恢复错unknown且零失败写入；最新policy/counter/raw保持。完整unchanged/unavailable观察、其他失败记录/公开Apply及Agent/IPC/周期F12仍后继。
 

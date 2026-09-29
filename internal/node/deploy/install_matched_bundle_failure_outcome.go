@@ -8,6 +8,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/node/quota"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	"github.com/wcyws/xui/internal/node/xray"
 )
 
 type MatchedBundleFailureOutcomeInput struct {
@@ -61,6 +62,13 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 	})
 	result.Recovery = &recovery
 	if recoveryErr != nil {
+		status, observeErr := xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx)
+		if observeErr != nil {
+			return result, errors.Join(err, recoveryErr, fmt.Errorf("deploy.InstallMatchedBundleWithFailureOutcome phase=observe: %w", observeErr))
+		}
+		if status.PID == 0 {
+			result.RuntimeState = bundle.RuntimeStateUnavailable
+		}
 		return result, errors.Join(err, recoveryErr)
 	}
 	result.RuntimeState = bundle.RuntimeStateRestored
