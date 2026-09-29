@@ -30,4 +30,8 @@ Worker 从 assigned cwd 的 [docs/README 唯一链](../../../README.md#唯一启
 
 ## 实施与验收记录
 
-待实际 Worker 及固定产品证据增量填写。
+Worker `WORKER-PM08-1693` 原生 thread `01a0e9d7-31ae-73d3-876d-968049c529d3`，实际 `gpt-6-sol/high`、完全访问/never，在干净 detached `fbbcc22c` 开始；Issue #1693、PR #1698 均 OPEN。代码提交 `56668056` 仅改两个允许的 FailureOutcome Go 文件：在既有一次恢复错误分支调用真实 `xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx)` 一次；零 PID 返回即时 `unavailable`，正 PID 维持 `unknown`；读取错以 `phase=observe` 与原应用/恢复错误三因并列。其余成功、候选拒绝、恢复成功/记录路径未改，无新增 API/持久写入。PM 的 README 与 global 文档更新按指令从唯一产品分支取版到 detached `c625ea1e`；四文件 blob 分别为 STATUS `905f6f5e`、接续 `9ca4e5f2`、本轮原文 `28217e1b`、PM README `cedb9ea4`，Worker 未改写这些文件。
+
+Reference 已实读固定源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `main/run.go:73-108` 确认配置检查早于 `server.Start`；1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` `agent/app/service/nginx.go:52-170`、`nginx_utils.go:241-260` 将文件更新、检查/reload、状态查询分开；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` `internal/web/service/xray.go:145-270,1355-1412`、`internal/xray/process.go:245-270,577-660` 分开配置与进程状态。采用检查/运行分证及单有效文件后的实际进程观察；未采用忽略恢复错误、面板 DB/全局锁、热失败 restart fallback 或凭 PID 推旧 revision，未复制源码。
+
+定向验证：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test -count=1 -run '^TestInstallMatchedBundleWithFailureOutcomeProductionRecovery$' -v ./internal/node/deploy` 为 **1 PASS、0 FAIL、0 SKIP**；官方 Xray `26.7.28/5ca6f4b`。现有生产入口建立持久旧/新 revision、不同 Bundle/原始 JSON、迁移 Controller/Node DB、完整当前策略、准确 `CycleUsage=8` 与真实 F01/F05；保留已交 `applied`、`restored/failed`、写错部分事实及官方候选拒绝路径。新增受控 API 端口占用令应用/恢复两次真实 Start 失败，固定服务零 PID 被观察一次而返回 `unavailable`/空 ID/无失败写入，保两 cause、阶段与恢复部分事实；旧持久行仍可选旧原始源，当前完整策略、周期/累计/raw 计数与七条 F05 报告保持。受控 Stop 未停时正 PID 仍 `unknown` 且不替换有效文件；第三次受控 `systemctl show` 读取错误保 `unknown` 和含 `phase=observe` 的三 cause。候选拒绝前零 Stop、策略不变。`gofmt`、`git diff --check` 通过。受控 Start 仅隔离宿主，不证明生产 systemd/Agent；完整 Apply/IPC、其他失败记录、周期 F12 仍由 PM 接续。

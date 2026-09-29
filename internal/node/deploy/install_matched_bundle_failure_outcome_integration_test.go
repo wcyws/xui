@@ -228,6 +228,9 @@ func TestInstallMatchedBundleWithFailureOutcomeProductionRecovery(t *testing.T) 
 	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &oldRunning) {
 		t.Fatalf("pre-Stop rejection advanced running: %#v, %v", got, err)
 	}
+	if got, err := policy.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(got, oldBundlePolicy) {
+		t.Fatalf("pre-Stop rejection changed current policy: %#v, %v", got, err)
+	}
 
 	input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = newReceived
 	conflictingSource := currentBundlePath(dbPath, newID)
@@ -381,6 +384,9 @@ BEGIN SELECT RAISE(ABORT, 'restored record write failure'); END`); err != nil {
 	commands, err := os.ReadFile(commandsPath)
 	if err != nil || strings.Count(string(commands[len(beforeCommands):]), "show\n") != 5 {
 		t.Fatalf("expected one final status observation after two Stop/Start attempts: %q, %v", commands[len(beforeCommands):], err)
+	}
+	if status, err := xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx); err != nil || status.PID != 0 {
+		t.Fatalf("managed service should have zero MainPID after both failed Starts: %#v, %v", status, err)
 	}
 	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
 		t.Fatalf("unavailable observation replaced old source row: %#v, %v", got, err)
