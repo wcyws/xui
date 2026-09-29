@@ -39,3 +39,27 @@ PM已fetch/read纯global源feeca6b06e8e740234978036ad139346efce97c3并原样集�
 ## 本轮用户手动交接要求
 
 用户新增[原文](2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md#本轮结束手动交接原文)：本轮结束我手动交接。本任停止新增派遣，让已派PM08-1693及其Worker自然完成当前任务；处理产品/文档/分支与已完成下级归档后，向用户提供完整手动交接提示词，保持本Supervisor可见，不创建继任或自动续派。该限制只约束本轮，不能延伸为未来Supervisor停派规则。
+
+## 实际交付与自然收口
+
+[#1693](https://github.com/wcyws/xui/issues/1693) CLOSED / [#1698](https://github.com/wcyws/xui/pull/1698) MERGED74d9fdd0e9d66d09b0b992856dd093e571473799。现有FailureOutcome仅在候选检查成功且一次恢复错后直接调用真实N04-F05固定xray.service快照一次；零MainPID即时unavailable/空ID，正PID或读取错仍unknown，读取错以phase=observe保应用/恢复/观察三cause。原API/结果字段及成功/restored单例路径保持；不覆写旧确认行，保后继恢复选源，当前完整策略/准确计数/raw及已发生事实保持。完整unchanged身份、其他失败分支/记录、公开Apply/Agent/IPC/周期F12仍后继。
+
+[PM固定独立验收](https://github.com/wcyws/xui/pull/1698#issuecomment-5883204857)bd0cf341b1e74374fde81d2aafb343cb78e7dd65，官方Xray26.7.28/5ca6f4b、Go1.27.1，生产CreateRevision/BuildMatchedPolicyBundle旧新不同持久revision/JSON/原wire、迁移Controller/Node DB、当前完整策略/准确CycleUsage=8/F01/F05，现有入口1PASS、0FAIL、0SKIP。真实API端口占用使新版与旧源恢复两次Start失败，真实快照零MainPID后即时unavailable/空ID/FailureRecorded=nil，保两cause及部分安装事实；正PID未停仍unknown，第三次systemctl show退出37保phase=observe第三cause。官方候选exit23前拒绝/成功/restored与双写错旧验证保持；旧单例、原始源、当前完整策略/counter/raw和7条已发生F05报告保持，单例/策略/计数/报告重开核对。受控Start不是生产systemd/Agent。Supervisor实读91行入口、直接链及503行提交验证的生产构造/原链/新增137行观察/重开断言与固定证据，未复跑终验、未读Worker会话或未提交diff。
+
+Worker最终commit d452fa95cb62ed92719c3097f2410e3ce4b11db4与PM固定commit bd0cf341各自tree均7f5d896ca0d6525c3d519b232b64cfb0ca732ba9；PM最终head commit b2c161d37bb0d1847e39639cf6a0127480892cfe与merge74d9fdd0各自tree均d227f92f695db91a871b9ea06f1891a1a698654b。bd0→final仅README，commit不能当tree。[高层accepted395/精确说明](https://github.com/wcyws/xui/issues/1693#issuecomment-5883294421)。三blob跨Worker/fixed/final/merge一致：入口4d09456a5630074187511ef6d4d94b2f233266b4、验证fad53b9bce493010f7484fec787c35889ac6c133、任务cd55575bb260040e6d0479c176e25c63709ab54d；最终README89e2bc3cac774c78a83eb0b0f0c2d781fe8dab36。
+
+PM原turn01a0e9d2-3e80-7690-b1bf-a8f0262e9509因额度403失败。用户新增本轮手动交接后，指令沿同thread启动01a0eb3e-912b-7ae2-afba-532bb46cb4e5，真实Sol/max续跑；PM独占处理其同样额度中断的Worker原thread/WIP。未换provider/模型、未建替代Role或记项目RED。PM最终续turn自然completed/error=null/最后final后已精确归档01a0e9d2并跨provider列表读回；Worker392由PMaccepted、原续turn自然final、精确归档/干净树回收。产品local/remote分支与Worker目录/Git登记消失，原PM native树clean detached74d9fdd0保留。48直属历史Role全部accepted、inbox空，无在途下级。pm-resumed-turns.json、pm-high-acceptance.md、pm-final.json、pm-archived.json分别保存各时点。
+
+第二global e56b647be0a699f481d64f91c921d38b6be27d69→PMb4b3c1d3a570c2487b6547ceb7e8e697de626048，两blob ec54a96c/dae626d3；手动交接源58f93009b9bf582c591099044dbbe7fa1a80f105→PM3bc901a62b4a6c81c77b20ba445656d64f3b76f2，三blob905f6f5e/9ca4e5f2/28217e1b现场相同，PM393/394回执已处理。[公开续跑/取版证据](https://github.com/wcyws/xui/issues/1696#issuecomment-5883193565)。Worker390/391、c625ea1e及最终d452fa95三global和当时README cedb9ea4四blob由PM核。产品已带入三global，本任合并去重；最终global由未来Role实取，不唤醒已交付Role。
+
+按[PM精确建议](https://github.com/wcyws/xui/issues/1693#issuecomment-5883268662)同步534catalog中的7个语义字段：N08-F06六、N04-F05 called_by一个及对应MD；唯一新增实际N08-F06→N04-F05边，805原边逐条保持，总806。其他字段/ID/owner/kind/points/通用implementation_rule保持，N08-F07/N03-F08本片无新增写入。全局最终发布/校验和手动交接版本在#1696/#1403留证。
+
+## 手动交接的下一步
+
+本任不创建继任，保持会话可见，完成全局收口后交用户手动创建下一Supervisor。下一任从actual assigned根按唯一启动链、本文/本轮原文及live#1696/#1403 fresh，核本任最新turn01a0eb3d-125b-7b12-89c6-7f5688061e60自然completed/error=null/最后final明确交权且无活动工作后，再takeover原SUPERVISOR、精确归档本任并跨provider读回。本轮停止新派遣不约束下一任；新任务先从完整产品/框架/适用Function/真实provider与Reference选下一最薄片，优先当前失败身份/其他必要结果，不把旧行/来源/PID当运行身份，不重做已交能力或恢复旧Role。
+
+原node-traffic未归档native树继续保留并明确移交后继分配，先核clean/HEAD/无活动Role再建唯一branch，不改名重建或强删。共享根/.local/c002锁/PM17六refs与旧stack/bundle/role-probe/四zcode heads/#1498、更早额度失败01a0e726全部保持。
+
+最终global发布前fresh四公开Zcode标签的Issue/PR均空，Reserve287/288/289/292仍OPEN，未触发新manifest ID/UI DTO/PM16 brief/PM15 formatter且Apply/恢复禁投，none；观察41remote heads/36openPR（含global），四无PRheads指定保全。合并后实数另在#1696/#1403留证，不作为常量。
+
+最终文档核验：67处相关本地文件引用有效；启动原文及本轮手动交接新增原文逐字保全，原文文件与产品已合并版无差异；catalog 534行仅上述7字段变化，805原边逐条保持，总806；diff检查通过。
