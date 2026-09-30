@@ -58,4 +58,22 @@ Worker `WORKER-PM08-1701`，直接上级唯一 `PM08-1701`；assigned干净 deta
 
 ## 启动与交付证据
 
-待实际启动与实现结果记录；本冻结不冒称已经交付。
+正式 Worker `WORKER-PM08-1701` 的 thread `01a0f203-3838-7362-80de-71705670e596`、非空 turn `01a0f203-391a-7760-9bf9-765c7242b6b9` 已由 live status 与本轮 turn_context 核为 `gpt-6.1-sol/high`、`danger-full-access/never`。实际 cwd 为已分配树，干净 detached 起点 `bb126b7dca8400a75c51744a286c23029250bf29`；capi 自有 HOME/CODEX_HOME/config/auth、sudo 可用，#1701/#1704 为 OPEN，唯一产品分支与冻结 head 相符。先完整读取启动链及本 route，按上述范围取得完整适用 PRODUCT/ARCHITECTURE、catalog、running-state-1182、真实 provider/caller 和 #1693 已交边界；首次状态已通过消息箱报告直接上级。
+
+启动任务 blob `65e212f09b22b238726a127d957614451569387c`、STATUS `8cef6929fe5bd845278db40159f44b26229b4dc4`、接续 `271d5d88d4896b6cd3aedd9e0b4262b4a6c81255` 均实际读取。PM README-only `820041b7` 实读并原样集成为 `1a00d361ebff61db70cb13a9463dd50f2d31add2`，README blob `9bf28673d361568cd0e701a11ecb0e256f90cc77`；global 源 `ca03a1de` / PM `9b9d6126` 实读并原样集成为 `4b2996a2ed265e5ba5f48b12d669348f8d143c7d`，STATUS `4f9e1986011b56b81995c7068af1d078e46be9b6` / 接续 `adb0387b14025662e8924945400a6ac284be86ea` 相同。两通知分别 handled 回执 398/400，未改写 owner 文档或冻结边界。
+
+产品提交 `2c0d4f197c04f539eba182f7df1ffc8494b85d6c`（tree `6cd2958461c7a9a4b53053adc31149d070729048`）仅改允许入口及新增定向测试。入口增加可选原样 `Previous`；仅实际候选非零退出分支配对成功 applied/succeeded record、同次 manifest/Install/F05 完整收据、实际 Node/Core/API，再一次当前 `Running.Get` 和一次 production `GetXrayBootID`。同 boot 才返回 unchanged/旧 ID，并一次现有 `Upsert` 保存本次 requested 的 unchanged/failed；缺证或 boot 变化仍 unknown。真实读取错 `unchanged-observe`、写错 `unchanged-record` 与本次拒绝使用 `errors.Join` 保两 cause，写错仍保 observed unchanged/旧 ID 且指针 nil。既有成功与原候选前错、恢复/恢复失败零 PID观察及 restored-record 代码块已与冻结版逐字节比较保持。未新增 helper/schema/cache/锁/provider/Agent，未删除业务代码。
+
+Worker 实际只读核 Reference commit 和源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `main/run.go:73-108`；1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` `agent/app/service/nginx.go:52-170`、`nginx_utils.go:241-260`；3x-ui 实际目录 `/work/xui/reference_projects/MHSanaei__3x-ui`，commit `2730e4d071ae7d05225d44930463fccfa89b630e`，`internal/web/service/xray.go:1355-1412`、`internal/xray/process.go:245-270,577-660`。采用候选检查早于启动、单配置与实际进程状态分证及成功来源关联同一运行代；不采用忽略恢复写错、未经确认旧进程、全局锁或热失败 restart fallback，未复制源码。
+
+定向验证命令：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test -count=1 -run '^TestInstallMatchedBundleWithFailureOutcomeProductionUnchanged$' -v ./internal/node/deploy
+```
+
+结果 **1 PASS、0 FAIL、0 SKIP**，测试耗时 1.83 秒。生产 Controller 迁移/`CreateRevision`/`BuildMatchedPolicyBundle` 产生不同旧新 revision/JSON/wire；Node 真实迁移、metadata、七字段完整策略及准确 `CycleUsage=8`，官方 Xray `26.7.28/5ca6f4b` 与已有受控 Start 经 F01/Install/F05/策略/原 wire/Running.Upsert 完成旧版成功，原样结果为 Previous。新生产 Bundle 的无效协议由官方 check 以 exit23 拒绝：同 boot 返回 unchanged/旧 ID，实际 SQLite trigger 计数证明一次写入 requested=新/running=旧/unchanged/failed；零 Stop/Start/替换配置，原 check/应用 cause/phase 保留。
+
+同旧行/正 PID但缺 Previous 为 unknown 且零 boot读取/失败写入；真实重启后 boot 变化为 unknown 且零失败写入。真实 SQLite ABORT writer 保 observed unchanged/旧 ID、nil FailureRecorded、两 cause/原失败行及事务计数；同库 closed-handle production Running.Get 错和 production boot 的 systemctl exit17 错分别保 unknown/两 cause/真实底层 error、无写入。各分支核有效文件、当前完整策略、周期/累计/raw、七条已完成 F05报告和旧原始 wire保持，新拒绝源不保留；旧失败行仍可经 `ReadCurrentBundle` 选旧原始源。关库重开后通过现有 RunningConfigService/repo 读回失败单例，并核完整 policy/counter/raw/报告/旧源保持。`gofmt` 与 `git diff --check` 通过，未跑覆盖率或旧链全矩阵。
+
+受控 Start 只隔离宿主，不代表生产 systemd/Agent；外层 Apply caller 仍须持同一独占窗口、原样保成功收据且其间无其他 mutation。完整 Apply/其他失败身份与记录、Agent/IPC、周期/F12 仍按冻结由后继接续。Worker 产品实现与证据完成；PM 独立固定 head 验收、集成、唯一 PR 合并和自然生命周期收口待 PM 实际执行。
