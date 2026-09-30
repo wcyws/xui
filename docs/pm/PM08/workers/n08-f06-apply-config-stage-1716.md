@@ -137,4 +137,47 @@ Worker 提交代码和本文件真实证据、report delivered 后自然 final�
 
 ## 实施与证据
 
-待唯一正式 Worker 返回实际提交与最小验证；启动、预检、delivery 均不冒称 PM accepted。
+Worker 已完成本片实现与定向验证，提交后通过消息箱返回 actual commit/tree/blobs；PM accepted、合并和资源收口由 PM 另记。
+
+- 首次实际 `/work/xui/.worktrees/pm08-n08-f06-apply-config-worker-1716` 为 clean detached
+  `318205ae338df5e85622abb4f644f6c795b58fbe`，任务原 blob `440acb1317ec2c3be9f8d2408ea84f739b6f55df`。
+  Worker thread `01a0f259-e8f8-7ce2-9e4f-e8303ec8f6d8` / turn `01a0f259-e9f2-7da1-93e8-18f4e71b50c7`，
+  实际 rollout turn_context 与本人 mailbox live 均为 `gpt-6.1-sol/high`、danger-full-access/never；
+  capi 自有 HOME/CODEX_HOME/config.toml/auth.json 与 `sudo -n -u root id` 已核。config 默认 Astra/medium 不用于推定 turn。
+- 完整实读 docs/README、USER_REQUIREMENTS、DELIVERY、本任务；PM08 当前领域合同/本片状态；
+  PRODUCT 产品定义/中心保存与节点应用/两层限制/清零，ARCHITECTURE 总体/共享内核/Node 组织/单配置/依赖；
+  正常 CSV 三函数行及直接调用边、完整 FUNCTION_CONTRACTS N08-F06/F07/N07-F04。
+  真实 ApplyMatchedBundle/FailureOutcome/RunningRecord/SourceRetention/PolicyCommit/Enforcement/MatchedInstall/
+  EffectiveInstall/CheckCandidate/RestoreConfirmed/原始来源与共享 StageName/StageResult/ApplyResult 已读；
+  实际 caller 仍仅当前测试，持久 Controller producer 与受控 runtime harness 直接复用。
+  global 只取 STATUS 本轮协调/主链/保全、本轮接续/原文、archive 本轮入口/维护；未递归旧任务或其他 PM。
+- 文档通知已 fetch/read/原样集成：README 源 `4d35c84c5049d8f6f3f7a77673fd6395a0bc3db9` →
+  实际 `b3d51cac67ceb1b0176131c61d59d87caff60ff0`，blob `1679b144a9759dadea78f9f27d21cb6543721e7f`；
+  ack421 初报集成 SHA 误写源 SHA，已在本人 fresh report 明确更正。
+  PM 纯 global `95551136` / `0a926672eb52710c4570e0b3b5b4527f8541a094` → Worker `72d1d3b9` /
+  `6596a89cb3c8e5082b26d5e3d8f4e9215537cb0f`，STATUS `caf4794d5b479ae925cec65620972f47dbc80b9b`、
+  接续 `2f7ecb2353b3ba64f762fd1bdf1447c1effe9827` 同源，handled424。冻结合同未变，三个允许路径 WIP 保持。
+- Worker 自己核 Reference HEAD 并实际精读上述完整固定范围：Xray-core `5ca6f4b7` 的
+  `/work/xui/reference_projects/Xray-core/main/run.go:73–108`，1Panel `e7ef3574` 的
+  `/work/xui/reference_projects/1panel-20260912/agent/app/service/nginx.go:52–170` 和 `nginx_utils.go:241–260`。
+  采用检查与实际 Start 分开、单配置阶段事实和原始错误；拒绝忽略恢复写错、未经确认旧进程及 restart fallback。
+  未复制外部代码或增加依赖。
+- 生产修改只在原一次 FailureOutcome 返回后取同次 Matched/Install；真实 check 成功才追加一个 apply-config，
+  安装失败以 Matched.FailurePhase 判断，failedError 只在该分支取普通原 err 或 Join 第一 application 分支。
+  Detail 原样保 revision_id/config_replaced，正 PID 才有 rebuilt_pid；返回 Outcome/err 未替换或重包。
+  本片不增加 checker、DB 读取/写入、观察或恢复动作；provider/shared/身份与恢复实现均未修改。
+- 最小证明复用原 `TestApplyMatchedBundleProductionSummary`：成功为原 check-config + succeeded apply-config；
+  官方 exit23/缺 binary/缺 Bundle 保原检查或 nil；原两次真实 Start 失败仅候选 apply-config failed，Error 精确等于
+  Join 第一原 application 分支，原两个 cause/一次恢复/零 PID unavailable/空 ID 保持。
+  在全部 Previous 用途结束后，仅新增一次真实 SQLite applied writer trigger 拒绝：候选 Install/F05/策略/原 wire 成功，
+  原 application 错及实际旧源恢复/restored failed 持久写入保持，apply-config 仍 succeeded。
+  该新增调用恰两次 Stop/Start，候选与恢复各七条 F05 记录、无热动作；准确 runtime 命令序列断言保持。
+  全链总 Stop/Start 各五次，成功运行后 UPDATE 两次（unchanged、restored）；随后 unavailable 不新增写入。
+  关库重开 confirmed 仍选旧 ID 的完整未过滤原 wire/认证身份；完整七字段 policy、CycleUsage=8/累计/raw、七条 F05
+  报告与原快照相同。新增调用成功保留的 next wire 原字节保持，不误称后续 writer 错撤销来源阶段。
+- 上述给定 Go1.27.1/官方 Xray26.7.28 定向命令在 2026-09-30 实际 **1 PASS、0 FAIL、0 SKIP，4.456s**；
+  首轮仅新增用例预期 show 次数写多，按真实 F05 调用链改正后同一定向验证通过。gofmt/diff-check 通过。
+  已满足本片核心转换证明，无具体新失败不扩测试；受控 Start 不称生产 systemd/Agent。
+
+Worker 只提交两个 Go 文件与本任务实施证据；完整其他阶段/实际 consumer/ApplyBundle(path)、其余失败身份记录及
+Agent/IPC/周期仍由原 owner 接续，领域 README/global/catalog 由 PM 按职责交接。没有新债或业务删除。
