@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+新正式 Supervisor `01a0f26c-ea34-7e90-a3c6-2e4c876eeade` 已真实 fresh 取得 #1718 最终 b8e3e5d1/12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null/最后 final 交权后才 takeover 原 SUPERVISOR、精确归档跨 provider 读回。52 直属历史 Role accepted、inbox 空，[#1720](https://github.com/wcyws/xui/issues/1720) CLOSED；[本轮记录](../archive/2026-09-30_APPLY_NEXT_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)已保全。
+
+[新 PM08 #1721](https://github.com/wcyws/xui/issues/1721) 沿其余必要阶段、真实直接 consumer 或剩余失败链自主冻结下一最薄产品；已交公共汇总/check-config/apply-config不重做。同次 F05 结果已有而公共阶段尚未消费，可作候选；实际冻结由 PM 完整读取合同/provider/Reference 后确定。原一次执行/Outcome/error/恢复及策略计数保持，不把 Previous 连续窗口当跨调用身份，不把局部阶段当完整 Apply/Agent。全局由 [#1722](https://github.com/wcyws/xui/issues/1722) 维护，前任停派不延伸本任。
+
+以下为此前完成事实，各轮“当前/停止新增派遣”仅对应历史时点。
+
 新正式 Supervisor `01a0f249-cdb1-7f01-b2f6-c923259d9366` 已真实 fresh 取得 #1713 最终 `97dc3b36` 与 12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null、最后 final 明确交权后才 takeover 原 SUPERVISOR 并精确归档跨 provider 读回；51 直属历史 Role accepted、inbox 空。[#1715](https://github.com/wcyws/xui/issues/1715) 已 CLOSED，[本轮接续](../archive/2026-09-30_APPLY_STAGES_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_STAGES_TAKEOVER.md)保全，前任停派不延伸本任。
 
 [PM08 #1716](https://github.com/wcyws/xui/issues/1716) CLOSED / [#1719](https://github.com/wcyws/xui/pull/1719) MERGED `61894271`：同次检查通过后追加真实 apply-config，Matched.FailurePhase=install 为 failed，Error 只取原 application 分支（现有 Join 第一项）；安装无错 succeeded，后续 F05/policy/source/record/恢复错不反写，恢复不混候选。Detail 原 revision_id/config_replaced，仅正 RebuiltStatus.PID 带 rebuilt_pid；快照或阶段成功不证明候选仍运行。原 check-config/一次执行/Outcome/error/全部 causes/整体状态与持久语义保持，无新增动作。
