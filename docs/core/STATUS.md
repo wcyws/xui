@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+当前正式Supervisor `01a0f213-2197-7ff0-a9eb-6fed26e4f118` 已fresh取得#1703最终a0eab016与12canonical实际blob；实际Astra/medium、完全访问/never/capi自有环境。创建者原turn自然completed/error=null/final明确交权且无活动工作后才takeover原SUPERVISOR并精确归档读回；49直属历史Role全accepted、inbox空。[#1705](https://github.com/wcyws/xui/issues/1705)已闭合，完整[接续](../archive/2026-09-30_FAILURE_RESULT_CONTINUATION.md)/[本轮原文](../archive/2026-09-30_USER_FAILURE_RESULT_TAKEOVER.md)保全。前任停派不延伸本任。
+
+下一[PM08 #1706](https://github.com/wcyws/xui/issues/1706)沿当前FailureOutcome剩余必要结果或外层直接闭环自主冻结最薄片；产品不重做#1701、不把连续独占窗口内同成功收据/同boot身份当完整跨调用身份，不合包Apply/Agent/IPC/周期。原node-traffic clean detacheda0eab016/无未accepted Role依赖，明确移交新PM使用；其他保全不动。[全局#1707](https://github.com/wcyws/xui/issues/1707)由Supervisor独占。实际启动与产品完成分开记录。
+
+以下为前轮已交证据，旧“当前/收口中/停派”只属对应历史时点；本轮安排以上方为准。
+
 当前正式 Supervisor `01a0f1f5-7dd3-7193-874d-58bc09bb77ba` 已按用户手动接管授权 fresh/takeover；用户明确“沿用当前 medium 和最新 DELIVERY”，实际 Astra/medium、完全访问/never。根 fetch 后为 #1700 merge8bf41e3，48直属历史Role全部accepted、inbox空。前任实际最新完成turn与归档状态已按App Server核验，差异及证据见[本轮接续](../archive/2026-09-30_APPLY_CONTINUATION.md)；[本轮原文](../archive/2026-09-30_USER_APPLY_TAKEOVER.md)逐字保全。前任手动交接停派仅约束前轮，本任继续产品。
 
 [PM08 #1701](https://github.com/wcyws/xui/issues/1701) CLOSED / [#1704](https://github.com/wcyws/xui/pull/1704) MERGEDfd1e6304：现有FailureOutcome新增可选原样成功Previous，仅连续同一caller独占窗口、无其间Core/config mutation，实际候选拒绝且未Stop/替换时，成功record/Install/F05与当前running/Node/Core/API及production同PID:starttime boot配对才报告unchanged/旧ID，一次保存本次requested/旧running/unchanged/failed。缺证或boot变化仍unknown；Get/boot错保unchanged-observe与原拒绝，writer错保已观察身份/指针nil与两cause。原成功/恢复/不可用路径、有效文件、当前完整策略/准确计数/raw/旧源及F05事实保持。
