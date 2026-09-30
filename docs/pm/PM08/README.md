@@ -110,6 +110,7 @@
 ## 当前领域合同
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
+- [#1706 当前冻结](workers/n08-f06-apply-result-1706.md)：新增 deploy 薄服务 `ApplyMatchedBundle(ctx, MatchedBundleFailureOutcomeInput) (MatchedBundleApplyResult, error)`，一次实际执行既有 FailureOutcome，向直接 Go caller 同时返回现有 `bundle.ApplyResult` 汇总、原 Outcome 和原 error。仅无错为 succeeded；所有失败沿真实 RuntimeState/运行 ID，unknown/unavailable 不用持久旧行猜填。公共 Stages 不造全阶段状态，真实阶段/部分事实由 Outcome 与 cause 保留；无额外写入、观察或恢复。unknown/unavailable 单例覆盖会清空恢复选源 running ID，本片保持旧确认行与原始源。完整逐阶段 wire/ApplyBundle/Agent/IPC及其他必要失败记录仍后继。
 - [#1701 检查拒绝后的真实 unchanged](workers/n08-f06-confirmed-unchanged-1701.md) 已在固定头 `d64512ea` [独立验收](https://github.com/wcyws/xui/pull/1704#issuecomment-5910096106)：现有 `MatchedBundleFailureOutcomeInput` 新增可选 `Previous *MatchedBundleRunningRecordResult`，仅接此前真实成功链的原样结果；caller 从该成功动作到本次检查拒绝持续持同一独占应用窗口、无其他 Core/config mutation。只有实际候选非零退出、成功 record/manifest/Install/F05 与当前 running/Node/Core/API配对，并由 production N04-F10 核同 PID:starttime boot，才给 `unchanged`/旧 ID并一次保存本次 requested 的 `unchanged/failed`。缺证或 boot变化仍 unknown；Get/boot读取错保 `unchanged-observe` 与原拒绝两 cause，写错保已观察 unchanged/旧 ID但指针nil及 `unchanged-record` 两 cause。有效文件、当前完整策略、准确计数/累计/raw、旧源和F05报告保持，原恢复/不可用观察代码保持。外层 Apply/Agent/IPC caller和其他失败分支仍后继。
 - [#1693 真实服务不可用观察](workers/n08-f06-unavailable-observation-1693.md) 已在固定产品头 `bd0cf341` [独立验收](https://github.com/wcyws/xui/pull/1698#issuecomment-5883204857)：现有 N08-F06 内部失败入口只在一次真实恢复返回错误后读固定 `xray.service` N04-F05 状态；零 MainPID 返回即时 `unavailable`/空运行 ID，正 PID 或读取错误保 `unknown`，读取错将 `phase=observe` cause 与原应用、恢复两 cause 一同返回。旧行/源/PID 不证明旧 revision 仍运行；不写 N08-F07 不可用失败单例，保留恢复选源所需旧确认行。完整 Apply/Agent、其他运行身份与失败分支仍后继。
 - 唯一正式 `WORKER-PM08-1693` 从干净 detached 冻结 `fbbcc22c` 在 `/work/xui/.worktrees/pm08-n08-f06-unavailable-worker-1693` 启动，原生 thread `01a0e9d7-31ae-73d3-876d-968049c529d3` / 首 turn `01a0e9d7-3263-7dc1-817e-6d310c2f01b2`，实际 `gpt-6-sol/high`、danger-full-access/never。首 turn 因额度 403 中断，原树 WIP 保留；同一 thread 的续跑 turn `01a0eb3f-57cf-7481-be64-a9687f36cce3` 自然 `completed/error=null/final_answer`。Worker 最终 `d452fa95` 与 PM 固定 `bd0cf341` 各自 tree 均 `7f5d896c`、三产品/任务 blob 相同，delivery #392 已由 PM 独立验收并 accepted。精确归档与树终态在 [tracking #41](https://github.com/wcyws/xui/issues/41) 续记。
@@ -134,6 +135,14 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 当前 #1706：外层汇总结果直接消费
+
+新正式 `PM08-1706` 直属 SUPERVISOR，[#1706](https://github.com/wcyws/xui/issues/1706) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-next-result-1706`。assigned 原 node-traffic native 树明确保留复用，启动 `1ca9957e` / main `a0eab016`，fresh clean、实际 PM `gpt-6.1-sol/max`、danger-full-access/never、capi 自有环境与 sudo root；thread `01a0f217-b826-75c1-849e-c41d0ae78900` / turn `01a0f217-b8e2-7741-bcb7-caf3f2deecb0` App Server/turn_context 双核。
+
+已按唯一链读适用产品/框架/完整 Function、真实前链/repo/源/caller 与 Reference，选择 [最薄产品合同](workers/n08-f06-apply-result-1706.md) 的一次调用及公共汇总消费。原 unknown/unavailable 单例不携 running ID，直接覆盖会切断 ReadCurrentBundle 的旧确认源选择，故不改 repo/schema 或新增状态 owner。Worker待实际创建/首核，不把本阶段写成已实现。PM维护本领域/任务/下游索引；精确 catalog 建议交 Supervisor。
+
+global [#1708](https://github.com/wcyws/xui/pull/1708) 四文件在启动 `1ca9957e`：STATUS 当前顶部、接续/本轮原文完整与新 archive 索引项已实际读；四 blob `31ab1477/12651b97/e9632eec/604d87db` 与源相同，全文读取和 blob 核验分别记录。四 global 仍由 Supervisor 独占，不改/不合并；文档在途同步由 PM 实际核 Worker receipt。Zcode: none（Reserve287/288/289/292 无本片新 manifest ID/UI DTO/PM16 brief/PM15 formatter 触发，Apply/恢复禁投）。
 
 ### 固定验收 #1701：真实成功收据后的检查拒绝结果
 
