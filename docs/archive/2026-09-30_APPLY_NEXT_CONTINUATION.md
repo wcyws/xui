@@ -21,3 +21,9 @@ Reference 实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.g
 派遣前 fresh 40 remote heads/35 open PR，四无 PR heads 为既定 zcode 保全，无重复 PM08 产品 PR。原 `/home/capi/.codex/worktrees/node-traffic/xui` clean detached 当前 main，所有依赖 Role accepted，明确沿原 native 树分配新 PM，不改名重建。其他归档 native 树不复用/强删；共享 .local/c002 锁、PM17 refs/旧 stack/bundle/role-probe、四 zcode heads/#1498 与更早额度失败保持。
 
 Zcode none：四公开 label Issue/PR fresh 为空，Reserve287/288/289/292 OPEN；本片无新 Reference ID/适用 UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，不找活或等待。前任停派不延伸本任；[本轮原文](2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)已无损保全。
+
+## 正式启动
+
+PM08-1721 thread `01a0f272-45e0-77c0-8d52-ff2dc1cc400d` / 首 turn `01a0f272-46c2-7181-b0ba-3dc221a7e789` 从原 assigned 树唯一分支 `codex/pm08-n08-f06-next-1721`、HEAD `3dac077b` 非空启动。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、实际 cwd，rollout 存在且 modelProviders=[] 独立列表可见。四 global 工作文件 blob 同源；首次阅读回执及具体冻结待 PM 返回，不以启动冒称产品完成。
+
+全局唯一草稿 [#1723](https://github.com/wcyws/xui/pull/1723)。首版四文档274处本地文件引用有效，原文6965字符从本 turn 实际 rollout 原样提取，diff检查通过；原文保全与产品实现分属各自owner。
