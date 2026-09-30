@@ -18,12 +18,14 @@ type MatchedBundleApplyResult struct {
 // actual stage facts and error. The caller owns the exclusive application window.
 func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeInput) (MatchedBundleApplyResult, error) {
 	outcome, err := InstallMatchedBundleWithFailureOutcome(ctx, input)
-	manifest := outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Manifest
+	matched := outcome.RunningRecord.SourceRetention.PolicyCommit.Matched
+	manifest := matched.Manifest
 	status := bundle.StatusFailed
 	if err == nil {
 		status = bundle.StatusSucceeded
 	}
-	check := outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check
+	install := matched.Install
+	check := install.Check
 	var stages []bundle.StageResult
 	if check.RevisionID != "" {
 		stage := bundle.StageResult{
@@ -46,6 +48,30 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 			}
 		}
 		stages = []bundle.StageResult{stage}
+		if check.TestResult.Started && check.TestResult.ExitCode == 0 {
+			applyStage := bundle.StageResult{
+				Name:   bundle.StageApplyConfig,
+				Status: bundle.StatusSucceeded,
+				Detail: map[string]string{
+					"revision_id":     install.RevisionID,
+					"config_replaced": strconv.FormatBool(install.ConfigReplaced),
+				},
+			}
+			if install.RebuiltStatus.PID > 0 {
+				applyStage.Detail["rebuilt_pid"] = strconv.Itoa(install.RebuiltStatus.PID)
+			}
+			if matched.FailurePhase == "install" {
+				applyStage.Status = bundle.StatusFailed
+				failedError := err
+				// FailureOutcome joins the original application error first,
+				// followed by recovery, observation or record errors.
+				if joined, ok := err.(interface{ Unwrap() []error }); ok {
+					failedError = joined.Unwrap()[0]
+				}
+				applyStage.Error = failedError.Error()
+			}
+			stages = append(stages, applyStage)
+		}
 	}
 	return MatchedBundleApplyResult{
 		Apply: bundle.ApplyResult{
