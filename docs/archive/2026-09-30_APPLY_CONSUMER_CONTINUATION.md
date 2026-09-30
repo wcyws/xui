@@ -22,4 +22,12 @@ Supervisor已实读PRODUCT中心应用/两层限制/清零、ARCHITECTURE总体/
 
 ## 正式启动
 
-PM08-1711 thread `01a0f22e-d93a-7fe3-b04c-e0585b289fd9` / 首turn `01a0f22e-da19-72c3-8a51-c97036217ce1`，原assigned node-traffic唯一分支 `codex/pm08-n08-f06-consumer-1711`、启动98efeadd。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never，rollout存在、modelProviders=[]列表可见。首次实读及四global取得回执尚待返回，不把启动当冻结或产品完成。初始四文档268处本地文件引用有效，启动原文6605字符与本turn实际rollout逐字一致，diff检查通过。
+PM08-1711 thread `01a0f22e-d93a-7fe3-b04c-e0585b289fd9` / 首turn `01a0f22e-da19-72c3-8a51-c97036217ce1`，原assigned node-traffic唯一分支 `codex/pm08-n08-f06-consumer-1711`、启动98efeadd。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never，rollout存在、modelProviders=[]列表可见。PM首次实读四global已回报，Supervisor逐项核与98efeadd同blob；da962381原样集成PM43bdbf39775f43014bccc2f8aa68df130efc1f04，STATUS38717a4f/接续0868ba67现场同源，handled411。初始四文档268处本地文件引用有效，启动原文6605字符与本turn实际rollout逐字一致，diff检查通过。
+
+## 冻结与最薄结果
+
+PM冻结 `7fd1d8abaf45eed73915a4b2a76025de45445086` 的[任务](../pm/PM08/workers/n08-f06-check-stage-1711.md)，唯一产品[#1714](https://github.com/wcyws/xui/pull/1714)。Supervisor全文实读119行冻结合同，定向核真实CheckCandidateConfig/TestConfig/InstallEffectiveConfig及共享StageResult：非空Check.RevisionID确由实际checker调用赋值，未启动的零ExitCode不代表成功，typed TestConfigError保cause。
+
+本片在现有ApplyMatchedBundle增加同次候选check-config阶段：未调用保持Stages=nil；Started且exit0才succeeded；实际调用失败取原typed检查错误，Detail保原revision_id/started及仅已启动时exit_code。原Outcome/error/Join causes与整体状态不变，后续Start/恢复/writer错误不反写检查成功。只交此必要阶段，不公开恢复检查为本次候选，不叠wrapper或扩大完整Apply/Agent/周期；其他阶段及直接consumer由后继PM08承接。
+
+PM已报告唯一正式Worker从clean detached冻结启动，Sol/high、完全访问/never及列表可见由PM独占核验，README7ac3a5e5已通知原Worker实际取版；首读/后续集成回执由PM核。Supervisor不联系Worker、不读其未提交diff、不复跑产品终验。没有新ownership冲突，不加Reviewer层；具体实际交付以固定验收及最终成果为准。
