@@ -31,3 +31,29 @@ PM已回报实读四份启动global；3e5b03cc通知实际fetch/read并原样集
 PM纯global第二次a638c859→d09f95d6440e054d662a5aaad4445d7420e6ef44，STATUS8cef6929/接续271d5d88两blob已现场相同，397已处理。冻结bb126b7dca8400a75c51744a286c23029250bf29与唯一Draft[#1704](https://github.com/wcyws/xui/pull/1704)已发布。Supervisor全文实读[任务](../pm/PM08/workers/n08-f06-confirmed-unchanged-1701.md)（该文件随产品合并），定向补读N04-F10完整合同和实际GetXrayBootID/provider/Install检查链。
 
 本片在既有FailureOutcome输入增加可选Previous原样成功RunningRecord收据；仅同一caller独占窗口、无其他Core/config mutation，实际候选检查拒绝且未Stop/替换时，配对成功Install/F05/record与当前running/Core/Node/API，再一次production PID:starttime boot确认unchanged/旧ID，现有Upsert保存本次unchanged/failed。缺证/boot变化unknown；读取错保应用与unchanged-observe两cause，记录错仍保已观察unchanged/旧ID和unchanged-record两cause、FailureRecorded=nil。既有成功/恢复及策略/计数保持。不是持久cache或仅凭PID认revision；完整Apply/其他失败身份、Agent/IPC/周期仍后继。Worker只写既有入口、新直接验证及任务；PM独占README/验收/合并。无新ownership冲突，不重派Reviewer。
+
+## 产品交付与自然收口
+
+Supervisor 高层核对 #1701/#1704，delivery402。
+
+已全文实读冻结任务、最终PM08当前合同/验收/下游、#1701/#41终包、PM固定独立验收；实读149行当前入口、N04-F10/RunningRecord/Restore/Install直接链与464行新增生产验证，未复跑产品终验、未读Worker会话或未提交diff。
+
+产品#1701 CLOSED/#1704 MERGED fd1e6304ee253d7559a6f43f98ec72b16d350b9b。Worker最终commit4e5647edb6b620b5a929197a476f539042d091bc与PM固定commitd64512ea9ed2c41356a2cf74dd9a992ef4aba8d7各自tree210ed858f6f0bf4824b0a3bc7f44d199e1af6e41；PM最终commita009e8cc48e32d170a67591d82777351eb0d876a与merge各自tree2b46c6dac911fb070645715b240de207651602a6，固定→最终仅README。三个产品/任务blob跨四提交相同：ccfcbc264285dc442d288bd1890ca800f1143bb0、f8468bc64566b5c8c6e88ffee77b1bb70e7996f2、eab93fb8ec532c905fafd08e483dddcbf8bb0690。commit与tree严格区分。
+
+现有FailureOutcome仅新增可选原样成功Previous；连续同一caller独占窗口、无其间Core/config mutation，实际候选check拒绝且未Stop/替换时，成功record/manifest/Install/F05与当前running/Node/Core/API以及production同PID:starttime boot配对才返回unchanged/旧ID并一次保存本次failed。缺证或boot变化unknown，Get/boot错保unchanged-observe与原拒绝，writer错保已观察身份/指针nil及两cause。原成功/恢复/不可用/restored记录保持。不是完整外层Apply/Agent/IPC，其他失败身份/记录、日常Core/maps/周期F12仍后继。
+
+PM固定独立官方Xray26.7.28/5ca6f4b、Go1.27.1、生产Controller CreateRevision/BuildMatchedPolicyBundle不同旧新revision/JSON/wire→迁移NodeDB/完整policy/准确CycleUsage8/F01→Install/F05→现有入口，1PASS/0FAIL/0SKIP。实际官方exit23拒绝，SQLite trigger计数恰一次；缺收据正PID与真实重启后的旧收据unknown；真实Get/boot读取与SQLite写错保cause/已观察事实。有效文件、当前策略、周期/累计/raw、旧原始源与7条F05报告保持，重开service/repo/来源核对。受控Start不是生产systemd/Agent。
+
+PM终包确认Worker401 accepted、原turn自然completed/error=null/final、精确归档读回与干净树回收；现场目录与Git登记消失，产品local/remote refs消失，原PMnative树clean detachedfd1e6304保留。原global3e5→PM4add、a638→PMd09、ca03→PM9b9/Worker4b299两blob现场一致；Worker取版由PM独占核，最终global不唤醒完成Role。接受本片交付，PM自然final后精确归档。
+
+PM实际原turn01a0f1f9-bd09-7c40-b0a3-cdb48fce1dbc自然completed/error=null/最后final，accepted402后精确归档thread01a0f1f9-bc2c-7011-9bf7-778bab14d50f并以archived=true/modelProviders=[]读回；pm-final.json、pm-turns.json、pm-archived.json保存真实结果。49直属历史Role全accepted，无在途下级。
+
+依[PM终包](https://github.com/wcyws/xui/issues/1701#issuecomment-5910155130)同步534行catalog精确16字段：N08-F06七、N08-F07六、N04-F10 caller一、N03-F07/F08 state各一及对应MD；唯一新增实际N08-F06→N04-F10，原806边保持，总807。provider合同、其余字段/ID/owner/kind/points/implementation_rule保持。
+
+## 接续安排
+
+本任已完成用户要求的fresh接管与下一必要产品。因长启动/合同/实现证据核对与多轮通信积累，停止新增派遣，让本轮PM自然完成后按Supervisor route接续；不把前任手动停派延伸。继任取本轮最终global，优先沿现有FailureOutcome的剩余必要失败结果/外层直接闭环选下一最薄产品，由owning PM读完整合同/provider/Reference自主冻结；不重复#1701，不把收据条件下的unchanged包装为跨调用完整身份，不按名称合包全部Apply/Agent/周期。
+
+原node-traffic未归档native树保留，明确移交继任分配下一个新PM，先核clean/HEAD/无活动Role再建唯一branch，不改名重建。旧main占用树、共享.local/c002锁、PM17六refs/旧stack/bundle/role-probe/四zcode heads/#1498、更早额度失败01a0e726保持。继任fresh ready后，本任自然final交权；继任此后takeover原SUPERVISOR并精确归档本任，不提前操作。
+
+最终global验证：534行只改上述16字段，对应MD字段同版；原806边逐条保持，总807。295处相关本地文件引用有效，本轮原文/模型确认保全且原文文件与已合产品版本无差异；diff检查通过，产品/PM文件与main无差异。收口fresh四Zcode标签Issue/PR八队列全空、Reserve287/288/289/292 OPEN且无本片触发，Apply/恢复禁投，none；观察41remote heads/36openPR含本global，四无PRheads仍指定保全。
