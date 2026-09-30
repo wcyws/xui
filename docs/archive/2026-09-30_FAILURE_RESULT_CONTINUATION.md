@@ -19,3 +19,11 @@ Supervisor已实际读取PRODUCT中心应用/两层限制/清零、ARCHITECTURE�
 原node-traffic树clean detacheda0eab016且无未accepted Role依赖，按明确移交分配新PM，不因名称重建改名。其他归档native树不复用/强删；共享根/.local/c002锁、PM17六refs/旧stack/bundle/role-probe/四zcode heads/#1498及额度失败01a0e726保持。
 
 派遣前fresh40remote heads/35openPR，四无PRheads均指定保全，无新增未解释孤儿；四公开Zcode label Issue/PR为空，Reserve287/288/289/292 OPEN且无本片新manifest ID/UI DTO/PM16 brief/PM15 formatter触发，Apply/恢复禁投，none。数量仅此时点，后续自然调度重新核。
+
+## 正式启动与冻结
+
+PM08-1706 thread `01a0f217-b826-75c1-849e-c41d0ae78900` / 首turn `01a0f217-b8e2-7741-bcb7-caf3f2deecb0` 已现场双核gpt-6.1-sol/max、danger-full-access/never，原node-traffic唯一分支codex/pm08-n08-f06-next-result-1706、基线1ca9957e、rollout存在且跨provider列表可见。PM实读四份启动global并回报实际HEAD/blob，Supervisor逐项核与源相同。
+
+PM冻结 `55212b506a3bbc2a0775d9d70e2b2a6e11478f9b`，唯一产品[#1709](https://github.com/wcyws/xui/pull/1709)。Supervisor全文实读62行[任务](../pm/PM08/workers/n08-f06-apply-result-1706.md)（随产品合并），并核现有共享ApplyResult、FailureOutcome/来源读取条件：unknown/unavailable写单例会失去旧confirmedID选源，故本片不改该状态链，选择用户已授权的直接外层消费。
+
+`ApplyMatchedBundle(ctx,MatchedBundleFailureOutcomeInput)`只调用既有FailureOutcome一次，返回`MatchedBundleApplyResult{Apply bundle.ApplyResult,Outcome MatchedBundleFailureOutcomeResult}`与原error。汇总的Node/request/Core取同次manifest，实际运行ID/state沿原Outcome，只有err=nil才succeeded。前链无manifest时请求元数据保空，Stages保零值；原Outcome/原error完整保阶段、部分事实和Join causes，不补造逐阶段成功或旧身份。不是完整ApplyBundle(path)/逐阶段wire/Agent/IPC；其他失败身份/记录和周期仍后继。Worker仅新薄服务、新直接生产验证和任务；PM独占验收合并。普通最薄技术选择自主，无新ownership冲突。
