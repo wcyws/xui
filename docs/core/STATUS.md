@@ -1,12 +1,12 @@
 # XUI 当前状态
 
-最近核对：2026-09-29。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-30。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前协调与工作方式
 
-**本轮结束由用户手动交接。** [最新原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md#本轮结束手动交接原文)已保全；本任不再新增派遣，已派PM08-1693及其Worker自然完成后收口并给完整手动交接提示词，保持本任可见，不创建继任。此限制仅本轮，不约束未来接管者继续产品。
+当前正式 Supervisor `01a0f1f5-7dd3-7193-874d-58bc09bb77ba` 已按用户手动接管授权 fresh/takeover；用户明确“沿用当前 medium 和最新 DELIVERY”，实际 Astra/medium、完全访问/never。根 fetch 后为 #1700 merge8bf41e3，48直属历史Role全部accepted、inbox空。前任实际最新完成turn与归档状态已按App Server核验，差异及证据见[本轮接续](../archive/2026-09-30_APPLY_CONTINUATION.md)；[本轮原文](../archive/2026-09-30_USER_APPLY_TAKEOVER.md)逐字保全。前任手动交接停派仅约束前轮，本任继续产品。
 
-当前Supervisor `01a0e9cb-c605-7d93-a708-f1c945020da6` 已实取#1690最终9668200e及12canonical，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、capi自有环境/sudo。创建者01a0e9ae原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR，精确归档并跨provider读回；接手时47直属历史Role accepted、inbox空。[#1692接手](https://github.com/wcyws/xui/issues/1692#issuecomment-5878401147)已闭合。[本轮原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md)/[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)保存证据。
+新[PM08 #1701](https://github.com/wcyws/xui/issues/1701)推进已交失败观察之后的下一必要最小闭环，owning PM先实读完整产品/框架/Function/provider/Reference再冻结；已实际启动thread01a0f1f9-bc2c-7011-9bf7-778bab14d50f/turn01a0f1f9-bd09-7c40-b0a3-cdb48fce1dbc，双核gpt-6.1-sol/max、完全访问/never，HEAD18e5529f；四global已实读，两次后续global分别集成4add4798/d09f95d6且blob现场一致。已冻结bb126b7d/[产品PR#1704](https://github.com/wcyws/xui/pull/1704)：检查拒绝且未改变Core时，以此前真实成功收据和当前同boot配对确认unchanged/旧ID并保存本次failed；缺证或boot变化仍unknown。产品实施/验收在途。原node-traffic clean detached树继续分配，不重建改名。全局文档[#1702](https://github.com/wcyws/xui/issues/1702)，Supervisor只管PM和高层收口。
 
 [PM08 #1693](https://github.com/wcyws/xui/issues/1693) CLOSED / [#1698](https://github.com/wcyws/xui/pull/1698) MERGED74d9fdd0：现有FailureOutcome仅在候选检查成功且一次恢复错后读真实固定xray.service N04-F05一次；零MainPID即时unavailable/空ID，正PID或读取错仍unknown，读取错保phase=observe第三cause。原应用/恢复错误与部分事实、既有成功/restored记录保持；不覆写旧确认行，当前策略/准确计数/raw保持。完整unchanged身份、其他失败分支/记录、公开Apply/Agent/IPC/周期F12仍后继。
 
@@ -14,7 +14,7 @@
 
 Worker最终d452fa95与PM固定bd0cf341各自tree7f5d896c；bd0→finalb2c161d3仅README，final和merge74d9fdd0各自treed227f92f；三产品/任务blob跨四提交相同。[高层accepted395/精确commit-tree说明](https://github.com/wcyws/xui/issues/1693#issuecomment-5883294421)。PM原turn额度403后沿原thread续跑01a0eb3e，最终自然completed/error=null/最后final，已精确归档并跨provider读回；Worker392由PM独占accepted/原thread续跑自然final/归档/树回收。产品分支回收，原node-traffic clean detached合并版继续保留。48直属历史Role全部accepted、inbox空，无在途下级。
 
-源feeca6b0→PM38c308fe、e56b647b→PMb4b3c1d3两文件与手动交接源58f93009→PM3bc901a6三文件实际同blob；Worker c625ea1e/d452fa95及当时README四blob由PM核390/391。完整时点与本轮用户原文保存在[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)。最终global由未来Role实取，不唤醒已交付Role；本任按用户本轮要求手动交接，不创建继任、不继续派下一片。
+源feeca6b0→PM38c308fe、e56b647b→PMb4b3c1d3两文件与手动交接源58f93009→PM3bc901a6三文件实际同blob；Worker c625ea1e/d452fa95及当时README四blob由PM核390/391。完整时点与本轮用户原文保存在[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)。该轮最终global已由新任实取，不唤醒已交付Role；前任按当轮要求完成手动交接，下一片由本节顶部的新PM推进。
 
 [PM08 #1686](https://github.com/wcyws/xui/issues/1686) CLOSED / [#1691](https://github.com/wcyws/xui/pull/1691) MERGED4de52f1b：现有FailureOutcome在真实旧源恢复/当前F05无错后，一次Running.Upsert保存requested=本次、running=旧、restored/failed及旧Core元数据，成功才FailureRecorded非nil；原应用错保留。失败记录写错仍保已发生restored/旧ID/Recovery、原应用与restored-record两cause，指针nil。检查前/恢复错unknown且零失败写入；最新policy/counter/raw保持。完整unchanged/unavailable观察、其他失败记录/公开Apply及Agent/IPC/周期F12仍后继。
 
@@ -264,6 +264,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮#1693收口及最终global发布前fresh四公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN；无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。观察41remote heads/36openPR（含本global），四无PRheads均指定保全；合并回收后实数在#1696/#1403留证，不作live常量。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮#1701派遣前fresh四公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN；无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。派遣前观察40remote heads/35openPR，四无PRheads均指定保全；数量仅为该时点，不作live常量。
 
 共享根在自然收口后同步origin/main；本地main名由旧归档managed树占用，使用本人唯一文档分支后回detached，不覆盖或删除旧树取名。存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。

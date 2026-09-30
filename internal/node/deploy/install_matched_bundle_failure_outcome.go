@@ -14,6 +14,9 @@ import (
 type MatchedBundleFailureOutcomeInput struct {
 	RunningRecord MatchedBundleRunningRecordInput
 	CurrentPolicy quota.FullTrafficPolicyReader
+	// Previous is the original successful running-record result, held in the
+	// same exclusive window with no intervening configuration or Core mutation.
+	Previous *MatchedBundleRunningRecordResult
 }
 
 type MatchedBundleFailureOutcomeResult struct {
@@ -39,6 +42,61 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 
 	matched := result.RunningRecord.SourceRetention.PolicyCommit.Matched
 	check := matched.Install.Check.TestResult
+	if check.Started && check.ExitCode != 0 && input.Previous != nil {
+		previous := input.Previous
+		recorded := previous.Recorded
+		prior := previous.SourceRetention.PolicyCommit
+		installed := prior.Matched.Install
+		manifest := prior.Matched.Manifest
+		receipt := prior.Enforcement
+		currentInput := input.RunningRecord.SourceRetention.PolicyCommit.Enforcement
+		if recorded == nil || previous.FailurePhase != "" || !previous.SourceRetention.SourceRetained || !prior.Policy.Applied ||
+			recorded.SourceRevisionID != "" || recorded.RuntimeState != bundle.RuntimeStateApplied || recorded.Status != bundle.StatusSucceeded ||
+			recorded.RunningRevisionID == "" || recorded.RequestedRevisionID != recorded.RunningRevisionID ||
+			manifest.RevisionID != recorded.RunningRevisionID || installed.RevisionID != recorded.RunningRevisionID ||
+			manifest.CoreType != recorded.CoreType || manifest.CoreVersion != recorded.CoreVersion ||
+			installed.Core.Binary != recorded.BinaryPath || installed.Core.ConfigPath != recorded.ConfigPath ||
+			!installed.ConfigReplaced || installed.RebuiltStatus.PID <= 0 ||
+			!receipt.Complete || receipt.CoreBootID == "" || receipt.RevisionID != recorded.RunningRevisionID ||
+			receipt.NodeID != manifest.NodeID || receipt.Core != installed.Core ||
+			manifest.NodeID != matched.Manifest.NodeID || manifest.CoreType != matched.Manifest.CoreType ||
+			installed.Core != currentInput.Install.Core || receipt.APIAddress != currentInput.APIAddress {
+			return result, err
+		}
+		current, observeErr := input.RunningRecord.Running.Get()
+		if observeErr != nil {
+			return result, errors.Join(err, fmt.Errorf("deploy.InstallMatchedBundleWithFailureOutcome phase=unchanged-observe: %w", observeErr))
+		}
+		if current == nil || current.SourceRevisionID != "" || current.RunningRevisionID != recorded.RunningRevisionID ||
+			current.CoreType != recorded.CoreType || current.CoreVersion != recorded.CoreVersion ||
+			current.BinaryPath != recorded.BinaryPath || current.ConfigPath != recorded.ConfigPath {
+			return result, err
+		}
+		boot, observeErr := xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+		if observeErr != nil {
+			return result, errors.Join(err, fmt.Errorf("deploy.InstallMatchedBundleWithFailureOutcome phase=unchanged-observe: %w", observeErr))
+		}
+		if boot != receipt.CoreBootID {
+			return result, err
+		}
+		result.RuntimeState = bundle.RuntimeStateUnchanged
+		result.RunningRevisionID = recorded.RunningRevisionID
+		state := stateslots.RunningConfigState{
+			RequestedRevisionID: matched.Manifest.RevisionID,
+			RunningRevisionID:   recorded.RunningRevisionID,
+			CoreType:            recorded.CoreType,
+			CoreVersion:         recorded.CoreVersion,
+			BinaryPath:          recorded.BinaryPath,
+			ConfigPath:          recorded.ConfigPath,
+			RuntimeState:        bundle.RuntimeStateUnchanged,
+			Status:              bundle.StatusFailed,
+		}
+		if recordErr := input.RunningRecord.Running.Upsert(state); recordErr != nil {
+			return result, errors.Join(err, fmt.Errorf("deploy.InstallMatchedBundleWithFailureOutcome phase=unchanged-record: %w", recordErr))
+		}
+		result.FailureRecorded = &state
+		return result, err
+	}
 	if !check.Started || check.ExitCode != 0 {
 		return result, err
 	}

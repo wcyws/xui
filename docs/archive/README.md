@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-09-30 手动接管并继续 Apply 原文](2026-09-30_USER_APPLY_TAKEOVER.md)：用户创建新Supervisor、确认最新模型并继续下一最薄产品；[执行记录](2026-09-30_APPLY_CONTINUATION.md)。
+
 - [2026-09-29 运行失败观察接续原文](2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md)：restored失败记录交付后的真实接手/自然归档及新PM08下一最薄运行观察；[执行记录](2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)。
 
 - [2026-09-29 失败观察接续原文](2026-09-29_USER_FAILURE_OBSERVATION_TAKEOVER.md)：内部失败结果交付后的真实接手/自然归档与新PM08下一最薄观察和记录；[执行记录](2026-09-29_FAILURE_OBSERVATION_CONTINUATION.md)。
