@@ -25,3 +25,9 @@ Supervisor 已实际读取 PRODUCT 中心应用/两层限制/清零、ARCHITECTU
 ## 实际取得启动文档
 
 PM已回报实读四份启动global；3e5b03cc通知实际fetch/read并原样集成为4add479881630c5ff00f4756db29b44fbfef41d7，Supervisor现场核STATUS blob3e6009cf04795dbb1d565cde3e7d3c7c18a55f23和接续7df04f719d0ebb1824398766708b309a8d402cf3相同。ack396只证明收到安排，后续精确report和Git才证明取得；Worker此时未创建。
+
+## 冻结与范围核对
+
+PM纯global第二次a638c859→d09f95d6440e054d662a5aaad4445d7420e6ef44，STATUS8cef6929/接续271d5d88两blob已现场相同，397已处理。冻结bb126b7dca8400a75c51744a286c23029250bf29与唯一Draft[#1704](https://github.com/wcyws/xui/pull/1704)已发布。Supervisor全文实读[任务](../pm/PM08/workers/n08-f06-confirmed-unchanged-1701.md)（该文件随产品合并），定向补读N04-F10完整合同和实际GetXrayBootID/provider/Install检查链。
+
+本片在既有FailureOutcome输入增加可选Previous原样成功RunningRecord收据；仅同一caller独占窗口、无其他Core/config mutation，实际候选检查拒绝且未Stop/替换时，配对成功Install/F05/record与当前running/Core/Node/API，再一次production PID:starttime boot确认unchanged/旧ID，现有Upsert保存本次unchanged/failed。缺证/boot变化unknown；读取错保应用与unchanged-observe两cause，记录错仍保已观察unchanged/旧ID和unchanged-record两cause、FailureRecorded=nil。既有成功/恢复及策略/计数保持。不是持久cache或仅凭PID认revision；完整Apply/其他失败身份、Agent/IPC/周期仍后继。Worker只写既有入口、新直接验证及任务；PM独占README/验收/合并。无新ownership冲突，不重派Reviewer。
