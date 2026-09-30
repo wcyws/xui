@@ -15,3 +15,9 @@
 新[PM08 #1701](https://github.com/wcyws/xui/issues/1701)从当前 FailureOutcome 继续下一必要薄片；具体可证分支与 API 由 owning PM 阅读完整合同及真实 provider/Reference 后冻结。允许 deploy 最薄服务/直接验证、PM08 README 和一个任务文件；其他提供方默认只读，必要扩路精确上报。全局文档由[#1702](https://github.com/wcyws/xui/issues/1702)独占；PM 独占产品验收与合并。启动结果和产品完成随后按事实更新。
 
 Supervisor 已实际读取 PRODUCT 中心应用/两层限制/清零、ARCHITECTURE 总体/Node组织/单配置/依赖、N08-F06/F07/N07-F04/N04-F05/N03-F07/F08 完整合同与 running-state-1182；FailureOutcome/RunningRecord/Restore 直接链和真实调用点。Reference 核 Xray-core5ca6f4b7 main/run.go73–108 以及1Panel e7ef3574 nginx.go52–170/nginx_utils.go241–260。采用单文件与持久/运行事实分开，不采用忽略恢复写错或未经确认旧进程。
+
+## 正式启动
+
+新正式 PM08-1701 已启动并现场双核：thread `01a0f1f9-bc2c-7011-9bf7-778bab14d50f` / 首 turn `01a0f1f9-bd09-7c40-b0a3-cdb48fce1dbc`，App Server/turn_context 均为 gpt-6.1-sol/max、danger-full-access/never，assigned 原 node-traffic 树、唯一分支 codex/pm08-n08-f06-failure-result-1701、启动 HEAD18e5529f。rollout 存在，modelProviders=[] 列表可见。启动基线含 main8bf41e3 和本轮纯 global #1703 初始四文档；PM 实读取版回执与冻结/产品交付随后另核。
+
+此处只证明正式启动，不代表产品完成。PM 独占 Worker 与产品验收/合并；Supervisor 高层管理。Zcode none：无本片 Reserve 触发，Apply/恢复禁投。
