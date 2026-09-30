@@ -14,7 +14,7 @@
 
 Worker最终d452fa95与PM固定bd0cf341各自tree7f5d896c；bd0→finalb2c161d3仅README，final和merge74d9fdd0各自treed227f92f；三产品/任务blob跨四提交相同。[高层accepted395/精确commit-tree说明](https://github.com/wcyws/xui/issues/1693#issuecomment-5883294421)。PM原turn额度403后沿原thread续跑01a0eb3e，最终自然completed/error=null/最后final，已精确归档并跨provider读回；Worker392由PM独占accepted/原thread续跑自然final/归档/树回收。产品分支回收，原node-traffic clean detached合并版继续保留。48直属历史Role全部accepted、inbox空，无在途下级。
 
-源feeca6b0→PM38c308fe、e56b647b→PMb4b3c1d3两文件与手动交接源58f93009→PM3bc901a6三文件实际同blob；Worker c625ea1e/d452fa95及当时README四blob由PM核390/391。完整时点与本轮用户原文保存在[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)。最终global由未来Role实取，不唤醒已交付Role；本任按用户本轮要求手动交接，不创建继任、不继续派下一片。
+源feeca6b0→PM38c308fe、e56b647b→PMb4b3c1d3两文件与手动交接源58f93009→PM3bc901a6三文件实际同blob；Worker c625ea1e/d452fa95及当时README四blob由PM核390/391。完整时点与本轮用户原文保存在[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)。该轮最终global已由新任实取，不唤醒已交付Role；前任按当轮要求完成手动交接，下一片由本节顶部的新PM推进。
 
 [PM08 #1686](https://github.com/wcyws/xui/issues/1686) CLOSED / [#1691](https://github.com/wcyws/xui/pull/1691) MERGED4de52f1b：现有FailureOutcome在真实旧源恢复/当前F05无错后，一次Running.Upsert保存requested=本次、running=旧、restored/failed及旧Core元数据，成功才FailureRecorded非nil；原应用错保留。失败记录写错仍保已发生restored/旧ID/Recovery、原应用与restored-record两cause，指针nil。检查前/恢复错unknown且零失败写入；最新policy/counter/raw保持。完整unchanged/unavailable观察、其他失败记录/公开Apply及Agent/IPC/周期F12仍后继。
 
@@ -264,6 +264,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮#1693收口及最终global发布前fresh四公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN；无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。观察41remote heads/36openPR（含本global），四无PRheads均指定保全；合并回收后实数在#1696/#1403留证，不作live常量。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮#1701派遣前fresh四公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN；无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。派遣前观察40remote heads/35openPR，四无PRheads均指定保全；数量仅为该时点，不作live常量。
 
 共享根在自然收口后同步origin/main；本地main名由旧归档managed树占用，使用本人唯一文档分支后回detached，不覆盖或删除旧树取名。存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。

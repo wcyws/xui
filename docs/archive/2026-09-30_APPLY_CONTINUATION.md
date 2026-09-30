@@ -21,3 +21,7 @@ Supervisor 已实际读取 PRODUCT 中心应用/两层限制/清零、ARCHITECTU
 新正式 PM08-1701 已启动并现场双核：thread `01a0f1f9-bc2c-7011-9bf7-778bab14d50f` / 首 turn `01a0f1f9-bd09-7c40-b0a3-cdb48fce1dbc`，App Server/turn_context 均为 gpt-6.1-sol/max、danger-full-access/never，assigned 原 node-traffic 树、唯一分支 codex/pm08-n08-f06-failure-result-1701、启动 HEAD18e5529f。rollout 存在，modelProviders=[] 列表可见。启动基线含 main8bf41e3 和本轮纯 global #1703 初始四文档；PM 实读取版回执与冻结/产品交付随后另核。
 
 此处只证明正式启动，不代表产品完成。PM 独占 Worker 与产品验收/合并；Supervisor 高层管理。Zcode none：无本片 Reserve 触发，Apply/恢复禁投。
+
+## 实际取得启动文档
+
+PM已回报实读四份启动global；3e5b03cc通知实际fetch/read并原样集成为4add479881630c5ff00f4756db29b44fbfef41d7，Supervisor现场核STATUS blob3e6009cf04795dbb1d565cde3e7d3c7c18a55f23和接续7df04f719d0ebb1824398766708b309a8d402cf3相同。ack396只证明收到安排，后续精确report和Git才证明取得；Worker此时未创建。
