@@ -134,7 +134,13 @@
 
 ## 当前状态
 
-### 当前 #1693：恢复错误后的真实不可用观察
+### 当前 #1701：真实成功收据后的检查拒绝结果
+
+新正式 `PM08-1701` 直属 SUPERVISOR；[#1701](https://github.com/wcyws/xui/issues/1701) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-failure-result-1701`，actual assigned原 node-traffic 树、启动 `18e5529f`。本片[冻结任务](workers/n08-f06-confirmed-unchanged-1701.md)只扩现有 FailureOutcome 的实际候选检查拒绝分支：caller同一独占窗口保此前真实成功 RunningRecord/F05收据，当前持久running/Core/API/Node与production PID/starttime boot配对才给 `unchanged`/旧ID，并一次已有Upsert保存本次请求的 `unchanged/failed`；缺证或boot变化仍unknown，读取/写错保原cause和已发生事实。普通技术经Reference自主选择，无跨provider/shared/schema/Agent扩路或新债；旧#1693已交恢复失败观察不重做。Worker尚待正式创建及实际验收；PM独占管理/固定核验/唯一产品PR合并/领域文档收口。
+
+本轮纯global #1703四文件已实读并进入启动18e；追加3e5b03cc/a638c859分别原样集成4add4798/d09f95d6，STATUS/接续blob `8cef6929`/`271d5d88`与源一致，未自行合并global。新Worker冻结包含本版，相关发布由PM核未完成后传递并核实际取得。Zcode: none（本片无新manifest ID/UI DTO/PM16 brief/PM15 formatter触发，Apply/失败恢复不可投）；公开事实按本轮现场查询留Issue证据。
+
+### 已交 #1693：恢复错误后的真实不可用观察
 
 [#1693](https://github.com/wcyws/xui/issues/1693) / 唯一 [PR #1698](https://github.com/wcyws/xui/pull/1698) 的[任务](workers/n08-f06-unavailable-observation-1693.md)仅在现有 N08-F06 内部 `InstallMatchedBundleWithFailureOutcome` 中，候选检查成功且一次恢复返回错误后消费固定 `xray.service` 的真实 N04-F05 状态一次。MainPID 零时即时返回 `unavailable`/空运行 ID；正 PID 或状态读取错误保 `unknown`，读取错以 `phase=observe` 包裹并加入原应用/恢复两 cause。既有成功、候选前拒绝、恢复成功和 restored/failed 单例路径不变。本片不保存 unavailable 单例，旧确认行仍供恢复选源；最新完整策略、准确周期/累计/raw 与已有 F05 报告按实际阶段保持，完整身份判断、其他失败记录与公开 Apply/Agent 仍后继。
 
@@ -307,5 +313,6 @@ PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814)
 - [n08-f06-failure-outcome-1679](workers/n08-f06-failure-outcome-1679.md)
 - [n08-f06-restored-failure-record-1686](workers/n08-f06-restored-failure-record-1686.md)
 - [n08-f06-unavailable-observation-1693](workers/n08-f06-unavailable-observation-1693.md)
+- [n08-f06-confirmed-unchanged-1701](workers/n08-f06-confirmed-unchanged-1701.md)
 - [n08-f07-running-record-1665](workers/n08-f07-running-record-1665.md)
 - [running-state-1182](workers/running-state-1182.md)
