@@ -138,9 +138,11 @@
 
 ### 当前 #1706：外层汇总结果直接消费
 
-新正式 `PM08-1706` 直属 SUPERVISOR，[#1706](https://github.com/wcyws/xui/issues/1706) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-next-result-1706`。assigned 原 node-traffic native 树明确保留复用，启动 `1ca9957e` / main `a0eab016`，fresh clean、实际 PM `gpt-6.1-sol/max`、danger-full-access/never、capi 自有环境与 sudo root；thread `01a0f217-b826-75c1-849e-c41d0ae78900` / turn `01a0f217-b8e2-7741-bcb7-caf3f2deecb0` App Server/turn_context 双核。
+新正式 `PM08-1706` 直属 SUPERVISOR，[#1706](https://github.com/wcyws/xui/issues/1706) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一 [PR #1709](https://github.com/wcyws/xui/pull/1709)、分支 `codex/pm08-n08-f06-next-result-1706`。assigned 原 node-traffic native 树明确保留复用，启动 `1ca9957e` / main `a0eab016`，fresh clean、实际 PM `gpt-6.1-sol/max`、danger-full-access/never、capi 自有环境与 sudo root；thread `01a0f217-b826-75c1-849e-c41d0ae78900` / turn `01a0f217-b8e2-7741-bcb7-caf3f2deecb0` App Server/turn_context 双核。
 
-已按唯一链读适用产品/框架/完整 Function、真实前链/repo/源/caller 与 Reference，选择 [最薄产品合同](workers/n08-f06-apply-result-1706.md) 的一次调用及公共汇总消费。原 unknown/unavailable 单例不携 running ID，直接覆盖会切断 ReadCurrentBundle 的旧确认源选择，故不改 repo/schema 或新增状态 owner。Worker待实际创建/首核，不把本阶段写成已实现。PM维护本领域/任务/下游索引；精确 catalog 建议交 Supervisor。
+已按唯一链读适用产品/框架/完整 Function、真实前链/repo/源/caller 与 Reference，冻结 `55212b506a3bbc2a0775d9d70e2b2a6e11478f9b` 的 [最薄产品合同](workers/n08-f06-apply-result-1706.md) 为一次调用及公共汇总消费。原 unknown/unavailable 单例不携 running ID，直接覆盖会切断 ReadCurrentBundle 的旧确认源选择，故不改 repo/schema 或新增状态 owner。PM维护本领域/任务/下游索引；精确 catalog 建议交 Supervisor。
+
+唯一正式 `WORKER-PM08-1706` 已从上述 clean detached 冻结在 `/work/xui/.worktrees/pm08-n08-f06-apply-result-worker-1706` 启动，thread `01a0f21d-e175-7220-940a-fb430fb49096` / 非空首 turn `01a0f21d-e259-7e32-9b59-b839d26e22d1`。App Server/turn_context 双核 `gpt-6.1-sol/high`、danger-full-access/never，rollout存在、cwd与独立列表可见；首次实际阅读回执待核。本阶段是 implementing，不表示产品已交付。
 
 global [#1708](https://github.com/wcyws/xui/pull/1708) 四文件在启动 `1ca9957e`：STATUS 当前顶部、接续/本轮原文完整与新 archive 索引项已实际读；四 blob `31ab1477/12651b97/e9632eec/604d87db` 与源相同，全文读取和 blob 核验分别记录。四 global 仍由 Supervisor 独占，不改/不合并；文档在途同步由 PM 实际核 Worker receipt。Zcode: none（Reserve287/288/289/292 无本片新 manifest ID/UI DTO/PM16 brief/PM15 formatter 触发，Apply/恢复禁投）。
 
