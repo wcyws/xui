@@ -39,7 +39,7 @@ Worker 提交产品和本 task 实际实施/验证，用统一消息箱 `deliver
 
 ## 消息箱与实施证据
 
-本人消息箱 `PM10-1546`，Worker `WORKER-PM10-1546`，直接上级 `SUPERVISOR`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一运行库 `/work/xui/.local/role-mailbox/state.sqlite3`。创建、回执、等待、验收和归档按 `docs/core/CODEX_ROLE_WORKFLOW.md`；Worker 首次报告真实 thread/非空 turn、Sol/high、danger-full-access/never、自有 capi 环境、assigned cwd/HEAD 和列表可见性。PM 启动已实核 Sol/max/full/never；实际 `CODEX_HOME=/home/capi/.codex` 且认证在该目录 `auth.json`，指派中的 `/auth` 是上级确认的文字笔误，不换环境。
+本人消息箱 `PM10-1546`，Worker `WORKER-PM10-1546`，直接上级 `SUPERVISOR`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一运行库 `/work/xui/.local/role-mailbox/state.sqlite3`。创建、回执、等待、验收和归档按 `docs/core/CODEX_ROLE_WORKFLOW.md`；Worker 首次报告真实 thread/非空 turn、[DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never、自有 capi 环境、assigned cwd/HEAD 和列表可见性。PM 启动已实核 Sol/max/full/never；实际 `CODEX_HOME=/home/capi/.codex` 且认证在该目录 `auth.json`，指派中的 `/auth` 是上级确认的文字笔误，不换环境。
 
 Worker 实施：仅新增 `internal/node/state/enforcement/list.go` 与 `list_test.go`。`List` 用生产 v7 表一次有序 SELECT，复用 F16 的 repo/类型；空表返回非 nil 切片，`query/scan/rows/close` 失败均返回 nil 且保留 cause，扫描错误时关闭 rows 并优先报告扫描原因。成功仅记录 debug 事件。无当前 Core 状态推断，也无生产 F17 caller 接线。
 

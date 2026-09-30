@@ -48,7 +48,7 @@ PM 已核下列 checkout 的实际 HEAD 与文件，Worker 实施前按同一路
 
 ## 正式 Worker 通信
 
-本人消息箱 `WORKER-PM10-1508`，直接上级 `PM10-1508`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`。从 assigned cwd 按 `docs/README.md` 唯一链→Worker 本任务 route 启动；实际模型/effort/并发/权限只认 `docs/core/DELIVERY.md`，创建/状态/回执/交付按 `docs/core/CODEX_ROLE_WORKFLOW.md` 的通信章节。Worker 首次核 thread/非空 turn/cwd/detached HEAD、`gpt-6-sol/high`、danger-full-access/never、自有 capi 环境、列表可见后 `report --kind status`；阻塞/待决策/交付按对应 kind，收到 PM 指令显式 ack。Worker 不读、管理或等待 Zcode。必要历史对象无。
+本人消息箱 `WORKER-PM10-1508`，直接上级 `PM10-1508`；统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`。从 assigned cwd 按 `docs/README.md` 唯一链→Worker 本任务 route 启动；实际模型/effort/并发/权限只认 `docs/core/DELIVERY.md`，创建/状态/回执/交付按 `docs/core/CODEX_ROLE_WORKFLOW.md` 的通信章节。Worker 首次核 thread/非空 turn/cwd/detached HEAD、[DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never、自有 capi 环境、列表可见后 `report --kind status`；阻塞/待决策/交付按对应 kind，收到 PM 指令显式 ack。Worker 不读、管理或等待 Zcode。必要历史对象无。
 
 ## Worker 启动回执与实施证据（2026-09-27）
 

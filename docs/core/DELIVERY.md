@@ -18,12 +18,12 @@
 
 | Role | model | effort | 创建者 |
 |---|---|---|---|
-| Supervisor | `gpt-6-astra` | `high` | 用户；正式交接时为前任 Supervisor |
-| Reviewer | `gpt-6-sol` | `max` | Supervisor |
-| PM | `gpt-6-sol` | `max` | Supervisor |
-| Worker | `gpt-6-sol` | `high` | 所属 PM |
+| Supervisor | `gpt-6-astra` | `medium` | 用户；正式交接时为前任 Supervisor |
+| Reviewer | `gpt-6.1-sol` | `max` | Supervisor |
+| PM | `gpt-6.1-sol` | `max` | Supervisor |
+| Worker | `gpt-6.1-sol` | `high` | 所属 PM |
 
-其余获准 Codex 辅助角色用 `gpt-6-sol/max`。这是 XUI 当前矩阵；模型与 effort 是两个参数，创建/恢复/继续均显式设置并核实际 turn，不能凭提示或旧 resume 回执推定。没有其他模型的替代授权。
+其余获准 Codex 辅助角色用 `gpt-6.1-sol/max`。这是 XUI 当前矩阵；模型与 effort 是两个参数，创建/恢复/继续均显式设置并核实际 turn，不能凭提示或旧 resume 回执推定。没有其他模型的替代授权。
 
 - 正式 Role 必须是独立、持久、可见、可按同一 threadId 恢复的会话。App Server 的独立会话符合要求；辅助 agent 不算正式 Role，不改变 ownership，也不能绕过并发。只有父任务获准时才使用辅助 agent。
 - 所有正式 Role 统一使用项目附属工具 role-mailbox；创建者登记本人、直接上级与原会话关系，操作只见 CODEX_ROLE_WORKFLOW。任务合同和交付事实继续在文档/GitHub，消息箱不另建项目计划或替 Role 判断。

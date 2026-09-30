@@ -62,7 +62,7 @@ Pinned binary `/work/xui/.local/pm08-n04-f07-1524/xray` 必须在真实测试前
 
 ## Worker 启动与通信
 
-Worker 使用 `gpt-6-sol/high`、`danger-full-access/never`、capi 自有环境，从本冻结提交分配项目 `.worktrees/` 中干净 detached 工作树；消息箱标识 `WORKER-PM08-1575`，直接上级 `PM08-1575`，共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，通信入口 `/work/xui/tools/role-mailbox/role-mailbox`。启动先按 `docs/README.md` 唯一链核实际 cwd/HEAD/模型/权限、本文 allowlist 和文档版本，随后报告 status；新文档版本须 fetch/read/集成后回执。Worker 不读、管理或等待 Zcode，不启动父任务。
+Worker 使用 [DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、`danger-full-access/never`、capi 自有环境，从本冻结提交分配项目 `.worktrees/` 中干净 detached 工作树；消息箱标识 `WORKER-PM08-1575`，直接上级 `PM08-1575`，共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，通信入口 `/work/xui/tools/role-mailbox/role-mailbox`。启动先按 `docs/README.md` 唯一链核实际 cwd/HEAD/模型/权限、本文 allowlist 和文档版本，随后报告 status；新文档版本须 fetch/read/集成后回执。Worker 不读、管理或等待 Zcode，不启动父任务。
 
 Worker 交付必须包含干净产品 commit、实际修改路径、Reference commit/files 与采用边界、真实 Core 命令和 PASS/FAIL/SKIP、生成文件再生证明、未完成边界，然后自然 `completed/error=null/final`。PM08 在固定产品 head 独立复核代码、调用链、allowlist 和真实 Core 证据后接受、创建唯一 PR、合并 Issue/#41，并完成 PM10 接口交接、Worker 归档和资源收口。
 
