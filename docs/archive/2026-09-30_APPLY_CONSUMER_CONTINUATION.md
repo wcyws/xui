@@ -10,7 +10,7 @@
 
 ## 下一产品与边界
 
-新[PM08 #1711](https://github.com/wcyws/xui/issues/1711)围绕现有ApplyMatchedBundle实际消费者、所需阶段结果或剩余失败链自主冻结下一必要薄片；允许deploy服务/直接验证、PM08 README/一个任务，其他provider/global默认只读。完整指派见Issue；PM独占Worker、验收合并和领域收口，Supervisor仅高层核对及[全局#1712](https://github.com/wcyws/xui/issues/1712)。正式创建尚未执行，后续按事实补记。
+新[PM08 #1711](https://github.com/wcyws/xui/issues/1711)围绕现有ApplyMatchedBundle实际消费者、所需阶段结果或剩余失败链自主冻结下一必要薄片；允许deploy服务/直接验证、PM08 README/一个任务，其他provider/global默认只读。完整指派见Issue；PM独占Worker、验收合并和领域收口，Supervisor仅高层核对及[全局#1712](https://github.com/wcyws/xui/issues/1712)。正式创建与取版事实见下节。
 
 Supervisor已实读PRODUCT中心应用/两层限制/清零、ARCHITECTURE总体/Node组织/单配置/依赖、N08-F06/F07及直接运行/恢复Function、PM08当前合同，实际ApplyMatchedBundle/FailureOutcome/RunningRecord/MatchedInstall与共享Stage/ApplyResult。实际搜索现无生产直接caller，Stages仍nil，不把原Outcome丢失或补造阶段当作已交能力。Reference实读Xray-core5ca6f4b7 main/run.go73–108、1Panel e7ef3574 nginx.go52–170/nginx_utils.go241–260；采用单配置/语法检查与运行分开/保真实错误，不采用忽略恢复写错或未确认旧进程。未复跑前片终验。
 
@@ -19,3 +19,7 @@ Supervisor已实读PRODUCT中心应用/两层限制/清零、ARCHITECTURE总体/
 派遣前fresh40remote heads/35openPR，四无PRheads均指定保全，无未解释孤儿。原node-traffic树clean detached1c884963且无未accepted Role依赖，明确移交新PM，不改名重建；其他归档native树不复用/强删，共享.local/c002锁、PM17六refs/旧stack/bundle/role-probe/#1498及更早额度失败保持。Zcode四label Issue/PR队列空，Reserve287/288/289/292 OPEN且无本片触发，Apply/恢复禁投，none。
 
 本轮[用户原文](2026-09-30_USER_APPLY_CONSUMER_TAKEOVER.md)逐字保全；前片[完整记录](2026-09-30_FAILURE_RESULT_CONTINUATION.md)保持，旧停派不延伸本任。
+
+## 正式启动
+
+PM08-1711 thread `01a0f22e-d93a-7fe3-b04c-e0585b289fd9` / 首turn `01a0f22e-da19-72c3-8a51-c97036217ce1`，原assigned node-traffic唯一分支 `codex/pm08-n08-f06-consumer-1711`、启动98efeadd。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never，rollout存在、modelProviders=[]列表可见。首次实读及四global取得回执尚待返回，不把启动当冻结或产品完成。初始四文档268处本地文件引用有效，启动原文6605字符与本turn实际rollout逐字一致，diff检查通过。
