@@ -1,0 +1,323 @@
+package deploy
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"net"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	"modernc.org/sqlite"
+
+	"github.com/wcyws/xui/internal/contracts/bundle"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	runningsvc "github.com/wcyws/xui/internal/node/slots"
+	"github.com/wcyws/xui/internal/node/state/core"
+	"github.com/wcyws/xui/internal/node/state/counters"
+	"github.com/wcyws/xui/internal/node/state/enforcement"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
+	"github.com/wcyws/xui/internal/node/xray"
+)
+
+// Reuse the production revision/Bundle producer and controlled Start harness;
+// this does not exercise production systemd binding or Agent/IPC composition.
+func TestApplyMatchedBundleProductionSummary(t *testing.T) {
+	binary := os.Getenv("XRAY_BINARY")
+	if binary == "" {
+		t.Skip("set XRAY_BINARY to the pinned official Xray binary")
+	}
+	version, err := exec.Command(binary, "version").Output()
+	if err != nil || !bytes.Contains(version, []byte("26.7.28")) || !bytes.Contains(version, []byte("5ca6f4b")) {
+		t.Fatal("pinned official Xray version unavailable")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	root := t.TempDir()
+	const nodeID, oldID, rejectedID, nextID = "apply-result-node", "old-revision", "rejected-revision", "next-revision"
+	now := time.Date(2026, 9, 30, 8, 0, 0, 0, time.UTC)
+	apiPort, vlessPort, hysteriaPort := effectiveTestPort(t), effectiveTestPort(t), effectiveTestPort(t)
+	oldConfig := effectiveTestConfig(t, root, apiPort, vlessPort, hysteriaPort)
+	oldConfig = bytes.Replace(oldConfig, []byte(`"auth":"hy-drop-auth","email":"hy-drop@example.test"`),
+		[]byte(`"auth":"hy-drop-auth","email":"hy-drop@example.test","level":3`), 1)
+	newConfig := bytes.Replace(oldConfig, []byte(`"api":`), []byte(`"log":{"loglevel":"warning"},"api":`), 1)
+	invalidConfig := bytes.Replace(newConfig, []byte(`"protocol":"freedom"`), []byte(`"protocol":"not-a-protocol"`), 1)
+	if bytes.Equal(oldConfig, newConfig) || bytes.Equal(newConfig, invalidConfig) ||
+		!bytes.Contains(oldConfig, []byte(`"email":"hy-drop@example.test","level":3`)) {
+		t.Fatal("distinct candidates and complete original identity are required")
+	}
+	oldBundle := matchedInstallTestBundle(t, ctx, root, nodeID, oldID, oldConfig, now)
+	rejectedBundle := matchedInstallTestBundle(t, ctx, root, nodeID, rejectedID, invalidConfig, now)
+	nextBundle := matchedInstallTestBundle(t, ctx, root, nodeID, nextID, newConfig, now)
+	oldReceived := matchedInstallTestWire(t, root, "old.json", oldBundle)
+	rejectedReceived := matchedInstallTestWire(t, root, "rejected.json", rejectedBundle)
+	nextReceived := matchedInstallTestWire(t, root, "next.json", nextBundle)
+	oldWire, err := os.ReadFile(oldReceived)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var currentPolicy contractpolicy.TrafficPolicyDocument
+	if err := json.Unmarshal(oldBundle.TrafficPolicy(), &currentPolicy); err != nil || currentPolicy.ValidateFull() != nil {
+		t.Fatal("production Bundle full policy unavailable")
+	}
+	dbPath := filepath.Join(root, "node.db")
+	db, err := core.OpenStateDB(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := core.MigrateStateDB(db); err != nil {
+		t.Fatal(err)
+	}
+	meta := core.NewMetaRepository(db)
+	if err := meta.SetMeta(core.NodeIDMetaKey, nodeID); err != nil {
+		t.Fatal(err)
+	}
+	policy := statepolicy.NewRepository(db)
+	if err := policy.ReplaceCurrentTrafficPolicy(ctx, currentPolicy); err != nil {
+		t.Fatal(err)
+	}
+	counter := counters.NewCounterRepo(db)
+	scope := counters.TrafficScope{Type: "node", ID: nodeID}
+	if _, err := counter.AddDelta(scope, counters.TrafficDelta{Uplink: 500, Downlink: 500}, 8, 400, 400, "old-boot"); err != nil {
+		t.Fatal(err)
+	}
+	beforeCounter, err := counter.Get(scope)
+	if err != nil || beforeCounter.CycleUsage != 8 {
+		t.Fatal("exact production CycleUsage=8 unavailable")
+	}
+	active := filepath.Join(root, "active.json")
+	if err := os.WriteFile(active, oldConfig, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	configured := xray.ConfiguredCore{Binary: binary, ConfigPath: active}
+	runtime := newEffectiveTestRuntime(t, root)
+	running := stateslots.NewRunningConfigRepo(db)
+	reports := enforcement.NewEnforcementRepo(db)
+	apiAddress := net.JoinHostPort("127.0.0.1", strconv.Itoa(apiPort))
+	input := MatchedBundleFailureOutcomeInput{
+		RunningRecord: MatchedBundleRunningRecordInput{
+			SourceRetention: MatchedBundleSourceRetentionInput{
+				PolicyCommit: MatchedBundlePolicyCommitInput{
+					Enforcement: MatchedBundleEnforcementInput{
+						Install: MatchedBundleInstallInput{
+							ReceivedPath: oldReceived, Target: NewBundleTargetValidator(meta), Counter: counter,
+							Runtime: runtime, Core: configured, Now: now,
+						},
+						EnforcementRuntime: xray.NewRuntimeStatusProvider(), Reports: reports, APIAddress: apiAddress,
+					},
+					PolicyStore: policy,
+				},
+				StateDBPath: dbPath,
+			},
+			Running: running,
+		},
+		CurrentPolicy: policy,
+	}
+	assertSummary := func(got MatchedBundleApplyResult, err error, request, runningID string, state bundle.RuntimeState) {
+		t.Helper()
+		status := bundle.StatusFailed
+		if err == nil {
+			status = bundle.StatusSucceeded
+		}
+		want := bundle.ApplyResult{RevisionID: request, RunningRevisionID: runningID, RuntimeState: state, Status: status}
+		if request != "" {
+			want.NodeID, want.CoreType = nodeID, "xray"
+		}
+		if !reflect.DeepEqual(got.Apply, want) || got.Outcome.RuntimeState != state || got.Outcome.RunningRevisionID != runningID {
+			t.Fatalf("summary=%+v outcome state=%s id=%s", got.Apply, got.Outcome.RuntimeState, got.Outcome.RunningRevisionID)
+		}
+	}
+	old, err := ApplyMatchedBundle(ctx, input)
+	assertSummary(old, err, oldID, oldID, bundle.RuntimeStateApplied)
+	if err != nil || old.Outcome.RunningRecord.Recorded == nil || old.Outcome.Recovery != nil ||
+		old.Outcome.FailureRecorded != nil || !old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
+		runtime.stops != 1 || runtime.starts != 1 {
+		t.Fatalf("successful production chain: phase=%s err=%v", old.Outcome.RunningRecord.FailurePhase, err)
+	}
+	oldRunning := *old.Outcome.RunningRecord.Recorded
+	beforeActive, err := os.ReadFile(active)
+	if err != nil {
+		t.Fatal(err)
+	}
+	beforeReports, err := reports.List()
+	if err != nil || len(beforeReports) != 7 {
+		t.Fatal("seven real F05 reports unavailable")
+	}
+	if _, err := db.Exec(`CREATE TABLE apply_result_writes (count INTEGER NOT NULL);
+INSERT INTO apply_result_writes VALUES (0);
+CREATE TRIGGER count_apply_result_writes AFTER UPDATE ON running_config
+BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
+		t.Fatal(err)
+	}
+	commands := filepath.Join(root, "systemctl.commands")
+	clearCommands := func() {
+		t.Helper()
+		if err := os.WriteFile(commands, nil, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	assertCommands := func(want string) {
+		t.Helper()
+		got, err := os.ReadFile(commands)
+		if err != nil || string(got) != want {
+			t.Fatalf("runtime commands=%q want=%q err=%v", got, want, err)
+		}
+	}
+	assertRejected := func(got MatchedBundleApplyResult, err error, state bundle.RuntimeState, id string) {
+		t.Helper()
+		assertSummary(got, err, rejectedID, id, state)
+		var exit *exec.ExitError
+		var checkErr *xray.TestConfigError
+		check := got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check
+		if !errors.Is(err, xray.ErrConfigInvalid) || !errors.As(err, &exit) || exit.ExitCode() != 23 ||
+			!errors.As(err, &checkErr) || checkErr.Result != check.TestResult || !check.TestResult.Started ||
+			check.TestResult.ExitCode != 23 || got.Outcome.RunningRecord.FailurePhase != "install" ||
+			got.Outcome.Recovery != nil || got.Outcome.RunningRecord.Recorded != nil ||
+			got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.ConfigReplaced ||
+			runtime.stops != 1 || runtime.starts != 1 {
+			t.Fatal("original rejection cause or stage facts lost")
+		}
+	}
+	input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = rejectedReceived
+	clearCommands()
+	missing, missingErr := ApplyMatchedBundle(ctx, input)
+	assertRejected(missing, missingErr, bundle.RuntimeStateUnknown, "")
+	if missing.Outcome.FailureRecorded != nil {
+		t.Fatal("missing receipt wrote failure")
+	}
+	assertCommands("")
+
+	// The unmodified success receipt stays within this continuous exclusive
+	// window; no Core/config mutation occurs before the rejected requests.
+	input.Previous = &old.Outcome.RunningRecord
+	clearCommands()
+	unchanged, rejectErr := ApplyMatchedBundle(ctx, input)
+	assertRejected(unchanged, rejectErr, bundle.RuntimeStateUnchanged, oldID)
+	wantFailure := oldRunning
+	wantFailure.RequestedRevisionID, wantFailure.RuntimeState, wantFailure.Status = rejectedID, bundle.RuntimeStateUnchanged, bundle.StatusFailed
+	if !reflect.DeepEqual(unchanged.Outcome.FailureRecorded, &wantFailure) {
+		t.Fatal("original unchanged failure record lost")
+	}
+	assertCommands("show\n")
+	var writes int
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 1 {
+		t.Fatalf("failure writes=%d err=%v", writes, err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER reject_apply_result_write BEFORE UPDATE ON running_config
+WHEN NEW.runtime_state = 'unchanged'
+BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	clearCommands()
+	writeFailed, writeErr := ApplyMatchedBundle(ctx, input)
+	assertRejected(writeFailed, writeErr, bundle.RuntimeStateUnchanged, oldID)
+	joined, ok := writeErr.(interface{ Unwrap() []error })
+	var sqliteCause *sqlite.Error
+	if !ok || len(joined.Unwrap()) != 2 || writeFailed.Outcome.FailureRecorded != nil ||
+		!errors.As(joined.Unwrap()[1], &sqliteCause) || !strings.Contains(sqliteCause.Error(), "apply result writer failure") ||
+		!strings.Contains(joined.Unwrap()[1].Error(), "phase=unchanged-record") ||
+		!errors.Is(writeErr, &derrors.DomainError{Code: stateslots.CodeRunningConfigUpsertFailed}) {
+		t.Fatal("writer failure lost original joined causes or observed identity")
+	}
+	assertCommands("show\n")
+
+	// A real missing request file must not borrow metadata from Previous or DB.
+	earlyInput := input
+	earlyInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = filepath.Join(root, "missing.json")
+	clearCommands()
+	early, earlyErr := ApplyMatchedBundle(ctx, earlyInput)
+	assertSummary(early, earlyErr, "", "", bundle.RuntimeStateUnknown)
+	if !errors.Is(earlyErr, os.ErrNotExist) || early.Outcome.RunningRecord.FailurePhase != "install" || early.Outcome.FailureRecorded != nil {
+		t.Fatal("early request failure lost original cause or facts")
+	}
+	assertCommands("")
+	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, beforeActive) {
+		t.Fatal("rejected requests changed effective config")
+	}
+
+	// Valid tests followed by two real Start failures give unavailable, while
+	// the durable old row must remain available for selecting recovery source.
+	input.Previous = nil
+	input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	var blockedAPI net.Listener
+	runtime.afterStop = func() error {
+		if blockedAPI != nil {
+			return nil
+		}
+		var listenErr error
+		blockedAPI, listenErr = net.Listen("tcp", apiAddress)
+		return listenErr
+	}
+	defer func() {
+		if blockedAPI != nil {
+			blockedAPI.Close()
+		}
+	}()
+	clearCommands()
+	unavailable, unavailableErr := ApplyMatchedBundle(ctx, input)
+	assertSummary(unavailable, unavailableErr, nextID, "", bundle.RuntimeStateUnavailable)
+	joined, ok = unavailableErr.(interface{ Unwrap() []error })
+	recovery := unavailable.Outcome.Recovery
+	install := unavailable.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install
+	if !ok || len(joined.Unwrap()) != 2 || !strings.Contains(joined.Unwrap()[0].Error(), "phase=start") ||
+		!strings.Contains(joined.Unwrap()[1].Error(), "phase=start") || recovery == nil || recovery.Restored ||
+		recovery.RevisionID != oldID || recovery.FailurePhase != "install" || !recovery.Install.ConfigReplaced ||
+		!install.ConfigReplaced || !install.Check.TestResult.Started || install.Check.TestResult.ExitCode != 0 ||
+		!recovery.Install.Check.TestResult.Started || recovery.Install.Check.TestResult.ExitCode != 0 ||
+		unavailable.Outcome.FailureRecorded != nil || unavailable.Outcome.RunningRecord.Recorded != nil ||
+		runtime.stops != 3 || runtime.starts != 3 {
+		t.Fatal("unavailable lost single recovery, causes or partial installation facts")
+	}
+	assertCommands("stop\nshow\nstart\nshow\nstop\nshow\nstart\nshow\nshow\n")
+	if status, err := xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx); err != nil || status.PID != 0 {
+		t.Fatal("real service does not have zero PID")
+	}
+	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, recovery.Install.EffectiveConfig) || !bytes.Equal(got, beforeActive) {
+		t.Fatal("recovery partial effective-file fact lost")
+	}
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 1 {
+		t.Fatalf("extra durable writes=%d err=%v", writes, err)
+	}
+	for _, id := range []string{rejectedID, nextID} {
+		if _, err := os.Stat(currentBundlePath(dbPath, id)); !errors.Is(err, os.ErrNotExist) {
+			t.Fatal("failed request retained a new source")
+		}
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	reopened, err := core.OpenStateDB(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reopened.Close()
+	reopenedRunning := stateslots.NewRunningConfigRepo(reopened)
+	if got, err := runningsvc.NewRunningConfigService(reopenedRunning).GetRunningConfig(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
+		t.Fatal("reopened service lost old durable source row")
+	}
+	if got, err := statepolicy.NewRepository(reopened).CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(got, currentPolicy) {
+		t.Fatal("reopened full current policy changed")
+	}
+	if got, err := counters.NewCounterRepo(reopened).Get(scope); err != nil || !reflect.DeepEqual(got, beforeCounter) {
+		t.Fatal("reopened cycle/lifetime/raw counter changed")
+	}
+	if got, err := enforcement.NewEnforcementRepo(reopened).List(); err != nil || !reflect.DeepEqual(got, beforeReports) {
+		t.Fatal("reopened original seven F05 reports changed")
+	}
+	if got, err := os.ReadFile(currentBundlePath(dbPath, oldID)); err != nil || !bytes.Equal(got, oldWire) {
+		t.Fatal("original Bundle wire changed")
+	}
+	if source, err := ReadCurrentBundle(dbPath, reopenedRunning, configured); err != nil || source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
+		t.Fatal("reopened recovery selection lost complete original identity source")
+	}
+}
