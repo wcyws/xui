@@ -4,15 +4,9 @@
 
 ## 当前协调与工作方式
 
-当前正式Supervisor `01a0f229-ffa9-72c2-8e29-e741225566e7` 已fresh取得#1708最终1c884963与12canonical实际blob，双核Astra/medium、完全访问/never、自有capi环境。创建者原turn自然completed/error=null/最后final明确交权后才takeover并精确归档跨provider读回；[#1710](https://github.com/wcyws/xui/issues/1710)已CLOSED。[本轮接续](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_CONSUMER_TAKEOVER.md)保全，前任停派未延伸本任。
+新正式 Supervisor `01a0f249-cdb1-7f01-b2f6-c923259d9366` 已真实 fresh 取得 #1713 最终 `97dc3b36` 与 12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null、最后 final 明确交权后才 takeover 原 SUPERVISOR 并精确归档跨 provider 读回；51 直属历史 Role accepted、inbox 空。[#1715](https://github.com/wcyws/xui/issues/1715) 已 CLOSED，[本轮接续](../archive/2026-09-30_APPLY_STAGES_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_STAGES_TAKEOVER.md)保全，前任停派不延伸本任。
 
-[PM08 #1711](https://github.com/wcyws/xui/issues/1711) CLOSED / [#1714](https://github.com/wcyws/xui/pull/1714) MERGEDb0cb20af：现有ApplyMatchedBundle一次执行后公开同次真实check-config；未调用checker仍Stages=nil，实际未启动或非零退出failed并取原typed检查错误，Started且exit0才succeeded。Detail原revision_id/started，仅已启动时exit_code。后续Start/恢复/writer失败不反写检查成功，恢复检查不混入候选；原Outcome/error/Join、整体状态和持久结果保持，无额外动作。其余必要阶段/真实consumer/完整ApplyBundle/Agent/IPC、其他失败身份记录和周期仍后继。
-
-[PM固定独立验收](https://github.com/wcyws/xui/pull/1714#issuecomment-5911074132)真实持久Controller revision/Bundle→NodeDB/完整七字段policy/准确CycleUsage8/F01/官方Xray/F05定向1PASS、0FAIL、0SKIP；真实exit23、缺binary未启动、缺文件未检查、writer Join及检查成功后两Start失败/一次恢复失败保真，动作写数及重开旧confirmed/完整原wire/current policy/周期累计raw/7条F05保持。Worker a3335af6/PM固定b99f81be各自tree763dda85；fixed→finalca809304仅README，final/mergeb0cb20af各自tree8e374887，三产品/任务blob跨四版相同。[高层accepted419](https://github.com/wcyws/xui/issues/1711#issuecomment-5911241650)已登记。Supervisor全文实读入口/验证及直接链，未复跑终验；受控Start非生产systemd/Agent。原验收评论及本任368行误记已现场核正实际362行，PM最终省去行数，无产品变化。
-
-PM原turn01a0f22e-da19-72c3-8a51-c97036217ce1自然completed/error=null/最后final后已精确归档跨provider读回；Worker416由PM独占accepted/自然final/精确归档/干净树回收。51直属历史Role全accepted、inbox空，无在途下级；产品local/remote分支与Worker目录/登记已无，原node-traffic clean detached产品合并版保留移交。启动98efeadd四global实读；da962381→PM43bdbf39与8834b4d0→PM53fbc250→Worker075a4793两blob实际同源，Worker实取由PM核。全局[#1712/#1713](https://github.com/wcyws/xui/pull/1713)由Supervisor收口，最终版不唤醒已交Role。
-
-本任完成接手与新产品；长启动/完整合同/已提交代码验证及多轮Role通信积累，按current route停止新增派遣、在全部下级自然收口后正式接续。继任fresh后继续下一最薄产品，不重复公共wrapper或check-config，不继承本任停派。
+[新 PM08 #1716](https://github.com/wcyws/xui/issues/1716) 围绕现有 ApplyMatchedBundle 的其余必要阶段、实际直接 consumer 或剩余必要失败链自主冻结下一最薄产品；具体正式启动另记实际结果。已交 [#1711/#1714](https://github.com/wcyws/xui/pull/1714) 只公开同次真实 check-config，不重做 wrapper/检查阶段，不把阶段成功当整体成功或 Previous 条件当跨调用身份。其余阶段/完整 Apply/Agent/IPC、其他失败身份记录及周期仍后继；完整前片验收/生命周期与取版证据见[前片记录](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)。Supervisor 仅高层管理及[全局 #1717](https://github.com/wcyws/xui/issues/1717)，PM 独占 Worker/产品验收合并。
 
 以下为此前完成事实；历史“当前/停止新增派遣”只对应各轮时点。
 
