@@ -6,7 +6,7 @@
 
 当前正式 Supervisor `01a0f1f5-7dd3-7193-874d-58bc09bb77ba` 已按用户手动接管授权 fresh/takeover；用户明确“沿用当前 medium 和最新 DELIVERY”，实际 Astra/medium、完全访问/never。根 fetch 后为 #1700 merge8bf41e3，48直属历史Role全部accepted、inbox空。前任实际最新完成turn与归档状态已按App Server核验，差异及证据见[本轮接续](../archive/2026-09-30_APPLY_CONTINUATION.md)；[本轮原文](../archive/2026-09-30_USER_APPLY_TAKEOVER.md)逐字保全。前任手动交接停派仅约束前轮，本任继续产品。
 
-新[PM08 #1701](https://github.com/wcyws/xui/issues/1701)推进已交失败观察之后的下一必要最小闭环，owning PM先实读完整产品/框架/Function/provider/Reference再冻结；尚未启动或交付。原node-traffic clean detached树继续分配，不重建改名。全局文档[#1702](https://github.com/wcyws/xui/issues/1702)，Supervisor只管PM和高层收口。
+新[PM08 #1701](https://github.com/wcyws/xui/issues/1701)推进已交失败观察之后的下一必要最小闭环，owning PM先实读完整产品/框架/Function/provider/Reference再冻结；已实际启动thread01a0f1f9-bc2c-7011-9bf7-778bab14d50f/turn01a0f1f9-bd09-7c40-b0a3-cdb48fce1dbc，双核gpt-6.1-sol/max、完全访问/never，HEAD18e5529f；实读回执、冻结和产品完成待核。原node-traffic clean detached树继续分配，不重建改名。全局文档[#1702](https://github.com/wcyws/xui/issues/1702)，Supervisor只管PM和高层收口。
 
 [PM08 #1693](https://github.com/wcyws/xui/issues/1693) CLOSED / [#1698](https://github.com/wcyws/xui/pull/1698) MERGED74d9fdd0：现有FailureOutcome仅在候选检查成功且一次恢复错后读真实固定xray.service N04-F05一次；零MainPID即时unavailable/空ID，正PID或读取错仍unknown，读取错保phase=observe第三cause。原应用/恢复错误与部分事实、既有成功/restored记录保持；不覆写旧确认行，当前策略/准确计数/raw保持。完整unchanged身份、其他失败分支/记录、公开Apply/Agent/IPC/周期F12仍后继。
 
