@@ -6,7 +6,7 @@
 
 新正式 Supervisor `01a0f249-cdb1-7f01-b2f6-c923259d9366` 已真实 fresh 取得 #1713 最终 `97dc3b36` 与 12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null、最后 final 明确交权后才 takeover 原 SUPERVISOR 并精确归档跨 provider 读回；51 直属历史 Role accepted、inbox 空。[#1715](https://github.com/wcyws/xui/issues/1715) 已 CLOSED，[本轮接续](../archive/2026-09-30_APPLY_STAGES_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_STAGES_TAKEOVER.md)保全，前任停派不延伸本任。
 
-[新 PM08 #1716](https://github.com/wcyws/xui/issues/1716) 围绕现有 ApplyMatchedBundle 的其余必要阶段、实际直接 consumer 或剩余必要失败链自主冻结下一最薄产品；具体正式启动另记实际结果。已交 [#1711/#1714](https://github.com/wcyws/xui/pull/1714) 只公开同次真实 check-config，不重做 wrapper/检查阶段，不把阶段成功当整体成功或 Previous 条件当跨调用身份。其余阶段/完整 Apply/Agent/IPC、其他失败身份记录及周期仍后继；完整前片验收/生命周期与取版证据见[前片记录](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)。Supervisor 仅高层管理及[全局 #1717](https://github.com/wcyws/xui/issues/1717)，PM 独占 Worker/产品验收合并。
+[新 PM08 #1716](https://github.com/wcyws/xui/issues/1716) 围绕现有 ApplyMatchedBundle 的其余必要阶段、实际直接 consumer 或剩余必要失败链自主冻结下一最薄产品；正式 thread `01a0f24f-bd47-7762-8009-9e3ad5ae2f0b` / turn `01a0f24f-be1e-7281-bf45-17459739fe5f` 已从原 node-traffic 唯一分支、启动 `7602f896` 运行；App Server/turn_context 双核 Sol/max、完全访问/never及列表可见，首读回执待 PM 返回。已交 [#1711/#1714](https://github.com/wcyws/xui/pull/1714) 只公开同次真实 check-config，不重做 wrapper/检查阶段，不把阶段成功当整体成功或 Previous 条件当跨调用身份。其余阶段/完整 Apply/Agent/IPC、其他失败身份记录及周期仍后继；完整前片验收/生命周期与取版证据见[前片记录](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)。Supervisor 仅高层管理及[全局 #1717](https://github.com/wcyws/xui/issues/1717)，PM 独占 Worker/产品验收合并。
 
 以下为此前完成事实；历史“当前/停止新增派遣”只对应各轮时点。
 

@@ -21,3 +21,9 @@ Reference 实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.g
 派遣前 fresh 40 remote heads/35 open PR，四无 PR heads 均指定保全。原 `/home/capi/.codex/worktrees/node-traffic/xui` clean detached 当前 main、无未 accepted Role 依赖，明确沿原树建唯一 `codex/pm08-n08-f06-stages-1716`，不改名重建。其他归档 native 树不复用/强删；共享 .local/c002 锁、PM17 六 refs/旧 stack/bundle/role-probe、四 zcode heads/#1498 及更早额度失败保持。
 
 Zcode none：四公开 label Issue/PR 队列 fresh 为空，Reserve287/288/289/292 OPEN；无本片新 Reference ID/适用 UI DTO/PM16 brief/PM15 formatter 触发，Apply/恢复禁投，不找活或等待。前任停派不延伸本任，本轮[原文](2026-09-30_USER_APPLY_STAGES_TAKEOVER.md)保全。
+
+## 正式启动与首版验证
+
+PM08-1716 thread `01a0f24f-bd47-7762-8009-9e3ad5ae2f0b` / 首 turn `01a0f24f-be1e-7281-bf45-17459739fe5f` 已从原 assigned 树唯一分支启动 `7602f89632e1466c6d9af269b9d38cdd74d37354`。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never，rollout 存在，modelProviders=[] 列表可见；首个阅读回执尚待 PM 报告，启动不等于产品完成。
+
+首版四文档 271 处本地文件引用有效，原文 6690 字符与本 turn 实际 rollout 逐字一致，diff 检查通过。c002 目录/Git 登记及锁、PM17 六 preservation refs、旧 main 占用树与 role-probe 均保留。全局唯一草稿 [#1718](https://github.com/wcyws/xui/pull/1718)；产品由 PM 创建其唯一 PR 并验收合并。
