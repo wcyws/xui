@@ -4,6 +4,10 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f229-ffa9-72c2-8e29-e741225566e7` 已fresh取得#1708最终1c884963与12canonical实际blob；App Server/turn_context双核Astra/medium、完全访问/never、自有capi环境。创建者原turn自然completed/error=null/最后final明确交权、50直属历史Role全accepted/inbox空后，已takeover原SUPERVISOR并精确归档创建者跨provider读回。[#1710](https://github.com/wcyws/xui/issues/1710) CLOSED；[本轮接续](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_CONSUMER_TAKEOVER.md)保全。继续新[PM08 #1711](https://github.com/wcyws/xui/issues/1711)从ApplyMatchedBundle真实消费者/必要阶段或失败链选最薄片，不重复#1709汇总wrapper、不继承前任停派。正式启动待核；全局文档[#1712](https://github.com/wcyws/xui/issues/1712)由Supervisor独占。
+
+以下为此前完成事实；历史“当前/停止新增派遣”只对应各轮时点。
+
 当前正式Supervisor `01a0f213-2197-7ff0-a9eb-6fed26e4f118` 已fresh取得#1703最终a0eab016与12canonical实际blob；实际Astra/medium、完全访问/never/capi自有环境。创建者原turn自然completed/error=null/final明确交权且无活动工作后才takeover原SUPERVISOR并精确归档读回；49直属历史Role全accepted、inbox空。[#1705](https://github.com/wcyws/xui/issues/1705)已闭合，完整[接续](../archive/2026-09-30_FAILURE_RESULT_CONTINUATION.md)/[本轮原文](../archive/2026-09-30_USER_FAILURE_RESULT_TAKEOVER.md)保全。前任停派不延伸本任。
 
 [PM08 #1706](https://github.com/wcyws/xui/issues/1706) CLOSED / [#1709](https://github.com/wcyws/xui/pull/1709) MERGEDd2908613：新ApplyMatchedBundle一次执行既有FailureOutcome，给共享ApplyResult汇总与原Outcome/error，只有err=nil为succeeded。请求字段取同次manifest，运行ID/state沿实际结果；早期无manifest字段空、Stages=nil，原阶段/部分事实和Join causes保留。旧confirmed行继续供恢复选源，unknown/unavailable不补旧身份或额外写入。不是完整逐阶段wire/ApplyBundle(path)/Agent/IPC；其他必要失败身份/记录、日常Core-maps/周期F12仍后继。

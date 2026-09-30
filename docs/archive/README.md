@@ -10,6 +10,7 @@
 
 ## 用户原始表达
 
+- [2026-09-30 Apply汇总交付后正式接续原文](2026-09-30_USER_APPLY_CONSUMER_TAKEOVER.md)：fresh/自然交权后接手，继续新PM08下一最薄产品；[执行记录](2026-09-30_APPLY_CONSUMER_CONTINUATION.md)。
 - [2026-09-30 失败结果产品后正式接续原文](2026-09-30_USER_FAILURE_RESULT_TAKEOVER.md)：真实fresh/自然交权后接管，继续新PM08下一最薄产品；[执行记录](2026-09-30_FAILURE_RESULT_CONTINUATION.md)。
 
 - [2026-09-30 手动接管并继续 Apply 原文](2026-09-30_USER_APPLY_TAKEOVER.md)：用户创建新Supervisor、确认最新模型并继续下一最薄产品；[执行记录](2026-09-30_APPLY_CONTINUATION.md)。
