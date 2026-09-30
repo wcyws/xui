@@ -1,12 +1,12 @@
 # XUI 当前状态
 
-最近核对：2026-09-29。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-09-30。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前协调与工作方式
 
-**本轮结束由用户手动交接。** [最新原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md#本轮结束手动交接原文)已保全；本任不再新增派遣，已派PM08-1693及其Worker自然完成后收口并给完整手动交接提示词，保持本任可见，不创建继任。此限制仅本轮，不约束未来接管者继续产品。
+当前正式 Supervisor `01a0f1f5-7dd3-7193-874d-58bc09bb77ba` 已按用户手动接管授权 fresh/takeover；用户明确“沿用当前 medium 和最新 DELIVERY”，实际 Astra/medium、完全访问/never。根 fetch 后为 #1700 merge8bf41e3，48直属历史Role全部accepted、inbox空。前任实际最新完成turn与归档状态已按App Server核验，差异及证据见[本轮接续](../archive/2026-09-30_APPLY_CONTINUATION.md)；[本轮原文](../archive/2026-09-30_USER_APPLY_TAKEOVER.md)逐字保全。前任手动交接停派仅约束前轮，本任继续产品。
 
-当前Supervisor `01a0e9cb-c605-7d93-a708-f1c945020da6` 已实取#1690最终9668200e及12canonical，App Server/turn_context双核Astra/high、danger-full-access/never、assigned根、capi自有环境/sudo。创建者01a0e9ae原turn自然completed/error=null、最后final交权后才takeover原SUPERVISOR，精确归档并跨provider读回；接手时47直属历史Role accepted、inbox空。[#1692接手](https://github.com/wcyws/xui/issues/1692#issuecomment-5878401147)已闭合。[本轮原文](../archive/2026-09-29_USER_RUNTIME_OBSERVATION_TAKEOVER.md)/[接续记录](../archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md)保存证据。
+新[PM08 #1701](https://github.com/wcyws/xui/issues/1701)推进已交失败观察之后的下一必要最小闭环，owning PM先实读完整产品/框架/Function/provider/Reference再冻结；尚未启动或交付。原node-traffic clean detached树继续分配，不重建改名。全局文档[#1702](https://github.com/wcyws/xui/issues/1702)，Supervisor只管PM和高层收口。
 
 [PM08 #1693](https://github.com/wcyws/xui/issues/1693) CLOSED / [#1698](https://github.com/wcyws/xui/pull/1698) MERGED74d9fdd0：现有FailureOutcome仅在候选检查成功且一次恢复错后读真实固定xray.service N04-F05一次；零MainPID即时unavailable/空ID，正PID或读取错仍unknown，读取错保phase=observe第三cause。原应用/恢复错误与部分事实、既有成功/restored记录保持；不覆写旧确认行，当前策略/准确计数/raw保持。完整unchanged身份、其他失败分支/记录、公开Apply/Agent/IPC/周期F12仍后继。
 

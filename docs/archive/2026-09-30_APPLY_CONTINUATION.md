@@ -1,0 +1,17 @@
+# 手动接管与 Apply 接续
+
+用户手动创建的正式 Supervisor `01a0f1f5-7dd3-7193-874d-58bc09bb77ba` 已完成只读 fresh 并 takeover 原 SUPERVISOR，保留原下级 IDs/收件与待办。用户本会话明确确认“沿用当前 medium 和最新 DELIVERY”；实际 turn `01a0f1f5-8d84-7c81-80dd-b995a52460ec` 为 gpt-6-astra/medium、danger-full-access/never，capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex、config/auth，sudo root 可用。assigned /work/xui tracked clean 仅原 .local；fetch 后 HEAD=origin/main=`8bf41e3ab08aa0f96c739fabd7751e4c3fa64c68`，包含模型规则 #1699/#1700。
+
+前任精确 thread `01a0e9cb-c605-7d93-a708-f1c945020da6` 的 live App Server 最新 turn 为 `01a0eb3d-c2f6-7d12-8dfa-cff0ecc78dc1`，completed/error=null，最后 final 明确交权；已在 `archived=true,modelProviders=[]` 列表读回。现场归档状态及 turn ID 与旧交接稿不同，保留该差异，不改写历史、不重复归档、不误归档其他会话。48 直属历史 Role 全 accepted，收件箱空，无在途下级。原 PM08-1693 也在归档列表，已交产品 #1693 CLOSED/#1698 MERGED74d9fdd0 不重做。
+
+前任本轮手动交接停派不约束本任；继续新 PM08 的下一最小 Apply 失败结果。先按 PRODUCT/ARCHITECTURE/完整 Function 与真实 provider/Reference 冻结，旧行/源/PID 不自证运行身份，不按名字合包完整 Apply/Agent/IPC/周期。Supervisor 管 PM，高层核对；PM 独占 Worker、产品独立验收与合并。
+
+原 node-traffic 树 clean detached28593ba3，无活动 Role 依赖，按明确移交继续用于新 PM，不重建/改名。其余指定保全均不动。自然调度 fresh：40 remote heads/35 open PR，四无 PR 的 zcode heads 均为指定保全；四公开标签 Issue/PR 全空。Zcode none：Reserve287/288/289/292 无本片新 manifest ID/UI DTO/PM16 brief/PM15 formatter，Apply/恢复禁投。
+
+只读原始证据位于 `.local/supervisor-apply-continuation-20260930/`。已交产品边界及精确固定验收/commit/tree/blob见 #1693/#1698 与 docs/archive/2026-09-29_RUNTIME_OBSERVATION_CONTINUATION.md。
+
+## 下一产品
+
+新[PM08 #1701](https://github.com/wcyws/xui/issues/1701)从当前 FailureOutcome 继续下一必要薄片；具体可证分支与 API 由 owning PM 阅读完整合同及真实 provider/Reference 后冻结。允许 deploy 最薄服务/直接验证、PM08 README 和一个任务文件；其他提供方默认只读，必要扩路精确上报。全局文档由[#1702](https://github.com/wcyws/xui/issues/1702)独占；PM 独占产品验收与合并。启动结果和产品完成随后按事实更新。
+
+Supervisor 已实际读取 PRODUCT 中心应用/两层限制/清零、ARCHITECTURE 总体/Node组织/单配置/依赖、N08-F06/F07/N07-F04/N04-F05/N03-F07/F08 完整合同与 running-state-1182；FailureOutcome/RunningRecord/Restore 直接链和真实调用点。Reference 核 Xray-core5ca6f4b7 main/run.go73–108 以及1Panel e7ef3574 nginx.go52–170/nginx_utils.go241–260。采用单文件与持久/运行事实分开，不采用忽略恢复写错或未经确认旧进程。
