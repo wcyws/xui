@@ -24,6 +24,14 @@ Zcode none：四公开 label Issue/PR 队列 fresh 为空，Reserve287/288/289/2
 
 ## 正式启动与首版验证
 
-PM08-1716 thread `01a0f24f-bd47-7762-8009-9e3ad5ae2f0b` / 首 turn `01a0f24f-be1e-7281-bf45-17459739fe5f` 已从原 assigned 树唯一分支启动 `7602f89632e1466c6d9af269b9d38cdd74d37354`。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never，rollout 存在，modelProviders=[] 列表可见；首个阅读回执尚待 PM 报告，启动不等于产品完成。
+PM08-1716 thread `01a0f24f-bd47-7762-8009-9e3ad5ae2f0b` / 首 turn `01a0f24f-be1e-7281-bf45-17459739fe5f` 已从原 assigned 树唯一分支启动 `7602f89632e1466c6d9af269b9d38cdd74d37354`。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never，rollout 存在，modelProviders=[] 列表可见；PM 首次实读已报告，启动四 blob 与源逐项相同；c7713f34 已在原树 clean ff 取得，两 blob 同源，handled420 已现场核。启动不等于产品完成。
 
 首版四文档 271 处本地文件引用有效，原文 6690 字符与本 turn 实际 rollout 逐字一致，diff 检查通过。c002 目录/Git 登记及锁、PM17 六 preservation refs、旧 main 占用树与 role-probe 均保留。全局唯一草稿 [#1718](https://github.com/wcyws/xui/pull/1718)；产品由 PM 创建其唯一 PR 并验收合并。
+
+## 冻结与实现
+
+PM 自主冻结 `318205ae338df5e85622abb4f644f6c795b58fbe` 的[单阶段任务](../pm/PM08/workers/n08-f06-apply-config-stage-1716.md)，唯一产品草稿 [#1719](https://github.com/wcyws/xui/pull/1719)。Supervisor 全文实读提交版冻结合同及 PM 本片 README 变化，结合现有 EffectiveInstall/MatchedInstall/FailureOutcome 链核范围。
+
+本片在同次候选检查通过后追加一个 apply-config：Matched.FailurePhase=install 为 failed，Error 取原 application 分支（现有 Join 第一项）；其他同次安装无错为 succeeded，后续 F05/policy/source/record/恢复错不反写。Detail 只原 revision_id/config_replaced，实际正 RebuiltStatus.PID 才带 rebuilt_pid，快照不单独证明 Start 无错或仍在运行。未检查/拒绝不生成此阶段；原 check-config、一次执行、Outcome/error/全部 cause、metadata/整体状态和失败恢复保持。不是完整逐阶段 wire/实际 consumer 或 Agent/IPC。
+
+PM 报告唯一正式 Worker 从 clean detached 冻结启动，Sol/high、完全访问/never及独立列表可见均由 PM 核；README `4d35c84c` 已通知当时未完成 Worker，实取回执由 PM 负责。Supervisor 不联系或验收 Worker，不读其未提交 diff，不复跑产品终验；本片尚未产品验收。首次四文档与后续 c7713f34 实取证据见 `.local/supervisor-apply-stages-20260930/pm-global-blobs.json`。
