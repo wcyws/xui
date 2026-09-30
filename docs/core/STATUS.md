@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-新正式Supervisor `01a0f229-ffa9-72c2-8e29-e741225566e7` 已fresh取得#1708最终1c884963与12canonical实际blob；App Server/turn_context双核Astra/medium、完全访问/never、自有capi环境。创建者原turn自然completed/error=null/最后final明确交权、50直属历史Role全accepted/inbox空后，已takeover原SUPERVISOR并精确归档创建者跨provider读回。[#1710](https://github.com/wcyws/xui/issues/1710) CLOSED；[本轮接续](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_CONSUMER_TAKEOVER.md)保全。继续新[PM08 #1711](https://github.com/wcyws/xui/issues/1711)从ApplyMatchedBundle真实消费者/必要阶段或失败链选最薄片，不重复#1709汇总wrapper、不继承前任停派。正式启动待核；全局文档[#1712](https://github.com/wcyws/xui/issues/1712)由Supervisor独占。
+新正式Supervisor `01a0f229-ffa9-72c2-8e29-e741225566e7` 已fresh取得#1708最终1c884963与12canonical实际blob；App Server/turn_context双核Astra/medium、完全访问/never、自有capi环境。创建者原turn自然completed/error=null/最后final明确交权、50直属历史Role全accepted/inbox空后，已takeover原SUPERVISOR并精确归档创建者跨provider读回。[#1710](https://github.com/wcyws/xui/issues/1710) CLOSED；[本轮接续](../archive/2026-09-30_APPLY_CONSUMER_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_CONSUMER_TAKEOVER.md)保全。继续新[PM08 #1711](https://github.com/wcyws/xui/issues/1711)从ApplyMatchedBundle真实消费者/必要阶段或失败链选最薄片，不重复#1709汇总wrapper、不继承前任停派。PM08-1711已在原node-traffic唯一分支从98efeadd正式启动，thread01a0f22e-d93a/首turn01a0f22e-da19，双核Sol/max、完全访问/never及独立可见；首次实读回执待返回。全局文档[#1712](https://github.com/wcyws/xui/issues/1712)由Supervisor独占。
 
 以下为此前完成事实；历史“当前/停止新增派遣”只对应各轮时点。
 
