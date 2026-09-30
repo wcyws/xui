@@ -27,3 +27,11 @@ Zcode none：四公开 label Issue/PR fresh 为空，Reserve287/288/289/292 OPEN
 PM08-1721 thread `01a0f272-45e0-77c0-8d52-ff2dc1cc400d` / 首 turn `01a0f272-46c2-7181-b0ba-3dc221a7e789` 从原 assigned 树唯一分支 `codex/pm08-n08-f06-next-1721`、HEAD `3dac077b` 非空启动。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、实际 cwd，rollout 存在且 modelProviders=[] 独立列表可见。四 global 工作文件 blob 同源；首次阅读回执及具体冻结待 PM 返回，不以启动冒称产品完成。
 
 全局唯一草稿 [#1723](https://github.com/wcyws/xui/pull/1723)。首版四文档274处本地文件引用有效，原文6965字符从本 turn 实际 rollout 原样提取，diff检查通过；原文保全与产品实现分属各自owner。
+
+## 冻结与文档取得
+
+PM 已自主冻结 `66ed6e6d1bf0d7db03f080f428a4b472bda49658` 的[唯一 reconcile-limits 任务](https://github.com/wcyws/xui/blob/66ed6e6d1bf0d7db03f080f428a4b472bda49658/docs/pm/PM08/workers/n08-f06-reconcile-limits-stage-1721.md)。Supervisor 全文实读冻结合同及 PM README 本片变化，补读完整 N06-F05 与其真实 ApplyReport/调用起点，核当前职责/spec/框架和两条原阶段边界；没有新 ownership 冲突或扩路。
+
+本片候选 Report.RevisionID 非空才在原两阶段之后追加 reconcile-limits，Complete 才 succeeded；failed Error只取原 application 分支（顶层Join第一项），原所有cause不变。Detail仅revision_id/complete/action_count/recorded_count，非空CoreBootID才带core_boot_id；恢复F05不混候选、后续持久写错/恢复不反写成功。直接验证只补本片阶段及一次真实F05部分写错，复用原真实链，不重做旧矩阵。仅两个deploy Go文件/任务和PM README，完整Apply/Agent/真实consumer仍后继。
+
+首次fresh回报和四global实际取得已核；未合并增量 a8199c73 在PM原树实际ff为同SHA，接续源/HEAD/工作文件完整blob均 `400ac598052642c250bc882f6aa1c02fba09d04f`。ack428误抄完整值，handled429及冻结README已原位纠正，取版本身无误，无额外产品动作或测试。Worker由PM从已含该版的冻结创建并核真实启动/文档取得。

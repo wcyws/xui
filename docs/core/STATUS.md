@@ -6,7 +6,7 @@
 
 新正式 Supervisor `01a0f26c-ea34-7e90-a3c6-2e4c876eeade` 已真实 fresh 取得 #1718 最终 b8e3e5d1/12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null/最后 final 交权后才 takeover 原 SUPERVISOR、精确归档跨 provider 读回。52 直属历史 Role accepted、inbox 空，[#1720](https://github.com/wcyws/xui/issues/1720) CLOSED；[本轮记录](../archive/2026-09-30_APPLY_NEXT_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)已保全。
 
-[新 PM08 #1721](https://github.com/wcyws/xui/issues/1721) 沿其余必要阶段、真实直接 consumer 或剩余失败链自主冻结下一最薄产品；已交公共汇总/check-config/apply-config不重做。同次 F05 结果已有而公共阶段尚未消费，可作候选；实际冻结由 PM 完整读取合同/provider/Reference 后确定。原一次执行/Outcome/error/恢复及策略计数保持，不把 Previous 连续窗口当跨调用身份，不把局部阶段当完整 Apply/Agent。全局由 [#1722](https://github.com/wcyws/xui/issues/1722) 维护，前任停派不延伸本任。
+[新 PM08 #1721](https://github.com/wcyws/xui/issues/1721) 已自主冻结66ed6e6d的同次F05公共reconcile-limits阶段：只投影候选原Report，RevisionID非空表示调用，Complete才succeeded；Error取原application分支，Detail仅revision/complete/动作与已写数及非空boot。后续写入/恢复不反写，不混候选。原公共汇总/check-config/apply-config、一次执行/Outcome/error/恢复及策略计数保持；其他阶段/真实consumer/完整Apply仍后继，不把Previous连续窗口当跨调用身份。PM独占Worker与产品验收合并，全局由[#1722/#1723](https://github.com/wcyws/xui/pull/1723)维护；前任停派不延伸本任。
 
 以下为此前完成事实，各轮“当前/停止新增派遣”仅对应历史时点。
 
