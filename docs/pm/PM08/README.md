@@ -142,7 +142,9 @@
 
 正式 `PM08-1716` 直属 SUPERVISOR，[Issue #1716](https://github.com/wcyws/xui/issues/1716) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-stages-1716`；原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` 保留。PM thread `01a0f24f-bd47-7762-8009-9e3ad5ae2f0b` / 首 turn `01a0f24f-be1e-7281-bf45-17459739fe5f`，App Server/turn_context 双核 `gpt-6.1-sol/max`、danger-full-access/never、capi 自有配置认证及 sudo root，启动 clean `7602f896`，已实读/clean ff 取得纯 global `c7713f34`，产品基线 origin/main `97dc3b36`。
 
-已实读唯一链、当前产品中心应用/两层限制/清零、架构总体/Node组织/单配置/依赖，完整 N08-F06/F07/N07-F04、真实安装/失败/恢复/provider 与共享 StageResult、现有 producer/harness、固定 Xray-core/1Panel 源码。真实入口只有测试 caller、公共仅 check-config；自主冻结[一个 apply-config 最薄片](workers/n08-f06-apply-config-stage-1716.md)，不扩 provider/shared/Agent/IPC/周期或失败身份。普通技术自主，所有旧限制/策略/准确计数/raw/恢复及 Previous 原窗口合同保持。唯一正式 Worker 尚未创建，按本任务发布版本分配 clean detached 项目树；实际启动回执、PR、固定验收及自然收口继续记本节。
+已实读唯一链、当前产品中心应用/两层限制/清零、架构总体/Node组织/单配置/依赖，完整 N08-F06/F07/N07-F04、真实安装/失败/恢复/provider 与共享 StageResult、现有 producer/harness、固定 Xray-core/1Panel 源码。真实入口只有测试 caller、公共仅 check-config；在 `318205ae338df5e85622abb4f644f6c795b58fbe` 自主冻结[一个 apply-config 最薄片](workers/n08-f06-apply-config-stage-1716.md)，唯一草稿 [PR #1719](https://github.com/wcyws/xui/pull/1719)。不扩 provider/shared/Agent/IPC/周期或失败身份，普通技术自主，所有旧限制/策略/准确计数/raw/恢复及 Previous 原窗口合同保持。
+
+唯一正式 `WORKER-PM08-1716` 已从冻结 `318205ae` 分配 clean detached `/work/xui/.worktrees/pm08-n08-f06-apply-config-worker-1716` 并非空 create；thread `01a0f259-e8f8-7ce2-9e4f-e8303ec8f6d8` / 首 turn `01a0f259-e9f2-7da1-93e8-18f4e71b50c7`，App Server/turn_context 双核 `gpt-6.1-sol/high`、danger-full-access/never、实际 cwd/HEAD、rollout存在且 modelProviders=[] 独立列表可见。首次完整合同/Reference阅读回执待返回；启动不等于交付。PM 独占指导、固定验收/合并及自然收口，后续结果继续记本节。
 
 启动四 global 实读与 blob 核验分别记录：STATUS `04c649aa`、接续 `8bd6a38d`、本轮原文 `a556e982`、archive索引 `5027fd74`；STATUS读本轮协调/主链/保全、两接续/原文全文、索引本轮入口/维护，不以 blob 称全目录全文。源 `c7713f34` 原样 ff 同 commit，STATUS `873ebebd` / 接续 `2d6b7467` 同源，handled420已回执；冻结包含此版。跨路径 global/catalog 由 Supervisor 维护，本页与唯一任务互链。
 
