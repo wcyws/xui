@@ -141,7 +141,9 @@
 
 正式 `PM08-1711` 直属 SUPERVISOR，[#1711](https://github.com/wcyws/xui/issues/1711) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-consumer-1711`。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` 启动 `98efeadd`，clean、未复用其他 native 树；PM thread `01a0f22e-d93a-7fe3-b04c-e0585b289fd9` / turn `01a0f22e-da19-72c3-8a51-c97036217ce1`，App Server/turn_context 双核 `gpt-6.1-sol/max`、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config.toml/auth.json 及 sudo root。提示串 `/home/capi/.codex/config/auth` 实际不存在，保持真实 `/home/capi/.codex` 环境和 provider/daemon。
 
-唯一链、当前 PRODUCT/ARCHITECTURE、完整 N08-F06/F07及直接 provider、共享 StageResult、真实 caller 与 Reference 已实读；仅测试 caller、Stages=nil 是真实缺口。自主冻结[最薄合同](workers/n08-f06-check-stage-1711.md)为现有入口的 check-config 阶段，不叠 wrapper、不改 provider 或共享 owner。Worker 尚未创建；由 PM 独占启动/联系/指导/返修/固定验收/合并/归档，Supervisor只高层核已提交成果。必要证明复用现有生产 revision/Bundle/Node DB/官方 Xray harness，不重做旧矩阵。
+唯一链、当前 PRODUCT/ARCHITECTURE、完整 N08-F06/F07及直接 provider、共享 StageResult、真实 caller 与 Reference 已实读；仅测试 caller、Stages=nil 是真实缺口。自主冻结 `7fd1d8abaf45eed73915a4b2a76025de45445086` 的[最薄合同](workers/n08-f06-check-stage-1711.md)为现有入口的 check-config 阶段，不叠 wrapper、不改 provider 或共享 owner。由 PM 独占启动/联系/指导/返修/固定验收/合并/归档，Supervisor只高层核已提交成果。必要证明复用现有生产 revision/Bundle/Node DB/官方 Xray harness，不重做旧矩阵。
+
+唯一正式 `WORKER-PM08-1711` 已由 PM 从上述冻结提交分配 clean detached `/work/xui/.worktrees/pm08-n08-f06-check-stage-worker-1711` 并非空 create。thread `01a0f237-26c5-7ae1-8c82-f8b3a3193e07` / 首 turn `01a0f237-27de-7d53-8823-cb94c48da58a`，App Server/turn_context 双核 `gpt-6.1-sol/high`、danger-full-access/never，rollout存在、实际 cwd/HEAD 与跨 provider 独立列表可见。首次合同/Reference实读回执待 PM 核，不把启动当产品完成。
 
 启动四 global 指定范围实读与 blob 核验分别完成：STATUS `3ac431b2`、接续 `f95269f3`、本轮原文 `30b17e1d`、archive新索引 `918aa652`；Supervisor 纯 global 源 `da962381` 已实读原样集成 `43bdbf39`，STATUS `38717a4f` / 接续 `0868ba67` 同源，回执411。global/catalog仍由Supervisor独占。跨路径阶段合同精确建议随交付交 owner；本页及本片任务互链，既有接口/证据保持。
 
