@@ -54,7 +54,7 @@ PM 已核只读 `/work/xui/reference_projects/Xray-core` 真实 HEAD 为 `5ca6f4
 
 ## 启动、同步与交付
 
-Worker route 是本文件：从 `docs/README.md` 唯一链读取完整 `USER_REQUIREMENTS`/`DELIVERY`，再读本合同与其点名的 PRODUCT 高级配置/中心应用/两层限制、ARCHITECTURE 总体框架/依赖方向、适用 catalog N06-F07/N04-F07/N06-F06/F05、直接实现和 Reference；只按动作读 `GITHUB` 与 `CODEX_ROLE_WORKFLOW`。本人消息箱 `WORKER-PM10-1530`，直接上级 `PM10-1530`，统一工具 `/work/xui/tools/role-mailbox/role-mailbox`、唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`。Worker 从冻结树实核 assigned cwd、detached HEAD、STATUS blob、自有 capi 环境、独立持久 thread/非空 turn、`gpt-6-sol/high`、danger-full-access/never及 App Server 列表可见，首次 fresh 后 report status。收到临时指令明确 ack；文档版本按 `GITHUB` 的取得/集成回执；交付用 delivered，不启动父任务。
+Worker route 是本文件：从 `docs/README.md` 唯一链读取完整 `USER_REQUIREMENTS`/`DELIVERY`，再读本合同与其点名的 PRODUCT 高级配置/中心应用/两层限制、ARCHITECTURE 总体框架/依赖方向、适用 catalog N06-F07/N04-F07/N06-F06/F05、直接实现和 Reference；只按动作读 `GITHUB` 与 `CODEX_ROLE_WORKFLOW`。本人消息箱 `WORKER-PM10-1530`，直接上级 `PM10-1530`，统一工具 `/work/xui/tools/role-mailbox/role-mailbox`、唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`。Worker 从冻结树实核 assigned cwd、detached HEAD、STATUS blob、自有 capi 环境、独立持久 thread/非空 turn、[DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never及 App Server 列表可见，首次 fresh 后 report status。收到临时指令明确 ack；文档版本按 `GITHUB` 的取得/集成回执；交付用 delivered，不启动父任务。
 
 Worker 在 detached 树提交 allowlist 内产品与本 task 的实施证据，向 PM 报 commit、实际路径、最小真实命令/结果、Reference 与剩余边界并自然 final。PM 在唯一 PR fixed head 独立验收后管理合并、Worker 归档与精确资源回收。无须展开历史任务会话或 archive。
 

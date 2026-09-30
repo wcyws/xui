@@ -56,7 +56,7 @@ PM 已核只读 checkout `/work/xui/reference_projects/Xray-core` 为上述固�
 
 ## 通信与交付
 
-Worker route 是本 task；唯一启动 `docs/README.md` → 完整 `USER_REQUIREMENTS`/`DELIVERY` → 本文件及其点名的现行合同。必须核 assigned cwd、干净 detached HEAD/STATUS blob、capi 自有 HOME/CODEX_HOME/auth、原生独立 thread 与非空 turn、`gpt-6-sol/high`、danger-full-access/never和列表可见，再通过 `/work/xui/tools/role-mailbox/role-mailbox` 首报 status。本人消息箱标识 `WORKER-PM08-1524`，直接上级 `PM08-1524`，唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`；发送/回执、文档版本同步、delivered 与归档只按 `docs/core/CODEX_ROLE_WORKFLOW.md` 对应章节，Git 生命周期按 `docs/core/GITHUB.md`。无必要历史对象。
+Worker route 是本 task；唯一启动 `docs/README.md` → 完整 `USER_REQUIREMENTS`/`DELIVERY` → 本文件及其点名的现行合同。必须核 assigned cwd、干净 detached HEAD/STATUS blob、capi 自有 HOME/CODEX_HOME/auth、原生独立 thread 与非空 turn、[DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never和列表可见，再通过 `/work/xui/tools/role-mailbox/role-mailbox` 首报 status。本人消息箱标识 `WORKER-PM08-1524`，直接上级 `PM08-1524`，唯一库 `/work/xui/.local/role-mailbox/state.sqlite3`；发送/回执、文档版本同步、delivered 与归档只按 `docs/core/CODEX_ROLE_WORKFLOW.md` 对应章节，Git 生命周期按 `docs/core/GITHUB.md`。无必要历史对象。
 
 Worker 只在 detached 树提交上述产品路径和本 task 的证据，向 PM delivered 报 commit、实际路径、真实命令/结果、Reference 与剩余边界；PM 在唯一 PR fixed head 独立验收后合并。不要自行合并/关闭 Issue/归档 PM，也不启动父任务。
 

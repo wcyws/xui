@@ -67,7 +67,7 @@ PM 已核下列本地 checkout HEAD 并实读源码；Worker 实施前定向复�
 
 ## 正式 Worker 通信与回执
 
-Worker 标识 `WORKER-PM10-1520`、直接上级 `PM10-1520`，唯一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。从 assigned cwd 按 `docs/README.md` 唯一链→本 task 作为 Worker route；Role 规则只认 `docs/core/DELIVERY.md`，通信、文档新版本回执、最终交付和归档按 `docs/core/CODEX_ROLE_WORKFLOW.md` 对应章节及 `docs/core/GITHUB.md`。首次核原生 thread/非空 turn、`gpt-6-sol/high`、danger-full-access/never、capi 自有 HOME/CODEX_HOME/auth、detached cwd/冻结 HEAD、独立列表可见并 `report --kind status`。不读/管理/等待 Zcode，不展开历史对象。PM 仅从 Worker 摘要、回执、最终包管理；必要异常才原线程定向读最新项。
+Worker 标识 `WORKER-PM10-1520`、直接上级 `PM10-1520`，唯一入口 `/work/xui/tools/role-mailbox/role-mailbox`、唯一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。从 assigned cwd 按 `docs/README.md` 唯一链→本 task 作为 Worker route；Role 规则只认 `docs/core/DELIVERY.md`，通信、文档新版本回执、最终交付和归档按 `docs/core/CODEX_ROLE_WORKFLOW.md` 对应章节及 `docs/core/GITHUB.md`。首次核原生 thread/非空 turn、[DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、danger-full-access/never、capi 自有 HOME/CODEX_HOME/auth、detached cwd/冻结 HEAD、独立列表可见并 `report --kind status`。不读/管理/等待 Zcode，不展开历史对象。PM 仅从 Worker 摘要、回执、最终包管理；必要异常才原线程定向读最新项。
 
 ## Worker 启动与实施证据
 

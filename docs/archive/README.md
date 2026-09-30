@@ -81,7 +81,7 @@
 
 - [2026-09-24 独立会话与工作树工作方式替换](2026-09-24_USER_ROLE_WORKFLOW.md)：创建与两轮回执实测、用户采用裁决、文档同步范围；仅在追溯本次机制与替换边界时读取。
 
-- [2026-09-24 正式接管与Role模型规则统一](2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)
+- Role模型调整原文：[2026-09-30 模型矩阵与启动引用修改](https://github.com/wcyws/xui/issues/1699)、[2026-09-24 正式接管与Role模型规则统一](2026-09-24_USER_ROLE_MODELS_TAKEOVER.md)。当前矩阵见 [DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)。
 
 - [2026-09-21 入账仓库交付后自动接续](2026-09-21_USER_LEDGER_CONTINUATION.md)
 

@@ -4,7 +4,7 @@
 
 - Function Issue [#1439](https://github.com/wcyws/xui/issues/1439)，PM09 tracking [#805](https://github.com/wcyws/xui/issues/805)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。直接上级 PM09-1439 / thread 01a0d2f2-1fe7-73e1-9114-447cb01dcfbe；其上级 SUPERVISOR。唯一产品分支 codex/pm09-c22-f02-ssh-snapshot-1439。源基线 f749884b；本任务已集成的启动文档 main 0a7c20ae，STATUS blob ff8f31c9。Worker 使用 PM 分配的项目 .worktrees detached 工作树，从本冻结提交开始，不另建分支或 PR。
 - 这是 C22-F02 的单节点 SSH snapshot→成功 traffic 入账子片，不计完整 C22-F02 的 3 点。冻结依据是 #1439 完整 issue body、[PRODUCT](../../../core/PRODUCT.md) 的中心保存/单配置、两层流量、清零、readiness、Agent 配置，以及 [ARCHITECTURE](../../../core/ARCHITECTURE.md) 的依赖方向/状态 owner；直接函数合同见 catalog C22-F02/F03/F04、C05-F04、C23-F11。
-- 唯一启动入口为 docs/README.md → USER_REQUIREMENTS → DELIVERY → Worker 本 task。Role/模型/权限以 DELIVERY 为准，正式 Worker 为独立持久会话 gpt-6-sol/high、danger-full-access/never，使用 capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex。本人消息箱标识 WORKER-PM09-1439，直接上级 PM09-1439，统一入口 /work/xui/tools/role-mailbox/role-mailbox，共享数据库 /work/xui/.local/role-mailbox/state.sqlite3；登记/通信/回执/交付按 CODEX_ROLE_WORKFLOW 对应章节。首次核实际 cwd、detached HEAD、非空 turn、配置/权限和列表后报 status。
+- 唯一启动入口为 docs/README.md → USER_REQUIREMENTS → DELIVERY → Worker 本 task。Role/模型/effort/权限以 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期) 为准，正式 Worker 为独立持久会话、danger-full-access/never，使用 capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex。本人消息箱标识 WORKER-PM09-1439，直接上级 PM09-1439，统一入口 /work/xui/tools/role-mailbox/role-mailbox，共享数据库 /work/xui/.local/role-mailbox/state.sqlite3；登记/通信/回执/交付按 CODEX_ROLE_WORKFLOW 对应章节。首次核实际 cwd、detached HEAD、非空 turn、配置/权限和列表后报 status。
 
 ## 输入、输出与调用
 

@@ -109,7 +109,7 @@ PM 实读 `/work/xui/reference_projects/Xray-core` pinned commit
 唯一正式 Worker 标识为 `WORKER-PM10-1564`，由 PM 从本冻结提交分配独立的
 `/work/xui/.worktrees/pm10-n06-f08-worker-1564` detached 工作树；若 native
 worktree 能力不可用，只使用该精确 fallback 路径，不另造 PM 树。Worker 使用
-现有 capi App Server、`gpt-6-sol/high`、`danger-full-access/never`，首次核对
+现有 capi App Server、[DELIVERY 指定的 Worker 模型与 effort](../../../core/DELIVERY.md#role-模型与-session-生命周期)、`danger-full-access/never`，首次核对
 真实 thread、非空 turn、配置、cwd、HEAD、自有环境和列表可见性后报告 status。
 
 Worker 只可新增/修改以下产品文件，并在本任务文件的实施段补充真实证据：
