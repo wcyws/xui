@@ -30,7 +30,7 @@ PM08-1716 thread `01a0f24f-bd47-7762-8009-9e3ad5ae2f0b` / 首 turn `01a0f24f-be1
 
 ## 冻结与实现
 
-PM 自主冻结 `318205ae338df5e85622abb4f644f6c795b58fbe` 的[单阶段任务](../pm/PM08/workers/n08-f06-apply-config-stage-1716.md)，唯一产品草稿 [#1719](https://github.com/wcyws/xui/pull/1719)。Supervisor 全文实读提交版冻结合同及 PM 本片 README 变化，结合现有 EffectiveInstall/MatchedInstall/FailureOutcome 链核范围。
+PM 自主冻结 `318205ae338df5e85622abb4f644f6c795b58fbe` 的[单阶段任务](https://github.com/wcyws/xui/blob/318205ae338df5e85622abb4f644f6c795b58fbe/docs/pm/PM08/workers/n08-f06-apply-config-stage-1716.md)，唯一产品草稿 [#1719](https://github.com/wcyws/xui/pull/1719)。Supervisor 全文实读提交版冻结合同及 PM 本片 README 变化，结合现有 EffectiveInstall/MatchedInstall/FailureOutcome 链核范围。
 
 本片在同次候选检查通过后追加一个 apply-config：Matched.FailurePhase=install 为 failed，Error 取原 application 分支（现有 Join 第一项）；其他同次安装无错为 succeeded，后续 F05/policy/source/record/恢复错不反写。Detail 只原 revision_id/config_replaced，实际正 RebuiltStatus.PID 才带 rebuilt_pid，快照不单独证明 Start 无错或仍在运行。未检查/拒绝不生成此阶段；原 check-config、一次执行、Outcome/error/全部 cause、metadata/整体状态和失败恢复保持。不是完整逐阶段 wire/实际 consumer 或 Agent/IPC。
 
