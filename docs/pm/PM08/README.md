@@ -85,7 +85,7 @@
 
 - 运行配置状态、Core process wrapper和基础应用状态可以在 PM01 的 Node core 完成后开始。
 - PM08 是共享 Bundle contract 的评审方和消费者；在 N08 Bundle Apply 开始前评审 PM07 提供的最小 contract，但不在自己的路径复制或另建 Bundle 类型。
-- PM07 Bundle v2 与 N08-F02 直接迁移已由 PR #1172 交付，不再等待最小 Bundle contract。N08-F06 已复用 N07-F04 有效安装并接通同次 F05/策略/来源/成功运行记录的内部链；#1679 接通内部失败恢复选择，#1686 接通真实恢复后的失败单例，#1693 接通恢复错误后零 MainPID 的即时不可用观察，#1706 接通直接 Go caller 的公共汇总与原 Outcome/error。完整 Apply 的运行身份判定、其他失败分支/记录、逐阶段公开结果、生产 Agent/IPC 和周期调用仍后继；叶子完成不表示编排完成。
+- PM07 Bundle v2 与 N08-F02 直接迁移已由 PR #1172 交付，不再等待最小 Bundle contract。N08-F06 已复用 N07-F04 有效安装并接通同次 F05/策略/来源/成功运行记录的内部链；#1679 接通内部失败恢复选择，#1686 接通真实恢复后的失败单例，#1693 接通恢复错误后零 MainPID 的即时不可用观察，#1706 接通直接 Go caller 的公共汇总与原 Outcome/error，#1711 公开同次真实 check-config 阶段。完整 Apply 的运行身份判定、其他失败分支/记录、其余必要阶段及实际 consumer、生产 Agent/IPC 和周期调用仍后继；叶子完成不表示编排完成。
 
 ## Reference 提示
 
@@ -110,6 +110,7 @@
 ## 当前领域合同
 
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
+- [#1711 已固定验收](workers/n08-f06-check-stage-1711.md)：保持 ApplyMatchedBundle 签名与一次执行，在共享 Apply.Stages 中仅公开同次真实 check-config。Check.RevisionID 空即未调用 checker，Stages=nil；实际进程未启动/非零退出为 failed，Error取原 typed TestConfigError.Error；Started 且 exit0 才 succeeded，后续错误不改写检查事实。Detail仅原样 revision_id / started，Started 时才有真实 exit_code。原 Outcome/error/Join、当前策略计数、旧 confirmed 恢复选源与 Previous 连续独占窗口保持。其他必要阶段及实际 consumer、完整 Agent/IPC与其他失败链由后继 PM08 继续。
 - [#1706 已固定验收](workers/n08-f06-apply-result-1706.md)：新增 deploy 薄服务 `ApplyMatchedBundle(ctx, MatchedBundleFailureOutcomeInput) (MatchedBundleApplyResult, error)`，一次实际执行既有 FailureOutcome，向直接 Go caller 同时返回现有 `bundle.ApplyResult` 汇总、原 Outcome 和原 error。仅无错为 succeeded；所有失败沿真实 RuntimeState/运行 ID，unknown/unavailable 不用持久旧行猜填。公共 Stages 不造全阶段状态，真实阶段/部分事实由 Outcome 与 cause 保留；无额外写入、观察或恢复。unknown/unavailable 单例覆盖会清空恢复选源 running ID，本片保持旧确认行与原始源。完整逐阶段 wire/ApplyBundle/Agent/IPC及其他必要失败记录仍后继。
 - [#1701 检查拒绝后的真实 unchanged](workers/n08-f06-confirmed-unchanged-1701.md) 已在固定头 `d64512ea` [独立验收](https://github.com/wcyws/xui/pull/1704#issuecomment-5910096106)：现有 `MatchedBundleFailureOutcomeInput` 新增可选 `Previous *MatchedBundleRunningRecordResult`，仅接此前真实成功链的原样结果；caller 从该成功动作到本次检查拒绝持续持同一独占应用窗口、无其他 Core/config mutation。只有实际候选非零退出、成功 record/manifest/Install/F05 与当前 running/Node/Core/API配对，并由 production N04-F10 核同 PID:starttime boot，才给 `unchanged`/旧 ID并一次保存本次 requested 的 `unchanged/failed`。缺证或 boot变化仍 unknown；Get/boot读取错保 `unchanged-observe` 与原拒绝两 cause，写错保已观察 unchanged/旧 ID但指针nil及 `unchanged-record` 两 cause。有效文件、当前完整策略、准确计数/累计/raw、旧源和F05报告保持，原恢复/不可用观察代码保持。外层 Apply/Agent/IPC caller和其他失败分支仍后继。
 - [#1693 真实服务不可用观察](workers/n08-f06-unavailable-observation-1693.md) 已在固定产品头 `bd0cf341` [独立验收](https://github.com/wcyws/xui/pull/1698#issuecomment-5883204857)：现有 N08-F06 内部失败入口只在一次真实恢复返回错误后读固定 `xray.service` N04-F05 状态；零 MainPID 返回即时 `unavailable`/空运行 ID，正 PID 或读取错误保 `unknown`，读取错将 `phase=observe` cause 与原应用、恢复两 cause 一同返回。旧行/源/PID 不证明旧 revision 仍运行；不写 N08-F07 不可用失败单例，保留恢复选源所需旧确认行。完整 Apply/Agent、其他运行身份与失败分支仍后继。
@@ -136,6 +137,22 @@
 
 ## 当前状态
 
+### 固定验收 #1711：公开同次真实候选检查阶段
+
+正式 `PM08-1711` 直属 SUPERVISOR，[#1711](https://github.com/wcyws/xui/issues/1711) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一 [PR #1714](https://github.com/wcyws/xui/pull/1714)、分支 `codex/pm08-n08-f06-consumer-1711`。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` 启动 `98efeadd`，clean、未复用其他 native 树；PM thread `01a0f22e-d93a-7fe3-b04c-e0585b289fd9` / turn `01a0f22e-da19-72c3-8a51-c97036217ce1`，App Server/turn_context 双核 `gpt-6.1-sol/max`、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config.toml/auth.json 及 sudo root。提示串 `/home/capi/.codex/config/auth` 实际不存在，保持真实 `/home/capi/.codex` 环境和 provider/daemon。
+
+唯一链、当前 PRODUCT/ARCHITECTURE、完整 N08-F06/F07及直接 provider、共享 StageResult、真实 caller 与 Reference 已实读；仅测试 caller、Stages=nil 是真实缺口。自主冻结 `7fd1d8abaf45eed73915a4b2a76025de45445086` 的[最薄合同](workers/n08-f06-check-stage-1711.md)为现有入口的 check-config 阶段，不叠 wrapper、不改 provider 或共享 owner。由 PM 独占启动/联系/指导/返修/固定验收/合并/归档，Supervisor只高层核已提交成果。必要证明复用现有生产 revision/Bundle/Node DB/官方 Xray harness，不重做旧矩阵。
+
+唯一正式 `WORKER-PM08-1711` 已由 PM 从上述冻结提交分配 clean detached `/work/xui/.worktrees/pm08-n08-f06-check-stage-worker-1711` 并非空 create。thread `01a0f237-26c5-7ae1-8c82-f8b3a3193e07` / 首 turn `01a0f237-27de-7d53-8823-cb94c48da58a`，App Server/turn_context 双核 `gpt-6.1-sol/high`、danger-full-access/never，rollout存在、实际 cwd/HEAD 与跨 provider 独立列表可见。首次完整合同/Reference实读回报已核。Worker最终 commit `a3335af6dc2bfab54f1e3469ff2be3bd567682a1` 原样集成为 PM固定 commit **`b99f81be787bfd36d8580f06a5024f38daab1321`**，各自 tree 均 **`763dda857ac3fc498c1d834bfdc019d88d4984d2`**，生产/test/任务 blob `e58daad9` / `c22e8ef6` / `a4b5d86c`逐项相同。delivery416已 PM独立验收 accepted；原首turn自然 completed/error=null/最后 final_answer 已精确核。合并、精确归档与干净树终态见 tracking #41。
+
+PM [固定独立验收](https://github.com/wcyws/xui/pull/1714#issuecomment-5911074132)：实读入口、直接验证与真实provider链；在原PM树固定 b99f81be，用持久 Controller revision/BuildMatchedPolicyBundle→迁移NodeDB/完整七字段策略/准确CycleUsage8/F01/官方Xray26.7.28/F05 经现有入口定向 **1 PASS、0 FAIL、0 SKIP**（2.70s/package2.707s）。核心断言包括成功检查、官方exit23拒绝及unchanged writer Join两cause、缺binary时实际checker未启动且没有exit_code/零Stop、缺文件前错Stages=nil、候选检查成功后两次真实Start失败且只恢复一次，检查阶段仍succeeded而整体failed/unavailable。原重开confirmed行/完整原wire认证来源/current policy/周期累计raw/7条F05及命令/写数保持，gofmt/diff-check通过。所有旧FailureOutcome/运行记录/恢复/来源和provider逐字节保持，没有新增执行、状态或共享owner，不重跑旧矩阵。
+
+下游读 `result.Apply.Stages` 时，只把这一项解释为本次候选检查；阶段成功不等于整个Apply成功，仍消费原整体Status、Outcome和error。恢复检查不混入本次阶段，stdout/stderr与全部Join cause仍由原TestResult/error取得。Previous连续同一独占窗口/无mutation/同boot保持；unknown/unavailable不补旧行或覆写旧confirmed恢复选源。后继PM08继续其余必要阶段及N02-F09真实consumer/完整Apply-Agent-IPC/其他失败身份记录，周期F12仍相应owner。受控Start隔离宿主，不证明生产systemd/Agent，无业务删除/新债/扩路。catalog精确建议交Supervisor：N08-F06 output/responsibility/state_contract/debug_event/test及对应FUNCTION_CONTRACTS更新此真实阶段边界；input/ID/owner/points/调用边、N08-F07 writer和所有provider不变，API_COMMANDS不报deploy.apply就绪。
+
+启动四 global 指定范围实读与 blob 核验分别完成：STATUS `3ac431b2`、接续 `f95269f3`、本轮原文 `30b17e1d`、archive新索引 `918aa652`；Supervisor 纯 global 源 `da962381` 已实读原样集成 `43bdbf39`，STATUS `38717a4f` / 接续 `0868ba67` 同源，回执411。后续源 `8834b4d0`→PM `53fbc250`→当时未完成Worker `075a4793`，两blob `849b0a11` / `cd77279f`现场同源，handled415已PM核；README-only源 `7ac3a5e5`→Worker `db5fd449` / blob `a142796e`已核，首回执误写同SHA由Worker status/任务证据及PM现场纠正，实际取得blob保持。global/catalog仍由Supervisor独占；已交付且自然结束Worker不为最终README再唤醒。本页及本片任务互链，既有接口/证据保持。
+
+Zcode: none（未触发且不可投）：四公开 label 与 Reserve287/288/289/292 已 fresh 核，本片无新 manifest ID/适用UI DTO/PM16 brief/PM15 formatter，Apply/恢复禁投。
+
 ### 固定验收 #1706：外层汇总结果直接消费
 
 新正式 `PM08-1706` 直属 SUPERVISOR，[#1706](https://github.com/wcyws/xui/issues/1706) / [tracking #41](https://github.com/wcyws/xui/issues/41)，唯一 [PR #1709](https://github.com/wcyws/xui/pull/1709)、分支 `codex/pm08-n08-f06-next-result-1706`。assigned 原 node-traffic native 树明确保留复用，启动 `1ca9957e` / main `a0eab016`，fresh clean、实际 PM `gpt-6.1-sol/max`、danger-full-access/never、capi 自有环境与 sudo root；thread `01a0f217-b826-75c1-849e-c41d0ae78900` / turn `01a0f217-b8e2-7741-bcb7-caf3f2deecb0` App Server/turn_context 双核。
@@ -146,7 +163,7 @@
 
 PM [固定独立验收](https://github.com/wcyws/xui/pull/1709#issuecomment-5910534695)：实际读34行新服务/323行验证与真实 producer/provider链，生产 Controller CreateRevision/BuildMatchedPolicyBundle不同持久revision/JSON/wire→迁移NodeDB/完整七字段policy/准确CycleUsage8/F01/官方Xray26.7.28/F05经新入口定向 **1 PASS、0 FAIL、0 SKIP**（2.63s）；gofmt/diff-check通过。官方exit23拒绝缺收据unknown、同成功收据/连续窗口/同boot unchanged/failed；真实SQLite writer错仍保observed旧ID、nil FailureRecorded与原两cause；早期文件错元数据空；两次实际Start失败仅恢复一次后零PID unavailable/空ID/failed，旧持久行不被当成正在运行。命令/写次数无额外动作，重开旧完整源/wire、当前policy、cycle/累计/raw和七条F05保持。旧FailureOutcome/RunningRecord/Restore/ReadCurrentBundle与基线逐字节相同，不重跑旧矩阵。
 
-下游直接消费：`result, err := deploy.ApplyMatchedBundle(ctx, input)`；读取 `result.Apply` 的同次汇总时同时保留 `result.Outcome` 和 `err`。unchanged/restored/FailureRecorded非nil仍为失败，记录写错的nil指针不抹掉已观察运行ID；unknown/unavailable空ID不可用旧行猜填。`Previous`只沿#1701原成功收据/连续独占窗口无mutation合同；本入口不缓存或生成它。前链尚无manifest的请求字段空、Stages=nil，具体阶段/部分事实在Outcome/cause；完整逐阶段wire/ApplyBundle/Agent/IPC/其他必要失败身份记录和周期F12仍后继。受控Start只隔离宿主，不证明生产systemd/Agent，无新扩路/业务删除/债。catalog N08-F06字段及N08-F07交叉说明建议见#1706终包，由Supervisor owner处理；同Function内部消费不增调用边/Function/points。
+下游直接消费：`result, err := deploy.ApplyMatchedBundle(ctx, input)`；读取 `result.Apply` 的同次汇总时同时保留 `result.Outcome` 和 `err`。unchanged/restored/FailureRecorded非nil仍为失败，记录写错的nil指针不抹掉已观察运行ID；unknown/unavailable空ID不可用旧行猜填。`Previous`只沿#1701原成功收据/连续独占窗口无mutation合同；本入口不缓存或生成它。前链尚无manifest的请求字段空；#1706当时Stages=nil，现#1711仅公开真实候选check-config，其他具体阶段/部分事实仍在Outcome/cause。完整逐阶段wire/ApplyBundle/Agent/IPC/其他必要失败身份记录和周期F12仍后继。受控Start只隔离宿主，不证明生产systemd/Agent，无新扩路/业务删除/债。catalog N08-F06字段及N08-F07交叉说明建议见#1706终包，由Supervisor owner处理；同Function内部消费不增调用边/Function/points。
 
 global [#1708](https://github.com/wcyws/xui/pull/1708) 四文件在启动 `1ca9957e`：STATUS 当前顶部、接续/本轮原文完整与新 archive 索引项已实际读；四 blob `31ab1477/12651b97/e9632eec/604d87db` 与源相同，全文读取和 blob 核验分别记录。后续纯global源 `6bbc2319` 原样集成 PM `69358664` / 未完成Worker `76807e82`，两blob `5563da58/494091a8`现场同源；README-only `751525ec`→Worker `4298e435` / blob `e9e31cae`实际同版，handled403/406已PM核。四global仍Supervisor独占，最终文档不唤醒已交Worker。Zcode: none（Reserve287/288/289/292 无本片新 manifest ID/适用UI DTO/PM16 brief/PM15 formatter 触发，Apply/恢复禁投）。
 
@@ -297,6 +314,8 @@ PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814)
 #1672 已交 N07-F04 旧源恢复与当前限制；#1679 已在 N08-F06 内部入口消费同次成功记录链与该恢复，并在真实恢复后返回旧 ID/restored、保原应用错误。#1686 已由同一入口在确认恢复后保存 requested=本次/running=旧 ID 的 restored/failed 单例，成功才返回 FailureRecorded，写错仍保恢复事实和两 cause。#1693 又在恢复错误后读取真实受管服务状态，零 MainPID 即时报 unavailable/空运行 ID，正 PID 或观察错仍 unknown，不覆盖旧确认行；完整 unchanged 身份、其他失败分支/记录、公开 Apply 结果及生产 Agent/IPC、周期/F12 仍后继。#1182 单状态存取与两条直接读链保留；旧行与 PID 不自证当前运行。
 
 ## 接口与任务证据
+
+- [N08-F06 同次真实 check-config 阶段 #1711](workers/n08-f06-check-stage-1711.md)
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM08/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
