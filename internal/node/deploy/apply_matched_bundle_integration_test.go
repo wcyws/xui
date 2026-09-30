@@ -133,12 +133,26 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if request != "" {
 			want.NodeID, want.CoreType = nodeID, "xray"
 		}
-		if !reflect.DeepEqual(got.Apply, want) || got.Outcome.RuntimeState != state || got.Outcome.RunningRevisionID != runningID {
+		header := got.Apply
+		header.Stages = nil
+		if !reflect.DeepEqual(header, want) || got.Outcome.RuntimeState != state || got.Outcome.RunningRevisionID != runningID {
 			t.Fatalf("summary=%+v outcome state=%s id=%s", got.Apply, got.Outcome.RuntimeState, got.Outcome.RunningRevisionID)
+		}
+	}
+	assertCheckStage := func(got MatchedBundleApplyResult, revision string, status bundle.Status, started bool, exitCode int, message string) {
+		t.Helper()
+		detail := map[string]string{"revision_id": revision, "started": strconv.FormatBool(started)}
+		if started {
+			detail["exit_code"] = strconv.Itoa(exitCode)
+		}
+		want := []bundle.StageResult{{Name: bundle.StageCheckConfig, Status: status, Error: message, Detail: detail}}
+		if !reflect.DeepEqual(got.Apply.Stages, want) {
+			t.Fatalf("check stages=%+v want=%+v", got.Apply.Stages, want)
 		}
 	}
 	old, err := ApplyMatchedBundle(ctx, input)
 	assertSummary(old, err, oldID, oldID, bundle.RuntimeStateApplied)
+	assertCheckStage(old, oldID, bundle.StatusSucceeded, true, 0, "")
 	if err != nil || old.Outcome.RunningRecord.Recorded == nil || old.Outcome.Recovery != nil ||
 		old.Outcome.FailureRecorded != nil || !old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
 		runtime.stops != 1 || runtime.starts != 1 {
@@ -181,13 +195,36 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 		check := got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check
 		if !errors.Is(err, xray.ErrConfigInvalid) || !errors.As(err, &exit) || exit.ExitCode() != 23 ||
 			!errors.As(err, &checkErr) || checkErr.Result != check.TestResult || !check.TestResult.Started ||
-			check.TestResult.ExitCode != 23 || got.Outcome.RunningRecord.FailurePhase != "install" ||
+			check.RevisionID != rejectedID || check.TestResult.ExitCode != 23 || check.TestResult.Stdout+check.TestResult.Stderr == "" ||
+			got.Outcome.RunningRecord.FailurePhase != "install" ||
 			got.Outcome.Recovery != nil || got.Outcome.RunningRecord.Recorded != nil ||
 			got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.ConfigReplaced ||
 			runtime.stops != 1 || runtime.starts != 1 {
 			t.Fatal("original rejection cause or stage facts lost")
 		}
+		assertCheckStage(got, rejectedID, bundle.StatusFailed, true, 23, checkErr.Error())
 	}
+	// An actual checker invocation that cannot start has no process exit code.
+	noStartInput := input
+	noStartInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	noStartInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.Core.Binary = filepath.Join(root, "missing-xray")
+	clearCommands()
+	noStart, noStartErr := ApplyMatchedBundle(ctx, noStartInput)
+	assertSummary(noStart, noStartErr, nextID, "", bundle.RuntimeStateUnknown)
+	var noStartCheckErr *xray.TestConfigError
+	noStartCheck := noStart.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check
+	if !errors.Is(noStartErr, xray.ErrBinaryNotFound) || !errors.Is(noStartErr, os.ErrNotExist) ||
+		!errors.As(noStartErr, &noStartCheckErr) || noStartCheckErr.Result != noStartCheck.TestResult ||
+		noStartCheck.RevisionID != nextID || noStartCheck.TestResult.Started || noStartCheck.TestResult.ExitCode != 0 ||
+		noStart.Outcome.Recovery != nil || noStart.Outcome.FailureRecorded != nil ||
+		noStart.Outcome.RunningRecord.Recorded != nil || noStart.Outcome.RunningRecord.FailurePhase != "install" ||
+		noStart.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.ConfigReplaced ||
+		runtime.stops != 1 || runtime.starts != 1 {
+		t.Fatal("checker start failure lost original cause or changed config/runtime")
+	}
+	assertCheckStage(noStart, nextID, bundle.StatusFailed, false, 0, noStartCheckErr.Error())
+	assertCommands("")
+
 	input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = rejectedReceived
 	clearCommands()
 	missing, missingErr := ApplyMatchedBundle(ctx, input)
@@ -237,7 +274,8 @@ BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
 	clearCommands()
 	early, earlyErr := ApplyMatchedBundle(ctx, earlyInput)
 	assertSummary(early, earlyErr, "", "", bundle.RuntimeStateUnknown)
-	if !errors.Is(earlyErr, os.ErrNotExist) || early.Outcome.RunningRecord.FailurePhase != "install" || early.Outcome.FailureRecorded != nil {
+	if !errors.Is(earlyErr, os.ErrNotExist) || early.Outcome.RunningRecord.FailurePhase != "install" || early.Outcome.FailureRecorded != nil ||
+		early.Apply.Stages != nil || early.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check.RevisionID != "" {
 		t.Fatal("early request failure lost original cause or facts")
 	}
 	assertCommands("")
@@ -266,6 +304,7 @@ BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
 	clearCommands()
 	unavailable, unavailableErr := ApplyMatchedBundle(ctx, input)
 	assertSummary(unavailable, unavailableErr, nextID, "", bundle.RuntimeStateUnavailable)
+	assertCheckStage(unavailable, nextID, bundle.StatusSucceeded, true, 0, "")
 	joined, ok = unavailableErr.(interface{ Unwrap() []error })
 	recovery := unavailable.Outcome.Recovery
 	install := unavailable.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install

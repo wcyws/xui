@@ -116,4 +116,55 @@ Worker 提交实际代码及本文件证据，报 delivered/最后 final；PM �
 
 ## 实施与证据
 
-待 Worker 实际完成后填写；尚未创建 Worker，不声明任何实现或验收结果。
+Worker 已完成本片实现与最小验证，待 PM 固定提交独立验收；不把 Worker delivery 当 accepted。
+
+- 实际树为 assigned clean detached `7fd1d8abaf45eed73915a4b2a76025de45445086`；thread
+  `01a0f237-26c5-7ae1-8c82-f8b3a3193e07` / 首 turn `01a0f237-27de-7d53-8823-cb94c48da58a`。
+  现存 App Server `0.159.2` 与实际 rollout `turn_context` 双核 `gpt-6.1-sol/high`、danger-full-access/never、
+  assigned cwd；capi 自有 HOME/CODEX_HOME/config.toml/auth.json 和 sudo root 已核，未更换 provider/daemon。
+  首次 fresh 状态已经统一工具回报 PM，未启动父 turn。
+- 已完整实读入口、USER_REQUIREMENTS、DELIVERY、本任务、PM08 当前合同/本片状态、指定 PRODUCT / ARCHITECTURE
+  章节、正常 CSV 及完整 N08-F06/F07、N07-F04/F03、N04-F01 合同；实际共享 Bundle/StageResult、
+  FailureOutcome→RunningRecord→SourceRetention→PolicyCommit→Enforcement→MatchedInstall→InstallEffectiveConfig→
+  CheckCandidateConfig→TestConfig、原恢复/来源选择、真实 Controller revision/Bundle producer 与现有 harness 均实读。
+  上述三个 Reference 指定源码范围已精读并核 pinned HEAD；1Panel 两文件与 `e7ef3574` 原 blob 逐字节一致。
+  采用/不采用原因沿本文件 Reference 节，不复制外部实现。
+- 取得冻结任务 blob `c7c2e0f93f0dd33d11a93617c12b5d2701fb2d50`、入口 blob
+  `350d91ba8e3d4c108826388f0fb70cff46fe9ff4`、初始 PM08 README blob
+  `6dfbfccd16c7f2d05755d3428438b33e939d0bd5`。指定 global STATUS `38717a4f`、接续 `0868ba67`、
+  原文 `30b17e1d`、archive `918aa652` 已取得，按当前协调/本片及原文定位范围读取；纯 global
+  `da962381→43bdbf39` 在冻结祖先。PM README-only 源 `7ac3a5e5333156d7ff40f65c119807d73e3b195f`
+  已 fetch/read 并原样 cherry-pick 为 **`db5fd44944a3c2d71fa0e7410492f84356388293`**，实际 blob
+  `a142796e9a014085dc8142861ea4022e0e1fc576`；ack 412 后 status 明确纠正首回执误填的集成 SHA。
+  后续 Supervisor 纯 global 源 `8834b4d013bf23876af618054a3f77acd4e2742a` 经 PM
+  `53fbc250b5790b4675b5d25c455c28ab693e5eb5` 已 fetch/read，保持本片 WIP 原样集成为
+  `075a47931833a2ec154c63299b7c17064219790a`；STATUS blob
+  `849b0a118f48a87d91e87f73bb53256b1812fe03` / 接续
+  `cd77279f4d48c424f7c0f23670020b55041d8f29` 同源且已回执，冻结合同及最小证明不变。
+- `apply_matched_bundle.go` 仅在原一次 FailureOutcome 返回后读取本次 `Matched.Install.Check`。
+  RevisionID 空保持 nil；非空生成恰一个 check-config，Started/exit0 为 succeeded，其余 failed 从原 error 链
+  取 typed TestConfigError 的原 Error。Detail 仅 revision_id/started 与实际 Started 时的十进制 exit_code。
+  原签名、metadata、Outcome/error、整体状态及所有 provider 保持；恢复检查不进入候选公共阶段。
+- 原 `TestApplyMatchedBundleProductionSummary` 增加独立阶段断言及真实不存在 binary 调用，复用持久旧/拒绝/新
+  revision 与 Bundle、迁移 NodeDB、完整七字段策略、准确 CycleUsage=8/F01、官方 Core/F05。
+  成功恰一个 succeeded；官方 exit23 恰一个 failed，Error 等于原 typed 错误，stdout/stderr/exit/cause 保留；
+  unchanged writer 的两 Join causes 与观察身份保持，阶段不取 writer 错。checker 未启动时 failed/started=false
+  且无 exit_code、零 Stop/配置改变；真实缺文件前错 Stages=nil。候选检查通过而 Start/一次恢复都失败时，
+  仍只公开本次 succeeded 检查，整体 failed/unavailable/空运行 ID，原两 cause、部分安装及动作次数保持。
+  重开旧 confirmed 行、完整原始 wire/认证来源、当前 policy、周期/累计/raw、七条已提交 F05 报告断言通过。
+
+2026-09-30 在上述实际 Worker 树执行：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+```
+
+结果 **1 PASS、0 FAIL、0 SKIP**，test `2.64s` / package `2.646s`；官方 binary `26.7.28/5ca6f4b`，
+Go `1.27.1`。两允许 Go 文件 gofmt 与 `git diff --check` 通过。未重跑旧矩阵；受控 Start 仍不是生产
+systemd/Agent。没有业务删除、新债、额外 wrapper 或扩路。
+
+PM 后继接手其他必要阶段及 N02-F09 consumer、完整 Apply/Agent/IPC 和其他失败身份/记录；周期 F12 保持原 owner。
+供 PM 转交 catalog owner 的精确建议：N08-F06 output/debug_event 及 FUNCTION_CONTRACTS 同段将旧
+“Stages=nil”边界更新为本片三种真实检查事实和 Detail/Error 合同，test 字段记本次最小证明；
+早期 metadata 空、其他阶段和现有调用边/owner 不变。Worker 仅交提交及本文件证据，不改 README/catalog、
+不另建分支/PR、不合并或登记自身 accepted；指定保全资源保持。
