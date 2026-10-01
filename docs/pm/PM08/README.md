@@ -109,7 +109,7 @@
 
 ## 当前领域合同
 
-- [#1726 当前冻结](workers/n08-f06-apply-policy-stage-1726.md)：ApplyMatchedBundle 原一次 FailureOutcome 和三个公共阶段保持，仅在候选同次 PolicyCommit.Policy.Applied 为真或该层 FailurePhase=policy 时追加 apply-policy。Applied 才 succeeded，真实提交失败为 failed/原 application 分支；Detail 只含原 manifest revision_id/applied。前段失败不造提交阶段，后续 source/record/恢复错不反写，恢复不混候选；原 Outcome/error/全部 causes、metadata/整体状态和持久语义保持。策略保存不表示整体成功或候选最终仍运行；其余阶段/真实 consumer/Agent/IPC 仍后继。
+- [#1726 已固定验收](workers/n08-f06-apply-policy-stage-1726.md)：ApplyMatchedBundle 原一次 FailureOutcome 和三个公共阶段保持，仅在候选同次 PolicyCommit.Policy.Applied 为真或该层 FailurePhase=policy 时追加 apply-policy。Applied 才 succeeded，真实提交失败为 failed/原 application 分支；Detail 只含原 manifest revision_id/applied。前段失败不造提交阶段，后续 source/record/恢复错不反写，恢复不混候选；原 Outcome/error/全部 causes、metadata/整体状态和持久语义保持。策略保存不表示整体成功或候选最终仍运行；其余阶段/真实 consumer/Agent/IPC 仍后继。
 - [#1721 已固定验收](workers/n08-f06-reconcile-limits-stage-1721.md)：ApplyMatchedBundle 仅追加同次候选 F05 的 reconcile-limits；原 Report.RevisionID 非空才公开，Complete 才 succeeded，失败 Error 只取原 application 分支/顶层 Join 第一项。Detail 为原 revision_id/complete/action_count/recorded_count，CoreBootID 非空才带 core_boot_id；原 Outcome/error/所有 cause 及两个阶段保持，后续写入或恢复错不反写，恢复 F05 不混候选。完整其余阶段/真实 consumer/Agent/IPC 仍后继。
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
 - [#1716 已固定验收](workers/n08-f06-apply-config-stage-1716.md)：现有 ApplyMatchedBundle 在本次候选真实检查通过后，只追加同次 Stop/唯一文件替换/Start 的一个 apply-config。安装失败沿原 Matched.FailurePhase，Error 只取本次 application 原错误分支（现有 Join 第一项）；Detail 为原 Install.RevisionID/ConfigReplaced 的 revision_id/config_replaced，真实正 PID 才有 rebuilt_pid，快照不证明候选仍运行。后续 F05/policy/source/record/恢复错误不反写该阶段，恢复不混成候选；原 check-config、一次 FailureOutcome、Outcome/error/所有 Join causes 与 metadata/整体状态保持。未检查或检查失败不生成 apply-config；完整 Stages/实际 consumer 和 Agent/IPC 仍后继。
@@ -140,7 +140,7 @@
 
 ## 当前状态
 
-### 当前 #1726：同次匹配策略提交公共阶段
+### 固定验收 #1726：同次匹配策略提交公共阶段
 
 正式 `PM08-1726` 直属 SUPERVISOR，任务 [#1726](https://github.com/wcyws/xui/issues/1726)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一 [产品 PR #1729](https://github.com/wcyws/xui/pull/1729)/分支 `codex/pm08-n08-f06-next-1726`。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` clean，初 HEAD `c9dc8aa571ffa0b86366361e6bcb48f7ce3a51de`，产品基线 origin/main `f4e5268c58bf0c2244bad82b60af0ee2b6f1240f`；不改名重建。PM thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2`，App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth、sudo uid0及 GitHub wcyws 认证。
 
@@ -150,9 +150,15 @@
 
 Reference fresh 实读 Xray-core5ca6f4b7/main/run.go73–108、1Panel e7ef3574/nginx.go132–170/nginx_utils.go241–260，采用单配置/检查与运行及保存事实分开/真实 cause，拒绝忽略恢复写错/未经确认旧进程/锁/cache/restart fallback。最小证明复用持久 revision/Bundle→Node DB/完整七字段策略/准确 CycleUsage8累计raw/F01/官方 Xray/F05，在现有入口补一次真实策略拒写及后续 writer 阶段保持；受控 Start 不称生产 systemd/Agent。Previous 连续独占无 mutation/同 boot 原收据、unknown/unavailable 空 ID与 confirmed 选源、一次恢复均保持，无扩路/业务删除/新债。
 
-唯一正式 `WORKER-PM08-1726` 已从含完整冻结任务/新版 global 的 `b685eb500a91d2b7c9561b9e6f535154c4327aec` / task blob `77c3380bdcc230a72c82a41a760cbf187e4ba00a`，在 clean detached `/work/xui/.worktrees/pm08-n08-f06-apply-policy-worker-1726` 非空 create。thread `01a0f4f9-be49-7f10-a8be-2be50c26ac37` / 首 turn `01a0f4f9-bf12-7f51-923c-49ce69f0d640`，App Server/turn_context 双核 gpt-6.1-sol/high、danger-full-access/never、实际 cwd/HEAD，rollout 存在且 modelProviders=[] 独立列表可见。首 fresh 报告与交付分别核，启动不等于完成。PM 独占管理、固定验收、产品合并及领域/lifecycle 收口，跨路径 catalog 精确建议交 Supervisor。
+唯一正式 `WORKER-PM08-1726` 已从含完整冻结任务/新版 global 的 `b685eb500a91d2b7c9561b9e6f535154c4327aec` / task blob `77c3380bdcc230a72c82a41a760cbf187e4ba00a`，在 clean detached `/work/xui/.worktrees/pm08-n08-f06-apply-policy-worker-1726` 非空 create。thread `01a0f4f9-be49-7f10-a8be-2be50c26ac37` / 首 turn `01a0f4f9-bf12-7f51-923c-49ce69f0d640`，App Server/turn_context 双核 gpt-6.1-sol/high、danger-full-access/never、实际 cwd/HEAD，rollout 存在且 modelProviders=[] 独立列表可见。首 fresh 与全部取版已现场核；delivery444经PM独立固定验收登记accepted，原turn自然completed/error=null且最后agentMessage.phase=final_answer。PM负责合并后精确归档及干净树回收，实际终态留[tracking #41](https://github.com/wcyws/xui/issues/41)；跨路径catalog五字段与邻接说明由Supervisor集成。
 
 Worker 首次 fresh 和 README-only 源 `e2f1010efefe791f64da734c8a44bf5c1d7f3bbb` 已原树 ff 同 SHA，handled440 现场核 README `6e1094d824a7e3def0e251238e3ee7c521403fb0` / task `77c3380bdcc230a72c82a41a760cbf187e4ba00a`。global 两文档源 `b6fd5eeab1b2efafca59961c7241b4f828cf6b33` 已 PM 实读、原样集成为 `ffdfb616e02369f0de0ddf22e094b94f627ca2fb`，Worker fetch/read/cherry-pick 为 `ccf8044baadc9648555c86f8ec717f4379b09cd3`；handled442 的实际 HEAD/工作文件 STATUS `90083885812d50ca431e387ab7bcea9f313fc338` / 接续 `ee0b75972e30515eb206f11bb2c6cb21701beeb2` 与源逐项相同。message442 处理备注曾误抄完整 SHA，准确值以本段及 `/work/xui/.local/pm08-policy-stage-1726/global-freeze-worker-receipt.json` 为准；取版本身通过。冻结/最小证明不变，不为同步加测试。
+
+交付前README-only源 `9da1faf7d27f5d6795fc3b19fc942c3c484d5769` 已由在途Worker完整fetch/read、原样集成 `e5fc7bd575e537525ce07c5346bba57e93d381a7`，README blob `fdff66605f971f2fdf27e7ea49f7f9cd35dfe2ed`，handled443；global两blob保持。本段最终PM验收记录发布时Worker已自然终态，无未完成依赖工作，不为文档重启Worker。
+
+Worker final `133408a288b95a07d0eef837150bfbdb1fca20ce` → PM fixed `6b95dcfc36f13b8ecc9446c9dff881b62ced2256`，完整tree均 `dcc29369c1c03a74e6c6136dcb224db649863ac8`，生产/test/任务blob分别为 `7f8190145fd28f2fab94659c4c8e85b931c29716` / `4a1676193f71302874f7467485afbdd3ce229542` / `61f76a4eb72173b484e3c80c3676463b5dd502e7`。[PM固定产品独立验收](https://github.com/wcyws/xui/pull/1729#issuecomment-5922676956)：在原assigned fixed头用Go1.27.1/官方Xray26.7.28独立执行ProductionSummary，**1 PASS、0 FAIL、0 SKIP，7.932s**；gofmt/diff-check/允许路径/冻结前缀通过，生产扣除新增22行与原文件逐字一致。fixed→最终PR只更新本README，不改交付三blob；最终exact-head/merge值和生命周期实际回执留tracking。
+
+新增一次真实singleton策略UPDATE拒写：当前完整七字段A16/候选A15可辨，原候选Install/F05成功、7条完整报告/0动作/真实boot；原SQLite/PM10/F04包装cause与部分事实、failed策略阶段保持。原一次恢复仍restored/旧ID，恢复7条报告/不同boot，重开保旧完整policy、准确CycleUsage8/累计raw与confirmed原wire；无候选source/成功running写入，total_changes差16及精确Stop/Start序列证明无额外执行。已有后续applied running writer失败仍第四阶段succeeded、整体failed/restored，保已提交策略、恢复事实和全部cause。原早错/unchanged窗口/F05部分失败/unavailable通过；恢复不混候选，成功策略阶段不证明整体成功或候选最终运行。实际caller仍仅测试，完整其余阶段/真实consumer/ApplyBundle(path)、其他失败身份记录及Agent/IPC/周期由原owner后继。
 
 Zcode: none（本片无新 Reference manifest ID、适用 UI DTO、PM16 brief、PM15 formatter 触发，Apply/限制执行禁投；四 Reserve 的 fresh 具体回执留 tracking，不另找活/等待）。
 
