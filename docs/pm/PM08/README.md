@@ -109,6 +109,7 @@
 
 ## 当前领域合同
 
+- [#1731 已固定验收](workers/n08-f06-restore-stage-1731.md)：ApplyMatchedBundle 原一次 FailureOutcome/四候选阶段保持，仅在原 Recovery 非 nil 时公开一个 restore。Restored 才 succeeded；失败 Error 为原顶层 Join 第二项恢复 cause，Detail 仅原 recovery revision_id/restored 与非空 failure_phase。后续失败记录写错不反写恢复成功，nil 不造阶段；完整恢复部分事实仍在 Outcome。无新增执行/观察/状态来源，完整 record/其他必要阶段、真实 consumer/ApplyBundle/Agent/IPC及其他失败身份记录仍由 PM08后继。
 - [#1726 已固定验收](workers/n08-f06-apply-policy-stage-1726.md)：ApplyMatchedBundle 原一次 FailureOutcome 和三个公共阶段保持，仅在候选同次 PolicyCommit.Policy.Applied 为真或该层 FailurePhase=policy 时追加 apply-policy。Applied 才 succeeded，真实提交失败为 failed/原 application 分支；Detail 只含原 manifest revision_id/applied。前段失败不造提交阶段，后续 source/record/恢复错不反写，恢复不混候选；原 Outcome/error/全部 causes、metadata/整体状态和持久语义保持。策略保存不表示整体成功或候选最终仍运行；其余阶段/真实 consumer/Agent/IPC 仍后继。
 - [#1721 已固定验收](workers/n08-f06-reconcile-limits-stage-1721.md)：ApplyMatchedBundle 仅追加同次候选 F05 的 reconcile-limits；原 Report.RevisionID 非空才公开，Complete 才 succeeded，失败 Error 只取原 application 分支/顶层 Join 第一项。Detail 为原 revision_id/complete/action_count/recorded_count，CoreBootID 非空才带 core_boot_id；原 Outcome/error/所有 cause 及两个阶段保持，后续写入或恢复错不反写，恢复 F05 不混候选。完整其余阶段/真实 consumer/Agent/IPC 仍后继。
 - 消费 PM07唯一 Bundle合同：目标 Node、本次配置标识、Core元数据/配置及独立策略。PM08维护节点唯一运行配置、检查、应用、真实结果和必要失败恢复。
@@ -139,6 +140,26 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 固定验收 #1731：同次真实恢复公共阶段
+
+直属 SUPERVISOR，任务 [#1731](https://github.com/wcyws/xui/issues/1731)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一 [产品 PR #1734](https://github.com/wcyws/xui/pull/1734)/分支 `codex/pm08-n08-f06-next-1731`。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`首次 clean，初 HEAD `d248b6ad7ef8b39ac9e12e2e0b78fd7406c01b89`，产品基线 `8fb939b16eafb7490b526e2f2447517b4f0437e7`。PM thread `01a0f513-85ba-77b2-aa4e-bd34b49f0876` / turn `01a0f513-8686-78b1-af28-b4d03c3abf73`，App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never、capi自有HOME/CODEX_HOME/config/auth与sudo。
+
+入口/要求/DELIVERY/PM_INDEX/GITHUB/CODEX、本轮两archive全文实读；本README1–164当前合同/直接前片与接口索引、PRODUCT中心应用/两层限制/清零、ARCHITECTURE总体/Node owner/单配置/依赖、完整N08-F06/F07/N07-F04及直接F01/F05/Running合同和真实provider/caller已分段核，截断补读。STATUS仅当前协调/主链缺口/保全，archive索引只本轮入口/维护，不冒称历史全文。真实caller仍仅测试，按现有Recovery选择[最薄restore片](workers/n08-f06-restore-stage-1731.md)，PM独占正式Worker创建/指导、独立固定验收、产品合并及领域/生命周期收口。
+
+global初版四blob：STATUS `c96149531c1ce23417426d4baf8aaa3a95dfcf3a`、archive索引 `b2dc45412d65fc0fb5847f1e6e7145c9bdc6e800`、接续 `04d349540e0ef091a5b655454b18e8a0a66461c8`、原文 `02e0fe5ac4206af897e13e479ae7318c4811fa92`。未合并#1733增量源 `d923f9419c0e75d32ae644c6138b7ec85a17fad8`已fetch/read、原分支ff同SHA，该版STATUS `28c42ba1fea7dd9a6056637e373be3770ff8237c`/接续 `894cd360a9aad128319a03d45708c13f16ca140a`工作与HEAD相同，handled447；原文/索引保持。精确首次范围/blob在 `/work/xui/.local/pm08-next-1731/fresh-start.json`；global原样携带，不编辑。
+
+后续纯global源 `47be9ffb986d9c903b2c95ee212a9714baaf1f73` 两文件完整增量已实读，PM原样集成为 `c209b3949d7b69005c241950716e6b3170ae8f57`；Worker在途fetch/read/cherry-pick实际 `11a0e5cc31078a84c6b67b1812844a5773d248a2`，handled451现场核STATUS工作/HEAD `b8fcedce7102563a37c41f60e6d4c6b19e21266c` / 接续 `7f96195962d4920ee27625d5135101fccebc244e` 与源/PM逐项相同。README-only启动版 `ae0b1ea527c193cff22d2a3e0704377f45e34eb9` / blob `f768270d7ec1e8e84f71a263ef195264587de7ce` 也已Worker原树ff并核handled448。原WIP保留、冻结/必要证明不变、不为同步加测试；精确证据 `/work/xui/.local/pm08-next-1731/global-freeze-sync.json`。
+
+Reference fresh实读Xray-core5ca6f4b7/run73–108、1Panel e7ef3574/nginx132–170及utils241–260，采用单配置/检查、运行、保存和恢复分证，保真实cause。最小证明复用持久revision/Bundle→NodeDB/完整policy/准确CycleUsage8累计raw/F01/官方Xray/F05，仅补restore断言与真实后续restored writer拒写；受控Start不是生产systemd/Agent，CompiledNode仍seeded。Previous连续独占无mutation/同boot、unknown/unavailable空ID和confirmed选源、一次恢复/全部provider保持，无扩路/删除/新债。唯一正式Worker从clean detached冻结 `15ae8bb577acaf2f0df7fffae7d8ef5f15b90beb` / task blob `095ed8992b192c08f65eedffc0c8995ca2c1c307`，在 `/work/xui/.worktrees/pm08-n08-f06-restore-worker-1731` 非空创建；thread `01a0f51f-58ee-7f92-979b-b33290638eea` / 首turn `01a0f51f-59be-7f30-813b-a029c3e35be2`。App Server/实际turn_context双核gpt-6.1-sol/high、danger-full-access/never、assigned cwd及跨provider列表可见，rollout已落盘。
+
+Worker产品 `414e6d52b1207b79ce359e3c358eb07c28960d7d` 已原样集成为PM fixed `e3d2b11922efd21d18c5867ec03771e4562ba2d2`；README-only通知与原交付452有竞态，原会话只取版源 `ed48ced2b75746aa92a5567b12e0de4c2ef54e0d` / 实际Worker `8f13ede7710c5befc6f0ca4b3c40458208a2e5a7` / README blob `8f16a69994faf2d05a3e3e4f0ed93ed7b59cba17` 后精确回执453、更新交付454，未追加测试。PM fixed和最新Worker完整tree同为 `18a6ab90be813f618bba4469238f818807688b48`；生产/test/任务blob分别 `60a8692e0be215b496ecf9b60add04500b204ecf` / `9daf9b31b54cddfef1af59ce77b31f40095b347c` / `e82f329881a10289498ecad497346ab94bf8770a`。PM独立实读diff/provider/任务与真实证据，delivered454已accepted；最新turn `01a0f524-499a-74e0-b53e-07f5d5bd2cdf`自然completed/error=null/最后agentMessage.phase=final_answer。后续不为文档唤醒已交Worker，合并/精确归档/干净树和分支终态见tracking #41。
+
+PM在原assigned fixed头亲自执行Go1.27.1/官方Xray26.7.28 `ProductionSummary`，**1 PASS、0 FAIL、0 SKIP，9.676s**；前后HEAD不变且clean。生产仅20行restore投影，剔除逐字还原冻结文件。正常/检查拒绝/早错Recovery=nil不造restore；F05部分失败和双Start失败精确第二cause/真实阶段及部分事实，unknown/unavailable空ID；原applied writer拒写后restore succeeded，新增恰一个真实restored writer SQLite拒写仍保成功恢复、原应用与restored-record两个DomainError/SQLite cause、FailureRecorded=nil、两次7报告/不同boot/当前Plan与旧有效文件。精确命令只原候选及一次恢复、total_changes增量15、成功running写仍3；重开同库七字段policy/准确周期累计raw/confirmed旧完整wire/F05保持。gofmt/diff-check/三路径/冻结前缀/111个本地引用PASS；fixed到最终PR仅PM README，不因文档重跑旧矩阵。精确验收 `/work/xui/.local/pm08-next-1731/pm-acceptance.md`。
+
+多轮通信与完成按DELIVERY自检，本片仍为Node owner单配置同次恢复事实投影，候选四阶段/一次FailureOutcome/全部provider/原Outcome-error-cause/metadata/Status/ID保持，无ownership或业务冲突。record/其余必要阶段、真实consumer/完整ApplyBundle与其他失败身份仍PM08后继，Agent/IPC/周期按原owner；跨路径catalog五字段及邻接后继建议交Supervisor，领域任务/README/Issue/PR与Worker收口由PM完成。
+
+Zcode: none（fresh四公开label Issue/PR均空，Reserve287/288/289/292 OPEN；本片无新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投）。
 
 ### 固定验收 #1726：同次匹配策略提交公共阶段
 
@@ -378,6 +399,7 @@ PM10 N05-F04 → N03-F12 已由 [PR #814](https://github.com/wcyws/xui/pull/814)
 
 ## 接口与任务证据
 
+- [N08-F06 同次真实 restore 阶段 #1731](workers/n08-f06-restore-stage-1731.md)
 - [N08-F06 同次匹配策略 apply-policy 阶段 #1726](workers/n08-f06-apply-policy-stage-1726.md)
 - [N08-F06 同次 F05 reconcile-limits 阶段 #1721](workers/n08-f06-reconcile-limits-stage-1721.md)
 - [N08-F06 同次真实 check-config 阶段 #1711](workers/n08-f06-check-stage-1711.md)

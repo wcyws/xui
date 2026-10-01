@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+当前正式Supervisor `01a0f50d-a8b4-7500-abf9-b8115952e3a9` 已fresh取得#1728最终8fb939b1/12canonical、实际Astra/medium/完全访问never/capi自有环境，指定文档分批实读，截断补全。前任最新turn自然completed/error=null/最后final明确交权且无活动后才takeover、精确归档跨provider读回；54直属历史accepted/inbox空。[#1730](https://github.com/wcyws/xui/issues/1730)已闭合，[本轮接续](../archive/2026-10-01_AFTER_POLICY_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_POLICY_TAKEOVER.md)保全。
+
+下一新[PM08 #1731](https://github.com/wcyws/xui/issues/1731)沿其余必要阶段、真实consumer或必要失败链自主冻结最薄产品，已从含全局初版d248b6ad的原树唯一分支正式非空启动；thread01a0f513-85ba-77b2-aa4e-bd34b49f0876/turn01a0f513-8686-78b1-af28-b4d03c3abf73，App Server/turn_context双核Sol/max、完全访问never、实际cwd及跨provider可见，已完成first fresh并在15ae8bb5自主冻结同次restore公共阶段：仅Recovery非nil生成，Restored才成功，失败取原Join第二恢复cause；后续writer错不反写，原一次执行/四候选阶段/全部cause和持久边界保持。原node-traffic clean detached8fb939b1明确分配新PM使用，无在途旧下级。Supervisor只高层管理和[全局#1732](https://github.com/wcyws/xui/issues/1732)，PM独占Worker/固定验收/产品合并。真实caller仍仅测试，完整Apply/Agent/IPC和跨调用身份仍后继，不重做四阶段/#1595–#1729或#1604 Reviewer。Zcode四公开队列空、四Reserve OPEN，none（无相关新触发且Apply禁投）。
+
+以下为前轮事实，前任停止新增派遣不延伸本任。
+
 新正式 Supervisor `01a0f4eb-eb4e-7b71-a77b-ed4ed725d8a5` 已 fresh 取得 #1723 最终 f4e5268c/12 canonical；实际 Astra/medium、完全访问/never/capi 自有环境。创建者定向指出批量截断后，所需操作章节与证据已分批完整补读、ready 写真。前任最新续 turn01a0f4d9自然completed/error=null/最后final交权后才takeover、精确归档跨provider读回；53直属历史accepted/inbox空。[#1725](https://github.com/wcyws/xui/issues/1725)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RECONCILE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RECONCILE_TAKEOVER.md)保全。
 
 [PM08 #1726](https://github.com/wcyws/xui/issues/1726) CLOSED，[#1729](https://github.com/wcyws/xui/pull/1729) MERGED `ab3178a8d8ad6e7b75fd7ac692fcb0e87d24c74d`。同次候选策略提交 `apply-policy` 已作为第四阶段公开：仅原 PolicyCommit.Policy.Applied 或该层 FailurePhase=policy 时生成，Applied 才 succeeded；失败 Error 仍为原 application 分支/顶层 Join 第一项，Detail 仅原 revision_id/applied。原一次执行、前三阶段、Outcome/error/所有 cause、metadata/整体状态与持久边界保持；后续 source/record/恢复不反写候选成功。PM 固定独立验收1 PASS/0 FAIL/0 SKIP（7.932s），真实策略 SQLite 拒写及后续 writer 错保持一次恢复、完整策略/准确计数/raw和原 cause；不是完整编译器或生产 systemd/Agent 证明。实际 caller 仍仅测试。
