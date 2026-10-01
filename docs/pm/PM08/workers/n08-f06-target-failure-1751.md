@@ -81,3 +81,35 @@ Worker 从本冻结 commit 由 PM 在项目 `.worktrees/` 分配唯一 clean det
 ## Worker 实读与实现证据
 
 尚未创建；由唯一正式 Worker 填写实际版本/实现及验证，PM验收和最终收口在领域 README/#41。
+
+### WORKER-PM08-1751 实际交付证据（2026-10-01）
+
+本人为 PM08-1751 直属唯一正式 Worker；唯一产品 PR 为 [#1754](https://github.com/wcyws/xui/pull/1754)。实际 thread `01a0f5bf-79b4-7b91-bc3b-d37036f2a3e3`、首次 turn `01a0f5bf-7a9d-7213-bcf5-f746531de548`，现场配置与 mailbox 核验为 `gpt-6.1-sol/high`、`danger-full-access/never`。HOME `/home/capi`、CODEX_HOME `/home/capi/.codex` 的 config/auth 属 capi 且可读，sudo 可用；沿原环境执行。仅使用 assigned detached 树 `/work/xui/.worktrees/pm08-n08-f06-target-failure-worker-1751`，初始 clean HEAD `d781cc5f9f4621540627c60f907177149ed52ff4` / tree `20b90936fe9889c4be0d34fbabed354f3f5f627c`，没有另建 Role、agent、branch 或 PR。
+
+完整实际读唯一 README→USER_REQUIREMENTS→DELIVERY→PM_INDEX Worker route、CODEX_ROLE_WORKFLOW/GITHUB、本冻结 task；PM08 README 基本职责、当前领域合同和 #1751/#1746，PRODUCT 保存/Node 应用/两层限制/计数清零及 ARCHITECTURE 总体/Node owner/单配置/依赖。两份 2026-10-01 用户接续文件均完整实读。本片相邻 #1746、#1701、#1736 原完整合同与 #1182 单例语义完整实读，没有递归旧任务或取历史停令。正常 CSV 解析完整适用行及调用边，完整读对应 FUNCTION_CONTRACTS：N08-F06/F02/F07、N03-F04/F07/F08、N04-F10/F01/F02/F03/F05、N07-F03/F04、N06-F01/F05、N08-F03、N02-F09、C01-F23、C17-F09、C19-F01；核对真实 provider/caller、原生产入口测试和复用 producer 全链。
+
+文档取版均在修改产品前 clean 实际集成。初始冻结已携带 global 源 `281fef2d647d935420df0c0dfdd67dd19e6d0362`，四文件实际工作/HEAD/source 一致。fetch 后完整读 README-only 源 `163589f8a8b5b634489d59b78bcc8f5218b7677b` 零上下文增量并 ff；README 三方 blob 为 `10e3e7c28d0ae604dc4eb9163acc3544a6d9a2ae`，正式 handled 回执 `pm08-1751-readme-launch`。随后 fetch，完整读 global 源 `fb85a7081dbbbad8ee97b2ee867067c3cd30e6c6` 的 STATUS/AFTER_READ_CONTINUATION 零上下文增量，ff PM 集成 commit `56bd38ef9c3dbdf9c763d7bef28eb48591554cf3`，正式 handled 回执 `pm08-1751-global-freeze`。最新四文件工作/HEAD/source 实际一致：
+
+- STATUS：`641a08a104375a8f915b40fbbcb258021971864c`。
+- AFTER_READ_CONTINUATION：`5dfe2df9ced3be75adf4aa17df4e668a8eb62a73`。
+- USER_AFTER_READ_TAKEOVER：`7a1457ace060472adae1f6b782cbb65051a8c233`。
+- archive/README：`e918fa40d13fe693de148e687cbfa1e5a3c2b5ee`。
+
+实现前独立实际读 pinned Xray HEAD `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go` 73–108，1Panel HEAD `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 `agent/app/service/nginx.go` 52–170 与 `nginx_utils.go` 241–260；仅 per-command safe.directory。采用检查先于启动、分段事实和原 cause；原收据/当前 confirmed/同 boot 才证明 unchanged，不引入忽略恢复写错、未确认旧进程、额外 restart fallback、锁或 cache。
+
+产品仅两处必要逻辑：target 加入既有 unchanged gate，和 read 一样豁免当前零 manifest 的 Node/Core 比较，其他完整 gate 原样；公共 target validate 对新 Join 取第一原 application cause，顶层 Outcome/error 和第二写入 cause 保持。未取旧行、Previous 或错误 context 补请求身份。原一次执行/至多一次恢复、四候选、read/其他早期失败、两 record 与中间真实恢复逻辑原样；阶段成功不改变整体 err 非 nil 的 failed 结果。
+
+只修改原 `TestApplyMatchedBundleProductionSummary`：真实 Controller revision/Bundle 与 Node DB/官方 Core/F05 链证明 target 无收据和错误 API 绑定为 unknown/空身份/零观察零写；原成功收据、连续无 mutation、同 confirmed/同 boot 转换为 unchanged/旧 running ID，但 manifest、请求及公共 NodeID/RevisionID/CoreType 全空。validate 仅原错→一次 record succeeded，整体仍 failed；实际新增 running UPDATE 一次（count trigger 另增一次 total_changes）。复用原 SQLite 拒写 trigger，完整 target DomainError/sentinel 和第二 Upsert DomainError/SQLite cause 均由 errors.Is/As 保留，validate/record 分别投影第一/第二 cause，拒写零提交。七字段 policy、CycleUsage=8/lifetime/raw、F05 七行、有效配置、完整 wire 和旧来源保持。原后半段 4+4/7+7 不同 boot、total_changes 8/16/15、两 record 中间 restore、Stop/Start 11 等断言保留，仅累计成功 running 写数加一。
+
+必要命令实际执行于 `56bd38ef9c3dbdf9c763d7bef28eb48591554cf3` 上的这三文件 WIP；最终提交仅再追加本证据，不再改已测产品。命令：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+git diff --check
+```
+
+测试 exit=0，1 PASS / 0 FAIL / 0 SKIP，包耗时 9.682 秒；完整日志 `/work/xui/.local/pm08-next-1751/worker-production-summary.log`。已测三个产品 blob：failure outcome `fb6c255b71c0d33d786eb91d6530a7e7ba4961e7`、public apply `51d66f482b14eeb706374659a54139a422d43713`、integration test `3ef1d9328c6609a94510a130c9fa79d00175f8be`。gofmt 和 diff 检查通过；冻结正文前缀与初始任务 blob `37681d8b859177940676038e2cfc4d6a0b0609f0` 完全一致，范围仅上述三文件和本证据尾部。原生产两文件逆去本片新增条件/投影后，与集成基线全文字节一致。
+
+CompiledNode 为原受控 seed，Start 为原受控 shell harness 启动官方 Xray；该 PASS 不声称完整 compiler/systemd/Agent 验收。没有编辑 global/README、provider/shared/API/Agent/IPC/quota/state/migrations/catalog 或其他 deploy，没有新增业务删除或债；共享保全对象及其他树未改动。
+
+正式 fresh/实现/验证状态已通过原 Role mailbox report。最终 clean exact commit/tree、测试与三方文档取版核验保存于 `/work/xui/.local/pm08-next-1751/worker-delivery.json` 并通过 delivered report 交 PM；PM 独立 fixed-head 验收、accept/merge/归档/树回收仍由 PM 执行，本证据不替代产品终验。

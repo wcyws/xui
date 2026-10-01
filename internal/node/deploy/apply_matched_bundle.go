@@ -36,7 +36,13 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 		}
 		if matched.FailurePhase == "target" {
 			stage.Status = bundle.StatusFailed
-			stage.Error = err.Error()
+			failedError := err
+			// Preserve the original target application cause; observation or
+			// record errors remain in the enclosing outcome and error.
+			if joined, ok := err.(interface{ Unwrap() []error }); ok {
+				failedError = joined.Unwrap()[0]
+			}
+			stage.Error = failedError.Error()
 		}
 		stages = append(stages, stage)
 	}
