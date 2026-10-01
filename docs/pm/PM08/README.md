@@ -145,7 +145,7 @@
 
 ### 冻结实施 #1741：同次目标校验公共阶段
 
-正式 PM08-1741 直属 SUPERVISOR，任务 [#1741](https://github.com/wcyws/xui/issues/1741)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-next-1741`。沿用户明确移交的原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，初 clean HEAD `f631c027b0eada0a969399df880187375dcef86a`，产品基线 `de5627288a5c0c250eb8652070471c6f51596ab7`；PM thread `01a0f55a-09e9-7631-8db4-a225407b6594` / turn `01a0f55a-0aba-7c80-9d86-5204a7fc0ac3`，App Server/turn_context 双核实际 gpt-6.1-sol/max、danger-full-access/never，capi 自有环境/config/auth/sudo root。历史56直属Role均accepted，本任务新 Worker 由本PM独占管理，不唤醒旧 Role。
+正式 PM08-1741 直属 SUPERVISOR，任务 [#1741](https://github.com/wcyws/xui/issues/1741)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1744](https://github.com/wcyws/xui/pull/1744)/分支 `codex/pm08-n08-f06-next-1741`。沿用户明确移交的原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，初 clean HEAD `f631c027b0eada0a969399df880187375dcef86a`，产品基线 `de5627288a5c0c250eb8652070471c6f51596ab7`；PM thread `01a0f55a-09e9-7631-8db4-a225407b6594` / turn `01a0f55a-0aba-7c80-9d86-5204a7fc0ac3`，App Server/turn_context 双核实际 gpt-6.1-sol/max、danger-full-access/never，capi 自有环境/config/auth/sudo root。历史56直属Role均accepted，本任务新 Worker 由本PM独占管理，不唤醒旧 Role。
 
 本PM已从实际 docs/README 唯一链完整实读要求/DELIVERY/PM_INDEX、当前领域/直接#1736、本轮两 archive、按动作 GITHUB/CODEX；STATUS仅current/主链缺口/保全，archive索引只本轮入口/维护。PRODUCT中心保存与应用/两层限制/计数清零，ARCHITECTURE总体/Node owner/单配置/依赖，完整适用 N08-F06/F07/N07-F04 与直接 target/meta/running/F01/F05/shared、真实 provider/caller及既有 ProductionSummary/生产 revision producer/受控 Start已按字节分段实读，截断定向补齐。原 public caller 仍仅测试。
 
@@ -155,7 +155,9 @@ Supervisor 未合并 #1743 四 global 原样携带。初版 f631c027 工作/HEAD
 
 Reference 已按 REFERENCES/manifest 自核 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` run.go73–108、1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` nginx.go132–170/utils241–260（仅局部safe.directory）：采用单配置和校验/运行/保存/恢复各自事实与原cause，拒绝忽略恢复写错、未经确认旧进程、热失败restart fallback/锁/cache。Zcode 本次 `none`：自然实核 Reserve287/288/289/292/四公开label，没有新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投；证据 `zcode-selection.json`。N08-F06五字段及MD相邻边界的精确catalog建议交Supervisor，其他owner/调用边不变。
 
-唯一正式 `WORKER-PM08-1741` 已从 clean detached 冻结 `a005ad05f116080e3b23d87a08182ae00949e7bb` / task blob `0ddfd1374aae4b8478cf846eeed779bf5dd95312` 在 `/work/xui/.worktrees/pm08-n08-f06-validate-worker-1741` 非空启动；thread `01a0f56a-d5e2-71d1-8dd6-ee89d08dd572` / 首 turn `01a0f56a-d6a2-7ac3-bf8c-c1ca883a1604`。App Server/turn_context 双核实际 gpt-6.1-sol/high、danger-full-access/never、assigned cwd；rollout实际落盘，跨provider独立列表精确可见。创建仅一次，创建回执不作Worker实读取得或交付证明；初次fresh/版本回执待核。证据 `/work/xui/.local/pm08-next-1741/worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。
+唯一正式 `WORKER-PM08-1741` 已从 clean detached 冻结 `a005ad05f116080e3b23d87a08182ae00949e7bb` / task blob `0ddfd1374aae4b8478cf846eeed779bf5dd95312` 在 `/work/xui/.worktrees/pm08-n08-f06-validate-worker-1741` 非空启动；thread `01a0f56a-d5e2-71d1-8dd6-ee89d08dd572` / 首 turn `01a0f56a-d6a2-7ac3-bf8c-c1ca883a1604`。App Server/turn_context 双核实际 gpt-6.1-sol/high、danger-full-access/never、assigned cwd；rollout实际落盘，跨provider独立列表精确可见。创建仅一次，创建回执不作Worker实读取得或交付证明；Worker初次fresh已report implementing，初版四global按指定范围实际实读核工作/HEAD/source；README启动版769efe54已实读ff，handled467，本PM现场核README三blob同783f9405bba4309495d0cebb5b6782fb566e9df8。证据 `/work/xui/.local/pm08-next-1741/worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。
+
+后续global源 `7c75e52346516c4ec942c2084243c79719aaaaee` 仅STATUS/接续追加真实冻结/取版；PM完整实读增量、原样集成 `07e875729e335c53ed0a9265c7223052dea76387`，handled469。唯一Worker当时未完成，已完整实读并原树原样集成 `c114d2da418d019a919fef4f89629354f7e045bd`，handled470；本PM现场核两文件工作/HEAD/source同 STATUS `4cbf0dc97680abe3831fe4a9fcd240b785b3b57a`、接续 `dd84598634798a6e4c5b430e414c358cd356b9d7`。无范围/测试变化，证据 `global-freeze-sync.json`、`worker-global-sync-verified.json`。
 
 ### 固定验收 #1736：同次真实记录尝试公共阶段
 
