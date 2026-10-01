@@ -81,3 +81,26 @@ seeded CompiledNode 和受控 Start 分别仅证明真实持久 revision produce
 ## Worker 追加证据
 
 尚未交付。此处只能追加实读取版、实现、直接验证和最终 commit/tree/blob 的真实证据；不得改写以上冻结合同。
+
+
+正式 Worker `WORKER-PM08-1746` / thread `01a0f597-79b6-7ca3-a878-1a5958207ef7` / 首 turn `01a0f597-7aa0-7da1-bae8-df0ebf3cd70f` 从 assigned cwd clean detached `5ff6aa666e3e7f57fba852f8599abbd5d4af7981` 启动；任务工作/HEAD blob `47e61a98bad60f3fe5d345d57102b3152393a309` 匹配。实际 rollout turn_context 与 role-mailbox live 均核 gpt-6.1-sol/high，权限 danger-full-access/never，cwd 一致。capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex，config/auth uid1002、0600且可读，sudo -n id 为 root；未改 provider/daemon、未创建辅助 agent/分支/PR或换树。fetch 后 #1746/#41 OPEN，直接 #1741/#1736/#1701 CLOSED，PM唯一 draft PR #1749 存在；Role parent/contract/thread 与原指派一致。
+
+本人按 actual docs/README 完整实读 USER_REQUIREMENTS/DELIVERY/PM_INDEX、本任务及 PM08 当前领域/本片/直接#1741；#1741/#1736/#1701任务全文、本轮两 archive 全文、STATUS 当前协调/主链缺口/保全、archive 本轮入口/维护（不递归链接）。PRODUCT 中心应用/两层限制/计数清零、ARCHITECTURE 总体/Node owner/单配置/依赖方向；正常 CSV 解析完整 N08-F06/F07/N07-F04及 target/meta/running/boot/F01/F05 行与直接调用边，对应 Function 完整章节和适用 #1182/shared Bundle合同。实读 Apply/FailureOutcome/RunningRecord/SourceRetention/PolicyCommit/Enforcement/MatchedInstall/Install/Restore/target/Meta.Get/Running.Get-Upsert/ReadCurrentBundle/production boot/shared，原 ProductionSummary 全文及持久 CreateRevision/BuildMatchedPolicyBundle/BuildDeploymentBundle producer与受控 Start。长输出按字节拆批，所有截断定向补读，不以 blob 代全文。实际公共 caller 仍仅测试。
+
+初版 global 源 `91f0b481120c01d77ecf14b28eca764a459bf02e` 已含于冻结树；四文件工作/HEAD/source逐项相同：STATUS `54fc34a10f33960adc0feecdc25dae4defe89a02`、接续 `ad39cab86ef8e181459008c28d7687dc3bd4031f`、原文 `e617f8fecd686c8072ede866bb97ca134052fc3c`、archive索引 `c1c41712e5a6126f13ae4ab9f7d9a696e954532d`。已向本人父 PM 短 report 实际取版。后续两通知均先 fetch/read 完整增量再原样集成：README 原样 ff `5fcf8888052c48008adfe9001dd8ce62c4c1d9e9`（blob `fd031223ba7b0785283a91317534917499751e41`）；global 源 `8650c3e4adf16fe7a39a4e7e4440d5e1ee96b914` 原样 cherry-pick 为 `bd50d1d5d5ac5e36bc897acc284b24ead0c1cb8e`，handled479并短状态补全实际SHA。STATUS `c99586cbcb979031df632835cc96c8c8cf15b363`、接续 `a4c9a47cb62524a43c39c32f235568282d12561d` 工作/HEAD/source同版。另外两初版global不变。README-only源 `b40e56deb3ae820e5e397659041eac22cccd50b5` 原样 cherry-pick 为 `baf6e98b93e1364b05c69fc04d0bb4af5b162a4b`，handled480；README工作/HEAD/source同 `b7d6849ddbf7b5e0d5e50ae024148fb990dd5992`。无WIP覆盖或范围/测试增量，report/ack只进父inbox未启动父turn。
+
+Reference 本人核 manifest 和实际 pinned HEAD，并实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 main/run.go73–108，以及 1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 nginx.go132–170/nginx_utils.go241–260；1Panel只 per-command safe.directory。采用单配置、检查/运行/保存/恢复各段事实与原 cause；不采用忽略恢复写错、未确认旧进程、额外 restart fallback/锁/cache。未复制外部业务代码。
+
+生产仅两处条件增量：原 unchanged 准入允许 matched.FailurePhase=read 且 Previous非nil；仅read免本次未保留manifest的Node/Core比对。原成功record/manifest/Install/F05完整gate、当前实际Core/API、一次Running.Get confirmed配对及一次production GetXrayBootID同PID:starttime保持，复用原一次Upsert空requested/旧running/unchanged/failed。逆向还原这两处条件后完整原生产文件逐字节相同，故原成功、一次恢复、不可用观察、restored writer和原unchanged观察/writer包装保持。Apply wrapper及所有provider/shared/quota/state只读，无新增状态来源/抽象/业务删除/债。
+
+原 ProductionSummary 仅接本片直接证据：原missing read场景显式 Previous=nil，unknown/空运行ID/nil Stages及零命令/写入/恢复保持；同前段以实际API错配验证零观察零写。连续同一独占无mutation窗口中原err=nil成功RunningRecord原样Previous/当前confirmed/同boot，真实missing文件返回unchanged/旧ID，三个公共请求字段和manifest仍空，原read PathError与全部包装保持，唯一record恰四字段/空revision_id/recorded=true，整体仍failed。真实SQLite counting trigger证新增一次running UPDATE（含计数trigger的total_changes增量2），空requested真实持久读回。复用原unchanged SQLite ABORT trigger拒写，仍unchanged/旧ID/FailureRecorded=nil，唯一record failed/Error恰顶层Join第二项完整unchanged-record/DomainError/SQLite cause；第一项与原read包装完全相同，RunningRecord全部事实相同，零成功写入/零恢复。完整七字段policy、CycleUsage8/lifetime/raw、7条F05、旧原wire/ReadCurrentBundle恢复选择、有效配置保持。
+
+按唯一必要命令亲自验证，运行时HEAD前后 `baf6e98b93e1364b05c69fc04d0bb4af5b162a4b`，只有本片两个产品文件WIP；产品blob：FailureOutcome `8b3e78ff8d97493e41dea23f7487e5fc27c04137`，Summary test `74ec9c549f69519e1a04a63098435b96a39b5b9e`。
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+```
+
+结果 **1 PASS、0 FAIL、0 SKIP，9.650s，exit0**（顶层9.64s），一次测试执行通过。原check拒绝/unchanged拒写、F05真实部分错、policy写错、候选record→中间restore→失败record、双writer完整cause、不同boot/7+7与4+4报告、unknown/unavailable空ID、total_changes8/16/15及Stop/Start各11断言保持；仅新增一次成功失败结果UPDATE，后段累计running计数准确由1/2/3改2/3/4。重开完整policy/counter/raw/F05/confirmed原wire保持。初次shell PATH无gofmt，已直接使用同Go1.27.1 bin/gofmt完成格式化；没有扩大或重复测试。
+
+提交前 gofmt、git diff --check、三路径allowlist、冻结前缀逐字和本任务本地引用检查PASS。产品/最终detached提交、tree及三路径最终blob以本人的持久delivered精确包报告（同一提交含本证据，避免自引用hash）。本片完成沿read真实链闭环；公共caller仍仅测试，CompiledNode seeded只证明真实持久revision producer，受控Start只证明真实Core/process/proc/API，非生产compiler/systemd/Agent。后继consumer/其他必要失败身份/完整Apply归PM08；catalog建议只将本read准入/空requested/未知边界增量交PM转owner，本Worker不改global/catalog/README。PM独占fixed验收、accept、merge与自然final后精确归档/回收，Worker不自行收树。
