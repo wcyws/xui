@@ -464,6 +464,40 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 	wrongPolicyAPI := policyInput
 	wrongPolicyAPI.RunningRecord.SourceRetention.PolicyCommit.Enforcement.APIAddress = "127.0.0.1:1"
 	applyBeforeCheck(wrongPolicyAPI, "policy", bundle.StatusSucceeded)
+	// A second production reader sees the exact same persisted counter. Close
+	// only its handle to fail F01 after the legal candidate policy is validated.
+	evaluateDB, err := core.OpenStateDB(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	evaluateCounter := counters.NewCounterRepo(evaluateDB)
+	if row, err := evaluateCounter.Get(scope); err != nil || !reflect.DeepEqual(row, beforeCounter) {
+		t.Fatal("evaluate reader must use the same Node DB and exact counter")
+	}
+	if err := evaluateDB.Close(); err != nil {
+		t.Fatal(err)
+	}
+	evaluateInput := input
+	evaluateInput.Previous = nil
+	evaluateInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	evaluateInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.Counter = evaluateCounter
+	evaluateRejected, evaluateErr := applyBeforeCheck(evaluateInput, "evaluate", bundle.StatusSucceeded)
+	var evaluateCause *derrors.DomainError
+	if !errors.As(evaluateErr, &evaluateCause) || evaluateCause.Code != counters.CodeCounterRepoGetFailed ||
+		evaluateCause.Op != "counters.CounterRepo.Get" || !reflect.DeepEqual(evaluateCause.Context, []derrors.KeyValue{
+		{Key: "event", Value: counters.EventCounterRepoGet}, {Key: "phase", Value: "read"},
+		{Key: "scope_type", Value: "node"}, {Key: "scope_id", Value: nodeID},
+	}) || evaluateCause.Err == nil || evaluateCause.Err.Error() != "sql: database is closed" ||
+		!errors.Is(evaluateErr, evaluateCause.Err) ||
+		!strings.Contains(evaluateErr.Error(), "deploy.InstallMatchedBundleConfig phase=evaluate: quota: EvaluateAllPolicies: node counter:") ||
+		!reflect.DeepEqual(evaluateRejected.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched, MatchedBundleInstallResult{FailurePhase: "evaluate"}) {
+		t.Fatal("evaluate failure lost its complete counter cause or zero matched result")
+	}
+	evaluateInput.Previous = &old.Outcome.RunningRecord
+	wrongEvaluateAPI := evaluateInput
+	wrongEvaluateAPI.RunningRecord.SourceRetention.PolicyCommit.Enforcement.APIAddress = "127.0.0.1:1"
+	applyBeforeCheck(wrongEvaluateAPI, "evaluate", bundle.StatusSucceeded)
+	t.Log("evaluate without receipt or with mismatched API: unknown, empty identity, zero observation/write")
 	// The original success receipt remains in this continuous exclusive window.
 	zeroTimeInput := input
 	zeroTimeInput.Previous = &old.Outcome.RunningRecord
@@ -654,6 +688,36 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 	if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesAfter); err != nil || readChangesAfter-readChangesBefore != 2 {
 		t.Fatal("received policy failure must write only the running row and its counting trigger")
 	}
+	// Keep the original success receipt and same Core boot: evaluate has not
+	// reached the checker, so record only unchanged with an empty request.
+	if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesBefore); err != nil {
+		t.Fatal(err)
+	}
+	clearCommands()
+	evaluateUnchanged, evaluateUnchangedErr := ApplyMatchedBundle(ctx, evaluateInput)
+	assertSummary(evaluateUnchanged, evaluateUnchangedErr, "", oldID, bundle.RuntimeStateUnchanged)
+	var unchangedEvaluateCause *derrors.DomainError
+	if evaluateUnchangedErr == nil || evaluateUnchangedErr.Error() != evaluateErr.Error() ||
+		!errors.As(evaluateUnchangedErr, &unchangedEvaluateCause) || !reflect.DeepEqual(unchangedEvaluateCause, evaluateCause) ||
+		!errors.Is(evaluateUnchangedErr, evaluateCause.Err) ||
+		!reflect.DeepEqual(evaluateUnchanged.Outcome.RunningRecord, evaluateRejected.Outcome.RunningRecord) ||
+		evaluateUnchanged.Outcome.Recovery != nil || !reflect.DeepEqual(evaluateUnchanged.Outcome.FailureRecorded, &wantFailure) ||
+		len(evaluateUnchanged.Apply.Stages) != 2 || runtime.stops != 1 || runtime.starts != 1 {
+		t.Fatal("evaluate unchanged lost original cause, facts or empty request")
+	}
+	assertValidateStage(evaluateUnchanged, "", bundle.StatusSucceeded, "")
+	assertRecordStage(evaluateUnchanged, 1, 1, "", oldID, bundle.RuntimeStateUnchanged, true, "")
+	assertCommands("show\n")
+	if row, err := running.Get(); err != nil || !reflect.DeepEqual(row, &wantFailure) {
+		t.Fatal("evaluate unchanged did not persist the original Core with empty requested revision")
+	}
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 5 {
+		t.Fatalf("evaluate unchanged writes=%d err=%v", writes, err)
+	}
+	if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesAfter); err != nil || readChangesAfter-readChangesBefore != 2 {
+		t.Fatal("evaluate unchanged must write only the running row and its counting trigger")
+	}
+	t.Logf("evaluate same receipt/boot: unchanged, one show, empty request, one running UPDATE; cause=%v", evaluateUnchangedErr)
 	if _, err := db.Exec(`CREATE TRIGGER reject_apply_result_write BEFORE UPDATE ON running_config
 WHEN NEW.runtime_state = 'unchanged'
 BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
@@ -766,6 +830,38 @@ BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
 	if row, err := running.Get(); err != nil || !reflect.DeepEqual(row, &wantFailure) {
 		t.Fatal("received policy writer rejection changed confirmed row")
 	}
+	// The same real SQLite trigger rejects the evaluate failure's one writer.
+	if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesBefore); err != nil {
+		t.Fatal(err)
+	}
+	clearCommands()
+	evaluateWriteFailed, evaluateWriteErr := ApplyMatchedBundle(ctx, evaluateInput)
+	assertSummary(evaluateWriteFailed, evaluateWriteErr, "", oldID, bundle.RuntimeStateUnchanged)
+	evaluateJoined, ok := evaluateWriteErr.(interface{ Unwrap() []error })
+	var evaluateWriteCause *derrors.DomainError
+	if !ok || len(evaluateJoined.Unwrap()) != 2 || evaluateJoined.Unwrap()[0].Error() != evaluateErr.Error() ||
+		!errors.As(evaluateJoined.Unwrap()[0], &evaluateWriteCause) || !reflect.DeepEqual(evaluateWriteCause, evaluateCause) ||
+		!errors.Is(evaluateWriteErr, evaluateCause.Err) ||
+		!errors.As(evaluateJoined.Unwrap()[1], &recordDomainCause) || recordDomainCause.Code != stateslots.CodeRunningConfigUpsertFailed ||
+		!errors.Is(evaluateWriteErr, &derrors.DomainError{Code: stateslots.CodeRunningConfigUpsertFailed}) ||
+		!errors.As(evaluateJoined.Unwrap()[1], &sqliteCause) || !errors.Is(evaluateWriteErr, sqliteCause) ||
+		!strings.Contains(sqliteCause.Error(), "apply result writer failure") ||
+		evaluateJoined.Unwrap()[1].Error() != policyJoined.Unwrap()[1].Error() ||
+		!reflect.DeepEqual(evaluateWriteFailed.Outcome.RunningRecord, evaluateRejected.Outcome.RunningRecord) ||
+		evaluateWriteFailed.Outcome.Recovery != nil || evaluateWriteFailed.Outcome.FailureRecorded != nil ||
+		len(evaluateWriteFailed.Apply.Stages) != 2 || runtime.stops != 1 || runtime.starts != 1 {
+		t.Fatal("evaluate writer rejection lost original causes, facts or observed identity")
+	}
+	assertValidateStage(evaluateWriteFailed, "", bundle.StatusSucceeded, "")
+	assertRecordStage(evaluateWriteFailed, 1, 1, "", oldID, bundle.RuntimeStateUnchanged, false, evaluateJoined.Unwrap()[1].Error())
+	assertCommands("show\n")
+	if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesAfter); err != nil || readChangesAfter != readChangesBefore {
+		t.Fatal("evaluate writer rejection changed Node state")
+	}
+	if row, err := running.Get(); err != nil || !reflect.DeepEqual(row, &wantFailure) {
+		t.Fatal("evaluate writer rejection changed the confirmed row")
+	}
+	t.Logf("evaluate writer rejected: unchanged, one show, zero committed writes, original result retained; causes=%v", evaluateWriteErr)
 	if row, err := policy.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(row, currentPolicy) {
 		t.Fatal("read failures changed seven-field policy")
 	}
@@ -836,7 +932,7 @@ BEGIN SELECT RAISE(ABORT, 'reconcile inbound writer failure'); END`); err != nil
 	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
 		t.Fatal("partial F05 failure overwrote confirmed recovery source")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 4 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 5 {
 		t.Fatalf("partial F05 wrote a running record: writes=%d err=%v", writes, err)
 	}
 	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, beforeActive) {
@@ -922,7 +1018,7 @@ BEGIN SELECT RAISE(ABORT, 'apply policy writer failure'); END`); err != nil {
 	if err := policyReopened.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 5 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 6 {
 		t.Fatalf("policy failure running writes=%d err=%v", writes, err)
 	}
 	if _, err := db.Exec("DROP TRIGGER reject_apply_policy"); err != nil {
@@ -970,7 +1066,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	} else if wire, err := os.ReadFile(nextReceived); err != nil || !bytes.Equal(got, wire) {
 		t.Fatal("successful source stage lost complete candidate wire")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 6 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 7 {
 		t.Fatalf("later failure writes=%d err=%v", writes, err)
 	}
 	// Reject the subsequent restored/failed writer too. The same real recovery
@@ -1029,7 +1125,7 @@ BEGIN SELECT RAISE(ABORT, 'restored result writer failure'); END`); err != nil {
 	if source, err := ReadCurrentBundle(dbPath, running, configured); err != nil || source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
 		t.Fatal("restored writer failure changed complete original recovery source")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 6 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 7 {
 		t.Fatalf("restored writer failure changed running writes=%d err=%v", writes, err)
 	}
 	// Valid tests followed by two real Start failures give unavailable, while
@@ -1074,7 +1170,7 @@ BEGIN SELECT RAISE(ABORT, 'restored result writer failure'); END`); err != nil {
 	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, recovery.Install.EffectiveConfig) || !bytes.Equal(got, beforeActive) {
 		t.Fatal("recovery partial effective-file fact lost")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 6 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 7 {
 		t.Fatalf("extra durable writes=%d err=%v", writes, err)
 	}
 	if _, err := os.Stat(currentBundlePath(dbPath, rejectedID)); !errors.Is(err, os.ErrNotExist) {
