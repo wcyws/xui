@@ -29,3 +29,11 @@ Zcode none：四公开label Issue/PR全空、Reserve287/288/289/292 OPEN，实�
 PM08-1741 thread01a0f55a-09e9-7631-8db4-a225407b6594 / turn01a0f55a-0aba-7c80-9d86-5204a7fc0ac3已从原assigned树唯一分支codex/pm08-n08-f06-next-1741、初始f631c027b0eada0a969399df880187375dcef86a非空启动。actual App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never、cwd；rollout存在、modelProviders=[]列表可见。初版四global按要求原样携带，实际完整读取/取版待PM回执后现场核，不以创建当完成。
 
 全局唯一草稿[PR #1743](https://github.com/wcyws/xui/pull/1743)。初版四文件290本地引用有效；7738字符启动原文与本人实际rollout response_item逐字一致。首次工具编排脚本解析失败未执行创建；修正后只有一次实际PM create，未重复Role或待核请求。
+
+## 冻结与实际取版
+
+PM已在a005ad05f116080e3b23d87a08182ae00949e7bb自主冻结[唯一validate任务](https://github.com/wcyws/xui/blob/a005ad05f116080e3b23d87a08182ae00949e7bb/docs/pm/PM08/workers/n08-f06-validate-stage-1741.md)，task blob0ddfd1374aae4b8478cf846eeed779bf5dd95312。Supervisor完整实读62行任务及README本片差异（上下文截断以精确零上下文diff补全），结合实际MatchedInstall/BundleTargetValidator及已读PRODUCT/ARCHITECTURE/完整Function核职责与边界，无新冲突。
+
+只在Apply公共阶段最前投影实际target校验：matched.target为failed，input/policy/evaluate/install或retained Manifest.RevisionID非空为succeeded；read或外层前置空matched不造阶段。Detail恰retained revision_id，可空，不读请求/旧行/错误Context补ID；早期请求字段仍空，真实validate可单独存在，未调用checker仍不造check-config。原Outcome/error/所有cause和阶段相对顺序保持。最小证明仅原ProductionSummary加必要阶段断言及真实target拒绝、校验后input失败、外层未调用区别，不扩失败矩阵。当前仍实施中，未记产品完成。
+
+全局1113097c56479976f79336cc7ef51381aa1b7ed9已由PM按指定范围独立实读、原树ff同SHA，handled465；Supervisor实读global-launch-sync并现场核四工作/HEAD/source blob一致：STATUS718e5fafe56bd0b8ccd7a11443f0dd293fa7a105、archive索引568e16d86810033af9de06703412419bcbb84dcf、接续1772b8f515ca25306f9542354894e6a859dd5298、原文94805bfbc8a039f46bd06ee74083220c1971c05c。Worker初始冻结携带此版，实际Worker取版由PM核。
