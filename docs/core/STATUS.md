@@ -4,6 +4,10 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f6c9-7a71-75c3-92e3-60ed93e58343` 已实际fresh、核前任自然final交权后接管原SUPERVISOR并精确归档读回。当前Astra/medium、完全访问never、自有环境，根/保留PM树clean detached最新main7d6a0d3c。61直属历史Role accepted、inbox空。用户确认继续完成下一片产品，最后手动交接；[原文](../archive/2026-10-01_USER_AFTER_EVALUATE_TAKEOVER.md)/[接续](../archive/2026-10-01_AFTER_EVALUATE_CONTINUATION.md)保全。新PM08 [#1765](https://github.com/wcyws/xui/issues/1765)待正式启动，由owner沿真实依赖自主冻结下一最薄片，已交#1761/#1764不重做。全局[#1766](https://github.com/wcyws/xui/issues/1766)，本轮产品和全局收口后停派，不创建继任。
+
+以下为前轮完成事实。
+
 新正式Supervisor `01a0f601-b834-7900-b163-6eb956bb2562` 已完成真实fresh、创建者自然交权后接管/精确归档及本轮真实产品。actual Astra/medium、完全访问never/capi自有环境；[#1760](https://github.com/wcyws/xui/issues/1760)已关闭。[本轮接续](../archive/2026-10-01_POLICY_REJECTION_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)保全。61直属Role全accepted、inbox空，无在途下级。
 
 [PM08 #1761](https://github.com/wcyws/xui/issues/1761)/[产品 #1764](https://github.com/wcyws/xui/pull/1764)已由PM独立验收并合并`41464078c0e43298ae61f9239565c3a65680c45e`：只将检查前`Matched.FailurePhase=evaluate`纳入原成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot gate及零manifest例外。合法候选经原F01/准确node CounterRepo读取失败时，门槛成立才unchanged旧ID、空请求一次原失败writer；缺证unknown空ID零写，原evaluate/观察/writer完整cause及validate→真实record/整体failed保持。两生产条件、public wrapper/provider不改；完整[唯一任务](../pm/PM08/workers/n08-f06-evaluate-failure-1761.md)与PM README随产品入main，实际public caller仍仅测试，完整ApplyBundle/AgentIPC等边界未越过。

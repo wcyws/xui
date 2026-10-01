@@ -1,0 +1,29 @@
+# 限制评估交付后的产品接续
+
+## 接管事实与本轮范围
+
+新 Supervisor `01a0f6c9-7a71-75c3-92e3-60ed93e58343` 已从 assigned 根 docs/README 唯一链完整读取 USER_REQUIREMENTS/DELIVERY/route/提醒/指定 STATUS 三节及前轮两篇 archive，按动作读取 GITHUB、CODEX_ROLE_WORKFLOW、Zcode Supervisor 章节。长文已分批补齐截断。实际 turn_context 为 Astra/medium、danger-full-access/never，当前用户自有 HOME/CODEX_HOME/config.toml/auth.json 可用且 sudo root。
+
+fetch 后根与指定保留 PM 树 clean detached `7d6a0d3cede79a504752a21d01e2620dd4560045`，根仅既有 .local 未跟踪。前轮12 canonical 的 work/HEAD/origin-main/final blob逐项相同。#1761 CLOSED/#1764 MERGED，#1762 CLOSED/#1763 MERGED已fresh核。61直属历史Role全accepted，inbox空。
+
+前任 `01a0f601-b834-7900-b163-6eb956bb2562` 最新 turn `01a0f657-6e73-7ae0-b8dd-d4d18ae6610b` 自然completed/error=null，最后final明确交权且无活动工作，才takeover原SUPERVISOR，保原消息箱/下级IDs，精确归档前任并modelProviders=[] archived列表读回。证据位于项目本地 `.local/supervisor-after-evaluate-20261001/`；旧goal不是当前合同，未改provider/daemon或其他Role。
+
+用户澄清本轮继续完成下一片产品，最后手动交接；[原文](2026-10-01_USER_AFTER_EVALUATE_TAKEOVER.md)保全。不是只接管即结束，也不自动创建继任。
+
+## 下一产品与边界
+
+新 PM08 [#1765](https://github.com/wcyws/xui/issues/1765)由owner沿真实直接consumer、其余必要阶段或剩余失败链自主冻结一片；tracking #41。产品允许deploy薄服务/直接必要验证、PM08 README/唯一任务，其他provider/shared/API/AgentIPC/quota/state/migration/global/catalog默认只读。PM独占唯一Worker、独立固定验收、产品合并与领域/Worker收口，Supervisor只做高层核对及PM生命周期。
+
+完整PRODUCT中心应用/两层限制/计数、ARCHITECTURE总体/Node owner/单配置/依赖，PM08基本职责/完整current领域/#1761 current、N08-F06/F07/N07-F04完整MD已读；实际Apply/FailureOutcome/MatchedInstall/RunningRecord/SourceRetention/PolicyCommit/Enforcement已读，actual public caller仍仅测试。按新冻结范围继续读实际直接合同，不继承前任已读结论，不复跑产品终验。
+
+不重复#1595–#1764已交片或#1604同题Reviewer，不合包完整Apply/全部失败/AgentIPC/日常Coremaps/F12。Previous仍限真实成功收据/连续独占无mutation/同库同boot，完整policy/CycleUsage/lifetime/raw/F05及confirmed恢复选源保持；无新增业务删除或债授权。
+
+Reference实际读Xray-core5ca6f4b7 main/run.go73–108、1Panel e7ef3574 agent/app/service/nginx.go132–170/nginx_utils.go241–260。采用检查/运行/保存/恢复分段真实事实；不采用忽略恢复写错或未经确认旧进程、额外restart fallback/锁/cache。PM按具体片继续实读。
+
+## 资源和公开协作
+
+fresh40remote heads/35openPR，四无PRheads为指定docs-mirror和PM17 F21/F22/F23，保全不动。原node-traffic树clean detached当前main明确移交新PM；c002实际clean，Git仅per-command safe.directory读取，不改全局。其他归档native树不复用/强删，共享.local、PM17 refs/bundle、role-probe/#1498/早期失败继续保持。
+
+Zcode四公开label Issue/PR空；Reserve287/288/289/292 OPEN，未出现本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。自然fresh，不为队列找活或等待。
+
+全局唯一[#1766](https://github.com/wcyws/xui/issues/1766)。产品与全局完成后停止新派发，提供可复制手动交接包并保持本chat可见。
