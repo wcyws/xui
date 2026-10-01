@@ -157,6 +157,8 @@ Supervisor #1748 启动增量 `91f0b481120c01d77ecf14b28eca764a459bf02e` 已 fet
 
 Reference 实核 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` run.go73–108、1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` nginx.go132–170/utils241–260（仅 per-command safe.directory），采用单配置与各段真实事实/原 cause。Zcode自然实核 Reserve287/288/289/292/四label，无本片新 ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none；证据 `zcode-selection.json`，无派遣。本片收口由PM独立 fixed 验收、唯一产品PR合并与 Worker 自然 final 后归档回收；其他必要失败身份或真实直接 consumer 仍由后继PM08选择，精确 catalog 建议交Supervisor。
 
+唯一正式 Worker `WORKER-PM08-1746` 已在 clean detached 冻结 `5ff6aa666e3e7f57fba852f8599abbd5d4af7981` / task blob `47e61a98bad60f3fe5d345d57102b3152393a309` 启动，cwd `/work/xui/.worktrees/pm08-n08-f06-read-failure-worker-1746`；thread `01a0f597-79b6-7ca3-a878-1a5958207ef7` / 首 turn `01a0f597-7aa0-7da1-bae8-df0ebf3cd70f`。App Server 与实际 turn_context 双核 gpt-6.1-sol/high、danger-full-access/never 和 cwd，rollout 落盘且跨 provider 列表精确可见；创建回执不代 Worker 实读取版或交付。证据 `worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。本PM只创建和管理该一个 Worker，未唤醒旧 Role。
+
 ### 固定验收 #1741：同次目标校验公共阶段
 
 正式 PM08-1741 直属 SUPERVISOR，任务 [#1741](https://github.com/wcyws/xui/issues/1741)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1744](https://github.com/wcyws/xui/pull/1744)/分支 `codex/pm08-n08-f06-next-1741`。沿用户明确移交的原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，初 clean HEAD `f631c027b0eada0a969399df880187375dcef86a`，产品基线 `de5627288a5c0c250eb8652070471c6f51596ab7`；PM thread `01a0f55a-09e9-7631-8db4-a225407b6594` / turn `01a0f55a-0aba-7c80-9d86-5204a7fc0ac3`，App Server/turn_context 双核实际 gpt-6.1-sol/max、danger-full-access/never，capi 自有环境/config/auth/sudo root。历史56直属Role均accepted，本任务新 Worker 由本PM独占管理，不唤醒旧 Role。
