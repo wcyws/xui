@@ -109,6 +109,7 @@
 
 ## 当前领域合同
 
+- [#1756 本轮冻结](workers/n08-f06-policy-failure-1756.md)：仅收到的匹配策略解码/ValidateFull 拒绝（Matched.FailurePhase=policy）接原 unchanged 准入及零 manifest 比较豁免。原成功 Previous/连续同一独占窗口无 Core-config mutation/同库/confirmed/Core/API/同 boot全部成立才报告 unchanged/旧 ID并一次原失败 Upsert；空 manifest、请求三字段/requested保持，原策略 cause及 writer第二 cause完整保留。现有 validate仍 succeeded，唯一实际 record如实投影，整体 failed；签名/public wrapper和安装后策略提交失败恢复链保持。实现、独立验收/产品合并及资源收口由本PM持续推进，未将冻结当交付。
 - [#1751 已固定验收](workers/n08-f06-target-failure-1751.md)：仅 target 校验失败在原成功 RunningRecord收据/连续独占无Core或config mutation/同库/当前confirmed/同boot全部成立时，复用原unchanged观察与一次失败Upsert。原零manifest与公共Node/请求/Core身份、requested空保持；整体failed，validate只投影原application分支，record只投影原失败写入事实/第二cause。read/其他早期拒绝/候选四阶段/restore/双record保持，actual ApplyMatchedBundle caller仍仅测试；精确签名、输入输出、gate、路径及最小证明见唯一任务。
 - [#1741 已固定验收](workers/n08-f06-validate-stage-1741.md)：仅给既有 ApplyMatchedBundle 的同次目标校验增加首个 validate 阶段；原 matched 的 target 为 failed，input/policy/evaluate/install 或 retained manifest 为 succeeded，read/外层未调用不造阶段。Detail 只取 retained revision_id，早期可空；不重读或借旧身份。原四候选/record/restore 的内容和相对顺序、一次 FailureOutcome/至多一次恢复、原 Outcome/error/全部 causes、metadata/整体状态和持久边界保持。校验成功只证该阶段，actual caller 仍仅测试；精确签名/条件/错误与最小证明见唯一任务。
 - [#1736 已固定验收](workers/n08-f06-record-stage-1736.md)：现有 ApplyMatchedBundle 仅投影原真实 record 尝试；候选 Recorded 非 nil 或 FailurePhase=record 才在候选阶段后、restore 前有一个 record。unchanged/restored 的原失败结果 Upsert 在 restore 后（若存在）有一个 record。原指针非 nil 才是该次持久成功，拒写分别保原 application/顶层 Join 第一项与 unchanged-record/restored-record 的第二项完整 cause。可有两个同名 record 表示实际两次尝试，按原顺序保事实，不新增执行/写入/恢复/状态来源；完整输入输出及 Detail 只在唯一任务。整体 Status/运行 ID、四候选与 restore、Previous 连续独占同 boot、unknown/unavailable 空 ID及 confirmed恢复选源保持。record 成功只证持久事实，其余 consumer/完整 Apply/其他失败身份/Agent/IPC/周期仍后继。
@@ -143,6 +144,16 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 本轮 #1756：收到的匹配策略拒绝 unchanged
+
+正式 `PM08-1756` 直属 SUPERVISOR（thread `01a0f5d8-8ef5-7773-badb-dd0dd07990e9`），[任务 #1756](https://github.com/wcyws/xui/issues/1756)/[tracking #41](https://github.com/wcyws/xui/issues/41)；actual PM thread `01a0f5de-a718-7f32-890d-b946fcbe6937` / turn `01a0f5de-a7f8-7c70-bdb4-84ebc5905398` 已核 gpt-6.1-sol/max、never/full、capi HOME=/home/capi、CODEX_HOME=/home/capi/.codex及自有真实 config.toml/auth.json/sudo root。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` clean移交，唯一产品分支 `codex/pm08-n08-f06-next-1756`；产品基线 `767aaa57bcdf9df21e6e91f3c6c7b4b62e9493b0`，初始HEAD `519cc3f9a3274f243f438834840d4b21cff07836`。
+
+本PM完整实读实际 docs/README 唯一链、用户要求/DELIVERY/PM_INDEX/基本职责和当前领域、两本轮 archive及#1751唯一任务；PRODUCT/ARCHITECTURE指定产品边界，适用正常N08-F06/F07/N07-F04的完整CSV/MD/调用边，Previous/record直接#1701/#1736及邻接read/validate#1746/#1741，真实provider/producer/caller和官方Xray/1Panel Reference均定向实际读取，截断补读。真实公共caller仍仅测试；当前最薄缺口是检查前收到的policy拒绝，安装后policy提交失败已有恢复。唯一[冻结任务](workers/n08-f06-policy-failure-1756.md)精确规定两条件增量、原签名/输入输出/错误、三Worker路径和真实最小证明；普通实现自主选择，不待Supervisor技术审批。
+
+未合并global PR#1758最新纯文档源 `c4fb7c5117a24fb7a37b5b91af7791b4d772ff40` 的STATUS/AFTER_TARGET两文件完整增量已读，原树ff同SHA/tree `8116407262b5642b31eee901df1c0214d8540149`；四工作/HEAD/source blob分别 STATUS `cec5d215e2d7cfc92afd2f075acbabeb4c22d14c`、AFTER_TARGET `add50d82770a13b79e9df82956ca61541c4f99d9`、USER_AFTER_TARGET `688802d21aebecd83618f1a0f5fb48c79aa6e49d`、archive索引 `686596881bbfe3831d4ffdf58e33869eb99ce243`，handled494已明确回执。仅携带不改/合并global；唯一Worker从本实际新版冻结创建，实际取版与配置另核。
+
+Zcode: **none**（Reserve287无新ReferenceID、288无UI DTO、289无PM16 brief、292无PM15 formatter；Apply/限制执行禁投）。四Reserve原文/当前标签已实读，不找活或等待。真实完成证据、PM独立fixed/final/merge、精确catalog owner建议、唯一Worker accepted/自然final/archive及clean树回收和产品分支清理随后原位记录；保全资源保持，原PM树最终clean detached同步main留Supervisor再分配。
 
 ### 固定验收 #1751：目标校验失败 unchanged 最薄片
 
