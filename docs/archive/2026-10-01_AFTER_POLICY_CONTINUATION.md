@@ -37,3 +37,31 @@ PM在 `15ae8bb577acaf2f0df7fffae7d8ef5f15b90beb` 自主冻结[唯一restore任�
 只在同次Recovery非nil时，于已发生候选阶段之后追加一个restore；Restored才succeeded，否则failed/Error为现有顶层Join第二项原恢复cause。Detail只原recovery revision_id/restored和非空failure_phase；旧revision为空也可是真实恢复失败，不能补造。后续restored-record写错不反写恢复成功；nil不造阶段，完整部分事实和原Outcome/error/所有cause保持。无新增恢复/观察/读写；四候选阶段、当前限制/计数/raw、Previous连续独占窗口及confirmed选源保持。最小证明复用ProductionSummary，仅新增restore断言及一次真实restored writer拒写，不重跑旧全矩阵。
 
 global `d923f9419c0e75d32ae644c6138b7ec85a17fad8` 已由PM完整读两文件变化、原树ff同SHA；Supervisor实读fresh-start.json并现场核HEAD/工作文件STATUS=`28c42ba1fea7dd9a6056637e373be3770ff8237c`、接续=`894cd360a9aad128319a03d45708c13f16ca140a`与源相同，handled447已处理。初版原文/索引blob保持；PM后续完整适用读取范围记录于冻结README。从含新版的冻结启动Worker，实际Worker取得由PM核，不由Supervisor读取Worker会话。
+
+## 已交产品与高层接受
+
+[#1731](https://github.com/wcyws/xui/issues/1731) CLOSED/[#1734](https://github.com/wcyws/xui/pull/1734) MERGED `7cdb9630f6a94f991e199c30f822e65d1821977f`。Worker最终`8f13ede7710c5befc6f0ca4b3c40458208a2e5a7`与PM fixed`e3d2b11922efd21d18c5867ec03771e4562ba2d2`各自tree`18a6ab90be813f618bba4469238f818807688b48`；fixed→final`2a454771a92710a177acac50d418c83e038537c2`仅README，final/merge各自tree`3a11a9e1cf3ca8c384c66c302443108dfc6a22c0`。
+
+三交付blob四版一致：apply_matched_bundle.go=`60a8692e0be215b496ecf9b60add04500b204ecf`，直接integration_test=`9daf9b31b54cddfef1af59ce77b31f40095b347c`，[任务](../pm/PM08/workers/n08-f06-restore-stage-1731.md)=`e82f329881a10289498ecad497346ab94bf8770a`；final/merge[README](../pm/PM08/README.md)=`84eff599dcdf61fea036a3fbfe6903ea438036f0`。Supervisor逐项实核，见本轮.local/product-identity.json，不把commit当tree。
+
+[PM独立固定验收](https://github.com/wcyws/xui/pull/1734#issuecomment-5923116860)、[完整终包](https://github.com/wcyws/xui/issues/1731#issuecomment-5923131857)、[生命周期终包](https://github.com/wcyws/xui/issues/41#issuecomment-5923143262)、[高层accepted455](https://github.com/wcyws/xui/issues/1731#issuecomment-5923156157)。PM亲自Go1.27.1/官方Xray26.7.28/5ca6f4b执行`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v`，1PASS/0FAIL/0SKIP9.676s。Supervisor实读入口/必要前链、完整冻结与最终证据、生产及直接验证本次diff、真实初始化/重开保持与revision/Bundle producer/受控Start；未复跑终验，未读Worker会话/未提交diff。
+
+生产仅加20行restore投影，行为如冻结；原四候选/一次执行与恢复/Outcome-error全部cause/metadata与整体状态保持。真实Controller迁移/CreateRevision/BuildMatchedPolicyBundle旧/拒绝/新revision→NodeDB/完整policy/准确CycleUsage8累计raw/F01/官方Core/F05；CompiledNode seeded非完整compiler，受控Start非生产systemd/Agent。新增一次真实restored/failed SQLite writer拒写，恢复仍succeeded/旧ID，FailureRecorded=nil并保application/restored-record两个DomainError/SQLite cause；候选与一次恢复各7报告、不同boot/当前Plan/旧有效文件保持，total_changes15=一次policy+7+7报告，成功running写仍3。旧confirmed单例/完整原始wire、重开当前七字段策略/周期累计raw/F05保持。原F05部分失败/双Start失败的restore精确第二cause/真实部分事实、unknown/unavailable空ID保持；阶段成功不等于整体成功。真实caller仍仅测试，record/其余阶段/consumer/完整ApplyBundle/其他失败身份/AgentIPC周期仍后继。
+
+## 取版与自然收口
+
+global源`47be9ffb986d9c903b2c95ee212a9714baaf1f73`→PM`c209b3949d7b69005c241950716e6b3170ae8f57`→Worker`11a0e5cc31078a84c6b67b1812844a5773d248a2`；STATUS=`b8fcedce7102563a37c41f60e6d4c6b19e21266c`/接续=`7f96195962d4920ee27625d5135101fccebc244e`逐项同源，450由Supervisor核PM实取、451由PM核Worker实取。PM README源ae0b1ea5→Worker同SHA/448；后README源ed48ced2与原交付452竞态，沿原thread只取版后453/最终454，三产品blob保持。后续未再唤醒已交Role。全部原文和这些global已随产品入main，最终global由继任实取。
+
+PM原turn `01a0f513-8686-78b1-af28-b4d03c3abf73` 自然completed/error=null/最后final后，Supervisor精确归档原PM thread并以archived=true/modelProviders=[]读回；Worker454由PM独占accepted/自然final/精确归档/clean树无force回收。产品local/remote/tracking引用与Worker目录/Git登记已无；原node-traffic clean detached产品main保留。55直属历史Role全accepted、inbox空，无在途下级。证据本轮.local/pm-turns.json、pm-final.json、pm-archived.json、role-closeout.json；PM详细包在.local/pm08-next-1731。
+
+## 本任收口与后继
+
+本任完成真实fresh接手后的新产品和全部下级自然收口；长启动/完整合同及已提交验证阅读、多轮Role通信累积，按current route停止本任新增派遣并正式自动接续。后继必须fresh后继续下一最薄产品，不继承停派，不是只接手再交接。下一优先新PM08，沿record/其余必要阶段、真实consumer或必要失败链自主冻结，不重复四候选/restore或#1595–#1734，不重派#1604同题Reviewer。
+
+沿已有SUPERVISOR create --successor，不另register/直接改库/重复create；先只读fresh并写本轮.local/successor-ready.json，实际身份/读取范围/12canonical与正等创建者自然final写实。创建者实读后自然交权；仅继任核最新turn completed/error=null/最后final明确交权且无活动工作后才takeover、精确归档创建者并跨provider读回，再report/闭合接续Issue/更新#1403并继续产品。接手前不report、不改tracked、不派PM、不takeover/archive。更早额度失败和其他会话不动，不启动父turn。
+
+原node-traffic树在最终global同步后clean detached main、无活动Role依赖，明确交后继分配下一新PM；先核clean/HEAD/Role后建唯一branch，不因名称重建。根main名仍由旧归档managed树占用，根用唯一文档分支后回detached，不覆盖/删树取名。全部共享.local/c002锁、PM17六refs/旧stack-bundle/role-probe、四Zcode heads/#1498和早期额度失败继续保全。
+
+收口Zcode四公开label Issue/PR fresh均空、Reserve287/288/289/292 OPEN，无本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none；下一自然调度fresh，不找活/等待或声称后台通知。最终global实际commit/tree/12canonical、差异与资源数量由#1732最终评论及本轮.local/final-canonical-blobs.json记录。
+
+最终差异仅四文件：STATUS/本接续/catalog CSV/对应MD。534Function仅N08-F06五字段与邻接后继说明更新，其余533CSV行与807 active_call_edges整文件逐字节保持；其他Function MD、input/ID/owner/kind/points/paths/implementation_rule和calls/called_by不变，产品/PM差异为空。新增行6处本地文件引用有效，初版282引用已核；本轮7754字符原文与实际rollout及产品已合版逐字相同。精确检验证据在本轮.local/global-validation.json。
