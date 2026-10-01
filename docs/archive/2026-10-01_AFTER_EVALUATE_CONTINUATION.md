@@ -34,8 +34,20 @@ PM08-1765 thread `01a0f6d8-d257-78c3-adc0-edd41100e436` / 首turn `01a0f6d8-d32d
 
 ## 本片冻结与取版
 
-PM已将#1765原位冻结为检查前内层 `Matched.FailurePhase=input` 拒绝后的unchanged；唯一[产品#1768](https://github.com/wcyws/xui/pull/1768)、[完整任务](../pm/PM08/workers/n08-f06-input-failure-1765.md)。目标已验证、未checker/Core mutation，沿原全部成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot门槛，成立才空requested、旧running、一次原失败writer。只新增两个input条件，外层依赖拒绝不扩入，原公共validate/record及全部cause保持。最小证明复用合法next Bundle仅Now零、缺收据/API错配、同收据/boot成功writer与原SQLite拒写，不扩矩阵。
+PM已将#1765原位冻结为检查前内层 `Matched.FailurePhase=input` 拒绝后的unchanged；唯一[产品#1768](https://github.com/wcyws/xui/pull/1768)、[完整任务](https://github.com/wcyws/xui/blob/2ee3473c5bd151602228f0abdf1977c1b5c8e08c/docs/pm/PM08/workers/n08-f06-input-failure-1765.md)。目标已验证、未checker/Core mutation，沿原全部成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot门槛，成立才空requested、旧running、一次原失败writer。只新增两个input条件，外层依赖拒绝不扩入，原公共validate/record及全部cause保持。最小证明复用合法next Bundle仅Now零、缺收据/API错配、同收据/boot成功writer与原SQLite拒写，不扩矩阵。
 
 Supervisor已完整实读本片冻结、PM已提交README增量、直接#1761/#1701/#1736/#1741任务及实际provider/consumer/Running.Get-Upsert；核已有真实Controller revision/Bundle producer、Node初始化与受控Start harness，不读取Worker会话/未提交diff或替PM跑终验。唯一Worker由PM在冻结07a8824f、clean detached自有树启动并双核Sol/high/never/full与持久可见，完整启动回执见PM README/tracking，产品尚未验收。
 
 全局d40a1637已由PM完整读并安全集成9b2c594b/handled515，Supervisor现场核四global work/HEAD/source逐项同blob，证据`.local/supervisor-after-evaluate-20261001/pm-global-verified.json`。后续在途Worker实际取版由PM负责核验。
+
+## 独立验收与全局集成
+
+PM已亲自在clean fixed `2ee3473c5bd151602228f0abdf1977c1b5c8e08c` / tree `892cc367a8a11cba1947184015b40009c6bf2015` 执行唯一ProductionSummary：1PASS/0FAIL/0SKIP/exit0，test9.66s/package9.668s；前后HEAD/tree/clean一致。[PM验收](https://github.com/wcyws/xui/pull/1768#issuecomment-5929532154)、[catalog建议](https://github.com/wcyws/xui/issues/1765#issuecomment-5929532559)。日志.local/pm08-next-1765/pm-production-summary.log，5188bytes/SHA256 `6a7eaec7ebdab70716e07a782b14e903ae91bf05c56084067073246dde5bb5a6`。Supervisor已实读提交完整两条件diff、测试增量、任务追加及PM独立完整日志，不代跑产品终验。
+
+真实Controller revision/Bundle→NodeDB完整policy/CycleUsage8/raw→官方Xray/原成功RunningRecord；合法next Bundle仅Now零制造内层input。无Previous/API错配unknown空ID零观察零写；同原成功收据/连续独占无mutation/同库confirmed/Core/API/boot才unchanged旧ID，空requested一次原UPDATE（计数trigger使total_changes+2）；SQLite拒写零提交保原结果/身份/nil指针及input和writer两完整cause，validate成功后唯一真实record而整体failed。原4+4/7+7、8/16/15、StopStart11与恢复/策略/计数/F05/旧wire保持。CompiledNode seeded、Start受控，不证完整compiler、生产systemd、Agent/IPC，actual公共caller仍仅测试。
+
+产品固定blob：FailureOutcome `1106a7e528ad4f5162a8074086fb92eb9e66038a`、test `5fe9774f8bca780f374711543d998dcf2d35c7e0`、task `aeed00582e4bbcab385d14c9076d6143b22bacc8`；原public wrapper `51d66f482b14eeb706374659a54139a422d43713` 保持。Worker delivered519由PM accepted并核自然completed/error=null/last final，后续纯global不重唤；Worker归档回收由PM独占完成。
+
+源4492d163→PM实际08aae1dd/handled517→Worker由PM核实际ff/handled518，STATUS和接续同blob。最终global只改N08-F06/F07六语义字段及对应MD；其余532CSV原行、807有效Function edges、其他Function MD、ID/owner/路径/签名/规则保持。原零manifest例外只加内层input；外层input与所有provider不扩。
+
+为保持文档owner合并边界，本轮明确先由Supervisor合并唯一#1767，PM fetch/read/实际集成后再独立合并产品#1768并完成Issue/README/Worker收口。产品合并与PM自然终态尚在后续，最终闭环证据追加[#1766](https://github.com/wcyws/xui/issues/1766)、[#1403](https://github.com/wcyws/xui/issues/1403)及本地 `.local/supervisor-after-evaluate-20261001/manual-handoff-prompt.md`，不另起文档PR、不为纯docs重启已结束Role。用户本轮产品完成后手动交接，Supervisor停止新派发，不创建successor；后任接管不继承本轮停派。
