@@ -143,6 +143,32 @@
 
 ## 当前状态
 
+### 固定验收 #1746：读取失败后的真实 unchanged
+
+正式 PM08-1746 直属 SUPERVISOR，任务 [#1746](https://github.com/wcyws/xui/issues/1746)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1749](https://github.com/wcyws/xui/pull/1749)/分支 `codex/pm08-n08-f06-next-1746`，沿原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，起始 clean `3669658f62b706e95992456034c4ed73731b1cf4`、产品基线 `27296c57cc35c7806c89e8697d6d40a23296313f`。PM thread `01a0f582-1cb9-7770-add1-dab3da20979e` 实核 actual gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth 与 sudo root。唯一[Worker 任务](workers/n08-f06-read-failure-1746.md)已按下述固定头独立验收，产品合并与资源终态见 tracking。
+
+本PM从实际 docs/README 唯一路由完整实读用户要求/DELIVERY/PM_INDEX、本轮两 archive、当前领域及 #1741/#1736 任务，按直接收据展开 #1701；PRODUCT 中心应用/两层限制/流量清零，ARCHITECTURE 总体/Node owner/单配置/依赖，正常 CSV 与完整适用 N08-F06/F07/N07-F04、实际 target/meta/running/boot/F01/F05/shared 和原 ProductionSummary/revision-Bundle producer/受控 Start 已按本片展开，截断补读。实际公共 caller 仍仅测试。
+
+选择的最薄新缺口只为原 `Matched.FailurePhase=read`。成功 Previous 原样收据仍限连续同一独占窗口、无其间 Core/config mutation；复用原成功事实/当前 Core-API 绑定/confirmed 单例与同 boot 观察，确认旧运行后一次保存空 requested 的 unchanged/failed。请求 NodeID/RevisionID/CoreType 仍空、原 read 错仍返回、整体 failed；原公共 record 直接展示这次真实 writer。缺证或 boot 变化保 unknown/空 ID/零写及完整 confirmed 恢复源；其他早期分支不扩大。非零 checker unchanged、四候选/validate/restore/两个同名 record 与中间恢复、一次 FailureOutcome/至多一次恢复及所有 cause 保持。
+
+Worker 仅改 `install_matched_bundle_failure_outcome.go`、原 `apply_matched_bundle_integration_test.go` 的 ProductionSummary 和唯一任务的证据尾部；PM另维护本README/GitHub。原成功/恢复/不可用/restored writer 块保持，public wrapper/provider/quota/state/shared/global/catalog 均只读，无新 ownership/跨路径裁定或业务删除/债。必要证明只在原真实成功链上接无 Previous 的读失败、同收据/同 boot 的空 requested 保存与原 SQLite writer 拒绝；完整七字段策略/CycleUsage=8/lifetime/raw/F05/原始来源及原恢复主链保持。CompiledNode seeded、Start受控，不称生产 compiler/systemd/Agent。
+
+Supervisor #1748 启动增量 `91f0b481120c01d77ecf14b28eca764a459bf02e` 已 fetch/完整实读/原树 ff 原样集成，handled475。工作/HEAD/source 四 blob 同版：STATUS `54fc34a10f33960adc0feecdc25dae4defe89a02`、接续 `ad39cab86ef8e181459008c28d7687dc3bd4031f`、原文 `e617f8fecd686c8072ede866bb97ca134052fc3c`、archive索引 `c1c41712e5a6126f13ae4ab9f7d9a696e954532d`；证据 `/work/xui/.local/pm08-next-1746/global-launch-sync.json`。新文档只同步尚未完成的 Worker，PM核其真实版；不编辑/合并global PR。
+
+Reference 实核 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` run.go73–108、1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` nginx.go132–170/utils241–260（仅 per-command safe.directory），采用单配置与各段真实事实/原 cause。Zcode自然实核 Reserve287/288/289/292/四label，无本片新 ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none；证据 `zcode-selection.json`，无派遣。本片收口由PM独立 fixed 验收、唯一产品PR合并与 Worker 自然 final 后归档回收；其他必要失败身份或真实直接 consumer 仍由后继PM08选择，精确 catalog 建议交Supervisor。
+
+唯一正式 Worker `WORKER-PM08-1746` 已在 clean detached 冻结 `5ff6aa666e3e7f57fba852f8599abbd5d4af7981` / task blob `47e61a98bad60f3fe5d345d57102b3152393a309` 启动，cwd `/work/xui/.worktrees/pm08-n08-f06-read-failure-worker-1746`；thread `01a0f597-79b6-7ca3-a878-1a5958207ef7` / 首 turn `01a0f597-7aa0-7da1-bae8-df0ebf3cd70f`。App Server 与实际 turn_context 双核 gpt-6.1-sol/high、danger-full-access/never 和 cwd，rollout 落盘且跨 provider 列表精确可见；创建回执不代 Worker 实读取版或交付。证据 `worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。本PM只创建和管理该一个 Worker，未唤醒旧 Role。
+
+后续 global 纯文档源 `8650c3e4adf16fe7a39a4e7e4440d5e1ee96b914` 已完整实读增量、原样集成为 PM `0dbd7042473381ca96fdddb6ca3d68de852a8261`；STATUS `c99586cbcb979031df632835cc96c8c8cf15b363`、接续 `a4c9a47cb62524a43c39c32f235568282d12561d` 工作/HEAD/source 同版，另外两初版文件保持。handled478后已用现场全blob证据纠正回执中的抄写尾部；证据 `global-freeze-sync.json`。唯一 Worker 在未完成时收到 `pm1746-doc-sync-freeze`，完整实读README启动/PR与两global增量，README ff 到 `5fcf8888052c48008adfe9001dd8ce62c4c1d9e9`、global 实际集成为 `bd50d1d5d5ac5e36bc897acc284b24ead0c1cb8e`，handled479；本PM亲核其README/四global工作/HEAD/source一致，证据 `worker-global-sync-verified.json`。本次同步无实现/测试范围变化。
+
+README-only源 `b40e56deb3ae820e5e397659041eac22cccd50b5` 已由当时未完成 Worker 完整实读零上下文增量、原样集成 `baf6e98b93e1364b05c69fc04d0bb4af5b162a4b`，handled480。本PM亲核 README 工作/HEAD/source 同 `b7d6849ddbf7b5e0d5e50ae024148fb990dd5992`，证据 `worker-readme-sync-verified.json`；后续收口文档不唤醒已交Role。
+
+Worker 产品及 final 同一提交 `3a3123feac9aa2a790313c84f253111bafbbb32e` 已原样集成为 PM fixed `61a55266ffdc49cc91bc03a27820ab322468d71e`，各自完整 tree 均 `56f61a274a7e08526641123cb7f9853f9ebb46f4`；production/test/task blob同 `8b3e78ff8d97493e41dea23f7487e5fc27c04137` / `74ec9c549f69519e1a04a63098435b96a39b5b9e` / `fcc35d7202a39446f4a9aa3e22da40f112fbc8b3`。本PM完整实读三路径增量，只有两处生产条件，逆向还原后原生产文件逐字同版；签名/原成功/恢复/不可用/各writer和public wrapper保持。三路径allowlist/12118-byte冻结前缀/gofmt/diff-check及本地引用PASS，证据 `product-fixed.json`、`fixed-static.json`、`production-reversion.json`。
+
+[PM 独立验收](https://github.com/wcyws/xui/pull/1749#issuecomment-5924471187)在上述 fixed 原assigned树亲自 Go1.27.1/官方Xray26.7.28执行原ProductionSummary：**1 PASS、0 FAIL、0 SKIP，9.618s，exit0**，执行前后HEAD一致且clean。生产持久revision/Bundle与NodeDB/七字段policy/CycleUsage8/lifetime/raw/F01/Core/F05完整链上，无Previous/API错配read为unknown/空ID/nil stages/零观察零写；同原成功收据/confirmed/同boot的missing file为unchanged/旧ID、早期请求三字段/manifest/requested空，原一次Upsert真实成功，公共唯一四字段record succeeded而整体failed。原SQLite拒写保第一read PathError/包装与第二完整unchanged-record/DomainError/SQLite cause、原RunningRecord及已确认身份/指针nil，record Error恰第二项。仅一次新增成功UPDATE，含counting trigger的total_changes增量2；完整策略/计数/F05/有效文件/原始旧wire及ReadCurrentBundle选择保持。原双record与中间restore、4+4/7+7不同boot、F05/策略/恢复/不可用、total_changes8/16/15及Stop/Start11保持。证据 `acceptance.json`、`pm-production-summary.log`。
+
+Worker delivery481已由本PM独立accepted；原首turn自然completed/error=null、最后final_answer现场核实，证据 `worker-natural-final.json`。唯一PR的fixed→final仅本README，最终commit/tree与原产品/任务blob、产品合并和精确归档/干净树终态由 tracking #41 最终包定位。PM负责全部Worker收口，Supervisor仅验高层PM成果。本片无业务删除/新债；其他早期失败身份与真实直接consumer仍归后继PM08，公共caller仍仅测试。
+
 ### 固定验收 #1741：同次目标校验公共阶段
 
 正式 PM08-1741 直属 SUPERVISOR，任务 [#1741](https://github.com/wcyws/xui/issues/1741)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1744](https://github.com/wcyws/xui/pull/1744)/分支 `codex/pm08-n08-f06-next-1741`。沿用户明确移交的原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，初 clean HEAD `f631c027b0eada0a969399df880187375dcef86a`，产品基线 `de5627288a5c0c250eb8652070471c6f51596ab7`；PM thread `01a0f55a-09e9-7631-8db4-a225407b6594` / turn `01a0f55a-0aba-7c80-9d86-5204a7fc0ac3`，App Server/turn_context 双核实际 gpt-6.1-sol/max、danger-full-access/never，capi 自有环境/config/auth/sudo root。历史56直属Role均accepted，本任务新 Worker 由本PM独占管理，不唤醒旧 Role。
