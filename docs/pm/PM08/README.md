@@ -148,11 +148,13 @@
 
 本正式 PM `PM08-1751` 直属 SUPERVISOR，tracking #41；原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` 明确移交使用，唯一产品分支 `codex/pm08-n08-f06-next-1751`，产品基线 `c895179e27362347428ccdf3dd9ca53f0755fec2`，clean初始HEAD `7e0f9186391d9a1a8fafb65beb1d3012bfbcade3`。PM thread `01a0f5ad-3294-71d2-b012-f8f17860e7df` / turn `01a0f5ad-3375-7201-ad49-6dfa4ecb575c`，App Server及Supervisor启动现场核 gpt-6.1-sol/max、never/full、capi HOME/config/auth与sudo root。实际CODEX_HOME=/home/capi/.codex；指派config-auth不存在，未变更既有认证/daemon。
 
-完整适用职责/框架/PRODUCT/原Function/provider/consumer/必要Reference已读，唯一 [冻结任务](workers/n08-f06-target-failure-1751.md) 选择当前 target校验拒绝后的准确unchanged，尚未派Worker。真实公共caller只有原入口测试，直接Agent/IPC会越本轮路径；不扩整个Apply或全部失败记录。没有关键业务/owner冲突，不为普通技术等待审批。
+完整适用职责/框架/PRODUCT/原Function/provider/consumer/必要Reference已读，唯一 [冻结任务](workers/n08-f06-target-failure-1751.md) 选择当前 target校验拒绝后的准确unchanged，唯一 [产品PR #1754](https://github.com/wcyws/xui/pull/1754) 已建立。真实公共caller只有原入口测试，直接Agent/IPC会越本轮路径；不扩整个Apply或全部失败记录。没有关键业务/owner冲突，不为普通技术等待审批。
 
 Supervisor #1753纯global最新源 `281fef2d647d935420df0c0dfdd67dd19e6d0362` 已fetch、完整实读四文件及两文件增量、原树ff同SHA，tree `f868f6506180e7322e32ef5768c0493219c9bdfe`；STATUS `0c7fd41173aedea1aeaf80c28101e3e9ed8cc106`、接续 `b699a9cf1a68222b7a775116ca6696fd1883bf0f`、用户原文 `7a1457ace060472adae1f6b782cbb65051a8c233`、archive索引 `e918fa40d13fe693de148e687cbfa1e5a3c2b5ee` 的工作/HEAD/source逐项一致，handled484。仅携带，不改/merge global PR；下级启动时取本实际源。
 
 本轮自然Reserve核验：#287需新已接收Reference manifest ID、本片复用原pin；#288需相关稳定UI DTO、本片无UI DTO；#289需PM16已接受asset brief、本片无brief；#292需PM15已接受formatter/format、本片无formatter。Apply/限制执行主线禁投，相关触发未满足；`Zcode: none(287无新ReferenceID/288无UI DTO/289无PM16 brief/292无PM15 formatter，Apply禁投)`。实际GitHub原文/标签证据在 `/work/xui/.local/pm08-next-1751/`，不把队列数量写入协议。
+
+唯一正式 `WORKER-PM08-1751` 已从冻结 `d781cc5f9f4621540627c60f907177149ed52ff4` / tree `20b90936fe9889c4be0d34fbabed354f3f5f627c` 在 `/work/xui/.worktrees/pm08-n08-f06-target-failure-worker-1751` clean detached非空启动；thread `01a0f5bf-79b4-7b91-bc3b-d37036f2a3e3` / 首turn `01a0f5bf-7a9d-7213-bcf5-f746531de548`。App Server/实际turn_context双核 gpt-6.1-sol/high、danger-full-access/never与assigned cwd，rollout落盘且跨provider列表精确可见。create仅一次，注册parent为本PM；Worker首次fresh实读取版尚待原Role报告，创建响应不当作实读/交付。实际证据 `/work/xui/.local/pm08-next-1751/worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。
 
 共享.local/c002锁/PM17六refs和旧bundle/role-probe/四zcode heads/#1498/早期额度失败及其他归档树保全；只创建本片唯一Worker detached树。产品merge、领域收口和Worker自然archive/干净树回收均由本PM，Supervisor仅核PM高层生命周期；最终本原树clean detached同步main后保留。
 
