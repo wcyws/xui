@@ -122,6 +122,28 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 		}
 		stages = append(stages, stage)
 	}
+	if recorded := outcome.RunningRecord.Recorded; recorded != nil || outcome.RunningRecord.FailurePhase == "record" {
+		stage := bundle.StageResult{
+			Name:   bundle.StageRecord,
+			Status: bundle.StatusSucceeded,
+			Detail: map[string]string{
+				"revision_id":         manifest.RevisionID,
+				"running_revision_id": manifest.RevisionID,
+				"runtime_state":       string(bundle.RuntimeStateApplied),
+				"recorded":            strconv.FormatBool(recorded != nil),
+			},
+		}
+		if recorded == nil {
+			stage.Status = bundle.StatusFailed
+			failedError := err
+			// Keep the complete original application cause of this write.
+			if joined, ok := err.(interface{ Unwrap() []error }); ok {
+				failedError = joined.Unwrap()[0]
+			}
+			stage.Error = failedError.Error()
+		}
+		stages = append(stages, stage)
+	}
 	if recovery := outcome.Recovery; recovery != nil {
 		stage := bundle.StageResult{
 			Name:   bundle.StageRestore,
@@ -138,6 +160,25 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 			stage.Status = bundle.StatusFailed
 			// FailureOutcome joins the recovery error second, after the
 			// application error and before any observation error.
+			stage.Error = err.(interface{ Unwrap() []error }).Unwrap()[1].Error()
+		}
+		stages = append(stages, stage)
+	}
+	if outcome.RuntimeState == bundle.RuntimeStateUnchanged || outcome.RuntimeState == bundle.RuntimeStateRestored {
+		stage := bundle.StageResult{
+			Name:   bundle.StageRecord,
+			Status: bundle.StatusSucceeded,
+			Detail: map[string]string{
+				"revision_id":         manifest.RevisionID,
+				"running_revision_id": outcome.RunningRevisionID,
+				"runtime_state":       string(outcome.RuntimeState),
+				"recorded":            strconv.FormatBool(outcome.FailureRecorded != nil),
+			},
+		}
+		if outcome.FailureRecorded == nil {
+			stage.Status = bundle.StatusFailed
+			// FailureOutcome joins this writer's full cause second, after
+			// the application error; the observed runtime fact remains.
 			stage.Error = err.(interface{ Unwrap() []error }).Unwrap()[1].Error()
 		}
 		stages = append(stages, stage)
