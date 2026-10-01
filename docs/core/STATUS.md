@@ -4,11 +4,15 @@
 
 ## 当前协调与工作方式
 
-新正式Supervisor `01a0f601-b834-7900-b163-6eb956bb2562` 已真实fresh取得#1758最终6de54af1及12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新续turn自然completed/error=null/最后final明确交权且无活动工作后才takeover并精确归档跨provider读回；[#1760](https://github.com/wcyws/xui/issues/1760)已关闭。完整[本轮接续](../archive/2026-10-01_POLICY_REJECTION_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)保全。60直属历史Role全accepted/inbox空；前任停派不延伸本任。
+新正式Supervisor `01a0f601-b834-7900-b163-6eb956bb2562` 已完成真实fresh、创建者自然交权后接管/精确归档及本轮真实产品。actual Astra/medium、完全访问never/capi自有环境；[#1760](https://github.com/wcyws/xui/issues/1760)已关闭。[本轮接续](../archive/2026-10-01_POLICY_REJECTION_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)保全。61直属Role全accepted、inbox空，无在途下级。
 
-当前[PM08 #1761](https://github.com/wcyws/xui/issues/1761)/唯一[Draft #1764](https://github.com/wcyws/xui/pull/1764)已自主冻结为检查前限制评估失败的unchanged：只将`Matched.FailurePhase=evaluate`纳入原成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot gate与零manifest例外，空请求一次原失败writer，原evaluate/counter/观察/writer完整cause及validate→record/整体failed保持。仅两个生产条件及直接必要ProductionSummary增量，provider/public wrapper保持；公共Apply实际caller仍仅测试。完整[唯一任务](https://github.com/wcyws/xui/blob/d00536a2c29936aa428db88b5a0da7e87310b31b/docs/pm/PM08/workers/n08-f06-evaluate-failure-1761.md)由PM维护。冻结d00536a2、PM启动README578c6370已提交；唯一Worker由PM真实启动并独占管理/验收合并，创建不等交付。Supervisor完整实读新冻结/README增量、必要N06-F01合同及counter/OpenStateDB原provider和#1741全文，未发现跨owner缺口，不重派Reviewer。全局唯一[#1762](https://github.com/wcyws/xui/issues/1762)/[#1763](https://github.com/wcyws/xui/pull/1763)由Supervisor负责。无新删除授权或债；Zcode none。
+[PM08 #1761](https://github.com/wcyws/xui/issues/1761)/[产品 #1764](https://github.com/wcyws/xui/pull/1764)已由PM独立验收并合并`41464078c0e43298ae61f9239565c3a65680c45e`：只将检查前`Matched.FailurePhase=evaluate`纳入原成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot gate及零manifest例外。合法候选经原F01/准确node CounterRepo读取失败时，门槛成立才unchanged旧ID、空请求一次原失败writer；缺证unknown空ID零写，原evaluate/观察/writer完整cause及validate→真实record/整体failed保持。两生产条件、public wrapper/provider不改；完整[唯一任务](../pm/PM08/workers/n08-f06-evaluate-failure-1761.md)与PM README随产品入main，实际public caller仍仅测试，完整ApplyBundle/AgentIPC等边界未越过。
 
-用户本轮后续指定“本轮完成后我手动交接(不打断现有工作)”：当前#1761产品与#1762/#1763全局收口继续，完成后不再派新产品或创建继任Supervisor，由用户手动交接；不把本轮停派延伸后任。
+PM亲自clean fixed官方Xray/真实NodeDB ProductionSummary **1PASS/0FAIL/0SKIP，package9.690s**；Supervisor完整实读原链/新冻结/已提交产品和test增量/最终README/独立日志，核fixed→final仅README、final与merge同tree和产品/task同blob，不复跑终验。[高层accepted514](https://github.com/wcyws/xui/issues/1761#issuecomment-5927366245)已登记；PM原turn自然completed/error=null/最后final后精确归档并跨provider读回。Worker513由PM独占accepted/自然final/归档和clean树正常回收；唯一产品local/remote/tracking分支已无，原PM树clean detached产品main保留供后继，最终文档同步状态见本轮终包。
+
+全局[#1762](https://github.com/wcyws/xui/issues/1762)/[#1763](https://github.com/wcyws/xui/pull/1763)保全9140字符启动原文及20字符后续原话（均含原结尾LF），仅同步N08-F06/F07六语义字段/对应MD和本轮STATUS/接续；其他532CSV原行、807edges、其他Function MD与产品/PM保持。全局在途版本经PM及其Worker实际fetch/read/集成回执；最终收口时下级均已自然结束，不为纯docs重启。Zcode四label空、四Reserve无本片输入且Apply禁投，none；无新删除授权或债。
+
+用户本轮后续指定“本轮完成后我手动交接(不打断现有工作)”：当前产品已完成，完成本轮全局收口后停止新派发，不创建继任Supervisor，由用户手动交接；不把本轮停派延伸后任。
 
 以下为前轮完成事实。
 
