@@ -109,6 +109,7 @@
 
 ## 当前领域合同
 
+- [#1751 当前冻结](workers/n08-f06-target-failure-1751.md)：仅 target 校验失败在原成功 RunningRecord收据/连续独占无Core或config mutation/同库/当前confirmed/同boot全部成立时，复用原unchanged观察与一次失败Upsert。原零manifest与公共Node/请求/Core身份、requested空保持；整体failed，validate只投影原application分支，record只投影原失败写入事实/第二cause。read/其他早期拒绝/候选四阶段/restore/双record保持，actual ApplyMatchedBundle caller仍仅测试；精确签名、输入输出、gate、路径及最小证明见唯一任务。
 - [#1741 已固定验收](workers/n08-f06-validate-stage-1741.md)：仅给既有 ApplyMatchedBundle 的同次目标校验增加首个 validate 阶段；原 matched 的 target 为 failed，input/policy/evaluate/install 或 retained manifest 为 succeeded，read/外层未调用不造阶段。Detail 只取 retained revision_id，早期可空；不重读或借旧身份。原四候选/record/restore 的内容和相对顺序、一次 FailureOutcome/至多一次恢复、原 Outcome/error/全部 causes、metadata/整体状态和持久边界保持。校验成功只证该阶段，actual caller 仍仅测试；精确签名/条件/错误与最小证明见唯一任务。
 - [#1736 已固定验收](workers/n08-f06-record-stage-1736.md)：现有 ApplyMatchedBundle 仅投影原真实 record 尝试；候选 Recorded 非 nil 或 FailurePhase=record 才在候选阶段后、restore 前有一个 record。unchanged/restored 的原失败结果 Upsert 在 restore 后（若存在）有一个 record。原指针非 nil 才是该次持久成功，拒写分别保原 application/顶层 Join 第一项与 unchanged-record/restored-record 的第二项完整 cause。可有两个同名 record 表示实际两次尝试，按原顺序保事实，不新增执行/写入/恢复/状态来源；完整输入输出及 Detail 只在唯一任务。整体 Status/运行 ID、四候选与 restore、Previous 连续独占同 boot、unknown/unavailable 空 ID及 confirmed恢复选源保持。record 成功只证持久事实，其余 consumer/完整 Apply/其他失败身份/Agent/IPC/周期仍后继。
 - [#1731 已固定验收](workers/n08-f06-restore-stage-1731.md)：ApplyMatchedBundle 原一次 FailureOutcome/四候选阶段保持，仅在原 Recovery 非 nil 时公开一个 restore。Restored 才 succeeded；失败 Error 为原顶层 Join 第二项恢复 cause，Detail 仅原 recovery revision_id/restored 与非空 failure_phase。后续失败记录写错不反写恢复成功，nil 不造阶段；完整恢复部分事实仍在 Outcome。无新增执行/观察/状态来源，原记录点的公共投影已由#1736交付；完整 RecordDeployment/其他必要阶段、真实 consumer/ApplyBundle/Agent/IPC及其他失败身份记录仍由 PM08后继。
@@ -142,6 +143,18 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 当前 #1751：目标校验失败 unchanged 最薄片
+
+本正式 PM `PM08-1751` 直属 SUPERVISOR，tracking #41；原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` 明确移交使用，唯一产品分支 `codex/pm08-n08-f06-next-1751`，产品基线 `c895179e27362347428ccdf3dd9ca53f0755fec2`，clean初始HEAD `7e0f9186391d9a1a8fafb65beb1d3012bfbcade3`。PM thread `01a0f5ad-3294-71d2-b012-f8f17860e7df` / turn `01a0f5ad-3375-7201-ad49-6dfa4ecb575c`，App Server及Supervisor启动现场核 gpt-6.1-sol/max、never/full、capi HOME/config/auth与sudo root。实际CODEX_HOME=/home/capi/.codex；指派config-auth不存在，未变更既有认证/daemon。
+
+完整适用职责/框架/PRODUCT/原Function/provider/consumer/必要Reference已读，唯一 [冻结任务](workers/n08-f06-target-failure-1751.md) 选择当前 target校验拒绝后的准确unchanged，尚未派Worker。真实公共caller只有原入口测试，直接Agent/IPC会越本轮路径；不扩整个Apply或全部失败记录。没有关键业务/owner冲突，不为普通技术等待审批。
+
+Supervisor #1753纯global最新源 `281fef2d647d935420df0c0dfdd67dd19e6d0362` 已fetch、完整实读四文件及两文件增量、原树ff同SHA，tree `f868f6506180e7322e32ef5768c0493219c9bdfe`；STATUS `0c7fd41173aedea1aeaf80c28101e3e9ed8cc106`、接续 `b699a9cf1a68222b7a775116ca6696fd1883bf0f`、用户原文 `7a1457ace060472adae1f6b782cbb65051a8c233`、archive索引 `e918fa40d13fe693de148e687cbfa1e5a3c2b5ee` 的工作/HEAD/source逐项一致，handled484。仅携带，不改/merge global PR；下级启动时取本实际源。
+
+本轮自然Reserve核验：#287需新已接收Reference manifest ID、本片复用原pin；#288需相关稳定UI DTO、本片无UI DTO；#289需PM16已接受asset brief、本片无brief；#292需PM15已接受formatter/format、本片无formatter。Apply/限制执行主线禁投，相关触发未满足；`Zcode: none(287无新ReferenceID/288无UI DTO/289无PM16 brief/292无PM15 formatter，Apply禁投)`。实际GitHub原文/标签证据在 `/work/xui/.local/pm08-next-1751/`，不把队列数量写入协议。
+
+共享.local/c002锁/PM17六refs和旧bundle/role-probe/四zcode heads/#1498/早期额度失败及其他归档树保全；只创建本片唯一Worker detached树。产品merge、领域收口和Worker自然archive/干净树回收均由本PM，Supervisor仅核PM高层生命周期；最终本原树clean detached同步main后保留。
 
 ### 固定验收 #1746：读取失败后的真实 unchanged
 
