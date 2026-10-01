@@ -1,14 +1,20 @@
 # XUI 当前状态
 
-最近核对：2026-09-30。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-10-01。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前协调与工作方式
 
-新正式 Supervisor `01a0f26c-ea34-7e90-a3c6-2e4c876eeade` 已真实 fresh 取得 #1718 最终 b8e3e5d1/12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null/最后 final 交权后才 takeover 原 SUPERVISOR、精确归档跨 provider 读回。52 直属历史 Role accepted、inbox 空，[#1720](https://github.com/wcyws/xui/issues/1720) CLOSED；[本轮记录](../archive/2026-09-30_APPLY_NEXT_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)已保全。
+新正式 Supervisor `01a0f26c-ea34-7e90-a3c6-2e4c876eeade` 已真实fresh取得#1718最终b8e3e5d1/12canonical，实际Astra/medium、完全访问/never、capi自有环境。创建者原turn自然completed/error=null/最后final交权后才takeover、精确归档跨provider读回；[#1720](https://github.com/wcyws/xui/issues/1720)CLOSED，[本轮记录](../archive/2026-09-30_APPLY_NEXT_CONTINUATION.md)/[原文及10月1日继续](../archive/2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)保全。PM/Worker额度403后依用户“继续”各沿原thread恢复，未替代Role。
 
-[新 PM08 #1721](https://github.com/wcyws/xui/issues/1721) 已自主冻结66ed6e6d的同次F05公共reconcile-limits阶段：只投影候选原Report，RevisionID非空表示调用，Complete才succeeded；Error取原application分支，Detail仅revision/complete/动作与已写数及非空boot。后续写入/恢复不反写，不混候选。原公共汇总/check-config/apply-config、一次执行/Outcome/error/恢复及策略计数保持；其他阶段/真实consumer/完整Apply仍后继，不把Previous连续窗口当跨调用身份。PM独占Worker与产品验收合并，全局由[#1722/#1723](https://github.com/wcyws/xui/pull/1723)维护；前任停派不延伸本任。
+[PM08 #1721](https://github.com/wcyws/xui/issues/1721) CLOSED/[#1724](https://github.com/wcyws/xui/pull/1724) MERGED `2e61865c`：现有ApplyMatchedBundle只追加候选同次F05 reconcile-limits，Report.RevisionID非空才生成、Complete才succeeded；failed Error只取原application分支/顶层Join第一项，保F05全部cause。Detail原revision_id/complete/动作与记录长度，非空CoreBootID才有core_boot_id。后续policy/source/record/恢复不反写，Recovery.F05不混候选；原两阶段/一次执行/Outcome/error/metadata/整体状态和持久语义保持。
 
-2026-10-01用户明确继续：PM原turn额度403失败，原#1721/[产品#1724](https://github.com/wcyws/xui/pull/1724)仍OPEN；已按授权同thread续跑，实际新turn01a0f4d9，由PM处理原Worker。冻结/允许路径保持，不换Role、不将额度错误计为产品失败。
+[PM固定独立验收](https://github.com/wcyws/xui/pull/1724#issuecomment-5922286055)真实持久Controller CreateRevision/Bundle→NodeDB/完整策略/准确CycleUsage8累计raw/F01/官方Xray/F05，1PASS、0FAIL、0SKIP（6.119s）。真实F16 inbound拒写在4client提交后发生，候选与一次恢复各4报告/不同boot/总写数8，两原cause/unknown空ID/confirmed选源保持；后续applied writer错候选阶段仍成功，重开策略计数/原wire/F05保持。既有CompiledNode为seeded对象，受控Start非生产systemd/Agent；Supervisor实读已提交入口/直接验证/必要链，未复跑终验。
+
+Worker328ba969/PM固定a4fce33b各自treef1caa358；fixed→final3b8814d5仅README，final/merge2e61865c各自treea888cc8f，三产品/任务blob四版一致。[高层accepted438](https://github.com/wcyws/xui/issues/1721#issuecomment-5922349684)已登记。PM实际续turn01a0f4d9自然completed/error=null/最后final后精确归档跨provider读回；Worker437由PM独占accepted/自然final/归档/树回收。53直属历史Role全accepted、inbox空，无在途下级；产品分支/Worker目录及登记已无，原node-traffic clean detached产品合并版保留移交。
+
+global a8199c73同SHA实取；97d4→PMce855baa/Worker03f233fd、1c1c→PM3750f045/Worker5e5318e1三文档同源，README59ba→Worker6e29739f由PM核。ack428完整blob误抄已429及领域README纠正，无额外测试。原文与这些文档已随产品入main，最终全局[#1722/#1723](https://github.com/wcyws/xui/pull/1723)由Supervisor收口，继任实际取得，不唤醒已交Role。
+
+本任完成真实接手、新最薄产品及下级自然收口；跨额度续跑、长合同/提交验证阅读与多轮Role通信累积，按current route停止新增派遣并正式接续。继任fresh后继续下一最薄产品，不继承本任停派；其他必要阶段/真实consumer/完整ApplyBundle/Agent/IPC、其余失败身份记录和周期仍后继，不重复三个已交阶段、不把Previous连续窗口当跨调用身份。
 
 以下为此前完成事实，各轮“当前/停止新增派遣”仅对应历史时点。
 
@@ -292,8 +298,8 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 1. 其余Draft编辑/差异入口、UI与真实Profile来源；缺Profile时应保留真实解析错误。已有GET/PATCH/validate/compile不得重复派遣；模型校验不等于compiler对Core/API/raw patch的检查或Push接入。
 2. PM03→PM01同源Agent API配置传写；已有Agent config reader不能替代上游来源。
-3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；PM08当前已应用Bundle原始CoreConfig来源子片#1595已交，#1658已提供保留的production caller，读取已有#1665真实成功running结果，production读取caller已由#1672 RestoreConfirmedConfig接通；恢复primitive已交，#1679内部失败选择已消费，#1686恢复成功后的失败记录已交，#1693已交恢复错误后零MainPID即时不可用观察，#1701已交同成功收据/同boot下检查拒绝的unchanged/failed；#1706又交ApplyMatchedBundle一次执行及公共汇总/原Outcome-error直接消费，#1711/#1716现公开同次真实check-config及检查通过后的apply-config，未检查仍nil/早期manifest空；其他身份/失败分支和记录仍后继；F05可调用限制执行/重施加#1601已交；PM08同次有效候选准备#1608和运行用户读取#1616已交，reader已被#1624 F05消费，#1633 Install已生产调用Prepare并交有效文件置入/受控启动；Install已由#1642同次Bundle组合消费，#1644又接通成功安装结果到F05，#1651已生产消费同次成功结果提交匹配策略；#1658又接通同次原始来源保留；完整Prepare/Push/Apply编排、必要失败恢复/错误结果、真实运行回报及中心已应用确认仍缺；#1665成功运行记录已交。上传、检查、policy落库或unknown均不能冒充成功。
-4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；#1601 F05已组合VLESS/Hysteria/节点handler动作及enforcement报告，实现可调用的日常差异/重建后重施加；同次有效候选准备#1608、运行用户读取#1616及#1624 F05有效输入消费已交，F05已检查文件/boot/真实用户，#1633 Install已交候选检查/有效文件置入/受控启动，#1642同次Bundle策略/真实计数→F01→Install及#1644成功安装→F05生产内部组合与#1651成功后匹配策略提交已交；#1658同次原始来源保留及#1665成功运行记录已交；可调用恢复primitive已由#1672交付且#1679内部失败入口已消费；#1686已交真实恢复后的失败单例，#1693已交恢复错误后即时零PID不可用观察，#1701已交真实收据/同boot检查拒绝的unchanged/failed，#1706又交外层ApplyMatchedBundle汇总与原Outcome/error，#1711/#1716现公开同次真实check-config及检查通过后的apply-config；其余必要阶段/真实consumer、完整逐阶段wire及Apply其余身份/失败分支及错误记录、跨节点资格同步、Agent其余命令和周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
+3. PM17配置冻结/版本创建、PM06纯Bundle组装、PM07同次revision的四字段collection Bundle及#1497七字段匹配策略Bundle已交付；PM08当前已应用Bundle原始CoreConfig来源子片#1595已交，#1658已提供保留的production caller，读取已有#1665真实成功running结果，production读取caller已由#1672 RestoreConfirmedConfig接通；恢复primitive已交，#1679内部失败选择已消费，#1686恢复成功后的失败记录已交，#1693已交恢复错误后零MainPID即时不可用观察，#1701已交同成功收据/同boot下检查拒绝的unchanged/failed；#1706又交ApplyMatchedBundle一次执行及公共汇总/原Outcome-error直接消费，#1711/#1716/#1721现公开同次真实check-config、apply-config及候选F05 reconcile-limits，未检查仍nil/早期manifest空；其他身份/失败分支和记录仍后继；F05可调用限制执行/重施加#1601已交；PM08同次有效候选准备#1608和运行用户读取#1616已交，reader已被#1624 F05消费，#1633 Install已生产调用Prepare并交有效文件置入/受控启动；Install已由#1642同次Bundle组合消费，#1644又接通成功安装结果到F05，#1651已生产消费同次成功结果提交匹配策略；#1658又接通同次原始来源保留；完整Prepare/Push/Apply编排、必要失败恢复/错误结果、真实运行回报及中心已应用确认仍缺；#1665成功运行记录已交。上传、检查、policy落库或unknown均不能冒充成功。
+4. PM10中心全局B资格只读判定及同次编译产物/身份/资格的完整匹配策略组合、Bundle/Node单例持久接收及#1505节点A/#1511入站成员父限制/#1517最近B与本地到期纯判定、#1523 F01完整策略/准确周期组合均已交；#1601 F05已组合VLESS/Hysteria/节点handler动作及enforcement报告，实现可调用的日常差异/重建后重施加；同次有效候选准备#1608、运行用户读取#1616及#1624 F05有效输入消费已交，F05已检查文件/boot/真实用户，#1633 Install已交候选检查/有效文件置入/受控启动，#1642同次Bundle策略/真实计数→F01→Install及#1644成功安装→F05生产内部组合与#1651成功后匹配策略提交已交；#1658同次原始来源保留及#1665成功运行记录已交；可调用恢复primitive已由#1672交付且#1679内部失败入口已消费；#1686已交真实恢复后的失败单例，#1693已交恢复错误后即时零PID不可用观察，#1701已交真实收据/同boot检查拒绝的unchanged/failed，#1706又交外层ApplyMatchedBundle汇总与原Outcome/error，#1711/#1716/#1721现公开同次真实check-config、apply-config及候选F05 reconcile-limits；其余必要阶段/真实consumer、完整逐阶段wire及Apply其余身份/失败分支及错误记录、跨节点资格同步、Agent其余命令和周期装配仍缺。节点计数、四字段采集及七字段完整policy共用存储已有；中心A额度/模式及全局B额度/启用/到期repository与生产2010/2011已交付；单次采集、计数列表、贡献出口以及中心2012累计贡献事务入账repository已交付；持久账本读取repository、PM09 F04成功traffic步骤、PM01生产snapshot进程装配及PM09单节点SSH snapshot拉取入账子片已交付；C22-F01默认30秒调度及PM00正式Controller同库/共享SSH生产注入已交；完整F04 latest/history/applied、完整poll、重置、完整setter、F11→F12资格同步与完整账本调用链仍缺，不能混为同一存储能力。
 
 5. PM01 Agent健康查询的组件unhealthy结果尚未符合成功data保留目标：provider返回partial与error，公共IPC错误响应丢弃partial。目标仍以[API合同](../catalog/API_COMMANDS.md)和[PM01](../pm/PM01/README.md)为准；9月14日文档专项只记录差距，后继按实际依赖选择。
 
@@ -301,6 +307,6 @@ N10-F01 [#1361](https://github.com/wcyws/xui/pull/1361) 已交付只读 Linux �
 
 ## 协作与保全
 
-Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮#1716收口fresh四公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN；无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/恢复禁投，none。全局合并前观察41remote heads/36openPR（含本global），四无PRheads均指定保全；数量仅为该时点，不作live常量。
+Zcode公开协议继续启用，按[协议](ZCODE_COLLABORATION.md)自然调度/等待/收口核返回和Reserve，不专门找活、不声称后台通知。本轮#1721收口fresh四公开标签Issue/PR均空，Reserve287/288/289/292仍OPEN；无本片新Reference manifest ID/UI DTO/PM16 brief/PM15 formatter触发且Apply/限制执行禁投，none。全局合并前观察41remote heads/36openPR（含本global），四无PRheads均指定保全；数量仅为该时点，不作live常量。
 
 共享根在自然收口后同步origin/main；本地main名由旧归档managed树占用，使用本人唯一文档分支后回detached，不覆盖或删除旧树取名。存在他人未交付修改时先确认归属。c002曾在前任最终检查时目录缺失，已从完整校验归档恢复；本轮已核目录/锁/HEAD与tracked clean。原ref/完整归档、PM17六个preservation refs及旧stack依赖仍按明确保全要求保留，不能因旧说明删除而清理实体，也不能声称目录始终存在。具体保全证据由[既有公开记录](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)定位；使用前核对，历史任务状态不作为执行指令。
