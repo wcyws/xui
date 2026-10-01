@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+新正式 Supervisor `01a0f4eb-eb4e-7b71-a77b-ed4ed725d8a5` 已 fresh 取得 #1723 最终 f4e5268c/12 canonical；实际 Astra/medium、完全访问/never/capi 自有环境。创建者定向指出批量截断后，所需操作章节与证据已分批完整补读、ready 写真。前任最新续 turn01a0f4d9自然completed/error=null/最后final交权后才takeover、精确归档跨provider读回；53直属历史accepted/inbox空。[#1725](https://github.com/wcyws/xui/issues/1725)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RECONCILE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RECONCILE_TAKEOVER.md)保全。
+
+新 [PM08 #1726](https://github.com/wcyws/xui/issues/1726) 从其余必要阶段、实际直接consumer或剩余必要失败链自主冻结下一最薄产品；三个既有公共阶段/一次执行/原Outcome-error与持久语义保持。PM独占Worker/产品验收合并；Supervisor仅高层管理及全局[#1727](https://github.com/wcyws/xui/issues/1727)。PM08-1726 thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2` 已在原树c9dc8aa5真实非空启动；AppServer/turn_context双核Sol/max、完全访问/never及跨provider可见。PM已返回fresh/实际四blob并ff取得297969ee两文档；现自主冻结b685eb50，仅公开同次策略提交apply-policy，Applied或该层FailurePhase=policy才生成，原三个阶段/一次执行不变；具体任务和最小证明见本轮接续。完整Apply/Agent/IPC仍后继，前任停派不延伸本任。
+
+以下为前轮事实；旧“当前/停止新增派遣”只属于对应历史时点。
+
 新正式 Supervisor `01a0f26c-ea34-7e90-a3c6-2e4c876eeade` 已真实fresh取得#1718最终b8e3e5d1/12canonical，实际Astra/medium、完全访问/never、capi自有环境。创建者原turn自然completed/error=null/最后final交权后才takeover、精确归档跨provider读回；[#1720](https://github.com/wcyws/xui/issues/1720)CLOSED，[本轮记录](../archive/2026-09-30_APPLY_NEXT_CONTINUATION.md)/[原文及10月1日继续](../archive/2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)保全。PM/Worker额度403后依用户“继续”各沿原thread恢复，未替代Role。
 
 [PM08 #1721](https://github.com/wcyws/xui/issues/1721) CLOSED/[#1724](https://github.com/wcyws/xui/pull/1724) MERGED `2e61865c`：现有ApplyMatchedBundle只追加候选同次F05 reconcile-limits，Report.RevisionID非空才生成、Complete才succeeded；failed Error只取原application分支/顶层Join第一项，保F05全部cause。Detail原revision_id/complete/动作与记录长度，非空CoreBootID才有core_boot_id。后续policy/source/record/恢复不反写，Recovery.F05不混候选；原两阶段/一次执行/Outcome/error/metadata/整体状态和持久语义保持。
