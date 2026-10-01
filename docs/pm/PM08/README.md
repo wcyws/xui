@@ -153,6 +153,8 @@
 
 未合并global PR#1758最新纯文档源 `c4fb7c5117a24fb7a37b5b91af7791b4d772ff40` 的STATUS/AFTER_TARGET两文件完整增量已读，原树ff同SHA/tree `8116407262b5642b31eee901df1c0214d8540149`；四工作/HEAD/source blob分别 STATUS `cec5d215e2d7cfc92afd2f075acbabeb4c22d14c`、AFTER_TARGET `add50d82770a13b79e9df82956ca61541c4f99d9`、USER_AFTER_TARGET `688802d21aebecd83618f1a0f5fb48c79aa6e49d`、archive索引 `686596881bbfe3831d4ffdf58e33869eb99ce243`，handled494已明确回执。仅携带不改/合并global；唯一Worker从本实际新版冻结创建，实际取版与配置另核。
 
+冻结提交 `3a892899f4659b2f385c6f6c657333dfa4b74c6f` / tree `146b9dd45d28c591049dcafdfadf7deecc49deab`，唯一[产品 PR #1759](https://github.com/wcyws/xui/pull/1759)。本PM只创建一个正式 `WORKER-PM08-1756`，clean detached `/work/xui/.worktrees/pm08-n08-f06-policy-failure-worker-1756`；真实 thread `01a0f5ee-193a-75d1-afc0-8012dfd49de6` / 首turn `01a0f5ee-1a24-7f10-b5a5-b5535a4b0d34`，rollout存在，App Server与实际turn_context双核 gpt-6.1-sol/high、never/full及cwd。跨provider持久列表精确可见。首fresh实际读取/取得版本另由Worker回执，不把创建当实读或交付；本README启动增量由PM发布并负责当时未完成Worker实际同步。
+
 Zcode: **none**（Reserve287无新ReferenceID、288无UI DTO、289无PM16 brief、292无PM15 formatter；Apply/限制执行禁投）。四Reserve原文/当前标签已实读，不找活或等待。真实完成证据、PM独立fixed/final/merge、精确catalog owner建议、唯一Worker accepted/自然final/archive及clean树回收和产品分支清理随后原位记录；保全资源保持，原PM树最终clean detached同步main留Supervisor再分配。
 
 ### 固定验收 #1751：目标校验失败 unchanged 最薄片
