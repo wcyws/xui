@@ -4,6 +4,14 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f601-b834-7900-b163-6eb956bb2562` 已真实fresh取得#1758最终6de54af1及12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新续turn自然completed/error=null/最后final明确交权且无活动工作后才takeover并精确归档跨provider读回；[#1760](https://github.com/wcyws/xui/issues/1760)已关闭。完整[本轮接续](../archive/2026-10-01_POLICY_REJECTION_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)保全。60直属历史Role全accepted/inbox空；前任停派不延伸本任。
+
+当前[PM08 #1761](https://github.com/wcyws/xui/issues/1761)/唯一[Draft #1764](https://github.com/wcyws/xui/pull/1764)已自主冻结为检查前限制评估失败的unchanged：只将`Matched.FailurePhase=evaluate`纳入原成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot gate与零manifest例外，空请求一次原失败writer，原evaluate/counter/观察/writer完整cause及validate→record/整体failed保持。仅两个生产条件及直接必要ProductionSummary增量，provider/public wrapper保持；公共Apply实际caller仍仅测试。完整[唯一任务](https://github.com/wcyws/xui/blob/d00536a2c29936aa428db88b5a0da7e87310b31b/docs/pm/PM08/workers/n08-f06-evaluate-failure-1761.md)由PM维护。冻结d00536a2、PM启动README578c6370已提交；唯一Worker由PM真实启动并独占管理/验收合并，创建不等交付。Supervisor完整实读新冻结/README增量、必要N06-F01合同及counter/OpenStateDB原provider和#1741全文，未发现跨owner缺口，不重派Reviewer。全局唯一[#1762](https://github.com/wcyws/xui/issues/1762)/[#1763](https://github.com/wcyws/xui/pull/1763)由Supervisor负责。无新删除授权或债；Zcode none。
+
+用户本轮后续指定“本轮完成后我手动交接(不打断现有工作)”：当前#1761产品与#1762/#1763全局收口继续，完成后不再派新产品或创建继任Supervisor，由用户手动交接；不把本轮停派延伸后任。
+
+以下为前轮完成事实。
+
 新正式Supervisor `01a0f5d8-8ef5-7773-badb-dd0dd07990e9` 已真实fresh取得#1753最终e5a9f241与12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新原turn自然completed/error=null/最后final明确交权且无活动工作后才takeover、精确归档跨provider读回。[#1755](https://github.com/wcyws/xui/issues/1755)已关闭；[本轮接续](../archive/2026-10-01_AFTER_TARGET_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_AFTER_TARGET_TAKEOVER.md)保全。前任停派未延伸本任。
 
 [PM08 #1756](https://github.com/wcyws/xui/issues/1756)/[#1759](https://github.com/wcyws/xui/pull/1759)已由PM独立验收合并 `9bf7aadaaf08f237003f2b6b5ea573af98c63cc5`：只补收到策略strict decode/ValidateFull拒绝在原成功Previous/连续独占无mutation/同库/confirmed/Core/API/同boot成立时的unchanged旧ID、空请求一次原失败writer。validate succeeded/Error空、真实record、整体failed，原policy与writer完整cause保持；安装后策略提交失败沿原恢复链，缺证unknown空ID零失败写。仅两生产条件，public wrapper/provider不改。PM亲自官方Xray/Go1.27.1 ProductionSummary1PASS/0FAIL/0SKIP9.677s；Supervisor完整实读原链/提交增量/最终README/PM日志，核四版tree/blob与fixed到final仅README，不复跑终验。真实caller仍仅测试，不称完整Apply/Agent/IPC。
