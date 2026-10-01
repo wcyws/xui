@@ -147,7 +147,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		}
 		want := []bundle.StageResult{{Name: bundle.StageCheckConfig, Status: status, Error: message, Detail: detail}}
 		stages := got.Apply.Stages
-		if status == bundle.StatusSucceeded && len(stages) == 2 {
+		if status == bundle.StatusSucceeded && len(stages) >= 2 {
 			stages = stages[:1]
 		}
 		if !reflect.DeepEqual(stages, want) {
@@ -162,14 +162,34 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 			detail["rebuilt_pid"] = strconv.Itoa(install.RebuiltStatus.PID)
 		}
 		want := bundle.StageResult{Name: bundle.StageApplyConfig, Status: status, Error: message, Detail: detail}
-		if len(got.Apply.Stages) != 2 || got.Apply.Stages[0].Name != bundle.StageCheckConfig || !reflect.DeepEqual(got.Apply.Stages[1], want) {
+		stageCount := 2
+		if got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.RevisionID != "" {
+			stageCount = 3
+		}
+		if len(got.Apply.Stages) != stageCount || got.Apply.Stages[0].Name != bundle.StageCheckConfig || !reflect.DeepEqual(got.Apply.Stages[1], want) {
 			t.Fatalf("apply stages=%+v want=%+v", got.Apply.Stages, want)
+		}
+	}
+	assertReconcileStage := func(got MatchedBundleApplyResult, revision string, status bundle.Status, message string, recordedCount int) {
+		t.Helper()
+		report := got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement
+		detail := map[string]string{
+			"revision_id": revision, "complete": strconv.FormatBool(status == bundle.StatusSucceeded),
+			"action_count": "0", "recorded_count": strconv.Itoa(recordedCount),
+		}
+		if report.CoreBootID != "" {
+			detail["core_boot_id"] = report.CoreBootID
+		}
+		want := bundle.StageResult{Name: bundle.StageReconcileLimits, Status: status, Error: message, Detail: detail}
+		if len(got.Apply.Stages) != 3 || !reflect.DeepEqual(got.Apply.Stages[2], want) {
+			t.Fatalf("reconcile stages=%+v want=%+v", got.Apply.Stages, want)
 		}
 	}
 	old, err := ApplyMatchedBundle(ctx, input)
 	assertSummary(old, err, oldID, oldID, bundle.RuntimeStateApplied)
 	assertCheckStage(old, oldID, bundle.StatusSucceeded, true, 0, "")
 	assertApplyStage(old, bundle.StatusSucceeded, "")
+	assertReconcileStage(old, oldID, bundle.StatusSucceeded, "", 7)
 	if err != nil || old.Outcome.RunningRecord.Recorded == nil || old.Outcome.Recovery != nil ||
 		old.Outcome.FailureRecorded != nil || !old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
 		runtime.stops != 1 || runtime.starts != 1 {
@@ -302,6 +322,66 @@ BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
 
 	input.Previous = nil
 	input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	// Both the candidate and its one real recovery reach F16 after committing
+	// four client rows. Reject the next inbound write without undoing those rows.
+	if _, err := db.Exec(`CREATE TRIGGER reject_reconcile_inbound BEFORE UPDATE ON enforcement_states
+WHEN NEW.scope_type = 'inbound'
+BEGIN SELECT RAISE(ABORT, 'reconcile inbound writer failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	var changesBefore, changesAfter int
+	if err := db.QueryRow("SELECT total_changes()").Scan(&changesBefore); err != nil {
+		t.Fatal(err)
+	}
+	clearCommands()
+	partial, partialErr := ApplyMatchedBundle(ctx, input)
+	assertSummary(partial, partialErr, nextID, "", bundle.RuntimeStateUnknown)
+	assertCheckStage(partial, nextID, bundle.StatusSucceeded, true, 0, "")
+	assertApplyStage(partial, bundle.StatusSucceeded, "")
+	joined, ok = partialErr.(interface{ Unwrap() []error })
+	partialPolicy := partial.Outcome.RunningRecord.SourceRetention.PolicyCommit
+	partialRecovery := partial.Outcome.Recovery
+	var candidateCause, recoveryCause *sqlite.Error
+	if !ok || len(joined.Unwrap()) != 2 || !errors.As(joined.Unwrap()[0], &candidateCause) ||
+		!errors.As(joined.Unwrap()[1], &recoveryCause) || !strings.Contains(candidateCause.Error(), "reconcile inbound writer failure") ||
+		!strings.Contains(recoveryCause.Error(), "reconcile inbound writer failure") ||
+		!strings.Contains(joined.Unwrap()[0].Error(), "deploy.InstallMatchedBundleWithEnforcement phase=enforcement") ||
+		!strings.Contains(joined.Unwrap()[0].Error(), "quota: ApplyEnforcementPlan: record inbound") ||
+		!strings.Contains(joined.Unwrap()[1].Error(), "deploy.RestoreConfirmedConfig phase=enforcement") ||
+		!errors.Is(partialErr, &derrors.DomainError{Code: enforcement.CodeEnforcementRepoUpsertFailed}) ||
+		partial.Outcome.RunningRecord.FailurePhase != "enforcement" || partialPolicy.FailurePhase != "enforcement" ||
+		partialPolicy.Matched.FailurePhase != "" || partialPolicy.Policy.Applied || partial.Outcome.RunningRecord.SourceRetention.SourceRetained ||
+		partial.Outcome.RunningRecord.Recorded != nil || partial.Outcome.FailureRecorded != nil ||
+		partialPolicy.Enforcement.Complete || partialPolicy.Enforcement.RevisionID != nextID ||
+		partialPolicy.Enforcement.CoreBootID == "" || len(partialPolicy.Enforcement.Actions) != 0 ||
+		!reflect.DeepEqual(partialPolicy.Enforcement.Recorded, old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Recorded[:4]) ||
+		partialRecovery == nil || partialRecovery.Restored || partialRecovery.FailurePhase != "enforcement" ||
+		partialRecovery.RevisionID != oldID || partialRecovery.Enforcement.RevisionID != oldID || partialRecovery.Enforcement.Complete ||
+		partialRecovery.Enforcement.CoreBootID == "" || partialRecovery.Enforcement.CoreBootID == partialPolicy.Enforcement.CoreBootID ||
+		len(partialRecovery.Enforcement.Actions) != 0 || !reflect.DeepEqual(partialRecovery.Enforcement.Recorded, partialPolicy.Enforcement.Recorded) ||
+		runtime.stops != 3 || runtime.starts != 3 {
+		t.Fatalf("real F05 partial failure lost candidate facts or causes: phase=%s err=%v", partial.Outcome.RunningRecord.FailurePhase, partialErr)
+	}
+	assertReconcileStage(partial, nextID, bundle.StatusFailed, joined.Unwrap()[0].Error(), 4)
+	if err := db.QueryRow("SELECT total_changes()").Scan(&changesAfter); err != nil || changesAfter-changesBefore != 8 {
+		t.Fatalf("partial candidate/recovery committed writes=%d err=%v", changesAfter-changesBefore, err)
+	}
+	assertCommands("stop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nstop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\n")
+	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
+		t.Fatal("partial F05 failure overwrote confirmed recovery source")
+	}
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 1 {
+		t.Fatalf("partial F05 wrote a running record: writes=%d err=%v", writes, err)
+	}
+	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, beforeActive) {
+		t.Fatal("partial F05 recovery lost old effective config")
+	}
+	if _, err := os.Stat(currentBundlePath(dbPath, nextID)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("partial F05 retained an unconfirmed candidate source")
+	}
+	if _, err := db.Exec("DROP TRIGGER reject_reconcile_inbound"); err != nil {
+		t.Fatal(err)
+	}
 	// Reject only the real successful running write after Install/F05/policy/
 	// source have completed. The unchanged receipt's uses have all ended.
 	if _, err := db.Exec(`CREATE TRIGGER reject_applied_result_write BEFORE UPDATE ON running_config
@@ -314,6 +394,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	assertSummary(restored, restoredErr, nextID, oldID, bundle.RuntimeStateRestored)
 	assertCheckStage(restored, nextID, bundle.StatusSucceeded, true, 0, "")
 	assertApplyStage(restored, bundle.StatusSucceeded, "")
+	assertReconcileStage(restored, nextID, bundle.StatusSucceeded, "", 7)
 	var recordCause *sqlite.Error
 	policyCommit := restored.Outcome.RunningRecord.SourceRetention.PolicyCommit
 	restoredRecovery := restored.Outcome.Recovery
@@ -327,7 +408,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 		restoredRecovery == nil || !restoredRecovery.Restored || restoredRecovery.RevisionID != oldID ||
 		!restoredRecovery.Enforcement.Complete || len(restoredRecovery.Enforcement.Recorded) != 7 || len(restoredRecovery.Enforcement.Actions) != 0 ||
 		restoredRecovery.Enforcement.CoreBootID == policyCommit.Enforcement.CoreBootID ||
-		!reflect.DeepEqual(restored.Outcome.FailureRecorded, &wantFailure) || runtime.stops != 3 || runtime.starts != 3 {
+		!reflect.DeepEqual(restored.Outcome.FailureRecorded, &wantFailure) || runtime.stops != 5 || runtime.starts != 5 {
 		t.Fatalf("later writer failure changed install stage or lost real recovery: phase=%s err=%v", restored.Outcome.RunningRecord.FailurePhase, restoredErr)
 	}
 	assertCommands("stop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\nstop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\n")
@@ -372,7 +453,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 		!recovery.Install.Check.TestResult.Started || recovery.Install.Check.TestResult.ExitCode != 0 ||
 		unavailable.Outcome.FailureRecorded != nil || unavailable.Outcome.RunningRecord.Recorded != nil ||
 		install.RebuiltStatus.PID != 0 || recovery.Install.RebuiltStatus.PID != 0 ||
-		runtime.stops != 5 || runtime.starts != 5 {
+		runtime.stops != 7 || runtime.starts != 7 {
 		t.Fatal("unavailable lost single recovery, causes or partial installation facts")
 	}
 	assertApplyStage(unavailable, bundle.StatusFailed, joined.Unwrap()[0].Error())
