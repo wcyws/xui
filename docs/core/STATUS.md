@@ -6,7 +6,7 @@
 
 新正式Supervisor `01a0f52f-6428-72f2-ab3a-d924f76d8d5e` 已真实fresh取得#1733最终6d4779ce/12canonical，Astra/medium、完全访问never/capi自有环境。指定全文与章节分批实读、截断补全；前任原turn自然completed/error=null/最后final明确交权后才takeover原Role、精确归档并跨provider读回。[#1735](https://github.com/wcyws/xui/issues/1735)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RESTORE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RESTORE_TAKEOVER.md)保全。
 
-继续新[PM08 #1736](https://github.com/wcyws/xui/issues/1736)下一最薄产品，由owner完整合同/provider/Reference后自主冻结record/其余必要阶段、真实consumer或必要失败链。不重复四候选/restore/公共wrapper、不重做#1595–#1734、不重派#1604同题Reviewer；完整Apply/Agent/IPC/周期与跨调用身份仍后继。Supervisor负责[全局#1737](https://github.com/wcyws/xui/issues/1737)及高层生命周期，PM独占Worker/产品验收合并。
+新[PM08 #1736](https://github.com/wcyws/xui/issues/1736)已在f6f88504完整合同/provider/Reference后冻结原record尝试的公共阶段：候选记录在restore前，真实unchanged/restored失败结果记录在restore后（若存在），可按实际顺序有两个record。只投影已有指针/阶段/原cause，不新增写入或恢复；记录成功仅证持久事实。不重复四候选/restore/公共wrapper、不重做#1595–#1734、不重派#1604同题Reviewer；完整Apply/Agent/IPC/周期与跨调用身份仍后继。Supervisor负责[全局#1737](https://github.com/wcyws/xui/issues/1737)及高层生命周期，PM独占Worker/产品验收合并。
 
 以下为前轮完成事实；前任停派不延伸本任。
 

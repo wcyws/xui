@@ -29,3 +29,11 @@ Zcode none：四公开label Issue/PR fresh均空、Reserve287/288/289/292 OPEN�
 PM08-1736 thread `01a0f536-e98f-7882-8dd4-7ad52eb6ca03` / turn `01a0f536-ea61-71c3-9e9c-edbf051b9270` 从原assigned树唯一分支 `codex/pm08-n08-f06-next-1736`、含初版global的 `5d6c59b82b26be828736a1bb175ca92d367ab87c` 非空启动。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never、cwd；rollout存在、modelProviders=[]独立列表可见。首次完整读取/四文档实取由PM回执后现场核，不把启动当完成。
 
 全局唯一草稿[#1738](https://github.com/wcyws/xui/pull/1738)。初版四文件286本地引用有效；7981字符启动原文与本人实际rollout response_item逐字相同。创建请求第一次functions.exec脚本解析失败未执行、结果文件不存在；修正调用后仅一次实际create成功，无重复Role或待核请求。
+
+## 冻结与实际取版
+
+PM在f6f885049e4eafd3d3d8a4ce40c289e8e6dcb3b4自主冻结[唯一record任务](https://github.com/wcyws/xui/blob/f6f885049e4eafd3d3d8a4ce40c289e8e6dcb3b4/docs/pm/PM08/workers/n08-f06-record-stage-1736.md)。Supervisor完整实读任务及README本片差异，结合已读RunningRecord/FailureOutcome真实链核职责/spec/框架，无新ownership或业务冲突。
+
+候选Recorded非nil或FailurePhase=record才在四候选后/restore前生成候选record；unchanged/restored原失败结果Upsert在restore后（若存在）另生成record，按实际尝试顺序可以有两个同名阶段。原指针非nil才succeeded，否则failed；候选Error取原application/顶层Join第一项，失败writer取原第二项完整cause。Detail仅本次revision_id、该次尝试running_revision_id/runtime_state、recorded布尔值；尝试写入ID不是最终运行证明。无新增writer/观察/恢复/状态来源，原五阶段/Outcome-error/全部cause/metadata/Status/持久边界保持。已有ProductionSummary场景足够，仅补必要record断言，不新增矩阵。
+
+global dd287b4fa8e01ffecc824a4202ba6298bada38a4已由PM完整实读新增六行并原树ff同SHA，handled457；Supervisor实读fresh-start/global-launch-sync并现场核四global源/HEAD/工作blob一致。STATUS=084670480c4130e8a19e6f03d545964875da2d82、archive索引=683285e41770d379f2f742982546637b0e793fd3、接续=f38fe231d54733a0123d3dea87450b387e33e56d、原文=166367fb51d89a309df3346779849c329abfed3b。457摘要简写笔误已由PM README以完整blob纠正，实际取版正确，无额外测试。Worker从包含新版的冻结启动，其实际取版由PM核，不由Supervisor读Worker会话。
