@@ -109,7 +109,7 @@
 
 ## 当前领域合同
 
-- [#1741 冻结实施](workers/n08-f06-validate-stage-1741.md)：仅给既有 ApplyMatchedBundle 的同次目标校验增加首个 validate 阶段；原 matched 的 target 为 failed，input/policy/evaluate/install 或 retained manifest 为 succeeded，read/外层未调用不造阶段。Detail 只取 retained revision_id，早期可空；不重读或借旧身份。原四候选/record/restore 的内容和相对顺序、一次 FailureOutcome/至多一次恢复、原 Outcome/error/全部 causes、metadata/整体状态和持久边界保持。校验成功只证该阶段，actual caller 仍仅测试；精确签名/条件/错误与最小证明见唯一任务。
+- [#1741 已固定验收](workers/n08-f06-validate-stage-1741.md)：仅给既有 ApplyMatchedBundle 的同次目标校验增加首个 validate 阶段；原 matched 的 target 为 failed，input/policy/evaluate/install 或 retained manifest 为 succeeded，read/外层未调用不造阶段。Detail 只取 retained revision_id，早期可空；不重读或借旧身份。原四候选/record/restore 的内容和相对顺序、一次 FailureOutcome/至多一次恢复、原 Outcome/error/全部 causes、metadata/整体状态和持久边界保持。校验成功只证该阶段，actual caller 仍仅测试；精确签名/条件/错误与最小证明见唯一任务。
 - [#1736 已固定验收](workers/n08-f06-record-stage-1736.md)：现有 ApplyMatchedBundle 仅投影原真实 record 尝试；候选 Recorded 非 nil 或 FailurePhase=record 才在候选阶段后、restore 前有一个 record。unchanged/restored 的原失败结果 Upsert 在 restore 后（若存在）有一个 record。原指针非 nil 才是该次持久成功，拒写分别保原 application/顶层 Join 第一项与 unchanged-record/restored-record 的第二项完整 cause。可有两个同名 record 表示实际两次尝试，按原顺序保事实，不新增执行/写入/恢复/状态来源；完整输入输出及 Detail 只在唯一任务。整体 Status/运行 ID、四候选与 restore、Previous 连续独占同 boot、unknown/unavailable 空 ID及 confirmed恢复选源保持。record 成功只证持久事实，其余 consumer/完整 Apply/其他失败身份/Agent/IPC/周期仍后继。
 - [#1731 已固定验收](workers/n08-f06-restore-stage-1731.md)：ApplyMatchedBundle 原一次 FailureOutcome/四候选阶段保持，仅在原 Recovery 非 nil 时公开一个 restore。Restored 才 succeeded；失败 Error 为原顶层 Join 第二项恢复 cause，Detail 仅原 recovery revision_id/restored 与非空 failure_phase。后续失败记录写错不反写恢复成功，nil 不造阶段；完整恢复部分事实仍在 Outcome。无新增执行/观察/状态来源，原记录点的公共投影已由#1736交付；完整 RecordDeployment/其他必要阶段、真实 consumer/ApplyBundle/Agent/IPC及其他失败身份记录仍由 PM08后继。
 - [#1726 已固定验收](workers/n08-f06-apply-policy-stage-1726.md)：ApplyMatchedBundle 原一次 FailureOutcome 和三个公共阶段保持，仅在候选同次 PolicyCommit.Policy.Applied 为真或该层 FailurePhase=policy 时追加 apply-policy。Applied 才 succeeded，真实提交失败为 failed/原 application 分支；Detail 只含原 manifest revision_id/applied。前段失败不造提交阶段，后续 source/record/恢复错不反写，恢复不混候选；原 Outcome/error/全部 causes、metadata/整体状态和持久语义保持。策略保存不表示整体成功或候选最终仍运行；其余阶段/真实 consumer/Agent/IPC 仍后继。
@@ -143,7 +143,7 @@
 
 ## 当前状态
 
-### 冻结实施 #1741：同次目标校验公共阶段
+### 固定验收 #1741：同次目标校验公共阶段
 
 正式 PM08-1741 直属 SUPERVISOR，任务 [#1741](https://github.com/wcyws/xui/issues/1741)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1744](https://github.com/wcyws/xui/pull/1744)/分支 `codex/pm08-n08-f06-next-1741`。沿用户明确移交的原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，初 clean HEAD `f631c027b0eada0a969399df880187375dcef86a`，产品基线 `de5627288a5c0c250eb8652070471c6f51596ab7`；PM thread `01a0f55a-09e9-7631-8db4-a225407b6594` / turn `01a0f55a-0aba-7c80-9d86-5204a7fc0ac3`，App Server/turn_context 双核实际 gpt-6.1-sol/max、danger-full-access/never，capi 自有环境/config/auth/sudo root。历史56直属Role均accepted，本任务新 Worker 由本PM独占管理，不唤醒旧 Role。
 
@@ -158,6 +158,14 @@ Reference 已按 REFERENCES/manifest 自核 Xray-core `5ca6f4b7d4dc20a881d4330e4
 唯一正式 `WORKER-PM08-1741` 已从 clean detached 冻结 `a005ad05f116080e3b23d87a08182ae00949e7bb` / task blob `0ddfd1374aae4b8478cf846eeed779bf5dd95312` 在 `/work/xui/.worktrees/pm08-n08-f06-validate-worker-1741` 非空启动；thread `01a0f56a-d5e2-71d1-8dd6-ee89d08dd572` / 首 turn `01a0f56a-d6a2-7ac3-bf8c-c1ca883a1604`。App Server/turn_context 双核实际 gpt-6.1-sol/high、danger-full-access/never、assigned cwd；rollout实际落盘，跨provider独立列表精确可见。创建仅一次，创建回执不作Worker实读取得或交付证明；Worker初次fresh已report implementing，初版四global按指定范围实际实读核工作/HEAD/source；README启动版769efe54已实读ff，handled467，本PM现场核README三blob同783f9405bba4309495d0cebb5b6782fb566e9df8。证据 `/work/xui/.local/pm08-next-1741/worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。
 
 后续global源 `7c75e52346516c4ec942c2084243c79719aaaaee` 仅STATUS/接续追加真实冻结/取版；PM完整实读增量、原样集成 `07e875729e335c53ed0a9265c7223052dea76387`，handled469。唯一Worker当时未完成，已完整实读并原树原样集成 `c114d2da418d019a919fef4f89629354f7e045bd`，handled470；本PM现场核两文件工作/HEAD/source同 STATUS `4cbf0dc97680abe3831fe4a9fcd240b785b3b57a`、接续 `dd84598634798a6e4c5b430e414c358cd356b9d7`。无范围/测试变化，证据 `global-freeze-sync.json`、`worker-global-sync-verified.json`。
+
+README-only源 `4fc0f060291986fed2babbe284e9cbdd60071836` 已由当时未完成Worker完整实读零上下文增量、原样集成 `79a870cbe6bb63cbd68265fec70a9983078e68eb`，handled471；本PM现场核README工作/HEAD/source同 `6fa7a3979a47254cd3dc45e8f3f416d0c87d6256`，证据 `worker-readme-receipts-sync.json`。后续本片收口文档不唤醒已交Worker。
+
+Worker产品 `4eff9d886b959f960fd80a89091879477478bc73` 已原样集成为PM fixed `9a3de16c74be28b35d94b6d8a6ac2b962e15a755`，完整tree均 `4eaa8b83b5db92177ebb6d3891633e151f76f8a9`；production/test/task blob分别 `00be6213be058c100bb5ccf48261bd198475d537` / `539cb1f650bfa50bc9094e3fad1ef21a90fa51fa` / `83477dd4ed617bd70bd87a12da89b3da24d5d2c8`。PM独立完整实读三路径diff及原provider/调用链：只13行validate投影和原check改append，逆向还原后原生产逐字相同，签名/一次FailureOutcome/至多一次恢复、原四候选/record/restore相对顺序/全部Outcome/error及完整cause保持。target Error为原err.Error，成功与无调用条件符合冻结；早期请求字段/Detail保持空。三路径allowlist/10380-byte冻结前缀/gofmt/diff-check/本地引用PASS。
+
+PM在上述fixed亲自Go1.27.1/官方Xray26.7.28执行原ProductionSummary：**1 PASS、0 FAIL、0 SKIP，9.646s，exit0**；执行前后HEAD一致且clean。原场景只补validate/索引；新增真实生产Bundle目标拒绝、正确目标但Now零、外层Running=nil，missing file复用前段验证。未校验nil、target failed、校验通过后input failed但validate succeeded区分准确；前段零checker/Core命令/Node写入/恢复，confirmed行/旧完整wire及当前七字段policy/CycleUsage8/lifetime/raw/F05保持。原双writer第一/第二完整cause、两个record和中间restore、7+7不同boot报告、total_changes15/成功running UPDATE3/StopStart各11断言PASS。证据 `/work/xui/.local/pm08-next-1741/acceptance.json`、`pm-production-summary.log`。
+
+交付472已由本PM独立fixed验收登记accepted；Worker原首turn自然completed/error=null，最新agentMessage.phase=final_answer，证据 `worker-natural-final.json`。唯一PR最终README-only提交/合并、精确归档与干净树/分支回收的真实终态见 [tracking #41](https://github.com/wcyws/xui/issues/41)，不由Supervisor代终验或管理Worker。actual public caller仍仅测试；其他必要阶段/真实consumer/完整Apply/失败身份记录/Agent/IPC/日常Coremaps/F12仍归PM08后继。本片无业务删除/债。
 
 ### 固定验收 #1736：同次真实记录尝试公共阶段
 
