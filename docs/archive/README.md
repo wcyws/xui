@@ -10,6 +10,7 @@
 
 ## 用户原始表达
 
+- [2026-10-01 read失败后正式接续原文](2026-10-01_USER_AFTER_READ_TAKEOVER.md)：真实fresh/自然交权后接管，继续新PM08最薄产品；[执行记录](2026-10-01_AFTER_READ_CONTINUATION.md)。
 - [2026-10-01 validate后正式接续原文](2026-10-01_USER_AFTER_VALIDATE_TAKEOVER.md)：真实fresh/自然交权后接手，继续新PM08最薄产品；[执行记录](2026-10-01_AFTER_VALIDATE_CONTINUATION.md)。
 - [2026-10-01 record后正式接续原文](2026-10-01_USER_AFTER_RECORD_TAKEOVER.md)：真实fresh/前任自然交权后接管，继续新PM08最薄产品；[执行记录](2026-10-01_AFTER_RECORD_CONTINUATION.md)。
 
