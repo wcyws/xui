@@ -21,3 +21,9 @@ Reference已实读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.
 fresh40remote heads/35openPR，四无PRheads是指定zcode/docs-mirror及PM17 F21/F22/F23，保全。原node-traffic clean detached最终main、无活动Role依赖，明确移交新PM后建唯一branch，不因名称重建。根main仍被旧归档mailbox-create树占用，本任使用唯一文档branch，完成后回detached。c002锁与clean、PM17六preservation refs/旧bundle实际hash `c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746`、role-probe/#1498及早期额度失败保持，不复用/强删其他归档树。
 
 Zcode四公开label Issue/PR空，Reserve287/288/289/292 OPEN；无本轮新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。自然fresh，不找活/等待/称后台通知。本任全局唯一[#1757](https://github.com/wcyws/xui/issues/1757)，产品由PM负责；前任停派不延伸本任。
+
+## 正式PM启动
+
+PM08-1756 thread `01a0f5de-a718-7f32-890d-b946fcbe6937` / 首turn `01a0f5de-a7f8-7c70-bdb4-84ebc5905398` 已在原assigned树唯一branch `codex/pm08-n08-f06-next-1756`、clean初始 `519cc3f9a3274f243f438834840d4b21cff07836` 非空启动。App Server与turn_context双核gpt-6.1-sol/max、danger-full-access/never/cwd，rollout存在且modelProviders=[]列表精确可见；证据`.local/pm08-next-1756/pm-created-result.json`和`pm-live-config.json`。创建不是交付，首次实读/取版由PM回执后另核。
+
+全局唯一草稿[PR #1758](https://github.com/wcyws/xui/pull/1758)，初版四文档302处本地文件引用有效；8976字符本轮启动原文与本人实际response_item逐字一致，包含原有结尾LF。Supervisor另完整实读已提交ProductionSummary及真实Controller revision/Bundle producer、Node迁移/输入/重开与受控Start harness、原Running.Get/Upsert/production GetXrayBootID、完整#1701/#1736收据和record任务；已读前片PM完整独立日志并核hash，无产品终验重跑。
