@@ -23,3 +23,9 @@ Reference实读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.go7
 派遣前fresh40remote heads/35openPR，无PM08产品PR；四无PRheads为指定保全zcode/docs-mirror及PM17 F21/F22/F23。原node-traffic树clean detached6d4779ce、无活动Role依赖，按明确移交分配下一新PM唯一分支，不改名重建；其他归档native树不复用/强删。共享.local/c002锁、PM17六refs/旧stack-bundle/role-probe、四Zcode heads/#1498及早期额度失败保持。
 
 Zcode none：四公开label Issue/PR fresh均空、Reserve287/288/289/292 OPEN，本片无新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投。PM自然复核，不找活/等待或声称后台通知；前任停派不延伸本任。
+
+## 正式启动
+
+PM08-1736 thread `01a0f536-e98f-7882-8dd4-7ad52eb6ca03` / turn `01a0f536-ea61-71c3-9e9c-edbf051b9270` 从原assigned树唯一分支 `codex/pm08-n08-f06-next-1736`、含初版global的 `5d6c59b82b26be828736a1bb175ca92d367ab87c` 非空启动。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never、cwd；rollout存在、modelProviders=[]独立列表可见。首次完整读取/四文档实取由PM回执后现场核，不把启动当完成。
+
+全局唯一草稿[#1738](https://github.com/wcyws/xui/pull/1738)。初版四文件286本地引用有效；7981字符启动原文与本人实际rollout response_item逐字相同。创建请求第一次functions.exec脚本解析失败未执行、结果文件不存在；修正调用后仅一次实际create成功，无重复Role或待核请求。
