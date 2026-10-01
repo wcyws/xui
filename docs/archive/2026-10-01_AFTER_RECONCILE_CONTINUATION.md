@@ -29,3 +29,11 @@ Zcode none：四公开 label Issue/PR fresh 均空，Reserve287/288/289/292 OPEN
 PM08-1726 thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2` 从原 assigned 树唯一分支 `codex/pm08-n08-f06-next-1726`、HEAD `c9dc8aa5` 非空启动。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、实际 cwd，rollout 存在、modelProviders=[] 独立列表可见。四 global 初版随启动基线取得，首次实读/取版回执和具体冻结待 PM 返回。
 
 全局唯一草稿 [#1728](https://github.com/wcyws/xui/pull/1728)。初版四文件277本地引用有效；本轮启动7479字符及创建者补读342字符与本turn实际rollout逐字相同，diff检查通过。原文保全与产品由各自owner交付。
+
+## 冻结与高层核对
+
+PM 自主冻结 `b685eb500a91d2b7c9561b9e6f535154c4327aec` 的[唯一 apply-policy 任务](https://github.com/wcyws/xui/blob/b685eb500a91d2b7c9561b9e6f535154c4327aec/docs/pm/PM08/workers/n08-f06-apply-policy-stage-1726.md)。Supervisor 全文实读任务及 README 本片变化，补读完整 N08-F04 和真实 ApplyPolicyDocument/MatchedInstall/Enforcement/PolicyCommit 调用链；已核职责/spec/框架，无新 ownership 冲突。
+
+只在原候选 PolicyCommit.Policy.Applied 或该层 FailurePhase=policy 时生成一个 apply-policy，位于原三个候选阶段之后；Applied 才 succeeded，失败 Error 保原 application 分支/顶层 Join 第一项和全部原包装/cause。Detail 仅原 manifest revision_id/applied。更深 Matched 策略解析失败由 Enforcement 包成 install，不冒充该层提交失败；后续 source/record/恢复错不反写候选。无新增执行/写入/恢复，原 Outcome/error/全部 cause/整体状态、原收据窗口和持久边界保持。最小证据只补本阶段及一次真实策略拒写，复用已交真实链，不重跑旧矩阵。
+
+首次读取范围和四实际 blob 已核；global297969ee 两文件在 PM 原树实际 ff 同 SHA、工作文件 blob 与源相同，handled439 已处理。Worker 由 PM 从含该版的冻结创建并核取得，Supervisor 不读取或管理 Worker 会话。
