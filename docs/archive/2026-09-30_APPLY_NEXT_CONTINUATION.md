@@ -35,3 +35,9 @@ PM 已自主冻结 `66ed6e6d1bf0d7db03f080f428a4b472bda49658` 的[唯一 reconci
 本片候选 Report.RevisionID 非空才在原两阶段之后追加 reconcile-limits，Complete 才 succeeded；failed Error只取原 application 分支（顶层Join第一项），原所有cause不变。Detail仅revision_id/complete/action_count/recorded_count，非空CoreBootID才带core_boot_id；恢复F05不混候选、后续持久写错/恢复不反写成功。直接验证只补本片阶段及一次真实F05部分写错，复用原真实链，不重做旧矩阵。仅两个deploy Go文件/任务和PM README，完整Apply/Agent/真实consumer仍后继。
 
 首次fresh回报和四global实际取得已核；未合并增量 a8199c73 在PM原树实际ff为同SHA，接续源/HEAD/工作文件完整blob均 `400ac598052642c250bc882f6aa1c02fba09d04f`。ack428误抄完整值，handled429及冻结README已原位纠正，取版本身无误，无额外产品动作或测试。Worker由PM从已含该版的冻结创建并核真实启动/文档取得。
+
+## 2026-10-01 原链续跑
+
+用户明确[“继续”](2026-09-30_USER_APPLY_NEXT_TAKEOVER.md#2026-10-01-继续原文)。fresh 核原 PM turn `01a0f272-46c2-7181-b0ba-3dc221a7e789` 因额度403失败，#1721/唯一产品[#1724](https://github.com/wcyws/xui/pull/1724)仍OPEN，PM最后发布README `bbf3dfa0`，未交产品。Supervisor按该授权恢复同一PM thread，新turn `01a0f4d9-abae-71b2-9253-475bd0afeb01`，仍显式Sol/max/完全访问never；由PM独占核原Worker并按实际未完成/异常续原链，不另派替代或读Worker会话。
+
+待处理global同步指令 `apply-next-freeze-sync-1721` 保留原ID，97d4aa7e两文档由PM取得并核在途Worker；不从accepted传输推定处理。原冻结、允许路径和最小证明不变，额度异常不记产品失败、不归档原链。旧文件原名保持。
