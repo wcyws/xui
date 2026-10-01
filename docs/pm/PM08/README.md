@@ -143,9 +143,9 @@
 
 ## 当前状态
 
-### 冻结 #1746：读取失败后的真实 unchanged
+### 固定验收 #1746：读取失败后的真实 unchanged
 
-正式 PM08-1746 直属 SUPERVISOR，任务 [#1746](https://github.com/wcyws/xui/issues/1746)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1749](https://github.com/wcyws/xui/pull/1749)/分支 `codex/pm08-n08-f06-next-1746`，沿原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，起始 clean `3669658f62b706e95992456034c4ed73731b1cf4`、产品基线 `27296c57cc35c7806c89e8697d6d40a23296313f`。PM thread `01a0f582-1cb9-7770-add1-dab3da20979e` 实核 actual gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth 与 sudo root。唯一[Worker 任务](workers/n08-f06-read-failure-1746.md)已冻结，尚未交付。
+正式 PM08-1746 直属 SUPERVISOR，任务 [#1746](https://github.com/wcyws/xui/issues/1746)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1749](https://github.com/wcyws/xui/pull/1749)/分支 `codex/pm08-n08-f06-next-1746`，沿原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，起始 clean `3669658f62b706e95992456034c4ed73731b1cf4`、产品基线 `27296c57cc35c7806c89e8697d6d40a23296313f`。PM thread `01a0f582-1cb9-7770-add1-dab3da20979e` 实核 actual gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth 与 sudo root。唯一[Worker 任务](workers/n08-f06-read-failure-1746.md)已按下述固定头独立验收，产品合并与资源终态见 tracking。
 
 本PM从实际 docs/README 唯一路由完整实读用户要求/DELIVERY/PM_INDEX、本轮两 archive、当前领域及 #1741/#1736 任务，按直接收据展开 #1701；PRODUCT 中心应用/两层限制/流量清零，ARCHITECTURE 总体/Node owner/单配置/依赖，正常 CSV 与完整适用 N08-F06/F07/N07-F04、实际 target/meta/running/boot/F01/F05/shared 和原 ProductionSummary/revision-Bundle producer/受控 Start 已按本片展开，截断补读。实际公共 caller 仍仅测试。
 
@@ -160,6 +160,14 @@ Reference 实核 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` run.go73�
 唯一正式 Worker `WORKER-PM08-1746` 已在 clean detached 冻结 `5ff6aa666e3e7f57fba852f8599abbd5d4af7981` / task blob `47e61a98bad60f3fe5d345d57102b3152393a309` 启动，cwd `/work/xui/.worktrees/pm08-n08-f06-read-failure-worker-1746`；thread `01a0f597-79b6-7ca3-a878-1a5958207ef7` / 首 turn `01a0f597-7aa0-7da1-bae8-df0ebf3cd70f`。App Server 与实际 turn_context 双核 gpt-6.1-sol/high、danger-full-access/never 和 cwd，rollout 落盘且跨 provider 列表精确可见；创建回执不代 Worker 实读取版或交付。证据 `worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。本PM只创建和管理该一个 Worker，未唤醒旧 Role。
 
 后续 global 纯文档源 `8650c3e4adf16fe7a39a4e7e4440d5e1ee96b914` 已完整实读增量、原样集成为 PM `0dbd7042473381ca96fdddb6ca3d68de852a8261`；STATUS `c99586cbcb979031df632835cc96c8c8cf15b363`、接续 `a4c9a47cb62524a43c39c32f235568282d12561d` 工作/HEAD/source 同版，另外两初版文件保持。handled478后已用现场全blob证据纠正回执中的抄写尾部；证据 `global-freeze-sync.json`。唯一 Worker 在未完成时收到 `pm1746-doc-sync-freeze`，完整实读README启动/PR与两global增量，README ff 到 `5fcf8888052c48008adfe9001dd8ce62c4c1d9e9`、global 实际集成为 `bd50d1d5d5ac5e36bc897acc284b24ead0c1cb8e`，handled479；本PM亲核其README/四global工作/HEAD/source一致，证据 `worker-global-sync-verified.json`。本次同步无实现/测试范围变化。
+
+README-only源 `b40e56deb3ae820e5e397659041eac22cccd50b5` 已由当时未完成 Worker 完整实读零上下文增量、原样集成 `baf6e98b93e1364b05c69fc04d0bb4af5b162a4b`，handled480。本PM亲核 README 工作/HEAD/source 同 `b7d6849ddbf7b5e0d5e50ae024148fb990dd5992`，证据 `worker-readme-sync-verified.json`；后续收口文档不唤醒已交Role。
+
+Worker 产品及 final 同一提交 `3a3123feac9aa2a790313c84f253111bafbbb32e` 已原样集成为 PM fixed `61a55266ffdc49cc91bc03a27820ab322468d71e`，各自完整 tree 均 `56f61a274a7e08526641123cb7f9853f9ebb46f4`；production/test/task blob同 `8b3e78ff8d97493e41dea23f7487e5fc27c04137` / `74ec9c549f69519e1a04a63098435b96a39b5b9e` / `fcc35d7202a39446f4a9aa3e22da40f112fbc8b3`。本PM完整实读三路径增量，只有两处生产条件，逆向还原后原生产文件逐字同版；签名/原成功/恢复/不可用/各writer和public wrapper保持。三路径allowlist/12118-byte冻结前缀/gofmt/diff-check及本地引用PASS，证据 `product-fixed.json`、`fixed-static.json`、`production-reversion.json`。
+
+[PM 独立验收](https://github.com/wcyws/xui/pull/1749#issuecomment-5924471187)在上述 fixed 原assigned树亲自 Go1.27.1/官方Xray26.7.28执行原ProductionSummary：**1 PASS、0 FAIL、0 SKIP，9.618s，exit0**，执行前后HEAD一致且clean。生产持久revision/Bundle与NodeDB/七字段policy/CycleUsage8/lifetime/raw/F01/Core/F05完整链上，无Previous/API错配read为unknown/空ID/nil stages/零观察零写；同原成功收据/confirmed/同boot的missing file为unchanged/旧ID、早期请求三字段/manifest/requested空，原一次Upsert真实成功，公共唯一四字段record succeeded而整体failed。原SQLite拒写保第一read PathError/包装与第二完整unchanged-record/DomainError/SQLite cause、原RunningRecord及已确认身份/指针nil，record Error恰第二项。仅一次新增成功UPDATE，含counting trigger的total_changes增量2；完整策略/计数/F05/有效文件/原始旧wire及ReadCurrentBundle选择保持。原双record与中间restore、4+4/7+7不同boot、F05/策略/恢复/不可用、total_changes8/16/15及Stop/Start11保持。证据 `acceptance.json`、`pm-production-summary.log`。
+
+Worker delivery481已由本PM独立accepted；原首turn自然completed/error=null、最后final_answer现场核实，证据 `worker-natural-final.json`。唯一PR的fixed→final仅本README，最终commit/tree与原产品/任务blob、产品合并和精确归档/干净树终态由 tracking #41 最终包定位。PM负责全部Worker收口，Supervisor仅验高层PM成果。本片无业务删除/新债；其他早期失败身份与真实直接consumer仍归后继PM08，公共caller仍仅测试。
 
 ### 固定验收 #1741：同次目标校验公共阶段
 
