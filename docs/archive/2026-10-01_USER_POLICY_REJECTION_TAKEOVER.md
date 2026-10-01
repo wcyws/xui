@@ -37,3 +37,7 @@ global c4fb7c51已PM原样ff/handled494；READMEaa5d58de→Worker同SHA/495；�
 原/home/capi/.codex/worktrees/node-traffic/xui clean detached最终main79dd940a、无活动Role依赖，明确移交你分配下一新PM；先核clean/HEAD/Role后建唯一branch，不因名称重建。其他归档native树不复用/shell强删，回收用支持工具。共享.local/c002锁、PM17六refs/旧stack-bundle(/tmp/xui-pm17-f21-preservation/old-stack.bundle hash c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746)/role-probe/四zcode heads/#1498及早期额度失败保持。global后40remote heads/35openPR，四无PRheads指定保全，fresh核。Zcode四公开label Issue/PR空、Reserve287/288/289/292 OPEN，无新ReferenceID/UI DTO/PM16 brief/PM15 formatter且Apply/限制执行禁投，none；自然fresh，不找活/等待/称后台通知。
 
 Reference本任实读Xray-core5ca6f4b7 main/run.go73–108，1Panel e7ef3574 nginx.go132–170/nginx_utils.go241–260，路径reference_projects/Xray-core与reference_projects/1panel-20260912；PM/Worker另读nginx.go52–170。采用单配置/检查运行保存恢复各自事实，拒绝忽略恢复写错、未经确认旧进程、全局锁/cache/热失败restart fallback。1Panel只局部git safe.directory，不改全局配置。业务删除仅此前已交F05单项授权，不重问不扩大。多轮通信按current职责/framework/spec自检，重要用户原文同轮无损保全，一个canonical与允许路径主动维护，发布后在途Role实际fetch/read/集成回执，发前核未完成。完成只认真实产品/文档/GitHub/必要证明，preflight/turn结束不是产品完成。先只读fresh写真ready，等创建者自然final后接管、精确归档、持续推进。
+
+## 本轮完成后手动交接
+
+本轮完成后我手动交接(不打断现有工作)
