@@ -31,3 +31,11 @@ Zcode四公开label Issue/PR空；Reserve287/288/289/292 OPEN，未出现本片�
 ## 正式 PM 启动
 
 PM08-1765 thread `01a0f6d8-d257-78c3-adc0-edd41100e436` / 首turn `01a0f6d8-d32d-75d0-b5ea-f688a9110a20` 在指定原PM树唯一branch `codex/pm08-n08-f06-next-1765`、clean初始 `efed7103` 启动。App Server与turn_context双核Sol/max、danger-full-access/never/cwd，rollout落盘，modelProviders=[]列表可见。证据`.local/supervisor-after-evaluate-20261001/pm-created.json`；初始四global创建者已分配，PM实际阅读回执尚待返回，不以创建代替。全局唯一草稿[PR #1767](https://github.com/wcyws/xui/pull/1767)。
+
+## 本片冻结与取版
+
+PM已将#1765原位冻结为检查前内层 `Matched.FailurePhase=input` 拒绝后的unchanged；唯一[产品#1768](https://github.com/wcyws/xui/pull/1768)、[完整任务](../pm/PM08/workers/n08-f06-input-failure-1765.md)。目标已验证、未checker/Core mutation，沿原全部成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot门槛，成立才空requested、旧running、一次原失败writer。只新增两个input条件，外层依赖拒绝不扩入，原公共validate/record及全部cause保持。最小证明复用合法next Bundle仅Now零、缺收据/API错配、同收据/boot成功writer与原SQLite拒写，不扩矩阵。
+
+Supervisor已完整实读本片冻结、PM已提交README增量、直接#1761/#1701/#1736/#1741任务及实际provider/consumer/Running.Get-Upsert；核已有真实Controller revision/Bundle producer、Node初始化与受控Start harness，不读取Worker会话/未提交diff或替PM跑终验。唯一Worker由PM在冻结07a8824f、clean detached自有树启动并双核Sol/high/never/full与持久可见，完整启动回执见PM README/tracking，产品尚未验收。
+
+全局d40a1637已由PM完整读并安全集成9b2c594b/handled515，Supervisor现场核四global work/HEAD/source逐项同blob，证据`.local/supervisor-after-evaluate-20261001/pm-global-verified.json`。后续在途Worker实际取版由PM负责核验。
