@@ -73,6 +73,33 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 			stages = append(stages, applyStage)
 		}
 	}
+	report := outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement
+	if report.RevisionID != "" {
+		stage := bundle.StageResult{
+			Name:   bundle.StageReconcileLimits,
+			Status: bundle.StatusSucceeded,
+			Detail: map[string]string{
+				"revision_id":    report.RevisionID,
+				"complete":       strconv.FormatBool(report.Complete),
+				"action_count":   strconv.Itoa(len(report.Actions)),
+				"recorded_count": strconv.Itoa(len(report.Recorded)),
+			},
+		}
+		if report.CoreBootID != "" {
+			stage.Detail["core_boot_id"] = report.CoreBootID
+		}
+		if !report.Complete {
+			stage.Status = bundle.StatusFailed
+			failedError := err
+			// Keep the candidate application error, including F05's causes;
+			// recovery and later errors belong to the enclosing outcome.
+			if joined, ok := err.(interface{ Unwrap() []error }); ok {
+				failedError = joined.Unwrap()[0]
+			}
+			stage.Error = failedError.Error()
+		}
+		stages = append(stages, stage)
+	}
 	return MatchedBundleApplyResult{
 		Apply: bundle.ApplyResult{
 			NodeID:            manifest.NodeID,
