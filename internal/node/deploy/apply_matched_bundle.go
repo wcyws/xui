@@ -122,6 +122,26 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 		}
 		stages = append(stages, stage)
 	}
+	if recovery := outcome.Recovery; recovery != nil {
+		stage := bundle.StageResult{
+			Name:   bundle.StageRestore,
+			Status: bundle.StatusSucceeded,
+			Detail: map[string]string{
+				"revision_id": recovery.RevisionID,
+				"restored":    strconv.FormatBool(recovery.Restored),
+			},
+		}
+		if recovery.FailurePhase != "" {
+			stage.Detail["failure_phase"] = recovery.FailurePhase
+		}
+		if !recovery.Restored {
+			stage.Status = bundle.StatusFailed
+			// FailureOutcome joins the recovery error second, after the
+			// application error and before any observation error.
+			stage.Error = err.(interface{ Unwrap() []error }).Unwrap()[1].Error()
+		}
+		stages = append(stages, stage)
+	}
 	return MatchedBundleApplyResult{
 		Apply: bundle.ApplyResult{
 			NodeID:            manifest.NodeID,
