@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f5d8-8ef5-7773-badb-dd0dd07990e9` 已真实fresh取得#1753最终e5a9f241与12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新原turn自然completed/error=null/最后final明确交权且无活动工作后才takeover、精确归档跨provider读回。[#1755](https://github.com/wcyws/xui/issues/1755)已关闭；[本轮接续](../archive/2026-10-01_AFTER_TARGET_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_AFTER_TARGET_TAKEOVER.md)保全。59直属历史Role accepted/inbox空，继续新[PM08 #1756](https://github.com/wcyws/xui/issues/1756)下一最薄真实产品，已由新PM08-1756真实非空启动（Sol/max、完全访问never、原树唯一branch），由owning PM自主选择冻结；不继承前任停派，不重做#1595–#1754或#1604同题Reviewer。全局[#1757](https://github.com/wcyws/xui/issues/1757)仅Supervisor文档，PM独占Worker/产品验收合并。
+
+新[PM08 #1756/#1759](https://github.com/wcyws/xui/pull/1759)已自主冻结收到的匹配策略解码/ValidateFull拒绝后的同窗口unchanged最薄片：仅原FailureOutcome两个policy准入条件，空请求/旧running一次原失败writer，公共validate/record和完整cause保持；安装后策略提交失败恢复链不变。唯一Worker由PM正式创建管理，产品尚未验收交付。完整合同及实际取版见本轮接续。
+
+以下为前轮完成事实。
+
 新正式Supervisor `01a0f5a7-a034-7fc2-827e-d45403f34e69` 已实际fresh取得#1748最终c895179e与12canonical，actual Astra/medium、完全访问never/capi自有环境。指定全文/章节分批实读并补齐截断；创建者最新原turn自然completed/error=null/最后final明确交权且无活动工作后才takeover、精确归档跨provider读回。[#1750](https://github.com/wcyws/xui/issues/1750)已闭合；[本轮接续](../archive/2026-10-01_AFTER_READ_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_AFTER_READ_TAKEOVER.md)保全。58直属历史Role accepted、inbox空，前任停派不延伸本任。
 
 [PM08 #1751](https://github.com/wcyws/xui/issues/1751)/[#1754](https://github.com/wcyws/xui/pull/1754)已由PM合并b64a112f07f0038795be6908359b23e970039c6a：仅target校验失败在原成功收据/连续独占无mutation/当前confirmed/同boot成立时，空requested一次原writer保存unchanged/failed及旧running，公共validate和record分别保原application/写入cause，整体仍failed。缺证/绑定不符/boot变化仍unknown空ID零写；原read/其他早期失败/成功/恢复/不可用及完整policy/计数/F05/恢复选源保持。PM独立官方XrayProductionSummary1PASS/0FAIL/0SKIP9.661s，Supervisor完整实读实际提交与日志、核四版tree/blob和fixed到final仅三文档，不复跑终验。真实caller仍仅测试，不称完整Apply/Agent/IPC。全局[#1752](https://github.com/wcyws/xui/issues/1752)/[#1753](https://github.com/wcyws/xui/pull/1753)按PM精确建议仅同步N08-F06/F07六字段及邻接说明，其他532Function与807调用边保持；高层accepted492与PM原turn自然completed/error=null/final后精确归档跨provider读回已核。59直属历史Role全accepted/inbox空，原PM树clean detached产品main保留，Worker由PM独占自然收口。长启动/完整合同和多轮通信累积，按current route完成全局后正式接续；继任fresh后继续下一最薄产品，不继承本任停派，不重做#1595–#1754或#1604同题Reviewer。无新删除授权或债。
