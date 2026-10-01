@@ -74,3 +74,20 @@ XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/b
 ## Worker 实施证据
 
 由唯一 Worker 交付时填实际启动/文档取得、采用 Reference、修改链、定向结果及遗留；随后 delivered + 自然 final，PM 独立固定头验收与产品合并/精确归档/干净树回收。预检/turn 结束不代表交付完成。
+
+2026-10-01，唯一 `WORKER-PM08-1721` 沿原 thread `01a0f27a-797c-73e2-a3de-16b65099d053` 完成本片。首次 clean detached HEAD `66ed6e6d1bf0d7db03f080f428a4b472bda49658`、任务 blob `8fa8b9c9c600e8e6d860f5d010250da8d8f2dc18`；首 turn 额度中断后保留原树，恢复 turn `01a0f4da-9be4-7482-ba5d-d86b4681f605` 的 App Server/turn_context 双核 `gpt-6.1-sol/high`、danger-full-access/never、实际 assigned cwd。capi 自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、config/auth 可读、`sudo -n id -u` 为0；未改 provider/daemon。
+
+实读范围：唯一启动链全文、任务全文、PM08 当前领域/本片/直接 #1716、PRODUCT 中心保存与节点应用/两层限制/清零、ARCHITECTURE 总体/Node owner/单配置/依赖方向；正常 CSV 解析五个指定 Function 的完整字段及直接调用边、完整适用 FUNCTION_CONTRACTS、共享 Bundle/StageResult/ApplyResult。真实源码读取 ApplyMatchedBundle、MatchedInstall/Enforcement/PolicyCommit/SourceRetention/RunningRecord/FailureOutcome、RestoreConfirmedConfig/InstallEffectiveConfig、F01/F05/F16、直接持久 revision/Bundle producer 与受控 Start harness。其他历史、全部 PM、Zcode 未展开。
+
+启动四 global 仅核 blob，不冒称全文：STATUS `3b8d7fd2cca5a55ec92ed3be00c668c58f133c23`、接续 `400ac598052642c250bc882f6aa1c02fba09d04f`、原文 `669aa578f0158417115d48909d55cfcc49587f8e`、archive 索引 `6abd9db3b91f874cec78417cd65e96efc116c585`。各通知增量均 fetch/read 后按 owner 纯文档提交原样集成并精确 ack：README 源 `bbf3dfa04c71d97b3dc66009c32dcec812de8a87` → `ff2cdb7fce863eb446a2ba9a6669962a98f93b7f`（handled434）；global 源 `97d4aa7e317a58a300835875e5f261d973f128da` → `03f233fd8eb7def5cb2285fe5df16f8b82eb0ae3`、源 `1c1c1a64139ecf4ccdb4e42e151e4d9c47b06e32` → `5e5318e13e6dbf8e0d7f904319c4d37d7117325c`（handled435）；README 源 `59ba2582d72692222d129875f77a04521d0e5a13` → `6e29739fd7b200f6334ab3da2408e253e4ad6768`（handled436）。最终 README/STATUS/接续/原文 blob 分别 `5c7ff2791cc31cb5ad3a2a523705a92322c0c434` / `ff12f7d6f6f9b9d2739643cde1ca681d3506851b` / `a3d48e59ec41921859d0a72ee7af23730cfb6bd8` / `077621af41604c75d58e0b07f150b5f1a1e91cde`；未自行编辑 global/README。
+
+实际核并读取上述 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与 1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 四处 Reference 源码；1Panel ownership 检查仅使用本次 `git -c safe.directory=...`，不改全局配置。采用单配置、检查/运行/限制各自确认及原 cause；不采用忽略恢复写错、未经确认旧进程、锁/cache/restart fallback。实现仅在原一次 FailureOutcome 返回后读取候选 Report 并追加公共阶段；原签名、两阶段、Outcome/error、恢复及所有 provider 保持。
+
+最小验证于08:28完成：上述任务给定 `XRAY_BINARY=... go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v`，**1 PASS / 0 FAIL / 0 SKIP，6.180s**（测试本体6.17s）。同一真实持久 Controller revision/Bundle、迁移 Node DB、完整七字段策略、准确 CycleUsage=8、累计/raw、F01、官方 Xray 26.7.28/5ca6f4b、F05 链证明：
+
+- 成功返回 check-config/apply-config/reconcile-limits 三阶段；候选 F05 Complete/原 revision/boot、0动作与7条写入对应阶段 Detail。
+- 一次真实 SQLite inbound 拒写发生在4条 client F16 提交之后；候选与原一次恢复各保4条已提交报告、不同真实 boot，`total_changes` 差为8。顶层 Join 的候选/恢复两 cause 均保留，阶段 Error 精确等于第一 application 原分支，含 F05 包装与 SQLite cause；整体 unknown/空运行 ID，旧确认行/选源保持、零新 running/source 写入。
+- 复用后续真实 applied writer 拒写与一次旧源恢复：候选 F05 仍 Complete/7条，reconcile-limits succeeded；原应用错、restored/旧ID、恢复报告与准确动作/命令/写数保持。缺 Bundle、checker 未启动/exit23拒绝、候选/恢复 Start 双失败均无第三阶段。
+- 关闭重开 Node DB 后 current 完整策略、准确周期/累计/raw、原7条 F05、confirmed 旧行与完整原 wire/认证对象保持；受控 Start 隔离宿主，不代表生产 systemd/Agent。
+
+`gofmt`、`git diff --check` 与本任务本地引用检查通过。多轮通知和收口自查仍为三个实施允许路径，无新业务删除、技术债、共享合同/依赖或状态 owner。提交/tree/三个实际 blob 随 delivered 报告供 PM 固定核验。跨权限建议：PM 在 README及 catalog N08-F06 的 responsibility/output/debug/test 补本片公共阶段事实，输入与调用边不变；完整其他阶段、真实 consumer、ApplyBundle(path)、其余失败身份/记录与 Agent/IPC/周期仍由原 owner 后继，Worker 不自行验收/合并/归档。
