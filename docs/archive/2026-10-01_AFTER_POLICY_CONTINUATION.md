@@ -23,3 +23,9 @@ Reference实读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.go7
 派遣前fresh40remote heads/35openPR，无PM08产品PR；四无PRheads为指定保全zcode/docs-mirror及PM17 F21/F22/F23。原`/home/capi/.codex/worktrees/node-traffic/xui` clean detached8fb939b1、历史直属Role全accepted，明确移交新PM建唯一分支，不改名重建。其他归档树不复用/强删；共享.local/c002锁、PM17六refs/旧stack-bundle/role-probe、四Zcode heads/#1498及早期额度失败保持。
 
 Zcode none：四公开label Issue/PR fresh均空，Reserve287/288/289/292均OPEN；无本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投。PM自然复核，不找活/等待或声称后台通知；前任停派不延伸本任。
+
+## 正式启动
+
+PM08-1731 thread `01a0f513-85ba-77b2-aa4e-bd34b49f0876` / turn `01a0f513-8686-78b1-af28-b4d03c3abf73` 已从原assigned树唯一分支 `codex/pm08-n08-f06-next-1731`、含全局初版的 `d248b6ad7ef8b39ac9e12e2e0b78fd7406c01b89` 非空启动。App Server/实际turn_context双核gpt-6.1-sol/max、danger-full-access/never、cwd；rollout存在、modelProviders=[]列表可见。首次完整读取/四文档实取由PM回执后核，不把启动当完成。
+
+全局唯一草稿[#1733](https://github.com/wcyws/xui/pull/1733)。初版四文件282本地引用有效；本轮7754字符启动与实际rollout response_item逐字相同。初次抽取只查event_msg未命中，未写入原文即停止；改为实际response_item后成功保全，不补造文本。所有旧文件原名保持。

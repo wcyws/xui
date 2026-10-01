@@ -6,7 +6,7 @@
 
 当前正式Supervisor `01a0f50d-a8b4-7500-abf9-b8115952e3a9` 已fresh取得#1728最终8fb939b1/12canonical、实际Astra/medium/完全访问never/capi自有环境，指定文档分批实读，截断补全。前任最新turn自然completed/error=null/最后final明确交权且无活动后才takeover、精确归档跨provider读回；54直属历史accepted/inbox空。[#1730](https://github.com/wcyws/xui/issues/1730)已闭合，[本轮接续](../archive/2026-10-01_AFTER_POLICY_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_POLICY_TAKEOVER.md)保全。
 
-下一新[PM08 #1731](https://github.com/wcyws/xui/issues/1731)沿其余必要阶段、真实consumer或必要失败链自主冻结最薄产品，当前派遣准备；不虚报已启动。原node-traffic clean detached8fb939b1明确分配新PM使用，无在途旧下级。Supervisor只高层管理和[全局#1732](https://github.com/wcyws/xui/issues/1732)，PM独占Worker/固定验收/产品合并。真实caller仍仅测试，完整Apply/Agent/IPC和跨调用身份仍后继，不重做四阶段/#1595–#1729或#1604 Reviewer。Zcode四公开队列空、四Reserve OPEN，none（无相关新触发且Apply禁投）。
+下一新[PM08 #1731](https://github.com/wcyws/xui/issues/1731)沿其余必要阶段、真实consumer或必要失败链自主冻结最薄产品，已从含全局初版d248b6ad的原树唯一分支正式非空启动；thread01a0f513-85ba-77b2-aa4e-bd34b49f0876/turn01a0f513-8686-78b1-af28-b4d03c3abf73，App Server/turn_context双核Sol/max、完全访问never、实际cwd及跨provider可见，正在first fresh/选片。原node-traffic clean detached8fb939b1明确分配新PM使用，无在途旧下级。Supervisor只高层管理和[全局#1732](https://github.com/wcyws/xui/issues/1732)，PM独占Worker/固定验收/产品合并。真实caller仍仅测试，完整Apply/Agent/IPC和跨调用身份仍后继，不重做四阶段/#1595–#1729或#1604 Reviewer。Zcode四公开队列空、四Reserve OPEN，none（无相关新触发且Apply禁投）。
 
 以下为前轮事实，前任停止新增派遣不延伸本任。
 
