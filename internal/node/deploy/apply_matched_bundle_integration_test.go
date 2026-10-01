@@ -145,6 +145,13 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 				}
 			}
 		}
+		if state == bundle.RuntimeStateUnknown || state == bundle.RuntimeStateUnavailable {
+			for _, stage := range got.Apply.Stages {
+				if stage.Name == bundle.StageRecord {
+					t.Fatal("requests that never reach a writer must have no record stage")
+				}
+			}
+		}
 	}
 	assertCheckStage := func(got MatchedBundleApplyResult, revision string, status bundle.Status, started bool, exitCode int, message string) {
 		t.Helper()
@@ -154,6 +161,12 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		}
 		want := []bundle.StageResult{{Name: bundle.StageCheckConfig, Status: status, Error: message, Detail: detail}}
 		stages := got.Apply.Stages
+		if got.Apply.RuntimeState == bundle.RuntimeStateUnchanged {
+			if len(stages) != 2 || stages[1].Name != bundle.StageRecord {
+				t.Fatalf("unchanged stages=%+v", stages)
+			}
+			stages = stages[:1]
+		}
 		if status == bundle.StatusSucceeded && len(stages) >= 2 {
 			stages = stages[:1]
 		}
@@ -180,6 +193,12 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if got.Outcome.Recovery != nil {
 			stageCount++
 		}
+		if got.Outcome.RunningRecord.Recorded != nil || got.Outcome.RunningRecord.FailurePhase == "record" {
+			stageCount++
+		}
+		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
+			stageCount++
+		}
 		if len(got.Apply.Stages) != stageCount || got.Apply.Stages[0].Name != bundle.StageCheckConfig || !reflect.DeepEqual(got.Apply.Stages[1], want) {
 			t.Fatalf("apply stages=%+v want=%+v", got.Apply.Stages, want)
 		}
@@ -203,6 +222,12 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if got.Outcome.Recovery != nil {
 			stageCount++
 		}
+		if got.Outcome.RunningRecord.Recorded != nil || got.Outcome.RunningRecord.FailurePhase == "record" {
+			stageCount++
+		}
+		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
+			stageCount++
+		}
 		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[2], want) {
 			t.Fatalf("reconcile stages=%+v want=%+v", got.Apply.Stages, want)
 		}
@@ -219,6 +244,12 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		}
 		stageCount := 4
 		if got.Outcome.Recovery != nil {
+			stageCount++
+		}
+		if got.Outcome.RunningRecord.Recorded != nil || got.Outcome.RunningRecord.FailurePhase == "record" {
+			stageCount++
+		}
+		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
 			stageCount++
 		}
 		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[3], want) {
@@ -242,8 +273,35 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 				count++
 			}
 		}
-		if count != 1 || !reflect.DeepEqual(got.Apply.Stages[len(got.Apply.Stages)-1], want) {
+		index := len(got.Apply.Stages) - 1
+		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
+			index--
+		}
+		if count != 1 || !reflect.DeepEqual(got.Apply.Stages[index], want) {
 			t.Fatalf("restore stages=%+v want=%+v", got.Apply.Stages, want)
+		}
+	}
+	assertRecordStage := func(got MatchedBundleApplyResult, index, count int, revision, runningID string, state bundle.RuntimeState, recorded bool, message string) {
+		t.Helper()
+		status := bundle.StatusFailed
+		if recorded {
+			status = bundle.StatusSucceeded
+		}
+		want := bundle.StageResult{
+			Name: bundle.StageRecord, Status: status, Error: message,
+			Detail: map[string]string{
+				"revision_id": revision, "running_revision_id": runningID,
+				"runtime_state": string(state), "recorded": strconv.FormatBool(recorded),
+			},
+		}
+		actualCount := 0
+		for _, stage := range got.Apply.Stages {
+			if stage.Name == bundle.StageRecord {
+				actualCount++
+			}
+		}
+		if actualCount != count || len(got.Apply.Stages) <= index || !reflect.DeepEqual(got.Apply.Stages[index], want) {
+			t.Fatalf("record stages=%+v index=%d count=%d want=%+v", got.Apply.Stages, index, count, want)
 		}
 	}
 	old, err := ApplyMatchedBundle(ctx, input)
@@ -252,6 +310,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 	assertApplyStage(old, bundle.StatusSucceeded, "")
 	assertReconcileStage(old, oldID, bundle.StatusSucceeded, "", 7)
 	assertPolicyStage(old, oldID, true, "")
+	assertRecordStage(old, 4, 1, oldID, oldID, bundle.RuntimeStateApplied, true, "")
 	if err != nil || old.Outcome.RunningRecord.Recorded == nil || old.Outcome.Recovery != nil ||
 		old.Outcome.FailureRecorded != nil || !old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
 		runtime.stops != 1 || runtime.starts != 1 {
@@ -344,6 +403,7 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 	if !reflect.DeepEqual(unchanged.Outcome.FailureRecorded, &wantFailure) {
 		t.Fatal("original unchanged failure record lost")
 	}
+	assertRecordStage(unchanged, 1, 1, rejectedID, oldID, bundle.RuntimeStateUnchanged, true, "")
 	assertCommands("show\n")
 	var writes int
 	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 1 {
@@ -365,6 +425,7 @@ BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
 		!errors.Is(writeErr, &derrors.DomainError{Code: stateslots.CodeRunningConfigUpsertFailed}) {
 		t.Fatal("writer failure lost original joined causes or observed identity")
 	}
+	assertRecordStage(writeFailed, 1, 1, rejectedID, oldID, bundle.RuntimeStateUnchanged, false, joined.Unwrap()[1].Error())
 	assertCommands("show\n")
 
 	// A real missing request file must not borrow metadata from Previous or DB.
@@ -491,6 +552,7 @@ BEGIN SELECT RAISE(ABORT, 'apply policy writer failure'); END`); err != nil {
 	}
 	assertPolicyStage(policyFailed, nextID, false, policyErr.Error())
 	assertRestoreStage(policyFailed, oldID, true, "", "")
+	assertRecordStage(policyFailed, 5, 1, nextID, oldID, bundle.RuntimeStateRestored, true, "")
 	if err := db.QueryRow("SELECT total_changes()").Scan(&changesAfter); err != nil || changesAfter-changesBefore != 16 {
 		t.Fatalf("policy failure committed writes=%d err=%v", changesAfter-changesBefore, err)
 	}
@@ -539,6 +601,8 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	assertReconcileStage(restored, nextID, bundle.StatusSucceeded, "", 7)
 	assertPolicyStage(restored, nextID, true, "")
 	assertRestoreStage(restored, oldID, true, "", "")
+	assertRecordStage(restored, 4, 2, nextID, nextID, bundle.RuntimeStateApplied, false, restoredErr.Error())
+	assertRecordStage(restored, 6, 2, nextID, oldID, bundle.RuntimeStateRestored, true, "")
 	var recordCause *sqlite.Error
 	policyCommit := restored.Outcome.RunningRecord.SourceRetention.PolicyCommit
 	restoredRecovery := restored.Outcome.Recovery
@@ -608,6 +672,8 @@ BEGIN SELECT RAISE(ABORT, 'restored result writer failure'); END`); err != nil {
 		!reflect.DeepEqual(writeRecovery.Plan, restoredRecovery.Plan) || runtime.stops != 9 || runtime.starts != 9 {
 		t.Fatalf("restored writer failure lost recovery or original causes: err=%v", restoreWriteErr)
 	}
+	assertRecordStage(restoreWriteFailed, 4, 2, nextID, nextID, bundle.RuntimeStateApplied, false, joined.Unwrap()[0].Error())
+	assertRecordStage(restoreWriteFailed, 6, 2, nextID, oldID, bundle.RuntimeStateRestored, false, joined.Unwrap()[1].Error())
 	if err := db.QueryRow("SELECT total_changes()").Scan(&changesAfter); err != nil || changesAfter-changesBefore != 15 {
 		t.Fatalf("restored writer failure committed writes=%d err=%v", changesAfter-changesBefore, err)
 	}
