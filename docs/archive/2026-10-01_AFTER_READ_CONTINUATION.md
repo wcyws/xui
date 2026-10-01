@@ -24,6 +24,14 @@ Zcode四公开label Issue/PR均空，Reserve287/288/289/292 OPEN；无本轮新R
 
 ## 正式启动与文档
 
-PM08-1751 thread `01a0f5ad-3294-71d2-b012-f8f17860e7df` / 首turn `01a0f5ad-3375-7201-ad49-6dfa4ecb575c` 已在原assigned树唯一branch `codex/pm08-n08-f06-next-1751`、clean初始 `7e0f9186391d9a1a8fafb65beb1d3012bfbcade3` 非空启动。App Server/turn_context双核Sol/max、danger-full-access/never/cwd，rollout存在，modelProviders=[]列表精确可见；实际取版仍由PM回执后核，创建不是交付。证据`.local/pm08-next-1751/pm-created-result.json`和`pm-live-config.json`。
+PM08-1751 thread `01a0f5ad-3294-71d2-b012-f8f17860e7df` / 首turn `01a0f5ad-3375-7201-ad49-6dfa4ecb575c` 已在原assigned树唯一branch `codex/pm08-n08-f06-next-1751`、clean初始 `7e0f9186391d9a1a8fafb65beb1d3012bfbcade3` 非空启动。App Server/turn_context双核Sol/max、danger-full-access/never/cwd，rollout存在，modelProviders=[]列表精确可见；PM回执484后，Supervisor逐项核原四文件工作/HEAD/源281fef2d647d935420df0c0dfdd67dd19e6d0362实际blob一致且clean ff；证据`supervisor-launch-sync-verified.json`。创建不是交付。证据`.local/pm08-next-1751/pm-created-result.json`和`pm-live-config.json`。
 
-全局唯一草稿[PR #1753](https://github.com/wcyws/xui/pull/1753)，初版四文档298处本地文件引用有效，8581字符启动原文来自本人实际rollout且逐字一致。旧文件原名不变，产品已交#1749的代码/领域内容未改；PM正在自主选择冻结本片，无Reviewer。
+全局唯一草稿[PR #1753](https://github.com/wcyws/xui/pull/1753)，初版四文档298处本地文件引用有效，8581字符启动原文来自本人实际rollout且逐字一致。旧文件原名不变，产品已交#1749的代码/领域内容未改；PM已自主冻结本片，无Reviewer。
+
+## target失败冻结与实际阅读
+
+PM自主冻结提交`d781cc5f9f4621540627c60f907177149ed52ff4`（tree `20b90936fe9889c4be0d34fbabed354f3f5f627c`），唯一产品草稿[PR #1754](https://github.com/wcyws/xui/pull/1754)。[唯一任务](../pm/PM08/workers/n08-f06-target-failure-1751.md) blob `37681d8b859177940676038e2cfc4d6a0b0609f0`和PM README提交增量已由Supervisor完整实读，未发现新owner冲突。唯一Worker已由PM非空启动并核Sol/high、never/full/cwd与持久列表；Worker由PM独占管理。
+
+仅将target校验失败纳入原同窗口unchanged观察与空requested失败writer；read和原检查拒绝不变。target同read尚无retained manifest，只免本次空manifest Node/Core比较；原成功Previous、实际Core/API绑定、当前confirmed与同真实boot等证据仍须全部成立。一次Get/boot和一次原Upsert，缺证仍unknown空ID零失败写；观察错误保原target第一cause及unchanged-observe，writer错误保unchanged/旧ID、FailureRecorded=nil及原target第一/unchanged-record第二完整cause。公共Apply原validate失败仅取原target cause，真实record取原writer cause；整体Outcome/error保持，早期请求字段仍空，不造未执行阶段。
+
+Worker允许仅原FailureOutcome、公共Apply、既有ProductionSummary直接测试及唯一任务证据；PM README由PM维护。最小证明复用真实Controller/NodeDB/官方Xray链，在原ProductionSummary增加无Previous、同boot成功写、SQLite拒写和绑定不符，保原完整policy/计数/F05/恢复双record等链路。Supervisor已实读完整原ProductionSummary及producer/runtime初始化、slots Get/Upsert、GetXrayBootID、current source、#1701/#1736/#1741任务和本片N08-F02/N03-F04/Meta.GetMeta；核前片Worker/fixed/final/merge的各自tree和三blob一致、fixed到final仅README及PM完整独立验收日志，不重跑产品终验。当前仅冻结和启动，不计产品完成。
