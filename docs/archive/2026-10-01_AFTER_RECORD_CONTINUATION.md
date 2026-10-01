@@ -12,7 +12,7 @@
 
 新[PM08 #1741](https://github.com/wcyws/xui/issues/1741)由owner沿其余必要阶段、真实直接consumer或必要失败链自主冻结最薄产品。Supervisor已实读PRODUCT中心应用/两层限制/计数、ARCHITECTURE总体/Node owner/单配置/依赖、完整N08-F06/F07/N07-F04/N02-F09；现有ApplyMatchedBundle、FailureOutcome、RunningRecord、SourceRetention、MatchedInstall与shared StageResult/ApplyResult。实际公共caller仍仅测试，不把四候选/restore/record当完整ApplyBundle或Agent/IPC。
 
-原一次执行/恢复、Outcome/error全部cause/metadata、当前完整policy/准确CycleUsage/累计raw/F05保持。Previous仍此前err=nil生产成功RunningRecord原样收据、连续同一独占无mutation同boot；unknown/unavailable不補旧ID、不覆盖confirmed恢复选源。PM允许deploy最薄服务/直接必要验证及领域README/唯一任务，其他provider/shared/API/Agent/IPC/周期/global默认只读，具体文件由PM冻结；无新删除授权或债。Supervisor不实现/终验/合并产品、不管理Worker。
+原一次执行/恢复、Outcome/error全部cause/metadata、当前完整policy/准确CycleUsage/累计raw/F05保持。Previous仍此前err=nil生产成功RunningRecord原样收据、连续同一独占无mutation同boot；unknown/unavailable不补旧ID、不覆盖confirmed恢复选源。PM允许deploy最薄服务/直接必要验证及领域README/唯一任务，其他provider/shared/API/Agent/IPC/周期/global默认只读，具体文件由PM冻结；无新删除授权或债。Supervisor不实现/终验/合并产品、不管理Worker。
 
 Reference实际核Xray-core5ca6f4b7d4dc20a881d4330e498892697627ec0c/main/run.go73–108、1Panel e7ef35740ccd5ea026e091ee15168a2ba35ab923/nginx.go132–170及nginx_utils.go241–260。采用单配置与检查/运行/保存/恢复各段真实事实及原cause，不采用忽略恢复写错或额外热失败restart/锁/cache。1Panel仅局部safe.directory；PM按选片补查。
 
@@ -23,3 +23,9 @@ Reference实际核Xray-core5ca6f4b7d4dc20a881d4330e498892697627ec0c/main/run.go7
 Zcode none：四公开label Issue/PR全空、Reserve287/288/289/292 OPEN，实际准入/触发已读；无本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投。PM自然复核，不找活/等待或声称后台通知。
 
 [全局#1742](https://github.com/wcyws/xui/issues/1742)仅本任全局文档，产品由PM独立验收/合并与自然收口。前任停派不延伸本任。
+
+## 正式启动
+
+PM08-1741 thread01a0f55a-09e9-7631-8db4-a225407b6594 / turn01a0f55a-0aba-7c80-9d86-5204a7fc0ac3已从原assigned树唯一分支codex/pm08-n08-f06-next-1741、初始f631c027b0eada0a969399df880187375dcef86a非空启动。actual App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never、cwd；rollout存在、modelProviders=[]列表可见。初版四global按要求原样携带，实际完整读取/取版待PM回执后现场核，不以创建当完成。
+
+全局唯一草稿[PR #1743](https://github.com/wcyws/xui/pull/1743)。初版四文件290本地引用有效；7738字符启动原文与本人实际rollout response_item逐字一致。首次工具编排脚本解析失败未执行创建；修正后只有一次实际PM create，未重复Role或待核请求。
