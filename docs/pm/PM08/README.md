@@ -150,7 +150,9 @@
 
 Supervisor未合并#1738四global原样携带，初版工作/HEAD/start blob逐项相同见 `/work/xui/.local/pm08-next-1736/fresh-start.json`；新增六行源 `dd287b4fa8e01ffecc824a4202ba6298bada38a4` 已fetch/read并原样ff，源=实际HEAD。STATUS `084670480c4130e8a19e6f03d545964875da2d82`、archive索引 `683285e41770d379f2f742982546637b0e793fd3`、接续 `f38fe231d54733a0123d3dea87450b387e33e56d`、原文 `166367fb51d89a309df3346779849c329abfed3b` 的源/工作/HEAD一致；持久handled457原摘要简写笔误以本处完整blob和 `global-launch-sync.json` 为准。
 
-唯一[冻结任务](workers/n08-f06-record-stage-1736.md)选择原三个记录点的最薄投影，不重做writer/恢复或合包完整Apply。最小证明只在现有ProductionSummary补record断言，已有SQLite applied/unchanged/restored写错及真实F05/双Start场景够用，不新增场景/状态来源/业务删除/债。CompiledNode seeded、受控Start不称生产systemd/Agent。唯一新Worker创建/取版和独立fixed验收由本PM完成；尚未产品交付。
+唯一[冻结任务](workers/n08-f06-record-stage-1736.md)选择原三个记录点的最薄投影，不重做writer/恢复或合包完整Apply。最小证明只在现有ProductionSummary补record断言，已有SQLite applied/unchanged/restored写错及真实F05/双Start场景够用，不新增场景/状态来源/业务删除/债。CompiledNode seeded、受控Start不称生产systemd/Agent。尚未产品交付。
+
+唯一正式 `WORKER-PM08-1736` 已从 clean detached冻结 `f6f885049e4eafd3d3d8a4ce40c289e8e6dcb3b4` / task blob `d7a6f365c0cc91828b6d089193ee747c885f268f` 在 `/work/xui/.worktrees/pm08-n08-f06-record-worker-1736` 非空启动；thread `01a0f543-38c7-7f52-80b5-4923e44994f4` / 首 turn `01a0f543-39a7-7322-adf9-a3a59f3fa9bd`。App Server/turn_context双核 gpt-6.1-sol/high、danger-full-access/never、assigned cwd；rollout落盘，跨provider列表已精确读回。创建仅一次，消息箱直接上级为本PM；初次文档取版由Worker fresh报告后本PM现场核，不以创建回执替代取得或交付。实际证据 `/work/xui/.local/pm08-next-1736/worker-created-result.json`、`worker-turn-config.json`、`worker-live-list.json`。
 
 Zcode: none（本片无新ReferenceID、相关稳定UI DTO/PM16 brief或PM15 formatter触发，Apply/限制执行禁投；Reserve287/288/289/292及四公开label已自然fresh核，证据 `.local/pm08-next-1736/zcode-selection.json`）。相关catalog N08-F06五字段/MD邻接精确建议随实际产品交Supervisor，其他Function/调用边/owner保持。
 
