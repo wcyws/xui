@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f553-bc31-76e2-a60a-765d17dbdc43` 已真实fresh取得#1738最终de562728及12canonical，actual Astra/medium、完全访问never/capi自有环境。指定全文/章节分批实读、截断补全；创建者最新原turn自然completed/error=null/最后final明确交权且无活动下级后才takeover原Role、精确归档并跨provider读回。[#1740](https://github.com/wcyws/xui/issues/1740)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RECORD_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RECORD_TAKEOVER.md)保全。
+
+新[PM08 #1741](https://github.com/wcyws/xui/issues/1741)已在a005ad05冻结同次目标校验validate最薄投影：target失败，input/policy/evaluate/install或retained manifest表示已通过，read/外层未调用不造阶段；仅retained revision_id可空，不补早期请求身份。原四候选/record/restore、一次执行恢复及全部cause保持。Supervisor完整实读冻结/README差异并核真实MatchedInstall/target链，无新ownership冲突；PM继续唯一Worker与独立验收/合并。[全局#1742](https://github.com/wcyws/xui/issues/1742)仅本任文档，前任停派不延伸本任。
+
+以下为前轮已交付事实。
+
 新正式Supervisor `01a0f52f-6428-72f2-ab3a-d924f76d8d5e` 已真实fresh取得#1733最终6d4779ce/12canonical，Astra/medium、完全访问never/capi自有环境。指定全文与章节分批实读、截断补全；前任原turn自然completed/error=null/最后final明确交权后才takeover原Role、精确归档并跨provider读回。[#1735](https://github.com/wcyws/xui/issues/1735)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RESTORE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RESTORE_TAKEOVER.md)保全。
 
 [PM08 #1736](https://github.com/wcyws/xui/issues/1736) CLOSED/[#1739](https://github.com/wcyws/xui/pull/1739) MERGED310e712cffcdead8fbfa22395f5c39ee954068e1：原候选及unchanged/restored记录尝试现按真实顺序公开record，允许两个同名阶段，各指针确认该次持久成功，拒写保第一/第二完整cause。无新增writer/恢复，原四候选/restore/Outcome-error/metadata/整体状态及策略计数raw保持。PM独立官方Xray1PASS/0FAIL/0SKIP9.631s；真实caller仍仅测试，非完整compiler/生产systemd/Agent。

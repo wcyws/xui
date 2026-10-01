@@ -27,6 +27,19 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 	install := matched.Install
 	check := install.Check
 	var stages []bundle.StageResult
+	if matched.FailurePhase == "target" || matched.FailurePhase == "input" || matched.FailurePhase == "policy" ||
+		matched.FailurePhase == "evaluate" || matched.FailurePhase == "install" || manifest.RevisionID != "" {
+		stage := bundle.StageResult{
+			Name:   bundle.StageValidate,
+			Status: bundle.StatusSucceeded,
+			Detail: map[string]string{"revision_id": manifest.RevisionID},
+		}
+		if matched.FailurePhase == "target" {
+			stage.Status = bundle.StatusFailed
+			stage.Error = err.Error()
+		}
+		stages = append(stages, stage)
+	}
 	if check.RevisionID != "" {
 		stage := bundle.StageResult{
 			Name:   bundle.StageCheckConfig,
@@ -47,7 +60,7 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 				stage.Error = checkErr.Error()
 			}
 		}
-		stages = []bundle.StageResult{stage}
+		stages = append(stages, stage)
 		if check.TestResult.Started && check.TestResult.ExitCode == 0 {
 			applyStage := bundle.StageResult{
 				Name:   bundle.StageApplyConfig,
