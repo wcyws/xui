@@ -27,3 +27,7 @@ fresh40remote heads/35openPR，四无PRheads为指定docs-mirror和PM17 F21/F22/
 Zcode四公开label Issue/PR空；Reserve287/288/289/292 OPEN，未出现本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。自然fresh，不为队列找活或等待。
 
 全局唯一[#1766](https://github.com/wcyws/xui/issues/1766)。产品与全局完成后停止新派发，提供可复制手动交接包并保持本chat可见。
+
+## 正式 PM 启动
+
+PM08-1765 thread `01a0f6d8-d257-78c3-adc0-edd41100e436` / 首turn `01a0f6d8-d32d-75d0-b5ea-f688a9110a20` 在指定原PM树唯一branch `codex/pm08-n08-f06-next-1765`、clean初始 `efed7103` 启动。App Server与turn_context双核Sol/max、danger-full-access/never/cwd，rollout落盘，modelProviders=[]列表可见。证据`.local/supervisor-after-evaluate-20261001/pm-created.json`；初始四global创建者已分配，PM实际阅读回执尚待返回，不以创建代替。全局唯一草稿[PR #1767](https://github.com/wcyws/xui/pull/1767)。
