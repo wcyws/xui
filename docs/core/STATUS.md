@@ -6,7 +6,7 @@
 
 新正式Supervisor `01a0f553-bc31-76e2-a60a-765d17dbdc43` 已真实fresh取得#1738最终de562728及12canonical，actual Astra/medium、完全访问never/capi自有环境。指定全文/章节分批实读、截断补全；创建者最新原turn自然completed/error=null/最后final明确交权且无活动下级后才takeover原Role、精确归档并跨provider读回。[#1740](https://github.com/wcyws/xui/issues/1740)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RECORD_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RECORD_TAKEOVER.md)保全。
 
-新[PM08 #1741](https://github.com/wcyws/xui/issues/1741)沿其余必要阶段、真实直接consumer或必要失败链自主冻结下一最薄产品；已交四候选/restore/record/公共wrapper不重复，不合包完整Apply/Agent/IPC/周期。Supervisor已读适用PRODUCT/ARCHITECTURE/Function、真实直接链/Reference；完整片界由PM冻结，产品独立验收/合并和Worker管理由PM负责。[全局#1742](https://github.com/wcyws/xui/issues/1742)仅本任文档，前任停派不延伸本任。
+新[PM08 #1741](https://github.com/wcyws/xui/issues/1741)已在a005ad05冻结同次目标校验validate最薄投影：target失败，input/policy/evaluate/install或retained manifest表示已通过，read/外层未调用不造阶段；仅retained revision_id可空，不补早期请求身份。原四候选/record/restore、一次执行恢复及全部cause保持。Supervisor完整实读冻结/README差异并核真实MatchedInstall/target链，无新ownership冲突；PM继续唯一Worker与独立验收/合并。[全局#1742](https://github.com/wcyws/xui/issues/1742)仅本任文档，前任停派不延伸本任。
 
 以下为前轮已交付事实。
 
