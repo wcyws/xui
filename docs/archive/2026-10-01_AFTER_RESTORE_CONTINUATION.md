@@ -65,3 +65,5 @@ PM原turn01a0f536-ea61-71c3-9e9c-edbf051b9270自然completed/error=null/最后fi
 原node-traffic树在最终global同步后clean detached main、无活动Role依赖，明确交后继分配新PM；先核clean/HEAD/Role再建唯一分支，不因名称重建。根main名仍由旧归档managed树占用，根用唯一文档分支后回detached，不覆盖/删树取名。共享.local/c002锁、PM17六refs/旧stack-bundle/role-probe、四Zcode heads/#1498及早期额度失败保全。
 
 Supervisor收口fresh四公开label Issue/PR全空、Reserve287/288/289/292 OPEN，已对照实际准入/触发，本片无新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。最终global commit/tree/12canonical与差异/资源数量由#1737最终评论及本轮.local/final-canonical-blobs.json记录；下一自然调度fresh，不找活/等待或声称后台通知。
+
+最终差异仅四文件STATUS/本接续/catalog CSV/对应MD；534Function仅N08-F06五字段及邻接后继说明更新，其他533CSV行与807 active_call_edges整文件逐字节保持，其他Function MD/input/ID/owner/kind/points/paths/implementation_rule及calls/called_by不变，产品/PM差异为空。新增行5处本地文件引用有效，初版286引用已核。7981字符启动原文与实际rollout逐字一致（另一个文档分隔换行明确不算原文），和产品已合版相同；精确证据在本轮.local/global-validation.json。
