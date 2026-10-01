@@ -145,7 +145,7 @@
 
 ### 冻结 #1746：读取失败后的真实 unchanged
 
-正式 PM08-1746 直属 SUPERVISOR，任务 [#1746](https://github.com/wcyws/xui/issues/1746)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一产品分支 `codex/pm08-n08-f06-next-1746`，沿原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，起始 clean `3669658f62b706e95992456034c4ed73731b1cf4`、产品基线 `27296c57cc35c7806c89e8697d6d40a23296313f`。PM thread `01a0f582-1cb9-7770-add1-dab3da20979e` 实核 actual gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth 与 sudo root。唯一[Worker 任务](workers/n08-f06-read-failure-1746.md)已冻结，尚未交付。
+正式 PM08-1746 直属 SUPERVISOR，任务 [#1746](https://github.com/wcyws/xui/issues/1746)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一[产品 PR #1749](https://github.com/wcyws/xui/pull/1749)/分支 `codex/pm08-n08-f06-next-1746`，沿原 assigned `/home/capi/.codex/worktrees/node-traffic/xui`，起始 clean `3669658f62b706e95992456034c4ed73731b1cf4`、产品基线 `27296c57cc35c7806c89e8697d6d40a23296313f`。PM thread `01a0f582-1cb9-7770-add1-dab3da20979e` 实核 actual gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth 与 sudo root。唯一[Worker 任务](workers/n08-f06-read-failure-1746.md)已冻结，尚未交付。
 
 本PM从实际 docs/README 唯一路由完整实读用户要求/DELIVERY/PM_INDEX、本轮两 archive、当前领域及 #1741/#1736 任务，按直接收据展开 #1701；PRODUCT 中心应用/两层限制/流量清零，ARCHITECTURE 总体/Node owner/单配置/依赖，正常 CSV 与完整适用 N08-F06/F07/N07-F04、实际 target/meta/running/boot/F01/F05/shared 和原 ProductionSummary/revision-Bundle producer/受控 Start 已按本片展开，截断补读。实际公共 caller 仍仅测试。
 
