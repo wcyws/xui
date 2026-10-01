@@ -21,3 +21,9 @@ Reference实际读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.
 fresh40remote heads/35openPR，四无PR heads为指定zcode/docs-mirror及PM17 F21/F22/F23，继续保全。原node-traffic clean detached最终main、无活动直属Role依赖，分配新PM后在原树建唯一分支；其他归档native树不复用/强删。根main名仍占旧归档managed树，本任使用唯一文档branch，完成后回detached。c002实际native树clean且锁、PM17六refs/旧bundle SHA256 `c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746`已核；role-probe/四heads/#1498/早期额度失败保持。
 
 Zcode四公开label Issue/PR空，Reserve287/288/289/292 OPEN；无本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。自然fresh，不找活或等待。全局唯一[#1762](https://github.com/wcyws/xui/issues/1762)，前任停派不延伸本任。
+
+## 正式PM启动
+
+PM08-1761 thread `01a0f65a-d656-7ad1-8a05-0e015e6512ff` / 首turn `01a0f65a-d720-7b10-b028-5e0663ed1501` 已在原assigned树唯一branch `codex/pm08-n08-f06-next-1761`、clean初始 `96633aca8db74b2486f36053a74638da0404bcbf` 非空启动。App Server及turn_context双核Sol/max、danger-full-access/never/cwd，rollout落盘且modelProviders=[]持久列表精确可见；证据`.local/supervisor-policy-next-20261001/pm-created-result.json`及`pm-live-config.json`。初始四global由创建者ff分配，PM实际阅读/取版仍待首次回执，不以创建代替。
+
+全局唯一草稿[PR #1763](https://github.com/wcyws/xui/pull/1763)。9140字符/13662字节启动原文与本人实际rollout response_item逐字一致，包含原有结尾LF、无额外EOF分隔LF；初版306处本地文件引用有效。Supervisor已继续完整实读原ProductionSummary全部62406字节及其真实Controller迁移/CreateRevision/Bundle producer和Node初始化/重开、受控Start harness，核官方Xray与F05/计数/真实SQLite拒写证据范围；未复跑产品终验。

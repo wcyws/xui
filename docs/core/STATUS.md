@@ -6,7 +6,7 @@
 
 新正式Supervisor `01a0f601-b834-7900-b163-6eb956bb2562` 已真实fresh取得#1758最终6de54af1及12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新续turn自然completed/error=null/最后final明确交权且无活动工作后才takeover并精确归档跨provider读回；[#1760](https://github.com/wcyws/xui/issues/1760)已关闭。完整[本轮接续](../archive/2026-10-01_POLICY_REJECTION_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)保全。60直属历史Role全accepted/inbox空；前任停派不延伸本任。
 
-下一[PM08 #1761](https://github.com/wcyws/xui/issues/1761)沿真实直接consumer、其余必要阶段或剩余必要失败链自主选择最薄片。公共Apply实际caller仍仅测试；不重做#1595–#1759或#1604同题Reviewer，不合包完整Apply/AgentIPC/F12。原node-traffic clean detached最终main明确分配新PM，具体签名/allowlist/证明由PM据真实缺口冻结，创建不等交付。全局唯一[#1762](https://github.com/wcyws/xui/issues/1762)由Supervisor负责，产品/Worker由PM独占。无新删除授权或债；Zcode none（四label空、四Reserve无本片触发且Apply禁投）。
+下一[PM08 #1761](https://github.com/wcyws/xui/issues/1761)沿真实直接consumer、其余必要阶段或剩余必要失败链自主选择最薄片。公共Apply实际caller仍仅测试；不重做#1595–#1759或#1604同题Reviewer，不合包完整Apply/AgentIPC/F12。新PM已在原node-traffic唯一branch从clean96633aca非空启动，actual Sol/max/full-never与持久列表已核；具体签名/allowlist/证明由PM据真实缺口冻结，创建不等交付。全局唯一[#1762](https://github.com/wcyws/xui/issues/1762)由Supervisor负责，产品/Worker由PM独占。无新删除授权或债；Zcode none（四label空、四Reserve无本片触发且Apply禁投）。
 
 以下为前轮完成事实。
 
