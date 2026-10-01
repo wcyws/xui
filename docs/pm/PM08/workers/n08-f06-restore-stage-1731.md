@@ -1,0 +1,69 @@
+# N08-F06 #1731 — 同次真实 restore 公共阶段
+
+本片交付：直接 Go caller 从现有 ApplyMatchedBundle 取得一次真实恢复的结果，区分恢复失败与恢复已完成后失败记录写错。只公开一个共享 restore 阶段，消费已有 Recovery；其余 record/validate/extract 阶段、真实 consumer、完整 ApplyBundle/Agent/IPC 与其他失败身份记录由后继 PM08 接续，周期/跨节点限制归原 owner。
+
+## 指派与读取
+
+- 正式 PM08-1731 直属 SUPERVISOR；PM thread 01a0f513-85ba-77b2-aa4e-bd34b49f0876，上级 thread 01a0f50d-a8b4-7500-abf9-b8115952e3a9。任务 [#1731](https://github.com/wcyws/xui/issues/1731)，[tracking #41](https://github.com/wcyws/xui/issues/41)。
+- 唯一产品分支 codex/pm08-n08-f06-next-1731，PM 原 assigned /home/capi/.codex/worktrees/node-traffic/xui 保留；产品基线 origin/main 8fb939b16eafb7490b526e2f2447517b4f0437e7。
+- PM 在 /work/xui/.worktrees/pm08-n08-f06-restore-worker-1731 分配 clean detached 冻结树，精确冻结 SHA 由启动提示给出。Worker 只返回提交，不另建产品 branch/PR。
+- Worker 标识 WORKER-PM08-1731，直属 PM08-1731；共享消息箱 /work/xui/.local/role-mailbox/state.sqlite3，入口 /work/xui/tools/role-mailbox/role-mailbox。按 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)连接/通信/收口，只 report 直接上级，不启动父 turn。PM 独占指导、独立固定验收、产品合并与 Worker 生命周期。
+- Worker 显式 gpt-6.1-sol/high、danger-full-access/never；首次核实际 turn/权限、capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex、config/auth 与 sudo，cwd/detached/HEAD/任务和文档 blob，report status。不使用辅助 agent。
+
+从实际 assigned [docs/README](../../../README.md)唯一链完整读 USER_REQUIREMENTS/DELIVERY，本文件为 Worker route。PM08 README 取当前领域合同、本片状态和直接 #1726；PRODUCT 取中心保存与节点应用/两层流量与限制/清零，ARCHITECTURE 取总体框架/Node owner/单配置生成路径/依赖方向。
+正常 CSV 解析 N08-F06/F07/N07-F04/N03-F07/F08/N06-F01/F05 与直接调用边，完整读对应 [Function 合同](../../../catalog/FUNCTION_CONTRACTS.md)和共享 bundle.StageResult/ApplyResult。GITHUB/CODEX 按动作取；Worker 不读、管理或等待 Zcode。
+本轮两份 archive [接续](../../../archive/2026-10-01_AFTER_POLICY_CONTINUATION.md)/[原文](../../../archive/2026-10-01_USER_AFTER_POLICY_TAKEOVER.md)完整读取，archive/README 只本轮入口/维护；STATUS 只当前协调/主链缺口/保全。旧任务只按技术问题取 #1672/#1679 的有效恢复输入/输出与调用，不继承旧签名或派遣步骤。每次 functions.exec 总输出不超过6000，长文分段，截断补读，blob不代替全文。
+
+## 真实 provider 与 frozen 输入输出
+
+实际链：持久 Controller revision/BuildMatchedPolicyBundle → 同次 Bundle/Node target/完整七字段候选策略/准确 CycleUsage/Now → F01 → Install 检查/Stop/唯一文件/Start → F05 → 匹配策略提交/原 wire/成功运行记录 → FailureOutcome 必要的一次 RestoreConfirmedConfig → ApplyMatchedBundle。
+Recovery 实际由 FailureOutcome 调 RestoreConfirmedConfig 后赋指针；失败也保留该指针，包括尚无旧 revision 的 input/source 失败。恢复依生产 Running.Get/ReadCurrentBundle 选择旧 confirmed 完整原始源，以调用时当前完整策略/准确计数 F01 重建，实际 Install/F05 无错才 Restored=true。写失败记录发生在恢复之后，不改变这个恢复事实。
+必读源码：apply_matched_bundle.go、install_matched_bundle_failure_outcome.go、restore_confirmed_config.go、current_bundle_source.go、SourceRetention/RunningRecord、MatchedInstall/Enforcement/PolicyCommit、InstallEffectiveConfig；直接 ProductionSummary 与 revision/Bundle/受控 Start harness、同库 Running.Upsert、F01/F05 原错误和部分报告。真实 ApplyMatchedBundle caller 当前仍仅测试，不以 catalog 规划边冒称生产接线。
+
+签名保持 ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeInput) (MatchedBundleApplyResult, error)。输入与同库 Running/CurrentPolicy/PolicyStore/Reports/Counter/StateDBPath、实际 Core/API/Node/时间、同次不可变 Bundle 及 caller 独占窗口原样保持；不新增参数或依赖。输出仍为 MatchedBundleApplyResult{Apply bundle.ApplyResult, Outcome MatchedBundleFailureOutcomeResult} 与原 error。
+
+1. 原 FailureOutcome 仅执行一次；四个已交候选 check-config/apply-config/reconcile-limits/apply-policy 的判断、顺序、Detail/Error及所有 provider 原样保持。
+2. 仅 outcome.Recovery != nil 才在本次已发生候选阶段后追加恰一个 bundle.StageRestore。nil 不造 pending/skipped；不凭失败总错误、旧行、正 PID、FailureRecorded 或候选结果猜有恢复。Recovery.RevisionID 为空仍可是真实失败尝试。
+3. 仅原 Recovery.Restored=true 为 succeeded，Error空；否则 failed。后续 restored-record 写错或整体 failed 不反写已完成恢复；成功恢复仍保原应用错误与整体 failed/restored/旧ID。
+4. failed Error 精确取现有 FailureOutcome 顶层 errors.Join 的第二项，即 recoveryErr.Error()；第一项为原 application error，观察错误为第三项。该顺序由真实 provider 固定；不解析字符串、递归剥包装或用全部 Join 文本替代。原 Outcome/error/所有 cause 原样返回。
+5. Detail 只含 revision_id=原 Recovery.RevisionID、restored=原 Restored bool 字符串；原 FailurePhase 非空时附 failure_phase。不补候选/持久旧ID，不输出完整配置/认证/策略。完整恢复 Install/F05/当前限制与部分事实仍在原 Outcome，不拆成候选阶段。
+6. 不公开 record，不更改恢复选源、失败 writer、观察或状态 owner。unknown/unavailable 仍空运行ID，不覆盖 confirmed；早期无manifest请求字段仍空。Previous只为此前 err=nil 生产成功原收据，从成功到检查拒绝连续同一独占无Core/config mutation且同boot，不能当跨调用身份。
+
+## 允许路径与必要证明
+
+Worker 只修改：
+
+- internal/node/deploy/apply_matched_bundle.go
+- internal/node/deploy/apply_matched_bundle_integration_test.go 的本片必要证据
+- 本任务 docs/pm/PM08/workers/n08-f06-restore-stage-1731.md 的实施/取版/验证证据
+
+PM 另维护 docs/pm/PM08/README.md。其他 deploy provider、shared/schema/migrations/go.mod/go.sum、quota/xray/state、Agent/IPC/周期、global/catalog 默认只读；必要扩路给原因、owner、精确路径。无新增业务删除授权、新债或无需求抽象/锁/cache/retry。
+
+复用 ProductionSummary 的真实持久 Controller revision/Bundle→迁移 NodeDB/完整policy/准确CycleUsage8累计raw/F01/官方Xray26.7.28 5ca6f4b/F05。只为本片增加阶段断言和一个必要的后续 restored writer 真错场景：
+
+- 正常成功、真实检查拒绝及尚未检查前错 Recovery=nil，无 restore；已有四阶段及 metadata/Status/运行ID保持。
+- 既有候选 applied running writer SQLite 真错后，一次旧源恢复/当前限制 F05完成，restore succeeded，保原应用 cause、整体 failed/restored/旧ID、真实新boot/7报告和当前完整策略/计数/raw/旧原始源。
+- 紧接同一真实链增加 restored/failed writer 的 SQLite 拒写：恢复已完成仍 restore succeeded，FailureRecorded=nil，原 application 与 restored-record 两cause均保留，旧 confirmed 行/原始选源不变。
+- 复用已有真实 F05 部分失败和/或双 Start 失败，restore failed 精确取第二cause，保原应用与恢复 causes、Recovery的真实失败阶段/部分报告；unknown/unavailable 空运行ID，不混候选或追加执行。
+- 最终重开同库核最新完整策略、准确周期/累计/raw、confirmed原wire与F05持久事实；沿已有动作/写数只补本片必要计数，不重跑旧全矩阵。
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+```
+
+gofmt/diff-check/allowlist/任务本地引用验证。CompiledNode是seeded产物，受控Start非生产systemd/Agent；未设置XRAY_BINARY的SKIP不计官方Core通过。证据足够即delivered并自然final，PM独立fixed验收再收口。
+
+## Reference、取版与文档责任
+
+PM fresh实读 Xray-core 5ca6f4b7d4dc20a881d4330e498892697627ec0c main/run.go73–108，以及1Panel e7ef35740ccd5ea026e091ee15168a2ba35ab923 agent/app/service/nginx.go132–170、nginx_utils.go241–260。路径 /work/xui/reference_projects/Xray-core 与 /work/xui/reference_projects/1panel-20260912。
+采用单配置、检查/运行/保存与恢复事实分开、保真实cause；不采用忽略恢复写错、未经确认旧进程、全局锁/cache/热失败restart fallback。Worker自己定向读适用源码，普通技术自主择优，未复制外部业务代码。
+
+冻结前PM完整取得本轮两archive与global初版d248b6ad；Supervisor未合并[#1733](https://github.com/wcyws/xui/pull/1733)纯文档增量源d923f9419c0e75d32ae644c6138b7ec85a17fad8已fetch/read并原样ff同SHA。STATUS工作/HEAD blob 28c42ba1fea7dd9a6056637e373be3770ff8237c、接续894cd360a9aad128319a03d45708c13f16ca140a；原文02e0fe5ac4206af897e13e479ae7318c4811fa92、索引b2dc45412d65fc0fb5847f1e6e7145c9bdc6e800保持。Worker从含此版冻结启动；后续发布版本由PM即时通知，依赖前fetch/read/集成并ack源SHA、本树SHA/blob，PM现场核。
+
+Worker只补本任务后段证据，不改README/global；PM维护领域current/tracking/唯一PR及验收。跨路径catalog的N08-F06 output/responsibility/state_contract/debug_event/test与邻接后继说明交Supervisor；输入/owner/ID/points/原调用边/provider/共享类型保持。真实业务/ownership或未授权删除冲突暂停冲突部分沿原链上报，独立工作继续；派遣、冻结、多轮通信、范围变化和完成按DELIVERY任务决策边界自检。
+共享c002/锁、PM17 refs/旧stack/bundle/role-probe、Zcode heads/#1498和早期额度失败不动。PM收口Worker，原PM assigned树最终clean detached main保留给Supervisor，PM不归档自己。
+
+## Worker实施证据
+
+待正式Worker首次核验及真实实现后填写。
+
