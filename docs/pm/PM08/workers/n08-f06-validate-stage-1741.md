@@ -60,3 +60,25 @@ PM 原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` 初 clean `f631c0
 
 ## 本次实际证据（仅追加）
 
+
+正式 `WORKER-PM08-1741` / thread `01a0f56a-d5e2-71d1-8dd6-ee89d08dd572` / 首 turn `01a0f56a-d6a2-7ac3-bf8c-c1ca883a1604` 从 assigned `/work/xui/.worktrees/pm08-n08-f06-validate-worker-1741` clean detached `a005ad05f116080e3b23d87a08182ae00949e7bb` 启动；任务工作/HEAD blob 同 `0ddfd1374aae4b8478cf846eeed779bf5dd95312`。本人实际 rollout turn_context 和 role-mailbox App Server live 均为 gpt-6.1-sol/high；turn_context 为 danger-full-access/never，cwd 一致。capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex，config.toml/auth.json 属 capi、0600，sudo -n id 得 uid=0；未改 provider/daemon，未创建下级。首次已 report implementing，验证完成后 report verifying；没有启动父 turn。
+
+实读实际 docs/README 唯一链完整 USER_REQUIREMENTS/DELIVERY/本 Worker route，PM08 README当前领域、本片/直接#1736及接口索引；本轮两份2026-10-01 AFTER_RECORD_CONTINUATION/USER_AFTER_RECORD_TAKEOVER全文，STATUS当前片/主链缺口/保全、archive索引本轮入口/维护，GITHUB及CODEX连接/通信。PRODUCT中心应用/两层限制/清零、ARCHITECTURE总体/Node owner/单配置/依赖；正常CSV解析完整N08-F06/F07/N07-F04/N08-F02/N03-F04/F07/F08/N06-F01/F05、对应完整MD和直接调用边。实读shared Bundle/Manifest/StageResult/ApplyResult/RuntimeState、Apply/FailureOutcome/RunningRecord/SourceRetention/PolicyCommit/Enforcement/MatchedInstall、真实target/Meta.Get、Install/Restore/CurrentBundle、Running.Get/Upsert、F01/F05原cause/部分事实、完整ProductionSummary及其持久CreateRevision/BuildMatchedPolicyBundle producer/受控Start harness。组合输出截断均按指定内容拆批定向补全，不以blob代全文。fresh #1741/#41 OPEN、#1736 CLOSED、#1739 MERGED310e712cffcdead8fbfa22395f5c39ee954068e1，唯一产品draft PR #1744；未读管理或等待Zcode。
+
+初始global源 `1113097c56479976f79336cc7ef51381aa1b7ed9` 实核在冻结父链；四文件工作/HEAD/source逐项同：STATUS `718e5fafe56bd0b8ccd7a11443f0dd293fa7a105`、archive索引 `568e16d86810033af9de06703412419bcbb84dcf`、接续 `1772b8f515ca25306f9542354894e6a859dd5298`、原文 `94805bfbc8a039f46bd06ee74083220c1971c05c`。新通知原样fetch/read/集成与ack：README源769efe546c245294274609cc2bc4f002eac7fd41原树ff同SHA，handled467，工作/HEAD/source blob783f9405bba4309495d0cebb5b6782fb566e9df8；global源7c75e52346516c4ec942c2084243c79719aaaaee完整增量原样cherry-pick为c114d2da418d019a919fef4f89629354f7e045bd，handled470，STATUS三blob同4cbf0dc97680abe3831fe4a9fcd240b785b3b57a、接续同dd84598634798a6e4c5b430e414c358cd356b9d7；README源4fc0f060291986fed2babbe284e9cbdd60071836零上下文完整增量仅cherry-pick为79a870cbe6bb63cbd68265fec70a9983078e68eb，handled471，README三blob同6fa7a3979a47254cd3dc45e8f3f416d0c87d6256。最后同步前后两个产品WIP blob各自一致；未重复PM整分支或改变冻结合同/验证范围。
+
+Reference本人核manifest及实际HEAD，并实读Xray-core5ca6f4b7d4dc20a881d4330e498892697627ec0c/main/run.go73–108与1Panel e7ef35740ccd5ea026e091ee15168a2ba35ab923/agent/app/service/nginx.go132–170、nginx_utils.go241–260；1Panel只per-command safe.directory。采用单配置及校验/运行/保存/恢复各自真实事实与原cause；不采用忽略恢复写错、未经确认旧进程、额外热失败restart/锁/cache。未复制外部业务代码。
+
+生产只插入13行validate投影及将原check阶段初始化改为append。matched.target为failed/Error精确原err.Error()；input/policy/evaluate/install或retained manifest表示succeeded/Error空；read和外层空matched不造validate。Detail恰retained revision_id，可空，不借请求/Previous/旧行/DomainError Context。validate置于原阶段之前；逆向移除该块并还原check赋值可逐字恢复冻结生产。签名、一次FailureOutcome、至多一次恢复、四候选/record/restore的内容和相对顺序、原Outcome/error所有完整cause及metadata/整体状态均保持。
+
+只沿原ProductionSummary补validate恰一次/首位置/Status/Error/单Detail断言及旧索引；新增生产revision/Bundle真实目标与Meta不符、目标正确但Now零、外层Running=nil，原missing-file也复用前段核验。target原ErrBundleTargetMismatch保留且仅failed validate；input仅succeeded validate但整体failed；外层及read为nil Stages。它们均原请求字段/retained manifest/Detail ID空、未进checker/Stop/Start/F05/写入/恢复，Node total_changes零增量，confirmed行/旧完整wire/有效文件/七字段policy/CycleUsage8累计raw/F05报告保持；旧源读取仍选择oldID。此前err=nil成功RunningRecord原样Previous只在同boot连续独占无mutation窗口使用。其余原错误场景/动作/触发器/运行命令原样保持，无新矩阵。
+
+亲自验证时HEAD前后均79a870cbe6bb63cbd68265fec70a9983078e68eb，仅本次两个产品文件WIP；产品blob为apply 00be6213be058c100bb5ccf48261bd198475d537、test 539cb1f650bfa50bc9094e3fad1ef21a90fa51fa。Go1.27.1、官方Xray26.7.28/5ca6f4b，命令：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+```
+
+结果 **1 PASS、0 FAIL、0 SKIP，9.677s，exit=0**；--- PASS顶层耗时9.67s。首次编译因新增测试直接比较含slice Manifest失败，已使用现有reflect.DeepEqual修正后取得上述完整PASS；未扩大验证。原真实unchanged/拒写、F05部分错、policy写错、applied/restored双writer、双Start各自cause/record顺序/中间restore与unknown/unavailable空ID保持，原4+4/7+7报告、total_changes8/16/15、成功running UPDATE3、Stop/Start各11及重开完整policy/CycleUsage/raw/confirmed wire原断言通过。gofmt、diff-check、精确三路径allowlist、冻结前缀/本地引用提交前实核。
+
+本片无新writer/观察/状态来源/provider/调用边/业务删除/债；整体成功只认原err=nil，各阶段成功各证本阶段。actual public caller仍仅此测试；CompiledNode seeded，Start受控shim，不称完整compiler/生产systemd/Agent。catalog建议仅N08-F06 output/responsibility/state_contract/debug_event/test与对应MD邻接说明补本片validate条件/空ID/阶段边界，交PM转owner；Worker不改catalog/README/tracking/global。交付detached产品提交/tree/必要blob见本人的持久delivered，PM独占fixed验收/返修/合并及自然final后精确归档回收。
