@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f52f-6428-72f2-ab3a-d924f76d8d5e` 已真实fresh取得#1733最终6d4779ce/12canonical，Astra/medium、完全访问never/capi自有环境。指定全文与章节分批实读、截断补全；前任原turn自然completed/error=null/最后final明确交权后才takeover原Role、精确归档并跨provider读回。[#1735](https://github.com/wcyws/xui/issues/1735)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RESTORE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RESTORE_TAKEOVER.md)保全。
+
+继续新[PM08 #1736](https://github.com/wcyws/xui/issues/1736)下一最薄产品，由owner完整合同/provider/Reference后自主冻结record/其余必要阶段、真实consumer或必要失败链。不重复四候选/restore/公共wrapper、不重做#1595–#1734、不重派#1604同题Reviewer；完整Apply/Agent/IPC/周期与跨调用身份仍后继。Supervisor负责[全局#1737](https://github.com/wcyws/xui/issues/1737)及高层生命周期，PM独占Worker/产品验收合并。
+
+以下为前轮完成事实；前任停派不延伸本任。
+
 当前正式Supervisor `01a0f50d-a8b4-7500-abf9-b8115952e3a9` 已fresh取得#1728最终8fb939b1/12canonical，实际Astra/medium/完全访问never/capi自有环境；指定文档分批实读，截断补全。前任最新turn自然completed/error=null/最后final明确交权且无活动后才takeover、精确归档跨provider读回。[#1730](https://github.com/wcyws/xui/issues/1730)已闭合，[本轮接续](../archive/2026-10-01_AFTER_POLICY_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_POLICY_TAKEOVER.md)保全。
 
 [PM08 #1731](https://github.com/wcyws/xui/issues/1731) CLOSED/[#1734](https://github.com/wcyws/xui/pull/1734) MERGED `7cdb9630f6a94f991e199c30f822e65d1821977f`。同次真实restore已公开：仅原Recovery非nil生成，Restored才成功，失败Error保原Join第二恢复cause；Detail原revision_id/restored及非空failure_phase。后续restored writer错不反写恢复成功，原一次执行/四候选阶段/一次恢复/Outcome-error全部cause与持久边界保持。PM独立官方Xray定向1PASS/0FAIL/0SKIP9.676s，真实SQLite后续记录拒写保持两cause/FailureRecorded=nil/当前限制与准确计数raw/confirmed原源；实际caller仍仅测试，非完整compiler或生产systemd/Agent证明。
