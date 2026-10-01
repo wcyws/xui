@@ -68,3 +68,52 @@ Zcode 自然回执：none（287无新 ReferenceID、288无适用 UI DTO、289无
 <!-- PM08-1756 FROZEN CONTRACT END; append execution evidence only below -->
 
 ## Worker 实际执行证据
+
+### 实际身份、取版与读取
+
+唯一正式 `WORKER-PM08-1756`，直接上级 `PM08-1756`；实际 cwd `/work/xui/.worktrees/pm08-n08-f06-policy-failure-worker-1756`，既有 thread `01a0f5ee-193a-75d1-afc0-8012dfd49de6`，未另建 Role/树。首 fresh 为 clean detached `3a892899f4659b2f385c6f6c657333dfa4b74c6f`、tree `146b9dd45d28c591049dcafdfadf7deecc49deab`。实际 turn_context 核得 model `gpt-6.1-sol`、effort `high`、approval `never`、sandbox `danger-full-access`；capi uid1002、HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`，自有可读 0600 config.toml/auth.json，`sudo -n id -u` 为0。未输出凭据、未改 provider/daemon。Issue1756 OPEN、唯一产品 PR1759 OPEN draft、tracking41 OPEN，1751 CLOSED。
+
+首冻结实际包含 Supervisor 未合并源 `c4fb7c5117a24fb7a37b5b91af7791b4d772ff40`，四 global work/HEAD/source核一致。依通知实际 fetch 原产品 `codex/pm08-n08-f06-next-1756`，全文读 README-only增量后 clean ff `aa5d58dea1a16d9a0766a551634dc95ae64c6028`；随后全文读 STATUS/AFTER_TARGET增量，clean ff PM精确集成 `b88ec3ae3952b812ef554d7452e84e21a260c3af`（Supervisor源 `31c0ddea74a268c8151d5692b930ebaa068f47e4`）。README work/HEAD/source为 `814f8d4af08308c517e1f0280db23ecd0dd4ff86`；未改任务前任务 work/HEAD为 `98ea9c2fcc8042fd3022553748d5ae5d3c08f4e4`。handled495/498分别回执取版；498手抄两blob尾部错误已由 git实际取值纠正到status及本节，blob-correction已handled499，499为ack编号、status无message_id。
+
+四 global 当前 work/HEAD/源一致，以下完整值均由 git实际取得：
+
+| 路径 | blob |
+| --- | --- |
+| `docs/core/STATUS.md` | `2f284cb34deca3b35a5209871641968de14ac483` |
+| `docs/archive/2026-10-01_AFTER_TARGET_CONTINUATION.md` | `59d654ae1a1319874906a6fbf758e80fdd979252` |
+| `docs/archive/2026-10-01_USER_AFTER_TARGET_TAKEOVER.md` | `688802d21aebecd83618f1a0f5fb48c79aa6e49d` |
+| `docs/archive/README.md` | `686596881bbfe3831d4ffdf58e33869eb99ce243` |
+
+实际完整读唯一启动链 docs/README→USER_REQUIREMENTS/DELIVERY→PM_INDEX，PM08基本职责、完整当前领域合同/1751 current/本1756合同、完整本轮 AFTER_TARGET/USER_AFTER_TARGET、1751任务；Previous/record的1701/1736及read/validate直接邻接1746/1741任务全文。长文按字节分批，截断块补读。适用正常CSV及MD的N08-F06/F07/N07-F04完整行/节和调用边已实读；只沿直接依赖补N08-F02、N03-F04/F07/F08、N04-F10、N06-F01/F05、C01-F23、C17-F09、C19-F01契约。PRODUCT保存/应用/额度/清零段与ARCHITECTURE整体/Node owner/单配置/依赖段已实读；Apply/FailureOutcome/RunningRecord/SourceRetention/PolicyCommit/Enforcement/MatchedInstall/Install/Restore/target/Running.Get-Upsert/boot/strict policy/F01/F05/CurrentBundle、真实producer和ProductionSummary/harness按实际调用补查。STATUS仅当前及保全相关段、archive README仅当前入口段；未把blob当全文或声称递归读全部global/PM/旧会话。机器化fresh证据在 `/work/xui/.local/pm08-next-1756/worker-fresh.json`。
+
+### Reference与最薄实现
+
+普通技术先实读 REFERENCES和相关manifest，核共享Xray-core实际 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go:73–108`；1panel-20260912实际 `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 `agent/app/service/nginx.go:52–170`、`nginx_utils.go:241–260`。仅 per-command safe.directory。采用检查、运行、保存、恢复分别保留真实事实及原cause的经验；拒绝写后才检查的拓扑、忽略恢复写错、未确认旧进程即报成功、额外restartfallback、锁/cache。本片在strict decode/ValidateFull拒绝且未mutation时只沿既有原成功Previous/独占窗口/同库confirmed/Core/API/同boot准入。
+
+产品文件仅两处增加 `Matched.FailurePhase == "policy"` / `!= "policy"`：进入既有unchanged判定及零manifest比较豁免；原signature/public wrapper/observe/record和安装后PolicyCommit policy恢复不动。逆去这两处增量，文件逐字节等于测试基线。只在既有ProductionSummary补本片三个转换及一个新增成功UPDATE所需累计写数；未改provider/shared/API/Agent/IPC/quota/state/migrations/global/catalog，未删业务、加债、扩完整Apply/全部失败/新矩阵。
+
+### 真实验证与证明边界
+
+唯一必要验证实际执行一次，tested base `b88ec3ae3952b812ef554d7452e84e21a260c3af` 加本片两产品文件；完整日志 `/work/xui/.local/pm08-next-1756/worker-production-summary.log`（1878 bytes，SHA256 `91f8979dcf687af3ccbc218870ecd1bd0eb37979efdc725b488bda9d5524dbc5`）。实际命令：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+```
+
+exit0，1 PASS / 0 FAIL / 0 SKIP，包耗时9.676s。真实Controller migration2012/CreateRevision/BuildMatchedPolicyBundle→Node migration/七字段policy/CycleUsage8/lifetime/raw/F01→官方Xray26.7.28/5ca6f4b、process-proc-API、Install/F05/source/成功RunningRecord链通过；CompiledNode seed/受控Start的范围不包含完整compiler、生产systemd或Agent。
+
+仅把实际productionBundle的node_quota_bytes数值15改为JSON字符串invalid-quota，逆替换等于原完整policy，原target/Core/其他字段保持。新增证明：
+
+- 无Previous及同原成功Previous/API错配：unknown、空请求，validate succeeded；零Core命令/观察/Node写入/恢复。原type cause、confirmed/policy/计数/raw/F05/有效文件/原wire/选源保持。
+- 同成功收据/同confirmed/同boot：unchanged/旧ID，原manifest及请求身份仍空；只有一次原boot观察，validate succeeded→唯一record succeeded，整体failed且原policy类型cause保持。失败Upsert恰一次、总变化贡献2；无Stop/Start/恢复及其他mutation。
+- 复用既有真实SQLite拒写：零提交、失败指针nil、已确认身份/完整RunningRecord保持；顶层policy type cause和writer DomainError/SQLite两分支完整，validate Error空、record仅含writer分支，confirmed/source/policy/counter/raw/F05/文件保持。
+
+原不同boot4+4/7+7、total_changes8/16/15、Stop/Start11、安装后policy恢复、双record中间真实restore均通过原断言。没有SKIP/mock/noop/阶段成功冒称完成。验证JSON `/work/xui/.local/pm08-next-1756/worker-verification.json`；只读文档集成未重跑测试。
+
+### 提交、自检与交付边界
+
+产品blob（git实际取值）：FailureOutcome `bd21e20d01f15f3e381dc9c893a81cf40b1e6b76`，ProductionSummary `d2445d89b5725b34567a95cd456136ab7470fc81`。gofmt clean、从初始冻结HEAD完整diff-check通过；本片仅三允许路径，任务冻结前缀逐字节保持，测试函数外前缀保持。本片完整diff保存在 `/work/xui/.local/pm08-next-1756/worker-product.diff`；最终commit/tree/三blob/clean及冻结前缀校验由提交后git取值写 `/work/xui/.local/pm08-next-1756/worker-delivery.json`，随delivered交PM。
+
+catalog owner建议仅N08-F06/F07：将既有read/target例外的收到策略strict decode/ValidateFull拒绝条件补为policy；零manifest身份不回填，同成功Previous/独占窗口/同库confirmed/Core/API/同boot保持unchanged，validate仍succeeded、唯一失败record及writer第二cause保持。PM维护领域current/调用边，授权global owner处理catalog；Worker未改catalog或宣称完整Function/Agent就绪，无其他跨owner实现缺口。
+
+完成前复核当前Worker职责、冻结合同和单配置框架；产品及证据交付后剩余PM独立验收/accepted/merge/自然final核验/收口。未自行merge global/产品、archive或回收；共享.local/c002锁/PM17六refs/旧bundle/role-probe/四Zcode heads/1498/早期额度失败/其他归档树保全。Zcode自然回执none，未另投队列。
