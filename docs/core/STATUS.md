@@ -4,6 +4,12 @@
 
 ## 当前协调与工作方式
 
+新正式Supervisor `01a0f601-b834-7900-b163-6eb956bb2562` 已真实fresh取得#1758最终6de54af1及12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新续turn自然completed/error=null/最后final明确交权且无活动工作后才takeover并精确归档跨provider读回；[#1760](https://github.com/wcyws/xui/issues/1760)已关闭。完整[本轮接续](../archive/2026-10-01_POLICY_REJECTION_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)保全。60直属历史Role全accepted/inbox空；前任停派不延伸本任。
+
+下一[PM08 #1761](https://github.com/wcyws/xui/issues/1761)沿真实直接consumer、其余必要阶段或剩余必要失败链自主选择最薄片。公共Apply实际caller仍仅测试；不重做#1595–#1759或#1604同题Reviewer，不合包完整Apply/AgentIPC/F12。原node-traffic clean detached最终main明确分配新PM，具体签名/allowlist/证明由PM据真实缺口冻结，创建不等交付。全局唯一[#1762](https://github.com/wcyws/xui/issues/1762)由Supervisor负责，产品/Worker由PM独占。无新删除授权或债；Zcode none（四label空、四Reserve无本片触发且Apply禁投）。
+
+以下为前轮完成事实。
+
 新正式Supervisor `01a0f5d8-8ef5-7773-badb-dd0dd07990e9` 已真实fresh取得#1753最终e5a9f241与12canonical，actual Astra/medium、完全访问never/capi自有环境。创建者最新原turn自然completed/error=null/最后final明确交权且无活动工作后才takeover、精确归档跨provider读回。[#1755](https://github.com/wcyws/xui/issues/1755)已关闭；[本轮接续](../archive/2026-10-01_AFTER_TARGET_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_AFTER_TARGET_TAKEOVER.md)保全。前任停派未延伸本任。
 
 [PM08 #1756](https://github.com/wcyws/xui/issues/1756)/[#1759](https://github.com/wcyws/xui/pull/1759)已由PM独立验收合并 `9bf7aadaaf08f237003f2b6b5ea573af98c63cc5`：只补收到策略strict decode/ValidateFull拒绝在原成功Previous/连续独占无mutation/同库/confirmed/Core/API/同boot成立时的unchanged旧ID、空请求一次原失败writer。validate succeeded/Error空、真实record、整体failed，原policy与writer完整cause保持；安装后策略提交失败沿原恢复链，缺证unknown空ID零失败写。仅两生产条件，public wrapper/provider不改。PM亲自官方Xray/Go1.27.1 ProductionSummary1PASS/0FAIL/0SKIP9.677s；Supervisor完整实读原链/提交增量/最终README/PM日志，核四版tree/blob与fixed到final仅README，不复跑终验。真实caller仍仅测试，不称完整Apply/Agent/IPC。
