@@ -150,7 +150,7 @@
 
 Reference fresh 实读 Xray-core5ca6f4b7/main/run.go73–108、1Panel e7ef3574/nginx.go132–170/nginx_utils.go241–260，采用单配置/检查与运行及保存事实分开/真实 cause，拒绝忽略恢复写错/未经确认旧进程/锁/cache/restart fallback。最小证明复用持久 revision/Bundle→Node DB/完整七字段策略/准确 CycleUsage8累计raw/F01/官方 Xray/F05，在现有入口补一次真实策略拒写及后续 writer 阶段保持；受控 Start 不称生产 systemd/Agent。Previous 连续独占无 mutation/同 boot 原收据、unknown/unavailable 空 ID与 confirmed 选源、一次恢复均保持，无扩路/业务删除/新债。
 
-Worker 尚未创建；将从含完整冻结任务及上述文档版的 clean detached `.worktrees` 启动唯一正式 `WORKER-PM08-1726`，Sol/high。PM 独占管理、固定验收、产品合并及领域/lifecycle 收口，跨路径 catalog 精确建议交 Supervisor。
+唯一正式 `WORKER-PM08-1726` 已从含完整冻结任务/新版 global 的 `b685eb500a91d2b7c9561b9e6f535154c4327aec` / task blob `77c3380bdcc230a72c82a41a760cbf187e4ba00a`，在 clean detached `/work/xui/.worktrees/pm08-n08-f06-apply-policy-worker-1726` 非空 create。thread `01a0f4f9-be49-7f10-a8be-2be50c26ac37` / 首 turn `01a0f4f9-bf12-7f51-923c-49ce69f0d640`，App Server/turn_context 双核 gpt-6.1-sol/high、danger-full-access/never、实际 cwd/HEAD，rollout 存在且 modelProviders=[] 独立列表可见。首 fresh 报告与交付分别核，启动不等于完成。PM 独占管理、固定验收、产品合并及领域/lifecycle 收口，跨路径 catalog 精确建议交 Supervisor。
 
 Zcode: none（本片无新 Reference manifest ID、适用 UI DTO、PM16 brief、PM15 formatter 触发，Apply/限制执行禁投；四 Reserve 的 fresh 具体回执留 tracking，不另找活/等待）。
 
