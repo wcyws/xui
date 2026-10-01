@@ -29,3 +29,11 @@ Zcode none：四公开label Issue/PR fresh均空，Reserve287/288/289/292均OPEN
 PM08-1731 thread `01a0f513-85ba-77b2-aa4e-bd34b49f0876` / turn `01a0f513-8686-78b1-af28-b4d03c3abf73` 已从原assigned树唯一分支 `codex/pm08-n08-f06-next-1731`、含全局初版的 `d248b6ad7ef8b39ac9e12e2e0b78fd7406c01b89` 非空启动。App Server/实际turn_context双核gpt-6.1-sol/max、danger-full-access/never、cwd；rollout存在、modelProviders=[]列表可见。首次完整读取/四文档实取由PM回执后核，不把启动当完成。
 
 全局唯一草稿[#1733](https://github.com/wcyws/xui/pull/1733)。初版四文件282本地引用有效；本轮7754字符启动与实际rollout response_item逐字相同。初次抽取只查event_msg未命中，未写入原文即停止；改为实际response_item后成功保全，不补造文本。所有旧文件原名保持。
+
+## 冻结与实际取版
+
+PM在 `15ae8bb577acaf2f0df7fffae7d8ef5f15b90beb` 自主冻结[唯一restore任务](https://github.com/wcyws/xui/blob/15ae8bb577acaf2f0df7fffae7d8ef5f15b90beb/docs/pm/PM08/workers/n08-f06-restore-stage-1731.md)。Supervisor完整实读任务、README本片差异及RestoreConfirmedConfig/FailureOutcome真实链，按职责/spec/框架核无新ownership冲突；PM负责Worker及产品验收。
+
+只在同次Recovery非nil时，于已发生候选阶段之后追加一个restore；Restored才succeeded，否则failed/Error为现有顶层Join第二项原恢复cause。Detail只原recovery revision_id/restored和非空failure_phase；旧revision为空也可是真实恢复失败，不能补造。后续restored-record写错不反写恢复成功；nil不造阶段，完整部分事实和原Outcome/error/所有cause保持。无新增恢复/观察/读写；四候选阶段、当前限制/计数/raw、Previous连续独占窗口及confirmed选源保持。最小证明复用ProductionSummary，仅新增restore断言及一次真实restored writer拒写，不重跑旧全矩阵。
+
+global `d923f9419c0e75d32ae644c6138b7ec85a17fad8` 已由PM完整读两文件变化、原树ff同SHA；Supervisor实读fresh-start.json并现场核HEAD/工作文件STATUS=`28c42ba1fea7dd9a6056637e373be3770ff8237c`、接续=`894cd360a9aad128319a03d45708c13f16ca140a`与源相同，handled447已处理。初版原文/索引blob保持；PM后续完整适用读取范围记录于冻结README。从含新版的冻结启动Worker，实际Worker取得由PM核，不由Supervisor读取Worker会话。
