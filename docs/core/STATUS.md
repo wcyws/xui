@@ -6,7 +6,7 @@
 
 新正式 Supervisor `01a0f4eb-eb4e-7b71-a77b-ed4ed725d8a5` 已 fresh 取得 #1723 最终 f4e5268c/12 canonical；实际 Astra/medium、完全访问/never/capi 自有环境。创建者定向指出批量截断后，所需操作章节与证据已分批完整补读、ready 写真。前任最新续 turn01a0f4d9自然completed/error=null/最后final交权后才takeover、精确归档跨provider读回；53直属历史accepted/inbox空。[#1725](https://github.com/wcyws/xui/issues/1725)已闭合，[本轮接续](../archive/2026-10-01_AFTER_RECONCILE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_RECONCILE_TAKEOVER.md)保全。
 
-新 [PM08 #1726](https://github.com/wcyws/xui/issues/1726) 从其余必要阶段、实际直接consumer或剩余必要失败链自主冻结下一最薄产品；三个既有公共阶段/一次执行/原Outcome-error与持久语义保持。PM独占Worker/产品验收合并；Supervisor仅高层管理及全局[#1727](https://github.com/wcyws/xui/issues/1727)。正式会话启动另核，不以计划冒称Active。完整Apply/Agent/IPC仍后继，前任停派不延伸本任。
+新 [PM08 #1726](https://github.com/wcyws/xui/issues/1726) 从其余必要阶段、实际直接consumer或剩余必要失败链自主冻结下一最薄产品；三个既有公共阶段/一次执行/原Outcome-error与持久语义保持。PM独占Worker/产品验收合并；Supervisor仅高层管理及全局[#1727](https://github.com/wcyws/xui/issues/1727)。PM08-1726 thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2` 已在原树c9dc8aa5真实非空启动；AppServer/turn_context双核Sol/max、完全访问/never及跨provider可见。首次fresh/具体冻结待PM返回。完整Apply/Agent/IPC仍后继，前任停派不延伸本任。
 
 以下为前轮事实；旧“当前/停止新增派遣”只属于对应历史时点。
 

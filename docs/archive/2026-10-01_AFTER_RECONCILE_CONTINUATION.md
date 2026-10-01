@@ -23,3 +23,9 @@ Reference 实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.g
 派遣前 fresh 40 remote heads/35 open PR，无 PM08 产品 PR；四无 PR heads 均既定 Zcode 保全。原 `/home/capi/.codex/worktrees/node-traffic/xui` clean detached f4e5268c、无活动 Role 依赖，明确沿原未归档 native 树分配新 PM，不改名重建；其他归档树不复用/强删。共享 .local/c002锁、PM17六refs/旧stack-bundle/role-probe、四Zcode heads/#1498及更早额度失败保持。
 
 Zcode none：四公开 label Issue/PR fresh 均空，Reserve287/288/289/292 OPEN，无本片新 Reference ID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投；不找活/等待。前任停派不延伸本任。
+
+## 正式启动
+
+PM08-1726 thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2` 从原 assigned 树唯一分支 `codex/pm08-n08-f06-next-1726`、HEAD `c9dc8aa5` 非空启动。App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、实际 cwd，rollout 存在、modelProviders=[] 独立列表可见。四 global 初版随启动基线取得，首次实读/取版回执和具体冻结待 PM 返回。
+
+全局唯一草稿 [#1728](https://github.com/wcyws/xui/pull/1728)。初版四文件277本地引用有效；本轮启动7479字符及创建者补读342字符与本turn实际rollout逐字相同，diff检查通过。原文保全与产品由各自owner交付。
