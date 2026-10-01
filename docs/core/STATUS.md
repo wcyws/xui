@@ -6,7 +6,7 @@
 
 新正式Supervisor `01a0f5a7-a034-7fc2-827e-d45403f34e69` 已实际fresh取得#1748最终c895179e与12canonical，actual Astra/medium、完全访问never/capi自有环境。指定全文/章节分批实读并补齐截断；创建者最新原turn自然completed/error=null/最后final明确交权且无活动工作后才takeover、精确归档跨provider读回。[#1750](https://github.com/wcyws/xui/issues/1750)已闭合；[本轮接续](../archive/2026-10-01_AFTER_READ_CONTINUATION.md)/[用户原文](../archive/2026-10-01_USER_AFTER_READ_TAKEOVER.md)保全。58直属历史Role accepted、inbox空，前任停派不延伸本任。
 
-新[PM08 #1751](https://github.com/wcyws/xui/issues/1751)沿真实直接consumer、其余必要阶段或剩余必要失败链选择一个最薄产品，由owning PM自主冻结并独占Worker/产品验收合并。已交read/validate/四候选/restore/record/公共wrapper不重做；完整Apply/Agent/IPC/周期不合包，不重派#1604同题Reviewer。原node-traffic clean detached最终main明确移交新PM，其他指定保全保持。全局仅[#1752](https://github.com/wcyws/xui/issues/1752)，无新删除授权或债；实际启动及冻结随后按证据更新。
+新[PM08 #1751](https://github.com/wcyws/xui/issues/1751)沿真实直接consumer、其余必要阶段或剩余必要失败链选择一个最薄产品，由owning PM自主冻结并独占Worker/产品验收合并。已交read/validate/四候选/restore/record/公共wrapper不重做；完整Apply/Agent/IPC/周期不合包，不重派#1604同题Reviewer。原node-traffic clean detached最终main明确移交新PM，其他指定保全保持。全局仅[#1752](https://github.com/wcyws/xui/issues/1752)，无新删除授权或债；新PM08-1751已在原树唯一branch、clean初始7e0f9186非空启动，actual Sol/max/full-never与列表可见已核；取版/冻结待PM实报后核，不计产品完成。全局草稿[#1753](https://github.com/wcyws/xui/pull/1753)。
 
 以下为前轮完成事实。
 

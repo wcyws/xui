@@ -21,3 +21,9 @@ Reference实核Xray-core5ca6f4b7d4dc20a881d4330e498892697627ec0c main/run.go73�
 fresh40remote heads/35openPR，无PR的四heads为指定zcode/docs-mirror及PM17 F21/F22/F23，保全。原node-traffic clean detached最终main、无活动Role依赖，明确移交本新PM唯一branch，不因名称重建。根main仍由旧归档mailbox-create树占用，本任用唯一文档branch后回detached。c002目录/锁/clean与PM17六preservation refs、旧bundle实际hash c278e7ac33dd89e35eee698cc56ca3438dff6cbd2994ccc71e8a50521ffa3746、role-probe/#1498/早期额度失败保持；不复用或强删其他归档树。
 
 Zcode四公开label Issue/PR均空，Reserve287/288/289/292 OPEN；无本轮新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。自然fresh，不找活/等待/称后台通知。全局仅[本任#1752](https://github.com/wcyws/xui/issues/1752)，产品由PM负责；前任停派不延伸本任。
+
+## 正式启动与文档
+
+PM08-1751 thread `01a0f5ad-3294-71d2-b012-f8f17860e7df` / 首turn `01a0f5ad-3375-7201-ad49-6dfa4ecb575c` 已在原assigned树唯一branch `codex/pm08-n08-f06-next-1751`、clean初始 `7e0f9186391d9a1a8fafb65beb1d3012bfbcade3` 非空启动。App Server/turn_context双核Sol/max、danger-full-access/never/cwd，rollout存在，modelProviders=[]列表精确可见；实际取版仍由PM回执后核，创建不是交付。证据`.local/pm08-next-1751/pm-created-result.json`和`pm-live-config.json`。
+
+全局唯一草稿[PR #1753](https://github.com/wcyws/xui/pull/1753)，初版四文档298处本地文件引用有效，8581字符启动原文来自本人实际rollout且逐字一致。旧文件原名不变，产品已交#1749的代码/领域内容未改；PM正在自主选择冻结本片，无Reviewer。
