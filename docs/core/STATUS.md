@@ -6,7 +6,7 @@
 
 新正式Supervisor `01a0f57c-537a-7f53-b574-7d55480d6866` 已真实fresh取得#1743最终27296c57与12canonical，Astra/medium、完全访问never/capi自有环境。指定全文/章节分批实读，截断补全；创建者最新原turn自然completed/error=null/最后final明确交权且无活动工作后才takeover原Role、精确归档跨provider读回。[#1745](https://github.com/wcyws/xui/issues/1745)已闭合，[本轮接续](../archive/2026-10-01_AFTER_VALIDATE_CONTINUATION.md)/[原文](../archive/2026-10-01_USER_AFTER_VALIDATE_TAKEOVER.md)保全。
 
-新[PM08 #1746](https://github.com/wcyws/xui/issues/1746)沿真实直接consumer、其余必要阶段或必要失败链自主冻结下一最薄产品；此刻尚未启动，不计交付。原node-traffic clean detached最终main、无活动Role依赖后明确移交；57直属历史accepted/inbox空。已交validate/四候选/restore/record/公共wrapper不重做，真实公共caller仍仅测试，完整Apply/其他必要失败身份及AgentIPC周期仍后继。[全局#1747](https://github.com/wcyws/xui/issues/1747)记录本轮实际状态，不继承前任停派。
+新[PM08 #1746](https://github.com/wcyws/xui/issues/1746)沿真实直接consumer、其余必要阶段或必要失败链自主冻结下一最薄产品；已在原assigned树唯一branch非空启动，实际gpt-6.1-sol/max、完全访问never，当前fresh/选片中，不计交付。原node-traffic clean detached最终main、无活动Role依赖后明确移交；57直属历史accepted/inbox空。已交validate/四候选/restore/record/公共wrapper不重做，真实公共caller仍仅测试，完整Apply/其他必要失败身份及AgentIPC周期仍后继。[全局#1747](https://github.com/wcyws/xui/issues/1747)记录本轮实际状态，不继承前任停派。
 
 以下为前轮完成事实。
 

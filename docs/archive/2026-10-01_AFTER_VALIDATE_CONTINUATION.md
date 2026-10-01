@@ -23,3 +23,9 @@ fresh40remote heads/35openPR，四无PRheads为指定zcode/docs-mirror及PM17 F2
 Zcode四公开label Issue/PR空，Reserve287/288/289/292 OPEN。无当前新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/限制执行禁投，none。自然fresh，不找活/等待或声称后台通知。
 
 [全局#1747](https://github.com/wcyws/xui/issues/1747)仅本任全局文档，产品由PM独立验收/合并与自然收口。前任停派不延伸本任。
+
+## 正式启动
+
+PM08-1746 thread01a0f582-1cb9-7770-add1-dab3da20979e / turn01a0f582-1d7e-7d70-b901-55fff48d9ca6已在原assigned树唯一branch codex/pm08-n08-f06-next-1746、clean初始3669658f62b706e95992456034c4ed73731b1cf4非空启动。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never和cwd；rollout存在，modelProviders=[]列表精确可见。实际文档取得待PM回执后现场核，创建不等完成。
+
+全局唯一草稿[PR #1748](https://github.com/wcyws/xui/pull/1748)；初版四文件294本地引用有效，7863字符启动原文来自本人实际rollout，后续发布前核逐字一致。PM正在自主选择并冻结本片，无新Reviewer。
