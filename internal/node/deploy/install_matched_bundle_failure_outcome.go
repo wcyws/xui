@@ -42,7 +42,7 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 
 	matched := result.RunningRecord.SourceRetention.PolicyCommit.Matched
 	check := matched.Install.Check.TestResult
-	if (check.Started && check.ExitCode != 0 || matched.FailurePhase == "read" || matched.FailurePhase == "target" || matched.FailurePhase == "policy" || matched.FailurePhase == "evaluate") && input.Previous != nil {
+	if (check.Started && check.ExitCode != 0 || matched.FailurePhase == "read" || matched.FailurePhase == "target" || matched.FailurePhase == "policy" || matched.FailurePhase == "evaluate" || matched.FailurePhase == "input") && input.Previous != nil {
 		previous := input.Previous
 		recorded := previous.Recorded
 		prior := previous.SourceRetention.PolicyCommit
@@ -59,7 +59,7 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 			!installed.ConfigReplaced || installed.RebuiltStatus.PID <= 0 ||
 			!receipt.Complete || receipt.CoreBootID == "" || receipt.RevisionID != recorded.RunningRevisionID ||
 			receipt.NodeID != manifest.NodeID || receipt.Core != installed.Core ||
-			matched.FailurePhase != "read" && matched.FailurePhase != "target" && matched.FailurePhase != "policy" && matched.FailurePhase != "evaluate" && (manifest.NodeID != matched.Manifest.NodeID || manifest.CoreType != matched.Manifest.CoreType) ||
+			matched.FailurePhase != "read" && matched.FailurePhase != "target" && matched.FailurePhase != "policy" && matched.FailurePhase != "evaluate" && matched.FailurePhase != "input" && (manifest.NodeID != matched.Manifest.NodeID || manifest.CoreType != matched.Manifest.CoreType) ||
 			installed.Core != currentInput.Install.Core || receipt.APIAddress != currentInput.APIAddress {
 			return result, err
 		}
