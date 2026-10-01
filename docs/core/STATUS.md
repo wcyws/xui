@@ -8,6 +8,8 @@
 
 [新 PM08 #1721](https://github.com/wcyws/xui/issues/1721) 已自主冻结66ed6e6d的同次F05公共reconcile-limits阶段：只投影候选原Report，RevisionID非空表示调用，Complete才succeeded；Error取原application分支，Detail仅revision/complete/动作与已写数及非空boot。后续写入/恢复不反写，不混候选。原公共汇总/check-config/apply-config、一次执行/Outcome/error/恢复及策略计数保持；其他阶段/真实consumer/完整Apply仍后继，不把Previous连续窗口当跨调用身份。PM独占Worker与产品验收合并，全局由[#1722/#1723](https://github.com/wcyws/xui/pull/1723)维护；前任停派不延伸本任。
 
+2026-10-01用户明确继续：PM原turn额度403失败，原#1721/[产品#1724](https://github.com/wcyws/xui/pull/1724)仍OPEN；已按授权同thread续跑，实际新turn01a0f4d9，由PM处理原Worker。冻结/允许路径保持，不换Role、不将额度错误计为产品失败。
+
 以下为此前完成事实，各轮“当前/停止新增派遣”仅对应历史时点。
 
 新正式 Supervisor `01a0f249-cdb1-7f01-b2f6-c923259d9366` 已真实 fresh 取得 #1713 最终 `97dc3b36` 与 12 canonical，实际 Astra/medium、完全访问/never、capi 自有环境。创建者原 turn 自然 completed/error=null、最后 final 明确交权后才 takeover 原 SUPERVISOR 并精确归档跨 provider 读回；51 直属历史 Role accepted、inbox 空。[#1715](https://github.com/wcyws/xui/issues/1715) 已 CLOSED，[本轮接续](../archive/2026-09-30_APPLY_STAGES_CONTINUATION.md)/[原文](../archive/2026-09-30_USER_APPLY_STAGES_TAKEOVER.md)保全，前任停派不延伸本任。
