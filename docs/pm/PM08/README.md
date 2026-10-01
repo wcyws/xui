@@ -109,6 +109,7 @@
 
 ## 当前领域合同
 
+- [#1765 当前冻结](workers/n08-f06-input-failure-1765.md)：只将检查前 Matched.FailurePhase=input 纳入原成功 Previous/连续独占无 Core/config mutation/同库 confirmed/Core/API/同 boot unchanged gate 及零 manifest 例外。外层依赖拒绝不扩入；原公共 validate/record 直接消费、空请求/完整 cause、策略计数和恢复选源保持。精确三路径与最小生产证明见唯一任务，产品尚未实现/验收。
 - [#1761 已固定验收](workers/n08-f06-evaluate-failure-1761.md)：只将检查前 `Matched.FailurePhase=evaluate` 接原 unchanged gate 与零 manifest 例外。收到的合法七字段策略由原 F01/生产 CounterRepo 精确 node scope 评估，失败尚未执行 checker/Core；原生产成功 Previous、成功到本次失败连续独占无 Core/config mutation、同库/confirmed/Core/API/同 boot 全部成立才 unchanged/旧 ID、空 requested 一次原 writer。原错误链/观察与 writer cause、零 manifest/公共请求、validate succeeded/唯一 record/整体 failed 保持。产品只两个条件，PM clean fixed 独立官方 Xray/真实 NodeDB Summary 已通过，唯一 Worker delivery513 accepted/自然final/精确archive及clean树回收。实际 Apply caller仍仅测试；完整合同、允许路径与最小证明见任务，产品merge/分支终态由 current 与 tracking 精确证据定位。
 - [#1756 已固定验收](workers/n08-f06-policy-failure-1756.md)：仅收到的匹配策略解码/ValidateFull 拒绝（Matched.FailurePhase=policy）接原 unchanged 准入及零 manifest 比较豁免。原成功 Previous/连续同一独占窗口无 Core-config mutation/同库/confirmed/Core/API/同 boot全部成立才报告 unchanged/旧 ID并一次原失败 Upsert；空 manifest、请求三字段/requested保持，原策略 cause及 writer第二 cause完整保留。现有 validate仍 succeeded，唯一实际 record如实投影，整体 failed；签名/public wrapper和安装后策略提交失败恢复链保持。两条件产品及独立验收已交，唯一Worker已accepted/自然final/精确archive与clean树回收；产品merge与分支终态由本节及tracking精确证据定位。
 - [#1751 已固定验收](workers/n08-f06-target-failure-1751.md)：仅 target 校验失败在原成功 RunningRecord收据/连续独占无Core或config mutation/同库/当前confirmed/同boot全部成立时，复用原unchanged观察与一次失败Upsert。原零manifest与公共Node/请求/Core身份、requested空保持；整体failed，validate只投影原application分支，record只投影原失败写入事实/第二cause。read/其他早期拒绝/候选四阶段/restore/双record保持，actual ApplyMatchedBundle caller仍仅测试；精确签名、输入输出、gate、路径及最小证明见唯一任务。
@@ -145,6 +146,14 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 当前 #1765：检查前输入拒绝 unchanged
+
+新正式 `PM08-1765` 直属 `SUPERVISOR`（thread `01a0f6c9-7a71-75c3-92e3-60ed93e58343`）；PM thread `01a0f6d8-d257-78c3-adc0-edd41100e436` / turn `01a0f6d8-d32d-75d0-b5ea-f688a9110a20`，actual App Server/turn_context 双核 gpt-6.1-sol/max、never/full、assigned 原树/唯一分支/clean 初始 efed7103，自有 capi HOME/CODEX_HOME/config/auth 可用及 sudo root。产品 [#1765](https://github.com/wcyws/xui/issues/1765)、[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-next-1765`；[完整任务](workers/n08-f06-input-failure-1765.md)。
+
+已完整实读 docs/README 唯一链、USER_REQUIREMENTS/DELIVERY/PM_INDEX、本领域基本职责/完整 current/#1761、两本轮 archive、完整 #1761/#1701/#1736/#1741、适用 PRODUCT/ARCHITECTURE、正常 N08-F06/F07/N07-F04 CSV/完整 MD/直接边、实际 provider/caller 与两 pinned Reference。已交 #1761/#1764 不重做，public Apply caller 仍仅测试。选择依据是 target 已通过但内层 input 拒绝尚未 checker/Core mutation、现有结果仍 unknown；只新增两个条件，不合包外层 input/其他失败或完整 Apply，无新删除/债。
+
+初始四 global efed7103 与 d40a1637 两增量已实读，clean 安全集成 `9b2c594bebfb971bee3ce63af66c4cd94aa89aa9`；当前 work/HEAD/source 同：STATUS `6c4311881122e691386e2af172da3d966ea8fe6a`、接续 `660169be4cdd43ebee025a1da46613c341719d38`、USER `bf0358d22c0ae1795f4f68f3f51471442b16eeb2`、archive index `2f652aea1e1569e34cdc53d9ca876767e8c9d844`，handled515；只 carry 不编辑/合并 global，唯一 Worker 冻结基线包含实际版本。Zcode 自然 fresh：四公开 labels Issue/PR 空，Reserve287/288/289/292 OPEN；本片无新 ReferenceID/UI DTO/PM16 brief/PM15 formatter且 Apply/enforcement 禁投，none。Worker 尚未创建；实际启动回执随后补，不能以冻结代产品完成。
 
 ### 固定验收 #1761：限制评估失败 unchanged
 
