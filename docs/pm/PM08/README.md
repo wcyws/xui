@@ -142,7 +142,7 @@
 
 ### 当前 #1726：同次匹配策略提交公共阶段
 
-正式 `PM08-1726` 直属 SUPERVISOR，任务 [#1726](https://github.com/wcyws/xui/issues/1726)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-next-1726`。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` clean，初 HEAD `c9dc8aa571ffa0b86366361e6bcb48f7ce3a51de`，产品基线 origin/main `f4e5268c58bf0c2244bad82b60af0ee2b6f1240f`；不改名重建。PM thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2`，App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth、sudo uid0及 GitHub wcyws 认证。
+正式 `PM08-1726` 直属 SUPERVISOR，任务 [#1726](https://github.com/wcyws/xui/issues/1726)/[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一 [产品 PR #1729](https://github.com/wcyws/xui/pull/1729)/分支 `codex/pm08-n08-f06-next-1726`。原 assigned `/home/capi/.codex/worktrees/node-traffic/xui` clean，初 HEAD `c9dc8aa571ffa0b86366361e6bcb48f7ce3a51de`，产品基线 origin/main `f4e5268c58bf0c2244bad82b60af0ee2b6f1240f`；不改名重建。PM thread `01a0f4f1-c47a-7e71-99cf-ebda364581b1` / turn `01a0f4f1-c550-7db2-a2d2-58ce1c38fdb2`，App Server/turn_context 双核 gpt-6.1-sol/max、danger-full-access/never、capi 自有 HOME/CODEX_HOME/config/auth、sudo uid0及 GitHub wcyws 认证。
 
 实读唯一启动链全文、PM08 当前领域合同/状态及直接 #1721/#1724；PRODUCT 中心保存与节点应用/两层限制/清零，ARCHITECTURE 总体/Node owner/单配置/依赖。正常 CSV/完整适用 N08-F06/F07/N07-F04/N08-F04/N03-F23/N06-F05/N06-F01 及直接 provider/consumer/共享 StageResult 已核；ApplyMatchedBundle 真实 caller 仍仅测试。自主冻结[唯一薄片](workers/n08-f06-apply-policy-stage-1726.md)，只公开已有同次匹配策略保存事实，不重复三个已交阶段或扩完整 Apply。
 
@@ -151,6 +151,8 @@
 Reference fresh 实读 Xray-core5ca6f4b7/main/run.go73–108、1Panel e7ef3574/nginx.go132–170/nginx_utils.go241–260，采用单配置/检查与运行及保存事实分开/真实 cause，拒绝忽略恢复写错/未经确认旧进程/锁/cache/restart fallback。最小证明复用持久 revision/Bundle→Node DB/完整七字段策略/准确 CycleUsage8累计raw/F01/官方 Xray/F05，在现有入口补一次真实策略拒写及后续 writer 阶段保持；受控 Start 不称生产 systemd/Agent。Previous 连续独占无 mutation/同 boot 原收据、unknown/unavailable 空 ID与 confirmed 选源、一次恢复均保持，无扩路/业务删除/新债。
 
 唯一正式 `WORKER-PM08-1726` 已从含完整冻结任务/新版 global 的 `b685eb500a91d2b7c9561b9e6f535154c4327aec` / task blob `77c3380bdcc230a72c82a41a760cbf187e4ba00a`，在 clean detached `/work/xui/.worktrees/pm08-n08-f06-apply-policy-worker-1726` 非空 create。thread `01a0f4f9-be49-7f10-a8be-2be50c26ac37` / 首 turn `01a0f4f9-bf12-7f51-923c-49ce69f0d640`，App Server/turn_context 双核 gpt-6.1-sol/high、danger-full-access/never、实际 cwd/HEAD，rollout 存在且 modelProviders=[] 独立列表可见。首 fresh 报告与交付分别核，启动不等于完成。PM 独占管理、固定验收、产品合并及领域/lifecycle 收口，跨路径 catalog 精确建议交 Supervisor。
+
+Worker 首次 fresh 和 README-only 源 `e2f1010efefe791f64da734c8a44bf5c1d7f3bbb` 已原树 ff 同 SHA，handled440 现场核 README `6e1094d824a7e3def0e251238e3ee7c521403fb0` / task `77c3380bdcc230a72c82a41a760cbf187e4ba00a`。global 两文档源 `b6fd5eeab1b2efafca59961c7241b4f828cf6b33` 已 PM 实读、原样集成为 `ffdfb616e02369f0de0ddf22e094b94f627ca2fb`，Worker fetch/read/cherry-pick 为 `ccf8044baadc9648555c86f8ec717f4379b09cd3`；handled442 的实际 HEAD/工作文件 STATUS `90083885812d50ca431e387ab7bcea9f313fc338` / 接续 `ee0b75972e30515eb206f11bb2c6cb21701beeb2` 与源逐项相同。message442 处理备注曾误抄完整 SHA，准确值以本段及 `/work/xui/.local/pm08-policy-stage-1726/global-freeze-worker-receipt.json` 为准；取版本身通过。冻结/最小证明不变，不为同步加测试。
 
 Zcode: none（本片无新 Reference manifest ID、适用 UI DTO、PM16 brief、PM15 formatter 触发，Apply/限制执行禁投；四 Reserve 的 fresh 具体回执留 tracking，不另找活/等待）。
 
