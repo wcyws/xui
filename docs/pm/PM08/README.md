@@ -156,6 +156,8 @@
 
 Supervisor global #1763 初始四文档 `96633aca` 的完整增量已实读，新源 `42d361cad43351f4b4b85e7e9dd3773b24e992c4` 三文件完整增量已原样 clean ff 同 SHA，tree `a4175534c1a6e1114b37831e4771e3b0feca8d1b`；四 work/HEAD/source blob现场同版：STATUS `57bab5a4cc6d50ad4d4a85edb6480608e641fed2`、CONTINUATION `07d35a5cbea16d38335fa6d9191a814f5680fc4e`、USER_TAKEOVER `e09d34321b7d544aece967df79842d12fdc20d5e`、archive README `a66e0b94b7ad0fee9e14f37e0840fbd8f9959ed5`。handled503（bfafe）/handled505（42d361ca），`.local/pm08-next-1761/global-docs-receipt.json` 与 `manual-handoff-global-receipt.json`；只携带不编辑或合并 global。重要本轮 user 原文已逐字保全在任务，原文件6846字节/SHA256 `d2bdb5738157987a381734ab4e40cf3da822c74d6966284db95ce145707ce920`。
 
+Supervisor 后续纯 global 源 `e032527e5f39a58665298be82939c25c6287a89c`（相对42d361ca仅STATUS/CONTINUATION）完整增量已实读，原样 cherry-pick 集成 `e949b36fab842c03c800edb351d873ed14fcb852`，四 work/HEAD/source 同版：STATUS.md `1d4b6c6c5c43ea8bd413b79bab89bfb27c6941f4`、2026-10-01_POLICY_REJECTION_CONTINUATION.md `4355f38e7fae55d458196eb4d9f5b041ddcb6a38`、2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md `e09d34321b7d544aece967df79842d12fdc20d5e`、README.md `a66e0b94b7ad0fee9e14f37e0840fbd8f9959ed5`。本 PM 只carry不改/合并global，证据 `.local/pm08-next-1761/frozen-global-integration.json`；在途 Worker 由本PM原thread同步并核实际回执，产品冻结前缀不变。
+
 用户本轮追加“本轮完成后我手动交接(不打断现有工作)”已在 Supervisor canonical 无损保全；本 PM 完整实读三增量并纳入冻结基线，产品/Worker/独立验收合并与自然收口照常，不扩减产品合同。
 
 Zcode 冻结 fresh：四公开 label Issue/PR 均空；Reserve287无新 ReferenceID、288无适用 UI DTO、289无 PM16 brief、292无 PM15 formatter，Apply/限制执行禁投，none。catalog/跨 owner 实现只读；未发现必要跨 owner 缺口。实际 public caller仍仅测试，完整 ApplyBundle/AgentIPC/其余必要阶段或失败链/日常 Coremaps/周期 F12 留后继。
