@@ -27,3 +27,11 @@ Zcode四公开label Issue/PR空，Reserve287/288/289/292 OPEN；无本轮新Refe
 PM08-1756 thread `01a0f5de-a718-7f32-890d-b946fcbe6937` / 首turn `01a0f5de-a7f8-7c70-bdb4-84ebc5905398` 已在原assigned树唯一branch `codex/pm08-n08-f06-next-1756`、clean初始 `519cc3f9a3274f243f438834840d4b21cff07836` 非空启动。App Server与turn_context双核gpt-6.1-sol/max、danger-full-access/never/cwd，rollout存在且modelProviders=[]列表精确可见；证据`.local/pm08-next-1756/pm-created-result.json`和`pm-live-config.json`。创建不是交付，首次实读/取版由PM回执后另核。
 
 全局唯一草稿[PR #1758](https://github.com/wcyws/xui/pull/1758)，初版四文档302处本地文件引用有效；8976字符本轮启动原文与本人实际response_item逐字一致，包含原有结尾LF。Supervisor另完整实读已提交ProductionSummary及真实Controller revision/Bundle producer、Node迁移/输入/重开与受控Start harness、原Running.Get/Upsert/production GetXrayBootID、完整#1701/#1736收据和record任务；已读前片PM完整独立日志并核hash，无产品终验重跑。
+
+## 收到策略拒绝的冻结
+
+PM自主冻结 `3a892899f4659b2f385c6f6c657333dfa4b74c6f` / tree `146b9dd45d28c591049dcafdfadf7deecc49deab`，唯一[产品PR #1759](https://github.com/wcyws/xui/pull/1759)。[唯一任务](../pm/PM08/workers/n08-f06-policy-failure-1756.md) blob `98ea9c2fcc8042fd3022553748d5ae5d3c08f4e4`与PM README提交增量已由Supervisor完整实读；无新owner冲突。只将收到的策略strict decode/ValidateFull拒绝（Matched.FailurePhase=policy）纳入原unchanged两个条件，安装后PolicyCommit提交失败及原恢复链不变。原成功Previous/连续独占无mutation/同库/confirmed/Core/API/同boot全部成立后，空manifest/请求三字段/requested保持，一次原失败Upsert记录旧running。公共validate仍succeeded、record仅原真实writer、整体failed，策略与writer完整cause保持；缺证/绑定或boot不符仍unknown空ID零失败写。
+
+Supervisor已实际读原strict TrafficPolicyDocument解码与ValidateFull、原MatchedInstall/公共Apply/FailureOutcome及生产测试变体helper，核策略类型错误发生于checker/配置动作之前，不复跑产品终验。PM冻结仅原FailureOutcome、既有ProductionSummary直接断言与唯一任务三Worker路径，public wrapper/provider/shared/API不变；只复用现有真实producer/Core/NodeDB与SQLite拒写场景证明核心转换。唯一Worker已由PM非空创建并核Sol/high、完全访问never、实际cwd与持久列表；Worker仍由PM独占管理验收。
+
+初始global源c4fb7c51已由PM实际clean ff同SHA，handled494后Supervisor逐项核四文件工作/HEAD/source同blob，证据`.local/pm08-next-1756/supervisor-launch-sync-verified.json`。冻结/创建不是交付，实际验证、合并与生命周期以PM后续短包为准。
