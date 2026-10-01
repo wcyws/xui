@@ -123,6 +123,22 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		},
 		CurrentPolicy: policy,
 	}
+	assertValidateStage := func(got MatchedBundleApplyResult, revision string, status bundle.Status, message string) {
+		t.Helper()
+		want := bundle.StageResult{
+			Name: bundle.StageValidate, Status: status, Error: message,
+			Detail: map[string]string{"revision_id": revision},
+		}
+		count := 0
+		for _, stage := range got.Apply.Stages {
+			if stage.Name == bundle.StageValidate {
+				count++
+			}
+		}
+		if count != 1 || !reflect.DeepEqual(got.Apply.Stages[0], want) {
+			t.Fatalf("validate stages=%+v want=%+v", got.Apply.Stages, want)
+		}
+	}
 	assertSummary := func(got MatchedBundleApplyResult, err error, request, runningID string, state bundle.RuntimeState) {
 		t.Helper()
 		status := bundle.StatusFailed
@@ -137,6 +153,9 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		header.Stages = nil
 		if !reflect.DeepEqual(header, want) || got.Outcome.RuntimeState != state || got.Outcome.RunningRevisionID != runningID {
 			t.Fatalf("summary=%+v outcome state=%s id=%s", got.Apply, got.Outcome.RuntimeState, got.Outcome.RunningRevisionID)
+		}
+		if request != "" {
+			assertValidateStage(got, request, bundle.StatusSucceeded, "")
 		}
 		if got.Outcome.Recovery == nil {
 			for _, stage := range got.Apply.Stages {
@@ -160,7 +179,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 			detail["exit_code"] = strconv.Itoa(exitCode)
 		}
 		want := []bundle.StageResult{{Name: bundle.StageCheckConfig, Status: status, Error: message, Detail: detail}}
-		stages := got.Apply.Stages
+		stages := got.Apply.Stages[1:]
 		if got.Apply.RuntimeState == bundle.RuntimeStateUnchanged {
 			if len(stages) != 2 || stages[1].Name != bundle.StageRecord {
 				t.Fatalf("unchanged stages=%+v", stages)
@@ -182,13 +201,13 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 			detail["rebuilt_pid"] = strconv.Itoa(install.RebuiltStatus.PID)
 		}
 		want := bundle.StageResult{Name: bundle.StageApplyConfig, Status: status, Error: message, Detail: detail}
-		stageCount := 2
+		stageCount := 3
 		if got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.RevisionID != "" {
-			stageCount = 3
+			stageCount = 4
 		}
 		policyCommit := got.Outcome.RunningRecord.SourceRetention.PolicyCommit
 		if policyCommit.Policy.Applied || policyCommit.FailurePhase == "policy" {
-			stageCount = 4
+			stageCount = 5
 		}
 		if got.Outcome.Recovery != nil {
 			stageCount++
@@ -199,7 +218,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
 			stageCount++
 		}
-		if len(got.Apply.Stages) != stageCount || got.Apply.Stages[0].Name != bundle.StageCheckConfig || !reflect.DeepEqual(got.Apply.Stages[1], want) {
+		if len(got.Apply.Stages) != stageCount || got.Apply.Stages[1].Name != bundle.StageCheckConfig || !reflect.DeepEqual(got.Apply.Stages[2], want) {
 			t.Fatalf("apply stages=%+v want=%+v", got.Apply.Stages, want)
 		}
 	}
@@ -214,10 +233,10 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 			detail["core_boot_id"] = report.CoreBootID
 		}
 		want := bundle.StageResult{Name: bundle.StageReconcileLimits, Status: status, Error: message, Detail: detail}
-		stageCount := 3
+		stageCount := 4
 		policyCommit := got.Outcome.RunningRecord.SourceRetention.PolicyCommit
 		if policyCommit.Policy.Applied || policyCommit.FailurePhase == "policy" {
-			stageCount = 4
+			stageCount = 5
 		}
 		if got.Outcome.Recovery != nil {
 			stageCount++
@@ -228,7 +247,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
 			stageCount++
 		}
-		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[2], want) {
+		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[3], want) {
 			t.Fatalf("reconcile stages=%+v want=%+v", got.Apply.Stages, want)
 		}
 	}
@@ -242,7 +261,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 			Name: bundle.StageApplyPolicy, Status: status, Error: message,
 			Detail: map[string]string{"revision_id": revision, "applied": strconv.FormatBool(applied)},
 		}
-		stageCount := 4
+		stageCount := 5
 		if got.Outcome.Recovery != nil {
 			stageCount++
 		}
@@ -252,7 +271,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if got.Apply.RuntimeState == bundle.RuntimeStateRestored {
 			stageCount++
 		}
-		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[3], want) {
+		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[4], want) {
 			t.Fatalf("policy stages=%+v want=%+v", got.Apply.Stages, want)
 		}
 	}
@@ -310,7 +329,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 	assertApplyStage(old, bundle.StatusSucceeded, "")
 	assertReconcileStage(old, oldID, bundle.StatusSucceeded, "", 7)
 	assertPolicyStage(old, oldID, true, "")
-	assertRecordStage(old, 4, 1, oldID, oldID, bundle.RuntimeStateApplied, true, "")
+	assertRecordStage(old, 5, 1, oldID, oldID, bundle.RuntimeStateApplied, true, "")
 	if err != nil || old.Outcome.RunningRecord.Recorded == nil || old.Outcome.Recovery != nil ||
 		old.Outcome.FailureRecorded != nil || !old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
 		runtime.stops != 1 || runtime.starts != 1 {
@@ -344,6 +363,94 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 		if err != nil || string(got) != want {
 			t.Fatalf("runtime commands=%q want=%q err=%v", got, want, err)
 		}
+	}
+	applyBeforeCheck := func(request MatchedBundleFailureOutcomeInput, phase string, validateStatus bundle.Status) (MatchedBundleApplyResult, error) {
+		t.Helper()
+		beforeRunning, err := running.Get()
+		if err != nil {
+			t.Fatal(err)
+		}
+		var before, after int
+		if err := db.QueryRow("SELECT total_changes()").Scan(&before); err != nil {
+			t.Fatal(err)
+		}
+		clearCommands()
+		got, applyErr := ApplyMatchedBundle(ctx, request)
+		assertSummary(got, applyErr, "", "", bundle.RuntimeStateUnknown)
+		matched := got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched
+		if applyErr == nil || matched.FailurePhase != phase || !reflect.DeepEqual(matched.Manifest, bundle.Manifest{}) ||
+			matched.Install.Check.RevisionID != "" || matched.Install.ConfigReplaced ||
+			got.Outcome.Recovery != nil || got.Outcome.RunningRecord.Recorded != nil || got.Outcome.FailureRecorded != nil ||
+			got.Outcome.RunningRecord.SourceRetention.SourceRetained ||
+			got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Policy.Applied ||
+			got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.RevisionID != "" ||
+			runtime.stops != 1 || runtime.starts != 1 {
+			t.Fatalf("before-check failure lost original facts: phase=%s err=%v", phase, applyErr)
+		}
+		if validateStatus == "" {
+			if got.Apply.Stages != nil {
+				t.Fatal("uncalled validation must have nil stages")
+			}
+		} else {
+			message := ""
+			if validateStatus == bundle.StatusFailed {
+				message = applyErr.Error()
+			}
+			assertValidateStage(got, "", validateStatus, message)
+			if len(got.Apply.Stages) != 1 {
+				t.Fatal("before-check validation must be the only stage")
+			}
+		}
+		assertCommands("")
+		if err := db.QueryRow("SELECT total_changes()").Scan(&after); err != nil || after != before {
+			t.Fatal("before-check failure wrote Node state")
+		}
+		if row, err := running.Get(); err != nil || !reflect.DeepEqual(row, beforeRunning) {
+			t.Fatal("before-check failure changed confirmed row")
+		}
+		if row, err := policy.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(row, currentPolicy) {
+			t.Fatal("before-check failure changed seven-field policy")
+		}
+		if row, err := counter.Get(scope); err != nil || !reflect.DeepEqual(row, beforeCounter) {
+			t.Fatal("before-check failure changed cycle/lifetime/raw counter")
+		}
+		if rows, err := reports.List(); err != nil || !reflect.DeepEqual(rows, beforeReports) {
+			t.Fatal("before-check failure changed F05 reports")
+		}
+		if wire, err := os.ReadFile(currentBundlePath(dbPath, oldID)); err != nil || !bytes.Equal(wire, oldWire) {
+			t.Fatal("before-check failure changed confirmed original wire")
+		}
+		if source, err := ReadCurrentBundle(dbPath, running, configured); err != nil || source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
+			t.Fatal("before-check failure changed recovery selection")
+		}
+		if config, err := os.ReadFile(active); err != nil || !bytes.Equal(config, beforeActive) {
+			t.Fatal("before-check failure changed effective config")
+		}
+		return got, applyErr
+	}
+	// These requests carry the original success receipt in the same continuous
+	// exclusive window; early validation must not borrow its retained identity.
+	wrongBundle := matchedInstallTestBundle(t, ctx, root, "other-node", "wrong-target-revision", newConfig, now)
+	wrongInput := input
+	wrongInput.Previous = &old.Outcome.RunningRecord
+	wrongInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = matchedInstallTestWire(t, root, "wrong-target.json", wrongBundle)
+	_, targetErr := applyBeforeCheck(wrongInput, "target", bundle.StatusFailed)
+	if !errors.Is(targetErr, ErrBundleTargetMismatch) {
+		t.Fatal("target validation lost original mismatch cause")
+	}
+	zeroTimeInput := input
+	zeroTimeInput.Previous = &old.Outcome.RunningRecord
+	zeroTimeInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	zeroTimeInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.Now = time.Time{}
+	_, inputErr := applyBeforeCheck(zeroTimeInput, "input", bundle.StatusSucceeded)
+	if !strings.Contains(inputErr.Error(), "configured Core, counter reader, runtime, and evaluation time are required") {
+		t.Fatal("post-validation input failure lost original cause")
+	}
+	nilRunningInput := zeroTimeInput
+	nilRunningInput.RunningRecord.Running = nil
+	_, nilRunningErr := applyBeforeCheck(nilRunningInput, "", "")
+	if !strings.Contains(nilRunningErr.Error(), "running configuration repository is required") {
+		t.Fatal("outer input rejection lost original cause")
 	}
 	assertRejected := func(got MatchedBundleApplyResult, err error, state bundle.RuntimeState, id string) {
 		t.Helper()
@@ -403,7 +510,7 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 	if !reflect.DeepEqual(unchanged.Outcome.FailureRecorded, &wantFailure) {
 		t.Fatal("original unchanged failure record lost")
 	}
-	assertRecordStage(unchanged, 1, 1, rejectedID, oldID, bundle.RuntimeStateUnchanged, true, "")
+	assertRecordStage(unchanged, 2, 1, rejectedID, oldID, bundle.RuntimeStateUnchanged, true, "")
 	assertCommands("show\n")
 	var writes int
 	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 1 {
@@ -425,14 +532,14 @@ BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
 		!errors.Is(writeErr, &derrors.DomainError{Code: stateslots.CodeRunningConfigUpsertFailed}) {
 		t.Fatal("writer failure lost original joined causes or observed identity")
 	}
-	assertRecordStage(writeFailed, 1, 1, rejectedID, oldID, bundle.RuntimeStateUnchanged, false, joined.Unwrap()[1].Error())
+	assertRecordStage(writeFailed, 2, 1, rejectedID, oldID, bundle.RuntimeStateUnchanged, false, joined.Unwrap()[1].Error())
 	assertCommands("show\n")
 
 	// A real missing request file must not borrow metadata from Previous or DB.
 	earlyInput := input
 	earlyInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = filepath.Join(root, "missing.json")
 	clearCommands()
-	early, earlyErr := ApplyMatchedBundle(ctx, earlyInput)
+	early, earlyErr := applyBeforeCheck(earlyInput, "read", "")
 	assertSummary(early, earlyErr, "", "", bundle.RuntimeStateUnknown)
 	if !errors.Is(earlyErr, os.ErrNotExist) || early.Outcome.RunningRecord.FailurePhase != "install" || early.Outcome.FailureRecorded != nil ||
 		early.Apply.Stages != nil || early.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install.Check.RevisionID != "" {
@@ -552,7 +659,7 @@ BEGIN SELECT RAISE(ABORT, 'apply policy writer failure'); END`); err != nil {
 	}
 	assertPolicyStage(policyFailed, nextID, false, policyErr.Error())
 	assertRestoreStage(policyFailed, oldID, true, "", "")
-	assertRecordStage(policyFailed, 5, 1, nextID, oldID, bundle.RuntimeStateRestored, true, "")
+	assertRecordStage(policyFailed, 6, 1, nextID, oldID, bundle.RuntimeStateRestored, true, "")
 	if err := db.QueryRow("SELECT total_changes()").Scan(&changesAfter); err != nil || changesAfter-changesBefore != 16 {
 		t.Fatalf("policy failure committed writes=%d err=%v", changesAfter-changesBefore, err)
 	}
@@ -601,8 +708,8 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	assertReconcileStage(restored, nextID, bundle.StatusSucceeded, "", 7)
 	assertPolicyStage(restored, nextID, true, "")
 	assertRestoreStage(restored, oldID, true, "", "")
-	assertRecordStage(restored, 4, 2, nextID, nextID, bundle.RuntimeStateApplied, false, restoredErr.Error())
-	assertRecordStage(restored, 6, 2, nextID, oldID, bundle.RuntimeStateRestored, true, "")
+	assertRecordStage(restored, 5, 2, nextID, nextID, bundle.RuntimeStateApplied, false, restoredErr.Error())
+	assertRecordStage(restored, 7, 2, nextID, oldID, bundle.RuntimeStateRestored, true, "")
 	var recordCause *sqlite.Error
 	policyCommit := restored.Outcome.RunningRecord.SourceRetention.PolicyCommit
 	restoredRecovery := restored.Outcome.Recovery
@@ -672,8 +779,8 @@ BEGIN SELECT RAISE(ABORT, 'restored result writer failure'); END`); err != nil {
 		!reflect.DeepEqual(writeRecovery.Plan, restoredRecovery.Plan) || runtime.stops != 9 || runtime.starts != 9 {
 		t.Fatalf("restored writer failure lost recovery or original causes: err=%v", restoreWriteErr)
 	}
-	assertRecordStage(restoreWriteFailed, 4, 2, nextID, nextID, bundle.RuntimeStateApplied, false, joined.Unwrap()[0].Error())
-	assertRecordStage(restoreWriteFailed, 6, 2, nextID, oldID, bundle.RuntimeStateRestored, false, joined.Unwrap()[1].Error())
+	assertRecordStage(restoreWriteFailed, 5, 2, nextID, nextID, bundle.RuntimeStateApplied, false, joined.Unwrap()[0].Error())
+	assertRecordStage(restoreWriteFailed, 7, 2, nextID, oldID, bundle.RuntimeStateRestored, false, joined.Unwrap()[1].Error())
 	if err := db.QueryRow("SELECT total_changes()").Scan(&changesAfter); err != nil || changesAfter-changesBefore != 15 {
 		t.Fatalf("restored writer failure committed writes=%d err=%v", changesAfter-changesBefore, err)
 	}
