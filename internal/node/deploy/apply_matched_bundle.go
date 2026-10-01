@@ -100,6 +100,28 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 		}
 		stages = append(stages, stage)
 	}
+	policyCommit := outcome.RunningRecord.SourceRetention.PolicyCommit
+	if policyCommit.Policy.Applied || policyCommit.FailurePhase == "policy" {
+		stage := bundle.StageResult{
+			Name:   bundle.StageApplyPolicy,
+			Status: bundle.StatusSucceeded,
+			Detail: map[string]string{
+				"revision_id": policyCommit.Matched.Manifest.RevisionID,
+				"applied":     strconv.FormatBool(policyCommit.Policy.Applied),
+			},
+		}
+		if !policyCommit.Policy.Applied {
+			stage.Status = bundle.StatusFailed
+			failedError := err
+			// Preserve the candidate application cause; recovery and later
+			// errors remain in the original enclosing outcome and error.
+			if joined, ok := err.(interface{ Unwrap() []error }); ok {
+				failedError = joined.Unwrap()[0]
+			}
+			stage.Error = failedError.Error()
+		}
+		stages = append(stages, stage)
+	}
 	return MatchedBundleApplyResult{
 		Apply: bundle.ApplyResult{
 			NodeID:            manifest.NodeID,

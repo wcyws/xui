@@ -166,6 +166,10 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 		if got.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.RevisionID != "" {
 			stageCount = 3
 		}
+		policyCommit := got.Outcome.RunningRecord.SourceRetention.PolicyCommit
+		if policyCommit.Policy.Applied || policyCommit.FailurePhase == "policy" {
+			stageCount = 4
+		}
 		if len(got.Apply.Stages) != stageCount || got.Apply.Stages[0].Name != bundle.StageCheckConfig || !reflect.DeepEqual(got.Apply.Stages[1], want) {
 			t.Fatalf("apply stages=%+v want=%+v", got.Apply.Stages, want)
 		}
@@ -181,8 +185,27 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 			detail["core_boot_id"] = report.CoreBootID
 		}
 		want := bundle.StageResult{Name: bundle.StageReconcileLimits, Status: status, Error: message, Detail: detail}
-		if len(got.Apply.Stages) != 3 || !reflect.DeepEqual(got.Apply.Stages[2], want) {
+		stageCount := 3
+		policyCommit := got.Outcome.RunningRecord.SourceRetention.PolicyCommit
+		if policyCommit.Policy.Applied || policyCommit.FailurePhase == "policy" {
+			stageCount = 4
+		}
+		if len(got.Apply.Stages) != stageCount || !reflect.DeepEqual(got.Apply.Stages[2], want) {
 			t.Fatalf("reconcile stages=%+v want=%+v", got.Apply.Stages, want)
+		}
+	}
+	assertPolicyStage := func(got MatchedBundleApplyResult, revision string, applied bool, message string) {
+		t.Helper()
+		status := bundle.StatusFailed
+		if applied {
+			status = bundle.StatusSucceeded
+		}
+		want := bundle.StageResult{
+			Name: bundle.StageApplyPolicy, Status: status, Error: message,
+			Detail: map[string]string{"revision_id": revision, "applied": strconv.FormatBool(applied)},
+		}
+		if len(got.Apply.Stages) != 4 || !reflect.DeepEqual(got.Apply.Stages[3], want) {
+			t.Fatalf("policy stages=%+v want=%+v", got.Apply.Stages, want)
 		}
 	}
 	old, err := ApplyMatchedBundle(ctx, input)
@@ -190,6 +213,7 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 	assertCheckStage(old, oldID, bundle.StatusSucceeded, true, 0, "")
 	assertApplyStage(old, bundle.StatusSucceeded, "")
 	assertReconcileStage(old, oldID, bundle.StatusSucceeded, "", 7)
+	assertPolicyStage(old, oldID, true, "")
 	if err != nil || old.Outcome.RunningRecord.Recorded == nil || old.Outcome.Recovery != nil ||
 		old.Outcome.FailureRecorded != nil || !old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Complete ||
 		runtime.stops != 1 || runtime.starts != 1 {
@@ -382,6 +406,84 @@ BEGIN SELECT RAISE(ABORT, 'reconcile inbound writer failure'); END`); err != nil
 	if _, err := db.Exec("DROP TRIGGER reject_reconcile_inbound"); err != nil {
 		t.Fatal(err)
 	}
+	// Keep a distinguishable full current policy while the same candidate
+	// reaches its real singleton UPDATE after successful Install and F05.
+	oldPolicy := currentPolicy
+	oldQuota := int64(16)
+	oldPolicy.NodeQuotaBytes = &oldQuota
+	if err := policy.ReplaceCurrentTrafficPolicy(ctx, oldPolicy); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER reject_apply_policy BEFORE UPDATE ON current_traffic_policy
+BEGIN SELECT RAISE(ABORT, 'apply policy writer failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.QueryRow("SELECT total_changes()").Scan(&changesBefore); err != nil {
+		t.Fatal(err)
+	}
+	clearCommands()
+	policyFailed, policyErr := ApplyMatchedBundle(ctx, input)
+	assertSummary(policyFailed, policyErr, nextID, oldID, bundle.RuntimeStateRestored)
+	assertCheckStage(policyFailed, nextID, bundle.StatusSucceeded, true, 0, "")
+	assertApplyStage(policyFailed, bundle.StatusSucceeded, "")
+	assertReconcileStage(policyFailed, nextID, bundle.StatusSucceeded, "", 7)
+	failedCommit := policyFailed.Outcome.RunningRecord.SourceRetention.PolicyCommit
+	failedRecovery := policyFailed.Outcome.Recovery
+	wantFailure.RequestedRevisionID, wantFailure.RuntimeState = nextID, bundle.RuntimeStateRestored
+	var policyCause *sqlite.Error
+	if !errors.As(policyErr, &policyCause) || !strings.Contains(policyCause.Error(), "apply policy writer failure") ||
+		!errors.Is(policyErr, &derrors.DomainError{Code: statepolicy.CodeCurrentTrafficPolicyReplaceFailed}) ||
+		!strings.Contains(policyErr.Error(), "deploy.ApplyPolicyDocument: replace current policy") ||
+		policyFailed.Outcome.RunningRecord.FailurePhase != "policy" || failedCommit.FailurePhase != "policy" ||
+		failedCommit.Policy.Applied || failedCommit.Matched.FailurePhase != "" ||
+		!reflect.DeepEqual(failedCommit.Matched.TrafficPolicy, currentPolicy) ||
+		!bytes.Equal(failedCommit.Matched.TrafficPolicyJSON, nextBundle.TrafficPolicy()) ||
+		!failedCommit.Matched.Install.ConfigReplaced || failedCommit.Matched.Install.RebuiltStatus.PID <= 0 ||
+		!failedCommit.Enforcement.Complete || len(failedCommit.Enforcement.Actions) != 0 ||
+		!reflect.DeepEqual(failedCommit.Enforcement.Recorded, old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Recorded) ||
+		policyFailed.Outcome.RunningRecord.SourceRetention.SourceRetained || policyFailed.Outcome.RunningRecord.Recorded != nil ||
+		failedRecovery == nil || !failedRecovery.Restored || failedRecovery.RevisionID != oldID ||
+		!failedRecovery.Enforcement.Complete || len(failedRecovery.Enforcement.Actions) != 0 ||
+		!reflect.DeepEqual(failedRecovery.Enforcement.Recorded, failedCommit.Enforcement.Recorded) ||
+		failedRecovery.Enforcement.CoreBootID == "" || failedCommit.Enforcement.CoreBootID == "" ||
+		failedRecovery.Enforcement.CoreBootID == failedCommit.Enforcement.CoreBootID ||
+		!reflect.DeepEqual(policyFailed.Outcome.FailureRecorded, &wantFailure) || runtime.stops != 5 || runtime.starts != 5 {
+		t.Fatalf("real policy failure lost same candidate facts or cause: phase=%s err=%v", failedCommit.FailurePhase, policyErr)
+	}
+	assertPolicyStage(policyFailed, nextID, false, policyErr.Error())
+	if err := db.QueryRow("SELECT total_changes()").Scan(&changesAfter); err != nil || changesAfter-changesBefore != 16 {
+		t.Fatalf("policy failure committed writes=%d err=%v", changesAfter-changesBefore, err)
+	}
+	assertCommands("stop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\nstop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\n")
+	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, beforeActive) {
+		t.Fatal("policy failure did not restore old effective config")
+	}
+	if _, err := os.Stat(currentBundlePath(dbPath, nextID)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("failed policy retained a candidate source")
+	}
+	policyReopened, err := core.OpenStateDB(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, err := statepolicy.NewRepository(policyReopened).CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(got, oldPolicy) {
+		t.Fatal("policy failure changed reopened seven-field current policy")
+	}
+	if got, err := counters.NewCounterRepo(policyReopened).Get(scope); err != nil || !reflect.DeepEqual(got, beforeCounter) {
+		t.Fatal("policy failure changed cycle/lifetime/raw counter")
+	}
+	if source, err := ReadCurrentBundle(dbPath, stateslots.NewRunningConfigRepo(policyReopened), configured); err != nil ||
+		source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
+		t.Fatal("policy failure lost confirmed original recovery source")
+	}
+	if err := policyReopened.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 2 {
+		t.Fatalf("policy failure running writes=%d err=%v", writes, err)
+	}
+	if _, err := db.Exec("DROP TRIGGER reject_apply_policy"); err != nil {
+		t.Fatal(err)
+	}
 	// Reject only the real successful running write after Install/F05/policy/
 	// source have completed. The unchanged receipt's uses have all ended.
 	if _, err := db.Exec(`CREATE TRIGGER reject_applied_result_write BEFORE UPDATE ON running_config
@@ -395,6 +497,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	assertCheckStage(restored, nextID, bundle.StatusSucceeded, true, 0, "")
 	assertApplyStage(restored, bundle.StatusSucceeded, "")
 	assertReconcileStage(restored, nextID, bundle.StatusSucceeded, "", 7)
+	assertPolicyStage(restored, nextID, true, "")
 	var recordCause *sqlite.Error
 	policyCommit := restored.Outcome.RunningRecord.SourceRetention.PolicyCommit
 	restoredRecovery := restored.Outcome.Recovery
@@ -408,7 +511,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 		restoredRecovery == nil || !restoredRecovery.Restored || restoredRecovery.RevisionID != oldID ||
 		!restoredRecovery.Enforcement.Complete || len(restoredRecovery.Enforcement.Recorded) != 7 || len(restoredRecovery.Enforcement.Actions) != 0 ||
 		restoredRecovery.Enforcement.CoreBootID == policyCommit.Enforcement.CoreBootID ||
-		!reflect.DeepEqual(restored.Outcome.FailureRecorded, &wantFailure) || runtime.stops != 5 || runtime.starts != 5 {
+		!reflect.DeepEqual(restored.Outcome.FailureRecorded, &wantFailure) || runtime.stops != 7 || runtime.starts != 7 {
 		t.Fatalf("later writer failure changed install stage or lost real recovery: phase=%s err=%v", restored.Outcome.RunningRecord.FailurePhase, restoredErr)
 	}
 	assertCommands("stop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\nstop\nshow\nstart\nshow\nshow\nshow\nshow\nshow\nshow\n")
@@ -420,7 +523,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	} else if wire, err := os.ReadFile(nextReceived); err != nil || !bytes.Equal(got, wire) {
 		t.Fatal("successful source stage lost complete candidate wire")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 2 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 3 {
 		t.Fatalf("later failure writes=%d err=%v", writes, err)
 	}
 	// Valid tests followed by two real Start failures give unavailable, while
@@ -453,7 +556,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 		!recovery.Install.Check.TestResult.Started || recovery.Install.Check.TestResult.ExitCode != 0 ||
 		unavailable.Outcome.FailureRecorded != nil || unavailable.Outcome.RunningRecord.Recorded != nil ||
 		install.RebuiltStatus.PID != 0 || recovery.Install.RebuiltStatus.PID != 0 ||
-		runtime.stops != 7 || runtime.starts != 7 {
+		runtime.stops != 9 || runtime.starts != 9 {
 		t.Fatal("unavailable lost single recovery, causes or partial installation facts")
 	}
 	assertApplyStage(unavailable, bundle.StatusFailed, joined.Unwrap()[0].Error())
@@ -464,7 +567,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, recovery.Install.EffectiveConfig) || !bytes.Equal(got, beforeActive) {
 		t.Fatal("recovery partial effective-file fact lost")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 2 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 3 {
 		t.Fatalf("extra durable writes=%d err=%v", writes, err)
 	}
 	if _, err := os.Stat(currentBundlePath(dbPath, rejectedID)); !errors.Is(err, os.ErrNotExist) {
