@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-10-01 限制阶段后正式接续原文](2026-10-01_USER_AFTER_RECONCILE_TAKEOVER.md)：fresh/截断补读纠偏/自然交权后接管并继续新PM08最薄产品；[执行记录](2026-10-01_AFTER_RECONCILE_CONTINUATION.md)。
+
 - [2026-09-30 同次安装阶段后正式接续原文](2026-09-30_USER_APPLY_NEXT_TAKEOVER.md)：fresh/自然交权后接管，继续新PM08下一最薄产品；[执行记录](2026-09-30_APPLY_NEXT_CONTINUATION.md)。
 
 - [2026-09-30 同次检查阶段后正式接续原文](2026-09-30_USER_APPLY_STAGES_TAKEOVER.md)：真实 fresh/自然交权后接管，继续新 PM08 最薄产品；[执行记录](2026-09-30_APPLY_STAGES_CONTINUATION.md)。
