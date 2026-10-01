@@ -73,4 +73,20 @@ PM 已 fresh 实读共享 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` �
 
 ## Worker 实施证据
 
-待唯一正式 Worker 填实际启动/文档取得、源码与 Reference 阅读、修改链、定向结果/真实失败事实、commit/tree/blob及剩余边界。随后由 PM 在 fixed head 独立验收、集成合并并收口；preflight/turn 结束不等于产品完成。
+正式 `WORKER-PM08-1726` thread `01a0f4f9-be49-7f10-a8be-2be50c26ac37` / 首 turn `01a0f4f9-bf12-7f51-923c-49ce69f0d640`，实际 assigned clean detached 初 HEAD `b685eb500a91d2b7c9561b9e6f535154c4327aec`。App Server 0.159.3 与本 turn_context 双核 `gpt-6.1-sol/high`、danger-full-access/never；capi uid1002 自有 HOME/CODEX_HOME/config/auth、sudo uid0、GitHub wcyws 可用，未改 provider/daemon。首次证据 `/work/xui/.local/pm08-policy-stage-1726/worker-first-fresh.json`。
+
+完整实读入口、USER_REQUIREMENTS、DELIVERY、本任务、GITHUB、catalog README、REFERENCES及两份本轮2026-10-01接续/原文；PM08 README仅当前领域合同、#1726状态和#1721固定证据，PRODUCT/ARCHITECTURE/CODEX/STATUS/archive索引按本任务指定章节，不称历史全文。正常CSV解析七个适用Function及邻接调用边，完整读对应FUNCTION_CONTRACTS；#1651只取有效输入输出/调用顺序。实际读ApplyMatchedBundle与完整直接验证、MatchedInstall/Enforcement/PolicyCommit/ApplyPolicy、SourceRetention/RunningRecord/FailureOutcome、RestoreConfirmedConfig/CurrentBundleSource/Install、共享StageResult/ApplyResult，以及PM10同库singleton写、F01/F05真实输入/错误与报告写入、Controller持久revision/Bundle及受控Start harness。
+
+初 task blob `77c3380bdcc230a72c82a41a760cbf187e4ba00a`，STATUS `70e7ff34c9a87f7cd7d6b357fec45cab3a02d608`、接续 `af390a2de4bc544f2f2d833fb15eb7904b67e1da` 均与HEAD/工作文件一致。README-only源 `e2f1010efefe791f64da734c8a44bf5c1d7f3bbb` 已fetch/read完整差异、原detached ff为同SHA，README blob `6e1094d824a7e3def0e251238e3ee7c521403fb0` / task原blob保持，handled440。未合并global#1728两文档源 `b6fd5eeab1b2efafca59961c7241b4f828cf6b33` 完整差异已读并原样cherry-pick为 `ccf8044baadc9648555c86f8ec717f4379b09cd3`，STATUS `90083885812d50ca431e387ab7bcea9f313fc338` / 接续 `ee0b75972e30515eb206f11bb2c6cb21701beeb2` 与源/本树工作文件一致，handled442。Worker未编辑global或README。
+
+Reference自己定向实读共享Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.go73–108、1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` nginx.go132–170/nginx_utils.go241–260，并核实际HEAD与manifest。采用检查/运行/保存事实分开和真实cause；不复制忽略恢复写错或restart fallback，未复制外部业务代码。1Panel共享目录Git ownership提示仅以该命令 `-c safe.directory=<exact path>`只读核版本，没有改全局配置。
+
+代码提交 `b618f896f427babed8b6bee94daeb8e5abf8762e`，该提交tree `7304082eb6216e8cee1c33c511bb1fff501d7935`；生产blob `7f8190145fd28f2fab94659c4c8e85b931c29716`、直接验证blob `4a1676193f71302874f7467485afbdd3ce229542`。生产仅追加22行：原一次FailureOutcome返回后取候选PC，Applied或该层policy失败才追加第四阶段；失败只取原application分支/顶层Join第一项，Detail仅原manifest revision_id/applied。三个原阶段、原Outcome/error/所有cause及全部执行provider保持。
+
+2026-10-01按上方指定命令，Go1.27.1/官方Xray26.7.28、5ca6f4b，最终 **1 PASS、0 FAIL、0 SKIP**（test7.92s/package7.926s）；日志 `/work/xui/.local/pm08-policy-stage-1726/worker-validation.log`。复用持久Controller CreateRevision/BuildMatchedPolicyBundle、迁移Node DB、完整七字段策略、准确CycleUsage8累计raw、真实F01/Install/F05；CompiledNode仍为seeded harness，受控Start仍非生产systemd/Agent。
+
+仅新增一次真实策略SQLite UPDATE拒写：当前完整策略A=16、候选A=15，其余字段原样且两者均允许准确CycleUsage8。候选Install/F05已成功、7条完整报告/0动作/真实boot；PC.FailurePhase=policy、Applied=false，原SQLite/PM10/F04包装cause保留，第四阶段failed Error精确等于原application错误。原一次恢复仍restored/旧ID，恢复7条报告/0动作/不同boot；无候选source或成功running写入，仅原restored失败记录写入。total_changes差16=候选7报告+恢复7报告+失败running行及原计数trigger各1；精确命令序列/Stop-Start次数通过。重开同库核旧完整七字段策略、周期/累计/raw和旧confirmed原始认证源保持。
+
+复用后续真实applied running writer拒写：候选匹配策略已保存，第四阶段仍succeeded；整体failed/restored/旧ID、恢复F05与原writer cause保持。最终重开核候选完整七字段singleton、准确计数/raw、原7条F05、旧confirmed选源及完整wire/未过滤认证保持。原缺Bundle/缺binary/exit23/unchanged窗口/F05部分拒写/双Start失败unavailable仍通过，未实际提交无第四阶段；原F05部分错的8条已写、一次恢复与零新source/成功running证据保持。
+
+gofmt（使用Go1.27.1绝对路径）、diff-check、三路径allowlist与任务本地引用检查通过。最终交付commit/tree/三blob另在 `/work/xui/.local/pm08-policy-stage-1726/worker-delivery.json` 和delivered消息精确记录，避免自引用任务blob。直接caller仍只有测试；策略保存不证明候选最终仍运行或整体成功，其余必要阶段/真实consumer/完整ApplyBundle/其他失败身份记录/Agent/IPC/周期由原owner后继。无业务删除、扩路、新债或额外恢复；PM独立fixed验收、集成合并、精确归档与干净树回收尚待其履职。
