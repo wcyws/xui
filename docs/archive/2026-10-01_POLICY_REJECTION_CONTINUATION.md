@@ -31,3 +31,13 @@ PM08-1761 thread `01a0f65a-d656-7ad1-8a05-0e015e6512ff` / 首turn `01a0f65a-d720
 ## 本轮后手动交接
 
 用户后续原话“本轮完成后我手动交接(不打断现有工作)”已在本轮canonical原文追加逐字保全。继续完成已启动#1761产品及#1762/#1763全局文档和在途Role自然收口；完成后停止新派发，不create Supervisor successor，由用户手动交接。这是本轮结束约束，不中断当前PM/Worker，也不作为未来任次一概停派规则。
+
+## 本片冻结及高层核对
+
+PM自主将#1761原位冻结为限制评估失败的unchanged，唯一[产品PR #1764](https://github.com/wcyws/xui/pull/1764)。冻结`d00536a2c29936aa428db88b5a0da7e87310b31b`/tree`5ac1849e2236ca9d6485137415c36d1dadc7e710`；完整[任务](https://github.com/wcyws/xui/blob/d00536a2c29936aa428db88b5a0da7e87310b31b/docs/pm/PM08/workers/n08-f06-evaluate-failure-1761.md)20461字节已实读并核来源blob`b5bfd64a66de862465cd80ff5613b58f7b267515`及冻结marker含LF前缀，README启动增量`578c63705e066da25bc9ff4e0b83c8313ee60654`已完整实读；冻结到该版仅PM README。实际唯一Worker已由PM启动为Sol/high，Supervisor只取PM公开回执，不联系或读取Worker会话。
+
+本片只增加FailureOutcome原两处evaluate条件；合法完整候选policy已过target/输入/strict decode/ValidateFull，F01以收到值reader、准确node CounterRepo.Get/CycleUsage和Now评估失败，matched只留phase，尚未checker/Core变更。全部原成功Previous/连续独占无Core-config mutation/同库confirmed/Core/API/同boot gate成立才unchanged旧ID和空requested一次原writer；缺证unknown空ID零失败写，观察及拒写完整双cause与原RunningRecord保持。public wrapper不改，validate succeeded→真实record、整体failed，不造未运行阶段。
+
+最小证明复用完整原ProductionSummary与真实Controller/NodeDB/官方Xray/F05链；同库生产OpenStateDB新reader在关闭前读出原scope后，仅关闭该句柄制造真实CounterRepo closed-DB读错，原生产连接/计数/策略/confirmed/配置/Core不变。无Previous/API错配、同原成功收据与同boot、原SQLite拒写三组必要变化，成功writer令原count trigger total_changes增加2；其余原断言保留。Supervisor另完整读N06-F01正常CSV/MD和#1520任务、原F01、CounterRepo.Get完整及cause helpers、OpenStateDB、#1741全文；原#1701/#1736与直接provider/完整入口测试此前已读，不复跑终验，不扩大PM10 owner。
+
+文档回执：PM对初始bfafe531的handled503、手动交接纯docs`42d361cad43351f4b4b85e7e9dd3773b24e992c4`的handled505均已现场核work/HEAD/source同blob，证据`.local/supervisor-policy-next-20261001/pm-launch-docs-verified.json`及`pm-manual-docs-verified.json`；后者核验时PM正编辑冻结任务，不称该时全树clean。用户后续原文实际含结尾LF，20字符/54字节，与rollout逐字相同，追加canonical没有改9140字符启动原文。当前产品尚未交付，PM独占Worker和独立验收合并。
