@@ -29,3 +29,11 @@ Zcode四公开label Issue/PR空，Reserve287/288/289/292 OPEN。无当前新Refe
 PM08-1746 thread01a0f582-1cb9-7770-add1-dab3da20979e / turn01a0f582-1d7e-7d70-b901-55fff48d9ca6已在原assigned树唯一branch codex/pm08-n08-f06-next-1746、clean初始3669658f62b706e95992456034c4ed73731b1cf4非空启动。App Server/turn_context双核gpt-6.1-sol/max、danger-full-access/never和cwd；rollout存在，modelProviders=[]列表精确可见。实际文档取得待PM回执后现场核，创建不等完成。
 
 全局唯一草稿[PR #1748](https://github.com/wcyws/xui/pull/1748)；初版四文件294本地引用有效，7863字符启动原文来自本人实际rollout，后续发布前核逐字一致。PM正在自主选择并冻结本片，无新Reviewer。
+
+## 冻结与实际取版
+
+PM在5ff6aa666e3e7f57fba852f8599abbd5d4af7981 / tree3d20ae010b5fd11186c46e615bd71fce95d4ec3d冻结[唯一read失败任务](https://github.com/wcyws/xui/blob/5ff6aa666e3e7f57fba852f8599abbd5d4af7981/docs/pm/PM08/workers/n08-f06-read-failure-1746.md)，task blob47e61a98bad60f3fe5d345d57102b3152393a309。Supervisor完整实读该合同/README增量，并补齐原#1701收据/#1736 record合同与真实Running.Get/Upsert/ReadCurrentBundle，按PRODUCT/ARCHITECTURE/完整Function核无跨owner冲突。
+
+只扩原Matched.FailurePhase=read的unchanged准入，共用原成功收据/当前confirmed/真实同boot观察及一次失败writer。read未取得manifest，仅本次manifest Node/Core比对不用于此分支，其余原成功收据及当前Core/API gate保持；非read原条件保持。连续同一独占窗口无mutation、同库caller合同不变。请求三字段和requested revision空，原Apply无需改动即可给failed/旧running/unchanged及唯一真实四字段record；缺证/绑定不符/boot变化仍unknown零写，读取或writer错保原cause/真实部分结果。仅FailureOutcome/原ProductionSummary/唯一任务及PM README；不扩大target/input/policy/evaluate或其他失败。必要证明复用missing file/既有SQLite writer拒绝和原真实生产链，不加矩阵。
+
+全局源91f0b481120c01d77ecf14b28eca764a459bf02e已由PM实际完整读增量/原树ff同SHA，handled475后Supervisor现场核四工作/HEAD/source blob一致：STATUS54fc34a10f33960adc0feecdc25dae4defe89a02、接续ad39cab86ef8e181459008c28d7687dc3bd4031f、原文e617f8fecd686c8072ede866bb97ca134052fc3c、索引c1c41712e5a6126f13ae4ab9f7d9a696e954532d。证据本轮.local/pm-launch-sync-verified.json。7863字符原文现已与实际rollout response_item逐字核同；前片产品commit/tree/三blob亦独立实核，未复跑终验。
