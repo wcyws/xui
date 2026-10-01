@@ -65,5 +65,18 @@ Worker只补本任务后段证据，不改README/global；PM维护领域current/
 
 ## Worker实施证据
 
-待正式Worker首次核验及真实实现后填写。
+正式 `WORKER-PM08-1731` thread `01a0f51f-58ee-7f92-979b-b33290638eea` / turn `01a0f51f-59be-7f30-813b-a029c3e35be2` 首次核 assigned cwd 为 clean detached `15ae8bb577acaf2f0df7fffae7d8ef5f15b90beb`，任务 blob `095ed8992b192c08f65eedffc0c8995ca2c1c307`。live 与实际 rollout turn_context 均为 gpt-6.1-sol/high、danger-full-access/never；capi 自有 HOME/CODEX_HOME/config-auth 所有权、sudo 与 GitHub 读取通过。fetch 后 #1731/#41 OPEN、直接 #1726 CLOSED、唯一产品分支无 PR；不另建分支、PR 或工作区。
 
+实读 docs/README、完整 USER_REQUIREMENTS/DELIVERY/本 route；CODEX 连接/通信/收口、GITHUB；PM08 README 当前领域合同/本片/直接 #1726；PRODUCT 中心应用/两层限制/清零，ARCHITECTURE 总体/Node owner/单配置生成/依赖方向；两本轮 archive 全文、STATUS 当前协调/主链缺口/保全及 archive 索引本轮入口/维护。正常 CSV 解析完整 N08-F06/F07/N07-F04/N03-F07/F08/N06-F01/F05 与直接边，完整对应 Function 合同及共享 StageResult/ApplyResult。长输出截断均定向补读，不以 blob 代全文。已读真实 Apply/FailureOutcome/Restore/CurrentBundle/SourceRetention/RunningRecord/MatchedInstall/Enforcement/PolicyCommit/Install、同库 Running.Get/Upsert、F01/F05、ProductionSummary 的持久 revision/Bundle producer 和受控 Start harness；实际 Apply caller 仍仅测试。Worker 未使用辅助 agent，未读写管理 Zcode。
+
+Reference 自行核实际 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 main/run.go73–108，1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 nginx.go132–170/nginx_utils.go241–260；采用检查、运行、保存和恢复事实分开及真实 cause，不采用参考中的忽略恢复写错，也不引入额外重启/锁/cache。未复制外部业务代码。
+
+取版已沿原树完成并向 PM 精确回执：README-only 源 `ae0b1ea527c193cff22d2a3e0704377f45e34eb9` 完整读增量并 ff 同 SHA，README 工作/HEAD blob 均 `f768270d7ec1e8e84f71a263ef195264587de7ce`，handled448；global 源 `47be9ffb986d9c903b2c95ee212a9714baaf1f73` / PM 提供 `c209b3949d7b69005c241950716e6b3170ae8f57` 完整读两文件增量并原样 cherry-pick 为 Worker `11a0e5cc31078a84c6b67b1812844a5773d248a2`，handled451。STATUS 工作/HEAD blob 均 `b8fcedce7102563a37c41f60e6d4c6b19e21266c`，接续均 `7f96195962d4920ee27625d5135101fccebc244e`，逐项与源/PM 相同；产品 WIP 未混入文档提交，冻结任务与原文/索引保持。同步不新增测试。
+
+生产只新增20行 restore 投影：同次 Recovery 非 nil 才在原候选阶段之后追加一个 StageRestore；原 Restored 为真则 succeeded/Error空，否则 failed/Error 精确取原 FailureOutcome 顶层 Join 第二项。Detail 原样 revision_id/restored 和非空 failure_phase，输入/source失败的空 Recovery.RevisionID不补旧ID。剔除这20行可逐字还原冻结生产文件；签名、一次执行、原四阶段、全部 provider、原 Outcome/error/cause、metadata/整体 Status/运行ID保持。生产 blob `60a8692e0be215b496ecf9b60add04500b204ecf`，直接 integration blob `9daf9b31b54cddfef1af59ce77b31f40095b347c`。
+
+Go1.27.1/官方 Xray26.7.28 `5ca6f4b` 执行上列唯一 ProductionSummary 命令：最终 **1 PASS、0 FAIL、0 SKIP，9.668s**。首轮新增断言误将 F05 执行顺序与 repo.List 排序比较而 FAIL；改用原执行收据后同一定向测试通过，生产未因此变更。gofmt 使用 `/home/capi/.local/go1.27.1/bin/gofmt`（普通 PATH 无 gofmt）；diff-check、严格三路径 allowlist、冻结合同前缀及本任务本地引用检查 PASS。
+
+证据沿真实持久 Controller revision/BuildMatchedPolicyBundle → 迁移 Node DB/完整七字段策略/准确 CycleUsage8 与累计/raw → F01/官方 Core/F05：正常成功、检查拒绝/未启动及早期缺 Bundle 的 Recovery=nil 均无 restore；原 applied writer SQLite 错后旧源真实恢复/F05完成仍 restore succeeded、整体 failed/restored/旧ID。新增恰一次真实 restored/failed writer SQLite 拒写，同时保原应用 record 与 restored-record 两个 DomainError/SQLite cause、FailureRecorded=nil、四候选阶段及 restore succeeded；候选/恢复各7报告、不同真实 boot、当前 Plan与有效文件保持。精确命令序列只含原候选与一次恢复，total_changes 增量15=一次policy+两次7条F05，成功running写计数仍3，拒写不覆盖 confirmed/旧原始选源。复用原 F05 部分失败：候选与恢复各4条已提交报告、不同boot/总写8、restore failed 精确第二cause与 failure_phase=enforcement；复用双Start真实失败：restore failed 精确第二cause与 failure_phase=install，整体 unavailable/空运行ID，最终 Stop/Start各11（新增场景仅增加各2）。最终重开同库完整策略、准确周期/累计/raw、旧confirmed行/完整原wire和七条F05持久事实保持。
+
+本片无新增业务删除、新债或扩路。CompiledNode仍seeded而非完整compiler，受控Start不证明生产systemd/Agent；record/其他必要阶段、真实consumer/完整ApplyBundle、其他失败身份记录/Agent/IPC及周期由原owner后继。Worker只交付上述三路径及本任务证据，PM独占fixed验收、README/tracking/Issue/唯一PR和生命周期收口。
