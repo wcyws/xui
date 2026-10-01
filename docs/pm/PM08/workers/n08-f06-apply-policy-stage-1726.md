@@ -79,6 +79,8 @@ PM 已 fresh 实读共享 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` �
 
 初 task blob `77c3380bdcc230a72c82a41a760cbf187e4ba00a`，STATUS `70e7ff34c9a87f7cd7d6b357fec45cab3a02d608`、接续 `af390a2de4bc544f2f2d833fb15eb7904b67e1da` 均与HEAD/工作文件一致。README-only源 `e2f1010efefe791f64da734c8a44bf5c1d7f3bbb` 已fetch/read完整差异、原detached ff为同SHA，README blob `6e1094d824a7e3def0e251238e3ee7c521403fb0` / task原blob保持，handled440。未合并global#1728两文档源 `b6fd5eeab1b2efafca59961c7241b4f828cf6b33` 完整差异已读并原样cherry-pick为 `ccf8044baadc9648555c86f8ec717f4379b09cd3`，STATUS `90083885812d50ca431e387ab7bcea9f313fc338` / 接续 `ee0b75972e30515eb206f11bb2c6cb21701beeb2` 与源/本树工作文件一致，handled442。Worker未编辑global或README。
 
+交付前README-only源 `9da1faf7d27f5d6795fc3b19fc942c3c484d5769` 完整差异已fetch/read并原样cherry-pick为 `e5fc7bd575e537525ce07c5346bba57e93d381a7`，README `fdff66605f971f2fdf27e7ea49f7f9cd35dfe2ed` 与源一致；本任务冻结内容保持，仅本实施证据后段由Worker更新。原产品代码blob/已通过验证不变，global两blob保持，精确handled回执已给PM。唯一draft PR#1729由PM持有。
+
 Reference自己定向实读共享Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.go73–108、1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` nginx.go132–170/nginx_utils.go241–260，并核实际HEAD与manifest。采用检查/运行/保存事实分开和真实cause；不复制忽略恢复写错或restart fallback，未复制外部业务代码。1Panel共享目录Git ownership提示仅以该命令 `-c safe.directory=<exact path>`只读核版本，没有改全局配置。
 
 代码提交 `b618f896f427babed8b6bee94daeb8e5abf8762e`，该提交tree `7304082eb6216e8cee1c33c511bb1fff501d7935`；生产blob `7f8190145fd28f2fab94659c4c8e85b931c29716`、直接验证blob `4a1676193f71302874f7467485afbdd3ce229542`。生产仅追加22行：原一次FailureOutcome返回后取候选PC，Applied或该层policy失败才追加第四阶段；失败只取原application分支/顶层Join第一项，Detail仅原manifest revision_id/applied。三个原阶段、原Outcome/error/所有cause及全部执行provider保持。
