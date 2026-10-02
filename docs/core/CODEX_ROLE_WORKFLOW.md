@@ -6,7 +6,7 @@ Git 与文档同步只见 [GITHUB](GITHUB.md)。所有正式 Role 使用项目�
 
 工作链：创建者分配工作树 → 现有 App Server 创建独立持久会话并登记 → 非空 turn 与配置核验 →
 原会话指令/回执 → 下级交付摘要与持久证据 → 上级实际验收、Git 收口 → 归档及精确回收。
-创建与 Git 机制沿用现有方式，不依赖桌面创建按钮，也不自动重派。
+创建与 Git 机制沿用现有方式，不依赖桌面创建按钮，也不自动重派。机械核对复用本工具和Git结果；业务判断仍由Role负责，不追加另一套调度系统。
 
 按动作读取：首次使用读“连接现有 App Server”；创建者再读“准备与分配工作树/创建与启动”；
 所有 Role 读“通信等待与续跑”，管理者收尾读“收口与自动交接”。不递归加载调查或历史试验。
@@ -49,7 +49,7 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
 
 ## 创建与启动
 
-创建前准备完整非空启动提示、分配好的 `cwd`、Role/直接上级/目标/合同与 DELIVERY 指定的 model/effort，写入一个 `request.json`：
+创建前评估任务并按 DELIVERY 的默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。同任务保存并复用该配置，不在运行中临时选档：
 
 ```json
 {
@@ -101,7 +101,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 ## 通信等待与续跑
 
-上级将临时指令或文档版本通知写入 UTF-8 文件，用稳定且唯一的指令 ID 发送；模型/effort 取 DELIVERY 的目标 Role：
+上级将临时指令或影响依赖的文档版本通知写入 UTF-8 文件，用稳定且唯一的指令 ID 发送；model/effort 使用目标任务创建时已选、符合 DELIVERY 的配置，不能重新套默认值覆盖原升档选择：
 
 ```sh
 "$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
@@ -112,7 +112,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 ```
 
 PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
-未加载先 `thread/resume(excludeTurns=true)`。原权限保持，model/effort 按本次参数显式设置；运行中不支持改变这两项，发现不符即停在原结果供管理者处理。
+未加载先 `thread/resume(excludeTurns=true)`。原权限保持，model/effort 显式传入任务已选值；运行中不支持改变这两项，发现不符即停在原结果供管理者处理。
 已验收或归档任务不自动重启，同一指令 ID 永不重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
 
 `send` 自动附带可直接执行的回执命令。下级理解后明确填写安排；未处理可先 received，处理后 handled：
@@ -126,6 +126,7 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
+PM 同一能力目标内的中间任务/PR完成用 `status` 携带结果证据并继续，只有整个获派目标完成才 `delivered`；Worker/Reviewer 按各自独立任务交付。
 普通回执留在 inbox；wait 只为未处理的 blocked/decision/delivered 返回，没有消息时用 Linux inotify 阻塞等待本地提交，
 不轮询上级模型或 App Server。管理客户端退出时消息仍保存；报告不会启动父任务。
 
@@ -149,7 +150,7 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 "$RM" accept --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md
 ```
 
-PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`handle` 不代替 `accept`，工具不代做代码/验证检查。
+PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 会锁定该 Role 的后续 send/report，不能把 PM 中间 PR 当成整个 PM 目标验收；粒度只见 DELIVERY。`handle` 不代替 `accept`，工具不代做代码/验证检查。
 按 GITHUB 完成收口，再核自然终态、用 `rpc thread/archive` 归档精确 threadId 并读 archived 列表。
 必要中断仍用 `rpc turn/interrupt` 的 threadId/turnId，由本 Role 管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。

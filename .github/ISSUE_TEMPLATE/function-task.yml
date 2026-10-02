@@ -1,5 +1,5 @@
-name: Function task
-description: Implement one Function ID or one explicitly inseparable function group.
+name: Result task
+description: Deliver one independently verifiable result, including its necessary Function IDs.
 title: "[PMxx][C00-F00] "
 labels:
   - function-task
@@ -21,7 +21,7 @@ body:
   - type: textarea
     id: contract
     attributes:
-      label: Goal, input, output, calls, and allowed paths
+      label: Result, value, input/output, direct consumers, and allowed code/document paths
     validations:
       required: true
   - type: textarea

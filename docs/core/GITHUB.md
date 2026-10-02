@@ -6,17 +6,19 @@ Session操作按 [CODEX_ROLE_WORKFLOW](CODEX_ROLE_WORKFLOW.md)；GitHub状态不
 
 ## 层级映射与 Issue
 
-Wave→Milestone，PM→持久tracking，Worker最小任务→Function Issue，代码或文档任务→唯一PR。
-PM README与tracking互链；task/Issue/PR的Function一致。创建前排重。
+Wave→Milestone，PM能力目标→持久tracking，Worker可验收结果→任务Issue，代码或文档任务→唯一PR。
+一个结果可涉及多个Function，task/Issue/PR列相同的适用ID；PM README与tracking互链。创建前排重，不按函数数另建任务。
 Issue至少写owner/Function（纯文档不虚构Function）、目标、输入输出/直接依赖/允许路径、完成证据、不做什么、
 明确获准的未完成债及退出条件（无则无）。
 
 ## 分支与 PR
 
-- 新任务默认 `codex/pmXX-<function>-<slug>` 或文档slug；已有/用户指定分支沿原名。一个正式任务只有一个实现分支和PR，返修继续原PR；替换先关闭旧PR并记录成果继承。
+- 新任务默认 `codex/pmXX-<result-slug>` 或文档slug；已有/用户指定分支沿原名。一个正式任务只有一个实现分支和PR，返修继续原PR；同一PM目标可含多个独立任务，不建立无限扩张的PR或未验证合同上的依赖stack。替换先关闭旧PR并记录成果继承。
 - 产品标题列PM/Function，关联Worker Issue和PM tracking；Supervisor/Reviewer文档PR关联自身文档Issue。描述实际问题、最终行为、最小验证和已知边界，不写会话流水。
 - integrating PM负责产品review、返修、合并和同轮收口。Reviewer只在确需跨域判断时参与；默认在目标Issue/PR评论，不另建评审记录分支。
 - 文档由指定集成者收口：Supervisor可合并自身全局文档，PM合并领域文档，Reviewer须有明确文档集成授权；参与总PR只获提交权限时不得自行合并或另建PR。
+
+同一结果的代码、领域合同和已授权catalog字段在同一产品PR交付；Supervisor在任务中一次明确integrating PM及必要路径，永久ownership不变。只有独立的全局产品裁决/通用框架变更才另开全局文档任务，不为每个产品PR配套文档PR或制造先后合并依赖。
 
 ### Supervisor 自身文档交付
 
@@ -26,9 +28,9 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 
 ## 相关文档的及时同步
 
-1. 发布者在唯一任务分支提交推送，立即给受影响Role提供路径、commit/PR、变化和允许操作。未合并版本标明未合并，不只说“main更新”。Supervisor联系PM/Reviewer，PM传给Worker；跨PM由Supervisor协调。
+1. 修改行为、权限或接口且影响在途依赖时，发布者提交推送后立即给受影响Role提供路径、commit/PR、变化和允许操作。普通验收日志、历史证据和无依赖的状态追加随交付发布，不要求无关分支carry或唤醒已结束Role。未合并版本明确标注；Supervisor联系PM/Reviewer，PM传给Worker。
 2. 接收者在继续依赖工作前fetch并读指定版本；已合并内容正常集成origin/main，未合并必需文档由owner给精确文档提交或允许路径内同步，不能顺带合入未验收产品。
-3. 每个相关在途分支回执“所读版本+实际集成commit”，或精确冲突/处理owner；仅通知或只读而分支仍过时都不算同步完成。只读Reviewer的assigned工作树需要更新时由创建者处理，不借同步扩大写权限。
+3. 每个受影响在途分支回执“所读版本+实际集成commit”，或精确冲突/处理owner；创建者用Git批量核版本/必要路径差异，不逐文件抄三套blob。仅通知或只读而依赖分支仍过时不算完成。只读Reviewer的assigned工作树需要更新时由创建者处理，不借同步扩大写权限。
 4. 有未提交成果或路径/合同冲突先保全，暂停依赖冲突内容并交owner解决。已结束且无在途工作的历史分支不批量唤醒；将来恢复时取新规则。
 
 文档通知通过[原会话通信](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)的send/ack关联指令与精确版本回执；普通处理回执不能代替本节要求的实际取得/集成证据。下级不为回传启动父任务turn。
@@ -37,14 +39,16 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 ## 分支生命周期与回收
 
 - 创建前有Issue及owner/基线/允许路径；活动任务的README/tracking、真实Session、branch/PR一致。未返回或异常待处理任务继续占槽，状态判断按DELIVERY，不能以idle或排队ID当结束/成功。
-- 验收以PR exact head及其README为准；main旧副本不是重派依据。产品合并后PM同步Issue/领域文档、核Worker自然终态后归档，确认远端head删除并回收自身干净工作树/已合并本地分支。PM任务归档由Supervisor负责。
+- 验收以PR exact head及其合同为准；main旧副本不是重派依据。产品合并后PM同步Issue/领域current、核Worker自然终态后归档，确认远端head删除并回收该任务干净工作树/已合并本地分支。PM仍承担同一能力目标时保留会话和明确assigned工作区；目标完成后的PM归档由Supervisor负责。
 - 文档任务沿同一唯一性和证据规则，归指定集成者，不虚构Worker。Supervisor收口后同步共享main。
 - 远端允许main、Open PR分支、tracking记录具体blocker的暂停分支，以及用户明确保全引用。无PR/无负责人/无阻塞的未合分支是孤儿，Supervisor新批次前及收口后核对；自动依赖分支只在PR Open时保留。
 - 仓库启用合并后删除head，但仍核实际结果。关闭未合PR前确认唯一成果已有新PR/补丁/Issue承接，再删分支。脏worktree登记owner、文件和处理条件，禁止强删或回收共享根/指定保全资源。
-- 若fresh错误仅为当前用户token/credits/usage limit且无可用已授权模型：不记项目RED，保留原Session不归档、不建替代Role，等待用户重置；用户“继续”即恢复原链，不再询问或额外探测额度。仍核原任务/Git/允许路径，模型按DELIVERY，不据旧切换授权换模型。Supervisor恢复PM，由PM恢复Worker。
+- 若fresh错误为当前用户token/credits/usage limit：不记项目RED，保留原Session不归档、不建替代Role，等待用户重置；用户“继续”即恢复原链，不再询问或额外探测额度。仍核原任务/Git/允许路径，保持任务已选model/effort，不为绕额度改用矩阵中的另一配置。Supervisor恢复PM，由PM恢复Worker。
 
 ## 完成核对
 
 PM核实际diff、调用与数据流、最小验证和未完成边界，按[用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)执行，
 不以mock、空provider或测试数量冒充功能。Supervisor核PM短包、文档、GitHub、Function、实际消费和生命周期；
 PR已合并但生产caller尚未接入时，只记录已交付边界，不报整条产品链完成。
+
+收口时，integrating PM更新领域current；全局状态owner以最终事实替换STATUS失效内容。精确元数据在任务终包引用，不为把merge SHA写入自身commit无限追加PR；若先合文档留下已失效“待完成”正文，owner须完成对应修正，不能长期只靠评论解释。

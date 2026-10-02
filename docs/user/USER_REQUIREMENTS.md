@@ -1,7 +1,7 @@
 # XUI 当前有效用户要求
 
 本文件保存持续适用于各轮 Supervisor、Reviewer、PM 和 Worker 的硬约束，不随 Function 收口或会话交接失效。
-动态任务只在 [STATUS](../core/STATUS.md)，产品细节只在 [PRODUCT](../core/PRODUCT.md)。
+动态全局状态只在 [STATUS](../core/STATUS.md)，产品细节只在 [PRODUCT](../core/PRODUCT.md)。
 用户原文经[索引](../archive/README.md)按需追溯；旧任务、接管记录不得覆盖当前要求。
 
 ## 工作原则
@@ -18,7 +18,7 @@
 - 文档是正式交付工作，必要耗时不视为浪费；功能优先不减免 [DELIVERY文档责任](../core/DELIVERY.md#文档与完成责任)。
 - 当前任务或恢复都核真实 Role/Git/GitHub/代码，不重做已交付工作，不从旧停止/交接要求推导本轮停令。
 - 修改前读完整相关内容及引用关系。无效、过时、错误、冗余文字直接删除；有效合同、必要证据和用户原文保留。不要把失效指令搬到 archive 假装完成清理。
-- 原始用户表达同轮无损保存并入索引；只将有效含义增量合入 canonical，相关状态与摘要同步。所有 Role 在 ownership 内主动维护，跨路径交给 owner；在途分支必须实际取得新版本并回执，见 [GITHUB](../core/GITHUB.md#相关文档的及时同步)。
+- 原始用户表达同轮无损保存并入索引；只将有效含义增量合入 canonical，相关状态与摘要同步。所有 Role 在 ownership 内主动维护，跨路径交给 owner；影响依赖的在途分支必须实际取得新版本并回执，见 [GITHUB](../core/GITHUB.md#相关文档的及时同步)。
 - 通用启动文件保持精简；职责、权限、模型、并发、生命周期、删除确认、文档同步等防漂移边界不能省略。规则只保留一个来源，历史和业务细节按问题读取，不每次通读索引或重建历史。
 - 阅读/审核按实际范围报告；目录扫描、ID计数、抽样不是全文审核。上下文开始影响判断时按 [Supervisor交接](../routes/SUPERVISOR.md#持续推进与交接)处理。
 - 使用当前 Linux 用户自己的环境与认证；共享 main 正常同步远端，不覆盖他人未提交成果，不清理明确保全的 worktree/ref/bundle。项目资料和工具/缓存归项目目录；移动前核归属、用途、引用与运行影响，修复并验证，不触碰其他项目。
@@ -28,7 +28,7 @@
 职责、模型、并发、权限、新建/恢复与生命周期唯一见 [DELIVERY](../core/DELIVERY.md)；操作见
 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。普通任务选择、执行、环境修复与收口自主完成，
 不逐项请示；用户只与 Supervisor 对话，关键产品行为、范围冲突或未授权业务删除才经 Role 链请用户裁决。
-Supervisor 保持轻量，PM 管理 Worker，Reviewer 只做必要的跨域判断；不得用辅助 agent 冒充正式 Role。所有 Role 在派遣、冻结、范围变化和收口时按 [DELIVERY 的决策边界](../core/DELIVERY.md#任务决策与完成边界)核对职责、框架、产品 spec 与当前任务，不能以已读、上级已冻结或历史惯例代替实际符合。
+Supervisor 集中判断能力目标和关键路径，PM 对可验收结果的集成负责并管理 Worker，Reviewer 按需独立判断；不得用辅助 agent 冒充正式 Role。所有 Role 在派遣、冻结、范围变化和收口时按 [DELIVERY 的决策边界](../core/DELIVERY.md#任务决策与完成边界)核对职责、框架、产品 spec 与当前任务，不能以已读、上级已冻结或历史惯例代替实际符合。
 Role工具属于XUI附属产品，源码及运行资源归项目，不保留外部独立项目；所有Role的指令、回执、摘要、等待和交接使用统一操作入口，管理与验收责任仍由DELIVERY定义。
 
 ## 参考项目与提问顺序
@@ -52,8 +52,8 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 
 ## 当前接管与文档维护
 
-未另行限定时持续推进并按 Supervisor route 自动交接；用户明确手动交接时仅约束该轮，不延伸为后续停派规则。自动推进原文见[本轮接管与自动推进](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)，历史手动交接原文见[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md#第八条原文)；本轮用户明确接手额度中断任务，原文见[额度中断接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)；动态指派和完成边界只见STATUS。
-工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。其他重要近期裁决：[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md)、[模型矩阵更新原文](https://github.com/wcyws/xui/issues/1699)、
+未另行限定时持续推进并按 Supervisor route 自动交接；用户明确手动交接时仅约束该轮，不延伸为后续停派规则。自动推进原文见[本轮接管与自动推进](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)，历史手动交接原文见[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md#第八条原文)；额度中断的历史接管原文见[额度中断接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)；动态指派和完成边界只见STATUS。
+工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。本轮角色重组与创建前模型选择见[原文](../archive/2026-10-02_USER_ROLE_FRAMEWORK.md)，执行只认DELIVERY，本次暂停边界只见STATUS。其他重要近期裁决：[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md)、[模型矩阵更新原文](https://github.com/wcyws/xui/issues/1699)、
 [独立会话工作方式](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。它们是来源证据，执行只读 current。
 
 ## 未决事项
