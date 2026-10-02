@@ -15,6 +15,7 @@
 
 import type { Result } from './errors';
 import type {
+  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -46,6 +47,12 @@ export interface ApiClient {
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
   /** Push only the node's centrally saved configuration; acceptance is not application. */
   pushNodeConfig(nodeId: string): Promise<Result<TaskRecord>>;
+
+  // --- Persisted Draft workspace ---
+  getDraft(nodeId: string): Promise<Result<DraftView>>;
+  patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;
+  validateDraft(nodeId: string): Promise<Result<DraftValidation>>;
+  compileDraft(nodeId: string): Promise<Result<DraftCompilation>>;
 
   // --- Tasks ---
   /** Read-only nine-field records for the independent Tasks page. */

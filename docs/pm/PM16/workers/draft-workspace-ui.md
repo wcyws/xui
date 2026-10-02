@@ -68,7 +68,11 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## Worker证据
 
-由唯一 Worker 写入实际实现、读过的Reference片段、最小命令/结果及final head入口；不复制通用规则。
+- 首核：授权 detached `eaee57f977d80b45234916d6b78d3d3bac3e5955`、干净 assigned cwd；root、自有 `/root/.codex`、config/auth 0600、CLI 0.160.0。原 thread `01a0fe66-e879-71d2-8e95-0bf0c6548e99` / turn `01a0fe66-e96e-7633-b2c5-1fe6098da1dd`，live 与自有 rollout 核 `gpt-6.1-sol/high`、never/danger-full-access。
+- Reference 实读固定 `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`，manifest 五文件 SHA256 全相符：XrayPage advanced 分组/JsonEditor 与显式 Save；useXraySetting 的 saveMut POST、成功标记及 invalidate 查询；controller get/update、service SaveXraySetting 和 setting getSetting/saveSetting/GetXrayConfigTemplate。采用完整分组文本、显式保存、数据库重读及错误保留；拒绝保存即 RestartXray、read healing/unwrap、默认模板与保存修复。XUI 中保存不运行 Core，未配置态不补默认。
+- 第一步接入 `ApiClient.getDraft/patchDraft/validateDraft/compileDraft`，原 unavailable/mock 显式不可用；真实注册和同库 BuildController→PM17/PM04→IR/Compiler 已实读。TypeScript 保 PM17 carrier 原大小写、protocol arms 及完整十二字段编译结果；不加入 managed ClientRefs。
+- 保真直接依赖仅新增锁定 `lossless-json@4.3.0`，其他依赖锁未变；采用 parse/stringify 的所有 number 文本保存功能，见[官方 API](https://github.com/josdejong/lossless-json#parse-and-stringify)。响应不经普通 response.json，PATCH 不经普通 stringify，raw false/0/null 和大整数/小数词法保持；不引入表单/schema 框架。
+- 第一步 `cd web && npm run typecheck`、`node web/tests/restApiClient.contract.test.mjs`、`git diff --check` PASS；公共 REST seam 证明四 endpoint、路径编码、GET 无 body、POST `{}`、PATCH 可选组与 raw 三态大数、valid:false、完整回包/error/code/requestId/details。页面实现与最终证据继续在本章节更新。
 
 ## PM独立验收与交付
 

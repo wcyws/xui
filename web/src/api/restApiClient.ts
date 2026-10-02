@@ -5,10 +5,12 @@
  * saved-configuration Push. Other methods retain honest unavailable behavior.
  */
 
+import { parse, stringify, isLosslessNumber } from 'lossless-json';
 import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
+  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -259,6 +261,76 @@ function dashboardUnavailable(
   );
 }
 
+// Nested carriers are transported intact, never normalized or reconstructed here.
+function isNodeDraft(value: unknown): value is NodeDraft {
+  if (!isObject(value) || !isNonEmptyString(value.node_id) ||
+      !(typeof value.draft_version === 'number' || isLosslessNumber(value.draft_version)) ||
+      !isTimestamp(value.created_at) || !isTimestamp(value.updated_at) ||
+      typeof value.last_applied_revision !== 'string' || !isObject(value.document)) return false;
+  const document = value.document;
+  return document.schema_version === 'xui-draft/v1' && Array.isArray(document.inbounds) &&
+    Array.isArray(document.outbounds) && isObject(document.core) &&
+    typeof document.core.core_type === 'string' && typeof document.core.target_version === 'string' &&
+    typeof document.core.api_address === 'string' && isObject(document.raw_patch) &&
+    typeof document.raw_patch.present === 'boolean' && Object.hasOwn(document.raw_patch, 'value');
+}
+
+function isDraftView(value: unknown): value is DraftView {
+  return isObject(value) && isNodeDraft(value.draft) && Array.isArray(value.node_clients) &&
+    value.node_clients.every((client) => isObject(client) && typeof client.ClientID === 'string' &&
+      typeof client.XrayUserStatIdentity === 'string' && isObject(client.Binding) &&
+      typeof client.Binding.NodeID === 'string' && typeof client.Binding.ClientID === 'string' &&
+      (client.Binding.InboundIDs === null || Array.isArray(client.Binding.InboundIDs)) &&
+      typeof client.Binding.Enabled === 'boolean' && isTimestamp(client.Binding.CreatedAt) &&
+      isTimestamp(client.Binding.UpdatedAt));
+}
+
+function isDraftValidation(value: unknown): value is DraftValidation {
+  return isObject(value) && typeof value.valid === 'boolean' &&
+    (value.findings === null || (Array.isArray(value.findings) && value.findings.every((finding) =>
+      isObject(finding) && typeof finding.severity === 'string' && typeof finding.code === 'string' &&
+      typeof finding.message === 'string')));
+}
+
+function isDraftCompilation(value: unknown): value is DraftCompilation {
+  return isObject(value) && ['node_id', 'core_type', 'target_version', 'api_address'].every((key) =>
+    typeof value[key] === 'string') && isObject(value.config) && isObject(value.json) &&
+    ['client_identities', 'inbound_bindings', 'outbound_identities', 'warnings'].every((key) =>
+      value[key] === null || Array.isArray(value[key])) && isDraftValidation(value.validation) &&
+    isObject(value.trace);
+}
+
+async function draftRequest<T>(
+  nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
+  accepts: (value: unknown) => value is T, patch?: DraftPatch,
+): Promise<Result<T>> {
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft${suffix}`, {
+      method,
+      ...(method === 'GET' ? {} : {
+        headers: { 'Content-Type': 'application/json' },
+        body: method === 'PATCH' ? stringify(patch) : '{}',
+      }),
+    });
+  } catch {
+    return err('network', 'unreachable', 'Draft request is unreachable');
+  }
+  let body: unknown;
+  try {
+    body = parse(await response.text());
+  } catch {
+    return err('fetch', 'invalid_response', 'Draft response is invalid');
+  }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  if (response.status !== 200 || !isObject(body) || body.ok !== true ||
+      !isNonEmptyString(body.request_id) || !accepts(body.data)) {
+    return err('fetch', 'invalid_response', 'Draft response is invalid');
+  }
+  return ok(body.data);
+}
+
 class RestApiClient implements ApiClient {
   readonly kind = 'rest' as const;
 
@@ -412,6 +484,22 @@ class RestApiClient implements ApiClient {
     return task && task.id === taskId
       ? ok(task)
       : err('fetch', 'invalid_response', 'Task response is invalid');
+  }
+
+  getDraft(nodeId: string): Promise<Result<DraftView>> {
+    return draftRequest(nodeId, '', 'GET', isDraftView);
+  }
+
+  patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>> {
+    return draftRequest(nodeId, '', 'PATCH', isNodeDraft, patch);
+  }
+
+  validateDraft(nodeId: string): Promise<Result<DraftValidation>> {
+    return draftRequest(nodeId, '/validate', 'POST', isDraftValidation);
+  }
+
+  compileDraft(nodeId: string): Promise<Result<DraftCompilation>> {
+    return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
   }
 
   getNode(id: string): Promise<Result<NodeDetail>> {

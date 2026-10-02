@@ -26,6 +26,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
+  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -170,6 +171,22 @@ class MockApiClient implements ApiClient {
   async listAvailableKernels(_nodeId: string): Promise<Result<KernelPackage[]>> {
     await delay(READ_LATENCY_MS);
     return ok(clone(mockAvailableKernels));
+  }
+
+  async getDraft(_nodeId: string): Promise<Result<DraftView>> {
+    return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
+  }
+
+  async patchDraft(_nodeId: string, _patch: DraftPatch): Promise<Result<NodeDraft>> {
+    return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
+  }
+
+  async validateDraft(_nodeId: string): Promise<Result<DraftValidation>> {
+    return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
+  }
+
+  async compileDraft(_nodeId: string): Promise<Result<DraftCompilation>> {
+    return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
   }
 
   async getNode(id: string): Promise<Result<NodeDetail>> {
