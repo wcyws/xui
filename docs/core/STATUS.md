@@ -6,9 +6,11 @@
 
 本轮 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779) 已由 integrating PM08 交付，[产品 #1782](https://github.com/wcyws/xui/pull/1782) 已合并；[PM 固定验收](https://github.com/wcyws/xui/pull/1782#issuecomment-5954407691)证明真实 CLI→UDS→RunAgent→同库/官方 Core 的成功、前置拒绝、部分失败与恢复、串行窗口及同次不可变接收。精确合同归 [PM08 current](../pm/PM08/README.md)、[任务](../pm/PM08/workers/node-deploy-entry-1779.md)和[PM07 接续](../pm/PM07/README.md#1779-node-入口交接)。框架 #1778 已交付；生产观测后的[空闲等待修正 #1785](https://github.com/wcyws/xui/issues/1785)沿同一 [DELIVERY](DELIVERY.md)与通信入口执行，不重做框架或旧内部 Apply 分支。
 
-用户[最新要求本轮完成后手动交接](../archive/2026-10-02_USER_PRODUCTION_RESUME.md#本轮结束方式的后续原文)。本轮停止新增派遣，不启动中心 Push 目标、不自动创建继任；本 Supervisor 完成全局收口后保持可见，等待用户手动新开项目对话。Role、分支及资源实际终态归 [#1779](https://github.com/wcyws/xui/issues/1779)、[tracking #41](https://github.com/wcyws/xui/issues/41)和[全局收口 #1783](https://github.com/wcyws/xui/issues/1783)，不能从 idle、PR 合并或历史数量推定已归档/回收。
+用户已在[2026-10-03 新会话](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)授权恢复并最大程度自动推进，上一轮手动停派已结束。新 Supervisor 已接管同一 SUPERVISOR 消息箱；前任自然 completed/error=null 后精确归档读回，64 直属历史 Role 已 accepted，无在途旧任务。精确本轮事实见 [#1787](https://github.com/wcyws/xui/issues/1787)，不把这些数量当未来常量。
 
-下一主链是中心 Prepare/Upload/Push/Finalize 与回执未知核对，由后续 Supervisor fresh 判断并指定 integrating PM07 及必要路径。当前 Node 入口要求预备 canonical Agent config、Node identity/state、实际 Core 与明确 service binding；不代表 Bootstrap writer、完整 compiler/中心 Push 或实际宿主 systemd 已验。旧产品停点 `fdceeccd` 及本轮 merge 均非未来最新 main 常量，恢复先取最新 canonical/Git/Role。
+本轮推进中心保存→Prepare/Upload/Apply/Finalize→真实已应用确认及回执未知核对。Node 入口已交，因此优先接通中心生产 consumer；由新 integrating PM07 负责必要跨域集成，永久 owner 不变。只在真实运行与限制证据充分时推进 applied，不能以退出码或旧 confirmed 行冒充；关键业务或授权冲突才交用户。Role 框架观察临时保存在 `.local/supervisor-20261003/role-framework-review.md`，不是新规范或产品验收替代。
+
+当前 Node 入口要求预备 canonical Agent config、Node identity/state、实际 Core 与明确 service binding；不代表 Bootstrap writer、完整 compiler/中心 Push 或实际宿主 systemd 已验。恢复先取 fresh canonical/Git/Role，不把历史 merge 当未来最新 main。
 
 ## 已有能力与证明边界
 
