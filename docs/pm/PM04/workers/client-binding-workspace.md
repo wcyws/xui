@@ -95,12 +95,12 @@ PM00 `BuildController`已用同一DB/transactor构造 Client repository和Draft�
 
 - forbidden：上述表外的产品源码/文档；现Client `types.go/create_client.go/get_client.go`与现HTTP`handler.go`；`internal/controller/store/**`、`migrations/**`、`internal/contracts/**`、`go.mod/go.sum`；PM17 Draft/PM05 IR/PM06 Compiler产品文件；Node/Agent/Quota/SSH/Bootstrap、PM07 Push/Task、PM09 unknown确认；`web/src/pages/XrayPage.tsx`、DeploymentsPage/TasksPage、旧rich Task/mock业务、package依赖/生成产物提交、Reference共享checkout/manifest、Zcode栈/ref/worktree。无业务/兼容代码删除；旧业务保全。
 - conflict keys：`ClientAssignment.complete_binding`、`HTTP.POST.clients.id.assign`、`Binding.enabled.explicit`、`Binding.no_Draft_write`、`httpapi.Services.ClientAssigner`、`app.same_db_client_repo`、`web.ApiClient.Client`、`web.restApiClient`、`web./clients`、上述catalog行字段/九条边与API镜像。PM04单写共享文件；若有新的同范围正式任务，先给SUPERVISOR裁剪，不能重复实现/等待另Role。
-- 本轮只读不变更STATUS。能力完成后SUPERVISOR依真实交付更新全局状态；不把README/catalog提交或PR Ready当能力交付。
+- 本包不修改STATUS；由Supervisor按最终事实更新全局状态。不把README/catalog提交或PR Ready当能力交付。
 
 
-**最小证明：由PM在固定实现head亲验，Reviewer本轮未执行**
+**最小证明：由PM在固定实现head亲验**
 
-1. 首个有价值的RED是正常生产router请求F30无法持久写入（当前不存在route）；GREEN用真实BuildController/BuildRouter、生产migrations、同一SQLite，将网页/API创建的同一Client完整绑定到两个Node。经正常GET重读/reopen证明六/八字段、独立Enabled/入站集合，更新一Node不改另一Node、身份/stat identity不变；数据库时间与CreatedAt保持源于provider。避免用private helper/call-count代替业务证据。
+1. 首个有价值的RED是正常生产router请求F30无法持久写入（当前不存在route）；GREEN用真实BuildController/BuildRouter、生产migrations、同一SQLite，将网页/API创建的同一Client完整绑定到两个Node。经正常GET重读/reopen证明六/八字段、独立Enabled/入站集合，更新一Node不改另一Node、身份/stat identity不变；持久时间与CreatedAt保持源于provider。避免用private helper/call-count代替业务证据。
 2. 公共HTTP最小负例：缺Node/Client无新Binding；false与[]真实保存；缺失/null/Traffic字段（含null）拒绝；持久错误不产生假200保存结果。现Create冲突与Get404显示真实common code/request_id；既有Create宽decoder合同保持。无需造无限输入矩阵。
 3. 同库已有真实typed Draft输入必须公开列出。通过F30新写Binding，再调用既有compile：节点1/2最终JSON按各自成员包含同一Client真实UUID/HY2 auth、独立stat identity与真实maps；disabled/空关联时不投影；enabled未知Inbound沿真实preview错误。断言Draft Document/version/last_applied_revision、Traffic policy/ledger、Task/revision无新旁路写入。只用DBfixture准备Node与显式Draft/Core/API，不直接预种Client/Binding来替代本次入口。
 4. Web用当前既定方法运行受影响REST/ClientsPage public交互检查，`npm --prefix web run typecheck`和build；Go定向测试新HTTP/装配集成与受影响router/app行为。其余检查按实际失败/变更扩展，无固定覆盖率/测试数量gate。两种明确的identity protocol投影可复用真实compiler输入，不要求重验全Core恢复矩阵。
@@ -150,4 +150,21 @@ Worker实际读取上文固定Reference的ClientForm提交段、useClients创建
 
 受影响REST公共检查、ClientsPage公共创建/精确ID读取/双Node保存false与[]/失败保输入/切换后的迟到保存与读取隔离/重挂载重读通过。前端检查在fetch HTTP边界使用API fixtures，Client/Binding只由测试内新页面创建/保存入口形成；这不是SQLite或生产浏览器证明，持久化/Compiler由真实Go app/router集成独立证明。证据：本树`.local/pm04-1801/rest-green.log`、`page-green.log`、`web-typecheck.log`、`go-final.log`、`production-build.log`。生产嵌入SPA已按现有`web/build-production.sh`构建；最终binary保留本树`.local/pm04-1801/xpanel-controller`，无生成产物提交。
 
-Worker的实现结果到此只负责中心身份/完整Binding网页及既有Compiler消费。PM04仍需独立fixed-head真实diff/嵌入SPA浏览器验收、四catalog/API与四领域current单写同步、唯一产品PR集成/merge及Worker accept/archive/资源收口。Worker不执行这些验收或产品merge。全局列表/身份更新删除/Binding partial删除、B/A policy/reset/资格同步、Bootstrap与运行应用确认仍按v1明确排除，未计整个C29-F08完成。
+Worker的实现结果负责中心身份/完整Binding网页及既有Compiler消费。PM04已独立fixed-head真实diff/嵌入SPA浏览器验收，承担四catalog/API与四领域current单写同步及唯一产品PR/Git/Role收口；实际证据见下节和Issue1801最终回执。Worker不执行这些验收或产品merge。全局列表/身份更新删除/Binding partial删除、B/A policy/reset/资格同步、Bootstrap与运行应用确认仍按v1明确排除，未计整个C29-F08完成。
+
+
+## PM独立验收与交付
+
+[唯一PR #1802](https://github.com/wcyws/xui/pull/1802)集成同一产品结果。Worker final `9a9a5cef19c626258fa4eef5d767df51c29baea9`，PM固定产品 `dce6b0c0ebb945d2cae61544618ddc8c2bbe389b`；连续四片cherry-pick后20个获准产品/测试文件blob完全一致。PM已独立阅读固定diff及F16→F04→F30→Controller同库装配→REST→ClientsPage→原Xray/Compiler真实consumer；仅29条允许路径，无业务删除或forbidden变更。后续只有本包获准文档收口，产品内容保持固定，不为仅文档变化重跑产品测试。
+
+独立定向Go公共HTTP/router/app检查、REST/public ClientsPage交互检查、显式typecheck及`bash web/build-production.sh`全部exit 0，证据分别为PM本树`.local/pm04-1801/pm-go.log`、`pm-web-tests.log`、`pm-typecheck.log`、`pm-production-build.log`。组件检查的HTTP fixture不是持久/浏览器证据；其既有Vite WebSocket端口warning未影响exit 0。生产证明使用PM本轮构建的正常`web/xpanel-controller`、编译时嵌入SPA、标准config/secret codec/迁移和同一SQLite。
+
+最小生产fixture仅两Node及必需未使用的加密SSH credential引用、两份显式保存version 7 Draft；Core xray 26.7.28，API 127.0.0.1:19085/19086；每Node明确VLESS RAW/none与HY2 Hysteria/TLS入站、Freedom/UseIPv4 outbound、raw_patch absent/null，无Profile/defaults。Node host=127.0.0.1:1，无Node service/Core进程/远端Apply。初始Client/Binding/A/B/Task/revision/贡献与applied均为空。secret-codec key在本树.local保护且未输出上传；浏览器协议凭据均为明确人工fixture值。完整准备范围与初次Save-before-initialize返回NotFound的fixture修正只见`fixture-scope.md`，不计作产品RED/Bootstrap证明。
+
+浏览器真实`/clients`创建`browser-client-1801`六字段身份→按精确ID读取→实际Node/Draft入站选择。新Binding必须明确Enabled/Disabled；Node A先保存false/[]并真实重读，Node B独立启用两入站，再将A完整更新为启用两入站：CreatedAt保留、UpdatedAt来自F16真实返回，B完整行不变。同一正常executable通过SIGTERM退出并以同config/DB重开，没有重种数据；浏览器重新按ID读取身份、选择节点及重读完整Binding，只显示中心状态/运行未核对。实际HTTP/wire/readback/SQLite/进程证据在`browser-proof.json`、`state-*.json`、`reopen-proof.json`与`sqlite-final.json`。
+
+从Clients导航到原`/nodes/:id/xray`，两个Node均由用户明确compile：实际最终JSON含同一真实UUID/HY2 auth与独立stat identity，十二字段结果、client/inbound maps/trace与HTTP回包一致。已保留`compiled-fixture-node-a.json`、`compiled-fixture-node-b.json`、生产trace/network/resources与截图。Create冲突409/Get404显示真实common code/request_id并保输入；经新F30真实HTTP显式写未知入站引用后，既有compile返回500/INTERNAL_ERROR，页面清旧预览、不假成功。此为既有HTTP错误分类，未改PM17 transport；页面重读保未知引用，用户明确取消并重新选择真实两入站保存后，compile恢复200。SQLite全表baseline/final核对无Draft Document/version/time/applied、A/B policy/ledger、Task/revision及其他fixture表写入。浏览器和正常Controller已停止，DB/HTTP/trace/screenshots留本树.local，未重验1790远端Apply。
+
+Worker原turn `01a0fed7-596a-7433-9df3-2bf14213a53c`已自然completed/error=null并以消息571交付；PM对其固定实现和真实生产链已验收并登记accept。原Worker证据已保全到PM本树`.local/pm04-1801/worker-evidence/`。唯一PR exact head/merge产品一致性、Worker精确archive及archived-list/干净树回收、远端/本地分支收口的最终事实只在[Issue1801](https://github.com/wcyws/xui/issues/1801)、[tracking #830](https://github.com/wcyws/xui/issues/830)与本树`.local/pm04-1801/closeout.json`登记，不为将merge SHA写入自身commit循环追加PR。PM自身自然final/accept/archive由直接SUPERVISOR处理。
+
+文档范围仅本任务、PM04/PM16/PM00四份current和四catalog/API：F04/F30完整合同、五条真实Web边和四条错误Draft边两向镜像、同DB装配/22route与C29-F08明确子集；永久owner/模块映射不变。按Supervisor指令纠正STATUS责任口吻；本包不修改STATUS。规划及收口fresh四公开Zcode队列均空，关键合同/装配/consumer留Codex，无有价值独立侧包，不填队列、不等待。剩余边界仍按v1，下一次Push缺显式B policy仍真实失败。

@@ -104,7 +104,7 @@
 
 ## 当前状态
 
-[本轮#1801](../PM04/workers/client-binding-workspace.md)由integrating PM04-1801一次集成真实Client创建/按ID读取、Node已保存入站选择、显式完整Binding保存重读及原Xray重新编译消费。合同v1已冻结，F04只消费F16、F30精确三字段必填且false/[]有效，四错Draft边已修正；当前尚在实现准备，不能称已交付或全C29-F08完成。正式Worker配置/启动与本轮产品证据只在该任务及tracking #830保存。永久ownership不变，既有生产Push及四组Draft工作区已交，不重复派遣。
+[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04新增`POST /api/v1/clients/{id}/assign`，当前router共22条route；`BuildController`用现同库clientRepository构造`clients.NewClientAssigner`并注入Services，不新建DB/迁移或旁路writer。六字段创建/按ID读取、完整Binding保存重读与原Compiler已有生产网页consumer；PM亲验正常Controller嵌入SPA、同库双Node/重开/真实JSON/错误恢复，无Draft/Traffic/Task/revision写入。精确合同、固定head与最终Role/Git回执只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)；永久平台owner仍PM00，不扩大为Bootstrap/节点应用或全C29-F08完成。
 
 本次跨域接入由 integrating PM07 [#1789 / PR #1790](https://github.com/wcyws/xui/pull/1790) 完成生产 Push/Task 与 applied 的实现和独立真实链验证，永久平台 owner 仍为 PM00；正式 Worker与最终收口只在 [PM07当前入口](../PM07/README.md#当前状态) 维护，下列 #1456 等记录保留各自证据边界。
 
@@ -123,13 +123,13 @@ PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `
 - **Task**：Repository Create/Get/UpdateStatus/List及本次安全结果 `UpdatePayload` 已接生产 Push。domain仍为queued/running/success/failed；RunTask读取handler更新后的phase/progress再写终态，失败保handler与持久化cause。Push的unknown用failed状态下的phase/payload表达，不扩公共九字段、日志或重试协议。Retry既有函数保留旧Task并创建新queued Task，未注册HTTP且不自动运行。
 - **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
 - **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性；#1456只接生产贡献拉取，不由此生成三字段readiness。
-- **Draft HTTP**：[PATCH #1280](https://github.com/wcyws/xui/pull/1280)、[compile #1286](https://github.com/wcyws/xui/pull/1286)、[GET #1296](https://github.com/wcyws/xui/pull/1296)及[validate #1324](https://github.com/wcyws/xui/pull/1324)均已装配。GET初始化缺行且F08失败保留已提交初始化；PATCH只保存中心；compile读取保存Document并保持Draft/version/applied不变；validate只读保存配置与同事务PM04身份，返回模型报告（配置失败仍为200/data.valid=false/findings，缺Draft404且不创建）。完整接口、独有Reference与固定验证分别留在下方任务，不能扩大为网页/Push/节点Apply完成。
+- **Draft HTTP**：[PATCH #1280](https://github.com/wcyws/xui/pull/1280)、[compile #1286](https://github.com/wcyws/xui/pull/1286)、[GET #1296](https://github.com/wcyws/xui/pull/1296)及[validate #1324](https://github.com/wcyws/xui/pull/1324)均已装配。GET初始化缺行且F08失败保留已提交初始化；PATCH只保存中心；compile读取保存Document并保持Draft/version/applied不变；validate只读保存配置与同事务PM04身份，返回模型报告（配置失败仍为200/data.valid=false/findings，缺Draft404且不创建）。完整接口、独有Reference与固定验证分别留在下方任务；这些历史装配证据不扩大范围。现Draft网页、Client/Binding网页与独立Push/Apply消费分别见PM16 #1797、本包#1801及PM07 #1789。
 
 ## 尚未闭合的主链
 
 - #1789 已接通 `node.push` 的Task创建/注册/进程执行与结果读取；其他Task的生产调度、Retry HTTP、SetPhase、Task日志/events/artifact、取消及相应持久化/HTTP仍为独立规划，不因本次结果删除。
 - Dashboard持久读侧已接通；正式命令现接入#1456已持久贡献轮询，仍独立读取可信三字段快照。持续采集与可信三字段快照写入、完整observation latest/history/applied仍由对应provider后继闭合，贡献入账不推导ready。
-- 已有Draft GET/PATCH/validate/compile不重复派遣；#1789 消费保存输入，已接通固定revision/Bundle→真实Apply回包→中心applied。其余编辑/差异入口、UI/Profile/Bootstrap来源及unknown的现场运行证据确认仍由对应owner后继完成。保存、上传、接受命令或unknown不等于节点生效。
+- 已有Draft GET/PATCH/validate/compile不重复派遣；#1789 消费保存输入，已接通固定revision/Bundle→真实Apply回包→中心applied。现Draft工作区与本包Client身份/完整Binding网页已消费既有接口；完整协议/身份管理、差异/Revision/Rollback、Profile/Bootstrap来源及unknown的现场运行证据确认仍由对应owner后继完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
 
