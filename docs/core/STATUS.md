@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-本轮 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779) 已由 integrating PM08 交付，[产品 #1782](https://github.com/wcyws/xui/pull/1782) 已合并；[PM 固定验收](https://github.com/wcyws/xui/pull/1782#issuecomment-5954407691)证明真实 CLI→UDS→RunAgent→同库/官方 Core 的成功、前置拒绝、部分失败与恢复、串行窗口及同次不可变接收。精确合同归 [PM08 current](../pm/PM08/README.md)、[任务](../pm/PM08/workers/node-deploy-entry-1779.md)和[PM07 接续](../pm/PM07/README.md#1779-node-入口交接)。框架 #1778 已交付，规则仍只认 [DELIVERY](DELIVERY.md)，不重做框架或旧内部 Apply 分支。
+本轮 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779) 已由 integrating PM08 交付，[产品 #1782](https://github.com/wcyws/xui/pull/1782) 已合并；[PM 固定验收](https://github.com/wcyws/xui/pull/1782#issuecomment-5954407691)证明真实 CLI→UDS→RunAgent→同库/官方 Core 的成功、前置拒绝、部分失败与恢复、串行窗口及同次不可变接收。精确合同归 [PM08 current](../pm/PM08/README.md)、[任务](../pm/PM08/workers/node-deploy-entry-1779.md)和[PM07 接续](../pm/PM07/README.md#1779-node-入口交接)。框架 #1778 已交付；生产观测后的[空闲等待修正 #1785](https://github.com/wcyws/xui/issues/1785)沿同一 [DELIVERY](DELIVERY.md)与通信入口执行，不重做框架或旧内部 Apply 分支。
 
 用户[最新要求本轮完成后手动交接](../archive/2026-10-02_USER_PRODUCTION_RESUME.md#本轮结束方式的后续原文)。本轮停止新增派遣，不启动中心 Push 目标、不自动创建继任；本 Supervisor 完成全局收口后保持可见，等待用户手动新开项目对话。Role、分支及资源实际终态归 [#1779](https://github.com/wcyws/xui/issues/1779)、[tracking #41](https://github.com/wcyws/xui/issues/41)和[全局收口 #1783](https://github.com/wcyws/xui/issues/1783)，不能从 idle、PR 合并或历史数量推定已归档/回收。
 

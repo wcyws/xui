@@ -164,6 +164,30 @@ class MailboxTests(unittest.TestCase):
         self.assertEqual([m["kind"] for m in result["messages"]], ["blocked"])
         self.assertFalse(result["timed_out"])
 
+    def test_wait_decision_and_delivery_for_each_manager_without_replaying_handled(self):
+        self.store.register("W", "Worker", "P", "w-thread", "test", "contract.md", self.server)
+        for manager, child in (("S", "P"), ("P", "W")):
+            for kind in ("decision", "delivered"):
+                with self.subTest(manager=manager, kind=kind):
+                    with subprocess.Popen([sys.executable, str(Path(__file__).with_name("mailbox.py")),
+                            "--db", str(self.path), "wait", "--role", manager],
+                            stdout=subprocess.PIPE, text=True) as process:
+                        try:
+                            self.store.report(child, "status", "working", "ordinary progress", [])
+                            with self.assertRaises(subprocess.TimeoutExpired):
+                                process.communicate(timeout=0.2)
+                            report = self.store.report(child, kind, "ready", "Action needed", ["result.md"])
+                            output, _ = process.communicate(timeout=3)
+                            result = json.loads(output)
+                            self.assertFalse(result["timed_out"])
+                            self.assertEqual([m["id"] for m in result["messages"]], [report["message_id"]])
+                            self.store.handle(manager, report["message_id"], "Handled original event")
+                            self.assertTrue(wait(self.store, manager, 0.02)["timed_out"])
+                        finally:
+                            if process.poll() is None:
+                                process.kill()
+                                process.communicate()
+
     def test_reopen_and_takeover_preserve_unhandled_messages(self):
         result = self.store.report("P", "decision", "waiting", "Choose test value", ["contract.md"])
         self.store.db.close()
