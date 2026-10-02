@@ -68,9 +68,12 @@ func parseApplyReceipt(raw []byte, plan DeploymentPlan) (ApplyReceipt, error) {
 	if data.Apply.NodeID != "" && data.Apply.NodeID != m.NodeID || data.Apply.RevisionID != "" && data.Apply.RevisionID != m.RevisionID || data.Apply.CoreType != "" && data.Apply.CoreType != m.CoreType {
 		return ApplyReceipt{}, errReceipt
 	}
+	if data.Enforcement.NodeID != "" && data.Enforcement.NodeID != m.NodeID || data.Enforcement.RevisionID != "" && data.Enforcement.RevisionID != m.RevisionID {
+		return ApplyReceipt{}, errReceipt
+	}
 	receipt := ApplyReceipt{RequestID: response.RequestID, OK: *response.OK, Data: data, Error: response.Error}
 	if !receipt.OK {
-		if response.Error == nil || response.Error.Code != "node.deploy_apply_failed" || data.Apply.Status != bundle.StatusFailed {
+		if response.Error == nil || response.Error.Code != "node.deploy_apply_failed" || data.Apply.Status != bundle.StatusFailed || data.FailurePhase == "" {
 			return ApplyReceipt{}, errReceipt
 		}
 		if data.FailurePhase != "read" && data.FailurePhase != "binding" && (data.Apply.NodeID != m.NodeID || data.Apply.RevisionID != m.RevisionID) {

@@ -29,9 +29,9 @@ var errNodePollingUnavailable = errors.New("node polling scheduler is unavailabl
 
 // StartController builds the Controller router once, starts the optional
 // polling scheduler, and blocks in the caller-owned HTTP server until it
-// exits. The derived child context is the shared cancellation boundary for
-// both consumers. The production SSH connection manager is closed after the
-// server exits.
+// exits. HTTP, polling and accepted Push execution share the derived process
+// context. Push tasks are collected before the shared SSH manager is closed;
+// the caller can then close its database.
 func StartController(ctx context.Context, controller *Controller) error {
 	childCtx, cancel := context.WithCancel(ctx)
 	defer closeControllerConnectionManager(controller)

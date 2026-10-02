@@ -3,6 +3,7 @@ package tasks
 import (
 	"context"
 	"errors"
+	"time"
 
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 )
@@ -11,6 +12,8 @@ var (
 	errTaskHandlerNotFound = errors.New("task handler is not registered")
 	errTaskNotQueued       = errors.New("task is not queued")
 )
+
+const taskPersistenceTimeout = 5 * time.Second
 
 // TaskRunnerRepository is the narrow persistence seam consumed by the task
 // runner.
@@ -34,10 +37,8 @@ func NewTaskRunner(repository TaskRunnerRepository, registry *HandlerRegistry) *
 // persists the running and terminal status transitions.
 func (r *TaskRunner) RunTask(ctx context.Context, taskID string) (contracttask.Task, error) {
 	// Persistence must finish even when process shutdown cancels execution.
-	persistCtx := ctx
-	if ctx.Err() != nil {
-		persistCtx = context.WithoutCancel(ctx)
-	}
+	persistCtx, cancelPersistence := context.WithTimeout(context.WithoutCancel(ctx), taskPersistenceTimeout)
+	defer cancelPersistence()
 	task, err := r.repository.Get(persistCtx, taskID)
 	if err != nil {
 		return contracttask.Task{}, err
@@ -62,10 +63,12 @@ func (r *TaskRunner) RunTask(ctx context.Context, taskID string) (contracttask.T
 		return contracttask.Task{}, err
 	}
 
+	cancelPersistence()
 	handlerErr := handler(ctx, running)
-	if ctx.Err() != nil {
-		persistCtx = context.WithoutCancel(ctx)
-	}
+	// Cancellation can arrive while the repository waits for its connection,
+	// after the handler has finished. Give terminal persistence its own bound.
+	persistCtx, cancelTerminal := context.WithTimeout(context.WithoutCancel(ctx), taskPersistenceTimeout)
+	defer cancelTerminal()
 	latest, readErr := r.repository.Get(persistCtx, taskID)
 	if readErr != nil {
 		return contracttask.Task{}, errors.Join(handlerErr, readErr)

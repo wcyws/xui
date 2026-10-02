@@ -125,7 +125,7 @@ func TestCenterPushProductionChain(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer nodeDB.Close()
+	t.Cleanup(func() { _ = nodeDB.Close() })
 	if _, err := statecore.MigrateStateDB(nodeDB); err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +169,7 @@ func TestCenterPushProductionChain(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer controllerDB.Close()
+	t.Cleanup(func() { _ = controllerDB.Close() })
 	if _, err := RunControllerMigrations(ctx, controllerDB); err != nil {
 		t.Fatal(err)
 	}
@@ -460,6 +460,10 @@ func pushHTTPTask(t *testing.T, client *http.Client, base, nodeID string) pushTa
 	}
 	if err := json.Unmarshal(raw, &envelope); err != nil || !envelope.OK || envelope.Data.ID == "" || envelope.Data.Status != "queued" {
 		t.Fatal("queued Task acceptance missing")
+	}
+	var fields struct{ Data map[string]json.RawMessage }
+	if json.Unmarshal(raw, &fields) != nil || len(fields.Data) != 9 {
+		t.Fatal("accepted Task public wire changed")
 	}
 	return envelope.Data
 }
