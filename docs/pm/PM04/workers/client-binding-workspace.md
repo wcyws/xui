@@ -122,3 +122,11 @@ PM规划fresh Zcode四label的Open Issue/PR共八队列为空；本包shared con
 ## 执行与证据入口
 
 冻结、实现中间commit/PR均status；Worker一个结果完成后delivered并自然final，PM核fixed-head真实diff/production数据流和生产嵌入SPA浏览器关键链后继续验收、merge、关闭1801、Workeraccept/archive及干净资源回收。PM整个能力完成才向SUPERVISOR delivered后自然final，不等待accept；自身accept/archive由SUPERVISOR处理。
+
+### Worker 首片实现证据（2026-10-03）
+
+WORKER-PM04-1801真实thread `01a0fed7-5873-7543-87ad-4e67f9cb8ee4`、turn `01a0fed7-596a-7433-9df3-2bf14213a53c`；自有root HOME/CODEX_HOME及认证，实际gpt-6.1-sol/xhigh、never/full、assigned detached启动HEAD `75078c18f0ec94f5c0e2a654dfa6ef4481eb24f7`。本人消息箱已回执取得v1合同/catalog/API；精确环境证据在本树`.local/pm04-1801/startup.json`。
+
+首次production router RED：同库migrations→真实HTTP创建Client后，POST assign返回404；`.local/pm04-1801/router-red.log`。新增窄ClientAssigner、独立strict F30和同库装配后，真实false/[]保存与Draft GET完整Binding重读GREEN；`.local/pm04-1801/router-green.log`，受影响app/router/HTTP clients/domain clients包通过。时间直接来自F16 time.Now写入后readback，不称SQL时钟。首片仅入口证明，双Node/Compiler与完整网页继续实施。
+
+Worker实际读取上文固定Reference的ClientForm提交段、useClients创建/读取/attach段、完整AttachExistingClientsModal、model identity/relation与inbound实际成员投影段；完整Remnawave create modal、backend创建段与Users/Traffic/squad relation schema。采用身份/关系独立、明确提交、失败保输入、成功真实readback及目标切换取消迟到响应；不采用Email作为ID/统计key、自动凭据/默认启用/创建即应用/流量资格副作用。固定源路径与sha256记录在本树`.local/pm04-1801/reference-read.json`。
