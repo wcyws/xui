@@ -35,7 +35,7 @@ public unary 兼容变化：handler 同时返回有效 JSON response 与 error �
 
 产品实现/测试：`internal/node/deploy/**`、`internal/node/ipc/deployment/**`、`internal/node/agent/**`、`internal/node/ipc/common/**`、`cmd/xnode/**`、`cmd/xnode-agent/**`、`internal/contracts/command/**`；`internal/node/xray/**` 仅必要真实 Core binding/运行适配。现有 state/core、slots、trafficpolicy、counters、enforcement、quota 为只读消费，不能修改。超出产品路径先交 PM 精确差异/理由。
 
-Worker 文档仅本任务；PM 单写 README/PLAN、PM01/PM07 README 的受影响接续、API_COMMANDS deploy/public unary、catalog 授权六 Function 的 input/output/calls/called_by_or_actor/debug_event/paths/responsibility/state_contract/active_worker_task 和真实直接变化边。实际 CSV 对应 MD 为 `docs/catalog/FUNCTION_CONTRACTS.md`，保持同文；不改 owner/points/name/test/其他领域/框架。
+Worker 文档仅本任务；PM 单写 README/PLAN、PM01/PM07 README 的受影响接续、API_COMMANDS deploy/public unary、catalog 授权六 Function 的 input/output/calls/called_by_or_actor/debug_event/paths/responsibility/state_contract/active_worker_task 和真实直接变化边。实际 CSV 对应 MD 为 `docs/catalog/FUNCTION_CONTRACTS.md`，保持同文；不改 owner/points/name/其他领域/框架。Supervisor 在 catalog-test-field-1779 精确追加授权 PM 修改 N08-F06 的 test 单元格及同文 Minimal verification，仅去掉交付后失效的“实际公共caller仍仅测试”并保既有内部证明、指向 #1779 真实生产证据；其他 test 字段保持。
 
 ## 最小证据与 Reference
 
