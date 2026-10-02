@@ -30,27 +30,27 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 ## PM 执行责任
 
 - 领域范围及路径取自己的README和active catalog；[DELIVERY](../core/DELIVERY.md)已定义模型/并发/Role，不在此重复矩阵。
-- 同时一个未收口Worker。先按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)冻结最小结果/允许路径/输入输出/直接依赖/必要证明，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配工作树、登记消息箱关系、创建或续跑独立Session并核实际配置；日常从摘要/消息箱管理，最终成果仍由PM实际验收。
-- PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。自己验收真实diff、调用链、数据流和最小证据，完成产品PR合并、领域状态、Worker归档及资源收口，给Supervisor短包。
-- 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一owner，普通接口双方对齐，ownership/产品冲突才上报。
-- 文档更新及时发布给Supervisor/相关PM并传给Worker，核各在途分支实际取得/集成回执；按[GITHUB](../core/GITHUB.md#相关文档的及时同步)执行，不能等收口才同步。
+- 同时一个未收口Worker。先按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)冻结可验收结果/允许路径/输入输出/直接依赖/必要证明，创建前按难度选择允许model/effort，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配工作树、登记消息箱关系、创建或续跑独立Session并核实际配置；日常从摘要/消息箱管理，最终成果仍由PM实际验收。
+- PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。独立检查真实diff、生产调用链和数据流，亲验约定关键路径，完成产品PR合并、领域状态、Worker归档及资源收口，给Supervisor短包。
+- 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一写入者；按任务获准的跨域路径整合代码与必要文档，永久owner不变。普通接口直接对齐，跨目标/ownership上报Supervisor。
+- 按[GITHUB](../core/GITHUB.md#相关文档的及时同步)对影响依赖的变更及时发布并核实际取版；普通证据随交付发布。current替换失效事实，不追加会话流水。
 - 普通实现细节按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)处理，缺合同细节不是直接提问理由；范围外/关键业务选择沿PM→Supervisor上报。
-- 在自然调度和Function收口按[Zcode职责](../core/ZCODE_COLLABORATION.md#按职责读取)判断相关Reserve，合格即发布，否则给具体短原因；不专门选题、不等待外部结果。
+- 在正常领域规划中按[Zcode职责](../core/ZCODE_COLLABORATION.md#按职责读取)判断有真实价值的独立结果，合格即发布；不局限单Function或旧Reserve，不设找活配额，不等待外部结果。
 
 ## Worker 任务说明模板
 
-在 `docs/pm/<PM>/workers/` 保存可独立执行的最小合同，不粘贴通用规则或全部历史。模板按任务删去不适用项：
+在 `docs/pm/<PM>/workers/` 保存可独立执行的行为合同，实现方法交Worker；收到反证按DELIVERY明确决定并原位修订，不另开任务逃避纠偏。不粘贴通用规则或全部历史。模板按任务删去不适用项：
 
 ```text
-本片可交付行为 / Function ID或不可拆组及理由 / 后继owner与未完成边界：
+可验收结果 / 涉及Function IDs / 对PM能力目标的作用 / 后继owner与未完成边界：
 直接上级 / Issue / tracking / 唯一branch或PR：
-已分配cwd / branch或detached / 冻结基线 / threadId与实际配置回执：
+已分配cwd / branch或detached / 冻结基线 / 创建前选定model-effort及理由 / threadId与配置证据入口：
 本人/直接上级消息箱标识 / 共享消息箱路径 / CODEX_ROLE_WORKFLOW通信章节：
 输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT行为与ARCHITECTURE依赖章节：
 允许代码路径 / 允许文档路径 / 明确不做：
 必要错误与日志 / 足以完成的最小行为证明 / 修改链与数据流闭环：
 Reference起点及实际commit/文件/采用或拒绝原因：
-文档责任 / 新版本取得回执 / 跨路径owner交接：
+文档责任与必要跨域授权 / 影响依赖的新版本取得回执 / owner交接：
 必要历史对象及读取原因（没有则不展开）：
 未决冲突与上报对象 / 明确获准的债及退出条件（无则无）：
 启动：docs/README唯一链；Role规则只引DELIVERY。Worker不读/管理/等待Zcode。

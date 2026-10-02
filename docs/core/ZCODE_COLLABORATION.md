@@ -8,7 +8,7 @@ Zcode 没有产品决策权，也不能降低质量标准。
 
 ## 按职责读取
 
-- Supervisor：自然调度/等待/收口读“Codex侧职责”中的Supervisor、“工具边界”“公开状态”“返回与验收”；核发布是否合理时再读准入条件。不要默认加载Frozen Issue字段和外部启动提示。
+- Supervisor：能力目标规划/收口或相关状态变化时读自己的职责、“工具边界”“公开状态”“返回与验收”；核发布是否合理时再读准入条件。不要默认加载 Frozen Issue 字段和外部启动提示。
 - PM：正常工作读自己的职责、准入条件及公开状态；准备发布或验收时再读Frozen合同/返回规则，发布前必须完整满足合同。
 - Reviewer：仅本次判断涉及协作ownership或排重时读相关部分。Worker不读取、管理或等待本接口。
 - 用户需要启动外部执行端时才给文末原样提示；本协议不证明外部已运行。
@@ -33,30 +33,28 @@ Codex 与 Zcode 看不到对方的对话、记忆、子 agent 或运行状态，
 
 ### Supervisor
 
-- 持续推进 Codex 主线，不为 Zcode 专门找活、写任务或等待结果。
-- 在每次自然调度和每个 Function 收口时，fresh 查询公开 label/status，并核验 PM 的 Zcode 回执是否与本轮
-  Function、相关 Reserve 触发条件、主线依赖和路径冲突一致；不能只转述 PM 结论。
-- 同轮向用户报告核验后的 `published #<issue>` 或 `none(<short reason>)`。缺少短原因、只写笼统
-  `Zcode none` 或没有覆盖相关 Reserve 的回执不算完成核验；PM 仍 Active 时补齐，已收口时 Supervisor
-  只报告 fresh 可证事实和缺口，不猜测理由，也不因此阻塞 Codex 主线。
+- 在能力目标规划和交付包收口时，核对 PM 是否遗漏可独立交付的真实产品结果，以及保留或委派的价值、
+  依赖和成本理由；不只复述回执，也不为填队列另开选题工作。
+- 在上述自然节点、相关依赖或公开状态变化、发现返回项时 fresh 查询公开 label/status。已查事实可在同轮
+  复用；没有变化不逐 Function/提交重复查询、追补 `none` 或复查全部 Reserve。
+- 向用户报告新增发布、返回和影响计划的变化；没有合格项时说明实际原因即可，不设固定回执考核。
 - 返回项只交给 owning/integrating PM 验收；Supervisor 不做 fixed-head 终验、技术返修、实现或合并。
 - 队列为空就接受为空，不制造任务；与 Codex 主线冲突时让 Zcode 停放或终止。
 
 ### Owning/integrating PM
 
-- 只在正常领域工作中顺手发现并发布合格任务；不另开高成本 Zcode 选题或合同工程。
+- 在正常领域规划中，复用已有方案和代码事实识别已冻结、可独立验收的真实产品交付包；候选不限于当前
+  单个 Function 或旧 Reserve。合格且划算就发布，不要求每轮找到任务，也不另做专项扫描或高成本合同工程。
 - 负责 frozen Issue、branch/PR、返回验收、必要返修或终止接管，以及本领域文档收口。
 - 已有 Reserve 不是待 Supervisor 解锁的队列。触发条件在正常领域工作中自然出现时，owning/integrating
   PM 才 fresh 复核价值、主线依赖、路径和合同：合格就补成完整 frozen Issue 并发布，不合格则继续保留，
   已无价值则关闭。Zcode 不得直接领取 Reserve。
-- 在每次自然调度和每个 Function 收口点，PM 都 fresh 判断相关 Reserve 的既有触发条件是否因当前事实
-  满足，并只向 Supervisor 留一行 `Zcode: published #<issue>` 或 `Zcode: none(<short reason>)`。短原因应
-  说明未触发、不可投递、冲突或没有相关 Reserve，不能只写 `none`；这是结果回执，不是选题清单、形式
-  gate 或单独工作。发布后立即继续原主线，同一任务不再创建 Codex Worker。
+- 规划、相关依赖变化、返回或收口时复核受影响的任务和 Reserve；向 Supervisor 简述发布结果、阻塞或
+  取舍变化，不逐小函数重复空回执。发布后立即继续独立的 Codex 工作，同一任务不再创建 Codex Worker。
 - Zcode 返回不要求原 PM 常驻。只有 PM 槽位可用且不打断主线时，Supervisor 才恢复或创建同领域 PM 验收。
 - 验收通过不创建 Worker；确需 Codex 技术返修时才按普通规则创建 Worker。
 
-Reviewer 只在真实的跨 PM、架构、ownership 或下一 Function 排重问题中检查 Zcode ownership；普通 Worker
+Reviewer 只在真实的跨 PM、架构、ownership 或交付包排重问题中检查 Zcode ownership；普通 Worker
 不读取、管理或等待 Zcode，发现候选只告诉 PM。
 
 ## 什么任务可以投递
@@ -72,6 +70,14 @@ Reviewer 只在真实的跨 PM、架构、ownership 或下一 Function 排重问
 适合的例子：已冻结语义的纯函数、parser/formatter、普通 Get/List、薄 adapter/handler、稳定 DTO 上的独立
 UI 展示、read-only CLI、准确局部 Bug。
 
+交付包可以包含完成同一可验收结果所需的多个 Function；小步提交不等于逐函数新建 Issue/角色。每包保持
+独立 Issue、branch、worktree 和 PR，不把无关修改拼包。真实产品 `P` 是主要用途，Reserve 不是候选全集。
+
+“非关键”指结果不是 Codex 当前推进步骤必须等待的输入；“可丢弃”指该次外部实现未返回、验收失败或
+不被采用时，当前工作仍可独立推进，不表示功能无用或只能制作旁路材料。例如，稳定 DTO 上可独立验收的
+只读页面可以投递；当前下一步必需的新 provider 不可以。若外部结果后来成为必需输入，PM 在自然规划点
+重新决定顺序或按既有保全规则收回任务，不等待、不重复派发，也不为等待它制造其他工作。
+
 以下任务不得投递：
 
 - schema、migration 编号/注册、composition root、shared contract；
@@ -86,7 +92,7 @@ UI 展示、read-only CLI、准确局部 Bug。
 
 每个 `zcode-ready` Issue 必须写清：
 
-- Function ID 或不可分离最小组、用户价值、exact source base、branch 和 PR target；
+- 可验收结果及涉及的 Function ID、用户价值、exact source base、branch 和 PR target；
 - task class、verification tier、adoption note 和 `repair_round=used/budget`（budget 1–5）；
 - contract source/hash、输入、输出、错误、直接依赖和最短 root chain；
 - allowed/forbidden paths、allowlist hash、conflict/drift keys；
@@ -121,8 +127,8 @@ zcode-ready -> zcode-claimed -> zcode-review -> codex-review -> done
 ZCODE_STATUS state=<state> class=<P|C|E|M> verify=<standard|reinforced> issue=<n> branch=<branch-or-none> pr=<n-or-none> head=<sha-or-none> contract=<sha256-or-none> repair_round=<used>/<budget> blocked_by=<stable-id-or-none>
 ```
 
-动态数量、队列顺序和执行状态不得写进本协议、requirements、reminder、PM README 或历史报告。每次使用接口
-都 fresh 查询 GitHub labels 和状态行。
+动态数量、队列顺序和执行状态不写进本协议、requirements 或 reminder；当前任务状态归 tracking，历史报告只记录带时间和来源的当时事实。
+规划决策、领取、验收或相关状态变化时 fresh 查询 GitHub labels 和状态行；没有相关变化时复用本轮已核结果，不逐函数重复查询。
 
 ## 返回与验收
 

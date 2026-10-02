@@ -14,7 +14,9 @@
 | Supervisor | [SUPERVISOR](routes/SUPERVISOR.md) → [提醒](user/SUPERVISOR_REMINDER.md)及其指定的 STATUS 章节 |
 | Reviewer | [REVIEWER](routes/REVIEWER.md) → 本次指派的问题、允许路径和相关 current 合同 |
 | PM | [PM_INDEX](routes/PM_INDEX.md) → 自己 `docs/pm/<PM>/README.md` 的当前任务/合同、live tracking Issue/PR |
-| Worker | PM 指定的任务文件作为 route → 冻结输入输出、允许路径、直接 provider/consumer、最小完成证据 |
+| Worker | PM 指定的任务文件作为 route → 可验收结果、完整行为合同、允许路径、直接 provider/consumer、最小完成证据 |
+
+Function是合同索引，不是派工粒度；任务与模型选择见DELIVERY。current合同与证据分开：合同完整读取，旧任务/原文/验收流水按问题追溯，不能因任务模板点名旧历史而恢复第二套启动规则。
 
 同一任务已读且版本未变的文件不重复加载。恢复后先核文档变化和任务事实，只补读变化及缺失上下文；
 新 Role 必须完成以上入口。任务中出现不清楚的边界时补读 canonical，不能为省上下文跳过必需信息。

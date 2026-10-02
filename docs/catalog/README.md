@@ -6,7 +6,7 @@
 
 | 文件 | 用途 | 维护责任 |
 |---|---|---|
-| `active_function_ownership.csv` | 每个Function的ID、签名、输入/输出、调用、错误/日志、最小证明与owned paths | 获明确允许路径的Reviewer/文档集成者；领域PM提供接口变更与证据 |
+| `active_function_ownership.csv` | 每个Function的ID、签名、输入/输出、调用、错误/日志、最小证明与owned paths | 获明确允许路径的integrating PM或文档集成者；跨域共享文件保持单写者 |
 | `active_call_edges.csv` | Function到Function的直接调用边及双方active PM | 与函数行的calls/callers同轮核对，不能只改一侧 |
 | `active_module_map.yaml` | 18PM范围、Function分组、owned paths、阶段依赖 | 与PM README及PM路由同步，不表示活动Session |
 | `reference_manifest.yaml` | Reference实际仓库、用途、排除项、checkout/commit观察 | owning Reviewer/获授权文档集成者；PM提交实际源码阅读证据 |
@@ -19,13 +19,13 @@
    `debug_event`、`test` 和 `implementation_rule`。错误语义可能写在输入/输出或对应任务合同中，不能只看名称。
 3. 由本PM README的任务索引定位既有具体签名/冻结合同；无任务时，在派Worker前按PM路由模板落盘本次
    确定输入输出、provider/consumer、允许路径、错误/日志和最小证明。不得让Worker用旧source补造业务选择。
-4. 用call edges核对直接caller/callee及跨PM交接；按Function ID展开[当前完整合同](FUNCTION_CONTRACTS.md)与[API/命令](API_COMMANDS.md)，旧重复目录已删除。
+4. 用call edges核对直接caller/callee及跨PM交接；按Function ID取得[当前完整合同](FUNCTION_CONTRACTS.md)与[API/命令](API_COMMANDS.md)，CSV与MD的相同合同正文核同文后读一次；发现差异交文档owner原位修正，不猜选一份。
 
 ## 字段的权威与事实边界
 
 - `active_pm`、`active_pm_title`、`active_owned_paths`表达当前分工；CSV已移除旧legacy ownership列，不能从旧副本恢复过时分工。
 - `active_worker_task`、`worker_unit`、`worker_package`是任务映射/粒度说明，不是live Session或授权；
-  实际Function Issue、唯一PR、分支、worktree和Worker状态必须fresh查询。
+  实际任务Issue、唯一PR、分支、worktree和Worker状态必须fresh查询。旧粒度字段不能覆盖DELIVERY按可验收结果派工的规则。
 - `paths`或旧名称保留现存实现定位时，不表示旧业务仍有效。特别是 `Slot`、A/B和每节点独立Client额度的
   旧实现/历史字段，只能依PRODUCT当前单配置、Node A与全局Client B合同迁移，不能据名称恢复旧设计。
 - `calls`/edges记录函数关系，不证明真实production caller已接入。声明完成仍须PM现场核对调用链、数据流
@@ -37,7 +37,7 @@
 ## 变更闭环
 
 接口或产品裁决变更时，拥有该文档路径的集成者同步函数输入/输出、caller/callee双方与edge、PM分组/路径、
-对应PM README、相关API/IPC合同和Reference依据；调用边调整不自动改变Function数量或ownership。
+对应PM README、相关API/IPC合同和Reference依据；current字段保存当前语义，完成SHA/测试日志等历史证据只留精确入口，不逐轮追加；调用边调整不自动改变Function数量或ownership。
 
 普通PM/Worker无catalog修改权时，给owning Role列出精确Function/字段/边和影响，在自己的current记录交接状态；
 不得静默保留冲突，也不得借文档责任扩大权限。过时任务指令、错误合同和无独有价值的重复记录直接删除；

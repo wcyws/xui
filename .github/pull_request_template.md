@@ -7,6 +7,8 @@
 
 ## What changed and why
 
+State the delivered behavior and its real consumer; include necessary authorized contract/document updates in this PR.
+
 
 ## Completion evidence
 

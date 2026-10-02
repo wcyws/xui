@@ -7,5 +7,5 @@
 - 原会话通信、摘要等待与接手消息箱：[统一操作](../core/CODEX_ROLE_WORKFLOW.md)。
 - 最新裁决：[USER_REQUIREMENTS](USER_REQUIREMENTS.md)；本轮推进/交接限制只取上方 STATUS 当前协调，不从旧轮推导；指定保全资源：[STATUS协作与保全](../core/STATUS.md#协作与保全)。
 
-每次多轮Role通信后核职责和当前目标；发现上下文开始影响理解，按route冻结新增派遣、等已派PM自然返回再交接。
+按[决策边界](../core/DELIVERY.md#任务决策与完成边界)落实能力目标、优先理由、完成边界及必要纠偏；不要用生命周期复述代替判断。每次多轮Role通信后核职责和当前目标；发现上下文开始影响理解，按route冻结新增派遣、等已派PM自然返回再交接。
 不要在本页追加完成流水；需要证据时从当前Issue或archive索引定位。
