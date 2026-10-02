@@ -15,6 +15,7 @@
 
 import type { Result } from './errors';
 import type {
+  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -53,6 +54,11 @@ export interface ApiClient {
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;
   validateDraft(nodeId: string): Promise<Result<DraftValidation>>;
   compileDraft(nodeId: string): Promise<Result<DraftCompilation>>;
+
+  // --- Global identities and independent complete node bindings ---
+  createClient(input: CreateClientInput): Promise<Result<GlobalClient>>;
+  getClient(clientId: string): Promise<Result<GlobalClient>>;
+  assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>>;
 
   // --- Tasks ---
   /** Read-only nine-field records for the independent Tasks page. */

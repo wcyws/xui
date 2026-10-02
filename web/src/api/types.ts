@@ -573,3 +573,27 @@ export interface DraftCompilation {
   validation: DraftValidation;
   trace: Record<string, Record<string, string[]>>;
 }
+
+/** Explicit global identity input; display, credentials and statistics stay separate. */
+export interface CreateClientInput {
+  id: string;
+  name: string;
+  email: string;
+  vless_uuid: string;
+  hy2_auth: string;
+  xray_user_stat_identity: string;
+}
+export interface GlobalClient extends CreateClientInput {
+  created_at: string;
+  updated_at: string;
+}
+export interface AssignClientInput {
+  node_id: string;
+  inbound_ids: string[];
+  enabled: boolean;
+}
+export interface NodeClientBinding extends AssignClientInput {
+  client_id: string;
+  created_at: string;
+  updated_at: string;
+}

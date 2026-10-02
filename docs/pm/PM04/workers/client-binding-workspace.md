@@ -136,3 +136,7 @@ Worker实际读取上文固定Reference的ClientForm提交段、useClients创建
 首片commit `2a96a8e0`；后续公共集成测试只通过既有POST创建Client与新F30创建/替换Binding。Node与保存Draft准备输入：Node1为VLESS/RAW/None、decryption=none、inbound `draft-compile-inbound`；Node2为HY2/Hysteria v2/UDPIdleTimeout=77/TLS ServerName=binding.example.test、inbound `hy2-inbound`；二者显式Freedom/UseIPv4 outbound、Xray 26.7.28、API 127.0.0.1:19085及log warning raw patch。没有Profile或默认Core/API。
 
 `.local/pm04-1801/binding-compiler.log`证明：真实UUID/HY2 auth与独立stat identity进入各Node最终JSON及成员maps；单Node完整更新不改另一Node；false/[]及enabled空关联不投影；enabled未知入站返回原preview_invalid；CreatedAt保持/UpdatedAt为provider readback；HTTP缺Node/Client404、Create冲突409/Get404及宽unknown decoder保持；关闭DB后保存返回500无假成功，同DB重开身份/绑定/Draft保持。Draft Document/version/last_applied_revision/time、A/B policy/ledger、Task/revision无旁路写入。新HTTP公共测试另证三字段缺失/null/extra（含quota=null）拒绝、bad JSON/type、真实unavailable/cause/request_id与writer错误。
+
+### Worker REST consumer
+
+新增createClient/getClient/assignClient与六入八出身份、三入六出Binding DTO，Create显式发送六字段、GET exact encoded ID无body、assign显式只发送node_id/inbound_ids/enabled；false/[]与backend code/request_id/details原样消费。显式mock复用unavailable新方法，无持久成功fixture。`.local/pm04-1801/rest-red.log`记录原ApiClient无createClient，`.local/pm04-1801/rest-green.log`及`rest-typecheck.log`证明受影响REST公共wire检查与typecheck通过。网页继续实施。
