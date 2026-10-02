@@ -44,10 +44,14 @@ export interface ApiClient {
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
   getNode(id: string): Promise<Result<NodeDetail>>;
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
+  /** Push only the node's centrally saved configuration; acceptance is not application. */
+  pushNodeConfig(nodeId: string): Promise<Result<TaskRecord>>;
 
   // --- Tasks ---
   /** Read-only nine-field records for the independent Tasks page. */
   listTaskRecords(): Promise<Result<TaskRecord[]>>;
+  /** Read the exact accepted Task ID without converting to a rich Task. */
+  getTaskRecord(taskId: string): Promise<Result<TaskRecord>>;
   listTasks(): Promise<Result<Task[]>>;
   getTask(id: string): Promise<Result<Task>>;
   /** Subscribe to observable Task updates. Returns an unsubscribe function. */

@@ -200,6 +200,14 @@ class MockApiClient implements ApiClient {
     return ok([...this.tasks.values()].map(clone));
   }
 
+  async pushNodeConfig(_nodeId: string): Promise<Result<TaskRecord>> {
+    return err('network', 'unreachable', 'Saved configuration Push is unavailable from the explicit mock.');
+  }
+
+  async getTaskRecord(_taskId: string): Promise<Result<TaskRecord>> {
+    return err('network', 'unreachable', 'Task records are unavailable from the explicit rich-task mock.');
+  }
+
   async getTask(id: string): Promise<Result<Task>> {
     await delay(READ_LATENCY_MS);
     const task = this.tasks.get(id);

@@ -49,4 +49,12 @@ PM：固定候选 head 独立读 diff/真实生产 consumer，运行 ordinary ty
 
 ## 当前任务状态
 
-v1 已冻结，唯一 Worker 尚待创建；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)。当前无产品或路径阻塞。此结果是主线直接消费，不另拆 Zcode 旁路。
+v1 已冻结，唯一 Worker `WORKER-PM16-1793` 已在 assigned detached 工作树实现；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)。当前无产品或路径阻塞。
+
+## Worker 实现与最小证据
+
+- 首核：root 自有 `/root`、`/root/.codex` 与 config/auth 文件；原 thread `01a0fe1c-5deb-7321-8638-6db93939701c` live 为 `gpt-6.1-sol/high`，assigned cwd 干净 detached `c238444107efa64d0b15138191149329e47a5d40`。全局配置的 Astra/medium 未覆盖本 turn 的显式 Sol/high；首核已向 PM status。
+- Reference 实读：`MHSanaei/3x-ui` 实际 HEAD `2730e4d071ae7d05225d44930463fccfa89b630e`，`frontend/src/pages/index/IndexPage.tsx` 的 `stopXray/restartXray` 显式 POST→refresh 调用。采用显式操作与真实状态读取分开；XUI 只手动 Refresh，不采用其自动读取、重启、endpoint/envelope，未复制参考代码。
+- PM catalog `5f699950` 已 fetch、完整读四个对应 CSV/MD 合同及三条边并精确 cherry-pick 为 `eedf28fd5cf1594e7634e7fe2ad4888893c83423`，已回执 `pm16-1793-catalog-v1`。PM 集成时仅选 Worker 后续实现/证据提交，不重复此 catalog 提交。
+- HTTP adapter：新 Push 仅 POST JSON `{}`，只接受 202 完整 queued Task；新精确 GET 无 body/query，拒绝返回另一 ID，复用原 parser/Result/ApiError。mock/unavailable 新方法明确不可用，旧行为保留。`npm run typecheck`、`node tests/restApiClient.contract.test.mjs` 已通过；覆盖原九字段、编码 ID、opaque/null payload、真实错误诊断与运输结果未知，每次调用一次请求。
+- 环境：在 assigned `web/` 执行 `npm ci` 安装锁定依赖，仅生成 ignored node_modules；未修改 package/lock。

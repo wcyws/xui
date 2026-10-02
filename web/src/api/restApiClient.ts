@@ -1,10 +1,8 @@
 /**
  * Production same-origin REST client.
  *
- * Dashboard summary and persisted node list are the REST routes covered by
- * the current frozen contracts. The kernel-list route is also a read-only REST
- * contract; other methods retain the existing honest unavailable behavior until
- * their routes exist.
+ * Covers summary, persisted nodes, kernels, ordinary Task records and explicit
+ * saved-configuration Push. Other methods retain honest unavailable behavior.
  */
 
 import type { ApiClient, TaskObserver } from './ApiClient';
@@ -360,6 +358,60 @@ class RestApiClient implements ApiClient {
     if (response.status !== 200) return taskListInvalidResponse();
     const tasks = parseTaskList(body);
     return tasks ? ok(tasks) : taskListInvalidResponse();
+  }
+
+  async pushNodeConfig(nodeId: string): Promise<Result<TaskRecord>> {
+    let response: Response;
+    try {
+      response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/push`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+    } catch {
+      return err('network', 'unreachable', 'Push response is unreachable; application result is unknown');
+    }
+
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      return err('fetch', 'invalid_response', 'Push response is invalid; application result is unknown');
+    }
+
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+
+    const task = response.status === 202 && isObject(body) && body.ok === true &&
+      isNonEmptyString(body.request_id) ? parseTaskRecord(body.data) : null;
+    return task && task.status === 'queued'
+      ? ok(task)
+      : err('fetch', 'invalid_response', 'Push response is invalid; application result is unknown');
+  }
+
+  async getTaskRecord(taskId: string): Promise<Result<TaskRecord>> {
+    let response: Response;
+    try {
+      response = await fetch(`/api/v1/tasks/${encodeURIComponent(taskId)}`, { method: 'GET' });
+    } catch {
+      return err('network', 'unreachable', 'Task request is unreachable');
+    }
+
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      return err('fetch', 'invalid_response', 'Task response is invalid');
+    }
+
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+
+    const task = response.status === 200 && isObject(body) && body.ok === true &&
+      isNonEmptyString(body.request_id) ? parseTaskRecord(body.data) : null;
+    return task && task.id === taskId
+      ? ok(task)
+      : err('fetch', 'invalid_response', 'Task response is invalid');
   }
 
   getNode(id: string): Promise<Result<NodeDetail>> {

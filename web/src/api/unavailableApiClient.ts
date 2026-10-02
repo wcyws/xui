@@ -50,6 +50,14 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  pushNodeConfig(_nodeId: string): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  getTaskRecord(_taskId: string): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
   listTasks(): Promise<Result<Task[]>> {
     return unavailable();
   }
