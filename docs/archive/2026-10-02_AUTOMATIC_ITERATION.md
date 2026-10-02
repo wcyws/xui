@@ -1,6 +1,6 @@
 # 输入拒绝交付后的自动产品接续
 
-本轮全局归 [#1769](https://github.com/wcyws/xui/issues/1769)，主线 #1403；[用户原文](2026-10-02_USER_AUTOMATIC_ITERATION.md)完整保全。执行规则只认 current，用户要求持续迭代直到文档停止条件，前任手动交接停派不延伸本轮。
+本轮全局归 [#1769](https://github.com/wcyws/xui/issues/1769)，主线 #1403；[用户原文](2026-10-02_USER_AUTOMATIC_ITERATION.md)完整保全。执行规则只认 current。用户先要求自动迭代，后明确“本次任务完成先暂停一下, 我们把role框架重新整理一次”：完成#1770与本轮全局文档、生命周期后暂停，不派下一项、不创建继任；保留当前Supervisor供框架讨论。前任手动交接停派不延伸本轮，本次停止依据是用户最新指令。
 
 ## 接管事实
 
@@ -14,7 +14,7 @@
 
 新 [PM08 #1770](https://github.com/wcyws/xui/issues/1770) 沿真实direct consumer、剩余必要阶段或失败链自主冻结下一最薄片。允许deploy薄服务/直接必要验证、PM08 README与唯一任务；其他provider/shared/API/AgentIPC/quota/state/migration/global/catalog默认只读。Supervisor不替owner冻结实现、终验、返修或合并产品，不管理Worker。
 
-实际公共ApplyMatchedBundle caller仍仅测试；原一次执行/必要恢复、完整策略/计数/raw/F05、confirmed恢复源及Previous连续独占无mutation同库同boot合同保持。无新删除或债，不重复#1595–#1768、不合包全部Apply/失败/AgentIPC/周期，不重派#1604同题Reviewer。PM完整交付一片后返回，Supervisor再按fresh事实继续调度。
+实际公共ApplyMatchedBundle caller仍仅测试；原一次执行/必要恢复、完整策略/计数/raw/F05、confirmed恢复源及Previous连续独占无mutation同库同boot合同保持。无新删除或债，不重复#1595–#1768、不合包全部Apply/失败/AgentIPC/周期，不重派#1604同题Reviewer。PM完整交付本片后返回，Supervisor收完本轮后按用户最新指令暂停。
 
 Reference实际读固定Xray-core `5ca6f4b7` main/run.go73–108、1Panel `e7ef3574` nginx.go132–170及nginx_utils.go241–260；采用检查/运行/保存/恢复分段事实，不采用吞恢复写错或无确认旧进程、额外restart fallback。具体片由PM继续定向精读。
 
@@ -35,3 +35,11 @@ PM已完整读取初始四global与 `d7ef7718b793efc958b9302ab0af75b6106fbbad` �
 PM自主选择：只补实际候选checker未能启动（Check.RevisionID非空且Started=false）后的原unchanged准入，正在冻结#1770。CheckCandidateConfig在调用TestConfig后保留revision与原typed error，Install在此错后尚无Stop/rename/Start；原FailureOutcome此前直接unknown。只拟增加原准入一个OR分支，所有成功Previous/连续同一独占无Core/config mutation/同库confirmed/Core/API/同boot gate及五类零manifest例外保持，仍一次原观察和失败Upsert。公共validate/check/record直接消费原结果，不新增阶段/provider/caller。
 
 Supervisor已实读实际Apply/FailureOutcome/MatchedInstall/Install、RunningRecord/SourceRetention/PolicyCommit/Enforcement、CheckCandidateConfig/TestConfig、Running.Get/Upsert与GetXrayBootID及完整#1701/#1736合同；高层判定符合PRODUCT检查失败继续当前配置，不代PM产品验收。计划最小证据使用测试私有官方Core副本仅去exec权限制造真实检查器启动拒绝，保持binary内容/绑定/运行Core/配置/boot；缺Previous仍unknown零写。实际冻结、Worker启动和验收以之后返回为准，当前不记完成。
+
+## 同轮监督纠偏与执行进展
+
+用户质疑Supervisor只复述PM、缺少全局监督，并询问模型/角色分配，原文已保全。本任承认此前偏重流程核对，未充分说明连续细分失败条件对真实可用主链的价值。现行DELIVERY本已要求方向/依赖判断，不需要新增审批层才能履责；模型及正式Role规则的调整仅为建议，尚未授权或修改。#1770保持原冻结和在途成果，未来恢复调度前须先核有限直接依赖与必要阻塞，不能默认继续“下一错误”；当前不再派下一项。不以该纠偏扩大当前Worker或测试范围。
+
+Supervisor现场核当前 `internal/node/agent/run.go` 只注册snapshot；生产Go调用搜索未见ApplyMatchedBundle consumer，也无HandleDeployApply实现。Agent配置现有Core type/APIAddress，而Apply依赖实际binary/config、同库repos/runtime与caller独占窗口；这些接入合同/组装owner需按现有领域边界核明。Previous仅同一连续独占窗口中的原成功收据，不能为接入方便改作跨调用cache。已请原PM在自然短包补有限依赖/owner/路径和哪些失败并非接入前必要，Supervisor结合源码自行决定下一范围；未新建专项或Review会话。
+
+PM原首turn因serverOverloaded/capacity失败，沿同thread续 `01a0fbe8-b67a-7ff3-9824-6527908ef93d`，actual Sol/max/never/full原cwd再次核实，保留原成果。现有完整冻结任务发布 `8a8a7e1d`，唯一产品[PR #1772](https://github.com/wcyws/xui/pull/1772)；PM报告唯一Worker启动及实际取版已核，Supervisor实读公开 `1773baec` 完整冻结任务/README增量。Worker后已向PM交付，PM独占固定验收；目前不记PASS或产品合并。global `a04e4947` 四文件source/PM HEAD/work同blob另已现场核实。
