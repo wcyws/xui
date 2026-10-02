@@ -121,8 +121,11 @@ func TestClientBindingWorkspacePersistsThroughProductionRouter(t *testing.T) {
 	disabled := assign(node.ID, `[]`, false)
 	assertBinding(node.ID, disabled)
 	assertBinding(node2.ID, second)
-	for _, enabled := range []bool{false, true} {
-		empty := assign(node.ID, `[]`, enabled)
+	for _, input := range []struct {
+		ids     string
+		enabled bool
+	}{{`["draft-compile-inbound"]`, false}, {`[]`, true}} {
+		empty := assign(node.ID, input.ids, input.enabled)
 		status, compiled, apiErr := postDraftCompileThroughRouter(t, router, node.ID)
 		if status != 200 || apiErr != nil || len(compiled.ClientIdentities) != 0 || len(compiled.InboundBindings[0].ClientIDs) != 0 {
 			t.Fatalf("empty/disabled compile: %d/%#v/%#v", status, apiErr, compiled.ClientIdentities)
@@ -134,6 +137,10 @@ func TestClientBindingWorkspacePersistsThroughProductionRouter(t *testing.T) {
 		t.Fatal("enabled unknown inbound compiled")
 	} else if code, _ := derrors.CodeOf(err); code != domaindrafts.CodePreviewInvalid {
 		t.Fatalf("unknown inbound code=%s error=%v", code, err)
+	}
+
+	if status, _, apiErr := postDraftCompileThroughRouter(t, router, node.ID); status != 500 || apiErr == nil || apiErr.Code != common.APIInternalError {
+		t.Fatalf("unknown inbound HTTP result=%d/%#v", status, apiErr)
 	}
 	final := assign(node.ID, `["draft-compile-inbound"]`, false)
 	for _, failure := range []struct{ path, body string }{
@@ -212,6 +219,22 @@ func bindingRequest[T any](t *testing.T, router http.Handler, method, path, body
 	router.ServeHTTP(r, httptest.NewRequest(method, path, strings.NewReader(body)))
 	if r.Code != http.StatusOK {
 		t.Fatalf("%s %s: status=%d body=%s", method, path, r.Code, r.Body.String())
+	}
+	if method == http.MethodPost && strings.HasSuffix(path, "/assign") {
+		var wire struct {
+			Data map[string]json.RawMessage `json:"data"`
+		}
+		if err := json.Unmarshal(r.Body.Bytes(), &wire); err != nil {
+			t.Fatal(err)
+		}
+		if len(wire.Data) != 6 {
+			t.Fatalf("Binding response fields=%v", wire.Data)
+		}
+		for _, key := range []string{"node_id", "client_id", "inbound_ids", "enabled", "created_at", "updated_at"} {
+			if _, ok := wire.Data[key]; !ok {
+				t.Fatalf("missing response field %s", key)
+			}
+		}
 	}
 	var envelope struct {
 		OK   bool `json:"ok"`

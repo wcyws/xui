@@ -24,7 +24,7 @@ const (
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
-// the existing client create/read, Draft get/patch/validate/compile, credential, Node
+// the existing client create/read/assign, Draft get/patch/validate/compile, credential, Node
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {

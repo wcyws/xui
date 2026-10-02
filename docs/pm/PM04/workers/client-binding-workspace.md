@@ -127,7 +127,7 @@ PM规划fresh Zcode四label的Open Issue/PR共八队列为空；本包shared con
 
 WORKER-PM04-1801真实thread `01a0fed7-5873-7543-87ad-4e67f9cb8ee4`、turn `01a0fed7-596a-7433-9df3-2bf14213a53c`；自有root HOME/CODEX_HOME及认证，实际gpt-6.1-sol/xhigh、never/full、assigned detached启动HEAD `75078c18f0ec94f5c0e2a654dfa6ef4481eb24f7`。本人消息箱已回执取得v1合同/catalog/API；精确环境证据在本树`.local/pm04-1801/startup.json`。
 
-首次production router RED：同库migrations→真实HTTP创建Client后，POST assign返回404；`.local/pm04-1801/router-red.log`。新增窄ClientAssigner、独立strict F30和同库装配后，真实false/[]保存与Draft GET完整Binding重读GREEN；`.local/pm04-1801/router-green.log`，受影响app/router/HTTP clients/domain clients包通过。时间直接来自F16 time.Now写入后readback，不称SQL时钟。首片仅入口证明，双Node/Compiler与完整网页继续实施。
+首次production router RED：同库migrations→真实HTTP创建Client后，POST assign返回404；`.local/pm04-1801/router-red.log`。新增窄ClientAssigner、独立strict F30和同库装配后，真实false/[]保存与Draft GET完整Binding重读GREEN；`.local/pm04-1801/router-green.log`，受影响app/router/HTTP clients/domain clients包通过。时间直接来自F16 time.Now写入后readback，不称SQL时钟。该提交只证明入口；双Node/Compiler与完整网页结果见下节。
 
 Worker实际读取上文固定Reference的ClientForm提交段、useClients创建/读取/attach段、完整AttachExistingClientsModal、model identity/relation与inbound实际成员投影段；完整Remnawave create modal、backend创建段与Users/Traffic/squad relation schema。采用身份/关系独立、明确提交、失败保输入、成功真实readback及目标切换取消迟到响应；不采用Email作为ID/统计key、自动凭据/默认启用/创建即应用/流量资格副作用。固定源路径与sha256记录在本树`.local/pm04-1801/reference-read.json`。
 
@@ -139,4 +139,15 @@ Worker实际读取上文固定Reference的ClientForm提交段、useClients创建
 
 ### Worker REST consumer
 
-新增createClient/getClient/assignClient与六入八出身份、三入六出Binding DTO，Create显式发送六字段、GET exact encoded ID无body、assign显式只发送node_id/inbound_ids/enabled；false/[]与backend code/request_id/details原样消费。显式mock复用unavailable新方法，无持久成功fixture。`.local/pm04-1801/rest-red.log`记录原ApiClient无createClient，`.local/pm04-1801/rest-green.log`及`rest-typecheck.log`证明受影响REST公共wire检查与typecheck通过。网页继续实施。
+新增createClient/getClient/assignClient与六入八出身份、三入六出Binding DTO，Create显式发送六字段、GET exact encoded ID无body、assign显式只发送node_id/inbound_ids/enabled；false/[]与backend code/request_id/details原样消费。显式mock复用unavailable新方法，无持久成功fixture。`.local/pm04-1801/rest-red.log`记录原ApiClient无createClient，`.local/pm04-1801/rest-green.log`及`rest-typecheck.log`证明受影响REST公共wire检查与typecheck通过。完整网页结果见下节。
+
+
+### Worker 网页实现与最小验证
+
+`/clients`现在使用真实ClientsPage。六字段创建全部显式输入且原值保留；成功显示八字段持久身份。精确ID可手动读取/重开，Node选择只用真实列表，入站选择只用该Node已保存Draft，既有Binding从readback载入Enabled，新Binding必须明确选Enabled/Disabled。完整保存/手动重读展示F16六字段持久结果；失败保编辑并显示backend code/request_id/details，不出现假保存成功。切换Node/Client清旧结果/选择；读取、创建及保存用目标请求序号隔离迟到回包。既有旧引用保持可见，用户须明确取消不可选引用后才能提交正常已保存入站，不静默移除；可直接去Xray观察既有compiler错误。
+
+本次保存仅显示中心保存/尚未Push；重开或手动重读只报告中心状态和运行应用未核对，不用last_applied_revision或持久cache/pending推断生效。通过导航进入原Xray页后由用户显式重新compile，无自动Push/轮询/重试。未选择Enabled的提交函数也明确不保存，`.local/pm04-1801/enabled-red.log`与page-green证明。
+
+受影响REST公共检查、ClientsPage公共创建/精确ID读取/双Node保存false与[]/失败保输入/切换后的迟到保存与读取隔离/重挂载重读通过。前端检查在fetch HTTP边界使用API fixtures，Client/Binding只由测试内新页面创建/保存入口形成；这不是SQLite或生产浏览器证明，持久化/Compiler由真实Go app/router集成独立证明。证据：本树`.local/pm04-1801/rest-green.log`、`page-green.log`、`web-typecheck.log`、`go-final.log`、`production-build.log`。生产嵌入SPA已按现有`web/build-production.sh`构建；最终binary保留本树`.local/pm04-1801/xpanel-controller`，无生成产物提交。
+
+Worker的实现结果到此只负责中心身份/完整Binding网页及既有Compiler消费。PM04仍需独立fixed-head真实diff/嵌入SPA浏览器验收、四catalog/API与四领域current单写同步、唯一产品PR集成/merge及Worker accept/archive/资源收口。Worker不执行这些验收或产品merge。全局列表/身份更新删除/Binding partial删除、B/A policy/reset/资格同步、Bootstrap与运行应用确认仍按v1明确排除，未计整个C29-F08完成。
