@@ -43,6 +43,16 @@ func TestApplyMatchedBundleProductionSummary(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	root := t.TempDir()
+	// Keep the official bytes in a private executable used by the whole chain.
+	// Only its execution permission will change while the old Core stays alive.
+	officialBinary, err := os.ReadFile(binary)
+	if err != nil {
+		t.Fatal(err)
+	}
+	binary = filepath.Join(root, "xray")
+	if err := os.WriteFile(binary, officialBinary, 0o700); err != nil {
+		t.Fatal(err)
+	}
 	const nodeID, oldID, rejectedID, nextID = "apply-result-node", "old-revision", "rejected-revision", "next-revision"
 	now := time.Date(2026, 9, 30, 8, 0, 0, 0, time.UTC)
 	apiPort, vlessPort, hysteriaPort := effectiveTestPort(t), effectiveTestPort(t), effectiveTestPort(t)
@@ -756,6 +766,109 @@ BEGIN UPDATE apply_result_writes SET count = count + 1; END`); err != nil {
 		t.Fatal("input unchanged must write only the running row and its counting trigger")
 	}
 	t.Logf("input same receipt/boot: unchanged, one show, empty request, one running UPDATE; cause=%v", inputUnchangedErr)
+	// A legal candidate invokes the real checker on the same Core binding.
+	// Removing exec permission leaves the running process and active file alone.
+	if boot, err := xray.NewRuntimeStatusProvider().GetXrayBootID(ctx); err != nil || boot != old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.CoreBootID {
+		t.Fatal("original successful Core boot unavailable before checker start failure")
+	}
+	if err := os.Chmod(binary, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	checkerInput := input
+	checkerInput.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
+	for _, proof := range []struct {
+		previous *MatchedBundleRunningRecordResult
+		state    bundle.RuntimeState
+	}{
+		{nil, bundle.RuntimeStateUnknown},
+		{&old.Outcome.RunningRecord, bundle.RuntimeStateUnchanged},
+	} {
+		checkerInput.Previous = proof.previous
+		if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesBefore); err != nil {
+			t.Fatal(err)
+		}
+		clearCommands()
+		checkerFailed, checkerErr := ApplyMatchedBundle(ctx, checkerInput)
+		policyCommit := checkerFailed.Outcome.RunningRecord.SourceRetention.PolicyCommit
+		matched := policyCommit.Matched
+		install := matched.Install
+		var checkCause *xray.TestConfigError
+		var execCause *os.PathError
+		if !errors.As(checkerErr, &checkCause) || !errors.As(checkerErr, &execCause) ||
+			!errors.Is(checkerErr, os.ErrPermission) || execCause.Op != "fork/exec" || execCause.Path != binary ||
+			checkCause.Binary != binary || checkCause.Result != install.Check.TestResult ||
+			install.Check.RevisionID != nextID || install.Check.TestResult != (xray.TestResult{}) ||
+			checkerFailed.Outcome.RunningRecord.FailurePhase != "install" || matched.FailurePhase != "install" ||
+			!strings.Contains(checkerErr.Error(), "deploy.InstallMatchedBundleConfig phase=install: node deploy: InstallEffectiveConfig phase=check: "+checkCause.Error()) ||
+			!reflect.DeepEqual(matched.Manifest, nextBundle.Manifest()) ||
+			!bytes.Equal(matched.CompleteConfig, newConfig) || !bytes.Equal(matched.TrafficPolicyJSON, nextBundle.TrafficPolicy()) ||
+			!reflect.DeepEqual(matched.TrafficPolicy, currentPolicy) ||
+			!reflect.DeepEqual(matched.Plan, old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Plan) ||
+			install.Core != configured || install.ConfigReplaced || install.RebuiltStatus.PID != 0 ||
+			checkerFailed.Outcome.Recovery != nil || checkerFailed.Outcome.RunningRecord.Recorded != nil ||
+			checkerFailed.Outcome.RunningRecord.SourceRetention.SourceRetained || policyCommit.Policy.Applied ||
+			policyCommit.Enforcement.RevisionID != "" || runtime.stops != 1 || runtime.starts != 1 {
+			t.Fatalf("checker start failure lost original cause or same-call facts: %v", checkerErr)
+		}
+		var delta int
+		if proof.previous == nil {
+			assertSummary(checkerFailed, checkerErr, nextID, "", bundle.RuntimeStateUnknown)
+			assertCommands("")
+			if checkerFailed.Outcome.FailureRecorded != nil || len(checkerFailed.Apply.Stages) != 2 {
+				t.Fatal("checker start failure without receipt borrowed identity or wrote failure")
+			}
+		} else {
+			assertSummary(checkerFailed, checkerErr, nextID, oldID, bundle.RuntimeStateUnchanged)
+			wantFailure.RequestedRevisionID = nextID
+			if !reflect.DeepEqual(checkerFailed.Outcome.FailureRecorded, &wantFailure) || len(checkerFailed.Apply.Stages) != 3 {
+				t.Fatal("same receipt/boot checker start failure lost its real unchanged record")
+			}
+			assertRecordStage(checkerFailed, 2, 1, nextID, oldID, bundle.RuntimeStateUnchanged, true, "")
+			assertCommands("show\n")
+			delta = 2 // One original running UPDATE plus its counting trigger.
+		}
+		assertCheckStage(checkerFailed, nextID, bundle.StatusFailed, false, 0, checkCause.Error())
+		if err := db.QueryRow("SELECT total_changes()").Scan(&readChangesAfter); err != nil || readChangesAfter-readChangesBefore != delta {
+			t.Fatal("checker start failure wrote beyond its one proven running result")
+		}
+		if row, err := running.Get(); err != nil || !reflect.DeepEqual(row, &wantFailure) {
+			t.Fatal("checker start failure changed confirmed identity or current request")
+		}
+		if row, err := policy.CurrentTrafficPolicy(ctx); err != nil || !reflect.DeepEqual(row, currentPolicy) {
+			t.Fatal("checker start failure changed seven-field policy")
+		}
+		if row, err := counter.Get(scope); err != nil || !reflect.DeepEqual(row, beforeCounter) {
+			t.Fatal("checker start failure changed cycle/lifetime/raw counter")
+		}
+		if rows, err := reports.List(); err != nil || !reflect.DeepEqual(rows, beforeReports) {
+			t.Fatal("checker start failure changed existing F05 reports")
+		}
+		if config, err := os.ReadFile(active); err != nil || !bytes.Equal(config, beforeActive) {
+			t.Fatal("checker start failure changed effective config")
+		}
+		if wire, err := os.ReadFile(currentBundlePath(dbPath, oldID)); err != nil || !bytes.Equal(wire, oldWire) {
+			t.Fatal("checker start failure changed confirmed original wire")
+		}
+		if source, err := ReadCurrentBundle(dbPath, running, configured); err != nil || source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
+			t.Fatal("checker start failure changed confirmed recovery selection")
+		}
+		if _, err := os.Stat(currentBundlePath(dbPath, nextID)); !errors.Is(err, os.ErrNotExist) {
+			t.Fatal("checker start failure retained a new source")
+		}
+		t.Logf("checker not started: %s, total_changes delta=%d, original typed cause=%v, exec cause=%v", proof.state, delta, checkerErr, execCause)
+	}
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 7 {
+		t.Fatalf("checker start failure running writes=%d err=%v", writes, err)
+	}
+	if boot, err := xray.NewRuntimeStatusProvider().GetXrayBootID(ctx); err != nil || boot != old.Outcome.RunningRecord.SourceRetention.PolicyCommit.Enforcement.CoreBootID {
+		t.Fatal("checker start failure changed original successful Core boot")
+	}
+	if copied, err := os.ReadFile(binary); err != nil || !bytes.Equal(copied, officialBinary) {
+		t.Fatal("checker start failure changed official binary bytes")
+	}
+	if err := os.Chmod(binary, 0o700); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := db.Exec(`CREATE TRIGGER reject_apply_result_write BEFORE UPDATE ON running_config
 WHEN NEW.runtime_state = 'unchanged'
 BEGIN SELECT RAISE(ABORT, 'apply result writer failure'); END`); err != nil {
@@ -1005,7 +1118,7 @@ BEGIN SELECT RAISE(ABORT, 'reconcile inbound writer failure'); END`); err != nil
 	if got, err := running.Get(); err != nil || !reflect.DeepEqual(got, &wantFailure) {
 		t.Fatal("partial F05 failure overwrote confirmed recovery source")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 6 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 7 {
 		t.Fatalf("partial F05 wrote a running record: writes=%d err=%v", writes, err)
 	}
 	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, beforeActive) {
@@ -1091,7 +1204,7 @@ BEGIN SELECT RAISE(ABORT, 'apply policy writer failure'); END`); err != nil {
 	if err := policyReopened.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 7 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 8 {
 		t.Fatalf("policy failure running writes=%d err=%v", writes, err)
 	}
 	if _, err := db.Exec("DROP TRIGGER reject_apply_policy"); err != nil {
@@ -1139,7 +1252,7 @@ BEGIN SELECT RAISE(ABORT, 'apply config later writer failure'); END`); err != ni
 	} else if wire, err := os.ReadFile(nextReceived); err != nil || !bytes.Equal(got, wire) {
 		t.Fatal("successful source stage lost complete candidate wire")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 8 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 9 {
 		t.Fatalf("later failure writes=%d err=%v", writes, err)
 	}
 	// Reject the subsequent restored/failed writer too. The same real recovery
@@ -1198,7 +1311,7 @@ BEGIN SELECT RAISE(ABORT, 'restored result writer failure'); END`); err != nil {
 	if source, err := ReadCurrentBundle(dbPath, running, configured); err != nil || source.RevisionID != oldID || !bytes.Equal(source.CompleteConfig, oldConfig) {
 		t.Fatal("restored writer failure changed complete original recovery source")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 8 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 9 {
 		t.Fatalf("restored writer failure changed running writes=%d err=%v", writes, err)
 	}
 	// Valid tests followed by two real Start failures give unavailable, while
@@ -1243,7 +1356,7 @@ BEGIN SELECT RAISE(ABORT, 'restored result writer failure'); END`); err != nil {
 	if got, err := os.ReadFile(active); err != nil || !bytes.Equal(got, recovery.Install.EffectiveConfig) || !bytes.Equal(got, beforeActive) {
 		t.Fatal("recovery partial effective-file fact lost")
 	}
-	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 8 {
+	if err := db.QueryRow("SELECT count FROM apply_result_writes").Scan(&writes); err != nil || writes != 9 {
 		t.Fatalf("extra durable writes=%d err=%v", writes, err)
 	}
 	if _, err := os.Stat(currentBundlePath(dbPath, rejectedID)); !errors.Is(err, os.ErrNotExist) {
