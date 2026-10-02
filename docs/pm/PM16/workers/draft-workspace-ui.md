@@ -2,7 +2,7 @@
 
 ## 目标、职责与派遣
 
-合同 v1，产品源基线 `2136b36affa77440b5062458667b80062a400963`；唯一实现 branch `codex/pm16-draft-workspace-1797`，唯一产品 PR由 PM 创建并在 #1797/#5 登记。
+合同 v1，产品源基线 `2136b36affa77440b5062458667b80062a400963`；唯一实现 branch `codex/pm16-draft-workspace-1797`，唯一产品 [PR #1798](https://github.com/wcyws/xui/pull/1798)，由 PM 在 #1797/#5 登记。
 Owner/integrating PM `PM16-1797`，直接上级 `SUPERVISOR`；唯一 Worker `WORKER-PM16-1797`，直接上级 `PM16-1797`。目标 [#1797](https://github.com/wcyws/xui/issues/1797)，领域 tracking [#5](https://github.com/wcyws/xui/issues/5)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。
 
 可验收结果：现有 `/xray` 与 `/nodes/:nodeId/xray` 上选择持久 Node，编辑四组 typed Draft，显式保存并重读，刷新/DB重开保持编辑，显式校验并查看真实 Compiler 最终 JSON。之后可另行进入 `/deployments` 显式 Push。本次是 C29-F04 的生产消费子集，直接消费 C02-F08/F17/F18/F19/F20；完整协议分栏、Client/Binding管理、Diff/Revision/Rollback仍未完成。
@@ -76,9 +76,15 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 - 页面在现有 `/xray`、`/nodes/:nodeId/xray` 内新增独立 Workspace：真实持久 Node 选择→完整四组 typed 文本编辑→显式 Save→显式 Reload→保存内容的 validate/compile。原 snapshot/live-task function/JSX/hooks 与授权起点逐字比较保持，仅插入工作区调用，旧 unavailable 不遮挡新区域。
 - 清楚显示本地未保存、中心保存、只读 version/time/applied 标识、模型校验结果及本次后端读取预览；不会给 compile 编造 source version。编辑/保存/读取及新操作立即清除旧校验/预览；语法错误不发送 Save，失败保留用户文本，valid:false 为失败。完整 final JSON/maps/warnings/validation/trace 与 node_clients 原顺序只读可见。无默认填充/自动保存/重试/Push/身份或策略写入。
-- 最终 ordinary 检查：`cd web && npm run typecheck && npm run build`、`node web/tests/restApiClient.contract.test.mjs`、`node web/tests/XrayPage.component.test.mjs`、`git diff --check` 全 PASS；新增组件公共 seam 实际通过 restApiClient，但 HTTP transport 为模拟，未冒称生产 Compiler/SQLite 验收。PM 仍须亲验约定的 production 嵌入 SPA→SQLite/PM04/IR/Compiler 及进程重开。
-- 本地证据 `/work/xui/.worktrees/worker-pm16-draft-workspace-1797/.local/pm16-1797/verification.md`；原 Reference五文件 hash 核验与采用/拒绝见上。提交顺序、exact final committed head 由提交后生成的同目录 `final-delivery.json` 和 role-mailbox delivered 唯一记录，无分支/PR/合并操作。
+- 最终 ordinary 检查：`cd web && npm run typecheck && npm run build`、`node web/tests/restApiClient.contract.test.mjs`、`node web/tests/XrayPage.component.test.mjs`、`git diff --check` 全 PASS；新增组件公共 seam 实际通过 restApiClient，但 HTTP transport 为模拟，未冒称生产 Compiler/SQLite 验收。PM 的独立 production 验收见下一节。
+- Worker原证据完整保全在 PM assigned `.local/pm16-1797/worker-evidence/{verification.md,final-delivery.json}`；原 Reference五文件 hash 核验与采用/拒绝见上。提交顺序、exact final committed head 见该包和 role-mailbox delivered 唯一记录，无分支/PR/合并操作。原 thread 自然 completed、已写 final，PM持有 `worker-natural-final.json`。
 
 ## PM独立验收与交付
 
-由 PM 在实际 fixed head 验收后填写本任务证据；精确merge/Worker终态与资源回执在 #1797/#5最终包，自有`.local/pm16-1797/`最后完整保全或交Supervisor迁移入口。
+- PM独立验收代码为 `5dc32dc998b6b28c648d7c25a9e6256ca3b963d7`，Web tree `eefa2c25d5ae5bb83742159ed7ce94f6c222bcee`，与 Worker final 的 Web tree相同。`web/build-production.sh`（含Web build与Go嵌入）、typecheck、REST contract、页面公共seam行为和diff检查均 PASS；之后仅同步本领域文档，最终产品 head 的 Web tree另在PR验收回执精确核对，不重复已验产品测试。
+- production executable 在没有外置 `web/dist` 时服务嵌入 SPA，真实Controller运行生产migrations和隔离SQLite；PM亲验网页从真实持久Node选择进入四组编辑。准备两个Node及合法Draft/PM04 Client/Binding，来源在 `fixture-origin.md`/`seed.go` 明确；这些准备不证明网页新增Node、Bootstrap或实际运行Core。
+- 浏览器将Inbound端口 `17971→17972`，显式 Save仅提交 `inbounds/raw_patch`，重读得到真实 version3/time；POST `{}` 的validate通过，compile返回完整十二字段，最终JSON包含修改端口和大整数 `900719925474099312345`。从保存、手动重读、网页刷新到Controller正常退出并重开同库，最终 version8/document/time/applied均保持，重开后再次真实编译成功。共25个浏览器API请求，无Push/Task/revision/身份/策略写请求，无HTTP拦截或mock。
+- 必要反证来自网页保存真实缺失Profile引用：200 `ok:true,valid:false`、finding `xray.ir.validation_ref_missing` 指向 `inbounds[0].profile_refs[0].profile_id`；compile真实500 `INTERNAL_ERROR`，UI保失败且无假产物。显式修正并保存后validate与compile恢复；本地编辑立即使旧预览失效。
+- raw 的外组省略保持原值、`true:null`、`false:null`、`true:value` 均经真实网页序列化→PATCH→SQLite→GET读回；大数、false/0/null保持。空Node GET初始化version1、空列表/Core三空字段/raw false:null，网页显示未配置，不填默认。Task/revision、节点、PM04 Client/Binding、额度策略、usage/watermarks等表与基线逐项相同，applied未变。
+- 审核全部修改均在精确allowlist，无业务代码删除；catalog只改获准字段及五条唯一真实边，CSV/MD镜像、caller/callee和永久ownership已核。丰富协议/Client表单、Diff/Revision/Rollback、Profile provider、Bootstrap/Agent/持续限制/资格同步及unknown现场确认仍由现有owner完成。
+- 持久入口为 PM assigned `.local/pm16-1797/{acceptance.md,production-proof.json,actual-http-records.json,candidate-checks.json,catalog-scope.json}`，浏览器截图/trace、DB重开对照、Controller日志与原Worker证据一并保全；测试Controller与浏览器均已正常关闭。精确merge/Worker accept/archive读回、干净资源回收及迁移入口只登记 [#1797](https://github.com/wcyws/xui/issues/1797)/[#5](https://github.com/wcyws/xui/issues/5) 最终包。
