@@ -117,7 +117,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-当前目标 [#1797](https://github.com/wcyws/xui/issues/1797)，integrating `PM16-1797`、tracking [#5](https://github.com/wcyws/xui/issues/5)：在现有 Xray 路由交付真实持久 Node 选择、typed Draft 四组编辑、显式保存/重读、真实校验和最终 JSON 编译预览；保存不 Push。完整消费合同、精确允许路径、Reference及最小证明见 [冻结任务](workers/draft-workspace-ui.md)。任务已冻结，唯一 Worker `WORKER-PM16-1797` 待创建；实际启动与 PR 登记在 #1797/#5。PM单写领域/catalog并负责独立 production浏览器验收、产品merge及Worker完整收口。
+当前目标 [#1797](https://github.com/wcyws/xui/issues/1797)，integrating `PM16-1797`、tracking [#5](https://github.com/wcyws/xui/issues/5)：在现有 Xray 路由交付真实持久 Node 选择、typed Draft 四组编辑、显式保存/重读、真实校验和最终 JSON 编译预览；保存不 Push。完整消费合同、精确允许路径、Reference及最小证明见 [冻结任务](workers/draft-workspace-ui.md)。任务已冻结，唯一 Worker `WORKER-PM16-1797` 已 materialize（Sol/high、never/full、独立持久 Session）；exact thread/turn/cwd/head与唯一 PR 登记在 #1797/#5。PM单写领域/catalog并负责独立 production浏览器验收、产品merge及Worker完整收口。
 
 已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。
 
