@@ -27,3 +27,11 @@ Zcode四公开label Issue/PR均空，Reserve287/288/289/292仍OPEN且无本片�
 ## 正式PM启动
 
 PM08-1770 thread `01a0fbd3-8d0d-7750-b852-421699c39ce6` / 首turn `01a0fbd3-8e19-7a80-8bbf-319bbb3baf2a`，从指定原PM树clean `6bfbc8d4`、唯一branch `codex/pm08-n08-f06-next-1770`启动。App Server与turn_context双核Sol/max、danger-full-access/never/cwd，rollout落盘、modelProviders=[]列表可见。初始四global已由创建者分配；PM完整阅读与实际取版回执待返回，创建不代替完成。全局唯一[草稿PR #1771](https://github.com/wcyws/xui/pull/1771)。
+
+## 选片与实际取版
+
+PM已完整读取初始四global与 `d7ef7718b793efc958b9302ab0af75b6106fbbad` 两文件增量，并在原树实际ff同SHA，handled526。Supervisor现场核四global source/PM HEAD/work同blob，证据pm-global-start-verified.json；Worker冻结取版由PM负责。
+
+PM自主选择：只补实际候选checker未能启动（Check.RevisionID非空且Started=false）后的原unchanged准入，正在冻结#1770。CheckCandidateConfig在调用TestConfig后保留revision与原typed error，Install在此错后尚无Stop/rename/Start；原FailureOutcome此前直接unknown。只拟增加原准入一个OR分支，所有成功Previous/连续同一独占无Core/config mutation/同库confirmed/Core/API/同boot gate及五类零manifest例外保持，仍一次原观察和失败Upsert。公共validate/check/record直接消费原结果，不新增阶段/provider/caller。
+
+Supervisor已实读实际Apply/FailureOutcome/MatchedInstall/Install、RunningRecord/SourceRetention/PolicyCommit/Enforcement、CheckCandidateConfig/TestConfig、Running.Get/Upsert与GetXrayBootID及完整#1701/#1736合同；高层判定符合PRODUCT检查失败继续当前配置，不代PM产品验收。计划最小证据使用测试私有官方Core副本仅去exec权限制造真实检查器启动拒绝，保持binary内容/绑定/运行Core/配置/boot；缺Previous仍unknown零写。实际冻结、Worker启动和验收以之后返回为准，当前不记完成。
