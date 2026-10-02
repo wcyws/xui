@@ -121,6 +121,7 @@
 ## 当前领域合同（2026-09-12）
 
 - 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
+- #1789 的生产 Push丢回执后复用真实SSH `xnode snapshot --json`→`ParseNodeSnapshot`，PM07将待核revision、实际持久标识及分段可用性/错误保存于本次Task。现running_config只读旧持久行，`StoreNodeSnapshot`只入账traffic；即使标识匹配也不证明本次实际运行/限制，不推进applied、不自动重放。Supervisor明确获准的后继债由PM09提供现场运行/限制读取（必要PM08）、PM07消费后确认；退出条件与真实反证见 [PM07 task](../PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。本次未改变Node provider或日常polling。
 - PM10是全局B账本与去重归并唯一owner；PM09不建立第二份可裁决额度账本。中心离线后的旧快照不能显示成实时全局额度或节点已执行的新限制。
 - Dashboard消费真实 read model；provider缺失返回unavailable，单节点离线可报告可信not_ready，不阻塞Controller或其他节点服务。
 

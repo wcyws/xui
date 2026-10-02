@@ -22,7 +22,7 @@
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
 | GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21 | C10-F07 | PM17 |
-| POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07 |
+| POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07；#1789 已接生产HTTP/Task/SSH及applied |
 | GET | `/api/v1/nodes/{id}/revisions` | C02-F23 | C10-F11 | PM17 |
 | POST | `/api/v1/nodes/{id}/revisions/{revision}/rollback` | C02-F24 | C19-F08 | PM07 |
 | GET | `/api/v1/clients` | C02-F25 | C09-F12 | PM04 |
@@ -118,6 +118,16 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
 
 成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
+
+### C02-F22 中心 Push 生产入口（#1789）
+
+`POST /api/v1/nodes/{id}/push` 的body必须是空对象 `{}`，null、额外字段或错误类型拒绝；不接受配置正文、Core覆盖或Slot选项。只消费该Node中心已保存的Draft/身份，一次冻结/编译并保存revision、生成匹配七字段策略后才接受Task。缺配置/Profile/A/B等保持provider真实错误，不生成默认输入。
+
+成功接受返回 **202** common envelope，`data`为已持久的queued Task，`data.id`定位任务、`kind="node.push"`。公共Task九字段仍为 `id/kind/node_id/payload/status/phase/progress/created_at/updated_at`；既有 `GET /api/v1/tasks/{id}` 和必填正整数limit的Task列表读取真实结果，存储success只在HTTP投影为succeeded。浏览器请求结束不取消已接受任务；生产退出收完任务后再关SSH/DB，进程遗留任务标记unknown且不重放。
+
+Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/transferred_bytes`，有事实时附 `ssh_exit_code/receipt/observation/error_code`。接受时outcome为queued；只有本次node/revision/running/Core和完整限制/成功阶段配对才得到applied并更新中心标识。真实Node失败保原安全 `apply/enforcement/recovery?/failure_phase` 及候选partial，不被恢复结果覆盖；Task为failed，失败不清用量/修改Draft。
+
+回执丢失、截断或错配时 `status="failed"`、`phase="unknown"`、payload.outcome为unknown；执行一次真实snapshot并保存本次待核revision与观察/错误。`observation`含读取时间/request_id、requested/running标识、Core/state/status、section_available/section_errors或安全error_code。旧confirmed行或匹配持久标识仍不足确认，不自动重放，也不把opaque payload解释成通用logs/events。后继现场运行确认owner PM09（必要PM08）、consumer PM07；完整生产证据和system-manager隔离边界见 [task](../pm/PM07/workers/center-push-1789.md)。
 
 ### 中心已应用读取（#1789）
 

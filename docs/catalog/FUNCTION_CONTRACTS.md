@@ -63,12 +63,12 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 显式依赖注入并注册模块；保留同一 Node repository 与共享 SSH manager 供正式命令构造生产调度。 |
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler |
-| Output | *Controller；Services 含同 DB/transactor 构造的真实 DraftReader、DraftPatcher、DraftCompiler 与 DraftValidator，并保留同 DB Node repository 与共享 SSH manager |
+| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 |
 | Caller / actor | process entrypoint / container lifecycle |
-| Calls | — |
-| State / side effect | 复用现有 DB/transactor、Draft/Client repositories 构造 drafts.GetService（注入 clients.NewNodeClientListReader）、PatchService、PreviewService 与 ValidationService 并注入 Services；保留现 Node repository 与 owned SSH manager。正式 runController 在 BuildController 后用同一已迁移 DB 的现 F11 repository 构造并注入生产 C22-F01/F02；BuildController 不打开/迁移/关闭资源或启动消费者；非关键 polling/telemetry 缺失不阻塞 HTTP/API/SPA。 |
+| Calls | C06-F02 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 真实 BuildController→BuildRouter→HTTP GET 初始化/读取 SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。#1456 PM 在 fixed `96940303` 另验正式 runController→同库 Node/SSH/Agent/CLI→F11→F05/F07、默认第二轮与 HTTP/SPA/readiness，命令2项、app6项及既有2项 PASS、0 SKIP；见 PM00 production-node-polling task。 |
+| Minimal verification | 真实BuildController→BuildRouter→HTTP GET初始化/读取SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。#1456 PM在fixed 96940303另验正式runController→同库Node/SSH/Agent/CLI→F11→F05/F07、默认第二轮与HTTP/SPA/readiness，命令2项、app6项及既有2项PASS、0 SKIP；见PM00 production-node-polling task。 #1789 TestCenterPushProductionChain亲验真实HTTP/Task/同库A/B/revision/SSH/SFTP/CLI/Agent/官方Core到applied。 |
 
 
 ## C00-F05 — `StartController(ctx, controller)`
@@ -81,10 +81,10 @@
 | Input | caller-owned context、*Controller（HTTP/HTTPS coordinator；polling optional） |
 | Output | error（阻塞至 context cancellation 或 listener hard failure） |
 | Caller / actor | process entrypoint / container lifecycle |
-| Calls | C02-F01;C22-F01;C06-F02 |
-| State / side effect | 沿原 childCtx 启动可选 NodePollingScheduler 并服务 HTTP/HTTPS；首次同步 List 失败记录 APP_COMPONENT_UNAVAILABLE 原 cause，listener 继续。正式命令已注入同库/共享SSH的真实 scheduler；StartController 不另建 pool/配置/队列/重试或 stop handle。退出先取消 childCtx 再关闭自身 SSH manager，caller DB 仍由命令在返回后关闭。 |
+| Calls | C02-F01;C22-F01;C19-F04;C06-F03 |
+| State / side effect | 沿原childCtx启动Push进程Dispatcher及可选NodePollingScheduler并服务HTTP/HTTPS；旧进程未确认Push持久unknown且不重放。polling首次List失败仍记录cause并继续listener。退出先取消并收完已接受Task，再关闭owned SSH；caller DB在返回后关闭。没有新增pool/配置/通用恢复队列或重试。 |
 | Result / debug | APP_START；polling 缺失或初始化失败仅记录 APP_COMPONENT_UNAVAILABLE 且不阻断 listener；listener hard failure 取消 sibling 并保留 cause |
-| Minimal verification | #1456 PM fixed `96940303` 真实 runController 两 Node 默认 30 秒轮次与同步 List 失败仍可服务 HTTP/SPA；现 StartController 六项定向 PASS 核 nil/typed-nil、失败保 cause、listener 失败取消和 owned SSH 关闭；不重跑上游全矩阵。 |
+| Minimal verification | #1456 PM fixed 96940303真实runController两Node默认30秒轮次与同步List失败仍可服务HTTP/SPA；现StartController六项定向PASS核nil/typed-nil、失败保cause、listener失败取消和owned SSH关闭；不重跑上游全矩阵。 #1789生产Push场景另核请求结束不取消、重启遗留unknown/无重放与shutdown；取消竞争的真实SQLite定向证据见PM07 task。 |
 
 
 ## C00-F06 — `Controller context cancellation and bounded shutdown`
@@ -583,20 +583,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C01-F29 — `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress)`
+## C01-F29 — `TaskRepo.UpdateStatus(ctx, taskID, status, phase, progress) / UpdatePayload(ctx, taskID, payload, phase, progress)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | repository / 2 |
-| Responsibility | 更新状态。 |
-| Input | 状态更新 |
-| Output | Task |
-| Caller / actor | C06-F03;C06-F04;C06-F07 |
+| Responsibility | 持久Task状态与必要安全领域结果，公共九字段不变。 |
+| Input | runner-owned状态/phase/progress；或domain-owned安全JSON结果/phase/progress。 |
+| Output | UpdateStatus返回完整Task；UpdatePayload返回error并保持原status。 |
+| Caller / actor | C06-F03;C06-F04;C06-F07;C19-F04 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | UpdateStatus原事务语义保留；本轮UpdatePayload仅UPDATE已有任务的payload/phase/progress/updated_at，缺行NotFound，不写配置/凭据或Task日志。 |
 | Result / debug | TASK_REPO_STATUS |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | #1789真实SQLite/Task HTTP消费整体成功、partial/recovery与unknown观察；shutdown持久收尾定向验证。 |
 
 
 ## C01-F30 — `TaskRepo.AppendLog(ctx, log)`
@@ -672,7 +672,7 @@
 | Responsibility | 查询任务。 |
 | Input | TaskFilter |
 | Output | []Task |
-| Caller / actor | C06-F09 |
+| Caller / actor | C06-F09;C19-F04 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | TASK_REPO_LIST |
@@ -1118,13 +1118,13 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | transport / 3 |
 | Responsibility | 注册 `/api/v1` 和 SPA。 |
-| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler |
+| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 |
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，当前路由计数21；领域副作用仍由PM07负责。 |
 | Result / debug | 启动时打印路由数量 |
-| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 |
+| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 |
 
 
 ## C02-F02 — `DecodeJSON(r, dst)`
@@ -1453,14 +1453,14 @@
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | transport / 3 |
-| Responsibility | Queue full Revision Push. |
-| Input | node_id/options |
-| Output | Task |
+| Responsibility | 适配已保存配置的显式Push，返回真实持久Task。 |
+| Input | request context/path nodeID；body必须为{}，null/额外字段/错误类型拒绝，无配置/Core/Slot覆盖。 |
+| Output | 202 common envelope，data为已持久queued node.push Task（原九字段、data.id定位）；预检失败走原common错误。 |
 | Caller / actor | C02-F01 |
 | Calls | C19-F04;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_NODE_PUSH |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | NewPushHandler消费NodePusher.PushNodeConfig一次；不解析Draft/身份/策略，不自行执行Node。浏览器请求结束不取消已接受任务；不扩公共Task字段。 |
+| Result / debug | 复用common安全错误映射；接受仅表示queued，实际结果由既有Task GET/List读取，不生成日志或假成功。 |
+| Minimal verification | #1789 TestCenterPushProductionChain：真实BuildController/StartController HTTP接受、override拒绝、Task GET/List九字段、保存与applied分离；见PM07 task/PR #1790。 |
 
 
 ## C02-F23 — `HandleListRevisions(w,r)`
@@ -2640,7 +2640,7 @@
 | Responsibility | 非交互执行，捕获 stdout/stderr/exit code。 |
 | Input | 命令、stdin |
 | Output | CommandResult |
-| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03 |
+| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 记录 command_name，不记录 secret 参数 |
@@ -2752,10 +2752,10 @@
 | Responsibility | 持久化 queued 任务。 |
 | Input | 任务类型/节点/payload |
 | Output | Task |
-| Caller / actor | C03-F07;C06-F08;C07-F09;C21-F07;C22-F08;C26-F01 |
-| Calls | C01-F27;C06-F03 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 持久queued后交进程runner调度并返回task_id；浏览器断开不取消。 |
+| Caller / actor | C03-F07;C06-F08;C07-F09;C21-F07;C22-F08;C26-F01;C19-F04 |
+| Calls | C01-F27 |
+| State / side effect | 保持单次ID生成/一次repository Create；#1789由caller Dispatcher在创建/挂接私有plan后接受运行，浏览器ctx仅用于创建，执行用进程ctx。 |
+| Result / debug | TASK_CREATED只记录opaque task_id；返回完整持久queued Task，本函数不启动执行。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -2768,7 +2768,7 @@
 | Responsibility | 启动时注册任务处理器。 |
 | Input | kind/handler |
 | Output | error |
-| Caller / actor | C00-F05 |
+| Caller / actor | C00-F04 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 成功返回 nil；重复 kind 返回 controller.task_handler_already_registered 并保留原 handler；启动 caller 须传播注册失败，不能当作启动成功。 |
@@ -2784,11 +2784,11 @@
 | Responsibility | 按 Handler 执行并管理状态。 |
 | Input | task_id |
 | Output | Task |
-| Caller / actor | C06-F01 |
-| Calls | C01-F28;C01-F29 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Caller / actor | C00-F05 / process Dispatcher |
+| Calls | C01-F28;C01-F29;C19-F04 |
+| State / side effect | 读取queued Task并执行exact kind注册handler一次；handler可更新安全payload/phase/progress，runner再读最新行写success或failed终态。执行使用进程ctx；取消后仍完成持久收尾，保handler与写库cause，不负责重放或伪造Node成功。 |
 | Result / debug | 持久状态 queued/running/success/failed；HTTP adapter 将 success 映射为 succeeded。启动识别中断任务不自动重放副作用，结果未知先核对。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | #1789真实Push生命周期/结果读取；shutdown取消竞争的真实SQLite定向证据见PM07 task。 |
 
 
 ## C06-F04 — `SetPhase(taskID, phase, progress)`
@@ -3489,7 +3489,7 @@
 | Responsibility | 只读冻结已保存 typed Draft 与真实身份，复用既有投影后调用 BuildNodeIR，检查跨引用、端口、组合和必填字段。 |
 | Input | nodeID；NewValidationService(tx,DraftReader,ClientReader) 注入同库读取依赖；同一事务读取已保存 typed Draft 与 PM04 bindings/GlobalClient |
 | Output | ir.ValidationReport{Valid,Findings}；成功原样返回 BuildNodeIR.Validation；配置失败返回首个真实 finding 与原 error，读取/事务运行失败零 report 与原 error |
-| Caller / actor | C02-F19;C19-F01 |
+| Caller / actor | C02-F19 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04 |
 | State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19 HTTP handler 与 PM00 BuildController/BuildRouter 已生产接通同库 ValidationService；C19-F01 仍待后继消费。 |
 | Result / debug | 保留 provider code/cause；配置 finding 使用真实 code/message/object/path，validation_code 优先，inbound_id/outbound_id 可映射对象；保留 JSON-ish/UI field 路径，不解析错误文本或回显凭据。首个失败即停止，不承诺全部错误聚合。 |
@@ -3507,7 +3507,7 @@
 | Output | FrozenCompilation{Draft,Bindings,Clients,Compiled}，保留同次源 Document/version、引用身份与完整 CompiledNode（Config/JSON/maps/Warnings/Validation/Trace）；CompilePreview 仅返回其中 Compiled；任何失败零完整结果 |
 | Caller / actor | C02-F20;C19-F01 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04;C17-F01 |
-| State / side effect | 纯读；不初始化/保存 Draft、不更新版本/时间/applied、不生成 revision ID、不写身份/绑定。carrier 仅本次返回值，无快照存储/缓存/第二份可编辑身份真相；F20/HTTP仍只返回Compiled，不暴露完整GlobalClient。C01-F23已由#1329交付固定整体的不可变持久化；C10-F08已消费返回整体生成revision ID并调用repository；Push/Agent writer仍后继。 |
+| State / side effect | 纯读；不初始化/保存 Draft、不更新版本/时间/applied、不生成 revision ID、不写身份/绑定。carrier 仅本次返回值，无快照存储/缓存/第二份可编辑身份真相；F20/HTTP仍只返回Compiled，不暴露完整GlobalClient。C01-F23已由#1329交付固定整体的不可变持久化；C10-F08已消费返回整体生成revision ID并调用repository；#1789生产Prepare已消费本次整体；未扩完整compiler/Profile来源。 |
 | Result / debug | 保持现有 error op/code/cause，读取/事务/投影/构建/编译失败零完整结果；不回显凭据。不重调F10、不独立重编译/重读补全；Profile provider缺口仍由真实resolver报错。 |
 | Minimal verification | 真实SQLite/repositories同tx读取；事务结束后修改源Draft/Client，返回源/身份/final JSON/maps仍为原值；缺行/编译失败零整体且无写/原cause；既有CompilePreview与HTTP定向回归。 |
 
@@ -3539,7 +3539,7 @@
 | Output | provider实际返回的完整NodeRevision，含新revision_id、完整Frozen及repository生成的CreatedAt；所有失败零值，不表示节点已应用 |
 | Caller / actor | C19-F01 |
 | Calls | C01-F23 |
-| State / side effect | 一次crypto/rand生成16字节并hex为opaque ID，一次调用C01-F23；不设置CreatedAt、不重试、不再读源或编译，不保存Draft、不推进applied、不保存策略/usage/资格。直接provider已交付；GetRevision/HTTP/Push/Bundle/Apply仍后继。 |
+| State / side effect | 一次crypto/rand生成16字节并hex为opaque ID，一次调用C01-F23；不设置CreatedAt、不重试、不再读源或编译，不保存Draft、不推进applied、不保存策略/usage/资格。直接provider已交付；#1789生产Prepare消费该整体创建；不改变其他revision HTTP合同。 |
 | Result / debug | nil/取消ctx为Invalid并保留cause；ID生成失败不写；provider失败原error/cause，均零NodeRevision；nil服务/依赖Unavailable，无凭据或配置日志。 |
 | Minimal verification | 真实CompileFrozen→服务→SQLite/reopen；冻结后改源仍保存原完整整体，同源两次服务调用不同ID可追加；生成失败不写、provider失败零值/cause与必要持久不变。 |
 
@@ -4728,68 +4728,68 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C19-F01 — `PrepareDeployment(nodeID, draftID)`
+## C19-F01 — `PrepareDeployment(ctx, nodeID)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
-| Responsibility | 完整 F01 仍需 Validate、Compile、CreateRevision、BuildBundle。#1474 已交四字段 `BuildCollectionBundle`；#1494 已交 `BuildMatchedPolicyBundle` 薄子片：同次已持久 revision 的 Compiled 经 PM10 真实资格/完整策略、既有 `MarshalJSON`、PM06 `BuildDeploymentBundle` 组装匹配 Core+policy。 |
-| Input | 完整目标为中心已保存配置及本次身份/策略输入。#1474 为 caller 已持久 `NodeRevision{RevisionID,Frozen.Compiled}` 与显式 `NodeQuotaPolicy`；#1494 新入口另收显式 ctx/now 与真实 PM10 ClientEligibilityReader，不回读最新 Draft/身份补 maps。 |
-| Output | 完整目标为 DeploymentPlan。#1474 返回四字段 collection Bundle v2；#1494 新入口返回同一 revision/node/Core/version、final Core JSON 与七字段匹配策略（原 mode/三组原序 final maps + A bytes、B 资格、入站协议/成员）的现有 Bundle v2；不含实际 applied。 |
+| Responsibility | 一次CompileFrozen→CreateRevision→同库GetNodeQuota/真实B资格→BuildMatchedPolicyBundle；保留既有四字段BuildCollectionBundle兼容。 |
+| Input | 已保存Node Draft/身份；注入同DB FrozenCompiler/RevisionCreator/NodeQuotaReader与真实ClientEligibilityReader，无默认Profile或override。既有collection/matched builder仍消费caller已持久revision。 |
+| Output | 私有DeploymentPlan{Manifest,APIAddress,wire}：本次revision/node/Core/version、final Core JSON和匹配七字段策略的原Bundle v2；失败零plan，不表示applied。 |
 | Caller / actor | C19-F04 |
-| Calls | C10-F05;C10-F06;C10-F08;C17-F09;C23-F09 |
-| State / side effect | 两入口均薄装配，不读写 DB/SSH/Node、不生成 ID 或重编译；revision 已由 caller 持久。#1494 使用外部真实资格 reader，不建第二真相/额外事务。完整 Prepare/Push/Apply/节点执行/applied 仍后继。 |
-| Result / debug | 三段任一失败 nil Bundle，`%w` 保 provider cause/阶段；错 Node、mode/maps/成员、资格或 Core JSON 报具体原因，不回显配置/凭据。缺 A 保留 caller `GetNodeQuota` NotFound；不报告节点 applied。 |
-| Minimal verification | #1474 固定四字段真实同库→wire→Inspect/Extract 证据保留。#1494 PM 固定 head ff8354cc 已验收真实 production SQLite A/B/跨节点贡献、一次 CompileFrozen/CreateRevision → 真实资格→匹配 Bundle→wire/Inspect/Extract→Node Apply/单例重开；核同 revision/Core、七字段，错误 nil 产物及 cause。不重复完整 Push/Apply/旧终验。 |
+| Calls | C10-F06;C10-F08;C23-F01;C23-F09;C17-F09 |
+| State / side effect | 冻结读取只发生一次，revision整体只持久一次；匹配Bundle在排队前固定，执行时不重读Draft/身份/策略或重编译。builder仍薄组装，不建第二策略真相，不推进applied。 |
+| Result / debug | 原provider cause/阶段保留；缺配置/Profile/A/B或组装失败不上传/执行，不回显完整配置/身份。 |
+| Minimal verification | #1789真实同库HTTP保存→一次freeze/revision/七字段Bundle→实际生产Push；后续Draft/策略编辑不改变本次输入。#1474/#1494固定builder证据及四字段兼容继续保留。 |
 
 
-## C19-F02 — `UploadDeployment(plan)`
+## C19-F02 — `UploadDeployment(ctx, plan)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 8 |
-| Responsibility | SFTP上传到canonical /var/lib/xui/inbox并报告传输进度。 |
-| Input | Bundle |
-| Output | RemoteBundle |
+| Responsibility | 准备canonical inbox并真实SFTP上传本次Bundle。 |
+| Input | 本次私有DeploymentPlan的冻结Bundle字节。 |
+| Output | 本次绝对remote path、真实TransferResult与error；返回已传字节事实，不表示Node成功。 |
 | Caller / actor | C19-F04 |
-| Calls | C05-F06 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 显示 bytes/progress |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C05-F04;C05-F06 |
+| State / side effect | 本地私有temp使用后删除；SSH mkdir /var/lib/xui/inbox后SFTP上传到该目录的本次revision.json。不删远端上传源，不修改Draft/策略/计数/applied；上传失败不执行Apply。 |
+| Result / debug | Task安全结果保存实际transferred_bytes；不公开Bundle正文。 |
+| Minimal verification | #1789真实SSH认证/SFTP/磁盘文件经生产CLI/Agent消费；主场景3次SFTP对应3次实际Apply。 |
 
 
-## C19-F03 — `ApplyDeployment(plan)`
+## C19-F03 — `ApplyDeployment(ctx, plan, remote)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | orchestrator / 5 |
-| Responsibility | SSH 执行 `xnode deploy apply --json`。 |
-| Input | remote bundle path |
-| Output | NodeApplyResult |
+| Responsibility | 真实SSH运行xnode deploy apply --json --bundle绝对路径并消费原生产Node整体回包。 |
+| Input | 本次目标plan及canonical绝对Bundle path。 |
+| Output | 安全ApplyReceipt、SSHExitCode、error；真实失败保候选partial与独立recovery，回执缺失/错配为unknown。 |
 | Caller / actor | C19-F04 |
 | Calls | C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | Agent 返回逐阶段结果 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | RunStream原stdout按CommandResponse解析；非零SSH exit可携有效失败data，不据exit0/单阶段/恢复判成功。成功严格配对本次node/revision/running/Core、限制身份/Complete/boot/真实绑定与六成功阶段；不改Node/Previous或建立成功缓存。 |
+| Result / debug | 安全receipt保原apply/enforcement/recovery?/failure_phase及public error；配置/认证/内部Plan/完整policy不入Task。 |
+| Minimal verification | #1789实际CLI/UDS/RunAgent/官方Core/proc/API：整体成功、真实报告写入partial/恢复与非零exit、执行后丢channel；system-manager隔离见task。 |
 
 
-## C19-F04 — `PushNodeConfig(nodeID, options)`
+## C19-F04 — `PushNodeConfig(ctx, nodeID) / HandleTask(ctx, task)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | orchestrator / 8 |
-| Responsibility | 完整 Push 流程。 |
-| Input | nodeID及明确Push选项，无目标槽或switch_after |
-| Output | Task |
-| Caller / actor | C02-F22;C19-F05;C19-F08;C20-F13 |
-| Calls | C19-F01;C19-F02;C19-F03;C19-F06 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 节点确认真实运行与限制后才推进applied；回执丢失为unknown并探测。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Responsibility | 贯通Prepare→持久接受/进程执行→真实上传/Apply→整体成功Finalize，保失败与unknown观察。 |
+| Input | 中心已保存配置的nodeID；handler只消费接受前冻结的该Task私有plan。 |
+| Output | 持久queued Task；进程执行后安全PushResult由既有Task GET/List读取，outcome为applied/failed/unknown。 |
+| Caller / actor | C02-F22;C19-F05;C19-F08;C20-F13;C06-F03;C00-F05 |
+| Calls | C19-F01;C19-F02;C19-F03;C19-F06;C06-F01;C01-F29;C01-F34;C05-F04;C22-F03 |
+| State / side effect | 进程Dispatcher顺序执行已接受输入，同Node执行/finalize顺序一致；请求结束不取消。失败不推进applied或清账；丢回执只做一次真实snapshot/parser并持久待核revision/实际观察或错误，匹配旧行也保持unknown、不重放。启动将遗留queued/running Push写为unknown；后继现场运行/限制读取owner PM09（必要PM08），consumer PM07。 |
+| Result / debug | Task九字段/四存储状态保留；unknown为failed.phase/payload；持久安全revision/阶段/传输/候选partial/独立recovery/观察，原cause留内部不回显配置或凭据。 |
+| Minimal verification | #1789 PM独立TestCenterPushProductionChain：HTTP/Task→同库保存冻结→真实SSH/SFTP→CLI/UDS/Agent/官方Core→applied，partial不假applied/不清计数，执行后丢回执匹配观察仍unknown、3次Apply/3次上传/1次snapshot且重启无重放；shutdown定向证据见task。 |
 
 
 ## C19-F05 — `PushComponent(nodeID, componentPatch)`
@@ -4808,20 +4808,20 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C19-F06 — `FinalizeDeployment(result)`
+## C19-F06 — `FinalizeDeployment(ctx, plan, receipt)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
-| Responsibility | 更新 last_applied_revision 与 Snapshot。 |
-| Input | NodeApplyResult或节点实际配置探测 |
-| Output | 中心已应用配置状态 |
+| Responsibility | 消费本次真实整体运行/限制成功回包并独立更新中心applied标识。 |
+| Input | 本次plan和匹配整体成功ApplyReceipt；snapshot持久观察不足。 |
+| Output | error；成功仅推进目标Node Draft.last_applied_revision，既有GET Draft可读。 |
 | Caller / actor | C19-F04;C22-F04 |
 | Calls | C01-F26 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 仅真实applied推进标识；unknown保持未确认；写库失败后以相同标识探测修正。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 再次核successfulReceipt后调用C01-F26；不改后续Document/version/编辑时间、策略/计数，不将失败/恢复/旧confirmed行/snapshot升级为成功。unknown现场确认为Supervisor获准后继债，PM09（必要PM08）提供真实依据后PM07消费；本轮不写假Snapshot/readiness或自动探测升级。 |
+| Result / debug | 只有匹配整体成功推进标识；写库失败保真实finalize失败，不伪造applied，不自动重放Node。 |
+| Minimal verification | #1789同库真实Push成功→后来编辑保留→applied GET，候选partial与匹配unknown观察均不推进；SetAppliedRevision另有SQLite归属/重开验证。 |
 
 
 ## C19-F07 — `GetDeploymentDiff(nodeID, revisionID)`
@@ -5329,7 +5329,7 @@
 | Responsibility | 契约版本校验与映射。 |
 | Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 |
 | Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。 |
-| Caller / actor | C03-F08;C22-F02 |
+| Caller / actor | C03-F08;C22-F02;C19-F04 |
 | Calls | — |
 | State / side effect | 纯解析，无采集、状态写入、cache、默认版本或兼容转换；核 response type、显式 ok/request_id、实际 data.schema_version=snapshot.xui/v1 及五段必要字段；不复制来源模型、不重建 Go cause、不合成 node_id/observed_at/ready/applied/confirmed-zero。 |
 | Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 |
@@ -5425,9 +5425,9 @@
 | Responsibility | 配置节点总额度。 |
 | Input | 节点策略 |
 | Output | TrafficPolicy |
-| Caller / actor | C02-F01;C03-F10 |
+| Caller / actor | C02-F01;C03-F10;C19-F01 |
 | Calls | C23-F09;C05-F05 |
-| State / side effect | repository 前置：storetraffic.NewRepository(db).PutNodeQuota(ctx, NodeQuotaPolicy) / GetNodeQuota(ctx, nodeID)，返回 (NodeQuotaPolicy, error)；仅保存 NodeID/QuotaBytes/Mode，migration 2010 由 production RunControllerMigrations 组合。完整 setter 调用目标仍见 Calls。 |
+| State / side effect | repository 前置：storetraffic.NewRepository(db).PutNodeQuota(ctx、NodeQuotaPolicy) / GetNodeQuota(ctx、nodeID)；返回 NodeQuotaPolicy 与 error；仅保存 NodeID/QuotaBytes/Mode。migration 2010 由 production RunControllerMigrations 组合；完整 setter 调用目标保留。 #1789 Prepare只消费GetNodeQuota直接读取，不计完整SetNodeQuota完成。 |
 | Result / debug | 独立持久化 Node policy；mode 为 max_in_out、sum_in_out、outbound_only；不得修改 Draft。完整 setter 的 resetPolicy 与策略下发职责保留；#1340 仅交付 typed NodeID/QuotaBytes/Mode repository 与生产迁移前置，不计完整 Function 完成 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
