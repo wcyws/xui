@@ -4,13 +4,13 @@
 
 ## 当前协调与工作方式
 
-本轮 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779) 已由 integrating PM08 交付，[产品 #1782](https://github.com/wcyws/xui/pull/1782) 已合并；[PM 固定验收](https://github.com/wcyws/xui/pull/1782#issuecomment-5954407691)证明真实 CLI→UDS→RunAgent→同库/官方 Core 的成功、前置拒绝、部分失败与恢复、串行窗口及同次不可变接收。精确合同归 [PM08 current](../pm/PM08/README.md)、[任务](../pm/PM08/workers/node-deploy-entry-1779.md)和[PM07 接续](../pm/PM07/README.md#1779-node-入口交接)。框架 #1778 已交付；生产观测后的[空闲等待修正 #1785](https://github.com/wcyws/xui/issues/1785)沿同一 [DELIVERY](DELIVERY.md)与通信入口执行，不重做框架或旧内部 Apply 分支。
+[中心生产 Push #1789](https://github.com/wcyws/xui/issues/1789) 已由 integrating PM07 通过 [#1790](https://github.com/wcyws/xui/pull/1790) 交付：HTTP Push → 本次同库冻结/编译/revision/匹配策略 → Task → 真实 SSH/SFTP → Node CLI/UDS/Agent/官方 Core → 本次整体结果 → 中心 applied及读取。成功、真实 partial/恢复、丢回执后一次 snapshot观察且保持unknown、不重放，以及 shutdown收尾均经PM独立关键验收。精确合同和证据见 [PM07 current](../pm/PM07/README.md)与[本轮任务](../pm/PM07/workers/center-push-1789.md#pm独立验收与终包)，不重做已交 Node入口或内部Apply分支。
 
-用户已在[2026-10-03 新会话](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)授权恢复并最大程度自动推进，上一轮手动停派已结束。新 Supervisor 已接管同一 SUPERVISOR 消息箱；前任自然 completed/error=null 后精确归档读回，64 直属历史 Role 已 accepted，无在途旧任务。精确本轮事实见 [#1787](https://github.com/wcyws/xui/issues/1787)，不把这些数量当未来常量。
+用户[2026-10-03 要求](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)是最大程度自动推进；此前手动交接停令已结束。本轮PM最终包已被Supervisor接受；PM原turn曾在合并后收口停滞，精确中止后同会话/同配置恢复，最终turn自然完成再归档读回，干净PM树已回收。全局收口与自动接续见 [#1791](https://github.com/wcyws/xui/issues/1791)，精确Role和资源终态以该Issue及[PM07终包](https://github.com/wcyws/xui/pull/1790#issuecomment-5959043386)为准。上下文已较长，本任停止新增产品派遣，完成原目标后按route自动交接，继任fresh接管同一SUPERVISOR，不重启accepted角色。框架实际自评在 `.local/supervisor-20261003/role-framework-review.md`，不是新规范或常驻审批层。
 
-本轮推进中心保存→Prepare/Upload/Apply/Finalize→真实已应用确认及回执未知核对。Node 入口已交，因此优先接通中心生产 consumer；由新 integrating PM07 负责必要跨域集成，永久 owner 不变。只在真实运行与限制证据充分时推进 applied，不能以退出码或旧 confirmed 行冒充；关键业务或授权冲突才交用户。Role 框架观察临时保存在 `.local/supervisor-20261003/role-framework-review.md`，不是新规范或产品验收替代。
+本轮明确保留的缺口是**丢回执后的现场运行/限制确认**：现有snapshot只读持久行，真实读到相同标识也持续unknown、不推进applied。后继由PM09负责实际读取、必要时PM08提供运行依据，再由PM07消费；先fresh调查最小可证依据，不能以缓存成功收据或旧confirmed行替代。普通技术和交付范围自主决定，关键业务/架构取舍或未授权删除才请用户。
 
-当前 Node 入口要求预备 canonical Agent config、Node identity/state、实际 Core 与明确 service binding；不代表 Bootstrap writer、完整 compiler/中心 Push 或实际宿主 systemd 已验。恢复先取 fresh canonical/Git/Role，不把历史 merge 当未来最新 main。
+验证中systemctl/busctl受控以隔离宿主daemon，SSH/SFTP、CLI/UDS/生产Agent/同库、官方Core/process/proc/API实际执行。canonical Agent config、Node identity、binary/API/service预备，不代表Bootstrap writer、完整compiler/Profile或UI已闭合。SHA和Role数量只在终包记录当时事实，接续始终先取fresh canonical/Git/Role。
 
 ## 已有能力与证明边界
 
@@ -37,7 +37,7 @@
 
 这些是当前产品缺口，不是自动派遣队列。恢复项目后按 [PRODUCT](PRODUCT.md)、[纵向交付阶段](DELIVERY_STAGES.md)、真实代码与 owner 合同判断可验收结果。
 
-1. **中心保存到 Push 与已应用确认**：Node `deploy.apply` consumer、同库装配、独占窗口和成功/失败报告运输已由 #1779 闭合；中心 Prepare/Upload/Apply/Finalize 编排、真实回报消费与已应用确认、回执缺失后的实际标识核对仍缺。PM07 从[明确 Node 接口](../pm/PM07/README.md#1779-node-入口交接)接续，复用真实 frozen/revision/Bundle/SSH providers；不能用上传、退出码、旧 confirmed 行或单个阶段冒充本次 applied，也不盲目重放。
+1. **回执未知后的现场确认**：正常中心保存→生产Push→真实回包→applied已由#1789/#1790闭合。丢回执时真实snapshot/parser只保存观察并持续unknown，不重放。现有running_config行缺当前Core/限制证据；provider owner PM09（必要PM08），consumer PM07，需实际可证读取接入后才解除此债。精确范围见[PM07任务](../pm/PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 2. **Agent 配置与其他命令**：PM03→PM01 同源 Agent API 配置传写仍缺。公共 unary 已支持安全 error 与有效 partial data 同时返回，部署失败报告已到 CLI；组件 unhealthy 的成功-envelope目标仍需对应领域适配，不能据公共运输修复推定健康语义已闭合。精确目标见 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)。
 3. **持续限制与资格同步**：实际 Core/maps 配对、Agent 日常周期、跨节点 F11→F12 资格同步、完整策略 setter/reset 和账本业务调用链仍待闭合。已有纯判定、可调用 F05、内部安装/恢复重施加及 Controller 贡献轮询不替代这些边界，见 [PM10](../pm/PM10/README.md)。
 4. **其余编辑与展示**：其余 Draft 编辑/差异、UI 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
@@ -46,7 +46,7 @@
 
 ## 协作与保全
 
-Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮 Apply/装配/并发/共享运输由 Codex 完成，没有制造外部任务。后续恢复在规划/收口时按实际范围 fresh 核公开状态和独立结果的价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
+Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮中心Push/composition/migration/运行确认由Codex完成，没有制造外部任务。后续恢复在规划/收口时按实际范围 fresh 核公开状态和独立结果的价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
