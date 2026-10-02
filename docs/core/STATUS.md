@@ -1,10 +1,12 @@
 # XUI 当前状态
 
-最近核对：2026-10-01。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
+最近核对：2026-10-02。Git/GitHub/Role与代码使用前fresh查询；本页保留当前能力与依赖，不保存逐轮调度日志。
 
 ## 当前协调与工作方式
 
-本任Supervisor `01a0fbc7-d6ca-7dd2-b677-c817cb4bacd0` 已fresh接管原SUPERVISOR并核前任自然final后精确归档读回；actual Astra/medium/never/full、root自有环境，根与指定保留PM树clean detached `263a84f7`，62直属历史Role accepted/inbox空。用户明确“自动迭代, 停止条件文档有写”“开始吧, 不到停止条件不要停”；[原文](../archive/2026-10-02_USER_AUTOMATIC_ITERATION.md)与[接续事实](../archive/2026-10-02_AUTOMATIC_ITERATION.md)保全。继续按Supervisor route推进，前任的手动交接停派不延伸本轮。全局[#1769](https://github.com/wcyws/xui/issues/1769)，下一产品[#1770](https://github.com/wcyws/xui/issues/1770)由新PM08沿真实依赖自主冻结一片，已正式启动：thread `01a0fbd3-8d0d-7750-b852-421699c39ce6` / 首turn `01a0fbd3-8e19-7a80-8bbf-319bbb3baf2a`，Sol/max、never/full、assigned原PM树及持久可见已双核；PM已完整读取并实际ff取得global `d7ef7718`，Supervisor现场核四文件source/PM HEAD/work同blob。现选定实际checker未启动（Check.RevisionID非空且Started=false）沿原成功Previous/confirmed/Core/API/同boot门槛确认unchanged，正在冻结；仅扩原准入一条件、原public阶段直接消费，未验收。不重做#1765/#1768。
+本任Supervisor `01a0fbc7-d6ca-7dd2-b677-c817cb4bacd0` 已fresh接管并核前任自然final后精确归档，actual Astra/medium/never/full、root自有环境。全局[#1769](https://github.com/wcyws/xui/issues/1769)/[PR #1771](https://github.com/wcyws/xui/pull/1771)，产品[#1770](https://github.com/wcyws/xui/issues/1770)/[PR #1772](https://github.com/wcyws/xui/pull/1772)：实际checker未启动在原成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot门槛下确认unchanged；只扩原准入一个条件，原公共阶段直接消费。PM08原thread `01a0fbd3-8d0d-7750-b852-421699c39ce6` 因容量失败后原位续跑，Sol/max/never/full再次核实；完整冻结已发布，唯一Worker已向PM交付，独立固定验收和产品合并尚待PM返回。global a04e4947四文件实际取版同blob已核，不重做#1765/#1768。
+
+用户先要求自动迭代，后质疑Supervisor仅转述PM、要求讨论role框架，最新明确“本次任务完成先暂停一下, 我们把role框架重新整理一次”。本任完成#1770及全局文档/生命周期后暂停，不派下一项、不创建继任；当前模型与Role规则尚未修改。[完整原文](../archive/2026-10-02_USER_AUTOMATIC_ITERATION.md)及[当前接续/纠偏](../archive/2026-10-02_AUTOMATIC_ITERATION.md)保全。监督问题已明确：原Agent只注册snapshot，Apply仍无生产caller，连续补细小失败条件不能自动视为主链闭合；有限接入依赖用于后续讨论，不扩在途实现。
 
 前片#1765 CLOSED/#1768 MERGED `263a84f74e03ae52b88ad7623a3f51f5a41ff6ee`，#1766 CLOSED/#1767 MERGED `460e1a83` 已fresh核。仅原FailureOutcome两条件纳入检查前内层input，原成功Previous/连续独占无mutation/同库confirmed/Core/API/同boot全部门槛保持，成立才空requested一次unchanged失败记录；外层input与public wrapper/provider不扩。PM fixed `2ee3473c`独立官方Xray ProductionSummary1PASS/0FAIL/0SKIP9.668s，final `d0d2d5e7`与merge同tree `119298fb`，产品/task/wrapper保持。PM delivered524已accepted/自然final/精确归档，Worker由PM独占收口，原保留PM树及保全资源保持；[最终全局闭环](https://github.com/wcyws/xui/issues/1766#issuecomment-5929909601)与[主线终包](https://github.com/wcyws/xui/issues/1403#issuecomment-5929910692)续记前轮文档先合并后的最终事实。实际公共caller仍仅测试，不称完整Apply/AgentIPC。
 
