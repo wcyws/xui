@@ -49,7 +49,7 @@ PM：固定候选 head 独立读 diff/真实生产 consumer，运行 ordinary ty
 
 ## 当前任务状态
 
-v1 已冻结，唯一 Worker `WORKER-PM16-1793` 已在 assigned detached 工作树实现；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)。当前无产品或路径阻塞。
+唯一 Worker `WORKER-PM16-1793` 已完成 v1 实现及最小验证，返回 assigned detached 提交供 PM 集成/独立验收；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)。当前无 Worker 实现或路径阻塞。PM 的 production 浏览器/真实 Node 链、验收/合并与生命周期收口尚待完成。
 
 ## Worker 实现与最小证据
 
@@ -60,3 +60,6 @@ v1 已冻结，唯一 Worker `WORKER-PM16-1793` 已在 assigned detached 工作�
 - 环境：在 assigned `web/` 执行 `npm ci` 安装锁定依赖，仅生成 ignored node_modules；未修改 package/lock。
 - 页面：独立已保存配置 Push 区域复用 `useNodes`；明确选 Node 才可提交，进行中按钮禁用；接受后保留九字段 Task，选择变化不改绑任务。仅手动 GET 后端 `succeeded/applied` 显示应用完成，`failed/unknown` 保持未知；普通失败显示原状态/阶段，Refresh 错误保留原证据并显示后端诊断。原 rich history 渲染链未删除。
 - 页面最小验证：`npm run typecheck`、`node tests/DeploymentsPage.component.test.mjs` 通过。实际挂载 `DeploymentsPage` 注入生产 REST client，以 HTTP 响应 fixture 验证选择→POST `{}`/202→准确 ID→手动 GET、运输未知、opaque payload 不判成功、进度原整数/null Node、读取错误后恢复、无自动请求及原 mock rich history/logs。此组件证据不是实际 Node 链终验。
+- 最终 Web 构建：assigned `web/` 的 `npm run build` 通过（tsc + Vite，61 modules）；ignored `web/dist` 已生成。`git diff --check` 通过，自查调用链为页面→ApiClient→production REST→既有注册路由；Worker 自有 diff 仅精确 allowlist 七个 Web 文件及本任务，未改 PM README/WEB/catalog、backend/types/router/package/lock；catalog 仅接收上述 PM 提交。
+- 小步实现提交：`b21b336c78153ee1085948af4d66ab1a4cafc7e6`（HTTP adapter/REST验证/任务证据）、`f12f8430192bef5c38000c4577f362975db09de0`（页面/组件验证/任务证据）。最终证据提交与 committed exact HEAD 随 mailbox delivered 返回；PM 只顺序集成 Worker 实现/证据提交，排除已在 PM 分支的 catalog。
+- 交付边界：Worker 未 push/merge，未新增分支/PR，未做实际 Controller/Node 或 production embed 终验。PM 按本页真实链合同独立验收；README/WEB 的 API boundary/current 和共享 catalog 继续 PM 单写。无新增债；既有 unknown 现场确认债及其 owner 按冻结合同保持。
