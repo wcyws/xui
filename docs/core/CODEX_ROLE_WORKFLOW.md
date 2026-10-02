@@ -107,7 +107,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 "$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
 "$RM" outbox --role SUPERVISOR
 "$RM" status --viewer SUPERVISOR --role PM04-1411
-"$RM" wait --role SUPERVISOR --seconds 60
+"$RM" wait --role SUPERVISOR
 "$RM" inbox --role SUPERVISOR
 ```
 
@@ -127,8 +127,10 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
 PM 同一能力目标内的中间任务/PR完成用 `status` 携带结果证据并继续，只有整个获派目标完成才 `delivered`；Worker/Reviewer 按各自独立任务交付。
-普通回执留在 inbox；wait 只为未处理的 blocked/decision/delivered 返回，没有消息时用 Linux inotify 阻塞等待本地提交，
-不轮询上级模型或 App Server。管理客户端退出时消息仍保存；报告不会启动父任务。
+空闲是否等待或结束 turn 按 [DELIVERY](DELIVERY.md#空闲等待与唤醒)。普通回执留在 inbox；`wait` 只为未处理的 blocked/decision/delivered 返回，没有消息时用 Linux inotify 阻塞等待本地提交，不轮询上级模型或 App Server。
+默认等待期限为 600 秒，事件到达即返回，不等满期限；`--seconds` 仅在测试或有具体核查期限时显式设置，不把短超时循环当日常监控。期限保留未报告运行错误的核查机会，不是每十分钟汇报一次。
+一次启动等待；宿主工具返回 running/session_id 时只续等同一进程，使用可用的工具编排合并空返回，不插入 status/inbox 或重复播报。宿主自身可能仍需续等调用，因此不能宣称等待绝对零 token。
+返回 `timed_out=true` 后按 DELIVERY 定向核异常，正常继续等待；返回消息则处理原 ID 并 `handle`，交付仍须另行验收。管理客户端退出时消息仍保存；报告不会启动父任务，也不承诺结束 turn 后后台自动唤醒。
 
 读取边界按 DELIVERY：日常 status/inbox/outbox/wait 只看摘要。明确异常或证据不足时先 `status --live` 取最新 turn 的 ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。

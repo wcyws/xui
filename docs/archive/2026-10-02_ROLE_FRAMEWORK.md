@@ -71,3 +71,21 @@
 受控情景通过不保证未来长期不漂移；提示已明确测试边界，Supervisor面对的入口代码很小，PM完成的是文件计算任务，未测试完整产品管理链、全部允许档位、盲测A/B、长上下文或成本收益。模型允许矩阵未变，官方仍支持同thread新turn覆盖model/effort，steer不支持配置覆盖；[官方依据](https://learn.chatgpt.com/docs/app-server)。不把这些结果包装为产品质量或节省百分比。
 
 本机复核材料：`/work/xui/.local/role-mailbox/framework-review-20261002/`下的`live/results.json`、`behavior/*/response.json`、`behavior/supervisor/decision.json`、`behavior-assessment.json`、`closed-role-live-probes.json`、RED/GREEN日志及生产消息箱摘要。正式fixed/final/merge、验收与取版终包见[#1777](https://github.com/wcyws/xui/issues/1777)；不将本地临时测试材料变成第二套规范。仅更新相关canonical和本记录，路由/模板/Zcode镜像不复制终态规则；项目恢复提示按最终合并版本更新，产品继续暂停。
+
+## 生产观测与空闲修正（#1785）
+
+用户启动正式 Supervisor 后，本协作者只读观察 #1779 管理链，没有绑定/接管 SUPERVISOR、联系或打断 PM/Worker。用户最后明确结束等待并授权处理问题，原话见[同轮原文](2026-10-02_USER_ROLE_FRAMEWORK.md#正式项目观测空闲要求与修复授权)。观察没有取得继任接手和前任归档证据，不把结束观察写成自动交接成功。
+
+实际问题与处理：
+
+- 原 Supervisor 在无新阻塞/交付/决定时反复调用约 50 秒 wait，并查询状态、播报仍在工作。已有 inotify 和业务消息筛选，问题不是缺少消息箱；CLI 默认 60 秒，加上“持续推进/高层监控”的空闲边界未明，容易使等待返回变成新一轮无效活动。DELIVERY 统一所有 Role 的可执行工作、事件等待、无活动下级时自然结束和原链续跑；Supervisor route 改为链接此边界。CLI 默认等待延长到 600 秒、事件仍立即返回；保留有限期限以发现未报告运行错误，不添加服务、自动父 turn 或固定汇报。
+- #1779 初始授权写 `active_function_ownership.csv/.md`，实际镜像是 `FUNCTION_CONTRACTS.md`。后续授权已点名正确路径，#1782 实际包含 CSV/MD/API/调用边，未见漏同步。仅补实际文件路径核对与 canonical 导航，不重开已交任务或添加审批层。
+- 本框架对话的 `/tmp/xui-handoff-20261002/project-resume-prompt.md` 仍指向 #1778 前后及已交的 Node 入口缺口；收口时更新最终框架版本、fresh 取版、实际前任和 #1779/#1782/#1784 产品事实，避免重复派工。产品 Supervisor 自己的 `/tmp/xui-manual-handoff-1779/project-resume-prompt.md` 保留原成果。
+
+保留已证实有效的行为：Supervisor 按完整 Node 生产入口选能力目标；Worker 对 checker 继承环境与单配置前提提出代码/Reference 反证，PM 约三分钟处理消息 545，在原授权内冻结 v2 并由原 Worker 继续；产品与必要合同同 PR，PM 独立关键验收后交付，Supervisor 核成果/生命周期而未重跑产品终验。产品证据见 [#1782 固定验收](https://github.com/wcyws/xui/pull/1782#issuecomment-5954407691)，终态见 [#1783 终包](https://github.com/wcyws/xui/issues/1783#issuecomment-5954701518)。本次观察未替代产品技术复验，保留 fixture/受控宿主工具和真实 Core/CLI/同库的证明边界。
+
+原 Supervisor 按其项目对话的“本轮完成我手动交接”自然结束，消息箱阶段为 paused-after-completion，直属角色已 accepted；这是遵守用户边界，不是需修复的自动化故障。初始接手保留旧摘要随后已自然更新，同样不追加全局规则。
+
+验证：23 项框架测试通过；新增真实 SQLite/CLI/inotify 场景覆盖 Supervisor→PM 与 PM→Worker 的 decision/delivered 返回，普通 status 不返回、handled 不重放；既有 blocked/回执静默及终态保护继续通过。独立真实时间探针在旧源码上约 60.17 秒无事件返回（RED），新默认跨过 64.25 秒仍不返回，插入 decision 后约 0.026 秒返回（GREEN）。这只是本机机制实测，不是响应 SLA；没有运行新产品 Role、未重新做模型 A/B，也没有完整 token 成本数据。宿主工具仍可能要求续等调用，不宣称零 token 或未来所有模型始终不漂移。
+
+本地原始事件在 `.local/role-mailbox/framework-observation-20261002/`，RED/GREEN 与测试记录在 `.local/role-mailbox/idle-review-20261002/`；正式固定提交/合并与文档检查证据归 [#1785](https://github.com/wcyws/xui/issues/1785)。这些是证据入口，执行规则仍只有 DELIVERY 与 CODEX_ROLE_WORKFLOW。

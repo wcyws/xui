@@ -227,7 +227,8 @@ class Store:
                 "--phase '当前阶段' --summary '简短状态'\n"
                 "阻塞/待裁决/交付时将 --kind 分别设为 blocked/decision/delivered，"
                 "summary 写问题和影响或交付摘要；用可重复的 --evidence '路径或URL' 引用真实证据。\n"
-                "每次 report 替换当前状态；正常执行不定时汇报；交付仍由直接上级验收。\n")
+                "每次 report 替换当前状态；只在有变化时汇报。空闲等待/自然结束按 "
+                "docs/core/DELIVERY.md 的‘空闲、等待与唤醒’；交付仍由直接上级验收。\n")
 
     def send(self, sender, recipient, key, body, rpc, model=None, effort=None):
         role = self.child(sender, recipient)
@@ -471,7 +472,8 @@ def main():
             p.add_argument("--viewer", required=True)
             p.add_argument("--live", action="store_true", help="Read runtime/latest turn without chat items")
         if name == "wait":
-            p.add_argument("--seconds", type=float, default=60)
+            p.add_argument("--seconds", type=float, default=600,
+                           help="Event wait deadline (default: 600s); ordinary status/receipts do not return")
         if name == "handle":
             p.add_argument("--message", type=int, required=True)
             p.add_argument("--note", required=True)
