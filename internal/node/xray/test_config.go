@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 )
 
 var (
@@ -94,6 +95,16 @@ func (e *TestConfigError) Unwrap() error {
 func TestConfig(binary, configPath string) (TestResult, error) {
 	args := []string{"run", "-test", "-c", configPath}
 	cmd := exec.CommandContext(context.Background(), binary, args...)
+	// Match the managed single-config service: inherited confdir variables
+	// otherwise make Xray append extra files even with an explicit -c.
+	environ := os.Environ()
+	cmd.Env = make([]string, 0, len(environ))
+	for _, entry := range environ {
+		name, _, _ := strings.Cut(entry, "=")
+		if name != "xray.location.confdir" && name != "XRAY_LOCATION_CONFDIR" {
+			cmd.Env = append(cmd.Env, entry)
+		}
+	}
 
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

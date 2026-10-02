@@ -51,7 +51,7 @@ PM 原位批准在现有 `internal/node/xray/test_config.go` 必要单配置适�
 
 ## 交付证据
 
-Worker 实现于本任务允许的 `internal/node/{deploy,agent,xray,ipc/common,ipc/deployment}` 与 `cmd/xnode`。公共运输/退出等待提交为 `4521107add0ccd0c6ee7bb0cfd0423332c6b2e5c`；其余提交由交付终包列出，PM 独立验收、合并与归档事实仍归 Issue/PR。
+Worker 实现于本任务允许的 `internal/node/{deploy,agent,xray,ipc/common,ipc/deployment}` 与 `cmd/xnode`。公共运输/退出等待提交为 `4521107add0ccd0c6ee7bb0cfd0423332c6b2e5c`，生产组装/CLI/真实验证为 `1643c9b1`；v2 checker 适配提交由交付终包列出，PM 独立验收、合并与归档事实仍归 Issue/PR。
 
 实际调用链为 `xnode deploy apply` → 原 command NDJSON/UDS → `RunAgent` 注册的 `NewApplyHandler` → 一个共享 `ApplyService` → 同库 repositories 的原 `ApplyMatchedBundle`。service 持锁接收 0400 私有原字节、读取 binding、Apply/必要恢复及形成 Go 结果，结束只清自己的 received 文件；每次 Previous=nil。handler 仅编码冻结安全投影，失败仍返回原 Go cause 的包装与有效 data。Agent 取消/监听失败时关闭连接并等待 handler，完成后才关闭 DB。
 
@@ -64,7 +64,7 @@ XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray \
   go test ./cmd/xnode -run '^TestDeployApplyProductionCLI$' -count=1 -v
 ```
 
-该单一集成场景已实际通过：生产注册/CLI/UDS/同库 F01/Install/F05/策略/来源/record 成功；实际 HandlerService 用户仅允许 keep；checker 拒绝保持有效文件、策略、精确周期/累计/raw 与执行报告且返回 unknown/空 running ID；接收及歧义 binding 失败不造身份/阶段；候选真实 RemoveInbound 后写报告的受控 SQLite trigger 拒绝使 Actions=1、Recorded=3、Complete=false，真实恢复 Complete=true，但 CLI 输出 ok=false 后非零；两个建立连接的真实 CLI 请求串行完成，期间 snapshot 仍可服务；上传源在接收后改写不影响本次 Apply 或 exact retained wire，own received 临时文件已清理。
+该单一集成场景已实际通过：两个继承 confdir 变量指向带真实无效 Core 配置的目录，原官方直接 checker 因额外文件拒绝，而 production checker/固定 service 只检查运行本次候选；生产注册/CLI/UDS/同库 F01/Install/F05/策略/来源/record 成功；实际 HandlerService 用户仅允许 keep；checker 拒绝保持有效文件、策略、精确周期/累计/raw 与执行报告且返回 unknown/空 running ID；接收及歧义 binding 失败不造身份/阶段；候选真实 RemoveInbound 后写报告的受控 SQLite trigger 拒绝使 Actions=1、Recorded=3、Complete=false，真实恢复 Complete=true，但 CLI 输出 ok=false 后非零；两个建立连接的真实 CLI 请求串行完成，期间 snapshot 仍可服务；上传源在接收后改写不影响本次 Apply 或 exact retained wire，own received 临时文件已清理。
 
 受控边界：fixture 提供真实 Bundle v2/七字段策略和准确计数，未执行完整 compiler/中心编排。仅 busctl/systemctl 被 PATH 中的受控工具替换，以隔离宿主服务管理；工具从生产 UnitInstaller 写出的 unit 读取加载 argv，启动**原官方 binary**，Core checker/process/proc/API、RunAgent/service/repositories/Apply/恢复均为 production。CLI 在私有 chroot 中使用原 canonical config；RunAgent 的 socket 指向该 chroot 的实际同一 UDS。测试需要 root、go/chroot/python3；仅在 `/etc/systemd/system/xray.service` 原本不存在时创建自己的 unit，结束移除；存在的宿主 unit 不覆盖，宿主 daemon 不操作。此证据不宣称实际宿主 systemd、Bootstrap writer 或中心 Push 已闭合。
 
@@ -72,4 +72,6 @@ XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray \
 
 Reference 实读：本地 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 main/run.go（显式配置仍会追加 confdir）；[Xray-install 固定源码](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh#L527) 的 install_startup_service_file（采用 service 显式绑定来源，拒绝默认路径/多实例/confdir）；[systemd typed ExecStart](https://github.com/systemd/systemd/blob/v257/man/org.freedesktop.systemd1.xml) 与 [busctl JSON 编码](https://github.com/systemd/systemd/blob/v257/src/busctl/busctl.c)（采用 typed argv，避免拆分显示文本导致空格路径歧义）。
 
-当前唯一前提反证已报 PM：原 TestConfig 继承 Agent confdir 环境会额外加载文件，最小建议仅清两种 confdir 变量；待 PM 原位回执后完成该适配与最终交付。PM 所有领域/API/catalog 接续仍由 PM 单写，Worker 不扩大文档权限。
+唯一前提反证 #545 已按 PM 指令 checker-env-1779-002 原位解决：本树已读取 source `12529b527efce21af0b7e3557f502d37242502b0` 并集成冻结 v2 为 `d5a742bd37266b41d51f4ca7ac509919f4d1cd96`，checker 仅清上述两变量，其他环境/args/公开结果/cause 保持。手动交接文档 source `d88bfa9e` 经 PM `520ec3c2` 的两文件提交集成为 `10608c9a`，相关事实均已回执。无新增债/越权业务删除。
+
+PM 单写的同步位置：N01-F01 增真实 deploy 注册/同库 caller 与在途 handler 完成后关 DB；N02-F03/public unary 增有效 partial data 与安全 error 共存（runtime.status 原 valid JSON null 失败现在也保留）；N02-F09 的输入为唯一 bundle_path，输出为本文安全对象，真实 callee 为共享 ApplyService/ApplyMatchedBundle；N08-F06 生产 caller/共享窗口与本条真实关键路径取代仅测试 caller 的状态。相关 README/API/catalog/直接边及已获准 N08-F06 test 单元格由 PM 同步，Worker 不扩大文档权限。中心 Prepare/Push/Finalize、结果未知确认与完整 compiler 仍归接续 owner，本结果不宣称这些能力完成。

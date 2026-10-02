@@ -128,6 +128,19 @@ func TestDeployApplyProductionCLI(t *testing.T) {
 	}
 	writeDeployFixture(t, active, config)
 	setupDeployServiceTools(t, root, apiAddress)
+	// An inherited confdir contains a genuinely invalid extra Xray file. The
+	// unchanged official checker fails with this environment; production
+	// TestConfig and the fixed service must both check/run only the candidate.
+	confdir := filepath.Join(root, "agent-confdir")
+	if err := os.Mkdir(confdir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	writeDeployFixture(t, filepath.Join(confdir, "extra.json"), []byte(`{"outbounds":[{"protocol":"invalid-extra-protocol"}]}`))
+	t.Setenv("xray.location.confdir", confdir)
+	t.Setenv("XRAY_LOCATION_CONFDIR", confdir)
+	if output, err := exec.Command(binary, "run", "-test", "-c", active).CombinedOutput(); err == nil || !bytes.Contains(output, []byte("invalid-extra-protocol")) {
+		t.Fatalf("official checker did not demonstrate inherited extra-file failure: %v %s", err, output)
+	}
 	if err := install.NewUnitInstaller().BindXrayService(binary, active); err != nil {
 		t.Fatal(err)
 	}
@@ -202,7 +215,7 @@ func TestDeployApplyProductionCLI(t *testing.T) {
 	if got, err := deploy.ReadCurrentBundle(dbPath, stateslots.NewRunningConfigRepo(db), configured); err != nil || got.RevisionID != "initial" || !bytes.Equal(got.CompleteConfig, config) {
 		t.Fatalf("real source/record: %+v %v", got, err)
 	}
-	t.Log("production CLI→RunAgent registry→same-DB F01/Apply/F05→official Core/proc/API→policy/source/record: PASS")
+	t.Log("production CLI→RunAgent registry→same-DB F01/Apply/F05→official Core/proc/API→policy/source/record, with both inherited confdir variables excluded from checker: PASS")
 
 	beforeFile, _ := os.ReadFile(active)
 	beforeReports, _ := enforcement.NewEnforcementRepo(db).List()
