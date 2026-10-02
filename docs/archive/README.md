@@ -10,6 +10,8 @@
 
 ## 用户原始表达
 
+- [2026-10-02 自动迭代原文](2026-10-02_USER_AUTOMATIC_ITERATION.md)：持续推进直到文档停止条件；[执行记录](2026-10-02_AUTOMATIC_ITERATION.md)。
+
 - [2026-10-01 限制评估后手动接续原文](2026-10-01_USER_AFTER_EVALUATE_TAKEOVER.md)：继续下一片真实产品，完成后手动交接；[执行记录](2026-10-01_AFTER_EVALUATE_CONTINUATION.md)。
 
 - [2026-10-01 收到策略拒绝后正式接续原文](2026-10-01_USER_POLICY_REJECTION_TAKEOVER.md)：真实fresh/自然交权后接管，继续新PM08最薄产品；[执行记录](2026-10-01_POLICY_REJECTION_CONTINUATION.md)。
