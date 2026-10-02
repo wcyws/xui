@@ -72,7 +72,12 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 - Reference 实读固定 `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`，manifest 五文件 SHA256 全相符：XrayPage advanced 分组/JsonEditor 与显式 Save；useXraySetting 的 saveMut POST、成功标记及 invalidate 查询；controller get/update、service SaveXraySetting 和 setting getSetting/saveSetting/GetXrayConfigTemplate。采用完整分组文本、显式保存、数据库重读及错误保留；拒绝保存即 RestartXray、read healing/unwrap、默认模板与保存修复。XUI 中保存不运行 Core，未配置态不补默认。
 - 第一步接入 `ApiClient.getDraft/patchDraft/validateDraft/compileDraft`，原 unavailable/mock 显式不可用；真实注册和同库 BuildController→PM17/PM04→IR/Compiler 已实读。TypeScript 保 PM17 carrier 原大小写、protocol arms 及完整十二字段编译结果；不加入 managed ClientRefs。
 - 保真直接依赖仅新增锁定 `lossless-json@4.3.0`，其他依赖锁未变；采用 parse/stringify 的所有 number 文本保存功能，见[官方 API](https://github.com/josdejong/lossless-json#parse-and-stringify)。响应不经普通 response.json，PATCH 不经普通 stringify，raw false/0/null 和大整数/小数词法保持；不引入表单/schema 框架。
-- 第一步 `cd web && npm run typecheck`、`node web/tests/restApiClient.contract.test.mjs`、`git diff --check` PASS；公共 REST seam 证明四 endpoint、路径编码、GET 无 body、POST `{}`、PATCH 可选组与 raw 三态大数、valid:false、完整回包/error/code/requestId/details。页面实现与最终证据继续在本章节更新。
+- 第一步 `cd web && npm run typecheck`、`node web/tests/restApiClient.contract.test.mjs`、`git diff --check` PASS；公共 REST seam 证明四 endpoint、路径编码、GET 无 body、POST `{}`、PATCH 可选组与 raw 三态大数、valid:false、完整回包/error/code/requestId/details。第一提交 `8f98731f`。
+
+- 页面在现有 `/xray`、`/nodes/:nodeId/xray` 内新增独立 Workspace：真实持久 Node 选择→完整四组 typed 文本编辑→显式 Save→显式 Reload→保存内容的 validate/compile。原 snapshot/live-task function/JSX/hooks 与授权起点逐字比较保持，仅插入工作区调用，旧 unavailable 不遮挡新区域。
+- 清楚显示本地未保存、中心保存、只读 version/time/applied 标识、模型校验结果及本次后端读取预览；不会给 compile 编造 source version。编辑/保存/读取及新操作立即清除旧校验/预览；语法错误不发送 Save，失败保留用户文本，valid:false 为失败。完整 final JSON/maps/warnings/validation/trace 与 node_clients 原顺序只读可见。无默认填充/自动保存/重试/Push/身份或策略写入。
+- 最终 ordinary 检查：`cd web && npm run typecheck && npm run build`、`node web/tests/restApiClient.contract.test.mjs`、`node web/tests/XrayPage.component.test.mjs`、`git diff --check` 全 PASS；新增组件公共 seam 实际通过 restApiClient，但 HTTP transport 为模拟，未冒称生产 Compiler/SQLite 验收。PM 仍须亲验约定的 production 嵌入 SPA→SQLite/PM04/IR/Compiler 及进程重开。
+- 本地证据 `/work/xui/.worktrees/worker-pm16-draft-workspace-1797/.local/pm16-1797/verification.md`；原 Reference五文件 hash 核验与采用/拒绝见上。提交顺序、exact final committed head 由提交后生成的同目录 `final-delivery.json` 和 role-mailbox delivered 唯一记录，无分支/PR/合并操作。
 
 ## PM独立验收与交付
 

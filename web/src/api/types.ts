@@ -523,7 +523,12 @@ export interface DraftDocument {
   core: DraftCore;
   raw_patch: DraftRawPatch;
 }
-export type DraftPatch = Partial<Pick<DraftDocument, 'inbounds' | 'outbounds' | 'core' | 'raw_patch'>>;
+export interface DraftPatch {
+  inbounds?: DraftInbound[];
+  outbounds?: DraftOutbound[];
+  core?: Partial<DraftCore>;
+  raw_patch?: DraftRawPatch;
+}
 export interface NodeDraft {
   node_id: string;
   draft_version: DraftNumber;

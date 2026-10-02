@@ -530,3 +530,14 @@ a:hover {
   border: 1px dashed var(--border);
   border-radius: var(--radius);
 }
+
+/* Persisted Draft workspace */
+.draft-node-selector, .draft-group { display: flex; flex-direction: column; gap: 8px; }
+.draft-node-selector select { padding: 8px; max-width: 100%; }
+.draft-editor { margin-top: 16px; }
+.draft-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.draft-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.draft-group textarea { width: 100%; min-height: 240px; resize: vertical; padding: 12px; font-family: var(--mono); font-size: 13px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+.draft-json { overflow: auto; max-height: 600px; padding: 12px; font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.draft-edit-error { color: var(--bad); }
+@media (max-width: 760px) { .draft-groups { grid-template-columns: minmax(0, 1fr); } }

@@ -1,5 +1,6 @@
 /**
- * Xray page skeleton. Reads a node id from the route, loads node detail + the
+ * Persisted Draft workspace plus the existing read-only snapshot/live-task UI.
+ * The snapshot reads a node id from the route, loads node detail + the
  * Xray config snapshot from the ApiClient boundary, and renders inbounds /
  * outbounds read-only. The UI never assembles Xray JSON.
  *
@@ -7,11 +8,189 @@
  * phase/log presentation components demonstrate streaming behavior.
  */
 
-import { Link, useParams } from 'react-router-dom';
-import { useNode, useXrayConfig } from '../hooks/useApiData';
+import { useEffect, useMemo, useState } from 'react';
+import { parse, stringify } from 'lossless-json';
+import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation } from '../api';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
 import { useWatchTask } from '../hooks/useWatchTask';
 import { useTasks } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, Logs, PageHeader, Pill, Spinner, TaskPhases } from '../components';
+
+const draftGroups = ['inbounds', 'outbounds', 'core', 'raw_patch'] as const;
+type DraftGroup = typeof draftGroups[number];
+type DraftTexts = Record<DraftGroup, string>;
+const jsonText = (value: unknown) => stringify(value, null, 2) ?? 'null';
+const draftTexts = (draft: NodeDraft): DraftTexts => ({
+  inbounds: jsonText(draft.document.inbounds), outbounds: jsonText(draft.document.outbounds),
+  core: jsonText(draft.document.core), raw_patch: jsonText(draft.document.raw_patch),
+});
+
+function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
+  const nodes = useNodes();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const selected = nodes.data?.find((node) => node.id === nodeId);
+  return (
+    <section className="panel draft-workspace" aria-label="Draft workspace">
+      <h2>Draft workspace</h2>
+      <p className="muted">Edit the central Draft. Saving and previewing do not apply it to the node.</p>
+      {nodes.loading ? <Spinner label="Loading saved nodes…" /> : null}
+      {nodes.error ? <ErrorBlock error={nodes.error} title="Failed to load saved nodes" /> : null}
+      <label className="draft-node-selector">
+        Saved Node
+        <select value={selected?.id ?? ''} disabled={busy || nodes.loading || !!nodes.error}
+          onChange={(event) => navigate(event.target.value
+            ? `/nodes/${encodeURIComponent(event.target.value)}/xray` : '/xray')}>
+          <option value="">Select a saved node</option>
+          {nodes.data?.map((node) => <option key={node.id} value={node.id}>{node.alias} · {node.host} ({node.id})</option>)}
+        </select>
+      </label>
+      {nodes.data?.length === 0 ? <EmptyState>No saved nodes.</EmptyState> : null}
+      {nodeId && nodes.data && !selected ? <EmptyState>Selected node is not in the saved Node list.</EmptyState> : null}
+      {selected ? <DraftEditor key={selected.id} nodeId={selected.id} onBusy={setBusy} /> : null}
+    </section>
+  );
+}
+
+function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolean) => void }) {
+  const client = useApiClient();
+  const [view, setView] = useState<DraftView | null>(null);
+  const [texts, setTexts] = useState<DraftTexts | null>(null);
+  const [pending, setPending] = useState<string | null>('Loading saved Draft');
+  const [error, setError] = useState<ApiError | null>(null);
+  const [validation, setValidation] = useState<DraftValidation | null>(null);
+  const [preview, setPreview] = useState<DraftCompilation | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  function acceptView(next: DraftView) {
+    setView(next);
+    setTexts(draftTexts(next.draft));
+    setSaved(false);
+  }
+  useEffect(() => {
+    let active = true;
+    onBusy(true);
+    client.getDraft(nodeId).then((result) => {
+      if (!active) return;
+      if (result.ok) acceptView(result.value);
+      else setError(result.error);
+      setPending(null);
+      onBusy(false);
+    });
+    return () => { active = false; onBusy(false); };
+  }, [client, nodeId, onBusy]);
+
+  const baseline = view ? draftTexts(view.draft) : null;
+  const changed = draftGroups.filter((group) => texts && texts[group] !== baseline?.[group]);
+  const edits = useMemo(() => {
+    const patch: DraftPatch = {};
+    const errors: Partial<Record<DraftGroup, string>> = {};
+    if (texts) for (const group of draftGroups) {
+      try {
+        const value = parse(texts[group]);
+        if (texts[group] !== baseline?.[group]) Object.assign(patch, { [group]: value });
+      } catch (cause) {
+        errors[group] = cause instanceof Error ? cause.message : String(cause);
+      }
+    }
+    return { patch, errors };
+  }, [texts, view]);
+
+  function begin(label: string) {
+    setPending(label);
+    onBusy(true);
+    setError(null);
+    setValidation(null);
+    setPreview(null);
+  }
+  function finish() { setPending(null); onBusy(false); }
+  async function reload() {
+    begin('Reading saved Draft');
+    const result = await client.getDraft(nodeId);
+    if (result.ok) acceptView(result.value);
+    else setError(result.error);
+    finish();
+  }
+  async function save() {
+    begin('Saving Draft');
+    const result = await client.patchDraft(nodeId, edits.patch);
+    if (result.ok && view) {
+      acceptView({ ...view, draft: result.value });
+      setSaved(true);
+    }
+    else if (!result.ok) setError(result.error);
+    finish();
+  }
+  async function validate() {
+    begin('Validating saved Draft');
+    const result = await client.validateDraft(nodeId);
+    if (result.ok) setValidation(result.value);
+    else setError(result.error);
+    finish();
+  }
+  async function compile() {
+    begin('Compiling saved Draft');
+    const result = await client.compileDraft(nodeId);
+    if (result.ok) setPreview(result.value);
+    else setError(result.error);
+    finish();
+  }
+  return (
+    <div className="draft-editor">
+      <div className="draft-actions">
+        <button type="button" disabled={!!pending} onClick={reload}>Reload saved Draft</button>
+        <button type="button" disabled={!!pending || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
+        <button type="button" disabled={!!pending || !view} onClick={validate}>Validate saved Draft</button>
+        <button type="button" disabled={!!pending || !view} onClick={compile}>Compile saved Draft</button>
+        <Link className="link-button" to="/deployments">Open explicit Push</Link>
+      </div>
+      {pending ? <Spinner label={`${pending}…`} /> : null}
+      {error ? <>
+        <ErrorBlock error={error} title="Draft operation failed" />
+        <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
+      </> : null}
+      {view && texts ? <>
+        <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; these changes have not been applied by this workspace.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
+        <p className="muted">Reload replaces local edits. Save replaces only changed groups. Validate and Compile each read the backend saved Draft; they do not save local edits.</p>
+        <dl className="kv">
+          <dt>node_id</dt><dd className="mono">{view.draft.node_id}</dd>
+          <dt>draft_version</dt><dd>{String(view.draft.draft_version)}</dd>
+          <dt>created_at</dt><dd>{view.draft.created_at}</dd>
+          <dt>updated_at</dt><dd>{view.draft.updated_at}</dd>
+          <dt>last_applied_revision</dt><dd className="mono">{view.draft.last_applied_revision || 'None confirmed'}</dd>
+        </dl>
+        <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
+        <div className="draft-groups">
+          {draftGroups.map((group) => <label className="draft-group" key={group}>
+            <span>{group}{changed.includes(group) ? ' · unsaved' : ''}</span>
+            <textarea aria-label={group} spellCheck={false} disabled={!!pending} value={texts[group]}
+              onChange={(event) => {
+                setTexts({ ...texts, [group]: event.target.value });
+                setValidation(null);
+                setPreview(null);
+              }} />
+            {edits.errors[group] ? <span role="alert" className="draft-edit-error">JSON edit error: {edits.errors[group]}</span> : null}
+          </label>)}
+        </div>
+        <p className="muted">Raw patch: present=false/value=null removes it; present=true/value=null is explicit JSON null. Keep provider field names and complete typed groups. Managed clients and bindings are read-only.</p>
+        <details><summary>Node clients (read-only, provider order)</summary><pre className="draft-json">{jsonText(view.node_clients)}</pre></details>
+      </> : null}
+      {validation ? <section aria-label="Saved Draft validation">
+        <h3>Saved Draft validation</h3>
+        <Pill tone={validation.valid ? 'good' : 'bad'}>{validation.valid ? 'Model validation passed' : 'Model validation failed'}</Pill>
+        <p className="muted">Backend read for this request. Model validation does not establish compilation or node application.</p>
+        <pre className="draft-json">{jsonText(validation)}</pre>
+      </section> : null}
+      {preview ? <section aria-label="Compiled Draft preview">
+        <h3>Final JSON preview</h3>
+        <p className="muted">This request's backend read; no source Draft version is provided. Local edits are not included. No revision or node application was created.</p>
+        <pre className="draft-json" aria-label="Final compiled JSON">{jsonText(preview.json)}</pre>
+        <details><summary>Complete compiler result, maps, warnings, validation and trace</summary><pre className="draft-json">{jsonText(preview)}</pre></details>
+      </section> : null}
+    </div>
+  );
+}
 
 function findRunningTaskForNode(tasks: ReturnType<typeof useTasks>['data'], nodeId: string) {
   return tasks?.find((t) => t.target === nodeId && t.state === 'running');
@@ -36,6 +215,8 @@ export function XrayPage() {
           </Link>
         }
       />
+
+      <DraftWorkspace nodeId={nodeId} />
 
       {!nodeId ? (
         <EmptyState>No node selected.</EmptyState>
