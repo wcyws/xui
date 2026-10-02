@@ -23,3 +23,7 @@ Reference实际读固定Xray-core `5ca6f4b7` main/run.go73–108、1Panel `e7ef3
 指定保留node-traffic PM树clean detached当前main，继续移交新PM，不因名称另建替代树；c002实际clean、HEAD9dbd7b90且锁保留。六PM17 refs、旧stack bundle及其他历史native树/role-probe/共享.local按原保全保持。fresh40remote heads/35openPR，四无PRheads均既有指定zcode docs-mirror与PM17 F21/F22/F23，无新孤儿。
 
 Zcode四公开label Issue/PR均空，Reserve287/288/289/292仍OPEN且无本片新ReferenceID/UI DTO/PM16 brief/PM15 formatter，Apply/enforcement禁投，none。自然核对，不为队列找活、不等待或声称后台通知。
+
+## 正式PM启动
+
+PM08-1770 thread `01a0fbd3-8d0d-7750-b852-421699c39ce6` / 首turn `01a0fbd3-8e19-7a80-8bbf-319bbb3baf2a`，从指定原PM树clean `6bfbc8d4`、唯一branch `codex/pm08-n08-f06-next-1770`启动。App Server与turn_context双核Sol/max、danger-full-access/never/cwd，rollout落盘、modelProviders=[]列表可见。初始四global已由创建者分配；PM完整阅读与实际取版回执待返回，创建不代替完成。全局唯一[草稿PR #1771](https://github.com/wcyws/xui/pull/1771)。
