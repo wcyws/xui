@@ -1,0 +1,75 @@
+# 真实 Draft 网页工作区 — #1797
+
+## 目标、职责与派遣
+
+合同 v1，产品源基线 `2136b36affa77440b5062458667b80062a400963`；唯一实现 branch `codex/pm16-draft-workspace-1797`，唯一产品 PR由 PM 创建并在 #1797/#5 登记。
+Owner/integrating PM `PM16-1797`，直接上级 `SUPERVISOR`；唯一 Worker `WORKER-PM16-1797`，直接上级 `PM16-1797`。目标 [#1797](https://github.com/wcyws/xui/issues/1797)，领域 tracking [#5](https://github.com/wcyws/xui/issues/5)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。
+
+可验收结果：现有 `/xray` 与 `/nodes/:nodeId/xray` 上选择持久 Node，编辑四组 typed Draft，显式保存并重读，刷新/DB重开保持编辑，显式校验并查看真实 Compiler 最终 JSON。之后可另行进入 `/deployments` 显式 Push。本次是 C29-F04 的生产消费子集，直接消费 C02-F08/F17/F18/F19/F20；完整协议分栏、Client/Binding管理、Diff/Revision/Rollback仍未完成。
+
+PM assigned `/work/xui/.worktrees/pm16-draft-workspace-1797`。Worker assigned `/work/xui/.worktrees/worker-pm16-draft-workspace-1797`，由 PM 从包含本冻结合同的提交分配 **detached** 工作树；这是当前 DELIVERY 允许的明确模式，不创建第二 branch/PR。Worker 返回小步已验证 commits，由 PM 串行集成到唯一 branch。冻结 exact commit、真实 thread/turn 和配置在 #1797/#5 的启动回执与 PM `.local/pm16-1797/worker-created.json`。
+
+Worker 初始 `gpt-6.1-sol/high`、never/full：普通跨前后端 consumer 的内聚实现用默认档；如自然新 turn 的实际难点需要升档，PM按 current DELIVERY 在原 thread内决定，禁止中断重建/恢复 accepted Role。PM actual `gpt-6.1-sol/max`，本轮是新目标新 Session。
+
+通信仅 `/work/xui/tools/role-mailbox/role-mailbox`，消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`；本人与上级标识如上，操作按 [CODEX_ROLE_WORKFLOW通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。Worker首核实际env/config/auth权限/版本、thread/turn/model/effort/never-full、assigned detached/HEAD/allowlist后 `report --kind status`。只管理自己，无辅助agent授权。
+
+## current合同与真实依赖
+
+启动 [docs/README唯一链](../../../README.md) → USER_REQUIREMENTS/DELIVERY → 本任务；完整读本文件及 [PM16 current](../README.md)/[WEB](../WEB.md)。产品完整读取 PRODUCT“高级配置与用户身份”“中心保存与节点应用”“Agent配置合同”；框架读取 ARCHITECTURE“总体框架”“Xray配置有单一生成路径”“依赖方向”。四 Draft HTTP合同按 [API_COMMANDS](../../../catalog/API_COMMANDS.md#c02-f17-draft-get-http冻结)、PM17 README当前领域合同和下游示例读取；本任务消费合同不得改变 provider wire。
+
+实际 provider/consumer：App 默认 `restApiClient` →现有 Xray routes →真实 Node list →GET/PATCH Draft → Controller同库真实PM17 Draft/PM04身份 →validate BuildNodeIR →compile同次保存模型/身份 BuildNodeIR/CompileNode →完整 JSON/maps/warnings/validation/trace。必要源码完整适用内容：`internal/controller/app/controller.go` 与 `httpapi/router.go` 的真实注册；`httpapi/drafts/{get,handler,validate,compile}.go`；`drafts/{document,types,get,patch,validate,preview,frozen_compilation}.go`；`store/drafts/{repository,save}.go`；`clients/list_node_clients.go`。nested carrier按 `types.go` 实际引用的 transport/security/advanced/outbound/ir structs 与 JSON tags，普通实现不能改大小写、漏原字段或做另一套schema。全部是只读既有provider；#1790/#1794仅定位依赖，不重做 Apply/Push验收。
+
+## 完整消费行为
+
+1. 公共 REST/动作边界：保留 `ok/request_id/data` 或 `error{code,message,details?}`；每次显式操作一次 same-origin fetch，Node ID 用路径编码，GET 无 body，PATCH JSON，validate/compile 固定 `{}`。ApiClient 返回既有 `Result<T>`，保 backend code/requestId/details，网络/无效响应显示实际错误；不应用 retry、polling、自动保存或 Push、mock fallback。选择来自真实持久 Node list（id/alias/host/ssh_port/credential_id/created_at/updated_at），不为当前缺失的 NodeDetail 造 online/region/版本。
+2. **GET**：200 `DraftView{draft,node_clients}`。`draft` 是 `{node_id,draft_version,document,created_at,updated_at,last_applied_revision}`。Document schema 固定 `xui-draft/v1`，为 `{schema_version,inbounds,outbounds,core,raw_patch}`；Core 为 `{core_type,target_version,api_address}`；RawPatch 为 `{present,value}`。缺 Draft 由 F21 创建 version1、空列表、Core 三空字段、present=false/value=null 的未配置态；不补 API、Core、版本、监听、用户或 Profile 默认。F08 后续失败可保留已经提交的初始化，不能声称 GET 全过程原子回滚。已有 Draft GET 不写。
+3. **nested carrier**：完全消费现有 `internal/controller/drafts/types.go` 与 F21 当前 typed 合同，不自造第二 schema。Inbound 编辑组保 `id/tag/protocol/listen/port/profile_refs/default_outbound_id/traffic_policy_ref/protocol_config/ui_only_fields/transport/security/sockopt/final_mask/xmux`；排除 managed Clients/ClientRefs 凭据副本。Outbound 是展平 neutral `ir.OutboundConfig` 加 `sockopt/xmux/mux/freedom/vless/hysteria2/wireguard/socks/http/blackhole` 的既有 typed arms，原未编辑字段、值、大小写和引用保持。`transport.Config`/`SecurityConfig` 等内层当前使用 `Kind/Raw/XHTTP/WS/GRPC/Hysteria`、`Kind/TLS/Reality`，不能擅自全转 snake_case。node_clients 当前实际为 `ClientID/Binding/XrayUserStatIdentity`，Binding 为 `NodeID/ClientID/InboundIDs/Enabled/CreatedAt/UpdatedAt`，原顺序只读展示，无协议认证凭据，不写入 Document。全局 Client/绑定、Quota/Traffic Policy 无本次 setter。
+4. **PATCH**：只发四个可选组 `inbounds/outbounds/core/raw_patch`，沿 typed carrier；省略保留，显式完整值整组替换，`[]` 可清空；Core `{}` 合法未配置，组值 `null` 及顶层 null 拒绝。`{}` 合法且仍保存加一；新行首次 patch 为 version2。node_id/schema_version/draft_version/timestamps/last_applied_revision 不属于 Patch，不加别名或覆盖语义；unknown 依现有 handler 忽略，不自行改服务接受策略。F21读取→显式替换→已读 version+1→F22 真保存，两个 repo 调用无跨调用事务/CAS/并发合并承诺。成功200返回数据库实际 Draft，保原 applied ID、CreatedAt，本次 UpdatedAt；保存不 Push、不编译、不改身份/策略或节点状态。
+5. **RawPatch/精度**：外组省略表示保留；`{"present":false,"value":null}` 表示取消；`{"present":true,"value":null}` 是显式 JSON null；`{"present":true,"value":<JSON>}` 原值保存。未知于编辑器的现存 typed 字段不得因打开再保存丢失；raw patch 的大整数 number 文本、false/0/null 不能被 JS 普通 parse/stringify 舍入或重写。保真 JSON/text 的最小实现由 PM16 自主选择；不为本次引入通用 schema/表单生成框架。高级 patch 不得绕开中心 managed 身份；实际 compiler 检查照常返回真实错误。
+6. **validate**：POST `{}`，读的是后端已保存 Draft，不验证浏览器未保存文本，也不暗中保存。200 success data 是 `{valid,findings}`；配置失败仍可能 `ok:true,valid:false` 并含首个真实 finding，不能只看 envelope.ok。finding 为 `severity/code/message` 和可选 `object_id/object_type/path`；warning/路径原样，不承诺聚合全部错误。读取/事务故障没有报告，走 common error；缺 Draft404且不创建。模型校验不运行 Compiler，不表示 Core/API/raw patch/Push 检查已通过。
+7. **compile**：POST `{}`，目标/Core/API/patch 全取同次保存 Document，无 browser override。200 data 完整保留十二字段 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json` 是最终 JSON 对象，不是 base64/string 文件，不由 Web 重编译或根据 maps 拼回。maps 内层当前是 `ClientID/CoreEmail`、`InboundID/Tag/Protocol/ClientIDs`、`OutboundID/Tag/Protocol`；warnings 用 `code/message/object_id?/path?`，Validation 同上述 report，Trace 是 provider 原对象。成功失败均不创建/保存 Draft、改 version/time/applied、生成 revision 或 Push。缺 Profile 保真实 resolver 错误，不补假 Profile、不静默清引用。一个 validate 和另一个 compile 是两次独立后端读取，不能冒称跨请求原子快照。
+8. **错误和 UI 状态**：坏 JSON/类型/尾随值经 backend 为400 `API_BAD_JSON`；通用 invalid400 `INVALID_ARGUMENT`、missing404 `NOT_FOUND`、unavailable503 `UNAVAILABLE`，私有码/未知500 `INTERNAL_ERROR`，保当前 common 映射而不新增 `API_DRAFT_*` code。浏览器 JSON 语法未完成时显示编辑错误并保文本，不发送坏 Save；保存失败保用户文本，不标已保存；validate/compile 错误不制造成功产物。明确分开本地未保存、中心保存、校验通过、编译预览和最近确认应用标识。`last_applied_revision` 非空不足以证明当前新编辑已应用；compile 回包没有源 Draft version 字段，不给它捏造版本绑定。显示为本次后端读取预览，后续编辑/保存使旧预览不能冒充新内容。实际 applied 继续只取已有 Push/Task 后端事实。
+
+上述合同沿 current PRODUCT、PM17 README、API_COMMANDS 四段和实际 DTO；普通 editor 技术选择不需要用户再设计界面。保留既有 mock/rich UI 的业务代码；新增真实工作区不能被旧 getNode/getXrayConfig unavailable 遮挡。若 PM 决定删除旧业务区域，仍须沿原链遵守用户删除确认，本推荐没有该删除授权。
+
+
+## 写入范围与冲突
+
+Worker允许产品写入仅：
+
+- `web/src/pages/XrayPage.tsx`；
+- `web/src/api/ApiClient.ts`、`types.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`mockApiClient.ts`、`index.ts`；
+- `web/src/styles.css`；
+- `web/tests/restApiClient.contract.test.mjs`、`web/tests/XrayPage.component.test.mjs`（新）；
+- `web/package.json`、`web/package-lock.json`仅在保真 JSON 确需直接依赖时，不升级无关依赖。
+
+Worker仅在本任务“Worker证据”章节记录实际实现、Reference、验证/commits/证据入口；自有 ignored `.local/` 和现有 build ignored产物可写。PM 单写 README/WEB、本任务其他章节与以下授权catalog，共同进入同一产品PR。
+
+PM catalog逐字段权限：`active_function_ownership.csv`/`FUNCTION_CONTRACTS.md` 中 C29-F04仅 input/output/calls/responsibility/debug_event/test/state_contract镜像，保完整后续目标，不改owner/points；C02-F08/F17/F18/F19/F20仅called_by_or_actor/Caller加入C29-F04，F18 output另补已有last_applied_revision；C10-F02仅debug_event/Result-debug纠正schema/NodeID/Version/time不属于Patch、显式Core整组替换、未提交保留、不隐式改target/API/不填默认。`active_call_edges.csv`仅 C29-F04→C02-F08/F17/F18/F19/F20五条直接边新增/去重；F08 callee永久PM02，四Draft callee永久PM17。`API_COMMANDS.md`仅四Draft endpoint增加Web consumer和Save/preview边界，不改wire。Supervisor已明确补授权真实Node选择F08边，以此为准。
+
+禁止其他 tracked，尤其 cmd/internal/migrations/Go/shared contracts、其他pages/App/router、全局 PRODUCT/ARCHITECTURE/STATUS/DELIVERY、module map/reference manifest、旧stack/保全树/refs/bundles。无业务代码删除授权，保原rich snapshot/live Task/mock；新真实工作区不能被旧unavailable遮挡。新增 tracked路径若确需先给PM精确理由，PM沿Supervisor取得授权。禁止Bootstrap、Agent周期、资格同步、Profile provider、Diff/Revision/Rollback、丰富协议表单、unknown现场证明或跨调用成功cache。
+
+conflict keys：`web.ApiClient.Draft`、`web.restApiClient`、`web.XrayPage`、`web.raw_patch.number_presence`及上述精确catalog字段/五条边/四API consumer文本。package两文件只在确需保真直接依赖时触碰；四Dependabot交集不同时合并、不接管。未授权删除/关键业务/ownership冲突按Worker→PM→Supervisor；错误前提带反证在原任务纠正，独立工作继续。
+
+## Reference与实现自主性
+
+PM已核定实读 MHSanaei/3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/pages/xray/XrayPage.tsx`（advanced组编辑/Save）、`frontend/src/hooks/useXraySetting.ts`（显式POST、保存后保存标记/重新查询）、`internal/web/controller/xray_setting.go`、`internal/web/service/{xray_setting,setting}.go`（真实保存/DB重读）。Worker须实际读取适用片段，源可从 `/work/xui/.local/supervisor-next-20261003/reviewer/reference-files.json` 定位固定文件/SHA256。
+采用分组文本编辑、显式保存并重读；拒绝其保存即reconcile/restart、unwrap/healing/默认模板，普通JSON parse/stringify不满足XUI raw数值保真。编辑器的具体技术与最小lossless JSON方案由Worker结合现有API/组件测试自主选择；不预设实现，不引入通用schema/表单框架。无相关新Reference ID/pin授权。
+
+## 足以完成的最小证据与生命周期
+
+1. fixed head现有 `npm run typecheck`/`npm run build`，受影响 REST contract与新页面组件公共seam行为。证明四endpoint/路径编码/请求、保存只发修改组与raw三态大数保持、ok:true/valid:false保失败、真实backend compile错误无假产物、后续编辑使旧预览失效、原rich/mock代码保留。只做明确合同证明，不加覆盖率/lint/全仓/无关故障矩阵。
+2. PM独立复核diff/生产注册/数据流并亲验：现有 `web/build-production.sh` 嵌入SPA→真实Controller/生产migrations/SQLite/PM04/IR/Compiler。浏览器修改明确字段，显式保存得到实际version/time；显式重读/刷新/DB进程重开同一结果；final JSON确实反映编辑。允许预备合法Node/Draft/Client/Binding，标清不是本次新建/Bootstrap能力。
+3. 必要反证：一个持久但模型无效的配置产生真实valid=false/finding，修正保存后preview恢复；或真实缺Profile错误保持失败。raw presence/大数由实际新consumer序列化→真实保存读回，不只Go旧provider证明。
+4. 读回/保存/validate/compile保持applied、Task/revision、身份/绑定/额度策略不变；已有 `/deployments` 链接可另行显式Push，Save/preview不自动Push，不重复Node Apply矩阵。空Draft可见且不补Core/API/Profile/default。
+5. Worker按小步验证后commit，在原thread `report --kind delivered`（exact final head、commit顺序、最小验证和local证据）并自然final，不等待批准。PM独立验收、same-PR产品/领域/catalog整合、merge、Issue/current/tracking、Worker自然终态/accept/archive读回与干净detached树回收；全目标才对SUPERVISOR delivered并自然final。正常阶段status，不把PR Ready当完成。
+
+Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO/fixture拆分无独立价值，不投递/等待。PM正常收口复核，Worker不管理/读取Zcode。
+
+## Worker证据
+
+由唯一 Worker 写入实际实现、读过的Reference片段、最小命令/结果及final head入口；不复制通用规则。
+
+## PM独立验收与交付
+
+由 PM 在实际 fixed head 验收后填写本任务证据；精确merge/Worker终态与资源回执在 #1797/#5最终包，自有`.local/pm16-1797/`最后完整保全或交Supervisor迁移入口。
