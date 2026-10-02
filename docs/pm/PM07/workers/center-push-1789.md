@@ -92,5 +92,18 @@ PM在唯一产品PR exact head独立检查生产调用/数据流并亲跑上述�
 - 受影响回归：`go test ./internal/controller/deployment ./internal/controller/tasks ./internal/controller/store/tasks ./internal/controller/httpapi/deployment ./internal/controller/httpapi ./internal/controller/app -count=1` PASS，assigned `.local/push-regression.log`；实际Core场景另以上述显式binary命令验证，不把默认skip当真实链通过。
 - 验证边界：canonical Agent config/identity、binary/API与service绑定由场景显式预备；未验证Bootstrap或扩张compiler。仅systemctl/busctl受控，实际unit writer使用上游CLI smoke同一文件锁及“宿主xray.service必须不存在”门槛，清理测试新建unit后释放锁，不调用宿主daemon。CLI在私有chroot，SSH/SFTP使用canonical路径；因RunAgent在chroot外执行，fixture只把已上传文件路径映射到同一物理文件，CLI/UDS/业务handler/结果均真实。初次fixture未防护unit writer，文件birth time已核为本测试首次调用新建；测试文件已清理，daemon未reload。环境bind mount不支持，最终fixture采用上述上游门槛。
 - PM文档同步实取：35f4e790→7690369d、4b76787e→e55ea281，及applied合同c0c6cf8d→20168ffe；已实际读取PM07/PM17 current、API、适用CSV/MD/调用边并逐项回执，未集成产品910da7b3。共享README/catalog/API保持PM单写。
+
 - 收尾竞争定向证据：真实单连接SQLite中handler已完成并持久结果，runner等连接时取消进程，原收尾会漏写终态；`.local/task-shutdown-red.log`记录真实RED。TaskRunner现给开始/终态持久化分别独立5秒context，执行仍用进程ctx，无重试；同一场景GREEN，日志`.local/task-shutdown-green.log`。另验证running+queued两个已接受任务按顺序取消并持久收完、handler结果phase/payload保持，Shutdown返回后caller立即关闭DB，停止后不再接受任务。
 - 回包自查补齐候选enforcement非空node/revision标识的配对；整体失败仍须真实非空failure_phase。候选错配/不完整保持unknown并读snapshot，独立recovery的旧revision继续原样保留。
+
+## PM独立验收与终包
+
+产品代码固定 `7884d260f4dd10a262664a1732cc8f4e78b87be3`，与Worker最终代码 `9c2320cbf60c2004b7bda51f1a9b4863e969936b` 的Controller/migration trees一致。PM已检查完整提交diff、实际 `cmd/xpanel-controller`→迁移/BuildController/StartController、生产同DB/provider/registry/Task数据流，以及Node公开receipt与成功门槛；没有用测试名或Worker PASS替代检查。最终产品head及merge精确事实由唯一 [PR #1790](https://github.com/wcyws/xui/pull/1790) 和 [tracking #7](https://github.com/wcyws/xui/issues/7) 终包保存，测试后只有领域合同/生命周期证据追加。
+
+- PM实际命令：`XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray TMPDIR=/work/xui/.worktrees/pm07-center-push-1789/.local/tmp go test ./internal/controller/deployment ./internal/controller/tasks ./internal/controller/store/tasks ./internal/controller/httpapi/deployment ./internal/controller/httpapi ./internal/controller/app ./internal/controller/store/drafts ./migrations/controller/drafts -v -count=1 -timeout=3m`。148顶层PASS、0 SKIP；HTTP deployment包由真实生产HTTP场景覆盖，官方Core场景实际执行4.58s，app包10.375s；日志PM assigned `.local/pm-final-exact-head-tests.log`。
+- PM实际race命令：`TMPDIR=/work/xui/.worktrees/pm07-center-push-1789/.local/tmp go test -race ./internal/controller/tasks -run 'TestDispatcherShutdownCollectsAcceptedTasks|TestTaskRunnerCollectsFinishedTaskDuringShutdownDatabaseWait' -v -count=1 -timeout=3m`。2顶层PASS、0 SKIP；真实SQLite连接等待中的取消仍完成已结束handler的结果收尾，已接受queued/running任务在DB关闭前收齐；日志 `.local/pm-final-task-race.log`。
+- 关键真实场景同时证明成功applied/保留后来编辑与冻结quota、候选partial与独立恢复不假applied/不清计数、真正执行后丢channel→一次实际snapshot匹配持久行仍unknown。恰3次Apply/3次SFTP/1次snapshot，重启遗留任务不重放；Task九字段及安全payload保持。宿主daemon未调用，test-owned unit清理后实际不存在；生产Node前提预备、私有CLI chroot的同文件路径映射及后继unknown证据债仍按上节明确，不扩大完成边界。
+- gofmt/diff-check PASS，无删除路径；Node、Bundle wire与compiler trees与基线相同。catalog仅主链/实际direct caller/provider字段及对应边，CSV/MD变更字段一致、Function IDs/顺序/owner/路径不变。保留collection/fallback及每请求Previous=nil。收口自然核四公开label Issue/PR均为空，此高风险结果保留Codex，未制造Zcode旁路。
+- Worker完整最终交付消息558，文档5e2c97b4实际集成/读取为4c4a8e08并按消息557回执；原turn自然completed/error=null，PM已登记accepted。原六份交付/验证材料保存在PM assigned `.local/worker-evidence`，PM验收说明 `.local/pm-independent-acceptance.md`。归档精确thread、干净Worker树回收、产品远端/local分支及PM assigned收口事实随合并登记于上述最终包，PM由Supervisor接受后归档，不恢复历史角色。
+
+本轮唯一获准未完成债仍是unknown之后凭现场运行/限制证据确认成功：后继owner PM09（必要PM08）、consumer PM07；当前snapshot只是实际持久观察，不是恢复确认、applied或readiness。

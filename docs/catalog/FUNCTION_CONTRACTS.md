@@ -3491,7 +3491,7 @@
 | Output | ir.ValidationReport{Valid,Findings}；成功原样返回 BuildNodeIR.Validation；配置失败返回首个真实 finding 与原 error，读取/事务运行失败零 report 与原 error |
 | Caller / actor | C02-F19 |
 | Calls | C01-F02;C01-F21;C01-F18;C01-F12;C11-F04 |
-| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19 HTTP handler 与 PM00 BuildController/BuildRouter 已生产接通同库 ValidationService；C19-F01 仍待后继消费。 |
+| State / side effect | 只读；不初始化/保存 Draft，不更新版本/时间/applied，不写身份/绑定，不调用 CompileNode。缺 Profile 保留真实 resolver 错误；成功仅表示模型校验通过，不表示 compiler-only Core/API/raw patch 或 Push 通过。C02-F19 HTTP handler 与 PM00 BuildController/BuildRouter 已生产接通同库 ValidationService；本轮C19-F01消费CompileFrozen自带Validation，不独立调用F05；F05原HTTP只读校验职责保留。 |
 | Result / debug | 保留 provider code/cause；配置 finding 使用真实 code/message/object/path，validation_code 优先，inbound_id/outbound_id 可映射对象；保留 JSON-ish/UI field 路径，不解析错误文本或回显凭据。首个失败即停止，不承诺全部错误聚合。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 

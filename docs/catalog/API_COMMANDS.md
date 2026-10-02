@@ -101,7 +101,7 @@
 
 `PATCH /api/v1/nodes/{id}/draft` 的body是对象，可选 `inbounds`、`outbounds`、`core`、`raw_patch`，复用typed Document字段结构；未提供保留，列表完整替换/`[]`清空，Core `{}`保存未配置态，四组显式null拒绝。`raw_patch`为`{"present":true,"value":null}`等carrier，内部absent/null/value与大数文本保持。未知字段沿现有adapter忽略，不映射Version/schema/Traffic Policy/Quota/身份修改。
 
-`{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
+`{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`，#1789新增持久读取 `last_applied_revision`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
 
 ### C02-F19 Draft validate HTTP冻结
 
@@ -185,7 +185,7 @@ final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revi
 
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
-每请求 Previous=nil；不跨调用缓存或制造连续成功身份。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；中心确认与重放判断由 PM07 后继闭合。完整 Prepare/Push/Finalize、compiler 和 Bootstrap writer 不在此入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+每请求 Previous=nil；不跨调用缓存或制造连续成功身份。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
 
 ## 数据与状态责任
 
