@@ -97,7 +97,7 @@ func TestCommandRegistryHandleCommandMapsNilSuccessToJSONNull(t *testing.T) {
 func TestCommandRegistryHandleCommandRedactsDomainError(t *testing.T) {
 	registry := NewCommandRegistry()
 	if err := registry.RegisterCommand("deploy.apply", func(context.Context, []byte) ([]byte, error) {
-		return []byte(`{"ignored":"secret-payload"}`), derrors.New("node.test_failure", "safe message").
+		return []byte(`{"partial":"safe receipt"}`), derrors.New("node.test_failure", "safe message").
 			WithOp("secret.internal.operation").
 			WithContext("reason", "safe context").
 			WithWrap(errors.New("secret cause"))
@@ -120,7 +120,10 @@ func TestCommandRegistryHandleCommandRedactsDomainError(t *testing.T) {
 	if len(got.Error.Context) != 1 || got.Error.Context[0] != (derrors.KeyValue{Key: "reason", Value: "safe context"}) {
 		t.Fatalf("response context = %+v, want safe context", got.Error.Context)
 	}
-	for _, secret := range []string{"secret.internal.operation", "secret cause", "secret-payload"} {
+	if string(got.Data) != `{"partial":"safe receipt"}` {
+		t.Fatalf("partial data lost: %s", got.Data)
+	}
+	for _, secret := range []string{"secret.internal.operation", "secret cause"} {
 		if strings.Contains(string(response), secret) {
 			t.Fatalf("response leaked %q: %s", secret, response)
 		}
@@ -130,7 +133,7 @@ func TestCommandRegistryHandleCommandRedactsDomainError(t *testing.T) {
 func TestCommandRegistryHandleCommandRedactsOrdinaryError(t *testing.T) {
 	registry := NewCommandRegistry()
 	if err := registry.RegisterCommand("slot.list", func(context.Context, []byte) ([]byte, error) {
-		return []byte(`{"ignored":"ordinary-secret"}`), errors.New("ordinary-secret")
+		return nil, errors.New("ordinary-secret")
 	}); err != nil {
 		t.Fatalf("RegisterCommand() error = %v", err)
 	}
@@ -143,6 +146,9 @@ func TestCommandRegistryHandleCommandRedactsOrdinaryError(t *testing.T) {
 	}
 	if strings.Contains(string(response), "ordinary-secret") {
 		t.Fatalf("response leaked ordinary error: %s", response)
+	}
+	if got.Data != nil {
+		t.Fatalf("nil failure response gained data: %s", got.Data)
 	}
 }
 

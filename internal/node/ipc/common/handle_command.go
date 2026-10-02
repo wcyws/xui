@@ -30,6 +30,10 @@ const (
 // HandleCommand reads one newline-terminated request from conn, dispatches it
 // through this registry, writes one final response frame, and closes conn.
 func (r *CommandRegistry) HandleCommand(conn net.Conn) error {
+	return r.handleCommand(context.Background(), conn)
+}
+
+func (r *CommandRegistry) handleCommand(ctx context.Context, conn net.Conn) error {
 	defer conn.Close()
 
 	line, readErr := bufio.NewReader(conn).ReadBytes('\n')
@@ -54,9 +58,13 @@ func (r *CommandRegistry) HandleCommand(conn net.Conn) error {
 		return writeCommandResponse(conn, failureResponse(requestID, err))
 	}
 
-	response, handlerErr := RecoverCommandPanic(handler)(context.Background(), rawRequest)
+	response, handlerErr := RecoverCommandPanic(handler)(ctx, rawRequest)
 	if handlerErr != nil {
-		return writeCommandResponse(conn, failureResponse(requestID, handlerErr))
+		failed := failureResponse(requestID, handlerErr)
+		if json.Valid(response) {
+			failed.Data = json.RawMessage(response)
+		}
+		return writeCommandResponse(conn, failed)
 	}
 	if response == nil {
 		response = []byte("null")
