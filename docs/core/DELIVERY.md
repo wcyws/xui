@@ -47,7 +47,7 @@ Supervisor/PM 提示链接 Zcode 对应职责。不要复制整套规则、全�
 - 创建者核真实 threadId、非空 turn、model/effort、权限、环境、cwd/HEAD及列表可见性；PM 在 README/tracking 记 Worker 启动回执。未 materialize 记待核验，不冒报 Active/失败。
 - 正常只读消息箱摘要、回执与最终包，用工具等待阻塞、待裁决或交付；明确异常/证据不足才定向读原会话最新turn或所需items，不默认读取全部聊天、命令和探索过程。桌面缓存冲突时以同一App Server直接结果核对；只有确认conflict/interrupted/systemError且工作未完成才保全原链并处理恢复，查询错误/暂时idle不触发重派。
 - PM 是 Worker 唯一控制者，包括联系、继续、停止、恢复、替换和验收。PM 未返回时 Supervisor 先读 PM 摘要/消息箱，确认异常后处理原 PM lifecycle，由 PM 处理 Worker。
-- PM 能力目标内的中间任务/PR完成，用 `status` 更新结果和证据，继续原 PM；Worker 的独立任务照常最终交付、验收和归档。PM 仅在整个获派能力目标完成时 `delivered`，Supervisor 核验后 `accept` 并归档；工具会锁定已 accepted 的 Role，不能逐 PR accept PM 后再续派。
+- PM 能力目标内的中间任务/PR完成，用 `status` 更新结果和证据，继续原 PM；Worker 的独立任务照常最终交付、验收和归档。PM 仅在整个获派能力目标完成时 `delivered`，Supervisor 核验后 `accept` 并归档；已 accepted 的 Role 不再接收或发出新指令、继续报告、创建下级或自身继任，不能逐 PR accept PM 后再续派。原证据查询和必要收口继续允许。
 - 自然 completed 且已返回结果进入验收/收口，不恢复重做。额度/token/usage-limit 的原链等待和“继续”语义按 [GITHUB](GITHUB.md#分支生命周期与回收)。
 - Supervisor 因上下文污染准备交接时，冻结新派遣、让已派 PM 自然返回；普通等待不是停点。完整规则只见 [Supervisor route](../routes/SUPERVISOR.md#持续推进与交接)。
 

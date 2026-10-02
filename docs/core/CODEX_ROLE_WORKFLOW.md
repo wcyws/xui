@@ -32,7 +32,7 @@ RM=/work/xui/tools/role-mailbox/role-mailbox
 
 工具用 `codex app-server daemon version` 取得当前用户已有 daemon 的 socket，按[官方协议](https://developers.openai.com/codex/app-server)
 在 Unix socket 上执行 WebSocket/JSON-RPC initialize。不会启动/重启 daemon、更换用户或 HOME/CODEX_HOME/认证。
-当前诊断版本 0.158.0；升级不支持接口时直接报告错误，不退回全量聊天。批准或额外交互请求仍由原客户端处理，工具不猜测批准。
+版本与实测证据按 archive 索引中的“Role 工具”或“Role框架”定位；当前环境使用前核实际版本，接口不支持时直接报告错误，不退回全量聊天。批准或额外交互请求仍由原客户端处理，工具不猜测批准。
 
 `rpc METHOD --file params.json` 保留命名、定位和归档等机械接口；正式新 Role 只用下文 `create` 创建并启动。
 JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。日常通信使用下文语义命令，不反复拼 RPC。
@@ -150,7 +150,7 @@ PM 同一能力目标内的中间任务/PR完成用 `status` 携带结果证据�
 "$RM" accept --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md
 ```
 
-PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 会锁定该 Role 的后续 send/report，不能把 PM 中间 PR 当成整个 PM 目标验收；粒度只见 DELIVERY。`handle` 不代替 `accept`，工具不代做代码/验证检查。
+PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
 按 GITHUB 完成收口，再核自然终态、用 `rpc thread/archive` 归档精确 threadId 并读 archived 列表。
 必要中断仍用 `rpc turn/interrupt` 的 threadId/turnId，由本 Role 管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
