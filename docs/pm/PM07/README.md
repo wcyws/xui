@@ -118,6 +118,8 @@
 
 ## 当前状态
 
+- **当前能力目标**：[中心保存到真实 Push 与已应用确认 #1789](https://github.com/wcyws/xui/issues/1789)，integrating PM `PM07-1789`，v1完整结果型冻结/验证入口见 [task](workers/center-push-1789.md)。唯一产品分支 `codex/pm07-center-push-1789`，基线 fresh main `ee536b0c`；唯一 Worker `WORKER-PM07-1789` 初始 `gpt-6.1-sol/max`，跨域临时授权以 #1789 为准，永久 owner 不变。Supervisor `sup1789-scope-unknown-02` 明确本轮丢回执只做真实 SSH snapshot观察并保unknown，不据旧confirmed行推进applied、不重放；获准后继债为PM09运行读取（必要PM08）提供真实运行/限制依据后由PM07消费确认。
+
 - **Bundle 已交付**：[PR #1172](https://github.com/wcyws/xui/pull/1172) 合并 `949124c7016fdb3bf3b236a801ffdf133675a53d`，完成 BUNDLE-CONTRACT + N08-F02 及直接消费者迁移；[Issue #1171](https://github.com/wcyws/xui/issues/1171) 已关闭。共享 Bundle owner 仍为 PM07，Node target owner 仍为 PM08，未新增 Function 或调用边。领域 tracking 为 [#7](https://github.com/wcyws/xui/issues/7)，其中旧交付回执只证明对应版本。
 - **单运行状态与读取基础已交付**：后续 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。v6 前向迁移已以 `running_config` 替换 `core_slots`，旧 SlotRepo/GetSlots/slot.list 与 A/B collector 已由单运行状态服务、`runtime.status` 和 PM09 collector 替代，不保留旧 API 别名。历史 migration 身份保留；唯一旧 active 元数据仅作 unknown 来源，不冒充已确认运行。
 - **消费边界**：PM08 已有 Bundle target、提取、候选配置检查与 policy 存储；运行状态仓库消费共享 RuntimeState/Status，状态服务供 IPC 与 PM09 读取。结果 DTO、仓库 Upsert 和语法检查均不证明真实配置已运行，policy 落库也不证明限制已执行。

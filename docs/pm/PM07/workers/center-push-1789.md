@@ -1,0 +1,80 @@
+# 中心保存到真实 Push 与已应用确认 — #1789
+
+## 当前任务
+
+Integrating PM `PM07-1789`，直接上级 `SUPERVISOR`；能力目标 [#1789](https://github.com/wcyws/xui/issues/1789)，领域 tracking [#7](https://github.com/wcyws/xui/issues/7)。唯一产品分支 `codex/pm07-center-push-1789`，PM assigned cwd `/work/xui/.worktrees/pm07-center-push-1789`。
+
+首次核验：干净工作树、实际分支与指派一致，HEAD 与 fresh `origin/main` 均为 `ee536b0cd37423023a63daaac2dee8ff05373e2a`；原生 thread `01a0fd6a-d0b6-7ec2-9c34-26bc620681b8` 实际 `gpt-6.1-sol/max`。当前 Linux root 自有 HOME/CODEX_HOME/config/auth 已核属主及可用性；完全访问/never。Git 仅使用本树精确 per-command safe.directory。
+
+本次结果是已保存中心 Draft/身份经一次冻结、编译与不可变 revision，匹配七字段策略，真实 SFTP/SSH、生产 Node CLI/UDS/Agent/实际 Core，最终以本次真实运行与限制成功证据推进中心 applied。必须接通 HTTP push、Task 与生产 composition；失败/partial 不推进 applied，丢回执保持 unknown，实际读取核对且不自动重放。生产 Node 前提预备不冒称 Bootstrap 闭合。
+
+冻结版本 v1（2026-10-03）：完整授权、允许路径与保持条件见 #1789，unknown 范围采用 Supervisor 指令 `sup1789-scope-unknown-02`。唯一启动链与职责分别见 [docs/README](../../../README.md)、[DELIVERY](../../../core/DELIVERY.md)；catalog 由本 PM 唯一写入。
+
+## 首轮 provider 反证与 unknown 边界
+
+基线 `ee536b0c`：`internal/node/agent/run.go` 生产注册 `snapshot` 与 `deploy.apply`；snapshot 的 running 段经 `metrics/slot_snapshot.go` → `slots/service.go` → `state/slots/repository.go`，只读单例持久行。该行没有 boot/采集时间/限制收据；`state/enforcement/repository.go` 也仅保存 scope/allowed/reason，明示不证明当前 Core。`runtime.status` handler 仍是相同持久读取，未在 RunAgent 注册。ApplyService 每请求仍 `Previous=nil`；成功行可在下一次未知实际运行变化后保持旧值。故新 SSH 读取的旧 confirmed 行不证明本次成功，中心不得据此推进 applied。
+
+最小可直接实现边界：丢失回执后真实调用既有 SSH `xnode snapshot --json` 和 PM09 ParseNodeSnapshot，保存本次待核 revision、读取到的实际持久标识及原字段可用性/错误；即使标识相同也只记录观察，结果继续 unknown，不自动重放、不将旧行升级为当前成功证据。成功回执按本次 node/revision/running、整体 ok/status/runtimeState、候选限制 Complete/身份及真实阶段完整配对后才 finalize。
+
+Supervisor 已接受最小观察边界，本轮不扩 Node。明确获准债：丢回执后凭现场运行证据确认成功尚未闭合。退出条件是后继 PM09 运行读取（必要 PM08）提供有真实运行/限制依据的 provider，再由 PM07 消费后才能推进 applied；不将此次 snapshot 观察称为 unknown 恢复确认或全部中心状态闭合。仅注册旧 runtime.status 或增加持久/跨调用成功收据不满足合同。
+
+## 唯一 Worker 与版本
+
+- Worker 标识 `WORKER-PM07-1789`，直接上级 `PM07-1789`，共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，统一入口 `/work/xui/tools/role-mailbox/role-mailbox`。读取 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md) 连接和通信章节；首核后 report status，最终 delivered/final，由 PM 独立验收/合并/归档。
+- assigned cwd `/work/xui/.worktrees/worker-pm07-center-push-1789`，detached 于包含 v1 任务的 PM 冻结提交；准确 SHA/原生 thread/turn/config/materialization 记录在 PM README 和 assigned `.local/worker-created-result.json`。返回小步提交，由 PM 集成到唯一产品分支/PR；不另建实现分支或 PR。
+- 初始 `gpt-6.1-sol/max`：同一结果跨 composition、Task 生命周期、持久 applied 与真实远端成功/partial/unknown，需要整体实现与最小真实验证，故从 DELIVERY 获准档中选择 max；本轮无逐 Function 拆分或辅助 agent。完全访问/never，使用本人环境，Git 精确 per-command safe.directory。
+
+## 完整适用行为与直接依赖
+
+按 [PRODUCT](../../../core/PRODUCT.md)“中心保存与节点应用/高级配置与用户身份/两层流量与限制”、[ARCHITECTURE](../../../core/ARCHITECTURE.md)“总体框架/单一生成路径/注册方式/依赖方向”和 [PM07 current](../README.md#当前领域合同)实现，不恢复 Slot/旧 stack。Node 语义读取 [PM08 current](../../PM08/README.md#当前领域合同)的生产入口、成功链、失败/Previous 和公共汇总；wire 读取 [API_COMMANDS](../../../catalog/API_COMMANDS.md#deployapply-生产入口1779)。
+
+完整 Function 索引：C02-F22、C19-F01/F02/F03/F04/F06、C01-F26；必需 caller/provider C00-F04/F05、C02-F01、C05-F04/F05/F06、C06-F01/F02/F03、C01-F27/F28/F29、C01-F21/F23、C10-F06/F08、C23-F01/F09/F12、C22-F03。由 [catalog导航](../../../catalog/README.md)逐行读取 CSV、MD 和相关调用边，不以 ID 或旧签名反造产品需求。C19-F01 的旧独立 F05 Validate 调用不代表需要额外重读：本次 CompileFrozen 自带同次 Validation，使用其整体，不独立重复冻结。Function签名可按真实接入更新，永久 owner 不变。
+
+现有代码 provider：
+
+1. PM17 `drafts.NewPreviewService(tx, draftRepo, clientRepo).CompileFrozen(ctx,nodeID)` 一次短事务读取 Draft/Bindings/Clients，结束后真实编译；`NewRevisionService(draftRepo).CreateRevision(ctx,frozen)` 一次保存完整 typed revision。已有 Core type/version/APIAddress/raw patch 来自同次 Document，缺 Profile/配置保真实错误，无默认值。不得重写 compiler/CompileFrozen。
+2. PM10 `storetraffic.NewRepository(db).GetNodeQuota`，`NewClientEligibilityService(realPolicyRepo,realLedgerRepo)`，PM07 `BuildMatchedPolicyBundle` 组成同 revision 的完整七字段策略/Bundle v2。A/B/state 全来自本生产 Controller DB，策略与 compiled maps 匹配；保四字段 collection 兼容。
+3. PM03 `ConnectionManager.Upload(ctx,nodeID,local,remote)` 实际 SFTP；`Run/RunStream` 实际 SSH。中心生产 app 已有 Node/Credential/host-key/加密认证和同一个 manager，复用它。上传目标 canonical `/var/lib/xui/inbox` 的本次绝对路径；普通目录准备与临时文件生命周期由 Worker 决定，上传或 exit0 不当成功。
+4. Node 命令唯一 `xnode deploy apply --json --bundle <absolute path>`；原单帧 NDJSON `type/request_id/ok/data/error`，data 内保原 `apply/enforcement/recovery?/failure_phase`、大小写与真实部分事实。非零 SSH exit 可能仍有有效失败 data，必须消费；截断/运输/协议失败不证明未执行。每请求 Previous=nil，连续独占/无mutation/可信来源门槛均保持。
+5. PM00 已有 TaskCreator/HandlerRegistry/TaskRunner 与九字段 Task/opaque payload；当前 production 尚无 Push handler或dispatch。用真实注册与进程生命周期执行 Task，Task建立不等于节点生效。PM09 `ParseNodeSnapshot` 可复用；现 StoreNodeSnapshot 只入账traffic，本轮不伪造其 running/readiness 完成。
+
+## 本轮输入输出与完成合同
+
+- HTTP `POST /api/v1/nodes/{id}/push` 只消费节点已保存的 Draft/身份；本轮无可选业务行为，请求 `{}`，不接受 Slot/switch_after/Core override/配置正文等扩展输入。沿 common envelope 返回已持久 queued Task（202，含可定位 task ID）；任务状态与结果从既有 Task GET/List读取，公共九字段不扩造 logs/phases。
+- 在本次 Push 中冻结一次完整保存内容/身份、生成并保存一次 revision、组装一次对应七字段匹配策略；随后排队/执行都保持这一个 revision/匹配内容，不在执行时读取新 Draft 重编译或拼最新 maps。真实预检/准备失败不上传/应用或推进 applied。
+- 真实进程 runner/registry 接通，浏览器请求结束或断开不取消已接受 Push。正常 shutdown 先取消并收完本次任务再关 SSH/DB；进程中断的未确认任务不可重放。用最短足够实现，不扩成通用恢复调度框架。相同 Node 的实际执行/中心最终记录顺序保持一致。
+- Task持久保存安全的本次 revision/阶段/传输与 Node整体结果，失败保真实候选部分和独立恢复结果；不把完整 Core JSON、认证、内部 Plan 或策略正文公开到 Task/日志。可以在 opaque payload 中保存本领域安全结果；不得改变 Task公共九字段或制造假日志。普通内部载体/调度/存储实现交 Worker 决定。
+- 整体成功至少配对本次目标 node、revision、running revision、Core type、applied/succeeded 与候选 enforcement 的同次 NodeID/RevisionID、Complete、非空 boot/真实Core；按 Node完整成功语义消费，不以恢复/record/某阶段/退出码替代。只有配对的成功回包才 `FinalizeDeployment` → `SetAppliedRevision`。
+- 中心 applied 持久化只更新已确认标识，保存/编译/revision/上传/失败/unknown均不推进；SetAppliedRevision 验证 revision 归属目标 Node，不覆盖最新 Draft Document/version/编辑时间，不清用量/策略。前向追加 migration，保留既有 migration身份。提供真实已应用读取（优先复用 Draft读取中的明确 applied字段或最小 deployment读取；不另造中心配置真相），并将最新编辑与已应用标识分开。
+- 有效失败回包保 partial，整体失败且不改 applied。丢失/不完整/错配回包为 unknown，真实 SSH `xnode snapshot --json` → 既有 PM09 parser 一次读取，持久保存待核 revision 与实际观察/错误；标识相同仍不足升级 applied，旧 confirmed 行也不得补当前成功。snapshot失败继续 unknown，不自动重放。按照上述获准债交接后继读取 owner。
+
+## 允许路径与共享写入
+
+Worker 代码允许范围仅为：
+
+- `internal/controller/deployment/**`、`internal/controller/httpapi/deployment/**`、`internal/contracts/bundle/**`（只限本链必要兼容，不破坏 wire）。
+- `internal/controller/app/controller.go`、`start_controller.go`、`migrations.go`及对应/本目标新 `*_test.go`；`internal/controller/httpapi/router.go`、`router_test.go`；`internal/controller/tasks/**`、`internal/controller/store/tasks/**`仅运行/结果消费必需部分。
+- `internal/controller/store/drafts/**`、`internal/controller/drafts/types.go`、`revision.go`；`migrations/controller/drafts/**`仅 applied直接依赖/前向迁移。
+- `internal/controller/telemetry/**`、`internal/controller/store/snapshots/**`仅本次 Push结果/实际标识观察，复用已有解析，不建第二真相。
+
+Worker 文档只更新本任务的实现/Reference/最小验证证据；PM负责 README、跨域文档、catalog与API，Worker返回精确变化建议。Node全领域、compiler、其他PM代码和未授权文档只读；需要越界先给 PM 精确反证，不擅改。已有 collection/fallback/业务代码不删；确需业务删除先沿原链。
+
+冲突键：唯一产品分支/PR、controller/router/Task runner/Task表、draft applied/migration、bundle wire和 catalog；本 PM单写catalog，Worker单写代码，双方不同时修改任务正文。未启用 Zcode：本链为 composition/migration/Apply确认与状态一致性，公开四 label Issue/PR 于本轮规划查询均为空，没有独立合格旁路结果。
+
+## Reference 实读与采用
+
+- `XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：本地 `/work/xui/reference_projects/Xray-core/main/run.go`。实际读取配置/test/start与confdir流程；采用语法测试与实际 Start分离、显式同一配置输入；拒绝把 test0 或默认配置路径当应用证据。本轮复用既有 Node单配置 checker，不重新实现。
+- `XTLS/Xray-install@e741a4f56d368afbb9e5be3361b40c4552d3710d`：[实际脚本](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh)的 install_startup_service_file/start_xray/stop_xray（502–617）。采用明确 binary/config service绑定和安装/运行分离；拒绝安装脚本 is-active即整体部署成功、默认路径/空配置以及实例/多配置扩张。
+- `remnawave/backend@b22970cc88481a7e278b5767721672a18f8b2ada`：本地 `/work/xui/reference_projects/remnawave__backend/src/queue/_nodes/processors/start-node.processor.ts` 和 `node-health-check.processor.ts`。实际读取准备含用户配置、调用 Node、按节点 isStarted/error更新中心，以及 health真实读取；采用保存输入→准备→节点结果→中心状态的顺序。拒绝 Redis/BullMQ、HTTP主动拓扑、自动重试、connected/isStarted替代 XUI revision/限制证据、force/商业扩展。本轮不复制外部源码。Worker仍应定向实读相关流程，不能据本记录免读。
+
+## 足够完成的最小证据
+
+一个真实核心场景可同时覆盖以下行为，不追加错误穷举或治理专项：
+
+1. 同一 production迁移 Controller SQLite保存 Node/加密Credential/host-key、Draft/真实身份/Binding及显式 A/B；真实 BuildController/StartController→HTTP Push→Task→一次 frozen/revision/匹配策略→真实SSH认证/SFTP→真实CLI/UDS/RunAgent/Node同库→官方 Xray 26.7.28→回包→中心 applied读取。确认保存仍未应用；后来新编辑不被 finalize覆盖；候选实际用户/限制和本次标识配对。
+2. 一次真实候选部分失败（可通过隔离 Node DB触发真实报告写入失败）与必要恢复，经生产运输到 Task，保候选/恢复事实、applied不改、计数不清。证明恰这条行为，复用已有上游，不重跑全部内部 Apply矩阵。
+3. 一次真实执行后丢回包/断连，Task为unknown；随后真实 snapshot/parser观察到Node本次或旧标识且持久保存观察/错误，中心applied仍不改，实际执行次数不增加。已接受任务不得受浏览器ctx影响，且启动/shutdown数据流能说明。
+
+最小测试放所属包；可复用 `cmd/xnode/deploy_integration_test.go` 的隔离 system-manager/官方Core思路与 `internal/controller/telemetry/poll_node_snapshot_integration_test.go` 的实际SSH/CLI fixture，Node代码不改。官方binary可只读复用 `/work/xui/.local/pm08-n04-f07-1524/xray`，使用前核版本；自身cache/临时材料放assigned `.local`。systemctl/busctl为隔离宿主daemon可受控，SFTP/SSH、CLI/UDS/生产Agent、真实DB、官方Core/process/proc/API必须实际执行。记录宿主system-manager与预备canonical Agent config/identity/service/binary/API的边界，不宣称Bootstrap或全部compiler已闭合。
+
+PM在唯一产品PR exact head独立检查生产调用/数据流并亲跑上述关键链；只需本轮足够证据与受影响的定向回归。Worker返回小步commit、路径、实际命令、日志、结果/边界与普通技术反证；完成后自然 delivered/final，不自行轮询PM。
