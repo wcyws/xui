@@ -83,13 +83,11 @@
 
 ## 当前状态
 
-产品在 2026-10-02 完整收口后暂停；本轮只整理协作框架，不派产品 PM/Worker、不创建继任。
-[#1770](https://github.com/wcyws/xui/issues/1770) CLOSED、[PR #1772](https://github.com/wcyws/xui/pull/1772) MERGED，产品 merge 为 `fdceeccdbb4990a90f8e3e4f9c2d00a163cdec6e`；这只是产品停点，后续必须 fresh 取得框架整理后的 main、[DELIVERY](../../core/DELIVERY.md)和[STATUS 当前协调](../../core/STATUS.md#当前协调与工作方式)。
-本领域无在途产品任务；原 PM/Worker 的验收、自然终态、归档与资源收口见[PM 最终交付](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)及[高层验收](https://github.com/wcyws/xui/issues/1770#issuecomment-5950270287)。指定保全只按[STATUS 保全边界](../../core/STATUS.md#协作与保全)。
+用户已恢复生产接续；正式 integrating PM08-1779 正在完成 [#1779](https://github.com/wcyws/xui/issues/1779) 的真实 Node Apply 入口。启动基线为 `be460b29fd674cc11579e7cfa96a046079a2cf27`，含框架 #1778 与恢复 #1781；唯一产品分支 `codex/pm08-node-deploy-entry-1779`。完整本次冻结见 [生产入口任务](workers/node-deploy-entry-1779.md)，规划见 [PLAN](PLAN.md)，领域 tracking 为 [#41](https://github.com/wcyws/xui/issues/41)。PM 实际 `gpt-6.1-sol/max`；本次一个内聚 Worker，初始选择 `gpt-6.1-sol/xhigh`，用于生产组装、真实 Core 绑定与错误结果运输，实际会话启动证据归任务 Issue。
 
-已交付的是下述可调用内部链及运行结果读取。`ApplyMatchedBundle` 实际 caller 仍仅测试；`RunAgent` 只注册 snapshot，没有生产 `deploy.apply`。完整 `ApplyBundle(path)`、生产依赖组装、独占应用窗口、Agent/IPC/CLI 和中心结果消费仍未闭合，不能把阶段、函数或测试数量当完整 Push/Apply 交付。
+已交付下述内部 Apply/恢复/阶段链和运行结果读取；当前代码仍只有测试 caller，RunAgent 只注册 snapshot。本次授权闭合 CLI→UDS→registry→同库/实际 Core Apply→原始响应，串行持有接收、绑定、应用、必要恢复与结果形成窗口。失败整体非成功，保留真实阶段及部分限制报告；Previous 留空，不跨请求缓存成功收据。中心 Prepare/Push/Finalize、完整 compiler、Bootstrap 配置 writer、日常周期/证书及通用清理不在本目标。
 
-[有限生产接入边界](https://github.com/wcyws/xui/issues/1770#issuecomment-5949708469)指出：PM08 的实际 Core/同库依赖与 caller 窗口、deployment handler，PM01 的 unary 运输/Agent 注册/CLI，PM07 的中心结果与未知回执核对需要共同闭合。`common.HandleCommand` 在 handler error 分支丢弃 response Data，UDS 每连接并行也不自然保证 Apply 独占；不得直接把内部 `(result, error)` 接 registry 后声称完成。该记录是接入依据，不是本轮实施授权，也不替后续 fresh 决定方案。独立完整 RecordDeployment、清理/周期和逐层外层输入/临时文件错误身份矩阵不是首个真实 consumer 的当然前置。
+[#1770](https://github.com/wcyws/xui/issues/1770)/[PR #1772](https://github.com/wcyws/xui/pull/1772) 已完成，不重启原 accepted PM/Worker；其证据见 [原终包](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)。指定资源按 [STATUS 保全边界](../../core/STATUS.md#协作与保全)。本次 Apply/composition/shared contract/concurrency 禁投 Zcode；规划 fresh 四公开 label 的 Issue/PR 均空，无独立低风险真实交付包，不为填队列拆分。
 
 ## 当前领域合同
 
