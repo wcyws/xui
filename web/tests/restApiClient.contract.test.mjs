@@ -341,6 +341,72 @@ try {
   });
   assertOneBodylessTaskGet();
 
+  const nodeId = 'node/alpha ?';
+  const accepted = { ...queuedTask, id: 'task/accepted ?', kind: 'opaque.kind', payload: null };
+  setFetch({ ok: true, request_id: 'req-push', data: accepted }, 202);
+  result = await restApiClient.pushNodeConfig(nodeId);
+  assert.deepEqual(result, { ok: true, value: accepted });
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/push`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+  }]]);
+
+  const finalTask = { ...accepted, status: 'succeeded', phase: 'applied', progress: 109 };
+  setFetch({ ok: true, request_id: 'req-task-get', data: finalTask });
+  result = await restApiClient.getTaskRecord(accepted.id);
+  assert.deepEqual(result, { ok: true, value: finalTask });
+  assert.deepEqual(calls, [[`/api/v1/tasks/${encodeURIComponent(accepted.id)}`, { method: 'GET' }]]);
+
+  const unknownTask = { ...accepted, status: 'failed', phase: 'unknown', payload: { outcome: 'opaque' } };
+  setFetch({ ok: true, request_id: 'req-task-unknown', data: unknownTask });
+  assert.deepEqual(await restApiClient.getTaskRecord(accepted.id), { ok: true, value: unknownTask });
+  assert.equal(calls.length, 1);
+
+  const backendBody = {
+    ok: false, request_id: 'req-operation-error',
+    error: { code: 'UNAVAILABLE', message: 'provider unavailable', details: { phase: 'prepare' } },
+  };
+  for (const invoke of [
+    () => restApiClient.pushNodeConfig(nodeId),
+    () => restApiClient.getTaskRecord(accepted.id),
+  ]) {
+    setFetch(backendBody, 503);
+    assert.deepEqual(await invoke(), {
+      ok: false,
+      error: {
+        phase: 'fetch', cause: 'backend_error', message: backendBody.error.message,
+        code: backendBody.error.code, requestId: backendBody.request_id, details: backendBody.error.details,
+      },
+    });
+    assert.equal(calls.length, 1);
+  }
+
+  // An absent/invalid acceptance cannot prove that the Node failed or succeeded.
+  for (const [body, status, networkFailure] of [
+    [null, 202, true], ['invalid JSON', 202, false],
+    [{ ok: true, request_id: 'req-wrong-status', data: accepted }, 200, false],
+  ]) {
+    setFetch(body, status, networkFailure);
+    result = await restApiClient.pushNodeConfig(nodeId);
+    assert.equal(result.ok, false);
+    assert.match(result.error.message, /result is unknown/);
+    assert.equal(calls.length, 1);
+  }
+
+  setFetch({ ok: true, request_id: 'req-other-id', data: { ...finalTask, id: 'other-task' } });
+  result = await restApiClient.getTaskRecord(accepted.id);
+  assert.equal(result.ok, false);
+  assert.equal(result.error.cause, 'invalid_response');
+  assert.equal(calls.length, 1);
+
+  const { mockApiClient } = await vite.ssrLoadModule('/src/api/mockApiClient.ts');
+  const { unavailableApiClient } = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+  calls.length = 0;
+  for (const client of [mockApiClient, unavailableApiClient]) {
+    assert.equal((await client.pushNodeConfig(nodeId)).ok, false);
+    assert.equal((await client.getTaskRecord(accepted.id)).ok, false);
+  }
+  assert.equal(calls.length, 0);
+
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

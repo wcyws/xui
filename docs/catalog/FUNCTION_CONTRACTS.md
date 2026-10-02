@@ -1232,7 +1232,7 @@
 | Responsibility | Bodyless GET /api/v1/nodes 调用 Node list service，输出七字段持久 Node summary；不解码 body 或读取 query。 |
 | Input | request context；无 body/filter/query |
 | Output | NodeSummary[] |
-| Caller / actor | C02-F01;C29-F02;C29-F13 |
+| Caller / actor | C02-F01;C29-F02;C29-F13;C29-F10 |
 | Calls | C03-F05;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_LIST |
@@ -1456,7 +1456,7 @@
 | Responsibility | 适配已保存配置的显式Push，返回真实持久Task。 |
 | Input | request context/path nodeID；body必须为{}，null/额外字段/错误类型拒绝，无配置/Core/Slot覆盖。 |
 | Output | 202 common envelope，data为已持久queued node.push Task（原九字段、data.id定位）；预检失败走原common错误。 |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F10 |
 | Calls | C19-F04;C02-F02;C02-F03 |
 | State / side effect | NewPushHandler消费NodePusher.PushNodeConfig一次；不解析Draft/身份/策略，不自行执行Node。浏览器请求结束不取消已接受任务；不扩公共Task字段。 |
 | Result / debug | 复用common安全错误映射；接受仅表示queued，实际结果由既有Task GET/List读取，不生成日志或假成功。 |
@@ -1952,7 +1952,7 @@
 | Responsibility | Return task state. |
 | Input | task_id |
 | Output | Task |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F10 |
 | Calls | C02-F03;C06-F10 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_TASK_GET |
@@ -6368,14 +6368,14 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | Diff、Compile、Push、Rollback、日志。 |
-| Input | tasks/revisions |
-| Output | UI |
+| Responsibility | Diff、Compile、Push、Rollback、日志为完整产品目标；本次交付已保存配置的显式Push与九字段Task结果子集，保留rich history/mock。 |
+| Input | 真实持久NodeSummary列表、用户显式NodeID；POST {}返回的queued TaskRecord及按返回ID手动GET的九字段TaskRecord；原rich tasks/revisions目标保留。 |
+| Output | Node选择、Push已保存配置、返回Task ID、手动Refresh真实状态/阶段与完整九字段opaque结果；loading和真实请求错误可见；原rich history独立保留。 |
 | Caller / actor | React router/user interaction |
-| Calls | — |
-| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
-| Result / debug | 每个步骤可 debug |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C02-F08;C02-F22;C02-F56 |
+| State / side effect | 只维护UI/query状态；202/queued仅接受，只有按ID GET后端succeeded且phase applied显示应用完成，failed/unknown保持未知，其他失败保原状态/阶段。kind/payload opaque、progress原整数，不造logs/phases。每次显式Push/Refresh一次请求，无轮询/自动重试/重放；POST运输或回包错误不宣称Node确定失败。原rich history/mock保留且不遮挡独立Push区域。 |
+| Result / debug | 复用结构化ApiError展示真实Node/Push/Task请求错误及后端诊断，不新增日志载体或将opaque payload解释为日志。 |
+| Minimal verification | #1793：Web typecheck/build与受影响REST/组件行为证明{}、202/准确ID、手动GET、成功/unknown/错误显示和无自动Push；PM固定head生产嵌入SPA浏览器→真实Controller/SSH/SFTP/CLI/UDS/Agent/官方Core终态，明确预备输入和system-manager隔离边界。 |
 
 
 ## C29-F11 — `StatisticsPage()`
