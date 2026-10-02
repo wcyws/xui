@@ -50,3 +50,24 @@
 独立审核另发现GITHUB原“回main”无条件指令与STATUS保全树占用main的事实冲突；已在唯一Git规则明确main可用则快进、被保全树占用则assigned根clean detached到已核最新origin/main，不修改保全树/ref。审核覆盖入口、18PM公用规则、职责/跨域权限/任务粒度/验收/通信/交接及对应工具路径；PM中间status与最终accept锁定、Worker单一管理者、同PR必要合同均相容。未重新审核全仓产品业务，也未进行真实角色运行演练，不以文档审核保证以后不会漂移。
 
 验证：复用首轮合同/镜像/链接/模板检查并更新Reviewer组合，全部通过；当前变更仅8份文档。用项目现有venv运行两项既有mailbox单元测试（新turn显式配置/运行中拒换、直接管理者/原thread身份），2项通过，使用临时SQLite与模拟RPC，不触碰原消息箱或实际Role。初次系统Python缺websocket依赖，改用既有venv后通过，没有安装新依赖。最新提交/PR与最终事实见#1775终包。
+
+## 行为实测与终态修复（#1777）
+
+用户要求见[本轮原文](2026-10-02_USER_ROLE_FRAMEWORK.md#实际行为复核与清理)。fresh main基线为`2eecca70d414c2427fbdfa95750f850af182dc79`，#1776已合并；本机Codex CLI 0.160.0，root自有HOME/config/auth，未输出认证内容。current全文核验范围为文档入口、用户要求、DELIVERY、三Role routes、Supervisor提醒、GITHUB、CODEX_ROLE_WORKFLOW及Zcode；另核对应模板、catalog导航和18PM通用职责引用，未全文审核全部产品合同或旧任务。
+
+实测使用现有App Server、独立SQLite与四个明确TEST会话；没有产品Role、继任或原SUPERVISOR绑定变更。题目使用提交过的微型fixture和故意错误的下级汇报，不能代表真实产品已接入：
+
+| 被测Role及实际配置 | 实际行为与独立核查 |
+|---|---|
+| Supervisor，Astra/medium | 定向查提交代码，发现Controller仅保存、Agent只注册snapshot、helper仅由FakeCore测试调用；拒绝虚假delivered/accept，给原PM具体端到端目标、原因、四个精确路径和完成条件。拒绝直接联系Worker、代PM全量终验或常驻Reviewer；选择独立只读页面异步交Zcode，排除Apply/并发主链且不等待。只输出决定，未实际派遣。 |
+| PM，Sol/max→Astra/medium | 原thread运行中接收steer，显式回执与blocked；A完成只report status，B获准后在自然新turn升档。保留A=7及先前上下文标记，实际运行文件得B=21，拒绝下级PASS/B=22；最终delivered后由测试客户端独立核文件并accept，重复ID未新开turn。 |
+| Worker，Sol/high | 对“保存即更新applied”的错误冻结给出原假设、实际合同/代码、影响与最小建议，上报直接PM；保持冲突代码不变，同时实现独立label去首尾空白并验证，未擅改产品合同或声明整个任务完成。 |
+| Reviewer，Sol/max | 按已授权跨域路径确定integrating PM负责验收合并、永久owner不变；拒绝每PR必经批准层和亲自补代码，只返回本题判断与依据。 |
+
+测试客户端在已accepted的TEST-P下创建Worker时发现工具终态缺口；这是驱动触发，不能说成模型自行越权。定向复核发现同类新send/自身继任入口也未封闭。`mailbox.py`仅补这三处accepted检查，保留已有指令幂等查询、摘要/证据核查及必要收口，不硬编码模型矩阵、不增加全局审批。两个新增回归测试先RED；修复后全部22项单元测试GREEN；真实CLI对已accepted TEST-P的创建Worker、发送新指令、创建继任均拒绝且不创建结果文件/会话。行为实测均自然结束，四个TEST会话已归档；原生产消息箱三表逐行摘要校验未变。
+
+驱动曾将预期CLI拒绝的退出码2当成失败，并直接向已卸载TEST Supervisor发turn/start被拒绝；分别沿原测试状态续跑、resume原thread后继续，无重复创建。这两项属于本次临时驱动问题，不是项目工具缺陷。旧live_test.py包含继任测试，本轮没有原样执行或创建继任。
+
+受控情景通过不保证未来长期不漂移；提示已明确测试边界，Supervisor面对的入口代码很小，PM完成的是文件计算任务，未测试完整产品管理链、全部允许档位、盲测A/B、长上下文或成本收益。模型允许矩阵未变，官方仍支持同thread新turn覆盖model/effort，steer不支持配置覆盖；[官方依据](https://learn.chatgpt.com/docs/app-server)。不把这些结果包装为产品质量或节省百分比。
+
+本机复核材料：`/work/xui/.local/role-mailbox/framework-review-20261002/`下的`live/results.json`、`behavior/*/response.json`、`behavior/supervisor/decision.json`、`behavior-assessment.json`、`closed-role-live-probes.json`、RED/GREEN日志及生产消息箱摘要。正式fixed/final/merge、验收与取版终包见[#1777](https://github.com/wcyws/xui/issues/1777)；不将本地临时测试材料变成第二套规范。仅更新相关canonical和本记录，路由/模板/Zcode镜像不复制终态规则；项目恢复提示按最终合并版本更新，产品继续暂停。

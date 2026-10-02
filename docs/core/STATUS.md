@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-本轮协作框架见 [DELIVERY](DELIVERY.md)，交付版本与最终核验见[框架交付 #1773](https://github.com/wcyws/xui/issues/1773)及[模型校正与复核 #1775](https://github.com/wcyws/xui/issues/1775)。产品保持暂停；没有接管原项目 SUPERVISOR、启动产品 PM/Worker 或创建继任。由用户另开项目对话；新对话先取得框架最终提交及最新 canonical，再判断产品安排，不沿旧提示词中的模型矩阵或“下一最薄 Function”继续派遣。
+本轮协作框架见 [DELIVERY](DELIVERY.md)，交付版本与最终核验见[Role框架证据](../archive/2026-10-02_ROLE_FRAMEWORK.md)。四Role隔离行为实测与工具终态修复见[#1777](https://github.com/wcyws/xui/issues/1777)，不能代替后续产品任务的效果验证。产品保持暂停；没有接管原项目 SUPERVISOR、启动产品 PM/Worker 或创建继任，隔离TEST会话已归档。由用户另开项目对话；新对话先取得框架最终提交及最新 canonical，再判断产品安排，不沿旧提示词中的模型矩阵或“下一最薄 Function”继续派遣。
 
 上一产品与全局任务已收口：[#1770](https://github.com/wcyws/xui/issues/1770)、[#1769](https://github.com/wcyws/xui/issues/1769) CLOSED，[产品 #1772](https://github.com/wcyws/xui/pull/1772)、[全局 #1771](https://github.com/wcyws/xui/pull/1771) MERGED。该轮产品最终 main 为 `fdceeccdbb4990a90f8e3e4f9c2d00a163cdec6e`；这是产品停点，不是框架更新后的最新版本常量。
 
