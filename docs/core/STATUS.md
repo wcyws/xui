@@ -8,7 +8,7 @@
 
 当前能力目标为 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779)，integrating PM08 获授权集成必要 Node Apply、Agent/IPC/CLI 和公共运输路径，永久owner不变。先让已有内部 Apply 链经真实 CLI→UDS→Agent 被调用，实际应用/限制确认后返回成功，失败保留真实报告；以生产入口、独占窗口和结果运输闭合为结束边界。中心 Prepare/Push/Finalize 与回执未知核对由 PM07 后续接续，本目标不声称完整保存到节点应用已完成。精确路径、合同和最小证据归目标 Issue，PM 自行调查技术接法后冻结结果。
 
-本会话已接手原 SUPERVISOR 消息箱，原前任自然 completed、无在途直属任务，已在 archived 列表读回；未重启已 accepted 的 PM08-1770/Worker。当前 Role/session 与配置使用消息箱 live 查询，精确接续证据归本轮全局 Issue；不以历史goal文本重派。用户授权持续自动推进，真实业务裁决、未授权删除、额度或正式交接等停止条件按 current 处理。
+本会话已接手原 SUPERVISOR 消息箱，原前任自然 completed、无在途直属任务，已在 archived 列表读回；未重启已 accepted 的 PM08-1770/Worker。当前 Role/session 与配置使用消息箱 live 查询，精确接续证据归本轮全局 Issue；不以历史goal文本重派。用户最新明确本轮完成后手动交接：继续 #1779 的验收、合并与完整收口，随后停止新增派遣、提供手动交接提示并保持本会话可见；不启动中心 Push 目标，不自动创建继任。真实业务裁决、未授权删除或额度等停止条件仍按 current 处理。
 
 上一产品 [#1770](https://github.com/wcyws/xui/issues/1770)/全局 [#1769](https://github.com/wcyws/xui/issues/1769) 已完整收口，其[最终终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)只证明当时事实；`fdceeccd` 是旧产品停点，不是当前规则版本。保全资源继续按下节处理。
 
