@@ -3,6 +3,7 @@ package tasks
 import (
 	"context"
 	"errors"
+	"time"
 
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 )
@@ -11,6 +12,8 @@ var (
 	errTaskHandlerNotFound = errors.New("task handler is not registered")
 	errTaskNotQueued       = errors.New("task is not queued")
 )
+
+const taskPersistenceTimeout = 5 * time.Second
 
 // TaskRunnerRepository is the narrow persistence seam consumed by the task
 // runner.
@@ -33,7 +36,10 @@ func NewTaskRunner(repository TaskRunnerRepository, registry *HandlerRegistry) *
 // RunTask reads one Task, runs its exact registered handler once, and
 // persists the running and terminal status transitions.
 func (r *TaskRunner) RunTask(ctx context.Context, taskID string) (contracttask.Task, error) {
-	task, err := r.repository.Get(ctx, taskID)
+	// Persistence must finish even when process shutdown cancels execution.
+	persistCtx, cancelPersistence := context.WithTimeout(context.WithoutCancel(ctx), taskPersistenceTimeout)
+	defer cancelPersistence()
+	task, err := r.repository.Get(persistCtx, taskID)
 	if err != nil {
 		return contracttask.Task{}, err
 	}
@@ -47,7 +53,7 @@ func (r *TaskRunner) RunTask(ctx context.Context, taskID string) (contracttask.T
 	}
 
 	running, err := r.repository.UpdateStatus(
-		ctx,
+		persistCtx,
 		taskID,
 		contracttask.StatusRunning,
 		task.Phase,
@@ -57,22 +63,32 @@ func (r *TaskRunner) RunTask(ctx context.Context, taskID string) (contracttask.T
 		return contracttask.Task{}, err
 	}
 
-	if err := handler(ctx, running); err != nil {
-		_, _ = r.repository.UpdateStatus(
-			ctx,
-			taskID,
-			contracttask.StatusFailed,
-			running.Phase,
-			running.Progress,
-		)
-		return contracttask.Task{}, err
+	cancelPersistence()
+	handlerErr := handler(ctx, running)
+	// Cancellation can arrive while the repository waits for its connection,
+	// after the handler has finished. Give terminal persistence its own bound.
+	persistCtx, cancelTerminal := context.WithTimeout(context.WithoutCancel(ctx), taskPersistenceTimeout)
+	defer cancelTerminal()
+	latest, readErr := r.repository.Get(persistCtx, taskID)
+	if readErr != nil {
+		return contracttask.Task{}, errors.Join(handlerErr, readErr)
 	}
-
-	return r.repository.UpdateStatus(
-		ctx,
+	status := contracttask.StatusSuccess
+	if handlerErr != nil {
+		status = contracttask.StatusFailed
+	}
+	terminal, writeErr := r.repository.UpdateStatus(
+		persistCtx,
 		taskID,
-		contracttask.StatusSuccess,
-		running.Phase,
-		running.Progress,
+		status,
+		latest.Phase,
+		latest.Progress,
 	)
+	if handlerErr != nil || writeErr != nil {
+		if writeErr == nil {
+			return contracttask.Task{}, handlerErr
+		}
+		return contracttask.Task{}, errors.Join(handlerErr, writeErr)
+	}
+	return terminal, nil
 }

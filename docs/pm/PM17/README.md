@@ -116,6 +116,7 @@ Zcode: none（本服务是下一主线必需provider且本Codex任务同范围�
 - 本次编译冻结 PM04 凭据、绑定与统计身份。按实际 inbound/protocol 投影 VLESS `Identity.uuid` 或 HY2 `Identity.hy2_auth`，保持 ClientID；同次 `ClientStatIdentity` 另传 PM06。C09-F08 不含凭据且不是跨 Draft/Client 原子快照，所需读接口由 PM04 提供，不让 compiler 再查 DB。
 - 配置/编译输入所属持久记录承载显式 Core type、target version、APIAddress 与 raw patch presence/value（未提供不同于 JSON null）；PM07 Push 固定这些值。API 地址同源交 PM03→PM01 写入 canonical Agent config，不补默认端口、不扩张 PM02 Node patch 字段。
 - 向PM07提供本次Push所选的确定配置内容与标识，编译/差异由PM05/PM06提供；已保存目标与节点实际运行标识分开，应用结果不能覆盖未Push的新编辑。
+- #1789 applied直接接入采用前向2013迁移：Draft增加 `last_applied_revision`，既有GET/PATCH返回该持久字段。`SetAppliedRevision(ctx,nodeID,revisionID)`同事务核revision归属后仅更新标识，不改Document/version/编辑时间；保存忽略caller该字段且保库内原值。成功证据由PM07本次整体回包判断，失败/unknown不推进；接口/真实链证据见 [PM07 task](../PM07/workers/center-push-1789.md)，唯一产品 [PR #1790](https://github.com/wcyws/xui/pull/1790)。
 - Draft/Revision不拥有用户身份、额度账本或部署执行；Traffic策略由PM10独立保存，节点手工配置不反向合并中心。
 
 ## 当前状态
@@ -142,7 +143,7 @@ C01-F22 / [#200](https://github.com/wcyws/xui/issues/200) / [PR #1259](https://g
 
 F21 [#1254](https://github.com/wcyws/xui/pull/1254) 已 MERGED、#196 CLOSED，交付 `storedrafts.NewRepository(db,tx)`、`GetOrCreate(ctx,nodeID) (drafts.Draft,error)` 与生产 migration 2008。实体及 Document 字段、schema/serialization 见 [F21 task](workers/c01-f21-persistent-draft.md)。新建明确未配置空态，无 Core/版本/API/用户/监听默认值；RawPatch 三态与大数文本保持。F21 独立验收及已结束 Role/清理证据留在 task 和 tracking，不恢复旧 Role。
 
-PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，C10-F06 已实际消费；完整替换 service C10-F03 已交付；PATCH的HTTP/app已由#1280装配；preview已由#1286生产装配；其余 C10 编辑服务、PM07 Push 与 PM03→PM01 同源 Agent writer 留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
+PM05 BuildNodeIR、PM06 CompileNode 已交付。PM04 #1262 已补事务读取，C10-F06 已实际消费；完整替换 service C10-F03 已交付；PATCH的HTTP/app已由#1280装配；preview已由#1286生产装配；PM07 #1789 已接同次冻结/revision的生产Push与独立applied读取，见上述交接。其余 C10 编辑服务及PM03→PM01 同源 Agent writer留后继。F22 保存不推进 applied、不改 PM04/PM10，preview 同样无持久副作用。
 
 ## 接口与任务证据
 
@@ -167,7 +168,7 @@ revision, err := drafts.NewRevisionService(repository).CreateRevision(ctx, froze
 
 C10-F08只生成一次opaque ID并把原ctx/完整frozen交C01-F23，返回真实持久 `NodeRevision{RevisionID,Frozen,CreatedAt}`。repository生成UTC创建时间，完整源/身份/Compiled保留；同源可保存不同ID，重复ID由repository拒绝覆盖。服务不重读/补全/重编译，不保存Draft、推进applied或保存策略/usage。Go返回值可编辑而不改变持久记录；不提供GetRevision/HTTP/Push/Bundle/Apply。见 [F08 task](workers/c10-f08-create-revision.md) 与 [F23 task](workers/c01-f23-create-revision.md)。
 
-C10-F06 的内部整体入口供后继 revision 使用，现有 HTTP 仍只消费 CompilePreview：
+C10-F06 的内部整体入口已供C10-F08 revision及PM07 #1789 Prepare使用，现有compile HTTP仍只消费CompilePreview：
 
 ```go
 tx := storecore.NewTransactor(db)
@@ -176,9 +177,9 @@ frozen, err := preview.CompileFrozen(ctx, nodeID)
 // 成功后 frozen.Draft / Bindings / Clients / Compiled 来自同一次读取与编译。
 ```
 
-该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。C01-F23 typed revision持久化已由本轮#208/#1329交付；C10-F08已生成ID并保存这个整体，见 [F08 task](workers/c10-f08-create-revision.md)。未来Push使用整体及同次Validation，不把独立F05/F06重读拼接。旧#209已保全关闭，由本轮#208重新冻结typed范围；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
+该返回值保留源 Document/version、完整引用身份与 final JSON/maps/Validation/Trace；源 DB 后续编辑不会改变已返回结果。值只在本次调用内固定，不新增可编辑身份存储或缓存。所有失败零整体并保留cause；不初始化/保存/revision ID/applied。C01-F23 typed revision持久化已由本轮#208/#1329交付；C10-F08已生成ID并保存这个整体，见 [F08 task](workers/c10-f08-create-revision.md)。#1789 Push消费整体及同次Validation，不把独立F05/F06重读拼接。旧#209已保全关闭，由本轮#208重新冻结typed范围；[精确合同与证据](workers/c10-f06-frozen-compilation.md)。
 
-C10-F05 校验 service 已由 C02-F19 HTTP handler 消费，PM00 #1323 已生产装配到 BuildController/BuildRouter；Push caller 仍为后继：
+C10-F05 校验 service 已由 C02-F19 HTTP handler 消费，PM00 #1323 已生产装配到 BuildController/BuildRouter；#1789 Prepare消费CompileFrozen自带Validation，不独立调用F05，原HTTP校验职责保留：
 
 ```go
 tx := storecore.NewTransactor(db)
@@ -245,7 +246,7 @@ saved, err := patcher.PatchDraft(ctx, targetNodeID, drafts.Patch{
 })
 ```
 
-`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；F18/#1280已把该service接入真实Controller HTTP；Push留后继。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
+`db` 为已完成真实Controller migration的数据库；caller明确提供目标和编辑后的完整typed outbound列表。其余Inbounds/Core/RawPatch保持已保存值，F02读取版本后加一并持久返回；指向空列表可清空，nil字段保留。Core与RawPatch同样按完整字段组显式替换。Patch无Version/Schema/Traffic Policy/Quota/PM04身份字段；F18/#1280已把该service接入真实Controller HTTP；保存不发Push，独立Push入口见PM07 #1789。F21缺行初始化为1，本次patch保存为2；空Patch仍递增。两个repo调用各自事务，无跨调用原子性/CAS或并发合并保证。
 
 完整替换保存：
 

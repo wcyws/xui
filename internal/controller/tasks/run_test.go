@@ -54,8 +54,8 @@ func TestTaskRunnerRunsQueuedTaskToSuccess(t *testing.T) {
 	if !reflect.DeepEqual(got, terminal) {
 		t.Fatalf("RunTask() = %#v, want terminal %#v", got, terminal)
 	}
-	if repository.getCalls != 1 || len(repository.statusUpdates) != 2 {
-		t.Fatalf("Get/status calls = %d/%d, want 1/2", repository.getCalls, len(repository.statusUpdates))
+	if repository.getCalls != 2 || len(repository.statusUpdates) != 2 {
+		t.Fatalf("Get/status calls = %d/%d, want 2/2", repository.getCalls, len(repository.statusUpdates))
 	}
 	if handlerCalls != 1 {
 		t.Fatalf("handler calls = %d, want 1", handlerCalls)
@@ -92,8 +92,8 @@ func TestTaskRunnerPreservesHandlerCauseWhenMarkingFailed(t *testing.T) {
 	if !reflect.DeepEqual(got, contracttask.Task{}) {
 		t.Fatalf("RunTask() = %#v, want zero task on handler failure", got)
 	}
-	if err != handlerCause {
-		t.Fatalf("RunTask() error = %v, want exact handler cause %v", err, handlerCause)
+	if !errors.Is(err, handlerCause) || !errors.Is(err, failedUpdateCause) {
+		t.Fatalf("RunTask() error = %v, want handler and persistence causes", err)
 	}
 	if len(repository.statusUpdates) != 2 {
 		t.Fatalf("status update calls = %d, want 2", len(repository.statusUpdates))

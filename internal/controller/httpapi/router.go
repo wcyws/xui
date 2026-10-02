@@ -9,6 +9,7 @@ import (
 	clienthttp "github.com/wcyws/xui/internal/controller/httpapi/clients"
 	credentialhttp "github.com/wcyws/xui/internal/controller/httpapi/credentials"
 	dashboardhttp "github.com/wcyws/xui/internal/controller/httpapi/dashboard"
+	deploymenthttp "github.com/wcyws/xui/internal/controller/httpapi/deployment"
 	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
 	systemopshttp "github.com/wcyws/xui/internal/controller/httpapi/systemops"
@@ -19,7 +20,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 20
+	routerRouteCount = 21
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -38,6 +39,7 @@ type Services struct {
 	DraftPatcher           httpdrafts.DraftPatcher
 	DraftValidator         httpdrafts.DraftValidator
 	DraftCompiler          httpdrafts.DraftCompiler
+	NodePusher             deploymenthttp.NodePusher
 	NodeCreator            nodehttp.NodeCreator
 	NodeListReader         nodehttp.NodeListReader
 	NodeUpdater            nodehttp.NodeUpdater
@@ -66,6 +68,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("PATCH /api/v1/nodes/{id}/draft", httpdrafts.NewPatchHandler(services.DraftPatcher))
 	api.Handle("POST /api/v1/nodes/{id}/draft/validate", httpdrafts.NewValidateHandler(services.DraftValidator))
 	api.Handle("POST /api/v1/nodes/{id}/draft/compile", httpdrafts.NewCompileHandler(services.DraftCompiler))
+	api.Handle("POST /api/v1/nodes/{id}/push", deploymenthttp.NewPushHandler(services.NodePusher))
 	api.Handle("GET /api/v1/nodes", nodehttp.NewListHandler(services.NodeListReader))
 	api.Handle("POST /api/v1/nodes", nodehttp.NewCreateHandler(services.NodeCreator))
 	api.Handle("PATCH /api/v1/nodes/{id}", nodehttp.NewUpdateHandler(services.NodeUpdater))

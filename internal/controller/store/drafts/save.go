@@ -77,11 +77,12 @@ func (r *Repository) Save(ctx context.Context, input draft.Draft) (draft.Draft, 
 		}
 
 		var (
-			gotNodeID    string
-			gotVersion   int64
-			gotDocument  string
-			createdAtRaw string
-			updatedAtRaw string
+			gotNodeID           string
+			gotVersion          int64
+			gotDocument         string
+			createdAtRaw        string
+			updatedAtRaw        string
+			lastAppliedRevision string
 		)
 		if err := tx.QueryRowContext(ctx, selectDraftSQL, input.NodeID).Scan(
 			&gotNodeID,
@@ -89,6 +90,7 @@ func (r *Repository) Save(ctx context.Context, input draft.Draft) (draft.Draft, 
 			&gotDocument,
 			&createdAtRaw,
 			&updatedAtRaw,
+			&lastAppliedRevision,
 		); err != nil {
 			return err
 		}
@@ -110,11 +112,12 @@ func (r *Repository) Save(ctx context.Context, input draft.Draft) (draft.Draft, 
 		}
 
 		result = draft.Draft{
-			NodeID:    gotNodeID,
-			Version:   gotVersion,
-			Document:  decodedDocument,
-			CreatedAt: createdAt,
-			UpdatedAt: persistedUpdatedAt,
+			LastAppliedRevision: lastAppliedRevision,
+			NodeID:              gotNodeID,
+			Version:             gotVersion,
+			Document:            decodedDocument,
+			CreatedAt:           createdAt,
+			UpdatedAt:           persistedUpdatedAt,
 		}
 		phase = "commit"
 		return nil

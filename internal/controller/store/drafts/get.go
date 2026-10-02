@@ -37,11 +37,12 @@ func (r *Repository) GetTx(ctx context.Context, tx *sql.Tx, nodeID string) (draf
 	}
 
 	var (
-		gotNodeID    string
-		gotVersion   int64
-		gotDocument  string
-		createdAtRaw string
-		updatedAtRaw string
+		gotNodeID           string
+		gotVersion          int64
+		gotDocument         string
+		createdAtRaw        string
+		updatedAtRaw        string
+		lastAppliedRevision string
 	)
 	if err := tx.QueryRowContext(ctx, selectDraftSQL, nodeID).Scan(
 		&gotNodeID,
@@ -49,6 +50,7 @@ func (r *Repository) GetTx(ctx context.Context, tx *sql.Tx, nodeID string) (draf
 		&gotDocument,
 		&createdAtRaw,
 		&updatedAtRaw,
+		&lastAppliedRevision,
 	); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return draft.Draft{}, notFoundGetError(nodeID, err)
@@ -70,11 +72,12 @@ func (r *Repository) GetTx(ctx context.Context, tx *sql.Tx, nodeID string) (draf
 	}
 
 	result := draft.Draft{
-		NodeID:    gotNodeID,
-		Version:   gotVersion,
-		Document:  document,
-		CreatedAt: createdAt,
-		UpdatedAt: updatedAt,
+		LastAppliedRevision: lastAppliedRevision,
+		NodeID:              gotNodeID,
+		Version:             gotVersion,
+		Document:            document,
+		CreatedAt:           createdAt,
+		UpdatedAt:           updatedAt,
 	}
 	slog.DebugContext(
 		ctx,

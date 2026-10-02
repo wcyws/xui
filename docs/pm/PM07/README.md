@@ -95,7 +95,7 @@
 
 ## 后续依赖
 
-共享 Bundle v2 与现有 Node 直接消费者已经交付，不重复派遣 #1171。PM17 同次 `CompileFrozen`、typed 不可变 revision repository 和 `CreateRevision`，PM06 `BuildDeploymentBundle`，PM10 四字段 `BuildCollectionPolicy` 均已交付。[#1474](workers/c19-f01-collection-bundle.md) 已从持久 revision 与显式 A 装出同次 Core JSON 和四字段 collection policy。PM10 [#1494](../PM10/workers/c23-f09-matched-policy.md) 已交付真实 B 资格与 A bytes、同次成员/协议的完整匹配文档和本 PM07 薄 Bundle 直接消费，已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 通过 PM10 固定 head 验收。完整 Prepare/Push、节点实际 Apply/限制执行及运行回报仍后继；Draft 保存、编译预览、Bundle 或运行状态表/IPC 都不等于 Push/Apply 闭环。
+共享 Bundle v2 与现有 Node 直接消费者已经交付，不重复派遣 #1171。PM17 同次 `CompileFrozen`、typed 不可变 revision repository 和 `CreateRevision`，PM06 `BuildDeploymentBundle`，PM10 四字段 `BuildCollectionPolicy` 均已交付。[#1474](workers/c19-f01-collection-bundle.md) 已从持久 revision 与显式 A 装出同次 Core JSON 和四字段 collection policy。PM10 [#1494](../PM10/workers/c23-f09-matched-policy.md) 已交付真实 B 资格与 A bytes、同次成员/协议的完整匹配文档和本 PM07 薄 Bundle 直接消费，已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 通过 PM10 固定 head 验收。#1789 生产接入及本次证据见当前状态和 [task](workers/center-push-1789.md)；只据本次整体运行/限制成功回包推进 applied，Draft 保存、编译预览、Bundle 或旧运行行均不足。
 
 ## 完成定义
 
@@ -111,19 +111,23 @@
 - 输入为目标 Node、中心本次配置标识、Core类型与目标配置、需要同步的独立策略；PM17提供持久化内容，PM05/PM06编译，PM03传输，PM08检查并应用。
 - 保存与 Push分开。Push冻结本次内容后才发起部署，节点只有一套运行配置；不提供用户 A/B Slot选择、切换或双槽管理流程。
 - PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；v2 精确 wire、目标校验及结果词汇见 [#1171 接口与交付证据](workers/bundle-single-config-1171.md)，旧协议不兼容。
-- 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。回执未知交由 PM09读实际标识核对，不虚报成功。
+- 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。本轮 #1789 正常回包按本次 node/revision/运行/限制配对推进 applied；丢回包通过既有 PM09 snapshot/parser 读取并保存本次待核标识与观察/错误，持续 unknown，不据旧 confirmed 行确认成功、不自动重放。后继现场运行确认由 PM09（必要 PM08）提供、PM07消费，获准债及退出条件见 [task](workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
-- C19-F01 的本次子片只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。完整资格/额度、Push/Apply/applied 仍属后继，不计完整 F01/F09。
+- #1474 的既有子片 `BuildCollectionBundle` 只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。该固定历史证据不承担完整资格/额度或 Push 成功证明，兼容入口继续保留。
 - #1494 已交新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
+- #1789 的 `Service.PrepareDeployment(ctx,nodeID)` 一次消费保存的 Draft/身份并持久 revision，以同库 A/B 生成匹配 Bundle；`PushNodeConfig` 接受前冻结私有执行输入，持久 `node.push` queued Task 后由生产进程执行，后续编辑不改变本次输入。Task 公共九字段保持，payload 只存安全结果；正常进程退出取消并收完已接受任务，再关闭共享 SSH/DB，遗留任务写 unknown 而不重放。接口见 [API_COMMANDS](../../catalog/API_COMMANDS.md#c02-f22-中心-push-生产入口1789)。
 
 ## 当前状态
+
+- **本次能力结果**：[中心保存到真实 Push 与已应用确认 #1789](https://github.com/wcyws/xui/issues/1789)，integrating PM `PM07-1789`，由唯一 [产品 PR #1790](https://github.com/wcyws/xui/pull/1790) 交付代码和必要合同。PM在产品代码头 `7884d260` 独立亲跑HTTP/Task→同库保存冻结/revision/七字段策略→真实SSH/SFTP/CLI/UDS/RunAgent/官方Core→整体回包→applied，受影响回归148顶层PASS、0 SKIP及2项shutdown race PASS；实际结果/边界见 [task](workers/center-push-1789.md#pm独立验收与终包)。Supervisor `sup1789-scope-unknown-02` 的获准债继续保留：丢回执真实snapshot只存观察并保unknown、不据旧confirmed行推进applied、不重放；PM09（必要PM08）提供现场运行/限制读取后由PM07消费确认。
+- **本任务生命周期**：唯一分支 `codex/pm07-center-push-1789` 从fresh main `ee536b0c`，唯一 Worker `WORKER-PM07-1789` 初始及实际 `gpt-6.1-sol/max`，never/dangerFullAccess；跨域临时授权不改永久owner。Worker thread `01a0fd7a-d272-7922-822f-1557f8388c1d`/原turn `01a0fd7a-d35a-7ce3-9300-264fd023e944` 已自然completed/error=null，最终代码 `9c2320cb` 经PM按消息558独立验收accepted；文档精确同步均已实际集成/读回。创建回执及原日志保存在PM assigned `.local`；真实merge/归档/干净工作树与任务分支回收的精确终态统一见 [tracking #7 最终包](https://github.com/wcyws/xui/issues/7) 和PR，PM由Supervisor验收归档，不唤醒历史角色。
 
 - **Bundle 已交付**：[PR #1172](https://github.com/wcyws/xui/pull/1172) 合并 `949124c7016fdb3bf3b236a801ffdf133675a53d`，完成 BUNDLE-CONTRACT + N08-F02 及直接消费者迁移；[Issue #1171](https://github.com/wcyws/xui/issues/1171) 已关闭。共享 Bundle owner 仍为 PM07，Node target owner 仍为 PM08，未新增 Function 或调用边。领域 tracking 为 [#7](https://github.com/wcyws/xui/issues/7)，其中旧交付回执只证明对应版本。
 - **单运行状态与读取基础已交付**：后续 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。v6 前向迁移已以 `running_config` 替换 `core_slots`，旧 SlotRepo/GetSlots/slot.list 与 A/B collector 已由单运行状态服务、`runtime.status` 和 PM09 collector 替代，不保留旧 API 别名。历史 migration 身份保留；唯一旧 active 元数据仅作 unknown 来源，不冒充已确认运行。
 - **消费边界**：PM08 已有 Bundle target、提取、候选配置检查与 policy 存储；运行状态仓库消费共享 RuntimeState/Status，状态服务供 IPC 与 PM09 读取。结果 DTO、仓库 Upsert 和语法检查均不证明真实配置已运行，policy 落库也不证明限制已执行。
 - **本轮已验收子片**：[C19-F01 同次 revision 与 collection Bundle #1474](https://github.com/wcyws/xui/issues/1474) 在唯一[产品 PR #1477](https://github.com/wcyws/xui/pull/1477)；固定产品 head `a9f1ef098eb6e56484eba7fa5ef1b5f1c3f88e96`，PM07 [独立验收](https://github.com/wcyws/xui/pull/1477#issuecomment-5816007836)通过真实同库→wire→Node 读取与错误零产物定向证明。正式 PM `PM07-1474` / thread `01a0d3bf-2b25-77e1-9cee-4be2603b24a0`，唯一产品分支 `codex/pm07-c19-f01-collection-bundle`；Worker `WORKER-PM07-1474`/thread `01a0d3c6-b623-7a82-9a22-c19d66dfd2a2` 已 accepted、自然 final、归档并回收干净 detached 树。接口、Reference、精确证据与生命周期见[本片 task](workers/c19-f01-collection-bundle.md)；PR/Issue 最终状态见[tracking #7](https://github.com/wcyws/xui/issues/7)。
 - **Node 生产 Apply 入口可消费**：PM08 [#1779 / PR #1782](https://github.com/wcyws/xui/pull/1782) 已接通真实 CLI→UDS→RunAgent registry→同库 Apply/F01/F05→实际 Core→CLI，串行接收/应用/恢复，候选与恢复执行报告保留，整体失败非零；详见下述入口交接。此能力消费已预备的 canonical config、Node state、binary/唯一 config/service 和显式 API。
-- **仍未闭合**：完整 C19-F01 `PrepareDeployment`、中心 Push/Finalize 与回包未知核对、完整 compiler/Bootstrap 的生产输入衔接及中心已应用确认。PM17 frozen/revision、PM06 builder、PM10 中心 B 资格及七字段匹配策略/Bundle、PM08 单配置应用/限制/来源/运行记录和必要失败恢复已交，不重复开发。上述组件与 Node 入口可运行不等于整条保存→Push 已完成；节点 state、计数/raw baseline、配置/二进制以及必要失败恢复能力继续保留。
+- **仍未闭合**：丢回执后的现场运行/限制证据确认，以及完整 compiler/Profile、Bootstrap 的生产输入衔接。#1789 真实 snapshot 只保存观察并保 unknown；后继 provider owner 为 PM09（必要 PM08）、consumer 为 PM07。正常 Push 的同次整体回包与 applied 生产链已独立验收，不能将它扩大为全部未知状态恢复或 Bootstrap 完成；节点 state、计数/raw baseline、配置/二进制、既有 collection 兼容及必要失败恢复能力继续保留。
 
 旧文档专项 [#1303](https://github.com/wcyws/xui/issues/1303) 的[第二轮报告](DOCUMENT_REVIEW_1303.md)仅作既有证据，本轮不恢复该任务或旧 Worker。
 
@@ -139,12 +143,13 @@ caller 先用同一次 `CompileFrozen` 的整体经 `CreateRevision` 保存，�
 
 CLI stdout 是原单帧 CommandResponse NDJSON。`data.apply` 保原 nodeId/revisionId/runningRevisionId/core_type/runtimeState/status/stages；`data.enforcement` 保候选报告的 Actions/Recorded/Complete 等原字段；可省略 `data.recovery` 保真实恢复安全投影，`data.failure_phase` 保实际阶段。只有整体成功才 ok=true/零退出；恢复、记录或单个阶段成功仍可伴 ok=false、稳定安全 error 和非零退出，候选部分报告不能丢失或替换为恢复报告。内部 Plan/完整配置/认证/策略不进入公共结果。
 
-Node 每请求 Previous=nil，不跨调用缓存成功收据；read/binding/checker 拒绝可能保旧文件/策略/计数却返回 unknown/空 running ID，不能用旧行补证据。断连/运输或协议失败不证明节点未执行，unknown 不证明完成；中心需后续核对，不能自动重放或推进 applied。Prepare/Push/Finalize 与核对由 PM07 接续，本轮用户手动交接后才安排新目标。PM08 的一个真实核心场景独立覆盖成功、前置拒绝、候选部分失败与实际恢复、两个请求串行及不可变 received；busctl/systemctl 受控以隔离宿主 daemon，官方 Core/process/proc/API 和生产 Agent/Apply/同库均实际执行，不冒报实际宿主 systemd或完整 compiler。
+Node 每请求 Previous=nil，不跨调用缓存成功收据；read/binding/checker 拒绝可能保旧文件/策略/计数却返回 unknown/空 running ID，不能用旧行补证据。断连/运输或协议失败不证明节点未执行，unknown 不证明完成；本轮中心实际 snapshot观察仍保unknown，不能自动重放或推进 applied。#1789 已接通 Prepare/Push/Finalize 的生产消费者；现场运行确认的后继读取边界见当前任务。PM08 的一个真实核心场景独立覆盖成功、前置拒绝、候选部分失败与实际恢复、两个请求串行及不可变 received；busctl/systemctl 受控以隔离宿主 daemon，官方 Core/process/proc/API 和生产 Agent/Apply/同库均实际执行，不冒报实际宿主 systemd或完整 compiler。
 
 ## 接口与任务证据
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [center-push-1789](workers/center-push-1789.md)
   - [bundle-single-config-1171](workers/bundle-single-config-1171.md)
   - [bundle-core-neutral-correction](workers/bundle-core-neutral-correction.md)
   - [c19-f01-collection-bundle](workers/c19-f01-collection-bundle.md)

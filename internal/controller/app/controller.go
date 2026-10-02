@@ -12,6 +12,7 @@ import (
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	domaindeployment "github.com/wcyws/xui/internal/controller/deployment"
 	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
@@ -22,8 +23,10 @@ import (
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
+	domaintraffic "github.com/wcyws/xui/internal/controller/traffic"
 )
 
 const (
@@ -72,6 +75,7 @@ type Controller struct {
 	NodePollingScheduler NodePollingScheduler
 	nodeRepository       *storenodes.Repository
 	connectionManager    *sshtransport.ConnectionManager
+	deployment           *domaindeployment.Service
 }
 
 // BuildController composes the real client, credential, Draft get/patch/validate/preview,
@@ -98,6 +102,18 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		controllerSSHConnectTimeout,
 	)
 	taskLister := domaintasks.NewTaskLister(taskRepository)
+	trafficRepository := storetraffic.NewRepository(deps.DB)
+	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository)
+	registry := domaintasks.NewHandlerRegistry()
+	dispatcher := domaintasks.NewDispatcher(domaintasks.NewTaskRunner(taskRepository, registry))
+	pushService := domaindeployment.NewService(
+		previewService, domaindrafts.NewRevisionService(draftRepository), trafficRepository,
+		domaintraffic.NewClientEligibilityService(trafficRepository, storetraffic.NewContributionRepository(deps.DB)),
+		draftRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher,
+	)
+	if err := registry.RegisterHandler(domaindeployment.PushTaskKind, pushService.HandleTask); err != nil {
+		return nil, buildControllerError("push_handler", err)
+	}
 	services := httpapi.Services{
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
@@ -109,7 +125,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftReader:            domaindrafts.NewGetService(draftRepository, domainclients.NewNodeClientListReader(clientRepository)),
 		DraftPatcher:           domaindrafts.NewPatchService(draftRepository),
 		DraftValidator:         domaindrafts.NewValidationService(transactor, draftRepository, clientRepository),
-		DraftCompiler:          domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository),
+		DraftCompiler:          previewService,
+		NodePusher:             pushService,
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:            domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
@@ -127,6 +144,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodePollingScheduler: deps.NodePollingScheduler,
 		nodeRepository:       nodeRepository,
 		connectionManager:    connectionManager,
+		deployment:           pushService,
 	}, nil
 }
 

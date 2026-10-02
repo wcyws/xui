@@ -1,0 +1,296 @@
+package deployment
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"os"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/wcyws/xui/internal/contracts/bundle"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/drafts"
+	"github.com/wcyws/xui/internal/controller/sshtransport"
+	"github.com/wcyws/xui/internal/controller/tasks"
+	"github.com/wcyws/xui/internal/controller/telemetry"
+	"github.com/wcyws/xui/internal/controller/traffic"
+	"golang.org/x/crypto/ssh"
+)
+
+const PushTaskKind = "node.push"
+
+type FrozenCompiler interface {
+	CompileFrozen(context.Context, string) (drafts.FrozenCompilation, error)
+}
+type RevisionCreator interface {
+	CreateRevision(context.Context, drafts.FrozenCompilation) (drafts.NodeRevision, error)
+}
+type QuotaReader interface {
+	GetNodeQuota(context.Context, string) (traffic.NodeQuotaPolicy, error)
+}
+type AppliedWriter interface {
+	SetAppliedRevision(context.Context, string, string) error
+}
+type Transport interface {
+	Run(context.Context, string, string, []byte) (sshtransport.CommandResult, error)
+	RunStream(context.Context, string, string, sshtransport.StreamSink) (sshtransport.CommandResult, error)
+	Upload(context.Context, string, string, string) (sshtransport.TransferResult, error)
+}
+type TaskStore interface {
+	List(context.Context, contracttask.TaskFilter) ([]contracttask.Task, error)
+	UpdatePayload(context.Context, string, json.RawMessage, string, int) error
+	UpdateStatus(context.Context, string, contracttask.Status, string, int) (contracttask.Task, error)
+}
+
+// DeploymentPlan is private execution input. Only its opaque revision identity
+// is placed in a public Task. The matched Bundle is frozen before enqueue.
+type DeploymentPlan struct {
+	Manifest   bundle.Manifest
+	APIAddress string
+	wire       []byte
+}
+
+type SnapshotObservation struct {
+	RequestID           string            `json:"request_id,omitempty"`
+	ObservedAt          time.Time         `json:"observed_at"`
+	RequestedRevisionID string            `json:"requested_revision_id,omitempty"`
+	RunningRevisionID   string            `json:"running_revision_id,omitempty"`
+	CoreType            string            `json:"core_type,omitempty"`
+	RuntimeState        string            `json:"runtime_state,omitempty"`
+	Status              string            `json:"status,omitempty"`
+	SectionAvailable    map[string]bool   `json:"section_available,omitempty"`
+	SectionErrors       map[string]string `json:"section_errors,omitempty"`
+	ErrorCode           string            `json:"error_code,omitempty"`
+}
+type PushResult struct {
+	RevisionID       string               `json:"revision_id"`
+	Outcome          string               `json:"outcome"`
+	Phase            string               `json:"phase"`
+	TransferredBytes int64                `json:"transferred_bytes"`
+	SSHExitCode      *int                 `json:"ssh_exit_code,omitempty"`
+	Receipt          *ApplyReceipt        `json:"receipt,omitempty"`
+	Observation      *SnapshotObservation `json:"observation,omitempty"`
+	ErrorCode        string               `json:"error_code,omitempty"`
+}
+
+// Service composes the existing same-DB compiler/revision/traffic services and
+// SSH manager. The process dispatcher owns execution order and cancellation.
+type Service struct {
+	compiler    FrozenCompiler
+	revisions   RevisionCreator
+	quotas      QuotaReader
+	eligibility traffic.ClientEligibilityReader
+	applied     AppliedWriter
+	transport   Transport
+	creator     *tasks.TaskCreator
+	store       TaskStore
+	dispatcher  *tasks.Dispatcher
+	pending     sync.Map
+}
+
+func NewService(compiler FrozenCompiler, revisions RevisionCreator, quotas QuotaReader, eligibility traffic.ClientEligibilityReader, applied AppliedWriter, transport Transport, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {
+	return &Service{compiler: compiler, revisions: revisions, quotas: quotas, eligibility: eligibility, applied: applied, transport: transport, creator: creator, store: store, dispatcher: dispatcher}
+}
+
+func (s *Service) Start(ctx context.Context) error {
+	// Previous-process tasks have no trusted receipt or process-local input.
+	// Persist their uncertainty once; never dispatch or recompile them.
+	previous, err := s.store.List(ctx, contracttask.TaskFilter{Kind: PushTaskKind})
+	if err != nil {
+		return err
+	}
+	for _, task := range previous {
+		if task.Status != contracttask.StatusQueued && task.Status != contracttask.StatusRunning {
+			continue
+		}
+		var result PushResult
+		if err := json.Unmarshal(task.Payload, &result); err != nil {
+			return err
+		}
+		result.Outcome, result.Phase, result.ErrorCode = "unknown", "process_interrupted", "deployment.process_interrupted"
+		if err := s.persistResult(ctx, task.ID, result); err != nil {
+			return err
+		}
+		if _, err := s.store.UpdateStatus(ctx, task.ID, contracttask.StatusFailed, "unknown", task.Progress); err != nil {
+			return err
+		}
+	}
+	s.dispatcher.Start(ctx)
+	return nil
+}
+
+func (s *Service) Shutdown() { s.dispatcher.Shutdown() }
+
+func (s *Service) PrepareDeployment(ctx context.Context, nodeID string) (DeploymentPlan, error) {
+	frozen, err := s.compiler.CompileFrozen(ctx, nodeID)
+	if err != nil {
+		return DeploymentPlan{}, err
+	}
+	revision, err := s.revisions.CreateRevision(ctx, frozen)
+	if err != nil {
+		return DeploymentPlan{}, err
+	}
+	quota, err := s.quotas.GetNodeQuota(ctx, nodeID)
+	if err != nil {
+		return DeploymentPlan{}, err
+	}
+	built, err := BuildMatchedPolicyBundle(ctx, revision, quota, s.eligibility, time.Now())
+	if err != nil {
+		return DeploymentPlan{}, err
+	}
+	wire, err := json.Marshal(built)
+	if err != nil {
+		return DeploymentPlan{}, err
+	}
+	return DeploymentPlan{Manifest: built.Manifest(), APIAddress: frozen.Compiled.APIAddress, wire: wire}, nil
+}
+
+func (s *Service) PushNodeConfig(ctx context.Context, nodeID string) (contracttask.Task, error) {
+	plan, err := s.PrepareDeployment(ctx, nodeID)
+	if err != nil {
+		return contracttask.Task{}, err
+	}
+	payload, _ := json.Marshal(PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "queued", Phase: "prepared"})
+	return s.dispatcher.Enqueue(func() (contracttask.Task, error) {
+		task, err := s.creator.CreateTask(ctx, PushTaskKind, &nodeID, payload)
+		if err == nil {
+			s.pending.Store(task.ID, plan)
+		}
+		return task, err
+	})
+}
+
+// HandleTask consumes the exact input prepared for this accepted task. It does
+// not consult a new Draft, identity set, eligibility or policy at execution.
+func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error {
+	value, ok := s.pending.LoadAndDelete(task.ID)
+	if !ok {
+		return errors.New("prepared Push input is unavailable")
+	}
+	plan := value.(DeploymentPlan)
+	result := PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "failed", Phase: "upload"}
+	remote, transfer, err := s.UploadDeployment(ctx, plan)
+	result.TransferredBytes = transfer.Bytes
+	if err != nil {
+		result.ErrorCode = "deployment.upload_failed"
+		return errors.Join(err, s.persistResult(ctx, task.ID, result))
+	}
+	result.Phase = "apply"
+	receipt, exit, err := s.ApplyDeployment(ctx, plan, remote)
+	result.SSHExitCode = &exit
+	if err != nil {
+		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "deployment.receipt_unknown"
+		result.Observation = s.observeUnknown(ctx, plan)
+		return errors.Join(err, s.persistResult(ctx, task.ID, result))
+	}
+	result.Receipt = &receipt
+	if !receipt.OK {
+		result.Phase = receipt.Data.FailurePhase
+		result.ErrorCode = "node.deploy_apply_failed"
+		return errors.Join(errors.New("Node application failed"), s.persistResult(ctx, task.ID, result))
+	}
+	result.Phase = "finalize"
+	if err := s.FinalizeDeployment(ctx, plan, receipt); err != nil {
+		result.ErrorCode = "deployment.finalize_failed"
+		return errors.Join(err, s.persistResult(ctx, task.ID, result))
+	}
+	result.Outcome, result.Phase = "applied", "applied"
+	return s.persistResult(ctx, task.ID, result)
+}
+
+func (s *Service) UploadDeployment(ctx context.Context, plan DeploymentPlan) (string, sshtransport.TransferResult, error) {
+	file, err := os.CreateTemp("", "xui-push-*.json")
+	if err != nil {
+		return "", sshtransport.TransferResult{}, err
+	}
+	defer os.Remove(file.Name())
+	if _, err := file.Write(plan.wire); err != nil {
+		_ = file.Close()
+		return "", sshtransport.TransferResult{}, err
+	}
+	if err := file.Close(); err != nil {
+		return "", sshtransport.TransferResult{}, err
+	}
+	prepared, err := s.transport.Run(ctx, plan.Manifest.NodeID, "mkdir -p -- /var/lib/xui/inbox", nil)
+	if err != nil || prepared.ExitCode != 0 {
+		return "", sshtransport.TransferResult{}, errors.Join(err, errors.New("remote inbox preparation failed"))
+	}
+	remote := "/var/lib/xui/inbox/" + plan.Manifest.RevisionID + ".json"
+	transfer, err := s.transport.Upload(ctx, plan.Manifest.NodeID, file.Name(), remote)
+	return remote, transfer, err
+}
+
+func (s *Service) ApplyDeployment(ctx context.Context, plan DeploymentPlan, remote string) (ApplyReceipt, int, error) {
+	result, transportErr := s.transport.RunStream(ctx, plan.Manifest.NodeID, "xnode deploy apply --json --bundle "+shellQuote(remote), func(sshtransport.Stream, []byte) error { return nil })
+	receipt, parseErr := parseApplyReceipt(result.Stdout, plan)
+	if parseErr != nil {
+		return ApplyReceipt{}, result.ExitCode, errors.Join(transportErr, parseErr)
+	}
+	// A nonzero remote exit can carry the complete actual failed Node result.
+	var exitErr *ssh.ExitError
+	if transportErr != nil && (receipt.OK || !errors.As(transportErr, &exitErr)) {
+		return ApplyReceipt{}, result.ExitCode, transportErr
+	}
+	if receipt.OK && result.ExitCode != 0 {
+		return ApplyReceipt{}, result.ExitCode, errReceipt
+	}
+	return receipt, result.ExitCode, nil
+}
+
+func (s *Service) FinalizeDeployment(ctx context.Context, plan DeploymentPlan, receipt ApplyReceipt) error {
+	if !successfulReceipt(plan, receipt) {
+		return errReceipt
+	}
+	return s.applied.SetAppliedRevision(ctx, plan.Manifest.NodeID, plan.Manifest.RevisionID)
+}
+
+func (s *Service) persistResult(ctx context.Context, taskID string, result PushResult) error {
+	persistCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	encoded, err := json.Marshal(result)
+	if err != nil {
+		return err
+	}
+	progress := 0
+	if result.Outcome == "applied" {
+		progress = 100
+	}
+	return s.store.UpdatePayload(persistCtx, taskID, encoded, result.Phase, progress)
+}
+
+func (s *Service) observeUnknown(ctx context.Context, plan DeploymentPlan) *SnapshotObservation {
+	observation := &SnapshotObservation{ObservedAt: time.Now().UTC()}
+	result, err := s.transport.Run(ctx, plan.Manifest.NodeID, "xnode snapshot --json", nil)
+	if err != nil || result.ExitCode != 0 {
+		observation.ErrorCode = "deployment.snapshot_transport_failed"
+		return observation
+	}
+	parsed, err := telemetry.ParseNodeSnapshot(result.Stdout)
+	if err != nil {
+		observation.ErrorCode = "deployment.snapshot_parse_failed"
+		return observation
+	}
+	observation.RequestID = parsed.RequestID
+	observation.SectionAvailable = map[string]bool{}
+	observation.SectionErrors = map[string]string{}
+	for section, cause := range map[string]*string{"system": parsed.System.Error, "xray": parsed.Xray.Error, "running_config": parsed.RunningConfig.Error, "traffic": parsed.Traffic.Error, "certificates": parsed.Certificates.Error} {
+		observation.SectionAvailable[section] = cause == nil
+		if cause != nil {
+			observation.SectionErrors[section] = *cause
+		}
+	}
+	if running := parsed.RunningConfig.Value; running != nil {
+		observation.RequestedRevisionID = running.RequestedRevisionID
+		observation.RunningRevisionID = running.RunningRevisionID
+		observation.CoreType = running.CoreType
+		observation.RuntimeState = string(running.RuntimeState)
+		observation.Status = string(running.Status)
+	} else {
+		observation.SectionAvailable["running_config"] = false
+	}
+	return observation
+}
+
+func shellQuote(value string) string { return "'" + strings.ReplaceAll(value, "'", "'\\''") + "'" }

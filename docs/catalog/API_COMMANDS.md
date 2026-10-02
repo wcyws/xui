@@ -22,7 +22,7 @@
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
 | GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21 | C10-F07 | PM17 |
-| POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07 |
+| POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07；#1789 已接生产HTTP/Task/SSH及applied |
 | GET | `/api/v1/nodes/{id}/revisions` | C02-F23 | C10-F11 | PM17 |
 | POST | `/api/v1/nodes/{id}/revisions/{revision}/rollback` | C02-F24 | C19-F08 | PM07 |
 | GET | `/api/v1/clients` | C02-F25 | C09-F12 | PM04 |
@@ -101,7 +101,7 @@
 
 `PATCH /api/v1/nodes/{id}/draft` 的body是对象，可选 `inbounds`、`outbounds`、`core`、`raw_patch`，复用typed Document字段结构；未提供保留，列表完整替换/`[]`清空，Core `{}`保存未配置态，四组显式null拒绝。`raw_patch`为`{"present":true,"value":null}`等carrier，内部absent/null/value与大数文本保持。未知字段沿现有adapter忽略，不映射Version/schema/Traffic Policy/Quota/身份修改。
 
-`{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
+`{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`，#1789新增持久读取 `last_applied_revision`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
 
 ### C02-F19 Draft validate HTTP冻结
 
@@ -118,6 +118,22 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
 
 成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
+
+### C02-F22 中心 Push 生产入口（#1789）
+
+`POST /api/v1/nodes/{id}/push` 的body必须是空对象 `{}`，null、额外字段或错误类型拒绝；不接受配置正文、Core覆盖或Slot选项。只消费该Node中心已保存的Draft/身份，一次冻结/编译并保存revision、生成匹配七字段策略后才接受Task。缺配置/Profile/A/B等保持provider真实错误，不生成默认输入。
+
+成功接受返回 **202** common envelope，`data`为已持久的queued Task，`data.id`定位任务、`kind="node.push"`。公共Task九字段仍为 `id/kind/node_id/payload/status/phase/progress/created_at/updated_at`；既有 `GET /api/v1/tasks/{id}` 和必填正整数limit的Task列表读取真实结果，存储success只在HTTP投影为succeeded。浏览器请求结束不取消已接受任务；生产退出收完任务后再关SSH/DB，进程遗留任务标记unknown且不重放。
+
+Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/transferred_bytes`，有事实时附 `ssh_exit_code/receipt/observation/error_code`。接受时outcome为queued；只有本次node/revision/running/Core和完整限制/成功阶段配对才得到applied并更新中心标识。真实Node失败保原安全 `apply/enforcement/recovery?/failure_phase` 及候选partial，不被恢复结果覆盖；Task为failed，失败不清用量/修改Draft。
+
+回执丢失、截断或错配时 `status="failed"`、`phase="unknown"`、payload.outcome为unknown；执行一次真实snapshot并保存本次待核revision与观察/错误。`observation`含读取时间/request_id、requested/running标识、Core/state/status、section_available/section_errors或安全error_code。旧confirmed行或匹配持久标识仍不足确认，不自动重放，也不把opaque payload解释成通用logs/events。后继现场运行确认owner PM09（必要PM08）、consumer PM07；完整生产证据和system-manager隔离边界见 [task](../pm/PM07/workers/center-push-1789.md)。
+
+### 中心已应用读取（#1789）
+
+既有 `GET /api/v1/nodes/{id}/draft` 的 common data中 `draft.last_applied_revision` 返回中心持久确认的revision标识，初始空字符串。它与当前 `draft_version/document` 分开；之后的中心保存只更新编辑内容，保持旧applied，成功finalize只更新标识且不覆盖新编辑/时间。PATCH返回同一持久字段，caller不能用保存输入推进它。前向2013 migration保留既有身份，不从旧记录初始化假成功。
+
+只有本次Push真实整体回包的node/revision/运行/限制配对成功才写该标识；上传、exit0、单阶段、恢复、旧confirmed行及snapshot观察均不推进。丢回包后实际snapshot/parser观察仍unknown；现场运行证据确认是获准后继债，owner PM09（必要PM08）、consumer PM07。完整范围与证据见 [PM07 task](../pm/PM07/workers/center-push-1789.md)。
 
 ## Node commands
 
@@ -169,7 +185,7 @@ final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revi
 
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
-每请求 Previous=nil；不跨调用缓存或制造连续成功身份。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；中心确认与重放判断由 PM07 后继闭合。完整 Prepare/Push/Finalize、compiler 和 Bootstrap writer 不在此入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+每请求 Previous=nil；不跨调用缓存或制造连续成功身份。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
 
 ## 数据与状态责任
 
