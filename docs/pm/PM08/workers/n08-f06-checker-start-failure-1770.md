@@ -82,3 +82,85 @@ assigned cwd=/home/capi/.codex/worktrees/node-traffic/xui，明确保留移交�
 ```
 
 <!-- PM08-1770 FROZEN CONTRACT END; append execution evidence only below -->
+
+## WORKER-PM08-1770 实施证据 — 2026-10-02
+
+本人唯一直属 PM08-1770，thread `01a0fbee-e3a1-7650-a467-93c36315c9c8` / turn `01a0fbee-e497-7801-b92c-1502ef5d1895`。role-mailbox live 与本人实际 rollout 的 turn_context 双核 `gpt-6.1-sol/high`、`approval_policy=never`、`sandbox_policy=danger-full-access`、assigned cwd 一致。实际 uid0/root，HOME=/root、CODEX_HOME=/root/.codex；config.toml/auth.json root:root 0600 可读，只核归属/可用、不输出内容。Go1.27.1 公共 executable 在 capi 路径，实际 GOCACHE=/root/.cache/go-build、GOPATH=/root/go、GOENV=/root/.config/go/env；首跑下载依赖至 root 自有 cache。未换用户/认证/provider/daemon、改全局 safe.directory、创建下级或新 branch/PR。
+
+初始 clean detached `8a8a7e1dfcdd1053163d307bb84859c4e0a4a82f`，实际 fetch 后 #1770 OPEN / 唯一 #1772 OPEN，产品 head 为 `codex/pm08-n08-f06-next-1770`。实读 assigned docs/README、完整 USER_REQUIREMENTS/DELIVERY/本任务、GITHUB、CODEX_ROLE_WORKFLOW 连接/通信；PM08 基本职责/完整当前领域合同/#1770，完整直接 #1765/#1701/#1736，两本轮 archive 全文和 global 适用章节及 d7ef7718/a04e4947 完整增量。PRODUCT 中心保存应用/两层限制/清零，ARCHITECTURE 总体/Node owner/单配置/依赖；N08-F06/F07/N07-F04 完整 MD，正常 CSV 实际解析与 MD 同文核对、其余字段及全部直接边，shared Apply/Stage/RuntimeState；真实 FailureOutcome/Apply/RunningRecord/SourceRetention/PolicyCommit/Enforcement/MatchedInstall/Install/Check/TestConfig、Running.Get/Upsert/boot、恢复/选源和原 ProductionSummary 全文及生产 revision/Bundle producer、受控 Start harness。长文截断已补齐，未继承前人已读、旧停派或用户环境；未读管理等待 Zcode。
+
+冻结已经含初始 global `6bfbc8d45fc1778fde6ce6e42cdfb9f7c8f97aae`、两次纯 docs `d7ef7718b793efc958b9302ab0af75b6106fbbad` / `a04e494786a9162fc97be3dd31dacc56f4e041b6`。实际 work/HEAD/a04 source 四 global 同 blob：STATUS `ce9209b34f763a84e4ac686e8f4e14366b681284`；archive 索引 `61bbfa27aa837a6a02ba5dba361c84de8dab7d62`；接续 `6acb12839b26a3600f527e679b4204fee75e2a5e`；用户原文 `f606dfc1cf32b36f7c1c52eb61e9c02426190211`。首报另核的四入口文件与这里四 global 路径不同，已明确向 PM 更正，不混作 global 取得证据。README-only 通知 `pm08-1770-start-docs-001` 已 fetch/完整读本片增量，无 WIP 时原树安全 ff 实际 `1773baec8ed9c510699320f01046f8e803443c18`，work/HEAD/source README 同 `ca5a9d5aff8ec3a2c155f0283dec7d5acbea0683`，handled531。global/README 只 carry，未编辑；没有为文档扩大验证。
+
+Reference 本人实际核目录 HEAD 并读源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go:73–108`；1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 `agent/app/service/nginx.go:132–170` 与 `nginx_utils.go:241–260`。采用 test 早于 server.Start、单配置及检查/运行/保存/恢复各段事实分开；检查调用失败保持原错误，同成功来源及实际 boot 才确认旧运行身份。不采用先写后查、吞恢复写错、未经确认旧进程、额外 restart fallback/锁/cache；未复制外部源码。Git 仅 per-command 指定实际树 safe.directory。
+
+生产只在原 unchanged 准入 OR 增加 `matched.Install.Check.RevisionID != "" && !check.Started`；删去这一个新增分支可逐字节还原取版后的生产文件。原五类零 manifest 比较例外逐字保持，新的 retained manifest 仍比较本次 Node/Core。全部原成功 Recorded/SourceRetained/Policy.Applied/manifest-Install-F05/正 PID/Complete/非空 boot/Core/API/confirmed gates，一次 Running.Get 和 production boot、原 writer、错误/观察/拒写原因及成功/必要恢复保持。public wrapper/provider/shared/API/AgentIPC/quota/state/migrations/global/catalog 未改。
+
+仅扩原 ProductionSummary：整条旧成功链使用 TempDir 内官方 binary 原字节副本，保持同一 binary/config 绑定；成功后保持运行 Core 和有效文件，仅 chmod0600 制造原 os/exec 的真实 `fork/exec: permission denied`。同一合法 next Bundle 缺 Previous 时 unknown/空运行 ID、仅 validate succeeded→check-config failed、零 show/观察写/total_changes；原样成功 Previous/同库 confirmed/同 boot 时 unchanged/旧 ID，一次 show、一次原 UPDATE（计数 trigger 令 total_changes+2），本次 requested=next、running=old/原 Core 元数据/unchanged-failed，FailureRecorded 非 nil。完整 typed TestConfigError/PathError/permission cause 可 errors.As/Is 到达，实际 Started=false/ExitCode0/空输出，原 install/check 阶段与 retained manifest/配置/七字段策略/Plan 事实保持。公共阶段恰 validate succeeded→check-config failed（started=false、无 exit_code、原 typed Error）→唯一四字段 record succeeded；整体 failed。
+
+两次新请求均零 Stop/Start/config replacement/F05/策略/来源新写；当前完整 policy、准确 CycleUsage8/lifetime/raw、原七条 F05、有效文件、旧原始 wire 及 confirmed 恢复选源逐项保持；前后 production boot 同原收据，binary 原字节相同。随后恢复 chmod0700，原后段链继续。旧缺证/错误绑定、真实 SQLite unchanged 拒写与全部原 cause/原结果、F05 部分失败/恢复、双 record 和双 Start 失败、重开读回保持。仅后续累计 running UPDATE 断言加1（6/7/8→7/8/9），本次新增成功 writer 后的 current requested 为 next；原 4+4/7+7 不同 boot、total_changes8/16/15 和 Stop/Start11 断言不变。
+
+首跑两个产品 WIP 基于 HEAD `1773baec8ed9c510699320f01046f8e803443c18` / base tree `a173dd85fff55e2b41e10ef2d1ba6b7be03f4377`，exit0、1PASS/0FAIL/0SKIP、test9.78s/package9.805s。工具返回捕获上限截断189tokens，故没有冒报首跑完整日志。关键证明通过即提交 `64467530b6304777656dd23ee2f9e3c7c1805264` / tree `49df37b74a9bc214491af06f5b6ae9b05111402f`，两产品 blob 为 FailureOutcome `81c3f9ef651af8d7ff8b3dda56961b8b15fb70b8` / ProductionSummary `bbbabee1aec9b955bea2455e483271e1ff21a26b`。没有产品修改或扩场景，仅在该 fixed code commit（产品两文件 clean、仅本任务证据 WIP）重跑同一最小命令，下面保存一次完整捕获及其真实 hash/exit；日志直接在本允许任务内，不写共享 .local。
+
+```sh
+HOME=/root CODEX_HOME=/root/.codex GOCACHE=/root/.cache/go-build GOPATH=/root/go XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/bin/go test ./internal/node/deploy -run '^TestApplyMatchedBundleProductionSummary$' -count=1 -v
+```
+
+官方 Xray26.7.28/5ca6f4b，原共享 binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，不改共享 binary。gofmt/diff-check、生产逆向逐字保持、允许三路径、冻结 prefix16035bytes/SHA256 `1449a6d60f128d7491eb775b9efa70939b06b39cf850ecb7b25ac642d753f9bd` 及任务本地引用核对已 PASS，最终提交后再核 clean detached 和三 blob。
+
+完成边界：生产 revision/Bundle/NodeDB/官方 process-proc-API/Install/F05 为真实链，CompiledNode seeded、Start 受控；不称完整 compiler、生产 systemd/AgentIPC 或完整 Apply。actual public caller 仍仅测试，Previous 只在连续同 caller 独占无运行 Core/config mutation 窗口内有效。无新业务删除/债/抽象/兜底/helper/锁/cache；Worker 只返回 clean detached 提交，delivered 后自然 final，PM 独占 fixed 独立验收、产品合并、accepted/archive/资源收口。catalog 建议仅 N08-F06/F07 六语义字段及对应 MD 邻接更新本片真实 checker未启动准入/retained manifest 比较/原成功窗口/一次原 writer 与 validate-check-record 直接消费及最小证明；其他字段、ID/owner/signature/points/调用边不变，交 PM 转 owning Role。
+
+### 同一最小验证完整捕获
+
+```json
+{
+  "tested_commit": "64467530b6304777656dd23ee2f9e3c7c1805264",
+  "tested_tree": "49df37b74a9bc214491af06f5b6ae9b05111402f",
+  "exit": 0,
+  "PASS": 1,
+  "FAIL": 0,
+  "SKIP": 0,
+  "bytes": 6766,
+  "sha256": "b85c24dfc1effb6f4dade30c9487280732bd0f4aca0d460fa1c02f929532785b",
+  "wall_seconds": 10.491,
+  "before_after_head_tree_and_status_equal": true
+}
+```
+
+以下 text fence 内原始 UTF8 字节为完整合并 stdout/stderr 日志（含末尾 LF）；hash 仅覆盖 fence 内日志。
+
+```text
+=== RUN   TestApplyMatchedBundleProductionSummary
+2026/10/02 17:38:45 INFO APP_DB_OPEN database_path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/controller.db
+2026/10/02 17:38:45 INFO APP_DB_MIGRATION_START
+2026/10/02 17:38:45 INFO APP_DB_MIGRATION_DONE applied_count=12 current_version=2012
+2026/10/02 17:38:45 INFO controller transaction completed tx_id=tx-1 duration=368.478µs
+2026/10/02 17:38:45 INFO APP_DB_OPEN database_path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/controller.db
+2026/10/02 17:38:45 INFO APP_DB_MIGRATION_START
+2026/10/02 17:38:45 INFO APP_DB_MIGRATION_DONE applied_count=0 current_version=2012
+2026/10/02 17:38:45 INFO controller transaction completed tx_id=tx-2 duration=594.231µs
+2026/10/02 17:38:45 INFO APP_DB_OPEN database_path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/controller.db
+2026/10/02 17:38:45 INFO APP_DB_MIGRATION_START
+2026/10/02 17:38:45 INFO APP_DB_MIGRATION_DONE applied_count=0 current_version=2012
+2026/10/02 17:38:45 INFO controller transaction completed tx_id=tx-3 duration=455.253µs
+2026/10/02 17:38:45 INFO NODE_DB_OPEN path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/node.db
+2026/10/02 17:38:46 INFO APP_DB_OPEN database_path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/controller.db
+2026/10/02 17:38:46 INFO APP_DB_MIGRATION_START
+2026/10/02 17:38:46 INFO APP_DB_MIGRATION_DONE applied_count=0 current_version=2012
+2026/10/02 17:38:46 INFO controller transaction completed tx_id=tx-4 duration=790.874µs
+2026/10/02 17:38:46 INFO NODE_DB_OPEN path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/node.db
+    apply_matched_bundle_integration_test.go:510: evaluate without receipt or with mismatched API: unknown, empty identity, zero observation/write
+    apply_matched_bundle_integration_test.go:528: input without receipt or with mismatched API: unknown, empty identity, zero observation/write
+    apply_matched_bundle_integration_test.go:739: evaluate same receipt/boot: unchanged, one show, empty request, one running UPDATE; cause=deploy.InstallMatchedBundleWithRunningRecord phase=install: deploy.InstallMatchedBundleWithSourceRetention phase=install: deploy.InstallMatchedBundleWithPolicyCommit phase=install: deploy.InstallMatchedBundleWithEnforcement phase=install: deploy.InstallMatchedBundleConfig phase=evaluate: quota: EvaluateAllPolicies: node counter: counters.CounterRepo.Get: node.counter_repo_get_failed: traffic counter get failed (event=COUNTER_REPO_GET, phase=read, scope_type=node, scope_id=apply-result-node): sql: database is closed
+    apply_matched_bundle_integration_test.go:768: input same receipt/boot: unchanged, one show, empty request, one running UPDATE; cause=deploy.InstallMatchedBundleWithRunningRecord phase=install: deploy.InstallMatchedBundleWithSourceRetention phase=install: deploy.InstallMatchedBundleWithPolicyCommit phase=install: deploy.InstallMatchedBundleWithEnforcement phase=install: deploy.InstallMatchedBundleConfig phase=input: configured Core, counter reader, runtime, and evaluation time are required
+    apply_matched_bundle_integration_test.go:858: checker not started: unknown, total_changes delta=0, original typed cause=deploy.InstallMatchedBundleWithRunningRecord phase=install: deploy.InstallMatchedBundleWithSourceRetention phase=install: deploy.InstallMatchedBundleWithPolicyCommit phase=install: deploy.InstallMatchedBundleWithEnforcement phase=install: deploy.InstallMatchedBundleConfig phase=install: node deploy: InstallEffectiveConfig phase=check: xray config test: binary="/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/xray" config="/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/.xui-effective-85526741.json": xray configuration test failed, exec cause=fork/exec /tmp/TestApplyMatchedBundleProductionSummary4246012976/001/xray: permission denied
+    apply_matched_bundle_integration_test.go:858: checker not started: unchanged, total_changes delta=2, original typed cause=deploy.InstallMatchedBundleWithRunningRecord phase=install: deploy.InstallMatchedBundleWithSourceRetention phase=install: deploy.InstallMatchedBundleWithPolicyCommit phase=install: deploy.InstallMatchedBundleWithEnforcement phase=install: deploy.InstallMatchedBundleConfig phase=install: node deploy: InstallEffectiveConfig phase=check: xray config test: binary="/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/xray" config="/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/.xui-effective-817727329.json": xray configuration test failed, exec cause=fork/exec /tmp/TestApplyMatchedBundleProductionSummary4246012976/001/xray: permission denied
+    apply_matched_bundle_integration_test.go:1015: evaluate writer rejected: unchanged, one show, zero committed writes, original result retained; causes=deploy.InstallMatchedBundleWithRunningRecord phase=install: deploy.InstallMatchedBundleWithSourceRetention phase=install: deploy.InstallMatchedBundleWithPolicyCommit phase=install: deploy.InstallMatchedBundleWithEnforcement phase=install: deploy.InstallMatchedBundleConfig phase=evaluate: quota: EvaluateAllPolicies: node counter: counters.CounterRepo.Get: node.counter_repo_get_failed: traffic counter get failed (event=COUNTER_REPO_GET, phase=read, scope_type=node, scope_id=apply-result-node): sql: database is closed
+        deploy.InstallMatchedBundleWithFailureOutcome phase=unchanged-record: slots.RunningConfigRepo.Upsert: node.running_config_upsert_failed: running configuration write failed (event=NODE_RUNNING_CONFIG_UPSERT, phase=write): constraint failed: apply result writer failure (1811)
+    apply_matched_bundle_integration_test.go:1050: input writer rejected: unchanged, one show, zero committed writes, original result retained; causes=deploy.InstallMatchedBundleWithRunningRecord phase=install: deploy.InstallMatchedBundleWithSourceRetention phase=install: deploy.InstallMatchedBundleWithPolicyCommit phase=install: deploy.InstallMatchedBundleWithEnforcement phase=install: deploy.InstallMatchedBundleConfig phase=input: configured Core, counter reader, runtime, and evaluation time are required
+        deploy.InstallMatchedBundleWithFailureOutcome phase=unchanged-record: slots.RunningConfigRepo.Upsert: node.running_config_upsert_failed: running configuration write failed (event=NODE_RUNNING_CONFIG_UPSERT, phase=write): constraint failed: apply result writer failure (1811)
+2026/10/02 17:38:50 INFO NODE_DB_OPEN path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/node.db
+2026/10/02 17:38:55 INFO NODE_DB_OPEN path=/tmp/TestApplyMatchedBundleProductionSummary4246012976/001/node.db
+--- PASS: TestApplyMatchedBundleProductionSummary (9.75s)
+PASS
+ok  	github.com/wcyws/xui/internal/node/deploy	9.763s
+```
