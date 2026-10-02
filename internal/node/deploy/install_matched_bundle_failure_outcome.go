@@ -42,7 +42,7 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 
 	matched := result.RunningRecord.SourceRetention.PolicyCommit.Matched
 	check := matched.Install.Check.TestResult
-	if (check.Started && check.ExitCode != 0 || matched.FailurePhase == "read" || matched.FailurePhase == "target" || matched.FailurePhase == "policy" || matched.FailurePhase == "evaluate" || matched.FailurePhase == "input") && input.Previous != nil {
+	if (check.Started && check.ExitCode != 0 || matched.Install.Check.RevisionID != "" && !check.Started || matched.FailurePhase == "read" || matched.FailurePhase == "target" || matched.FailurePhase == "policy" || matched.FailurePhase == "evaluate" || matched.FailurePhase == "input") && input.Previous != nil {
 		previous := input.Previous
 		recorded := previous.Recorded
 		prior := previous.SourceRetention.PolicyCommit
