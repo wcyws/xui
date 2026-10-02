@@ -43,3 +43,11 @@ Supervisor已实读实际Apply/FailureOutcome/MatchedInstall/Install、RunningRe
 Supervisor现场核当前 `internal/node/agent/run.go` 只注册snapshot；生产Go调用搜索未见ApplyMatchedBundle consumer，也无HandleDeployApply实现。Agent配置现有Core type/APIAddress，而Apply依赖实际binary/config、同库repos/runtime与caller独占窗口；这些接入合同/组装owner需按现有领域边界核明。Previous仅同一连续独占窗口中的原成功收据，不能为接入方便改作跨调用cache。已请原PM在自然短包补有限依赖/owner/路径和哪些失败并非接入前必要，Supervisor结合源码自行决定下一范围；未新建专项或Review会话。
 
 PM原首turn因serverOverloaded/capacity失败，沿同thread续 `01a0fbe8-b67a-7ff3-9824-6527908ef93d`，actual Sol/max/never/full原cwd再次核实，保留原成果。现有完整冻结任务发布 `8a8a7e1d`，唯一产品[PR #1772](https://github.com/wcyws/xui/pull/1772)；PM报告唯一Worker启动及实际取版已核，Supervisor实读公开 `1773baec` 完整冻结任务/README增量。Worker后已向PM交付，PM独占固定验收；目前不记PASS或产品合并。global `a04e4947` 四文件source/PM HEAD/work同blob另已现场核实。
+
+## 固定验收与最终收口安排
+
+PM在clean fixed `ec1f00e26bf18f1c3bb96073185bdbed2f9ddf4d` / tree `5c7f5ce9931d8650e951fc9fe356312954eec8bf` 独立ProductionSummary一次exit0、1PASS/0FAIL/0SKIP、package9.811s，前后HEAD/tree/clean同。[完整PM验收和日志](https://github.com/wcyws/xui/pull/1772#issuecomment-5949528660)6769bytes/SHA256 be7b5165b6a411d9276ee931107258a4a0c4ceb151637c5b74eb3f3eff232b55。Supervisor实读已发布三路径全部增量、完整Worker任务追加证据及PM日志；唯一OR、私有官方binary真实permission拒绝、缺证unknown零写/同boot unchanged一次写、原公共阶段/错误/策略计数/恢复保持，未代PM复跑终验。
+
+按PM建议仅更新N08-F06/F07六语义字段及对应MD，压缩重复说明而不扩大合同；原caller/owner/签名/调用边保持。全局PR1771先由Supervisor合并，PM实际集成后合产品1772；本段不预称产品合并、PM归档或清理已完成。文档先合后的最终merge/资源/Role事实续记本轮Issue1769与主线1403，不另开重复全局PR。
+
+用户最终指定：本片完成后暂停，先新对话完善role框架，再另开对话处理项目。两份独立交接提示词在 `/tmp/xui-handoff-20261002/role-framework-prompt.md`、`/tmp/xui-handoff-20261002/project-resume-prompt.md`；完成收尾后才定稿。框架对话只整理规则、不派产品；项目对话先取得框架整理后的current规则，不能把本轮旧矩阵和“下一最薄片”当新授权。本任不创建继任、不自行归档。
