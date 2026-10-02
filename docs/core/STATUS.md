@@ -4,13 +4,13 @@
 
 ## 当前协调与工作方式
 
-本轮协作框架见 [DELIVERY](DELIVERY.md)，交付版本与最终核验见[Role框架证据](../archive/2026-10-02_ROLE_FRAMEWORK.md)。四Role隔离行为实测与工具终态修复见[#1777](https://github.com/wcyws/xui/issues/1777)，不能代替后续产品任务的效果验证。产品保持暂停；没有接管原项目 SUPERVISOR、启动产品 PM/Worker 或创建继任，隔离TEST会话已归档。由用户另开项目对话；新对话先取得框架最终提交及最新 canonical，再判断产品安排，不沿旧提示词中的模型矩阵或“下一最薄 Function”继续派遣。
+本轮用户已[手动开启生产接续](../archive/2026-10-02_USER_PRODUCTION_RESUME.md)，此前暂停结束。框架已交付，执行只认 [DELIVERY](DELIVERY.md)；[#1778](https://github.com/wcyws/xui/pull/1778) 已合并、[#1777](https://github.com/wcyws/xui/issues/1777) 已关闭，受控验证边界见[框架证据](../archive/2026-10-02_ROLE_FRAMEWORK.md)，不重做框架或上一产品任务。
 
-上一产品与全局任务已收口：[#1770](https://github.com/wcyws/xui/issues/1770)、[#1769](https://github.com/wcyws/xui/issues/1769) CLOSED，[产品 #1772](https://github.com/wcyws/xui/pull/1772)、[全局 #1771](https://github.com/wcyws/xui/pull/1771) MERGED。该轮产品最终 main 为 `fdceeccdbb4990a90f8e3e4f9c2d00a163cdec6e`；这是产品停点，不是框架更新后的最新版本常量。
+当前能力目标为 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779)，integrating PM08 获授权集成必要 Node Apply、Agent/IPC/CLI 和公共运输路径，永久owner不变。先让已有内部 Apply 链经真实 CLI→UDS→Agent 被调用，实际应用/限制确认后返回成功，失败保留真实报告；以生产入口、独占窗口和结果运输闭合为结束边界。中心 Prepare/Push/Finalize 与回执未知核对由 PM07 后续接续，本目标不声称完整保存到节点应用已完成。精确路径、合同和最小证据归目标 Issue，PM 自行调查技术接法后冻结结果。
 
-- [最终产品、文档、Role 与资源终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)、[主线 #1403 停点](https://github.com/wcyws/xui/issues/1403#issuecomment-5950356123)。原项目 Supervisor 保持可见；终包记录当时下级已全部 accepted、无在途工作，产品/docs 分支与 Worker 树已回收。后续操作须重新取得实际状态，不把历史数量当 live 结果。
-- [PM 完整交付](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)、[PM 独立固定验收](https://github.com/wcyws/xui/pull/1772#issuecomment-5949528660)、[高层接受](https://github.com/wcyws/xui/issues/1770#issuecomment-5950270287)：官方 Xray/真实 Node DB 定向证明 1 PASS、0 FAIL、0 SKIP；固定到最终仅文档，final 与 merge 同 tree。Supervisor 核已提交成果与证据，没有代 PM 重跑终验。
-- [本轮用户原文](../archive/2026-10-02_USER_AUTOMATIC_ITERATION.md)及[项目停点执行记录](../archive/2026-10-02_AUTOMATIC_ITERATION.md)保留暂停与框架讨论的来由。历史中的“当前/后继/停派”只属于其记录时点。
+本会话已接手原 SUPERVISOR 消息箱，原前任自然 completed、无在途直属任务，已在 archived 列表读回；未重启已 accepted 的 PM08-1770/Worker。当前 Role/session 与配置使用消息箱 live 查询，精确接续证据归本轮全局 Issue；不以历史goal文本重派。用户授权持续自动推进，真实业务裁决、未授权删除、额度或正式交接等停止条件按 current 处理。
+
+上一产品 [#1770](https://github.com/wcyws/xui/issues/1770)/全局 [#1769](https://github.com/wcyws/xui/issues/1769) 已完整收口，其[最终终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)只证明当时事实；`fdceeccd` 是旧产品停点，不是当前规则版本。保全资源继续按下节处理。
 
 ## 已有能力与证明边界
 
@@ -46,9 +46,9 @@
 
 ## 协作与保全
 
-Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。上一产品停点的队列/Reserve 观察见最终终包；本轮不恢复产品派遣，不把旧 `none`、队列数量或 Reserve 状态当成未来选择结论。新项目对话按实际范围判断适用工作，不制造任务填队列或等待异步结果阻塞主线。
+Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮已恢复产品安排；规划/收口时按实际范围 fresh 核公开状态和独立结果的价值，不把旧 `none`、队列数量或 Reserve 状态当未来结论。当前 Apply/装配/并发/共享运输属于 Codex 主线，PM 仍自然判断其他独立真实结果，不制造任务填队列或等待异步结果。
 
-资源保全与任务是否结束分开处理；本轮未接管、回收或改变这些资源：
+资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
 - [#1498](https://github.com/wcyws/xui/issues/1498)资源待项仍 OPEN。既有证据记录：旧 PM managed artifact 已归档，但 clean detached `bbb43709` 目录/Git 登记仍在；hysteria-consumer 的 attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206` 已由 native 工具归档，`8b90087e` 目录/Git 登记及 local 分支当时仍在、远端已删。后续 chat 未取得旧 artifact identity，未完成物理回收；不能把归档等同目录消失，也不 shell 强删或复用归档树。实际残留使用前核验，不阻塞产品。
 - c002 曾缺失，已从完整校验归档恢复；保留其锁、原 HEAD/ref、完整归档及旧 bundle 校验材料，不改写为目录始终存在。PM17 六个 preservation refs、旧 stack/#222/#223、role-probe、共享 `.local/`、历史 native 树、指定保留 PM 树与明确 heads 继续保全。精确资源见[既有保全证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)和[最近终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)。
