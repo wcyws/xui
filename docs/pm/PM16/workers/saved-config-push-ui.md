@@ -1,0 +1,52 @@
+# 已保存配置 Push 与精确 Task 结果 — #1793
+
+## 冻结合同 v1
+
+一个结果：用户在 `/deployments` 选择真实持久 Node，明确 Push 已保存配置，保留返回 queued Task ID，手动 Refresh 同一 ID 并查看真实结果。仅交 C29-F10 的这一子集；Diff/Compile/Rollback、rich history/logs/stream、编辑/保存、Bootstrap 与现场 unknown 确认仍是原 owner 的目标。
+
+- integrating PM `PM16-1793` → `SUPERVISOR`；任务 [#1793](https://github.com/wcyws/xui/issues/1793)，tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一产品分支 `codex/pm16-saved-push-1793`，唯一 PR 在本页及 README 登记。
+- 初始产品基线 `070bc45e5807832056df9853f0c98a9cc000564d`。Worker `WORKER-PM16-1793` → `PM16-1793`，assigned `/work/xui/.worktrees/worker-pm16-saved-push-1793`，detached 于包含本合同的冻结提交；返回提交由 PM 集成，不另建分支/PR。
+- Worker 初始 `gpt-6.1-sol/high`：稳定 HTTP DTO 的普通 UI/adapter 实现，按 DELIVERY 可在原会话新 turn 升档。PM 实际 `gpt-6.1-sol/max`。原生 thread/turn、精确冻结提交及启动回执留 Issue/PR 与 PM `.local/pm16-1793/`，不据活动状态推断交付。
+- 共享唯一 mailbox `/work/xui/.local/role-mailbox/state.sqlite3`；入口 `/work/xui/tools/role-mailbox/role-mailbox`。按 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md) 连接/通信，首核后 status，错误前提/阻塞及时报告，独立结果最终 delivered 后自然 final。
+
+## 启动与适用 current
+
+先完整读 [docs 入口](../../../README.md)、USER_REQUIREMENTS、DELIVERY，再本任务作为 Worker route；读取 [PM16 README](../README.md) 当前合同、[WEB](../WEB.md) API/production executable 与 [产物合同](web-production-artifact-656.md)。读取 PRODUCT 的中心保存与节点应用、Task 列表 API ownership、不可违反边界；ARCHITECTURE 的总体框架、注册方式、依赖方向。由 [catalog 导航](../../../catalog/README.md) 完整取 C29-F10/C02-F08/C02-F22/C02-F56 和直接 provider C03-F05/C19-F04/C06-F10，读取 [API_COMMANDS](../../../catalog/API_COMMANDS.md) 的中心 Push 和 Task 读取合同；代码核生产注册/消费。来源判断 [Reviewer](https://github.com/wcyws/xui/issues/1403#issuecomment-5959810632) 仅本项与 Reference，不重读其他候选研究。Role/Git 生命周期只引 current DELIVERY/GITHUB，不恢复旧任务派遣步骤。
+
+## 输入、输出与调用链
+
+- `useNodes` / `ApiClient.listNodes` → `GET /api/v1/nodes`，七字段真实持久 Node summary，使用现有类型和顺序，不伪造在线状态。明确选择目标后才允许 Push。
+- 新 seam `pushNodeConfig(nodeID): Promise<Result<TaskRecord>>` → `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`，JSON body **只能 `{}`**。202 common envelope 的 `data` 是完整 queued Task；保留原 `data.id`。不提交 Draft/Core/Slot 覆盖。
+- 新 seam `getTaskRecord(taskID): Promise<Result<TaskRecord>>` → `GET /api/v1/tasks/{encodeURIComponent(taskID)}`，200 common envelope；手动 Refresh 精确返回 ID。GET 无 body/query，不用最近20条 Task 猜结果。
+- 既有 `TaskRecord` 九字段原样：`id/kind/node_id/payload/status/phase/progress/created_at/updated_at`。`kind/payload` opaque JSON；`node_id=null` 保留；progress 保原整数，不换算百分比、不制造 logs/phases 或转换 rich Task。
+- 202/queued 只表示接受。**仅 GET 后端 `status=succeeded` 且 `phase=applied` 显示应用完成**；`failed/unknown` 结果未知，普通失败显示后端状态/阶段。UI 不读取 payload 推断成功。Refresh 失败可见并保留已有 Task 证据；POST 运输/无有效回包时可见“结果未知”，不能宣称 Node 确定失败或成功。
+- 每次显式动作仅一次请求，无轮询、自动重试、自动重放。选择变化不把原 Task 改绑目标。原 rich history、mock 行为全部保留；新的真实区域不受 rich listTasks unavailable 遮挡。mock 新增方法明确 unavailable，不编造 Push 成功。
+- REST 复用原 TaskRecord parser 与 `Result`/结构化 `ApiError`，后端 code/message/request_id/details 继续可见；不添加新错误载体。
+- 真实链为 REST → 已交生产 C02-F22 / PM07 Prepare/同库冻结/compile/revision/策略 → Task/runner → SSH/SFTP → CLI/UDS/Agent/官方 Core → 本次整体回包/Finalize → TaskRepo → C02-F56 / C06-F10。不重做 #1790 后端。Previous 每请求 nil，限制与 unknown 债仍归 PM09（必要 PM08）→PM07，不添加成功 cache 或 unknown 证明体系。
+
+## 精确允许路径与职责
+
+Worker 仅可修改：
+
+- `web/src/pages/DeploymentsPage.tsx`
+- `web/src/api/ApiClient.ts`
+- `web/src/api/restApiClient.ts`
+- `web/src/api/unavailableApiClient.ts`
+- `web/src/api/mockApiClient.ts`
+- `web/tests/restApiClient.contract.test.mjs`
+- `web/tests/DeploymentsPage.component.test.mjs`（新）
+- 本任务文件：实现/最小验证/反证证据。
+
+Worker 自己 `.local` 可保存临时材料；node_modules/dist 和 production generated staging/binary 可按现行 build ignored 生成。PM 单写 README、WEB 与 #1793 授权 catalog 四行/三边，Worker 不写共享 catalog。不修改 backend/node/contracts/migrations、TasksPage、types、App/router、package/lock 或其他 tracked 路径；不删除旧 rich history/mock 业务。确有遗漏路径或合同反证，先暂停冲突部分向 PM 给最小事实、影响与调整建议，普通技术实现自主处理，跨目标/ownership 由 PM→Supervisor。
+
+## Reference 与最小证据
+
+PM 已实际核 `/work/xui/reference_projects/MHSanaei__3x-ui` commit `2730e4d071ae7d05225d44930463fccfa89b630e`，读 `frontend/src/pages/index/IndexPage.tsx` 的 stop/restart（约111–119行）→真实 refresh。采用显式操作与状态读取分开的普通流程；XUI Refresh 必须手动，拒绝该项目 endpoint/envelope、操作后自动读取、重启等额外行为。Worker 实读此源码，记录采用边界，不做设计专项。
+
+Worker：现有工具完成 typecheck/build、受影响 REST/组件行为验证，证明 `{}`/202/ID、手动 GET、成功/unknown/错误显示及无自动再 Push，保原 rich 区域；小步验证后提交。提供 commit、实际路径和最小验证/遗留，超权限文档交 PM。
+
+PM：固定候选 head 独立读 diff/真实生产 consumer，运行 ordinary typecheck/build 与受影响验证；用既有 build-production 生成嵌入 SPA，在真实 Controller/同库及 SSH/SFTP/CLI/UDS/Agent/官方 Core 链至少一次浏览器 Push→202 queued ID→手动 GET 同 ID→实际终态，另保 unknown 真实来源/显示证据。可复用 #1790 准备数据/隔离技术，必须明确 canonical config/identity/binary/API/service 预备、systemctl/busctl 受控隔离宿主、私有 CLI chroot/同文件路径映射；不以 mock fetch 代替闭环，不重验 Apply 全矩阵。PM 独立验收、唯一产品 PR 合并、Issue/current、Worker accepted/自然 final/精确 archive 读回与干净树回收后才向 Supervisor delivered。PM 归档/树回收由 Supervisor 完成。
+
+## 当前任务状态
+
+v1 已冻结，唯一 Worker 尚待创建；唯一产品 PR 待登记。当前无产品或路径阻塞。此结果是主线直接消费，不另拆 Zcode 旁路。

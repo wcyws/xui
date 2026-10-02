@@ -117,7 +117,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-产品 Active task/Worker：无；原 tracking [#5](https://github.com/wcyws/xui/issues/5)。本轮为原 PM16 复用执行的文档修复，无 Worker 或产品 PR；结果见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)。
+当前能力目标 [#1793](https://github.com/wcyws/xui/issues/1793)，tracking [#5](https://github.com/wcyws/xui/issues/5)：在 `/deployments` 显式 Push 已保存配置，按返回 Task ID 手动 Refresh 真实结果。integrating PM `PM16-1793`，唯一分支 `codex/pm16-saved-push-1793`；唯一产品 PR 待登记，唯一 Worker `WORKER-PM16-1793` 待创建。范围/直接 provider/最小证明见 [冻结任务](workers/saved-config-push-ui.md)，仅交 C29-F10 Push/九字段 Task 子集，保留 rich history 和其他目标。
 
 已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产 REST 有 summary、nodes、kernels、tasks 四条 GET，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
@@ -136,3 +136,4 @@ Deployments既有rich Task只读UI的production provider仍unavailable，不能�
 - [c29-f17-tasks-page](workers/c29-f17-tasks-page.md)
 - [dashboard-rest-consumer-629](workers/dashboard-rest-consumer-629.md)
 - [web-production-artifact-656](workers/web-production-artifact-656.md)
+- [saved-config-push-ui](workers/saved-config-push-ui.md)
