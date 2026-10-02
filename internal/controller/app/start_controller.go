@@ -38,6 +38,15 @@ func StartController(ctx context.Context, controller *Controller) error {
 	defer cancel()
 
 	handler := httpapi.BuildRouter(controller.Services)
+	if controller.deployment != nil {
+		if err := controller.deployment.Start(childCtx); err != nil {
+			return startControllerError(err)
+		}
+		defer func() {
+			cancel()
+			controller.deployment.Shutdown()
+		}()
+	}
 	if isNilLike(controller.NodePollingScheduler) {
 		logNodePollingUnavailable(errNodePollingUnavailable)
 	} else if cause := controller.NodePollingScheduler.ScheduleNodePolling(childCtx); cause != nil {
