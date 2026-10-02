@@ -23,7 +23,7 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 ### Supervisor 自身文档交付
 
 使用实际assigned工作区的唯一文档分支；共享main干净时无需临时index。确有他人未交付成果时才采用保全/集成措施，
-不覆盖文件或index。收口后fetch，回main快进origin/main；本地独有提交/修改先核归属，禁止盲reset/clean。
+不覆盖文件或index。收口后fetch并同步到已核最新origin/main；本地main可用时快进，main被保全树占用时允许assigned共享根clean detached到该提交，不改保全树/ref。本地独有提交/修改先核归属，禁止盲reset/clean。
 用户明确批准的旧文档覆盖可执行，但不延伸为业务成果或保全资源删除权。
 
 ## 相关文档的及时同步
@@ -43,7 +43,7 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 - 文档任务沿同一唯一性和证据规则，归指定集成者，不虚构Worker。Supervisor收口后同步共享main。
 - 远端允许main、Open PR分支、tracking记录具体blocker的暂停分支，以及用户明确保全引用。无PR/无负责人/无阻塞的未合分支是孤儿，Supervisor新批次前及收口后核对；自动依赖分支只在PR Open时保留。
 - 仓库启用合并后删除head，但仍核实际结果。关闭未合PR前确认唯一成果已有新PR/补丁/Issue承接，再删分支。脏worktree登记owner、文件和处理条件，禁止强删或回收共享根/指定保全资源。
-- 若fresh错误为当前用户token/credits/usage limit：不记项目RED，保留原Session不归档、不建替代Role，等待用户重置；用户“继续”即恢复原链，不再询问或额外探测额度。仍核原任务/Git/允许路径，保持任务已选model/effort，不为绕额度改用矩阵中的另一配置。Supervisor恢复PM，由PM恢复Worker。
+- 若fresh错误为当前用户token/credits/usage limit：不记项目RED，保留原Session不归档、不建替代Role，等待用户重置；用户“继续”即恢复原链，不再询问或额外探测额度。仍核原任务/Git/允许路径，默认沿用中断前最近已核model/effort；原任务新turn升档按DELIVERY，不把换模型当作规避额度限制的办法。Supervisor恢复PM，由PM恢复Worker。
 
 ## 完成核对
 

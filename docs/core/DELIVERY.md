@@ -16,16 +16,16 @@
 
 ## Role 模型与 Session 生命周期
 
-| Role | 默认 model / effort | 创建前可选升档（仅这些组合） | 创建者 |
+| Role | 默认 model / effort | 默认至上限的可选升档 | 创建者 |
 |---|---|---|---|
 | Supervisor | `gpt-6-astra/medium` | `gpt-6-astra/high` | 用户；正式交接时为前任 Supervisor |
-| Reviewer | `gpt-6.1-sol/max` | `gpt-6-astra/high` | Supervisor |
+| Reviewer | `gpt-6.1-sol/max` | `gpt-6-astra/medium`、`gpt-6-astra/high` | Supervisor |
 | PM | `gpt-6.1-sol/max` | `gpt-6-astra/medium` | Supervisor |
 | Worker | `gpt-6.1-sol/high` | `gpt-6.1-sol/xhigh`、`gpt-6.1-sol/max`、`gpt-6-astra/medium` | 所属 PM |
 
-创建者先依据任务的判断难度、实现风险和上下文决定配置，在原任务记录选型；普通工作用默认，跨域难判断或难实现才选允许升档。模型与 effort 分别传参。以上是用户授权顺序，不表示不同模型的 effort 或实测能力可直接等价比较。
+创建者先依据任务的判断难度、实现风险和上下文决定初始配置，在原任务记录选型；普通工作用默认，难判断或难实现时可在该 Role 的默认到上限之间选择中间档或最高档。模型与 effort 分别传参。表内顺序是用户授权的升档顺序，不表示不同模型的 effort 或实测能力可直接等价比较。
 所有 Role 禁止 `ultra`；Sol 只允许 high/xhigh/max，Astra 只允许 medium/high，且仍受各行上限约束。PM/Reviewer 不降到 Sol high/xhigh，PM/Worker 不升到 Astra high。其余获准 Codex 辅助角色用 `gpt-6.1-sol/max`，不借辅助角色绕过矩阵或正式职责。
-**创建前选定，同任务续跑保持。** 创建/恢复/继续显式使用该任务已选的配置并核实际 turn，不依赖中途换档；运行中不能通过 steer 更换模型/effort。技术上新 turn 可接受配置覆盖，不作为本项目自动换档策略；不为换档中断、重建或重复派遣正在执行的任务。确需偏离既定配置时先保全并报告具体原因，由用户另行决定。选型事实与 Ultra 含义的核验见[本轮来源](../archive/2026-10-02_ROLE_FRAMEWORK.md)。
+**创建前选初始配置，原会话的新 turn 可按上表升档。** 直接管理者根据实际难点决定允许范围内的升档，无需逐次请用户；Supervisor 自身配置由用户或正式交接时的创建者选择。默认沿用最近已核配置，只能向上，不自动降回默认。原任务记录原因及生效 turn/config，下一 turn 延续原目标、合同、未完成工作与证据；不因换模型重开范围或重做已验工作。运行中不能通过 steer 更换 model/effort，不为换档中断、重建或重复派遣；自然 turn 结束且原任务确需继续时，由直接管理者通过原 thread 的新 turn 显式传参并核实际配置。已完成/accepted 任务不为升档重启，换档也不扩权限。官方支持与本机工具依据、质量/缓存边界见[本轮来源](../archive/2026-10-02_ROLE_FRAMEWORK.md#校正与复核1775)。
 
 - 正式 Role 必须是独立、持久、可见、可按同一 threadId 恢复的会话。App Server 的独立会话符合要求；辅助 agent 不算正式 Role，不改变 ownership，也不能绕过并发。只有父任务获准时才使用辅助 agent。
 - 所有正式 Role 统一使用项目附属工具 role-mailbox；创建者登记本人、直接上级与原会话关系，操作只见 CODEX_ROLE_WORKFLOW。任务合同和交付事实继续在文档/GitHub，消息箱不另建项目计划或替 Role 判断。

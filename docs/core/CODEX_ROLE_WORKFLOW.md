@@ -49,7 +49,7 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
 
 ## 创建与启动
 
-创建前评估任务并按 DELIVERY 的默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。同任务保存并复用该配置，不在运行中临时选档：
+创建前评估任务并按 DELIVERY 的默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。保存初始配置；后续默认沿用最近已核值，新 turn 升档按 DELIVERY 和下方通信章节，不在运行中修改：
 
 ```json
 {
@@ -101,7 +101,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 ## 通信等待与续跑
 
-上级将临时指令或影响依赖的文档版本通知写入 UTF-8 文件，用稳定且唯一的指令 ID 发送；model/effort 使用目标任务创建时已选、符合 DELIVERY 的配置，不能重新套默认值覆盖原升档选择：
+上级将临时指令或影响依赖的文档版本通知写入 UTF-8 文件，用稳定且唯一的指令 ID 发送；model/effort 默认沿用目标任务最近已核配置；原 turn 自然结束且任务仍需继续时，可按 DELIVERY 在原 thread 的下一 turn 升档。原指令写明新配置、原因和仍适用的目标/合同，不重新套默认值覆盖升档选择：
 
 ```sh
 "$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
@@ -112,7 +112,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 ```
 
 PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
-未加载先 `thread/resume(excludeTurns=true)`。原权限保持，model/effort 显式传入任务已选值；运行中不支持改变这两项，发现不符即停在原结果供管理者处理。
+未加载先 `thread/resume(excludeTurns=true)`。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
 已验收或归档任务不自动重启，同一指令 ID 永不重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
 
 `send` 自动附带可直接执行的回执命令。下级理解后明确填写安排；未处理可先 received，处理后 handled：

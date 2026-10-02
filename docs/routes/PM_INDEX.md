@@ -44,7 +44,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 ```text
 可验收结果 / 涉及Function IDs / 对PM能力目标的作用 / 后继owner与未完成边界：
 直接上级 / Issue / tracking / 唯一branch或PR：
-已分配cwd / branch或detached / 冻结基线 / 创建前选定model-effort及理由 / threadId与配置证据入口：
+已分配cwd / branch或detached / 冻结基线 / 初始及最近生效model-effort、升档理由 / threadId与配置证据入口：
 本人/直接上级消息箱标识 / 共享消息箱路径 / CODEX_ROLE_WORKFLOW通信章节：
 输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT行为与ARCHITECTURE依赖章节：
 允许代码路径 / 允许文档路径 / 明确不做：
