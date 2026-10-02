@@ -119,6 +119,7 @@
 ## 当前状态
 
 - **当前能力目标**：[中心保存到真实 Push 与已应用确认 #1789](https://github.com/wcyws/xui/issues/1789)，integrating PM `PM07-1789`，v1完整结果型冻结/验证入口见 [task](workers/center-push-1789.md)。唯一产品分支 `codex/pm07-center-push-1789`，基线 fresh main `ee536b0c`；唯一 Worker `WORKER-PM07-1789` 初始 `gpt-6.1-sol/max`，跨域临时授权以 #1789 为准，永久 owner 不变。Supervisor `sup1789-scope-unknown-02` 明确本轮丢回执只做真实 SSH snapshot观察并保unknown，不据旧confirmed行推进applied、不重放；获准后继债为PM09运行读取（必要PM08）提供真实运行/限制依据后由PM07消费确认。
+- **本任务生命周期**：唯一产品草稿 [PR #1790](https://github.com/wcyws/xui/pull/1790)。Worker thread `01a0fd7a-d272-7922-822f-1557f8388c1d` 已 materialize，首 turn `01a0fd7a-d35a-7ce3-9300-264fd023e944`；工具实际核 `gpt-6.1-sol/max`、never/dangerFullAccess、assigned detached树与冻结 `6fd3424b`，原生列表可见。创建回执在 PM assigned `.local/worker-created-result.json`；Worker正执行，未交付/未验收。PM独立验收、产品合并和Worker收口后才能向Supervisor delivered。
 
 - **Bundle 已交付**：[PR #1172](https://github.com/wcyws/xui/pull/1172) 合并 `949124c7016fdb3bf3b236a801ffdf133675a53d`，完成 BUNDLE-CONTRACT + N08-F02 及直接消费者迁移；[Issue #1171](https://github.com/wcyws/xui/issues/1171) 已关闭。共享 Bundle owner 仍为 PM07，Node target owner 仍为 PM08，未新增 Function 或调用边。领域 tracking 为 [#7](https://github.com/wcyws/xui/issues/7)，其中旧交付回执只证明对应版本。
 - **单运行状态与读取基础已交付**：后续 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。v6 前向迁移已以 `running_config` 替换 `core_slots`，旧 SlotRepo/GetSlots/slot.list 与 A/B collector 已由单运行状态服务、`runtime.status` 和 PM09 collector 替代，不保留旧 API 别名。历史 migration 身份保留；唯一旧 active 元数据仅作 unknown 来源，不冒充已确认运行。
