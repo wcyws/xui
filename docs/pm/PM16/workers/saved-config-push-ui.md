@@ -58,3 +58,5 @@ v1 已冻结，唯一 Worker `WORKER-PM16-1793` 已在 assigned detached 工作�
 - PM catalog `5f699950` 已 fetch、完整读四个对应 CSV/MD 合同及三条边并精确 cherry-pick 为 `eedf28fd5cf1594e7634e7fe2ad4888893c83423`，已回执 `pm16-1793-catalog-v1`。PM 集成时仅选 Worker 后续实现/证据提交，不重复此 catalog 提交。
 - HTTP adapter：新 Push 仅 POST JSON `{}`，只接受 202 完整 queued Task；新精确 GET 无 body/query，拒绝返回另一 ID，复用原 parser/Result/ApiError。mock/unavailable 新方法明确不可用，旧行为保留。`npm run typecheck`、`node tests/restApiClient.contract.test.mjs` 已通过；覆盖原九字段、编码 ID、opaque/null payload、真实错误诊断与运输结果未知，每次调用一次请求。
 - 环境：在 assigned `web/` 执行 `npm ci` 安装锁定依赖，仅生成 ignored node_modules；未修改 package/lock。
+- 页面：独立已保存配置 Push 区域复用 `useNodes`；明确选 Node 才可提交，进行中按钮禁用；接受后保留九字段 Task，选择变化不改绑任务。仅手动 GET 后端 `succeeded/applied` 显示应用完成，`failed/unknown` 保持未知；普通失败显示原状态/阶段，Refresh 错误保留原证据并显示后端诊断。原 rich history 渲染链未删除。
+- 页面最小验证：`npm run typecheck`、`node tests/DeploymentsPage.component.test.mjs` 通过。实际挂载 `DeploymentsPage` 注入生产 REST client，以 HTTP 响应 fixture 验证选择→POST `{}`/202→准确 ID→手动 GET、运输未知、opaque payload 不判成功、进度原整数/null Node、读取错误后恢复、无自动请求及原 mock rich history/logs。此组件证据不是实际 Node 链终验。
