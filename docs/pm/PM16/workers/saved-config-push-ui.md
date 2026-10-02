@@ -49,4 +49,4 @@ PM：固定候选 head 独立读 diff/真实生产 consumer，运行 ordinary ty
 
 ## 当前任务状态
 
-v1 已冻结，唯一 Worker 尚待创建；唯一产品 PR 待登记。当前无产品或路径阻塞。此结果是主线直接消费，不另拆 Zcode 旁路。
+v1 已冻结，唯一 Worker 尚待创建；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)。当前无产品或路径阻塞。此结果是主线直接消费，不另拆 Zcode 旁路。
