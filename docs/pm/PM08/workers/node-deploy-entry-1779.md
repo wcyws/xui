@@ -1,6 +1,6 @@
 # #1779 — 真实 Node deploy.apply 入口与结果运输
 
-冻结 v1，2026-10-02。一个可验收结果；涉及 N01-F01/F02、N02-F02/F03/F09、N08-F06 及其既有直接 providers。Integrating PM08-1779，直接上级 SUPERVISOR；唯一 Worker WORKER-PM08-1779 只向 PM08-1779 回报。目标/任务 Issue [#1779](https://github.com/wcyws/xui/issues/1779)，tracking [#41](https://github.com/wcyws/xui/issues/41)，唯一产品分支 `codex/pm08-node-deploy-entry-1779`，PR target main。
+冻结 v2，2026-10-02（依据 Worker #545 的直接 provider 反证校正单配置 checker 环境）。一个可验收结果；涉及 N01-F01/F02、N02-F02/F03/F09、N08-F06 及其既有直接 providers。Integrating PM08-1779，直接上级 SUPERVISOR；唯一 Worker WORKER-PM08-1779 只向 PM08-1779 回报。目标/任务 Issue [#1779](https://github.com/wcyws/xui/issues/1779)，tracking [#41](https://github.com/wcyws/xui/issues/41)，唯一产品分支 `codex/pm08-node-deploy-entry-1779`，PR target main。
 
 ## 可验收能力和结束边界
 
@@ -42,6 +42,12 @@ Worker 文档仅本任务；PM 单写 README/PLAN、PM01/PM07 README 的受影�
 验证按本结果，不继承旧大矩阵：聚焦编译/既有 snapshot 与 unary 行为；真实生产 RunAgent 注册、CLI/UDS/registry→官方 pinned Xray process/proc/API→同库 F01/Apply/F05/来源/record 的一个核心成功链；关键目标或 checker 拒绝证明旧文件/策略/计数不变、unknown/空ID与 failed 响应不丢阶段；一个必要部分失败证明候选或恢复的 Actions/Recorded/Complete 到 CLI 且整体仍失败；两个实际 apply 请求证明应用窗口不重叠。给出可由 PM 独立运行的最小命令与实际证据，不能只有 fake handler/硬编码成功。测试可隔离 host service，注明受控系统工具与实际 Core 边界；production provider 必须真实，不在产品加测试配置/fake。证据足够即交付，不做历史错误穷举。
 
 PM 实际核 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go`：test 仅检查、显式 config、confdir/env 会加入多文件；采用单配置检查/实际 argv验证，拒绝 Core 默认路径作状态源。固定 Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` 的 install-release.sh install_startup_service_file/ExecStart：binary/config 由 service 明确绑定，采用这个来源原则；不照搬默认路径、drop-in confdir或模板多实例。源码入口 `/work/xui/reference_projects/Xray-core` 和 [固定安装源码](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh#L502)。XUI `internal/node/install/xray_unit.go`、xray/runtime_status.go/start_configured_core.go 是直接 provider 合同；部署链 types 取当前代码/PM08 README，不要求读其旧生命周期。
+
+## v2 单配置 checker 环境纠正（#545）
+
+Worker 反证：TestConfig 以 exec.CommandContext 继承 Agent 环境；固定 Xray-core main/run.go getConfigFilePath 在显式 -config 之外还会读 confdir 环境，可能检查额外文件，而既有 XUI service binder 已明确清除这两变量。原冻结只要求实际 service 唯一配置，未说明 checker 必须匹配这个同次输入。
+
+PM 原位批准在现有 `internal/node/xray/test_config.go` 必要单配置适配中，仅清除 `xray.location.confdir`/`XRAY_LOCATION_CONFDIR` 两环境变量后启动 checker，其他环境/公开签名/显式 binary-config/结果/stdout-stderr/cause 保持。这是检查对象与实际运行对象对齐，不改变业务策略或加入配置字段/新默认/第二协议；对应直接消费路径的最小环境证明即可，不扩历史矩阵。其他 v1 行为与允许路径保持。
 
 ## 交付证据
 
