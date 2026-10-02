@@ -372,6 +372,36 @@ class MailboxTests(unittest.TestCase):
             self.invoke_create(request, server, Path(self.temp.name) / "created.json")
         self.assertEqual(server.calls, [])
 
+    def test_accepted_manager_cannot_create_worker_or_successor(self):
+        delivery = self.store.report("P", "delivered", "ready", "Goal complete", ["result.json"])
+        self.store.accept("S", "P", delivery["message_id"], "review.md")
+        server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
+        worker_result = Path(self.temp.name) / "worker-created.json"
+        with self.assertRaisesRegex(ValueError, "accepted"):
+            self.invoke_create(self.create_request(), server, worker_result)
+        successor = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        successor["role"] = "P"
+        successor_result = Path(self.temp.name) / "successor-created.json"
+        with self.assertRaisesRegex(ValueError, "accepted"):
+            self.invoke_create(successor, server, successor_result, successor=True)
+        self.assertEqual(server.calls, [])
+        self.assertFalse(worker_result.exists())
+        self.assertFalse(successor_result.exists())
+        self.assertEqual(self.store.role("P")["thread_id"], "pm-thread")
+
+    def test_accepted_sender_cannot_dispatch_but_can_read_original_instruction(self):
+        self.store.register("W", "Worker", "P", "w-thread", "test", "contract.md", self.server)
+        original = self.store.send("P", "W", "original-work", "do it", self.server)
+        delivery = self.store.report("P", "delivered", "ready", "Goal complete", ["result.json"])
+        self.store.accept("S", "P", delivery["message_id"], "review.md")
+        self.server.calls.clear()
+        self.assertEqual(self.store.send("P", "W", "original-work", "do it", self.server), original)
+        with self.assertRaisesRegex(ValueError, "accepted"):
+            self.store.send("P", "W", "new-work", "do more", self.server)
+        self.assertEqual(self.server.calls, [])
+        self.assertEqual(self.store.db.execute("SELECT COUNT(*) FROM instructions WHERE id='new-work'").fetchone()[0], 0)
+        self.assertEqual(self.store.role("P")["state"], "accepted")
+
     def test_create_cli_does_not_accept_empty_turn_id(self):
         server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
         server.empty_turn_id = True

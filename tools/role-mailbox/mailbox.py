@@ -114,6 +114,8 @@ class Store:
                 raise ValueError("Supervisor has no parent")
         else:
             owner = self.actor(parent)
+            if owner["state"] == "accepted":
+                raise ValueError("Manager task already accepted; no new child task")
             expected = "PM" if kind == "Worker" else "Supervisor"
             if owner["kind"] != expected:
                 raise ValueError("Use Supervisor -> PM/Reviewer or PM -> Worker")
@@ -122,6 +124,8 @@ class Store:
         role = request["role"]
         if successor:
             record = self.role(role)
+            if record["state"] == "accepted":
+                raise ValueError("Task already accepted; no successor for a completed goal")
             kind, parent = record["kind"], record["parent"]
             if kind not in ("Supervisor", "PM"):
                 raise ValueError("Only a manager can have a successor")
@@ -234,6 +238,8 @@ class Store:
             return dict(existing)  # Same ID never sends twice, including unknown outcomes.
         if role["state"] == "accepted":
             raise ValueError("Task already accepted; no automatic reopening")
+        if self.role(sender)["state"] == "accepted":
+            raise ValueError("Manager task already accepted; no new instruction")
         with self.db:
             self.db.execute(
                 "INSERT INTO instructions(id,sender,recipient,thread_id,body,created_at,updated_at) "
