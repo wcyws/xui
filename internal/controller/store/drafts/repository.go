@@ -27,7 +27,7 @@ const (
 
 const (
 	selectDraftSQL = `
-SELECT node_id, draft_version, document, created_at, updated_at
+SELECT node_id, draft_version, document, created_at, updated_at, last_applied_revision
 FROM node_drafts
 WHERE node_id = ?`
 	insertDraftSQL = `
@@ -80,11 +80,12 @@ func (r *Repository) GetOrCreate(ctx context.Context, nodeID string) (draft.Draf
 	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
 		phase = "query"
 		var (
-			gotNodeID    string
-			gotVersion   int64
-			gotDocument  string
-			createdAtRaw string
-			updatedAtRaw string
+			gotNodeID           string
+			gotVersion          int64
+			gotDocument         string
+			createdAtRaw        string
+			updatedAtRaw        string
+			lastAppliedRevision string
 		)
 		scanErr := tx.QueryRowContext(ctx, selectDraftSQL, nodeID).Scan(
 			&gotNodeID,
@@ -92,6 +93,7 @@ func (r *Repository) GetOrCreate(ctx context.Context, nodeID string) (draft.Draf
 			&gotDocument,
 			&createdAtRaw,
 			&updatedAtRaw,
+			&lastAppliedRevision,
 		)
 		if scanErr == nil {
 			phase = "document"
@@ -111,11 +113,12 @@ func (r *Repository) GetOrCreate(ctx context.Context, nodeID string) (draft.Draf
 			}
 
 			result = draft.Draft{
-				NodeID:    gotNodeID,
-				Version:   gotVersion,
-				Document:  decodedDocument,
-				CreatedAt: createdAt,
-				UpdatedAt: updatedAt,
+				LastAppliedRevision: lastAppliedRevision,
+				NodeID:              gotNodeID,
+				Version:             gotVersion,
+				Document:            decodedDocument,
+				CreatedAt:           createdAt,
+				UpdatedAt:           updatedAt,
 			}
 			phase = "commit"
 			return nil

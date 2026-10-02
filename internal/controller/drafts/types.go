@@ -16,11 +16,12 @@ import (
 // not a compiled Core configuration, a resolved Client snapshot, or a
 // revision history entry.
 type Draft struct {
-	NodeID    string    `json:"node_id"`
-	Version   int64     `json:"draft_version"`
-	Document  Document  `json:"document"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	LastAppliedRevision string    `json:"last_applied_revision"`
+	NodeID              string    `json:"node_id"`
+	Version             int64     `json:"draft_version"`
+	Document            Document  `json:"document"`
+	CreatedAt           time.Time `json:"created_at"`
+	UpdatedAt           time.Time `json:"updated_at"`
 }
 
 // InboundConfig is the typed persisted carrier for one neutral inbound. It

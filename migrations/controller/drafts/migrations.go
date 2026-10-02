@@ -21,7 +21,9 @@ const (
 	NodeRevisionsMigrationVersion = 2009
 	// NodeRevisionsMigrationName is the stable migration name paired with the
 	// version in schema_migrations.
-	NodeRevisionsMigrationName = "create_node_revisions"
+	NodeRevisionsMigrationName          = "create_node_revisions"
+	NodeAppliedRevisionMigrationVersion = 2013
+	NodeAppliedRevisionMigrationName    = "add_node_applied_revision"
 )
 
 // CreateNodeDraftsSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -64,6 +66,14 @@ func Definitions() []storecore.Migration {
 			Name:    NodeRevisionsMigrationName,
 			Up: func(tx *sql.Tx) error {
 				_, err := tx.Exec(CreateNodeRevisionsSQL)
+				return err
+			},
+		},
+		{
+			Version: NodeAppliedRevisionMigrationVersion,
+			Name:    NodeAppliedRevisionMigrationName,
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(`ALTER TABLE node_drafts ADD COLUMN last_applied_revision TEXT NOT NULL DEFAULT ''`)
 				return err
 			},
 		},

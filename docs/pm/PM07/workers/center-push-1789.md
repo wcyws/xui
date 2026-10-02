@@ -78,3 +78,8 @@ Worker 文档只更新本任务的实现/Reference/最小验证证据；PM负责
 最小测试放所属包；可复用 `cmd/xnode/deploy_integration_test.go` 的隔离 system-manager/官方Core思路与 `internal/controller/telemetry/poll_node_snapshot_integration_test.go` 的实际SSH/CLI fixture，Node代码不改。官方binary可只读复用 `/work/xui/.local/pm08-n04-f07-1524/xray`，使用前核版本；自身cache/临时材料放assigned `.local`。systemctl/busctl为隔离宿主daemon可受控，SFTP/SSH、CLI/UDS/生产Agent、真实DB、官方Core/process/proc/API必须实际执行。记录宿主system-manager与预备canonical Agent config/identity/service/binary/API的边界，不宣称Bootstrap或全部compiler已闭合。
 
 PM在唯一产品PR exact head独立检查生产调用/数据流并亲跑上述关键链；只需本轮足够证据与受影响的定向回归。Worker返回小步commit、路径、实际命令、日志、结果/边界与普通技术反证；完成后自然 delivered/final，不自行轮询PM。
+
+## Worker 实现与验证证据
+
+- applied持久前置：追加2013 `add_node_applied_revision`，保留2008/2009及其他migration身份。Draft读取新增 `last_applied_revision`；`SetAppliedRevision`在同事务验证revision归属，仅更新该字段，不改Document/version/编辑时间。保存仍保留已确认标识。
+- 定向命令：`go test ./internal/controller/store/drafts ./migrations/controller/drafts ./internal/controller/app -run 'TestAppliedRevision|TestRepository|TestDefinitions|TestRunControllerMigrations|TestSave|TestCreateRevision' -count=1`；真实SQLite的后续编辑→finalize→重开读取及异Node拒绝PASS，日志assigned `.local/applied-tests.log`。迁移另证明从原2008/2009已有行前向升级，保持原内容和空applied。
