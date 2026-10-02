@@ -103,6 +103,10 @@ Contract:
   to `unavailableApiClient`. Ordinary TaskRecord REST is connected, but rich Task
   reads and production streaming are not.
 
+## Client identity/Binding workspace（#1801 frozen）
+
+本轮合同在[PM04任务](../PM04/workers/client-binding-workspace.md)冻结，计划增加createClient/getClient/assignClient三个真实REST方法及`/clients`创建/按ID读取/显式Node关联。F30完整三字段输入，Enabled无默认；保存不Apply，重开只报告中心状态/运行未核对。代码和生产浏览器证明尚未返回；全局列表与B额度/到期/贡献/同步仍为后继目标。
+
 ## Typed Draft workspace
 
 Existing `/xray` and `/nodes/:nodeId/xray` routes use the seven-field persisted

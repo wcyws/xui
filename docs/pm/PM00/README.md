@@ -104,6 +104,8 @@
 
 ## 当前状态
 
+[本轮#1801](../PM04/workers/client-binding-workspace.md)由integrating PM04-1801一次集成真实Client创建/按ID读取、Node已保存入站选择、显式完整Binding保存重读及原Xray重新编译消费。合同v1已冻结，F04只消费F16、F30精确三字段必填且false/[]有效，四错Draft边已修正；当前尚在实现准备，不能称已交付或全C29-F08完成。正式Worker配置/启动与本轮产品证据只在该任务及tracking #830保存。永久ownership不变，既有生产Push及四组Draft工作区已交，不重复派遣。
+
 本次跨域接入由 integrating PM07 [#1789 / PR #1790](https://github.com/wcyws/xui/pull/1790) 完成生产 Push/Task 与 applied 的实现和独立真实链验证，永久平台 owner 仍为 PM00；正式 Worker与最终收口只在 [PM07当前入口](../PM07/README.md#当前状态) 维护，下列 #1456 等记录保留各自证据边界。
 
 领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮唯一任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同和交付证据见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、五条产品允许路径与命令级验收在 `2abb96aa6cdddb99c3a82a16b604c78b593c7120` 冻结。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。

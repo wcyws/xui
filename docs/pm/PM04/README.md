@@ -103,6 +103,8 @@
 
 ## 当前状态
 
+[本轮#1801](workers/client-binding-workspace.md)由integrating PM04-1801一次集成真实Client创建/按ID读取、Node已保存入站选择、显式完整Binding保存重读及原Xray重新编译消费。合同v1已冻结，F04只消费F16、F30精确三字段必填且false/[]有效，四错Draft边已修正；当前尚在实现准备，不能称已交付或全C29-F08完成。正式Worker配置/启动与本轮产品证据只在该任务及tracking #830保存。永久ownership不变，既有生产Push及四组Draft工作区已交，不重复派遣。
+
 [Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；C09-F03 仍是计划 caller，PM10 [C09-F07 #1419](../PM10/workers/c09-f07-client-node-view.md) 已在 [PR #1423](https://github.com/wcyws/xui/pull/1423) 真实调用本 provider。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |

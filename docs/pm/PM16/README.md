@@ -117,6 +117,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
+[本轮#1801](../PM04/workers/client-binding-workspace.md)由integrating PM04-1801一次集成真实Client创建/按ID读取、Node已保存入站选择、显式完整Binding保存重读及原Xray重新编译消费。合同v1已冻结，F04只消费F16、F30精确三字段必填且false/[]有效，四错Draft边已修正；当前尚在实现准备，不能称已交付或全C29-F08完成。正式Worker配置/启动与本轮产品证据只在该任务及tracking #830保存。永久ownership不变，既有生产Push及四组Draft工作区已交，不重复派遣。
+
 [#1797/#1798](https://github.com/wcyws/xui/pull/1798) 的真实 Draft 工作区已接通现有 `/xray`、`/nodes/:nodeId/xray`：持久 Node 选择、四组 typed JSON 编辑、显式保存/重读、真实模型校验及完整 Compiler 最终 JSON 预览；保存与预览不 Push。PM16-1797 独立亲验 production 嵌入 SPA→Controller/SQLite/PM04/IR/Compiler，编辑字段进入最终 JSON，刷新和 DB 进程重开保持数据；真实缺 Profile 的 valid=false/compile error、raw 三态与大整数保真、未配置态及保存无旁路写入均有实际证据。唯一 Worker `WORKER-PM16-1797` 已自然返回成果；领域/catalog在同一产品 PR，完整合同与验收见 [任务证据](workers/draft-workspace-ui.md#pm独立验收与交付)。merge、Worker acceptance/归档及资源回执只在 [#1797](https://github.com/wcyws/xui/issues/1797)/[tracking #5](https://github.com/wcyws/xui/issues/5) 终包登记，不恢复已接受角色。
 
 已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。

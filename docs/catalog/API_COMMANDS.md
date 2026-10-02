@@ -93,11 +93,21 @@
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
 
+### Client/Binding网页消费与C02-F30冻结（#1801）
+
+C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Create body的六字段`id/name/email/vless_uuid/hy2_auth/xray_user_stat_identity`均由用户明确填写、原字符串保持，成功200返回六字段及`created_at/updated_at`，重复ID/统计身份真实409。GET无body，缺Client404；已有Create未知字段/decoder接受规则保持。Node list C02-F08只读七字段供Node选择；Draft GET C02-F17提供已保存入站和该Client的独立Binding视图，后者不含凭据且非编译快照。
+
+`POST /api/v1/clients/{id}/assign`的path唯一决定ClientID；body必须是对象，精确三个必填字段`node_id:string`、`inbound_ids:string[]`、`enabled:boolean`。`false`与`[]`有效；三字段缺失/null拒绝，其他字段一律拒绝（含Traffic字段/null、client_id、timestamps或credential），不trim/补Enabled默认。strict只用于新F30。格式/类型API_BAD_JSON400，完整性/额外字段INVALID_ARGUMENT400；provider缺Node/Client404、unavailable503、其他持久失败500，保cause/request_id/common writer error。
+
+成功200的data精确六个snake_case字段`node_id/client_id/inbound_ids/enabled/created_at/updated_at`，来自F04→F16真实事务readback。F16完整替换一Node关联和Enabled、保CreatedAt、更新provider time.Now写入并读回的UpdatedAt；不称SQL时钟、不返回输入冒充持久对象。F04只消费F16，Binding独立于Draft/Traffic；不验证Draft入站/改Document/生成B policy/Push。UI正常选择真实已保存入站；enabled未知引用由已有compile保留真实preview_invalid。
+
+保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。全局列表/身份Update/Delete/partial Binding、B额度/到期/reset/贡献/同步仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
+
 ### C02-F17 Draft GET HTTP冻结
 
 `GET /api/v1/nodes/{id}/draft` 无 request body，返回真实 `DraftView`（`draft`、`node_clients`）common envelope；单次调用 C10-F01。缺行初始化及 F08 失败保留初始化由 F01 负责，PM00 #1296 已接通真实 router/app，merge `cf1a399b`。
 
-PM16 C29-F04在现有Xray工作区通过真实持久Node选择消费完整DraftView；node_clients仅只读展示，未配置空态不补Core/API/Profile默认。
+PM16 C29-F08也用该GET读取所选Node已保存入站及完整Binding，GET非原子/初始化边界不变。PM16 C29-F04在现有Xray工作区通过真实持久Node选择消费完整DraftView；node_clients仅只读展示，未配置空态不补Core/API/Profile默认。
 
 ### C02-F18 Draft PATCH HTTP冻结
 
