@@ -117,13 +117,15 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-本轮交付 [#1793](https://github.com/wcyws/xui/issues/1793)，tracking [#5](https://github.com/wcyws/xui/issues/5)：`/deployments` 显式 Push 已保存配置并按返回 Task ID 手动 Refresh 真实结果，独立 production 浏览器/Node 链验收通过。唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794) 同时交付代码与领域/catalog 合同；唯一 Worker `WORKER-PM16-1793` 已 accepted、自然 final、精确 archive 读回并回收干净 detached 树，无未收口 Worker。真实证据、隔离/预备边界及后续目标见 [任务终包](workers/saved-config-push-ui.md#pm独立验收与交付)；合并和资源终态只在 tracking 最终包登记，PM 生命周期由 Supervisor 收口。
+[#1797/#1798](https://github.com/wcyws/xui/pull/1798) 的真实 Draft 工作区已接通现有 `/xray`、`/nodes/:nodeId/xray`：持久 Node 选择、四组 typed JSON 编辑、显式保存/重读、真实模型校验及完整 Compiler 最终 JSON 预览；保存与预览不 Push。PM16-1797 独立亲验 production 嵌入 SPA→Controller/SQLite/PM04/IR/Compiler，编辑字段进入最终 JSON，刷新和 DB 进程重开保持数据；真实缺 Profile 的 valid=false/compile error、raw 三态与大整数保真、未配置态及保存无旁路写入均有实际证据。唯一 Worker `WORKER-PM16-1797` 已自然返回成果；领域/catalog在同一产品 PR，完整合同与验收见 [任务证据](workers/draft-workspace-ui.md#pm独立验收与交付)。merge、Worker acceptance/归档及资源回执只在 [#1797](https://github.com/wcyws/xui/issues/1797)/[tracking #5](https://github.com/wcyws/xui/issues/5) 终包登记，不恢复已接受角色。
+
+已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。
 
 已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产 REST 有 summary、nodes、kernels、tasks 列表与按 ID 读取，以及显式已保存配置 Push，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
-Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。完整编辑/保存、Diff/Compile/Rollback、配额及其他操作页面继续消费现行真实合同；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；完整协议与 Client/Binding 表单、Diff/Revision/Rollback、配额及其他操作页面继续按现行真实合同完成；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
-未完成的产品目标仍保留：Nodes 新增、SSH 测试、复制与 Bootstrap；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream。只读子集交付不等于这些目标完成，也不授权删除目标。本轮仅验证新增真实 Push/精确 Task consumer 的 ordinary Web 检查与生产浏览器成功/unknown 两条链；未重新验证整个 Apply/恢复矩阵。
+未完成的产品目标仍保留：Nodes 新增、SSH 测试、复制与 Bootstrap；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream；完整协议与 Client/Binding 表单、Diff/Revision/Rollback。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个 Apply/恢复矩阵，也不证明 Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
 
 ## 接口与任务证据
 
@@ -137,3 +139,4 @@ Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 que
 - [dashboard-rest-consumer-629](workers/dashboard-rest-consumer-629.md)
 - [web-production-artifact-656](workers/web-production-artifact-656.md)
 - [saved-config-push-ui](workers/saved-config-push-ui.md)
+- [draft-workspace-ui](workers/draft-workspace-ui.md)

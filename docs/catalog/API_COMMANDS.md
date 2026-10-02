@@ -97,11 +97,15 @@
 
 `GET /api/v1/nodes/{id}/draft` 无 request body，返回真实 `DraftView`（`draft`、`node_clients`）common envelope；单次调用 C10-F01。缺行初始化及 F08 失败保留初始化由 F01 负责，PM00 #1296 已接通真实 router/app，merge `cf1a399b`。
 
+PM16 C29-F04在现有Xray工作区通过真实持久Node选择消费完整DraftView；node_clients仅只读展示，未配置空态不补Core/API/Profile默认。
+
 ### C02-F18 Draft PATCH HTTP冻结
 
 `PATCH /api/v1/nodes/{id}/draft` 的body是对象，可选 `inbounds`、`outbounds`、`core`、`raw_patch`，复用typed Document字段结构；未提供保留，列表完整替换/`[]`清空，Core `{}`保存未配置态，四组显式null拒绝。`raw_patch`为`{"present":true,"value":null}`等carrier，内部absent/null/value与大数文本保持。未知字段沿现有adapter忽略，不映射Version/schema/Traffic Policy/Quota/身份修改。
 
 `{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`，#1789新增持久读取 `last_applied_revision`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
+
+PM16 C29-F04网页仅显式保存改变的四组typed值并重读持久结果；保未提交组、RawPatch presence/null/value和大数number文本，保存不Push、不声称已应用。
 
 ### C02-F19 Draft validate HTTP冻结
 
@@ -113,11 +117,15 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 
 `BuildController` 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造真实 ValidationService，注入 `Services.DraftValidator`；`BuildRouter` 已将 `NewValidateHandler(DraftValidator)` 注册到本 POST，生产接线见 [PM00 task](../pm/PM00/workers/draft-validate-composition.md)。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
 
+PM16 C29-F04网页显式POST{}校验中心已保存配置；ok:true且valid:false仍显示配置失败及真实finding，不暗中保存浏览器文本。
+
 ### C02-F20 Draft compile HTTP冻结
 
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
 
 成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
+
+PM16 C29-F04网页显式POST{}预览中心已保存配置的完整后端产物；json由Compiler提供，缺Profile等真实错误保持失败。编辑/保存使旧预览失效，不捏造跨请求源Draft版本绑定，不Push。
 
 ### C02-F22 中心 Push 生产入口（#1789）
 

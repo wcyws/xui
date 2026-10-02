@@ -9,6 +9,7 @@
 import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
+  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -35,6 +36,22 @@ class UnavailableApiClient implements ApiClient {
   }
 
   listAvailableKernels(_nodeId: string): Promise<Result<KernelPackage[]>> {
+    return unavailable();
+  }
+
+  async getDraft(_nodeId: string): Promise<Result<DraftView>> {
+    return unavailable();
+  }
+
+  async patchDraft(_nodeId: string, _patch: DraftPatch): Promise<Result<NodeDraft>> {
+    return unavailable();
+  }
+
+  async validateDraft(_nodeId: string): Promise<Result<DraftValidation>> {
+    return unavailable();
+  }
+
+  async compileDraft(_nodeId: string): Promise<Result<DraftCompilation>> {
     return unavailable();
   }
 

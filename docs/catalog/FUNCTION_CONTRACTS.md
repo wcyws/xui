@@ -1232,7 +1232,7 @@
 | Responsibility | Bodyless GET /api/v1/nodes 调用 Node list service，输出七字段持久 Node summary；不解码 body 或读取 query。 |
 | Input | request context；无 body/filter/query |
 | Output | NodeSummary[] |
-| Caller / actor | C02-F01;C29-F02;C29-F13;C29-F10 |
+| Caller / actor | C02-F01;C29-F02;C29-F13;C29-F10;C29-F04 |
 | Calls | C03-F05;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_LIST |
@@ -1376,7 +1376,7 @@
 | Responsibility | Return editable Draft. |
 | Input | node_id |
 | Output | DraftView (`draft`, `node_clients`) |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F04 |
 | Calls | C10-F01;C02-F03 |
 | State / side effect | 无请求体；adapter 不新增副作用；C10-F01 可能初始化缺失 Draft，F08 失败仍保留初始化。 |
 | Result / debug | API_DRAFT_GET |
@@ -1391,8 +1391,8 @@
 | Kind / points | transport / 3 |
 | Responsibility | 将局部配置HTTP输入适配到真实C10-F02，仅保存中心Draft。 |
 | Input | `r.PathValue("id")`与原context；JSON对象可选inbounds/outbounds/core/raw_patch，结构沿typed Document；缺省保留、组null拒绝、列表完整值；[HTTP冻结task](../pm/PM17/workers/c02-f18-patch-draft-http.md) |
-| Output | common Result envelope；data为F02真实持久drafts.Draft（node_id/draft_version/document/created_at/updated_at），request_id贯通；HandlePatchDraft返回error |
-| Caller / actor | C02-F01 |
+| Output | common Result envelope；data为F02真实持久drafts.Draft（node_id/draft_version/document/created_at/updated_at/last_applied_revision），request_id贯通；HandlePatchDraft返回error |
+| Caller / actor | C02-F01;C29-F04 |
 | Calls | C10-F02;C02-F02;C02-F03 |
 | State / side effect | NewPatchHandler(DraftPatcher)提供ServeHTTP/HandlePatchDraft；DecodeJSON→一次PatchDraft→WriteAPIResultContext。四组按显式值映射drafts.Patch，RawPatch内部present/value三态与大数保持；未知字段沿既有JSON惯例忽略，不映射Version/schema/Traffic Policy/Quota/身份body。空对象仍由F02保存递增；Core空对象保存未配置态。PM00 [#1280](https://github.com/wcyws/xui/pull/1280) 已接通真实 BuildController/BuildRouter，同一 DB/transactor 构造 Draft repository/service；保存不表示 Push 或节点 Apply。 |
 | Result / debug | API_DRAFT_PATCH为事件；空body/非对象/组null/类型错误/尾随JSON经DecodeJSON为API_BAD_JSON；provider错误沿common映射，handler保留provider与writer cause。 |
@@ -1408,7 +1408,7 @@
 | Responsibility | 通过薄 HTTP adapter 返回已保存 Draft 的真实校验报告；配置结果与运行失败分开。 |
 | Input | POST /api/v1/nodes/{id}/draft/validate；原 request context/path id；body {} 经 common.DecodeJSON 空 struct，无配置 override。 |
 | Output | 200 common data 为原样 ir.ValidationReport{valid,findings}；配置失败含首个 finding 且 valid=false；无报告运行失败返回 common error envelope；HandleValidateDraft 返回 provider/writer error。 |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F04 |
 | Calls | C10-F05;C02-F02;C02-F03 |
 | State / side effect | 单次 DraftValidator.ValidateDraft 消费 C10-F05；不编译、不保存/初始化、不推进 applied、不 Push。成功或配置失败报告走 data，ok 仅表示取得报告，配置结果读 valid；零报告运行失败保持失败。PM00 BuildController/BuildRouter 已生产装配同库 ValidationService 与本 POST 路由，见 PM00 draft-validate-composition。 |
 | Result / debug | API_DRAFT_VALIDATE 仅事件标识；坏 body 400 API_BAD_JSON；零报告错误按 common 映射（缺 Draft 404、invalid 400、unavailable 503、私有码/未知 500）；配置报告保留 warning/首个 finding 的 severity/code/message/object_id/object_type/path，直接方法保留原 cause 并 join writer error。 |
@@ -1424,7 +1424,7 @@
 | Responsibility | 一次消费真实C10-F06，薄传输完整编译预览/映射/Warnings/Validation/Trace；精确HTTP合同见PM17 F20 task。 |
 | Input | POST /api/v1/nodes/{id}/draft/compile 的 id/context；common.DecodeJSON空结构请求，{}及null接受，unknown忽略；无target/Core/API/patch override |
 | Output | CompileDraftResponse：CompiledNode全部12字段顶层snake_case；json为RawMessage最终JSON对象，其余值和嵌套类型原样保留；common envelope/request_id |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F04 |
 | Calls | C10-F06;C02-F02;C02-F03 |
 | State / side effect | 只读适配，不创建/保存Draft、不改version/applied、不Push；PM00 [#1286](https://github.com/wcyws/xui/pull/1286) 已接通生产 router/app，同一 DB/transactor 与 Draft/Client repositories 构造 PreviewService 并注入 POST handler。 |
 | Result / debug | API_DRAFT_COMPILE仅事件标识；坏body API_BAD_JSON；provider错误沿common映射，保留cause/writer error |
@@ -3444,7 +3444,7 @@
 | Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C09-F03;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
 | Calls | C01-F21;C01-F22 |
 | State / side effect | F21读取/创建明确空态→仅修改显式字段组→已读Version加1→F22保存；新行首次patch返回2，空patch仍保存加1。两个既有repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 |
-| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；不修改schema/显式目标，不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18 按其冻结 HTTP DTO 消费本签名，PM00 #1280 已完成真实 router/app 装配；其余 caller 仍须按真实实现核对，不据此宣称全部接通。 |
+| Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；schema/NodeID/Version/time不属于Patch；显式Core组按原值替换，未提交则保留；不隐式改target/API、不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18 按其冻结 HTTP DTO 消费本签名，PM00 #1280 已完成真实 router/app 装配；其余 caller 仍须按真实实现核对，不据此宣称全部接通。 |
 | Minimal verification | 真实migration与repository连续局部编辑、未选字段保持、typed/RawPatch三态大数、版本+1及数据库重开；编码失败已有行不变、provider cause；见task。 |
 
 
@@ -6272,14 +6272,14 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 入站、出站、客户端、transport/security 分栏。 |
-| Input | Draft |
-| Output | UI |
+| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 |
+| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 |
+| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 |
 | Caller / actor | React router/user interaction |
-| Calls | — |
-| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
-| Result / debug | 保存 Draft 与 Push 分离 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C02-F08;C02-F17;C02-F18;C02-F19;C02-F20 |
+| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；完整协议分栏、Client/Binding管理、Diff/Revision/Rollback仍未交。 |
+| Result / debug | 沿common Result显示backend code/request_id/details；ok:true且valid:false保持配置失败；保存失败保文本、compile失败无假JSON，编辑/保存使旧预览失效。无默认Core/API/Profile、无自动Push/retry/polling；last_applied_revision不证明新编辑已应用。 |
+| Minimal verification | fixed head Web typecheck/build与受影响REST/组件公共行为；PM独立production嵌入SPA→Controller/SQLite/PM04/IR/Compiler浏览器保存/重读/重开/最终JSON，真实失败及RawPatch三态/大数consumer往返；见PM16 draft-workspace-ui任务。 |
 
 
 ## C29-F05 — `InboundEditor()`

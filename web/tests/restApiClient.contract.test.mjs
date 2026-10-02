@@ -407,6 +407,85 @@ try {
   }
   assert.equal(calls.length, 0);
 
+  const { parse, stringify } = await import('lossless-json');
+  const draft = parse(`{
+    "node_id":"${nodeId}","draft_version":1,"created_at":"${timestamp}","updated_at":"${timestamp}",
+    "last_applied_revision":"previously-applied",
+    "document":{"schema_version":"xui-draft/v1","inbounds":[],"outbounds":[],
+      "core":{"core_type":"","target_version":"","api_address":""},
+      "raw_patch":{"present":true,"value":{"big":9007199254740993123,"decimal":2.370,"zero":0,"flag":false,"nil":null}}}}
+  `);
+  const draftView = { draft, node_clients: [{
+    ClientID: 'client-a', XrayUserStatIdentity: 'stat-a',
+    Binding: { NodeID: nodeId, ClientID: 'client-a', InboundIDs: ['ib-a'], Enabled: false,
+      CreatedAt: timestamp, UpdatedAt: timestamp },
+  }] };
+  setFetch(stringify({ ok: true, request_id: 'draft-read', data: draftView }));
+  result = await restApiClient.getDraft(nodeId);
+  assert.equal(result.ok, true);
+  assert.equal(stringify(result.value), stringify(draftView));
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`, { method: 'GET' }]]);
+  const rawValue = result.value.draft.document.raw_patch.value;
+  assert.equal(stringify(rawValue), '{"big":9007199254740993123,"decimal":2.370,"zero":0,"flag":false,"nil":null}');
+  for (const patch of [
+    {}, { core: {} }, { inbounds: [], outbounds: [] },
+    { raw_patch: { present: false, value: null } },
+    { raw_patch: { present: true, value: null } },
+    { raw_patch: { present: true, value: rawValue } },
+  ]) {
+    setFetch(stringify({ ok: true, request_id: 'draft-save', data: draft }));
+    result = await restApiClient.patchDraft(nodeId, patch);
+    assert.equal(result.ok, true);
+    assert.equal(stringify(result.value), stringify(draft));
+    assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: stringify(patch),
+    }]]);
+  }
+  const invalidReport = { valid: false, findings: [{ severity: 'error', code: 'graph.invalid',
+    message: 'unknown outbound', object_id: 'ib-a', object_type: 'inbound', path: 'inbounds[0]' }] };
+  setFetch({ ok: true, request_id: 'draft-validation', data: invalidReport });
+  assert.deepEqual(await restApiClient.validateDraft(nodeId), { ok: true, value: invalidReport });
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft/validate`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+  }]]);
+  const compilation = {
+    node_id: nodeId, core_type: 'xray', target_version: 'explicit', api_address: '127.0.0.1:19085',
+    config: rawValue, json: rawValue,
+    client_identities: [{ ClientID: 'client-a', CoreEmail: 'stat-a' }],
+    inbound_bindings: [{ InboundID: 'ib-a', Tag: 'tag-a', Protocol: 'vless', ClientIDs: ['client-a'] }],
+    outbound_identities: [{ OutboundID: 'ob-a', Tag: 'direct', Protocol: 'freedom' }],
+    warnings: [{ code: 'warning', message: 'keep', object_id: 'ib-a', path: 'raw_patch' }],
+    validation: { valid: true, findings: null }, trace: { 'ib-a': { field: ['/inbounds/0'] } },
+  };
+  setFetch(stringify({ ok: true, request_id: 'draft-compile', data: compilation }));
+  result = await restApiClient.compileDraft(nodeId);
+  assert.equal(result.ok, true);
+  assert.equal(stringify(result.value), stringify(compilation));
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft/compile`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+  }]]);
+  for (const invoke of [() => restApiClient.getDraft(nodeId), () => restApiClient.patchDraft(nodeId, {}),
+    () => restApiClient.validateDraft(nodeId), () => restApiClient.compileDraft(nodeId)]) {
+    setFetch(backendBody, 503);
+    assert.deepEqual(await invoke(), { ok: false, error: { phase: 'fetch', cause: 'backend_error',
+      message: backendBody.error.message, code: backendBody.error.code,
+      requestId: backendBody.request_id, details: backendBody.error.details } });
+    assert.equal(calls.length, 1);
+    setFetch('invalid JSON');
+    assert.equal((await invoke()).error.cause, 'invalid_response');
+    assert.equal(calls.length, 1);
+    setFetch(null, 200, true);
+    assert.equal((await invoke()).error.cause, 'unreachable');
+    assert.equal(calls.length, 1);
+  }
+  calls.length = 0;
+  for (const client of [mockApiClient, unavailableApiClient]) {
+    for (const method of ['getDraft', 'patchDraft', 'validateDraft', 'compileDraft']) {
+      assert.equal((await client[method](nodeId, {})).ok, false);
+    }
+  }
+  assert.equal(calls.length, 0);
+
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

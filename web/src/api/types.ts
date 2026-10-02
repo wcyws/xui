@@ -175,3 +175,401 @@ export interface DashboardSummary {
   generatedAt: string;
   source: DashboardSource;
 }
+
+// Draft wire mirrors PM17 types.go and its referenced Go carriers. Numeric
+// tokens stay lossless; JSON editors preserve whole groups, including new fields.
+export type DraftNumber = number | import('lossless-json').LosslessNumber;
+export type DraftJSONValue = null | boolean | string | DraftNumber | DraftJSONValue[] | DraftJSONObject;
+export interface DraftJSONObject { [key: string]: DraftJSONValue }
+
+export interface DraftTransport {
+  Kind: string;
+  Raw: DraftRawSettings | null;
+  XHTTP: DraftXHTTPSettings | null;
+  WS: DraftWSSettings | null;
+  GRPC: DraftGRPCSettings | null;
+  Hysteria: DraftHysteriaSettings | null;
+}
+
+export interface DraftRawSettings {
+}
+
+export interface DraftXHTTPSettings {
+  Mode: string;
+}
+
+export interface DraftWSSettings {
+  Host: string;
+  Path: string;
+  Headers: Record<string, string> | null;
+  AcceptProxyProtocol: boolean;
+  HeartbeatPeriod: DraftNumber;
+}
+
+export interface DraftGRPCSettings {
+  ServiceName: string;
+  Authority: string;
+  MultiMode: boolean;
+  IdleTimeout: DraftNumber;
+  HealthCheckTimeout: DraftNumber;
+  PermitWithoutStream: boolean;
+  InitialWindowsSize: DraftNumber;
+  UserAgent: string;
+}
+
+export interface DraftHysteriaSettings {
+  Version: DraftNumber;
+  UDPIdleTimeout: DraftNumber;
+}
+
+export interface DraftSecurityConfig {
+  Kind: string;
+  TLS: DraftTLSSettings | null;
+  Reality: DraftRealitySettings | null;
+}
+
+export interface DraftTLSSettings {
+  ServerName: string;
+  ALPN: (string)[] | null;
+  MinVersion: string;
+  MaxVersion: string;
+  CipherSuites: string;
+  AllowInsecure: boolean;
+  Fingerprint: string;
+  RejectUnknownSNI: boolean;
+  DisableSystemRoot: boolean;
+  EnableSessionResumption: boolean;
+  CurvePreferences: (string)[] | null;
+  PinnedPeerCertSHA256: string;
+  VerifyPeerCertByName: string;
+  ECHServerKeys: string;
+  ECHConfigList: string;
+  Certificates: (DraftTLSCertificate)[] | null;
+}
+
+export interface DraftTLSCertificate {
+  certificateFile?: string;
+  keyFile?: string;
+  usage?: string;
+  ocspStapling?: DraftNumber;
+  oneTimeLoading?: boolean;
+  buildChain?: boolean;
+}
+
+export interface DraftRealitySettings {
+  Target: string;
+  ServerNames: (string)[] | null;
+  PrivateKey: string;
+  ShortIDs: (string)[] | null;
+  Fingerprint: string;
+  ServerName: string;
+  PublicKey: string;
+  ShortID: string;
+  SpiderX: string;
+}
+
+export interface DraftSockoptConfig {
+  mark: DraftNumber;
+  tcpFastOpen: DraftJSONValue;
+  tproxy: string;
+  acceptProxyProtocol: boolean;
+  domainStrategy: string;
+  dialerProxy: string;
+  tcpKeepAliveInterval: DraftNumber;
+  tcpKeepAliveIdle: DraftNumber;
+  tcpCongestion: string;
+  tcpWindowClamp: DraftNumber;
+  tcpMaxSeg: DraftNumber;
+  penetrate: boolean;
+  tcpUserTimeout: DraftNumber;
+  v6only: boolean;
+  interface: string;
+  tcpMptcp: boolean;
+  customSockopt: (DraftCustomSockoptConfig)[] | null;
+  addressPortStrategy: string;
+  happyEyeballs: DraftHappyEyeballsConfig | null;
+  trustedXForwardedFor: (string)[] | null;
+}
+
+export interface DraftCustomSockoptConfig {
+  system: string;
+  network: string;
+  level: string;
+  opt: string;
+  value: string;
+  type: string;
+}
+
+export interface DraftHappyEyeballsConfig {
+  prioritizeIPv6: boolean;
+  tryDelayMs: DraftNumber;
+  interleave: DraftNumber;
+  maxConcurrentTry: DraftNumber;
+}
+
+export interface DraftFinalMaskConfig {
+  tcp: (DraftMask)[] | null;
+  udp: (DraftMask)[] | null;
+  quicParams: DraftQuicParamsConfig | null;
+}
+
+export interface DraftMask {
+  type: string;
+  settings: DraftJSONValue | null;
+}
+
+export interface DraftQuicParamsConfig {
+  congestion: string;
+  debug: boolean;
+  bbrProfile: string;
+  brutalUp: string;
+  brutalDown: string;
+  udpHop: DraftUdpHop;
+  initStreamReceiveWindow: DraftNumber;
+  maxStreamReceiveWindow: DraftNumber;
+  initConnectionReceiveWindow: DraftNumber;
+  maxConnectionReceiveWindow: DraftNumber;
+  maxIdleTimeout: DraftNumber;
+  keepAlivePeriod: DraftNumber;
+  disablePathMTUDiscovery: boolean;
+  maxIncomingStreams: DraftNumber;
+}
+
+export interface DraftUdpHop {
+  ports: DraftPortList;
+  interval: DraftInt32Range;
+}
+
+export interface DraftPortList {
+  range: (DraftPortRange)[] | null;
+}
+
+export interface DraftPortRange {
+  from: DraftNumber;
+  to: DraftNumber;
+}
+
+export interface DraftInt32Range {
+  from: DraftNumber;
+  to: DraftNumber;
+}
+
+export interface DraftXMUXConfig {
+  maxConcurrency: string;
+  maxConnections: string;
+  cMaxReuseTimes: string;
+  hMaxRequestTimes: string;
+  hMaxReusableSecs: string;
+  hKeepAlivePeriod: DraftNumber;
+}
+
+export interface DraftMuxConfig {
+  enabled: boolean;
+  concurrency: DraftNumber;
+  xudpConcurrency: DraftNumber;
+  xudpProxyUDP443: string;
+}
+
+export interface DraftFreedomConfig {
+  domain_strategy?: string;
+  redirect?: string;
+  user_level?: DraftNumber;
+  fragment?: DraftFreedomFragment | null;
+  noises?: (DraftFreedomNoise)[] | null;
+  proxy_protocol?: DraftNumber;
+  final_rules?: (DraftFreedomFinalRule)[] | null;
+}
+
+export interface DraftFreedomFragment {
+  packets: string;
+  length?: DraftFreedomRange | null;
+  interval?: DraftFreedomRange | null;
+  max_split?: DraftFreedomRange | null;
+}
+
+export interface DraftFreedomRange {
+  from: DraftNumber;
+  to: DraftNumber;
+}
+
+export interface DraftFreedomNoise {
+  type: string;
+  packet: string;
+  delay?: DraftFreedomRange | null;
+  apply_to: string;
+}
+
+export interface DraftFreedomFinalRule {
+  action: string;
+  network?: (string)[] | null;
+  port?: (DraftFreedomPortRange)[] | null;
+  ip?: (string)[] | null;
+  block_delay?: DraftFreedomRange | null;
+}
+
+export interface DraftFreedomPortRange {
+  from: DraftNumber;
+  to: DraftNumber;
+}
+
+export interface DraftVLESSConfig {
+  address: string;
+  port: DraftNumber;
+  service_uuid: string;
+  encryption: string;
+  flow?: string;
+  transport: DraftTransport;
+  security: DraftSecurityConfig;
+  final_mask: DraftFinalMaskConfig;
+}
+
+export interface DraftHysteria2Config {
+  version: DraftNumber;
+  address: string;
+  port: DraftNumber;
+  transport: DraftTransport;
+  security: DraftSecurityConfig;
+  final_mask: DraftFinalMaskConfig;
+}
+
+export interface DraftWireGuardConfig {
+  private_key: string;
+  addresses: (string)[] | null;
+  peers: (DraftWireGuardPeerConfig)[] | null;
+  reserved?: string | null;
+  interface?: string;
+  mtu?: DraftNumber;
+  workers?: DraftNumber;
+}
+
+export interface DraftWireGuardPeerConfig {
+  endpoint: string;
+  public_key: string;
+  pre_shared_key?: string;
+}
+
+export interface DraftSocksConfig {
+  address: string;
+  port: DraftNumber;
+  username?: string;
+  password?: string;
+  user_level: DraftNumber;
+}
+
+export interface DraftHTTPConfig {
+  address: string;
+  port: DraftNumber;
+  username?: string;
+  password?: string;
+  user_level: DraftNumber;
+}
+
+export interface DraftBlackholeConfig {
+  response: DraftBlackholeResponse;
+}
+
+export interface DraftBlackholeResponse {
+  type: string;
+}
+
+export interface DraftInbound {
+  id: string;
+  tag: string;
+  protocol: string;
+  listen?: string;
+  port: DraftNumber;
+  profile_refs?: { profile_id: string }[] | null;
+  default_outbound_id?: string;
+  traffic_policy_ref?: string;
+  protocol_config?: DraftJSONValue;
+  ui_only_fields?: Record<string, string> | null;
+  transport: DraftTransport;
+  security: DraftSecurityConfig;
+  sockopt: DraftSockoptConfig;
+  final_mask: DraftFinalMaskConfig;
+  xmux: DraftXMUXConfig;
+}
+
+export interface DraftOutbound {
+  id: string;
+  tag: string;
+  protocol: string;
+  send_through?: string;
+  dependency_outbound_id?: string;
+  protocol_config?: DraftJSONValue;
+  ui_only_fields?: Record<string, string> | null;
+  sockopt: DraftSockoptConfig;
+  xmux: DraftXMUXConfig;
+  mux: DraftMuxConfig;
+  freedom: DraftFreedomConfig;
+  vless: DraftVLESSConfig;
+  hysteria2: DraftHysteria2Config;
+  wireguard: DraftWireGuardConfig;
+  socks: DraftSocksConfig;
+  http: DraftHTTPConfig;
+  blackhole: DraftBlackholeConfig;
+}
+
+export interface DraftCore {
+  core_type: string;
+  target_version: string;
+  api_address: string;
+}
+export interface DraftRawPatch { present: boolean; value: DraftJSONValue }
+export interface DraftDocument {
+  schema_version: 'xui-draft/v1';
+  inbounds: DraftInbound[];
+  outbounds: DraftOutbound[];
+  core: DraftCore;
+  raw_patch: DraftRawPatch;
+}
+export interface DraftPatch {
+  inbounds?: DraftInbound[];
+  outbounds?: DraftOutbound[];
+  core?: Partial<DraftCore>;
+  raw_patch?: DraftRawPatch;
+}
+export interface NodeDraft {
+  node_id: string;
+  draft_version: DraftNumber;
+  document: DraftDocument;
+  created_at: string;
+  updated_at: string;
+  last_applied_revision: string;
+}
+export interface DraftNodeClient {
+  ClientID: string;
+  Binding: {
+    NodeID: string;
+    ClientID: string;
+    InboundIDs: string[] | null;
+    Enabled: boolean;
+    CreatedAt: string;
+    UpdatedAt: string;
+  };
+  XrayUserStatIdentity: string;
+}
+export interface DraftView { draft: NodeDraft; node_clients: DraftNodeClient[] }
+export interface DraftFinding {
+  severity: string;
+  code: string;
+  message: string;
+  object_id?: string;
+  object_type?: string;
+  path?: string;
+}
+export interface DraftValidation { valid: boolean; findings: DraftFinding[] | null }
+export interface DraftCompilation {
+  node_id: string;
+  core_type: string;
+  target_version: string;
+  api_address: string;
+  config: DraftJSONObject;
+  json: DraftJSONObject;
+  client_identities: { ClientID: string; CoreEmail: string }[] | null;
+  inbound_bindings: { InboundID: string; Tag: string; Protocol: string; ClientIDs: string[] | null }[] | null;
+  outbound_identities: { OutboundID: string; Tag: string; Protocol: string }[] | null;
+  warnings: { code: string; message: string; object_id?: string; path?: string }[] | null;
+  validation: DraftValidation;
+  trace: Record<string, Record<string, string[]>>;
+}
