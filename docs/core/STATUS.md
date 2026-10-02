@@ -4,13 +4,11 @@
 
 ## 当前协调与工作方式
 
-本轮用户已[手动开启生产接续](../archive/2026-10-02_USER_PRODUCTION_RESUME.md)，此前暂停结束。框架已交付，执行只认 [DELIVERY](DELIVERY.md)；[#1778](https://github.com/wcyws/xui/pull/1778) 已合并、[#1777](https://github.com/wcyws/xui/issues/1777) 已关闭，受控验证边界见[框架证据](../archive/2026-10-02_ROLE_FRAMEWORK.md)，不重做框架或上一产品任务。
+本轮 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779) 已由 integrating PM08 交付，[产品 #1782](https://github.com/wcyws/xui/pull/1782) 已合并；[PM 固定验收](https://github.com/wcyws/xui/pull/1782#issuecomment-5954407691)证明真实 CLI→UDS→RunAgent→同库/官方 Core 的成功、前置拒绝、部分失败与恢复、串行窗口及同次不可变接收。精确合同归 [PM08 current](../pm/PM08/README.md)、[任务](../pm/PM08/workers/node-deploy-entry-1779.md)和[PM07 接续](../pm/PM07/README.md#1779-node-入口交接)。框架 #1778 已交付，规则仍只认 [DELIVERY](DELIVERY.md)，不重做框架或旧内部 Apply 分支。
 
-当前能力目标为 [#1779：真实 Node deploy.apply 入口与结果回传](https://github.com/wcyws/xui/issues/1779)，integrating PM08 获授权集成必要 Node Apply、Agent/IPC/CLI 和公共运输路径，永久owner不变。先让已有内部 Apply 链经真实 CLI→UDS→Agent 被调用，实际应用/限制确认后返回成功，失败保留真实报告；以生产入口、独占窗口和结果运输闭合为结束边界。中心 Prepare/Push/Finalize 与回执未知核对由 PM07 后续接续，本目标不声称完整保存到节点应用已完成。精确路径、合同和最小证据归目标 Issue，PM 自行调查技术接法后冻结结果。
+用户[最新要求本轮完成后手动交接](../archive/2026-10-02_USER_PRODUCTION_RESUME.md#本轮结束方式的后续原文)。本轮停止新增派遣，不启动中心 Push 目标、不自动创建继任；本 Supervisor 完成全局收口后保持可见，等待用户手动新开项目对话。Role、分支及资源实际终态归 [#1779](https://github.com/wcyws/xui/issues/1779)、[tracking #41](https://github.com/wcyws/xui/issues/41)和[全局收口 #1783](https://github.com/wcyws/xui/issues/1783)，不能从 idle、PR 合并或历史数量推定已归档/回收。
 
-本会话已接手原 SUPERVISOR 消息箱，原前任自然 completed、无在途直属任务，已在 archived 列表读回；未重启已 accepted 的 PM08-1770/Worker。当前 Role/session 与配置使用消息箱 live 查询，精确接续证据归本轮全局 Issue；不以历史goal文本重派。用户最新明确本轮完成后手动交接：继续 #1779 的验收、合并与完整收口，随后停止新增派遣、提供手动交接提示并保持本会话可见；不启动中心 Push 目标，不自动创建继任。真实业务裁决、未授权删除或额度等停止条件仍按 current 处理。
-
-上一产品 [#1770](https://github.com/wcyws/xui/issues/1770)/全局 [#1769](https://github.com/wcyws/xui/issues/1769) 已完整收口，其[最终终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)只证明当时事实；`fdceeccd` 是旧产品停点，不是当前规则版本。保全资源继续按下节处理。
+下一主链是中心 Prepare/Upload/Push/Finalize 与回执未知核对，由后续 Supervisor fresh 判断并指定 integrating PM07 及必要路径。当前 Node 入口要求预备 canonical Agent config、Node identity/state、实际 Core 与明确 service binding；不代表 Bootstrap writer、完整 compiler/中心 Push 或实际宿主 systemd 已验。旧产品停点 `fdceeccd` 及本轮 merge 均非未来最新 main 常量，恢复先取最新 canonical/Git/Role。
 
 ## 已有能力与证明边界
 
@@ -19,12 +17,12 @@
 | Controller 与基础 API | 启动、SQLite、密钥/HTTPS、嵌入 SPA、Task 读写/列表/重试及 Dashboard 持久快照装配已有实现；不据此宣称所有 UI 流程可用 | [PM00](../pm/PM00/README.md) |
 | 保存、读取、校验与编译 | 真实持久 Draft、绑定读取、typed 聚合、CompileNode、raw patch 保护与 Trace 已被 GET/PATCH/validate/compile 生产入口消费；保存不推进节点已应用状态，编译不保存 Draft | [PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md)、[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)、[校验装配 #1324](https://github.com/wcyws/xui/pull/1324) |
 | 冻结版本与 Bundle | 同次 Frozen、不可变 NodeRevision 持久化/创建、纯 Bundle 组装、四字段 collection 及七字段匹配策略 Bundle/Node 持久接收已交付；版本创建、上传或策略落库不表示节点已应用 | [PM17](../pm/PM17/README.md)、[PM06](../pm/PM06/README.md)、[PM07](../pm/PM07/README.md)、[匹配策略 #1497](https://github.com/wcyws/xui/pull/1497) |
-| Node 安装、限制执行及恢复内部链 | 原始配置来源、有效候选准备、真实用户读取、检查/安装、F05 限制执行、匹配策略提交、来源保留、成功运行记录、失败恢复/观察/记录及 ApplyMatchedBundle 公共阶段汇总已组合；实际 Apply 生产入口仍缺 | [PM08 当前领域合同](../pm/PM08/README.md#当前领域合同)、[PM10](../pm/PM10/README.md)、[#1770 生产接入边界](https://github.com/wcyws/xui/issues/1770#issuecomment-5949708469) |
+| Node Apply 生产入口与内部链 | `xnode deploy apply --json --bundle <absolute path>` 经真实 Agent/同库/实际 Core 运行既有检查、单配置应用、限制执行、策略/来源/记录及必要恢复；共享串行窗口，每请求 Previous=nil，失败保持真实阶段及部分报告并非零退出。中心 Push/确认仍缺 | [PM08 当前合同](../pm/PM08/README.md#生产入口与-pm07-消费)、[PM10](../pm/PM10/README.md)、[生产入口 #1782](https://github.com/wcyws/xui/pull/1782) |
 | 策略与贡献账本 | Node A 与全局用户 B 策略存储、全局 B 资格只读判定、匹配策略生成、Node A/入站/成员评估、可调用限制执行已有实现；真实 Core 单次采集、SQLite 累计出口、中心 lifetime 水位事务入账和账本/绑定读取已交付，完整 setter/reset/资格同步仍缺 | [PM10](../pm/PM10/README.md)、[事务入账 #1396](https://github.com/wcyws/xui/pull/1396)、[账本读取 #1400](https://github.com/wcyws/xui/pull/1400) |
 | Snapshot 与贡献传输 | 五来源 collector、本机组合、结构化服务、版本化 command/CLI/parser、生产 Agent snapshot 注册、单节点 SSH 拉取与成功 traffic 入账已交付；Controller 默认 30 秒同库/共享 SSH 调度已装配。不能扩大为完整 latest/history/applied、完整 poll 或 Agent 其他命令/周期 | [PM01](../pm/PM01/README.md)、[PM09](../pm/PM09/README.md)、[Agent #1435](https://github.com/wcyws/xui/pull/1435)、[Controller 调度 #1459](https://github.com/wcyws/xui/pull/1459) |
 | 证书与本机观察 | 真实候选证书文件安装/同库记录、内容读取/collector，以及 Linux/Core 本机指标已有实现；不等于完整签发、续签、重载或生产部署 | [PM12](../pm/PM12/README.md)、[PM09](../pm/PM09/README.md)、[证书安装证明边界](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)、[Core 指标证明边界](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541) |
 
-最近 #1770 只扩展实际 checker 已调用但未启动时的 unchanged 准入条件：原成功 Previous、连续独占且无 Core/config mutation、同库 confirmed、Node/Core/API 与同 boot 门槛保持；缺证为 unknown、空运行 ID、零失败写入，成立才一次原失败记录。已有内部阶段汇总不是 Agent/IPC 的生产执行证明。官方 Core 验证中的受控 Start harness 也不等于生产 systemd/Agent 部署。
+#1779 的 PM 独立核心场景实际运行官方 Xray checker/process/proc/API、生产 RunAgent/CLI/Apply 和同库仓库；busctl/systemctl 受控以隔离宿主 daemon，Bundle/七字段策略是 fixture。因此证明 Node 入口及核心状态转换，不冒报完整 compiler、实际宿主 systemd 或中心编排。已有内部 Previous 仍要求原成功收据、连续独占且无 Core/config mutation、同库/同 boot 门槛；生产独立请求不缓存收据，前置拒绝可保旧配置却返回 unknown/空运行 ID。
 
 以下含义在后续组合中保持，精确接口仍取上述 owner 合同：
 
@@ -37,8 +35,8 @@
 
 这些是当前产品缺口，不是自动派遣队列。恢复项目后按 [PRODUCT](PRODUCT.md)、[纵向交付阶段](DELIVERY_STAGES.md)、真实代码与 owner 合同判断可验收结果。
 
-1. **保存到实际节点应用**：完整 Prepare/Push/Apply 编排、真实 `deploy.apply` consumer、依赖装配和独占应用窗口、真实运行回报及中心已应用确认尚未闭合。ApplyMatchedBundle 的实际 caller 仍仅测试，RunAgent 只注册 snapshot；不能因为内部失败分支不断补齐就声称主链可用。其他必要失败身份/记录与阶段按生产 consumer 的完整需求判断，不能预设继续逐条件拆分。边界见 [#1770 有限清单](https://github.com/wcyws/xui/issues/1770#issuecomment-5949708469)与[最终终包纠正](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)；清单中的实际目录为 `internal/node/state/trafficpolicy`。
-2. **Agent 配置与错误结果传输**：PM03→PM01 同源 Agent API 配置传写仍缺。公共 `common.HandleCommand` 的 handlerErr 分支丢弃 response Data，组件 unhealthy 的 partial 与部署失败报告都不能据 provider 结果宣称已到达 caller；UDS 每连接并行不自然满足 Apply 独占窗口。目标取 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)及 PM08 合同，由相关 owner 判断接法。
+1. **中心保存到 Push 与已应用确认**：Node `deploy.apply` consumer、同库装配、独占窗口和成功/失败报告运输已由 #1779 闭合；中心 Prepare/Upload/Apply/Finalize 编排、真实回报消费与已应用确认、回执缺失后的实际标识核对仍缺。PM07 从[明确 Node 接口](../pm/PM07/README.md#1779-node-入口交接)接续，复用真实 frozen/revision/Bundle/SSH providers；不能用上传、退出码、旧 confirmed 行或单个阶段冒充本次 applied，也不盲目重放。
+2. **Agent 配置与其他命令**：PM03→PM01 同源 Agent API 配置传写仍缺。公共 unary 已支持安全 error 与有效 partial data 同时返回，部署失败报告已到 CLI；组件 unhealthy 的成功-envelope目标仍需对应领域适配，不能据公共运输修复推定健康语义已闭合。精确目标见 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)。
 3. **持续限制与资格同步**：实际 Core/maps 配对、Agent 日常周期、跨节点 F11→F12 资格同步、完整策略 setter/reset 和账本业务调用链仍待闭合。已有纯判定、可调用 F05、内部安装/恢复重施加及 Controller 贡献轮询不替代这些边界，见 [PM10](../pm/PM10/README.md)。
 4. **其余编辑与展示**：其余 Draft 编辑/差异、UI 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
 
@@ -46,7 +44,7 @@
 
 ## 协作与保全
 
-Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮已恢复产品安排；规划/收口时按实际范围 fresh 核公开状态和独立结果的价值，不把旧 `none`、队列数量或 Reserve 状态当未来结论。当前 Apply/装配/并发/共享运输属于 Codex 主线，PM 仍自然判断其他独立真实结果，不制造任务填队列或等待异步结果。
+Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮 Apply/装配/并发/共享运输由 Codex 完成，没有制造外部任务。后续恢复在规划/收口时按实际范围 fresh 核公开状态和独立结果的价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
