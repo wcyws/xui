@@ -83,13 +83,11 @@
 
 ## 当前状态
 
-产品在 2026-10-02 完整收口后暂停；本轮只整理协作框架，不派产品 PM/Worker、不创建继任。
-[#1770](https://github.com/wcyws/xui/issues/1770) CLOSED、[PR #1772](https://github.com/wcyws/xui/pull/1772) MERGED，产品 merge 为 `fdceeccdbb4990a90f8e3e4f9c2d00a163cdec6e`；这只是产品停点，后续必须 fresh 取得框架整理后的 main、[DELIVERY](../../core/DELIVERY.md)和[STATUS 当前协调](../../core/STATUS.md#当前协调与工作方式)。
-本领域无在途产品任务；原 PM/Worker 的验收、自然终态、归档与资源收口见[PM 最终交付](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)及[高层验收](https://github.com/wcyws/xui/issues/1770#issuecomment-5950270287)。指定保全只按[STATUS 保全边界](../../core/STATUS.md#协作与保全)。
+[#1779](https://github.com/wcyws/xui/issues/1779) / [产品 PR #1782](https://github.com/wcyws/xui/pull/1782) 提供真实 Node Apply 入口。正式 integrating PM08-1779 从 `be460b29fd674cc11579e7cfa96a046079a2cf27` 集成一个内聚结果；本次冻结及实际链路见 [生产入口任务](workers/node-deploy-entry-1779.md)，能力计划见 [PLAN](PLAN.md)。PM 实际 `gpt-6.1-sol/max`，唯一 Worker 实际 `gpt-6.1-sol/xhigh`；独立验收、合并、会话与资源终态统一由 [tracking #41](https://github.com/wcyws/xui/issues/41) 和目标 Issue 保存。
 
-已交付的是下述可调用内部链及运行结果读取。`ApplyMatchedBundle` 实际 caller 仍仅测试；`RunAgent` 只注册 snapshot，没有生产 `deploy.apply`。完整 `ApplyBundle(path)`、生产依赖组装、独占应用窗口、Agent/IPC/CLI 和中心结果消费仍未闭合，不能把阶段、函数或测试数量当完整 Push/Apply 交付。
+`RunAgent` 已注册共享 `deploy.apply` service，真实 CLI→UDS→registry→同库/实际 Core Apply→原始响应可运行，原 snapshot 保留。接收、绑定、应用、必要恢复和 Go 结果形成共用串行窗口；失败整体非成功，真实阶段与候选/恢复的部分限制报告到达 CLI。每请求 Previous=nil，前置拒绝可为 unknown/空运行 ID。中心 Prepare/Push/Finalize、完整 compiler、Bootstrap 配置 writer、日常周期/证书及通用清理仍由对应 owner 接续，本目标无新增未完成债。用户本轮完成后手动交接，不自动开启后继目标。
 
-[有限生产接入边界](https://github.com/wcyws/xui/issues/1770#issuecomment-5949708469)指出：PM08 的实际 Core/同库依赖与 caller 窗口、deployment handler，PM01 的 unary 运输/Agent 注册/CLI，PM07 的中心结果与未知回执核对需要共同闭合。`common.HandleCommand` 在 handler error 分支丢弃 response Data，UDS 每连接并行也不自然保证 Apply 独占；不得直接把内部 `(result, error)` 接 registry 后声称完成。该记录是接入依据，不是本轮实施授权，也不替后续 fresh 决定方案。独立完整 RecordDeployment、清理/周期和逐层外层输入/临时文件错误身份矩阵不是首个真实 consumer 的当然前置。
+[#1770](https://github.com/wcyws/xui/issues/1770)/[PR #1772](https://github.com/wcyws/xui/pull/1772) 已完成，不重启原 accepted PM/Worker；其证据见 [原终包](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)。指定资源按 [STATUS 保全边界](../../core/STATUS.md#协作与保全)。本次 Apply/composition/shared contract/concurrency 禁投 Zcode；规划 fresh 四公开 label 的 Issue/PR 均空，无独立低风险真实交付包，不为填队列拆分。
 
 ## 当前领域合同
 
@@ -108,15 +106,25 @@
 | 能力 | 当前输入、结果与限制 | 技术合同/证据 |
 |---|---|---|
 | 启动/停止/重启/状态 | `StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})`消费PM01 N00-F03 binding，确认停止或首次未安装后启动固定`xray.service`；复用N04-F05核实际executable、唯一配置argv/confdir。inactive/不匹配保真实快照和cause，不自动恢复。Stop/Restart/状态各保其真实结果 | [Start](workers/n04-f02-start-configured-core-1185.md)、[Stop](workers/n04-f03-stop-active.md)、[Restart](workers/n04-f04-restart-active.md)、[Status](workers/n04-f05-get-runtime-status.md) |
-| 配置检查 | N04-F01 TestConfig；N07-F03 CheckCandidateConfig已被N08-F05 CheckBundleConfig直接消费。候选检查不提交有效配置、策略或运行状态，结果/error/cause保留 | [TestConfig](workers/N04-F01-test-config.md)、[候选检查](workers/n07-f03-check-candidate-config-1173.md)、[Bundle检查](workers/n08-f05-check-bundle-config-1175.md) |
+| 配置检查 | N04-F01 TestConfig；N07-F03 CheckCandidateConfig已被N08-F05 CheckBundleConfig直接消费。显式 binary/config 的 checker 仅排除 `xray.location.confdir` 和 `XRAY_LOCATION_CONFDIR`，与固定单配置 service 同输入，其余环境/args/结果/stdout/stderr/cause保持。候选检查不提交有效配置、策略或运行状态 | [TestConfig](workers/N04-F01-test-config.md)、[候选检查](workers/n07-f03-check-candidate-config-1173.md)、[Bundle检查](workers/n08-f05-check-bundle-config-1175.md)、[#1779 环境反证](workers/node-deploy-entry-1779.md#v2-单配置-checker-环境纠正545) |
 | VLESS添加/移除 | 显式API endpoint/context与实际tag；添加的UUID、统计email、Flow来自真实配置，不从Plan/maps推断。移除通过真实HandlerService，不承诺存量连接全部断开；dial/encode/RPC错误保cause。PM10 N06-F07/F06已消费 | [Add](workers/n04-f07-add-vless-user.md)、[Remove](workers/n04-f08-remove-vless-user-1199.md) |
 | Hysteria用户替换 | `ReplaceHysteriaUsers(ctx, ConfiguredCore, filteredConfig)`接caller按同次真实配置过滤的完整JSON；同目录候选TestConfig通过后替换唯一有效文件，至多一次RestartActive，成功需正PID。只返回ConfigReplaced/RuntimeStatus；检查拒绝保旧/零重启，错误保阶段/cause。provider不评估策略或过滤认证，caller保未请求配置；PM10 N06-F08/F05已消费，重建后全部当前限制完成才ready | [替换合同](workers/n04-f09-replace-hysteria-users.md) |
 | 删除入站/读取用户 | `RemoveInbound(ctx, actualTag)`单次真实RPC，只移除当前handler，不写文件/策略/账本或重启；PM10 N06-F09已消费。`GetInboundUserEmails(ctx, actualTag)`只读VLESS/Hysteria全体原样统计email，合法空集与错误区分、不返回认证；F05已消费 | [RemoveInbound](workers/n06-f09-remove-inbound-provider.md)、[用户读取](workers/n07-f04-runtime-users-1612.md) |
 | boot/流量/日志 | production GetXrayBootID从systemctl MainPID与/proc starttime读取，调用纯formatter；QueryStats用显式endpoint/context。PM10 N05-F01单次采集与N05-F04→N03-F12的cycle delta/raw/boot原子写回已交，生产Agent周期及实际Core/maps配对仍缺 | [boot provider](workers/n04-f10-production-provider.md)、[formatter](workers/n04-f10-get-xray-boot-id.md)、[Stats](workers/n04-f06-query-stats.md)、[Logs](workers/n04-f11-read-recent-logs.md)、[单次采集](../PM10/workers/n05-f01-collect-traffic-once.md) |
 
+### 生产入口与 PM07 消费
+
+`xnode deploy apply --json --bundle /absolute/path/bundle.json` 从唯一 canonical Agent config 读取 socket，发送 `command.xui/v1` 的 `deploy.apply` 和 `payload:{"bundle_path":"/absolute/path/bundle.json"}`。`RunAgent` 在原已迁移 DB 上共用 Meta target、Running/PolicyStore/CurrentPolicy/Reports/Counter、cfg.Core.APIAddress 和 production runtime；一个 ApplyService 在持锁后复制上传原字节为私有 0400 received 文件，全部读取/应用/保留来源使用同次字节，结束只清自己的临时文件。原上传与 confirmed 来源保留。Agent 退出先取消/等待在途 handlers，之后才关 DB。
+
+binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray.service` 的 typed ExecStart；不拆显示文本或猜默认路径。只接受固定 env-clearing binding 或经过真实 executable/argv/confdir `/proc` 核验的运行中直接绑定；停止的直接 binding 缺 confdir 证据、多个 ExecStart、多配置或未知来源拒绝。canonical 配置、Node identity/state、binary/config/service、systemctl/busctl 与显式 API 由外部预备，绑定按每次请求读取。checker 同样排除两种 confdir 环境；时间使用本次 time.Now。
+
+公共 `data` 为 `apply`（原 bundle.ApplyResult）、`enforcement`（完整候选 quota.ApplyReport）、可省略 `recovery`（RevisionID/CoreType/CoreVersion/Core/Enforcement/FailurePhase/Restored 安全投影）和 `failure_phase`。保留原字段大小写、真实阶段、Actions/Recorded/Complete；不编码 Plan、原 Bundle、完整配置、认证或策略。有效 data 与安全 error 可并存，失败固定 `node.deploy_apply_failed` / `Bundle apply failed` / `CMD_DEPLOY_APPLY`，CLI 输出原始单帧 NDJSON 后非零退出。仅全部应用/限制/策略/来源/运行记录成功才 ok=true。
+
+每请求 Previous=nil；独占窗口已释放后的旧成功收据不能用于下次拒绝。read/binding 或 checker 前置拒绝保旧配置/策略/计数，缺连续收据时返回 unknown/空运行 ID，不借持久旧行补身份。真实恢复可返回 restored/旧 ID 及完整恢复报告，整次仍 failed。PM07 必须按公共整体结果消费，断连、运输/协议失败或 unknown 不能据此推进中心 applied 或自动重放；Prepare/Push/Finalize 与未知确认由 PM07 后续闭合。精确 wire 见 [API_COMMANDS](../../catalog/API_COMMANDS.md#deployapply-生产入口1779)。
+
 ### 同次 Bundle 成功链
 
-caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy、Reports、Counter，StateDBPath指向同库；显式提供真实Node target、同次不可变ReceivedPath、实际Core binary/唯一config path/API、Now及运行provider。caller负责实际绑定与独占应用窗口；现有内部函数不自动提供Agent组装、窗口或跨调用身份缓存。
+caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy、Reports、Counter，StateDBPath指向同库；显式提供真实Node target、同次不可变ReceivedPath、实际Core binary/唯一config path/API、Now及运行provider。内部函数的这些前提由上述生产 caller 提供，内部函数本身不持应用锁或跨调用身份缓存。
 
 1. `InstallMatchedBundleConfig(ctx, MatchedBundleInstallInput{ReceivedPath,Target,Counter,Runtime,Core,Now})`一次读PM07同版manifest、完整原始Core JSON与七字段策略；经真实Meta target和`ValidateFull()`，用**收到的策略**、准确node `CycleUsage`和显式Now调用F01，再安装。返回`ReceivedPath/Manifest/CompleteConfig/TrafficPolicyJSON/TrafficPolicy/Plan/Install/FailurePhase`；不以旧singleton评估候选、不提前存新策略。安装错保同次来源/Plan和已发生的动作、cause。见[Bundle安装](workers/n08-f06-matched-bundle-install-1637.md)。
 2. `xrayconfig.PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan) ([]byte,error)`将同次完整未过滤JSON与F01 Plan匹配，按Node A/入站/成员过滤双协议；认证取原配置，允许用户原对象及其他配置保持，空clients明确为`[]`，可观察错配零产物。`InstallEffectiveConfig(ctx,runtime,input)`真实检查通过后Stop并核零PID、原子置入唯一文件、Start；成功返回可交F05的实际RebuiltStatus，失败保检查/停止/置入/启动部分事实。见[准备](workers/n07-f04-effective-core-config.md)、[安装](workers/n07-f04-effective-install-1628.md)。
@@ -169,6 +177,8 @@ caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy�
 ## 验证与完成边界
 
 现有`TestApplyMatchedBundleProductionSummary`证明持久Controller revision/Bundle→迁移NodeDB/完整策略与准确计数/F01→官方Xray process/proc/API→Install/F05→来源/记录/失败结果→公共汇总；最新[PM独立验收](https://github.com/wcyws/xui/pull/1772#issuecomment-5949528660)在fixed `ec1f00e26bf18f1c3bb96073185bdbed2f9ddf4d`一次1PASS/0FAIL/0SKIP。CompiledNode是seeded，Start受控，不证明完整compiler、生产systemd或Agent/IPC。
+
+#1779 的 `TestDeployApplyProductionCLI` 由 PM 在自己的集成树独立复跑：真实 CLI/canonical config/UDS/RunAgent registry→同库 Apply/F01/F05→官方 Core checker/process/proc/API→策略/来源/record 成功；前置拒绝保旧配置/策略/计数；候选 Actions=1、Recorded=3、Complete=false 与真实恢复报告到 CLI，整体 ok=false；两个已建立连接的请求窗口串行、snapshot 仍可服务、接收后上传源变更不改变 retained 原字节。原 confdir 额外无效文件会使官方直接 checker 失败，production checker 与 service 的单配置对齐已实证。一个核心场景 1 PASS/0 FAIL/0 SKIP，5.473s；聚焦既有 snapshot/unary/Agent/Xray 行为通过。仅 busctl/systemctl 受控以隔离宿主 daemon，实际配置和七字段策略为 fixture；此证据不证明实际宿主 systemd、完整 compiler 或中心 Push。命令与边界见 [任务交付证据](workers/node-deploy-entry-1779.md#交付证据)，exact head/日志/生命周期见 [PR #1782](https://github.com/wcyws/xui/pull/1782)。
 
 后续按实际修改和目标选择最小真实行为证明，不继承历史全部测试矩阵；模型/验收/会话规则只见DELIVERY。领域交付必须能说明真实caller、provider和数据流、用户可用边界及剩余依赖；跨域结果由获授权integrating PM收口，永久领域owner不因临时路径授权改变。
 

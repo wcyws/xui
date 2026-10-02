@@ -127,7 +127,7 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 |---|---|---|---|
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
 | `snapshot` | N02-F08 | N10-F07 | 五段 typed snapshot → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
-| `deploy.apply` | N02-F09 | N08-F06 | Bundle路径 → 本次/实际配置标识、Core类型、阶段、应用/恢复结果 |
+| `deploy.apply` | N02-F09 | N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
 | `cert.issue` | N02-F13 | N09-F03 | Issue certificate |
@@ -155,6 +155,22 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 
 中心C23-F12 → C05-F05 → traffic.eligibility.apply；C21-F06 → C05-F06/C05-F05 → cert.policy.apply。C21-F07先下发profile再cert.issue；C21-F08携profile/force执行cert.renew。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
 
+### deploy.apply 生产入口（#1779）
+
+CLI 为 `xnode deploy apply --json --bundle /absolute/path/bundle.json`，不带 Core/API/阶段选项。LoadAgentConfig 只从 canonical 文件取 socket；UDS 请求例：
+
+```json
+{"schema_version":"command.xui/v1","request_id":"apply-1","command":"deploy.apply","payload":{"bundle_path":"/absolute/path/bundle.json"}}
+```
+
+`RunAgent` 在同一已迁移 Node DB 上构造一个共享 Apply service。service 持有本次接收、实际 loaded-service binding、应用/必要恢复、来源/记录和 Go 结果形成窗口；原上传复制为私有不可变 received，所有消费者用同次字节，结束只清自己的临时文件。binary/唯一 config 来自已加载 `xray.service` typed ExecStart 及必要 `/proc` 事实；canonical config/identity/state、明确 service binding、systemctl/busctl 和显式 API 由外部预备，未知/歧义来源拒绝。生产单配置 checker 与固定 service 排除两种 confdir 环境，其他环境/args/公开结果保持。
+
+final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revisionId/runningRevisionId/core_type/runtimeState/status/stages），`enforcement`（完整候选 quota.ApplyReport），可省略 `recovery`（RevisionID/CoreType/CoreVersion/Core/Enforcement/FailurePhase/Restored），`failure_phase`（真实 RunningRecord 失败阶段，接收/绑定为 read/binding）。报告沿既有 Go exported-field JSON，保 NodeID/RevisionID/Core/APIAddress/CoreBootID/CoreRebuilt/ConfigReplaced/Actions/Recorded/Complete；Core 为 Binary/ConfigPath。候选与恢复报告分开，保真实部分动作和记录；不编码 Plan、原 Bundle、完整配置、认证或策略。
+
+只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
+
+每请求 Previous=nil；不跨调用缓存或制造连续成功身份。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；中心确认与重放判断由 PM07 后继闭合。完整 Prepare/Push/Finalize、compiler 和 Bootstrap writer 不在此入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+
 ## 数据与状态责任
 
 - Snapshot：PM09定义node身份、采集时间、字段可用性、实际配置标识与系统历史样本；PM10贡献包含稳定node/user、来源、累计及已入账进度。B 重置后的离线迟报按中心收到时间计入新周期，可能占用新周期额度。
@@ -169,7 +185,7 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 
 HTTP 沿已有 common response：`ok`、`request_id`、成功 `data` 或失败 `error {code,message,details?}`。领域DTO由提供方定义，HTTP handler不泄露内部cause。Task至少可按返回的 `task_id` 定位；GET返回持久化状态，payload保持领域原值，Task存储旧 `success` 只在对外状态投影为 `succeeded`。
 
-Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、`data` 或 `error {code,message,context}`。这沿用当前 `internal/contracts/command` wire，领域payload仍由各命令负责。健康组件unhealthy放入成功data；只有无法完成检查才走失败envelope。当前unary实现不等于长任务流式日志已实现。
+Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、成功 `data` 或失败 `error {code,message,context}`。失败 handler 同时返回有效 JSON 时保原 `data`，因此 data/error 可并存且 ok=false；nil response 失败不造 data，有效 JSON null 也保留。成功/version/registry/panic/安全错误映射沿原行为，CLI 按 ok/error 判断整体结果。共享 `internal/contracts/command` wire 不增字段或第二协议，领域payload仍由各命令负责。健康组件unhealthy放入成功data仍是目标，当前 health provider 的 partial+error 经 unary 保数据但整体仍失败；当前unary实现不等于长任务流式日志已实现。
 
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
 

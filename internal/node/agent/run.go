@@ -9,17 +9,22 @@ import (
 	"strings"
 
 	"github.com/wcyws/xui/internal/node/cert"
+	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/ipc/common"
+	"github.com/wcyws/xui/internal/node/ipc/deployment"
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
 	"github.com/wcyws/xui/internal/node/metrics"
 	nodeslots "github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
+	"github.com/wcyws/xui/internal/node/state/enforcement"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	"github.com/wcyws/xui/internal/node/state/trafficpolicy"
 	nodetraffic "github.com/wcyws/xui/internal/node/traffic"
+	"github.com/wcyws/xui/internal/node/xray"
 )
 
-// RunAgent serves the snapshot command from the caller's configured Node state.
+// RunAgent serves snapshot and deployment from the same configured Node state.
 // The configuration has already been loaded and validated by LoadAgentConfig.
 func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	db, err := core.OpenStateDB(cfg.StateDBPath)
@@ -40,11 +45,13 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		return errors.New("Node identity metadata is blank")
 	}
 
+	runningRepo := stateslots.NewRunningConfigRepo(db)
+	counterRepo := counters.NewCounterRepo(db)
 	running := metrics.NewRunningConfigSnapshotCollector(
-		nodeslots.NewRunningConfigService(stateslots.NewRunningConfigRepo(db)),
+		nodeslots.NewRunningConfigService(runningRepo),
 	)
 	traffic := metrics.NewTrafficSnapshotCollector(
-		nodetraffic.NewTrafficSnapshotter(nodeID, counters.NewCounterRepo(db)),
+		nodetraffic.NewTrafficSnapshotter(nodeID, counterRepo),
 	)
 	certificates := metrics.NewCertificateSnapshotCollector(cert.NewCertificateSnapshotReader(meta))
 	snapshot := metrics.NewNodeSnapshotService(metrics.NodeSnapshotCollectors{
@@ -57,6 +64,29 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	registry := common.NewCommandRegistry()
 	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
 		return fmt.Errorf("register snapshot command: %w", err)
+	}
+	runtime := xray.NewRuntimeStatusProvider()
+	policy := trafficpolicy.NewRepository(db)
+	apply := deploy.NewApplyService(deploy.MatchedBundleFailureOutcomeInput{
+		RunningRecord: deploy.MatchedBundleRunningRecordInput{
+			SourceRetention: deploy.MatchedBundleSourceRetentionInput{
+				PolicyCommit: deploy.MatchedBundlePolicyCommitInput{
+					Enforcement: deploy.MatchedBundleEnforcementInput{
+						Install: deploy.MatchedBundleInstallInput{
+							Target: deploy.NewBundleTargetValidator(meta), Counter: counterRepo, Runtime: runtime,
+						},
+						EnforcementRuntime: runtime, Reports: enforcement.NewEnforcementRepo(db), APIAddress: cfg.Core.APIAddress,
+					},
+					PolicyStore: policy,
+				},
+				StateDBPath: cfg.StateDBPath,
+			},
+			Running: runningRepo,
+		},
+		CurrentPolicy: policy,
+	}, runtime)
+	if err := registry.RegisterCommand(deployment.CommandDeployApply, deployment.NewApplyHandler(apply)); err != nil {
+		return fmt.Errorf("register deploy.apply command: %w", err)
 	}
 
 	listener, err := common.ListenUnixSocket(cfg.IPCSocketPath)

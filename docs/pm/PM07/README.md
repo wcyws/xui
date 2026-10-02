@@ -122,7 +122,8 @@
 - **单运行状态与读取基础已交付**：后续 [PR #1184](https://github.com/wcyws/xui/pull/1184) 合并 `0b19d8bd076fc67c3b5cf45a213faa3d5ed92711`。v6 前向迁移已以 `running_config` 替换 `core_slots`，旧 SlotRepo/GetSlots/slot.list 与 A/B collector 已由单运行状态服务、`runtime.status` 和 PM09 collector 替代，不保留旧 API 别名。历史 migration 身份保留；唯一旧 active 元数据仅作 unknown 来源，不冒充已确认运行。
 - **消费边界**：PM08 已有 Bundle target、提取、候选配置检查与 policy 存储；运行状态仓库消费共享 RuntimeState/Status，状态服务供 IPC 与 PM09 读取。结果 DTO、仓库 Upsert 和语法检查均不证明真实配置已运行，policy 落库也不证明限制已执行。
 - **本轮已验收子片**：[C19-F01 同次 revision 与 collection Bundle #1474](https://github.com/wcyws/xui/issues/1474) 在唯一[产品 PR #1477](https://github.com/wcyws/xui/pull/1477)；固定产品 head `a9f1ef098eb6e56484eba7fa5ef1b5f1c3f88e96`，PM07 [独立验收](https://github.com/wcyws/xui/pull/1477#issuecomment-5816007836)通过真实同库→wire→Node 读取与错误零产物定向证明。正式 PM `PM07-1474` / thread `01a0d3bf-2b25-77e1-9cee-4be2603b24a0`，唯一产品分支 `codex/pm07-c19-f01-collection-bundle`；Worker `WORKER-PM07-1474`/thread `01a0d3c6-b623-7a82-9a22-c19d66dfd2a2` 已 accepted、自然 final、归档并回收干净 detached 树。接口、Reference、精确证据与生命周期见[本片 task](workers/c19-f01-collection-bundle.md)；PR/Issue 最终状态见[tracking #7](https://github.com/wcyws/xui/issues/7)。
-- **仍未闭合**：完整 C19-F01 `PrepareDeployment`、Push、节点 A/最近 B 的本地评估与实际执行、节点实际 Core/maps 配对与 Apply/失败恢复、限制重施加、运行回报和中心已应用确认。PM17 frozen/revision、PM06 builder、PM10 中心 B 资格及七字段匹配策略/Bundle/Node 持久接收已交，不重复开发。节点其他 state、计数/raw baseline、配置/二进制以及必要失败恢复能力继续保留；已交付的运行状态迁移不能再列为待开发。
+- **Node 生产 Apply 入口可消费**：PM08 [#1779 / PR #1782](https://github.com/wcyws/xui/pull/1782) 已接通真实 CLI→UDS→RunAgent registry→同库 Apply/F01/F05→实际 Core→CLI，串行接收/应用/恢复，候选与恢复执行报告保留，整体失败非零；详见下述入口交接。此能力消费已预备的 canonical config、Node state、binary/唯一 config/service 和显式 API。
+- **仍未闭合**：完整 C19-F01 `PrepareDeployment`、中心 Push/Finalize 与回包未知核对、完整 compiler/Bootstrap 的生产输入衔接及中心已应用确认。PM17 frozen/revision、PM06 builder、PM10 中心 B 资格及七字段匹配策略/Bundle、PM08 单配置应用/限制/来源/运行记录和必要失败恢复已交，不重复开发。上述组件与 Node 入口可运行不等于整条保存→Push 已完成；节点 state、计数/raw baseline、配置/二进制以及必要失败恢复能力继续保留。
 
 旧文档专项 [#1303](https://github.com/wcyws/xui/issues/1303) 的[第二轮报告](DOCUMENT_REVIEW_1303.md)仅作既有证据，本轮不恢复该任务或旧 Worker。
 
@@ -131,6 +132,14 @@
 caller 先用同一次 `CompileFrozen` 的整体经 `CreateRevision` 保存，再显式 `GetNodeQuota(ctx, revision.Frozen.Compiled.NodeID)`；成功后调用 `deployment.BuildCollectionBundle(revision, quota)`。返回 Bundle v2 的 manifest 使用该 revision ID/node/Core/version，两个组件分别是原 final Core JSON 与严格四字段 collection policy。缺 Node A 原样停止于 `GetNodeQuota` NotFound；本函数错 Node/mode/maps/Core JSON 返回 nil Bundle 并保 cause。下游只能把它当同次 Bundle 组装输入，不能据此宣称资格、额度、实际 Core/maps 配对、Push、Apply 或 applied 完成。
 
 后继 #1494 的完整匹配调用另传 `ctx/now` 与真实资格 reader，`BuildMatchedPolicyBundle(ctx,revision,quota,reader,now)` 才产生原四映射加 `node_quota_bytes/client_eligibilities/inbound_memberships` 的七字段策略。A=0 只透传；拒绝 Client 不从成员删除。此接口已在 [PR #1497](https://github.com/wcyws/xui/pull/1497) 固定 head `ff8354cc` 经 PM10 真实 A/B→Bundle→Node 单例重开验收，不覆盖上段 #1474 固定四字段证据，也不宣称完整 Prepare/Push/Apply。
+
+### #1779 Node 入口交接
+
+上传完整 Bundle v2 后调用 `xnode deploy apply --json --bundle /absolute/path/bundle.json`；唯一 payload 为 `bundle_path`，socket 来自 canonical Agent config。Agent 使用同一已迁移 Node DB、生产 runtime、配置中的 API 和本次时钟，从已加载 `xray.service` 的明确 binary/唯一 config 绑定及必要 `/proc` 核验取得实际目标。每次独占窗口复制上传原字节为私有 received，Apply/保留来源只用同次字节；上传源不删除。Node 前提与精确 wire 见 [PM08 当前合同](../PM08/README.md#生产入口与-pm07-消费)、[API_COMMANDS](../../catalog/API_COMMANDS.md#deployapply-生产入口1779)。
+
+CLI stdout 是原单帧 CommandResponse NDJSON。`data.apply` 保原 nodeId/revisionId/runningRevisionId/core_type/runtimeState/status/stages；`data.enforcement` 保候选报告的 Actions/Recorded/Complete 等原字段；可省略 `data.recovery` 保真实恢复安全投影，`data.failure_phase` 保实际阶段。只有整体成功才 ok=true/零退出；恢复、记录或单个阶段成功仍可伴 ok=false、稳定安全 error 和非零退出，候选部分报告不能丢失或替换为恢复报告。内部 Plan/完整配置/认证/策略不进入公共结果。
+
+Node 每请求 Previous=nil，不跨调用缓存成功收据；read/binding/checker 拒绝可能保旧文件/策略/计数却返回 unknown/空 running ID，不能用旧行补证据。断连/运输或协议失败不证明节点未执行，unknown 不证明完成；中心需后续核对，不能自动重放或推进 applied。Prepare/Push/Finalize 与核对由 PM07 接续，本轮用户手动交接后才安排新目标。PM08 的一个真实核心场景独立覆盖成功、前置拒绝、候选部分失败与实际恢复、两个请求串行及不可变 received；busctl/systemctl 受控以隔离宿主 daemon，官方 Core/process/proc/API 和生产 Agent/Apply/同库均实际执行，不冒报实际宿主 systemd或完整 compiler。
 
 ## 接口与任务证据
 

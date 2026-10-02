@@ -140,6 +140,54 @@ func TestServeCommandsContinuesAfterConnectionFailures(t *testing.T) {
 	})
 }
 
+func TestServeCommandsWaitsForActiveHandlerAndClosesIdleReader(t *testing.T) {
+	path := serveCommandsSocketPath(t)
+	listener, err := ListenUnixSocket(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	registry := NewCommandRegistry()
+	started, release, canceled := make(chan struct{}), make(chan struct{}), make(chan struct{})
+	if err := registry.RegisterCommand("test.active", func(ctx context.Context, _ []byte) ([]byte, error) {
+		close(started)
+		<-ctx.Done()
+		close(canceled)
+		<-release
+		return nil, ctx.Err()
+	}); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	done := make(chan error, 1)
+	go func() { done <- ServeCommands(ctx, listener, registry) }()
+	active, err := net.Dial("unix", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer active.Close()
+	idle, err := net.Dial("unix", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer idle.Close()
+	if _, err := active.Write(request("active", "test.active")); err != nil {
+		t.Fatal(err)
+	}
+	<-started
+	cancel()
+	<-canceled
+	select {
+	case err := <-done:
+		t.Fatalf("returned while active handler still owns its resources: %v", err)
+	default:
+	}
+	close(release)
+	if err := waitServeCommands(t, done); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func successRegistry(t *testing.T) *CommandRegistry {
 	t.Helper()
 	registry := NewCommandRegistry()

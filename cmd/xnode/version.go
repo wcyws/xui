@@ -6,6 +6,7 @@
 //
 //	xnode version                      - print the xnode binary version
 //	xnode snapshot --json              - forward the Agent snapshot response
+//	xnode deploy apply --json --bundle <absolute-path> - apply an uploaded Bundle
 //	xnode detect                       - N00-F05: print the detected environment
 //	xnode init [flags]                 - N00-F01: initialize identity/state and install
 //	xnode bootstrap [flags]            - N00-F01: compatibility alias for init
@@ -59,6 +60,8 @@ func run(args []string) error {
 		return nil
 	case "snapshot":
 		return cmdSnapshot(args[1:])
+	case "deploy":
+		return cmdDeploy(args[1:])
 	case "detect":
 		return cmdDetect(args[1:])
 	case "init":
@@ -78,6 +81,8 @@ func printUsage(w io.Writer) {
 commands:
   version                print the xnode version
   snapshot --json        forward the Agent snapshot response
+  deploy apply --json --bundle <absolute-path>
+                         apply an uploaded Bundle through the Agent
   detect                 detect and print the node environment (read-only)
   init                   initialize the node and persist its exact identity
   bootstrap              compatibility alias for init
