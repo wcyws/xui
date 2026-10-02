@@ -156,6 +156,8 @@
 
 初始四 global 与 d7ef7718/a04e4947 两次纯文档全增量已实读，原树安全 ff 实际 `a04e494786a9162fc97be3dd31dacc56f4e041b6`；四 work/HEAD/source 同 blob，只 carry 无编辑/自行合并 global。证据 `.local/pm08-next-1770/global-start-blobs.json`、`global-selection-blobs.json`。Zcode 自然 fresh：四公开 label Issue/PR 空，Reserve287/288/289/292 OPEN，本片无新 ReferenceID/UI DTO/PM16 brief/PM15 formatter 且 Apply 禁投，none。唯一正式 Worker 从含完整任务的 clean detached Git 树启动，实际 thread/配置/取版在此续记；不以冻结或 Draft PR 代交付。
 
+唯一产品 [Draft PR #1772](https://github.com/wcyws/xui/pull/1772) 已建立。唯一 `WORKER-PM08-1770` 在 `/work/xui/.worktrees/pm08-n08-f06-checker-start-worker-1770` 从 clean detached `8a8a7e1dfcdd1053163d307bb84859c4e0a4a82f` 启动，thread `01a0fbee-e3a1-7650-a467-93c36315c9c8` / 首 turn `01a0fbee-e497-7801-b92c-1502ef5d1895`。App Server/create 与实际 turn_context 双核 Sol/high、never/full、root 自有会话环境、cwd；rollout 落盘，modelProviders=[]/assigned cwd 列表精确可见。冻结任务前缀16035bytes/SHA256 `1449a6d60f128d7491eb775b9efa70939b06b39cf850ecb7b25ac642d753f9bd`。首次 Worker 自主 fresh/实际取版回执待 PM 核，不以创建代实现完成。
+
 证明仍限真实持久 revision/Bundle/NodeDB/官方 process-proc-API 与受控 Start，CompiledNode seeded，非完整 compiler/生产 systemd/AgentIPC；actual public caller 仍仅测试。PM 独占固定验收、产品合并与 Worker/领域/资源收口，原 PM 树保留；本片 delivered/final 后由 Supervisor接受归档并继续选片。
 
 ### 固定验收 #1765：检查前输入拒绝 unchanged
