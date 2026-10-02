@@ -49,7 +49,7 @@ PM：固定候选 head 独立读 diff/真实生产 consumer，运行 ordinary ty
 
 ## 当前任务状态
 
-唯一 Worker `WORKER-PM16-1793` 已完成 v1 实现及最小验证，返回 assigned detached 提交供 PM 集成/独立验收；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)。当前无 Worker 实现或路径阻塞。PM 的 production 浏览器/真实 Node 链、验收/合并与生命周期收口尚待完成。
+实现、独立验收及 Worker 收口已完成；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794) 包含代码、领域合同和授权 catalog。产品合并/Issue/分支及 PM 资源最终事实在 tracking [#5](https://github.com/wcyws/xui/issues/5) 最终包记录，不在本页循环追加 merge SHA。无实现阻塞或新增债，PM 的整体能力交付由 Supervisor 接受/收口。
 
 ## Worker 实现与最小证据
 
@@ -63,3 +63,18 @@ PM：固定候选 head 独立读 diff/真实生产 consumer，运行 ordinary ty
 - 最终 Web 构建：assigned `web/` 的 `npm run build` 通过（tsc + Vite，61 modules）；ignored `web/dist` 已生成。`git diff --check` 通过，自查调用链为页面→ApiClient→production REST→既有注册路由；Worker 自有 diff 仅精确 allowlist 七个 Web 文件及本任务，未改 PM README/WEB/catalog、backend/types/router/package/lock；catalog 仅接收上述 PM 提交。
 - 小步实现提交：`b21b336c78153ee1085948af4d66ab1a4cafc7e6`（HTTP adapter/REST验证/任务证据）、`f12f8430192bef5c38000c4577f362975db09de0`（页面/组件验证/任务证据）。最终证据提交与 committed exact HEAD 随 mailbox delivered 返回；PM 只顺序集成 Worker 实现/证据提交，排除已在 PM 分支的 catalog。
 - 交付边界：Worker 未 push/merge，未新增分支/PR，未做实际 Controller/Node 或 production embed 终验。PM 按本页真实链合同独立验收；README/WEB 的 API boundary/current 和共享 catalog 继续 PM 单写。无新增债；既有 unknown 现场确认债及其 owner 按冻结合同保持。
+
+
+## PM独立验收与交付
+
+- PM 固定候选 `e13bc25afdb815ed5bad1a9c6691569b38024e0a` 独立读取全部 code/test diff、production ApiProvider/REST 和已注册 Controller provider/caller；Worker head `512078644935ab4d39797e93e66f02865f03b83c` 的三个实现/证据提交精确集成，代码内容相同。只有授权七个 Web 文件、三份 PM16 文档和 catalog 四行/三边改变；CSV/MD 完整对应字段一致，owner/points/path/task 映射未变。最终追加仅文档，不重复产品测试。
+- 本 PM fresh 命令：`bash web/build-production.sh`（npm ci/build、61 modules、staging、真实 ignored `web/xpanel-controller`）、`npm --prefix web run typecheck`、`node web/tests/restApiClient.contract.test.mjs`、`node web/tests/DeploymentsPage.component.test.mjs` 均 PASS；`git diff --check` PASS。PM 首次 typecheck 因 assigned 树尚无 node_modules 未执行，production build 的 canonical npm ci 补齐后通过；package/lock 未改。浏览器前用 Playwright 安装 Chromium 155 及实际缺少的 Ubuntu 运行库，浏览器资产和配置在 PM `.local/pm16-1793/`，未增加产品依赖。
+- 实际 executable SHA256 `d1fd9f387a483d9145c6971f85a1b637a6d5f703e48c0bf058e87b2bad7d0851`，嵌入新 `index-DoTu7OO1.js`；浏览器直接加载该 executable 的 `/deployments`，默认 production REST，未覆盖 fetch/route。截图已实际查看，既有 rich unavailable 不遮挡选择/Push/Refresh。
+- 一次成功：浏览器 POST JSON `{}` 得到 202/queued Task `2f939d7614f908943ac1f72fc4db1766`，仍显示接受；明确点击 Refresh → GET 同 ID 得到 `succeeded/applied`，才显示完成。真实同库冻结/编译/revision/匹配策略、SSH认证/SFTP、CLI/UDS/RunAgent/Node SQLite、官方 Xray 26.7.28/5ca6f4b process/proc/API实际执行；实际允许用户集、Complete 和中心 applied `bb0d64ee75de10b7d2fc4d2c541febeb` 配对。
+- 一次真实 unknown：第二次浏览器显式 POST{} → queued Task `e2e0863aa4b73ac0dec5f4966fdd333c`；SSH fixture 只在实际 CLI/Node 执行结束后丢回包，生产 PM07 真实 snapshot/parser 保存观察。手动 GET 此 ID 为 `failed/unknown`，页面明确结果未知；payload 即使含匹配的 running revision / applied / succeeded 观察原值，也不驱动成功。中心 applied 仍为第一次成功标识。恰两次 Apply/两次 SFTP，无重放；整个生产进程还按既有 scheduler采集，snapshot 共8次，不能把这个总数误报为新增 UI 轮询或只进行一次 snapshot。
+- 浏览器网络保存并核对：1个 Node GET、2个 Push POST、2个对应 Task GET；两份 POST body均精确{}、四个 Task响应均完整九字段，无最近列表、轮询、retry或重放。REST/组件证明覆盖 POST运输结果未知、Refresh错误保原证据/后端诊断、普通失败、opaque/null/progress原值及保留原 mock rich history/logs；这些响应 fixture 证据与上述真实浏览器链明确分开。
+- PM fixture 从已交 #1790 `internal/controller/app/center_push_integration_test.go` 复用准备和受控工具，放 assigned `.local/pm16-1793/fixture/chain_test.go`；用真实新 executable 替代其旧注入SPA，并只留浏览器成功/丢回包两条路径。运行 `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray PM16_REPO=<PM assigned cwd> PM16_EVIDENCE=<PM cwd>/.local/pm16-1793/real-chain TMPDIR=<PM cwd>/.local go test ./.local/pm16-1793/fixture -run '^TestBrowserPushFixture$' -v -count=1 -timeout=25m`，PASS、无 SKIP。浏览器通过 signal 文件协调场景继续，但请求和业务结果均由真实服务产生。
+- 证据边界：Node canonical config/identity/binary/API/service、VLESS Draft/身份/绑定及 A/B策略明确预备；systemctl/busctl受控隔离宿主daemon，使用上游 smoke 文件锁及“宿主unit初始不存在”门槛。CLI在私有chroot，SFTP canonical path只映射到同一物理文件供chroot外真实Agent消费。没有声称 Bootstrap、实际宿主systemd或完整编辑/Profile流程已交，也没有重新验证整个 Apply/恢复矩阵。fixture正常停止，测试owned `xray.service` 已移除，原节点计量/限制与 Previous每请求nil不变。
+- Worker delivery564已由PM独立验收accept；原turn `01a0fe1c-5ed0-7dc1-853c-8eebd20f5e57` 自然completed/error=null，定向末页核final_answer；精确thread `01a0fe1c-5deb-7321-8638-6db93939701c` archive后在archived列表读回，干净detached Worker树已回收，没有另建Worker分支/PR或唤醒旧Role。PM归档/PM树回收仍由Supervisor处理。
+- 本地完整证据入口 `.local/pm16-1793/pm-independent-acceptance.md`、`proof.json`、`browser/` PNG/trace/network/原HTTP body、`real-chain/` 真实来源、`pm-real-chain.log`、ordinary检查日志和Worker归档读回；Supervisor回收PM树前保全所需运行证据。永久可审查合同及上述实际结果随本产品PR和tracking保存。
+- 后继边界：本次只接通 C29-F10 的已保存配置 Push/单 Task结果；Diff/Compile/Rollback、编辑/保存、rich stream/logs、Bootstrap和持续限制仍未交付。unknown现场运行/完整限制确认仍归PM09（必要PM08）→PM07，未用旧confirmed行/持久匹配升级applied，未增加成功cache。Zcode公开四队列本轮fresh为空，本结果是主线直接消费，没有值得另拆的独立旁路。

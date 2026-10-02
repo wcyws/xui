@@ -117,13 +117,13 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-当前能力目标 [#1793](https://github.com/wcyws/xui/issues/1793)，tracking [#5](https://github.com/wcyws/xui/issues/5)：在 `/deployments` 显式 Push 已保存配置，按返回 Task ID 手动 Refresh 真实结果。integrating PM `PM16-1793`，唯一分支 `codex/pm16-saved-push-1793`；唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794)，唯一 Worker `WORKER-PM16-1793` 已从冻结提交 `c2384441` 启动（独立 thread `01a0fe1c-5deb-7321-8638-6db93939701c`，`gpt-6.1-sol/high`、never/full、detached assigned cwd 与列表可见性已核）。范围/直接 provider/最小证明见 [冻结任务](workers/saved-config-push-ui.md)，仅交 C29-F10 Push/九字段 Task 子集，保留 rich history 和其他目标。
+本轮交付 [#1793](https://github.com/wcyws/xui/issues/1793)，tracking [#5](https://github.com/wcyws/xui/issues/5)：`/deployments` 显式 Push 已保存配置并按返回 Task ID 手动 Refresh 真实结果，独立 production 浏览器/Node 链验收通过。唯一产品 PR [#1794](https://github.com/wcyws/xui/pull/1794) 同时交付代码与领域/catalog 合同；唯一 Worker `WORKER-PM16-1793` 已 accepted、自然 final、精确 archive 读回并回收干净 detached 树，无未收口 Worker。真实证据、隔离/预备边界及后续目标见 [任务终包](workers/saved-config-push-ui.md#pm独立验收与交付)；合并和资源终态只在 tracking 最终包登记，PM 生命周期由 Supervisor 收口。
 
-已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产 REST 有 summary、nodes、kernels、tasks 四条 GET，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
+已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产 REST 有 summary、nodes、kernels、tasks 列表与按 ID 读取，以及显式已保存配置 Push，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
-Deployments既有rich Task只读UI的production provider仍unavailable，不能与已接通的通用Tasks页面混为一谈。完整配置保存/Push、配额及其他操作页面须消费现行真实合同；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。完整编辑/保存、Diff/Compile/Rollback、配额及其他操作页面继续消费现行真实合同；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
-未完成的产品目标仍保留：Nodes 新增、SSH 测试、复制与 Bootstrap；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream。只读子集交付不等于这些目标完成，也不授权删除目标。本轮仅静态核对文档、源码和 GitHub，未重跑历史产品测试或浏览器验收。
+未完成的产品目标仍保留：Nodes 新增、SSH 测试、复制与 Bootstrap；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream。只读子集交付不等于这些目标完成，也不授权删除目标。本轮仅验证新增真实 Push/精确 Task consumer 的 ordinary Web 检查与生产浏览器成功/unknown 两条链；未重新验证整个 Apply/恢复矩阵。
 
 ## 接口与任务证据
 
