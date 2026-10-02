@@ -58,15 +58,19 @@ type snapshotResponseEnvelope struct {
 // forwardSnapshot sends one command and returns the original response bytes.
 // The response data is never decoded or re-encoded by the CLI.
 func forwardSnapshot(socketPath string) ([]byte, snapshotResponseEnvelope, error) {
+	return forwardCommand(socketPath, "snapshot", json.RawMessage(`{}`))
+}
+
+func forwardCommand(socketPath, name string, payload json.RawMessage) ([]byte, snapshotResponseEnvelope, error) {
 	requestID := fmt.Sprintf("xnode-%d", time.Now().UnixNano())
 	request, err := json.Marshal(command.CommandRequest{
 		SchemaVersion: command.SchemaVersionV1,
 		RequestID:     requestID,
-		Command:       "snapshot",
-		Payload:       json.RawMessage(`{}`),
+		Command:       name,
+		Payload:       payload,
 	})
 	if err != nil {
-		return nil, snapshotResponseEnvelope{}, fmt.Errorf("encode snapshot request: %w", err)
+		return nil, snapshotResponseEnvelope{}, fmt.Errorf("encode %s request: %w", name, err)
 	}
 	request = append(request, '\n')
 
@@ -78,17 +82,17 @@ func forwardSnapshot(socketPath string) ([]byte, snapshotResponseEnvelope, error
 
 	written, err := conn.Write(request)
 	if err != nil {
-		return nil, snapshotResponseEnvelope{}, fmt.Errorf("write snapshot request: %w", err)
+		return nil, snapshotResponseEnvelope{}, fmt.Errorf("write %s request: %w", name, err)
 	}
 	if written != len(request) {
 		return nil, snapshotResponseEnvelope{}, io.ErrShortWrite
 	}
 	response, err := io.ReadAll(conn)
 	if err != nil {
-		return nil, snapshotResponseEnvelope{}, fmt.Errorf("read snapshot response: %w", err)
+		return nil, snapshotResponseEnvelope{}, fmt.Errorf("read %s response: %w", name, err)
 	}
 
-	envelope, err := decodeSnapshotResponse(response, requestID)
+	envelope, err := decodeCommandResponse(response, requestID, name)
 	if err != nil {
 		return nil, snapshotResponseEnvelope{}, err
 	}
@@ -96,22 +100,26 @@ func forwardSnapshot(socketPath string) ([]byte, snapshotResponseEnvelope, error
 }
 
 func decodeSnapshotResponse(raw []byte, requestID string) (snapshotResponseEnvelope, error) {
+	return decodeCommandResponse(raw, requestID, "snapshot")
+}
+
+func decodeCommandResponse(raw []byte, requestID, name string) (snapshotResponseEnvelope, error) {
 	if len(raw) == 0 || !bytes.HasSuffix(raw, []byte{'\n'}) || bytes.IndexByte(raw, '\n') != len(raw)-1 {
-		return snapshotResponseEnvelope{}, errors.New("snapshot response is not one newline-terminated JSON frame")
+		return snapshotResponseEnvelope{}, fmt.Errorf("%s response is not one newline-terminated JSON frame", name)
 	}
 
 	var envelope snapshotResponseEnvelope
 	if err := json.Unmarshal(bytes.TrimSuffix(raw, []byte{'\n'}), &envelope); err != nil {
-		return snapshotResponseEnvelope{}, fmt.Errorf("decode snapshot response: %w", err)
+		return snapshotResponseEnvelope{}, fmt.Errorf("decode %s response: %w", name, err)
 	}
 	if envelope.Type != command.ResponseType {
-		return snapshotResponseEnvelope{}, fmt.Errorf("snapshot response type %q, want %q", envelope.Type, command.ResponseType)
+		return snapshotResponseEnvelope{}, fmt.Errorf("%s response type %q, want %q", name, envelope.Type, command.ResponseType)
 	}
 	if envelope.RequestID == "" || envelope.RequestID != requestID {
-		return snapshotResponseEnvelope{}, fmt.Errorf("snapshot response request_id %q does not match request", envelope.RequestID)
+		return snapshotResponseEnvelope{}, fmt.Errorf("%s response request_id %q does not match request", name, envelope.RequestID)
 	}
 	if envelope.OK == nil {
-		return snapshotResponseEnvelope{}, errors.New("snapshot response is missing ok")
+		return snapshotResponseEnvelope{}, fmt.Errorf("%s response is missing ok", name)
 	}
 	return envelope, nil
 }

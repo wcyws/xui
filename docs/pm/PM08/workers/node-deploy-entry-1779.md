@@ -51,4 +51,25 @@ PM 原位批准在现有 `internal/node/xray/test_config.go` 必要单配置适�
 
 ## 交付证据
 
-实现与最小验证完成后由 Worker 写本节，列实际 commits/paths、生产调用链、最小运行命令、结果/风险与反证。PM 的启动/独立验收/合并/Worker归档及资源收口证据只在 Issue/PR 保存并链接，current 不堆逐轮元数据。
+Worker 实现于本任务允许的 `internal/node/{deploy,agent,xray,ipc/common,ipc/deployment}` 与 `cmd/xnode`。公共运输/退出等待提交为 `4521107add0ccd0c6ee7bb0cfd0423332c6b2e5c`；其余提交由交付终包列出，PM 独立验收、合并与归档事实仍归 Issue/PR。
+
+实际调用链为 `xnode deploy apply` → 原 command NDJSON/UDS → `RunAgent` 注册的 `NewApplyHandler` → 一个共享 `ApplyService` → 同库 repositories 的原 `ApplyMatchedBundle`。service 持锁接收 0400 私有原字节、读取 binding、Apply/必要恢复及形成 Go 结果，结束只清自己的 received 文件；每次 Previous=nil。handler 仅编码冻结安全投影，失败仍返回原 Go cause 的包装与有效 data。Agent 取消/监听失败时关闭连接并等待 handler，完成后才关闭 DB。
+
+binding adapter 用 `busctl --system --json=short` 的 GetUnit/ExecStart 读取**已加载**服务的 typed argv，保路径空格；不读取可能尚未 reload 的 unit 文件或旧 running 行来猜路径。固定 XUI env-clearing unit 支持停止后应用；正在运行的直接 `binary run -config config` 还必须通过既有 executable/argv/confdir `/proc` 核验。停止且没有明确清除 confdir 的直接 unit、多个 ExecStart、多配置、缺失工具/服务或未知 binding 均拒绝。需要宿主提供 systemctl/busctl，拒绝不会生成运行身份。
+
+最小真实关键路径命令（root；官方固定二进制先核版本）：
+
+```sh
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray \
+  go test ./cmd/xnode -run '^TestDeployApplyProductionCLI$' -count=1 -v
+```
+
+该单一集成场景已实际通过：生产注册/CLI/UDS/同库 F01/Install/F05/策略/来源/record 成功；实际 HandlerService 用户仅允许 keep；checker 拒绝保持有效文件、策略、精确周期/累计/raw 与执行报告且返回 unknown/空 running ID；接收及歧义 binding 失败不造身份/阶段；候选真实 RemoveInbound 后写报告的受控 SQLite trigger 拒绝使 Actions=1、Recorded=3、Complete=false，真实恢复 Complete=true，但 CLI 输出 ok=false 后非零；两个建立连接的真实 CLI 请求串行完成，期间 snapshot 仍可服务；上传源在接收后改写不影响本次 Apply 或 exact retained wire，own received 临时文件已清理。
+
+受控边界：fixture 提供真实 Bundle v2/七字段策略和准确计数，未执行完整 compiler/中心编排。仅 busctl/systemctl 被 PATH 中的受控工具替换，以隔离宿主服务管理；工具从生产 UnitInstaller 写出的 unit 读取加载 argv，启动**原官方 binary**，Core checker/process/proc/API、RunAgent/service/repositories/Apply/恢复均为 production。CLI 在私有 chroot 中使用原 canonical config；RunAgent 的 socket 指向该 chroot 的实际同一 UDS。测试需要 root、go/chroot/python3；仅在 `/etc/systemd/system/xray.service` 原本不存在时创建自己的 unit，结束移除；存在的宿主 unit 不覆盖，宿主 daemon 不操作。此证据不宣称实际宿主 systemd、Bootstrap writer 或中心 Push 已闭合。
+
+聚焦 agent/deployment/xray/CLI 既有行为检查通过。common 全包包含 root 会绕过的 socket 权限探针，编译测试程序后用无认证的 nobody 测试进程通过；正常 root 下相关 unary/serve/version/panic 检查亦通过，不改全局 safe.directory 或身份认证。
+
+Reference 实读：本地 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 main/run.go（显式配置仍会追加 confdir）；[Xray-install 固定源码](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh#L527) 的 install_startup_service_file（采用 service 显式绑定来源，拒绝默认路径/多实例/confdir）；[systemd typed ExecStart](https://github.com/systemd/systemd/blob/v257/man/org.freedesktop.systemd1.xml) 与 [busctl JSON 编码](https://github.com/systemd/systemd/blob/v257/src/busctl/busctl.c)（采用 typed argv，避免拆分显示文本导致空格路径歧义）。
+
+当前唯一前提反证已报 PM：原 TestConfig 继承 Agent confdir 环境会额外加载文件，最小建议仅清两种 confdir 变量；待 PM 原位回执后完成该适配与最终交付。PM 所有领域/API/catalog 接续仍由 PM 单写，Worker 不扩大文档权限。

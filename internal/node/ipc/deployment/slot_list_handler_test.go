@@ -286,8 +286,8 @@ func assertRuntimeStatusWireError(t *testing.T, service *nodeslots.RunningConfig
 	if got.OK || got.Error == nil {
 		t.Fatalf("wire response = %+v, want real provider failure", got)
 	}
-	if len(got.Data) != 0 {
-		t.Fatalf("wire failure data = %q, want omitted", got.Data)
+	if string(got.Data) != "null" {
+		t.Fatalf("wire failure data = %q, want valid handler JSON null", got.Data)
 	}
 }
 
