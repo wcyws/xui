@@ -15,6 +15,7 @@ export type {
 } from './errors';
 export { err, ok } from './errors';
 export type {
+  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
   DashboardSource,
   DashboardState,

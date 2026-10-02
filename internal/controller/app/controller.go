@@ -78,7 +78,7 @@ type Controller struct {
 	deployment           *domaindeployment.Service
 }
 
-// BuildController composes the real client, credential, Draft get/patch/validate/preview,
+// BuildController composes the real client create/read/assign, credential, Draft get/patch/validate/preview,
 // and Task repositories and services plus the real Node repository, list reader,
 // creator, and updater over the caller-owned, already-migrated database. It
 // opens, migrates, or closes no resource and starts no consumer.
@@ -117,6 +117,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	services := httpapi.Services{
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
+		ClientAssigner:         domainclients.NewClientAssigner(clientRepository),
 		CredentialReader:       domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:      domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),

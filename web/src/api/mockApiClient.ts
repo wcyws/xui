@@ -15,6 +15,7 @@
  * import this module directly.
  */
 
+import { unavailableApiClient } from './unavailableApiClient';
 import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import {
@@ -26,6 +27,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
+  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -188,6 +190,10 @@ class MockApiClient implements ApiClient {
   async compileDraft(_nodeId: string): Promise<Result<DraftCompilation>> {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
   }
+
+  createClient(input: CreateClientInput): Promise<Result<GlobalClient>> { return unavailableApiClient.createClient(input); }
+  getClient(clientId: string): Promise<Result<GlobalClient>> { return unavailableApiClient.getClient(clientId); }
+  assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailableApiClient.assignClient(clientId, input); }
 
   async getNode(id: string): Promise<Result<NodeDetail>> {
     await delay(READ_LATENCY_MS);

@@ -10,6 +10,7 @@ import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
+  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -331,6 +332,33 @@ async function draftRequest<T>(
   return ok(body.data);
 }
 
+function isGlobalClient(value: unknown): value is GlobalClient {
+  return isObject(value) && ['id', 'name', 'email', 'vless_uuid', 'hy2_auth', 'xray_user_stat_identity'].every((key) => typeof value[key] === 'string') &&
+    isTimestamp(value.created_at) && isTimestamp(value.updated_at);
+}
+function isNodeClientBinding(value: unknown): value is NodeClientBinding {
+  return isObject(value) && typeof value.node_id === 'string' && typeof value.client_id === 'string' &&
+    Array.isArray(value.inbound_ids) && value.inbound_ids.every((id) => typeof id === 'string') &&
+    typeof value.enabled === 'boolean' && isTimestamp(value.created_at) && isTimestamp(value.updated_at);
+}
+async function clientRequest<T>(path: string, accepts: (value: unknown) => value is T, input?: CreateClientInput | AssignClientInput): Promise<Result<T>> {
+  let response: Response;
+  try {
+    response = await fetch(path, input === undefined ? { method: 'GET' } : {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
+    });
+  } catch { return err('network', 'unreachable', 'Client request is unreachable'); }
+  let body: unknown;
+  try { body = await response.json(); }
+  catch { return err('fetch', 'invalid_response', 'Client response is invalid'); }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data)) {
+    return err('fetch', 'invalid_response', 'Client response is invalid');
+  }
+  return ok(body.data);
+}
+
 class RestApiClient implements ApiClient {
   readonly kind = 'rest' as const;
 
@@ -500,6 +528,21 @@ class RestApiClient implements ApiClient {
 
   compileDraft(nodeId: string): Promise<Result<DraftCompilation>> {
     return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
+  }
+
+  createClient(input: CreateClientInput): Promise<Result<GlobalClient>> {
+    const { id, name, email, vless_uuid, hy2_auth, xray_user_stat_identity } = input;
+    return clientRequest('/api/v1/clients', isGlobalClient, { id, name, email, vless_uuid, hy2_auth, xray_user_stat_identity });
+  }
+  getClient(clientId: string): Promise<Result<GlobalClient>> {
+    return clientRequest(`/api/v1/clients/${encodeURIComponent(clientId)}`,
+      (value): value is GlobalClient => isGlobalClient(value) && value.id === clientId);
+  }
+  assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> {
+    const { node_id, inbound_ids, enabled } = input;
+    return clientRequest(`/api/v1/clients/${encodeURIComponent(clientId)}/assign`,
+      (value): value is NodeClientBinding => isNodeClientBinding(value) && value.client_id === clientId && value.node_id === node_id,
+      { node_id, inbound_ids, enabled });
   }
 
   getNode(id: string): Promise<Result<NodeDetail>> {

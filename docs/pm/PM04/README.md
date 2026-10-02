@@ -103,6 +103,8 @@
 
 ## 当前状态
 
+[#1801](workers/client-binding-workspace.md) / [唯一PR #1802](https://github.com/wcyws/xui/pull/1802)接通`/clients`六字段显式创建、按精确ID读取、持久Node/已保存Draft入站选择、明确Enabled/Disabled与完整Binding保存重读。同一身份在双Node独立关联，原Xray页由用户显式重新compile消费真实身份。F04仅调用F16；F30精确三字段必填，false/[]有效，时间保留F16真实readback。PM04已独立亲验嵌入SPA→正常Controller/SQLite→双Node保存/重读/进程重开→真实VLESS/HY2 JSON/stat/maps及错误恢复；唯一Worker已自然返回并经PM验收，最终Git/Role资源回执只见[#1801](https://github.com/wcyws/xui/issues/1801)与[tracking #830](https://github.com/wcyws/xui/issues/830)。本包不等于全C29-F08，永久ownership不变。
+
 [Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；C09-F03 仍是计划 caller，PM10 [C09-F07 #1419](../PM10/workers/c09-f07-client-node-view.md) 已在 [PR #1423](https://github.com/wcyws/xui/pull/1423) 真实调用本 provider。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
 
 | 已交付能力 | 接口与验证证据 | 合并 PR |
@@ -116,8 +118,9 @@
 | C09-F01 / C09-F11 | [CreateClient](workers/C09-F01.md) / [GetClient](workers/C09-F11.md) | [#1057](https://github.com/wcyws/xui/pull/1057) / [#1053](https://github.com/wcyws/xui/pull/1053) |
 | C09-F08 | [ListNodeClients 身份视图](workers/C09-F08.md) | [#846](https://github.com/wcyws/xui/pull/846) |
 | C02-F26 / C02-F27 | [POST client](workers/C02-F26.md) / [GET client](workers/C02-F27.md)，均含真实装配 | [#1059](https://github.com/wcyws/xui/pull/1059) / [#1055](https://github.com/wcyws/xui/pull/1055) |
+| C09-F04 / C02-F30 / C29-F08身份关联子集 | [真实Client/Binding网页、同库保存重读与Compiler消费](workers/client-binding-workspace.md#pm独立验收与交付) | [#1802](https://github.com/wcyws/xui/pull/1802) |
 
-本表之外的 Client 更新/删除/列表、绑定 Get/Delete、绑定编辑服务与其余 REST adapters 尚未交付。旧 Zcode PR 不等于 main 交付，本次不处置它们。
+本表之外的 Client 更新/删除/全局列表、独立绑定Get/Delete、partial绑定编辑服务与其余REST adapters尚未交付。本包完整Binding保存与Draft GET重读已接通，不计这些未来接口完成。旧 Zcode PR 不等于 main 交付，本次不处置它们。
 
 ### C01-F19 下游交接
 
@@ -140,7 +143,7 @@ preview := drafts.NewPreviewService(transactor, draftRepo, clientRepo)
 compiled, err := preview.CompilePreview(ctx, nodeID)
 ```
 
-实际实现见 [preview.go](../../../internal/controller/drafts/preview.go)、[Draft GetTx](../../../internal/controller/store/drafts/get.go)、[GetService](../../../internal/controller/drafts/get.go)；真实装配见 [controller.go](../../../internal/controller/app/controller.go) 与 [router.go](../../../internal/controller/httpapi/router.go)。PM17 仍拥有冻结与协议投影，compiler 不读数据库、不临时生成身份。预览不创建缺失 Draft、不保存版本/运行状态；Profile provider、UI、Push/Apply 闭环仍属于后继范围。
+实际实现见 [preview.go](../../../internal/controller/drafts/preview.go)、[Draft GetTx](../../../internal/controller/store/drafts/get.go)、[GetService](../../../internal/controller/drafts/get.go)；真实装配见 [controller.go](../../../internal/controller/app/controller.go) 与 [router.go](../../../internal/controller/httpapi/router.go)。PM17 仍拥有冻结与协议投影，compiler 不读数据库、不临时生成身份。预览不创建缺失Draft、不保存版本/运行状态。现[PM16 Draft网页](../PM16/workers/draft-workspace-ui.md)、本包`/clients`及[PM07生产Push](../PM07/workers/center-push-1789.md)已消费保存输入；Client/Binding保存不自动Push，不自动生成B policy。Profile provider、完整Client管理与流量资格/限制同步仍按永久owner后继闭合。
 
 ## 接口依据与跨域项
 

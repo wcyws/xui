@@ -63,12 +63,12 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 显式依赖注入并注册模块；保留同一 Node repository 与共享 SSH manager 供正式命令构造生产调度。 |
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler |
-| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 |
+| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C06-F02 |
-| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 真实BuildController→BuildRouter→HTTP GET初始化/读取SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。#1456 PM在fixed 96940303另验正式runController→同库Node/SSH/Agent/CLI→F11→F05/F07、默认第二轮与HTTP/SPA/readiness，命令2项、app6项及既有2项PASS、0 SKIP；见PM00 production-node-polling task。 #1789 TestCenterPushProductionChain亲验真实HTTP/Task/同库A/B/revision/SSH/SFTP/CLI/Agent/官方Core到applied。 |
+| Minimal verification | 真实BuildController→BuildRouter→HTTP GET初始化/读取SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。#1456 PM在fixed 96940303另验正式runController→同库Node/SSH/Agent/CLI→F11→F05/F07、默认第二轮与HTTP/SPA/readiness，命令2项、app6项及既有2项PASS、0 SKIP；见PM00 production-node-polling task。 #1789 TestCenterPushProductionChain亲验真实HTTP/Task/同库A/B/revision/SSH/SFTP/CLI/Agent/官方Core到applied。 #1801真实BuildController/Router→Client POST/GET/assign→SQLite双Node/reopen→已有Compiler，PM亲验production嵌入SPA；见PM04任务。 |
 
 
 ## C00-F05 — `StartController(ctx, controller)`
@@ -1122,9 +1122,9 @@
 | Output | http.Handler |
 | Caller / actor | C00-F05 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，当前路由计数21；领域副作用仍由PM07负责。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，当前实际路由计数22；其他规划calls保留。 |
 | Result / debug | 启动时打印路由数量 |
-| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 |
+| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 |
 
 
 ## C02-F02 — `DecodeJSON(r, dst)`
@@ -1232,7 +1232,7 @@
 | Responsibility | Bodyless GET /api/v1/nodes 调用 Node list service，输出七字段持久 Node summary；不解码 body 或读取 query。 |
 | Input | request context；无 body/filter/query |
 | Output | NodeSummary[] |
-| Caller / actor | C02-F01;C29-F02;C29-F13;C29-F10;C29-F04 |
+| Caller / actor | C02-F01;C29-F02;C29-F13;C29-F10;C29-F04;C29-F08 |
 | Calls | C03-F05;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_LIST |
@@ -1376,7 +1376,7 @@
 | Responsibility | Return editable Draft. |
 | Input | node_id |
 | Output | DraftView (`draft`, `node_clients`) |
-| Caller / actor | C02-F01;C29-F04 |
+| Caller / actor | C02-F01;C29-F04;C29-F08 |
 | Calls | C10-F01;C02-F03 |
 | State / side effect | 无请求体；adapter 不新增副作用；C10-F01 可能初始化缺失 Draft，F08 失败仍保留初始化。 |
 | Result / debug | API_DRAFT_GET |
@@ -1520,7 +1520,7 @@
 | Responsibility | Create global identity. |
 | Input | CreateClientRequest |
 | Output | GlobalClient |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F08 |
 | Calls | C09-F01;C02-F02;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_CLIENT_CREATE |
@@ -1536,7 +1536,7 @@
 | Responsibility | Return client. |
 | Input | r.PathValue("id")与原context；无请求body |
 | Output | GlobalClient |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F08 |
 | Calls | C02-F03;C09-F11 |
 | State / side effect | 只调用C09-F11一次，完整GlobalClient经common envelope返回；不调用DecodeJSON，不构造持久依赖。 |
 | Result / debug | API_CLIENT_GET |
@@ -1582,13 +1582,13 @@
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | transport / 3 |
 | Responsibility | Assign shared identity to node. |
-| Input | client/node/inbounds |
-| Output | NodeClientBinding |
-| Caller / actor | C02-F01 |
+| Input | POST /api/v1/clients/{id}/assign；path唯一ClientID；body对象精确必填node_id:string/inbound_ids:string[]/enabled:boolean；缺失/null/unknown拒绝，false/[]有效 |
+| Output | 200 common envelope data精确node_id/client_id/inbound_ids/enabled/created_at/updated_at，来自F16真实返回；request_id保持 |
+| Caller / actor | C02-F01;C29-F08 |
 | Calls | C09-F04;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_CLIENT_ASSIGN；拒绝 Traffic Policy 字段 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 新F30独立strict carrier，仅三必填字段，拒绝client_id/time/credential/Traffic及其null值；格式/类型API_BAD_JSON400，缺失/null/extra INVALID_ARGUMENT400；provider NotFound404/Unavailable503/persistence500沿common和cause。只调用F04，不改既有Create/Get decoder，不写Draft/Traffic/Task/revision或Push。 |
+| Result / debug | API_CLIENT_ASSIGN；拒绝Traffic/额外字段，真实false/[]与provider readback；错误request_id/cause及writer error保持，不输出凭据。 |
+| Minimal verification | 公共HTTP严格carrier、false/[]、真实404/持久失败；生产同库route双Node保存/重开/Compiler真实JSON，见PM04 client-binding-workspace。 |
 
 
 ## C02-F31 — `HandlePatchNodeClient(w,r)`
@@ -3265,26 +3265,26 @@
 | Input | client_id |
 | Output | DeleteReport |
 | Caller / actor | C02-F29 |
-| Calls | C01-F14;C01-F19;C10-F02 |
-| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 清理受影响绑定与中心配置引用后才成功；不清用户B历史账。 |
+| Calls | C01-F14;C01-F19 |
+| State / side effect | 独立Client/Binding状态，不写Draft Document或Traffic历史/策略。仍为未来未实现删除/partial接口；本轮仅修正旧Draft依赖，不改变输入、补实现或据此宣称provider闭合。 |
+| Result / debug | 清理受影响独立绑定后才成功；不清用户B历史账、不要求清Draft引用。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C09-F04 — `AssignClientToNode(clientID, nodeID, inboundIDs)`
+## C09-F04 — `AssignClientToNode(ctx context.Context, input clients.NodeClientBinding) (clients.NodeClientBinding,error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | service / 3 |
 | Responsibility | 建立节点独立绑定。 |
-| Input | 客户端、节点、入站 |
-| Output | NodeClientBinding |
+| Input | 原ctx与完整NodeClientBinding；显式NodeID/ClientID/InboundIDs/Enabled，时间由F16负责；见PM04 client-binding-workspace v1 |
+| Output | C01-F16同事务真实readback NodeClientBinding；失败零值且provider error/cause保持 |
 | Caller / actor | C02-F30;C08-F08 |
-| Calls | C01-F16;C10-F02 |
-| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 同节点唯一；只同步 ClientRef/Inbound 绑定，不接受 Traffic Policy |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C01-F16 |
+| State / side effect | 只调用caller-owned UpsertBinding(ctx,input)，原样完整替换单个(node_id,client_id)的InboundIDs/Enabled；false/[]有效，CreatedAt保留、UpdatedAt来自provider真实time.Now写入并读回。不写Draft/Traffic，不生成身份/时间，不CAS/合并/Push/跨节点联动。 |
+| Result / debug | 同节点唯一完整绑定；只传非Traffic关联字段；provider错误/cause保持，不回显credentials/stat identity。 |
+| Minimal verification | 真实production router→F30→F04→F16同库SQLite双Node独立upsert/读取/reopen及已有compile消费；失败无假成功/旁路写入，见PM04 client-binding-workspace。 |
 
 
 ## C09-F05 — `UpdateNodeClientBinding(nodeID, clientID, patch)`
@@ -3297,8 +3297,8 @@
 | Input | inbound_ids/enabled 等非 Traffic binding 字段 |
 | Output | NodeClientBinding |
 | Caller / actor | C02-F31;C09-F10 |
-| Calls | C01-F17;C01-F16;C10-F02 |
-| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | C01-F17;C01-F16 |
+| State / side effect | 独立Client/Binding状态，不写Draft Document或Traffic历史/策略。仍为未来未实现删除/partial接口；本轮仅修正旧Draft依赖，不改变输入、补实现或据此宣称provider闭合。 |
 | Result / debug | 不影响其他节点；拒绝 quota/expiry/reset，Traffic Policy/Quota 由 PM10 独立维护 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3309,12 +3309,12 @@
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 从目标 Draft 移除。 |
+| Responsibility | 移除目标Node的独立Client Binding，不修改Draft Document。 |
 | Input | 绑定键 |
 | Output | DeleteReport |
 | Caller / actor | Client HTTP API and relay service |
-| Calls | C01-F20;C10-F02 |
-| State / side effect | 后继接入F02时构造typed drafts.Patch；仅显式字段组替换，列表提供完整新值，不传Traffic Policy/Quota或身份body；本条不声明caller已接入。 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | C01-F20 |
+| State / side effect | 独立Client/Binding状态，不写Draft Document或Traffic历史/策略。仍为未来未实现删除/partial接口；本轮仅修正旧Draft依赖，不改变输入、补实现或据此宣称provider闭合。 |
 | Result / debug | Push 后远端移除 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -3441,7 +3441,7 @@
 | Responsibility | 中心配置局部编辑真实持久保存。 |
 | Input | typed Patch 的可选 Inbounds/Outbounds/Core/RawPatch；nil保留，显式值整组替换，列表caller提供完整新值；[冻结task](../pm/PM17/workers/c10-f02-patch-draft.md) |
 | Output | F22实际持久Draft、数据库时间；失败零Draft/保留provider code/cause |
-| Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C09-F03;C09-F04;C09-F05;C09-F06;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
+| Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10 |
 | Calls | C01-F21;C01-F22 |
 | State / side effect | F21读取/创建明确空态→仅修改显式字段组→已读Version加1→F22保存；新行首次patch返回2，空patch仍保存加1。两个既有repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 |
 | Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；schema/NodeID/Version/time不属于Patch；显式Core组按原值替换，未提交则保留；不隐式改target/API、不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18 按其冻结 HTTP DTO 消费本签名，PM00 #1280 已完成真实 router/app 装配；其余 caller 仍须按真实实现核对，不据此宣称全部接通。 |
@@ -6277,7 +6277,7 @@
 | Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F08;C02-F17;C02-F18;C02-F19;C02-F20 |
-| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；完整协议分栏、Client/Binding管理、Diff/Revision/Rollback仍未交。 |
+| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；Client/Binding身份及完整关联子集由C29-F08 /clients提供；本页node_clients仍只读，需用户重新compile，不把旧预览当新绑定。完整协议分栏、Diff/Revision/Rollback仍未交。 |
 | Result / debug | 沿common Result显示backend code/request_id/details；ok:true且valid:false保持配置失败；保存失败保文本、compile失败无假JSON，编辑/保存使旧预览失效。无默认Core/API/Profile、无自动Push/retry/polling；last_applied_revision不证明新编辑已应用。 |
 | Minimal verification | fixed head Web typecheck/build与受影响REST/组件公共行为；PM独立production嵌入SPA→Controller/SQLite/PM04/IR/Compiler浏览器保存/重读/重开/最终JSON，真实失败及RawPatch三态/大数consumer往返；见PM16 draft-workspace-ui任务。 |
 
@@ -6336,14 +6336,14 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 显示用户全局B、启用/到期、节点绑定、各节点贡献与同步状态。 |
-| Input | global clients |
-| Output | UI |
+| Responsibility | 全局B/启用/到期/各节点贡献与同步状态仍为完整目标；本包真实创建/按ID读取全局身份、Node已保存入站选择和独立完整Binding保存重读，不标整个C29-F08完成。 |
+| Input | 用户显式六字段创建或精确ID GET；真实持久Node与已保存Draft入站、完整Binding及明确Enabled选择；见PM04 client-binding-workspace v1 |
+| Output | 真实GlobalClient八字段与独立NodeClientBinding六字段持久readback/手动重读、双Node复用及原Xray显式编译导航；只证明中心保存 |
 | Caller / actor | React router/user interaction |
-| Calls | — |
-| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
-| Result / debug | 创建一次，多节点复用 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C02-F26;C02-F27;C02-F30;C02-F08;C02-F17 |
+| State / side effect | 本次/clients身份与完整Binding子集；新绑定无Enabled默认，已有绑定从真实readback读enabled；切换Node/Client清旧结果/选择，迟到响应不覆盖当前目标；失败保输入并显示code/request_id。保存≠Push/Apply，重开只报告中心状态和运行未核对；不持久pending/cache、不据旧applied推断。无列表/Update/Delete/reset/Profile/自动policy/Push；全局B、启用/到期、贡献与同步完整目标仍未交。 |
+| Result / debug | 真实backend code/request_id；同一身份多Node独立关联，缺B后续Push保持真实失败；未配置Draft无入站，不造UUID/HY2/stat或假成功。 |
+| Minimal verification | REST精确wire及页面公共创建/ID读取/显式完整保存/重读、切换迟到/失败保输入；typecheck/build；PM production嵌入SPA真实SQLite双Node/重开/最终compile JSON及无旁路写入。 |
 
 
 ## C29-F09 — `TemplatesPage()`
