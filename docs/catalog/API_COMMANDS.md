@@ -119,6 +119,12 @@ F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接
 
 成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
 
+### 中心已应用读取（#1789）
+
+既有 `GET /api/v1/nodes/{id}/draft` 的 common data中 `draft.last_applied_revision` 返回中心持久确认的revision标识，初始空字符串。它与当前 `draft_version/document` 分开；之后的中心保存只更新编辑内容，保持旧applied，成功finalize只更新标识且不覆盖新编辑/时间。PATCH返回同一持久字段，caller不能用保存输入推进它。前向2013 migration保留既有身份，不从旧记录初始化假成功。
+
+只有本次Push真实整体回包的node/revision/运行/限制配对成功才写该标识；上传、exit0、单阶段、恢复、旧confirmed行及snapshot观察均不推进。丢回包后实际snapshot/parser观察仍unknown；现场运行证据确认是获准后继债，owner PM09（必要PM08）、consumer PM07。完整范围与证据见 [PM07 task](../pm/PM07/workers/center-push-1789.md)。
+
 ## Node commands
 
 统一走SSH → xnode → `/run/xui/agent.sock` → 注册handler。PM01拥有公共registry，领域PM拥有参数与副作用；不增加Node HTTP。下面列目标消费函数，具体Go方法签名由领域实施保持同等语义。

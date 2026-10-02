@@ -116,6 +116,7 @@ Zcode: none（本服务是下一主线必需provider且本Codex任务同范围�
 - 本次编译冻结 PM04 凭据、绑定与统计身份。按实际 inbound/protocol 投影 VLESS `Identity.uuid` 或 HY2 `Identity.hy2_auth`，保持 ClientID；同次 `ClientStatIdentity` 另传 PM06。C09-F08 不含凭据且不是跨 Draft/Client 原子快照，所需读接口由 PM04 提供，不让 compiler 再查 DB。
 - 配置/编译输入所属持久记录承载显式 Core type、target version、APIAddress 与 raw patch presence/value（未提供不同于 JSON null）；PM07 Push 固定这些值。API 地址同源交 PM03→PM01 写入 canonical Agent config，不补默认端口、不扩张 PM02 Node patch 字段。
 - 向PM07提供本次Push所选的确定配置内容与标识，编译/差异由PM05/PM06提供；已保存目标与节点实际运行标识分开，应用结果不能覆盖未Push的新编辑。
+- #1789 applied直接接入采用前向2013迁移：Draft增加 `last_applied_revision`，既有GET/PATCH返回该持久字段。`SetAppliedRevision(ctx,nodeID,revisionID)`同事务核revision归属后仅更新标识，不改Document/version/编辑时间；保存忽略caller该字段且保库内原值。成功证据由PM07本次整体回包判断，失败/unknown不推进；接口/真实链证据见 [PM07 task](../PM07/workers/center-push-1789.md)，唯一产品 [PR #1790](https://github.com/wcyws/xui/pull/1790)。
 - Draft/Revision不拥有用户身份、额度账本或部署执行；Traffic策略由PM10独立保存，节点手工配置不反向合并中心。
 
 ## 当前状态

@@ -160,7 +160,7 @@
 | Responsibility | 提交或回滚。 |
 | Input | 事务函数 |
 | Output | error |
-| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22;C10-F06;C10-F05 |
+| Caller / actor | Controller services through repository interfaces;C01-F21;C01-F22;C10-F06;C10-F05;C01-F26 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 日志 tx_id 与耗时 |
@@ -463,10 +463,10 @@
 | Kind / points | repository / 2 |
 | Responsibility | 单次 WithTx 读取或持久创建 typed Draft；命中保持内容、版本与原时间，失败零结果。 GetTx 复用同表/解码纯读，NotFound 不创建；不拥有事务生命周期。 |
 | Input | nodeID；caller-owned DB 与同库 TxRunner；精确持久 Document 见 PM17 workers/c01-f21-persistent-draft.md；GetTx 使用 caller-owned *sql.Tx 纯读现有行 |
-| Output | drafts.Draft{NodeID, Version, Document, CreatedAt, UpdatedAt}；Document含typed Inbounds/Outbounds、Core metadata、RawPatch Present/Value；新建版本1、Core未配置、无业务默认用户/监听 |
+| Output | drafts.Draft{NodeID,Version,Document,CreatedAt,UpdatedAt,LastAppliedRevision}；Document保持typed配置/Core/RawPatch；新建版本1且last_applied_revision为空，已有标识来自持久行，不从保存或编译推断成功。 |
 | Caller / actor | C10-F01;C10-F02;C10-F06;C10-F05 |
 | Calls | C01-F02 |
-| State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 GetTx 由 C10-F06 在同一短事务消费，不调用 GetOrCreate。 |
+| State / side effect | 仅新建 node_drafts 空态；生产 migration 2008；不实现 Save/Revision/预览/Push，不保存 PM04 身份或绑定副本。 GetTx 由 C10-F06 在同一短事务消费，不调用 GetOrCreate。 #1789前向2013新增last_applied_revision读字段；F21/GetTx不推进标识，不改变已有配置/版本/时间。 |
 | Result / debug | C10-F02消费GetOrCreate后自行递增版本；F21本身不更新已有行。  DRAFT_REPO_GET_OR_CREATE；GetTx: DRAFT_REPO_GET，not_found/sql.ErrNoRows 或 drafts.repo_get_failed/cause，错误零 Draft |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -479,10 +479,10 @@
 | Kind / points | repository / 2 |
 | Responsibility | 保存可变 Draft。 |
 | Input | C10-F02传入读取版本加1及选择性修改后的完整Draft； 现有 typed drafts.Draft；caller Version 原值，Document schema/字段/patch 见 [F22 task](../pm/PM17/workers/c01-f22-save-draft.md)；C10-F03 直接传入 caller 显式目标与版本 |
-| Output | 实际持久 drafts.Draft；数据库 CreatedAt、本次 UpdatedAt；NotFound 不插入，失败零 Draft/保留 cause；不递增版本或推进 applied |
+| Output | 实际持久drafts.Draft，包含原last_applied_revision、数据库CreatedAt和本次UpdatedAt；NotFound不插入，失败零Draft并保cause，不递增版本或推进applied。 |
 | Caller / actor | C10-F02;C10-F03;C10-F09 |
 | Calls | C01-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 单次WithTx更新caller Version/Document及编辑时间并读回；忽略caller LastAppliedRevision，保持库内原标识。已确认applied只由F26更新，保存不推进/清空标识，不覆盖PM04身份或PM10状态。 |
 | Result / debug | DRAFT_REPO_SAVE |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -541,14 +541,14 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
-| Responsibility | 更新中心观察到的应用版本。 |
-| Input | node_id/revision_id |
-| Output | error |
+| Responsibility | 独立持久化中心已确认应用标识，不覆盖之后的新编辑。 |
+| Input | ctx、nodeID、revisionID；caller已取得本次真实整体运行/限制成功证据，revision须已持久且归属该Node。 |
+| Output | error；成功后Draft.last_applied_revision可由既有GET Draft读取。 |
 | Caller / actor | C19-F06 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | REVISION_REPO_SET_APPLIED |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C01-F02 |
+| State / side effect | 同事务读取node_revisions归属并仅UPDATE node_drafts.last_applied_revision；不改Document/version/CreatedAt/UpdatedAt、策略/计数/raw，不由repo推断Node成功。2013前向迁移保留既有身份，旧行初始标识为空。 |
+| Result / debug | REVISION_REPO_SET_APPLIED；缺revision/Draft为NotFound，异Node为Invalid；SQL/事务cause保留。 |
+| Minimal verification | #1789真实SQLite的保存不推进、后续编辑→SetAppliedRevision→重开读取、保存保标识与异Node拒绝；完整生产Push/applied证据归PM07任务和PR #1790。 |
 
 
 ## C01-F27 — `TaskRepo.Create(ctx, task)`
