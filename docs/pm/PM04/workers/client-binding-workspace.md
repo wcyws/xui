@@ -130,3 +130,9 @@ WORKER-PM04-1801真实thread `01a0fed7-5873-7543-87ad-4e67f9cb8ee4`、turn `01a0
 首次production router RED：同库migrations→真实HTTP创建Client后，POST assign返回404；`.local/pm04-1801/router-red.log`。新增窄ClientAssigner、独立strict F30和同库装配后，真实false/[]保存与Draft GET完整Binding重读GREEN；`.local/pm04-1801/router-green.log`，受影响app/router/HTTP clients/domain clients包通过。时间直接来自F16 time.Now写入后readback，不称SQL时钟。首片仅入口证明，双Node/Compiler与完整网页继续实施。
 
 Worker实际读取上文固定Reference的ClientForm提交段、useClients创建/读取/attach段、完整AttachExistingClientsModal、model identity/relation与inbound实际成员投影段；完整Remnawave create modal、backend创建段与Users/Traffic/squad relation schema。采用身份/关系独立、明确提交、失败保输入、成功真实readback及目标切换取消迟到响应；不采用Email作为ID/统计key、自动凭据/默认启用/创建即应用/流量资格副作用。固定源路径与sha256记录在本树`.local/pm04-1801/reference-read.json`。
+
+### Worker 双Node与真实Compiler证明
+
+首片commit `2a96a8e0`；后续公共集成测试只通过既有POST创建Client与新F30创建/替换Binding。Node与保存Draft准备输入：Node1为VLESS/RAW/None、decryption=none、inbound `draft-compile-inbound`；Node2为HY2/Hysteria v2/UDPIdleTimeout=77/TLS ServerName=binding.example.test、inbound `hy2-inbound`；二者显式Freedom/UseIPv4 outbound、Xray 26.7.28、API 127.0.0.1:19085及log warning raw patch。没有Profile或默认Core/API。
+
+`.local/pm04-1801/binding-compiler.log`证明：真实UUID/HY2 auth与独立stat identity进入各Node最终JSON及成员maps；单Node完整更新不改另一Node；false/[]及enabled空关联不投影；enabled未知入站返回原preview_invalid；CreatedAt保持/UpdatedAt为provider readback；HTTP缺Node/Client404、Create冲突409/Get404及宽unknown decoder保持；关闭DB后保存返回500无假成功，同DB重开身份/绑定/Draft保持。Draft Document/version/last_applied_revision/time、A/B policy/ledger、Task/revision无旁路写入。新HTTP公共测试另证三字段缺失/null/extra（含quota=null）拒绝、bad JSON/type、真实unavailable/cause/request_id与writer错误。
