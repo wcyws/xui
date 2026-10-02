@@ -109,6 +109,7 @@
 
 ## 当前领域合同
 
+- [#1770 当前冻结](workers/n08-f06-checker-start-failure-1770.md)：仅实际候选 checker 已调用但未启动的原 unchanged 准入；全部成功 Previous/连续独占无运行进程或配置 mutation/同库 confirmed/Core/API/同 boot 门槛保持，已保 manifest 仍比较本次 Node/Core；原一次观察/失败 Upsert 和公共 validate/check/record 直接消费。尚待唯一 Worker/PM 固定验收，不记交付；完整合同与证明只见唯一任务。
 - [#1765 已固定验收](workers/n08-f06-input-failure-1765.md)：只将检查前 Matched.FailurePhase=input 纳入原成功 Previous/连续独占无 Core/config mutation/同库 confirmed/Core/API/同 boot unchanged gate 及零 manifest 例外。全门槛成立才空 requested、旧 running 一次原 unchanged/failed Upsert；外层依赖拒绝不扩入。原公共 validate succeeded→唯一四字段 record 直接消费、空请求/完整 cause、策略计数和恢复选源保持；actual public caller 仍仅测试。精确三路径与 PM 真实固定验收见本节和唯一任务，完整 Apply/AgentIPC 仍后继。
 - [#1761 已固定验收](workers/n08-f06-evaluate-failure-1761.md)：只将检查前 `Matched.FailurePhase=evaluate` 接原 unchanged gate 与零 manifest 例外。收到的合法七字段策略由原 F01/生产 CounterRepo 精确 node scope 评估，失败尚未执行 checker/Core；原生产成功 Previous、成功到本次失败连续独占无 Core/config mutation、同库/confirmed/Core/API/同 boot 全部成立才 unchanged/旧 ID、空 requested 一次原 writer。原错误链/观察与 writer cause、零 manifest/公共请求、validate succeeded/唯一 record/整体 failed 保持。产品只两个条件，PM clean fixed 独立官方 Xray/真实 NodeDB Summary 已通过，唯一 Worker delivery513 accepted/自然final/精确archive及clean树回收。实际 Apply caller仍仅测试；完整合同、允许路径与最小证明见任务，产品merge/分支终态由 current 与 tracking 精确证据定位。
 - [#1756 已固定验收](workers/n08-f06-policy-failure-1756.md)：仅收到的匹配策略解码/ValidateFull 拒绝（Matched.FailurePhase=policy）接原 unchanged 准入及零 manifest 比较豁免。原成功 Previous/连续同一独占窗口无 Core-config mutation/同库/confirmed/Core/API/同 boot全部成立才报告 unchanged/旧 ID并一次原失败 Upsert；空 manifest、请求三字段/requested保持，原策略 cause及 writer第二 cause完整保留。现有 validate仍 succeeded，唯一实际 record如实投影，整体 failed；签名/public wrapper和安装后策略提交失败恢复链保持。两条件产品及独立验收已交，唯一Worker已accepted/自然final/精确archive与clean树回收；产品merge与分支终态由本节及tracking精确证据定位。
@@ -146,6 +147,16 @@
 - 已交 [#1658 N08-F06 同次成功链后的原始来源保留](workers/n08-f06-source-retention-1658.md) 的生产内部入口 `InstallMatchedBundleWithSourceRetention(ctx, MatchedBundleSourceRetentionInput{PolicyCommit,StateDBPath}) (MatchedBundleSourceRetentionResult,error)`：既有 Install→F05→匹配策略提交无错后，以同次返回的 `ReceivedPath`、manifest 和实际安装 Core 调 `RetainAppliedBundle` 一次，原字节保存收到的 wire。结果带完整 `PolicyCommit`、`SourceRetained` 和 `FailurePhase`；前段错误原阶段/事实/cause 原样暴露，来源错误为 `source` 并保留前阶段事实/cause。PM 在固定产品 `8fb0eb91` [独立验收](https://github.com/wcyws/xui/pull/1663#issuecomment-5876149236)官方 Xray/生产 Bundle/Node DB 新入口定向 1 PASS、0 FAIL/SKIP；原 wire 保留被有效配置过滤的认证、旧源/counter 保持，真实安装拒绝零新源、来源冲突保前阶段事实。本片不写最终 running state 或完成恢复；来源成功不表示完整 Apply/ready。
 
 ## 当前状态
+
+### 当前任务 #1770：候选检查器未启动后的真实 unchanged
+
+正式 `PM08-1770` 直属 `SUPERVISOR` thread `01a0fbc7-d6ca-7dd2-b677-c817cb4bacd0`；PM thread `01a0fbd3-8d0d-7750-b852-421699c39ce6` / 初 turn `01a0fbd3-8e19-7a80-8bbf-319bbb3baf2a`，实际 Sol/max、never/full、root 自有 HOME/CODEX_HOME/config/auth 可用；指定保留原树 clean 初始 `6bfbc8d45fc1778fde6ce6e42cdfb9f7c8f97aae`。产品 [#1770](https://github.com/wcyws/xui/issues/1770)，[tracking #41](https://github.com/wcyws/xui/issues/41)，唯一分支 `codex/pm08-n08-f06-next-1770`；[完整冻结任务](workers/n08-f06-checker-start-failure-1770.md) 含本轮指派原文。原 turn 因 serverOverloaded/capacity failed，沿同 thread 续 turn `01a0fbe8-b67a-7ff3-9824-6527908ef93d` active/error=null/Sol-max，原成果保留，不重选、不因恢复加测。
+
+已本人完整实读唯一启动链、基本职责/完整 current/#1765、两本轮 archive、完整 #1765/#1701/#1736、适用 PRODUCT/ARCHITECTURE、N08-F06/F07/N07-F04 完整 MD、正常 CSV 同文核对及其余字段/直接边、实际 provider/caller 与 pinned Reference。不继承前人已读或旧轮停派。选择实际 checker 未启动而原入口直接 unknown 的唯一薄缺口，仅给原准入增加非空 Check.RevisionID 且 Started=false 的 OR；原成功收据/连续独占无 Core 运行进程或配置 mutation/同库 confirmed/Core/API/同 boot gates 和五类零 manifest 例外保持。public validate/check/record 直接消费，不改 wrapper/provider、阶段或调用边，无新业务删除/债。最小证明用测试私有官方 binary 仅去执行位，字节/绑定/运行 Core/配置/boot 不改，缺 Previous 对照仍 unknown 零写；不扩旧矩阵。
+
+初始四 global 与 d7ef7718/a04e4947 两次纯文档全增量已实读，原树安全 ff 实际 `a04e494786a9162fc97be3dd31dacc56f4e041b6`；四 work/HEAD/source 同 blob，只 carry 无编辑/自行合并 global。证据 `.local/pm08-next-1770/global-start-blobs.json`、`global-selection-blobs.json`。Zcode 自然 fresh：四公开 label Issue/PR 空，Reserve287/288/289/292 OPEN，本片无新 ReferenceID/UI DTO/PM16 brief/PM15 formatter 且 Apply 禁投，none。唯一正式 Worker 从含完整任务的 clean detached Git 树启动，实际 thread/配置/取版在此续记；不以冻结或 Draft PR 代交付。
+
+证明仍限真实持久 revision/Bundle/NodeDB/官方 process-proc-API 与受控 Start，CompiledNode seeded，非完整 compiler/生产 systemd/AgentIPC；actual public caller 仍仅测试。PM 独占固定验收、产品合并与 Worker/领域/资源收口，原 PM 树保留；本片 delivered/final 后由 Supervisor接受归档并继续选片。
 
 ### 固定验收 #1765：检查前输入拒绝 unchanged
 
