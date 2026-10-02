@@ -111,7 +111,7 @@
 - 输入为目标 Node、中心本次配置标识、Core类型与目标配置、需要同步的独立策略；PM17提供持久化内容，PM05/PM06编译，PM03传输，PM08检查并应用。
 - 保存与 Push分开。Push冻结本次内容后才发起部署，节点只有一套运行配置；不提供用户 A/B Slot选择、切换或双槽管理流程。
 - PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；v2 精确 wire、目标校验及结果词汇见 [#1171 接口与交付证据](workers/bundle-single-config-1171.md)，旧协议不兼容。
-- 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。回执未知交由 PM09读实际标识核对，不虚报成功。
+- 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。本轮 #1789 正常回包按本次 node/revision/运行/限制配对推进 applied；丢回包通过既有 PM09 snapshot/parser 读取并保存本次待核标识与观察/错误，持续 unknown，不据旧 confirmed 行确认成功、不自动重放。后继现场运行确认由 PM09（必要 PM08）提供、PM07消费，获准债及退出条件见 [task](workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
 - C19-F01 的本次子片只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。完整资格/额度、Push/Apply/applied 仍属后继，不计完整 F01/F09。
 - #1494 已交新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
@@ -142,7 +142,7 @@ caller 先用同一次 `CompileFrozen` 的整体经 `CreateRevision` 保存，�
 
 CLI stdout 是原单帧 CommandResponse NDJSON。`data.apply` 保原 nodeId/revisionId/runningRevisionId/core_type/runtimeState/status/stages；`data.enforcement` 保候选报告的 Actions/Recorded/Complete 等原字段；可省略 `data.recovery` 保真实恢复安全投影，`data.failure_phase` 保实际阶段。只有整体成功才 ok=true/零退出；恢复、记录或单个阶段成功仍可伴 ok=false、稳定安全 error 和非零退出，候选部分报告不能丢失或替换为恢复报告。内部 Plan/完整配置/认证/策略不进入公共结果。
 
-Node 每请求 Previous=nil，不跨调用缓存成功收据；read/binding/checker 拒绝可能保旧文件/策略/计数却返回 unknown/空 running ID，不能用旧行补证据。断连/运输或协议失败不证明节点未执行，unknown 不证明完成；中心需后续核对，不能自动重放或推进 applied。Prepare/Push/Finalize 与核对由 PM07 接续，本轮用户手动交接后才安排新目标。PM08 的一个真实核心场景独立覆盖成功、前置拒绝、候选部分失败与实际恢复、两个请求串行及不可变 received；busctl/systemctl 受控以隔离宿主 daemon，官方 Core/process/proc/API 和生产 Agent/Apply/同库均实际执行，不冒报实际宿主 systemd或完整 compiler。
+Node 每请求 Previous=nil，不跨调用缓存成功收据；read/binding/checker 拒绝可能保旧文件/策略/计数却返回 unknown/空 running ID，不能用旧行补证据。断连/运输或协议失败不证明节点未执行，unknown 不证明完成；本轮中心实际 snapshot观察仍保unknown，不能自动重放或推进 applied。Prepare/Push/Finalize由 #1789接续；现场运行确认的后继读取边界见当前任务。PM08 的一个真实核心场景独立覆盖成功、前置拒绝、候选部分失败与实际恢复、两个请求串行及不可变 received；busctl/systemctl 受控以隔离宿主 daemon，官方 Core/process/proc/API 和生产 Agent/Apply/同库均实际执行，不冒报实际宿主 systemd或完整 compiler。
 
 ## 接口与任务证据
 
