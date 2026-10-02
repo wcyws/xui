@@ -3,7 +3,7 @@
 React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
-and exact TaskRecord reads. Other client
+exact TaskRecord reads, and the typed Draft editing/validation/compile workspace. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -56,16 +56,21 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | Client method / consumer | Request | Output |
 |---|---|---|
 | `getDashboardSummary` / Dashboard | `GET /api/v1/dashboard/summary` | `state`, `generatedAt`, `source.kind`, `source.observedAt` |
-| `listNodes` / Nodes, System and Deployments selector | `GET /api/v1/nodes` | Seven persisted Node fields, mapped to camelCase; provider order retained |
+| `listNodes` / Nodes, System, Deployments and Xray selectors | `GET /api/v1/nodes` | Seven persisted Node fields, mapped to camelCase; provider order retained |
 | `listAvailableKernels(nodeID)` / System | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/system/kernels` | Ordered `name/version/architecture` rows |
 | `listTaskRecords` / independent Tasks | `GET /api/v1/tasks?limit=20` | Nine-field `TaskRecord[]`; opaque kind/payload, no rich Task conversion |
 | `pushNodeConfig(nodeID)` / Deployments | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`, JSON `{}` only | HTTP 202 complete queued `TaskRecord`; retain `data.id` |
 | `getTaskRecord(taskID)` / Deployments manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
+| `getDraft(nodeID)` / Xray | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/draft` | Complete `DraftView{draft,node_clients}` |
+| `patchDraft(nodeID, patch)` / Xray explicit Save | `PATCH /api/v1/nodes/{encodeURIComponent(nodeID)}/draft` | Database `NodeDraft` with version/time/last_applied_revision |
+| `validateDraft(nodeID)` / Xray explicit Validate | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/validate`, JSON `{}` | Original `valid/findings`; envelope success can mean invalid config |
+| `compileDraft(nodeID)` / Xray explicit Compile preview | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/compile`, JSON `{}` | All twelve backend fields, including final JSON object/maps/validation/trace |
 
 Each invocation performs one fetch. GETs are bodyless; only the independent
 Tasks list adds the fixed query above. System requests kernels only after explicit
 Node selection or manual Refresh. Deployments Push and exact Task Refresh are
-explicit user actions. There is no application retry, polling, replay or mock fallback.
+explicit user actions. Xray Save, Reload saved Draft, Validate, and Compile preview
+are explicit actions; validate/compile consume centrally saved data. There is no application retry, polling, replay or mock fallback.
 The REST client still delegates `getNode`, `getXrayConfig`, and rich
 `listTasks/getTask/watchTask` to `unavailableApiClient`; backend route existence
 alone does not mean its UI consumer is connected. The mock client is available
@@ -98,9 +103,47 @@ Contract:
   to `unavailableApiClient`. Ordinary TaskRecord REST is connected, but rich Task
   reads and production streaming are not.
 
+## Typed Draft workspace
+
+Existing `/xray` and `/nodes/:nodeId/xray` routes use the seven-field persisted
+Node list. The workspace edits `inbounds`, `outbounds`, `core`, and `raw_patch`
+as whole typed JSON groups; it sends only edited groups. It transports original
+nested field names and values without reconstructing the carrier, including
+Go-cased transport/security arms and unknown-to-editor fields. `node_clients`
+is the complete read-only PM04 binding/statistics view and never enters a Patch.
+
+`lossless-json` 4.3.0 is the sole new direct dependency. Draft responses,
+editor text, and Patch serialization preserve numeric token text, including
+large integers, and RawPatch `{present,value}` distinguishes omission,
+`present:false`, explicit JSON null, and a supplied value. Empty newly initialized
+Drafts stay visibly unconfigured; the Web adds no Core/API/Profile defaults.
+
+Save returns a real persisted version and database timestamps; manual re-read
+uses GET. Save/preview never Push, create Task/revision, update applied identity,
+or write PM04/traffic policy state. Validation displays backend `valid` and
+findings rather than treating `ok:true` as configuration success. Compile
+retains the full twelve-field backend artifact; final `json` is rendered from
+the backend object, with warnings/maps/trace available. Missing Profile and other
+backend errors remain errors. Editing/saving invalidates older results; the
+compile wire has no source Draft version, so the UI cannot claim an atomic
+version binding across requests. `last_applied_revision` is a historical
+confirmed identity and cannot establish that a new edit is applied.
+
+The original snapshot/live rich Task UI and explicit mock provider remain;
+unavailable production snapshot methods do not block the Draft workspace.
+Mock/unavailable clients return structured unavailable for the four new
+methods rather than fabricate a saved Draft or compiled result. The existing
+Deployments link leads to a separate explicit Push of saved data.
+
+The [frozen task](workers/draft-workspace-ui.md) defines the exact carrier/error
+contract and minimum production browser evidence. Production verification uses
+`build-production.sh` and the real executable's embedded SPA, same database,
+PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
+inputs are disclosed and do not prove Bootstrap or Node application.
+
 ## Tech debt (milestone scope)
 
-- Rich Task/stream, Node detail and Xray config client reads remain unavailable.
+- Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
 - Nodes add/SSH test/copy/Bootstrap and System kernel install/update, upgrade,
   optimization, reboot/command actions remain product goals, not delivered by
   the read-only Nodes/System subsets.
@@ -108,13 +151,15 @@ Contract:
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push
   and exact Task results; its original rich history provider is still unavailable.
-  Editing/saving, Diff/Compile/Rollback and rich logs/stream remain product goals.
+  Full protocol/client forms, Diff/Revision/Rollback and rich logs/stream remain product goals;
+  the separate Xray workspace connects typed JSON editing/save/read/validation/compile only.
 
 See [PM16 current](README.md),
 [Nodes evidence](workers/c29-f02-nodes-page.md),
 [System evidence](workers/c29-f13-system-page.md),
 [Tasks evidence](workers/c29-f17-tasks-page.md),
 [saved-config Push contract and evidence](workers/saved-config-push-ui.md),
+[Draft workspace contract and evidence](workers/draft-workspace-ui.md),
 [Dashboard REST evidence](workers/dashboard-rest-consumer-629.md), and
 [production artifact evidence](workers/web-production-artifact-656.md).
 
