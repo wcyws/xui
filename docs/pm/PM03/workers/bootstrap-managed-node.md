@@ -355,3 +355,5 @@ PM 消息 `pm03-1813-managed-proof-005` 确认修复后的本地资产组合在 
 四资产builder扩展保持原输出目录/旧CLI行为；两架构CLI和Agent同源编译，manifest绑定source_commit。`bash tools/release/xnode/build-artifacts_test.sh` 通过：四SHA256、两种ELF machine、原生两binary版本即时退出与manifest配对。arm64只静态/协议证明，没有声称真机启动。PM-only publish脚本要求clean exact H及全新tag，先draft上传并核GitHub API digests，再公开显式prerelease供最终自下载；验后同资产转正式，不覆盖资产或默认latest。Worker未执行发布。
 
 catalog只更新冻结36行授权字段和对应镜像、追加20条实际consumer边；owner/name/points及旧有效边未改。路径审计在67+明确补授1范围，initial_counter.go无diff；PM03 README/STATUS留PM独立维护。Node/Controller关键验证日志位于Worker `.local/bootstrap-proof/`，最终正式资产/HTTP→SSH自下载/systemd/Push接续验收由PM记实。
+
+最终回执自查补正：持有owner后，只要start_attempted已落盘，后续任意失败（包括记录配置hash失败）统一保unknown；已完成的checker、Core start、enable、health/snapshot在各自成功点立即追加动作，不因后续失败丢失实际步骤。`go test ./cmd/xnode ./internal/controller/bootstrap` 定向通过。

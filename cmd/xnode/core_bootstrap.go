@@ -138,6 +138,11 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, err
 	}
 	defer owner.Close()
+	defer func() {
+		if err != nil && owner.Started {
+			out.Outcome = "unknown"
+		}
+	}()
 	if err := checkStoppedServices(ctx, owner); err != nil {
 		return out, err
 	}
@@ -211,6 +216,12 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	// binder/start provider. Configuration failures remain safely retryable.
 	runtime := initialStart{provider: provider, owner: owner}
 	started, startErr := slots.InstallInitialCore(ctx, runtime, slots.InitialCoreInput{CoreType: in.Core.Type, Core: xray.ConfiguredCore{Binary: installed.Binary, ConfigPath: "/etc/xui/core/config.json"}, Config: in.CoreConfig})
+	if started.Check.Started && started.Check.ExitCode == 0 {
+		out.CompletedActions = append(out.CompletedActions, "core-checked")
+	}
+	if startErr == nil {
+		out.CompletedActions = append(out.CompletedActions, "core-started")
+	}
 	if started.ConfigPublished {
 		if e := owner.RecordFile("/etc/xui/core/config.json"); e != nil {
 			return out, errors.Join(startErr, e)
@@ -223,7 +234,6 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		}
 		return out, startErr
 	}
-	out.CompletedActions = append(out.CompletedActions, "core-checked", "core-started")
 	out.Outcome = "unknown" // Every subsequent failed/missing receipt may be running.
 	out.CoreBootID, err = provider.GetXrayBootID(ctx)
 	if err != nil {
@@ -240,10 +250,11 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	if err := exec.CommandContext(ctx, "systemctl", "enable", "xray.service", "xnode-agent.service").Run(); err != nil {
 		return out, err
 	}
+	out.CompletedActions = append(out.CompletedActions, "services-enabled")
 	if err := exec.CommandContext(ctx, "systemctl", "start", "xnode-agent.service").Run(); err != nil {
 		return out, err
 	}
-	out.CompletedActions = append(out.CompletedActions, "services-enabled", "agent-started")
+	out.CompletedActions = append(out.CompletedActions, "agent-started")
 	// Type=simple reports before the UDS has been created. Bound this startup
 	// readiness wait; it does not restart or replay any operation.
 	deadline := time.Now().Add(5 * time.Second)
@@ -272,6 +283,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	if !*envelope.OK || !response.Data.DBHealthy || !response.Data.CoreHealthy || response.Data.CoreType != in.Core.Type {
 		return out, errors.New("management health is not healthy")
 	}
+	out.CompletedActions = append(out.CompletedActions, "fresh-health")
 	raw, envelope, err = forwardCommand(install.DefaultAgentUDSSocket, "snapshot", json.RawMessage(`{}`))
 	if err != nil {
 		return out, err
@@ -285,6 +297,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	if !*envelope.OK {
 		return out, errors.New("snapshot query failed")
 	}
+	out.CompletedActions = append(out.CompletedActions, "fresh-snapshot")
 	out.Snapshot = snapshot.Data
 	out.SnapshotRequestID = envelope.RequestID
 	boot, err := provider.GetXrayBootID(ctx)
@@ -303,7 +316,6 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	if err := verifyAgentExecutable(ctx); err != nil {
 		return out, err
 	}
-	out.CompletedActions = append(out.CompletedActions, "fresh-health", "fresh-snapshot")
 	out.Phase = "completed"
 	out.Outcome = "managed"
 	return out, nil
