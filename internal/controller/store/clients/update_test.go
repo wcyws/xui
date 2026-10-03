@@ -174,3 +174,46 @@ func TestRepositoryUpdateStableFieldsCallerOwnedTxAndNotFound(t *testing.T) {
 		t.Fatal("existing client empty binding result was not a nonnil slice")
 	}
 }
+
+// The real SQLite commit fails on a deferred foreign key after the service has
+// finished its update/readback. This proves a computed result is not delivered
+// before the transaction actually commits.
+type deferredUpdateCommitFailure struct {
+	db       *sql.DB
+	clientID string
+}
+
+func (r deferredUpdateCommitFailure) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
+	return storecore.NewTransactor(r.db).WithTx(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.ExecContext(ctx, `PRAGMA defer_foreign_keys = ON`); err != nil {
+			return err
+		}
+		if err := fn(tx); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, `INSERT INTO node_client_bindings VALUES (?, ?, ?, ?, ?, ?)`, "missing-node", r.clientID, `[]`, 0, "2026-08-29T00:00:00Z", "2026-08-29T00:00:00Z")
+		return err
+	})
+}
+
+func TestClientUpdateRealCommitFailureReturnsZeroAndPreservesIdentity(t *testing.T) {
+	db, _ := openClientDB(t)
+	defer db.Close()
+	ctx := context.Background()
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	seedBindingClient(t, db, "commit-target")
+	before, err := repo.Get(ctx, "commit-target")
+	if err != nil {
+		t.Fatal(err)
+	}
+	runner := deferredUpdateCommitFailure{db: db, clientID: before.ID}
+	got, err := client.NewClientUpdater(runner, repo).UpdateClient(ctx, before.ID, client.ClientPatch{Name: textPointer("Uncommitted name")})
+	var cause *sqlite.Error
+	if !errors.As(err, &cause) || !reflect.DeepEqual(got, client.ClientUpdate{}) {
+		t.Fatal("failed real commit lost cause or returned success data")
+	}
+	read, err := repo.Get(ctx, before.ID)
+	if err != nil || !reflect.DeepEqual(read, before) {
+		t.Fatal("failed real commit persisted identity")
+	}
+}
