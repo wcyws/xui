@@ -22,7 +22,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 33
+	routerRouteCount = 34
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -39,6 +39,7 @@ type Services struct {
 	ClientListReader       clienthttp.ClientListReader
 	ClientReader           clienthttp.ClientReader
 	ClientCreator          clienthttp.ClientCreator
+	ClientUpdater          clienthttp.ClientUpdater
 	ClientAssigner         clienthttp.ClientAssigner
 	CredentialReader       credentialhttp.CredentialReader
 	CredentialListReader   credentialhttp.CredentialListReader
@@ -80,6 +81,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/clients", clienthttp.NewListHandler(services.ClientListReader))
 	api.Handle("POST /api/v1/clients", clienthttp.NewCreateHandler(services.ClientCreator))
 	api.Handle("GET /api/v1/clients/{id}", clienthttp.NewHandler(services.ClientReader))
+	api.Handle("PATCH /api/v1/clients/{id}", clienthttp.NewUpdateHandler(services.ClientUpdater))
 	api.Handle("POST /api/v1/clients/{id}/assign", clienthttp.NewAssignHandler(services.ClientAssigner))
 	api.Handle("GET /api/v1/credentials", credentialhttp.NewListHandler(services.CredentialListReader))
 	api.Handle("POST /api/v1/credentials", credentialhttp.NewCreateHandler(services.CredentialCreator))
