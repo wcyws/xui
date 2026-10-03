@@ -187,15 +187,36 @@ func (r *Repository) ListBindingsByClient(ctx context.Context, clientID string) 
 		return nil, unavailableListBindingsByClientError(clientID)
 	}
 
+	return listBindingsByClient(ctx, r.db, clientID)
+}
+
+// ListBindingsByClientTx reads all bindings using only the caller-owned transaction.
+func (r *Repository) ListBindingsByClientTx(ctx context.Context, tx *sql.Tx, clientID string) ([]client.NodeClientBinding, error) {
+	if ctx == nil {
+		return nil, invalidListBindingsByClientError(clientID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, failedListBindingsByClientError(clientID, "context", err)
+	}
+	if !validBindingText(clientID) {
+		return nil, invalidListBindingsByClientError(clientID, "entity")
+	}
+	if tx == nil {
+		return nil, unavailableListBindingsByClientError(clientID)
+	}
+	return listBindingsByClient(ctx, tx, clientID)
+}
+
+func listBindingsByClient(ctx context.Context, queryer sqlQueryer, clientID string) ([]client.NodeClientBinding, error) {
 	var exists int
-	if err := r.db.QueryRowContext(ctx, selectBindingClientSQL, clientID).Scan(&exists); err != nil {
+	if err := queryer.QueryRowContext(ctx, selectBindingClientSQL, clientID).Scan(&exists); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, notFoundListBindingsByClientError(clientID, err)
 		}
 		return nil, failedListBindingsByClientError(clientID, "client_lookup", err)
 	}
 
-	rows, err := r.db.QueryContext(ctx, selectBindingListByClientSQL, clientID)
+	rows, err := queryer.QueryContext(ctx, selectBindingListByClientSQL, clientID)
 	if err != nil {
 		phase := "query"
 		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
