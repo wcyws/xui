@@ -161,7 +161,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 |---|---|---|---|
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
 | `snapshot` | N02-F08 | N10-F07 | 五段 typed snapshot → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
-| `deploy.apply` | N02-F09 | N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
+| `deploy.apply` | N02-F09 | N01-F03连续owner→N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
 | `cert.issue` | N02-F13 | N09-F03 | Issue certificate |
@@ -197,13 +197,13 @@ CLI 为 `xnode deploy apply --json --bundle /absolute/path/bundle.json`，不带
 {"schema_version":"command.xui/v1","request_id":"apply-1","command":"deploy.apply","payload":{"bundle_path":"/absolute/path/bundle.json"}}
 ```
 
-`RunAgent` 在同一已迁移 Node DB 上构造一个共享 Apply service。service 持有本次接收、实际 loaded-service binding、应用/必要恢复、来源/记录和 Go 结果形成窗口；原上传复制为私有不可变 received，所有消费者用同次字节，结束只清自己的临时文件。binary/唯一 config 来自已加载 `xray.service` typed ExecStart 及必要 `/proc` 事实；canonical config/identity/state、明确 service binding、systemctl/busctl 和显式 API 由外部预备，未知/歧义来源拒绝。生产单配置 checker 与固定 service 排除两种 confdir 环境，其他环境/args/公开结果保持。
+`RunAgent`在同一已迁移Node DB上构造一个连续运行owner，串行承载原Apply service与traffic周期。原service持有本次接收、实际loaded-service binding、应用/必要恢复、来源/记录和Go结果形成窗口；原上传复制为私有不可变 received，所有消费者用同次字节，结束只清自己的临时文件。binary/唯一 config 来自已加载 `xray.service` typed ExecStart 及必要 `/proc` 事实；canonical config/identity/state、明确 service binding、systemctl/busctl 和显式 API 由外部预备，未知/歧义来源拒绝。生产单配置 checker 与固定 service 排除两种 confdir 环境，其他环境/args/公开结果保持。
 
 final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revisionId/runningRevisionId/core_type/runtimeState/status/stages），`enforcement`（完整候选 quota.ApplyReport），可省略 `recovery`（RevisionID/CoreType/CoreVersion/Core/Enforcement/FailurePhase/Restored），`failure_phase`（真实 RunningRecord 失败阶段，接收/绑定为 read/binding）。报告沿既有 Go exported-field JSON，保 NodeID/RevisionID/Core/APIAddress/CoreBootID/CoreRebuilt/ConfigReplaced/Actions/Recorded/Complete；Core 为 Binary/ConfigPath。候选与恢复报告分开，保真实部分动作和记录；不编码 Plan、原 Bundle、完整配置、认证或策略。
 
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
-每请求 Previous=nil；不跨调用缓存或制造连续成功身份。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。只traffic子链，不宣称health/cert/cleanup/reset/F12已注册。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
 
 ## 数据与状态责任
 

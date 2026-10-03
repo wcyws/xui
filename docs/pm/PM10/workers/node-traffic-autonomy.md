@@ -583,6 +583,8 @@ PM已实际读 `/work/xui/reference_projects/Xray-core` HEAD `5ca6f4b7d4dc20a881
 | `docs/catalog/FUNCTION_CONTRACTS.md` | `913204f743d10768b5b47bcd17b545b33cd2f870` |
 | `docs/catalog/API_COMMANDS.md` | `1d4a51805a827cb171b0beb44c5c8478a36f5b1f` |
 
+框架同步 #1807/#1808：实际读取已合并 `9665da4a99c4f92438e0a52192c4603633aba0f7` 的 DELIVERY、CODEX_ROLE_WORKFLOW、GITHUB、SUPERVISOR/REVIEWER route 全文；PM 正常 merge 为 `34b948ec966839d79d538829b4992ef5cdad716a`。指令 `pm1805-framework1807-01` 已由唯一 Worker 原 thread 读取并实际 merge 为 `d1548591f35b422fd4b5d06ae20f15e59c0d4f5c`，处理回执 #578；五份规则与该 main 版本逐项一致。范围、合同 v1、模型及独立验收门槛不变。旧比较复用后核变化，不为普通进度重复读取/验收；Worker 结束后的无依赖证据追加不唤醒角色。
+
 ## 执行与交付证据
 
 Worker实际启动root、自有HOME=/root/CODEX_HOME=/root/.codex，config/auth root 0600；CLI/AppServer 0.160.0，原thread `01a0ff57-06da-76b3-bad8-4c16b539bc22`，首turn `01a0ff57-07d0-7462-aad4-6213af182799`实际Sol/xhigh、never/full。assigned detached冻结 `2a0b48b0`；PM启动事实文档 `eab7dbef`实际集成 `be4379bb`，框架main `9665da4a`实际正常merge为 `d1548591`，五份指令点名规则完整读取并回执。合同v1不变。
@@ -613,3 +615,16 @@ GOFLAGS=-mod=readonly go test ./internal/node/agent \
 官方Core26.7.28/5ca6f4b，PM鲜核sha256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。宿主非systemd且unshare mount不可用；仅本assigned.local服务脚本隔离busctl/systemctl，真实执行官方Core的启动/停止/重启并读取proc/文件/API。生产unit writer使用原已存在上游smoke锁；初始不存在的宿主xray.service及canonical Agent路径只临时绑定本人fixture并清理，已有宿主Agent配置/服务拒绝覆盖；配置bytes与工具/fixture/cache全部保留assigned.local，不称宿主systemd/Bootstrap完成。Node/Client/Binding/Draft/显式A/B、canonical CLI/Agent配置与服务绑定均为准备的已交前提；不计本次新交入口，不重跑旧网页矩阵，不构建VM平台。失败探索资源也完整保留，包含 `.local/r-2890755821/`（服务fixture尚不支持restart）、`.local/r-3276462778/`（默认进程日志格式匹配修正前）；不将失败运行算PASS。
 
 最终执行收口：产品提交 `a4ba17a7`、`5dd21f90`，只写授权前9产品/测试路径的6个实际必要路径及本任务执行段；合同段与冻结 `2a0b48b0`逐字相同，其他原语业务只读，文档额外差异仅来自已授权PM文档cherry-pick/框架main正常merge。`git diff --check`通过；无额外分支/PR、业务删除或新caller能力宣告。测试临时目录需要短路径时用本人 `/tmp/pm1805-t` symlink指向assigned `.local/tmp`，测试后删除alias；工具/fixture/cache实际bytes仍在assigned.local。生产场景保留资源与日志完整，宿主本人临时unit/canonical配置绑定/alias均清理；定向兼容检查没有重跑旧网页/全量lint/覆盖率/旧错误矩阵。
+
+
+### PM 独立验收
+
+Worker 产品 `a4ba17a7` / `5dd21f90` 及证据 `7bbba4d2` 集成为 PM 固定 head `d774c1af`；产品目录与 Worker 提交逐字一致。PM 初验 `99248d3a` 已证明两个不确定接缝（35.66s PASS），随后要求同一场景改用实际 canonical `cmd/xnode-agent` 进程，Worker 回执 #579 并完成；没有扩路径或重跑网页矩阵。
+
+PM 在 `d774c1af` 独立运行上列真实场景，27.83s PASS、0 Skip，日志 `.local/pm10-1805/pm-final-production.log`，完整 fixture/DB/真实 Core 与 Agent 日志保留 `.local/r-4140095427/`。正常 Controller HTTP→Task→SSH/SFTP→CLI/UDS→Agent→官方 Xray 建立来源 revision `c9a36c0a4f90151d0f39b46970656425`。真实双协议多轮流量、Controller 停止后的最近 B 和本地 expiry、并发两次 Push 与周期共用 owner、独立缺文件请求 failed/unknown/空运行 ID、Agent 重启实际更换 Core boot、缺源/旧四字段 unavailable 但 snapshot/完整 Apply 可用全部通过。
+
+离线 A 由真实业务累积到 `70828`（quota `69076`）；同库 Node lifetime 两通道 `34988/35840`、cycle `70828`，两个业务 handler 被移除，管理 API/SSH snapshot 保留，新 Apply 重施加 A。真实 HY2 替换/重启后 DB trigger 制造一处限制记录失败：原报告保 `replace_hysteria_users/restart_active`、已提交 drop/expires 行与原 cause；唯一恢复实际新 PID 后同因失败，`Complete=false`。日志只有一条该 partial 周期事件，撤 trigger 与独立前置拒绝后，后续 ticks 的 boot/counter 不变；成功新 Push 才恢复自动运行。最后安装中 SIGTERM 正常排空 owner/handlers，进程/socket 消失，DB 可重开。服务管理隔离与已准备输入边界同上。
+
+来源配对定向测试 `TestReadTrafficRuntimeBundlePairsSourceAndCurrentRestrictions` 在同一 head PASS（0.033s）；同库当前 quota/B 与旧 Bundle 不同仍合法，身份/API/maps 错配拒绝，旧四字段读取业务保留。Worker 的 5 项既有入口/来源兼容检查已核日志，不重复全旧矩阵。PM 审查最小 diff、依赖方向和数据闭环：Node 不导入 Controller/compiler；原 ApplyService/Previous=nil、错误恢复及旧 collection 原语保持，收据仅连续 caller 局部存续，退出 DB defer 在 owner/handlers 排空之后。
+
+领域/ARCHITECTURE/STATUS 与 catalog 必要事实随本产品 PR 原位更新。机械核准精确 20 路径允许集内实际 17 路径、11 catalog 行的授权字段及镜像、六新边/一替换，其他行/边/永久 owner 不变；`git diff --check`通过。未授权的非 caller 镜像及 Bootstrap/F12/unknown 债仍按上文 owner 交接。Zcode 自然收口时八个公开 Issue/PR 队列仍为空；本包 composition/生命周期/enforcement 不适合外派，没有拆无独立价值的小包。角色 accept/archive、产品 merge 和资源终态在原 Issue/tracking 终包中按实际完成记录，不预写于此。
