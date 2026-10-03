@@ -103,6 +103,8 @@
 
 ## 当前状态
 
+[#1825 全局 Client 列表](workers/client-list-workspace.md) 接通同库 repository/service/bodyless `GET /api/v1/clients` 与既有 `/clients`：完整八字段、ID 升序、空数组，识别行只展示 ID/name/email；首次、显式刷新与创建成功重读，明确选择真实 ID 后沿原 Get 进入身份/Binding/B 工作区。刷新与错误保留当前目标及未提交输入，迟到列表/身份回包隔离；纯读无默认状态、filter/search/pagination、自动选择或 Push/poll。PM04-1825 已独立亲验正常 executable 的嵌入 SPA、HTTP/SQLite 网页创建两个 Client、刷新、同库进程/页面重开、不同 ID 的原 Binding/B 目标和真实网络错误保输入，见[验收](workers/client-list-workspace.md#pm独立验收与交付)。旧 #206/PR207 有效空 filter/纯读/排序/空集成果已适配 current 八字段完整承接；旧 Update/Delete 栈及 PR217 所需 ref 保全。唯一产品 PR、Worker 验收归档与资源回执只取 [1825](https://github.com/wcyws/xui/issues/1825) / [tracking830](https://github.com/wcyws/xui/issues/830)；不计全 C29-F08，永久 ownership 不变。
+
 [#1801](workers/client-binding-workspace.md) / [唯一PR #1802](https://github.com/wcyws/xui/pull/1802)接通`/clients`六字段显式创建、按精确ID读取、持久Node/已保存Draft入站选择、明确Enabled/Disabled与完整Binding保存重读。同一身份在双Node独立关联，原Xray页由用户显式重新compile消费真实身份。F04仅调用F16；F30精确三字段必填，false/[]有效，时间保留F16真实readback。PM04已独立亲验嵌入SPA→正常Controller/SQLite→双Node保存/重读/进程重开→真实VLESS/HY2 JSON/stat/maps及错误恢复；唯一Worker已自然返回并经PM验收，最终Git/Role资源回执只见[#1801](https://github.com/wcyws/xui/issues/1801)与[tracking #830](https://github.com/wcyws/xui/issues/830)。本包不等于全C29-F08，永久ownership不变。
 
 [Tracking #830](https://github.com/wcyws/xui/issues/830) 保存任务生命周期。[文档清理 #1298](https://github.com/wcyws/xui/issues/1298) 已结束。[#1411 C01-F19](workers/c01-f19-list-bindings-by-client-current.md) 的唯一产品 [PR #1413](https://github.com/wcyws/xui/pull/1413) 交付按全局 Client 只读枚举完整节点绑定的 repository provider，含 disabled、按 node_id 排序；C09-F03 仍是计划 caller，PM10 [C09-F07 #1419](../PM10/workers/c09-f07-client-node-view.md) 已在 [PR #1423](https://github.com/wcyws/xui/pull/1423) 真实调用本 provider。PM 验收固定实现提交 `7ab8ea9b19db65bf234b3ae43d5255f4ffa790b1`，正式 Worker `01a0d230-6154-7322-b603-b8b2af706ecf` 已自然完成；实际配置、文档同步、验证和生命周期回执见任务文件与 tracking。已实现能力与证据如下，不能按旧起步顺序重复派遣。
@@ -120,7 +122,7 @@
 | C02-F26 / C02-F27 | [POST client](workers/C02-F26.md) / [GET client](workers/C02-F27.md)，均含真实装配 | [#1059](https://github.com/wcyws/xui/pull/1059) / [#1055](https://github.com/wcyws/xui/pull/1055) |
 | C09-F04 / C02-F30 / C29-F08身份关联子集 | [真实Client/Binding网页、同库保存重读与Compiler消费](workers/client-binding-workspace.md#pm独立验收与交付) | [#1802](https://github.com/wcyws/xui/pull/1802) |
 
-本表之外的 Client 更新/删除/全局列表、独立绑定Get/Delete、partial绑定编辑服务与其余REST adapters尚未交付。本包完整Binding保存与Draft GET重读已接通，不计这些未来接口完成。旧 Zcode PR 不等于 main 交付，本次不处置它们。
+本表之外的 Client 更新/删除/全局列表、独立绑定Get/Delete、partial绑定编辑服务与其余REST adapters尚未交付。全局列表正在 #1825 的一个完整产品任务中推进；完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，只有 #1825 明确授权的 206/207 在成果完整承接后收口，其他旧栈保全。
 
 ### C01-F19 下游交接
 

@@ -28,8 +28,27 @@ export function ClientsPage() {
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [created, setCreated] = useState(false);
+  const [list, setList] = useState<GlobalClient[] | null>(null);
+  const [listLoading, setListLoading] = useState(true);
+  const [listError, setListError] = useState<ApiError | null>(null);
+  const listRequest = useRef(0);
+  const lifetime = useRef(0);
   const request = useRef(0);
-  useEffect(() => () => { request.current++; }, [api]);
+  async function reloadList() {
+    const token = ++listRequest.current;
+    setListLoading(true);
+    setListError(null);
+    const result = await api.listClients();
+    if (token !== listRequest.current) return;
+    if (result.ok) setList(result.value);
+    else setListError(result.error);
+    setListLoading(false);
+  }
+  useEffect(() => {
+    setList(null);
+    void reloadList();
+    return () => { request.current++; listRequest.current++; lifetime.current++; };
+  }, [api]);
 
   function changeTarget(id: string) {
     request.current++;
@@ -40,15 +59,16 @@ export function ClientsPage() {
     setPending(null);
     setCreated(false);
   }
-  async function loadIdentity(event: FormEvent, create: boolean) {
-    event.preventDefault();
+  async function loadIdentity(create: boolean, clientId = lookupId) {
+    const currentLifetime = lifetime.current;
     const token = ++request.current;
     setIdentity(null);
     setNodeId('');
     setError(null);
     setCreated(false);
     setPending(create ? 'Creating identity' : 'Reading identity');
-    const result = create ? await api.createClient(input) : await api.getClient(lookupId);
+    const result = create ? await api.createClient(input) : await api.getClient(clientId);
+    if (create && result.ok && currentLifetime === lifetime.current) void reloadList();
     if (token !== request.current) return;
     if (result.ok) {
       setIdentity(result.value);
@@ -59,10 +79,30 @@ export function ClientsPage() {
   }
   return <>
     <PageHeader title="Clients" subtitle="Create or read a global identity, then save its independent node and inbound bindings." />
+    <section className="panel" aria-label="Saved Client list">
+      <div className="draft-actions">
+        <h2>Saved Clients</h2>
+        <button type="button" disabled={listLoading} onClick={reloadList}>Refresh Clients</button>
+      </div>
+      <p className="muted">Select a saved Client to read its complete identity and manage its independent Binding and B policy.</p>
+      {listLoading ? <Spinner label="Loading saved Clients…" /> : null}
+      <OperationError error={listError} />
+      {!listLoading && !listError && list?.length === 0 ? <EmptyState>No saved Clients.</EmptyState> : null}
+      {!listLoading && !listError && list && list.length > 0 ? <table className="node-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+        <tbody>{list.map((client) => <tr key={client.id}>
+          <td className="mono">{client.id}</td><td>{client.name}</td><td>{client.email}</td>
+          <td><button type="button" aria-label={`Select Client ${client.id}`} onClick={() => {
+            changeTarget(client.id);
+            void loadIdentity(false, client.id);
+          }}>Select</button></td>
+        </tr>)}</tbody>
+      </table> : null}
+    </section>
     <section className="panel client-workspace" aria-label="Identity workspace">
       <h2>Global identity</h2>
       <p className="muted">Fill all six fields explicitly. Client ID, display email, protocol credentials and statistics identity are separate values.</p>
-      <form aria-label="Create identity" onSubmit={(event) => loadIdentity(event, true)}>
+      <form aria-label="Create identity" onSubmit={(event) => { event.preventDefault(); return loadIdentity(true); }}>
         <fieldset disabled={!!pending} className="client-fields">
           {identityFields.map(([key, label]) => <label key={key}>{label}
             <input aria-label={label} type={key === 'hy2_auth' ? 'password' : 'text'} value={input[key]} required
@@ -71,7 +111,7 @@ export function ClientsPage() {
         </fieldset>
         <button type="submit" disabled={!!pending || identityFields.some(([key]) => input[key] === '')}>Create identity</button>
       </form>
-      <form aria-label="Read identity" className="client-lookup" onSubmit={(event) => loadIdentity(event, false)}>
+      <form aria-label="Read identity" className="client-lookup" onSubmit={(event) => { event.preventDefault(); return loadIdentity(false); }}>
         <label>Exact Client ID
           <input aria-label="Exact Client ID" value={lookupId} required onChange={(event) => changeTarget(event.target.value)} />
         </label>

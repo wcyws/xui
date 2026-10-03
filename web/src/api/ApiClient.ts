@@ -68,6 +68,7 @@ export interface ApiClient {
   compileDraft(nodeId: string): Promise<Result<DraftCompilation>>;
 
   // --- Global identities and independent complete node bindings ---
+  listClients(): Promise<Result<GlobalClient[]>>;
   createClient(input: CreateClientInput): Promise<Result<GlobalClient>>;
   getClient(clientId: string): Promise<Result<GlobalClient>>;
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>>;

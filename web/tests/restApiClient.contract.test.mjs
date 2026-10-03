@@ -489,6 +489,20 @@ try {
   const clientInput = { id: 'client/exact ?', name: ' Name ', email: 'display@test',
     vless_uuid: '11111111-1111-4111-8111-111111111111', hy2_auth: 'auth', xray_user_stat_identity: 'separate-stat' };
   const globalClient = { ...clientInput, created_at: timestamp, updated_at: timestamp };
+  const secondGlobalClient = { ...globalClient, id: 'client-zulu', name: 'Zulu', email: 'zulu@test',
+    vless_uuid: 'uuid-zulu', hy2_auth: 'auth-zulu', xray_user_stat_identity: 'stat-zulu',
+    created_at: '2026-10-04T01:02:03.123456789Z', updated_at: '2026-10-04T02:03:04.987654321Z' };
+  for (const data of [[], [globalClient, secondGlobalClient]]) {
+    setFetch({ ok: true, request_id: 'client-list', data });
+    assert.deepEqual(await restApiClient.listClients(), { ok: true, value: data });
+    assert.deepEqual(calls, [['/api/v1/clients', { method: 'GET' }]]);
+  }
+  const incompleteGlobalClient = { ...globalClient };
+  delete incompleteGlobalClient.hy2_auth;
+  for (const data of [null, { items: [globalClient] }, [globalClient, incompleteGlobalClient]]) {
+    setFetch({ ok: true, request_id: 'client-list-invalid', data });
+    assert.equal((await restApiClient.listClients()).error.cause, 'invalid_response');
+  }
   setFetch({ ok: true, request_id: 'client-create', data: globalClient });
   assert.deepEqual(await restApiClient.createClient(clientInput), { ok: true, value: globalClient });
   assert.deepEqual(calls, [['/api/v1/clients', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(clientInput) }]]);
@@ -501,7 +515,7 @@ try {
   setFetch({ ok: true, request_id: 'binding-save', data: binding });
   assert.deepEqual(await restApiClient.assignClient(clientInput.id, assignment), { ok: true, value: binding });
   assert.deepEqual(calls, [[`${clientPath}/assign`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(assignment) }]]);
-  for (const invoke of [() => restApiClient.createClient(clientInput), () => restApiClient.getClient(clientInput.id), () => restApiClient.assignClient(clientInput.id, assignment)]) {
+  for (const invoke of [() => restApiClient.listClients(), () => restApiClient.createClient(clientInput), () => restApiClient.getClient(clientInput.id), () => restApiClient.assignClient(clientInput.id, assignment)]) {
     setFetch(backendBody, 503);
     assert.deepEqual(await invoke(), { ok: false, error: { phase: 'fetch', cause: 'backend_error',
       message: backendBody.error.message, code: backendBody.error.code, requestId: backendBody.request_id, details: backendBody.error.details } });
@@ -511,6 +525,7 @@ try {
     assert.equal((await invoke()).error.cause, 'unreachable');
   }
   for (const client of [mockApiClient, unavailableApiClient]) {
+    assert.equal((await client.listClients()).ok, false);
     assert.equal((await client.createClient(clientInput)).ok, false);
     assert.equal((await client.getClient(clientInput.id)).ok, false);
     assert.equal((await client.assignClient(clientInput.id, assignment)).ok, false);

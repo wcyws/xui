@@ -28,3 +28,6 @@ type NodeClientBinding struct {
 	CreatedAt  time.Time
 	UpdatedAt  time.Time
 }
+
+// ClientFilter is the empty all-client list input; it has no business filters.
+type ClientFilter struct{}

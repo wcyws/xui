@@ -128,6 +128,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	services := httpapi.Services{
 		NodeBootstrapper:       bootstrapService,
 		TrafficPolicy:          policyService,
+		ClientListReader:       domainclients.NewClientListReader(clientRepository),
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
 		ClientAssigner:         domainclients.NewClientAssigner(clientRepository),

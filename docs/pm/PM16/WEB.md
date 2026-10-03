@@ -4,7 +4,7 @@ React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
-Client identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, and explicit Node A/Client B policy editors. Other client
+the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, and explicit Node A/Client B policy editors. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -67,8 +67,9 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `listTaskRecords` / independent Tasks | `GET /api/v1/tasks?limit=20` | Nine-field `TaskRecord[]`; opaque kind/payload, no rich Task conversion |
 | `pushNodeConfig(nodeID)` / Deployments | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`, JSON `{}` only | HTTP 202 complete queued `TaskRecord`; retain `data.id` |
 | `getTaskRecord(taskID)` / Deployments and Nodes manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
+| `listClients()` / Clients initial/explicit Refresh/create-success read | Bodyless `GET /api/v1/clients`, no query | Complete eight-field GlobalClient array, ID ascending, empty `[]`; identification rows show only ID/name/email |
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
-| `getClient(clientID)` / Clients exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
+| `getClient(clientID)` / Clients explicit list selection or exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
 | `getClientTrafficPolicy` / `patchClientTrafficPolicy` / Clients explicit B editor | `GET/PATCH /api/v1/clients/{id}/traffic-policy` | Central B policy; PATCH retains per-Node partial/unknown and no-target result |
@@ -79,7 +80,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 
 Each invocation performs one fetch. GETs are bodyless; only the independent
 Tasks list adds the fixed query above. System requests kernels only after explicit
-Node selection or manual Refresh. Clients create, exact-ID read and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
+Node selection or manual Refresh. Clients read the list initially and after a successful create; list Refresh, row selection, create, exact-ID read and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
 explicit user actions. Xray Save, Reload saved Draft, Validate, and Compile preview
 are explicit actions; validate/compile consume centrally saved data. There is no application retry, polling, replay or mock fallback.
 The REST client still delegates `getNode`, `getXrayConfig`, and rich
@@ -139,7 +140,20 @@ owns the exact contract and PM's independent production browser/VM proof;
 
 ## Client identity/Binding workspace
 
-`/clients` uses the production REST provider. Users explicitly enter Client ID,
+`/clients` reads the complete persisted global Client list through bodyless GET.
+Rows identify each Client by ID/name/email; explicit selection uses its actual ID
+through the original Get before opening identity/Binding/B. Initial load, manual
+Refresh and successful create reread the list; no automatic selection or polling.
+Loading, empty and errors remain distinct. List refresh/failure preserves the current
+target, creation inputs and unsaved Binding/B edits; separate request tokens and
+lifetime invalidate late list/Get/create results. The [list task](../PM04/workers/client-list-workspace.md#pm独立验收与交付)
+records PM independent embedded-SPA/normal-Controller/SQLite proof: two browser-created
+Clients, eight fields/Get agreement, ID order, refresh, same-DB process/page reopen,
+different original Binding/B targets and a real network outage retaining inputs.
+Only Node/credential, an unconfigured Draft and saved Binding/B target facts were
+prepared after browser creation; Compiler/SSH/A-B execution use prior evidence.
+
+Users explicitly enter Client ID,
 display name/email, VLESS UUID, HY2 auth and Xray stat identity, or read an exact
 Client ID. The page displays all persisted values and times. Saved Node selection
 uses the real list; inbound checkboxes use that Node's saved Draft. A new Binding
@@ -164,7 +178,7 @@ and maps, real 409/404 and existing compiler 500/INTERNAL_ERROR, explicit correc
 and successful recompile. Only Node and explicit saved Draft/Core/API prerequisites
 were prepared; no Client/Binding was preseeded. SQLite verifies unchanged
 Draft/version/applied, Traffic, Task/revision. Component HTTP fixtures are separate
-from this production proof. Global list/identity update/delete, partial/delete/reset
+from this production proof. Identity update/delete, partial/delete/reset
 Bindings and B quota/expiry/contributions/synchronization remain outside this subset.
 
 ## Typed Draft workspace
@@ -215,7 +229,7 @@ inputs are disclosed and do not prove Bootstrap or Node application.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push
   and exact Task results; its original rich history provider is still unavailable.
-  Full protocol forms, Client global list/identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Diff/Revision/Rollback and rich logs/stream remain product goals;
+  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Diff/Revision/Rollback and rich logs/stream remain product goals;
   the separate Xray workspace connects typed JSON editing/save/read/validation/compile only.
 
 See [PM16 current](README.md),
@@ -225,6 +239,7 @@ See [PM16 current](README.md),
 [saved-config Push contract and evidence](workers/saved-config-push-ui.md),
 [Draft workspace contract and evidence](workers/draft-workspace-ui.md),
 [Client/Binding workspace contract and evidence](../PM04/workers/client-binding-workspace.md),
+[Global Client list contract and evidence](../PM04/workers/client-list-workspace.md),
 [Dashboard REST evidence](workers/dashboard-rest-consumer-629.md), and
 [production artifact evidence](workers/web-production-artifact-656.md).
 

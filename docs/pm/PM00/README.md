@@ -25,7 +25,7 @@ BuildController 用原同DB Node repository/HostKeyProvider/唯一SSH manager装
 
 ## Bootstrap 共享Task接线 #1813
 
-BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。该片新增POST后router为27条；#1817增加信任确认后当前28条。StartController先分别RecoverInterrupted(Push/Bootstrap)，再一次Start共享Dispatcher；退出先取消排空，再关SSH/DB。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher。Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
+BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。该片新增POST后router为27条；#1817增加信任确认后为28条；#1825全局Client列表接入后当前29条。StartController先分别RecoverInterrupted(Push/Bootstrap)，再一次Start共享Dispatcher；退出先取消排空，再关SSH/DB。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher。Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
 
 ## 任务目标
 
@@ -116,9 +116,11 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 ## 当前状态
 
+[#1825 全局 Client 列表](../PM04/workers/client-list-workspace.md) 由 integrating PM04 在原同一已迁移 DB 的 `clientRepository` 上构造 `NewClientListReader` 并注入 `Services.ClientListReader`，router 新增 bodyless `GET /api/v1/clients`（28→29 routes）。repository/service/HTTP/真实 `/clients` 列表选择已连通，原 Create/Get/assign/B 与 API/SPA、资源生命周期保持；不新建 DB/迁移、默认状态或后台消费者，不依赖 optional polling。PM 亲验正常 executable 嵌入 SPA/SQLite 的真实创建、刷新、同库重开、不同 ID 原目标与网络错误保输入，见[验收](../PM04/workers/client-list-workspace.md#pm独立验收与交付)。永久平台 owner 仍 PM00；精确 Git/Role 收口取原 Issue。
+
 [#1809 / PR #1810](https://github.com/wcyws/xui/pull/1810)由integrating PM10在同一生产polling装配中复用caller DB、原贡献repo、B/Binding reader与共享SSH，接通F11提交后F12；默认30秒串行scheduler与Controller资源/启动边界不变。逐Node保存/适用/执行事实由Store消费，完整合同与真实双Node独立验证见[唯一任务](../PM10/workers/client-eligibility-sync.md)。永久平台owner仍PM00。
 
-[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04新增`POST /api/v1/clients/{id}/assign`，该片router为22条route（#1811四条策略接口接入后当前26条）；`BuildController`用现同库clientRepository构造`clients.NewClientAssigner`并注入Services，不新建DB/迁移或旁路writer。六字段创建/按ID读取、完整Binding保存重读与原Compiler已有生产网页consumer；PM亲验正常Controller嵌入SPA、同库双Node/重开/真实JSON/错误恢复，无Draft/Traffic/Task/revision写入。精确合同、固定head与最终Role/Git回执只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)；永久平台owner仍PM00，不扩大为Bootstrap/节点应用或全C29-F08完成。
+[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04新增`POST /api/v1/clients/{id}/assign`，该片router为22条route（#1811四条策略接口接入后该片为26条）；`BuildController`用现同库clientRepository构造`clients.NewClientAssigner`并注入Services，不新建DB/迁移或旁路writer。六字段创建/按ID读取、完整Binding保存重读与原Compiler已有生产网页consumer；PM亲验正常Controller嵌入SPA、同库双Node/重开/真实JSON/错误恢复，无Draft/Traffic/Task/revision写入。精确合同、固定head与最终Role/Git回执只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)；永久平台owner仍PM00，不扩大为Bootstrap/节点应用或全C29-F08完成。
 
 本次跨域接入由 integrating PM07 [#1789 / PR #1790](https://github.com/wcyws/xui/pull/1790) 完成生产 Push/Task 与 applied 的实现和独立真实链验证，永久平台 owner 仍为 PM00；正式 Worker与最终收口只在 [PM07当前入口](../PM07/README.md#当前状态) 维护，下列 #1456 等记录保留各自证据边界。
 
