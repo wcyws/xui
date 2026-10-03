@@ -109,7 +109,7 @@
 
 PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
 
-当前权限纠偏：v0.1.2公开路径新CLI实际0700，尚未满足冻结0755；PM合并后读完日志才发现，#1813保持未delivered。已授权[#1815最小纠偏](workers/bootstrap-cli-mode.md)，旧Worker/旧资产不恢复或覆写；实际断言完成后再整体交付。
+权限纠偏已由[#1815](workers/bootstrap-cli-mode.md)/PR1816补齐：[v0.1.3正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.3)在同次真实HTTP/systemd验收中逐项断言CLI/Agent/Core0755、配置0600及managed终态。仅新建CLI显式chmod，原Push证明复用。v0.1.2在umask077下CLI0700及PM合并后才发现权限遗漏的事实保留；旧版本资产不变，未增加已有安装修权限能力。
 
 ## 当前状态
 

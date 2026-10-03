@@ -73,3 +73,12 @@ ok      github.com/wcyws/xui/internal/node/install    0.252s
 ```
 
 累计只有两代码路径及本task追加证据；`git diff --check`通过。最终证据提交仅改本task，产品树等于上述GREEN生产提交，不因文档重复测试。Worker返回顺序提交及终包exact HEAD到原PM消息箱后自然final，不创建PR/repo/发行、不操作宿主服务或原Debian VM。此结果只交付权限修复；新公共H/R/版本、真实HTTP同次权限断言和完整能力收口仍由PM独立完成。
+
+
+## PM独立固定H与真实发行验收
+
+PM在clean H `618a49fb915d917a04466f7c380045154acd5490`独立复跑cmd/xnode和internal/node/install成功，公开CLI077回归实际mode0755；只3行生产差异，无原行为删除。相同脚本构建amd64/arm64四资产并发布公共v0.1.3，R `6cddcf42c74fa64a3ae4d9ce4bc6100a621cbeb3`，release402432315；匿名API/manifest摘要与按R读取metadata原字节已核。
+
+2026-10-03实际Debian12 amd64/systemd HTTP Bootstrap Task `5d61e4d1f116d11828c5b322b8309f9e`得到succeeded/completed/15/managed。同次验收脚本直接读取且断言三个二进制0755、两个配置0600/root、Core/Agent enabled/active、两个v0.1.3版本即时退出，并读fresh health/snapshot；管理listener19813，running_config null。PM在merge/accept之前逐项读取全部权限结果。原v0.1.2有效后续显式Push证据复用；没有声称arm64真实运行。
+
+新候选通过后同六asset ID/URL/size/digest转正式，旧tag/assets不变、源码fresh PRIVATE。纠偏PR1816；后续文档提交不改变H产品树。本地独立证据 `.local/pm03-1813/correction1815/{fixed-tests.log,public-prerelease-proof.json,http-bootstrap-proof.log,installed-permissions.log,bootstrap-terminal.json,public-final.json}`。前次遗漏记录保留，合并/新Worker自然final-accept-archive及资源实际收口由Issue终包记录，不预写。

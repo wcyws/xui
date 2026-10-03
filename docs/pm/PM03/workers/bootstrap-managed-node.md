@@ -409,6 +409,9 @@ PM已创建PUBLIC `wcyws/xui-releases`，初始metadata仓库commit `c73416cd7b8
 PM本地证据在assigned `.local/pm03-1813/`的`public-v0.1.2-proof.json`、`public-v0.1.2-final.json`、`controller/bootstrap-{accepted,terminal}.json`、`controller/push-terminal.json`、`vm/public-postpush-proof.log`；fixture key/DB仅本地。固定代码与实际范围已核，无获准产品债。文档后续提交只同步事实，不改变H的产品树；产品merge、Worker自然final/accept/archive及精确资源终态在Issue终包追加，不预写尚未发生的动作。
 
 
-### 最终权限读回纠偏 #1815（当前未delivered）
+### 最终权限读回纠偏 #1815
 
 PM在merge/旧Workeraccept后核最终权限日志，发现公开路径umask077使新CLI实际0700，未满足本task0755；原管理/Push执行事实保留，权限验收遗漏不掩盖。#1813已重新打开。按Supervisor明确授权，原PM负责[唯一最小纠偏task](bootstrap-cli-mode.md)/#1815的新PR和新Worker，旧accepted角色不恢复，旧v0.1.2/assets不变。只修新建CLI显式mode及077回归；新固定H/公共版本在merge/accept前真实HTTP同次断言CLI/Agent/Core0755及config0600，随后整个能力一并收口。
+
+
+纠偏验收：PR1816固定源码H `618a49fb915d917a04466f7c380045154acd5490`，公共metadata R `6cddcf42c74fa64a3ae4d9ce4bc6100a621cbeb3`，新[v0.1.3正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.3) release402432315。匿名API/manifest/metadata关联验证后，原单一干净Debian实例真实HTTP Task `5d61e4d1f116d11828c5b322b8309f9e` succeeded/completed/managed，同次脚本逐项断言CLI/Agent/Core0755和配置0600、root归属、真实systemd enabled/active及两个--version即时退出。PM在merge/accept前已读取每项输出，fresh健康/管理listener/无业务revision仍成立。相同六资产ID/URL/size/digest转正式保持不变；原Push接续证明复用。本地证据 `.local/pm03-1813/correction1815/`，生命周期终包见Issue1815/1813；两架构构建与单架构实跑边界不变。

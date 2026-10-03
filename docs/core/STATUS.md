@@ -28,7 +28,7 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 
 | 能力 | 已交付结果与当前边界 | 合同与证据入口 |
 |---|---|---|
-| Bootstrap 管理接管 | #1813接通已有Node/SSH→HTTP Task→固定公共发行自下载/校验→同源Agent配置/原身份与新counter→真实Core/Agent启动→fresh health/snapshot→managed终态；隔离Debian12 amd64真systemd及后续显式Push已验。源码私有、公共发行H/R分开；两架构构建、单架构实跑。新CLI实际0700与0755合同偏差由[#1815](../pm/PM03/workers/bootstrap-cli-mode.md)纠偏，能力暂未delivered。无业务Draft/A/B自动生成，unknown不重放 | [PM03任务](../pm/PM03/workers/bootstrap-managed-node.md)、[公开发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2) |
+| Bootstrap 管理接管 | #1813接通已有Node/SSH→HTTP Task→固定公共发行自下载/校验→同源Agent配置/原身份与新counter→真实Core/Agent启动→fresh health/snapshot→managed终态；隔离Debian12 amd64真systemd及后续显式Push已验。源码私有、公共发行H/R分开；两架构构建、单架构实跑。[#1815](../pm/PM03/workers/bootstrap-cli-mode.md)补齐新CLI显式0755；v0.1.3同次真实HTTP验收已逐项核三项二进制0755/两配置0600和managed终态，原Push证明有效。无业务Draft/A/B自动生成，unknown不重放 | [PM03任务](../pm/PM03/workers/bootstrap-managed-node.md)、[公开发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.3) |
 | Controller 与基础 API | 启动、SQLite、密钥/HTTPS、嵌入 SPA、Task 读写/列表/重试及 Dashboard 持久快照装配已有实现；不据此宣称所有 UI 流程可用 | [PM00](../pm/PM00/README.md) |
 | 保存、读取、校验与编译 | 真实持久 Draft、绑定读取、typed 聚合、CompileNode、raw patch 保护与 Trace 已被 GET/PATCH/validate/compile 生产入口消费；保存不推进节点已应用状态，编译不保存 Draft | [PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md)、[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)、[校验装配 #1324](https://github.com/wcyws/xui/pull/1324) |
 | 冻结版本与 Bundle | 同次 Frozen、不可变 NodeRevision 持久化/创建、纯 Bundle 组装、四字段 collection 及七字段匹配策略 Bundle/Node 持久接收已交付；版本创建、上传或策略落库不表示节点已应用 | [PM17](../pm/PM17/README.md)、[PM06](../pm/PM06/README.md)、[PM07](../pm/PM07/README.md)、[匹配策略 #1497](https://github.com/wcyws/xui/pull/1497) |
