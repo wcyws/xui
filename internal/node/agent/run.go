@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/deploy"
@@ -95,6 +96,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	})
 	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
 		return fmt.Errorf("register snapshot command: %w", err)
+	}
+	if err := registry.RegisterCommand(contracttraffic.NodeResetCommand, ipctraffic.NewNodeResetHandler(owner)); err != nil {
+		return fmt.Errorf("register Node traffic reset command: %w", err)
 	}
 	if err := registry.RegisterCommand(contractpolicy.NodeQuotaCommand, ipctraffic.NewNodeQuotaHandler(owner)); err != nil {
 		return fmt.Errorf("register Node quota command: %w", err)
