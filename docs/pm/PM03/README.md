@@ -111,7 +111,7 @@
 
 固定 `71fa9033` 已由PM在唯一隔离Debian12.15 amd64 / systemd252实例验证：同源空业务typed编译与官方Core checker、真实Core/Agent unit安装/enable/root启动、fresh health与snapshot管理闭环成立；无source仍unavailable，未产生业务revision/A/B。此前临时配置缺.json的真实失败已最小修复。实际只读目录故障后安全重试保留Node身份及counter整行（含原更新时间），已启动状态重放拒绝unknown，重复首次请求不改文件/PID。此阶段资产为预发行前安装接缝测试而本地传入，不计节点自下载；[产品PR #1814](https://github.com/wcyws/xui/pull/1814)仍为草稿，HTTP/固定发行/最终验收尚未完成。
 
-当前发行阻塞：固定H `23ce39db` 的v0.1.1已核六资产并转prerelease，但fresh确认仓库PRIVATE，匿名API/下载404，真实HTTP Bootstrap503且无Task。PM已向父链请求公共发行可见性/来源裁决；未公开仓库或替换tag/assets，未merge/accept。详见唯一任务末尾当前验收。
+发行来源已获用户裁决（`sup1813-public-artifacts-01`）：源码`wcyws/xui`保持私有，PM创建公共二进制仓库`wcyws/xui-releases`；唯一task v2冻结源码H与公共metadata R的精确关联。旧私有发行/tag/assets不改，原Worker同Session修正resolver/publish；公共发行/HTTP/Push终验及merge/accept尚待完成。
 
 ## 当前状态
 

@@ -2,7 +2,7 @@
 
 ## 冻结版本与正式执行关系
 
-版本 v1，2026-10-03，代码基线 `3dfabd257559fc5de79a5612b84345bf4213a262`。
+当前版本 v2（发行来源裁决见下），初始v1冻结于2026-10-03，代码基线 `3dfabd257559fc5de79a5612b84345bf4213a262`。
 唯一任务 [#1813](https://github.com/wcyws/xui/issues/1813)，[tracking #269](https://github.com/wcyws/xui/issues/269)，唯一产品分支 `codex/pm03-bootstrap-managed-1813`；不另开产品或文档 PR。
 Integrating PM `PM03-1813`，thread `01a100ae-4e18-70e3-9403-830eecf1a3d9`，直接上级 `SUPERVISOR` / thread `01a1002e-a60e-7982-acbf-20be740cdef8`。
 PM assigned `/work/xui/.worktrees/pm03-bootstrap-managed-1813`，初始及当前 `gpt-6-astra/medium`、never/full。
@@ -12,6 +12,21 @@ Worker 初始 `gpt-6-astra/medium`、never/full：发行信任、安装归属/�
 通信只用 `/work/xui/tools/role-mailbox/role-mailbox` 与共享 `/work/xui/.local/role-mailbox/state.sqlite3`，按 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。启动先从 [docs/README](../../../README.md)唯一链完整读取 USER_REQUIREMENTS/DELIVERY，再以本文件作为 Worker route。职责、模型及生命周期只引 [DELIVERY](../../../core/DELIVERY.md)。
 
 本文件冻结可验收行为及允许范围，普通实现方法由 Worker 按当前源码选最短路径。下文来源报告中的“建议”不要求按其函数拆分或增加框架；公开输入、可信来源、真实成功、原兼容、重试和未知边界是必须满足的合同。无获准产品债；不能实现或有关键业务/架构反证时经 Worker→PM→Supervisor处理，不以计划代替实现。
+
+### v2 发行来源裁决（sup1813-public-artifacts-01）
+
+2026-10-03 用户经原Supervisor明确授权：源码仓库`wcyws/xui`继续PRIVATE；由原PM创建并使用专用PUBLIC `wcyws/xui-releases`，只公开最小发行说明、必要发行元数据及四二进制/manifest.json/SHA256SUMS。不得推送私有源码树/Git历史、fixture、凭据或内部验收材料。本节替代下文v1关于固定产品仓库和tag必须指向源码H的假设；其他公开请求、安装、counter、重试、Task/systemd/Push合同不变。唯一产品仍PR1814，唯一原Worker未accepted同Session返修；有效既有systemd证据无需重跑全矩阵。
+
+精确最小关联冻结如下：
+
+- builder在私有clean实现commit **H**构建四资产，manifest继续含version/source_commit=H/四资产名和SHA256。
+- PM-only publish脚本仅向公共`xui-releases`通过Contents API新增`releases/<tag>.json`，内容为该manifest原字节；返回的公共metadata commit为 **R**。不传私有Git对象/树，不做源码mirror。
+- 公共精确tag指向R，Release六资产仍先draft、核API size/digest后才公开显式prerelease。R和H是不同身份，不声称匿名可读私有H。不覆写metadata文件、tag或asset；失败中间状态保留，新修复使用新版本。
+- Controller固定信任根改为`wcyws/xui-releases`维护者发行权限与HTTPS API：解析精确公开release/tag→R，按R读取`releases/<tag>.json`，与已核API digest/size的manifest字节完全匹配；source_commit必须是合法40位H并作为声明来源冻结，四资产名/version/digest仍逐项配对。Plan同时保源码H、metadata R及release/tag/asset IDs/URLs/digests，不误把R当H；私有Task payload可记录R，不改公共Task九字段。
+- 不新增签名平台、通用配置/下载服务、token或公开URL/checksum/arch输入；用户仍只传精确node_release和原Core/API。官方Xray来源保持。
+- PM初始化公共仓库仅最小README；脚本创建本版本metadata R、tag、Release。原私有v0.1.0 draft及v0.1.1 prerelease与tags/assets不改，不能计公开证明。公共首个候选使用新版本，建议v0.1.2；固定H完整构建后匿名API+真实Node下载/HTTP Task终态及后续显式Push，通过后同资产转正式并合并原PR。
+
+本次修正限原68路径内resolver/publish及必要测试/任务/API/ARCHITECTURE/current事实；公共仓库另仅上述授权文件与资产。PM负责执行公共仓库初始化/正式发布，Worker只实现/构建。该裁决已消除PRIVATE来源选择阻塞，仍不等于能力交付。
 
 ### 适用 canonical 与直接依赖
 
@@ -367,7 +382,7 @@ PM 在固定集成 H `b737c019` 执行 `publish.sh v0.1.0 H` 后，精确tag、d
 Worker只执行从修后脚本抽取的两个GET片段，真实读取v0.1.0得到ID `402412660`、draft=true及预期六资产/API SHA256；语法与diff检查通过，未执行任何发布/编辑。只读证据在 `.local/bootstrap-proof/draft-read-proof.log`。PM集成新H后用全新v0.1.1发行，旧候选不变。
 
 
-### PM 固定 head 验收与当前发行阻塞
+### PM 固定 head 验收与v1发行阻塞证据
 
 PM独立固定H `b737c01976415b8ba2bb2c8ec01b4ceec7ca93e4`完成Bootstrap/HTTP/app/Push兼容/安装/CLI定向测试及四资产测试；51实际改动路径全在67+父链补授1范围，36 CSV行/MD节仅授权字段变化，20完整调用边精确追加、旧边不删，initial_counter.go无diff。发布脚本返修后H为 `23ce39dbe3263d586932dbcb9000b01a0a91d860`，产品Go代码相同；PM重建该H Controller。
 
