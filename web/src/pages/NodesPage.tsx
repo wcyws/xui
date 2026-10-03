@@ -1,10 +1,13 @@
 /** Nodes page: render every persisted node returned by the production API. */
 
+import { useState } from 'react';
+import { NodeQuotaEditor } from '../features/traffic/NodeQuotaEditor';
 import { useNodes } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, PageHeader, Spinner } from '../components';
 
 export function NodesPage() {
   const { loading, error, data } = useNodes();
+  const [selected, setSelected] = useState('');
 
   return (
     <div className="page">
@@ -21,7 +24,7 @@ export function NodesPage() {
         <table className="node-table">
           <thead>
             <tr>
-              <th>ID</th>
+              <th>ID</th><th>Traffic policy</th>
               <th>Alias</th>
               <th>Host</th>
               <th>SSH port</th>
@@ -33,7 +36,7 @@ export function NodesPage() {
           <tbody>
             {data.map((node) => (
               <tr key={node.id}>
-                <td className="mono">{node.id}</td>
+                <td className="mono">{node.id}</td><td><button onClick={() => setSelected(node.id)}>编辑 A · {node.id}</button></td>
                 <td>{node.alias}</td>
                 <td className="mono">{node.host}</td>
                 <td>{node.sshPort}</td>
@@ -45,6 +48,7 @@ export function NodesPage() {
           </tbody>
         </table>
       ) : null}
+      {selected && data?.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} /> : null}
     </div>
   );
 }

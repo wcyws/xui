@@ -9,6 +9,7 @@
 import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
+  NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -27,6 +28,11 @@ const unavailable = <T>(): Promise<Result<T>> =>
 
 class UnavailableApiClient implements ApiClient {
   readonly kind = 'unavailable' as const;
+  async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return unavailable(); }
+  async patchNodeQuota(_id: string, _patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return unavailable(); }
+  async getClientTrafficPolicy(_id: string): Promise<Result<ClientTrafficPolicy>> { return unavailable(); }
+  async patchClientTrafficPolicy(_id: string, _patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return unavailable(); }
+
 
   getDashboardSummary(): Promise<Result<DashboardSummary>> {
     return unavailable();
