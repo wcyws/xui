@@ -122,7 +122,7 @@
 
 Integrating `PM09-1823`，直属SUPERVISOR；[能力 #1823](https://github.com/wcyws/xui/issues/1823)、[tracking #805](https://github.com/wcyws/xui/issues/805)。唯一分支 `codex/pm09-runtime-confirmation-1823` 从 `d8a8c93c795bd18d8631279094f10b239f6e26ea` 推进，同产品PR闭合同owner只读provider→snapshot/CLI/SSH/parser→PM07 Task/applied；永久owner不变。完整行为、41候选路径、15行catalog字段、当前限制/连续来源门槛与最小真实证明见[唯一任务](workers/runtime-confirmation.md)。
 
-计划先证owner/官方Core/parser/PM07关键接口，再闭合真实丢channel场景与当前A/B、到期未执行及重启unknown；最后PM fixed-head亲验、current/catalog同PR和完整生命周期。PM实际Astra/medium never/full；唯一正式Worker由PM按该合同创建、独占管理，启动回执与精确版本落tracking。本任务完成前不宣称unknown确认能力已交，不恢复历史角色。
+计划先证owner/官方Core/parser/PM07关键接口，再闭合真实丢channel场景与当前A/B、到期未执行及重启unknown；最后PM fixed-head亲验、current/catalog同PR和完整生命周期。PM实际Astra/medium never/full；唯一正式 `WORKER-PM09-1823` / thread `01a10247-bdbb-71d3-aeae-380be7a932f5` 已在detached合同head启动，实际Astra/medium never/full、非空turn与独立列表可见均已核；PM独占管理，精确回执在tracking。本任务完成前不宣称unknown确认能力已交，不恢复历史角色。
 
 ## 当前领域合同（2026-09-12）
 
