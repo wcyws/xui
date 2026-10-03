@@ -331,3 +331,9 @@ STATUS只修改Bootstrap/Dispatcher能力事实，保全/协作段、c002 refs/b
 命令：`XRAY_BINARY="$PWD/.local/bootstrap-proof/xray" go test -mod=readonly -count=1 ./internal/node/agent -run '^(TestBootstrapManagementHealth|TestRunAgent|TestHealthService|TestAgentHealthBoundary|TestSystemdXrayProbe|TestLoadAgentConfig)' -v`；通过。`go test -mod=readonly -count=1 ./internal/node/install ./cmd/xnode ./cmd/xnode-agent` 通过，包含无配置 chroot 内 Agent `--version` 两秒内退出。原 init 缺新增 Core/API 时保旧行为和失败 stdout，counter/fallback未改。初始全 agent 测试命中既有需专用双节点/Controller fixture 的测试，未将缺 fixture 当产品失败；本片采用上述实际受影响定向验证。日志在 Worker `.local/bootstrap-proof/`。
 
 下一片仍需安装归属/可信资产/Core生产启动组合及 HTTP/Task/发行脚本；PM 的真实 Debian systemd VM 专属操作权保持，首片不宣称完整 Bootstrap 交付。
+
+### Worker Node 安装组合
+
+内部固定命令 `xnode bootstrap-managed --json` 消费同次完整 JSON stdin，增加 `task_id/retry_of?/plan_id/cli_sha256/agent_sha256` 作为私有可信计划关联。它在版本执行前核三资产 digest，独占 Bootstrap 锁/输入归属，拒绝已有文件和未知/活动服务；官方 archive 仅提取已校验包内的 xray，校版本后不覆盖发布。公开 InitNodeDetailed 后调用原 TestConfig、StartConfiguredCore、enable/Agent start、fresh UDS health/snapshot，保实际阶段/动作与未知边界。Core 版本目录使用 Go archive/zip，不要求节点预装 unzip。
+
+本地 `go test -mod=readonly -count=1 ./internal/node/install ./cmd/xnode` 通过；`XRAY_ARCHIVE="$PWD/.local/bootstrap-proof/Xray-linux-64.zip" go test -mod=readonly -count=1 ./internal/node/slots -run '^TestInstall(Core|OfficialCore)' -v` 证明错 digest 不进入安装、官方 archive→版本执行→独占发布、相同已验证文件复用及拒替换变化文件。首次业务冲突/显式停止态归属重试/已尝试启动后拒重放已定向验证。组合真实 systemd 仍交 PM 固定提交实跑，不以本地隔离结果代替。

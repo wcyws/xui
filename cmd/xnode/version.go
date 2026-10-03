@@ -71,6 +71,8 @@ func run(args []string) error {
 		return cmdDetect(args[1:])
 	case "init":
 		return cmdInit(args[1:])
+	case "bootstrap-managed":
+		return cmdManagedBootstrap(args[1:])
 	case "bootstrap":
 		return cmdBootstrap(args[1:])
 	case "upgrade":

@@ -212,3 +212,5 @@ caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy�
 - [n08-f06-reconcile-limits-stage-1721](workers/n08-f06-reconcile-limits-stage-1721.md)
 - [n08-f06-restore-stage-1731](workers/n08-f06-restore-stage-1731.md)
 - [n08-f06-validate-stage-1741](workers/n08-f06-validate-stage-1741.md)
+
+#1813 的管理初始安装由 [Bootstrap唯一任务](../PM03/workers/bootstrap-managed-node.md) 接入：`slots.InstallCore` 先核官方 archive digest、仅提取 xray、版本匹配后独占发布版本目录；`InstallInitialCore` 用原 TestConfig 检查同次 Compiler JSON，再不覆盖发布唯一配置并调用原 StartConfiguredCore。归属/停止态与执行窗口由 Bootstrap caller持有，首次管理不写 RunningConfig、TrafficPolicy 或 confirmed Bundle，不调用业务Apply/F05；后续业务仍沿原显式Push。真实 systemd/发行整体验收按该任务证据，不由构建或provider单测推定。
