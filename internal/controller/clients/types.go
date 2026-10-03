@@ -31,3 +31,17 @@ type NodeClientBinding struct {
 
 // ClientFilter is the empty all-client list input; it has no business filters.
 type ClientFilter struct{}
+
+// ClientPatch carries only explicitly supplied mutable identity fields.
+type ClientPatch struct {
+	Name      *string
+	Email     *string
+	VLESSUUID *string
+	HY2Auth   *string
+}
+
+// ClientUpdate is committed central identity and its actual binding scope.
+type ClientUpdate struct {
+	Client          GlobalClient
+	AffectedNodeIDs []string
+}

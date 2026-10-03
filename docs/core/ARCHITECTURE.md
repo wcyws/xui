@@ -97,7 +97,9 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
-PM04 的显式身份创建/按 ID 读取与完整 Binding assign 已由同库 Controller 装配及 `/clients` 消费；Binding 只经自身 repository 保存节点/入站关联与明确 Enabled，不调用 Draft patch，不隐式创建 B 策略。网页重读中心状态，用户进入原 Xray 工作区显式重新编译；保存、编译和实际 Push 各自独立。
+PM04 的显式身份创建/按 ID 读取/四字段身份更新与完整 Binding assign 已由同库 Controller 装配及 `/clients` 消费；Binding 只经自身 repository 保存节点/入站关联与明确 Enabled，不调用 Draft patch，不隐式创建 B 策略。网页重读中心状态，用户进入原 Xray 工作区显式重新编译；保存、编译和实际 Push 各自独立。
+
+本题同一 transactor/clientRepository 构造 ClientUpdater 注入 Services，router 注册原子四字段 PATCH。更新与全部 Binding 范围读取共用现 WithTx/GetTx/UpdateTx/ListBindingsByClientTx；保存不改稳定 ID/stat/created_at、Binding/A/B 或 applied，不发 SSH/Push。原 Compiler 仍读取真实持久身份；精确接线与证据见 [PM04 #1833](../pm/PM04/workers/client-identity-update.md#pm独立验收与交付)。
 
 初始Draft明确未配置，不生成业务默认。`CompilePreview`在一次短事务中通过自身GetTx和PM04 `GetTx/ListBindingsByNodeTx`冻结配置与身份，事务结束后按实际成员/协议投影并编译；直接DB查询不自动加入外包事务。缺真实Profile时保留resolver错误。
 

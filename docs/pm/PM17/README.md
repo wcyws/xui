@@ -270,3 +270,7 @@ compiled, err := preview.CompilePreview(ctx, nodeID)
 ```
 
 `db` 为已完成真实 app migration 的同一 Controller DB。Draft 必须已由 GetOrCreate/Save 配置；目标/Core/API/patch 从保存值读取。接口返回完整 `compiler.CompiledNode`，无外部 Profile provider 时传播真实引用错误。此示例是可用的 repository 配套形状；F20消费该service，preview生产router/app已由PM00 #1286接入。
+
+## Client 身份更新的现消费者
+
+[#1833](../PM04/workers/client-identity-update.md#pm独立验收与交付)只新增 PM04 同库身份更新及 Clients 入口。现 CompilePreview 原 GetTx/ListBindingsByNodeTx 短事务读取更新后的 VLESSUUID/HY2Auth，仍使用稳定 ClientID/XrayUserStatIdentity 生成 maps；本题没有修改 Compiler/Push 源码。中心保存不改 Draft/applied、Binding/A/B 或原历史快照；只有用户原显式 Push 才改变 Node 配置。

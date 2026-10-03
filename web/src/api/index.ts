@@ -17,7 +17,7 @@ export { err, ok } from './errors';
 export type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, DirectionalTraffic, NodeResetReceipt, NodeResetResult, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
   DashboardSource,
   DashboardState,

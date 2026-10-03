@@ -104,7 +104,15 @@ C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Crea
 
 成功200的data精确六个snake_case字段`node_id/client_id/inbound_ids/enabled/created_at/updated_at`，来自F04→F16真实事务readback。F16完整替换一Node关联和Enabled、保CreatedAt、更新provider time.Now写入并读回的UpdatedAt；不称SQL时钟、不返回输入冒充持久对象。F04只消费F16，Binding独立于Draft/Traffic；不验证Draft入站/改Document/生成B policy/Push。UI正常选择真实已保存入站；enabled未知引用由已有compile保留真实preview_invalid。
 
-保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。全局列表/身份Update/Delete/partial Binding、B额度/到期/reset/贡献/同步仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
+保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。本段 #1801 仅证明创建/完整关联；全局列表/身份 Update 与 B 入口/账本/reset 分别见下列 #1825/#1833/#1811/#1827/#1829 合同，Delete/partial Binding 仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
+
+### C02-F28 Client 四字段身份编辑（#1833）
+
+`PATCH /api/v1/clients/{id}` 是新发布入口：path 为唯一 ClientID，非空对象只认精确 `name/email/vless_uuid/hy2_auth`。遗漏保持，显式 null/空字符串/首尾空白/未知字段拒绝；重复同名 key 取最后值，最后 null 无效。不解析/生成/trim 凭据，不接受 ID/stat/timestamps。格式/类型/非对象/trailing 沿 common API_BAD_JSON400，null/{}及语义 INVALID_ARGUMENT400；缺目标404、真实协议 UNIQUE409、unavailable503、其他 SQL/read/commit500，保 cause/request_id/writer error。
+
+成功200 common data=`{client:原八字段Client,affected_node_ids:[node_id ASC]}`；全部实际 Binding 含 disabled，真实无绑定 `[]`。C09-F02 使用同一 C01-F02 WithTx 内 GetTx→merge→UpdateTx→ListBindingsByClientTx，commit 后返回；关联读取失败也回滚，不把未知当空或已提交伪报未保存。稳定 ID/stat/created_at、Binding/A/B/账本/历史/raw 不写。原 Create/Get/List/assign wire 保持。
+
+BuildController 复用同一 transactor/clientRepository 构造 ClientUpdater，BuildRouter 注入 NewUpdateHandler，route count33→34。C29-F08 的独立编辑器单次保存、成功列表刷新与真实回包更新原目标，不清 Node/Binding/B 未提交输入；失败保草稿/code/request_id，失回包保存结果未核对，迟到目标/API/卸载隔离。显示本次实际全部关联节点、本入口未 Push 此保存及后续运行未核对；原 Compile/Deployments 导航供用户显式操作，旧 applied 不证明新身份已采用。原 Compiler 短事务读取持久新身份且统计映射保持；实际 Node 配置只随原显式 Push 变化。精确合同、固定官方 Reference 与生产证明见 [唯一任务](../pm/PM04/workers/client-identity-update.md#pm独立验收与交付)。
 
 ### C02-F25 全局 Client 列表与网页选择（#1825）
 
@@ -267,7 +275,7 @@ response data精确为 `node_id/client_id/policy_id/saved/applicability/executio
 
 - Snapshot：PM09定义node身份、采集时间、字段可用性、实际配置标识与系统历史样本；PM10贡献包含稳定node/user、来源、累计及已入账进度。B 重置后的离线迟报按中心收到时间计入新周期，可能占用新周期额度。
 - PM09轮询保存事件后ACK；历史样本供图表，B只由PM10账本入账。部分字段unavailable、节点offline和整个provider缺失分开显示。
-- 编辑器用模型helper构造配置值，经Draft PATCH/Replace保存；绑定由PM04处理，全局身份变更在读取/比较配置时派生待Push状态。
+- 编辑器用模型helper构造配置值，经Draft PATCH/Replace保存；绑定由PM04处理，全局身份保存给出本次真实关联范围与本入口未Push事实；原Compile读取持久新身份，旧applied不证明新身份运行。
 - 重启/恢复后按当前限制生成有效用户或强制重协调；节点A耗尽限制全部业务用户，管理链继续可用。
 - DD启动由C26-F01拥有完整Task编排，resume按持久化阶段续行，安装环境SSH不等于目标系统完成。
 - 共享Bundle包含schema、node、本次配置标识、Core类型/配置与匹配策略；结果含实际配置标识、阶段和真实应用/恢复状态。中心只在真实applied后推进状态。

@@ -126,6 +126,11 @@ VALUES (?, ?, ?, ?, ?, ?)`,
 		t.Fatalf("ListBindingsByNodeTx() = %#v, want %#v", gotBindings, wantBindings)
 	}
 
+	gotByClient, err := txRepo.ListBindingsByClientTx(ctx, tx, clientID)
+	if err != nil || !reflect.DeepEqual(gotByClient, wantBindings) {
+		t.Fatal("ListBindingsByClientTx did not read complete uncommitted disabled binding")
+	}
+
 	if err := tx.Commit(); err != nil {
 		t.Fatalf("Commit() error = %v", err)
 	}

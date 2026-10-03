@@ -28,6 +28,8 @@ try {
   let listReads = 0, failList = false, deferList = false, deferCreate = false, deferPolicy = false;
   let finishList, finishCreate, finishPolicy;
   const identityReads = [], policyReads = [];
+  let failUpdate = false, deferUpdate = false, failIdentity = false, finishUpdate;
+  const identityUpdates = [];
   const response = (data) => new Response(JSON.stringify({ ok: true, request_id: 'req-readback', data }));
   const failure = (code, status) => new Response(JSON.stringify({ ok: false, request_id: 'req-failure',
     error: { code, message: 'Real operation failed', details: { phase: 'persist' } } }), { status });
@@ -96,7 +98,20 @@ try {
     }
     const identity = path.match(/^\/api\/v1\/clients\/(.+)$/);
     assert.ok(identity, `unexpected endpoint ${path}`);
+    if (options.method === 'PATCH') {
+      const clientId = decodeURIComponent(identity[1]);
+      const patch = JSON.parse(options.body);
+      identityUpdates.push({ clientId, patch });
+      assert.deepEqual(Object.keys(patch), ['name', 'email', 'vless_uuid', 'hy2_auth']);
+      if (failUpdate) return failure('CONFLICT', 409);
+      const saved = { ...identities.get(clientId), ...patch, updated_at: '2026-10-04T02:03:04.123456789Z' };
+      identities.set(clientId, saved);
+      const value = { client: saved, affected_node_ids: [...bindings.values()].filter((b) => b.client_id === clientId).map((b) => b.node_id).sort() };
+      if (deferUpdate) { deferUpdate = false; return new Promise((resolve) => { finishUpdate = () => resolve(response(value)); }); }
+      return response(value);
+    }
     assert.deepEqual(options, { method: 'GET' });
+    if (failIdentity) return failure('UNAVAILABLE', 503);
     identityReads.push(decodeURIComponent(identity[1]));
     const saved = identities.get(decodeURIComponent(identity[1]));
     if (deferIdentity) { deferIdentity = false; return new Promise((resolve) => { finishIdentity = () => resolve(response(saved)); }); }
@@ -248,6 +263,53 @@ try {
   assert.equal(control('Display name').props.value, 'Zulu');
   failList = false;
   await click('Refresh Clients');
+
+  // Identity edits are independent of the unsaved Binding, B and creation inputs.
+  const bindingsBeforeIdentity = [...bindings];
+  for (const [label, value] of [['Edit display name', 'Updated identity'], ['Edit display email', 'updated@test'],
+    ['Edit VLESS UUID', 'updated-vless'], ['Edit HY2 auth', 'updated-hy2']]) await edit(label, value);
+  failUpdate = true;
+  await submit('Save Client identity');
+  assert.match(markup(), /CONFLICT|req-failure/);
+  assert.equal(control('Edit display name').props.value, 'Updated identity');
+  await click('Refresh Clients');
+  assert.equal(control('Edit display name').props.value, 'Updated identity');
+  failUpdate = false;
+  const readsBeforeIdentitySave = [identityReads.length, policyReads.length, trafficReads];
+  const listBeforeIdentitySave = listReads;
+  await submit('Save Client identity');
+  assert.equal(identityUpdates.length, 2, 'one PATCH per explicit save');
+  assert.equal(listReads, listBeforeIdentitySave + 1, 'success refreshes the original Client list');
+  assert.deepEqual([identityReads.length, policyReads.length, trafficReads], readsBeforeIdentitySave, 'save cannot call loadIdentity or reset sibling workspaces');
+  assert.equal(control('Saved Node').props.value, nodes[0].id);
+  assert.equal(control('Binding enabled').props.value, 'false');
+  assert.equal(control('B quota bytes').props.value, '999');
+  assert.equal(control('B enabled').props.value, 'false');
+  assert.equal(control('B expires at').props.value, '2026-12-31T00:00:00.123456789Z');
+  assert.equal(control('Display name').props.value, 'Zulu', 'creation form remains independent');
+  assert.deepEqual([...bindings], bindingsBeforeIdentity);
+  assert.match(markup(), /did not Push this save/);
+  assert.deepEqual(listRows()[0].findAllByType('td').slice(0, 3).map((n) => n.children.join('')), [input.id, 'Updated identity', 'updated@test']);
+  const identitySection = renderer.root.findByProps({ 'aria-label': 'Edit Client identity' });
+  assert.deepEqual(identitySection.findAllByType('li').map((n) => n.findByType('span').children.join('')), ['node-two', 'node/one']);
+  await edit('Edit display name', 'Unsubmitted identity');
+  await select('zulu');
+  await select(input.id);
+  assert.equal(control('Edit display name').props.value, 'Unsubmitted identity');
+  failIdentity = true;
+  await submit('Read identity');
+  assert.doesNotMatch(markup(), /Edit selected Client identity/);
+  failIdentity = false;
+  await submit('Read identity');
+  assert.equal(control('Edit display name').props.value, 'Unsubmitted identity', 'failed read and successful reread cannot discard identity draft');
+  assert.doesNotMatch(markup(), /did not Push this save/, 'reread cannot cache old applied state');
+  deferUpdate = true;
+  await act(async () => { void renderer.root.findByProps({ 'aria-label': 'Save Client identity' }).props.onSubmit({ preventDefault() {} }); });
+  await select('zulu');
+  await act(async () => { finishUpdate(); });
+  assert.equal(control('Exact Client ID').props.value, 'zulu');
+  assert.equal(control('Edit display name').props.value, 'Zulu');
+  assert.doesNotMatch(markup(), /did not Push this save/, 'late save cannot overwrite current target or Push explanation');
   // A delayed list cannot switch targets or reset edits while resolving.
   deferList = true;
   await act(async () => { void button('Refresh Clients').props.onClick(); });

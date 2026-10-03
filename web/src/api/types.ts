@@ -693,3 +693,15 @@ export interface NodeResetResult {
   received: NodeResetReceipt | null;
   transport_error?: string;
 }
+
+/** Only explicitly supplied mutable identity fields are sent to PATCH. */
+export interface ClientPatch {
+  name?: string;
+  email?: string;
+  vless_uuid?: string;
+  hy2_auth?: string;
+}
+export interface ClientUpdate {
+  client: GlobalClient;
+  affected_node_ids: string[];
+}
