@@ -9,6 +9,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	domainbootstrap "github.com/wcyws/xui/internal/controller/bootstrap"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
@@ -76,6 +77,8 @@ type Controller struct {
 	nodeRepository       *storenodes.Repository
 	connectionManager    *sshtransport.ConnectionManager
 	deployment           *domaindeployment.Service
+	bootstrap            *domainbootstrap.Service
+	dispatcher           *domaintasks.Dispatcher
 }
 
 // BuildController composes the real client create/read/assign, credential, Draft get/patch/validate/preview,
@@ -114,11 +117,16 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domaindeployment.PushTaskKind, pushService.HandleTask); err != nil {
 		return nil, buildControllerError("push_handler", err)
 	}
+	bootstrapService := domainbootstrap.NewService(nodeRepository, domainbootstrap.NewGitHubResolver(), connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
+		return nil, buildControllerError("bootstrap_handler", err)
+	}
 	ledger := storetraffic.NewContributionRepository(deps.DB)
 	policyService := domaintraffic.NewPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))
 	services := httpapi.Services{
+		NodeBootstrapper:       bootstrapService,
 		TrafficPolicy:          policyService,
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
@@ -151,6 +159,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		nodeRepository:       nodeRepository,
 		connectionManager:    connectionManager,
 		deployment:           pushService,
+		bootstrap:            bootstrapService, dispatcher: dispatcher,
 	}, nil
 }
 

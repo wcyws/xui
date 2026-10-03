@@ -18,6 +18,9 @@ import (
 // orchestration is idempotent: running InitNode twice with the same config
 // leaves the host in the same state.
 type InitNodeConfig struct {
+	// CoreType and APIAddress must be supplied together to write canonical config.
+	CoreType   string
+	APIAddress string
 	// AgentBinary is the source agent binary to install (N00-F02 input). It must
 	// already exist on disk.
 	AgentBinary string
@@ -142,30 +145,43 @@ func NewBootstrapper() Bootstrapper {
 // or a *DomainError. The order is fixed: validate -> detect -> dirs -> state ->
 // agent -> units.
 func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
+	out, err := b.InitNodeDetailed(cfg)
+	if err != nil {
+		return result.Err[InitResult](err)
+	}
+	return result.Ok(out)
+}
+
+// InitNodeDetailed preserves completed steps on failure for the Bootstrap caller.
+func (b Bootstrapper) InitNodeDetailed(cfg InitNodeConfig) (out InitResult, err error) {
+	out.FailurePhase = "validate"
 	if err := validateInitNodeConfig(cfg); err != nil {
-		return result.Err[InitResult](errBootstrapFailed("validate", err))
+		return out, errBootstrapFailed("validate", err)
 	}
 	if cfg.Root != "" {
 		b.Layout.Root = cfg.Root
 	}
 
-	out := InitResult{NodeID: cfg.NodeID, StateDBPath: b.stateDBPath(cfg)}
+	out.NodeID = cfg.NodeID
+	out.StateDBPath = b.stateDBPath(cfg)
 
 	// 1) Detect environment (N00-F05).
+	out.FailurePhase = "detect"
 	det := b.detector()
 	envRes := det.Detect()
 	if envRes.IsErr() {
-		return result.Err[InitResult](errBootstrapFailed("detect", envRes.Err()))
+		return out, errBootstrapFailed("detect", envRes.Err())
 	}
 	out.Environment = envRes.Value()
 	out.Steps = append(out.Steps, "detect")
 
 	// 2) Create directories (N00-F04).
+	out.FailurePhase = "dirs"
 	creator := b.directoryCreator()
 	layout, err := creator.Create()
 	if err != nil {
 		// Agent step never ran; Agent stays zero-valued.
-		return result.Err[InitResult](errBootstrapFailed("dirs", err))
+		return out, errBootstrapFailed("dirs", err)
 	}
 	out.Layout = *layout
 	out.Steps = append(out.Steps, "dirs")
@@ -173,39 +189,76 @@ func (b Bootstrapper) InitNode(cfg InitNodeConfig) result.Result[InitResult] {
 	// 3) Initialize the Node state identity before installing runnable service
 	// artifacts. This is fail-forward: committed state is never removed after a
 	// later agent or unit failure.
+	out.FailurePhase = "state"
 	if err := b.initializeState(out.StateDBPath, cfg.NodeID); err != nil {
-		return result.Err[InitResult](errBootstrapFailed("state", err))
+		return out, errBootstrapFailed("state", err)
 	}
 	out.Steps = append(out.Steps, "state")
 
+	if cfg.CoreType != "" {
+		out.FailurePhase = "agent-config"
+		data, err := MarshalAgentConfig(AgentConfigInput{CoreType: cfg.CoreType, APIAddress: cfg.APIAddress, StateDBPath: out.StateDBPath, IPCSocketPath: filepath.Join(b.Layout.Path("run"), "agent.sock")})
+		if err != nil {
+			return out, errBootstrapFailed("agent-config", err)
+		}
+		fs := b.fs
+		if fs == nil {
+			fs = OSFilesystem{}
+		}
+		path := filepath.Join(b.Layout.Path("etc/agent"), "config.json")
+		existing, readErr := fs.ReadFile(path)
+		if readErr == nil && string(existing) != string(data) {
+			return out, errBootstrapFailed("agent-config", errors.New("existing Agent configuration differs"))
+		}
+		if readErr != nil && !os.IsNotExist(readErr) {
+			return out, errBootstrapFailed("agent-config", readErr)
+		}
+		if os.IsNotExist(readErr) {
+			if err := fs.WriteFile(path, data, 0600); err != nil {
+				return out, errBootstrapFailed("agent-config", err)
+			}
+		}
+		out.AgentConfigWritten = true
+		out.Steps = append(out.Steps, "agent-config")
+	}
+
 	// 4) Install agent (N00-F02).
+	out.FailurePhase = "agent"
 	inst := b.agentInstaller()
 	install, err := inst.Install(cfg.AgentBinary)
 	if err != nil {
-		return result.Err[InitResult](errBootstrapFailed("agent", err))
+		return out, errBootstrapFailed("agent", err)
 	}
 	out.Agent = *install
 	out.Steps = append(out.Steps, "agent")
 
 	// 5) Install systemd units (N00-F03). The unit directory may not exist on a
 	// clean host; ensure it is present before writing units.
+	out.FailurePhase = "units"
 	ui := b.unitInstaller(cfg.DryRun)
 	if err := b.ensureUnitDir(); err != nil {
-		return result.Err[InitResult](errBootstrapFailed("units", err))
+		return out, errBootstrapFailed("units", err)
 	}
 	tmpl := RenderAgentUnit(AgentUnitSpec{
 		User:        cfg.ServiceUser,
+		WantsCore:   cfg.CoreType != "",
 		AgentBinary: b.Layout.AgentBinaryPath(),
 	})
 	if err := ui.Install([]UnitTemplate{tmpl}); err != nil {
-		return result.Err[InitResult](errBootstrapFailed("units", err))
+		return out, errBootstrapFailed("units", err)
 	}
 	out.Steps = append(out.Steps, "units")
 
-	return result.Ok(out)
+	out.FailurePhase = ""
+	return out, nil
 }
 
 func validateInitNodeConfig(cfg InitNodeConfig) error {
+	if cfg.CoreType != "" || cfg.APIAddress != "" {
+		if _, err := MarshalAgentConfig(AgentConfigInput{CoreType: cfg.CoreType, APIAddress: cfg.APIAddress}); err != nil {
+			return err
+		}
+	}
 	if cfg.NodeID == "" || strings.TrimSpace(cfg.NodeID) != cfg.NodeID {
 		return errConfigInvalid("NodeID")
 	}

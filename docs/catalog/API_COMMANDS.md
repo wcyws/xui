@@ -105,6 +105,14 @@ C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Crea
 
 保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。全局列表/身份Update/Delete/partial Binding、B额度/到期/reset/贡献/同步仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
 
+### C02-F15 管理 Bootstrap（#1813）
+
+`POST /api/v1/nodes/{id}/bootstrap` 只接受 `{ "node_release":"vX.Y.Z", "core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}, "retry_of":"可选旧Task ID" }`。省略 retry_of 表示首次请求；所有提供字段非null、字符串非空，拒重复/未知/尾随JSON。API必须显式loopback；没有公开URL/checksum/arch/Agent-path/config覆盖。Node及加密SSH凭据由原中心存储解析。
+
+固定 PUBLIC `wcyws/xui-releases` 精确tag解析公共metadata commit R，按R读取 `releases/<tag>.json`，与已核GitHub asset size/digest的manifest原字节一致。manifest的合法40位source_commit只声明私有源码H，Plan/Task同时保H与R，不要求相等、不请求私有源码或token；源码仓库继续PRIVATE。不使用latest或target_commitish。空typed Compiler只生成管理配置，无用户/A/B/Draft/revision。202 common data为完整queued九字段Task，kind=node.bootstrap；GET原success→succeeded投影保持。浏览器结束不取消执行。payload只保安全资产身份、实际阶段/动作和fresh回执；不含完整配置、SSH凭据或任意stdout。明确失败保真实phase；启动后失联/截断/错配为failed、phase/outcome=unknown，不自动重放。
+
+显式retry_of必须引用同Node、failed、同冻结plan、非unknown Task；retry_root关联原安装marker。只续可证明停止且归属/字节未变的步骤，不归零已有counter。普通重复POST仍拒既有安装，不凭marker成功；共享Dispatcher由Controller在两领域恢复分类后一次启动。完整合同与正式发行/真systemd验收边界见[唯一任务](../pm/PM03/workers/bootstrap-managed-node.md)。
+
 ### C02-F17 Draft GET HTTP冻结
 
 `GET /api/v1/nodes/{id}/draft` 无 request body，返回真实 `DraftView`（`draft`、`node_clients`）common envelope；单次调用 C10-F01。缺行初始化及 F08 失败保留初始化由 F01 负责，PM00 #1296 已接通真实 router/app，merge `cf1a399b`。
@@ -209,7 +217,7 @@ final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revi
 
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
-每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。只traffic子链，不宣称health/cert/cleanup/reset/F12已注册。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。该历史片只交traffic子链；#1813另注册health，cert/cleanup/reset不因此交付。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
 
 ### traffic.eligibility.apply 合同（#1809）
 
@@ -250,8 +258,16 @@ response data精确为 `node_id/client_id/policy_id/saved/applicability/executio
 
 HTTP 沿已有 common response：`ok`、`request_id`、成功 `data` 或失败 `error {code,message,details?}`。领域DTO由提供方定义，HTTP handler不泄露内部cause。Task至少可按返回的 `task_id` 定位；GET返回持久化状态，payload保持领域原值，Task存储旧 `success` 只在对外状态投影为 `succeeded`。
 
-Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、成功 `data` 或失败 `error {code,message,context}`。失败 handler 同时返回有效 JSON 时保原 `data`，因此 data/error 可并存且 ok=false；nil response 失败不造 data，有效 JSON null 也保留。成功/version/registry/panic/安全错误映射沿原行为，CLI 按 ok/error 判断整体结果。共享 `internal/contracts/command` wire 不增字段或第二协议，领域payload仍由各命令负责。健康组件unhealthy放入成功data仍是目标，当前 health provider 的 partial+error 经 unary 保数据但整体仍失败；当前unary实现不等于长任务流式日志已实现。
+Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、成功 `data` 或失败 `error {code,message,context}`。失败 handler 同时返回有效 JSON 时保原 `data`，因此 data/error 可并存且 ok=false；nil response 失败不造 data，有效 JSON null 也保留。成功/version/registry/panic/安全错误映射沿原行为，CLI 按 ok/error 判断整体结果。共享 `internal/contracts/command` wire 不增字段或第二协议，领域payload仍由各命令负责。生产agent.health完成明确inactive检查时成功data保core_healthy=false；取消、无法执行probe、Stats超时/协议错误保partial+cause且ok=false；当前unary实现不等于长任务流式日志已实现。
 
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
 
 用户资格payload与返回严格取下方 #1809 六字段命令合同。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。
+
+### Bootstrap CLI 与四资产发行
+
+`xnode agent health --json` 沿 canonical `/etc/xui/agent/config.json` 与 UDS，不接受 Core/API覆盖；生产探针核固定service active及同源API非reset Stats。Agent `--version` 在读取配置前即时退出。
+
+公开 `xnode init --json --node-id ... --agent-binary ... --core-type xray --api-address ...` 写同源canonical配置；缺新增Core/API时仍保旧init行为并明确config未写。内部 `xnode bootstrap-managed --json` 仅消费Controller冻结stdin，负责已校验资产、归属冲突、原新库counter、官方config test、实际启动和fresh health/snapshot。管理成功不是业务revision/策略ready，缺source自治仍unavailable。
+
+`tools/release/xnode/build-artifacts.sh <version> <outDir>` 同head构建linux amd64/arm64的xnode和xnode-agent四资产，以及含source_commit的manifest.json与SHA256SUMS。PM在clean精确实现H运行 `tools/release/xnode/publish.sh <new-vTag> <H>`：仅Contents API新增公共 `wcyws/xui-releases/releases/<tag>.json` 为manifest原字节，取得metadata R→新tag指向R→draft附六资产/API digest核验→公开显式prerelease；不push私有Git对象/源码/历史；真实HTTP→节点自下载验收后PM用 `gh release edit <tag> --repo wcyws/xui-releases --prerelease=false --latest=false` 原资产转正式。禁止替换同tag资产；失败候选保留诊断，新修复用新tag。Worker只代码/构建，不执行发布。

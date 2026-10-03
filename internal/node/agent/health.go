@@ -4,6 +4,9 @@ package agent
 import (
 	"context"
 	"database/sql"
+	"errors"
+
+	"github.com/wcyws/xui/internal/node/xray"
 	"os/exec"
 	"runtime"
 	"time"
@@ -68,6 +71,34 @@ func (p *SystemdXrayProbe) Probe(ctx context.Context) error {
 	return p.runner.Run(ctx, "systemctl", "is-active", "--quiet", agentHealthXrayUnit)
 }
 
+// ErrCoreUnhealthy means a completed probe observed an inactive component.
+// Execution, cancellation and protocol failures retain their original error.
+var ErrCoreUnhealthy = errors.New("Core is unhealthy")
+
+// NewXrayManagementProbe pairs the installed service with the canonical API.
+func NewXrayManagementProbe(apiAddress string) CoreHealthProbe {
+	return CoreHealthProbeFunc(func(ctx context.Context) error {
+		err := NewSystemdXrayProbe().Probe(ctx)
+		if err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			var exit *exec.ExitError
+			if errors.As(err, &exit) && exit.ExitCode() == 3 {
+				return ErrCoreUnhealthy
+			}
+			return err
+		}
+		probeCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
+		defer cancel()
+		_, err = xray.NewStatsProvider(apiAddress).QueryStats(probeCtx, "", false)
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		return err
+	})
+}
+
 // HealthService provides the read-only Node agent health view. The database is
 // caller-owned: AgentHealth only pings it and never closes or replaces it.
 type HealthService struct {
@@ -100,6 +131,9 @@ func (s HealthService) AgentHealth(ctx context.Context) (command.AgentHealth, er
 	health.DBHealthy = true
 
 	if err := s.core.Probe(ctx); err != nil {
+		if errors.Is(err, ErrCoreUnhealthy) {
+			return health, nil
+		}
 		return health, agentHealthUnhealthy("core", err)
 	}
 	health.CoreHealthy = true

@@ -1,0 +1,131 @@
+package bootstrap
+
+import (
+	"context"
+	"encoding/base64"
+	"encoding/json"
+	"io"
+	"net/http"
+	"strings"
+	"testing"
+)
+
+type releaseTransport func(*http.Request) (*http.Response, error)
+
+func (f releaseTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestTrustedReleasePlan(t *testing.T) {
+	const tag = "v0.1.0-proof"
+	commit := strings.Repeat("a", 40)
+	metadataCommit := strings.Repeat("b", 40)
+	for _, fault := range []string{"", "draft", "source", "digest", "missing-agent", "url", "metadata-bytes", "metadata-missing", "private-url"} {
+		t.Run(fault, func(t *testing.T) {
+			manifest := releaseManifest{Version: tag, SourceCommit: commit}
+			var assets []releaseAsset
+			for _, arch := range []string{"amd64", "arm64"} {
+				for _, binary := range []string{"xnode", "xnode-agent"} {
+					name := binary + "-" + tag + "-linux-" + arch
+					hash := digest([]byte(name))
+					manifest.Assets = append(manifest.Assets, struct {
+						Name   string `json:"name"`
+						SHA256 string `json:"sha256"`
+					}{name, hash})
+					assets = append(assets, releaseAsset{ID: int64(len(assets) + 1), Name: name, URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/" + name, Digest: "sha256:" + hash, Size: 100})
+				}
+			}
+			if fault == "source" {
+				manifest.SourceCommit = "not-a-commit"
+			}
+			raw, _ := json.Marshal(manifest)
+			assets = append(assets, releaseAsset{ID: 5, Name: "manifest.json", URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/manifest.json", Digest: "sha256:" + digest(raw), Size: int64(len(raw))})
+			if fault == "digest" {
+				assets[0].Digest = "sha256:" + strings.Repeat("0", 64)
+			}
+			if fault == "missing-agent" {
+				assets = assets[1:]
+			}
+			if fault == "private-url" {
+				assets[0].URL = strings.Replace(assets[0].URL, "xui-releases", "xui", 1)
+			}
+			if fault == "url" {
+				assets[0].URL = "https://example.org/untrusted"
+			}
+			release, _ := json.Marshal(map[string]any{"id": 42, "tag_name": tag, "draft": fault == "draft", "target_commitish": "untrusted-branch", "assets": assets})
+			resolver := NewGitHubResolver()
+			resolver.client.Transport = releaseTransport(func(r *http.Request) (*http.Response, error) {
+				var body []byte
+				status := 200
+				if r.Header.Get("Authorization") != "" {
+					t.Fatal("resolver sent authentication")
+				}
+				switch r.URL.String() {
+				case "https://api.github.com/repos/wcyws/xui-releases/releases/tags/" + tag:
+					body = release
+				case "https://api.github.com/repos/wcyws/xui-releases/git/ref/tags/" + tag:
+					body = []byte(`{"object":{"type":"commit","sha":"` + metadataCommit + `"}}`)
+				case "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/manifest.json":
+					body = raw
+				case "https://api.github.com/repos/wcyws/xui-releases/contents/releases/" + tag + ".json?ref=" + metadataCommit:
+					content := raw
+					if fault == "metadata-bytes" {
+						content = append(append([]byte{}, raw...), '\n')
+					}
+					if fault == "metadata-missing" {
+						status = 404
+					}
+					body, _ = json.Marshal(map[string]string{"encoding": "base64", "content": base64.StdEncoding.EncodeToString(content)})
+				default:
+					t.Fatalf("unexpected trust source %s", r.URL)
+				}
+				return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(string(body))), Header: make(http.Header)}, nil
+			})
+			options := Options{NodeRelease: tag, Core: CoreOptions{Type: "xray", Version: "26.7.28", APIAddress: "127.0.0.1:19813"}}
+			plan, err := BuildBootstrapPlan(context.Background(), "node-proof", options, resolver)
+			if fault != "" {
+				if err == nil {
+					t.Fatal("untrusted release accepted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if plan.Release.Commit != commit || plan.Release.MetadataCommit != metadataCommit || len(plan.Release.Agent) != 2 {
+				t.Fatalf("release %#v", plan.Release)
+			}
+			result := resultForPlan(plan, "queued")
+			if result.SourceCommit != commit || result.MetadataCommit != metadataCommit {
+				t.Fatalf("lost H/R in Task result: %#v", result)
+			}
+			var cfg struct {
+				Inbounds []struct {
+					Tag string `json:"tag"`
+				}
+				Outbounds []any
+			}
+			if err := json.Unmarshal(plan.CoreConfig, &cfg); err != nil {
+				t.Fatal(err)
+			}
+			if len(cfg.Inbounds) != 1 || cfg.Inbounds[0].Tag != "xui-api" || len(cfg.Outbounds) != 0 {
+				t.Fatalf("not empty management config: %s", plan.CoreConfig)
+			}
+			options.RetryOf = "old-task"
+			retry, err := BuildBootstrapPlan(context.Background(), "node-proof", options, resolver)
+			if err != nil || retry.ID != plan.ID {
+				t.Fatalf("retry changed frozen identity: %v", err)
+			}
+		})
+	}
+}
+
+func TestParseBootstrapExactInput(t *testing.T) {
+	valid := `{"node_release":"v0.1.0-proof","core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}}`
+	if _, err := ParseOptions([]byte(valid)); err != nil {
+		t.Fatal(err)
+	}
+	for _, raw := range []string{valid + `{}`, strings.Replace(valid, `"node_release":`, `"arch":"amd64","node_release":`, 1), strings.Replace(valid, `"type":"xray"`, `"type":"xray","type":"xray"`, 1), strings.Replace(valid, `"26.7.28"`, `null`, 1), strings.Replace(valid, `"26.7.28"`, `26`, 1), strings.Replace(valid, `"core":`, `"retry_of":null,"core":`, 1)} {
+		if _, err := ParseOptions([]byte(raw)); err == nil {
+			t.Fatalf("accepted %s", raw)
+		}
+	}
+}

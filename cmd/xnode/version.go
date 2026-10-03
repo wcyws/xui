@@ -59,6 +59,8 @@ func run(args []string) error {
 	case "help", "-h", "--help":
 		printUsage(stdout)
 		return nil
+	case "agent":
+		return cmdAgent(args[1:])
 	case "snapshot":
 		return cmdSnapshot(args[1:])
 	case "traffic":
@@ -69,6 +71,8 @@ func run(args []string) error {
 		return cmdDetect(args[1:])
 	case "init":
 		return cmdInit(args[1:])
+	case "bootstrap-managed":
+		return cmdManagedBootstrap(args[1:])
 	case "bootstrap":
 		return cmdBootstrap(args[1:])
 	case "upgrade":
@@ -83,6 +87,7 @@ func printUsage(w io.Writer) {
 
 commands:
   version                print the xnode version
+  agent health --json    query Agent and Core management health
   snapshot --json        forward the Agent snapshot response
   traffic policy apply --json
                          apply Node quota from JSON stdin through the Agent

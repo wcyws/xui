@@ -94,7 +94,17 @@ func NewService(compiler FrozenCompiler, revisions RevisionCreator, quotas Quota
 	return &Service{compiler: compiler, revisions: revisions, quotas: quotas, eligibility: eligibility, applied: applied, transport: transport, creator: creator, store: store, dispatcher: dispatcher}
 }
 
+// Start retains the standalone Push lifecycle for existing callers.
 func (s *Service) Start(ctx context.Context) error {
+	if err := s.RecoverInterrupted(ctx); err != nil {
+		return err
+	}
+	s.dispatcher.Start(ctx)
+	return nil
+}
+
+// RecoverInterrupted classifies only Push tasks, without starting shared work.
+func (s *Service) RecoverInterrupted(ctx context.Context) error {
 	// Previous-process tasks have no trusted receipt or process-local input.
 	// Persist their uncertainty once; never dispatch or recompile them.
 	previous, err := s.store.List(ctx, contracttask.TaskFilter{Kind: PushTaskKind})
@@ -117,7 +127,6 @@ func (s *Service) Start(ctx context.Context) error {
 			return err
 		}
 	}
-	s.dispatcher.Start(ctx)
 	return nil
 }
 

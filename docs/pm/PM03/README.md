@@ -103,15 +103,21 @@
 - 断连要保留真实执行结果或未知状态；上层用 PM09读取实际运行配置标识核对，不能把传输成功当应用成功，也不自动重放危险操作。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；普通工具、连接实现和生命周期细节由 PM在已知合同内收敛。
 
+## 当前能力任务 #1813
+
+唯一[Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)、[产品PR #1814](https://github.com/wcyws/xui/pull/1814)、tracking #269。已有Node/SSH经HTTP Task，节点从固定PUBLIC `wcyws/xui-releases`精确版本自下载并验digest，以同源canonical配置/原身份和新counter安装启动Core/Agent，fresh health/snapshot通过后Task才成功。源码保持私有；源码H与公开metadata R分别冻结，发行说明与证明见唯一任务。
+
+PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
+
 ## 当前状态
 
-2026-09-14 在文档总分支基线 `582551d0` 核对代码与 GitHub；下列“已交付”只指相应接口和消费者，不代表完整产品验收。
+2026-10-03核对实际源码与独立验收；下列边界按当前接口和消费者记实，具体生命周期取原任务终包。
 
 - [长期 tracking #269](https://github.com/wcyws/xui/issues/269)；文档整理已随 [PR #1304](https://github.com/wcyws/xui/pull/1304) 合并，逐文件证据见下方 DOCUMENT_REPAIR_1303。当前指派取[STATUS](../../core/STATUS.md#当前协调与工作方式)和消息箱；旧文档批次不构成停派要求。
 - C05-F01/F03 已交付 authenticated Dial 与 per-node eviction/Close；C05-F02 连接池已被 Run、RunStream、Upload、Download 实际消费。Controller 将 Run 接入 Node SSH 测试与内核列表 HTTP，将 CloseConnection 接入 Node 更新；不能再称 pool 无生产 consumer。连接池的健康检查/失效重连目标尚未实现，cache hit 直接复用，C05-F08…F10 仍待实现。
-- C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09、Bootstrap HTTP 与 DD 恢复调用仍未实现，不把 provider 交付当一键安装完成，也不把流式 sink 当 Task 页面实时日志已接通。
-- 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。当前 init 接收的是节点本地产物路径，尚无节点自下载/校验编排，不能据路径参数声明校验已完成。
-- Agent unit 已是无参数 `ExecStart`，旧 config-only 阻塞已解决。C07-F06 `InitializeNodeStatePlan` 仍只有 NodeID/AgentBinary，缺少与中心本次冻结输入同源的 Core 类型/显式 API 地址传递；PM01 `InitNodeConfig`/`InitNode` 的 canonical Agent config writer 及上游来源仍待接通。已有 reader/unit 不替代 writer，不能另找地址或补默认端口，见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
+- C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09与Bootstrap HTTP已由#1813接现单Dispatcher；恢复只分类本kind旧任务unknown，不重放。流式sink不表示Task实时日志已接通。
+- 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。旧init仍可接收节点本地产物；#1813正式组合经SSH令Node自下载四资产中本机架构的CLI/Agent及官方Core，先验digest再执行，不以路径参数替代校验。
+- Agent unit保持canonical无参数ExecStart；#1813新组合把同次Core/API传入PM01 writer，并用root及After/Wants Core完成首次实际启动。旧C07-F06/公开init缺新增输入时保持旧状态/安装合同，不冒完整管理成功；版本fallback与原counter保留。
 - C07-F02 当前五命令识别 Debian 12/13、内核、架构、systemd 与 UID；磁盘/内存/端口仍是 catalog 有效目标而未实现。识别 arm/386 不意味着允许发布或安装；P0 仅 amd64/arm64，下载前拒绝其他架构的责任仍在节点部署链。
 
 本批逐文件范围、验证与精确交接见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)。普通领域产品缺口保留在本页与对应 task，不以删除目标掩盖实现差距。

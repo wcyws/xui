@@ -90,6 +90,8 @@ type InstallResult struct {
 // each completed orchestration step. On failure, the wrapped error names the
 // step that stopped the bootstrap (see [errBootstrapFailed]).
 type InitResult struct {
+	AgentConfigWritten bool
+	FailurePhase       string
 	// Environment is the report from the detect step (N00-F05).
 	Environment EnvironmentReport
 	// Layout is the report from the directory step (N00-F04).

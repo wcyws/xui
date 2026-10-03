@@ -4,6 +4,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"net"
 	"os"
@@ -155,4 +156,20 @@ func findProcessExecutable(pid int, binary string) int {
 		}
 	}
 	return 0
+}
+
+func TestAgentVersionExitsWithoutConfiguration(t *testing.T) {
+	root := t.TempDir()
+	binary := filepath.Join(root, "xnode-agent")
+	build := exec.Command("go", "build", "-mod=readonly", "-ldflags=-X main.agentVersion=v0.1.0-proof", "-o", binary, ".")
+	build.Env = append(os.Environ(), "CGO_ENABLED=0")
+	if output, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build: %v %s", err, output)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	output, err := exec.CommandContext(ctx, "chroot", root, "/xnode-agent", "--version").CombinedOutput()
+	if err != nil || string(output) != "xnode-agent v0.1.0-proof\n" {
+		t.Fatalf("version without config: %s %v", output, err)
+	}
 }
