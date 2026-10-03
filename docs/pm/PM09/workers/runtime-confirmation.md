@@ -174,7 +174,7 @@ Zcode：复用本轮八公开队列为空的fresh事实；连续owner/限制/共
 
 ## 执行与交付证据
 
-尚未实现或验收。Worker在此追加真实结果，PM独立证据随固定验收记录；精确生命周期流水落Issue/tracking与消息箱。
+以下保留逐阶段真实证据；当前实现及 PM 独立验收已完成，精确生命周期流水落 Issue/tracking 与消息箱。
 
 ### Worker 首个真实集成检查点（2026-10-03）
 
@@ -196,3 +196,18 @@ Zcode：复用本轮八公开队列为空的fresh事实；连续owner/限制/共
 - 测试边界：公开InitNode先建立身份/零counter，随后明确置入历史counter/raw基线以核保留；对应inbound/outbound历史基线与node聚合一致，非声称真实采集的历史流量。当前周期是官方Core真实Stats。隔离system-manager增加本场景需要的restart支持，仅控制测试自己的Core；不证明宿主systemd或Bootstrap。全程未启动旧保全VM/fixture，无业务/fallback删除。
 - slim proto来自固定官方tag-only wire；本地生成器为 protoc31.1（grpcio-tools1.78.0）、protoc-gen-go1.36.11、protoc-gen-go-grpc1.6.0；工具仅在assigned `.local/runtime-confirmation-1823`，无依赖升级或工具部署修改。
 - 全diff/授权路径/调用与数据流自查及 `git diff --check` 通过。最小安全证据包放 `.local/runtime-confirmation-1823/delivery/`，仅命令、版本、结果日志与hash/差异清单，不含key/DB/完整配置或策略。产品合并、PM亲跑验收及生命周期收口由直属PM完成，此处不声明最终产品交付。
+
+### PM 独立固定 head 验收（2026-10-03）
+
+PM 将 Worker `add1481a`/`f027f019` 集成为 `4574bd2a`/`b83c775a`，文档同步 `28274b3a` 已由 Worker 取为 `305f1cce`。在本 assigned 树固定 `b83c775a` 全 diff/调用与数据流审阅后，亲跑：
+
+```sh
+TMPDIR=$PWD/.local XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/controller/app -run '^TestCenterPushProductionChain$' -count=1 -v -timeout=120s
+TMPDIR=$PWD/.local go test ./internal/node/metrics ./internal/node/ipc/telemetry ./internal/controller/telemetry ./internal/controller/deployment ./internal/node/agent ./internal/node/xray -run 'Test(BuildNodeSnapshot|GetNodeSnapshot|SnapshotHandler|ParseNodeSnapshot|RuntimeConfirmation|RunAgent|GetInboundUser)' -count=1 -timeout=90s
+```
+
+生产链 PASS 22.370s、零 SKIP；六包全部 PASS。真实 HTTP/Task/SQLite→SSH/SFTP→CLI/UDS→连续 owner→固定官方 Xray 26.7.28/5ca6f4b，Apply 后丢 channel、原一次 snapshot→独立确认→原 applied writer→nil→Task succeeded/applied；前三次仅 3 上传/3 Apply/1 snapshot。之后独立 B 拒绝、A/mode 更新且 A 耗尽只余管理 handler、A 恢复、no_members 保留 handler、真实周期延续均通过。到期未执行、文件失配、重启与仅恢复窗口保持 unknown，观察前后同库 policy/running/report/counter/raw、文件/服务动作及 boot 指纹不变。正常回包和真实 report-write partial/恢复保持，后续 Draft 保存不被覆盖；旧缺段/坏扩展隔离与 DB/payload 原 cause 定向通过。
+
+审阅确认读取只调用 source/actual binding、纯 F01 和真实只读 tag/users/boot；无 reconcile/F05/Apply/Restore/CollectTrafficOnce 或 window/blocked 写入。完整成功 Apply 来源资格不跨独立请求或重启；恢复不补原 Push。generated tag-only proto 与固定官方 wire 配对；32 变更路径在授权内，534 catalog 行仅获准 15 行字段及同值 MD、1 新边，永久 owner/Function ID/points 不变，diff check 通过。
+
+真实 Core、SSH 与生产实现实跑；仅 systemctl/busctl 使用隔离 manager，不证明宿主 systemd/Bootstrap。公开 InitNode 建立新 counter，测试随后显式预备历史 counter/raw 并补齐映射聚合；这些不是历史真实流量采样。PM 原日志及安全摘要在 assigned `.local/runtime-confirmation-1823/pm-acceptance/`，Worker 安全交付包由 PM 保全；不导出 key/DB/config。产品合并、Worker accept/自然终态/归档及树回收只取 #1823/#805 终包，不预写未来状态。
