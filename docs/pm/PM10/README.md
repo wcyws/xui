@@ -1,6 +1,8 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
-当前 integrating `PM10-1829` 的 [#1829](https://github.com/wcyws/xui/issues/1829) 已接通：Clients 明确选择一个全局 Client，显式重置 B 本周期，经 HTTP202/真实 Task、同库短事务与原 F12/SSH/CLI/UDS/Agent/官方 Core 同步当前限制，再手动读取该次结果和显式刷新账本。PM 独立验证 B 耗尽拒绝→reset 后新连接可用、disabled 仍拒绝、离线目标保中心提交和其他节点结果，以及真实嵌入 SPA/缺策略/网络失败保编辑。完整合同与最小证明见 [唯一任务](workers/client-b-reset.md#pm独立验收与交付)，[计划](PLAN.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一 [产品 PR #1830](https://github.com/wcyws/xui/pull/1830)；精确 Git、Worker 接受/自然终态/归档与资源收口回执留原 Issue/消息箱。
+当前 integrating `PM10-1831` 推进 [Node A读取与显式周期重置 #1831](https://github.com/wcyws/xui/issues/1831)：按需真实四scope观察、准确cycle/epoch事务、同owner当前限制执行及现Nodes/Task闭环。唯一冻结合同见 [node-a-traffic](workers/node-a-traffic.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)。PM独占共享composition/current/catalog与产品及唯一Worker收口；完整能力尚在实施。
+
+已交 integrating `PM10-1829` 的 [#1829](https://github.com/wcyws/xui/issues/1829) 已接通：Clients 明确选择一个全局 Client，显式重置 B 本周期，经 HTTP202/真实 Task、同库短事务与原 F12/SSH/CLI/UDS/Agent/官方 Core 同步当前限制，再手动读取该次结果和显式刷新账本。PM 独立验证 B 耗尽拒绝→reset 后新连接可用、disabled 仍拒绝、离线目标保中心提交和其他节点结果，以及真实嵌入 SPA/缺策略/网络失败保编辑。完整合同与最小证明见 [唯一任务](workers/client-b-reset.md#pm独立验收与交付)，[计划](PLAN.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一 [产品 PR #1830](https://github.com/wcyws/xui/pull/1830)；精确 Git、Worker 接受/自然终态/归档与资源收口回执留原 Issue/消息箱。
 
 [#1827](https://github.com/wcyws/xui/issues/1827) 已将真实 Client 中心 B 周期/历史与全部节点已入账贡献接入现有 Clients 工作区；只读、不触发采集或同步。完整行为、精确 Worker 路径和独立生产证明见 [唯一合同](workers/client-traffic-read.md)，计划见 [PLAN](PLAN.md)。已交 #1823 的有限运行确认保持，边界见 [运行确认合同](../PM09/workers/runtime-confirmation.md)。
 
