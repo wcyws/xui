@@ -131,3 +131,19 @@ Worker 实际只读核 pinned Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 
 ```
 
 均 PASS，无 SKIP。新 adapter 用真实 unavailable repository 证明 empty ID 400 / unavailable 503、原 request_id/header 和 writer cause；未跑旧 Node/SSH/Core/enforcement 或全仓矩阵。Web 接入与其验证继续原任务。
+
+Web 已沿当前 Clients identity.id 接入独立 `ClientTrafficPanel`；生产 `getClientTraffic` 一次 encoded-ID bodyless GET，以 response.text/lossless-json 读取非负 int64 与 UTC 纳秒时间，沿原 backend error 保 code/request_id/details。DraftNumber 类型及 honest unavailable/mock 新方法齐备。展示全局周期/历史双方向、精确 bytes 与 BigInt IEC（最多两位小数）、全部水位/六字段来源时间、null 与真实零的独立提示；不使用请求时间，不按 Binding 过滤，不增加 polling/自动重试或任何写调用。面板开始刷新即清旧账本，失败只显示本次错误；request token 隔离目标/API 切换和卸载后的迟到响应。
+
+Web 定向验证及结果（本树 `.local/client-traffic-read-1827/web-*.log`）：
+
+```sh
+node web/tests/restApiClient.contract.test.mjs
+node web/tests/ClientsPage.component.test.mjs
+node web/tests/ClientTrafficPanel.component.test.mjs
+npm run --prefix web typecheck
+npm run --prefix web build
+```
+
+全部 PASS，无 SKIP。REST 明确拒用 response.json、保 9007199254740993 和 int64 最大值、无 body/Content-Type/query、null/零/空集合、非法字节/结构/时间与错目标、backend 和 network 错误、mock/unavailable 诚实失败。面板公共交互证明大字节 IEC、全部历史/零水位、时间原样、刷新 loading/error、null/实际零、Client/API 切换与卸载迟到响应。ClientsPage 公共交互额外证明刷新账本只读该端点，失败不重读身份/B、不重挂编辑器，不清六字段/当前 Client/Binding Enabled/B quota-enabled-expiry。Web fixtures 仅证明 consumer；真实账本/HTTP 来源认前述 Go 集成，嵌入 SPA 的独立现场终验仍由 PM 完成。
+
+依赖安装仅在 assigned `web/node_modules`，npm cache/logs 在 assigned `.local/client-traffic-read-1827`；`web/dist` production build 产物保留供 PM 使用/保全，不提交。JS `index-CFq8AU8c.js` SHA256 `95a4256cf4152c94d1d6b5c3c79c3794a90a6749295bcf860e9ce14321961fd1`；CSS `index-DIvLWquG.css` SHA256 `7b1fa4f5d78303127673fafb4d9f971cf46a0665ab4c5428ba25e92ddaf000e1`。

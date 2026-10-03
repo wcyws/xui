@@ -24,6 +24,7 @@ try {
   const bindings = new Map();
   let failCreate = false, failSave = false, deferSave = false, deferDraft = false, deferIdentity = false;
   let finishSave, finishDraft, finishIdentity;
+  let trafficReads = 0, failTraffic = false;
   let listReads = 0, failList = false, deferList = false, deferCreate = false, deferPolicy = false;
   let finishList, finishCreate, finishPolicy;
   const identityReads = [], policyReads = [];
@@ -85,6 +86,13 @@ try {
       const saved = { client_id: clientId, quota_bytes: clientId === 'zulu' ? 222 : 111, enabled: true, expires_at: null };
       if (deferPolicy) { deferPolicy = false; return new Promise((resolve) => { finishPolicy = () => resolve(response(saved)); }); }
       return response(saved);
+    }
+    const traffic = path.match(/^\/api\/v1\/clients\/(.+)\/traffic$/);
+    if (traffic) {
+      assert.deepEqual(options, { method: 'GET' });
+      trafficReads++;
+      if (failTraffic) return failure('UNAVAILABLE', 503);
+      return response({ client_id: decodeURIComponent(traffic[1]), usage: null, watermarks: [] });
     }
     const identity = path.match(/^\/api\/v1\/clients\/(.+)$/);
     assert.ok(identity, `unexpected endpoint ${path}`);
@@ -205,6 +213,22 @@ try {
   await edit('B quota bytes', '999');
   await edit('B enabled', 'false');
   await edit('B expires at', '2026-12-31T00:00:00.123456789Z');
+  const trafficBefore = trafficReads;
+  const identityBefore = identityReads.length, policyBefore = policyReads.length;
+  await click('刷新账本');
+  assert.equal(trafficReads, trafficBefore + 1);
+  assert.equal(identityReads.length, identityBefore);
+  assert.equal(policyReads.length, policyBefore);
+  failTraffic = true;
+  await click('刷新账本');
+  assert.match(markup(), /账本读取失败/);
+  assert.equal(control('Exact Client ID').props.value, input.id);
+  assert.equal(control('Binding enabled').props.value, 'false');
+  assert.equal(control('B quota bytes').props.value, '999');
+  assert.equal(control('B enabled').props.value, 'false');
+  assert.equal(control('B expires at').props.value, '2026-12-31T00:00:00.123456789Z');
+  assert.equal(control('Display name').props.value, 'Zulu');
+  failTraffic = false;
   const beforeRefresh = listReads;
   await click('Refresh Clients');
   assert.equal(listReads, beforeRefresh + 1);

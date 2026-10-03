@@ -16,7 +16,7 @@
 import type { Result } from './errors';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
-  NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
+  NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -41,6 +41,7 @@ export interface ApiClient {
   readonly kind: 'mock' | 'rest' | 'unavailable';
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;
   patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>>;
+  getClientTraffic(clientId: string): Promise<Result<ClientTraffic>>;
   getClientTrafficPolicy(id: string): Promise<Result<ClientTrafficPolicy>>;
   patchClientTrafficPolicy(id: string, patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>>;
 

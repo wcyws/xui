@@ -587,6 +587,58 @@ try {
     for (const call of [() => client.listCredentials(), () => client.createCredential(credentialInput), () => client.createNode(nodeInput), () => client.testNodeSSH('node/one'), () => client.confirmHostKey('node/one', trustInput), () => client.bootstrapNode('node/one', { node_release: 'v0.1.3', core: { type: 'xray', version: '26.7.28', api_address: '127.0.0.1:19085' } })]) assert.equal((await call()).ok, false);
   }
 
+  // Ledger uses lossless response.text and exact int64 wire integers.
+  const ledgerId = 'client /?#';
+  const ledgerRaw = `{"ok":true,"request_id":"ledger-request","data":{"client_id":"${ledgerId}","usage":{"lifetime_uplink":9007199254740993,"lifetime_downlink":9223372036854775807,"cycle_uplink":1024,"cycle_downlink":0,"received_at":"2026-10-04T00:00:00.123456789Z"},"watermarks":[{"node_id":"historical-unbound","uplink_high_watermark":9007199254740993,"downlink_high_watermark":0,"source":"persisted_node_counters","source_updated_at":"2020-01-02T00:00:00.987654321Z","received_at":"2026-10-04T00:00:00.123456789Z"}]}}`;
+  calls.length = 0;
+  globalThis.fetch = async (...args) => {
+    calls.push(args);
+    return { status: 200, text: async () => ledgerRaw, json: () => { throw new Error('ledger must not use response.json'); } };
+  };
+  const ledgerResult = await restApiClient.getClientTraffic(ledgerId);
+  assert.equal(ledgerResult.ok, true);
+  assert.equal(String(ledgerResult.value.usage.lifetime_uplink), '9007199254740993');
+  assert.equal(String(ledgerResult.value.usage.lifetime_downlink), '9223372036854775807');
+  assert.equal(String(ledgerResult.value.watermarks[0].uplink_high_watermark), '9007199254740993');
+  assert.equal(ledgerResult.value.watermarks[0].source_updated_at, '2020-01-02T00:00:00.987654321Z');
+  assert.deepEqual(calls, [[`/api/v1/clients/${encodeURIComponent(ledgerId)}/traffic`, { method: 'GET' }]]);
+  for (const data of [
+    { client_id: ledgerId, usage: null, watermarks: [] },
+    { client_id: ledgerId, usage: { lifetime_uplink: 0, lifetime_downlink: 0, cycle_uplink: 0, cycle_downlink: 0, received_at: timestamp }, watermarks: [] },
+  ]) {
+    setFetch({ ok: true, request_id: 'ledger', data });
+    const r = await restApiClient.getClientTraffic(ledgerId);
+    assert.equal(r.ok, true);
+    assert.equal(r.value.usage === null, data.usage === null);
+    assert.deepEqual(r.value.watermarks, []);
+  }
+  for (const raw of [
+    ledgerRaw.replace('9007199254740993', '"9007199254740993"'),
+    ledgerRaw.replace('9007199254740993', '9223372036854775808'),
+    ledgerRaw.replace('9007199254740993', '-1'),
+    ledgerRaw.replace('9007199254740993', '1.5'),
+    ledgerRaw.replace('2026-10-04T00:00:00.123456789Z', '2026-02-30T00:00:00Z'),
+    ledgerRaw.replace('"cycle_downlink":0,', ''),
+    ledgerRaw.replace('"client_id":"client /?#"', '"client_id":"other"'),
+    JSON.stringify({ ok: true, request_id: 'ledger', data: { client_id: ledgerId, usage: null } }),
+  ]) {
+    setFetch(raw);
+    const r = await restApiClient.getClientTraffic(ledgerId);
+    assert.equal(r.ok, false);
+    assert.equal(r.error.phase, 'fetch');
+    assert.equal(r.error.cause, 'invalid_response');
+  }
+  setFetch({ ok: false, request_id: 'ledger-error', error: { code: 'NOT_FOUND', message: 'Client missing', details: { phase: 'lookup' } } }, 404);
+  const ledgerError = await restApiClient.getClientTraffic(ledgerId);
+  assert.equal(ledgerError.error.code, 'NOT_FOUND');
+  assert.equal(ledgerError.error.requestId, 'ledger-error');
+  assert.deepEqual(ledgerError.error.details, { phase: 'lookup' });
+  setFetch(null, 200, true);
+  const ledgerNetwork = await restApiClient.getClientTraffic(ledgerId);
+  assert.equal(ledgerNetwork.error.phase, 'network');
+  assert.equal(ledgerNetwork.error.cause, 'unreachable');
+  for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.getClientTraffic(ledgerId)).ok, false);
+
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();
