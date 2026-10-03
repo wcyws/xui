@@ -105,23 +105,19 @@
 
 ## 当前能力任务 #1813
 
-唯一 [Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)，tracking #269。Integrating PM03-1813负责同一产品PR；已核正式PM thread `01a100ae-4e18-70e3-9403-830eecf1a3d9` / 首turn `01a100ae-4f11-7753-8454-999b101e2996` 为Astra/medium、never/full、root自有环境，assigned分支及基线匹配。唯一Worker `WORKER-PM03-1813` 已由PM创建：thread `01a100b4-1ca1-74c1-a256-d1ed1e0c1a0c` / 首turn `01a100b4-1d9b-72d2-8769-1ae704ff0cf8`，Astra/medium、never/full、detached冻结提交 `20eb5b0c`；rollout及列表可见，启动回执记录tracking。
+唯一[Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)、[产品PR #1814](https://github.com/wcyws/xui/pull/1814)、tracking #269。已有Node/SSH经HTTP Task，节点从固定PUBLIC `wcyws/xui-releases`精确版本自下载并验digest，以同源canonical配置/原身份和新counter安装启动Core/Agent，fresh health/snapshot通过后Task才成功。源码保持私有；源码H与公开metadata R分别冻结，发行说明与证明见唯一任务。
 
-目标是已有Node/SSH→HTTP Task→节点校验固定公开发行→同源canonical配置/稳定身份/原新counter→真实Core/Agent启动→fresh health/snapshot→Task终态。只完成管理接管，不生成业务Draft/A/B、不Push、不冒业务revision/限制Complete；未知安装不覆盖、不自动重放。必要跨域授权与精确catalog字段见唯一任务，永久owner不变。PM执行正式发行与固定head独立验收；构建或202不算交付。
-
-固定 `71fa9033` 已由PM在唯一隔离Debian12.15 amd64 / systemd252实例验证：同源空业务typed编译与官方Core checker、真实Core/Agent unit安装/enable/root启动、fresh health与snapshot管理闭环成立；无source仍unavailable，未产生业务revision/A/B。此前临时配置缺.json的真实失败已最小修复。实际只读目录故障后安全重试保留Node身份及counter整行（含原更新时间），已启动状态重放拒绝unknown，重复首次请求不改文件/PID。此阶段资产为预发行前安装接缝测试而本地传入，不计节点自下载；[产品PR #1814](https://github.com/wcyws/xui/pull/1814)仍为草稿，HTTP/固定发行/最终验收尚未完成。
-
-发行来源已获用户裁决（`sup1813-public-artifacts-01`）：源码`wcyws/xui`保持私有，PM创建公共二进制仓库`wcyws/xui-releases`；唯一task v2冻结源码H与公共metadata R的精确关联。旧私有发行/tag/assets不改，原Worker同Session修正resolver/publish；公共发行/HTTP/Push终验及merge/accept尚待完成。
+PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
 
 ## 当前状态
 
-2026-09-14 在文档总分支基线 `582551d0` 核对代码与 GitHub；下列“已交付”只指相应接口和消费者，不代表完整产品验收。
+2026-10-03核对实际源码与独立验收；下列边界按当前接口和消费者记实，具体生命周期取原任务终包。
 
 - [长期 tracking #269](https://github.com/wcyws/xui/issues/269)；文档整理已随 [PR #1304](https://github.com/wcyws/xui/pull/1304) 合并，逐文件证据见下方 DOCUMENT_REPAIR_1303。当前指派取[STATUS](../../core/STATUS.md#当前协调与工作方式)和消息箱；旧文档批次不构成停派要求。
 - C05-F01/F03 已交付 authenticated Dial 与 per-node eviction/Close；C05-F02 连接池已被 Run、RunStream、Upload、Download 实际消费。Controller 将 Run 接入 Node SSH 测试与内核列表 HTTP，将 CloseConnection 接入 Node 更新；不能再称 pool 无生产 consumer。连接池的健康检查/失效重连目标尚未实现，cache hit 直接复用，C05-F08…F10 仍待实现。
-- C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09、Bootstrap HTTP 与 DD 恢复调用仍未实现，不把 provider 交付当一键安装完成，也不把流式 sink 当 Task 页面实时日志已接通。
-- 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。当前 init 接收的是节点本地产物路径，尚无节点自下载/校验编排，不能据路径参数声明校验已完成。
-- Agent unit 已是无参数 `ExecStart`，旧 config-only 阻塞已解决。C07-F06 `InitializeNodeStatePlan` 仍只有 NodeID/AgentBinary，缺少与中心本次冻结输入同源的 Core 类型/显式 API 地址传递；PM01 `InitNodeConfig`/`InitNode` 的 canonical Agent config writer 及上游来源仍待接通。已有 reader/unit 不替代 writer，不能另找地址或补默认端口，见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。
+- C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09与Bootstrap HTTP已由#1813接现单Dispatcher；恢复只分类本kind旧任务unknown，不重放。流式sink不表示Task实时日志已接通。
+- 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。旧init仍可接收节点本地产物；#1813正式组合经SSH令Node自下载四资产中本机架构的CLI/Agent及官方Core，先验digest再执行，不以路径参数替代校验。
+- Agent unit保持canonical无参数ExecStart；#1813新组合把同次Core/API传入PM01 writer，并用root及After/Wants Core完成首次实际启动。旧C07-F06/公开init缺新增输入时保持旧状态/安装合同，不冒完整管理成功；版本fallback与原counter保留。
 - C07-F02 当前五命令识别 Debian 12/13、内核、架构、systemd 与 UID；磁盘/内存/端口仍是 catalog 有效目标而未实现。识别 arm/386 不意味着允许发布或安装；P0 仅 amd64/arm64，下载前拒绝其他架构的责任仍在节点部署链。
 
 本批逐文件范围、验证与精确交接见 [DOCUMENT_REPAIR_1303](DOCUMENT_REPAIR_1303.md)。普通领域产品缺口保留在本页与对应 task，不以删除目标掩盖实现差距。

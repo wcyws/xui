@@ -396,3 +396,14 @@ PM已按原父链报`release-visibility`待裁决：现仓库公开涉及源码/
 原Worker `2d097904` 已集成为 `65504769`：固定公共resolver按R读取Contents元数据并核manifest原字节，H/R分别进入Plan和安全Task payload；发布脚本只新增manifest元数据，不传私有Git对象。11个变更路径均在原68范围；PM独立运行bootstrap/app/httpapi定向测试及发布脚本语法/diff检查通过。H!=R正常配对、非法H、缺metadata、字节变化、私有asset URL拒绝的回归通过；Node安装代码未改。
 
 PM已创建PUBLIC `wcyws/xui-releases`，初始metadata仓库commit `c73416cd7b81fc629d43aafc60e1bfb1565c3a50`只有最小README；匿名tree核对无源码/历史/fixture。下一步由PM固定新H发布全新公共v0.1.2，实际HTTP/Node下载及Task终态仍待实跑。
+
+
+### PM 最终公共发行与真实入口验收
+
+固定私有源码H `56037c41aeb52253353a901ec966794b3297dedd`，公共metadata R `3f5724f827416456f0317b0fd47fd0c0df9ff553`，[v0.1.2](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)，release ID402421179。同PR脚本从clean H构建四资产，metadata仅manifest原字节；匿名API/manifest/按R读取字节及六资产API size/SHA256均已独立核对。真实验收后同一release移除prerelease，release ID和六asset ID/size/digest逐项未变；未公开私有源码。旧私有v0.1.0 draft/v0.1.1 prerelease不改。
+
+唯一Debian12.15 amd64/systemd252实例在下载前确认无XUI marker/bin/unit，以真实持久Node/加密SSH credential及生产Controller HTTP发起，仅指定node_release/core/API。Task `2c7aa3863ffaba5ab2431ad6aaeafba3`从202 queued→succeeded/completed，实际Node下载校验/Init/官方checker/Core启动/双服务enable/Agent启动/fresh health/snapshot共15动作。DB/Core均healthy，Node身份正确、原新counter零值可读、唯一管理listener、running_config=null；未创建中心Draft/revision/A/B。匿名不是PM认证下载，安装资产未通过SFTP预置。安装权限/失败停止态重试/counter整行保留/启动后unknown拒重放沿前述真实证据。
+
+随后通过原HTTP显式创建Client、保存Draft、Binding及A/B，再显式Push；Task `5659312535c352080e714ce0ee67500e`终态succeeded/applied，revision `4effb77794a49f1765bf17d406003741`经真实SSH/CLI/UDS/Agent/官方Core完成Apply/限制/策略/记录。Bootstrap并未替用户生成或Push业务；原raw/effective/metadata同owner/counter代码未变。四资产均编译/架构/版本/digest验证，arm64仅构建和选择协议证明，不声称arm64实跑。
+
+PM本地证据在assigned `.local/pm03-1813/`的`public-v0.1.2-proof.json`、`public-v0.1.2-final.json`、`controller/bootstrap-{accepted,terminal}.json`、`controller/push-terminal.json`、`vm/public-postpush-proof.log`；fixture key/DB仅本地。固定代码与实际范围已核，无获准产品债。文档后续提交只同步事实，不改变H的产品树；产品merge、Worker自然final/accept/archive及精确资源终态在Issue终包追加，不预写尚未发生的动作。
