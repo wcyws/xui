@@ -1,5 +1,7 @@
 # PM08 — Node Core Runtime & Deployment Apply
 
+当前 #1823 为 PM09 只读确认补充真实 Core 的 tag-only handler 列表；A 拒绝须证明业务 handler 已移除且管理 handler 保留，RPC 错误不能当空集。no_members 仍保业务 handler。持久状态、旧 Complete、PID/文件/用户集合均不能单独证明完整 revision；独立 Apply 的 Previous=nil 与真实失败/partial 保持。合同及验收进度见 [本次运行确认合同](../PM09/workers/runtime-confirmation.md)。
+
 - 建议波次：Wave 2
 - 范围规模：29 个 Function ID / 97 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -124,7 +126,7 @@ binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray
 
 公共 `data` 为 `apply`（原 bundle.ApplyResult）、`enforcement`（完整候选 quota.ApplyReport）、可省略 `recovery`（RevisionID/CoreType/CoreVersion/Core/Enforcement/FailurePhase/Restored 安全投影）和 `failure_phase`。保留原字段大小写、真实阶段、Actions/Recorded/Complete；不编码 Plan、原 Bundle、完整配置、认证或策略。有效 data 与安全 error 可并存，失败固定 `node.deploy_apply_failed` / `Bundle apply failed` / `CMD_DEPLOY_APPLY`，CLI 输出原始单帧 NDJSON 后非零退出。仅全部应用/限制/策略/来源/运行记录成功才 ok=true。
 
-每请求Previous=nil；新独立Apply先终止旧日常窗口，其前置拒绝不能消费此前日常或独立Apply收据。连续owner只在本人亲历完整成功结果后用原样F05 Complete接续日常窗口。read/binding 或 checker 前置拒绝保旧配置/策略/计数，缺连续收据时返回 unknown/空运行 ID，不借持久旧行补身份。真实恢复可返回 restored/旧 ID 及完整恢复报告，整次仍 failed。PM07 必须按公共整体结果消费，断连、运输/协议失败或 unknown 不能据此推进中心 applied 或自动重放；正常 Prepare/Push/Finalize 已由 PM07 #1789/#1790 闭合；丢回执后的现场确认仍由 PM09（必要 PM08）提供可信读取、PM07 消费。精确 wire 见 [API_COMMANDS](../../catalog/API_COMMANDS.md#deployapply-生产入口1779)。
+每请求Previous=nil；新独立Apply先终止旧日常窗口，其前置拒绝不能消费此前日常或独立Apply收据。连续owner只在本人亲历完整成功结果后用原样F05 Complete接续日常窗口。read/binding 或 checker 前置拒绝保旧配置/策略/计数，缺连续收据时返回 unknown/空运行 ID，不借持久旧行补身份。真实恢复可返回 restored/旧 ID 及完整恢复报告，整次仍 failed。PM07 必须按公共整体结果消费，断连、运输/协议失败或 unknown 不能据此推进中心 applied 或自动重放；正常 Prepare/Push/Finalize 已由 PM07 #1789/#1790 闭合；丢回执后的有限现场确认按本页 #1823 合同由 PM09 提供、PM07 消费；原五段或旧行仍不足。精确 wire 见 [API_COMMANDS](../../catalog/API_COMMANDS.md#deployapply-生产入口1779)。
 
 ### 同次 Bundle 成功链
 

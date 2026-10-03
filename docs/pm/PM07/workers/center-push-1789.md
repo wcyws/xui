@@ -1,5 +1,7 @@
 # 中心保存到真实 Push 与已应用确认 — #1789
 
+当前后继合同路由：本任务原始回包/unknown 边界和历史证据保留。#1823 的有限只读现场确认由 [PM09 唯一任务](../../PM09/workers/runtime-confirmation.md) 承接，只消费本次 Push 原有一次观察；不扩大为历史 unknown 扫描或重放。
+
 ## 当前任务
 
 Integrating PM `PM07-1789`，直接上级 `SUPERVISOR`；能力目标 [#1789](https://github.com/wcyws/xui/issues/1789)，领域 tracking [#7](https://github.com/wcyws/xui/issues/7)。唯一产品分支 `codex/pm07-center-push-1789`，PM assigned cwd `/work/xui/.worktrees/pm07-center-push-1789`。

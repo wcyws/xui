@@ -1,5 +1,7 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+当前 #1823 的 snapshot 保留原五段，新增可缺的独立 typed runtime_confirmation 段；旧缺段为 unavailable，新段坏只使确认不可消费。确认经同一连续 owner 只读观察当前运行及限制，不从旧持久行推断成功；只供本次 Push 的一次 observeUnknown 消费，不扫描历史 unknown。完整合同、41 路径授权及逐阶段验收见 [唯一任务](workers/runtime-confirmation.md)。
+
 - 建议波次：Wave 3
 - 范围规模：42 个 Function ID / 113 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
