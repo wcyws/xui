@@ -14,11 +14,12 @@ import (
 // NodeSnapshotCollectors contains the five existing Node-local snapshot
 // collectors composed by BuildNodeSnapshot.
 type NodeSnapshotCollectors struct {
-	System        func() SystemMetrics
-	Xray          func(context.Context) XrayMetrics
-	RunningConfig func() (*stateslots.RunningConfigState, error)
-	Traffic       func() (trafficcontract.TrafficContributionSnapshot, error)
-	Certificates  func() ([]cert.CertificateSnapshot, error)
+	System              func() SystemMetrics
+	Xray                func(context.Context) XrayMetrics
+	RunningConfig       func() (*stateslots.RunningConfigState, error)
+	Traffic             func() (trafficcontract.TrafficContributionSnapshot, error)
+	Certificates        func() ([]cert.CertificateSnapshot, error)
+	RuntimeConfirmation func(context.Context) (RuntimeConfirmation, error)
 }
 
 // SnapshotSection retains one collector's value, elapsed call duration, and
@@ -32,11 +33,12 @@ type SnapshotSection[T any] struct {
 // NodeSnapshot is the typed composition of the five independent Node-local
 // observations. It does not add identity, readiness, or a shared timestamp.
 type NodeSnapshot struct {
-	System        SnapshotSection[SystemMetrics]
-	Xray          SnapshotSection[XrayMetrics]
-	RunningConfig SnapshotSection[*stateslots.RunningConfigState]
-	Traffic       SnapshotSection[trafficcontract.TrafficContributionSnapshot]
-	Certificates  SnapshotSection[[]cert.CertificateSnapshot]
+	System              SnapshotSection[SystemMetrics]
+	Xray                SnapshotSection[XrayMetrics]
+	RunningConfig       SnapshotSection[*stateslots.RunningConfigState]
+	Traffic             SnapshotSection[trafficcontract.TrafficContributionSnapshot]
+	Certificates        SnapshotSection[[]cert.CertificateSnapshot]
+	RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]
 }
 
 // BuildNodeSnapshot invokes each supplied collector once, in F01 through F05
@@ -64,5 +66,10 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 	snapshot.Certificates.Value, snapshot.Certificates.Err = collectors.Certificates()
 	snapshot.Certificates.Duration = time.Since(startedAt)
 
+	if collectors.RuntimeConfirmation != nil {
+		startedAt = time.Now()
+		value, err := collectors.RuntimeConfirmation(ctx)
+		snapshot.RuntimeConfirmation = &SnapshotSection[RuntimeConfirmation]{Value: value, Err: err, Duration: time.Since(startedAt)}
+	}
 	return snapshot
 }

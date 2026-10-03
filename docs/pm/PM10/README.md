@@ -1,5 +1,7 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+当前 #1823 确认读取当前 effective A/mode/最近 B、准确已提交 Node CycleUsage 和显式 now，仅调用纯 F01；完整计划须等于 owner 已执行计划，且实际 Core/boot/文件/API/handler/用户一致。正常无错周期及 A/B 可延续整体成功 Apply 的有效连续窗口；读取结束再次以 now 评估，到期未执行仍 unknown，不采集或补执行。合同及验收进度见 [本次运行确认合同](../PM09/workers/runtime-confirmation.md)。
+
 - 建议波次：Wave 3
 - 范围规模：45 个 Function ID / 131 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -317,7 +319,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；实际Core与完整Apply限制执行已由PM08/中心Push消费，持续本地计量和限制由#1805连续owner接通。PM17 Frozen/typed revision/创建服务及PM06 Bundle builder已交，不重新开发。
 
-已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。仍未闭合：Bootstrap/canonical Agent配置writer、health/cert/cleanup/reset、F11→F12完整同步及A/B管理UI；丢回执后unknown现场确认仍由原owner接续。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
+已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。仍未闭合：Bootstrap/canonical Agent配置writer、health/cert/cleanup/reset、F11→F12完整同步及A/B管理UI；丢回执后的有限现场确认已由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；该入账事实不表示资格、限制执行或节点实际已应用。中心离线继续服务、恢复补账并同步限制；既有入账子片已证明正新增只加当前 B cycle；reset API 与后续限制执行链仍须独立闭合。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 

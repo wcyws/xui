@@ -460,3 +460,51 @@ func runParserSnapshotCommand(t *testing.T, registry *common.CommandRegistry, re
 	}
 	return raw
 }
+
+func TestRuntimeConfirmationExtensionIsIndependent(t *testing.T) {
+	fixture := newParserSnapshotFixture(t)
+	registry := common.NewCommandRegistry()
+	if err := registry.RegisterCommand(ipctelemetry.CommandSnapshot, ipctelemetry.NewSnapshotHandler(metrics.NewNodeSnapshotService(fixture.collectors))); err != nil {
+		t.Fatal(err)
+	}
+	old := runParserSnapshotCommand(t, registry, "extension-request")
+	baseline, err := controllertelemetry.ParseNodeSnapshot(old)
+	if err != nil || baseline.RuntimeConfirmation != nil {
+		t.Fatal("old five-section response must be unavailable", err)
+	}
+	var envelope map[string]json.RawMessage
+	_ = json.Unmarshal(old, &envelope)
+	var data map[string]json.RawMessage
+	_ = json.Unmarshal(envelope["data"], &data)
+	confirmation := metrics.RuntimeConfirmation{NodeID: "node", RevisionID: "revision", CoreType: "xray", CoreVersion: "26.7.28", CoreBootID: "1:2", ObservedAt: time.Now().UTC(), Confirmed: true,
+		Limits: &metrics.RuntimeLimits{NodeUsageMode: "sum_in_out", NodeQuotaBytes: 100, NodeCycleUsage: 8, ClientEligibilities: []metrics.RuntimeEligibility{}, Decisions: []metrics.RuntimeDecision{{Scope: metrics.RuntimeScope{Type: "node", ID: "node"}, Allowed: true}}}}
+	section := map[string]any{"value": confirmation, "duration_ns": int64(123), "error": nil}
+	data["runtime_confirmation"], _ = json.Marshal(section)
+	encode := func() []byte { envelope["data"], _ = json.Marshal(data); raw, _ := json.Marshal(envelope); return raw }
+	parsed, err := controllertelemetry.ParseNodeSnapshot(encode())
+	if err != nil || parsed.RuntimeConfirmation == nil || parsed.RuntimeConfirmation.Error != nil || !parsed.RuntimeConfirmation.Value.Confirmed {
+		t.Fatal("valid typed confirmation", err)
+	}
+	if parsed.RequestID != baseline.RequestID || !reflect.DeepEqual(parsed.Traffic, baseline.Traffic) {
+		t.Fatal("extension changed original facts")
+	}
+	// Missing false/zero-capable fields cannot silently become successful values.
+	var fields map[string]json.RawMessage
+	raw, _ := json.Marshal(confirmation)
+	_ = json.Unmarshal(raw, &fields)
+	delete(fields, "confirmed")
+	section["value"] = fields
+	data["runtime_confirmation"], _ = json.Marshal(section)
+	malformed, err := controllertelemetry.ParseNodeSnapshot(encode())
+	if err != nil || malformed.RuntimeConfirmation == nil || malformed.RuntimeConfirmation.Error == nil || malformed.RuntimeConfirmation.Value.Confirmed || !reflect.DeepEqual(malformed.Traffic, baseline.Traffic) {
+		t.Fatal("malformed extension poisoned five sections or became confirmed", err)
+	}
+	// Provider error retains its safe code without making the command fail.
+	section["value"] = confirmation
+	section["error"] = "runtime_confirmation.runtime_read_failed"
+	data["runtime_confirmation"], _ = json.Marshal(section)
+	failed, err := controllertelemetry.ParseNodeSnapshot(encode())
+	if err != nil || failed.RuntimeConfirmation.Error == nil || *failed.RuntimeConfirmation.Error != "runtime_confirmation.runtime_read_failed" || !reflect.DeepEqual(failed.RunningConfig, baseline.RunningConfig) {
+		t.Fatal("provider section error lost", err)
+	}
+}

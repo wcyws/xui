@@ -58,20 +58,10 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		nodetraffic.NewTrafficSnapshotter(nodeID, counterRepo),
 	)
 	certificates := metrics.NewCertificateSnapshotCollector(cert.NewCertificateSnapshotReader(meta))
-	snapshot := metrics.NewNodeSnapshotService(metrics.NodeSnapshotCollectors{
-		System:        metrics.CollectSystemMetrics,
-		Xray:          metrics.NewXrayMetricsCollector().CollectXrayMetrics,
-		RunningConfig: running.CollectRunningConfigSnapshot,
-		Traffic:       traffic.CollectTrafficSnapshot,
-		Certificates:  certificates.CollectCertificateSnapshot,
-	})
 	registry := common.NewCommandRegistry()
 	health := NewHealthService(db, startedAt, cfg.Core.Type, NewXrayManagementProbe(cfg.Core.APIAddress))
 	if err := registry.RegisterCommand("agent.health", common.NewAgentHealthHandler(health.AgentHealth)); err != nil {
 		return fmt.Errorf("register health command: %w", err)
-	}
-	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
-		return fmt.Errorf("register snapshot command: %w", err)
 	}
 	runtime := xray.NewRuntimeStatusProvider()
 	policy := trafficpolicy.NewRepository(db)
@@ -95,6 +85,17 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		CurrentPolicy: eligibility,
 	}, runtime, counterRepo)
 	owner.eligibility = eligibility
+	snapshot := metrics.NewNodeSnapshotService(metrics.NodeSnapshotCollectors{
+		RuntimeConfirmation: owner.CollectRuntimeConfirmation,
+		System:              metrics.CollectSystemMetrics,
+		Xray:                metrics.NewXrayMetricsCollector().CollectXrayMetrics,
+		RunningConfig:       running.CollectRunningConfigSnapshot,
+		Traffic:             traffic.CollectTrafficSnapshot,
+		Certificates:        certificates.CollectCertificateSnapshot,
+	})
+	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
+		return fmt.Errorf("register snapshot command: %w", err)
+	}
 	if err := registry.RegisterCommand(contractpolicy.NodeQuotaCommand, ipctraffic.NewNodeQuotaHandler(owner)); err != nil {
 		return fmt.Errorf("register Node quota command: %w", err)
 	}

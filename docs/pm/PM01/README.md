@@ -1,5 +1,7 @@
 # PM01 — Node Platform Foundation
 
+当前 #1823 运行确认沿 RunAgent 装配的原连续 owner 串行只读入口进入 snapshot；与 Apply、周期及独立 A/B 请求共享串行顺序。资格只来自本人整体成功 Apply 的有效连续窗口；重启或失效后的恢复窗口不能补原 Push。读取不调用 reconcile/F05/Apply/Restore/CollectTrafficOnce，不改 window/blocked。完整门槛、扩展 wire 与验收进度见 [本次运行确认合同](../PM09/workers/runtime-confirmation.md)。
+
 - 建议波次：Wave 1
 - 范围规模：24 个 Function ID / 68 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。

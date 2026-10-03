@@ -103,7 +103,7 @@ PM04 的显式身份创建/按 ID 读取与完整 Binding assign 已由同库 Co
 
 PM17读取服务依次调用F21 GetOrCreate和F08 ListNodeClients，返回Draft与独立NodeClients只读视图；缺行初始化version1，已有内容不变，F08失败保留已完成初始化，不承诺跨读取原子性。F03完整替换保存使用caller显式Version；F02局部保存从F21读值、替换提交组、Version加一后F22保存，两个repo调用无跨调用原子性/CAS。绑定不写回Document，保存不推进applied。
 
-PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Services将GET、PATCH、validate与compile接入BuildRouter。GET返回DraftView，PATCH返回真实持久Draft，compile返回完整产物/RawMessage JSON/Trace；编译成功或失败均不保存Draft。PM16的Xray工作区已消费这些接口，编辑中心typed Document的四组并显式保存、重读、校验/编译预览；保留原字段大小写、raw patch三态和数值，不在Web拼最终Xray配置。校验/预览只读后端保存内容，不保存浏览器未提交编辑，不Push或推进applied。具体合同和证据见[PM17](../pm/PM17/README.md)、[PM16](../pm/PM16/workers/draft-workspace-ui.md)、[PM00](../pm/PM00/README.md)与[API目录](../catalog/API_COMMANDS.md)。正常Push/Node Apply/整体回包确认及网页显式Push已交；丢回执现场确认、同源Agent配置传写、完整表单及其他UI缺口只在[STATUS](STATUS.md)维护。
+PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Services将GET、PATCH、validate与compile接入BuildRouter。GET返回DraftView，PATCH返回真实持久Draft，compile返回完整产物/RawMessage JSON/Trace；编译成功或失败均不保存Draft。PM16的Xray工作区已消费这些接口，编辑中心typed Document的四组并显式保存、重读、校验/编译预览；保留原字段大小写、raw patch三态和数值，不在Web拼最终Xray配置。校验/预览只读后端保存内容，不保存浏览器未提交编辑，不Push或推进applied。具体合同和证据见[PM17](../pm/PM17/README.md)、[PM16](../pm/PM16/workers/draft-workspace-ui.md)、[PM00](../pm/PM00/README.md)与[API目录](../catalog/API_COMMANDS.md)。正常Push/Node Apply/整体回包确认及网页显式Push已交；丢回执有限确认见下述 #1823 链；同源Agent配置传写、完整表单及其他UI缺口只在[STATUS](STATUS.md)维护。
 
 - Web 不直接拼 Xray JSON。
 - REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。
@@ -133,6 +133,8 @@ PM10 同时拥有节点 A 计量/执行与中心 B 账本/资格判断，PM09 �
 Bootstrap、普通 Push、Core 重启、证书重载和状态恢复均须重施加已知限制后才能报告业务就绪；节点离线只执行本地 A 与最近用户资格，不自行推算其他节点消费。
 
 生产Agent由RunAgent持有唯一连续运行owner，现Apply与traffic周期全部串行经过该入口；同库计量→当前策略评估→真实F05。原完整immutable Bundle与Meta NodeID、当前三maps/成员、实际Core binding和canonical API严格配对，旧行/PID/文件/用户集只作一致性检查，不证明完整revision。新Agent或失效窗口只有亲历当前限制下的真实受控重建才可持有新F05收据；收据仅在连续窗口内存续，独立Apply每请求Previous=nil。partial使窗口失效，有有效输入时最多一次恢复，失败停止该未知窗口自动mutation；缺源仍可snapshot/独立Apply。退出先排空owner和handlers再关DB。Node以本地Xray adapter配对源码，不导入Controller/compiler；F12资格请求已由#1809接入同owner；未来cert/reset等mutation同样须经过此owner，当前不虚报它们已交。详见[#1805合同与证明](../pm/PM10/workers/node-traffic-autonomy.md)。
+
+#1823 运行确认由同 owner 串行只读处理，只承认本人整体成功 Apply 的有效连续窗口；正常无错周期/A/B 可延续，重启、失效或恢复窗口不补原 Push。以当前 effective 策略、已提交准确 counter 和 now 纯 F01 比对已执行 plan，再核真实 Core/boot/文件/API/handler/用户及结束 now/boot；读取不采集、执行或安排恢复。PM09 经 snapshot 独立 typed 扩展、CLI/SSH/parser 提供安全事实，PM07 仅在本次 observeUnknown 完整匹配私有 plan 时调用原 applied writer 并返回 nil。原回包、真实失败/partial 和五段观察保持独立；无持久或跨调用成功 cache。合同与验收进度见 [唯一任务](../pm/PM09/workers/runtime-confirmation.md)。
 
 生产贡献polling在原F11事务成功后，以snapshot distinct ClientID（含duplicate/迟报）读取当前全局B和全部当前Binding候选，经共享SSH Run固定命令+JSON stdin、CLI/UDS进入同owner。资格按成功保存顺序存在同NodeDB精确metadata key，内容ID仅关联；保存和执行分开。effective reader/新Push安装前resolver覆盖已收F12，未接者才用匹配Bundle种子；raw Bundle/source保留，同次effective执行成功后才提交完整策略。逐Node保存/适用/执行或partial/error/未知回到production Store，失败不丢已入账及其他节点事实；无新账本/序号/outbox/成功cache。完整合同与证明见[#1809任务](../pm/PM10/workers/client-eligibility-sync.md)。
 

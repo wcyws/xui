@@ -37,24 +37,28 @@ type trafficApplyResult struct {
 // mutations in this Agent. Only run's local window holds a successful receipt;
 // independent Apply requests cannot retrieve or inherit it.
 type trafficRuntime struct {
-	nodeID           string
-	cfg              AgentConfig
-	input            deploy.MatchedBundleFailureOutcomeInput
-	runtime          *xray.RuntimeStatusProvider
-	apply            *deploy.ApplyService
-	counter          *counters.CounterRepo
-	calls            chan trafficApplyCall
-	eligibility      *statepolicy.EligibilityStore
-	eligibilityCalls chan eligibilityCall
-	nodeQuotaCalls   chan nodeQuotaCall
-	done             chan struct{}
+	nodeID            string
+	cfg               AgentConfig
+	input             deploy.MatchedBundleFailureOutcomeInput
+	runtime           *xray.RuntimeStatusProvider
+	apply             *deploy.ApplyService
+	counter           *counters.CounterRepo
+	calls             chan trafficApplyCall
+	eligibility       *statepolicy.EligibilityStore
+	eligibilityCalls  chan eligibilityCall
+	nodeQuotaCalls    chan nodeQuotaCall
+	confirmationCalls chan confirmationCall
+	done              chan struct{}
 }
 
+var errTrafficWindowInvalid = errors.New("continuous runtime window invalid")
+
 type trafficWindow struct {
-	source  deploy.CurrentBundleConfig
-	receipt quota.ApplyReport
-	plan    quota.EnforcementPlan
-	file    []byte
+	confirmable bool // successful complete Apply lineage, revoked on runtime errors
+	source      deploy.CurrentBundleConfig
+	receipt     quota.ApplyReport
+	plan        quota.EnforcementPlan
+	file        []byte
 }
 
 type trafficCycleResult struct {
@@ -67,7 +71,7 @@ type trafficCycleResult struct {
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
 	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
-		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall)}
+		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), confirmationCalls: make(chan confirmationCall)}
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
@@ -140,7 +144,7 @@ func (o *trafficRuntime) run(ctx context.Context) {
 				if pairErr == nil {
 					success := result.Outcome.RunningRecord.SourceRetention.PolicyCommit
 					installed := success.Matched.Install
-					window = &trafficWindow{source: source, receipt: success.Enforcement,
+					window = &trafficWindow{confirmable: true, source: source, receipt: success.Enforcement,
 						plan: success.Matched.Plan, file: installed.EffectiveConfig}
 				} else {
 					slog.Warn("NODE_TRAFFIC_UNAVAILABLE", "error", pairErr)
@@ -159,6 +163,9 @@ func (o *trafficRuntime) run(ctx context.Context) {
 				cancel()
 			}
 			result, err := o.receiveEligibility(callCtx, call.request, &window, &blocked)
+			if err != nil && result.Saved && window != nil {
+				window.confirmable = false
+			}
 			stop()
 			cancel()
 			call.result <- eligibilityCallResult{result: result, err: err}
@@ -173,9 +180,26 @@ func (o *trafficRuntime) run(ctx context.Context) {
 				cancel()
 			}
 			result, err := o.receiveNodeQuota(callCtx, call.request, &window, &blocked)
+			if err != nil && result.Saved && window != nil {
+				window.confirmable = false
+			}
 			stop()
 			cancel()
 			call.result <- nodeQuotaCallResult{result: result, err: err}
+		case call := <-o.confirmationCalls:
+			if ctx.Err() != nil {
+				call.result <- confirmationResult{value: o.confirmationUnknown("no_live_window"), err: confirmationError("owner_stopped", ctx.Err())}
+				return
+			}
+			callCtx, cancel := context.WithCancel(ctx)
+			stop := context.AfterFunc(call.ctx, cancel)
+			if call.ctx.Err() != nil {
+				cancel()
+			}
+			value, err := o.observeRuntime(callCtx, window)
+			stop()
+			cancel()
+			call.result <- confirmationResult{value: value, err: err}
 		case <-ticks:
 			if ctx.Err() != nil {
 				return
@@ -184,6 +208,9 @@ func (o *trafficRuntime) run(ctx context.Context) {
 				continue
 			}
 			result := o.cycle(ctx, &window, &blocked)
+			if result.err != nil && window != nil {
+				window.confirmable = false
+			}
 			if result.Phase == "unavailable" && result.err != nil {
 				if result.err.Error() != lastUnavailable {
 					slog.Warn("NODE_TRAFFIC_UNAVAILABLE", "error", result.err)
@@ -254,7 +281,7 @@ func (o *trafficRuntime) checkWindow(ctx context.Context, w *trafficWindow, sour
 		w.receipt.Core != source.Core || w.receipt.APIAddress != o.cfg.Core.APIAddress ||
 		w.source.Core != source.Core || w.source.RevisionID != source.RevisionID ||
 		!bytes.Equal(w.source.CompleteConfig, source.CompleteConfig) || !bytes.Equal(w.source.TrafficPolicyJSON, source.TrafficPolicyJSON) {
-		return errors.New("continuous runtime source changed")
+		return fmt.Errorf("continuous runtime source changed: %w", errTrafficWindowInvalid)
 	}
 	if _, err := (windowBoot{o.runtime, w.receipt.CoreBootID}).GetXrayBootID(ctx); err != nil {
 		return err
@@ -264,7 +291,7 @@ func (o *trafficRuntime) checkWindow(ctx context.Context, w *trafficWindow, sour
 		return err
 	}
 	if !bytes.Equal(active, w.file) {
-		return errors.New("continuous runtime active file changed")
+		return fmt.Errorf("continuous runtime active file changed: %w", errTrafficWindowInvalid)
 	}
 	if w.plan.Node.Allowed {
 		users := xray.NewUserProvider(o.cfg.Core.APIAddress)
@@ -280,11 +307,11 @@ func (o *trafficRuntime) checkWindow(ctx context.Context, w *trafficWindow, sour
 				}
 			}
 			if len(actual) != len(expected) {
-				return errors.New("continuous runtime user set changed")
+				return fmt.Errorf("continuous runtime user set changed: %w", errTrafficWindowInvalid)
 			}
 			for _, email := range actual {
 				if !expected[email] {
-					return errors.New("continuous runtime user set changed")
+					return fmt.Errorf("continuous runtime user set changed: %w", errTrafficWindowInvalid)
 				}
 				delete(expected, email)
 			}
@@ -304,7 +331,7 @@ func (b windowBoot) GetXrayBootID(ctx context.Context) (string, error) {
 		return "", err
 	}
 	if boot != b.expected {
-		return "", errors.New("continuous runtime Core boot changed")
+		return "", fmt.Errorf("continuous runtime Core boot changed: %w", errTrafficWindowInvalid)
 	}
 	return boot, nil
 }
@@ -375,6 +402,7 @@ func (o *trafficRuntime) reconcile(ctx context.Context, window **trafficWindow, 
 			*blocked = true
 		} else {
 			*window = recoveryWindow(source, recovery)
+			(*window).confirmable = w.confirmable && collectionErr == nil
 			result.Enforcement = recovery.Enforcement
 		}
 		return result

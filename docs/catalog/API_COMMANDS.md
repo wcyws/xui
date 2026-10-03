@@ -168,13 +168,13 @@ PM16 C29-F04网页显式POST{}预览中心已保存配置的完整后端产物�
 
 Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/transferred_bytes`，有事实时附 `ssh_exit_code/receipt/observation/error_code`。接受时outcome为queued；只有本次node/revision/running/Core和完整限制/成功阶段配对才得到applied并更新中心标识。真实Node失败保原安全 `apply/enforcement/recovery?/failure_phase` 及候选partial，不被恢复结果覆盖；Task为failed，失败不清用量/修改Draft。
 
-回执丢失、截断或错配时 `status="failed"`、`phase="unknown"`、payload.outcome为unknown；执行一次真实snapshot并保存本次待核revision与观察/错误。`observation`含读取时间/request_id、requested/running标识、Core/state/status、section_available/section_errors或安全error_code。旧confirmed行或匹配持久标识仍不足确认，不自动重放，也不把opaque payload解释成通用logs/events。后继现场运行确认owner PM09（必要PM08）、consumer PM07；完整生产证据和system-manager隔离边界见 [task](../pm/PM07/workers/center-push-1789.md)。
+回执丢失、截断或错配时执行原有一次真实 snapshot，并保存本次待核 revision 与观察/错误。若同次 SSH/CLI 关联的完整 `runtime_confirmation` 匹配私有 plan 的 Node/revision/Core 类型与版本，具有可信 boot/时间/当前 limits 且 section 无错误，调用原 applied writer，保存结果后返回 nil，使 Task 为 succeeded/applied；缺证仍为 failed/unknown。真实失败/partial 不进入确认覆盖，DB/payload 失败保真实 cause。`observation`含读取时间/request_id、requested/running标识、Core/state/status、section_available/section_errors或安全error_code。旧confirmed行或匹配持久标识仍不足确认，不自动重放，也不把opaque payload解释成通用logs/events。正常 ApplyReceipt 与现场确认分开保存，不伪造 receipt/stages。当前合同、生产证据和 system-manager 隔离边界见 [#1823 task](../pm/PM09/workers/runtime-confirmation.md)，原回包证据仍见 [#1789 task](../pm/PM07/workers/center-push-1789.md)。
 
 ### 中心已应用读取（#1789）
 
 既有 `GET /api/v1/nodes/{id}/draft` 的 common data中 `draft.last_applied_revision` 返回中心持久确认的revision标识，初始空字符串。它与当前 `draft_version/document` 分开；之后的中心保存只更新编辑内容，保持旧applied，成功finalize只更新标识且不覆盖新编辑/时间。PATCH返回同一持久字段，caller不能用保存输入推进它。前向2013 migration保留既有身份，不从旧记录初始化假成功。
 
-只有本次Push真实整体回包的node/revision/运行/限制配对成功才写该标识；上传、exit0、单阶段、恢复、旧confirmed行及snapshot观察均不推进。丢回包后实际snapshot/parser观察仍unknown；现场运行证据确认是获准后继债，owner PM09（必要PM08）、consumer PM07。完整范围与证据见 [PM07 task](../pm/PM07/workers/center-push-1789.md)。
+本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
 
 ## Node commands
 
@@ -183,7 +183,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 | Command | Handler/registry | Target | 输入/结果 |
 |---|---|---|---|
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
-| `snapshot` | N02-F08 | N10-F07 | 五段 typed snapshot → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
+| `snapshot` | N02-F08 | N10-F07 | 原五段及可缺独立 runtime_confirmation → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
 | `deploy.apply` | N02-F09 | N01-F03连续owner→N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
@@ -230,7 +230,7 @@ final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revi
 
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
-每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。该历史片只交traffic子链；#1813另注册health，cert/cleanup/reset不因此交付。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。该历史片只交traffic子链；#1813另注册health，cert/cleanup/reset不因此交付。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执只在原一次 snapshot 的独立确认满足 [#1823 合同](../pm/PM09/workers/runtime-confirmation.md) 时由 PM07 消费推进 applied，否则 unknown 且不重放；重启/恢复或失效窗口不补原 Push。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
 
 ### traffic.eligibility.apply 合同（#1809）
 
@@ -274,6 +274,8 @@ HTTP 沿已有 common response：`ok`、`request_id`、成功 `data` 或失败 `
 Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、成功 `data` 或失败 `error {code,message,context}`。失败 handler 同时返回有效 JSON 时保原 `data`，因此 data/error 可并存且 ok=false；nil response 失败不造 data，有效 JSON null 也保留。成功/version/registry/panic/安全错误映射沿原行为，CLI 按 ok/error 判断整体结果。共享 `internal/contracts/command` wire 不增字段或第二协议，领域payload仍由各命令负责。生产agent.health完成明确inactive检查时成功data保core_healthy=false；取消、无法执行probe、Stats超时/协议错误保partial+cause且ok=false；当前unary实现不等于长任务流式日志已实现。
 
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
+
+可缺扩展 `runtime_confirmation` 独立使用 `value/duration_ns/error`；旧缺段 unavailable，扩展畸形或 provider 错误只使确认不可消费，不污染原五段。value 安全字段为 `node_id/revision_id/core_type/core_version/core_boot_id/observed_at/confirmed/reason/limits`，时间 UTC RFC3339Nano。limits 仅含 mode/quota/cycle、ClientID 资格/原因/到期及 scope(type/id)/allowed/reason 决定；不含内部 Plan、maps、tag/email、API、配置、二进制路径或认证。缺证使用 no_live_window/window_invalid/limits_unconfirmed，未证明 revision/Core/boot 留空且 limits=null；provider 错误以固定 runtime_confirmation 阶段码导出，内部 cause 保留。完整必填/空值和可消费规则见 [#1823 合同](../pm/PM09/workers/runtime-confirmation.md)。
 
 用户资格payload与返回严格取下方 #1809 六字段命令合同。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。
 

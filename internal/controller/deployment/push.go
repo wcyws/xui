@@ -16,6 +16,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/tasks"
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/controller/traffic"
+	"github.com/wcyws/xui/internal/node/metrics"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -53,16 +54,17 @@ type DeploymentPlan struct {
 }
 
 type SnapshotObservation struct {
-	RequestID           string            `json:"request_id,omitempty"`
-	ObservedAt          time.Time         `json:"observed_at"`
-	RequestedRevisionID string            `json:"requested_revision_id,omitempty"`
-	RunningRevisionID   string            `json:"running_revision_id,omitempty"`
-	CoreType            string            `json:"core_type,omitempty"`
-	RuntimeState        string            `json:"runtime_state,omitempty"`
-	Status              string            `json:"status,omitempty"`
-	SectionAvailable    map[string]bool   `json:"section_available,omitempty"`
-	SectionErrors       map[string]string `json:"section_errors,omitempty"`
-	ErrorCode           string            `json:"error_code,omitempty"`
+	RuntimeConfirmation *metrics.RuntimeConfirmation `json:"runtime_confirmation,omitempty"`
+	RequestID           string                       `json:"request_id,omitempty"`
+	ObservedAt          time.Time                    `json:"observed_at"`
+	RequestedRevisionID string                       `json:"requested_revision_id,omitempty"`
+	RunningRevisionID   string                       `json:"running_revision_id,omitempty"`
+	CoreType            string                       `json:"core_type,omitempty"`
+	RuntimeState        string                       `json:"runtime_state,omitempty"`
+	Status              string                       `json:"status,omitempty"`
+	SectionAvailable    map[string]bool              `json:"section_available,omitempty"`
+	SectionErrors       map[string]string            `json:"section_errors,omitempty"`
+	ErrorCode           string                       `json:"error_code,omitempty"`
 }
 type PushResult struct {
 	RevisionID       string               `json:"revision_id"`
@@ -192,6 +194,20 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 	if err != nil {
 		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "deployment.receipt_unknown"
 		result.Observation = s.observeUnknown(ctx, plan)
+		if successfulRuntimeConfirmation(plan, result.Observation) {
+			result.Phase = "finalize"
+			if finalizeErr := s.finalizeRuntimeConfirmation(ctx, plan, result.Observation); finalizeErr != nil {
+				result.ErrorCode = "deployment.finalize_failed"
+				return errors.Join(err, finalizeErr, s.persistResult(ctx, task.ID, result))
+			}
+			result.Outcome, result.Phase = "applied", "applied"
+			// Keep the lost-receipt diagnostic, but let the runner record success.
+			// A payload failure still retains both its cause and the original loss.
+			if persistErr := s.persistResult(ctx, task.ID, result); persistErr != nil {
+				return errors.Join(err, persistErr)
+			}
+			return nil
+		}
 		return errors.Join(err, s.persistResult(ctx, task.ID, result))
 	}
 	result.Receipt = &receipt
@@ -290,6 +306,16 @@ func (s *Service) observeUnknown(ctx context.Context, plan DeploymentPlan) *Snap
 			observation.SectionErrors[section] = *cause
 		}
 	}
+	observation.SectionAvailable["runtime_confirmation"] = false
+	if section := parsed.RuntimeConfirmation; section != nil {
+		observation.SectionAvailable["runtime_confirmation"] = section.Error == nil
+		if section.Error != nil {
+			observation.SectionErrors["runtime_confirmation"] = *section.Error
+		} else {
+			value := section.Value
+			observation.RuntimeConfirmation = &value
+		}
+	}
 	if running := parsed.RunningConfig.Value; running != nil {
 		observation.RequestedRevisionID = running.RequestedRevisionID
 		observation.RunningRevisionID = running.RunningRevisionID
@@ -303,3 +329,18 @@ func (s *Service) observeUnknown(ctx context.Context, plan DeploymentPlan) *Snap
 }
 
 func shellQuote(value string) string { return "'" + strings.ReplaceAll(value, "'", "'\\''") + "'" }
+
+// This path consumes a fresh observation, not a manufactured ApplyReceipt.
+func (s *Service) finalizeRuntimeConfirmation(ctx context.Context, plan DeploymentPlan, observation *SnapshotObservation) error {
+	if !successfulRuntimeConfirmation(plan, observation) {
+		return errReceipt
+	}
+	return s.applied.SetAppliedRevision(ctx, plan.Manifest.NodeID, plan.Manifest.RevisionID)
+}
+func successfulRuntimeConfirmation(plan DeploymentPlan, observation *SnapshotObservation) bool {
+	if observation == nil || observation.ErrorCode != "" || observation.RequestID == "" || !observation.SectionAvailable["runtime_confirmation"] || observation.SectionErrors["runtime_confirmation"] != "" || observation.RuntimeConfirmation == nil {
+		return false
+	}
+	c := observation.RuntimeConfirmation
+	return c.Confirmed && c.NodeID == plan.Manifest.NodeID && c.RevisionID == plan.Manifest.RevisionID && c.CoreType == plan.Manifest.CoreType && c.CoreVersion == plan.Manifest.CoreVersion && c.CoreBootID != "" && !c.ObservedAt.IsZero() && c.Reason == "" && c.Limits != nil
+}

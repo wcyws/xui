@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package xray.core;
+option go_package = "github.com/wcyws/xui/internal/node/xray/handler/core";
+
+// Tag-only projection of the pinned upstream message. ListInbounds is always
+// requested with isOnlyTags=true; receiver/proxy settings are not consumed.
+message InboundHandlerConfig {
+  string tag = 1;
+}

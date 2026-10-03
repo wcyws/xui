@@ -1,5 +1,7 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+当前 #1823 的 snapshot 保留原五段，新增可缺的独立 typed runtime_confirmation 段；旧缺段为 unavailable，新段坏只使确认不可消费。确认经同一连续 owner 只读观察当前运行及限制，不从旧持久行推断成功；只供本次 Push 的一次 observeUnknown 消费，不扫描历史 unknown。完整合同、41 路径授权及逐阶段验收见 [唯一任务](workers/runtime-confirmation.md)。
+
 - 建议波次：Wave 3
 - 范围规模：42 个 Function ID / 113 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -118,10 +120,16 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
+## 当前任务：本次Push丢回执后的有限运行确认 #1823
+
+Integrating `PM09-1823`，直属SUPERVISOR；[能力 #1823](https://github.com/wcyws/xui/issues/1823)、[tracking #805](https://github.com/wcyws/xui/issues/805)。唯一分支 `codex/pm09-runtime-confirmation-1823` 从 `d8a8c93c795bd18d8631279094f10b239f6e26ea` 推进，同产品PR闭合同owner只读provider→snapshot/CLI/SSH/parser→PM07 Task/applied；永久owner不变。完整行为、41候选路径、15行catalog字段、当前限制/连续来源门槛与最小真实证明见[唯一任务](workers/runtime-confirmation.md)。
+
+PM 已在固定产品 head `b83c775a` 独立审阅完整 diff 和实际调用/数据流，亲跑真实生产链 22.370s PASS、六包定向兼容/cause 检查 PASS，零 SKIP；current/catalog/API 与代码同 [PR #1824](https://github.com/wcyws/xui/pull/1824)。独立验收与设施边界见任务；Worker/Issue/merge/归档及资源精确终态由 tracking 保存，不恢复历史角色。
+
 ## 当前领域合同（2026-09-12）
 
 - 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
-- #1789 的生产 Push丢回执后复用真实SSH `xnode snapshot --json`→`ParseNodeSnapshot`，PM07将待核revision、实际持久标识及分段可用性/错误保存于本次Task。现running_config只读旧持久行，`StoreNodeSnapshot`只入账traffic；即使标识匹配也不证明本次实际运行/限制，不推进applied、不自动重放。Supervisor明确获准的后继债由PM09提供现场运行/限制读取（必要PM08）、PM07消费后确认；退出条件与真实反证见 [PM07 task](../PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。本次未改变Node provider或日常polling。
+- 本次 Push 丢回执复用一次真实 SSH snapshot/parser；原 running_config 持久行和日常 StoreNodeSnapshot traffic 入账不推进 applied。#1823 独立运行确认须来自本人整体成功 Apply 的有效连续 owner 窗口，完整证明当前 revision 与已执行限制才由 PM07 推进 applied；重启/恢复、失效或限制未执行仍 unknown，不扫描历史或重放。完整门槛与证明见 [当前任务](workers/runtime-confirmation.md)，[#1789 原债](../PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)保留历史。
 - PM10是全局B账本与去重归并唯一owner；PM09不建立第二份可裁决额度账本。中心离线后的旧快照不能显示成实时全局额度或节点已执行的新限制。
 - Dashboard消费真实 read model；provider缺失返回unavailable，单节点离线可报告可信not_ready，不阻塞Controller或其他节点服务。
 
@@ -161,7 +169,7 @@ PM01 snapshot CLI已由 [#1389](https://github.com/wcyws/xui/pull/1389)交付，
 - **最近任务已被消费**：C28-F04 [RecentTaskReader](workers/c28-f04-recent-tasks.md) 已随 #1115 合并，PM00 `TaskListReader`/C02-F76 `GET /api/v1/tasks?limit=...` 已接通；PM16 独立 TasksPage 使用真实列表。Task 数据不进入 C28-F01/C02-F58 summary。
 - **N10-F03 已迁移**：#1184 已用 `RunningConfigSnapshotCollector` 替换旧双槽 collector；PM08 为该片 integrating owner，永久 owner 仍为 PM09。它只读持久状态，不确认真实进程已运行。
 
-N02-F08 snapshot JSON wire 已沿 #1386 合并 `1be5af57`，本地 F07→handler→现有 command 入口已独立验证。C22-F03 纯解析、PM01 snapshot CLI、F04 成功 traffic 入账、C22-F02 单节点 SSH、#1447 可调用定时调度及 PM00 #1456 正式命令的已持久贡献轮询依次接通。PM01 [#1433](https://github.com/wcyws/xui/issues/1433) 已把同一迁移 Node DB/Meta 身份及真实五源装配到 `xnode-agent` 的 `snapshot` UDS，并以隔离真实 Agent→CLI 进程链验证；配置、DB、PEM 和 socket 目录须预备。仍需闭合：完整 polling 与完整 StoreNodeSnapshot latest/history/applied 编排；Node 生产注册/发布、事件导出及其余 Agent 命令/周期；实际运行确认、回报与中心 applied 核对。证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
+N02-F08 snapshot JSON wire 已沿 #1386 合并 `1be5af57`，本地 F07→handler→现有 command 入口已独立验证。C22-F03 纯解析、PM01 snapshot CLI、F04 成功 traffic 入账、C22-F02 单节点 SSH、#1447 可调用定时调度及 PM00 #1456 正式命令的已持久贡献轮询依次接通。PM01 [#1433](https://github.com/wcyws/xui/issues/1433) 已把同一迁移 Node DB/Meta 身份及真实五源装配到 `xnode-agent` 的 `snapshot` UDS，并以隔离真实 Agent→CLI 进程链验证；配置、DB、PEM 和 socket 目录须预备。仍需闭合：完整 polling 与完整 StoreNodeSnapshot latest/history/applied 编排；Node 生产注册/发布、事件导出及其余 Agent 命令/周期；本次 Push 有限运行确认已按 #1823 接入 PM07，完整 polling/latest/history 编排仍独立。证书真实 producer 与 reader 已交付：PM12 N09-F05 [#1370](https://github.com/wcyws/xui/pull/1370)生产文件安装与同库 Meta 记录，N09-F07 [#1374](https://github.com/wcyws/xui/pull/1374)读取指定 PEM/fullchain，提供 PM12 永久所有的 CertificateSnapshot/CertificateSnapshotError/InstallationResult，见 [F07 task](../PM12/workers/N09-F07.md) 与[最终包](https://github.com/wcyws/xui/issues/1030#issuecomment-5750283006)。N10-F05 已交付并独立验收原样委托同一 DTO/error；当前 PEM 事实与最近持久安装结果非跨介质原子，不推断签发/续签/Core-loaded/ready。三字段 readiness Snapshot 不承载完整运行配置、用量贡献或事件合同；这些目标继续按 PRODUCT/catalog 推进，不由局部 collector 交付代替实现。
 
 ### C28-F01/C02-F58 dashboard summary read-side HTTP contract — Issue #625 / PR #626
 

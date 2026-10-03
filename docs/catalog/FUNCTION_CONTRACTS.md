@@ -543,11 +543,11 @@
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | repository / 2 |
 | Responsibility | 独立持久化中心已确认应用标识，不覆盖之后的新编辑。 |
-| Input | ctx、nodeID、revisionID；caller已取得本次真实整体运行/限制成功证据，revision须已持久且归属该Node。 |
+| Input | ctx、nodeID、revisionID；caller已校验本次整体成功回包或本次可信当前确认，revision仍须持久且归属该Node。 |
 | Output | error；成功后Draft.last_applied_revision可由既有GET Draft读取。 |
 | Caller / actor | C19-F06 |
 | Calls | C01-F02 |
-| State / side effect | 同事务读取node_revisions归属并仅UPDATE node_drafts.last_applied_revision；不改Document/version/CreatedAt/UpdatedAt、策略/计数/raw，不由repo推断Node成功。2013前向迁移保留既有身份，旧行初始标识为空。 |
+| State / side effect | 同事务读取node_revisions归属并仅UPDATE node_drafts.last_applied_revision；不改Document/version/CreatedAt/UpdatedAt、策略/计数/raw，不由repo推断Node成功。2013前向迁移保留既有身份，旧行初始标识为空。 本题不改repository实现，成功证据判定归C19-F06；不由旧行/持久confirmation推断当前Node。 |
 | Result / debug | REVISION_REPO_SET_APPLIED；缺revision/Draft为NotFound，异Node为Invalid；SQL/事务cause保留。 |
 | Minimal verification | #1789真实SQLite的保存不推进、后续编辑→SetAppliedRevision→重开读取、保存保标识与异Node拒绝；完整生产Push/applied证据归PM07任务和PR #1790。 |
 
@@ -4803,14 +4803,14 @@
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | orchestrator / 8 |
-| Responsibility | 贯通Prepare→持久接受/进程执行→真实上传/Apply→整体成功Finalize，保失败与unknown观察。 |
+| Responsibility | 贯通原Prepare/上传/Apply/Finalize与一次unknown后的有限同owner当前确认。 |
 | Input | 中心已保存配置的nodeID；handler只消费接受前冻结的该Task私有plan。 |
-| Output | 持久queued Task；进程执行后安全PushResult由既有Task GET/List读取，outcome为applied/failed/unknown。 |
+| Output | 持久queued Task，原安全PushResult附可缺typed runtime_confirmation观察；本次完整整体回包或一次可信当前确认可applied，其余failed/unknown，九字段不变。 |
 | Caller / actor | C02-F22;C19-F05;C19-F08;C20-F13;C06-F03;C00-F05 |
 | Calls | C19-F01;C19-F02;C19-F03;C19-F06;C06-F01;C01-F29;C01-F34;C05-F04;C22-F03 |
-| State / side effect | 进程Dispatcher顺序执行已接受输入，同Node执行/finalize顺序一致；请求结束不取消。失败不推进applied或清账；丢回执只做一次真实snapshot/parser并持久待核revision/实际观察或错误，匹配旧行也保持unknown、不重放。启动将遗留queued/running Push写为unknown；后继现场运行/限制读取owner PM09（必要PM08），consumer PM07。 |
-| Result / debug | Task九字段/四存储状态保留；unknown为failed.phase/payload；持久安全revision/阶段/传输/候选partial/独立recovery/观察，原cause留内部不回显配置或凭据。 |
-| Minimal verification | #1789 PM独立TestCenterPushProductionChain：HTTP/Task→同库保存冻结→真实SSH/SFTP→CLI/UDS/Agent/官方Core→applied，partial不假applied/不清计数，执行后丢回执匹配观察仍unknown、3次Apply/3次上传/1次snapshot且重启无重放；shutdown定向证据见task。 |
+| State / side effect | 进程Dispatcher顺序执行接受前冻结的私有plan，同Node执行/finalize顺序一致；请求结束不取消。回执未知只发一次原SSH snapshot/CLI关联响应，经C22-F03取得本次当前确认；完整confirmed、Node/revision/Core type/version匹配本plan、boot/observed_at/限制投影齐备且段无错才走独立确认finalize→原C01-F26。成功持久payload后返回nil供runner succeeded；真实完整失败/partial不走确认覆盖。缺证仍failed/unknown，不重放、不扫描旧Tasks，不将polling改为applied writer。进程遗留queued/running保持unknown分类。 |
+| Result / debug | Task九字段/四存储状态和opaque payload保持；原receipt与当前runtime_confirmation分开，保丢回执安全诊断，不伪造ApplyReceipt/历史阶段。原cause、finalize DB和payload写错保留，不称回滚已提交applied；配置/认证/内部Plan不入新段。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 
 ## C19-F05 — `PushComponent(nodeID, componentPatch)`
@@ -4835,14 +4835,14 @@
 |---|---|
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
-| Responsibility | 消费本次真实整体运行/限制成功回包并独立更新中心applied标识。 |
-| Input | 本次plan和匹配整体成功ApplyReceipt；snapshot持久观察不足。 |
+| Responsibility | 分别验证本次整体回包或有限当前确认，调用原repository推进中心applied。 |
+| Input | 本次private plan及两种独立证据：匹配整体成功ApplyReceipt，或本次SSH/CLI关联且完整可信的RuntimeConfirmation。 |
 | Output | error；成功仅推进目标Node Draft.last_applied_revision，既有GET Draft可读。 |
 | Caller / actor | C19-F04;C22-F04 |
 | Calls | C01-F26 |
-| State / side effect | 再次核successfulReceipt后调用C01-F26；不改后续Document/version/编辑时间、策略/计数，不将失败/恢复/旧confirmed行/snapshot升级为成功。unknown现场确认为Supervisor获准后继债，PM09（必要PM08）提供真实依据后PM07消费；本轮不写假Snapshot/readiness或自动探测升级。 |
+| State / side effect | 原FinalizeDeployment核successfulReceipt；独立finalizeRuntimeConfirmation核本次观察关联/段可用性、confirmed及Node/revision/Core type/version、非空boot/observed_at/完整安全limits。两者各自通过才调用原C01-F26，不伪造ApplyReceipt。不据旧持久行、单阶段、恢复或普通snapshot推进；真实失败/partial不覆盖。DB失败保原cause，不重放；仅更新applied标识，保最新Document/version/编辑时间与策略/账本。 |
 | Result / debug | 只有匹配整体成功推进标识；写库失败保真实finalize失败，不伪造applied，不自动重放Node。 |
-| Minimal verification | #1789同库真实Push成功→后来编辑保留→applied GET，候选partial与匹配unknown观察均不推进；SetAppliedRevision另有SQLite归属/重开验证。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 
 ## C19-F07 — `GetDeploymentDiff(nodeID, revisionID)`
@@ -5349,12 +5349,12 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 契约版本校验与映射。 |
 | Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 |
-| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。 |
+| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 |
 | Caller / actor | C03-F08;C22-F02;C19-F04 |
 | Calls | — |
-| State / side effect | 纯解析，无采集、状态写入、cache、默认版本或兼容转换；核 response type、显式 ok/request_id、实际 data.schema_version=snapshot.xui/v1 及五段必要字段；不复制来源模型、不重建 Go cause、不合成 node_id/observed_at/ready/applied/confirmed-zero。 |
-| Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 |
+| Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 新段畸形固定runtime_confirmation.invalid；provider安全错误保持；parser不判applied，关联仍由本次SSH/CLI caller提供。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 
 ## C22-F04 — `StoreNodeSnapshot(snapshot)`
@@ -6630,17 +6630,17 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 |
-| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 |
-| Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 |
+| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 |
+| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 |
+| Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 |
 | Caller / actor | systemd xnode-agent service |
 | Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09;N02-F07;N01-F04 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner，health/cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 |
-| Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段；deploy.apply保实际整体成功/失败、阶段及部分报告，失败ok=false/data可同时存在。 |
-| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 |
+| Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段，增加可缺runtime_confirmation安全独立段；ok仍非ready。deploy.apply真实整体/阶段/partial结果与ok=false/data保持。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
+| Worker task | docs/pm/PM09/workers/runtime-confirmation.md |
 | Paths | cmd/xnode-agent;internal/node/agent;cmd/xnode;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F02 — `LoadAgentConfig()`
@@ -6665,17 +6665,17 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 以唯一连续运行owner串行执行现Apply与traffic采集/当前限制；其他规划scheduler尚未接通。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 |
-| Input | 同一Node DB的Meta node.id/Running/Counter/Policy/Reports；canonical AgentConfig含显式Xray API与正traffic interval；真实runtime/Stats、immutable原Bundle完整配置/NodeID/Core/revision/maps/成员。由RunAgent构造唯一owner，不注入空policy或伪runtime。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 |
-| Output | 启动生命周期与error；内部周期保真实采集/F05/恢复reports及原cause。日常unavailable不使snapshot/独立Apply失效，原周期结果仍内部使用；资格响应按本命令安全wire。 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 |
-| Caller / actor | N01-F01;N02-F09;N02-F03 |
+| Responsibility | 以唯一连续运行owner串行执行现Apply与traffic采集/当前限制；其他规划scheduler尚未接通。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 |
+| Input | 同一Node DB的Meta node.id/Running/Counter/Policy/Reports；canonical AgentConfig含显式Xray API与正traffic interval；真实runtime/Stats、immutable原Bundle完整配置/NodeID/Core/revision/maps/成员。由RunAgent构造唯一owner，不注入空policy或伪runtime。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 |
+| Output | 启动生命周期与error；内部周期保真实采集/F05/恢复reports及原cause。日常unavailable不使snapshot/独立Apply失效，原周期结果仍内部使用；资格响应按本命令安全wire。 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 |
+| Caller / actor | N01-F01;N02-F09;N02-F03;N10-F03 |
 | Calls | N05-F01;N06-F01;N09-F04;N12-F06;N06-F11;N06-F05;N03-F24;N04-F05;N04-F10;N07-F04;N08-F06;N08-F04 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner，health/cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 |
-| Result / debug | 调度采集、节点周期重置和证书续签；日常限制链先N06-F01评估再N06-F05执行，错误明确记录。 |
-| Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 |
+| Result / debug | 现周期/资格/A动作保真实阶段与cause；运行确认unknown原因限定no_live_window/window_invalid/limits_unconfirmed，provider错以runtime_confirmation安全code暴露，内部保cause。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-| Worker task | docs/pm/PM10/workers/explicit-policy-entry.md |
+| Worker task | docs/pm/PM09/workers/runtime-confirmation.md |
 | Paths | cmd/xnode-agent;internal/node/agent;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F04 — `AgentHealth()`
@@ -6848,12 +6848,12 @@
 | Kind / points | transport / 3 |
 | Responsibility | Build snapshot JSON. |
 | Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；request 版本/公共信封/分帧由 N02-F03/F04负责，data 版本由本 handler 提供。 |
-| Output | data.schema_version=snapshot.xui/v1 和五段 system/xray/running_config/traffic/certificates JSON；各段 value 保留原DTO、duration_ns 为 int64 纳秒、error 为 null 或原 Err.Error() 文本；返回 []byte,error 适配 command.Handler。 |
+| Output | data.schema_version=snapshot.xui/v1及原system/xray/running_config/traffic/certificates五段不变；新增可缺runtime_confirmation，同为value/duration_ns/error。返回[]byte,error适配command.Handler。 |
 | Caller / actor | N02-F03;N01-F01;C07-F08 |
 | Calls | N10-F07 |
-| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；N01-F01 负责生产构造、registry 注册及 DB/provider 生命周期；多源及DB/文件观察非原子。 |
-| Result / debug | CMD_SNAPSHOT；段失败保留value与可读cause且handler返回nil error，command ok仅表示JSON输出成功；F01/F02内部Unavailable保留，nil外error不代表ready；请求解码/编码失败才返回handler error。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；N01-F01 负责生产构造、registry 注册及 DB/provider 生命周期；多源及DB/文件观察非原子。 新段仅安全typed投影；unknown为正常观察，provider错误只回固定runtime_confirmation阶段码，内部cause保持，五段独立错误不被新段污染。 |
+| Result / debug | CMD_SNAPSHOT；整体ok仅表示JSON输出成功，不表示ready/confirmed。新段不输出原配置/策略/Plan/maps/tag/email/API/binary/config路径或认证；原五段value/error及合法空保持。请求解码/编码错误仍为handler error。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 
 ## N02-F09 — `HandleDeployApply(req)`
@@ -6880,10 +6880,10 @@
 | Kind / points | transport / 3 |
 | Responsibility | CMD_RUNTIME_STATUS |
 | Input | CommandRequest |
-| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
+| Output | *RunningConfigState；缺记录nil,nil（IPC为null），仅原始持久事实。 |
 | Caller / actor | N02-F03 |
 | Calls | N07-F01 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 只做runtime.status注册/传输适配，读取原单例持久事实；缺记录null，旧active只为未核实source，原错误保持。不是完整revision/当前限制证明；生产snapshot新确认使用独立同owner段。 |
 | Result / debug | CMD_RUNTIME_STATUS |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -7170,7 +7170,7 @@
 | Kind / points | repository / 2 |
 | Responsibility | NODE_RUNNING_CONFIG_GET |
 | Input | 无 |
-| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
+| Output | *RunningConfigState；缺记录nil,nil（IPC为null），仅原始持久事实。 |
 | Caller / actor | N07-F01;N07-F07;N08-F06 |
 | Calls | — |
 | State / side effect | 单例真实持久状态；缺记录=nil，旧active仅未核实source，读取错误不变成功。N08-F06 ReadCurrentBundle按此行选原始源，#1672 N07-F04恢复primitive已有该helper生产读取caller；#1701现有FailureOutcome另一次Get配对当前confirmed revision/Core/path与真实成功收据；Get本身不确认Core，运行代由F06消费F10配对，完整Apply/Agent composition后继。 |
@@ -7520,7 +7520,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N04-F02;N04-F04;N07-F04;N07-F08;N10-F02;N08-F06;N01-F03 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 只读 PID/RSS/start/exit 快照；inactive 可为零 PID。自身不证明 binary/config/revision 身份，N04-F02 负责本次启动绑定核对；读取错误保留 cause。 |
+| Result / debug | 只读PID/RSS/start/exit快照；inactive可零PID，本身不证明binary/config/revision或当前限制。N04-F02负责绑定核对，读取错误保cause；本题不改既有运行行为。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
@@ -7937,10 +7937,10 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Kind / points | service / 3 |
 | Responsibility | 读取唯一配置与实际状态。 |
 | Input | 无 |
-| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
+| Output | *RunningConfigState；缺记录nil,nil（IPC为null），仅原始持久事实。 |
 | Caller / actor | N02-F10;N10-F03 |
 | Calls | N03-F07 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 原样读取单例持久RunningConfigState；缺记录nil,nil，旧active只为未核实source，原cause保持。不证明当前完整revision/限制；本题不改变该读取行为。 |
 | Result / debug | 读取唯一配置与实际状态。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -7989,13 +7989,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | orchestrator / 5 |
 | Responsibility | 提供纯有效候选准备、运行用户读取、InstallEffectiveConfig与RestoreConfirmedConfig；N08-F06 Apply和N01-F03连续owner复用。当前来源/限制受控重建后F05完成才Restored，不以旧运行行宣ready。 |
-| Input | 完整Apply由N08-F06消费已检查候选/匹配策略/恢复上下文；既有InstallEffectiveConfig/Prepare/GetInboundUserEmails合同保持。RestoreConfirmedConfig(ctx,ConfirmedConfigRecoveryInput{StateDBPath,Running,Core,NodeID,PolicyReader,Counter,Now,Runtime,EnforcementRuntime,Reports,APIAddress})；Running/当前完整PolicyReader/Counter/Reports和StateDBPath来自caller同一已迁移Node DB，显式实际Core/API/NodeID/Now配对并持独占应用窗口，旧running须仍选择待恢复revision。 N01-F03连续owner先严格核原source NodeID/Core/revision/三maps/成员与canonical API，再调用原恢复；本地xrayconfig配对不依赖Controller/compiler。 |
-| Output | 完整Apply公开结果由N08-F06投影。既有EffectiveInstallResult/纯准备/运行读取返回保持。恢复返回(ConfirmedConfigRecoveryResult{RevisionID,CoreType,CoreVersion,Core,Plan,Install,Enforcement,FailurePhase,Restored},error)；仅真实安装及F05无错才Restored=true。错误保阶段、原cause及已发生结果；不写外层running或返回完整Apply ready。 |
+| Input | 完整Apply由N08-F06消费已检查候选/匹配策略/恢复上下文；既有InstallEffectiveConfig/Prepare/GetInboundUserEmails合同保持。RestoreConfirmedConfig(ctx,ConfirmedConfigRecoveryInput{StateDBPath,Running,Core,NodeID,PolicyReader,Counter,Now,Runtime,EnforcementRuntime,Reports,APIAddress})；Running/当前完整PolicyReader/Counter/Reports和StateDBPath来自caller同一已迁移Node DB，显式实际Core/API/NodeID/Now配对并持独占应用窗口，旧running须仍选择待恢复revision。 N01-F03连续owner先严格核原source NodeID/Core/revision/三maps/成员与canonical API，再调用原恢复；本地xrayconfig配对不依赖Controller/compiler。 新增ListInboundTags(ctx)使用provider显式API endpoint，调用pinned ListInbounds(isOnlyTags=true)。 |
+| Output | 完整Apply公开结果由N08-F06投影。既有EffectiveInstallResult/纯准备/运行读取返回保持。恢复返回(ConfirmedConfigRecoveryResult{RevisionID,CoreType,CoreVersion,Core,Plan,Install,Enforcement,FailurePhase,Restored},error)；仅真实安装及F05无错才Restored=true。错误保阶段、原cause及已发生结果；不写外层running或返回完整Apply ready。 新增只读tag列表保持合法空/真实RPC错误区别，不取receiver/proxy配置或认证，也不独立证明revision。 |
 | Caller / actor | N08-F06;N06-F05;N01-F03 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05;N07-F03;N08-F06;N06-F05 |
-| State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。#1686现有N08-F06入口又在真实恢复成功后保存restored/failed，原应用错及必要记录写错仍保留；完整Apply三态及必要记录/Agent入口已有生产consumer；本次N01-F03在严格来源/API/maps配对后消费恢复以建立新窗口。缺证不恢复，F05 partial后至多一次有效恢复，不循环重建。 本题生产CurrentPolicy注入同库effective full reader，恢复继续已收F12与当前A/expiry，不按旧BundleB放行；恢复算法/次数/成功receipt合同不变。 本目标恢复的当前full reader也投影已收独立A/mode，仍用真实准确CycleUsage；不得从原Bundle恢复旧额度/模式或写计数。原恢复次数/认证source/partial边界保持。 |
+| State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。#1686现有N08-F06入口又在真实恢复成功后保存restored/failed，原应用错及必要记录写错仍保留；完整Apply三态及必要记录/Agent入口已有生产consumer；本次N01-F03在严格来源/API/maps配对后消费恢复以建立新窗口。缺证不恢复，F05 partial后至多一次有效恢复，不循环重建。 本题生产CurrentPolicy注入同库effective full reader，恢复继续已收F12与当前A/expiry，不按旧BundleB放行；恢复算法/次数/成功receipt合同不变。 本目标恢复的当前full reader也投影已收独立A/mode，仍用真实准确CycleUsage；不得从原Bundle恢复旧额度/模式或写计数。原恢复次数/认证source/partial边界保持。 本题仅增加真实handler tag读取adapter，Apply/恢复/用户mutation算法不改；供owner确认A拒绝时业务handler已移除且管理handler保留。 |
 | Result / debug | 恢复以input/source/evaluate/install/enforcement保真实%w cause；source/evaluate前错零配置动作，install/F05错保已置入/启动/部分限制报告且Restored=false。成功只证明本次真实恢复/当前限制完成。既有Install的prepare/write/check/stop/install/start阶段和读取错误保持，无新事件码。 |
-| Minimal verification | #1672/#1677 PM固定产品97a1c321→证据b1142cd9；Worker d3b4a6cd与PM证据b1142cd9三产品/任务blob及treeb1a62835相同，b1142cd9→final67438fa6仅README；final/merge a8a509cc的tree均a7e7d130。PM独立官方Xray26.7.28/生产持久revision与Bundle/Node DB/当前七字段策略/准确CycleUsage=8/F01，1PASS/0FAIL-SKIP。官方exit23候选拒绝后受控Stop→真实恢复旧源/新boot/7条F05，旧Bundle允许而当前策略拒绝用户不被放行；真实SQLite后续F05错保4条已提交报告/新boot/cause且Restored=false。counter/raw/policy/running保持，受控Start非生产systemd/Agent。 生产Agent自治关键路径与PM固定head独立验收见[本次任务](../pm/PM10/workers/node-traffic-autonomy.md#执行与交付证据)；真实官方Core/Stats/同库DB，服务管理命令隔离边界明示，不证明宿主systemd或Bootstrap。 |
+| Minimal verification | #1672/#1677 PM固定产品97a1c321→证据b1142cd9；Worker d3b4a6cd与PM证据b1142cd9三产品/任务blob及treeb1a62835相同，b1142cd9→final67438fa6仅README；final/merge a8a509cc的tree均a7e7d130。PM独立官方Xray26.7.28/生产持久revision与Bundle/Node DB/当前七字段策略/准确CycleUsage=8/F01，1PASS/0FAIL-SKIP。官方exit23候选拒绝后受控Stop→真实恢复旧源/新boot/7条F05，旧Bundle允许而当前策略拒绝用户不被放行；真实SQLite后续F05错保4条已提交报告/新boot/cause且Restored=false。counter/raw/policy/running保持，受控Start非生产systemd/Agent。 生产Agent自治关键路径与PM固定head独立验收见[本次任务](../pm/PM10/workers/node-traffic-autonomy.md#执行与交付证据)；真实官方Core/Stats/同库DB，服务管理命令隔离边界明示，不证明宿主systemd或Bootstrap。 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 具体接口与证据：[纯准备](../pm/PM08/workers/n07-f04-effective-core-config.md)、[运行读取](../pm/PM08/workers/n07-f04-runtime-users-1612.md)、[有效文件置入/受控启动](../pm/PM08/workers/n07-f04-effective-install-1628.md)、[#1672恢复primitive](../pm/PM08/workers/n07-f04-recovery-1672.md)。真实新链为RestoreConfirmedConfig→ReadCurrentBundle→Running.Get，及RestoreConfirmedConfig→F01/Install/F05；没有完整ApplyBundle或ApplyRunningConfig生产caller。完整名称、owner/points及后继责任保持。
 
@@ -8345,16 +8345,17 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 返回实际配置标识、Core类型/版本、运行状态。 |
-| Input | 无 |
-| Output | *RunningConfigState；缺记录 nil,nil（IPC 为 null） |
+| Responsibility | 原持久运行观察与同owner当前运行确认分段，互不冒充。 |
+| Input | 原持久collector无业务参数；独立CollectRuntimeConfirmation(ctx)由caller绑定同owner的只读provider。 |
+| Output | 原*RunningConfigState；缺记录nil,nil保持。独立RuntimeConfirmation含安全Node/revision/Core/boot/结束observed_at/confirmed/reason/limits及error，不冒充ApplyReceipt。 |
 | Caller / actor | N10-F06 |
-| Calls | N07-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | N07-F01;N01-F03 |
+| State / side effect | 原CollectRunningConfigSnapshot仍原样委托GetRunningConfig，缺行nil、旧active只为未核实source、原错误保持。新增同owner本次只读确认由RunAgent注入snapshot，不从旧行/PID/文件/用户集合证明完整revision；不缓存/写入或拼五段为原子现场。 |
 | Result / debug | 返回实际配置标识、Core类型/版本、运行状态。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 具体可调用合同与最小证明见 [PM08 #1182](../pm/PM08/workers/running-state-1182.md)。单例字段为 sourceRevisionId/requestedRevisionId/runningRevisionId、coreType/coreVersion/binaryPath/configPath、runtimeState/status；旧 active 仅未核实来源，读取错误保留 cause，不据 PID 或文件推定已应用。本片只有真实存储与 service→runtime.status/PM09 collector，生产 Agent composition 和完整 Apply 尚未交付。
+| Worker task | docs/pm/PM09/workers/runtime-confirmation.md |
 
 
 ## N10-F04 — `CollectTrafficSnapshot()`
@@ -8395,14 +8396,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 组合统一契约。 |
-| Input | context.Context 与五个已绑定现有 collector 的 NodeSnapshotCollectors 函数字段：System/Xray/RunningConfig/Traffic/Certificates；caller 提供全部非nil函数及同库真实 provider |
-| Output | metrics.NodeSnapshot 五段 SnapshotSection[T]{Value, Duration time.Duration, Err error}；Value 原样保留 SystemMetrics、XrayMetrics、*stateslots.RunningConfigState、PM10 TrafficContributionSnapshot、PM12 []cert.CertificateSnapshot |
+| Responsibility | 组合五个独立持久/本机观察与可缺同owner运行确认段。 |
+| Input | context.Context 与五个已绑定现有 collector 的 NodeSnapshotCollectors 函数字段：System/Xray/RunningConfig/Traffic/Certificates；caller 提供全部非nil函数及同库真实 provider；另可绑定RuntimeConfirmation(ctx)只读collector，缺provider不生成确认。 |
+| Output | metrics.NodeSnapshot 五段 SnapshotSection[T]{Value, Duration time.Duration, Err error}；Value 原样保留 SystemMetrics、XrayMetrics、*stateslots.RunningConfigState、PM10 TrafficContributionSnapshot、PM12 []cert.CertificateSnapshot；增加可空RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]，五段不变。 |
 | Caller / actor | N10-F07 |
 | Calls | N10-F01;N10-F02;N10-F03;N10-F04;N10-F05 |
-| State / side effect | 同步 F01→F02→F03→F04→F05 各调用一次，ctx 原样交 F02，每段独立计时。只读近邻观察，原值/指针/切片和逐行 UpdatedAt 保留，旧累计与解绑行不按90秒readiness丢弃。无统一采样时间/原子/ready判定、cache/retry/background；不改Controller三字段readiness。仅本机Go组合，wire编码/IPC/SSH/polling/Agent装配独立。 |
+| State / side effect | 同步原F01→F02→F03→F04→F05各一次，随后已绑定的RuntimeConfirmation(ctx)一次，各段独立计时/错误/原值保留。原五源是非原子近邻观察；只有新段内部由owner串行确认本次运行及限制，observed_at不推广为整份snapshot时间。无cache/retry/background，不推导ready，不按90秒丢弃旧累计/解绑行，不改三字段readiness。RunAgent原生产snapshot服务/IPC/CLI直接消费。 |
 | Result / debug | F03/F04/F05 原值与 exact error/cause 同时保留，失败不短路其他段或伪装空成功。F01/F02 外层 Err=nil，内部 Unavailable 原样保留，nil Err 不代表完整成功或ready。Duration 为各次调用耗时，不是数据freshness或操作时间。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 
 ## N10-F07 — `(*NodeSnapshotService).GetNodeSnapshot(ctx context.Context) NodeSnapshot`
@@ -8412,13 +8413,13 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | 返回结构化NodeSnapshot，IPC负责编码，CLI负责stdout。 |
-| Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理 |
-| Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型 |
+| Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理；可绑定独立RuntimeConfirmation collector。 |
+| Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型；另保可空RuntimeConfirmation段的Value/Duration/Err。 |
 | Caller / actor | N02-F08;N01-F01 |
 | Calls | N10-F06 |
-| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。N01-F01 已绑定生产五源与 snapshot IPC；SSH/polling、其他 Agent 命令及完整调度独立。 |
+| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。N01-F01 已绑定生产五源与 snapshot IPC；SSH/polling、其他 Agent 命令及完整调度独立。 本题每次F06重新观察同owner确认，无缓存/重试/后台恢复；缺provider不生成肯定确认。 |
 | Result / debug | F06五段 Value/Duration/Err 原样返回：F01/F02内部Unavailable保留且nil外层Err不代表ready；F03-F05原DTO和exact error/cause同时保留，失败不短路独立成功、不伪装空成功。仅结构化Go返回，无JSON/error codec或stdout，IPC编码另片。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
 
 ## N11-F01 — `AptUpdate()`

@@ -1,5 +1,7 @@
 # PM07 — Controller Deployment & Push Planning
 
+当前 #1823 在本次 Push 原有一次 observeUnknown 中消费同次 SSH/CLI 关联的完整 runtime_confirmation；匹配私有 plan 的 Node/revision/Core 类型与版本、boot/时间和安全 limits 后调用原 applied writer，结果保存成功返回 nil，使 runner 为 succeeded/applied。正常 ApplyReceipt 与确认是两种证据，真实失败/partial 不被确认覆盖；DB/payload 错误保 cause。旧 Task 九字段、opaque payload、最新 Draft 和 counter/raw 保持。完整合同及验收进度见 [本次运行确认合同](../PM09/workers/runtime-confirmation.md)。
+
 - 建议波次：Wave 3
 - 前置契约里程碑：共享 Bundle v2 已交付，PM08 在其上继续完成 Apply
 - 范围规模：18 个 Function ID / 66 Function Points
@@ -111,7 +113,7 @@
 - 输入为目标 Node、中心本次配置标识、Core类型与目标配置、需要同步的独立策略；PM17提供持久化内容，PM05/PM06编译，PM03传输，PM08检查并应用。
 - 保存与 Push分开。Push冻结本次内容后才发起部署，节点只有一套运行配置；不提供用户 A/B Slot选择、切换或双槽管理流程。
 - PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；v2 精确 wire、目标校验及结果词汇见 [#1171 接口与交付证据](workers/bundle-single-config-1171.md)，旧协议不兼容。
-- 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。本轮 #1789 正常回包按本次 node/revision/运行/限制配对推进 applied；丢回包通过既有 PM09 snapshot/parser 读取并保存本次待核标识与观察/错误，持续 unknown，不据旧 confirmed 行确认成功、不自动重放。后继现场运行确认由 PM09（必要 PM08）提供、PM07消费，获准债及退出条件见 [task](workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
+- 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。本轮 #1789 正常回包按本次 node/revision/运行/限制配对推进 applied；丢回包通过既有 PM09 snapshot/parser 读取并保存本次待核标识与观察/错误，持续 unknown，不据旧 confirmed 行确认成功、不自动重放。此为 #1789 原交付边界；当前有限确认由本页 #1823 合同承接，原获准债及退出条件见 [task](workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
 - #1474 的既有子片 `BuildCollectionBundle` 只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。该固定历史证据不承担完整资格/额度或 Push 成功证明，兼容入口继续保留。
 - #1494 已交新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
@@ -127,7 +129,7 @@
 - **消费边界**：PM08 已有 Bundle target、提取、候选配置检查与 policy 存储；运行状态仓库消费共享 RuntimeState/Status，状态服务供 IPC 与 PM09 读取。结果 DTO、仓库 Upsert 和语法检查均不证明真实配置已运行，policy 落库也不证明限制已执行。
 - **本轮已验收子片**：[C19-F01 同次 revision 与 collection Bundle #1474](https://github.com/wcyws/xui/issues/1474) 在唯一[产品 PR #1477](https://github.com/wcyws/xui/pull/1477)；固定产品 head `a9f1ef098eb6e56484eba7fa5ef1b5f1c3f88e96`，PM07 [独立验收](https://github.com/wcyws/xui/pull/1477#issuecomment-5816007836)通过真实同库→wire→Node 读取与错误零产物定向证明。正式 PM `PM07-1474` / thread `01a0d3bf-2b25-77e1-9cee-4be2603b24a0`，唯一产品分支 `codex/pm07-c19-f01-collection-bundle`；Worker `WORKER-PM07-1474`/thread `01a0d3c6-b623-7a82-9a22-c19d66dfd2a2` 已 accepted、自然 final、归档并回收干净 detached 树。接口、Reference、精确证据与生命周期见[本片 task](workers/c19-f01-collection-bundle.md)；PR/Issue 最终状态见[tracking #7](https://github.com/wcyws/xui/issues/7)。
 - **Node 生产 Apply 入口可消费**：PM08 [#1779 / PR #1782](https://github.com/wcyws/xui/pull/1782) 已接通真实 CLI→UDS→RunAgent registry→同库 Apply/F01/F05→实际 Core→CLI，串行接收/应用/恢复，候选与恢复执行报告保留，整体失败非零；详见下述入口交接。此能力消费已预备的 canonical config、Node state、binary/唯一 config/service 和显式 API。
-- **仍未闭合**：丢回执后的现场运行/限制证据确认，以及完整 compiler/Profile、Bootstrap 的生产输入衔接。#1789 真实 snapshot 只保存观察并保 unknown；后继 provider owner 为 PM09（必要 PM08）、consumer 为 PM07。正常 Push 的同次整体回包与 applied 生产链已独立验收，不能将它扩大为全部未知状态恢复或 Bootstrap 完成；节点 state、计数/raw baseline、配置/二进制、既有 collection 兼容及必要失败恢复能力继续保留。
+- **后继范围**：丢回执后的有限现场确认已按 #1823 通过独立生产验收；完整 compiler/Profile、Bootstrap 的生产输入衔接不在本题。#1789 真实 snapshot 只保存观察并保 unknown；后继 provider owner 为 PM09（必要 PM08）、consumer 为 PM07。正常 Push 的同次整体回包与 applied 生产链已独立验收，不能将它扩大为全部未知状态恢复或 Bootstrap 完成；节点 state、计数/raw baseline、配置/二进制、既有 collection 兼容及必要失败恢复能力继续保留。
 
 旧文档专项 [#1303](https://github.com/wcyws/xui/issues/1303) 的[第二轮报告](DOCUMENT_REVIEW_1303.md)仅作既有证据，本轮不恢复该任务或旧 Worker。
 

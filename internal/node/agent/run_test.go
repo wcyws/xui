@@ -32,7 +32,11 @@ import (
 )
 
 func TestRunAgentServesPersistentSnapshotAndStops(t *testing.T) {
-	root := t.TempDir()
+	root, err := os.MkdirTemp(os.TempDir(), "a-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(root) })
 	if err := os.Chmod(root, 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -127,14 +131,24 @@ func TestRunAgentServesPersistentSnapshotAndStops(t *testing.T) {
 	if err := json.Unmarshal(response.Data, &sections); err != nil {
 		t.Fatal(err)
 	}
-	if string(sections["schema_version"]) != `"snapshot.xui/v1"` || len(sections) != 6 {
+	if string(sections["schema_version"]) != `"snapshot.xui/v1"` || len(sections) != 7 {
 		t.Fatalf("snapshot keys/version: %s", response.Data)
 	}
-	for _, name := range []string{"system", "xray", "running_config", "traffic", "certificates"} {
+	for _, name := range []string{"system", "xray", "running_config", "traffic", "certificates", "runtime_confirmation"} {
 		var section map[string]json.RawMessage
 		if err := json.Unmarshal(sections[name], &section); err != nil || len(section) != 3 || section["value"] == nil || section["duration_ns"] == nil || section["error"] == nil {
 			t.Fatalf("invalid %s section: %s; %v", name, sections[name], err)
 		}
+	}
+	var confirmation struct {
+		Value struct {
+			Confirmed bool   `json:"confirmed"`
+			Reason    string `json:"reason"`
+		} `json:"value"`
+		Error *string `json:"error"`
+	}
+	if err := json.Unmarshal(sections["runtime_confirmation"], &confirmation); err != nil || confirmation.Error != nil || confirmation.Value.Confirmed || confirmation.Value.Reason != "no_live_window" {
+		t.Fatal("persisted state became a runtime confirmation", err)
 	}
 	var running struct {
 		Value struct {
@@ -244,7 +258,11 @@ func TestRunAgentServesPersistentSnapshotAndStops(t *testing.T) {
 }
 
 func TestRunAgentRejectsMissingIdentityAndOccupiedSocket(t *testing.T) {
-	root := t.TempDir()
+	root, err := os.MkdirTemp(os.TempDir(), "a-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(root) })
 	if err := os.Chmod(root, 0o700); err != nil {
 		t.Fatal(err)
 	}
