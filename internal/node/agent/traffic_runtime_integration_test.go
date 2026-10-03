@@ -816,13 +816,15 @@ func pushWriteFile(t *testing.T, path string, data []byte) {
 const pushSSHPassword = "private-test-ssh-input"
 
 type pushSSHServer struct {
-	listener net.Listener
-	config   *ssh.ServerConfig
-	hostKey  ssh.PublicKey
-	root     string
-	mu       sync.Mutex
-	conns    []net.Conn
-	wg       sync.WaitGroup
+	listener          net.Listener
+	config            *ssh.ServerConfig
+	hostKey           ssh.PublicKey
+	root              string
+	failEligibility   bool
+	eligibilityEvents []eligibilitySSHEvent
+	mu                sync.Mutex
+	conns             []net.Conn
+	wg                sync.WaitGroup
 }
 
 func pushStartSSH(t *testing.T, root string) *pushSSHServer {
@@ -912,6 +914,9 @@ func (s *pushSSHServer) session(channel ssh.Channel, requests <-chan *ssh.Reques
 		switch {
 		case payload.Command == "mkdir -p -- /var/lib/xui/inbox":
 			process = exec.Command("mkdir", "-p", "--", filepath.Join(s.root, "var/lib/xui/inbox"))
+		case payload.Command == "xnode traffic eligibility apply --json":
+			process = exec.Command("chroot", s.root, "/usr/local/bin/xnode", "traffic", "eligibility", "apply", "--json")
+			process.Stdin = channel
 		case payload.Command == "xnode snapshot --json":
 			process = exec.Command("chroot", s.root, "/usr/local/bin/xnode", "snapshot", "--json")
 		case strings.HasPrefix(payload.Command, "xnode deploy apply --json --bundle '"):
@@ -927,6 +932,21 @@ func (s *pushSSHServer) session(channel ssh.Channel, requests <-chan *ssh.Reques
 		var stdout, stderr bytes.Buffer
 		process.Stdout, process.Stderr = &stdout, &stderr
 		err := process.Run()
+		if payload.Command == "xnode traffic eligibility apply --json" {
+			var envelope command.CommandResponse
+			_ = json.Unmarshal(stdout.Bytes(), &envelope)
+			var data trafficpolicy.EligibilityResponse
+			_ = json.Unmarshal(envelope.Data, &data)
+			s.mu.Lock()
+			lost := s.failEligibility && data.PolicyID != "" && data.Enforcement != nil
+			// The fixture drops a real execution receipt, not the command.
+			s.eligibilityEvents = append(s.eligibilityEvents, eligibilitySSHEvent{At: time.Now(), Data: data, Lost: lost})
+			s.mu.Unlock()
+			if lost {
+				_, _ = channel.SendRequest("exit-status", false, []byte{0, 0, 0, 1})
+				return
+			}
+		}
 		_, _ = channel.Write(stdout.Bytes())
 		_, _ = channel.Stderr().Write(stderr.Bytes())
 		status := uint32(0)
@@ -963,6 +983,13 @@ func (s *pushSSHServer) close() {
 }
 
 func pushServiceTools(t *testing.T, root, binaryPath, configPath, apiAddress string) {
+	preparePushServiceTools(t, root, binaryPath, configPath, apiAddress)
+	t.Setenv("PATH", root+string(os.PathListSeparator)+os.Getenv("PATH"))
+	t.Setenv("XUI_PUSH_SERVICE_ROOT", root)
+	t.Setenv("XUI_PUSH_API", apiAddress)
+}
+
+func preparePushServiceTools(t *testing.T, root, binaryPath, configPath, apiAddress string) {
 	t.Helper()
 	argv := []string{"/usr/bin/env", "-u", "xray.location.confdir", "-u", "XRAY_LOCATION_CONFDIR", "--", binaryPath, "run", "-config", configPath}
 	loaded, err := json.Marshal(argv)
@@ -1026,9 +1053,6 @@ else: sys.exit(11)
 			t.Fatal(err)
 		}
 	}
-	t.Setenv("PATH", root+string(os.PathListSeparator)+os.Getenv("PATH"))
-	t.Setenv("XUI_PUSH_SERVICE_ROOT", root)
-	t.Setenv("XUI_PUSH_API", apiAddress)
 	t.Cleanup(func() {
 		raw, _ := os.ReadFile(filepath.Join(root, "pid"))
 		pid, _ := strconv.Atoi(string(raw))
@@ -1210,4 +1234,21 @@ func trafficSnapshot(t *testing.T, socket string) {
 	if !response.OK || json.Unmarshal(response.Data, &data) != nil || data.SchemaVersion != "snapshot.xui/v1" {
 		t.Fatal("production snapshot unavailable")
 	}
+}
+
+type eligibilitySSHEvent struct {
+	At   time.Time
+	Data trafficpolicy.EligibilityResponse
+	Lost bool
+}
+
+func (s *pushSSHServer) eligibilityReceipts() []eligibilitySSHEvent {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]eligibilitySSHEvent(nil), s.eligibilityEvents...)
+}
+func (s *pushSSHServer) dropEligibility(value bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.failEligibility = value
 }

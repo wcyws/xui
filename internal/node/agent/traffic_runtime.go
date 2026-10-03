@@ -448,6 +448,13 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 		return result, err
 	}
 	result.CoreType = source.CoreType
+	present := false
+	for _, e := range policy.ClientEligibilities {
+		if e.ClientID == r.ClientID {
+			present = true
+			break
+		}
+	}
 	if *window != nil && o.checkWindow(ctx, *window, source) != nil {
 		*window = nil
 	}
@@ -458,7 +465,9 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 			*blocked = true
 			result.FailurePhase = "recovery"
 			if recovery.Enforcement.RevisionID != "" {
-				result.Applicability = "applicable"
+				if present {
+					result.Applicability = "applicable"
+				}
 				result.Execution = "error"
 				if eligibilityPartial(recovery.Enforcement) {
 					result.Execution = "partial"
@@ -468,20 +477,12 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 		}
 		*window = recoveryWindow(source, recovery)
 	}
-	present := false
-	for _, e := range policy.ClientEligibilities {
-		if e.ClientID == r.ClientID {
-			present = true
-			break
-		}
-	}
 	if !present {
 		result.Applicability = "not_applicable"
 		result.Execution = "not_applicable"
 		result.FailurePhase = ""
 		return result, nil
 	}
-	result.CoreType = source.CoreType
 	reconciled := o.reconcile(ctx, window, blocked, false)
 	if reconciled.Recovery != nil {
 		result.Recovery = reconciled.Recovery
