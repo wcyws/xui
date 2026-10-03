@@ -1,9 +1,10 @@
+import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding } from '../api';
+import { useApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding, type ClientPatch } from '../api';
 import { useNodes } from '../hooks/useApiData';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
 
@@ -23,6 +24,7 @@ function OperationError({ error }: { error: ApiError | null }) {
 export function ClientsPage() {
   const api = useApiClient();
   const nodes = useNodes();
+  const identityDrafts = useRef(new Map<string, Required<ClientPatch>>());
   const [input, setInput] = useState(emptyIdentity);
   const [lookupId, setLookupId] = useState('');
   const [identity, setIdentity] = useState<GlobalClient | null>(null);
@@ -80,7 +82,7 @@ export function ClientsPage() {
     setPending(null);
   }
   return <>
-    <PageHeader title="Clients" subtitle="Create or read a global identity, then save its independent node and inbound bindings." />
+    <PageHeader title="Clients" subtitle="Create, read or edit a global identity, then manage its independent node and inbound bindings." />
     <section className="panel" aria-label="Saved Client list">
       <div className="draft-actions">
         <h2>Saved Clients</h2>
@@ -131,6 +133,11 @@ export function ClientsPage() {
         </dl>
       </> : null}
     </section>
+    {identity ? <ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
+      setIdentity(saved.client);
+      setCreated(false);
+      void reloadList();
+    }} /> : null}
     {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}

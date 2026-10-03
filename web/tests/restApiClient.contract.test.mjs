@@ -674,6 +674,30 @@ try {
     assert.equal((await client.getNodeTraffic(nodeTrafficId)).ok, false);
     assert.equal((await client.resetNodeTraffic(nodeTrafficId)).ok, false);
   }
+
+  const updateId = 'client /?#';
+  const updatedIdentity = { id: updateId, name: 'Updated', email: 'display@example.com', vless_uuid: 'update-fixture-vless',
+    hy2_auth: 'update-fixture-hy2', xray_user_stat_identity: 'stable-stat', created_at: timestamp, updated_at: timestamp };
+  const identityUpdate = { client: updatedIdentity, affected_node_ids: ['node-a', 'node-z'] };
+  const patch = { name: updatedIdentity.name, email: updatedIdentity.email, vless_uuid: updatedIdentity.vless_uuid, hy2_auth: updatedIdentity.hy2_auth };
+  setFetch({ ok: true, request_id: 'identity-update', data: identityUpdate });
+  assert.deepEqual(await restApiClient.updateClient(updateId, { ...patch, id: 'ignored', xray_user_stat_identity: 'ignored' }), { ok: true, value: identityUpdate });
+  assert.deepEqual(calls, [[`/api/v1/clients/${encodeURIComponent(updateId)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) }]]);
+  setFetch({ ok: true, request_id: 'identity-update', data: { ...identityUpdate, affected_node_ids: [] } });
+  assert.equal((await restApiClient.updateClient(updateId, { name: 'Partial' })).ok, true);
+  assert.equal(calls[0][1].body, '{"name":"Partial"}');
+  for (const data of [{ ...identityUpdate, client: { ...updatedIdentity, id: 'other' } }, { ...identityUpdate, affected_node_ids: null }, updatedIdentity]) {
+    setFetch({ ok: true, request_id: 'identity-update', data });
+    assert.equal((await restApiClient.updateClient(updateId, patch)).error.cause, 'invalid_response');
+  }
+  setFetch({ ok: false, request_id: 'identity-conflict', error: { code: 'CONFLICT', message: 'Protocol identity already exists' } }, 409);
+  const conflictUpdate = await restApiClient.updateClient(updateId, patch);
+  assert.equal(conflictUpdate.error.code, 'CONFLICT');
+  assert.equal(conflictUpdate.error.requestId, 'identity-conflict');
+  setFetch(null, 200, true);
+  assert.equal((await restApiClient.updateClient(updateId, patch)).error.cause, 'unreachable');
+  assert.equal(calls.length, 1, 'identity save must not retry');
+  for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.updateClient(updateId, patch)).ok, false);
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

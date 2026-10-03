@@ -29,7 +29,7 @@ import {
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -213,6 +213,7 @@ class MockApiClient implements ApiClient {
   listClients(): Promise<Result<GlobalClient[]>> { return unavailableApiClient.listClients(); }
   createClient(input: CreateClientInput): Promise<Result<GlobalClient>> { return unavailableApiClient.createClient(input); }
   getClient(clientId: string): Promise<Result<GlobalClient>> { return unavailableApiClient.getClient(clientId); }
+  updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>> { return unavailableApiClient.updateClient(clientId, patch); }
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailableApiClient.assignClient(clientId, input); }
 
   async getNode(id: string): Promise<Result<NodeDetail>> {

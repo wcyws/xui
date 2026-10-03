@@ -12,7 +12,7 @@ import { unavailableApiClient } from './unavailableApiClient';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -343,11 +343,11 @@ function isNodeClientBinding(value: unknown): value is NodeClientBinding {
     Array.isArray(value.inbound_ids) && value.inbound_ids.every((id) => typeof id === 'string') &&
     typeof value.enabled === 'boolean' && isTimestamp(value.created_at) && isTimestamp(value.updated_at);
 }
-async function clientRequest<T>(path: string, accepts: (value: unknown) => value is T, input?: CreateClientInput | AssignClientInput): Promise<Result<T>> {
+async function clientRequest<T>(path: string, accepts: (value: unknown) => value is T, input?: CreateClientInput | AssignClientInput | ClientPatch, method = 'POST'): Promise<Result<T>> {
   let response: Response;
   try {
     response = await fetch(path, input === undefined ? { method: 'GET' } : {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
+      method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
     });
   } catch { return err('network', 'unreachable', 'Client request is unreachable'); }
   let body: unknown;
@@ -607,6 +607,13 @@ class RestApiClient implements ApiClient {
   getClient(clientId: string): Promise<Result<GlobalClient>> {
     return clientRequest(`/api/v1/clients/${encodeURIComponent(clientId)}`,
       (value): value is GlobalClient => isGlobalClient(value) && value.id === clientId);
+  }
+  updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>> {
+    const { name, email, vless_uuid, hy2_auth } = patch;
+    return clientRequest(`/api/v1/clients/${encodeURIComponent(clientId)}`,
+      (value): value is ClientUpdate => isObject(value) && isGlobalClient(value.client) && value.client.id === clientId &&
+        Array.isArray(value.affected_node_ids) && value.affected_node_ids.every((id) => typeof id === 'string'),
+      { name, email, vless_uuid, hy2_auth }, 'PATCH');
   }
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> {
     const { node_id, inbound_ids, enabled } = input;
