@@ -4,7 +4,7 @@
 
 正式 PM `PM10-1620`，直属 `SUPERVISOR`；[Function #1620](https://github.com/wcyws/xui/issues/1620)、[PM tracking #715](https://github.com/wcyws/xui/issues/715)、[主线 #1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-n06-f05-effective-inputs-1620`；冻结基线 `36f70d300e03e11c2c5b04c25663713c2a03b1f0` 已含 #1621/#1623。唯一 Worker `WORKER-PM10-1620` 由 PM 在 `/work/xui/.worktrees/pm10-n06-f05-effective-worker-1620` 建干净 detached 树；PM 独占产品固定 head 验收、返修、唯一 PR 合并、领域文档和 Worker lifecycle。
 
-本片只修已交 `quota.ApplyEnforcementPlan` 对启动前预过滤与混合重建的消费，必要的 N06-F08 输入调整属同一不可拆调用片，不新建 Function ID。保留日常 F06/F07 热动作及真实错误、Node A 的 F10 整 handler 禁用、F16 成功后报告及真实部分结果。无生产 F05 caller，完整 N07-F04/N08-F06 的有效文件检查/置入/启停/失败恢复、来源保留与运行记录、Agent/IPC/周期及 F12 仍由原 owner 后继；本片不称完整 Apply 或 Agent ready。
+本片只修已交 `quota.ApplyEnforcementPlan` 对启动前预过滤与混合重建的消费，必要的 N06-F08 输入调整属同一不可拆调用片，不新建 Function ID。保留日常 F06/F07 热动作及真实错误、Node A 的 F10 整 handler 禁用、F16 成功后报告及真实部分结果。本片固定历史证明不包含完整Apply或Agent；当前完整Apply/生产CLI-UDS入口已由[PM08](../../PM08/README.md#当前领域合同)接通，持续周期由[#1805连续owner](node-traffic-autonomy.md)消费。F12仍后继，F05 Complete不独立证明完整Apply ready。
 
 ## 同次输入、API 与数据流
 

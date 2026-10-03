@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	"github.com/wcyws/xui/internal/node/deploy/xrayconfig"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 	"github.com/wcyws/xui/internal/node/xray"
 	"golang.org/x/sys/unix"
@@ -23,11 +25,13 @@ var (
 // CurrentBundleConfig is the original Core configuration for the recorded
 // running revision, paired with the caller's actual Core binding.
 type CurrentBundleConfig struct {
-	RevisionID     string
-	CoreType       string
-	CoreVersion    string
-	Core           xray.ConfiguredCore
-	CompleteConfig json.RawMessage
+	NodeID            string
+	RevisionID        string
+	CoreType          string
+	CoreVersion       string
+	Core              xray.ConfiguredCore
+	CompleteConfig    json.RawMessage
+	TrafficPolicyJSON json.RawMessage
 }
 
 // RetainAppliedBundle preserves the received Bundle before the caller records
@@ -142,12 +146,35 @@ func ReadCurrentBundle(stateDBPath string, running *stateslots.RunningConfigRepo
 		return CurrentBundleConfig{}, fmt.Errorf("Bundle source %q revision %q: %w", path, state.RunningRevisionID, ErrCurrentBundleSourceMismatch)
 	}
 	return CurrentBundleConfig{
-		RevisionID:     state.RunningRevisionID,
-		CoreType:       state.CoreType,
-		CoreVersion:    state.CoreVersion,
-		Core:           actualCore,
-		CompleteConfig: decoded.CoreConfig(),
+		NodeID:            manifest.NodeID,
+		RevisionID:        state.RunningRevisionID,
+		CoreType:          state.CoreType,
+		CoreVersion:       state.CoreVersion,
+		Core:              actualCore,
+		CompleteConfig:    decoded.CoreConfig(),
+		TrafficPolicyJSON: decoded.TrafficPolicy(),
 	}, nil
+}
+
+// ReadTrafficRuntimeBundle pairs the retained original source with this Node's
+// current maps and explicit management endpoint. It does not confirm a running
+// generation; the continuous caller must perform a controlled rebuild first.
+func ReadTrafficRuntimeBundle(stateDBPath string, running *stateslots.RunningConfigRepo, actualCore xray.ConfiguredCore, nodeID string, current trafficpolicy.TrafficPolicyDocument, apiAddress string) (CurrentBundleConfig, error) {
+	source, err := ReadCurrentBundle(stateDBPath, running, actualCore)
+	if err != nil {
+		return CurrentBundleConfig{}, err
+	}
+	if source.NodeID != nodeID {
+		return CurrentBundleConfig{}, fmt.Errorf("retained Bundle target: %w", ErrCurrentBundleSourceMismatch)
+	}
+	var original trafficpolicy.TrafficPolicyDocument
+	if err := json.Unmarshal(source.TrafficPolicyJSON, &original); err != nil {
+		return CurrentBundleConfig{}, fmt.Errorf("retained Bundle policy: %w", err)
+	}
+	if err := xrayconfig.MatchRuntimeSource(source.CompleteConfig, original, current, apiAddress); err != nil {
+		return CurrentBundleConfig{}, fmt.Errorf("retained Bundle runtime pairing: %w", err)
+	}
+	return source, nil
 }
 
 func currentBundlePath(stateDBPath, revisionID string) string {
