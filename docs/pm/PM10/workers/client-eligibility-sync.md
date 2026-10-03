@@ -207,4 +207,6 @@ Reviewer582 [判断](https://github.com/wcyws/xui/issues/1403#issuecomment-59652
 
 ## 执行与交付证据
 
-尚未实现或验收。Worker启动回执、固定实现版本、RED/GREEN与真实生产证明由PM按实际事实更新；不以setup/PR Ready/merge替代整个目标收口。
+唯一 [产品PR #1810](https://github.com/wcyws/xui/pull/1810) 已建立draft。合同v1 `06e475c5`；Worker thread `01a0ffee-4216-7fa2-9829-0ef47c6158fe`、首turn `01a0ffee-42f6-7f32-96cd-86517f2388a0`已真实启动，Astra/medium、never/full、rollout存在且原生cwd列表可见。启动与tracking回执见 [#1809](https://github.com/wcyws/xui/issues/1809#issuecomment-5965353260)。尚未实现或验收。
+
+PM已实读固定Xray源码：QueryStats在reset=false时读取Value，reset=true才Set(0)；Add/Remove通过真实UserManager，GetInboundUsers返回当前handler成员。这些API不提供XUI完整revision/来源证明；本任务继续复用已交严格来源与owner窗口，不添加成功cache。

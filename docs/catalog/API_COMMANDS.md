@@ -178,7 +178,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 | `core.install` | N02-F03领域adapter | N07-F02 | version/source → InstallResult |
 | `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
 | `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 节点A策略及用户资格 → 持久化/实际执行结果 |
-| `traffic.eligibility.apply` | N02-F03领域adapter | N08-F04 | clientID/资格/策略标识 → 持久化后重协调并返回实际结果 |
+| `traffic.eligibility.apply` | N02-F03领域adapter | N01-F03连续owner→N08-F04/F01/F05 | 精确六字段 → 独立资格保存/当前source适用性/本次执行事实，详见下方#1809合同 |
 | `cert.policy.apply` | N02-F03领域adapter | N09-F02 | profile/token/timer → result |
 | `system.apt-update` | N02-F03领域adapter | N11-F01 | 无 → exit/stdout/stderr |
 | `system.kernel-default` | N02-F03领域adapter | N11-F05 | kernel → result |
@@ -187,7 +187,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 `traffic.policy.apply` / `traffic.eligibility.apply` 的领域adapter顺序为 N08-F04 持久化最新策略 → N06-F01 评估 → N06-F05 实际执行。普通配置Apply在检查成功后才提交本次匹配策略；不能借该独立策略入口提前提交尚未通过检查的Bundle。节点返回真实执行结果，失败不冒充已限制。
 
-中心C23-F12 → C05-F05 → traffic.eligibility.apply；C21-F06 → C05-F06/C05-F05 → cert.policy.apply。C21-F07先下发profile再cert.issue；C21-F08携profile/force执行cert.renew。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
+中心C23-F12 → C05-F04 Run（固定命令与JSON stdin）→ traffic.eligibility.apply；C21-F06 → C05-F06/C05-F05 → cert.policy.apply。C21-F07先下发profile再cert.issue；C21-F08携profile/force执行cert.renew。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
 
 ### deploy.apply 生产入口（#1779）
 
@@ -204,6 +204,31 @@ final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revi
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
 每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。只traffic子链，不宣称health/cert/cleanup/reset/F12已注册。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执实际snapshot仍unknown且不重放，现场运行/限制确认由PM09（必要PM08）后继提供、PM07消费。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
+
+### traffic.eligibility.apply 合同（#1809）
+
+本次实现与验收状态见 [唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)。C23-F12通过现C05-F04 `Run(ctx,nodeID,"xnode traffic eligibility apply --json",stdin)` 发送单个JSON对象；CLI只从canonical Agent config取socket，沿既有forwardCommand核command.xui/v1、request_id和完整NDJSON。命令无动态参数拼接，不使用无stdin的RunStream。
+
+```json
+{"node_id":"node-1","client_id":"client-1","policy_id":"<sha256>","eligible":false,"reason":"quota_exhausted","expires_at":null}
+```
+
+payload精确六字段全部必填，无别名、未知字段或尾随JSON。expires_at显式null或UTC RFC3339Nano；eligible=true时reason为空，false仅disabled/expired/quota_exhausted。policy_id是Go encoding/json.Marshal默认转义紧凑编码 `[client_id,eligible,reason,expires_at]` 的UTF-8 SHA256小写64hex；时间统一UTC RFC3339Nano，null不变。ID只关联内容，不排序或代表版本。Node核内容ID与同库权威node.id后才保存；相同内容仍重协调，不能凭ID缓存成功。
+
+response data精确为 `node_id/client_id/policy_id/saved/applicability/execution/enforcement/recovery/failure_phase`。applicability为applicable/not_applicable/unknown，execution为complete/not_applicable/unavailable/partial/error；enforcement/recovery显式null或本次实际安全报告。enforcement只含 `node_id/revision_id/core_type/core_boot_id/complete/core_rebuilt/config_replaced/actions/recorded`；actions只含kind/inbound_id/client_id，recorded只含scope(type/id)/allowed/reason。CoreType来自同源实际结果。recovery仅restored、同结构安全enforcement、failure_phase；不带旧收据冒充本次执行。
+
+| 结果 | 含义 |
+|---|---|
+| saved=true，not_applicable/not_applicable，enforcement=null，ok=true | 同源真实当前成员无该Client；只保存供后续配置使用，不声称限制完成 |
+| saved=false，execution=error，failure_phase=save | 保存失败，原资格保持，无F05 |
+| saved=true，unknown/unavailable，ok=false | 缺完整source/策略/binding/API/有效窗口或owner已blocked，保存不等于执行 |
+| saved=true，applicable/complete，ok=true | 同源F05本次无错且Complete；实际revision/Core/boot关联，B允许仍受当前A与到期约束 |
+| saved=true，applicable/partial或error，ok=false | 保本次已发生动作及安全error；实际恢复才附recovery，恢复成功不升级原失败 |
+| 运输/协议/关联失败 | 中心saved未知，received data可空，不推断节点未保存 |
+
+有效失败data与安全error一起保留，CLI原样stdout后非零退出。中心先解有效失败stdout，再校完整envelope与node/client/policy关联，分别保每target事实和安全transport error；某Node失败继续其他候选。不打印原stdin/stdout、认证、完整配置、Plan、原策略、路径或原始stderr/cause。Node内部Go结果保真实F05/recovery/cause。
+
+独立资格保存在同NodeDB精确metadata key，按owner成功保存顺序取最近。周期/Apply/资格请求共用唯一owner；新Push运行替换前用已收资格覆盖对应B种子，仅从未收到独立资格的成员使用匹配Bundle种子，raw wire不变，同effective执行成功后保存。partial沿原至多一次恢复，失败blocked；duplicate可保存却不能解锁或再触发恢复。完整carrier、来源配对、取消与退出合同只在[任务第4–5节](../pm/PM10/workers/client-eligibility-sync.md#4-精确-wire安全返回和最小-carrier)。
 
 ## 数据与状态责任
 
@@ -223,4 +248,4 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
 
-新增用户资格payload至少表达 `client_id`、允许/限制结果、原因与本次策略标识；返回同一身份/标识和实际执行结果。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。
+用户资格payload与返回严格取下方 #1809 六字段命令合同。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。
