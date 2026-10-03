@@ -105,7 +105,7 @@
 
 ## 当前能力任务 #1813
 
-唯一 [Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)，tracking #269。Integrating PM03-1813负责同一产品PR；已核正式PM thread `01a100ae-4e18-70e3-9403-830eecf1a3d9` / 首turn `01a100ae-4f11-7753-8454-999b101e2996` 为Astra/medium、never/full、root自有环境，assigned分支及基线匹配。唯一Worker待冻结提交后启动，真实回执记录tracking。
+唯一 [Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)，tracking #269。Integrating PM03-1813负责同一产品PR；已核正式PM thread `01a100ae-4e18-70e3-9403-830eecf1a3d9` / 首turn `01a100ae-4f11-7753-8454-999b101e2996` 为Astra/medium、never/full、root自有环境，assigned分支及基线匹配。唯一Worker `WORKER-PM03-1813` 已由PM创建：thread `01a100b4-1ca1-74c1-a256-d1ed1e0c1a0c` / 首turn `01a100b4-1d9b-72d2-8769-1ae704ff0cf8`，Astra/medium、never/full、detached冻结提交 `20eb5b0c`；rollout及列表可见，启动回执记录tracking。
 
 目标是已有Node/SSH→HTTP Task→节点校验固定公开发行→同源canonical配置/稳定身份/原新counter→真实Core/Agent启动→fresh health/snapshot→Task终态。只完成管理接管，不生成业务Draft/A/B、不Push、不冒业务revision/限制Complete；未知安装不覆盖、不自动重放。必要跨域授权与精确catalog字段见唯一任务，永久owner不变。PM执行正式发行与固定head独立验收，真实systemd尚待证明；构建或202不算交付。
 
