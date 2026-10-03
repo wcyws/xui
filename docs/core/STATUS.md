@@ -4,17 +4,19 @@
 
 ## 当前协调与工作方式
 
-[Draft 网页工作区 #1797](https://github.com/wcyws/xui/issues/1797) 已由 integrating PM16 通过 [#1798](https://github.com/wcyws/xui/pull/1798) 交付：在 `/xray` 或 `/nodes/:nodeId/xray` 选择持久 Node，编辑 `inbounds/outbounds/core/raw_patch` 四组 typed JSON，显式保存、重读、校验并查看真实 Compiler 最终 JSON。raw patch 三态与大整数保真；未配置 Draft 不补默认，缺 Profile 的真实校验/编译错误保持失败。保存与预览不 Push、不推进 applied，最近 applied 标识也不证明新编辑已应用。完整协议与 Client/Binding 表单、Diff/Revision/Rollback仍未交；合同和独立生产浏览器证据见 [PM16 任务](../pm/PM16/workers/draft-workspace-ui.md#pm独立验收与交付)。
+[Client/Binding 网页工作区 #1801](https://github.com/wcyws/xui/issues/1801) 已由 integrating PM04 通过 [#1802](https://github.com/wcyws/xui/pull/1802) 交付：`/clients` 创建显式全局身份或按精确 ID 读取，选择持久 Node 与保存 Draft 的入站，明确启用/禁用并完整保存、重读独立 Binding。同一身份可在两个节点独立关联，原 Xray 工作区显式重新编译真实 VLESS/HY2 凭据、统计身份与 maps。新 assign HTTP 接同库真实 repository；保存不写 Draft/Traffic、不自动 Push。按 ID 入口、无全局列表/身份更新删除/Binding partial或删除；新 Client 不自动创建 B 策略，后续 Push 仍需现有显式 A/B 前提。合同与独立生产证明见 [PM04 任务](../pm/PM04/workers/client-binding-workspace.md)。
+
+[Draft 网页工作区 #1797](https://github.com/wcyws/xui/issues/1797) 已由 integrating PM16 通过 [#1798](https://github.com/wcyws/xui/pull/1798) 交付：在 `/xray` 或 `/nodes/:nodeId/xray` 选择持久 Node，编辑 `inbounds/outbounds/core/raw_patch` 四组 typed JSON，显式保存、重读、校验并查看真实 Compiler 最终 JSON。raw patch 三态与大整数保真；未配置 Draft 不补默认，缺 Profile 的真实校验/编译错误保持失败。保存与预览不 Push、不推进 applied，最近 applied 标识也不证明新编辑已应用。完整协议表单、Diff/Revision/Rollback仍未交；Client/Binding 新入口见上文。Draft 合同和独立生产浏览器证据见 [PM16 任务](../pm/PM16/workers/draft-workspace-ui.md#pm独立验收与交付)。
 
 [网页 Push #1793](https://github.com/wcyws/xui/issues/1793) 已由 integrating PM16 通过 [#1794](https://github.com/wcyws/xui/pull/1794) 交付：在 `/deployments` 选择真实持久 Node，显式 Push 中心已保存配置，保留 202/queued Task ID，手动按该 ID 读取真实结果。只有后端 `succeeded/applied` 才显示应用完成；实际执行后丢回包的 `failed/unknown` 仍显示未知，不轮询、不自动重放、不解释 opaque payload。旧 rich history/mock 行为保留，production rich provider 仍 unavailable，独立 Push 区域不被遮挡。合同与独立浏览器证据见 [PM16 current](../pm/PM16/README.md)、[本次任务](../pm/PM16/workers/saved-config-push-ui.md#pm独立验收与交付)。
 
 正常中心生产 Push 已由 [#1789/#1790](https://github.com/wcyws/xui/pull/1790) 闭合：HTTP → 本次同库冻结/编译/revision/匹配策略 → Task → SSH/SFTP → CLI/UDS/Agent/官方 Core → 本次整体结果 → 中心 applied。成功、真实 partial/恢复和 shutdown 收尾沿 [PM07 合同与证据](../pm/PM07/workers/center-push-1789.md#pm独立验收与终包)，不重做已交 Node 入口或内部 Apply 分支。
 
-用户[2026-10-03 要求](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)及[本任原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5961132472)授权最大程度自动推进。前任接管尾项 [#1795](https://github.com/wcyws/xui/issues/1795) 已完成关闭，#1791 不重复处理。本轮 [fresh Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5961174589)与 PM16 Draft 工作区交付已接受，均自然结束后归档读回；PM 全部 local 证据保全后干净工作树已回收。本任因上下文较长冻结新增派遣，按 route 自动交接；接续与剩余接管/前任归档尾项见 [#1799](https://github.com/wcyws/xui/issues/1799)。继任 fresh 接管同一 SUPERVISOR，不重启 accepted 角色。临时框架自评仍在 `.local/supervisor-20261003/role-framework-review.md`：两轮 PM16 自然收口有效，前轮 PM07 合并后停滞并需原链 interrupt/resume 的不足仍保留，不能称全框架完全合格。
+用户[2026-10-03 要求](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)及[本任原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5962284987)授权最大程度自动推进。本任已在前任自然结束后接管同一 SUPERVISOR、精确归档读回并关闭 [#1799](https://github.com/wcyws/xui/issues/1799)；#1795/#1791 不重复。本轮 [fresh Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5962653223)已接受、自然结束并归档；PM04 Client/Binding 交付已接受、自然结束并精确归档读回，整个 local 证据保全后干净工作树已回收。本任因上下文较长冻结新增派遣，已派角色全部自然收口，按 route 自动交接；最后接管/前任归档尾项见 [#1803](https://github.com/wcyws/xui/issues/1803)。继任 fresh 接管同一 SUPERVISOR，不重启 accepted 角色。临时框架自评仍在 `.local/supervisor-20261003/role-framework-review.md`，保留 PM07 合并后停滞及精确 interrupt/resume、两轮 PM16 自然收口与本轮 PM04 实际观察，不能称全框架完全合格。
 
 **丢回执后的现场运行/限制确认仍未闭合**。独立 [Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5959810632) 核实，现有持久行、proc/binding/boot 与用户集合读取不能独立证明完整 revision 的实际加载及当前全部限制来源；不把这一缺口当作普通只读小补丁。仍由 PM09 提供读取、必要时 PM08 提供可信运行依据，再由 PM07 消费；不增加持久/跨调用成功 cache，不要求所有 unknown 强制收敛。普通技术先查 Reference 自主决定，关键业务/架构冲突或未授权删除才请用户。
 
-Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行真实 Controller/migrations/SQLite/PM04/IR/Compiler；浏览器编辑进入最终 JSON，正常重开同库后保持，真实缺 Profile 失败及修正恢复、raw patch 保真均有证据。Node/Draft/Client/Binding 是明确预备输入，本次没有执行 Node Apply。前序网页 Push 证明另见其任务：真实 SSH/SFTP/CLI/UDS/Agent/官方 Core，systemctl/busctl 隔离宿主且 Node 配置/service 预备。两者不证明 Bootstrap、实际宿主 systemd、完整表单/Profile 或所有 UI。SHA、请求数量和精确 Role/资源终态留在各终包，后继 fresh 核对。
+Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行真实 Controller/migrations/SQLite/PM04/IR/Compiler；浏览器编辑进入最终 JSON，正常重开同库后保持，真实缺 Profile 失败及修正恢复、raw patch 保真均有证据。Node/Draft/Client/Binding 是明确预备输入，本次没有执行 Node Apply。前序网页 Push 证明另见其任务：真实 SSH/SFTP/CLI/UDS/Agent/官方 Core，systemctl/busctl 隔离宿主且 Node 配置/service 预备。两者不证明 Bootstrap、实际宿主 systemd、完整表单/Profile 或所有 UI。Client/Binding 独立验收同样使用真实嵌入 SPA/Controller/SQLite；只预备 Node、其未使用 SSH 凭据引用与显式 Draft/Core/API，Client/Binding 从本次网页入口创建。双节点保存/重读、同库进程重开、原 Compiler 两协议投影、真实 409/404/错误引用失败及显式修正恢复均有证据，Draft/Traffic/Task/revision 等状态不被改写；不证明 Node Apply、策略配置或 Bootstrap。SHA、请求数量和精确 Role/资源终态留在各终包，后继 fresh 核对。
 
 ## 已有能力与证明边界
 
@@ -45,13 +47,13 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 1. **回执未知后的现场确认**：正常中心保存→生产Push→真实回包→applied已由#1789/#1790闭合。丢回执时真实snapshot/parser只保存观察并持续unknown，不重放。现有running_config行缺当前Core/限制证据；provider owner PM09（必要PM08），consumer PM07，需实际可证读取接入后才解除此债。精确范围见[PM07任务](../pm/PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 2. **Agent 配置与其他命令**：PM03→PM01 同源 Agent API 配置传写仍缺。公共 unary 已支持安全 error 与有效 partial data 同时返回，部署失败报告已到 CLI；组件 unhealthy 的成功-envelope目标仍需对应领域适配，不能据公共运输修复推定健康语义已闭合。精确目标见 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)。
 3. **持续限制与资格同步**：实际 Core/maps 配对、Agent 日常周期、跨节点 F11→F12 资格同步、完整策略 setter/reset 和账本业务调用链仍待闭合。已有纯判定、可调用 F05、内部安装/恢复重施加及 Controller 贡献轮询不替代这些边界，见 [PM10](../pm/PM10/README.md)。
-4. **其余编辑与展示**：Draft 四组 typed JSON 编辑/保存/重读/校验/Compile 预览及网页 Push/单 Task 手动读取已交。完整协议与 Client/Binding 表单、Diff/Revision/Rollback、rich 日志/stream 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
+4. **其余编辑与展示**：Draft 四组 typed JSON 编辑/保存/重读/校验/Compile 预览及网页 Push/单 Task 手动读取已交。Client/Binding 的创建、按 ID 读取和完整关联保存/编译消费已交；完整协议表单、Client 全局列表/更新删除、Binding partial/删除、全局 B 管理与同步展示、Diff/Revision/Rollback、rich 日志/stream 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
 
 旧 Function/points 覆盖数是固定基线的实现估算，不是用户流程完成率；按需查 [进度基线](PROGRESS_2026-09-13.md)与[历史索引](../archive/README.md)，本页不沿用旧百分比描述当前交付。
 
 ## 协作与保全
 
-Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮 Draft 工作区是主线直接 consumer，由 Codex 交付；公开队列在规划/收口核对，没有拆出缺乏独立价值的 DTO/fixture。后续恢复按实际范围 fresh 核公开状态和独立结果价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
+Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮 Client/Binding 工作区包含必要的新写入链、共享装配与网页 consumer，由 Codex 交付；公开队列在规划/收口核对，没有拆出缺乏独立价值的 DTO/fixture。后续恢复按实际范围 fresh 核公开状态和独立结果价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
