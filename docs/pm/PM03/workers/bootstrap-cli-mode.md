@@ -30,3 +30,23 @@ catalog已含0755，无需改字段/边。范围外先向PM给出具体路径/�
 Worker只代码/最小构建测试，不创建repo/发布/PR；每片验证提交，给fixed head及原始RED/GREEN证据，自然final。仅用 `/work/xui/tools/role-mailbox/role-mailbox`、共享DB `/work/xui/.local/role-mailbox/state.sqlite3`，本人WORKER-PM03-1815/父PM03-1813；不启动父turn。首次核root自有环境/CLI-AppServer/thread-turn/model-effort/assigned detached HEAD后status，不输出secret。
 
 PM独立固定新H，沿已验发布脚本在PUBLIC xui-releases发布全新版本（预计v0.1.3）。匿名真实HTTP Bootstrap在同次验收中直接断言：CLI/Agent/Core均0755，canonical Agent/Core config均0600，真实Task succeeded/managed。必须在merge/accept**之前**读回断言结果。原有效Push证明可复用，不重跑历史全矩阵。验后原新资产转正式、纠偏PR合并、两Issue关闭/current同步、新Worker自然final/accept/archive读回/干净资源收口，再由原PM整体delivered。旧资源证据保留；源码继续PRIVATE，公共仅二进制和发行元数据。
+
+## Worker RED 证据（2026-10-03）
+
+启动核验：实际root（uid0），自有HOME `/root`、CODEX_HOME `/root/.codex`，配置/认证文件uid0、0600，仅核归属不读取secret。CLI/App Server均0.160.0；本人thread `01a10108-3474-7212-8c11-1e6f2c0f8205`、turn `01a10108-3593-7663-abf6-878e1624f82a`，inProgress/error=null、`gpt-6.1-sol/high`，执行权限never/full。assigned干净detached `0bb4d76e20b6dd2578c43b261c2af5579405acee`，消息箱已向原PM报告启动状态。fresh #1815 OPEN，指定分支尚无PR；已fetch但不移动冻结HEAD。
+
+新增唯一回归 `TestManagedBootstrapCLIUmask077`：沿已有CLI测试的临时chroot方式构建真实CLI及Agent，从shell子进程设置umask077后调用真实 `xnode bootstrap-managed --json`，直接stat其生产目标 `/usr/local/bin/xnode`。仅systemctl的停止态/无unit读侧是隔离fixture，不允许任何服务mutation；三个文件digest由实际字节生成，CLI/Agent版本为真实dev构建。Core archive故意无效，真实Core installer在CLI完成之后失败，因此本证据只证明CLI新建安装权限，不冒managed/systemd/HTTP完成。未挂载宿主proc或服务socket，未接触PM独占VM。首次fixture缺 `/dev/null` 的失败已补齐私有chroot设备，不计产品RED。
+
+命令：`go test -mod=readonly -count=1 ./cmd/xnode -run '^TestManagedBootstrapCLIUmask077$' -v`。原生产代码未变，原始输出保存在本Worker `.local/bootstrap-cli-mode/red.log`：
+
+```text
+=== RUN   TestManagedBootstrapCLIUmask077
+    core_bootstrap_test.go:116: xnode bootstrap-managed --json: umask=077 target=/usr/local/bin/xnode mode=0700 phase=install outcome=failed actions=[verified-assets installed-cli]
+    core_bootstrap_test.go:118: installed CLI mode=0700, want 0755 under umask 077
+--- FAIL: TestManagedBootstrapCLIUmask077 (1.99s)
+FAIL
+FAIL    github.com/wcyws/xui/cmd/xnode    1.996s
+FAIL
+```
+
+实现参考实际读取固定Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` [install_file](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh#L455) 的 `install -m 755`；采用显式权限的安装语义，保持现Go独占创建与安装归属流程。实际本机Go1.25.0 `os.OpenFile`文档明确perm在umask之前，`File.Write`短写已返回error；无需新增短写检查/安装抽象。
