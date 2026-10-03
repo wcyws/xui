@@ -116,3 +116,18 @@ Zcode由PM按 [PM范围](../../../core/ZCODE_COLLABORATION.md#owningintegrating-
 PM启动证据入口：assigned `.local/client-traffic-read-1827/startup-evidence.json`。真实 PM thread `01a102ca-2f46-7a62-b3a6-970e4649af57`、首 turn `01a102ca-3037-7bf2-a3f3-bb759e0ccda1`；Sol/max never/full，root 自有 HOME/CODEX_HOME/认证，CLI/App Server 0.160.0，独立可见，fresh main与基线同值。Worker和产品运行证据在实施后按事实补充，不预写完成。
 
 唯一Worker从合同 `31a5fbf8` 的干净detached已启动：thread `01a102d4-ea33-7a51-a862-d24d5ae00404`、首非空turn `01a102d4-eb28-7ab3-8f2c-f6163c87a671`，实际Sol/high never/full、rollout已存在、按assigned cwd的独立列表可见。create/status/list原结果保存PM `.local/client-traffic-read-1827/worker-created.json` 与 `worker-list.json`；本人启动回执和后续交付按Issue/消息箱记事实。
+
+Worker 已实际取得合同 v2：owner `f593a2a3c3142f98cd07f93869666c2cc4c0d75f` → 本树 `80876f451bb481aeef77747641f649c0d21493b5`；README/task 原始 blob 分别 `3fec62b14f655dc81dda95a14c020c022b8f802c` / `5fc25136169947cfb06f4dd712c4aff800e0dae6`，消息箱 `pm1827-worker-contract-v2` 已 handled。首次自核的 thread/turn 与 PM 启动一致，实际 Sol/high never/full、root 自有 HOME `/root` / CODEX_HOME `/root/.codex`、config/auth 仅核存在与归属不输出秘密；独立列表可见。全局入口及指定产品/框架/六 Function 合同读取版本为原冻结 `31a5fbf8`；v2 仅取得指定两文档，不重载其他材料。
+
+Worker 实际只读核 pinned Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 UserRoute / UserController.getSubscribe / TrafficFetchJob。采用中心持久累计与读写分离，不复制源码或商业 plan/倍率/Redis/reset/资格 side effect。
+
+首个公共集成证明：新增真实身份检查服务 → 原 GetClientLedger → bodyless HTTP / common envelope，同一 BuildController DB/clientRepository/ledger 注入，router 30 routes。`TestBuildControllerClientTrafficRead` 从 production migrations/SQLite、真实身份创建和双 Node F11 入账开始，证明大字节 int64/来源/纳秒时间、独立 cycle/lifetime、无 Binding 的全部节点贡献、null/实际零 usage、空/零水位、缺 Client 404、closed DB/解析失败 500，query_only 读且账本不变、不建 policy/Binding、同库重开一致；真实 parse cause 保留。测试使用合法零 usage/独立 cycle fixture，仅证明读侧，不声称 reset。身份 ID `client / ledger` 由原 provider 原样存取；首尾空白沿现 Client provider INVALID_ARGUMENT，不更改其校验。
+
+定向命令及结果（本树 `.local/client-traffic-read-1827/backend-*.log`）：
+
+```sh
+/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/app -run '^TestBuildControllerClientTrafficRead$'
+/usr/local/go/bin/go test -mod=readonly -count=1 -timeout=60s -v ./internal/controller/httpapi/traffic ./internal/controller/httpapi -run '^(TestClientTrafficHandlerProviderErrors|TestBuildRouter|TestBuildRouterClientGet)$'
+```
+
+均 PASS，无 SKIP。新 adapter 用真实 unavailable repository 证明 empty ID 400 / unavailable 503、原 request_id/header 和 writer cause；未跑旧 Node/SSH/Core/enforcement 或全仓矩阵。Web 接入与其验证继续原任务。
