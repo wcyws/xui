@@ -58,10 +58,10 @@ func (r *scheduleForbiddenRunner) Run(context.Context, string, string, []byte) (
 	return sshtransport.CommandResult{}, errors.New("unexpected poll")
 }
 
-func (i *scheduleNotifyingIngester) IngestClientContributions(ctx context.Context, snapshot trafficcontract.TrafficContributionSnapshot) (controllertraffic.ContributionIngestResult, error) {
+func (i *scheduleNotifyingIngester) IngestClientContributions(ctx context.Context, snapshot trafficcontract.TrafficContributionSnapshot) (controllertraffic.GlobalUsageUpdate, error) {
 	result, err := i.repository.IngestClientContributions(ctx, snapshot)
 	i.completed <- scheduleIngestCompletion{result: result, err: err}
-	return result, err
+	return controllertraffic.GlobalUsageUpdate{Ingested: err == nil, Contribution: result}, err
 }
 
 func (b *scheduleSyncBuffer) Write(data []byte) (int, error) {

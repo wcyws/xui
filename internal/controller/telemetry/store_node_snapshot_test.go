@@ -200,16 +200,16 @@ type recordingContributionIngester struct {
 	err        error
 }
 
-func (r *recordingContributionIngester) IngestClientContributions(ctx context.Context, value trafficcontract.TrafficContributionSnapshot) (controllertraffic.ContributionIngestResult, error) {
+func (r *recordingContributionIngester) IngestClientContributions(ctx context.Context, value trafficcontract.TrafficContributionSnapshot) (controllertraffic.GlobalUsageUpdate, error) {
 	r.calls++
 	r.ctx = ctx
 	r.value = value
 	if r.repository == nil {
-		return controllertraffic.ContributionIngestResult{}, nil
+		return controllertraffic.GlobalUsageUpdate{}, nil
 	}
 	result, err := r.repository.IngestClientContributions(ctx, value)
 	r.err = err
-	return result, err
+	return controllertraffic.GlobalUsageUpdate{Ingested: err == nil, Contribution: result}, err
 }
 
 func openSnapshotControllerDB(t *testing.T) *sql.DB {

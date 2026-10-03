@@ -68,7 +68,7 @@ func TestPollNodeRealSSHAgentCLIAndControllerLedger(t *testing.T) {
 		t.Fatal(err)
 	}
 	ledger := storetraffic.NewContributionRepository(controllerDB)
-	poller := controllertelemetry.NewNodeSnapshotPoller(manager, controllertelemetry.NewNodeSnapshotStore(ledger))
+	poller := controllertelemetry.NewNodeSnapshotPoller(manager, controllertelemetry.NewNodeSnapshotStore(&recordingContributionIngester{repository: ledger}))
 
 	first, err := poller.PollNode(ctx, pollIntegrationNodeID)
 	if err != nil {

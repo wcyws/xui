@@ -39,10 +39,10 @@ type pollSnapshotIngester struct {
 	err   error
 }
 
-func (r *pollSnapshotIngester) IngestClientContributions(ctx context.Context, value trafficcontract.TrafficContributionSnapshot) (controllertraffic.ContributionIngestResult, error) {
+func (r *pollSnapshotIngester) IngestClientContributions(ctx context.Context, value trafficcontract.TrafficContributionSnapshot) (controllertraffic.GlobalUsageUpdate, error) {
 	r.calls++
 	r.ctx, r.value = ctx, value
-	return controllertraffic.ContributionIngestResult{}, r.err
+	return controllertraffic.GlobalUsageUpdate{}, r.err
 }
 
 func TestPollNodeOneRunThenParseAndStore(t *testing.T) {

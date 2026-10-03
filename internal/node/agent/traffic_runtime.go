@@ -432,12 +432,13 @@ func (o *trafficRuntime) ApplyEligibility(ctx context.Context, r trafficpolicy.E
 }
 func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy.EligibilityRequest, window **trafficWindow, blocked *bool) (deploy.EligibilityApplyResult, error) {
 	result := eligibilityUnavailable(r)
-	if err := o.eligibility.SaveEligibility(ctx, r); err != nil {
+	saved, err := deploy.ApplyClientEligibility(ctx, r, o.eligibility)
+	if err != nil {
 		result.Execution = "error"
 		result.FailurePhase = "save"
 		return result, err
 	}
-	result.Saved = true
+	result.Saved = saved.Saved
 	if *blocked {
 		return result, errors.New("traffic owner blocked until successful independent Push")
 	}
@@ -445,6 +446,27 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 	if err != nil {
 		result.FailurePhase = "source"
 		return result, err
+	}
+	result.CoreType = source.CoreType
+	if *window != nil && o.checkWindow(ctx, *window, source) != nil {
+		*window = nil
+	}
+	if *window == nil {
+		recovery, recoveryErr := o.rebuild(ctx, source, policy)
+		result.Recovery = &recovery
+		if recoveryErr != nil {
+			*blocked = true
+			result.FailurePhase = "recovery"
+			if recovery.Enforcement.RevisionID != "" {
+				result.Applicability = "applicable"
+				result.Execution = "error"
+				if eligibilityPartial(recovery.Enforcement) {
+					result.Execution = "partial"
+				}
+			}
+			return result, recoveryErr
+		}
+		*window = recoveryWindow(source, recovery)
 	}
 	present := false
 	for _, e := range policy.ClientEligibilities {
@@ -461,7 +483,9 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 	}
 	result.CoreType = source.CoreType
 	reconciled := o.reconcile(ctx, window, blocked, false)
-	result.Recovery = reconciled.Recovery
+	if reconciled.Recovery != nil {
+		result.Recovery = reconciled.Recovery
+	}
 	if reconciled.Enforcement.RevisionID != "" {
 		result.Enforcement = &reconciled.Enforcement
 	}
@@ -470,7 +494,7 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 		if result.Enforcement != nil {
 			result.Applicability = "applicable"
 			result.Execution = "error"
-			if len(result.Enforcement.Actions) > 0 || len(result.Enforcement.Recorded) > 0 || result.Enforcement.ConfigReplaced {
+			if eligibilityPartial(*result.Enforcement) {
 				result.Execution = "partial"
 			}
 		}
@@ -483,4 +507,8 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 	result.Execution = "complete"
 	result.FailurePhase = ""
 	return result, nil
+}
+
+func eligibilityPartial(r quota.ApplyReport) bool {
+	return len(r.Actions) > 0 || len(r.Recorded) > 0 || r.ConfigReplaced || r.CoreRebuilt
 }
