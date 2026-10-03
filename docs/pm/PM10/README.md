@@ -122,6 +122,10 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
+## 当前任务：已 Push 节点持续自治 #1805
+
+新正式 integrating `PM10-1805` 管理一个完整能力目标，唯一分支 `codex/pm10-node-traffic-autonomy-1805`，tracking [#715](https://github.com/wcyws/xui/issues/715)、[任务 #1805](https://github.com/wcyws/xui/issues/1805)。[冻结任务](workers/node-traffic-autonomy.md)包含Supervisor20路径/catalog字段授权、连续owner/来源配对/一次恢复合同及最低生产证明。当前处于合同冻结，正式Worker尚未创建；实现、生产验收和收口未完成。PM单写共享文档，Worker只写授权产品路径与本任务证据。
+
 ## 当前领域合同
 
 - Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
