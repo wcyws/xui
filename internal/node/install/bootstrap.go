@@ -219,7 +219,16 @@ func (b Bootstrapper) stateDBPath(cfg InitNodeConfig) string {
 	return filepath.Join(b.Layout.Path("var"), "state.db")
 }
 
-func (b Bootstrapper) initializeState(path, nodeID string) (err error) {
+func (b Bootstrapper) initializeState(path, nodeID string) error {
+	if b.openStateDB == nil {
+		if handled, err := b.initializeNewState(path, nodeID); handled {
+			return err
+		}
+	}
+	return b.initializeExistingState(path, nodeID)
+}
+
+func (b Bootstrapper) initializeExistingState(path, nodeID string) (err error) {
 	open := b.openStateDB
 	if open == nil {
 		open = openNodeStateDB

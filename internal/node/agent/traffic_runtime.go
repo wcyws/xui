@@ -46,6 +46,7 @@ type trafficRuntime struct {
 	calls            chan trafficApplyCall
 	eligibility      *statepolicy.EligibilityStore
 	eligibilityCalls chan eligibilityCall
+	nodeQuotaCalls   chan nodeQuotaCall
 	done             chan struct{}
 }
 
@@ -66,7 +67,7 @@ type trafficCycleResult struct {
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
 	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
-		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall)}
+		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall)}
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
@@ -161,6 +162,20 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			stop()
 			cancel()
 			call.result <- eligibilityCallResult{result: result, err: err}
+		case call := <-o.nodeQuotaCalls:
+			if ctx.Err() != nil {
+				call.result <- nodeQuotaCallResult{result: nodeQuotaUnavailable(call.request), err: ctx.Err()}
+				return
+			}
+			callCtx, cancel := context.WithCancel(ctx)
+			stop := context.AfterFunc(call.ctx, cancel)
+			if call.ctx.Err() != nil {
+				cancel()
+			}
+			result, err := o.receiveNodeQuota(callCtx, call.request, &window, &blocked)
+			stop()
+			cancel()
+			call.result <- nodeQuotaCallResult{result: result, err: err}
 		case <-ticks:
 			if ctx.Err() != nil {
 				return
@@ -512,4 +527,97 @@ func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy
 
 func eligibilityPartial(r quota.ApplyReport) bool {
 	return len(r.Actions) > 0 || len(r.Recorded) > 0 || r.ConfigReplaced || r.CoreRebuilt
+}
+
+type nodeQuotaCall struct {
+	ctx     context.Context
+	request trafficpolicy.NodeQuotaRequest
+	result  chan nodeQuotaCallResult
+}
+type nodeQuotaCallResult struct {
+	result deploy.NodeQuotaApplyResult
+	err    error
+}
+
+func nodeQuotaUnavailable(r trafficpolicy.NodeQuotaRequest) deploy.NodeQuotaApplyResult {
+	return deploy.NodeQuotaApplyResult{Request: r, Applicability: "unknown", Execution: "unavailable", FailurePhase: "owner"}
+}
+func (o *trafficRuntime) ApplyNodeQuota(ctx context.Context, r trafficpolicy.NodeQuotaRequest) (deploy.NodeQuotaApplyResult, error) {
+	if err := ctx.Err(); err != nil {
+		return nodeQuotaUnavailable(r), err
+	}
+	call := nodeQuotaCall{ctx: ctx, request: r, result: make(chan nodeQuotaCallResult, 1)}
+	select {
+	case o.nodeQuotaCalls <- call:
+	case <-ctx.Done():
+		return nodeQuotaUnavailable(r), ctx.Err()
+	case <-o.done:
+		return nodeQuotaUnavailable(r), context.Canceled
+	}
+	result := <-call.result
+	return result.result, result.err
+}
+func (o *trafficRuntime) receiveNodeQuota(ctx context.Context, r trafficpolicy.NodeQuotaRequest, window **trafficWindow, blocked *bool) (deploy.NodeQuotaApplyResult, error) {
+	result := nodeQuotaUnavailable(r)
+	saved, err := deploy.ApplyNodeQuota(ctx, r, o.eligibility)
+	if err != nil {
+		result.Execution = "error"
+		result.FailurePhase = "save"
+		return result, err
+	}
+	result.Saved = saved
+	if *blocked {
+		return result, errors.New("traffic owner blocked until successful independent Push")
+	}
+	source, policy, err := o.pairedSource(ctx)
+	if err != nil {
+		result.FailurePhase = "source"
+		return result, err
+	}
+	result.CoreType = source.CoreType
+	if *window != nil && o.checkWindow(ctx, *window, source) != nil {
+		*window = nil
+	}
+	if *window == nil {
+		recovery, recoveryErr := o.rebuild(ctx, source, policy)
+		result.Recovery = &recovery
+		if recoveryErr != nil {
+			*blocked = true
+			result.FailurePhase = "recovery"
+			if recovery.Enforcement.RevisionID != "" {
+				result.Applicability = "applicable"
+				result.Execution = "error"
+				if eligibilityPartial(recovery.Enforcement) {
+					result.Execution = "partial"
+				}
+			}
+			return result, recoveryErr
+		}
+		*window = recoveryWindow(source, recovery)
+	}
+	reconciled := o.reconcile(ctx, window, blocked, false)
+	if reconciled.Recovery != nil {
+		result.Recovery = reconciled.Recovery
+	}
+	if reconciled.Enforcement.RevisionID != "" {
+		result.Enforcement = &reconciled.Enforcement
+	}
+	result.FailurePhase = reconciled.Phase
+	if reconciled.err != nil {
+		if result.Enforcement != nil {
+			result.Applicability = "applicable"
+			result.Execution = "error"
+			if eligibilityPartial(*result.Enforcement) {
+				result.Execution = "partial"
+			}
+		}
+		return result, reconciled.err
+	}
+	if result.Enforcement == nil || !result.Enforcement.Complete {
+		return result, errors.New("Node quota has no complete enforcement receipt")
+	}
+	result.Applicability = "applicable"
+	result.Execution = "complete"
+	result.FailurePhase = ""
+	return result, nil
 }

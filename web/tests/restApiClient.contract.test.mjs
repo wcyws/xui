@@ -516,6 +516,35 @@ try {
     assert.equal((await client.assignClient(clientInput.id, assignment)).ok, false);
   }
 
+  const { LosslessNumber } = await import('lossless-json');
+  const aPolicy = '{"node_id":"node/one","quota_bytes":9223372036854775807,"node_usage_mode":"sum_in_out"}';
+  setFetch('{"ok":true,"request_id":"policy","data":' + aPolicy + '}');
+  const aRead = await restApiClient.getNodeQuota('node/one');
+  assert.equal(aRead.ok, true);
+  assert.equal(String(aRead.value.quota_bytes), '9223372036854775807');
+  setFetch('{"ok":true,"request_id":"policy","data":{"saved":true,"policy":' + aPolicy + ',"sync":{"node_id":"node/one","policy_id":"id","received":null,"transport_error":"policy.transport_failed"},"sync_error":{"code":"traffic.policy_sync_failed","message":"policy synchronization failed"}}}');
+  const aSaved = await restApiClient.patchNodeQuota('node/one', { quota_bytes: new LosslessNumber('9223372036854775807') });
+  assert.equal(aSaved.ok, true);
+  assert.equal(aSaved.value.sync.received, null);
+  assert.equal(aSaved.value.sync_error.code, 'traffic.policy_sync_failed');
+  assert.equal(calls.at(-1)[1].body, '{"quota_bytes":9223372036854775807}');
+  const expiry = '2030-01-02T03:04:05.123456789Z';
+  const bPolicy = { client_id: 'client', quota_bytes: 1, enabled: false, expires_at: expiry };
+  setFetch({ ok: true, request_id: 'policy', data: { saved: true, policy: bPolicy, sync: { client_id: 'client', policy_id: 'id', nodes: [] } } });
+  const bSaved = await restApiClient.patchClientTrafficPolicy('client', { enabled: false, expires_at: expiry });
+  assert.equal(bSaved.value.policy.expires_at, expiry);
+  assert.equal(calls.at(-1)[1].body, JSON.stringify({ enabled: false, expires_at: expiry }));
+  await restApiClient.patchClientTrafficPolicy('client', { expires_at: null });
+  assert.equal(calls.at(-1)[1].body, '{"expires_at":null}');
+  await restApiClient.patchClientTrafficPolicy('client', { enabled: true });
+  assert.equal(calls.at(-1)[1].body, '{"enabled":true}');
+  for (const client of [mockApiClient, unavailableApiClient]) {
+    assert.equal((await client.getNodeQuota('node')).ok, false);
+    assert.equal((await client.patchNodeQuota('node', {})).ok, false);
+    assert.equal((await client.getClientTrafficPolicy('client')).ok, false);
+    assert.equal((await client.patchClientTrafficPolicy('client', {})).ok, false);
+  }
+
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

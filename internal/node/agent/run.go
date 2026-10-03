@@ -89,6 +89,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		CurrentPolicy: eligibility,
 	}, runtime, counterRepo)
 	owner.eligibility = eligibility
+	if err := registry.RegisterCommand(contractpolicy.NodeQuotaCommand, ipctraffic.NewNodeQuotaHandler(owner)); err != nil {
+		return fmt.Errorf("register Node quota command: %w", err)
+	}
 	if err := registry.RegisterCommand(contractpolicy.EligibilityCommand, ipctraffic.NewEligibilityHandler(owner)); err != nil {
 		return fmt.Errorf("register eligibility command: %w", err)
 	}

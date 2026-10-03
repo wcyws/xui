@@ -10,6 +10,7 @@ import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
+  NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -361,6 +362,11 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 
 class RestApiClient implements ApiClient {
   readonly kind = 'rest' as const;
+  getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>> { return policyRequest('nodes', id, isNodeQuota); }
+  patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return policyRequest('nodes', id, isNodeQuotaSave, patch); }
+  getClientTrafficPolicy(id: string): Promise<Result<ClientTrafficPolicy>> { return policyRequest('clients', id, isClientTraffic); }
+  patchClientTrafficPolicy(id: string, patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return policyRequest('clients', id, isClientTrafficSave, patch); }
+
 
   async getDashboardSummary(): Promise<Result<DashboardSummary>> {
     let response: Response;
@@ -567,3 +573,52 @@ class RestApiClient implements ApiClient {
 }
 
 export const restApiClient: ApiClient = new RestApiClient();
+
+function isQuota(value: unknown): boolean {
+  const raw = isLosslessNumber(value) ? value.value : typeof value === 'number' && Number.isSafeInteger(value) ? String(value) : '';
+  return /^\d+$/.test(raw) && BigInt(raw) <= 9223372036854775807n;
+}
+function isNodeQuota(value: unknown): value is NodeQuotaPolicy {
+  return isObject(value) && isNonEmptyString(value.node_id) && isQuota(value.quota_bytes) &&
+    ['sum_in_out', 'max_in_out', 'outbound_only'].includes(String(value.node_usage_mode));
+}
+function isClientTraffic(value: unknown): value is ClientTrafficPolicy {
+  return isObject(value) && isNonEmptyString(value.client_id) && isQuota(value.quota_bytes) &&
+    typeof value.enabled === 'boolean' && (value.expires_at === null || isTimestamp(value.expires_at));
+}
+function isPolicyEnforcement(value: unknown): boolean {
+  return value === null || isObject(value) && ['node_id', 'revision_id', 'core_type', 'core_boot_id'].every((k) => typeof value[k] === 'string') &&
+    ['complete', 'core_rebuilt', 'config_replaced'].every((k) => typeof value[k] === 'boolean') && Array.isArray(value.actions) && Array.isArray(value.recorded);
+}
+function isPolicyNode(value: unknown): boolean {
+  if (!isObject(value) || !isNonEmptyString(value.node_id) || value.transport_error !== undefined && typeof value.transport_error !== 'string') return false;
+  const r = value.received;
+  return r === null || isObject(r) && r.node_id === value.node_id && typeof r.policy_id === 'string' && typeof r.saved === 'boolean' &&
+    ['applicable', 'not_applicable', 'unknown'].includes(String(r.applicability)) &&
+    ['complete', 'not_applicable', 'unavailable', 'partial', 'error'].includes(String(r.execution)) && typeof r.failure_phase === 'string' &&
+    isPolicyEnforcement(r.enforcement) && (r.recovery === null || isObject(r.recovery) && typeof r.recovery.restored === 'boolean' && typeof r.recovery.failure_phase === 'string' && isPolicyEnforcement(r.recovery.enforcement));
+}
+function isNodeQuotaSave(value: unknown): value is NodeQuotaSave {
+  return isObject(value) && value.saved === true && isNodeQuota(value.policy) && isObject(value.sync) &&
+    typeof value.sync.policy_id === 'string' && value.sync.node_id === value.policy.node_id && isPolicyNode(value.sync);
+}
+function isClientTrafficSave(value: unknown): value is ClientTrafficSave {
+  return isObject(value) && value.saved === true && isClientTraffic(value.policy) && isObject(value.sync) &&
+    value.sync.client_id === value.policy.client_id && typeof value.sync.policy_id === 'string' && Array.isArray(value.sync.nodes) && value.sync.nodes.every(isPolicyNode);
+}
+async function policyRequest<T>(kind: 'nodes' | 'clients', id: string, accepts: (value: unknown) => value is T, patch?: NodeQuotaPatch | ClientTrafficPatch): Promise<Result<T>> {
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1/${kind}/${encodeURIComponent(id)}/traffic-policy`, patch === undefined ? { method: 'GET' } : {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: stringify(patch),
+    });
+  } catch { return err('network', 'unreachable', 'Policy response lost; central save and node execution are unknown. Reload central policy before retrying.'); }
+  let body: unknown;
+  try { body = parse(await response.text()); } catch { return err('fetch', 'invalid_response', 'Policy response is invalid; execution is unknown.'); }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data)) {
+    return err('fetch', 'invalid_response', 'Policy response is invalid; execution is unknown.');
+  }
+  return ok(body.data);
+}

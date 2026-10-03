@@ -47,6 +47,11 @@ func (s *EligibilityStore) ResolveEligibility(ctx context.Context, p policy.Traf
 	if err := p.ValidateFull(); err != nil {
 		return policy.TrafficPolicyDocument{}, err
 	}
+	var err error
+	p, err = s.resolveNodeQuota(ctx, p)
+	if err != nil {
+		return policy.TrafficPolicyDocument{}, err
+	}
 	p.ClientEligibilities = append([]policy.ClientEligibility{}, p.ClientEligibilities...)
 	for i, e := range p.ClientEligibilities {
 		if err := ctx.Err(); err != nil {

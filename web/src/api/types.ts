@@ -597,3 +597,26 @@ export interface NodeClientBinding extends AssignClientInput {
   created_at: string;
   updated_at: string;
 }
+
+export type NodeUsageMode = 'max_in_out' | 'sum_in_out' | 'outbound_only';
+export interface NodeQuotaPolicy { node_id: string; quota_bytes: DraftNumber; node_usage_mode: NodeUsageMode }
+export interface ClientTrafficPolicy { client_id: string; quota_bytes: DraftNumber; enabled: boolean; expires_at: string | null }
+export interface NodeQuotaPatch { quota_bytes?: DraftNumber; node_usage_mode?: NodeUsageMode }
+export interface ClientTrafficPatch { quota_bytes?: DraftNumber; enabled?: boolean; expires_at?: string | null }
+export interface PolicyEnforcement {
+  node_id: string; revision_id: string; core_type: string; core_boot_id: string; complete: boolean;
+  core_rebuilt: boolean; config_replaced: boolean;
+  actions: { kind: string; inbound_id: string; client_id: string }[];
+  recorded: { scope: { type: string; id: string }; allowed: boolean; reason: string }[];
+}
+export interface PolicyReceipt {
+  node_id: string; client_id?: string; policy_id: string; saved: boolean;
+  applicability: 'applicable' | 'not_applicable' | 'unknown';
+  execution: 'complete' | 'not_applicable' | 'unavailable' | 'partial' | 'error';
+  enforcement: PolicyEnforcement | null;
+  recovery: { restored: boolean; enforcement: PolicyEnforcement | null; failure_phase: string } | null;
+  failure_phase: string;
+}
+export interface PolicyNodeResult { node_id: string; received: PolicyReceipt | null; transport_error?: string }
+export interface NodeQuotaSave { saved: true; policy: NodeQuotaPolicy; sync: PolicyNodeResult & { policy_id: string }; sync_error?: { code: string; message: string } }
+export interface ClientTrafficSave { saved: true; policy: ClientTrafficPolicy; sync: { client_id: string; policy_id: string; nodes: PolicyNodeResult[]; failure_phase?: string }; sync_error?: { code: string; message: string } }

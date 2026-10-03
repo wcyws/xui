@@ -15,6 +15,7 @@
 
 import type { Result } from './errors';
 import type {
+  NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -37,6 +38,10 @@ export interface TaskObserver {
 
 export interface ApiClient {
   readonly kind: 'mock' | 'rest' | 'unavailable';
+  getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;
+  patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>>;
+  getClientTrafficPolicy(id: string): Promise<Result<ClientTrafficPolicy>>;
+  patchClientTrafficPolicy(id: string, patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>>;
 
   // --- Dashboard ---
   getDashboardSummary(): Promise<Result<DashboardSummary>>;

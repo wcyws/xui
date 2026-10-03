@@ -122,13 +122,17 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：生产跨节点用户资格同步 #1809
+## 当前任务：显式A/B策略网页入口 #1811
+
+integrating `PM10-1811` 交付真实Nodes/Clients策略编辑→中心持久重读→独立同owner执行及可证明新建计数状态初始化。[#1811](https://github.com/wcyws/xui/issues/1811)、tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一branch `codex/pm10-explicit-policy-entry-1811`；完整冻结与47路径/catalog字段、三态/失败/最小证明见[唯一任务](workers/explicit-policy-entry.md)。PM实际Astra/medium never/full，唯一Worker实际Astra/medium never/full、detached合同head启动，actual thread/turn与回执已在原Issue/tracking记录。旧1805/1809不重做；reset/完整Bootstrap/unknown现场确认仍后继。
+
+## 已交能力：生产跨节点用户资格同步 #1809
 
 integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-sync-1809` 推进 [#1809](https://github.com/wcyws/xui/issues/1809)，tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。完整行为、44路径/17catalog行与单写者、两个先行公共接缝及双Node证明见[唯一任务](workers/client-eligibility-sync.md)。生产polling已接同库入账后资格同步，同owner独立保存/真实执行与旧Bundle安装前投影；最低真实双Node证明和PM独立验收见唯一任务。产品/Worker收口事实在目标Issue，Worker由PM独占管理。PM/Worker初始Astra/medium符合DELIVERY上限，理由为生产跨域顺序/partial生命周期复杂，不扩权限或验证。
 
 ## 已交能力：已 Push 节点持续自治 #1805
 
-本能力由 integrating `PM10-1805` 独占集成，tracking [#715](https://github.com/wcyws/xui/issues/715)、[任务 #1805](https://github.com/wcyws/xui/issues/1805)，唯一[产品 PR #1806](https://github.com/wcyws/xui/pull/1806)包含代码与必要文档。生产 Agent 的唯一连续 owner 串行承载 Apply 与真实采集/当前限制；严格配对原完整 source、实际 Core、API 和 maps，Controller 离线仍执行 A、最近 B 和本地到期。PM 已独立验证真实 Agent 进程、正常 Push、官方 Xray/Stats/DB、受控重建、partial 有界恢复与退出。完整合同、证明边界与后续终包见[本任务](workers/node-traffic-autonomy.md#执行与交付证据)；Bootstrap、其他 scheduler 子链、完整 F12 同步和 unknown 现场确认仍未交。永久 owner 不变。
+本能力由 integrating `PM10-1805` 独占集成，tracking [#715](https://github.com/wcyws/xui/issues/715)、[任务 #1805](https://github.com/wcyws/xui/issues/1805)，唯一[产品 PR #1806](https://github.com/wcyws/xui/pull/1806)包含代码与必要文档。生产 Agent 的唯一连续 owner 串行承载 Apply 与真实采集/当前限制；严格配对原完整 source、实际 Core、API 和 maps，Controller 离线仍执行 A、最近 B 和本地到期。PM 已独立验证真实 Agent 进程、正常 Push、官方 Xray/Stats/DB、受控重建、partial 有界恢复与退出。完整合同、证明边界与后续终包见[本任务](workers/node-traffic-autonomy.md#执行与交付证据)；Bootstrap、其他 scheduler 子链和 unknown 现场确认仍未交；F12已由#1809接通，显式A/B入口见#1811。永久 owner 不变。
 
 ## 当前领域合同
 
@@ -136,7 +140,7 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
 - `C09-F07 ListClientNodes` 归 PM10：只组合 PM04 C01-F19 的完整当前 Binding 与 C23-F05 已交 repository 的可空已入账 lifetime 水位；保留 disabled/顺序/空与缺 Client 区别。全局 B cycle 与历史解绑贡献仍只从 F05 读，不映射为每节点 B 周期；F07 不给资格、同步或实际应用状态。
-- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用，PM00 [#1459](https://github.com/wcyws/xui/pull/1459) 已让正式 Controller 每 30 秒经现有 SSH 链拉取并在同一已迁移 DB 入账；#1482 已交全局 B 资格只读判定，完整F11/F12生产链由#1809接通：原repository成功后对snapshot distinct ClientID（含duplicate/迟报）计算当前B并触达全部当前Binding候选，同owner保存独立资格、按真实source/effective限制执行并返回逐Node事实。同步失败不回滚入账或丢弃其他结果，setter/reset仍未接。
+- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用，PM00 [#1459](https://github.com/wcyws/xui/pull/1459) 已让正式 Controller 每 30 秒经现有 SSH 链拉取并在同一已迁移 DB 入账；#1482 已交全局 B 资格只读判定，完整F11/F12生产链由#1809接通：原repository成功后对snapshot distinct ClientID（含duplicate/迟报）计算当前B并触达全部当前Binding候选，同owner保存独立资格、按真实source/effective限制执行并返回逐Node事实。同步失败不回滚入账或丢弃其他结果，显式setter由#1811接入，reset仍未接。
 - 独立F12按owner成功保存顺序保存在同NodeDB精确metadata key，内容ID只关联不排序。raw Bundle仍为来源证据；新Push运行替换前覆盖已收资格，仅未接F12成员使用匹配种子，同effective成功后保存。完整wire/carrier/适用与执行结果、partial/blocked和退出合同见[资格同步任务](workers/client-eligibility-sync.md)。
 - PM10拥有中心B账本、节点A/本地贡献、策略/到期/reset与enforcement；PM04只给身份/关联，PM09搬运观察，PM07/PM08负责策略传输/应用。旧Inbound独立额度与每节点独立B不作为当前需求。
 - 节点保留持久累计贡献，中心保留已入账进度，重复采集/重连不能重复计入；连接恢复后补齐用量、重新汇总B并同步限制。具体wire/schema由对应实现任务冻结，不为此另造通用协议。

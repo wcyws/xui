@@ -27,6 +27,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
+  NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -149,6 +150,11 @@ const mockAvailableKernels: KernelPackage[] = [
 
 class MockApiClient implements ApiClient {
   readonly kind = 'mock' as const;
+  async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
+  async patchNodeQuota(_id: string, _patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
+  async getClientTrafficPolicy(_id: string): Promise<Result<ClientTrafficPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
+  async patchClientTrafficPolicy(_id: string, _patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
+
 
   /** Live task store keyed by id; the running task is mutated over time. */
   private tasks: Map<string, Task> = new Map(mockTasks.map((t) => [t.id, clone(t)]));

@@ -15,6 +15,10 @@
 
 [函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
+## 显式策略入口 #1811
+
+四条A/B策略GET/PATCH已由同库`PolicyService`接入，router共26条。保存先核Node/Client身份，再Put/readback，随后复用共享SSH：A独立命令、B原F12；不依赖polling开关、不创建新DB或任务队列。HTTP200仅表示中心保存，GET只读中心事实；同步错误和逐Node结果原样保留。永久平台owner仍PM00；合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+
 ## 任务目标
 
 建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。
@@ -106,7 +110,7 @@
 
 [#1809 / PR #1810](https://github.com/wcyws/xui/pull/1810)由integrating PM10在同一生产polling装配中复用caller DB、原贡献repo、B/Binding reader与共享SSH，接通F11提交后F12；默认30秒串行scheduler与Controller资源/启动边界不变。逐Node保存/适用/执行事实由Store消费，完整合同与真实双Node独立验证见[唯一任务](../PM10/workers/client-eligibility-sync.md)。永久平台owner仍PM00。
 
-[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04新增`POST /api/v1/clients/{id}/assign`，当前router共22条route；`BuildController`用现同库clientRepository构造`clients.NewClientAssigner`并注入Services，不新建DB/迁移或旁路writer。六字段创建/按ID读取、完整Binding保存重读与原Compiler已有生产网页consumer；PM亲验正常Controller嵌入SPA、同库双Node/重开/真实JSON/错误恢复，无Draft/Traffic/Task/revision写入。精确合同、固定head与最终Role/Git回执只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)；永久平台owner仍PM00，不扩大为Bootstrap/节点应用或全C29-F08完成。
+[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04新增`POST /api/v1/clients/{id}/assign`，该片router为22条route（#1811四条策略接口接入后当前26条）；`BuildController`用现同库clientRepository构造`clients.NewClientAssigner`并注入Services，不新建DB/迁移或旁路writer。六字段创建/按ID读取、完整Binding保存重读与原Compiler已有生产网页consumer；PM亲验正常Controller嵌入SPA、同库双Node/重开/真实JSON/错误恢复，无Draft/Traffic/Task/revision写入。精确合同、固定head与最终Role/Git回执只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)；永久平台owner仍PM00，不扩大为Bootstrap/节点应用或全C29-F08完成。
 
 本次跨域接入由 integrating PM07 [#1789 / PR #1790](https://github.com/wcyws/xui/pull/1790) 完成生产 Push/Task 与 applied 的实现和独立真实链验证，永久平台 owner 仍为 PM00；正式 Worker与最终收口只在 [PM07当前入口](../PM07/README.md#当前状态) 维护，下列 #1456 等记录保留各自证据边界。
 

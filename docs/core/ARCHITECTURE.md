@@ -108,6 +108,8 @@ PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Se
 - Traffic/Quota 维护独立策略状态并生成 `TrafficPolicyDocument`；deployment bundle 可以同时携带 Core 类型、目标 Core 配置与 Traffic Policy，但 Traffic 模块不得调用 Draft patch 接口。
 - Template 更新不自动覆盖已有 Node Draft。
 
+显式A/B入口沿Nodes/Clients → 四条REST GET/PATCH → 同库身份/策略repository → 独立SSH命令 → CLI/UDS → 同一Node owner执行。中心持久readback与远端执行没有跨端事务；保存后失败保HTTP200、sync_error及各Node的真实partial/unknown，GET不触发执行。A独立metadata `traffic.node_quota`与B资格分开；raw必须先合法，安装前effective覆盖最近成功收到A/mode/B，原Bundle保留。只有未收独立key才用合法种子，内容ID不排序。mode不清历史，仅改变之后真实增量。公开InitNode仅为可证明新建状态建立准确Node零counter/空boot；已有状态不补缺行、不增读取gate。合同和证明见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md)，完整Bootstrap/reset/unknown现场确认未扩。
+
 ### 5. 适配器使用注册方式降低争用
 
 - PM00 维护 Controller HTTP common、router 和注册接口；领域 PM 实现自己的 route group/handler。
