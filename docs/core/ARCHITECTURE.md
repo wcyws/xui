@@ -130,6 +130,8 @@ PM17/PM04 分别保存中心 Draft 与 Client，Push 由 PM07 固定本次内容
 
 PM10 同时拥有节点 A 计量/执行与中心 B 账本/资格判断，PM09 负责主动拉取和快照传输/展示，不能由展示聚合器替代记账。最小数据链为 node/user 身份、累计贡献与采集信息 → 中心持久化已入账进度 → 用户资格 → 节点持久化并执行 → 每节点实际结果。PM04 提供用户身份与绑定，PM01 提供命令注册，PM08 提供 Core 执行，PM16 显示已保存、已应用及未同步状态。A/B reset 保留历史/raw baseline，B 重置后的离线迟报按中心收到时间计入新周期；不把传输重试变成重复入账。
 
+Client B网页读链由BuildController复用同DB的ClientRepository/ContributionRepository注入ClientTrafficReader；GET clients/{id}/traffic先核真实身份，再读原单SQL账本，经common envelope给Clients独立读侧。全局cycle/history与全部节点已入账lifetime/原来源时间保持，读侧不按当前Binding裁剪或重新聚合snapshot，不触发采集/F12/Push/reset。原repository/入账链不变；持久同步执行provider仍缺，页面明确无法由账本读取确认。完整合同与证据见[PM10 #1827](../pm/PM10/workers/client-traffic-read.md)。
+
 Bootstrap、普通 Push、Core 重启、证书重载和状态恢复均须重施加已知限制后才能报告业务就绪；节点离线只执行本地 A 与最近用户资格，不自行推算其他节点消费。
 
 生产Agent由RunAgent持有唯一连续运行owner，现Apply与traffic周期全部串行经过该入口；同库计量→当前策略评估→真实F05。原完整immutable Bundle与Meta NodeID、当前三maps/成员、实际Core binding和canonical API严格配对，旧行/PID/文件/用户集只作一致性检查，不证明完整revision。新Agent或失效窗口只有亲历当前限制下的真实受控重建才可持有新F05收据；收据仅在连续窗口内存续，独立Apply每请求Previous=nil。partial使窗口失效，有有效输入时最多一次恢复，失败停止该未知窗口自动mutation；缺源仍可snapshot/独立Apply。退出先排空owner和handlers再关DB。Node以本地Xray adapter配对源码，不导入Controller/compiler；F12资格请求已由#1809接入同owner；未来cert/reset等mutation同样须经过此owner，当前不虚报它们已交。详见[#1805合同与证明](../pm/PM10/workers/node-traffic-autonomy.md)。

@@ -11,7 +11,7 @@ import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
-  NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
+  NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -548,6 +548,9 @@ class RestApiClient implements ApiClient {
     return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
   }
 
+  getClientTraffic(clientId: string): Promise<Result<ClientTraffic>> {
+    return clientTrafficRequest(clientId);
+  }
   listClients(): Promise<Result<GlobalClient[]>> {
     return clientRequest('/api/v1/clients', (value): value is GlobalClient[] => Array.isArray(value) && value.every(isGlobalClient));
   }
@@ -673,5 +676,32 @@ async function onboardingRequest<T>(path: string, method: 'GET' | 'POST', accept
   if (backendError) return { ok: false, error: backendError };
   if (response.status !== status || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data))
     return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown');
+  return ok(body.data);
+}
+
+function isClientLedger(value: unknown): value is ClientTraffic {
+  if (!isObject(value) || typeof value.client_id !== 'string' || !Array.isArray(value.watermarks)) return false;
+  const utcTime = (v: unknown) => isTimestamp(v) && v.endsWith('Z');
+  const u = value.usage;
+  if (u !== null && (!isObject(u) || !['lifetime_uplink', 'lifetime_downlink', 'cycle_uplink', 'cycle_downlink'].every((k) => isQuota(u[k])) || !utcTime(u.received_at))) return false;
+  return value.watermarks.every((w) => isObject(w) && typeof w.node_id === 'string' && w.node_id !== '' &&
+    isQuota(w.uplink_high_watermark) && isQuota(w.downlink_high_watermark) && typeof w.source === 'string' && w.source !== '' &&
+    utcTime(w.source_updated_at) && utcTime(w.received_at));
+}
+
+async function clientTrafficRequest(clientId: string): Promise<Result<ClientTraffic>> {
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/traffic`, { method: 'GET' });
+  } catch { return err('network', 'unreachable', 'Client ledger request is unreachable'); }
+  let body: unknown;
+  try { body = parse(await response.text()); }
+  catch { return err('fetch', 'invalid_response', 'Client ledger response is invalid'); }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) ||
+      !isClientLedger(body.data) || body.data.client_id !== clientId) {
+    return err('fetch', 'invalid_response', 'Client ledger response is invalid');
+  }
   return ok(body.data);
 }

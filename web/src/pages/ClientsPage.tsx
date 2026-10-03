@@ -1,3 +1,4 @@
+import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -129,6 +130,7 @@ export function ClientsPage() {
         </dl>
       </> : null}
     </section>
+    {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}
     {identity ? <section className="panel client-workspace" aria-label="Node binding workspace">
       <h2>Node Binding</h2>

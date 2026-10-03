@@ -633,3 +633,23 @@ export interface SSHTrustRequired { type: 'ssh_trust_confirmation_required'; nod
 export interface ConfirmHostKeyInput extends HostKeyCandidate { expected_version: string }
 export interface HostKeyConfirmation { node_id: string; trusted: SSHTrust }
 export interface BootstrapInput { node_release: string; core: { type: 'xray'; version: string; api_address: string }; retry_of?: string }
+
+/** Committed global B usage and every historical Node contribution; no execution claim. */
+export interface ClientTraffic {
+  client_id: string;
+  usage: {
+    lifetime_uplink: DraftNumber;
+    lifetime_downlink: DraftNumber;
+    cycle_uplink: DraftNumber;
+    cycle_downlink: DraftNumber;
+    received_at: string;
+  } | null;
+  watermarks: {
+    node_id: string;
+    uplink_high_watermark: DraftNumber;
+    downlink_high_watermark: DraftNumber;
+    source: string;
+    source_updated_at: string;
+    received_at: string;
+  }[];
+}

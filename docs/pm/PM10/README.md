@@ -1,6 +1,6 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
-当前 #1823 确认读取当前 effective A/mode/最近 B、准确已提交 Node CycleUsage 和显式 now，仅调用纯 F01；完整计划须等于 owner 已执行计划，且实际 Core/boot/文件/API/handler/用户一致。正常无错周期及 A/B 可延续整体成功 Apply 的有效连续窗口；读取结束再次以 now 评估，到期未执行仍 unknown，不采集或补执行。合同及验收进度见 [本次运行确认合同](../PM09/workers/runtime-confirmation.md)。
+[#1827](https://github.com/wcyws/xui/issues/1827) 已将真实 Client 中心 B 周期/历史与全部节点已入账贡献接入现有 Clients 工作区；只读、不触发采集或同步。完整行为、精确 Worker 路径和独立生产证明见 [唯一合同](workers/client-traffic-read.md)，计划见 [PLAN](PLAN.md)。已交 #1823 的有限运行确认保持，边界见 [运行确认合同](../PM09/workers/runtime-confirmation.md)。
 
 - 建议波次：Wave 3
 - 范围规模：45 个 Function ID / 131 Function Points
@@ -124,7 +124,13 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：显式A/B策略网页入口 #1811
+## Client B 账本与节点贡献读取 #1827
+
+integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。持久同步/执行展示、reset/自动周期和Node A读取仍后继，不重开accepted历史。
+
+PM已独立核固定产品与Worker的18个产品blob相同，亲验真实Controller/migrations/SQLite/原F11/嵌入SPA八项场景，精确大字节、周期/历史分离、全部贡献/原来源时间、空/零、真实404/DB500/停服网络错误、迟到目标/保编辑及同库重开通过。全表logical digest证明纯读不变，必要定向检查/build通过；产品合并及Worker接受/自然final/归档读回/完整ignored保全和干净资源终态只在[#1827终包](https://github.com/wcyws/xui/issues/1827)记实际事实，PM自身由Supervisor验收归档。
+
+## 已交能力：显式A/B策略网页入口 #1811
 
 integrating `PM10-1811` 交付真实Nodes/Clients策略编辑→中心持久重读→独立同owner执行及可证明新建计数状态初始化。[#1811](https://github.com/wcyws/xui/issues/1811)、tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一branch `codex/pm10-explicit-policy-entry-1811`；完整冻结与47路径/catalog字段、三态/失败/最小证明见[唯一任务](workers/explicit-policy-entry.md)。PM实际Astra/medium never/full，唯一Worker实际Astra/medium never/full、detached合同head启动，actual thread/turn与回执已在原Issue/tracking记录。旧1805/1809不重做；reset/完整Bootstrap/unknown现场确认仍后继。
 
@@ -141,6 +147,7 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 - Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
+- `C23-F05/C02-F40`账本读侧先检查同库Client存在，再复用原GetClientLedger；一份可空Usage给全局B周期/历史，全部Watermarks给已入账节点lifetime与原source/time，不按当前Binding过滤。已接Clients页首次/显式刷新，精确int64/UTC纳秒、null/零和失败保持；完整持久同步执行展示仍缺真实provider，不构造当前执行状态。
 - `C09-F07 ListClientNodes` 归 PM10：只组合 PM04 C01-F19 的完整当前 Binding 与 C23-F05 已交 repository 的可空已入账 lifetime 水位；保留 disabled/顺序/空与缺 Client 区别。全局 B cycle 与历史解绑贡献仍只从 F05 读，不映射为每节点 B 周期；F07 不给资格、同步或实际应用状态。
 - `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用，PM00 [#1459](https://github.com/wcyws/xui/pull/1459) 已让正式 Controller 每 30 秒经现有 SSH 链拉取并在同一已迁移 DB 入账；#1482 已交全局 B 资格只读判定，完整F11/F12生产链由#1809接通：原repository成功后对snapshot distinct ClientID（含duplicate/迟报）计算当前B并触达全部当前Binding候选，同owner保存独立资格、按真实source/effective限制执行并返回逐Node事实。同步失败不回滚入账或丢弃其他结果，显式setter由#1811接入，reset仍未接。
 - 独立F12按owner成功保存顺序保存在同NodeDB精确metadata key，内容ID只关联不排序。raw Bundle仍为来源证据；新Push运行替换前覆盖已收资格，仅未接F12成员使用匹配种子，同effective成功后保存。完整wire/carrier/适用与执行结果、partial/blocked和退出合同见[资格同步任务](workers/client-eligibility-sync.md)。
