@@ -112,3 +112,27 @@ Worker 在此追加实现 commits、实际旧 patch/Reference 采用与适配、
 - 已实现同库 `BuildController → NewClientListReader(clientRepository) → Services.ClientListReader → BuildRouter GET /api/v1/clients → HandleListClients → ListClients → Repository.List → clients`，复用 common writer 与既有八字段映射，route_count 29；原 Create/Get/assign/B 不改。
 - `TMPDIR="$PWD/.local/pm04-client-list-1825/tmp" go test ./internal/controller/clients ./internal/controller/store/clients ./internal/controller/httpapi/clients ./internal/controller/httpapi ./internal/controller/app` 全部通过；日志 `.local/pm04-client-list-1825/go-backend.log`。真实迁移 SQLite empty、多身份八字段/ID 顺序/UTC 与 Get 一致、关闭重开；正常 BuildController/Router HTTP empty → 创建 zulu/alpha → 完整列表与原 Get/Create 一致 → 重开同 DB/重建 Controller 保持。空 independent Binding/Draft/revision/B/usage/Task 在列表前后保持空。provider cancellation/坏时间不返回 partial；HTTP common unavailable503/500 和 joined writer causes 最小证明通过。HTTP 创建与持久列表没有 mock。
 - 此检查点仅完成 backend 真实共享链；继续 REST 与页面 consumer，生产嵌入 SPA 浏览器与最终产品生命周期由 PM 独立验收。
+
+### Worker 完整 consumer 交付（2026-10-04）
+
+实现连续提交（本 assigned detached 树，无新 branch/Issue/PR、push 或 merge）：
+
+1. `fb40f44c` — 真实全局 repository/service/HTTP 与正常同库 Controller composition、最小 Go 证明及首次集成证据。
+2. `834361bd` — `ApiClient.listClients()` 与 production bodyless REST/common 八字段验证；unavailable/显式 mock 对该能力诚实不可用；最小 REST 合同证明。
+3. `ea97ae88` — `/clients` 首次列表、手动刷新、创建成功重读与实际 ID 显式选择，保原按 ID/六字段创建/完整 Binding/B。列表和身份 request token 分离；API/unmount lifetime 隔离成功创建回包，目标已切换的真实创建成功仍刷新列表但不覆盖目标。列表刷新/失败不清原输入、操作错误及 Binding/B 编辑；行只显示 ID/name/email 与 Select，不展示协议凭据。
+4. 本段执行证据提交为上述结果的交接；最终 exact HEAD、完整 changed paths 与 clean detached 读回在消息箱 delivered 和本人 `.local/pm04-client-list-1825/delivery.json`。
+
+生产消费链：`ClientsPage.reloadList → restApiClient.listClients → GET /api/v1/clients → BuildRouter/NewListHandler → ClientListReader.ListClients → 同 DB Repository.List`；选择行使用真实 `client.id → 原 getClient → 原 ClientReader/Repository.Get`，所得 identity.id 原样传给 keyed `ClientPolicyEditor` 和 `(identity.id,nodeId)` keyed BindingEditor。原 getter/create、Binding/B editors、Node/SSH/Compiler/A-B/Push 产品文件均未改；没有新类型别名、filter、pagination、默认身份/策略、自动选择、轮询、重试或 Push。
+
+最小验证全部通过：
+
+- 后端五个受影响 Go 包结果见前段 `go-backend.log`，backend 提交后未再修改产品 Go；真实 migrations/SQLite/HTTP 证明与 Web fixtures 分开。
+- `node web/tests/restApiClient.contract.test.mjs`：一次 same-origin GET、无 body/query、空数组/完整八字段字符串与纳秒时间/provider 顺序、非法列表不可冒成功、common backend code/request_id、network/JSON 错误及 unavailable/mock；日志 `rest-contract.log`。
+- `node web/tests/ClientsPage.component.test.mjs`：公开 HTTP boundary fixtures 证明首次真实空/loading、创建后重读、ID/name/email 行与显式选择经原 Get，原按 ID、创建、完整双 Node Binding 交互保持；刷新成功/503不丢六字段输入、当前 target、Binding/B 编辑或原操作错误，失败不冒空库；迟到列表/Get/create/Binding/B 不覆盖目标，旧空列表不覆盖 newer create 列表，API 切换隔离 late 回包；日志 `clients-component.log`。这些 fixtures 不宣称 production browser/SQLite。
+- `node web/tests/PolicyEntryPage.component.test.mjs`：原公开策略交互通过，日志 `policy-component.log`；未修改该文件。其原 fixture 无集合 endpoint，新增初次 list 在该 fixture 中诚实显示不可达，原 B 显式操作仍正常，不以这个旧 fixture 证明列表生产可用。
+- `npm --prefix web run typecheck` 与 `web/node_modules/.bin/vite build web --outDir "$PWD/.local/pm04-client-list-1825/production-dist"` 通过；日志 `typecheck.log` / `production-build.log`。锁文件未改；依赖/cache/build/t.TempDir 资源实际在本人 `.local/pm04-client-list-1825`，`web/node_modules` 仅指向其中的已锁版本 toolchain。未在非授权 embed staging 写构建产物。
+- `git diff --check`、相对 `e1c9c8a7` 的精确前19 Worker路径+本task证据段核对、冻结合同前文不变核对通过；旧 PR207 patch 与四固定 Reference cache 的 SHA256 全匹配。`web/src/api/types.ts` 既有 GlobalClient 足够，未修改。
+
+catalog/full MD 的本题四行与生产 roots 镜像已核；原 C01-F12 的 CSV/MD 存措辞差异（输入的 Tx/GetTx 名称、八字段描述、diagnostic/minimal verification/detail），Get/GetTx/错误/纯读含义一致，现生产 `get.go` 已实读并用于新列表适配。无业务冲突，不为文字差异改 Worker 范围；PM 依原授权维护 current/catalog/API。
+
+剩余交付边界：无实现阻塞、无新增 workaround/获准债；PM 仍需独立 fixed-head diff 和正常 executable 嵌入 SPA 浏览器真实创建两 Client→列表/刷新→同库进程/页面重开→不同实际 ID 的原身份/Binding/B 目标验收，及唯一 PR、文档、1825/206/207继承关闭、merge、accept/archive/资源回收。Worker Web 构建未冒充 PM 生产现场验收。未改 SSH/Compiler/完整 A-B/Push 沿 [1801 的既有 PM 验收](client-binding-workspace.md#pm独立验收与交付) 与 [1811 既有证据](../../PM10/workers/explicit-policy-entry.md#执行与交付证据)，不重跑。最终自然返回后本任务文件单写交还 PM；保全本人 `.local` 证据再由 PM 回收干净树。
