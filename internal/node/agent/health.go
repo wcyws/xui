@@ -95,9 +95,6 @@ func NewXrayManagementProbe(apiAddress string) CoreHealthProbe {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		if err != nil && errors.Is(probeCtx.Err(), context.DeadlineExceeded) {
-			return ErrCoreUnhealthy
-		}
 		return err
 	})
 }

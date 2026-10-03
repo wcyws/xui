@@ -39,7 +39,7 @@ func InstallInitialCore(ctx context.Context, runtime InitialCoreRuntime, input I
 		return out, err
 	}
 	out.FailurePhase = "core-check"
-	candidate, err := os.CreateTemp(dir, ".initial-core-")
+	candidate, err := os.CreateTemp(dir, ".initial-core-*.json")
 	if err != nil {
 		return out, err
 	}

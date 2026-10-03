@@ -3,6 +3,9 @@ package agent_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"net"
+	"os"
 	"path/filepath"
 	"testing"
 	"time"
@@ -46,5 +49,28 @@ func TestAgentHealthBoundaryUsesOpenStateDBAndSharedDTO(t *testing.T) {
 	}
 	if err := db.PingContext(context.Background()); err != nil {
 		t.Fatalf("caller-owned DB ping after boundary call: %v", err)
+	}
+}
+
+func TestManagementHealthPreservesIncompleteStatsProbe(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "systemctl"), []byte("#!/bin/sh\nexit 0\n"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", root+":"+os.Getenv("PATH"))
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close() // Listening TCP without gRPC cannot complete Stats.
+	db, err := statecore.OpenStateDB(filepath.Join(root, "state.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	service := agent.NewHealthService(db, time.Now(), "xray", agent.NewXrayManagementProbe(listener.Addr().String()))
+	health, err := service.AgentHealth(context.Background())
+	if err == nil || !errors.Is(err, context.DeadlineExceeded) || !health.DBHealthy || health.CoreHealthy {
+		t.Fatalf("incomplete Stats probe lost cause: %+v %v", health, err)
 	}
 }
