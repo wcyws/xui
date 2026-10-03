@@ -27,6 +27,8 @@ type UnitTemplate struct {
 
 // AgentUnitSpec carries the values substituted into the agent unit template.
 type AgentUnitSpec struct {
+	// WantsCore orders initial management startup without coupling failures.
+	WantsCore bool
 	// User is the service user. Defaults to "xui" when empty. This slice does
 	// not create the system user; that is a later concern.
 	User string
@@ -55,7 +57,12 @@ func RenderAgentUnit(spec AgentUnitSpec) UnitTemplate {
 	if spec.Description == "" {
 		spec.Description = "XUI Node Agent"
 	}
+	coreOrder := ""
+	if spec.WantsCore {
+		coreOrder = "After=xray.service\nWants=xray.service\n"
+	}
 	content := strings.NewReplacer(
+		"{{CoreOrder}}", coreOrder,
 		"{{Description}}", spec.Description,
 		"{{User}}", spec.User,
 		"{{AgentBinary}}", spec.AgentBinary,
@@ -70,7 +77,7 @@ func RenderAgentUnit(spec AgentUnitSpec) UnitTemplate {
 const agentUnitTemplate = `[Unit]
 Description={{Description}}
 After=network.target
-
+{{CoreOrder}}
 [Service]
 Type=simple
 User={{User}}

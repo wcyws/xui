@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
@@ -29,6 +30,7 @@ import (
 // RunAgent serves snapshot and deployment from the same configured Node state.
 // The configuration has already been loaded and validated by LoadAgentConfig.
 func RunAgent(ctx context.Context, cfg AgentConfig) error {
+	startedAt := time.Now()
 	db, err := core.OpenStateDB(cfg.StateDBPath)
 	if err != nil {
 		return fmt.Errorf("open Node state DB: %w", err)
@@ -64,6 +66,10 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		Certificates:  certificates.CollectCertificateSnapshot,
 	})
 	registry := common.NewCommandRegistry()
+	health := NewHealthService(db, startedAt, cfg.Core.Type, NewXrayManagementProbe(cfg.Core.APIAddress))
+	if err := registry.RegisterCommand("agent.health", common.NewAgentHealthHandler(health.AgentHealth)); err != nil {
+		return fmt.Errorf("register health command: %w", err)
+	}
 	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
 		return fmt.Errorf("register snapshot command: %w", err)
 	}

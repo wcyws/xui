@@ -321,3 +321,13 @@ STATUS只修改Bootstrap/Dispatcher能力事实，保全/协作段、c002 refs/b
 ## 执行证据
 
 冻结时尚无产品运行完成声明；环境、先验公共接缝、固定head和最终发行/验收证据在此按实际结果补充。精确角色和GitHub收口回执留任务Issue/消息箱，避免current伪写未来状态。
+
+### Worker 首个公共接缝证据
+
+空业务 typed `BuildNodeIR → CompileNode` 已实际生成仅 loopback `xui-api`、`outbounds:[]` 的管理配置。Worker 独立下载官方 amd64 zip，核本合同 SHA256 后运行 `xray run -test` 成功；PM 独立 Stats RPC 证据按消息 `pm03-1813-core-proof-001` 复用。
+
+`TestBootstrapManagementHealth` 真实调用 Compiler、官方 26.7.28 checker/process/Stats RPC、公开 InitNodeDetailed 原新 counter、canonical writer/reader、RunAgent/UDS health/snapshot。正面健康 DB/Core 均 true，snapshot 仅一个 loopback Core listener、准确 Node 零 counter、running_config=null；策略表为空。Core inactive 时查询成功但 core_healthy=false。这里只替代 systemctl 读侧以隔离宿主，不证明真实 unit 启动或正式安装成功。
+
+命令：`XRAY_BINARY="$PWD/.local/bootstrap-proof/xray" go test -mod=readonly -count=1 ./internal/node/agent -run '^(TestBootstrapManagementHealth|TestRunAgent|TestHealthService|TestAgentHealthBoundary|TestSystemdXrayProbe|TestLoadAgentConfig)' -v`；通过。`go test -mod=readonly -count=1 ./internal/node/install ./cmd/xnode ./cmd/xnode-agent` 通过，包含无配置 chroot 内 Agent `--version` 两秒内退出。原 init 缺新增 Core/API 时保旧行为和失败 stdout，counter/fallback未改。初始全 agent 测试命中既有需专用双节点/Controller fixture 的测试，未将缺 fixture 当产品失败；本片采用上述实际受影响定向验证。日志在 Worker `.local/bootstrap-proof/`。
+
+下一片仍需安装归属/可信资产/Core生产启动组合及 HTTP/Task/发行脚本；PM 的真实 Debian systemd VM 专属操作权保持，首片不宣称完整 Bootstrap 交付。

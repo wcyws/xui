@@ -43,20 +43,28 @@ func cmdInitNamed(command string, args []string) error {
 	}
 
 	b := install.NewBootstrapper()
-	res := b.InitNode(cfg)
-	if res.IsErr() {
-		return res.Err()
+	out, initErr := b.InitNodeDetailed(cfg)
+	if initErr != nil && cfg.CoreType == "" {
+		return initErr
 	}
 	if jsonOutput {
-		return printInitResultJSON(stdout, res.Value())
+		if err := printInitResultJSON(stdout, out); err != nil {
+			return err
+		}
+	} else if initErr == nil {
+		printInitResult(stdout, out)
 	}
-	printInitResult(stdout, res.Value())
+	if initErr != nil {
+		return initErr
+	}
 	return nil
 }
 
 func parseInitConfig(command string, args []string) (install.InitNodeConfig, bool, error) {
 	fs := flag.NewFlagSet(command, flag.ContinueOnError)
 	fs.SetOutput(stderr)
+	coreType := fs.String("core-type", "", "explicit management Core type")
+	apiAddress := fs.String("api-address", "", "explicit loopback management API")
 	agentBinary := fs.String("agent-binary", "", "source xnode-agent binary to install")
 	serviceUser := fs.String("service-user", "", "systemd unit User (defaults to xui)")
 	dryRun := fs.Bool("dry-run", false, "write units but skip the daemon-reload (smoke)")
@@ -68,6 +76,7 @@ func parseInitConfig(command string, args []string) (install.InitNodeConfig, boo
 		return install.InitNodeConfig{}, false, err
 	}
 	return install.InitNodeConfig{
+		CoreType: *coreType, APIAddress: *apiAddress,
 		NodeID:      *nodeID,
 		AgentBinary: *agentBinary,
 		ServiceUser: *serviceUser,
@@ -113,7 +122,8 @@ func printEnvironmentReport(w io.Writer, r install.EnvironmentReport) {
 }
 
 func printInitResult(w io.Writer, r install.InitResult) {
-	fmt.Fprintln(w, "bootstrap complete")
+	fmt.Fprintln(w, "node initialization complete")
+	fmt.Fprintf(w, "  canonical Agent configuration: %v\n", r.AgentConfigWritten)
 	fmt.Fprintf(w, "  steps: %s\n", strings.Join(r.Steps, ", "))
 	fmt.Fprintf(w, "  os:    %s %s (%s)\n", r.Environment.OS, r.Environment.OSVersion, r.Environment.Arch)
 	fmt.Fprintf(w, "  dirs created: %d\n", len(r.Layout.Created))

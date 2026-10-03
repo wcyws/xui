@@ -59,6 +59,8 @@ func run(args []string) error {
 	case "help", "-h", "--help":
 		printUsage(stdout)
 		return nil
+	case "agent":
+		return cmdAgent(args[1:])
 	case "snapshot":
 		return cmdSnapshot(args[1:])
 	case "traffic":
@@ -83,6 +85,7 @@ func printUsage(w io.Writer) {
 
 commands:
   version                print the xnode version
+  agent health --json    query Agent and Core management health
   snapshot --json        forward the Agent snapshot response
   traffic policy apply --json
                          apply Node quota from JSON stdin through the Agent
