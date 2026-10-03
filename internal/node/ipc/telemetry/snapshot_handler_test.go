@@ -591,3 +591,20 @@ func domainContextValue(context []derrors.KeyValue, key string) string {
 	}
 	return ""
 }
+
+func TestSnapshotHandlerRuntimeConfirmationKeepsCausePrivate(t *testing.T) {
+	cause := errors.New("private provider path and stderr")
+	safe := &metrics.RuntimeConfirmationError{Phase: "runtime_read_failed", Cause: cause}
+	provider := snapshotProviderFunc(func(context.Context) metrics.NodeSnapshot {
+		return metrics.NodeSnapshot{RuntimeConfirmation: &metrics.SnapshotSection[metrics.RuntimeConfirmation]{
+			Value: metrics.RuntimeConfirmation{NodeID: "node", ObservedAt: time.Now().UTC(), Reason: "window_invalid"}, Err: safe,
+		}}
+	})
+	raw, err := telemetry.NewSnapshotHandler(provider)(context.Background(), validSnapshotRequest())
+	if err != nil || bytes.Contains(raw, []byte(cause.Error())) || !bytes.Contains(raw, []byte(`"error":"runtime_confirmation.runtime_read_failed"`)) {
+		t.Fatal("confirmation did not expose only safe phase", err)
+	}
+	if !errors.Is(safe, cause) {
+		t.Fatal("internal provider cause was lost")
+	}
+}

@@ -51,6 +51,8 @@ type trafficRuntime struct {
 	done              chan struct{}
 }
 
+var errTrafficWindowInvalid = errors.New("continuous runtime window invalid")
+
 type trafficWindow struct {
 	confirmable bool // successful complete Apply lineage, revoked on runtime errors
 	source      deploy.CurrentBundleConfig
@@ -279,7 +281,7 @@ func (o *trafficRuntime) checkWindow(ctx context.Context, w *trafficWindow, sour
 		w.receipt.Core != source.Core || w.receipt.APIAddress != o.cfg.Core.APIAddress ||
 		w.source.Core != source.Core || w.source.RevisionID != source.RevisionID ||
 		!bytes.Equal(w.source.CompleteConfig, source.CompleteConfig) || !bytes.Equal(w.source.TrafficPolicyJSON, source.TrafficPolicyJSON) {
-		return errors.New("continuous runtime source changed")
+		return fmt.Errorf("continuous runtime source changed: %w", errTrafficWindowInvalid)
 	}
 	if _, err := (windowBoot{o.runtime, w.receipt.CoreBootID}).GetXrayBootID(ctx); err != nil {
 		return err
@@ -289,7 +291,7 @@ func (o *trafficRuntime) checkWindow(ctx context.Context, w *trafficWindow, sour
 		return err
 	}
 	if !bytes.Equal(active, w.file) {
-		return errors.New("continuous runtime active file changed")
+		return fmt.Errorf("continuous runtime active file changed: %w", errTrafficWindowInvalid)
 	}
 	if w.plan.Node.Allowed {
 		users := xray.NewUserProvider(o.cfg.Core.APIAddress)
@@ -305,11 +307,11 @@ func (o *trafficRuntime) checkWindow(ctx context.Context, w *trafficWindow, sour
 				}
 			}
 			if len(actual) != len(expected) {
-				return errors.New("continuous runtime user set changed")
+				return fmt.Errorf("continuous runtime user set changed: %w", errTrafficWindowInvalid)
 			}
 			for _, email := range actual {
 				if !expected[email] {
-					return errors.New("continuous runtime user set changed")
+					return fmt.Errorf("continuous runtime user set changed: %w", errTrafficWindowInvalid)
 				}
 				delete(expected, email)
 			}
@@ -329,7 +331,7 @@ func (b windowBoot) GetXrayBootID(ctx context.Context) (string, error) {
 		return "", err
 	}
 	if boot != b.expected {
-		return "", errors.New("continuous runtime Core boot changed")
+		return "", fmt.Errorf("continuous runtime Core boot changed: %w", errTrafficWindowInvalid)
 	}
 	return boot, nil
 }

@@ -66,7 +66,7 @@ func ParseRuntimeConfirmation(raw []byte) (RuntimeConfirmation, error) {
 		return RuntimeConfirmation{}, bad
 	}
 	var value RuntimeConfirmation
-	if json.Unmarshal(raw, &value) != nil || value.NodeID == "" || value.ObservedAt.IsZero() {
+	if json.Unmarshal(raw, &value) != nil || value.NodeID == "" || value.ObservedAt.IsZero() || !confirmationUTC(fields["observed_at"], value.ObservedAt) {
 		return RuntimeConfirmation{}, bad
 	}
 	if !value.Confirmed {
@@ -91,10 +91,14 @@ func ParseRuntimeConfirmation(raw []byte) (RuntimeConfirmation, error) {
 		return RuntimeConfirmation{}, bad
 	}
 	for i, entry := range entries {
-		if _, ok := confirmationFields(entry, "client_id", "eligible", "reason", "expires_at"); !ok {
+		ef, ok := confirmationFields(entry, "client_id", "eligible", "reason", "expires_at")
+		if !ok {
 			return RuntimeConfirmation{}, bad
 		}
 		e := value.Limits.ClientEligibilities[i]
+		if e.ExpiresAt != nil && !confirmationUTC(ef["expires_at"], *e.ExpiresAt) {
+			return RuntimeConfirmation{}, bad
+		}
 		if e.ClientID == "" || (e.Eligible && e.Reason != "") {
 			return RuntimeConfirmation{}, bad
 		}
@@ -136,4 +140,9 @@ func confirmationFields(raw []byte, names ...string) (map[string]json.RawMessage
 		}
 	}
 	return fields, true
+}
+
+func confirmationUTC(raw []byte, value time.Time) bool {
+	var text string
+	return json.Unmarshal(raw, &text) == nil && text == value.UTC().Format(time.RFC3339Nano)
 }

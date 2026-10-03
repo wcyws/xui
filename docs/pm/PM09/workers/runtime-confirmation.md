@@ -184,3 +184,15 @@ Zcode：复用本轮八公开队列为空的fresh事实；连续owner/限制/共
 - `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray TMPDIR=$PWD/.local go test ./internal/controller/app -run '^TestCenterPushProductionChain$' -count=1 -timeout=120s -v`：1 PASS，4.064s。日志 `.local/runtime-confirmation-1823/first-production.log`。实际Controller/SQLite/HTTP Task→SSH/SFTP→CLI/UDS/RunAgent→官方Core，成功Apply后丢channel→一次snapshot→Task succeeded/applied；总3上传/3Apply/1snapshot。原正常回包、真实partial/独立恢复、中心后续编辑与计数、Controller重启不重放同场景通过。
 - 测试设施仅隔离systemctl/busctl；不证明宿主systemd/Bootstrap发行。首次发现长socket路径及旧HostKeyRecord缺Endpoint导致设施失败，已在获准测试文件内改短路径/补真实endpoint并用公开InitNode建立初始身份/零counter。未启动历史fixture或修改其他Role树。
 - 这只是首个集成检查点，尚待当前独立A/B、到期未执行/Agent重启/现场失配、读不mutation及扩展兼容/失败cause验证；尚未完整交付。
+
+### Worker 完整行为验证（2026-10-03，待 PM 独立验收）
+
+- PM 精确授权的纯12文档提交 `28274b3a49fa450769b68f9ea98e4fc9138c863b` 已完整读取并 cherry-pick 为 `305f1cce`；534 catalog 行中仅15授权行变化、MD字段同值与一条新边已核。不改本任务合同及 PM 文档决定。
+- 最终生产命令（assigned cwd）：`TMPDIR=$PWD/.local XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray go test ./internal/controller/app -run '^TestCenterPushProductionChain$' -count=1 -v -timeout=120s`，1 PASS / 0 FAIL / 0 SKIP，21.316s；完整日志 `.local/runtime-confirmation-1823/production-final.log`。
+- 同一真实场景保原正常回包、候选 partial/独立恢复与后来 Draft；成功 Apply 丢channel仅一次snapshot，Task succeeded/applied与中心标识一致、receipt仍空且保丢回执诊断。每个丢回执场景核上传=Apply、snapshot=Apply减去前两次正常/partial，无额外Apply或上传。
+- 观察前独立B禁用真实用户、独立A改mode/耗尽移除业务handler（tag-only实RPC只见管理handler，缺handler的users RPC确实报错），成功A恢复可续原完整Apply来源；no_members保handler/空用户。当前limits非原Bundle种子，到期投影为UTC。真实周期采集/F05成功可延续；新Agent恢复周期不能获得原Apply确认，fresh独立Apply才重新建立资格。
+- 到期已跨过但尚未执行返回limits_unconfirmed；实际active文件失配及Agent重启（持久revision仍匹配）保持unknown，中心applied不推进。每次只读机会前后对meta/当前policy/running/enforcement/counter与raw、active文件、loaded binding、服务mutation日志、PID/boot计算SHA256比较，仅比指纹不输出原内容；读不补执行。恢复测试自有匹配文件后仍可确认，证明此前读没有更改window；原Controller重启分类且无重放保持。
+- 定向命令：`TMPDIR=$PWD/.local go test ./internal/node/metrics ./internal/node/ipc/telemetry ./internal/controller/telemetry ./internal/controller/deployment ./internal/node/agent ./internal/node/xray -run 'Test(BuildNodeSnapshot|GetNodeSnapshot|SnapshotHandler|ParseNodeSnapshot|RuntimeConfirmation|RunAgent|GetInboundUser)' -count=1 -timeout=90s`，六package PASS，日志 `.local/runtime-confirmation-1823/focused-final.log`。覆盖旧缺段、新坏段不污染五段、provider安全错误不泄露cause、持久旧行不能确认、finalize/payload失败保原丢回执和数据库cause；payload失败不伪称回滚已提交applied。局部替身只用于cause/返回值验证，不代替真实链。
+- 测试边界：公开InitNode先建立身份/零counter，随后明确置入历史counter/raw基线以核保留；对应inbound/outbound历史基线与node聚合一致，非声称真实采集的历史流量。当前周期是官方Core真实Stats。隔离system-manager增加本场景需要的restart支持，仅控制测试自己的Core；不证明宿主systemd或Bootstrap。全程未启动旧保全VM/fixture，无业务/fallback删除。
+- slim proto来自固定官方tag-only wire；本地生成器为 protoc31.1（grpcio-tools1.78.0）、protoc-gen-go1.36.11、protoc-gen-go-grpc1.6.0；工具仅在assigned `.local/runtime-confirmation-1823`，无依赖升级或工具部署修改。
+- 全diff/授权路径/调用与数据流自查及 `git diff --check` 通过。最小安全证据包放 `.local/runtime-confirmation-1823/delivery/`，仅命令、版本、结果日志与hash/差异清单，不含key/DB/完整配置或策略。产品合并、PM亲跑验收及生命周期收口由直属PM完成，此处不声明最终产品交付。

@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"time"
 
+	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/metrics"
 	"github.com/wcyws/xui/internal/node/quota"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -67,12 +68,18 @@ func (o *trafficRuntime) observeRuntime(ctx context.Context, w *trafficWindow) (
 	}
 	source, policy, err := o.pairedSource(ctx)
 	if err != nil {
+		if errors.Is(err, deploy.ErrCurrentBundleSourceMismatch) {
+			return o.confirmationUnknown("window_invalid"), nil
+		}
 		return o.confirmationUnknown("window_invalid"), confirmationError("source_failed", err)
 	}
 	if source.NodeID != o.nodeID || source.CoreType != w.source.CoreType || source.CoreVersion != w.source.CoreVersion {
 		return o.confirmationUnknown("window_invalid"), nil
 	}
 	if err = o.checkWindow(ctx, w, source); err != nil {
+		if errors.Is(err, errTrafficWindowInvalid) {
+			return o.confirmationUnknown("window_invalid"), nil
+		}
 		return o.confirmationUnknown("window_invalid"), confirmationError("runtime_read_failed", err)
 	}
 	counter, err := o.counter.Get(counters.TrafficScope{Type: "node", ID: o.nodeID})
@@ -107,6 +114,9 @@ func (o *trafficRuntime) observeRuntime(ctx context.Context, w *trafficWindow) (
 		delete(expected, tag)
 	}
 	if _, err = (windowBoot{o.runtime, w.receipt.CoreBootID}).GetXrayBootID(ctx); err != nil {
+		if errors.Is(err, errTrafficWindowInvalid) {
+			return o.confirmationUnknown("window_invalid"), nil
+		}
 		return o.confirmationUnknown("window_invalid"), confirmationError("runtime_read_failed", err)
 	}
 	observedAt := time.Now().UTC()
@@ -125,7 +135,12 @@ func (o *trafficRuntime) observeRuntime(ctx context.Context, w *trafficWindow) (
 	limits := &metrics.RuntimeLimits{NodeUsageMode: policy.NodeUsageMode, NodeQuotaBytes: *policy.NodeQuotaBytes, NodeCycleUsage: counter.CycleUsage,
 		ClientEligibilities: make([]metrics.RuntimeEligibility, 0, len(policy.ClientEligibilities)), Decisions: make([]metrics.RuntimeDecision, 0)}
 	for _, e := range policy.ClientEligibilities {
-		limits.ClientEligibilities = append(limits.ClientEligibilities, metrics.RuntimeEligibility{ClientID: e.ClientID, Eligible: e.Eligible, Reason: e.Reason, ExpiresAt: e.ExpiresAt})
+		var expiresAt *time.Time
+		if e.ExpiresAt != nil {
+			utc := e.ExpiresAt.UTC()
+			expiresAt = &utc
+		}
+		limits.ClientEligibilities = append(limits.ClientEligibilities, metrics.RuntimeEligibility{ClientID: e.ClientID, Eligible: e.Eligible, Reason: e.Reason, ExpiresAt: expiresAt})
 	}
 	add := func(kind, id string, d quota.Decision) {
 		limits.Decisions = append(limits.Decisions, metrics.RuntimeDecision{Scope: metrics.RuntimeScope{Type: kind, ID: id}, Allowed: d.Allowed, Reason: d.Reason})
