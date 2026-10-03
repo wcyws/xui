@@ -43,7 +43,7 @@ func (s *NodeQuotaSynchronizer) SyncNodeQuota(ctx context.Context, p NodeQuotaPo
 }
 func parseNodeQuotaReceipt(raw []byte, request policy.NodeQuotaRequest) (*policy.NodeQuotaResponse, bool, error) {
 	fail := func() (*policy.NodeQuotaResponse, bool, error) {
-		return nil, false, errors.New("invalid or unassociated eligibility receipt")
+		return nil, false, errors.New("invalid or unassociated Node quota receipt")
 	}
 	var envelope struct {
 		Type      *string               `json:"type"`
@@ -111,8 +111,12 @@ func parseNodeQuotaReceipt(raw []byte, request policy.NodeQuotaRequest) (*policy
 		if data.FailurePhase == "" {
 			return fail()
 		}
-		if !data.Saved && (data.Execution != "error" || data.FailurePhase != "save" || data.Enforcement != nil || data.Recovery != nil) {
-			return fail()
+		if !data.Saved {
+			saveFailed := data.Execution == "error" && data.FailurePhase == "save"
+			ownerUnavailable := data.Execution == "unavailable" && data.FailurePhase == "owner"
+			if (!saveFailed && !ownerUnavailable) || data.Applicability != "unknown" || data.Enforcement != nil || data.Recovery != nil {
+				return fail()
+			}
 		}
 		if data.Execution == "unavailable" && (data.Applicability != "unknown" || data.Enforcement != nil) {
 			return fail()
