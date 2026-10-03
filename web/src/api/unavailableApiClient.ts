@@ -10,7 +10,7 @@ import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
-  NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
+  NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -40,6 +40,8 @@ class UnavailableApiClient implements ApiClient {
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return unavailable(); }
   async patchNodeQuota(_id: string, _patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return unavailable(); }
   resetClientTraffic(_clientId: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  getNodeTraffic(_nodeId: string): Promise<Result<NodeTraffic>> { return unavailable(); }
+  resetNodeTraffic(_nodeId: string): Promise<Result<TaskRecord>> { return unavailable(); }
   getClientTraffic(_clientId: string): Promise<Result<ClientTraffic>> { return unavailable(); }
   async getClientTrafficPolicy(_id: string): Promise<Result<ClientTrafficPolicy>> { return unavailable(); }
   async patchClientTrafficPolicy(_id: string, _patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return unavailable(); }

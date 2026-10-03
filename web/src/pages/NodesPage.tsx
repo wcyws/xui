@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { NodeOnboarding } from '../features/nodes/NodeOnboarding';
 import { NodeQuotaEditor } from '../features/traffic/NodeQuotaEditor';
+import { NodeTrafficPanel } from '../features/traffic/NodeTrafficPanel';
+import { NodeResetPanel } from '../features/traffic/NodeResetPanel';
 import { useNodes } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, PageHeader, Spinner } from '../components';
 
@@ -53,6 +55,10 @@ export function NodesPage() {
         </table>
       ) : null}
       {selected && data?.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} /> : null}
+      {selected && data?.some((n) => n.id === selected) ? <>
+        <NodeTrafficPanel key={selected} nodeId={selected} />
+        <NodeResetPanel nodeId={selected} />
+      </> : null}
     </div>
   );
 }

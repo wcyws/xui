@@ -663,3 +663,33 @@ export interface ClientResetResult {
   sync: ClientTrafficSave['sync'] | null;
   error_code?: string;
 }
+
+/** Committed Node counters. Row write times do not prove collection freshness. */
+export interface NodeTraffic {
+  node_id: string;
+  source: 'persisted_node_counters';
+  read_at: string;
+  node: { inbound_total: DraftNumber; outbound_total: DraftNumber; cycle_usage: DraftNumber; updated_at: string } | null;
+  clients: DirectionalTraffic[];
+  inbounds: DirectionalTraffic[];
+  outbounds: DirectionalTraffic[];
+}
+export interface DirectionalTraffic {
+  scope_id: string; uplink_total: DraftNumber; downlink_total: DraftNumber; cycle_usage: DraftNumber; updated_at: string;
+}
+export interface NodeResetReceipt {
+  node_id: string;
+  reset_committed: boolean | null;
+  reset_epoch: string | null;
+  node_cycle_usage: DraftNumber | null;
+  execution: 'not_started' | 'complete' | 'unavailable' | 'partial' | 'error';
+  enforcement: PolicyEnforcement | null;
+  recovery: PolicyReceipt['recovery'];
+  failure_phase: string;
+}
+export interface NodeResetResult {
+  node_id: string;
+  outcome: 'queued' | 'resetting' | 'completed' | 'reset_failed' | 'enforcement_failed' | 'cancelled' | 'unknown';
+  received: NodeResetReceipt | null;
+  transport_error?: string;
+}

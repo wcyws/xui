@@ -11,7 +11,7 @@ import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
-  ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
+  NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -570,6 +570,33 @@ class RestApiClient implements ApiClient {
   getClientTraffic(clientId: string): Promise<Result<ClientTraffic>> {
     return clientTrafficRequest(clientId);
   }
+  async getNodeTraffic(nodeId: string): Promise<Result<NodeTraffic>> {
+    let response: Response;
+    try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/traffic`, { method: 'GET' }); }
+    catch { return err('network', 'unreachable', 'Node traffic observation is unavailable'); }
+    let body: unknown;
+    try { body = parse(await response.text()); }
+    catch { return err('fetch', 'invalid_response', 'Node traffic observation is invalid'); }
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+    return response.status === 200 && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) &&
+      isNodeTraffic(body.data) && body.data.node_id === nodeId ? ok(body.data) : err('fetch', 'invalid_response', 'Node traffic observation is invalid');
+  }
+  async resetNodeTraffic(nodeId: string): Promise<Result<TaskRecord>> {
+    let response: Response;
+    try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/traffic/reset`, { method: 'POST' }); }
+    catch { return err('network', 'unreachable', 'Reset response lost; acceptance and commit are unknown.'); }
+    let body: unknown;
+    try { body = parse(await response.text()); }
+    catch { return err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.'); }
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+    if (isObject(body) && isObject(body.data) && isLosslessNumber(body.data.progress)) body.data.progress = Number(String(body.data.progress));
+    const task = response.status === 202 && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) ? parseTaskRecord(body.data) : null;
+    const result = task ? nodeResetResult(task, nodeId) : null;
+    return task && task.status === 'queued' && result?.outcome === 'queued' && result.received === null ? ok(task) :
+      err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.');
+  }
   listClients(): Promise<Result<GlobalClient[]>> {
     return clientRequest('/api/v1/clients', (value): value is GlobalClient[] => Array.isArray(value) && value.every(isGlobalClient));
   }
@@ -743,4 +770,38 @@ export function clientResetResult(task: TaskRecord, clientId: string): ClientRes
           isObject(node.received) && node.received.client_id === clientId && node.received.policy_id === sync.policy_id))) return null;
   }
   return v as unknown as ClientResetResult;
+}
+
+function isNodeTraffic(v: unknown): v is NodeTraffic {
+  if (!isObject(v) || !isNonEmptyString(v.node_id) || v.source !== 'persisted_node_counters' || !isTimestamp(v.read_at)) return false;
+  const node = v.node;
+  if (node !== null && (!isObject(node) || !['inbound_total', 'outbound_total', 'cycle_usage'].every((k) => isQuota(node[k])) || !isTimestamp(node.updated_at))) return false;
+  return ['clients', 'inbounds', 'outbounds'].every((k) => Array.isArray(v[k]) && (v[k] as unknown[]).every((r) =>
+    isObject(r) && isNonEmptyString(r.scope_id) && ['uplink_total', 'downlink_total', 'cycle_usage'].every((lane) => isQuota(r[lane])) && isTimestamp(r.updated_at)));
+}
+function isNodeResetReceipt(v: unknown, nodeId: string): v is NodeResetReceipt {
+  if (!isObject(v) || Object.keys(v).length !== 8 || v.node_id !== nodeId || v.reset_committed !== null && typeof v.reset_committed !== 'boolean' ||
+      !['not_started', 'complete', 'unavailable', 'partial', 'error'].includes(String(v.execution)) || typeof v.failure_phase !== 'string' || !isPolicyEnforcement(v.enforcement)) return false;
+  if (v.reset_committed === true) {
+    if (!isTimestamp(v.reset_epoch) || !v.reset_epoch.endsWith('Z') || !isQuota(v.node_cycle_usage) || BigInt(String(v.node_cycle_usage)) !== 0n) return false;
+  } else if (v.reset_epoch !== null || v.node_cycle_usage !== null || v.enforcement !== null || v.recovery !== null) return false;
+  const matches = (r: unknown) => r === null || isObject(r) && isPolicyEnforcement(r) && r.node_id === nodeId && r.core_type === 'xray' && isNonEmptyString(r.revision_id) && (r.complete !== true || isNonEmptyString(r.core_boot_id));
+  if (!matches(v.enforcement)) return false;
+  if (v.recovery !== null && (!isObject(v.recovery) || typeof v.recovery.restored !== 'boolean' || typeof v.recovery.failure_phase !== 'string' || !matches(v.recovery.enforcement) ||
+      v.recovery.restored && (!isObject(v.recovery.enforcement) || v.recovery.enforcement.complete !== true || v.recovery.failure_phase !== ''))) return false;
+  if (v.execution === 'not_started' && v.reset_committed !== false || v.execution === 'complete' && (v.reset_committed !== true || !isObject(v.enforcement) || v.enforcement.complete !== true || v.failure_phase !== '') ||
+      v.execution === 'unavailable' && (v.reset_committed !== true || v.enforcement !== null || v.recovery !== null) ||
+      v.execution === 'partial' && (v.reset_committed !== true || v.enforcement === null && v.recovery === null)) return false;
+  return v.execution === 'complete' || v.failure_phase !== '';
+}
+// Interpretation is limited to this Task kind and its original Node target.
+export function nodeResetResult(task: TaskRecord, nodeId: string): NodeResetResult | null {
+  const v = task.payload;
+  if (task.kind !== 'node.traffic.reset' || task.node_id !== nodeId || !isObject(v) || v.node_id !== nodeId ||
+      Object.keys(v).some((k) => !['node_id', 'outcome', 'received', 'transport_error'].includes(k)) ||
+      !['queued', 'resetting', 'completed', 'reset_failed', 'enforcement_failed', 'cancelled', 'unknown'].includes(String(v.outcome)) ||
+      v.transport_error !== undefined && !['traffic.reset_protocol_failed', 'traffic.reset_transport_failed'].includes(String(v.transport_error)) ||
+      v.received !== null && !isNodeResetReceipt(v.received, nodeId)) return null;
+  if (v.outcome === 'completed' && (!isObject(v.received) || v.received.execution !== 'complete' || v.transport_error !== undefined)) return null;
+  return v as unknown as NodeResetResult;
 }
