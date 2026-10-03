@@ -6,6 +6,7 @@
 //
 //	xnode version                      - print the xnode binary version
 //	xnode snapshot --json              - forward the Agent snapshot response
+//	xnode traffic eligibility apply --json - apply eligibility JSON from stdin
 //	xnode deploy apply --json --bundle <absolute-path> - apply an uploaded Bundle
 //	xnode detect                       - N00-F05: print the detected environment
 //	xnode init [flags]                 - N00-F01: initialize identity/state and install
@@ -83,6 +84,8 @@ func printUsage(w io.Writer) {
 commands:
   version                print the xnode version
   snapshot --json        forward the Agent snapshot response
+  traffic eligibility apply --json
+                         apply eligibility from JSON stdin through the Agent
   deploy apply --json --bundle <absolute-path>
                          apply an uploaded Bundle through the Agent
   detect                 detect and print the node environment (read-only)
