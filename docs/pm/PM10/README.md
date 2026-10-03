@@ -122,7 +122,11 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：生产跨节点用户资格同步 #1809
+## 当前任务：显式A/B策略网页入口 #1811
+
+integrating `PM10-1811` 交付真实Nodes/Clients策略编辑→中心持久重读→独立同owner执行及可证明新建计数状态初始化。[#1811](https://github.com/wcyws/xui/issues/1811)、tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一branch `codex/pm10-explicit-policy-entry-1811`；完整冻结与46路径/catalog字段、三态/失败/最小证明见[唯一任务](workers/explicit-policy-entry.md)。PM实际Astra/medium never/full，唯一Worker启动后在原Issue/tracking记录actual。旧1805/1809不重做；reset/完整Bootstrap/unknown现场确认仍后继。
+
+## 已交能力：生产跨节点用户资格同步 #1809
 
 integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-sync-1809` 推进 [#1809](https://github.com/wcyws/xui/issues/1809)，tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。完整行为、44路径/17catalog行与单写者、两个先行公共接缝及双Node证明见[唯一任务](workers/client-eligibility-sync.md)。生产polling已接同库入账后资格同步，同owner独立保存/真实执行与旧Bundle安装前投影；最低真实双Node证明和PM独立验收见唯一任务。产品/Worker收口事实在目标Issue，Worker由PM独占管理。PM/Worker初始Astra/medium符合DELIVERY上限，理由为生产跨域顺序/partial生命周期复杂，不扩权限或验证。
 
