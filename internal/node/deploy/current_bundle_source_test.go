@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 	"github.com/wcyws/xui/internal/node/xray"
@@ -100,6 +101,90 @@ func TestCurrentBundleSourceRetainAndReadRecordedRevision(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(path); !bytes.Equal(got, wire) {
 		t.Fatal("new revision failure damaged old source")
+	}
+}
+
+func TestReadTrafficRuntimeBundlePairsSourceAndCurrentRestrictions(t *testing.T) {
+	root := t.TempDir()
+	path := filepath.Join(root, "state.db")
+	db, err := statecore.OpenStateDB(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := statecore.MigrateStateDB(db); err != nil {
+		t.Fatal(err)
+	}
+	core := xray.ConfiguredCore{Binary: "/opt/xray/xray", ConfigPath: filepath.Join(root, "active.json")}
+	state := stateslots.RunningConfigState{RequestedRevisionID: "rev", RunningRevisionID: "rev", CoreType: "xray", CoreVersion: "26.7.28",
+		BinaryPath: core.Binary, ConfigPath: core.ConfigPath, RuntimeState: bundle.RuntimeStateApplied, Status: bundle.StatusSucceeded}
+	quota := int64(100)
+	policy := trafficpolicy.TrafficPolicyDocument{NodeUsageMode: trafficpolicy.NodeUsageModeSumInOut, NodeQuotaBytes: &quota,
+		ClientIdentities:    []trafficpolicy.ClientTrafficIdentity{{ClientID: "client", XrayUserStatIdentity: "client@stats.test"}},
+		InboundIdentities:   []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "in", XrayTag: "v"}},
+		OutboundIdentities:  []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "out", XrayTag: "out"}},
+		ClientEligibilities: []trafficpolicy.ClientEligibility{{ClientID: "client", Eligible: true}},
+		InboundMemberships:  []trafficpolicy.InboundMembership{{InboundID: "in", Protocol: "vless", ClientIDs: []string{"client"}}}}
+	config := json.RawMessage(`{"api":{"tag":"xui-api","services":["StatsService","HandlerService"]},"stats":{},"inbounds":[{"tag":"xui-api","listen":"127.0.0.1","port":19085,"protocol":"dokodemo-door","settings":{"address":"127.0.0.1","network":"tcp"}},{"tag":"v","protocol":"vless","settings":{"decryption":"none","clients":[{"id":"11111111-1111-4111-8111-111111111111","email":"client@stats.test"}]}}],"outbounds":[{"tag":"out","protocol":"freedom"}],"routing":{"rules":[{"type":"field","inboundTag":["xui-api"],"outboundTag":"xui-api"}]},"policy":{"system":{"statsInboundUplink":true,"statsInboundDownlink":true,"statsOutboundUplink":true,"statsOutboundDownlink":true},"levels":{"0":{"statsUserUplink":true,"statsUserDownlink":true}}}}`)
+	packed := bundle.NewBundle(bundle.Manifest{SchemaVersion: bundle.SchemaVersionV2, NodeID: "node-1", RevisionID: "rev", CoreType: "xray", CoreVersion: "26.7.28"})
+	if err := packed.AddComponent(bundle.ComponentDescriptor{Name: "core", Kind: bundle.KindCoreConfig, JSON: config}); err != nil {
+		t.Fatal(err)
+	}
+	policyJSON, err := json.Marshal(policy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := packed.AddComponent(bundle.ComponentDescriptor{Name: "policy", Kind: bundle.KindTrafficPolicy, JSON: policyJSON}); err != nil {
+		t.Fatal(err)
+	}
+	wire, err := json.Marshal(packed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	received := filepath.Join(root, "received.json")
+	if err := os.WriteFile(received, wire, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := RetainAppliedBundle(received, path, state, core); err != nil {
+		t.Fatal(err)
+	}
+	running := stateslots.NewRunningConfigRepo(db)
+	if err := running.Upsert(state); err != nil {
+		t.Fatal(err)
+	}
+	current := policy
+	zero := int64(0)
+	current.NodeQuotaBytes = &zero
+	current.ClientEligibilities = []trafficpolicy.ClientEligibility{{ClientID: "client", Reason: "quota_exhausted"}}
+	read := func(nodeID, api string, p trafficpolicy.TrafficPolicyDocument) error {
+		_, err := ReadTrafficRuntimeBundle(path, running, core, nodeID, p, api)
+		return err
+	}
+	source, err := ReadTrafficRuntimeBundle(path, running, core, "node-1", current, "127.0.0.1:19085")
+	if err != nil || source.NodeID != "node-1" || !bytes.Equal(source.CompleteConfig, config) || !bytes.Equal(source.TrafficPolicyJSON, policyJSON) {
+		t.Fatalf("original source with current quota/B: %v", err)
+	}
+	if err := read("other-node", "127.0.0.1:19085", current); !errors.Is(err, ErrCurrentBundleSourceMismatch) {
+		t.Fatal("wrong Meta Node accepted", err)
+	}
+	if err := read("node-1", "127.0.0.1:19086", current); err == nil {
+		t.Fatal("different API accepted")
+	}
+	mismatched := current
+	mismatched.OutboundIdentities = []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "other-out", XrayTag: "out"}}
+	if err := read("node-1", "127.0.0.1:19085", mismatched); err == nil {
+		t.Fatal("different canonical map accepted")
+	}
+	legacy := current
+	legacy.NodeQuotaBytes, legacy.ClientEligibilities, legacy.InboundMemberships = nil, nil, nil
+	if err := legacy.Validate(); err != nil {
+		t.Fatal("collection compatibility changed", err)
+	}
+	if err := read("node-1", "127.0.0.1:19085", legacy); err == nil {
+		t.Fatal("legacy collection qualified for daily runtime")
+	}
+	if got, err := os.ReadFile(currentBundlePath(path, "rev")); err != nil || !bytes.Equal(got, wire) {
+		t.Fatal("pairing modified original source", err)
 	}
 }
 

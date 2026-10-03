@@ -67,7 +67,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	}
 	runtime := xray.NewRuntimeStatusProvider()
 	policy := trafficpolicy.NewRepository(db)
-	apply := deploy.NewApplyService(deploy.MatchedBundleFailureOutcomeInput{
+	owner := newTrafficRuntime(nodeID, cfg, deploy.MatchedBundleFailureOutcomeInput{
 		RunningRecord: deploy.MatchedBundleRunningRecordInput{
 			SourceRetention: deploy.MatchedBundleSourceRetentionInput{
 				PolicyCommit: deploy.MatchedBundlePolicyCommitInput{
@@ -84,8 +84,8 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 			Running: runningRepo,
 		},
 		CurrentPolicy: policy,
-	}, runtime)
-	if err := registry.RegisterCommand(deployment.CommandDeployApply, deployment.NewApplyHandler(apply)); err != nil {
+	}, runtime, counterRepo)
+	if err := registry.RegisterCommand(deployment.CommandDeployApply, deployment.NewApplyHandler(owner)); err != nil {
 		return fmt.Errorf("register deploy.apply command: %w", err)
 	}
 
@@ -94,6 +94,12 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		return fmt.Errorf("listen on Agent IPC socket: %w", err)
 	}
 	defer listener.Close()
+	runtimeCtx, stopRuntime := context.WithCancel(ctx)
+	go owner.run(runtimeCtx)
+	defer func() {
+		stopRuntime()
+		<-owner.done
+	}()
 	if err := common.ServeCommands(ctx, listener, registry); err != nil {
 		return fmt.Errorf("serve Agent commands: %w", err)
 	}

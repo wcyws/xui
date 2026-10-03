@@ -583,8 +583,14 @@ PM已实际读 `/work/xui/reference_projects/Xray-core` HEAD `5ca6f4b7d4dc20a881
 | `docs/catalog/FUNCTION_CONTRACTS.md` | `913204f743d10768b5b47bcd17b545b33cd2f870` |
 | `docs/catalog/API_COMMANDS.md` | `1d4a51805a827cb171b0beb44c5c8478a36f5b1f` |
 
-## 执行与交付证据（待实际完成填写）
+## 执行与交付证据
 
-当前仅冻结合同，未实现/验收。PM负责唯一PR、独立终验/返修/合并、Issue/领域/catalog、Worker自然final/accept/archive读回和干净资源收口后才向Supervisor delivered。Worker小步提交，返回完整提交与复现入口/最小证据/真实边界，不把PR Ready或merge当最终闭环。
+Worker实际启动root、自有HOME=/root/CODEX_HOME=/root/.codex，config/auth root 0600；CLI/AppServer 0.160.0，原thread `01a0ff57-06da-76b3-bad8-4c16b539bc22`，首turn `01a0ff57-07d0-7462-aad4-6213af182799`实际Sol/xhigh、never/full。assigned detached冻结 `2a0b48b0`；PM启动事实文档 `eab7dbef`实际集成 `be4379bb`，框架main `9665da4a`实际正常merge为 `d1548591`，五份指令点名规则完整读取并回执。合同v1不变。
 
-PM规划fresh核八个Zcode公开队列均空；本包composition/生命周期/并发/enforcement属禁投范围，无独立低风险产品结果，不填队列、不等待Zcode。
+初始两个接缝已证明（尚未完整交付）：`TestTrafficRuntimeProduction`经生产Controller HTTP Push/Task/SSH/SFTP/CLI/UDS→RunAgent→官方Xray真实运行、原来源/同库策略/counter；两轮VLESS/HY2实际认证和payload进入持久累计；停止/重启Agent后实际新Core boot与首次计量；真实Push停在Stop时周期没有counter写入，完成后恢复计量。日志：assigned `.local/1805/seams.log`，保留完整运行资源 `.local/r-3365114153/`，官方Core版本26.7.28/5ca6f4b。source配对及原snapshot/独立Apply定向检查通过，精确日志 `.local/1805/source.log` / `first-build.log`。
+
+本实现由Agent整个生存期的单一goroutine消费Apply与traffic周期；成功F05收据只在该caller局部连续窗口，不提供setter/cache或跨请求Previous。独立Apply仍直接消费原service、每请求Previous=nil；配对读原manifest NodeID、原完整JSON/七字段maps、当前七字段限制与显式受保护API/Stats。缺源/旧四字段日常unavailable、既有snapshot/Apply保留。完整限制/partial停止恢复/退出证明尚在本任务继续。
+
+Reference实际读取Xray固定 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/stats/command/command.go` QueryStats与 `app/proxyman/command/command.go` 用户/handlerAPI；3x-ui固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go` RestartXray/tryHotApply。采用非reset真实累计、真实用户读取和单writer；不采用请求锁替代连续owner、不清raw账本或照搬fallback。按XUI `compiler/local_api.go` 与 `apply_raw_patch.go` 保护语义配对来源，Node不导入compiler。实际loopback业务fixture需显式Freedom `finalRules allow 127.0.0.0/8 tcp`，已通过正常typed Draft→Compiler→Push准备，未改生产Core或伪造Stats。
+
+宿主非systemd：仅本人的assigned.local脚本隔离busctl/systemctl服务管理命令，实际官方Core/PID/proc/文件/API均真实；生产unit writer在原已存在的上游smoke锁下使用初始不存在的xray.service并清理本人文件，不称宿主systemd/Bootstrap完成。Node/Client/Binding/Draft/显式A/B、canonical CLI配置与服务绑定均准备既有前提，本轮不计新增交付。其他产品原语保持只读。
