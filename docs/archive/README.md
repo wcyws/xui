@@ -5,6 +5,8 @@
 - [2026-10-03 手动接续、最大自动化与临时 Role 自评原文](2026-10-03_USER_AUTOMATIC_RESUME.md)
 - 2026-10-03 自动继任与 Draft 工作区：[本任完整用户原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5961132472)、[fresh能力选择](https://github.com/wcyws/xui/issues/1403#issuecomment-5961174589)、[PM独立验收与产品终包](https://github.com/wcyws/xui/issues/1797#issuecomment-5962009155)、[全局收口与自动接续](https://github.com/wcyws/xui/issues/1799)。只证明本次typed Draft消费与对应生命周期；当前执行仍取STATUS/DELIVERY。
 
+- 2026-10-03 自动继任与 Client/Binding 工作区：[本任完整用户原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5962284987)、[fresh能力选择](https://github.com/wcyws/xui/issues/1403#issuecomment-5962653223)、[产品与独立验收](https://github.com/wcyws/xui/issues/1801)、[全局收口与自动接续](https://github.com/wcyws/xui/issues/1803)。只证明显式身份/独立关联的网页持久化与 Compiler 消费，不代表全局 B、Node 应用或完整产品完成。
+
 ## 返回 current 链
 
 - [文档入口](../README.md)、[用户要求](../user/USER_REQUIREMENTS.md)、[原文专题](../user/USER_DIALOGUE.md)

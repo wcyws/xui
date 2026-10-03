@@ -91,7 +91,11 @@ Draft / Client / Template
 
 PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员投影，PM06 `CompileNode`消费显式Core/version/API地址、身份与raw patch，输出最终JSON/maps/验证/Trace。Compiler不读DB、不连SSH、不补身份或默认端口；neutral视图不从最终JSON反建。精确接口与验证分别由[PM05](../pm/PM05/README.md)、[PM06](../pm/PM06/README.md)维护。
 
-PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。初始Draft明确未配置，不生成业务默认。`CompilePreview`在一次短事务中通过自身GetTx和PM04 `GetTx/ListBindingsByNodeTx`冻结配置与身份，事务结束后按实际成员/协议投影并编译；直接DB查询不自动加入外包事务。缺真实Profile时保留resolver错误。
+PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
+
+PM04 的显式身份创建/按 ID 读取与完整 Binding assign 已由同库 Controller 装配及 `/clients` 消费；Binding 只经自身 repository 保存节点/入站关联与明确 Enabled，不调用 Draft patch，不隐式创建 B 策略。网页重读中心状态，用户进入原 Xray 工作区显式重新编译；保存、编译和实际 Push 各自独立。
+
+初始Draft明确未配置，不生成业务默认。`CompilePreview`在一次短事务中通过自身GetTx和PM04 `GetTx/ListBindingsByNodeTx`冻结配置与身份，事务结束后按实际成员/协议投影并编译；直接DB查询不自动加入外包事务。缺真实Profile时保留resolver错误。
 
 PM17读取服务依次调用F21 GetOrCreate和F08 ListNodeClients，返回Draft与独立NodeClients只读视图；缺行初始化version1，已有内容不变，F08失败保留已完成初始化，不承诺跨读取原子性。F03完整替换保存使用caller显式Version；F02局部保存从F21读值、替换提交组、Version加一后F22保存，两个repo调用无跨调用原子性/CAS。绑定不写回Document，保存不推进applied。
 
