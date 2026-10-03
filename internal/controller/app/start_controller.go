@@ -53,6 +53,11 @@ func StartController(ctx context.Context, controller *Controller) error {
 			return startControllerError(err)
 		}
 	}
+	if controller.nodeReset != nil {
+		if err := controller.nodeReset.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
 	if controller.dispatcher != nil {
 		controller.dispatcher.Start(childCtx)
 		defer func() { cancel(); controller.dispatcher.Shutdown() }()

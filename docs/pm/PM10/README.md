@@ -1,6 +1,8 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
-当前 integrating `PM10-1829` 的 [#1829](https://github.com/wcyws/xui/issues/1829) 已接通：Clients 明确选择一个全局 Client，显式重置 B 本周期，经 HTTP202/真实 Task、同库短事务与原 F12/SSH/CLI/UDS/Agent/官方 Core 同步当前限制，再手动读取该次结果和显式刷新账本。PM 独立验证 B 耗尽拒绝→reset 后新连接可用、disabled 仍拒绝、离线目标保中心提交和其他节点结果，以及真实嵌入 SPA/缺策略/网络失败保编辑。完整合同与最小证明见 [唯一任务](workers/client-b-reset.md#pm独立验收与交付)，[计划](PLAN.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一 [产品 PR #1830](https://github.com/wcyws/xui/pull/1830)；精确 Git、Worker 接受/自然终态/归档与资源收口回执留原 Issue/消息箱。
+[Node A读取与显式周期重置 #1831](https://github.com/wcyws/xui/issues/1831) 已通过PM独立生产验收：现Nodes按需SSH读取真实持久四scope，准确cycle/manual epoch同事务提交，同owner按当前A/最近B/本地到期实际施限；HTTP202后手动读取原Task，另行显式刷新用量。真实官方Core的新连接变化、丢回执unknown、已提交但执行失败与正常嵌入SPA均已证明。完整合同与证据见 [唯一任务](workers/node-a-traffic.md#pm独立验收与交付)，唯一 [产品PR #1832](https://github.com/wcyws/xui/pull/1832)、tracking [#715](https://github.com/wcyws/xui/issues/715)；最终合并与Worker/资源终态留原Issue/消息箱，不扩大永久ownership。
+
+已交 integrating `PM10-1829` 的 [#1829](https://github.com/wcyws/xui/issues/1829) 已接通：Clients 明确选择一个全局 Client，显式重置 B 本周期，经 HTTP202/真实 Task、同库短事务与原 F12/SSH/CLI/UDS/Agent/官方 Core 同步当前限制，再手动读取该次结果和显式刷新账本。PM 独立验证 B 耗尽拒绝→reset 后新连接可用、disabled 仍拒绝、离线目标保中心提交和其他节点结果，以及真实嵌入 SPA/缺策略/网络失败保编辑。完整合同与最小证明见 [唯一任务](workers/client-b-reset.md#pm独立验收与交付)，[计划](PLAN.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一 [产品 PR #1830](https://github.com/wcyws/xui/pull/1830)；精确 Git、Worker 接受/自然终态/归档与资源收口回执留原 Issue/消息箱。
 
 [#1827](https://github.com/wcyws/xui/issues/1827) 已将真实 Client 中心 B 周期/历史与全部节点已入账贡献接入现有 Clients 工作区；只读、不触发采集或同步。完整行为、精确 Worker 路径和独立生产证明见 [唯一合同](workers/client-traffic-read.md)，计划见 [PLAN](PLAN.md)。已交 #1823 的有限运行确认保持，边界见 [运行确认合同](../PM09/workers/runtime-confirmation.md)。
 
@@ -128,7 +130,7 @@
 
 ## Client B 账本与节点贡献读取 #1827
 
-integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。持久同步/执行展示、自动周期和Node A reset/读取仍后继；显式Client B reset已由#1829接入，不重开accepted历史。
+integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。持久同步/执行展示、自动周期仍后继；Node A reset/读取由#1831接通；显式Client B reset已由#1829接入，不重开accepted历史。
 
 PM已独立核固定产品与Worker的18个产品blob相同，亲验真实Controller/migrations/SQLite/原F11/嵌入SPA八项场景，精确大字节、周期/历史分离、全部贡献/原来源时间、空/零、真实404/DB500/停服网络错误、迟到目标/保编辑及同库重开通过。全表logical digest证明纯读不变，必要定向检查/build通过；产品合并及Worker接受/自然final/归档读回/完整ignored保全和干净资源终态只在[#1827终包](https://github.com/wcyws/xui/issues/1827)记实际事实，PM自身由Supervisor验收归档。
 
@@ -328,7 +330,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；实际Core与完整Apply限制执行已由PM08/中心Push消费，持续本地计量和限制由#1805连续owner接通。PM17 Frozen/typed revision/创建服务及PM06 Bundle builder已交，不重新开发。
 
-已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。本连续owner子片不独立证明Bootstrap或其他Agent命令；后续F11→F12、A/B管理UI和显式Client B reset分别由#1809/#1811/#1829接入，丢回执后的有限现场确认由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；单独入账不证明节点实际执行，当前F12返回逐Node事实。中心离线继续服务、恢复补账并同步限制；正新增只加当前 B cycle，#1829 reset保history/raw/水位并复用当前限制执行，自动周期和Node A reset仍缺。
+已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。本连续owner子片不独立证明Bootstrap或其他Agent命令；后续F11→F12、A/B管理UI和显式Client B reset分别由#1809/#1811/#1829接入，丢回执后的有限现场确认由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；单独入账不证明节点实际执行，当前F12返回逐Node事实。中心离线继续服务、恢复补账并同步限制；正新增只加当前 B cycle，#1829 reset保history/raw/水位并复用当前限制执行，Node A reset由#1831接入同owner，自动周期仍缺。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 

@@ -207,6 +207,8 @@ class MockApiClient implements ApiClient {
   }
 
   resetClientTraffic(clientId: string) { return unavailableApiClient.resetClientTraffic(clientId); }
+  getNodeTraffic(nodeId: string) { return unavailableApiClient.getNodeTraffic(nodeId); }
+  resetNodeTraffic(nodeId: string) { return unavailableApiClient.resetNodeTraffic(nodeId); }
   getClientTraffic(clientId: string) { return unavailableApiClient.getClientTraffic(clientId); }
   listClients(): Promise<Result<GlobalClient[]>> { return unavailableApiClient.listClients(); }
   createClient(input: CreateClientInput): Promise<Result<GlobalClient>> { return unavailableApiClient.createClient(input); }

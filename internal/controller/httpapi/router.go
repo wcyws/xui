@@ -22,7 +22,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 31
+	routerRouteCount = 33
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -30,6 +30,8 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	NodeTrafficReader      traffichttp.NodeTrafficReader
+	NodeTrafficResetter    traffichttp.NodeTrafficResetter
 	NodeBootstrapper       bootstraphttp.NodeBootstrapper
 	TrafficPolicy          traffichttp.PolicyService
 	ClientTrafficReader    traffichttp.ClientTrafficReader
@@ -66,6 +68,8 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("GET /api/v1/nodes/{id}/traffic", traffichttp.NewNodeTrafficHandler(services.NodeTrafficReader))
+	api.Handle("POST /api/v1/nodes/{id}/traffic/reset", traffichttp.NewNodeResetHandler(services.NodeTrafficResetter))
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("PATCH /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))

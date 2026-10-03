@@ -655,6 +655,25 @@ try {
   assert.match(lostReset.error.message, /unknown/);
   for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.resetClientTraffic(resetId)).ok, false);
 
+  const nodeTrafficId = 'node /?#';
+  const nodeTraffic = { node_id: nodeTrafficId, source: 'persisted_node_counters', read_at: timestamp, node: null,
+    clients: [{ scope_id: 'client', uplink_total: 7, downlink_total: 11, cycle_usage: 18, updated_at: timestamp }], inbounds: [], outbounds: [] };
+  setFetch({ ok: true, request_id: 'node-read', data: nodeTraffic });
+  const observed = await restApiClient.getNodeTraffic(nodeTrafficId);
+  assert.equal(observed.ok, true); assert.equal(observed.value.node, null); assert.equal(observed.value.clients.length, 1);
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeTrafficId)}/traffic`, { method: 'GET' }]]);
+  setFetch({ ok: true, request_id: 'node-read', data: { ...nodeTraffic, source: 'live_stats' } });
+  assert.equal((await restApiClient.getNodeTraffic(nodeTrafficId)).ok, false);
+  const nodeResetTask = { ...resetTask, kind: 'node.traffic.reset', node_id: nodeTrafficId, payload: { node_id: nodeTrafficId, outcome: 'queued', received: null } };
+  setFetch({ ok: true, request_id: 'node-reset', data: nodeResetTask }, 202);
+  assert.equal((await restApiClient.resetNodeTraffic(nodeTrafficId)).ok, true);
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeTrafficId)}/traffic/reset`, { method: 'POST' }]]);
+  setFetch({ ok: true, request_id: 'node-reset', data: { ...nodeResetTask, node_id: 'other' } }, 202);
+  assert.equal((await restApiClient.resetNodeTraffic(nodeTrafficId)).ok, false);
+  for (const client of [mockApiClient, unavailableApiClient]) {
+    assert.equal((await client.getNodeTraffic(nodeTrafficId)).ok, false);
+    assert.equal((await client.resetNodeTraffic(nodeTrafficId)).ok, false);
+  }
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

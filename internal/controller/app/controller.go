@@ -9,6 +9,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	domainbootstrap "github.com/wcyws/xui/internal/controller/bootstrap"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
@@ -27,6 +28,7 @@ import (
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
+	"github.com/wcyws/xui/internal/controller/telemetry"
 	domaintraffic "github.com/wcyws/xui/internal/controller/traffic"
 )
 
@@ -79,6 +81,7 @@ type Controller struct {
 	deployment           *domaindeployment.Service
 	bootstrap            *domainbootstrap.Service
 	clientReset          *domaintraffic.ClientResetService
+	nodeReset            *domaintraffic.NodeResetService
 	dispatcher           *domaintasks.Dispatcher
 }
 
@@ -128,10 +131,26 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domaintraffic.ClientResetTaskKind, clientReset.HandleTask); err != nil {
 		return nil, buildControllerError("client_reset_handler", err)
 	}
+	nodeReset := domaintraffic.NewNodeResetService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domaintraffic.NodeResetTaskKind, nodeReset.HandleTask); err != nil {
+		return nil, buildControllerError("node_reset_handler", err)
+	}
+	nodeTraffic := domaintraffic.NewNodeTrafficReader(nodeRepository, connectionManager, func(raw []byte) (contracttraffic.TrafficContributionSnapshot, error) {
+		observation, err := telemetry.ParseNodeSnapshot(raw)
+		if err != nil {
+			return contracttraffic.TrafficContributionSnapshot{}, err
+		}
+		if observation.Traffic.Error != nil {
+			return contracttraffic.TrafficContributionSnapshot{}, errors.New("Node traffic observation unavailable")
+		}
+		return observation.Traffic.Value, nil
+	})
 	policyService := domaintraffic.NewPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync)
 	services := httpapi.Services{
+		NodeTrafficReader:      nodeTraffic,
+		NodeTrafficResetter:    nodeReset,
 		NodeBootstrapper:       bootstrapService,
 		TrafficPolicy:          policyService,
 		ClientTrafficReader:    domaintraffic.NewClientTrafficReader(clientRepository, ledger),
@@ -171,6 +190,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		deployment:           pushService,
 		bootstrap:            bootstrapService,
 		clientReset:          clientReset,
+		nodeReset:            nodeReset,
 		dispatcher:           dispatcher,
 	}, nil
 }
