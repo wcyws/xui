@@ -30,7 +30,7 @@
 | POST | `/api/v1/clients` | C02-F26 | C09-F01 | PM04 |
 | GET | `/api/v1/clients/{id}` | C02-F27 | C09-F11 | PM04 |
 | PATCH | `/api/v1/clients/{id}` | C02-F28 | C09-F02 | PM04 |
-| DELETE | `/api/v1/clients/{id}` | C02-F29 | C09-F03 | PM04 |
+| DELETE | `/api/v1/clients/{id}` | C02-F29：bodyless，path唯一精确目标/common envelope | C09-F03：同库原子身份及全部Binding删除；HTTP200 `{client_id,affected_node_ids}`含disabled/node_id ASC/空[]，缺失404；保Draft/A-B/历史，无自动Push/F12/Task | PM04；[精确合同](../pm/PM04/workers/client-delete-workspace.md) |
 | POST | `/api/v1/clients/{id}/assign` | C02-F30 | C09-F04 | PM04 |
 | PATCH | `/api/v1/nodes/{node}/clients/{client}` | C02-F31 | C09-F05 | PM04 |
 | POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task（client.traffic.reset）；提交后原F12，原Task GET手动读本次安全结果 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |

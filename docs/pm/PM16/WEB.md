@@ -71,6 +71,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
 | `getClient(clientID)` / Clients explicit list selection or exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
 | `updateClient(clientID,patch)` / Clients independent identity editor | `PATCH /api/v1/clients/{encodeURIComponent(clientID)}`, exact optional name/email/vless_uuid/hy2_auth | `{client: original eight fields, affected_node_ids: all actual Binding node IDs including disabled}`; central save and explicit Push separate |
+| `deleteClient(clientID)` / Clients current identity confirmation | Bodyless `DELETE /api/v1/clients/{encodeURIComponent(clientID)}`; path is the only target | `{client_id, affected_node_ids}` from committed identity/all-Binding deletion, including disabled, sorted IDs or `[]`; missing 404, failed transaction retains both tables; historical data retained |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
@@ -83,7 +84,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 
 Each invocation performs one fetch. GETs are bodyless; only the independent
 Tasks list adds the fixed query above. System requests kernels only after explicit
-Node selection or manual Refresh. Clients read the list initially and after a successful create or identity save; list Refresh, row selection, create, exact-ID read and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
+Node selection or manual Refresh. Clients read the list initially and after a successful create, identity save or deletion; list Refresh, row selection, create, exact-ID read, confirmed identity deletion and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
 explicit user actions. Xray Save, Reload saved Draft, Validate, and Compile preview
 are explicit actions; validate/compile consume centrally saved data. There is no application retry, polling, replay or mock fallback.
 The REST client still delegates `getNode`, `getXrayConfig`, and rich
@@ -121,6 +122,8 @@ Contract:
   reads and production streaming are not.
 
 Client identity editing keeps per-selected-Client drafts for the page lifetime. Successful save updates the returned target and list without clearing independent Node/Binding/B inputs; failures keep editing and backend code/request_id. A lost or untrusted response leaves the save result unchecked and does not retry. Target/API/unmount changes isolate late results. The saved scope includes disabled bindings and says only this workspace did not Push this save; reopening loads central state with application unchecked. Existing Compile and Deployments navigation remains explicit. Stable ClientID/stat/created_at and Binding/A/B/history are preserved. Exact new PATCH and production proof: [PM04 #1833](../PM04/workers/client-identity-update.md#pm独立验收与交付).
+
+Client deletion confirms the currently loaded identity using ID/name/email and explains all Binding removal, retained history and explicit Push. Cancel performs no request. One explicit DELETE returns the committed ID and full related Node range; the result remains distinct from list refresh errors. Success clears only the deleted target/workspace and its page identity draft, rereads the list and keeps creation/other-target input. Failure retains the target and editing with code/request_id; an untrusted response leaves deletion unchecked without retry. Target/API/unmount changes isolate late results. No deletion action invokes F12, SSH, Task, Compiler or Push; the original Xray/Deployments links support explicit subsequent actions. New mock/unavailable deletion remains unavailable, with the old fallback retained. Exact contract and independent proof: [PM04 #1835](../PM04/workers/client-delete-workspace.md).
 
 ## Node A observation and manual reset
 

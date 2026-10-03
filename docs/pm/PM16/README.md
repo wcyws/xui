@@ -137,6 +137,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
+[#1835 全局 Client 删除](../PM04/workers/client-delete-workspace.md)接入同一 `/clients` 的真实身份确认与 bodyless DELETE：同库原子移除身份及全部独立 Binding，回真实受影响节点含disabled；缺失404，失败保目标/输入且事务不半删。其他身份/Binding、Draft、A/B和全部历史保留；成功只表示中心删除/本次未Push，原Compiler与用户显式Push消费后续保存状态。PM04负责共享集成、独立生产终验和唯一产品/Worker收口，永久owner不变，不计完整C29-F08；精确生命周期取1835/tracking830。
+
 [#1833 Client 四字段身份编辑](../PM04/workers/client-identity-update.md#pm独立验收与交付)接入现 `/clients` 与新精确 PATCH：真实中心保存/列表和按ID重读、全部实际 Binding NodeIDs 含 disabled，独立身份草稿及失败保输入不覆盖 Binding/B；原 Compile/Deployments 显式导航，中心保存与 Node 应用分开。稳定 ID/stat/created_at、Binding/A/B/历史保持，原 Compiler/Push 消费新身份；永久 PM04/PM16/PM17 owner 不变，不计完整 C29-F08。唯一产品 PR 与正式 Worker 生命周期只取 [#1833](https://github.com/wcyws/xui/issues/1833) / [tracking830](https://github.com/wcyws/xui/issues/830)。
 
 [#1825 全局 Client 列表](../PM04/workers/client-list-workspace.md) 由 integrating PM04 接通 production `listClients()` 与 `/clients`：同库完整八字段集合、ID 升序、真实空/加载/错误；行只显示 ID/name/email，选择实际 ID 仍经原 Get 进入原身份/Binding/B。首次、显式刷新、创建成功重读，列表失败/刷新保当前目标与全部输入，迟到请求隔离，无自动选择/Push/poll。PM 已亲验正常 executable 嵌入 SPA/HTTP/SQLite 的网页创建、刷新、同库进程/页面重开、不同 ID 目标与真实错误保输入，见[独立验收](../PM04/workers/client-list-workspace.md#pm独立验收与交付)。身份Update由#1833接入；身份删除、Binding partial/删除与完整流量管理仍缺，不计完整 C29-F08；永久 owner 仍 PM16，精确生命周期取 [1825](https://github.com/wcyws/xui/issues/1825)。

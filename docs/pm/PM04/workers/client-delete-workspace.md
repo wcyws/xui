@@ -1,6 +1,6 @@
 # 全局 Client 删除工作区
 
-合同 v1，2026-10-04；能力任务 [#1835](https://github.com/wcyws/xui/issues/1835)，领域 [tracking830](https://github.com/wcyws/xui/issues/830)。integrating PM04-1835 直属 SUPERVISOR，永久 PM04/PM16/PM00/PM17 ownership 不变。完整授权源：`/work/xui/.local/supervisor-client-delete-20261004/assignment.md`。无获准未交债。
+合同 v1（metadata684/685补授），2026-10-04；能力任务 [#1835](https://github.com/wcyws/xui/issues/1835)，领域 [tracking830](https://github.com/wcyws/xui/issues/830)。integrating PM04-1835 直属 SUPERVISOR，永久 PM04/PM16/PM00/PM17 ownership 不变。完整授权源：`/work/xui/.local/supervisor-client-delete-20261004/assignment.md`。无获准未交债。
 
 ## 可验收结果与边界
 
@@ -14,11 +14,15 @@
 
 唯一正式 Worker 标识 `WORKER-PM04-1835`，父 `PM04-1835`；分配 cwd `/work/xui/.worktrees/worker-pm04-client-delete-1835`，detached 于包含本任务的冻结提交，返回小步提交，不另建产品分支/PR。初始选择 `gpt-6.1-sol/xhigh`：同库删除与节点范围原子性、历史保全及 React 目标/迟到响应隔离需同一结果判断，按 DELIVERY 在允许档位内选择；以实际启动回执确认生效，不把选择当运行事实。正式配置、启动与终态入口随后落 Issue/tracking。
 
+本次已核正式 Worker thread `01a1041f-dcd4-7770-8844-47bfb715a497` / 非空 turn `01a1041f-dd95-7ff1-8be8-d3363f704feb`，实际 Sol/xhigh、never/full、rollout_exists=true、独立cwd过滤列表可见，授权 detached `a07c2fdf`。原始创建与可见回包在 PM assigned `.local/pm04-client-delete-1835/{worker-created,worker-visible}.json`；未预写Worker终验或产品交付。
+
 统一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`。首次 status、重要 checkpoint、attention→原目标处理→handle、暂停/恢复及自然返回只引 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)、[DELIVERY](../../../core/DELIVERY.md)。不 register 第二箱，不用辅助 agent 冒充正式 Worker。Worker 首次真实 SQLite→service→HTTP 集成证据 checkpoint 给 PM，继续授权工作；PM 冻结及首次能力级集成 checkpoint 给 SUPERVISOR。无 blocker 不等审批；只等下级时自然结束 turn。
 
 PM 独占本任务文档、全部 current/catalog、共享 app/router、唯一产品 PR、独立终验/merge/Issue/tracking/Worker 接受归档与资源收口。Worker 只写下述产品子集与自有 `.local` 证据，不写 shared composition 或文档。涉及普通合同纠正由 PM 原位发布版本并给 Worker 精确取版回执；跨域冲突或未授权业务代码/fallback 删除沿 Worker→PM→SUPERVISOR 上报，不能自行扩大。
 
 启动按 [docs/README](../../../README.md) 完整 USER_REQUIREMENTS/DELIVERY→本 Worker route；适用 PRODUCT 的“高级配置与用户身份”“中心保存与节点应用”“两层流量与限制”“流量计数清零语义”，ARCHITECTURE 总体/依赖方向/单一生成路径，catalog 本题 F14/F03/F29 和直接 F19/F01/F02/F03/C00-F04/C29-F08。Worker 不读/管理/等待 Zcode。
+
+PM已实读原assignment的metadata684/685增量：仅补C09-F03与C01-F14 standalone→既有C01-F02 WithTx及其source/mirror直接caller/edges；F14 DeleteTx不自开事务。既有F02其余合同/owner/points/paths不变，同一产品PR/catalog提交落实；无产品合同变化，不为元数据重跑产品。指令/实际assignment hash与落实commit取1835/PM assigned `.local/pm04-client-delete-1835/metadata-684-685.json`。
 
 ## 精确输入、返回与错误
 
