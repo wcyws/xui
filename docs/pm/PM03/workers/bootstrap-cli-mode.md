@@ -50,3 +50,26 @@ FAIL
 ```
 
 实现参考实际读取固定Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` [install_file](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh#L455) 的 `install -m 755`；采用显式权限的安装语义，保持现Go独占创建与安装归属流程。实际本机Go1.25.0 `os.OpenFile`文档明确perm在umask之前，`File.Write`短写已返回error；无需新增短写检查/安装抽象。
+
+## Worker GREEN 固定提交与交付边界
+
+RED固定提交 `08d2442f57edd6cd83ef57a4b29034d6dfcefd0b`；GREEN生产提交 `bd4e5c0e4bd6bac7a9c0bdc493fa08499f7d00ce`，同一测试字节未改。生产仅在新建CLI的 `f.Write(data)` 成功之后增加 `f.Chmod(0755)`，继续 `errors.Join(err, f.Close())`；write失败跳过chmod，chmod和close真实错误均保留。已存在同digest文件原样返回，未知/不同文件拒覆盖和所有其他Bootstrap行为不改，无业务删除。
+
+同一回归命令通过，原始输出在本Worker `.local/bootstrap-cli-mode/green.log`：
+
+```text
+=== RUN   TestManagedBootstrapCLIUmask077
+    core_bootstrap_test.go:116: xnode bootstrap-managed --json: umask=077 target=/usr/local/bin/xnode mode=0755 phase=install outcome=failed actions=[verified-assets installed-cli]
+--- PASS: TestManagedBootstrapCLIUmask077 (2.03s)
+PASS
+ok      github.com/wcyws/xui/cmd/xnode    2.043s
+```
+
+现有最小相关包检查 `go test -mod=readonly -count=1 ./cmd/xnode ./internal/node/install` 通过，日志 `.local/bootstrap-cli-mode/checks.log`：
+
+```text
+ok      github.com/wcyws/xui/cmd/xnode    7.143s
+ok      github.com/wcyws/xui/internal/node/install    0.252s
+```
+
+累计只有两代码路径及本task追加证据；`git diff --check`通过。最终证据提交仅改本task，产品树等于上述GREEN生产提交，不因文档重复测试。Worker返回顺序提交及终包exact HEAD到原PM消息箱后自然final，不创建PR/repo/发行、不操作宿主服务或原Debian VM。此结果只交付权限修复；新公共H/R/版本、真实HTTP同次权限断言和完整能力收口仍由PM独立完成。
