@@ -24,7 +24,11 @@ out_dir="$repo_root/.local/releases/$tag"
 gh api --method POST repos/wcyws/xui/git/refs -f "ref=refs/tags/$tag" -f "sha=$expected_commit" >/dev/null
 gh release create "$tag" --repo wcyws/xui --verify-tag --draft --prerelease --latest=false \
  --title "$tag" --notes "XUI Node artifacts built from $expected_commit. Candidate pending Bootstrap acceptance." "$out_dir/"*
-gh api "repos/wcyws/xui/releases/tags/$tag" > "$out_dir/release-draft.json"
+# The by-tag endpoint only resolves published releases. Authenticated release
+# listing includes drafts for a publisher; require one exact tag, then read ID.
+release_id=$(gh api 'repos/wcyws/xui/releases?per_page=100' --paginate --jq ".[] | select(.tag_name == \"$tag\") | .id")
+[[ $release_id =~ ^[0-9]+$ ]] || { printf 'expected one release ID for exact tag\n' >&2; exit 1; }
+gh api "repos/wcyws/xui/releases/$release_id" > "$out_dir/release-draft.json"
 python3 - "$out_dir" "$tag" <<'PY'
 import hashlib,json,pathlib,sys
 root=pathlib.Path(sys.argv[1]);r=json.loads((root/'release-draft.json').read_text())

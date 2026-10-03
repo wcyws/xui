@@ -357,3 +357,11 @@ PM 消息 `pm03-1813-managed-proof-005` 确认修复后的本地资产组合在 
 catalog只更新冻结36行授权字段和对应镜像、追加20条实际consumer边；owner/name/points及旧有效边未改。路径审计在67+明确补授1范围，initial_counter.go无diff；PM03 README/STATUS留PM独立维护。Node/Controller关键验证日志位于Worker `.local/bootstrap-proof/`，最终正式资产/HTTP→SSH自下载/systemd/Push接续验收由PM记实。
 
 最终回执自查补正：持有owner后，只要start_attempted已落盘，后续任意失败（包括记录配置hash失败）统一保unknown；已完成的checker、Core start、enable、health/snapshot在各自成功点立即追加动作，不因后续失败丢失实际步骤。`go test ./cmd/xnode ./internal/controller/bootstrap` 定向通过。
+
+### 正式发行 draft 查询返修（pm03-1813-publish-fix-009）
+
+PM 在固定集成 H `b737c019` 执行 `publish.sh v0.1.0 H` 后，精确tag、draft和六资产已创建，但 `GET /releases/tags/v0.1.0` 对未公开draft返回404，脚本在公开前停止。该候选未安装到Node；v0.1.0及资产原样保留诊断，不重跑或替换。此为实际平台边界，不能算正式发行成功。
+
+按[GitHub Releases API](https://docs.github.com/en/rest/releases/releases)与本机 `gh api --help`，脚本最小改为认证 `GET releases?per_page=100 --paginate` 精确tag匹配唯一数字ID，再 `GET releases/{id}`，随后仍核draft/tag和六资产本地size/SHA256，最后才公开。clean H、新tag及不覆盖门槛未变。
+
+Worker只执行从修后脚本抽取的两个GET片段，真实读取v0.1.0得到ID `402412660`、draft=true及预期六资产/API SHA256；语法与diff检查通过，未执行任何发布/编辑。只读证据在 `.local/bootstrap-proof/draft-read-proof.log`。PM集成新H后用全新v0.1.1发行，旧候选不变。
