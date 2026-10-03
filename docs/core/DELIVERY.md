@@ -45,7 +45,7 @@ Supervisor/PM 提示链接 Zcode 对应职责。不要复制整套规则、全�
 
 - `active` 是工具活动状态；`idle/notLoaded/timeout` 不证明失败或任务完成。服务端接受指令、Role显式received/handled回执、turn结束、delivered交付、上级accepted验收是不同事实，不能互相推定；尚未最终返回/异常待处理的任务占原槽。
 - 创建者核真实 threadId、非空 turn、model/effort、权限、环境、cwd/HEAD及列表可见性；PM 在 README/tracking 记 Worker 启动回执。未 materialize 记待核验，不冒报 Active/失败。
-- 正常只读消息箱摘要、回执与最终包，用工具等待阻塞、待裁决或交付；明确异常/证据不足才定向读原会话最新turn或所需items，不默认读取全部聊天、命令和探索过程。桌面缓存冲突时以同一App Server直接结果核对；只有确认conflict/interrupted/systemError且工作未完成才保全原链并处理恢复，查询错误/暂时idle不触发重派。
+- 正常只读消息箱摘要、回执与最终包，用工具等待阻塞、待裁决或交付；明确异常/证据不足才定向读原会话最新turn或所需items，不默认读取全部聊天、命令和探索过程。桌面缓存冲突时以同一App Server直接结果核对。conflict/interrupted/systemError，或摘要与已合并产品/下级终态矛盾且定向核查确认没有执行剩余收口时，由直接管理者处理原链；`active/error=null`本身不证明业务在推进。查询错误、暂时idle或仅等待时间长不触发中断/重派。恢复核实际版本、路径和任务变化后只做剩余项，不重载未变的全部启动材料、不重复已验产品或重建角色。
 - PM 是 Worker 唯一控制者，包括联系、继续、停止、恢复、替换和验收。PM 未返回时 Supervisor 先读 PM 摘要/消息箱，确认异常后处理原 PM lifecycle，由 PM 处理 Worker。
 - PM 能力目标内的中间任务/PR完成，用 `status` 更新结果和证据，继续原 PM；Worker 的独立任务照常最终交付、验收和归档。PM 仅在整个获派能力目标完成时 `delivered`，Supervisor 核验后 `accept` 并归档；已 accepted 的 Role 不再接收或发出新指令、继续报告、创建下级或自身继任，不能逐 PR accept PM 后再续派。原证据查询和必要收口继续允许。
 - 自然 completed 且已返回结果进入验收/收口，不恢复重做。额度/token/usage-limit 的原链等待和“继续”语义按 [GITHUB](GITHUB.md#分支生命周期与回收)。
@@ -73,7 +73,8 @@ Worker 的单位是**一个可验收结果**，可包含多个 Function、同一
 - 执行或通信使范围发生变化时，按[用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)判断新增工作的依据，并核原目标、ownership、调用链与文档影响；普通技术先按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)自主解决。下级发现上级指派/冻结与当前要求、职责、框架或 spec 冲突，暂停该冲突部分并沿原链纠正，其他独立工作继续；冻结本身不是覆盖上位要求的授权。已解决的偏移原位修正任务与相关 current，并同步实际版本，不只留一句提醒。
 - Worker 发现错误前提时给出原假设、实际证据、影响与最小调整建议。原范围技术选择/冻结修正由 PM 决定；跨目标优先级/ownership由Supervisor决定；关键业务行为或未授权删除才请用户。需要独立判断时用Reviewer；有新证据可以继续讨论，无新证据不反复转述提醒，处理结果必须落回原任务。
 - 完成时按同一范围判断修改链、调用和数据流闭环、主流程与产品含义相符、没有无意义代码，文档及下游交接完整。普通 CRUD/adapter 用编译、smoke 或调用方证据；Compiler/Apply/Counter/Quota/恢复等只证明核心状态转换。PM 独立检查 diff 与实际生产 provider/consumer，亲验约定关键路径，不能仅接受 Worker 的 PASS 文本、测试名或模拟成功。必要证据满足即收口，已验代码未变且仅补文档不重跑产品测试；不因换 Role 重开范围或重跑全部矩阵。
-- Supervisor 判断实际成果是否兑现能力目标；连续成果不推进生产入口、同题返修或管理往返不断增加时，调整目标/粒度/owner，必要时定向Reviewer。证据矛盾、边界不清或价值可疑时定向查已提交代码，不默认全文重读底层链或复跑产品终验。Reviewer只判断被指派的问题，不增加常驻审批层。
+- Supervisor 判断实际成果是否兑现能力目标；连续成果不推进生产入口、同题返修或管理往返不断增加时，调整目标/粒度/owner，必要时定向Reviewer。核已提交冻结合同一次，交付时核真实能力短包；中间普通阶段变化不触发重新读代码或提前做第二遍验收。证据矛盾、合同变化、边界不清或价值可疑时才定向补查，不复跑产品终验。
+- 后继选题先读取最近有效比较的结论、依据版本、未决前提及owner，再对fresh main、相关Issue/PR/Role和受影响provider/consumer核变化。已成立且证据未变的判断引用一次；新交付解除了哪个前提、剩余哪个问题必须说清。既有比较不存在、相关证据失效或确有未决跨域问题时才扩大调查/定向Reviewer；换任、一个PR完成或队列为空本身不触发全局重选。Reviewer只回答本次未决问题，不增加常驻审批层；旧候选和旧SHA仍不构成新派工授权。
 
 跨 PM 普通接口由双方直接对齐，短交接写 provider、consumer、类型/示例、兼容边界及owner；只有共享架构/ownership冲突才用Reviewer。
 [PM目录](../routes/PM_INDEX.md)与[阶段/纵向链](DELIVERY_STAGES.md)按调度需要读，不是默认全量上下文。
@@ -83,7 +84,7 @@ Worker 的单位是**一个可验收结果**，可包含多个 Function、同一
 - 每个 Role 在自身 ownership/允许路径内维护 current、route/index、有效历史和交接：先理解相关全文与引用，删过时/错误/冗余，保留有效合同、必要证据及用户原文；归档语义见[索引维护规则](../archive/README.md#维护规则)。跨路径问题给 owner 精确位置和影响，不静默忽略、不越权。
 - 用户重要表达同轮保全一次并索引；稳定裁决进入对应canonical。STATUS只保存当前控制状态、能力缺口/owner与保全入口；PM current/catalog保存完整有效合同。更新时替换失效状态，不追加逐轮SHA/取版/验收流水。任务保存本次差异和证据入口；日志与历史事实在Issue/PR或archive按需读取，不进入通用启动链。
 - 影响在途行为、权限或接口的文档发布后立即沿原 Role 链通知，依赖工作前实际fetch/read/集成并回执；普通证据追加随交付发布，不打断无关分支。细节只认 [GITHUB同步](GITHUB.md#相关文档的及时同步)。
-- Supervisor 收口自身全局文档的唯一Issue/branch/PR并核下级生命周期，不包办领域内容。Reviewer整理本次分析及精确owner建议；获明确路径授权才落盘。PM维护领域README/PLAN、tracking、Worker/PR状态与下游；Worker维护任务/Function证据，超权限索引交PM。
+- Supervisor在派遣时将本能力必要的全局事实、接口说明与精确catalog字段一并授权integrating PM同产品PR更新，共享文件保持单写者，永久owner不变；独立全局裁决/通用框架变更才另有Supervisor文档任务。产品与生命周期的记录位置只见[GITHUB](GITHUB.md#分支与-pr)。Reviewer整理本次分析及精确owner建议；获明确路径授权才落盘。PM维护领域README/PLAN、tracking、Worker/PR状态与下游；Worker维护任务/Function证据，超权限索引交PM。
 - 普通产品 PR 由 integrating PM 验收/合并，收口 Issue、领域文档、Worker 与其分支/干净工作树；Supervisor管理 PM/Reviewer 结束。文档任务由指定集成者收口，参与总PR仅提交不等于获准合并。具体唯一性与回收见 GITHUB。
 
 ## 空闲、等待与唤醒
@@ -97,7 +98,7 @@ Worker 的单位是**一个可验收结果**，可包含多个 Function、同一
 
 ## 状态汇报与高层核对
 
-所有Role在实际阶段变化时更新短状态，收到临时指令后明确回执；阻塞、待裁决、交付时主动报告。正常执行和空闲均不定时通知，无变化不重复写状态。
+所有Role在实际阶段变化时更新短状态，收到临时指令后明确回执；阻塞、待裁决、交付时主动报告。正常执行和空闲不另设项目定时通知，无变化不重复写消息箱状态；宿主强制的进度输出与项目等待的边界见[通信操作](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，不把它当成新的业务事件。
 消息只进入直接上级的持久收件箱，不启动父任务。上级查看不等于处理，处理消息不等于验收；交付后由直接上级核真实成果再登记验收。
 无直接上级的Supervisor在消息箱更新自身短状态，裁决请求和最终交付仍在用户任务中报告。
 
