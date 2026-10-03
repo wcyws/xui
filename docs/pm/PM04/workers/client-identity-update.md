@@ -1,6 +1,6 @@
 # 全局 Client 身份编辑与显式 Push
 
-合同 v1，2026-10-04；Issue [#1833](https://github.com/wcyws/xui/issues/1833)，[tracking830](https://github.com/wcyws/xui/issues/830)。 integrating PM04-1833，直属 SUPERVISOR；永久 PM04/PM16/PM17 ownership 不变。授权源为 `/work/xui/.local/supervisor-client-update-20261004/assignment.md`。
+合同 v2，2026-10-04；Issue [#1833](https://github.com/wcyws/xui/issues/1833)，[tracking830](https://github.com/wcyws/xui/issues/830)。 integrating PM04-1833，直属 SUPERVISOR；永久 PM04/PM16/PM17 ownership 不变。授权源为 `/work/xui/.local/supervisor-client-update-20261004/assignment.md` v2（decision675）。
 
 ## 可验收结果与范围
 
@@ -55,7 +55,7 @@ C01-F13 提供完整实体 `Update(ctx, GlobalClient)` 与 caller-owned `UpdateT
 
 除此之外不写产品/文档；所有自有 ignored/cache/依赖/fixture/Reference 副本在 assigned `.local`。精确 allowlist JSON 由 PM 生成于启动目录。小步完成验证即提交，报告 commit/paths/验证/反证，不 merge/关闭/回收自身工作区。
 
-PM 另独占授权 app/controller.go、httpapi/router.go/router_test.go、新增 app/client_update_integration_test.go；PM04 README/PLAN/本任务，PM16 README/WEB.md 新 consumer、PM17 README 原 compiler 消费、STATUS 其余编辑 Update 事实、ARCHITECTURE 新装配；四 catalog 文件只改本链 source/mirror/双向直接 edges/API。永久 owned paths/counts/points/modulemap 和其他契约不改。
+PM 另独占授权 app/controller.go、httpapi/router.go/router_test.go、新增 app/client_update_integration_test.go；PM04 README/PLAN/本任务，PM16 README/WEB.md 新 consumer、PM17 README 原 compiler 消费、STATUS 其余编辑 Update 事实、ARCHITECTURE 新装配；四 catalog 文件只改本链 source/mirror/双向直接 edges/API。永久 owned paths/counts/points/modulemap 和其他契约不改。 v2 精确补授仅增加 C09-F02 debug_event/MD Result-debug 的实际保存事实纠正，以及 C01-F13/F19 name/MD heading 追加实际 Tx 签名和必要直接锚点同步；不增 Function、不改原接口/ID/owner。此为 PM 文档元数据授权，Worker 实现合同及 allowlist 不变。
 
 ## Reference 与旧成果
 
@@ -78,3 +78,17 @@ PM 在最终 fixed product head 独立审 diff/allowlist/装配和正常 executa
 PM 对身份变化做原生产 Push 的核心转换证明，使用合法隔离验证输入/真实官方 Core与明确披露 system-manager fixture，不启动保全 VM，不重跑 #1831/自治/Bootstrap/unknown 全历史。原 applied/历史快照只随真实显式 Push 事实推进，不由身份保存伪造。fixture 及证据全放 assigned `.local`，凭据不进截图/公开日志或终包。
 
 唯一产品 PR 与 current/catalog 同轮→PM 独立接受 fixed head→merge→Issue/tracking/current→Worker delivered/自然 final、PM accept、精确 archive 及列表读回、全 ignored 逐项保全和 normal 干净工作树回收→PM 全能力 delivered 后自然 final。PM 自己的 accept/archive/ignored保全由 Supervisor，不等 accept、不自归档。具体最终 SHA/turn/归档/资源记录在 Issue/终包，current 不预写未来事实。
+
+## PM独立验收与交付
+
+PM 实施与首次独立验收产品代码 `c67edb0c9ce9b7f09be9fdcc7f1e7ad6396e8c99`；唯一 Worker final `abf548592002ee58fe60a5210a43d704e68e9c03` 的四个 allowlist 提交已依次承接。合同 v2 已实读 assignment decision675 补授；catalog 仅改指定直接链，534 Function/永久 owner/points/owned paths 不变，11 行 source/mirror 全字段和六条新增双向直接边逐项核对通过。
+
+PM 定向检查 domain/store/HTTP/router/app 全真实 migrated SQLite public seam：四字段/partial、稳定 ID/stat/created_at、真实 UNIQUE 与关联 decode/commit 失败回滚、原八字段 Get/List/同库重开；新 route count34、common errors/cause/writer。原 PreviewService 在同 DB 短事务产生真实 VLESS UUID 与 HY2 auth JSON 和稳定 maps，未改 Compiler/Push 源码。Web 身份编辑/整页/REST 三个直接验证及 TypeScript/生产 Vite build 通过。命令与安全结果留 PM assigned `.local/pm04-1833/{pm-integration-test.log,pm-web-test.log,pm-web-typecheck.log,pm-web-build.log,catalog-audit.json}`。
+
+PM 本人运行正常 `cmd/xpanel-controller` executable 的原嵌入 SPA→浏览器→真实 HTTP/SQLite；实际既有 Client、两个真实 Binding（一个 disabled）。真实 409 唯一冲突保输入/code/request_id，修正后四字段保存、列表及目标 Get 一致；未提交 Node/Binding/B 输入保持，两个 Client 草稿切换/列表刷新保持且另一目标未写。保存回包列全真实节点，不宣称新身份已应用；正常进程停止/同库重启、新页面明确选择后四字段仍在且应用未核对。
+
+真实运行转换复用原 HTTP202/Task→SSH/SFTP→构建的原 xnode CLI→UDS→同 NodeDB 的连续 Agent→官方 Xray `26.7.28 / 5ca6f4b`（SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`）。先显式 Push 旧身份 R0，中心编辑后真实旧 VLESS 连接仍可用、新凭据拒绝；原 Compiler 已生成新凭据/稳定统计 maps。保存期间完整 SSH 请求计数、SFTP/Apply/snapshot、Task 数、Node active config、applied、Binding/A/B政策与账本/history/raw 均保持。再原显式 Push R1 succeeded/applied，旧凭据拒绝、新凭据真实 TCP echo 可用；R0 immutable Bundle 未改。
+
+隔离边界明确：服务管理命令使用原合法 system-manager fixture，真实启动/停止官方 Core、读取真实 PID/API；不是宿主 systemd/Bootstrap 或保全 VM 验收。正常 Controller 原生产 polling 完成首次观察后，在本次保存窗口实核没有新 SSH；未改 scheduler。Agent 使用已支持的显式一小时采集间隔，周期没有作为成功证据。验证 overlay 只载入该 fixed source 的 Vite assets 与本地测试 verifier/SSH 请求计数观察，不替换任何产品 service、router、provider、Compiler 或 Push。浏览器没有 route mock；修复本地 TMPDIR 下 Chromium shared-memory 权限失败后使用原 `/dev/shm` 临时内存，实际缓存/fixture/产物仍在 assigned `.local`。只截无凭据的 Client 列表。
+
+生产证据 `.local/pm04-1833/live-proof.log` 和 `.local/t/u-677575798/{proof.json,browser-proof.json,saved-list.png,controller.log,browser.log}`；验证代码、assets overlay、真实 executable/Core 和全部尝试树均保留在本人 assigned `.local`。最终产品 PR exact-head 接受、merge、Issue/tracking830、Worker 自然 final/accept/archive 列表读回及全 ignored 保全 normal 回收以 [#1833](https://github.com/wcyws/xui/issues/1833)/[tracking830](https://github.com/wcyws/xui/issues/830) 最终回执为准，不预写未来状态。PM 自身资源由 Supervisor 接受保全，不自归档。

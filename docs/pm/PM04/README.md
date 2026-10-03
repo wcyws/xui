@@ -123,8 +123,9 @@
 | C09-F08 | [ListNodeClients 身份视图](workers/C09-F08.md) | [#846](https://github.com/wcyws/xui/pull/846) |
 | C02-F26 / C02-F27 | [POST client](workers/C02-F26.md) / [GET client](workers/C02-F27.md)，均含真实装配 | [#1059](https://github.com/wcyws/xui/pull/1059) / [#1055](https://github.com/wcyws/xui/pull/1055) |
 | C09-F04 / C02-F30 / C29-F08身份关联子集 | [真实Client/Binding网页、同库保存重读与Compiler消费](workers/client-binding-workspace.md#pm独立验收与交付) | [#1802](https://github.com/wcyws/xui/pull/1802) |
+| C01-F13 / C09-F02 / C02-F28 / C29-F08身份编辑子集 | [真实四字段持久编辑/全部绑定范围/原Compiler与显式Push转换](workers/client-identity-update.md#pm独立验收与交付) | [#1833唯一产品记录](https://github.com/wcyws/xui/issues/1833) |
 
-本表之外的 Client 更新/删除、独立绑定Get/Delete、partial绑定编辑服务与其余REST adapters尚未交付。全局列表已由 #1825 交付；本次身份更新只按 #1833 推进。完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，只有 #1825 明确授权的 206/207 在成果完整承接后收口，其他旧栈保全。
+本表之外的 Client 删除、独立绑定Get/Delete、partial绑定编辑服务与其余REST adapters尚未交付。全局列表已由 #1825 交付；四字段身份更新及现Compiler/Push消费由 #1833 接通。完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，#1825 的 206/207 与本题 #1833 的 202/203 仅在各自成果完整承接后收口，其依赖所需旧 ref/head 均保全，其他旧栈不处理。
 
 ### C01-F19 下游交接
 

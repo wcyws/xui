@@ -70,6 +70,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `listClients()` / Clients initial/explicit Refresh/create-success read | Bodyless `GET /api/v1/clients`, no query | Complete eight-field GlobalClient array, ID ascending, empty `[]`; identification rows show only ID/name/email |
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
 | `getClient(clientID)` / Clients explicit list selection or exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
+| `updateClient(clientID,patch)` / Clients independent identity editor | `PATCH /api/v1/clients/{encodeURIComponent(clientID)}`, exact optional name/email/vless_uuid/hy2_auth | `{client: original eight fields, affected_node_ids: all actual Binding node IDs including disabled}`; central save and explicit Push separate |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
@@ -82,7 +83,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 
 Each invocation performs one fetch. GETs are bodyless; only the independent
 Tasks list adds the fixed query above. System requests kernels only after explicit
-Node selection or manual Refresh. Clients read the list initially and after a successful create; list Refresh, row selection, create, exact-ID read and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
+Node selection or manual Refresh. Clients read the list initially and after a successful create or identity save; list Refresh, row selection, create, exact-ID read and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
 explicit user actions. Xray Save, Reload saved Draft, Validate, and Compile preview
 are explicit actions; validate/compile consume centrally saved data. There is no application retry, polling, replay or mock fallback.
 The REST client still delegates `getNode`, `getXrayConfig`, and rich
@@ -118,6 +119,8 @@ Contract:
   exists only in the explicitly injected mock provider; production delegates it
   to `unavailableApiClient`. Ordinary TaskRecord REST is connected, but rich Task
   reads and production streaming are not.
+
+Client identity editing keeps per-selected-Client drafts for the page lifetime. Successful save updates the returned target and list without clearing independent Node/Binding/B inputs; failures keep editing and backend code/request_id. A lost or untrusted response leaves the save result unchecked and does not retry. Target/API/unmount changes isolate late results. The saved scope includes disabled bindings and says only this workspace did not Push this save; reopening loads central state with application unchecked. Existing Compile and Deployments navigation remains explicit. Stable ClientID/stat/created_at and Binding/A/B/history are preserved. Exact new PATCH and production proof: [PM04 #1833](../PM04/workers/client-identity-update.md#pm独立验收与交付).
 
 ## Node A observation and manual reset
 
