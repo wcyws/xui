@@ -36,6 +36,7 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/security"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
 	"golang.org/x/crypto/ssh"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
@@ -583,6 +584,7 @@ type eligibilityNode struct {
 	env                                                              []string
 	agentPID                                                         int
 	traces                                                           []*exec.Cmd
+	launcher                                                         io.WriteCloser
 }
 
 func newEligibilityNode(t *testing.T, root, id, binary, cli, agentExecutable string) *eligibilityNode {
@@ -607,7 +609,7 @@ func newEligibilityNode(t *testing.T, root, id, binary, cli, agentExecutable str
 	pushWriteFile(t, filepath.Join(n.root, "agent-config/config.json"), []byte(fmt.Sprintf(`{"traffic_interval":"200ms","state_db_path":%q,"ipc_socket_path":%q,"core":{"type":"xray","api_address":%q}}`, n.dbPath, n.socket, n.api)))
 	pushWriteFile(t, n.active, []byte(`{"outbounds":[{"protocol":"freedom"}]}`))
 	preparePushServiceTools(t, n.root, binary, n.active, n.api)
-	n.env = append(os.Environ(), "PROOT_NO_SECCOMP=1", "GODEBUG=asyncpreemptoff=1", "PATH="+n.root+":"+os.Getenv("PATH"), "XUI_PUSH_SERVICE_ROOT="+n.root, "XUI_PUSH_API="+n.api)
+	n.env = append(os.Environ(), "PATH="+n.root+":"+os.Getenv("PATH"), "XUI_PUSH_SERVICE_ROOT="+n.root, "XUI_PUSH_API="+n.api)
 	n.db, err = statecore.OpenStateDB(n.dbPath)
 	if err != nil {
 		t.Fatal(err)
@@ -633,7 +635,7 @@ func newEligibilityNode(t *testing.T, root, id, binary, cli, agentExecutable str
 			_ = syscall.Kill(pid, syscall.SIGKILL)
 		}
 		for _, trace := range n.traces {
-			_ = trace.Process.Signal(syscall.SIGTERM)
+			_ = syscall.Kill(-trace.Process.Pid, syscall.SIGTERM)
 		}
 		n.db.Close()
 	})
@@ -642,34 +644,44 @@ func newEligibilityNode(t *testing.T, root, id, binary, cli, agentExecutable str
 }
 func (n *eligibilityNode) start(t *testing.T) {
 	t.Helper()
-	log, err := os.OpenFile(filepath.Join(n.root, "agent.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { log.Close() })
-	process := exec.Command("proot", "-b", filepath.Join(n.root, "units")+":/etc/systemd/system", "-b", filepath.Join(n.root, "agent-config")+":/etc/xui/agent", n.agentExecutable)
-	process.Env = n.env
-	process.Stdout = log
-	process.Stderr = log
-	if err := process.Start(); err != nil {
-		t.Fatal(err)
-	}
-	n.traces = append(n.traces, process)
-	go func() { _ = process.Wait() }()
-	pushWait(t, func() bool { _, err := os.Stat(n.socket); return err == nil })
-	children, err := os.ReadFile(fmt.Sprintf("/proc/%d/task/%d/children", process.Process.Pid, process.Process.Pid))
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, child := range strings.Fields(string(children)) {
-		pid, _ := strconv.Atoi(child)
-		argv, _ := os.ReadFile(fmt.Sprintf("/proc/%d/cmdline", pid))
-		if bytes.Equal(bytes.Split(argv, []byte{0})[0], []byte(n.agentExecutable)) {
-			n.agentPID = pid
+	if n.launcher == nil {
+		log, err := os.OpenFile(filepath.Join(n.root, "agent.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
+		if err != nil {
+			t.Fatal(err)
 		}
+		t.Cleanup(func() { log.Close() })
+		// Keep the mapping tracer alive across Agent lifetimes so its real Core
+		// descendants retain the same /proc executable translation on restart.
+		process := exec.Command("proot", "-b", filepath.Join(n.root, "units")+":/etc/systemd/system", "-b", filepath.Join(n.root, "agent-config")+":/etc/xui/agent", "/bin/sh", "-c", `while read -r start; do "$1" & agent=$!; echo "$agent" > "$2"; wait "$agent"; done`, "agent-fixture", n.agentExecutable, filepath.Join(n.root, "agent-pid"))
+		process.Env = n.env
+		process.Stdout, process.Stderr = log, log
+		process.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+		n.launcher, err = process.StdinPipe()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := process.Start(); err != nil {
+			t.Fatal(err)
+		}
+		n.traces = append(n.traces, process)
+		t.Cleanup(func() { n.launcher.Close() })
+		go func() { _ = process.Wait() }()
 	}
-	if n.agentPID == 0 {
-		t.Fatalf("real Agent child identity missing: tracer=%d children=%s", process.Process.Pid, children)
+	if _, err := fmt.Fprintln(n.launcher, "start"); err != nil {
+		t.Fatal(err)
+	}
+	pushWait(t, func() bool { _, err := os.Stat(n.socket); return err == nil })
+	rawPID, err := os.ReadFile(filepath.Join(n.root, "agent-pid"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	n.agentPID, err = strconv.Atoi(strings.TrimSpace(string(rawPID)))
+	if err != nil || n.agentPID <= 0 {
+		t.Fatal("real Agent child PID missing", err)
+	}
+	argv, err := os.ReadFile(fmt.Sprintf("/proc/%d/cmdline", n.agentPID))
+	if err != nil || !bytes.Equal(bytes.Split(argv, []byte{0})[0], []byte(n.agentExecutable)) {
+		t.Fatal("real Agent executable argv mismatch", err)
 	}
 	t.Logf("Node=%s AgentPID=%d db=%s API=%s socket=%s independent unit=%s", n.id, n.agentPID, n.dbPath, n.api, n.socket, filepath.Join(n.root, "units/xray.service"))
 }
@@ -923,6 +935,7 @@ func TestEligibilityDualNodeProductionPolling(t *testing.T) {
 		t.Fatal("old wire mutated")
 	}
 	oldPID, _ := os.ReadFile(filepath.Join(b.root, "pid"))
+	restartAt := time.Now()
 	b.stop(t)
 	b.start(t)
 	waitEligibility(t, ctx, func() bool {
@@ -932,7 +945,32 @@ func TestEligibilityDualNodeProductionPolling(t *testing.T) {
 	if got, err := enableVLESSRoundTrip(b.endpoint, uuid, echo, payload); err == nil && bytes.Equal(got, payload) {
 		t.Fatal("restart bypassed deny")
 	}
-	t.Log("frozen older allow Bundle and new canonical Agent process retained independent deny; raw wire unchanged")
+	var restarted trafficpolicy.EligibilityResponse
+	waitEligibility(t, ctx, func() bool {
+		for _, e := range b.remote.eligibilityReceipts() {
+			if e.At.After(restartAt) && !e.Lost && e.Data.Saved && e.Data.PolicyID == policyID && e.Data.Execution == "complete" && e.Data.Enforcement != nil && e.Data.Enforcement.Complete && e.Data.Enforcement.RevisionID == pb.RevisionID {
+				restarted = e.Data
+				return true
+			}
+		}
+		return false
+	})
+	if users, err := xray.NewUserProvider(b.api).GetInboundUserEmails(ctx, "v"); err != nil || len(users) != 0 {
+		t.Fatal("restarted Core not manageable or identity present", err)
+	}
+	for _, n := range []*eligibilityNode{a, b} {
+		encoded, err := json.MarshalIndent(n.remote.eligibilityReceipts(), "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		pushWriteFile(t, filepath.Join(n.root, "safe-ssh-receipts.json"), encoded)
+	}
+	encoded, err := json.MarshalIndent(after, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	pushWriteFile(t, filepath.Join(root, "duplicate-ledger.json"), encoded)
+	t.Logf("frozen older allow Bundle sha256=%x unchanged; restarted Node=%s revision=%s Core=%s boot=%s F05 Complete=true; deny and management retained", sha256.Sum256(frozen), b.id, restarted.Enforcement.RevisionID, restarted.Enforcement.CoreType, restarted.Enforcement.CoreBootID)
 }
 func hasDeniedClient(report *trafficpolicy.EligibilityEnforcement, clientID string) bool {
 	for _, r := range report.Recorded {
