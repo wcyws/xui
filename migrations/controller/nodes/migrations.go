@@ -22,6 +22,8 @@ const (
 	// NodeSSHHostKeysMigrationName is the stable migration name paired with
 	// the host-key table version in schema_migrations.
 	NodeSSHHostKeysMigrationName = "create_node_ssh_host_keys"
+	NodeSSHTrustMigrationVersion = 2014
+	NodeSSHTrustMigrationName    = "add_node_ssh_trust_endpoint"
 )
 
 // CreateNodesSQL is intentionally a plain CREATE TABLE statement. PM00's
@@ -59,6 +61,11 @@ CREATE TABLE node_ssh_host_keys (
         ON DELETE CASCADE
 )`
 
+const AddNodeSSHTrustSQL = `
+ALTER TABLE node_ssh_host_keys ADD COLUMN endpoint TEXT;
+ALTER TABLE node_ssh_host_keys ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0 CHECK (confirmed IN (0,1));
+ALTER TABLE node_ssh_host_keys ADD COLUMN trust_version INTEGER NOT NULL DEFAULT 1 CHECK (trust_version > 0)`
+
 // Definitions returns a fresh list of the Nodes domain migrations. The caller
 // passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
@@ -79,5 +86,6 @@ func Definitions() []storecore.Migration {
 				return err
 			},
 		},
+		{Version: NodeSSHTrustMigrationVersion, Name: NodeSSHTrustMigrationName, Up: func(tx *sql.Tx) error { _, err := tx.Exec(AddNodeSSHTrustSQL); return err }},
 	}
 }

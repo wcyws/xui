@@ -312,7 +312,7 @@ func newUploadManager(t *testing.T, server *uploadSSHServer, nodeID string) (*re
 	manager := NewConnectionManager(
 		nodeRepository,
 		&recordingManagerAuthResolver{material: managerAuthMaterial()},
-		controllernodes.NewHostKeyProvider(&recordingManagerHostKeyRepository{}),
+		controllernodes.NewHostKeyProvider(&recordingManagerHostKeyRepository{credentialID: node.CredentialID}),
 		time.Second,
 	)
 	t.Cleanup(func() {

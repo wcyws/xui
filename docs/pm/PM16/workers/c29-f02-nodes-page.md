@@ -10,13 +10,15 @@
 
 包含的 Function IDs：C29-F02。
 
-输入/输出与调用接口：同源、bodyless、queryless `GET /api/v1/nodes`，恰好一次。成功 envelope 的每行只映射 `id/alias/host/ssh_port/credential_id/created_at/updated_at`，浏览器可 camelCase，保持 provider 顺序并展示所有持久行。`[]` 必须显示 `No nodes registered.`。
+输入/输出与调用接口：同源、bodyless、queryless `GET /api/v1/nodes`，每次调用一次；#1817创建成功或用户手动刷新可再次读取。成功 envelope 的每行只映射 `id/alias/host/ssh_port/credential_id/created_at/updated_at`，浏览器可 camelCase，保持 provider 顺序并展示所有持久行。`[]` 必须显示 `No nodes registered.`。
 
 错误：network failure → `phase=network,cause=unreachable`；非法 JSON/envelope/row → `phase=fetch,cause=invalid_response`；合法 backend error envelope 保留 `phase/cause/message` 及适用的 code/request id/details 诊断字段，`cause=backend_error`，不得吞掉或重写成 mock/unavailable。
 
 禁止：retry、polling、fallback、mock fallback、第二 API；不得推导、过滤或展示 online/health/latency/region/Xray version/inbound count/Snapshot/offline。catalog 的“不隐藏离线节点”只解释为不筛除任何持久行。status-rich mock 保留为显式 dev/test/demo negative control，production 不引用 mock。
 
-范围边界：本交付只读持久列表，不实现 Node detail、后端或状态派生。Nodes 新增、SSH 测试、复制与 Bootstrap 仍是未完成的页面目标；只读子集无遗留不代表完整 C29-F02 完成。
+范围边界：原交付只读持久列表。#1817 在已有页面接入安全凭据创建/选择、持久Node创建/选择、fresh SSH、legacy/变化候选确认、精确Bootstrap和手动exact Task读取；原七字段列表及独立A编辑保持。确认后不自动测试或安装，Task202仅接受，只有关联Task succeeded/completed才称本次管理基础完成。Node detail、复制和状态派生仍未扩；不代表完整 C29-F02 完成。
+
+新增 `NodeOnboarding`/`SSHTrustConfirmation` 消费真实ApiClient；输入失败保留且展示code/request_id，目标切换隔离迟到响应，保留accepted Task原目标。创建表单编辑不修改持久Node；管理动作只用持久ID。编辑安装参数/重新读取清旧完成声明，不自动重放。完整合同与最终真实浏览器/独立VM验收见 [PM02唯一任务](../../PM02/workers/node-onboarding.md)，组件HTTP fixture证明不冒充现场安装。
 
 ## 原交付验证证据
 

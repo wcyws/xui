@@ -113,15 +113,15 @@
 - 中心持久化 Node 与 Credential，向 PM03提供精确 endpoint、CredentialRef 与内存 AuthMaterial；不承载配置草稿、用户额度或用量账本。
 - 凭据变更后的连接失效由事件/节点映射、PM00 C00-F08 与 PM03 C05-F03接通，不能把已完成的 CloseConnection leaf误报为整条失效链完成。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；不得把旧阶段的全部 transport细节一概当成待用户审批。
-- CredentialView 的 [API 目标](../../catalog/API_COMMANDS.md#http)统一为 `id/name/type/updated_at`，不得输出秘密；当前三字段实现缺少 `id`，不能据旧验证取消该目标。
+- CredentialView 的 [API 目标](../../catalog/API_COMMANDS.md#http)统一为 `id/name/type/updated_at`，不得输出秘密；生产投影已补齐该四字段。
 
 ## 当前状态
 
 已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id；[C03-F02](workers/C03-F02.md) 已在连接字段实际变化且保存成功后清理旧 pool connection。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
 
-真实产品缺口：host-key provider 已被 pool/HTTP 消费，但仍自动替换变化 key，尚无 key/地址变化的 UI 确认链；CredentialView 缺少目标 `id`；凭据内容更新后的 event-source、credential-to-node 映射及 C00-F08 失效链仍未接通，不能与已完成的 Node PATCH 清连接混淆。前两项详见 [host-key](workers/c05-f02-host-key-provider.md) 和 [CredentialView](workers/c04-f05-mask-credential-87.md)。
+[#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。凭据同ID内容更新的event-source、credential-to-node映射及C00-F08失效链仍未接通；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 
-PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。本轮 PM02 仅修 [#1303](https://github.com/wcyws/xui/issues/1303) 文档，提交同一总 [PR #1304](https://github.com/wcyws/xui/pull/1304)；无 Active Worker。实际全文范围、修订、证据、未读和跨 owner 发现见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。活动任务与 GitHub 终态使用前仍须 fresh 查询。
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating 目标 [#1817](https://github.com/wcyws/xui/issues/1817) 冻结于 [唯一任务](workers/node-onboarding.md)：网页凭据/持久Node→显式fresh SSH及变化信任确认→既有Bootstrap→本次exact Task手动终态。唯一分支 `codex/pm02-node-onboarding`；正式Worker启动及精确生命周期取该Issue/原消息箱，能力的独立生产验收已通过；最终合并与Role收口取Issue终包。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
 
 ## 接口与任务证据
 

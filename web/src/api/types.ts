@@ -620,3 +620,16 @@ export interface PolicyReceipt {
 export interface PolicyNodeResult { node_id: string; received: PolicyReceipt | null; transport_error?: string }
 export interface NodeQuotaSave { saved: true; policy: NodeQuotaPolicy; sync: PolicyNodeResult & { policy_id: string }; sync_error?: { code: string; message: string } }
 export interface ClientTrafficSave { saved: true; policy: ClientTrafficPolicy; sync: { client_id: string; policy_id: string; nodes: PolicyNodeResult[]; failure_phase?: string }; sync_error?: { code: string; message: string } }
+
+// Node onboarding uses the existing REST wire, independently of rich Node/Task fixtures.
+export interface CredentialView { id: string; name: string; type: 'password' | 'private_key'; updated_at: string }
+export interface CreateCredentialInput { name: string; type: 'password' | 'private_key'; username: string; secret: string }
+export interface CreateNodeInput { alias: string; host: string; port: number; credential: string }
+export interface CreatedNode { ID: string; Alias: string; Host: string; SSHPort: number; CredentialID: string; CreatedAt: string; UpdatedAt: string }
+export interface SSHTestResult { dns: boolean; connect: boolean; auth: boolean; command: boolean; uname: string; os_release: string }
+export interface HostKeyCandidate { endpoint: string; algorithm: string; fingerprint: string }
+export interface SSHTrust { endpoint: string | null; algorithm: string; fingerprint: string; version: string; confirmed: boolean }
+export interface SSHTrustRequired { type: 'ssh_trust_confirmation_required'; node_id: string; trusted: SSHTrust; observed: HostKeyCandidate }
+export interface ConfirmHostKeyInput extends HostKeyCandidate { expected_version: string }
+export interface HostKeyConfirmation { node_id: string; trusted: SSHTrust }
+export interface BootstrapInput { node_release: string; core: { type: 'xray'; version: string; api_address: string }; retry_of?: string }

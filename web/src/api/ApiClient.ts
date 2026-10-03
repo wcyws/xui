@@ -15,6 +15,7 @@
 
 import type { Result } from './errors';
 import type {
+  CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
@@ -47,6 +48,12 @@ export interface ApiClient {
   getDashboardSummary(): Promise<Result<DashboardSummary>>;
 
   // --- Nodes ---
+  listCredentials(): Promise<Result<CredentialView[]>>;
+  createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>>;
+  createNode(input: CreateNodeInput): Promise<Result<CreatedNode>>;
+  testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>>;
+  confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>>;
+  bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>>;
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
   getNode(id: string): Promise<Result<NodeDetail>>;

@@ -5,6 +5,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"net"
+	"strconv"
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -23,24 +25,25 @@ const (
 
 const (
 	selectHostKeyNodeSQL = `
-SELECT 1
+SELECT host, ssh_port
 FROM nodes
 WHERE id = ?`
 	selectHostKeySQL = `
-SELECT algorithm, public_key, fingerprint, first_seen_at, updated_at
+SELECT algorithm, public_key, fingerprint, first_seen_at, updated_at, endpoint, confirmed, trust_version
 FROM node_ssh_host_keys
 WHERE node_id = ?`
 	insertHostKeySQL = `
 INSERT INTO node_ssh_host_keys
-    (node_id, algorithm, public_key, fingerprint, first_seen_at, updated_at)
-VALUES (?, ?, ?, ?, ?, ?)`
+    (node_id, algorithm, public_key, fingerprint, first_seen_at, updated_at, endpoint, confirmed, trust_version)
+VALUES (?, ?, ?, ?, ?, ?, ?, 1, 1)`
 	updateHostKeySQL = `
 UPDATE node_ssh_host_keys
-SET algorithm = ?, public_key = ?, fingerprint = ?, updated_at = ?
-WHERE node_id = ?`
+SET algorithm = ?, public_key = ?, fingerprint = ?, endpoint = ?, confirmed = 1,
+    trust_version = trust_version + 1, updated_at = ?
+WHERE node_id = ? AND trust_version = ?`
 )
 
-// SaveHostKey performs the complete first-seen/no-op/replacement decision in
+// SaveHostKey performs the first-seen/no-op/confirmation-required decision in
 // one transaction. It returns only after that transaction commits; it emits
 // no event, leaving post-commit diagnostics to the provider.
 func (r *Repository) SaveHostKey(ctx context.Context, input node.HostKeyRecord) (node.HostKeyObservation, error) {
@@ -72,12 +75,16 @@ func (r *Repository) SaveHostKey(ctx context.Context, input node.HostKeyRecord) 
 		}
 
 		callbackPhase = "node_lookup"
-		var exists int
-		if err := tx.QueryRowContext(ctx, selectHostKeyNodeSQL, input.NodeID).Scan(&exists); err != nil {
+		var host string
+		var port int
+		if err := tx.QueryRowContext(ctx, selectHostKeyNodeSQL, input.NodeID).Scan(&host, &port); err != nil {
 			callbackErr = err
 			return err
 		}
 
+		if input.Endpoint != net.JoinHostPort(host, strconv.Itoa(port)) {
+			return derrors.New(derrors.CodeConflict, "node endpoint changed; test SSH again")
+		}
 		callbackPhase = "read"
 		var stored hostKeyRow
 		err := tx.QueryRowContext(ctx, selectHostKeySQL, input.NodeID).Scan(
@@ -85,7 +92,7 @@ func (r *Repository) SaveHostKey(ctx context.Context, input node.HostKeyRecord) 
 			&stored.MarshaledPublicKey,
 			&stored.Fingerprint,
 			&stored.FirstSeenAt,
-			&stored.UpdatedAt,
+			&stored.UpdatedAt, &stored.Endpoint, &stored.Confirmed, &stored.Version,
 		)
 		if errors.Is(err, sql.ErrNoRows) {
 			callbackPhase = "insert"
@@ -98,7 +105,7 @@ func (r *Repository) SaveHostKey(ctx context.Context, input node.HostKeyRecord) 
 				input.MarshaledPublicKey,
 				input.Fingerprint,
 				now,
-				now,
+				now, input.Endpoint,
 			)
 			if execErr != nil {
 				callbackErr = execErr
@@ -132,41 +139,23 @@ func (r *Repository) SaveHostKey(ctx context.Context, input node.HostKeyRecord) 
 			return err
 		}
 
-		if stored.Algorithm == input.Algorithm && bytes.Equal(stored.MarshaledPublicKey, input.MarshaledPublicKey) {
+		if stored.Confirmed && stored.Endpoint.Valid && stored.Endpoint.String == input.Endpoint && stored.Algorithm == input.Algorithm && bytes.Equal(stored.MarshaledPublicKey, input.MarshaledPublicKey) {
 			observation.Change = node.HostKeyUnchanged
 			callbackCompleted = true
 			return nil
 		}
 
-		callbackPhase = "update"
-		result, execErr := tx.ExecContext(
-			ctx,
-			updateHostKeySQL,
-			input.Algorithm,
-			input.MarshaledPublicKey,
-			input.Fingerprint,
-			time.Now().UTC().Format(time.RFC3339Nano),
-			input.NodeID,
-		)
-		if execErr != nil {
-			callbackErr = execErr
-			return execErr
-		}
-		rows, rowsErr := result.RowsAffected()
-		if rowsErr != nil {
-			callbackErr = rowsErr
-			return rowsErr
-		}
-		if rows != 1 {
-			callbackErr = errors.New("host-key replacement affected no row")
-			return callbackErr
-		}
-		observation.Change = node.HostKeyReplaced
-		observation.PreviousFingerprint = stored.Fingerprint
-		callbackCompleted = true
-		return nil
+		return &node.SSHTrustRequired{NodeID: input.NodeID, Trusted: stored.trust(), Observed: node.HostKeyCandidate{Endpoint: input.Endpoint, Algorithm: input.Algorithm, Fingerprint: input.Fingerprint}}
+
 	})
 	if err != nil {
+		var trustErr *node.SSHTrustRequired
+		if errors.As(err, &trustErr) {
+			return node.HostKeyObservation{}, err
+		}
+		if code, _ := derrors.CodeOf(err); code == derrors.CodeConflict {
+			return node.HostKeyObservation{}, err
+		}
 		if callbackEntered && callbackPhase == "node_lookup" && errors.Is(callbackErr, sql.ErrNoRows) {
 			return node.HostKeyObservation{}, notFoundHostKeyError(input, err)
 		}
@@ -184,6 +173,9 @@ type hostKeyRow struct {
 	Fingerprint        string
 	FirstSeenAt        string
 	UpdatedAt          string
+	Endpoint           sql.NullString
+	Confirmed          bool
+	Version            int64
 }
 
 func diagnosticHostKeyError(code derrors.Code, message, phase string, input node.HostKeyRecord, cause error) error {
@@ -227,4 +219,84 @@ func hostKeyFailurePhase(callbackEntered bool, callbackPhase string, callbackErr
 		return "commit"
 	}
 	return callbackPhase
+}
+
+func (s hostKeyRow) trust() node.SSHTrust {
+	var endpoint *string
+	if s.Endpoint.Valid {
+		value := s.Endpoint.String
+		endpoint = &value
+	}
+	return node.SSHTrust{Endpoint: endpoint, Algorithm: s.Algorithm, Fingerprint: s.Fingerprint, Version: strconv.FormatInt(s.Version, 10), Confirmed: s.Confirmed}
+}
+
+func (r *Repository) ReadSSHTrust(ctx context.Context, id string) (node.SSHTrustSnapshot, error) {
+	var snapshot node.SSHTrustSnapshot
+	var host string
+	var port int
+	var endpoint, algorithm sql.NullString
+	var key []byte
+	var version sql.NullInt64
+	var confirmed sql.NullBool
+	err := r.db.QueryRowContext(ctx, `SELECT n.host, n.ssh_port, n.credential_id, t.endpoint, t.algorithm, t.public_key, t.trust_version, t.confirmed
+ FROM nodes n LEFT JOIN node_ssh_host_keys t ON t.node_id = n.id WHERE n.id = ?`, id).Scan(&host, &port, &snapshot.CredentialID, &endpoint, &algorithm, &key, &version, &confirmed)
+	if errors.Is(err, sql.ErrNoRows) {
+		return snapshot, notFoundHostKeyError(node.HostKeyRecord{NodeID: id}, err)
+	}
+	if err != nil {
+		return snapshot, failedHostKeyError(node.HostKeyRecord{NodeID: id}, "snapshot", err)
+	}
+	snapshot.Endpoint = net.JoinHostPort(host, strconv.Itoa(port))
+	snapshot.TrustEndpoint, snapshot.Algorithm, snapshot.Key = endpoint.String, algorithm.String, string(key)
+	if version.Valid {
+		snapshot.Version = strconv.FormatInt(version.Int64, 10)
+	}
+	snapshot.Confirmed = confirmed.Bool
+	return snapshot, nil
+}
+
+// ConfirmHostKey commits only the observed endpoint at the exact UI trust version.
+// The fresh network observation has already completed outside this transaction.
+func (r *Repository) ConfirmHostKey(ctx context.Context, input node.HostKeyRecord, expected string) (node.SSHTrust, error) {
+	var trusted node.SSHTrust
+	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		var host string
+		var port int
+		if err := tx.QueryRowContext(ctx, selectHostKeyNodeSQL, input.NodeID).Scan(&host, &port); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return notFoundHostKeyError(input, err)
+			}
+			return err
+		}
+		if net.JoinHostPort(host, strconv.Itoa(port)) != input.Endpoint {
+			return derrors.New(derrors.CodeConflict, "node endpoint changed; test SSH again")
+		}
+		var stored hostKeyRow
+		if err := tx.QueryRowContext(ctx, selectHostKeySQL, input.NodeID).Scan(&stored.Algorithm, &stored.MarshaledPublicKey, &stored.Fingerprint, &stored.FirstSeenAt, &stored.UpdatedAt, &stored.Endpoint, &stored.Confirmed, &stored.Version); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return derrors.New(derrors.CodeConflict, "SSH trust is absent; test SSH first")
+			}
+			return err
+		}
+		if strconv.FormatInt(stored.Version, 10) != expected {
+			return derrors.New(derrors.CodeConflict, "SSH trust changed; test SSH again")
+		}
+		result, err := tx.ExecContext(ctx, updateHostKeySQL, input.Algorithm, input.MarshaledPublicKey, input.Fingerprint, input.Endpoint, time.Now().UTC().Format(time.RFC3339Nano), input.NodeID, stored.Version)
+		if err != nil {
+			return err
+		}
+		count, err := result.RowsAffected()
+		if err != nil {
+			return err
+		}
+		if count != 1 {
+			return derrors.New(derrors.CodeConflict, "SSH trust changed; test SSH again")
+		}
+		trusted = node.SSHTrust{Endpoint: &input.Endpoint, Algorithm: input.Algorithm, Fingerprint: input.Fingerprint, Version: strconv.FormatInt(stored.Version+1, 10), Confirmed: true}
+		return nil
+	})
+	if err != nil {
+		return node.SSHTrust{}, err
+	}
+	return trusted, nil
 }

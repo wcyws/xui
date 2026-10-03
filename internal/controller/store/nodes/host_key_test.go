@@ -49,7 +49,7 @@ func TestRepositorySaveHostKeyPersistsComparesAcrossReopenAndReplacesAtomically(
 	}
 	firstSnapshot := first
 
-	if err := provider.VerifyHostKey(context.Background(), "node-host-key", "node.example:2222", publicOne.Type(), keyOne); err != nil {
+	if err := provider.VerifyHostKey(context.Background(), "node-host-key", "node.example:22", publicOne.Type(), keyOne); err != nil {
 		t.Fatalf("same-key VerifyHostKey() error = %v", err)
 	}
 	same := readStoredHostKey(t, db, "node-host-key")
@@ -80,9 +80,15 @@ func TestRepositorySaveHostKeyPersistsComparesAcrossReopenAndReplacesAtomically(
 		t.Fatalf("reopened same-key row = %#v, want %#v", reopenedSnapshot, firstSnapshot)
 	}
 
-	if err := reopenedProvider.VerifyHostKey(context.Background(), "node-host-key", "node.example:22", publicTwo.Type(), keyTwo); err != nil {
-		t.Fatalf("replacement VerifyHostKey() error = %v", err)
+	var challenge *controllernodes.SSHTrustRequired
+	if err := reopenedProvider.VerifyHostKey(context.Background(), "node-host-key", "node.example:22", publicTwo.Type(), keyTwo); !errors.As(err, &challenge) {
+		t.Fatalf("changed key must require confirmation: %v", err)
 	}
+	confirmedRepo := storenodes.NewRepository(reopened, storecore.NewTransactor(reopened))
+	if _, err := confirmedRepo.ConfirmHostKey(context.Background(), controllernodes.HostKeyRecord{NodeID: "node-host-key", Endpoint: "node.example:22", Algorithm: publicTwo.Type(), MarshaledPublicKey: keyTwo, Fingerprint: ssh.FingerprintSHA256(publicTwo)}, challenge.Trusted.Version); err != nil {
+		t.Fatal(err)
+	}
+
 	replaced := readStoredHostKey(t, reopened, "node-host-key")
 	if !bytes.Equal(replaced.publicKey, keyTwo) || replaced.algorithm != publicTwo.Type() || replaced.fingerprint != ssh.FingerprintSHA256(publicTwo) {
 		t.Fatalf("replacement persisted host key = %#v, want complete key two", replaced)
@@ -90,8 +96,8 @@ func TestRepositorySaveHostKeyPersistsComparesAcrossReopenAndReplacesAtomically(
 	if replaced.firstSeenAt != firstSnapshot.firstSeenAt || replaced.updatedAt == firstSnapshot.updatedAt {
 		t.Fatalf("replacement timestamps = (%q, %q), want first-seen preserved and update changed from (%q, %q)", replaced.firstSeenAt, replaced.updatedAt, firstSnapshot.firstSeenAt, firstSnapshot.updatedAt)
 	}
-	if got := strings.Count(logOutput.String(), controllernodes.EventNodeHostKeyTrust); got != 2 {
-		t.Fatalf("provider diagnostics after replacement = %d, want first-seen and replacement events", got)
+	if got := strings.Count(logOutput.String(), controllernodes.EventNodeHostKeyTrust); got != 1 {
+		t.Fatalf("ordinary provider diagnostics = %d, want only first-seen", got)
 	}
 }
 
@@ -127,11 +133,10 @@ func TestRepositorySaveHostKeyReturnsNodeNotFoundAndPreservesCommitFailure(t *te
 
 	cause := errors.New("forced host-key replacement commit failure")
 	failingRepository := storenodes.NewRepository(db, &hostKeyCommitFailureRunner{db: db, cause: cause})
-	err = controllernodes.NewHostKeyProvider(failingRepository).VerifyHostKey(context.Background(), "node-host-key-failure", "failure.example:22", publicTwo.Type(), keyTwo)
+	_, err = failingRepository.ConfirmHostKey(context.Background(), controllernodes.HostKeyRecord{NodeID: "node-host-key-failure", Endpoint: "failure.example:22", Algorithm: publicTwo.Type(), MarshaledPublicKey: keyTwo, Fingerprint: ssh.FingerprintSHA256(publicTwo)}, "1")
 	if err == nil || !errors.Is(err, cause) {
 		t.Fatalf("replacement commit failure = %v, want preserved cause %v", err, cause)
 	}
-	assertStoredHostKeyPhase(t, err, "commit")
 	preserved := readStoredHostKey(t, db, "node-host-key-failure")
 	if !reflectStoredHostKeyEqual(preserved, original) {
 		t.Fatalf("row after failed replacement = %#v, want old row %#v", preserved, original)

@@ -19,9 +19,13 @@
 
 四条A/B策略GET/PATCH已由同库`PolicyService`接入，该片router共26条。保存先核Node/Client身份，再Put/readback，随后复用共享SSH：A独立命令、B原F12；不依赖polling开关、不创建新DB或任务队列。HTTP200仅表示中心保存，GET只读中心事实；同步错误和逐Node结果原样保留。永久平台owner仍PM00；合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
+## Node SSH信任装配 #1817
+
+BuildController 用原同DB Node repository/HostKeyProvider/唯一SSH manager装配 HostKeyConfirmer，Services.NodeHostKeyConfirmer 注册独立confirm adapter；NodeSSHTester注入同manager CloseConnection作fresh测试准备。不增DB/pool/Dispatcher，不启动确认后的测试/安装。合同及证据只见 [PM02唯一任务](../PM02/workers/node-onboarding.md)。
+
 ## Bootstrap 共享Task接线 #1813
 
-BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。新增POST后router当前27条。StartController先分别RecoverInterrupted(Push/Bootstrap)，再一次Start共享Dispatcher；退出先取消排空，再关SSH/DB。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher。Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
+BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。该片新增POST后router为27条；#1817增加信任确认后当前28条。StartController先分别RecoverInterrupted(Push/Bootstrap)，再一次Start共享Dispatcher；退出先取消排空，再关SSH/DB。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher。Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
 
 ## 任务目标
 
@@ -129,7 +133,7 @@ PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `
 前项 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323) 已由唯一 [PR #1324](https://github.com/wcyws/xui/pull/1324) 交付，增强 C00-F04/C02-F01 而不增加 Function 计数。产品固定 `b9e211b51a2d7f25d80388f821d0fb6cde0fe1e5`，Worker final `3868bb3cb726089bf4a8c09887fa993619f0597b` 仅多任务文档，产品树一致。21 项 focused app/router 测试通过，见 [验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458) 与 [task](workers/draft-validate-composition.md)。旧文档复查有效证据留在 [复查记录](DOCUMENT_REVIEW_1310.md)。
 
 - **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。正式命令现以同一已迁移DB、`BuildController`的Node repository及共享SSH manager组装C22-F01/F02/F03/F04→F11已持久贡献轮询；现`StartController`以原child context启动，先取消再关闭自身SSH manager，DB及注入资源由caller持有。`web/build-production.sh`已验证真实SPA构建；配置/资源边界见[启动合同](workers/controller-runnable-config-startup-contract-640.md)。
-- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts/traffic，#1789 前向追加至2013/add_node_applied_revision；既有 migration身份保持，旧Draft行applied为空。
+- **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts/traffic，#1789 的2013/add_node_applied_revision保持；#1817前向2014/add_node_ssh_trust_endpoint保旧key/first_seen_at，legacy endpoint=NULL、confirmed=false、trust_version=1。既有migration身份与旧Draft行applied为空保持。
 - **Task**：Repository Create/Get/UpdateStatus/List及本次安全结果 `UpdatePayload` 已接生产 Push。domain仍为queued/running/success/failed；RunTask读取handler更新后的phase/progress再写终态，失败保handler与持久化cause。Push的unknown用failed状态下的phase/payload表达，不扩公共九字段、日志或重试协议。Retry既有函数保留旧Task并创建新queued Task，未注册HTTP且不自动运行。
 - **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
 - **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性；#1456只接生产贡献拉取，不由此生成三字段readiness。

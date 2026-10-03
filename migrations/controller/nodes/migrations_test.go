@@ -17,8 +17,8 @@ import (
 
 func TestDefinitionsCreateNodesMigration(t *testing.T) {
 	definitions := nodemigrations.Definitions()
-	if len(definitions) != 2 {
-		t.Fatalf("Definitions() length = %d, want 2", len(definitions))
+	if len(definitions) != 3 {
+		t.Fatalf("Definitions() length = %d, want 3", len(definitions))
 	}
 	if definitions[0].Version != 2002 || definitions[0].Name != "create_nodes" || definitions[0].Up == nil {
 		t.Fatalf("Definitions()[0] = %#v, want version 2002/create_nodes/up", definitions[0])
@@ -34,7 +34,7 @@ func TestDefinitionsCreateNodesMigration(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 3 || report.Applied[1].Version != 2002 || report.Applied[1].Name != "create_nodes" || report.Applied[2].Version != 2005 || report.Applied[2].Name != "create_node_ssh_host_keys" {
+	if len(report.Applied) != 4 || report.Applied[1].Version != 2002 || report.Applied[1].Name != "create_nodes" || report.Applied[2].Version != 2005 || report.Applied[2].Name != "create_node_ssh_host_keys" {
 		t.Fatalf("migration report = %#v, want credentials, nodes, then host keys", report)
 	}
 
@@ -122,4 +122,32 @@ func openMigrationDB(t *testing.T) *sql.DB {
 		t.Fatalf("db.Ping() error = %v", err)
 	}
 	return db
+}
+
+func TestTrustMigrationPreservesLegacyKeyAndUnknownEndpoint(t *testing.T) {
+	db := openMigrationDB(t)
+	defer db.Close()
+	definitions := nodemigrations.Definitions()
+	old := append(credentialmigrations.Definitions(), definitions[:2]...)
+	if _, err := storecore.NewMigrator(db, old).Migrate(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`INSERT INTO ssh_credentials VALUES ('c','c','password','root',X'01','2026-01-01T00:00:00Z','2026-01-01T00:00:00Z');
+ INSERT INTO nodes VALUES ('n','n','localhost',22,'c','2026-01-01T00:00:00Z','2026-01-01T00:00:00Z');
+ INSERT INTO node_ssh_host_keys VALUES ('n','ssh-ed25519',X'010203','SHA256:legacy','2026-01-01T00:00:00Z','2026-01-02T00:00:00Z')`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := storecore.NewMigrator(db, append(credentialmigrations.Definitions(), definitions...)).Migrate(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	var endpoint sql.NullString
+	var confirmed bool
+	var version int
+	var key, fp, first, updated string
+	if err := db.QueryRow(`SELECT endpoint,confirmed,trust_version,hex(public_key),fingerprint,first_seen_at,updated_at FROM node_ssh_host_keys WHERE node_id='n'`).Scan(&endpoint, &confirmed, &version, &key, &fp, &first, &updated); err != nil {
+		t.Fatal(err)
+	}
+	if endpoint.Valid || confirmed || version != 1 || key != "010203" || fp != "SHA256:legacy" || first != "2026-01-01T00:00:00Z" || updated != "2026-01-02T00:00:00Z" {
+		t.Fatal("legacy data changed or endpoint trust inferred")
+	}
 }

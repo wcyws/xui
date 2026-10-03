@@ -408,7 +408,7 @@ func assertCredentialListSerializedViews(t *testing.T, rec *httptest.ResponseRec
 		t.Fatalf("serialized credential count = %d, want %d", len(data), len(entities))
 	}
 	for i, entity := range entities {
-		if got, want := sortedJSONKeys(data[i]), []string{"name", "type", "updated_at"}; !reflect.DeepEqual(got, want) {
+		if got, want := sortedJSONKeys(data[i]), []string{"id", "name", "type", "updated_at"}; !reflect.DeepEqual(got, want) {
 			t.Fatalf("credential[%d] keys = %v, want %v", i, got, want)
 		}
 		var name, kind, updatedAt string
@@ -427,13 +427,13 @@ func assertCredentialListSerializedViews(t *testing.T, rec *httptest.ResponseRec
 	}
 
 	body := rec.Body.String()
-	for _, forbidden := range []string{`"id"`, `"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`} {
+	for _, forbidden := range []string{`"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`} {
 		if strings.Contains(body, forbidden) {
 			t.Fatalf("serialized credential list contains forbidden field %q: %s", forbidden, body)
 		}
 	}
 	for _, entity := range entities {
-		for _, forbidden := range []string{entity.ID, entity.Username} {
+		for _, forbidden := range []string{entity.Username} {
 			if strings.Contains(body, forbidden) {
 				t.Fatalf("serialized credential list contains forbidden value %q: %s", forbidden, body)
 			}

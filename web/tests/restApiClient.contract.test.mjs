@@ -545,6 +545,33 @@ try {
     assert.equal((await client.patchClientTrafficPolicy('client', {})).ok, false);
   }
 
+
+  const credentialInput = { name: 'ssh', type: 'private_key', username: 'root', secret: 'UTF-8 key\nline' };
+  const credentialView = { id: 'credential/one', name: 'ssh', type: 'private_key', updated_at: timestamp };
+  setFetch({ ok: true, request_id: 'credential', data: credentialView });
+  assert.deepEqual(await restApiClient.createCredential(credentialInput), { ok: true, value: credentialView });
+  assert.deepEqual(calls, [['/api/v1/credentials', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(credentialInput) }]]);
+  setFetch({ ok: true, request_id: 'credentials', data: [credentialView] });
+  assert.deepEqual(await restApiClient.listCredentials(), { ok: true, value: [credentialView] });
+  assert.deepEqual(calls, [['/api/v1/credentials', { method: 'GET' }]]);
+  const createdNode = { ID: 'node/one', Alias: 'one', Host: 'host', SSHPort: 22, CredentialID: credentialView.id, CreatedAt: timestamp, UpdatedAt: timestamp };
+  const nodeInput = { alias: 'one', host: 'host', port: 22, credential: credentialView.id };
+  setFetch({ ok: true, request_id: 'node', data: createdNode });
+  assert.deepEqual(await restApiClient.createNode(nodeInput), { ok: true, value: createdNode });
+  assert.equal(calls[0][1].body, JSON.stringify(nodeInput));
+  const sshResult = { dns: true, connect: true, auth: true, command: true, uname: 'Linux', os_release: 'debian' };
+  setFetch({ ok: true, request_id: 'ssh', data: sshResult });
+  assert.deepEqual(await restApiClient.testNodeSSH('node/one'), { ok: true, value: sshResult });
+  assert.deepEqual(calls, [['/api/v1/nodes/node%2Fone/test-ssh', { method: 'POST' }]]);
+  const trustInput = { expected_version: '9007199254740993', endpoint: 'host:22', algorithm: 'ssh-ed25519', fingerprint: 'SHA256:example' };
+  const confirmedTrust = { node_id: 'node/one', trusted: { endpoint: trustInput.endpoint, algorithm: trustInput.algorithm, fingerprint: trustInput.fingerprint, version: '9007199254740994', confirmed: true } };
+  setFetch({ ok: true, request_id: 'trust', data: confirmedTrust });
+  assert.deepEqual(await restApiClient.confirmHostKey('node/one', trustInput), { ok: true, value: confirmedTrust });
+  assert.equal(calls[0][1].body, JSON.stringify(trustInput));
+  for (const client of [mockApiClient, unavailableApiClient]) {
+    for (const call of [() => client.listCredentials(), () => client.createCredential(credentialInput), () => client.createNode(nodeInput), () => client.testNodeSSH('node/one'), () => client.confirmHostKey('node/one', trustInput), () => client.bootstrapNode('node/one', { node_release: 'v0.1.3', core: { type: 'xray', version: '26.7.28', api_address: '127.0.0.1:19085' } })]) assert.equal((await call()).ok, false);
+  }
+
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

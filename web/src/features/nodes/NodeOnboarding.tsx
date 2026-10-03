@@ -1,0 +1,175 @@
+import { useEffect, useRef, useState } from 'react';
+import { useApiClient, sshTrustChallenge } from '../../api';
+import type { ApiError, CredentialView, CreateCredentialInput, NodeSummary, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import { ErrorBlock } from '../../components';
+import { SSHTrustConfirmation } from './SSHTrustConfirmation';
+
+export function NodeOnboarding({ nodes, onCreated }: { nodes: NodeSummary[]; onCreated: () => void }) {
+  const client = useApiClient();
+  const [credentials, setCredentials] = useState<CredentialView[]>([]);
+  const [loadingCredentials, setLoadingCredentials] = useState(true);
+  const [credential, setCredential] = useState('');
+  const [input, setInput] = useState<CreateCredentialInput>({ name: '', type: 'password', username: '', secret: '' });
+  const [alias, setAlias] = useState('');
+  const [host, setHost] = useState('');
+  const [port, setPort] = useState('22');
+  const [selected, setSelected] = useState('');
+  const [acceptedTask, setAcceptedTask] = useState<TaskRecord | null>(null);
+  const [installing, setInstalling] = useState(false);
+  const [receiptRevision, setReceiptRevision] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<ApiError | null>(null);
+  const [message, setMessage] = useState('');
+  const active = useRef(true);
+  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+  useEffect(() => {
+    let current = true;
+    client.listCredentials().then((result) => {
+      if (!current) return;
+      setLoadingCredentials(false);
+      if (result.ok) setCredentials(result.value); else setError(result.error);
+    });
+    return () => { current = false; };
+  }, [client]);
+  const createCredential = async () => {
+    setBusy(true); setError(null); setMessage('');
+    const result = await client.createCredential(input);
+    if (!active.current) return;
+    setBusy(false);
+    if (!result.ok) { setError(result.error); return; }
+    setCredentials((old) => [...old, result.value]); setCredential(result.value.id);
+    setInput((old) => ({ ...old, secret: '' })); setMessage('凭据已持久保存。');
+  };
+  const createNode = async () => {
+    setBusy(true); setError(null); setMessage('');
+    const result = await client.createNode({ alias, host, port: Number(port), credential });
+    if (!active.current) return;
+    setBusy(false);
+    if (!result.ok) { setError(result.error); return; }
+    setSelected(result.value.ID); setMessage(`Node 已持久保存：${result.value.ID}。请显式测试 SSH。`); onCreated();
+  };
+  const node = nodes.find((n) => n.id === selected);
+  return <section className="node-onboarding" aria-label="Node 添加与管理">
+    <h2>添加与管理 Node</h2>
+    {error ? <><ErrorBlock error={error} title="Node 管理请求失败" /><p>{error.code} {error.requestId}</p></> : null}
+    {message ? <p role="status">{message}</p> : null}
+    <fieldset disabled={busy || loadingCredentials}>
+      <legend>1. 选择或创建凭据</legend>
+      {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
+      <label>SSH 凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => setCredential(e.target.value)}>
+        <option value="">请选择凭据</option>
+        {credentials.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.type} · {c.id}</option>)}
+      </select></label>
+      <details><summary>创建凭据</summary>
+        <label>凭据名称 <input aria-label="凭据名称" value={input.name} onChange={(e) => setInput({ ...input, name: e.target.value })} /></label>
+        <label>凭据类型 <select aria-label="凭据类型" value={input.type} onChange={(e) => setInput({ ...input, type: e.target.value as CreateCredentialInput['type'] })}><option value="password">password</option><option value="private_key">private_key</option></select></label>
+        <label>SSH 用户名 <input aria-label="SSH 用户名" autoComplete="off" value={input.username} onChange={(e) => setInput({ ...input, username: e.target.value })} /></label>
+        <label>{input.type === 'password' ? 'SSH 密码' : 'SSH 私钥'} {input.type === 'password'
+          ? <input aria-label="SSH secret" type="password" autoComplete="new-password" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />
+          : <textarea aria-label="SSH secret" autoComplete="off" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />}</label>
+        <button disabled={busy || !input.name || !input.username || !input.secret} onClick={createCredential}>保存新凭据</button>
+      </details>
+    </fieldset>
+    <fieldset disabled={busy}>
+      <legend>2. 创建持久 Node</legend>
+      <label>Node 名称 <input aria-label="Node 名称" value={alias} onChange={(e) => setAlias(e.target.value)} /></label>
+      <label>SSH 地址 <input aria-label="SSH 地址" value={host} onChange={(e) => setHost(e.target.value)} /></label>
+      <label>SSH 端口 <input aria-label="SSH 端口" type="number" min="1" max="65535" value={port} onChange={(e) => setPort(e.target.value)} /></label>
+      <button disabled={busy || !alias || !host || !credential || !port} onClick={createNode}>创建 Node</button>
+      <p>保存后使用持久地址执行管理动作；修改这些创建输入不会修改已有 Node。</p>
+    </fieldset>
+    <label>管理已有 Node <select aria-label="管理已有 Node" disabled={busy || installing} value={selected} onChange={(e) => setSelected(e.target.value)}>
+      <option value="">请选择 Node</option>
+      {nodes.map((n) => <option key={n.id} value={n.id}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
+    </select></label>
+    {node ? <PersistedNodeManagement key={`${node.id}/${node.host}/${node.sshPort}/${node.credentialId}`} node={node} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
+    {acceptedTask ? <BootstrapTaskReceipt key={`${selected}/${receiptRevision}/${acceptedTask.id}`} accepted={acceptedTask} /> : null}
+  </section>;
+}
+
+function PersistedNodeManagement({ node, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
+  const client = useApiClient();
+  const active = useRef(true);
+  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<ApiError | null>(null);
+  const [test, setTest] = useState<SSHTestResult | null>(null);
+  const [challenge, setChallenge] = useState<SSHTrustRequired | null>(null);
+  const [message, setMessage] = useState('');
+  const [release, setRelease] = useState('');
+  const [core, setCore] = useState('');
+  const [version, setVersion] = useState('');
+  const [api, setAPI] = useState('');
+  const testSSH = async () => {
+    setBusy(true); setTest(null); setChallenge(null); setError(null); setMessage('');
+    const result = await client.testNodeSSH(node.id);
+    if (!active.current) return;
+    setBusy(false);
+    if (result.ok) { setTest(result.value); setMessage('SSH 测试完成。'); }
+    else { setError(result.error); setChallenge(sshTrustChallenge(result.error, node.id)); }
+  };
+  const confirm = async () => {
+    if (!challenge) return;
+    setBusy(true); setError(null); setMessage('');
+    const result = await client.confirmHostKey(node.id, { expected_version: challenge.trusted.version, ...challenge.observed });
+    if (!active.current) return;
+    setBusy(false); setChallenge(null); setTest(null);
+    if (result.ok) setMessage('信任已保存，请再次测试 SSH');
+    else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
+  };
+  const bootstrap = async () => {
+    setBusy(true); setError(null); setMessage(''); onBootstrapStart();
+    const result = await client.bootstrapNode(node.id, { node_release: release, core: { type: 'xray', version, api_address: api } });
+    onBootstrapEnd(result.ok ? result.value : null);
+    if (!active.current) return;
+    setBusy(false);
+    if (result.ok) { setMessage('Bootstrap 已接受，尚未确认管理安装完成。'); }
+    else setError(result.error);
+  };
+  return <section aria-label="已保存 Node 管理">
+    <h3>管理目标：{node.alias}</h3>
+    <p>{node.id} · {node.host}:{node.sshPort} · 凭据 {node.credentialId}</p>
+    {busy ? <p role="status">请求处理中…</p> : null}
+    {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
+    {message ? <p role="status">{message}</p> : null}
+    <button disabled={busy} onClick={testSSH}>测试 SSH（fresh）</button>
+    {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
+    {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
+    <fieldset disabled={busy}>
+      <legend>3. 管理基础安装</legend>
+      <p>只安装 Node 管理基础；业务配置仍需另行保存与 Push。未知已有安装继续拒绝覆盖。</p>
+      <label>Node release <select aria-label="Node release" value={release} onChange={(e) => { setRelease(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="v0.1.3">v0.1.3</option></select></label>
+      <label>Core type <select aria-label="Core type" value={core} onChange={(e) => { setCore(e.target.value); onEdit(); }}><option value="">请选择 Core</option><option value="xray">xray</option></select></label>
+      <label>Core version <select aria-label="Core version" value={version} onChange={(e) => { setVersion(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="26.7.28">26.7.28</option></select></label>
+      <label>Core API 地址 <input aria-label="Core API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
+      <button disabled={busy || !test?.command || !test.auth || !release || !core || !version || !api} onClick={bootstrap}>开始 Bootstrap</button>
+    </fieldset>
+
+  </section>;
+}
+
+function BootstrapTaskReceipt({ accepted }: { accepted: TaskRecord }) {
+  const client = useApiClient();
+  const active = useRef(true);
+  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+  const [task, setTask] = useState(accepted);
+  const [read, setRead] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<ApiError | null>(null);
+  const refreshTask = async () => {
+    if (!task) return;
+    setBusy(true); setError(null); setRead(false);
+    const result = await client.getTaskRecord(task.id);
+    if (!active.current) return;
+    setBusy(false);
+    if (result.ok && result.value.node_id === accepted.node_id) { setTask(result.value); setRead(true); }
+    else setError(result.ok ? { phase: 'fetch', cause: 'invalid_response', message: 'Task 目标不匹配' } : result.error);
+  };
+  return <section aria-label="本次 Bootstrap Task">
+      <h3>已接受 Task · 原目标 {accepted.node_id}</h3>
+      {error ? <><ErrorBlock error={error} title="Task 读取失败" /><p>{error.code} {error.requestId}</p></> : null}
+      <button disabled={busy} onClick={refreshTask}>读取本次 Task</button>
+      <p>{!read ? '已接受；请手动读取本次 Task。' : task.phase === 'unknown' ? '结果未知；不要自动重放安装。' : task.status === 'succeeded' && task.phase === 'completed' ? '本次管理基础安装完成（managed）；不代表业务配置已应用。' : task.status === 'failed' ? '本次安装失败；保留真实阶段与结果。' : '尚未确认管理安装完成。'}</p>
+      <dl>{(['id', 'kind', 'node_id', 'status', 'phase', 'progress', 'created_at', 'updated_at', 'payload'] as const).map((field) => <div key={field}><dt>{field}</dt><dd>{field === 'payload' ? <pre>{JSON.stringify(task.payload, null, 2)}</pre> : String(task[field] ?? '—')}</dd></div>)}</dl>
+    </section>;
+}

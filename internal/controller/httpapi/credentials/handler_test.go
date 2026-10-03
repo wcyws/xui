@@ -920,7 +920,7 @@ func assertHandlerSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, 
 	if err := json.Unmarshal(envelope["data"], &data); err != nil {
 		t.Fatalf("decode credential data: %v", err)
 	}
-	if got := sortedHandlerKeys(data); !reflect.DeepEqual(got, []string{"name", "type", "updated_at"}) {
+	if got := sortedHandlerKeys(data); !reflect.DeepEqual(got, []string{"id", "name", "type", "updated_at"}) {
 		t.Fatalf("credential data keys = %v, want [name type updated_at]", got)
 	}
 	var name, kind, updatedAt string
@@ -940,7 +940,7 @@ func assertHandlerSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, 
 		t.Fatal("updated_at empty")
 	}
 	body := rec.Body.String()
-	for _, forbidden := range []string{`"id"`, `"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`, input.ID, input.Username, string(input.EncryptedSecret), "query-id"} {
+	for _, forbidden := range []string{`"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`, input.Username, string(input.EncryptedSecret), "query-id"} {
 		if strings.Contains(body, forbidden) {
 			t.Fatalf("success response contains forbidden field/value %q: %s", forbidden, body)
 		}
@@ -1048,7 +1048,7 @@ func assertCreateSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, w
 	if err := json.Unmarshal(envelope["data"], &data); err != nil {
 		t.Fatalf("decode create data: %v", err)
 	}
-	if got := sortedHandlerKeys(data); !reflect.DeepEqual(got, []string{"name", "type", "updated_at"}) {
+	if got := sortedHandlerKeys(data); !reflect.DeepEqual(got, []string{"id", "name", "type", "updated_at"}) {
 		t.Fatalf("create data keys = %v, want [name type updated_at]", got)
 	}
 	var got domaincredentials.CredentialView
@@ -1061,12 +1061,12 @@ func assertCreateSuccessEnvelope(t *testing.T, rec *httptest.ResponseRecorder, w
 	if requestID := string(envelope["request_id"]); requestID == `""` || requestID == "null" {
 		t.Fatalf("request_id = %s, want non-empty", requestID)
 	}
-	assertNoCredentialSecrets(t, rec.Body.String(), append([]string{`"id"`, `"username"`, `"secret"`, `"ciphertext"`, `"encrypted_secret"`, `"created_at"`}, forbidden...)...)
+	assertNoCredentialSecrets(t, rec.Body.String(), append([]string{`"username"`, `"secret"`, `"ciphertext"`, `"encrypted_secret"`, `"created_at"`}, forbidden...)...)
 }
 
 func assertNoCredentialSecrets(t *testing.T, body string, forbidden ...string) {
 	t.Helper()
-	for _, value := range append([]string{`"id"`, `"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`}, forbidden...) {
+	for _, value := range append([]string{`"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`}, forbidden...) {
 		if strings.Contains(body, value) {
 			t.Fatalf("response contains forbidden credential field/value %q: %s", value, body)
 		}

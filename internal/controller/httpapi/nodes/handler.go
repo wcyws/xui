@@ -365,6 +365,9 @@ func (h *Handler) HandleTestNodeSSH(w http.ResponseWriter, r *http.Request) erro
 
 	testResult, testErr := h.sshTester.TestNodeSSH(ctx, nodeID)
 	if testErr != nil {
+		if handled, writeErr := writeSSHTrustError(w, ctx, testErr); handled {
+			return joinErrors(testErr, writeErr)
+		}
 		wireErr := nodeSSHTestWireError(testErr, nodeID)
 		writeErr := common.WriteAPIResultContext(w, ctx, result.Err[NodeSSHTestResponse](wireErr))
 		return joinErrors(testErr, writeErr)

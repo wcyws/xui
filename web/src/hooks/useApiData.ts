@@ -20,9 +20,9 @@ export function useDashboardSummary() {
   return useAsync<DashboardSummary>(client, (c) => c.getDashboardSummary(), []);
 }
 
-export function useNodes() {
+export function useNodes(refreshKey = 0) {
   const client = useApiClient();
-  return useAsync<NodeSummary[]>(client, (c) => c.listNodes(), []);
+  return useAsync<NodeSummary[]>(client, (c) => c.listNodes(), [refreshKey]);
 }
 
 export function useAvailableKernels(nodeId: string | undefined, refreshKey = 0) {

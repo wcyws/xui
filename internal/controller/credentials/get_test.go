@@ -67,6 +67,7 @@ func TestCredentialReaderRealPersistenceAndCommonSerializer(t *testing.T) {
 		t.Fatalf("GetCredential() error = %v", err)
 	}
 	want := credentials.CredentialView{
+		ID:        input.ID,
 		Name:      input.Name,
 		Type:      input.Kind,
 		UpdatedAt: updatedAt,
@@ -406,7 +407,7 @@ func assertReaderSerializedView(t *testing.T, rec *httptest.ResponseRecorder, in
 	if err := json.Unmarshal(envelope["data"], &data); err != nil {
 		t.Fatalf("decode serializer data: %v", err)
 	}
-	if got := sortedReaderJSONKeys(data); !reflect.DeepEqual(got, []string{"name", "type", "updated_at"}) {
+	if got := sortedReaderJSONKeys(data); !reflect.DeepEqual(got, []string{"id", "name", "type", "updated_at"}) {
 		t.Fatalf("credential keys = %v, want [name type updated_at]", got)
 	}
 	var name, kind, updatedAt string
@@ -424,8 +425,8 @@ func assertReaderSerializedView(t *testing.T, rec *httptest.ResponseRecorder, in
 	}
 	body := rec.Body.String()
 	for _, forbidden := range []string{
-		`"id"`, `"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`,
-		input.ID, input.Username, string(input.EncryptedSecret), input.CreatedAt.Format(time.RFC3339Nano),
+		`"username"`, `"encrypted_secret"`, `"secret"`, `"created_at"`,
+		input.Username, string(input.EncryptedSecret), input.CreatedAt.Format(time.RFC3339Nano),
 	} {
 		if strings.Contains(body, forbidden) {
 			t.Fatalf("serialized view contains forbidden field/value %q: %s", forbidden, body)

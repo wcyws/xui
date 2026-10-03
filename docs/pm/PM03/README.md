@@ -116,7 +116,7 @@ PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https:
 2026-10-03核对实际源码与独立验收；下列边界按当前接口和消费者记实，具体生命周期取原任务终包。
 
 - [长期 tracking #269](https://github.com/wcyws/xui/issues/269)；文档整理已随 [PR #1304](https://github.com/wcyws/xui/pull/1304) 合并，逐文件证据见下方 DOCUMENT_REPAIR_1303。当前指派取[STATUS](../../core/STATUS.md#当前协调与工作方式)和消息箱；旧文档批次不构成停派要求。
-- C05-F01/F03 已交付 authenticated Dial 与 per-node eviction/Close；C05-F02 连接池已被 Run、RunStream、Upload、Download 实际消费。Controller 将 Run 接入 Node SSH 测试与内核列表 HTTP，将 CloseConnection 接入 Node 更新；不能再称 pool 无生产 consumer。连接池的健康检查/失效重连目标尚未实现，cache hit 直接复用，C05-F08…F10 仍待实现。
+- C05-F01/F03 已交付 authenticated Dial 与 per-node eviction/Close；C05-F02 连接池已被 Run、RunStream、Upload、Download 实际消费。Controller 将 Run 接入 Node SSH 测试与内核列表 HTTP，将 CloseConnection 接入 Node 更新；不能再称 pool 无生产 consumer。连接池借用及发布已核同DB Node/trust snapshot，逐Node generation拒绝失效后的late dial。显式测试先invalidate，确认复用uncached观察并在CAS提交后失效；见 [PM02 Node管理任务](../PM02/workers/node-onboarding.md)。完整健康检查/失效重连目标尚未实现，C05-F08…F10 仍待实现。
 - C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09与Bootstrap HTTP已由#1813接现单Dispatcher；恢复只分类本kind旧任务unknown，不重放。流式sink不表示Task实时日志已接通。
 - 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。旧init仍可接收节点本地产物；#1813正式组合经SSH令Node自下载四资产中本机架构的CLI/Agent及官方Core，先验digest再执行，不以路径参数替代校验。
 - Agent unit保持canonical无参数ExecStart；#1813新组合把同次Core/API传入PM01 writer，并用root及After/Wants Core完成首次实际启动。旧C07-F06/公开init缺新增输入时保持旧状态/安装合同，不冒完整管理成功；版本fallback与原counter保留。

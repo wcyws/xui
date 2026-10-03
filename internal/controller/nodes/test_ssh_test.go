@@ -20,7 +20,7 @@ func TestNodeSSHTesterUsesFixedCommandsNilStdinReturnsStdoutAndPreservesNodeID(t
 	}}
 
 	const nodeID = " node-test-exact "
-	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), nodeID)
+	got, err := nodes.NewNodeSSHTester(runner, sshTestCloser{}).TestNodeSSH(context.Background(), nodeID)
 	if err != nil {
 		t.Fatalf("TestNodeSSH() error = %v", err)
 	}
@@ -72,7 +72,7 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "nil context",
 			ctx:       nil,
 			nodeID:    "node-test-input",
-			tester:    nodes.NewNodeSSHTester(runner),
+			tester:    nodes.NewNodeSSHTester(runner, sshTestCloser{}),
 			wantCode:  derrors.CodeInvalid,
 			wantPhase: "input",
 			wantCalls: 0,
@@ -81,7 +81,7 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "empty node ID",
 			ctx:       context.Background(),
 			nodeID:    "",
-			tester:    nodes.NewNodeSSHTester(runner),
+			tester:    nodes.NewNodeSSHTester(runner, sshTestCloser{}),
 			wantCode:  derrors.CodeInvalid,
 			wantPhase: "input",
 			wantCalls: 0,
@@ -90,7 +90,7 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "canceled context",
 			ctx:       canceled,
 			nodeID:    "node-test-canceled",
-			tester:    nodes.NewNodeSSHTester(runner),
+			tester:    nodes.NewNodeSSHTester(runner, sshTestCloser{}),
 			wantErr:   context.Canceled,
 			wantCalls: 0,
 		},
@@ -98,7 +98,7 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "deadline context",
 			ctx:       deadline,
 			nodeID:    "node-test-deadline",
-			tester:    nodes.NewNodeSSHTester(runner),
+			tester:    nodes.NewNodeSSHTester(runner, sshTestCloser{}),
 			wantErr:   context.DeadlineExceeded,
 			wantCalls: 0,
 		},
@@ -106,7 +106,7 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "nil runner",
 			ctx:       context.Background(),
 			nodeID:    "node-test-dependencies",
-			tester:    nodes.NewNodeSSHTester(nil),
+			tester:    nodes.NewNodeSSHTester(nil, sshTestCloser{}),
 			wantCode:  derrors.CodeUnavailable,
 			wantPhase: "dependencies",
 			wantCalls: 0,
@@ -115,7 +115,7 @@ func TestNodeSSHTesterValidatesInputAndDependenciesBeforeRun(t *testing.T) {
 			name:      "typed nil runner",
 			ctx:       context.Background(),
 			nodeID:    "node-test-typed-nil",
-			tester:    nodes.NewNodeSSHTester(typedNil),
+			tester:    nodes.NewNodeSSHTester(typedNil, sshTestCloser{}),
 			wantCode:  derrors.CodeUnavailable,
 			wantPhase: "dependencies",
 			wantCalls: 0,
@@ -161,7 +161,7 @@ func TestNodeSSHTesterMapsKnownProviderCodesAndStopsAtFirstFailure(t *testing.T)
 				err:    derrors.New(tc.code, "provider secret command").WithWrap(cause),
 			}}}
 
-			got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), "node-test-provider")
+			got, err := nodes.NewNodeSSHTester(runner, sshTestCloser{}).TestNodeSSH(context.Background(), "node-test-provider")
 			if !reflect.DeepEqual(got, nodes.SSHTestResult{}) {
 				t.Fatalf("result = %#v, want zero result", got)
 			}
@@ -187,7 +187,7 @@ func TestNodeSSHTesterMapsLaterCommandFailureAndPreservesOutputSafety(t *testing
 		{result: nodes.SSHCommandResult{Stdout: []byte("os-release-secret\n")}, err: derrors.New("SSH_RUN", "provider stderr-secret").WithWrap(cause)},
 	}}
 
-	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), "node-test-command")
+	got, err := nodes.NewNodeSSHTester(runner, sshTestCloser{}).TestNodeSSH(context.Background(), "node-test-command")
 	if !reflect.DeepEqual(got, nodes.SSHTestResult{}) {
 		t.Fatalf("result = %#v, want zero result", got)
 	}
@@ -208,7 +208,7 @@ func TestNodeSSHTesterRejectsNonZeroCommandWithoutLeakingOutput(t *testing.T) {
 		{result: nodes.SSHCommandResult{ExitCode: 17, Stdout: []byte("exit-secret")}},
 	}}
 
-	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), "node-test-exit")
+	got, err := nodes.NewNodeSSHTester(runner, sshTestCloser{}).TestNodeSSH(context.Background(), "node-test-exit")
 	if !reflect.DeepEqual(got, nodes.SSHTestResult{}) {
 		t.Fatalf("result = %#v, want zero result", got)
 	}
@@ -222,7 +222,7 @@ func TestNodeSSHTesterPropagatesUnknownProviderErrorUnchanged(t *testing.T) {
 	cause := stderrors.New("unknown provider sentinel")
 	runner := &recordingSSHCommandRunner{responses: []sshCommandResponse{{err: cause}}}
 
-	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(context.Background(), "node-test-unknown")
+	got, err := nodes.NewNodeSSHTester(runner, sshTestCloser{}).TestNodeSSH(context.Background(), "node-test-unknown")
 	if !reflect.DeepEqual(got, nodes.SSHTestResult{}) {
 		t.Fatalf("result = %#v, want zero result", got)
 	}
@@ -238,7 +238,7 @@ func TestNodeSSHTesterStopsWhenContextCancelsAfterRun(t *testing.T) {
 		afterRun:  func(int) { cancel() },
 	}
 
-	got, err := nodes.NewNodeSSHTester(runner).TestNodeSSH(ctx, "node-test-cancel")
+	got, err := nodes.NewNodeSSHTester(runner, sshTestCloser{}).TestNodeSSH(ctx, "node-test-cancel")
 	if !stderrors.Is(err, context.Canceled) {
 		t.Fatalf("error = %v, want context.Canceled", err)
 	}
@@ -308,3 +308,7 @@ func (r *recordingSSHCommandRunner) commands() []string {
 	}
 	return commands
 }
+
+type sshTestCloser struct{}
+
+func (sshTestCloser) CloseConnection(string) error { return nil }

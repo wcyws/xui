@@ -552,3 +552,10 @@ a:hover {
 .client-inbound { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
 .client-workspace dd { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .client-fields { grid-template-columns: minmax(0, 1fr); } .client-lookup { align-items: stretch; flex-direction: column; } }
+
+.node-onboarding { display: grid; gap: 16px; margin: 20px 0; }
+.node-onboarding fieldset, .node-onboarding details { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); }
+.node-onboarding label { display: grid; gap: 6px; }
+.node-onboarding input, .node-onboarding select, .node-onboarding textarea { box-sizing: border-box; width: 100%; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+.node-onboarding textarea { min-height: 120px; }
+.node-onboarding dd, .node-onboarding pre { overflow-wrap: anywhere; white-space: pre-wrap; }

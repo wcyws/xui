@@ -35,6 +35,7 @@ func TestMaskCredentialProjectsPasswordAndPrivateKey(t *testing.T) {
 				UpdatedAt:       updatedAt,
 			},
 			want: credentials.CredentialView{
+				ID:        "credential-password-id",
 				Name:      "password-display-name",
 				Type:      credentials.CredentialKindPassword,
 				UpdatedAt: updatedAt,
@@ -52,6 +53,7 @@ func TestMaskCredentialProjectsPasswordAndPrivateKey(t *testing.T) {
 				UpdatedAt:       updatedAt.Add(time.Minute),
 			},
 			want: credentials.CredentialView{
+				ID:        "credential-private-key-id",
 				Name:      "private-key-display-name",
 				Type:      credentials.CredentialKindPrivateKey,
 				UpdatedAt: updatedAt.Add(time.Minute),
@@ -127,7 +129,7 @@ func TestMaskCredentialIsConsumedByCommonSuccessSerializer(t *testing.T) {
 	if err := json.Unmarshal(envelope["data"], &data); err != nil {
 		t.Fatalf("decode credential data: %v", err)
 	}
-	if got, want := sortedJSONKeys(data), []string{"name", "type", "updated_at"}; !reflect.DeepEqual(got, want) {
+	if got, want := sortedJSONKeys(data), []string{"id", "name", "type", "updated_at"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("credential data keys = %v, want %v", got, want)
 	}
 	var name, kind, timestamp string
@@ -146,12 +148,10 @@ func TestMaskCredentialIsConsumedByCommonSuccessSerializer(t *testing.T) {
 
 	body := rec.Body.String()
 	for _, forbidden := range []string{
-		`"id"`,
 		`"username"`,
 		`"encrypted_secret"`,
 		`"secret"`,
 		`"created_at"`,
-		entity.ID,
 		entity.Username,
 		string(entity.EncryptedSecret),
 		entity.CreatedAt.Format(time.RFC3339Nano),

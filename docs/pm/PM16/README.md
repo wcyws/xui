@@ -127,11 +127,13 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。
 
-已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、kernels、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译以及Client创建/按ID读取/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
+已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表、Node创建/fresh SSH/显式trust确认/精确Bootstrap、kernels、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译以及Client创建/按ID读取/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
 Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；完整协议表单、Client全局列表/身份更新删除/partial关联管理、B额度/到期/贡献/同步与Diff/Revision/Rollback等操作页面继续按现行真实合同完成；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
-未完成的产品目标仍保留：Nodes 新增、SSH 测试、复制与 Bootstrap；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream；完整协议表单、Client全局列表/身份更新删除/partial关联管理与流量目标、Diff/Revision/Rollback。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
+Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用。
+
+未完成的产品目标仍保留：Nodes 复制与完整详情；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream；完整协议表单、Client全局列表/身份更新删除/partial关联管理与流量目标、Diff/Revision/Rollback。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
 
 ## 接口与任务证据
 

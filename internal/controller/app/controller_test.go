@@ -533,6 +533,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.NodeCreator == nil ||
 		controller.Services.NodeListReader == nil ||
 		controller.Services.NodeSSHTester == nil ||
+		controller.Services.NodeHostKeyConfirmer == nil ||
 		controller.Services.TaskReader == nil ||
 		controller.Services.TaskListReader == nil ||
 		controller.Services.KernelListReader == nil {

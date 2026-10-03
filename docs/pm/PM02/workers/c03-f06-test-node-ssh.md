@@ -8,13 +8,13 @@ remote command 链验证一个 Node 的 SSH 可用性。
 包含的 Function IDs：仅 `C03-F06`。
 
 输入/输出与调用接口：输入 `context.Context` 与 exact non-empty `nodeID`，不得 trim/normalize。注入窄
-`Run(ctx, nodeID, command, stdin)` seam，依序以 nil stdin 执行固定只读命令 `true`、`uname`、
+`Run(ctx, nodeID, command, stdin)` 与 `CloseConnection(nodeID)` seam；#1817 每次测试先 invalidate 旧cache/in-flight，close失败保错并停止，再依序以 nil stdin 执行固定只读命令 `true`、`uname`、
 `cat /etc/os-release`，首次失败即停止。输出最小 typed `SSHTestResult`，只承载固定 DNS/connect/auth/command
 阶段结果以及 `uname`、`/etc/os-release` stdout；不得判断 Bootstrap 支持矩阵或复制 C07-F02。
 
 主要代码路径：`internal/controller/nodes/**`。真实 provider 链为
 `C03-F06 -> C05-F04 Run -> C05-F02 GetConnection -> NodeRepo.Get / AuthResolver.ResolveAuth ->
-C05-F01 Dial（callback 调用 HostKeyProvider.VerifyHostKey）`；direct consumer [C02-F13](c02-f13-handle-test-node-ssh.md) 已接入生产 HTTP。host-key 变化确认仍有[独立产品缺口](c05-f02-host-key-provider.md)，SSH 基础链交付不表示确认目标完成。
+C05-F01 Dial（callback 调用 HostKeyProvider.VerifyHostKey）`；direct consumer [C02-F13](c02-f13-handle-test-node-ssh.md) 已接入生产 HTTP。host-key 变化及legacy待确认沿cause保留 typed `SSHTrustRequired`，交HTTP安全409；[显式确认](c05-f02-host-key-provider.md)后仍需再次测试。新链证据与PM验收只见 [Node 添加与信任确认任务](node-onboarding.md)。
 
 允许修改的代码路径：`internal/controller/nodes/**`。
 
@@ -32,7 +32,7 @@ Reference 文件：无。
 可稳定证明的最小 DNS/connect/auth/command/cancel negative controls；exact head fresh focused Go tests、gofmt
 与 allowed-path diff。
 
-修改链路、调用关系与数据流闭环：service 只消费 C05-F04 窄 seam；integration 必须证明 persisted Node 的
+修改链路、调用关系与数据流闭环：service 消费 C05-F03 失效与 C05-F04 执行窄 seam；integration 必须证明 persisted Node 的
 CredentialRef 被解析、host key 被持久信任、认证连接执行三条固定只读命令并回传 typed result。
 
 GitHub PM issue / Worker issue：PM tracking #38；Function Issue [#995](https://github.com/wcyws/xui/issues/995)；
@@ -57,7 +57,7 @@ branch `pm02/c03-f06-test-node-ssh`；PR [#996](https://github.com/wcyws/xui/pul
 
 不在本任务处理：`internal/controller/sshtransport/**`、credential/store provider、Bootstrap、C02-F13 handler、
 PM01 agent/systemd、catalog/core/status；C05-F06、C07-F03 或任何其他 Function；retry、keepalive、health、
-eviction、coalescing、output limit、fallback。catalog 的直接 callee 已为 C05-F04；C04-F04/C05-F01 是经过 pool 的间接依赖。
+eviction、coalescing、output limit、fallback。上述为原交付范围；#1817 的 catalog 直接 callee 为 C05-F03/C05-F04；C04-F04/C05-F01 是经过 pool 的间接依赖。
 
 文档整理：本文件保存冻结合同与 Ready 证据；Worker 同步本文件和 PM02 README，删除完全作废内容，不把
 普通流水追加进 current。

@@ -344,7 +344,7 @@ func TestConnectionManagerDialFailureDoesNotPublish(t *testing.T) {
 	node := controllernodes.Node{ID: "node-manager-dial", Host: host, SSHPort: port, CredentialID: "credential-manager-dial"}
 	nodeRepository := &recordingManagerNodeRepository{node: node}
 	authResolver := &recordingManagerAuthResolver{material: managerAuthMaterial()}
-	hostKeyRepository := &recordingManagerHostKeyRepository{}
+	hostKeyRepository := &recordingManagerHostKeyRepository{credentialID: node.CredentialID}
 	manager := NewConnectionManager(
 		nodeRepository,
 		authResolver,
@@ -395,7 +395,7 @@ func TestConnectionManagerConcurrentMissClosesLoserAndCountsOwnerOnly(t *testing
 	authBarrier := newManagerCallBarrier()
 	nodeRepository := &barrierManagerNodeRepository{node: node, barrier: nodeBarrier}
 	authResolver := &barrierManagerAuthResolver{material: managerAuthMaterial(), barrier: authBarrier}
-	hostKeyRepository := &recordingManagerHostKeyRepository{}
+	hostKeyRepository := &recordingManagerHostKeyRepository{credentialID: node.CredentialID}
 	manager := NewConnectionManager(
 		nodeRepository,
 		authResolver,
@@ -542,12 +542,13 @@ func (r *recordingManagerAuthResolver) ResolveAuth(ctx context.Context, ref cont
 }
 
 type recordingManagerHostKeyRepository struct {
-	mu          sync.Mutex
-	ctx         context.Context
-	record      controllernodes.HostKeyRecord
-	calls       int
-	err         error
-	observation controllernodes.HostKeyObservation
+	mu           sync.Mutex
+	ctx          context.Context
+	record       controllernodes.HostKeyRecord
+	calls        int
+	err          error
+	observation  controllernodes.HostKeyObservation
+	credentialID string
 }
 
 func (r *recordingManagerHostKeyRepository) SaveHostKey(ctx context.Context, record controllernodes.HostKeyRecord) (controllernodes.HostKeyObservation, error) {
@@ -719,6 +720,9 @@ CREATE TABLE node_ssh_host_keys (
     public_key BLOB NOT NULL,
     fingerprint TEXT NOT NULL,
     first_seen_at TEXT NOT NULL,
+    endpoint TEXT,
+    confirmed INTEGER NOT NULL DEFAULT 0,
+    trust_version INTEGER NOT NULL DEFAULT 1,
     updated_at TEXT NOT NULL
 );`); err != nil {
 		t.Fatalf("create manager test schema error = %v", err)
@@ -740,7 +744,7 @@ type managerSSHServer struct {
 	closeOnce    sync.Once
 }
 
-func startManagerSSHServer(t *testing.T, password []byte) *managerSSHServer {
+func startManagerSSHServer(t *testing.T, password []byte, configure ...func(*ssh.ServerConfig)) *managerSSHServer {
 	t.Helper()
 	hostSigner, err := ssh.NewSignerFromKey(fixturePrivateKey(0x21))
 	if err != nil {
@@ -756,6 +760,9 @@ func startManagerSSHServer(t *testing.T, password []byte) *managerSSHServer {
 		},
 	}
 	config.AddHostKey(hostSigner)
+	for _, setup := range configure {
+		setup(config)
+	}
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatalf("Listen() error = %v", err)
@@ -858,4 +865,60 @@ func waitForManagerCount(t *testing.T, name string, current func() int32, want i
 		case <-ticker.C:
 		}
 	}
+}
+
+func (r *recordingManagerHostKeyRepository) ReadSSHTrust(ctx context.Context, id string) (controllernodes.SSHTrustSnapshot, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return controllernodes.SSHTrustSnapshot{Endpoint: r.record.Endpoint, TrustEndpoint: r.record.Endpoint, CredentialID: r.credentialID, Algorithm: r.record.Algorithm, Key: string(r.record.MarshaledPublicKey), Version: "1", Confirmed: true}, nil
+}
+
+func TestConnectionManagerInvalidationRejectsLateDialAndOldCache(t *testing.T) {
+	authStarted, releaseAuth := make(chan struct{}), make(chan struct{})
+	var once sync.Once
+	server := startManagerSSHServer(t, []byte("manager-password"), func(config *ssh.ServerConfig) {
+		original := config.PasswordCallback
+		config.PasswordCallback = func(meta ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
+			once.Do(func() { close(authStarted); <-releaseAuth })
+			return original(meta, password)
+		}
+	})
+	db, node, manager := newRealManager(t, server, "late-dial")
+	defer manager.Close()
+	done := make(chan error, 1)
+	go func() { _, err := manager.GetConnection(context.Background(), node.ID); done <- err }()
+	select {
+	case <-authStarted:
+	case <-time.After(5 * time.Second):
+		t.Fatal("authentication did not arrive")
+	}
+	if err := manager.CloseConnection(node.ID); err != nil {
+		t.Fatal(err)
+	}
+	close(releaseAuth)
+	if err := <-done; err == nil {
+		t.Fatal("late dial was published")
+	}
+	fresh, err := manager.GetConnection(context.Background(), node.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Update through the real repository, without the service's pool close: reuse
+	// must still observe current same-DB trust and reject the cached connection.
+	repo := storenodes.NewRepository(db, storecore.NewTransactor(db))
+	node.Host = "localhost"
+	if _, err := repo.Update(context.Background(), node); err != nil {
+		t.Fatal(err)
+	}
+	node.Host = "127.0.0.1"
+	if _, err := repo.Update(context.Background(), node); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := manager.GetConnection(context.Background(), node.ID); err == nil {
+		t.Fatal("pending trust reused old cache")
+	}
+	if _, _, err := fresh.client.SendRequest("old-cache-probe", true, nil); err == nil {
+		t.Fatal("evicted cached connection remained usable")
+	}
+	t.Log("Close while authenticating rejects late publish; same-DB address away/back rejects and closes old cache")
 }

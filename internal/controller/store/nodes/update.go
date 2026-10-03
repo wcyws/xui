@@ -23,7 +23,7 @@ const (
 
 const (
 	selectNodeCreatedAtSQL = `
-SELECT created_at
+SELECT created_at, host, ssh_port
 FROM nodes
 WHERE id = ?`
 
@@ -70,8 +70,9 @@ func (r *Repository) Update(ctx context.Context, input node.Node) (node.Node, er
 		}
 
 		callbackPhase = "query"
-		var createdAtRaw string
-		if err := tx.QueryRowContext(ctx, selectNodeCreatedAtSQL, input.ID).Scan(&createdAtRaw); err != nil {
+		var createdAtRaw, oldHost string
+		var oldPort int
+		if err := tx.QueryRowContext(ctx, selectNodeCreatedAtSQL, input.ID).Scan(&createdAtRaw, &oldHost, &oldPort); err != nil {
 			callbackErr = err
 			return err
 		}
@@ -109,6 +110,13 @@ func (r *Repository) Update(ctx context.Context, input node.Node) (node.Node, er
 			return sql.ErrNoRows
 		}
 
+		if oldHost != input.Host || oldPort != input.SSHPort {
+			callbackPhase = "invalidate_trust"
+			if _, err := tx.ExecContext(ctx, `UPDATE node_ssh_host_keys SET confirmed = 0, trust_version = trust_version + 1 WHERE node_id = ?`, input.ID); err != nil {
+				callbackErr = err
+				return err
+			}
+		}
 		updated.CreatedAt = createdAt.UTC()
 		callbackCompleted = true
 		return nil
