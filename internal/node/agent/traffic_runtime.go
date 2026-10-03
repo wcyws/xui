@@ -17,6 +17,7 @@ import (
 	"github.com/wcyws/xui/internal/node/deploy/xrayconfig"
 	"github.com/wcyws/xui/internal/node/quota"
 	"github.com/wcyws/xui/internal/node/state/counters"
+	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/traffic"
 	"github.com/wcyws/xui/internal/node/xray"
 )
@@ -36,14 +37,16 @@ type trafficApplyResult struct {
 // mutations in this Agent. Only run's local window holds a successful receipt;
 // independent Apply requests cannot retrieve or inherit it.
 type trafficRuntime struct {
-	nodeID  string
-	cfg     AgentConfig
-	input   deploy.MatchedBundleFailureOutcomeInput
-	runtime *xray.RuntimeStatusProvider
-	apply   *deploy.ApplyService
-	counter *counters.CounterRepo
-	calls   chan trafficApplyCall
-	done    chan struct{}
+	nodeID           string
+	cfg              AgentConfig
+	input            deploy.MatchedBundleFailureOutcomeInput
+	runtime          *xray.RuntimeStatusProvider
+	apply            *deploy.ApplyService
+	counter          *counters.CounterRepo
+	calls            chan trafficApplyCall
+	eligibility      *statepolicy.EligibilityStore
+	eligibilityCalls chan eligibilityCall
+	done             chan struct{}
 }
 
 type trafficWindow struct {
@@ -63,7 +66,7 @@ type trafficCycleResult struct {
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
 	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
-		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{})}
+		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall)}
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
@@ -144,6 +147,20 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			}
 			lastUnavailable = ""
 			call.result <- trafficApplyResult{result: result, err: err}
+		case call := <-o.eligibilityCalls:
+			if ctx.Err() != nil {
+				call.result <- eligibilityCallResult{result: eligibilityUnavailable(call.request), err: ctx.Err()}
+				return
+			}
+			callCtx, cancel := context.WithCancel(ctx)
+			stop := context.AfterFunc(call.ctx, cancel)
+			if call.ctx.Err() != nil {
+				cancel()
+			}
+			result, err := o.receiveEligibility(callCtx, call.request, &window, &blocked)
+			stop()
+			cancel()
+			call.result <- eligibilityCallResult{result: result, err: err}
 		case <-ticks:
 			if ctx.Err() != nil {
 				return
@@ -278,6 +295,10 @@ func (b windowBoot) GetXrayBootID(ctx context.Context) (string, error) {
 }
 
 func (o *trafficRuntime) cycle(ctx context.Context, window **trafficWindow, blocked *bool) trafficCycleResult {
+	return o.reconcile(ctx, window, blocked, true)
+}
+
+func (o *trafficRuntime) reconcile(ctx context.Context, window **trafficWindow, blocked *bool, collect bool) trafficCycleResult {
 	result := trafficCycleResult{Phase: "unavailable"}
 	source, policy, err := o.pairedSource(ctx)
 	if err != nil {
@@ -303,7 +324,9 @@ func (o *trafficRuntime) cycle(ctx context.Context, window **trafficWindow, bloc
 	enforce := o.input.RunningRecord.SourceRetention.PolicyCommit.Enforcement
 	collector := traffic.NewTrafficCollector(o.nodeID, policy, windowBoot{o.runtime, w.receipt.CoreBootID},
 		xray.NewStatsProvider(o.cfg.Core.APIAddress), o.counter, traffic.NewCounterService(o.counter))
-	result.Collection, err = collector.CollectTrafficOnce(ctx)
+	if collect {
+		result.Collection, err = collector.CollectTrafficOnce(ctx)
+	}
 	// A partial collection preserves its committed rows and cause. We may still
 	// evaluate those rows and local time while this generation remains paired.
 	collectionErr := err
@@ -377,4 +400,87 @@ func (o *trafficRuntime) cycle(ctx context.Context, window **trafficWindow, bloc
 		*window = recoveryWindow(source, recovery)
 	}
 	return result
+}
+
+type eligibilityCall struct {
+	ctx     context.Context
+	request trafficpolicy.EligibilityRequest
+	result  chan eligibilityCallResult
+}
+type eligibilityCallResult struct {
+	result deploy.EligibilityApplyResult
+	err    error
+}
+
+func eligibilityUnavailable(r trafficpolicy.EligibilityRequest) deploy.EligibilityApplyResult {
+	return deploy.EligibilityApplyResult{Request: r, Applicability: "unknown", Execution: "unavailable", FailurePhase: "owner"}
+}
+func (o *trafficRuntime) ApplyEligibility(ctx context.Context, r trafficpolicy.EligibilityRequest) (deploy.EligibilityApplyResult, error) {
+	if err := ctx.Err(); err != nil {
+		return eligibilityUnavailable(r), err
+	}
+	call := eligibilityCall{ctx: ctx, request: r, result: make(chan eligibilityCallResult, 1)}
+	select {
+	case o.eligibilityCalls <- call:
+	case <-ctx.Done():
+		return eligibilityUnavailable(r), ctx.Err()
+	case <-o.done:
+		return eligibilityUnavailable(r), context.Canceled
+	}
+	result := <-call.result
+	return result.result, result.err
+}
+func (o *trafficRuntime) receiveEligibility(ctx context.Context, r trafficpolicy.EligibilityRequest, window **trafficWindow, blocked *bool) (deploy.EligibilityApplyResult, error) {
+	result := eligibilityUnavailable(r)
+	if err := o.eligibility.SaveEligibility(ctx, r); err != nil {
+		result.Execution = "error"
+		result.FailurePhase = "save"
+		return result, err
+	}
+	result.Saved = true
+	if *blocked {
+		return result, errors.New("traffic owner blocked until successful independent Push")
+	}
+	source, policy, err := o.pairedSource(ctx)
+	if err != nil {
+		result.FailurePhase = "source"
+		return result, err
+	}
+	present := false
+	for _, e := range policy.ClientEligibilities {
+		if e.ClientID == r.ClientID {
+			present = true
+			break
+		}
+	}
+	if !present {
+		result.Applicability = "not_applicable"
+		result.Execution = "not_applicable"
+		result.FailurePhase = ""
+		return result, nil
+	}
+	result.CoreType = source.CoreType
+	reconciled := o.reconcile(ctx, window, blocked, false)
+	result.Recovery = reconciled.Recovery
+	if reconciled.Enforcement.RevisionID != "" {
+		result.Enforcement = &reconciled.Enforcement
+	}
+	result.FailurePhase = reconciled.Phase
+	if reconciled.err != nil {
+		if result.Enforcement != nil {
+			result.Applicability = "applicable"
+			result.Execution = "error"
+			if len(result.Enforcement.Actions) > 0 || len(result.Enforcement.Recorded) > 0 || result.Enforcement.ConfigReplaced {
+				result.Execution = "partial"
+			}
+		}
+		return result, reconciled.err
+	}
+	if result.Enforcement == nil || !result.Enforcement.Complete {
+		return result, errors.New("eligibility has no complete enforcement receipt")
+	}
+	result.Applicability = "applicable"
+	result.Execution = "complete"
+	result.FailurePhase = ""
+	return result, nil
 }

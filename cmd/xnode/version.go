@@ -60,6 +60,8 @@ func run(args []string) error {
 		return nil
 	case "snapshot":
 		return cmdSnapshot(args[1:])
+	case "traffic":
+		return cmdTraffic(args[1:])
 	case "deploy":
 		return cmdDeploy(args[1:])
 	case "detect":

@@ -8,11 +8,13 @@ import (
 	"fmt"
 	"strings"
 
+	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/ipc/common"
 	"github.com/wcyws/xui/internal/node/ipc/deployment"
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
+	ipctraffic "github.com/wcyws/xui/internal/node/ipc/traffic"
 	"github.com/wcyws/xui/internal/node/metrics"
 	nodeslots "github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
@@ -67,6 +69,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	}
 	runtime := xray.NewRuntimeStatusProvider()
 	policy := trafficpolicy.NewRepository(db)
+	eligibility := trafficpolicy.NewEligibilityStore(meta, policy)
 	owner := newTrafficRuntime(nodeID, cfg, deploy.MatchedBundleFailureOutcomeInput{
 		RunningRecord: deploy.MatchedBundleRunningRecordInput{
 			SourceRetention: deploy.MatchedBundleSourceRetentionInput{
@@ -83,8 +86,12 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 			},
 			Running: runningRepo,
 		},
-		CurrentPolicy: policy,
+		CurrentPolicy: eligibility,
 	}, runtime, counterRepo)
+	owner.eligibility = eligibility
+	if err := registry.RegisterCommand(contractpolicy.EligibilityCommand, ipctraffic.NewEligibilityHandler(owner)); err != nil {
+		return fmt.Errorf("register eligibility command: %w", err)
+	}
 	if err := registry.RegisterCommand(deployment.CommandDeployApply, deployment.NewApplyHandler(owner)); err != nil {
 		return fmt.Errorf("register deploy.apply command: %w", err)
 	}
