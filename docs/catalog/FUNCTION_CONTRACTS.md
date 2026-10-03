@@ -2916,14 +2916,14 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 固定wcyws/xui公开发行解析后，以空typed BuildNodeIR→CompileNode生成管理配置；不读取/保存业务Draft。 |
+| Responsibility | 固定PUBLIC wcyws/xui-releases公开发行解析后，以空typed BuildNodeIR→CompileNode生成管理配置；不读取/保存业务Draft。 |
 | Input | NodeID；精确Node发行tag；xray/26.7.28/显式loopback API；可选retry_of。 |
-| Output | private Plan：tag解析的commit、API资产ID/size/URL/digest、manifest配对、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
+| Output | private Plan：manifest声明私有源码H、公共tag解析metadata R、release ID、API资产ID/size/URL/digest、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
 | Caller / actor | C07-F09 |
 | Calls | C11-F04;C17-F01 |
-| State / side effect | 拒draft/latest/任意URL/不一致manifest；唯一loopback管理入站，空outbounds，无用户/A/B/source/revision；retry字段不改变plan内容身份。 |
+| State / side effect | 精确tag→公共R，按R读releases/<tag>.json并与已验API digest的manifest字节一致；source_commit为合法40位私有H声明，不要求H=R、不访问私有源码。拒draft/latest/任意URL/缺metadata或字节错配。唯一loopback管理入站，空outbounds，无用户/A/B/source/revision；retry字段不改变plan内容身份。 |
 | Result / debug | 可信来源失败在建Task前报依赖不可用；不以target_commitish作commit。 |
-| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Minimal verification | v2 H与R不同正常通过、非法H/私有资产URL/metadata缺失及字节变化拒绝；无认证、固定公共API与R读取。其余实证见PM03唯一任务。 |
 | Paths | internal/controller/bootstrap/plan.go; internal/controller/bootstrap/releases.go; internal/controller/bootstrap/initial_core.go |
 | Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
@@ -3061,7 +3061,7 @@
 | Output | 完整queued Task，kind=node.bootstrap；最终真实managed或failed/unknown安全payload。 |
 | Caller / actor | C02-F15;C26-F06;C06-F03 |
 | Calls | C07-F01;C07-F02;C07-F03;C07-F04;C07-F05;C07-F06;C07-F07;C07-F08;C06-F01;C01-F28;C01-F29;C01-F34 |
-| State / side effect | 执行用进程ctx；持久payload含安全资产身份/实际动作/回执，不含config正文/凭据/任意stdout。retry_root保持最初归属；进程遗留queued/running只分类unknown不重派。 |
+| State / side effect | 执行用进程ctx；持久payload同时保source_commit=H与metadata_commit=R、安全资产身份/实际动作/回执，不含config正文/凭据/任意stdout。retry_root保持最初归属；进程遗留queued/running只分类unknown不重派。 |
 | Result / debug | 失败保真实phase；启动后/回执丢失failed+unknown；Task持久失败保cause，只有验证且payload持久成功才handler nil。 |
 | Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
 | Paths | internal/controller/bootstrap/service.go |

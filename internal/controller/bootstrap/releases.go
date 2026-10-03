@@ -1,8 +1,10 @@
 package bootstrap
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -15,7 +17,7 @@ import (
 	"time"
 )
 
-const productRepository = "wcyws/xui"
+const productRepository = "wcyws/xui-releases"
 
 var releaseTagPattern = regexp.MustCompile(`^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$`)
 var digestPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
@@ -29,11 +31,13 @@ type Asset struct {
 	Size   int64  `json:"size"`
 }
 type Release struct {
-	Tag    string           `json:"tag"`
-	Commit string           `json:"commit"`
-	ID     int64            `json:"id"`
-	CLI    map[string]Asset `json:"cli"`
-	Agent  map[string]Asset `json:"agent"`
+	Tag string `json:"tag"`
+	// Commit is the private source H declared by the trusted publisher.
+	Commit         string           `json:"commit"`
+	MetadataCommit string           `json:"metadata_commit"`
+	ID             int64            `json:"id"`
+	CLI            map[string]Asset `json:"cli"`
+	Agent          map[string]Asset `json:"agent"`
 }
 type ReleaseResolver interface {
 	Resolve(context.Context, string) (Release, error)
@@ -141,8 +145,21 @@ func (r *GitHubResolver) Resolve(ctx context.Context, tag string) (Release, erro
 	if err := json.Unmarshal(raw, &manifest); err != nil {
 		return out, err
 	}
-	if manifest.Version != tag || manifest.SourceCommit != ref.Object.SHA || len(manifest.Assets) != 4 {
+	if manifest.Version != tag || !commitPattern.MatchString(manifest.SourceCommit) || len(manifest.Assets) != 4 {
 		return out, errors.New("release manifest source/version mismatch")
+	}
+	// Public tag binds metadata R; private source H is the publisher's declaration.
+	// Read by R, never a mutable branch or the private source repository.
+	var metadata struct {
+		Encoding string `json:"encoding"`
+		Content  string `json:"content"`
+	}
+	if err := r.getJSON(ctx, base+"/contents/releases/"+url.PathEscape(tag)+".json?ref="+ref.Object.SHA, &metadata); err != nil {
+		return out, err
+	}
+	content, err := base64.StdEncoding.DecodeString(metadata.Content)
+	if err != nil || metadata.Encoding != "base64" || !bytes.Equal(content, raw) {
+		return out, errors.New("release metadata/manifest bytes mismatch")
 	}
 	declared := map[string]string{}
 	for _, a := range manifest.Assets {
@@ -151,7 +168,7 @@ func (r *GitHubResolver) Resolve(ctx context.Context, tag string) (Release, erro
 		}
 		declared[a.Name] = a.SHA256
 	}
-	out = Release{Tag: tag, Commit: ref.Object.SHA, ID: release.ID, CLI: map[string]Asset{}, Agent: map[string]Asset{}}
+	out = Release{Tag: tag, Commit: manifest.SourceCommit, MetadataCommit: ref.Object.SHA, ID: release.ID, CLI: map[string]Asset{}, Agent: map[string]Asset{}}
 	for _, arch := range []string{"amd64", "arm64"} {
 		for _, binary := range []string{"xnode", "xnode-agent"} {
 			name := binary + "-" + tag + "-linux-" + arch

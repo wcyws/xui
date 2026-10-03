@@ -109,7 +109,7 @@ C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Crea
 
 `POST /api/v1/nodes/{id}/bootstrap` 只接受 `{ "node_release":"vX.Y.Z", "core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}, "retry_of":"可选旧Task ID" }`。省略 retry_of 表示首次请求；所有提供字段非null、字符串非空，拒重复/未知/尾随JSON。API必须显式loopback；没有公开URL/checksum/arch/Agent-path/config覆盖。Node及加密SSH凭据由原中心存储解析。
 
-固定 wcyws/xui 公开精确tag解析真实commit、GitHub asset digest与同commit manifest；不使用latest或target_commitish。空typed Compiler只生成管理配置，无用户/A/B/Draft/revision。202 common data为完整queued九字段Task，kind=node.bootstrap；GET原success→succeeded投影保持。浏览器结束不取消执行。payload只保安全资产身份、实际阶段/动作和fresh回执；不含完整配置、SSH凭据或任意stdout。明确失败保真实phase；启动后失联/截断/错配为failed、phase/outcome=unknown，不自动重放。
+固定 PUBLIC `wcyws/xui-releases` 精确tag解析公共metadata commit R，按R读取 `releases/<tag>.json`，与已核GitHub asset size/digest的manifest原字节一致。manifest的合法40位source_commit只声明私有源码H，Plan/Task同时保H与R，不要求相等、不请求私有源码或token；源码仓库继续PRIVATE。不使用latest或target_commitish。空typed Compiler只生成管理配置，无用户/A/B/Draft/revision。202 common data为完整queued九字段Task，kind=node.bootstrap；GET原success→succeeded投影保持。浏览器结束不取消执行。payload只保安全资产身份、实际阶段/动作和fresh回执；不含完整配置、SSH凭据或任意stdout。明确失败保真实phase；启动后失联/截断/错配为failed、phase/outcome=unknown，不自动重放。
 
 显式retry_of必须引用同Node、failed、同冻结plan、非unknown Task；retry_root关联原安装marker。只续可证明停止且归属/字节未变的步骤，不归零已有counter。普通重复POST仍拒既有安装，不凭marker成功；共享Dispatcher由Controller在两领域恢复分类后一次启动。完整合同与正式发行/真systemd验收边界见[唯一任务](../pm/PM03/workers/bootstrap-managed-node.md)。
 
@@ -270,4 +270,4 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 
 公开 `xnode init --json --node-id ... --agent-binary ... --core-type xray --api-address ...` 写同源canonical配置；缺新增Core/API时仍保旧init行为并明确config未写。内部 `xnode bootstrap-managed --json` 仅消费Controller冻结stdin，负责已校验资产、归属冲突、原新库counter、官方config test、实际启动和fresh health/snapshot。管理成功不是业务revision/策略ready，缺source自治仍unavailable。
 
-`tools/release/xnode/build-artifacts.sh <version> <outDir>` 同head构建linux amd64/arm64的xnode和xnode-agent四资产，以及含source_commit的manifest.json与SHA256SUMS。PM在clean精确实现H运行 `tools/release/xnode/publish.sh <new-vTag> <H>`：新tag→draft附完整资产/API digest核验→公开显式prerelease；真实HTTP→节点自下载验收后PM用 `gh release edit <tag> --repo wcyws/xui --prerelease=false --latest=false` 原资产转正式。禁止替换同tag资产；失败候选保留诊断，新修复用新tag。Worker只代码/构建，不执行发布。
+`tools/release/xnode/build-artifacts.sh <version> <outDir>` 同head构建linux amd64/arm64的xnode和xnode-agent四资产，以及含source_commit的manifest.json与SHA256SUMS。PM在clean精确实现H运行 `tools/release/xnode/publish.sh <new-vTag> <H>`：仅Contents API新增公共 `wcyws/xui-releases/releases/<tag>.json` 为manifest原字节，取得metadata R→新tag指向R→draft附六资产/API digest核验→公开显式prerelease；不push私有Git对象/源码/历史；真实HTTP→节点自下载验收后PM用 `gh release edit <tag> --repo wcyws/xui-releases --prerelease=false --latest=false` 原资产转正式。禁止替换同tag资产；失败候选保留诊断，新修复用新tag。Worker只代码/构建，不执行发布。

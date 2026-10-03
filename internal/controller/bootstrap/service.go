@@ -26,17 +26,18 @@ type TaskStore interface {
 	UpdateStatus(context.Context, string, contracttask.Status, string, int) (contracttask.Task, error)
 }
 type Result struct {
-	NodeID       string           `json:"node_id"`
-	NodeRelease  string           `json:"node_release"`
-	SourceCommit string           `json:"source_commit"`
-	ReleaseID    int64            `json:"release_id"`
-	PlanID       string           `json:"plan_id"`
-	RetryRoot    string           `json:"retry_root,omitempty"`
-	Outcome      string           `json:"outcome"`
-	Phase        string           `json:"failure_phase,omitempty"`
-	ErrorCode    string           `json:"error_code,omitempty"`
-	Receipt      *Receipt         `json:"receipt,omitempty"`
-	Assets       map[string]Asset `json:"assets,omitempty"`
+	NodeID         string           `json:"node_id"`
+	NodeRelease    string           `json:"node_release"`
+	SourceCommit   string           `json:"source_commit"`
+	MetadataCommit string           `json:"metadata_commit"`
+	ReleaseID      int64            `json:"release_id"`
+	PlanID         string           `json:"plan_id"`
+	RetryRoot      string           `json:"retry_root,omitempty"`
+	Outcome        string           `json:"outcome"`
+	Phase          string           `json:"failure_phase,omitempty"`
+	ErrorCode      string           `json:"error_code,omitempty"`
+	Receipt        *Receipt         `json:"receipt,omitempty"`
+	Assets         map[string]Asset `json:"assets,omitempty"`
 }
 type Service struct {
 	nodes      NodeReader
@@ -86,7 +87,7 @@ func (s *Service) BootstrapNode(ctx context.Context, nodeID string, options Opti
 	})
 }
 func resultForPlan(plan Plan, outcome string) Result {
-	return Result{NodeID: plan.NodeID, NodeRelease: plan.Release.Tag, SourceCommit: plan.Release.Commit, ReleaseID: plan.Release.ID, PlanID: plan.ID, RetryRoot: plan.RetryRoot, Outcome: outcome}
+	return Result{NodeID: plan.NodeID, NodeRelease: plan.Release.Tag, SourceCommit: plan.Release.Commit, MetadataCommit: plan.Release.MetadataCommit, ReleaseID: plan.Release.ID, PlanID: plan.ID, RetryRoot: plan.RetryRoot, Outcome: outcome}
 }
 func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error {
 	value, ok := s.pending.LoadAndDelete(task.ID)

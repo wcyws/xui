@@ -14,7 +14,7 @@ type downloadRelease struct{}
 func (downloadRelease) Resolve(_ context.Context, tag string) (Release, error) {
 	r := Release{Tag: tag, Commit: strings.Repeat("a", 40), ID: 1, CLI: map[string]Asset{}, Agent: map[string]Asset{}}
 	for _, arch := range []string{"amd64", "arm64"} {
-		a := Asset{URL: "https://github.com/wcyws/xui/releases/download/" + tag + "/xnode-" + arch, SHA256: strings.Repeat("0", 64)}
+		a := Asset{URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/xnode-" + arch, SHA256: strings.Repeat("0", 64)}
 		r.CLI[arch] = a
 		r.Agent[arch] = a
 	}

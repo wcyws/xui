@@ -2,6 +2,7 @@ package bootstrap
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -16,7 +17,8 @@ func (f releaseTransport) RoundTrip(r *http.Request) (*http.Response, error) { r
 func TestTrustedReleasePlan(t *testing.T) {
 	const tag = "v0.1.0-proof"
 	commit := strings.Repeat("a", 40)
-	for _, fault := range []string{"", "draft", "source", "digest", "missing-agent", "url"} {
+	metadataCommit := strings.Repeat("b", 40)
+	for _, fault := range []string{"", "draft", "source", "digest", "missing-agent", "url", "metadata-bytes", "metadata-missing", "private-url"} {
 		t.Run(fault, func(t *testing.T) {
 			manifest := releaseManifest{Version: tag, SourceCommit: commit}
 			var assets []releaseAsset
@@ -28,19 +30,22 @@ func TestTrustedReleasePlan(t *testing.T) {
 						Name   string `json:"name"`
 						SHA256 string `json:"sha256"`
 					}{name, hash})
-					assets = append(assets, releaseAsset{ID: int64(len(assets) + 1), Name: name, URL: "https://github.com/wcyws/xui/releases/download/" + tag + "/" + name, Digest: "sha256:" + hash, Size: 100})
+					assets = append(assets, releaseAsset{ID: int64(len(assets) + 1), Name: name, URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/" + name, Digest: "sha256:" + hash, Size: 100})
 				}
 			}
 			if fault == "source" {
-				manifest.SourceCommit = strings.Repeat("b", 40)
+				manifest.SourceCommit = "not-a-commit"
 			}
 			raw, _ := json.Marshal(manifest)
-			assets = append(assets, releaseAsset{ID: 5, Name: "manifest.json", URL: "https://github.com/wcyws/xui/releases/download/" + tag + "/manifest.json", Digest: "sha256:" + digest(raw), Size: int64(len(raw))})
+			assets = append(assets, releaseAsset{ID: 5, Name: "manifest.json", URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/manifest.json", Digest: "sha256:" + digest(raw), Size: int64(len(raw))})
 			if fault == "digest" {
 				assets[0].Digest = "sha256:" + strings.Repeat("0", 64)
 			}
 			if fault == "missing-agent" {
 				assets = assets[1:]
+			}
+			if fault == "private-url" {
+				assets[0].URL = strings.Replace(assets[0].URL, "xui-releases", "xui", 1)
 			}
 			if fault == "url" {
 				assets[0].URL = "https://example.org/untrusted"
@@ -49,17 +54,30 @@ func TestTrustedReleasePlan(t *testing.T) {
 			resolver := NewGitHubResolver()
 			resolver.client.Transport = releaseTransport(func(r *http.Request) (*http.Response, error) {
 				var body []byte
+				status := 200
+				if r.Header.Get("Authorization") != "" {
+					t.Fatal("resolver sent authentication")
+				}
 				switch r.URL.String() {
-				case "https://api.github.com/repos/wcyws/xui/releases/tags/" + tag:
+				case "https://api.github.com/repos/wcyws/xui-releases/releases/tags/" + tag:
 					body = release
-				case "https://api.github.com/repos/wcyws/xui/git/ref/tags/" + tag:
-					body = []byte(`{"object":{"type":"commit","sha":"` + commit + `"}}`)
-				case "https://github.com/wcyws/xui/releases/download/" + tag + "/manifest.json":
+				case "https://api.github.com/repos/wcyws/xui-releases/git/ref/tags/" + tag:
+					body = []byte(`{"object":{"type":"commit","sha":"` + metadataCommit + `"}}`)
+				case "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/manifest.json":
 					body = raw
+				case "https://api.github.com/repos/wcyws/xui-releases/contents/releases/" + tag + ".json?ref=" + metadataCommit:
+					content := raw
+					if fault == "metadata-bytes" {
+						content = append(append([]byte{}, raw...), '\n')
+					}
+					if fault == "metadata-missing" {
+						status = 404
+					}
+					body, _ = json.Marshal(map[string]string{"encoding": "base64", "content": base64.StdEncoding.EncodeToString(content)})
 				default:
 					t.Fatalf("unexpected trust source %s", r.URL)
 				}
-				return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(string(body))), Header: make(http.Header)}, nil
+				return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(string(body))), Header: make(http.Header)}, nil
 			})
 			options := Options{NodeRelease: tag, Core: CoreOptions{Type: "xray", Version: "26.7.28", APIAddress: "127.0.0.1:19813"}}
 			plan, err := BuildBootstrapPlan(context.Background(), "node-proof", options, resolver)
@@ -72,8 +90,12 @@ func TestTrustedReleasePlan(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if plan.Release.Commit != commit || len(plan.Release.Agent) != 2 {
+			if plan.Release.Commit != commit || plan.Release.MetadataCommit != metadataCommit || len(plan.Release.Agent) != 2 {
 				t.Fatalf("release %#v", plan.Release)
+			}
+			result := resultForPlan(plan, "queued")
+			if result.SourceCommit != commit || result.MetadataCommit != metadataCommit {
+				t.Fatalf("lost H/R in Task result: %#v", result)
 			}
 			var cfg struct {
 				Inbounds []struct {
