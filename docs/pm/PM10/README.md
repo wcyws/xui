@@ -124,7 +124,7 @@
 
 ## 当前任务：显式A/B策略网页入口 #1811
 
-integrating `PM10-1811` 交付真实Nodes/Clients策略编辑→中心持久重读→独立同owner执行及可证明新建计数状态初始化。[#1811](https://github.com/wcyws/xui/issues/1811)、tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一branch `codex/pm10-explicit-policy-entry-1811`；完整冻结与46路径/catalog字段、三态/失败/最小证明见[唯一任务](workers/explicit-policy-entry.md)。PM实际Astra/medium never/full，唯一Worker启动后在原Issue/tracking记录actual。旧1805/1809不重做；reset/完整Bootstrap/unknown现场确认仍后继。
+integrating `PM10-1811` 交付真实Nodes/Clients策略编辑→中心持久重读→独立同owner执行及可证明新建计数状态初始化。[#1811](https://github.com/wcyws/xui/issues/1811)、tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一branch `codex/pm10-explicit-policy-entry-1811`；完整冻结与47路径/catalog字段、三态/失败/最小证明见[唯一任务](workers/explicit-policy-entry.md)。PM实际Astra/medium never/full，唯一Worker实际Astra/medium never/full、detached合同head启动，actual thread/turn与回执已在原Issue/tracking记录。旧1805/1809不重做；reset/完整Bootstrap/unknown现场确认仍后继。
 
 ## 已交能力：生产跨节点用户资格同步 #1809
 

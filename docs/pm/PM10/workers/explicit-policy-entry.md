@@ -2,9 +2,9 @@
 
 ## 角色、范围与版本
 
-合同v1，基线 `b13d8998b536c8bf1f35efd2ac3bcff1625c6c46`；[任务 #1811](https://github.com/wcyws/xui/issues/1811)，[tracking #715](https://github.com/wcyws/xui/issues/715)。一个能力目标、一条产品PR，唯一branch `codex/pm10-explicit-policy-entry-1811`。Integrating PM `PM10-1811`，parent `SUPERVISOR`，永久owner不变。PM assigned `/work/xui/.worktrees/pm10-explicit-policy-entry-1811`。
+合同v1.1（sup1811-harness-01仅增真实SSH harness命令case），基线 `b13d8998b536c8bf1f35efd2ac3bcff1625c6c46`；[任务 #1811](https://github.com/wcyws/xui/issues/1811)，[tracking #715](https://github.com/wcyws/xui/issues/715)。一个能力目标、一条产品PR，唯一branch `codex/pm10-explicit-policy-entry-1811`。Integrating PM `PM10-1811`，parent `SUPERVISOR`，永久owner不变。PM assigned `/work/xui/.worktrees/pm10-explicit-policy-entry-1811`。
 
-PM actual thread `01a10073-aedc-71d2-b1ce-fcc8d3dffb06`、首turn `01a10073-afc3-73e0-9a26-25d4ce677419`；root自有HOME/CODEX_HOME，CLI/AppServer0.160.0，Astra/medium never/full已核。唯一Worker `WORKER-PM10-1811`，assigned `/work/xui/.worktrees/pm10-policy-entry-worker-1811`，从本合同提交detached返回提交，不新建分支/PR。初始Astra/medium，理由为跨域同owner/raw-effective/init/partial实现复杂，DELIVERY允许上限；actual ID启动后记录。
+PM actual thread `01a10073-aedc-71d2-b1ce-fcc8d3dffb06`、首turn `01a10073-afc3-73e0-9a26-25d4ce677419`；root自有HOME/CODEX_HOME，CLI/AppServer0.160.0，Astra/medium never/full已核。唯一Worker `WORKER-PM10-1811`，assigned `/work/xui/.worktrees/pm10-policy-entry-worker-1811`，从本合同提交detached返回提交，不新建分支/PR。初始Astra/medium，理由为跨域同owner/raw-effective/init/partial实现复杂，DELIVERY允许上限；actual thread `01a10077-e95a-7243-a16d-96fa4326b0db`、首turn `01a10077-ea41-79c1-be77-076c61144977`、模型/权限与rollout/list已核。
 
 Worker从docs/README唯一链→USER_REQUIREMENTS/DELIVERY→本task，完整读PRODUCT中心保存/两层限制/清零/Node usage mode、ARCHITECTURE总体/依赖方向/同owner链、适用catalog与API；动作按GITHUB/CODEX_ROLE_WORKFLOW。只通过 `/work/xui/tools/role-mailbox/role-mailbox` 和共享 `/work/xui/.local/role-mailbox/state.sqlite3` 通信，Worker parent=PM10-1811。冲突沿Worker→PM→Supervisor，冻结不覆盖上位要求。
 
@@ -160,7 +160,7 @@ B sync原样保 `client_id/policy_id/nodes/failure_phase?` 及每Node `node_id/r
 resetPolicy在目标C23-F01/F03签名中仍是未实现范围，本次拒绝这些输入字段，不设默认周期、不扩手动reset/调度。quota/mode调整与启用/到期自身不要求周期清零，现计数语义已自洽；本题没有必须通过reset才能成立的已决业务冲突。只完成上述setter片，不能把完整Function/全部reset计作已交。
 
 
-## 6. 46逐文件权限与catalog
+## 6. 47逐文件权限与catalog
 
 PM单写全部docs，Worker只写非docs路径；其他路径禁止写，永久owner不变。
 
@@ -190,6 +190,7 @@ PM单写全部docs，Worker只写非docs路径；其他路径禁止写，永久o
 - `web/src/features/traffic/ClientPolicyEditor.tsx` — PM16
 - `web/src/features/traffic/PolicyResults.tsx` — PM16
 - `internal/controller/app/policy_entry_integration_test.go` — PM00 app path; integrating PM10
+- `internal/node/agent/traffic_runtime_integration_test.go` — PM01；sup1811-harness-01仅共享SSH exec新增精确 `xnode traffic policy apply --json` case并以现方式stdin接真实CLI，其他分支不改。
 - `internal/node/agent/policy_entry_integration_test.go` — PM01 agent path; integrating PM10 with PM08/PM10 providers
 - `internal/controller/httpapi/router_test.go` — PM00
 - `web/tests/restApiClient.contract.test.mjs` — PM16
