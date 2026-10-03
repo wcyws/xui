@@ -15,6 +15,9 @@
 
 ## 用户原始表达
 
+- [2026-10-03 Role重要事件推送与静默监管](2026-10-03_USER_ROLE_EVENT_PUSH.md)：独立实施会话的真实授权原文、批准范围及生产暂停边界；执行只认DELIVERY/操作文档，交付与启用取#1818。
+- [2026-10-03 Role事件推送验证](2026-10-03_ROLE_EVENT_PUSH_VALIDATION.md)：隔离行为测试、原生TEST、完整600秒静默检查与队列/生命周期边界；不作为生产全部启用证明。
+
 - [2026-10-03 Role效率观测与优化原文](2026-10-03_ROLE_EFFICIENCY.md)：fresh差异复核、按需Reviewer、同PR必要文档、自然交接与等待宿主边界；执行只认DELIVERY/GITHUB/操作文档。
 
 - [2026-10-02 手动恢复生产主线原文](2026-10-02_USER_PRODUCTION_RESUME.md)：新框架取版、同一Supervisor接续与真实Node Apply入口目标；当前安排见STATUS和[#1779](https://github.com/wcyws/xui/issues/1779)。

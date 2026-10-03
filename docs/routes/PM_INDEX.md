@@ -31,6 +31,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 
 - 领域范围及路径取自己的README和active catalog；[DELIVERY](../core/DELIVERY.md)已定义模型/并发/Role，不在此重复矩阵。
 - 同时一个未收口Worker。先按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)冻结可验收结果/允许路径/输入输出/直接依赖/必要证明，创建前按难度选择允许model/effort，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配工作树、登记消息箱关系、创建或续跑独立Session并核实际配置；日常从摘要/消息箱管理，最终成果仍由PM实际验收。
+- 冻结与真实集成时按[能力检查点](../core/DELIVERY.md#能力检查点)给直属上级短证据，处理Worker首次集成反证；没有明确阻塞就继续授权工作。只等Worker且无独立可执行工作时自然结束turn，收到重要提醒先读[attention](../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，不长期挂wait。
 - PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。独立检查真实diff、生产调用链和数据流，亲验约定关键路径，完成产品PR合并、领域状态、Worker归档及资源收口，给Supervisor短包。
 - 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一写入者；按任务获准的跨域路径整合代码与必要文档，永久owner不变。普通接口直接对齐，跨目标/ownership上报Supervisor。
 - 按[GITHUB](../core/GITHUB.md#相关文档的及时同步)对影响依赖的变更及时发布并核实际取版；普通证据随交付发布。current替换失效事实，不追加会话流水。
@@ -46,6 +47,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 直接上级 / Issue / tracking / 唯一branch或PR：
 已分配cwd / branch或detached / 冻结基线 / 初始及最近生效model-effort、升档理由 / threadId与配置证据入口：
 本人/直接上级消息箱标识 / 共享消息箱路径 / CODEX_ROLE_WORKFLOW通信章节：
+首次真实集成证据的能力检查点 / 暂停与恢复状态证据入口（规则只引DELIVERY、操作只引CODEX_ROLE_WORKFLOW）：
 输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT行为与ARCHITECTURE依赖章节：
 允许代码路径 / 允许文档路径 / 明确不做：
 必要错误与日志 / 足以完成的最小行为证明 / 修改链与数据流闭环：

@@ -29,8 +29,8 @@
 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。普通任务选择、执行、环境修复与收口自主完成，
 不逐项请示；用户只与 Supervisor 对话，关键产品行为、范围冲突或未授权业务删除才经 Role 链请用户裁决。
 Supervisor 集中判断能力目标和关键路径，PM 对可验收结果的集成负责并管理 Worker，Reviewer 按需独立判断；不得用辅助 agent 冒充正式 Role。所有 Role 在派遣、冻结、范围变化和收口时按 [DELIVERY 的决策边界](../core/DELIVERY.md#任务决策与完成边界)核对职责、框架、产品 spec 与当前任务，不能以已读、上级已冻结或历史惯例代替实际符合。
-所有 Role 非活动时应安静等待或自然结束 turn，不靠反复查询、状态播报维持活动；持续推进与唤醒边界只见 [DELIVERY](../core/DELIVERY.md#空闲等待与唤醒)。
-Role工具属于XUI附属产品，源码及运行资源归项目，不保留外部独立项目；所有Role的指令、回执、摘要、等待和交接使用统一操作入口，管理与验收责任仍由DELIVERY定义。
+有可执行工作时自主推进，管理者只等下级时自然结束turn，由重要事件接续，不靠反复查询或状态播报维持活动；持续推进、检查点与唤醒边界只见[DELIVERY](../core/DELIVERY.md#空闲等待与唤醒)。
+Role工具属于XUI附属产品，源码及运行资源归项目，不保留外部独立项目；所有Role的指令、回执、摘要、事件、暂停与交接使用统一操作入口，管理与验收责任仍由DELIVERY定义。
 
 ## 参考项目与提问顺序
 
@@ -56,8 +56,10 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 用户[2026-10-03 新轮授权](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)要求最大程度自动推进；普通技术先查参考项目，确实无法确定且涉及架构或必须由用户决定的业务事项才询问。Role 框架在实际工作中自评，观察记入项目 `.local/` 临时文件，不另建常驻审核层。业务删除仍遵循既有确认边界。
 
 未另行限定时持续推进并按 Supervisor route 自动交接；用户明确手动交接时仅约束该轮，不延伸为后续停派规则。自动推进原文见[本轮接管与自动推进](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)，历史手动交接原文见[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md#第八条原文)；额度中断的历史接管原文见[额度中断接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)；动态指派和完成边界只见STATUS。
-工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。本轮角色重组、模型范围与新turn升档见[原文](../archive/2026-10-02_USER_ROLE_FRAMEWORK.md)，执行只认DELIVERY，本次暂停边界只见STATUS。其他重要近期裁决：[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md)、[模型矩阵更新原文](https://github.com/wcyws/xui/issues/1699)、
+工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。角色重组、模型范围与新turn升档见[原文](../archive/2026-10-02_USER_ROLE_FRAMEWORK.md)，执行只认DELIVERY，动态生产安排见STATUS。其他重要近期裁决：[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md)、[模型矩阵更新原文](https://github.com/wcyws/xui/issues/1699)、
 [独立会话工作方式](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。它们是来源证据，执行只读 current。
+
+[2026-10-03 重要事件推送与静默监管](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md)已获准独立实施；当前事件/检查点/暂停语义只认DELIVERY与操作文档。本次交付仓库实现及独立TEST验证，不部署生产数据库或检查项、不解除生产Role暂停；精确交付与启用事实见[任务#1818](https://github.com/wcyws/xui/issues/1818)。
 
 ## 未决事项
 
