@@ -2,6 +2,8 @@
 """Small, local role mailbox. Business reports are explicit, never inferred."""
 import argparse
 import ctypes
+import fcntl
+import functools
 import json
 import os
 from pathlib import Path
@@ -12,8 +14,10 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from contextlib import contextmanager
 
 from rpc import RPC, Rejected, snapshot, require_unarchived
+import events
 
 
 def now():
@@ -38,6 +42,7 @@ CREATE TABLE roles (
  contract_ref TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'working',
  phase TEXT NOT NULL DEFAULT 'registered', summary TEXT NOT NULL DEFAULT '',
  blocker TEXT, decision TEXT, evidence TEXT NOT NULL DEFAULT '[]', updated_at TEXT NOT NULL
+ ,paused INTEGER NOT NULL DEFAULT 0, pause_reason TEXT, anomaly_key TEXT, check_error TEXT
 );
 CREATE TABLE instructions (
  id TEXT PRIMARY KEY, sender TEXT NOT NULL REFERENCES roles(id),
@@ -52,9 +57,22 @@ CREATE TABLE messages (
  instruction_id TEXT REFERENCES instructions(id), summary TEXT NOT NULL,
  evidence TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL,
  handled_at TEXT, handled_by_thread TEXT, handling_note TEXT,
+ notification_id TEXT,
  UNIQUE(instruction_id, kind)
 );
+CREATE TABLE notifications (
+ id TEXT PRIMARY KEY, recipient TEXT NOT NULL REFERENCES roles(id), thread_id TEXT NOT NULL,
+ state TEXT NOT NULL, queue_id TEXT, baseline_turn TEXT, error TEXT, created_at TEXT NOT NULL
+);
 """
+
+
+def serialized(method):
+    @functools.wraps(method)
+    def wrapped(self, *args, **kwargs):
+        with self.lock():
+            return method(self, *args, **kwargs)
+    return wrapped
 
 
 class Store:
@@ -63,6 +81,38 @@ class Store:
         self.db = sqlite3.connect(f"file:{self.path}?mode=rw", uri=True)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
+        self._locked = False
+
+    @contextmanager
+    def lock(self):
+        """Serialize the native activation boundary with local lifecycle changes."""
+        if self._locked:
+            yield
+            return
+        with open(str(self.path) + ".lock", "a") as guard:
+            fcntl.flock(guard, fcntl.LOCK_EX)
+            self._locked = True
+            try:
+                yield
+            finally:
+                self._locked = False
+                fcntl.flock(guard, fcntl.LOCK_UN)
+
+    @serialized
+    def migrate(self):
+        if "paused" in {r[1] for r in self.db.execute("PRAGMA table_info(roles)")}:
+            return {"migrated": False}
+        # Legacy phase text cannot establish permission to wake a task.
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            self.db.execute("ALTER TABLE roles ADD COLUMN paused INTEGER NOT NULL DEFAULT 1")
+            self.db.execute("ALTER TABLE roles ADD COLUMN pause_reason TEXT")
+            self.db.execute("ALTER TABLE roles ADD COLUMN anomaly_key TEXT")
+            self.db.execute("ALTER TABLE roles ADD COLUMN check_error TEXT")
+            self.db.execute("UPDATE roles SET pause_reason='migration: explicit unpause required'")
+            self.db.execute("ALTER TABLE messages ADD COLUMN notification_id TEXT")
+            self.db.execute(SCHEMA[SCHEMA.index("CREATE TABLE notifications"):].strip())
+        return {"migrated": True, "legacy_roles_paused": True}
 
     def one(self, sql, args=()):
         row = self.db.execute(sql, args).fetchone()
@@ -96,13 +146,14 @@ class Store:
             "VALUES(?,?,?,?,?,?,?)", (sender, recipient, kind, instruction, summary, encoded(evidence), now()))
         return cur.lastrowid
 
+    @serialized
     def register(self, role, kind, parent, thread_id, goal, contract, rpc):
         self.check_registration(role, kind, parent)
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
         with self.db:
             self.db.execute(
-                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at) "
-                "VALUES(?,?,?,?,?,?,?,?)",
+                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at,paused) "
+                "VALUES(?,?,?,?,?,?,?,?,0)",
                 (role, kind, parent, info["id"], info["cwd"], goal, contract, now()))
         return self.role(role)
 
@@ -116,16 +167,21 @@ class Store:
             owner = self.actor(parent)
             if owner["state"] == "accepted":
                 raise ValueError("Manager task already accepted; no new child task")
+            if events.local_gate(self, parent):
+                raise ValueError("Manager chain is paused or closed; no new child task")
             expected = "PM" if kind == "Worker" else "Supervisor"
             if owner["kind"] != expected:
                 raise ValueError("Use Supervisor -> PM/Reviewer or PM -> Worker")
 
+    @serialized
     def create(self, request, result_path, rpc, successor=False):
         role = request["role"]
         if successor:
             record = self.role(role)
             if record["state"] == "accepted":
                 raise ValueError("Task already accepted; no successor for a completed goal")
+            if events.local_gate(self, role):
+                raise ValueError("Manager chain is paused or closed; no automatic successor")
             kind, parent = record["kind"], record["parent"]
             if kind not in ("Supervisor", "PM"):
                 raise ValueError("Only a manager can have a successor")
@@ -216,20 +272,27 @@ class Store:
         return result
 
     def guide(self, role, instruction):
-        command = shlex.join([str(project_root() / "tools/role-mailbox/role-mailbox"), "--db", str(self.path)])
+        command = self.command()
         role_arg, key_arg = shlex.quote(role), shlex.quote(instruction)
         return (f"[role-mailbox instruction {instruction}]\n"
-                "这是向你原任务发送的临时指令。理解后显式回执，继续原任务；不启动父任务。\n"
+                "这是向你原任务发送的临时指令。理解后显式回执，继续原任务。\n"
                 f"回执命令：{command} ack --role {role_arg} --id {key_arg} "
                 "--stage handled --summary '你已理解并采取的安排'\n"
                 "尚未处理时可先用 --stage received；回执不代表任务完成。\n"
                 f"阶段变化用：{command} report --role {role_arg} --kind status "
                 "--phase '当前阶段' --summary '简短状态'\n"
-                "阻塞/待裁决/交付时将 --kind 分别设为 blocked/decision/delivered，"
+                "阻塞/待裁决/交付/能力检查点分别用 blocked/decision/delivered/checkpoint，"
                 "summary 写问题和影响或交付摘要；用可重复的 --evidence '路径或URL' 引用真实证据。\n"
                 "每次 report 替换当前状态；只在有变化时汇报。空闲等待/自然结束按 "
                 "docs/core/DELIVERY.md 的‘空闲、等待与唤醒’；交付仍由直接上级验收。\n")
 
+    def command(self):
+        root = project_root()
+        entry = (root / 'tools/role-mailbox/role-mailbox' if self.path == root / '.local/role-mailbox/state.sqlite3'
+                 else Path(__file__).with_name('role-mailbox').resolve())
+        return shlex.join([str(entry), '--db', str(self.path)])
+
+    @serialized
     def send(self, sender, recipient, key, body, rpc, model=None, effort=None):
         role = self.child(sender, recipient)
         existing = self.db.execute("SELECT * FROM instructions WHERE id=?", (key,)).fetchone()
@@ -241,6 +304,8 @@ class Store:
             raise ValueError("Task already accepted; no automatic reopening")
         if self.role(sender)["state"] == "accepted":
             raise ValueError("Manager task already accepted; no new instruction")
+        if events.local_gate(self, recipient):
+            raise ValueError("Role chain is paused or closed; explicitly unpause before send")
         with self.db:
             self.db.execute(
                 "INSERT INTO instructions(id,sender,recipient,thread_id,body,created_at,updated_at) "
@@ -309,6 +374,7 @@ class Store:
             self.db.execute("UPDATE instructions SET receipt=?,updated_at=? WHERE id=?", (stage, now(), key))
         return self.one("SELECT * FROM messages WHERE id=?", (mid,))
 
+    @serialized
     def report(self, role, kind, phase, summary, evidence):
         record = self.actor(role)
         if not record["parent"] and kind != "status":
@@ -317,7 +383,7 @@ class Store:
             raise ValueError("Task already accepted")
         if kind == "delivered" and not evidence:
             raise ValueError("Delivery needs an evidence reference for manager review")
-        state = {"status": "working", "blocked": "blocked", "decision": "needs_decision", "delivered": "delivered"}[kind]
+        state = {"status": "working", "checkpoint": "working", "blocked": "blocked", "decision": "needs_decision", "delivered": "delivered"}[kind]
         with self.db:
             self.db.execute(
                 "UPDATE roles SET state=?,phase=?,summary=?,blocker=?,decision=?,evidence=?,updated_at=? WHERE id=?",
@@ -325,25 +391,35 @@ class Store:
                  summary if kind == "decision" else None, encoded(evidence), now(), role))
             mid = None
             if kind != "status":
-                mid = self.message(role, record["parent"], kind, summary, evidence)
+                previous = self.db.execute(
+                    "SELECT * FROM messages WHERE sender=? AND kind IN ('blocked','decision','delivered','checkpoint') "
+                    "ORDER BY id DESC LIMIT 1", (role,)).fetchone()
+                if previous and record['state'] == state and (previous["kind"], previous["summary"], previous["evidence"]) == (kind, summary, encoded(evidence)):
+                    mid = previous["id"]
+                else:
+                    mid = self.message(role, record["parent"], kind, summary, evidence)
         return {"role": self.role(role), "message_id": mid}
 
     def inbox(self, role, attention=False):
         self.actor(role)
         sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL"
         if attention:
-            sql += " AND kind IN ('blocked','decision','delivered')"
+            sql += " AND kind IN ('blocked','decision','delivered','checkpoint','runtime_error')"
         return [dict(r) for r in self.db.execute(sql + " ORDER BY id", (role,))]
 
+    @serialized
     def handle(self, role, mid, note):
         actor = self.actor(role)
         with self.db:
             self.db.execute(
                 "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? "
                 "WHERE id=? AND recipient=? AND handled_at IS NULL", (now(), actor["thread_id"], note, mid, role))
+        if not events.pending(self, role):
+            events.cancel_notifications(self, role)
         return self.one("SELECT * FROM messages WHERE id=? AND recipient=?", (mid, role))
 
-    def accept(self, manager, role, delivery, evidence):
+    @serialized
+    def accept(self, manager, role, delivery, evidence, rpc=None):
         record = self.child(manager, role)
         package = self.one("SELECT * FROM messages WHERE id=? AND sender=? AND recipient=? AND kind='delivered'",
                            (delivery, role, manager))
@@ -355,19 +431,33 @@ class Store:
             self.db.execute(
                 "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? WHERE id=?",
                 (now(), self.role(manager)["thread_id"], evidence, delivery))
+        events.cancel_tree(self, role, rpc)
+        if not events.pending(self, manager):
+            events.cancel_notifications(self, manager, rpc)
         return self.role(role)
 
+    @serialized
     def takeover(self, role, thread_id, rpc):
         record = self.role(role)
         if record["kind"] not in ("Supervisor", "PM"):
             raise ValueError("Only a manager can hand over its mailbox")
+        if record["state"] == "accepted":
+            raise ValueError("Task already accepted; cannot take over a completed goal")
         current = os.environ.get("CODEX_THREAD_ID")
         if current and current != thread_id:
             raise ValueError("Takeover must be performed by the new manager thread or a human terminal")
+        if thread_id == record['thread_id']:
+            return {'previous_thread': record['thread_id'], 'role': record}
+        if self.db.execute('SELECT 1 FROM roles WHERE thread_id=?', (thread_id,)).fetchone():
+            raise ValueError('Successor thread is already bound to a role')
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
+        # An archived old thread with pending input must be explicitly unarchived
+        # (without resume) for cleanup. A failure must leave the binding unchanged.
+        events.cancel_notifications(self, role, rpc, old_thread=record["thread_id"])
         with self.db:
             self.db.execute("UPDATE roles SET thread_id=?,cwd=?,updated_at=? WHERE id=?",
                             (info["id"], info["cwd"], now(), role))
+        events.push(self, role, rpc)
         return {"previous_thread": record["thread_id"], "role": self.role(role)}
 
     def reconcile(self, key, rpc):
@@ -432,6 +522,9 @@ def main():
     parser.add_argument("--db", type=Path, default=project_root() / ".local/role-mailbox/state.sqlite3")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
+    sub.add_parser("migrate", help="Preserve legacy records and pause all legacy roles before enabling event push")
+    p = sub.add_parser("check", help="One model-free runtime/delivery check")
+    p.add_argument("--quiet", action="store_true", help="Print only new problems")
     p = sub.add_parser("rpc", help="Existing App Server lifecycle operations; JSON file input, no retries")
     p.add_argument("method")
     p.add_argument("--file", required=True, help="JSON parameters file, or - for stdin")
@@ -461,11 +554,11 @@ def main():
     p.add_argument("--summary", required=True)
     p = sub.add_parser("report")
     p.add_argument("--role", required=True)
-    p.add_argument("--kind", choices=["status", "blocked", "decision", "delivered"], required=True)
+    p.add_argument("--kind", choices=["status", "blocked", "decision", "delivered", "checkpoint"], required=True)
     p.add_argument("--phase", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--evidence", action="append", default=[])
-    for name in ("status", "inbox", "outbox", "wait", "handle", "accept", "takeover"):
+    for name in ("status", "inbox", "outbox", "wait", "handle", "accept", "takeover", "attention", "push", "pause", "unpause", "notifications"):
         p = sub.add_parser(name)
         p.add_argument("--role", required=True)
         if name == "status":
@@ -483,13 +576,34 @@ def main():
             p.add_argument("--evidence", required=True, help="Manager's actual review evidence reference")
         if name == "takeover":
             p.add_argument("--thread", required=True)
+        if name in ("pause", "unpause"):
+            p.add_argument("--from", dest="sender", required=True)
+        if name == "pause":
+            p.add_argument("--reason", required=True)
     p = sub.add_parser("reconcile")
     p.add_argument("--id", required=True)
     args = parser.parse_args()
     if args.cmd == "rpc":
         params = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
         with RPC() as rpc:
-            result = rpc.call(args.method, params)
+            if args.method in ("thread/archive", "turn/interrupt") and args.db.exists():
+                store = Store(args.db)
+                try:
+                    with store.lock():
+                        row = store.db.execute("SELECT * FROM roles WHERE thread_id=?", (params["threadId"],)).fetchone()
+                        if row:
+                            if args.method == 'thread/archive':
+                                live = snapshot(rpc, params['threadId'])
+                                if (live['turn'] or {}).get('status') == 'inProgress':
+                                    raise ValueError('Wait for the original turn to end before archive; archive interrupts active native turns')
+                            current = os.environ.get("CODEX_THREAD_ID")
+                            manager = row["id"] if not current or current == row["thread_id"] else row["parent"]
+                            events.pause(store, row["id"], manager, args.method, rpc)
+                        result = rpc.call(args.method, params)
+                finally:
+                    store.db.close()
+            else:
+                result = rpc.call(args.method, params)
     elif args.cmd == "init":
         args.db.parent.mkdir(parents=True, exist_ok=True)
         # Explicit initialization; never overwrite an existing mailbox.
@@ -521,6 +635,33 @@ def main():
                 result = store.ack(args.role, args.id, args.stage, args.summary)
             elif args.cmd == "report":
                 result = store.report(args.role, args.kind, args.phase, args.summary, args.evidence)
+                if result["message_id"] and not events.local_gate(store, result["role"]["parent"]):
+                    # The report is durable even if connecting or delivery fails.
+                    try:
+                        with RPC() as rpc:
+                            result["notification"] = events.push(store, result["role"]["parent"], rpc)
+                    except (RuntimeError, OSError) as error:
+                        result["notification"] = {"state": "held", "reason": str(error)}
+            elif args.cmd == "migrate":
+                result = store.migrate()
+            elif args.cmd in ("check", "push", "pause"):
+                with RPC() as rpc:
+                    if args.cmd == "check":
+                        result = events.check(store, rpc)
+                        if args.quiet and not result["problems"]:
+                            return 0
+                    elif args.cmd == "pause":
+                        result = events.pause(store, args.role, args.sender, args.reason, rpc)
+                    else:
+                        store.actor(args.role)
+                        result = events.push(store, args.role, rpc)
+            elif args.cmd == "unpause":
+                result = events.unpause(store, args.role, args.sender)
+            elif args.cmd == "attention":
+                result = events.attention(store, args.role)
+            elif args.cmd == 'notifications':
+                store.actor(args.role)
+                result = [dict(r) for r in store.db.execute('SELECT * FROM notifications WHERE recipient=? ORDER BY created_at', (args.role,))]
             elif args.cmd == "status":
                 store.actor(args.viewer)
                 role = store.role(args.role)

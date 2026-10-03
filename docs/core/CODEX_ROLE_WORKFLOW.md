@@ -101,19 +101,18 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 ## 通信等待与续跑
 
-上级将临时指令或影响依赖的文档版本通知写入 UTF-8 文件，用稳定且唯一的指令 ID 发送；model/effort 默认沿用目标任务最近已核配置；原 turn 自然结束且任务仍需继续时，可按 DELIVERY 在原 thread 的下一 turn 升档。原指令写明新配置、原因和仍适用的目标/合同，不重新套默认值覆盖升档选择：
+日常使用重要事件推送；`send`保留给直接管理者的明确指令、纠偏和影响依赖的文档通知。上级将内容写入UTF-8文件，用稳定且唯一的指令ID发送；model/effort默认沿用目标任务最近已核配置；原turn自然结束且任务仍需继续时，可按DELIVERY在原thread的下一turn升档。原指令写明新配置、原因和仍适用的目标/合同，不重新套默认值覆盖升档选择：
 
 ```sh
 "$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
 "$RM" outbox --role SUPERVISOR
 "$RM" status --viewer SUPERVISOR --role PM04-1411
-"$RM" wait --role SUPERVISOR
-"$RM" inbox --role SUPERVISOR
 ```
 
 PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
 未加载先 `thread/resume(excludeTurns=true)`。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
 已验收或归档任务不自动重启，同一指令 ID 永不重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
+暂停任务先按下方“暂停与恢复”处理原授权，`send`不绕过本Role或上级链的本地暂停/accepted门槛。
 
 `send` 自动附带可直接执行的回执命令。下级理解后明确填写安排；未处理可先 received，处理后 handled：
 
@@ -122,28 +121,73 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 "$RM" report --role PM04-1411 --kind status --phase implementing --summary '当前阶段与安排'
 "$RM" report --role PM04-1411 --kind blocked --phase waiting --summary '阻塞原因、影响与所需输入' --evidence /path/to/evidence.md
 "$RM" report --role PM04-1411 --kind decision --phase waiting --summary '需要上级裁决的问题、选项与影响' --evidence /path/to/decision.md
+"$RM" report --role PM04-1411 --kind checkpoint --phase scope-frozen --summary '能力范围、真实调用链与剩余边界' --evidence /path/to/task.md
 "$RM" report --role PM04-1411 --kind delivered --phase ready --summary '交付摘要、验证及剩余边界' --evidence PR_URL --evidence /path/to/verification.md
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
-PM 同一能力目标内的中间任务/PR完成用 `status` 携带结果证据并继续，只有整个获派目标完成才 `delivered`；Worker/Reviewer 按各自独立任务交付。
-空闲是否等待或结束 turn 按 [DELIVERY](DELIVERY.md#空闲等待与唤醒)。普通回执留在 inbox；`wait` 只为未处理的 blocked/decision/delivered 返回，没有消息时用 Linux inotify 阻塞等待本地提交，不轮询上级模型或 App Server。
-默认等待期限为 600 秒，事件到达即返回，不等满期限；`--seconds` 仅在测试或有具体核查期限时显式设置，不把短超时循环当日常监控。期限保留未报告运行错误的核查机会，不是每十分钟汇报一次。
-一次启动等待；宿主工具返回 running/session_id 时只续等同一进程，在宿主允许的等待时限内续等，不插入 status/inbox、GitHub查询或代码重读。600秒是消息箱进程的事件期限，不是每次宿主工具调用必须阻塞600秒。
-仓库规则不能覆盖宿主要求的进度输出/调用时限；必须输出时只给必要的简短状态，不为凑进度查询、推理候选或发下级指令，也不把输出写成消息箱事件。区分消息箱已阻塞、宿主续等、模型仍被唤起三个事实；验证事件过滤不能证明整个会话完全静默或零token。不得通过替换系统提示、屏蔽真实事件或另起常驻服务制造“静默通过”。
-返回 `timed_out=true` 后按 DELIVERY 定向核异常，正常继续等待；返回消息则处理原 ID 并 `handle`，交付仍须另行验收。管理客户端退出时消息仍保存；报告不会启动父任务，也不承诺结束 turn 后后台自动唤醒。
+PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
-读取边界按 DELIVERY：日常 status/inbox/outbox/wait 只看摘要。明确异常或证据不足时先 `status --live` 取最新 turn 的 ID/status/error，
-需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
-超时或未报告的运行错误不产生业务完成通知，仍须管理者定向核原会话。证据验收不因摘要入口而取消。
+重要report先落盘，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
+同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
+定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示已无pending或已消费，不能据此宣称撤回了turn。
 
-文档通知与回执的精确版本要求只见 GITHUB。查看不会自动处理消息；处理用：
+收到原生提醒，先执行：
 
 ```sh
+"$RM" attention --role SUPERVISOR
 "$RM" handle --role SUPERVISOR --message MESSAGE_ID --note '处理结论或所发后续指令ID'
 ```
 
-跨PM普通接口仍在对应Issue/PR直接对齐；需要安排某个Role执行时，由其直接上级发送工具指令。
+`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按原目标处理并逐条handle，交付仍须独立验收后accept；只等下级时按[DELIVERY](DELIVERY.md#空闲等待与唤醒)自然结束turn，不挂wait。普通回执仍可在`inbox`读取，查看本身不处理消息。
+
+读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
+需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
+文档通知与回执的精确版本要求只见GITHUB。跨PM普通接口仍在对应Issue/PR直接对齐；需要安排某个Role执行时，由其直接上级发送工具指令。
+
+### 暂停与恢复
+
+暂停本人或直属下级时先保存明确标记和原因，再清除该Role及其所属链尚未执行的本集成提醒；业务消息、指令和回执保留，不删除用户自己的队列输入。父级暂停由链继承，不需要把每个下级的本地标记改写一遍：
+
+```sh
+"$RM" pause --from SUPERVISOR --role PM04-1411 --reason '本任务明确暂停原因'
+"$RM" unpause --from SUPERVISOR --role PM04-1411
+```
+
+本人暂停/解除时`--from`和`--role`相同；使用当前授权，不因接手或工具升级擅自解除生产暂停。`unpause`仅清除指定Role的本地标记，不启动turn、不解除祖先暂停。原生最新turn为interrupted时，自动投递会重新标记暂停；需要继续原任务时，由直接管理者在获准解除后显式send续跑原thread，再处理保留事项，不用queue/start绕过手动停止。
+
+自动queue与resume之前，工具fresh核当前绑定及上级链的暂停、accepted、归档和原生运行状态；发现原生手动停止即置paused并清本集成提醒。通过统一`rpc thread/archive`或`rpc turn/interrupt`操作已登记的本人/直属下级时，也先登记暂停并清提醒，再执行原生动作；不要绕开统一入口后假设消息箱同步完成。
+桌面操作与队列自动消费存在竞态：已消费为turn的提醒不能靠queue/delete撤回，清队列不等于中断已有执行，不承诺原子零唤醒。提醒turn先读attention门槛，held即结束；已执行工作仍按原授权处理。归档态原生queue接口可能拒绝操作，因此先清本集成待执行项再归档。
+
+### 手动等待诊断
+
+`wait`保留用于明确的手动诊断或测试，不承担常态监管：
+
+```sh
+"$RM" wait --role SUPERVISOR
+```
+
+默认600秒，重要事项到达即返回；无消息时由Linux inotify阻塞本地提交，普通status/ack不使其返回。`timed_out=true`只表示期限内无待处理事件，不证明业务失败或交付；诊断完成后按实际事项继续或结束，不循环续挂管理者turn。
+宿主返回running/session_id时续同一调用；遵守宿主输出/调用时限，不为凑进度查状态或写业务事件。进程已阻塞不证明整个会话零推理/token，不能靠提示词或屏蔽事件宣称静默。
+
+## 项目级机械检查
+
+用一个项目级入口每600秒检查：原生turn失败、下级异常结束而未报告交付/阻塞/待裁决，以及重要消息未解决的投递问题。只取必要runtime/turn摘要和持久投递记录，不读全量聊天或分析代码，不自动重派、中断、验收；管理者空闲但仍有下级执行是正常状态，turn completed不作为交付。
+
+```sh
+"$RM" check --quiet
+```
+
+该命令执行一次机械检查；正常无stdout、不调用模型、不发聊天消息。新运行异常生成`runtime_error`给直属上级，同一异常只通知一次，有新事实才更新；投递结果未明核原请求，不制造新的提交来试探。
+
+在当前用户已有cron启用唯一项目级检查项：
+
+```sh
+/work/xui/tools/role-mailbox/setup.sh --install-check
+```
+
+普通`setup.sh`安装依赖并init或migrate；`--install-check`另安装每十分钟的`check --quiet`，日志在共享运行区`.local/role-mailbox/check.log`。不为每个Role起守护进程，不另起daemon；原生桌面定时任务会调用模型，不作为此检查入口。安装与真实启用须分别记录，仓库交付或TEST成功不表示生产已启用。
+既有旧库必须显式`migrate`，保留Role、消息、指令和回执，并将所有旧Role置paused；新库新登记Role本地paused默认为0，仍受上级链限制。迁移、检查安装和恢复是不同动作，不能用启用检查来自动复工旧任务。本轮真实部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
 
 ## 收口与自动交接
 
@@ -154,10 +198,11 @@ PM 同一能力目标内的中间任务/PR完成用 `status` 携带结果证据�
 ```
 
 PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
-按 GITHUB 完成收口，再核自然终态、用 `rpc thread/archive` 归档精确 threadId 并读 archived 列表。
-必要中断仍用 `rpc turn/interrupt` 的 threadId/turnId，由本 Role 管理者决定并等终止；不凭超时中断。
+`accept`清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。
+按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；该入口按上方暂停门槛先清本集成提醒，注册Role仍有活跃turn时拒绝归档，不借archive隐式中断。
+必要中断仍用`rpc turn/interrupt`的threadId/turnId，由本Role管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
-确需恢复归档可见性时由管理者显式 `rpc thread/unarchive`；不会因此启动新turn。
+确需恢复归档可见性时由管理者显式`rpc thread/unarchive`；不会因此启动新turn或解除暂停。
 
 管理客户端重连直接读取同一消息箱。同一管理任务需要新继任会话时，创建者使用已有 Role 标识，
 准备只含 `role`、`create`、`start` 的 `successor.json`；后两项结构、非空提示、配置及结果核验沿用“创建与启动”。
@@ -180,7 +225,8 @@ Role 类型、直接上级、目标和合同沿用已有登记，不另填一套
 "$RM" outbox --role SUPERVISOR
 ```
 
-`takeover` 保持管理 Role 标识、待处理事项与下级原 threadId；不创建、复制、启动或归档任何会话。旧指令仍绑定原收件会话，不自动改投。
+`takeover`保持管理Role标识、状态、暂停标记、待处理事项与下级原threadId；先清旧管理thread的本集成残留提醒，再更换绑定，符合门槛时将未处理重要事项投递到当前新绑定，可能接续新管理turn。它不创建、复制、启动或归档下级；旧指令仍绑定原收件会话，不自动改投。暂停仍然继承，接手不等于复工。
+旧管理thread已归档且有待核通知时，原生queue/list可能拒绝；takeover失败保留旧绑定，先由获准管理者显式`rpc thread/unarchive`恢复可见性而不resume，再对原继任thread执行takeover，不新建替代会话。
 只有消息箱中根本不存在该 Role 的首次接入才用 register；已有 Role 换会话只用 takeover。是否自动/手动交接及停止新派遣只按 Supervisor route 和本轮用户边界；
 实际交接仍须持久化文档/GitHub、状态、保全与下一步，不依赖隐藏聊天。会话创建/归档沿上文处理。
 
@@ -194,6 +240,5 @@ Role 类型、直接上级、目标和合同沿用已有登记，不另填一套
   --run /work/xui/.local/role-mailbox/NEW_TEST_RUN --model MODEL --effort EFFORT
 ```
 
-第二条只在需要实测时执行：替换 MODEL/EFFORT，并选尚不存在的测试目录；创建三个明确标记的 TEST 会话和独立消息箱。
-创建/继任/通信/验收全程使用公开命令；reconcile 的丢失响应注入只改测试箱。正常管理不运行此脚本。
-已核来源与实际验证由 archive 索引按“Role 工具”定位。
+第二条只在需要实测时执行：替换MODEL/EFFORT，并选尚不存在的测试目录；创建四个明确标记的TEST会话和独立消息箱。脚本使用默认完整600秒quiet检查，覆盖原生busy/idle/notLoaded、提醒合并、暂停、takeover和真实父会话处理；创建/通信/验收使用公开命令，正常管理不运行此脚本。
+unknown、丢回包等协议异常由`test_events.py`在隔离SQLite中做行为测试，不把故障注入称为原生实测。源码、结果与各项覆盖/限制见[工具README](../../tools/role-mailbox/README.md)；已核来源与实际验证由archive索引按“Role事件推送”或#1818定位。

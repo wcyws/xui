@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+**当前产品Role继续按用户要求暂停。** [Role事件推送与静默监管 #1818](https://github.com/wcyws/xui/issues/1818)由独立框架实现会话负责，不是生产Supervisor继任，不覆盖SUPERVISOR绑定或使在途产品任务复工。本轮交付仓库代码、文档与独立TEST验证，生产数据库及cron检查项尚未部署；恢复时沿原Role链取得已发布规则并按当前授权解除暂停，不能把新机制合并当作恢复指令。
+
 [#1811 / PR #1812](https://github.com/wcyws/xui/pull/1812)接通真实Nodes/Clients显式A/B策略入口：中心保存重读、A独立metadata命令/B原F12、同Node owner执行与逐Node partial/unknown；HTTP200只证明中心保存。公开InitNode为可证明新建状态建立准确Node零counter/空boot，已有状态不改，首次Push不再人工准备counter。raw先合法，安装前effective覆盖已收A/mode/B；mode仅影响后续增量。完整合同与PM独立嵌入SPA/同DB/SSH-CLI-UDS/Agent/固定官方Core证明见[任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。非systemd宿主仅隔离管理命令，不称完整Bootstrap；最终merge/Role/资源状态取Issue终包。
 
 [生产跨节点资格同步 #1809](https://github.com/wcyws/xui/issues/1809)由integrating PM10在唯一[产品PR #1810](https://github.com/wcyws/xui/pull/1810)接通：真实production polling在原F11提交后，对成功snapshot distinct ClientID重算B并触达全部当前Binding，含disabled/空关联和duplicate补同步。节点同owner保存独立资格并按当前真实source/effective限制执行；后到旧Bundle运行替换前投影已收资格，raw来源保留。逐Node事实和partial/unknown不冒报成功，入账不双记。真实双Node/官方Core/新连接及PM独立验收见[任务证据](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；实际Git/Role/干净资源终态只取Issue终包。
