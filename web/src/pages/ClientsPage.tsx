@@ -1,4 +1,6 @@
 import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
+import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
+import type { ClientDeleteReport } from '../api/types';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
@@ -32,6 +34,7 @@ export function ClientsPage() {
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [created, setCreated] = useState(false);
+  const [deleted, setDeleted] = useState<ClientDeleteReport | null>(null);
   const [list, setList] = useState<GlobalClient[] | null>(null);
   const [listLoading, setListLoading] = useState(true);
   const [listError, setListError] = useState<ApiError | null>(null);
@@ -50,6 +53,7 @@ export function ClientsPage() {
   }
   useEffect(() => {
     setList(null);
+    setDeleted(null);
     void reloadList();
     return () => { request.current++; listRequest.current++; lifetime.current++; };
   }, [api]);
@@ -62,6 +66,7 @@ export function ClientsPage() {
     setError(null);
     setPending(null);
     setCreated(false);
+    setDeleted(null);
   }
   async function loadIdentity(create: boolean, clientId = lookupId) {
     const currentLifetime = lifetime.current;
@@ -70,6 +75,7 @@ export function ClientsPage() {
     setNodeId('');
     setError(null);
     setCreated(false);
+    setDeleted(null);
     setPending(create ? 'Creating identity' : 'Reading identity');
     const result = create ? await api.createClient(input) : await api.getClient(clientId);
     if (create && result.ok && currentLifetime === lifetime.current) void reloadList();
@@ -103,6 +109,16 @@ export function ClientsPage() {
         </tr>)}</tbody>
       </table> : null}
     </section>
+    {deleted ? <section className="panel" aria-label="Client deletion result">
+      <h2>Client {deleted.client_id} deleted</h2>
+      <p role="status">Central identity deleted. This workspace did not Push; node application has not been checked.</p>
+      <p>This deletion affected all bound nodes, including disabled bindings:</p>
+      {deleted.affected_node_ids.length === 0 ? <p>No Bindings at this deletion.</p> : <ul>{deleted.affected_node_ids.map((id) => <li key={id}>
+        <span className="mono">{id}</span>{' '}
+        <Link to={`/nodes/${encodeURIComponent(id)}/xray`}>Compile saved state</Link>{' '}
+        <Link to="/deployments">Open explicit Push</Link>
+      </li>)}</ul>}
+    </section> : null}
     <section className="panel client-workspace" aria-label="Identity workspace">
       <h2>Global identity</h2>
       <p className="muted">Fill all six fields explicitly. Client ID, display email, protocol credentials and statistics identity are separate values.</p>
@@ -136,6 +152,18 @@ export function ClientsPage() {
     {identity ? <ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
       setIdentity(saved.client);
       setCreated(false);
+      void reloadList();
+    }} /> : null}
+    {identity ? <ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={(report) => {
+      identityDrafts.current.delete(report.client_id);
+      request.current++;
+      setIdentity(null);
+      setLookupId('');
+      setNodeId('');
+      setError(null);
+      setPending(null);
+      setCreated(false);
+      setDeleted(report);
       void reloadList();
     }} /> : null}
     {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}

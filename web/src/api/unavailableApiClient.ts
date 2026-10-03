@@ -11,7 +11,7 @@ import { err, type Result } from './errors';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -79,6 +79,7 @@ class UnavailableApiClient implements ApiClient {
   createClient(_input: CreateClientInput): Promise<Result<GlobalClient>> { return unavailable(); }
   getClient(_clientId: string): Promise<Result<GlobalClient>> { return unavailable(); }
   updateClient(_clientId: string, _patch: ClientPatch): Promise<Result<ClientUpdate>> { return unavailable(); }
+  deleteClient(_clientId: string): Promise<Result<ClientDeleteReport>> { return unavailable(); }
   assignClient(_clientId: string, _input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailable(); }
 
   getNode(_id: string): Promise<Result<NodeDetail>> {

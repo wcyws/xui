@@ -17,7 +17,7 @@ import type { Result } from './errors';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
   KernelPackage,
@@ -76,6 +76,7 @@ export interface ApiClient {
   createClient(input: CreateClientInput): Promise<Result<GlobalClient>>;
   getClient(clientId: string): Promise<Result<GlobalClient>>;
   updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>>;
+  deleteClient(clientId: string): Promise<Result<ClientDeleteReport>>;
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>>;
 
   // --- Tasks ---
