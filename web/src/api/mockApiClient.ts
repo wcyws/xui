@@ -27,6 +27,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
+  CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
@@ -150,6 +151,14 @@ const mockAvailableKernels: KernelPackage[] = [
 
 class MockApiClient implements ApiClient {
   readonly kind = 'mock' as const;
+
+  listCredentials(): Promise<Result<CredentialView[]>> { return unavailableApiClient.listCredentials(); }
+  createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return unavailableApiClient.createCredential(input); }
+  createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }
+  testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return unavailableApiClient.testNodeSSH(nodeId); }
+  confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailableApiClient.confirmHostKey(nodeId, input); }
+  bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailableApiClient.bootstrapNode(nodeId, input); }
+
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
   async patchNodeQuota(_id: string, _patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
   async getClientTrafficPolicy(_id: string): Promise<Result<ClientTrafficPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }

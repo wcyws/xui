@@ -9,6 +9,7 @@
 import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
+  CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
@@ -28,6 +29,14 @@ const unavailable = <T>(): Promise<Result<T>> =>
 
 class UnavailableApiClient implements ApiClient {
   readonly kind = 'unavailable' as const;
+
+  listCredentials(): Promise<Result<CredentialView[]>> { return unavailable(); }
+  createCredential(_input: CreateCredentialInput): Promise<Result<CredentialView>> { return unavailable(); }
+  createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
+  testNodeSSH(_nodeId: string): Promise<Result<SSHTestResult>> { return unavailable(); }
+  confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
+  bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }
+
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return unavailable(); }
   async patchNodeQuota(_id: string, _patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return unavailable(); }
   async getClientTrafficPolicy(_id: string): Promise<Result<ClientTrafficPolicy>> { return unavailable(); }

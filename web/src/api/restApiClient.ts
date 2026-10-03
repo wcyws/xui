@@ -10,6 +10,7 @@ import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
+  CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
@@ -362,6 +363,17 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 
 class RestApiClient implements ApiClient {
   readonly kind = 'rest' as const;
+  listCredentials(): Promise<Result<CredentialView[]>> { return onboardingRequest('/api/v1/credentials', 'GET', (v): v is CredentialView[] => Array.isArray(v) && v.every(isCredentialView)); }
+  createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return onboardingRequest('/api/v1/credentials', 'POST', isCredentialView, input); }
+  createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
+  testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/test-ssh`, 'POST', isSSHTestResult); }
+  confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/ssh-host-key/confirm`, 'POST', (v): v is HostKeyConfirmation => isObject(v) && v.node_id === nodeId && isSSHTrust(v.trusted) && v.trusted.confirmed, input);
+  }
+  bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/bootstrap`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.status === 'queued'; }, input, 202);
+  }
+
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>> { return policyRequest('nodes', id, isNodeQuota); }
   patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return policyRequest('nodes', id, isNodeQuotaSave, patch); }
   getClientTrafficPolicy(id: string): Promise<Result<ClientTrafficPolicy>> { return policyRequest('clients', id, isClientTraffic); }
@@ -620,5 +632,43 @@ async function policyRequest<T>(kind: 'nodes' | 'clients', id: string, accepts: 
   if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data)) {
     return err('fetch', 'invalid_response', 'Policy response is invalid; execution is unknown.');
   }
+  return ok(body.data);
+}
+
+function isCredentialView(value: unknown): value is CredentialView {
+  return isObject(value) && isNonEmptyString(value.id) && typeof value.name === 'string' &&
+    (value.type === 'password' || value.type === 'private_key') && isTimestamp(value.updated_at);
+}
+function isCreatedNode(value: unknown): value is CreatedNode {
+  return isObject(value) && ['ID', 'Alias', 'Host', 'CredentialID'].every((key) => isNonEmptyString(value[key])) &&
+    isPort(value.SSHPort) && isTimestamp(value.CreatedAt) && isTimestamp(value.UpdatedAt);
+}
+function isSSHTestResult(value: unknown): value is SSHTestResult {
+  return isObject(value) && ['dns', 'connect', 'auth', 'command'].every((key) => typeof value[key] === 'boolean') &&
+    typeof value.uname === 'string' && typeof value.os_release === 'string';
+}
+function isSSHTrust(value: unknown): value is SSHTrust {
+  return isObject(value) && (value.endpoint === null || isNonEmptyString(value.endpoint)) &&
+    isNonEmptyString(value.algorithm) && isNonEmptyString(value.fingerprint) &&
+    typeof value.version === 'string' && /^[1-9][0-9]*$/.test(value.version) && typeof value.confirmed === 'boolean';
+}
+export function sshTrustChallenge(error: ApiError, nodeId: string): SSHTrustRequired | null {
+  const v = error.details;
+  if (error.code !== 'CONFLICT' || !isObject(v) || v.type !== 'ssh_trust_confirmation_required' ||
+      v.node_id !== nodeId || !isSSHTrust(v.trusted) || !isObject(v.observed) ||
+      !['endpoint', 'algorithm', 'fingerprint'].every((key) => isNonEmptyString((v.observed as JsonObject)[key]))) return null;
+  return v as unknown as SSHTrustRequired;
+}
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST', accepts: (v: unknown) => v is T, input?: unknown, status = 200): Promise<Result<T>> {
+  let response: Response;
+  try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
+  catch { return err('network', 'unreachable', 'Node management response is unreachable; operation result is unknown'); }
+  let body: unknown;
+  try { body = await response.json(); }
+  catch { return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown'); }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  if (response.status !== status || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data))
+    return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown');
   return ok(body.data);
 }

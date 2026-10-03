@@ -15,6 +15,7 @@ export type {
 } from './errors';
 export { err, ok } from './errors';
 export type {
+  CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
@@ -37,5 +38,5 @@ export type {
 } from './types';
 export { unavailableApiClient } from './unavailableApiClient';
 export { mockApiClient } from './mockApiClient';
-export { restApiClient } from './restApiClient';
+export { restApiClient, sshTrustChallenge } from './restApiClient';
 export { ApiProvider, useApiClient } from './context';

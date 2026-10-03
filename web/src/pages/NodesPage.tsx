@@ -1,17 +1,21 @@
 /** Nodes page: render every persisted node returned by the production API. */
 
 import { useState } from 'react';
+import { NodeOnboarding } from '../features/nodes/NodeOnboarding';
 import { NodeQuotaEditor } from '../features/traffic/NodeQuotaEditor';
 import { useNodes } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, PageHeader, Spinner } from '../components';
 
 export function NodesPage() {
-  const { loading, error, data } = useNodes();
+  const [refreshKey, setRefreshKey] = useState(0);
+  const { loading, error, data } = useNodes(refreshKey);
   const [selected, setSelected] = useState('');
 
   return (
     <div className="page">
       <PageHeader title="Nodes" subtitle="Persisted node records" />
+      <button disabled={loading} onClick={() => setRefreshKey((old) => old + 1)}>刷新 Node 列表</button>
+      <NodeOnboarding nodes={data ?? []} onCreated={() => setRefreshKey((old) => old + 1)} />
 
       {loading ? <Spinner label="Loading nodes…" /> : null}
       {error ? <ErrorBlock error={error} title="Failed to load nodes" /> : null}
