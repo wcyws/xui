@@ -103,3 +103,12 @@ Zcode：本轮公开队列已由 Supervisor fresh 核空（Issue1825 启动评�
 ## 执行与交付证据
 
 Worker 在此追加实现 commits、实际旧 patch/Reference 采用与适配、关键调用链、最小命令/结果及证据入口；不改上面的合同和 PM/current/catalog。PM 在 Worker 自然返回后接回本文件，落 fixed-head 独立生产验收与唯一 PR 入口。精确 Role/Git/资源最终回执保存于 Issue1825/tracking830/消息箱，不把未验/未 merge 事实预写为完成。
+
+### Worker 首次真实集成（2026-10-04）
+
+- 实际启动：`WORKER-PM04-1825` thread `01a10287-a1c2-7ce1-a4ac-3b27611c2b62` / turn `01a10287-a2bd-7a10-8236-1c7d013ecdd3`；assigned clean detached `e1c9c8a704171aef633d83b962b66a7c29af4744`。本人 rollout turn_context 核 `gpt-6.1-sol/high`、`approval_policy=never`、`danger-full-access`；root 自有 HOME/CODEX_HOME 与 GitHub 用户认证已核，仅保存无秘密的 `.local/pm04-client-list-1825/identity.json`。已回执实际取得 v1 与 `sup1825-catalog-edge-01`，catalog 留给 PM 单写。
+- 已实读本人缓存 PR207 metadata/完整 patch，以及 `d968a223` 的五字段 Client 类型和 current `get.go`。承接空 filter、纯 QueryContext、不使用 TxRunner、ID 升序、非 nil 空集、无 partial/cause 和时间读取；新 `global_list.go` 改读 `clients` 八字段并沿 Get 的 RFC3339Nano/UTC。旧 Update/Delete 栈和保全 ref 未改。
+- 固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的指定 ClientsPage 行段、完整 RowCells/useClientOptions、useClients 指定行段均已实读，来源/hash 见本人 `.local/pm04-client-list-1825/references/3x-ui/source.json`。采用识别行/显式动作、选择后独立 hydrate、真实加载/失败/空与手动 refresh、create success invalidate 意图；拒绝 email 主键、hydrate 失败表单 fallback、默认/生成凭据、CRUD/reset/商业分组、分页/filter、5 秒 polling/WS 和 React Query 新依赖，不复制参考 UI 代码。
+- 已实现同库 `BuildController → NewClientListReader(clientRepository) → Services.ClientListReader → BuildRouter GET /api/v1/clients → HandleListClients → ListClients → Repository.List → clients`，复用 common writer 与既有八字段映射，route_count 29；原 Create/Get/assign/B 不改。
+- `TMPDIR="$PWD/.local/pm04-client-list-1825/tmp" go test ./internal/controller/clients ./internal/controller/store/clients ./internal/controller/httpapi/clients ./internal/controller/httpapi ./internal/controller/app` 全部通过；日志 `.local/pm04-client-list-1825/go-backend.log`。真实迁移 SQLite empty、多身份八字段/ID 顺序/UTC 与 Get 一致、关闭重开；正常 BuildController/Router HTTP empty → 创建 zulu/alpha → 完整列表与原 Get/Create 一致 → 重开同 DB/重建 Controller 保持。空 independent Binding/Draft/revision/B/usage/Task 在列表前后保持空。provider cancellation/坏时间不返回 partial；HTTP common unavailable503/500 和 joined writer causes 最小证明通过。HTTP 创建与持久列表没有 mock。
+- 此检查点仅完成 backend 真实共享链；继续 REST 与页面 consumer，生产嵌入 SPA 浏览器与最终产品生命周期由 PM 独立验收。

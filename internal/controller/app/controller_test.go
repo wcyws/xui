@@ -522,7 +522,8 @@ func buildControllerTestDependencies(t *testing.T) (Dependencies, *sql.DB, *buil
 func assertBuildControllerServices(t *testing.T, controller *Controller, deps Dependencies, db *sql.DB, spa *buildControllerSPA, server *buildControllerServer, scheduler *buildControllerScheduler) {
 	t.Helper()
 
-	if controller.Services.ClientReader == nil ||
+	if controller.Services.ClientListReader == nil ||
+		controller.Services.ClientReader == nil ||
 		controller.Services.ClientCreator == nil ||
 		controller.Services.ClientAssigner == nil ||
 		controller.Services.CredentialReader == nil ||
@@ -781,4 +782,117 @@ type buildControllerSummaryReader struct{}
 
 func (*buildControllerSummaryReader) GetDashboardSummary(context.Context) (controllerdashboard.Summary, error) {
 	return controllerdashboard.Summary{}, nil
+}
+
+// This exercises the production composition and real SQLite, including HTTP
+// creation, all eight persisted fields, deterministic order and reopen.
+func TestBuildControllerGlobalClientListThroughHTTP(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	deps.NodePollingScheduler = nil
+	deps.DashboardSummaryReader = nil
+	buildRouter := func() http.Handler {
+		built, err := BuildController(deps)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = built.connectionManager.Close() })
+		return httpapi.BuildRouter(built.Services)
+	}
+	router := buildRouter()
+	readList := func(router http.Handler) []clientHTTPResponse {
+		t.Helper()
+		recorder := httptest.NewRecorder()
+		router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/clients", nil))
+		var envelope struct {
+			OK        bool                 `json:"ok"`
+			RequestID string               `json:"request_id"`
+			Data      []clientHTTPResponse `json:"data"`
+		}
+		if recorder.Code != http.StatusOK {
+			t.Fatalf("list status=%d body=%s", recorder.Code, recorder.Body.String())
+		}
+		if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+			t.Fatal(err)
+		}
+		if !envelope.OK || envelope.RequestID == "" || envelope.Data == nil {
+			t.Fatalf("invalid list envelope=%s", recorder.Body.String())
+		}
+		return envelope.Data
+	}
+	if got := readList(router); len(got) != 0 {
+		t.Fatalf("empty list=%#v", got)
+	}
+	created := make(map[string]clientHTTPResponse)
+	for _, id := range []string{"zulu", "alpha"} {
+		input := map[string]string{"id": id, "name": "name " + id, "email": id + "@example.com", "vless_uuid": "uuid-" + id, "hy2_auth": "auth-" + id, "xray_user_stat_identity": "stat-" + id}
+		body, err := json.Marshal(input)
+		if err != nil {
+			t.Fatal(err)
+		}
+		recorder := httptest.NewRecorder()
+		router.ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/api/v1/clients", strings.NewReader(string(body))))
+		if recorder.Code != http.StatusOK {
+			t.Fatalf("create status=%d body=%s", recorder.Code, recorder.Body.String())
+		}
+		var envelope struct {
+			Data clientHTTPResponse `json:"data"`
+		}
+		if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+			t.Fatal(err)
+		}
+		created[id] = envelope.Data
+	}
+	// List must not initialize any independent business state.
+	for _, table := range []string{"node_client_bindings", "node_drafts", "node_revisions", "client_quota_policies", "client_traffic_usage", "tasks"} {
+		var count int
+		if err := db.QueryRow("SELECT count(*) FROM " + table).Scan(&count); err != nil {
+			t.Fatal(err)
+		}
+		if count != 0 {
+			t.Fatalf("unexpected state before list in %s", table)
+		}
+	}
+	got := readList(router)
+	if len(got) != 2 || got[0].ID != "alpha" || got[1].ID != "zulu" {
+		t.Fatalf("list order=%#v", got)
+	}
+	for _, item := range got {
+		recorder := httptest.NewRecorder()
+		router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/clients/"+item.ID, nil))
+		var envelope struct {
+			Data clientHTTPResponse `json:"data"`
+		}
+		if err := json.Unmarshal(recorder.Body.Bytes(), &envelope); err != nil {
+			t.Fatal(err)
+		}
+		if recorder.Code != http.StatusOK || !reflect.DeepEqual(item, created[item.ID]) || !reflect.DeepEqual(item, envelope.Data) {
+			t.Fatalf("list/create/Get mismatch for %s", item.ID)
+		}
+	}
+	for _, table := range []string{"node_client_bindings", "node_drafts", "node_revisions", "client_quota_policies", "client_traffic_usage", "tasks"} {
+		var count int
+		if err := db.QueryRow("SELECT count(*) FROM " + table).Scan(&count); err != nil {
+			t.Fatal(err)
+		}
+		if count != 0 {
+			t.Fatalf("list initialized %s", table)
+		}
+	}
+	var seq int
+	var schema, path string
+	if err := db.QueryRow("PRAGMA database_list").Scan(&seq, &schema, &path); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	reopened, err := OpenControllerDB(context.Background(), ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reopened.Close()
+	deps.DB = reopened
+	if after := readList(buildRouter()); !reflect.DeepEqual(got, after) {
+		t.Fatalf("reopened HTTP list=%#v, want=%#v", after, got)
+	}
 }
