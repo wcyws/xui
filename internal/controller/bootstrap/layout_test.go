@@ -18,7 +18,6 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
-	"github.com/wcyws/xui/internal/controller/app"
 	controllercredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllernodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -26,6 +25,7 @@ import (
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	"golang.org/x/crypto/ssh"
+	_ "modernc.org/sqlite"
 )
 
 func TestLayoutInstallerInstallNodeLayoutUsesExactCommandNodeAndSink(t *testing.T) {
@@ -528,10 +528,7 @@ func (s *layoutIntegrationSSHServer) close() {
 
 func newLayoutIntegrationManager(t *testing.T, server *layoutIntegrationSSHServer, nodeID string) (*sql.DB, *sshtransport.ConnectionManager) {
 	t.Helper()
-	db, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{
-		DatabasePath:        filepath.Join(t.TempDir(), "layout.db"),
-		DatabaseBusyTimeout: time.Second,
-	})
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "layout.db")+"?_pragma=foreign_keys(1)&_pragma=busy_timeout(1000)")
 	if err != nil {
 		t.Fatalf("OpenControllerDB() error = %v", err)
 	}

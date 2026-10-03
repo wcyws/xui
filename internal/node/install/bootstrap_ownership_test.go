@@ -64,3 +64,23 @@ func TestBootstrapOwnershipRejectsExistingBusiness(t *testing.T) {
 		t.Fatal("wrote ownership over existing installation")
 	}
 }
+
+func TestBootstrapRetryBeforeMarkerKeepsOriginalAssociation(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "run"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	owner, err := install.BeginBootstrap(root, "second-task", "first-task", "node", "plan")
+	if err != nil {
+		t.Fatal(err)
+	}
+	owner.Close()
+	owner, err = install.BeginBootstrap(root, "third-task", "first-task", "node", "plan")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer owner.Close()
+	if owner.TaskID != "first-task" {
+		t.Fatalf("lost retry root: %s", owner.TaskID)
+	}
+}

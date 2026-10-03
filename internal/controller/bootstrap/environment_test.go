@@ -19,7 +19,6 @@ import (
 	"time"
 
 	domainerrors "github.com/wcyws/xui/internal/contracts/errors"
-	"github.com/wcyws/xui/internal/controller/app"
 	controllercredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllernodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -28,6 +27,7 @@ import (
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	"github.com/wcyws/xui/internal/node/install"
 	"golang.org/x/crypto/ssh"
+	_ "modernc.org/sqlite"
 )
 
 func TestEnvironmentProberProbeBootstrapEnvironmentExactCommandsAndNilStdin(t *testing.T) {
@@ -596,10 +596,7 @@ func (s *integrationSSHServer) close() {
 
 func newIntegrationManager(t *testing.T, server *integrationSSHServer, nodeID string) (*sql.DB, *sshtransport.ConnectionManager) {
 	t.Helper()
-	db, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{
-		DatabasePath:        filepath.Join(t.TempDir(), "probe.db"),
-		DatabaseBusyTimeout: time.Second,
-	})
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "probe.db")+"?_pragma=foreign_keys(1)&_pragma=busy_timeout(1000)")
 	if err != nil {
 		t.Fatalf("OpenControllerDB() error = %v", err)
 	}

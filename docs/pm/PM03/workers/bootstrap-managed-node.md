@@ -339,3 +339,13 @@ STATUS只修改Bootstrap/Dispatcher能力事实，保全/协作段、c002 refs/b
 本地 `go test -mod=readonly -count=1 ./internal/node/install ./cmd/xnode` 通过；`XRAY_ARCHIVE="$PWD/.local/bootstrap-proof/Xray-linux-64.zip" go test -mod=readonly -count=1 ./internal/node/slots -run '^TestInstall(Core|OfficialCore)' -v` 证明错 digest 不进入安装、官方 archive→版本执行→独占发布、相同已验证文件复用及拒替换变化文件。首次业务冲突/显式停止态归属重试/已尝试启动后拒重放已定向验证。组合真实 systemd 仍交 PM 固定提交实跑，不以本地隔离结果代替。
 
 PM 真 systemd 的固定 351d34dc 组合验证发现初始临时配置缺 `.json` 后缀，官方 checker 退出23；这是文件格式选择错误，未启动服务，保真实 core-check/actions。已改为 `.initial-core-*.json`，新增 `TestInitialCoreOfficialConfigCheck` 用真实空 typed Compiler→新 provider→官方 checker，成功发布同字节配置后在测试的服务启动边界明确返回哨兵；不冒真实服务启动。另保留未完成 Stats RPC 的 DeadlineExceeded/cause/ok=false；只有实际 inactive 可成功查询 unhealthy。`TestManagementHealthPreservesIncompleteStatsProbe` 用真实不可完成 gRPC 的 TCP listener 验证该区别，已通过。
+
+### Worker Controller/HTTP 组合与最小 scope 例外
+
+PM 消息 `pm03-1813-test-scope-006` 授权 **67 基础 + 1 测试路径**：`internal/controller/bootstrap/layout_test.go`。app 生产接入 bootstrap 后，该同包测试反向导入 app 形成 import cycle；只将其自行建表前的 `app.OpenControllerDB` fixture 改为同 SQLite driver 直接 Open，保 foreign_keys/busy_timeout，业务断言未删。原清单已含的 environment/node_state fixture 同样解除反向依赖。
+
+Controller 新公共 POST 已接同库 Node/credential/hostkey/SSH、固定官方发行 resolver、空 typed Compiler、private plan 和现单 Dispatcher。恢复先分别分类 Push 与 Bootstrap，再一次 Start；旧 Bootstrap queued/running 只标 unknown，不重建输入/重派。`retry_of` 验前 Task 同 Node/failed/同 plan/非 unknown；payload 的 `retry_root` 保最初 marker 关联，因此第二次安全失败后可引用第二 Task 继续，下载前失败尚无 marker 时也保该关联。
+
+`go test ./internal/controller/bootstrap ./internal/controller/httpapi/... ./internal/controller/app ./internal/controller/deployment` 通过。新增可信 tag→commit/API digest/manifest 反证、exact JSON、真实 shell uname 两架构选择/unsupported 下载前拒绝/真实 sha256sum 错字节不执行，以及真实 SQLite + HTTP202 + Dispatcher + 截断传输回执→failed/unknown + 新进程只分类不重放/409拒 retry。隔离 resolver/transport fixture 仅证明协议与持久边界，不替代公开资产自下载或真 systemd。
+
+PM 消息 `pm03-1813-managed-proof-005` 确认修复后的本地资产组合在 Debian12/systemd completed/managed，`pm03-1813-retry-proof-007` 确认真实 EROFS 启动前失败→显式重试完成、原 NodeID/完整 counter 行不变。正式发行/SSH自下载/业务 Push 接续仍由 PM 在固定实现 head 独立验收，不在此提前声明。

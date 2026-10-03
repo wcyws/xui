@@ -1,0 +1,56 @@
+package bootstrap
+
+import (
+	"encoding/json"
+	"fmt"
+	"strings"
+
+	"github.com/wcyws/xui/internal/node/install"
+)
+
+// downloadScript is frozen before execution. Only the Node chooses its native
+// architecture; every URL and digest comes from the trusted release plan.
+func downloadScript(plan Plan, taskID string) (string, error) {
+	stage := "/var/tmp/xui-bootstrap-" + taskID
+	var b strings.Builder
+	b.WriteString("set -eu\numask 077\nphase=probe\n")
+	b.WriteString(`fail() { printf '{"phase":"%s","outcome":"failed","error_code":"%s"}\n' "$phase" "$1"; exit 1; }
+[ "$(id -u)" = 0 ] || fail root_required
+. /etc/os-release
+[ "$ID" = debian ] || fail unsupported_os
+case "$VERSION_ID" in 12|13) ;; *) fail unsupported_os;; esac
+case "$(uname -m)" in x86_64|amd64) arch=amd64;; aarch64|arm64) arch=arm64;; *) fail unsupported_arch;; esac
+[ -d /run/systemd/system ] || fail systemd_unavailable
+for unit in xray.service xnode-agent.service; do
+ status=$(systemctl is-active "$unit" 2>/dev/null) || code=$?
+ case "$status:${code:-0}" in inactive:3|inactive:4|failed:3) ;; *) fail existing_installation_conflict;; esac
+ unset code
+done
+`)
+	if plan.RetryRoot == "" {
+		for _, path := range append(install.BootstrapPaths(), "/var/lib/xui/bootstrap-input.json") {
+			fmt.Fprintf(&b, "[ ! -e %s ] && [ ! -L %s ] || fail existing_installation_conflict\n", shellSingleQuote(path), shellSingleQuote(path))
+		}
+	}
+	fmt.Fprintf(&b, "stage=%s\nmkdir -m 700 -- \"$stage\" || fail staging_conflict\ntrap 'rm -rf -- \"$stage\"' EXIT\n", shellSingleQuote(stage))
+	b.WriteString("phase=download\ncase \"$arch\" in\n")
+	for _, arch := range []string{"amd64", "arm64"} {
+		cli, agent, core := plan.Release.CLI[arch], plan.Release.Agent[arch], plan.CoreAssets[arch]
+		fmt.Fprintf(&b, "%s)\n", arch)
+		for _, item := range []struct {
+			asset Asset
+			file  string
+		}{{cli, "xnode"}, {agent, "xnode-agent"}, {core, "core.zip"}} {
+			fmt.Fprintf(&b, "curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
+			fmt.Fprintf(&b, "phase=verify-assets\nprintf '%%s  %%s\\n' %s \"$stage/%s\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n", shellSingleQuote(item.asset.SHA256), item.file)
+		}
+		input := map[string]any{"node_id": plan.NodeID, "node_release": plan.Options.NodeRelease, "core": plan.Options.Core, "agent_binary": stage + "/xnode-agent", "agent_sha256": agent.SHA256, "cli_sha256": cli.SHA256, "core_archive": stage + "/core.zip", "core_archive_sha256": core.SHA256, "core_config": plan.CoreConfig, "task_id": taskID, "retry_of": plan.RetryRoot, "plan_id": plan.ID}
+		data, err := json.Marshal(input)
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintf(&b, "cat > \"$stage/input.json\" <<'XUI_FROZEN_INPUT'\n%s\nXUI_FROZEN_INPUT\n;;\n", data)
+	}
+	b.WriteString("esac\nphase=install\nchmod 0755 \"$stage/xnode\" \"$stage/xnode-agent\" || fail executable_mode_failed\n\"$stage/xnode\" bootstrap-managed --json < \"$stage/input.json\"\n")
+	return b.String(), nil
+}

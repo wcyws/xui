@@ -39,14 +39,20 @@ func StartController(ctx context.Context, controller *Controller) error {
 
 	handler := httpapi.BuildRouter(controller.Services)
 	if controller.deployment != nil {
-		if err := controller.deployment.Start(childCtx); err != nil {
+		if err := controller.deployment.RecoverInterrupted(childCtx); err != nil {
 			return startControllerError(err)
 		}
-		defer func() {
-			cancel()
-			controller.deployment.Shutdown()
-		}()
 	}
+	if controller.bootstrap != nil {
+		if err := controller.bootstrap.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
+	if controller.dispatcher != nil {
+		controller.dispatcher.Start(childCtx)
+		defer func() { cancel(); controller.dispatcher.Shutdown() }()
+	}
+
 	if isNilLike(controller.NodePollingScheduler) {
 		logNodePollingUnavailable(errNodePollingUnavailable)
 	} else if cause := controller.NodePollingScheduler.ScheduleNodePolling(childCtx); cause != nil {

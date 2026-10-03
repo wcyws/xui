@@ -105,6 +105,9 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 	if !os.IsNotExist(err) {
 		return fail(err)
 	}
+	if retryOf != "" {
+		out.TaskID = retryOf
+	}
 	// A pre-install download failure may have no record, so explicit retry may
 	// initialize only when all protected paths are still absent.
 	for _, path := range out.Paths {

@@ -1,0 +1,167 @@
+package bootstrap
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"sync"
+	"time"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/controller/tasks"
+	"golang.org/x/crypto/ssh"
+)
+
+const TaskKind = "node.bootstrap"
+
+type NodeReader interface {
+	Get(context.Context, string) (nodes.Node, error)
+}
+type TaskStore interface {
+	Get(context.Context, string) (contracttask.Task, error)
+	List(context.Context, contracttask.TaskFilter) ([]contracttask.Task, error)
+	UpdatePayload(context.Context, string, json.RawMessage, string, int) error
+	UpdateStatus(context.Context, string, contracttask.Status, string, int) (contracttask.Task, error)
+}
+type Result struct {
+	NodeID       string           `json:"node_id"`
+	NodeRelease  string           `json:"node_release"`
+	SourceCommit string           `json:"source_commit"`
+	ReleaseID    int64            `json:"release_id"`
+	PlanID       string           `json:"plan_id"`
+	RetryRoot    string           `json:"retry_root,omitempty"`
+	Outcome      string           `json:"outcome"`
+	Phase        string           `json:"failure_phase,omitempty"`
+	ErrorCode    string           `json:"error_code,omitempty"`
+	Receipt      *Receipt         `json:"receipt,omitempty"`
+	Assets       map[string]Asset `json:"assets,omitempty"`
+}
+type Service struct {
+	nodes      NodeReader
+	resolver   ReleaseResolver
+	transport  CommandRunner
+	creator    *tasks.TaskCreator
+	store      TaskStore
+	dispatcher *tasks.Dispatcher
+	pending    sync.Map
+}
+
+func NewService(nodes NodeReader, resolver ReleaseResolver, transport CommandRunner, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {
+	return &Service{nodes: nodes, resolver: resolver, transport: transport, creator: creator, store: store, dispatcher: dispatcher}
+}
+func (s *Service) BootstrapNode(ctx context.Context, nodeID string, options Options) (contracttask.Task, error) {
+	if _, err := s.nodes.Get(ctx, nodeID); err != nil {
+		return contracttask.Task{}, err
+	}
+	plan, err := BuildBootstrapPlan(ctx, nodeID, options, s.resolver)
+	if err != nil {
+		return contracttask.Task{}, err
+	}
+	if options.RetryOf != "" {
+		previous, err := s.store.Get(ctx, options.RetryOf)
+		if err != nil {
+			return contracttask.Task{}, err
+		}
+		var old Result
+		if err := json.Unmarshal(previous.Payload, &old); err != nil {
+			return contracttask.Task{}, err
+		}
+		if previous.Kind != TaskKind || previous.NodeID == nil || *previous.NodeID != nodeID || previous.Status != contracttask.StatusFailed || old.PlanID != plan.ID || old.Outcome != "failed" {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "Bootstrap retry has incompatible or unknown previous input")
+		}
+		plan.RetryRoot = old.RetryRoot
+		if plan.RetryRoot == "" {
+			plan.RetryRoot = previous.ID
+		}
+	}
+	payload, _ := json.Marshal(resultForPlan(plan, "queued"))
+	return s.dispatcher.Enqueue(func() (contracttask.Task, error) {
+		task, err := s.creator.CreateTask(ctx, TaskKind, &nodeID, payload)
+		if err == nil {
+			s.pending.Store(task.ID, plan)
+		}
+		return task, err
+	})
+}
+func resultForPlan(plan Plan, outcome string) Result {
+	return Result{NodeID: plan.NodeID, NodeRelease: plan.Release.Tag, SourceCommit: plan.Release.Commit, ReleaseID: plan.Release.ID, PlanID: plan.ID, RetryRoot: plan.RetryRoot, Outcome: outcome}
+}
+func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error {
+	value, ok := s.pending.LoadAndDelete(task.ID)
+	if !ok {
+		return errors.New("frozen Bootstrap input unavailable")
+	}
+	plan := value.(Plan)
+	result := resultForPlan(plan, "running")
+	result.Phase = "probe"
+	if err := s.persist(ctx, task.ID, result, 0); err != nil {
+		return err
+	}
+	script, err := downloadScript(plan, task.ID)
+	if err != nil {
+		return err
+	}
+	remote, runErr := s.transport.Run(ctx, plan.NodeID, "/bin/sh -s", []byte(script))
+	var receipt Receipt
+	decodeErr := json.Unmarshal(remote.Stdout, &receipt)
+	var exit *ssh.ExitError
+	transportKnown := runErr == nil || errors.As(runErr, &exit)
+	if !transportKnown || decodeErr != nil || receipt.Outcome == "" {
+		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "bootstrap.receipt_unknown"
+		return errors.Join(errors.New("Bootstrap result is unknown"), runErr, decodeErr, s.persist(ctx, task.ID, result, 0))
+	}
+	result.Receipt = &receipt
+	if receipt.Arch == "amd64" || receipt.Arch == "arm64" {
+		result.Assets = map[string]Asset{"xnode": plan.Release.CLI[receipt.Arch], "xnode-agent": plan.Release.Agent[receipt.Arch], "core": plan.CoreAssets[receipt.Arch]}
+	}
+	if receipt.Outcome != "managed" || remote.ExitCode != 0 || runErr != nil {
+		result.Outcome, result.Phase, result.ErrorCode = "failed", receipt.Phase, receipt.ErrorCode
+		if receipt.Outcome == "unknown" {
+			result.Outcome, result.Phase = "unknown", "unknown"
+		}
+		return errors.Join(errors.New("Bootstrap did not complete"), runErr, s.persist(ctx, task.ID, result, len(receipt.CompletedActions)))
+	}
+	if err := VerifyBootstrap(plan, receipt); err != nil {
+		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "bootstrap.receipt_mismatch"
+		return errors.Join(err, s.persist(ctx, task.ID, result, len(receipt.CompletedActions)))
+	}
+	result.Outcome, result.Phase = "managed", "completed"
+	return s.persist(ctx, task.ID, result, len(receipt.CompletedActions))
+}
+func (s *Service) persist(ctx context.Context, id string, result Result, progress int) error {
+	raw, err := json.Marshal(result)
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	return s.store.UpdatePayload(ctx, id, raw, result.Phase, progress)
+}
+
+// RecoverInterrupted only classifies this kind; the composition starts the
+// single Dispatcher once after both domains finish recovery.
+func (s *Service) RecoverInterrupted(ctx context.Context) error {
+	previous, err := s.store.List(ctx, contracttask.TaskFilter{Kind: TaskKind})
+	if err != nil {
+		return err
+	}
+	for _, task := range previous {
+		if task.Status != contracttask.StatusQueued && task.Status != contracttask.StatusRunning {
+			continue
+		}
+		var result Result
+		if err := json.Unmarshal(task.Payload, &result); err != nil {
+			return err
+		}
+		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "bootstrap.process_interrupted"
+		if err := s.persist(ctx, task.ID, result, task.Progress); err != nil {
+			return err
+		}
+		if _, err := s.store.UpdateStatus(ctx, task.ID, contracttask.StatusFailed, "unknown", task.Progress); err != nil {
+			return err
+		}
+	}
+	return nil
+}
