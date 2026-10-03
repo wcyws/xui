@@ -25,7 +25,9 @@ BuildController 用原同DB Node repository/HostKeyProvider/唯一SSH manager装
 
 ## Bootstrap 共享Task接线 #1813
 
-BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。该片新增POST后router为27条；#1817增加信任确认后为28条；#1825全局Client列表接入后当前29条。StartController先分别RecoverInterrupted(Push/Bootstrap)，再一次Start共享Dispatcher；退出先取消排空，再关SSH/DB。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher。Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
+BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher；Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
+
+#1829 产品PR以原同库Client/Contribution repo、当前F12和Task repo/creator装配ClientResetService及exact `client.traffic.reset`，与Push/Bootstrap共用原registry/runner/唯一Dispatcher。新增bodyless reset POST后router为31条；StartController在三域旧queued/running分类后只Start一次，reset已确认提交与已知sync保留，旧payload不转执行输入；退出取消排空再关SSH，caller随后关DB。平台实现/协议及optional polling不改，完整领域合同和实际验收边界见 [PM10任务](../PM10/workers/client-b-reset.md)。
 
 ## 任务目标
 
