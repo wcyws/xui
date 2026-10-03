@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## Node 持久用量与 A 周期重置 #1831
+
+现Nodes真实选择旁独立NodeTrafficPanel展示四scope原持久值、精确bytes/IEC、原行时间与read_at；Node null和空方向组保持，旧观察不当本次可用值。NodeResetPanel显式bodyless POST，202仅接受；原Task ID手动GET，commit true/false/null与执行事实分列，另行显式刷新用量。无自动poll/retry/Push，失败保A输入和原Task关联，迟到目标响应隔离。PM正常Controller嵌入SPA已验真实成功及已提交但执行unavailable；永久ownership不变，见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。
+
 - 建议波次：Wave 1 建立前端壳；Wave 3–5 分阶段实现页面
 - 范围规模：17 个 Function ID / 40 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -23,7 +27,7 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 ## 显式策略入口 #1811
 
-真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计/自动周期和Node A reset页面未扩；显式Client B reset见#1829；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计/自动周期仍缺；Node A读取/reset见#1831，显式Client B reset见#1829；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
 ## Client B 账本与节点贡献读取 #1827
 

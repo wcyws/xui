@@ -164,3 +164,16 @@ GET纯读由真实来源/调用链及有界同库观察证明；已有后台写�
 PM 已核上列固定 Reference artifacts SHA256 与原 sources.json 一致并实读 QueryStats、3x-ui reset/writer/事后执行与 Remnawave Node reset。采用明确目标、串行持久事务与执行结果分离；不采用清 raw/history、跨节点全 reset 或无条件 enable。读取 Node null/旧行/int64/来源时间由真实出口保持；最小 public-seam/浏览器证据足够即完成，不追加大矩阵。
 
 完整 Controller latest/history snapshot、自动周期、持久同步监控与其他 unknown 不由本题交付。无当前用户待决策或获准未完成债。Zcode 无独立划算非关键包，本题事务/owner/执行/生命周期留 Codex；Worker 不读取或等待 Zcode。
+
+## PM独立验收与交付
+
+PM在固定产品head `8b2fb0292f9ce1013e19619e8eaf68c0c81a26ca` 独立审核调用链与实际执行。25个Worker产品/测试文件与其最终 `8f615608e2aa1782e7800fbf1f8c9e5b729e8a51` 逐blob相同；PM独占7个composition/直接验收文件，后续current文档不改变产品blob。原22行catalog delta加Supervisor F01/F02补齐共24行80字段，源CSV/MD逐字段匹配；17条新增、5条删除direct edges含两条bodyless→DecodeJSON，caller/callee两端一致，所有变更在一次授权路径内。永久owner、模块、migrations、原snapshot/readiness/F11/polling与公开发行不变。
+
+- `TestNodeResetRequestExactTarget`、`TestResetCycleAtomicPreservationAndReopen`：精确输入、真实SQLite cycle/epoch同事务、epoch写失败整体回滚、缺准确行不补0、同库重开及history/raw/boot/其他scope保留，全部PASS。
+- PM生产测试 `TestNodeResetRealSSHCore` PASS 19.26s，`TestNodeResetRecoveryNeverReplays` PASS 0.04s，无SKIP。实际Controller/migrations/共享SSH/CLI/UDS/连续Agent/官方Xray真实VLESS流量耗尽A后拒绝；明确reset提交epoch/cycle，允许用户恢复新连接，disabled/expired继续拒绝，history/B/原Bundle保持，后续增量进入当前cycle。真实已执行但丢SSH结果的Task为failed/unknown，无自动重发；移走真实source后，周期已提交但执行unavailable的原data经非零CLI保存在failed Task。启动前旧queued/running只分类unknown且保既有可信receipt。
+- PM从同产品源码构建正常Controller executable与其嵌入SPA，用同真实环境运行浏览器。最终 `TestNodeResetEmbeddedSPA` PASS 15.01s，无SKIP：真实Node选择→四scope读取→bodyless POST202→exact Task手动GET→显式用量刷新；另实证source缺失时网页分别显示“已提交重置”与“unavailable/enforcement_failed”，A未保存输入123456789保持。没有自动Task读取、用量刷新、retry或Push。Go overlay只替换测试入口及嵌入构建产物，不替换产品handler/provider；浏览器使用实际HTTP而非route mock。
+- Web `npm run build`（TypeScript+Vite）与REST合同、NodeTrafficPanel、NodeResetPanel、原NodesPage组件测试PASS；组件fixture仅补大整数9007199254740993/9223372036854775807、Node null仍保方向组、旧时间、失败保旧观察/输入/Task与迟到目标隔离，不冒充生产执行。router定向测试PASS，两个实际新路由的身份404也经production Services核实。
+
+PM完整命令、日志、源码审阅/范围审计、构建产物和浏览器截图保存在本人 `.local/pm10-1831/`；真实成功及失败fixture保存在 `.local/t/`，最终浏览器fixture为 `ar-3175378800`。官方Xray为26.7.28 / 5ca6f4b，binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。本次实际协议为VLESS，不将已有HY2历史算成本轮；已有system-manager fixture隔离实际Core，不称宿主systemd或Bootstrap证明，不启动保全VM。A/B/身份/配置及已Push完整source为明确预备输入；持续采集会独立更新raw/boot/时间，reset SQL保留与后续正常计量需分别理解。GET只读持久观察，不证明采集freshness/完整性。自动周期、完整中心snapshot持久化及持久同步监控仍不在本题。
+
+产品合并、Worker独立接受/自然终态/归档读回和所有ignored完整保全/normal clean回收的精确终态留 [#1831](https://github.com/wcyws/xui/issues/1831) 与 [tracking #715](https://github.com/wcyws/xui/issues/715)，不提前将Ready或setup当成整个目标完成。PM最终交付包含自身全部ignored位置，归档PM由Supervisor负责。

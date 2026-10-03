@@ -4,7 +4,7 @@ React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
-the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, and explicit Node A/Client B policy editors. Other client
+the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, and Node persisted-traffic reads with manual A reset/Task results. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -71,6 +71,8 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
 | `getClient(clientID)` / Clients explicit list selection or exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
+| `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
+| `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
 | `getClientTrafficPolicy` / `patchClientTrafficPolicy` / Clients explicit B editor | `GET/PATCH /api/v1/clients/{id}/traffic-policy` | Central B policy; PATCH retains per-Node partial/unknown and no-target result |
 | `getDraft(nodeID)` / Xray and Clients Binding reload | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/draft` | Complete `DraftView{draft,node_clients}` |
@@ -116,6 +118,10 @@ Contract:
   exists only in the explicitly injected mock provider; production delegates it
   to `unavailableApiClient`. Ordinary TaskRecord REST is connected, but rich Task
   reads and production streaming are not.
+
+## Node A observation and manual reset
+
+Nodes reads persisted counters on selection and explicit refresh. Failed reads retain the prior observation and its read_at as old evidence; null Node never becomes zero. Local direction cycles are not the global Client B ledger. The separate reset panel retains the original Task association and safe eight-field receipt, including committed-but-unavailable and unknown outcomes. Complete proves that execution only, not that every user is allowed or current usage remains zero. No automatic Task read, usage refresh, retry or Push occurs; unsaved A inputs survive these actions. Normal embedded Controller/SSH/CLI/Agent/Core acceptance and bounded component evidence are recorded in [the PM10 contract](../PM10/workers/node-a-traffic.md#pm独立验收与交付).
 
 ## Node onboarding
 

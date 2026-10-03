@@ -1,5 +1,9 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## 按需 Node 持久计数消费者 #1831
+
+PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition调用原ParseNodeSnapshot，只消费成功traffic段并核source/目标。原六字段及行时间保留，另加Controller read_at；它不证明采集新鲜度或完整性，Node=null仍保方向组。其他段独立错误不抹去有效traffic；不写中心snapshot、不触发F11/F12、不改变polling、readonly runtime_confirmation或Dashboard readiness。见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。
+
 当前 #1823 的 snapshot 保留原五段，新增可缺的独立 typed runtime_confirmation 段；旧缺段为 unavailable，新段坏只使确认不可消费。确认经同一连续 owner 只读观察当前运行及限制，不从旧持久行推断成功；只供本次 Push 的一次 observeUnknown 消费，不扫描历史 unknown。完整合同、41 路径授权及逐阶段验收见 [唯一任务](workers/runtime-confirmation.md)。
 
 - 建议波次：Wave 3

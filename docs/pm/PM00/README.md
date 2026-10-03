@@ -1,5 +1,9 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## Node A 读取与 reset 装配 #1831
+
+BuildController由同库NodeRepo/共享SSH注入NodeTrafficReader，原telemetry parser通过函数适配避免循环依赖；读取仅投影成功traffic段，不入账。NodeResetService复用原Task creator/store/registry/唯一Dispatcher；Services实际注册bodyless GET `/nodes/{id}/traffic`和POST `/nodes/{id}/traffic/reset`，router共33条。StartController在Push、Bootstrap、Client reset、Node reset四域旧任务分类后只Start一次；Node reset旧queued/running保收到的commit事实并标failed/unknown，不重放，退出排空再关SSH/DB。永久ownership不变；见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。
+
 - 建议波次：Wave 1
 - 范围规模：41 个 Function ID / 114 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
