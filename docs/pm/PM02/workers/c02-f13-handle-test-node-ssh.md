@@ -14,7 +14,8 @@ Node → Credential → HostKey → authenticated SSH → `true` / `uname` / `ca
   boolean，以及 UTF-8 JSON string `uname`、`os_release`。不得直接暴露 `[]byte` 造成 Base64。
 - 已知 C03-F06 阶段失败在内部保留完整 phase/cause 链；wire 只暴露 `dns`、`connect`、`auth`、
   `command` 之一和既有 HTTP error 语义。不得泄露 credential、command、stderr 或底层 cause。
-- runtime chain：HTTP → C02-F13 → C03-F06 → C05-F04 → C05-F02 → persisted Node/Auth/HostKey。
+- runtime chain：HTTP → C02-F13 → C03-F06 → C05-F03 invalidate → C05-F04 → C05-F02 → persisted Node/Auth/HostKey。每次显式测试建立 fresh 握手。
+- #1817 先以 `errors.As` 识别 `SSHTrustRequired`，返回 common-shape HTTP409 的安全 trust challenge；其他原阶段映射保持。确认是独立 `NewConfirmHostKeyHandler`，精确 wire 见 [API目录](../../../catalog/API_COMMANDS.md#网页-node-添加与-ssh-信任确认)，不改 common mapper。
 
 主要代码路径：`internal/controller/httpapi/nodes`、`internal/controller/httpapi/router.go`、
 `internal/controller/app/controller.go`、`internal/controller/app/start_controller.go`。
@@ -68,7 +69,7 @@ catalog/core/status；不添加 retry/backoff/keepalive/health/eviction/coalesci
 
 上下文规则：按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取用户要求和索引，再进入 [PM 路由](../../../routes/PM_INDEX.md)、本任务及直接 provider/consumer；历史按相关性展开。
 
-当前 catalog 已移除 `C02-F13 → C02-F02` 假边，与 path-only POST 一致。真实链仍使用会自动替换变化 key 的 provider；[host-key UI 确认目标与实现差距](c05-f02-host-key-provider.md)继续保留，本 HTTP 交付不证明该目标完成。
+当前 catalog 已移除 `C02-F13 → C02-F02` 假边，与 path-only POST 一致。真实链的变化 key 自动替换已由 #1817 改为[显式确认](c05-f02-host-key-provider.md)，替换能力仍保留在同源CAS确认入口；本文件旧交付证据不替代 [Node 添加与信任确认任务](node-onboarding.md) 的新链验收。
 
 Zcode：Worker 不读取、管理或等待；发现候选只向 PM 返回短标记。
 

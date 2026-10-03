@@ -14,6 +14,7 @@
 | PATCH | `/api/v1/nodes/{id}` | C02-F11 | C03-F02 | PM02 |
 | DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
 | POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
+| POST | `/api/v1/nodes/{id}/ssh-host-key/confirm` | PM02 NewConfirmHostKeyHandler (thin domain adapter, no new Function ID) | PM02 HostKeyConfirmer / PM03 uncached observer / PM02 same-repo CAS | PM02；integrating writer only，永久PM03 transport/PM00 composition ownership不变 |
 | POST | `/api/v1/nodes/{id}/probe` | C02-F14 | C03-F07 | PM02 |
 | POST | `/api/v1/nodes/{id}/bootstrap` | C02-F15 | C07-F09 | PM03 |
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
@@ -104,6 +105,18 @@ C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Crea
 成功200的data精确六个snake_case字段`node_id/client_id/inbound_ids/enabled/created_at/updated_at`，来自F04→F16真实事务readback。F16完整替换一Node关联和Enabled、保CreatedAt、更新provider time.Now写入并读回的UpdatedAt；不称SQL时钟、不返回输入冒充持久对象。F04只消费F16，Binding独立于Draft/Traffic；不验证Draft入站/改Document/生成B policy/Push。UI正常选择真实已保存入站；enabled未知引用由已有compile保留真实preview_invalid。
 
 保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。全局列表/身份Update/Delete/partial Binding、B额度/到期/reset/贡献/同步仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
+
+### 网页 Node 添加与 SSH 信任确认
+
+Credential GET/POST 的统一安全data为id/name/type/updated_at；POST输入仍为name/type/username/secret（secret为原UTF-8字符串，type=password或private_key），成功200。Node POST仍精确alias/host/port/credential，成功200的原Go Node字段ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt保持；list仍七字段snake_case。已有PATCH的alias/host/ssh_port/credential_id、缺失/null/未知字段行为不变，不为UI加输入别名。
+
+POST /api/v1/nodes/{id}/test-ssh无body，成功六字段不变；每次显式fresh握手。已记录key/地址变化或legacy endpoint未知时HTTP409：ok=false，request_id，error.code=CONFLICT，error.details={type:"ssh_trust_confirmation_required",node_id,trusted:{endpoint:string|null,algorithm,fingerprint,version:string,confirmed:boolean},observed:{endpoint,algorithm,fingerprint}}。只由Node域adapter安全投影，不改common通用mapper或输出原key bytes/cause/凭据。
+
+新POST /api/v1/nodes/{id}/ssh-host-key/confirm的path为唯一NodeID；body精确四个必填非null字符串expected_version/endpoint/algorithm/fingerprint，由本次challenge回传，version为opaque正十进制字符串。输入缺失/null/类型错/未知字段/尾值400；Node缺失404，依赖/DB错误沿common失败。重新用同源Dialer观察实际current endpoint/key，观察不认证、不运行命令、不写trust；候选必须与用户所见一致。短事务原子校验当前Node host/port和旧trust_version再更新原key/endpoint/confirmed并递增version，保first_seen_at；候选过期或CAS失配409零写入，普通DB失败不接受、不自动重试。成功200 common data={node_id,trusted:{endpoint,algorithm,fingerprint,version,confirmed:true}}，提交后旧pool/in-flight失效；用户仍需显式再次SSH测试，确认不启动Bootstrap。
+
+前向2014迁移保留旧key，endpoint=NULL/confirmed=false/trust_version=1；绝不用nodes当前地址回填为确认或删旧行冒first-seen。现表无trust行才自动记录首次key/current endpoint。已有Node实际endpoint变化与待确认标记在同一Update事务；变回旧地址仍待确认。pool借用/发布校验同DB当前trust，invalidate generation拦截late dial；变更前已借出的命令可能失败/unknown，不撤销或自动重放。
+
+网页新增链仍复用C02-F15精确node_release/core和原九字段getTaskRecord；首版可明确选择已固定v0.1.3/xray/26.7.28，api_address必须用户填写。手动只读本次接受的exact Task ID；关联Bootstrap succeeded/completed才称管理完成，failed与phase=unknown原样显示，kind/payload不解释为新协议。完整目标与最小生产证明见唯一PM02任务；原1813/1815安装、发行和retry_of合同保持。
 
 ### C02-F15 管理 Bootstrap（#1813）
 

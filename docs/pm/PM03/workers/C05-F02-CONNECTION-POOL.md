@@ -2,7 +2,10 @@
 
 任务：C05-F02 `GetConnection(ctx, nodeID)`。
 
-目标：把 PM02 已持久化的 Node、credential auth 与 host-key trust provider 绑定到 C05-F01 authenticated Dial，成功后发布到最小 per-node pool。现已被 C05-F04 Run、C05-F05 RunStream、C05-F06 Upload 与 C05-F07 Download 消费；Run 已经由 Controller 装配供 SSH 测试和内核列表 HTTP 使用。C05-F08…F10 仍为规划。catalog 的健康复用/重连目标保留，当前 cache hit 直接返回缓存连接，尚无健康探测或失效重连。
+目标：把 PM02 已持久化的 Node、credential auth 与 host-key trust provider 绑定到 C05-F01 authenticated Dial，成功后发布到最小 per-node pool。现已被 C05-F04 Run、C05-F05 RunStream、C05-F06 Upload 与 C05-F07 Download 消费；Run 已经由 Controller 装配供 SSH 测试和内核列表 HTTP 使用。C05-F08…F10 仍为规划。catalog 的健康复用/重连目标保留，当前 cache hit 先核同DB Node/trust snapshot，pending或endpoint/key/version/credential_id变化不能复用；尚无完整健康探测或健康失效重连。
+
+
+#1817 在 callback 验证后捕获同源已确认 snapshot；authenticated dial 发布前再次读取并与实际握手key、Node endpoint/credential及开始时generation比较。CloseConnection 即使无cache也递增generation，阻断late dial重新入池；loser/shutdown/close失败、connect_count原语义保持。uncached `ObserveHostKey` 复用现Dialer，在key callback捕获后停止，不认证、不命令、不写信任。合同与真实CAS/late-dial证明见 [PM02唯一任务](../../PM02/workers/node-onboarding.md)。
 
 包含的 Function IDs：C05-F02。
 
@@ -16,7 +19,7 @@
 
 冻结行为：
 
-- operation context 贯穿 Node/Auth/Dial/provider；cache hit 不调用任何 provider 或 Dial。
+- operation context 贯穿 Node/Auth/Dial/provider；cache hit 经 HostKeyProvider.ReadSSHTrust 读取同DB状态，不重新 Dial。
 - 只有 authenticated 且成功 publish 的新物理连接计入 `connect_count`；cache hit、失败、取消、竞争后未 publish 均不计。
 - 未 publish 或竞争中被替代的连接必须关闭；concurrent miss 不做 singleflight/coalescing，但只允许一个 pool owner，loser 必须清理。
 - caller cancellation 只结束自己的未完成 operation，不关闭已发布连接。

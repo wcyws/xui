@@ -41,6 +41,7 @@ Browser
 - HTTPS certificate/key 按 PRODUCT 已冻结的 JSON/env 显式 PEM 文件合同加载，禁止 fake/self-signed 自动兜底。PM12 的
   Node certificate autonomy 不自动成为 Controller HTTPS certificate provider。
 
+- `/nodes`管理链复用同Controller的真实凭据/持久Node、显式fresh SSH及原精确Bootstrap与九字段Task读取。信任留在同DB原node_ssh_host_keys：2014前向迁移保旧key，legacy endpoint未知/待确认；首次无行自动记录，变化由用户确认候选后fresh观察与短事务endpoint/version CAS更新。Node地址变化同事务标pending，pool借用/发布核同源snapshot，generation阻断late dial。确认不认证或自动测试/安装；managed仅说明本次管理基础，业务配置仍需显式Push。唯一合同与PM现场验收见[PM02任务](../pm/PM02/workers/node-onboarding.md)。
 - Push与Bootstrap使用同一Task registry/runner/Dispatcher。StartController先完成各自旧queued/running的unknown分类，再一次Start；退出先取消排空任务，再关SSH/DB。Bootstrap private plan不从持久payload重建或自动重派。
 - 初始管理安装输入由Controller固定 PUBLIC wcyws/xui-releases 可信发行与空typed BuildNodeIR→CompileNode产生；Node install adapter接唯一Compiled.JSON及同源canonical Agent API，调用官方checker与StartConfiguredCore。它不写业务Draft/A/B/Bundle/revision；fresh health/snapshot的managed只属于本次Task，缺source仍unavailable。源码仓库保持PRIVATE；发行仅公开manifest元数据与六资产，公共tag绑定metadata R，manifest声明私有源码H；resolver按R核metadata与已验digest的manifest字节一致并冻结H/R，不推私有Git对象。正式发布与现场验收见[PM03唯一任务](../pm/PM03/workers/bootstrap-managed-node.md)。
 

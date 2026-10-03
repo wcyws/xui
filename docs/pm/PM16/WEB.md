@@ -4,7 +4,7 @@ React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
-Client identity/Binding actions, and explicit Node A/Client B policy editors. Other client
+Client identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, and explicit Node A/Client B policy editors. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -58,10 +58,15 @@ default is the same-origin `restApiClient`. The connected contracts are:
 |---|---|---|
 | `getDashboardSummary` / Dashboard | `GET /api/v1/dashboard/summary` | `state`, `generatedAt`, `source.kind`, `source.observedAt` |
 | `listNodes` / Nodes, System, Deployments, Xray and Clients selectors | `GET /api/v1/nodes` | Seven persisted Node fields, mapped to camelCase; provider order retained |
+| `listCredentials` / `createCredential` / Nodes | `GET/POST /api/v1/credentials`; POST name/type/username/secret | Safe id/name/type/updated_at; secret is original UTF-8, retained only in edit memory until successful save |
+| `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
+| `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
+| `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
+| `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
 | `listAvailableKernels(nodeID)` / System | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/system/kernels` | Ordered `name/version/architecture` rows |
 | `listTaskRecords` / independent Tasks | `GET /api/v1/tasks?limit=20` | Nine-field `TaskRecord[]`; opaque kind/payload, no rich Task conversion |
 | `pushNodeConfig(nodeID)` / Deployments | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`, JSON `{}` only | HTTP 202 complete queued `TaskRecord`; retain `data.id` |
-| `getTaskRecord(taskID)` / Deployments manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
+| `getTaskRecord(taskID)` / Deployments and Nodes manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
 | `getClient(clientID)` / Clients exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
@@ -110,6 +115,27 @@ Contract:
   exists only in the explicitly injected mock provider; production delegates it
   to `unavailableApiClient`. Ordinary TaskRecord REST is connected, but rich Task
   reads and production streaming are not.
+
+## Node onboarding
+
+`/nodes` keeps the persisted list and independent A editor. Credential selection uses
+real safe IDs; creation sends original UTF-8 password/private-key material only in
+that explicit request. Node creation retains its original wire, then reloads the list.
+Management uses the selected saved Node; editing creation inputs does not PATCH it.
+Fresh SSH is explicit. The trust dialog shows old endpoint (possibly unknown for
+legacy rows), algorithm/fingerprint and fresh observed candidate; cancel writes nothing.
+Confirm does not authenticate, test or install. Users explicitly test again before
+choosing v0.1.3/xray/26.7.28 and entering their own API address for Bootstrap.
+
+202 means accepted. Manual reads retain the exact accepted Task ID and original Node,
+including after target selection changes. All nine fields remain visible and kind/payload
+opaque. Only that Task's succeeded/completed means managed installation; unknown/failed
+never triggers replay or implies business configuration is applied. Target changes,
+installation edits and re-reads clear old completion claims; late responses cannot
+rebind a result to another Node. Backend failures retain inputs and code/request_id.
+Mock/unavailable onboarding methods return honest unavailable. The [PM02 task](../PM02/workers/node-onboarding.md)
+owns the exact contract and PM's independent production browser/VM proof;
+`NodesPage.component.test.mjs` is an HTTP fixture interaction proof, not that acceptance.
 
 ## Client identity/Binding workspace
 
@@ -182,7 +208,7 @@ inputs are disclosed and do not prove Bootstrap or Node application.
 ## Tech debt (milestone scope)
 
 - Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
-- Nodes add/SSH test/copy/Bootstrap and System kernel install/update, upgrade,
+- Node copy/detail and System kernel install/update, upgrade,
   optimization, reboot/command actions remain product goals, not delivered by
   the read-only Nodes/System subsets.
 - Mock data is for explicit development, test, or demo injection only.

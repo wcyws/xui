@@ -50,10 +50,10 @@
 | Output | MigrationReport |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C01-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 维持唯一caller-owned DB迁移组合及旧ID/SQL身份；本目标仅接Nodes Definitions前向2014/add_node_ssh_trust_endpoint迁移。旧node_ssh_host_keys保留key/fingerprint/first_seen_at，endpoint=NULL、confirmed=false、trust_version=1，不以当前nodes地址回填成已确认；无旧trust行才允许首次自动记录。 |
 | Result / debug | APP_DB_MIGRATION_START/DONE |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C00-F04 — `BuildController(deps)`
 
@@ -63,13 +63,13 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 显式依赖注入并注册模块；保留同一Node repository与共享SSH manager供正式命令构造生产调度。 同Node repo/SSH/Task repo组装Bootstrap service并注册node.bootstrap，与Push共用一个Dispatcher。 |
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler |
-| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 |
+| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 同一Node repository/HostKeyProvider/共享SSH manager注入PM02 HostKeyConfirmer；SSH tester绑定fresh测试准备。 |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C06-F02 |
-| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
 | Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
-| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C00-F05 — `StartController(ctx, controller)`
 
@@ -259,10 +259,10 @@
 | Output | Node |
 | Caller / actor | C03-F02 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 在同一Node Update事务读取真实旧host/ssh_port并保存Node；实际地址变化时同事务将既有trust标为confirmed=false并递增trust_version，保旧endpoint/key/first_seen_at；alias或credential_id单独变化不改key信任。不得删旧trust行或地址回填假首次。Node service原成功后CloseConnection及close失败warning语义保持。 |
 | Result / debug | NODE_REPO_UPDATE |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C01-F09 — `NodeRepo.Delete(ctx, nodeID)`
 
@@ -1119,14 +1119,14 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | transport / 3 |
 | Responsibility | 注册 `/api/v1` 和 SPA。 |
-| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 |
+| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 新增Services.NodeHostKeyConfirmer，来自PM02确认service与同源PM03观察seam。 |
 | Output | http.Handler |
 | Caller / actor | C00-F05;C29-F02;C29-F08 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 当前四条策略GET/PATCH接入后为26条路由。 新增精确Bootstrap POST→Services.NodeBootstrapper，当前27条；领域输入/Task交PM03。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 四条策略GET/PATCH及精确Bootstrap POST→Services.NodeBootstrapper保持；Bootstrap领域输入/Task交PM03。 本目标新增POST /api/v1/nodes/{id}/ssh-host-key/confirm→PM02域adapter，route count由27变28；四字段输入与safe trust409由Node adapter负责，router不实现信任业务。新thin adapter以具名actor/API导航定位，不新造Function ID。 |
 | Result / debug | 启动时打印路由数量 |
 | Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
-| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 
 ## C02-F02 — `DecodeJSON(r, dst)`
@@ -1250,7 +1250,7 @@
 | Responsibility | Create node record. |
 | Input | CreateNodeRequest |
 | Output | Node |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F02 |
 | Calls | C03-F01;C02-F02;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_CREATE |
@@ -1312,14 +1312,14 @@
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | transport / 3 |
 | Responsibility | Run SSH test. |
-| Input | node_id |
-| Output | SSHTestResult |
-| Caller / actor | C02-F01 |
+| Input | path node_id；无请求体，用户显式触发fresh SSH test |
+| Output | 成功原六字段SSHTestResult DTO dns/connect/auth/command/uname/os_release；记录key、endpoint或旧未知endpoint待确认时HTTP409 common-shape error.details安全trust challenge，不含key bytes或secret。 |
+| Caller / actor | C02-F01;C29-F02 |
 | Calls | C03-F06;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| State / side effect | 只运输C03-F06结果；先errors.As识别typed trust challenge，再沿原四阶段503/common映射。普通验证不更新既有变化key/地址；确认取消零mutation。safe详情仅type/node_id/trusted{endpoint可null,algorithm,fingerprint,version字符串,confirmed}/observed{endpoint,algorithm,fingerprint}。其他HTTP输入输出规则不改。 |
 | Result / debug | API_NODE_SSH_TEST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C02-F14 — `HandleProbeNode(w,r)`
 
@@ -1346,7 +1346,7 @@
 | Responsibility | 接受已存在Node的显式管理安装，调用Bootstrap service冻结计划并入共享Dispatcher。 |
 | Input | path NodeID；精确对象 {node_release,core:{type,version,api_address},retry_of?}，必填非null字符串，拒重复/未知/尾随值。 |
 | Output | 202 common envelope + 完整queued九字段Task；400/404/409/依赖不可用沿common。 |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F02 |
 | Calls | C07-F09;C02-F02;C02-F03 |
 | State / side effect | 无公开URL/digest/arch/runtime override；不写Draft/策略/revision，不把202当管理完成。 |
 | Result / debug | 安全领域error_code/Task关联；请求/凭据/配置正文不进入Task日志。 |
@@ -1956,7 +1956,7 @@
 | Responsibility | Return task state. |
 | Input | task_id |
 | Output | Task |
-| Caller / actor | C02-F01;C29-F10 |
+| Caller / actor | C02-F01;C29-F10;C29-F02 |
 | Calls | C02-F03;C06-F10 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_TASK_GET |
@@ -2196,7 +2196,7 @@
 | Responsibility | List masked credentials. |
 | Input | none |
 | Output | SSHCredentialView[] |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F02 |
 | Calls | C04-F09;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_CREDENTIAL_LIST；CredentialView包含id/name/type/updated_at，不回传秘密。 |
@@ -2212,7 +2212,7 @@
 | Responsibility | Create credential. |
 | Input | CreateCredentialRequest |
 | Output | CredentialView |
-| Caller / actor | C02-F01 |
+| Caller / actor | C02-F01;C29-F02 |
 | Calls | C04-F01;C02-F02;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_CREDENTIAL_CREATE；CredentialView包含id/name/type/updated_at，不回传秘密。 |
@@ -2310,10 +2310,10 @@
 | Output | Node |
 | Caller / actor | C02-F11 |
 | Calls | C01-F07;C01-F08;C05-F03 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 原Get→presence merge→Repository.Update→连接字段实际变化后的CloseConnection保持；Repository.Update在其事务内标记既有endpoint信任待确认。保存成功不因close失败回滚；原alias-only/显式同值不清理语义保持。pool借用额外核真实Node/trust snapshot，不能以旧service读值绕过已提交变化。 |
 | Result / debug | 连接字段变更后清空连接缓存 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C03-F03 — `DeleteNode(nodeID)`
 
@@ -2369,15 +2369,15 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 执行 `true`、读取 uname/os-release。 |
+| Responsibility | 用户显式SSH test先使该Node旧pool/in-flight拨号失效，再沿原真实Run执行true及uname/os-release；不扩完整环境检测。 |
 | Input | node_id |
 | Output | SSHTestResult |
 | Caller / actor | C02-F13 |
-| Calls | C05-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | C05-F03;C05-F04 |
+| State / side effect | 每次显式test为本Node建立fresh握手，不以旧cache证明当前key；首次信任与变化拒绝由同源HostKeyProvider/repository决定。typed SSHTrustRequired沿cause保留供C02-F13安全409识别；其他原dns/connect/auth/command失败边界保持。close已evict后的失败不得重用旧连接，无自动重试。 |
 | Result / debug | 显示 DNS、TCP、认证、命令阶段 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C03-F07 — `ProbeNodeNow(nodeID)`
 
@@ -2515,13 +2515,13 @@
 | Kind / points | service / 3 |
 | Responsibility | 隐藏密码和私钥内容。 |
 | Input | Credential |
-| Output | CredentialView |
+| Output | CredentialView {id,name,type,updated_at} |
 | Caller / actor | C04-F01;C04-F02;C04-F08;C04-F09 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | CredentialView 目标包含 id/name/type/updated_at，不回传秘密；当前 view.go 仍缺 id，不能以三字段实现替代目标。 |
+| State / side effect | 统一公开projection补既定opaque id，Create/List/Get/PATCH复用同一MaskCredential；只读投影，无username/secret/ciphertext/created_at，不改变原name/type/updated_at。 |
+| Result / debug | CredentialView实际四字段id/name/type/updated_at，可直接作为Node credential引用；不回传秘密。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C04-F06 — `SecretCodec.Encode(plain)`
 
@@ -2596,12 +2596,12 @@
 | Responsibility | 首次连接自动记录SSH host key；后续变化由UI明确确认后才继续；按已记录信任建立连接，不启动keepalive。 |
 | Input | host/port/auth/timeout |
 | Output | SSHConnection |
-| Caller / actor | C05-F02 |
+| Caller / actor | C05-F02;PM03 ConnectionManager.ObserveHostKey (PM02 explicit confirmation observer) |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 现Dialer必须执行同源VerifyHostKey callback，首次key只在真实Node/current endpoint事务持久后接受；已记录key/地址或legacy未确认阻止认证/命令并保typed cause。PM03 ConnectionManager.ObserveHostKey复用相同Dialer，在实际key callback取得候选后有意停止，零信任写入/认证/远端命令，不开第二transport/pool。 |
 | Result / debug | 分阶段错误 SSH_DNS/SSH_CONNECT/SSH_AUTH |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C05-F02 — `GetConnection(nodeID)`
 
@@ -2614,10 +2614,10 @@
 | Output | SSHConnection |
 | Caller / actor | C05-F04;C05-F05;C05-F06;C05-F07;C05-F08;C05-F09;C05-F10 |
 | Calls | C01-F07;C04-F04;C05-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | cache借用和fresh dial发布均校验同DB Node/HostKeyProvider trust snapshot，含真实endpoint/credential_id、confirmed、trust_version和握手key身份；pending/不同状态不能返回旧connection。现NodeRepo.Get/ResolveAuth/Dial链保留；每Node内存generation阻断Close之后late dial重新入池。并发loser关掉，关闭后不publish，connect_count仍只计纳入pool的新authenticated connection；不加keepalive/singleflight/全健康探针。 |
 | Result / debug | connect_count只计成功纳入pool的新authenticated connection；cache hit/failed attempt不计且不持久化 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C05-F03 — `CloseConnection(nodeID)`
 
@@ -2628,12 +2628,12 @@
 | Responsibility | 关闭缓存连接。 |
 | Input | node_id |
 | Output | error |
-| Caller / actor | C00-F08;C03-F02 |
+| Caller / actor | C00-F08;C03-F02;C03-F06;PM02 HostKeyConfirmer (post-commit) |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 凭据/IP 变化时调用 |
+| State / side effect | 有效Node的invalidate在无cache时也递增generation；先evict再close且不持pool锁执行close。close失败不回池，late dial不能重新发布；Node PATCH、显式SSH test及信任确认提交后共用此入口。已在变更前借出的远端命令不能撤销，受影响未知结果不重放。 |
+| Result / debug | 连接资料实际变更/显式SSH测试/确认提交后失效；同ID凭据内容更新event-source/C00-F08链仍独立未闭合。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C05-F04 — `Run(ctx, nodeID, command, stdin)`
 
@@ -6268,16 +6268,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 已有NodesPage增加独立Node A额度/三mode编辑、保存并同步/手动重读和真实结果；不新增Node Bootstrap或伪造Node detail。 |
-| Input | 真实持久Node列表和用户明确选择的Node；独立A GET/PATCH quota_bytes/node_usage_mode，初始表单mode=sum_in_out但quota无默认。 |
-| Output | 已有Node表保留；显示真实中心策略readback和本次逐Node保存/适用/执行/partial/unknown，无结果来源时显示运行未核对。 |
+| Responsibility | 在已有NodesPage增加最短网页Node添加/管理链：可识别凭据→持久Node→显式fresh SSH/首信任或UI变化确认→精确Bootstrap→手动exact Task读取；既有独立Node A/三mode编辑、保存重读及逐Node真实结果保留。 |
+| Input | 真实持久Node列表和用户明确选择的Node；独立A GET/PATCH quota_bytes/node_usage_mode，初始表单mode=sum_in_out但quota无默认。 新网页管理链：真实七字段Node列表；安全四字段CredentialView选择/显式创建，Node Create精确alias/host/port/credential；path SSH test与typed trust challenge；用户明确node_release/Core type/version/API；原独立A入口保持。 |
+| Output | 已有Node表保留；显示真实中心策略readback和本次逐Node保存/适用/执行/partial/unknown，无结果来源时显示运行未核对。 新网页管理链：已有Node表/A编辑保留；显示持久创建ID、fresh SSH六字段结果或变化确认、精确Bootstrap接受Task ID及手动读取九字段真实终态。 |
 | Caller / actor | React router/user interaction |
-| Calls | C02-F08;C02-F01 |
-| State / side effect | 只消费真实ApiClient；政策与Draft/Node metadata独立。missing policy显示未配置并允许显式初建；切换Node/编辑/GET重读清除旧执行声明，迟到响应不覆盖新目标。HTTP200仅中心保存成功；重开不从旧结果/cache/row推断节点已执行。正常配置Push仍在原Deployments入口明确触发。 |
-| Result / debug | 显示本次sync节点saved=true/false/unknown、applicability/execution/实际safe报告、failure_phase与safe transport错误；保存失败保输入/code/request_id，回执丢失不自动重放。 |
+| Calls | C02-F08;C02-F01;C02-F71;C02-F72;C02-F09;C02-F13;C02-F15;C02-F56 |
+| State / side effect | 独立A路径：只消费真实ApiClient；政策与Draft/Node metadata独立。missing policy显示未配置并允许显式初建；切换Node/编辑/GET重读清除旧执行声明，迟到响应不覆盖新目标。HTTP200仅中心保存成功；重开不从旧结果/cache/row推断节点已执行。正常配置Push仍在原Deployments入口明确触发。 新网页管理链：生产只消费same-origin真实ApiClient，同Controller/DB/SSH；不预埋Node/credential/host-key证明网页创建。凭据secret只在显式创建请求内存，不入结果/Task/storage；新增mock/unavailable方法诚实不可用。确认显示旧地址(legacy可未知)/指纹与本次观察，取消无副作用，确认后不自动测试/安装。Bootstrap只送既有node_release/core，无默认API/URL/arch或业务Draft/A-B/source/revision/Push；202仅接受，getTaskRecord手动读取原POST关联id，kind/payload保持opaque。切换目标/编辑后清旧结果，迟到响应不覆盖新目标；保留接受Task及真实原目标关联。既有A中心保存/适用/执行/partial/unknown规则不变，不据管理成功推断业务已运行或全节点ready。 |
+| Result / debug | 独立A路径：显示本次sync节点saved=true/false/unknown、applicability/execution/实际safe报告、failure_phase与safe transport错误；保存失败保输入/code/request_id，回执丢失不自动重放。 新网页管理链：显示真实id/endpoint/SSH结果、safe trust指纹/code/request_id、Bootstrap Task原status/phase/progress/opaque payload；仅本次已关联Bootstrap succeeded/completed可称管理完成，failed/unknown不自动重放。 |
 | Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
-| Paths | web/src/pages/NodesPage.tsx;web/src/features/traffic/NodeQuotaEditor.tsx;web/src/features/traffic/PolicyResults.tsx |
-| Worker task | docs/pm/PM10/workers/explicit-policy-entry.md |
+| Paths | web/src/pages/NodesPage.tsx;web/src/features/nodes/NodeOnboarding.tsx;web/src/features/nodes/SSHTrustConfirmation.tsx;web/src/api;web/src/hooks/useApiData.ts;web/src/features/traffic/NodeQuotaEditor.tsx;web/src/features/traffic/PolicyResults.tsx |
+| Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 
 ## C29-F03 — `NodeOverviewTab(nodeID)`

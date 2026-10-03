@@ -2,7 +2,7 @@
 
 `MaskCredential(SSHCredential) CredentialView` 的[现行 API 目标](../../../catalog/API_COMMANDS.md#http)是 JSON `id/name/type/updated_at`：ID←ID、Name←Name、Type←Kind、UpdatedAt←UpdatedAt；不携带 username、secret/ciphertext、created_at，不嵌入 entity。
 
-实现差距：`internal/controller/credentials/view.go` 的类型与投影目前只有 `name/type/updated_at`，缺少 `id`；四字段目标尚未实现，本轮只修文档。
+当前 `internal/controller/credentials/view.go` 已在原唯一投影加入 `id`，Create/Get/List/Update 统一返回四字段；输入、加密存储与同ID凭据更新事件边界不变。网页只以安全ID选择/创建凭据，见 [Node 添加与信任确认任务](node-onboarding.md)。
 
 纯 projection 不 validate/normalize/error/log，不访问 DB/codec 或 mutate secret。
 
