@@ -6,6 +6,7 @@ package telemetry
 import (
 	"context"
 	"encoding/json"
+	"errors"
 
 	"github.com/wcyws/xui/internal/contracts/command"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -43,12 +44,13 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
-	SchemaVersion string                                                       `json:"schema_version"`
-	System        snapshotSection[metrics.SystemMetrics]                       `json:"system"`
-	Xray          snapshotSection[metrics.XrayMetrics]                         `json:"xray"`
-	RunningConfig snapshotSection[*stateslots.RunningConfigState]              `json:"running_config"`
-	Traffic       snapshotSection[trafficcontract.TrafficContributionSnapshot] `json:"traffic"`
-	Certificates  snapshotSection[[]cert.CertificateSnapshot]                  `json:"certificates"`
+	RuntimeConfirmation *snapshotSection[metrics.RuntimeConfirmation]                `json:"runtime_confirmation,omitempty"`
+	SchemaVersion       string                                                       `json:"schema_version"`
+	System              snapshotSection[metrics.SystemMetrics]                       `json:"system"`
+	Xray                snapshotSection[metrics.XrayMetrics]                         `json:"xray"`
+	RunningConfig       snapshotSection[*stateslots.RunningConfigState]              `json:"running_config"`
+	Traffic             snapshotSection[trafficcontract.TrafficContributionSnapshot] `json:"traffic"`
+	Certificates        snapshotSection[[]cert.CertificateSnapshot]                  `json:"certificates"`
 }
 
 // NewSnapshotHandler adapts the caller-owned Node snapshot service to the
@@ -65,13 +67,27 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 		}
 
 		snapshot := provider.GetNodeSnapshot(ctx)
+		var confirmation *snapshotSection[metrics.RuntimeConfirmation]
+		if snapshot.RuntimeConfirmation != nil {
+			section := wireSnapshotSection(*snapshot.RuntimeConfirmation)
+			if snapshot.RuntimeConfirmation.Err != nil {
+				code := "runtime_confirmation.runtime_read_failed"
+				var safe *metrics.RuntimeConfirmationError
+				if errors.As(snapshot.RuntimeConfirmation.Err, &safe) {
+					code = safe.Error()
+				}
+				section.Error = &code
+			}
+			confirmation = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
-			SchemaVersion: SnapshotSchemaVersion,
-			System:        wireSnapshotSection(snapshot.System),
-			Xray:          wireSnapshotSection(snapshot.Xray),
-			RunningConfig: wireSnapshotSection(snapshot.RunningConfig),
-			Traffic:       wireSnapshotSection(snapshot.Traffic),
-			Certificates:  wireSnapshotSection(snapshot.Certificates),
+			RuntimeConfirmation: confirmation,
+			SchemaVersion:       SnapshotSchemaVersion,
+			System:              wireSnapshotSection(snapshot.System),
+			Xray:                wireSnapshotSection(snapshot.Xray),
+			RunningConfig:       wireSnapshotSection(snapshot.RunningConfig),
+			Traffic:             wireSnapshotSection(snapshot.Traffic),
+			Certificates:        wireSnapshotSection(snapshot.Certificates),
 		})
 		if err != nil {
 			return nil, err

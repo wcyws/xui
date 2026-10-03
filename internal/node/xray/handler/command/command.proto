@@ -5,6 +5,7 @@ option go_package = "github.com/wcyws/xui/internal/node/xray/handler/command";
 
 import "internal/node/xray/handler/serial/typed_message.proto";
 import "internal/node/xray/handler/protocol/user.proto";
+import "internal/node/xray/handler/core/config.proto";
 
 message AddUserOperation {
   xray.common.protocol.User user = 1;
@@ -36,8 +37,17 @@ message GetInboundUserResponse {
   repeated xray.common.protocol.User users = 1;
 }
 
+message ListInboundsRequest {
+  bool isOnlyTags = 1;
+}
+
+message ListInboundsResponse {
+  repeated xray.core.InboundHandlerConfig inbounds = 1;
+}
+
 service HandlerService {
   rpc AlterInbound(AlterInboundRequest) returns (AlterInboundResponse) {}
   rpc RemoveInbound(RemoveInboundRequest) returns (RemoveInboundResponse) {}
   rpc GetInboundUsers(GetInboundUserRequest) returns (GetInboundUserResponse) {}
+  rpc ListInbounds(ListInboundsRequest) returns (ListInboundsResponse) {}
 }

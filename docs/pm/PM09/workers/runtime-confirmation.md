@@ -175,3 +175,12 @@ Zcode：复用本轮八公开队列为空的fresh事实；连续owner/限制/共
 ## 执行与交付证据
 
 尚未实现或验收。Worker在此追加真实结果，PM独立证据随固定验收记录；精确生命周期流水落Issue/tracking与消息箱。
+
+### Worker 首个真实集成检查点（2026-10-03）
+
+- assigned detached 基线 `e3d0c6b`；本人实际 thread `01a10247-bdbb-71d3-aeae-380be7a932f5` / turn `01a10247-bed9-7170-98a8-26583c2c2dbe`，Astra/medium、never/full。自有环境与规则核验在 `.local/runtime-confirmation-1823/self-context.json`。
+- 实读固定 Xray `5ca6f4b7` 的 ListInbounds/GetInboundUsers/manager/core tag wire 与 remnawave `b22970cc` health processor。只采用只读 tag/users 与中心/Node事实分离；不采用缓存、自动start/retry。实际官方binary为26.7.28/5ca6f4b。
+- 已接唯一owner观察请求、完整Apply来源资格、当前effective/F01/准确counter/实际handler+users/前后boot、安全独立snapshot段及parser、PM07独立确认与nil成功返回。未改Apply/恢复/F01/F05算法或Previous合同。
+- `XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray TMPDIR=$PWD/.local go test ./internal/controller/app -run '^TestCenterPushProductionChain$' -count=1 -timeout=120s -v`：1 PASS，4.064s。日志 `.local/runtime-confirmation-1823/first-production.log`。实际Controller/SQLite/HTTP Task→SSH/SFTP→CLI/UDS/RunAgent→官方Core，成功Apply后丢channel→一次snapshot→Task succeeded/applied；总3上传/3Apply/1snapshot。原正常回包、真实partial/独立恢复、中心后续编辑与计数、Controller重启不重放同场景通过。
+- 测试设施仅隔离systemctl/busctl；不证明宿主systemd/Bootstrap发行。首次发现长socket路径及旧HostKeyRecord缺Endpoint导致设施失败，已在获准测试文件内改短路径/补真实endpoint并用公开InitNode建立初始身份/零counter。未启动历史fixture或修改其他Role树。
+- 这只是首个集成检查点，尚待当前独立A/B、到期未执行/Agent重启/现场失配、读不mutation及扩展兼容/失败cause验证；尚未完整交付。

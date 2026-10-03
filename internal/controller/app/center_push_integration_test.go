@@ -43,6 +43,7 @@ import (
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/agent"
+	"github.com/wcyws/xui/internal/node/install"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
 	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
@@ -95,12 +96,12 @@ func TestCenterPushProductionChain(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
 	// Keep the real Unix socket below Linux's sockaddr_un path limit.
-	root, err := os.MkdirTemp(os.TempDir(), "p1789-")
+	root, err := os.MkdirTemp(os.TempDir(), "r-")
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = os.RemoveAll(root) })
-	nodeRoot := filepath.Join(root, "node")
+	nodeRoot := filepath.Join(root, "n")
 	for _, dir := range []string{"etc/xui/agent", "run/xui", "var/lib/xui", "usr/local/bin"} {
 		pushWriteDir(t, filepath.Join(nodeRoot, dir))
 	}
@@ -118,22 +119,23 @@ func TestCenterPushProductionChain(t *testing.T) {
 	if output, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build real CLI: %v %s", err, output)
 	}
-	pushWriteFile(t, filepath.Join(nodeRoot, "etc/xui/agent/config.json"), []byte(fmt.Sprintf(`{"state_db_path":"/var/lib/xui/state.db","ipc_socket_path":"/run/xui/agent.sock","core":{"type":"xray","api_address":%q}}`, apiAddress)))
+	pushWriteFile(t, filepath.Join(nodeRoot, "etc/xui/agent/config.json"), []byte(fmt.Sprintf(`{"state_db_path":"/var/lib/xui/state.db","ipc_socket_path":"/s","core":{"type":"xray","api_address":%q}}`, apiAddress)))
 	const nodeID = "center-push-node"
 	nodeDBPath := filepath.Join(nodeRoot, "var/lib/xui/state.db")
+	initialized := install.NewBootstrapper().InitNode(install.InitNodeConfig{NodeID: nodeID, Root: nodeRoot, StateDBPath: nodeDBPath, AgentBinary: cli, DryRun: true})
+	if initialized.IsErr() {
+		t.Fatal(initialized.Err())
+	}
 	nodeDB, err := statecore.OpenStateDB(nodeDBPath)
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = nodeDB.Close() })
-	if _, err := statecore.MigrateStateDB(nodeDB); err != nil {
-		t.Fatal(err)
-	}
-	if err := statecore.NewMetaRepository(nodeDB).SetMeta(statecore.NodeIDMetaKey, nodeID); err != nil {
-		t.Fatal(err)
-	}
 	counter := counters.NewCounterRepo(nodeDB)
 	scope := counters.TrafficScope{Type: "node", ID: nodeID}
+	if initial, err := counter.Get(scope); err != nil || initial.CycleUsage != 0 || initial.XrayBootID != "" {
+		t.Fatal("public init counter", err)
+	}
 	if _, err := counter.AddDelta(scope, counters.TrafficDelta{Uplink: 500, Downlink: 500}, 8, 400, 400, "prior-boot"); err != nil {
 		t.Fatal(err)
 	}
@@ -143,7 +145,7 @@ func TestCenterPushProductionChain(t *testing.T) {
 	}
 	agentCtx, stopAgent := context.WithCancel(ctx)
 	agentDone := make(chan error, 1)
-	socket := filepath.Join(nodeRoot, "run/xui/agent.sock")
+	socket := filepath.Join(nodeRoot, "s")
 	go func() {
 		agentDone <- agent.RunAgent(agentCtx, agent.AgentConfig{StateDBPath: nodeDBPath, IPCSocketPath: socket, Core: agent.AgentCoreConfig{Type: "xray", APIAddress: apiAddress}})
 	}()
@@ -192,7 +194,7 @@ func TestCenterPushProductionChain(t *testing.T) {
 	if _, err := nodes.Create(ctx, domainnodes.Node{ID: nodeID, Alias: nodeID, Host: host, SSHPort: port, CredentialID: "push-credential"}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := nodes.SaveHostKey(ctx, domainnodes.HostKeyRecord{NodeID: nodeID, Algorithm: remote.hostKey.Type(), MarshaledPublicKey: remote.hostKey.Marshal(), Fingerprint: ssh.FingerprintSHA256(remote.hostKey)}); err != nil {
+	if _, err := nodes.SaveHostKey(ctx, domainnodes.HostKeyRecord{NodeID: nodeID, Endpoint: remote.listener.Addr().String(), Algorithm: remote.hostKey.Type(), MarshaledPublicKey: remote.hostKey.Marshal(), Fingerprint: ssh.FingerprintSHA256(remote.hostKey)}); err != nil {
 		t.Fatal(err)
 	}
 	clients := storeclients.NewRepository(controllerDB, tx)
@@ -356,11 +358,11 @@ func TestCenterPushProductionChain(t *testing.T) {
 	remote.mu.Unlock()
 	lost := pushWaitTask(t, client, base, pushHTTPTask(t, client, base, nodeID).ID)
 	lostResult := pushDecodeResult(t, lost.Payload)
-	if lost.Status != "failed" || lost.Phase != "unknown" || lostResult.Outcome != "unknown" || lostResult.Observation == nil || lostResult.Observation.RunningRevisionID != lostResult.RevisionID || lostResult.Observation.RequestID == "" || !lostResult.Observation.SectionAvailable["running_config"] {
-		t.Fatal("lost receipt was not followed by actual snapshot observation/unknown")
+	if lost.Status != "succeeded" || lost.Phase != "applied" || lostResult.Outcome != "applied" || lostResult.Observation == nil || lostResult.Observation.RunningRevisionID != lostResult.RevisionID || lostResult.Observation.RequestID == "" || !lostResult.Observation.SectionAvailable["running_config"] {
+		t.Fatal("lost receipt was not confirmed by the current owner")
 	}
-	if pushReadDraftHTTP(t, client, base, nodeID).Draft.LastAppliedRevision != firstResult.RevisionID {
-		t.Fatal("matching persisted observation incorrectly advanced applied")
+	if pushReadDraftHTTP(t, client, base, nodeID).Draft.LastAppliedRevision != lostResult.RevisionID {
+		t.Fatal("current confirmation did not advance applied")
 	}
 	remote.mu.Lock()
 	applyCount, snapshotCount, uploadCount := remote.applies, remote.snapshots, remote.uploads
@@ -379,7 +381,10 @@ func TestCenterPushProductionChain(t *testing.T) {
 			}
 		}
 	}
-	t.Log("PASS actual execution followed by lost SSH channel→one real xnode snapshot/parser observation with matching persistent revision→Task unknown; no applied upgrade/replay; public nine-field Task excludes config/auth/Plan/policy")
+	if c := lostResult.Observation.RuntimeConfirmation; c == nil || !c.Confirmed || c.RevisionID != lostResult.RevisionID || c.CoreBootID == "" || c.Limits == nil {
+		t.Fatal("missing independent runtime confirmation")
+	}
+	t.Log("PASS actual Apply then lost SSH channel→one real snapshot/owner/Core tag+users/parser→Task succeeded/applied; three uploads/Apply, no replay; safe nine-field Task")
 	stopController()
 	select {
 	case err := <-controllerDone:
@@ -414,7 +419,7 @@ func TestCenterPushProductionChain(t *testing.T) {
 	if afterCount != 3 {
 		t.Fatal("restart replayed an unconfirmed task")
 	}
-	if got, err := storedrafts.NewRepository(controllerDB, tx).GetOrCreate(ctx, nodeID); err != nil || got.LastAppliedRevision != firstResult.RevisionID {
+	if got, err := storedrafts.NewRepository(controllerDB, tx).GetOrCreate(ctx, nodeID); err != nil || got.LastAppliedRevision != lostResult.RevisionID {
 		t.Fatal("persisted applied read changed after restart")
 	}
 	t.Log("PASS production startup classifies interrupted task as unknown without replay; process shutdown collects Task runtime before shared SSH/DB close")

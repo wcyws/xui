@@ -37,11 +37,12 @@ type NodeObservation struct {
 	RequestID     string
 	Raw           json.RawMessage
 
-	System        NodeObservationSection[metrics.SystemMetrics]
-	Xray          NodeObservationSection[metrics.XrayMetrics]
-	RunningConfig NodeObservationSection[*stateslots.RunningConfigState]
-	Traffic       NodeObservationSection[trafficcontract.TrafficContributionSnapshot]
-	Certificates  NodeObservationSection[[]cert.CertificateSnapshot]
+	System              NodeObservationSection[metrics.SystemMetrics]
+	Xray                NodeObservationSection[metrics.XrayMetrics]
+	RunningConfig       NodeObservationSection[*stateslots.RunningConfigState]
+	Traffic             NodeObservationSection[trafficcontract.TrafficContributionSnapshot]
+	Certificates        NodeObservationSection[[]cert.CertificateSnapshot]
+	RuntimeConfirmation *NodeObservationSection[metrics.RuntimeConfirmation]
 }
 
 // NodeSnapshotCommandError preserves the safe CommandError returned by a
@@ -143,6 +144,19 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 	}
 	if observation.Certificates, err = decodeObservationSection[[]cert.CertificateSnapshot](fields, "certificates"); err != nil {
 		return NodeObservation{}, "", err
+	}
+	if _, present := fields["runtime_confirmation"]; present {
+		section, sectionErr := decodeObservationSection[metrics.RuntimeConfirmation](fields, "runtime_confirmation")
+		if sectionErr == nil {
+			var extension map[string]json.RawMessage
+			_ = json.Unmarshal(fields["runtime_confirmation"], &extension)
+			section.Value, sectionErr = metrics.ParseRuntimeConfirmation(extension["value"])
+		}
+		if sectionErr != nil {
+			code := "runtime_confirmation.invalid"
+			section = NodeObservationSection[metrics.RuntimeConfirmation]{Error: &code}
+		}
+		observation.RuntimeConfirmation = &section
 	}
 	return observation, schemaVersion, nil
 }
