@@ -103,6 +103,8 @@
 
 ## 当前状态
 
+[全局 Client 删除 #1835](workers/client-delete-workspace.md)由正式 integrating PM04-1835 推进：真实网页明确目标/确认→同库原子身份及全部 Binding 删除→实际节点范围→原 Compiler 与显式 Push。合同已冻结为bodyless DELETE/真实 DeleteReport，保留其他身份、Draft、A/B与全部历史；无自动Push/F12/Task。PM独占共享装配及获准current/catalog，唯一正式Worker只实现产品子集；产品与Worker完整生命周期才交付，不把旧205/provider/Ready当完成。普通合同、路径与最小证据以任务为唯一入口，live 状态取1835/tracking830。
+
 [#1833 Client 身份编辑](workers/client-identity-update.md)由 integrating PM04 同唯一产品 PR 承担：真实四字段中心保存、完整 Binding 节点待显式 Push、原 Compiler/Push 消费，稳定 ID/stat/创建时间及全部账本保持。当前合同与单写者见任务，[当前计划](PLAN.md)仅保存能力边界；正式 Worker 与最终生命周期取 Issue/tracking830。
 
 [#1825 全局 Client 列表](workers/client-list-workspace.md) 接通同库 repository/service/bodyless `GET /api/v1/clients` 与既有 `/clients`：完整八字段、ID 升序、空数组，识别行只展示 ID/name/email；首次、显式刷新与创建成功重读，明确选择真实 ID 后沿原 Get 进入身份/Binding/B 工作区。刷新与错误保留当前目标及未提交输入，迟到列表/身份回包隔离；纯读无默认状态、filter/search/pagination、自动选择或 Push/poll。PM04-1825 已独立亲验正常 executable 的嵌入 SPA、HTTP/SQLite 网页创建两个 Client、刷新、同库进程/页面重开、不同 ID 的原 Binding/B 目标和真实网络错误保输入，见[验收](workers/client-list-workspace.md#pm独立验收与交付)。旧 #206/PR207 有效空 filter/纯读/排序/空集成果已适配 current 八字段完整承接；旧 Update/Delete 栈及 PR217 所需 ref 保全。唯一产品 PR、Worker 验收归档与资源回执只取 [1825](https://github.com/wcyws/xui/issues/1825) / [tracking830](https://github.com/wcyws/xui/issues/830)；不计全 C29-F08，永久 ownership 不变。
