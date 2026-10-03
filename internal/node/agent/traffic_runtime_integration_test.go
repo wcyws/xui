@@ -914,6 +914,9 @@ func (s *pushSSHServer) session(channel ssh.Channel, requests <-chan *ssh.Reques
 		switch {
 		case payload.Command == "mkdir -p -- /var/lib/xui/inbox":
 			process = exec.Command("mkdir", "-p", "--", filepath.Join(s.root, "var/lib/xui/inbox"))
+		case payload.Command == "xnode traffic policy apply --json":
+			process = exec.Command("chroot", s.root, "/usr/local/bin/xnode", "traffic", "policy", "apply", "--json")
+			process.Stdin = channel
 		case payload.Command == "xnode traffic eligibility apply --json":
 			process = exec.Command("chroot", s.root, "/usr/local/bin/xnode", "traffic", "eligibility", "apply", "--json")
 			process.Stdin = channel

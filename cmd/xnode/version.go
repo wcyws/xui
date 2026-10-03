@@ -84,6 +84,8 @@ func printUsage(w io.Writer) {
 commands:
   version                print the xnode version
   snapshot --json        forward the Agent snapshot response
+  traffic policy apply --json
+                         apply Node quota from JSON stdin through the Agent
   traffic eligibility apply --json
                          apply eligibility from JSON stdin through the Agent
   deploy apply --json --bundle <absolute-path>
