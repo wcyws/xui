@@ -597,7 +597,7 @@ Worker实际启动root、自有HOME=/root/CODEX_HOME=/root/.codex，config/auth 
 - 成功窗口后的独立缺文件Apply仍failed/unknown/空running ID、原安全wire，未借旧成功。最近B拒绝drop、future expiry的expires经正常Push下发；Controller进程停止后，keep真实计量、expired/drop双协议实际拒绝。真实业务流量达到A，cycle=70409、quota=68465，全部业务handler移除，管理API及SSH snapshot仍可用，独立新Apply仍执行当前A。
 - 缺原始来源和旧四字段分别在真实Agent重新启动后保持unavailable，无boot/counter伪更新；snapshot及独立完整Apply保留。最后安装进行中SIGTERM，实际Agent排空handler/owner并正常退出，PID/IPC socket消失，同一DB可重开读累计。
 
-实现：Agent整个生存期的单一goroutine消费Apply与周期；成功F05收据只在该caller局部连续窗口，无setter/cache/持久化。独立Apply仍原service每请求Previous=nil；读取原manifest NodeID、原完整JSON/七字段maps，配对同库当前七字段限制及显式受保护API/Stats。没有业务删除；旧四字段collection reader、旧直接Go caller interval=0的snapshot/Apply、原错误/恢复分支均保留。定向兼容检查最终日志将在本段继续追加。
+实现：Agent整个生存期的单一goroutine消费Apply与周期；成功F05收据只在该caller局部连续窗口，无setter/cache/持久化。独立Apply仍原service每请求Previous=nil；读取原manifest NodeID、原完整JSON/七字段maps，配对同库当前七字段限制及显式受保护API/Stats。没有业务删除；旧四字段collection reader、旧直接Go caller interval=0的snapshot/Apply、原错误/恢复分支均保留。最终定向兼容检查5项全部PASS（Agent snapshot/退出及身份/占用socket；原source retain/read/reject；同源current限制/API/maps/旧四字段配对），日志 `.local/1805/final-focused.log`；实际runtime/限制证明用上述真实进程场景，未以兼容单测替代。
 
 Reference实际读取Xray固定 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/stats/command/command.go` QueryStats与 `app/proxyman/command/command.go` 用户/handlerAPI；3x-ui固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go` RestartXray/tryHotApply。采用非reset真实累计、真实用户读取和单writer；不清raw账本或照搬fallback。按XUI `compiler/local_api.go` 与 `apply_raw_patch.go` 保护语义配对来源，Node不导入compiler。实际loopback业务fixture需显式Freedom `finalRules allow 127.0.0.0/8 tcp`，由正常typed Draft→Compiler→Push准备，未改生产Core或伪造Stats。
 
@@ -611,3 +611,5 @@ GOFLAGS=-mod=readonly go test ./internal/node/agent \
 ```
 
 官方Core26.7.28/5ca6f4b，PM鲜核sha256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。宿主非systemd且unshare mount不可用；仅本assigned.local服务脚本隔离busctl/systemctl，真实执行官方Core的启动/停止/重启并读取proc/文件/API。生产unit writer使用原已存在上游smoke锁；初始不存在的宿主xray.service及canonical Agent路径只临时绑定本人fixture并清理，已有宿主Agent配置/服务拒绝覆盖；配置bytes与工具/fixture/cache全部保留assigned.local，不称宿主systemd/Bootstrap完成。Node/Client/Binding/Draft/显式A/B、canonical CLI/Agent配置与服务绑定均为准备的已交前提；不计本次新交入口，不重跑旧网页矩阵，不构建VM平台。失败探索资源也完整保留，包含 `.local/r-2890755821/`（服务fixture尚不支持restart）、`.local/r-3276462778/`（默认进程日志格式匹配修正前）；不将失败运行算PASS。
+
+最终执行收口：产品提交 `a4ba17a7`、`5dd21f90`，只写授权前9产品/测试路径的6个实际必要路径及本任务执行段；合同段与冻结 `2a0b48b0`逐字相同，其他原语业务只读，文档额外差异仅来自已授权PM文档cherry-pick/框架main正常merge。`git diff --check`通过；无额外分支/PR、业务删除或新caller能力宣告。测试临时目录需要短路径时用本人 `/tmp/pm1805-t` symlink指向assigned `.local/tmp`，测试后删除alias；工具/fixture/cache实际bytes仍在assigned.local。生产场景保留资源与日志完整，宿主本人临时unit/canonical配置绑定/alias均清理；定向兼容检查没有重跑旧网页/全量lint/覆盖率/旧错误矩阵。
