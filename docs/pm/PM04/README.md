@@ -103,7 +103,7 @@
 
 ## 当前状态
 
-[#1825 全局 Client 列表](workers/client-list-workspace.md) 正在由新 integrating PM04-1825 接入既有 `/clients`：同库八字段完整列表、ID 升序、空数组、纯 GET 与明确选择后原 Get/身份/Binding/B 工作区。行为合同 v1 已冻结，产品尚待唯一正式 Worker 实现与 PM fixed-head 现场验收；唯一产品分支 `codex/pm04-client-list-1825`，tracking #830。旧 #206/PR207 的空 filter/排序/纯读成果按本任务适配 current schema 后承接，确认完整继承才关闭；旧 Update/Delete 栈及 PR217 所需旧 head 保全。永久 ownership 不变。
+[#1825 全局 Client 列表](workers/client-list-workspace.md) 正在由新 integrating PM04-1825 接入既有 `/clients`：同库八字段完整列表、ID 升序、空数组、纯 GET 与明确选择后原 Get/身份/Binding/B 工作区。行为合同 v1 已冻结，产品由唯一正式 `WORKER-PM04-1825` 实现，PM 负责 fixed-head 现场验收；唯一产品分支 `codex/pm04-client-list-1825`，tracking #830。Worker thread `01a10287-a1c2-7ce1-a4ac-3b27611c2b62` 首个非空 turn 已核实际默认 Sol/high、never/full、独立列表可见及干净 detached 冻结起点 `e1c9c8a7`；精确启动回执与后续生命周期只取 [1825](https://github.com/wcyws/xui/issues/1825)。旧 #206/PR207 的空 filter/排序/纯读成果按本任务适配 current schema 后承接，确认完整继承才关闭；旧 Update/Delete 栈及 PR217 所需旧 head 保全。永久 ownership 不变。
 
 [#1801](workers/client-binding-workspace.md) / [唯一PR #1802](https://github.com/wcyws/xui/pull/1802)接通`/clients`六字段显式创建、按精确ID读取、持久Node/已保存Draft入站选择、明确Enabled/Disabled与完整Binding保存重读。同一身份在双Node独立关联，原Xray页由用户显式重新compile消费真实身份。F04仅调用F16；F30精确三字段必填，false/[]有效，时间保留F16真实readback。PM04已独立亲验嵌入SPA→正常Controller/SQLite→双Node保存/重读/进程重开→真实VLESS/HY2 JSON/stat/maps及错误恢复；唯一Worker已自然返回并经PM验收，最终Git/Role资源回执只见[#1801](https://github.com/wcyws/xui/issues/1801)与[tracking #830](https://github.com/wcyws/xui/issues/830)。本包不等于全C29-F08，永久ownership不变。
 
