@@ -136,3 +136,21 @@ Worker 在此追加实现 commits、实际旧 patch/Reference 采用与适配、
 catalog/full MD 的本题四行与生产 roots 镜像已核；原 C01-F12 的 CSV/MD 存措辞差异（输入的 Tx/GetTx 名称、八字段描述、diagnostic/minimal verification/detail），Get/GetTx/错误/纯读含义一致，现生产 `get.go` 已实读并用于新列表适配。无业务冲突，不为文字差异改 Worker 范围；PM 依原授权维护 current/catalog/API。
 
 剩余交付边界：无实现阻塞、无新增 workaround/获准债；PM 仍需独立 fixed-head diff 和正常 executable 嵌入 SPA 浏览器真实创建两 Client→列表/刷新→同库进程/页面重开→不同实际 ID 的原身份/Binding/B 目标验收，及唯一 PR、文档、1825/206/207继承关闭、merge、accept/archive/资源回收。Worker Web 构建未冒充 PM 生产现场验收。未改 SSH/Compiler/完整 A-B/Push 沿 [1801 的既有 PM 验收](client-binding-workspace.md#pm独立验收与交付) 与 [1811 既有证据](../../PM10/workers/explicit-policy-entry.md#执行与交付证据)，不重跑。最终自然返回后本任务文件单写交还 PM；保全本人 `.local` 证据再由 PM 回收干净树。
+
+### PM独立验收与交付
+
+验收日期：2026-10-04。
+
+PM 独立逐份读取 Worker 固定 `adcae81bc55ae0b751f9773f5e18c22e3199b664` 相对冻结提交的完整 19 文件差异、真实调用链和证据；逐文件授权、冻结合同前文、旧207承接与固定 Reference hashes 均成立，无返修/新增 workaround/业务删除。Worker 已自然 completed/error=null，单写任务交还 PM。实现连续承接到唯一 PM 分支：`aecb7380` → `d113e635` → `1f790647` → `e9bce3ee487800150ed8023e0b7095c2d181392b`；PM 启动记录保留。独立差异结论在本树 `.local/pm04-client-list-1825/fixed-review.md`。
+
+PM 对该产品固定树亲验新增链，受影响五 Go 包、REST 合同、ClientsPage 公开交互、typecheck 与 `bash web/build-production.sh` 全通过；分别记录 `pm-go-backend.log` / `pm-rest-contract.log` / `pm-clients-component.log` / `pm-typecheck.log` / `pm-production-build.log`。仅文档追加不重新验证已验代码；原 Policy/SSH/Compiler/A-B 部分使用 Worker 与前序1801/1811有效证据。
+
+真实现场使用该构建的正常 `web/xpanel-controller -config ...`、编译时嵌入 SPA、canonical config/持久 SecretCodec、正常 migrations 和本 PM assigned `.local` 的同一 SQLite；浏览器为 Google Chrome 154.0.8037.97，通过本树 Playwright driver，未注入 mock/替换 fetch/合成 HTTP 响应。安全证据入口为 `.local/pm04-client-list-1825/acceptance/production-proof.json`、`production-browser.log`、`production-browser.mjs`、`db-proof.py` 与六张仅列表/策略/Binding区域截图，未公开协议凭据、secret/key或schema。构建 executable SHA256 `20f61416097d1207fc7529bea2f26fd4cd16b9659980d1a14361b5e8d016e5c0`。首次 Chrome 因深层临时目录超出 Unix socket path 限制未启动，改用本树 `.local/c` 后实际现场通过；未改变产品代码，失败记录保留。
+
+1. 从真实 `/clients` 空库开始，HTTP `data:[]`、页面真实 empty 且不自动选择；浏览器显式填六字段创建 zulu，再创建 alpha，创建成功自动重读列表。列表显示 alpha/zulu 的 ID/name/email，顺序为 ID 升序；内部核完整八字段与原 Get及本次创建原值/时间一致，协议材料不在识别行展示。
+2. 显式 Refresh 后同库列表保持。Client两行之外，Binding/Draft/revision/B/usage/Task等仍为零；纯列表读取不建立默认业务状态。
+3. 在两Client真实创建之后，仅预备一未使用加密credential和loopback:1 Node，经原GET初始化未配置Draft，原assign API预备 alpha enabled=true、zulu=false 的空inbound完整Binding；直接在隔离SQLite预备独立B事实 alpha quota111/true、zulu quota222/false。该准备只用于识别目标，不预种Client、不重新证明B保存/同步或Compiler/SSH/Core/Push。页面重开后选择两个实际ID，经原Get的完整身份分别传给原B与Binding编辑器，quota/enabled/client_id/node_id读回均属所选目标。
+4. 当前 zulu 下编辑创建name、Binding enabled及B quota/enabled/纳秒expiry，列表成功刷新保留全部未提交值与当前ID。停止真实Controller后显式刷新得到真实network/unreachable，仍保全部输入，不假装空库/成功；正常重开同DB后再刷新恢复，原编辑仍保持。
+5. 同库进程重开保持原八字段列表；页面重开重新展示列表且不自动选择，再选择zulu/alpha读取原保存Binding/B。未提交值没有被自动保存，读前后九个业务表的行数/内容hash完全不变，revisions/Task/usage/水位保持空。
+
+后续仅产品文档/唯一PR与Git/Role收口；必要能力证明已经满足，不增加错误矩阵、覆盖率或全系统重跑。唯一产品 PR、exact final head 与原206/207继承关闭、Worker accepted/自然终态/精确archive读回、证据保全及新branch/干净树回收在 [1825](https://github.com/wcyws/xui/issues/1825) 和 [tracking830](https://github.com/wcyws/xui/issues/830) 终包登记；本段不预写未来收口。旧 PR217 所依赖的207 head 与其他旧栈/VM/资源保全。PM自身验收归档与本树证据终包保全回收由Supervisor完成。
