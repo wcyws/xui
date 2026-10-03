@@ -1,0 +1,116 @@
+# Client 真实 B 账本与节点贡献网页读取
+
+## 目标与唯一入口
+
+合同 v1，2026-10-04。integrating PM `PM10-1827`，直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM10-1827`，直属 PM。任务 [#1827](https://github.com/wcyws/xui/issues/1827)，tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-client-traffic-read-1827`，产品基线 `9d6d8a6fec2358a3ed9e4b8f7943475626378507`。
+
+在现有 `/clients` 明确选择真实 Client 后，读取中心持久全局 B 本周期/历史累计及全部节点已入账 lifetime 贡献，支持显式刷新。交付服务、HTTP、同库 production composition、嵌入 SPA consumer 和必要合同/证明；完成到产品合并及 Worker 收口。完整 F05 的持久同步/执行展示仍缺真实 provider，本片不宣称完整交通管理。
+
+首次按 [docs/README](../../../README.md) 完整读取 USER_REQUIREMENTS/DELIVERY，再以本文件为 Worker route。适用产品是 [PRODUCT](../../../core/PRODUCT.md)“产品定义”“Controller 运行与交付裁决”“中心保存与节点应用”“两层流量与限制”“流量计数清零语义”“不可违反的产品边界”；适用框架是 [ARCHITECTURE](../../../core/ARCHITECTURE.md)“总体框架”“Controller 使用垂直领域包”“适配器使用注册方式降低争用”“依赖方向”。按 [catalog 导航](../../../catalog/README.md) 读 C23-F05/C02-F40/C29-F08/C02-F01/C01-F12/C02-F03 的完整合同。历史只取既有 [ledger provider](c23-f05-client-ledger-read.md#最小接口)、原 [Binding 工作区](../../PM04/workers/client-binding-workspace.md) 和 [列表合同](../../PM04/workers/client-list-workspace.md) 的有效接口；不恢复旧指派/Role。
+
+## 已分配路径、配置与通信
+
+PM cwd `/work/xui/.worktrees/pm10-client-traffic-read-1827`。Worker cwd `/work/xui/.worktrees/pm10-client-traffic-worker-1827`，**获准 detached**，从本合同已提交 head 创建；启动提示给精确 SHA。不得新建实现分支/PR或自行换树。普通稳定 repository 读链，初始 Worker `gpt-6.1-sol/high`，PM `gpt-6.1-sol/max`；权限均 never/full。升档仅按 DELIVERY 原 thread 新 turn，当前目标和权限不变。
+
+消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`。通信/首次核真实 thread、非空 turn、model/effort、权限、自有 Linux HOME/CODEX_HOME/config/认证（不输出 secret）、cwd/HEAD、独立列表可见性与启动 status，按 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。仅操作本人/直属链，不修改工具/DB，不读其他 Role 未提交 diff、个人认证/记忆，不动 #1821 或共享/保全资源。首次真实 integration 用 checkpoint 给 PM；普通状态保存摘要，交付用 delivered 并自然 final。Worker 不读/管理/等待 Zcode。
+
+## 真实公共 seam 与输入输出
+
+同一个 caller-owned、已 migration Controller SQLite，已有 `storeclients.NewRepository(db, transactor).Get(ctx, clientID)` 与 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID)`。
+
+冻结新增公开服务：
+
+```go
+traffic.NewClientTrafficReader(clients PolicyClientReader, ledger ClientLedgerReader)
+reader.GetClientTrafficAcrossNodes(ctx context.Context, clientID string) (ClientLedger, error)
+```
+
+复用现有两个小接口和 `ClientLedger`，不复制账本来源。先以原样精确 ID 调用 Client Get，真实不存在返回原 NotFound；成功后仅调用原 GetClientLedger。身份检查不把身份凭据传出。不按 Binding、policy、snapshot、90 秒或当前时间过滤，不重新求和或计算资格；读错误零整体并保 cause。repository 原单 SQL 已提交 usage/watermarks 视图保持；两次读取不另造事务/锁或跨读一致性机制。composition 复用现有同 DB 的 clientRepository/ledger；`Services.ClientTrafficReader` 注入该真实服务。
+
+冻结 HTTP：`GET /api/v1/clients/{id}/traffic`，bodyless、无查询输入。REST 用 `encodeURIComponent(id)`、一次 GET、无 body/Content-Type；不 DecodeJSON。adapter `NewClientTrafficHandler` / `HandleGetClientTraffic` 只取 PathValue/context、调用上述 service、映射下面 response 并使用原 `common.WriteAPIResultContext`。success 200；common envelope 的非空 request_id/header 保持，错误沿原映射，不包成成功/零账本。空 ID 沿现 provider 的 INVALID_ARGUMENT；缺 Client 404 NOT_FOUND，未知 DB/解析失败 500 INTERNAL_ERROR，真实 unavailable 503 UNAVAILABLE，保原内部 cause。日志事件 `API_TRAFFIC_CLIENT_GET`，只记目标 ID/安全事实，不输出协议凭据、key、DB 内容。
+
+```json
+{
+  "ok": true,
+  "request_id": "existing-common-id",
+  "data": {
+    "client_id": "exact-id",
+    "usage": {
+      "lifetime_uplink": 9007199254740993,
+      "lifetime_downlink": 2048,
+      "cycle_uplink": 9007199254740993,
+      "cycle_downlink": 2048,
+      "received_at": "2026-10-04T00:00:00.123456789Z"
+    },
+    "watermarks": [{
+      "node_id": "node-one",
+      "uplink_high_watermark": 9007199254740993,
+      "downlink_high_watermark": 2048,
+      "source": "persisted_node_counters",
+      "source_updated_at": "2026-10-03T23:59:00.123456789Z",
+      "received_at": "2026-10-04T00:00:00.123456789Z"
+    }]
+  }
+}
+```
+
+数字是非负 int64 原样 JSON integer，沿现 `lossless-json` / `DraftNumber`（number 或 LosslessNumber）解析 response.text；不得经 response.json/JS Number 损失字节精度，不新增 string wire alias。时间原样 UTC RFC3339Nano，不用网页请求时间替代。usage **始终有字段**，无 usage 行为 `null`；真实零行保持四个 0 与真实 received_at。watermarks **始终数组**，空为 `[]`，按原 NodeID 排序；零水位保留，usage=null 也展示它。每项全部六字段原样映射，不按当前 Binding 排除历史解绑节点。无 synced/enforced/applied/资格或虚构同步 DTO。
+
+Web API `getClientTraffic(clientId): Promise<Result<ClientTraffic>>`；类型包含上述三层字段，byte 使用 DraftNumber，time 使用 string。REST 校验实收结构/真实 int64/time，复用现 envelope/errors；网络失败 `network/unreachable`、非法响应 `fetch/invalid_response`，后端保 code/request_id/details。unavailable 和显式 mock 实现仅兼容新 method 并诚实返回 unavailable，不造产品账本数据。
+
+## 网页行为
+
+新增 `ClientTrafficPanel` 放在同一 Clients 工作区，沿当前已读 identity.id，首次挂载读取、显式“刷新账本”一次读取；不增加 polling/自动重试/Push。独立 loading/error/账本 state，刷新不调用身份/Binding/B setter 或重挂现有编辑器，失败不清身份及其输入，也不显示旧值为本次成功。可保留旧账本时必须标明“上次成功读取”，不能改变任何已存时间。切换 Client 后旧响应和卸载后响应不能覆盖新目标。
+
+分别显示全局 B 本周期和历史累计的上传/下载；每字节值同时给精确十进制 bytes 与易读 1024-based IEC 展示。易读计算用精确字符串/BigInt，最多两位小数；精确 bytes 是权威。显示 usage.received_at 为中心最后入账时间；无 usage 提示“尚无全局 B 用量记录”，真实零显示 0 bytes，不能统称暂无数据。
+
+全部 watermarks 列出 Node ID、双方向已入账 lifetime、source、源记录更新时间和中心接收时间；无水位提示“尚无节点贡献记录”，零水位正常行。明确这是已入账历史贡献，不是每节点 B 周期或实时流量。显示“本次账本读取无法确认节点当前同步与执行状态”；不沿 B setter 旧收据推断当前状态。
+
+保现创建/精确 Get/列表选择/完整 Binding/B 策略及编译导航。无 Node A 读取、reset/周期、CRUD/Profile、图表/时间序列/分页筛选、采集/F12/SSH 或业务/fallback 删除授权。
+
+## Worker 精确允许路径
+
+只允许下列本题必要改动；新文件使用以下名字，普通内部实现自主。其他文件、历史测试、store/schema/migration/shared contracts/node/deploy/Task/release/工具均只读。必要超路径先给 PM 逐文件理由，独立部分继续。
+
+- `internal/controller/traffic/client_traffic.go`
+- `internal/controller/traffic/client_traffic_test.go`
+- `internal/controller/httpapi/traffic/client_traffic.go`
+- `internal/controller/httpapi/traffic/client_traffic_test.go`
+- `internal/controller/app/controller.go`
+- `internal/controller/app/client_traffic_integration_test.go`
+- `internal/controller/httpapi/router.go`
+- `internal/controller/httpapi/router_test.go`
+- `web/src/pages/ClientsPage.tsx`
+- `web/src/features/traffic/ClientTrafficPanel.tsx`
+- `web/src/api/ApiClient.ts`
+- `web/src/api/types.ts`
+- `web/src/api/index.ts`
+- `web/src/api/restApiClient.ts`
+- `web/src/api/unavailableApiClient.ts`
+- `web/src/api/mockApiClient.ts`
+- `web/tests/ClientsPage.component.test.mjs`
+- `web/tests/restApiClient.contract.test.mjs`
+- `web/tests/ClientTrafficPanel.component.test.mjs`
+- 本 task 仅“执行与交付证据”段；不得改冻结正文。Worker 自己树 `.local/client-traffic-read-1827/` 可保存完整证据/临时工具，不提交。
+
+PM 独占 README/PLAN、PM16 current、STATUS、必要 ARCHITECTURE、assignment 精确 catalog 源/镜像/边/API 行和 GitHub tracking/PR/合并；永久 ownership/ID/points 不变。C02-F02 旧反向 caller 的最小补授沿原 Supervisor，Worker不改 catalog。
+
+## 最小证明与收口
+
+Worker先验证最不确定的同库 BuildController→router→新 GET，然后页面接通。仅本题必要公共行为测试：真实 migrations/SQLite→合法 F11 双 Node 入账→service/HTTP，缺身份区别于已有空/零 usage/零水位，原来源/纳秒时间/大字节与历史解绑贡献完整，读取/重开不写账本或创建 policy/Binding。真实 closed DB/读取错误保 cause 和失败 envelope。零 usage 可由合法 schema 的明确 SQLite fixture 准备，不声称 reset 功能已交。
+
+REST/component 隔离测试允许 fixtures，只证明 wire、int64、空/零、loading/error、迟到目标响应和刷新失败保编辑；不作为正式生产证明。router 只运行本 route/原注册与计数相关检查，新增 route count 29→30；web typecheck/build 和直接受影响测试即可。不重跑未改 Node/SSH/Core/enforcement、旧历史 fixture、全仓 test/lint/coverage。
+
+PM独立核 fixed head 的 diff/allowed paths/真实链，親验真实 Controller/migrations/SQLite 与 production build 的嵌入 SPA：选 Client/显式刷新，F11 双 Node 原值，大字节，usage null 与实际零及空/零水位，缺 Client/真实读取或网络失败，迟到目标不覆盖、失败保持现 identity/Binding/B 输入，同库进程重开保持。输入来源是原真实 F11，不宣称重新证明采集/Core。必要值/截图/日志保存在 `.local`，证据不含 key 或 DB 内容输出。
+
+Worker每个已验证内聚部分小步提交，给 commit、变更路径、命令/结果及反证，最终 delivered/natural final。PM独占原 Worker 返修、独立验收、原产品 PR 合并与 Issue/715、accept、natural final核对、精确archive读回、**完整 ignored 资源保全后**正常 clean worktree 回收及local/remote唯一head删除；不 force/clean 指定保全树。PM终包给Supervisor后 report delivered/natural final，PM自身验收/归档由Supervisor，不等待accept。
+
+## Reference 与自主选择
+
+PM已实际读 `/work/xui/reference_projects/xboard-20260912-4f48e61`，HEAD `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`：`app/Http/Routes/V1/UserRoute.php` 的 GET getSubscribe；`app/Http/Controllers/V1/User/UserController.php:131` 从中心 User 取 u/d；`app/Jobs/TrafficFetchJob.php:32` 独立 incrementEach 入账后才排资格检查。Xboard u/d→本片 Usage 双方向；XUI额外保独立 cycle/lifetime 与完整每Node来源水位。采用中心持久账本与读写分离；不采用商业 plan/倍率、Redis/job拓扑、reset side effect或将读取当节点执行。Worker也实际读这三个起点；不改共享 checkout，Git可用精确 `-c safe.directory=<该路径>` 只读核版本。
+
+Zcode由PM按 [PM范围](../../../core/ZCODE_COLLABORATION.md#owningintegrating-pm)处理：本结果需新服务/DTO/HTTP/composition/UI共验，为当前主线必需，拆分冻结/验收成本高，无独立可丢弃产品包，不填队列、不等待；本轮 fresh 四公开标签 Issue/PR均无OPEN。以后有真实变化再核，不恢复accepted历史。
+
+## 执行与交付证据
+
+PM启动证据入口：assigned `.local/client-traffic-read-1827/startup-evidence.json`。真实 PM thread `01a102ca-2f46-7a62-b3a6-970e4649af57`、首 turn `01a102ca-3037-7bf2-a3f3-bb759e0ccda1`；Sol/max never/full，root 自有 HOME/CODEX_HOME/认证，CLI/App Server 0.160.0，独立可见，fresh main与基线同值。Worker和产品运行证据在实施后按事实补充，不预写完成。
