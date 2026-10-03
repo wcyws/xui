@@ -106,6 +106,12 @@ C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Crea
 
 保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。全局列表/身份Update/Delete/partial Binding、B额度/到期/reset/贡献/同步仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
 
+### C02-F25 全局 Client 列表与网页选择（#1825）
+
+`GET /api/v1/clients` 是 bodyless 纯读，无业务 query/filter/search/pagination；不 DecodeJSON。C02-F25→C09-F12→C01-F15 经正常 BuildController 的同库 clientRepository 返回全部 GlobalClient，按 ID 升序；HTTP200 common `ok/request_id/data` 的 data 为完整八字段数组，空库 `[]`。每项保持原 Get 的 `id/name/email/vless_uuid/hy2_auth/xray_user_stat_identity/created_at/updated_at`，不造新别名或分页 DTO。provider/writer 错误保原 cause、common code/request_id（unavailable503，其他持久失败500），不返回 partial。
+
+C29-F08 `/clients` 首次、显式刷新及创建成功重读列表；识别行仅显示 ID/name/email，用户明确选择实际 ID 后沿原 getClient 进入身份/Binding/B 工作区。原创建/按 ID/assign/策略入口保持，列表刷新或失败不换目标或丢编辑；迟到列表与目标回包隔离。列表不创建默认身份/Binding/B，不写 Draft、下发限制或 Push，不轮询/自动重试。完整行为、逐文件授权、旧207承接和最小 production 证明见[PM04任务](../pm/PM04/workers/client-list-workspace.md)。
+
 ### 网页 Node 添加与 SSH 信任确认
 
 Credential GET/POST 的统一安全data为id/name/type/updated_at；POST输入仍为name/type/username/secret（secret为原UTF-8字符串，type=password或private_key），成功200。Node POST仍精确alias/host/port/credential，成功200的原Go Node字段ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt保持；list仍七字段snake_case。已有PATCH的alias/host/ssh_port/credential_id、缺失/null/未知字段行为不变，不为UI加输入别名。

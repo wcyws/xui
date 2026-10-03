@@ -62,13 +62,13 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 显式依赖注入并注册模块；保留同一Node repository与共享SSH manager供正式命令构造生产调度。 同Node repo/SSH/Task repo组装Bootstrap service并注册node.bootstrap，与Push共用一个Dispatcher。 |
-| Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler |
+| Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler 本列表服务复用同DB的现clientRepository。 |
 | Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 同一Node repository/HostKeyProvider/共享SSH manager注入PM02 HostKeyConfirmer；SSH tester绑定fresh测试准备。 |
 | Caller / actor | process entrypoint / container lifecycle |
-| Calls | C06-F02 |
-| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 |
+| Calls | C06-F02;C09-F12 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 #1825在现clientRepository上构造NewClientListReader并注入Services.ClientListReader，只组装纯读列表，无新DB/迁移/资源或后台消费者。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 列表最小同DB HTTP创建/读取/重开与嵌入SPA consumer见PM04 #1825任务。 |
 | Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 ## C00-F05 — `StartController(ctx, controller)`
@@ -366,14 +366,16 @@
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | repository / 2 |
-| Responsibility | 查询客户端。 |
-| Input | ClientFilter |
-| Output | []GlobalClient |
+| Responsibility | 纯读同库所有全局Client，承接旧207有效列表行为并适配current八字段身份。 |
+| Input | context.Context + ClientFilter{}（空seam，无业务filter/search/pagination） |
+| Output | 完整八字段 []GlobalClient，按ID升序；空库non-nil空slice，失败nil且无partial |
 | Caller / actor | C09-F12 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | CLIENT_REPO_LIST |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 直接QueryContext读取caller-owned已迁移DB的clients表，ORDER BY id ASC；八字段及RFC3339Nano/UTC时间沿现Get原样返回，不用TxRunner、不创建/写入身份、Binding、Draft、B或运行状态，无跨其他读取快照承诺。 |
+| Result / debug | CLIENT_REPO_LIST；安全操作/阶段，原cause保留，错误无partial，不输出凭据 |
+| Minimal verification | 真实Controller migrations/SQLite empty、不同ID八字段顺序、关闭重开及无写入；最小生产HTTP/嵌入SPA证据见PM04 #1825任务。 |
+| Paths | internal/controller/store/clients/global_list.go |
+| Worker task | docs/pm/PM04/workers/client-list-workspace.md |
 
 
 ## C01-F16 — `ClientRepo.UpsertBinding(ctx, binding)`
@@ -1119,13 +1121,13 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | transport / 3 |
 | Responsibility | 注册 `/api/v1` 和 SPA。 |
-| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 新增Services.NodeHostKeyConfirmer，来自PM02确认service与同源PM03观察seam。 |
+| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 新增Services.NodeHostKeyConfirmer，来自PM02确认service与同源PM03观察seam。 Services.ClientListReader来自同库Client列表服务。 |
 | Output | http.Handler |
 | Caller / actor | C00-F05;C29-F02;C29-F08 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 四条策略GET/PATCH及精确Bootstrap POST→Services.NodeBootstrapper保持；Bootstrap领域输入/Task交PM03。 本目标新增POST /api/v1/nodes/{id}/ssh-host-key/confirm→PM02域adapter，route count由27变28；四字段输入与safe trust409由Node adapter负责，router不实现信任业务。新thin adapter以具名actor/API导航定位，不新造Function ID。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 四条策略GET/PATCH及精确Bootstrap POST→Services.NodeBootstrapper保持；Bootstrap领域输入/Task交PM03。 本目标新增POST /api/v1/nodes/{id}/ssh-host-key/confirm→PM02域adapter，route count由27变28；四字段输入与safe trust409由Node adapter负责，router不实现信任业务。新thin adapter以具名actor/API导航定位，不新造Function ID。 #1825新增GET /api/v1/clients→NewListHandler(Services.ClientListReader)，route count 28→29；bodyless纯GET及八字段映射由PM04 adapter负责，原创建/精确Get/assign/B与common/SPA保持。 |
 | Result / debug | 启动时打印路由数量 |
-| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 列表GET注册/原route受影响检查和真实BuildController列表consumer见PM04 #1825任务。 |
 | Worker task | docs/pm/PM02/workers/node-onboarding.md |
 
 
@@ -1138,7 +1140,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F12;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74 |
+| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F12;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
@@ -1505,14 +1507,16 @@
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | transport / 3 |
-| Responsibility | List global clients. |
-| Input | filter |
-| Output | GlobalClient[] |
-| Caller / actor | C02-F01 |
-| Calls | C02-F02;C02-F03;C09-F12 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_CLIENT_LIST |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Responsibility | 返回完整全局Client列表；复用现单个Client响应映射和common writer。 |
+| Input | bodyless GET /api/v1/clients，原request context；无业务query/filter/pagination，不DecodeJSON |
+| Output | HTTP200 common envelope，data为现snake_case完整八字段GlobalClient[]，空[] |
+| Caller / actor | C02-F01;C29-F08 |
+| Calls | C02-F03;C09-F12 |
+| State / side effect | 只传原context/ClientFilter{}到C09-F12，按provider顺序逐项映射八字段；不构造DB/service、初始化或触发任何保存/Push。服务和writer失败沿common code/request_id及原cause（含join），原Create/Get合同保持。 |
+| Result / debug | API_CLIENT_LIST；common code/request_id与原cause，unavailable503/持久失败500，无凭据日志 |
+| Minimal verification | 正常BuildController同SQLite创建两个Client→GET完整列表/empty与原Get一致；REST/public页面与PM独立production嵌入SPA重开/选择证明见#1825任务。 |
+| Paths | internal/controller/httpapi/clients/list.go |
+| Worker task | docs/pm/PM04/workers/client-list-workspace.md |
 
 
 ## C02-F26 — `HandleCreateClient(w,r)`
@@ -3421,20 +3425,22 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C09-F12 — `ListClients(filter)`
+## C09-F12 — `ListClients(ctx, filter)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM04 / Clients, Node Bindings & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | List global clients through ClientService. |
-| Input | ClientFilter |
-| Output | []GlobalClient |
-| Caller / actor | C02-F25 |
+| Responsibility | 经caller-owned窄repository List读完整全局Client集合；C00-F04仅构造并注入服务，HTTP实际调用。 |
+| Input | 原context.Context + 空ClientFilter{} |
+| Output | 完整八字段 []GlobalClient，保provider顺序/时间；provider失败nil、原error |
+| Caller / actor | C02-F25;C00-F04 |
 | Calls | C01-F15 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | CLIENT_LIST |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | NewClientListReader绑定现clientRepository；ListClients转交原context/空filter，保持完整provider集合和错误，不生成身份/默认状态，不缓存、写库或判断资格。 |
+| Result / debug | CLIENT_LIST；provider错误原样返回，失败不产生partial，不输出身份凭据 |
+| Minimal verification | 最小真实repository→service→HTTP与同库生产选择链见PM04 #1825任务。 |
+| Paths | internal/controller/clients/list_clients.go |
+| Worker task | docs/pm/PM04/workers/client-list-workspace.md |
 
 
 ## C10-F01 — `GetOrCreateDraft(ctx context.Context, nodeID string) (drafts.DraftView,error)`
@@ -6366,16 +6372,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 保真实创建/按ID读取身份和独立完整Binding；本目标新增全局B/明确启用/可空到期策略编辑/重读及本次F12逐Node事实。全局列表/身份Update/Delete/partial Binding/reset/完整贡献展示仍未交。 |
-| Input | 用户显式六字段创建或精确ID GET；真实持久Node与已保存Draft入站、完整Binding及明确Enabled选择；见PM04 client-binding-workspace v1；已读全局身份下的独立B策略GET/PATCH quota_bytes/enabled/expires_at，Enabled初建必须用户明确选择。 |
-| Output | 真实GlobalClient八字段与独立NodeClientBinding六字段持久readback/手动重读、双Node复用及原Xray显式编译导航；只证明中心保存；新增B持久readback与真实F12逐Node保存/适用/执行结果，空候选与unknown分开，不计全流量展示。 |
+| Responsibility | 保真实创建/按ID读取身份和独立完整Binding；本目标新增全局B/明确启用/可空到期策略编辑/重读及本次F12逐Node事实。身份Update/Delete/partial Binding/reset/完整贡献展示仍未交。 列表子集从同库真实集合发现/选择身份，保原创建/按ID/Binding/B。 |
+| Input | 用户显式六字段创建或精确ID GET；真实持久Node与已保存Draft入站、完整Binding及明确Enabled选择；见PM04 client-binding-workspace v1；已读全局身份下的独立B策略GET/PATCH quota_bytes/enabled/expires_at，Enabled初建必须用户明确选择。 本列表子集首次/显式刷新/创建成功读取全局列表；用户从ID/name/email行明确选实际ID，仍用原精确Get。 |
+| Output | 真实GlobalClient八字段与独立NodeClientBinding六字段持久readback/手动重读、双Node复用及原Xray显式编译导航；只证明中心保存；新增B持久readback与真实F12逐Node保存/适用/执行结果，空候选与unknown分开，不计全流量展示。 列表只展示识别字段，选中真实身份进入原Binding/B管理；空/加载/错误真实。 |
 | Caller / actor | React router/user interaction |
-| Calls | C02-F26;C02-F27;C02-F30;C02-F08;C02-F17;C02-F01 |
-| State / side effect | 沿原身份/Binding输入输出和显式编译导航，Binding保存不自动生成B。新B GET纯读；显式保存并同步策略复用F12，中心保存与每Node保存/适用/执行分开。无Binding允许中心显式初建，空目标不冒成功；未Push/未知来源节点可保存而执行unavailable。刷新/切换/重新编辑不沿旧结果推断当前执行，无success cache或自动Push/重试。B启用与Binding Enabled为两个明确字段，不能互相代填。 |
+| Calls | C02-F26;C02-F27;C02-F30;C02-F08;C02-F17;C02-F01;C02-F25 |
+| State / side effect | 沿原身份/Binding输入输出和显式编译导航，Binding保存不自动生成B。新B GET纯读；显式保存并同步策略复用F12，中心保存与每Node保存/适用/执行分开。无Binding允许中心显式初建，空目标不冒成功；未Push/未知来源节点可保存而执行unavailable。刷新/切换/重新编辑不沿旧结果推断当前执行，无success cache或自动Push/重试。B启用与Binding Enabled为两个明确字段，不能互相代填。 列表首次/显式刷新/创建成功重读，不自动选择；刷新或错误保持当前目标及编辑。点击实际ID另走原getClient，列表与目标request隔离，迟到响应不覆盖当前身份/Binding/B；行不展开协议凭据，无filter/search/pagination/polling/自动Push。 |
 | Result / debug | 保code/request_id与输入；合法HTTP200可有sync_error和真实逐Nodepartial/unknown；quota用lossless int64 wire，expires_at三态/UTC纳秒保持，不补B/启用默认。 |
-| Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
+| Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 新列表的真实创建、刷新、同库进程重开、不同ID原身份/Binding/B目标及必要错误保输入由PM04 #1825任务证明；未改SSH/Compiler/A-B部分引用前序证据。 |
 | Paths | web/src/pages/ClientsPage.tsx;web/src/features/traffic/ClientPolicyEditor.tsx;web/src/features/traffic/PolicyResults.tsx |
-| Worker task | docs/pm/PM10/workers/explicit-policy-entry.md |
+| Worker task | docs/pm/PM04/workers/client-list-workspace.md |
 
 
 ## C29-F09 — `TemplatesPage()`
