@@ -36,7 +36,7 @@ func InstallMatchedBundleWithPolicyCommit(ctx context.Context, input MatchedBund
 		return result, fmt.Errorf("deploy.InstallMatchedBundleWithPolicyCommit phase=%s: %w", result.FailurePhase, err)
 	}
 
-	result.Policy, err = ApplyPolicyDocument(ctx, result.Matched.TrafficPolicyJSON, input.PolicyStore)
+	result.Policy, err = ApplyPolicyDocument(ctx, result.Matched.EffectivePolicyJSON, input.PolicyStore)
 	if err != nil {
 		result.FailurePhase = "policy"
 		return result, fmt.Errorf("deploy.InstallMatchedBundleWithPolicyCommit phase=policy: %w", err)

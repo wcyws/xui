@@ -102,6 +102,8 @@
 
 ## 当前状态
 
+[#1809 / PR #1810](https://github.com/wcyws/xui/pull/1810)把固定CLI `xnode traffic eligibility apply --json` 的JSON stdin经原UDS注册到现连续owner；保存、当前source/有效窗口配对及F01/F05与原Apply/周期串行。独立资格持久保留，duplicate不能解除blocked或无限恢复；取消后排空接受的请求再关DB。CLI保有效失败data并非零退出，公共安全字段与真实证明见[唯一任务](../PM10/workers/client-eligibility-sync.md)。不改canonical config或增加runtime配置来源。
+
 本轮 [#1433](https://github.com/wcyws/xui/issues/1433) / [PR #1435](https://github.com/wcyws/xui/pull/1435) 已交付 N01-F01 的生产 `snapshot` Agent入口最小子片，冻结合同和实证见 [任务](workers/n01-f01-production-snapshot-agent.md)。唯一产品分支 `codex/pm01-n01-f01-production-snapshot-agent` 从 `ad2b0ddf` 起，在 Worker 启动前集成全局文档 #1434 merge `d1a5fbf8`；Worker 最终 detached head `b45c5982` 已集成为 PM 代码 head `940dc332`。`main` 只从 canonical 配置路径严格加载一次，`RunAgent` 以同一已迁移 Node DB/Meta `node.id` 绑定真实五源→N10-F07→N02-F08→registry/UDS，并由进程信号取消、释放 listener/DB。PM 固定 head 的聚焦 Go 测试 3 PASS、0 SKIP，隔离真实 `xnode-agent`→`xnode snapshot --json` 进程链及失败/停止实证通过。该历史snapshot子片不计完整N01-F01五点；配置、DB、PEM与socket权限须外部预备。当前Apply/traffic周期及Controller polling已分别接通，Bootstrap自动部署与其余命令仍未交，当前入口见下文。
 
 本次编译输入衔接仍缺 N00-F01 的 canonical Agent config writer：`internal/node/install/bootstrap.go` 的 InitNodeConfig 尚无 Core/API 输入，InitNode 尚未写 `/etc/xui/agent/config.json`。已有严格 Agent config reader 是消费者，不能冒充 writer。后继 PM01 应消费 PM03 传来的、与中心本次编译同源的显式 Core/API 地址，不猜默认端口；来源与责任见 [Review #1235](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)。

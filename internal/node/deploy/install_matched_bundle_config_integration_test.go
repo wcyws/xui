@@ -103,6 +103,7 @@ func TestInstallMatchedBundleConfigProductionBundleAndCore(t *testing.T) {
 	counterRepo := counters.NewCounterRepo(nodeDB)
 	runtime := newEffectiveTestRuntime(t, root)
 	input := MatchedBundleInstallInput{
+		Eligibility:  statepolicy.NewEligibilityStore(meta, statepolicy.NewRepository(nodeDB)),
 		ReceivedPath: received, Target: NewBundleTargetValidator(meta), Counter: counterRepo,
 		Runtime: runtime, Core: core, Now: now,
 	}

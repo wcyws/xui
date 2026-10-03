@@ -4,7 +4,9 @@ package telemetry
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"log/slog"
 
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
@@ -12,7 +14,7 @@ import (
 
 // ClientContributionIngester is the existing Controller contribution ledger.
 type ClientContributionIngester interface {
-	IngestClientContributions(context.Context, trafficcontract.TrafficContributionSnapshot) (controllertraffic.ContributionIngestResult, error)
+	IngestClientContributions(context.Context, trafficcontract.TrafficContributionSnapshot) (controllertraffic.GlobalUsageUpdate, error)
 }
 
 // NodeSnapshotStore passes a successful traffic section to the caller-owned
@@ -34,6 +36,13 @@ func (s *NodeSnapshotStore) StoreNodeSnapshot(ctx context.Context, targetNodeID 
 	if targetNodeID == "" || observation.Traffic.Value.NodeID != targetNodeID {
 		return fmt.Errorf("store node snapshot: traffic node id %q does not match target %q", observation.Traffic.Value.NodeID, targetNodeID)
 	}
-	_, err := s.ingester.IngestClientContributions(ctx, observation.Traffic.Value)
+	update, err := s.ingester.IngestClientContributions(ctx, observation.Traffic.Value)
+	if update.Ingested {
+		safeResults, _ := json.Marshal(update.ClientResults)
+		slog.Info("CONTROLLER_TRAFFIC_SYNC", "node_id", targetNodeID, "ingested", update.Ingested, "contribution", update.Contribution, "client_results", string(safeResults))
+		if err != nil {
+			return fmt.Errorf("store node snapshot: synchronize eligibility after contribution commit: %w", err)
+		}
+	}
 	return err
 }

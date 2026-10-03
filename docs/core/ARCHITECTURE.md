@@ -126,7 +126,9 @@ PM10 同时拥有节点 A 计量/执行与中心 B 账本/资格判断，PM09 �
 
 Bootstrap、普通 Push、Core 重启、证书重载和状态恢复均须重施加已知限制后才能报告业务就绪；节点离线只执行本地 A 与最近用户资格，不自行推算其他节点消费。
 
-生产Agent由RunAgent持有唯一连续运行owner，现Apply与traffic周期全部串行经过该入口；同库计量→当前策略评估→真实F05。原完整immutable Bundle与Meta NodeID、当前三maps/成员、实际Core binding和canonical API严格配对，旧行/PID/文件/用户集只作一致性检查，不证明完整revision。新Agent或失效窗口只有亲历当前限制下的真实受控重建才可持有新F05收据；收据仅在连续窗口内存续，独立Apply每请求Previous=nil。partial使窗口失效，有有效输入时最多一次恢复，失败停止该未知窗口自动mutation；缺源仍可snapshot/独立Apply。退出先排空owner和handlers再关DB。Node以本地Xray adapter配对源码，不导入Controller/compiler；未来cert/reset/F12等实际mutation接入时也必须经过此owner，当前不虚报这些流程已交。详见[#1805合同与证明](../pm/PM10/workers/node-traffic-autonomy.md)。
+生产Agent由RunAgent持有唯一连续运行owner，现Apply与traffic周期全部串行经过该入口；同库计量→当前策略评估→真实F05。原完整immutable Bundle与Meta NodeID、当前三maps/成员、实际Core binding和canonical API严格配对，旧行/PID/文件/用户集只作一致性检查，不证明完整revision。新Agent或失效窗口只有亲历当前限制下的真实受控重建才可持有新F05收据；收据仅在连续窗口内存续，独立Apply每请求Previous=nil。partial使窗口失效，有有效输入时最多一次恢复，失败停止该未知窗口自动mutation；缺源仍可snapshot/独立Apply。退出先排空owner和handlers再关DB。Node以本地Xray adapter配对源码，不导入Controller/compiler；F12资格请求已由#1809接入同owner；未来cert/reset等mutation同样须经过此owner，当前不虚报它们已交。详见[#1805合同与证明](../pm/PM10/workers/node-traffic-autonomy.md)。
+
+生产贡献polling在原F11事务成功后，以snapshot distinct ClientID（含duplicate/迟报）读取当前全局B和全部当前Binding候选，经共享SSH Run固定命令+JSON stdin、CLI/UDS进入同owner。资格按成功保存顺序存在同NodeDB精确metadata key，内容ID仅关联；保存和执行分开。effective reader/新Push安装前resolver覆盖已收F12，未接者才用匹配Bundle种子；raw Bundle/source保留，同次effective执行成功后才提交完整策略。逐Node保存/适用/执行或partial/error/未知回到production Store，失败不丢已入账及其他节点事实；无新账本/序号/outbox/成功cache。完整合同与证明见[#1809任务](../pm/PM10/workers/client-eligibility-sync.md)。
 
 `go.mod` 由 PM00 维护整体一致性，但其他 Go PM 可以为本领域加入必要的直接依赖，不需要等待专门审批；避免顺手升级无关依赖即可。`web/package.json` 由 PM16 维护。
 

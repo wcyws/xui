@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[生产跨节点资格同步 #1809](https://github.com/wcyws/xui/issues/1809)由integrating PM10在唯一[产品PR #1810](https://github.com/wcyws/xui/pull/1810)接通：真实production polling在原F11提交后，对成功snapshot distinct ClientID重算B并触达全部当前Binding，含disabled/空关联和duplicate补同步。节点同owner保存独立资格并按当前真实source/effective限制执行；后到旧Bundle运行替换前投影已收资格，raw来源保留。逐Node事实和partial/unknown不冒报成功，入账不双记。真实双Node/官方Core/新连接及PM独立验收见[任务证据](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；实际Git/Role/干净资源终态只取Issue终包。
+
 [已Push节点持续自治 #1805](https://github.com/wcyws/xui/issues/1805)由新正式integrating PM10-1805独占产品集成，唯一[产品PR #1806](https://github.com/wcyws/xui/pull/1806)。生产Agent唯一owner串行Apply与多轮真实采集/当前A及最近B/本地到期执行；Controller离线继续，重启经原完整source和当前限制实际受控重建，partial保因且失败恢复有界，退出排空后关同库DB。合同、真实production Push/官方Core/Stats/DB证明及独立验收见[PM10任务](../pm/PM10/workers/node-traffic-autonomy.md)。Node身份/config/service与显式A/B为披露的前提，服务管理命令隔离实际Core，不称宿主systemd/Bootstrap已验。当前仅接通 traffic 子链；Bootstrap、完整 F12 同步和 unknown 现场确认仍见下文。
 
 [Client/Binding 网页工作区 #1801](https://github.com/wcyws/xui/issues/1801) 已由 integrating PM04 通过 [#1802](https://github.com/wcyws/xui/pull/1802) 交付：`/clients` 创建显式全局身份或按精确 ID 读取，选择持久 Node 与保存 Draft 的入站，明确启用/禁用并完整保存、重读独立 Binding。同一身份可在两个节点独立关联，原 Xray 工作区显式重新编译真实 VLESS/HY2 凭据、统计身份与 maps。新 assign HTTP 接同库真实 repository；保存不写 Draft/Traffic、不自动 Push。按 ID 入口、无全局列表/身份更新删除/Binding partial或删除；新 Client 不自动创建 B 策略，后续 Push 仍需现有显式 A/B 前提。合同与独立生产证明见 [PM04 任务](../pm/PM04/workers/client-binding-workspace.md)。
@@ -29,7 +31,7 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 | 冻结版本与 Bundle | 同次 Frozen、不可变 NodeRevision 持久化/创建、纯 Bundle 组装、四字段 collection 及七字段匹配策略 Bundle/Node 持久接收已交付；版本创建、上传或策略落库不表示节点已应用 | [PM17](../pm/PM17/README.md)、[PM06](../pm/PM06/README.md)、[PM07](../pm/PM07/README.md)、[匹配策略 #1497](https://github.com/wcyws/xui/pull/1497) |
 | Node Apply 生产入口与内部链 | `xnode deploy apply --json --bundle <absolute path>` 经真实 Agent/同库/实际 Core 运行既有检查、单配置应用、限制执行、策略/来源/记录及必要恢复；共享串行窗口，每请求 Previous=nil，失败保持真实阶段及部分报告并非零退出。正常中心 Push/整体回包确认已由 #1790 接入，丢回执现场确认仍缺 | [PM08 当前合同](../pm/PM08/README.md#生产入口与-pm07-消费)、[PM10](../pm/PM10/README.md)、[生产入口 #1782](https://github.com/wcyws/xui/pull/1782) |
 | Web Draft、Push 与结果读取 | Xray 四组 typed JSON 编辑/保存/重读/校验/编译预览已消费真实后端；Deployments 已消费真实 Node list、POST Push 和按 ID GET Task。保存/预览不应用；202 仅接受，成功/失败/unknown 保持后端事实，无自动重放。完整表单、Diff/Revision/Rollback、rich 日志/stream 与刷新后恢复操作仍缺 | [PM16](../pm/PM16/README.md)、[Draft 工作区 #1798](https://github.com/wcyws/xui/pull/1798)、[网页 Push #1794](https://github.com/wcyws/xui/pull/1794) |
-| 策略与贡献账本 | Node A 与全局用户 B 策略存储、全局 B 资格只读判定、匹配策略生成、Node A/入站/成员评估、可调用限制执行已有实现；真实 Core 单次采集、SQLite 累计出口、中心 lifetime 水位事务入账和账本/绑定读取已交付，完整 setter/reset/资格同步仍缺 | [PM10](../pm/PM10/README.md)、[事务入账 #1396](https://github.com/wcyws/xui/pull/1396)、[账本读取 #1400](https://github.com/wcyws/xui/pull/1400) |
+| 策略与贡献账本 | Node A 与全局用户 B 策略存储、全局 B 资格只读判定、匹配策略生成、Node A/入站/成员评估、可调用限制执行已有实现；真实 Core 单次采集、SQLite 累计出口、中心 lifetime 水位事务入账和账本/绑定读取已交付，生产资格同步由#1809接通，完整setter/reset仍缺 | [PM10](../pm/PM10/README.md)、[事务入账 #1396](https://github.com/wcyws/xui/pull/1396)、[账本读取 #1400](https://github.com/wcyws/xui/pull/1400) |
 | Snapshot 与贡献传输 | 五来源 collector、本机组合、结构化服务、版本化 command/CLI/parser、生产 Agent snapshot 注册、单节点 SSH 拉取与成功 traffic 入账已交付；Controller 默认 30 秒同库/共享 SSH 调度已装配。不能扩大为完整latest/history/applied、完整poll或Agent其他命令；traffic周期由#1805单独接通 | [PM01](../pm/PM01/README.md)、[PM09](../pm/PM09/README.md)、[Agent #1435](https://github.com/wcyws/xui/pull/1435)、[Controller 调度 #1459](https://github.com/wcyws/xui/pull/1459) |
 | 证书与本机观察 | 真实候选证书文件安装/同库记录、内容读取/collector，以及 Linux/Core 本机指标已有实现；不等于完整签发、续签、重载或生产部署 | [PM12](../pm/PM12/README.md)、[PM09](../pm/PM09/README.md)、[证书安装证明边界](https://github.com/wcyws/xui/issues/1030#issuecomment-5750140819)、[Core 指标证明边界](https://github.com/wcyws/xui/issues/805#issuecomment-5749990541) |
 
@@ -48,14 +50,14 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 
 1. **回执未知后的现场确认**：正常中心保存→生产Push→真实回包→applied已由#1789/#1790闭合。丢回执时真实snapshot/parser只保存观察并持续unknown，不重放。现有running_config行缺当前Core/限制证据；provider owner PM09（必要PM08），consumer PM07，需实际可证读取接入后才解除此债。精确范围见[PM07任务](../pm/PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 2. **Agent 配置与其他命令**：PM03→PM01 同源 Agent API 配置传写仍缺。公共 unary 已支持安全 error 与有效 partial data 同时返回，部署失败报告已到 CLI；组件 unhealthy 的成功-envelope目标仍需对应领域适配，不能据公共运输修复推定健康语义已闭合。精确目标见 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)。
-3. **资格同步与策略入口**：#1805已闭合实际Core/source/API/maps配对、Agent连续计量与当前限制执行；跨节点F11→F12完整资格同步、策略setter/reset、A/B管理UI仍待后继。离线节点只执行最近收到资格，不表示中心B新变化已及时到达；Controller贡献轮询不替代同步。见[PM10](../pm/PM10/README.md)。
+3. **资格同步与策略入口**：#1805已闭合实际Core/source/API/maps配对、Agent连续计量与当前限制执行；跨节点F11→F12资格同步由#1809接通；策略setter/reset、A/B管理UI仍待后继。离线节点只执行最近收到资格，不表示中心B新变化已及时到达；生产成功贡献轮询现触发实际同步；未来策略编辑/reset入口尚未接入此语义。见[PM10](../pm/PM10/README.md)。
 4. **其余编辑与展示**：Draft 四组 typed JSON 编辑/保存/重读/校验/Compile 预览及网页 Push/单 Task 手动读取已交。Client/Binding 的创建、按 ID 读取和完整关联保存/编译消费已交；完整协议表单、Client 全局列表/更新删除、Binding partial/删除、全局 B 管理与同步展示、Diff/Revision/Rollback、rich 日志/stream 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
 
 旧 Function/points 覆盖数是固定基线的实现估算，不是用户流程完成率；按需查 [进度基线](PROGRESS_2026-09-13.md)与[历史索引](../archive/README.md)，本页不沿用旧百分比描述当前交付。
 
 ## 协作与保全
 
-Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮#1805连续自治包含composition、生命周期、并发和enforcement，留Codex主线；公开队列在自然规划/收口核对，无独立低风险产品包，不拆source getter/mock/fixture填队列。后续恢复按实际范围 fresh 核公开状态和独立结果价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
+Zcode 协作取 [唯一协议](ZCODE_COLLABORATION.md)。本轮#1809资格同步包含composition、生命周期、并发和enforcement，留Codex主线；公开队列在自然规划/收口核对，无独立低风险产品包，不拆source getter/mock/fixture填队列。后续恢复按实际范围 fresh 核公开状态和独立结果价值，不把本轮 `none` 或旧 Reserve 观察当未来结论；不填队列或等待异步结果。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
