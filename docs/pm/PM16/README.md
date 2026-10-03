@@ -5,6 +5,12 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 显式 Client B 周期重置 — #1829
+
+Clients 在已读真实 `identity.id` 下挂载独立 `ClientResetPanel`；显式点击发送 bodyless POST，保留 202/queued 的 exact Task ID，按该 ID 手动读取原九字段 Task。领域结果区分中心提交 true/false/null、真实用量行有无和原 F12 逐 Node 保存/适用/执行/partial/unknown；空目标不称已放行，本次结果不作当前执行缓存。已有“刷新账本”仍显式读取 cycle/history，不自动采集、poll、Push、reset 或重试。
+
+PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_failed、实际进程退出后的网络未知；身份/Binding与未保存B输入保持，切换/卸载隔离迟到响应。HTTP202不是完成，失败或无关联payload不能猜提交/执行。永久PM16 ownership不变；完整合同/证明见 [PM10任务](../PM10/workers/client-b-reset.md#pm独立验收与交付)，产品与Role收口取 [#1829](https://github.com/wcyws/xui/issues/1829)。
+
 ## 文档责任与恢复入口
 
 按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
@@ -17,7 +23,7 @@
 
 ## 显式策略入口 #1811
 
-真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计/reset/周期页面未扩；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计/自动周期和Node A reset页面未扩；显式Client B reset见#1829；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
 ## Client B 账本与节点贡献读取 #1827
 
@@ -129,7 +135,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 [#1825 全局 Client 列表](../PM04/workers/client-list-workspace.md) 由 integrating PM04 接通 production `listClients()` 与 `/clients`：同库完整八字段集合、ID 升序、真实空/加载/错误；行只显示 ID/name/email，选择实际 ID 仍经原 Get 进入原身份/Binding/B。首次、显式刷新、创建成功重读，列表失败/刷新保当前目标与全部输入，迟到请求隔离，无自动选择/Push/poll。PM 已亲验正常 executable 嵌入 SPA/HTTP/SQLite 的网页创建、刷新、同库进程/页面重开、不同 ID 目标与真实错误保输入，见[独立验收](../PM04/workers/client-list-workspace.md#pm独立验收与交付)。身份更新删除、Binding partial/删除与完整流量管理仍缺，不计完整 C29-F08；永久 owner 仍 PM16，精确生命周期取 [1825](https://github.com/wcyws/xui/issues/1825)。
 
-[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04接通`/clients`真实六字段创建/按精确ID读取、持久Node与已保存Draft入站选择、明确Enabled/Disabled和完整Binding保存重读。双Node独立关联可进入原Xray页显式重新compile；保存仅为中心持久化，重开不推断应用。PM已亲验production嵌入SPA与正常Controller/SQLite、保存重读/进程重开、真实协议凭据/stat/maps和真实错误恢复；合同、固定实现head、最小证明、Worker验收及最终生命周期只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)。身份Update/Delete/partial绑定删除、B额度/到期/贡献/同步及全C29-F08仍未交，永久owner不变。
+[#1801 / PR #1802](https://github.com/wcyws/xui/pull/1802)由integrating PM04接通`/clients`真实六字段创建/按精确ID读取、持久Node与已保存Draft入站选择、明确Enabled/Disabled和完整Binding保存重读。双Node独立关联可进入原Xray页显式重新compile；保存仅为中心持久化，重开不推断应用。PM已亲验production嵌入SPA与正常Controller/SQLite、保存重读/进程重开、真实协议凭据/stat/maps和真实错误恢复；合同、固定实现head、最小证明、Worker验收及最终生命周期只见[PM04任务](../PM04/workers/client-binding-workspace.md#pm独立验收与交付)与[tracking #830](https://github.com/wcyws/xui/issues/830)。身份Update/Delete/partial绑定删除及全C29-F08仍未交；B额度/到期/贡献/同步和显式B reset取本页#1811/#1827/#1829入口，永久owner不变。
 
 [#1797/#1798](https://github.com/wcyws/xui/pull/1798) 的真实 Draft 工作区已接通现有 `/xray`、`/nodes/:nodeId/xray`：持久 Node 选择、四组 typed JSON 编辑、显式保存/重读、真实模型校验及完整 Compiler 最终 JSON 预览；保存与预览不 Push。PM16-1797 独立亲验 production 嵌入 SPA→Controller/SQLite/PM04/IR/Compiler，编辑字段进入最终 JSON，刷新和 DB 进程重开保持数据；真实缺 Profile 的 valid=false/compile error、raw 三态与大整数保真、未配置态及保存无旁路写入均有实际证据。唯一 Worker `WORKER-PM16-1797` 已自然返回成果；领域/catalog在同一产品 PR，完整合同与验收见 [任务证据](workers/draft-workspace-ui.md#pm独立验收与交付)。merge、Worker acceptance/归档及资源回执只在 [#1797](https://github.com/wcyws/xui/issues/1797)/[tracking #5](https://github.com/wcyws/xui/issues/5) 终包登记，不恢复已接受角色。
 
@@ -137,7 +143,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表、Node创建/fresh SSH/显式trust确认/精确Bootstrap、kernels、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译以及Client全局列表/明确选择/创建/按ID读取/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
-Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Client身份更新删除/partial关联管理、持久同步/执行展示及reset/周期、Diff/Revision/Rollback等操作页面继续按现行真实合同完成；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Client身份更新删除/partial关联管理、持久同步/执行展示、Node A reset/自动周期、Diff/Revision/Rollback等操作页面继续按现行真实合同完成；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用。
 

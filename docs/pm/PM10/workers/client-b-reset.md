@@ -113,3 +113,20 @@ PM本任实读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` `app/Services/T
 Task真实起点已读 `bootstrap/service.go`、`tasks/{create,registry,run,dispatcher}.go`、`store/tasks/update_payload.go`、`app/start_controller.go`；采用原admission/安全结果/启动前分类及排空，不扩框架。原F12完整接缝与安全九字段received见 [client-eligibility-sync](client-eligibility-sync.md#4-精确-wire安全返回和最小-carrier)，A/B当前合同见 [explicit-policy-entry](explicit-policy-entry.md#4-b-保存后复用真实-f12完整保留-partial)。Worker按当前问题实读直接源码，不以本摘要代替源码。
 
 PM独立核fixed head/diff/allowlist与生产provider/consumer，亲验关键执行和嵌入SPA；足够即收口。代码与必要current/catalog同唯一产品PR，merge/Issue/tracking、Worker accepted/自然final/archive读回、全部Worker ignored完整保全校验后normal clean回收齐备才报整能力delivered。PM自身由Supervisor接受归档，PM树所有ignored保留并给完整位置。Zcode本题事务/生命周期/enforcement不合准入，无独立划算产品包，不拆getter/mock填队列或等待；公开队列观察保存在PM `.local/pm10-1829/zcode-intake.json`，不用旧数量冒当前事实。
+
+## PM独立验收与交付
+
+PM在本 assigned 产品代码 `cb3b6fcf` 独立验收；与唯一Worker固定 `fdd30360ac8f13064e8a7d6f2e2ed5a00c0cbe97` 的21个实际修改代码文件逐blob核对。本合同22路径内完成，无补授或共享Task/core/schema/Node/SSH改动。Worker原样取得PM先前六文档，最终current/catalog由PM在同一 [产品PR #1830](https://github.com/wcyws/xui/pull/1830) 收口；永久owner、Function ID和points不变。
+
+独立证据保留在 `/work/xui/.worktrees/pm10-client-b-reset-1829/.local/pm10-1829/acceptance/`：
+
+- `focused-go.log`：真实BuildController/router/SQLite/migrations/F11，202 queued九字段和固定安全初始结果→真实终态；目标隔离、空用量/真实零、迟报/duplicate、history/水位/时间保持、SQL失败和已提交但结果未持久的未知。旧queued/running及无admission不重放，真实Dispatcher退出取消排空且queued mutation未开始；原StartController与router受影响检查通过。
+- `real-core.log`：官方 Xray26.7.28/5ca6f4b，binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。同库真实HTTP/Task→reset→F12→加密Controller凭据及host-key/SSH→CLI/chroot/UDS/RunAgent→实际Core/API/新VLESS连接。B耗尽先拒，reset后新连接可用；disabled再reset仍拒。当前disabled/空Binding的离线SSH目标不被过滤，失败Task仍保已提交及另一Node实际complete、离线未知。精确A cycle/lifetime/raw/boot、raw Bundle、中心history/watermarks/received_at均保持；Controller/Agent收集退出后caller DB仍可用。
+- `ui-component.log`、`ui-rest.log`、`ui-ledger-regression.log`、`ui-build.log`及`vet.log`：新reset组件/REST与原账本受影响检查、生产TypeScript/Vite构建和traffic/store/httpapi vet通过。组件/REST结果明确属于fixtures，不冒作远端实证。
+- `browser-proof.log`、`browser-requests.json`及`browser-success.png`、`browser-sync-failure.png`、`browser-network-failure.png`：本PM从集成代码另构建production Vite产物，经 `embed-overlay.json` 编入独立Go executable，真实StartController/SQLite/Task/F12。浏览器选真实Client只点击一次bodyless POST、得到queued202/准确ID后手动GET；原账本只在显式刷新后核cycle0/history。真实缺策略产生已提交sync_failed；真实进程退出后GET/POST网络失败保身份、Binding、未保存quota/enabled/expiry，接受/提交未知且无重试。PM实读截图及请求记录；通用TasksPage不改。
+
+实跑命令为 `go test -count=1 -v` 对app/httpapi/traffic/store新reset及原StartController/BuildRouter的定向项；`XRAY_BINARY=<上述PM官方Core> go test -count=1 -v ./internal/controller/app -run '^TestClientResetRealSSHCore$'`；定向 `go vet`；上述三项Node测试、`npm run build`、`go build -overlay ...`和独立浏览器脚本。全部必要检查通过，Core项没有skip。第一次PM浏览器temp路径使Chrome Unix socket超长，留 `browser-proof-long-path.log`；改用本人assigned `.local/bt/` 短temp后通过，未改产品代码。
+
+证明前置输入为已迁移中心/Node、实际初始化、显式身份/Binding/A/B/Draft/Core/API及正常Push；仅复用已有system-manager隔离helper，未启动旧VM、未运行历史整矩阵、未声称宿主systemd或Bootstrap在本次重验。optional广泛app vet的原 `center_push_integration_test.go:616/695` stopAgent/lostcancel诊断已记录于Worker证据；该文件相对baseline blob不变，本题未改，不能据定向PASS称全仓vet通过。Node A reset/读取、自动周期、持久同步监控、CRUD/Binding partial及其他既定后继边界不扩。
+
+产品merge/Issue/tracking、Worker独立accept/自然final/精确archive读回及全部ignored保全后normal clean的最终事实仅在 [#1829](https://github.com/wcyws/xui/issues/1829)/[tracking #715](https://github.com/wcyws/xui/issues/715) 与原Role消息箱登记；不为追加SHA或归档流水另开PR。完整Worker ignored和PM本人ignored证据均保留并在终包给出完整位置，PM自身由Supervisor接受归档。

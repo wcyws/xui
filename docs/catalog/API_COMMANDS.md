@@ -33,7 +33,7 @@
 | DELETE | `/api/v1/clients/{id}` | C02-F29 | C09-F03 | PM04 |
 | POST | `/api/v1/clients/{id}/assign` | C02-F30 | C09-F04 | PM04 |
 | PATCH | `/api/v1/nodes/{node}/clients/{client}` | C02-F31 | C09-F05 | PM04 |
-| POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task；提交后原F12 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |
+| POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task（client.traffic.reset）；提交后原F12，原Task GET手动读本次安全结果 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |
 | GET | `/api/v1/nodes/{id}/runtime` | C02-F33 | C18-F07 | PM07 |
 | POST | `/api/v1/nodes/{id}/core/install` | C02-F34 | C18-F04 | PM07 |
 | GET | `/api/v1/nodes/{id}/traffic` | C02-F37 | C23-F04 | PM10 |

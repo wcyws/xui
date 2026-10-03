@@ -132,9 +132,11 @@ PM10 同时拥有节点 A 计量/执行与中心 B 账本/资格判断，PM09 �
 
 Client B网页读链由BuildController复用同DB的ClientRepository/ContributionRepository注入ClientTrafficReader；GET clients/{id}/traffic先核真实身份，再读原单SQL账本，经common envelope给Clients独立读侧。全局cycle/history与全部节点已入账lifetime/原来源时间保持，读侧不按当前Binding裁剪或重新聚合snapshot，不触发采集/F12/Push/reset。原repository/入账链不变；持久同步执行provider仍缺，页面明确无法由账本读取确认。完整合同与证据见[PM10 #1827](../pm/PM10/workers/client-traffic-read.md)。
 
+显式Client B reset由同库Client/Contribution repository、TaskCreator/store/registry与唯一Dispatcher装配。bodyless POST只接受已存在Client，202返回queued安全Task；本进程一次性admission允许执行，持久payload不重建破坏性输入。事务只清cycle两列，提交后原F12读取当前B/policy/全部Binding并进入既有Node连续owner，沿当前A/最近B执行。旧queued/running只分类unknown、不重放；退出排空后再关SSH，caller关DB。Clients手动读取本次Task与显式账本刷新分开；中心提交不等于每Node执行，失败/unknown保各自事实，无持久成功cache。Node A reset与自动周期仍缺，最小真实链和边界见 [PM10 #1829](../pm/PM10/workers/client-b-reset.md#pm独立验收与交付)。
+
 Bootstrap、普通 Push、Core 重启、证书重载和状态恢复均须重施加已知限制后才能报告业务就绪；节点离线只执行本地 A 与最近用户资格，不自行推算其他节点消费。
 
-生产Agent由RunAgent持有唯一连续运行owner，现Apply与traffic周期全部串行经过该入口；同库计量→当前策略评估→真实F05。原完整immutable Bundle与Meta NodeID、当前三maps/成员、实际Core binding和canonical API严格配对，旧行/PID/文件/用户集只作一致性检查，不证明完整revision。新Agent或失效窗口只有亲历当前限制下的真实受控重建才可持有新F05收据；收据仅在连续窗口内存续，独立Apply每请求Previous=nil。partial使窗口失效，有有效输入时最多一次恢复，失败停止该未知窗口自动mutation；缺源仍可snapshot/独立Apply。退出先排空owner和handlers再关DB。Node以本地Xray adapter配对源码，不导入Controller/compiler；F12资格请求已由#1809接入同owner；未来cert/reset等mutation同样须经过此owner，当前不虚报它们已交。详见[#1805合同与证明](../pm/PM10/workers/node-traffic-autonomy.md)。
+生产Agent由RunAgent持有唯一连续运行owner，现Apply与traffic周期全部串行经过该入口；同库计量→当前策略评估→真实F05。原完整immutable Bundle与Meta NodeID、当前三maps/成员、实际Core binding和canonical API严格配对，旧行/PID/文件/用户集只作一致性检查，不证明完整revision。新Agent或失效窗口只有亲历当前限制下的真实受控重建才可持有新F05收据；收据仅在连续窗口内存续，独立Apply每请求Previous=nil。partial使窗口失效，有有效输入时最多一次恢复，失败停止该未知窗口自动mutation；缺源仍可snapshot/独立Apply。退出先排空owner和handlers再关DB。Node以本地Xray adapter配对源码，不导入Controller/compiler；F12资格请求已由#1809接入同owner；显式Client B reset只在中心清周期，再经F12进入此owner；未来cert/Node reset等mutation同样须经过此owner，当前不虚报它们已交。详见[#1805合同与证明](../pm/PM10/workers/node-traffic-autonomy.md)。
 
 #1823 运行确认由同 owner 串行只读处理，只承认本人整体成功 Apply 的有效连续窗口；正常无错周期/A/B 可延续，重启、失效或恢复窗口不补原 Push。以当前 effective 策略、已提交准确 counter 和 now 纯 F01 比对已执行 plan，再核真实 Core/boot/文件/API/handler/用户及结束 now/boot；读取不采集、执行或安排恢复。PM09 经 snapshot 独立 typed 扩展、CLI/SSH/parser 提供安全事实，PM07 仅在本次 observeUnknown 完整匹配私有 plan 时调用原 applied writer 并返回 nil。原回包、真实失败/partial 和五段观察保持独立；无持久或跨调用成功 cache。合同与验收进度见 [唯一任务](../pm/PM09/workers/runtime-confirmation.md)。
 
