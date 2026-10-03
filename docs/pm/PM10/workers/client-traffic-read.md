@@ -147,3 +147,7 @@ npm run --prefix web build
 全部 PASS，无 SKIP。REST 明确拒用 response.json、保 9007199254740993 和 int64 最大值、无 body/Content-Type/query、null/零/空集合、非法字节/结构/时间与错目标、backend 和 network 错误、mock/unavailable 诚实失败。面板公共交互证明大字节 IEC、全部历史/零水位、时间原样、刷新 loading/error、null/实际零、Client/API 切换与卸载迟到响应。ClientsPage 公共交互额外证明刷新账本只读该端点，失败不重读身份/B、不重挂编辑器，不清六字段/当前 Client/Binding Enabled/B quota-enabled-expiry。Web fixtures 仅证明 consumer；真实账本/HTTP 来源认前述 Go 集成，嵌入 SPA 的独立现场终验仍由 PM 完成。
 
 依赖安装仅在 assigned `web/node_modules`，npm cache/logs 在 assigned `.local/client-traffic-read-1827`；`web/dist` production build 产物保留供 PM 使用/保全，不提交。JS `index-CFq8AU8c.js` SHA256 `95a4256cf4152c94d1d6b5c3c79c3794a90a6749295bcf860e9ce14321961fd1`；CSS `index-DIvLWquG.css` SHA256 `7b1fa4f5d78303127673fafb4d9f971cf46a0665ab4c5428ba25e92ddaf000e1`。
+
+Worker 固定产品提交：HTTP/同库服务与最小证明 `f8f0fb504adf0ecf6be8c8d60ca8321f9fab41be`；REST/Clients consumer 与最小证明 `96617960b6e527ce52d0f9cc388db33ed32a53fd`，均在原 detached 树连续提交。以已授权 v2 文档集成 `80876f45` 为基线，实际变更 19/20 allowlist 路径（未需新增 service test），零超路径；task v2 在“执行与交付证据”之前正文与 owner `f593a2a3` 完全一致，README 仅原样集成 PM 文档提交。完整清单见 assigned `.local/client-traffic-read-1827/path-audit.json` / `delivery.json`；gofmt 检查与 `git diff --check` 通过。
+
+本 Worker 实施结果已闭环到生产 composition/router/REST/Clients consumer 与 production Web build，无实现 blocker。剩余明确边界为完整持久同步/执行状态 provider、reset/自动周期/Node A 读取等原未授权产品；本面板明确无法确认节点当前同步执行，未冒充其已交。PM 独占 fixed-head 独立终验（含真实嵌入 SPA）、原唯一 PR #1828 集成/合并与 Issue、accept/archive 及 ignored 资源保全/clean 回收。Worker 按原合同 delivered 后自然 final，不等待上级或自行回收。
