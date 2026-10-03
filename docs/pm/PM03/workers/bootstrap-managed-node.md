@@ -365,3 +365,12 @@ PM 在固定集成 H `b737c019` 执行 `publish.sh v0.1.0 H` 后，精确tag、d
 按[GitHub Releases API](https://docs.github.com/en/rest/releases/releases)与本机 `gh api --help`，脚本最小改为认证 `GET releases?per_page=100 --paginate` 精确tag匹配唯一数字ID，再 `GET releases/{id}`，随后仍核draft/tag和六资产本地size/SHA256，最后才公开。clean H、新tag及不覆盖门槛未变。
 
 Worker只执行从修后脚本抽取的两个GET片段，真实读取v0.1.0得到ID `402412660`、draft=true及预期六资产/API SHA256；语法与diff检查通过，未执行任何发布/编辑。只读证据在 `.local/bootstrap-proof/draft-read-proof.log`。PM集成新H后用全新v0.1.1发行，旧候选不变。
+
+
+### PM 固定 head 验收与当前发行阻塞
+
+PM独立固定H `b737c01976415b8ba2bb2c8ec01b4ceec7ca93e4`完成Bootstrap/HTTP/app/Push兼容/安装/CLI定向测试及四资产测试；51实际改动路径全在67+父链补授1范围，36 CSV行/MD节仅授权字段变化，20完整调用边精确追加、旧边不删，initial_counter.go无diff。发布脚本返修后H为 `23ce39dbe3263d586932dbcb9000b01a0a91d860`，产品Go代码相同；PM重建该H Controller。
+
+同PR脚本已在新H创建v0.1.1（release ID402414278）并核六资产后由draft转prerelease；**这不构成公共可下载证明**。2026-10-03 08:38 UTC fresh查询发现`wcyws/xui`为PRIVATE，匿名release API及manifest下载均404；实际HTTP Bootstrap返回503 UNAVAILABLE、未创建Task或在Node执行安装。v0.1.0失败draft及v0.1.1原tag/assets保持，未覆写、未将repo公开、未用token下载绕过冻结合同。
+
+PM已按原父链报`release-visibility`待裁决：现仓库公开涉及源码/历史披露，改公共artifact仓库则改变固定信任根，均须明确授权。公共发行/真实HTTP终态及随后显式Push最终验收尚未完成；产品PR1814保持草稿，不promote正式、不merge、不accept Worker或声称delivered。原唯一Worker自然final但未accepted，可在具体授权后原Session返修。安装真实systemd、安全停止态重试、原身份/counter保留及unknown拒重放证据保持有效；两架构只有构建/选asset，实跑仅amd64。
