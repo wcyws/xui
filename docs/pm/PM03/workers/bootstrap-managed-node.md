@@ -407,3 +407,8 @@ PM已创建PUBLIC `wcyws/xui-releases`，初始metadata仓库commit `c73416cd7b8
 随后通过原HTTP显式创建Client、保存Draft、Binding及A/B，再显式Push；Task `5659312535c352080e714ce0ee67500e`终态succeeded/applied，revision `4effb77794a49f1765bf17d406003741`经真实SSH/CLI/UDS/Agent/官方Core完成Apply/限制/策略/记录。Bootstrap并未替用户生成或Push业务；原raw/effective/metadata同owner/counter代码未变。四资产均编译/架构/版本/digest验证，arm64仅构建和选择协议证明，不声称arm64实跑。
 
 PM本地证据在assigned `.local/pm03-1813/`的`public-v0.1.2-proof.json`、`public-v0.1.2-final.json`、`controller/bootstrap-{accepted,terminal}.json`、`controller/push-terminal.json`、`vm/public-postpush-proof.log`；fixture key/DB仅本地。固定代码与实际范围已核，无获准产品债。文档后续提交只同步事实，不改变H的产品树；产品merge、Worker自然final/accept/archive及精确资源终态在Issue终包追加，不预写尚未发生的动作。
+
+
+### 最终权限读回纠偏 #1815（当前未delivered）
+
+PM在merge/旧Workeraccept后核最终权限日志，发现公开路径umask077使新CLI实际0700，未满足本task0755；原管理/Push执行事实保留，权限验收遗漏不掩盖。#1813已重新打开。按Supervisor明确授权，原PM负责[唯一最小纠偏task](bootstrap-cli-mode.md)/#1815的新PR和新Worker，旧accepted角色不恢复，旧v0.1.2/assets不变。只修新建CLI显式mode及077回归；新固定H/公共版本在merge/accept前真实HTTP同次断言CLI/Agent/Core0755及config0600，随后整个能力一并收口。

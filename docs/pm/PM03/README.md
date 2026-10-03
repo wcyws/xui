@@ -109,6 +109,8 @@
 
 PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
 
+当前权限纠偏：v0.1.2公开路径新CLI实际0700，尚未满足冻结0755；PM合并后读完日志才发现，#1813保持未delivered。已授权[#1815最小纠偏](workers/bootstrap-cli-mode.md)，旧Worker/旧资产不恢复或覆写；实际断言完成后再整体交付。
+
 ## 当前状态
 
 2026-10-03核对实际源码与独立验收；下列边界按当前接口和消费者记实，具体生命周期取原任务终包。
