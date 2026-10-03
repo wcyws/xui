@@ -548,6 +548,9 @@ class RestApiClient implements ApiClient {
     return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
   }
 
+  listClients(): Promise<Result<GlobalClient[]>> {
+    return clientRequest('/api/v1/clients', (value): value is GlobalClient[] => Array.isArray(value) && value.every(isGlobalClient));
+  }
   createClient(input: CreateClientInput): Promise<Result<GlobalClient>> {
     const { id, name, email, vless_uuid, hy2_auth, xray_user_stat_identity } = input;
     return clientRequest('/api/v1/clients', isGlobalClient, { id, name, email, vless_uuid, hy2_auth, xray_user_stat_identity });
