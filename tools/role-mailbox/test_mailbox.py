@@ -239,7 +239,7 @@ class MailboxTests(unittest.TestCase):
         root = Path(self.temp.name) / "repo"
         tool = root / "tools/role-mailbox"
         tool.mkdir(parents=True)
-        for name in ("mailbox.py", "rpc.py", "role-mailbox"):
+        for name in ("mailbox.py", "rpc.py", "events.py", "role-mailbox"):
             shutil.copy2(Path(__file__).with_name(name), tool / name)
         def git(*args):
             subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
