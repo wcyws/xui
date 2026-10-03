@@ -237,4 +237,10 @@ Zcode：provided fresh公开队列空；本链凭据/信任/安装入口是主�
 
 ## 10. 当前进展与证据入口
 
-已冻结行为与70路径，尚未实现或验收。PM自有启动/规则blob证据 `.local/pm02-1817/{startup,runtime}.json`；正式Worker启动与最终精确验收/合并/归档回执留原Issue终包。
+实现固定头 `6acd07b49f9d8d620f1963599d68fa8a1f22d21b` 已由PM独立读实际diff/生产调用链并验收。Worker四个连续提交、62个实现/技术文档路径；加PM合同/current/STATUS后65/70路径。17行48字段、7条新边及双方/Markdown镜像精确审计通过，未扩路径。
+
+PM独立 `go test -count=1 ./internal/controller/httpapi/nodes ./internal/controller/sshtransport ./migrations/controller/nodes`、NodesPage公共交互测试与正常 `web/build-production.sh` 通过；Worker相关包/race、REST contract、保留A组件和go build证据同包保留。真实公共HTTP/SQLite/SSH覆盖first/legacy/key/endpoint/过期确认、实际CAS交错及late-dial/旧cache；未知终态展示由组件证明，未改unknown执行语义复用1813/1815。
+
+PM新建自有Debian12 amd64/systemd隔离VM，正常嵌入SPA浏览器从空库创建凭据与Node，经首次SSH、同库关闭重开、实际换key后409/取消/确认/再测、显式v0.1.3/xray26.7.28/API Bootstrap，手动读取本次Task `b28e1b07b4887f92c788c6f033137465` 得到 `succeeded/completed`。实际H/R与冻结值一致；随后独立接受的重复安装Task真实安全失败在网页显示。未预埋Node/凭据，未创建业务Draft/A/B或Push，未改旧发行/保全实例。
+
+PM证据根 `.local/pm02-1817/`：`browser/proof.json`、`browser/terminal.json`、`browser/proof.log`及截图，`fixed-tests.log`、`web-component.log`、`production-build.log`、`scope-audit.json`、启动规则blob `{startup,runtime}.json`。私有fixture/DB/key不输出。最终合并、Worker验收/自然归档及自有资源停止回执只追加原Issue终包；PM证据/assigned树待Supervisor移动回收，不另开文档PR。
