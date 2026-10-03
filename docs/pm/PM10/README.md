@@ -122,7 +122,11 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：已 Push 节点持续自治 #1805
+## 当前任务：生产跨节点用户资格同步 #1809
+
+integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-sync-1809` 推进 [#1809](https://github.com/wcyws/xui/issues/1809)，tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。完整行为、44路径/17catalog行与单写者、两个先行公共接缝及双Node证明见[唯一任务](workers/client-eligibility-sync.md)。合同已冻结，尚未交付；Worker由PM独占管理，启动回执落目标Issue。PM/Worker初始Astra/medium符合DELIVERY上限，理由为生产跨域顺序/partial生命周期复杂，不扩权限或验证。
+
+## 已交能力：已 Push 节点持续自治 #1805
 
 本能力由 integrating `PM10-1805` 独占集成，tracking [#715](https://github.com/wcyws/xui/issues/715)、[任务 #1805](https://github.com/wcyws/xui/issues/1805)，唯一[产品 PR #1806](https://github.com/wcyws/xui/pull/1806)包含代码与必要文档。生产 Agent 的唯一连续 owner 串行承载 Apply 与真实采集/当前限制；严格配对原完整 source、实际 Core、API 和 maps，Controller 离线仍执行 A、最近 B 和本地到期。PM 已独立验证真实 Agent 进程、正常 Push、官方 Xray/Stats/DB、受控重建、partial 有界恢复与退出。完整合同、证明边界与后续终包见[本任务](workers/node-traffic-autonomy.md#执行与交付证据)；Bootstrap、其他 scheduler 子链、完整 F12 同步和 unknown 现场确认仍未交。永久 owner 不变。
 
