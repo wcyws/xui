@@ -342,10 +342,16 @@ PM 真 systemd 的固定 351d34dc 组合验证发现初始临时配置缺 `.json
 
 ### Worker Controller/HTTP 组合与最小 scope 例外
 
-PM 消息 `pm03-1813-test-scope-006` 授权 **67 基础 + 1 测试路径**：`internal/controller/bootstrap/layout_test.go`。app 生产接入 bootstrap 后，该同包测试反向导入 app 形成 import cycle；只将其自行建表前的 `app.OpenControllerDB` fixture 改为同 SQLite driver 直接 Open，保 foreign_keys/busy_timeout，业务断言未删。原清单已含的 environment/node_state fixture 同样解除反向依赖。
+PM 消息 `pm03-1813-test-scope-006` 授权、`pm03-1813-test-scope-confirmed-008` 转达父链 `sup1813-layout-scope-01` 明确补授及 `sup1813-layout-name-01` 精确限定 **67 基础 + 1 测试路径**：`internal/controller/bootstrap/layout_test.go`。app 生产接入 bootstrap 后，该同包测试反向导入 app 形成 import cycle；只将其自行建表前的 `app.OpenControllerDB` fixture 改为同 SQLite driver 直接 Open，保 foreign_keys/busy_timeout，业务断言未删。原清单已含的 environment/node_state fixture 同样解除反向依赖。
 
 Controller 新公共 POST 已接同库 Node/credential/hostkey/SSH、固定官方发行 resolver、空 typed Compiler、private plan 和现单 Dispatcher。恢复先分别分类 Push 与 Bootstrap，再一次 Start；旧 Bootstrap queued/running 只标 unknown，不重建输入/重派。`retry_of` 验前 Task 同 Node/failed/同 plan/非 unknown；payload 的 `retry_root` 保最初 marker 关联，因此第二次安全失败后可引用第二 Task 继续，下载前失败尚无 marker 时也保该关联。
 
 `go test ./internal/controller/bootstrap ./internal/controller/httpapi/... ./internal/controller/app ./internal/controller/deployment` 通过。新增可信 tag→commit/API digest/manifest 反证、exact JSON、真实 shell uname 两架构选择/unsupported 下载前拒绝/真实 sha256sum 错字节不执行，以及真实 SQLite + HTTP202 + Dispatcher + 截断传输回执→failed/unknown + 新进程只分类不重放/409拒 retry。隔离 resolver/transport fixture 仅证明协议与持久边界，不替代公开资产自下载或真 systemd。
 
 PM 消息 `pm03-1813-managed-proof-005` 确认修复后的本地资产组合在 Debian12/systemd completed/managed，`pm03-1813-retry-proof-007` 确认真实 EROFS 启动前失败→显式重试完成、原 NodeID/完整 counter 行不变。正式发行/SSH自下载/业务 Push 接续仍由 PM 在固定实现 head 独立验收，不在此提前声明。
+
+### Worker 发行构建与合同收尾
+
+四资产builder扩展保持原输出目录/旧CLI行为；两架构CLI和Agent同源编译，manifest绑定source_commit。`bash tools/release/xnode/build-artifacts_test.sh` 通过：四SHA256、两种ELF machine、原生两binary版本即时退出与manifest配对。arm64只静态/协议证明，没有声称真机启动。PM-only publish脚本要求clean exact H及全新tag，先draft上传并核GitHub API digests，再公开显式prerelease供最终自下载；验后同资产转正式，不覆盖资产或默认latest。Worker未执行发布。
+
+catalog只更新冻结36行授权字段和对应镜像、追加20条实际consumer边；owner/name/points及旧有效边未改。路径审计在67+明确补授1范围，initial_counter.go无diff；PM03 README/STATUS留PM独立维护。Node/Controller关键验证日志位于Worker `.local/bootstrap-proof/`，最终正式资产/HTTP→SSH自下载/systemd/Push接续验收由PM记实。

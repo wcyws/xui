@@ -61,15 +61,15 @@
 |---|---|
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 显式依赖注入并注册模块；保留同一 Node repository 与共享 SSH manager 供正式命令构造生产调度。 |
+| Responsibility | 显式依赖注入并注册模块；保留同一Node repository与共享SSH manager供正式命令构造生产调度。 同Node repo/SSH/Task repo组装Bootstrap service并注册node.bootstrap，与Push共用一个Dispatcher。 |
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler |
 | Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C06-F02 |
 | State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
-| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 ## C00-F05 — `StartController(ctx, controller)`
 
@@ -82,9 +82,10 @@
 | Output | error（阻塞至 context cancellation 或 listener hard failure） |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C02-F01;C22-F01;C19-F04;C06-F03 |
-| State / side effect | 沿原childCtx启动Push进程Dispatcher及可选NodePollingScheduler并服务HTTP/HTTPS；旧进程未确认Push持久unknown且不重放。polling首次List失败仍记录cause并继续listener。退出先取消并收完已接受Task，再关闭owned SSH；caller DB在返回后关闭。没有新增pool/配置/通用恢复队列或重试。 |
+| State / side effect | Controller进程先分别执行Push/Bootstrap RecoverInterrupted，再一次Start共享Dispatcher；只分类各自旧任务unknown不重放。退出取消并排空该Dispatcher后关闭SSH，caller随后关DB。optional polling及HTTP/HTTPS边界保持。 |
 | Result / debug | APP_START；polling 缺失或初始化失败仅记录 APP_COMPONENT_UNAVAILABLE 且不阻断 listener；listener hard failure 取消 sibling 并保留 cause |
-| Minimal verification | #1456 PM fixed 96940303真实runController两Node默认30秒轮次与同步List失败仍可服务HTTP/SPA；现StartController六项定向PASS核nil/typed-nil、失败保cause、listener失败取消和owned SSH关闭；不重跑上游全矩阵。 #1789生产Push场景另核请求结束不取消、重启遗留unknown/无重放与shutdown；取消竞争的真实SQLite定向证据见PM07 task。 |
+| Minimal verification | #1456 PM fixed 96940303真实runController两Node默认30秒轮次与同步List失败仍可服务HTTP/SPA；现StartController六项定向PASS核nil/typed-nil、失败保cause、listener失败取消和owned SSH关闭；不重跑上游全矩阵。 #1789生产Push场景另核请求结束不取消、重启遗留unknown/无重放与shutdown；取消竞争的真实SQLite定向证据见PM07 task。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C00-F06 — `Controller context cancellation and bounded shutdown`
@@ -576,7 +577,7 @@
 | Responsibility | 读取任务。 |
 | Input | task_id |
 | Output | Task |
-| Caller / actor | C06-F03;C06-F07;C06-F08;C06-F10;C26-F09 |
+| Caller / actor | C06-F03;C06-F07;C06-F08;C06-F10;C26-F09;C07-F09 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | TASK_REPO_GET |
@@ -592,7 +593,7 @@
 | Responsibility | 持久Task状态与必要安全领域结果，公共九字段不变。 |
 | Input | runner-owned状态/phase/progress；或domain-owned安全JSON结果/phase/progress。 |
 | Output | UpdateStatus返回完整Task；UpdatePayload返回error并保持原status。 |
-| Caller / actor | C06-F03;C06-F04;C06-F07;C19-F04 |
+| Caller / actor | C06-F03;C06-F04;C06-F07;C19-F04;C07-F09 |
 | Calls | — |
 | State / side effect | UpdateStatus原事务语义保留；本轮UpdatePayload仅UPDATE已有任务的payload/phase/progress/updated_at，缺行NotFound，不写配置/凭据或Task日志。 |
 | Result / debug | TASK_REPO_STATUS |
@@ -672,7 +673,7 @@
 | Responsibility | 查询任务。 |
 | Input | TaskFilter |
 | Output | []Task |
-| Caller / actor | C06-F09;C19-F04 |
+| Caller / actor | C06-F09;C19-F04;C07-F09 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | TASK_REPO_LIST |
@@ -1122,9 +1123,10 @@
 | Output | http.Handler |
 | Caller / actor | C00-F05;C29-F02;C29-F08 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 当前四条策略GET/PATCH接入后为26条路由。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 当前四条策略GET/PATCH接入后为26条路由。 新增精确Bootstrap POST→Services.NodeBootstrapper，当前27条；领域输入/Task交PM03。 |
 | Result / debug | 启动时打印路由数量 |
-| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 |
+| Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C02-F02 — `DecodeJSON(r, dst)`
@@ -1341,14 +1343,16 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | transport / 3 |
-| Responsibility | Queue one-click bootstrap. |
-| Input | node_id/options |
-| Output | Task |
+| Responsibility | 接受已存在Node的显式管理安装，调用Bootstrap service冻结计划并入共享Dispatcher。 |
+| Input | path NodeID；精确对象 {node_release,core:{type,version,api_address},retry_of?}，必填非null字符串，拒重复/未知/尾随值。 |
+| Output | 202 common envelope + 完整queued九字段Task；400/404/409/依赖不可用沿common。 |
 | Caller / actor | C02-F01 |
 | Calls | C07-F09;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_NODE_BOOTSTRAP |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 无公开URL/digest/arch/runtime override；不写Draft/策略/revision，不把202当管理完成。 |
+| Result / debug | 安全领域error_code/Task关联；请求/凭据/配置正文不进入Task日志。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Paths | internal/controller/httpapi/bootstrap |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C02-F16 — `HandleCloneNode(w,r)`
@@ -2640,7 +2644,7 @@
 | Responsibility | 非交互执行，捕获 stdout/stderr/exit code。 |
 | Input | 命令、stdin |
 | Output | CommandResult |
-| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12;C23-F01 |
+| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12;C23-F01;C07-F07 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 记录 command_name，不记录 secret 参数 |
@@ -2754,9 +2758,10 @@
 | Output | Task |
 | Caller / actor | C03-F07;C06-F08;C07-F09;C21-F07;C22-F08;C26-F01;C19-F04 |
 | Calls | C01-F27 |
-| State / side effect | 保持单次ID生成/一次repository Create；#1789由caller Dispatcher在创建/挂接私有plan后接受运行，浏览器ctx仅用于创建，执行用进程ctx。 |
+| State / side effect | 保持单次ID生成/一次repository Create；#1789由caller Dispatcher在创建/挂接私有plan后接受运行，浏览器ctx仅用于创建，执行用进程ctx。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 |
 | Result / debug | TASK_CREATED只记录opaque task_id；返回完整持久queued Task，本函数不启动执行。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C06-F02 — `RegisterHandler(kind, handler)`
@@ -2770,9 +2775,10 @@
 | Output | error |
 | Caller / actor | C00-F04 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 |
 | Result / debug | 成功返回 nil；重复 kind 返回 controller.task_handler_already_registered 并保留原 handler；启动 caller 须传播注册失败，不能当作启动成功。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C06-F03 — `RunTask(ctx, taskID)`
@@ -2785,10 +2791,11 @@
 | Input | task_id |
 | Output | Task |
 | Caller / actor | C00-F05 / process Dispatcher |
-| Calls | C01-F28;C01-F29;C19-F04 |
-| State / side effect | 读取queued Task并执行exact kind注册handler一次；handler可更新安全payload/phase/progress，runner再读最新行写success或failed终态。执行使用进程ctx；取消后仍完成持久收尾，保handler与写库cause，不负责重放或伪造Node成功。 |
+| Calls | C01-F28;C01-F29;C19-F04;C07-F09 |
+| State / side effect | 读取queued Task并执行exact kind注册handler一次；handler可更新安全payload/phase/progress，runner再读最新行写success或failed终态。执行使用进程ctx；取消后仍完成持久收尾，保handler与写库cause，不负责重放或伪造Node成功。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 |
 | Result / debug | 持久状态 queued/running/success/failed；HTTP adapter 将 success 映射为 succeeded。启动识别中断任务不自动重放副作用，结果未知先核对。 |
-| Minimal verification | #1789真实Push生命周期/结果读取；shutdown取消竞争的真实SQLite定向证据见PM07 task。 |
+| Minimal verification | #1789真实Push生命周期/结果读取；shutdown取消竞争的真实SQLite定向证据见PM07 task。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C06-F04 — `SetPhase(taskID, phase, progress)`
@@ -2909,14 +2916,16 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 生成安装步骤。 |
-| Input | 节点、Xray 版本、Agent 版本 |
-| Output | BootstrapPlan |
+| Responsibility | 固定wcyws/xui公开发行解析后，以空typed BuildNodeIR→CompileNode生成管理配置；不读取/保存业务Draft。 |
+| Input | NodeID；精确Node发行tag；xray/26.7.28/显式loopback API；可选retry_of。 |
+| Output | private Plan：tag解析的commit、API资产ID/size/URL/digest、manifest配对、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
 | Caller / actor | C07-F09 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 计划可在 UI 预览 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C11-F04;C17-F01 |
+| State / side effect | 拒draft/latest/任意URL/不一致manifest；唯一loopback管理入站，空outbounds，无用户/A/B/source/revision；retry字段不改变plan内容身份。 |
+| Result / debug | 可信来源失败在建Task前报依赖不可用；不以target_commitish作commit。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Paths | internal/controller/bootstrap/plan.go; internal/controller/bootstrap/releases.go; internal/controller/bootstrap/initial_core.go |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F02 — `ProbeBootstrapEnvironment(nodeID)`
@@ -2925,14 +2934,15 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 读取 OS、arch、systemd、磁盘、内存、端口。 |
+| Responsibility | 现有read-only环境provider保留；组合shell在下载前核root、Debian12/13、uname amd64/arm64与systemd。磁盘/内存/端口全面检测仍为未交规划。 |
 | Input | node_id |
 | Output | EnvironmentReport |
 | Caller / actor | C07-F09 |
 | Calls | C05-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 未知架构/OS在下载前失败；活动服务/既有未知安装拒绝mutation。 |
 | Result / debug | 只阻止明确不支持 OS/arch |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F03 — `DownloadNodeBinaries(plan)`
@@ -2941,14 +2951,16 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 节点自行下载并校验xnode/xnode-agent/Xray对应架构二进制；Controller经SSH执行下载流程。 |
-| Input | 节点架构amd64/arm64与下载、校验信息 |
-| Output | TransferReport |
+| Responsibility | SSH shell令Node直连固定HTTPS下载xnode、Agent和官方Xray zip；每文件SHA256通过后才允许执行/安装。 |
+| Input | private trusted Plan；实际Node uname，不接受公开架构选择。 |
+| Output | 已校验staging文件或真实download/verify-assets失败回执。 |
 | Caller / actor | C07-F09 |
 | Calls | C05-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 支持amd64/arm64；校验成功才安装，不恢复Controller上传二进制路径。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 独占本Task临时目录，退出只清理自己的staging；不上传Controller二进制、不使用latest、不更换digest兜底。 |
+| Result / debug | unsupported_arch/asset_digest_mismatch等安全代码，错字节不得执行。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Paths | internal/controller/bootstrap/download.go |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F04 — `InstallNodeLayout(plan)`
@@ -2957,14 +2969,15 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 建立canonical /etc/xui、/var/lib/xui、/run/xui及二进制目录。 |
+| Responsibility | 保留旧目录leaf；新组合在归属检查后经公开InitNode创建canonical目录。 |
 | Input | canonical /etc/xui、/var/lib/xui、/run/xui目录计划 |
 | Output | error |
 | Caller / actor | C07-F09 |
 | Calls | C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 首次拒已有config/DB/binary/unit/drop-in；显式停止态同plan重试仅复用本次拥有且字节仍匹配的文件。 |
 | Result / debug | BOOTSTRAP_LAYOUT |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F05 — `InstallNodeSystemd(plan)`
@@ -2973,14 +2986,15 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 安装 agent、Xray、cert timer。 |
+| Responsibility | 新组合安装root Agent和唯一xray.service，Agent After/Wants=xray，无Requires/PartOf；cert timer仍未交。 |
 | Input | unit/timer 模板 |
 | Output | error |
 | Caller / actor | C07-F09 |
 | Calls | C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | systemctl daemon-reload |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 实际Core绑定/启动后enable两服务、start Agent并有界等本次UDS；active/PID不单独算成功。 |
+| Result / debug | 保真实install/start阶段与已完成动作；不stop/restart已有服务。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F06 — `InitializeNodeState(plan)`
@@ -2989,14 +3003,15 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 调用 `xnode init --json`。 |
-| Input | node_id、Core类型/显式API地址及Agent路径 |
-| Output | NodeInitResult |
+| Responsibility | 旧xnode init leaf保留；新组合调用N00-F01 InitNodeDetailed生成同源Agent config与原新库counter。 |
+| Input | NodeID、Core类型/显式API及已核digest的Agent路径。 |
+| Output | InitResult含实际steps、AgentConfigWritten和FailurePhase。 |
 | Caller / actor | C07-F09 |
-| Calls | C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 通过N00-F01写/etc/xui/agent/config.json及state；缺必填字段失败。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C05-F05;N00-F01 |
+| State / side effect | 缺新Core/API的旧公开init语义不变；Bootstrap前置拒已有业务，安全retry不归零counter、不改身份。 |
+| Result / debug | config/state/agent/unit真实partial保留，不造成功。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F07 — `InstallInitialCore(plan)`
@@ -3005,14 +3020,16 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 初始化唯一运行配置；不创建备用配置。 |
-| Input | Core类型/版本、初始运行配置及显式API地址 |
-| Output | RuntimeReport |
+| Responsibility | 内部bootstrap-managed消费完整private输入，经N07-F02安装官方Core，再TestConfig→StartConfiguredCore唯一运行配置。 |
+| Input | 冻结Core archive+SHA、Compiled.JSON、唯一配置路径及同源API。 |
+| Output | 实际config-check/config-write/start收据及安全partial/unknown。 |
 | Caller / actor | C07-F09 |
-| Calls | C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 初始化唯一运行配置；不创建备用配置。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C05-F05;C05-F04;N07-F02;N04-F01;N04-F02 |
+| State / side effect | 临时配置带.json后缀；启动前写start_attempted，启动后中断unknown不重放；无Bundle/业务revision。 |
+| Result / debug | core-check失败保真实动作，不能靠exit0/文件存在冒管理成功。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Paths | internal/controller/bootstrap/service.go; cmd/xnode/core_bootstrap.go; internal/node/slots/initial_core.go |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F08 — `VerifyBootstrap(nodeID)`
@@ -3021,14 +3038,16 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 检查真实Agent、Core、唯一运行配置、SQLite及node_id。 |
-| Input | node_id |
-| Output | NodeSnapshot |
+| Responsibility | 核本次Core启动链、Agent installed executable/canonical config、fresh health/snapshot IDs、NodeID/零counter、API listener/version/boot及配置hash。 |
+| Input | 本次冻结Plan及完整安装执行receipt。 |
+| Output | error；仅全部事实匹配才允许outcome=managed。 |
 | Caller / actor | C07-F09 |
-| Calls | C05-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 真实agent.health/snapshot校验node_id与运行字段后才标managed。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C05-F04;N02-F07;N02-F08 |
+| State / side effect | DB/Core均healthy；running_config仍无revision，缺业务source自治unavailable；丢回执/错配unknown，无自动重启/重放/ready写入。 |
+| Result / debug | bootstrap.receipt_unknown/receipt_mismatch；snapshot五段与health五字段不改。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Paths | internal/controller/bootstrap/verify.go; cmd/xnode/core_bootstrap.go |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C07-F09 — `RunOneClickBootstrap(nodeID, options)`
@@ -3037,14 +3056,16 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | orchestrator / 8 |
-| Responsibility | 串联全部步骤。 |
-| Input | 完整输入 |
-| Output | Task |
-| Caller / actor | C02-F15;C26-F06 |
-| Calls | C07-F01;C07-F02;C07-F03;C07-F04;C07-F05;C07-F06;C07-F07;C07-F08;C06-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 任一步失败保留日志，允许重试 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Responsibility | 冻结private plan后现Dispatcher.Enqueue，exact kind handler一次执行SSH组合并持久领域结果。 |
+| Input | NodeID及Options；retry_of只接受同Node/failed/同plan/非unknown旧Task。 |
+| Output | 完整queued Task，kind=node.bootstrap；最终真实managed或failed/unknown安全payload。 |
+| Caller / actor | C02-F15;C26-F06;C06-F03 |
+| Calls | C07-F01;C07-F02;C07-F03;C07-F04;C07-F05;C07-F06;C07-F07;C07-F08;C06-F01;C01-F28;C01-F29;C01-F34 |
+| State / side effect | 执行用进程ctx；持久payload含安全资产身份/实际动作/回执，不含config正文/凭据/任意stdout。retry_root保持最初归属；进程遗留queued/running只分类unknown不重派。 |
+| Result / debug | 失败保真实phase；启动后/回执丢失failed+unknown；Task持久失败保cause，只有验证且payload持久成功才handler nil。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Paths | internal/controller/bootstrap/service.go |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## C08-F01 — `CreateTemplate(type, source)`
@@ -3649,7 +3670,7 @@
 | Responsibility | 在 PM05 父包按同次显式输入复用 neutral 基础与现有 typed builders；完整冻结合同见 PM05 workers/C11-F04.md。 |
 | Input | NodeBuildInput{Draft ir.NodeDraft; Profiles []ir.Profile; Inbounds []inbound.ResolvedInbound; Outbounds []outbound.ResolvedOutbound}；Draft 为 neutral 配置唯一来源，carrier 以 ID 对齐且只提供 typed 字段/入站 Clients 目录，实际成员由 Draft.ClientRefs 解析；身份由 caller 按入站投影 uuid/hy2_auth |
 | Output | NodeIR{Resolved ir.NodeIR; Inbounds []inbound.InboundIR; Outbounds []outbound.OutboundIR; Warnings []ir.Warning; Validation ir.ValidationReport; NeutralFingerprint string}；任一失败返回零 NodeIR |
-| Caller / actor | C10-F05;C10-F06 |
+| Caller / actor | C10-F05;C10-F06;C07-F01 |
 | Calls | C11-F01;C11-F02;C11-F03;C12-F09;C12-F10;C13-F05;C13-F06;C13-F07;C13-F08;C13-F09;C13-F10;C13-F11;C11-F05 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 缺失/空/重复/无对应 stable carrier ID 返回 xray.node.input_invalid；引用及 builder 错误保留原 code/cause/context，graph error 带真实 finding 的 object/path/code。成功保留实际 warnings/report；NeutralFingerprint 仅覆盖 neutral，不是完整编译缓存键。不读 DB/SSH，不 import compiler/controller。 |
@@ -4481,7 +4502,7 @@
 | Responsibility | 装配真实 compiler 片段，前置管理 API rule，patch 后核对 final identity maps；同次 neutral/final JSON 交 F10，返回 trace 给 C10-F06，错误零产物。 |
 | Input | CompileInput{Node xraymodel.NodeIR, ClientStatIdentities []ClientStatIdentity, CoreType, TargetVersion, APIAddress, RawPatchPresent, RawPatch}；Node来自同次BuildNodeIR，其他字段由caller显式冻结；完整合同见PM06 workers/c17-f01-compile-node.md |
 | Output | CompiledNode{NodeID, CoreType, TargetVersion, APIAddress, Config, JSON, ClientIdentities, InboundBindings, OutboundIdentities, Warnings, Validation, Trace}；当前实现支持xray 26.7.28（非产品永久版本限制），不伪造字段来源/运行成功 |
-| Caller / actor | C10-F06 |
+| Caller / actor | C10-F06;C07-F01 |
 | Calls | C17-F02;C17-F03;C17-F04;C17-F05;C17-F06;C17-F07;C17-F08;C17-F10 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 区分未提供 patch 与 JSON null；传 C17-F07 同次 JSON/APIAddress/CompiledInbounds；传播 trace 错误，不将 trace 当 applied maps，不伪造字段来源。 |
@@ -6507,16 +6528,16 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 沿既有init生产入口初始化Node state；只为本次可证明新建的计数状态建立合法初值，已有历史计数保留，不扩发行/自下载/健康/完整Bootstrap。 |
+| Responsibility | 沿既有init生产入口初始化Node state；只为本次可证明新建的计数状态建立合法初值，已有历史计数保留，不扩发行/自下载/健康/完整Bootstrap。 显式Core/API共同提供时由同源writer写canonical Agent config；InitNodeDetailed保实际partial步骤。 |
 | Input | 稳定node_id及canonical Agent config |
 | Output | InitResult |
-| Caller / actor | xnode bootstrap CLI |
-| Calls | N03-F01;N03-F02;N03-F04;N03-F05;N03-F12 |
-| State / side effect | 原InitNode生产SQLite生命周期中，仅本次可证明新建的状态建立准确Node scope合法零directional/cycle/raw与空boot（未采样）。已有库保持原open/migrate/身份/关闭与成功语义，不新增counter读取gate、不补缺行、不改变既有counter任何字段；新建失败不报成功，不覆盖已有目标或历史sidecar。无通用初始化/修复框架；具体实现与证明见本任务。 |
+| Caller / actor | xnode bootstrap CLI;C07-F06 |
+| Calls | N03-F01;N03-F02;N03-F04;N03-F05;N03-F12;N00-F02;N00-F03;N00-F04;N00-F05 |
+| State / side effect | 原InitNode生产SQLite生命周期中，仅本次可证明新建的状态建立准确Node scope合法零directional/cycle/raw与空boot（未采样）。已有库保持原open/migrate/身份/关闭与成功语义，不新增counter读取gate、不补缺行、不改变既有counter任何字段；新建失败不报成功，不覆盖已有目标或历史sidecar。无通用初始化/修复框架；具体实现与证明见本任务。 旧无Core/API init行为和initial_counter原规则保持；Bootstrap外层拥有冲突/停止态归属门槛。 |
 | Result / debug | 可证明新建的状态初始化成功后同库准确Node counter可读；合法零/空boot不表示Core运行或限制执行。已有库沿原语义，缺counter不补0；canonical Agent配置writer仍未交。 |
-| Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
 | Paths | cmd/xnode; internal/node/install;internal/node/install/initial_counter.go |
-| Worker task | docs/pm/PM10/workers/explicit-policy-entry.md |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## N00-F02 — `InstallAgent(binary)`
@@ -6525,14 +6546,15 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 安装 xnode-agent 与 xnode。 |
+| Responsibility | 安装 xnode-agent 与 xnode。 发行builder同head生成两架构xnode+Agent四资产、manifest及SHA256SUMS；Agent --version在读配置前即时退出。 |
 | Input | binary path |
 | Output | InstallResult |
-| Caller / actor | xnode bootstrap CLI |
+| Caller / actor | xnode bootstrap CLI;N00-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 显示版本 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## N00-F03 — `InstallSystemdUnits(templates)` / `UnitInstaller.BindXrayService(binary, configPath)`
@@ -6544,11 +6566,12 @@
 | Responsibility | 安装所给 unit 模板；提供固定 xray.service 的单配置绑定。 |
 | Input | unit templates；Xray 绑定接收已有绝对 binary 与有效单配置路径。配置有效性、停止态、文件独占和限制构造由 caller 负责。 |
 | Output | error；nil 只表示真实写入、daemon-reload 和加载来源核对成功，不表示启动/ready/运行 revision。 |
-| Caller / actor | xnode bootstrap CLI;N04-F02 |
+| Caller / actor | xnode bootstrap CLI;N04-F02;N00-F01 |
 | Calls | — |
-| State / side effect | 仅写 unit 与 daemon-reload，不启停/enable、不下载或生成配置、不写运行状态。Agent/通用 Install 语义保持。 |
+| State / side effect | Xray绑定只写unit、daemon-reload并核对FragmentPath及无DropInPaths；不启停/enable，不下载/生成配置或写运行状态；Agent路径保持。 Bootstrap的Agent显式root，After/Wants=xray，无Requires/PartOf；保既有默认unit语义。 |
 | Result / debug | 固定 xray.service；env -u 清除 xray.location.confdir 与 XRAY_LOCATION_CONFDIR 后 exec binary run -config path。加载 FragmentPath 必须匹配写入文件且 DropInPaths 为空；拒绝 DryRun 与已有 drop-in，保留覆盖文件不删除。写入/reload/show 失败保留 cause；失败可能已写 unit/reload，不承诺回滚。 |
-| Minimal verification | 真实模板→临时文件写入→reload/show；单配置 argv/env 清理、失败 cause/drop-in 拒绝与 Agent 回归。未运行 systemd/Xray 不声称已启动。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 具体签名、Reference 和证明见 [PM01 N00-F03](../pm/PM01/workers/n00-f03-xray-service-1188.md)。N04-F02 消费后负责启动及实际进程/状态核对。
 
@@ -6562,7 +6585,7 @@
 | Responsibility | 创建 etc/var/opt/run 路径。 |
 | Input | 无 |
 | Output | LayoutReport |
-| Caller / actor | xnode bootstrap CLI |
+| Caller / actor | xnode bootstrap CLI;N00-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 权限失败明确路径 |
@@ -6578,7 +6601,7 @@
 | Responsibility | Debian/arch/systemd/资源。 |
 | Input | 无 |
 | Output | EnvironmentReport |
-| Caller / actor | xnode bootstrap CLI |
+| Caller / actor | xnode bootstrap CLI;N00-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 供 bootstrap |
@@ -6607,17 +6630,17 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 |
+| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 |
 | Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 |
 | Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 |
 | Caller / actor | systemd xnode-agent service |
-| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09 |
+| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09;N02-F07;N01-F04 |
 | State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner，health/cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 |
 | Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段；deploy.apply保实际整体成功/失败、阶段及部分报告，失败ok=false/data可同时存在。 |
-| Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
 
 当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-| Worker task | docs/pm/PM10/workers/explicit-policy-entry.md |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 | Paths | cmd/xnode-agent;internal/node/agent;cmd/xnode;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F02 — `LoadAgentConfig()`
@@ -6629,7 +6652,7 @@
 | Responsibility | 严格解码 traffic/path 与 nested `core.type`/`core.api_address`，形成 core-neutral AgentConfig；P0 只接受 Xray。 |
 | Input | /etc/xui/agent/config.json |
 | Output | AgentConfig |
-| Caller / actor | N01-F01; xnode snapshot/deploy apply CLI |
+| Caller / actor | N01-F01; xnode snapshot/deploy apply CLI ;xnode agent health CLI |
 | Calls | — |
 | State / side effect | Agent与CLI均复用唯一/etc/xui/agent/config.json严格读取；CLI只用已解析IPCSocketPath转发，deploy不加入Core/binary/config/API字段或env/alternate-file fallback。原schema、默认与失败合同保持。 |
 | Result / debug | strict JSON；traffic 默认 5s；core.type=xray 与 loopback core.api_address 必填且无默认端口；失败 node.agent_config_load_failed |
@@ -6661,14 +6684,15 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 返回 uptime、goroutine、DB 与 active Core 状态；公共字段为 `core_type`/`core_healthy`，P0 adapter 检查 `xray.service`。 |
+| Responsibility | 返回原五字段；同DB Ping、真实systemctl active与显式API非reset Stats RPC。 |
 | Input | caller-owned DB、Core health probe |
 | Output | AgentHealth |
-| Caller / actor | N02-F07 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 仅Ping既有DB；成功完成检查返回已知字段与组件unhealthy状态，命令无法执行才返回错误。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Caller / actor | N02-F07;N01-F01 |
+| Calls | N04-F06 |
+| State / side effect | 只读健康不建立业务revision/source/计量ready，不吞任意probe错误。 |
+| Result / debug | 只有实际完成的inactive检查映射成功unhealthy；取消/无法执行/Stats超时或协议错误保partial+cause/ok=false。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## N01-F05 — `ReloadAgentConfig()`
@@ -6805,14 +6829,15 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | transport / 3 |
-| Responsibility | Invoke an AgentHealthProvider callback injected during N01 startup; N02 does not import N01. |
+| Responsibility | Invoke an AgentHealthProvider callback injected during N01 startup; N02 does not import N01. RunAgent生产注册，CLI xnode agent health --json沿canonical reader/UDS/common envelope消费。 |
 | Input | CommandRequest |
 | Output | AgentHealth |
-| Caller / actor | N02-F03 |
+| Caller / actor | N02-F03;C07-F08;N01-F01 |
 | Calls | N01-F04 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | 成功健康查询包含core_type/core_healthy及部分字段；组件unhealthy不使dispatcher丢弃data。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## N02-F08 — `NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler`
@@ -6824,7 +6849,7 @@
 | Responsibility | Build snapshot JSON. |
 | Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；request 版本/公共信封/分帧由 N02-F03/F04负责，data 版本由本 handler 提供。 |
 | Output | data.schema_version=snapshot.xui/v1 和五段 system/xray/running_config/traffic/certificates JSON；各段 value 保留原DTO、duration_ns 为 int64 纳秒、error 为 null 或原 Err.Error() 文本；返回 []byte,error 适配 command.Handler。 |
-| Caller / actor | N02-F03;N01-F01 |
+| Caller / actor | N02-F03;N01-F01;C07-F08 |
 | Calls | N10-F07 |
 | State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；N01-F01 负责生产构造、registry 注册及 DB/provider 生命周期；多源及DB/文件观察非原子。 |
 | Result / debug | CMD_SNAPSHOT；段失败保留value与可读cause且handler返回nil error，command ok仅表示JSON输出成功；F01/F02内部Unavailable保留，nil外error不代表ready；请求解码/编码失败才返回handler error。 |
@@ -7426,7 +7451,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 执行 Xray 官方 config test。 |
 | Input | Xray binary/config |
 | Output | TestResult |
-| Caller / actor | N04-F09;N07-F03 |
+| Caller / actor | N04-F09;N07-F03;C07-F07 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 保存 stdout/stderr |
@@ -7442,7 +7467,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 启动指定 Xray binary 与唯一有效配置，核对当次受管进程绑定；有效用户已由上层按限制构造。 |
 | Input | `context.Context` 与 `xray.ConfiguredCore{Binary, ConfigPath string}`；已存在的有效文件在调用期间由上层独占。 |
 | Output | `(xray.RuntimeStatus, error)`；只表示当次进程快照，不表示 API/业务 ready、Apply 完成或 revision 落库。 |
-| Caller / actor | N07-F04；上层先 StopActive，首次 unit 不存在也允许绑定。 |
+| Caller / actor | N07-F04;C07-F07 |
 | Calls | N00-F03 `install.NewUnitInstaller().BindXrayService`；N04-F05 `p.GetRuntimeStatus`。 |
 | State / side effect | 确認停止/未安装后绑定 fixed xray.service 并 start；不写 Core 配置、policy、运行 revision 或计数，不添加 stop/restart/恢复；返回错误不保证服务已停止。 |
 | Result / debug | 启动命令成功后核对 PID、实际 executable 身份、精确单配置 argv 和 confdir 来源；inactive/不匹配均非成功，保留 provider 实际返回的快照和底层 cause，不输出完整环境或配置；GetRuntimeStatus 自身读取失败的零快照语义保持。 |
@@ -7508,7 +7533,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 调用 127.0.0.1 gRPC API。 |
 | Input | stats query |
 | Output | []RawStat |
-| Caller / actor | N05-F01 |
+| Caller / actor | N05-F01;N01-F04 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 失败不清空本地计量 |
@@ -7928,14 +7953,15 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 下载或接收 Xray 二进制。 |
-| Input | Core版本/官方URL |
-| Output | InstallResult |
-| Caller / actor | N02-F03 |
+| Responsibility | 先核zip SHA256，再只提取xray条目、核实际version并独占发布。 |
+| Input | Core xray/26.7.28、对应官方zip、冻结SHA256及安装root。 |
+| Output | 已验证binary path/version/digest或error。 |
+| Caller / actor | N02-F03;C07-F07 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 不覆盖不同已存在文件；不使用任意版本/latest；不调用业务Apply或写revision。 |
 | Result / debug | 安装二进制，不提前改变有效配置状态。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
+| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
 
 
 ## N07-F03 — `CheckCandidateConfig(revisionID, binary, configPath)`

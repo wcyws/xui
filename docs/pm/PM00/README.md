@@ -17,7 +17,11 @@
 
 ## 显式策略入口 #1811
 
-四条A/B策略GET/PATCH已由同库`PolicyService`接入，router共26条。保存先核Node/Client身份，再Put/readback，随后复用共享SSH：A独立命令、B原F12；不依赖polling开关、不创建新DB或任务队列。HTTP200仅表示中心保存，GET只读中心事实；同步错误和逐Node结果原样保留。永久平台owner仍PM00；合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+四条A/B策略GET/PATCH已由同库`PolicyService`接入，该片router共26条。保存先核Node/Client身份，再Put/readback，随后复用共享SSH：A独立命令、B原F12；不依赖polling开关、不创建新DB或任务队列。HTTP200仅表示中心保存，GET只读中心事实；同步错误和逐Node结果原样保留。永久平台owner仍PM00；合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+
+## Bootstrap 共享Task接线 #1813
+
+BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager装配PM03 Bootstrap service与node.bootstrap handler。新增POST后router当前27条。StartController先分别RecoverInterrupted(Push/Bootstrap)，再一次Start共享Dispatcher；退出先取消排空，再关SSH/DB。Push独立Start/Shutdown兼容入口保留，生产composition不再借Push重复启动dispatcher。Task九字段/状态与GET投影不变，未知旧任务只分类不重放。实际代码、发行及固定head验收见[PM03任务](../PM03/workers/bootstrap-managed-node.md)。
 
 ## 任务目标
 
