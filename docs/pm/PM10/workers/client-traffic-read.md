@@ -2,7 +2,7 @@
 
 ## 目标与唯一入口
 
-合同 v1，2026-10-04。integrating PM `PM10-1827`，直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM10-1827`，直属 PM。任务 [#1827](https://github.com/wcyws/xui/issues/1827)，tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-client-traffic-read-1827`，产品基线 `9d6d8a6fec2358a3ed9e4b8f7943475626378507`。
+合同 v2，2026-10-04；仅追加 Supervisor 批准的 C02-F02 反向 caller 文档权限，产品行为/Worker 代码路径不变。integrating PM `PM10-1827`，直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM10-1827`，直属 PM。任务 [#1827](https://github.com/wcyws/xui/issues/1827)，tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一产品分支 `codex/pm10-client-traffic-read-1827`，产品基线 `9d6d8a6fec2358a3ed9e4b8f7943475626378507`，唯一 [PR #1828](https://github.com/wcyws/xui/pull/1828)。
 
 在现有 `/clients` 明确选择真实 Client 后，读取中心持久全局 B 本周期/历史累计及全部节点已入账 lifetime 贡献，支持显式刷新。交付服务、HTTP、同库 production composition、嵌入 SPA consumer 和必要合同/证明；完成到产品合并及 Worker 收口。完整 F05 的持久同步/执行展示仍缺真实 provider，本片不宣称完整交通管理。
 
@@ -93,7 +93,7 @@ Web API `getClientTraffic(clientId): Promise<Result<ClientTraffic>>`；类型包
 - `web/tests/ClientTrafficPanel.component.test.mjs`
 - 本 task 仅“执行与交付证据”段；不得改冻结正文。Worker 自己树 `.local/client-traffic-read-1827/` 可保存完整证据/临时工具，不提交。
 
-PM 独占 README/PLAN、PM16 current、STATUS、必要 ARCHITECTURE、assignment 精确 catalog 源/镜像/边/API 行和 GitHub tracking/PR/合并；永久 ownership/ID/points 不变。C02-F02 旧反向 caller 的最小补授沿原 Supervisor，Worker不改 catalog。
+PM 独占 README/PLAN、PM16 current、STATUS、必要 ARCHITECTURE、assignment 精确 catalog 源/镜像/边/API 行和 GitHub tracking/PR/合并；永久 ownership/ID/points 不变。Supervisor 指令 `pm1827-catalog-f02-supplement-v2` 已批准仅删除 C02-F02 的 CSV `called_by_or_actor` / MD `Caller / actor` 精确 C02-F40 token，其他字段不变；F40/edge按原授权修正。Worker不改 catalog。PM实际读回原位assignment v2，SHA256 `918c72035a462f789732ca9b54a63f71a395516a76f6510089bea2e619826ee1`。
 
 ## 最小证明与收口
 
@@ -114,3 +114,5 @@ Zcode由PM按 [PM范围](../../../core/ZCODE_COLLABORATION.md#owningintegrating-
 ## 执行与交付证据
 
 PM启动证据入口：assigned `.local/client-traffic-read-1827/startup-evidence.json`。真实 PM thread `01a102ca-2f46-7a62-b3a6-970e4649af57`、首 turn `01a102ca-3037-7bf2-a3f3-bb759e0ccda1`；Sol/max never/full，root 自有 HOME/CODEX_HOME/认证，CLI/App Server 0.160.0，独立可见，fresh main与基线同值。Worker和产品运行证据在实施后按事实补充，不预写完成。
+
+唯一Worker从合同 `31a5fbf8` 的干净detached已启动：thread `01a102d4-ea33-7a51-a862-d24d5ae00404`、首非空turn `01a102d4-eb28-7ab3-8f2c-f6163c87a671`，实际Sol/high never/full、rollout已存在、按assigned cwd的独立列表可见。create/status/list原结果保存PM `.local/client-traffic-read-1827/worker-created.json` 与 `worker-list.json`；本人启动回执和后续交付按Issue/消息箱记事实。

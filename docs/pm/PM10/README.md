@@ -126,7 +126,7 @@
 
 ## 当前任务：Client B 账本与节点贡献读取 #1827
 
-integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker拟从冻结head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。持久同步/执行展示、reset/自动周期和Node A读取仍后继，不重开accepted历史。
+integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。持久同步/执行展示、reset/自动周期和Node A读取仍后继，不重开accepted历史。
 
 ## 已交能力：显式A/B策略网页入口 #1811
 
