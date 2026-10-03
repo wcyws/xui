@@ -24,6 +24,9 @@ try {
   const bindings = new Map();
   let failCreate = false, failSave = false, deferSave = false, deferDraft = false, deferIdentity = false;
   let finishSave, finishDraft, finishIdentity;
+  let listReads = 0, failList = false, deferList = false, deferCreate = false, deferPolicy = false;
+  let finishList, finishCreate, finishPolicy;
+  const identityReads = [], policyReads = [];
   const response = (data) => new Response(JSON.stringify({ ok: true, request_id: 'req-readback', data }));
   const failure = (code, status) => new Response(JSON.stringify({ ok: false, request_id: 'req-failure',
     error: { code, message: 'Real operation failed', details: { phase: 'persist' } } }), { status });
@@ -36,12 +39,21 @@ try {
   globalThis.fetch = async (path, options) => {
     if (path === '/api/v1/nodes') return response(nodes);
     if (path === '/api/v1/clients') {
+      if (options.method === 'GET') {
+        assert.deepEqual(options, { method: 'GET' });
+        listReads++;
+        if (failList) return failure('UNAVAILABLE', 503);
+        const saved = [...identities.values()].sort((a, b) => a.id.localeCompare(b.id));
+        if (deferList) { deferList = false; return new Promise((resolve) => { finishList = () => resolve(response(saved)); }); }
+        return response(saved);
+      }
       assert.equal(options.method, 'POST');
       const input = JSON.parse(options.body);
       if (failCreate) return failure('INTERNAL_ERROR', 500);
       if (identities.has(input.id)) return failure('CONFLICT', 409);
       const saved = { ...input, created_at: timestamp, updated_at: timestamp };
       identities.set(input.id, saved);
+      if (deferCreate) { deferCreate = false; return new Promise((resolve) => { finishCreate = () => resolve(response(saved)); }); }
       return response(saved);
     }
     const draft = path.match(/^\/api\/v1\/nodes\/(.+)\/draft$/);
@@ -65,9 +77,19 @@ try {
       if (deferSave) { deferSave = false; return new Promise((resolve) => { finishSave = () => resolve(response(saved)); }); }
       return response(saved);
     }
+    const policy = path.match(/^\/api\/v1\/clients\/(.+)\/traffic-policy$/);
+    if (policy) {
+      assert.deepEqual(options, { method: 'GET' });
+      const clientId = decodeURIComponent(policy[1]);
+      policyReads.push(clientId);
+      const saved = { client_id: clientId, quota_bytes: clientId === 'zulu' ? 222 : 111, enabled: true, expires_at: null };
+      if (deferPolicy) { deferPolicy = false; return new Promise((resolve) => { finishPolicy = () => resolve(response(saved)); }); }
+      return response(saved);
+    }
     const identity = path.match(/^\/api\/v1\/clients\/(.+)$/);
     assert.ok(identity, `unexpected endpoint ${path}`);
     assert.deepEqual(options, { method: 'GET' });
+    identityReads.push(decodeURIComponent(identity[1]));
     const saved = identities.get(decodeURIComponent(identity[1]));
     if (deferIdentity) { deferIdentity = false; return new Promise((resolve) => { finishIdentity = () => resolve(response(saved)); }); }
     return saved ? response(saved) : failure('NOT_FOUND', 404);
@@ -84,7 +106,13 @@ try {
   const click = async (label) => { await act(async () => { await button(label).props.onClick(); }); };
   const input = { id: 'client/exact ?', name: ' Name ', email: 'display@test', vless_uuid: '11111111-1111-4111-8111-111111111111',
     hy2_auth: 'user-auth', xray_user_stat_identity: 'separate-stat' };
+  const select = async (id) => { await act(async () => { renderer.root.findByProps({ 'aria-label': `Select Client ${id}` }).props.onClick(); }); };
+  const listRows = () => renderer.root.findByProps({ 'aria-label': 'Saved Client list' }).findAllByType('tbody')[0].findAllByType('tr');
   await mount();
+  assert.equal(listReads, 1);
+  assert.match(markup(), /No saved Clients/);
+  assert.doesNotMatch(markup(), /Persisted identity/);
+  assert.deepEqual(identityReads, [], 'first list must not select a target');
   for (const [label, key] of [['Client ID', 'id'], ['Display name', 'name'], ['Display email', 'email'], ['VLESS UUID', 'vless_uuid'],
     ['HY2 auth', 'hy2_auth'], ['Xray stat identity', 'xray_user_stat_identity']]) await edit(label, input[key]);
   failCreate = true;
@@ -96,6 +124,9 @@ try {
   await submit('Create identity');
   assert.deepEqual(identities.get(input.id), { ...input, created_at: timestamp, updated_at: timestamp });
   assert.match(markup(), /separate-stat|client\/exact/);
+  assert.equal(listReads, 2, 'create success must reread the list');
+  assert.deepEqual(listRows()[0].findAllByType('td').slice(0, 3).map((n) => n.children.join('')), [input.id, input.name, input.email]);
+  assert.deepEqual(listRows()[0].findAllByType('td')[3].children[0].children, ['Select']);
   await edit('Saved Node', nodes[0].id);
   assert.equal(control('Binding enabled').props.value, '');
   assert.equal(button('Save Binding').props.disabled, true);
@@ -148,6 +179,8 @@ try {
   assert.doesNotMatch(markup(), /Persisted identity|Save Binding/);
   await submit('Read identity');
   assert.match(markup(), /NOT_FOUND|req-failure/);
+  await click('Refresh Clients');
+  assert.match(markup(), /NOT_FOUND|req-failure/, 'list refresh preserves identity errors');
   await act(async () => { renderer.unmount(); });
   await mount();
   await edit('Exact Client ID', input.id);
@@ -158,6 +191,96 @@ try {
   assert.match(markup(), /node application has not been checked/);
   assert.doesNotMatch(markup(), /this change has not been Pushed|old-applied/);
   assert.equal(bindings.size, 2);
+  // Create a second explicit identity, then choose each stable ID through Get.
+  await edit('Client ID', 'zulu');
+  await edit('Display name', 'Zulu');
+  await submit('Create identity');
+  assert.equal(listRows().length, 2);
+  await select(input.id);
+  assert.equal(identityReads.at(-1), input.id);
+  assert.equal(policyReads.at(-1), input.id);
+  assert.equal(control('B quota bytes').props.value, '111');
+  await edit('Saved Node', nodes[0].id);
+  await edit('Binding enabled', 'false');
+  await edit('B quota bytes', '999');
+  await edit('B enabled', 'false');
+  await edit('B expires at', '2026-12-31T00:00:00.123456789Z');
+  const beforeRefresh = listReads;
+  await click('Refresh Clients');
+  assert.equal(listReads, beforeRefresh + 1);
+  assert.equal(control('Exact Client ID').props.value, input.id);
+  assert.equal(control('Binding enabled').props.value, 'false');
+  assert.equal(control('B quota bytes').props.value, '999');
+  assert.equal(control('B enabled').props.value, 'false');
+  assert.equal(control('B expires at').props.value, '2026-12-31T00:00:00.123456789Z');
+  assert.equal(control('Display name').props.value, 'Zulu');
+  failList = true;
+  await click('Refresh Clients');
+  assert.match(markup(), /UNAVAILABLE|req-failure/);
+  assert.doesNotMatch(markup(), /No saved Clients/);
+  assert.equal(control('Exact Client ID').props.value, input.id);
+  assert.equal(control('B quota bytes').props.value, '999');
+  assert.equal(control('Binding enabled').props.value, 'false');
+  assert.equal(control('Display name').props.value, 'Zulu');
+  failList = false;
+  await click('Refresh Clients');
+  // A delayed list cannot switch targets or reset edits while resolving.
+  deferList = true;
+  await act(async () => { void button('Refresh Clients').props.onClick(); });
+  assert.match(markup(), /Loading saved Clients/);
+  await edit('Exact Client ID', 'zulu');
+  await submit('Read identity');
+  await edit('B quota bytes', '333');
+  await act(async () => { finishList(); });
+  assert.equal(control('Exact Client ID').props.value, 'zulu');
+  assert.equal(control('B quota bytes').props.value, '333');
+  // Old Get and B reads cannot replace the newly selected Client.
+  deferIdentity = true;
+  await select(input.id);
+  await select('zulu');
+  await act(async () => { finishIdentity(); });
+  assert.equal(control('Exact Client ID').props.value, 'zulu');
+  assert.equal(control('B quota bytes').props.value, '222');
+  deferPolicy = true;
+  await select(input.id);
+  await select('zulu');
+  await act(async () => { finishPolicy(); });
+  assert.equal(control('B quota bytes').props.value, '222');
+  // An old creation success is still a central write, but cannot change target.
+  await edit('Client ID', 'late-create');
+  deferCreate = true;
+  await act(async () => { void renderer.root.findByProps({ 'aria-label': 'Create identity' }).props.onSubmit({ preventDefault() {} }); });
+  await select('zulu');
+  await act(async () => { finishCreate(); });
+  assert.equal(control('Exact Client ID').props.value, 'zulu');
+  assert.equal(control('B quota bytes').props.value, '222');
+  assert.doesNotMatch(markup(), /Central identity saved;/);
+  // A newer list wins over a delayed old empty list during create readback.
+  await act(async () => { renderer.unmount(); });
+  const previousIdentities = [...identities];
+  identities.clear();
+  deferList = true;
+  await mount();
+  assert.match(markup(), /Loading saved Clients/);
+  for (const [id, saved] of previousIdentities) identities.set(id, saved);
+  for (const [label, value] of [['Client ID', 'new-during-list'], ['Display name', 'New'], ['Display email', 'new@test'],
+    ['VLESS UUID', 'new-uuid'], ['HY2 auth', 'new-auth'], ['Xray stat identity', 'new-stat']]) await edit(label, value);
+  await submit('Create identity');
+  assert.equal(listRows().length, 4);
+  await act(async () => { finishList(); });
+  assert.equal(listRows().length, 4, 'old empty response must not replace newer complete list');
+  assert.equal(control('Exact Client ID').props.value, 'new-during-list');
+  // API replacement invalidates old list and identity responses.
+  deferIdentity = true;
+  await select('zulu');
+  deferList = true;
+  await act(async () => { void button('Refresh Clients').props.onClick(); });
+  const { unavailableApiClient } = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+  await act(async () => { renderer.update(React.createElement(ApiProvider, { client: unavailableApiClient },
+    React.createElement(MemoryRouter, { initialEntries: ['/clients'], future: { v7_startTransition: true, v7_relativeSplatPath: true } }, React.createElement(ClientsPage)))); });
+  await act(async () => { finishList(); finishIdentity(); });
+  assert.doesNotMatch(markup(), /Persisted identity|No saved Clients/);
+  assert.equal(renderer.root.findByProps({ 'aria-label': 'Saved Client list' }).findAllByType('tr').length, 0);
   console.log('ClientsPage public interaction test: PASS (HTTP boundary fixtures; persistence/compiler proved separately by production Go integration)');
 } finally {
   if (renderer) await act(async () => { renderer.unmount(); });
