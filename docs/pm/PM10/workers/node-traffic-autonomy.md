@@ -587,10 +587,27 @@ PM已实际读 `/work/xui/reference_projects/Xray-core` HEAD `5ca6f4b7d4dc20a881
 
 Worker实际启动root、自有HOME=/root/CODEX_HOME=/root/.codex，config/auth root 0600；CLI/AppServer 0.160.0，原thread `01a0ff57-06da-76b3-bad8-4c16b539bc22`，首turn `01a0ff57-07d0-7462-aad4-6213af182799`实际Sol/xhigh、never/full。assigned detached冻结 `2a0b48b0`；PM启动事实文档 `eab7dbef`实际集成 `be4379bb`，框架main `9665da4a`实际正常merge为 `d1548591`，五份指令点名规则完整读取并回执。合同v1不变。
 
-初始两个接缝已证明（尚未完整交付）：`TestTrafficRuntimeProduction`经生产Controller HTTP Push/Task/SSH/SFTP/CLI/UDS→RunAgent→官方Xray真实运行、原来源/同库策略/counter；两轮VLESS/HY2实际认证和payload进入持久累计；停止/重启Agent后实际新Core boot与首次计量；真实Push停在Stop时周期没有counter写入，完成后恢复计量。日志：assigned `.local/1805/seams.log`，保留完整运行资源 `.local/r-3365114153/`，官方Core版本26.7.28/5ca6f4b。source配对及原snapshot/独立Apply定向检查通过，精确日志 `.local/1805/source.log` / `first-build.log`。
+两个初始接缝首提交 `a4ba17a7` 已证明，日志 `.local/1805/seams.log`、完整资源 `.local/r-3365114153/`。随后按PM精确入口要求，在同一场景改为实际构建 `cmd/xnode-agent` 可执行文件，读取 `/etc/xui/agent/config.json` canonical配置，真实SIGTERM/重启；不再由测试手造AgentConfig装配生产结果。合同v1不变。
 
-本实现由Agent整个生存期的单一goroutine消费Apply与traffic周期；成功F05收据只在该caller局部连续窗口，不提供setter/cache或跨请求Previous。独立Apply仍直接消费原service、每请求Previous=nil；配对读原manifest NodeID、原完整JSON/七字段maps、当前七字段限制与显式受保护API/Stats。缺源/旧四字段日常unavailable、既有snapshot/Apply保留。完整限制/partial停止恢复/退出证明尚在本任务继续。
+完整实际进程场景 `TestTrafficRuntimeProduction` 于本detached树通过，30.75s、0 Skip；日志 `.local/1805/full-process2.log`，全资源 `.local/r-3039950947/`：
 
-Reference实际读取Xray固定 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/stats/command/command.go` QueryStats与 `app/proxyman/command/command.go` 用户/handlerAPI；3x-ui固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go` RestartXray/tryHotApply。采用非reset真实累计、真实用户读取和单writer；不采用请求锁替代连续owner、不清raw账本或照搬fallback。按XUI `compiler/local_api.go` 与 `apply_raw_patch.go` 保护语义配对来源，Node不导入compiler。实际loopback业务fixture需显式Freedom `finalRules allow 127.0.0.0/8 tcp`，已通过正常typed Draft→Compiler→Push准备，未改生产Core或伪造Stats。
+- 正常Controller HTTP Push/真实Task/SSH/SFTP/CLI/UDS→真实Agent进程→官方Core建立原始Bundle来源；两个VLESS/HY2实际payload轮次进入同库counter。Agent重启PID/boot实际变化、按原完整源及当前七字段限制受控Install/F05后首次周期真实计量。
+- 两个实际并发Push在安装Stop期间持有同一owner，650ms间counter不变；不同revision最后一次RunningRepo精确匹配，安装完成后周期恢复实际计量。
+- 实际HY2用户替换/重启后，由显式测试SQLite trigger使F05写keep限制失败；原动作、drop/expires已写入行与原cause保留，唯一真实Restore/Install/F05也写同一DB失败，两因同时保留。移除故障并发送独立前置拒绝后，后续三个tick的boot/counter不变，不能解锁失败窗口。新的正常Push成功才开启新窗口。
+- 成功窗口后的独立缺文件Apply仍failed/unknown/空running ID、原安全wire，未借旧成功。最近B拒绝drop、future expiry的expires经正常Push下发；Controller进程停止后，keep真实计量、expired/drop双协议实际拒绝。真实业务流量达到A，cycle=70409、quota=68465，全部业务handler移除，管理API及SSH snapshot仍可用，独立新Apply仍执行当前A。
+- 缺原始来源和旧四字段分别在真实Agent重新启动后保持unavailable，无boot/counter伪更新；snapshot及独立完整Apply保留。最后安装进行中SIGTERM，实际Agent排空handler/owner并正常退出，PID/IPC socket消失，同一DB可重开读累计。
 
-宿主非systemd：仅本人的assigned.local脚本隔离busctl/systemctl服务管理命令，实际官方Core/PID/proc/文件/API均真实；生产unit writer在原已存在的上游smoke锁下使用初始不存在的xray.service并清理本人文件，不称宿主systemd/Bootstrap完成。Node/Client/Binding/Draft/显式A/B、canonical CLI配置与服务绑定均准备既有前提，本轮不计新增交付。其他产品原语保持只读。
+实现：Agent整个生存期的单一goroutine消费Apply与周期；成功F05收据只在该caller局部连续窗口，无setter/cache/持久化。独立Apply仍原service每请求Previous=nil；读取原manifest NodeID、原完整JSON/七字段maps，配对同库当前七字段限制及显式受保护API/Stats。没有业务删除；旧四字段collection reader、旧直接Go caller interval=0的snapshot/Apply、原错误/恢复分支均保留。定向兼容检查最终日志将在本段继续追加。
+
+Reference实际读取Xray固定 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/stats/command/command.go` QueryStats与 `app/proxyman/command/command.go` 用户/handlerAPI；3x-ui固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray.go` RestartXray/tryHotApply。采用非reset真实累计、真实用户读取和单writer；不清raw账本或照搬fallback。按XUI `compiler/local_api.go` 与 `apply_raw_patch.go` 保护语义配对来源，Node不导入compiler。实际loopback业务fixture需显式Freedom `finalRules allow 127.0.0.0/8 tcp`，由正常typed Draft→Compiler→Push准备，未改生产Core或伪造Stats。
+
+真实复现入口（assigned cwd）：
+
+```bash
+XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray \
+XUI_EVIDENCE_ROOT="$PWD/.local" GOCACHE="$PWD/.local/go-build" \
+GOFLAGS=-mod=readonly go test ./internal/node/agent \
+  -run '^TestTrafficRuntimeProduction$' -count=1 -v
+```
+
+官方Core26.7.28/5ca6f4b，PM鲜核sha256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。宿主非systemd且unshare mount不可用；仅本assigned.local服务脚本隔离busctl/systemctl，真实执行官方Core的启动/停止/重启并读取proc/文件/API。生产unit writer使用原已存在上游smoke锁；初始不存在的宿主xray.service及canonical Agent路径只临时绑定本人fixture并清理，已有宿主Agent配置/服务拒绝覆盖；配置bytes与工具/fixture/cache全部保留assigned.local，不称宿主systemd/Bootstrap完成。Node/Client/Binding/Draft/显式A/B、canonical CLI/Agent配置与服务绑定均为准备的已交前提；不计本次新交入口，不重跑旧网页矩阵，不构建VM平台。失败探索资源也完整保留，包含 `.local/r-2890755821/`（服务fixture尚不支持restart）、`.local/r-3276462778/`（默认进程日志格式匹配修正前）；不将失败运行算PASS。

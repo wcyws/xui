@@ -73,7 +73,11 @@ func MatchRuntimeSource(complete []byte, original, current trafficpolicy.Traffic
 	}
 	reserved := 0
 	levels := map[uint32]bool{0: true}
-	for _, inbound := range root.Inbounds {
+	var fragments struct{ Inbounds []map[string]json.RawMessage }
+	if err := json.Unmarshal(complete, &fragments); err != nil {
+		return err
+	}
+	for index, inbound := range root.Inbounds {
 		if inbound.Tag == "xui-api" {
 			reserved++
 			var settings struct {
@@ -85,6 +89,13 @@ func MatchRuntimeSource(complete []byte, original, current trafficpolicy.Traffic
 			}
 			if inbound.Listen != host || inbound.Port != port || inbound.Protocol != "dokodemo-door" || settings.Address != host || settings.Network != "tcp" {
 				return fmt.Errorf("original management inbound differs from explicit API endpoint")
+			}
+			var settingsFields map[string]json.RawMessage
+			if err := json.Unmarshal(inbound.Settings, &settingsFields); err != nil {
+				return err
+			}
+			if len(fragments.Inbounds[index]) != 5 || len(settingsFields) != 2 {
+				return fmt.Errorf("original management inbound has extra fields")
 			}
 		}
 		if inbound.Protocol == "vless" || inbound.Protocol == "hysteria" {

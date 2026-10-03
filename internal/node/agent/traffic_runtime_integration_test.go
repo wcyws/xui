@@ -3,6 +3,7 @@
 package agent_test
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"crypto/ecdsa"
@@ -34,6 +35,8 @@ import (
 	"time"
 
 	"github.com/pkg/sftp"
+	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/contracts/command"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/controller/app"
 	controllerclients "github.com/wcyws/xui/internal/controller/clients"
@@ -49,8 +52,12 @@ import (
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/agent"
+	"github.com/wcyws/xui/internal/node/quota"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
+	"github.com/wcyws/xui/internal/node/state/enforcement"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/xray"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"github.com/wcyws/xui/internal/xraymodel/outbound"
@@ -93,14 +100,15 @@ func TestTrafficRuntimeProduction(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Logf("retained evidence: %s", root)
-	logFile, err := os.Create(filepath.Join(root, "agent.jsonl"))
+	logFile, err := os.Create(filepath.Join(root, "controller.jsonl"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	logger := slog.Default()
 	slog.SetDefault(slog.New(slog.NewJSONHandler(logFile, nil)))
 	t.Cleanup(func() { slog.SetDefault(logger); logFile.Close() })
-	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Second)
+	agentLog := filepath.Join(root, "agent.log")
+	ctx, cancel := context.WithTimeout(context.Background(), 160*time.Second)
 	defer cancel()
 	nodeRoot := filepath.Join(root, "n")
 	for _, dir := range []string{"etc/xui/agent", "var/lib/xui", "usr/local/bin"} {
@@ -137,30 +145,76 @@ func TestTrafficRuntimeProduction(t *testing.T) {
 		t.Fatal(err)
 	}
 	socket := filepath.Join(nodeRoot, "a")
-	cfg := agent.AgentConfig{StateDBPath: dbPath, IPCSocketPath: socket, TrafficInterval: 200 * time.Millisecond, Core: agent.AgentCoreConfig{Type: "xray", APIAddress: apiAddress}}
-	var stopAgent context.CancelFunc
+	// The executable reads its one canonical path; all fixture bytes live in
+	// assigned .local. Preserve any host configuration instead of replacing it.
+	if _, err := os.Lstat(agent.AgentConfigPath); !os.IsNotExist(err) {
+		t.Fatal("preserve host Agent configuration")
+	}
+	for _, dir := range []string{"/etc/xui", "/etc/xui/agent"} {
+		if err := os.Mkdir(dir, 0700); err == nil {
+			owned := dir
+			t.Cleanup(func() { os.Remove(owned) })
+		} else if !os.IsExist(err) {
+			t.Fatal(err)
+		}
+	}
+	canonical := filepath.Join(root, "agent-config.json")
+	pushWriteFile(t, canonical, []byte(fmt.Sprintf(`{"traffic_interval":"200ms","state_db_path":%q,"ipc_socket_path":%q,"core":{"type":"xray","api_address":%q}}`, dbPath, socket, apiAddress)))
+	if err := os.Symlink(canonical, agent.AgentConfigPath); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.Remove(agent.AgentConfigPath) })
+	agentExecutable := filepath.Join(root, "xnode-agent")
+	build = exec.Command("go", "build", "-o", agentExecutable, "./cmd/xnode-agent")
+	build.Dir = "../../.."
+	build.Env = append(os.Environ(), "CGO_ENABLED=0")
+	if output, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("Agent build: %v %s", err, output)
+	}
+	agentOutput, err := os.OpenFile(agentLog, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { agentOutput.Close() })
+	var agentProcess *exec.Cmd
 	var agentDone chan error
 	startAgent := func() {
-		agentCtx, stop := context.WithCancel(ctx)
-		stopAgent = stop
+		agentProcess = exec.Command(agentExecutable)
+		agentProcess.Stdout, agentProcess.Stderr = agentOutput, agentOutput
+		if err := agentProcess.Start(); err != nil {
+			t.Fatal(err)
+		}
 		agentDone = make(chan error, 1)
-		go func() { agentDone <- agent.RunAgent(agentCtx, cfg) }()
+		process := agentProcess
+		go func() { agentDone <- process.Wait() }()
 		pushWait(t, func() bool { _, err := os.Stat(socket); return err == nil })
+		t.Logf("canonical xnode-agent process pid=%d started", process.Process.Pid)
 	}
 	finishAgent := func() {
-		stopAgent()
+		pid := agentProcess.Process.Pid
+		if err := agentProcess.Process.Signal(syscall.SIGTERM); err != nil {
+			t.Fatal(err)
+		}
 		select {
 		case err := <-agentDone:
 			if err != nil {
-				t.Fatal(err)
+				t.Fatal("Agent graceful exit", err)
 			}
 		case <-time.After(6 * time.Second):
+			agentProcess.Process.Kill()
+			<-agentDone
 			t.Fatal("Agent did not drain")
 		}
-		stopAgent = nil
+		if _, err := os.Stat(fmt.Sprintf("/proc/%d", pid)); !os.IsNotExist(err) {
+			t.Fatal("Agent process survived exit")
+		}
+		if _, err := os.Stat(socket); !os.IsNotExist(err) {
+			t.Fatal("Agent exit left IPC socket")
+		}
+		agentProcess = nil
 	}
 	t.Cleanup(func() {
-		if stopAgent != nil {
+		if agentProcess != nil {
 			finishAgent()
 		}
 	})
@@ -199,8 +253,8 @@ func TestTrafficRuntimeProduction(t *testing.T) {
 	}
 	clients := storeclients.NewRepository(controllerDB, tx)
 	policies := storetraffic.NewRepository(controllerDB)
-	for i, id := range []string{"keep", "drop"} {
-		uuid := []string{"11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"}[i]
+	for i, id := range []string{"keep", "drop", "expires"} {
+		uuid := []string{"11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333"}[i]
 		if _, err := clients.Create(ctx, controllerclients.GlobalClient{ID: id, Name: id, Email: id + "@display.test", VLESSUUID: uuid, HY2Auth: "private-" + id, XrayUserStatIdentity: id + "@stats.test"}); err != nil {
 			t.Fatal(err)
 		}
@@ -299,6 +353,7 @@ func TestTrafficRuntimeProduction(t *testing.T) {
 	pushWriteFile(t, filepath.Join(root, "hold-stop"), nil)
 	queued := pushHTTPTask(t, client, base, nodeID)
 	pushWait(t, func() bool { _, err := os.Stat(filepath.Join(root, "stop-entered")); return err == nil })
+	queued2 := pushHTTPTask(t, client, base, nodeID)
 	held, _ := repo.Get(scope)
 	time.Sleep(650 * time.Millisecond)
 	still, _ := repo.Get(scope)
@@ -312,15 +367,273 @@ func TestTrafficRuntimeProduction(t *testing.T) {
 	}
 	round()
 	pushWait(t, func() bool { row, err := repo.Get(scope); return err == nil && row.CycleUsage > held.CycleUsage })
-	t.Log("seam 2: actual Push installation owns same executor as periodic collection/enforcement")
-	finishAgent()
-	// No background owner or DB handle remains after production shutdown.
-	fdNames, _ := os.ReadDir("/proc/self/fd")
-	for _, fd := range fdNames {
-		target, _ := os.Readlink(filepath.Join("/proc/self/fd", fd.Name()))
-		if strings.HasPrefix(target, dbPath) { /* test reader remains intentionally open */
+	lastTask := pushWaitTask(t, client, base, queued2.ID)
+	if lastTask.Status != "succeeded" {
+		t.Fatal("concurrent Push failed")
+	}
+	lastPush := pushDecodeResult(t, lastTask.Payload)
+	if lastPush.RevisionID == pushDecodeResult(t, task.Payload).RevisionID {
+		t.Fatal("concurrent Push revisions were not independently frozen")
+	}
+	currentRunning, err := stateslots.NewRunningConfigRepo(db).Get()
+	if err != nil || currentRunning.RunningRevisionID != lastPush.RevisionID {
+		t.Fatal("concurrent Push source/revision crossed", err)
+	}
+	t.Log("seam 2: actual concurrent Push installations own same executor as periodic collection/enforcement")
+
+	// One real DB partial follows real HY2 replacement. The same fault also
+	// fails the one controlled restore; later ticks may not retry that window.
+	expiresAt := time.Now().Add(3 * time.Second)
+	if _, err := policies.PutClientPolicy(ctx, controllertraffic.GlobalClientPolicy{ClientID: "keep", QuotaBytes: 1 << 30, Enabled: true, ExpiresAt: &expiresAt}); err != nil {
+		t.Fatal(err)
+	}
+	push()
+	if _, err := db.Exec(`CREATE TRIGGER reject_keep_limit BEFORE UPDATE ON enforcement_states WHEN NEW.scope_type='client' AND NEW.scope_id='keep' AND NEW.allowed=0 BEGIN SELECT RAISE(FAIL,'deliberate-limits-failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	var partial string
+	pushWait(t, func() bool {
+		raw, err := os.ReadFile(agentLog)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, line := range strings.Split(string(raw), "\n") {
+			if strings.Contains(line, "NODE_TRAFFIC_CYCLE phase=enforcement") && strings.Contains(line, "deliberate-limits-failure") {
+				partial = line
+				return true
+			}
+		}
+		return false
+	})
+	if !strings.Contains(partial, "replace_hysteria_users") || !strings.Contains(partial, "Recorded:[{") || !strings.Contains(partial, "recovery_restored=false") || !strings.Contains(partial, "recovery_phase=enforcement") || strings.Count(partial, "deliberate-limits-failure") < 2 {
+		t.Fatal("actual partial/recovery report or causes incomplete", partial)
+	}
+	for _, id := range []string{"drop", "expires"} {
+		if _, err := enforcement.NewEnforcementRepo(db).Get(counters.TrafficScope{Type: "client", ID: id}); err != nil {
+			t.Fatal("partial lost already written rows", err)
 		}
 	}
+	blockedBoot, err := xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	blockedCounter, _ := repo.Get(scope)
+	if _, err := db.Exec(`DROP TRIGGER reject_keep_limit`); err != nil {
+		t.Fatal(err)
+	}
+	if response := trafficCommand(t, socket, "deploy.apply", map[string]string{"bundle_path": filepath.Join(root, "absent-blocked.json")}); response.OK {
+		t.Fatal("blocked independent precondition unexpectedly succeeded")
+	}
+	time.Sleep(650 * time.Millisecond)
+	boot, err := xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+	afterBlocked, _ := repo.Get(scope)
+	if err != nil || boot != blockedBoot || afterBlocked != blockedCounter {
+		t.Fatal("failed restore window retried automatically")
+	}
+	t.Log("actual HY2/DB partial preserved actions/rows/two causes; failed single restore stopped subsequent ticks")
+	if _, err := policies.PutClientPolicy(ctx, controllertraffic.GlobalClientPolicy{ClientID: "keep", QuotaBytes: 1 << 30, Enabled: true}); err != nil {
+		t.Fatal(err)
+	}
+	push()
+	round()
+	// A rejected independent request cannot borrow the successful receipt.
+	rejected := trafficCommand(t, socket, "deploy.apply", map[string]string{"bundle_path": filepath.Join(root, "absent.json")})
+	var rejectedApply runtimeApplyEvidence
+	if err := json.Unmarshal(rejected.Data, &rejectedApply); err != nil {
+		t.Fatal(err)
+	}
+	if rejected.OK || rejected.Error == nil || rejectedApply.Apply.Status != "failed" || rejectedApply.Apply.RuntimeState != "unknown" || rejectedApply.Apply.RunningRevisionID != "" || rejectedApply.Enforcement.Complete || rejectedApply.FailurePhase != "read" {
+		t.Fatalf("independent rejection borrowed previous runtime: %s", rejected.Data)
+	}
+	t.Log("independent rejected Apply retained failed/unknown/empty running ID and original safe wire")
+	// Publish the most recent B decisions and explicit A, then stop Controller.
+	beforeOffline, _ := repo.Get(scope)
+	quotaBytes := beforeOffline.CycleUsage + 32768
+	if _, err := policies.PutNodeQuota(ctx, controllertraffic.NodeQuotaPolicy{NodeID: nodeID, QuotaBytes: quotaBytes, Mode: trafficpolicy.NodeUsageModeSumInOut}); err != nil {
+		t.Fatal(err)
+	}
+	expiresAt = time.Now().Add(4 * time.Second)
+	if _, err := policies.PutClientPolicy(ctx, controllertraffic.GlobalClientPolicy{ClientID: "expires", QuotaBytes: 1 << 30, Enabled: true, ExpiresAt: &expiresAt}); err != nil {
+		t.Fatal(err)
+	}
+	latest := push()
+	got, err := enableVLESSRoundTrip(vless, "33333333-3333-4333-8333-333333333333", echo, payload)
+	if err != nil || !bytes.Equal(got, payload) {
+		t.Fatal("pre-expiry VLESS source auth", err)
+	}
+	trafficHY2(t, root, binaryPath, hPort, "private-expires", pin, echo, payload, true)
+	stopCenter()
+	if err := <-centerDone; err != nil {
+		t.Fatal(err)
+	}
+	stopCenter = nil
+	beforeOffline, _ = repo.Get(scope)
+	round()
+	pushWait(t, func() bool {
+		row, err := repo.Get(scope)
+		return err == nil && row.CycleUsage > beforeOffline.CycleUsage
+	})
+	users := xray.NewUserProvider(apiAddress)
+	pushWait(t, func() bool {
+		for _, tag := range []string{"v", "h"} {
+			actual, err := users.GetInboundUserEmails(ctx, tag)
+			if err != nil || len(actual) != 1 || actual[0] != "keep@stats.test" {
+				return false
+			}
+		}
+		return true
+	})
+	for _, denied := range []struct{ uuid, auth string }{
+		{"22222222-2222-4222-8222-222222222222", "private-drop"},
+		{"33333333-3333-4333-8333-333333333333", "private-expires"},
+	} {
+		if _, err := enableVLESSRoundTrip(vless, denied.uuid, echo, payload); err == nil {
+			t.Fatal("B/expiry denied VLESS authenticated")
+		}
+		trafficHY2(t, root, binaryPath, hPort, denied.auth, pin, echo, payload, false)
+	}
+	round()
+	t.Log("Controller stopped; real Stats persisted; most recent B and local expiry denied both protocols while keep authenticated")
+	// Real traffic alone reaches A. No counter or cycle reset is used.
+	for i := 0; i < 30; i++ {
+		before, err := repo.Get(scope)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if before.CycleUsage >= quotaBytes {
+			break
+		}
+		got, err := enableVLESSRoundTrip(vless, "11111111-1111-4111-8111-111111111111", echo, payload)
+		if err != nil || !bytes.Equal(got, payload) {
+			t.Fatal("pre-A VLESS", err)
+		}
+		pushWait(t, func() bool { row, err := repo.Get(scope); return err == nil && row.CycleUsage > before.CycleUsage })
+	}
+	pushWait(t, func() bool {
+		row, err := enforcement.NewEnforcementRepo(db).Get(scope)
+		return err == nil && !row.Allowed && row.Reason == "node_quota"
+	})
+	atA, _ := repo.Get(scope)
+	if atA.CycleUsage < quotaBytes {
+		t.Fatal("A reached without real cumulative traffic")
+	}
+	for _, tag := range []string{"v", "h"} {
+		if _, err := users.GetInboundUserEmails(ctx, tag); err == nil {
+			t.Fatal("A left business handler active", tag)
+		}
+	}
+	if _, err := enableVLESSRoundTrip(vless, "11111111-1111-4111-8111-111111111111", echo, payload); err == nil {
+		t.Fatal("A accepted VLESS")
+	}
+	trafficHY2(t, root, binaryPath, hPort, "private-keep", pin, echo, payload, false)
+	trafficSnapshot(t, socket)
+	sshClient, err := ssh.Dial("tcp", remote.listener.Addr().String(), &ssh.ClientConfig{User: "root", Auth: []ssh.AuthMethod{ssh.Password(pushSSHPassword)}, HostKeyCallback: ssh.FixedHostKey(remote.hostKey), Timeout: 3 * time.Second})
+	if err != nil {
+		t.Fatal("A removed management SSH", err)
+	}
+	session, err := sshClient.NewSession()
+	if err != nil {
+		t.Fatal(err)
+	}
+	management, err := session.Output("xnode snapshot --json")
+	session.Close()
+	sshClient.Close()
+	if err != nil || !bytes.Contains(management, []byte("snapshot.xui/v1")) {
+		t.Fatal("management SSH snapshot", err)
+	}
+	retainedPath := filepath.Join(dbPath+".bundles", hex.EncodeToString([]byte(latest.RevisionID))+".json")
+	applied := trafficCommand(t, socket, "deploy.apply", map[string]string{"bundle_path": retainedPath})
+	var restricted runtimeApplyEvidence
+	if err := json.Unmarshal(applied.Data, &restricted); err != nil {
+		t.Fatal(err)
+	}
+	if !applied.OK || !restricted.Enforcement.Complete {
+		t.Fatalf("independent Apply under A failed: %s", applied.Data)
+	}
+	for _, tag := range []string{"v", "h"} {
+		if _, err := users.GetInboundUserEmails(ctx, tag); err == nil {
+			t.Fatal("independent Apply ignored current A", tag)
+		}
+	}
+	t.Logf("offline A reached by real traffic cycle=%d quota=%d; all business handlers removed, API/SSH retained, new Apply reapplied A", atA.CycleUsage, quotaBytes)
+	// Neither persisted rows nor an old generation can create a new receipt
+	// without the original full source and the seven-field current policy.
+	beforeUnavailable, _ := repo.Get(scope)
+	finishAgent()
+	if err := os.Rename(retainedPath, retainedPath+".held"); err != nil {
+		t.Fatal(err)
+	}
+	oldBoot, _ = xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+	startAgent()
+	time.Sleep(650 * time.Millisecond)
+	boot, err = xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+	if err != nil || boot != oldBoot {
+		t.Fatal("missing source inherited receipt or rebuilt")
+	}
+	trafficSnapshot(t, socket)
+	if err := os.Rename(retainedPath+".held", retainedPath); err != nil {
+		t.Fatal(err)
+	}
+	policyRepo := statepolicy.NewRepository(db)
+	fullPolicy, err := policyRepo.CurrentTrafficPolicy(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacy := trafficpolicy.TrafficPolicyDocument{NodeUsageMode: fullPolicy.NodeUsageMode, ClientIdentities: fullPolicy.ClientIdentities, InboundIdentities: fullPolicy.InboundIdentities, OutboundIdentities: fullPolicy.OutboundIdentities}
+	if err := policyRepo.ReplaceCurrentTrafficPolicy(ctx, legacy); err != nil {
+		t.Fatal(err)
+	}
+	finishAgent()
+	startAgent()
+	time.Sleep(650 * time.Millisecond)
+	boot, err = xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+	if err != nil || boot != oldBoot {
+		t.Fatal("legacy policy inherited receipt or rebuilt")
+	}
+	trafficSnapshot(t, socket)
+	afterUnavailable, _ := repo.Get(scope)
+	if afterUnavailable != beforeUnavailable {
+		t.Fatal("unavailable runtime changed cumulative/raw counter")
+	}
+	applied = trafficCommand(t, socket, "deploy.apply", map[string]string{"bundle_path": retainedPath})
+	if !applied.OK {
+		t.Fatalf("independent Apply unavailable: %s", applied.Data)
+	}
+	pushWait(t, func() bool {
+		boot, err := xray.NewRuntimeStatusProvider().GetXrayBootID(ctx)
+		return err == nil && boot != oldBoot
+	})
+	t.Log("missing original source and old four fields stayed unavailable without fake receipt; snapshot and independent full Apply remained usable")
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	// Cancel while the real accepted Apply owns an installation, then wait for
+	// production handler/owner drainage before considering the process closed.
+	os.Remove(filepath.Join(root, "stop-entered"))
+	pushWriteFile(t, filepath.Join(root, "hold-stop"), nil)
+	t.Cleanup(func() { os.Remove(filepath.Join(root, "hold-stop")) })
+	inflight, err := net.DialTimeout("unix", socket, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer inflight.Close()
+	inflight.SetDeadline(time.Now().Add(12 * time.Second))
+	requestPayload, _ := json.Marshal(map[string]string{"bundle_path": retainedPath})
+	if err := json.NewEncoder(inflight).Encode(command.CommandRequest{SchemaVersion: command.SchemaVersionV1, RequestID: "exit-apply", Command: "deploy.apply", Payload: requestPayload}); err != nil {
+		t.Fatal(err)
+	}
+	pushWait(t, func() bool { _, err := os.Stat(filepath.Join(root, "stop-entered")); return err == nil })
+	finishAgent()
+	os.Remove(filepath.Join(root, "hold-stop"))
+	reopened, err := statecore.OpenStateDB(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := counters.NewCounterRepo(reopened).Get(scope); err != nil {
+		t.Fatal(err)
+	}
+	reopened.Close()
+	t.Log("production SIGTERM exit drained owner/handlers, removed process/socket and left durable Node DB reopenable")
 }
 
 func trafficEcho(t *testing.T) string {
@@ -353,10 +666,17 @@ func trafficHY2(t *testing.T, root, binary string, serverPort int, auth, pin, ec
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := filepath.Join(root, "hy-client.json")
-	pushWriteFile(t, path, raw)
+	fixture, err := os.CreateTemp(root, "hy-client-*.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := fixture.Name()
+	if _, err := fixture.Write(raw); err != nil {
+		t.Fatal(err)
+	}
+	fixture.Close()
 	proc := exec.Command(binary, "run", "-config", path)
-	logs, err := os.Create(filepath.Join(root, "hy-client.log"))
+	logs, err := os.Create(path + ".log")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -496,15 +816,13 @@ func pushWriteFile(t *testing.T, path string, data []byte) {
 const pushSSHPassword = "private-test-ssh-input"
 
 type pushSSHServer struct {
-	listener                    net.Listener
-	config                      *ssh.ServerConfig
-	hostKey                     ssh.PublicKey
-	root                        string
-	mu                          sync.Mutex
-	conns                       []net.Conn
-	applies, snapshots, uploads int
-	dropNext                    bool
-	wg                          sync.WaitGroup
+	listener net.Listener
+	config   *ssh.ServerConfig
+	hostKey  ssh.PublicKey
+	root     string
+	mu       sync.Mutex
+	conns    []net.Conn
+	wg       sync.WaitGroup
 }
 
 func pushStartSSH(t *testing.T, root string) *pushSSHServer {
@@ -591,21 +909,12 @@ func (s *pushSSHServer) session(channel ssh.Channel, requests <-chan *ssh.Reques
 		}
 		_ = request.Reply(true, nil)
 		var process *exec.Cmd
-		drop := false
 		switch {
 		case payload.Command == "mkdir -p -- /var/lib/xui/inbox":
 			process = exec.Command("mkdir", "-p", "--", filepath.Join(s.root, "var/lib/xui/inbox"))
 		case payload.Command == "xnode snapshot --json":
-			s.mu.Lock()
-			s.snapshots++
-			s.mu.Unlock()
 			process = exec.Command("chroot", s.root, "/usr/local/bin/xnode", "snapshot", "--json")
 		case strings.HasPrefix(payload.Command, "xnode deploy apply --json --bundle '"):
-			s.mu.Lock()
-			s.applies++
-			drop = s.dropNext
-			s.dropNext = false
-			s.mu.Unlock()
 			path := strings.TrimSuffix(strings.TrimPrefix(payload.Command, "xnode deploy apply --json --bundle '"), "'")
 			// SFTP and the SSH command use the canonical Node path. RunAgent
 			// runs outside the private CLI chroot, so forward that uploaded
@@ -618,9 +927,6 @@ func (s *pushSSHServer) session(channel ssh.Channel, requests <-chan *ssh.Reques
 		var stdout, stderr bytes.Buffer
 		process.Stdout, process.Stderr = &stdout, &stderr
 		err := process.Run()
-		if drop {
-			return
-		} // completed actual execution; no response or exit-status
 		_, _ = channel.Write(stdout.Bytes())
 		_, _ = channel.Stderr().Write(stderr.Bytes())
 		status := uint32(0)
@@ -644,11 +950,6 @@ type pushDisk struct{ server *pushSSHServer }
 func (d pushDisk) Filewrite(request *sftp.Request) (io.WriterAt, error) {
 	path := filepath.Join(d.server.root, strings.TrimPrefix(request.Filepath, "/"))
 	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
-	if err == nil {
-		d.server.mu.Lock()
-		d.server.uploads++
-		d.server.mu.Unlock()
-	}
 	return file, err
 }
 func (s *pushSSHServer) close() {
@@ -714,6 +1015,9 @@ elif cmd=='start':
    s=socket.create_connection((host,int(port)),.05);s.close();(r/'pid').write_text(str(process.pid));sys.exit(0)
   except OSError: time.sleep(.01)
  process.kill();sys.exit(9)
+elif cmd=='restart':
+ subprocess.run([sys.argv[0],'stop'],check=True)
+ subprocess.run([sys.argv[0],'start'],check=True)
 else: sys.exit(11)
 `
 	for _, tool := range []string{"systemctl", "busctl"} {
@@ -867,4 +1171,42 @@ func enableVLESSRoundTrip(endpoint, id, destination string, payload []byte) ([]b
 		return nil, err
 	}
 	return response, nil
+}
+
+type runtimeApplyEvidence struct {
+	Apply        bundle.ApplyResult `json:"apply"`
+	Enforcement  quota.ApplyReport  `json:"enforcement"`
+	FailurePhase string             `json:"failure_phase"`
+}
+
+func trafficCommand(t *testing.T, socket, name string, payload any) command.CommandResponse {
+	t.Helper()
+	c, err := net.DialTimeout("unix", socket, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	c.SetDeadline(time.Now().Add(12 * time.Second))
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.NewEncoder(c).Encode(command.CommandRequest{SchemaVersion: command.SchemaVersionV1, RequestID: "traffic-proof", Command: name, Payload: raw}); err != nil {
+		t.Fatal(err)
+	}
+	var response command.CommandResponse
+	if err := json.NewDecoder(bufio.NewReader(c)).Decode(&response); err != nil {
+		t.Fatal(err)
+	}
+	return response
+}
+func trafficSnapshot(t *testing.T, socket string) {
+	t.Helper()
+	response := trafficCommand(t, socket, "snapshot", map[string]any{})
+	var data struct {
+		SchemaVersion string `json:"schema_version"`
+	}
+	if !response.OK || json.Unmarshal(response.Data, &data) != nil || data.SchemaVersion != "snapshot.xui/v1" {
+		t.Fatal("production snapshot unavailable")
+	}
 }

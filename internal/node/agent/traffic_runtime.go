@@ -67,6 +67,9 @@ func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundl
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
+	if err := ctx.Err(); err != nil {
+		return stoppedTrafficApply(err)
+	}
 	call := trafficApplyCall{ctx: ctx, path: path, result: make(chan trafficApplyResult, 1)}
 	select {
 	case o.calls <- call:
@@ -102,10 +105,18 @@ func (o *trafficRuntime) run(ctx context.Context) {
 	blocked := false
 	lastUnavailable := ""
 	for {
+		if ctx.Err() != nil {
+			return
+		}
 		select {
 		case <-ctx.Done():
 			return
 		case call := <-o.calls:
+			if ctx.Err() != nil {
+				result, err := stoppedTrafficApply(ctx.Err())
+				call.result <- trafficApplyResult{result: result, err: err}
+				return
+			}
 			window = nil
 			callCtx, cancel := context.WithCancel(ctx)
 			stop := context.AfterFunc(call.ctx, cancel)
@@ -115,7 +126,11 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			result, err := o.apply.Apply(callCtx, call.path)
 			stop()
 			cancel()
-			blocked = err != nil && result.Outcome.Recovery != nil && !result.Outcome.Recovery.Restored
+			if err == nil {
+				blocked = false
+			} else if result.Outcome.Recovery != nil {
+				blocked = !result.Outcome.Recovery.Restored
+			}
 			if err == nil {
 				source, _, pairErr := o.pairedSource(ctx)
 				if pairErr == nil {
