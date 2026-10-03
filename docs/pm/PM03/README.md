@@ -103,6 +103,12 @@
 - 断连要保留真实执行结果或未知状态；上层用 PM09读取实际运行配置标识核对，不能把传输成功当应用成功，也不自动重放危险操作。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；普通工具、连接实现和生命周期细节由 PM在已知合同内收敛。
 
+## 当前能力任务 #1813
+
+唯一 [Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)，tracking #269。Integrating PM03-1813负责同一产品PR；已核正式PM thread `01a100ae-4e18-70e3-9403-830eecf1a3d9` / 首turn `01a100ae-4f11-7753-8454-999b101e2996` 为Astra/medium、never/full、root自有环境，assigned分支及基线匹配。唯一Worker待冻结提交后启动，真实回执记录tracking。
+
+目标是已有Node/SSH→HTTP Task→节点校验固定公开发行→同源canonical配置/稳定身份/原新counter→真实Core/Agent启动→fresh health/snapshot→Task终态。只完成管理接管，不生成业务Draft/A/B、不Push、不冒业务revision/限制Complete；未知安装不覆盖、不自动重放。必要跨域授权与精确catalog字段见唯一任务，永久owner不变。PM执行正式发行与固定head独立验收，真实systemd尚待证明；构建或202不算交付。
+
 ## 当前状态
 
 2026-09-14 在文档总分支基线 `582551d0` 核对代码与 GitHub；下列“已交付”只指相应接口和消费者，不代表完整产品验收。
