@@ -74,6 +74,9 @@ func (s *ClientResetService) HandleTask(ctx context.Context, task contracttask.T
 		if err := json.Unmarshal(task.Payload, &result); err != nil {
 			return err
 		}
+		if result.ResetCommitted != nil && !*result.ResetCommitted {
+			result.ResetCommitted = nil
+		}
 		result.Outcome, result.ErrorCode = "unknown", "traffic.reset_input_unavailable"
 		return errors.Join(errors.New("client reset input unavailable"), s.persist(ctx, task.ID, result))
 	}
@@ -89,6 +92,9 @@ func (s *ClientResetService) HandleTask(ctx context.Context, task contracttask.T
 	}
 	if _, err := s.clients.Get(ctx, result.ClientID); err != nil {
 		result.ResetCommitted = &notCommitted
+		if ctx.Err() != nil {
+			return fail("cancelled", "traffic.reset_cancelled", err)
+		}
 		return fail("reset_failed", "traffic.reset_client_unavailable", err)
 	}
 	if err := s.persist(ctx, task.ID, result); err != nil {

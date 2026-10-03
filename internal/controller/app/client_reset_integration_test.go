@@ -14,9 +14,11 @@ import (
 	contribution "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/controller/clients"
 	"github.com/wcyws/xui/internal/controller/httpapi"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
 	traffic "github.com/wcyws/xui/internal/controller/traffic"
 )
 
@@ -138,10 +140,6 @@ func TestClientResetProductionComposition(t *testing.T) {
 	if _, err := db.Exec(`CREATE TRIGGER reset_failure BEFORE UPDATE OF cycle_uplink ON client_traffic_usage BEGIN SELECT RAISE(ABORT,'private cause'); END`); err != nil {
 		t.Fatal(err)
 	}
-	seed.Clients = seed.Clients[:1]
-	seed.Clients[0].UplinkTotal = 70
-	// Ingest before enabling the trigger on the next test would also touch cycle;
-	// use the existing zero cycle to prove the failed mutation remains unconfirmed.
 	a := resetHTTP(t, router, id, 202)
 	terminal, result = resetWait(t, tasks, a.ID)
 	if terminal.Status != task.StatusFailed || result.Outcome != "reset_failed" || result.ResetCommitted != nil || result.Sync != nil || result.ErrorCode != "traffic.client_cycle_reset_failed" {
@@ -224,3 +222,83 @@ func TestClientResetRecoveryNeverReplays(t *testing.T) {
 type resetRecoveryServer struct{ check func(http.Handler) }
 
 func (s *resetRecoveryServer) Start(_ context.Context, h http.Handler) error { s.check(h); return nil }
+
+func TestClientResetShutdownCancelsQueuedMutation(t *testing.T) {
+	ctx := context.Background()
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.connectionManager.Close()
+	if _, err := c.Services.ClientCreator.CreateClient(ctx, clients.GlobalClient{ID: "cancelled", Name: "cancelled", Email: "cancelled", VLESSUUID: "uuid", HY2Auth: "auth", XrayUserStatIdentity: "stat"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`INSERT INTO client_traffic_usage VALUES ('cancelled',50,80,20,30,?)`, time.Now().UTC().Format(time.RFC3339Nano)); err != nil {
+		t.Fatal(err)
+	}
+	// The shared runner's preceding accepted task holds the queue until shutdown.
+	// Its cancellation is real; it returns no simulated business result.
+	registry := domaintasks.NewHandlerRegistry()
+	started := make(chan struct{})
+	if err := registry.RegisterHandler("test.shutdown.gate", func(ctx context.Context, _ task.Task) error { close(started); <-ctx.Done(); return ctx.Err() }); err != nil {
+		t.Fatal(err)
+	}
+	r := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	dispatcher := domaintasks.NewDispatcher(domaintasks.NewTaskRunner(r, registry))
+	service := traffic.NewClientResetService(storeclients.NewRepository(db, storecore.NewTransactor(db)), storetraffic.NewContributionRepository(db), traffic.NewEligibilitySynchronizer(traffic.NewClientEligibilityService(storetraffic.NewRepository(db), storetraffic.NewContributionRepository(db)), traffic.NewClientNodeReader(storeclients.NewRepository(db, storecore.NewTransactor(db)), storetraffic.NewContributionRepository(db)), c.connectionManager), domaintasks.NewTaskCreator(r), r, dispatcher)
+	if err := registry.RegisterHandler(traffic.ClientResetTaskKind, service.HandleTask); err != nil {
+		t.Fatal(err)
+	}
+	dispatcher.Start(ctx)
+	if _, err := dispatcher.Enqueue(func() (task.Task, error) {
+		return r.Create(ctx, task.Task{ID: "shutdown-gate", Kind: "test.shutdown.gate", Payload: json.RawMessage(`{}`), Status: task.StatusQueued})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	<-started
+	accepted, err := service.ResetClientTraffic(ctx, "cancelled")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dispatcher.Shutdown()
+	terminal, result := resetWait(t, r, accepted.ID)
+	if terminal.Status != task.StatusFailed || result.Outcome != "cancelled" || result.ResetCommitted == nil || *result.ResetCommitted || result.Sync != nil {
+		t.Fatal("queued cancellation mutated or lost known outcome")
+	}
+	ledger, _ := storetraffic.NewContributionRepository(db).GetClientLedger(ctx, "cancelled")
+	if ledger.Usage.CycleUplink != 20 || ledger.Usage.CycleDownlink != 30 {
+		t.Fatal("cancelled reset erased cycle")
+	}
+}
+
+func TestClientResetUnpersistedCommitRemainsUnknown(t *testing.T) {
+	ctx := context.Background()
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.connectionManager.Close()
+	if _, err := c.Services.ClientCreator.CreateClient(ctx, clients.GlobalClient{ID: "persist-failure", Name: "persist-failure", Email: "persist-failure", VLESSUUID: "uuid", HY2Auth: "auth", XrayUserStatIdentity: "stat"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`INSERT INTO client_traffic_usage VALUES ('persist-failure',50,80,20,30,?)`, time.Now().UTC().Format(time.RFC3339Nano)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER reset_result_failure BEFORE UPDATE OF payload ON tasks WHEN json_extract(NEW.payload,'$.reset_committed') = 1 BEGIN SELECT RAISE(ABORT,'private result failure'); END`); err != nil {
+		t.Fatal(err)
+	}
+	c.dispatcher.Start(ctx)
+	defer c.dispatcher.Shutdown()
+	accepted := resetHTTP(t, httpapi.BuildRouter(c.Services), "persist-failure", 202)
+	r := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	terminal, result := resetWait(t, r, accepted.ID)
+	if terminal.Status != task.StatusFailed || result.Outcome != "resetting" || result.ResetCommitted != nil || result.UsagePresent != nil || result.Sync != nil {
+		t.Fatal("guessed unpersisted commit")
+	}
+	ledger, _ := storetraffic.NewContributionRepository(db).GetClientLedger(ctx, "persist-failure")
+	if ledger.Usage.CycleUplink != 0 || ledger.Usage.CycleDownlink != 0 || ledger.Usage.LifetimeUplink != 50 {
+		t.Fatal("actual commit lost")
+	}
+}
