@@ -38,8 +38,9 @@ INSERT INTO node_ssh_host_keys
 VALUES (?, ?, ?, ?, ?, ?, ?, 1, 1)`
 	updateHostKeySQL = `
 UPDATE node_ssh_host_keys
-SET algorithm = ?, public_key = ?, fingerprint = ?, updated_at = ?
-WHERE node_id = ?`
+SET algorithm = ?, public_key = ?, fingerprint = ?, endpoint = ?, confirmed = 1,
+    trust_version = trust_version + 1, updated_at = ?
+WHERE node_id = ? AND trust_version = ?`
 )
 
 // SaveHostKey performs the first-seen/no-op/confirmation-required decision in
@@ -280,7 +281,7 @@ func (r *Repository) ConfirmHostKey(ctx context.Context, input node.HostKeyRecor
 		if strconv.FormatInt(stored.Version, 10) != expected {
 			return derrors.New(derrors.CodeConflict, "SSH trust changed; test SSH again")
 		}
-		result, err := tx.ExecContext(ctx, `UPDATE node_ssh_host_keys SET algorithm=?, public_key=?, fingerprint=?, endpoint=?, confirmed=1, trust_version=trust_version+1, updated_at=? WHERE node_id=? AND trust_version=?`, input.Algorithm, input.MarshaledPublicKey, input.Fingerprint, input.Endpoint, time.Now().UTC().Format(time.RFC3339Nano), input.NodeID, stored.Version)
+		result, err := tx.ExecContext(ctx, updateHostKeySQL, input.Algorithm, input.MarshaledPublicKey, input.Fingerprint, input.Endpoint, time.Now().UTC().Format(time.RFC3339Nano), input.NodeID, stored.Version)
 		if err != nil {
 			return err
 		}

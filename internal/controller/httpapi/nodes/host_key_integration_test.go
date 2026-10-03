@@ -104,6 +104,13 @@ func TestHTTPSSHTrustFirstLegacyChangedAndCAS(t *testing.T) {
 	if legacy.Trusted.Endpoint != nil || legacy.Trusted.Confirmed {
 		t.Fatal("legacy trust silently inferred")
 	}
+	// Malformed input and a candidate the server does not present cannot change trust.
+	for _, invalid := range []any{nil, map[string]any{"expected_version": 1}, map[string]any{"expected_version": legacy.Trusted.Version, "endpoint": legacy.Observed.Endpoint, "algorithm": legacy.Observed.Algorithm, "fingerprint": legacy.Observed.Fingerprint, "extra": true}} {
+		trustRequest(t, router, "POST", path+"/ssh-host-key/confirm", invalid, 400)
+	}
+	wrongCandidate := trustInput(legacy)
+	wrongCandidate.Fingerprint = "SHA256:expired-candidate"
+	trustRequest(t, router, "POST", path+"/ssh-host-key/confirm", wrongCandidate, 409)
 	authenticated := server.handshakes.Load()
 	trustRequest(t, router, "POST", path+"/ssh-host-key/confirm", trustInput(legacy), 200)
 	if server.handshakes.Load() != authenticated {
@@ -112,11 +119,9 @@ func TestHTTPSSHTrustFirstLegacyChangedAndCAS(t *testing.T) {
 	trustRequest(t, router, "POST", path+"/test-ssh", nil, 200)
 	trustRequest(t, router, "POST", path+"/ssh-host-key/confirm", trustInput(legacy), 409)
 	// A different real SSH endpoint/key requires confirmation, and keeps the old row.
-	second := startHTTPNodeSSHIntegrationServer(t)
-	// Set the key before dialing this server; no connection has yet been accepted.
 	_, private, _ := ed25519.GenerateKey(rand.Reader)
 	signer, _ := ssh.NewSignerFromKey(private)
-	second.config.AddHostKey(signer)
+	second := startHTTPNodeSSHIntegrationServer(t, func(config *ssh.ServerConfig) { config.AddHostKey(signer) })
 	_, secondPortText, _ := net.SplitHostPort(second.listener.Addr().String())
 	secondPort, _ := strconv.Atoi(secondPortText)
 	trustRequest(t, router, "PATCH", path, map[string]any{"ssh_port": secondPort}, 200)

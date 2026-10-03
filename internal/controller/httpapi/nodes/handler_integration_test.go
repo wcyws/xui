@@ -410,7 +410,7 @@ type httpNodeSSHIntegrationServer struct {
 	closeOnce sync.Once
 }
 
-func startHTTPNodeSSHIntegrationServer(t *testing.T) *httpNodeSSHIntegrationServer {
+func startHTTPNodeSSHIntegrationServer(t *testing.T, configure ...func(*ssh.ServerConfig)) *httpNodeSSHIntegrationServer {
 	t.Helper()
 	seed := make([]byte, ed25519.SeedSize)
 	for index := range seed {
@@ -429,6 +429,9 @@ func startHTTPNodeSSHIntegrationServer(t *testing.T) *httpNodeSSHIntegrationServ
 		},
 	}
 	config.AddHostKey(signer)
+	for _, setup := range configure {
+		setup(config)
+	}
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatalf("Listen() error = %v", err)

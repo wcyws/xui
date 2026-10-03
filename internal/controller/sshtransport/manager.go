@@ -35,8 +35,8 @@ type ConnectionAuthResolver interface {
 // ConnectionManager owns the published per-node SSH connections.
 //
 // The cache is deliberately private: publishing and replacing connections are
-// separate lifecycle work. CloseConnection only removes an exact cached entry
-// and closes the detached connection.
+// separate lifecycle work. CloseConnection invalidates the exact Node generation
+// and closes its detached connection.
 type ConnectionManager struct {
 	mu              sync.Mutex
 	cache           map[string]*SSHConnection
@@ -192,7 +192,8 @@ func (m *ConnectionManager) GetConnection(ctx context.Context, nodeID string) (*
 		}
 		return nil, newGetConnectionError(domainerrors.CodeConflict, "SSH connection state changed; retry explicitly", "publish", nodeID)
 	}
-	if published := m.cache[nodeID]; published != nil {
+	published := m.cache[nodeID]
+	if published != nil && m.snapshots[nodeID] == current {
 		m.mu.Unlock()
 		_ = connection.Close()
 		return published, nil
@@ -201,6 +202,9 @@ func (m *ConnectionManager) GetConnection(ctx context.Context, nodeID string) (*
 	m.snapshots[nodeID] = current
 	m.connectCount++
 	m.mu.Unlock()
+	if published != nil {
+		_ = published.Close()
+	}
 	return connection, nil
 }
 

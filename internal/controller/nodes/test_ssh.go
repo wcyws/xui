@@ -63,19 +63,20 @@ type SSHTestResult struct {
 
 // NodeSSHTester runs the fixed read-only SSH readiness commands through a
 // caller-owned C05-F04 runner. It owns no Node, credential, host-key, or
-// transport lifecycle.
+// transport lifecycle; the injected closer invalidates its per-Node cache.
 type NodeSSHTester struct {
 	runner SSHCommandRunner
 	closer NodeConnectionCloser
 }
 
-// NewNodeSSHTester binds the caller-owned C05-F04 runner.
+// NewNodeSSHTester binds the caller-owned runner and fresh-test invalidation seam.
 func NewNodeSSHTester(runner SSHCommandRunner, closer NodeConnectionCloser) *NodeSSHTester {
 	return &NodeSSHTester{runner: runner, closer: closer}
 }
 
 // TestNodeSSH verifies one exact persisted Node through the C05-F04 Run seam.
-// It first executes true, then uname, then cat /etc/os-release, passing nil
+// It first invalidates cached/in-flight connections, then executes true, uname,
+// and cat /etc/os-release, passing nil
 // stdin to every call and stopping at the first failure.
 func (p *NodeSSHTester) TestNodeSSH(ctx context.Context, nodeID string) (SSHTestResult, error) {
 	if ctx == nil {

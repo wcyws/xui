@@ -744,7 +744,7 @@ type managerSSHServer struct {
 	closeOnce    sync.Once
 }
 
-func startManagerSSHServer(t *testing.T, password []byte) *managerSSHServer {
+func startManagerSSHServer(t *testing.T, password []byte, configure ...func(*ssh.ServerConfig)) *managerSSHServer {
 	t.Helper()
 	hostSigner, err := ssh.NewSignerFromKey(fixturePrivateKey(0x21))
 	if err != nil {
@@ -760,6 +760,9 @@ func startManagerSSHServer(t *testing.T, password []byte) *managerSSHServer {
 		},
 	}
 	config.AddHostKey(hostSigner)
+	for _, setup := range configure {
+		setup(config)
+	}
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatalf("Listen() error = %v", err)
@@ -871,14 +874,15 @@ func (r *recordingManagerHostKeyRepository) ReadSSHTrust(ctx context.Context, id
 }
 
 func TestConnectionManagerInvalidationRejectsLateDialAndOldCache(t *testing.T) {
-	server := startManagerSSHServer(t, []byte("manager-password"))
 	authStarted, releaseAuth := make(chan struct{}), make(chan struct{})
-	original := server.config.PasswordCallback
 	var once sync.Once
-	server.config.PasswordCallback = func(meta ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
-		once.Do(func() { close(authStarted); <-releaseAuth })
-		return original(meta, password)
-	}
+	server := startManagerSSHServer(t, []byte("manager-password"), func(config *ssh.ServerConfig) {
+		original := config.PasswordCallback
+		config.PasswordCallback = func(meta ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
+			once.Do(func() { close(authStarted); <-releaseAuth })
+			return original(meta, password)
+		}
+	})
 	db, node, manager := newRealManager(t, server, "late-dial")
 	defer manager.Close()
 	done := make(chan error, 1)
