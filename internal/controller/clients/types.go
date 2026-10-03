@@ -45,3 +45,9 @@ type ClientUpdate struct {
 	Client          GlobalClient
 	AffectedNodeIDs []string
 }
+
+// DeleteReport describes the committed identity deletion and its prior bindings.
+type DeleteReport struct {
+	ClientID        string
+	AffectedNodeIDs []string
+}
