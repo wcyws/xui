@@ -65,11 +65,11 @@
 | Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler 本列表服务复用同DB的现clientRepository。 |
 | Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 同一Node repository/HostKeyProvider/共享SSH manager注入PM02 HostKeyConfirmer；SSH tester绑定fresh测试准备。 同一Task repo/registry/runner/Dispatcher装配ClientResetService与Services.ClientTrafficResetter，exact client.traffic.reset注册。 |
 | Caller / actor | process entrypoint / container lifecycle |
-| Calls | C06-F02;C09-F12;C23-F08 |
-| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 #1825在现clientRepository上构造NewClientListReader并注入Services.ClientListReader，只组装纯读列表，无新DB/迁移/资源或后台消费者。 #1829以同库Client/Contribution repositories、现F12和原TaskCreator/store/Dispatcher构造reset域；F12同一无状态实例供策略setter与reset，不启动第二Dispatcher或后台消费者。 |
+| Calls | C06-F02;C09-F12;C23-F08;C23-F04;C23-F06 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 #1825在现clientRepository上构造NewClientListReader并注入Services.ClientListReader，只组装纯读列表，无新DB/迁移/资源或后台消费者。 #1829以同库Client/Contribution repositories、现F12和原TaskCreator/store/Dispatcher构造reset域；F12同一无状态实例供策略setter与reset，不启动第二Dispatcher或后台消费者。 本次同NodeRepo/SSH/Task registry/单Dispatcher注入NodeTrafficReader及NodeResetService。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
 | Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 列表最小同DB HTTP创建/读取/重开与嵌入SPA consumer见PM04 #1825任务。 正常嵌入SPA/HTTP/SQLite新增链已亲验通过，见[PM04 #1825独立验收](../pm/PM04/workers/client-list-workspace.md#pm独立验收与交付)。 #1829原composition/单Dispatcher/HTTP/真实Core与嵌入SPA及cancel-drain/recovery验证见 docs/pm/PM10/workers/client-b-reset.md。 |
-| Worker task | docs/pm/PM02/workers/node-onboarding.md |
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## C00-F05 — `StartController(ctx, controller)`
 
@@ -81,11 +81,11 @@
 | Input | caller-owned context、*Controller（HTTP/HTTPS coordinator；polling optional） |
 | Output | error（阻塞至 context cancellation 或 listener hard failure） |
 | Caller / actor | process entrypoint / container lifecycle |
-| Calls | C02-F01;C22-F01;C19-F04;C06-F03;C23-F08 |
-| State / side effect | Controller进程先分别执行Push/Bootstrap/Client B reset RecoverInterrupted，再一次Start共享Dispatcher；只分类各自旧queued/running为unknown，不重放。reset已确认中心提交与已知sync保留，未确认为null；退出取消排空该Dispatcher后关SSH，caller随后关DB。optional polling及HTTP/HTTPS边界保持。 |
+| Calls | C02-F01;C22-F01;C19-F04;C06-F03;C23-F08;C23-F06 |
+| State / side effect | Controller进程先分别执行Push/Bootstrap/Client B reset RecoverInterrupted，再一次Start共享Dispatcher；只分类各自旧queued/running为unknown，不重放。reset已确认中心提交与已知sync保留，未确认为null；退出取消排空该Dispatcher后关SSH，caller随后关DB。optional polling及HTTP/HTTPS边界保持。 本次在同一Dispatcher Start前分类旧node.traffic.reset queued/running为failed/unknown，保已知收到事实，不重放；排空后才关SSH/DB。 |
 | Result / debug | APP_START；polling 缺失或初始化失败仅记录 APP_COMPONENT_UNAVAILABLE 且不阻断 listener；listener hard failure 取消 sibling 并保留 cause |
 | Minimal verification | #1456 PM fixed 96940303真实runController两Node默认30秒轮次与同步List失败仍可服务HTTP/SPA；现StartController六项定向PASS核nil/typed-nil、失败保cause、listener失败取消和owned SSH关闭；不重跑上游全矩阵。 #1789生产Push场景另核请求结束不取消、重启遗留unknown/无重放与shutdown；取消竞争的真实SQLite定向证据见PM07 task。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 #1829原composition/单Dispatcher/HTTP/真实Core与嵌入SPA及cancel-drain/recovery验证见 docs/pm/PM10/workers/client-b-reset.md。 |
-| Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 
 ## C00-F06 — `Controller context cancellation and bounded shutdown`
@@ -241,7 +241,7 @@
 | Responsibility | 读取节点记录。 |
 | Input | node_id |
 | Output | Node |
-| Caller / actor | C03-F02;C03-F04;C03-F09;C05-F02;C23-F01 |
+| Caller / actor | C03-F02;C03-F04;C03-F09;C05-F02;C23-F01;C23-F04;C23-F06 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_REPO_GET |
@@ -706,8 +706,8 @@
 | Kind / points | repository / 2 |
 | Responsibility | 读取最新快照。 |
 | Input | node_id |
-| Output | NodeSnapshot |
-| Caller / actor | C03-F04;C23-F04;C23-F10;C28-F01 |
+| Output | telemetry.NodeSnapshot{NodeID,State,ObservedAt}；仅Dashboard persisted readiness三字段，不能提供完整Node流量。 |
+| Caller / actor | C03-F04;C23-F10;C28-F01 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | SNAPSHOT_REPO_GET |
@@ -1121,11 +1121,11 @@
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | transport / 3 |
 | Responsibility | 注册 `/api/v1` 和 SPA。 |
-| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 新增Services.NodeHostKeyConfirmer，来自PM02确认service与同源PM03观察seam。 Services.ClientListReader来自同库Client列表服务。 Services.ClientTrafficReader由同库ClientRepository与原ContributionRepository构造。 Services.ClientTrafficResetter由同库reset/Task/F12构造。 |
+| Input | Service 集合，含已构造的 httpapi/drafts.DraftReader、DraftPatcher、DraftCompiler、DraftValidator 与 SPA handler；#1789 NodePusher注入真实Push service。 新增Services.NodeHostKeyConfirmer，来自PM02确认service与同源PM03观察seam。 Services.ClientListReader来自同库Client列表服务。 Services.ClientTrafficReader由同库ClientRepository与原ContributionRepository构造。 Services.ClientTrafficResetter由同库reset/Task/F12构造。 Services.NodeTrafficReader由同NodeRepo/SSH与原parser适配构造，Services.NodeTrafficResetter复用现Task/Dispatcher。 |
 | Output | http.Handler |
 | Caller / actor | C00-F05;C29-F02;C29-F08 |
 | Calls | C06-F09;C06-F07;C06-F08;C23-F03;C23-F01;C21-F06;C25-F02;C25-F06;C25-F08;C25-F09;C25-F10;C26-F09;C27-F01;C27-F02;C27-F03;C27-F04;C18-F01;C18-F02;C18-F08;C02-F08;C02-F09;C02-F10;C02-F11;C02-F12;C02-F13;C02-F14;C02-F15;C02-F16;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F25;C02-F26;C02-F27;C02-F28;C02-F29;C02-F30;C02-F31;C02-F32;C02-F33;C02-F34;C02-F37;C02-F38;C02-F40;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F50;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F56;C02-F57;C02-F58;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F71;C02-F72;C02-F73;C02-F74;C02-F75; C02-F76 |
-| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 四条策略GET/PATCH及精确Bootstrap POST→Services.NodeBootstrapper保持；Bootstrap领域输入/Task交PM03。 本目标新增POST /api/v1/nodes/{id}/ssh-host-key/confirm→PM02域adapter，route count由27变28；四字段输入与safe trust409由Node adapter负责，router不实现信任业务。新thin adapter以具名actor/API导航定位，不新造Function ID。 #1825新增GET /api/v1/clients→NewListHandler(Services.ClientListReader)，route count 28→29；bodyless纯GET及八字段映射由PM04 adapter负责，原创建/精确Get/assign/B与common/SPA保持。 #1827新增GET /api/v1/clients/{id}/traffic→NewClientTrafficHandler(Services.ClientTrafficReader)，route count 29→30；bodyless/DTO/错误交C02-F40，原创建/Get/列表/assign/B、common/SPA保持。 #1829新增bodyless POST clients/{id}/traffic/reset→PM10 NewClientResetHandler(Services.ClientTrafficResetter)，route count30→31；领域mutation和202安全Task交F32/F08，不改原GET/策略/Task/SPA。 |
+| State / side effect | 只做注册/传输适配；GET /api/v1/nodes/{id}/draft 注册 NewGetHandler，PATCH同路径注册 NewPatchHandler，POST /api/v1/nodes/{id}/draft/compile 注册 NewCompileHandler，POST /api/v1/nodes/{id}/draft/validate 注册 NewValidateHandler；读取/初始化交 C02-F17/C10-F01，保存交 C02-F18/C10-F02，纯读编译交 C02-F20/C10-F06，只读模型校验交 C02-F19/C10-F05；保持 API/SPA 分离，不另写 DTO/领域逻辑。 #1789注册POST /api/v1/nodes/{id}/push→NewPushHandler，#1789路由计数21；领域副作用仍由PM07负责。 #1801新增POST /api/v1/clients/{id}/assign→NewAssignHandler(Services.ClientAssigner)，该片路由计数22；其他规划calls保留。 本目标只新增/装配PM10领域GET/PATCH nodes/{id}/traffic-policy与clients/{id}/traffic-policy四路；GET不下发，PATCH返回中心保存与本次同步事实。common envelope、Draft/Node PATCH、Task/Push路由不改。 四条策略GET/PATCH及精确Bootstrap POST→Services.NodeBootstrapper保持；Bootstrap领域输入/Task交PM03。 本目标新增POST /api/v1/nodes/{id}/ssh-host-key/confirm→PM02域adapter，route count由27变28；四字段输入与safe trust409由Node adapter负责，router不实现信任业务。新thin adapter以具名actor/API导航定位，不新造Function ID。 #1825新增GET /api/v1/clients→NewListHandler(Services.ClientListReader)，route count 28→29；bodyless纯GET及八字段映射由PM04 adapter负责，原创建/精确Get/assign/B与common/SPA保持。 #1827新增GET /api/v1/clients/{id}/traffic→NewClientTrafficHandler(Services.ClientTrafficReader)，route count 29→30；bodyless/DTO/错误交C02-F40，原创建/Get/列表/assign/B、common/SPA保持。 #1829新增bodyless POST clients/{id}/traffic/reset→PM10 NewClientResetHandler(Services.ClientTrafficResetter)，route count30→31；领域mutation和202安全Task交F32/F08，不改原GET/策略/Task/SPA。 #1831新增bodyless GET nodes/{id}/traffic→NewNodeTrafficHandler(Services.NodeTrafficReader)、POST nodes/{id}/traffic/reset→NewNodeResetHandler(Services.NodeTrafficResetter)，route count31→33；原parser经composition函数注入避免traffic/telemetry循环依赖，领域读取与reset交F37/F38。 |
 | Result / debug | 启动时打印路由数量 |
 | Minimal verification | 真实Controller注入DraftReader后HTTP GET→F01/F21/F08返回DraftView，首次初始化、已有Draft完整不变、真实绑定及错误持久边界；保留既有PATCH/compile与路由/path/context/SPA/日志计数检查。见PM00 draft-get-composition。 #1789真实生产router HTTP Push 202/Task结果/applied读取验证。 #1801新assign route及原21routes受影响检查、同库生产绑定/编译证明；见PM04任务。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 列表GET注册/原route受影响检查和真实BuildController列表consumer见PM04 #1825任务。 正常嵌入SPA/HTTP/SQLite新增链已亲验通过，见[PM04 #1825独立验收](../pm/PM04/workers/client-list-workspace.md#pm独立验收与交付)。 本片GET注册、计数30及真实同库/嵌入SPA consumer证明见PM10 workers/client-traffic-read.md。 #1829原composition/单Dispatcher/HTTP/真实Core与嵌入SPA及cancel-drain/recovery验证见 docs/pm/PM10/workers/client-b-reset.md。 |
 | Worker task | docs/pm/PM02/workers/node-onboarding.md |
@@ -1140,7 +1140,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F12;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F33;C02-F34;C02-F37;C02-F38;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74 |
+| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F12;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F21;C02-F22;C02-F23;C02-F24;C02-F26;C02-F28;C02-F29;C02-F30;C02-F31;C02-F33;C02-F34;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F57;C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 |
 | Result / debug | API_BAD_JSON |
@@ -1672,14 +1672,14 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | transport / 3 |
 | Responsibility | Return node/inbound/outbound/client counters. |
-| Input | node_id |
-| Output | TrafficView |
-| Caller / actor | C02-F01 |
-| Calls | C23-F04;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Input | GET /api/v1/nodes/{id}/traffic，bodyless，path为精确目标。 |
+| Output | common envelope包裹C23-F04真实NodeTrafficView；保持null/[]/int64/time和安全错误。 |
+| Caller / actor | C02-F01;C29-F02 |
+| Calls | C23-F04;C02-F03 |
+| State / side effect | 薄传输适配，读取无Task或采集/入账；缺身份404，不可达/无可用观察503，内部失败500按现common映射。 |
 | Result / debug | API_TRAFFIC_GET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## C02-F38 — `HandleResetNodeTraffic(w,r)`
 
@@ -1688,14 +1688,14 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | transport / 3 |
 | Responsibility | Reset node cycle. |
-| Input | node_id |
-| Output | Task |
-| Caller / actor | C02-F01 |
-| Calls | C23-F06;C02-F02;C02-F03 |
+| Input | POST /api/v1/nodes/{id}/traffic/reset；bodyless，不解释body ID/scope/flags。 |
+| Output | HTTP202原queued九字段Task；接受不是Node reset或执行完成。 |
+| Caller / actor | C02-F01;C29-F02 |
+| Calls | C23-F06;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_TRAFFIC_NODE_RESET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## C02-F40 — `HandleGetClientTraffic(w,r)`
 
@@ -2652,7 +2652,7 @@
 | Responsibility | 非交互执行，捕获 stdout/stderr/exit code。 |
 | Input | 命令、stdin |
 | Output | CommandResult |
-| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12;C23-F01;C07-F07 |
+| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12;C23-F01;C07-F07;C23-F04;C23-F06 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 记录 command_name，不记录 secret 参数 |
@@ -2668,7 +2668,7 @@
 | Responsibility | 实时流式输出。 |
 | Input | 命令、日志 sink |
 | Output | CommandResult |
-| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C18-F04;C19-F03;C21-F03;C21-F04;C21-F06;C21-F07;C21-F08;C22-F02;C23-F06;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C26-F04;C27-F04 |
+| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C18-F04;C19-F03;C21-F03;C21-F04;C21-F06;C21-F07;C21-F08;C22-F02;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C26-F04;C27-F04 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | Task 页面实时显示 |
@@ -2764,9 +2764,9 @@
 | Responsibility | 持久化 queued 任务。 |
 | Input | 任务类型/节点/payload |
 | Output | Task |
-| Caller / actor | C03-F07;C06-F08;C07-F09;C21-F07;C22-F08;C26-F01;C19-F04;C23-F08 |
+| Caller / actor | C03-F07;C06-F08;C07-F09;C21-F07;C22-F08;C26-F01;C19-F04;C23-F08;C23-F06 |
 | Calls | C01-F27 |
-| State / side effect | 保持单次ID生成/一次repository Create；#1789由caller Dispatcher在创建/挂接私有plan后接受运行，浏览器ctx仅用于创建，执行用进程ctx。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 Client B reset复用CreateTask(kind=client.traffic.reset,nodeID=nil)与原Dispatcher；本函数不执行或解释reset payload。 |
+| State / side effect | 保持单次ID生成/一次repository Create；#1789由caller Dispatcher在创建/挂接私有plan后接受运行，浏览器ctx仅用于创建，执行用进程ctx。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 Client B reset复用CreateTask(kind=client.traffic.reset,nodeID=nil)与原Dispatcher；本函数不执行或解释reset payload。 本次复用kind=node.traffic.reset、明确node_id；不解释/执行payload。 |
 | Result / debug | TASK_CREATED只记录opaque task_id；返回完整持久queued Task，本函数不启动执行。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
 | Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
@@ -2799,8 +2799,8 @@
 | Input | task_id |
 | Output | Task |
 | Caller / actor | C00-F05 / process Dispatcher |
-| Calls | C01-F28;C01-F29;C19-F04;C07-F09;C23-F08 |
-| State / side effect | 读取queued Task并执行exact kind注册handler一次；handler可更新安全payload/phase/progress，runner再读最新行写success或failed终态。执行使用进程ctx；取消后仍完成持久收尾，保handler与写库cause，不负责重放或伪造Node成功。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 Client B reset exact kind由注册域handler处理，仅该域admission允许执行；共享runner不变。 |
+| Calls | C01-F28;C01-F29;C19-F04;C07-F09;C23-F08;C23-F06 |
+| State / side effect | 读取queued Task并执行exact kind注册handler一次；handler可更新安全payload/phase/progress，runner再读最新行写success或failed终态。执行使用进程ctx；取消后仍完成持久收尾，保handler与写库cause，不负责重放或伪造Node成功。 Bootstrap复用原Task/registry/runner与单Dispatcher：exact node.bootstrap handler，安全payload/phase持久后原终态收尾；wire/schema不变。 Client B reset exact kind由注册域handler处理，仅该域admission允许执行；共享runner不变。 本次按现registry运行C23-F06；无当前进程admission不执行旧reset。 |
 | Result / debug | 持久状态 queued/running/success/failed；HTTP adapter 将 success 映射为 succeeded。启动识别中断任务不自动重放副作用，结果未知先核对。 |
 | Minimal verification | #1789真实Push生命周期/结果读取；shutdown取消竞争的真实SQLite定向证据见PM07 task。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 |
 | Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md |
@@ -5360,7 +5360,7 @@
 | Responsibility | 契约版本校验与映射。 |
 | Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 |
 | Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 |
-| Caller / actor | C03-F08;C22-F02;C19-F04 |
+| Caller / actor | C03-F08;C22-F02;C19-F04;C23-F04 |
 | Calls | — |
 | State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 |
 | Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 新段畸形固定runtime_confirmation.invalid；provider安全错误保持；parser不判applied，关联仍由本次SSH/CLI caller提供。 |
@@ -5491,14 +5491,14 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 显示 node/inbound/outbound/client usage。 |
-| Input | 节点 |
-| Output | NodeTrafficView |
-| Caller / actor | C02-F37 |
-| Calls | C01-F36 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 数据来自最新 snapshot |
+| Input | ctx、真实持久NodeID、同库NodeRepo.Get与共享SSH runner；path唯一目标，bodyless GET。 |
+| Output | NodeTrafficView：原TrafficContributionSnapshot六字段加read_at（Controller本次成功读取UTC时间）；Node可null，三个方向集合正常空为[]，int64/逐行时间保持。 |
+| Caller / actor | C02-F37;C00-F04 |
+| Calls | C01-F07;C05-F04;C22-F03 |
+| State / side effect | 同库NodeRepo.Get核实际目标；共享SSH Run(ctx,nodeID,"xnode snapshot --json",nil)与现C22-F03纯parser，取成功且node_id/source匹配的Traffic.Value；不调用C22-F02/F04/F11/F12，不采集Core、不写中心或节点。返回已提交四scope原值和独立read_at；逐行updated_at只表示行写入时间，完整采集/freshness未知；缺Node行保null，旧记录不填0或fake-ready。 |
+| Result / debug | 读取Node已提交counter；read_at不是采集时间或ready证据。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## C23-F05 — `NewClientTrafficReader(...).GetClientTrafficAcrossNodes(ctx, clientID) / ContributionRepository.GetClientLedger(ctx, clientID)`
 
@@ -5525,14 +5525,14 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 远端重置 node cycle。 |
-| Input | 节点 |
-| Output | Task |
-| Caller / actor | C02-F38 |
-| Calls | C05-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 不默认重置 client |
+| Input | ctx、精确已存在NodeID；bodyless HTTP与node_id唯一stdin；当前进程一次性task admission。 |
+| Output | HTTP202原九字段queued Task，kind=node.traffic.reset、node_id为精确目标；安全payload node_id/outcome/received(null或typed NodeResetResponse)/transport_error?。 |
+| Caller / actor | C02-F38;C00-F04;C00-F05;C06-F03 |
+| Calls | C01-F07;C06-F01;C05-F04 |
+| State / side effect | bodyless显式Node目标，经原TaskCreator/单Dispatcher的一次性本进程admission执行固定xnode traffic reset --json及精确node_id stdin；不从旧payload重放。Node同owner短事务只清准确node CycleUsage并写最后成功manual reset epoch；提交后reconcile(false)复用当前source/effective A/最近B/now及真实F01/F05/有界恢复。保存、执行、partial、unknown分开；失败保已提交，不无条件放行。 |
+| Result / debug | 中心不清A账；Node commit与限制执行独立，无自动重放。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## C23-F08 — `ResetClientTraffic(clientID)`
 
@@ -6285,12 +6285,12 @@
 | Input | 真实持久Node列表和用户明确选择的Node；独立A GET/PATCH quota_bytes/node_usage_mode，初始表单mode=sum_in_out但quota无默认。 新网页管理链：真实七字段Node列表；安全四字段CredentialView选择/显式创建，Node Create精确alias/host/port/credential；path SSH test与typed trust challenge；用户明确node_release/Core type/version/API；原独立A入口保持。 |
 | Output | 已有Node表保留；显示真实中心策略readback和本次逐Node保存/适用/执行/partial/unknown，无结果来源时显示运行未核对。 新网页管理链：已有Node表/A编辑保留；显示持久创建ID、fresh SSH六字段结果或变化确认、精确Bootstrap接受Task ID及手动读取九字段真实终态。 |
 | Caller / actor | React router/user interaction |
-| Calls | C02-F08;C02-F01;C02-F71;C02-F72;C02-F09;C02-F13;C02-F15;C02-F56 |
-| State / side effect | 独立A路径：只消费真实ApiClient；政策与Draft/Node metadata独立。missing policy显示未配置并允许显式初建；切换Node/编辑/GET重读清除旧执行声明，迟到响应不覆盖新目标。HTTP200仅中心保存成功；重开不从旧结果/cache/row推断节点已执行。正常配置Push仍在原Deployments入口明确触发。 新网页管理链：生产只消费same-origin真实ApiClient，同Controller/DB/SSH；不预埋Node/credential/host-key证明网页创建。凭据secret只在显式创建请求内存，不入结果/Task/storage；新增mock/unavailable方法诚实不可用。确认显示旧地址(legacy可未知)/指纹与本次观察，取消无副作用，确认后不自动测试/安装。Bootstrap只送既有node_release/core，无默认API/URL/arch或业务Draft/A-B/source/revision/Push；202仅接受，getTaskRecord手动读取原POST关联id，kind/payload保持opaque。切换目标/编辑后清旧结果，迟到响应不覆盖新目标；保留接受Task及真实原目标关联。既有A中心保存/适用/执行/partial/unknown规则不变，不据管理成功推断业务已运行或全节点ready。 |
+| Calls | C02-F08;C02-F01;C02-F71;C02-F72;C02-F09;C02-F13;C02-F15;C02-F56;C02-F37;C02-F38 |
+| State / side effect | 独立A路径：只消费真实ApiClient；政策与Draft/Node metadata独立。missing policy显示未配置并允许显式初建；切换Node/编辑/GET重读清除旧执行声明，迟到响应不覆盖新目标。HTTP200仅中心保存成功；重开不从旧结果/cache/row推断节点已执行。正常配置Push仍在原Deployments入口明确触发。 新网页管理链：生产只消费same-origin真实ApiClient，同Controller/DB/SSH；不预埋Node/credential/host-key证明网页创建。凭据secret只在显式创建请求内存，不入结果/Task/storage；新增mock/unavailable方法诚实不可用。确认显示旧地址(legacy可未知)/指纹与本次观察，取消无副作用，确认后不自动测试/安装。Bootstrap只送既有node_release/core，无默认API/URL/arch或业务Draft/A-B/source/revision/Push；202仅接受，getTaskRecord手动读取原POST关联id，kind/payload保持opaque。切换目标/编辑后清旧结果，迟到响应不覆盖新目标；保留接受Task及真实原目标关联。既有A中心保存/适用/执行/partial/unknown规则不变，不据管理成功推断业务已运行或全节点ready。 本次Node A读/reset：真实目标首次/显式读取持久四scope和行时间，完整采集未知；独立bodyless reset、202 exact Task手动读取与明确刷新。保策略编辑/旧目标关联，迟到回复隔离；null不填0，历史/Client本地贡献不称B周期，reset不称全部放行。 |
 | Result / debug | 独立A路径：显示本次sync节点saved=true/false/unknown、applicability/execution/实际safe报告、failure_phase与safe transport错误；保存失败保输入/code/request_id，回执丢失不自动重放。 新网页管理链：显示真实id/endpoint/SSH结果、safe trust指纹/code/request_id、Bootstrap Task原status/phase/progress/opaque payload；仅本次已关联Bootstrap succeeded/completed可称管理完成，failed/unknown不自动重放。 |
 | Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
 | Paths | web/src/pages/NodesPage.tsx;web/src/features/nodes/NodeOnboarding.tsx;web/src/features/nodes/SSHTrustConfirmation.tsx;web/src/api;web/src/hooks/useApiData.ts;web/src/features/traffic/NodeQuotaEditor.tsx;web/src/features/traffic/PolicyResults.tsx |
-| Worker task | docs/pm/PM02/workers/node-onboarding.md |
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 
 ## C29-F03 — `NodeOverviewTab(nodeID)`
@@ -6643,17 +6643,17 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 |
+| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 本次注册traffic.reset到现连续owner，不另开writer/scheduler。 |
 | Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 |
 | Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 |
 | Caller / actor | systemd xnode-agent service |
-| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09;N02-F07;N01-F04 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 |
+| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09;N02-F07;N01-F04;N02-F12 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；日常采集/施限不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup未接；本题traffic.reset接同owner。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 本次manual NodeA reset同owner：短事务清准确A cycle/记录epoch，保所有history/raw/B；随后当前限制reconcile(false)，blocked不解锁，失败保commit/cause。 |
 | Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段，增加可缺runtime_confirmation安全独立段；ok仍非ready。deploy.apply真实整体/阶段/partial结果与ok=false/data保持。 |
 | Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
-当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-| Worker task | docs/pm/PM09/workers/runtime-confirmation.md |
+当前生产任务：[Node A读取与显式周期重置 #1831](../pm/PM10/workers/node-a-traffic.md)。
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 | Paths | cmd/xnode-agent;internal/node/agent;cmd/xnode;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F02 — `LoadAgentConfig()`
@@ -6678,17 +6678,17 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 以唯一连续运行owner串行执行现Apply与traffic采集/当前限制；其他规划scheduler尚未接通。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 |
-| Input | 同一Node DB的Meta node.id/Running/Counter/Policy/Reports；canonical AgentConfig含显式Xray API与正traffic interval；真实runtime/Stats、immutable原Bundle完整配置/NodeID/Core/revision/maps/成员。由RunAgent构造唯一owner，不注入空policy或伪runtime。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 |
-| Output | 启动生命周期与error；内部周期保真实采集/F05/恢复reports及原cause。日常unavailable不使snapshot/独立Apply失效，原周期结果仍内部使用；资格响应按本命令安全wire。 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 |
-| Caller / actor | N01-F01;N02-F09;N02-F03;N10-F03 |
-| Calls | N05-F01;N06-F01;N09-F04;N12-F06;N06-F11;N06-F05;N03-F24;N04-F05;N04-F10;N07-F04;N08-F06;N08-F04 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 |
+| Responsibility | 以唯一连续运行owner串行执行现Apply与traffic采集/当前限制；其他规划scheduler尚未接通。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 本次同owner串行清准确Node A周期并立即按当前限制执行，历史/raw/B保持。 |
+| Input | 同一Node DB的Meta node.id/Running/Counter/Policy/Reports；canonical AgentConfig含显式Xray API与正traffic interval；真实runtime/Stats、immutable原Bundle完整配置/NodeID/Core/revision/maps/成员。由RunAgent构造唯一owner，不注入空policy或伪runtime。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增四字段traffic.policy.apply独立A请求，与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 本次明确本机NodeID的manual reset请求与现Apply/A/B/tick共用同owner，无新canonical字段。 |
+| Output | 启动生命周期与error；内部周期保真实采集/F05/恢复reports及原cause。日常unavailable不使snapshot/独立Apply失效，原周期结果仍内部使用；资格响应按本命令安全wire。 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 本次reset返回独立事务commit/epoch/提交点周期及真实当前限制执行/安全部分报告/原cause，不证明后续当前值。 |
+| Caller / actor | N01-F01;N02-F09;N02-F03;N10-F03;N02-F12 |
+| Calls | N05-F01;N06-F01;N09-F04;N12-F06;N06-F11;N06-F05;N03-F24;N04-F05;N04-F10;N07-F04;N08-F06;N08-F04;N05-F08 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；日常采集/施限不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup未接；本题traffic.reset接同owner。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 本次manual NodeA reset同owner：短事务清准确A cycle/记录epoch，保所有history/raw/B；随后当前限制reconcile(false)，blocked不解锁，失败保commit/cause。 |
 | Result / debug | 现周期/资格/A动作保真实阶段与cause；运行确认unknown原因限定no_live_window/window_invalid/limits_unconfirmed，provider错以runtime_confirmation安全code暴露，内部保cause。 |
 | Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 |
 
-当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-| Worker task | docs/pm/PM09/workers/runtime-confirmation.md |
+当前生产任务：[Node A读取与显式周期重置 #1831](../pm/PM10/workers/node-a-traffic.md)。
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 | Paths | cmd/xnode-agent;internal/node/agent;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F04 — `AgentHealth()`
@@ -6783,7 +6783,7 @@
 | Output | CommandResponse：成功ok=true/data；失败ok=false/error，handler同时返回有效JSON时保原data。 |
 | Caller / actor | N01-F01 |
 | Calls | N02-F04;N02-F06;N02-F05;N02-F07;N02-F08;N02-F09;N02-F10;N02-F12;N02-F13;N02-F14;N02-F15;N02-F16;N02-F17;N02-F18;N02-F19;N02-F20;N02-F21;N02-F22;N02-F23;N07-F02;N07-F07;N08-F04;N09-F02;N11-F01;N11-F05;N11-F06;N11-F07;N06-F01;N06-F05;N01-F03 |
-| State / side effect | 原NDJSON/version/registry/panic/error安全映射保持。handler返回有效JSON response与error时同时传data与原安全error、ok=false；nil response失败不造data；有效JSON null也保留，runtime.status既有失败null可到caller；response数据不决定整次成功。ServeCommands仍独立dispatch连接，Apply窗口由唯一领域service控制；Agent取消与正在执行handler/DB生命周期按本结果实际接法同步。 本题新增traffic领域薄adapter（路径owner PM10）只调用N01-F03唯一owner；common framing/version/原安全error和失败data不变。命令表其它未注册项不冒充交付。 新增PM10 policy_handler严格四字段A载荷，只调用N01-F03；traffic.policy.apply不接受raw四/七字段文档或B/maps/认证作为该新命令输入，原ApplyPolicyDocument内部兼容leaf保留。原framing/有效失败data/非零CLI退出不变。 |
+| State / side effect | 原NDJSON/version/registry/panic/error安全映射保持。handler返回有效JSON response与error时同时传data与原安全error、ok=false；nil response失败不造data；有效JSON null也保留，runtime.status既有失败null可到caller；response数据不决定整次成功。ServeCommands仍独立dispatch连接，Apply窗口由唯一领域service控制；Agent取消与正在执行handler/DB生命周期按本结果实际接法同步。 本题新增traffic领域薄adapter（路径owner PM10）只调用N01-F03唯一owner；common framing/version/原安全error和失败data不变。命令表其它未注册项不冒充交付。 新增PM10 policy_handler严格四字段A载荷，只调用N01-F03；traffic.policy.apply不接受raw四/七字段文档或B/maps/认证作为该新命令输入，原ApplyPolicyDocument内部兼容leaf保留。原framing/有效失败data/非零CLI退出不变。 本题N02-F12的有效失败data继续原样保留；common wire不变。 |
 | Result / debug | request_id原关联；部署错误保真实partial data与安全CommandError，不泄露cause/认证/完整配置或策略。 |
 | Minimal verification | 本能力真实公开init/同库counter、显式A/B保存重读、SSH/CLI/UDS/Agent/官方Core及逐Node执行/partial证据与PM独立验收见[唯一任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。不预置策略/counter冒首次Push，不重跑历史完整矩阵。 |
 | Worker task | docs/pm/PM10/workers/explicit-policy-entry.md |
@@ -6910,14 +6910,14 @@
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | transport / 3 |
 | Responsibility | 重置本地节点A周期并重算有效限制。 |
-| Input | 本节点nodeID；只重置节点A周期 |
-| Output | ResetResult |
-| Caller / actor | N02-F03 |
-| Calls | N05-F08 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
+| Input | traffic.reset命令，payload精确且唯一{node_id:string}；拒绝缺失/null/未知/重复/尾值，写前核本机身份。 |
+| Output | typed安全NodeResetResponse；error和有效data同时保留，CLI原raw输出及非零退出不丢已提交事实。 |
+| Caller / actor | N02-F03;N01-F01 |
+| Calls | N01-F03 |
+| State / side effect | 薄handler只注入现同owner provider；无直接并行SQL/Core执行，不修改common framing。 |
 | Result / debug | CMD_TRAFFIC_RESET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## N02-F13 — `HandleCertificateIssue(req)`
 
@@ -7136,7 +7136,7 @@
 | Responsibility | 计量/状态原子更新。 |
 | Input | 事务函数 |
 | Output | error |
-| Caller / actor | 领域调用方/用户操作 |
+| Caller / actor | 领域调用方/用户操作;N03-F14 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 短事务 |
@@ -7284,14 +7284,15 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
 | Responsibility | 仅清指定本周期；保留历史累计及raw baseline。 |
-| Input | scope/epoch |
-| Output | TrafficCounter |
+| Input | 仅准确node TrafficScope与owner生成UTC time.Time epoch；不接受client/inbound/outbound周期。 |
+| Output | 现TrafficCounter原结构；只有事务nil error证明cycle和epoch已提交，缺行NotFound，失败保cause。 |
 | Caller / actor | N05-F08;N06-F11 |
-| Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | N03-F03 |
+| State / side effect | epoch为owner生成UTC time.Time的最后一次成功manual reset时间，写node_meta的PM10 key traffic.node_cycle_epoch；与准确node scope cycle_usage=0及该行updated_at同一现WithStateTx事务。缺counter保NotFound且不写epoch；无row upsert。TrafficCounter/schema/shared snapshot不加epoch字段，不新增migration或定时/幂等/排序体系；不对已有DB补初始化。 |
 | Result / debug | COUNTER_REPO_RESET |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Paths | internal/node/state/counters/reset.go |
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## N03-F15 — `EnforcementRepo.Get(scope)`
 
@@ -7754,14 +7755,15 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
 | Responsibility | 重置节点A本周期并更新epoch；保留历史累计、raw baseline与用户贡献。 |
-| Input | 本节点明确nodeID |
-| Output | ResetResult |
-| Caller / actor | N02-F12 |
-| Calls | N03-F14;N06-F01;N06-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Input | ctx、明确本机nodeID；所有请求进入N01-F03现唯一owner，与Apply/A/B/tick同次序；epoch由Node生成。 |
+| Output | ResetResult：reset_committed为null/false/true、reset_epoch/提交点node_cycle_usage，以及独立执行/安全enforcement/recovery/phase；不证明当前状态。 |
+| Caller / actor | N01-F03 |
+| Calls | N03-F14;N06-F01;N06-F05;N07-F04 |
+| State / side effect | 仅经现N01-F03唯一owner串行处理本机明确NodeID；先短事务ResetCycle，再reconcile(false)读取当前完整source/effective A/最近B/now并实际F01/F05，复用原有界恢复。blocked或缺source仍可提交准确周期，但执行unavailable且不解锁/循环恢复。commit与执行/partial/unknown分开，失败保commit及原cause；原独立Apply Previous=nil不变。 epoch为owner生成UTC time.Time的最后一次成功manual reset时间，写node_meta的PM10 key traffic.node_cycle_epoch；与准确node scope cycle_usage=0及该行updated_at同一现WithStateTx事务。缺counter保NotFound且不写epoch；无row upsert。TrafficCounter/schema/shared snapshot不加epoch字段，不新增migration或定时/幂等/排序体系；不对已有DB补初始化。 |
 | Result / debug | 不重置B，不提供入站独立额度周期。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Paths | internal/node/agent/traffic_reset.go |
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
 ## N06-F01 — `EvaluateAllPolicies(now)`
 
@@ -8004,7 +8006,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Responsibility | 提供纯有效候选准备、运行用户读取、InstallEffectiveConfig与RestoreConfirmedConfig；N08-F06 Apply和N01-F03连续owner复用。当前来源/限制受控重建后F05完成才Restored，不以旧运行行宣ready。 |
 | Input | 完整Apply由N08-F06消费已检查候选/匹配策略/恢复上下文；既有InstallEffectiveConfig/Prepare/GetInboundUserEmails合同保持。RestoreConfirmedConfig(ctx,ConfirmedConfigRecoveryInput{StateDBPath,Running,Core,NodeID,PolicyReader,Counter,Now,Runtime,EnforcementRuntime,Reports,APIAddress})；Running/当前完整PolicyReader/Counter/Reports和StateDBPath来自caller同一已迁移Node DB，显式实际Core/API/NodeID/Now配对并持独占应用窗口，旧running须仍选择待恢复revision。 N01-F03连续owner先严格核原source NodeID/Core/revision/三maps/成员与canonical API，再调用原恢复；本地xrayconfig配对不依赖Controller/compiler。 新增ListInboundTags(ctx)使用provider显式API endpoint，调用pinned ListInbounds(isOnlyTags=true)。 |
 | Output | 完整Apply公开结果由N08-F06投影。既有EffectiveInstallResult/纯准备/运行读取返回保持。恢复返回(ConfirmedConfigRecoveryResult{RevisionID,CoreType,CoreVersion,Core,Plan,Install,Enforcement,FailurePhase,Restored},error)；仅真实安装及F05无错才Restored=true。错误保阶段、原cause及已发生结果；不写外层running或返回完整Apply ready。 新增只读tag列表保持合法空/真实RPC错误区别，不取receiver/proxy配置或认证，也不独立证明revision。 |
-| Caller / actor | N08-F06;N06-F05;N01-F03 |
+| Caller / actor | N08-F06;N06-F05;N01-F03;N05-F08 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05;N07-F03;N08-F06;N06-F05 |
 | State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。#1686现有N08-F06入口又在真实恢复成功后保存restored/failed，原应用错及必要记录写错仍保留；完整Apply三态及必要记录/Agent入口已有生产consumer；本次N01-F03在严格来源/API/maps配对后消费恢复以建立新窗口。缺证不恢复，F05 partial后至多一次有效恢复，不循环重建。 本题生产CurrentPolicy注入同库effective full reader，恢复继续已收F12与当前A/expiry，不按旧BundleB放行；恢复算法/次数/成功receipt合同不变。 本目标恢复的当前full reader也投影已收独立A/mode，仍用真实准确CycleUsage；不得从原Bundle恢复旧额度/模式或写计数。原恢复次数/认证source/partial边界保持。 本题仅增加真实handler tag读取adapter，Apply/恢复/用户mutation算法不改；供owner确认A拒绝时业务handler已移除且管理handler保留。 |
 | Result / debug | 恢复以input/source/evaluate/install/enforcement保真实%w cause；source/evaluate前错零配置动作，install/F05错保已置入/启动/部分限制报告且Restored=false。成功只证明本次真实恢复/当前限制完成。既有Install的prepare/write/check/stop/install/start阶段和读取错误保持，无新事件码。 |

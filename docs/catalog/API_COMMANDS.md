@@ -36,8 +36,8 @@
 | POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task（client.traffic.reset）；提交后原F12，原Task GET手动读本次安全结果 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |
 | GET | `/api/v1/nodes/{id}/runtime` | C02-F33 | C18-F07 | PM07 |
 | POST | `/api/v1/nodes/{id}/core/install` | C02-F34 | C18-F04 | PM07 |
-| GET | `/api/v1/nodes/{id}/traffic` | C02-F37 | C23-F04 | PM10 |
-| POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38 | C23-F06 | PM10 |
+| GET | `/api/v1/nodes/{id}/traffic` | C02-F37：bodyless/path唯一目标 | C23-F04：按需SSH持久四scope与read_at；不采集/入账 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
+| POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38：bodyless/path唯一目标 | C23-F06：HTTP202原queued九字段Task；手动读取本次commit与执行结果 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | GET | `/api/v1/clients/{id}/traffic` | C02-F40：bodyless/common envelope | C23-F05：同库身份检查→原Ledger；Usage空/零与全部水位 | PM10 |
 | GET | `/api/v1/relays` | C02-F41 | C20-F11 | PM11 |
 | POST | `/api/v1/relays` | C02-F42 | C20-F01 | PM11 |
@@ -192,7 +192,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 | `snapshot` | N02-F08 | N10-F07 | 原五段及可缺独立 runtime_confirmation → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
 | `deploy.apply` | N02-F09 | N01-F03连续owner→N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
-| `traffic.reset` | N02-F12 | N05-F08 | 仅节点A周期；不在节点重置全局B |
+| `traffic.reset` | N02-F12：`xnode traffic reset --json`，stdin精确node_id | N01-F03同owner→N05-F08 | 准确Node A cycle/epoch同事务；当前限制重施加；原失败data保留，[八字段收据](../pm/PM10/workers/node-a-traffic.md) |
 | `cert.issue` | N02-F13 | N09-F03 | Issue certificate |
 | `cert.renew` | N02-F14 | N09-F04 | profileID + force=true；周期调用由scheduler按due执行 |
 | `system.kernel-list` | N02-F15 | N11-F03 | Kernel list |
