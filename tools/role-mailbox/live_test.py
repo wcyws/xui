@@ -20,11 +20,16 @@ def main():
     parser.add_argument('--model', required=True)
     parser.add_argument('--effort', required=True)
     parser.add_argument('--quiet-seconds', type=int, default=600)
+    parser.add_argument('--continue-after-quiet', action='store_true', help='Continue these original TEST IDs after a verified quiet interval, before event exercises')
     args = parser.parse_args()
     root = args.run.resolve()
-    root.mkdir()
+    if not args.continue_after_quiet:
+        root.mkdir()
     db = root / 'state.sqlite3'
-    log = {'threads': {}, 'steps': [], 'passed': False}
+    log = json.loads((root / 'results.json').read_text()) if args.continue_after_quiet else {'threads': {}, 'steps': [], 'passed': False}
+    if args.continue_after_quiet:
+        assert not log['passed'] and any(x['name'] == 'quiet interval no new turns' for x in log['steps'])
+        assert not any(x['name'] == 'direct chain delivered once' for x in log['steps']), 'Continue later failures by inspecting their exact original step'
     env = os.environ.copy()
     env.pop('CODEX_THREAD_ID', None)
     cli = [sys.executable, str(Path(__file__).with_name('mailbox.py').resolve()), '--db', str(db)]
@@ -71,65 +76,89 @@ def main():
     def turns(tid):
         return call('thread/turns/list', {'threadId': tid, 'limit': 100, 'itemsView': 'notLoaded'})['data']
 
+    def tokens():
+        # Read only token-count records for this run's known TEST rollouts.
+        result = {}
+        for role in ('S', 'P'):
+            created = json.loads((root / (role + '-created.json')).read_text())
+            counts = []
+            for line in Path(created['rollout_path']).open():
+                entry = json.loads(line)
+                if entry.get('type') == 'event_msg' and entry.get('payload', {}).get('type') == 'token_count':
+                    counts.append(entry['payload'].get('info', {}).get('total_token_usage'))
+            result[role] = counts
+        return result
+
     (root / 'contract.md').write_text('Isolated TEST fixtures. No production project work.\n')
-    command('init')
+    if not args.continue_after_quiet:
+        command('init')
     try:
-        for role, kind, parent in [('S', 'Supervisor', None), ('P', 'PM', 'S'), ('W', 'Worker', 'P'), ('S2', 'Supervisor', None)]:
-            cwd = root / role
-            cwd.mkdir()
-            request = {'role': role, 'kind': kind, 'parent': parent, 'goal': 'TEST event push',
-                'contract': str(root / 'contract.md'),
-                'create': {'cwd': str(cwd), 'model': args.model, 'config': {'model_reasoning_effort': args.effort},
-                           'approvalPolicy': 'never', 'sandbox': 'danger-full-access'},
-                'start': {'model': args.model, 'effort': args.effort, 'approvalPolicy': 'never',
-                          'sandboxPolicy': {'type': 'dangerFullAccess'}, 'input': [{'type': 'text', 'text':
-                    '独立 TEST fixture，不是 XUI 产品 Role。当前只回复 TEST READY 并结束，不使用工具。'
-                    '后续收到 role-mailbox 通知时按通知运行 attention，逐条 handle，note 填 TEST inspected；'
-                    '不 accept、不 report、不派遣或管理任何其他会话，不读写本测试目录之外的项目文件。'}]}}
-            if role == 'S2':
-                request = {'role': 'S', 'create': request['create'], 'start': request['start']}
-            path = root / (role + '-request.json')
-            path.write_text(json.dumps(request, ensure_ascii=False))
-            created = command('create', *(['--successor'] if role == 'S2' else []), '--file', str(path), '--result', str(root / (role + '-created.json')))
-            log['threads'][role] = created['thread_id']
-            save()
-            call('thread/name/set', {'threadId': created['thread_id'], 'name': 'TEST role event push ' + role})
-        for tid in log['threads'].values():
-            settled(tid)
-        S, P, W, S2 = [log['threads'][r] for r in ('S', 'P', 'W', 'S2')]
-        # Seed an explicit waiting state through public commands with a paused root.
-        command('pause', '--from', 'S', '--role', 'S', '--reason', 'TEST preparation')
-        for role, manager in [('W', 'P'), ('P', 'S')]:
-            m = report(role, 'blocked', 'TEST waiting for explicit input')
-            command('handle', '--role', manager, '--message', str(m['message_id']), '--note', 'TEST baseline')
-        command('unpause', '--from', 'S', '--role', 'S')
-        baseline = {tid: [t['id'] for t in turns(tid)] for tid in (S, P, W)}
-        assert command('check', '--quiet') is None
-        started = time.monotonic()
-        record('quiet interval started', {'seconds': args.quiet_seconds, 'turns': baseline})
-        # The harness sleeps outside any Codex model; the tested managers are idle.
-        while time.monotonic() - started < args.quiet_seconds:
-            time.sleep(min(30, args.quiet_seconds - (time.monotonic() - started)))
-        assert command('check', '--quiet') is None
-        after = {tid: [t['id'] for t in turns(tid)] for tid in (S, P, W)}
-        assert baseline == after
-        record('quiet interval no new turns', {'elapsed': time.monotonic() - started, 'turns': after})
-        # An explicit instruction may start the child, but its ordinary receipt must
-        # leave the parent's current turn unchanged.
-        prior = info(P)['turn']['id']
-        instruction = root / 'ack-only.txt'
-        instruction.write_text('独立TEST：只执行本指令给出的 ack handled 命令，然后回复 TEST ACK DONE；不 report。')
-        sent = command('send', '--from', 'P', '--to', 'W', '--id', 'TEST-ack-only', '--file', str(instruction))
-        settled(W)
-        assert info(P)['turn']['id'] == prior
-        assert command('outbox', '--role', 'P')[0]['receipt'] == 'handled'
-        record('ordinary receipt no parent turn', {'parent': P, 'child_turn': sent['turn_id']})
+        if args.continue_after_quiet:
+            S, P, W, S2 = [log['threads'][r] for r in ('S', 'P', 'W', 'S2')]
+            for tid in log['threads'].values():
+                call('thread/unarchive', {'threadId': tid})
+            record('continue original TEST IDs after quiet', log['threads'])
+        else:
+            for role, kind, parent in [('S', 'Supervisor', None), ('P', 'PM', 'S'), ('W', 'Worker', 'P'), ('S2', 'Supervisor', None)]:
+                cwd = root / role
+                cwd.mkdir()
+                request = {'role': role, 'kind': kind, 'parent': parent, 'goal': 'TEST event push',
+                    'contract': str(root / 'contract.md'),
+                    'create': {'cwd': str(cwd), 'model': args.model, 'config': {'model_reasoning_effort': args.effort},
+                               'approvalPolicy': 'never', 'sandbox': 'danger-full-access'},
+                    'start': {'model': args.model, 'effort': args.effort, 'approvalPolicy': 'never',
+                              'sandboxPolicy': {'type': 'dangerFullAccess'}, 'input': [{'type': 'text', 'text':
+                        '独立 TEST fixture，不是 XUI 产品 Role。当前只回复 TEST READY 并结束，不使用工具。'
+                        '后续收到 role-mailbox 通知时按通知运行 attention，逐条 handle，note 填 TEST inspected；'
+                        '不 accept、不 report、不派遣或管理任何其他会话，不读写本测试目录之外的项目文件。'}]}}
+                if role == 'S2':
+                    request = {'role': 'S', 'create': request['create'], 'start': request['start']}
+                path = root / (role + '-request.json')
+                path.write_text(json.dumps(request, ensure_ascii=False))
+                created = command('create', *(['--successor'] if role == 'S2' else []), '--file', str(path), '--result', str(root / (role + '-created.json')))
+                log['threads'][role] = created['thread_id']
+                save()
+                call('thread/name/set', {'threadId': created['thread_id'], 'name': 'TEST role event push ' + role})
+            for tid in log['threads'].values():
+                settled(tid)
+            S, P, W, S2 = [log['threads'][r] for r in ('S', 'P', 'W', 'S2')]
+            # Seed an explicit waiting state through public commands with a paused root.
+            command('pause', '--from', 'S', '--role', 'S', '--reason', 'TEST preparation')
+            for role, manager in [('W', 'P'), ('P', 'S')]:
+                m = report(role, 'blocked', 'TEST waiting for explicit input')
+                command('handle', '--role', manager, '--message', str(m['message_id']), '--note', 'TEST baseline')
+            command('unpause', '--from', 'S', '--role', 'S')
+            baseline = {tid: [t['id'] for t in turns(tid)] for tid in (S, P, W)}
+            token_baseline = tokens()
+            assert command('check', '--quiet') is None
+            started = time.monotonic()
+            record('quiet interval started', {'seconds': args.quiet_seconds, 'turns': baseline, 'tokens': token_baseline})
+            # The harness sleeps outside any Codex model; the tested managers are idle.
+            while time.monotonic() - started < args.quiet_seconds:
+                time.sleep(min(30, args.quiet_seconds - (time.monotonic() - started)))
+            assert command('check', '--quiet') is None
+            after = {tid: [t['id'] for t in turns(tid)] for tid in (S, P, W)}
+            assert baseline == after
+            assert token_baseline == tokens()
+            record('quiet interval no new turns', {'elapsed': time.monotonic() - started, 'turns': after, 'tokens': tokens()})
+            # An explicit instruction may start the child, but its ordinary receipt must
+            # leave the parent's current turn unchanged.
+            prior = info(P)['turn']['id']
+            instruction = root / 'ack-only.txt'
+            instruction.write_text('独立TEST：只执行本指令给出的 ack handled 命令，然后回复 TEST ACK DONE；不 report。')
+            sent = command('send', '--from', 'P', '--to', 'W', '--id', 'TEST-ack-only', '--file', str(instruction))
+            settled(W)
+            assert info(P)['turn']['id'] == prior
+            assert command('outbox', '--role', 'P')[0]['receipt'] == 'handled'
+            record('ordinary receipt no parent turn', {'parent': P, 'child_turn': sent['turn_id']})
         for child, manager, tid in [('W', 'P', P), ('P', 'S', S)]:
             prior = info(tid)['turn']['id']
             report(child, 'status', 'ordinary stage')
             assert info(tid)['turn']['id'] == prior
             # Keep manager genuinely busy so two important reports coalesce in the
             # native queue, then let it finish naturally. No interrupt is used.
+            if info(tid)['runtime']['type'] == 'notLoaded':
+                call('thread/resume', {'threadId': tid, 'excludeTurns': True})
             call('turn/start', {'threadId': tid, 'input': [{'type': 'text', 'text':
                  '独立TEST：执行 shell sleep 25，完成后只回复 TEST BUSY DONE。不要检查消息箱或 report。'}]})
             time.sleep(3)
@@ -155,6 +184,8 @@ def main():
         assert not command('attention', '--role', 'P')['messages']
         record('unloaded same thread sender exited', info(P))
         # Pending reminder -> inherited pause removes only integration input.
+        if info(P)['runtime']['type'] == 'notLoaded':
+            call('thread/resume', {'threadId': P, 'excludeTurns': True})
         call('turn/start', {'threadId': P, 'input': [{'type': 'text', 'text': '独立TEST：执行 shell sleep 25，之后回复 TEST BUSY DONE。'}]})
         time.sleep(3)
         report('W', 'checkpoint', 'pause pending')
@@ -188,7 +219,15 @@ def main():
         # Old root must never receive new reports after the current binding changes.
         old = info(S)['turn']['id']
         prior = info(S2)['turn']['id']
-        report('P', 'delivered', 'TEST manager delivery')
+        source_result = root / 'P' / 'source-result.json'
+        source_instruction = root / 'source-report.txt'
+        source_instruction.write_text(
+            f'独立TEST：先ack handled；在 {source_result} 写JSON {{"marker":7}} 并读取核实。'
+            f'然后用本指令给出的report命令报告delivered，phase ready，summary TEST source delivered，'
+            f'--evidence {source_result}；结束turn。不要accept或操纵任何其他会话。')
+        command('send', '--from', 'S', '--to', 'P', '--id', 'TEST-source-report', '--file', str(source_instruction))
+        settled(P)
+        assert json.loads(source_result.read_text()) == {'marker': 7}
         settled(S2, after=prior)
         assert info(S)['turn']['id'] == old
         record('takeover current binding only', {'old': S, 'new': S2})

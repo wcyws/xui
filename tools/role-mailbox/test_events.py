@@ -159,6 +159,18 @@ class EventTests(unittest.TestCase):
         self.assertEqual(fourth['notification']['state'], 'unknown')
         self.assertEqual(self.n.threads['P']['queue'], [])
 
+    def test_same_blocker_after_reported_recovery_is_a_new_event(self):
+        first = self.report('W', 'blocked', 'A unavailable')
+        self.n.consume('P')
+        self.cli('handle', '--role', 'P', '--message', str(first['message_id']), '--note', 'resolved')
+        repeated = self.report('W', 'blocked', 'A unavailable')
+        self.assertEqual(repeated['message_id'], first['message_id'])
+        self.assertEqual(self.n.threads['P']['queue'], [])
+        self.report('W', 'status', 'working again')
+        recurrence = self.report('W', 'blocked', 'A unavailable')
+        self.assertNotEqual(recurrence['message_id'], first['message_id'])
+        self.assertEqual(len(self.n.threads['P']['queue']), 1)
+
     def test_unloaded_loads_same_thread_and_keeps_configuration(self):
         self.n.threads['P']['status'] = {'type': 'notLoaded'}
         self.report('W', 'decision')
