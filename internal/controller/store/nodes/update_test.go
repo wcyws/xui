@@ -450,7 +450,7 @@ func (c *nodeUpdateDriverConn) QueryContext(ctx context.Context, query string, a
 		return nil, c.state.queryErr
 	}
 	return &nodeUpdateDriverRows{
-		values: [][]driver.Value{{"2026-08-11T10:11:12.123456789+08:00"}},
+		values: [][]driver.Value{{"2026-08-11T10:11:12.123456789+08:00", "node.example", int64(22)}},
 	}, nil
 }
 
@@ -496,7 +496,7 @@ type nodeUpdateDriverRows struct {
 	rowOffset int
 }
 
-func (*nodeUpdateDriverRows) Columns() []string { return []string{"created_at"} }
+func (*nodeUpdateDriverRows) Columns() []string { return []string{"created_at", "host", "ssh_port"} }
 
 func (*nodeUpdateDriverRows) Close() error { return nil }
 
@@ -527,7 +527,7 @@ func openNodeUpdateDriverDB(t *testing.T, state *nodeUpdateDriverState) *sql.DB 
 
 func assertNodeUpdateDriverQuery(t *testing.T, state *nodeUpdateDriverState, nodeID string) {
 	t.Helper()
-	if got := strings.Join(strings.Fields(state.query), " "); got != "SELECT created_at FROM nodes WHERE id = ?" {
+	if got := strings.Join(strings.Fields(state.query), " "); got != "SELECT created_at, host, ssh_port FROM nodes WHERE id = ?" {
 		t.Fatalf("query = %q, want one parameterized created_at lookup", got)
 	}
 	if len(state.queryArgs) != 1 || state.queryArgs[0].Value != nodeID {

@@ -568,7 +568,7 @@ func newDownloadManager(t *testing.T, server *downloadSSHServer, nodeID string) 
 	manager := NewConnectionManager(
 		&recordingManagerNodeRepository{node: node},
 		&recordingManagerAuthResolver{material: managerAuthMaterial()},
-		controllernodes.NewHostKeyProvider(&recordingManagerHostKeyRepository{}),
+		controllernodes.NewHostKeyProvider(&recordingManagerHostKeyRepository{credentialID: node.CredentialID}),
 		time.Second,
 	)
 	t.Cleanup(func() {

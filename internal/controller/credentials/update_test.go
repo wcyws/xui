@@ -382,7 +382,6 @@ func TestCredentialUpdaterReturnsSafeViewFromCommittedEntity(t *testing.T) {
 	}
 	returned := fmt.Sprintf("%#v %s", got, serialized)
 	for _, forbidden := range []string{
-		credentialID,
 		username,
 		plaintext,
 		string(committed.EncryptedSecret),

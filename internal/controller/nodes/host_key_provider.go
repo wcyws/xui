@@ -36,6 +36,7 @@ const (
 // the Node repository. Repository-owned timestamps in this value are ignored.
 type HostKeyRecord struct {
 	NodeID             string
+	Endpoint           string
 	Algorithm          string
 	MarshaledPublicKey []byte
 	Fingerprint        string
@@ -67,7 +68,7 @@ func NewHostKeyProvider(repository HostKeyRepository) *HostKeyProvider {
 }
 
 // VerifyHostKey accepts a valid key after it is durably stored as the Node's
-// first key or atomically replaces a changed key. An unchanged key is a
+// first key. Changed or legacy trust requires explicit confirmation. An unchanged key is a
 // read-only success. Diagnostic events are emitted only after the repository
 // reports a committed write.
 func (p *HostKeyProvider) VerifyHostKey(ctx context.Context, nodeID, endpoint, algorithm string, marshaledPublicKey []byte) error {
@@ -93,6 +94,7 @@ func (p *HostKeyProvider) VerifyHostKey(ctx context.Context, nodeID, endpoint, a
 
 	record := HostKeyRecord{
 		NodeID:             nodeID,
+		Endpoint:           endpoint,
 		Algorithm:          algorithm,
 		MarshaledPublicKey: append([]byte(nil), marshaledPublicKey...),
 		Fingerprint:        ssh.FingerprintSHA256(publicKey),

@@ -40,6 +40,8 @@ type ConnectionAuthResolver interface {
 type ConnectionManager struct {
 	mu              sync.Mutex
 	cache           map[string]*SSHConnection
+	snapshots       map[string]nodes.SSHTrustSnapshot
+	generations     map[string]uint64
 	nodeRepository  ConnectionNodeRepository
 	authResolver    ConnectionAuthResolver
 	hostKeyProvider *nodes.HostKeyProvider
@@ -59,6 +61,8 @@ func NewConnectionManager(
 ) *ConnectionManager {
 	return &ConnectionManager{
 		cache:           make(map[string]*SSHConnection),
+		snapshots:       make(map[string]nodes.SSHTrustSnapshot),
+		generations:     make(map[string]uint64),
 		nodeRepository:  nodeRepository,
 		authResolver:    authResolver,
 		hostKeyProvider: hostKeyProvider,
@@ -99,33 +103,33 @@ func (m *ConnectionManager) GetConnection(ctx context.Context, nodeID string) (*
 		)
 	}
 
+	if isNilConnectionManagerDependency(m.nodeRepository) || isNilConnectionManagerDependency(m.authResolver) || m.hostKeyProvider == nil {
+		return nil, newGetConnectionError(domainerrors.CodeUnavailable, "SSH connection manager dependencies unavailable", phaseDependencies, nodeID)
+	}
 	m.mu.Lock()
 	if m.closed {
 		m.mu.Unlock()
-		return nil, newGetConnectionError(
-			domainerrors.CodeUnavailable,
-			"SSH connection manager is closed",
-			"shutdown",
-			nodeID,
-		)
+		return nil, newGetConnectionError(domainerrors.CodeUnavailable, "SSH connection manager is closed", "shutdown", nodeID)
 	}
-	if connection := m.cache[nodeID]; connection != nil {
-		m.mu.Unlock()
-		return connection, nil
+	generation := m.generations[nodeID]
+	cached := m.cache[nodeID]
+	if cached != nil {
+		snapshot, err := m.hostKeyProvider.ReadSSHTrust(ctx, nodeID)
+		if err != nil {
+			m.mu.Unlock()
+			return nil, err
+		}
+		if snapshot.Confirmed && snapshot.Endpoint == snapshot.TrustEndpoint && m.snapshots[nodeID] == snapshot {
+			m.mu.Unlock()
+			return cached, nil
+		}
+		delete(m.cache, nodeID)
+		delete(m.snapshots, nodeID)
 	}
 	m.mu.Unlock()
-
-	if isNilConnectionManagerDependency(m.nodeRepository) ||
-		isNilConnectionManagerDependency(m.authResolver) ||
-		m.hostKeyProvider == nil {
-		return nil, newGetConnectionError(
-			domainerrors.CodeUnavailable,
-			"SSH connection manager dependencies unavailable",
-			phaseDependencies,
-			nodeID,
-		)
+	if cached != nil {
+		_ = cached.Close()
 	}
-
 	node, err := m.nodeRepository.Get(ctx, nodeID)
 	if err != nil {
 		return nil, err
@@ -134,9 +138,17 @@ func (m *ConnectionManager) GetConnection(ctx context.Context, nodeID string) (*
 	if err != nil {
 		return nil, err
 	}
+	var verified nodes.SSHTrustSnapshot
+	var handshakeKey string
 
 	dialer := NewDialer(func(hostPort string, _ net.Addr, algorithm string, marshaledKey []byte) error {
-		return m.hostKeyProvider.VerifyHostKey(ctx, nodeID, hostPort, algorithm, marshaledKey)
+		if err := m.hostKeyProvider.VerifyHostKey(ctx, nodeID, hostPort, algorithm, marshaledKey); err != nil {
+			return err
+		}
+		handshakeKey = string(marshaledKey)
+		var err error
+		verified, err = m.hostKeyProvider.ReadSSHTrust(ctx, nodeID)
+		return err
 	})
 	connection, err := dialer.Dial(ctx, Endpoint{
 		Host:           node.Host,
@@ -171,20 +183,29 @@ func (m *ConnectionManager) GetConnection(ctx context.Context, nodeID string) (*
 		_ = connection.Close()
 		return nil, err
 	}
+	current, readErr := m.hostKeyProvider.ReadSSHTrust(ctx, nodeID)
+	if readErr != nil || m.generations[nodeID] != generation || current != verified || !current.Confirmed || current.Endpoint != current.TrustEndpoint || current.Endpoint != nodes.NodeEndpoint(node) || current.CredentialID != node.CredentialID || current.Key != handshakeKey {
+		m.mu.Unlock()
+		_ = connection.Close()
+		if readErr != nil {
+			return nil, readErr
+		}
+		return nil, newGetConnectionError(domainerrors.CodeConflict, "SSH connection state changed; retry explicitly", "publish", nodeID)
+	}
 	if published := m.cache[nodeID]; published != nil {
 		m.mu.Unlock()
 		_ = connection.Close()
 		return published, nil
 	}
 	m.cache[nodeID] = connection
+	m.snapshots[nodeID] = current
 	m.connectCount++
 	m.mu.Unlock()
 	return connection, nil
 }
 
 // CloseConnection evicts the exact node entry, then closes the detached
-// connection without holding the cache lock. A missing entry is a successful
-// no-op. Eviction happens before Close so a close failure cannot return the
+// connection without holding the cache lock. Even a missing entry invalidates in-flight dials. Eviction happens before Close so a close failure cannot return the
 // connection to the cache.
 func (m *ConnectionManager) CloseConnection(nodeID string) error {
 	if nodeID == "" || strings.TrimSpace(nodeID) != nodeID {
@@ -208,6 +229,11 @@ func (m *ConnectionManager) CloseConnection(nodeID string) error {
 
 	m.mu.Lock()
 	connection := m.cache[nodeID]
+	if m.generations == nil {
+		m.generations = make(map[string]uint64)
+	}
+	m.generations[nodeID]++
+	delete(m.snapshots, nodeID)
 	delete(m.cache, nodeID)
 	m.mu.Unlock()
 

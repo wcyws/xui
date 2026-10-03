@@ -66,11 +66,12 @@ type SSHTestResult struct {
 // transport lifecycle.
 type NodeSSHTester struct {
 	runner SSHCommandRunner
+	closer NodeConnectionCloser
 }
 
 // NewNodeSSHTester binds the caller-owned C05-F04 runner.
-func NewNodeSSHTester(runner SSHCommandRunner) *NodeSSHTester {
-	return &NodeSSHTester{runner: runner}
+func NewNodeSSHTester(runner SSHCommandRunner, closer NodeConnectionCloser) *NodeSSHTester {
+	return &NodeSSHTester{runner: runner, closer: closer}
 }
 
 // TestNodeSSH verifies one exact persisted Node through the C05-F04 Run seam.
@@ -108,6 +109,12 @@ func (p *NodeSSHTester) TestNodeSSH(ctx context.Context, nodeID string) (SSHTest
 		)
 	}
 
+	if p.closer == nil {
+		return SSHTestResult{}, derrors.New(derrors.CodeUnavailable, "SSH test connection closer is unavailable")
+	}
+	if err := p.closer.CloseConnection(nodeID); err != nil {
+		return SSHTestResult{}, err
+	}
 	if _, err := p.run(ctx, nodeID, sshTestTrueCommand); err != nil {
 		return SSHTestResult{}, err
 	}

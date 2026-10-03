@@ -36,7 +36,7 @@ func TestNodeSSHTesterRealPersistedNodeCredentialHostKeyAndRunChain(t *testing.T
 	server := startNodeSSHIntegrationServer(t)
 	db, node, manager := newNodeSSHIntegrationManager(t, server, "node-test-integration")
 
-	result, err := controllernodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: manager}).TestNodeSSH(context.Background(), node.ID)
+	result, err := controllernodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: manager}, manager).TestNodeSSH(context.Background(), node.ID)
 	if err != nil {
 		t.Fatalf("TestNodeSSH() error = %v", err)
 	}

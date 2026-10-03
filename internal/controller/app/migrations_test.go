@@ -44,8 +44,8 @@ const (
 	wantClientQuotaName           = "create_client_quota_policies"
 	wantContributionLedgerVersion = 2012
 	wantContributionLedgerName    = "create_client_contribution_ledger"
-	wantAppliedVersion            = 2013
-	wantAppliedName               = "add_node_applied_revision"
+	wantAppliedVersion            = 2014
+	wantAppliedName               = "add_node_ssh_trust_endpoint"
 )
 
 func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t *testing.T) {
@@ -120,6 +120,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: wantNodeQuotaVersion, Name: wantNodeQuotaName},
 			{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
 			{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
+			{Version: 2013, Name: "add_node_applied_revision"},
 			{Version: wantAppliedVersion, Name: wantAppliedName},
 		},
 		CurrentVersion: wantAppliedVersion,
@@ -148,6 +149,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: wantNodeQuotaVersion, Name: wantNodeQuotaName},
 		{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
 		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
+		{Version: 2013, Name: "add_node_applied_revision"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
@@ -167,7 +169,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
 	if len(second.Applied) != 0 || second.CurrentVersion != wantAppliedVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 2013", second)
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 2014", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -220,12 +222,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 13 {
-			t.Fatalf("migration report = %#v, want thirteen applied/current 2013", report)
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 14 {
+			t.Fatalf("migration report = %#v, want fourteen applied/current 2014", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=13") || !strings.Contains(output, "current_version=2013") {
+	if !strings.Contains(output, "applied_count=14") || !strings.Contains(output, "current_version=2014") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -315,7 +317,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 			t.Fatal("conflicting metadata error = nil")
 		}
 		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 2013/no applied", report)
+			t.Fatalf("conflicting metadata report = %#v, want current 2014/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -334,6 +336,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: wantNodeQuotaVersion, Name: wantNodeQuotaName},
 		{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
 		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
+		{Version: 2013, Name: "add_node_applied_revision"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
