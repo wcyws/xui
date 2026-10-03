@@ -107,7 +107,7 @@
 
 2026-09-14 在文档总分支基线 `582551d0` 核对代码与 GitHub；下列“已交付”只指相应接口和消费者，不代表完整产品验收。
 
-- [长期 tracking #269](https://github.com/wcyws/xui/issues/269)；本轮仅参与 [#1303](https://github.com/wcyws/xui/issues/1303) / [草稿 PR #1304](https://github.com/wcyws/xui/pull/1304)，总分支 `codex/docs-repair-1303`。PM03 本批文档已整理，待总 PR 集成；无 Active Worker，不启动产品任务。
+- [长期 tracking #269](https://github.com/wcyws/xui/issues/269)；文档整理已随 [PR #1304](https://github.com/wcyws/xui/pull/1304) 合并，逐文件证据见下方 DOCUMENT_REPAIR_1303。当前指派取[STATUS](../../core/STATUS.md#当前协调与工作方式)和消息箱；旧文档批次不构成停派要求。
 - C05-F01/F03 已交付 authenticated Dial 与 per-node eviction/Close；C05-F02 连接池已被 Run、RunStream、Upload、Download 实际消费。Controller 将 Run 接入 Node SSH 测试与内核列表 HTTP，将 CloseConnection 接入 Node 更新；不能再称 pool 无生产 consumer。连接池的健康检查/失效重连目标尚未实现，cache hit 直接复用，C05-F08…F10 仍待实现。
 - C07-F02 已经消费 Run；C07-F04/F06 已经消费 RunStream，分别执行环境探测、目录创建和状态初始化。#990/#993 已合并，对应 Function Issue 已关闭。C07-F09、Bootstrap HTTP 与 DD 恢复调用仍未实现，不把 provider 交付当一键安装完成，也不把流式 sink 当 Task 页面实时日志已接通。
 - 通用 SFTP Upload/Download 已交付。现行 catalog 已删除 C07-F03→Upload 的旧边；Bootstrap 的 xnode、Agent、Xray 二进制目标是节点自下载并在执行前校验。当前 init 接收的是节点本地产物路径，尚无节点自下载/校验编排，不能据路径参数声明校验已完成。

@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-03 Role效率观测与优化原文](2026-10-03_ROLE_EFFICIENCY.md)：fresh差异复核、按需Reviewer、同PR必要文档、自然交接与等待宿主边界；执行只认DELIVERY/GITHUB/操作文档。
+
 - [2026-10-02 手动恢复生产主线原文](2026-10-02_USER_PRODUCTION_RESUME.md)：新框架取版、同一Supervisor接续与真实Node Apply入口目标；当前安排见STATUS和[#1779](https://github.com/wcyws/xui/issues/1779)。
 
 - [2026-10-02 Role框架重组原文](2026-10-02_USER_ROLE_FRAMEWORK.md)：按可验收结果派工、先方案后批准、精确模型上限与创建前选型，以及生产观察后的所有 Role 空闲裁决；[依据与验证](2026-10-02_ROLE_FRAMEWORK.md)，current只认DELIVERY。
