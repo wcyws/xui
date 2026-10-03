@@ -121,7 +121,7 @@
 
 真实产品缺口：host-key provider 已被 pool/HTTP 消费，但仍自动替换变化 key，尚无 key/地址变化的 UI 确认链；CredentialView 缺少目标 `id`；凭据内容更新后的 event-source、credential-to-node 映射及 C00-F08 失效链仍未接通，不能与已完成的 Node PATCH 清连接混淆。前两项详见 [host-key](workers/c05-f02-host-key-provider.md) 和 [CredentialView](workers/c04-f05-mask-credential-87.md)。
 
-PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。本轮 PM02 仅修 [#1303](https://github.com/wcyws/xui/issues/1303) 文档，提交同一总 [PR #1304](https://github.com/wcyws/xui/pull/1304)；无 Active Worker。实际全文范围、修订、证据、未读和跨 owner 发现见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。活动任务与 GitHub 终态使用前仍须 fresh 查询。
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating 目标 [#1817](https://github.com/wcyws/xui/issues/1817) 冻结于 [唯一任务](workers/node-onboarding.md)：网页凭据/持久Node→显式fresh SSH及变化信任确认→既有Bootstrap→本次exact Task手动终态。唯一分支 `codex/pm02-node-onboarding`；正式Worker启动及精确生命周期取该Issue/原消息箱，尚未声明产品交付。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
 
 ## 接口与任务证据
 
