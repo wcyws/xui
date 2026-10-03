@@ -1,5 +1,7 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+当前 integrating `PM10-1829` 推进 [#1829](https://github.com/wcyws/xui/issues/1829)：现 Clients 明确选择一个全局 Client，显式重置 B 本周期，经真实 Task 与原 F12 同步当前限制，再手动读取该次结果和刷新账本；[唯一合同](workers/client-b-reset.md)、[计划](PLAN.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)。PM 已核真实 Sol/max never/full 和分配基线，并完成同库 mutation/F11顺序及原 Dispatcher→F12公共接缝证明；唯一正式 Worker 计划从精确合同提交以默认 Sol/high detached 启动。未交产品/生命周期不预写完成，旧 accepted 能力不重做。
+
 [#1827](https://github.com/wcyws/xui/issues/1827) 已将真实 Client 中心 B 周期/历史与全部节点已入账贡献接入现有 Clients 工作区；只读、不触发采集或同步。完整行为、精确 Worker 路径和独立生产证明见 [唯一合同](workers/client-traffic-read.md)，计划见 [PLAN](PLAN.md)。已交 #1823 的有限运行确认保持，边界见 [运行确认合同](../PM09/workers/runtime-confirmation.md)。
 
 - 建议波次：Wave 3
