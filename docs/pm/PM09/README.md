@@ -118,6 +118,12 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
+## 当前任务：本次Push丢回执后的有限运行确认 #1823
+
+Integrating `PM09-1823`，直属SUPERVISOR；[能力 #1823](https://github.com/wcyws/xui/issues/1823)、[tracking #805](https://github.com/wcyws/xui/issues/805)。唯一分支 `codex/pm09-runtime-confirmation-1823` 从 `d8a8c93c795bd18d8631279094f10b239f6e26ea` 推进，同产品PR闭合同owner只读provider→snapshot/CLI/SSH/parser→PM07 Task/applied；永久owner不变。完整行为、41候选路径、15行catalog字段、当前限制/连续来源门槛与最小真实证明见[唯一任务](workers/runtime-confirmation.md)。
+
+计划先证owner/官方Core/parser/PM07关键接口，再闭合真实丢channel场景与当前A/B、到期未执行及重启unknown；最后PM fixed-head亲验、current/catalog同PR和完整生命周期。PM实际Astra/medium never/full；唯一正式Worker由PM按该合同创建、独占管理，启动回执与精确版本落tracking。本任务完成前不宣称unknown确认能力已交，不恢复历史角色。
+
 ## 当前领域合同（2026-09-12）
 
 - 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
