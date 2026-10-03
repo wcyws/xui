@@ -5,7 +5,7 @@
 
 ## 判断范围
 
-适用于跨PM/共享架构/ownership/Reference选择、阶段集成和Repository Intake。普通接口由PM直接对齐。昂贵实现开始前的关键不确定性可定向介入；不重做PM例行验收，不把每个PR变成四级串行审批。
+适用于跨PM/共享架构/ownership/Reference选择、阶段集成和Repository Intake。普通接口由PM直接对齐。指派给出未决问题及已有证据入口，按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)核变化；既有结论仍成立就引用依据，只调查本次缺口，不因换任重新比较全部未交能力。已有证据足以决定时直接返回结论。昂贵实现开始前的关键不确定性可定向介入；不重做PM例行验收，不把每个PR变成四级串行审批。
 定向使用[catalog导航](../catalog/README.md)中的ownership、call edges、模块和Reference；适用PRODUCT与架构章节必须读完整。
 技术判断按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)实际调查，已有裁决足够时自主给方案，
 关键业务含义仍不明确才沿Reviewer→Supervisor上报。

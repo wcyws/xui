@@ -18,7 +18,8 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 - integrating PM负责产品review、返修、合并和同轮收口。Reviewer只在确需跨域判断时参与；默认在目标Issue/PR评论，不另建评审记录分支。
 - 文档由指定集成者收口：Supervisor可合并自身全局文档，PM合并领域文档，Reviewer须有明确文档集成授权；参与总PR只获提交权限时不得自行合并或另建PR。
 
-同一结果的代码、领域合同和已授权catalog字段在同一产品PR交付；Supervisor在任务中一次明确integrating PM及必要路径，永久ownership不变。只有独立的全局产品裁决/通用框架变更才另开全局文档任务，不为每个产品PR配套文档PR或制造先后合并依赖。
+同一结果的代码、领域合同和已授权catalog字段在同一产品PR交付；Supervisor在任务中一次明确integrating PM及必要路径，包括该能力触及的STATUS/ARCHITECTURE事实，永久ownership不变。只有独立的全局产品裁决/通用框架变更才另开全局文档任务，不为每个产品PR配套文档PR或制造先后合并依赖。
+产品PR按已核事实更新已交能力和剩余边界，不预写未来merge/accept/archive；精确会话、验收归档和交接尾项落原任务Issue/消息箱。current使用能力目标/负责领域及原任务入口，不复制易过期的阶段流水。若current已有失效的能力/授权/停派内容仍须及时修正；仅为补一个最终SHA、归档回执或换任记录不另开PR。
 
 ### Supervisor 自身文档交付
 
