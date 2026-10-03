@@ -124,7 +124,7 @@
 
 ## 当前任务：已 Push 节点持续自治 #1805
 
-新正式 integrating `PM10-1805` 管理一个完整能力目标，唯一分支 `codex/pm10-node-traffic-autonomy-1805`，tracking [#715](https://github.com/wcyws/xui/issues/715)、[任务 #1805](https://github.com/wcyws/xui/issues/1805)。[冻结任务](workers/node-traffic-autonomy.md)包含Supervisor20路径/catalog字段授权、连续owner/来源配对/一次恢复合同及最低生产证明。当前处于合同冻结，正式Worker尚未创建；实现、生产验收和收口未完成。PM单写共享文档，Worker只写授权产品路径与本任务证据。
+新正式 integrating `PM10-1805` 管理一个完整能力目标，唯一分支 `codex/pm10-node-traffic-autonomy-1805`，tracking [#715](https://github.com/wcyws/xui/issues/715)、[任务 #1805](https://github.com/wcyws/xui/issues/1805)。[冻结任务](workers/node-traffic-autonomy.md)包含Supervisor20路径/catalog字段授权、连续owner/来源配对/一次恢复合同及最低生产证明。唯一[产品PR #1806](https://github.com/wcyws/xui/pull/1806)为Draft。正式 `WORKER-PM10-1805` 已从合同 `2a0b48b0` 的干净detached树创建：thread `01a0ff57-06da-76b3-bad8-4c16b539bc22`，非空turn `01a0ff57-07d0-7462-aad4-6213af182799`，实际 `gpt-6.1-sol/xhigh`、never/full、rollout已落盘且独立列表可见；本人启动回执待核。实现、生产验收和收口未完成。PM单写共享文档，Worker只写授权产品路径与本任务证据。
 
 ## 当前领域合同
 
