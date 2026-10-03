@@ -389,3 +389,10 @@ PM独立固定H `b737c01976415b8ba2bb2c8ec01b4ceec7ca93e4`完成Bootstrap/HTTP/a
 同PR脚本已在新H创建v0.1.1（release ID402414278）并核六资产后由draft转prerelease；**这不构成公共可下载证明**。2026-10-03 08:38 UTC fresh查询发现`wcyws/xui`为PRIVATE，匿名release API及manifest下载均404；实际HTTP Bootstrap返回503 UNAVAILABLE、未创建Task或在Node执行安装。v0.1.0失败draft及v0.1.1原tag/assets保持，未覆写、未将repo公开、未用token下载绕过冻结合同。
 
 PM已按原父链报`release-visibility`待裁决：现仓库公开涉及源码/历史披露，改公共artifact仓库则改变固定信任根，均须明确授权。公共发行/真实HTTP终态及随后显式Push最终验收尚未完成；产品PR1814保持草稿，不promote正式、不merge、不accept Worker或声称delivered。原唯一Worker自然final但未accepted，可在具体授权后原Session返修。安装真实systemd、安全停止态重试、原身份/counter保留及unknown拒重放证据保持有效；两架构只有构建/选asset，实跑仅amd64。
+
+
+### v2公共来源实现与PM独立核验
+
+原Worker `2d097904` 已集成为 `65504769`：固定公共resolver按R读取Contents元数据并核manifest原字节，H/R分别进入Plan和安全Task payload；发布脚本只新增manifest元数据，不传私有Git对象。11个变更路径均在原68范围；PM独立运行bootstrap/app/httpapi定向测试及发布脚本语法/diff检查通过。H!=R正常配对、非法H、缺metadata、字节变化、私有asset URL拒绝的回归通过；Node安装代码未改。
+
+PM已创建PUBLIC `wcyws/xui-releases`，初始metadata仓库commit `c73416cd7b81fc629d43aafc60e1bfb1565c3a50`只有最小README；匿名tree核对无源码/历史/fixture。下一步由PM固定新H发布全新公共v0.1.2，实际HTTP/Node下载及Task终态仍待实跑。
