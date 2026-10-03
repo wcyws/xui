@@ -78,6 +78,7 @@ type Controller struct {
 	connectionManager    *sshtransport.ConnectionManager
 	deployment           *domaindeployment.Service
 	bootstrap            *domainbootstrap.Service
+	clientReset          *domaintraffic.ClientResetService
 	dispatcher           *domaintasks.Dispatcher
 }
 
@@ -122,13 +123,19 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		return nil, buildControllerError("bootstrap_handler", err)
 	}
 	ledger := storetraffic.NewContributionRepository(deps.DB)
+	eligibilitySync := domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager)
+	clientReset := domaintraffic.NewClientResetService(clientRepository, ledger, eligibilitySync, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domaintraffic.ClientResetTaskKind, clientReset.HandleTask); err != nil {
+		return nil, buildControllerError("client_reset_handler", err)
+	}
 	policyService := domaintraffic.NewPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
-		domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))
+		eligibilitySync)
 	services := httpapi.Services{
 		NodeBootstrapper:       bootstrapService,
 		TrafficPolicy:          policyService,
 		ClientTrafficReader:    domaintraffic.NewClientTrafficReader(clientRepository, ledger),
+		ClientTrafficResetter:  clientReset,
 		ClientListReader:       domainclients.NewClientListReader(clientRepository),
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
@@ -162,7 +169,9 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		nodeRepository:       nodeRepository,
 		connectionManager:    connectionManager,
 		deployment:           pushService,
-		bootstrap:            bootstrapService, dispatcher: dispatcher,
+		bootstrap:            bootstrapService,
+		clientReset:          clientReset,
+		dispatcher:           dispatcher,
 	}, nil
 }
 
