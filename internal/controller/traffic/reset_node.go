@@ -75,6 +75,9 @@ func (s *NodeResetService) HandleTask(ctx context.Context, task contracttask.Tas
 		return fail("cancelled", err)
 	}
 	if _, err := s.nodes.Get(ctx, result.NodeID); err != nil {
+		if ctx.Err() != nil {
+			return fail("cancelled", err)
+		}
 		return fail("reset_failed", err)
 	}
 	if err := s.persistNodeReset(ctx, task.ID, result); err != nil {
