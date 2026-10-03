@@ -356,6 +356,9 @@ func installVerifiedCLI(source, hash string) error {
 		return err
 	}
 	_, err = f.Write(data)
+	if err == nil {
+		err = f.Chmod(0755)
+	}
 	return errors.Join(err, f.Close())
 }
 func checkStoppedServices(ctx context.Context, owner *install.BootstrapOwnership) error {
