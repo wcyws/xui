@@ -47,6 +47,7 @@ type trafficRuntime struct {
 	eligibility       *statepolicy.EligibilityStore
 	eligibilityCalls  chan eligibilityCall
 	nodeQuotaCalls    chan nodeQuotaCall
+	nodeResetCalls    chan nodeResetCall
 	confirmationCalls chan confirmationCall
 	done              chan struct{}
 }
@@ -71,7 +72,7 @@ type trafficCycleResult struct {
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
 	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
-		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), confirmationCalls: make(chan confirmationCall)}
+		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall)}
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
@@ -186,6 +187,23 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			stop()
 			cancel()
 			call.result <- nodeQuotaCallResult{result: result, err: err}
+		case call := <-o.nodeResetCalls:
+			if ctx.Err() != nil {
+				call.result <- nodeResetCallResult{result: nodeResetNotStarted(call.request, "owner"), err: ctx.Err()}
+				return
+			}
+			callCtx, cancel := context.WithCancel(ctx)
+			stop := context.AfterFunc(call.ctx, cancel)
+			if call.ctx.Err() != nil {
+				cancel()
+			}
+			result, err := o.receiveNodeReset(callCtx, call.request, &window, &blocked)
+			if err != nil && result.ResetCommitted != nil && *result.ResetCommitted && window != nil {
+				window.confirmable = false
+			}
+			stop()
+			cancel()
+			call.result <- nodeResetCallResult{result: result, err: err}
 		case call := <-o.confirmationCalls:
 			if ctx.Err() != nil {
 				call.result <- confirmationResult{value: o.confirmationUnknown("no_live_window"), err: confirmationError("owner_stopped", ctx.Err())}

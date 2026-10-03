@@ -12,6 +12,9 @@ import (
 )
 
 func cmdTraffic(args []string) error {
+	if len(args) > 0 && args[0] == "reset" {
+		return cmdTrafficReset(args[1:])
+	}
 	if len(args) < 2 || (args[0] != "eligibility" && args[0] != "policy") || args[1] != "apply" {
 		return errors.New("traffic requires eligibility or policy apply --json")
 	}
