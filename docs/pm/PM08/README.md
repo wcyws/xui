@@ -15,6 +15,10 @@
 
 [函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
+## 显式策略入口 #1811
+
+独立A与既有B均先同库保存，再由真实Agent同owner用当前source/effective执行F01/F05，Node保存不表示执行完成。`ResolveEligibility`先校验完整raw，再覆盖最近成功收到的A/mode及B；安装前即投影，原Bundle字节保留。独立key缺失才用合法种子，损坏/读取错误不回退；内容ID只关联不排序。mode改变只影响后续增量，历史cycle/lifetime/raw不清。永久owner仍PM08，合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+
 ## 任务目标
 
 实现节点Core进程、单运行配置状态、Bundle检查/应用与deployment IPC。
@@ -126,7 +130,7 @@ binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray
 
 caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy、Reports、Counter，StateDBPath指向同库；显式提供真实Node target、同次不可变ReceivedPath、实际Core binary/唯一config path/API、Now及运行provider。内部函数的这些前提由上述生产 caller 提供，内部函数本身不持应用锁或跨调用身份缓存。
 
-1. `InstallMatchedBundleConfig(ctx, MatchedBundleInstallInput{ReceivedPath,Target,Counter,Runtime,Core,Now,Eligibility})`一次读PM07同版manifest、完整原始Core JSON与七字段策略；经真实Meta target和`ValidateFull()`，先经非nil独立资格resolver以同库已收F12覆盖本Bundle对应B种子，再用**本次effective策略**、准确node `CycleUsage`和显式Now调用F01，运行替换前生成过滤候选。读取失败在替换前终止；从未接F12的成员才用匹配Bundle种子。返回`ReceivedPath/Manifest/CompleteConfig/TrafficPolicyJSON/TrafficPolicy/EffectivePolicyJSON/EffectivePolicy/Plan/Install/FailurePhase`；不以旧singleton评估候选、不提前存新策略。安装错保同次来源/Plan和已发生的动作、cause。见[Bundle安装](workers/n08-f06-matched-bundle-install-1637.md)。
+1. `InstallMatchedBundleConfig(ctx, MatchedBundleInstallInput{ReceivedPath,Target,Counter,Runtime,Core,Now,Eligibility})`一次读PM07同版manifest、完整原始Core JSON与七字段策略；经真实Meta target和`ValidateFull()`，先经非nil独立策略resolver以同库已收A/mode与F12覆盖本Bundle对应种子，再用**本次effective策略**、准确node `CycleUsage`和显式Now调用F01，运行替换前生成过滤候选。读取失败在替换前终止；未收到独立A key或对应F12成员key才使用各自合法匹配种子。返回`ReceivedPath/Manifest/CompleteConfig/TrafficPolicyJSON/TrafficPolicy/EffectivePolicyJSON/EffectivePolicy/Plan/Install/FailurePhase`；不以旧singleton评估候选、不提前存新策略。安装错保同次来源/Plan和已发生的动作、cause。见[Bundle安装](workers/n08-f06-matched-bundle-install-1637.md)。
 2. `xrayconfig.PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan) ([]byte,error)`将同次完整未过滤JSON与F01 Plan匹配，按Node A/入站/成员过滤双协议；认证取原配置，允许用户原对象及其他配置保持，空clients明确为`[]`，可观察错配零产物。`InstallEffectiveConfig(ctx,runtime,input)`真实检查通过后Stop并核零PID、原子置入唯一文件、Start；成功返回可交F05的实际RebuiltStatus，失败保检查/停止/置入/启动部分事实。见[准备](workers/n07-f04-effective-core-config.md)、[安装](workers/n07-f04-effective-install-1628.md)。
 3. `InstallMatchedBundleWithEnforcement(ctx, MatchedBundleEnforcementInput)`仅安装成功后，将同次Plan、原始CompleteConfig、有效Install.EffectiveConfig、manifest revision/Core type、实际Core/RebuiltStatus及显式API/caller-owned EnforcementRepo交F05一次。返回安装和ApplyReport，错误保原cause/部分事实；不重复评估、不提前提交策略。F05 Complete仅确认本次限制。见[限制消费](workers/n08-f06-bundle-enforcement-1644.md)。
 4. `InstallMatchedBundleWithPolicyCommit(ctx, MatchedBundlePolicyCommitInput{Enforcement,PolicyStore})`先核同库store，原Install→F05均无错后，以同次实际执行的完整EffectivePolicyJSON调用ApplyPolicyDocument一次；返回`Matched/Enforcement/Policy/FailurePhase`。input/install/enforcement/policy错误保前段事实、旧策略/计数和cause，策略写错不伪造恢复。见[策略提交](workers/n08-f06-policy-commit-1651.md)。
@@ -135,7 +139,7 @@ caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy�
 
 `RetainAppliedBundle(receivedPath,stateDBPath,observed,actualCore)`保留已确认观察对应的Bundle v2原始wire；`ReadCurrentBundle(stateDBPath,running,actualCore)`按生产RunningRevisionID选不可变源、核manifest和实际Core绑定，返回原manifest NodeID、TrafficPolicyJSON及完整未过滤JSON/Core/revision。连续owner核Meta身份、当前三maps/成员与原来源相同，并核显式canonical API与受保护xui-api片段；当前额度/资格始终取当前policy，旧Bundle策略只参与结构配对。持久状态仅选择版本，源读取不探测Core、不推进applied/ready；后继清理不能删当前源。见[原始来源](workers/n08-f06-current-bundle-source.md)。Extract物化`core/config.json`及`policy/traffic-policy.json`；旧N02-F09-shaped harness仅测试helper，catalog registry边也不证明生产接线。
 
-独立资格保存leaf由同owner调用，保存成功不等于执行；执行失败不回滚资格。当前完整reader在原七字段结构/maps/A上投影同库已收F12，恢复沿同一reader，raw Bundle/source字节保留；不是资格或成功收据cache。旧四/七字段primitive保持。完整来源顺序与安全结果见[#1809唯一合同](../PM10/workers/client-eligibility-sync.md)。
+独立资格保存leaf由同owner调用，保存成功不等于执行；执行失败不回滚资格。当前完整reader在原七字段结构/maps上投影同库已收A/mode及F12，恢复沿同一reader，raw Bundle/source字节保留；不是资格或成功收据cache。旧四/七字段primitive保持。完整来源顺序与安全结果见[#1809唯一合同](../PM10/workers/client-eligibility-sync.md)。
 
 ### 失败、恢复与 Previous 门槛
 

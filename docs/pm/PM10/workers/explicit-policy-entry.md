@@ -271,3 +271,20 @@ Conflict keys：root/router/shared SSH，Web API/Nodes/Clients，Agent registry/
 ## 执行与交付证据
 
 现仅fresh intake与PM公开init缺口实证成立；未声称首次Push成功或产品交付。
+
+## 执行与交付证据
+
+唯一[产品PR #1812](https://github.com/wcyws/xui/pull/1812)。Worker固定产品交付 d6ad97039e9e0e779b782f91be1f5110e3278a1c，五段产品提交已由PM集成至8974b51f；ad5a9db9仅同步PM文档v1.1，等同本树8d6771de，不重复集成。47路径已核，27catalog行仅授权字段；初始化只有真实N03-F12边，不增加N03-F10读取。
+
+PM独立验收在本树 .local/pm10-1811/acceptance.md；普通日志/截图及认证fixture仅本地保全，不上传DB/keys/完整配置。
+
+- 公开InitNode基线成功后准确Node counter为NotFound；实现后同入口重开可读合法零/空boot。新库初始化、既有全部counter字段不变、已有库缺行/缺身份不补0通过。新库私有准备关闭WAL后无覆盖Link发布；已有库不增加counter失败gate。
+- 真实Controller四HTTP接缝通过：同库保存重读、初建/patch三态、int64上限、expiry absent/null/纳秒、无Binding未执行、同步失败仍HTTP200。GET只中心事实。
+- PM生产嵌入SPA的Nodes/Clients保存经同DB→真实SSH/CLI/UDS→独立Agent/Core；A/B无source先保存→原首次Push/Task成功，没有SQL或AddDelta预置policy/counter。固定官方Xray26.7.28/5ca6f4b，SHA256 64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d。实际新VLESS连接/Stats证明执行；A0阻断业务、管理仍可操作。
+- A/mode保存时整个历史counter结构相同；旧原Bundle重放前effective用最新A/mode，原字节不改。新boot首次真实采样后，outbound_only下新连接使Node lifetime (1050,2048)→(2100,4096)、cycle 3098→5146，新增cycle2048等于outbound增量，不重算历史。
+- B双Node：node-a真实complete；node-b真实receipt持久失败保原remove动作、空Recorded、partial及失败恢复；HTTP200保sync_error，网页逐Node区别展示。最终 browser-production-verified.log 为2 PASS/0 FAIL/0 SKIP，双Node22.88s；fixture dual-1682157576含安全结果及裁剪策略截图。早期PM探针仅等UDS/监听遇启动重建竞争，最终等新boot已提交采样后建立基线，无产品改动，失败日志保留。
+- Controller进程/同DB重开后嵌入SPA仍准确读回9007199254740993与2099-12-31T00:00:00.123456789Z；GET清旧执行回执。reopen-proof.log PASS。受影响Go包、REST/Policy/原Clients测试、生产SPA构建、gofmt及diff检查通过。
+
+复用1805/1809已接受SSH/官方Core/proot5.4 harness，只新增授权A命令case；非systemd宿主隔离service管理命令，真实Core/process/proc/API/Stats/DB不替换。不建VM、不重跑全部历史矩阵；不宣布完整Bootstrap/config writer/发行/健康/reset/周期/unknown现场确认已交。
+
+Zcode规划/收口无独立可机械验收的低风险包；关键composition/owner并发/限制执行留Codex主线，不填八队列或等待。最终merge、Worker验收/自然终态/归档、Issue与资源终态以#1811终包为准，不预写未来回执。

@@ -76,8 +76,10 @@
 | GET | `/api/v1/tasks?limit={positiveInteger}` | C02-F76 | C28-F04 | PM00；九字段Task wire；独立TasksPage由C29-F17消费 |
 | POST | `/api/v1/tasks/{id}/cancel` | C02-F01领域adapter | C06-F07 | PM00；taskID → cancellation result |
 | POST | `/api/v1/tasks/{id}/retry` | C02-F01领域adapter | C06-F08 | PM00；taskID → new Task; unknown先核对 |
-| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | PM10；全局B/启用/到期/周期策略 → policy |
-| PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | PM10；节点A策略 → policy及应用结果 |
+| GET | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 仅中心B事实；缺身份/策略404 |
+| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式B额度/启用/到期 → saved/policy/sync/sync_error；周期/reset未实现 |
+| GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A事实；缺身份/策略404 |
+| PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode → saved/policy/sync/sync_error |
 | POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
 | POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter | C25-F02 | PM13；无 → Task |
 | POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter | C25-F06 | PM13；kernel → Task |
@@ -177,13 +179,17 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 | `events.ack` | N02-F23 | N12-F03 | Ack events |
 | `core.install` | N02-F03领域adapter | N07-F02 | version/source → InstallResult |
 | `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
-| `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 节点A策略及用户资格 → 持久化/实际执行结果 |
+| `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 独立A额度/mode四字段请求 → 八字段安全保存/适用/执行结果；B沿独立eligibility命令 |
 | `traffic.eligibility.apply` | N02-F03领域adapter | N01-F03连续owner→N08-F04/F01/F05 | 精确六字段 → 独立资格保存/当前source适用性/本次执行事实，详见下方#1809合同 |
 | `cert.policy.apply` | N02-F03领域adapter | N09-F02 | profile/token/timer → result |
 | `system.apt-update` | N02-F03领域adapter | N11-F01 | 无 → exit/stdout/stderr |
 | `system.kernel-default` | N02-F03领域adapter | N11-F05 | kernel → result |
 | `system.tuning` | N02-F03领域adapter | N11-F06 | preset → result |
 | `system.services-remove` | N02-F03领域adapter | N11-F07 | selections → result |
+
+#1811策略GET只读中心，PATCH只认path目标：A `{quota_bytes?,node_usage_mode?}`；B `{quota_bytes?,enabled?,expires_at?}`。初建A必须额度/mode、B必须额度/enabled；编辑absent保留，只有expires_at:null可清空，其他null/unknown/空patch拒绝。quota为非负int64，expires_at保RFC3339Nano并规范UTC。中心Put后HTTP200/ok=true仅表示保存，sync_error/每Node received与运输错误保留；无Binding不冒执行。完整JSON及错误/三态见[唯一合同](../pm/PM10/workers/explicit-policy-entry.md#5-最小-http三态与网页合同)。
+
+`xnode traffic policy apply --json` stdin精确`node_id/policy_id/node_quota_bytes/node_usage_mode`四字段，拒绝null/重复/未知/尾值。ID为Go紧凑JSON数组`[quota,mode]`的SHA256，只关联不排序。safe data精确`node_id/policy_id/saved/applicability/execution/enforcement/recovery/failure_phase`八字段；Node保存也不表示执行。独立A保存在同库`traffic.node_quota`，无source可保存后由原显式Push启动。公开InitNode只初始化可证明新库的准确Node零counter/空boot，已有库缺行保错误，不改变旧初始化成功语义。
 
 `traffic.policy.apply` / `traffic.eligibility.apply` 的领域adapter顺序为 N08-F04 持久化最新策略 → N06-F01 评估 → N06-F05 实际执行。普通配置Apply在检查成功后才提交本次匹配策略；不能借该独立策略入口提前提交尚未通过检查的Bundle。节点返回真实执行结果，失败不冒充已限制。
 

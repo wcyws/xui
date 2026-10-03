@@ -3,7 +3,8 @@
 React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
-exact TaskRecord reads, and the typed Draft editing/validation/compile workspace. Other client
+exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
+Client identity/Binding actions, and explicit Node A/Client B policy editors. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -64,6 +65,8 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
 | `getClient(clientID)` / Clients exact-ID Read | `GET /api/v1/clients/{encodeURIComponent(clientID)}` | Complete GlobalClient including distinct display, credentials, stat identity and times |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
+| `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
+| `getClientTrafficPolicy` / `patchClientTrafficPolicy` / Clients explicit B editor | `GET/PATCH /api/v1/clients/{id}/traffic-policy` | Central B policy; PATCH retains per-Node partial/unknown and no-target result |
 | `getDraft(nodeID)` / Xray and Clients Binding reload | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/draft` | Complete `DraftView{draft,node_clients}` |
 | `patchDraft(nodeID, patch)` / Xray explicit Save | `PATCH /api/v1/nodes/{encodeURIComponent(nodeID)}/draft` | Database `NodeDraft` with version/time/last_applied_revision |
 | `validateDraft(nodeID)` / Xray explicit Validate | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/validate`, JSON `{}` | Original `valid/findings`; envelope success can mean invalid config |
@@ -81,6 +84,8 @@ only when a development, test, or demo caller explicitly supplies
 `mockApiClient`.
 
 Contract:
+
+- Policy quotas retain lossless int64; expiry retains RFC3339 nanoseconds and absent/null semantics. B enabled requires an explicit choice. HTTP200 means central save; Node saved, applicability and execution are separate. Reload reads central facts only and clears the old execution receipt. An empty target list never means all nodes executed. Exact contract and embedded-SPA proof: [#1811 task](../PM10/workers/explicit-policy-entry.md).
 
 - Every method returns a `Result<T>` — `{ ok: true, value }` or
   `{ ok: false, error }` where `error` is a structured `ApiError` with

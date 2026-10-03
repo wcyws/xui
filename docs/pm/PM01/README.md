@@ -15,6 +15,10 @@
 
 [函数与调用导航](../../catalog/README.md)说明 active 字段和历史字段；本 README 的 Function 索引按 ID 定位 active 行。任务技术说明只保存仍有效的接口与必要证据；过时指令和错误合同删除，原始用户表达按全局对话索引保全。
 
+## 显式策略入口 #1811
+
+生产`traffic.policy.apply`薄adapter与deploy/eligibility/ticker进入同一连续owner，接受后排空再关同库DB。独立A写`traffic.node_quota`，没有完整source也可保存但执行unavailable；后续原Push可建立运行窗口。公共InitNode仅在可证明新建的私有状态完成migration/meta及准确Node零counter、关闭WAL后无覆盖发布。已有DB沿旧成功语义，历史counter任何字段不变、缺行不补0；空boot表示未采样。配置writer/完整Bootstrap未扩。永久owner仍PM01，合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+
 ## 任务目标
 
 建立 xnode/xnode-agent、安装布局、Agent 生命周期、UDS common、Node SQLite 核心与 Meta Repository。
