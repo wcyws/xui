@@ -173,6 +173,7 @@ func TestInstallMatchedBundleWithFailureOutcomeProductionUnchanged(t *testing.T)
 				PolicyCommit: MatchedBundlePolicyCommitInput{
 					Enforcement: MatchedBundleEnforcementInput{
 						Install: MatchedBundleInstallInput{
+							Eligibility:  statepolicy.NewEligibilityStore(meta, statepolicy.NewRepository(db)),
 							ReceivedPath: oldReceived, Target: NewBundleTargetValidator(meta), Counter: counter,
 							Runtime: runtime, Core: configured, Now: now,
 						},

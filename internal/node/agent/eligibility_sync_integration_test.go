@@ -27,6 +27,7 @@ import (
 	"github.com/wcyws/xui/internal/node/agent"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
+	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"github.com/wcyws/xui/internal/xraymodel/outbound"
 	"github.com/wcyws/xui/internal/xraymodel/security"
@@ -338,4 +339,41 @@ func TestEligibilityProductionCLI(t *testing.T) {
 		t.Fatal("new connection still allowed after successful deny")
 	}
 	t.Logf("CLI/UDS saved deny and immediately enforced revision=%s boot=%s", data.Enforcement.RevisionID, data.Enforcement.CoreBootID)
+	// The frozen allow wire predates the deny; independent Apply must filter it
+	// before the first Core start, and commit exactly those effective limits.
+	frozenPath := filepath.Join(nodeRoot, "var/lib/xui/inbox", first.RevisionID+".json")
+	frozen, err := os.ReadFile(frozenPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apply := exec.Command("chroot", nodeRoot, "/usr/local/bin/xnode", "deploy", "apply", "--json", "--bundle", frozenPath)
+	applied, err := apply.Output()
+	if err != nil {
+		t.Fatalf("old Bundle apply: %v %s", err, applied)
+	}
+	started, err := os.ReadFile(filepath.Join(root, "started-config.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if bytes.Contains(started, []byte(uuid)) {
+		t.Fatal("old allow Bundle started denied identity before reconciliation")
+	}
+	current, err := statepolicy.NewRepository(db).CurrentTrafficPolicy(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range current.ClientEligibilities {
+		if e.ClientID == "keep" && (e.Eligible || e.Reason != "quota_exhausted") {
+			t.Fatal("policy commit did not save same effective deny")
+		}
+	}
+	after, err := os.ReadFile(frozenPath)
+	if err != nil || !bytes.Equal(frozen, after) {
+		t.Fatal("received raw wire changed", err)
+	}
+	if got, err := enableVLESSRoundTrip(endpoint, uuid, echo, payload); err == nil && bytes.Equal(got, payload) {
+		t.Fatal("old Push reopened denied client")
+	}
+	t.Log("old allow wire preserved; first actual Core start and committed policy use independent deny")
+
 }

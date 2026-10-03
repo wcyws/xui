@@ -17,6 +17,7 @@ import (
 	"github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
 	"github.com/wcyws/xui/internal/node/state/enforcement"
+	statepolicy "github.com/wcyws/xui/internal/node/state/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/xray"
 	"modernc.org/sqlite"
 )
@@ -74,6 +75,7 @@ func TestInstallMatchedBundleWithEnforcementProductionBundleAndCore(t *testing.T
 	effectiveWaitForUsers(t, ctx, apiAddress, "hy-main", 2)
 	input := MatchedBundleEnforcementInput{
 		Install: MatchedBundleInstallInput{
+			Eligibility:  statepolicy.NewEligibilityStore(meta, statepolicy.NewRepository(db)),
 			ReceivedPath: received, Target: NewBundleTargetValidator(meta), Counter: counter,
 			Runtime: runtime, Core: configured, Now: now,
 		},

@@ -76,7 +76,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 				PolicyCommit: deploy.MatchedBundlePolicyCommitInput{
 					Enforcement: deploy.MatchedBundleEnforcementInput{
 						Install: deploy.MatchedBundleInstallInput{
-							Target: deploy.NewBundleTargetValidator(meta), Counter: counterRepo, Runtime: runtime,
+							Target: deploy.NewBundleTargetValidator(meta), Counter: counterRepo, Runtime: runtime, Eligibility: eligibility,
 						},
 						EnforcementRuntime: runtime, Reports: enforcement.NewEnforcementRepo(db), APIAddress: cfg.Core.APIAddress,
 					},

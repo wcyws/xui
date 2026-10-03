@@ -15,7 +15,12 @@ import (
 	"github.com/wcyws/xui/internal/node/xray"
 )
 
+type EligibilityResolver interface {
+	ResolveEligibility(context.Context, trafficpolicy.TrafficPolicyDocument) (trafficpolicy.TrafficPolicyDocument, error)
+}
+
 type MatchedBundleInstallInput struct {
+	Eligibility  EligibilityResolver
 	ReceivedPath string
 	Target       *BundleTargetValidator
 	Counter      quota.NodeCounterReader
@@ -25,14 +30,16 @@ type MatchedBundleInstallInput struct {
 }
 
 type MatchedBundleInstallResult struct {
-	ReceivedPath      string
-	Manifest          bundle.Manifest
-	CompleteConfig    json.RawMessage
-	TrafficPolicyJSON json.RawMessage
-	TrafficPolicy     trafficpolicy.TrafficPolicyDocument
-	Plan              quota.EnforcementPlan
-	Install           EffectiveInstallResult
-	FailurePhase      string
+	ReceivedPath        string
+	Manifest            bundle.Manifest
+	CompleteConfig      json.RawMessage
+	TrafficPolicyJSON   json.RawMessage
+	TrafficPolicy       trafficpolicy.TrafficPolicyDocument
+	EffectivePolicyJSON json.RawMessage
+	EffectivePolicy     trafficpolicy.TrafficPolicyDocument
+	Plan                quota.EnforcementPlan
+	Install             EffectiveInstallResult
+	FailurePhase        string
 }
 
 // InstallMatchedBundleConfig evaluates the received Bundle's policy without
@@ -82,13 +89,24 @@ func InstallMatchedBundleConfig(ctx context.Context, input MatchedBundleInstallI
 	if err := policy.ValidateFull(); err != nil {
 		return fail("policy", err)
 	}
-	plan, err := quota.EvaluateAllPolicies(ctx, manifest.NodeID, matchedBundlePolicyReader{policy}, input.Counter, input.Now)
+	if input.Eligibility == nil {
+		return fail("input", errors.New("independent eligibility resolver is required"))
+	}
+	effectivePolicy, err := input.Eligibility.ResolveEligibility(ctx, policy)
+	if err != nil {
+		return fail("policy", err)
+	}
+	effectiveJSON, err := json.Marshal(effectivePolicy)
+	if err != nil {
+		return fail("policy", err)
+	}
+	plan, err := quota.EvaluateAllPolicies(ctx, manifest.NodeID, matchedBundlePolicyReader{effectivePolicy}, input.Counter, input.Now)
 	if err != nil {
 		return fail("evaluate", err)
 	}
 	result := MatchedBundleInstallResult{
 		ReceivedPath: input.ReceivedPath, Manifest: manifest, CompleteConfig: complete,
-		TrafficPolicyJSON: policyJSON, TrafficPolicy: policy, Plan: plan,
+		TrafficPolicyJSON: policyJSON, TrafficPolicy: policy, EffectivePolicyJSON: effectiveJSON, EffectivePolicy: effectivePolicy, Plan: plan,
 	}
 	result.Install, err = InstallEffectiveConfig(ctx, input.Runtime, EffectiveInstallInput{
 		RevisionID: manifest.RevisionID, Core: input.Core, CompleteConfig: complete, Plan: plan,

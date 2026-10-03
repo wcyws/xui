@@ -1007,6 +1007,7 @@ elif cmd=='stop':
 elif cmd=='start':
  with (r/'service.log').open('a') as f: f.write('start\n')
  argv=json.loads((r/'loaded.json').read_text());log=(r/'core.log').open('ab')
+ (r/'started-config.json').write_bytes(Path(argv[-1]).read_bytes())
  process=subprocess.Popen(argv,stdout=log,stderr=log,start_new_session=True)
  host,port=os.environ['XUI_PUSH_API'].rsplit(':',1)
  for n in range(300):
