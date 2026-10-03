@@ -66,10 +66,10 @@
 | Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C06-F02 |
-| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 真实BuildController→BuildRouter→HTTP GET初始化/读取SQLite Draft及F08绑定视图；已有Draft完整不变，F08失败保留初始化并重开读回；既有PATCH/compile验证保留。#1456 PM在fixed 96940303另验正式runController→同库Node/SSH/Agent/CLI→F11→F05/F07、默认第二轮与HTTP/SPA/readiness，命令2项、app6项及既有2项PASS、0 SKIP；见PM00 production-node-polling task。 #1789 TestCenterPushProductionChain亲验真实HTTP/Task/同库A/B/revision/SSH/SFTP/CLI/Agent/官方Core到applied。 #1801真实BuildController/Router→Client POST/GET/assign→SQLite双Node/reopen→已有Compiler，PM亲验production嵌入SPA；见PM04任务。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
 
 ## C00-F05 — `StartController(ctx, controller)`
 
@@ -2640,7 +2640,7 @@
 | Responsibility | 非交互执行，捕获 stdout/stderr/exit code。 |
 | Input | 命令、stdin |
 | Output | CommandResult |
-| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04 |
+| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C21-F09;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 记录 command_name，不记录 secret 参数 |
@@ -2656,7 +2656,7 @@
 | Responsibility | 实时流式输出。 |
 | Input | 命令、日志 sink |
 | Output | CommandResult |
-| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C18-F04;C19-F03;C21-F03;C21-F04;C21-F06;C21-F07;C21-F08;C22-F02;C23-F01;C23-F06;C23-F12;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C26-F04;C27-F04 |
+| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C18-F04;C19-F03;C21-F03;C21-F04;C21-F06;C21-F07;C21-F08;C22-F02;C23-F01;C23-F06;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C26-F04;C27-F04 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | Task 页面实时显示 |
@@ -5342,15 +5342,16 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 更新 latest 与可选历史。 |
-| Input | 完整 NodeObservation 与 caller 掌握的真实节点/采集关联；不同于现 node_id/state/observed_at 三字段 readiness NodeSnapshot。 |
-| Output | error |
+| Responsibility | 更新 latest 与可选历史。 消费F11完整结果并分清入账与同步阶段，不再丢弃ingest result。 |
+| Input | 完整 NodeObservation 与 caller 掌握的真实节点/采集关联；不同于现 node_id/state/observed_at 三字段 readiness NodeSnapshot。 生产ingester接口改为返回GlobalUsageUpdate的F11 coordinator；原成功traffic/真实target关联仍是前提。 |
+| Output | error 原Store error和PollNode observation不变；生产Store消费并记录完整GlobalUsageUpdate（成功亦记录），提交后同步失败保Ingested/Contribution/逐Node事实。 |
 | Caller / actor | C03-F08;C22-F02 |
 | Calls | C01-F35;C23-F11;C19-F06;C01-F37 |
-| State / side effect | #1427 已交可调用的成功 traffic 子片：`NewNodeSnapshotStore(ingester).StoreNodeSnapshot(ctx, targetNodeID, observation) error` 在 traffic 段无错、真实目标匹配时将原 `Traffic.Value` 一次交现有 F11 repository，原 error/cause 保留；其他段失败不阻断。#1439 的单节点 SSH PollNode 已实际消费此子片。完整 observation latest/history/applied 与 production scheduler/完整 polling 仍缺；C01-F35/F36 readiness repo 不代表完整 observation 已持久化。原调用边保留，PM07 仅按真实实际配置确认；不得从 ok/解析成功推导 ready/applied，或按90秒readiness丢弃未入账旧累计。 |
+| State / side effect | StoreNodeSnapshot(ctx,targetNodeID,observation)仍只接受无错且真实目标匹配的traffic；其他段失败不阻断。原Traffic.Value交同DB F11 coordinator，消费并记录完整GlobalUsageUpdate，成功与失败均保Ingested/Contribution/逐Node结果；同步失败保已提交入账事实及阶段cause。正式Controller默认30秒串行polling已消费本链；不改snapshot wire、scheduler或账本事务。完整observation latest/history/applied仍未交，readiness repo不替代完整观察；不从ok/解析推导ready/applied，不按90秒丢弃旧累计。 |
 | Result / debug | 保存latest与图表历史；PM10独立入账；仅明确实际配置标识可修正applied。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/controller/telemetry;internal/controller/telemetry/store_node_snapshot.go |
 
 ## C22-F05 — `ComputeConnectionState(previous, current)`
 
@@ -5524,7 +5525,7 @@
 | Output | `TrafficPolicyDocument` 完整七字段：原 Mode、ClientID/CoreEmail、InboundID/Tag、OutboundID/Tag 三组 final maps 原序，加原 A `node_quota_bytes`、每 Client `Eligible/Reason/ExpiresAt`、每 inbound `InboundID/Protocol/ClientIDs`。拒绝用户保成员，A=0 仅透传；无 B 额度/用量副本或节点独立 B。旧四字段 collection 输出保持。 |
 | Caller / actor | C19-F01;C23-F01 |
 | Calls | C23-F12 |
-| State / side effect | #1494 纯组装并从真实 F12 已交只读服务取资格，不读写持久状态，不补默认、重编译、复制 B 账本或改 Draft/usage/applied；不加事务/rollback。独立 F12 同步与实际限制执行后继。 |
+| State / side effect | #1494纯组装并从真实F12已交只读服务取资格，不读写持久状态，不补默认、重编译、复制B账本或改Draft/usage/applied；不加事务/rollback。 本题冻结：原matched Bundle B是配置种子；独立已收F12在Node effective reader/安装前覆盖对应Client种子，raw Bundle不变。F09 getter不会自动同步，后到冻结资格不覆盖最新独立消息；新Push报告实际effective F05结果。 |
 | Result / debug | 缺 A 由 GetNodeQuota 保原 NotFound；F09 错 Node/mode/maps/成员、reader 缺 B/错误或结果 ID 错配均零文档/具体 cause。完整策略七字段 strict encode/decode，旧四字段显式 Apply/store/采集仍可用但不能冒称完整限制；Bundle 阶段失败 nil。 |
 | Minimal verification | #1464 四字段固定验收保留。#1494 PM 固定 head ff8354cc 已验收真实 Controller/Node 生产迁移 SQLite：显式 A/B/两 Node 贡献、持久 Draft/Client/Binding→一次 CompileFrozen/CreateRevision→真实资格→F09→PM07 Bundle→wire/Inspect/Extract→Apply/单例重开；核三 mode、原序 maps/成员/协议、A bytes 含 0、B 纳秒到期/拒绝仍在，重复成员仅一次 B read；错误零文档/nil Bundle/保 cause，旧四字段显式 Apply/store/采集可用而新完整读侧失败。不计完整 F09/Prepare/Push/Apply/执行。 |
 
@@ -5551,16 +5552,17 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
-| Input | 原共享 TrafficContributionSnapshot；仅 Clients 的 nodeID+ScopeID、directional lifetime、Source/逐行UpdatedAt入账，caller负责外层成功traffic段及真实目标/request匹配。 |
-| Output | 完整目标 GlobalUsageUpdate 仍待资格同步；已交repository返回 controllertraffic.ContributionIngestResult（NodeID/ReceivedAt/正新增Updates及提交后lifetime/current-cycle），error时零结果。 |
+| Responsibility | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 生产coordinator在repository成功且事务外调用F12，真实Store消费完整结果；不增outbox/成功cache/新账本。 |
+| Input | 原共享 TrafficContributionSnapshot；仅 Clients 的 nodeID+ScopeID、directional lifetime、Source/逐行UpdatedAt入账，caller负责外层成功traffic段及真实目标/request匹配。 生产coordinator沿原snapshot.Clients distinct ID，含零新增/迟报；不按Updates筛选。 |
+| Output | 生产coordinator返回(GlobalUsageUpdate{Ingested,Contribution,ClientResults},error)：入账失败零结果；提交后同步失败保入账结果/逐Client逐Node事实/cause。原repository仍返回ContributionIngestResult/error，接口/事务/水位不改。 |
 | Caller / actor | C22-F04 |
 | Calls | C23-F12 |
-| State / side effect | #1395/#1396 repository子片：storetraffic.NewContributionRepository(db).IngestClientContributions(ctx、snapshot)，core.Transactor同事务保存node/client方向高水位与全局历史/B当前cycle；migration2012追加client_contribution_watermarks、client_traffic_usage。仅Clients lifetime正新增，重复/旧报不倒退或刷新来源；Source/原UpdatedAt与中心received分开，迟报计当前cycle，不按readiness/绑定/资格过滤。#1427 可调用 F04 成功 traffic 子片及 #1439 单节点 SSH PollNode 已依次实际消费该 repository；production scheduler/完整 polling、完整F11→F12与reset仍缺，不计整项3点。 |
+| State / side effect | 原storetraffic.NewContributionRepository(db).IngestClientContributions(ctx,snapshot)仍由原事务保存方向lifetime高水位与全局history/current B cycle；只记Clients正新增，重复/旧报不倒退或刷新来源，迟报计当前cycle，不按绑定/资格/readiness过滤。生产coordinator在同DB repository成功提交后对snapshot distinct ClientID调用F12，含零新增/迟报；同步失败保Ingested=true、Contribution及逐Client/逐Node事实和cause，不回滚、不重记bytes，无outbox/成功cache/新账本。reset不在本目标。 |
 | Result / debug | PM10事务保存节点贡献与已入账进度；仅计新量，旧快照不覆盖；Relay服务身份不计普通B；迟报按中心收到时间计入新周期。 |
 | Implementation paths | internal/controller/traffic/contributions.go; internal/controller/store/traffic/contributions.go; migrations/controller/traffic/migrations.go |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/controller/traffic/contributions.go;internal/controller/store/traffic/contributions.go;migrations/controller/traffic/migrations.go;internal/controller/traffic/ingest_and_sync.go |
 
 ## C23-F12 — `SyncClientEligibility(clientID)`
 
@@ -5568,15 +5570,16 @@
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 完整 F12 仍由中心计算、SSH 下发并取得节点持久执行回报；#1482 已交可调用的全局 Client B 资格只读判定，#1494 F09 已实证真实调用该服务组成匹配策略。 |
-| Input | 完整目标仍组合 F07 当前绑定候选；#1482 输入显式 ctx/clientID/now、现有 GetClientPolicy 的 QuotaBytes/Enabled/可空 ExpiresAt 和 GetClientLedger 的全局 current cycle；不调用 C23-F03 setter 或按节点水位求 B。 |
-| Output | 完整目标 PerNodeEnforcementResults 仍后继；#1482 返回 (ClientEligibility,error)：原样 ClientID、Eligible、单一 Reason、可空 ExpiresAt；任一读取错误零结果并保原 cause。 |
+| Responsibility | 保既有纯B资格判定；完整Sync由中心当前B→全部当前Binding候选→C05-F04 Run→CLI/UDS→同owner持久资格→当前source真实F01/F05→逐Node事实。getter caller不自动触发SSH。 |
+| Input | 原GetClientEligibility(ctx,clientID,now)只读输入不变。新增SyncClientEligibility(ctx,clientID)，内部取当前time.Now()：现B reader和C09-F07全部当前Binding候选（含disabled/空关联）；静态xnode traffic eligibility apply --json+stdin精确node_id/client_id/policy_id/eligible/reason/expires_at。 |
+| Output | 原(ClientEligibility,error) getter不变；新增(ClientEligibilitySyncResult,error)含内容标识及每target Node的可空received safe data/transport error。保存、适用、当前F05 Complete、partial/error/未知分开，任一目标失败保其余事实。 |
 | Caller / actor | C23-F03;C23-F08;C23-F09;C23-F11 |
-| Calls | C09-F07;C23-F05;C05-F05 |
-| State / side effect | #1482 已交 NewClientEligibilityService(policy,ledger).GetClientEligibility：先读真实 policy 再读真实 ledger，各一次、无跨读取事务或写入。缺 policy 保 NotFound/sql.ErrNoRows；缺 Usage 按当前周期 0；QuotaBytes=0 不可用；now 等于或晚于 ExpiresAt 已到期。只用 CycleUplink/CycleDownlink 与全局 policy，不读 lifetime、水位、Binding.Enabled、节点 A；不生成默认 policy、第二账本、synced/enforced/applied。#1494 F09 在固定 head ff8354cc 已实证每个不同 compiled ClientID 同一 now 调本已交只读服务一次；不代表完整 F12 已同步。 |
-| Result / debug | #1482 已交单一拒绝原因依次 disabled、expired、quota_exhausted；可用时 Reason 为空，始终保可空 ExpiresAt。完整 F12 的绑定目标裁剪、SSH、节点持久执行与真实结果仍未交付，发送成功不能冒充已执行；离线保留最近限制。 |
-| Minimal verification | #1482 PM 在固定产品 head 261436f0b6e822efc055666932b8946dee039a63 独立复核真实生产迁移 SQLite→显式 Put/GetClientPolicy 与跨节点 IngestClientContributions→GetClientLedger→本服务，3 顶层/11 子例 PASS、0 SKIP。证明 current cycle 与 lifetime/水位分开、启用/到期等号/零及额度边界、缺 policy/usage 和真实读取 cause；零错误结果、持久状态及 total_changes 不变。不计完整 F12/3 points。 |
-
+| Calls | C09-F07;C23-F05;C05-F04 |
+| State / side effect | #1482已交NewClientEligibilityService(policy,ledger).GetClientEligibility：先读真实policy再读真实ledger，各一次、无跨读取事务或写入。缺policy保NotFound/sql.ErrNoRows；缺Usage按当前周期0；QuotaBytes=0不可用；now等于或晚于ExpiresAt已到期。只用CycleUplink/CycleDownlink与全局policy，不读lifetime、水位、Binding.Enabled、节点A；不生成默认policy、第二账本、synced/enforced/applied。本能力接通完整Sync：JSON内容ID仅关联不排序；每次duplicate仍重算/触达，不按id缓存成功。当前cycle B/既有policy语义不变，水位不选目标，SSH在F11事务外；非零Run保有效失败stdout，校Node/Client/内容ID/envelope后按实际data判事实。中心cancel保已得到和未完成目标的真实结果，不伪空成功。 |
+| Result / debug | 生产Store的CONTROLLER_TRAFFIC_SYNC记录保node_id/client_id/policy_id及保存/适用/执行阶段；getter拒绝原因依次disabled、expired、quota_exhausted，允许reason为空且保可空到期。生产Sync保每Node真实结果与安全transport error，不打印原stdin/stdout/secret/cause；发送或保存不当执行。 |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/controller/traffic;internal/controller/traffic/sync_client_eligibility.go;internal/contracts/trafficpolicy/eligibility.go |
 
 ## C24-F01 — `BuildClientEndpoints(clientID, selection)`
 
@@ -6594,17 +6597,18 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 |
-| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 |
-| Output | error |
+| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 |
+| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 |
+| Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 |
 | Caller / actor | systemd xnode-agent service |
 | Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。只traffic子链，health/cert/cleanup/reset/F12未接。 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner，health/cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 |
 | Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段；deploy.apply保实际整体成功/失败、阶段及部分报告，失败ok=false/data可同时存在。 |
-| Minimal verification | 生产Agent自治关键路径与PM固定head独立验收见[本次任务](../pm/PM10/workers/node-traffic-autonomy.md#执行与交付证据)；真实官方Core/Stats/同库DB，服务管理命令隔离边界明示，不证明宿主systemd或Bootstrap。 |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
 
 当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | cmd/xnode-agent;internal/node/agent;cmd/xnode;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F02 — `LoadAgentConfig()`
 
@@ -6628,17 +6632,18 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
-| Responsibility | 以唯一连续运行owner串行执行现Apply与traffic采集/当前限制；其他规划scheduler尚未接通。 |
-| Input | 同一Node DB的Meta node.id/Running/Counter/Policy/Reports；canonical AgentConfig含显式Xray API与正traffic interval；真实runtime/Stats、immutable原Bundle完整配置/NodeID/Core/revision/maps/成员。由RunAgent构造唯一owner，不注入空policy或伪runtime。 |
-| Output | 启动生命周期与error；内部周期保真实采集/F05/恢复reports及原cause。日常unavailable不使snapshot/独立Apply失效，未新增公开wire。 |
-| Caller / actor | N01-F01;N02-F09 |
-| Calls | N05-F01;N06-F01;N09-F04;N12-F06;N06-F11;N06-F05;N03-F24;N04-F05;N04-F10;N07-F04;N08-F06 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。只traffic子链，health/cert/cleanup/reset/F12未接。 |
+| Responsibility | 以唯一连续运行owner串行执行现Apply与traffic采集/当前限制；其他规划scheduler尚未接通。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 |
+| Input | 同一Node DB的Meta node.id/Running/Counter/Policy/Reports；canonical AgentConfig含显式Xray API与正traffic interval；真实runtime/Stats、immutable原Bundle完整配置/NodeID/Core/revision/maps/成员。由RunAgent构造唯一owner，不注入空policy或伪runtime。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 |
+| Output | 启动生命周期与error；内部周期保真实采集/F05/恢复reports及原cause。日常unavailable不使snapshot/独立Apply失效，原周期结果仍内部使用；资格响应按本命令安全wire。 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 |
+| Caller / actor | N01-F01;N02-F09;N02-F03 |
+| Calls | N05-F01;N06-F01;N09-F04;N12-F06;N06-F11;N06-F05;N03-F24;N04-F05;N04-F10;N07-F04;N08-F06;N08-F04 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner，health/cert/cleanup/reset未接。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 |
 | Result / debug | 调度采集、节点周期重置和证书续签；日常限制链先N06-F01评估再N06-F05执行，错误明确记录。 |
-| Minimal verification | 生产Agent自治关键路径与PM固定head独立验收见[本次任务](../pm/PM10/workers/node-traffic-autonomy.md#执行与交付证据)；真实官方Core/Stats/同库DB，服务管理命令隔离边界明示，不证明宿主systemd或Bootstrap。 |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
 
 当前生产任务：[已Push节点连续自治 #1805](../pm/PM10/workers/node-traffic-autonomy.md)。
-
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | cmd/xnode-agent;internal/node/agent;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go |
 
 ## N01-F04 — `AgentHealth()`
 
@@ -6730,11 +6735,11 @@
 | Input | UDS connection |
 | Output | CommandResponse：成功ok=true/data；失败ok=false/error，handler同时返回有效JSON时保原data。 |
 | Caller / actor | N01-F01 |
-| Calls | N02-F04;N02-F06;N02-F05;N02-F07;N02-F08;N02-F09;N02-F10;N02-F12;N02-F13;N02-F14;N02-F15;N02-F16;N02-F17;N02-F18;N02-F19;N02-F20;N02-F21;N02-F22;N02-F23;N07-F02;N07-F07;N08-F04;N09-F02;N11-F01;N11-F05;N11-F06;N11-F07;N06-F01;N06-F05 |
-| State / side effect | 原NDJSON/version/registry/panic/error安全映射保持。handler返回有效JSON response与error时同时传data与原安全error、ok=false；nil response失败不造data；有效JSON null也保留，runtime.status既有失败null可到caller；response数据不决定整次成功。ServeCommands仍独立dispatch连接，Apply窗口由唯一领域service控制；Agent取消与正在执行handler/DB生命周期按本结果实际接法同步。 |
+| Calls | N02-F04;N02-F06;N02-F05;N02-F07;N02-F08;N02-F09;N02-F10;N02-F12;N02-F13;N02-F14;N02-F15;N02-F16;N02-F17;N02-F18;N02-F19;N02-F20;N02-F21;N02-F22;N02-F23;N07-F02;N07-F07;N08-F04;N09-F02;N11-F01;N11-F05;N11-F06;N11-F07;N06-F01;N06-F05;N01-F03 |
+| State / side effect | 原NDJSON/version/registry/panic/error安全映射保持。handler返回有效JSON response与error时同时传data与原安全error、ok=false；nil response失败不造data；有效JSON null也保留，runtime.status既有失败null可到caller；response数据不决定整次成功。ServeCommands仍独立dispatch连接，Apply窗口由唯一领域service控制；Agent取消与正在执行handler/DB生命周期按本结果实际接法同步。 本题新增traffic领域薄adapter（路径owner PM10）只调用N01-F03唯一owner；common framing/version/原安全error和失败data不变。命令表其它未注册项不冒充交付。 |
 | Result / debug | request_id原关联；部署错误保真实partial data与安全CommandError，不泄露cause/认证/完整配置或策略。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
 
 ## N02-F04 — `ValidateCommandVersion(req)`
 
@@ -7099,7 +7104,7 @@
 | Responsibility | 读取节点元数据。 |
 | Input | key |
 | Output | value |
-| Caller / actor | N00-F01;N01-F01;N08-F02;N09-F05;N09-F07 |
+| Caller / actor | N00-F01;N01-F01;N08-F02;N09-F05;N09-F07;N03-F24 |
 | Calls | — |
 | State / side effect | N01-F01 从同一已迁移 Node DB 只读 `NodeIDMetaKey`；缺失或空值由启动 caller 判错，不生成身份。其他调用仍沿原 Meta repository 合同。 |
 | Result / debug | NODE_META_GET |
@@ -7115,7 +7120,7 @@
 | Responsibility | 写入节点元数据。 |
 | Input | key/value |
 | Output | error |
-| Caller / actor | N00-F01;N09-F05 |
+| Caller / actor | N00-F01;N09-F05;N03-F23 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_META_SET |
@@ -7374,15 +7379,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 在 state.db 原子替换唯一 singleton policy；#1494 完整七字段 matched policy 与既有四字段 collection 兼容存取共用该行，不清零 usage/counter。 |
-| Input | typed `TrafficPolicyDocument`：七字段 matched 输入含原 mode/三组 maps + A bytes/B 资格/入站成员；已有四字段 typed collection 及显式 Apply 写入保持兼容，不能当完整限制。 |
-| Output | error |
+| Responsibility | 在state.db原子替换唯一singleton policy；#1494完整七字段matched policy与既有四字段collection兼容存取共用该行，不清零usage/counter。 新增PM10精确traffic.eligibility.<hex(clientID)> value adapter，调用原Meta.SetMeta；不加表/migration/完整策略副本。 |
+| Input | typed TrafficPolicyDocument：七字段matched输入含原mode/三组maps加A bytes/B资格/入站成员；已有四字段typed collection及显式Apply写入保持兼容，不能当完整限制。 新增独立ReceivedClientEligibility{client_id,policy_id,eligible,reason,expires_at}，同DB PM01 Meta provider；原Replace输入不变。 |
+| Output | error；成功仅表示同一singleton持久保存，不表示运行Core或限制执行。 新增资格保存error，仅成功保存已收限制；不代表enforcement。 |
 | Caller / actor | N08-F04 |
-| Calls | — |
-| State / side effect | 单条 SQLite statement 替换同一 `singleton_id=1` JSON/mode，无新表/migration/第二策略真相，不修改 usage/counter/raw baseline；PM08 现有 Apply leaf 保留严格四/七字段存储，完整限制读侧拒绝四字段。 |
+| Calls | N03-F05 |
+| State / side effect | 单条SQLite statement替换同一singleton_id=1 JSON/mode，原singleton primitive无新表/migration/结构与A副本，不修改usage/counter/raw baseline；PM08现有Apply leaf保留严格四/七字段存储，完整限制读侧拒绝四字段。 本题独立资格作为必要最新收到来源同库单条UPSERT；member离开后不删，Push不覆盖；无成功receipt/版本/全局序号，counter/raw/cycle不改。 |
 | Result / debug | 校验或写入失败保原 cause，旧 singleton/counters 不变；成功存储不表示 Core/限制已执行。 |
-| Minimal verification | #1494 PM 固定 head ff8354cc 已验收真实 Node production migration/reopen：完整七字段成功替换/读回；SQLite 写失败旧 policy/counters 保持，旧四字段 Bundle→Apply/store→采集读仍可用，完整限制读拒绝旧行。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/node/state/trafficpolicy;migrations/node/traffic;internal/node/state/trafficpolicy/eligibility.go |
 
 ## N03-F24 — `CurrentTrafficCollectionPolicy(ctx)`
 
@@ -7390,15 +7396,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM10 / Traffic, Quota & Node Autonomy |
 | Kind / points | repository / 2 |
-| Responsibility | 从 state.db 同一 singleton 单次读 typed collection mode/三组 stats maps；旧 v5 四字段与新七字段均可供采集。#1494 新 `CurrentTrafficPolicy(ctx)` 在同一行要求完整七字段供后继限制使用。 |
-| Input | context |
-| Output | collection `(TrafficCollectionPolicy,error)`；完整 `(TrafficPolicyDocument,error)`。四字段旧行在完整读取失败，不补 A=0 或全允许。 |
-| Caller / actor | N05-F01;N01-F03 |
-| Calls | — |
-| State / side effect | 纯读同一 singleton JSON 与 mode；collection 保留兼容 `Validate()`，新完整读侧加 `ValidateFull()`，无第二策略状态或默认/fallback，不改 counters。 |
+| Responsibility | 从state.db同一singleton单次读typed collection mode/三组stats maps；旧v5四字段与新七字段均可供采集。#1494新CurrentTrafficPolicy(ctx)在同一行要求完整七字段供后继限制使用。 生产effective full reader及新Push resolver读取精确独立资格；collection primitive继续原四/七字段兼容。 |
+| Input | context；同一当前策略singleton_id=1。 新增同库独立资格reader；安装resolver以本Bundle完整七字段作输入。原collection/full singleton primitive不变。 |
+| Output | collection (TrafficCollectionPolicy,error)；完整 (TrafficPolicyDocument,error)。四字段旧行在完整读取失败，不补A=0或全允许。 新增effective完整七字段/resolved B：结构/maps/A原样，逐member用已收F12，否则保Bundle种子。 |
+| Caller / actor | N05-F01;N01-F03;N08-F06 |
+| Calls | N03-F04 |
+| State / side effect | 原primitive纯读同一singleton JSON与mode；collection保留兼容Validate()，新完整读侧加ValidateFull()，原singleton读侧不生成默认/fallback，不改counters。 本题effective reader读Meta精确key；NotFound仅表示从未接F12，破损/读取错误失败，缺完整策略仍失败。resolver复用同资格来源，raw wire/maps/认证不改。 |
 | Result / debug | 缺行保 NotFound/sql.ErrNoRows；损坏、mode mismatch、旧四字段作为完整策略均报具体 invalid/cause，失败零结果。 |
-| Minimal verification | #1494 PM 固定 head ff8354cc 已验收读新七字段单例/reopen与旧 v5 四字段：旧行 collection/mode reader 继续成功，完整 reader 失败；错误不改 singleton/counters。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/node/state/trafficpolicy;migrations/node/traffic;internal/node/state/trafficpolicy/eligibility.go |
 
 ## N04-F01 — `TestConfig(binary, configPath)`
 
@@ -7950,7 +7957,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Output | 完整Apply公开结果由N08-F06投影。既有EffectiveInstallResult/纯准备/运行读取返回保持。恢复返回(ConfirmedConfigRecoveryResult{RevisionID,CoreType,CoreVersion,Core,Plan,Install,Enforcement,FailurePhase,Restored},error)；仅真实安装及F05无错才Restored=true。错误保阶段、原cause及已发生结果；不写外层running或返回完整Apply ready。 |
 | Caller / actor | N08-F06;N06-F05;N01-F03 |
 | Calls | N06-F01;N04-F03;N04-F02;N04-F05;N07-F03;N08-F06;N06-F05 |
-| State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。#1686现有N08-F06入口又在真实恢复成功后保存restored/failed，原应用错及必要记录写错仍保留；完整Apply三态及必要记录/Agent入口已有生产consumer；本次N01-F03在严格来源/API/maps配对后消费恢复以建立新窗口。缺证不恢复，F05 partial后至多一次有效恢复，不循环重建。 |
+| State / side effect | 既有Install仍为Prepare→候选检查→Stop零PID→单文件rename→Start，成功结果供F05，检查前旧文件/服务不变。#1672恢复入口一次ReadCurrentBundle选旧确认原wire→当前完整七字段策略/准确CycleUsage/显式Now调F01→同源/Plan调Install→同源原始/有效JSON与真实RebuiltStatus调F05；F05无错才Restored。恢复不读旧Bundle policy，不从过滤JSON反建认证，不写policy/running/counter；错配沿既有严格provider返回。无新DB/事务/锁/cache/retry或二次自动恢复。N07-F04→N08-F06仅调用其ReadCurrentBundle helper，N07-F04→N06-F05为恢复后限制确认；反向既有边分别指Install与GetInboundUserEmails，真实Go函数不递归调用完整Apply。#1679 N08-F06内部失败入口在同次候选检查成功后应用出错时已调用本恢复primitive一次；恢复成功仍保原应用错误，恢复失败保两因及unknown。#1686现有N08-F06入口又在真实恢复成功后保存restored/failed，原应用错及必要记录写错仍保留；完整Apply三态及必要记录/Agent入口已有生产consumer；本次N01-F03在严格来源/API/maps配对后消费恢复以建立新窗口。缺证不恢复，F05 partial后至多一次有效恢复，不循环重建。 本题生产CurrentPolicy注入同库effective full reader，恢复继续已收F12与当前A/expiry，不按旧BundleB放行；恢复算法/次数/成功receipt合同不变。 |
 | Result / debug | 恢复以input/source/evaluate/install/enforcement保真实%w cause；source/evaluate前错零配置动作，install/F05错保已置入/启动/部分限制报告且Restored=false。成功只证明本次真实恢复/当前限制完成。既有Install的prepare/write/check/stop/install/start阶段和读取错误保持，无新事件码。 |
 | Minimal verification | #1672/#1677 PM固定产品97a1c321→证据b1142cd9；Worker d3b4a6cd与PM证据b1142cd9三产品/任务blob及treeb1a62835相同，b1142cd9→final67438fa6仅README；final/merge a8a509cc的tree均a7e7d130。PM独立官方Xray26.7.28/生产持久revision与Bundle/Node DB/当前七字段策略/准确CycleUsage=8/F01，1PASS/0FAIL-SKIP。官方exit23候选拒绝后受控Stop→真实恢复旧源/新boot/7条F05，旧Bundle允许而当前策略拒绝用户不被放行；真实SQLite后续F05错保4条已提交报告/新boot/cause且Restored=false。counter/raw/policy/running保持，受控Start非生产systemd/Agent。 生产Agent自治关键路径与PM固定head独立验收见[本次任务](../pm/PM10/workers/node-traffic-autonomy.md#执行与交付证据)；真实官方Core/Stats/同库DB，服务管理命令隔离边界明示，不证明宿主systemd或Bootstrap。 |
 
@@ -8047,15 +8054,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 已交严格四字段 policy decode→PM10 singleton 保存 leaf；#1494 已交七字段匹配策略直接消费，两种 wire 均可显式 Apply/store，四字段不能冒充完整限制。 |
-| Input | Bundle opaque `TrafficPolicyDocument` JSON：严格旧四字段（原 NodeUsageMode/三组 final maps）或严格七字段（另有显式 A bytes、每 Client 全局 B 资格/原因/可空到期、每 inbound 协议/成员）；七字段残缺在 store 前失败，不回退旧格式。 |
-| Output | `PolicyApplyResult{Applied:true}` 只表示策略保存成功；不表示运行 Core、限制执行或完整 Apply。 |
-| Caller / actor | N02-F03;N08-F06 |
+| Responsibility | 已交严格四字段policy decode→PM10 singleton保存leaf；#1494已交七字段匹配策略直接消费，两种wire均可显式Apply/store，四字段不能冒充完整限制。 本题增独立资格保存leaf，由同owner消费；原strict四/七JSON保存合同不放宽。 |
+| Input | Bundle opaque TrafficPolicyDocument JSON：严格旧四字段（原NodeUsageMode/三组final maps）或严格七字段（另有显式A bytes、每Client全局B资格/原因/可空到期、每inbound协议/成员）；七字段残缺在store前失败，不回退旧格式。 新增ApplyClientEligibility typed独立资格载荷/PM10 save provider；前置Node target/content ID在owner/handler内已验证。 |
+| Output | PolicyApplyResult{Applied:true}只表示策略保存成功；不表示运行Core、限制执行或完整Apply。 新增EligibilitySaveResult只表saved/policy_id；N01-F03随后F01/F05才表执行。 |
+| Caller / actor | N02-F03;N08-F06;N01-F03 |
 | Calls | N03-F23 |
-| State / side effect | 现有strict decode→兼容四/七字段Validate()→PM10 N03-F23单次写同一singleton，不清usage/counters、不加事务/rollback。#1651已有N08-F06生产内部caller仅在同次Install/F05无错后以保留的完整七字段TrafficPolicyJSON消费；F04自身公开合同不变，Applied=true只表示保存，#1658上层同次来源保留已接，#1665成功运行记录已接，完整Apply失败恢复/错误记录仍后继。 |
+| State / side effect | 现有strict decode→兼容四/七字段Validate()→PM10 N03-F23单次写同一singleton，不清usage/counters、不加事务/rollback。#1651已有N08-F06生产内部caller仅在同次Install/F05无错后以本次有效完整七字段EffectivePolicyJSON消费；F04自身公开合同不变，Applied=true只表示保存，#1658上层同次来源保留已接，#1665成功运行记录已接，完整Apply失败恢复/错误记录已有现生产caller。 本题qualification先独立保存，不回滚执行失败；新Push在同次Install/F05成功后保存effective七字段。两种保存consumer都不清账，不把Applied/Saved当执行。 |
 | Result / debug | decode/validate 失败零 store，写失败保 cause 与旧 policy/counters；`Applied=true` 不能当已执行，四字段成功也不是完整限制。独立 B 更新与旧 Bundle 的交会留后继 F12/Apply 处理。 |
-| Minimal verification | #1494 PM固定head ff8354cc已验收七字段Bundle→Node strict decode/Apply→同一singleton reopen；旧四字段Bundle→Apply/store→collection读仍成功而新完整读失败，残缺七字段零store，真实SQLite写失败旧policy/counters不变。仅直接消费，不计完整N08-F06/Apply。 #1651/#1656新增实际Install→F05→F04生产消费，PM固定b086c0c5独立官方Xray/生产Node DB 1PASS/0FAIL-SKIP；完整策略重开，安装/F05错零提交，真实SQLite策略写错保旧policy和前阶段事实。 |
-
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/node/deploy;internal/node/deploy/apply_eligibility.go |
 
 ## N08-F05 — `CheckBundleConfig(manifest, binary, configPath)`
 
@@ -8080,14 +8088,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 拥有真实单配置Apply、来源保留/读取、成功及失败结果/必要恢复；RunAgent唯一连续owner串行调用原ApplyService，中心生产Push已接。独立请求Previous=nil，Bootstrap writer/F12不在本结果。 |
-| Input | 生产Apply service消费本次Bundle路径，经RunAgent/deploy.apply绑定；内部InstallMatchedBundleWithFailureOutcome(ctx, MatchedBundleFailureOutcomeInput{RunningRecord MatchedBundleRunningRecordInput,CurrentPolicy quota.FullTrafficPolicyReader,Previous *MatchedBundleRunningRecordResult})与ApplyMatchedBundle(ctx, MatchedBundleFailureOutcomeInput)共用输入。RunningRecord含SourceRetention/Running，SourceRetention含PolicyCommit/StateDBPath，PolicyCommit含Enforcement/PolicyStore，Enforcement含Install/EnforcementRuntime/Reports/APIAddress，Install含ReceivedPath/Target/Counter/Runtime/Core/Now。Running、CurrentPolicy、PolicyStore、Reports、Counter与StateDBPath绑定同一已迁移Node DB；caller配对同次不可变Bundle、实际Core/API/时间并持独占窗口。CurrentPolicy读取当前持久完整七字段策略，不用旧Bundle policy替代；候选F01按收到策略值、原样nodeID、准确node scope CycleUsage及显式Now评估。Previous可选，只接受此前err=nil生产成功RunningRecord原样收据；从成功到本次失败连续同一caller独占，期间无Core运行进程或配置mutation，不接受手造结果、持久收据或跨调用cache。 生产service在同一独占窗口内复制原wire为私有received文件，从已加载service取得binary/唯一config，绑定production runtime/API与本次time.Now；每请求Previous=nil，不跨调用缓存。 RunAgent将ApplyProvider交唯一连续owner串行调用；ReadCurrentBundle返回原manifest NodeID、TrafficPolicyJSON及既有完整配置/Core/revision，供owner将原三maps/成员与当前policy配对，旧Bundle额度/资格不作恢复权威。 |
-| Output | FailureOutcome返回(MatchedBundleFailureOutcomeResult{RunningRecord,Recovery *ConfirmedConfigRecoveryResult,FailureRecorded *RunningConfigState,RuntimeState bundle.RuntimeState,RunningRevisionID},error)。成功为applied/本次ID；恢复无错为restored/旧ID；Previous与confirmed/同boot门槛成立为unchanged/旧ID；其余按状态合同为unknown或即时unavailable/空ID。失败Upsert成功才FailureRecorded非nil；写错保原RunningRecord、已观察unchanged或已发生restored/旧ID/Recovery，指针nil并保原应用及unchanged-record/restored-record两cause；Get/boot读错为unknown/空ID/nil并保原应用与unchanged-observe。ApplyMatchedBundle返回(MatchedBundleApplyResult{Apply bundle.ApplyResult,Outcome MatchedBundleFailureOutcomeResult},error)，原Outcome/error保持；Apply.NodeID/RevisionID/CoreType取同次retained manifest，未保manifest则空，不借Previous/旧行/错误Context补身份；运行ID/state沿Outcome，仅err=nil整体succeeded，其余failed。Stages仅投影实际事实，完全无阶段才nil，顺序为validate→check-config→apply-config→reconcile-limits→apply-policy→候选record→restore→失败结果record；未触发的阶段省略。validate：Matched.target为failed，input/policy/evaluate/install或retained Manifest.RevisionID非空为succeeded，read/外层未调用不造；Detail仅retained revision_id（可空），失败Error取application完整分支。check-config：Check.RevisionID非空才生成；Started且exit0才succeeded，未启动/非零failed；Detail为revision_id/started，仅Started带exit_code，Error取原typed TestConfigError.Error。apply-config：仅本次检查通过后生成，Matched.FailurePhase=install为failed，否则succeeded；Detail为Install.RevisionID/config_replaced，仅正RebuiltStatus.PID带rebuilt_pid，失败Error取application分支。reconcile-limits：同次候选PolicyCommit.Enforcement.RevisionID非空才生成，Report.Complete决定成功；Detail为revision_id/complete/action_count/recorded_count，仅非空CoreBootID带core_boot_id，失败Error取application分支。apply-policy：PolicyCommit.Policy.Applied=true或该层FailurePhase=policy才生成，Applied决定成功；Detail仅原manifest revision_id/applied，失败Error取application分支。候选StageRecord：RunningRecord.Recorded非nil或FailurePhase=record才生成，位于restore前，指针非nil才succeeded；Detail恰revision_id/running_revision_id/runtime_state/recorded，前两ID均取manifest revision、state=applied、recorded为对应指针非nil的bool，拒写Error取application分支。StageRestore：仅Recovery非nil，Restored决定成功；Detail仅Recovery.RevisionID/restored及非空failure_phase，input/source失败空ID保持，失败Error精确取顶层Join第二恢复分支。失败结果StageRecord：Outcome为unchanged/restored时生成，位于restore后（若有），FailureRecorded非nil才succeeded；Detail同四字段，revision_id取本次manifest（可空）、running ID/state沿Outcome，拒写Error精确取顶层Join第二writer分支。成功阶段Error空，按真实尝试允许两个同名record。read拒绝且已确认unchanged时只有record；target拒绝为validate failed→record；收到policy/evaluate/内层input拒绝为validate succeeded→record（零manifest/install/plan及请求身份不补）；checker未启动为validate succeeded→check-config failed→实际record，整体均failed。候选与恢复不混合，后续policy/source/record/恢复错误不反写此前阶段；记录成功仅证持久化、策略成功仅证保存、F05 Complete仅证本次限制、恢复成功仅证恢复，阶段成功不证候选最终仍运行或整体成功。 生产IPC以安全data对象保原Apply与完整候选Enforcement及必要Recovery报告，失败同时返回非成功error；CLI原字节NDJSON/nonzero保留。 原source helper最小增加NodeID/TrafficPolicyJSON元数据，只读成功不证明live revision。 |
+| Responsibility | 拥有真实单配置Apply、来源保留/读取、成功及失败结果/必要恢复；RunAgent唯一连续owner串行调用原ApplyService，中心生产Push已接。独立请求Previous=nil，Bootstrap writer不在本结果。 本题运行替换前用已收F12投影B，policy-commit保存同一实际执行effective策略，原received wire不改。 |
+| Input | 生产Apply service消费本次Bundle路径，经RunAgent/deploy.apply绑定；内部InstallMatchedBundleWithFailureOutcome(ctx, MatchedBundleFailureOutcomeInput{RunningRecord MatchedBundleRunningRecordInput,CurrentPolicy quota.FullTrafficPolicyReader,Previous *MatchedBundleRunningRecordResult})与ApplyMatchedBundle(ctx, MatchedBundleFailureOutcomeInput)共用输入。RunningRecord含SourceRetention/Running，SourceRetention含PolicyCommit/StateDBPath，PolicyCommit含Enforcement/PolicyStore，Enforcement含Install/EnforcementRuntime/Reports/APIAddress，Install含ReceivedPath/Target/Counter/Runtime/Core/Now。Running、CurrentPolicy、PolicyStore、Reports、Counter与StateDBPath绑定同一已迁移Node DB；caller配对同次不可变Bundle、实际Core/API/时间并持独占窗口。CurrentPolicy读取当前持久完整七字段策略，不用旧Bundle policy替代；候选F01按收到策略值、原样nodeID、准确node scope CycleUsage及显式Now评估。Previous可选，只接受此前err=nil生产成功RunningRecord原样收据；从成功到本次失败连续同一caller独占，期间无Core运行进程或配置mutation，不接受手造结果、持久收据或跨调用cache。 生产service在同一独占窗口内复制原wire为私有received文件，从已加载service取得binary/唯一config，绑定production runtime/API与本次time.Now；每请求Previous=nil，不跨调用缓存。 RunAgent将ApplyProvider交唯一连续owner串行调用；ReadCurrentBundle返回原manifest NodeID、TrafficPolicyJSON及既有完整配置/Core/revision，供owner将原三maps/成员与当前policy配对，旧Bundle额度/资格不作恢复权威。 Install明确增加非nil独立资格resolver；原target/Bundle/ConfiguredCore/counter/Now输入语义不改。 |
+| Output | FailureOutcome返回(MatchedBundleFailureOutcomeResult{RunningRecord,Recovery *ConfirmedConfigRecoveryResult,FailureRecorded *RunningConfigState,RuntimeState bundle.RuntimeState,RunningRevisionID},error)。成功为applied/本次ID；恢复无错为restored/旧ID；Previous与confirmed/同boot门槛成立为unchanged/旧ID；其余按状态合同为unknown或即时unavailable/空ID。失败Upsert成功才FailureRecorded非nil；写错保原RunningRecord、已观察unchanged或已发生restored/旧ID/Recovery，指针nil并保原应用及unchanged-record/restored-record两cause；Get/boot读错为unknown/空ID/nil并保原应用与unchanged-observe。ApplyMatchedBundle返回(MatchedBundleApplyResult{Apply bundle.ApplyResult,Outcome MatchedBundleFailureOutcomeResult},error)，原Outcome/error保持；Apply.NodeID/RevisionID/CoreType取同次retained manifest，未保manifest则空，不借Previous/旧行/错误Context补身份；运行ID/state沿Outcome，仅err=nil整体succeeded，其余failed。Stages仅投影实际事实，完全无阶段才nil，顺序为validate→check-config→apply-config→reconcile-limits→apply-policy→候选record→restore→失败结果record；未触发的阶段省略。validate：Matched.target为failed，input/policy/evaluate/install或retained Manifest.RevisionID非空为succeeded，read/外层未调用不造；Detail仅retained revision_id（可空），失败Error取application完整分支。check-config：Check.RevisionID非空才生成；Started且exit0才succeeded，未启动/非零failed；Detail为revision_id/started，仅Started带exit_code，Error取原typed TestConfigError.Error。apply-config：仅本次检查通过后生成，Matched.FailurePhase=install为failed，否则succeeded；Detail为Install.RevisionID/config_replaced，仅正RebuiltStatus.PID带rebuilt_pid，失败Error取application分支。reconcile-limits：同次候选PolicyCommit.Enforcement.RevisionID非空才生成，Report.Complete决定成功；Detail为revision_id/complete/action_count/recorded_count，仅非空CoreBootID带core_boot_id，失败Error取application分支。apply-policy：PolicyCommit.Policy.Applied=true或该层FailurePhase=policy才生成，Applied决定成功；Detail仅原manifest revision_id/applied，失败Error取application分支。候选StageRecord：RunningRecord.Recorded非nil或FailurePhase=record才生成，位于restore前，指针非nil才succeeded；Detail恰revision_id/running_revision_id/runtime_state/recorded，前两ID均取manifest revision、state=applied、recorded为对应指针非nil的bool，拒写Error取application分支。StageRestore：仅Recovery非nil，Restored决定成功；Detail仅Recovery.RevisionID/restored及非空failure_phase，input/source失败空ID保持，失败Error精确取顶层Join第二恢复分支。失败结果StageRecord：Outcome为unchanged/restored时生成，位于restore后（若有），FailureRecorded非nil才succeeded；Detail同四字段，revision_id取本次manifest（可空）、running ID/state沿Outcome，拒写Error精确取顶层Join第二writer分支。成功阶段Error空，按真实尝试允许两个同名record。read拒绝且已确认unchanged时只有record；target拒绝为validate failed→record；收到policy/evaluate/内层input拒绝为validate succeeded→record（零manifest/install/plan及请求身份不补）；checker未启动为validate succeeded→check-config failed→实际record，整体均failed。候选与恢复不混合，后续policy/source/record/恢复错误不反写此前阶段；记录成功仅证持久化、策略成功仅证保存、F05 Complete仅证本次限制、恢复成功仅证恢复，阶段成功不证候选最终仍运行或整体成功。 生产IPC以安全data对象保原Apply与完整候选Enforcement及必要Recovery报告，失败同时返回非成功error；CLI原字节NDJSON/nonzero保留。 原source helper最小增加NodeID/TrafficPolicyJSON元数据，只读成功不证明live revision。 新增EffectivePolicy/EffectivePolicyJSON供本次F01/候选/保存；原TrafficPolicy/TrafficPolicyJSON继续表示raw Bundle，无认证/raw source反建。 |
 | Caller / actor | N01-F03;N07-F04 |
-| Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08;N03-F07;N04-F05;N04-F10 |
-| State / side effect | FailureOutcome只调用InstallMatchedBundleWithRunningRecord一次；Install→F05→匹配策略→原wire→Running.Upsert均成功后沿Recorded返回applied/本次ID，不重复成功gate或观察。应用出错且同次checker Started、ExitCode=0后才调用RestoreConfirmedConfig一次；旧running选旧原始源，沿同次依赖及已校验manifest NodeID，以当前持久完整策略恢复Install/F05。恢复无错才restored/旧ID，再以本次requested和恢复旧Core元数据一次原Upsert保存restored/failed；恢复错保原应用/恢复cause和部分事实，再一次xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx)读取固定xray.service真实MainPID及必要/proc：零PID为unavailable/空ID，正PID或读取错为unknown/空ID，读取错另加observe cause，不写失败单例。unchanged仅准入：实际checker已启动非零退出；Check.RevisionID非空但Started=false（零ExitCode不证成功）；Matched.FailurePhase为read、target、收到策略strict decode/ValidateFull拒绝的policy、evaluate或检查前内层input。仅后五类未保manifest，豁免本次空manifest NodeID/CoreType比较，requested及公共请求身份保持空；两类checker拒绝仍比较retained manifest、本次requested取其revision。空Check.RevisionID的prepare/write、外层Running/SourceRetention/PolicyCommit/Enforcement输入错误不扩；安装后PolicyCommit policy失败仍走原恢复链。Previous须Recorded非nil、FailurePhase空、SourceRetained及Policy.Applied为真，record为applied/succeeded、requested=非空running、SourceRevisionID空；manifest/Install/F05 revision一致，manifest CoreType/Version及Install binary/config与record相同，ConfigReplaced、正RebuiltStatus.PID、F05 Complete/非空CoreBootID均成立，F05 Node/Core配对原manifest/实际Install.Core，当前Core/API与原收据一致；除五类例外，原manifest NodeID/CoreType还须配对本次manifest。随后一次同库Running.Get核confirmed revision/Core元数据/路径与原record相同且空Source（当前requested可变），一次production GetXrayBootID核同PID:starttime，成立才unchanged/旧ID及一次原Upsert保存unchanged/failed。缺Previous或静态配对不符不额外观察/写入；缺证、confirmed或boot不符仍unknown/空ID/零失败写入。unknown/unavailable不借旧行补ID、不覆盖confirmed恢复选源；恢复前不覆盖旧行。已正常提交的新策略保留，恢复不额外写或回退策略，准确周期/累计/raw及F05事实保持。ApplyMatchedBundle只投影上述一次执行，不新增读源、checker、观察、writer、恢复、DB/事务/锁/cache/retry/schema或状态来源。N07-F04反向只调ReadCurrentBundle helper，不递归完整Apply；N08-F06→N08-F07→N03-F08映射现有成功/必要失败Upsert，无独立RecordDeployment函数或新调用边。 生产caller为RunAgent注册的deploy.apply service，整个接收/实际binding/应用/恢复/来源/record/结果形成共享串行窗口，同库依赖/API/Now实际绑定；Previous=nil，因此前置拒绝缺连续成功收据时unknown空运行ID，不写旧行补身份。原上传文件不删，received临时文件在本次结束清理，confirmed source保留。 上述单次service由N01-F03唯一连续owner调用，新请求先终止日常窗口，成功仅由本人亲历的原始F05结果接续日常窗口；不改内部Previous准入、不为独立请求缓存成功。原source helper的NodeID与TrafficPolicyJSON用于严格同源配对。 |
+| Calls | N08-F01;N08-F02;N08-F03;N08-F05;N07-F04;N08-F04;N06-F01;N06-F05;N08-F07;N08-F08;N03-F07;N04-F05;N04-F10;N03-F24 |
+| State / side effect | FailureOutcome只调用InstallMatchedBundleWithRunningRecord一次；Install→F05→匹配策略→原wire→Running.Upsert均成功后沿Recorded返回applied/本次ID，不重复成功gate或观察。应用出错且同次checker Started、ExitCode=0后才调用RestoreConfirmedConfig一次；旧running选旧原始源，沿同次依赖及已校验manifest NodeID，以当前持久完整策略恢复Install/F05。恢复无错才restored/旧ID，再以本次requested和恢复旧Core元数据一次原Upsert保存restored/failed；恢复错保原应用/恢复cause和部分事实，再一次xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx)读取固定xray.service真实MainPID及必要/proc：零PID为unavailable/空ID，正PID或读取错为unknown/空ID，读取错另加observe cause，不写失败单例。unchanged仅准入：实际checker已启动非零退出；Check.RevisionID非空但Started=false（零ExitCode不证成功）；Matched.FailurePhase为read、target、收到策略strict decode/ValidateFull拒绝的policy、evaluate或检查前内层input。仅后五类未保manifest，豁免本次空manifest NodeID/CoreType比较，requested及公共请求身份保持空；两类checker拒绝仍比较retained manifest、本次requested取其revision。空Check.RevisionID的prepare/write、外层Running/SourceRetention/PolicyCommit/Enforcement输入错误不扩；安装后PolicyCommit policy失败仍走原恢复链。Previous须Recorded非nil、FailurePhase空、SourceRetained及Policy.Applied为真，record为applied/succeeded、requested=非空running、SourceRevisionID空；manifest/Install/F05 revision一致，manifest CoreType/Version及Install binary/config与record相同，ConfigReplaced、正RebuiltStatus.PID、F05 Complete/非空CoreBootID均成立，F05 Node/Core配对原manifest/实际Install.Core，当前Core/API与原收据一致；除五类例外，原manifest NodeID/CoreType还须配对本次manifest。随后一次同库Running.Get核confirmed revision/Core元数据/路径与原record相同且空Source（当前requested可变），一次production GetXrayBootID核同PID:starttime，成立才unchanged/旧ID及一次原Upsert保存unchanged/failed。缺Previous或静态配对不符不额外观察/写入；缺证、confirmed或boot不符仍unknown/空ID/零失败写入。unknown/unavailable不借旧行补ID、不覆盖confirmed恢复选源；恢复前不覆盖旧行。已正常提交的新策略保留，恢复不额外写或回退策略，准确周期/累计/raw及F05事实保持。ApplyMatchedBundle只投影上述一次执行，不新增读源、checker、观察、writer、恢复、DB/事务/锁/cache/retry/schema或状态来源。N07-F04反向只调ReadCurrentBundle helper，不递归完整Apply；N08-F06→N08-F07→N03-F08映射现有成功/必要失败Upsert，无独立RecordDeployment函数或新调用边。 生产caller为RunAgent注册的deploy.apply service，整个接收/实际binding/应用/恢复/来源/record/结果形成共享串行窗口，同库依赖/API/Now实际绑定；Previous=nil，因此前置拒绝缺连续成功收据时unknown空运行ID，不写旧行补身份。原上传文件不删，received临时文件在本次结束清理，confirmed source保留。 上述单次service由N01-F03唯一连续owner调用，新请求先终止日常窗口，成功仅由本人亲历的原始F05结果接续日常窗口；不改内部Previous准入、不为独立请求缓存成功。原source helper的NodeID与TrafficPolicyJSON用于严格同源配对。 本题raw Bundle目标/完整策略通过后resolver覆盖已收F12；读取error在运行替换前终止。F01/过滤候选/F05同effective；成功才commit EffectivePolicyJSON；原immutable received/source、running标识、失败三态/受控恢复/Previous=nil合同均保留。后到旧Bundle不得短暂放宽已收限制。 |
 | Result / debug | 保留RunningRecord.FailurePhase、嵌套安装/F05/策略/来源/record事实、原TestResult及stdout/stderr；Apply直接返回原Outcome/error，不重包、吞cause或凭FailureRecorded=nil抹已观察身份。前置拒绝Recovery=nil，不造未调用或跳过阶段。原read PathError/decode、target DomainError/sentinel、policy strict decode/ValidateFull及json.UnmarshalTypeError、evaluate/F01/CounterRepo与closed-DB、内层input、checker TestConfigError/PathError/permission cause保持errors.As/Is可达。unchanged观察/写入错误以unchanged-observe/unchanged-record与原应用errors.Join；restored写错以restored-record保两cause及恢复事实；恢复错保应用/恢复两cause，读取错再以observe保第三cause。公共阶段Error不替代返回error：validate/apply-config/reconcile-limits/apply-policy/候选record失败取原application（顶层Join第一项）完整包装，check-config取本次typed TestConfigError，restore失败取第二恢复分支，失败record取第二unchanged-record/restored-record分支及DomainError/SQLite cause；不字符串解析、递归剥包装或拿总Join替代。双writer拒写保两个failed record及中间restore succeeded；收到policy/evaluate/内层input拒绝的validate Error空，checker未启动started=false且无exit_code、不造apply-config/restore。错误/Detail不输出认证、完整配置或策略payload；unknown不等于完成全部失败分类，旧行或正PID不独立证明运行revision。 生产IPC保安全Apply/report/recovery数据与非成功error，公共error不回显cause/payload，内部result/error继续可达。 |
-| Minimal verification | 按实际变更选取现有TestApplyMatchedBundleProductionSummary的最小真实行为证明，不继承逐轮完整矩阵。现有链覆盖持久Controller revision/Bundle→迁移NodeDB/完整七字段policy/准确CycleUsage、累计与raw/F01→官方Xray真实process/proc/API/Install/F05→来源/运行记录/失败结果/公共汇总。验证真实checker非零拒绝、read缺文件、target拒绝、收到quota类型错误、同库CounterRepo单句柄关闭触发evaluate错、Now零内层input、私有官方binary仅去执行位触发checker未启动；缺Previous/API错配为unknown、零额外观察写，真实重启后的旧收据不证unchanged；同收据/confirmed/boot时仅一次观察与原UPDATE（计数trigger可区分真实提交），五类空requested与checker retained requested分开。真实Get/boot读错、SQLite拒写保原行、全部cause、原结果/已观察身份及nil指针；public validate/check/record只投影实际事实。成功/恢复/不可用、双record及中间restore、不同boot、重开repo/来源保持；未mutation拒绝不Stop/Start或改配置/策略/计数/raw/F05/旧wire，confirmed恢复选源保持。CompiledNode seeded、Start受控，不证明完整compiler、生产systemd或Agent/IPC，该内部Summary的受控Start证据不证明Agent/IPC；#1779的TestDeployApplyProductionCLI由PM独立复跑真实CLI/RunAgent/同库/官方Core关键成功、拒绝旧状态保持、部分失败/实际恢复与两真实请求窗口，busctl/systemctl受控而Core/process/proc/API实际执行，生产证据见[#1779任务](../pm/PM08/workers/node-deploy-entry-1779.md)。技术入口见[PM08当前合同](../pm/PM08/README.md#当前领域合同)，checker未启动证据见[任务](../pm/PM08/workers/n08-f06-checker-start-failure-1770.md)及[独立固定验收](https://github.com/wcyws/xui/pull/1772#issuecomment-5949528660)；逐轮SHA、fixture计数、版本、日志和生命周期保留在本节证据索引，不作为当前强制测试数量。 生产Agent自治关键路径与PM固定head独立验收见[本次任务](../pm/PM10/workers/node-traffic-autonomy.md#执行与交付证据)；真实官方Core/Stats/同库DB，服务管理命令隔离边界明示，不证明宿主systemd或Bootstrap。 |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 |
 
 技术合同与验收证据按问题定位；以下旧任务中的逐轮进度不覆盖上表当前合同。原始SHA、日志及生命周期保留在对应任务/PR。
 
@@ -8106,7 +8114,8 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 [#1770候选检查器未启动](https://github.com/wcyws/xui/pull/1772)；[PM独立固定验收](https://github.com/wcyws/xui/pull/1772#issuecomment-5949528660)。
 
 [内层input拒绝](../pm/PM08/workers/n08-f06-input-failure-1765.md)；[对应独立固定验收](https://github.com/wcyws/xui/pull/1768#issuecomment-5929532154)。
-
+| Worker task | docs/pm/PM10/workers/client-eligibility-sync.md |
+| Paths | internal/node/deploy;internal/node/deploy/install_matched_bundle_config.go;internal/node/deploy/install_matched_bundle_policy_commit.go |
 
 ## N08-F07 — `RecordDeployment(result)`
 

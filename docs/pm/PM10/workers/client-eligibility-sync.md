@@ -1,6 +1,6 @@
 # 生产跨节点用户资格同步
 
-合同 v1，2026-10-03。Issue [#1809](https://github.com/wcyws/xui/issues/1809)，tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件为唯一任务合同；Supervisor授权与Reviewer582已接受判断存于PM assigned `.local/intake-1809/`，报告第3–5节在下文完整采纳。
+合同 v1 / 实现与独立验收记录 v2，2026-10-03。Issue [#1809](https://github.com/wcyws/xui/issues/1809)，tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件为唯一任务合同；Supervisor授权与Reviewer582已接受判断存于PM assigned `.local/intake-1809/`，报告第3–5节在下文完整采纳。
 
 ## 角色、版本与可验收结果
 
@@ -207,6 +207,24 @@ Reviewer582 [判断](https://github.com/wcyws/xui/issues/1403#issuecomment-59652
 
 ## 执行与交付证据
 
-唯一 [产品PR #1810](https://github.com/wcyws/xui/pull/1810) 已建立draft。合同v1 `06e475c5`；Worker thread `01a0ffee-4216-7fa2-9829-0ef47c6158fe`、首turn `01a0ffee-42f6-7f32-96cd-86517f2388a0`已真实启动，Astra/medium、never/full、rollout存在且原生cwd列表可见。启动与tracking回执见 [#1809](https://github.com/wcyws/xui/issues/1809#issuecomment-5965353260)。尚未实现或验收。
+唯一 [产品PR #1810](https://github.com/wcyws/xui/pull/1810)包含代码及全部必要文档。合同v1 `06e475c5`、实际取得文档版本 `92d6fa70`；唯一Worker thread `01a0ffee-4216-7fa2-9829-0ef47c6158fe`、首turn `01a0ffee-42f6-7f32-96cd-86517f2388a0`，Astra/medium、never/full，代码终包 `f075d0e845d470e99f71ab53f692a968d64918d7`已自然final。启动回执见 [#1809](https://github.com/wcyws/xui/issues/1809#issuecomment-5965353260)。PM在该固定代码提交独立验收通过；最终产品head、合并及Role/资源精确收口取该Issue终包，不预写未来终态。
 
 PM已实读固定Xray源码：QueryStats在reset=false时读取Value，reset=true才Set(0)；Add/Remove通过真实UserManager，GetInboundUsers返回当前handler成员。这些API不提供XUI完整revision/来源证明；本任务继续复用已交严格来源与owner窗口，不添加成功cache。
+
+
+### 固定代码与最小证明
+
+Worker按两个公共接缝先RED→GREEN：`e9cf6cb9`补真实owner资格入口（4.243s），`e7a11722`补旧allow Bundle替换前deny投影（5.303s）；`01c28aeb`接同库coordinator与production Store，`43504aa8`补本请求生命周期，`af49e09d`补CLI帮助，`f075d0e8`完成真实双Node证明。PM复核并要求修正真实N08-F04保存leaf、有效窗口成立后才报not_applicable、首次恢复实际partial投影，均在固定代码内。29个Go路径全部落44路径授权，原入账事务/schema/F05算法未变，无业务删除。
+
+PM独立使用本人下载并校验的官方Xray 26.7.28/5ca6f4b（binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`），从该代码重建生产Controller；SPA使用同版Worker构建产物，仅构建时绑定dist，不改tracked文件或重跑Web。本人证据存assigned `.local/pm-acceptance-1809/`：
+
+- `production.log`：`TestEligibilityProductionCLI` 27.71s、`TestEligibilityDualNodeProductionPolling` 94.96s，2 PASS、0 SKIP，合计122.682s。实际CLI/UDS/owner、SQLite、官方Core/F05、新VLESS连接及原生产Controller默认30秒polling。
+- `controller.log`：coordinator duplicate/迟报、全部当前Binding、有效失败data及另一Node结果保留；原Store成功/拒绝/原cause，共4 PASS、0 SKIP。另核受影响CLI/Agent/deploy/Node policy/Controller装配依赖编译通过。
+- `dual-3965367185/`：同Client、各Node A=1GiB、中心B=3000。两Node分别真实1024 uplink+1024 downlink，中心2048/2048跨B。node-b Binding改disabled/空关联但未Push，仍同步旧运行成员；真实SSH失回包为unknown，下一默认轮duplicate补齐，ledger/watermark逐字段不变。
+- 两Node同deny内容ID `c81260b0de197f4f1f302ff7d4a0b340af18e046fbd7d785967763da2ef207d6`。node-a revision `ddfecac3c851355cde86baf9a6c29c81`/boot `60821:75914201`，node-b revision `1271fe94df675675349203186cf68324`/boot `61047:75914633`，均实际F05 Complete且新连接被拒。
+- 后到冻结allow Bundle SHA256 `2d539dba8c485b656d455441332b91b863d424ef0769f526004d94cbce35b716`不变；安装首次Core启动已去除受限认证。Agent重启后实际revision `5032665f3e095539057136062b23716f`、新boot `63553:75921072`经默认polling返回同deny/F05 Complete；新连接仍拒、API/CLI可管理。
+- 单Node同一新增场景证明保存失败不改旧值、破损carrier拒绝替换、Push/F12实际排队顺序、F05 partial后一次恢复失败即blocked、duplicate/allow只保存不解锁，独立成功Push恢复窗口；本地expiry仍限制allow，缺source不报不适用，取消排空后DB可重开并保已保存资格。
+
+准备输入是显式fixture Client/认证、Draft、Binding、A/B与Node身份，不代表生产provisioning/Bootstrap。仅systemctl/busctl服务管理命令隔离，真实操控官方Core；两个Node的DB/socket/API/PID/config/source/unit独立，非systemd整机验收。宿主不允许mount namespace，采用固定官方proot v5.4.0 commit `bd5a5f63d72f8210d8cee76195eb9f0749e5bd70`映射两个固定目录；每Node单tracer跨原Agent重启保真实Core身份。旧5.1 Go子进程SIGSEGV已最小复现并通过仅替换工具版本解决（`proot-debug/`）；未放宽产品binding检查、未新增测试专用生产配置接口。宿主unit不变、场景进程退出。没有重跑旧HY2/完整Apply/Web矩阵。
+
+17个catalog行仅授权字段及MD镜像、六新边/一规划边替换已精确审计；永久owner/points等冻结字段不动。受限字段之外的历史debug描述不充当当前交付结论，当前状态与本任务/API为本能力合同。未交边界仍为setter/reset、A/B管理UI、Bootstrap及其他scheduler/全部unknown收敛。Zcode不适合本目标关键并发与enforcement，无填队列拆包。
