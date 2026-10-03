@@ -639,6 +639,22 @@ try {
   assert.equal(ledgerNetwork.error.cause, 'unreachable');
   for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.getClientTraffic(ledgerId)).ok, false);
 
+  const resetId = 'client /?#';
+  const resetTask = { id: 'reset-task', kind: 'client.traffic.reset', node_id: null, status: 'queued', phase: '', progress: 0, created_at: timestamp, updated_at: timestamp,
+    payload: { client_id: resetId, outcome: 'queued', reset_committed: null, usage_present: null, sync: null } };
+  setFetch({ ok: true, request_id: 'reset', data: resetTask }, 202);
+  assert.equal((await restApiClient.resetClientTraffic(resetId)).ok, true);
+  assert.deepEqual(calls, [[`/api/v1/clients/${encodeURIComponent(resetId)}/traffic/reset`, { method: 'POST' }]]);
+  setFetch({ ok: true, request_id: 'reset', data: { ...resetTask, payload: { ...resetTask.payload, client_id: 'other' } } }, 202);
+  assert.equal((await restApiClient.resetClientTraffic(resetId)).ok, false);
+  setFetch({ ok: false, request_id: 'reset-error', error: { code: 'UNAVAILABLE', message: 'Reset unavailable' } }, 503);
+  assert.equal((await restApiClient.resetClientTraffic(resetId)).error.code, 'UNAVAILABLE');
+  setFetch(null, 202, true);
+  const lostReset = await restApiClient.resetClientTraffic(resetId);
+  assert.equal(lostReset.error.cause, 'unreachable');
+  assert.match(lostReset.error.message, /unknown/);
+  for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.resetClientTraffic(resetId)).ok, false);
+
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

@@ -1,11 +1,11 @@
 # PM10 当前能力计划
 
-当前目标 [#1827](https://github.com/wcyws/xui/issues/1827)：沿已交 Client 列表/明确身份、F11 中心账本 provider 和 B 策略工作区，增加只读全局 B 周期/历史及全部节点贡献，完成到产品合并和 Worker 收口。[唯一行为与实施合同](workers/client-traffic-read.md)；tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。
+当前目标 [#1829](https://github.com/wcyws/xui/issues/1829)：沿已交 Client 明确选择/账本/B 策略入口，显式重置一个全局 Client 的 B 周期，经真实 Task→中心短事务→原 F12/Node owner 同步当前限制，手动读取结果与刷新账本，直到产品和 Worker 收口。[唯一行为与实施合同](workers/client-b-reset.md)；tracking [#715](https://github.com/wcyws/xui/issues/715)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。
 
-服务/HTTP/composition/嵌入 SPA 同产品 PR交付，永久PM00/04/16 ownership不变。PM核当前用户要求、框架方向、真实同库 providers 与 consumer 后冻结；普通读链 Worker初始Sol/high，必要升档按DELIVERY原链处理。
+服务/HTTP/composition/嵌入 SPA及必要current/catalog同唯一产品 PR交付，永久PM00/04/16 ownership不变。完整合同在实读Reference/生产Task/F12后冻结；唯一正式Worker默认Sol/high完成内聚结果。PM已在集成代码上独立核真实HTTP/Task/SQLite、官方Core及嵌入SPA，最小证明见任务验收段。
 
-最低验收是合法F11双Node→同Controller/migrations/SQLite→真实浏览器选Client/显式刷新；精确大字节、Usage空/零、空/零水位、原来源时间、历史解绑贡献、失败与目标迟到响应、保原编辑和重开持久读回。未改采集/SSH/Core/enforcement引用既有证明，不重新验历史矩阵。
+已完成最小验收：真实HTTP/Task→同库周期提交→既有SSH/CLI/UDS/Agent/官方Core；history/watermarks/原时间/A/raw保持，迟报/duplicate、B耗尽拒绝→reset放行新连接、disabled仍拒、提交后同步失败/unknown及旧任务不重放均有证据。真实嵌入SPA的显式reset/202/手动Task/账本刷新、缺策略与网络失败保编辑已通过。未改执行代码引用前序证据，不重跑旧VM/全历史矩阵。
 
-本片实现及上述PM独立验收已完成，产品/Worker生命周期收口事实由[#1827终包](https://github.com/wcyws/xui/issues/1827)保存；合同正文保持有效，证据入口在本任务末尾。不从PR Ready/测试PASS推定merge或资源回收。
+PM独占Worker实施/返修/独立验收/产品合并和收口；精确模型/会话/取版、Git、Worker接受/自然final/归档与完整ignored保全及normal clean资源终态落原Issue/消息箱，不从PR Ready或测试PASS推定delivered。已交#1827/#1809/#1811的合同和证明继续有效。
 
-持久同步/执行状态无provider，完整F05状态展示及reset/自动周期、Node A读取、身份CRUD/Binding partial、Profile仍后继；本读链不触发mutation。Zcode无可独立且划算的非关键产品包，不拆本主线填队列或等待。
+本次只显示这次reset Task真实安全结果；持久同步监控、自动周期、Node A reset/读取、身份CRUD/Binding partial、Profile/证书/发行仍后继。Zcode事务/生命周期/enforcement留Codex，无独立划算非关键包，不填队列或等待。

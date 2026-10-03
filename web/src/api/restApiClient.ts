@@ -11,7 +11,7 @@ import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
-  NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
+  ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, AssignClientInput, NodeClientBinding,
   DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
   DashboardSummary,
@@ -548,6 +548,25 @@ class RestApiClient implements ApiClient {
     return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
   }
 
+  async resetClientTraffic(clientId: string): Promise<Result<TaskRecord>> {
+    let response: Response;
+    try {
+      response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/traffic/reset`, { method: 'POST' });
+    } catch { return err('network', 'unreachable', 'Reset response lost; acceptance and commit are unknown.'); }
+    let body: unknown;
+    try { body = parse(await response.text()); }
+    catch { return err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.'); }
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+    // The Task progress is an ordinary integer; leave its opaque payload lossless.
+    if (isObject(body) && isObject(body.data) && isLosslessNumber(body.data.progress)) body.data.progress = Number(String(body.data.progress));
+    const task = response.status === 202 && isObject(body) && body.ok === true && isNonEmptyString(body.request_id)
+      ? parseTaskRecord(body.data) : null;
+    const result = task ? clientResetResult(task, clientId) : null;
+    return task && task.status === 'queued' && result?.outcome === 'queued' && result.reset_committed === null && result.usage_present === null && result.sync === null
+      ? ok(task) : err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.');
+  }
+
   getClientTraffic(clientId: string): Promise<Result<ClientTraffic>> {
     return clientTrafficRequest(clientId);
   }
@@ -704,4 +723,24 @@ async function clientTrafficRequest(clientId: string): Promise<Result<ClientTraf
     return err('fetch', 'invalid_response', 'Client ledger response is invalid');
   }
   return ok(body.data);
+}
+
+
+// Only this domain associates and interprets reset payloads. Generic Tasks stay opaque.
+export function clientResetResult(task: TaskRecord, clientId: string): ClientResetResult | null {
+  const v = task.payload;
+  if (task.kind !== 'client.traffic.reset' || task.node_id !== null || !isObject(v) || v.client_id !== clientId ||
+      Object.keys(v).some((key) => !['client_id', 'outcome', 'reset_committed', 'usage_present', 'sync', 'error_code'].includes(key)) ||
+      !['queued', 'resetting', 'synchronizing', 'completed', 'reset_failed', 'sync_failed', 'cancelled', 'unknown'].includes(String(v.outcome)) ||
+      v.reset_committed !== null && typeof v.reset_committed !== 'boolean' ||
+      v.usage_present !== null && typeof v.usage_present !== 'boolean' ||
+      v.error_code !== undefined && typeof v.error_code !== 'string') return null;
+  if (v.sync !== null) {
+    const sync = v.sync;
+    if (!isObject(sync) || sync.client_id !== clientId || typeof sync.policy_id !== 'string' ||
+        sync.failure_phase !== undefined && typeof sync.failure_phase !== 'string' || !Array.isArray(sync.nodes) ||
+        !sync.nodes.every((node) => isPolicyNode(node) && isObject(node) && (node.received === null ||
+          isObject(node.received) && node.received.client_id === clientId && node.received.policy_id === sync.policy_id))) return null;
+  }
+  return v as unknown as ClientResetResult;
 }

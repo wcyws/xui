@@ -1,3 +1,4 @@
+import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
@@ -130,6 +131,7 @@ export function ClientsPage() {
         </dl>
       </> : null}
     </section>
+    {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}
     {identity ? <section className="panel client-workspace" aria-label="Node binding workspace">
