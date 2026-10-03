@@ -653,3 +653,13 @@ export interface ClientTraffic {
     received_at: string;
   }[];
 }
+
+// Safe facts for one explicit B-cycle reset; these are not current Node state.
+export interface ClientResetResult {
+  client_id: string;
+  outcome: 'queued' | 'resetting' | 'synchronizing' | 'completed' | 'reset_failed' | 'sync_failed' | 'cancelled' | 'unknown';
+  reset_committed: boolean | null;
+  usage_present: boolean | null;
+  sync: ClientTrafficSave['sync'] | null;
+  error_code?: string;
+}

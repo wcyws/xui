@@ -42,6 +42,7 @@ export interface ApiClient {
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;
   patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>>;
   getClientTraffic(clientId: string): Promise<Result<ClientTraffic>>;
+  resetClientTraffic(clientId: string): Promise<Result<TaskRecord>>;
   getClientTrafficPolicy(id: string): Promise<Result<ClientTrafficPolicy>>;
   patchClientTrafficPolicy(id: string, patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>>;
 

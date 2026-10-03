@@ -206,6 +206,7 @@ class MockApiClient implements ApiClient {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
   }
 
+  resetClientTraffic(clientId: string) { return unavailableApiClient.resetClientTraffic(clientId); }
   getClientTraffic(clientId: string) { return unavailableApiClient.getClientTraffic(clientId); }
   listClients(): Promise<Result<GlobalClient[]>> { return unavailableApiClient.listClients(); }
   createClient(input: CreateClientInput): Promise<Result<GlobalClient>> { return unavailableApiClient.createClient(input); }
