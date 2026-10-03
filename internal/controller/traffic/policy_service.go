@@ -1,0 +1,182 @@
+package traffic
+
+import (
+	"context"
+	"errors"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	policy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	"github.com/wcyws/xui/internal/controller/clients"
+	"github.com/wcyws/xui/internal/controller/nodes"
+	"time"
+)
+
+type PolicyRepository interface {
+	GetNodeQuota(context.Context, string) (NodeQuotaPolicy, error)
+	PutNodeQuota(context.Context, NodeQuotaPolicy) (NodeQuotaPolicy, error)
+	GetClientPolicy(context.Context, string) (GlobalClientPolicy, error)
+	PutClientPolicy(context.Context, GlobalClientPolicy) (GlobalClientPolicy, error)
+}
+type PolicyNodeReader interface {
+	Get(context.Context, string) (nodes.Node, error)
+}
+type PolicyClientReader interface {
+	Get(context.Context, string) (clients.GlobalClient, error)
+}
+type PolicyClientSynchronizer interface {
+	SyncClientEligibility(context.Context, string) (ClientEligibilitySyncResult, error)
+}
+type PolicyNodeSynchronizer interface {
+	SyncNodeQuota(context.Context, NodeQuotaPolicy) (NodeQuotaSyncResult, error)
+}
+type PolicyService struct {
+	repository PolicyRepository
+	nodes      PolicyNodeReader
+	clients    PolicyClientReader
+	nodeSync   PolicyNodeSynchronizer
+	clientSync PolicyClientSynchronizer
+}
+
+func NewPolicyService(r PolicyRepository, n PolicyNodeReader, c PolicyClientReader, a PolicyNodeSynchronizer, b PolicyClientSynchronizer) *PolicyService {
+	return &PolicyService{r, n, c, a, b}
+}
+
+type NodeQuotaPatch struct {
+	QuotaBytes *int64
+	Mode       *policy.NodeUsageMode
+}
+type ClientPolicyPatch struct {
+	QuotaBytes    *int64
+	Enabled       *bool
+	ExpiresAt     *time.Time
+	ExpiryPresent bool
+}
+type NodePolicyView struct {
+	NodeID     string               `json:"node_id"`
+	QuotaBytes int64                `json:"quota_bytes"`
+	Mode       policy.NodeUsageMode `json:"node_usage_mode"`
+}
+type ClientPolicyView struct {
+	ClientID   string     `json:"client_id"`
+	QuotaBytes int64      `json:"quota_bytes"`
+	Enabled    bool       `json:"enabled"`
+	ExpiresAt  *time.Time `json:"expires_at"`
+}
+type PolicySyncError struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+type NodePolicySaveResult struct {
+	Saved     bool                `json:"saved"`
+	Policy    NodePolicyView      `json:"policy"`
+	Sync      NodeQuotaSyncResult `json:"sync"`
+	SyncError *PolicySyncError    `json:"sync_error,omitempty"`
+}
+type ClientPolicySaveResult struct {
+	Saved     bool                        `json:"saved"`
+	Policy    ClientPolicyView            `json:"policy"`
+	Sync      ClientEligibilitySyncResult `json:"sync"`
+	SyncError *PolicySyncError            `json:"sync_error,omitempty"`
+}
+
+func nodePolicyView(p NodeQuotaPolicy) NodePolicyView {
+	return NodePolicyView{p.NodeID, p.QuotaBytes, p.Mode}
+}
+func clientPolicyView(p GlobalClientPolicy) ClientPolicyView {
+	return ClientPolicyView{p.ClientID, p.QuotaBytes, p.Enabled, p.ExpiresAt}
+}
+func syncFailure() *PolicySyncError {
+	return &PolicySyncError{"traffic.policy_sync_failed", "policy synchronization failed"}
+}
+func (s *PolicyService) GetNodePolicy(ctx context.Context, id string) (NodePolicyView, error) {
+	if _, err := s.nodes.Get(ctx, id); err != nil {
+		return NodePolicyView{}, err
+	}
+	p, err := s.repository.GetNodeQuota(ctx, id)
+	return nodePolicyView(p), err
+}
+func (s *PolicyService) GetClientPolicy(ctx context.Context, id string) (ClientPolicyView, error) {
+	if _, err := s.clients.Get(ctx, id); err != nil {
+		return ClientPolicyView{}, err
+	}
+	p, err := s.repository.GetClientPolicy(ctx, id)
+	return clientPolicyView(p), err
+}
+func (s *PolicyService) SetNodePolicy(ctx context.Context, id string, patch NodeQuotaPatch) (NodePolicySaveResult, error) {
+	var out NodePolicySaveResult
+	if patch.QuotaBytes == nil && patch.Mode == nil {
+		return out, derrors.Invalid("empty policy patch", "SetNodePolicy")
+	}
+	if _, err := s.nodes.Get(ctx, id); err != nil {
+		return out, err
+	}
+	p, err := s.repository.GetNodeQuota(ctx, id)
+	if err != nil {
+		if !errors.Is(err, derrors.ErrNotFound) {
+			return out, err
+		}
+		if patch.QuotaBytes == nil || patch.Mode == nil {
+			return out, derrors.Invalid("quota_bytes and node_usage_mode required for new policy", "SetNodePolicy")
+		}
+		p.NodeID = id
+	}
+	if patch.QuotaBytes != nil {
+		p.QuotaBytes = *patch.QuotaBytes
+	}
+	if patch.Mode != nil {
+		p.Mode = *patch.Mode
+	}
+	p, err = s.repository.PutNodeQuota(ctx, p)
+	if err != nil {
+		return out, err
+	}
+	out.Saved = true
+	out.Policy = nodePolicyView(p)
+	out.Sync, err = s.nodeSync.SyncNodeQuota(ctx, p)
+	if err != nil {
+		out.SyncError = syncFailure()
+	}
+	return out, err
+}
+func (s *PolicyService) SetClientPolicy(ctx context.Context, id string, patch ClientPolicyPatch) (ClientPolicySaveResult, error) {
+	var out ClientPolicySaveResult
+	if patch.QuotaBytes == nil && patch.Enabled == nil && !patch.ExpiryPresent {
+		return out, derrors.Invalid("empty policy patch", "SetClientPolicy")
+	}
+	if _, err := s.clients.Get(ctx, id); err != nil {
+		return out, err
+	}
+	p, err := s.repository.GetClientPolicy(ctx, id)
+	if err != nil {
+		if !errors.Is(err, derrors.ErrNotFound) {
+			return out, err
+		}
+		if patch.QuotaBytes == nil || patch.Enabled == nil {
+			return out, derrors.Invalid("quota_bytes and enabled required for new policy", "SetClientPolicy")
+		}
+		p.ClientID = id
+	}
+	if patch.QuotaBytes != nil {
+		p.QuotaBytes = *patch.QuotaBytes
+	}
+	if patch.Enabled != nil {
+		p.Enabled = *patch.Enabled
+	}
+	if patch.ExpiryPresent {
+		p.ExpiresAt = patch.ExpiresAt
+	}
+	if p.ExpiresAt != nil {
+		utc := p.ExpiresAt.UTC()
+		p.ExpiresAt = &utc
+	}
+	p, err = s.repository.PutClientPolicy(ctx, p)
+	if err != nil {
+		return out, err
+	}
+	out.Saved = true
+	out.Policy = clientPolicyView(p)
+	out.Sync, err = s.clientSync.SyncClientEligibility(ctx, id)
+	if err != nil {
+		out.SyncError = syncFailure()
+	}
+	return out, err
+}

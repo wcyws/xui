@@ -114,7 +114,12 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domaindeployment.PushTaskKind, pushService.HandleTask); err != nil {
 		return nil, buildControllerError("push_handler", err)
 	}
+	ledger := storetraffic.NewContributionRepository(deps.DB)
+	policyService := domaintraffic.NewPolicyService(trafficRepository, nodeRepository, clientRepository,
+		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
+		domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))
 	services := httpapi.Services{
+		TrafficPolicy:          policyService,
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
 		ClientAssigner:         domainclients.NewClientAssigner(clientRepository),

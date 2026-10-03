@@ -14,13 +14,14 @@ import (
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
 	systemopshttp "github.com/wcyws/xui/internal/controller/httpapi/systemops"
 	taskhttp "github.com/wcyws/xui/internal/controller/httpapi/tasks"
+	traffichttp "github.com/wcyws/xui/internal/controller/httpapi/traffic"
 )
 
 const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 22
+	routerRouteCount = 26
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -28,6 +29,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	TrafficPolicy          traffichttp.PolicyService
 	ClientReader           clienthttp.ClientReader
 	ClientCreator          clienthttp.ClientCreator
 	ClientAssigner         clienthttp.ClientAssigner
@@ -58,6 +60,10 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
+	api.Handle("PATCH /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
+	api.Handle("GET /api/v1/clients/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, false))
+	api.Handle("PATCH /api/v1/clients/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, false))
 	api.Handle("POST /api/v1/clients", clienthttp.NewCreateHandler(services.ClientCreator))
 	api.Handle("GET /api/v1/clients/{id}", clienthttp.NewHandler(services.ClientReader))
 	api.Handle("POST /api/v1/clients/{id}/assign", clienthttp.NewAssignHandler(services.ClientAssigner))
