@@ -113,7 +113,7 @@ Zcode由PM按 [PM范围](../../../core/ZCODE_COLLABORATION.md#owningintegrating-
 
 ## 执行与交付证据
 
-PM启动证据入口：assigned `.local/client-traffic-read-1827/startup-evidence.json`。真实 PM thread `01a102ca-2f46-7a62-b3a6-970e4649af57`、首 turn `01a102ca-3037-7bf2-a3f3-bb759e0ccda1`；Sol/max never/full，root 自有 HOME/CODEX_HOME/认证，CLI/App Server 0.160.0，独立可见，fresh main与基线同值。Worker和产品运行证据在实施后按事实补充，不预写完成。
+PM启动证据入口：assigned `.local/client-traffic-read-1827/startup-evidence.json`。真实 PM thread `01a102ca-2f46-7a62-b3a6-970e4649af57`、首 turn `01a102ca-3037-7bf2-a3f3-bb759e0ccda1`；Sol/max never/full，root 自有 HOME/CODEX_HOME/认证，CLI/App Server 0.160.0，独立可见，fresh main与基线同值。精确启动、产品与生命周期终态沿本Issue/PR和消息箱保存。
 
 唯一Worker从合同 `31a5fbf8` 的干净detached已启动：thread `01a102d4-ea33-7a51-a862-d24d5ae00404`、首非空turn `01a102d4-eb28-7ab3-8f2c-f6163c87a671`，实际Sol/high never/full、rollout已存在、按assigned cwd的独立列表可见。create/status/list原结果保存PM `.local/client-traffic-read-1827/worker-created.json` 与 `worker-list.json`；本人启动回执和后续交付按Issue/消息箱记事实。
 
@@ -151,3 +151,11 @@ npm run --prefix web build
 Worker 固定产品提交：HTTP/同库服务与最小证明 `f8f0fb504adf0ecf6be8c8d60ca8321f9fab41be`；REST/Clients consumer 与最小证明 `96617960b6e527ce52d0f9cc388db33ed32a53fd`，均在原 detached 树连续提交。以已授权 v2 文档集成 `80876f45` 为基线，实际变更 19/20 allowlist 路径（未需新增 service test），零超路径；task v2 在“执行与交付证据”之前正文与 owner `f593a2a3` 完全一致，README 仅原样集成 PM 文档提交。完整清单见 assigned `.local/client-traffic-read-1827/path-audit.json` / `delivery.json`；gofmt 检查与 `git diff --check` 通过。
 
 本 Worker 实施结果已闭环到生产 composition/router/REST/Clients consumer 与 production Web build，无实现 blocker。剩余明确边界为完整持久同步/执行状态 provider、reset/自动周期/Node A 读取等原未授权产品；本面板明确无法确认节点当前同步执行，未冒充其已交。PM 独占 fixed-head 独立终验（含真实嵌入 SPA）、原唯一 PR #1828 集成/合并与 Issue、accept/archive 及 ignored 资源保全/clean 回收。Worker 按原合同 delivered 后自然 final，不等待上级或自行回收。
+
+### PM 独立生产验收
+
+Worker固定 `97a4a77a` 的18个产品blob与PM产品 `817546be`逐一相同，公共seam/diff/路径与冻结合同相符，无业务/fallback删除。PM实际运行本题三项Go顶层检查（同库生产HTTP、adapter错误/header/writer、原router计数30），新Panel公共交互、web build（含tsc）及官方Controller binary build，均PASS、无FAIL/SKIP。已验代码不变，仅整理文档后不重复产品测试。
+
+PM自己的 `RunControllerMigrations→BuildController→LoadEmbeddedSPA→NewNetHTTPServer→StartController` 与同一SQLite/原F11/真实Chrome完成八项场景：双Node贡献与历史无Binding节点、大于2^53字节及IEC、cycle/history独立、原source和纳秒时间、null/真实零及空/零水位、后续真实F11增量显式刷新、真实404/非法DB时间500/common request_id、实际停服网络失败、刷新/失败保身份/Binding/B输入、迟到响应和同库进程重开。Chrome仅在Response阶段暂停/继续真实未修改200响应，不造HTTP成功或fixture provider。全部表logical hash在纯读及重开前后相同；源码不改存储/采集/同步/节点链。
+
+正式证明输入由原Client/Node/Binding/Draft service与原F11合法snapshot准备；cycle/history差异和zero Usage是明确合法SQLite读fixture，不冒称reset已交。optional polling在独立harness未提供，原HTTP允许真实unavailable；未重新验SSH/Core/采集/enforcement。完整PM证据在assigned `.local/client-traffic-read-1827/acceptance.md`，截图/八项摘要/命令日志/产品blob/原Worker自然final见同目录。最低能力已证，最终merge/Issue/Worker accept/archive读回及完整ignored保全/normal clean回收事实见[#1827](https://github.com/wcyws/xui/issues/1827)和[唯一PR](https://github.com/wcyws/xui/pull/1828)，永久ownership不变。

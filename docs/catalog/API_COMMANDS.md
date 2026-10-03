@@ -38,7 +38,7 @@
 | POST | `/api/v1/nodes/{id}/core/install` | C02-F34 | C18-F04 | PM07 |
 | GET | `/api/v1/nodes/{id}/traffic` | C02-F37 | C23-F04 | PM10 |
 | POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38 | C23-F06 | PM10 |
-| GET | `/api/v1/clients/{id}/traffic` | C02-F40 | C23-F05 | PM10 |
+| GET | `/api/v1/clients/{id}/traffic` | C02-F40：bodyless/common envelope | C23-F05：同库身份检查→原Ledger；Usage空/零与全部水位 | PM10 |
 | GET | `/api/v1/relays` | C02-F41 | C20-F11 | PM11 |
 | POST | `/api/v1/relays` | C02-F42 | C20-F01 | PM11 |
 | PATCH | `/api/v1/relays/{id}` | C02-F43 | C20-F07 | PM11 |

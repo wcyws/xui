@@ -28,6 +28,8 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 
 ## 已有能力与证明边界
 
+[#1827 / PR #1828](https://github.com/wcyws/xui/pull/1828)将Client真实B周期/历史与全部节点已入账贡献接入现有`/clients`：同库身份检查→原GetClientLedger→bodyless GET→独立账本面板/显式刷新，lossless int64、Usage空/零与空/零水位、历史解绑贡献及原来源时间保持。刷新/失败不清身份/Binding/B输入，迟到目标响应不覆盖；读侧不写库或触发采集/资格/Push/reset。持久同步/执行状态仍无provider，明确无法由此读取确认。完整合同及PM独立同Controller/migrations/SQLite/F11/嵌入SPA证明见[PM10任务](../pm/PM10/workers/client-traffic-read.md)，精确产品/Worker/资源终态在[#1827](https://github.com/wcyws/xui/issues/1827)，永久owner不变。
+
 | 能力 | 已交付结果与当前边界 | 合同与证据入口 |
 |---|---|---|
 | 网页 Node 管理入口 | #1817在原/nodes保留list/A并接通凭据与持久Node创建/选择、显式fresh SSH、首次自动记key或变化/legacy UI确认、再测、明确版本/API的Bootstrap及手动exact Task；PM独立正常嵌入SPA/同库重开/真实SSH换key/隔离Debian12 amd64 systemd安装已验，只有本次succeeded/completed称管理完成。迁移保旧key、同库CAS及pool generation已闭合；无完整CRUD、凭据同ID事件链、rich Task或自动Push | [PM02合同与证据](../pm/PM02/workers/node-onboarding.md#10-当前进展与证据入口) |
@@ -57,7 +59,7 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 1. **有限确认之外的 unknown**：#1823 已闭合本次 Push 在有效连续 owner 窗口内的运行及当前限制确认；旧持久行、重启/恢复窗口、失效或当前限制未执行仍不能补原 Push。不扫描历史 Task、不自动重放，不把这些 unknown 作为本题未交债。门槛与证据见 [PM09 任务](../pm/PM09/workers/runtime-confirmation.md)。
 2. **Agent其他命令**：#1813已闭合同源canonical配置writer、production health与Bootstrap真实安装启动。已观察inactive返回成功查询的unhealthy，取消/无法执行/Stats协议失败仍保partial+error；管理成功不证明业务revision/限制Complete。cert/cleanup/reset、配置重载等其余目标仍按 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)处理。
 3. **资格同步与策略入口**：#1805已闭合实际Core/source/API/maps配对、Agent连续计量与当前限制执行；跨节点F11→F12资格同步由#1809接通；显式A/B setter与管理入口由#1811接通，reset/周期仍待后继。离线节点只执行最近收到资格，不表示中心B新变化已及时到达；生产成功贡献轮询现触发实际同步；策略编辑已接当前同owner语义，reset仍未接。见[PM10](../pm/PM10/README.md)。
-4. **其余编辑与展示**：Draft 四组 typed JSON 编辑/保存/重读/校验/Compile 预览及网页 Push/单 Task 手动读取已交。Client/Binding 的全局列表/明确选择、创建、按 ID 读取和完整关联保存/编译消费已交；完整协议表单、Client 更新删除、Binding partial/删除、完整B统计/reset/周期管理、Diff/Revision/Rollback、rich 日志/stream 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
+4. **其余编辑与展示**：Draft 四组 typed JSON 编辑/保存/重读/校验/Compile 预览及网页 Push/单 Task 手动读取已交。Client/Binding 的全局列表/明确选择、创建、按 ID 读取和完整关联保存/编译消费已交，B策略入口及真实B周期/历史/全部节点贡献只读展示见#1811/#1827；完整协议表单、Client 更新删除、Binding partial/删除、持久同步/执行展示及reset/周期管理、Node A读取、Diff/Revision/Rollback、rich 日志/stream 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
 
 旧 Function/points 覆盖数是固定基线的实现估算，不是用户流程完成率；按需查 [进度基线](PROGRESS_2026-09-13.md)与[历史索引](../archive/README.md)，本页不沿用旧百分比描述当前交付。
 
