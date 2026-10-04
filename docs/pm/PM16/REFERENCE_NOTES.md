@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 VLESS WebSocket / gRPC 完整传输表单 #1863
+
+PM实核干净只读checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。实读3x-ui `frontend/src/pages/inbounds/form/transport/{ws,grpc}.tsx`、`schemas/protocols/stream/{ws,grpc}.ts`、`components/form/HeaderMapEditor.tsx`；Core `infra/conf/transport_method.go` WS/GRPC Config/Build和 `transport/internet/websocket/{config,hub,connection,dialer}.go`、`grpc/{config,hub,dial}.go`。现provider为WS五与GRPC八Go-cased字段；3x-ui仅三gRPC字段，不能缩减PRODUCT/pinned Core/原provider八字段。
+
+采用WS Host/Path常用、Headers/PROXY/heartbeat高级，gRPC前三常用/五高级，map行输入与明确取消/提交；复用Keep/Set/Unset和lossless局部回写。拒绝schema默认、trim/自动seed、空值剪枝、普通JSON重建、Headers.Host迁移、新依赖；不复制业务代码。string原样、WS uint32/gRPC signed int32按真实表示；现gRPC renderer仅输出归零非正timeout/负window，表单保保存值。
+
+WS hub实际检查Host/规范化Path，PROXY/heartbeat作用于入站；Headers为客户端请求头，legacy Host由Core Build解释不回写Draft。gRPC ServiceName控制service/stream路径，正timeout供server/client keepalive；Authority/MultiMode/PermitWithoutStream/InitialWindowsSize/UserAgent为客户端行为，入站仅保存/输出（server同时注册Tun/TunMulti）。独立证明选WS Host/Path和gRPC ServiceName实际新旧连接，完整输入/保真/最小证据见 [唯一任务](workers/ws-grpc-inbound-form.md)。共享Reference不改，旧运行树不重验。
+
 ## 已有 VLESS/XHTTP 完整字段表单 #1861
 
 PM只读实核干净共享checkout：`MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。实读3x-ui `frontend/src/pages/inbounds/form/transport/xhttp.tsx` 全表单、`schemas/protocols/stream/xhttp.ts` schema与六字段XMUX、`lib/xray/stream-wire-normalize.ts` XHTTP归一化；Core `infra/conf/transport_method.go` SplitHTTPConfig/Build、`common.go` Int32Range/ParseRangeString、`transport/internet/splithttp/{hub,config,dialer}.go` 对应字段消费。
