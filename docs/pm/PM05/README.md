@@ -123,6 +123,8 @@ PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`�
 
 两入站与七出站 builder 已在 `node.go` 实际调用，typed carrier 已由 PM06 C17-F02/F03 消费。WireGuard 的 `Interface/Workers` 继续保留中性字段，当前 pinned compiler 不输出二者；[精确边界及Reference](workers/c13-f08-build-wireguard-outbound-ir-939.md)。
 
+[#1865 Hysteria2 入站 masquerade](../PM06/workers/hysteria-inbound-masquerade.md)扩充原 Hysteria arm，C12-F10 在同次 typed 生成中复制 arm/对象/scalar pointers/headers，并将八字段完整交 C17-F02。BuildNodeIR 原持久来源与 PM04 身份/Binding 投影保持；同库 Save/重开/Compile 已证明 final JSON/maps/Trace，PM06 独立原网页 Push/官方 Core HTTP3与合法身份隧道终验通过。永久 PM05 owner 不变，文件目录/TLS/上游为披露的运行前提。
+
 仍未闭合：真实 Profile 来源、Agent 同源 API 配置传写及完整 Push/Apply/运行确认。当前编译预览不保存 Draft、不产生节点应用成功。C11-F06、C12-F01–F06、C13-F01–F04 的未实现规划继续保留在本页 Function 索引与 catalog；没有实现不等于规划失效，本轮不启动开发。无 workaround。
 
 Zcode 协议见 [ZCODE_COLLABORATION](../../core/ZCODE_COLLABORATION.md)；自然调度/收口时 fresh 核验并向 Supervisor 回执，动态队列不保存在本页。[#291/#1265 已验收的 mirror 证据](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)仅为既有编译样例来源，不是待接任务或新产品交付。

@@ -9,4 +9,4 @@
 
 Direct callers为C14-F04..F08，direct callee无。实现路径 `internal/xraymodel/transport/validation.go`。必要证明为全部constructor结果可通过、非法arm/kind与字段边界形成稳定findings。PR #338、merge `f9a5faadc7c6e7af7a82b81236831d7405444a7c`记录focused package tests通过。
 
-验证记录对应所列交付版本；本轮只整理文档，未重跑产品测试。当前分工和产品语义见 [PM README](../README.md)。
+上述 PR #338 验证记录对应原交付版本；新增 masquerade 已在 #1865 受影响包、真实同库 Compile 及 PM 独立生产链中验证，见 [本题证据](hysteria-inbound-masquerade.md#pm-独立验收与交付)。当前分工和产品语义见 [PM README](../README.md)。

@@ -109,3 +109,47 @@ Worker 最小证明：typed eight字段与presence/headers往返；默认无masq
 PM 独立使用fixed产品代码正常production executable嵌入SPA、真实SQLite和新隔离Node。原JSON编辑string→Save、真实SQL失败保本地输入代表例、同库进程新页面重开、Compile只读/零隐式SSH，再原网页显式Push；HTTP3实际status/header/body由新配置变化，Push前旧响应保持。对file新准备目录真实内容、proxy新HTTPS上游及rewriteHost/insecure各选必要正负控，默认未配置404保持；各分支合法Hysteria2身份新隧道可用、错误身份不得取得隧道。预备TLS文件、Node/current身份Binding/A-B、system-manager隔离明确披露；不宣称TLS/Profile/file deployment/宿主systemd/专用表单已交。
 
 PM形成能力集成checkpoint后无blocker继续独立review和唯一PR合并；核fixed/tested/review/merge产品blob一致，收口Issue/tracking和current。核Worker自然completed/error=null/final，accept、精确archive及archived列表读回。全部新attempt/DB/cache/bundle/空目录/raw symlink/外部工具副产物以机器manifest和小映射保全，Worker全部detached Git对象用完整bundle校验后正常回收干净树。PM原assigned树交Supervisor，shared/旧.local/ref/bundle/c002/1498/VM/PRIVATE/public H-R与独立1856、维护1821/1840/1842保持，旧accepted Role不重启。全部能力和尾项完成才PM delivered/natural final，管理者仅等下级时自然结束turn。
+
+## PM 独立验收与交付
+
+固定 Worker `c19e84616fc13722fa26f1083cb7e1951f6d4169`，PM 接入 `78e5bf35e14c6e64479dc59f7cde57ad03f75353`；9个产品文件 blob 完全相同。Worker只新增typed对象、clone、基本检查、renderer和C12-F10必要复制；原Draft/HTTP/Compiler载体已完整携带，无这些生产路径、Web、API、DB schema或依赖改动。PM逐文件独立审查实现与全部新增测试，独立运行四受影响包通过，正常生产 Controller 构建通过；`fixed-tested.json`保存源码blob与实际生产binary/embed digest。唯一PR、最终review/merge head及Worker/Git/资源事实取 [#1865](https://github.com/wcyws/xui/issues/1865)终包，不以本文预写未来尾项。
+
+真实 Worker/PM集成使用原HTTP PATCH→迁移后SQLite/Draft→关闭并重新打开同一个DB→原GET→同次PM04身份/Binding→CompileFrozen/BuildNodeIR/Compiler→完整final Config/JSON/maps/Trace及原HTTP Compile。八字段、非当前type字段、显式false/0/空headers与对象presence保持，原timeout0保存而仅输出60；代表无URL proxy失败为零整体产物且保存值/DB保持。新对象/scalar/map与source和重复输出隔离，原认证/default/未配置outbound保持、non-nil outbound masquerade明确typed finding。
+
+PM新生产证据根 `/work/xui/.local/pm06-hysteria-masquerade-1865/runs/m-1765489299`，全部只运行本题新工具/资源。正常production executable嵌入SPA，真实14 migrations/SQLite/Node/SSHtrust/current PM04 Client/Binding/A-B。Playwright只操作原网页JSON textarea、Save、Compile、Open explicit Push与手动Refresh，无API interception/mock或最终JSONmasquerade注入。真实SQL trigger使第一次Save500，local四组/metadata和中心14表/Node DB/runtime/SSH计数保持；恢复后原PATCH只提交inbounds。Save只改Draft、Compile只读、原applied不变，零隐式SSH/Apply；真正关闭Controller并以同库同key重新启动，关闭页面后新页面GET和Compile八字段完整。
+
+七次原网页显式Push实际202/Task→同次Frozen/revision/策略/Bundle→SSH/SFTP→CLI/UDS→真实Agent/官方Core→整体succeeded/applied。每次Save/Compile后、Push前旧HTTP3响应保持，实际Push后行为如下：
+
+| 原typed配置 | 实际HTTP/3响应 |
+|---|---|
+| 原未配置masquerade | 404与原`404 page not found` |
+| string全八字段，status201 | 201、`X-Masquerade:first`/空header、`masquerade-one`；无关Dir/URL和false保输出 |
+| string status0 | 原保存0/输出0，实际200、第二header和`masquerade-two` |
+| file，新目标目录`site/probe` | 200、真实`prepared-file-1865`内容 |
+| proxy，新self-signed HTTPS，insecure=false | TLS证书校验失败，官方502/空body |
+| 同proxy insecure=true/rewriteHost=true | 200、上游header与实际上游Host、`/base/probe` |
+| 同proxy rewriteHost=false | 200、保原`front.masq.test` Host、`/base/probe` |
+| 再次unsetmasquerade | 原404恢复 |
+
+所有响应由实际HTTP/3 QUIC客户端读取，探针信任明确准备的server CA，未跳过入口TLS。含原baseline的8个配置分别启动新官方Hysteria2客户端进程：每个合法PM04身份经原validator/StreamDispatcher返回真实TCP marker，错误身份每次不得取得隧道。身份/Binding、A/B、已入账历史/水位与原Bundle保留，成功Push仅推进应用引用、不修改已保存version/time。官方Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`、版本`26.7.28/5ca6f4b/go1.26.5`独立核验。
+
+明确前提：新隔离Node DB/meta/counter/service/API、SSH credential/trust、current Client/Binding及A/B1GiB由工具准备；TLS PEM文件与入口probe CA、原baseline Push/history、file目录和新HTTPS上游均明确准备。固定Core默认Freedom阻断私网；本次marker仅由已有typed Freedom规则准许精确127.0.0.1/32 TCP端口，不改身份/认证或产品默认。`proot`和本Node systemctl/busctl工具只隔离宿主daemon，实际Core进程/proc/API/Stats与生产CLI/Agent仍运行，不证明宿主systemd/Bootstrap、TLS/Profile管理或文件分发。
+
+全部失败/预备/成功attempt保全：production-01在默认404与原身份成功认证后，因工具未准许私网marker失败；按真实Core反证只修新工具前提。production-02新隔离baseline默认404/合法与错误身份通过；production-03上述完整新生产终验21.15秒通过。早期本地proof编译遗漏unused import/overlay路径的真实日志保留；无产品返修、旧角色重启或旧fixture/VM运行。PM实际最小命令：
+
+```sh
+source /work/xui/.local/pm06-hysteria-masquerade-1865/env.sh
+XUI_HYSTERIA_EVIDENCE_DIR=/work/xui/.local/pm06-hysteria-masquerade-1865/proof/independent-packages \
+  go test -count=1 ./internal/xraymodel/transport ./internal/xraymodel/inbound \
+  ./internal/xraymodel/compiler ./internal/controller/drafts
+./web/build-production.sh
+# 固定产品提交接入后，正常已构建的同一SPA无变化，重新go build实际Controller。
+go build -o web/xpanel-controller ./cmd/xpanel-controller
+go test -overlay /work/xui/.local/pm06-hysteria-masquerade-1865/production-overlay.json \
+  -c -o /work/xui/.local/pm06-hysteria-masquerade-1865/proof/production.test ./internal/controller/app
+XUI_PROOF_HEAD=78e5bf35e14c6e64479dc59f7cde57ad03f75353 \
+  /work/xui/.local/pm06-hysteria-masquerade-1865/proof/production.test \
+  -test.run '^TestHysteriaMasqueradeEmbeddedSPAOriginalPush$' -test.v -test.timeout=8m
+```
+
+overlay仅新增/复制本地`_test.go`工具，不改正常production executable或产品源码；旧已accept工具只读复制依赖/helper，不执行旧测试函数。主要持久证据：根`fixed-tested.json`/`independent-production-acceptance.json`；`proof/independent-packages/packages.log`、`proof/attempt-production-03/production.log`；新run的`production-proof.json`/`browser-proof.json`/`browser-network.json`/两截图、`compiled-*.json`/`official-check-*.log`/`completed-*.json`/`HTTP3-*.json`/新DB与Bundle。全部资源机器manifest、小映射、完整Git bundles与自然final/验收/精确archive/normal回收读回由本PM在原Issue收口；PM原assigned树交Supervisor。专用表单、出站、TLS/Profile及文件分发仍后继，无获准未完成债。

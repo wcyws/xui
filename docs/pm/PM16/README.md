@@ -1,5 +1,7 @@
 # PM16 — Web Application & Operations UI
 
+[#1865 Hysteria2 入站 masquerade](../PM06/workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)可经原 JSON 工作区 `texts.inbounds` 编辑八个 typed 字段，原 Save/同库重开/Compile/网页显式 Push已由 PM06 在正常嵌入 SPA/新 SQLite 与隔离 Node 独立终验；HTTP/3 string/file/proxy/default实际响应变化，原合法身份隧道保持、错误身份拒绝。无专用 masquerade 表单或新 Web API，现基础/WS/gRPC/XHTTP/XMUX/history/restore/Diff入口与永久 PM16 owner保持。
+
 ## 当前能力：已有 VLESS WebSocket / gRPC 完整传输表单 #1863
 
 integrating PM `PM16-1863` 直属 `SUPERVISOR`，任务 [#1863](https://github.com/wcyws/xui/issues/1863) / [tracking #5](https://github.com/wcyws/xui/issues/5)。目标是明确选择当前local已有VLESS/WS或VLESS/gRPC，经完整WS5/gRPC8表单、同一文本与原Save/同库重开/Compile/显式Push实际应用。源基线42eb1420，provider/Reference、Keep/Set/Unset、uint32/int32保存/输出边界已由PM自主冻结，见 [唯一任务](workers/ws-grpc-inbound-form.md)、[PLAN](PLAN.md)与 [Reference](REFERENCE_NOTES.md)。首核actual Sol/max、never/full、自有capi/sudo、assigned唯一branch/HEAD/持久列表匹配。

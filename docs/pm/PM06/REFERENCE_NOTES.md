@@ -10,6 +10,8 @@ file实际使用目标Core已有目录；proxy实际ReverseProxy需要 http/http
 
 新增typed pointer字段保 unset/显式空、false、0、空headers与对象presence，必要clone隔离输入。拒绝面板auto-seed/按type删除、独立Auth及pinned Core不存在的xForwarded；不新建RawPatch/最终JSON注入或第二配置源。精确字段、错误和证明见 [本题冻结任务](workers/hysteria-inbound-masquerade.md)。定向HTTP3依赖副本及provider哈希在 `/work/xui/.local/pm06-hysteria-masquerade-1865/`，旧Reference/工具/运行树只读，不执行旧fixture或VM。
 
+PM 新生产终验补读 pinned `proxy/hysteria/{client.go,server.go,account/config.go}`、`transport/internet/hysteria/conn.go`、`proxy/freedom/freedom.go` 与 `infra/conf/freedom.go`：原HY2 validator已认证，Freedom默认阻断私网目标。独立本地隧道探针经已有typed `FreedomFinalRule`仅准许本次127.0.0.1/32 TCP marker端口，不改auth/default或新增产品规则；首次漏此预备输入的失败attempt完整保全。正常原Push及每个masquerade模式的合法隧道/错误身份反证已通过，具体边界见任务验收。
+
 ## 完整 XHTTP 入站字段
 
 PM 实际只读核对两个共享 checkout，均干净；不切换或修改它们：
