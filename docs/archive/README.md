@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-04 Supervisor主动交接触发修复](2026-10-04_SUPERVISOR_HANDOFF_TRIGGER_REPAIR.md)：用户再次要求判断文档为何未触发自动交接；保留本任重复收口偏差、触发/冻结延续/排空当次执行的修复理由及场景复核。执行只取Supervisor route，文档交付见[#1868](https://github.com/wcyws/xui/issues/1868)。
+
 - [2026-10-04 Role职责与主动交接文档收敛](2026-10-04_ROLE_RESPONSIBILITY_HANDOFF_CONVERGENCE.md)：用户要求独立判断并完成收敛；保留先前过满判断的修正、正反历史样本和采用/拒绝理由。职责取DELIVERY，主动交接取Supervisor route；本次发布与回执见[#1856](https://github.com/wcyws/xui/issues/1856)。
 
 - [2026-10-04 全链跨账号继任](2026-10-04_USER_ACCOUNT_MIGRATION.md)：三种账号情形、默认整链范围与独立工具/文档实施授权；当前规则只取DELIVERY，[实现及验证](https://github.com/wcyws/xui/issues/1847)。
