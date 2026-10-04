@@ -14,7 +14,7 @@
 
 启动 [docs/README](../../../README.md) → 完整 USER_REQUIREMENTS/DELIVERY → 本文件作为 Worker route。取 [PRODUCT](../../../core/PRODUCT.md) 产品定义/P0、身份、高级配置、中心保存与应用、两层流量/清零、不可违反边界；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体、垂直领域、单一生成路径、依赖方向。Function索引 C01-F20/C09-F06/C29-F08 与 C00-F04/C02-F01/C02-F03、实际直接provider C01-F16/F17 及同类 C09-F04/C09-F03、C02-F29/F30，按 [catalog导航](../../../catalog/README.md) 完整读取 CSV 与同文镜像、direct/reverse edges、wire；不读旧source补造业务。
 
-读实际 `clients/{types,assign_client,delete_client}.go`，`store/clients/{repository,binding,list,delete}.go`（GetBinding 在 binding.go；节点/Client列表在 list.go），2003/2004 schema；现 ClientsPage/API 与 assign/delete；同库 app/controller、httpapi/router；原 `drafts/frozen_compilation.go` 与 `deployment/push.go`。实际存在文件才引用。普通技术 Reference 见 [PM04记录](../REFERENCE_NOTES.md)，Worker 同样实际读对应源码段。提交/发布/收口按 GITHUB；Worker 不读/管理/等待 Zcode。
+读实际 `clients/{types,assign_client,delete_client}.go`，`store/clients/{repository,binding,list,delete}.go`（binding.go 只有 Upsert/scan，独立 GetBinding 未实现；节点/Client列表在 list.go），2003/2004 schema；现 ClientsPage/API 与 assign/delete；同库 app/controller、httpapi/router；原 `drafts/frozen_compilation.go` 与 `deployment/push.go`。页面沿真实 DraftView/List 链读取，未新增 F17。实际存在文件才引用。普通技术 Reference 见 [PM04记录](../REFERENCE_NOTES.md)，Worker 同样实际读对应源码段。提交/发布/收口按 GITHUB；Worker 不读/管理/等待 Zcode。
 
 ## 业务与最小技术冻结
 
@@ -86,3 +86,17 @@ REST 合同、原 ClientsPage 回归、新 ClientUnassign 页面确认/取消/�
 没有获准未交债。正常 executable 的嵌入 SPA 浏览器及远端真实 Core/原显式 Push 前后认证亲验由 PM 按上文合同独立完成；Worker 不据组件或 Compiler PASS 宣称该能力终验/合并。未删除原业务/fallback/兼容、未新建产品 branch/Issue/PR 或辅助 agent，无自动 SSH/F12/Task/Push。
 
 全部本次 local/ignored 依赖、缓存、产物、工具元数据、临时文件/空目录和 symlink 原值见 assigned `.local/pm04-client-unassign-1852/resources-final.json`；首次快照 `resources-start.json`、小映射 `resource-map.md`。本树完整保留交 PM 保全后 normal 回收，旧资源未动。
+
+## PM独立验收与交付
+
+PM连续集成Worker三片为 `855ebdf0`、`19f4acca`、`cf5050b3`；固定亲验产品 `cf5050b366ae400b635a3cbd6dc87a4098655cfc`，业务文件与Worker final `bfe115e60d7c5198c41ec47b4cf1d82e4616daad`逐blob一致，共享五文件与PM装配 `4cf9179e`一致。PM实读全部diff、provider/domain/HTTP/REST/页面和原Compiler/Push数据流，无业务删除、fallback/compat删除或未授权路径。Worker报告704后实际自然completed/error=null；接受、精确归档读回与资源回收的事实取原Issue/tracking，不预写。
+
+PM定向真实Go app/router/装配检查、REST、原ClientsPage与新解绑公开交互检查及 `bash web/build-production.sh` exit0。Worker已完成五受影响Go包、真实SQLite disabled/空Binding/错目标/SQL失败与同库重开、TypeScript检查。PM日志在 assigned `.local/pm04-client-unassign-1852/{pm-go-integration,pm-web-rest,pm-web-page,pm-web-unassign,production-build}.log`；组件以HTTP fixture验证交互，不当生产持久证据。
+
+独立生产证明运行本分支正常 `web/xpanel-controller`、编译嵌入SPA、标准config/SecretCodec/migrations和同一真实SQLite；使用本次新建的两个NodeDB/Agent进程/Core/API/UDS及真实认证SSH/SFTP/CLI。官方Core固定26.7.28/5ca6f4b；明确预备同一Client UUID/stat身份、另一Client、Node/SSH凭据及trust、两份显式VLESS/Freedom Draft、A/B各1GiB、原历史贡献与raw/cycle行，以及两个通过原HTTP Push完成的applied基线。Agent interval按现配置设1h；正常Controller初始原30s polling完成后，在1.87s操作窗口测解绑，未改scheduler/provider。systemctl/busctl仅按各Node固定目录的proot映射隔离宿主，Core/proc/API/Stats/CLI/UDS与所有数据均真实；宿主原unit字节保持，旧VM/树/ref未动。这不声称Bootstrap、宿主systemd或全协议/unknown矩阵。
+
+真实浏览器 `/clients` 从实际列表选择Client和Node，读取持久Binding，确认中完整识别双方且说明仅此Node。取消无请求；真实SQLite BEFORE DELETE trigger产生500，code/request_id与未提交identity/Binding/B/creation输入保持，整个数据库未改变。明确再次确认200精确两字段report只含该Node，成功清持久Binding展示而保全局身份、原全局Delete/assign入口、其他Client编辑；无隐式mutation。同一正常进程SIGTERM后重开原DB，页面确认目标关联缺失、另一Node原完整Binding保持，身份八字段持久值不变。
+
+整个14张Controller表逐行比较只少一个目标Binding；两Node全部表与active/loaded/pid/service/source文件、历史Bundle及raw相同，解除窗口SSH命令/上传/Apply/F12计数和Task行零增量，Draft/version/applied、A/B/资格、lifetime/cycle/watermarks/history全保留。wrong-node返回404且全表不动。原两Node Compiler分别只保目标Node另一Client和另一Node同身份；编译纯读未推进applied。重开后新鲜连接验证目标旧认证仍可用，用户经原Deployments页面明确选择该Node→Push→202 exact Task→手动读取succeeded/applied，之后目标旧认证拒绝，另一Node同身份及目标另一Client新连接仍可用。只该Node applied推进新revision，其他Node DB/runtime/历史Bundle保持；Push也不改全局身份/Binding/A-B/贡献历史。
+
+证据 `.local/pm04-client-unassign-1852/production-proof-run.log` 与完整新proof root `.local/t/u-357676004/`：`production-proof.json`、`browser-proof.json`、Controller/两Agent/Core/browser日志、真实DB/历史bundle、五张确认/失败/解除/其他Node/显式Push截图。proof helper/Go overlay/browser脚本仅在local，不改只读主链产品源码。初次local proof编译载体修正后一次生产运行PASS（34秒），产品未变。资源整体保全与唯一PR exact head/merge、旧224/225承接关闭/225head保留、Worker验收归档/normal树回收、PM最终终包只在 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)登记；后续只有获准文档收口，不为最终SHA追加PR。
