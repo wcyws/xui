@@ -8,9 +8,10 @@
  * phase/log presentation components demonstrate streaming behavior.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
-import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation } from '../api';
+import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
+import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
 import { useWatchTask } from '../hooks/useWatchTask';
@@ -61,6 +62,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   const [error, setError] = useState<ApiError | null>(null);
   const [validation, setValidation] = useState<DraftValidation | null>(null);
   const [preview, setPreview] = useState<DraftCompilation | null>(null);
+  const [diff, setDiff] = useState<DraftDiff | null>(null);
+  const active = useRef(false);
   const [saved, setSaved] = useState(false);
 
   function acceptView(next: DraftView) {
@@ -80,6 +83,11 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     });
     return () => { active = false; onBusy(false); };
   }, [client, nodeId, onBusy]);
+
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
 
   const baseline = view ? draftTexts(view.draft) : null;
   const changed = draftGroups.filter((group) => texts && texts[group] !== baseline?.[group]);
@@ -103,6 +111,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     setError(null);
     setValidation(null);
     setPreview(null);
+    setDiff(null);
   }
   function finish() { setPending(null); onBusy(false); }
   async function reload() {
@@ -136,6 +145,14 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     else setError(result.error);
     finish();
   }
+  async function compare() {
+    begin('Comparing saved Draft');
+    const result = await client.diffDraft(nodeId);
+    if (!active.current) return;
+    if (result.ok) setDiff(result.value);
+    else setError(result.error);
+    finish();
+  }
   return (
     <div className="draft-editor">
       <div className="draft-actions">
@@ -143,6 +160,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <button type="button" disabled={!!pending || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
         <button type="button" disabled={!!pending || !view} onClick={validate}>Validate saved Draft</button>
         <button type="button" disabled={!!pending || !view} onClick={compile}>Compile saved Draft</button>
+        <button type="button" disabled={!!pending || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
         <Link className="link-button" to="/deployments">Open explicit Push</Link>
       </div>
       {pending ? <Spinner label={`${pending}…`} /> : null}
@@ -169,6 +187,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
                 setTexts({ ...texts, [group]: event.target.value });
                 setValidation(null);
                 setPreview(null);
+                setDiff(null);
               }} />
             {edits.errors[group] ? <span role="alert" className="draft-edit-error">JSON edit error: {edits.errors[group]}</span> : null}
           </label>)}
@@ -188,6 +207,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <pre className="draft-json" aria-label="Final compiled JSON">{jsonText(preview.json)}</pre>
         <details><summary>Complete compiler result, maps, warnings, validation and trace</summary><pre className="draft-json">{jsonText(preview)}</pre></details>
       </section> : null}
+      {diff ? <DraftDiffPanel diff={diff} /> : null}
     </div>
   );
 }

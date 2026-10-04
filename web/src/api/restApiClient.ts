@@ -13,7 +13,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
+  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -303,6 +303,44 @@ function isDraftCompilation(value: unknown): value is DraftCompilation {
     isObject(value.trace);
 }
 
+function isDraftChange(value: unknown): value is DraftChange {
+  if (!isObject(value) || typeof value.path !== 'string') return false;
+  const before = Object.hasOwn(value, 'before');
+  const after = Object.hasOwn(value, 'after');
+  return value.operation === 'add' ? !before && after
+    : value.operation === 'remove' ? before && !after
+    : value.operation === 'replace' && before && after;
+}
+
+function isDraftBusinessChange(value: unknown): value is DraftBusinessChange {
+  if (!isObject(value) || typeof value.section !== 'string' ||
+      !['core', 'raw_patch', 'inbounds', 'outbounds', 'bindings', 'clients'].includes(value.section)) return false;
+  const hasID = Object.hasOwn(value, 'object_id');
+  const objectFields = value.section === 'bindings' || value.section === 'clients' ||
+    ((value.section === 'inbounds' || value.section === 'outbounds') && value.path !== '/order');
+  return (objectFields ? hasID && isNonEmptyString(value.object_id) : !hasID) && isDraftChange(value);
+}
+
+function isDiffVersion(value: unknown): boolean {
+  return (typeof value === 'number' || isLosslessNumber(value)) && /^[1-9]\d*$/.test(String(value));
+}
+
+function isDraftDiff(value: unknown, nodeId: string): value is DraftDiff {
+  if (!isObject(value) || value.node_id !== nodeId || !isObject(value.current) ||
+      value.current.node_id !== nodeId || !isDiffVersion(value.current.draft_version) ||
+      !isTimestamp(value.current.updated_at) || !Array.isArray(value.business_changes) ||
+      !value.business_changes.every(isDraftBusinessChange) || !Array.isArray(value.json_changes) ||
+      !value.json_changes.every(isDraftChange)) return false;
+  if (value.status === 'no_applied_revision') {
+    return value.applied === null && value.changed === null &&
+      value.business_changes.length === 0 && value.json_changes.length === 0;
+  }
+  return value.status === 'compared' && isObject(value.applied) && value.applied.node_id === nodeId &&
+    isNonEmptyString(value.applied.revision_id) && isDiffVersion(value.applied.draft_version) &&
+    isTimestamp(value.applied.created_at) && typeof value.changed === 'boolean' &&
+    value.changed === (value.business_changes.length > 0 || value.json_changes.length > 0);
+}
+
 async function draftRequest<T>(
   nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
   accepts: (value: unknown) => value is T, patch?: DraftPatch,
@@ -546,6 +584,10 @@ class RestApiClient implements ApiClient {
 
   compileDraft(nodeId: string): Promise<Result<DraftCompilation>> {
     return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
+  }
+
+  diffDraft(nodeId: string): Promise<Result<DraftDiff>> {
+    return draftRequest(nodeId, '/diff', 'GET', (value): value is DraftDiff => isDraftDiff(value, nodeId));
   }
 
   async resetClientTraffic(clientId: string): Promise<Result<TaskRecord>> {

@@ -30,7 +30,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation,
+  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -204,6 +204,10 @@ class MockApiClient implements ApiClient {
 
   async compileDraft(_nodeId: string): Promise<Result<DraftCompilation>> {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
+  }
+
+  async diffDraft(_nodeId: string): Promise<Result<DraftDiff>> {
+    return err('network', 'unreachable', 'Saved Draft comparison is unavailable from the explicit mock.');
   }
 
   resetClientTraffic(clientId: string) { return unavailableApiClient.resetClientTraffic(clientId); }
