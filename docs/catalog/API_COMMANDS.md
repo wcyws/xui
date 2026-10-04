@@ -24,7 +24,8 @@
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
 | GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21：bodyless/common envelope | C10-F07：同次保存输入对原immutable中心applied；业务和final JSON结构化Diff | PM17；[精确合同](../pm/PM17/workers/draft-applied-diff.md) |
 | POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07；#1789 已接生产HTTP/Task/SSH及applied |
-| GET | `/api/v1/nodes/{id}/revisions` | C02-F23 | C10-F11 | PM17 |
+| GET | `/api/v1/nodes/{id}/revisions` | C02-F23：bodyless/common envelope，安全四字段 RevisionSummary[] | C10-F11：原 typed 历史纯读 | PM17；真实注册及[完整合同](../pm/PM17/workers/revision-restore.md#列表) |
+| POST | `/api/v1/nodes/{id}/draft/restore` | C10-F09 附属 NewResetHandler/HandleResetDraftToRevision，无新 Function ID | C10-F09：GetRevision→四组 PatchDraft→真实新保存 Draft | PM17；[完整合同](../pm/PM17/workers/revision-restore.md#恢复) |
 | POST | `/api/v1/nodes/{id}/revisions/{revision}/rollback` | C02-F24 | C19-F08 | PM07 |
 | GET | `/api/v1/clients` | C02-F25 | C09-F12 | PM04 |
 | POST | `/api/v1/clients` | C02-F26 | C09-F01 | PM04 |

@@ -232,7 +232,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=36") {
+	if !strings.Contains(logs.String(), "route_count=38") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -880,4 +880,42 @@ func (u *routerNodeUpdater) UpdateNode(_ context.Context, nodeID string, patch d
 	u.nodeID = nodeID
 	u.patch = patch
 	return u.updated, nil
+}
+
+type routerRevisionServices struct {
+	ctx                   context.Context
+	nodeID, revisionID    string
+	listCalls, resetCalls int
+}
+
+func (s *routerRevisionServices) ListRevisions(ctx context.Context, nodeID string) ([]domaindrafts.NodeRevision, error) {
+	s.ctx = ctx
+	s.nodeID = nodeID
+	s.listCalls++
+	return []domaindrafts.NodeRevision{}, nil
+}
+func (s *routerRevisionServices) ResetDraftToRevision(ctx context.Context, nodeID, revisionID string) (domaindrafts.Draft, error) {
+	s.ctx = ctx
+	s.nodeID = nodeID
+	s.revisionID = revisionID
+	s.resetCalls++
+	return domaindrafts.Draft{NodeID: nodeID}, nil
+}
+func TestBuildRouterRevisionListAndRestoreExactTarget(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerDraftGetContextKey{}, "restore-context")
+	services := &routerRevisionServices{}
+	router := BuildRouter(Services{RevisionLister: services, DraftResetter: services, SPA: http.HandlerFunc(func(http.ResponseWriter, *http.Request) {})})
+	for _, tc := range []struct{ method, path, body string }{
+		{"GET", "/api/v1/nodes/node%2Falpha%20%3F/revisions", ""},
+		{"POST", "/api/v1/nodes/node%2Falpha%20%3F/draft/restore", `{"revision_id":"opaque/history ?"}`},
+	} {
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest(tc.method, tc.path, strings.NewReader(tc.body)).WithContext(ctx))
+		if w.Code != 200 || services.ctx != ctx || services.nodeID != "node/alpha ?" {
+			t.Fatal("new route must preserve method, exact decoded Node/context")
+		}
+	}
+	if services.listCalls != 1 || services.resetCalls != 1 || services.revisionID != "opaque/history ?" {
+		t.Fatal("new routes must call exactly once with explicit ID")
+	}
 }

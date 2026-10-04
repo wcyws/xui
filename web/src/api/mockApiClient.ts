@@ -30,7 +30,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -190,6 +190,8 @@ class MockApiClient implements ApiClient {
     return ok(clone(mockAvailableKernels));
   }
 
+  listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>> { return unavailableApiClient.listRevisions(nodeId); }
+  restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>> { return unavailableApiClient.restoreDraft(nodeId, revisionId); }
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
   }

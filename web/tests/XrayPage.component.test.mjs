@@ -99,7 +99,7 @@ try {
   };
   await mount();
   assert.deepEqual(calls, [['/api/v1/nodes', { method: 'GET' }]]);
-  await act(async () => { renderer.root.findByType('select').props.onChange({ target: { value: nodeId } }); });
+  await act(async () => { renderer.root.findAllByType('select').find((entry) => !entry.props['aria-label']).props.onChange({ target: { value: nodeId } }); });
   assert.deepEqual(calls[1], [path, { method: 'GET' }]);
   assert.match(markup(), /Draft workspace|Failed to load Xray config|old-applied-id|stable-stat/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
@@ -180,13 +180,13 @@ try {
   deferCompile = true;
   let pendingCompile;
   await act(async () => { pendingCompile = button('Compile saved Draft').props.onClick(); });
-  assert.equal(renderer.root.findByType('select').props.disabled, true);
+  assert.equal(renderer.root.findAllByType('select').find((entry) => !entry.props['aria-label']).props.disabled, true);
   assert.equal(area('core').props.disabled, true);
   assert.equal(button('Save Draft').props.disabled, true);
   await act(async () => { finishCompile(); await pendingCompile; });
   deferCompile = false;
   assert.match(markup(), /Final JSON preview/);
-  assert.equal(renderer.root.findByType('select').props.disabled, false);
+  assert.equal(renderer.root.findAllByType('select').find((entry) => !entry.props['aria-label']).props.disabled, false);
   failCompile = true;
   await click('Compile saved Draft');
   assert.match(markup(), /Profile resolver failed/);

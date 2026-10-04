@@ -110,6 +110,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	)
 	taskLister := domaintasks.NewTaskLister(taskRepository)
 	trafficRepository := storetraffic.NewRepository(deps.DB)
+	patchService := domaindrafts.NewPatchService(draftRepository)
 	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository)
 	registry := domaintasks.NewHandlerRegistry()
 	dispatcher := domaintasks.NewDispatcher(domaintasks.NewTaskRunner(taskRepository, registry))
@@ -167,7 +168,9 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialUpdater:      domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
 		CredentialDeleter:      domaincredentials.NewCredentialDeleter(repository),
 		DraftReader:            domaindrafts.NewGetService(draftRepository, domainclients.NewNodeClientListReader(clientRepository)),
-		DraftPatcher:           domaindrafts.NewPatchService(draftRepository),
+		DraftPatcher:           patchService,
+		RevisionLister:         domaindrafts.NewRevisionListService(draftRepository),
+		DraftResetter:          domaindrafts.NewResetService(draftRepository, patchService),
 		DraftValidator:         domaindrafts.NewValidationService(transactor, draftRepository, clientRepository),
 		DraftCompiler:          previewService,
 		DraftDiffer:            domaindrafts.NewDiffService(previewService, draftRepository),
