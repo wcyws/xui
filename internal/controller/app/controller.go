@@ -159,6 +159,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientReader:           domainclients.NewClientReader(clientRepository),
 		ClientCreator:          domainclients.NewClientCreator(clientRepository),
 		ClientUpdater:          domainclients.NewClientUpdater(transactor, clientRepository),
+		ClientDeleter:          domainclients.NewClientDeleter(transactor, clientRepository),
 		ClientAssigner:         domainclients.NewClientAssigner(clientRepository),
 		CredentialReader:       domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),

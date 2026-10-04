@@ -705,3 +705,9 @@ export interface ClientUpdate {
   client: GlobalClient;
   affected_node_ids: string[];
 }
+
+/** Committed central deletion and its complete prior Binding scope. */
+export interface ClientDeleteReport {
+  client_id: string;
+  affected_node_ids: string[];
+}
