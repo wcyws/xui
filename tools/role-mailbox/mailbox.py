@@ -487,6 +487,11 @@ class Store:
         previous = snapshot(rpc, record['thread_id'])
         if previous['runtime']['type'] == 'active' or (previous['turn'] or {}).get('status') == 'inProgress':
             raise ValueError('Wait for the original turn to end before takeover; do not overlap task executors')
+        if (previous['turn'] or {}).get('status') == 'interrupted':
+            with self.db:
+                self.db.execute('UPDATE roles SET paused=1,pause_reason=? WHERE id=? AND paused=0',
+                                ('native interrupted turn ' + previous['turn']['id'], role))
+            events.cancel_tree(self, role, rpc)
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
         self.remember_runtime(thread_id, rpc.for_thread(thread_id).socket_path)
         # An archived old thread with pending input must be explicitly unarchived

@@ -294,6 +294,26 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(old['queue'], pending)
         self.assertEqual(old['turns'][0]['status'], 'inProgress')
 
+    def test_takeover_preserves_native_stop_before_checker_observes_it(self):
+        self.add_leaves()
+        self.cli('report', '--role', 'W', '--kind', 'checkpoint', '--phase', 'test', '--summary', 'pending result')
+        old = self.servers['root-socket'].threads['child']
+        old['turns'][0]['status'] = 'interrupted'
+        old['status'] = {'type': 'notLoaded'}
+        self.current = 'capi-socket'
+        os.environ['CODEX_THREAD_ID'] = 'successor'
+        result = self.cli('takeover', '--role', 'P', '--thread', 'successor')['role']
+        self.assertEqual(result['paused'], 1)
+        self.assertIn('native interrupted', result['pause_reason'])
+        self.assertEqual(self.cli('attention', '--role', 'P')['state'], 'held')
+        self.assertEqual(self.servers['capi-socket'].threads['successor']['queue'], [])
+        self.assertEqual(old['queue'], [])
+        self.assertEqual(old['turns'][0]['status'], 'interrupted')
+        os.environ['CODEX_THREAD_ID'] = 'W'
+        self.cli('report', '--role', 'W', '--kind', 'decision', '--phase', 'test', '--summary', 'held by inherited pause')
+        self.assertEqual(self.cli('attention', '--role', 'W')['state'], 'held')
+        self.assertEqual(self.servers['capi-socket'].threads['successor']['queue'], [])
+
 
 if __name__ == '__main__':
     unittest.main()
