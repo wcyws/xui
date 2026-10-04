@@ -4,7 +4,11 @@
 
 integrating PM `PM16-1863` 直属 `SUPERVISOR`，任务 [#1863](https://github.com/wcyws/xui/issues/1863) / [tracking #5](https://github.com/wcyws/xui/issues/5)。目标是明确选择当前local已有VLESS/WS或VLESS/gRPC，经完整WS5/gRPC8表单、同一文本与原Save/同库重开/Compile/显式Push实际应用。源基线42eb1420，provider/Reference、Keep/Set/Unset、uint32/int32保存/输出边界已由PM自主冻结，见 [唯一任务](workers/ws-grpc-inbound-form.md)、[PLAN](PLAN.md)与 [Reference](REFERENCE_NOTES.md)。首核actual Sol/max、never/full、自有capi/sudo、assigned唯一branch/HEAD/持久列表匹配。
 
-PM独占唯一detached Worker创建/指导/返修、独立生产终验、唯一PR合并和全资源收口；Worker初始Sol/high，无辅助agent。当前范围冻结，尚未声明新表单交付。原JSON/basic/XHTTP/XMUX/history/restore/Diff保持，不扩协议、安全、出站/Profile；无业务删除授权。#1859/#1861已接受归档，只读复用provider/短包，不唤醒旧Role/重跑运行树。必要current/catalog随本产品PR，永久ownership不变。
+完整WS5/gRPC8表单已接入当前 `texts.inbounds`，身份/Kind只读；Keep/Set/Unset保原presence和numeric token，gRPC负timeout/window保存原值，只有原renderer输出归零。唯一正式Worker以Sol/high交固定提交并自然final，PM独立核七个产品文件、四项公共组件及正常生产构建通过。原JSON/basic/XHTTP/XMUX/history/restore/Diff保持。
+
+PM独立正常Controller嵌入SPA/14生产migrations/SQLite亲验新表单→原Save、实际SQL500保local、同库进程与新页面重开/Compile、原网页显式Push→官方Core两种新连接可用，旧参数与错WS Host拒绝。保存仅Draft变更，Compile只读，零隐式SSH/Apply；身份/Binding/A-B/账本历史/原Bundle保持。完整证据、预备输入及system-manager隔离见 [本题终验](workers/ws-grpc-inbound-form.md#pm-独立验收与交付)。客户端专属字段只声明入站保存/输出。
+
+PM独占唯一Worker验收、唯一PR合并与完整资源收口，最终Git/Role/资源事实取#1863终包；PM原assigned树留Supervisor回收。必要current/catalog与产品同PR，永久ownership不变。其他protocol/transport/security表单、出站/Profile仍后继，无业务删除授权；#1859/#1861旧Role与运行树不唤醒、不重验。
 
 ## 已交已有 VLESS/XHTTP 完整字段表单 #1861
 

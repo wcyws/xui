@@ -6,7 +6,7 @@ PM实核干净只读checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa8
 
 采用WS Host/Path常用、Headers/PROXY/heartbeat高级，gRPC前三常用/五高级，map行输入与明确取消/提交；复用Keep/Set/Unset和lossless局部回写。拒绝schema默认、trim/自动seed、空值剪枝、普通JSON重建、Headers.Host迁移、新依赖；不复制业务代码。string原样、WS uint32/gRPC signed int32按真实表示；现gRPC renderer仅输出归零非正timeout/负window，表单保保存值。
 
-WS hub实际检查Host/规范化Path，PROXY/heartbeat作用于入站；Headers为客户端请求头，legacy Host由Core Build解释不回写Draft。gRPC ServiceName控制service/stream路径，正timeout供server/client keepalive；Authority/MultiMode/PermitWithoutStream/InitialWindowsSize/UserAgent为客户端行为，入站仅保存/输出（server同时注册Tun/TunMulti）。独立证明选WS Host/Path和gRPC ServiceName实际新旧连接，完整输入/保真/最小证据见 [唯一任务](workers/ws-grpc-inbound-form.md)。共享Reference不改，旧运行树不重验。
+WS hub实际检查Host/规范化Path，PROXY/heartbeat作用于入站；Headers为客户端请求头，legacy Host由Core Build解释不回写Draft。gRPC ServiceName控制service/stream路径，正timeout供server/client keepalive；Authority/MultiMode/PermitWithoutStream/InitialWindowsSize/UserAgent为客户端行为，入站仅保存/输出（server同时注册Tun/TunMulti）。PM独立生产证明WS Host/Path和gRPC ServiceName实际新旧连接通过，使用官方自定义 `/after1863/Tun|TunMulti` 路径，全部13字段由新表单保存/编译；gRPC保存IdleTimeout=-17、InitialWindowsSize=-1，原输出为0，未回写Draft。完整输入/保真/实际证明见 [唯一任务](workers/ws-grpc-inbound-form.md#pm-独立验收与交付)。共享Reference不改，旧运行树不重验。
 
 ## 已有 VLESS/XHTTP 完整字段表单 #1861
 

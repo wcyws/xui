@@ -85,3 +85,19 @@ PM单写assignment授权文档：PM16 README/PLAN/WEB/REFERENCE_NOTES/本任务�
 通信 `/work/xui/tools/role-mailbox/role-mailbox`，唯一原箱 `/work/xui/.local/role-mailbox/state.sqlite3`；本人/直接上级如开头。首核actual thread/turn/model/effort/never-full、自有capi HOME/CODEX_HOME/config/auth/sudo、assigned detached/HEAD/独立列表后report status。规则只引 [DELIVERY](../../../core/DELIVERY.md)，操作只引 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)与 [GITHUB](../../../core/GITHUB.md)。重要提醒先attention，逐条handle沿原目标；只等下级自然结束turn不长期wait。普通反证PM原位修订/同步版本，真实跨目标ownership或未授权删除才经PM到Supervisor。
 
 Zcode：两传输表单/同local consumer/实际应用是同一紧密结果，留Codex主线，不拆字段/mock/helper/fixture填队列；PM按current自然核公开状态，Worker不读/管理/等待。
+
+## PM 独立验收与交付
+
+唯一Worker连续提交：冻结0ce86f5c后同步PM v1.1文档48e87a2为e20cf9f7，再交产品8f170bf6138460bc9de99df4928b3d1bea0e95e3；PM仅集成产品为947eb50f7a6c08b0d0c149468fb0f3e604b1fe39，七个产品blob逐一相同。只有allowlist前端新增/必要复用，无API/backend/依赖/lockfile或业务删除；PM自己读完整diff、字段provider、公共consumer，typecheck、正常build-production executable及四公共组件通过。原基础/XHTTP/XMUX/history/restore/Diff与目标/Node/API/pending/迟到响应隔离保持；HTTP模拟证据与以下真实生产终验分开。
+
+PM独立生产固定产品head为947eb50f，证据根 `/work/xui/.local/pm16-ws-grpc-inbound-form-1863-20261004`；新运行树 `runs/r-1543183677`，首轮即通过。正常Controller executable嵌入SPA、14生产migrations/SQLite、真实当前身份/Binding和原Compiler；浏览器没有API拦截或JSON textarea写入，完整13字段只从新实际表单输入，分别提交回原local文本。实际SQL trigger令原Save500，保提交输入/原version/applied、全部14Controller表与Node状态；解除本证明trigger后原Save200只改Document/version/time，三个其他文本组、身份/Binding/A-B/账本历史及原Bundle保持，Compile只读，2.55秒窗口零隐式SSH/Apply。重启正常Controller、同库新页面重开，完整保存值与metadata不变，再走原Validate/Compile。
+
+本次WS保存Host=`after.ws.test`、Path=`/after-1863`、完整Headers、AcceptProxyProtocol=false、HeartbeatPeriod=5；gRPC保存ServiceName=`/after1863/Tun|TunMulti`、Authority、MultiMode=true、IdleTimeout=-17、HealthCheckTimeout=20、PermitWithoutStream=true、InitialWindowsSize=-1和UserAgent。原renderer仅将负IdleTimeout/window输出0，保存值不变；raw patch大整数9007199254740993123保持，官方Core `26.7.28/5ca6f4b` checker通过。
+
+实际新官方Core客户端进程分别证明：Push前两旧参数连接可用、两新参数连接拒绝；原网页显式一次Push202，仅保exact Task `6cc0306ec296237c5990bc467babf9e1`，实际原链SSH/SFTP→CLI/UDS/Agent→Core整体succeeded/applied，revision `05f5c69473bf955cee7b0db40e382301`；网页手动Refresh确认Application completed。Push后WS/gRPC新连接都返回真实marker，旧参数都拒绝，另错WS Host拒绝；实际active JSON完整字段与Compiler一致，仅整体成功推进applied，保存version/time/Document仍保持。`proof/production-first.log`、`runs/r-1543183677/{production-proof,browser-proof,browser-network,completed-task,compiled-after-save}.json`及两完整表单/保存编译/原Push截图保全。
+
+预备输入明示：全新Node/SSH凭据与trust、AgentDB/独立UDS/canonical service/API，当前VLESS身份、两个入站Binding、显式A/B各1GiB、合法decryption/security=none、原成功baseline Push、历史counter/contribution和真实marker。正常生产polling只在短窗口与重启时做隔离安排；Node agent实际运行，systemctl/busctl只以新每Node wrapper/proot隔离宿主，真实Core进程/API/Stats、SSH/SFTP/CLI/UDS链不模拟。只读复用已装工具并复制cache到本新资源，旧fixture/VM/Role不运行。全部本轮服务/客户端/浏览器/Controller证明进程正常关闭，运行DB/bundle/log/profile等完整保留。
+
+客户端Headers、Authority、MultiMode、PermitWithoutStream、window、UserAgent在入站只声明存储/输出，未冒称客户端全部运行语义；本题不证明Bootstrap、宿主systemd、证书、安全/协议参数或出站/Profile。其他protocol/transport/security/Hysteria表单仍后继，无本题获准未完成债。原Reference路径注记反证已PM v1.1同步，Worker首轮测试label作用域失败日志/脚本和最初原turn账号403记录保留；没有产品兜底或重建会话。
+
+实际同Worker thread最新turn `01a106ff-c99a-7360-9844-f8a45ff869e6` completed/error=null、自然final已定向分页读回；初始Sol/high、never/full保持。唯一产品PR、同PR current/catalog、PM review/merge及Workeraccept/archive精确读回/完整资源normal回收终态以 [#1863](https://github.com/wcyws/xui/issues/1863)最终短包为准；PM原assigned树留Supervisor。F04→F05与F05→F07真实调用不变，catalog只改两行获准字段，永久ownership/点数不变。
