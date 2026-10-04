@@ -100,6 +100,8 @@ Zcode 本次 fresh 四工作状态为空；恢复/共享装配/必需依赖同�
 
 由 Worker 随实际完成填写；PM 生产验收与 Git/Role 最终事实在 #1849/#1850 和本任务证据入口记录。
 
+下述启动/交付段保存本次任务事实；代码与文档的当前可用合同以上文为准，最终 Git/Role/资源状态只取原 Issue 终包。
+
 
 ### Worker 实现与验证（2026-10-04）
 
@@ -114,3 +116,17 @@ Zcode 本次 fresh 四工作状态为空；恢复/共享装配/必需依赖同�
 验证：store/drafts、drafts、httpapi/drafts、httpapi包通过；app只运行本次新场景和受影响BuildController/原Draft接线、Diff检查，未重跑旧生产Core fixtures。Web typecheck/build、REST合同、XrayPage、XrayRevisions、现Diff REST/组件均通过；新网页证明为模拟REST seam，不能冒称生产应用成功。
 
 证据统一保留于本cwd `.local/revision-restore-1850/`：STARTED.json、first-integration.log、restore-final-integration.log、go-packages.log、go-app-affected.log、web-typecheck.log、web-build.log、web-rest.log、web-xray.log、web-revisions.log、web-diff.log、reference-checkouts.json、DOCUMENT_HANDOFF.md及最终DELIVERED.json。精确commit顺序/head/范围检查由最终文件及消息箱交付回执引用，不预写PM验收/合并。catalog差异与正确Node只读路径已交PM处理；所有shared/旧资源及新local保全，回收由PM先整体保存后进行。
+
+## PM独立验收与交付
+
+PM 在集成后的产品实现 `b956f1fa213ef20c516c3f26ebd08ea73e329f02` 独立审查实际 diff、同 DB 装配与输入/输出链，运行受影响 Go 包/Controller 检查及 Web typecheck、生产构建、REST 与 Xray/Revisions/Diff 组件检查，均通过。唯一 Worker 的原 turn 已自然 final；消息箱 delivered 不作为自动验收。
+
+新的生产场景使用原 `web/build-production.sh` 产出的正常 `cmd/xpanel-controller` 嵌入 SPA、14 项生产迁移/真实 SQLite；浏览器请求均真实同源，未拦截或模拟 API。准备两条可区分 typed 历史，随后用原 HTTP 更新当前认证、删除另一身份并把当前 Binding 指向历史没有的入站，再由原实际 Push 建立第三条已确认 applied 基线。页面列表安全四字段，明确选版/取消保留四组无效本地 JSON；确认后返回 version4→5、真实保存时间、原 applied，四组来自选定历史。全表比较证明恢复只写 node_drafts，当前身份/凭据/stable stat/Binding、A/B/资格/累计/周期/贡献水位/raw/全部历史和 Task 不变；Node 全表、运行配置/服务/boot 保持，恢复零 SSH command/SFTP upload/Node Apply。
+
+正常 Controller 关闭、重开后，Draft 的 Document/version/time/applied 完全保持。原 Compile 对当前 Binding 缺入站真实 HTTP500；恢复/编译均未修复关联。场景随后显式调用原 assign 修正当前关联，再从原 Deployments 页面显式 Push，202 九字段 queued Task 经真实 SSH/SFTP→CLI/chroot→UDS/RunAgent→官方 Xray `26.7.28/5ca6f4b` 完整成功，手动 exact-ID Refresh 显示 succeeded/applied。新的 revision 与选版历史、其他历史及原 applied 都不同，包含恢复 Document 和当前 UUID/stable stat；原历史不变，被删除身份未复活，实际 Core 配置仅当前认证，当前 VLESS 认证可转发、旧认证被拒绝。保存和后续 applied 更新均未改恢复后的版本与 Document。
+
+最小生产证据：PM `.local/pm17-revision-restore-1849/{independent-acceptance.json,production-proof.json,browser-proof.json,production-proof-run.log}`，完整场景根 `.local/t/r-1563505001/` 含两张页面截图及全部原始输入/数据库/日志；只公开摘要与哈希，不输出 DB/密钥。Worker `.local/revision-restore-1850/` 保留 missing404/错 Node409/实际 SQL trigger 保存失败500无写及原 raw 管理认证/Profile 失败、自证与范围检查。资源最终保存位置、PR exact head/merge、Worker accept/archive、旧212/213承接及215 head 保全在 [#1849](https://github.com/wcyws/xui/issues/1849)/[#1850](https://github.com/wcyws/xui/issues/1850) 终包和 tracking1253 互链。
+
+预备与限制：Node/service、身份/Binding/策略及 typed Draft 是明确场景输入；systemctl/busctl 隔离宿主但执行真实官方 Core，Agent 计量间隔显式一小时以隔离恢复请求的状态窗口，Controller 原生产 polling 未改变。不据此证明 Bootstrap、宿主 systemd 或完整 Node 自治；没有重跑旧全协议/unknown矩阵。首次场景因 fixture PATH 缺 `/usr/sbin/chroot` 无法观察 Node，修正 fixture PATH 后上述新场景通过，首次失败与完整资源保留，未改生产程序。
+
+源/镜像精确 delta 及八条新增、两条移除的直接边保持 Function 数量/永久 ownership/points不变；F09 领域只调 F24/F02，附属 HTTP 才调 DecodeJSON/WriteResult。旧213按 Node 纯读、empty[]、UTC/错误无 partial 成果已承接；旧 revision_number/opaque payload/schema 不适用而不合旧 stack。其远端 head `5cf9d059b299fcd02196bd309c4da9af0658b1a1` 作为 open215的依赖保全，旧树/ref/bundle/VM/shared 均保持。PM07旧任务过时“无 production handler”句保留 owner handoff，不改其代码/文档或重启已 accepted Role。

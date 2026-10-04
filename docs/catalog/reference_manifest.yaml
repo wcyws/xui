@@ -127,14 +127,21 @@ repositories:
   pinned_ref: null
   pinned_commit: null
   license: null
-  checkout_status: checked_out_temporary
-  last_verified: '2026-09-13'
+  checkout_status: verified_read_only
+  last_verified: '2026-10-04'
   verification:
-    verified_at: '2026-08-06'
+    verified_at: '2026-10-04'
     archived: false
     default_branch: main
-    latest_seen_commit: 3883882726b708e8b3984b14152db8595d628c01
-    latest_seen_at: '2026-08-04T09:52:45Z'
+    latest_seen_commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_seen_at: '2026-10-04T06:11:00Z'
+  revision_restore_evidence:
+    document: docs/pm/PM17/REFERENCE_NOTES.md
+    read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [internal/web/service/xray_setting.go, internal/web/service/xray.go, frontend/src/hooks/useXraySetting.ts, internal/web/service/server.go, internal/web/controller/server.go]
+    adopted: explicit saved configuration object, current managed identity assembly and real error propagation
+    rejected: full database restore, credential or ledger rewind, automatic restart, defaults and silent healing
   c01_f12_f18_tx_evidence:
     document: docs/pm/PM04/workers/c01-f12-f18-tx-read.md
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
@@ -218,14 +225,25 @@ repositories:
   pinned_ref: null
   pinned_commit: null
   license: null
-  checkout_status: not_cloned
-  last_verified: null
+  checkout_status: verified_read_only
+  last_verified: '2026-10-04'
   verification:
-    verified_at: '2026-08-06'
+    verified_at: '2026-10-04'
     archived: false
     default_branch: main
-    latest_seen_commit: 01ac1ca58fd21705ec50932a9f2478d4a652d540
-    latest_seen_at: '2026-08-04T02:21:17Z'
+    latest_seen_commit: 79a7542f5929734a67b8bfb5c381261aff0d9584
+    latest_seen_at: '2026-10-04T06:11:00Z'
+  revision_restore_evidence:
+    document: docs/pm/PM17/REFERENCE_NOTES.md
+    panel_read_only_checkout: /work/xui/reference_projects/remnawave__panel
+    panel_commit: 79a7542f5929734a67b8bfb5c381261aff0d9584
+    panel_scope: checkout metadata only; implementation evidence comes from backend
+    backend_repository: remnawave/backend
+    backend_read_only_checkout: /work/xui/reference_projects/remnawave__backend
+    backend_commit: b22970cc88481a7e278b5767721672a18f8b2ada
+    backend_files: [src/modules/config-profiles/config-profile.service.ts, src/modules/users/queries/get-prepared-config-with-users/get-prepared-config-with-users.handler.ts]
+    adopted: configuration separate from identities; runtime assembly reads current managed users
+    rejected: mutable profile as immutable revision history, automatic deployment, template healing and commercial topology
 - id: x-panel
   repository: xeefei/X-Panel
   local_path: reference_projects/xeefei__X-Panel

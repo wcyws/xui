@@ -5,7 +5,7 @@
 合同 v1，产品源基线 `2136b36affa77440b5062458667b80062a400963`；唯一实现 branch `codex/pm16-draft-workspace-1797`，唯一产品 [PR #1798](https://github.com/wcyws/xui/pull/1798)，由 PM 在 #1797/#5 登记。
 Owner/integrating PM `PM16-1797`，直接上级 `SUPERVISOR`；唯一 Worker `WORKER-PM16-1797`，直接上级 `PM16-1797`。目标 [#1797](https://github.com/wcyws/xui/issues/1797)，领域 tracking [#5](https://github.com/wcyws/xui/issues/5)，主线 [#1403](https://github.com/wcyws/xui/issues/1403)。
 
-可验收结果：现有 `/xray` 与 `/nodes/:nodeId/xray` 上选择持久 Node，编辑四组 typed Draft，显式保存并重读，刷新/DB重开保持编辑，显式校验并查看真实 Compiler 最终 JSON。之后可另行进入 `/deployments` 显式 Push。本次是 C29-F04 的生产消费子集，直接消费 C02-F08/F17/F18/F19/F20；完整协议分栏、Client/Binding管理、Diff/Revision/Rollback仍未完成。
+可验收结果：现有 `/xray` 与 `/nodes/:nodeId/xray` 上选择持久 Node，编辑四组 typed Draft，显式保存并重读，刷新/DB重开保持编辑，显式校验并查看真实 Compiler 最终 JSON。之后可另行进入 `/deployments` 显式 Push。本次是 C29-F04 的生产消费子集，直接消费 C02-F08/F17/F18/F19/F20；本旧任务的生产子集不包含完整协议分栏、Client/Binding管理、Diff/Revision/Rollback；当前后继历史列表/恢复消费见文末。
 
 PM assigned `/work/xui/.worktrees/pm16-draft-workspace-1797`。Worker assigned `/work/xui/.worktrees/worker-pm16-draft-workspace-1797`，由 PM 从包含本冻结合同的提交分配 **detached** 工作树；这是当前 DELIVERY 允许的明确模式，不创建第二 branch/PR。Worker 返回小步已验证 commits，由 PM 串行集成到唯一 branch。冻结 exact commit、真实 thread/turn 和配置在 #1797/#5 的启动回执与 PM `.local/pm16-1797/worker-created.json`。
 
@@ -88,3 +88,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 - raw 的外组省略保持原值、`true:null`、`false:null`、`true:value` 均经真实网页序列化→PATCH→SQLite→GET读回；大数、false/0/null保持。空Node GET初始化version1、空列表/Core三空字段/raw false:null，网页显示未配置，不填默认。Task/revision、节点、PM04 Client/Binding、额度策略、usage/watermarks等表与基线逐项相同，applied未变。
 - 审核全部修改均在精确allowlist，无业务代码删除；catalog只改获准字段及五条唯一真实边，CSV/MD镜像、caller/callee和永久ownership已核。丰富协议/Client表单、Diff/Revision/Rollback、Profile provider、Bootstrap/Agent/持续限制/资格同步及unknown现场确认仍由现有owner完成。
 - 持久入口为 PM assigned `.local/pm16-1797/{acceptance.md,production-proof.json,actual-http-records.json,candidate-checks.json,catalog-scope.json}`，浏览器截图/trace、DB重开对照、Controller日志与原Worker证据一并保全；测试Controller与浏览器均已正常关闭。精确merge/Worker accept/archive读回、干净资源回收及迁移入口只登记 [#1797](https://github.com/wcyws/xui/issues/1797)/[#5](https://github.com/wcyws/xui/issues/5) 最终包。
+
+## 当前历史列表与恢复 consumer
+
+后继 [#1849](https://github.com/wcyws/xui/issues/1849) 由 integrating PM17 在原工作区接通 `listRevisions`/`restoreDraft`：安全四字段历史、明确选版/确认、仅 Document 四组按原 F02 新保存，成功回真实 version/time/原 applied；列表/选择/取消/失败保本地文本和选择，成功失效旧 validation/preview/Diff。身份/凭据/Binding、策略账本/原历史保持，恢复不编译/Task/SSH/Apply；后续原显式 Push 新冻结当前身份与恢复 Document，原缺入站/raw 管理认证/Profile 失败不修复。正常 executable 嵌入 SPA/SQLite 的新保存重开及原 Push→真实 Node/官方 Core 新 revision 已由 PM17 独立亲验；完整合同、预备输入/隔离边界及最终 Git/Role/资源入口见 [恢复任务](../../PM17/workers/revision-restore.md#pm独立验收与交付)。本旧任务的原写入范围及证据保留，完整表单/Profile/直接历史 Task 部署仍留后继。

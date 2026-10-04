@@ -8,4 +8,4 @@
 
 恢复只保存 Document，当前身份/Binding、applied、策略与账本保持；保存不承诺可编译，失败沿原真错误。直接历史 Task 部署、完整表单/Profile、自动修复/Push 均不属于本结果。已有 Diff #1837 及其他 provider 只读复用，不恢复 accepted Role；Zcode 无独立合格包。
 
-当前：合同 v1 已冻结，尚未交付本能力。Worker 启动、独立验收及最终 Git/Role/资源事实按 [#1849](https://github.com/wcyws/xui/issues/1849) 回执更新；不预写 merge/accept/archive。
+合同 v1 的实现与 PM 独立正常生产终验均已通过，证据见 [任务](workers/revision-restore.md#pm独立验收与交付)。上述步骤的产品 PR、Git/Role/资源最终事实统一取 [#1849](https://github.com/wcyws/xui/issues/1849) 终包，不在计划复制阶段流水。
