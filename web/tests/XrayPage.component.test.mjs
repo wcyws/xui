@@ -131,7 +131,8 @@ try {
   localInbounds[0].protocol_config.local = parse('9007199254740993124');
   localInbounds[0].protocol_config.decimal = parse('2.370');
   localInbounds.push({ id: 'hy2-existing', tag: 'hy2-old', protocol: 'hysteria2', port: 8443,
-    listen: null, default_outbound_id: null, protocol_config: { version: 2, keep: null } });
+    listen: null, default_outbound_id: null, protocol_config: { version: 2, keep: null },
+    transport: parse('{"Kind":"hysteria","Hysteria":{"Version":2,"UDPIdleTimeout":0,"Masquerade":null}}') });
   localInbounds.push(parse(`{"id":"xhttp-local","tag":"xhttp-current","protocol":"vless","port":7443,
     "transport":{"Kind":"xhttp","XHTTP":{"Mode":"packet-up","Host":"old.host","Path":"/old",
       "XPaddingKey":"kept-obfs","XPaddingObfsMode":false,"SessionIDLength":"+008-+004","ScMaxBufferedPosts":9223372036854775807,
@@ -216,7 +217,7 @@ try {
   const openXHTTP = async () => { await basicChange('Existing local XHTTP inbound', '2'); await click('Edit inbound XHTTP fields'); };
   const changeInDialog = async (dialog, label, value) => {
     await act(async () => { renderer.root.find((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === dialog)
-      .find((entry) => ['input', 'select'].includes(entry.type) && entry.props['aria-label'] === label).props.onChange({ target: { value } }); });
+      .find((entry) => ['input', 'select', 'textarea'].includes(entry.type) && entry.props['aria-label'] === label).props.onChange({ target: { value } }); });
   };
   const xhttpSet = async (name, value, type) => {
     await changeInDialog('Edit inbound XHTTP fields', `${name} action`, 'set');
@@ -348,6 +349,58 @@ try {
   await openTransport(); await transportSet('Host', 'stale-reload'); await click('Reload saved Draft'); assert.equal(transportDialog().length, 0);
   assert.equal(stringify(runtime), runtimeBefore);
   console.log('WS/gRPC form -> same local text -> original REST Save consumer: PASS (HTTP simulated, SQL/Core production acceptance remains PM-owned)');
+  const hysteriaDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound Hysteria fields');
+  const openHysteria = async () => { await basicChange('Existing local Hysteria inbound', '1'); await click('Edit inbound Hysteria fields'); };
+  const hysteriaChange = async (label, value) => { await changeInDialog('Edit inbound Hysteria fields', label, value); };
+  const hysteriaSet = async (name, value) => {
+    if (name !== 'UDPIdleTimeout') await hysteriaChange('Masquerade action', 'use');
+    await hysteriaChange(`${name} action`, 'set'); await hysteriaChange(`${name} value`, value);
+  };
+  const hysteriaBefore = Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map((group) => [group, area(group).props.value]));
+  const beforeHysteriaRequests = calls.length;
+  await openHysteria(); await click('Submit Hysteria to local Draft');
+  assert.equal(area('inbounds').props.value, hysteriaBefore.inbounds);
+  await openHysteria(); await hysteriaSet('UDPIdleTimeout', '31'); await click('Cancel Hysteria edit');
+  assert.equal(area('inbounds').props.value, hysteriaBefore.inbounds);
+  await click('Compile saved Draft');
+  await click('Validate saved Draft');
+  await click('Compare saved Draft with last confirmed applied revision');
+  await openHysteria(); await hysteriaChange('Masquerade action', 'use');
+  for (const [name, value] of Object.entries({ UDPIdleTimeout: '31', Type: 'StRiNg', Content: 'from form\nsecond line\n',
+    StatusCode: '209', Dir: ' /prepared ', URL: 'https://prepared.test/', RewriteHost: 'false', Insecure: 'true' })) await hysteriaSet(name, value);
+  await hysteriaChange('Headers action', 'set'); await click('Add header');
+  await hysteriaChange('Headers key 1', 'X-Form'); await hysteriaChange('Headers value 1', ' body ');
+  await click('Submit Hysteria to local Draft');
+  assert.doesNotMatch(markup(), /Final JSON preview|Model validation failed|No centrally confirmed applied revision/);
+  assert.equal(calls.length, beforeHysteriaRequests + 3); // Only the explicit read actions, never form HTTP.
+  const expectedHysteria = parse(hysteriaBefore.inbounds);
+  expectedHysteria[1].transport.Hysteria.UDPIdleTimeout = parse('31');
+  expectedHysteria[1].transport.Hysteria.Masquerade = { Type: 'StRiNg', Content: 'from form\nsecond line\n', Headers: { 'X-Form': ' body ' },
+    StatusCode: parse('209'), Dir: ' /prepared ', URL: 'https://prepared.test/', RewriteHost: false, Insecure: true };
+  assert.deepEqual(parse(area('inbounds').props.value), expectedHysteria);
+  for (const group of ['outbounds', 'core', 'raw_patch']) assert.equal(area(group).props.value, hysteriaBefore[group]);
+  const hysteriaSubmitted = area('inbounds').props.value, persistedBeforeHysteria = stringify(stored);
+  failSave = true; await click('Save Draft'); failSave = false;
+  assert.equal(area('inbounds').props.value, hysteriaSubmitted);
+  assert.equal(stringify(stored), persistedBeforeHysteria);
+  assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds']);
+  await openHysteria(); await hysteriaSet('Content', 'stale-save'); await click('Save Draft');
+  assert.equal(hysteriaDialog().length, 0);
+  assert.deepEqual(stored.document.inbounds, expectedHysteria);
+  assert.equal(stored.last_applied_revision, 'old-applied-id');
+  await click('Reload saved Draft'); assert.deepEqual(parse(area('inbounds').props.value), expectedHysteria);
+  await click('Compile saved Draft'); assert.equal(calls.at(-1)[1].body, '{}');
+  await openHysteria(); await hysteriaSet('Content', 'stale-basic'); await openBasic(0); await click('Submit to local Draft');
+  assert.equal(hysteriaDialog().length, 0); // An original form no-op also invalidates the Hysteria session.
+  await openHysteria(); await openXHTTP(); await click('Submit XHTTP to local Draft'); assert.equal(hysteriaDialog().length, 0);
+  await openHysteria(); await openTransport(); await click('Submit transport to local Draft'); assert.equal(hysteriaDialog().length, 0);
+  await openHysteria(); await edit('inbounds', area('inbounds').props.value + ' '); assert.equal(hysteriaDialog().length, 0);
+  await openHysteria(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(hysteriaDialog().length, 0);
+  await openHysteria(); await click('Reload saved Draft'); assert.equal(hysteriaDialog().length, 0);
+  await act(async () => renderer.unmount()); await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+  assert.deepEqual(parse(area('inbounds').props.value), expectedHysteria);
+  assert.equal(stringify(runtime), runtimeBefore);
+  console.log('Hysteria form -> same local text -> original REST Save consumer: PASS (HTTP simulated; real SQL/Compile/Core production acceptance remains PM-owned)');
   const savedBasicVersion = Number(stored.draft_version);
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
@@ -473,6 +526,7 @@ try {
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openBasic(0);
@@ -482,6 +536,8 @@ try {
   assert.equal(xhttpDialog().length, 0);
   await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
   assert.equal(transportDialog().length, 0);
+  assert.equal(hysteriaDialog().length, 0);
+  await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   deferSave = true;
@@ -490,6 +546,8 @@ try {
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
   assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
+  assert.equal(basicControl('Existing local Hysteria inbound').props.disabled, true);
+  assert.equal(hysteriaDialog().length, 0);
   assert.equal(transportDialog().length, 0);
   assert.equal(xhttpDialog().length, 0);
   let finishNewRead;
@@ -505,13 +563,15 @@ try {
   deferSave = false;
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
+  await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openTransport(); await transportSet('Host', 'api-stale-transport');
   await openXHTTP(); await xhttpSet('Host', 'api-stale-xhttp');
   await act(async () => { swapClient(restApiClient); });
   assert.equal(basicDialog().length, 0);
   assert.equal(transportDialog().length, 0);
-  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport/);
+  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
+  assert.equal(hysteriaDialog().length, 0);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],
     core: { core_type: '', target_version: '', api_address: '' }, raw_patch: { present: false, value: null } } };

@@ -1,6 +1,6 @@
 import { isLosslessNumber, LosslessNumber, parse, stringify } from 'lossless-json';
 
-export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'headers'; hint?: string };
+export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'headers'; hint?: string; multiline?: boolean };
 export const xhttpGroups: { title: string; fields: FieldDefinition[] }[] = [
   { title: 'Common', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
   { title: 'Padding', fields: [
