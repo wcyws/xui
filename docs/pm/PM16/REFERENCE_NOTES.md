@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 Hysteria2 传输与 masquerade 表单 #1867
+
+PM 实核共享 checkout 干净只读：`MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。实际读 3x-ui `frontend/src/pages/inbounds/form/protocols/hysteria.tsx`、`schemas/protocols/stream/hysteria.ts`、`components/form/HeaderMapEditor.tsx`；Core `infra/conf/transport_method.go` 的完整 Masquerade/HysteriaConfig/Build、`transport/internet/hysteria/hub.go` 的 Listen/ServeHTTP/AuthHTTP/StreamDispatcher。文件 SHA256与版本证据保于本题 `.local/read-reference-catalog.json`。
+
+采用 Version 真实值只读、timeout、Type 与 file/proxy/string 分组、单值 header 行；复用 XUI 现 Keep/Set/Unset 与 lossless local 回写。对象默认保持 absent/null/{}，明确 Use object 复用现成员或建立空对象，Unset 才移除对象；Type/折叠不清字段、不 seed。Content 需多行 string，timeout 为 uint32、status 为 int32，只检输入表示，组合由原后端。固定 Core timeout0 输出60、Type lowercase 分支、string status0 默认200；这些解释不回写 Draft。
+
+拒绝面板开关默认八字段 seed、schema defaults/type 隐藏清值、独有 xForwarded、另一个 transport.Auth、status599 上限、空键剪枝/trim 和普通 JSON 重建，不复制 Reference 业务代码、不引依赖。真实 XUI wire为 `transport.Hysteria.Masquerade` Go-cased 八字段，原 #1865 typed provider与认证独立：PM04 Client/Binding→settings.clients→validator，HTTP/3 masquerade只处理普通/未成功认证请求，TCP StreamDispatcher仍要求auth。目录、上游/TLS由目标 Node 预备，本表单不创建/分发。完整冻结与最小实际应用证明见 [本题](workers/hysteria-inbound-form.md)。
+
 ## 已有 VLESS WebSocket / gRPC 完整传输表单 #1863
 
 PM实核干净只读checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。实读3x-ui `frontend/src/pages/inbounds/form/transport/{ws,grpc}.tsx`、`schemas/protocols/stream/{ws,grpc}.ts`、`components/form/HeaderMapEditor.tsx`；Core `infra/conf/transport_method.go` WS/GRPC Config/Build和 `transport/internet/websocket/{config,hub,connection,dialer}.go`、`grpc/{config,hub,dial}.go`。现provider为WS五与GRPC八Go-cased字段；3x-ui仅三gRPC字段，不能缩减PRODUCT/pinned Core/原provider八字段。

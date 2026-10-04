@@ -1,6 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-[#1865 Hysteria2 入站 masquerade](../PM06/workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)可经原 JSON 工作区 `texts.inbounds` 编辑八个 typed 字段，原 Save/同库重开/Compile/网页显式 Push已由 PM06 在正常嵌入 SPA/新 SQLite 与隔离 Node 独立终验；HTTP/3 string/file/proxy/default实际响应变化，原合法身份隧道保持、错误身份拒绝。无专用 masquerade 表单或新 Web API，现基础/WS/gRPC/XHTTP/XMUX/history/restore/Diff入口与永久 PM16 owner保持。
+## 当前任务：已有 Hysteria2 传输与 masquerade 表单 #1867
+
+integrating PM `PM16-1867` 直属 `SUPERVISOR`，承接 [#1867](https://github.com/wcyws/xui/issues/1867) / [tracking #5](https://github.com/wcyws/xui/issues/5)。用户明确选择已有 Hysteria2/Hysteria，在 timeout/完整 masquerade 八字段表单编辑当前 local typed Draft，经原 Save/同库进程新页面重开/Compile/网页显式 Push 使 HTTP/3 响应真实变化，原合法身份新隧道保持。实际 Version 只读，原全部表单/JSON/history/restore/Diff 保持，不扩 API/backend/认证/TLS/Profile/文件分发/出站。完整输入输出、对象 presence 操作、精确 allowlist 与最小证明见 [唯一任务](workers/hysteria-inbound-form.md)，执行见 [PLAN](PLAN.md)，真实源码取舍见 [Reference](REFERENCE_NOTES.md)。
+
+[#1865 typed provider](../PM06/workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)已 accepted，八字段已沿原生成/保存/应用链可用。PM 实核 assigned 唯一 branch/基线及 Sol/max、never/full、自有 capi/sudo/原邮箱/独立列表，普通技术由真实 provider/Reference 自主冻结；唯一 Worker 用 Sol/high、detached 返回连续提交，无辅助 agent。PM 单写必要 current/catalog并负责独立新生产终验、唯一 PR 和 Worker/全资源收口，整能力及尾项完成才 delivered。旧 accepted Role/fixture/VM 不唤醒、不重验；其他完整协议、安全、出站/Profile 仍后继，无本题债或业务删除授权。
 
 ## 当前能力：已有 VLESS WebSocket / gRPC 完整传输表单 #1863
 
