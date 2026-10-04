@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前能力：已有入站基础编辑 #1855
+
+integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/default_outbound_id 基础表单，经同一份本地 typed Draft、原 Save/重开/Validate/Compile及用户原显式Push交付。精确行为/路径/单写者/最小证据见 [本任务](workers/inbound-basic-form.md)，步骤见 [PLAN](PLAN.md)，实际源码选择见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。唯一正式 Worker `WORKER-PM16-1855` 已由PM创建，实际 Sol/high、never/full、assigned detached冻结版本及独立列表可见，启动回执见 [#1855](https://github.com/wcyws/xui/issues/1855#issuecomment-5977861519)；无辅助agent。
+
+已有基础表单已接入原 Xray 工作区：明确选已有两P0、id/protocol只读，四字段提交只改当前local texts.inbounds；原JSON和高级字段/其他文本保留，取消或无变化不改原文本，缺出站引用保持，相关文本/pending/Node/API改变关闭旧编辑。原Save成功才持久，Validate/Compile只读保存值，原显式Push才应用。PM独立正常Controller嵌入SPA/真实SQLite两P0保存/重开/编译、真实SQL500保输入与全表保全通过；原显式Push后真实VLESS新监听返回路由B、旧监听关闭，Push前旧路由A仍可用。完整协议/transport/security表单仍后继，永久owner不变；精确产品/Role/资源终态统一取 [#1855终包](https://github.com/wcyws/xui/issues/1855)，证据边界见 [任务验收](workers/inbound-basic-form.md#实现与独立验收证据)。
+
 ## Node 持久用量与 A 周期重置 #1831
 
 现Nodes真实选择旁独立NodeTrafficPanel展示四scope原持久值、精确bytes/IEC、原行时间与read_at；Node null和空方向组保持，旧观察不当本次可用值。NodeResetPanel显式bodyless POST，202仅接受；原Task ID手动GET，commit true/false/null与执行事实分列，另行显式刷新用量。无自动poll/retry/Push，失败保A输入和原Task关联，迟到目标响应隔离。PM正常Controller嵌入SPA已验真实成功及已提交但执行unavailable；永久ownership不变，见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。

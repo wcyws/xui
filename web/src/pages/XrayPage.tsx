@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
+import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
@@ -30,6 +31,7 @@ const draftTexts = (draft: NodeDraft): DraftTexts => ({
 
 function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
   const nodes = useNodes();
+  const client = useApiClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const selected = nodes.data?.find((node) => node.id === nodeId);
@@ -50,9 +52,17 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
       </label>
       {nodes.data?.length === 0 ? <EmptyState>No saved nodes.</EmptyState> : null}
       {nodeId && nodes.data && !selected ? <EmptyState>Selected node is not in the saved Node list.</EmptyState> : null}
-      {selected ? <DraftEditor key={selected.id} nodeId={selected.id} onBusy={setBusy} /> : null}
+      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} /> : null}
     </section>
   );
+}
+
+function ApiDraftEditor({ client, nodeId, onBusy }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void }) {
+  const target = useRef({ client, nodeId, key: 0 });
+  if (target.current.client !== client || target.current.nodeId !== nodeId) {
+    target.current = { client, nodeId, key: target.current.key + 1 };
+  }
+  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} />;
 }
 
 function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolean) => void }) {
@@ -118,6 +128,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   async function reload() {
     begin('Reading saved Draft');
     const result = await client.getDraft(nodeId);
+    if (!active.current) return;
     if (result.ok) acceptView(result.value);
     else setError(result.error);
     finish();
@@ -125,6 +136,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   async function save() {
     begin('Saving Draft');
     const result = await client.patchDraft(nodeId, edits.patch);
+    if (!active.current) return;
     if (result.ok && view) {
       acceptView({ ...view, draft: result.value });
       setSaved(true);
@@ -146,6 +158,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   async function validate() {
     begin('Validating saved Draft');
     const result = await client.validateDraft(nodeId);
+    if (!active.current) return;
     if (result.ok) setValidation(result.value);
     else setError(result.error);
     finish();
@@ -153,6 +166,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   async function compile() {
     begin('Compiling saved Draft');
     const result = await client.compileDraft(nodeId);
+    if (!active.current) return;
     if (result.ok) setPreview(result.value);
     else setError(result.error);
     finish();
@@ -164,6 +178,12 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     if (result.ok) setDiff(result.value);
     else setError(result.error);
     finish();
+  }
+  function editGroup(group: DraftGroup, value: string) {
+    setTexts((current) => current ? { ...current, [group]: value } : current);
+    setValidation(null);
+    setPreview(null);
+    setDiff(null);
   }
   return (
     <div className="draft-editor">
@@ -192,16 +212,13 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           <dt>last_applied_revision</dt><dd className="mono">{view.draft.last_applied_revision || 'None confirmed'}</dd>
         </dl>
         <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
+        <InboundBasicEditor inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
             <span>{group}{changed.includes(group) ? ' · unsaved' : ''}</span>
             <textarea aria-label={group} spellCheck={false} disabled={!!pending} value={texts[group]}
-              onChange={(event) => {
-                setTexts({ ...texts, [group]: event.target.value });
-                setValidation(null);
-                setPreview(null);
-                setDiff(null);
-              }} />
+              onChange={(event) => editGroup(group, event.target.value)} />
             {edits.errors[group] ? <span role="alert" className="draft-edit-error">JSON edit error: {edits.errors[group]}</span> : null}
           </label>)}
         </div>

@@ -6326,15 +6326,15 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 现工作区真实历史列表/明确确认仅Document四组恢复为新的中心已保存Draft。 |
-| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 显式GET diff只读后台当前保存输入与本次中心applied原版本，不取未保存文本。 显式bodyless GET安全RevisionSummary[]，明确选revision_id并确认POST draft/restore；恢复可从尚无效的本地四组JSON发起。 |
-| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 Diff含双方出处与业务/最终JSON对象路径增删改、真实无差异/不可比较/失败。 真实历史元数据、明确选择/确认及F09返回新保存Document/version/time/原applied；提示尚待显式Push。 |
+| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 现工作区真实历史列表/明确确认仅Document四组恢复为新的中心已保存Draft。 #1855交已有两P0四字段基础表单消费子集；完整协议/transport/security表单仍后继。 |
+| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 显式GET diff只读后台当前保存输入与本次中心applied原版本，不取未保存文本。 显式bodyless GET安全RevisionSummary[]，明确选revision_id并确认POST draft/restore；恢复可从尚无效的本地四组JSON发起。 当前同一份local typed inbounds/outbounds文本；显式选择已有VLESS/Hysteria2并经C29-F05提交tag/listen/port/default_outbound_id四字段，仍沿原Save/重读/Validate/Compile及原显式Push。 |
+| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 Diff含双方出处与业务/最终JSON对象路径增删改、真实无差异/不可比较/失败。 真实历史元数据、明确选择/确认及F09返回新保存Document/version/time/原applied；提示尚待显式Push。 已有入站基础编辑仅更新local texts.inbounds，保其他三组文本及非编辑字段；原Save返回持久Draft/version/time/原applied，Save不应用。 |
 | Caller / actor | React router/user interaction |
-| Calls | C02-F08;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F23;C10-F09 |
-| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；Client/Binding身份及完整关联子集由C29-F08 /clients提供；本页node_clients仍只读，需用户重新compile，不把旧预览当新绑定。Diff consumer合同见PM17 workers/draft-applied-diff.md：保local文本、大数/缺侧/null；错误/保存/重读/切换清旧结果，中心applied不证明Node现场运行。完整协议分栏/Profile与直接历史Task部署仍未交。 列表/选版/取消/列表或恢复失败保本地四组文本和选择；成功按真实Draft刷新四组与保存出处、保只读node_clients并失效旧validation/preview/Diff。F09附属HTTP consumer仅恢复Document；当前身份/Binding/账本/历史/applied保持，恢复零compile/revision/Task/SSH/Apply。原显式Push新冻结当前身份与恢复Document，缺入站/raw管理认证冲突/Profile错误不自动修复，无自动保存/Push/轮询；切Node隔离旧响应。 |
-| Result / debug | 沿common Result显示backend code/request_id/details；ok:true且valid:false保持配置失败；保存失败保文本、compile失败无假JSON，编辑/保存使旧预览失效。无默认Core/API/Profile、无自动Push/retry/polling；last_applied_revision不证明新编辑已应用。 |
-| Minimal verification | fixed head Web typecheck/build与受影响REST/组件公共行为；PM独立production嵌入SPA→Controller/SQLite/PM04/IR/Compiler浏览器保存/重读/重开/最终JSON，真实失败及RawPatch三态/大数consumer往返；见PM16 draft-workspace-ui任务。 Diff真实嵌入SPA/来源/纯读与关键失败由PM17 #1837独立验收。 本能力正常executable嵌入SPA/SQLite→两历史明确选版/确认/新保存重开→原显式Push/真实SSH-SFTP/Agent/官方Core/新revision确认；相邻失败与保输入seam见PM17 workers/revision-restore.md。 |
-| Worker task | docs/pm/PM17/workers/revision-restore.md |
+| Calls | C02-F08;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F23;C10-F09;C29-F05 |
+| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；Client/Binding身份及完整关联子集由C29-F08 /clients提供；本页node_clients仍只读，需用户重新compile，不把旧预览当新绑定。Diff consumer合同见PM17 workers/draft-applied-diff.md：保local文本、大数/缺侧/null；错误/保存/重读/切换清旧结果，中心applied不证明Node现场运行。完整协议分栏/Profile与直接历史Task部署仍未交。 列表/选版/取消/列表或恢复失败保本地四组文本和选择；成功按真实Draft刷新四组与保存出处、保只读node_clients并失效旧validation/preview/Diff。F09附属HTTP consumer仅恢复Document；当前身份/Binding/账本/历史/applied保持，恢复零compile/revision/Task/SSH/Apply。原显式Push新冻结当前身份与恢复Document，缺入站/raw管理认证冲突/Profile错误不自动修复，无自动保存/Push/轮询；切Node隔离旧响应。 C29-F05与JSON入口共用当前local texts.inbounds；原GET对象不得覆盖尚未保存高级编辑。只替换目标明确变更的四字段，其他字段/入站顺序/大整数token/absent/null/其他组保持，id/protocol只读且无新增/删除/复制/重排。相关inbounds/outbounds手改、目标/Node/API改变及Save/re读/恢复pending使旧表单失效，迟到响应不影响新对象。保存失败保已提交local输入，保存只写Document/version/time，身份/Binding/策略账本/applied/历史保持；用户原显式Push后才应用新监听/默认路由，不引入新API/第二业务源。 |
+| Result / debug | 沿common Result显示backend code/request_id/details；ok:true且valid:false保持配置失败；保存失败保文本、compile失败无假JSON，编辑/保存使旧预览失效。无默认Core/API/Profile、无自动Push/retry/polling；last_applied_revision不证明新编辑已应用。 基础编辑坏inbounds/outbounds文本或选择形状阻止打开并保原文本，缺引用保原值，编辑port检查整数1..65535；同local提交清旧validation/preview/Diff。 |
+| Minimal verification | fixed head Web typecheck/build与受影响REST/组件公共行为；PM独立production嵌入SPA→Controller/SQLite/PM04/IR/Compiler浏览器保存/重读/重开/最终JSON，真实失败及RawPatch三态/大数consumer往返；见PM16 draft-workspace-ui任务。 Diff真实嵌入SPA/来源/纯读与关键失败由PM17 #1837独立验收。 本能力正常executable嵌入SPA/SQLite→两历史明确选版/确认/新保存重开→原显式Push/真实SSH-SFTP/Agent/官方Core/新revision确认；相邻失败与保输入seam见PM17 workers/revision-restore.md。 #1855两P0公共form→同local文本→原Save/Reload、取消/no-op/高级数值absent/null/坏JSON/失败/相关文本/Restore/Node/API/迟到隔离；PM独立正常嵌入SPA/SQLite两P0保存/进程页面重开/原Compile，SQL500保输入及全表保全，原显式Push使真实VLESS新监听/default路由A→B且旧监听关闭，边界见PM16 workers/inbound-basic-form.md。 |
+| Worker task | docs/pm/PM16/workers/inbound-basic-form.md |
 
 ## C29-F05 — `InboundEditor()`
 
@@ -6342,14 +6342,15 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 协议、传输、安全分步表单。 |
-| Input | Inbound schema |
-| Output | UI |
-| Caller / actor | React router/user interaction |
+| Responsibility | 完整目标仍为协议、传输、安全分步表单；当前交已有VLESS/Hysteria2的tag/listen/port/default_outbound_id基础编辑子集，沿同一份local typed Draft和原保存/编译/显式Push。 |
+| Input | C29-F04当前local typed Draft的inbounds/outbounds文本及用户明确选择的已有VLESS/Hysteria2入站；id/tag/protocol实际展示，id/protocol只读。四字段tag/listen/port/default_outbound_id；默认出站候选只来自同local outbounds真实ID/tag/protocol。完整合同见PM16 workers/inbound-basic-form.md。 |
+| Output | 显式Submit to local Draft仅返回修改目标明确变更四字段的lossless inbounds文本给C29-F04原texts；取消/无变化保原文本，未保存且未应用。原Save/GET/Validate/Compile/显式Push全部由既有工作区消费。 |
+| Caller / actor | C29-F04 component/user interaction |
 | Calls | — |
-| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
-| Result / debug | 兼容矩阵动态过滤但不混合命名 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 仅局部UI编辑状态，不持有第二份业务真值；输入当前local inbounds/outbounds，提交仅改目标四字段的明确差异，其他入站/字段/顺序/数值token/absent/null和其他组文本保持。未编辑optional null/absent不补空；明确清空按原provider写空字符串，无变化保原文本。只选已有两P0、id/protocol只读，不新增/删除/复制/重排。缺引用原值保持，候选不给假默认。取消不写local，相关JSON改变/目标切换/pending关闭旧表单。没有HTTP、Save、revision、Task、SSH、Push、F12或Apply直接调用；持久业务真值由C29-F04原Save/PATCH保存，显式Push后应用。完整协议/transport/security/Profile等未交，原JSON/rich/mock/history保留。 |
+| Result / debug | 坏相关JSON/选择字段形状阻止打开/提交并保原文本；只验证编辑port整数1..65535；缺默认引用显示原值不自动选择，重复tag/port/缺Profile/dangling引用/raw冲突沿原后端真错误，不填默认/trim/自动修复。 |
+| Minimal verification | 公共组件覆盖两P0/取消/no-op/四字段精确变更、原高级字段/顺序/opaque ID/大数词法/absent/null保持、当前local outbound/missing/清空、坏JSON形状/相关文本/pending/目标隔离；Xray真实consumer模拟HTTP证明原保存恢复Diff/失败保输入。PM独立正常Controller嵌入SPA/SQLite两P0原Save/重开/Compile、SQL500保全，原显式Push真实VLESS监听及默认routeA→B；仅所述子集，不计完整协议表单。 |
+| Worker task | docs/pm/PM16/workers/inbound-basic-form.md |
 
 
 ## C29-F06 — `OutboundEditor()`
