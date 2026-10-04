@@ -81,6 +81,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `patchDraft(nodeID, patch)` / Xray explicit Save | `PATCH /api/v1/nodes/{encodeURIComponent(nodeID)}/draft` | Database `NodeDraft` with version/time/last_applied_revision |
 | `validateDraft(nodeID)` / Xray explicit Validate | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/validate`, JSON `{}` | Original `valid/findings`; envelope success can mean invalid config |
 | `compileDraft(nodeID)` / Xray explicit Compile preview | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/compile`, JSON `{}` | All twelve backend fields, including final JSON object/maps/validation/trace |
+| `diffDraft(nodeID)` / Xray explicit Compare saved | Bodyless `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/diff` | `DraftDiff`: current/applied provenance, business and final JSON add/remove/replace; compared/changed or no_applied_revision/null; real failures preserved |
 
 Each invocation performs one fetch. GETs are bodyless; only the independent
 Tasks list adds the fixed query above. System requests kernels only after explicit
@@ -231,6 +232,8 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applied-diff.md#pm独立验收与交付) adds an explicit Compare action in the same workspace. It reads saved backend Draft and referenced identities from one CompileFrozen and the original last-confirmed revision. Business and final JSON changes retain exact numbers, missing sides, null and array order; both source Node/version/time and revision ID are shown. Invalid unsaved text is preserved and excluded. No applied baseline is explicitly incomparable; missing history, wrong Node and real compiler errors remain failures. Edits/save/reload/Node switch/new request/error clear the result; pending controls and unmount isolation prevent stale display. The mock and unavailable providers return structured unavailable. This read does not initialize/save Draft, create Task/revision, change applied or prove the live Node state; Profile/history list/rollback remain separate goals.
+
 ## Tech debt (milestone scope)
 
 - Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
@@ -241,8 +244,8 @@ inputs are disclosed and do not prove Bootstrap or Node application.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push
   and exact Task results; its original rich history provider is still unavailable.
-  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Diff/Revision/Rollback and rich logs/stream remain product goals;
-  the separate Xray workspace connects typed JSON editing/save/read/validation/compile only.
+  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Revision/Rollback and rich logs/stream remain product goals;
+  the separate Xray workspace connects typed JSON editing/save/read/validation/compile and saved-to-applied comparison.
 
 See [PM16 current](README.md),
 [Nodes evidence](workers/c29-f02-nodes-page.md),

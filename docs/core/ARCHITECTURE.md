@@ -109,6 +109,8 @@ PM17读取服务依次调用F21 GetOrCreate和F08 ListNodeClients，返回Draft�
 
 PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Services将GET、PATCH、validate与compile接入BuildRouter。GET返回DraftView，PATCH返回真实持久Draft，compile返回完整产物/RawMessage JSON/Trace；编译成功或失败均不保存Draft。PM16的Xray工作区已消费这些接口，编辑中心typed Document的四组并显式保存、重读、校验/编译预览；保留原字段大小写、raw patch三态和数值，不在Web拼最终Xray配置。校验/预览只读后端保存内容，不保存浏览器未提交编辑，不Push或推进applied。具体合同和证据见[PM17](../pm/PM17/README.md)、[PM16](../pm/PM16/workers/draft-workspace-ui.md)、[PM00](../pm/PM00/README.md)与[API目录](../catalog/API_COMMANDS.md)。正常Push/Node Apply/整体回包确认及网页显式Push已交；丢回执有限确认见下述 #1823 链；同源Agent配置传写、完整表单及其他UI缺口只在[STATUS](STATUS.md)维护。
 
+已保存输入对中心确认应用版本的 Diff 复用正常 BuildController 的同 DB preview/repository：一次 `CompileFrozen` 得到 Draft/Bindings/完整Clients/Compiled 和该 Draft 的 LastAppliedRevision；`GetRevision` 从原不可变 NodeRevision 读历史 Frozen，绝不用当前身份重编译历史。`DiffService` 分别比较业务源投影与两份实际 Compiled.JSON，bodyless GET `/api/v1/nodes/{id}/draft/diff` 经原 Xray 工作区显式 Compare 消费；保数值文本、缺侧/null与数组顺序，来源独立显示。Diff不初始化/保存、不创建revision/Task、不推进applied或触发SSH/Push；无applied明确不可比较、历史缺失/错Node/编译失败保真实错误。中心last_applied只说明最后确认，不证明Node此刻运行。精确合同、实际调用边纠正及生产嵌入SPA验收见 [PM17 Diff](../pm/PM17/workers/draft-applied-diff.md#pm独立验收与交付)。
+
 - Web 不直接拼 Xray JSON。
 - REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。
 - Compiler 不连接 SSH。

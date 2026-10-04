@@ -22,7 +22,7 @@
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
-| GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21 | C10-F07 | PM17 |
+| GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21：bodyless/common envelope | C10-F07：同次保存输入对原immutable中心applied；业务和final JSON结构化Diff | PM17；[精确合同](../pm/PM17/workers/draft-applied-diff.md) |
 | POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07；#1789 已接生产HTTP/Task/SSH及applied |
 | GET | `/api/v1/nodes/{id}/revisions` | C02-F23 | C10-F11 | PM17 |
 | POST | `/api/v1/nodes/{id}/revisions/{revision}/rollback` | C02-F24 | C19-F08 | PM07 |
@@ -280,6 +280,14 @@ response data精确为 `node_id/client_id/policy_id/saved/applicability/executio
 - DD启动由C26-F01拥有完整Task编排，resume按持久化阶段续行，安装环境SSH不等于目标系统完成。
 - 共享Bundle包含schema、node、本次配置标识、Core类型/配置与匹配策略；结果含实际配置标识、阶段和真实应用/恢复状态。中心只在真实applied后推进状态。
 - Dashboard `/summary` 当前readiness子集与最终聚合能力分开报告；本目标表不声称任务列表、额度、部署等端到端已实现。
+
+## C02-F21 Draft Diff HTTP 冻结
+
+bodyless GET 的 path 是唯一 Node 目标，无 Document/identity/Core override、不调 DecodeJSON。正常 Controller 同库复用 PreviewService/repository，经 Services.DraftDiffer 注入注册；现 Xray 工作区 `diffDraft(nodeId)` 只发一次显式读取，保本地未保存文本，不自动保存/Push。
+
+200 data 为 `DraftDiff{node_id,status,current,applied,changed,business_changes,json_changes}`。`compared` 有双方 Node/version/历史 revision ID/时间与布尔 changed；`no_applied_revision` 明确 applied/changed null，空数组不代表无差异。变化方向历史→当前，结构化 operation/path/before/after 保 missing/null、大数文本和数组顺序，业务另含 section/object_id。完整字段/比较语义只在 [PM17 task](../pm/PM17/workers/draft-applied-diff.md#diffservice-与两层差异)。
+
+缺 Draft/revision404 NOT_FOUND、错 Node历史409 CONFLICT；generic invalid400/unavailable503、真实编译/私有码沿现common通常500 INTERNAL_ERROR，保request_id/safe details/cause。历史读取不重编译或补全；Diff不初始化/保存、改身份/策略/applied、生成revision/Task或SSH/Push。中心last_applied只证明最后确认，不证明Node此刻运行，当前侧是后端已保存内容而非浏览器未保存文本。
 
 ## 公共 wire 字段
 
