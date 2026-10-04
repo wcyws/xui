@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-04 Role职责与主动交接文档收敛](2026-10-04_ROLE_RESPONSIBILITY_HANDOFF_CONVERGENCE.md)：用户要求独立判断并完成收敛；保留先前过满判断的修正、正反历史样本和采用/拒绝理由。职责取DELIVERY，主动交接取Supervisor route；本次发布与回执见[#1856](https://github.com/wcyws/xui/issues/1856)。
+
 - [2026-10-04 全链跨账号继任](2026-10-04_USER_ACCOUNT_MIGRATION.md)：三种账号情形、默认整链范围与独立工具/文档实施授权；当前规则只取DELIVERY，[实现及验证](https://github.com/wcyws/xui/issues/1847)。
 
 - [2026-10-03 Role重要事件推送与静默监管](2026-10-03_USER_ROLE_EVENT_PUSH.md)：独立实施会话的真实授权原文、批准范围及生产暂停边界；执行只认DELIVERY/操作文档，原实现交付取#1818。
