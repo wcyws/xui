@@ -1,6 +1,6 @@
 # 已有 VLESS WebSocket / gRPC 完整传输表单 — #1863
 
-合同 v1。integrating PM `PM16-1863` 直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM16-1863` 直属 PM。任务 [#1863](https://github.com/wcyws/xui/issues/1863)，tracking [#5](https://github.com/wcyws/xui/issues/5)，涉及 C29-F04/F05，永久 ownership/点数不变。原指派 `/work/xui/.local/supervisor-ws-grpc-form-20261004/assignment.md` 与 Issue 同文，全部适用；本冻结不覆盖上位 current。
+合同 v1.1（仅澄清Reference实际路径/commit写法，行为与allowlist不变）。integrating PM `PM16-1863` 直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM16-1863` 直属 PM。任务 [#1863](https://github.com/wcyws/xui/issues/1863)，tracking [#5](https://github.com/wcyws/xui/issues/5)，涉及 C29-F04/F05，永久 ownership/点数不变。原指派 `/work/xui/.local/supervisor-ws-grpc-form-20261004/assignment.md` 与 Issue 同文，全部适用；本冻结不覆盖上位 current。
 
 PM assigned `/work/xui/.worktrees/pm16-ws-grpc-inbound-form-1863`，唯一产品 branch `codex/pm16-ws-grpc-inbound-form-1863`，源基线 `42eb142072a7ff670adeaefe8d4d8388c5d5320b`。Worker assigned `/work/xui/.worktrees/worker-pm16-ws-grpc-inbound-form-1863`，PM 从含本冻结的提交分配 **detached** 树；返回连续提交，不建第二产品 branch/PR。初始 `gpt-6.1-sol/high`、never/full：provider/Reference与交互已清楚，有界UI用DELIVERY默认档。actual thread/turn/config、冻结commit与独立列表回执取#1863及PM `/work/xui/.local/pm16-ws-grpc-inbound-form-1863-20261004/worker-created.json`。创建自动登记，不再register；无辅助agent。
 
@@ -20,7 +20,7 @@ ID/tag/protocol/transport.Kind只读，不新增/删除/复制/重排入站，�
 
 真实链：C29-F04当前 `texts.inbounds` → C29-F05本表单 → 原 `editGroup('inbounds',...)` → `patchDraft`/C02-F18/C10-F02/F22 → SQLite/GET → C10-F06同次冻结Document/PM04身份Binding → BuildNodeIR/typed VLESS → C17-F02/C14-F06或F07 → 原Compiler → 原显式Push的revision/SSH-SFTP/CLI/UDS/Agent/官方Core。新表单没有直接HTTP、backend validator、最终JSON生成器或第二业务真值。
 
-Reference按 [REFERENCES](../../../core/REFERENCES.md)与 [本题选择](../REFERENCE_NOTES.md)自己实际读，不仅复述PM：只读干净 `/work/xui/reference_projects/MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`，`frontend/src/pages/inbounds/form/transport/{ws,grpc}.tsx`、`schemas/protocols/stream/{ws,grpc}.ts`、`components/form/HeaderMapEditor.tsx`；只读干净 `/work/xui/reference_projects/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`，`infra/conf/transport_method.go` WS/GRPC Config/Build，`transport/internet/websocket/{config,hub,connection,dialer}.go`、`grpc/{config,hub,dial}.go`对应消费。采用分组/map行输入；3x-ui gRPC仅三字段，XUI仍覆盖八字段。不采用默认值/自动seed/trim/清字段、普通JSON重建/新依赖，不复制业务代码，不改共享checkout。
+Reference按 [REFERENCES](../../../core/REFERENCES.md)与 [本题选择](../REFERENCE_NOTES.md)自己实际读，不仅复述PM：只读干净实际目录 `/work/xui/reference_projects/MHSanaei__3x-ui`，HEAD `2730e4d071ae7d05225d44930463fccfa89b630e`，`frontend/src/pages/inbounds/form/transport/{ws,grpc}.tsx`、`schemas/protocols/stream/{ws,grpc}.ts`、`components/form/HeaderMapEditor.tsx`；只读干净实际目录 `/work/xui/reference_projects/Xray-core`，HEAD `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，`infra/conf/transport_method.go` WS/GRPC Config/Build，`transport/internet/websocket/{config,hub,connection,dialer}.go`、`grpc/{config,hub,dial}.go`对应消费。采用分组/map行输入；3x-ui gRPC仅三字段，XUI仍覆盖八字段。不采用默认值/自动seed/trim/清字段、普通JSON重建/新依赖，不复制业务代码，不改共享checkout。
 
 ## 用户交互与保真
 
