@@ -556,7 +556,7 @@ def main():
     parser.add_argument("--db", type=Path, default=project_root() / ".local/role-mailbox/state.sqlite3")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
-    sub.add_parser("migrate", help="Preserve legacy records and pause all legacy roles before enabling event push")
+    sub.add_parser("migrate", help="Add event/runtime schema; pause only pre-event legacy roles")
     p = sub.add_parser('bind-runtime', help='Enroll a legacy project thread from its own App Server; no task or queue changes')
     p.add_argument('--thread', required=True)
     p = sub.add_parser("check", help="One model-free runtime/delivery check")
