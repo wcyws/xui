@@ -99,3 +99,18 @@ Zcode 本次 fresh 四工作状态为空；恢复/共享装配/必需依赖同�
 ## 实现与验证证据
 
 由 Worker 随实际完成填写；PM 生产验收与 Git/Role 最终事实在 #1849/#1850 和本任务证据入口记录。
+
+
+### Worker 实现与验证（2026-10-04）
+
+已实现 production2009 typed 历史纯读、List/Reset服务、两个薄HTTP、原同库Controller/router及现XrayPage明确选版/确认。列表解析UTC后按实际时间降序、ID升序tie，public仅四字段；恢复原样传ID，F24核归属后把四组非nil Patch交F02一次，version/readback/初始化由原保存链承担。没有migration/schema、Compiler/身份/部署、Task/envelope或业务/fallback删除。
+
+网页显式Load/选择/Confirm，取消与失败保四组文本和选择，未完成JSON也可恢复。成功只接返回Draft并保node_clients，旧validation/preview/Diff失效，标明仍需显式Push；切Node后旧列表/恢复响应隔离。新mock/unavailable方法诚实不可用，原rich/mock/snapshot/live-task保持。
+
+实际Reference读取：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/xray_setting.go`、`xray.go` 和 `frontend/src/hooks/useXraySetting.ts`；Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 `config-profile.service.ts` 和 `get-prepared-config-with-users.handler.ts`。采用明确保存/失败传播与运行准备时读取当前身份；不采用模板healing、自动运行/节点更新、默认注入或mutable profile替代历史；无源码复制/pin变更。实际checkout/文件哈希见本cwd `.local/revision-restore-1850/reference-checkouts.json`。
+
+新场景 `TestDraftRevisionRestoreProductionPersistence` 用真实BuildController/14项生产迁移/SQLite创建两个可区分历史，再修改当前身份及Binding，HTTP四字段列表/恢复新保存/readback/同库重开通过。完整表快照证明列表纯读、恢复只改Draft，身份/Binding/A/B/贡献账本/历史/Task保持；missing404/错Node409无写，SQLite trigger实际Save失败500并保持provider code/cause/零值。缺Draft沿F02保存version2。原Compiler用当前UUID，历史缺入站、仅改managed认证的完整raw配置和缺Profile均保持真实失败。原Prepare读取恢复后的保存Document/current身份并产生新的revision；未运行SSH/Node Apply成功，PM负责正常executable嵌入SPA/browser/Core生产亲验。
+
+验证：store/drafts、drafts、httpapi/drafts、httpapi包通过；app只运行本次新场景和受影响BuildController/原Draft接线、Diff检查，未重跑旧生产Core fixtures。Web typecheck/build、REST合同、XrayPage、XrayRevisions、现Diff REST/组件均通过；新网页证明为模拟REST seam，不能冒称生产应用成功。
+
+证据统一保留于本cwd `.local/revision-restore-1850/`：STARTED.json、first-integration.log、restore-final-integration.log、go-packages.log、go-app-affected.log、web-typecheck.log、web-build.log、web-rest.log、web-xray.log、web-revisions.log、web-diff.log、reference-checkouts.json、DOCUMENT_HANDOFF.md及最终DELIVERED.json。精确commit顺序/head/范围检查由最终文件及消息箱交付回执引用，不预写PM验收/合并。catalog差异与正确Node只读路径已交PM处理；所有shared/旧资源及新local保全，回收由PM先整体保存后进行。
