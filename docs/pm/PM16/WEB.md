@@ -232,6 +232,16 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+[PM06 #1859](../PM06/workers/xhttp-inbound-fields.md) extends the backend typed
+XHTTP inbound carrier consumed by this existing JSON workspace. Users edit
+`Transport.XHTTP` and the original separate `XMUX`, then use the same explicit
+Save, Reload, Compile and Deployments Push. Optional authored values and integer
+or range strings retain their presence and JSON type. This is being integrated
+through the existing production path; it adds no Web API or second configuration
+source. Full protocol/transport forms, full outbound XHTTP and Profile sources
+remain later product goals. PM06 owns the capability's independent browser and
+actual Core evidence in the linked task.
+
 The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applied-diff.md#pm独立验收与交付) adds an explicit Compare action in the same workspace. It reads saved backend Draft and referenced identities from one CompileFrozen and the original last-confirmed revision. Business and final JSON changes retain exact numbers, missing sides, null and array order; both source Node/version/time and revision ID are shown. Invalid unsaved text is preserved and excluded. No applied baseline is explicitly incomparable; missing history, wrong Node and real compiler errors remain failures. Edits/save/reload/Node switch/new request/error clear the result; pending controls and unmount isolation prevent stale display. The mock and unavailable providers return structured unavailable. This read does not initialize/save Draft, create Task/revision, change applied or prove the live Node state; Profile/history list/rollback remain separate goals.
 
 ## Tech debt (milestone scope)

@@ -1,17 +1,10 @@
 # C14-F05 — RenderXHTTPSettings(config, side)
 
-- 包含的 Function ID：仅 C14-F05。
-- 输入/输出：`RenderXHTTPSettings(config Config, side Side) (XHTTPSettingsJSON, error)`；`Side` 仅接受
-  `inbound`、`outbound`，输出 typed `XHTTPSettingsJSON`，JSON 字段 `mode`。
-- 主链：先调用 `ValidateTransport(KindXHTTP, config)`；valid 时读取 matching XHTTP arm；空 mode 输出
-  `auto`，其余仅接受 `auto`、`packet-up`、`stream-up`、`stream-one`。当前 typed surface 无 side-specific
-  字段，因此 inbound/outbound 输出相同，但非法 side 必须失败。
-- 错误：settings arm/mode validator failure 或非法 side 均返回 `XHTTPSettingsJSON{}` + typed error；错误必须
-  包含 side、path、validation_code。无 partial output、fallback、retry 或输入修改。
-- 直接关系：C14-F05 → C14-F03；caller 为 C17-F02/F03。
-- 验证：inbound/outbound caller-shaped、空 mode→auto、四个明确合法 mode、validator/side failure、zero output、
-  deterministic/input unchanged；`go test -count=1 ./internal/xraymodel/transport`、同包 race/vet、
-  `go test ./internal/xraymodel/...`、gofmt、`git diff --check`。
+当前有效扩展合同在 [完整 XHTTP 入站任务 #1859](xhttp-inbound-fields.md)。原 #869 只交 Mode 的范围、仅 mode JSON 断言及旧测试数量均为历史，不是完整现代字段能力或本轮验收要求；原 empty mode→auto、validator-before-side、typed零产物错误和 side/path/validation_code 继续保持。C14-F05→C14-F03、C17-F02/F03 consumer 关系不变。
+
+## 原 Mode 交付证据
+
+以下保留 #869 首版独有实现/验证与 lifecycle 证据，描述当时字段面，不覆盖当前任务。
 - GitHub：PM tracking #298；Function Issue #869；唯一 branch
   `pm06/c14-f05-render-xhttp-settings`；唯一产品 PR [#870](https://github.com/wcyws/xui/pull/870) 已合并，
   由同一 branch 创建并关联 #869/#298。
@@ -32,8 +25,7 @@
 - 验证结果：`go test -count=1 ./internal/xraymodel/transport`、
   `go test -race -count=1 ./internal/xraymodel/transport`、`go vet ./internal/xraymodel/transport`、
   `go test ./internal/xraymodel/...` 均通过；`gofmt -l` 无输出；`git diff --check` 通过。
-- 限制/债务：当前 typed surface 无 side-specific 字段，inbound/outbound 有意输出相同；C17-F02/F03 caller、
-  其他 renderer、Bundle/deployment/policy 不在本 Function 内；无新增技术债。
+- 原交付边界：当时 typed surface 仅 Mode，两侧输出相同；C17-F02/F03 caller、其他 renderer、Bundle/deployment/policy 未在 #869 实施。现代字段及生产入站链由上方新任务推进。
 
 ## PM 验收与 lifecycle closeout
 

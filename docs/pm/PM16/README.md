@@ -6,6 +6,8 @@ integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/defa
 
 已有基础表单已接入原 Xray 工作区：明确选已有两P0、id/protocol只读，四字段提交只改当前local texts.inbounds；原JSON和高级字段/其他文本保留，取消或无变化不改原文本，缺出站引用保持，相关文本/pending/Node/API改变关闭旧编辑。原Save成功才持久，Validate/Compile只读保存值，原显式Push才应用。PM独立正常Controller嵌入SPA/真实SQLite两P0保存/重开/编译、真实SQL500保输入与全表保全通过；原显式Push后真实VLESS新监听返回路由B、旧监听关闭，Push前旧路由A仍可用。完整协议/transport/security表单仍后继，永久owner不变；精确产品/Role/资源终态统一取 [#1855终包](https://github.com/wcyws/xui/issues/1855)，证据边界见 [任务验收](workers/inbound-basic-form.md#实现与独立验收证据)。
 
+[#1859](../PM06/workers/xhttp-inbound-fields.md)正在扩展后端 typed XHTTP 入站字段，原 JSON 工作区消费完整 `Transport.XHTTP` 与同级 `XMUX`，仍沿原 Save/Reload/Compile/Deployments 显式 Push。无需新增 Web 入口或最终 JSON 生成器；完整协议/transport/security 表单、完整出站 XHTTP 和 Profile 来源继续保留。integrating PM06 单写本能力直接消费者说明及负责真实保存/重开/应用验收，永久 PM16 owner 不变。
+
 ## Node 持久用量与 A 周期重置 #1831
 
 现Nodes真实选择旁独立NodeTrafficPanel展示四scope原持久值、精确bytes/IEC、原行时间与read_at；Node null和空方向组保持，旧观察不当本次可用值。NodeResetPanel显式bodyless POST，202仅接受；原Task ID手动GET，commit true/false/null与执行事实分列，另行显式刷新用量。无自动poll/retry/Push，失败保A输入和原Task关联，迟到目标响应隔离。PM正常Controller嵌入SPA已验真实成功及已提交但执行unavailable；永久ownership不变，见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。

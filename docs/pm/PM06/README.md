@@ -4,7 +4,7 @@
 
 新 integrating PM `PM06-1859` 承接 [#1859](https://github.com/wcyws/xui/issues/1859) / [tracking #298](https://github.com/wcyws/xui/issues/298)，直属 `SUPERVISOR`。完整字段通过现有 typed Draft 保存/重开、Compile 和用户原显式 Push 到固定官方 Core；不是仅 Mode renderer 或新表单任务。技术冻结与唯一 Worker/路径见 [任务](workers/xhttp-inbound-fields.md)，接续步骤见 [PLAN](PLAN.md)，实际 Reference 见 [说明](REFERENCE_NOTES.md)。本轮产品尚未交付；普通技术自主推进，checkpoint 不作为审批。
 
-本任独占唯一正式 Worker 管理与产品 PR 集成；旧 accepted Session 不恢复。完整出站 XHTTP/downloadSettings、完整协议表单/Profile、独立1856及维护1821/1840/1842不进入本能力；PM assigned 树和全部指定旧资源保留。
+本任独占唯一正式 Worker `WORKER-PM06-1859`（`01a10632-8a69-7eb1-b815-3a45819c149a`，Sol/high/never/full，自有capi），assigned `/work/xui/.worktrees/worker-pm06-xhttp-inbound-fields-1859` detached冻结 `3ad28513`；create/首turn/独立持久列表已核，实际启动回执见 #1859。PM 管理与集成唯一产品 PR；旧 accepted Session 不恢复。完整出站 XHTTP/downloadSettings、完整协议表单/Profile、独立1856及维护1821/1840/1842不进入本能力；PM assigned 树和全部指定旧资源保留。
 
 - 建议波次：Wave 2
 - 范围规模：37 个 Function ID / 108 Function Points
@@ -104,7 +104,7 @@
 
 [Function #1334](https://github.com/wcyws/xui/issues/1334) / [产品 PR #1335](https://github.com/wcyws/xui/pull/1335)，[task](workers/c17-f09-deployment-bundle.md)，[tracking #298](https://github.com/wcyws/xui/issues/298)。[PM 独立验收](https://github.com/wcyws/xui/pull/1335#issuecomment-5748700110) fixed `92a185a69a942b7437a9076e795e3d3650015408`，compiler tree `b6cc4b6352fd7288c8ea72be8015799ecd629396`；四个定向测试与错误表三项通过，真实持久 revision→Bundle wire→Node Inspect/Extract 闭环。
 
-`BuildDeploymentBundle(revisionID string, compiled CompiledNode, policy json.RawMessage) (*bundle.Bundle,error)` 直接组装既有 Bundle v2；metadata、final JSON 与显式 opaque policy 保留，失败 nil 产物并保 cause。不重编译、不读 DB、不生成 ID；缺策略不授权部署。PM07 完整 PrepareDeployment/Push 与 PM10 完整策略仍待其真实依赖，详见下游交接。
+`BuildDeploymentBundle(revisionID string, compiled CompiledNode, policy json.RawMessage) (*bundle.Bundle,error)` 直接组装既有 Bundle v2；metadata、final JSON 与显式 opaque policy 保留，失败 nil 产物并保 cause。不重编译、不读 DB、不生成 ID；缺策略不授权部署。原 C17-F09 的交付不证明应用；当前生产 Prepare/Push/匹配策略的实际消费见下游交接。
 
 C17-F09 的历史 Worker/PM 与原分支已收口，精确自然 final、验收/归档及资源证据取原任务与 tracking；不作为本轮活动 Session、配置或范围限制。
 
@@ -143,7 +143,7 @@ PM17 [C10-F06 / #1264](https://github.com/wcyws/xui/pull/1264) 已在一次短�
 
 PM17 [C10-F06 CompileFrozen / #1328](https://github.com/wcyws/xui/pull/1328)、[C01-F23 / #1329](https://github.com/wcyws/xui/pull/1329) 与 [C10-F08 / #1333](https://github.com/wcyws/xui/pull/1333) 已交付：同次完整 Frozen 可真实持久化为 immutable NodeRevision，F08 生成 ID 并返回 repository 结果。[下游完整示例与最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748622931)。后继 PM07 从同一返回值投影 `revision.RevisionID` 与 `revision.Frozen.Compiled` 给本片，不让 compiler import controller/drafts。
 
-供 PM07 接入的最小调用形状（`preview`/`repository` 使用 PM17 示例中的同一真实 DB/transactor；`policy` 由 caller 显式取得，不从 revision 恢复）：
+现有下游最小调用形状（`preview`/`repository` 使用 PM17 示例中的同一真实 DB/transactor；`policy` 由 caller 显式取得，不从 revision 恢复）：
 
 ```go
 frozen, err := preview.CompileFrozen(ctx, nodeID)
@@ -157,13 +157,13 @@ if err != nil {
 return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compiled, policy)
 ```
 
-此处是下游接入示例，C19-F01 生产编排尚未实现；同次 Compiled.Validation 可供 caller 使用，builder 不另做业务校验。
+此处只展示 builder 的调用形状。当前 C19-F01/Push 已由同库 `BuildController` 实际构造 PreviewService、RevisionService、策略与资格 provider、Bundle 和 Task/SSH；完整生产编排与应用确认见 [PM07](../PM07/workers/center-push-1789.md)。同次 Compiled.Validation 仍由 caller 使用，builder 不另做业务校验。
 
-独立 policy 由 caller 显式传入。现有 collection policy 只有采集 mode/maps，不能证明完整 A/B 额度、到期、用量或资格；PM10 完整状态 provider/策略链仍缺，C09-F08 关系视图不能替代。`nil` 仅表达容器未提供策略，不授权缺所需策略部署或补全放行；C19-F01 待真实策略依赖齐全后推进。精确依据为 [Reviewer](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629)，不把其他 owner 的缺口算成本片实现债。
+独立 policy 由 caller 显式传入。原四字段 collection 只表达采集 mode/maps；当前 PM10 七字段匹配策略、A/B来源与资格同步由真实 provider 提供，不能由 C09-F08 关系视图或 opaque policy 猜测。`nil` 仅表达容器未提供策略，不授权缺所需策略部署或补全放行；字段/运行界限取 [PM10](../PM10/README.md) 与 [PM07生产链](../PM07/workers/center-push-1789.md)。原 [Reviewer](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629) 是当时依赖证据，不再据其旧缺口认定当前 Push 未实现。
 
-实际消费代码：`internal/controller/drafts/{preview,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；PM10 C23-F09 按合同须消费同次 compiled artifact，仍不能称已接通。
+实际消费代码：`internal/controller/drafts/{preview,frozen_compilation,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/deployment/`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；生产 Push 的策略/Bundle 消费同次 frozen compiled artifact。
 
-仍缺真实 Profile provider（有引用时保持真实解析错误）、其余编辑/HTTP/UI 能力、PM03 C07-F06→PM01 N00-F01 同源 Agent 配置传写，以及完整资格策略/N06-F05、Push/Apply 和中心运行确认。完整替换服务已存在不等于全部入口已接入；内部预览与 HTTP 可用不等于节点部署成功。无新增 workaround 债。
+仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、完整出站 XHTTP/downloadSettings 及其他编辑展示。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段在上方新能力任务集成，不重做历史 Apply 或保全 VM。
 
 Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；#291/#1265 的已验收隔离成果不重复接管。#287 只在正常工作产生已接受的新 Reference manifest ID 时判断，本片复用已登记 Reference，没有新增 ID。
 

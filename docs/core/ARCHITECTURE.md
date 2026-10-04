@@ -97,6 +97,8 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
+完整 XHTTP 入站字段在 [#1859](../pm/PM06/workers/xhttp-inbound-fields.md)沿同一条路径接入中：原 `InboundConfig.Transport.XHTTP` 保存 typed 可选字段及 integer/range scalar，同级 `XMUX` 保持唯一来源；Save/GET/CompileFrozen→BuildNodeIR→VLESS typed carrier→完整 RenderXHTTPSettings→CompileInbounds 合成原 XMUX，不再只重组 mode。入站和共享 renderer 保 authored 字段，官方客户端专用值仅声明存储/输出边界，不在入站伪称服务器消费；不按 side/mode 静默删值或回写 Core 默认。原显式 Push 冻结同次产物并创建新 revision，保存/编译仍与应用分开。该能力尚待独立生产验收，不扩完整出站 XHTTP/Relay、DownloadSettings 或新 Web 表单。
+
 PM04 的显式身份创建/按 ID 读取/四字段身份更新/全局删除与完整 Binding assign 已由同库 Controller 装配及 `/clients` 消费；Binding 只经自身 repository 保存节点/入站关联与明确 Enabled，不调用 Draft patch，不隐式创建 B 策略。网页重读中心状态，用户进入原 Xray 工作区显式重新编译；保存、编译和实际 Push 各自独立。
 
 本题同一 transactor/clientRepository 构造 ClientUpdater 注入 Services，router 注册原子四字段 PATCH。更新与全部 Binding 范围读取共用现 WithTx/GetTx/UpdateTx/ListBindingsByClientTx；保存不改稳定 ID/stat/created_at、Binding/A/B 或 applied，不发 SSH/Push。原 Compiler 仍读取真实持久身份；精确接线与证据见 [PM04 #1833](../pm/PM04/workers/client-identity-update.md#pm独立验收与交付)。

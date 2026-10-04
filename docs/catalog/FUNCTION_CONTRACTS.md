@@ -3540,7 +3540,7 @@
 |---|---|
 | Owner | PM17 / Drafts, Revisions & Configuration Workspace |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 一次短事务纯读冻结 Draft/Bindings/Clients，事务结束后按既有 Enabled/显式 InboundIDs/实际协议投影，再各一次 BuildNodeIR→CompileNode。CompilePreview 委托 CompileFrozen 只取 Compiled；精确合同见 PM17 workers/c10-f06-frozen-compilation.md。 |
+| Responsibility | 一次短事务纯读冻结 Draft/Bindings/Clients，事务结束后按既有 Enabled/显式 InboundIDs/实际协议投影，再各一次 BuildNodeIR→CompileNode。CompilePreview 委托 CompileFrozen 只取 Compiled；完整 typed XHTTP 与同级 XMUX 来自同次已保存 Document，精确合同见 PM17 workers/c10-f06-frozen-compilation.md 与 PM06 xhttp-inbound-fields。 |
 | Input | nodeID；NewPreviewService(tx,DraftReader,ClientReader) 注入真实依赖；同一事务读取已保存 typed Draft 和 PM04 bindings/完整 GlobalClient；Core/TargetVersion/APIAddress/RawPatch 来自同次 Document，无 target override |
 | Output | FrozenCompilation{Draft,Bindings,Clients,Compiled}，保留同次源 Document/version、引用身份与完整 CompiledNode（Config/JSON/maps/Warnings/Validation/Trace）；CompilePreview 仅返回其中 Compiled；任何失败零完整结果 |
 | Caller / actor | C02-F20;C19-F01;C10-F07 |
@@ -3688,7 +3688,7 @@
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 在 PM05 父包按同次显式输入复用 neutral 基础与现有 typed builders；完整冻结合同见 PM05 workers/C11-F04.md。 |
+| Responsibility | 在 PM05 父包按同次显式输入复用 neutral 基础与现有 typed builders；完整冻结合同见 PM05 workers/C11-F04.md。XHTTP 完整 carrier 经原 C12-F09 交 Compiler，独立 XMUX 不合并成第二来源。 |
 | Input | NodeBuildInput{Draft ir.NodeDraft; Profiles []ir.Profile; Inbounds []inbound.ResolvedInbound; Outbounds []outbound.ResolvedOutbound}；Draft 为 neutral 配置唯一来源，carrier 以 ID 对齐且只提供 typed 字段/入站 Clients 目录，实际成员由 Draft.ClientRefs 解析；身份由 caller 按入站投影 uuid/hy2_auth |
 | Output | NodeIR{Resolved ir.NodeIR; Inbounds []inbound.InboundIR; Outbounds []outbound.OutboundIR; Warnings []ir.Warning; Validation ir.ValidationReport; NeutralFingerprint string}；任一失败返回零 NodeIR |
 | Caller / actor | C10-F05;C10-F06;C07-F01 |
@@ -3864,9 +3864,9 @@
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 映射 clients、decryption、flow 等。 |
-| Input | VLESS 入站 |
-| Output | InboundIR |
+| Responsibility | 映射 clients、decryption、flow；完整 XHTTP transport carrier 与同级独立 XMUX 经原 typed VLESS 入站交 C17-F02，新 XHTTP map/pointer/range 值隔离调用方输入别名。 |
+| Input | VLESS ResolvedInbound、显式 ClientRefs/投影身份；Transport.XHTTP 完整字段见 PM06 xhttp-inbound-fields，XMUX 仍是同级唯一来源 |
+| Output | InboundIR；完整 typed XHTTP 和原独立 XMUX 透传，不从最终 JSON 反建配置 |
 | Caller / actor | C11-F04 |
 | Calls | C12-F08 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
@@ -4088,14 +4088,15 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 3 |
-| Responsibility | 生成该类型默认值。 |
-| Input | raw/xhttp/ws/grpc/hysteria |
-| Output | TransportConfig |
+| Responsibility | 生成现有 transport typed arm；XHTTP 仅默认 Mode=auto，完整可选字段不预填 Core 默认值；字段/presence 合同见 PM06 xhttp-inbound-fields。 |
+| Input | raw/xhttp/ws/grpc/hysteria；完整 XHTTP typed surface 见 docs/pm/PM06/workers/xhttp-inbound-fields.md |
+| Output | transport.Config；XHTTPSettings 保原 Mode string 与可选 string/bool/map/int32/int64/integer-range scalar；未提供/null 为 unset，显式空/false/0/{} 保留 |
 | Caller / actor | Xray compiler |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 默认值参考目标 Xray/3x-ui |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Result / debug | Core 默认解释不回写 typed Draft；独立 XMUX 不迁入 transport。 |
+| Minimal verification | 旧 Mode-only/default 兼容；完整可选字段与整数/范围 JSON 类型、presence 往返；只验证本次明确行为。 |
+| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
 
 
 ## C14-F02 — `UpdateTransport(config, patch)`
@@ -4120,14 +4121,15 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 范围、互斥、必填检查。 |
-| Input | 类型与配置 |
-| Output | ValidationReport |
+| Responsibility | 保原 kind/arm/mode 与稳定 Code/Path 排序；新增完整 XHTTP 字段的官方范围形状、Host header、placement/method、GET/packet-up、padding/session charset 和 header size 真实约束，不自创 tuning 上限或修复。 |
+| Input | kind 与 transport.Config；XHTTP 精确字段/组合按 PM06 xhttp-inbound-fields 和 pinned Core 5ca6f4b 源码 |
+| Output | transport.ValidationReport{Valid,Findings{Code,Path}}；不改输入，不排序/trim/重写 authored range 或补默认 |
 | Caller / actor | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 如 XMUX maxConcurrency/maxConnections 互斥 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Result / debug | XMUX 互斥仍由 C16-F07/F08 负责；不在 transport 验证中建立第二来源或自动删值。 |
+| Minimal verification | 完整 XHTTP 合法字段与必要官方非法组合、稳定 finding；其他 transport/原 mode 兼容；整数范围端点含逆序/负数及 JSON 形状/溢出。 |
+| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
 
 
 ## C14-F04 — `RenderRawSettings(config)`
@@ -4152,14 +4154,15 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 4 |
-| Responsibility | 输出对应 xhttpSettings；过滤 UI-only 字段。 |
-| Input | XHTTP + inbound/outbound |
-| Output | JSON object |
+| Responsibility | 输出完整 typed xhttpSettings，按 authored presence/JSON scalar 类型保真；empty Mode→auto；合法 inbound/outbound 均保官方统一解析的字段，客户端专属值说明实际消费边界，不静默 pruning。 |
+| Input | transport.Config{Kind:xhttp,XHTTP:*XHTTPSettings} 与 SideInbound/SideOutbound；完整字段/范围/presence 见 PM06 xhttp-inbound-fields |
+| Output | XHTTPSettingsJSON；Core 字段名 host/path/mode/headers、padding、session/seq/uplink、sc、header 控制；未提供可选值省略，显式空/false/0/{} 保留；不含第二 XMUX、downloadSettings、extra 或 UI toggle |
 | Caller / actor | C17-F02;C17-F03 |
 | Calls | C14-F03 |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 区分 inbound/outbound-only 字段 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；新 map/pointer/range 产物与输入隔离；持久化由调用方领域负责。 |
+| Result / debug | 先 ValidateTransport 后 side；xray.transport.xhttp_settings_invalid 保 side/path/validation_code 与零产物；入站 runtime 与仅客户端字段边界见 Reference/task。 |
+| Minimal verification | 完整字段和 presence 两合法 side 输出；旧 empty/four modes 与错误零产物兼容；新 map/pointer 修改产物后输入不变，官方必要非法组合保真实失败。 |
+| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
 
 
 ## C14-F06 — `RenderWebSocketSettings(config)`
@@ -4456,7 +4459,7 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | maxConcurrency/maxConnections 互斥。 |
+| Responsibility | maxConcurrency/maxConnections 互斥。#1859 完整 XHTTP 复用原同级独立 XMUX 与本验证，行为不变。 |
 | Input | XMUX |
 | Output | ValidationReport |
 | Caller / actor | C16-F08 |
@@ -4472,7 +4475,7 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 作为 XHTTP 子对象输出。 |
+| Responsibility | 作为 XHTTP 子对象输出。#1859 由 C17-F02/F03 将原唯一 XMUX 与完整 C14-F05 输出合成，不新建 transport XMUX 来源；行为不变。 |
 | Input | XMUX |
 | Output | JSON object |
 | Caller / actor | C17-F02;C17-F03 |
@@ -4536,14 +4539,15 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 逐入站按 ClientIR.ID 精确连接显式持久统计身份，复用 typed renderer，在同次编译中产生 JSON 与实际身份/成员映射；保留调用方输入和展示 label。 |
+| Responsibility | 逐入站按 ClientIR.ID 精确连接显式持久统计身份，复用 typed renderer，同次生成完整 JSON/实际身份与成员映射；XHTTP 保完整 C14-F05 产物并合成同级唯一 C16-F08 XMUX，保输入和展示 label。 |
 | Input | typed InboundIR 列表；ClientStatIdentity{ClientID, XrayUserStatIdentity}，由调用方从同次冻结完整 PM04 记录投影；生产 PM17 CompilePreview 在同一事务读 Document、bindings、完整凭据与统计身份，C09-F08 仅为独立无凭据视图；Compiler 不读取 DB、不从 label/UUID 生成身份。 |
-| Output | CompiledInbounds{JSON, ClientIdentities, InboundBindings}；JSON 为 []map[string]any，client 映射为 ClientID/CoreEmail 且去重，binding 为 InboundID/Tag/实际 Core Protocol/ClientIDs，均按实际编译顺序。 |
+| Output | CompiledInbounds{JSON, ClientIdentities, InboundBindings}；JSON 为 []map[string]any，client 映射为 ClientID/CoreEmail 且去重，binding 为 InboundID/Tag/实际 Core Protocol/ClientIDs，均按实际编译顺序；XHTTP 不再仅重组 mode+xmux。 |
 | Caller / actor | C17-F01 |
 | Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08 |
 | State / side effect | 只变换传入值/生成产物，不直接落 DB 或 SSH；产物不证明节点 applied，持久化由调用方领域负责。 |
 | Result / debug | 错误包含 inbound_id；缺所需身份/tag、矛盾映射或 renderer 失败均返回零产物，不 fallback/生成/静默跳过。跨入站同 client 使用身份原值；case-fold 冲突只限制同一 VLESS 入站实际用户。 |
-| Minimal verification | 真实 PM04 repository/view → typed inbound → 本次产物；跨入站身份一致、label 独立、输入不变、失败零产物；VLESS/HY2 官方 26.7.28 配置检查，返回 CoreEmail/Tag 驱动 N06-F06→N04-F08 后目标新认证失效而控制用户/未选入站保持。 |
+| Minimal verification | 真实同库 Draft 保存/重开→PM04 身份/Binding→typed inbound→完整 XHTTP+唯一 XMUX/final JSON/maps/trace；renderer 编译必要非法组合零产物、输入别名隔离；保原身份/label/协议合同。PM06 xhttp-inbound-fields 含正常 SPA/原显式 Push/官方 Core 证明边界。 |
+| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
 
 
 ## C17-F03 — `CompileOutbounds(ir)`
@@ -4552,14 +4556,15 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 逐出站编译。 |
+| Responsibility | 逐出站编译；共享 XHTTP renderer 的完整产物与唯一 C16-F08 XMUX 合成，保其他协议/身份/maps/RawPatch；不以本接线放宽 VLESS 出站 RAW+REALITY 限制。 |
 | Input | OutboundIR 列表 |
-| Output | []JSON |
+| Output | []JSON；共享 XHTTP typed IR 的完整 settings+xmux；不代表完整出站 XHTTP/Relay 产品入口已交付 |
 | Caller / actor | C17-F01 |
 | Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 保证唯一 tag |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 共享 typed XHTTP 完整字段/presence+唯一 XMUX 与必要失败零产物；原 VLESS 出站 RAW+REALITY 限制/其他协议保持。 |
+| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
 
 
 ## C17-F04 — `CompileMinimalRouting(ir)`
@@ -6326,9 +6331,9 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 现工作区真实历史列表/明确确认仅Document四组恢复为新的中心已保存Draft。 #1855交已有两P0四字段基础表单消费子集；完整协议/transport/security表单仍后继。 |
-| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 显式GET diff只读后台当前保存输入与本次中心applied原版本，不取未保存文本。 显式bodyless GET安全RevisionSummary[]，明确选revision_id并确认POST draft/restore；恢复可从尚无效的本地四组JSON发起。 当前同一份local typed inbounds/outbounds文本；显式选择已有VLESS/Hysteria2并经C29-F05提交tag/listen/port/default_outbound_id四字段，仍沿原Save/重读/Validate/Compile及原显式Push。 |
-| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 Diff含双方出处与业务/最终JSON对象路径增删改、真实无差异/不可比较/失败。 真实历史元数据、明确选择/确认及F09返回新保存Document/version/time/原applied；提示尚待显式Push。 已有入站基础编辑仅更新local texts.inbounds，保其他三组文本及非编辑字段；原Save返回持久Draft/version/time/原applied，Save不应用。 |
+| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 现工作区真实历史列表/明确确认仅Document四组恢复为新的中心已保存Draft。 #1855交已有两P0四字段基础表单消费子集；完整协议/transport/security表单仍后继。 #1859 原 JSON 工作区消费完整 typed XHTTP 入站字段，仍沿原保存/重读/编译/显式 Push，不增加完整 transport 表单。 |
+| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 显式GET diff只读后台当前保存输入与本次中心applied原版本，不取未保存文本。 显式bodyless GET安全RevisionSummary[]，明确选revision_id并确认POST draft/restore；恢复可从尚无效的本地四组JSON发起。 当前同一份local typed inbounds/outbounds文本；显式选择已有VLESS/Hysteria2并经C29-F05提交tag/listen/port/default_outbound_id四字段，仍沿原Save/重读/Validate/Compile及原显式Push。 InboundConfig.Transport.XHTTP authored 可选字段/整数或范围字符串与同级唯一 XMUX；完整合同见 PM06 xhttp-inbound-fields。 |
+| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 Diff含双方出处与业务/最终JSON对象路径增删改、真实无差异/不可比较/失败。 真实历史元数据、明确选择/确认及F09返回新保存Document/version/time/原applied；提示尚待显式Push。 已有入站基础编辑仅更新local texts.inbounds，保其他三组文本及非编辑字段；原Save返回持久Draft/version/time/原applied，Save不应用。 完整 XHTTP 字段保真进入后端最终 JSON；服务器实际消费与仅客户端字段边界见 PM06 task。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F08;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F23;C10-F09;C29-F05 |
 | State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；Client/Binding身份及完整关联子集由C29-F08 /clients提供；本页node_clients仍只读，需用户重新compile，不把旧预览当新绑定。Diff consumer合同见PM17 workers/draft-applied-diff.md：保local文本、大数/缺侧/null；错误/保存/重读/切换清旧结果，中心applied不证明Node现场运行。完整协议分栏/Profile与直接历史Task部署仍未交。 列表/选版/取消/列表或恢复失败保本地四组文本和选择；成功按真实Draft刷新四组与保存出处、保只读node_clients并失效旧validation/preview/Diff。F09附属HTTP consumer仅恢复Document；当前身份/Binding/账本/历史/applied保持，恢复零compile/revision/Task/SSH/Apply。原显式Push新冻结当前身份与恢复Document，缺入站/raw管理认证冲突/Profile错误不自动修复，无自动保存/Push/轮询；切Node隔离旧响应。 C29-F05与JSON入口共用当前local texts.inbounds；原GET对象不得覆盖尚未保存高级编辑。只替换目标明确变更的四字段，其他字段/入站顺序/大整数token/absent/null/其他组保持，id/protocol只读且无新增/删除/复制/重排。相关inbounds/outbounds手改、目标/Node/API改变及Save/re读/恢复pending使旧表单失效，迟到响应不影响新对象。保存失败保已提交local输入，保存只写Document/version/time，身份/Binding/策略账本/applied/历史保持；用户原显式Push后才应用新监听/默认路由，不引入新API/第二业务源。 |
