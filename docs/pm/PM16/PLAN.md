@@ -8,4 +8,6 @@
 4. PM 完成唯一产品 PR、领域及授权跨域事实/catalog、Issue/tracking；核 Worker 自然 final/completed 后 accept、精确 archive/readback，完整保全新 local/ignored 后 normal 回收。
 5. 全目标和尾项完成后 PM 给 Supervisor delivered 与小资源映射，自然 final；PM 自身归档/回收由 Supervisor 负责。只等下级时自然结束 turn。
 
+实际集成与必要证明已完成：六路径Worker提交已消费，PM亲验同local→正常SPA/SQLite两P0Save/重开/Compile及原显式Push真实监听/routeA→B，SQL500保输入和无隐式Apply。唯一产品与生命周期/完整资源的精确最终事实取 [#1855](https://github.com/wcyws/xui/issues/1855)，不把本计划作阶段流水。
+
 永久 PM16/PM17/PM05/PM06 ownership 保持；没有业务删除授权，无待用户业务决策。后继完整协议/transport/security表单、Profile 和直接历史部署继续明示未交。

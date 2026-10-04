@@ -92,3 +92,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前历史列表与恢复 consumer
 
 后继 [#1849](https://github.com/wcyws/xui/issues/1849) 由 integrating PM17 在原工作区接通 `listRevisions`/`restoreDraft`：安全四字段历史、明确选版/确认、仅 Document 四组按原 F02 新保存，成功回真实 version/time/原 applied；列表/选择/取消/失败保本地文本和选择，成功失效旧 validation/preview/Diff。身份/凭据/Binding、策略账本/原历史保持，恢复不编译/Task/SSH/Apply；后续原显式 Push 新冻结当前身份与恢复 Document，原缺入站/raw 管理认证/Profile 失败不修复。正常 executable 嵌入 SPA/SQLite 的新保存重开及原 Push→真实 Node/官方 Core 新 revision 已由 PM17 独立亲验；完整合同、预备输入/隔离边界及最终 Git/Role/资源入口见 [恢复任务](../../PM17/workers/revision-restore.md#pm独立验收与交付)。本旧任务的原写入范围及证据保留，完整表单/Profile/直接历史 Task 部署仍留后继。
+
+## 当前已有入站基础 consumer
+
+[#1855](inbound-basic-form.md#实现与独立验收证据) 在同一 `texts.inbounds/outbounds` 上接入已有VLESS/Hysteria2四字段基础表单，明确选目标，id/protocol只读，提交只改目标明确字段；非编辑高级子树/大数/absent/null、其他入站和其他三组文本保持，原JSON入口不变。取消无写入，相关文本/pending/目标/API改变失效旧表单；原Save/GET/Validate/Compile以及用户原显式Push复用。正常嵌入SPA/SQLite两P0保存/同库进程页面重开/Compiler消费、实际SQL500保输入全表保全和原Push真实VLESS监听/routeA→B已由PM独立亲验；只有显式Push才应用。完整协议/transport/security表单仍后继，本旧任务合同及历史证明不扩大。

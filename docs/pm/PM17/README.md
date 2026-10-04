@@ -100,6 +100,8 @@
 
 ## 本轮接口交接
 
+新增 [#1855 基础表单consumer](../PM16/workers/inbound-basic-form.md#实现与独立验收证据) 只在原Xray当前local typed Draft上编辑已有两P0的tag/listen/port/default_outbound_id；与原JSON共用同一文本，非编辑字段/大数/absent/null和其他组保持。原PATCH整组保存、GET同库重开、Validate/CompileSaved及显式Push合同不变，保存不写身份/Binding/账本/applied/历史，不新增provider/API。两P0正常嵌入SPA/SQLite保存重开/编译及原Push真实监听/默认路由由integrating PM16独立验；完整协议表单继续后继。
+
 `Repository.ListRevisions`→`NewRevisionListService`→bodyless `GET /api/v1/nodes/{id}/revisions` 返回安全四字段元数据；`POST /api/v1/nodes/{id}/draft/restore` 只接收 `revision_id`，F09 附属 HTTP 调 `NewResetService`，以 F24 核归属后四组交原 F02 保存，返回实际 Draft/version/time/原 applied。`restApiClient.listRevisions/restoreDraft` 已由现 Xray 工作区显式列表/选版/确认消费，列表不是全部已应用历史；missing404、异 Node409、实际保存失败沿原 code/cause，失败保网页四组输入及选择。成功失效旧 validation/preview/Diff，保存不应用；后续原 Push 新冻结当前身份。完整接口、参考及最小证据见 [本结果合同](workers/revision-restore.md)。
 
 `storedrafts.Repository.GetRevision(ctx, revisionID) (drafts.NodeRevision,error)` 纯读原 typed Frozen，无 TxRunner；`drafts.NewDiffService(previewService,draftRepository).DiffAgainstApplied(ctx,nodeID) (drafts.DraftDiff,error)` 只复用一次 CompileFrozen 的完整源和 LastAppliedRevision。实际生产入口 `GET /api/v1/nodes/{id}/draft/diff` 无 body，返回公共 envelope 的 DraftDiff；`restApiClient.diffDraft(nodeId)` 在 `/xray` 或 `/nodes/:nodeId/xray` 的持久 Node 选择后由显式 Compare 按钮调用。业务与最终 JSON 分层展示 applied→saved 的增删改、双方 Node/version/时间与历史 revisionID；中心确认不证明 Node 当前现场。没有 applied 返回200/no_applied_revision/changed=null，缺 Draft/历史404、错Node409、真实编译失败500，不能伪装无差异。完整字段、number/presence和示例以 [唯一合同](workers/draft-applied-diff.md#diffservice-与两层差异) 为准。

@@ -56,4 +56,14 @@ PM独立：正常Controller executable/嵌入SPA/生产SQLite，披露新真实N
 
 ## 实现与独立验收证据
 
-由PM根据实际结果填写；启动、fixed commits、Git/Role与资源最终事实取本次Issue终包，不预写完成状态。
+Worker已自然返回完整集成包，实际连续提交 `f11e38b41682b81ea321c8ea22762c43a54f6865`（父冻结 `a2664340`）由PM集成为 `203785de`。仅六个获准前端路径；本地表单与四组JSON同源，相关文本/pending关闭旧编辑，Node/API remount与原操作active guard隔离迟到响应。公共两P0/no-op/取消/lossless/缺引用/坏JSON/失败/恢复/Diff检查及typecheck、production嵌入SPA构建通过；PM实际复核diff并独立运行两公共组件检查通过。HTTP transport模拟证据与PM亲验生产证明分开记录，不以组件PASS代替生产验收。
+
+生产准备实际核到：VLESS protocol_config仅接受decryption/flow，HY2仅接受version=2；证明脚本最初附加未知payload键被原Compiler拒绝，已在本ignored证明原位纠正为合法protocol payload、现存sockopt字段与raw patch大数/null。产品无自动修复或provider改动，未知/错误本地值仍保持并由原Compiler报错。所述lossless局部payload保全已由组件交互验证；真实Core主路径采用可编译输入，不以坏payload假称成功。
+
+规则同步已实际fetch/read并正常merge #1857 到assigned分支，无Worker在途：唯一Worker最新turn completed/error=null且有final，未为纯文档取版唤醒；小回执见 [#1856](https://github.com/wcyws/xui/issues/1856#issuecomment-5978136649)。普通技术与必要证据组织继续由PM自主。最终生产/PR/Worker与全新资源终态由本次Issue终包引用。
+
+PM实际独立终验 PASS：正常 `web/build-production.sh` 构建Controller并服务嵌入SPA，生产14migrations/SQLite。新隔离Node合法当前Client/双P0 Binding、两真实Freedom marker出站及显式有效A/B、TLS测试证书、原成功基线Push和历史/raw计数是预备输入。浏览器两P0分别改四字段，合法尚未保存protocol/sockopt与另组raw编辑保留；SQL trigger使原PATCH500，四组文本/version/applied及全部14中心表、Node库/runtime/历史bundle/SSH counts保持。移除trigger后的两次原Save仅改Document/version/time，原Validate/Compile消费保存监听/default映射，保存窗2.28秒内零隐式SSH/Apply。
+
+同库正常Controller重启和新页面重开保持四组/version/time/原applied；原Push前旧VLESS监听真实返回 `route-A!`、新监听未开启。用户原Deployments Push接受精确Task，原CLI/UDS/Agent/固定官方Core真实运行后手动Refresh为succeeded/applied，新127.0.0.2端口返回 `route-B!`、旧监听关闭，两P0应用JSON监听/default均一致。身份/Binding/A-B/贡献历史、原bundle字节保持，Draft编辑version/time不被applied更新改变。仅systemctl/busctl新per-node wrappers/proot隔离宿主；SSH/SFTP、sudo chroot CLI、Agent/Core/proc/API及VLESS网络转发真实。未扩大为Bootstrap/宿主systemd/HY2认证runtime/全协议或unknown矩阵；旧fixture/VM未重跑。
+
+最小证据：PM独立两公共组件、原恢复/Diff回归、正常build及 `TestInboundBasicEmbeddedSPAOriginalPush` PASS/10.37秒。终验脚本/attempt日志及全部新资源只在本任务ignored证据根完整保全；具体入口 `.local/pm16-inbound-basic-form-1855/pm-acceptance.md` 与 `.local/t/b-3097690060/{production-proof.json,browser-proof.json}`。唯一产品PR、Issue/tracking、Worker自然final→accept→精确archive读回/全新资源保全/normal回收及PM资源小映射的最终事实统一取 [#1855](https://github.com/wcyws/xui/issues/1855)，不预写merge/生命周期成功。
