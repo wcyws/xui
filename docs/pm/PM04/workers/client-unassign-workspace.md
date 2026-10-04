@@ -73,4 +73,16 @@ Worker所有新 local/ignored（包括自动工具元数据、依赖、产物、
 
 ## Worker 实施证据
 
-待正式 Worker 本人核验并填写。无获准未交债。
+正式 WORKER-PM04-1852 已沿原 thread 完成本合同 Worker allowlist；启动真实元数据在 assigned `.local/pm04-client-unassign-1852/STARTED.json`，actual thread `01a105b4-d183-7a41-a8dc-ce8e1684f6ee`、turn `01a105b4-d24a-70e3-8e02-a63e87a4f88d`、Sol/high、never/full、capi 自有环境与 sudo/独立列表已核。基线 e849c749 含规则231ff513及1848祖先。
+
+已 fetch/read 来源装配 `4cf9179e5840d97c52b7685bff4713e310f3f41d`，本 detached 实际 cherry-pick `6154c92fb5d572254c09dd9c164be73ceab76eb4`，五个 PM-owned 文件未自行修改。Worker backend `cdb920d7` 完成同 DB 单语句精确删除、单次 F20/domain report 及附属 HTTP；随后 Web commit 完成 bodyless 精确 REST 和确认解绑页面。完整连续 fixed commits、逐路径变化、验证命令/日志及最终 HEAD 在 assigned `.local/pm04-client-unassign-1852/DELIVERY.md`。
+
+真实 `TestClientUnassignProductionPersistenceAndCompiler` 和 router encoded path/context/report 已通过并向 PM 发首次集成 checkpoint：真实 SQL 失败保全状态，成功仅少一 Binding，全表身份/其他关联/Draft/applied/原不可变 revision/策略/全部账本历史保持；原 Compiler 仅目标 Node 排除该身份，另一 Node 保持，同 DB 重开一致。独立 store 测试证明 disabled/空入站可删、错复合键/缺失保 sql.ErrNoRows、SQL 失败零 report 且 cause 保留；F06仅调 F20一次，HTTP原 request_id/cause/writer error 与状态映射保持。日志分别 `first-integration.log`、`go-store.log`、`go-affected.log`。
+
+REST 合同、原 ClientsPage 回归、新 ClientUnassign 页面确认/取消/失败和失回包保 identity/Binding/B 编辑、成功真实目标及其他 Node、Node/API/卸载迟到隔离均通过；TypeScript 和生产 build 通过。日志 `web-rest.log`、`web-page.log`、`web-unassign.log`、`typecheck.log`、`build.log`。组件以公开 HTTP fixtures 验证交互，不冒称浏览器/SQLite 持久证明；真实 SQLite/Compiler 由正常 BuildController 集成证明。
+
+实际源码反证：本树 `binding.go` 有 UpsertBinding/scanBinding，没有实现 GetBinding。页面复用真实 DraftView/ListBindingsByNode 读链，没有补 F17 或恢复旧 stack；已给 PM 指明合同点名错误，正文修正归 PM。固定 Reference/旧225实读、采用/拒绝理由在 `REFERENCE.md`，未复制代码或修改共享 Reference。
+
+没有获准未交债。正常 executable 的嵌入 SPA 浏览器及远端真实 Core/原显式 Push 前后认证亲验由 PM 按上文合同独立完成；Worker 不据组件或 Compiler PASS 宣称该能力终验/合并。未删除原业务/fallback/兼容、未新建产品 branch/Issue/PR 或辅助 agent，无自动 SSH/F12/Task/Push。
+
+全部本次 local/ignored 依赖、缓存、产物、工具元数据、临时文件/空目录和 symlink 原值见 assigned `.local/pm04-client-unassign-1852/resources-final.json`；首次快照 `resources-start.json`、小映射 `resource-map.md`。本树完整保留交 PM 保全后 normal 回收，旧资源未动。
