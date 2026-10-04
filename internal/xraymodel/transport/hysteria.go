@@ -19,13 +19,13 @@ var ErrRenderHysteriaSettings = derr.New(CodeRenderHysteriaSettings, "hysteria s
 
 // HysteriaSettingsJSON is the typed Hysteria settings JSON surface.
 type HysteriaSettingsJSON struct {
-	Version        uint32 `json:"version"`
-	UDPIdleTimeout uint32 `json:"udpIdleTimeout"`
+	Version        uint32                  `json:"version"`
+	UDPIdleTimeout uint32                  `json:"udpIdleTimeout"`
+	Masquerade     *HysteriaMasqueradeJSON `json:"masquerade,omitempty"`
 }
 
 // RenderHysteriaSettings validates and renders the typed Hysteria settings
-// for one inbound or outbound side. The current Hysteria surface has no
-// side-specific fields, so both accepted sides produce the same JSON object.
+// for one inbound or outbound side. Masquerade is supported only inbound.
 func RenderHysteriaSettings(config Config, side Side) (HysteriaSettingsJSON, error) {
 	report := ValidateTransport(KindHysteria, config)
 	if !report.Valid {
@@ -35,6 +35,9 @@ func RenderHysteriaSettings(config Config, side Side) (HysteriaSettingsJSON, err
 	if side != SideInbound && side != SideOutbound {
 		return HysteriaSettingsJSON{}, renderHysteriaSettingsError(side, "side", CodeUnsupportedHysteriaSide)
 	}
+	if side == SideOutbound && config.Hysteria.Masquerade != nil {
+		return HysteriaSettingsJSON{}, renderHysteriaSettingsError(side, "config.hysteria.masquerade", CodeUnsupportedHysteriaMasqueradeSide)
+	}
 
 	timeout := config.Hysteria.UDPIdleTimeout
 	if timeout == 0 {
@@ -43,6 +46,7 @@ func RenderHysteriaSettings(config Config, side Side) (HysteriaSettingsJSON, err
 	return HysteriaSettingsJSON{
 		Version:        config.Hysteria.Version,
 		UDPIdleTimeout: timeout,
+		Masquerade:     renderHysteriaMasquerade(config.Hysteria.Masquerade),
 	}, nil
 }
 

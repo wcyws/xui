@@ -8,6 +8,7 @@ import (
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
 
 const (
@@ -65,6 +66,10 @@ func BuildHysteria2InboundIR(inbound ResolvedInbound, clients []ir.GlobalClient)
 		XMUX:               inbound.XMUX,
 		Hysteria2Version:   payload.Version,
 		Clients:            make([]ClientIR, 0, len(clients)),
+	}
+	if inbound.Transport.Hysteria != nil {
+		settings := transport.CloneHysteriaSettings(*inbound.Transport.Hysteria)
+		out.Transport.Hysteria = &settings
 	}
 
 	for i := range clients {
