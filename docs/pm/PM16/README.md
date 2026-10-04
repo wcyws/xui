@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：已有入站基础编辑 #1855
+## 当前能力：已有 VLESS/XHTTP 完整字段表单 #1861
+
+integrating PM `PM16-1861` 直属 `SUPERVISOR`，承接 [#1861](https://github.com/wcyws/xui/issues/1861) / [tracking #5](https://github.com/wcyws/xui/issues/5)。目标是用户明确选择已有 VLESS/XHTTP 入站，在常用/高级表单表达完整27个 XHTTP 字段与原唯一六字段 XMUX，经同一local typed Draft、原Save/同库重开/Compile/显式Push实际应用。原完整provider已由#1859交付，本能力复用它，不再要求手写该段JSON。完整输入输出/presence/数字类型、精确路径与最小证据见 [冻结任务](workers/xhttp-inbound-form.md)，执行见 [PLAN](PLAN.md)，实际源码与取舍见 [Reference](REFERENCE_NOTES.md)。
+
+新表单已接入当前 `texts.inbounds`：只选已有目标，ID/protocol/transport.Kind只读；Keep/Set/Unset不覆盖未编辑null/absent/空/false/0或数值token，XMUX只写同级原来源。完整33字段公共交互、原基础/历史/恢复/Diff与目标/pending隔离通过；原JSON保留。PM独立正常Controller嵌入SPA/14生产migrations/SQLite验证新表单→原Save、真实SQL500保输入、同库进程与页面重开/Compile、原网页显式Push→官方Core新连接成功且旧参数/错session key拒绝，padding/NoSSEHeader实际生效。保存零隐式SSH/Apply，身份/Binding/A-B/账本/历史和原applied保持；客户端专属字段与XMUX仅声明存储/输出。精确证明和预备输入/system-manager隔离见 [独立验收](workers/xhttp-inbound-form.md#pm-独立验收与交付)。
+
+PM独占唯一Worker管理及产品终验/合并；唯一Worker以Sol/high、detached交连续提交并自然final，无辅助agent。完整其他协议/transport/security表单、出站XHTTP/DownloadSettings/Profile仍后继，无业务/fallback删除授权。正式Worker/Git/资源最终事实取#1861，PM原assigned树留Supervisor收口。
+
+## 已交已有入站基础编辑 #1855
 
 integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/default_outbound_id 基础表单，经同一份本地 typed Draft、原 Save/重开/Validate/Compile及用户原显式Push交付。精确行为/路径/单写者/最小证据见 [本任务](workers/inbound-basic-form.md)，步骤见 [PLAN](PLAN.md)，实际源码选择见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。唯一正式 Worker `WORKER-PM16-1855` 已由PM创建，实际 Sol/high、never/full、assigned detached冻结版本及独立列表可见，启动回执见 [#1855](https://github.com/wcyws/xui/issues/1855#issuecomment-5977861519)；无辅助agent。
 

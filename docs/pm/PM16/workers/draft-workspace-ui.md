@@ -96,3 +96,5 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前已有入站基础 consumer
 
 [#1855](inbound-basic-form.md#实现与独立验收证据) 在同一 `texts.inbounds/outbounds` 上接入已有VLESS/Hysteria2四字段基础表单，明确选目标，id/protocol只读，提交只改目标明确字段；非编辑高级子树/大数/absent/null、其他入站和其他三组文本保持，原JSON入口不变。取消无写入，相关文本/pending/目标/API改变失效旧表单；原Save/GET/Validate/Compile以及用户原显式Push复用。正常嵌入SPA/SQLite两P0保存/同库进程页面重开/Compiler消费、实际SQL500保输入全表保全和原Push真实VLESS监听/routeA→B已由PM独立亲验；只有显式Push才应用。完整协议/transport/security表单仍后继，本旧任务合同及历史证明不扩大。
+
+[#1861](xhttp-inbound-form.md#pm-独立验收与交付)在同一 `texts.inbounds` 上增加已有VLESS/XHTTP27字段与原唯一XMUX6字段的常用/高级表单，Keep/Set/Unset仅提交明确字段差异。原JSON、基础、历史/恢复/Diff与后端Save/Compile/显式Push保持；PM独立新生产SPA/SQLite的表单保存/失败保输入/重开及原Push实际新XHTTP连接已通过，客户端专属字段与XMUX仍只声明存储/输出。

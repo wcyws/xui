@@ -6331,15 +6331,17 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 现工作区真实历史列表/明确确认仅Document四组恢复为新的中心已保存Draft。 #1855交已有两P0四字段基础表单消费子集；完整协议/transport/security表单仍后继。 #1859 原 JSON 工作区消费完整 typed XHTTP 入站字段，仍沿原保存/重读/编译/显式 Push，不增加完整 transport 表单。 |
-| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 显式GET diff只读后台当前保存输入与本次中心applied原版本，不取未保存文本。 显式bodyless GET安全RevisionSummary[]，明确选revision_id并确认POST draft/restore；恢复可从尚无效的本地四组JSON发起。 当前同一份local typed inbounds/outbounds文本；显式选择已有VLESS/Hysteria2并经C29-F05提交tag/listen/port/default_outbound_id四字段，仍沿原Save/重读/Validate/Compile及原显式Push。 InboundConfig.Transport.XHTTP authored 可选字段/整数或范围字符串与同级唯一 XMUX；完整合同见 PM06 xhttp-inbound-fields。 |
-| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 Diff含双方出处与业务/最终JSON对象路径增删改、真实无差异/不可比较/失败。 真实历史元数据、明确选择/确认及F09返回新保存Document/version/time/原applied；提示尚待显式Push。 已有入站基础编辑仅更新local texts.inbounds，保其他三组文本及非编辑字段；原Save返回持久Draft/version/time/原applied，Save不应用。 完整 XHTTP 字段保真进入后端最终 JSON；服务器实际消费与仅客户端字段边界见 PM06 task。 |
+| Responsibility | 入站、出站、客户端、transport/security分栏为完整目标；本次生产子集在现有Xray路由提供真实Node选择、四组typed JSON编辑、显式保存重读、真实校验与最终JSON编译预览。 现工作区真实历史列表/明确确认仅Document四组恢复为新的中心已保存Draft。 #1855交已有两P0四字段基础表单消费子集；完整协议/transport/security表单仍后继。 #1859 原 JSON 工作区消费完整 typed XHTTP 入站字段，仍沿原保存/重读/编译/显式 Push，不增加完整 transport 表单。 #1861在当前local文本挂已有VLESS/XHTTP完整27字段及原唯一XMUX6字段常用/高级表单，原JSON/基础/历史/恢复/Diff与后端保存编译Push不改；只交该transport表单子集。 |
+| Input | 真实持久Node选择；GET DraftView及四组typed Document；用户显式编辑/保存/重读/validate/compile；完整消费合同见PM16 workers/draft-workspace-ui.md。 显式GET diff只读后台当前保存输入与本次中心applied原版本，不取未保存文本。 显式bodyless GET安全RevisionSummary[]，明确选revision_id并确认POST draft/restore；恢复可从尚无效的本地四组JSON发起。 当前同一份local typed inbounds/outbounds文本；显式选择已有VLESS/Hysteria2并经C29-F05提交tag/listen/port/default_outbound_id四字段，仍沿原Save/重读/Validate/Compile及原显式Push。 InboundConfig.Transport.XHTTP authored 可选字段/整数或范围字符串与同级唯一 XMUX；完整合同见 PM06 xhttp-inbound-fields。 新XHTTP表单只取当前local texts.inbounds，明确已有protocol=vless/transport.Kind=xhttp目标、27 Go-cased XHTTP字段与同级xmux六字段，Keep/Set/Unset及精确类型/presence见PM16 xhttp-inbound-form；身份和transport.Kind只读。 |
+| Output | 真实Draft工作区子集：中心持久版本/时间与只读node_clients、模型valid/findings、后端完整最终JSON/config/maps/warnings/validation/trace；保存/预览不表示节点应用。 Diff含双方出处与业务/最终JSON对象路径增删改、真实无差异/不可比较/失败。 真实历史元数据、明确选择/确认及F09返回新保存Document/version/time/原applied；提示尚待显式Push。 已有入站基础编辑仅更新local texts.inbounds，保其他三组文本及非编辑字段；原Save返回持久Draft/version/time/原applied，Save不应用。 完整 XHTTP 字段保真进入后端最终 JSON；服务器实际消费与仅客户端字段边界见 PM06 task。 新表单只回写目标明确XHTTP/XMUX差异到同texts.inbounds，其他三组文本保持；原Save500保输入，原显式Push成功后才应用新host/path/padding/session等参数。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F08;C02-F17;C02-F18;C02-F19;C02-F20;C02-F21;C02-F23;C10-F09;C29-F05 |
-| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；Client/Binding身份及完整关联子集由C29-F08 /clients提供；本页node_clients仍只读，需用户重新compile，不把旧预览当新绑定。Diff consumer合同见PM17 workers/draft-applied-diff.md：保local文本、大数/缺侧/null；错误/保存/重读/切换清旧结果，中心applied不证明Node现场运行。完整协议分栏/Profile与直接历史Task部署仍未交。 列表/选版/取消/列表或恢复失败保本地四组文本和选择；成功按真实Draft刷新四组与保存出处、保只读node_clients并失效旧validation/preview/Diff。F09附属HTTP consumer仅恢复Document；当前身份/Binding/账本/历史/applied保持，恢复零compile/revision/Task/SSH/Apply。原显式Push新冻结当前身份与恢复Document，缺入站/raw管理认证冲突/Profile错误不自动修复，无自动保存/Push/轮询；切Node隔离旧响应。 C29-F05与JSON入口共用当前local texts.inbounds；原GET对象不得覆盖尚未保存高级编辑。只替换目标明确变更的四字段，其他字段/入站顺序/大整数token/absent/null/其他组保持，id/protocol只读且无新增/删除/复制/重排。相关inbounds/outbounds手改、目标/Node/API改变及Save/re读/恢复pending使旧表单失效，迟到响应不影响新对象。保存失败保已提交local输入，保存只写Document/version/time，身份/Binding/策略账本/applied/历史保持；用户原显式Push后才应用新监听/默认路由，不引入新API/第二业务源。 |
+| State / side effect | 仅维护UI编辑/查询状态，GET返回完整DraftView，PATCH仅显式变更的inbounds/outbounds/core/raw_patch整组替换；RawPatch presence/null/value与number文本、typed原字段/大小写/引用保持。node_clients只读；validate/compile固定POST{}只读已保存配置，不造源version绑定、不写revision/Task/applied/身份/策略。旧rich/mock业务保留，新工作区不被unavailable遮挡；Client/Binding身份及完整关联子集由C29-F08 /clients提供；本页node_clients仍只读，需用户重新compile，不把旧预览当新绑定。Diff consumer合同见PM17 workers/draft-applied-diff.md：保local文本、大数/缺侧/null；错误/保存/重读/切换清旧结果，中心applied不证明Node现场运行。完整协议分栏/Profile与直接历史Task部署仍未交。 列表/选版/取消/列表或恢复失败保本地四组文本和选择；成功按真实Draft刷新四组与保存出处、保只读node_clients并失效旧validation/preview/Diff。F09附属HTTP consumer仅恢复Document；当前身份/Binding/账本/历史/applied保持，恢复零compile/revision/Task/SSH/Apply。原显式Push新冻结当前身份与恢复Document，缺入站/raw管理认证冲突/Profile错误不自动修复，无自动保存/Push/轮询；切Node隔离旧响应。 C29-F05与JSON入口共用当前local texts.inbounds；原GET对象不得覆盖尚未保存高级编辑。基础表单只替换目标明确变更的四字段，其他字段/入站顺序/大整数token/absent/null/其他组保持，id/protocol只读且无新增/删除/复制/重排。相关inbounds/outbounds手改、目标/Node/API改变及Save/re读/恢复pending使旧表单失效，迟到响应不影响新对象。保存失败保已提交local输入，保存只写Document/version/time，身份/Binding/策略账本/applied/历史保持；用户原显式Push后才应用新监听/默认路由，不引入新API/第二业务源。 XHTTP表单Keep完全不写、Set保string/bool/map/int32或range-text/int64、Unset仅移除选定键；不剪null/空/false/0、丢大数或按Mode/obfs清值。XMUX只同级原来源，不自动消互斥或默认seed；相关inbounds/目标/Node/API/pending失效旧编辑，其他local组独立，提交沿editGroup清旧validation/preview/Diff。 |
 | Result / debug | 沿common Result显示backend code/request_id/details；ok:true且valid:false保持配置失败；保存失败保文本、compile失败无假JSON，编辑/保存使旧预览失效。无默认Core/API/Profile、无自动Push/retry/polling；last_applied_revision不证明新编辑已应用。 基础编辑坏inbounds/outbounds文本或选择形状阻止打开并保原文本，缺引用保原值，编辑port检查整数1..65535；同local提交清旧validation/preview/Diff。 |
-| Minimal verification | fixed head Web typecheck/build与受影响REST/组件公共行为；PM独立production嵌入SPA→Controller/SQLite/PM04/IR/Compiler浏览器保存/重读/重开/最终JSON，真实失败及RawPatch三态/大数consumer往返；见PM16 draft-workspace-ui任务。 Diff真实嵌入SPA/来源/纯读与关键失败由PM17 #1837独立验收。 本能力正常executable嵌入SPA/SQLite→两历史明确选版/确认/新保存重开→原显式Push/真实SSH-SFTP/Agent/官方Core/新revision确认；相邻失败与保输入seam见PM17 workers/revision-restore.md。 #1855两P0公共form→同local文本→原Save/Reload、取消/no-op/高级数值absent/null/坏JSON/失败/相关文本/Restore/Node/API/迟到隔离；PM独立正常嵌入SPA/SQLite两P0保存/进程页面重开/原Compile，SQL500保输入及全表保全，原显式Push使真实VLESS新监听/default路由A→B且旧监听关闭，边界见PM16 workers/inbound-basic-form.md。 |
-| Worker task | docs/pm/PM16/workers/inbound-basic-form.md |
+| Minimal verification | fixed head Web typecheck/build与受影响REST/组件公共行为；PM独立production嵌入SPA→Controller/SQLite/PM04/IR/Compiler浏览器保存/重读/重开/最终JSON，真实失败及RawPatch三态/大数consumer往返；见PM16 draft-workspace-ui任务。 Diff真实嵌入SPA/来源/纯读与关键失败由PM17 #1837独立验收。 本能力正常executable嵌入SPA/SQLite→两历史明确选版/确认/新保存重开→原显式Push/真实SSH-SFTP/Agent/官方Core/新revision确认；相邻失败与保输入seam见PM17 workers/revision-restore.md。 #1855两P0公共form→同local文本→原Save/Reload、取消/no-op/高级数值absent/null/坏JSON/失败/相关文本/Restore/Node/API/迟到隔离；PM独立正常嵌入SPA/SQLite两P0保存/进程页面重开/原Compile，SQL500保输入及全表保全，原显式Push使真实VLESS新监听/default路由A→B且旧监听关闭，边界见PM16 workers/inbound-basic-form.md。 #1861公共组件完整27+6字段表达/presence/大数/range文本/no-op/取消/非法shape/模式不清值、同local→原Save真实REST client失败保输入及原基础/历史/恢复/Diff/目标pending隔离；PM独立正常嵌入SPA/14migrations/SQLite的新表单→原Save/真实SQL500→同库进程页面重开/Compile→原网页显式Push/官方Core新连接成功、旧参数及错session拒绝，padding/NoSSE生效；预备身份BindingA-B与隔离system-manager边界见PM16 xhttp-inbound-form。 |
+| Worker task | docs/pm/PM16/workers/xhttp-inbound-form.md |
+| Paths | web/src/pages/XrayPage.tsx;web/tests/XrayPage.component.test.mjs |
+
 
 ## C29-F05 — `InboundEditor()`
 
@@ -6347,15 +6349,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 完整目标仍为协议、传输、安全分步表单；当前交已有VLESS/Hysteria2的tag/listen/port/default_outbound_id基础编辑子集，沿同一份local typed Draft和原保存/编译/显式Push。 |
-| Input | C29-F04当前local typed Draft的inbounds/outbounds文本及用户明确选择的已有VLESS/Hysteria2入站；id/tag/protocol实际展示，id/protocol只读。四字段tag/listen/port/default_outbound_id；默认出站候选只来自同local outbounds真实ID/tag/protocol。完整合同见PM16 workers/inbound-basic-form.md。 |
-| Output | 显式Submit to local Draft仅返回修改目标明确变更四字段的lossless inbounds文本给C29-F04原texts；取消/无变化保原文本，未保存且未应用。原Save/GET/Validate/Compile/显式Push全部由既有工作区消费。 |
+| Responsibility | 完整目标仍为协议、传输、安全分步表单；当前交已有VLESS/Hysteria2的tag/listen/port/default_outbound_id基础编辑子集，沿同一份local typed Draft和原保存/编译/显式Push。 #1861增加明确已有VLESS/XHTTP的完整27字段常用/高级表单及C29-F07本XMUX六字段子集，仍不计完整其他protocol/transport/security编辑器。 |
+| Input | C29-F04当前local typed Draft的inbounds/outbounds文本及用户明确选择的已有VLESS/Hysteria2入站；id/tag/protocol实际展示，id/protocol只读。四字段tag/listen/port/default_outbound_id；默认出站候选只来自同local outbounds真实ID/tag/protocol。完整合同见PM16 workers/inbound-basic-form.md。 XHTTP表单只取当前local inbounds文本及protocol=vless/transport.Kind=xhttp目标；transport.XHTTP完整27 Go-cased字段、同级xmux六字段；每字段Keep/Set/Unset，整数signed int32/int64或原range string，完整输入合同见PM16 xhttp-inbound-form；id/tag/protocol/Kind只读，不依赖outbound候选。 |
+| Output | 基础表单显式Submit to local Draft仅返回修改目标明确变更四字段的lossless inbounds文本给C29-F04原texts；取消/无变化保原文本，未保存且未应用。原Save/GET/Validate/Compile/显式Push全部由既有工作区消费。 XHTTP提交返回只改明确XHTTP/XMUX字段的lossless inbounds文本到同C29-F04 texts；其他对象/字段/presence/数值token/range text保持，无变化及取消保原文本，不HTTP/持久/编最终JSON。 |
 | Caller / actor | C29-F04 component/user interaction |
-| Calls | — |
-| State / side effect | 仅局部UI编辑状态，不持有第二份业务真值；输入当前local inbounds/outbounds，提交仅改目标四字段的明确差异，其他入站/字段/顺序/数值token/absent/null和其他组文本保持。未编辑optional null/absent不补空；明确清空按原provider写空字符串，无变化保原文本。只选已有两P0、id/protocol只读，不新增/删除/复制/重排。缺引用原值保持，候选不给假默认。取消不写local，相关JSON改变/目标切换/pending关闭旧表单。没有HTTP、Save、revision、Task、SSH、Push、F12或Apply直接调用；持久业务真值由C29-F04原Save/PATCH保存，显式Push后应用。完整协议/transport/security/Profile等未交，原JSON/rich/mock/history保留。 |
+| Calls | C29-F07 |
+| State / side effect | 仅局部UI编辑状态，不持有第二份业务真值；输入当前local inbounds/outbounds，基础提交仅改目标四字段的明确差异，其他入站/字段/顺序/数值token/absent/null和其他组文本保持。未编辑optional null/absent不补空；明确清空按原provider写空字符串，无变化保原文本。只选已有两P0、id/protocol只读，不新增/删除/复制/重排。缺引用原值保持，候选不给假默认。取消不写local，相关JSON改变/目标切换/pending关闭旧表单。没有HTTP、Save、revision、Task、SSH、Push、F12或Apply直接调用；持久业务真值由C29-F04原Save/PATCH保存，显式Push后应用。完整协议/transport/security/Profile等未交，原JSON/rich/mock/history保留。 新XHTTP默认Keep保原absent/null/空/false/0及原非法/unknown组合；Set仅做当前输入必要shape/type/int32/int64表示，后端仍查业务组合；Unset仅删键。折叠/Mode/obfs不清值；独立XMUX子表单不建第二来源/seed/互斥自动修复。只改一个已有目标，无新增/删除/复制/重排；当前inbounds/目标/pending及原工作区Node/API更换使旧编辑失效。 |
 | Result / debug | 坏相关JSON/选择字段形状阻止打开/提交并保原文本；只验证编辑port整数1..65535；缺默认引用显示原值不自动选择，重复tag/port/缺Profile/dangling引用/raw冲突沿原后端真错误，不填默认/trim/自动修复。 |
-| Minimal verification | 公共组件覆盖两P0/取消/no-op/四字段精确变更、原高级字段/顺序/opaque ID/大数词法/absent/null保持、当前local outbound/missing/清空、坏JSON形状/相关文本/pending/目标隔离；Xray真实consumer模拟HTTP证明原保存恢复Diff/失败保输入。PM独立正常Controller嵌入SPA/SQLite两P0原Save/重开/Compile、SQL500保全，原显式Push真实VLESS监听及默认routeA→B；仅所述子集，不计完整协议表单。 |
-| Worker task | docs/pm/PM16/workers/inbound-basic-form.md |
+| Minimal verification | 公共组件覆盖两P0/取消/no-op/四字段精确变更、原高级字段/顺序/opaque ID/大数词法/absent/null保持、当前local outbound/missing/清空、坏JSON形状/相关文本/pending/目标隔离；Xray真实consumer模拟HTTP证明原保存恢复Diff/失败保输入。PM独立正常Controller嵌入SPA/SQLite两P0原Save/重开/Compile、SQL500保全，原显式Push真实VLESS监听及默认routeA→B；仅所述子集，不计完整协议表单。 #1861公共组件完整27+6字段表达/presence/大数/range文本/no-op/取消/非法shape/模式不清值、同local→原Save真实REST client失败保输入及原基础/历史/恢复/Diff/目标pending隔离；PM独立正常嵌入SPA/14migrations/SQLite的新表单→原Save/真实SQL500→同库进程页面重开/Compile→原网页显式Push/官方Core新连接成功、旧参数及错session拒绝，padding/NoSSE生效；预备身份BindingA-B与隔离system-manager边界见PM16 xhttp-inbound-form。 |
+| Worker task | docs/pm/PM16/workers/xhttp-inbound-form.md |
+| Paths | web/src/features/xray/InboundBasicEditor.tsx;web/src/features/xray/inboundBasicFields.ts;web/src/features/xray/InboundXHTTPEditor.tsx;web/src/features/xray/xhttpFields.ts;web/src/styles.css;web/tests/InboundXHTTPEditor.component.test.mjs |
 
 
 ## C29-F06 — `OutboundEditor()`
@@ -6380,14 +6383,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 常用字段 + 折叠高级字段。 |
-| Input | sockopt/finalmask/xmux |
-| Output | UI |
-| Caller / actor | React router/user interaction |
+| Responsibility | 常用字段 + 折叠高级字段。 #1861仅交已有VLESS/XHTTP的原唯一同级XMUX六字段折叠子表单，由C29-F05组织到同local Draft；sockopt/finalmask及其他advanced完整表单仍后继。 |
+| Input | sockopt/finalmask/xmux；本XMUX子集由C29-F05传当前选定已有入站xmux对象/absent/null及独立字段edit，maxConcurrency/maxConnections/cMaxReuseTimes/hMaxRequestTimes/hMaxReusableSecs保持string，hKeepAlivePeriod为精确signed int64；每字段Keep/Set/Unset。 |
+| Output | UI；本子集只将明确成员edit回传C29-F05，随同原inbounds文本局部提交，不直接HTTP/Save/Compile/Push，不造transport.XHTTP.xmux。 |
+| Caller / actor | React router/user interaction;C29-F05 component (本XMUX子集) |
 | Calls | — |
-| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 本XMUX只显示/编辑原同级字段，默认Keep保所有值/presence和原互斥错误；Set不清另一个限额或预填其他成员，absent/null仅明确Set成员才建对象；Unset仅删除选中键，不剪整个对象。不新增enableXmux/default/额外来源或XMUX业务validator；折叠不清值，父表单目标/pending失效。客户端连接池字段在本入站只存储/输出，不宣称服务器runtime消费。 |
 | Result / debug | Raw JSON 可见 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 本XMUX子集的六字段表达/精确int64/原string范围/absent-null-空-0/Keep-Set-Unset/折叠/同级唯一来源/不清互斥及父表单隔离公共交互通过；PM独立新生产新表单→原Save/重开/Compile/显式Push完整配置保唯一XMUX；仅存储输出，不计sockopt/finalmask/客户端池runtime。其他advanced按明确行为选最小证明，无固定测试数量或覆盖率。 |
+| Worker task | docs/pm/PM16/workers/xhttp-inbound-form.md |
+| Paths | web/src/features/xray/InboundXMUXFields.tsx;web/tests/InboundXHTTPEditor.component.test.mjs |
 
 
 ## C29-F08 — `ClientsPage()`

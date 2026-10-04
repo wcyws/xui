@@ -47,6 +47,7 @@ try {
   const backendError = { ok: false, request_id: 'req-failure', error: { code: 'INTERNAL_ERROR',
     message: 'Profile resolver failed', details: { path: 'profile_refs', phase: 'resolve' } } };
   let failSave = false;
+  let failXHTTPTransport = false;
   let deferSave = false, finishSave;
   let failRead = false, failRestore = false;
   let failCompile = false;
@@ -71,6 +72,7 @@ try {
     }
     if (url === path && options.method === 'PATCH') {
       if (deferSave) return new Promise((resolve) => { finishSave = () => resolve(response(envelope(stored))); });
+      if (failXHTTPTransport) throw new Error('XHTTP save connection lost');
       if (failSave) return response(backendError, 500);
       const patch = parse(options.body);
       stored = { ...stored, document: { ...stored.document, ...patch },
@@ -130,6 +132,12 @@ try {
   localInbounds[0].protocol_config.decimal = parse('2.370');
   localInbounds.push({ id: 'hy2-existing', tag: 'hy2-old', protocol: 'hysteria2', port: 8443,
     listen: null, default_outbound_id: null, protocol_config: { version: 2, keep: null } });
+  localInbounds.push(parse(`{"id":"xhttp-local","tag":"xhttp-current","protocol":"vless","port":7443,
+    "transport":{"Kind":"xhttp","XHTTP":{"Mode":"packet-up","Host":"old.host","Path":"/old",
+      "XPaddingKey":"kept-obfs","XPaddingObfsMode":false,"SessionIDLength":"+008-+004","ScMaxBufferedPosts":9223372036854775807,
+      "NoSSEHeader":false,"ServerMaxHeaderBytes":0,"unknown":{"big":9007199254740993127}}},
+    "xmux":{"maxConcurrency":"16-32","maxConnections":"3","hKeepAlivePeriod":-9223372036854775808},
+    "protocol_config":{"decryption":"none"},"security":{"Kind":"none","TLS":null},"sockopt":{"mark":0}}`));
   const localOutbounds = parse(area('outbounds').props.value);
   localOutbounds.push({ id: ' local/block ? ', tag: 'block-local', protocol: 'blackhole' });
   await edit('inbounds', stringify(localInbounds, null, 2));
@@ -201,6 +209,70 @@ try {
   failRestore = false;
   await click('Confirm restore');
   assert.equal(area('inbounds').props.value, beforeRestore);
+  const openXHTTP = async () => { await basicChange('Existing local XHTTP inbound', '2'); await click('Edit inbound XHTTP fields'); };
+  const xhttpSet = async (name, value, type) => {
+    await basicChange(`${name} action`, 'set');
+    if (type) await basicChange(`${name} type`, type);
+    await basicChange(`${name} value`, value);
+  };
+  const xhttpDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound XHTTP fields');
+  const xhttpBefore = Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map((group) => [group, area(group).props.value]));
+  const xhttpCalls = calls.length;
+  await openXHTTP(); await xhttpSet('Host', 'cancelled'); await click('Cancel XHTTP edit');
+  assert.equal(area('inbounds').props.value, xhttpBefore.inbounds);
+  await openXHTTP(); await click('Submit XHTTP to local Draft');
+  assert.equal(area('inbounds').props.value, xhttpBefore.inbounds);
+  await openXHTTP(); await xhttpSet('Host', 'new.host'); await xhttpSet('Path', '/form/new');
+  await xhttpSet('XPaddingBytes', '160-128', 'text'); await xhttpSet('XPaddingObfsMode', 'true');
+  await xhttpSet('XPaddingKey', 'new-padding'); await xhttpSet('SessionIDPlacement', 'header');
+  await xhttpSet('SessionIDKey', 'X-Form-Session'); await xhttpSet('hMaxRequestTimes', '900-600');
+  await xhttpSet('hKeepAlivePeriod', '9223372036854775807');
+  await edit('core', '{'); // unrelated invalid text survives a form submission
+  assert.equal(xhttpDialog().length, 1);
+  await click('Submit XHTTP to local Draft');
+  assert.equal(calls.length, xhttpCalls); // no implicit request from form
+  assert.equal(button('Save Draft').props.disabled, true);
+  assert.equal(area('core').props.value, '{');
+  for (const group of ['outbounds', 'raw_patch']) assert.equal(area(group).props.value, xhttpBefore[group]);
+  const expectedXHTTP = parse(xhttpBefore.inbounds);
+  Object.assign(expectedXHTTP[2].transport.XHTTP, { Host: 'new.host', Path: '/form/new', XPaddingBytes: '160-128',
+    XPaddingObfsMode: true, XPaddingKey: 'new-padding', SessionIDPlacement: 'header', SessionIDKey: 'X-Form-Session' });
+  Object.assign(expectedXHTTP[2].xmux, { hMaxRequestTimes: '900-600', hKeepAlivePeriod: parse('9223372036854775807') });
+  assert.deepEqual(parse(area('inbounds').props.value), expectedXHTTP);
+  await edit('core', xhttpBefore.core);
+  failXHTTPTransport = true;
+  const submittedXHTTP = area('inbounds').props.value, beforeFailedSave = stringify(stored);
+  await click('Save Draft'); // real restApiClient's fetch rejection path, transport simulated
+  assert.match(markup(), /Draft request is unreachable|Local changes are not saved/);
+  assert.equal(area('inbounds').props.value, submittedXHTTP);
+  assert.equal(stringify(stored), beforeFailedSave);
+  assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds']);
+  failXHTTPTransport = false;
+  await openXHTTP(); await xhttpSet('Host', 'stale-on-save');
+  await click('Save Draft');
+  assert.equal(xhttpDialog().length, 0);
+  assert.deepEqual(stored.document.inbounds, expectedXHTTP);
+  assert.equal(stored.document.inbounds[2].xmux.maxConcurrency, '16-32');
+  assert.equal(stored.document.inbounds[2].xmux.maxConnections, '3'); // no auto healing of original conflict
+  assert.match(area('inbounds').props.value, /9223372036854775807|9007199254740993127|\+008-\+004/);
+  await click('Reload saved Draft');
+  assert.deepEqual(parse(area('inbounds').props.value), expectedXHTTP);
+  await click('Validate saved Draft'); await click('Compile saved Draft');
+  await click('Compare saved Draft with last confirmed applied revision');
+  await openXHTTP(); await xhttpSet('Mode', 'stream-one'); await xhttpSet('XPaddingObfsMode', 'false');
+  await click('Submit XHTTP to local Draft');
+  assert.doesNotMatch(markup(), /Final JSON preview|Model validation failed|No centrally confirmed applied revision/);
+  assert.equal(parse(area('inbounds').props.value)[2].transport.XHTTP.SessionIDKey, 'X-Form-Session');
+  await openXHTTP(); await xhttpSet('Host', 'stale-before-basic');
+  await openBasic(0); await basicChange('Inbound tag', 'basic-after-xhttp'); await click('Submit to local Draft');
+  assert.equal(xhttpDialog().length, 0);
+  await openXHTTP(); await xhttpSet('Host', 'stale-before-history');
+  await click('Restore selected Document'); await click('Confirm restore');
+  assert.equal(xhttpDialog().length, 0);
+  assert.deepEqual(parse(area('inbounds').props.value), expectedXHTTP);
+  await openXHTTP(); await xhttpSet('Host', 'stale-before-reload'); await click('Reload saved Draft');
+  assert.equal(xhttpDialog().length, 0);
+  assert.equal(stringify(runtime), runtimeBefore);
   const savedBasicVersion = Number(stored.draft_version);
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
@@ -326,15 +398,20 @@ try {
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openBasic(0);
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });
   assert.equal(basicDialog().length, 0);
+  assert.equal(xhttpDialog().length, 0);
   await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
+  await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
+  assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
+  assert.equal(xhttpDialog().length, 0);
   let finishNewRead;
   const newClient = { ...restApiClient, getDraft: () => new Promise((resolve) => { finishNewRead = () => resolve({ ok: true, value: { draft: stored, node_clients: nodeClients } }); }) };
   await act(async () => { swapClient(newClient); });
@@ -348,9 +425,11 @@ try {
   deferSave = false;
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
+  await openXHTTP(); await xhttpSet('Host', 'api-stale-xhttp');
   await act(async () => { swapClient(restApiClient); });
   assert.equal(basicDialog().length, 0);
-  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form/);
+  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp/);
+  assert.equal(xhttpDialog().length, 0);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],
     core: { core_type: '', target_version: '', api_address: '' }, raw_patch: { present: false, value: null } } };

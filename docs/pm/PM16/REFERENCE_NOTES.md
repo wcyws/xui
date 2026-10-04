@@ -1,4 +1,16 @@
-# 已有入站基础字段表单 — Reference
+# PM16 表单 Reference
+
+## 已有 VLESS/XHTTP 完整字段表单 #1861
+
+PM只读实核干净共享checkout：`MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。实读3x-ui `frontend/src/pages/inbounds/form/transport/xhttp.tsx` 全表单、`schemas/protocols/stream/xhttp.ts` schema与六字段XMUX、`lib/xray/stream-wire-normalize.ts` XHTTP归一化；Core `infra/conf/transport_method.go` SplitHTTPConfig/Build、`common.go` Int32Range/ParseRangeString、`transport/internet/splithttp/{hub,config,dialer}.go` 对应字段消费。
+
+采用27字段覆盖、常用/高级分组、真实host/path/mode/padding/session/seq/uplink输入和XMUX六字段；使用现React及lossless-json局部回写。XUI的wire是`inbounds[].transport.XHTTP` Go-cased成员和同级`xmux`原camelCase字段，不是Reference的streamSettings或最终CoreJSON。Keep/Set/Unset明确presence，int32 integer/range text和signed int64 BigInt输入保类型/词法；表单没有第二真值、自动保存或Push。
+
+不采用3x-ui schema/hydration/fresh-XMUX seed、enableXmux、side/mode/obfs隐藏时删除、互斥自动清另值、空/false/0剪枝、legacy迁移或wire修复；不引依赖、不复制Reference业务代码。Core缺省解释留原后端，表单不回写默认。客户端headers、method/session生成/分块/节流/NoGRPC/XMUX只标入站保存/输出；NoSSEHeader等真实入站消费边界沿[PM06合同](../PM06/workers/xhttp-inbound-fields.md)。完整字段与最小证明见 [本任务](workers/xhttp-inbound-form.md)。
+
+独立生产HTTP探针进一步核 `config.go:GetNormalizedPath` 与 `hub.go:ServeHTTP`：默认sequence placement为path会在实际请求路径补末尾斜杠；probe按真实Core规则请求，不把运行缺省写回Draft。新表单/原Save/重开/Compile/原Push的实际结果见 [独立验收](workers/xhttp-inbound-form.md#pm-独立验收与交付)，不重跑已accepted1859矩阵。
+
+## 已有入站基础字段 #1855
 
 实际只读 checkout `/work/xui/reference_projects/MHSanaei__3x-ui`，HEAD `2730e4d071ae7d05225d44930463fccfa89b630e`。PM 实际读取 `frontend/src/lib/xray/inbound-form-adapter.ts` 及 `frontend/src/pages/inbounds/form/InboundFormModal.tsx` 的载入、基础字段、advanced、取消和保存链；manifest仅是定位，已核实际HEAD。
 
