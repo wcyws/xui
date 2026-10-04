@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import { act, create } from 'react-test-renderer';
 import { parse, stringify } from 'lossless-json';
 import { createServer } from 'vite';
@@ -47,7 +47,8 @@ try {
   const backendError = { ok: false, request_id: 'req-failure', error: { code: 'INTERNAL_ERROR',
     message: 'Profile resolver failed', details: { path: 'profile_refs', phase: 'resolve' } } };
   let failSave = false;
-  let failRead = false;
+  let deferSave = false, finishSave;
+  let failRead = false, failRestore = false;
   let failCompile = false;
   let finishCompile;
   let deferCompile = false;
@@ -69,12 +70,17 @@ try {
       return failRead ? response(backendError, 500) : response(envelope({ draft: stored, node_clients: nodeClients }));
     }
     if (url === path && options.method === 'PATCH') {
+      if (deferSave) return new Promise((resolve) => { finishSave = () => resolve(response(envelope(stored))); });
       if (failSave) return response(backendError, 500);
       const patch = parse(options.body);
       stored = { ...stored, document: { ...stored.document, ...patch },
         draft_version: Number(stored.draft_version) + 1, updated_at: '2026-10-03T02:03:04Z' };
       return response(envelope(stored));
     }
+    if (url === path.replace(/\/draft$/, '/revisions')) return response(envelope([{ revision_id: 'original-history', node_id: nodeId, draft_version: 3, created_at: timestamp }]));
+    if (url === `${path}/restore`) return failRestore ? response(backendError, 500) : response(envelope(stored));
+    if (url === `${path}/diff`) return response(envelope({ node_id: nodeId, status: 'no_applied_revision', changed: null, applied: null,
+      current: { node_id: nodeId, draft_version: stored.draft_version, updated_at: timestamp }, business_changes: [], json_changes: [] }));
     assert.equal(options.method, 'POST');
     assert.equal(options.body, '{}');
     if (url === `${path}/validate`) return response(envelope(report));
@@ -82,19 +88,26 @@ try {
     if (deferCompile) return new Promise((resolve) => { finishCompile = () => resolve(response(envelope(compiled()))); });
     return failCompile ? response(backendError, 500) : response(envelope(compiled()));
   };
-  const mount = async (route = '/xray') => {
-    await act(async () => { renderer = create(React.createElement(ApiProvider, { client: restApiClient },
+  let navigate, swapClient;
+  function Navigation() { navigate = useNavigate(); return null; }
+  function Harness({ route }) {
+    const [client, setClient] = React.useState(restApiClient);
+    swapClient = setClient;
+    return React.createElement(ApiProvider, { client },
       React.createElement(MemoryRouter, { initialEntries: [route], future: { v7_startTransition: true, v7_relativeSplatPath: true } },
-        React.createElement(Routes, null,
+        React.createElement(Navigation), React.createElement(Routes, null,
           React.createElement(Route, { path: '/xray', element: React.createElement(XrayPage) }),
-          React.createElement(Route, { path: '/nodes/:nodeId/xray', element: React.createElement(XrayPage) }))))); });
+          React.createElement(Route, { path: '/nodes/:nodeId/xray', element: React.createElement(XrayPage) }))));
+  }
+  const mount = async (route = '/xray') => {
+    await act(async () => { renderer = create(React.createElement(Harness, { route })); });
   };
   const markup = () => JSON.stringify(renderer.toJSON());
   const button = (label) => renderer.root.findAllByType('button').find((entry) => entry.children.includes(label));
   const area = (group) => renderer.root.findAllByType('textarea').find((entry) => entry.props['aria-label'] === group);
   const edit = async (group, value) => { await act(async () => { area(group).props.onChange({ target: { value } }); }); };
   const click = async (label) => {
-    assert.equal(button(label).props.disabled, false);
+    assert.equal(button(label).props.disabled ?? false, false);
     await act(async () => { await button(label).props.onClick(); });
   };
   await mount();
@@ -107,6 +120,88 @@ try {
   assert.match(area('inbounds').props.value, /"Kind"|"Custom"|"original-profile"/);
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
 
+
+  const basicControl = (label) => renderer.root.find((entry) => ['input', 'select'].includes(entry.type) && entry.props['aria-label'] === label);
+  const basicChange = async (label, value) => { await act(async () => { basicControl(label).props.onChange({ target: { value } }); }); };
+  const openBasic = async (index) => { await basicChange('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };
+  const basicDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound basic fields');
+  const localInbounds = parse(area('inbounds').props.value);
+  localInbounds[0].protocol_config.local = parse('9007199254740993124');
+  localInbounds[0].protocol_config.decimal = parse('2.370');
+  localInbounds.push({ id: 'hy2-existing', tag: 'hy2-old', protocol: 'hysteria2', port: 8443,
+    listen: null, default_outbound_id: null, protocol_config: { version: 2, keep: null } });
+  const localOutbounds = parse(area('outbounds').props.value);
+  localOutbounds.push({ id: ' local/block ? ', tag: 'block-local', protocol: 'blackhole' });
+  await edit('inbounds', stringify(localInbounds, null, 2));
+  await edit('outbounds', stringify(localOutbounds, null, 2));
+  const beforeForm = Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map((group) => [group, area(group).props.value]));
+  const noRequests = calls.length;
+  await openBasic(0);
+  await basicChange('Inbound tag', 'cancel-this');
+  await click('Cancel basic edit');
+  assert.equal(area('inbounds').props.value, beforeForm.inbounds);
+  await openBasic(0);
+  await basicChange('Inbound tag', ' input-new ');
+  await basicChange('Inbound listen', '127.0.0.2');
+  await basicChange('Inbound port', '1443');
+  await basicChange('Inbound default outbound', '1');
+  await edit('core', '{'); // Other groups remain independent, even invalid.
+  assert.equal(basicDialog().length, 1);
+  await click('Submit to local Draft');
+  assert.equal(calls.length, noRequests);
+  assert.equal(button('Save Draft').props.disabled, true);
+  assert.equal(area('core').props.value, '{');
+  assert.equal(area('outbounds').props.value, beforeForm.outbounds);
+  assert.equal(area('raw_patch').props.value, beforeForm.raw_patch);
+  const expectedLocal = parse(beforeForm.inbounds);
+  Object.assign(expectedLocal[0], { tag: ' input-new ', listen: '127.0.0.2', port: 1443, default_outbound_id: ' local/block ? ' });
+  assert.equal(stringify(parse(area('inbounds').props.value)), stringify(expectedLocal));
+  await edit('core', beforeForm.core);
+  failSave = true;
+  const committedLocal = area('inbounds').props.value;
+  await click('Save Draft');
+  assert.equal(area('inbounds').props.value, committedLocal);
+  assert.equal(area('outbounds').props.value, beforeForm.outbounds);
+  assert.equal(stored.document.inbounds[0].tag, 'input');
+  assert.match(markup(), /Local changes are not saved/);
+  failSave = false;
+  await openBasic(0);
+  await basicChange('Inbound tag', 'stale-on-save');
+  await click('Save Draft'); // Save starts by invalidating the open form.
+  assert.equal(basicDialog().length, 0);
+  assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds', 'outbounds']);
+  assert.equal(stringify(stored.document.inbounds), stringify(expectedLocal));
+  assert.equal(stored.document.inbounds[0].default_outbound_id, ' local/block ? ');
+  assert.equal(stringify(stored.document.inbounds[0].protocol_config), stringify(expectedLocal[0].protocol_config));
+  const afterVlessVersion = Number(stored.draft_version);
+  await openBasic(1);
+  await basicChange('Inbound tag', 'hy2-new');
+  await basicChange('Inbound port', '9443');
+  await click('Submit to local Draft');
+  await click('Save Draft');
+  assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds']);
+  assert.equal(Number(stored.draft_version), afterVlessVersion + 1);
+  assert.equal(stored.document.inbounds[1].listen, null);
+  assert.equal(stored.document.inbounds[1].default_outbound_id, null);
+  assert.equal(stored.document.inbounds[1].tag, 'hy2-new');
+  assert.equal(stringify(stored.document.inbounds[0]), stringify(expectedLocal[0]));
+  await click('Reload saved Draft');
+  assert.match(area('inbounds').props.value, /hy2-new|input-new|9007199254740993124|2\.370/);
+  assert.equal(stringify(runtime), runtimeBefore);
+  await click('Load revision history');
+  await act(async () => { renderer.root.findAllByType('select').find((entry) => entry.props['aria-label'] === 'Historical revision').props.onChange({ target: { value: 'original-history' } }); });
+  await click('Restore selected Document');
+  await openBasic(0);
+  await basicChange('Inbound tag', 'stale-before-restore');
+  failRestore = true;
+  const beforeRestore = area('inbounds').props.value;
+  await click('Confirm restore');
+  assert.equal(basicDialog().length, 0);
+  assert.equal(area('inbounds').props.value, beforeRestore);
+  failRestore = false;
+  await click('Confirm restore');
+  assert.equal(area('inbounds').props.value, beforeRestore);
+  const savedBasicVersion = Number(stored.draft_version);
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
   assert.match(markup(), /model.invalid|inbounds\[0\].tag/);
@@ -115,6 +210,19 @@ try {
   assert.match(markup(), /Final JSON preview/);
   assert.match(markup(), /9007199254740993123/);
   assert.match(markup(), /Complete compiler result/);
+
+  // A local basic submission invalidates the original saved-only result panels.
+  await openBasic(0);
+  await basicChange('Inbound tag', 'result-invalidated');
+  await click('Submit to local Draft');
+  assert.doesNotMatch(markup(), /Final JSON preview|Model validation failed/);
+  await click('Compare saved Draft with last confirmed applied revision');
+  assert.match(markup(), /No centrally confirmed applied revision/);
+  await openBasic(0);
+  await basicChange('Inbound tag', 'result-invalidated-again');
+  await click('Submit to local Draft');
+  assert.doesNotMatch(markup(), /No centrally confirmed applied revision/);
+  await click('Reload saved Draft');
 
   const core = area('core').props.value;
   await edit('core', '{');
@@ -135,12 +243,12 @@ try {
   assert.match(markup(), /Draft operation failed|INTERNAL_ERROR|req-failure|resolve/);
   assert.match(area('core').props.value, /edited-version/);
   assert.match(markup(), /Local changes are not saved/);
-  assert.equal(String(stored.draft_version), '4');
+  assert.equal(Number(stored.draft_version), savedBasicVersion);
   failSave = false;
   await click('Save Draft');
   assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['core']);
   assert.equal(stored.document.core.target_version, 'edited-version');
-  assert.equal(String(stored.draft_version), '5');
+  assert.equal(Number(stored.draft_version), savedBasicVersion + 1);
   assert.match(markup(), /2026-10-03T02:03:04Z/);
   assert.doesNotMatch(markup(), /Local changes are not saved/);
   assert.equal(stored.last_applied_revision, 'old-applied-id');
@@ -206,13 +314,43 @@ try {
 
   assert.equal(stringify(runtime), runtimeBefore);
   assert.equal(stored.last_applied_revision, runtime.applied);
-  assert.equal(calls.some(([url]) => /push|revision|clients|traffic|apply/.test(url)), false);
+  assert.equal(calls.some(([url]) => /push|clients|traffic|apply/.test(url)), false);
   // A remount on the existing Node route reads persisted values, without browser cache.
   await act(async () => renderer.unmount());
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   assert.match(area('core').props.value, /edited-version/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
   assert.match(markup(), /Failed to load Xray config/);
+  await act(async () => renderer.unmount());
+
+  // Old Save cannot claim success for another Node/API target or release its pending controls.
+  nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
+  await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await openBasic(0);
+  await basicChange('Inbound tag', 'stale-node-form');
+  await act(async () => { navigate('/nodes/second-node/xray'); });
+  assert.equal(basicDialog().length, 0);
+  await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
+  deferSave = true;
+  let oldSave;
+  await act(async () => { oldSave = button('Save Draft').props.onClick(); });
+  assert.equal(basicControl('Existing local inbound').props.disabled, true);
+  let finishNewRead;
+  const newClient = { ...restApiClient, getDraft: () => new Promise((resolve) => { finishNewRead = () => resolve({ ok: true, value: { draft: stored, node_clients: nodeClients } }); }) };
+  await act(async () => { swapClient(newClient); });
+  assert.match(markup(), /Loading saved Draft/);
+  await act(async () => { finishSave(); await oldSave; });
+  assert.match(markup(), /Loading saved Draft/);
+  assert.equal(button('Save Draft').props.disabled, true);
+  assert.doesNotMatch(markup(), /Central Draft saved; explicit Push/);
+  await act(async () => { finishNewRead(); });
+  assert.match(markup(), /Central Draft loaded/);
+  deferSave = false;
+  await openBasic(0);
+  await basicChange('Inbound tag', 'api-stale-form');
+  await act(async () => { swapClient(restApiClient); });
+  assert.equal(basicDialog().length, 0);
+  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form/);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],
     core: { core_type: '', target_version: '', api_address: '' }, raw_patch: { present: false, value: null } } };

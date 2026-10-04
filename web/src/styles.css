@@ -559,3 +559,12 @@ a:hover {
 .node-onboarding input, .node-onboarding select, .node-onboarding textarea { box-sizing: border-box; width: 100%; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
 .node-onboarding textarea { min-height: 120px; }
 .node-onboarding dd, .node-onboarding pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.inbound-basic { display: grid; gap: 12px; margin: 16px 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); }
+.inbound-basic label { display: grid; gap: 6px; }
+.inbound-basic input, .inbound-basic select { box-sizing: border-box; width: 100%; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+.inbound-basic > button { justify-self: start; }
+.inbound-basic-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.inbound-basic-form { border-top: 1px solid var(--border); padding-top: 12px; }
+.inbound-basic dd { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .inbound-basic-fields { grid-template-columns: minmax(0, 1fr); } }
