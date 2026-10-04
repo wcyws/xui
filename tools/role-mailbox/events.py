@@ -4,7 +4,7 @@ import shlex
 import uuid
 from datetime import datetime, timezone
 
-from rpc import RPC, Rejected, snapshot, require_unarchived
+from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
 
 IMPORTANT = ('blocked', 'decision', 'delivered', 'checkpoint', 'runtime_error')
 
@@ -177,7 +177,7 @@ def cancel_notifications(store, role, rpc=None, old_thread=None):
     if not rows:
         return
     if rpc is None:
-        with RPC() as connection:
+        with RoutedRPC(store.runtime_for, RPC) as connection:
             return cancel_notifications(store, role, connection, old_thread)
     for notice in rows:
         with store.db:

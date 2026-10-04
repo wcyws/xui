@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timezone
 from contextlib import contextmanager
 
-from rpc import RPC, Rejected, snapshot, require_unarchived
+from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
 import events
 
 
@@ -64,6 +64,9 @@ CREATE TABLE notifications (
  id TEXT PRIMARY KEY, recipient TEXT NOT NULL REFERENCES roles(id), thread_id TEXT NOT NULL,
  state TEXT NOT NULL, queue_id TEXT, baseline_turn TEXT, error TEXT, created_at TEXT NOT NULL
 );
+CREATE TABLE thread_runtimes (
+ thread_id TEXT PRIMARY KEY, socket_path TEXT NOT NULL
+);
 """
 
 
@@ -100,19 +103,46 @@ class Store:
 
     @serialized
     def migrate(self):
-        if "paused" in {r[1] for r in self.db.execute("PRAGMA table_info(roles)")}:
+        legacy = "paused" not in {r[1] for r in self.db.execute("PRAGMA table_info(roles)")}
+        runtimes = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='thread_runtimes'").fetchone()
+        if not legacy and runtimes:
             return {"migrated": False}
         # Legacy phase text cannot establish permission to wake a task.
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
-            self.db.execute("ALTER TABLE roles ADD COLUMN paused INTEGER NOT NULL DEFAULT 1")
-            self.db.execute("ALTER TABLE roles ADD COLUMN pause_reason TEXT")
-            self.db.execute("ALTER TABLE roles ADD COLUMN anomaly_key TEXT")
-            self.db.execute("ALTER TABLE roles ADD COLUMN check_error TEXT")
-            self.db.execute("UPDATE roles SET pause_reason='migration: explicit unpause required'")
-            self.db.execute("ALTER TABLE messages ADD COLUMN notification_id TEXT")
-            self.db.execute(SCHEMA[SCHEMA.index("CREATE TABLE notifications"):].strip())
-        return {"migrated": True, "legacy_roles_paused": True}
+            if legacy:
+                self.db.execute("ALTER TABLE roles ADD COLUMN paused INTEGER NOT NULL DEFAULT 1")
+                self.db.execute("ALTER TABLE roles ADD COLUMN pause_reason TEXT")
+                self.db.execute("ALTER TABLE roles ADD COLUMN anomaly_key TEXT")
+                self.db.execute("ALTER TABLE roles ADD COLUMN check_error TEXT")
+                self.db.execute("UPDATE roles SET pause_reason='migration: explicit unpause required'")
+                self.db.execute("ALTER TABLE messages ADD COLUMN notification_id TEXT")
+                self.db.execute(SCHEMA[SCHEMA.index('CREATE TABLE notifications'):].split(';', 1)[0])
+            if not runtimes:
+                self.db.execute('CREATE TABLE thread_runtimes (thread_id TEXT PRIMARY KEY, socket_path TEXT NOT NULL)')
+        return {"migrated": True, "legacy_roles_paused": legacy}
+
+    def runtime_for(self, thread_id):
+        row = self.db.execute('SELECT socket_path FROM thread_runtimes WHERE thread_id=?', (thread_id,)).fetchone()
+        return row[0] if row else None
+
+    def remember_runtime(self, thread_id, socket_path):
+        previous = self.runtime_for(thread_id)
+        if previous and previous != socket_path:
+            raise ValueError('Thread already belongs to another App Server; do not rebind its runtime')
+        with self.db:
+            self.db.execute('INSERT OR IGNORE INTO thread_runtimes VALUES(?,?)', (thread_id, socket_path))
+
+    @serialized
+    def bind_runtime(self, thread_id, rpc):
+        known = self.db.execute('SELECT 1 FROM roles WHERE thread_id=? UNION SELECT 1 FROM notifications '
+                                'WHERE thread_id=? UNION SELECT 1 FROM instructions WHERE thread_id=?',
+                                (thread_id, thread_id, thread_id)).fetchone()
+        if not known:
+            raise ValueError('Only an existing project thread can be enrolled')
+        rpc.call('thread/read', {'threadId': thread_id, 'includeTurns': False})
+        self.remember_runtime(thread_id, rpc.socket_path)
+        return {'thread_id': thread_id, 'socket_path': rpc.socket_path}
 
     def one(self, sql, args=()):
         row = self.db.execute(sql, args).fetchone()
@@ -150,6 +180,7 @@ class Store:
     def register(self, role, kind, parent, thread_id, goal, contract, rpc):
         self.check_registration(role, kind, parent)
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
+        self.remember_runtime(thread_id, rpc.for_thread(thread_id).socket_path)
         with self.db:
             self.db.execute(
                 "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at,paused) "
@@ -240,10 +271,12 @@ class Store:
             result["rollout_path"] = created["thread"].get("path")
             result["actual"] = {"cwd": created.get("cwd"), "model": created.get("model"),
                                 "effort": created.get("reasoningEffort"),
+                                "socket_path": rpc.socket_path,
                                 "approvalPolicy": created.get("approvalPolicy"),
                                 "sandbox": created.get("sandbox")}
             result["stage"] = "thread_created"
             save()  # Preserve the original ID before any later request.
+            self.remember_runtime(result['thread_id'], rpc.socket_path)
             if not result["rollout_path"]:
                 raise ValueError("Created thread has no persisted rollout path")
             if (created.get("cwd"), created.get("model"), created.get("reasoningEffort"),
@@ -451,6 +484,7 @@ class Store:
         if self.db.execute('SELECT 1 FROM roles WHERE thread_id=?', (thread_id,)).fetchone():
             raise ValueError('Successor thread is already bound to a role')
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
+        self.remember_runtime(thread_id, rpc.for_thread(thread_id).socket_path)
         # An archived old thread with pending input must be explicitly unarchived
         # (without resume) for cleanup. A failure must leave the binding unchanged.
         events.cancel_notifications(self, role, rpc, old_thread=record["thread_id"])
@@ -523,11 +557,14 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
     sub.add_parser("migrate", help="Preserve legacy records and pause all legacy roles before enabling event push")
+    p = sub.add_parser('bind-runtime', help='Enroll a legacy project thread from its own App Server; no task or queue changes')
+    p.add_argument('--thread', required=True)
     p = sub.add_parser("check", help="One model-free runtime/delivery check")
     p.add_argument("--quiet", action="store_true", help="Print only new problems")
     p = sub.add_parser("rpc", help="Existing App Server lifecycle operations; JSON file input, no retries")
     p.add_argument("method")
     p.add_argument("--file", required=True, help="JSON parameters file, or - for stdin")
+    p.add_argument('--runtime-thread', help='Use this enrolled thread service for RPCs without threadId, such as thread/list')
     p = sub.add_parser("register")
     p.add_argument("--role", required=True)
     p.add_argument("--kind", choices=["Supervisor", "PM", "Reviewer", "Worker"], required=True)
@@ -585,10 +622,10 @@ def main():
     args = parser.parse_args()
     if args.cmd == "rpc":
         params = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
-        with RPC() as rpc:
-            if args.method in ("thread/archive", "turn/interrupt") and args.db.exists():
-                store = Store(args.db)
-                try:
+        store = Store(args.db) if args.db.exists() else None
+        try:
+            with RoutedRPC(store.runtime_for if store else lambda _: None, RPC) as rpc:
+                if args.method in ("thread/archive", "turn/interrupt") and store:
                     with store.lock():
                         row = store.db.execute("SELECT * FROM roles WHERE thread_id=?", (params["threadId"],)).fetchone()
                         if row:
@@ -600,10 +637,14 @@ def main():
                             manager = row["id"] if not current or current == row["thread_id"] else row["parent"]
                             events.pause(store, row["id"], manager, args.method, rpc)
                         result = rpc.call(args.method, params)
-                finally:
-                    store.db.close()
-            else:
-                result = rpc.call(args.method, params)
+                else:
+                    if args.runtime_thread and params.get('threadId', args.runtime_thread) != args.runtime_thread:
+                        raise ValueError('runtime-thread must match the target threadId')
+                    connection = rpc.for_thread(args.runtime_thread) if args.runtime_thread else rpc
+                    result = connection.call(args.method, params)
+        finally:
+            if store:
+                store.db.close()
     elif args.cmd == "init":
         args.db.parent.mkdir(parents=True, exist_ok=True)
         # Explicit initialization; never overwrite an existing mailbox.
@@ -615,8 +656,11 @@ def main():
     else:
         store = Store(args.db)
         try:
-            if args.cmd in ("create", "register", "send", "takeover", "reconcile"):
+            if args.cmd == 'bind-runtime':
                 with RPC() as rpc:
+                    result = store.bind_runtime(args.thread, rpc)
+            elif args.cmd in ("create", "register", "send", "takeover", "reconcile"):
+                with RoutedRPC(store.runtime_for, RPC) as rpc:
                     if args.cmd == "create":
                         request = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
                         result = store.create(request, args.result, rpc, args.successor)
@@ -638,14 +682,14 @@ def main():
                 if result["message_id"] and not events.local_gate(store, result["role"]["parent"]):
                     # The report is durable even if connecting or delivery fails.
                     try:
-                        with RPC() as rpc:
+                        with RoutedRPC(store.runtime_for, RPC) as rpc:
                             result["notification"] = events.push(store, result["role"]["parent"], rpc)
                     except (RuntimeError, OSError) as error:
                         result["notification"] = {"state": "held", "reason": str(error)}
             elif args.cmd == "migrate":
                 result = store.migrate()
             elif args.cmd in ("check", "push", "pause"):
-                with RPC() as rpc:
+                with RoutedRPC(store.runtime_for, RPC) as rpc:
                     if args.cmd == "check":
                         result = events.check(store, rpc)
                         if args.quiet and not result["problems"]:
@@ -669,7 +713,7 @@ def main():
                     raise ValueError("Read only self or direct child status")
                 result = {"role": role}
                 if args.live:
-                    with RPC() as rpc:
+                    with RoutedRPC(store.runtime_for, RPC) as rpc:
                         result["live"] = snapshot(rpc, role["thread_id"])
             elif args.cmd == "inbox":
                 result = store.inbox(args.role)

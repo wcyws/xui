@@ -1,7 +1,9 @@
-"""Connect to the current user's existing Codex daemon. Never launch one."""
+"""Connect to existing Codex daemons; keep each thread on its original service."""
+from contextlib import ExitStack
 import json
 import socket
 import subprocess
+import sys
 import uuid
 
 import websocket
@@ -12,15 +14,18 @@ class Rejected(RuntimeError):
 
 
 class RPC:
+    def __init__(self, socket_path=None):
+        self.socket_path = socket_path
+
     def __enter__(self):
-        daemon = json.loads(subprocess.check_output(
-            ["codex", "app-server", "daemon", "version"], text=True))
-        if daemon["status"] != "running":
-            raise RuntimeError("Current user's App Server is not running")
-        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        sock.settimeout(30)
+        if self.socket_path is None:
+            daemon = json.loads(subprocess.check_output(
+                ["codex", "app-server", "daemon", "version"], text=True))
+            if daemon["status"] != "running":
+                raise RuntimeError("Current user's App Server is not running")
+            self.socket_path = daemon["socketPath"]
+        sock = connect_socket(self.socket_path)
         try:
-            sock.connect(daemon["socketPath"])
             self.ws = websocket.create_connection("ws://localhost/", socket=sock, timeout=30)
         except Exception:
             sock.close()
@@ -38,6 +43,9 @@ class RPC:
 
     def __exit__(self, *_):
         self.ws.close()
+
+    def for_thread(self, _):
+        return self
 
     def call(self, method, params):
         request_id = "mailbox-" + uuid.uuid4().hex
@@ -59,6 +67,63 @@ class RPC:
                 return message["result"]
 
 
+def connect_socket(path):
+    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    sock.settimeout(30)
+    try:
+        sock.connect(path)
+        return sock
+    except PermissionError:
+        sock.close()
+        # Cross-user socket access uses existing sudo rights, not another user's
+        # HOME/config/auth. The helper only opens a socket and returns its fd.
+        receiver, sender = socket.socketpair()
+        with receiver, sender:
+            result = subprocess.run(
+                ['sudo', '-n', '--', sys.executable, __file__, '--connect-socket', path],
+                stdout=sender, stderr=subprocess.PIPE, text=True, timeout=35)
+            if result.returncode:
+                raise RuntimeError('Cannot open registered App Server socket: ' + result.stderr.strip())
+            _, fds, _, _ = socket.recv_fds(receiver, 1, 1)
+        sock = socket.socket(fileno=fds[0])
+        sock.settimeout(30)
+        return sock
+    except Exception:
+        sock.close()
+        raise
+
+
+class RoutedRPC:
+    """One local creation connection; thread operations follow persisted endpoints."""
+    def __init__(self, runtime_for, factory=RPC):
+        self.runtime_for, self.factory = runtime_for, factory
+        self.stack = ExitStack()
+        self.connections = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return self.stack.__exit__(*args)
+
+    def connection(self, endpoint):
+        if endpoint not in self.connections:
+            self.connections[endpoint] = self.stack.enter_context(self.factory(endpoint))
+            self.connections[self.connections[endpoint].socket_path] = self.connections[endpoint]
+        return self.connections[endpoint]
+
+    @property
+    def socket_path(self):
+        return self.connection(None).socket_path
+
+    def for_thread(self, thread_id):
+        return self.connection(self.runtime_for(thread_id))
+
+    def call(self, method, params):
+        connection = self.for_thread(params['threadId']) if 'threadId' in params else self.connection(None)
+        return connection.call(method, params)
+
+
 def snapshot(rpc, thread_id):
     thread = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
     turns = rpc.call("thread/turns/list", {
@@ -67,6 +132,7 @@ def snapshot(rpc, thread_id):
     turn = turns[0] if turns else None
     return {
         "thread_id": thread["id"], "cwd": thread["cwd"],
+        "socket_path": rpc.for_thread(thread_id).socket_path,
         "runtime": thread["status"], "model": thread.get("model"),
         "effort": thread.get("reasoningEffort"),
         "turn": ({k: turn.get(k) for k in ("id", "status", "error")} if turn else None),
@@ -74,6 +140,7 @@ def snapshot(rpc, thread_id):
 
 
 def require_unarchived(rpc, thread_id, cwd):
+    rpc = rpc.for_thread(thread_id)
     cursor = None
     while True:
         page = rpc.call("thread/list", {"cwd": cwd, "archived": False, "limit": 100,
@@ -83,3 +150,12 @@ def require_unarchived(rpc, thread_id, cwd):
         cursor = page.get("nextCursor")
         if not cursor:
             raise ValueError("Thread is not listed as unarchived; no resume or instruction sent")
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3 or sys.argv[1] != '--connect-socket':
+        raise SystemExit('usage: rpc.py --connect-socket PATH')
+    with socket.socket(socket.AF_UNIX) as target, socket.socket(fileno=1) as output:
+        target.settimeout(30)
+        target.connect(sys.argv[2])
+        socket.send_fds(output, [b'1'], [target.fileno()])
