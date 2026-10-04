@@ -15,7 +15,7 @@ export const masqueradeGroups: { title: string; fields: FieldDefinition[] }[] = 
   { title: 'String response', fields: [
     { name: 'Content', kind: 'string', multiline: true, hint: 'Response body; line breaks and empty content are kept.' },
     { name: 'Headers', kind: 'headers', hint: 'Response headers for string masquerade. Keys and values are saved without trimming.' },
-    { name: 'StatusCode', kind: 'int32', hint: 'Signed int32. For string, 0 compiles as the Core default 200; backend checks nonzero 100..999. Other types retain this value without consuming it.' },
+    { name: 'StatusCode', kind: 'int32', hint: 'Signed int32. For string, 0 uses the Core default 200 at runtime; backend checks nonzero 100..999. Other types retain this value without consuming it.' },
   ] },
   { title: 'File response', fields: [
     { name: 'Dir', kind: 'string', hint: 'Existing directory read by the Node Core process. This form does not create or distribute files.' },
