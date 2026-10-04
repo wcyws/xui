@@ -2,6 +2,8 @@
 
 当前后继 [#1861 XHTTP完整字段与唯一XMUX表单](xhttp-inbound-form.md#pm-独立验收与交付)已在同一local文本和原Save/Compile/显式Push接入；本基础表单行为与原证据保持，其他完整protocol/transport/security/Profile仍后继。
 
+[#1863 WS5/gRPC8完整传输表单](ws-grpc-inbound-form.md#pm-独立验收与交付)同样在原local文本上接入，基础提交与新传输编辑相互失效旧表单；原公共consumer回归通过，其他边界取该任务，本旧合同/证据不扩大。
+
 合同 v1。能力 [#1855](https://github.com/wcyws/xui/issues/1855)，tracking [#5](https://github.com/wcyws/xui/issues/5)，母目标 [#1403](https://github.com/wcyws/xui/issues/1403)。integrating PM `PM16-1855` 直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM16-1855` 直属 PM。唯一产品分支 `codex/pm16-inbound-basic-form-1855`，源基线 `190d2a9fa7f1b0f69f478739fbb691bd7c8b09d2`。本任务与同轮产品PR承担整段交付，不把组件或测试当完成。
 
 PM assigned `/work/xui/.worktrees/pm16-inbound-basic-form-1855`；Worker assigned `/work/xui/.worktrees/worker-pm16-inbound-basic-form-1855`，从含本冻结文件的提交分配 **detached** 工作树，不建第二分支/PR。Worker初始 `gpt-6.1-sol/high`、never/full，普通有界UI/既有provider集成用DELIVERY默认档；后续实际难点按原会话新turn升档，不中断重建。真实thread/turn/config及冻结commit由本次Issue启动回执和PM `.local/pm16-inbound-basic-form-1855/worker-created.json` 引用。

@@ -1,6 +1,6 @@
 import { isLosslessNumber, LosslessNumber, parse, stringify } from 'lossless-json';
 
-export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'headers'; hint?: string };
+export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'headers'; hint?: string };
 export const xhttpGroups: { title: string; fields: FieldDefinition[] }[] = [
   { title: 'Common', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
   { title: 'Padding', fields: [
@@ -80,6 +80,12 @@ function integer(text: string, bits: 32 | 64, json: boolean) {
 }
 function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
   switch (definition.kind) {
+    case 'uint32': {
+      const match = /^(0|[1-9]\d*)$/.exec(edit.text);
+      if (!match || match[0] !== edit.text) throw new Error('Use an unsigned decimal JSON integer, without signs, spaces, decimals or exponent.');
+      if (BigInt(edit.text) > 4294967295n) throw new Error('Integer must fit uint32 (0..4294967295).');
+      return new LosslessNumber(edit.text);
+    }
     case 'int32': return integer(edit.text, 32, true);
     case 'int64': return integer(edit.text, 64, true);
     case 'range': {
@@ -107,7 +113,7 @@ export function fieldError(definition: FieldDefinition, edit: FieldEdit): string
   try { setValue(definition, edit); return null; }
   catch (cause) { return cause instanceof Error ? cause.message : String(cause); }
 }
-function applyFields(object: Row, definitions: FieldDefinition[], edits: FieldEdits) {
+export function applyFields(object: Row, definitions: FieldDefinition[], edits: FieldEdits) {
   let changed = false;
   for (const definition of definitions) {
     const edit = edits[definition.name];

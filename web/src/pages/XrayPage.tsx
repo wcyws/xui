@@ -13,6 +13,7 @@ import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundXHTTPEditor } from '../features/xray/InboundXHTTPEditor';
+import { InboundTransportEditor } from '../features/xray/InboundTransportEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -216,6 +217,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundBasicEditor inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundXHTTPEditor inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
+        <InboundTransportEditor inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>

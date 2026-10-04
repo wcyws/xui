@@ -232,6 +232,24 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+[PM16 #1863](workers/ws-grpc-inbound-form.md#pm-独立验收与交付) adds an explicitly
+selected existing VLESS WebSocket/gRPC editor beside the basic/XHTTP editors.
+All five WS and eight gRPC fields use Keep/Set/Unset on the same local
+`texts.inbounds`; identity and transport kind stay read-only. WS heartbeat is
+uint32; gRPC timeout/window fields remain signed int32 in the saved Draft,
+with normalization only in the original renderer. Untouched presence and
+numeric tokens, other groups and JSON/history/restore/Diff are retained.
+The form submits locally; the original Save/Compile/explicit Push still own
+persistence and application. PM independently verified the normal embedded
+SPA and production SQLite: all fields authored in the actual forms, real SQL
+Save failure retaining input, same-DB process/new-page reopen and Compile,
+then one original explicit browser Push. Both official Core transports accept
+new parameters and reject old ones after Push; a wrong WS Host is rejected.
+Save/Compile sends no implicit SSH/Apply. Prepared identity/Binding/A-B and
+isolated service-manager commands are disclosed in the task. Client-only
+fields are stored/output on inbound; other protocol/transport/security forms,
+outbound and Profile remain later goals.
+
 [PM16 #1861](workers/xhttp-inbound-form.md#pm-独立验收与交付) adds the local consumer for an
 explicitly selected existing VLESS/XHTTP inbound: all 27 fields plus the original
 separate six-field XMUX. Common/advanced groups use Keep original, Set value and

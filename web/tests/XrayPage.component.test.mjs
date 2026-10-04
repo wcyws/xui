@@ -138,6 +138,10 @@ try {
       "NoSSEHeader":false,"ServerMaxHeaderBytes":0,"unknown":{"big":9007199254740993127}}},
     "xmux":{"maxConcurrency":"16-32","maxConnections":"3","hKeepAlivePeriod":-9223372036854775808},
     "protocol_config":{"decryption":"none"},"security":{"Kind":"none","TLS":null},"sockopt":{"mark":0}}`));
+  localInbounds.push(parse(`{"id":"grpc-local","tag":"grpc-current","protocol":"vless","port":7444,
+    "transport":{"Kind":"grpc","GRPC":{"ServiceName":"old-service","Authority":null,"MultiMode":false,
+      "IdleTimeout":0,"HealthCheckTimeout":-2,"PermitWithoutStream":false,"InitialWindowsSize":0,"UserAgent":""}},
+    "protocol_config":{"decryption":"none","exponent":1.20e+30},"security":{"Kind":"none","TLS":null}}`));
   const localOutbounds = parse(area('outbounds').props.value);
   localOutbounds.push({ id: ' local/block ? ', tag: 'block-local', protocol: 'blackhole' });
   await edit('inbounds', stringify(localInbounds, null, 2));
@@ -210,10 +214,14 @@ try {
   await click('Confirm restore');
   assert.equal(area('inbounds').props.value, beforeRestore);
   const openXHTTP = async () => { await basicChange('Existing local XHTTP inbound', '2'); await click('Edit inbound XHTTP fields'); };
+  const changeInDialog = async (dialog, label, value) => {
+    await act(async () => { renderer.root.find((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === dialog)
+      .find((entry) => ['input', 'select'].includes(entry.type) && entry.props['aria-label'] === label).props.onChange({ target: { value } }); });
+  };
   const xhttpSet = async (name, value, type) => {
-    await basicChange(`${name} action`, 'set');
-    if (type) await basicChange(`${name} type`, type);
-    await basicChange(`${name} value`, value);
+    await changeInDialog('Edit inbound XHTTP fields', `${name} action`, 'set');
+    if (type) await changeInDialog('Edit inbound XHTTP fields', `${name} type`, type);
+    await changeInDialog('Edit inbound XHTTP fields', `${name} value`, value);
   };
   const xhttpDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound XHTTP fields');
   const xhttpBefore = Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map((group) => [group, area(group).props.value]));
@@ -273,6 +281,73 @@ try {
   await openXHTTP(); await xhttpSet('Host', 'stale-before-reload'); await click('Reload saved Draft');
   assert.equal(xhttpDialog().length, 0);
   assert.equal(stringify(runtime), runtimeBefore);
+  const openTransport = async (index = 0) => {
+    await basicChange('Existing local WebSocket or gRPC inbound', String(index));
+    await click('Edit inbound transport fields');
+  };
+  const transportDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound transport fields');
+  const transportSet = async (name, value) => { await changeInDialog('Edit inbound transport fields', `${name} action`, 'set'); await changeInDialog('Edit inbound transport fields', `${name} value`, value); };
+  const transportBefore = Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map((group) => [group, area(group).props.value]));
+  const beforeTransportRequests = calls.length;
+  await openTransport(); await transportSet('Host', 'cancelled'); await click('Cancel transport edit');
+  await openTransport(); await click('Submit transport to local Draft');
+  assert.equal(area('inbounds').props.value, transportBefore.inbounds);
+  await openTransport(); await transportSet('Host', ' ws.new '); await transportSet('Path', '/ws/new');
+  await transportSet('AcceptProxyProtocol', 'true'); await transportSet('HeartbeatPeriod', '4294967295');
+  await basicChange('Headers action', 'set'); await basicChange('Headers key 1', 'Host'); await basicChange('Headers value 1', ' legacy-host ');
+  await click('Compile saved Draft'); // Pending invalidates the unsubmitted form; no automatic Save.
+  assert.equal(transportDialog().length, 0);
+  assert.equal(stored.document.inbounds[0].transport.WS.Host, 'keep.test');
+  await openTransport(); await transportSet('Host', ' ws.new '); await transportSet('Path', '/ws/new');
+  await transportSet('AcceptProxyProtocol', 'true'); await transportSet('HeartbeatPeriod', '4294967295');
+  await basicChange('Headers action', 'set'); await basicChange('Headers key 1', 'Host'); await basicChange('Headers value 1', ' legacy-host ');
+  await edit('core', '{');
+  assert.equal(transportDialog().length, 1);
+  await click('Submit transport to local Draft');
+  assert.equal(area('core').props.value, '{');
+  assert.equal(button('Save Draft').props.disabled, true);
+  assert.doesNotMatch(markup(), /Final JSON preview/);
+  await edit('core', transportBefore.core);
+  await openTransport(3);
+  for (const [name, value] of Object.entries({ ServiceName: '/new/service/Tun|Multi', Authority: '', MultiMode: 'true',
+    IdleTimeout: '-2147483648', HealthCheckTimeout: '2147483647', PermitWithoutStream: 'false', InitialWindowsSize: '-9', UserAgent: ' user-agent ' })) await transportSet(name, value);
+  await click('Submit transport to local Draft');
+  const expectedTransports = parse(transportBefore.inbounds);
+  Object.assign(expectedTransports[0].transport.WS, { Host: ' ws.new ', Path: '/ws/new', Headers: { Host: ' legacy-host ' },
+    AcceptProxyProtocol: true, HeartbeatPeriod: parse('4294967295') });
+  Object.assign(expectedTransports[3].transport.GRPC, { ServiceName: '/new/service/Tun|Multi', Authority: '', MultiMode: true,
+    IdleTimeout: parse('-2147483648'), HealthCheckTimeout: parse('2147483647'), PermitWithoutStream: false,
+    InitialWindowsSize: parse('-9'), UserAgent: ' user-agent ' });
+  assert.deepEqual(parse(area('inbounds').props.value), expectedTransports);
+  assert.equal(calls.length, beforeTransportRequests + 1); // Only the explicit Compile above.
+  for (const group of ['outbounds', 'core', 'raw_patch']) assert.equal(area(group).props.value, transportBefore[group]);
+  const submittedTransport = area('inbounds').props.value, savedBeforeTransport = stringify(stored);
+  failSave = true;
+  await click('Save Draft');
+  assert.equal(area('inbounds').props.value, submittedTransport);
+  assert.equal(stringify(stored), savedBeforeTransport);
+  assert.match(markup(), /Local changes are not saved|INTERNAL_ERROR/);
+  failSave = false;
+  await openTransport(); await transportSet('Host', 'stale-on-save'); await click('Save Draft');
+  assert.equal(transportDialog().length, 0);
+  assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds']);
+  assert.deepEqual(stored.document.inbounds, expectedTransports);
+  assert.match(calls.at(-1)[1].body, /1\.20e\+30|2\.370|9007199254740993124|-2147483648|4294967295/);
+  await click('Reload saved Draft'); assert.deepEqual(parse(area('inbounds').props.value), expectedTransports);
+  await click('Compare saved Draft with last confirmed applied revision');
+  await openTransport(); await transportSet('Path', '/unsaved'); await click('Submit transport to local Draft');
+  assert.doesNotMatch(markup(), /No centrally confirmed applied revision/);
+  await openTransport(); await transportSet('Host', 'stale-basic'); await openBasic(0);
+  await basicChange('Inbound tag', 'transport-basic'); await click('Submit to local Draft'); assert.equal(transportDialog().length, 0);
+  await openTransport(); await transportSet('Host', 'stale-xhttp'); await openXHTTP(); await xhttpSet('Path', '/temporary');
+  await click('Submit XHTTP to local Draft'); assert.equal(transportDialog().length, 0);
+  await openTransport(); await transportSet('Host', 'stale-text'); await edit('inbounds', area('inbounds').props.value + ' ');
+  assert.equal(transportDialog().length, 0);
+  await openTransport(); await transportSet('Host', 'stale-restore'); await click('Restore selected Document'); await click('Confirm restore');
+  assert.equal(transportDialog().length, 0); assert.deepEqual(parse(area('inbounds').props.value), expectedTransports);
+  await openTransport(); await transportSet('Host', 'stale-reload'); await click('Reload saved Draft'); assert.equal(transportDialog().length, 0);
+  assert.equal(stringify(runtime), runtimeBefore);
+  console.log('WS/gRPC form -> same local text -> original REST Save consumer: PASS (HTTP simulated, SQL/Core production acceptance remains PM-owned)');
   const savedBasicVersion = Number(stored.draft_version);
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
@@ -398,6 +473,7 @@ try {
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openBasic(0);
   await basicChange('Inbound tag', 'stale-node-form');
@@ -405,12 +481,16 @@ try {
   assert.equal(basicDialog().length, 0);
   assert.equal(xhttpDialog().length, 0);
   await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
+  assert.equal(transportDialog().length, 0);
+  await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
+  assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
+  assert.equal(transportDialog().length, 0);
   assert.equal(xhttpDialog().length, 0);
   let finishNewRead;
   const newClient = { ...restApiClient, getDraft: () => new Promise((resolve) => { finishNewRead = () => resolve({ ok: true, value: { draft: stored, node_clients: nodeClients } }); }) };
@@ -425,10 +505,12 @@ try {
   deferSave = false;
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
+  await openTransport(); await transportSet('Host', 'api-stale-transport');
   await openXHTTP(); await xhttpSet('Host', 'api-stale-xhttp');
   await act(async () => { swapClient(restApiClient); });
   assert.equal(basicDialog().length, 0);
-  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp/);
+  assert.equal(transportDialog().length, 0);
+  assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport/);
   assert.equal(xhttpDialog().length, 0);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],

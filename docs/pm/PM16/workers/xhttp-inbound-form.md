@@ -1,5 +1,7 @@
 # 已有 VLESS/XHTTP 入站与唯一 XMUX 表单 — #1861
 
+后继 [#1863 WS5/gRPC8完整传输表单](ws-grpc-inbound-form.md#pm-独立验收与交付)复用同一local文本、字段控件与lossless局部回写，XHTTP/XMUX原行为和公共consumer回归通过。新能力不改本provider/历史证据，也不唤醒本已accepted Role或重跑本运行树。
+
 合同 v1。integrating PM `PM16-1861` 直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM16-1861` 直属 PM。能力/任务 [#1861](https://github.com/wcyws/xui/issues/1861)，tracking [#5](https://github.com/wcyws/xui/issues/5)。原完整指派 `/work/xui/.local/supervisor-xhttp-form-20261004/assignment.md` 适用；本合同不覆盖上位 current。仅本次已有 VLESS/XHTTP 的表单结果，涉及 C29-F04/F05 与 C29-F07 的 XMUX 子集，永久 owner/点数不变。
 
 PM assigned `/work/xui/.worktrees/pm16-xhttp-inbound-form-1861`，唯一产品 branch `codex/pm16-xhttp-inbound-form-1861`，源基线 `6e04ca156d6c7de58aa7c72d6f9e81b2d862571b`。Worker assigned `/work/xui/.worktrees/worker-pm16-xhttp-inbound-form-1861`，由 PM 从含本合同的提交分配 **detached** 树并返回连续提交，不另建 branch/PR。初始 `gpt-6.1-sol/high`、never/full：原 provider 与 Reference 已核清，普通有界 UI 集成使用 DELIVERY 默认档。实际冻结 commit/thread/turn/config/列表回执取 #1861 与 PM `/work/xui/.local/pm16-xhttp-inbound-form-1861/worker-created.json`。无辅助 agent。

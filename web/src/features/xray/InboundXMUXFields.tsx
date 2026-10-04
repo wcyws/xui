@@ -45,7 +45,7 @@ export function XHTTPField({ definition, original, edit, onChange }: {
         <p className="muted">No rows sets an explicit empty object. For repeated keys, the last row is used.</p>
       </div> : <label>Value
         <input aria-label={`${name} value`} value={edit.text} spellCheck={false}
-          inputMode={kind === 'int32' || kind === 'int64' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
+          inputMode={kind === 'int32' || kind === 'int64' || kind === 'uint32' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
           onChange={(event) => onChange({ ...edit, text: event.target.value })} />
       </label>}
     </> : null}
