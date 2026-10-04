@@ -1,4 +1,16 @@
-# 完整 XHTTP 入站字段 Reference
+# PM06 当前 Reference
+
+## Hysteria2 masquerade
+
+本题 PM 实际只读核对共享 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，两 checkout 干净。实读 Core `infra/conf/transport_method.go` 的完整 Masquerade/HysteriaConfig/Build、`transport/internet/hysteria/{config.proto,hub.go,dialer.go}`；面板实读 `frontend/src/schemas/protocols/stream/hysteria.ts` 与 `frontend/src/pages/inbounds/form/protocols/hysteria.tsx`。无新 manifest ID，不复制 Reference 业务代码。
+
+采用 Core 的 type/dir/url/rewriteHost/insecure/content/headers/statusCode 八字段；Listen 按 type lower-case 分派默认/404、file、proxy、string，但保 authored 拼写。AuthHTTP 先走原身份 validator，成功后 StreamDispatcher 才交隧道；masquerade消费认证未成功的 HTTP/3 请求。dialer不消费masquerade，所以本新增只供入站，共享出站非nilmasquerade明确拒绝，原无masquerade行为保持。timeout0仅输出60，不回写保存值。
+
+file实际使用目标Core已有目录；proxy实际ReverseProxy需要 http/https URL 与Host，rewriteHost决定上游Host，insecure只控制上游TLS；不可达保持502，不后台探测或自动部署。string直接消费content、header map和statusCode，0默认200。定向读取 Core `go.mod` 固定 apernet/quic-go `6c6cc9bcb716` 的 `http3/response_writer.go`：非零WriteHeader接受100..999，1xx先发informational再由Write补200，204/304无body；XUI仅校验这一实际写响应边界，不照抄面板599上限。
+
+新增typed pointer字段保 unset/显式空、false、0、空headers与对象presence，必要clone隔离输入。拒绝面板auto-seed/按type删除、独立Auth及pinned Core不存在的xForwarded；不新建RawPatch/最终JSON注入或第二配置源。精确字段、错误和证明见 [本题冻结任务](workers/hysteria-inbound-masquerade.md)。定向HTTP3依赖副本及provider哈希在 `/work/xui/.local/pm06-hysteria-masquerade-1865/`，旧Reference/工具/运行树只读，不执行旧fixture或VM。
+
+## 完整 XHTTP 入站字段
 
 PM 实际只读核对两个共享 checkout，均干净；不切换或修改它们：
 

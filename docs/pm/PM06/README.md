@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：完整 XHTTP 入站 #1859
+## 当前能力：Hysteria2 入站 masquerade #1865
+
+integrating PM `PM06-1865` 直属 `SUPERVISOR`，承接 [#1865](https://github.com/wcyws/xui/issues/1865) / [tracking #298](https://github.com/wcyws/xui/issues/298)。本能力扩充原 Hysteria transport 的 typed masquerade 八字段，沿原 JSON 工作区 Save、同库重开、Compile 与网页显式 Push 到固定官方 Core，证明实际 HTTP/3 响应及原合法身份隧道保持。精确输入/presence/side/最小验证、唯一 Worker 产品路径与 PM 单写文档见 [冻结任务](workers/hysteria-inbound-masquerade.md)，步骤见 [PLAN](PLAN.md)，实际参考取舍见 [REFERENCE_NOTES](REFERENCE_NOTES.md#hysteria2-masquerade)。
+
+认证仍由 PM04 全局 Client/Binding 与原 validator 提供，无 transport.Auth 或第二口令。新增字段原值保存、headers/指针隔离；无masquerade保持原两字段与默认404，timeout0只在输出变60。file依赖目标已有目录，proxy依赖可达上游；专用表单、出站、TLS/Profile与文件分发仍后继。唯一 Worker 由本 PM 创建、指导、独立验收与自然收口；实际配置/提交/资源状态取 #1865，不恢复旧 accepted 角色。产品与获准 current/catalog 同一 PR，永久 ownership 不变。
+
+## 已交完整 XHTTP 入站 #1859
 
 新 integrating PM `PM06-1859` 承接 [#1859](https://github.com/wcyws/xui/issues/1859) / [tracking #298](https://github.com/wcyws/xui/issues/298)，直属 `SUPERVISOR`。完整字段通过现有 typed Draft 保存/重开、Compile 和用户原显式 Push 到固定官方 Core；不是仅 Mode renderer 或新表单任务。技术冻结与唯一 Worker/路径见 [任务](workers/xhttp-inbound-fields.md)，接续步骤见 [PLAN](PLAN.md)，实际 Reference 见 [说明](REFERENCE_NOTES.md)。完整 27 字段、唯一 XMUX 与原保存/重开/Compile/显式 Push 已通过 PM 独立生产验收，实际连接与边界见 [终验证据](workers/xhttp-inbound-fields.md#pm-独立验收与交付)。唯一产品 PR/Git/Role 尾项取 #1859 终包。
 
