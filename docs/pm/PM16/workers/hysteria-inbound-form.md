@@ -1,6 +1,6 @@
 # 已有 Hysteria2 传输与 masquerade 表单 — #1867
 
-合同 v1。integrating PM `PM16-1867` 直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM16-1867` 直属 PM。[任务 #1867](https://github.com/wcyws/xui/issues/1867)、[tracking #5](https://github.com/wcyws/xui/issues/5)，涉及 C29-F04/F05，永久 ownership/点数不变。完整上位指派 `/work/xui/.local/supervisor-hysteria-form-20261004/assignment.md` 与 Issue 同文，全部适用，本冻结不覆盖 current。
+合同 v1.1（仅澄清 Reference 实际目录与 HEAD 的写法，行为和 allowlist 同 v1）。integrating PM `PM16-1867` 直属 `SUPERVISOR`；唯一正式 Worker `WORKER-PM16-1867` 直属 PM。[任务 #1867](https://github.com/wcyws/xui/issues/1867)、[tracking #5](https://github.com/wcyws/xui/issues/5)，涉及 C29-F04/F05，永久 ownership/点数不变。完整上位指派 `/work/xui/.local/supervisor-hysteria-form-20261004/assignment.md` 与 Issue 同文，全部适用，本冻结不覆盖 current。
 
 PM assigned `/work/xui/.worktrees/pm16-hysteria-inbound-form-1867`，唯一产品 branch `codex/pm16-hysteria-inbound-form-1867`，源基线 `6bf6e0639c4548529ae497a560e9f9870d52b1f9`。PM actual thread `01a1073a-93a9-7b50-940a-c2962026bc8c`，Supervisor thread `01a10622-4c6a-7dc0-ba3e-b7c7925d6485`。Worker assigned `/work/xui/.worktrees/worker-pm16-hysteria-inbound-form-1867`，由 PM 从包含本合同的提交分配 **detached** 树，只返回连续提交，不另建 branch/PR。
 
@@ -82,7 +82,7 @@ PM 单写：PM16 README/PLAN/WEB/REFERENCE_NOTES/本文件；旧 basic/xhttp/ws-
 
 统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一原箱 `/work/xui/.local/role-mailbox/state.sqlite3`。首核 actual thread/turn/model/effort/never-full、自有 capi HOME/CODEX_HOME/config/auth/sudo root、assigned detached/HEAD/独立持久列表后 `report --role WORKER-PM16-1867 --kind status`。规则只引 [DELIVERY](../../../core/DELIVERY.md)，操作只引 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md) 与 [GITHUB](../../../core/GITHUB.md)。重要提醒先 attention、逐条 handle，沿原目标/current/ownership 处理；只等下级自然结束 turn，不长 wait。普通技术反证给 PM 原位修订/取得精确版本，真实跨目标/ownership/业务删除冲突才由 PM→Supervisor。
 
-Reference 自己实际读：只读干净 `/work/xui/reference_projects/MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/inbounds/form/protocols/hysteria.tsx`、`schemas/protocols/stream/hysteria.ts`、`components/form/HeaderMapEditor.tsx`；只读 `/work/xui/reference_projects/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_method.go` Masquerade/HysteriaConfig/Build、`transport/internet/hysteria/hub.go` HTTP3/auth/StreamDispatcher。采用字段组织/map 行/显式本地提交，拒绝默认 seed/type 清字段/独有 xForwarded/另造 Auth/599 上限/trim/普通 JSON 重建，实际取舍见 [REFERENCE_NOTES](../REFERENCE_NOTES.md)。不复制业务代码。
+Reference 自己实际读：实际目录为只读干净 `/work/xui/reference_projects/MHSanaei__3x-ui`，HEAD `2730e4d071ae7d05225d44930463fccfa89b630e`；读取 `frontend/src/pages/inbounds/form/protocols/hysteria.tsx`、`frontend/src/schemas/protocols/stream/hysteria.ts`、`frontend/src/components/form/HeaderMapEditor.tsx`。另一实际目录为只读 `/work/xui/reference_projects/Xray-core`，HEAD `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；读取 `infra/conf/transport_method.go` Masquerade/HysteriaConfig/Build、`transport/internet/hysteria/hub.go` HTTP3/auth/StreamDispatcher。目录名不包含 `@HEAD` 后缀。采用字段组织/map 行/显式本地提交，拒绝默认 seed/type 清字段/独有 xForwarded/另造 Auth/599 上限/trim/普通 JSON 重建，实际取舍见 [REFERENCE_NOTES](../REFERENCE_NOTES.md)。不复制业务代码。
 
 Zcode：本表单、同 local consumer 与真实应用为紧密主线，PM fresh 四公开 label 均 0；无可独立丢弃低风险包，不拆字段/helper/mock/fixture 填队列，不等待外部结果。
 
