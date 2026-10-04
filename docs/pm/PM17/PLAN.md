@@ -1,11 +1,11 @@
 # PM17 当前交付计划
 
-唯一能力 [#1837](https://github.com/wcyws/xui/issues/1837)：已保存 Draft/引用身份对中心最后确认应用原版本的业务层及最终 JSON 结构化 Diff，并接入真实 Xray 工作区。完整冻结合同及唯一 Worker 子集见 [任务](workers/draft-applied-diff.md)。
+唯一能力 [#1849](https://github.com/wcyws/xui/issues/1849)：现 Xray 工作区发现历史、明确选版并确认，只把历史 Document 四组恢复为新的中心已保存 Draft，后续沿原显式 Push。完整输入输出、路径及最小证据见 [合同](workers/revision-restore.md)。
 
-1. PM 冻结 Reference/DTO/比较/HTTP/页面边界，唯一 Worker 实现原历史读取、两层差异与 HTTP/Web consumer。
-2. PM 同产品分支接通正常 Controller/router，独立亲验真实 SQLite、编译及嵌入 SPA，维护指派精确 current/catalog/API。
-3. 唯一产品 PR 合并后收口旧210/211替代与 Worker 生命周期/资源，给 Supervisor 最终短包。
+1. PM 从真实 provider/Reference 冻结列表、恢复与页面合同，创建唯一 Worker #1850 在同产品基线 detached 树实现完整代码接线；范围冻结 checkpoint 给 Supervisor。
+2. PM 串行集成提交，维护 assignment 授权的领域/current/catalog/API；独立亲验正常 Controller/SQLite/嵌入 SPA 的恢复、重开、当前身份编译与原显式 Push 产生并确认新 revision，报告能力级 checkpoint 后继续。
+3. 唯一产品 PR 合并，记录旧212/213承接及215依赖保全，完成 Worker 自然 final/accept/archive 与本次新资源保全/回收，给 Supervisor 最终 delivered 短包。
 
-无 Profile、历史列表/rollback、新身份策略、保存/Apply或自动执行扩项；不恢复1835/历史 accepted Role，不等待Zcode。
+恢复只保存 Document，当前身份/Binding、applied、策略与账本保持；保存不承诺可编译，失败沿原真错误。直接历史 Task 部署、完整表单/Profile、自动修复/Push 均不属于本结果。已有 Diff #1837 及其他 provider 只读复用，不恢复 accepted Role；Zcode 无独立合格包。
 
-当前：完整生产链及独立嵌入 SPA/SQLite 终验已完成，Worker 固定子集已接受且自然终态。唯一产品 PR、旧210/211替代、Worker归档读回/ignored整体保全及资源回收按 [#1837 最终回执](https://github.com/wcyws/xui/issues/1837) 绑定；全生命周期完成后才向直属 SUPERVISOR report delivered。证据见 [PM终验](workers/draft-applied-diff.md#pm独立验收与交付)。
+当前：合同 v1 已冻结，尚未交付本能力。Worker 启动、独立验收及最终 Git/Role/资源事实按 [#1849](https://github.com/wcyws/xui/issues/1849) 回执更新；不预写 merge/accept/archive。

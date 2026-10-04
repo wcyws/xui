@@ -88,15 +88,15 @@
 
 ## 本轮交付
 
-唯一能力 [#1837](https://github.com/wcyws/xui/issues/1837)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)，母目标 [#1403](https://github.com/wcyws/xui/issues/1403)：已保存配置及引用身份对中心最后确认应用版本的业务层和最终 JSON 结构化 Diff，接入现 Xray 工作区。
+唯一能力 [#1849](https://github.com/wcyws/xui/issues/1849)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)，母目标 [#1403](https://github.com/wcyws/xui/issues/1403)：现 Xray 工作区发现历史、明确选版并确认，仅将历史 Frozen.Draft.Document 四组恢复为新的中心已保存 Draft，后续沿原显式 Push。
 
-完整合同/唯一 Worker 子集见 [draft-applied-diff](workers/draft-applied-diff.md)，范围/完成步骤见 [PLAN](PLAN.md)，实际源码依据见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。integrating PM `PM17-1837` 直属 SUPERVISOR；唯一产品 branch `codex/pm17-draft-diff-1837`，源基线 `c237004ee169db89513a7605efcd2fd23ff8ed84`。本能力由 PM 同 PR 接线、独立终验、合并及 Worker 收口，完成前不报 delivered。
+完整合同及唯一 Worker [#1850](https://github.com/wcyws/xui/issues/1850) 见 [revision-restore](workers/revision-restore.md)，步骤见 [PLAN](PLAN.md)，源码依据见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。integrating PM `PM17-1849` 直属 SUPERVISOR；唯一产品 branch `codex/pm17-revision-restore-1849`，源基线 `e82d4808a10a8f4ec0289106b98e14049509dcce`。PM 独占本结果代码/文档/catalog 集成、产品终验与合并及 Worker 生命周期；永久 ownership 不变。
 
-唯一正式 Worker [#1838](https://github.com/wcyws/xui/issues/1838) 已自然 final/completed 并由 PM 独立验收 accept；Sol/xhigh、never/full、detached 配置见 [启动回执](https://github.com/wcyws/xui/issues/1837#issuecomment-5975090756)。真实 Controller/SQLite/嵌入 SPA 两层 Diff、关键失败和全库纯读证明见 [PM验收](workers/draft-applied-diff.md#pm独立验收与交付)；唯一 PR merge、归档/资源及旧210/211替代见 #1837 最终回执。
+当前合同 v1 已冻结，Worker 初始 Sol/xhigh、never/full、由 PM 分配同产品基线 detached 树。启动与真实 thread/turn/env/列表、独立验收、唯一 PR 及最终资源映射留 #1849/#1850 回执；本能力尚未交付，不预写 merge/accept/archive。
 
-当前与历史来源均沿现 CompileFrozen/typed NodeRevision；不保存/初始化、Push、推进 applied 或改身份/策略。完整表单/Profile、历史列表/rollback仍留后继。旧 #210/#211 仅审有效纯读成果，新完整交付后才 supersede；旧 #211 是 #213 base，全部指定 stack/refs/树/bundle/VM/shared.local保全。
+恢复复用原 GetRevision 与 F02 新保存/readback，只恢复 Document；当前身份/Binding、applied、策略与账本保持。当前认证和恢复 Document 在下一次原 Push 中冻结为新的历史；保存成功不保证可编译，缺入站/raw认证冲突/Profile 失败仍沿真错误。直接历史 Task 部署及完整表单/Profile 留后继。
 
-已交 F06/F23/F08 不恢复；现 provider 接口与历史独立验收见下方领域合同/示例和 [F08 task](workers/c10-f08-create-revision.md)。Zcode none：本题 provider/consumer为同一主线必需结果，无可隔离且节省准备/验收成本的独立项。
+已交 #1837 GetRevision/两层 Diff、F06/F23/F08 与原 Push 只读复用，不恢复 accepted Role；Diff 合同和独立生产证明见 [原任务](workers/draft-applied-diff.md#pm独立验收与交付)。旧 #212/#213 只承接适用纯读成果，typed schema 差异记录后才 supersede；#215 依赖 #213 head，远端 head 及全部指定旧树/ref/bundle/VM/shared.local 保全。Zcode none：本题恢复/共享装配和 provider-consumer 都是同一主线必需结果。
 
 ## 本轮接口交接
 
