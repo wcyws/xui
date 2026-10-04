@@ -3880,14 +3880,16 @@
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 生成 version=2、users 与 Hysteria transport。 |
-| Input | HY2 入站 |
-| Output | InboundIR |
+| Responsibility | 生成原 version=2/users 与 Hysteria transport；完整 typed masquerade 保值/presence 交 C17-F02，认证仍由原 PM04 GlobalClient/Binding 投影，非 transport.Auth。 |
+| Input | HY2 ResolvedInbound 与 clients；原 HysteriaSettings{Version,UDPIdleTimeout} 新增可选 Masquerade 八字段 typed carrier，完整 presence 合同见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Output | InboundIR；保原 version=2、PM04 HY2Auth/稳定统计身份；Hysteria arm、Masquerade、scalar pointers 与 headers map 深拷贝，不别名输入或另一构建产物 |
 | Caller / actor | C11-F04 |
 | Calls | C12-F08 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 安全必须满足 HY2 组合 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 真实原 HTTP Save→同 SQLite DB 关闭/重开 GET→CompileFrozen/BuildNodeIR/完整 JSON/maps/Trace；八字段与 headers/pointers 隔离、原认证/timeout 保存0输出60；必要失败零产物。 |
+| Paths | internal/xraymodel/inbound/hysteria2.go; internal/xraymodel/inbound/hysteria_masquerade_test.go; internal/controller/drafts/hysteria_masquerade_integration_test.go |
+| Worker task | [Hysteria2 入站 typed masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md) |
 
 
 ## C13-F01 — `CreateOutbound(nodeID, input)`
@@ -4088,15 +4090,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 3 |
-| Responsibility | 生成现有 transport typed arm；XHTTP 仅默认 Mode=auto，完整可选字段不预填 Core 默认值；字段/presence 合同见 PM06 xhttp-inbound-fields。 |
-| Input | raw/xhttp/ws/grpc/hysteria；完整 XHTTP typed surface 见 docs/pm/PM06/workers/xhttp-inbound-fields.md |
-| Output | transport.Config；XHTTPSettings 保原 Mode string 与可选 string/bool/map/int32/int64/integer-range scalar；未提供/null 为 unset，显式空/false/0/{} 保留 |
+| Responsibility | 生成现有 transport typed arm；XHTTP 仅默认 Mode=auto，完整可选字段不预填 Core 默认值；字段/presence 合同见 PM06 xhttp-inbound-fields。 Hysteria 构造器保原 version2/timeout60、不 seed Masquerade；本新增由原 JSON 保存 authored 值。 |
+| Input | raw/xhttp/ws/grpc/hysteria；完整 XHTTP typed surface 见 docs/pm/PM06/workers/xhttp-inbound-fields.md；Hysteria2 入站 masquerade typed 八字段见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Output | transport.Config；XHTTPSettings 保原 Mode string 与可选 string/bool/map/int32/int64/integer-range scalar；未提供/null 为 unset，显式空/false/0/{} 保留；Hysteria.Masquerade 可选对象含 string/bool/map[string]string/int32 指针，unset/null 与显式空/false/0/{} 区分 |
 | Caller / actor | Xray compiler |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | Core 默认解释不回写 typed Draft；独立 XMUX 不迁入 transport。 |
-| Minimal verification | 旧 Mode-only/default 兼容；完整可选字段与整数/范围 JSON 类型、presence 往返；只验证本次明确行为。 |
-| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
+| Minimal verification | 旧 Mode-only/default 兼容；完整可选字段与整数/范围 JSON 类型、presence 往返；只验证本次明确行为。 Hysteria 原构造默认与无 Masquerade 两字段 JSON 保持；八字段 typed/presence 往返。 |
+| Worker task | [Hysteria2 入站 typed masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md) |
+| Paths | internal/xraymodel/transport/transport.go; internal/xraymodel/transport/xhttp_fields.go; internal/xraymodel/transport/xhttp_range.go; internal/xraymodel/transport/hysteria_masquerade.go |
 
 
 ## C14-F02 — `UpdateTransport(config, patch)`
@@ -4105,14 +4108,14 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 3 |
-| Responsibility | 修改字段。 |
-| Input | Transport patch |
-| Output | TransportConfig |
+| Responsibility | 规划为修改字段；本能力仅原 typed JSON/Draft whole-group 保存，不新建 UpdateTransport、type 切换 seed/清字段或独立缓存机制。 |
+| Input | Transport patch（规划接口）；Hysteria optional Masquerade 八字段/presence 服从 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Output | TransportConfig（规划接口）；本新增实际保存沿原完整 inbounds group PATCH，未新增 UpdateTransport 实现或另一 patch API |
 | Caller / actor | Xray compiler |
 | Calls | — |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| State / side effect | 规划纯变换传入值/生成产物，不直接落 DB 或 SSH；本题实际持久由原 Draft caller/repository 负责，Save 与 Compile/Apply 分开。 |
 | Result / debug | 类型切换时保留独立草稿缓存可由 UI 实现 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 无新 UpdateTransport 实现；实际保存证明由原 HTTP/Draft 同库重开与完整 Compile 集成承担，见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
 
 
 ## C14-F03 — `ValidateTransport(kind, config)`
@@ -4121,15 +4124,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 保原 kind/arm/mode 与稳定 Code/Path 排序；新增完整 XHTTP 字段的官方范围形状、Host header、placement/method、GET/packet-up、padding/session charset 和 header size 真实约束，不自创 tuning 上限或修复。 |
-| Input | kind 与 transport.Config；XHTTP 精确字段/组合按 PM06 xhttp-inbound-fields 和 pinned Core 5ca6f4b 源码 |
-| Output | transport.ValidationReport{Valid,Findings{Code,Path}}；不改输入，不排序/trim/重写 authored range 或补默认 |
+| Responsibility | 保原 kind/arm/mode 与稳定 Code/Path 排序；新增完整 XHTTP 字段的官方范围形状、Host header、placement/method、GET/packet-up、padding/session charset 和 header size 真实约束，不自创 tuning 上限或修复。 Hysteria 保原 version2/timeout0或2..600，新增 lower-case 比较 type、file 非空dir、proxy http/https URL+Host、string非0status100..999；非当前分支字段保持，不探测文件/网络或修复输入。side由renderer检查。 |
+| Input | kind 与 transport.Config；XHTTP 精确字段/组合按 PM06 xhttp-inbound-fields 和 pinned Core 5ca6f4b 源码；Hysteria optional Masquerade 字段/side 前检查见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Output | transport.ValidationReport{Valid,Findings{Code,Path}}；不改输入，不排序/trim/重写 authored range 或补默认；新 finding 使用 transport.hysteria_masquerade_* 与 config.hysteria.masquerade.<field>，不输出输入内容 |
 | Caller / actor | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | XMUX 互斥仍由 C16-F07/F08 负责；不在 transport 验证中建立第二来源或自动删值。 |
-| Minimal verification | 完整 XHTTP 合法字段与必要官方非法组合、稳定 finding；其他 transport/原 mode 兼容；整数范围端点含逆序/负数及 JSON 形状/溢出。 |
-| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
+| Minimal verification | 完整 XHTTP 合法字段与必要官方非法组合、稳定 finding；其他 transport/原 mode 兼容；整数范围端点含逆序/负数及 JSON 形状/溢出。 Hysteria 未配置/空对象/显式zero/presence 与必要 type/file/proxy/string 非法值稳定 finding，原错误排序保持。 |
+| Worker task | [Hysteria2 入站 typed masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md) |
+| Paths | internal/xraymodel/transport/validation.go; internal/xraymodel/transport/xhttp_validation.go; internal/xraymodel/transport/xhttp_range.go; internal/xraymodel/transport/hysteria_masquerade.go; internal/xraymodel/transport/hysteria_masquerade_test.go |
 
 
 ## C14-F04 — `RenderRawSettings(config)`
@@ -4203,14 +4207,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | version=2、auth、udpIdleTimeout、masquerade。 |
-| Input | Hysteria config |
-| Output | JSON object |
+| Responsibility | 先原 ValidateTransport 后 side；version2、timeout0仅输出60。入站渲染完整 typed masquerade，非当前type字段保留；出站非nil Masquerade（含{}）明确拒绝，原未配置两字段保持。认证仍 PM04 identity/Binding→settings.clients，无 transport.Auth 或第二口令。 |
+| Input | transport.Config/HysteriaSettings{Version uint32,UDPIdleTimeout uint32,Masquerade *HysteriaMasqueradeSettings} 与 Side；八字段可选指针/persisted/Core keys 见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Output | typed HysteriaSettingsJSON{version,udpIdleTimeout,masquerade?}；masquerade 八字段 type/dir/url/rewriteHost/insecure/content/headers/statusCode 保 unset 与显式空/false/0/{}，独立 scalar/map 产物 |
 | Caller / actor | C17-F02;C17-F03 |
 | Calls | C14-F03 |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
+| State / side effect | 纯渲染/不改输入、DB或SSH；任何验证或side失败原 typed DomainError/zero output，context仅side/path/validation_code。默认404保持；file目录、proxy可达上游与TLS为明确目标前提，保存/编译不表示应用。 |
 | Result / debug | Inbound users 可覆盖共享 auth |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | typed 八字段/null/空/false/0/headers{}及对象{} JSON 往返/clone/重复输出隔离；代表非法值/side零产物；真实 Save/同库重开/Compile与 PM 独立原网页 Push/官方 Core HTTP3/原身份隧道证明见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Paths | internal/xraymodel/transport/transport.go; internal/xraymodel/transport/validation.go; internal/xraymodel/transport/hysteria.go; internal/xraymodel/transport/hysteria_masquerade.go; internal/xraymodel/transport/hysteria_masquerade_test.go |
+| Worker task | [Hysteria2 入站 typed masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md) |
 
 
 ## C14-F09 — `TransportCapabilities(kind, xrayVersion)`
@@ -4539,15 +4545,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 逐入站按 ClientIR.ID 精确连接显式持久统计身份，复用 typed renderer，同次生成完整 JSON/实际身份与成员映射；XHTTP 保完整 C14-F05 产物并合成同级唯一 C16-F08 XMUX，保输入和展示 label。 |
-| Input | typed InboundIR 列表；ClientStatIdentity{ClientID, XrayUserStatIdentity}，由调用方从同次冻结完整 PM04 记录投影；生产 PM17 CompilePreview 在同一事务读 Document、bindings、完整凭据与统计身份，C09-F08 仅为独立无凭据视图；Compiler 不读取 DB、不从 label/UUID 生成身份。 |
-| Output | CompiledInbounds{JSON, ClientIdentities, InboundBindings}；JSON 为 []map[string]any，client 映射为 ClientID/CoreEmail 且去重，binding 为 InboundID/Tag/实际 Core Protocol/ClientIDs，均按实际编译顺序；XHTTP 不再仅重组 mode+xmux。 |
+| Responsibility | 逐入站按 ClientIR.ID 精确连接显式持久统计身份，复用 typed renderer，同次生成完整 JSON/实际身份与成员映射；XHTTP 保完整 C14-F05 产物并合成同级唯一 C16-F08 XMUX，保输入和展示 label。 Hysteria 直接消费完整 C14-F08 产物，保原合法身份/Binding/maps，不截断 masquerade 或自动回写 default。 |
+| Input | typed InboundIR 列表；ClientStatIdentity{ClientID, XrayUserStatIdentity}，由调用方从同次冻结完整 PM04 记录投影；生产 PM17 CompilePreview 在同一事务读 Document、bindings、完整凭据与统计身份，C09-F08 仅为独立无凭据视图；Compiler 不读取 DB、不从 label/UUID 生成身份。 Hysteria carrier完整八字段可选 Masquerade，不以 RawPatch 注入或第二认证来源。 |
+| Output | CompiledInbounds{JSON, ClientIdentities, InboundBindings}；JSON 为 []map[string]any，client 映射为 ClientID/CoreEmail 且去重，binding 为 InboundID/Tag/实际 Core Protocol/ClientIDs，均按实际编译顺序；XHTTP 不再仅重组 mode+xmux。 Hysteria 保完整 C14-F08 typed 输出，认证仍原settings.clients，masquerade与source/另一产物隔离。 |
 | Caller / actor | C17-F01 |
 | Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08 |
 | State / side effect | 只变换传入值/生成产物，不直接落 DB 或 SSH；产物不证明节点 applied，持久化由调用方领域负责。 |
 | Result / debug | 错误包含 inbound_id；缺所需身份/tag、矛盾映射或 renderer 失败均返回零产物，不 fallback/生成/静默跳过。跨入站同 client 使用身份原值；case-fold 冲突只限制同一 VLESS 入站实际用户。 |
-| Minimal verification | 真实同库 Draft 保存/重开→PM04 身份/Binding→typed inbound→完整 XHTTP+唯一 XMUX/final JSON/maps/trace；renderer 编译必要非法组合零产物、输入别名隔离；保原身份/label/协议合同。PM06 xhttp-inbound-fields 含正常 SPA/原显式 Push/官方 Core 证明边界。 |
-| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
+| Minimal verification | 真实同库 Draft 保存/重开→PM04 身份/Binding→typed inbound→完整 XHTTP+唯一 XMUX/final JSON/maps/trace；renderer 编译必要非法组合零产物、输入别名隔离；保原身份/label/协议合同。PM06 xhttp-inbound-fields 含正常 SPA/原显式 Push/官方 Core 证明边界。 Hysteria 原 HTTP Save/同库重开→完整八字段 JSON/maps/Trace及真实原 Push HTTP3/合法与错误身份新隧道，见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md |
+| Worker task | [Hysteria2 入站 typed masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md) |
+| Paths | internal/xraymodel/compiler/inbounds.go; internal/xraymodel/compiler/xhttp_fields_test.go; internal/controller/app/draft_xhttp_integration_test.go; internal/xraymodel/compiler/hysteria_masquerade_test.go; internal/controller/drafts/hysteria_masquerade_integration_test.go |
 
 
 ## C17-F03 — `CompileOutbounds(ir)`
@@ -4556,15 +4563,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 逐出站编译；共享 XHTTP renderer 的完整产物与唯一 C16-F08 XMUX 合成，保其他协议/身份/maps/RawPatch；不以本接线放宽 VLESS 出站 RAW+REALITY 限制。 |
-| Input | OutboundIR 列表 |
-| Output | []JSON；共享 XHTTP typed IR 的完整 settings+xmux；不代表完整出站 XHTTP/Relay 产品入口已交付 |
+| Responsibility | 逐出站编译；共享 XHTTP renderer 的完整产物与唯一 C16-F08 XMUX 合成，保其他协议/身份/maps/RawPatch；不以本接线放宽 VLESS 出站 RAW+REALITY 限制。 新 Hysteria 入站 Masquerade（含{}）在出站明确拒绝，不静默丢弃或扩出站/Auth产品能力。 |
+| Input | OutboundIR 列表；共享 HysteriaSettings 新类型可解码，但非nil Masquerade只供入站 |
+| Output | []JSON；共享 XHTTP typed IR 的完整 settings+xmux；不代表完整出站 XHTTP/Relay 产品入口已交付；Hysteria原未配置masquerade两字段输出保持，非nil对象返回原renderer错误及nil整体产物 |
 | Caller / actor | C17-F01 |
 | Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 保证唯一 tag |
-| Minimal verification | 共享 typed XHTTP 完整字段/presence+唯一 XMUX 与必要失败零产物；原 VLESS 出站 RAW+REALITY 限制/其他协议保持。 |
-| Worker task | [完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md) |
+| Minimal verification | 共享 typed XHTTP 完整字段/presence+唯一 XMUX 与必要失败零产物；原 VLESS 出站 RAW+REALITY 限制/其他协议保持。 Hysteria共享类型未配置兼容、配置非nil Masquerade的side finding/保cause/先成功后失败仍nil整体产物。 |
+| Worker task | [Hysteria2 入站 typed masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md) |
+| Paths | internal/xraymodel/compiler/outbounds.go; internal/xraymodel/compiler/xhttp_fields_test.go; internal/xraymodel/outbound/vless.go; internal/xraymodel/compiler/hysteria_masquerade_test.go |
 
 
 ## C17-F04 — `CompileMinimalRouting(ir)`

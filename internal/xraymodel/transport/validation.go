@@ -95,6 +95,7 @@ func ValidateTransport(kind Kind, config Config) ValidationReport {
 		}
 	case KindHysteria:
 		if config.Hysteria != nil {
+			validateHysteriaMasquerade(config.Hysteria.Masquerade, findings)
 			if config.Hysteria.Version != 2 {
 				*findings = append(*findings, Validation{
 					Code: CodeUnsupportedHysteriaVersion,

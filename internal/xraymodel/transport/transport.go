@@ -75,6 +75,7 @@ type GRPCSettings struct {
 type HysteriaSettings struct {
 	Version        uint32
 	UDPIdleTimeout uint32
+	Masquerade     *HysteriaMasqueradeSettings `json:"Masquerade,omitempty"`
 }
 
 // Config is a transport kind with exactly one matching settings arm active.

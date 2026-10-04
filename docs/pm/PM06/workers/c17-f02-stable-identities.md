@@ -16,6 +16,8 @@ PM17 CompilePreview projects protocol credentials and statistics identities from
 
 Missing required identity/tag, contradictory mappings, renderer failure, and repeated lower-email members within one VLESS inbound return a zero CompiledInbounds. Case-folding is not a global identity convention. Duplicate identical identity-table rows may deduplicate. There is no identity generation, fallback, managed parallel API, DB or SSH operation.
 
+[#1865 Hysteria2 inbound masquerade](hysteria-inbound-masquerade.md) extends the original typed Hysteria settings with eight optional fields. This compiler consumes the complete C14-F08 result directly; authentication remains the original PM04 identity/Binding projection into `settings.clients`. Scalar pointers and headers do not alias source Draft data or another rendering. The real Save/same-DB reopen/Compile path retains all eight fields, identity maps and Trace; PM independently verified the original browser Push, actual HTTP/3 responses and valid/invalid identity tunnels. Evidence and prepared runtime boundaries are in [the task acceptance](hysteria-inbound-masquerade.md#pm-独立验收与交付).
+
 ## Reference and actual validation
 
 Decision: [formal Reviewer](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691), used only for this bounded cross-PM contract.

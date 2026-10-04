@@ -102,6 +102,8 @@
 
 ## 本轮接口交接
 
+[#1865 Hysteria2 入站 masquerade](../PM06/workers/hysteria-inbound-masquerade.md)由原 Document 的 `transport.Hysteria.Masquerade` typed carrier 保存八字段及 presence；原 PATCH/GET/CompileFrozen 已完整消费，无 API/DB schema/服务改动。PM06 独立正常 SPA/同 SQLite DB 进程新页面重开与 Compile、原网页显式 Push/官方 Core HTTP3 已通过；timeout0保存原值仅输出60，认证仍同次原 PM04 identity/Binding。Save/Compile零隐式应用，永久 PM17 owner与原冻结/版本语义不变。
+
 新增 [#1855 基础表单consumer](../PM16/workers/inbound-basic-form.md#实现与独立验收证据) 只在原Xray当前local typed Draft上编辑已有两P0的tag/listen/port/default_outbound_id；与原JSON共用同一文本，非编辑字段/大数/absent/null和其他组保持。原PATCH整组保存、GET同库重开、Validate/CompileSaved及显式Push合同不变，保存不写身份/Binding/账本/applied/历史，不新增provider/API。两P0正常嵌入SPA/SQLite保存重开/编译及原Push真实监听/默认路由由integrating PM16独立验；完整协议表单继续后继。
 
 `Repository.ListRevisions`→`NewRevisionListService`→bodyless `GET /api/v1/nodes/{id}/revisions` 返回安全四字段元数据；`POST /api/v1/nodes/{id}/draft/restore` 只接收 `revision_id`，F09 附属 HTTP 调 `NewResetService`，以 F24 核归属后四组交原 F02 保存，返回实际 Draft/version/time/原 applied。`restApiClient.listRevisions/restoreDraft` 已由现 Xray 工作区显式列表/选版/确认消费，列表不是全部已应用历史；missing404、异 Node409、实际保存失败沿原 code/cause，失败保网页四组输入及选择。成功失效旧 validation/preview/Diff，保存不应用；后续原 Push 新冻结当前身份。完整接口、参考及最小证据见 [本结果合同](workers/revision-restore.md)。
