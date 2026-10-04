@@ -44,7 +44,7 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 - 文档任务沿同一唯一性和证据规则，归指定集成者，不虚构Worker。Supervisor收口后同步共享main。
 - 远端允许main、Open PR分支、tracking记录具体blocker的暂停分支，以及用户明确保全引用。无PR/无负责人/无阻塞的未合分支是孤儿，Supervisor新批次前及收口后核对；自动依赖分支只在PR Open时保留。
 - 仓库启用合并后删除head，但仍核实际结果。关闭未合PR前确认唯一成果已有新PR/补丁/Issue承接，再删分支。脏worktree登记owner、文件和处理条件，禁止强删或回收共享根/指定保全资源。
-- 若fresh错误为当前用户token/credits/usage limit：不记项目RED，保留原Session不归档、不建替代Role，等待用户重置；用户“继续”即恢复原链，不再询问或额外探测额度。仍核原任务/Git/允许路径，默认沿用中断前最近已核model/effort；原任务新turn升档按DELIVERY，不把换模型当作规避额度限制的办法。Supervisor恢复PM，由PM恢复Worker。
+- 若fresh错误为当前用户token/credits/usage limit，不记项目RED。用户未要求换账号时保留原Session、Issue、分支、PR及成果，等待额度恢复；原对话“继续”即恢复原链，不再询问或额外探测额度。用户主动换账号时按[DELIVERY账号情形](DELIVERY.md#账号切换与原链恢复)转交整条活动链，保留同一Git任务和已验成果，由各继任核原任务/Git/允许路径后只做剩余项；旧会话按实际终态收口，不能把额度失败写成自然completed。模型沿用与明确收尾例外只取DELIVERY；换账号不创建第二个Issue/实现分支/PR。
 
 ## 完成核对
 

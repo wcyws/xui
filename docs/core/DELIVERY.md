@@ -18,7 +18,7 @@
 
 | Role | 默认 model / effort | 默认至上限的可选升档 | 创建者 |
 |---|---|---|---|
-| Supervisor | `gpt-6-astra/medium` | `gpt-6-astra/high` | 用户；正式交接时为前任 Supervisor |
+| Supervisor | `gpt-6-astra/medium` | `gpt-6-astra/high` | 用户（可在新账号直接创建）；通常由可运行的前任 Supervisor 创建 |
 | Reviewer | `gpt-6.1-sol/max` | `gpt-6-astra/medium`、`gpt-6-astra/high` | Supervisor |
 | PM | `gpt-6.1-sol/max` | `gpt-6-astra/medium` | Supervisor |
 | Worker | `gpt-6.1-sol/high` | `gpt-6.1-sol/xhigh`、`gpt-6.1-sol/max`、`gpt-6-astra/medium` | 所属 PM |
@@ -29,7 +29,7 @@
 
 - 正式 Role 必须是独立、持久、可见、可按同一 threadId 恢复的会话。App Server 的独立会话符合要求；辅助 agent 不算正式 Role，不改变 ownership，也不能绕过并发。只有父任务获准时才使用辅助 agent。
 - 所有正式 Role 统一使用项目附属工具 role-mailbox；创建者登记本人、直接上级与原会话关系，操作只见 CODEX_ROLE_WORKFLOW。任务合同和交付事实继续在文档/GitHub，消息箱不另建项目计划或替 Role 判断。
-- 新 Role/独立新目标用新 Session；PM 在同一能力目标内可连续管理多个独立可验收任务，不随函数或小 PR 重建。Worker 同一任务的实现、返修、恢复沿原 ID、Issue、branch/PR；完成后新的独立任务用新 Worker。上下文已影响判断时按原链交接，不把复用变成无限长会话。已交付能力不重复实施；旧轮停令不自动延伸到独立新目标，同一 Role 的显式暂停按下方门槛解除。
+- 新 Role/独立新目标用新 Session；PM 在同一能力目标内可连续管理多个独立可验收任务，不随函数或小 PR 重建。Worker 同一任务的实现、返修、恢复沿原 ID、Issue、branch/PR；明确授权换账号时按下方账号切换转交原任务，完成后新的独立任务用新 Worker。上下文已影响判断时按原链交接，不把复用变成无限长会话。已交付能力不重复实施；旧轮停令不自动延伸到独立新目标，同一 Role 的显式暂停按下方门槛解除。
 - 创建无需逐次批准。请求失败或结果不明时保留原请求，只读核原结果，禁止重复新建/另派替代来取回复。排队 ID 不等于真实 threadId；取得 ID 后处理原 Session。
 - 实际权限为完全访问、`approvalPolicy=never`；每个 Role 使用当前 Linux 用户自己的 HOME/CODEX_HOME、配置、认证与 token，具备 root 级系统操作能力（可由 sudo 提供，不要求用户名/UID=root）。普通依赖/权限问题自行修复，只记录影响复现的环境变化。
 - assigned cwd 不等于必须隔离。Supervisor 可在分配的共享根协调及交付自身文档；需要写入的下级由创建者先分配项目 `.worktrees/` 中的工作树，再启动会话。PM 分配 Worker；同一产品任务只有一条实现分支/PR，可用 detached Worker 返回提交。只读 Reviewer 可用明确只读 cwd。
@@ -49,8 +49,26 @@ Supervisor/PM 提示链接 Zcode 对应职责。不要复制整套规则、全�
 - PM 是 Worker 唯一控制者，包括联系、继续、停止、恢复、替换和验收。PM 未返回时 Supervisor 先读 PM 摘要/消息箱，确认异常后处理原 PM lifecycle，由 PM 处理 Worker。
 - PM 能力目标内的中间任务/PR完成，用 `status` 更新结果和证据，继续原 PM；Worker 的独立任务照常最终交付、验收和归档。PM 仅在整个获派能力目标完成时 `delivered`，Supervisor 核验后 `accept` 并归档；已 accepted 的 Role 不再接收或发出新指令、继续报告、创建下级或自身继任，不能逐 PR accept PM 后再续派。原证据查询和必要收口继续允许。
 - 暂停是独立标记，不解析 phase 文本。本人或直接管理者显式登记暂停；上级暂停由所属链继承，保留消息和原任务，禁止新的自动唤醒。解除须有当前授权并沿原链处理，重连、取版、takeover或新机制启用都不解除暂停；本地解除也不自行启动turn。已在执行的工作按原授权处理，不为静默机制自动中断。原生手动停止、验收、归档与队列的操作边界见[暂停与恢复](CODEX_ROLE_WORKFLOW.md#暂停与恢复)。
-- 自然 completed 且已返回结果进入验收/收口，不恢复重做。额度/token/usage-limit 的原链等待和“继续”语义按 [GITHUB](GITHUB.md#分支生命周期与回收)。
+- 自然 completed 且已返回结果进入验收/收口，不恢复重做。额度/token/usage-limit 时先按下方区分原链恢复与账号切换，Git与成果保留见 [GITHUB](GITHUB.md#分支生命周期与回收)。
 - Supervisor 因上下文污染准备交接时，冻结新派遣、让已派 PM 自然返回；普通等待不是停点。完整规则只见 [Supervisor route](../routes/SUPERVISOR.md#持续推进与交接)。
+
+### 账号切换与原链恢复
+
+账号切换使用新Linux用户自己的HOME/CODEX_HOME、配置、认证与额度；账号名不限，root级能力可由sudo提供，不复制旧认证。以用户当前意图区分：
+
+| 用户情形 | 执行边界 |
+|---|---|
+| 明确换账号，未限定范围；默认旧账号已无额度 | 整条活动Role链迁移。新Supervisor承接前任任务，创建同账号PM/Reviewer继任；新PM创建同账号Worker继任。各自定向读取对应前任必要资料并接手，旧模型无需再运行交接turn |
+| 明确允许指定旧Role收尾 | 指定Role在旧账号完成一轮，再迁移尚未完成的原任务；已经完成的结果直接验收收口。指定低阶模型收尾仅属该次授权，不改变模型矩阵或自动降档。其余Role仍按整链迁移处理 |
+| 在原对话说“继续” | 表示旧账号额度已恢复，沿原Session/原链续跑；没有切换、继任或重派 |
+
+迁移保留原Role标识、直接上级、目标、合同、Issue/branch/PR、已交成果、消息/验收证据及显式暂停；不是新任务。accepted为终态，已交付待验收的结果由新直属上级处理，不为迁移重做成果。新任默认沿用前任最近已核模型配置，仍受本页矩阵及明确例外约束。
+
+由直接上级逐层管理；Supervisor不越级读取Worker实现上下文或创建Worker。对应继任先读持久任务与摘要，缺失时通过已记录的旧服务定向读取前任必要turn/items，Worker自己归纳实现上下文。旧服务只读、清提醒和恢复归档可见性不等于运行旧模型；旧daemon不可用时保留原ID与接手资料缺口，不假称已读，也不要求旧模型额外产出交接。
+
+逐个转交原任务槽，遵守下方并发上限；前任已停止执行、只保留证据时，由继任承接该槽，不把同任务双开当扩容。仍在执行的一轮收尾Role继续占原槽，未有余量不提前启动其继任；不得因迁移强停或同时写同一成果。创建/结果不明沿原请求核验，接手前确认旧任无在途执行，新任完成上下文核验后换绑再执行剩余工作。暂停不因换账号解除，旧指令回执继续绑定原接收thread；新任通过新指令表达剩余工作，不能伪造旧任ack或重放已执行请求。
+
+整链完成以所有仍需执行的Role绑定新账号环境、各层确认原任务/成果和剩余项、旧端提醒清理及实际终态/归档为准；只换Supervisor或原生手动归档不代表整链迁移。明确保留旧账号收尾的Role逐项记录退出条件，在退出前如实报告尚未整体迁完。具体操作见[同任务继任与账号切换](CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)。
 
 ## 全局并发规则
 
