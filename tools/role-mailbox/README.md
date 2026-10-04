@@ -6,4 +6,4 @@ XUI 附属的 Codex Role 通信工具。统一安装、使用、验证说明只�
 
 工具维护时按[验证记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_VALIDATION.md)定位行为测试、独立原生TEST及已知消费竞态；
 日常Role不加载这些实验。`live_test.py`使用新独立测试目录，默认观察完整600秒正常检查；
-测试和仓库交付不代表生产安装，实际启用范围取[部署观察#1821](https://github.com/wcyws/xui/issues/1821)及[部署记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
+测试和仓库交付不代表生产安装，实际启用范围与后续核查取[部署记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。

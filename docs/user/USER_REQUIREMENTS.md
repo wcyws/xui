@@ -59,7 +59,7 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 工具开发与纳入项目的原文见[Role工具集成](../archive/2026-09-24_USER_ROLE_MAILBOX.md)。角色重组、模型范围与新turn升档见[原文](../archive/2026-10-02_USER_ROLE_FRAMEWORK.md)，执行只认DELIVERY，动态生产安排见STATUS。其他重要近期裁决：[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md)、[模型矩阵更新原文](https://github.com/wcyws/xui/issues/1699)、
 [独立会话工作方式](../archive/2026-09-24_USER_ROLE_WORKFLOW.md)。它们是来源证据，执行只读 current。
 
-[2026-10-03 重要事件推送与静默监管](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md)已获准独立实施；当前事件/检查点/暂停语义只认DELIVERY与操作文档。本次交付仓库实现及独立TEST验证，不部署生产数据库或检查项、不解除生产Role暂停；精确交付与启用事实见[任务#1818](https://github.com/wcyws/xui/issues/1818)。
+[2026-10-03 重要事件推送与静默监管](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md)已实现，并按后续用户授权完成共享入口、生产消息箱迁移和项目级检查部署。当前事件/检查点/暂停语义只认DELIVERY与操作文档；部署不自动解除生产暂停。授权原文、启用范围及首轮/整夜核查见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 ## 未决事项
 
