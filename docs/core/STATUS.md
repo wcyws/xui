@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-**Role事件推送与静默检查已部署，产品Role由用户手动启动Supervisor后按授权恢复。** [框架实现 #1818](https://github.com/wcyws/xui/issues/1818)及[部署观察 #1821](https://github.com/wcyws/xui/issues/1821)由独立框架实现会话负责，不是生产Supervisor继任。共享入口、生产旧库迁移与唯一十分钟cron已启用；迁移逐行保留原记录，将所有旧Role置paused，未更换SUPERVISOR绑定或启动产品任务。恢复时沿原Role链取得已发布规则，再显式解除当前任务暂停；takeover和安装本身不解除暂停，accepted历史任务不恢复。部署证据与用户原文见[记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)，实际恢复状态取#1821及fresh消息箱/原生turn。
+**Role事件推送与项目级十分钟检查已部署。** 职责、检查点与暂停语义只取DELIVERY及操作文档；[部署与运行核查记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保存授权、迁移、首轮及整夜证据。生产派遣、暂停和交接取当前用户授权与fresh消息箱/原生turn，框架维护会话不接管生产Supervisor。
 
 [#1811 / PR #1812](https://github.com/wcyws/xui/pull/1812)接通真实Nodes/Clients显式A/B策略入口：中心保存重读、A独立metadata命令/B原F12、同Node owner执行与逐Node partial/unknown；HTTP200只证明中心保存。公开InitNode为可证明新建状态建立准确Node零counter/空boot，已有状态不改，首次Push不再人工准备counter。raw先合法，安装前effective覆盖已收A/mode/B；mode仅影响后续增量。完整合同与PM独立嵌入SPA/同DB/SSH-CLI-UDS/Agent/固定官方Core证明见[任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。非systemd宿主仅隔离管理命令，不称完整Bootstrap；最终merge/Role/资源状态取Issue终包。
 
