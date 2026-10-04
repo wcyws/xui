@@ -526,6 +526,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.ClientReader == nil ||
 		controller.Services.ClientCreator == nil ||
 		controller.Services.ClientAssigner == nil ||
+		controller.Services.ClientUnassigner == nil ||
 		controller.Services.CredentialReader == nil ||
 		controller.Services.CredentialListReader == nil ||
 		controller.Services.CredentialCreator == nil ||

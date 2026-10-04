@@ -232,7 +232,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=38") {
+	if !strings.Contains(logs.String(), "route_count=39") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -917,5 +917,42 @@ func TestBuildRouterRevisionListAndRestoreExactTarget(t *testing.T) {
 	}
 	if services.listCalls != 1 || services.resetCalls != 1 || services.revisionID != "opaque/history ?" {
 		t.Fatal("new routes must call exactly once with explicit ID")
+	}
+}
+
+type routerClientUnassigner struct {
+	ctx              context.Context
+	nodeID, clientID string
+	calls            int
+}
+
+func (s *routerClientUnassigner) UnassignClientFromNode(ctx context.Context, nodeID, clientID string) (domainclients.DeleteReport, error) {
+	s.ctx, s.nodeID, s.clientID = ctx, nodeID, clientID
+	s.calls++
+	return domainclients.DeleteReport{ClientID: clientID, AffectedNodeIDs: []string{nodeID}}, nil
+}
+
+func TestBuildRouterClientUnassignExactBinding(t *testing.T) {
+	ctx := context.WithValue(context.Background(), routerDraftGetContextKey{}, "unassign-context")
+	service := &routerClientUnassigner{}
+	router := BuildRouter(Services{ClientUnassigner: service, SPA: http.HandlerFunc(func(http.ResponseWriter, *http.Request) {})})
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, httptest.NewRequest(http.MethodDelete, "/api/v1/clients/client%2Falpha%3F/bindings/node%2Fbeta%3F?client_id=another&node_id=another", strings.NewReader("ignored body")).WithContext(ctx))
+	if w.Code != http.StatusOK || service.calls != 1 || service.ctx != ctx || service.nodeID != "node/beta?" || service.clientID != "client/alpha?" {
+		t.Fatal("unassign route must preserve the exact two decoded path IDs and context")
+	}
+	// The wire uses snake_case; check it directly without a second domain DTO.
+	var wire struct {
+		OK   bool `json:"ok"`
+		Data struct {
+			ClientID        string   `json:"client_id"`
+			AffectedNodeIDs []string `json:"affected_node_ids"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &wire); err != nil {
+		t.Fatal(err)
+	}
+	if !wire.OK || wire.Data.ClientID != service.clientID || !reflect.DeepEqual(wire.Data.AffectedNodeIDs, []string{service.nodeID}) {
+		t.Fatal("unassign route did not return the actual single-node report")
 	}
 }
