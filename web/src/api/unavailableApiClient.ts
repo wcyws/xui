@@ -86,6 +86,7 @@ class UnavailableApiClient implements ApiClient {
   getClient(_clientId: string): Promise<Result<GlobalClient>> { return unavailable(); }
   updateClient(_clientId: string, _patch: ClientPatch): Promise<Result<ClientUpdate>> { return unavailable(); }
   deleteClient(_clientId: string): Promise<Result<ClientDeleteReport>> { return unavailable(); }
+  unassignClient(_clientId: string, _nodeId: string): Promise<Result<ClientDeleteReport>> { return unavailable(); }
   assignClient(_clientId: string, _input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailable(); }
 
   getNode(_id: string): Promise<Result<NodeDetail>> {

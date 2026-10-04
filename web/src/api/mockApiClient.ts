@@ -221,6 +221,7 @@ class MockApiClient implements ApiClient {
   getClient(clientId: string): Promise<Result<GlobalClient>> { return unavailableApiClient.getClient(clientId); }
   updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>> { return unavailableApiClient.updateClient(clientId, patch); }
   deleteClient(clientId: string): Promise<Result<ClientDeleteReport>> { return unavailableApiClient.deleteClient(clientId); }
+  unassignClient(clientId: string, nodeId: string): Promise<Result<ClientDeleteReport>> { return unavailableApiClient.unassignClient(clientId, nodeId); }
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailableApiClient.assignClient(clientId, input); }
 
   async getNode(id: string): Promise<Result<NodeDetail>> {

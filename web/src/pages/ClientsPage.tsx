@@ -1,12 +1,13 @@
 import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
 import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
+import { ClientUnassignPanel } from '../features/clients/ClientUnassignPanel';
 import type { ClientDeleteReport } from '../api/types';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding, type ClientPatch } from '../api';
+import { useApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding, type ClientPatch, type NodeSummary } from '../api';
 import { useNodes } from '../hooks/useApiData';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
 
@@ -181,12 +182,13 @@ export function ClientsPage() {
         </select>
       </label>
       {nodes.data?.length === 0 ? <EmptyState>No saved nodes.</EmptyState> : null}
-      {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} clientId={identity.id} nodeId={nodeId} /> : null}
+      {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} client={identity} nodeId={nodeId} node={nodes.data?.find((node) => node.id === nodeId)} /> : null}
     </section> : null}
   </>;
 }
 
-function BindingEditor({ clientId, nodeId }: { clientId: string; nodeId: string }) {
+function BindingEditor({ client, nodeId, node }: { client: GlobalClient; nodeId: string; node: NodeSummary | undefined }) {
+  const clientId = client.id;
   const api = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [inboundIds, setInboundIds] = useState<string[]>([]);
@@ -195,6 +197,7 @@ function BindingEditor({ clientId, nodeId }: { clientId: string; nodeId: string 
   const [saved, setSaved] = useState(false);
   const [pending, setPending] = useState<string | null>('Reading saved Binding');
   const [error, setError] = useState<ApiError | null>(null);
+  const [unassigning, setUnassigning] = useState(false);
   const request = useRef(0);
 
   function begin(label: string) {
@@ -219,6 +222,7 @@ function BindingEditor({ clientId, nodeId }: { clientId: string; nodeId: string 
     setPending(null);
   }
   useEffect(() => {
+    setUnassigning(false);
     void reload();
     return () => { request.current++; };
   }, [api, clientId, nodeId]);
@@ -241,7 +245,7 @@ function BindingEditor({ clientId, nodeId }: { clientId: string; nodeId: string 
   const missing = inboundIds.filter((id) => !inbounds.some((inbound) => inbound.id === id));
   return <div className="draft-editor">
     <div className="draft-actions">
-      <button type="button" disabled={!!pending} onClick={reload}>Reload saved Binding</button>
+      <button type="button" disabled={!!pending || unassigning} onClick={reload}>Reload saved Binding</button>
       <Link className="link-button" to={`/nodes/${encodeURIComponent(nodeId)}/xray`}>Open Xray workspace to compile saved state</Link>
     </div>
     {pending ? <Spinner label={`${pending}…`} /> : null}
@@ -250,7 +254,7 @@ function BindingEditor({ clientId, nodeId }: { clientId: string; nodeId: string 
       <p role="status">{saved ? 'Central Binding saved; this change has not been Pushed.' : 'Central state loaded; node application has not been checked.'}</p>
       <p className="muted">Compile reads saved state separately. Recompile explicitly in the Xray workspace to see this binding.</p>
       <form aria-label="Save binding" onSubmit={save}>
-        <fieldset disabled={!!pending} className="client-binding-fields">
+        <fieldset disabled={!!pending || unassigning} className="client-binding-fields">
           <legend>Saved Draft inbounds</legend>
           {inbounds.length === 0 ? <EmptyState>No saved inbounds are available for this node.</EmptyState> : null}
           {inbounds.map((inbound) => <label className="client-inbound" key={inbound.id}>
@@ -269,11 +273,18 @@ function BindingEditor({ clientId, nodeId }: { clientId: string; nodeId: string 
             </select>
           </label>
         </fieldset>
-        <button type="submit" disabled={!!pending || enabled === '' || missing.length > 0}>Save Binding</button>
+        <button type="submit" disabled={!!pending || unassigning || enabled === '' || missing.length > 0}>Save Binding</button>
       </form>
       {binding ? <details open><summary>Persisted Binding</summary>
         <pre className="draft-json" aria-label="Persisted Binding">{JSON.stringify(binding, null, 2)}</pre>
       </details> : null}
+      {node ? <ClientUnassignPanel client={client} node={node} disabled={!!pending || !binding}
+        onPending={setUnassigning} onUnassigned={() => {
+          request.current++;
+          setBinding(null);
+          setSaved(false);
+          setView((current) => current ? { ...current, node_clients: current.node_clients.filter((item) => item.ClientID !== clientId) } : current);
+        }} /> : null}
     </> : null}
   </div>;
 }

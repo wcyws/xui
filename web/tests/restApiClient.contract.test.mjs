@@ -716,6 +716,24 @@ try {
   assert.equal((await restApiClient.updateClient(updateId, patch)).error.cause, 'unreachable');
   assert.equal(calls.length, 1, 'identity save must not retry');
   for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.updateClient(updateId, patch)).ok, false);
+  const unassignNodeId = 'node /?#';
+  const unassignReport = { client_id: updateId, affected_node_ids: [unassignNodeId] };
+  setFetch({ ok: true, request_id: 'unassign-success', data: unassignReport });
+  assert.deepEqual(await restApiClient.unassignClient(updateId, unassignNodeId), { ok: true, value: unassignReport });
+  assert.deepEqual(calls, [[`/api/v1/clients/${encodeURIComponent(updateId)}/bindings/${encodeURIComponent(unassignNodeId)}`, { method: 'DELETE' }]]);
+  for (const data of [{ ...unassignReport, client_id: 'other' }, { ...unassignReport, affected_node_ids: [] },
+    { ...unassignReport, affected_node_ids: ['other'] }, { ...unassignReport, affected_node_ids: [unassignNodeId, 'other'] }]) {
+    setFetch({ ok: true, request_id: 'unassign-invalid', data });
+    assert.equal((await restApiClient.unassignClient(updateId, unassignNodeId)).error.cause, 'invalid_response');
+  }
+  setFetch({ ok: false, request_id: 'unassign-missing', error: { code: 'NOT_FOUND', message: 'Binding missing' } }, 404);
+  const unassignMissing = await restApiClient.unassignClient(updateId, unassignNodeId);
+  assert.equal(unassignMissing.error.code, 'NOT_FOUND');
+  assert.equal(unassignMissing.error.requestId, 'unassign-missing');
+  setFetch(null, 200, true);
+  assert.equal((await restApiClient.unassignClient(updateId, unassignNodeId)).error.cause, 'unreachable');
+  assert.equal(calls.length, 1, 'unassign must not retry');
+  for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.unassignClient(updateId, unassignNodeId)).ok, false);
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();
