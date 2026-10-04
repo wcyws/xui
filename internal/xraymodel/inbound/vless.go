@@ -101,7 +101,7 @@ func BuildVLESSInboundIR(inbound ResolvedInbound, clients []ir.GlobalClient) (In
 		DefaultOutboundID:  inbound.DefaultOutboundID,
 		ResolvedOutboundID: inbound.ResolvedOutboundID,
 		TrafficPolicyRef:   inbound.TrafficPolicyRef,
-		Transport:          inbound.Transport,
+		Transport:          cloneInboundXHTTPTransport(inbound.Transport),
 		Security:           inbound.Security,
 		Sockopt:            cloneInboundSockopt(inbound.Sockopt),
 		FinalMask:          cloneInboundFinalMask(inbound.FinalMask),

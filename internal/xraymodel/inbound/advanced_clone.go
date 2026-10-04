@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 
 	"github.com/wcyws/xui/internal/xraymodel/advanced"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
 
 func cloneInboundSockopt(config advanced.SockoptConfig) advanced.SockoptConfig {
@@ -60,4 +61,12 @@ func cloneInboundRawMessage(value *json.RawMessage) *json.RawMessage {
 		copy(clone, *value)
 	}
 	return &clone
+}
+
+func cloneInboundXHTTPTransport(config transport.Config) transport.Config {
+	if config.XHTTP != nil {
+		settings := transport.CloneXHTTPSettings(*config.XHTTP)
+		config.XHTTP = &settings
+	}
+	return config
 }

@@ -84,6 +84,9 @@ func ValidateTransport(kind Kind, config Config) ValidationReport {
 
 	switch kind {
 	case KindXHTTP:
+		if config.XHTTP != nil {
+			validateXHTTPFields(*config.XHTTP, findings)
+		}
 		if config.XHTTP != nil && !isSupportedXHTTPMode(config.XHTTP.Mode) {
 			*findings = append(*findings, Validation{
 				Code: CodeUnsupportedXHTTPMode,

@@ -267,10 +267,9 @@ func compileInbound(input inbound.InboundIR) (map[string]any, error) {
 		if !ok {
 			return nil, fmt.Errorf("xhttp renderer returned unexpected output type %T", transportSettings)
 		}
-		streamSettings[transportKey] = map[string]any{
-			"mode": xhttpSettings.Mode,
-			"xmux": xmux,
-		}
+		xhttpFields := xhttpSettings.Map()
+		xhttpFields["xmux"] = xmux
+		streamSettings[transportKey] = xhttpFields
 	}
 
 	result := map[string]any{
