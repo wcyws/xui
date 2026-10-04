@@ -83,4 +83,24 @@ Zcode：规划 fresh 四公开 label 的 Issue/PR 均空；GetRevision/DTO/UI �
 
 ## Worker 证据
 
-尚未创建；启动事实与交付由唯一 Worker/PM 原链更新。
+唯一 `WORKER-PM17-1838` 于 2026-10-04 完成本任务子集；直属 PM17-1837。实际 thread `01a1045c-fac4-7812-8d71-a9aa131f3716`、首 turn `01a1045c-fb89-7081-b5c6-af26db44791c`，`gpt-6.1-sol/xhigh`、never/danger-full-access；root 自有 HOME/CODEX_HOME/config/auth，未输出认证内容。assigned cwd、detached 基线 `c4dc40a01c4cbe35244d0c00f5b2b501a3f3bac9`、v1 原任务 SHA256 `922642e2654c0604ef7636ad5733213177316be395bbd49e8deb678cd46d37f0` 与 thread/list 独立可见性已核；入口/规则哈希和实际 turn metadata 见 [startup.json](../../../../.local/worker-pm17-1838/startup.json)。未创建辅助 agent、第二 branch/PR，也未 push。
+
+已验证提交按次序交 PM 集成：
+
+| Commit | 结果与路径 |
+|---|---|
+| `958e9741a4a7f71007a46316bf8d2267445450ec` | store/drafts `get_revision.go` 与直接测试：caller-owned DB 原 Frozen 读取，无 tx runner；完整载体/UseNumber/RawPatch、缺行 cause、UTC、读取失败零值、重开不变。 |
+| `22b10292ae602678681db7cdc5151a91ba6e2928` | domain drafts `diff*.go` 与 HTTP drafts `diff*.go`：一次当前冻结、原 applied 历史、业务/最终 JSON 两层结构化差异及 bodyless adapter，含真实新库集成。 |
+| `1ddf331c21227a4f81a8bd9af584c458991fb5aa` | 六 API 文件、XrayPage、新 `features/xray/DraftDiffPanel.tsx` 与两个直接 Web 测试：lossless DTO、显式只读比较、真实来源和四种结果、保留未保存文本、清旧结果与卸载隔离。 |
+
+文档提交与 exact final head 在 [delivery.json](../../../../.local/worker-pm17-1838/delivery.json) 和原消息箱 delivered 中绑定；本节以外冻结任务正文不变。app/controller、router、current/catalog、migration/compiler/身份/策略/Push 未修改；没有删除业务或 fallback。
+
+Reference 自己实读并核 pin：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 JsonEditor、useXraySetting、XrayPage，采用显式读/保存分离与只读值展示，不引入其编辑器、默认模板和保存重启；Remnawave panel `79a7542f5929734a67b8bfb5c381261aff0d9584` config-profiles 文档及 backend `b22970cc88481a7e278b5767721672a18f8b2ada` entity/repository，采用明确实体/引用来源，不把 mutable update 当历史；jsondiff `cc662875ff5888a22ab73d512826040d81b67811` differ/equal/pointer 与 [RFC6901 §§3–4](https://www.rfc-editor.org/rfc/rfc6901#section-3)，采用 sorted key union、UseNumber 与 pointer 转义。本题数组按原索引展示增删，未采用可执行 patch 的重复 removal/`-` append、LCS/move/copy，也没有新依赖或复制 Reference 源码。
+
+最小验证：
+
+- `go test ./internal/controller/store/drafts ./internal/controller/drafts ./internal/controller/httpapi/drafts -run '^(TestGetRevision|TestDiff)' -count=1` PASS，见 [backend-tests.log](../../../../.local/worker-pm17-1838/backend-tests.log)。公共 DiffService 证明 exact numbers/数字文本、missing/null/false/0、转义与根路径、数组位置/尾增删、稳定 ID/对象顺序、忽略时间与读取顺序、raw 三态和源层独有变更；真实失败不降为无差异。
+- [diff_integration_test.go](../../../../internal/controller/httpapi/drafts/diff_integration_test.go) 在全新临时 SQLite 用生产 OpenControllerDB/14 条 migrations（2014）、Draft/Client/Binding providers，一次原 CompileFrozen → 原 RevisionService 创建一次历史并 SetAppliedRevision **准备中心基线**；这不是 Node Apply。随后真实 ClientUpdater 在相同 DraftVersion 改身份，PatchService 保存配置，两层准确返回；历史原值及同库重开不变。每次 handler GET 前后 fingerprint 全部迁移表内容及数量（A/B/Task 有准备数据），成功/无 applied/404 缺 Draft或历史/409 错历史 Node/真实 Compiler500 均不写。日志 [diff-http-integration.log](../../../../.local/worker-pm17-1838/diff-http-integration.log)；首次真实集成 checkpoint 已经原箱报告，message `691`，无 blocker 继续 Web。
+- Web `npm run typecheck`、`npm run build`、`node web/tests/draftDiff.contract.test.mjs`、`node web/tests/XrayDiff.component.test.mjs` PASS；原 `restApiClient.contract.test.mjs` 与 `XrayPage.component.test.mjs` 直接回归 PASS。见 [typecheck](../../../../.local/worker-pm17-1838/web-typecheck.log)、[build](../../../../.local/worker-pm17-1838/web-build.log)、[REST](../../../../.local/worker-pm17-1838/web-diff-contract.log)、[component](../../../../.local/worker-pm17-1838/web-diff-component.log)。Web 直接测试模拟 REST，仅证明 DTO 和交互，不冒称生产嵌入 SPA 终验；组件证明 invalid unsaved 文本仍可比较且不保存/覆盖、双方元数据、大数与缺侧、真实四态/错误、edit/save/reload 清旧结果、pending 禁重复/切换、切 Node 后 late 响应不显示且不解除新 Node 忙态。
+
+Worker 数据流与授权路径自查完成；无未完成债。PM 接 `NewDiffService(preview, repository)` → `NewDiffHandler` 到唯一生产 Controller/router，进行独立正常嵌入 SPA 验收、唯一 PR/merge/current/tracking 与 accept/archive/资源收口。本 Worker 不执行 SSH/Push/旧 VM/旧 stack fixture，也不管理其他 Role 或 Zcode；现所有 ignored/旧资源保留，自己的 `.local/worker-pm17-1838/` 供 PM 随工作树整体保全。
