@@ -233,10 +233,9 @@ func renderOutboundStreamSettings(input outbound.OutboundIR) (map[string]any, er
 		if err != nil {
 			return nil, err
 		}
-		streamSettings[transportKey] = map[string]any{
-			"mode": xhttpSettings.Mode,
-			"xmux": xmux,
-		}
+		xhttpFields := xhttpSettings.Map()
+		xhttpFields["xmux"] = xmux
+		streamSettings[transportKey] = xhttpFields
 	}
 	return streamSettings, nil
 }

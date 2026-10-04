@@ -274,3 +274,27 @@ func assertVLESSBuildError(t *testing.T, got OutboundIR, err error, path, valida
 		}
 	}
 }
+
+func TestVLESSXHTTPCloneDetachesNewFieldsWithoutWideningBuilder(t *testing.T) {
+	var settings transport.XHTTPSettings
+	if err := json.Unmarshal([]byte(`{"Mode":"packet-up","Host":"keep","Headers":{"X-Keep":"original"},"NoSSEHeader":true,"XPaddingBytes":"64-128"}`), &settings); err != nil {
+		t.Fatal(err)
+	}
+	config := transport.Config{Kind: transport.KindXHTTP, XHTTP: &settings}
+	before, _ := json.Marshal(config)
+	cloned := cloneVLESSTransport(config)
+	*cloned.XHTTP.Host = "changed"
+	(*cloned.XHTTP.Headers)["X-Keep"] = "changed"
+	*cloned.XHTTP.NoSSEHeader = false
+	*cloned.XHTTP.XPaddingBytes = transport.XHTTPRangeNumber(1)
+	after, _ := json.Marshal(config)
+	if string(before) != string(after) {
+		t.Fatal("new clone aliases input")
+	}
+	input := newVLESSOutbound()
+	input.VLESS.Transport = config
+	got, err := BuildVLESSOutboundIR(input)
+	if err == nil || !reflect.DeepEqual(got, OutboundIR{}) {
+		t.Fatal("XHTTP widened production VLESS builder")
+	}
+}

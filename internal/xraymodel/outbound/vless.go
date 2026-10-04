@@ -169,7 +169,7 @@ func cloneVLESSTransport(config transport.Config) transport.Config {
 		cloned.Raw = &raw
 	}
 	if config.XHTTP != nil {
-		xhttp := *config.XHTTP
+		xhttp := transport.CloneXHTTPSettings(*config.XHTTP)
 		cloned.XHTTP = &xhttp
 	}
 	if config.WS != nil {

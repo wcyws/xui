@@ -21,7 +21,33 @@ type RawSettings struct{}
 
 // XHTTPSettings contains XHTTP transport settings.
 type XHTTPSettings struct {
-	Mode string
+	Host                 *string `json:"Host,omitempty"`
+	Path                 *string `json:"Path,omitempty"`
+	Mode                 string
+	Headers              *map[string]string `json:"Headers,omitempty"`
+	XPaddingBytes        *XHTTPRange        `json:"XPaddingBytes,omitempty"`
+	XPaddingObfsMode     *bool              `json:"XPaddingObfsMode,omitempty"`
+	XPaddingKey          *string            `json:"XPaddingKey,omitempty"`
+	XPaddingHeader       *string            `json:"XPaddingHeader,omitempty"`
+	XPaddingPlacement    *string            `json:"XPaddingPlacement,omitempty"`
+	XPaddingMethod       *string            `json:"XPaddingMethod,omitempty"`
+	SessionIDPlacement   *string            `json:"SessionIDPlacement,omitempty"`
+	SessionIDKey         *string            `json:"SessionIDKey,omitempty"`
+	SessionIDTable       *string            `json:"SessionIDTable,omitempty"`
+	SessionIDLength      *XHTTPRange        `json:"SessionIDLength,omitempty"`
+	SeqPlacement         *string            `json:"SeqPlacement,omitempty"`
+	SeqKey               *string            `json:"SeqKey,omitempty"`
+	UplinkDataPlacement  *string            `json:"UplinkDataPlacement,omitempty"`
+	UplinkDataKey        *string            `json:"UplinkDataKey,omitempty"`
+	UplinkHTTPMethod     *string            `json:"UplinkHTTPMethod,omitempty"`
+	UplinkChunkSize      *XHTTPRange        `json:"UplinkChunkSize,omitempty"`
+	NoGRPCHeader         *bool              `json:"NoGRPCHeader,omitempty"`
+	NoSSEHeader          *bool              `json:"NoSSEHeader,omitempty"`
+	ScMaxEachPostBytes   *XHTTPRange        `json:"ScMaxEachPostBytes,omitempty"`
+	ScMinPostsIntervalMs *XHTTPRange        `json:"ScMinPostsIntervalMs,omitempty"`
+	ScMaxBufferedPosts   *int64             `json:"ScMaxBufferedPosts,omitempty"`
+	ScStreamUpServerSecs *XHTTPRange        `json:"ScStreamUpServerSecs,omitempty"`
+	ServerMaxHeaderBytes *int32             `json:"ServerMaxHeaderBytes,omitempty"`
 }
 
 // WSSettings contains WebSocket transport settings.

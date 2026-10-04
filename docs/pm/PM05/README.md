@@ -42,6 +42,8 @@
 - PM00 common result/error contracts
 - PM17 同次冻结的 Draft/引用、按 stable ID 对齐的 typed inbound/outbound carrier，以及按实际入站协议投影的 PM04 持久身份；不是由 IR 读取 DB
 
+完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，VLESS 出站 RAW+REALITY 限制保持；完整出站 XHTTP/Relay 留后继。PM 独立保存/同库重开/Compile/原显式 Push 与官方 Core 真实连接已通过，实际验收见该任务证据。
+
 **主要交付：**
 
 - 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
