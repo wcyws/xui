@@ -72,3 +72,17 @@ Worker 用真实 Controller migrations+SQLite public seam 证明目标含 disabl
 PM 固定提交独立检查真实 diff/路径/生产注入/数据流，亲验正常 executable+migrations+SQLite+嵌入 SPA 的删除与保全、同库重开、一个真实失败不半删；亲验原 Compiler 删除后无该身份，原显式 Push 前旧凭据新连接仍可用、Push 成功后该身份新连接不可用而其他身份仍可用。不重跑前序1833/1825/1801历史 fixture，不启动保全VM，不扩全协议/Apply/自治/Bootstrap/unknown矩阵；system-manager 隔离等实际边界写清。
 
 结束须唯一产品 PR 合并、领域及获准全局/catalog 同PR同步、Issue/tracking830/旧204205成果继承处置、Worker独立接受/自然final/精确archive读回与所有 ignored 保全后干净资源收口，再 PM→SUPERVISOR delivered。PM自身接受/归档与资源由 SUPERVISOR 完成；中间provider、checkpoint或Ready不算1835完成。小型终包只给入口/数量/真实证据，不输出巨大资源清单或 secret。
+
+## PM独立验收与交付
+
+PM独立审查Worker固定后端 `0688f97e` 与网页 `080a0fd0` 的16个允许路径，分别承接为 `aaeab4d9`、`fb9936da`；PM装配及真实integration为 `7d2641d5`。正常BuildController复用同一transactor/repository，DELETE经原router/Common writer；service一次WithTx完成范围读取与DeleteTx，无自动运行副作用。永久owner、534个Function与points不变；metadata684/685的同一catalog提交为 `8bfb013e`，F02仅反向caller补授，精确版本见1835。
+
+独立运行本题domain/store/HTTP/app/router关键测试，覆盖真实14次migrations/current2014、含disabled双Node、完整其他身份/Binding保留、其他所有表逐值保留、真实SQL拒绝后两表回滚、缺失/重复404、同库关闭重开和原Compiler目标消失；日志在PM assigned `.local/pm04-client-delete-1835/pm-delete-integration.log`。本次REST/page直接测试、相关ClientsPage回归、TypeScript与production Vite构建均通过，日志在同目录 `pm-web-*.log`。
+
+固定产品tree `8bfb013efd447a65e08cc04a8b53264063690fc4` 的正常Controller executable加载本次构建的compile-time嵌入SPA；通过新删除专用浏览器场景亲验确认真实ID/name/email、取消零请求、真实SQLite500保身份/Binding/B编辑、显式再次确认200返回完整disabled范围、成功只清目标/刷新列表、保其他身份草稿与创建输入。网页两次DELETE（一次真实失败、一次用户再次确认），零其他mutation；正常进程与页面重开后列表无目标且精确Get404。凭据不进入确认截图。
+
+同一新场景经原Compiler、显式Push、SSH/SFTP/真实CLI/UDS/RunAgent及固定官方Core `26.7.28/5ca6f4b` 证明：中心删除后旧配置/历史Bundle/applied仍保持，旧身份新连接仍可用；原Compiler不含目标且保其他身份；用户显式Push成功后目标新连接被拒，其他身份仍可用，中心推进本次新applied。删除窗口内SSH/Task/Push均未发生，其他身份/Binding、Draft、A/B、累计/周期/贡献水位/raw保留。
+
+实证入口为PM assigned `.local/pm04-client-delete-1835/live-proof.log`、新场景及overlay/build版本记录；结果和安全截图在 `.local/t/d-4278027865/{proof.json,browser-proof.json,confirmation.png,deleted-list.png}`。Go overlay只为同次构建嵌入本次Vite产物与新增删除专用证明，不替换产品实现。复用既有公开测试helper，不重跑前序1833/1825/1801生产fixture。Node/SSH/显式Draft/A-B为本次隔离预备输入，systemctl/busctl隔离宿主而启动真实Core；未启动保全VM，不宣称宿主systemd/Bootstrap或完整Apply/协议矩阵。
+
+首次能力集成checkpoint已给SUPERVISOR，无合同反证或获准未交债。唯一产品PR、原204/205成果继承后的关闭、Worker接受/自然终态/归档读回和全部ignored保全后的normal回收以1835/tracking830终包为准；不预写未来merge或Role归档，PM自身交付后的验收归档由SUPERVISOR管理。
