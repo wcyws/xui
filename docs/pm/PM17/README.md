@@ -88,17 +88,19 @@
 
 ## 本轮交付
 
-唯一任务 [C10-F08 / #1332](workers/c10-f08-create-revision.md)，协调 [#1330](https://github.com/wcyws/xui/issues/1330)，[tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f08-create-revision`，基线 `ee08b0f3b6c9a2a16cd3f5f57fc708de4367a7cf`。消费一次完整FrozenCompilation，生成ID并调用F23；不重读补全、不保存Draft、不推进applied。
+唯一能力 [#1837](https://github.com/wcyws/xui/issues/1837)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)，母目标 [#1403](https://github.com/wcyws/xui/issues/1403)：已保存配置及引用身份对中心最后确认应用版本的业务层和最终 JSON 结构化 Diff，接入现 Xray 工作区。
 
-PM `01a0bdd6-e400-72c1-952c-4e5ebf410f2b`，assigned3627，已核Astra/medium/full/never、自有capi HOME/CODEX_HOME、gh wcyws、sudo可用。唯一正式Worker `01a0bdd9-d994-78b0-95c7-afc459efadb7`，assigned39c7，已核Luna/max/danger-full-access/never；已自然completed/error=null并归档，无Active Worker。[PR #1333](https://github.com/wcyws/xui/pull/1333)实现和PM验收完成，无产品blocker；合并/分支/目录终态以tracking最终回执为准。
+完整合同/唯一 Worker 子集见 [draft-applied-diff](workers/draft-applied-diff.md)，范围/完成步骤见 [PLAN](PLAN.md)，实际源码依据见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。integrating PM `PM17-1837` 直属 SUPERVISOR；唯一产品 branch `codex/pm17-draft-diff-1837`，源基线 `c237004ee169db89513a7605efcd2fd23ff8ed84`。本能力由 PM 同 PR 接线、独立终验、合并及 Worker 收口，完成前不报 delivered。
 
-[PM独立验收](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198) fixed `39b1d0cfaff3c9657e186bd7c70548ce0e18f54a`，Worker final `ac1e82cd0646aba2a3d2831481d8699be0f82a7f`，产品drafts tree同为 `7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`。PM在assigned3627/Go1.25.0独立运行8项F08/F06定向测试，gofmt/diff-check通过。真实CompileFrozen→源变更→service→SQLite/reopen保留完整原整体，两次服务调用不同ID；真实编码失败零值/cause且既有行不变。生成失败用私有stub，未冒称磁盘commit故障或节点已应用。精确命令/边界见 [F08 task](workers/c10-f08-create-revision.md)。
+唯一正式 Worker [#1838](https://github.com/wcyws/xui/issues/1838) 已自然 final/completed 并由 PM 独立验收 accept；Sol/xhigh、never/full、detached 配置见 [启动回执](https://github.com/wcyws/xui/issues/1837#issuecomment-5975090756)。真实 Controller/SQLite/嵌入 SPA 两层 Diff、关键失败和全库纯读证明见 [PM验收](workers/draft-applied-diff.md#pm独立验收与交付)；唯一 PR merge、归档/资源及旧210/211替代见 #1837 最终回执。
 
-直接依赖 [F23/#1329](workers/c01-f23-create-revision.md) 已MERGED `2c6d6718`，[独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239) fixed `9146737b`、[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748498792)保留真实SQLite、26项定向验证与产品树/生命周期证据。前置 [F06/#1328](workers/c10-f06-frozen-compilation.md)已MERGED `8378ac5c`，[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5740376958)。两项原PM/Worker已归档，不恢复。
+当前与历史来源均沿现 CompileFrozen/typed NodeRevision；不保存/初始化、Push、推进 applied 或改身份/策略。完整表单/Profile、历史列表/rollback仍留后继。旧 #210/#211 仅审有效纯读成果，新完整交付后才 supersede；旧 #211 是 #213 base，全部指定 stack/refs/树/bundle/VM/shared.local保全。
 
-旧 [#209](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)已保全关闭未合并，原head/branch因旧#211依赖保留；不合并/rebase/删除旧stack、六refs或证据包。c002曾缺失后已恢复，现存目录与锁继续保全。旧文档专项有效复查见 [DOCUMENT_REVIEW](DOCUMENT_REVIEW.md)。
+已交 F06/F23/F08 不恢复；现 provider 接口与历史独立验收见下方领域合同/示例和 [F08 task](workers/c10-f08-create-revision.md)。Zcode none：本题 provider/consumer为同一主线必需结果，无可隔离且节省准备/验收成本的独立项。
 
-Zcode: none（本服务是下一主线必需provider且本Codex任务同范围；#287未新增Reference ID，#288/#289/#292 UI/export不相关）。
+## 本轮接口交接
+
+`storedrafts.Repository.GetRevision(ctx, revisionID) (drafts.NodeRevision,error)` 纯读原 typed Frozen，无 TxRunner；`drafts.NewDiffService(previewService,draftRepository).DiffAgainstApplied(ctx,nodeID) (drafts.DraftDiff,error)` 只复用一次 CompileFrozen 的完整源和 LastAppliedRevision。实际生产入口 `GET /api/v1/nodes/{id}/draft/diff` 无 body，返回公共 envelope 的 DraftDiff；`restApiClient.diffDraft(nodeId)` 在 `/xray` 或 `/nodes/:nodeId/xray` 的持久 Node 选择后由显式 Compare 按钮调用。业务与最终 JSON 分层展示 applied→saved 的增删改、双方 Node/version/时间与历史 revisionID；中心确认不证明 Node 当前现场。没有 applied 返回200/no_applied_revision/changed=null，缺 Draft/历史404、错Node409、真实编译失败500，不能伪装无差异。完整字段、number/presence和示例以 [唯一合同](workers/draft-applied-diff.md#diffservice-与两层差异) 为准。
 
 ## 完成定义
 
@@ -166,7 +168,7 @@ if err != nil {
 revision, err := drafts.NewRevisionService(repository).CreateRevision(ctx, frozen)
 ```
 
-C10-F08只生成一次opaque ID并把原ctx/完整frozen交C01-F23，返回真实持久 `NodeRevision{RevisionID,Frozen,CreatedAt}`。repository生成UTC创建时间，完整源/身份/Compiled保留；同源可保存不同ID，重复ID由repository拒绝覆盖。服务不重读/补全/重编译，不保存Draft、推进applied或保存策略/usage。Go返回值可编辑而不改变持久记录；不提供GetRevision/HTTP/Push/Bundle/Apply。见 [F08 task](workers/c10-f08-create-revision.md) 与 [F23 task](workers/c01-f23-create-revision.md)。
+C10-F08只生成一次opaque ID并把原ctx/完整frozen交C01-F23，返回真实持久 `NodeRevision{RevisionID,Frozen,CreatedAt}`。repository生成UTC创建时间，完整源/身份/Compiled保留；同源可保存不同ID，重复ID由repository拒绝覆盖。服务不重读/补全/重编译，不保存Draft、推进applied或保存策略/usage。Go返回值可编辑而不改变持久记录；F08自身不提供历史读取/HTTP/Push/Bundle/Apply；GetRevision/Diff已由本轮1837接通。见 [F08 task](workers/c10-f08-create-revision.md) 与 [F23 task](workers/c01-f23-create-revision.md)。
 
 C10-F06 的内部整体入口已供C10-F08 revision及PM07 #1789 Prepare使用，现有compile HTTP仍只消费CompilePreview：
 

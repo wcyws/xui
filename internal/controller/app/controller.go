@@ -170,6 +170,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftPatcher:           domaindrafts.NewPatchService(draftRepository),
 		DraftValidator:         domaindrafts.NewValidationService(transactor, draftRepository, clientRepository),
 		DraftCompiler:          previewService,
+		DraftDiffer:            domaindrafts.NewDiffService(previewService, draftRepository),
 		NodePusher:             pushService,
 		NodeCreator:            domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:         domainnodes.NewNodeListReader(nodeRepository),

@@ -550,6 +550,26 @@ export interface DraftNodeClient {
   XrayUserStatIdentity: string;
 }
 export interface DraftView { draft: NodeDraft; node_clients: DraftNodeClient[] }
+export type DraftChange = { path: string } & (
+  | { operation: 'add'; before?: never; after: DraftJSONValue }
+  | { operation: 'remove'; before: DraftJSONValue; after?: never }
+  | { operation: 'replace'; before: DraftJSONValue; after: DraftJSONValue }
+);
+export type DraftBusinessChange = DraftChange & {
+  section: 'core' | 'raw_patch' | 'inbounds' | 'outbounds' | 'bindings' | 'clients';
+  object_id?: string;
+};
+export interface DraftDiffCurrent { node_id: string; draft_version: DraftNumber; updated_at: string }
+export interface DraftDiffApplied { node_id: string; revision_id: string; draft_version: DraftNumber; created_at: string }
+export type DraftDiff = {
+  node_id: string;
+  current: DraftDiffCurrent;
+  business_changes: DraftBusinessChange[];
+  json_changes: DraftChange[];
+} & (
+  | { status: 'compared'; applied: DraftDiffApplied; changed: boolean }
+  | { status: 'no_applied_revision'; applied: null; changed: null }
+);
 export interface DraftFinding {
   severity: string;
   code: string;
