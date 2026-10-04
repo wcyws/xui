@@ -1,5 +1,11 @@
 # PM06 — Xray Stream, Security & Compiler
 
+## 当前能力：完整 XHTTP 入站 #1859
+
+新 integrating PM `PM06-1859` 承接 [#1859](https://github.com/wcyws/xui/issues/1859) / [tracking #298](https://github.com/wcyws/xui/issues/298)，直属 `SUPERVISOR`。完整字段通过现有 typed Draft 保存/重开、Compile 和用户原显式 Push 到固定官方 Core；不是仅 Mode renderer 或新表单任务。技术冻结与唯一 Worker/路径见 [任务](workers/xhttp-inbound-fields.md)，接续步骤见 [PLAN](PLAN.md)，实际 Reference 见 [说明](REFERENCE_NOTES.md)。本轮产品尚未交付；普通技术自主推进，checkpoint 不作为审批。
+
+本任独占唯一正式 Worker 管理与产品 PR 集成；旧 accepted Session 不恢复。完整出站 XHTTP/downloadSettings、完整协议表单/Profile、独立1856及维护1821/1840/1842不进入本能力；PM assigned 树和全部指定旧资源保留。
+
 - 建议波次：Wave 2
 - 范围规模：37 个 Function ID / 108 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -100,7 +106,7 @@
 
 `BuildDeploymentBundle(revisionID string, compiled CompiledNode, policy json.RawMessage) (*bundle.Bundle,error)` 直接组装既有 Bundle v2；metadata、final JSON 与显式 opaque policy 保留，失败 nil 产物并保 cause。不重编译、不读 DB、不生成 ID；缺策略不授权部署。PM07 完整 PrepareDeployment/Push 与 PM10 完整策略仍待其真实依赖，详见下游交接。
 
-唯一 Worker `01a0bdeb-f5a2-7031-b4a7-733f044f885f` 使用 Luna/max、完全访问/never，在 assigned `8677/xui` 自然 completed/error=null，最终返回并由 PM 归档；无 Active Worker。PM assigned `2515/xui`、Astra/medium、完全访问/never，双方当前用户自身环境已核验。唯一分支 `codex/pm06-c17-f09-deployment-bundle` 的 merge、回收及实际路径终态以 tracking 最终回执为准。
+C17-F09 的历史 Worker/PM 与原分支已收口，精确自然 final、验收/归档及资源证据取原任务与 tracking；不作为本轮活动 Session、配置或范围限制。
 
 ## 已交付能力
 
