@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-04 独立交接与模型选择调查](2026-10-04_INDEPENDENT_HANDOFF_MODEL_AUDIT.md)：保留用户重新指定独立Astra/high调查的原话；以当时规则、原始调用和实际配置区分交接触发/执行偏差、成功接管、默认选型与升档证据，独立复核#1870并记录最小取舍。交付及实际同步见[#1871](https://github.com/wcyws/xui/issues/1871)，产品/spec只读调查另见[#1872](https://github.com/wcyws/xui/issues/1872)。
+
 - [2026-10-04 Supervisor主动交接触发修复](2026-10-04_SUPERVISOR_HANDOFF_TRIGGER_REPAIR.md)：用户再次要求判断文档为何未触发自动交接；保留本任重复收口偏差、触发/冻结延续/排空当次执行的修复理由及场景复核。执行只取Supervisor route，文档交付见[#1868](https://github.com/wcyws/xui/issues/1868)。
 
 - [2026-10-04 Role职责与主动交接文档收敛](2026-10-04_ROLE_RESPONSIBILITY_HANDOFF_CONVERGENCE.md)：用户要求独立判断并完成收敛；保留先前过满判断的修正、正反历史样本和采用/拒绝理由。职责取DELIVERY，主动交接取Supervisor route；本次发布与回执见[#1856](https://github.com/wcyws/xui/issues/1856)。
