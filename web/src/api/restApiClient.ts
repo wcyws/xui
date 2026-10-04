@@ -13,7 +13,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
+  RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -343,15 +343,15 @@ function isDraftDiff(value: unknown, nodeId: string): value is DraftDiff {
 
 async function draftRequest<T>(
   nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
-  accepts: (value: unknown) => value is T, patch?: DraftPatch,
+  accepts: (value: unknown) => value is T, patch?: DraftPatch | { revision_id: string },
 ): Promise<Result<T>> {
   let response: Response;
   try {
-    response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft${suffix}`, {
+    response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}${suffix}`, {
       method,
       ...(method === 'GET' ? {} : {
         headers: { 'Content-Type': 'application/json' },
-        body: method === 'PATCH' ? stringify(patch) : '{}',
+        body: patch === undefined ? '{}' : stringify(patch),
       }),
     });
   } catch {
@@ -570,24 +570,35 @@ class RestApiClient implements ApiClient {
       : err('fetch', 'invalid_response', 'Task response is invalid');
   }
 
+  listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>> {
+    return draftRequest(nodeId, '/revisions', 'GET', (value): value is RevisionSummary[] =>
+      Array.isArray(value) && value.every((entry) => isObject(entry) &&
+        typeof entry.revision_id === 'string' && entry.node_id === nodeId &&
+        (typeof entry.draft_version === 'number' || isLosslessNumber(entry.draft_version)) && isTimestamp(entry.created_at)));
+  }
+
+  restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>> {
+    return draftRequest(nodeId, '/draft/restore', 'POST', isNodeDraft, { revision_id: revisionId });
+  }
+
   getDraft(nodeId: string): Promise<Result<DraftView>> {
-    return draftRequest(nodeId, '', 'GET', isDraftView);
+    return draftRequest(nodeId, '/draft', 'GET', isDraftView);
   }
 
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>> {
-    return draftRequest(nodeId, '', 'PATCH', isNodeDraft, patch);
+    return draftRequest(nodeId, '/draft', 'PATCH', isNodeDraft, patch);
   }
 
   validateDraft(nodeId: string): Promise<Result<DraftValidation>> {
-    return draftRequest(nodeId, '/validate', 'POST', isDraftValidation);
+    return draftRequest(nodeId, '/draft/validate', 'POST', isDraftValidation);
   }
 
   compileDraft(nodeId: string): Promise<Result<DraftCompilation>> {
-    return draftRequest(nodeId, '/compile', 'POST', isDraftCompilation);
+    return draftRequest(nodeId, '/draft/compile', 'POST', isDraftCompilation);
   }
 
   diffDraft(nodeId: string): Promise<Result<DraftDiff>> {
-    return draftRequest(nodeId, '/diff', 'GET', (value): value is DraftDiff => isDraftDiff(value, nodeId));
+    return draftRequest(nodeId, '/draft/diff', 'GET', (value): value is DraftDiff => isDraftDiff(value, nodeId));
   }
 
   async resetClientTraffic(clientId: string): Promise<Result<TaskRecord>> {

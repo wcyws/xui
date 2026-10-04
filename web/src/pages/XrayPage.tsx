@@ -11,6 +11,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
+import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
@@ -131,6 +132,17 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     else if (!result.ok) setError(result.error);
     finish();
   }
+  async function restore(revisionId: string) {
+    begin('Restoring historical Document');
+    const result = await client.restoreDraft(nodeId, revisionId);
+    if (!active.current) return false;
+    if (result.ok && view) {
+      acceptView({ ...view, draft: result.value });
+      setSaved(true);
+    } else if (!result.ok) setError(result.error);
+    finish();
+    return result.ok;
+  }
   async function validate() {
     begin('Validating saved Draft');
     const result = await client.validateDraft(nodeId);
@@ -163,13 +175,14 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <button type="button" disabled={!!pending || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
         <Link className="link-button" to="/deployments">Open explicit Push</Link>
       </div>
+      {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={!!pending} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
         <ErrorBlock error={error} title="Draft operation failed" />
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
-        <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; these changes have not been applied by this workspace.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
+        <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; explicit Push is still required.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
         <p className="muted">Reload replaces local edits. Save replaces only changed groups. Validate and Compile each read the backend saved Draft; they do not save local edits.</p>
         <dl className="kv">
           <dt>node_id</dt><dd className="mono">{view.draft.node_id}</dd>

@@ -425,7 +425,24 @@ try {
   assert.equal(result.ok, true);
   assert.equal(stringify(result.value), stringify(draftView));
   assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`, { method: 'GET' }]]);
-  const rawValue = result.value.draft.document.raw_patch.value;
+  const revisionId = 'opaque/revision ?';
+  const summary = { revision_id: revisionId, node_id: nodeId, draft_version: 1, created_at: timestamp };
+  setFetch({ ok: true, request_id: 'revision-list', data: [summary] });
+  result = await restApiClient.listRevisions(nodeId);
+  assert.equal(result.ok, true);
+  assert.equal(result.value[0].revision_id, revisionId);
+  assert.deepEqual(Object.keys(result.value[0]), ['revision_id', 'node_id', 'draft_version', 'created_at']);
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/revisions`, { method: 'GET' }]]);
+  setFetch({ ok: true, request_id: 'revision-empty', data: [] });
+  assert.deepEqual(await restApiClient.listRevisions(nodeId), { ok: true, value: [] });
+  setFetch(stringify({ ok: true, request_id: 'revision-restore', data: draft }));
+  result = await restApiClient.restoreDraft(nodeId, revisionId);
+  assert.equal(result.ok, true);
+  assert.equal(stringify(result.value), stringify(draft));
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft/restore`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ revision_id: revisionId }),
+  }]]);
+  const rawValue = draft.document.raw_patch.value;
   assert.equal(stringify(rawValue), '{"big":9007199254740993123,"decimal":2.370,"zero":0,"flag":false,"nil":null}');
   for (const patch of [
     {}, { core: {} }, { inbounds: [], outbounds: [] },
@@ -465,7 +482,8 @@ try {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
   }]]);
   for (const invoke of [() => restApiClient.getDraft(nodeId), () => restApiClient.patchDraft(nodeId, {}),
-    () => restApiClient.validateDraft(nodeId), () => restApiClient.compileDraft(nodeId)]) {
+    () => restApiClient.validateDraft(nodeId), () => restApiClient.compileDraft(nodeId),
+    () => restApiClient.listRevisions(nodeId), () => restApiClient.restoreDraft(nodeId, revisionId)]) {
     setFetch(backendBody, 503);
     assert.deepEqual(await invoke(), { ok: false, error: { phase: 'fetch', cause: 'backend_error',
       message: backendBody.error.message, code: backendBody.error.code,
@@ -480,7 +498,7 @@ try {
   }
   calls.length = 0;
   for (const client of [mockApiClient, unavailableApiClient]) {
-    for (const method of ['getDraft', 'patchDraft', 'validateDraft', 'compileDraft']) {
+    for (const method of ['getDraft', 'patchDraft', 'validateDraft', 'compileDraft', 'listRevisions', 'restoreDraft']) {
       assert.equal((await client[method](nodeId, {})).ok, false);
     }
   }

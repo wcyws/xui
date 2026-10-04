@@ -18,7 +18,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -66,6 +66,8 @@ export interface ApiClient {
   pushNodeConfig(nodeId: string): Promise<Result<TaskRecord>>;
 
   // --- Persisted Draft workspace ---
+  listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>>;
+  restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>>;
   getDraft(nodeId: string): Promise<Result<DraftView>>;
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;
   validateDraft(nodeId: string): Promise<Result<DraftValidation>>;

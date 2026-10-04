@@ -549,6 +549,12 @@ export interface DraftNodeClient {
   };
   XrayUserStatIdentity: string;
 }
+export interface RevisionSummary {
+  revision_id: string;
+  node_id: string;
+  draft_version: DraftNumber;
+  created_at: string;
+}
 export interface DraftView { draft: NodeDraft; node_clients: DraftNodeClient[] }
 export type DraftChange = { path: string } & (
   | { operation: 'add'; before?: never; after: DraftJSONValue }
