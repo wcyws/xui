@@ -99,3 +99,7 @@ Zcode：表单、local consumer与实际应用是紧密主线，无可独立丢�
 前提明确：全新Node/SSH credential+trust/AgentDB/canonical service/API、合法current VLESS身份Binding、A/B 1GiB、baseline原成功Push与历史counter/contribution；仅systemctl/busctl以新per-node wrapper/proot隔离宿主，实际Core/proc/API/Stats及生产调用不模拟，不称宿主systemd/Bootstrap已验。探针出站仅官方客户端，不扩产品出站；客户端专属字段及XMUX只证明存储/输出。首attempt漏Core默认seq/path所需末尾斜杠导致最后HTTP404，读取实际Core后只修任务probe；完整最终证明通过，attempt保全。没有重跑1859旧fixture/VM/矩阵或唤醒accepted角色。
 
 持久入口 `/work/xui/.local/pm16-xhttp-inbound-form-1861/pm-acceptance.md`、`product-fixed.json`、`production-run-final.log`、`runs/r-2466559898/{production-proof.json,browser-proof.json,browser-network.json}`及截图/实际DB/Core产物。完整资源与唯一产品PR fixed review/merge关系、Worker自然final/accept/精确archive读回/normal树回收统一取 [#1861](https://github.com/wcyws/xui/issues/1861)终包，不预写未来尾项；PM原assigned树由Supervisor收口。其他完整protocol/transport/security、完整出站XHTTP/Relay/downloadSettings/Profile继续后继。
+
+## 后继 Hysteria 表单消费
+
+[#1867](hysteria-inbound-form.md#pm-独立验收与交付)在同一local `texts.inbounds`增加已有Hysteria2/Hysteria timeout与完整Masquerade八字段，实际Version只读、对象/成员presence与数字token保持。原本表单/JSON/history/restore/Diff和原Save/Compile/显式Push不改；PM独立新生产SPA/SQLite的新表单保存/失败保输入/同库重开/Compile与一条原网页Push→真实HTTP3 status/header/body和原合法/错误身份新连接通过。原合同/ownership与历史证据保持，专用认证/TLS/Profile/文件分发/出站仍后继。

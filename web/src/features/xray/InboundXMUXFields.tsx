@@ -43,7 +43,10 @@ export function XHTTPField({ definition, original, edit, onChange }: {
         </div>)}
         <button type="button" onClick={() => onChange({ ...edit, headers: [...edit.headers, ['', '']] })}>Add header</button>
         <p className="muted">No rows sets an explicit empty object. For repeated keys, the last row is used.</p>
-      </div> : <label>Value
+      </div> : definition.multiline ? <label>Value
+        <textarea aria-label={`${name} value`} value={edit.text} spellCheck={false} rows={4}
+          onChange={(event) => onChange({ ...edit, text: event.target.value })} />
+      </label> : <label>Value
         <input aria-label={`${name} value`} value={edit.text} spellCheck={false}
           inputMode={kind === 'int32' || kind === 'int64' || kind === 'uint32' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
           onChange={(event) => onChange({ ...edit, text: event.target.value })} />

@@ -71,3 +71,7 @@ PM实际独立终验 PASS：正常 `web/build-production.sh` 构建Controller并
 同库正常Controller重启和新页面重开保持四组/version/time/原applied；原Push前旧VLESS监听真实返回 `route-A!`、新监听未开启。用户原Deployments Push接受精确Task，原CLI/UDS/Agent/固定官方Core真实运行后手动Refresh为succeeded/applied，新127.0.0.2端口返回 `route-B!`、旧监听关闭，两P0应用JSON监听/default均一致。身份/Binding/A-B/贡献历史、原bundle字节保持，Draft编辑version/time不被applied更新改变。仅systemctl/busctl新per-node wrappers/proot隔离宿主；SSH/SFTP、sudo chroot CLI、Agent/Core/proc/API及VLESS网络转发真实。未扩大为Bootstrap/宿主systemd/HY2认证runtime/全协议或unknown矩阵；旧fixture/VM未重跑。
 
 最小证据：PM独立两公共组件、原恢复/Diff回归、正常build及 `TestInboundBasicEmbeddedSPAOriginalPush` PASS/10.37秒。终验脚本/attempt日志及全部新资源只在本任务ignored证据根完整保全；具体入口 `.local/pm16-inbound-basic-form-1855/pm-acceptance.md` 与 `.local/t/b-3097690060/{production-proof.json,browser-proof.json}`。唯一产品PR、Issue/tracking、Worker自然final→accept→精确archive读回/全新资源保全/normal回收及PM资源小映射的最终事实统一取 [#1855](https://github.com/wcyws/xui/issues/1855)，不预写merge/生命周期成功。
+
+## 后继 Hysteria 表单消费
+
+[#1867](hysteria-inbound-form.md#pm-独立验收与交付)在同一local `texts.inbounds`增加已有Hysteria2/Hysteria timeout与完整Masquerade八字段，实际Version只读、对象/成员presence与数字token保持。原本表单/JSON/history/restore/Diff和原Save/Compile/显式Push不改；PM独立新生产SPA/SQLite的新表单保存/失败保输入/同库重开/Compile与一条原网页Push→真实HTTP3 status/header/body和原合法/错误身份新连接通过。原合同/ownership与历史证据保持，专用认证/TLS/Profile/文件分发/出站仍后继。

@@ -100,3 +100,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 [#1861](xhttp-inbound-form.md#pm-独立验收与交付)在同一 `texts.inbounds` 上增加已有VLESS/XHTTP27字段与原唯一XMUX6字段的常用/高级表单，Keep/Set/Unset仅提交明确字段差异。原JSON、基础、历史/恢复/Diff与后端Save/Compile/显式Push保持；PM独立新生产SPA/SQLite的表单保存/失败保输入/重开及原Push实际新XHTTP连接已通过，客户端专属字段与XMUX仍只声明存储/输出。
 
 [#1863](ws-grpc-inbound-form.md#pm-独立验收与交付)增加已有VLESS/WS5和gRPC8完整传输表单，仍只回写当前 `texts.inbounds`，原Save/Compile/显式Push不改。PM独立正常嵌入SPA/SQLite亲验新表单保存、实际SQL500保输入、同库进程与页面重开/Compile，原网页显式Push后两种官方Core新连接可用、旧参数拒绝；保存零隐式SSH/Apply。原基础/XHTTP/XMUX/history/restore/Diff与目标/pending隔离回归通过；其余协议、安全、出站/Profile仍后继。
+
+## 后继 Hysteria 表单消费
+
+[#1867](hysteria-inbound-form.md#pm-独立验收与交付)在同一local `texts.inbounds`增加已有Hysteria2/Hysteria timeout与完整Masquerade八字段，实际Version只读、对象/成员presence与数字token保持。原本表单/JSON/history/restore/Diff和原Save/Compile/显式Push不改；PM独立新生产SPA/SQLite的新表单保存/失败保输入/同库重开/Compile与一条原网页Push→真实HTTP3 status/header/body和原合法/错误身份新连接通过。原合同/ownership与历史证据保持，专用认证/TLS/Profile/文件分发/出站仍后继。

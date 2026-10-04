@@ -14,6 +14,7 @@ import { useApiClient, type ApiError, type DraftView, type NodeDraft, type Draft
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundXHTTPEditor } from '../features/xray/InboundXHTTPEditor';
 import { InboundTransportEditor } from '../features/xray/InboundTransportEditor';
+import { InboundHysteriaEditor } from '../features/xray/InboundHysteriaEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -71,6 +72,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   const client = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
+  const [inboundsEditKey, setInboundsEditKey] = useState(0);
   const [pending, setPending] = useState<string | null>('Loading saved Draft');
   const [error, setError] = useState<ApiError | null>(null);
   const [validation, setValidation] = useState<DraftValidation | null>(null);
@@ -182,6 +184,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     finish();
   }
   function editGroup(group: DraftGroup, value: string) {
+    if (group === 'inbounds') setInboundsEditKey((key) => key + 1);
     setTexts((current) => current ? { ...current, [group]: value } : current);
     setValidation(null);
     setPreview(null);
@@ -219,6 +222,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundXHTTPEditor inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundTransportEditor inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
+        <InboundHysteriaEditor key={inboundsEditKey} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>

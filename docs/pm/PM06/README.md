@@ -4,9 +4,11 @@
 
 integrating PM `PM06-1865` 直属 `SUPERVISOR`，承接 [#1865](https://github.com/wcyws/xui/issues/1865) / [tracking #298](https://github.com/wcyws/xui/issues/298)。本能力扩充原 Hysteria transport 的 typed masquerade 八字段，沿原 JSON 工作区 Save、同库重开、Compile 与网页显式 Push 到固定官方 Core，证明实际 HTTP/3 响应及原合法身份隧道保持。精确输入/presence/side/最小验证、唯一 Worker 产品路径与 PM 单写文档见 [冻结任务](workers/hysteria-inbound-masquerade.md)，步骤见 [PLAN](PLAN.md)，实际参考取舍见 [REFERENCE_NOTES](REFERENCE_NOTES.md#hysteria2-masquerade)。
 
-认证仍由 PM04 全局 Client/Binding 与原 validator 提供，无 transport.Auth 或第二口令。新增字段原值保存、headers/指针隔离；无masquerade保持原两字段与默认404，timeout0只在输出变60。file依赖目标已有目录，proxy依赖可达上游；专用表单、出站、TLS/Profile与文件分发仍后继。唯一 Worker 由本 PM 创建、指导、独立验收与自然收口；实际配置/提交/资源状态取 #1865，不恢复旧 accepted 角色。产品与获准 current/catalog 同一 PR，永久 ownership 不变。
+认证仍由 PM04 全局 Client/Binding 与原 validator 提供，无 transport.Auth 或第二口令。新增字段原值保存、headers/指针隔离；无masquerade保持原两字段与默认404，timeout0只在输出变60。file依赖目标已有目录，proxy依赖可达上游；本provider不含表单，Hysteria表单已由下述PM16 #1867消费，出站、TLS/Profile与文件分发仍后继。唯一 Worker 由本 PM 创建、指导、独立验收与自然收口；实际配置/提交/资源状态取 #1865，不恢复旧 accepted 角色。产品与获准 current/catalog 同一 PR，永久 ownership 不变。
 
 PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 Node 终验已通过：原 JSON 八字段 Save、实际 SQL500 保本地输入与全部状态、同库进程新页面重开、Compile，只改 Draft 且零隐式 SSH/Apply；原网页7次显式 Push 都确认新 revision applied。固定官方 Core 的 HTTP/3 实际返回 string201及status0默认200、file200、proxy上游TLS校验失败502及明确insecure后200、rewriteHost true/false对应上游Host、unset恢复404；每个模式原合法身份新隧道保持、错误身份无隧道。具体证据、预备输入与 system-manager 隔离见 [独立验收](workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)，唯一 PR 与 Role/资源尾项只取 #1865 终包。
+
+[PM16 #1867](../PM16/workers/hysteria-inbound-form.md#pm-独立验收与交付)新增已有Hysteria2/Hysteria timeout与完整masquerade八字段表单消费此已交typed provider；真实Version只读、对象/成员presence保持，同local→原Save/重开/Compile/显式Push不改。PM16独立新生产嵌入SPA/SQLite从新表单输入全部字段、实际SQL500保local、同库重开/Compile及一条原网页Push实证HTTP3新status/header/body与原合法身份新隧道保持、错误身份拒绝，保存零隐式SSH/Apply。本provider/认证/ownership不变，旧1865运行树不重验；专用认证/TLS/Profile/文件分发/出站仍后继。
 
 ## 已交完整 XHTTP 入站 #1859
 

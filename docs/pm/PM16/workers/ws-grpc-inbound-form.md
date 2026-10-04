@@ -101,3 +101,7 @@ PM独立生产固定产品head为947eb50f，证据根 `/work/xui/.local/pm16-ws-
 客户端Headers、Authority、MultiMode、PermitWithoutStream、window、UserAgent在入站只声明存储/输出，未冒称客户端全部运行语义；本题不证明Bootstrap、宿主systemd、证书、安全/协议参数或出站/Profile。其他protocol/transport/security/Hysteria表单仍后继，无本题获准未完成债。原Reference路径注记反证已PM v1.1同步，Worker首轮测试label作用域失败日志/脚本和最初原turn账号403记录保留；没有产品兜底或重建会话。
 
 实际同Worker thread最新turn `01a106ff-c99a-7360-9844-f8a45ff869e6` completed/error=null、自然final已定向分页读回；初始Sol/high、never/full保持。唯一产品PR、同PR current/catalog、PM review/merge及Workeraccept/archive精确读回/完整资源normal回收终态以 [#1863](https://github.com/wcyws/xui/issues/1863)最终短包为准；PM原assigned树留Supervisor。F04→F05与F05→F07真实调用不变，catalog只改两行获准字段，永久ownership/点数不变。
+
+## 后继 Hysteria 表单消费
+
+[#1867](hysteria-inbound-form.md#pm-独立验收与交付)在同一local `texts.inbounds`增加已有Hysteria2/Hysteria timeout与完整Masquerade八字段，实际Version只读、对象/成员presence与数字token保持。原本表单/JSON/history/restore/Diff和原Save/Compile/显式Push不改；PM独立新生产SPA/SQLite的新表单保存/失败保输入/同库重开/Compile与一条原网页Push→真实HTTP3 status/header/body和原合法/错误身份新连接通过。原合同/ownership与历史证据保持，专用认证/TLS/Profile/文件分发/出站仍后继。
