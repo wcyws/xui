@@ -103,6 +103,8 @@
 
 ## 当前状态
 
+[#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md)由正式 integrating PM04-1852 负责整段能力：现 `/clients` 真实 Client/Node 明确确认，仅删除该持久关联，保全局身份/其他关联/Draft/applied/策略账本，原 Compiler 重新读取后排除该 Node 身份，远端仅随用户原显式 Push 移除。技术与逐文件单写合同已冻结 v1；PM 独占共享装配、授权 current/catalog、生产亲验和唯一产品 PR 收口。唯一正式 Worker 由 PM 创建，默认 `gpt-6.1-sol/high`：复用当前 schema/HTTP/Web 与原消费者的普通 CRUD，无新增编排或业务裁决，按 DELIVERY 默认档执行。实际启动和生命周期只取 [#1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)，尚未交付。
+
 [全局 Client 删除 #1835](workers/client-delete-workspace.md#pm独立验收与交付)已接通真实网页明确目标/确认→同库原子身份及全部 Binding 删除→实际节点范围→原 Compiler 与显式 Push。bodyless DELETE返回真实 DeleteReport，含disabled、空Binding空数组，缺失404、失败不半删；保留其他身份/Binding、Draft、A/B与全部历史，无自动Push/F12/Task。PM独立亲验正常Controller嵌入SPA/SQLite真实失败、网页保输入、同库进程/页面重开及原Compiler/显式Push前可用后拒绝且其他身份可用；system-manager隔离边界见任务。永久owner不变，不计完整C29-F08，唯一产品与正式Worker最终生命周期取1835/tracking830。
 
 [#1833 Client 身份编辑](workers/client-identity-update.md)由 integrating PM04 同唯一产品 PR 承担：真实四字段中心保存、完整 Binding 节点待显式 Push、原 Compiler/Push 消费，稳定 ID/stat/创建时间及全部账本保持。当前合同与单写者见任务，[当前计划](PLAN.md)仅保存能力边界；正式 Worker 与最终生命周期取 Issue/tracking830。
