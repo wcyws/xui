@@ -199,7 +199,7 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 
 ## 收口与自动交接
 
-下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查后登记验收：
+下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查、写成验收证据后登记验收；依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
 
 ```sh
 "$RM" accept --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md
