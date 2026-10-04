@@ -6,6 +6,8 @@
 
 唯一正式 Worker `WORKER-PM06-1859` 已交连续实现/真实 app 集成并自然 final，PM 已独立核代码和实际运行；accept/归档读回与全部资源保全/干净树回收由 PM 收口并在 #1859 记录。旧 accepted Session 不恢复。完整出站 XHTTP/downloadSettings、完整协议表单/Profile、独立1856及维护1821/1840/1842不进入本能力；PM assigned 树和全部指定旧资源保留。
 
+UI后继 [PM16 #1861](../PM16/workers/xhttp-inbound-form.md#pm-独立验收与交付)已消费本完整provider：已有VLESS/XHTTP27字段及原唯一XMUX6字段表单→同local Draft→原Save/重开/Compile/显式Push。PM16独立正常SPA/生产SQLite、新配置实际连接和padding/session/NoSSE正负控通过；本后端合同/ownership不变，不唤醒1859旧Role或重跑其fixture/VM，客户端专属字段与XMUX仍只声明存储/输出。
+
 - 建议波次：Wave 2
 - 范围规模：37 个 Function ID / 108 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。

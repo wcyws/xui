@@ -85,3 +85,15 @@ PM串行单写assignment允许文档：PM16 README/PLAN/WEB/REFERENCE_NOTES/本�
 通信入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一原箱 `/work/xui/.local/role-mailbox/state.sqlite3`；本人/直接上级标识如开头，创建自动登记，不再register。首核actual thread/turn/model/effort/never-full、自有capi HOME/CODEX_HOME/config/auth/sudo、assigned detached/HEAD/独立持久列表后report status。统一[通信/创建/收口](../../../core/CODEX_ROLE_WORKFLOW.md)与[GITHUB](../../../core/GITHUB.md)，只等下级时自然结束turn，重要事件接续。普通技术反证先给PM原位修订/取版，跨目标ownership或业务删除由PM上报Supervisor。
 
 Zcode：表单、local consumer与实际应用是紧密主线，无可独立丢弃的低风险包；PM按current协议自然复核公开状态，不拆字段/helper/fixture填队列，Worker不参与。
+
+## PM 独立验收与交付
+
+已实现C29-F04当前texts→C29-F05 `InboundXHTTPEditor`/`xhttpFields`→C29-F07本XMUX子集 `InboundXMUXFields`→原editGroup/Save。仅七允许产品路径改变，原basic helpers、API/backend/依赖/lockfile不改；全部27+6字段公共交互、Keep/Set/Unset、presence/大数/范围text、取消/no-op、坏JSON/shape与目标/pending隔离通过。原XrayPage公共consumer通过真实restApiClient（HTTP传输模拟），fetch拒绝保已提交local，原基础/历史/恢复/Diff通过。PM独立运行受影响公共组件与正常 `build-production.sh`，不以HTTP模拟替代生产证明。
+
+固定产品 `79ee34b724d707f57891662d11a7f1c99e53e289` 的正常Controller executable嵌入SPA、14生产migrations/真实SQLite通过新隔离 `TestXHTTPInboundFormEmbeddedSPAOriginalPush`，PASS/10.57秒。浏览器无API拦截、没有写JSON textarea，只用新表单设代表性Host/Path、reverse range padding/obfs/header/placement、session header/key、NoSSEHeader/ScMaxBufferedPosts及原XMUX maxConnections/keep-alive；Mode保持packet-up。原Save真实SQL trigger拒绝500时保全部local/version/applied、全中心/Node表及runtime/SSH不变；撤trigger后原Save仅改变Document/version/time，其他三组和未编辑raw大数保持，2.08秒窗口零隐式SSH/Apply。正常Controller同库重启、新页面重开/原Compile保配置，固定官方Core checker通过。
+
+用户原Deployments显式Push→exact Task succeeded/applied→新revision，手动Refresh显示完成；真实SSH/SFTP/CLI/UDS/Agent/官方Core `26.7.28/5ca6f4b`：Push前旧连接允许/新拒绝，成功后新连接返回marker/旧拒绝，同host/path错session key拒绝。HTTP新session下行200、短padding400、响应padding长度131（128..160）、NoSSEHeader不返回Content-Type。保存metadata、身份/Binding/A-B/贡献账本历史与旧bundle保持，applied仅整体成功推进。
+
+前提明确：全新Node/SSH credential+trust/AgentDB/canonical service/API、合法current VLESS身份Binding、A/B 1GiB、baseline原成功Push与历史counter/contribution；仅systemctl/busctl以新per-node wrapper/proot隔离宿主，实际Core/proc/API/Stats及生产调用不模拟，不称宿主systemd/Bootstrap已验。探针出站仅官方客户端，不扩产品出站；客户端专属字段及XMUX只证明存储/输出。首attempt漏Core默认seq/path所需末尾斜杠导致最后HTTP404，读取实际Core后只修任务probe；完整最终证明通过，attempt保全。没有重跑1859旧fixture/VM/矩阵或唤醒accepted角色。
+
+持久入口 `/work/xui/.local/pm16-xhttp-inbound-form-1861/pm-acceptance.md`、`product-fixed.json`、`production-run-final.log`、`runs/r-2466559898/{production-proof.json,browser-proof.json,browser-network.json}`及截图/实际DB/Core产物。完整资源与唯一产品PR fixed review/merge关系、Worker自然final/accept/精确archive读回/normal树回收统一取 [#1861](https://github.com/wcyws/xui/issues/1861)终包，不预写未来尾项；PM原assigned树由Supervisor收口。其他完整protocol/transport/security、完整出站XHTTP/Relay/downloadSettings/Profile继续后继。

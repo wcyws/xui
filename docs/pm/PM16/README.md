@@ -4,7 +4,9 @@
 
 integrating PM `PM16-1861` 直属 `SUPERVISOR`，承接 [#1861](https://github.com/wcyws/xui/issues/1861) / [tracking #5](https://github.com/wcyws/xui/issues/5)。目标是用户明确选择已有 VLESS/XHTTP 入站，在常用/高级表单表达完整27个 XHTTP 字段与原唯一六字段 XMUX，经同一local typed Draft、原Save/同库重开/Compile/显式Push实际应用。原完整provider已由#1859交付，本能力复用它，不再要求手写该段JSON。完整输入输出/presence/数字类型、精确路径与最小证据见 [冻结任务](workers/xhttp-inbound-form.md)，执行见 [PLAN](PLAN.md)，实际源码与取舍见 [Reference](REFERENCE_NOTES.md)。
 
-PM自主冻结普通UI技术与必要证明、独占唯一Worker管理及产品终验/合并；Worker用Sol/high默认档、detached含合同版本返回连续提交，无辅助agent。只选已有目标，ID/protocol/transport.Kind只读；明确Keep/Set/Unset不覆盖未编辑null/absent/空/false/0或数值token，XMUX只写同级原来源。原JSON、基础表单、历史/恢复/Diff保留；提交仅local，保存失败保输入，显式Push才应用。完整其他协议/transport/security表单、出站XHTTP/DownloadSettings/Profile仍后继，无业务/fallback删除授权。首核和正式Worker/Git/资源最终事实取#1861，current不预写merge/accept/archive。
+新表单已接入当前 `texts.inbounds`：只选已有目标，ID/protocol/transport.Kind只读；Keep/Set/Unset不覆盖未编辑null/absent/空/false/0或数值token，XMUX只写同级原来源。完整33字段公共交互、原基础/历史/恢复/Diff与目标/pending隔离通过；原JSON保留。PM独立正常Controller嵌入SPA/14生产migrations/SQLite验证新表单→原Save、真实SQL500保输入、同库进程与页面重开/Compile、原网页显式Push→官方Core新连接成功且旧参数/错session key拒绝，padding/NoSSEHeader实际生效。保存零隐式SSH/Apply，身份/Binding/A-B/账本/历史和原applied保持；客户端专属字段与XMUX仅声明存储/输出。精确证明和预备输入/system-manager隔离见 [独立验收](workers/xhttp-inbound-form.md#pm-独立验收与交付)。
+
+PM独占唯一Worker管理及产品终验/合并；唯一Worker以Sol/high、detached交连续提交并自然final，无辅助agent。完整其他协议/transport/security表单、出站XHTTP/DownloadSettings/Profile仍后继，无业务/fallback删除授权。正式Worker/Git/资源最终事实取#1861，PM原assigned树留Supervisor收口。
 
 ## 已交已有入站基础编辑 #1855
 

@@ -8,6 +8,8 @@ PM只读实核干净共享checkout：`MHSanaei__3x-ui@2730e4d071ae7d05225d449304
 
 不采用3x-ui schema/hydration/fresh-XMUX seed、enableXmux、side/mode/obfs隐藏时删除、互斥自动清另值、空/false/0剪枝、legacy迁移或wire修复；不引依赖、不复制Reference业务代码。Core缺省解释留原后端，表单不回写默认。客户端headers、method/session生成/分块/节流/NoGRPC/XMUX只标入站保存/输出；NoSSEHeader等真实入站消费边界沿[PM06合同](../PM06/workers/xhttp-inbound-fields.md)。完整字段与最小证明见 [本任务](workers/xhttp-inbound-form.md)。
 
+独立生产HTTP探针进一步核 `config.go:GetNormalizedPath` 与 `hub.go:ServeHTTP`：默认sequence placement为path会在实际请求路径补末尾斜杠；probe按真实Core规则请求，不把运行缺省写回Draft。新表单/原Save/重开/Compile/原Push的实际结果见 [独立验收](workers/xhttp-inbound-form.md#pm-独立验收与交付)，不重跑已accepted1859矩阵。
+
 ## 已有入站基础字段 #1855
 
 实际只读 checkout `/work/xui/reference_projects/MHSanaei__3x-ui`，HEAD `2730e4d071ae7d05225d44930463fccfa89b630e`。PM 实际读取 `frontend/src/lib/xray/inbound-form-adapter.ts` 及 `frontend/src/pages/inbounds/form/InboundFormModal.tsx` 的载入、基础字段、advanced、取消和保存链；manifest仅是定位，已核实际HEAD。

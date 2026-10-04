@@ -232,14 +232,20 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
-[PM16 #1861](workers/xhttp-inbound-form.md) freezes the local consumer for an
+[PM16 #1861](workers/xhttp-inbound-form.md#pm-独立验收与交付) adds the local consumer for an
 explicitly selected existing VLESS/XHTTP inbound: all 27 fields plus the original
 separate six-field XMUX. Common/advanced groups use Keep original, Set value and
 Unset, preserve authored presence and number/range types, and submit only explicit
 field changes to the same local text. Identity and transport kind are read-only.
 JSON, the basic editor, history/restore and Diff remain available. The existing
-Save/Reload/Compile/explicit Push remain the only persistence and application path;
-the task defines independent production acceptance before capability delivery.
+Save/Reload/Compile/explicit Push remain the only persistence and application path.
+PM independently verified the normal embedded executable and production SQLite:
+the new form, real SQL Save failure retaining local input, same-DB process/new-page
+reopen, Compile and original explicit Push. Actual official Core connections
+change only after Push; old parameters and a wrong session key are rejected,
+and configured padding and NoSSEHeader take effect. Prepared identity/Binding/A-B
+and isolated service-manager commands are disclosed in the task. Client-only
+fields and XMUX are stored/output, without claiming inbound client-pool behavior.
 
 [PM06 #1859](../PM06/workers/xhttp-inbound-fields.md) extends the backend typed
 XHTTP inbound carrier consumed by this existing JSON workspace. Users edit
