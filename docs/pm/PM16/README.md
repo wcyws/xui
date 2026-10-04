@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前能力：已有入站基础编辑 #1855
+
+integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/default_outbound_id 基础表单，经同一份本地 typed Draft、原 Save/重开/Validate/Compile及用户原显式Push交付。精确行为/路径/单写者/最小证据见 [本任务](workers/inbound-basic-form.md)，步骤见 [PLAN](PLAN.md)，实际源码选择见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。唯一正式 Worker `WORKER-PM16-1855` 由PM管理，assigned detached工作树、真实thread/config及原Issue/tracking回执随启动登记；无辅助agent。
+
+当前为已冻结待实现：保留JSON入口与非编辑字段，保存不应用。完整协议/transport/security表单仍未交，永久领域owner不变。产品及Worker/资源收口由PM执行，全目标完成后向Supervisor最终交付；checkpoint后继续原授权。
+
 ## Node 持久用量与 A 周期重置 #1831
 
 现Nodes真实选择旁独立NodeTrafficPanel展示四scope原持久值、精确bytes/IEC、原行时间与read_at；Node null和空方向组保持，旧观察不当本次可用值。NodeResetPanel显式bodyless POST，202仅接受；原Task ID手动GET，commit true/false/null与执行事实分列，另行显式刷新用量。无自动poll/retry/Push，失败保A输入和原Task关联，迟到目标响应隔离。PM正常Controller嵌入SPA已验真实成功及已提交但执行unavailable；永久ownership不变，见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。
