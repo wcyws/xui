@@ -15,7 +15,7 @@
 
 ## 用户原始表达
 
-- [2026-10-04–05 独立交接、模型与Role协作调查](2026-10-04_INDEPENDENT_HANDOFF_MODEL_AUDIT.md)：保留独立调查、全局复核与用户审批原文；核旧压缩触发条款、成功/失败交接、实际模型和PM/Worker分工。最终裁决按防漂移分段、各Role同级接替、最多一次压缩与准确交接，执行只取DELIVERY及route。交付与同步见[#1871](https://github.com/wcyws/xui/issues/1871)/[#1874](https://github.com/wcyws/xui/issues/1874)，产品/spec审计见[#1872](https://github.com/wcyws/xui/issues/1872)。
+- [2026-10-04–05 独立交接、模型与Role协作调查](2026-10-04_INDEPENDENT_HANDOFF_MODEL_AUDIT.md)：保全审批及“理解后行动”的最新原文；核成功/失败交接、模型与PM证明开发分工。包含下一工作段判断、首次压缩仅移交、同级换任场景和满槽/服务/工具能力缺口，执行只取DELIVERY及route。独立接续与实际同步见[#1876](https://github.com/wcyws/xui/issues/1876)，前序[#1871](https://github.com/wcyws/xui/issues/1871)/[#1874](https://github.com/wcyws/xui/issues/1874)；产品/spec审计见[#1872](https://github.com/wcyws/xui/issues/1872)。
 
 - [2026-10-04 Supervisor主动交接触发修复](2026-10-04_SUPERVISOR_HANDOFF_TRIGGER_REPAIR.md)：用户再次要求判断文档为何未触发自动交接；保留本任重复收口偏差、触发/冻结延续/排空当次执行的修复理由及场景复核。执行只取Supervisor route，文档交付见[#1868](https://github.com/wcyws/xui/issues/1868)。
 
