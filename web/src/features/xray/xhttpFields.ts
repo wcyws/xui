@@ -72,7 +72,8 @@ export function fieldEdits(object: Row, definitions: FieldDefinition[]): FieldEd
   }));
 }
 function integer(text: string, bits: 32 | 64, json: boolean) {
-  if (!(json ? /^-?(0|[1-9]\d*)$/ : /^[+-]?\d+$/).test(text)) throw new Error('Use a decimal integer, without spaces, decimals or exponent.');
+  const match = (json ? /^-?(0|[1-9]\d*)$/ : /^[+-]?\d+$/).exec(text);
+  if (!match || match[0] !== text) throw new Error('Use a decimal integer, without spaces, decimals or exponent.');
   const number = BigInt(text), limit = 1n << BigInt(bits - 1);
   if (number < -limit || number >= limit) throw new Error(`Integer must fit signed int${bits}.`);
   return json ? new LosslessNumber(text) : number;
@@ -85,7 +86,7 @@ function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
       if (edit.rangeType === 'integer') return integer(edit.text, 32, true);
       if (edit.text !== '') {
         const match = /^([+-]?\d+)(?:-([+-]?\d+))?$/.exec(edit.text);
-        if (!match) throw new Error('Range text must be empty, a signed integer or left-right.');
+        if (!match || match[0] !== edit.text) throw new Error('Range text must be empty, a signed integer or left-right.');
         integer(match[1], 32, false);
         if (match[2] !== undefined) integer(match[2], 32, false);
       }
