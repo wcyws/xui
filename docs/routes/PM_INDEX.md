@@ -33,6 +33,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 - 同时一个未收口Worker。先按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)冻结可验收结果/允许路径/输入输出/直接依赖/必要证明，创建前按难度选择允许model/effort，再按[操作方式](../core/CODEX_ROLE_WORKFLOW.md)分配工作树、登记消息箱关系、创建或续跑独立Session并核实际配置；日常从摘要/消息箱管理，最终成果仍由PM实际验收。
 - 冻结能力范围时按[能力检查点](../core/DELIVERY.md#能力检查点)向Supervisor报告`checkpoint`，处理Worker首次真实集成的检查点与反证；没有明确阻塞就继续授权工作。只等Worker且无独立可执行工作时自然结束turn，收到重要提醒先读[attention](../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，不长期挂wait。
 - PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。独立检查真实diff、生产调用链和数据流，亲验约定关键路径；形成能力级集成证据时按[能力检查点](../core/DELIVERY.md#能力检查点)先向Supervisor报告`checkpoint`，没有明确阻塞就不等审批，继续产品PR合并、领域状态、Worker归档及资源收口；整个获派能力目标完成后再以`delivered`给Supervisor最终短包。
+- 用户授权账号切换时按[账号情形](../core/DELIVERY.md#账号切换与原链恢复)及[对应继任操作](../core/CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)接手原PM并管理所属Worker迁移；原任务模板继续承载成果与剩余项。
 - 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一写入者；按任务获准的跨域路径整合代码与必要文档，永久owner不变。普通接口直接对齐，跨目标/ownership上报Supervisor。
 - 按[GITHUB](../core/GITHUB.md#相关文档的及时同步)对影响依赖的变更及时发布并核实际取版；普通证据随交付发布。current替换失效事实，不追加会话流水。
 - 普通实现细节按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)处理，缺合同细节不是直接提问理由；范围外/关键业务选择沿PM→Supervisor上报。

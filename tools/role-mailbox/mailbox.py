@@ -212,10 +212,8 @@ class Store:
             if record["state"] == "accepted":
                 raise ValueError("Task already accepted; no successor for a completed goal")
             if events.local_gate(self, role):
-                raise ValueError("Manager chain is paused or closed; no automatic successor")
+                raise ValueError("Role chain is paused or closed; no automatic successor")
             kind, parent = record["kind"], record["parent"]
-            if kind not in ("Supervisor", "PM"):
-                raise ValueError("Only a manager can have a successor")
             if kind == "Supervisor":
                 self.actor(role)
             else:
@@ -440,6 +438,11 @@ class Store:
             sql += " AND kind IN ('blocked','decision','delivered','checkpoint','runtime_error')"
         return [dict(r) for r in self.db.execute(sql + " ORDER BY id", (role,))]
 
+    def instructions(self, role):
+        self.actor(role)
+        return [dict(r) for r in self.db.execute(
+            "SELECT * FROM instructions WHERE recipient=? ORDER BY created_at", (role,))]
+
     @serialized
     def handle(self, role, mid, note):
         actor = self.actor(role)
@@ -472,17 +475,23 @@ class Store:
     @serialized
     def takeover(self, role, thread_id, rpc):
         record = self.role(role)
-        if record["kind"] not in ("Supervisor", "PM"):
-            raise ValueError("Only a manager can hand over its mailbox")
         if record["state"] == "accepted":
             raise ValueError("Task already accepted; cannot take over a completed goal")
         current = os.environ.get("CODEX_THREAD_ID")
         if current and current != thread_id:
-            raise ValueError("Takeover must be performed by the new manager thread or a human terminal")
+            raise ValueError("Takeover must be performed by the successor thread or a human terminal")
         if thread_id == record['thread_id']:
             return {'previous_thread': record['thread_id'], 'role': record}
         if self.db.execute('SELECT 1 FROM roles WHERE thread_id=?', (thread_id,)).fetchone():
             raise ValueError('Successor thread is already bound to a role')
+        previous = snapshot(rpc, record['thread_id'])
+        if previous['runtime']['type'] == 'active' or (previous['turn'] or {}).get('status') == 'inProgress':
+            raise ValueError('Wait for the original turn to end before takeover; do not overlap task executors')
+        if (previous['turn'] or {}).get('status') == 'interrupted':
+            with self.db:
+                self.db.execute('UPDATE roles SET paused=1,pause_reason=? WHERE id=? AND paused=0',
+                                ('native interrupted turn ' + previous['turn']['id'], role))
+            events.cancel_tree(self, role, rpc)
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
         self.remember_runtime(thread_id, rpc.for_thread(thread_id).socket_path)
         # An archived old thread with pending input must be explicitly unarchived
@@ -576,7 +585,7 @@ def main():
     p.add_argument("--file", required=True, help="JSON request with role/kind/parent/goal/contract/create/start")
     p.add_argument("--result", type=Path, required=True, help="New durable result file; never reused")
     p.add_argument("--successor", action="store_true",
-                   help="Create an unregistered successor for an existing manager; JSON needs role/create/start")
+                   help="Create an unregistered successor for an existing Role; JSON needs role/create/start")
     p = sub.add_parser("send")
     p.add_argument("--from", dest="sender", required=True)
     p.add_argument("--to", required=True)
@@ -595,7 +604,7 @@ def main():
     p.add_argument("--phase", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--evidence", action="append", default=[])
-    for name in ("status", "inbox", "outbox", "wait", "handle", "accept", "takeover", "attention", "push", "pause", "unpause", "notifications"):
+    for name in ("status", "inbox", "outbox", "instructions", "wait", "handle", "accept", "takeover", "attention", "push", "pause", "unpause", "notifications"):
         p = sub.add_parser(name)
         p.add_argument("--role", required=True)
         if name == "status":
@@ -717,6 +726,8 @@ def main():
                         result["live"] = snapshot(rpc, role["thread_id"])
             elif args.cmd == "inbox":
                 result = store.inbox(args.role)
+            elif args.cmd == "instructions":
+                result = store.instructions(args.role)
             elif args.cmd == "outbox":
                 store.actor(args.role)
                 result = [dict(r) for r in store.db.execute(

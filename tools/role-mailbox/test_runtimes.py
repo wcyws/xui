@@ -18,13 +18,39 @@ class Runtime(Native):
     def __init__(self, endpoint):
         super().__init__()
         self.socket_path = endpoint
+        self.reject_model_calls = False
+        self.created = 0
 
     def for_thread(self, _):
         return self
 
     def call(self, method, params):
-        if 'threadId' in params and params['threadId'] not in self.threads:
+        if self.reject_model_calls and method in ('thread/start', 'turn/start', 'turn/steer', 'thread/resume', 'thread/queue/add'):
+            raise AssertionError('Old account must not execute: ' + method)
+        if method == 'thread/start':
+            self.created += 1
+            tid = self.socket_path + '-new-' + str(self.created)
+            self.add_thread(tid)
+            t = self.threads[tid]
+            t.update(cwd=params['cwd'], model=params['model'], reasoningEffort=params['config']['model_reasoning_effort'])
+            t['path'] = str(Path(params['cwd']) / (tid + '.jsonl'))
+            t['turns'] = []
+            return {'thread': t, 'cwd': t['cwd'], 'model': t['model'], 'reasoningEffort': t['reasoningEffort'],
+                    'approvalPolicy': params['approvalPolicy'], 'sandbox': {'type': 'dangerFullAccess'}}
+        if 'threadId'  in params and params['threadId'] not in self.threads:
             raise Rejected('no rollout found for thread id ' + params['threadId'])
+        if method in ('turn/start', 'turn/steer'):
+            t = self.threads[params['threadId']]
+            self.next_id += 1
+            turn = {'id': self.socket_path + '-turn-' + str(self.next_id), 'status': 'completed',
+                    'items': [{'type': 'userMessage', 'content': params['input']}]}
+            t['turns'].insert(0, turn)
+            if 'path' in t:
+                Path(t['path']).write_text('{}\n')
+            return {'turn': turn} if method == 'turn/start' else {'turnId': turn['id']}
+        if method == 'thread/unarchive':
+            self.threads[params['threadId']]['archived'] = False
+            return {}
         return super().call(method, params)
 
 
@@ -120,6 +146,173 @@ class RuntimeTests(unittest.TestCase):
         with self.assertRaises(Rejected):
             self.cli('takeover', '--role', 'S', '--thread', 'next')
         self.assertEqual(self.cli('status', '--viewer', 'S', '--role', 'S')['role']['thread_id'], 'successor')
+
+
+    def add_leaves(self):
+        for role, kind, parent in [('W', 'Worker', 'P'), ('R', 'Reviewer', 'S')]:
+            self.servers['root-socket'].add_thread(role)
+            self.cli('register', '--role', role, '--kind', kind, '--parent', parent,
+                     '--thread', role, '--goal', 'original ' + role, '--contract', 'original-task.md')
+
+    def successor(self, role, result_name=None):
+        request = {'role': role,
+                   'create': {'cwd': self.tmp.name, 'model': 'test-model',
+                              'config': {'model_reasoning_effort': 'high'},
+                              'approvalPolicy': 'never', 'sandbox': 'danger-full-access'},
+                   'start': {'model': 'test-model', 'effort': 'high', 'approvalPolicy': 'never',
+                             'sandboxPolicy': {'type': 'dangerFullAccess'},
+                             'input': [{'type': 'text', 'text': 'TEST read predecessor and take over remaining task'}]}}
+        path = Path(self.tmp.name) / (role + '-request.json')
+        path.write_text(json.dumps(request))
+        return self.cli('create', '--successor', '--file', str(path), '--result',
+                        str(Path(self.tmp.name) / (result_name or role + '-result.json')))
+
+    def rpc(self, method, **params):
+        path = Path(self.tmp.name) / 'rpc.json'
+        path.write_text(json.dumps(params))
+        return self.cli('rpc', method, '--file', str(path))
+
+    def rows(self, table):
+        with sqlite3.connect(self.db) as db:
+            db.row_factory = sqlite3.Row
+            return [dict(r) for r in db.execute('SELECT * FROM ' + table)]
+
+    def test_full_chain_moves_to_new_account_without_old_model_execution(self):
+        self.add_leaves()
+        instruction = Path(self.tmp.name) / 'instruction.txt'
+        instruction.write_text('original remaining task; same Issue/branch/PR')
+        for parent, child in [('S', 'P'), ('P', 'W'), ('S', 'R')]:
+            self.cli('send', '--from', parent, '--to', child, '--id', child + '-original', '--file', str(instruction))
+        self.cli('ack', '--role', 'W', '--id', 'W-original', '--stage', 'handled', '--summary', 'partial result saved')
+        for role in ('W', 'R', 'P'):
+            self.cli('report', '--role', role, '--kind', 'checkpoint', '--phase', 'integrated',
+                     '--summary', 'original result ' + role, '--evidence', 'original-task.md')
+        original_instructions = self.rows('instructions')
+        original_roles = {r['id']: r for r in self.rows('roles')}
+        original_messages = self.rows('messages')
+        old = self.servers['root-socket']
+        for t in old.threads.values():
+            t['turns'][0].update(status='failed', error={'message': 'TEST usage limit'})
+            t['status'] = {'type': 'idle'}
+        old_turns = json.loads(json.dumps({k: t['turns'] for k, t in old.threads.items()}))
+        old.reject_model_calls = True
+        self.current = 'capi-socket'
+        new = {}
+        for role, parent in [('S', None), ('P', 'S'), ('W', 'P'), ('R', 'S')]:
+            if parent:
+                os.environ['CODEX_THREAD_ID'] = new[parent]
+            else:
+                os.environ.pop('CODEX_THREAD_ID', None)  # Authorized human terminal, no old Supervisor turn.
+            created = self.successor(role)
+            self.assertEqual(created['previous_thread_id'], original_roles[role]['thread_id'])
+            self.assertEqual({r['id']: r['thread_id'] for r in self.rows('roles')}[role], created['previous_thread_id'])
+            previous = self.rpc('thread/turns/list', threadId=created['previous_thread_id'], limit=1)['data'][0]
+            self.assertEqual(previous['status'], 'failed')
+            items = self.rpc('thread/items/list', threadId=created['previous_thread_id'], turnId=previous['id'])
+            if parent:
+                self.assertIn('original remaining task', items['data'][0]['item']['content'][0]['text'])
+            new[role] = created['thread_id']
+            os.environ['CODEX_THREAD_ID'] = new[role]
+            result = self.cli('takeover', '--role', role, '--thread', new[role])['role']
+            self.assertEqual({k: v for k, v in result.items() if k not in ('thread_id', 'cwd', 'updated_at')},
+                             {k: v for k, v in original_roles[role].items() if k not in ('thread_id', 'cwd', 'updated_at')})
+            received = self.cli('instructions', '--role', role)
+            self.assertEqual(received, [r for r in original_instructions if r['recipient'] == role])
+            if parent:
+                with self.assertRaisesRegex(ValueError, 'original recipient thread'):
+                    self.cli('ack', '--role', role, '--id', role + '-original', '--stage', 'handled', '--summary', 'cannot forge')
+            os.environ['CODEX_THREAD_ID'] = created['previous_thread_id']
+            with self.assertRaisesRegex(ValueError, 'not the registered actor'):
+                self.cli('report', '--role', role, '--kind', 'status', '--phase', 'stale', '--summary', 'stale actor')
+        self.assertEqual(len(self.rows('roles')), 4)
+        self.assertEqual(self.rows('instructions'), original_instructions)
+        self.assertEqual([{k: v for k, v in m.items() if k != 'notification_id'} for m in self.rows('messages')],
+                         [{k: v for k, v in m.items() if k != 'notification_id'} for m in original_messages])
+        self.assertEqual({k: t['turns'] for k, t in old.threads.items()}, old_turns)
+        self.assertTrue(all(not t['queue'] for t in old.threads.values()))
+        # Resume only remaining work with a new instruction; old instruction IDs never replay.
+        os.environ['CODEX_THREAD_ID'] = new['P']
+        before = len(self.servers['capi-socket'].threads[new['W']]['turns'])
+        self.cli('send', '--from', 'P', '--to', 'W', '--id', 'W-original', '--file', str(instruction))
+        self.assertEqual(len(self.servers['capi-socket'].threads[new['W']]['turns']), before)
+        self.cli('send', '--from', 'P', '--to', 'W', '--id', 'W-remaining', '--file', str(instruction))
+        os.environ['CODEX_THREAD_ID'] = new['W']
+        self.cli('ack', '--role', 'W', '--id', 'W-remaining', '--stage', 'handled', '--summary', 'remaining work done')
+        for role, parent in [('W', 'P'), ('R', 'S'), ('P', 'S')]:
+            os.environ['CODEX_THREAD_ID'] = new[role]
+            delivery = self.cli('report', '--role', role, '--kind', 'delivered', '--phase', 'done',
+                                '--summary', 'same task complete', '--evidence', 'original-task.md')
+            self.assertEqual(delivery['notification']['thread_id'], new[parent])
+            os.environ['CODEX_THREAD_ID'] = new[parent]
+            self.assertEqual(self.cli('accept', '--from', parent, '--role', role,
+                                     '--delivery', str(delivery['message_id']), '--evidence', 'review')['state'], 'accepted')
+        for tid, turns in old_turns.items():
+            self.rpc('thread/archive', threadId=tid)
+            path = Path(self.tmp.name) / 'list.json'
+            path.write_text(json.dumps({'cwd': old.threads[tid]['cwd'], 'archived': True}))
+            archived = self.cli('rpc', 'thread/list', '--runtime-thread', tid, '--file', str(path))
+            self.assertIn(tid, [t['id'] for t in archived['data']])
+            self.assertEqual(old.threads[tid]['turns'], turns)
+
+    def test_leaf_successor_requires_direct_parent_and_preserves_paused_and_accepted(self):
+        self.add_leaves()
+        self.current = 'capi-socket'
+        for role, parent, wrong_actor in [('W', 'P', 'previous'), ('R', 'S', 'child')]:
+            os.environ['CODEX_THREAD_ID'] = wrong_actor
+            with self.assertRaisesRegex(ValueError, 'not the registered actor'):
+                self.successor(role)
+            os.environ['CODEX_THREAD_ID'] = 'child' if parent == 'P' else 'previous'
+            created = self.successor(role)
+            self.cli('pause', '--from', parent, '--role', role, '--reason', 'explicit pause')
+            with self.assertRaisesRegex(ValueError, 'paused'):
+                self.successor(role, role + '-paused.json')
+            os.environ['CODEX_THREAD_ID'] = created['thread_id']
+            result = self.cli('takeover', '--role', role, '--thread', created['thread_id'])
+            self.assertEqual((result['role']['paused'], result['role']['pause_reason']), (1, 'explicit pause'))
+            self.assertEqual(self.cli('attention', '--role', role)['state'], 'held')
+            self.cli('unpause', '--from', role, '--role', role)
+            delivery = self.cli('report', '--role', role, '--kind', 'delivered', '--phase', 'done', '--summary', 'done', '--evidence', 'test')
+            os.environ['CODEX_THREAD_ID'] = 'child' if parent == 'P' else 'previous'
+            self.cli('accept', '--from', parent, '--role', role, '--delivery', str(delivery['message_id']), '--evidence', 'test')
+            with self.assertRaisesRegex(ValueError, 'accepted'):
+                self.successor(role, role + '-accepted.json')
+            os.environ['CODEX_THREAD_ID'] = created['thread_id']
+            with self.assertRaisesRegex(ValueError, 'accepted'):
+                self.cli('takeover', '--role', role, '--thread', 'successor')
+
+    def test_takeover_waits_for_old_execution_without_cancelling_or_rebinding(self):
+        self.cli('report', '--role', 'P', '--kind', 'checkpoint', '--phase', 'test', '--summary', 'pending')
+        old = self.servers['root-socket'].threads['previous']
+        old['status'] = {'type': 'active'}
+        old['turns'][0]['status'] = 'inProgress'
+        pending = list(old['queue'])
+        self.current = 'capi-socket'
+        os.environ['CODEX_THREAD_ID'] = 'successor'
+        with self.assertRaisesRegex(ValueError, 'original turn to end'):
+            self.cli('takeover', '--role', 'S', '--thread', 'successor')
+        self.assertEqual(self.rows('roles')[0]['thread_id'], 'previous')
+        self.assertEqual(old['queue'], pending)
+        self.assertEqual(old['turns'][0]['status'], 'inProgress')
+
+    def test_takeover_preserves_native_stop_before_checker_observes_it(self):
+        self.add_leaves()
+        self.cli('report', '--role', 'W', '--kind', 'checkpoint', '--phase', 'test', '--summary', 'pending result')
+        old = self.servers['root-socket'].threads['child']
+        old['turns'][0]['status'] = 'interrupted'
+        old['status'] = {'type': 'notLoaded'}
+        self.current = 'capi-socket'
+        os.environ['CODEX_THREAD_ID'] = 'successor'
+        result = self.cli('takeover', '--role', 'P', '--thread', 'successor')['role']
+        self.assertEqual(result['paused'], 1)
+        self.assertIn('native interrupted', result['pause_reason'])
+        self.assertEqual(self.cli('attention', '--role', 'P')['state'], 'held')
+        self.assertEqual(self.servers['capi-socket'].threads['successor']['queue'], [])
+        self.assertEqual(old['queue'], [])
+        self.assertEqual(old['turns'][0]['status'], 'interrupted')
+        os.environ['CODEX_THREAD_ID'] = 'W'
+        self.cli('report', '--role', 'W', '--kind', 'decision', '--phase', 'test', '--summary', 'held by inherited pause')
+        self.assertEqual(self.cli('attention', '--role', 'W')['state'], 'held')
+        self.assertEqual(self.servers['capi-socket'].threads['successor']['queue'], [])
 
 
 if __name__ == '__main__':

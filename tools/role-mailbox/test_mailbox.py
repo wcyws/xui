@@ -85,7 +85,9 @@ class CreationServer:
                     "approvalPolicy": params["approvalPolicy"],
                     "sandbox": {"type": "dangerFullAccess"}}
         if method == "thread/read":
-            return {"thread": {"id": params["threadId"], "cwd": "/tmp/test-role"}}
+            return {"thread": {"id": params["threadId"], "cwd": "/tmp/test-role", "status": {"type": "idle"}}}
+        if method == "thread/turns/list":
+            return {"data": [{"id": "previous-turn", "status": "completed", "error": None}]}
         if method == "turn/start":
             with sqlite3.connect(self.db) as db:
                 assert db.execute("SELECT thread_id FROM roles WHERE id=?", (self.expected_role,)).fetchone() == (self.expected_binding,)

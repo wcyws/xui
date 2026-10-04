@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-04 全链跨账号继任](2026-10-04_USER_ACCOUNT_MIGRATION.md)：三种账号情形、默认整链范围与独立工具/文档实施授权；当前规则只取DELIVERY，[实现及验证](https://github.com/wcyws/xui/issues/1847)。
+
 - [2026-10-03 Role重要事件推送与静默监管](2026-10-03_USER_ROLE_EVENT_PUSH.md)：独立实施会话的真实授权原文、批准范围及生产暂停边界；执行只认DELIVERY/操作文档，原实现交付取#1818。
 - [2026-10-03 Role事件推送部署与观察](2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)：部署授权、迁移、首轮与整夜证据；PM检查点顺序修正的[授权原文与复核](https://github.com/wcyws/xui/issues/1842)。
 - [2026-10-03 Role事件推送验证](2026-10-03_ROLE_EVENT_PUSH_VALIDATION.md)：隔离行为测试、原生TEST、完整600秒静默检查与队列/生命周期边界，不替代部署证明；跨Linux用户服务路由的[授权、复现与验证](https://github.com/wcyws/xui/issues/1845)。

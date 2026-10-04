@@ -9,7 +9,7 @@ Git 与文档同步只见 [GITHUB](GITHUB.md)。所有正式 Role 使用项目�
 创建与 Git 机制沿用现有方式，不依赖桌面创建按钮，也不自动重派。机械核对复用本工具和Git结果；业务判断仍由Role负责，不追加另一套调度系统。
 
 按动作读取：首次使用读“连接现有 App Server”；创建者再读“准备与分配工作树/创建与启动”；
-所有 Role 读“通信等待与续跑”，管理者收尾读“收口与自动交接”。不递归加载调查或历史试验。
+所有 Role 读“通信等待与续跑”，收尾读“收口与自动交接”，换任再读“同任务继任与账号切换”。不递归加载调查或历史试验。
 
 ## 连接现有 App Server
 
@@ -47,13 +47,13 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
 
 ## 准备与分配工作树
 
-1. 按唯一启动链核任务、直接上级、当前 Git/GitHub/Role、基线和允许路径，先排除已有交付。同一未完成任务保留原 threadId、Issue、分支与 PR。
+1. 按唯一启动链核任务、直接上级、当前 Git/GitHub/Role、基线和允许路径，先排除已有交付。同一未完成任务通常保留原 threadId、Issue、分支与 PR；明确账号切换按[同任务继任](#同任务继任与账号切换)换绑原Role，Git任务保持唯一。
 2. 创建者用 `git worktree add -b <唯一任务分支> <项目.worktrees下的绝对路径> <冻结提交>` 分配需要写入的下级工作区。
    同一产品任务的 Worker 可用 `git worktree add --detach <Worker路径> <冻结提交>` 返回提交，不另建第二条产品分支/PR。
    只读 Reviewer 可使用明确只读的既有 cwd；Supervisor 可在 assigned 共享根协调。
 3. 工作树应包含冻结任务文件及适用文档版本。核路径、branch/detached、HEAD、允许路径；保留他人未提交成果和指定保全资源，不另建共享文档副本。
 4. 为本次 Role 任务确定消息箱标识：Supervisor 使用 `SUPERVISOR`；PM/Reviewer/Worker 标识带所属任务 Issue，例如 `PM04-1411`。
-   新任务用新标识；同一管理任务换管理会话用 `takeover`。创建提示带本人/直接上级标识、消息箱路径和本页通信章节。
+   新任务用新标识；同一任务换继任会话用 `takeover`。创建提示带本人/直接上级标识、消息箱路径和本页通信章节。
 
 ## 创建与启动
 
@@ -93,7 +93,7 @@ Worker 将 `kind` 设为 `Worker`、`parent` 设为自己的 PM 标识；Reviewe
 工具在**同一 App Server 连接**中执行 `thread/start`、立即把返回的 threadId 写入独占结果文件并同步落盘、登记 Role、
 对该原 ID 执行首个非空 `turn/start`。成功结果含真实 `thread_id`、`turn_id` 和 `rollout_exists=true`；
 之后可用 `rpc thread/name/set` 给原 ID 命名。提示按 DELIVERY 的最小上下文清单，要求首次核验后 `report --kind status`；
-启动回执与任务证据仍写本人允许的任务材料。已登记的 Role 不重复普通 create；管理会话换代按下文 `create --successor` / `takeover`。
+启动回执与任务证据仍写本人允许的任务材料。已登记的 Role 不重复普通 create；同任务继任按下文 `create --successor` / `takeover`。
 已有用户会话首次绑定 Supervisor 消息箱时，用 `register --role SUPERVISOR --kind Supervisor --thread <已有真实threadId> --goal <目标> --contract <合同>`；
 这是登记已有会话，不创建新会话。
 
@@ -212,31 +212,38 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
 确需恢复归档可见性时由管理者显式`rpc thread/unarchive`；不会因此启动新turn或解除暂停。
 
-管理客户端重连直接读取同一消息箱。同一管理任务需要新继任会话时，创建者使用已有 Role 标识，
-准备只含 `role`、`create`、`start` 的 `successor.json`；后两项结构、非空提示、配置及结果核验沿用“创建与启动”。
-Role 类型、直接上级、目标和合同沿用已有登记，不另填一套。Supervisor 继任由前任创建；PM 继任由其 Supervisor 创建：
+### 同任务继任与账号切换
+
+先按[DELIVERY账号情形](DELIVERY.md#账号切换与原链恢复)确定原链恢复、整链迁移或指定旧Role一轮收尾。普通客户端重连直接读原消息箱；原对话“继续”不进入本流程。下面逐个处理对应Role，任务/模型/并发/直接上级边界只取DELIVERY。
+
+1. 读取原Role摘要、持久任务/Git成果、旧threadId与所属服务，确认已完成、失败或仍在途的真实状态。无映射的旧thread先由获授权维护者在其所属用户的自有环境运行`bind-runtime`；这是管理请求，不需要旧模型运行。共享DB/锁及工作树须有实际访问权限。新会话的create命令在新账号自己的环境执行，不能仅让旧账号客户端替新账号建会话。
+2. 用户已在新账号创建Supervisor继任时直接使用它；否则由仍可运行的前任或获授权人工终端创建。当前Supervisor在新账号创建PM/Reviewer继任，当前PM创建Worker继任。只准备原`role`、`create`、`start`三项的`successor.json`，后两项结构沿“创建与启动”；原Role类型、直接上级、目标和合同自动沿用。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
 ```
 
-此模式仍在同一连接创建并启动首 turn，保存原 ID/结果文件，但**不登记第二个 Role，也不立即更换原绑定**。
-结果含 `successor=true` 和 `previous_thread_id`；失败/未确认时保留该结果及原 ID 定向核查，不能改文件名重派。
-首 turn 提示应要求先核交接材料和实际配置，满足既定移交条件后才 takeover，再 report；接手前的 `status --live` 仍指向旧管理者，
-核新会话须用结果文件的 `thread_id` 定向 `rpc thread/read` / `thread/turns/list`。
-已有用户创建的继任会话可直接接手，无需再次 create。继任会话必须尚未绑定其他 Role；不要先 register 一个新 Role、删除登记或改库绕过。
-确认接手时，由继任执行：
+同一连接创建并启动首个非空turn，结果含`successor=true`和`previous_thread_id`，保存原请求及结果文件；不登记第二个Role，不立即换绑。失败或结果未明先查原ID，不改结果路径重派。首turn只核交接和实际环境/配置，接手后再执行任务；核新会话用结果中的threadId定向`rpc thread/read`/`thread/turns/list`，接手前`status --live`仍指向前任。accepted或暂停链拒绝自动创建继任；对用户已创建的继任可显式takeover并保留暂停，不借迁移擅自unpause。
+
+3. 对应继任读取持久任务与必要前任资料。通过`rpc thread/read`（`includeTurns=false`）和`thread/turns/list`先核元数据，再用`thread/items/list`限定原threadId/turnId/分页；按持久映射访问旧服务，读取不resume、不启动旧turn。不要全量复制聊天或认证。旧服务不可访问时报告精确缺口，不宣称已取得上下文。
+4. 确认前任无在途执行且继任完成核验后，由继任本身或获授权人工终端换绑；已有用户会话无需再create，也不能先register第二个Role。以下以Worker为例，其余Role同样适用：
 
 ```sh
-"$RM" takeover --role SUPERVISOR --thread NEW_SUPERVISOR_THREAD_ID
-"$RM" inbox --role SUPERVISOR
-"$RM" outbox --role SUPERVISOR
+"$RM" takeover --role WORKER_TASK --thread NEW_WORKER_THREAD_ID
+"$RM" instructions --role WORKER_TASK
+"$RM" inbox --role WORKER_TASK
+"$RM" outbox --role WORKER_TASK
 ```
 
-`takeover`保持管理Role标识、状态、暂停标记、待处理事项与下级原threadId；先清旧管理thread的本集成残留提醒，再更换绑定，符合门槛时将未处理重要事项投递到当前新绑定，可能接续新管理turn。它不创建、复制、启动或归档下级；旧指令仍绑定原收件会话，不自动改投。暂停仍然继承，接手不等于复工。
-旧管理thread已归档且有待核通知时，原生queue/list可能拒绝；takeover失败保留旧绑定，先由获准管理者显式`rpc thread/unarchive`恢复可见性而不resume，再对原继任thread执行takeover，不新建替代会话。
-只有消息箱中根本不存在该 Role 的首次接入才用 register；已有 Role 换会话只用 takeover。是否自动/手动交接及停止新派遣只按 Supervisor route 和本轮用户边界；
-实际交接仍须持久化文档/GitHub、状态、保全与下一步，不依赖隐藏聊天。会话创建/归档沿上文处理。
+`takeover`拒绝仍active/inProgress的前任，保留原绑定和提醒，不中断它；发现旧任原生interrupted时，先登记本Role暂停并按现有继承机制清提醒，再换绑，继任仍held，即使checker尚未观察到停止也不丢失暂停。旧额度失败可以接手，但不会被改写成completed。工具先清旧thread本集成残留提醒，再换thread/cwd，其他Role字段、暂停和业务记录保留；符合门槛时未处理重要事项投递到新绑定。它不自动创建、迁移或归档下级，直属管理者继续对各个需要迁移的下级执行本流程。
+
+`instructions`只供当前Role读取发给自己的原指令全文、原接收thread、传输状态及回执，包括前任未完成请求；查询不重投、不改回执。新任不得ack前任收到的指令。原请求结果未明由直接上级按原ID `reconcile`，找不到仍保留unknown；结合实际成果确定剩余项，必要时以新指令ID表达剩余工作，不重放已执行部分。上级自身换任后，原outbox和下级尚未处理的消息仍由原Role标识承接。
+
+5. 每次换绑核当前环境/绑定、原任务及成果、暂停和未处理事项，向直接上级报告接手边界；再按DELIVERY完成整链迁移条件。指定留旧账号的一轮收尾仍通过已记录旧服务通信，其结束后按实际交付验收或迁移剩余任务。旧端清队列、归档和Git资源收口沿本页及GITHUB，不把“已创建新Supervisor”当全链完成。
+
+原生手动归档不换绑消息箱；应先清本集成提醒，再归档。若读取旧元数据或清提醒明确因前任已归档而被拒绝，获授权操作者先显式`rpc thread/unarchive`恢复可见性（不resume），再对原继任thread执行takeover；清理失败仍保原绑定，不改库绕过、不再建继任。已消费提醒不能delete撤回，也不为收尾强停；旧模型不必运行交接turn。归档前定向确认无在途执行，归档后按精确cwd/所属服务列表读回；保留失败的真实记录，不冒报自然完成。
+
+接手结果、保全和下一步落原任务/GitHub；规则来源及原文索引保持单一，不能依赖隐藏聊天。
 
 ## 工具维护与验证
 
