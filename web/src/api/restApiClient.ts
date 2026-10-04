@@ -674,6 +674,12 @@ class RestApiClient implements ApiClient {
         Array.isArray(value.affected_node_ids) && value.affected_node_ids.every((id) => typeof id === 'string'),
       undefined, 'DELETE');
   }
+  unassignClient(clientId: string, nodeId: string): Promise<Result<ClientDeleteReport>> {
+    return clientRequest(`/api/v1/clients/${encodeURIComponent(clientId)}/bindings/${encodeURIComponent(nodeId)}`,
+      (value): value is ClientDeleteReport => isObject(value) && Object.keys(value).length === 2 && value.client_id === clientId &&
+        Array.isArray(value.affected_node_ids) && value.affected_node_ids.length === 1 && value.affected_node_ids[0] === nodeId,
+      undefined, 'DELETE');
+  }
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> {
     const { node_id, inbound_ids, enabled } = input;
     return clientRequest(`/api/v1/clients/${encodeURIComponent(clientId)}/assign`,

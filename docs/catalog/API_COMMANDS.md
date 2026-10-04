@@ -33,6 +33,7 @@
 | PATCH | `/api/v1/clients/{id}` | C02-F28 | C09-F02 | PM04 |
 | DELETE | `/api/v1/clients/{id}` | C02-F29：bodyless，path唯一精确目标/common envelope | C09-F03：同库原子身份及全部Binding删除；HTTP200 `{client_id,affected_node_ids}`含disabled/node_id ASC/空[]，缺失404；保Draft/A-B/历史，无自动Push/F12/Task | PM04；[精确合同](../pm/PM04/workers/client-delete-workspace.md) |
 | POST | `/api/v1/clients/{id}/assign` | C02-F30 | C09-F04 | PM04 |
+| DELETE | `/api/v1/clients/{id}/bindings/{node_id}` | C09-F06 附属 NewUnassignHandler/HandleUnassignClient，无新 Function ID | C09-F06→C01-F20：同库精确单行删除，HTTP200 `{client_id,affected_node_ids:[node_id]}`；保全局身份/其他Binding/全部历史，缺失404，无自动SSH/F12/Task/Push | PM04；[完整合同](../pm/PM04/workers/client-unassign-workspace.md#pm独立验收与交付) |
 | PATCH | `/api/v1/nodes/{node}/clients/{client}` | C02-F31 | C09-F05 | PM04 |
 | POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task（client.traffic.reset）；提交后原F12，原Task GET手动读本次安全结果 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |
 | GET | `/api/v1/nodes/{id}/runtime` | C02-F33 | C18-F07 | PM07 |
@@ -105,7 +106,15 @@ C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Crea
 
 成功200的data精确六个snake_case字段`node_id/client_id/inbound_ids/enabled/created_at/updated_at`，来自F04→F16真实事务readback。F16完整替换一Node关联和Enabled、保CreatedAt、更新provider time.Now写入并读回的UpdatedAt；不称SQL时钟、不返回输入冒充持久对象。F04只消费F16，Binding独立于Draft/Traffic；不验证Draft入站/改Document/生成B policy/Push。UI正常选择真实已保存入站；enabled未知引用由已有compile保留真实preview_invalid。
 
-保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。本段 #1801 仅证明创建/完整关联；全局列表/身份 Update 与 B 入口/账本/reset 分别见下列 #1825/#1833/#1811/#1827/#1829 合同，Delete/partial Binding 仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
+保存只表示中心持久化；本次保存未Push，重开时运行应用未核对，不持久pending或据旧applied推断。C29-F08通过导航进入既有C29-F04重新compile，不新增direct compile/Push调用边。本段 #1801 仅证明创建/完整关联；全局列表/身份 Update 与 B 入口/账本/reset 分别见下列 #1825/#1833/#1811/#1827/#1829 合同；独立Binding删除由#1852接通，partial仍未交。完整路径、合同与生产证明见[PM04任务](../pm/PM04/workers/client-binding-workspace.md)。
+
+### C09-F06 附属 HTTP：只解除指定 Node 的 Client Binding（#1852）
+
+`DELETE /api/v1/clients/{id}/bindings/{node_id}` bodyless，原两个 path 值唯一决定精确目标，query/body 不解析。F06 仅调用原同库 F20 参数化单条 DELETE，不使用 WithTx 编排；成功提交后 HTTP200 common data 精确 `{client_id,affected_node_ids:[node_id]}`，零行404、空输入400、依赖503、SQL/结果失败500，原 cause/request_id/writer error 保留。C02-F03 调用边仅属于附属 HTTP，domain 不依赖 common；无 DecodeJSON 边。
+
+C29-F08 `unassignClient(clientId,nodeId)` 分别 encodeURIComponent 两原 ID，确认显示实际 Client ID/name/email 与 Node ID/alias/host、仅此 Binding。取消不请求；失败/失回包保身份/Binding/B编辑，不自动重试。成功清该 Binding 持久展示，保全局身份选择、其他 Node 及原 assign，显示中心已解除、本次未 Push。显式 Reload/进程页面重开经原 DraftView/List 链读取持久结果，未实现独立 GetBinding；原 Xray/Deployments 导航保持。
+
+disabled/空入站 Binding 同样可删。全局身份八字段/凭据/stat、其他关联、Draft/version/applied、A/B/资格及所有历史/周期/水位/raw/不可变 revision 保持，解绑无 SSH/F12/Task/Apply/Push。原 Compiler 再读当前 Binding 后仅该 Node 排除身份；原显式 Push 后远端才移除，另一 Node 同一身份仍可用。正常嵌入 SPA/SQLite/双官方 Core、失败/重开和真实前后新连接证据及服务管理隔离范围见 [唯一任务](../pm/PM04/workers/client-unassign-workspace.md#pm独立验收与交付)。Binding partial 接口仍未交。
 
 ### C02-F28 Client 四字段身份编辑（#1833）
 

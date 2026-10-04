@@ -103,6 +103,8 @@ PM04 的显式身份创建/按 ID 读取/四字段身份更新/全局删除与�
 
 全局删除复用同一 transactor/clientRepository 构造 ClientDeleter 注入 Services，router 注册 bodyless DELETE /api/v1/clients/{id}。一次 WithTx 内 ListBindingsByClientTx 核身份/完整disabled范围，DeleteTx 先清全部 Binding 再删身份，提交后才回真实 DeleteReport；standalone Delete 自用 WithTx，DeleteTx 不嵌套事务。Draft/applied、其他身份/Binding、A/B及全部历史不变，无自动SSH/F12/Task/Push。原Compiler重新读取后排除目标，用户经原显式Push后节点才采用新配置；正常嵌入SPA/SQLite失败回滚、同库重开及真实Core前可用后拒绝/其他身份保持的证据与system-manager隔离边界见 [PM04 #1835](../pm/PM04/workers/client-delete-workspace.md#pm独立验收与交付)。
 
+指定Node解绑复用原同库clientRepository构造ClientUnassigner，附属bodyless DELETE /api/v1/clients/{id}/bindings/{node_id}只消费精确path。F06单次调F20参数化单条DELETE，SQLite自动提交成功才返回仅该Node的DeleteReport；缺失/失败不伪报已解除，无额外事务编排。C29-F08确认双方实际身份，失败保编辑，成功清该Binding展示并保全局身份与其他Node，重读仍沿原DraftView/List。Draft/version/applied、策略账本/历史/raw保持，无自动SSH/F12/Task/Push；原Compiler下次读排除该Node身份，用户原显式Push才移除远端认证。两真实官方Core前后新连接、全表保全和嵌入SPA重开的证据及隔离边界见 [PM04 #1852](../pm/PM04/workers/client-unassign-workspace.md#pm独立验收与交付)。
+
 初始Draft明确未配置，不生成业务默认。`CompilePreview`在一次短事务中通过自身GetTx和PM04 `GetTx/ListBindingsByNodeTx`冻结配置与身份，事务结束后按实际成员/协议投影并编译；直接DB查询不自动加入外包事务。缺真实Profile时保留resolver错误。
 
 PM17读取服务依次调用F21 GetOrCreate和F08 ListNodeClients，返回Draft与独立NodeClients只读视图；缺行初始化version1，已有内容不变，F08失败保留已完成初始化，不承诺跨读取原子性。F03完整替换保存使用caller显式Version；F02局部保存从F21读值、替换提交组、Version加一后F22保存，两个repo调用无跨调用原子性/CAS。绑定不写回Document，保存不推进applied。

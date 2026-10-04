@@ -168,3 +168,8 @@ Worker的实现结果负责中心身份/完整Binding网页及既有Compiler消�
 Worker原turn `01a0fed7-596a-7433-9df3-2bf14213a53c`已自然completed/error=null并以消息571交付；PM对其固定实现和真实生产链已验收并登记accept。原Worker证据已保全到PM本树`.local/pm04-1801/worker-evidence/`。唯一PR exact head/merge产品一致性、Worker精确archive及archived-list/干净树回收、远端/本地分支收口的最终事实只在[Issue1801](https://github.com/wcyws/xui/issues/1801)、[tracking #830](https://github.com/wcyws/xui/issues/830)与本树`.local/pm04-1801/closeout.json`登记，不为将merge SHA写入自身commit循环追加PR。PM自身自然final/accept/archive由直接SUPERVISOR处理。
 
 文档范围仅本任务、PM04/PM16/PM00四份current和四catalog/API：F04/F30完整合同、五条真实Web边和四条错误Draft边两向镜像、同DB装配/22route与C29-F08明确子集；永久owner/模块映射不变。按Supervisor指令纠正STATUS责任口吻；本包不修改STATUS。规划及收口fresh四公开Zcode队列均空，关键合同/装配/consumer留Codex，无有价值独立侧包，不填队列、不等待。剩余边界仍按v1，下一次Push缺显式B policy仍真实失败。
+
+
+## 后续独立解绑消费 #1852
+
+本任务原完整assign与DraftView/List读链保持。[#1852](client-unassign-workspace.md#pm独立验收与交付)新增实际Client/Node确认后的精确单Binding持久删除，保全局身份、其他Node与全部历史；原Compiler重读后排除该Node身份，用户原显式Push才远端移除。正常嵌入SPA/同DB重开及双真实Core已亲验，原assign保留供后续明确重新关联。独立GetBinding与partial仍未交，#1801历史证明不据此扩大。

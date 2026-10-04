@@ -162,6 +162,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientUpdater:          domainclients.NewClientUpdater(transactor, clientRepository),
 		ClientDeleter:          domainclients.NewClientDeleter(transactor, clientRepository),
 		ClientAssigner:         domainclients.NewClientAssigner(clientRepository),
+		ClientUnassigner:       domainclients.NewClientUnassigner(clientRepository),
 		CredentialReader:       domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:   domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:      domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),

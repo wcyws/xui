@@ -103,6 +103,8 @@
 
 ## 当前状态
 
+[#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
+
 [全局 Client 删除 #1835](workers/client-delete-workspace.md#pm独立验收与交付)已接通真实网页明确目标/确认→同库原子身份及全部 Binding 删除→实际节点范围→原 Compiler 与显式 Push。bodyless DELETE返回真实 DeleteReport，含disabled、空Binding空数组，缺失404、失败不半删；保留其他身份/Binding、Draft、A/B与全部历史，无自动Push/F12/Task。PM独立亲验正常Controller嵌入SPA/SQLite真实失败、网页保输入、同库进程/页面重开及原Compiler/显式Push前可用后拒绝且其他身份可用；system-manager隔离边界见任务。永久owner不变，不计完整C29-F08，唯一产品与正式Worker最终生命周期取1835/tracking830。
 
 [#1833 Client 身份编辑](workers/client-identity-update.md)由 integrating PM04 同唯一产品 PR 承担：真实四字段中心保存、完整 Binding 节点待显式 Push、原 Compiler/Push 消费，稳定 ID/stat/创建时间及全部账本保持。当前合同与单写者见任务，[当前计划](PLAN.md)仅保存能力边界；正式 Worker 与最终生命周期取 Issue/tracking830。
@@ -127,8 +129,9 @@
 | C09-F04 / C02-F30 / C29-F08身份关联子集 | [真实Client/Binding网页、同库保存重读与Compiler消费](workers/client-binding-workspace.md#pm独立验收与交付) | [#1802](https://github.com/wcyws/xui/pull/1802) |
 | C01-F13 / C09-F02 / C02-F28 / C29-F08身份编辑子集 | [真实四字段持久编辑/全部绑定范围/原Compiler与显式Push转换](workers/client-identity-update.md#pm独立验收与交付) | [#1833唯一产品记录](https://github.com/wcyws/xui/issues/1833) |
 | C01-F14 / C09-F03 / C02-F29 / C29-F08删除子集 | [真实网页确认/同库原子身份及全部Binding删除、历史保全及原Compiler/显式Push](workers/client-delete-workspace.md#pm独立验收与交付) | [#1835唯一产品记录](https://github.com/wcyws/xui/issues/1835) |
+| C01-F20 / C09-F06附属HTTP / C29-F08独立解绑子集 | [只解除一个Node Binding、全状态保全/重开/原Compiler与双Core显式Push](workers/client-unassign-workspace.md#pm独立验收与交付) | [#1852唯一产品记录](https://github.com/wcyws/xui/issues/1852) |
 
-本表之外的独立绑定Get/Delete、partial绑定编辑服务与其余REST adapters尚未交付。全局身份删除及全部Binding原子清理由 #1835 接通。全局列表已由 #1825 交付；四字段身份更新及现Compiler/Push消费由 #1833 接通。完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，#1825 的 206/207、#1833 的 202/203 与 #1835 的 204/205 仅在各自成果完整承接后收口，其依赖所需旧 ref/head 均保全，其他旧栈不处理。
+本表之外的独立绑定Get、partial绑定编辑服务与其余REST adapters尚未交付；独立解绑F20/F06附属HTTP由#1852接通，页面读取沿现DraftView/List。全局身份删除及全部Binding原子清理由 #1835 接通。全局列表已由 #1825 交付；四字段身份更新及现Compiler/Push消费由 #1833 接通。完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，#1825 的 206/207、#1833 的 202/203 与 #1835 的 204/205 仅在各自成果完整承接后收口，其依赖所需旧 ref/head 均保全，其他旧栈不处理。
 
 ### C01-F19 下游交接
 

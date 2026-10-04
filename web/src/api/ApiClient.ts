@@ -80,6 +80,7 @@ export interface ApiClient {
   getClient(clientId: string): Promise<Result<GlobalClient>>;
   updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>>;
   deleteClient(clientId: string): Promise<Result<ClientDeleteReport>>;
+  unassignClient(clientId: string, nodeId: string): Promise<Result<ClientDeleteReport>>;
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>>;
 
   // --- Tasks ---
