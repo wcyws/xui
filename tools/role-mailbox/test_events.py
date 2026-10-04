@@ -15,6 +15,11 @@ from rpc import Rejected
 
 
 class Native:
+    socket_path = 'test-native'
+
+    def for_thread(self, _):
+        return self
+
     def __init__(self):
         self.threads = {}
         self.next_id = 0

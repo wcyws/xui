@@ -17,6 +17,11 @@ from mailbox import SCHEMA, Store, main, wait
 
 class Server:
     """Only protocol edge cases are simulated; persistence and wait use real OS/SQLite."""
+    socket_path = 'test-native'
+
+    def for_thread(self, _):
+        return self
+
     def __init__(self):
         self.calls = []
         self.running = False
@@ -48,6 +53,11 @@ class Server:
 
 
 class CreationServer:
+    socket_path = 'test-native'
+
+    def for_thread(self, _):
+        return self
+
     def __init__(self, db, rollout):
         self.db = db
         self.rollout = rollout

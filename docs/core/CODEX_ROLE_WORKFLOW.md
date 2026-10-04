@@ -30,12 +30,20 @@ Git 与文档同步只见 [GITHUB](GITHUB.md)。所有正式 Role 使用项目�
 RM=/work/xui/tools/role-mailbox/role-mailbox
 ```
 
-工具用 `codex app-server daemon version` 取得当前用户已有 daemon 的 socket，按[官方协议](https://developers.openai.com/codex/app-server)
-在 Unix socket 上执行 WebSocket/JSON-RPC initialize。不会启动/重启 daemon、更换用户或 HOME/CODEX_HOME/认证。
+新建会话用 `codex app-server daemon version` 取得操作者自有 daemon 的 socket，按[官方协议](https://developers.openai.com/codex/app-server)
+在 Unix socket 上执行 WebSocket/JSON-RPC initialize。创建、登记和接管时持久记录thread所属socket；指令、事件、检查、清队列及归档按目标thread路由，前后任可属于不同Linux用户。不会启动/重启daemon或切换HOME/CODEX_HOME/认证。跨用户socket无法直接访问时，仅用既有`sudo -n`权限打开连接并交回本进程，不读取或复制对方配置、认证、聊天文件。
 版本与实测证据按 archive 索引中的“Role 工具”或“Role框架”定位；当前环境使用前核实际版本，接口不支持时直接报告错误，不退回全量聊天。批准或额外交互请求仍由原客户端处理，工具不猜测批准。
 
 `rpc METHOD --file params.json` 保留命名、定位和归档等机械接口；正式新 Role 只用下文 `create` 创建并启动。
 JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。日常通信使用下文语义命令，不反复拼 RPC。
+
+既有消息箱升级先执行`migrate`：已具有事件表的库只增加thread服务映射，保持绑定、暂停、accepted及原记录；更旧的首次事件迁移仍按下方暂停规则。跨用户接管前，由前任所属环境或获授权维护者在该服务的自有环境执行一次：
+
+```sh
+"$RM" bind-runtime --thread ORIGINAL_THREAD_ID
+```
+
+该命令只核验既有项目thread并登记当前socket，不换绑Role、不清提醒、不启动会话。新建/登记后的thread自动记录，无需逐次补登记；服务不匹配即报错，不扫描其他用户目录或猜测端点。共享运行目录、数据库和锁文件须允许参与用户读写；本机sudo能力仍按DELIVERY，增加系统权限不能替代thread服务映射。
 
 ## 准备与分配工作树
 
@@ -187,7 +195,7 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 ```
 
 普通`setup.sh`安装依赖并init或migrate；`--install-check`另安装每十分钟的`check --quiet`，日志在共享运行区`.local/role-mailbox/check.log`。不为每个Role起守护进程，不另起daemon；原生桌面定时任务会调用模型，不作为此检查入口。安装与真实启用须分别记录，仓库交付或TEST成功不表示生产已启用。
-既有旧库必须显式`migrate`，保留Role、消息、指令和回执，并将所有旧Role置paused；新库新登记Role本地paused默认为0，仍受上级链限制。迁移、检查安装和恢复是不同动作，不能用启用检查来自动复工旧任务。本轮真实部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
+尚无事件表的旧库必须显式`migrate`，保留Role、消息、指令和回执，并将所有旧Role置paused；新库新登记Role本地paused默认为0，仍受上级链限制。迁移、检查安装和恢复是不同动作，不能用启用检查来自动复工旧任务。本轮真实部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
 
 ## 收口与自动交接
 
@@ -199,7 +207,7 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 
 PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
 `accept`清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。
-按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；该入口按上方暂停门槛先清本集成提醒，注册Role仍有活跃turn时拒绝归档，不借archive隐式中断。
+按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒，注册Role仍有活跃turn时拒绝归档，不借archive隐式中断。
 必要中断仍用`rpc turn/interrupt`的threadId/turnId，由本Role管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
 确需恢复归档可见性时由管理者显式`rpc thread/unarchive`；不会因此启动新turn或解除暂停。
