@@ -88,17 +88,13 @@
 
 ## 本轮交付
 
-唯一任务 [C10-F08 / #1332](workers/c10-f08-create-revision.md)，协调 [#1330](https://github.com/wcyws/xui/issues/1330)，[tracking #1253](https://github.com/wcyws/xui/issues/1253)。唯一分支 `codex/pm17-c10-f08-create-revision`，基线 `ee08b0f3b6c9a2a16cd3f5f57fc708de4367a7cf`。消费一次完整FrozenCompilation，生成ID并调用F23；不重读补全、不保存Draft、不推进applied。
+唯一能力 [#1837](https://github.com/wcyws/xui/issues/1837)，tracking [#1253](https://github.com/wcyws/xui/issues/1253)，母目标 [#1403](https://github.com/wcyws/xui/issues/1403)：已保存配置及引用身份对中心最后确认应用版本的业务层和最终 JSON 结构化 Diff，接入现 Xray 工作区。
 
-PM `01a0bdd6-e400-72c1-952c-4e5ebf410f2b`，assigned3627，已核Astra/medium/full/never、自有capi HOME/CODEX_HOME、gh wcyws、sudo可用。唯一正式Worker `01a0bdd9-d994-78b0-95c7-afc459efadb7`，assigned39c7，已核Luna/max/danger-full-access/never；已自然completed/error=null并归档，无Active Worker。[PR #1333](https://github.com/wcyws/xui/pull/1333)实现和PM验收完成，无产品blocker；合并/分支/目录终态以tracking最终回执为准。
+完整合同/唯一 Worker 子集见 [draft-applied-diff](workers/draft-applied-diff.md)，范围/完成步骤见 [PLAN](PLAN.md)，实际源码依据见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。integrating PM `PM17-1837` 直属 SUPERVISOR；唯一产品 branch `codex/pm17-draft-diff-1837`，源基线 `c237004ee169db89513a7605efcd2fd23ff8ed84`。本能力由 PM 同 PR 接线、独立终验、合并及 Worker 收口，完成前不报 delivered。
 
-[PM独立验收](https://github.com/wcyws/xui/pull/1333#issuecomment-5748600198) fixed `39b1d0cfaff3c9657e186bd7c70548ce0e18f54a`，Worker final `ac1e82cd0646aba2a3d2831481d8699be0f82a7f`，产品drafts tree同为 `7e9135620b8d82968fa2d993a95f6e0e3e8a5cd7`。PM在assigned3627/Go1.25.0独立运行8项F08/F06定向测试，gofmt/diff-check通过。真实CompileFrozen→源变更→service→SQLite/reopen保留完整原整体，两次服务调用不同ID；真实编码失败零值/cause且既有行不变。生成失败用私有stub，未冒称磁盘commit故障或节点已应用。精确命令/边界见 [F08 task](workers/c10-f08-create-revision.md)。
+当前与历史来源均沿现 CompileFrozen/typed NodeRevision；不保存/初始化、Push、推进 applied 或改身份/策略。完整表单/Profile、历史列表/rollback仍留后继。旧 #210/#211 仅审有效纯读成果，新完整交付后才 supersede；旧 #211 是 #213 base，全部指定 stack/refs/树/bundle/VM/shared.local保全。
 
-直接依赖 [F23/#1329](workers/c01-f23-create-revision.md) 已MERGED `2c6d6718`，[独立验收](https://github.com/wcyws/xui/pull/1329#issuecomment-5748478239) fixed `9146737b`、[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5748498792)保留真实SQLite、26项定向验证与产品树/生命周期证据。前置 [F06/#1328](workers/c10-f06-frozen-compilation.md)已MERGED `8378ac5c`，[最终包](https://github.com/wcyws/xui/issues/1253#issuecomment-5740376958)。两项原PM/Worker已归档，不恢复。
-
-旧 [#209](https://github.com/wcyws/xui/pull/209#issuecomment-5748405851)已保全关闭未合并，原head/branch因旧#211依赖保留；不合并/rebase/删除旧stack、六refs或证据包。c002曾缺失后已恢复，现存目录与锁继续保全。旧文档专项有效复查见 [DOCUMENT_REVIEW](DOCUMENT_REVIEW.md)。
-
-Zcode: none（本服务是下一主线必需provider且本Codex任务同范围；#287未新增Reference ID，#288/#289/#292 UI/export不相关）。
+已交 F06/F23/F08 不恢复；现 provider 接口与历史独立验收见下方领域合同/示例和 [F08 task](workers/c10-f08-create-revision.md)。Zcode none：本题 provider/consumer为同一主线必需结果，无可隔离且节省准备/验收成本的独立项。
 
 ## 完成定义
 
