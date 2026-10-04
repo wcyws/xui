@@ -236,9 +236,10 @@ inputs are disclosed and do not prove Bootstrap or Node application.
 XHTTP inbound carrier consumed by this existing JSON workspace. Users edit
 `Transport.XHTTP` and the original separate `XMUX`, then use the same explicit
 Save, Reload, Compile and Deployments Push. Optional authored values and integer
-or range strings retain their presence and JSON type. This is being integrated
-through the existing production path; it adds no Web API or second configuration
-source. Full protocol/transport forms, full outbound XHTTP and Profile sources
+or range strings retain their presence and JSON type. PM06 independently verified the normal embedded SPA and same-DB executable/page
+reopen through the existing production path. Saving changed only the Draft and
+sent no implicit SSH/Apply; the original explicit Push changed actual official
+Core XHTTP connections. This adds no Web API or second configuration source. Full protocol/transport forms, full outbound XHTTP and Profile sources
 remain later product goals. PM06 owns the capability's independent browser and
 actual Core evidence in the linked task.
 

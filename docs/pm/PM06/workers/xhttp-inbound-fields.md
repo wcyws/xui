@@ -109,4 +109,32 @@ Zcode：本轮公开四工作 label fresh 为空；这是必须共同验证的 t
 
 ## 执行与交付证据
 
-当前已完成 Reference/provider 冻结，产品尚未交付。真实 Worker 启动、fixed commits、PM 独立生产验证、唯一 PR 与自然 final/accept/archive/资源终态按原 Issue 和本节精确链接更新，不预写成功。
+Worker 连续实现 `aac2024f61ef63d16204aaa037ded1acb97963d9`→`d2facbe4c6c4718a95b6d31ac3d861a3bf1aef45` 已交，PM 集成为 `61d3908d`→`7c23cd9a01081cc7c460a60df2d556e8e58c8a73`，只改17个产品允许路径；无 metadata/schema/migration/Web/Push 算法或业务/fallback 删除。原 Worker 初始 thread `01a10632-8a69-7eb1-b815-3a45819c149a`、turn `01a10632-8b3b-78c1-9ec7-5a96feeaf152` 为 Sol/high/never/full，自然 completed/error=null，final 与 delivered721已读取。PM 文档 `3205e558` 已由 Worker fetch 精确实读回执719，并由 PM 在自然结束后实际集成为 Worker docs `c61a0943`，已核全部10条文档 blob 相同；不唤醒已结束 Role。
+
+Worker 四定向包、实际 BuildController/39路由/14生产迁移/SQLite/PM04/PATCH→GET→同库重开→Compile 成功；保存只 Draft，成功/失败 Compile 全表保全，新增组合 HTTP500/零产物、旧 Mode-only empty→auto兼容及官方 checker/负控均有证据。原始 Worker 根 `.local/xhttp-inbound-fields-1859/` 的交付/日志/DB/下载工具/cache/外部 telemetry 映射由 PM 完整保全，最终新位置与精确生命周期取 #1859 终包。
+
+## PM 独立验收与交付
+
+产品 fixed head **`7c23cd9a01081cc7c460a60df2d556e8e58c8a73`**：PM 亲验相关四模型包及 `TestDraftXHTTPFieldsProductionSaveReopenCompile`，再由原 `web/build-production.sh` 构建正常 Controller 可执行文件/嵌入 SPA。随后运行新隔离材料 `TestXHTTPInboundEmbeddedSPAOriginalPush`，唯一新 fixture 的全部代码/overlay/browser/命令保全于 `/work/xui/.local/pm06-xhttp-inbound-1859-20261004/`，实际运行根 `/work/xui/.local/pm06-1859-run/r-1041280504/`。旧1855仅复用只读工具 helper 和既有 Playwright 依赖，本题新 Node/DB/config/service/probe，不运行旧业务 fixture 或保全 VM。
+
+正常网页在已有 JSON 工作区编辑全部27个 `Transport.XHTTP` 字段及同级六字段 `XMUX`→显式 Save→Validate/Compile→同库 Controller 进程重开/新页面→Compile；typed authored 字段、逆序范围文本、整数/string、false/其他三组/原 raw 大整数保持，完整 final JSON/maps/Trace 沿实际 production chain。保存窗口 **1.58秒**内14张中心表仅 node_drafts 改变，Node DB/runtime/历史 Bundle 保全，零隐式 SSH/Apply；保存后的 version=3，原 applied 未变。新完整 JSON 再经官方 checker `Configuration OK`。
+
+用户原 Deployments 显式 Push，Task **`f28d89522b546656653b7b9d307df58d`**，新 revision **`7a722dbcec34643f3997f1ce7ee5a3af`**：实际 SSH/SFTP→同次新 CLI→UDS→生产 Agent→pinned 官方 `Xray 26.7.28@5ca6f4b`/proc/API/Stats→整体 `succeeded/applied`，网页原 Refresh显示 Application completed。中心 applied 推进而 Draft/version/更新时间、身份/Binding/A/B/账本/旧 Bundle 保留。测试结束后 Controller/Agent/Core/客户端/browser均退出，不留任务运行服务。
+
+| 实际连接/HTTP行为 | 原显式 Push 前 | Push 成功后 |
+|---|---|---|
+| 原 host/path XHTTP 配置、同一实际 VLESS身份 | 返回真实 `xhttp-ok` | 拒绝 |
+| 新 host/path + header padding/session + query seq + header uplink | 拒绝 | 返回真实 `xhttp-ok` |
+| 相同新 host/path/padding但旧 session key | — | 拒绝 |
+| 相同新 host/path/session但 body uplink | — | 拒绝 |
+| 正确 header上行/query序号 | — | HTTP200 |
+| 过短 padding/缺 session header | — | HTTP400 |
+| 旧 path/错 host | — | HTTP404 |
+| stream-down + NoSSEHeader=true | — | HTTP200，无 SSE Content-Type |
+| 自定义回应 X-Padding1859 | — | 实际155字节，落在128–160 |
+
+完整原始日志 `production-run-1.log`、运行根 `production-proof.json`/`browser-proof.json`/`browser-network.json`/`compiled-after-save.json`/`completed-task.json` 与两张正常 SPA 截图相互对应；源文件摘要和 executable/proof 摘要见 `fixed-code-before-proof.json`，验后产品未变化。验证 Go1.27.1/Node26.8.2/Chrome154/Playwright1.57.0，官方 Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
+
+prepared 前提是一个新隔离 Node、合法 SSHcredential/trust/AgentDB/canonical service/API、当前真实 VLESS 身份及 Binding、A/B各1GiB、原成功 baseline Push 与明确 counter/contribution 历史输入。只隔离 systemctl/busctl/proot 服务管理命令，实际 Core 与 Agent/CLI/SSH均生产代码；不宣称宿主 systemd/Bootstrap/保全VM。官方完整出站只作为连接 probe，不放宽产品 VLESS outbound RAW+REALITY。Headers/客户端session生成/uplink分块/NoGRPC/节流/XMUX在入站只证明统一合法解析、保存和输出；其客户端 runtime 非本题新增入站服务器能力。ScStreamUpServerSecs 保真输出，实际时序只按官方适用 stream-up 消费；本 packet-up连接不宣称执行该时序。
+
+唯一产品 PR、exact reviewed/merge、Worker accept/归档读回、Git head删除及完整资源映射/干净树正常回收只在 [#1859](https://github.com/wcyws/xui/issues/1859) 与 [tracking298](https://github.com/wcyws/xui/issues/298) 最终短包登记。完整 capability/runtime 已亲验，剩余尾项未借上述证明预写成功；PM assigned树保留给Supervisor。

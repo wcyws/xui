@@ -8,3 +8,5 @@
 4. 完成任务 Issue/tracking、Worker 自然终态/final、accept、精确归档读回；全部新资源逐项保全后正常回收 Worker 干净树。整个能力和尾项完成才向 SUPERVISOR delivered；PM assigned 树留给 SUPERVISOR。
 
 普通技术由 PM/Worker 按职责自主完成，冲突原位修正；只有真实超目标/ownership、关键业务取舍或未授权业务删除沿原链上报。完整出站 XHTTP、downloadSettings、完整表单/Profile、其他旧任务和保全资源不进入本计划。
+
+当前：Reference/provider/consumer 冻结、唯一 Worker 连续实现及自然 final 已完成；PM fixed 产品 `7c23cd9a` 的独立定向包/真实 app 与正常嵌入 SPA/原显式 Push/官方 Core 连接已通过。产品代码未变，授权 current/catalog 随同结果收口；唯一 PR review/合并、Worker accept/精确归档及完整资源保全/正常回收仍按第4步完成，实际终态只取 #1859。

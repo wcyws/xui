@@ -39,7 +39,7 @@
 - PM05 Xray IR contract
 - PM06 compiler contract for validation/preview
 
-[#1859 完整 XHTTP 入站字段](../PM06/workers/xhttp-inbound-fields.md)沿原 typed Document 的 `InboundConfig.Transport.XHTTP` 保存，不另建 metadata/schema/migration。可选字段区分未提供与显式空字符串/false/0/空 headers，integer/range 保 authored JSON 类型和文本；`XMUX` 仍是同级唯一来源。原 PATCH/Save/GET 与同库 CompileFrozen 消费扩展类型，交 C11-F04→C12-F09→C17-F02；保存/预览不改身份、Binding、A/B、历史或 applied，应用仍需原显式 Push。当前实施与同库/真实应用证明统一见该任务，不扩完整出站、Profile 或表单目标。
+[#1859 完整 XHTTP 入站字段](../PM06/workers/xhttp-inbound-fields.md)沿原 typed Document 的 `InboundConfig.Transport.XHTTP` 保存，不另建 metadata/schema/migration。可选字段区分未提供与显式空字符串/false/0/空 headers，integer/range 保 authored JSON 类型和文本；`XMUX` 仍是同级唯一来源。原 PATCH/Save/GET 与同库 CompileFrozen 消费扩展类型，交 C11-F04→C12-F09→C17-F02；保存/预览不改身份、Binding、A/B、历史或 applied，应用仍需原显式 Push。PM 已独立验证正常嵌入 SPA 与同库进程/页面重开，保存仅 Draft 改变、零隐式 SSH，原显式 Push 后官方 Core 才采用新配置；证据统一见该任务，不扩完整出站、Profile 或表单目标。
 
 **主要交付：**
 - 实现 Node Draft/Revision 生命周期、校验/编译预览/差异及 Draft Repository/REST adapters。

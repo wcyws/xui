@@ -6,7 +6,7 @@
 
 **Role事件推送与项目级十分钟检查已部署。** 职责、检查点与暂停语义只取DELIVERY及操作文档；[部署与运行核查记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保存授权、迁移、首轮及整夜证据。生产派遣、暂停和交接取当前用户授权与fresh消息箱/原生turn，框架维护会话不接管生产Supervisor。
 
-[#1859 完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md)由正式 integrating PM06-1859 与唯一直属 Worker 实施，tracking #298。目标是完整 typed 字段经原 Draft 保存/同库重开/Compile/原网页显式 Push 到 pinned 官方 Core，包含现代 padding/session/seq/uplink/sc/header 参数与原独立 XMUX；目前只完成 Reference/精确 presence、side 与 direct consumer 冻结，尚未交付。完整出站 XHTTP/Relay、downloadSettings、完整表单与 Profile 仍是后继边界，旧 accepted PM06 的 Mode-only 历史不限制本新能力。
+[#1859 完整 XHTTP 入站字段](../pm/PM06/workers/xhttp-inbound-fields.md#pm-独立验收与交付)已由 integrating PM06 接通现有 typed Draft→保存/同库重开→Compile→原网页显式 Push→固定官方 Core：27 字段及原唯一 XMUX 保 authored presence/整数或范围类型和文本；现代 padding/session/seq/uplink/sc/header 参数到达完整配置。PM 独立正常嵌入 SPA/生产 SQLite 验证保存仅 Draft 改变、零隐式 SSH/Apply；原 Push succeeded/applied 后新官方 VLESS/XHTTP 连接可用，旧配置/错 session key/错 uplink 拒绝，padding/header 与 NoSSEHeader 实际生效。明确预备身份/Binding/A-B、隔离 system-manager 的实际 Core/CLI/UDS/Agent；客户端专属字段只证明存储/输出，完整出站 XHTTP/Relay、downloadSettings、完整表单及 Profile 仍后继。精确 PR/Role/资源收口取1859/tracking298，不恢复历史 accepted 角色。
 
 [#1811 / PR #1812](https://github.com/wcyws/xui/pull/1812)接通真实Nodes/Clients显式A/B策略入口：中心保存重读、A独立metadata命令/B原F12、同Node owner执行与逐Node partial/unknown；HTTP200只证明中心保存。公开InitNode为可证明新建状态建立准确Node零counter/空boot，已有状态不改，首次Push不再人工准备counter。raw先合法，安装前effective覆盖已收A/mode/B；mode仅影响后续增量。完整合同与PM独立嵌入SPA/同DB/SSH-CLI-UDS/Agent/固定官方Core证明见[任务](../pm/PM10/workers/explicit-policy-entry.md#执行与交付证据)。非systemd宿主仅隔离管理命令，不称完整Bootstrap；最终merge/Role/资源状态取Issue终包。
 

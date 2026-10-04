@@ -2,9 +2,9 @@
 
 ## 当前能力：完整 XHTTP 入站 #1859
 
-新 integrating PM `PM06-1859` 承接 [#1859](https://github.com/wcyws/xui/issues/1859) / [tracking #298](https://github.com/wcyws/xui/issues/298)，直属 `SUPERVISOR`。完整字段通过现有 typed Draft 保存/重开、Compile 和用户原显式 Push 到固定官方 Core；不是仅 Mode renderer 或新表单任务。技术冻结与唯一 Worker/路径见 [任务](workers/xhttp-inbound-fields.md)，接续步骤见 [PLAN](PLAN.md)，实际 Reference 见 [说明](REFERENCE_NOTES.md)。本轮产品尚未交付；普通技术自主推进，checkpoint 不作为审批。
+新 integrating PM `PM06-1859` 承接 [#1859](https://github.com/wcyws/xui/issues/1859) / [tracking #298](https://github.com/wcyws/xui/issues/298)，直属 `SUPERVISOR`。完整字段通过现有 typed Draft 保存/重开、Compile 和用户原显式 Push 到固定官方 Core；不是仅 Mode renderer 或新表单任务。技术冻结与唯一 Worker/路径见 [任务](workers/xhttp-inbound-fields.md)，接续步骤见 [PLAN](PLAN.md)，实际 Reference 见 [说明](REFERENCE_NOTES.md)。完整 27 字段、唯一 XMUX 与原保存/重开/Compile/显式 Push 已通过 PM 独立生产验收，实际连接与边界见 [终验证据](workers/xhttp-inbound-fields.md#pm-独立验收与交付)。唯一产品 PR/Git/Role 尾项取 #1859 终包。
 
-本任独占唯一正式 Worker `WORKER-PM06-1859`（`01a10632-8a69-7eb1-b815-3a45819c149a`，Sol/high/never/full，自有capi），assigned `/work/xui/.worktrees/worker-pm06-xhttp-inbound-fields-1859` detached冻结 `3ad28513`；create/首turn/独立持久列表已核，实际启动回执见 #1859。PM 管理与集成唯一产品 PR；旧 accepted Session 不恢复。完整出站 XHTTP/downloadSettings、完整协议表单/Profile、独立1856及维护1821/1840/1842不进入本能力；PM assigned 树和全部指定旧资源保留。
+唯一正式 Worker `WORKER-PM06-1859` 已交连续实现/真实 app 集成并自然 final，PM 已独立核代码和实际运行；accept/归档读回与全部资源保全/干净树回收由 PM 收口并在 #1859 记录。旧 accepted Session 不恢复。完整出站 XHTTP/downloadSettings、完整协议表单/Profile、独立1856及维护1821/1840/1842不进入本能力；PM assigned 树和全部指定旧资源保留。
 
 - 建议波次：Wave 2
 - 范围规模：37 个 Function ID / 108 Function Points
@@ -163,7 +163,7 @@ return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compi
 
 实际消费代码：`internal/controller/drafts/{preview,frozen_compilation,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/deployment/`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；生产 Push 的策略/Bundle 消费同次 frozen compiled artifact。
 
-仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、完整出站 XHTTP/downloadSettings 及其他编辑展示。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段在上方新能力任务集成，不重做历史 Apply 或保全 VM。
+仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、完整出站 XHTTP/downloadSettings 及其他编辑展示。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段已沿上方新能力真实贯通，不重做历史 Apply 或保全 VM。
 
 Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；#291/#1265 的已验收隔离成果不重复接管。#287 只在正常工作产生已接受的新 Reference manifest ID 时判断，本片复用已登记 Reference，没有新增 ID。
 
