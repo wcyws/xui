@@ -216,17 +216,20 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 
 同账号上下文交接按[Role防漂移与交接](DELIVERY.md#role-的防漂移与交接)，只替换对应Role；有上级者先通知并由直属上级创建继任，Supervisor按自己的route执行，原下级继续原任务。明确换账号时才按[账号情形](DELIVERY.md#账号切换与原链恢复)确定整链迁移或指定旧Role一轮收尾。普通客户端重连直接读原消息箱；原对话“继续”不进入本流程。下面逐个处理对应Role，任务/模型/并发/直接上级边界只取DELIVERY。
 
-1. 读取原Role摘要、持久任务/Git成果、旧threadId与所属服务，确认已完成、失败或仍在途的真实状态。无映射的旧thread先由获授权维护者在其所属用户的自有环境运行`bind-runtime`；这是管理请求，不需要旧模型运行。共享DB/锁及工作树须有实际访问权限。换账号时，新会话的create命令在新账号自己的环境执行，不能仅让旧账号客户端替新账号建会话。
-2. 用户已创建Supervisor继任时直接使用它；否则由仍可运行的前任或获授权人工终端创建。PM/Reviewer继任由当前Supervisor创建，Worker继任由当前PM创建；同账号交接先核旧下级自然结束，再创建继任承接原槽，换账号时按DELIVERY核其真实终态并使用新账号环境。先核真实槽位及原请求，只准备原`role`、`create`、`start`三项的`successor.json`，后两项结构沿“创建与启动”。原Role类型、直接上级、目标和合同自动沿用；model/effort须由创建者按DELIVERY显式填写最近已核配置或获准升档，工具不自动复制前任配置。
+1. **确定原任务及停止位置。** 读取原Role摘要、交接包、持久任务/Git成果、旧threadId与所属服务，确认已完成、失败或仍在途的真实状态及已有继任请求。本人或直属管理者记录交接决定，旧任只完成DELIVERY允许的保全移交；其下级继续原合同。无映射的旧thread由获授权维护者在其所属用户的自有环境运行`bind-runtime`，不需要旧模型运行。共享DB/锁及工作树须有实际访问权限；换账号的新建命令在新账号自己的环境执行，不复制认证。
+2. **由有权创建者启动唯一继任。** PM/Reviewer继任由当前Supervisor创建，Worker继任由当前PM创建；这三类Role同账号交接时先核对应旧任自然final、completed/error=null及无在途执行，再承接其槽，不要求旧任的下级结束。Supervisor由有余量的前任或获授权人工终端创建，用户已创建则直接使用；满槽按[Supervisor实际交接](../routes/SUPERVISOR.md#实际交接)处理。换账号按DELIVERY核真实终态和所属环境。准备原`role`、`create`、`start`三项的`successor.json`，后两项结构沿“创建与启动”；首turn提示带交接包、停止位置与完成核验后的接管动作。原Role类型、直接上级、目标和合同自动沿用；model/effort由创建者按DELIVERY显式填写最近已核配置或获准升档，工具不自动复制。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
 ```
 
-同一连接创建并启动首个非空turn，结果含`successor=true`和`previous_thread_id`，保存原请求及结果文件；不登记第二个Role，不立即换绑。失败或结果未明先查原ID，不改结果路径重派。首turn按DELIVERY核原始要求、当前合同、成果/剩余项和实际环境/配置，记录对目标、边界及下一步的理解和精确取版；关键缺项先补齐，接手后再执行任务；核新会话用结果中的threadId定向`rpc thread/read`/`thread/turns/list`，接手前`status --live`仍指向前任。accepted或暂停链拒绝自动创建继任；对用户已创建的继任可显式takeover并保留暂停，不借迁移擅自unpause。
+同一连接创建并启动首个非空turn，结果含`successor=true`和`previous_thread_id`；保存原请求与结果，不登记第二个Role、不立即换绑。首turn准备也占槽，工具不检查项目并发上限。退出码2或结果不明按“创建与启动”核原请求，不能改结果路径重派。
 
-3. 对应继任读取持久任务与必要前任资料。通过`rpc thread/read`（`includeTurns=false`）和`thread/turns/list`先核元数据，再用`thread/items/list`限定原threadId/turnId/分页；按持久映射访问旧服务，读取不resume、不启动旧turn。不要全量复制聊天或认证。旧服务不可访问时报告精确缺口，不宣称已取得上下文。
-4. 确认前任无在途执行且继任完成核验后，由继任本身或获授权人工终端换绑；已有用户会话无需再create，也不能先register第二个Role。以下以Worker为例，其余Role同样适用：
+3. **继任核理解，创建者核真实启动。** 首turn完成DELIVERY的来源/理解核对和环境/配置/持久列表核验，在原交接包指定位置写回事实与下一动作；影响接续的缺项先定向补齐。元数据用`thread/read(includeTurns=false)`及`thread/turns/list`，必要细节才用限定threadId/turnId的`thread/items/list`。旧资料读取不resume、不启动旧turn；无关历史不加载。创建者用结果中的新ID核回执和实际配置；接手前`status --live`仍指旧任，未绑定继任不能冒用Role的report/ack。
+
+Supervisor前任核继任ready后自然final；新任可在本次准备turn内做一次有界等候，再fresh核旧任终态并接管，不能长期轮询或开展业务填等待。新任若已自然结束准备turn，由创建者或原包点名的获授权人工终端显式续**这个继任ID**：必要时`rpc thread/resume`带`excludeTurns=true`，再`rpc turn/start`，沿原start结构填写threadId、已核model/effort/权限及“仅完成原交接”的非空输入。使用该ID所属服务（`--runtime-thread NEW_ID`），然后核实际turn。未换绑时Role的send仍发给旧任，不能拿它唤醒新任；旧任已停且没有接续执行者时如实留阻塞，checker不会代续未绑定继任。
+
+4. **换绑原Role。** fresh确认前任无在途执行且继任完成核验，由继任本身或获授权人工终端执行；已有用户会话不用create或register第二个Role。以下以Worker为例，其余Role相同：
 
 ```sh
 "$RM" takeover --role WORKER_TASK --thread NEW_WORKER_THREAD_ID
@@ -235,13 +238,23 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 "$RM" outbox --role WORKER_TASK
 ```
 
-`takeover`拒绝仍active/inProgress的前任，保留原绑定和提醒，不中断它；发现旧任原生interrupted时，先登记本Role暂停并按现有继承机制清提醒，再换绑，继任仍held，即使checker尚未观察到停止也不丢失暂停。旧额度失败可以接手，但不会被改写成completed。工具先清旧thread本集成残留提醒，再换thread/cwd，其他Role字段、暂停和业务记录保留；符合门槛时未处理重要事项投递到新绑定。它不自动创建、迁移或归档下级；同级交接时下级绑定不变，整链账号迁移才由各直属管理者逐个处理需要迁移的下级。换绑前若旧提醒已消费成新turn，沿原交接决定等其自然结束后核原请求，不创建第二继任。
+`takeover`拒绝仍active/inProgress的前任，不中断它；旧任interrupted时先登记暂停并清继承链提醒，再换绑，继任仍held。旧额度失败可接手但不改写成completed。工具清旧thread本集成残留提醒后只换thread/cwd，保留Role、parent、目标、合同、暂停和业务记录；符合门槛的待处理事项投递新绑定。它不创建、迁移或归档下级；同级交接下级绑定不变，整链账号迁移才逐层处理。
 
 `instructions`只供当前Role读取发给自己的原指令全文、原接收thread、传输状态及回执，包括前任未完成请求；查询不重投、不改回执。新任不得ack前任收到的指令。原请求结果未明由直接上级按原ID `reconcile`，找不到仍保留unknown；结合实际成果确定剩余项，必要时以新指令ID表达剩余工作，不重放已执行部分。上级自身换任后，原outbox和下级尚未处理的消息仍由原Role标识承接。
 
-5. 每次换绑核当前环境/绑定、原任务及成果、暂停和未处理事项，向直接上级报告接手边界。同账号继任保留原下级，精确归档前任并读回后接续剩余工作；账号切换再按DELIVERY核整链迁移条件。指定留旧账号的一轮收尾仍通过已记录旧服务通信，其结束后按实际交付验收或迁移剩余任务。旧端清队列、归档和Git资源收口沿本页及GITHUB；创建/ready、实际换绑、前任归档读回分别取证，不能互相代替。
+5. **核换绑、归档并接续。** 读回当前绑定、原任务/成果、下级标识、暂停和未处理事项。归档前再次定向核旧ID最新turn与在途执行：原生队列可能在先前终态检查之后消费，换绑不保证跨系统零竞态。旧提醒已成turn时沿原交接决定等其自然结束，不能用archive隐式中断。确认后精确archive旧ID，按原cwd/所属服务的archived列表读回；创建/ready、换绑、归档各自取证，再向直属上级报告并执行原任务剩余项。账号切换按DELIVERY核整链条件；留旧账号一轮收尾的Role通过已记录服务继续原合同。
 
-原生手动归档不换绑消息箱；应先清本集成提醒，再归档。若读取旧元数据或清提醒明确因前任已归档而被拒绝，获授权操作者先显式`rpc thread/unarchive`恢复可见性（不resume），再对原继任thread执行takeover；清理失败仍保原绑定，不改库绕过、不再建继任。已消费提醒不能delete撤回，也不为收尾强停；旧模型不必运行交接turn。归档前定向确认无在途执行，归档后按精确cwd/所属服务列表读回；保留失败的真实记录，不冒报自然完成。
+以下阻塞沿当前步骤处理，不重建任务或以accepted腾槽：
+
+| 已核事实 | 可执行动作与完成条件 |
+|---|---|
+| 创建或首turn结果不明 | 保存原request/result，定向查原ID/turn/列表；确认阶段后只续原请求。找不到仍记unknown，不重复create |
+| 旧任active或旧提醒已成turn | 旧任只续保全交接；当前继任保留，确认自然结束后再接管/归档。有上级者由上级接续原继任，无上级者按上文点名执行者 |
+| 原Role或祖先显式paused | 自动create拒绝；暂停未获解除授权就保留。用户已创建的继任可显式takeover并保留暂停，不能通过raw新建/queue绕过门槛 |
+| 旧服务不可访问、终态/清提醒不可核，或关键合同缺失 | 记录具体未取得项及owner，停在相应核验/换绑步骤；获授权者恢复原服务或补齐原来源后继续同一请求，不直接改DB或假称已读 |
+| 旧任failed/error非null且非普通自然交接 | 保留真实错误，由原职责链判断服务恢复、额度或已获准账号切换；不能将异常改称自然final或用换人掩盖环境故障 |
+
+原生手动归档不换绑消息箱。若读取旧元数据或清提醒明确因前任已归档而被拒绝，获授权操作者先显式`rpc thread/unarchive`恢复可见性（不resume），再对原继任thread执行takeover；清理失败仍保原绑定，不改库绕过、不再建继任。旧额度失败或账号切换不要求旧模型额外运行交接turn。
 
 接手结果、保全和下一步落原任务/GitHub；规则来源及原文索引保持单一，不能依赖隐藏聊天。
 
