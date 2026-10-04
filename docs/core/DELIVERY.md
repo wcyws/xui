@@ -7,7 +7,7 @@
 
 | Role | 管理对象 | 责任与边界 |
 |---|---|---|
-| Supervisor | Reviewer、PM | 唯一面向用户；对能力目标、关键路径、任务价值/粒度与纠偏决定负责，维护全局文档及下级生命周期。不得管理/联系/验收 Worker、读其未提交 diff、亲自实现/终验/返修/合并产品 PR |
+| Supervisor | Reviewer、PM | 唯一面向用户；对能力目标、关键路径、任务价值/粒度与纠偏决定负责，承担自身上下文适任判断与及时继任责任，维护全局文档及下级生命周期。不得管理/联系/验收 Worker、读其未提交 diff、亲自实现/终验/返修/合并产品 PR |
 | Reviewer | 无正式下级 | 必要的跨 PM、架构、ownership、Reference 或阶段判断；默认只读，明确授权及路径后可集成文档；不是普通 PR 审批层 |
 | PM | 自己唯一未收口 Worker | 对一段能力目标的规划、真实集成、独立验收、产品合并和收口负责；指导/返修与领域文档、下游交接不转交 Supervisor |
 | Worker | 无正式下级 | 完成一个内聚的可验收结果，自主选择普通实现方法，提供最小验证和错误前提的反证；不管理 PM tracking、全局状态或其他 owner |
@@ -50,7 +50,7 @@ Supervisor/PM 提示链接 Zcode 对应职责。不要复制整套规则、全�
 - PM 能力目标内的中间任务/PR完成，用 `status` 更新结果和证据，继续原 PM；Worker 的独立任务照常最终交付、验收和归档。PM 仅在整个获派能力目标完成时 `delivered`，Supervisor 核验后 `accept` 并归档；已 accepted 的 Role 不再接收或发出新指令、继续报告、创建下级或自身继任，不能逐 PR accept PM 后再续派。原证据查询和必要收口继续允许。
 - 暂停是独立标记，不解析 phase 文本。本人或直接管理者显式登记暂停；上级暂停由所属链继承，保留消息和原任务，禁止新的自动唤醒。解除须有当前授权并沿原链处理，重连、取版、takeover或新机制启用都不解除暂停；本地解除也不自行启动turn。已在执行的工作按原授权处理，不为静默机制自动中断。原生手动停止、验收、归档与队列的操作边界见[暂停与恢复](CODEX_ROLE_WORKFLOW.md#暂停与恢复)。
 - 自然 completed 且已返回结果进入验收/收口，不恢复重做。额度/token/usage-limit 时先按下方区分原链恢复与账号切换，Git与成果保留见 [GITHUB](GITHUB.md#分支生命周期与回收)。
-- Supervisor 因上下文污染准备交接时，冻结新派遣、让已派 PM 自然返回；普通等待不是停点。完整规则只见 [Supervisor route](../routes/SUPERVISOR.md#持续推进与交接)。
+- Supervisor 自身适任判断、主动交接时点与完成顺序只见 [Supervisor route](../routes/SUPERVISOR.md#持续推进与交接)。
 
 ### 账号切换与原链恢复
 
@@ -88,7 +88,7 @@ Worker 的单位是**一个可验收结果**，可包含多个 Function、同一
 
 所有 Role 把以下判断放在现有任务、指派和交付中，不另建审批表或专项：
 
-- 选任务、派遣或冻结时，定位当前用户要求、本人的职责、[ARCHITECTURE](ARCHITECTURE.md)适用框架/依赖方向、[PRODUCT](PRODUCT.md)产品行为及完整适用 Function 合同；Supervisor 说清“推进什么能力、为什么现在做、做到哪里结束”，PM 结合真实 provider/consumer 冻结可验收结果和必要证明。只取相关章节，不能以 Function 名、局部签名、旧任务或历史验收清单代替。
+- 选任务、派遣或冻结时，定位当前用户要求、本人的职责、[ARCHITECTURE](ARCHITECTURE.md)适用框架/依赖方向、[PRODUCT](PRODUCT.md)产品行为及完整适用 Function 合同；Supervisor 说清“推进什么能力、为什么现在做、做到哪里结束”，明确 integrating PM 与必要授权路径；PM 结合真实 provider/consumer 冻结可验收结果和必要证明，负责授权范围内的普通技术细节与证据组织，Supervisor 不逐项代写。只取相关章节，不能以 Function 名、局部签名、旧任务或历史验收清单代替。
 - 执行或通信使范围发生变化时，按[用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)判断新增工作的依据，并核原目标、ownership、调用链与文档影响；普通技术先按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)自主解决。下级发现上级指派/冻结与当前要求、职责、框架或 spec 冲突，暂停该冲突部分并沿原链纠正，其他独立工作继续；冻结本身不是覆盖上位要求的授权。已解决的偏移原位修正任务与相关 current，并同步实际版本，不只留一句提醒。
 - Worker 发现错误前提时给出原假设、实际证据、影响与最小调整建议。原范围技术选择/冻结修正由 PM 决定；跨目标优先级/ownership由Supervisor决定；关键业务行为或未授权删除才请用户。需要独立判断时用Reviewer；有新证据可以继续讨论，无新证据不反复转述提醒，处理结果必须落回原任务。
 - 完成时按同一范围判断修改链、调用和数据流闭环、主流程与产品含义相符、没有无意义代码，文档及下游交接完整。普通 CRUD/adapter 用编译、smoke 或调用方证据；Compiler/Apply/Counter/Quota/恢复等只证明核心状态转换。PM 独立检查 diff 与实际生产 provider/consumer，亲验约定关键路径，不能仅接受 Worker 的 PASS 文本、测试名或模拟成功。必要证据满足即收口，已验代码未变且仅补文档不重跑产品测试；不因换 Role 重开范围或重跑全部矩阵。
