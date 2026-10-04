@@ -22,7 +22,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 35
+	routerRouteCount = 36
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -51,6 +51,7 @@ type Services struct {
 	DraftPatcher           httpdrafts.DraftPatcher
 	DraftValidator         httpdrafts.DraftValidator
 	DraftCompiler          httpdrafts.DraftCompiler
+	DraftDiffer            httpdrafts.DraftDiffer
 	NodePusher             deploymenthttp.NodePusher
 	NodeCreator            nodehttp.NodeCreator
 	NodeListReader         nodehttp.NodeListReader
@@ -94,6 +95,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("PATCH /api/v1/nodes/{id}/draft", httpdrafts.NewPatchHandler(services.DraftPatcher))
 	api.Handle("POST /api/v1/nodes/{id}/draft/validate", httpdrafts.NewValidateHandler(services.DraftValidator))
 	api.Handle("POST /api/v1/nodes/{id}/draft/compile", httpdrafts.NewCompileHandler(services.DraftCompiler))
+	api.Handle("GET /api/v1/nodes/{id}/draft/diff", httpdrafts.NewDiffHandler(services.DraftDiffer))
 	api.Handle("POST /api/v1/nodes/{id}/push", deploymenthttp.NewPushHandler(services.NodePusher))
 	api.Handle("GET /api/v1/nodes", nodehttp.NewListHandler(services.NodeListReader))
 	api.Handle("POST /api/v1/nodes", nodehttp.NewCreateHandler(services.NodeCreator))
