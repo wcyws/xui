@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：已有入站基础编辑 #1855
+## 当前能力：已有 VLESS/XHTTP 完整字段表单 #1861
+
+integrating PM `PM16-1861` 直属 `SUPERVISOR`，承接 [#1861](https://github.com/wcyws/xui/issues/1861) / [tracking #5](https://github.com/wcyws/xui/issues/5)。目标是用户明确选择已有 VLESS/XHTTP 入站，在常用/高级表单表达完整27个 XHTTP 字段与原唯一六字段 XMUX，经同一local typed Draft、原Save/同库重开/Compile/显式Push实际应用。原完整provider已由#1859交付，本能力复用它，不再要求手写该段JSON。完整输入输出/presence/数字类型、精确路径与最小证据见 [冻结任务](workers/xhttp-inbound-form.md)，执行见 [PLAN](PLAN.md)，实际源码与取舍见 [Reference](REFERENCE_NOTES.md)。
+
+PM自主冻结普通UI技术与必要证明、独占唯一Worker管理及产品终验/合并；Worker用Sol/high默认档、detached含合同版本返回连续提交，无辅助agent。只选已有目标，ID/protocol/transport.Kind只读；明确Keep/Set/Unset不覆盖未编辑null/absent/空/false/0或数值token，XMUX只写同级原来源。原JSON、基础表单、历史/恢复/Diff保留；提交仅local，保存失败保输入，显式Push才应用。完整其他协议/transport/security表单、出站XHTTP/DownloadSettings/Profile仍后继，无业务/fallback删除授权。首核和正式Worker/Git/资源最终事实取#1861，current不预写merge/accept/archive。
+
+## 已交已有入站基础编辑 #1855
 
 integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/default_outbound_id 基础表单，经同一份本地 typed Draft、原 Save/重开/Validate/Compile及用户原显式Push交付。精确行为/路径/单写者/最小证据见 [本任务](workers/inbound-basic-form.md)，步骤见 [PLAN](PLAN.md)，实际源码选择见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。唯一正式 Worker `WORKER-PM16-1855` 已由PM创建，实际 Sol/high、never/full、assigned detached冻结版本及独立列表可见，启动回执见 [#1855](https://github.com/wcyws/xui/issues/1855#issuecomment-5977861519)；无辅助agent。
 

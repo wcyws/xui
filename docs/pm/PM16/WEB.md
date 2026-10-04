@@ -232,6 +232,15 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+[PM16 #1861](workers/xhttp-inbound-form.md) freezes the local consumer for an
+explicitly selected existing VLESS/XHTTP inbound: all 27 fields plus the original
+separate six-field XMUX. Common/advanced groups use Keep original, Set value and
+Unset, preserve authored presence and number/range types, and submit only explicit
+field changes to the same local text. Identity and transport kind are read-only.
+JSON, the basic editor, history/restore and Diff remain available. The existing
+Save/Reload/Compile/explicit Push remain the only persistence and application path;
+the task defines independent production acceptance before capability delivery.
+
 [PM06 #1859](../PM06/workers/xhttp-inbound-fields.md) extends the backend typed
 XHTTP inbound carrier consumed by this existing JSON workspace. Users edit
 `Transport.XHTTP` and the original separate `XMUX`, then use the same explicit

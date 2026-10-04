@@ -1,13 +1,11 @@
-# 已有入站基础编辑 — #1855
+# 已有 VLESS/XHTTP 完整字段表单 — #1861
 
-目标：真实 Node/已有 VLESS、Hysteria2 入站的四字段基础表单 → 同一份本地 typed Draft → 原 Save 持久/重开 → 原 Validate/Compile → 用户原显式 Push 后监听及默认路由实际改变。完整合同见 [任务](workers/inbound-basic-form.md)，源码选择见 [Reference](REFERENCE_NOTES.md)。
+目标：当前已有 VLESS/XHTTP 的常用/高级表单及同级唯一 XMUX → 同一local typed Draft → 原Save持久/同库重开 → Compile → 原网页显式Push → 实际官方Core新连接行为改变。完整合同取 [唯一任务](workers/xhttp-inbound-form.md)，依据取 [Reference](REFERENCE_NOTES.md)。
 
-1. PM 核实际会话/环境、当前合同、provider 与 Reference；冻结精确路径、单写者及输入输出，报告能力 checkpoint 后继续。
-2. 唯一正式 Worker 交付现 Xray 工作区的本地表单集成与必要组件证明、原保存/恢复/Diff回归、typecheck/build；只写冻结产品路径，返回 detached commits。
-3. PM 同时准备新隔离生产场景和领域/catalog文档；集成固定 Worker 提交后独立核 diff、正常 executable 嵌入SPA/SQLite、两 P0 保存/重开/编译与原显式 Push→真实 Core 的监听/默认路由。
-4. PM 完成唯一产品 PR、领域及授权跨域事实/catalog、Issue/tracking；核 Worker 自然 final/completed 后 accept、精确 archive/readback，完整保全新 local/ignored 后 normal 回收。
-5. 全目标和尾项完成后 PM 给 Supervisor delivered 与小资源映射，自然 final；PM 自身归档/回收由 Supervisor 负责。只等下级时自然结束 turn。
+1. PM完成本人fresh核验、assignment/current、真实provider与Reference；冻结精确输入输出、presence/数值类型、单写路径和最小证明，scope checkpoint无blocker继续。
+2. PM分配唯一detached Worker，从含合同版本创建Sol/high正式独立持久会话并核实际配置/列表与首核回执；Worker交新表单/local consumer/关键公共组件与受影响原行为，连续提交。
+3. PM同时准备新隔离生产场景及领域/catalog说明；消费fixed Worker提交后独立核diff/真实调用与正常Controller嵌入SPA/SQLite。只用新表单准备变更，亲验原Save/SQL失败保输入、同库进程页面重开/Compile及原显式Push后的官方Core新连接与旧参数负控。
+4. 产品与必要current/catalog同一PR，由PMreview/merge及Issue/tracking收口；Worker自然final/completed后accept、精确archive/readback，所有生成local/ignored/raw symlink与Git成果完整保全后clean树normal remove。
+5. 能力及尾项全部完成才PM给Supervisor delivered/自然final与Git/Worker/全资源小映射，PM原assigned树留Supervisor。只等下级时自然结束turn，重要事件接续。
 
-实际集成与必要证明已完成：六路径Worker提交已消费，PM亲验同local→正常SPA/SQLite两P0Save/重开/Compile及原显式Push真实监听/routeA→B，SQL500保输入和无隐式Apply。唯一产品与生命周期/完整资源的精确最终事实取 [#1855](https://github.com/wcyws/xui/issues/1855)，不把本计划作阶段流水。
-
-永久 PM16/PM17/PM05/PM06 ownership 保持；没有业务删除授权，无待用户业务决策。后继完整协议/transport/security表单、Profile 和直接历史部署继续明示未交。
+已有[基础四字段](workers/inbound-basic-form.md)与[完整XHTTP后端provider](../PM06/workers/xhttp-inbound-fields.md)只读复用，原JSON/历史/恢复/Diff保持；普通技术无未决业务选择，永久owner不变。完整其他协议/transport/security、出站XHTTP/DownloadSettings及Profile仍未交，不重跑旧fixture/VM或恢复accepted角色。
