@@ -232,6 +232,26 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+[PM16 #1867](workers/hysteria-inbound-form.md#pm-独立验收与交付) adds the
+existing Hysteria2/Hysteria timeout and full eight-member Masquerade form on the
+same local `texts.inbounds`. Stored Version stays read-only; object Keep/Use/Unset
+and member Keep/Set/Unset preserve absent/null/empty/false/zero and untouched
+number tokens. Content supports multiple lines; Headers retains empty keys/values.
+Changing Type or collapsing groups never seeds or clears members. The form only
+submits explicit local differences; original Save/Reload/Compile/explicit Push own
+persistence and application. Original basic/XHTTP/XMUX/WS/gRPC/JSON/history/restore/Diff
+remain. PM independently verified the normal embedded executable and real SQLite:
+all fields entered through the new form, actual SQL Save failure retaining input,
+same-DB process/new-page reopen and Compile, then one original explicit browser Push.
+HTTP/3 changes from404 to201 with authored header/body; a new official client using
+the original legal identity connects, while the wrong identity gets no tunnel.
+Save/Compile sends no implicit SSH/Apply and preserves identities, Binding/A-B,
+ledger/history and old Bundles. Fresh Node/TLS/identity and exact marker-rule prerequisites
+and isolated service-manager commands are disclosed in the task. File/proxy inactive
+members were saved/compiled for this string chain; the accepted provider mode matrix
+was not rerun. Other protocol/security/outbound/Profile and file distribution remain
+separate goals, with no new API or credential/TLS editor.
+
 [PM16 #1863](workers/ws-grpc-inbound-form.md#pm-独立验收与交付) adds an explicitly
 selected existing VLESS WebSocket/gRPC editor beside the basic/XHTTP editors.
 All five WS and eight gRPC fields use Keep/Set/Unset on the same local

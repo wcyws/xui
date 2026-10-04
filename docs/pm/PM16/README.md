@@ -6,6 +6,8 @@ integrating PM `PM16-1867` 直属 `SUPERVISOR`，承接 [#1867](https://github.c
 
 [#1865 typed provider](../PM06/workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)已 accepted，八字段已沿原生成/保存/应用链可用。PM 实核 assigned 唯一 branch/基线及 Sol/max、never/full、自有 capi/sudo/原邮箱/独立列表，普通技术由真实 provider/Reference 自主冻结；唯一 Worker 用 Sol/high、detached 返回连续提交，无辅助 agent。PM 单写必要 current/catalog并负责独立新生产终验、唯一 PR 和 Worker/全资源收口，整能力及尾项完成才 delivered。旧 accepted Role/fixture/VM 不唤醒、不重验；其他完整协议、安全、出站/Profile 仍后继，无本题债或业务删除授权。
 
+新 Hysteria 表单已接同 `texts.inbounds`：timeout与完整八字段使用明确对象/成员操作，Version按实际只读，原 presence/数字 token/其他组与全部原表单保持。PM独立四项公共组件和正常生产构建通过；新嵌入SPA/14migrations/SQLite验证新表单→原Save/真实SQL500保输入→同库进程新页面重开/Compile→一条原网页显式Push，HTTP3从404变201且header/多行body符合输入，原合法身份新隧道保持、错误身份拒绝。Save/Compile零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；预备Node/TLS/身份/精确探针规则与system-manager隔离见 [独立终验](workers/hysteria-inbound-form.md#pm-独立验收与交付)。完整字段表达与一条应用链已经证明，不重跑1865 mode矩阵；唯一PR/Role/全资源最终事实落1867终包。
+
 ## 当前能力：已有 VLESS WebSocket / gRPC 完整传输表单 #1863
 
 integrating PM `PM16-1863` 直属 `SUPERVISOR`，任务 [#1863](https://github.com/wcyws/xui/issues/1863) / [tracking #5](https://github.com/wcyws/xui/issues/5)。目标是明确选择当前local已有VLESS/WS或VLESS/gRPC，经完整WS5/gRPC8表单、同一文本与原Save/同库重开/Compile/显式Push实际应用。源基线42eb1420，provider/Reference、Keep/Set/Unset、uint32/int32保存/输出边界已由PM自主冻结，见 [唯一任务](workers/ws-grpc-inbound-form.md)、[PLAN](PLAN.md)与 [Reference](REFERENCE_NOTES.md)。首核actual Sol/max、never/full、自有capi/sudo、assigned唯一branch/HEAD/持久列表匹配。

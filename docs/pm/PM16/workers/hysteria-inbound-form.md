@@ -88,4 +88,16 @@ Zcode：本表单、同 local consumer 与真实应用为紧密主线，PM fresh
 
 ## PM 独立验收与交付
 
-实际实现、固定代码生产证据与未交边界在形成后由 PM 写本节；merge/Worker 验收归档/资源最终事实只取 #1867 / tracking #5 终包，不预写未来完成。
+已有 `InboundHysteriaEditor` 接入 C29-F04 当前 `texts.inbounds`，复用 `XHTTPField` 的 string/bool/map/uint32/int32 表示，仅增加 Content 多行选项。`hysteriaFields` 只组织真实 provider 字段和局部差异；原 JSON/basic/XHTTP/XMUX/WS/gRPC/history/restore/Diff 保持。每次原 inbounds 编辑/表单提交（含 no-op）用局部 remount key 失效旧 Hysteria 会话，其余 local 组独立；原 pending/Node/API lifetime guard 保持。无新 API/backend/依赖/业务删除。
+
+唯一 Worker 连续产品提交 `a917ef7d52d81469cec94978a4d4c8f0f2732cb3`，parent 为冻结 `704d270679855dac5299ecda483e0ad7710e7060`；PM 在保留 v1.1 文档修正后集成为 fixed tested code `0ddfa3c617cf0cb184b46e061420d4a1d8a84340`。PM 独立核全部八个前端路径、共享控件原行为/调用与数据流；执行 Hysteria、XrayPage、XHTTP/XMUX、WS/gRPC 四项公共组件及正常 `web/build-production.sh` 均通过。公共组件证明全部字段/对象 presence、真实 Version、精确 number token、取消/no-op/原 consumer 与失效隔离；其中 HTTP 模拟仅属组件证据。
+
+PM 独立新生产终验 `TestHysteriaInboundFormEmbeddedSPAOriginalPush` 用正常 Controller executable 的嵌入 SPA、14生产 migrations/真实 SQLite 和真实 restApiClient。新表单输入 timeout120、Type=string、Dir/URL/RewriteHost/Insecure、Content 多行、Headers 含空值、StatusCode201，未用 JSON textarea 编辑或 API 拦截。实际 SQLite trigger 使原 Save 返回500；原本地四组输入、版本/applied、14中心表及 Node/runtime/SSH 不变。随后原 Save200 仅 Draft/version/time 改变，原 Compile200 输出完整九字段、原身份与 raw 大整数，零隐式 SSH/Apply；正常关闭并以同 DB/key 重开 Controller，新页面四组/保存出处与再 Compile 保持。
+
+原显式网页 Push 返回202后，实际 SSH/SFTP→CLI/UDS→Agent→固定官方 Core 26.7.28/`5ca6f4b` 整体 succeeded/applied，新 revision `5d31a64053cadb992c1edd20e16318fc`；原 Task `9fb8076aa2218341ee4648a0d2065056` 经网页手动 Refresh 确认。Push 前 HTTP/3 仍404，之后真实201、`X-Masquerade: form-1867`、`Content-Type: text/plain` 与 body `masquerade-form-1867\nline-two`；每次使用新的官方 Core 客户端，原合法身份隧道成功、错误身份无隧道。原 Client/Binding/A-B/账本/历史/旧 Bundle 保持；正常关闭新 Controller/Core/Agent 与浏览器后，进程/监听已无遗留。未重跑 #1865 全部 mode 矩阵或任何旧 fixture/VM。
+
+证据根 `/work/xui/.local/pm16-hysteria-inbound-form-1867-20261004`：`proof/{tested-artifact,production-overlay}.json`、`proof/production-attempt1.log`、四项 `pm-component-*.log` 和 `build-production-attempt1.log`；运行树 `runs/form-3728342841` 内 `production-proof.json`、`browser-proof.json`、安全 `browser-network.json`、三张实际页面截图与官方 config check。实际 Controller SHA256 `b9a643650cc380d45aeffdcd103993ca557ed16dda5fbcae8ed771a8253929a5`，Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；编译配置/DB/测试身份材料仅存保全树，不输出秘密。
+
+本终验显式预备全新 Node/SSH trust/原凭据/Agent DB/canonical service/API、TLS PEM（探针按 CA 校验）、原 HY2身份与Binding/A-B1GiB、原 baseline Push/独立历史贡献及精确本地 Freedom marker allow 规则。systemctl/busctl/proot 仅隔离宿主管理命令，Core/proc/API/Stats/SSH/SFTP/CLI/UDS/Agent 实际运行；不称宿主 systemd 或 Bootstrap 已由此题验收。Type=string 下 Dir/URL/RewriteHost/Insecure 是保真存储输出的非激活字段，无需启动额外目录或上游；file/proxy runtime 沿 accepted provider，完整字段表达由公共组件证明。仅复制旧 proof 工具源码和依赖到新树，旧运行树不执行/修改。
+
+专用认证/TLS/security、完整其他协议/传输、出站/Profile 与文件分发继续留原 owner；无本题获准未完成项。必要 current/catalog 与产品同一 PR；精确 review/head/merge、Worker 自然 final→accept→archive读回及全部新资源机器清单/正常回收，只取 #1867 / tracking #5 最终包，PM 原树交 Supervisor。
