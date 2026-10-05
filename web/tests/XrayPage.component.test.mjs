@@ -403,7 +403,7 @@ try {
   console.log('Hysteria form -> same local text -> original REST Save consumer: PASS (HTTP simulated; real SQL/Compile/Core production acceptance remains PM-owned)');
   let savedBasicVersion = Number(stored.draft_version);
   const tlsDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound TLS fields');
-  const openTLS = async () => { await basicChange('Existing local TLS inbound', '1'); await click('Edit inbound TLS fields'); };
+  const openTLS = async () => { await basicChange('Existing local TLS inbound', String(parse(area('inbounds').props.value).findIndex(row=>row.security?.Kind==='tls'))); await click('Edit inbound TLS fields'); };
   const tlsChange = async (label, value) => { await act(async () => { tlsDialog()[0].find(entry => entry.props['aria-label'] === label).props.onChange({target:{value}}); }); };
   const tlsSet = async (name,value) => { await tlsChange(`${name} action`,'set'); await tlsChange(`${name} value`,value); };
   const tlsSeed=parse(area('inbounds').props.value);tlsSeed[1].security={Kind:'tls',TLS:{},Reality:null};
@@ -425,6 +425,28 @@ try {
   await openTLS();await edit('inbounds',area('inbounds').props.value+' ');assert.equal(tlsDialog().length,0);
   await openTLS();await click('Reload saved Draft');assert.equal(tlsDialog().length,0);
   savedBasicVersion=Number(stored.draft_version);
+  const realityDialog = () => renderer.root.findAll(entry => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound REALITY fields');
+  const openReality = async () => { await basicChange('Existing local REALITY inbound',String(parse(area('inbounds').props.value).findIndex(row=>row.protocol==='vless'&&row.security?.Kind==='reality')));await click('Edit inbound REALITY fields'); };
+  const realitySet = async (name,value) => { await act(async()=>{realityDialog()[0].find(entry=>entry.props['aria-label']===`${name} action`).props.onChange({target:{value:'set'}});});await act(async()=>{realityDialog()[0].find(entry=>entry.props['aria-label']===`${name} value`).props.onChange({target:{value}});}); };
+  const realitySeed=parse(area('inbounds').props.value);realitySeed.push({...realitySeed[1],id:'reality-existing',tag:'reality-existing',protocol:'vless',transport:{Kind:'raw',Raw:{}},security:{Kind:'reality',Reality:{Target:'original',PrivateKey:'private',ShortIDs:['aa']},TLS:null}});
+  await edit('inbounds',stringify(realitySeed,null,2));await click('Save Draft');
+  const realityBefore=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(name=>[name,area(name).props.value]));
+  await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
+  await openReality();await realitySet('Target','explicit-target');await realitySet('Fingerprint',' stored fp ');await click('Submit REALITY to local Draft');
+  const expectedReality=parse(realityBefore.inbounds);Object.assign(expectedReality.at(-1).security.Reality,{Target:'explicit-target',Fingerprint:' stored fp '});
+  assert.deepEqual(parse(area('inbounds').props.value),expectedReality);for(const group of ['outbounds','core','raw_patch'])assert.equal(area(group).props.value,realityBefore[group]);
+  assert.equal(renderer.root.findAll(entry=>entry.props['aria-label']==='Compiled Draft preview').length,0);assert.equal(renderer.root.findAll(entry=>entry.props['aria-label']==='Saved Draft validation').length,0);
+  failSave=true;const realitySubmitted=area('inbounds').props.value;await click('Save Draft');assert.equal(area('inbounds').props.value,realitySubmitted);assert.deepEqual(stored.document.inbounds,parse(realityBefore.inbounds));
+  failSave=false;await click('Save Draft');assert.deepEqual(stored.document.inbounds,expectedReality);assert.deepEqual(Object.keys(parse(calls.filter(([,o])=>o.method==='PATCH').at(-1)[1].body)),['inbounds']);
+  for(const openOriginal of [()=>openBasic(0),openXHTTP,openTransport,openHysteria,openTLS]){
+    await openOriginal();await openReality();const originalSubmit=renderer.root.findAllByType('button').find(entry=>['Submit to local Draft','Submit XHTTP to local Draft','Submit transport to local Draft','Submit Hysteria to local Draft','Submit TLS to local Draft'].includes(entry.children.join('')));await act(async()=>originalSubmit.props.onClick());assert.equal(realityDialog().length,0);
+  }
+  await openReality();await edit('inbounds',area('inbounds').props.value+' ');assert.equal(realityDialog().length,0);
+  await click('Load revision history');await act(async()=>{renderer.root.find(entry=>entry.props['aria-label']==='Historical revision').props.onChange({target:{value:'original-history'}});});
+  await openReality();await click('Restore selected Document');await click('Confirm restore');assert.equal(realityDialog().length,0);
+  await openReality();await click('Reload saved Draft');assert.equal(realityDialog().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('REALITY form -> same local -> original REST Save and original-form invalidation: PASS (HTTP simulated)');
   console.log('TLS form -> same local text -> original REST Save: PASS (component HTTP simulated)');
 
   await click('Validate saved Draft');
@@ -553,6 +575,7 @@ try {
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
+  await openReality();await realitySet('Target','stale-node-reality');
   await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openBasic(0);
@@ -564,7 +587,8 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
-  assert.equal(tlsDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
+  assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
+  await openReality();await realitySet('Target','stale-pending-reality');
   await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   deferSave = true;
@@ -574,7 +598,7 @@ try {
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
   assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
   assert.equal(basicControl('Existing local Hysteria inbound').props.disabled, true);
-  assert.equal(basicControl('Existing local TLS inbound').props.disabled,true);assert.equal(tlsDialog().length,0);
+  assert.equal(basicControl('Existing local TLS inbound').props.disabled,true);assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);assert.equal(basicControl('Existing local REALITY inbound').props.disabled,true);
   assert.equal(hysteriaDialog().length, 0);
   assert.equal(transportDialog().length, 0);
   assert.equal(xhttpDialog().length, 0);
@@ -593,6 +617,7 @@ try {
   await basicChange('Inbound tag', 'api-stale-form');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openTLS();await tlsSet('MinVersion','api-stale-tls');
+  await openReality();await realitySet('Target','api-stale-reality');
   await openTransport(); await transportSet('Host', 'api-stale-transport');
   await openXHTTP(); await xhttpSet('Host', 'api-stale-xhttp');
   await act(async () => { swapClient(restApiClient); });
@@ -600,7 +625,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
-  assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);
+  assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],
     core: { core_type: '', target_version: '', api_address: '' }, raw_patch: { present: false, value: null } } };

@@ -15,7 +15,7 @@ export function XHTTPField({ definition, original, edit, onChange }: {
         <option value="keep">Keep original</option><option value="set">Set value</option><option value="unset">Unset</option>
       </select>
     </label>
-    <span className="muted xhttp-original">Original: <code>{definition.sensitive && typeof original[name] === 'string' && original[name] !== '' ? 'stored value (hidden)' : originalValue(original, name)}</code></span>
+    <span className="muted xhttp-original">Original: <code>{definition.sensitive && Object.hasOwn(original, name) && original[name] !== null && original[name] !== '' ? 'stored value (hidden)' : originalValue(original, name)}</code></span>
     {edit.action === 'set' ? <>
       {kind === 'range' ? <label>Value type
         <select aria-label={`${name} type`} value={edit.rangeType}

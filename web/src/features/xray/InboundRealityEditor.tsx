@@ -1,0 +1,70 @@
+import { useEffect, useMemo, useState } from 'react';
+import { XHTTPField } from './InboundXMUXFields';
+import { fieldEdits, fieldError, originalValue, type FieldEdit, type FieldEdits } from './xhttpFields';
+import { readRealityInbounds, readRealityObject, submitRealityFields, realityFields, realityGroups, type RealityInbound } from './realityFields';
+
+export function InboundRealityEditor({ inboundsText, disabled, onSubmit }: {
+  inboundsText: string; disabled: boolean; onSubmit: (text: string) => void;
+}) {
+  const [selected, setSelected] = useState('');
+  const [opened, setOpened] = useState<{ index: number; text: string } | null>(null);
+  const inputs = useMemo(() => {
+    try { return { rows: readRealityInbounds(inboundsText), error: null }; }
+    catch (cause) { return { rows: [], error: cause instanceof Error ? cause.message : String(cause) }; }
+  }, [inboundsText]);
+  useEffect(() => { setOpened(null); setSelected(''); }, [inboundsText, disabled]);
+  const available = inputs.rows.map((row, index) => ({ row, index })).filter(({ row }) =>
+    row.protocol === 'vless' && (row.security as RealityInbound['security'])?.Kind === 'reality');
+  let shapeError: string | null = null;
+  if (selected !== '') {
+    try { readRealityObject(inputs.rows[Number(selected)]); }
+    catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
+  }
+  const current = opened && !disabled && opened.text === inboundsText && !shapeError;
+  return <section className="inbound-xhttp" aria-label="Inbound REALITY editor">
+    <h3>Inbound REALITY fields</h3>
+    <p className="muted">Select an existing VLESS REALITY inbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply.</p>
+    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit REALITY fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
+    {!inputs.error && available.length === 0 ? <p>No existing VLESS REALITY inbounds in the local Draft.</p> : null}
+    {available.length > 0 || inputs.error ? <>
+      <label>Existing local REALITY inbound
+        <select aria-label="Existing local REALITY inbound" value={selected} disabled={disabled || !!inputs.error}
+          onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
+          <option value="">Select an existing VLESS REALITY inbound</option>
+          {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol} · reality</option>)}
+        </select>
+      </label>
+      <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
+        onClick={() => setOpened({ index: Number(selected), text: inboundsText })}>Edit inbound REALITY fields</button>
+    </> : null}
+    {current ? <RealityForm inbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
+      onSubmit={(edits) => {
+        onSubmit(submitRealityFields(inboundsText, opened.index, edits)); setOpened(null);
+      }} /> : null}
+  </section>;
+}
+
+function RealityForm({ inbound, onCancel, onSubmit }: {
+  inbound: RealityInbound; onCancel: () => void; onSubmit: (edits: FieldEdits) => void;
+}) {
+  const reality = readRealityObject(inbound);
+  const [edits, setEdits] = useState(() => fieldEdits(reality, realityFields));
+  const invalid = realityFields.some((definition) => fieldError(definition, edits[definition.name]));
+  const change = (name: string, edit: FieldEdit) => setEdits((current) => ({ ...current, [name]: edit }));
+  const fields = (group: typeof realityGroups[number]) => <div className="xhttp-fields">{group.fields.map((definition) =>
+    <XHTTPField key={definition.name} definition={definition} original={reality} edit={edits[definition.name]}
+      onChange={(edit) => change(definition.name, edit)} />)}</div>;
+  return <div role="dialog" aria-label="Edit inbound REALITY fields" className="inbound-xhttp-form">
+    <dl className="kv"><dt>id (read-only)</dt><dd className="mono">{inbound.id}</dd>
+      <dt>tag (read-only)</dt><dd>{inbound.tag}</dd><dt>protocol (read-only)</dt><dd>{inbound.protocol}</dd>
+      <dt>transport (read-only)</dt><dd><code>{inbound.transport ? originalValue(inbound.transport, 'Kind') : 'absent'}</code></dd>
+      <dt>security (read-only)</dt><dd>reality</dd></dl>
+    <p className="muted">Keep original writes nothing; Set value writes your value; Unset removes only that field. Backend checks combinations. Collapsing groups keeps your edits.</p>
+    {fields(realityGroups[0])}
+    <details className="xhttp-group"><summary>{realityGroups[1].title}</summary>{fields(realityGroups[1])}</details>
+    <div className="draft-actions">
+      <button type="button" disabled={invalid} onClick={() => onSubmit(edits)}>Submit REALITY to local Draft</button>
+      <button type="button" onClick={onCancel}>Cancel REALITY edit</button>
+    </div>
+  </div>;
+}
