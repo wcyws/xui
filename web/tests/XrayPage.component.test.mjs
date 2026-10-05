@@ -552,6 +552,7 @@ try {
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
+  await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openBasic(0);
@@ -563,6 +564,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
+  assert.equal(tlsDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   deferSave = true;
@@ -572,6 +574,7 @@ try {
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
   assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
   assert.equal(basicControl('Existing local Hysteria inbound').props.disabled, true);
+  assert.equal(basicControl('Existing local TLS inbound').props.disabled,true);assert.equal(tlsDialog().length,0);
   assert.equal(hysteriaDialog().length, 0);
   assert.equal(transportDialog().length, 0);
   assert.equal(xhttpDialog().length, 0);
@@ -589,6 +592,7 @@ try {
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
+  await openTLS();await tlsSet('MinVersion','api-stale-tls');
   await openTransport(); await transportSet('Host', 'api-stale-transport');
   await openXHTTP(); await xhttpSet('Host', 'api-stale-xhttp');
   await act(async () => { swapClient(restApiClient); });
@@ -596,7 +600,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
-  assert.equal(hysteriaDialog().length, 0);
+  assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],
     core: { core_type: '', target_version: '', api_address: '' }, raw_patch: { present: false, value: null } } };
