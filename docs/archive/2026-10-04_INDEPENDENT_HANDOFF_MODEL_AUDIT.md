@@ -102,6 +102,9 @@
 
 此次批准包含压缩后的静态软提醒及独立TEST验证；第三点只修规则，不增加mailbox子链硬锁。通知补充经再次核源码：稳定Role/parent和动态thread绑定已支持换任后可达；采用用户允许的直属上级创建、前后任直接读同一原包，避免转述遗漏。新任向上回执、向直属未收口下级通知身份与安排，不改变创建权限，不要求全链广播或全员确认。操作只取WORKFLOW。
 
+独立TEST发现linked worktree的hook须从共享主checkout取源。就“仅将PR1886已审的`.codex/hooks.json`暂存到`/work/xui/.codex/hooks.json`及必要目录，经公开流程信任并完成原TEST手动/自动验证，再继续合并发布”的明确询问，用户答复：
+
+> 允许，仅此文件及必要目录
 
 产品/spec只读调查为[#1872](https://github.com/wcyws/xui/issues/1872)。早期#1871获准独立调查、必要文档优化、唯一PR审阅/合并与按影响同步，当时不含工具修改；#1882的工具最小改动已由PR1884交付，本轮修订范围见上方最新批准。持续边界为不注册或接管SUPERVISOR、不控制PM/Worker、不接管#1856，不改产品或直接操作生产DB，不删除业务或fallback，不动保全资源；不逐次重报已经批准的动作。
 
@@ -249,7 +252,11 @@ PR1883仅撤销次数限制，PR1884交付有界只读/状态呈现并已有正�
 
 本轮通知复核确认：report面向稳定parent Role，新投递解析其当前thread；takeover保留原消息/任务，清理本集成旧提醒并转送未处理重要消息，不能撤回已消费turn或替旧任ack。直属创建者直接引用原交接包；新任向上回执接手，管理者向直属未收口下级告知接续人。现有五项SQLite/CLI测试覆盖消息保留、显式换绑、直属创建权、旧提醒转送和继承暂停，均通过；原生服务由测试模拟，不是生产换任实测。详细复核与实际返回见`.local/role-handoff-operational-20261005/final-revision-successor/`及#1882。
 
-软提醒的独立TEST已创建，但本轮linked worktree的`hooks/list`仍为空；实际用户信任本项目后亦未发现。0.160.0现象与[官方固定源码](https://github.com/openai/codex/blob/7f892275e31002f0422477c6219189284560e689/codex-rs/config/src/loader/mod.rs#L1787)一致：hook来源映射到共享主checkout，worktree本地inline hooks被移除。该源码SHA未声称等于本机二进制构建SHA。当前共享根没有定义，而本独立任务禁止写共享根；故未完成公开hook信任和manual/auto真实注入，不能报已启用。此项须有权维护者安排精确版本后续验，最终状态以本轮PR/Issue证据为准；不以全局安装、隐藏trust写入或新daemon绕过。
+软提醒先在linked worktree实测未发现；0.160.0现象与[官方固定源码](https://github.com/openai/codex/blob/7f892275e31002f0422477c6219189284560e689/codex-rs/config/src/loader/mod.rs#L1787)一致：hook来源映射到共享主checkout，worktree本地inline hooks被移除。该源码SHA不冒充本机二进制构建SHA。按用户上述窄授权暂存单文件后，既有capi daemon立即发现定义；公开TUI逐条审查/信任，列表确认source、hash和trusted/enabled，无bypass、隐藏trust写入或新daemon。
+
+同一独立根TEST `01a10ae3-0a38-7d62-89de-18112cbcccc7`（actual Astra/medium）验证两条真实链：手动compact turn `01a10af4-a574-78e2-bcf9-80ee23421158`结束后，下一turn `01a10af5-4285-75e0-a24b-9675ae11508c`收到developer提示并零工具复用规则；auto turn `01a10af6-128c-7680-87a8-90fa756d11ea`用一次无文件写入的填充输出跨过仅TEST设置的24000阈值，原生contextCompaction后同turn收到相同developer提示并自然final。auto没有调用手动compact。两条原始注入及实际返回见`hook-runtime-validation.json`；未创建Reviewer/继任、重读全规则或操作生产。该阈值仅为有界测试，不是项目压缩策略。
+
+定义文件SHA256为`0aa3fb93e43e63b7d16aede93a5a5a741079e123c73634e361e1573fd76b59f1`；验证后仅清理本临时根文件/空目录，使共享checkout恢复干净，原TEST自然completed/error=null、空队列后精确archive/list读回。capi公开信任记录保留，正式维护者仍须正常取版并核各用户/实际会话加载；本样本不证明生产、其他用户、未刷新旧thread或辅助agent已覆盖。实际合并与正式取版状态落PR1886/#1882，不把测试成功写成全链启用。
 
 前任独立thread `01a10767...`在2026-10-04T15:46:07.340Z发生一次压缩后完成移交；其三个辅助spawn曾省略显式Sol/max，属已披露执行偏差，未核实际配置，不改写历史。#1876使用全新独立会话与显式Sol/max辅助，不能据此抹去前次偏差或外推Astra/high授权。
 
