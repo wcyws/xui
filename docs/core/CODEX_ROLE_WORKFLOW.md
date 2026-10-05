@@ -156,13 +156,13 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 
 ### Reviewer有界只读核查
 
-仅用于明确的[续任/治理判断](../routes/REVIEWER.md#续任与治理判断)。Supervisor在原Reviewer任务写明问题、来源区间及为何需要读取自己的控制链；创建请求顶层可加：
+仅用于明确的[具体治理问题核查](../routes/REVIEWER.md#具体治理问题核查)，不用于周期到界后的续任审核。Supervisor在原Reviewer任务写明问题、来源区间及为何需要读取自己的控制链；创建请求顶层可加：
 
 ```json
 "review_scope": {"since": "2026-10-05T00:00:00+00:00", "until": "2026-10-05T03:00:00+00:00"}
 ```
 
-时间是示例，实际取本次接管/上次独立判断到当前待决事项，含时区且终点不晚于创建时。新登记的既有Reviewer可由创建者用`register --review-scope scope.json`授予相同字段。授权只在原创建/登记时固定，subject自动取直接上级；已有角色不重复register，继任保留原范围，不能在successor请求扩大。普通Reviewer无此字段即无权限。
+时间是示例，实际按原问题限定必要来源区间，含时区且终点不晚于创建时。新登记的既有Reviewer可由创建者用`register --review-scope scope.json`授予相同字段。授权只在原创建/登记时固定，subject自动取直接上级；已有角色不重复register，继任保留原范围，不能在successor请求扩大。普通Reviewer无此字段即无权限。
 
 Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
@@ -222,7 +222,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查、写成验收证据后登记验收；依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
 
-跨`exec_command`调用时检查前一返回的exit_code再发依赖调用；`await`返回不等于命令成功。同一shell/脚本内用明确失败阻断，验收证据写入成功后才accept、accept确认成功后才archive，不能让最后一行exit0掩盖前置失败。`handle`只登记处理说明，整改、续任和交接分别用实际结果证明。
+跨`exec_command`调用时检查前一返回的exit_code再发依赖调用；`await`返回不等于命令成功。同一shell/脚本内用明确失败阻断，验收证据写入成功后才accept、accept确认成功后才archive，不能让最后一行exit0掩盖前置失败。`handle`只登记处理说明，整改和交接分别用实际结果证明。
 
 ```sh
 "$RM" accept --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md

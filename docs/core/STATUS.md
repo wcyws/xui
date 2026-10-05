@@ -6,7 +6,7 @@
 
 用户[2026-10-05最新原文](../archive/2026-10-05_USER_RESUME_MANUAL_HANDOFF.md)恢复推进并指定手动继任。正式SUPERVISOR已完成同Role接管、前任自然终态核验及精确归档读回，并依已有恢复授权显式解除暂停，见[接管与恢复回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5990828268)。继续原生产主线，先复用最近有效比较并fresh核下一可验收能力，在首次产品派工前公开有限结果范围。原[#1880](../pm/PM16/workers/inbound-tls-form.md)及PM/Worker、资源尾项已全部闭合，见[最终收口](https://github.com/wcyws/xui/issues/1403#issuecomment-5987455127)；已验收角色、旧fixture/VM不重启。
 
-[#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。续任范围和交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
+[#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
 [#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已接原typed Draft的直接UI consumer。PM独立新生产嵌入SPA/14migrations/SQLite亲验九值表单→原Save真实WAL500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push，经真实SSH/SFTP/CLI/UDS/Agent/官方Core使新ShortID B配原身份取得专属marker，旧A和错UUID拒绝。保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；前四服务端成员入站输出、后五仅存储，私钥隐藏，原JSON/全部表单/history/restore/Diff保持。prepared key/target/TLS/Node/身份及system-manager隔离明示，中心生成/backend扩字段、出站/Profile及独立owner仍后继，永久ownership不变。唯一PR/Worker/资源尾项取#1889终包，旧1880/TLS验收与保全资源不重做、不接管。
 
