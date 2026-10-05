@@ -13,6 +13,7 @@ import (
 	deploymenthttp "github.com/wcyws/xui/internal/controller/httpapi/deployment"
 	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
+	securityhttp "github.com/wcyws/xui/internal/controller/httpapi/security"
 	systemopshttp "github.com/wcyws/xui/internal/controller/httpapi/systemops"
 	taskhttp "github.com/wcyws/xui/internal/controller/httpapi/tasks"
 	traffichttp "github.com/wcyws/xui/internal/controller/httpapi/traffic"
@@ -22,7 +23,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 39
+	routerRouteCount = 40
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -30,42 +31,43 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
-	NodeTrafficReader      traffichttp.NodeTrafficReader
-	NodeTrafficResetter    traffichttp.NodeTrafficResetter
-	NodeBootstrapper       bootstraphttp.NodeBootstrapper
-	TrafficPolicy          traffichttp.PolicyService
-	ClientTrafficReader    traffichttp.ClientTrafficReader
-	ClientTrafficResetter  traffichttp.ClientTrafficResetter
-	ClientListReader       clienthttp.ClientListReader
-	ClientReader           clienthttp.ClientReader
-	ClientCreator          clienthttp.ClientCreator
-	ClientUpdater          clienthttp.ClientUpdater
-	ClientDeleter          clienthttp.ClientDeleter
-	ClientAssigner         clienthttp.ClientAssigner
-	ClientUnassigner       clienthttp.ClientUnassigner
-	CredentialReader       credentialhttp.CredentialReader
-	CredentialListReader   credentialhttp.CredentialListReader
-	CredentialCreator      credentialhttp.CredentialCreator
-	CredentialUpdater      credentialhttp.CredentialUpdater
-	CredentialDeleter      credentialhttp.CredentialDeleter
-	DraftReader            httpdrafts.DraftReader
-	DraftPatcher           httpdrafts.DraftPatcher
-	DraftValidator         httpdrafts.DraftValidator
-	DraftCompiler          httpdrafts.DraftCompiler
-	DraftDiffer            httpdrafts.DraftDiffer
-	RevisionLister         httpdrafts.RevisionLister
-	DraftResetter          httpdrafts.DraftResetter
-	NodePusher             deploymenthttp.NodePusher
-	NodeCreator            nodehttp.NodeCreator
-	NodeListReader         nodehttp.NodeListReader
-	NodeUpdater            nodehttp.NodeUpdater
-	NodeSSHTester          nodehttp.NodeSSHTester
-	NodeHostKeyConfirmer   nodehttp.HostKeyConfirmer
-	TaskReader             taskhttp.TaskReader
-	TaskListReader         taskhttp.TaskListReader
-	KernelListReader       systemopshttp.KernelListReader
-	DashboardSummaryReader controllerdashboard.SummaryReader
-	SPA                    http.Handler
+	RealityKeyPairGenerator securityhttp.RealityKeyPairGenerator
+	NodeTrafficReader       traffichttp.NodeTrafficReader
+	NodeTrafficResetter     traffichttp.NodeTrafficResetter
+	NodeBootstrapper        bootstraphttp.NodeBootstrapper
+	TrafficPolicy           traffichttp.PolicyService
+	ClientTrafficReader     traffichttp.ClientTrafficReader
+	ClientTrafficResetter   traffichttp.ClientTrafficResetter
+	ClientListReader        clienthttp.ClientListReader
+	ClientReader            clienthttp.ClientReader
+	ClientCreator           clienthttp.ClientCreator
+	ClientUpdater           clienthttp.ClientUpdater
+	ClientDeleter           clienthttp.ClientDeleter
+	ClientAssigner          clienthttp.ClientAssigner
+	ClientUnassigner        clienthttp.ClientUnassigner
+	CredentialReader        credentialhttp.CredentialReader
+	CredentialListReader    credentialhttp.CredentialListReader
+	CredentialCreator       credentialhttp.CredentialCreator
+	CredentialUpdater       credentialhttp.CredentialUpdater
+	CredentialDeleter       credentialhttp.CredentialDeleter
+	DraftReader             httpdrafts.DraftReader
+	DraftPatcher            httpdrafts.DraftPatcher
+	DraftValidator          httpdrafts.DraftValidator
+	DraftCompiler           httpdrafts.DraftCompiler
+	DraftDiffer             httpdrafts.DraftDiffer
+	RevisionLister          httpdrafts.RevisionLister
+	DraftResetter           httpdrafts.DraftResetter
+	NodePusher              deploymenthttp.NodePusher
+	NodeCreator             nodehttp.NodeCreator
+	NodeListReader          nodehttp.NodeListReader
+	NodeUpdater             nodehttp.NodeUpdater
+	NodeSSHTester           nodehttp.NodeSSHTester
+	NodeHostKeyConfirmer    nodehttp.HostKeyConfirmer
+	TaskReader              taskhttp.TaskReader
+	TaskListReader          taskhttp.TaskListReader
+	KernelListReader        systemopshttp.KernelListReader
+	DashboardSummaryReader  controllerdashboard.SummaryReader
+	SPA                     http.Handler
 }
 
 // BuildRouter composes the credential, Draft get/patch/validate/compile, Node
@@ -74,6 +76,7 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/security/reality/keypair", securityhttp.NewRealityKeyPairHandler(services.RealityKeyPairGenerator))
 	api.Handle("GET /api/v1/nodes/{id}/traffic", traffichttp.NewNodeTrafficHandler(services.NodeTrafficReader))
 	api.Handle("POST /api/v1/nodes/{id}/traffic/reset", traffichttp.NewNodeResetHandler(services.NodeTrafficResetter))
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))

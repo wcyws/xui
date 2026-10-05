@@ -5,7 +5,7 @@ export const realityGroups: { title: string; fields: FieldDefinition[] }[] = [
   { title: 'Server REALITY', fields: [
     { name: 'Target', kind: 'string', hint: 'Existing TLS target address. No target scan or generation.' },
     { name: 'ServerNames', kind: 'strings' },
-    { name: 'PrivateKey', kind: 'string', sensitive: true, hint: 'Existing private key. Hidden; no key generation or copying.' },
+    { name: 'PrivateKey', kind: 'string', sensitive: true, hint: 'Hidden private key. Generate fills only the two key edits; submit locally, then Save and explicitly Push.' },
     { name: 'ShortIDs', kind: 'strings', hint: 'Server ShortIDs is a list, separate from the stored client ShortID.' },
   ] },
   { title: 'Saved fields · outbound only', fields: [

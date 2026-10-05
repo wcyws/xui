@@ -737,3 +737,8 @@ export interface ClientDeleteReport {
   client_id: string;
   affected_node_ids: string[];
 }
+/** Center-generated matching REALITY keys; generation does not save or apply. */
+export interface RealityKeyPair {
+  private_key: string;
+  public_key: string;
+}

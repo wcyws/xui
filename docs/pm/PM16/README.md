@@ -1,14 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前任务：已有 VLESS 入站 REALITY 九字段表单 #1889
+## 已交已有 VLESS 入站 REALITY 九字段表单 #1889
 
-integrating PM `PM16-1889` 直属稳定 Role `SUPERVISOR`，承接 [#1889](https://github.com/wcyws/xui/issues/1889) / [tracking #5](https://github.com/wcyws/xui/issues/5)及[公开有限范围](https://github.com/wcyws/xui/issues/1403#issuecomment-5990886665)。明确选择当前 local 已有 VLESS/`security.Kind=reality`，编辑现存 Target、ServerNames、PrivateKey、ShortIDs、Fingerprint、ServerName、PublicKey、ShortID、SpiderX 九成员；前四原 renderer 用于入站，后五只存储。新表单提交到同 texts.inbounds，经原 Save/同库进程新页面重开/Compile和一条原网页显式 Push 证明 ShortIDs A→B、旧 A 拒绝、原合法身份新连接保持及错误身份拒绝。身份/Kind只读，原 JSON/全部表单/history/restore/Diff、side-filter和错误保持。完整输入操作、精确单写路径、Worker可运行材料和PM亲验见 [唯一任务](workers/inbound-reality-form.md)，步骤见 [PLAN](PLAN.md)，取舍见 [Reference](REFERENCE_NOTES.md)。
+[#1889](https://github.com/wcyws/xui/issues/1889) / [PR #1890](https://github.com/wcyws/xui/pull/1890)及原PM/Worker、资源尾项已闭合，旧Role不恢复。当前已有VLESS/Kind=reality完整九字段表单沿同一local texts.inbounds、原Save/同库重开/Compile/显式Push；前四Target/ServerNames/PrivateKey/ShortIDs为服务端wire，后五仅存储，身份/Kind只读、隐藏私钥、Keep/Set/Unset/逐行数组/presence/数字token与全部原表单/JSON/history/restore/Diff保持。原PM独立新生产嵌入SPA/SQLite九值输入、实际WAL500保local与状态、解除恢复/同库重开Compile及原网页Push的ShortID/身份正负控通过，保存编译零隐式SSH/Apply。完整合同/预备输入/真实证明和生命周期取 [原任务](workers/inbound-reality-form.md#pm-独立验收与交付)及原Issue终包。
 
-首核 assigned `/work/xui/.worktrees/pm16-inbound-reality-form-1889` / 唯一 branch `codex/pm16-inbound-reality-form-1889`，clean HEAD/fresh main `231255924642b70b815699f307f0f82f9046a592`；实际 Sol/max、never/full、自有 capi/sudo及持久独立 thread/turn/列表匹配，已向上级 status 理解回执。原九字段 provider及固定 Reference 已实读，缺口是直接 UI 消费；本任实现/必要返修/独立真实链验收与文档/唯一PR/Worker/资源收口为完整有限结果。唯一 detached Sol/high Worker已正式create，actual非空turn、never/full及持久列表可见，启动/理解回执见 [#1889](https://github.com/wcyws/xui/issues/1889#issuecomment-5991041720)；PM单写获准current/catalog、独占Worker通信/返修/亲验/合并与终态收口，永久ownership不变，无辅助agent。所读版本/创建实际证据入口在任务Issue及本题local，不从旧快照推定交付。
+integrating [PM06 #1892](../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已在正式一次授权下接入本consumer的中心配对生成：新增bodyless POST `/api/v1/security/reality/keypair`，只在当前有效表单更新PrivateKey/PublicKey编辑，原Submit/local/Save/Compile/显式Push保持；失败/取消/迟到失效保编辑与目标。PM独立正常embedded SPA/SQLite真实生成两字段、原Save/同DB新进程新页面重开/Compile与一条原网页显式Push/官方Core对应公钥新连接marker及不匹配公钥拒绝通过，生成/local/Save/Compile零隐式应用。新增异步隔离定向检查通过；旧#1889零HTTP边界与原SQL500/九字段/身份证明仅按历史范围复用，永久PM16/PM00 owner不变，旧矩阵/fixture不重跑。
 
-完整九字段表单已接同一local文本，PM独立核产品diff、六项受影响公共组件、typecheck及正常production build，并亲跑新嵌入SPA/14生产migrations/SQLite：全九值新表单输入→原Save真实WAL锁500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push。官方Core的新ShortID B配原合法UUID取得VLESS专属marker，旧A及B配错UUID均拒绝；前四入站输出、后五仅存储，保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持。实际证据与prepared边界见 [独立验收](workers/inbound-reality-form.md#pm-独立验收与交付)，唯一PR/Worker/资源尾项取#1889终包，不预写合并或归档事实。
-
-密钥默认隐藏，日志/公开证据不含私钥。中心密钥/ShortID生成、后端扩字段/出站/Profile与其他独立目标仍后继；prepared Node/key/TLS target/身份及system-manager隔离只作本题前提。所有旧Role/fixture/VM和独立owner保持，只用本题新隔离资源；完整能力和必要尾项完成才delivered，PM原树留Supervisor。
+ShortID生成、target扫描、REALITY扩字段、出站/Profile和其他独立目标仍后继；新能力只解除预备key前提，Node/target/TLS/原身份Binding/A-B与system-manager隔离继续披露，无自动Save/Push。
 
 ## 已交已有 VLESS/Hysteria2 入站 TLS 表单 #1880
 

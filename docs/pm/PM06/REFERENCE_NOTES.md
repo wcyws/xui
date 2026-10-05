@@ -1,5 +1,13 @@
 # PM06 当前 Reference
 
+## REALITY 配对生成
+
+PM在#1892实际只读核两个共享checkout，HEAD与指派一致且干净：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。Core实际读 `main/commands/all/{x25519,curve25519}.go` 和 `infra/conf/transport_security.go` 的REALITYConfig/Build；面板读 `frontend/src/pages/inbounds/form/useSecurityActions.ts` 的genRealityKeypair、`security/reality.tsx` 的key字段/按钮，以及 `internal/web/controller/server.go` getNewX25519Cert→`internal/web/service/server.go` GetNewX25519Cert。
+
+采用Core32字节X25519、clamp位处理、同私钥派生公钥和Raw URL Base64；本地provider用标准库crypto/rand、crypto/ecdh、encoding/base64并真实处理随机失败。Core CLI另算Hash32且打印文本，面板执行CLI再按行解析；XUI不引入这些生产依赖或额外产物。REALITY inbound只输出PrivateKey，PublicKey留原typed存储，实际官方客户端消费对应公钥证明兼容。沿用固定Reference ID/commit，不改manifest或共享源码。
+
+采用面板显式按钮→中心API→仅两字段的交互；不采用GET生成、CLI输出解析、明文private输入、自动清空/额外算法、ShortID生成/target扫描、默认seed或其他功能。XUI新增bodyless POST和no-store响应，复用现Result/ApiClient/FieldEdits与local提交状态，额外失效只针对已授权异步请求。完整输入/HTTP/consumer和必要证明在 [本题合同](workers/reality-keypair-form.md)。
+
 ## Hysteria2 masquerade
 
 本题 PM 实际只读核对共享 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，两 checkout 干净。实读 Core `infra/conf/transport_method.go` 的完整 Masquerade/HysteriaConfig/Build、`transport/internet/hysteria/{config.proto,hub.go,dialer.go}`；面板实读 `frontend/src/schemas/protocols/stream/hysteria.ts` 与 `frontend/src/pages/inbounds/form/protocols/hysteria.tsx`。无新 manifest ID，不复制 Reference 业务代码。

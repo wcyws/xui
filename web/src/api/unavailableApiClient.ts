@@ -9,6 +9,7 @@
 import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
+  RealityKeyPair,
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
@@ -29,6 +30,7 @@ const unavailable = <T>(): Promise<Result<T>> =>
 
 class UnavailableApiClient implements ApiClient {
   readonly kind = 'unavailable' as const;
+  generateRealityKeyPair(_signal?: AbortSignal): Promise<Result<RealityKeyPair>> { return unavailable(); }
 
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailable(); }
   createCredential(_input: CreateCredentialInput): Promise<Result<CredentialView>> { return unavailable(); }

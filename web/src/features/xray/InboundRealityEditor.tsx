@@ -1,18 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ApiClient, ApiError } from '../../api';
 import { XHTTPField } from './InboundXMUXFields';
 import { fieldEdits, fieldError, originalValue, type FieldEdit, type FieldEdits } from './xhttpFields';
 import { readRealityInbounds, readRealityObject, submitRealityFields, realityFields, realityGroups, type RealityInbound } from './realityFields';
 
-export function InboundRealityEditor({ inboundsText, disabled, onSubmit }: {
-  inboundsText: string; disabled: boolean; onSubmit: (text: string) => void;
+type KeyPairClient = Pick<ApiClient, 'generateRealityKeyPair'>;
+
+export function InboundRealityEditor({ inboundsText, disabled, onSubmit, client }: {
+  inboundsText: string; disabled: boolean; onSubmit: (text: string) => void; client: KeyPairClient;
 }) {
   const [selected, setSelected] = useState('');
-  const [opened, setOpened] = useState<{ index: number; text: string } | null>(null);
+  const [opened, setOpened] = useState<{ index: number; text: string; client: KeyPairClient } | null>(null);
   const inputs = useMemo(() => {
     try { return { rows: readRealityInbounds(inboundsText), error: null }; }
     catch (cause) { return { rows: [], error: cause instanceof Error ? cause.message : String(cause) }; }
   }, [inboundsText]);
-  useEffect(() => { setOpened(null); setSelected(''); }, [inboundsText, disabled]);
+  useEffect(() => { setOpened(null); setSelected(''); }, [inboundsText, disabled, client]);
   const available = inputs.rows.map((row, index) => ({ row, index })).filter(({ row }) =>
     row.protocol === 'vless' && (row.security as RealityInbound['security'])?.Kind === 'reality');
   let shapeError: string | null = null;
@@ -20,7 +23,7 @@ export function InboundRealityEditor({ inboundsText, disabled, onSubmit }: {
     try { readRealityObject(inputs.rows[Number(selected)]); }
     catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
   }
-  const current = opened && !disabled && opened.text === inboundsText && !shapeError;
+  const current = opened && !disabled && opened.text === inboundsText && opened.client === client && !shapeError;
   return <section className="inbound-xhttp" aria-label="Inbound REALITY editor">
     <h3>Inbound REALITY fields</h3>
     <p className="muted">Select an existing VLESS REALITY inbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply.</p>
@@ -35,22 +38,53 @@ export function InboundRealityEditor({ inboundsText, disabled, onSubmit }: {
         </select>
       </label>
       <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
-        onClick={() => setOpened({ index: Number(selected), text: inboundsText })}>Edit inbound REALITY fields</button>
+        onClick={() => setOpened({ index: Number(selected), text: inboundsText, client })}>Edit inbound REALITY fields</button>
     </> : null}
-    {current ? <RealityForm inbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
+    {current ? <RealityForm client={client} inbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
       onSubmit={(edits) => {
         onSubmit(submitRealityFields(inboundsText, opened.index, edits)); setOpened(null);
       }} /> : null}
   </section>;
 }
 
-function RealityForm({ inbound, onCancel, onSubmit }: {
-  inbound: RealityInbound; onCancel: () => void; onSubmit: (edits: FieldEdits) => void;
+function RealityForm({ inbound, onCancel, onSubmit, client }: {
+  inbound: RealityInbound; onCancel: () => void; onSubmit: (edits: FieldEdits) => void; client: KeyPairClient;
 }) {
   const reality = readRealityObject(inbound);
   const [edits, setEdits] = useState(() => fieldEdits(reality, realityFields));
+  const request = useRef<AbortController | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [generationError, setGenerationError] = useState<ApiError | null>(null);
+  function invalidate() {
+    const previous = request.current;
+    request.current = null;
+    previous?.abort();
+  }
+  useEffect(() => () => invalidate(), []);
+  async function generate() {
+    if (request.current) return;
+    const pending = new AbortController();
+    request.current = pending;
+    setGenerating(true);
+    setGenerationError(null);
+    const result = await client.generateRealityKeyPair(pending.signal);
+    if (request.current !== pending) return;
+    request.current = null;
+    setGenerating(false);
+    if (result.ok) {
+      setEdits((current) => ({ ...current,
+        PrivateKey: { ...current.PrivateKey, action: 'set', text: result.value.private_key },
+        PublicKey: { ...current.PublicKey, action: 'set', text: result.value.public_key },
+      }));
+    } else setGenerationError(result.error);
+  }
   const invalid = realityFields.some((definition) => fieldError(definition, edits[definition.name]));
-  const change = (name: string, edit: FieldEdit) => setEdits((current) => ({ ...current, [name]: edit }));
+  const change = (name: string, edit: FieldEdit) => {
+    invalidate();
+    setGenerating(false);
+    setGenerationError(null);
+    setEdits((current) => ({ ...current, [name]: edit }));
+  };
   const fields = (group: typeof realityGroups[number]) => <div className="xhttp-fields">{group.fields.map((definition) =>
     <XHTTPField key={definition.name} definition={definition} original={reality} edit={edits[definition.name]}
       onChange={(edit) => change(definition.name, edit)} />)}</div>;
@@ -60,11 +94,15 @@ function RealityForm({ inbound, onCancel, onSubmit }: {
       <dt>transport (read-only)</dt><dd><code>{inbound.transport ? originalValue(inbound.transport, 'Kind') : 'absent'}</code></dd>
       <dt>security (read-only)</dt><dd>reality</dd></dl>
     <p className="muted">Keep original writes nothing; Set value writes your value; Unset removes only that field. Backend checks combinations. Collapsing groups keeps your edits.</p>
+    <button type="button" disabled={generating} onClick={generate}>Generate REALITY key pair</button>
+    {generating ? <p role="status">Generating REALITY key pair…</p> : null}
+    {generationError ? <p role="alert" className="draft-edit-error">{generationError.message}
+      {generationError.code ? ` · ${generationError.code}` : ''}{generationError.requestId ? ` · request_id: ${generationError.requestId}` : ''}</p> : null}
     {fields(realityGroups[0])}
     <details className="xhttp-group"><summary>{realityGroups[1].title}</summary>{fields(realityGroups[1])}</details>
     <div className="draft-actions">
-      <button type="button" disabled={invalid} onClick={() => onSubmit(edits)}>Submit REALITY to local Draft</button>
-      <button type="button" onClick={onCancel}>Cancel REALITY edit</button>
+      <button type="button" disabled={invalid || generating} onClick={() => { invalidate(); onSubmit(edits); }}>Submit REALITY to local Draft</button>
+      <button type="button" onClick={() => { invalidate(); onCancel(); }}>Cancel REALITY edit</button>
     </div>
   </div>;
 }

@@ -15,6 +15,7 @@
 
 import type { Result } from './errors';
 import type {
+  RealityKeyPair,
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
@@ -38,6 +39,7 @@ export interface TaskObserver {
 }
 
 export interface ApiClient {
+  generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>>;
   readonly kind: 'mock' | 'rest' | 'unavailable';
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;
   patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>>;

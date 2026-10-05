@@ -241,8 +241,7 @@ preserve untouched presence, numeric tokens and array order; PrivateKey uses a
 hidden original summary and password input. Identity and Kind values are
 read-only, and the existing remount/pending guards isolate stale edits. Submit
 only returns local differences via editGroup; the original Save, saved-data
-Compile and explicit Push own persistence and application. No new API, backend
-fields, generation, scanning or final Core JSON path is introduced. PM verified
+Compile and explicit Push own persistence and application. The #1889 delivery introduced no API, backend fields, generation, scanning or final Core JSON path. PM verified
 normal embedded-SPA/SQLite Save, actual WAL-lock failure with local input and
 database/Node state retained, recovery, same-database process/new-page reopen
 and Compile. One original browser Push through real SSH/SFTP/CLI/UDS/Agent and
@@ -277,9 +276,7 @@ original explicit browser Push through real SSH/SFTP/CLI/UDS/Agent to official
 Core changes certificate A to B and TLS1.2 to1.3. Forced TLS1.2 and wrong identity
 fail; a new connection with the original legal identity succeeds. Save/Compile
 sends no implicit SSH/Apply. All existing forms/JSON/history/restore/Diff remain;
-The REALITY nine-member form is the current #1889 task; expanded REALITY fields,
-central key generation, outbound, Profile, ACME and file distribution remain
-separate goals.
+The REALITY nine-member form is delivered in #1889; central key generation is integrated and independently verified under PM06 #1892. Expanded REALITY fields, outbound, Profile, ACME and file distribution remain separate goals.
 Prepared Node/CA/certificate paths/identity and isolated system-manager commands
 are disclosed in the linked task.
 
@@ -379,3 +376,7 @@ From `web/`, run `./build-production.sh`. It builds Web assets, stages them for
 PM00 compile-time embedding, then retains the ignored `web/xpanel-controller`
 executable. The executable reads no `web/dist` files at runtime. Configuration
 and HTTPS/secret inputs follow the [PM00 runnable contract](../PM00/workers/controller-runnable-config-startup-contract-640.md).
+
+## Central REALITY key pair consumer #1892
+
+The [PM06 task](../PM06/workers/reality-keypair-form.md#pm-独立验收与交付) defines the newly authorized API and consumer; #1889's earlier no-generation boundary describes its historical delivery. `ApiClient.generateRealityKeyPair(signal?)` makes one same-origin bodyless `POST /api/v1/security/reality/keypair`, returning the existing Result with `private_key/public_key`; the response is no-store and the mock/unavailable clients remain unavailable. Only the current valid existing VLESS/REALITY form writes the pair into its PrivateKey/PublicKey field edits. Cancel, manual edits, target/text/pending/Node/API changes invalidate the request and isolate late responses; failures keep inputs and show safe backend code/request_id. Submit still owns the local text update, Save persists, Compile reads saved input, and the original explicit Push applies. PM independently ran the normal embedded SPA/new SQLite generation, original Save, same-DB process/new-page reopen, Compile and one original browser Push: an official Core client using this API public key and original UUID gets the VLESS marker; changing only the public key denies it. Generation/local/Save/Compile send no implicit SSH/Apply, and original identity/Binding/A-B/history remain. Targeted failure and stale-response checks passed; prior SQL500/nine-field/identity proofs are reused only at their original scope. No automatic Save/Push, ShortID generation, scan, new field or outbound/Profile is included. Exact PR and Role/resource closure remains in #1892.

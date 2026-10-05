@@ -1,6 +1,16 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：Hysteria2 入站 masquerade #1865
+## 当前能力：中心 REALITY 配对生成与既有表单 #1892
+
+integrating PM `PM06-1892` 直属 `SUPERVISOR`，承接 [#1892](https://github.com/wcyws/xui/issues/1892) / [tracking #298](https://github.com/wcyws/xui/issues/298)。中心显式生成匹配 X25519 私钥/公钥，经新附属 HTTP 进入当前已有 VLESS/REALITY 表单两项编辑，沿原 Submit/local、Save、同库重开、Compile 和网页显式 Push 证明新配对实际连接及不匹配公钥拒绝。完整合同、单写路径、Worker材料及PM亲验见 [任务](workers/reality-keypair-form.md)，步骤见 [PLAN](PLAN.md)，实际取舍见 [Reference](REFERENCE_NOTES.md#reality-配对生成)。
+
+本题一次授权跨 security provider、HTTP/production composition 和既有 Web consumer，永久 PM00/PM16 ownership 不变。唯一产品 branch `codex/pm06-reality-keypair-form-1892`；PM从含冻结task的提交分配唯一detached Worker，实际创建/版本和尾项取#1892。生成仅改变有效表单PrivateKey/PublicKey编辑，失败/取消/失效响应保原状态；无自动Save/Push、ShortID/target扫描或字段/出站/Profile扩展，无业务删除授权。#1880/#1889及旧Role/fixture/VM和独立owner不重启、不重验。
+
+按[本轮用户原文](../../archive/2026-10-05_USER_PM_RETURN_MANUAL_HANDOFF.md)，原 #1892 和唯一 Worker 的必要工作继续，完成当前能力及全部必要尾项后停止新增并返回；不新增其他目标/Role，不自动创建 Supervisor 继任，不以 pause 阻断正常回归。Supervisor 接收后完成职责内收口并提供手动交接提示词。
+
+冻结 task v1 `f56a83c8` 已发布，唯一 detached Sol/xhigh Worker 的实际持久启动/理解回执取 [#1892](https://github.com/wcyws/xui/issues/1892)。Worker已交连续20项allowlist产品与完整可运行材料并自然final；PM独立核diff/真实装配/consumer/材料断言，在自身正常embedded SPA/14migrations/SQLite亲跑真实API两字段→原Submit/Save→同DB新进程新页面重开/Compile→一条原网页显式Push/官方Core的新配对marker正控与不匹配公钥拒绝通过。生成/local/Save/Compile零隐式应用、身份Binding/A-B/历史保持；新增失败/取消/手改/target/text/pending/Node/API迟到隔离定向检查通过。完整[亲验与边界](workers/reality-keypair-form.md#pm-独立验收与交付)及唯一[PR #1893](https://github.com/wcyws/xui/pull/1893)review/merge、Worker验收归档与资源尾项取原Issue终包，不预写尾项。
+
+## 已交 Hysteria2 入站 masquerade #1865
 
 integrating PM `PM06-1865` 直属 `SUPERVISOR`，承接 [#1865](https://github.com/wcyws/xui/issues/1865) / [tracking #298](https://github.com/wcyws/xui/issues/298)。本能力扩充原 Hysteria transport 的 typed masquerade 八字段，沿原 JSON 工作区 Save、同库重开、Compile 与网页显式 Push 到固定官方 Core，证明实际 HTTP/3 响应及原合法身份隧道保持。精确输入/presence/side/最小验证、唯一 Worker 产品路径与 PM 单写文档见 [冻结任务](workers/hysteria-inbound-masquerade.md)，步骤见 [PLAN](PLAN.md)，实际参考取舍见 [REFERENCE_NOTES](REFERENCE_NOTES.md#hysteria2-masquerade)。
 
@@ -12,7 +22,7 @@ PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 N
 
 [PM16 #1880](../PM16/workers/inbound-tls-form.md)给原C15-F02/F03增加已有VLESS/Hysteria2 TLS16/证书6完整表单consumer，沿同local/Save/重开/Compile/原显式Push；provider/wire/ownership不变。六出站专属字段仅保存，AllowInsecure=true仍可保存并真实编译失败，显式false恢复；证书文件为预备Node路径，不签发/分发。PM16独立新生产嵌入SPA/SQLite两P0新表单保存/实际文件锁500保全/同库重开Compile与原网页Push官方Core证书A-B/TLS版本和身份正负控通过，保存编译零隐式SSH/Apply；实际证明/身份策略边界取该任务，旧provider/1865矩阵不重验；REALITY/出站/Profile/ACME仍后继。
 
-[PM16 #1889](../PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已增加原C15-F02/F04的已有VLESS/REALITY九字段UI consumer。前四Target/ServerNames/PrivateKey/ShortIDs由原inbound renderer输出，后五Fingerprint/ServerName/PublicKey/ShortID/SpiderX仅保存；同local原Save/实际WAL500保输入恢复/同库重开Compile与一条网页显式Push通过PM独立新生产SPA/SQLite/官方Core亲验，新ShortID配原身份可用、旧ShortID和错身份拒绝，零隐式SSH/Apply。provider/wire/ownership不改；新表单使用隐藏私钥与逐行string[]，中心生成/扩字段、出站/Profile仍后继，不重验旧provider/TLS矩阵。
+[PM16 #1889](../PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已增加原C15-F02/F04的已有VLESS/REALITY九字段UI consumer。前四Target/ServerNames/PrivateKey/ShortIDs由原inbound renderer输出，后五Fingerprint/ServerName/PublicKey/ShortID/SpiderX仅保存；同local原Save/实际WAL500保输入恢复/同库重开Compile与一条网页显式Push通过PM独立新生产SPA/SQLite/官方Core亲验，新ShortID配原身份可用、旧ShortID和错身份拒绝，零隐式SSH/Apply。provider/wire/ownership不改；新表单使用隐藏私钥与逐行string[]，中心配对生成已由本题#1892接入并PM独立亲验，扩字段、出站/Profile仍后继，不重验旧provider/TLS矩阵。
 
 ## 已交完整 XHTTP 入站 #1859
 

@@ -10,6 +10,20 @@ const vite = await createServer({
 
 try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
+  {
+  const signal = new AbortController().signal;
+  let keyCalls=[];
+  globalThis.fetch=async(...args)=>{keyCalls.push(args);return new Response(JSON.stringify({ok:true,request_id:'pair-request',data:{private_key:'private',public_key:'public'}}));};
+  assert.deepEqual(await restApiClient.generateRealityKeyPair(signal),{ok:true,value:{private_key:'private',public_key:'public'}});
+  assert.deepEqual(keyCalls,[['/api/v1/security/reality/keypair',{method:'POST',signal}]]);
+  globalThis.fetch=async()=>new Response(JSON.stringify({ok:false,request_id:'failed-pair',error:{code:'INTERNAL_ERROR',message:'Internal server error',details:{safe:'detail'}}}),{status:500});
+  const pairFailure=await restApiClient.generateRealityKeyPair();assert.equal(pairFailure.ok,false);assert.equal(pairFailure.error.code,'INTERNAL_ERROR');assert.equal(pairFailure.error.requestId,'failed-pair');assert.deepEqual(pairFailure.error.details,{safe:'detail'});
+  for(const body of ['bad-json',JSON.stringify({ok:true,request_id:'bad',data:{private_key:'private',public_key:''}})]){globalThis.fetch=async()=>new Response(body);assert.equal((await restApiClient.generateRealityKeyPair()).error.cause,'invalid_response');}
+  globalThis.fetch=async()=>{throw new Error('private raw cause')};assert.equal((await restApiClient.generateRealityKeyPair()).error.cause,'unreachable');
+  const cancelled=new AbortController();cancelled.abort();assert.equal((await restApiClient.generateRealityKeyPair(cancelled.signal)).error.cause,'aborted');
+  const {mockApiClient}=await vite.ssrLoadModule('/src/api/mockApiClient.ts');const {unavailableApiClient}=await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+  assert.equal((await mockApiClient.generateRealityKeyPair()).ok,false);assert.equal((await unavailableApiClient.generateRealityKeyPair()).ok,false);
+  }
   const timestamp = '2026-08-31T01:02:03.000Z';
   const calls = [];
 

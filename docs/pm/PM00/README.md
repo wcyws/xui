@@ -1,5 +1,9 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 中心 REALITY 配对生成附属 HTTP 装配 #1892
+
+integrating PM06在本任正式单写授权下接入 `Services.RealityKeyPairGenerator` 直接注入真实 `security.GenerateRealityKeyPair`，BuildRouter注册bodyless POST `/api/v1/security/reality/keypair`，计数39→40。BuildController仅装配、不执行生成，handler沿现common Result返回两字段/no-store，缺seam503/生成失败500；无新DB/Dispatcher/资源，原Save/Compile/Push生命周期不改。真实DI/HTTP及PM独立正常embedded SPA/SQLite生成、同DB重开/Compile/原网页显式Push/官方Core新配对正负控已通过，完整合同/产品与限制取 [唯一task](../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)，永久平台owner不变。
+
 ## Node A 读取与 reset 装配 #1831
 
 BuildController由同库NodeRepo/共享SSH注入NodeTrafficReader，原telemetry parser通过函数适配避免循环依赖；读取仅投影成功traffic段，不入账。NodeResetService复用原Task creator/store/registry/唯一Dispatcher；Services实际注册bodyless GET `/nodes/{id}/traffic`和POST `/nodes/{id}/traffic/reset`，router共33条。StartController在Push、Bootstrap、Client reset、Node reset四域旧任务分类后只Start一次；Node reset旧queued/running保收到的commit事实并标failed/unknown，不重放，退出排空再关SSH/DB。永久ownership不变；见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。

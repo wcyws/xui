@@ -111,4 +111,8 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 当前 REALITY 表单消费
 
-[#1889](inbound-reality-form.md#pm-独立验收与交付)已增加同一local `texts.inbounds` 的已有VLESS/Kind=reality九字段表单。前四服务端成员沿原C15-F04输出、后五仅保存，Keep/Set/Unset/逐行string[]/隐藏私钥复用同源状态；原Save/Compile/显式Push和全部现表单/JSON/history/restore/Diff保持。PM独立新生产SPA/SQLite全九值表单Save、实际WAL500保local与状态、同库重开Compile及一条原网页Push亲验新ShortID/原合法身份可用、旧ShortID/错身份拒绝，保存编译零隐式SSH/Apply。真实链与prepared前提取本题合同，本旧workspace合同/历史证明不扩大；中心生成、REALITY扩字段、出站/Profile仍后继。
+[#1889](inbound-reality-form.md#pm-独立验收与交付)已增加同一local `texts.inbounds` 的已有VLESS/Kind=reality九字段表单。前四服务端成员沿原C15-F04输出、后五仅保存，Keep/Set/Unset/逐行string[]/隐藏私钥复用同源状态；原Save/Compile/显式Push和全部现表单/JSON/history/restore/Diff保持。PM独立新生产SPA/SQLite全九值表单Save、实际WAL500保local与状态、同库重开Compile及一条原网页Push亲验新ShortID/原合法身份可用、旧ShortID/错身份拒绝，保存编译零隐式SSH/Apply。真实链与prepared前提取本题合同，本旧workspace合同/历史证明不扩大；REALITY扩字段、出站/Profile仍后继。
+
+## 当前中心 REALITY 配对生成 consumer
+
+[PM06 #1892](../../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已按一次授权接入真实中心生成API与既有REALITY两字段编辑；旧#1889零HTTP/预备key边界由该task准确扩展。bodyless POST `/api/v1/security/reality/keypair`返回同Result配对，仅有效表单PrivateKey/PublicKey改为Set；原Submit/editGroup清旧结果、local/原Save/同DB重开/Compile/显式Push不变。PM独立正常embedded SPA/SQLite真实生成→两字段→原Save/同DB重开/Compile→原网页一条显式Push/官方Core对应公钥marker及不匹配公钥拒绝通过，生成/local/Save/Compile零隐式应用。失败/取消/手改/目标/相关文本/pending/Node/API失效与迟到响应隔离已定向验证，不自动Save/Push、ShortID/target扫描或出站/Profile。旧SQL500/全九字段及身份证明继续按原范围复用，不冒称覆盖新HTTP。
