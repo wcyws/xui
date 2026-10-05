@@ -7,5 +7,5 @@
 - 重要事件推送、attention处理、原会话纠偏及暂停/接手消息箱：[统一操作](../core/CODEX_ROLE_WORKFLOW.md)；无可执行工作时按[空闲与唤醒](../core/DELIVERY.md#空闲等待与唤醒)自然结束turn。
 - 最新裁决：[USER_REQUIREMENTS](USER_REQUIREMENTS.md)；本轮推进/交接限制只取上方 STATUS 当前协调，不从旧轮推导；指定保全资源：[STATUS协作与保全](../core/STATUS.md#协作与保全)。
 
-按[决策边界](../core/DELIVERY.md#任务决策与完成边界)和[能力检查点](../core/DELIVERY.md#能力检查点)落实目标、优先理由、完成边界及必要纠偏。进入下一段前，按[会话分段与统一触发](../core/DELIVERY.md#role-的防漂移与交接)判断需要的新上下文；触发后仅按[实际交接](../routes/SUPERVISOR.md#实际交接)保全移交，核实际接续人、换绑与归档，不能以“仍有工作”延长本任。
+按[决策边界](../core/DELIVERY.md#任务决策与完成边界)和[能力检查点](../core/DELIVERY.md#能力检查点)落实目标和完成边界。提前按[会话分段与交接](../core/DELIVERY.md#role-的防漂移与交接)安排停派、下级回归及正常收口；异常和压缩硬边界按同处处理。交接需要的临时并发只取[软上限](../core/DELIVERY.md#全局并发规则)，实际创建、接管与归档只取[交接步骤](../routes/SUPERVISOR.md#实际交接)。
 不要在本页追加完成流水；需要证据时从当前Issue或archive索引定位。
