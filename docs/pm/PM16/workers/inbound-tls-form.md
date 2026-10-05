@@ -119,4 +119,4 @@ PM自然规划四公开Zcode label均0，29 OpenPR/40heads与10个既有保全no
 
 ## 实现与验收证据
 
-冻结/首核在本题preflight，Worker创建/版本和取版回执在requests/#1880。实现、PM亲验及Git/Role/资源终态取得后记录，不能预写merge/accept/archive。
+冻结提交 `b561f39ce98c9d0aabe28d8c7d33022446222724`；首核版本/Reference/CSV-MD核对在本题preflight。唯一Worker原thread `01a109d9-9d98-7103-8f1a-d4e2ebbe5db2`、首turn `01a109d9-9e55-7152-addc-c776dade6f05` 已启动，actual Sol/high、never/full、assigned detached/HEAD与独立列表一致；请求/创建/list证据在requests/#1880。实现、PM亲验及Git/Role/资源终态取得后记录，不能预写merge/accept/archive。

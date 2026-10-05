@@ -6,6 +6,8 @@ integrating PM `PM16-1880` 直属 `SUPERVISOR`，承接 [#1880](https://github.c
 
 首核actual原thread/turn/Sol-max/never-full、自有capi/sudo、assigned唯一branch/clean HEAD090eeded与fresh main、持久列表一致；完整版本在本题local preflight，已向上级status回执。现typed TLS provider已在原Compiler消费，缺口是UI；PM从真实provider/固定Reference自主冻结数组与证书操作、uint64及两P0保存编译/一条VLESS证书与协商实变证明，再提交并分配唯一detached Sol/high Worker。PM单写获准current/catalog并独占独立验收/唯一PR合并与Worker/本题资源收口，永久owner不变，无辅助agent。复用1865→1867有效结论，旧accepted角色/fixture/VM与其他独立目标保持；整能力及尾项完成才delivered，自然停止本段。
 
+唯一正式Worker `WORKER-PM16-1880` 已从冻结 `b561f39c` 的detached树启动，实际首非空turn `gpt-6.1-sol/high`、never/full与原cwd匹配，持久列表可见；创建与配置证据在本题local `requests/worker-created.json` / `worker-list.json`。Worker负责表单/接线/可运行材料，PM独立终验及产品/Role/资源收口仍未开始；启动或检查点不等于能力交付。
+
 ## 已交已有 Hysteria2 传输与 masquerade 表单 #1867
 
 integrating PM `PM16-1867` 直属 `SUPERVISOR`，承接 [#1867](https://github.com/wcyws/xui/issues/1867) / [tracking #5](https://github.com/wcyws/xui/issues/5)。用户明确选择已有 Hysteria2/Hysteria，在 timeout/完整 masquerade 八字段表单编辑当前 local typed Draft，经原 Save/同库进程新页面重开/Compile/网页显式 Push 使 HTTP/3 响应真实变化，原合法身份新隧道保持。实际 Version 只读，原全部表单/JSON/history/restore/Diff 保持，不扩 API/backend/认证/TLS/Profile/文件分发/出站。完整输入输出、对象 presence 操作、精确 allowlist 与最小证明见 [唯一任务](workers/hysteria-inbound-form.md)，执行见 [PLAN](PLAN.md)，真实源码取舍见 [Reference](REFERENCE_NOTES.md)。
