@@ -212,18 +212,20 @@ class Store:
             raise ValueError('Reviewer task has no granted review scope')
         subject = self.role(record['parent'])
         scope = json.loads(record['review_scope'])
+        since, until = (datetime.fromisoformat(scope[k]).astimezone(timezone.utc).isoformat()
+                        for k in ('since', 'until'))
         # Include carry-in obligations. Processing fields describe the read time,
         # not a reconstructed snapshot at the interval end.
         messages = [dict(r) for r in self.db.execute(
             "SELECT * FROM messages WHERE recipient=? AND julianday(created_at)<=julianday(?) "
             "AND (julianday(created_at)>=julianday(?) OR handled_at IS NULL "
             "OR julianday(handled_at)>=julianday(?)) ORDER BY id",
-            (subject['id'], scope['until'], scope['since'], scope['since']))]
+            (subject['id'], until, since, since))]
         instructions = [dict(r) for r in self.db.execute(
             "SELECT * FROM instructions WHERE sender=? AND julianday(created_at)<=julianday(?) "
             "AND (julianday(created_at)>=julianday(?) OR receipt IS NULL OR receipt!='handled' "
             "OR julianday(updated_at)>=julianday(?)) ORDER BY created_at,id",
-            (subject['id'], scope['until'], scope['since'], scope['since']))]
+            (subject['id'], until, since, since))]
         return {'reviewer': reviewer, 'subject': subject['id'], 'contract': record['contract_ref'],
                 'scope': scope, 'observed_at': now(), 'messages': messages, 'instructions': instructions}
 

@@ -257,6 +257,24 @@ class MailboxTests(unittest.TestCase):
         self.assertEqual([i['id'] for i in result['instructions']], ['carry', 'in-range'])
         self.assertEqual(list(self.store.db.iterdump()), before)
 
+    def test_review_equivalent_timezone_formats_return_the_same_evidence(self):
+        mid = self.store.message('P', 'S', 'checkpoint', 'in range')
+        self.store.db.execute('UPDATE messages SET created_at=? WHERE id=?', ('2000-01-02T12:00:00Z', mid))
+        self.store.db.execute('INSERT INTO instructions(id,sender,recipient,thread_id,body,created_at,updated_at) '
+                              'VALUES(?,?,?,?,?,?,?)',
+                              ('in-range', 'S', 'P', 'pm-thread', 'review', '2000-01-02', '2000-01-02'))
+        self.store.db.commit()
+        for role, offset in [('R1', '+00:00'), ('R2', '+0000')]:
+            scope = {'since': '2000-01-02T00:00:00' + offset, 'until': '2000-01-03T00:00:00' + offset}
+            with self.subTest(offset=offset):
+                os.environ['CODEX_THREAD_ID'] = 's-thread'
+                self.store.register(role, 'Reviewer', 'S', role + '-thread', 'review', 'contract', self.server, scope)
+                os.environ['CODEX_THREAD_ID'] = role + '-thread'
+                evidence = self.store.review_evidence(role)
+                self.assertEqual([m['id'] for m in evidence['messages']], [mid])
+                self.assertEqual([i['id'] for i in evidence['instructions']], ['in-range'])
+                self.assertEqual(evidence['scope'], scope)
+
     def test_review_requires_grant_and_actor_and_preserves_existing_permissions(self):
         scope = {'since': '2000-01-01T00:00:00Z', 'until': '2000-01-03T00:00:00Z'}
         self.store.register('R', 'Reviewer', 'S', 'r-thread', 'review', 'contract', self.server, scope)
