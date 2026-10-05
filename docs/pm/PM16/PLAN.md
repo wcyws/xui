@@ -2,7 +2,7 @@
 
 目标：已有两P0/Kind=tls完整TLS16与证书6表单 → 同local typed Draft → 原Save/同库进程新页面重开 → Compile → 一条原网页显式Push → 证书B/TLS1.3实际生效、TLS1.2负控失败，原合法身份新连接保持且错误身份拒绝。完整合同取 [唯一任务](workers/inbound-tls-form.md)，真实依据取 [Reference](REFERENCE_NOTES.md)。
 
-当前PM首次上下文压缩已发生，按DELIVERY进入同角色交接，仅保全与移交。Worker已按原合同以message756返回最终材料、原turn completed/error=null，尚未独立验收；下一任先核原PM自然终态并接管同一Role，再检查原delivery的代码/可运行材料并亲验，按下述原计划继续，不重建任务/Worker或重验旧accepted成果。接续事实见 [原任务](workers/inbound-tls-form.md#同角色接续首次压缩2026-10-05)。
+正式同Role继任已接管并精确归档旧任，原delivery756产品连续提交已集成，独立diff/provider-consumer与受影响组件检查通过；原Worker同thread修正证明入口后由本PM亲验。用户本轮特批首次压缩后无需再交接，继续收敛本1880；仅本轮例外、次数不重置。执行[停派原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)：不派新独立任务，按以下原计划完成必要返修、亲验、唯一PR1881合并及Worker/PM正常生命周期与资源尾项；然后delivered/natural final，由Supervisor完成高层收口后显式pause，当前未暂停。原Worker/合同/旧accepted成果保持，事实见 [原任务](workers/inbound-tls-form.md#正式继任与本轮停止位置)。
 
 PM已完整读assignment及指定启动链/current/安全矩阵/原Save-Compile合同、真实provider与固定Reference；实际Sol/max、never/full、自有capi/sudo、assigned唯一branch/基线/持久thread-list匹配。首核和所读版本在本题local preflight并已status回执。先冻结逐行字符串数组、Certificates Keep/Use/Unset及明确条目增减、成员Keep/Set/Unset和uint64，再提交本树并分配唯一detached Sol/high Worker；无辅助agent。
 

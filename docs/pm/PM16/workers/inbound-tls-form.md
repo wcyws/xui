@@ -136,3 +136,13 @@ Worker最终回归：message `756` / notification `rm-067b807de19a4b9094d145dc5f
 下一任由Supervisor沿原创建权限安排；核本任最新自然final、completed/error=null及无在途执行后takeover同一PM Role，Worker绑定保持。严格从assignment及docs唯一启动链定向读取本任务/current/适用合同与所读版本，fresh核Git/GitHub/两Role和暂停/消息/指令；checkpoint的已核事实与未核声明分开回答。然后收原Worker连续提交/可运行材料，独立检查真实provider-consumer、按本合同亲验关键路径，必要返修仍沿唯一Worker，能力集成checkpoint、同唯一PR产品/current/catalog、exact-head review/merge及完整生命周期/资源收口后才PM delivered。不把首次检查点视作已交付，不因换任重跑旧1865→1867矩阵或接管其他目标。
 
 本题local `handoff.md` 是准确版本/请求/事件与待办的小入口；`resource-map.md` 为小资源映射，根 `resource-manifest.json` 只是Worker启动时的初始机器清单，不能作为最终停止/回收证据，Worker最终声明的机器清单在 `worker/resource-manifest.json`待独立核验。所有原新attempt/DB/cache/证明和两工作树保留，未验收不回收；旧保全资源不动。请求、取版、发布及实际处理回执在本题 `requests/`，完整历史仅按入口查，不复制进启动链。
+
+## 正式继任与本轮停止位置
+
+唯一正式继任 `01a109e4-9f87-7743-9c41-4cda2d3cf205` / 首turn `01a109e4-9fea-7c50-995a-7785a0a950eb` 已核actual Sol/max、never/full、自有capi环境/认证权属、assigned唯一branch/HEAD/独立持久列表及规则blob/SHA256。完整理解回执 `successor-ready.json`；旧任最新turn `01a109e4-64fb-7430-a744-e49f380f1964` 已fresh核自然final、completed/error=null与无在途队列，随后接管原PM16-1880、再核无活动后精确archive/list读回。创建/ready、接管、归档分别取证，见 `requests/successor-handoff-complete.json` 及[#1880](https://github.com/wcyws/xui/issues/1880#issuecomment-5987121361)/[tracking5](https://github.com/wcyws/xui/issues/5#issuecomment-5987121576)。上段“尚未创建”等取样属于旧任历史，不是当前执行指令；未ack旧任收到的原指令。
+
+原Worker/thread/detached与v1保持。已独立读delivery756连续diff、实际Draft/IR/Compiler与XrayPage consumer；产品 `88267e5a→2b551f3f` 已cherry-pick为 `ba9a616c→29bd9dbc20c8efafc949d97c7a2695c5e227ec25`，受影响TLS/Xray/XHTTP/Hysteria/transport组件及typecheck通过（REST模拟仅组件边界，`proof/pm-ui-checks.json`）。独立发现证明入口覆盖CODEX_HOME且用CREATE/DROP TRIGGER直接改schema，沿原Worker必要返修；原请求 `pm16-1880-proof-entry-repair-20261005` 和同thread新turn `01a109eb-415a-7cf0-96aa-277e539d699d` 保留。原Worker仍是证明材料唯一作者，本PM不改其在途材料；真实PM生产亲验、accept/merge/最终回收尚未完成。
+
+已完整取得原assignment及v1，最新仅追加停派节，SHA256 `83bfe5648de4c383690e80f101610f23bd91fe8750f8c8edff789531b82beefa`。用户原文[“停止派发新任务, 等待本轮收敛后暂停”](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)立即停止新独立任务，只继续本1880必要返修/独立亲验/唯一PR1881合并、原Worker/PM自然生命周期与全资源尾项；完整后delivered/natural final，Supervisor高层收口后显式pause，当前无提前pause或下一能力派遣。永久规则、allowlist/owner与其他独立任务/保全资源不变。
+
+本继任在 `2026-10-05T02:38:22.081Z` 首次压缩，已知次数1、原rollout事件取证；当即停止业务并准备移交后，用户直接明确“请注意本轮无需交接, 你持续收敛 (仅限本轮, 我特批)”。仅此轮依该明确授权继续，不重置次数、不改DELIVERY、不安排第二继任；原文/触发/事实入口 `requests/user-current-round-exception.json`，对Supervisor能力检查点message759。
