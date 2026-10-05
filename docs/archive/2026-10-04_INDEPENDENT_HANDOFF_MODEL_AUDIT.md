@@ -106,6 +106,30 @@
 
 > 允许，仅此文件及必要目录
 
+正式Supervisor完成#1889后，用户再次要求核对原意：
+
+> 当前supervisor已经过了一个任务周期, 但是依然启动了reviewer来判断是否可以不交接.  我之前好像不是这么说的吧?  请仔细阅读你上一任中, 我说过的话. 需要把事情复杂化吗? 交接边界/软提醒这些请你重新检查一下
+
+> 找我说过的话, 仔细理解, 理解不了问我
+
+本独立会话实际读取前任`01a10a2c-e34b-7281-b2ec-39594a0e44a4`原始用户消息及相邻答复：初期总方案曾获批准，后续用户强调“按照任务目标划分交接周期”和压缩后本人检查“而不是靠外部监管”。前任及本任仍保留了Reviewer续任分支。#1889已完成原公开周期，Supervisor按该分支[派出续任审核](https://github.com/wcyws/xui/issues/1403#issuecomment-5991562119)，不是hook自动创建Reviewer。问题是方案保留的额外路径，不能归咎执行者无视当时文档。
+
+就“本任预先确定的任务周期完成并收口后直接交接，不再通过Reviewer申请续任；周期内压缩、可信压力或工作超预期只触发本人短自查，发现偏移则安全交回后提前交接”的直接澄清，用户答复：
+
+> 准确，不设 Reviewer 续任分支
+
+用户进一步明确任务划分和职责：
+
+> 我理解划分任务时就应该考虑到紧密任务可以划分为一块, 交接边界应该是很明确的非紧密任务, 这一条就可以保证关联性以及是否需要交接. 切分任务这一块应该是预设的, 经过思考的天然交接边界.  与此同时, reviewer简直是浪费token, 我没理解哪里需要review, 如果role自己都想不明白, review纯粹浪费token, 软提醒就是兜底提醒role是否需要交接了, role本身应该比reviewer更清楚自身情况, 只要交接条件清晰, 规则清楚. 不需要额外引用才对
+>
+> 请你执行时按照文档规则执行. 不要引入偏移
+
+> 当前reviewer的对话我理解应该是supervisor的工作, 下一段应该怎么做, 下一段边界等等, 你可以简单看看reviewer正在做的事情
+
+> 每届supervisor分配自己这一段的工作, 下一段的工作下一段负责更好, 我的意思是reviewer是否正在做这种事情? 侧面印证了reviewer来管交接是多余的?
+
+定向只读Reviewer实际thread `01a10b59-a557-7b01-8854-6c86f9919d57`的指派和公开进展：下一段候选已由Supervisor提出，Reviewer正在核续任依据、下一段准入与失效条件，观察时仍inProgress，不冒称最终交付。最新裁决取消这层续任审核：每任预先将紧密任务归为自己的周期，到自然边界收口交接；新任自行规划下一段，软提醒仅兜底触发本人自查。当前规则原位修正，保留安全交回与上下级通知；mailbox及hook定义不变。原对话逐条来源见`.local/role-handoff-operational-20261005/final-revision-successor/cycle-boundary-predecessor-dialogue.json`，本轮事实见`cycle-boundary-current-facts.json`与`cycle-boundary-current-reviewer.json`。
+
 产品/spec只读调查为[#1872](https://github.com/wcyws/xui/issues/1872)。早期#1871获准独立调查、必要文档优化、唯一PR审阅/合并与按影响同步，当时不含工具修改；#1882的工具最小改动已由PR1884交付，本轮修订范围见上方最新批准。持续边界为不注册或接管SUPERVISOR、不控制PM/Worker、不接管#1856，不改产品或直接操作生产DB，不删除业务或fallback，不动保全资源；不逐次重报已经批准的动作。
 
 ## 方法与证据边界
@@ -149,7 +173,7 @@
 
 [Codex官方指引](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)支持压缩后继续长任务；[App Server](https://developers.openai.com/codex/app-server)区分原thread恢复与新建，Role换绑本身不复制模型历史。[缓存说明](https://developers.openai.com/api/docs/guides/prompt-caching)要求比较实际usage；没有“一次压缩后必须换人”或“换人必省token”的依据，也不将官方API实现外推为当前provider的实测行为。
 
-有限范围与独立依据用于防止原会话不断扩大结果自证适任；压缩不使有效结论失效，不逐PR/领域机械换人。此次自查与安全交回修订补足触发及执行顺序，不承诺最长时长或零漂移。执行唯一见[DELIVERY](../core/DELIVERY.md#role-的防漂移与交接)，操作唯一见[WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。
+旧方案曾用独立续任依据约束原会话扩展；用户本轮明确取消该分支，改为预定任务周期完成并收口后直接交接。周期内压缩只触发本人短查，缺项定向恢复，明确偏移则安全交回后提前交接。有效技术结论与已验成果仍复用，不逐PR/领域机械换人。执行唯一见[DELIVERY](../core/DELIVERY.md#role-的防漂移与交接)，操作唯一见[WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。
 
 新独立主对话01a10a2c在前任真实final后启动三路Astra/medium，逐个核实际首turn；研究和主对话原始复核在项目`.local/role-handoff-operational-20261005/global-plan-successor/`。`recent-evidence.md`定向核1861/63原items：1861两个await在同批次未检查exit_code，1863同shell断言失败后仍accept；依赖动作发生在模型收到整批结果之前，不能写成已读错误后主动忽略。首次压缩在1861收口、第二次晚于1867派遣，不能据关联证明因果。`continuity-cost.md`指出重复全文命令可能因首响应截断补读，不把持久字节等同模型token；`governance-execution.md`核Reviewer原权限不足、checker不判语义且不续未绑定继任。主对话自行重取关键原items/编排、当前终态和GitHub事实，详细取舍见`global-plan.md`。
 
@@ -211,7 +235,7 @@
 
 ## 实施判断与取舍
 
-要降低的是决策历史累积、管理者陷入证明开发、交接遗漏这三类负担；两例不足以证明错误全由长上下文引起。#1877–#1878先明确回归和软上限，完整循环后又暴露硬次数拆分收口的代价。#1882撤销次数限制并落实有限范围/独立依据；本轮进一步用压缩事件给本人短检查机会，把明确偏移后的动作限制与实际换任分开。具体执行只取current，不从历史工具能力推导带在途子链换任许可。
+要降低的是决策历史累积、管理者陷入证明开发、交接遗漏这三类负担；两例不足以证明错误全由长上下文引起。#1877–#1878先明确回归和软上限；#1882撤销次数限制并曾采用有限范围/独立续任，PR1886补本人压缩短查、安全返回与通知。#1889后出现到界续任审核，用户再次澄清后撤去该分支，周期到界直接交接。以下保留样本取舍，具体执行只取current。
 
 | 判断 | 具体取舍与依据 |
 |---|---|
