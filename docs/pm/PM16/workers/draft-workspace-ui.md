@@ -107,4 +107,8 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 后继 TLS 表单消费
 
-[#1880](inbound-tls-form.md)在同一local `texts.inbounds`增加已有VLESS/Hysteria2、Kind=tls的TLS16与证书6完整表单；身份/Kind只读，逐行数组/uint64/Keep-Set-Unset与原失效机制只回写明确局部差异。原Save/Compile/显式Push、其他表单/JSON/history/restore/Diff不改，入站side-filter与AllowInsecure=true原编译失败保持。实际独立证明/预备输入与生命周期取该任务，本旧合同与历史证据不扩大；REALITY/出站/Profile/ACME/文件分发仍后继。
+[#1880](inbound-tls-form.md)在同一local `texts.inbounds`增加已有VLESS/Hysteria2、Kind=tls的TLS16与证书6完整表单；身份/Kind只读，逐行数组/uint64/Keep-Set-Unset与原失效机制只回写明确局部差异。原Save/Compile/显式Push、其他表单/JSON/history/restore/Diff不改，入站side-filter与AllowInsecure=true原编译失败保持。实际独立证明/预备输入与生命周期取该任务，本旧合同与历史证据不扩大；REALITY九字段表单由下述#1889继续；中心生成/扩字段、出站/Profile/ACME/文件分发仍后继。
+
+## 当前 REALITY 表单消费
+
+[#1889](inbound-reality-form.md#pm-独立验收与交付)已增加同一local `texts.inbounds` 的已有VLESS/Kind=reality九字段表单。前四服务端成员沿原C15-F04输出、后五仅保存，Keep/Set/Unset/逐行string[]/隐藏私钥复用同源状态；原Save/Compile/显式Push和全部现表单/JSON/history/restore/Diff保持。PM独立新生产SPA/SQLite全九值表单Save、实际WAL500保local与状态、同库重开Compile及一条原网页Push亲验新ShortID/原合法身份可用、旧ShortID/错身份拒绝，保存编译零隐式SSH/Apply。真实链与prepared前提取本题合同，本旧workspace合同/历史证明不扩大；中心生成、REALITY扩字段、出站/Profile仍后继。

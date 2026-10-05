@@ -1,12 +1,18 @@
 # PM16 — Web Application & Operations UI
 
-## 当前任务：已有 VLESS/Hysteria2 入站 TLS 表单 #1880
+## 当前任务：已有 VLESS 入站 REALITY 九字段表单 #1889
 
-integrating PM `PM16-1880` 直属 `SUPERVISOR`，承接 [#1880](https://github.com/wcyws/xui/issues/1880) / [tracking #5](https://github.com/wcyws/xui/issues/5)。仅已有两 P0/`security.Kind=tls`，完整 TLS16 与证书6经常用/高级/列表表单编辑同local typed Draft，沿原Save/同库进程新页面重开/Compile与原网页显式Push改变实际TLS配置、保原合法身份新连接。身份/Kind只读，原side-filter与AllowInsecure true原Compile错误保持；原全部表单/JSON/history/restore/Diff保留，不扩REALITY、新建入站、出站/Profile/ACME/文件分发。完整交互、精确单写路径、Worker可运行材料与PM亲验关键路径见 [唯一任务](workers/inbound-tls-form.md)，执行见 [PLAN](PLAN.md)，实际源码取舍见 [Reference](REFERENCE_NOTES.md)。
+integrating PM `PM16-1889` 直属稳定 Role `SUPERVISOR`，承接 [#1889](https://github.com/wcyws/xui/issues/1889) / [tracking #5](https://github.com/wcyws/xui/issues/5)及[公开有限范围](https://github.com/wcyws/xui/issues/1403#issuecomment-5990886665)。明确选择当前 local 已有 VLESS/`security.Kind=reality`，编辑现存 Target、ServerNames、PrivateKey、ShortIDs、Fingerprint、ServerName、PublicKey、ShortID、SpiderX 九成员；前四原 renderer 用于入站，后五只存储。新表单提交到同 texts.inbounds，经原 Save/同库进程新页面重开/Compile和一条原网页显式 Push 证明 ShortIDs A→B、旧 A 拒绝、原合法身份新连接保持及错误身份拒绝。身份/Kind只读，原 JSON/全部表单/history/restore/Diff、side-filter和错误保持。完整输入操作、精确单写路径、Worker可运行材料和PM亲验见 [唯一任务](workers/inbound-reality-form.md)，步骤见 [PLAN](PLAN.md)，取舍见 [Reference](REFERENCE_NOTES.md)。
 
-首核actual原thread/turn/Sol-max/never-full、自有capi/sudo、assigned唯一branch/clean HEAD090eeded与fresh main、持久列表一致；完整版本在本题local preflight，已向上级status回执。现typed TLS provider已在原Compiler消费，缺口是UI；PM从真实provider/固定Reference自主冻结数组与证书操作、uint64及两P0保存编译/一条VLESS证书与协商实变证明，再提交并分配唯一detached Sol/high Worker。PM单写获准current/catalog并独占独立验收/唯一PR合并与Worker/本题资源收口，永久owner不变，无辅助agent。复用1865→1867有效结论，旧accepted角色/fixture/VM与其他独立目标保持；整能力及尾项完成才delivered，自然停止本段。
+首核 assigned `/work/xui/.worktrees/pm16-inbound-reality-form-1889` / 唯一 branch `codex/pm16-inbound-reality-form-1889`，clean HEAD/fresh main `231255924642b70b815699f307f0f82f9046a592`；实际 Sol/max、never/full、自有 capi/sudo及持久独立 thread/turn/列表匹配，已向上级 status 理解回执。原九字段 provider及固定 Reference 已实读，缺口是直接 UI 消费；本任实现/必要返修/独立真实链验收与文档/唯一PR/Worker/资源收口为完整有限结果。唯一 detached Sol/high Worker已正式create，actual非空turn、never/full及持久列表可见，启动/理解回执见 [#1889](https://github.com/wcyws/xui/issues/1889#issuecomment-5991041720)；PM单写获准current/catalog、独占Worker通信/返修/亲验/合并与终态收口，永久ownership不变，无辅助agent。所读版本/创建实际证据入口在任务Issue及本题local，不从旧快照推定交付。
 
-唯一同Role继任已完成理解回执、接管与旧PM精确归档读回，原Worker/thread/合同保持。原delivery756连续产品提交已集成，原Worker必要返修后以delivery762返回准确终包并自然final。PM独立diff/真实provider-consumer、受影响组件与正常生产构建通过；新嵌入SPA/真实SQLite两P0新表单Save、实际文件锁Save500保local/全表/schema/Node、同库进程新页面重开/Compile和AllowInsecure真失败/显式false恢复通过。一条原网页显式Push使固定官方Core证书A→B、TLS1.2→1.3，强制TLS1.2及错误身份拒绝、原合法身份新连接保持；Save/Compile零隐式SSH/Apply。预备Node/CA/路径/身份与system-manager隔离见[独立验收](workers/inbound-tls-form.md#pm-独立验收与交付)，唯一PR/Git/Worker和全资源最终事实取#1880终包。用户[2026-10-05原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)要求停止新任务，只收敛本1880及必要尾项后由Supervisor显式暂停；当前不提前pause，完成后不选下一能力。本继任首次压缩事实已保全，用户本轮明确特批“无需交接，持续收敛”，仅本轮适用，不改永久规则。具体授权、已核结果和剩余动作见 [原任务](workers/inbound-tls-form.md#正式继任与本轮停止位置)。
+完整九字段表单已接同一local文本，PM独立核产品diff、六项受影响公共组件、typecheck及正常production build，并亲跑新嵌入SPA/14生产migrations/SQLite：全九值新表单输入→原Save真实WAL锁500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push。官方Core的新ShortID B配原合法UUID取得VLESS专属marker，旧A及B配错UUID均拒绝；前四入站输出、后五仅存储，保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持。实际证据与prepared边界见 [独立验收](workers/inbound-reality-form.md#pm-独立验收与交付)，唯一PR/Worker/资源尾项取#1889终包，不预写合并或归档事实。
+
+密钥默认隐藏，日志/公开证据不含私钥。中心密钥/ShortID生成、后端扩字段/出站/Profile与其他独立目标仍后继；prepared Node/key/TLS target/身份及system-manager隔离只作本题前提。所有旧Role/fixture/VM和独立owner保持，只用本题新隔离资源；完整能力和必要尾项完成才delivered，PM原树留Supervisor。
+
+## 已交已有 VLESS/Hysteria2 入站 TLS 表单 #1880
+
+[#1880](https://github.com/wcyws/xui/issues/1880) / [PR #1881](https://github.com/wcyws/xui/pull/1881)及原PM/Worker、资源尾项已全部闭合，见[Supervisor最终收口](https://github.com/wcyws/xui/issues/1403#issuecomment-5987455127)。已有两P0/Kind=tls完整TLS16与证书6常用/高级/列表表单沿同local/Save/重开/Compile/原显式Push；身份/Kind只读，原side-filter与AllowInsecure=true可Save而真实Compile失败、显式false恢复保持。PM已独立正常嵌入SPA/SQLite两P0新表单保存、实际WAL文件锁500保local/全表、解除后恢复、同库重开/Compile及一条真实Push→官方Core证书A→B/TLS1.2→1.3与版本/身份正负控。完整有效合同及预备Node/CA/路径/身份/system-manager隔离取 [原任务](workers/inbound-tls-form.md#pm-独立验收与交付)，不重做已验结果或恢复accepted Role。旧轮停派/压缩特批仅留原任务证据，不覆盖#1889新指派；REALITY九字段后继取上方当前任务，出站/Profile/ACME/文件分发仍未交。
 
 ## 已交已有 Hysteria2 传输与 masquerade 表单 #1867
 

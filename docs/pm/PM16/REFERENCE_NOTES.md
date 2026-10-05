@@ -1,5 +1,15 @@
 # PM16 表单 Reference
 
+## 已有 VLESS 入站 REALITY 九字段表单 #1889
+
+PM实核共享只读干净checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`，实际读3x-ui `frontend/src/pages/inbounds/form/security/reality.tsx`及`frontend/src/schemas/protocols/security/reality.ts`，Core `infra/conf/transport_security.go`完整REALITYConfig/Build。文件SHA256及来源版本在本题local `preflight/facts.json`，Worker须自己实读适用源码。
+
+采用服务端Target/ServerNames/PrivateKey/ShortIDs与客户端Fingerprint/ServerName/PublicKey/ShortID/SpiderX分组，保原string[]而用逐行明确输入。复用原Keep/Set/Unset、lossless文本及pending/remount；私钥原值摘要隐藏、Set密码输入。拒绝扫描/生成、默认fingerprint/spiderX、trim/逗号拆分、legacy dest兼容、ML-DSA/version/fallback limits和更多字段/依赖。XUI真实九成员是无JSON tag的Go载体，入站C15-F04只输出前四，后五仅保存；不能照搬面板client settings布局或Core额外surface。
+
+原Core Build区分server与client，target/key/serverNames/shortIds须已有合法输入；先核新隔离target/官方连接，选ShortIDs A→B与新旧参数/身份连接证明原Push生效。prepared key/target/TLS/Node/Client不是中心生成、Bootstrap、hostsystemd或公网target可靠性交付。local词法保真与typed DB零值规范化/renderer omitempty明确区分，完整合同与结束点见 [本题](workers/inbound-reality-form.md)。
+
+Worker在相同固定Reference独立实读并先验证真实前置：官方26.7.28的x25519公钥标签实际为`Password (PublicKey)`；原OpenSSL target未完成有效握手，改用本题新Go TLS1.3/X25519 target与ECDSA P256证书、SNI `front.reality.test`。官方Freedom默认loopback限制用仅允许本题marker地址/端口的预备规则解决；不更改产品provider。合法身份取得VLESS专属marker，错误ShortID/UUID不能取得，普通fallback TLS不计成功。浏览器长TMPDIR的Unix socket失败改用指向本题目录的存活`/proc/<pid>/fd/<fd>`短别名，物理资源仍在本题local。失败、纠正与正常关闭留Worker notes和运行材料；PM独立新run沿正常网页Save/Compile/Push亲验通过。
+
 ## 已有 VLESS/Hysteria2 入站 TLS 表单 #1880
 
 PM实核共享只读干净checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际读3x-ui `frontend/src/pages/inbounds/form/security/tls.tsx`、`schemas/protocols/security/tls.ts`，Core `infra/conf/transport_security.go` 的TLSConfig/TLSCertConfig/Build。文件SHA256在本题local `preflight/reference-read.json`。现XUI保存载体是15个Go-cased成员和Certificates，证书6个JSON-tag成员，ocspStapling为uint64；PinnedPeerCertSHA256是string，不能照搬面板string[]。
