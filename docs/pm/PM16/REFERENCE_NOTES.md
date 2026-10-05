@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 VLESS/Hysteria2 入站 TLS 表单 #1880
+
+PM实核共享只读干净checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`；实际读3x-ui `frontend/src/pages/inbounds/form/security/tls.tsx`、`schemas/protocols/security/tls.ts`，Core `infra/conf/transport_security.go` 的TLSConfig/TLSCertConfig/Build。文件SHA256在本题local `preflight/reference-read.json`。现XUI保存载体是15个Go-cased成员和Certificates，证书6个JSON-tag成员，ocspStapling为uint64；PinnedPeerCertSHA256是string，不能照搬面板string[]。
+
+采用常用/高级/证书列表分组、显式条目增减，复用现lossless及Keep/Set/Unset；字符串数组逐行原样保空/重复/顺序，Certificates默认Keep、Use复用或从absent/null建空列表、Unset明确删键，Add只建空条目，不seed。uint64用BigInt范围/LosslessNumber写；普通版本/组合留原provider。拒绝面板默认ALPN/min-max/证书seed、trim/分隔符转换/枚举缩减、inline PEM、自动获取/生成证书或ECH、MasterKeyLog/ECH sockopt、新依赖及普通JSON重建。
+
+原C15-F03共同输出ALPN/min-max/cipher/session/curves，入站另输出证书/rejectUnknownSni/echServerKeys；ServerName/Fingerprint/DisableSystemRoot/pin/name/ECHConfigList六字段仅出站输出，表单保存但明确入站不生效。AllowInsecure true原typed Compile失败/零产物，false不输出旧键；不得禁保存、代填pin/name或放宽认证。证书路径是预备目标Node文件，表单不签发/上传/分发；ECH值正常编辑保存且不公开日志/评论/截图。local未编辑presence/数字token保持；Go scalar零值与证书omitempty的保存规范化如实区分。完整合同和一条VLESS证书A→B/TLS1.2→1.3最小应用证明见 [本题](workers/inbound-tls-form.md)，不重跑旧TLS/协议矩阵。
+
 ## 已有 Hysteria2 传输与 masquerade 表单 #1867
 
 PM 实核共享 checkout 干净只读：`MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`。实际读 3x-ui `frontend/src/pages/inbounds/form/protocols/hysteria.tsx`、`schemas/protocols/stream/hysteria.ts`、`components/form/HeaderMapEditor.tsx`；Core `infra/conf/transport_method.go` 的完整 Masquerade/HysteriaConfig/Build、`transport/internet/hysteria/hub.go` 的 Listen/ServeHTTP/AuthHTTP/StreamDispatcher。文件 SHA256与版本证据保于本题 `.local/read-reference-catalog.json`。

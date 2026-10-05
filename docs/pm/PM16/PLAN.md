@@ -1,11 +1,11 @@
-# 已有 Hysteria2 传输与 masquerade 表单 — #1867
+# 已有 VLESS/Hysteria2 入站 TLS 表单 — #1880
 
-目标：已有 Hysteria2/Hysteria timeout 与完整八字段表单 → 同 local typed Draft → 原 Save/同库进程新页面重开 → Compile → 原网页显式 Push → HTTP/3 status/header/body 真变化且原合法身份新隧道保持、错误身份无隧道。完整合同取 [唯一任务](workers/hysteria-inbound-form.md)，真实依据取 [Reference](REFERENCE_NOTES.md)。
+目标：已有两P0/Kind=tls完整TLS16与证书6表单 → 同local typed Draft → 原Save/同库进程新页面重开 → Compile → 一条原网页显式Push → 证书B/TLS1.3实际生效、TLS1.2负控失败，原合法身份新连接保持且错误身份拒绝。完整合同取 [唯一任务](workers/inbound-tls-form.md)，真实依据取 [Reference](REFERENCE_NOTES.md)。
 
-PM 已完整读取 assignment/current/适用合同和真实 Reference/provider，actual 原 thread/首 turn/Sol-max/never-full、自有 capi/原箱/assigned 唯一 branch/基线/干净状态与持久列表匹配，首 status 已报告。冻结对象保持/使用对象/移除与字段 Keep/Set/Unset；Version 按真实值只读，timeout0不回写默认，无普通技术 blocker 或新增审批。PM 从冻结文档提交分配唯一 detached Worker，用 Sol/high 返回连续产品提交与公共交互/build 最小证据；PM 串行写必要领域 current/catalog，无辅助 agent。
+PM已完整读assignment及指定启动链/current/安全矩阵/原Save-Compile合同、真实provider与固定Reference；实际Sol/max、never/full、自有capi/sudo、assigned唯一branch/基线/持久thread-list匹配。首核和所读版本在本题local preflight并已status回执。先冻结逐行字符串数组、Certificates Keep/Use/Unset及明确条目增减、成员Keep/Set/Unset和uint64，再提交本树并分配唯一detached Sol/high Worker；无辅助agent。
 
-Worker 首次真实 consumer 集成用 checkpoint，PM 独立新 production executable嵌入 SPA/真实 SQLite 用新表单、原 Save/实际 SQL500保local/同库重开/Compile及原显式 Push 实证HTTP3/原认证；只证明完整字段表达/presence与一条实际应用链，不重跑 #1865 mode矩阵、旧 fixture/VM 或独立 #1856文档。PM 能力集成 checkpoint后无 blocker直接继续唯一产品 PR review/merge、同PR current/catalog、Worker自然 final/accept/archive精确读回与全部新资源 manifest/bundle/normal回收；全部尾项完成才PM delivered/natural final，精确Git/Role/资源事实落 #1867，PM原assigned树留Supervisor。
+Worker承担完整表单/同源接线、受影响公共组件与正常build，以及本题local中可供PM运行的正常executable嵌入SPA/SQLite/browser/真实Node关键链材料。首集成checkpoint后继续。PM只做获准current/catalog和独立集成判断；只等Worker时自然结束turn，由重要事件接续，不长wait或开新目标。
 
-原基础/XHTTP/XMUX/WS/gRPC/JSON/history/restore/Diff保持，不改API/backend/身份/Binding/政策账本/TLS/security/Profile/文件分发/出站。全部新attempt/DB/cache/bundle/空目录/raw link保全，旧shared/local/ref/c002/1498/VM/H-R及维护任务保持。其他完整协议、传输、安全、出站/Profile仍后继，无本题获准未完成债或业务删除授权。
+PM在fixed产品代码独立读diff/provider/consumer并亲验两P0新表单Save/实际保存失败保local/同库进程新页面重开/Compile，AllowInsecure=true原真实失败及表单显式false恢复，一条原显式Push→真实SSH-SFTP/CLI-UDS/Agent/固定官方Core证书与TLS版本变化。Save/Compile零隐式SSH-Apply、原身份/Binding/A-B/账本历史/旧Bundle保持；预备Node/TLS/CA/身份及system-manager隔离如实披露。必要证据充分即收口，不重跑1865→1867旧矩阵/fixture/VM。
 
-PM已集成唯一Worker连续产品提交并独立核八条产品路径；Hysteria/XrayPage/XHTTP-XMUX/WS-gRPC组件、正常production build与上述新表单生产SQLite/HTTP3/原认证链全部通过，fixed tested code及完整证据见任务独立终验。current/catalog只更新C29-F04/F05与该consumer的实际边界，原ownership/direct edges保持。精确唯一PR与Worker/Git/全资源收口取1867最终包，不将交付摘要或turn结束视作PM验收。
+能力集成checkpoint无blocker继续同唯一产品PR的current/catalog、exact-head review/merge、Issue/tracking、Worker自然final→accept→精确archive/list读回和全部本题资源manifest/bundle/normal回收。永久owner与未变调用边保持；PM原assigned树留Supervisor。整个能力和尾项完成才PM delivered/natural final，不扩REALITY/新建入站/出站/Profile/ACME/文件分发，无本题获准债或业务删除授权。
