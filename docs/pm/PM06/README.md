@@ -10,6 +10,8 @@ PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 N
 
 [PM16 #1867](../PM16/workers/hysteria-inbound-form.md#pm-独立验收与交付)新增已有Hysteria2/Hysteria timeout与完整masquerade八字段表单消费此已交typed provider；真实Version只读、对象/成员presence保持，同local→原Save/重开/Compile/显式Push不改。PM16独立新生产嵌入SPA/SQLite从新表单输入全部字段、实际SQL500保local、同库重开/Compile及一条原网页Push实证HTTP3新status/header/body与原合法身份新隧道保持、错误身份拒绝，保存零隐式SSH/Apply。本provider/认证/ownership不变，旧1865运行树不重验；专用认证/TLS/Profile/文件分发/出站仍后继。
 
+[PM16 #1880](../PM16/workers/inbound-tls-form.md)给原C15-F02/F03增加已有VLESS/Hysteria2 TLS16/证书6完整表单consumer，沿同local/Save/重开/Compile/原显式Push；provider/wire/ownership不变。六出站专属字段仅保存，AllowInsecure=true仍可保存并真实编译失败，显式false恢复；证书文件为预备Node路径，不签发/分发。实际独立生产证明及身份/策略保持边界取该任务，旧provider/1865矩阵不重验；REALITY/出站/Profile/ACME仍后继。
+
 ## 已交完整 XHTTP 入站 #1859
 
 新 integrating PM `PM06-1859` 承接 [#1859](https://github.com/wcyws/xui/issues/1859) / [tracking #298](https://github.com/wcyws/xui/issues/298)，直属 `SUPERVISOR`。完整字段通过现有 typed Draft 保存/重开、Compile 和用户原显式 Push 到固定官方 Core；不是仅 Mode renderer 或新表单任务。技术冻结与唯一 Worker/路径见 [任务](workers/xhttp-inbound-fields.md)，接续步骤见 [PLAN](PLAN.md)，实际 Reference 见 [说明](REFERENCE_NOTES.md)。完整 27 字段、唯一 XMUX 与原保存/重开/Compile/显式 Push 已通过 PM 独立生产验收，实际连接与边界见 [终验证据](workers/xhttp-inbound-fields.md#pm-独立验收与交付)。唯一产品 PR/Git/Role 尾项取 #1859 终包。

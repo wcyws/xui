@@ -104,3 +104,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 后继 Hysteria 表单消费
 
 [#1867](hysteria-inbound-form.md#pm-独立验收与交付)在同一local `texts.inbounds`增加已有Hysteria2/Hysteria timeout与完整Masquerade八字段，实际Version只读、对象/成员presence与数字token保持。原本表单/JSON/history/restore/Diff和原Save/Compile/显式Push不改；PM独立新生产SPA/SQLite的新表单保存/失败保输入/同库重开/Compile与一条原网页Push→真实HTTP3 status/header/body和原合法/错误身份新连接通过。原合同/ownership与历史证据保持，专用认证/TLS/Profile/文件分发/出站仍后继。
+
+## 后继 TLS 表单消费
+
+[#1880](inbound-tls-form.md)在同一local `texts.inbounds`增加已有VLESS/Hysteria2、Kind=tls的TLS16与证书6完整表单；身份/Kind只读，逐行数组/uint64/Keep-Set-Unset与原失效机制只回写明确局部差异。原Save/Compile/显式Push、其他表单/JSON/history/restore/Diff不改，入站side-filter与AllowInsecure=true原编译失败保持。实际独立证明/预备输入与生命周期取该任务，本旧合同与历史证据不扩大；REALITY/出站/Profile/ACME/文件分发仍后继。
