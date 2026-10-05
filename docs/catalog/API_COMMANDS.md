@@ -98,6 +98,12 @@
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
 
+### C15-F05 附属 REALITY 配对生成 HTTP（#1892）
+
+新授权 **bodyless POST `/api/v1/security/reality/keypair`**，无Node/target/seed/选项输入；HTTP200 common envelope的data精确`private_key/public_key`两字符串、32字节Raw URL Base64/43字符无填充，`Cache-Control: no-store`。缺generator503 UNAVAILABLE、生成失败500 INTERNAL_ERROR且无配对数据，沿原request_id与cause。C00-F04仅绑定真实security.GenerateRealityKeyPair函数，C02-F01注册附属handler，route count39→40；无新Function ID/DB/SSH/保存或应用。
+
+现C29-F05经ApiClient.generateRealityKeyPair(signal?)显式消费，仅当前有效表单PrivateKey/PublicKey编辑置Set；取消/手改/目标/text/pending/Node/API失效与迟到响应保输入。原Submit/local、Save、同库Compile和显式Push独立；无ShortID/扫描/自动SavePush。完整新增HTTP/表单/材料及PM亲验合同在 [PM06唯一task](../pm/PM06/workers/reality-keypair-form.md)，当前冻结实施；旧#1889零HTTP说明不冒称覆盖本题。
+
 ### Client/Binding网页消费与C02-F30冻结（#1801）
 
 C29-F08 `/clients`本次子集消费既有C02-F26 POST与C02-F27按ID GET；Create body的六字段`id/name/email/vless_uuid/hy2_auth/xray_user_stat_identity`均由用户明确填写、原字符串保持，成功200返回六字段及`created_at/updated_at`，重复ID/统计身份真实409。GET无body，缺Client404；已有Create未知字段/decoder接受规则保持。Node list C02-F08只读七字段供Node选择；Draft GET C02-F17提供已保存入站和该Client的独立Binding视图，后者不含凭据且非编译快照。

@@ -1,12 +1,10 @@
 # PM06 当前能力计划
 
-本轮目标 [#1865](https://github.com/wcyws/xui/issues/1865)，tracking [#298](https://github.com/wcyws/xui/issues/298)：已有 Hysteria2 入站 typed masquerade 经原 JSON 工作区保存、同库重开、Compile 与网页显式 Push 到固定官方 Core，实际 HTTP/3 响应变化且原合法身份隧道保持。完整指派在 `/work/xui/.local/supervisor-hysteria-masquerade-20261004/assignment.md`；精确技术合同与路径在 [唯一任务](workers/hysteria-inbound-masquerade.md)。
+本任唯一目标 [#1892](https://github.com/wcyws/xui/issues/1892)，tracking [#298](https://github.com/wcyws/xui/issues/298)：中心生成匹配REALITY私钥/公钥，经新增真实HTTP进入当前已有VLESS/REALITY表单双字段，沿原Submit/local、Save、同库进程新页面重开、Compile、原网页显式Push到官方Core，证明对应公钥新连接可用、不匹配公钥拒绝。正式范围在原Issue和本任assignment，精确技术/路径/材料见 [唯一任务](workers/reality-keypair-form.md)。
 
-1. 核实际 Reference、持久 provider 与直接 consumer，冻结 field/side/presence 和最小证明，向 SUPERVISOR 报范围 checkpoint。
-2. 唯一正式 Worker 在 detached 树交付 typed masquerade/必要 clone/renderer 与真实同库保存重开编译集成；首次真实集成 report checkpoint，正常完成后 delivered 并自然 final。PM 同时集成授权 current/catalog，并准备全新生产入口证明。
-3. PM 对 fixed head 独立复核与亲验正常 Controller 嵌入 SPA 的原 JSON 保存、重开、Compile、原网页显式 Push，实际 HTTP/3 默认/file/proxy/string 与合法身份隧道/错误身份拒绝；能力 checkpoint 后无阻塞继续唯一产品 PR 合并。
-4. 完成任务 Issue/tracking、Worker 自然终态/final、accept、精确归档读回；全部新资源逐项保全后正常回收 Worker 干净树。整个能力和尾项完成才向 SUPERVISOR delivered；PM assigned 树留给 SUPERVISOR。
+1. 完整核新任授权、当前合同/实际Reference/provider-consumer，原位冻结新HTTP/表单失效及必要可运行材料，更新本README/PLAN与consumer边界，向SUPERVISOR报范围checkpoint。
+2. 从含冻结task的提交分配唯一detached Worker，Sol/xhigh；先验真实生成→生产API→官方配对连接这一最不确定链，再交完整provider/HTTP/Web和最小可运行材料。PM单写获准current/catalog，Worker首次真实集成checkpoint回PM。
+3. PM读fixed diff/实际装配/consumer和材料断言，亲跑正常嵌入SPA/新SQLite的生成两字段→原Submit/Save→同DB重开/Compile→原网页显式Push/官方Core新配对正控与不匹配公钥负控；新增失败/取消/失效保编辑只取必要证据，旧SQL500/九字段/身份/TLS/协议矩阵不重跑。能力checkpoint后无明确阻塞继续唯一产品PR review/merge。
+4. 收口原Issue/tracking/下游、Worker自然final/独立accept/精确archive原服务列表读回/远端head与全本题资源，整能力和必要尾项完成才PM delivered并自然final。PM assigned树交SUPERVISOR最后核验回收；按[本轮用户原文](../../archive/2026-10-05_USER_PM_RETURN_MANUAL_HANDOFF.md)停止新增目标/额外Role/自动继任，Supervisor完成其收口后提供手动交接提示词。未完安全返回用decision交清剩余项，不提前delivered/accept。
 
-普通技术由 PM/Worker 按职责自主完成，冲突原位修正；只有真实超目标/ownership、关键业务取舍或未授权业务删除沿原链上报。原认证/资格/策略/账本保持，专用表单、出站、TLS/Profile、文件分发与所有旧任务/fixture/VM不进入本计划。当前有效合同已冻结，执行与尾项的真实状态只取 #1865；#1859/#1861/#1863 已结束，不重做。
-
-完整 typed 实现、真实同库集成和 PM 独立新生产终验已通过；正常原网页保存/重开/Compile/显式Push到官方Core的全部HTTP3模式及合法/错误身份新隧道证据见 [任务验收](workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)。本计划保留责任顺序，唯一PR与Worker/Git/全资源最终收口状态只取原Issue，后续不按上述已验步骤重派。
+本周期沿原目标实现/返修/亲验及必要收口，不按小PR或压缩重建任务、不延伸新目标。普通技术自主，关键业务/未授权删除或超路径才沿原链处理。#1865/#1880/#1889旧accepted Role和保全资源、所有独立owner不接管。本题无ShortID/target扫描/扩字段/出站/Profile/Bootstrap，无自动Save/Push，无业务删除授权或获准未完成债。只等Worker且无独立工作自然结束turn，重要事件接续；Zcode本能力留Codex，不拆队列。

@@ -14,6 +14,12 @@ Worker 初始 `gpt-6.1-sol/high`、never/full：现有字段控件、lossless ca
 
 旧 [TLS 任务](inbound-tls-form.md#当前值与表单操作)只取公共状态/组件 consumer 语义；#1880 已全闭合，不恢复旧 Role、停派/压缩例外或重做 TLS 证明。其他历史只按本题接口问题定位，不递归读取验收流水。
 
+## 当前生成 consumer：#1892
+
+本#1889已交九字段表单的后继 [PM06 #1892](../../PM06/workers/reality-keypair-form.md)由本任Supervisor正式授权新增中心配对HTTP及现表单双字段消费，完整技术/失效/材料与亲验合同在该task。当前为冻结实施；新增bodyless POST `/api/v1/security/reality/keypair`只生成匹配私钥/公钥，在有效表单把两项编辑改为Set；原Submit/local/Save/Compile/显式Push与side-filter保持，失败/取消/目标或文本/pending/Node/API变化后迟到响应保原编辑与新目标。
+
+以下“无HTTP/无生成”“预备key”及原验证只描述#1889历史交付边界；当前consumer以#1892新增合同补充，旧产品/SQL500/九字段/身份矩阵不重验。永久owner不变，无ShortID/target扫描/扩字段/出站/Profile或自动Save/Push。
+
 ## 输入、操作与状态
 
 唯一输入为 C29-F04 当前 `texts.inbounds`，props 沿现 editor 的 `inboundsText/disabled/onSubmit` 形状；输出 callback 只返回新 local 文本，无 HTTP。候选仅当前已有 `protocol=vless`、`security.Kind=reality`；用户先明确选择再打开。选中 `security`/`Reality` 必须是对象，必要 JSON/数组行/id/tag/protocol 形状失败保原文本并提示，禁止猜转换/补 arm。id、tag、protocol、transport.Kind、security.Kind 按实际只读；不修 transport/security 组合、不切 Kind。原后端矩阵仍允许 VLESS RAW/XHTTP/gRPC + REALITY，WS 等原非法组合保真实后端错误。

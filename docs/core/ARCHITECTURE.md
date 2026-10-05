@@ -97,6 +97,8 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
+[#1892 中心REALITY配对生成](../pm/PM06/workers/reality-keypair-form.md)冻结新附属bodyless POST：BuildController仅注入无输入的真实security X25519函数，BuildRouter注册HTTP/no-store Result；既有ApiClient→当前REALITY表单只更新PrivateKey/PublicKey编辑。原Submit/local→Save→同库CompileFrozen/IR/renderer→原显式Push仍唯一配置路径，生成不保存或应用，PublicKey只存储而不输出为服务端wire。当前为冻结实施；真实配对与失效隔离证据由本PM亲验，不把旧#1889零HTTP边界当本題合同，永久ownership不变。
+
 [#1865 Hysteria2 入站 masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)沿同一生成路径：原 `InboundConfig.Transport.Hysteria.Masquerade` 保存八字段 typed pointer/presence → 同库 GET/CompileFrozen → BuildNodeIR/C12-F10 深拷贝 → 完整 C14-F08/C17-F02 → 原显式 Push 的同次 Frozen/revision/Bundle → 官方 Core。未配置保持原两字段与404，timeout0只在输出变60；非nil出站masquerade明确错误。认证独立沿原 PM04 GlobalClient/Binding→settings.clients/validator，不新增transport.Auth。PM独立正常嵌入SPA/SQLite证明原JSON Save/失败保输入/同库新页面重开/Compile零隐式SSH与HTTP3 string/file/proxy/default的实际Push变化，合法身份隧道保持、错误身份拒绝。file目标目录、proxy实际上游、TLS及本地探针精确Freedom规则为披露的预备输入；system-manager只隔离宿主命令；本provider不含表单，后继1867消费见下文，出站、TLS/Profile或文件分发仍后继。
 
 完整 XHTTP 入站字段在 [#1859](../pm/PM06/workers/xhttp-inbound-fields.md)沿同一条路径接入：原 `InboundConfig.Transport.XHTTP` 保存 typed 可选字段及 integer/range scalar，同级 `XMUX` 保持唯一来源；Save/GET/CompileFrozen→BuildNodeIR→VLESS typed carrier→完整 RenderXHTTPSettings→CompileInbounds 合成原 XMUX，不再只重组 mode。入站和共享 renderer 保 authored 字段，官方客户端专用值仅声明存储/输出边界，不在入站伪称服务器消费；不按 side/mode 静默删值或回写 Core 默认。原显式 Push 冻结同次产物并创建新 revision，保存/编译仍与应用分开。PM 已独立验证正常嵌入 SPA/同库重开/原 Push 与官方 Core 实际连接、现代 placement/padding 的正负控；保存零隐式 SSH，整体成功才推进 applied。精确证明及 system-manager 隔离前提取任务，不扩完整出站 XHTTP/Relay、DownloadSettings 或新 Web 表单。
