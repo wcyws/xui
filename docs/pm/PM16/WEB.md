@@ -232,6 +232,23 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+[PM16 #1889](workers/inbound-reality-form.md) freezes the existing VLESS/REALITY
+nine-member editor on this same local `texts.inbounds`; implementation and PM
+acceptance are pending. Target, ServerNames, PrivateKey and ShortIDs are server
+fields. Fingerprint, ServerName, PublicKey, ShortID and SpiderX are stored fields
+that do not take effect on an inbound. Keep/Set/Unset and explicit string rows
+preserve untouched presence, numeric tokens and array order; PrivateKey uses a
+hidden original summary and password input. Identity and Kind values are
+read-only, and the existing remount/pending guards isolate stale edits. Submit
+only returns local differences via editGroup; the original Save, saved-data
+Compile and explicit Push own persistence and application. No new API, backend
+fields, generation, scanning or final Core JSON path is introduced. The task
+requires normal embedded-SPA/SQLite Save/failure/reopen/Compile and one original
+browser Push with new ShortID accepted, old ShortID rejected and original legal
+Client identity retained. Prepared key/target/Node/identity and isolated service
+commands are prerequisites; they do not deliver central generation, Bootstrap,
+host systemd or public target reliability.
+
 [PM16 #1880](workers/inbound-tls-form.md) adds the existing VLESS/Hysteria2
 TLS editor to this same local `texts.inbounds`. Identity, protocol and both Kind
 values remain read-only. Fifteen scalar/array members plus Certificates use the
@@ -257,7 +274,9 @@ original explicit browser Push through real SSH/SFTP/CLI/UDS/Agent to official
 Core changes certificate A to B and TLS1.2 to1.3. Forced TLS1.2 and wrong identity
 fail; a new connection with the original legal identity succeeds. Save/Compile
 sends no implicit SSH/Apply. All existing forms/JSON/history/restore/Diff remain;
-REALITY, outbound, Profile, ACME and file distribution remain separate goals.
+The REALITY nine-member form is the current #1889 task; expanded REALITY fields,
+central key generation, outbound, Profile, ACME and file distribution remain
+separate goals.
 Prepared Node/CA/certificate paths/identity and isolated system-manager commands
 are disclosed in the linked task.
 

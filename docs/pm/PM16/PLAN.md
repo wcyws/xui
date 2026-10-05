@@ -4,7 +4,7 @@
 
 首核已完成：实际Sol/max、never/full、自有capi/sudo、assigned唯一branch/clean基线/fresh main、原thread/turn/持久列表与消息箱绑定相符；完整assignment同文SHA256匹配。按唯一启动链、适用PRODUCT/框架/完整C29-F04/F05和Draft保存编译/C15-F02/F04合同、真实provider及固定Reference完成范围判断，首status已回直属Supervisor。1880全闭合，不复活旧停派/压缩特批或旧Role/fixture/VM。
 
-当前冻结 Keep/Set/Unset、逐行string[]、服务端四字段与仅存储五字段分组、私钥隐藏和原local/pending失效机制。提交本树文档后分配唯一detached Worker、正式create并核实际Sol/high/never-full、thread/非空turn/可见/启动理解回执；Worker返回连续产品commits与本题local可运行材料，不另建branch/PR。能力冻结checkpoint不等审批。
+当前冻结 Keep/Set/Unset、逐行string[]、服务端四字段与仅存储五字段分组、私钥隐藏和原local/pending失效机制。合同已发布4e392c0f并分配唯一detached Worker，正式create结果与实际Sol/high/never-full、thread/非空turn/持久列表已核，Worker首核理解待回；Worker返回连续产品commits与本题local可运行材料，不另建branch/PR。能力冻结checkpoint不等审批。
 
 Worker先核最不确定的本题新隔离REALITY target/key/官方新连接前提，再完成九字段表单/同源接线、受影响公共组件/typecheck/production build、正常executable嵌入SPA/SQLite/browser/原Push真实SSH-SFTP/CLI-UDS/Agent/官方Core的最小材料与资源清单。首真实集成checkpoint后继续授权工作；原假设反证直接给PM处理，不将失败前提写成功。PM单写获准current/catalog，产品与文档同唯一PR；只等Worker时自然结束turn，由重要事件接续。
 

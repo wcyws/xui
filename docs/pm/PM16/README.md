@@ -4,9 +4,9 @@
 
 integrating PM `PM16-1889` 直属稳定 Role `SUPERVISOR`，承接 [#1889](https://github.com/wcyws/xui/issues/1889) / [tracking #5](https://github.com/wcyws/xui/issues/5)及[公开有限范围](https://github.com/wcyws/xui/issues/1403#issuecomment-5990886665)。明确选择当前 local 已有 VLESS/`security.Kind=reality`，编辑现存 Target、ServerNames、PrivateKey、ShortIDs、Fingerprint、ServerName、PublicKey、ShortID、SpiderX 九成员；前四原 renderer 用于入站，后五只存储。新表单提交到同 texts.inbounds，经原 Save/同库进程新页面重开/Compile和一条原网页显式 Push 证明 ShortIDs A→B、旧 A 拒绝、原合法身份新连接保持及错误身份拒绝。身份/Kind只读，原 JSON/全部表单/history/restore/Diff、side-filter和错误保持。完整输入操作、精确单写路径、Worker可运行材料和PM亲验见 [唯一任务](workers/inbound-reality-form.md)，步骤见 [PLAN](PLAN.md)，取舍见 [Reference](REFERENCE_NOTES.md)。
 
-首核 assigned `/work/xui/.worktrees/pm16-inbound-reality-form-1889` / 唯一 branch `codex/pm16-inbound-reality-form-1889`，clean HEAD/fresh main `231255924642b70b815699f307f0f82f9046a592`；实际 Sol/max、never/full、自有 capi/sudo及持久独立 thread/turn/列表匹配，已向上级 status 理解回执。原九字段 provider及固定 Reference 已实读，缺口是直接 UI 消费；本任实现/必要返修/独立真实链验收与文档/唯一PR/Worker/资源收口为完整有限结果。唯一 detached Sol/high Worker将由PM正式create并核启动；PM单写获准current/catalog、独占Worker通信/返修/亲验/合并与终态收口，永久ownership不变，无辅助agent。所读版本/创建实际证据入口在任务Issue及本题local，不从旧快照推定交付。
+首核 assigned `/work/xui/.worktrees/pm16-inbound-reality-form-1889` / 唯一 branch `codex/pm16-inbound-reality-form-1889`，clean HEAD/fresh main `231255924642b70b815699f307f0f82f9046a592`；实际 Sol/max、never/full、自有 capi/sudo及持久独立 thread/turn/列表匹配，已向上级 status 理解回执。原九字段 provider及固定 Reference 已实读，缺口是直接 UI 消费；本任实现/必要返修/独立真实链验收与文档/唯一PR/Worker/资源收口为完整有限结果。唯一 detached Sol/high Worker已正式create，actual非空turn、never/full及持久列表可见，启动/理解回执见 [#1889](https://github.com/wcyws/xui/issues/1889#issuecomment-5991041720)；PM单写获准current/catalog、独占Worker通信/返修/亲验/合并与终态收口，永久ownership不变，无辅助agent。所读版本/创建实际证据入口在任务Issue及本题local，不从旧快照推定交付。
 
-当前处于能力冻结，尚未实现或验收。正常Save与编译不SSH/Apply，只有原显式Push应用；密钥默认隐藏，日志/公开证据不含私钥。中心密钥/ShortID生成、后端扩字段/出站/Profile与其他独立目标仍后继，不用prepared输入冒称交付。所有旧Role/fixture/VM和独立owner保持，只用本题新隔离资源；只等Worker时自然结束turn，由重要事件接续，完整能力和必要尾项完成才delivered，PM原树留Supervisor。
+当前能力已冻结并进入唯一Worker实现，尚未完成产品验收。正常Save与编译不SSH/Apply，只有原显式Push应用；密钥默认隐藏，日志/公开证据不含私钥。中心密钥/ShortID生成、后端扩字段/出站/Profile与其他独立目标仍后继，不用prepared输入冒称交付。所有旧Role/fixture/VM和独立owner保持，只用本题新隔离资源；只等Worker时自然结束turn，由重要事件接续，完整能力和必要尾项完成才delivered，PM原树留Supervisor。
 
 ## 已交已有 VLESS/Hysteria2 入站 TLS 表单 #1880
 

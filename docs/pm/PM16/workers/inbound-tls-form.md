@@ -160,3 +160,7 @@ Worker最终回归：message `756` / notification `rm-067b807de19a4b9094d145dc5f
 全部实际新Controller/Core/Agent/SSH/browser已正常停止；PM顺序核本题run进程与openfd空，首次并发只读验库产生的临时fd观察保留且随后排空，不把该观察当服务遗留。原Worker/current/PR/Git/资源最终事实取#1880/tracking5终包，不预写未完成accept/archive/merge。证据根为本题local：`proof/pm-ui-checks.json`、`pm-independent-review.json`、`pm-production-start.json`、`pm-production-result.json`、`pm-production-verified.json`、`pm-production-01.log`、`pm-runtime-after-inspection.json`；新run中的production/browser/network/save-failure/typed-error及private输入全部保留。真实Controller SHA256 `d19469561a6104f1c724668135029463d88a3850ffdf7c453d81f829d1ac83b8`，官方Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
 
 明确预备全新Node/SSH信任/原凭据/AgentDB/canonical service/API、CA与同合法SAN的A/B ECDSA P256叶证书和目标已有文件、原PM04 VLESS/HY2身份/Binding、A-B1GiB、原baseline Bundle及历史贡献、精确本地Freedom marker规则。systemctl/busctl/proot仅隔离宿主管理/FHS命令，实际官方Core/proc/API/Stats/SSH-SFTP/CLI-UDS/Agent运行；不称宿主systemd/Bootstrap或证书签发/分发/ACME由本题交付。TLS16/证书6完整表达与两个P0存储编译及一条VLESS应用链足够，不重跑旧provider/TLS/1865–1867矩阵或保全fixture/VM；REALITY/出站/Profile/ACME/文件分发仍原owner后继，无本题获准未完成债。
+
+## 当前 REALITY consumer 边界
+
+TLS #1880及必要生命周期/资源已全闭合，原合同与独立证明保持。新 [#1889](inbound-reality-form.md)只读复用本表单的公共local/pending/remount和字段组件语义，消费原REALITY九字段；该题实施与独立验收尚在进行，既有TLS验收与旧轮停派/压缩特批不覆盖新指派。REALITY前四服务端字段输出、后五仅存储，中心生成/扩字段及出站/Profile/ACME/文件分发仍后继。
