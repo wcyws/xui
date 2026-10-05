@@ -237,10 +237,10 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 
 ### 同任务继任与账号切换
 
-同账号上下文交接按[Role防漂移与交接](DELIVERY.md#role-的防漂移与交接)，正常先停派并等下级回归收口，异常才带未回归事项转交；只替换对应Role。有上级者通知直属上级，由其创建继任，Supervisor按自己的route执行。明确换账号时按[账号情形](DELIVERY.md#账号切换与原链恢复)确定整链迁移或指定旧Role一轮收尾。普通客户端重连直接读原消息箱；原对话“继续”不进入本流程。任务/模型/并发与直接上级边界只取DELIVERY。
+同账号上下文交接按[Role防漂移与交接](DELIVERY.md#role-的防漂移与交接)，先停新增并核下级当前段安全交回，再创建继任；只替换对应Role。有上级者以`decision`通知直属上级，由其创建，前后任直接读同一原包；Supervisor按自己的route平替，无需另设向用户报备。明确换账号按[账号情形](DELIVERY.md#账号切换与原链恢复)确定整链迁移或指定旧Role收尾。普通重连读原消息箱；原对话“继续”不进入本流程。
 
-1. **核原任务并按情形取交接包。** 读取原Role摘要、持久任务/Git成果、旧threadId与所属服务及已有继任请求。同账号正常交接时，沿直属链明确停止新增工作的位置，按DELIVERY核下级回归与必要收口；PM能力未完用`decision`交回结果/剩余事项，明确等待新任安排并自然结束turn，不能用`delivered/accept`假报完成。同账号异常交接写清未回归者、在途操作和不能等待的原因。账号切换由对应继任从既有任务、成果和摘要取得交接包并核旧任真实终态，不要求无额度旧模型重新运行、回归或额外报告；明确允许旧Role一轮收尾时，按DELIVERY等该轮结束。无映射的旧thread由获授权维护者在其所属用户的自有环境运行`bind-runtime`，无需旧模型运行；共享运行区和工作树须可访问。换账号的新建命令在新账号自己的环境执行，不复制认证。
-2. **由有权创建者启动唯一继任。** PM/Reviewer继任由当前Supervisor创建，Worker继任由当前PM创建；这三类Role同账号交接时先核对应旧任自然final、completed/error=null及无在途执行。Supervisor由可运行的前任或获授权人工终端创建，用户已创建则直接使用。交接首turn可按DELIVERY临时超过五会话，无需等空槽，但下级回归/异常条件和旧任停止后才接管的顺序保持。换账号核其真实终态和所属环境。准备原`role`、`create`、`start`三项的`successor.json`，后两项结构沿“创建与启动”；提示带交接包、停止位置与核验后的接管动作。原Role类型、直接上级、目标和合同自动沿用；model/effort由创建者按DELIVERY显式填写最近已核配置或获准升档，工具不自动复制。
+1. **核原任务并按情形取交接包。** 读取原Role摘要、持久任务/Git成果、旧threadId与所属服务及已有继任请求。同账号交接沿直属链明确停新增的位置，按DELIVERY核当前段安全返回；未完Role用`decision`交回成果/未决/剩余项，等待接续并自然结束turn，不先解决全部未决或用`delivered/accept`假报完成。旧任给直属上级的通知带原包、原Role、触发和已有请求/继任ID；创建者直接引用这些来源，不再生成一份转述包。账号切换由对应继任从既有成果取包并核旧任真实终态，不要求无额度旧模型重新运行、回归或额外报告；明确允许旧Role一轮收尾则等该轮结束。无映射的旧thread由获授权维护者在其所属用户环境运行`bind-runtime`，无需旧模型运行。共享资源须可访问，新建在新账号自有环境执行，不复制认证。
+2. **由有权创建者启动唯一继任。** PM/Reviewer继任由当前Supervisor创建，Worker继任由当前PM创建；这三类Role同账号交接时先核对应旧任自然final、completed/error=null及无在途执行。Supervisor由可运行的前任或获授权人工终端创建，用户已创建则直接使用。交接首turn可按DELIVERY临时超过五会话，无需等空槽；执行者仍须在创建前核下级安全返回，工具不强制检查子链，不以raw创建绕过原权限。换账号核真实终态和所属环境。准备原`role`、`create`、`start`三项的`successor.json`，后两项结构沿“创建与启动”；提示带原包、停止位置与核验后的接管动作。原Role类型、直接上级、目标和合同自动沿用；model/effort按DELIVERY显式填写最近已核配置或获准升档，工具不自动复制。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
@@ -252,7 +252,7 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 
 Supervisor前任核继任ready后自然final；新任可在本次准备turn内做一次有界等候，再fresh核旧任终态并接管，不能长期轮询或开展业务填等待。新任若已自然结束准备turn，由创建者或原包点名的获授权人工终端显式续**这个继任ID**：必要时`rpc thread/resume`带`excludeTurns=true`，再`rpc turn/start`，沿原start结构填写threadId、已核model/effort/权限及“仅完成原交接”的非空输入。使用该ID所属服务（`--runtime-thread NEW_ID`），然后核实际turn。未换绑时Role的send仍发给旧任，不能拿它唤醒新任；旧任已停且没有接续执行者时如实留阻塞，checker不会代续未绑定继任。
 
-4. **换绑原Role。** fresh确认前任无在途执行且继任完成核验，由继任本身或获授权人工终端执行；已有用户会话不用create或register第二个Role。以下以Worker为例，其余Role相同：
+4. **换绑原Role。** fresh确认前任无在途执行且继任完成核验；原已核下级返回事实出现新执行/矛盾时，先按DELIVERY处理原链。由继任本身或获授权人工终端换绑，已有用户会话不用create或register第二个Role。以下以Worker为例，其余Role相同：
 
 ```sh
 "$RM" takeover --role WORKER_TASK --thread NEW_WORKER_THREAD_ID
@@ -265,7 +265,11 @@ Supervisor前任核继任ready后自然final；新任可在本次准备turn内�
 
 `instructions`只供当前Role读取发给自己的原指令全文、原接收thread、传输状态及回执，包括前任未完成请求；查询不重投、不改回执。新任不得ack前任收到的指令。原请求结果未明由直接上级按原ID `reconcile`，找不到仍保留unknown；结合实际成果确定剩余项，必要时以新指令ID表达剩余工作，不重放已执行部分。上级自身换任后，原outbox和下级尚未处理的消息仍由原Role标识承接。
 
-5. **核换绑、归档并接续。** 读回当前绑定、原任务/成果、下级回归状态、暂停和未处理事项。归档前再次定向核旧ID最新turn与在途执行：原生队列可能在先前终态检查之后消费，换绑不保证跨系统零竞态。旧提醒已成turn时沿原交接决定等其自然结束，不能用archive隐式中断。确认后精确archive旧ID，按原cwd/所属服务的archived列表读回；创建/ready、换绑、归档各自取证，确认退出本次临时会话重叠，再向直属上级报告。已回归但目标未完的下级由新任沿原链续跑；异常尚在途的事项按原owner接续。账号切换按DELIVERY核整链条件，留旧账号一轮收尾的Role仍通过已记录服务通信。
+5. **核换绑、通知、归档并接续。** 读回当前绑定、原任务/成果、下级返回、暂停和未处理事项。新任以本人Role向直属上级一次`report --kind decision --phase takeover-complete`，给出旧/新thread、实际绑定、原包、已接成果/剩余项和可执行安排；这是接手事实回执，不是再申请交接许可，未解除的停新增安排仍保持。无直属上级不发此报告。管理者新任还用`send`向直属未收口下级明确当前接续人、同一Role和原任务安排，优先合并下一条接续指令，在其恢复依赖工作前到达；不逐层广播，不等全员ack才换绑/归档，不唤醒accepted Role。暂停下级的通知留原任务，获准恢复时一并送达，不为通知解除pause。
+
+归档前再次定向核旧ID最新turn与在途执行：原生队列可能在先前终态检查后消费，换绑不保证跨系统零竞态。旧提醒已成turn时等其按原交接安排自然结束，不能用archive中断。确认后精确archive旧ID并按原cwd/服务的archived列表读回；创建/ready、换绑、通知、归档各自取证，退出临时重叠。安全交回但目标未完的下级由新任沿原链续跑；账号切换按DELIVERY核整链条件，留旧账号收尾者仍通过已记录服务通信。
+
+**通信面向稳定Role，不面向历史thread。** 下级始终用自己的`report`反馈给原parent Role，上级用`send --to ROLE`；工具在新投递时解析当前绑定。下级不需要也无权用`status`查询上级绑定，不复制/改写parent或私发旧thread。换绑会处理旧thread本集成提醒、向新绑定投递未处理重要消息；不能假定已消费的旧turn被撤回。新任读原inbox/outbox/instructions承接未决；旧指令的收件thread与ack保持，unknown按原ID核结果，必要的新指令只表达剩余工作，不重放已执行部分。已接手通知不表示产品验收或待决已解决。
 
 以下阻塞沿当前步骤处理，不重建任务或以accepted腾槽：
 
@@ -280,6 +284,14 @@ Supervisor前任核继任ready后自然final；新任可在本次准备turn内�
 原生手动归档不换绑消息箱。若读取旧元数据或清提醒明确因前任已归档而被拒绝，获授权操作者先显式`rpc thread/unarchive`恢复可见性（不resume），再对原继任thread执行takeover；清理失败仍保原绑定，不改库绕过、不再建继任。旧额度失败或账号切换不要求旧模型额外运行交接turn。
 
 接手结果、保全和下一步落原任务/GitHub；规则来源及原文索引保持单一，不能依赖隐藏聊天。
+
+### 压缩后软提醒
+
+项目定义在[`.codex/hooks.json`](../../.codex/hooks.json)，只用`SessionStart`的`^compact$`输出一条静态提示；自查内容唯一见[DELIVERY](DELIVERY.md#上下文恢复自查)。不读transcript/DB、不调用模型或mailbox、不计数、不阻断工具，不因提示创建Reviewer或继任。它提供根会话压缩后的检查机会，不保证提前压力提示、辅助agent覆盖或识别全部误解。
+
+启用由实际用户/项目维护者按[官方Hooks流程](https://developers.openai.com/codex/hooks)操作：先取得指定版本，在实际cwd用公开`/hooks`或`hooks/list`核source、定义和精确hash，再通过公开界面审核信任该定义。项目层信任与hook信任分别核，不全局默装、不用bypass或直接修改信任存储。当前0.160.0在linked worktree的实测与[固定源码](https://github.com/openai/codex/blob/7f892275e31002f0422477c6219189284560e689/codex-rs/config/src/loader/mod.rs#L1787)表明hook声明来自主checkout对应的`.codex`；仅在worktree写文件不代表已加载。共享根取版由有权维护者处理，不能借启用越过assigned写入边界。
+
+配置交付、列表发现、信任启用和实际注入分别取证。在独立TEST核一次手动压缩后的下一模型请求，以及一次turn内自动压缩后的同turn续跑：应能找到本提示进入上下文的真实记录，并沿原thread继续。手动compact API不算auto样本，静态JSON/printf成功不算注入；测试不诱发生产Role压缩。原thread是否刷新配置以实际记录为准，不为加载提醒强制换任；未信任、失败或未加载的覆盖如实记未验证。合并后的精确版本与各用户实际加载/覆盖回执落原Issue，按[GITHUB](GITHUB.md#相关文档的及时同步)沿直属链同步，不借取版解除暂停。
 
 ## 工具维护与验证
 
