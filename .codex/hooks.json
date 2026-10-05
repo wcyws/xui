@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^compact$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '已发生上下文压缩。下一依赖动作前按 docs/core/DELIVERY.md 的“上下文恢复自查”执行短检查；已读且未变则复用，只补变化和缺项。压缩本身不触发换任。'",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
