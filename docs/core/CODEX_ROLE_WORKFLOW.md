@@ -37,7 +37,7 @@ RM=/work/xui/tools/role-mailbox/role-mailbox
 `rpc METHOD --file params.json` 保留命名、定位和归档等机械接口；正式新 Role 只用下文 `create` 创建并启动。
 JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。日常通信使用下文语义命令，不反复拼 RPC。
 
-既有消息箱升级先执行`migrate`：已具有事件表的库只增加thread服务映射，保持绑定、暂停、accepted及原记录；更旧的首次事件迁移仍按下方暂停规则。跨用户接管前，由前任所属环境或获授权维护者在该服务的自有环境执行一次：
+既有消息箱升级先执行`migrate`：补齐thread服务映射及可空的Reviewer只读授权，保持绑定、暂停、accepted及原记录；既有Role不自动取得审查权限。更旧的首次事件迁移仍按下方暂停规则。跨用户接管前，由前任所属环境或获授权维护者在该服务的自有环境执行一次：
 
 ```sh
 "$RM" bind-runtime --thread ORIGINAL_THREAD_ID
@@ -134,6 +134,7 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
+`status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录和其他命令的原字段保留，status消费者使用以上分组。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
 重要report先落盘，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
@@ -152,6 +153,26 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
 文档通知与回执的精确版本要求只见GITHUB。跨PM普通接口仍在对应Issue/PR直接对齐；需要安排某个Role执行时，由其直接上级发送工具指令。
+
+### Reviewer有界只读核查
+
+仅用于明确的[续任/治理判断](../routes/REVIEWER.md#续任与治理判断)。Supervisor在原Reviewer任务写明问题、来源区间及为何需要读取自己的控制链；创建请求顶层可加：
+
+```json
+"review_scope": {"since": "2026-10-05T00:00:00+00:00", "until": "2026-10-05T03:00:00+00:00"}
+```
+
+时间是示例，实际取本次接管/上次独立判断到当前待决事项，含时区且终点不晚于创建时。新登记的既有Reviewer可由创建者用`register --review-scope scope.json`授予相同字段。授权只在原创建/登记时固定，subject自动取直接上级；已有角色不重复register，继任保留原范围，不能在successor请求扩大。普通Reviewer无此字段即无权限。
+
+Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
+
+```sh
+"$RM" review-evidence --role REVIEWER_TASK
+```
+
+返回其直接上级收到的messages及发出的instructions，保留原ID、正文/证据、传输、回执和处理字段。纳入截止until已存在、since起新增的记录，以及更早仍未处理或在since之后处理/更新的延续事项；until之后新建的记录不纳入。处理字段是`observed_at`读取时最新事实，不是until时刻快照，工具不重建历史状态。区间不足由原任务明确另一个判断范围，不由Reviewer改参数扩权。
+
+查询只读，不handle/ack/accept、不投递、不解除pause，不授予Supervisor身份或Worker实现读取权。来源区间需由Reviewer对原任务核完整性；该命令也不能证明公开/native来源中的所有语义错误已被识别。
 
 ### 暂停与恢复
 
@@ -200,6 +221,8 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 ## 收口与自动交接
 
 下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查、写成验收证据后登记验收；依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
+
+跨`exec_command`调用时检查前一返回的exit_code再发依赖调用；`await`返回不等于命令成功。同一shell/脚本内用明确失败阻断，验收证据写入成功后才accept、accept确认成功后才archive，不能让最后一行exit0掩盖前置失败。`handle`只登记处理说明，整改、续任和交接分别用实际结果证明。
 
 ```sh
 "$RM" accept --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md
