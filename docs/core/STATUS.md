@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-用户要求停止新增任务、本轮收敛后暂停。原[#1880](../pm/PM16/workers/inbound-tls-form.md)及PM/Worker、资源尾项已闭合，Supervisor已显式暂停；[最终收口](https://github.com/wcyws/xui/issues/1403#issuecomment-5987455127)与[暂停回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5987458694)为证据，恢复前核当前授权及真实状态。当前不派新能力，不唤醒accepted角色/旧fixture/VM。
+用户[2026-10-05最新原文](../archive/2026-10-05_USER_RESUME_MANUAL_HANDOFF.md)恢复推进并指定本次手动交接。原[#1880](../pm/PM16/workers/inbound-tls-form.md)及PM/Worker、资源尾项已全部闭合，见[最终收口](https://github.com/wcyws/xui/issues/1403#issuecomment-5987455127)。本任完成新版取用及交接记录后结束，由用户创建或指定正式继任；本任不自动创建继任或派产品任务。原SUPERVISOR暂停标记暂时保持，继任核前任自然终态、接管同一Role后，依本次恢复授权显式解除并更新实际状态。已验收角色、旧fixture/VM不重启。
 
-[#1882](https://github.com/wcyws/xui/issues/1882)独立任务负责获批的连续性规则与有界只读工具改动，不接管生产Role。规则只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；发布、工具启用、生产实际取版分别留证，均不解除暂停。
+[#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。续任范围和交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
