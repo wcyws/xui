@@ -229,7 +229,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundTLSEditor key={`tls-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundRealityEditor key={`reality-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundRealityEditor key={`reality-${inboundsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>

@@ -13,7 +13,7 @@ try {
     {"id":"empty","tag":"empty","protocol":"vless","transport":{"Kind":"ws"},"security":{"Kind":"reality","Reality":{}}},
     {"id":"other","tag":"other","protocol":"hysteria2","security":{"Kind":"tls","TLS":{}}}
   ]`;
-  const submissions=[];let props={inboundsText:input,disabled:false,onSubmit:text=>submissions.push(text)};
+  const submissions=[];let pending=[];const client={generateRealityKeyPair:signal=>new Promise(resolve=>pending.push({signal,resolve}))};let props={client,inboundsText:input,disabled:false,onSubmit:text=>submissions.push(text)};
   await act(async()=>{renderer=create(React.createElement(InboundRealityEditor,props));});
   const control=label=>renderer.root.find(entry=>['input','select','textarea'].includes(entry.type)&&entry.props['aria-label']===label);
   const button=label=>renderer.root.findAllByType('button').find(entry=>entry.props['aria-label']===label||entry.children.join('')===label);
@@ -52,5 +52,22 @@ try {
   await open();await update({inboundsText:input+' '});assert.equal(dialogs().length,0);await open();await change('Existing local REALITY inbound','1');assert.equal(dialogs().length,0);
   for(const arm of [null,[],7]){const bad=parse(input);bad[0].security.Reality=arm;await update({inboundsText:stringify(bad)});await change('Existing local REALITY inbound','0');assert.equal(button('Edit inbound REALITY fields').props.disabled,true);assert.ok(renderer.root.findAll(e=>e.props.role==='alert').length);}
   for(const bad of ['{','{}','[null]','[{"id":1,"tag":"t","protocol":"vless"}]']){await update({inboundsText:bad});assert.equal(dialogs().length,0);assert.ok(renderer.root.findAll(e=>e.props.role==='alert').length);}
+
+  await update({inboundsText:input});await open();await set('Target','untouched manual edit');
+  const beforeGenerate=submissions.length;
+  await click('Generate REALITY key pair');assert.equal(button('Generate REALITY key pair').props.disabled,true);assert.equal(button('Submit REALITY to local Draft').props.disabled,true);
+  await act(async()=>pending.at(-1).resolve({ok:true,value:{private_key:'generated-private',public_key:'generated-public'}}));
+  assert.equal(submissions.length,beforeGenerate);assert.equal(control('Target value').props.value,'untouched manual edit');
+  assert.equal(control('PrivateKey action').props.value,'set');assert.equal(control('PrivateKey value').props.value,'generated-private');assert.equal(control('PrivateKey value').props.type,'password');assert.equal(control('PublicKey value').props.value,'generated-public');
+  await click('Generate REALITY key pair');await act(async()=>pending.at(-1).resolve({ok:false,error:{phase:'fetch',cause:'backend_error',code:'INTERNAL_ERROR',requestId:'safe-request',message:'Internal server error'}}));
+  assert.equal(control('PrivateKey value').props.value,'generated-private');assert.equal(control('Target value').props.value,'untouched manual edit');assert.ok(JSON.stringify(renderer.toJSON()).includes('safe-request'));
+  await click('Generate REALITY key pair');const stale=pending.at(-1);await set('SpiderX','manual wins');assert.equal(stale.signal.aborted,true);
+  await click('Generate REALITY key pair');const fresh=pending.at(-1);await act(async()=>stale.resolve({ok:true,value:{private_key:'stale',public_key:'stale'}}));assert.equal(button('Generate REALITY key pair').props.disabled,true);
+  await act(async()=>fresh.resolve({ok:true,value:{private_key:'fresh',public_key:'fresh-public'}}));assert.equal(control('PrivateKey value').props.value,'fresh');assert.equal(control('SpiderX value').props.value,'manual wins');
+  await click('Generate REALITY key pair');const staleFailure=pending.at(-1);await set('SpiderX','manual wins');await click('Generate REALITY key pair');const currentRequest=pending.at(-1);await act(async()=>staleFailure.resolve({ok:false,error:{message:'stale failure'}}));assert.equal(button('Generate REALITY key pair').props.disabled,true);assert.ok(!JSON.stringify(renderer.toJSON()).includes('stale failure'));await act(async()=>currentRequest.resolve({ok:true,value:{private_key:'fresh',public_key:'fresh-public'}}));
+  await click('Submit REALITY to local Draft');const generated=parse(input);Object.assign(generated[0].security.Reality,{Target:'untouched manual edit',PrivateKey:'fresh',PublicKey:'fresh-public',SpiderX:'manual wins'});assert.deepEqual(parse(submissions.at(-1)),generated);
+  for(const invalidate of [async()=>click('Cancel REALITY edit'),async()=>change('Existing local REALITY inbound','1'),async()=>update({inboundsText:input+' '}),async()=>update({disabled:true}),async()=>update({client:{...client}})]){
+    await update({inboundsText:input,disabled:false,client});await open();await click('Generate REALITY key pair');const old=pending.at(-1);await invalidate();assert.equal(old.signal.aborted,true);await act(async()=>old.resolve({ok:true,value:{private_key:'late-private',public_key:'late-public'}}));assert.equal(dialogs().length,0);assert.ok(!JSON.stringify(renderer.toJSON()).includes('late-private'));
+  }
   console.log('REALITY component: PASS (nine fields, presence, strings, hidden key, lossless local edits, cancellation and invalidation)');
 } finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}

@@ -10,6 +10,7 @@ import type { ApiClient, TaskObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
+  RealityKeyPair,
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
@@ -401,6 +402,31 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 
 class RestApiClient implements ApiClient {
   readonly kind = 'rest' as const;
+
+  async generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>> {
+    let response: Response;
+    try {
+      response = await fetch('/api/v1/security/reality/keypair', { method: 'POST', signal });
+    } catch (cause) {
+      if (signal?.aborted || (cause instanceof Error && cause.name === 'AbortError')) {
+        return err('network', 'aborted', 'REALITY key pair request was cancelled');
+      }
+      return err('network', 'unreachable', 'REALITY key pair request is unreachable');
+    }
+    let body: unknown;
+    try { body = parse(await response.text()); }
+    catch (cause) {
+      return signal?.aborted || (cause instanceof Error && cause.name === 'AbortError') ? err('network', 'aborted', 'REALITY key pair request was cancelled') :
+        err('fetch', 'invalid_response', 'REALITY key pair response is invalid');
+    }
+    const backend = parseBackendError(body);
+    if (backend) return { ok: false, error: backend };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) ||
+        !isObject(body.data) || !isNonEmptyString(body.data.private_key) || !isNonEmptyString(body.data.public_key)) {
+      return err('fetch', 'invalid_response', 'REALITY key pair response is invalid');
+    }
+    return ok({ private_key: body.data.private_key, public_key: body.data.public_key });
+  }
   listCredentials(): Promise<Result<CredentialView[]>> { return onboardingRequest('/api/v1/credentials', 'GET', (v): v is CredentialView[] => Array.isArray(v) && v.every(isCredentialView)); }
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return onboardingRequest('/api/v1/credentials', 'POST', isCredentialView, input); }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
