@@ -92,3 +92,15 @@ Worker 随表单交付 `.local/pm16-1889/{verification.md,proof/,browser/,resour
 Worker 首核 assigned detached/HEAD/allowlist、自有 capi 环境/认证/never-full、实际 thread/turn/model/effort/持久列表与当前来源后立即 `report --kind status`，给所读版本与理解。首个真实集成证据用 checkpoint 回本 PM，无审批等待。新指令 received/handled 明确回执；普通进度 status，不轮询或唤醒上级。
 
 Worker 完成全部结果与材料后 `delivered` 给 exact head/连续 commits/真实路径/验证/限制，然后自然 final；未核或失败前提不写完成。PM 独占通信、返修、独立验收、唯一 PR 合并、Worker 自然终态→accept→精确 archive/list 读回及全部本题资源正常收口。只等 Worker 且无独立工作时 PM 自然结束 turn，由重要事件接续。整能力与必要尾项完成才 PM delivered/natural final，原 PM 树留 Supervisor；任何生成接口/backend字段/owner或新目标扩展前沿原链取得依据，不改名延长本题。
+
+## PM 独立验收与交付
+
+产品 `028130b48a76dad7c08e8cb7b512849b9b3a6536` 在 PM 唯一产品树集成为 `0cb5860e26e6d9f804651a65a6efa4c5fb967250`。独立核六个产品文件及真实 Draft → IR → C15-F04 inbound side-filter：新表单沿原同源 local/Save，未新增 API、后端字段、最终 JSON 来源或业务 validator；共享敏感摘要仅加强隐藏非法原值，Hysteria/TLS/REALITY 使用各自前缀和原 edit counter 消除同级重复 key，原行为保持。六项受影响公共组件（REALITY、XrayPage、TLS、Hysteria、WS/gRPC、XHTTP）、typecheck、正常 `web/build-production.sh` 均通过；组件 HTTP 模拟与以下生产证据分开使用。
+
+PM 先实读 Worker 本题脚本的输入、overlay 及断言，再复制最小材料到自己的 `.local/pm16-1889`，亲跑新 `runs/t-1236254958`。正常嵌入 SPA、14 生产 migrations/SQLite，全九成员由新表单输入，没有 JSON textarea 修改或 API 拦截；原 PATCH 因现有 WAL write lock（offset120/len1）真实500，local/全部中心表/schema/Node数据与运行文件保持，解除后原 Save 成功。同库 Controller 进程与新浏览器页面重开后 Compile 精确输出四服务端成员，五客户端成员仅保存，保存编译零隐式 SSH/Apply。
+
+在保存/编译/重开后旧A仍能新连接；一条原网页显式 Push 的 Task `7db645c7107b9a449f363a0e63b9b9b3` 真实 succeeded/applied，revision由 `caa4e5fee5d648d310055bf5be32a965` 推进到 `23c4b93de1a0980d8ff10652f6ce4d94`。真实SSH/SFTP/CLI/UDS/Agent与固定官方Core26.7.28/5ca6f4b使新B配原合法UUID的独立新客户端取得VLESS专属marker，旧A及B配错误UUID不能取得；原Client/Binding/A-B、账本历史和旧Bundle保持。Controller构建SHA256 `be0b69b45034f1837d4267e61ee9babaf49487ceae2bf83de32405fc1ead23fd`，官方Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
+
+prepared前提为本题新Node/SSH信任与凭据/AgentDB/API、已有X25519 key、新本地TLS1.3/X25519 target、ECDSA P256证书/SNI `front.reality.test`、原PM04 Client/Binding、A/B 1GiB和仅本题marker loopback allow规则。system-manager命令在每Node的wrapper/proot中隔离，Core/proc/API/Stats与整个原Push链真实执行；不证明中心密钥生成、Bootstrap、宿主systemd、公网target可靠性、出站/Profile。所有成功及失败run只用本题资源并正常停止，私钥仅私有配置/DB材料；安全摘要和日志不回显。旧1880/TLS与其他协议矩阵没有重跑。
+
+可复现入口、断言和机器资源清单在本题local，PM短证据取 `.local/pm16-1889/acceptance.md`，生产结果取 `runs/t-1236254958/{production-proof,browser-proof,save-failure-source}.json` 与 `pm-production.log`。产品与必要current/catalog同 [PR #1890](https://github.com/wcyws/xui/pull/1890)；exact review/merge、Worker自然终态/accept/archive读回及资源最终映射随 [#1889](https://github.com/wcyws/xui/issues/1889) / [#5](https://github.com/wcyws/xui/issues/5)终包公布，不预写后续生命周期事实。完整能力与必要尾项完成才由PM delivered；永久ownership、独立owner及旧保全资源保持。

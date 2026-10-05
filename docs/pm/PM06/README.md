@@ -12,7 +12,7 @@ PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 N
 
 [PM16 #1880](../PM16/workers/inbound-tls-form.md)给原C15-F02/F03增加已有VLESS/Hysteria2 TLS16/证书6完整表单consumer，沿同local/Save/重开/Compile/原显式Push；provider/wire/ownership不变。六出站专属字段仅保存，AllowInsecure=true仍可保存并真实编译失败，显式false恢复；证书文件为预备Node路径，不签发/分发。PM16独立新生产嵌入SPA/SQLite两P0新表单保存/实际文件锁500保全/同库重开Compile与原网页Push官方Core证书A-B/TLS版本和身份正负控通过，保存编译零隐式SSH/Apply；实际证明/身份策略边界取该任务，旧provider/1865矩阵不重验；REALITY/出站/Profile/ACME仍后继。
 
-[PM16 #1889](../PM16/workers/inbound-reality-form.md)已冻结原C15-F02/F04的已有VLESS/REALITY九字段UI consumer，实施/独立验收尚在进行。前四Target/ServerNames/PrivateKey/ShortIDs由原inbound renderer输出，后五Fingerprint/ServerName/PublicKey/ShortID/SpiderX仅保存；沿同local原Save/同库重开/Compile/网页显式Push，provider/wire/ownership不改。新表单使用隐藏私钥与逐行string[]，中心生成/扩字段、出站/Profile仍后继，不重验旧provider/TLS矩阵。
+[PM16 #1889](../PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已增加原C15-F02/F04的已有VLESS/REALITY九字段UI consumer。前四Target/ServerNames/PrivateKey/ShortIDs由原inbound renderer输出，后五Fingerprint/ServerName/PublicKey/ShortID/SpiderX仅保存；同local原Save/实际WAL500保输入恢复/同库重开Compile与一条网页显式Push通过PM独立新生产SPA/SQLite/官方Core亲验，新ShortID配原身份可用、旧ShortID和错身份拒绝，零隐式SSH/Apply。provider/wire/ownership不改；新表单使用隐藏私钥与逐行string[]，中心生成/扩字段、出站/Profile仍后继，不重验旧provider/TLS矩阵。
 
 ## 已交完整 XHTTP 入站 #1859
 

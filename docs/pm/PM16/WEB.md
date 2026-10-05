@@ -232,9 +232,9 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
-[PM16 #1889](workers/inbound-reality-form.md) freezes the existing VLESS/REALITY
-nine-member editor on this same local `texts.inbounds`; implementation and PM
-acceptance are pending. Target, ServerNames, PrivateKey and ShortIDs are server
+[PM16 #1889](workers/inbound-reality-form.md#pm-独立验收与交付) adds the existing VLESS/REALITY
+nine-member editor on this same local `texts.inbounds`, verified independently
+by PM. Target, ServerNames, PrivateKey and ShortIDs are server
 fields. Fingerprint, ServerName, PublicKey, ShortID and SpiderX are stored fields
 that do not take effect on an inbound. Keep/Set/Unset and explicit string rows
 preserve untouched presence, numeric tokens and array order; PrivateKey uses a
@@ -242,10 +242,13 @@ hidden original summary and password input. Identity and Kind values are
 read-only, and the existing remount/pending guards isolate stale edits. Submit
 only returns local differences via editGroup; the original Save, saved-data
 Compile and explicit Push own persistence and application. No new API, backend
-fields, generation, scanning or final Core JSON path is introduced. The task
-requires normal embedded-SPA/SQLite Save/failure/reopen/Compile and one original
-browser Push with new ShortID accepted, old ShortID rejected and original legal
-Client identity retained. Prepared key/target/Node/identity and isolated service
+fields, generation, scanning or final Core JSON path is introduced. PM verified
+normal embedded-SPA/SQLite Save, actual WAL-lock failure with local input and
+database/Node state retained, recovery, same-database process/new-page reopen
+and Compile. One original browser Push through real SSH/SFTP/CLI/UDS/Agent and
+official Core accepts new ShortID B with the original Client UUID, rejects old
+A and a wrong UUID, and keeps identity/Binding/A-B/history/old Bundle intact.
+Save and Compile perform no implicit SSH/Apply. Prepared key/target/Node/identity and isolated service
 commands are prerequisites; they do not deliver central generation, Bootstrap,
 host systemd or public target reliability.
 

@@ -163,4 +163,4 @@ Worker最终回归：message `756` / notification `rm-067b807de19a4b9094d145dc5f
 
 ## 当前 REALITY consumer 边界
 
-TLS #1880及必要生命周期/资源已全闭合，原合同与独立证明保持。新 [#1889](inbound-reality-form.md)只读复用本表单的公共local/pending/remount和字段组件语义，消费原REALITY九字段；该题实施与独立验收尚在进行，既有TLS验收与旧轮停派/压缩特批不覆盖新指派。REALITY前四服务端字段输出、后五仅存储，中心生成/扩字段及出站/Profile/ACME/文件分发仍后继。
+TLS #1880及必要生命周期/资源已全闭合，原合同与独立证明保持。新 [#1889](inbound-reality-form.md#pm-独立验收与交付)只读复用本表单的公共local/pending/remount和字段组件语义，已接原REALITY九字段表单并通过独立新生产Save/实际失败恢复/同库重开Compile/原网页Push及身份正负控；既有TLS验收与旧轮停派/压缩特批不覆盖新指派。REALITY前四服务端字段输出、后五仅存储，中心生成/扩字段及出站/Profile/ACME/文件分发仍后继。

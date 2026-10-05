@@ -6,7 +6,9 @@ integrating PM `PM16-1889` 直属稳定 Role `SUPERVISOR`，承接 [#1889](https
 
 首核 assigned `/work/xui/.worktrees/pm16-inbound-reality-form-1889` / 唯一 branch `codex/pm16-inbound-reality-form-1889`，clean HEAD/fresh main `231255924642b70b815699f307f0f82f9046a592`；实际 Sol/max、never/full、自有 capi/sudo及持久独立 thread/turn/列表匹配，已向上级 status 理解回执。原九字段 provider及固定 Reference 已实读，缺口是直接 UI 消费；本任实现/必要返修/独立真实链验收与文档/唯一PR/Worker/资源收口为完整有限结果。唯一 detached Sol/high Worker已正式create，actual非空turn、never/full及持久列表可见，启动/理解回执见 [#1889](https://github.com/wcyws/xui/issues/1889#issuecomment-5991041720)；PM单写获准current/catalog、独占Worker通信/返修/亲验/合并与终态收口，永久ownership不变，无辅助agent。所读版本/创建实际证据入口在任务Issue及本题local，不从旧快照推定交付。
 
-当前能力已冻结并进入唯一Worker实现，尚未完成产品验收。正常Save与编译不SSH/Apply，只有原显式Push应用；密钥默认隐藏，日志/公开证据不含私钥。中心密钥/ShortID生成、后端扩字段/出站/Profile与其他独立目标仍后继，不用prepared输入冒称交付。所有旧Role/fixture/VM和独立owner保持，只用本题新隔离资源；只等Worker时自然结束turn，由重要事件接续，完整能力和必要尾项完成才delivered，PM原树留Supervisor。
+完整九字段表单已接同一local文本，PM独立核产品diff、六项受影响公共组件、typecheck及正常production build，并亲跑新嵌入SPA/14生产migrations/SQLite：全九值新表单输入→原Save真实WAL锁500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push。官方Core的新ShortID B配原合法UUID取得VLESS专属marker，旧A及B配错UUID均拒绝；前四入站输出、后五仅存储，保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持。实际证据与prepared边界见 [独立验收](workers/inbound-reality-form.md#pm-独立验收与交付)，唯一PR/Worker/资源尾项取#1889终包，不预写合并或归档事实。
+
+密钥默认隐藏，日志/公开证据不含私钥。中心密钥/ShortID生成、后端扩字段/出站/Profile与其他独立目标仍后继；prepared Node/key/TLS target/身份及system-manager隔离只作本题前提。所有旧Role/fixture/VM和独立owner保持，只用本题新隔离资源；完整能力和必要尾项完成才delivered，PM原树留Supervisor。
 
 ## 已交已有 VLESS/Hysteria2 入站 TLS 表单 #1880
 

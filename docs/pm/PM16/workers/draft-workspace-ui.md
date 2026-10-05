@@ -111,4 +111,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 当前 REALITY 表单消费
 
-[#1889](inbound-reality-form.md)已冻结同一local `texts.inbounds` 的已有VLESS/Kind=reality九字段表单，实施与PM独立验收尚在进行。前四服务端成员沿原C15-F04输出、后五仅保存，Keep/Set/Unset/逐行string[]/隐藏私钥复用同源状态；原Save/Compile/显式Push和全部现表单/JSON/history/restore/Diff保持。最小真实链与prepared前提取本题合同，本旧workspace合同/历史证明不扩大；中心生成、REALITY扩字段、出站/Profile仍后继。
+[#1889](inbound-reality-form.md#pm-独立验收与交付)已增加同一local `texts.inbounds` 的已有VLESS/Kind=reality九字段表单。前四服务端成员沿原C15-F04输出、后五仅保存，Keep/Set/Unset/逐行string[]/隐藏私钥复用同源状态；原Save/Compile/显式Push和全部现表单/JSON/history/restore/Diff保持。PM独立新生产SPA/SQLite全九值表单Save、实际WAL500保local与状态、同库重开Compile及一条原网页Push亲验新ShortID/原合法身份可用、旧ShortID/错身份拒绝，保存编译零隐式SSH/Apply。真实链与prepared前提取本题合同，本旧workspace合同/历史证明不扩大；中心生成、REALITY扩字段、出站/Profile仍后继。
