@@ -8,6 +8,8 @@ integrating PM `PM06-1892` 直属 `SUPERVISOR`，承接 [#1892](https://github.c
 
 按[本轮用户原文](../../archive/2026-10-05_USER_PM_RETURN_MANUAL_HANDOFF.md)，原 #1892 和唯一 Worker 的必要工作继续，完成当前能力及全部必要尾项后停止新增并返回；不新增其他目标/Role，不自动创建 Supervisor 继任，不以 pause 阻断正常回归。Supervisor 接收后完成职责内收口并提供手动交接提示词。
 
+冻结 task v1 提交 `f56a83c8916f8c211a0490f5b65ce9dadd590f6c` 已发布。唯一 `WORKER-PM06-1892` 已从该提交的 assigned detached 树连续创建/启动：实际 thread `01a10b87-33d7-77a2-9211-0cd192c98e03`、非空 turn `01a10b87-349b-7a23-8d78-bedf559cba97`，Sol/xhigh、never/full、自有 capi 服务，持久列表 `ephemeral=false` / cwd / 基线一致。Worker 自核理解回执和实际实现/亲验/尾项取 [#1892](https://github.com/wcyws/xui/issues/1892)；当前尚未产品交付，创建事实不替代验收。
+
 ## 已交 Hysteria2 入站 masquerade #1865
 
 integrating PM `PM06-1865` 直属 `SUPERVISOR`，承接 [#1865](https://github.com/wcyws/xui/issues/1865) / [tracking #298](https://github.com/wcyws/xui/issues/298)。本能力扩充原 Hysteria transport 的 typed masquerade 八字段，沿原 JSON 工作区 Save、同库重开、Compile 与网页显式 Push 到固定官方 Core，证明实际 HTTP/3 响应及原合法身份隧道保持。精确输入/presence/side/最小验证、唯一 Worker 产品路径与 PM 单写文档见 [冻结任务](workers/hysteria-inbound-masquerade.md)，步骤见 [PLAN](PLAN.md)，实际参考取舍见 [REFERENCE_NOTES](REFERENCE_NOTES.md#hysteria2-masquerade)。
