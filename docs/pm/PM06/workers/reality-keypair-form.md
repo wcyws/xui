@@ -95,3 +95,17 @@ Worker首次核assigned detached/冻结HEAD/allowlist、自有环境/实际配�
 PM按DELIVERY在冻结和亲验能力集成report checkpoint给SUPERVISOR，无明确阻塞继续review/唯一PR合并、原Issue/tracking/current/下游、Worker自然final→独立accept→精确archive/原服务archived列表读回、远端head与全任务资源正常收口。只等Worker且无独立工作自然结束turn，由重要事件接续，不轮询。整能力和全部必要尾项完成才PM delivered并自然final；本PM assigned树交Supervisor最后核验回收。
 
 压缩/压力/超预期按当前DELIVERY本人短查，不设Reviewer续任许可。冲突Worker→PM→SUPERVISOR，普通技术自主解决，关键业务/未授权删除才沿链请求。本能力密钥/装配/应用留Codex，Zcode不拆填队列；Worker不读/管理/等待Zcode。shared.local、旧tree/ref/bundle/VM、c002/#1498/PRIVATE/publicH-R和独立#1871/#1872/#1856/#1821/#1840/#1842/#1882全部保全、不接管旧accepted Role。
+
+## PM 独立验收与交付
+
+PM 已独立读唯一 Worker 固定产品 `f02fdfd0468895aeb58563470e22819ad9ecd10e` 的全部20项diff、真实provider/handler/common映射/BuildController函数注入/router、REST和表单request guard，以及proof/browser/Node/SSH helper的输入和正负断言。该commit仅命中冻结产品路径；PM集成到唯一branch的亲验HEAD为 `ef4357603b791c726a1bcb84f27d457b6a1a37dc`，20产品blob与Worker逐项一致，未修改原Save/Compile/Push或side-filter。overlay只增加本题测试、将现有测试SSH helper适配任务隔离，不替换生产provider/consumer；正常Controller、CLI和Agent二进制均从本产品cwd正常构建。
+
+在PM自己的 `.local/pm06-1892/` exact复制10项Worker材料后，冷缓存运行 `bash .local/pm06-1892/proof/run.sh` 返回0，`TestRealityKeyPairEmbeddedSPAOriginalPush` PASS25.13s。新root `runs/t-3349348946/` 的正常embedded SPA/14生产migrations/新SQLite：网页真实bodyless POST200/no-store生成两key编辑，保其他七成员及原四组local文本；原Submit只改两字段，原Save仅PATCH inbounds保存两值，同DB新Controller进程/新页面重开并原Compile。服务端wire仅原四成员含PrivateKey、无PublicKey，隐藏私钥保持。Generate/Submit不改中心或Node，Save/Compile只有Draft改变；14中心表/schema、NodeDB/原文件及SSH计数核零隐式应用。
+
+一条原网页显式Push的exact Task `be550c51f85c366f577a5aaf0a6e205e` 真实succeeded/applied，新revision `388132f2d858b032857ba089379f45c7`，原revision `98d55c26c817f0efc172e02fafac13a0` 与旧Bundle保持。真实SSH/SFTP/CLI/UDS/Agent/官方Xray v26.7.28@5ca6f4b应用本次API私钥后，对应API公钥+原合法UUID/同ShortID的全新官方客户端取得VLESS专属marker；仅换不匹配公钥的新客户端无marker。Push前旧key新连接可用、新key未生效；Client/Binding/A-B/水位账本历史保持。fallback TLS target只丢弃payload，不能伪造marker；所有新服务正常关闭。
+
+PM 定向provider32字节/clamp/RawURL/派生及随机失败零结果、HTTP200/no-store/503/500/cause/writer、真实生产DI/route40/method隔离/DB不变、REST与现表单成功/失败/手改/取消/目标text/pending/Node/API迟到隔离、XrayPage原Submit含no-op和Save失败保local均通过；typecheck、normal production build、gofmt与diff检查通过。公共组件沿原套件运行，未追加旧SQL500/九字段/身份拒绝/TLS/协议运行矩阵；其既有结论仅按#1889原范围复用。
+
+精确命令/安全结果：PM `runs/pm-production-run.log`、`pm-targeted-go.log`、`pm-rest.log`、`pm-reality-component.log`、`pm-xray-page.log`及新root下 `production-proof.json`、`browser-proof.json`、`browser-network.json`、`completed.json`。组件测试并发启动的Vite websocket出现同端口提示，套件断言均完成并exit0；不作为产品服务问题。官方binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`与新下载固定来源一致。原private key/config/DB留本题私有资源；公开结果不含key。
+
+证明仍需新预备Node/SSH信任/credential/AgentDB与原Client/Binding/A-B、本地TLS1.3/X25519 ECDSA P256 target及精确localhost Freedom marker规则，systemctl/busctl/proot隔离宿主管理命令，实际Core/proc/API保持。只解除预备key前提，不计Bootstrap、宿主systemd、公网target可靠性或完整出站/Profile。本题无获准未完成债。唯一[PR #1893](https://github.com/wcyws/xui/pull/1893)的exact reviewed head、merge、Worker自然final/accept/精确archive与完整资源/远端head终态只取 [#1892终包](https://github.com/wcyws/xui/issues/1892)，不预写尚未完成的尾项；PM assigned树留Supervisor最后核验回收。

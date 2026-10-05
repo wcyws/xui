@@ -115,4 +115,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 当前中心 REALITY 配对生成 consumer
 
-[PM06 #1892](../../PM06/workers/reality-keypair-form.md)一次授权新增真实中心生成API与既有REALITY两字段编辑，当前冻结实施；旧#1889零HTTP/预备key边界由该task准确扩展。bodyless POST `/api/v1/security/reality/keypair`返回同Result配对，仅有效表单PrivateKey/PublicKey改为Set；原Submit/editGroup清旧结果、local/原Save/同DB重开/Compile/显式Push不变。失败/取消/手改/目标/相关文本/pending/Node/API失效与迟到响应隔离取完整新合同，不自动Save/Push、ShortID/target扫描或出站/Profile。旧SQL500/全九字段及身份证明继续按原范围复用，不冒称覆盖新生成API。
+[PM06 #1892](../../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已按一次授权接入真实中心生成API与既有REALITY两字段编辑；旧#1889零HTTP/预备key边界由该task准确扩展。bodyless POST `/api/v1/security/reality/keypair`返回同Result配对，仅有效表单PrivateKey/PublicKey改为Set；原Submit/editGroup清旧结果、local/原Save/同DB重开/Compile/显式Push不变。PM独立正常embedded SPA/SQLite真实生成→两字段→原Save/同DB重开/Compile→原网页一条显式Push/官方Core对应公钥marker及不匹配公钥拒绝通过，生成/local/Save/Compile零隐式应用。失败/取消/手改/目标/相关文本/pending/Node/API失效与迟到响应隔离已定向验证，不自动Save/Push、ShortID/target扫描或出站/Profile。旧SQL500/全九字段及身份证明继续按原范围复用，不冒称覆盖新HTTP。

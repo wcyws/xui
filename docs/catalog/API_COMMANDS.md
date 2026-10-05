@@ -102,7 +102,7 @@
 
 新授权 **bodyless POST `/api/v1/security/reality/keypair`**，无Node/target/seed/选项输入；HTTP200 common envelope的data精确`private_key/public_key`两字符串、32字节Raw URL Base64/43字符无填充，`Cache-Control: no-store`。缺generator503 UNAVAILABLE、生成失败500 INTERNAL_ERROR且无配对数据，沿原request_id与cause。C00-F04仅绑定真实security.GenerateRealityKeyPair函数，C02-F01注册附属handler，route count39→40；无新Function ID/DB/SSH/保存或应用。
 
-现C29-F05经ApiClient.generateRealityKeyPair(signal?)显式消费，仅当前有效表单PrivateKey/PublicKey编辑置Set；取消/手改/目标/text/pending/Node/API失效与迟到响应保输入。原Submit/local、Save、同库Compile和显式Push独立；无ShortID/扫描/自动SavePush。完整新增HTTP/表单/材料及PM亲验合同在 [PM06唯一task](../pm/PM06/workers/reality-keypair-form.md)，当前冻结实施；旧#1889零HTTP说明不冒称覆盖本题。
+现C29-F05经ApiClient.generateRealityKeyPair(signal?)显式消费，仅当前有效表单PrivateKey/PublicKey编辑置Set；取消/手改/目标/text/pending/Node/API失效与迟到响应保输入。原Submit/local、Save、同库Compile和显式Push独立；无ShortID/扫描/自动SavePush。真实生成/production DI/REST/异步隔离及PM独立正常embedded SPA/SQLite生成、原Save/同DB重开/Compile/原网页显式Push/官方Core新配对正负控已通过，完整新增合同和限制在 [PM06唯一task](../pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付)；旧#1889零HTTP说明及已验矩阵仅按历史范围复用。
 
 ### Client/Binding网页消费与C02-F30冻结（#1801）
 

@@ -97,7 +97,7 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
-[#1892 中心REALITY配对生成](../pm/PM06/workers/reality-keypair-form.md)冻结新附属bodyless POST：BuildController仅注入无输入的真实security X25519函数，BuildRouter注册HTTP/no-store Result；既有ApiClient→当前REALITY表单只更新PrivateKey/PublicKey编辑。原Submit/local→Save→同库CompileFrozen/IR/renderer→原显式Push仍唯一配置路径，生成不保存或应用，PublicKey只存储而不输出为服务端wire。当前为冻结实施；真实配对与失效隔离证据由本PM亲验，不把旧#1889零HTTP边界当本題合同，永久ownership不变。
+[#1892 中心REALITY配对生成](../pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已接新附属bodyless POST：BuildController仅注入无输入的真实security X25519函数，BuildRouter注册HTTP/no-store Result；既有ApiClient→当前REALITY表单只更新PrivateKey/PublicKey编辑。原Submit/local→Save→同库CompileFrozen/IR/renderer→原显式Push仍唯一配置路径，生成不保存或应用，PublicKey只存储而不输出为服务端wire。PM独立正常embedded SPA/SQLite真实生成、原Save/同库新进程新页面重开/Compile及原网页一条显式Push/官方Core对应公钥新连接和不匹配公钥拒绝通过，生成/local/Save/Compile零隐式应用；新增失败取消与迟到隔离已定向验证，旧#1889零HTTP仅为历史边界，永久ownership不变。
 
 [#1865 Hysteria2 入站 masquerade](../pm/PM06/workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)沿同一生成路径：原 `InboundConfig.Transport.Hysteria.Masquerade` 保存八字段 typed pointer/presence → 同库 GET/CompileFrozen → BuildNodeIR/C12-F10 深拷贝 → 完整 C14-F08/C17-F02 → 原显式 Push 的同次 Frozen/revision/Bundle → 官方 Core。未配置保持原两字段与404，timeout0只在输出变60；非nil出站masquerade明确错误。认证独立沿原 PM04 GlobalClient/Binding→settings.clients/validator，不新增transport.Auth。PM独立正常嵌入SPA/SQLite证明原JSON Save/失败保输入/同库新页面重开/Compile零隐式SSH与HTTP3 string/file/proxy/default的实际Push变化，合法身份隧道保持、错误身份拒绝。file目标目录、proxy实际上游、TLS及本地探针精确Freedom规则为披露的预备输入；system-manager只隔离宿主命令；本provider不含表单，后继1867消费见下文，出站、TLS/Profile或文件分发仍后继。
 

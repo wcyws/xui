@@ -2,7 +2,7 @@
 
 ## 中心 REALITY 配对生成附属 HTTP 装配 #1892
 
-新 integrating PM06在本任正式单写授权下冻结 `Services.RealityKeyPairGenerator` 直接注入真实 `security.GenerateRealityKeyPair`，BuildRouter注册bodyless POST `/api/v1/security/reality/keypair`，计数39→40。BuildController仅装配、不执行生成，handler沿现common Result返回两字段/no-store，缺seam503/生成失败500；无新DB/Dispatcher/资源，原Save/Compile/Push生命周期不改。当前冻结实施，完整合同/产品及PM亲验取 [唯一task](../PM06/workers/reality-keypair-form.md)，永久平台owner不变。
+integrating PM06在本任正式单写授权下接入 `Services.RealityKeyPairGenerator` 直接注入真实 `security.GenerateRealityKeyPair`，BuildRouter注册bodyless POST `/api/v1/security/reality/keypair`，计数39→40。BuildController仅装配、不执行生成，handler沿现common Result返回两字段/no-store，缺seam503/生成失败500；无新DB/Dispatcher/资源，原Save/Compile/Push生命周期不改。真实DI/HTTP及PM独立正常embedded SPA/SQLite生成、同DB重开/Compile/原网页显式Push/官方Core新配对正负控已通过，完整合同/产品与限制取 [唯一task](../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)，永久平台owner不变。
 
 ## Node A 读取与 reset 装配 #1831
 
