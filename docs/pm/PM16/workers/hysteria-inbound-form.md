@@ -101,3 +101,7 @@ PM 独立新生产终验 `TestHysteriaInboundFormEmbeddedSPAOriginalPush` 用正
 本终验显式预备全新 Node/SSH trust/原凭据/Agent DB/canonical service/API、TLS PEM（探针按 CA 校验）、原 HY2身份与Binding/A-B1GiB、原 baseline Push/独立历史贡献及精确本地 Freedom marker allow 规则。systemctl/busctl/proot 仅隔离宿主管理命令，Core/proc/API/Stats/SSH/SFTP/CLI/UDS/Agent 实际运行；不称宿主 systemd 或 Bootstrap 已由此题验收。Type=string 下 Dir/URL/RewriteHost/Insecure 是保真存储输出的非激活字段，无需启动额外目录或上游；file/proxy runtime 沿 accepted provider，完整字段表达由公共组件证明。仅复制旧 proof 工具源码和依赖到新树，旧运行树不执行/修改。
 
 专用认证/TLS/security、完整其他协议/传输、出站/Profile 与文件分发继续留原 owner；无本题获准未完成项。必要 current/catalog 与产品同一 PR；精确 review/head/merge、Worker 自然 final→accept→archive读回及全部新资源机器清单/正常回收，只取 #1867 / tracking #5 最终包，PM 原树交 Supervisor。
+
+## 后继 TLS 表单消费
+
+[#1880](inbound-tls-form.md)补齐已有Hysteria2或VLESS、security.Kind=tls的TLS16/证书6表单，仍共享当前texts.inbounds与原Save/Compile/显式Push；原Hysteria timeout/Masquerade表单及认证/presence/历史证据保持。原TLS side-filter、AllowInsecure=true编译失败及目标文件路径边界不改，实际证明取该任务；专用认证/REALITY/出站/Profile/ACME和文件分发仍后继，旧1865/1867实验不重跑。

@@ -15,7 +15,7 @@ export function XHTTPField({ definition, original, edit, onChange }: {
         <option value="keep">Keep original</option><option value="set">Set value</option><option value="unset">Unset</option>
       </select>
     </label>
-    <span className="muted xhttp-original">Original: <code>{originalValue(original, name)}</code></span>
+    <span className="muted xhttp-original">Original: <code>{definition.sensitive && typeof original[name] === 'string' && original[name] !== '' ? 'stored value (hidden)' : originalValue(original, name)}</code></span>
     {edit.action === 'set' ? <>
       {kind === 'range' ? <label>Value type
         <select aria-label={`${name} type`} value={edit.rangeType}
@@ -32,7 +32,16 @@ export function XHTTPField({ definition, original, edit, onChange }: {
             {!['', 'auto', 'packet-up', 'stream-up', 'stream-one'].includes(edit.text) ? <option value={edit.text} disabled>{edit.text} (original unsupported value)</option> : null}
           </> : <><option value="" disabled>Select true or false</option><option value="true">true</option><option value="false">false</option></>}
         </select>
-      </label> : kind === 'headers' ? <div className="xhttp-headers">
+      </label> : kind === 'strings' ? <div className="xhttp-headers">
+        {(edit.strings ?? []).map((value, index) => <div className="xhttp-header-row" key={index}>
+          <input aria-label={`${name} row ${index + 1}`} value={value} spellCheck={false}
+            onChange={(event) => onChange({ ...edit, strings: edit.strings!.map((row, i) => i === index ? event.target.value : row) })} />
+          <button type="button" aria-label={`Remove ${name} row ${index + 1}`}
+            onClick={() => onChange({ ...edit, strings: edit.strings!.filter((_, i) => i !== index) })}>Remove</button>
+        </div>)}
+        <button type="button" onClick={() => onChange({ ...edit, strings: [...(edit.strings ?? []), ''] })}>Add {name} row</button>
+        <p className="muted">One string per row. Empty values, duplicates and order are kept; no rows sets [].</p>
+      </div> : kind === 'headers' ? <div className="xhttp-headers">
         {edit.headers.map(([key, value], index) => <div className="xhttp-header-row" key={index}>
           <input aria-label={`Headers key ${index + 1}`} value={key} placeholder="Header key"
             onChange={(event) => onChange({ ...edit, headers: edit.headers.map((row, i) => i === index ? [event.target.value, row[1]] : row) })} />
@@ -47,8 +56,8 @@ export function XHTTPField({ definition, original, edit, onChange }: {
         <textarea aria-label={`${name} value`} value={edit.text} spellCheck={false} rows={4}
           onChange={(event) => onChange({ ...edit, text: event.target.value })} />
       </label> : <label>Value
-        <input aria-label={`${name} value`} value={edit.text} spellCheck={false}
-          inputMode={kind === 'int32' || kind === 'int64' || kind === 'uint32' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
+        <input aria-label={`${name} value`} value={edit.text} spellCheck={false} type={definition.sensitive ? 'password' : 'text'}
+          inputMode={kind === 'int32' || kind === 'int64' || kind === 'uint32' || kind === 'uint64' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
           onChange={(event) => onChange({ ...edit, text: event.target.value })} />
       </label>}
     </> : null}

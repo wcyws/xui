@@ -4,6 +4,10 @@
 
 ## 当前协调与工作方式
 
+用户[2026-10-05原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)要求“停止派发新任务, 等待本轮收敛后暂停”。本轮停止新增产品/独立任务；仅收敛既有[#1880](../pm/PM16/workers/inbound-tls-form.md)、必要返修/独立亲验、唯一PR1881与原Worker/PM生命周期及资源尾项。完成后由Supervisor显式pause，当前不提前暂停阻断回归；实际pause状态取原Role和#1403回执。本PM本轮获用户特批继续收敛，不启动新能力或更改永久交接规则。
+
+[#1880 已有VLESS/Hysteria2 TLS完整表单](../pm/PM16/workers/inbound-tls-form.md#pm-独立验收与交付)接同local typed Draft的TLS16/证书6与原Save/Compile/显式Push，身份/Kind只读、Keep/Set/Unset和行数组/uint64保未编辑presence及数字token。PM独立正常嵌入SPA/14migrations/SQLite由新表单输入两P0全部字段、实际WAL文件锁Save500保local/全表/schema/Node、解除锁原Save恢复及同库进程新页面重开/Compile；AllowInsecure=true可保存而原Compile真实失败/零Frozen，同表单false恢复。原网页一条显式Push整体succeeded/applied，真实SSH-SFTP/CLI-UDS/Agent/固定官方Core证书A→B与TLS1.2→1.3实变，TLS1.2负控和错误身份拒绝、原合法身份新连接保持。保存/编译零隐式SSH/Apply，原身份Binding/A-B/账本历史/旧Bundle及全部原表单/JSON/history/restore/Diff保持。六出站专属字段仅入站存储，证书/CA/目标路径与Node/身份/system-manager隔离为披露前提；REALITY/出站/Profile/ACME/文件分发不计交付。唯一PR1881/原Worker自然final-accept-archive/full资源及本轮停止位置取1880/tracking5终包，旧accepted角色/fixture/VM不唤醒。
+
 **Role事件推送与项目级十分钟检查已部署。** 职责、检查点与暂停语义只取DELIVERY及操作文档；[部署与运行核查记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保存授权、迁移、首轮及整夜证据。生产派遣、暂停和交接取当前用户授权与fresh消息箱/原生turn，框架维护会话不接管生产Supervisor。
 
 [#1867 已有Hysteria2/Hysteria timeout与完整masquerade表单](../pm/PM16/workers/hysteria-inbound-form.md#pm-独立验收与交付)接同local typed Draft与原Save/Compile/显式Push，Version真实只读、对象/成员Keep操作保presence与数字token，全部原表单/JSON/history/restore/Diff保持。PM独立新正常嵌入SPA/14migrations/SQLite用新表单输入全部字段，实际SQL500保local与全表，同库进程新页面重开/Compile；一条原网页显式Push整体succeeded/applied后HTTP3从404变201及新header/多行body，原合法身份新隧道可用、错误身份拒绝。Save/Compile零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；预备Node/TLS/身份与精确探针规则、system-manager隔离按实际披露，不重跑1865 mode矩阵/旧fixture-VM。其他完整协议/传输/认证/TLS/security/出站/Profile及文件分发仍后继；唯一PR/Worker自然final-accept-archive/full资源normal收口取1867/tracking5终包，旧accepted角色不唤醒。

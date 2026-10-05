@@ -15,6 +15,7 @@ import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundXHTTPEditor } from '../features/xray/InboundXHTTPEditor';
 import { InboundTransportEditor } from '../features/xray/InboundTransportEditor';
 import { InboundHysteriaEditor } from '../features/xray/InboundHysteriaEditor';
+import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -224,6 +225,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundTransportEditor inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundHysteriaEditor key={inboundsEditKey} inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
+        <InboundTLSEditor key={inboundsEditKey} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>

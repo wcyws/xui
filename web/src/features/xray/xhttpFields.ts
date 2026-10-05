@@ -1,6 +1,6 @@
 import { isLosslessNumber, LosslessNumber, parse, stringify } from 'lossless-json';
 
-export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'headers'; hint?: string; multiline?: boolean };
+export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'uint64' | 'strings' | 'headers'; hint?: string; multiline?: boolean; sensitive?: boolean };
 export const xhttpGroups: { title: string; fields: FieldDefinition[] }[] = [
   { title: 'Common', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
   { title: 'Padding', fields: [
@@ -37,7 +37,7 @@ export const xmuxFields: FieldDefinition[] = [
   { name: 'cMaxReuseTimes', kind: 'string' }, { name: 'hMaxRequestTimes', kind: 'string' },
   { name: 'hMaxReusableSecs', kind: 'string' }, { name: 'hKeepAlivePeriod', kind: 'int64' },
 ];
-export type FieldEdit = { action: 'keep' | 'set' | 'unset'; text: string; rangeType: 'integer' | 'text'; headers: [string, string][] };
+export type FieldEdit = { action: 'keep' | 'set' | 'unset'; text: string; rangeType: 'integer' | 'text'; headers: [string, string][]; strings?: string[] };
 export type FieldEdits = Record<string, FieldEdit>;
 type Row = Record<string, unknown>;
 export type XHTTPInbound = Row & { id: string; tag: string; protocol: string; transport: Row };
@@ -68,6 +68,7 @@ export function fieldEdits(object: Row, definitions: FieldDefinition[]): FieldEd
     return [name, { action: 'keep', text: typeof value === 'string' ? value :
       typeof value === 'boolean' ? String(value) : isLosslessNumber(value) || typeof value === 'number' ? String(value) : '',
       rangeType: typeof value === 'string' ? 'text' : 'integer',
+      strings: Array.isArray(value) && value.every((entry) => typeof entry === 'string') ? [...value] : [],
       headers: isObject(value) && Object.values(value).every((entry) => typeof entry === 'string') ? Object.entries(value) as [string, string][] : [] }];
   }));
 }
@@ -80,10 +81,11 @@ function integer(text: string, bits: 32 | 64, json: boolean) {
 }
 function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
   switch (definition.kind) {
-    case 'uint32': {
+    case 'uint32': case 'uint64': {
       const match = /^(0|[1-9]\d*)$/.exec(edit.text);
       if (!match || match[0] !== edit.text) throw new Error('Use an unsigned decimal JSON integer, without signs, spaces, decimals or exponent.');
-      if (BigInt(edit.text) > 4294967295n) throw new Error('Integer must fit uint32 (0..4294967295).');
+      const max = definition.kind === 'uint64' ? 18446744073709551615n : 4294967295n;
+      if (BigInt(edit.text) > max) throw new Error(`Integer must fit ${definition.kind} (0..${max}).`);
       return new LosslessNumber(edit.text);
     }
     case 'int32': return integer(edit.text, 32, true);
@@ -105,6 +107,7 @@ function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
       if (!['', 'auto', 'packet-up', 'stream-up', 'stream-one'].includes(edit.text)) throw new Error('Choose an XHTTP mode or an empty string.');
       return edit.text;
     case 'headers': return Object.fromEntries(edit.headers);
+    case 'strings': return [...(edit.strings ?? [])];
     default: return edit.text;
   }
 }

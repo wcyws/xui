@@ -232,6 +232,35 @@ contract and minimum production browser evidence. Production verification uses
 PM04 identities, BuildNodeIR and Compiler; prepared Node/Draft/Client/Binding
 inputs are disclosed and do not prove Bootstrap or Node application.
 
+[PM16 #1880](workers/inbound-tls-form.md) adds the existing VLESS/Hysteria2
+TLS editor to this same local `texts.inbounds`. Identity, protocol and both Kind
+values remain read-only. Fifteen scalar/array members plus Certificates use the
+original Go-cased carrier; the six certificate members use their JSON tags.
+Keep/Set/Unset preserves untouched presence and number tokens; ALPN and
+CurvePreferences are explicit string rows, with empty/duplicate values and order
+retained. Certificates Keep/Use/Unset and Add/Remove keep entry edits attached to
+stable local rows. ocspStapling is an exact uint64 using BigInt/LosslessNumber.
+Collapsing or switching actions retains edits; the original local remount/pending
+guards invalidate stale forms. Submit only returns local differences through
+editGroup; original Save, saved-data Compile and explicit Push remain separate.
+The existing inbound side-filter still excludes six stored outbound-only fields.
+AllowInsecure=true may be saved and still fails the original Compiler; an explicit
+false resolves it without the removed wire key. Certificate paths reference
+existing Node files; ECH input is hidden and no files/keys are generated or sent.
+Local lexical preservation does not claim byte-identical typed database storage.
+PM independently verified the normal embedded production executable and real
+SQLite: both P0 forms Save/Compile, a real filesystem WAL lock causing Save500
+while retaining local/data/schema/Node state, explicit unlock recovery, and
+same-DB process/new-page reopen. AllowInsecure=true produces the original typed
+error with zero FrozenCompilation; the same form setting false recovers. One
+original explicit browser Push through real SSH/SFTP/CLI/UDS/Agent to official
+Core changes certificate A to B and TLS1.2 to1.3. Forced TLS1.2 and wrong identity
+fail; a new connection with the original legal identity succeeds. Save/Compile
+sends no implicit SSH/Apply. All existing forms/JSON/history/restore/Diff remain;
+REALITY, outbound, Profile, ACME and file distribution remain separate goals.
+Prepared Node/CA/certificate paths/identity and isolated system-manager commands
+are disclosed in the linked task.
+
 [PM16 #1867](workers/hysteria-inbound-form.md#pm-独立验收与交付) adds the
 existing Hysteria2/Hysteria timeout and full eight-member Masquerade form on the
 same local `texts.inbounds`. Stored Version stays read-only; object Keep/Use/Unset

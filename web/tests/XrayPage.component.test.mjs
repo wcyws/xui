@@ -401,7 +401,32 @@ try {
   assert.deepEqual(parse(area('inbounds').props.value), expectedHysteria);
   assert.equal(stringify(runtime), runtimeBefore);
   console.log('Hysteria form -> same local text -> original REST Save consumer: PASS (HTTP simulated; real SQL/Compile/Core production acceptance remains PM-owned)');
-  const savedBasicVersion = Number(stored.draft_version);
+  let savedBasicVersion = Number(stored.draft_version);
+  const tlsDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound TLS fields');
+  const openTLS = async () => { await basicChange('Existing local TLS inbound', '1'); await click('Edit inbound TLS fields'); };
+  const tlsChange = async (label, value) => { await act(async () => { tlsDialog()[0].find(entry => entry.props['aria-label'] === label).props.onChange({target:{value}}); }); };
+  const tlsSet = async (name,value) => { await tlsChange(`${name} action`,'set'); await tlsChange(`${name} value`,value); };
+  const tlsSeed=parse(area('inbounds').props.value);tlsSeed[1].security={Kind:'tls',TLS:{},Reality:null};
+  await edit('inbounds',stringify(tlsSeed,null,2));await click('Save Draft');
+  const tlsBefore = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(name=>[name,area(name).props.value]));
+  calls.length=0;
+  await openTLS(); await tlsSet('MinVersion','1.3'); await tlsSet('MaxVersion','1.3');
+  await click('Submit TLS to local Draft');
+  const expectedTLS=parse(tlsBefore.inbounds); Object.assign(expectedTLS[1].security.TLS,{MinVersion:'1.3',MaxVersion:'1.3'});
+  assert.deepEqual(parse(area('inbounds').props.value),expectedTLS);
+  for(const group of ['outbounds','core','raw_patch'])assert.equal(area(group).props.value,tlsBefore[group]);
+  assert.equal(calls.length,0);
+  failSave=true; const submittedTLS=area('inbounds').props.value; await click('Save Draft');
+  assert.equal(area('inbounds').props.value,submittedTLS);assert.deepEqual(parse(tlsBefore.inbounds),stored.document.inbounds);
+  failSave=false;await click('Save Draft'); assert.deepEqual(stored.document.inbounds,expectedTLS);
+  const tlsPatch=calls.filter(([,o])=>o.method==='PATCH').at(-1);assert.deepEqual(Object.keys(parse(tlsPatch[1].body)),['inbounds']);
+  await openBasic(0);await openTLS();await click('Submit to local Draft');assert.equal(tlsDialog().length,0);
+  await openHysteria();await openTLS();await click('Submit Hysteria to local Draft');assert.equal(tlsDialog().length,0);
+  await openTLS();await edit('inbounds',area('inbounds').props.value+' ');assert.equal(tlsDialog().length,0);
+  await openTLS();await click('Reload saved Draft');assert.equal(tlsDialog().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('TLS form -> same local text -> original REST Save: PASS (component HTTP simulated)');
+
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
   assert.match(markup(), /model.invalid|inbounds\[0\].tag/);
@@ -527,6 +552,7 @@ try {
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
+  await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openBasic(0);
@@ -538,6 +564,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
+  assert.equal(tlsDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   deferSave = true;
@@ -547,6 +574,7 @@ try {
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
   assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
   assert.equal(basicControl('Existing local Hysteria inbound').props.disabled, true);
+  assert.equal(basicControl('Existing local TLS inbound').props.disabled,true);assert.equal(tlsDialog().length,0);
   assert.equal(hysteriaDialog().length, 0);
   assert.equal(transportDialog().length, 0);
   assert.equal(xhttpDialog().length, 0);
@@ -564,6 +592,7 @@ try {
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
+  await openTLS();await tlsSet('MinVersion','api-stale-tls');
   await openTransport(); await transportSet('Host', 'api-stale-transport');
   await openXHTTP(); await xhttpSet('Host', 'api-stale-xhttp');
   await act(async () => { swapClient(restApiClient); });
@@ -571,7 +600,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
-  assert.equal(hysteriaDialog().length, 0);
+  assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);
   await act(async () => renderer.unmount());
   stored = { ...stored, document: { schema_version: 'xui-draft/v1', inbounds: [], outbounds: [],
     core: { core_type: '', target_version: '', api_address: '' }, raw_patch: { present: false, value: null } } };

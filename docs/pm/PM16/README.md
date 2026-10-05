@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前任务：已有 Hysteria2 传输与 masquerade 表单 #1867
+## 当前任务：已有 VLESS/Hysteria2 入站 TLS 表单 #1880
+
+integrating PM `PM16-1880` 直属 `SUPERVISOR`，承接 [#1880](https://github.com/wcyws/xui/issues/1880) / [tracking #5](https://github.com/wcyws/xui/issues/5)。仅已有两 P0/`security.Kind=tls`，完整 TLS16 与证书6经常用/高级/列表表单编辑同local typed Draft，沿原Save/同库进程新页面重开/Compile与原网页显式Push改变实际TLS配置、保原合法身份新连接。身份/Kind只读，原side-filter与AllowInsecure true原Compile错误保持；原全部表单/JSON/history/restore/Diff保留，不扩REALITY、新建入站、出站/Profile/ACME/文件分发。完整交互、精确单写路径、Worker可运行材料与PM亲验关键路径见 [唯一任务](workers/inbound-tls-form.md)，执行见 [PLAN](PLAN.md)，实际源码取舍见 [Reference](REFERENCE_NOTES.md)。
+
+首核actual原thread/turn/Sol-max/never-full、自有capi/sudo、assigned唯一branch/clean HEAD090eeded与fresh main、持久列表一致；完整版本在本题local preflight，已向上级status回执。现typed TLS provider已在原Compiler消费，缺口是UI；PM从真实provider/固定Reference自主冻结数组与证书操作、uint64及两P0保存编译/一条VLESS证书与协商实变证明，再提交并分配唯一detached Sol/high Worker。PM单写获准current/catalog并独占独立验收/唯一PR合并与Worker/本题资源收口，永久owner不变，无辅助agent。复用1865→1867有效结论，旧accepted角色/fixture/VM与其他独立目标保持；整能力及尾项完成才delivered，自然停止本段。
+
+唯一同Role继任已完成理解回执、接管与旧PM精确归档读回，原Worker/thread/合同保持。原delivery756连续产品提交已集成，原Worker必要返修后以delivery762返回准确终包并自然final。PM独立diff/真实provider-consumer、受影响组件与正常生产构建通过；新嵌入SPA/真实SQLite两P0新表单Save、实际文件锁Save500保local/全表/schema/Node、同库进程新页面重开/Compile和AllowInsecure真失败/显式false恢复通过。一条原网页显式Push使固定官方Core证书A→B、TLS1.2→1.3，强制TLS1.2及错误身份拒绝、原合法身份新连接保持；Save/Compile零隐式SSH/Apply。预备Node/CA/路径/身份与system-manager隔离见[独立验收](workers/inbound-tls-form.md#pm-独立验收与交付)，唯一PR/Git/Worker和全资源最终事实取#1880终包。用户[2026-10-05原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)要求停止新任务，只收敛本1880及必要尾项后由Supervisor显式暂停；当前不提前pause，完成后不选下一能力。本继任首次压缩事实已保全，用户本轮明确特批“无需交接，持续收敛”，仅本轮适用，不改永久规则。具体授权、已核结果和剩余动作见 [原任务](workers/inbound-tls-form.md#正式继任与本轮停止位置)。
+
+## 已交已有 Hysteria2 传输与 masquerade 表单 #1867
 
 integrating PM `PM16-1867` 直属 `SUPERVISOR`，承接 [#1867](https://github.com/wcyws/xui/issues/1867) / [tracking #5](https://github.com/wcyws/xui/issues/5)。用户明确选择已有 Hysteria2/Hysteria，在 timeout/完整 masquerade 八字段表单编辑当前 local typed Draft，经原 Save/同库进程新页面重开/Compile/网页显式 Push 使 HTTP/3 响应真实变化，原合法身份新隧道保持。实际 Version 只读，原全部表单/JSON/history/restore/Diff 保持，不扩 API/backend/认证/TLS/Profile/文件分发/出站。完整输入输出、对象 presence 操作、精确 allowlist 与最小证明见 [唯一任务](workers/hysteria-inbound-form.md)，执行见 [PLAN](PLAN.md)，真实源码取舍见 [Reference](REFERENCE_NOTES.md)。
 
