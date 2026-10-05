@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-05 恢复推进、取用新框架与本次手动交接原文](2026-10-05_USER_RESUME_MANUAL_HANDOFF.md)：1880收敛暂停后，用户允许继续、提醒文档更新并指定本次手动交接；当前控制返回STATUS，永久框架仍取DELIVERY。
+
 - [2026-10-05 停派与本轮收敛后暂停原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)：停止新任务，仅收敛原1880及必要返修、亲验、唯一PR与原Role/资源尾项，随后由Supervisor显式暂停；当前控制与实际状态返回STATUS/原Role回执。
 
 - [2026-10-04–05 独立交接、模型与Role协作调查](2026-10-04_INDEPENDENT_HANDOFF_MODEL_AUDIT.md)：保全审批、“理解后行动”、优先等下级回归、五会话软上限、撤销压缩次数限制及有限范围/独立续任方案实施的原文；核交接成败、模型与PM证明开发分工。包含提前停派/回归收口、明确偏移的异常交接和临时并发场景，执行只取DELIVERY及route。交付/实际同步见[#1876](https://github.com/wcyws/xui/issues/1876)与后续[#1878](https://github.com/wcyws/xui/issues/1878)/[#1882](https://github.com/wcyws/xui/issues/1882)，前序[#1871](https://github.com/wcyws/xui/issues/1871)/[#1874](https://github.com/wcyws/xui/issues/1874)；产品/spec审计见[#1872](https://github.com/wcyws/xui/issues/1872)。
