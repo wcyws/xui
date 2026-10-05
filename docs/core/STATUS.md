@@ -8,6 +8,8 @@
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。续任范围和交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
+[#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md)为本任公开有限结果，integrating PM16已核原provider/consumer并冻结表单及最小真实链材料，当前尚未交付。现typed Draft已有九成员、原入站renderer仅使用四服务端成员；目标是原Save/同库重开/Compile/一条网页显式Push验证ShortIDs变化和原合法身份新连接。五客户端成员仅存储；中心密钥生成/backend扩字段、出站/Profile及独立owner仍后继。必要产品/current/catalog及Worker/资源由PM在同一结果收口，旧1880成果不重做。
+
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
 ## 已有能力与证明边界
