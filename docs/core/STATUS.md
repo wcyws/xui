@@ -1,14 +1,18 @@
 # XUI 当前状态
 
-最近核对：2026-10-04。本页保存当前能力、主链缺口与保全入口；Git/GitHub/Role 和资源状态使用前 fresh 查询。角色职责、任务粒度、模型及通信规则只取 [DELIVERY](DELIVERY.md) 和其链接的操作文档。
+当前协调核对：2026-10-05；能力证明按各原任务的核验范围使用。本页保存当前能力、主链缺口与保全入口；Git/GitHub/Role 和资源状态使用前 fresh 查询。角色职责、任务粒度、模型及通信规则只取 [DELIVERY](DELIVERY.md) 和其链接的操作文档。
 
 ## 当前协调与工作方式
 
-用户[2026-10-05原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5987116349)要求“停止派发新任务, 等待本轮收敛后暂停”。本轮停止新增产品/独立任务；仅收敛既有[#1880](../pm/PM16/workers/inbound-tls-form.md)、必要返修/独立亲验、唯一PR1881与原Worker/PM生命周期及资源尾项。完成后由Supervisor显式pause，当前不提前暂停阻断回归；实际pause状态取原Role和#1403回执。本PM本轮获用户特批继续收敛，不启动新能力或更改永久交接规则。
+用户要求停止新增任务、本轮收敛后暂停。原[#1880](../pm/PM16/workers/inbound-tls-form.md)及PM/Worker、资源尾项已闭合，Supervisor已显式暂停；[最终收口](https://github.com/wcyws/xui/issues/1403#issuecomment-5987455127)与[暂停回执](https://github.com/wcyws/xui/issues/1403#issuecomment-5987458694)为证据，恢复前核当前授权及真实状态。当前不派新能力，不唤醒accepted角色/旧fixture/VM。
+
+[#1882](https://github.com/wcyws/xui/issues/1882)独立任务负责获批的连续性规则与有界只读工具改动，不接管生产Role。规则只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；发布、工具启用、生产实际取版分别留证，均不解除暂停。
+
+Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
+
+## 已有能力与证明边界
 
 [#1880 已有VLESS/Hysteria2 TLS完整表单](../pm/PM16/workers/inbound-tls-form.md#pm-独立验收与交付)接同local typed Draft的TLS16/证书6与原Save/Compile/显式Push，身份/Kind只读、Keep/Set/Unset和行数组/uint64保未编辑presence及数字token。PM独立正常嵌入SPA/14migrations/SQLite由新表单输入两P0全部字段、实际WAL文件锁Save500保local/全表/schema/Node、解除锁原Save恢复及同库进程新页面重开/Compile；AllowInsecure=true可保存而原Compile真实失败/零Frozen，同表单false恢复。原网页一条显式Push整体succeeded/applied，真实SSH-SFTP/CLI-UDS/Agent/固定官方Core证书A→B与TLS1.2→1.3实变，TLS1.2负控和错误身份拒绝、原合法身份新连接保持。保存/编译零隐式SSH/Apply，原身份Binding/A-B/账本历史/旧Bundle及全部原表单/JSON/history/restore/Diff保持。六出站专属字段仅入站存储，证书/CA/目标路径与Node/身份/system-manager隔离为披露前提；REALITY/出站/Profile/ACME/文件分发不计交付。唯一PR1881/原Worker自然final-accept-archive/full资源及本轮停止位置取1880/tracking5终包，旧accepted角色/fixture/VM不唤醒。
-
-**Role事件推送与项目级十分钟检查已部署。** 职责、检查点与暂停语义只取DELIVERY及操作文档；[部署与运行核查记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保存授权、迁移、首轮及整夜证据。生产派遣、暂停和交接取当前用户授权与fresh消息箱/原生turn，框架维护会话不接管生产Supervisor。
 
 [#1867 已有Hysteria2/Hysteria timeout与完整masquerade表单](../pm/PM16/workers/hysteria-inbound-form.md#pm-独立验收与交付)接同local typed Draft与原Save/Compile/显式Push，Version真实只读、对象/成员Keep操作保presence与数字token，全部原表单/JSON/history/restore/Diff保持。PM独立新正常嵌入SPA/14migrations/SQLite用新表单输入全部字段，实际SQL500保local与全表，同库进程新页面重开/Compile；一条原网页显式Push整体succeeded/applied后HTTP3从404变201及新header/多行body，原合法身份新隧道可用、错误身份拒绝。Save/Compile零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；预备Node/TLS/身份与精确探针规则、system-manager隔离按实际披露，不重跑1865 mode矩阵/旧fixture-VM。其他完整协议/传输/认证/TLS/security/出站/Profile及文件分发仍后继；唯一PR/Worker自然final-accept-archive/full资源normal收口取1867/tracking5终包，旧accepted角色不唤醒。
 
@@ -40,13 +44,9 @@
 
 正常中心生产 Push 已由 [#1789/#1790](https://github.com/wcyws/xui/pull/1790) 闭合：HTTP → 本次同库冻结/编译/revision/匹配策略 → Task → SSH/SFTP → CLI/UDS/Agent/官方 Core → 本次整体结果 → 中心 applied。成功、真实 partial/恢复和 shutdown 收尾沿 [PM07 合同与证据](../pm/PM07/workers/center-push-1789.md#pm独立验收与终包)，不重做已交 Node 入口或内部 Apply 分支。
 
-前任协调记录（历史，非当前停派指令）：用户[2026-10-03 要求](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)及[本任原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5962284987)授权最大程度自动推进。本任已在前任自然结束后接管同一 SUPERVISOR、精确归档读回并关闭 [#1799](https://github.com/wcyws/xui/issues/1799)；#1795/#1791 不重复。本轮 [fresh Reviewer 判断](https://github.com/wcyws/xui/issues/1403#issuecomment-5962653223)已接受、自然结束并归档；PM04 Client/Binding 交付已接受、自然结束并精确归档读回，整个 local 证据保全后干净工作树已回收。本任因上下文较长冻结新增派遣，已派角色全部自然收口，按 route 自动交接；最后接管/前任归档尾项见 [#1803](https://github.com/wcyws/xui/issues/1803)。继任 fresh 接管同一 SUPERVISOR，不重启 accepted 角色。临时框架自评仍在 `.local/supervisor-20261003/role-framework-review.md`，保留 PM07 合并后停滞及精确 interrupt/resume、两轮 PM16 自然收口与本轮 PM04 实际观察，不能称全框架完全合格。
-
 **本次 Push 丢回执后的有限运行确认已通过独立生产验收**。#1823 / PR #1824 接通同一连续 owner 只读 provider→snapshot/CLI/SSH/parser→PM07；只在本人整体成功 Apply 的有效连续窗口内证明当前 revision 与已执行限制后，Task 为 succeeded/applied 且中心推进 applied。当前 A/B（含 A 删除 handler）、no_members、正常周期延续已实证；到期未执行、文件失配、重启及仅恢复窗口仍 unknown，读取无 mutation。原回包/partial、旧五段、Task 九字段与 opaque payload 保持。完整门槛、PM 固定 head 验收及隔离 system-manager 边界见 [任务](../pm/PM09/workers/runtime-confirmation.md)。不扫描历史 unknown、不重放、不强制收敛所有 unknown。
 
 Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行真实 Controller/migrations/SQLite/PM04/IR/Compiler；浏览器编辑进入最终 JSON，正常重开同库后保持，真实缺 Profile 失败及修正恢复、raw patch 保真均有证据。Node/Draft/Client/Binding 是明确预备输入，本次没有执行 Node Apply。前序网页 Push 证明另见其任务：真实 SSH/SFTP/CLI/UDS/Agent/官方 Core，systemctl/busctl 隔离宿主且 Node 配置/service 预备。两者不证明 Bootstrap、实际宿主 systemd、完整表单/Profile 或所有 UI。Client/Binding 独立验收同样使用真实嵌入 SPA/Controller/SQLite；只预备 Node、其未使用 SSH 凭据引用与显式 Draft/Core/API，Client/Binding 从本次网页入口创建。双节点保存/重读、同库进程重开、原 Compiler 两协议投影、真实 409/404/错误引用失败及显式修正恢复均有证据，Draft/Traffic/Task/revision 等状态不被改写；不证明 Node Apply、策略配置或 Bootstrap。SHA、请求数量和精确 Role/资源终态留在各终包，后继 fresh 核对。
-
-## 已有能力与证明边界
 
 [#1855 已有入站基础表单](../pm/PM16/workers/inbound-basic-form.md#实现与独立验收证据)已由integrating PM16接入原Xray工作区：真实Node/已有VLESS或Hysteria2选择，id/protocol只读，四字段提交到同local typed文本，经原Save/GET重开/Validate/Compile及原显式Push。JSON与非编辑字段/大数/absent/null/其他组保持，取消无写入，坏相关文本阻止编辑，缺引用保原值。PM独立正常Controller嵌入SPA/SQLite两P0保存重开编译、实际SQL500保输入及14表/Node/runtime保持通过；保存零SSH/Apply，原Push前旧VLESS监听路由A仍可用，成功后新监听路由B可用且旧监听关闭。预备合法身份/Binding/A-B与隔离system-manager边界及精确产品/Role/完整资源终态取任务/#1855；完整协议/transport/security表单仍缺。
 

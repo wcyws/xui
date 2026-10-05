@@ -43,6 +43,7 @@ CREATE TABLE roles (
  phase TEXT NOT NULL DEFAULT 'registered', summary TEXT NOT NULL DEFAULT '',
  blocker TEXT, decision TEXT, evidence TEXT NOT NULL DEFAULT '[]', updated_at TEXT NOT NULL
  ,paused INTEGER NOT NULL DEFAULT 0, pause_reason TEXT, anomaly_key TEXT, check_error TEXT
+ ,review_scope TEXT
 );
 CREATE TABLE instructions (
  id TEXT PRIMARY KEY, sender TEXT NOT NULL REFERENCES roles(id),
@@ -103,9 +104,10 @@ class Store:
 
     @serialized
     def migrate(self):
-        legacy = "paused" not in {r[1] for r in self.db.execute("PRAGMA table_info(roles)")}
+        columns = {r[1] for r in self.db.execute("PRAGMA table_info(roles)")}
+        legacy = "paused" not in columns
         runtimes = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='thread_runtimes'").fetchone()
-        if not legacy and runtimes:
+        if not legacy and runtimes and 'review_scope' in columns:
             return {"migrated": False}
         # Legacy phase text cannot establish permission to wake a task.
         with self.db:
@@ -120,6 +122,8 @@ class Store:
                 self.db.execute(SCHEMA[SCHEMA.index('CREATE TABLE notifications'):].split(';', 1)[0])
             if not runtimes:
                 self.db.execute('CREATE TABLE thread_runtimes (thread_id TEXT PRIMARY KEY, socket_path TEXT NOT NULL)')
+            if 'review_scope' not in columns:
+                self.db.execute('ALTER TABLE roles ADD COLUMN review_scope TEXT')
         return {"migrated": True, "legacy_roles_paused": legacy}
 
     def runtime_for(self, thread_id):
@@ -177,16 +181,65 @@ class Store:
         return cur.lastrowid
 
     @serialized
-    def register(self, role, kind, parent, thread_id, goal, contract, rpc):
+    def register(self, role, kind, parent, thread_id, goal, contract, rpc, review_scope=None):
         self.check_registration(role, kind, parent)
+        self.validate_review_scope(kind, review_scope)
         info = rpc.call("thread/read", {"threadId": thread_id, "includeTurns": False})["thread"]
         self.remember_runtime(thread_id, rpc.for_thread(thread_id).socket_path)
         with self.db:
             self.db.execute(
-                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at,paused) "
-                "VALUES(?,?,?,?,?,?,?,?,0)",
-                (role, kind, parent, info["id"], info["cwd"], goal, contract, now()))
+                "INSERT INTO roles(id,kind,parent,thread_id,cwd,goal,contract_ref,updated_at,paused,review_scope) "
+                "VALUES(?,?,?,?,?,?,?,?,0,?)",
+                (role, kind, parent, info["id"], info["cwd"], goal, contract, now(),
+                 encoded(review_scope) if review_scope is not None else None))
         return self.role(role)
+
+    @staticmethod
+    def validate_review_scope(kind, scope):
+        if scope is None:
+            return
+        if (kind != 'Reviewer' or not isinstance(scope, dict) or set(scope) != {'since', 'until'} or
+                not all(isinstance(v, str) for v in scope.values())):
+            raise ValueError('Only a Reviewer may receive a review_scope with since/until')
+        start, end = (datetime.fromisoformat(scope[k]) for k in ('since', 'until'))
+        if (start.tzinfo is None or end.tzinfo is None or
+                not start <= end <= datetime.now(timezone.utc)):
+            raise ValueError('Review interval must be timezone-aware, ordered and end no later than now')
+
+    def review_evidence(self, reviewer):
+        record = self.actor(reviewer)
+        if record['kind'] != 'Reviewer' or not record['review_scope']:
+            raise ValueError('Reviewer task has no granted review scope')
+        subject = self.role(record['parent'])
+        scope = json.loads(record['review_scope'])
+        # Include carry-in obligations. Processing fields describe the read time,
+        # not a reconstructed snapshot at the interval end.
+        messages = [dict(r) for r in self.db.execute(
+            "SELECT * FROM messages WHERE recipient=? AND julianday(created_at)<=julianday(?) "
+            "AND (julianday(created_at)>=julianday(?) OR handled_at IS NULL "
+            "OR julianday(handled_at)>=julianday(?)) ORDER BY id",
+            (subject['id'], scope['until'], scope['since'], scope['since']))]
+        instructions = [dict(r) for r in self.db.execute(
+            "SELECT * FROM instructions WHERE sender=? AND julianday(created_at)<=julianday(?) "
+            "AND (julianday(created_at)>=julianday(?) OR receipt IS NULL OR receipt!='handled' "
+            "OR julianday(updated_at)>=julianday(?)) ORDER BY created_at,id",
+            (subject['id'], scope['until'], scope['since'], scope['since']))]
+        return {'reviewer': reviewer, 'subject': subject['id'], 'contract': record['contract_ref'],
+                'scope': scope, 'observed_at': now(), 'messages': messages, 'instructions': instructions}
+
+    def status(self, viewer, role, rpc=None):
+        self.actor(viewer)
+        record = self.role(role)
+        if viewer not in (role, record['parent']):
+            raise ValueError('Read only self or direct child status')
+        registration = {'goal': record.pop('goal'), 'contract_ref': record['contract_ref']}
+        diagnostics = {'last_runtime_anomaly': record.pop('anomaly_key'),
+                       'last_check_error': record.pop('check_error')}
+        result = {'role': record, 'registration': registration, 'diagnostics': diagnostics}
+        if rpc is not None:
+            result['live'] = snapshot(rpc, record['thread_id'])
+            result['observed_at'] = now()
+        return result
 
     def check_registration(self, role, kind, parent):
         if self.db.execute("SELECT 1 FROM roles WHERE id=?", (role,)).fetchone():
@@ -223,6 +276,9 @@ class Store:
             kind, parent = request["kind"], request.get("parent")
             goal, contract = request["goal"], request["contract"]
             self.check_registration(role, kind, parent)
+        if successor and request.get('review_scope') is not None:
+            raise ValueError('A successor preserves the original review scope')
+        self.validate_review_scope(kind, request.get('review_scope'))
         create, start = request["create"], request["start"]
         if kind not in ("Supervisor", "PM", "Reviewer", "Worker"):
             raise ValueError("Invalid role kind")
@@ -283,7 +339,8 @@ class Store:
                     create["approvalPolicy"], sandbox_types[create["sandbox"]]):
                 raise ValueError("Created thread configuration differs from request")
             if not successor:
-                self.register(role, kind, parent, result["thread_id"], goal, contract, rpc)
+                self.register(role, kind, parent, result["thread_id"], goal, contract, rpc,
+                              request.get('review_scope'))
                 result["stage"] = "registered"
                 save()
             turn_attempted = True
@@ -565,7 +622,7 @@ def main():
     parser.add_argument("--db", type=Path, default=project_root() / ".local/role-mailbox/state.sqlite3")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
-    sub.add_parser("migrate", help="Add event/runtime schema; pause only pre-event legacy roles")
+    sub.add_parser("migrate", help="Add event/runtime/review schema; pause only pre-event legacy roles")
     p = sub.add_parser('bind-runtime', help='Enroll a legacy project thread from its own App Server; no task or queue changes')
     p.add_argument('--thread', required=True)
     p = sub.add_parser("check", help="One model-free runtime/delivery check")
@@ -581,6 +638,7 @@ def main():
     p.add_argument("--thread", required=True)
     p.add_argument("--goal", required=True)
     p.add_argument("--contract", required=True)
+    p.add_argument('--review-scope', type=Path, help='Creator-granted Reviewer since/until JSON file')
     p = sub.add_parser("create", help="Create, register and start a Role on one App Server connection")
     p.add_argument("--file", required=True, help="JSON request with role/kind/parent/goal/contract/create/start")
     p.add_argument("--result", type=Path, required=True, help="New durable result file; never reused")
@@ -604,7 +662,7 @@ def main():
     p.add_argument("--phase", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--evidence", action="append", default=[])
-    for name in ("status", "inbox", "outbox", "instructions", "wait", "handle", "accept", "takeover", "attention", "push", "pause", "unpause", "notifications"):
+    for name in ("status", "inbox", "outbox", "instructions", "wait", "handle", "accept", "takeover", "attention", "push", "pause", "unpause", "notifications", "review-evidence"):
         p = sub.add_parser(name)
         p.add_argument("--role", required=True)
         if name == "status":
@@ -674,7 +732,8 @@ def main():
                         request = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
                         result = store.create(request, args.result, rpc, args.successor)
                     elif args.cmd == "register":
-                        result = store.register(args.role, args.kind, args.parent, args.thread, args.goal, args.contract, rpc)
+                        scope = json.loads(args.review_scope.read_text()) if args.review_scope else None
+                        result = store.register(args.role, args.kind, args.parent, args.thread, args.goal, args.contract, rpc, scope)
                     elif args.cmd == "send":
                         body = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
                         if not body.strip():
@@ -716,14 +775,13 @@ def main():
                 store.actor(args.role)
                 result = [dict(r) for r in store.db.execute('SELECT * FROM notifications WHERE recipient=? ORDER BY created_at', (args.role,))]
             elif args.cmd == "status":
-                store.actor(args.viewer)
-                role = store.role(args.role)
-                if args.viewer not in (args.role, role["parent"]):
-                    raise ValueError("Read only self or direct child status")
-                result = {"role": role}
                 if args.live:
                     with RoutedRPC(store.runtime_for, RPC) as rpc:
-                        result["live"] = snapshot(rpc, role["thread_id"])
+                        result = store.status(args.viewer, args.role, rpc)
+                else:
+                    result = store.status(args.viewer, args.role)
+            elif args.cmd == 'review-evidence':
+                result = store.review_evidence(args.role)
             elif args.cmd == "inbox":
                 result = store.inbox(args.role)
             elif args.cmd == "instructions":

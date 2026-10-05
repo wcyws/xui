@@ -218,6 +218,121 @@ class MailboxTests(unittest.TestCase):
         self.assertEqual(self.store.role("P")["state"], "delivered")
         self.store.accept("S", "P", result["message_id"], "review.md")
         self.assertEqual(self.store.role("P")["state"], "accepted")
+
+    def test_review_scope_creation_and_read_only_cli_with_carry_in(self):
+        scope = {'since': '2000-01-02T00:00:00+00:00', 'until': '2000-01-03T00:00:00+00:00'}
+        request = self.create_request()
+        request.update(role='R', kind='Reviewer', parent='S', review_scope=scope)
+        server = CreationServer(self.path, Path(self.temp.name) / 'review-rollout.jsonl')
+        server.expected_role = 'R'
+        os.environ['CODEX_THREAD_ID'] = 's-thread'
+        code, created = self.invoke_create(request, server, Path(self.temp.name) / 'review-created.json')
+        self.assertEqual((code, created['stage']), (0, 'turn_started'))
+        self.assertEqual(json.loads(self.store.role('R')['review_scope']), scope)
+        for key, created_at, handled_at in [('old-done', '2000-01-01', '2000-01-01'),
+                                           ('carry', '2000-01-01', None),
+                                           ('in-range', '2000-01-02', '2000-01-02'),
+                                           ('future', '2000-01-04', None)]:
+            mid = self.store.message('P', 'S', 'checkpoint', key)
+            self.store.db.execute('UPDATE messages SET created_at=?,handled_at=? WHERE id=?',
+                                  (created_at, handled_at, mid))
+        self.store.message('P', 'R', 'decision', 'unrelated recipient')
+        for key, created_at, receipt in [('old-done', '2000-01-01', 'handled'),
+                                        ('carry', '2000-01-01', None),
+                                        ('in-range', '2000-01-02', 'received'),
+                                        ('future', '2000-01-04', None)]:
+            self.store.db.execute('INSERT INTO instructions(id,sender,recipient,thread_id,body,created_at,updated_at,receipt) '
+                                  'VALUES(?,?,?,?,?,?,?,?)',
+                                  (key, 'S', 'P', 'pm-thread', key, created_at, created_at, receipt))
+        self.store.db.commit()
+        before = list(self.store.db.iterdump())
+        os.environ['CODEX_THREAD_ID'] = created['thread_id']
+        output = StringIO()
+        with patch.object(sys, 'argv', ['mailbox', '--db', str(self.path), 'review-evidence', '--role', 'R']), \
+                patch('mailbox.RPC', side_effect=AssertionError('Read must not call native RPC')), redirect_stdout(output):
+            self.assertEqual(main(), 0)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result['subject'], 'S')
+        self.assertEqual([m['summary'] for m in result['messages']], ['carry', 'in-range'])
+        self.assertEqual([i['id'] for i in result['instructions']], ['carry', 'in-range'])
+        self.assertEqual(list(self.store.db.iterdump()), before)
+
+    def test_review_requires_grant_and_actor_and_preserves_existing_permissions(self):
+        scope = {'since': '2000-01-01T00:00:00Z', 'until': '2000-01-03T00:00:00Z'}
+        self.store.register('R', 'Reviewer', 'S', 'r-thread', 'review', 'contract', self.server, scope)
+        self.store.register('R2', 'Reviewer', 'S', 'r2-thread', 'ordinary', 'contract', self.server)
+        for actor, target in [('r2-thread', 'R2'), ('pm-thread', 'P'), ('r2-thread', 'R')]:
+            with self.subTest(actor=actor, target=target), patch.dict(os.environ, CODEX_THREAD_ID=actor):
+                with self.assertRaises(ValueError):
+                    self.store.review_evidence(target)
+        os.environ['CODEX_THREAD_ID'] = 'r-thread'
+        for call in (lambda: self.store.status('R', 'S'), lambda: self.store.inbox('S'),
+                     lambda: self.store.child('R', 'P')):
+            with self.assertRaises(ValueError):
+                call()
+        self.store.db.execute("UPDATE roles SET paused=1 WHERE id='S'")
+        self.store.db.commit()
+        self.store.review_evidence('R')
+        self.assertEqual(self.store.role('S')['paused'], 1)
+
+    def test_review_invalid_grant_rejected_before_native_creation(self):
+        for kind, scope in [('Worker', {'since': '2000-01-01T00:00:00Z', 'until': '2000-01-02T00:00:00Z'}),
+                            ('Reviewer', {'since': '2000-01-02T00:00:00Z', 'until': '2000-01-01T00:00:00Z'}),
+                            ('Reviewer', {'since': '2000-01-01', 'until': '2000-01-02'}),
+                            ('Reviewer', {'since': '2000-01-01T00:00:00Z', 'until': '2999-01-01T00:00:00Z'})]:
+            request = self.create_request()
+            request.update(kind=kind, parent='S' if kind == 'Reviewer' else 'P', review_scope=scope)
+            server = CreationServer(self.path, Path(self.temp.name) / 'unused.jsonl')
+            with self.subTest(kind=kind, scope=scope), self.assertRaises(ValueError):
+                self.invoke_create(request, server, Path(self.temp.name) / 'never-created.json')
+            self.assertEqual(server.calls, [])
+
+    def test_review_migration_and_takeover_keep_grant_and_original_state(self):
+        old = Path(self.temp.name) / 'before-review.sqlite3'
+        with sqlite3.connect(old) as db:
+            db.executescript(SCHEMA.replace(' ,review_scope TEXT\n', ''))
+            db.execute("INSERT INTO roles(id,kind,thread_id,cwd,goal,contract_ref,updated_at,paused,check_error) "
+                       "VALUES('S','Supervisor','s','/test','old goal','contract','old',1,'old error')")
+        store = Store(old)
+        try:
+            before = store.role('S')
+            self.assertTrue(store.migrate()['migrated'])
+            self.assertEqual({k: store.role('S')[k] for k in before}, before)
+            self.assertIsNone(store.role('S')['review_scope'])
+            self.assertFalse(store.migrate()['migrated'])
+        finally:
+            store.db.close()
+        scope = {'since': '2000-01-01T00:00:00Z', 'until': '2000-01-03T00:00:00Z'}
+        self.store.register('R', 'Reviewer', 'S', 'r-thread', 'review', 'contract', self.server, scope)
+        self.store.takeover('R', 'r-successor', self.server)
+        os.environ['CODEX_THREAD_ID'] = 'r-successor'
+        self.assertEqual(self.store.review_evidence('R')['scope'], scope)
+        request = self.create_request()
+        request.update(role='R', review_scope=scope)
+        os.environ['CODEX_THREAD_ID'] = 's-thread'
+        with self.assertRaises(ValueError):
+            self.store.create(request, Path(self.temp.name) / 'no-second-grant.json', self.server, successor=True)
+
+    def test_status_separates_history_from_current_binding_without_erasing_it(self):
+        self.store.db.execute("UPDATE roles SET goal='old goal',summary='current result',check_error='old 503',"
+                              "anomaly_key='old turn' WHERE id='P'")
+        self.store.db.commit()
+        before = self.store.role('P')
+        status = self.store.status('S', 'P', self.server)
+        self.assertEqual(status['registration']['goal'], 'old goal')
+        self.assertEqual(status['role']['summary'], 'current result')
+        self.assertNotIn('check_error', status['role'])
+        self.assertEqual(status['diagnostics']['last_check_error'], 'old 503')
+        self.assertEqual(status['live']['turn']['status'], 'completed')
+        self.assertEqual(self.store.role('P'), before)
+        self.store.takeover('P', 'new-pm', self.server)
+        self.assertEqual(self.store.status('S', 'P', self.server)['live']['thread_id'], 'new-pm')
+        self.store.db.execute("UPDATE roles SET paused=1 WHERE id='P'")
+        self.store.db.commit()
+        without_live = self.store.status('S', 'P')
+        self.assertNotIn('live', without_live)
+        self.assertEqual(without_live['role']['paused'], 1)
+        self.assertEqual(without_live['diagnostics']['last_check_error'], 'old 503')
         with self.assertRaises(ValueError):
             self.store.send("S", "P", "restart", "Do it again", self.server)
 
