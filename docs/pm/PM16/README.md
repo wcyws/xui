@@ -6,7 +6,7 @@ integrating PM `PM16-1880` 直属 `SUPERVISOR`，承接 [#1880](https://github.c
 
 首核actual原thread/turn/Sol-max/never-full、自有capi/sudo、assigned唯一branch/clean HEAD090eeded与fresh main、持久列表一致；完整版本在本题local preflight，已向上级status回执。现typed TLS provider已在原Compiler消费，缺口是UI；PM从真实provider/固定Reference自主冻结数组与证书操作、uint64及两P0保存编译/一条VLESS证书与协商实变证明，再提交并分配唯一detached Sol/high Worker。PM单写获准current/catalog并独占独立验收/唯一PR合并与Worker/本题资源收口，永久owner不变，无辅助agent。复用1865→1867有效结论，旧accepted角色/fixture/VM与其他独立目标保持；整能力及尾项完成才delivered，自然停止本段。
 
-唯一正式Worker `WORKER-PM16-1880` 已从冻结 `b561f39c` 的detached树启动，实际首非空turn `gpt-6.1-sol/high`、never/full与原cwd匹配，持久列表可见；创建与配置证据在本题local `requests/worker-created.json` / `worker-list.json`。Worker负责表单/接线/可运行材料，PM独立终验及产品/Role/资源收口仍未开始；启动或检查点不等于能力交付。
+唯一正式Worker `WORKER-PM16-1880` 已从冻结 `b561f39c` 的detached树启动，实际首非空turn `gpt-6.1-sol/high`、never/full与原cwd匹配，持久列表可见；创建与配置证据在本题local `requests/worker-created.json` / `worker-list.json`。Worker首次checkpoint报告表单接线与公共组件通过，生产SQLite/重开/Compile/显式Push材料仍在执行，PM尚未独立验收。PM本thread首次压缩已发生，按DELIVERY只保全移交，以decision向Supervisor交回同角色续接；Worker原绑定/合同保持，未accept/delivered。具体已核事实、未核声明、待办和资源入口见 [任务接续](workers/inbound-tls-form.md#同角色接续首次压缩2026-10-05)。
 
 ## 已交已有 Hysteria2 传输与 masquerade 表单 #1867
 

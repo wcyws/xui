@@ -120,3 +120,17 @@ PM自然规划四公开Zcode label均0，29 OpenPR/40heads与10个既有保全no
 ## 实现与验收证据
 
 冻结提交 `b561f39ce98c9d0aabe28d8c7d33022446222724`；首核版本/Reference/CSV-MD核对在本题preflight。唯一Worker原thread `01a109d9-9d98-7103-8f1a-d4e2ebbe5db2`、首turn `01a109d9-9e55-7152-addc-c776dade6f05` 已启动，actual Sol/high、never/full、assigned detached/HEAD与独立列表一致；请求/创建/list证据在requests/#1880。实现、PM亲验及Git/Role/资源终态取得后记录，不能预写merge/accept/archive。
+
+## 同角色接续（首次压缩，2026-10-05）
+
+触发：本任PM thread `01a109cd-3fa3-7e23-8b7c-5e9a4deae78a` / 本turn `01a109dd-f925-71a1-a2fd-ad380907c3e7` 在 `2026-10-05T02:23:18.386Z` 首次上下文压缩。已知次数1，自己的rollout仅提取压缩事件与当前配置，证据 `preflight/compaction-handoff.json`。按当前DELIVERY首次压缩硬边界，本任停止业务判断、尚未开始的产品集成/亲验/accept/merge/回收，只保全移交，以`decision`交直属Supervisor安排同角色继任；不是交付或新增审批。上级仍为Supervisor thread `01a109c6-0513-79a0-8a93-1a8c63962f99`，本人actual Sol/max、never/full及原assigned cwd匹配，无显式pause。继任尚未创建，本任不自建、不换绑、不归档。
+
+本任已交的是冻结合同与启动事实：产品PR [#1881](https://github.com/wcyws/xui/pull/1881) 为唯一Draft、base main，原文档head `86be982cd3ec83faf81c2b0f8047ed4ca879922f`；本次只补接续文档，准确发布head取#1880交接评论。Worker原detached树核得提交 `88267e5a007987cc0865fb8e26f6da5498043cc4`，取样时工作树clean、原turn仍inProgress/error=null/actual Sol-high，代码尚未集成PM分支。该提交仅作保全定位，未做diff/断言/生产证据验收，Worker仍可按原合同提交后续成果。
+
+待处理checkpoint为role-mailbox message `752` / notification `rm-4246010967d8459d91a323cb427a81c7`，Worker于 `2026-10-05T02:21:44.294+00:00` 报告TLS16/证书6已通过原editGroup进入同texts.inbounds与原REST Save，公共组件及typecheck通过，uint64/逐行string[]/模拟Save500与no-op失效有检查。证据 `worker/attempts/xray-component-03.log` 存在；这里只接收其声明并移交，未读断言或判PASS，不代替PM亲验。Worker明确尚需真实SQLite两P0保存/同库重开/Compile、AllowInsecure真失败恢复、VLESS证书A→B与TLS1.2→1.3原显式Push。checkpoint逐条handle只表示接收/保全移交，不能accept；实际handle/decision回执见本题requests交接证据。
+
+当前唯一产品写入owner是原Worker；本任只写已获准PM文档和本题local。未回归原因是Worker仍在执行、PM首次压缩不能继续等齐或启动验收；不打断Worker、不用pause阻断通知。Worker继续原合同当前段及必要返修，不开启新能力，最终delivered+自然final仍交原PM16-1880标识，由新绑定PM处理。无在途PM生产运行/SSH/Apply/DB写入或合并，PM产品验证、Worker终态/accept/archive、本题资源最终manifest/bundle/回收、Issue/tracking关闭均未做。
+
+下一任由Supervisor沿原创建权限安排；核本任最新自然final、completed/error=null及无在途执行后takeover同一PM Role，Worker绑定保持。严格从assignment及docs唯一启动链定向读取本任务/current/适用合同与所读版本，fresh核Git/GitHub/两Role和暂停/消息/指令；checkpoint的已核事实与未核声明分开回答。然后收原Worker连续提交/可运行材料，独立检查真实provider-consumer、按本合同亲验关键路径，必要返修仍沿唯一Worker，能力集成checkpoint、同唯一PR产品/current/catalog、exact-head review/merge及完整生命周期/资源收口后才PM delivered。不把首次检查点视作已交付，不因换任重跑旧1865→1867矩阵或接管其他目标。
+
+本题local `handoff.md` 是准确版本/请求/事件与待办的小入口；`resource-map.md` 为小资源映射，`resource-manifest.json` 只是Worker启动时的初始机器清单，不能作为最终停止/回收证据。所有原新attempt/DB/cache/证明和两工作树保留，Worker运行中不回收；旧保全资源不动。请求、取版、发布及实际处理回执在本题 `requests/`，完整历史仅按入口查，不复制进启动链。
