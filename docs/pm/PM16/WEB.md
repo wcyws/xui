@@ -248,9 +248,18 @@ AllowInsecure=true may be saved and still fails the original Compiler; an explic
 false resolves it without the removed wire key. Certificate paths reference
 existing Node files; ECH input is hidden and no files/keys are generated or sent.
 Local lexical preservation does not claim byte-identical typed database storage.
-All existing forms/JSON/history/restore/Diff remain; REALITY, outbound, Profile,
-ACME and file distribution remain separate goals. Actual verification and
-prerequisites are recorded in the linked task.
+PM independently verified the normal embedded production executable and real
+SQLite: both P0 forms Save/Compile, a real filesystem WAL lock causing Save500
+while retaining local/data/schema/Node state, explicit unlock recovery, and
+same-DB process/new-page reopen. AllowInsecure=true produces the original typed
+error with zero FrozenCompilation; the same form setting false recovers. One
+original explicit browser Push through real SSH/SFTP/CLI/UDS/Agent to official
+Core changes certificate A to B and TLS1.2 to1.3. Forced TLS1.2 and wrong identity
+fail; a new connection with the original legal identity succeeds. Save/Compile
+sends no implicit SSH/Apply. All existing forms/JSON/history/restore/Diff remain;
+REALITY, outbound, Profile, ACME and file distribution remain separate goals.
+Prepared Node/CA/certificate paths/identity and isolated system-manager commands
+are disclosed in the linked task.
 
 [PM16 #1867](workers/hysteria-inbound-form.md#pm-独立验收与交付) adds the
 existing Hysteria2/Hysteria timeout and full eight-member Masquerade form on the

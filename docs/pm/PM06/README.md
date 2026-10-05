@@ -10,7 +10,7 @@ PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 N
 
 [PM16 #1867](../PM16/workers/hysteria-inbound-form.md#pm-独立验收与交付)新增已有Hysteria2/Hysteria timeout与完整masquerade八字段表单消费此已交typed provider；真实Version只读、对象/成员presence保持，同local→原Save/重开/Compile/显式Push不改。PM16独立新生产嵌入SPA/SQLite从新表单输入全部字段、实际SQL500保local、同库重开/Compile及一条原网页Push实证HTTP3新status/header/body与原合法身份新隧道保持、错误身份拒绝，保存零隐式SSH/Apply。本provider/认证/ownership不变，旧1865运行树不重验；专用认证/TLS/Profile/文件分发/出站仍后继。
 
-[PM16 #1880](../PM16/workers/inbound-tls-form.md)给原C15-F02/F03增加已有VLESS/Hysteria2 TLS16/证书6完整表单consumer，沿同local/Save/重开/Compile/原显式Push；provider/wire/ownership不变。六出站专属字段仅保存，AllowInsecure=true仍可保存并真实编译失败，显式false恢复；证书文件为预备Node路径，不签发/分发。实际独立生产证明及身份/策略保持边界取该任务，旧provider/1865矩阵不重验；REALITY/出站/Profile/ACME仍后继。
+[PM16 #1880](../PM16/workers/inbound-tls-form.md)给原C15-F02/F03增加已有VLESS/Hysteria2 TLS16/证书6完整表单consumer，沿同local/Save/重开/Compile/原显式Push；provider/wire/ownership不变。六出站专属字段仅保存，AllowInsecure=true仍可保存并真实编译失败，显式false恢复；证书文件为预备Node路径，不签发/分发。PM16独立新生产嵌入SPA/SQLite两P0新表单保存/实际文件锁500保全/同库重开Compile与原网页Push官方Core证书A-B/TLS版本和身份正负控通过，保存编译零隐式SSH/Apply；实际证明/身份策略边界取该任务，旧provider/1865矩阵不重验；REALITY/出站/Profile/ACME仍后继。
 
 ## 已交完整 XHTTP 入站 #1859
 
