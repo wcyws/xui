@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 本任能力：已有两 P0 入站 FinalMask / QUIC 表单 #1900
+## 本任能力：已有 SOCKS5 / HTTP 出站五字段表单 #1903
+
+integrating `PM16-1903` 直属稳定 SUPERVISOR，任务 [#1903](https://github.com/wcyws/xui/issues/1903)，tracking [#5](https://github.com/wcyws/xui/issues/5)。明确选择当前 local 已有 SOCKS5/HTTP，以 address/port/username/password/user_level 五字段实际控件，沿原 Submit/local → Save → 同 DB 同 key 新进程新页面实际控件回读 → Compile。完整行为、精确产品/单写文档路径、唯一 detached Worker 随交可运行材料与 PM 亲验路径见 [本任务](workers/outbound-proxy-form.md)，步骤见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md)。
+
+现 typed DTO、builder/renderer 与保存消费链完整；复用 Keep/Set/Unset、lossless 局部编辑和原共享失效机制，不造第二来源。PM 独占唯一正式 Worker、独立亲验、产品与必要 current/catalog 同 PR 合并和子链/全部资源收口，永久 owner 不变。本子集不计完整 OutboundEditor、创建删除/其他协议/Profile 或代理运行效果；旧入站/SSH/VM 矩阵不重验，accepted Role 不唤醒，独立保全不接管。目标与尾项完成才 delivered/自然 final，PM 原树交 Supervisor 保全回收。
+
+## 已交已有两 P0 入站 FinalMask / QUIC 表单 #1900
 
 integrating `PM16-1900` 直属稳定 SUPERVISOR，任务 [#1900](https://github.com/wcyws/xui/issues/1900)，tracking [#5](https://github.com/wcyws/xui/issues/5)。用户明确选择当前 local 已有 VLESS/Hysteria2，编辑同级 FinalMask TCP/UDP 有序 type+opaque settings JSON 列表与完整 QUIC14/UDP Hop typed 表单，沿原 Submit/local → Save → 同库新进程新页面实际控件回读 → Compile。完整行为/精确路径/Worker 随交可运行材料与 PM 亲验见 [唯一任务](workers/inbound-finalmask-form.md)，步骤见 [PLAN](PLAN.md)，实读取舍见 [Reference](REFERENCE_NOTES.md)。
 

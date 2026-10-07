@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-稳定 SUPERVISOR 当前由 root 自有原服务环境承接，thread `01a115a2-d1a5-7bb0-aecb-d4e5eccc1ded` 的真实继任/前任自然 final、takeover 与精确 archive/root 原 cwd 读回已闭合，见 [#1403 接续回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6034857675)。旧 #1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
+稳定 SUPERVISOR 由 root 自有原服务承接；最近换绑、前任自然终态与归档回执取 [#1403 接续来源](https://github.com/wcyws/xui/issues/1403#issuecomment-6036734704)，本届有限范围见 [公开指派](https://github.com/wcyws/xui/issues/1403#issuecomment-6036825695)。旧 #1900/#1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
 
-本届有限周期为 [#1900 已有两 P0 入站 FinalMask / QUIC 表单](../pm/PM16/workers/inbound-finalmask-form.md)：integrating PM16-1900 直属稳定 SUPERVISOR，TCP/UDP type+opaque settings JSON 有序列表与 QUIC14/UDP Hop typed 表单已复用原完整 provider接入；PM 独立正常生产两 P0 全控件 Save/同库新进程新页面实际控件回读/Compile及真实 validator 失败恢复已通过。唯一产品/必要 current/catalog PR、子链/Git/本题全资源收口终态取 [#1900](https://github.com/wcyws/xui/issues/1900)；结果及必要尾项后本届到界直接同 Role 交接，不追加 settings 内部 typed 化、出站/Profile 或运行效果目标。不改永久 owner、独立任务或全部指定保全，PM 自然 final 后原 assigned 树留 Supervisor。
+本届有限周期为 [#1903 已有 SOCKS5/HTTP 出站五字段表单](../pm/PM16/workers/outbound-proxy-form.md)：integrating PM16-1903 直属稳定 SUPERVISOR，用户明确选 current local 已有两协议，编辑 address/port/username/password/user_level，沿原 Submit/local→Save→同 DB 同 key 新进程新页面实际控件回读→Compile。现 provider 完整，PM 自主冻结交互/唯一 Worker随交材料并负责独立亲验、唯一产品/必要 current/catalog PR 合并与子链/Git/全部本题资源收口。结果及必要尾项后本届直接同 Role 交接，不追加其他协议/创建删除/Profile或代理网络效果；不重验已交入站/SSH/VM矩阵，不改永久 owner、独立任务或指定保全，PM 自然 final 后原树交 Supervisor保全回收。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 

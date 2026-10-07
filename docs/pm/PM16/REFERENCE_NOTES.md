@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 SOCKS5 / HTTP 出站五字段表单 #1903
+
+PM 实核共享只读 checkout：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读 Core `infra/conf/{socks,http}.go` 的 client Config/Build；面板 `frontend/src/pages/xray/outbounds/OutboundFormModal.tsx` 的打开/重置/取消/提交和相应协议布局、`protocols/{server-target,socks,http}.tsx`、`frontend/src/schemas/protocols/outbound/{socks,http}.ts`。八文件与固定 commit 同字节，size/SHA256 在本题 `.local/outbound-proxy-form/reference-read.json`；未修改共享 Reference，Worker 须自行实读适用源码。
+
+Core client Build 支持原 compiler 的扁平 address/port/level/user/pass，并映射单 server/至多单 user。采用面板单上游地址端口和可选认证分组、打开取当前值/取消不提交；XUI 的完整五字段包含 user_level，沿现 Keep/Set/Unset/LosslessNumber 与共享 remount/pending 机制，密码控件及原摘要隐藏。拒绝 servers/users 兼容形状、Email/HTTP headers、新协议/网络安全写入、schema defaults/空值 seed/trim、普通 JSON 重建与新依赖；不复制 Reference 业务代码。
+
+原 XUI builder 要 address 非空无首尾空白、port 1..65535、username/password 同时为空或同时提供；表单只检查输入表示、port 范围和 uint32，不复制业务 validator或自动清另一凭据。原 typed 持久解码丢 unknown、scalar absent/null 回零、空认证 omitempty，与 local 未编辑 token/presence 保真分别描述。完整行为和最小同库新进程新页面实际五控件回读/Compile证明见 [任务](workers/outbound-proxy-form.md)，不将字段输出当代理认证/转发效果。
+
 ## 已有两 P0 入站 FinalMask / QUIC 表单 #1900
 
 PM 实读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` TCP/UDP loader、Mask.Build、QuicParamsConfig/FinalMask；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/lib/xray/forms/fields/FinalMaskField.tsx`、`frontend/src/schemas/protocols/stream/finalmask.ts`（实际路径）与 `lib/xray/forms/transport/FinalMaskForm.tsx` 列表/默认/组织/QUIC 部分。四文件均核共享文件与固定 commit 同字节，digest 在 `.local/inbound-finalmask-form/reference-read.json`，共享 checkout 只读；Worker 自己实读适用内容。
