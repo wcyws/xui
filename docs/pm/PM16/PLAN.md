@@ -9,4 +9,4 @@
 3. PM独立fixed diff/生产调用链/材料断言，在自身新run亲跑正常embedded SPA/14migrations/SQLite两P0全字段→原Submit/Save→同DB新进程新页面→Compile；最小公共组件/原consumer/typecheck/build，不重跑旧矩阵。
 4. 必要current/catalog同唯一PR，能力checkpoint无blocker继续exact-head review/merge、Issue/tracking、Worker natural final→accept→精确archive原cwd/service列表读回、完整bundle/资源/digest保全与干净Worker树回收。整能力/尾项后PM delivered/natural final，PM原树留Supervisor，本届到界不追加目标。
 
-当前合同冻结已提交，唯一Worker独立materialize，actual Sol/high、never/full、非空inProgress turn和持久列表可见；尚待实现/材料与PM独立亲验。真实启动及终态只取#1898/#5和原材料，不预写交付/验收。
+完整表单与随交材料已实现，PM固定产品独立公共组件/typecheck及新正常embedded SPA/14migrations/SQLite两P0保存、同DB新进程新页面实际控件回读/Compile亲验通过。最小证明/预备输入/零隐式应用与原字段身份保全边界见任务；唯一PR及Worker/Git/全资源真实终态只取#1898/#5，PM原树留Supervisor，不追加新目标。

@@ -107,4 +107,10 @@ Zcode：fresh四公开队列为空；嵌套presence/lossless和真实页面集�
 
 ## PM 独立验收与交付
 
-待PM固定产品亲验后替换；最终生命周期只在#1898/#5和消息箱终包保存。
+- PM固定审阅Worker产品 `28639477` / 完整证据 `f1ef8177`，产品集成 `046b8dc5`；五个产品/测试文件逐字相同，PM文档同步与Worker实际 `20f0b7ad/77c1d004` 指定路径同文。完整20/HE4/custom6、动作/presence/lossless、现全部表单与原local/remount调用已独立核清。
+- PM新材料仅复制源码和说明，未借Worker DB/binary/cache，亲跑 `bash .local/inbound-sockopt-form/proof/run.sh`：`runs/production-DmNJv1` exit0，正常web/build-production.sh嵌入SPA/14生产migrations/新SQLite及两次正常Controller/新browser/page，TestSockoptFormProduction PASS（9.68s）。新真实页面两P0全字段/类型/有序列表→原Submit/Save→同DB新进程新页面实际local和控件回读→原Compile闭合。
+- TFO bool false/负小数指数按原float64回读，HE最大uint64 `18446744073709551615` 与uint32最大/0/false精确；custom六字符串含空/重复/空格、XFF空行/重复/逗号/空格按序存储回读。HE0仅原Compile输出1/4，Draft不回写；local词法与typed DB原零值/unknown剔除/float64规范化的边界不混淆。
+- 每个阶段比较完整14表；Cancel/no-op/Submit、重开/Compile/停止零写，Save仅Draft Document/version/time变。去Sockopt后的整个Document、三组local、身份/Binding/A-B/账本/Task/revision/history/applied保持。normal polling未改，预备不可用SSH key原解析失败，TCP sentinel零Node连接；零隐式Push/Apply/SSH命令。
+- 合法Node/twoP0 Draft/Core/API、Client/Binding/A-B/账本及原revision/applied经真实repo/service预备，明确为输入；不计Bootstrap/Node/Core/平台Sockopt效果/HE竞速。PM实际读断言/请求/产物/全表及reopened截图。前版新SPA控件回读缺项在accept前交原Worker补足，不由PM长期自写遗漏证明。
+- PM `runs/component-OTCaWc` 的新Sockopt/现XrayPage公共组件与typecheck PASS，含原Save失败保local、原全部表单/no-op失效、Node/API/pending/重读/恢复；组件HTTP模拟和真实production分列。共用控件/backend/API/provider/renderer/Push未改，不重跑旧SQL500/TLS/SSH/VM矩阵；旧证明/保全保持原范围。
+- 独立证明 `.local/inbound-sockopt-form/verification.md`、source-copy.json与完整新run在PM原树；Worker manifest所有21236资源的19043文件/16原始symlink均已核digest/大小且ignored/untracked无遗漏。完整Worker Git bundle及成功/失败/缓存/ignored/工具元数据按原路径保全归档核内容，再完成真实accept/Git/归档/回收；精确生命周期只在[#1898](https://github.com/wcyws/xui/issues/1898)/[#5](https://github.com/wcyws/xui/issues/5)与消息箱终包保存，PM原树留Supervisor保全回收。本有限周期结果及必要尾项后自然final，不追加目标。
