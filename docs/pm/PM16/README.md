@@ -4,7 +4,9 @@
 
 integrating `PM16-1900` 直属稳定 SUPERVISOR，任务 [#1900](https://github.com/wcyws/xui/issues/1900)，tracking [#5](https://github.com/wcyws/xui/issues/5)。用户明确选择当前 local 已有 VLESS/Hysteria2，编辑同级 FinalMask TCP/UDP 有序 type+opaque settings JSON 列表与完整 QUIC14/UDP Hop typed 表单，沿原 Submit/local → Save → 同库新进程新页面实际控件回读 → Compile。完整行为/精确路径/Worker 随交可运行材料与 PM 亲验见 [唯一任务](workers/inbound-finalmask-form.md)，步骤见 [PLAN](PLAN.md)，实读取舍见 [Reference](REFERENCE_NOTES.md)。
 
-PM actual root 自有 gpt-6.1-sol/max、never/full、原服务认证，assigned clean 唯一 branch/基线/fresh main、真实非空 turn 与独立持久列表已核；首理解回执已回直属 SUPERVISOR。原 typed provider/保存编译链完整，唯一全新 Worker 已独立 materialize，actual Sol/high、never/full、detached 冻结 HEAD 与持久列表已核，见 [本题启动回执](https://github.com/wcyws/xui/issues/1900#issuecomment-6035201637)，实现返回连续提交，PM 负责独立亲验、唯一产品/必要 current/catalog PR 与子链/Git/本题全部资源收口。完整目标及必要尾项后 delivered/自然 final，PM 树留 Supervisor；不扩 settings 内部专用表单/backend/Core/Push/出站/Profile，不重验旧矩阵或唤醒 accepted Role，无业务删除授权，永久 owner 不变。精确启动与生命周期取 #1900 和 `.local/inbound-finalmask-form/`。
+表单已接原 lossless local/editGroup；TCP4/UDP8 是既有 type 提示，settings 保任意原样 JSON，QUIC14 与 nested ports.range/interval 保原 typed 键、presence 和精确整数。PM 独立完整 diff/provider-consumer 与正常 embedded SPA/14 migrations/新 SQLite 亲跑两 P0 全部新控件 → 原 Submit/Save → 同 DB 同 key 新进程新页面实际全控件回读 → Compile，通过真实 validator 失败和同表单修正恢复。Cancel/no-op/Submit/回读/Compile 全库零写，Save 仅 Draft Document/version/time；原字段、身份 Binding/A-B、账本历史/Task/revision/applied 保持，全部原表单含 no-op 的相互失效通过。
+
+PM actual root 自有 Sol/max、唯一新 Worker Sol/high、never/full 与持久会话已核；normal polling 未改，预备不可用 SSH key 在解析阶段拒绝，sentinel 零 Node TCP 的限制明示。只交新 UI、持久和原编译消费，不计 mask/QUIC/UDP Hop 运行效果，不扩 settings 内部专用表单/backend/Core/Push/出站/Profile或重验旧矩阵。必要 current/catalog 与产品同唯一 PR；精确启动、独立验收、Role/Git/完整资源终态取 [#1900](https://github.com/wcyws/xui/issues/1900)、[#5](https://github.com/wcyws/xui/issues/5)与[任务证明](workers/inbound-finalmask-form.md#pm-独立验收与交付)，永久 owner 和独立保全不变，PM 自然 final 后原树留 Supervisor。
 
 ## 已交已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单 #1898
 

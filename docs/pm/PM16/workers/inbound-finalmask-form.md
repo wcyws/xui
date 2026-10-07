@@ -91,3 +91,17 @@ Worker 必须随本结果交 `.local/inbound-finalmask-form/README.md`、独立 
 所有新 source/run/DB/binary/bundle/成功失败/cache/ignored/raw symlink 均列完整资源清单，保原相对路径、size/digest；不漏 ignored 产物，不解包旧大归档。Worker 在交付前提供自身材料 manifest/完整保全入口，PM 收口保全自身/Worker 全树及 Git bundle。PM 全能力/必要尾项后 delivered/自然 final，assigned 树留 Supervisor 保全回收；不追加出站/Profile/settings typed 化等非紧密目标。
 
 Zcode：本轮 fresh 四公开队列空；nested presence/lossless/真实页面链是同一内聚结果，没有准备/验收更便宜且可独立接入的冻结包，不拆 mock/fixture/文档填队列。生命周期、成果/资源尾项只落原 Issue 和本题包，不另建验证台账。
+
+## PM 独立验收与交付
+
+Worker 在冻结树返回连续 `c86ad900` / `88e1812e`，产品仅八个授权 Web 路径；后者给原 Basic/XHTTP/Transport 补同一 `inboundsEditKey`，使 FinalMask no-op Submit 也失效全部原会话，无业务删除。PM 集成为 `a3aff4a5` / `ec83f33f`，独立完整读 diff、原 typed InboundConfig/FinalMaskConfig、Draft patch/CompileFrozen、BuildNodeIR/C17-F02/C16-F06 和 lossless UI consumer，确认 C29-F04 直接组织 C29-F07，而 Web 不直接调用 backend renderer/HTTP Function 或构造最终 JSON。Worker 已 delivered，原 root 服务核自然 final `completed/error=null`、无在途执行；accept/精确 archive、唯一产品 PR/Issue/Git/资源终态取 [#1900](https://github.com/wcyws/xui/issues/1900)和 [#5](https://github.com/wcyws/xui/issues/5)，本节不替代真实收口回执。
+
+PM 独立执行新 FinalMask、原 XrayPage、受影响 XHTTP/Sockopt 公共组件和 typecheck，正常 `bash web/build-production.sh` 通过；最终补共享失效 key 后重跑 XrayPage 与正常 build，产品源码与 Worker 最终 head 相同。HTTP 模拟的公共组件证明列表稳定行、全部 JSON value kind/数字 token/unknown/presence、Go integer 输入表示/边界、取消/no-op/非法 nested shape、折叠/动作保编辑及原目标/text/Node/API/pending/Save/重读/恢复相互失效，生产证明由以下本人 run 承担。
+
+PM 完整读 `.local/inbound-finalmask-form/README.md`、`run-production.mjs`、`seed-snapshot.py`、`seed-input.json`、`form-input.json` 的真实输入和断言，再原相对路径复制材料与独立浏览器工具，于自身集成树执行 `node .local/inbound-finalmask-form/run-production.mjs pm-run`，结果 PASS，source head `ec83f33ff9171bc30452f4d31b732d6758f8887f`。入口取自身 cwd/正常 `web/xpanel-controller` 嵌入 SPA，14 个生产 migrations 创建新 SQLite；SecretCodec key 持久且两个进程相同，Chrome 两个独立 profile，正常生产 router/polling，无替换 provider/前端 HTTP 拦截/旧 Role fixture。输入预备原 Node/Draft/Core/API、原 TLS carrier 文件、GlobalClient/stat/Binding、A/B/账本历史、Task/revision/applied；原 PATCH `{}` 的 typed 规范化在观察 baseline 之前，不计新表单能力。
+
+两 P0 均从实际 DOM 控件填全部 TCP/UDP 有序/重复 mask、opaque settings object/array/string/number/false/0/空/null/unknown 与精确大数、QUIC14、四 uint64 window（含最大值）、大 signed int64 streams、uint32 range 多行/重复和 int32 interval → 原 Submit/Save。停止首 Controller/浏览器，使用同 DB 同 key 新 Controller/新 profile/page，明确重新选两目标并读取全部实际 input/select/textarea；`actual-control-readbacks.json`、截图与 traces 记录结果，全部精确一致。原 Compile 回包与页面预览一致，按原 compiler 的 tag（不依赖 ID 排序后的数组位置）比对最终 `streamSettings.finalmask`；原 transport/security/Sockopt/XMUX/clients、其他 inbound/outbound 及身份 maps 与 baseline 相同。Compile 字段不代表 mask/QUIC/UDP Hop 运行效果。
+
+全 14 表/columns/blob/schema 逻辑快照证明 Cancel/no-op/Submit/新控件回读/Compile/正常 shutdown 零写，四次 Save 只改 node_drafts 的 document/draft_version/updated_at；created_at、身份/stat/Binding、A/B/历史/Task/revision/applied 与所有其他表不变，其他三组 local 文本和第三 inbound 保持。新表单保存 `unsupported-proof-value` congestion 后原 Compile 真实 HTTP500 `INTERNAL_ERROR` 且无预览，当前 HTTP 层隐藏私有 domain message 的合同保持；同一表单只纠正 congestion 并 Save 后 Compile 恢复成功，失败/成功快照和回包全保留。browser mutation 仅四次原 PATCH Save 与四次原 POST Compile，没有隐式 Push/Apply。
+
+正常 polling 保留；预备 encrypted 不可用 SSH private-key string 由原 dialer 在解析阶段报 `SSH_AUTH/no key found`，Node loopback TCP sentinel 零连接。该前提只限定没有 Node TCP，不证明 SSH 成功/应用，也不重跑旧 SQL500/TLS/REALITY/全 SSH/VM矩阵。所有本人 source/run/DB/binary/正常 ignored SPA/tool/cache/bundle 与 Worker 的成功/失败/ignored/raw symlink 原路径资源取 `.local/inbound-finalmask-form/` 和原 Issue 完整保全包；PM 自然 final 后自身 assigned 树留 Supervisor 保全回收。
