@@ -124,3 +124,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 Sockopt 表单合同 #1898
 
 [本题](inbound-sockopt-form.md)已接当前同一local `texts.inbounds`的已有VLESS/Hysteria2同级Sockopt20/HE4/custom6表单，由C29-F04直接组织C29-F07，局部明确差异回原editGroup；原Save/同库重开/Compile/显式Push及所有原表单/history/restore/Diff保持。对象/列表/成员presence、TFO bool-number、HE uint64和原remount失效取本题完整合同；UI间接消费既有C16-F03，不改本旧workspace/provider合同。PM独立正常embedded SPA/14migrations/新SQLite两P0全字段保存、同DB新进程新页面实际local/控件回读与Compile已通过；Submit/Compile零写、Save仅Draft、原身份BindingA-B/历史保持。预备输入与normal polling/不可用SSH key/sentinel零连接披露；不重跑旧SQL500/TLS/SSH/VM或声称平台调优。
+
+## 当前 FinalMask / QUIC 表单合同 #1900
+
+[本题](inbound-finalmask-form.md#pm-独立验收与交付)已接同一 local `texts.inbounds` 的已有 VLESS/Hysteria2 同级 FinalMask TCP/UDP type+opaque settings JSON 有序列表和 QUIC14/nested typed UDP Hop；C29-F04 直接组织 C29-F07，明确差异回原 editGroup。presence、任意 JSON/原精确 number token、Go integer 表示与 nested 列表动作见完整合同；所有原表单含 no-op Submit 共用 remount 失效，原 Save/重读/Compile/history/restore/Diff 保持。PM 独立正常 embedded SPA/14 migrations/新 SQLite 两 P0 全控件 Save、同 DB 同 key 新进程新页面全部实际控件回读/Compile、真实 validator 失败修正恢复已通过；全表 Submit/Compile 零写、Save 仅 Draft/身份 BindingA-B/历史保持。预备输入与 normal polling/不可用 key/sentinel 限制明示；UI 间接消费原 C16-F06，不改 provider/Core/Push，不计网络效果或重跑旧矩阵。

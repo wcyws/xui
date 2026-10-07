@@ -160,6 +160,8 @@ ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://git
 
 ## 下游交接
 
+[PM16 #1900](../PM16/workers/inbound-finalmask-form.md#pm-独立验收与交付)已接已有两 P0 同级 FinalMask TCP/UDP type+opaque settings JSON 有序列表、完整 QUIC14/typed UDP Hop 的直接 Web consumer；沿原 local Submit/Save/typed Draft/CompileFrozen/BuildNodeIR/CompileInbounds 间接消费本 C16-F06，永久 owner、provider/validator/renderer 与 direct caller 不变。任意 raw JSON、presence/精确 uint64/int64、typed DB 规范化及原 empty-array/nil 输出边界取本题。Integrating PM16 独立正常 embedded SPA/14 migrations/新 SQLite 两 P0 全控件 Save、同 DB 同 key 新进程新页面实际全控件回读/Compile、真实 validator 失败修正恢复已通过；全表零写/Save 仅 Draft与原身份 BindingA-B/历史保持，预备输入/normal polling/key/sentinel 限制明示。只证明新 UI/持久/原编译消费，不计 mask/QUIC/UDP Hop 运行效果或要求旧 SQL500/TLS/SSH/VM矩阵，独立治理与保全不变。
+
 [PM16 #1898](../PM16/workers/inbound-sockopt-form.md)已接已有两P0同级Sockopt完整20字段、HE4和custom6的直接Web表单消费；UI间接沿原local Submit/Save/typed Draft/CompileFrozen/BuildNodeIR/CompileInbounds调用本RenderSockopt，provider合同和direct消费者仍不变。HE absent保持nil、present0输出1/4，uint64精确与TFO bool-number/store float64边界由新consumer明确；新正常embedded SPA/14migrations/SQLite两P0完整表单Save、同DB新进程新页面实际控件回读与Compile由integrating PM16独立亲验通过，Save仅Draft/Compile纯读及原字段身份保全；预备输入/normal polling与sentinel边界取任务。没有新平台调优、HE竞速、Node/Push或旧fixture矩阵要求，完整合同/证明边界见本题，永久owner与独立任务不变。
 
 PM05 [#1242](https://github.com/wcyws/xui/pull/1242) 的 `BuildNodeIR(NodeBuildInput) (NodeIR,error)` 已由 C17-F01 实际消费。父包返回同次 Resolved neutral、typed Inbounds/Outbounds、Warnings/Validation 和仅覆盖 neutral 的 fingerprint；neutral 不能替代 typed 列表，也不能作为完整配置缓存键。Draft/carrier 来源规则见 [C11-F04 合同](../PM05/workers/C11-F04.md)。

@@ -17,6 +17,7 @@ import { InboundTransportEditor } from '../features/xray/InboundTransportEditor'
 import { InboundHysteriaEditor } from '../features/xray/InboundHysteriaEditor';
 import { InboundRealityEditor } from '../features/xray/InboundRealityEditor';
 import { InboundSockoptEditor } from '../features/xray/InboundSockoptEditor';
+import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor';
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
@@ -220,11 +221,11 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           <dt>last_applied_revision</dt><dd className="mono">{view.draft.last_applied_revision || 'None confirmed'}</dd>
         </dl>
         <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
-        <InboundBasicEditor inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
+        <InboundBasicEditor key={`basic-${inboundsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundXHTTPEditor inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundXHTTPEditor key={`xhttp-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundTransportEditor inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundTransportEditor key={`transport-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundHysteriaEditor key={`hysteria-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
@@ -233,6 +234,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundRealityEditor key={`reality-${inboundsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundSockoptEditor key={`sockopt-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
+        <InboundFinalMaskEditor key={`finalmask-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
