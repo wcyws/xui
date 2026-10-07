@@ -68,6 +68,10 @@ try {
   });
   globalThis.fetch = async (url, options) => {
     calls.push([url, options]);
+    if (url === '/api/v1/security/reality/short-id') {
+      assert.equal(options.method,'POST');assert.equal(Object.hasOwn(options,'body'),false);
+      return response(envelope({short_id:'0123456789abcdef'}));
+    }
     if (url === '/api/v1/security/reality/keypair') {
       assert.equal(options.method,'POST');assert.equal(Object.hasOwn(options,'body'),false);
       if(deferPair)return new Promise(resolve=>pairRequests.push({signal:options.signal,resolve:()=>resolve(response(envelope({private_key:'late-private',public_key:'late-public'})))}));
@@ -439,8 +443,8 @@ try {
   await edit('inbounds',stringify(realitySeed,null,2));await click('Save Draft');
   const realityBefore=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(name=>[name,area(name).props.value]));
   await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
-  await openReality();await realitySet('Target','explicit-target');await realitySet('Fingerprint',' stored fp ');const localBeforePair=area('inbounds').props.value;await click('Generate REALITY key pair');assert.equal(area('inbounds').props.value,localBeforePair);assert.equal(realityDialog()[0].find(e=>e.props['aria-label']==='PrivateKey value').props.value,'api-private');await click('Submit REALITY to local Draft');
-  const expectedReality=parse(realityBefore.inbounds);Object.assign(expectedReality.at(-1).security.Reality,{Target:'explicit-target',Fingerprint:' stored fp ',PrivateKey:'api-private',PublicKey:'api-public'});
+  await openReality();await realitySet('Target','explicit-target');await realitySet('Fingerprint',' stored fp ');const localBeforePair=area('inbounds').props.value;await click('Generate REALITY key pair');assert.equal(area('inbounds').props.value,localBeforePair);assert.equal(realityDialog()[0].find(e=>e.props['aria-label']==='PrivateKey value').props.value,'api-private');await click('Generate and add one server ShortID');assert.equal(area('inbounds').props.value,localBeforePair);await click('Submit REALITY to local Draft');
+  const expectedReality=parse(realityBefore.inbounds);Object.assign(expectedReality.at(-1).security.Reality,{Target:'explicit-target',Fingerprint:' stored fp ',PrivateKey:'api-private',PublicKey:'api-public',ShortIDs:['aa','0123456789abcdef']});
   assert.deepEqual(parse(area('inbounds').props.value),expectedReality);for(const group of ['outbounds','core','raw_patch'])assert.equal(area(group).props.value,realityBefore[group]);
   assert.equal(renderer.root.findAll(entry=>entry.props['aria-label']==='Compiled Draft preview').length,0);assert.equal(renderer.root.findAll(entry=>entry.props['aria-label']==='Saved Draft validation').length,0);
   failSave=true;const realitySubmitted=area('inbounds').props.value;await click('Save Draft');assert.equal(area('inbounds').props.value,realitySubmitted);assert.deepEqual(stored.document.inbounds,parse(realityBefore.inbounds));

@@ -4,13 +4,13 @@ import { XHTTPField } from './InboundXMUXFields';
 import { fieldEdits, fieldError, originalValue, type FieldEdit, type FieldEdits } from './xhttpFields';
 import { readRealityInbounds, readRealityObject, submitRealityFields, realityFields, realityGroups, type RealityInbound } from './realityFields';
 
-type KeyPairClient = Pick<ApiClient, 'generateRealityKeyPair'>;
+type RealityClient = Pick<ApiClient, 'generateRealityKeyPair' | 'generateRealityShortID'>;
 
 export function InboundRealityEditor({ inboundsText, disabled, onSubmit, client }: {
-  inboundsText: string; disabled: boolean; onSubmit: (text: string) => void; client: KeyPairClient;
+  inboundsText: string; disabled: boolean; onSubmit: (text: string) => void; client: RealityClient;
 }) {
   const [selected, setSelected] = useState('');
-  const [opened, setOpened] = useState<{ index: number; text: string; client: KeyPairClient } | null>(null);
+  const [opened, setOpened] = useState<{ index: number; text: string; client: RealityClient } | null>(null);
   const inputs = useMemo(() => {
     try { return { rows: readRealityInbounds(inboundsText), error: null }; }
     catch (cause) { return { rows: [], error: cause instanceof Error ? cause.message : String(cause) }; }
@@ -48,7 +48,7 @@ export function InboundRealityEditor({ inboundsText, disabled, onSubmit, client 
 }
 
 function RealityForm({ inbound, onCancel, onSubmit, client }: {
-  inbound: RealityInbound; onCancel: () => void; onSubmit: (edits: FieldEdits) => void; client: KeyPairClient;
+  inbound: RealityInbound; onCancel: () => void; onSubmit: (edits: FieldEdits) => void; client: RealityClient;
 }) {
   const reality = readRealityObject(inbound);
   const [edits, setEdits] = useState(() => fieldEdits(reality, realityFields));
@@ -61,21 +61,30 @@ function RealityForm({ inbound, onCancel, onSubmit, client }: {
     previous?.abort();
   }
   useEffect(() => () => invalidate(), []);
-  async function generate() {
+  const shortIDs = edits.ShortIDs.action === 'set' ? edits.ShortIDs.strings ?? [] :
+    edits.ShortIDs.action === 'unset' || reality.ShortIDs == null ? [] :
+    Array.isArray(reality.ShortIDs) && reality.ShortIDs.every((value) => typeof value === 'string') ? reality.ShortIDs as string[] : null;
+  async function generate(kind: 'keypair' | 'short-id') {
     if (request.current) return;
     const pending = new AbortController();
     request.current = pending;
     setGenerating(true);
     setGenerationError(null);
-    const result = await client.generateRealityKeyPair(pending.signal);
+    const result = await (kind === 'keypair' ? client.generateRealityKeyPair(pending.signal) : client.generateRealityShortID(pending.signal));
     if (request.current !== pending) return;
     request.current = null;
     setGenerating(false);
     if (result.ok) {
-      setEdits((current) => ({ ...current,
-        PrivateKey: { ...current.PrivateKey, action: 'set', text: result.value.private_key },
-        PublicKey: { ...current.PublicKey, action: 'set', text: result.value.public_key },
-      }));
+      if ('short_id' in result.value) {
+        const shortID = result.value.short_id;
+        setEdits((current) => ({ ...current, ShortIDs: { ...current.ShortIDs, action: 'set', strings: [...shortIDs!, shortID] } }));
+      } else {
+        const pair = result.value;
+        setEdits((current) => ({ ...current,
+          PrivateKey: { ...current.PrivateKey, action: 'set', text: pair.private_key },
+          PublicKey: { ...current.PublicKey, action: 'set', text: pair.public_key },
+        }));
+      }
     } else setGenerationError(result.error);
   }
   const invalid = realityFields.some((definition) => fieldError(definition, edits[definition.name]));
@@ -94,8 +103,11 @@ function RealityForm({ inbound, onCancel, onSubmit, client }: {
       <dt>transport (read-only)</dt><dd><code>{inbound.transport ? originalValue(inbound.transport, 'Kind') : 'absent'}</code></dd>
       <dt>security (read-only)</dt><dd>reality</dd></dl>
     <p className="muted">Keep original writes nothing; Set value writes your value; Unset removes only that field. Backend checks combinations. Collapsing groups keeps your edits.</p>
-    <button type="button" disabled={generating} onClick={generate}>Generate REALITY key pair</button>
-    {generating ? <p role="status">Generating REALITY key pair…</p> : null}
+    <button type="button" disabled={generating} onClick={() => generate('keypair')}>Generate REALITY key pair</button>
+    <button type="button" disabled={generating || shortIDs === null} onClick={() => generate('short-id')}>Generate and add one server ShortID</button>
+    <p className="muted">Adds one value to the server ShortIDs edits. Submit locally, then Save Draft and explicitly Push to apply.</p>
+    {shortIDs === null ? <p className="muted">Original ShortIDs is not a string list. Choose Set value or Unset to replace it before generating.</p> : null}
+    {generating ? <p role="status">Generating REALITY value…</p> : null}
     {generationError ? <p role="alert" className="draft-edit-error">{generationError.message}
       {generationError.code ? ` · ${generationError.code}` : ''}{generationError.requestId ? ` · request_id: ${generationError.requestId}` : ''}</p> : null}
     {fields(realityGroups[0])}

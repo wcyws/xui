@@ -13,7 +13,7 @@ try {
     {"id":"empty","tag":"empty","protocol":"vless","transport":{"Kind":"ws"},"security":{"Kind":"reality","Reality":{}}},
     {"id":"other","tag":"other","protocol":"hysteria2","security":{"Kind":"tls","TLS":{}}}
   ]`;
-  const submissions=[];let pending=[];const client={generateRealityKeyPair:signal=>new Promise(resolve=>pending.push({signal,resolve}))};let props={client,inboundsText:input,disabled:false,onSubmit:text=>submissions.push(text)};
+  const submissions=[];let pending=[];const client={generateRealityKeyPair:signal=>new Promise(resolve=>pending.push({signal,resolve})),generateRealityShortID:signal=>new Promise(resolve=>pending.push({signal,resolve}))};let props={client,inboundsText:input,disabled:false,onSubmit:text=>submissions.push(text)};
   await act(async()=>{renderer=create(React.createElement(InboundRealityEditor,props));});
   const control=label=>renderer.root.find(entry=>['input','select','textarea'].includes(entry.type)&&entry.props['aria-label']===label);
   const button=label=>renderer.root.findAllByType('button').find(entry=>entry.props['aria-label']===label||entry.children.join('')===label);
@@ -69,5 +69,42 @@ try {
   for(const invalidate of [async()=>click('Cancel REALITY edit'),async()=>change('Existing local REALITY inbound','1'),async()=>update({inboundsText:input+' '}),async()=>update({disabled:true}),async()=>update({client:{...client}})]){
     await update({inboundsText:input,disabled:false,client});await open();await click('Generate REALITY key pair');const old=pending.at(-1);await invalidate();assert.equal(old.signal.aborted,true);await act(async()=>old.resolve({ok:true,value:{private_key:'late-private',public_key:'late-public'}}));assert.equal(dialogs().length,0);assert.ok(!JSON.stringify(renderer.toJSON()).includes('late-private'));
   }
+  // Server-list generation consumes the effective action, preserves exact rows and other edits.
+  const add = 'Generate and add one server ShortID';
+  const generatedShortID = '0123456789abcdef';
+  const finishShortID = async () => act(async()=>pending.at(-1).resolve({ok:true,value:{short_id:generatedShortID}}));
+  const listInput=parse(input);listInput[0].security.Reality.ShortIDs=['',' same, unsplit ',' same, unsplit '];
+  for(const action of ['keep','set','unset']) {
+    await update({inboundsText:stringify(listInput),disabled:false,client});await open();
+    await set('Target','other manual edit');await set('ShortID','client manual edit');
+    await change('ShortIDs action','set');await change('ShortIDs row 2','manual server row');
+    await change('ShortIDs action',action);
+    const before=submissions.length;await click(add);
+    assert.equal(button('Generate REALITY key pair').props.disabled,true);assert.equal(button(add).props.disabled,true);assert.equal(button('Submit REALITY to local Draft').props.disabled,true);
+    await finishShortID();assert.equal(submissions.length,before);
+    const expectedRows=action==='keep'?['',' same, unsplit ',' same, unsplit ']:action==='set'?['','manual server row',' same, unsplit ']:[];
+    assert.equal(control('ShortIDs action').props.value,'set');
+    assert.deepEqual(renderer.root.findAll(e=>e.type==='input'&&/^ShortIDs row /.test(e.props['aria-label']??'')).map(e=>e.props.value),[...expectedRows,generatedShortID]);
+    assert.equal(control('Target value').props.value,'other manual edit');assert.equal(control('ShortID value').props.value,'client manual edit');
+    await click('Submit REALITY to local Draft');const expected=parse(stringify(listInput));Object.assign(expected[0].security.Reality,{ShortIDs:[...expectedRows,generatedShortID],Target:'other manual edit',ShortID:'client manual edit'});assert.deepEqual(parse(submissions.at(-1)),expected);
+  }
+  for(const original of [undefined,null]) {
+    const source=parse(input);if(original===undefined)delete source[0].security.Reality.ShortIDs;else source[0].security.Reality.ShortIDs=original;
+    await update({inboundsText:stringify(source)});await open();await click(add);await finishShortID();assert.equal(control('ShortIDs row 1').props.value,generatedShortID);await click('Cancel REALITY edit');
+  }
+  const malformed=parse(input);malformed[0].security.Reality.ShortIDs=['kept',42];
+  await update({inboundsText:stringify(malformed)});await open();assert.equal(button(add).props.disabled,true);
+  await change('ShortIDs action','unset');await click(add);await finishShortID();assert.equal(control('ShortIDs row 1').props.value,generatedShortID);await click('Cancel REALITY edit');
+  await update({inboundsText:stringify(listInput)});await open();await set('Target','failure keeps this');await click(add);
+  await act(async()=>pending.at(-1).resolve({ok:false,error:{message:'ShortID failure',code:'INTERNAL_ERROR',requestId:'short-id-failure'}}));
+  assert.equal(control('Target value').props.value,'failure keeps this');assert.equal(control('ShortIDs action').props.value,'keep');assert.ok(JSON.stringify(renderer.toJSON()).includes('short-id-failure'));
+  await click(add);const staleShortID=pending.at(-1);await set('ShortID','manual wins');assert.equal(staleShortID.signal.aborted,true);
+  await click('Generate REALITY key pair');const freshPair=pending.at(-1);await act(async()=>staleShortID.resolve({ok:true,value:{short_id:'late-short-id'}}));assert.equal(button(add).props.disabled,true);assert.equal(control('ShortIDs action').props.value,'keep');
+  await act(async()=>freshPair.resolve({ok:true,value:{private_key:'fresh-pair-private',public_key:'fresh-pair-public'}}));
+  await click(add);const staleShortFailure=pending.at(-1);await set('Target','new edit');await click(add);const freshShort=pending.at(-1);
+  await act(async()=>staleShortFailure.resolve({ok:false,error:{message:'late short failure'}}));assert.equal(button(add).props.disabled,true);assert.ok(!JSON.stringify(renderer.toJSON()).includes('late short failure'));
+  await act(async()=>freshShort.resolve({ok:true,value:{short_id:generatedShortID}}));await click('Cancel REALITY edit');
+  await open();const beforeCancel=submissions.length;await click(add);const cancelledShort=pending.at(-1);await click('Cancel REALITY edit');await open(1);
+  assert.equal(cancelledShort.signal.aborted,true);await act(async()=>cancelledShort.resolve({ok:true,value:{short_id:'cancelled-late'}}));assert.equal(control('ShortIDs action').props.value,'keep');assert.equal(submissions.length,beforeCancel);
   console.log('REALITY component: PASS (nine fields, presence, strings, hidden key, lossless local edits, cancellation and invalidation)');
 } finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}
