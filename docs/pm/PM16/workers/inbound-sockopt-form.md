@@ -93,7 +93,11 @@ Zcode：fresh四公开队列为空；嵌套presence/lossless和真实页面集�
 
 ## Worker 证据
 
-待唯一Worker记录实际实现、Reference、验证、exact连续commits、可运行材料和完整资源清单。
+- 首核 assigned clean detached `5b5ed4fda83d61dda556d8e33f0088634efe0439`；thread `01a11569-c1e9-7f72-a238-7bf51f376afc` / 非空 turn `01a11569-c2ae-78e2-b4ea-8586cea77896`，live Sol/high、never/full、root自有环境/原socket，持久unarchived列表可见，mailbox attention ready。完整v1/current合同和真实字段/注册链按入口读取，冻结版本不改变。
+- 自己实读共享 Xray-core@`5ca6f4b7` 的完整 `infra/conf/transport_sockopt.go` 及 3x-ui@`2730e4d` 四个指定文件；采用字段/类型事实、分组和稳定条目 Add/Remove，复用XUI现XHTTPField/精确integer/string[]控件及TLS稳定列表。拒绝面板seed/非负限制/五成员custom/类型强转/TFO bool-only/XFF分隔/preset跨写和HE250；未复制Reference业务代码或改共享checkout。
+- 新 `sockoptFields.ts` / `InboundSockoptEditor.tsx` 实现20字段（16 scalar + TFO + HE + custom + XFF），只写已有两P0同级Sockopt的明确差异；外对象/HE/custom默认Keep，Use从absent/null建空对象/列表，Unset仅指定键。TFO两种类型分别暂存，动作/折叠保持输入；HE uint64/uint32经现BigInt/LosslessNumber。custom六成员全string、稳定行key，Add空对象；本地未编辑presence/非法scalar/unknown/token保持，坏对象/列表形状明确阻止编辑保原JSON。
+- XrayPage仅增加原local `texts.inbounds` consumer，接原editGroup与inboundsEditKey/pending/Node/API失效。原Save/Compile/Push/API/backend/renderer和现全部表单保持。
+- `npm --prefix web run typecheck`、新Sockopt公共组件、现XrayPage公共组件 PASS；公共seam覆盖完整类型/范围/token、列表稳定行/空重复顺序、取消/no-op/动作输入保存、坏形状、原表单Submit含no-op、原Save失败保local、重读/恢复及Node/API/pending隔离。HTTP为组件模拟，未代替生产验收。日志在 assigned `.local/inbound-sockopt-form/runs/`；可运行材料与真实生产证据正在本题目录补齐。
 
 ## PM 独立验收与交付
 

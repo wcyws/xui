@@ -16,6 +16,7 @@ import { InboundXHTTPEditor } from '../features/xray/InboundXHTTPEditor';
 import { InboundTransportEditor } from '../features/xray/InboundTransportEditor';
 import { InboundHysteriaEditor } from '../features/xray/InboundHysteriaEditor';
 import { InboundRealityEditor } from '../features/xray/InboundRealityEditor';
+import { InboundSockoptEditor } from '../features/xray/InboundSockoptEditor';
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
@@ -230,6 +231,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundTLSEditor key={`tls-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundRealityEditor key={`reality-${inboundsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
+        <InboundSockoptEditor key={`sockopt-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>

@@ -460,6 +460,32 @@ try {
   console.log('REALITY form -> same local -> original REST Save and original-form invalidation: PASS (HTTP simulated)');
   console.log('TLS form -> same local text -> original REST Save: PASS (component HTTP simulated)');
 
+  const openSockopt = async () => { await basicChange('Existing local Sockopt inbound','0'); await click('Edit inbound Sockopt fields'); };
+  const sockoptDialog = () => renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Edit inbound Sockopt fields');
+  const sockoptChange = async (label,value) => changeInDialog('Edit inbound Sockopt fields',label,value);
+  const sockoptSet = async (name,value) => { await sockoptChange(`${name} action`,'set'); await sockoptChange(`${name} value`,value); };
+  const sockoptBefore = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  const sockoptCalls = calls.length;
+  await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','-2147483648');await click('Cancel Sockopt edit');
+  assert.equal(area('inbounds').props.value,sockoptBefore.inbounds);assert.equal(calls.length,sockoptCalls);
+  for(const openOriginal of [()=>openBasic(0),openXHTTP,openTransport,openHysteria,openTLS,openReality]){
+    await openOriginal();await openSockopt();
+    const originalSubmit=renderer.root.findAllByType('button').find(e=>['Submit to local Draft','Submit XHTTP to local Draft','Submit transport to local Draft','Submit Hysteria to local Draft','Submit TLS to local Draft','Submit REALITY to local Draft'].includes(e.children.join('')));
+    await act(async()=>originalSubmit.props.onClick());assert.equal(sockoptDialog().length,0);
+  }
+  await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','-2147483648');
+  await click('Submit Sockopt to local Draft');const sockoptSubmitted=area('inbounds').props.value;
+  const expectedSockopt=parse(sockoptBefore.inbounds);expectedSockopt[0].sockopt.mark=parse('-2147483648');assert.deepEqual(parse(sockoptSubmitted),expectedSockopt);
+  for(const group of ['outbounds','core','raw_patch'])assert.equal(area(group).props.value,sockoptBefore[group]);assert.equal(calls.length,sockoptCalls);
+  failSave=true;await click('Save Draft');assert.equal(area('inbounds').props.value,sockoptSubmitted);assert.deepEqual(stored.document.inbounds,parse(sockoptBefore.inbounds));
+  failSave=false;await click('Save Draft');assert.deepEqual(stored.document.inbounds,expectedSockopt);assert.deepEqual(Object.keys(parse(calls.filter(([,o])=>o.method==='PATCH').at(-1)[1].body)),['inbounds']);
+  await openSockopt();await edit('inbounds',area('inbounds').props.value+' ');assert.equal(sockoptDialog().length,0);
+  await openSockopt();await click('Reload saved Draft');assert.equal(sockoptDialog().length,0);
+  await openSockopt();await click('Load revision history');await act(async()=>renderer.root.find(e=>e.props['aria-label']==='Historical revision').props.onChange({target:{value:'original-history'}}));
+  await click('Restore selected Document');await click('Confirm restore');assert.equal(sockoptDialog().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('Sockopt form -> original local/REST Save, failure/other-form/no-op/reload/restore: PASS (HTTP simulated)');
+
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
   assert.match(markup(), /model.invalid|inbounds\[0\].tag/);
@@ -589,10 +615,11 @@ try {
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
   await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
+  await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','123');
   await openBasic(0);
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
-  assert.equal(basicDialog().length, 0);
+  assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
   assert.equal(xhttpDialog().length, 0);
   await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
   assert.equal(transportDialog().length, 0);
@@ -602,9 +629,11 @@ try {
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
   await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
+  await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','456');
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
+  assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
   assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
@@ -628,6 +657,7 @@ try {
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
+  await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openTLS();await tlsSet('MinVersion','api-stale-tls');
   await openReality();await realitySet('Target','api-stale-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const apiPair=pairRequests.at(-1);
   await openTransport(); await transportSet('Host', 'api-stale-transport');
@@ -635,6 +665,7 @@ try {
   await act(async () => { swapClient(restApiClient); });assert.equal(apiPair.signal.aborted,true);await act(async()=>apiPair.resolve());deferPair=false;
   assert.equal(basicDialog().length, 0);
   assert.equal(transportDialog().length, 0);
+  assert.equal(sockoptDialog().length,0);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);
