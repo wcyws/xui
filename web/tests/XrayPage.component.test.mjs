@@ -497,6 +497,9 @@ try {
   for(const [openOriginal,label] of [[()=>openBasic(0),'Submit to local Draft'],[openXHTTP,'Submit XHTTP to local Draft'],[openTransport,'Submit transport to local Draft'],[openHysteria,'Submit Hysteria to local Draft'],[openTLS,'Submit TLS to local Draft'],[openReality,'Submit REALITY to local Draft'],[openSockopt,'Submit Sockopt to local Draft']]){
     await openOriginal();await openFinalMask();await click(label);assert.equal(finalMaskDialog().length,0);assert.equal(area('inbounds').props.value,fmBefore.inbounds);
   }
+  for(const [openOriginal,dialogLabel] of [[()=>openBasic(0),'Edit inbound basic fields'],[openXHTTP,'Edit inbound XHTTP fields'],[openTransport,'Edit inbound transport fields'],[openHysteria,'Edit inbound Hysteria fields'],[openTLS,'Edit inbound TLS fields'],[openReality,'Edit inbound REALITY fields'],[openSockopt,'Edit inbound Sockopt fields']]){
+    await openOriginal();await openFinalMask();await click('Submit FinalMask to local Draft');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,`${dialogLabel} remains open after FinalMask no-op`);
+  }
   await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
   await openReality();await openFinalMask();await click('Submit FinalMask to local Draft');assert.equal(realityDialog().length,0);
   assert.doesNotMatch(markup(),/Final JSON preview|Model validation failed|No centrally confirmed applied revision/);
