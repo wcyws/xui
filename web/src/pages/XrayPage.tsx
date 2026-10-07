@@ -21,6 +21,7 @@ import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor'
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { OutboundProxyEditor } from '../features/xray/OutboundProxyEditor';
+import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
@@ -239,6 +240,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <OutboundProxyEditor key={`proxy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('outbounds', value)} />
+        <OutboundDirectEditor key={`direct-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('outbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>

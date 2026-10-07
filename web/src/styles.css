@@ -582,3 +582,5 @@ a:hover {
 .xhttp-group { margin: .75rem 0; }
 .xhttp-group > summary { cursor: pointer; padding: .4rem 0; font-weight: 600; }
 .xhttp-header-row { display: grid; gap: .35rem; margin-bottom: .5rem; }
+/* Freedom / Blackhole nested fields use the existing typed Draft form layout. */
+.outbound-direct-range, .outbound-direct-noise { border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; padding: 12px; min-width: 0; }
