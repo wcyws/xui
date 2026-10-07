@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-稳定 SUPERVISOR 当前由 root 自有原服务环境承接，thread `01a11554-d4fc-7472-aae3-8d0449a09bb5` 的真实继任/前任自然final、takeover和精确archive原cwd读回已闭合，见 [#1403接续回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6033500057)。旧 #1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
+稳定 SUPERVISOR 当前由 root 自有原服务环境承接，thread `01a115a2-d1a5-7bb0-aecb-d4e5eccc1ded` 的真实继任/前任自然 final、takeover 与精确 archive/root 原 cwd 读回已闭合，见 [#1403 接续回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6034857675)。旧 #1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
 
-本届有限周期为 [#1898 已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单](../pm/PM16/workers/inbound-sockopt-form.md)：integrating PM16-1898 直属稳定 SUPERVISOR，同local Sockopt20/HE4/custom6表单已接完整原typed provider/保存编译链，PM独立正常生产新run的Submit/Save/同库新进程新页面实际回读/Compile消费已通过。PM负责唯一Worker、独立亲验、唯一产品/必要current/catalog PR及其全部Role/Git/本题资源收口；整结果及必要尾项后到界直接换任，公开边界见 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6033574142)，不追加非紧密目标。完整冻结/实际进展只取 [#1898](https://github.com/wcyws/xui/issues/1898)，不改永久owner、独立任务或全部指定保全。
+本届有限周期为 [#1900 已有两 P0 入站 FinalMask / QUIC 表单](../pm/PM16/workers/inbound-finalmask-form.md)：integrating PM16-1900 直属稳定 SUPERVISOR，复用完整 typed provider，补当前 local 的 TCP/UDP type+opaque settings JSON 有序列表与 QUIC14/UDP Hop typed 表单，沿原 Submit/Save/同库新进程新页面实际控件回读/Compile。PM 负责唯一新 Worker、独立亲验、唯一产品/必要 current/catalog PR 与全部子链/Git/本题资源收口；结果及必要尾项后本届到界直接同 Role 交接，不追加 settings 内部 typed 化、出站/Profile 或运行效果目标。指派与实际进展取 [#1900](https://github.com/wcyws/xui/issues/1900)，不改永久 owner、独立任务或全部指定保全。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 

@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有两 P0 入站 FinalMask / QUIC 表单 #1900
+
+PM 实读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` TCP/UDP loader、Mask.Build、QuicParamsConfig/FinalMask；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/lib/xray/forms/fields/FinalMaskField.tsx`、`frontend/src/schemas/protocols/stream/finalmask.ts`（实际路径）与 `lib/xray/forms/transport/FinalMaskForm.tsx` 列表/默认/组织/QUIC 部分。四文件均核共享文件与固定 commit 同字节，digest 在 `.local/inbound-finalmask-form/reference-read.json`，共享 checkout 只读；Worker 自己实读适用内容。
+
+采用 TCP/UDP 列表 Add/Remove/稳定行与 QUIC 分组；拒绝面板新版 udphop type/extra flags、string UDP Hop、默认 seed/mount 迁移、换 type 清 settings、transport 隐藏及新依赖。XUI 原 advanced.FinalMaskConfig 的 TCP4/UDP8 type string 与任意 RawMessage JSON、QUIC14/对象 ports.range/interval 和真实 tags 决定本题合同，不将 settings 缩为 object 或内部专用字段。
+
+复用现 XHTTPField/BigInt/LosslessNumber 与 Sockopt 对象/列表/成员 presence 机制；新 raw JSON 控件只检查表示。未编辑 unknown/数字 token 保 local，四 uint64/三个 int64 精确，业务范围交原 validator；absent QUIC 不实例化，折叠/切选项不清输入。typed 保存的缺省/零值/unknown 剔除与 RawMessage 内精确值保留边界另见 [任务](workers/inbound-finalmask-form.md)，不据 Compile 输出声称 mask/QUIC/UDP hop 网络效果。
+
 ## 已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单 #1898
 
 PM 实核共享只读 checkout：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读 Core 完整 `infra/conf/transport_sockopt.go`；面板 `frontend/src/pages/inbounds/form/transport/sockopt.tsx`、`schemas/protocols/stream/sockopt.ts`、`lib/xray/forms/fields/SockoptCustomField.tsx`、`lib/xray/forms/transport/CustomSockoptList.tsx`。文件 digest 在本题 `.local/inbound-sockopt-form/reference-read.json`，Worker须自己实读，不改变共享checkout。

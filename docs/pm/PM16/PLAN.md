@@ -1,12 +1,12 @@
-# 已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单 — #1898
+# 已有两 P0 入站 FinalMask / QUIC 表单 — #1900
 
-本任唯一目标与完整v1合同见[任务](workers/inbound-sockopt-form.md)，取舍见[Reference](REFERENCE_NOTES.md)。已有typed Sockopt20/HE4/custom6 provider和原local Submit/Save/同库重开/Compile完整；本题补直接UI consumer，保原表单/身份BindingA-B，不改backend/API/renderer/Node/Push，不追加非紧密目标。
+本任唯一结果和 v1 合同见[任务](workers/inbound-finalmask-form.md)，实际源码取舍见[Reference](REFERENCE_NOTES.md)。已有完整 typed FinalMask/QUIC provider 与原保存编译链闭合，本题补 TCP/UDP type+opaque JSON 有序列表、QUIC14/nested typed 表单；沿原 local Submit/Save/同库新进程新页面实际控件回读/Compile，不改 backend/Core/Push。
 
-首核actual root自有Sol/max、never/full、原thread/非空turn/持久列表与assigned clean唯一branch相符，assignment与#1898同文、fresh origin/main同基线。唯一启动链、完整适用合同/真实provider/catalog同文及固定Reference已读，首status回直属Supervisor；旧矩阵/停令/accepted Role不带入。
+PM 已核 actual root 自有 Sol/max、never/full、真实持久 thread/非空 turn、assigned clean 唯一 branch/HEAD 和 fresh origin/main，assignment 与公开 #1900 同文。启动规则、完整适用合同/真实 provider/catalog 同文及固定 Reference 已读；首 status 回直属 SUPERVISOR。启动证据取 `.local/inbound-finalmask-form/startup.json`，旧 accepted Role/资源/矩阵不带入。
 
-1. 冻结精确字段/对象/列表/TFO、原失效机制、Worker材料与PM亲验路径，同题必要文档小步提交并scope checkpoint。
-2. 分配唯一detached Worker，默认Sol/high、never/full独立持久会话，核真实thread/turn/config/列表和理解回执。实现、接线、材料一起随连续commits交付，PM独立管理。
-3. PM独立fixed diff/生产调用链/材料断言，在自身新run亲跑正常embedded SPA/14migrations/SQLite两P0全字段→原Submit/Save→同DB新进程新页面→Compile；最小公共组件/原consumer/typecheck/build，不重跑旧矩阵。
-4. 必要current/catalog同唯一PR，能力checkpoint无blocker继续exact-head review/merge、Issue/tracking、Worker natural final→accept→精确archive原cwd/service列表读回、完整bundle/资源/digest保全与干净Worker树回收。整能力/尾项后PM delivered/natural final，PM原树留Supervisor，本届到界不追加目标。
+1. 自主冻结列表/对象/字段/raw settings/精确整数与原失效机制，明确 Worker 随交 production 可运行材料及 PM 新 run 亲验路径；必要文档小步提交和 scope checkpoint。
+2. 分配唯一 detached Worker，默认 Sol/high、never/full，核真实 thread/turn/config/独立列表和理解回执；实现、接线、公共行为及生产材料随连续 commits 交付。
+3. PM 独立 fixed diff/真实 provider-consumer/材料输入断言，亲跑正常 embedded SPA/生产 migrations/新 SQLite 两 P0 新表单 → 原 Submit/Save → 同库新进程新页面实际控件回读 → Compile；核心精确值、列表/presence 和零隐式应用满足即收口，不重跑旧矩阵。
+4. 产品与必要 current/catalog 同唯一 PR；能力 checkpoint 无阻塞继续 exact-head review/merge、Issue/tracking、Worker natural final/accept/archive 原 cwd/root 服务读回、全部资源/digest/Git bundle 保全与干净 Worker 树回收。
 
-完整表单与随交材料已实现，PM固定产品独立公共组件/typecheck及新正常embedded SPA/14migrations/SQLite两P0保存、同DB新进程新页面实际控件回读/Compile亲验通过。最小证明/预备输入/零隐式应用与原字段身份保全边界见任务；唯一PR及Worker/Git/全资源真实终态只取#1898/#5，PM原树留Supervisor，不追加新目标。
+完整目标及必要尾项后 PM delivered/自然 final，PM 原 assigned 树留 Supervisor 保全回收，本届到界不追加非紧密目标。精确 Worker/提交/PR/验收/归档与资源事实落 #1900/#5 和本题包，不预写未来完成。
