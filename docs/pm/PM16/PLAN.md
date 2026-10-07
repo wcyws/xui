@@ -8,3 +8,5 @@
 4. 必要公共组件/页面/受影响测试、typecheck/正常build完成后能力checkpoint；唯一产品文档PR exact-head review/merge，原Issue/tracking、Worker独立accept/自然final/精确archive原cwd列表、完整原树逐项size/digest/rawsymlink/Gitbundle保全后干净detached树回收。精确结果与资源入口落#1905/#5和本题local终包，不预写未来完成。
 
 完整能力及尾项后PM delivered/自然final，完整原树交Supervisor保全回收，本届到界不追加非紧密目标。旧#1903及已交入站/SSH/VM合同证明继续取原任务，不重跑旧矩阵、不唤醒accepted Role或触碰指定旧保全。
+
+产品和完整材料已交回；PM独立公共组件/页面/受影响共享回归/typecheck、正常build与新生产全字段保存/同库新进程新浏览器22实际控件回读/Compile及Blackhole原失败纠正已通过，取[独立验收](workers/outbound-direct-form.md#pm-独立验收与交付)。剩余精确PR/Role/资源管理事实只取#1905终包。

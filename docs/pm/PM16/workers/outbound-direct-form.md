@@ -87,3 +87,19 @@ PM已实核共享只读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 
 本结果含同页状态/持久consumer，保留Codex内聚主线；fresh四Zcode公开队列为空，无独立低成本产品包，不拆mock/fixture/文档填队列或等待。
 
 每个自有source/run/DB/binary/key/bundle/cache/ignored/成功失败attempt/rawsymlink/空目录列原相对路径、type、size和SHA256；symlink按原link字节记录且不跟随。正常build的node_modules/dist/嵌入staging/binary/tsbuildinfo、工具依赖/cache/TMP及所有失败材料纳入完整清单，不清理掩盖失败。PM保存Worker完整原树/所有成果与完整Git history bundle并核逐项digest后，正常回收干净detached Worker树；accepted/naturalfinal/精确archive和原cwd列表分别取证。PM自然final后自己的完整原树留Supervisor保全回收，不强删自身树/失败材料/旧保全。精确lifecycle落#1905/#5与本题终包，不为最后SHA另开PR。
+
+## PM 独立验收与交付
+
+PM完整实读Worker七路径diff、真实DTO/原Save事务/CompileFrozen持久快照/outboundCarriers/PM05两builder及renderer，独立确认产品与原provider-consumer链闭合；七份随交运行源文件的预备输入、全部浏览器控件/全表/编译断言已读，取得版本逐字节匹配delivery digests和Worker最终成功run的source-input。产品集成提交`1a56d681292c89bb129110ebc7e9a70ef02bdbaa`与Worker产品`f963bd499be572986bd487cca572f84e5c3cfb73`七路径一致，无backend/API/validator/renderer变更。
+
+PM在本assigned树以随交`source/run.py --build`亲跑全新`.local/outbound-direct-form/pm-run-01`：原正常production build、embedded SPA和14个production migrations完成，新SQLite/key由真实repos/services准备Node/Draft/Core/API、一个global identity及两Node Bindings、A-B策略/非零账本/两历史revision/Task/原confirmed applied。这是验收预备输入，不是本表单的创建/Push/应用证明。
+
+实际表单输入Freedom四scalar、fragment packets/length/interval/max_split全部typed endpoint、两稳定noises行的type/packet/apply_to/delay全部成员，uint32最大值与0、int32两端及packet空格均核；Blackhole显式none/http分别保存编译。原Submit/local→Save后，Controller PID `1401140`正常退出0，同DB/key启动新PID `1401277`，新Chromium profile/page读回全部22个实际控件并Compile，第二进程退出0。完整compiled settings、range字符串、原final_rules、其他出站、精确大raw number及真实身份/Binding/outbound maps断言通过。
+
+同一Blackhole表单Unset type，经原Save规范化为空type后Compile真实HTTP500/`INTERNAL_ERROR`，保request_id、无Final JSON preview；显式Use/Set/http由同表单原Save/Compile纠正通过，无custom/default fallback。该原业务错误不在本Web层另造验证或掩盖。
+
+42个全业务表/schema一致读事务快照覆盖Cancel/no-op/Submit/已有GET/全部实际控件回读/Compile/reload零写；每次Save只改目标Draft Document/draft_version/updated_at，其他组/出站/臂/final_rules/created_at/applied及身份BindingA-B/策略非零账本/Task/revision历史保持。原typedDB unknown/零值/omitempty规范化及renderer range/零输出按原规则核，与local lossless词法/presence保真分开。真实HTTP无隐式Push。
+
+PM独立公共OutboundDirectEditor完整nested presence/精确数值/稳定列表/取消no-op/坏shape、真实XrayPage全部九原表单与新表单双向Submit含no-op、pending/Save失败保local/重读恢复/Node/API/异步生成失效均通过；原Proxy与共享XHTTP公共回归、typecheck及正常build通过。normal polling保持，两进程原SSH key解析拒绝在TCP前发生，sentinel零连接仅证明预备无效key的隔离。浏览器IPC用`/dev/shm`、磁盘依赖/cache/TMP在本题local；Freedom Compile只证明typed保存和原编译消费，不代表官方Core接受或网络效果。旧入站/SOCKS/HTTP/SQL500/TLS/SSH/VM矩阵未重验。
+
+可运行源、输入版本、亲验log/HTTP bodies/snapshots/22控件值/截图/DB/key/binary/完整资源在PM原树`.local/outbound-direct-form`，入口`ACCEPTANCE.md`、`source-obtained.json`、`pm-checks/results.json`、`pm-run-01/result.json`及`worker-preservation.json`。Worker完整原树28,504项资源、1,819,015,811文件字节已按原路径type/size/digest/mode/raw link逐项取得并核，完整Git history bundle verified；成功和全部失败attempt/cache/ignored均保留。精确唯一PR、正式accept、自然final、原cwd archive/list、Git回收与PM全资源终包按发生事实取[#1905](https://github.com/wcyws/xui/issues/1905)/[#5](https://github.com/wcyws/xui/issues/5)，不在冻结合同中预写未来生命周期完成。
