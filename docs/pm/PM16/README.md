@@ -4,7 +4,7 @@
 
 integrating `PM16-1898` 直属稳定 SUPERVISOR，按 [#1898](https://github.com/wcyws/xui/issues/1898) / [tracking #5](https://github.com/wcyws/xui/issues/5) 补现有 VLESS/Hysteria2 的同级 Sockopt20、HE4、custom6 列表表单。完整 v1 交互、类型、精确允许路径、Worker 可运行材料及 PM 独立亲验取 [唯一任务](workers/inbound-sockopt-form.md)，执行取 [PLAN](PLAN.md)，实际源码取舍取 [Reference](REFERENCE_NOTES.md)。原 typed provider/保存/编译链完整，目标沿同一 local Submit/Save/同库新进程新页面/Compile，保所有原表单/身份 Binding/A-B；backend/API/renderer/Node/Push 不改。
 
-本任使用 root 自有 Sol/max、never/full、原服务认证，assigned 唯一产品 branch clean 基线与 fresh main 同文已核。尚未创建 Worker；PM负责唯一正式Worker、独立亲验、唯一产品及必要current/catalog PR合并和完整子链资源收口。全能力及必要尾项后 delivered/natural final，原 PM 树留 Supervisor 保全回收。旧角色/矩阵/停令不继承，不扩 FinalMask/出站/Profile/扫描，无业务删除授权；完整生命周期事实只取原Issue终包。
+本任使用 root 自有 Sol/max、never/full、原服务认证，assigned 唯一产品 branch clean 基线与 fresh main 同文已核。唯一 Worker 已独立 materialize，actual Sol/high、never/full、冻结 detached HEAD 与持久列表已核；原 thread/非空 turn 及首核理解回执取 #1898 和 `.local/inbound-sockopt-form/worker-start-verification.json`。PM负责唯一正式Worker、独立亲验、唯一产品及必要current/catalog PR合并和完整子链资源收口。全能力及必要尾项后 delivered/natural final，原 PM 树留 Supervisor 保全回收。旧角色/矩阵/停令不继承，不扩 FinalMask/出站/Profile/扫描，无业务删除授权；完整生命周期事实只取原Issue终包。
 
 ## 中心生成一个服务端 ShortID 的现表单消费 #1896
 
