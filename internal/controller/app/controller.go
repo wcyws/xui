@@ -152,6 +152,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	services := httpapi.Services{
 		RealityKeyPairGenerator: security.GenerateRealityKeyPair,
+		RealityShortIDGenerator: security.GenerateRealityShortID,
 		NodeTrafficReader:       nodeTraffic,
 		NodeTrafficResetter:     nodeReset,
 		NodeBootstrapper:        bootstrapService,

@@ -742,3 +742,7 @@ export interface RealityKeyPair {
   private_key: string;
   public_key: string;
 }
+
+export interface RealityShortID {
+  short_id: string;
+}
