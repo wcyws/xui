@@ -486,6 +486,33 @@ try {
   savedBasicVersion=Number(stored.draft_version);
   console.log('Sockopt form -> original local/REST Save, failure/other-form/no-op/reload/restore: PASS (HTTP simulated)');
 
+  const finalMaskDialog = () => renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Edit inbound FinalMask fields');
+  const openFinalMask = async (index=0) => { await basicChange('Existing local FinalMask inbound',String(index));await click('Edit inbound FinalMask fields'); };
+  const finalMaskChange = (label,value) => changeInDialog('Edit inbound FinalMask fields',label,value);
+  const finalMaskSet = async (name,value) => { await finalMaskChange(`${name} action`,'set');await finalMaskChange(`${name} value`,value); };
+  const fmBefore=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  const fmCalls=calls.length;
+  await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('initStreamReceiveWindow','9007199254740993123');await click('Cancel FinalMask edit');
+  assert.equal(area('inbounds').props.value,fmBefore.inbounds);assert.equal(calls.length,fmCalls);
+  for(const [openOriginal,label] of [[()=>openBasic(0),'Submit to local Draft'],[openXHTTP,'Submit XHTTP to local Draft'],[openTransport,'Submit transport to local Draft'],[openHysteria,'Submit Hysteria to local Draft'],[openTLS,'Submit TLS to local Draft'],[openReality,'Submit REALITY to local Draft'],[openSockopt,'Submit Sockopt to local Draft']]){
+    await openOriginal();await openFinalMask();await click(label);assert.equal(finalMaskDialog().length,0);assert.equal(area('inbounds').props.value,fmBefore.inbounds);
+  }
+  await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
+  await openReality();await openFinalMask();await click('Submit FinalMask to local Draft');assert.equal(realityDialog().length,0);
+  assert.doesNotMatch(markup(),/Final JSON preview|Model validation failed|No centrally confirmed applied revision/);
+  await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('initStreamReceiveWindow','9007199254740993123');await click('Submit FinalMask to local Draft');
+  const fmExpected=parse(fmBefore.inbounds);fmExpected[0].final_mask.quicParams={initStreamReceiveWindow:parse('9007199254740993123')};
+  assert.deepEqual(parse(area('inbounds').props.value),fmExpected);for(const group of ['outbounds','core','raw_patch'])assert.equal(area(group).props.value,fmBefore[group]);
+  assert.equal(calls.slice(fmCalls).some(([,o])=>o.method==='PATCH'),false);
+  await click('Save Draft');assert.deepEqual(stored.document.inbounds,fmExpected);assert.deepEqual(Object.keys(parse(calls.filter(([,o])=>o.method==='PATCH').at(-1)[1].body)),['inbounds']);
+  await openFinalMask();await edit('inbounds',area('inbounds').props.value+' ');assert.equal(finalMaskDialog().length,0);
+  await openFinalMask();await click('Reload saved Draft');assert.equal(finalMaskDialog().length,0);
+  await openFinalMask();await click('Load revision history');await act(async()=>renderer.root.find(e=>e.props['aria-label']==='Historical revision').props.onChange({target:{value:'original-history'}}));
+  await click('Restore selected Document');await click('Confirm restore');assert.equal(finalMaskDialog().length,0);
+  await openFinalMask();await basicChange('Existing local FinalMask inbound','1');assert.equal(finalMaskDialog().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('FinalMask form -> original local/REST Save and preview/Diff/other-form/no-op/text/reload/restore invalidation: PASS (HTTP simulated)');
+
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
   assert.match(markup(), /model.invalid|inbounds\[0\].tag/);
@@ -616,10 +643,12 @@ try {
   await openTransport(); await transportSet('Host', 'stale-node-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-node-xhttp');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','123');
+  await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','stale-node-finalmask');
   await openBasic(0);
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
+  assert.equal(finalMaskDialog().length,0);
   assert.equal(xhttpDialog().length, 0);
   await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
   assert.equal(transportDialog().length, 0);
@@ -630,10 +659,12 @@ try {
   await openTransport(); await transportSet('Host', 'stale-pending-transport');
   await openXHTTP(); await xhttpSet('Host', 'stale-pending-xhttp');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','456');
+  await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','stale-pending-finalmask');
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
+  assert.equal(basicControl('Existing local FinalMask inbound').props.disabled,true);assert.equal(finalMaskDialog().length,0);
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
   assert.equal(basicControl('Existing local XHTTP inbound').props.disabled, true);
   assert.equal(basicControl('Existing local WebSocket or gRPC inbound').props.disabled, true);
@@ -658,6 +689,7 @@ try {
   await basicChange('Inbound tag', 'api-stale-form');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
+  await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
   await openTLS();await tlsSet('MinVersion','api-stale-tls');
   await openReality();await realitySet('Target','api-stale-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const apiPair=pairRequests.at(-1);
   await openTransport(); await transportSet('Host', 'api-stale-transport');
@@ -666,6 +698,7 @@ try {
   assert.equal(basicDialog().length, 0);
   assert.equal(transportDialog().length, 0);
   assert.equal(sockoptDialog().length,0);
+  assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);
