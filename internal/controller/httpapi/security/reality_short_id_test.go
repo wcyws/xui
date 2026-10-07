@@ -34,7 +34,10 @@ func TestRealityShortIDHandler(t *testing.T) {
 			if w.Code != test.status || w.Header().Get("Cache-Control") != "no-store" || !strings.Contains(w.Body.String(), test.body) || !strings.Contains(w.Body.String(), `"request_id":"short-id-request"`) {
 				t.Fatal("response contract mismatch")
 			}
-			if test.name == "failure" && (!errors.Is(err, cause) || strings.Contains(w.Body.String(), "must not leak") || strings.Contains(w.Body.String(), `"data"`)) {
+			if test.status != http.StatusOK && strings.Contains(w.Body.String(), `"data"`) {
+				t.Fatal("failed generation must have no data")
+			}
+			if test.name == "failure" && (!errors.Is(err, cause) || strings.Contains(w.Body.String(), "must not leak") || strings.Contains(w.Body.String(), cause.Error())) {
 				t.Fatal("failure must preserve cause without exposing data or cause")
 			}
 		})
