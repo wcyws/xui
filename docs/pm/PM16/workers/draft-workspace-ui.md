@@ -120,3 +120,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 中心 ShortID 当前消费补充 #1896
 
 [PM06 #1896](../../PM06/workers/reality-shortid-form.md#pm-独立验收与交付)增加真实HTTP生成与当前REALITY表单有效ShortIDs列表的单项追加。只变FieldEdits；原Submit/editGroup、Save、同SQLite重开/Compile保持。PM独立正常生产SPA/新库亲验新增链，生成/取消/Submit零写、Save仅Draft、Compile纯读；客户端ShortID/其他编辑/身份Binding/A-B/history/applied保持。现guard定向失败与迟到隔离通过；未变provider/renderer/Push复用#1889应用证明，不扩大本旧workspace合同或旧矩阵。
+
+## 当前 Sockopt 表单合同 #1898
+
+[本题](inbound-sockopt-form.md)冻结当前同一local `texts.inbounds`的已有VLESS/Hysteria2同级Sockopt20/HE4/custom6表单，由C29-F04直接组织C29-F07，局部明确差异回原editGroup；原Save/同库重开/Compile/显式Push及所有原表单/history/restore/Diff保持。对象/列表/成员presence、TFO bool-number、HE uint64和原remount失效取本题完整合同；UI间接消费既有C16-F03，不改本旧workspace/provider合同。生产证明待PM独立亲验，不重跑旧SQL500/TLS/SSH/VM或声称平台调优。

@@ -196,6 +196,8 @@ Bindings and B quota/expiry/contributions/synchronization remain outside this su
 
 ## Typed Draft workspace
 
+The [Sockopt form contract #1898](workers/inbound-sockopt-form.md) freezes an explicit existing VLESS/Hysteria2 selector for the original sibling `inbounds[].sockopt`: all 20 fields, four Happy Eyeballs members and six string members per custom option. C29-F04 passes current `texts.inbounds` directly to the C29-F07 consumer. Object/list Keep-Use-Unset and member Keep-Set-Unset retain untouched presence and number tokens; custom entries have stable row keys and XFF uses ordered string rows. TFO has an explicit bool/JSON-number input, including negative/fraction/exponent representations; HE uint64 stays exact. No defaults or transport presets are written. HE zero normalization stays in the original renderer. Submit returns only explicit local differences; original Save, same-DB reopen and Compile retain their roles. The production evidence is pending PM independent acceptance; local lexical preservation is distinct from the original typed DB's zero/unknown-field/float64 decoding.
+
 Existing `/xray` and `/nodes/:nodeId/xray` routes use the seven-field persisted
 Node list. The workspace edits `inbounds`, `outbounds`, `core`, and `raw_patch`
 as whole typed JSON groups; it sends only edited groups. It transports original
