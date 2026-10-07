@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-本轮用户明确[新账号接管原Role](../archive/2026-10-07_USER_SUPERVISOR_ACCOUNT_TAKEOVER.md)。稳定SUPERVISOR现由root自有环境承接，原接管/旧任自然终态与精确归档读回已闭合，见[#1403回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6032503917)。旧#1892/#1889/#1880及其Role/资源已accepted收口，不唤醒或重新迁移；旧手动继任提示不作为本轮停派规则。
+稳定 SUPERVISOR 当前由 root 自有原服务环境承接，thread `01a11554-d4fc-7472-aae3-8d0449a09bb5` 的真实继任/前任自然final、takeover和精确archive原cwd读回已闭合，见 [#1403接续回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6033500057)。旧 #1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
 
-本届有限周期为 [#1896 现REALITY表单ShortID生成](../pm/PM06/workers/reality-shortid-form.md)：integrating PM06-1896直属SUPERVISOR，复用既有GenerateRealityShortID，接真实附属HTTP及有效表单显式追加一个服务端值，沿原local/Save/同库重开/Compile；PM负责唯一Worker、独立亲验、唯一PR合并及全部本题Role/Git/资源尾项，整目标和必要尾项后交付并到界交接，不追加target扫描或非紧密目标。当前冻结/实际进展取[#1896](https://github.com/wcyws/xui/issues/1896)，永久owner、独立任务与全部指定保全保持。
+本届有限周期为 [#1898 已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单](../pm/PM16/workers/inbound-sockopt-form.md)：integrating PM16-1898 直属稳定 SUPERVISOR，同local Sockopt20/HE4/custom6表单已接完整原typed provider/保存编译链，PM独立正常生产新run的Submit/Save/同库新进程新页面实际回读/Compile消费已通过。PM负责唯一Worker、独立亲验、唯一产品/必要current/catalog PR及其全部Role/Git/本题资源收口；整结果及必要尾项后到界直接换任，公开边界见 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6033574142)，不追加非紧密目标。完整冻结/实际进展只取 [#1898](https://github.com/wcyws/xui/issues/1898)，不改永久owner、独立任务或全部指定保全。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
@@ -15,6 +15,8 @@
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
 ## 已有能力与证明边界
+
+[#1898 已有两P0完整Sockopt/Happy Eyeballs表单](../pm/PM16/workers/inbound-sockopt-form.md#pm-独立验收与交付)接原同级typed Draft的Sockopt20/HE4/custom6列表，保对象/字段presence、TFO bool-number/精确HE uint64、有序字符串和现全部表单。PM独立正常embedded SPA/14migrations/新SQLite亲跑两P0完整输入→原Submit/Save→同DB新Controller/newpage实际local与控件回读→原Compile，最大整数精确、HE0仅输出1/4不回写。Cancel/no-op/Submit/Compile全库零写、Save仅Draft Document/version/time，原其他字段/身份BindingA-B/策略账本/Task/revision/history/applied保持。真实repo/service预备Node/Draft/Core/API/原身份策略历史明示；normal polling未改，预备不可用SSH key原解析失败，TCP sentinel零Node连接。API/provider/renderer/Node/Push不改，无扫描/自动应用，未重跑旧SQL500/TLS/SSH/VM矩阵或冒称OS调优/HE竞速；唯一PR/Role/Git/全资源终态取原Issue，永久owner/独立任务及保全不动。
 
 [#1896 中心服务端ShortID生成与追加](../pm/PM06/workers/reality-shortid-form.md#pm-独立验收与交付)已接既有8字节生成器→真实bodyless POST/common no-store→当前REALITY有效列表单项追加。保空/重复/顺序、客户端ShortID和其他编辑，沿原Submit/local/Save/同库重开/Compile；PM独立正常生产嵌入SPA/14migrations/新SQLite已亲跑，生成/取消/Submit零写、Save仅Draft、Compile纯读，身份Binding/A-B/历史/Task/applied保持。失败/取消/迟到隔离取本题定向证据；provider/renderer/Push不变，复用#1889应用证明，未建Node/VM或重跑旧矩阵。正常polling保持，预备不可用SSH key在解析阶段失败，sentinel零Node连接。完整PR/Role/Git/资源终态取原Issue，永久owner与保全不变。
 
