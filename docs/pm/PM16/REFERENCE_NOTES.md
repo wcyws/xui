@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单 #1898
+
+PM 实核共享只读 checkout：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读 Core 完整 `infra/conf/transport_sockopt.go`；面板 `frontend/src/pages/inbounds/form/transport/sockopt.tsx`、`schemas/protocols/stream/sockopt.ts`、`lib/xray/forms/fields/SockoptCustomField.tsx`、`lib/xray/forms/transport/CustomSockoptList.tsx`。文件 digest 在本题 `.local/inbound-sockopt-form/reference-read.json`，Worker须自己实读，不改变共享checkout。
+
+采用明确分组、标题条目/Add/Remove与原值回读。XUI原 `advanced.SockoptConfig` 的20字段使用真实json tags，HE4保bool/uint64/uint32/uint32，custom6均string且含network；不照搬面板V6Only/tcpcongestion别名、漏network/number value、enum缩减、非负输入、TFO bool-only、default/HE250或type=int/level=6 seed，不采用跨写transport preset或XFF tags分隔。
+
+复用现TLS稳定行、Keep/Set/Unset、逐行数组/BigInt/LosslessNumber。Sockopt/HE Keep-Use-Unset只显式建立空对象，custom Keep-Use-Unset/Add空对象，成员各自保presence；折叠/动作/类型切换不清值。TFO number允许合法有限负数/小数/指数，现provider负责业务上界；HE精确uint64不经Number。absent HE不实例化，present0仅原renderer输出interleave1/maxConcurrentTry4，不回写Draft。local词法保真与原typedDB零值/unknown剔除/TFO float64规范化明确分开。完整合同与本次最小生产证明取[任务](workers/inbound-sockopt-form.md)，不复制Reference业务代码或引依赖，不冒称平台调优/HE竞速已实测。
+
 ## 已有 VLESS 入站 REALITY 九字段表单 #1889
 
 PM实核共享只读干净checkout `MHSanaei__3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`、`Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c`，实际读3x-ui `frontend/src/pages/inbounds/form/security/reality.tsx`及`frontend/src/schemas/protocols/security/reality.ts`，Core `infra/conf/transport_security.go`完整REALITYConfig/Build。文件SHA256及来源版本在本题local `preflight/facts.json`，Worker须自己实读适用源码。

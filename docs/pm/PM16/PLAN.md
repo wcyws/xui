@@ -1,13 +1,12 @@
-# 已有 VLESS 入站 REALITY 九字段表单 — #1889
+# 已有两 P0 入站完整 Sockopt / Happy Eyeballs 表单 — #1898
 
-目标：已有 VLESS/Kind=reality 九字段表单 → 同 local typed Draft → 原 Save/同库进程新页面重开 → Compile → 一条原网页显式 Push → ShortIDs A→B实际生效、旧A拒绝、原合法身份新连接保持且错误身份拒绝。完整合同取 [唯一任务](workers/inbound-reality-form.md)，真实依据取 [Reference](REFERENCE_NOTES.md)。本任范围含必要返修、亲验、同一产品与current/catalog PR及Worker/资源收口；不扩生成/backend/owner或新目标，无本题债。
+本任唯一目标与完整v1合同见[任务](workers/inbound-sockopt-form.md)，取舍见[Reference](REFERENCE_NOTES.md)。已有typed Sockopt20/HE4/custom6 provider和原local Submit/Save/同库重开/Compile完整；本题补直接UI consumer，保原表单/身份BindingA-B，不改backend/API/renderer/Node/Push，不追加非紧密目标。
 
-首核已完成：实际Sol/max、never/full、自有capi/sudo、assigned唯一branch/clean基线/fresh main、原thread/turn/持久列表与消息箱绑定相符；完整assignment同文SHA256匹配。按唯一启动链、适用PRODUCT/框架/完整C29-F04/F05和Draft保存编译/C15-F02/F04合同、真实provider及固定Reference完成范围判断，首status已回直属Supervisor。1880全闭合，不复活旧停派/压缩特批或旧Role/fixture/VM。
+首核actual root自有Sol/max、never/full、原thread/非空turn/持久列表与assigned clean唯一branch相符，assignment与#1898同文、fresh origin/main同基线。唯一启动链、完整适用合同/真实provider/catalog同文及固定Reference已读，首status回直属Supervisor；旧矩阵/停令/accepted Role不带入。
 
-表单按冻结的Keep/Set/Unset、逐行string[]、服务端四字段与仅存储五字段分组、私钥隐藏和原local/pending失效机制完成。唯一detached Worker实际Sol/high/never-full、thread/非空turn/持久列表与首核理解已核；PM current 0209276a由Worker实读并集成为c504dcc9，原合同未变。Worker产品028130b4由PM集成为0cb5860e，同一branch/PR返回可运行材料。能力checkpoint不等审批。
+1. 冻结精确字段/对象/列表/TFO、原失效机制、Worker材料与PM亲验路径，同题必要文档小步提交并scope checkpoint。
+2. 分配唯一detached Worker，默认Sol/high、never/full独立持久会话，核真实thread/turn/config/列表和理解回执。实现、接线、材料一起随连续commits交付，PM独立管理。
+3. PM独立fixed diff/生产调用链/材料断言，在自身新run亲跑正常embedded SPA/14migrations/SQLite两P0全字段→原Submit/Save→同DB新进程新页面→Compile；最小公共组件/原consumer/typecheck/build，不重跑旧矩阵。
+4. 必要current/catalog同唯一PR，能力checkpoint无blocker继续exact-head review/merge、Issue/tracking、Worker natural final→accept→精确archive原cwd/service列表读回、完整bundle/资源/digest保全与干净Worker树回收。整能力/尾项后PM delivered/natural final，PM原树留Supervisor，本届到界不追加目标。
 
-Worker已核本题新隔离REALITY target/key/官方新连接前提并返回实际集成checkpoint与最小入口；已知OpenSSL target失败、官方CLI公钥标签及本地marker loopback规则的纠正有原始材料。PM实读脚本输入与关键断言，亲跑自己的新run，未借旧fixture/VM。材料与机器资源清单由Worker按原合同收口，PM单写获准current/catalog，产品与文档同唯一PR。
-
-PM独立产品diff/真实provider-consumer检查、六项公共组件、typecheck、正常production build与新表单九字段→原Save/真实WAL锁500保local及状态/解除恢复→同库进程新页面重开Compile均通过。一条原网页显式Push后B+原身份独立官方客户端取得专属marker，A及B+错UUID拒绝；前四入站输出后五过滤、保存编译零隐式SSH/Apply与身份Binding/A-B/账本历史/旧Bundle保持。证据与prepared边界见 [独立验收](workers/inbound-reality-form.md#pm-独立验收与交付)，证据已足够，不重跑TLS或协议矩阵。
-
-能力集成checkpoint无blocker继续exact-head review/merge、Issue/tracking、Worker自然final→accept→精确archive/list读回与本题资源manifest/保全/normal回收。未变调用边不改，永久owner不变。整能力及必要尾项后PM delivered/natural final；PM原assigned树留Supervisor核验回收，扩展前沿原链取得新依据。
+当前为合同冻结，尚未创建Worker；真实启动及终态只取#1898/#5和原材料，不预写交付/验收。
