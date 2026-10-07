@@ -579,6 +579,61 @@ try {
   savedBasicVersion = Number(stored.draft_version);
   console.log('Outbound proxy -> original local/Save, all eight forms reciprocal no-op and generation/text/pending/reload/restore isolation: PASS (HTTP simulated)');
 
+  const directDialog = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound direct fields');
+  const openDirect = async (protocol = 'freedom') => {
+    const index = parse(area('outbounds').props.value).findIndex(row => row.protocol === protocol && (protocol !== 'blackhole' || row.id === 'blackhole-existing'));
+    await basicChange('Existing local Freedom or Blackhole outbound', String(index));
+    assert.ok(index >= 0, `Missing ${protocol} in current local text`);
+    assert.equal(button('Edit outbound direct fields').props.disabled, false, markup().match(/Cannot edit direct fields[^\]]*/)?.[0]);
+    await click('Edit outbound direct fields');
+  };
+  const directChange = (label, value) => changeInDialog('Edit outbound direct fields', label, value);
+  const directSet = async (name, value) => { await directChange(`${name} action`, 'set'); await directChange(`${name} value`, value); };
+  const directRows = parse(area('outbounds').props.value);
+  directRows.push({ id: 'blackhole-existing', tag: 'block', protocol: 'blackhole', blackhole: { response: { type: 'none' } } });
+  await edit('outbounds', stringify(directRows, null, 2)); await click('Save Draft');
+  const beforeDirect = Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map(group => [group, area(group).props.value]));
+  await openDirect(); await directSet('redirect', 'cancelled-direct'); await click('Cancel direct edit');
+  assert.equal(area('outbounds').props.value, beforeDirect.outbounds);
+  await click('Compile saved Draft'); await click('Compare saved Draft with last confirmed applied revision');
+  await openDirect(); await directSet('redirect', ' authored:443 '); await directSet('user_level', '4294967295');
+  const httpBeforeDirect = calls.length;
+  await click('Submit direct to local Draft'); assert.equal(calls.length, httpBeforeDirect);
+  assert.doesNotMatch(markup(), /Final JSON preview|No confirmed applied revision/);
+  const submittedDirect = area('outbounds').props.value;
+  const expectedDirect = parse(beforeDirect.outbounds); expectedDirect.find(row => row.protocol === 'freedom').freedom.redirect = ' authored:443 ';
+  expectedDirect.find(row => row.protocol === 'freedom').freedom.user_level = parse('4294967295');
+  assert.deepEqual(parse(submittedDirect), expectedDirect);
+  for (const group of ['inbounds', 'core', 'raw_patch']) assert.equal(area(group).props.value, beforeDirect[group]);
+  failSave = true; await click('Save Draft'); assert.equal(area('outbounds').props.value, submittedDirect);
+  assert.deepEqual(stored.document.outbounds, parse(beforeDirect.outbounds));
+  failSave = false; await click('Save Draft'); assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['outbounds']);
+  for (const [openOriginal, submitLabel, dialogLabel] of [...originals, [openProxy, 'Submit proxy to local Draft', 'Edit outbound proxy fields']]) {
+    await openDirect(); await directSet('redirect', 'stale-direct'); await openOriginal(); await click(submitLabel);
+    assert.equal(directDialog().length, 0, `${submitLabel} no-op must invalidate direct`);
+    await openOriginal(); await openDirect(); await click('Submit direct to local Draft');
+    assert.equal(renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === dialogLabel).length, 0,
+      `Direct no-op must invalidate ${dialogLabel}`);
+    assert.equal(area('outbounds').props.value, submittedDirect);
+  }
+  await openReality(); deferPair = true; await act(async () => { button('Generate REALITY key pair').props.onClick(); });
+  const directPair = pairRequests.at(-1); await openDirect(); await click('Submit direct to local Draft');
+  assert.equal(directPair.signal.aborted, true); await act(async () => directPair.resolve()); deferPair = false;
+  for (const group of ['inbounds', 'outbounds']) {
+    await openDirect(); await directSet('redirect', 'stale-text-direct'); await edit(group, area(group).props.value); assert.equal(directDialog().length, 0);
+  }
+  await openDirect(); await edit('core', area('core').props.value); await edit('raw_patch', area('raw_patch').props.value);
+  assert.equal(directDialog().length, 1); await click('Cancel direct edit');
+  await openDirect('blackhole'); await directChange('response action', 'use'); await directSet('response.type', 'http');
+  await click('Submit direct to local Draft'); await click('Save Draft');
+  assert.equal(stored.document.outbounds.find(row => row.id === 'blackhole-existing').blackhole.response.type, 'http');
+  for (const action of ['Validate saved Draft', 'Compile saved Draft', 'Save Draft', 'Reload saved Draft']) {
+    await openDirect(); await directSet('redirect', 'stale-action-direct'); await click(action); assert.equal(directDialog().length, 0);
+  }
+  await openDirect(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(directDialog().length, 0);
+  savedBasicVersion = Number(stored.draft_version);
+  console.log('Outbound direct -> original local/Save and failure retention; all nine old forms reciprocal no-op, generation/text/pending/reload/restore isolation: PASS (HTTP simulated)');
+
 
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
@@ -706,6 +761,7 @@ try {
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openProxy(); await proxySet('address', 'stale-node-proxy');
+  await openDirect(); await directSet('redirect', 'stale-node-direct');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -717,6 +773,7 @@ try {
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
+  assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);
   assert.equal(xhttpDialog().length, 0);
@@ -724,6 +781,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);
   await openProxy(); await proxySet('address', 'stale-pending-proxy');
+  await openDirect(); await directSet('redirect', 'stale-pending-direct');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -735,6 +793,7 @@ try {
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
+  assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
   assert.equal(basicControl('Existing local FinalMask inbound').props.disabled,true);assert.equal(finalMaskDialog().length,0);
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
@@ -760,6 +819,7 @@ try {
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
   await openProxy(); await proxySet('address', 'stale-api-proxy');
+  await openDirect(); await directSet('redirect', 'stale-api-direct');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -773,6 +833,7 @@ try {
   assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
+  assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);

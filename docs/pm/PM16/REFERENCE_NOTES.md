@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 Freedom / Blackhole 出站表单 #1905
+
+PM实核共享只读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读Core `infra/conf/blackhole.go`全文、`freedom.go`前210行字段/Build及Noise的delay/applyTo；面板outbound freedom/blackhole schemas与两个协议表单的常用、fragment/noises和显式response布局。六文件工作字节同固定commit，size/SHA256取本题 `.local/outbound-direct-form/reference-read.json`，共享Reference保持只读，Worker自行实读适用源码。
+
+采用常用四成员、fragment/noises折叠分组、稳定noise行与显式response选择。XUI精确snake_case Draft键/typed endpoint对象优先，Keep/Set/Unset与对象/列表Keep/Use/Unset沿现控件；拒绝面板的默认seed/开关清值、range-string别名、custom/customResponseData、targetStrategy/noise/ipsBlocked及通用路由扩张。final_rules保原JSON能力，本表单不写；字符串不trim或规范化，数值只检查表示和Go int32/uint32范围。
+
+原XUI Blackhole builder显式只接受none/http，缺失/空/未知保真实失败，不采用Core absent response零配置fallback。Freedom原builder不复制Core完整业务校验，Compile只证明typed保存/renderer消费，不声称Core运行接受或网络效果。local词法presence/token保真与原typed持久omitempty/零值/unknown剔除和range-string输出分开；完整合同及最小真实同库重开证明见 [任务](workers/outbound-direct-form.md)。不复制Reference业务代码，无新依赖。
+
 ## 已有 SOCKS5 / HTTP 出站五字段表单 #1903
 
 PM 实核共享只读 checkout：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读 Core `infra/conf/{socks,http}.go` 的 client Config/Build；面板 `frontend/src/pages/xray/outbounds/OutboundFormModal.tsx` 的打开/重置/取消/提交和相应协议布局、`protocols/{server-target,socks,http}.tsx`、`frontend/src/schemas/protocols/outbound/{socks,http}.ts`。八文件与固定 commit 同字节，size/SHA256 在本题 `.local/outbound-proxy-form/reference-read.json`；未修改共享 Reference，Worker 须自行实读适用源码。

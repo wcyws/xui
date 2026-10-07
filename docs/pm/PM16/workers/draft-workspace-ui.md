@@ -132,3 +132,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 SOCKS5 / HTTP 出站五字段消费 #1903
 
 [#1903](outbound-proxy-form.md#pm-独立验收与交付)通过 C29-F04→C29-F06 OutboundProxyEditor 明确选择同一 local `texts.outbounds` 已有 socks/http，五 snake_case 字段 Keep/Set/Unset 的 lossless 差异只回原 editGroup。入站/出站相关文本及所有原新表单 Submit 含 no-op 共用 remount 失效，core/raw 独立编辑保持。原 Save/GET/Compile/显式 Push 分工不变；PM 独立正常 embedded SPA/14 migrations/新 SQLite 亲跑两协议五控件 Save、同 DB/key 新进程新浏览器十实际输入回读/Compile，以及成对/空认证、真实业务失败纠正和全表持久边界。完整行为、预备材料/normal polling/key/sentinel 限制取本题；不扩大本旧 workspace 的历史应用证明、backend/provider 或完整出站/Profile 范围。
+
+## 当前 Freedom / Blackhole 出站 consumer 合同 #1905
+
+[#1905](outbound-direct-form.md)已接同一local `texts.outbounds`的C29-F06消费子集：已有Freedom四scalar/完整fragment三typed range和完整有序noises、Blackhole显式response.type none/http。只读身份、Keep/Set/Unset及对象列表Keep/Use/Unset、精确int32/uint32/稳定行和全部原新表单含no-op相互失效沿现控件/formsEditKey；final_rules完全保原JSON能力。Submit只回原editGroup，原Save/同DB/key新进程新浏览器页面实际全控件回读/Compile分工保持；原未知/未编辑/presence/其他组和身份BindingA-B历史保持。Blackhole缺失或非法response保原错误并可显式纠正，Freedom现builder不代表Core完整业务校验。PM独立正常embedded SPA/14 migrations/新SQLite全字段保存、22实际控件同库新页面回读/Compile、none/http及一次原失败纠正通过，全表边界/预备输入/normalpolling隔离取[独立亲验](outbound-direct-form.md#pm-独立验收与交付)；不扩backend/API/renderer、其他协议/stream/Profile/创建删除复制或网络效果，不重验旧矩阵。

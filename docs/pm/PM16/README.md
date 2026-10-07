@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 本任能力：已有 SOCKS5 / HTTP 出站五字段表单 #1903
+## 本任能力：已有 Freedom / Blackhole 出站表单 #1905
+
+integrating `PM16-1905` 直属稳定 SUPERVISOR，任务 [#1905](https://github.com/wcyws/xui/issues/1905)，tracking [#5](https://github.com/wcyws/xui/issues/5)。用户明确选 current local 已有 Freedom/Blackhole，编辑 Freedom 常用四成员及完整 fragment/noises typed 成员、Blackhole 显式 response.type none/http，沿原 Submit/local → Save → 同 DB/key 新进程新浏览器页面实际全控件回读 → Compile。完整行为、精确路径和随交可运行材料见 [唯一任务](workers/outbound-direct-form.md)，步骤取 [PLAN](PLAN.md)，固定源码取舍取 [Reference](REFERENCE_NOTES.md)。
+
+现 typed provider/原保存编译消费完整，沿 Keep/Set/Unset、对象 Keep/Use/Unset、稳定列表和 lossless/全表单含 no-op 双向失效；final_rules 保原 JSON 能力，不由本表单写。PM 单写必要 current/catalog，与产品同唯一 PR，独占唯一 detached 正式 Worker 的指导/返修/独立亲验/accept/自然 final/archive/完整资源与 Git 收口；完整目标才 delivered，PM 原树留 Supervisor保全回收。旧 #1903/入站/SSH/VM 成果按原范围复用，accepted 会话不恢复。其他协议/stream/Profile、创建删除复制、backend/validator/renderer 与网络效果保持后继边界，Freedom Compile 不代表官方 Core 接受。
+
+唯一正式 `WORKER-PM16-1905` 的Sol/xhigh、never/full和真实持久首turn已核，[首核回执](https://github.com/wcyws/xui/issues/1905#issuecomment-6038615555)保留配置选择与派工依据；产品七路径及完整运行材料已交回。PM独立完整diff/真实链/材料与正常embedded SPA/14 migrations/新SQLite亲验全部Freedom字段原Save、同DB/key新进程新浏览器22实际控件回读/Compile、Blackhole none/http和一次原失败显式纠正通过。Cancel/no-op/Submit/回读/Compile全表零写、Save仅目标Draft，原字段/身份BindingA-B/账本历史保持；normalpolling/预备输入/key/sentinel限制明示，详见[独立验收](workers/outbound-direct-form.md#pm-独立验收与交付)。精确唯一PR、accept/自然final/archive/Git与全部资源终态落原Issue终包。
+
+## 已交已有 SOCKS5 / HTTP 出站五字段表单 #1903
 
 integrating `PM16-1903` 直属稳定 SUPERVISOR，任务 [#1903](https://github.com/wcyws/xui/issues/1903)，tracking [#5](https://github.com/wcyws/xui/issues/5)。明确选择当前 local 已有 SOCKS5/HTTP，以 address/port/username/password/user_level 五字段实际控件，沿原 Submit/local → Save → 同 DB 同 key 新进程新页面实际控件回读 → Compile。完整行为、精确产品/单写文档路径、唯一 detached Worker 随交可运行材料与 PM 亲验路径见 [本任务](workers/outbound-proxy-form.md)，步骤见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md)。
 

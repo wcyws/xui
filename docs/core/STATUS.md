@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-稳定 SUPERVISOR 由 root 自有原服务承接；最近换绑、前任自然终态与归档回执取 [#1403 接续来源](https://github.com/wcyws/xui/issues/1403#issuecomment-6036734704)，本届有限范围见 [公开指派](https://github.com/wcyws/xui/issues/1403#issuecomment-6036825695)。旧 #1900/#1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
+稳定 SUPERVISOR由root自有原服务承接；最近换绑、前任自然终态/精确归档与退出重叠取[#1403接续来源](https://github.com/wcyws/xui/issues/1403#issuecomment-6038145413)，本届有限周期取[公开指派](https://github.com/wcyws/xui/issues/1403#issuecomment-6038405495)。旧#1903及已交入站Role/资源已收口，accepted Role不唤醒，旧停令不覆盖当前任务。
 
-本届有限周期为 [#1903 已有 SOCKS5/HTTP 出站五字段表单](../pm/PM16/workers/outbound-proxy-form.md#pm-独立验收与交付)：integrating PM16-1903 直属稳定 SUPERVISOR，该子集已接当前 local→原 Save→同 DB/key 新进程新页面实际控件回读→Compile 并由 PM 独立亲验。唯一产品/必要 current/catalog PR 及子链/Git/全部本题资源终态取 #1903/#5 终包；结果及必要尾项后本届直接同 Role 交接，不追加其他协议/创建删除/Profile或代理网络效果，不重验已交入站/SSH/VM矩阵。永久 owner、独立任务及指定保全保持，PM 自然 final 后原树交 Supervisor保全回收。
+当前有限结果为[#1905已有Freedom/Blackhole出站表单](../pm/PM16/workers/outbound-direct-form.md#pm-独立验收与交付)：integrating PM16-1905直属稳定SUPERVISOR，已有Freedom四常用成员和完整fragment/noises typed成员、Blackhole显式none/http已接原local→Save→同DB/key新进程新浏览器全实际控件回读→Compile，并经PM独立正常生产全字段亲验通过。PM独占唯一正式Worker、独立亲验、唯一产品/必要current/catalog PR和子链/Git/全部本题资源收口；精确阶段取#1905/#5。本结果与必要尾项完成或取消后直接同Role交接，不追加其他协议/stream/Profile/创建删除复制/网络效果，不重验旧入站/SOCKS/HTTP/SQL500/TLS/SSH/VM矩阵。final_rules保原JSON，Freedom Compile不冒称Core接受；永久owner、独立任务与指定保全保持，PM自然final后原树交Supervisor保全回收。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
@@ -15,6 +15,8 @@
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
 ## 已有能力与证明边界
+
+[#1905 已有Freedom/Blackhole出站typed表单](../pm/PM16/workers/outbound-direct-form.md#pm-独立验收与交付)已接C29-F04→C29-F06同源local：Freedom四scalar、fragment packets/三typed int32 range及完整有序noises/type/packet/apply_to/delay，Blackhole显式response.type none/http。nested Keep/Use/Unset、成员Keep/Set/Unset、稳定行/精确整数及原新全部表单含no-op双向失效保持，final_rules仍原JSON。PM独立正常embedded SPA/14 migrations/新SQLite全字段原Save、同DB/key新Controller新浏览器22实际控件回读/Compile及一次原Blackhole HTTP500同表单显式纠正通过。Cancel/no-op/Submit/GET/回读/Compile/reload全表schema零写，Save仅目标Draft Document/version/time；其他字段/出站/臂/身份BindingA-B/非零账本/Task/revision/applied保持，真实HTTP无隐式Push。预备输入、normalpolling/无效SSHkey原解析拒绝/sentinel零TCP和浏览器环境限制明示；只计UI/持久/原编译消费，Freedom Compile不代表Core接受或网络效果，其他协议/stream/Profile/创建删除复制仍后继。精确唯一PR/Worker/完整资源收口取原Issue/tracking终包。
 
 [#1903 已有 SOCKS5/HTTP 出站五字段表单](../pm/PM16/workers/outbound-proxy-form.md#pm-独立验收与交付)已接 C29-F04→C29-F06 同源 local；明确已有目标，address/port/username/password/user_level Keep/Set/Unset、只读身份/协议和隐藏密码，原新全部表单含 no-op 双向失效。PM 独立正常 embedded SPA/14 migrations/新 SQLite 亲跑两协议五控件原 Save、同 DB/key 新进程新浏览器十实际输入回读/Compile，成对/空认证和真实认证失败纠正通过。Cancel/no-op/Submit/GET/回读/Compile 全表零写，Save 仅目标 Draft Document/version/time，原字段/身份 BindingA-B/非零账本/Task/revision/applied/schema 保持。预备 Node/Core/API/身份策略历史、normal polling、不可用 SSH key 原解析拒绝/sentinel 零 TCP 与浏览器环境限制明示。provider/API/backend/Core/Push 不改，仅证明新 UI/持久/原编译消费；其他完整出站/创建删除/协议/Profile与实际上游认证转发仍后继。
 
