@@ -1,14 +1,16 @@
 # XUI 当前状态
 
-当前协调核对：2026-10-05；能力证明按各原任务的核验范围使用。本页保存当前能力、主链缺口与保全入口；Git/GitHub/Role 和资源状态使用前 fresh 查询。角色职责、任务粒度、模型及通信规则只取 [DELIVERY](DELIVERY.md) 和其链接的操作文档。
+当前协调核对：2026-10-07；能力证明按各原任务的核验范围使用。本页保存当前能力、主链缺口与保全入口；Git/GitHub/Role 和资源状态使用前 fresh 查询。角色职责、任务粒度、模型及通信规则只取 [DELIVERY](DELIVERY.md) 和其链接的操作文档。
 
 ## 当前协调与工作方式
 
-本任正式SUPERVISOR在完成原Role接管/前任自然终态与精确归档读回后，将有限周期定为 [#1892 中心REALITY配对生成与既有表单](../pm/PM06/workers/reality-keypair-form.md)及必要收口，公开范围见 [本任周期](https://github.com/wcyws/xui/issues/1403#issuecomment-5992036441)。integrating PM06-1892直属SUPERVISOR，已按正式跨层单写授权接入provider/新增HTTP/现表单双字段，PM独立正常生产亲验通过；唯一PR及Role/资源尾项取#1892终包。按[本轮用户原文](../archive/2026-10-05_USER_PM_RETURN_MANUAL_HANDOFF.md)，停止新增能力目标/额外PM或Reviewer/自动继任；原#1892及唯一Worker必要创建、返修、亲验、合并和全部尾项继续，不以pause阻断回归。PM返回后SUPERVISOR完成职责内核验收口并提供手动交接提示词，等待用户创建继任；未完安全返回交清剩余项，不提前delivered/accept。永久owner、旧accepted Role与独立目标不变。
+本轮用户明确[新账号接管原Role](../archive/2026-10-07_USER_SUPERVISOR_ACCOUNT_TAKEOVER.md)。稳定SUPERVISOR现由root自有环境承接，原接管/旧任自然终态与精确归档读回已闭合，见[#1403回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6032503917)。旧#1892/#1889/#1880及其Role/资源已accepted收口，不唤醒或重新迁移；旧手动继任提示不作为本轮停派规则。
+
+本届有限周期为 [#1896 现REALITY表单ShortID生成](../pm/PM06/workers/reality-shortid-form.md)：integrating PM06-1896直属SUPERVISOR，复用既有GenerateRealityShortID，接真实附属HTTP及有效表单显式追加一个服务端值，沿原local/Save/同库重开/Compile；PM负责唯一Worker、独立亲验、唯一PR合并及全部本题Role/Git/资源尾项，整目标和必要尾项后交付并到界交接，不追加target扫描或非紧密目标。当前冻结/实际进展取[#1896](https://github.com/wcyws/xui/issues/1896)，永久owner、独立任务与全部指定保全保持。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
-[#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已接原typed Draft的直接UI consumer。PM独立新生产嵌入SPA/14migrations/SQLite亲验九值表单→原Save真实WAL500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push，经真实SSH/SFTP/CLI/UDS/Agent/官方Core使新ShortID B配原身份取得专属marker，旧A和错UUID拒绝。保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；前四服务端成员入站输出、后五仅存储，私钥隐藏，原JSON/全部表单/history/restore/Diff保持。prepared key/target/TLS/Node/身份及system-manager隔离明示，中心配对生成由#1892接续，backend扩字段、出站/Profile及独立owner仍后继，永久ownership不变。唯一PR/Worker/资源尾项取#1889终包，旧1880/TLS验收与保全资源不重做、不接管。
+[#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已接原typed Draft的直接UI consumer。PM独立新生产嵌入SPA/14migrations/SQLite亲验九值表单→原Save真实WAL500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push，经真实SSH/SFTP/CLI/UDS/Agent/官方Core使新ShortID B配原身份取得专属marker，旧A和错UUID拒绝。保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；前四服务端成员入站输出、后五仅存储，私钥隐藏，原JSON/全部表单/history/restore/Diff保持。prepared key/target/TLS/Node/身份及system-manager隔离明示，中心配对生成已由#1892接入，ShortID生成由#1896接续；backend扩字段、出站/Profile及独立owner仍后继，永久ownership不变。唯一PR/Worker/资源尾项取#1889终包，旧1880/TLS验收与保全资源不重做、不接管。
 
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
