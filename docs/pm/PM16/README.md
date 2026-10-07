@@ -6,6 +6,8 @@ integrating `PM16-1905` 直属稳定 SUPERVISOR，任务 [#1905](https://github.
 
 现 typed provider/原保存编译消费完整，沿 Keep/Set/Unset、对象 Keep/Use/Unset、稳定列表和 lossless/全表单含 no-op 双向失效；final_rules 保原 JSON 能力，不由本表单写。PM 单写必要 current/catalog，与产品同唯一 PR，独占唯一 detached 正式 Worker 的指导/返修/独立亲验/accept/自然 final/archive/完整资源与 Git 收口；完整目标才 delivered，PM 原树留 Supervisor保全回收。旧 #1903/入站/SSH/VM 成果按原范围复用，accepted 会话不恢复。其他协议/stream/Profile、创建删除复制、backend/validator/renderer 与网络效果保持后继边界，Freedom Compile 不代表官方 Core 接受。
 
+唯一正式 `WORKER-PM16-1905` 已在冻结提交的独立 detached 树启动，实际 Sol/xhigh、never/full、真实 thread/非空首 turn/rollout/独立列表已核；[首核与派工回执](https://github.com/wcyws/xui/issues/1905#issuecomment-6038615555)给原 request/result/live/list入口。nested presence、稳定列表及全表单失效与运行材料需共同判断，初始允许中间档，PM继续 Sol/max。精确实现与验收/归档资源事实落原Issue终包，不预写未来完成。
+
 ## 已交已有 SOCKS5 / HTTP 出站五字段表单 #1903
 
 integrating `PM16-1903` 直属稳定 SUPERVISOR，任务 [#1903](https://github.com/wcyws/xui/issues/1903)，tracking [#5](https://github.com/wcyws/xui/issues/5)。明确选择当前 local 已有 SOCKS5/HTTP，以 address/port/username/password/user_level 五字段实际控件，沿原 Submit/local → Save → 同 DB 同 key 新进程新页面实际控件回读 → Compile。完整行为、精确产品/单写文档路径、唯一 detached Worker 随交可运行材料与 PM 亲验路径见 [本任务](workers/outbound-proxy-form.md)，步骤见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md)。
