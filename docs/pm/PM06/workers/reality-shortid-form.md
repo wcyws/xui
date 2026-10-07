@@ -74,3 +74,15 @@ PM 先读固定 diff、实际 provider/consumer 和材料输入/断言，再从�
 唯一入口 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`，RPC用项目venv/python和root原服务。本人 `WORKER-PM06-1896`，parent `PM06-1896`；[通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，全部Role取证走授权入口、不直读mailbox DB或全量会话。先核自己实际 thread/非空turn/model/effort/权限/环境/assigned detached/HEAD/列表/allowlist，首次 `report status` 给理解、版本和下一动作。重要事项先 attention/逐条handle；普通进度status，第一次真实集成checkpoint。新指令明确received/handled；无阻塞不等审批。
 
 Worker交完整产品/可运行材料、exact连续提交及边界后 delivered/natural final，不等待PM。PM独占联系/返修/终验，独立亲验能力级checkpoint后继续唯一PR review/merge、Issue/tracking/consumer、Worker自然终态→独立accept→精确archive及原cwd服务archived列表读回、分支/本题全部资源尾项。仅等待Worker且无独立工作自然结束turn，重要事件接续，不轮询。整个目标和必要尾项完成才PM delivered/natural final；PM自身assigned树/完整包由Supervisor最后保全回收。周期到界不追加新目标/Role或续任。
+
+## PM 独立验收与交付
+
+Worker交付message 781，clean detached `76195f47d5da5c44395171322ed787214912a035`，三连续提交及完整可运行材料均在冻结v1路径内。PM cherry-pick后固定产品 `c3e89d979e002b63968543eb8330056d30767f8e`；16个tracked产品blob逐项相同。PM独立读全diff、既有provider/真实装配/REST/现guard与XrayPage原Submit/Save/Compile consumer；provider/renderer/Save/Compile/Push/DB未改，普通HTTP和UI择优取舍沿本合同。
+
+PM先读Worker生产输入/断言、核resource manifest源码hash，再仅复制原proof/browser输入到本人assigned树，未复制DB/cache或旧fixture。亲跑 `bash .local/pm06-reality-shortid/proof/run.sh`，正常Vite构建/嵌入生产Controller、14生产migrations、新SQLite与无success interception真实浏览器通过。本人运行 `.local/pm06-reality-shortid/runs/run-20261007T071616-1261887/production-proof.json`，生产可执行SHA256 `9fa29960ab06674121c702603e1b388eae5c5e2a739be7cb860f86689263da8b`。真实HTTP消费既有生成器、200/no-store、一个16位lowercase hex；生成/取消/原Submit时全DB不变，原Save仅inbounds/node_drafts及version，其他组/applied/原身份Binding/A-B/账本历史/Task保持。停原Controller/browser，同DB新进程/新页面重开后原Compile保新值与原空/重复/顺序列表、私钥及已保存客户端编辑，Compile纯读。成功四进程normal_exit、记录PID absent，日志无私钥/生成值。
+
+本人定向Go三包、REST合同、REALITY公共组件、XrayPage原consumer及typecheck通过；正常production build由上述亲跑完成。最小HTTP/Result失败无data/原cause保留，表单Keep/Set/Unset有效列表、缺/null/非法列表、其他编辑/shared pending/取消/手改及迟到成功失败隔离已验证。组件HTTP模拟与真实browser/SQLite证据分开，源码、完整命令/输入/结果和实际判断在本人 `.local/pm06-reality-shortid/pm-acceptance.md` 与原Issue。
+
+预备中心Node/合法Client/Binding/REALITY Draft、私钥及合成旧applied/账本/历史只作输入保全，不称本次节点应用。正常production polling保持开启；预备synthetic SSH key不可用，正常auth解析在TCP前失败，sentinel证明零Node连接，未执行真实SSH命令/Push/Apply。没有部署Node/Agent/Core/VM。provider/renderer/Push未变，应用语义复用一次 [#1889原亲验](../../PM16/workers/inbound-reality-form.md#pm-独立验收与交付)，不重跑旧SQL500/TLS/九字段/身份矩阵。该范围与限制随材料保留。
+
+获准current/catalog及原文归档随唯一产品PR集成，永久owner/独立任务/保全不变。整个PR、Worker自然终态/实际accept/精确archive读回、Git与资源收口的真实终态以 [#1896终包](https://github.com/wcyws/xui/issues/1896) 和 [tracking #298](https://github.com/wcyws/xui/issues/298) 为准；PM自身树/完整包交Supervisor最后保全回收，不追加独立目标。

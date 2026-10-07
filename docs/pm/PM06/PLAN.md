@@ -7,4 +7,6 @@
 3. PM独立读fixed diff、真实装配/consumer与材料断言，亲跑正常embedded SPA/新SQLite生成→原Submit/Save→同DB新进程/新页面重开→原Compile；定向生成/取消零持久及失败迟到保编辑。provider/renderer/Push未改时按#1889原范围复用应用证明，不扩旧SQL500/TLS/九字段/身份或SSH部署矩阵。
 4. 能力checkpoint后无明确阻塞继续唯一PR review/merge、原Issue/tracking/下游、Worker自然final/独立accept/精确archive及原cwd服务读回、分支与任务资源收口；整个目标和必要尾项完成才delivered/natural final。PM自身树与完整包交Supervisor最后保全回收，本届到界不追加独立目标。
 
+范围冻结、唯一Worker三连续提交及PM固定代码/生产新增链独立验证已完成；必要current/catalog随同一产品PR集成。剩余仅唯一PR与原Issue/tracking、Worker验收归档及Git/资源收口，真实终态取原Issue。
+
 本周期实现/返修/亲验与必要收口沿原会话。只等Worker且无独立工作自然结束turn，重要事件接续。普通技术自主，真实产品/未授权删除/超路径沿PM→SUPERVISOR处理；Zcode本链留Codex，不拆已有纯provider或填队列。全部独立owner及指定保全保持，无本题未完成债。

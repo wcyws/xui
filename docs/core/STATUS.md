@@ -10,11 +10,13 @@
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
-[#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已接原typed Draft的直接UI consumer。PM独立新生产嵌入SPA/14migrations/SQLite亲验九值表单→原Save真实WAL500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push，经真实SSH/SFTP/CLI/UDS/Agent/官方Core使新ShortID B配原身份取得专属marker，旧A和错UUID拒绝。保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；前四服务端成员入站输出、后五仅存储，私钥隐藏，原JSON/全部表单/history/restore/Diff保持。prepared key/target/TLS/Node/身份及system-manager隔离明示，中心配对生成已由#1892接入，ShortID生成由#1896接续；backend扩字段、出站/Profile及独立owner仍后继，永久ownership不变。唯一PR/Worker/资源尾项取#1889终包，旧1880/TLS验收与保全资源不重做、不接管。
+[#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已接原typed Draft的直接UI consumer。PM独立新生产嵌入SPA/14migrations/SQLite亲验九值表单→原Save真实WAL500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push，经真实SSH/SFTP/CLI/UDS/Agent/官方Core使新ShortID B配原身份取得专属marker，旧A和错UUID拒绝。保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；前四服务端成员入站输出、后五仅存储，私钥隐藏，原JSON/全部表单/history/restore/Diff保持。prepared key/target/TLS/Node/身份及system-manager隔离明示，中心配对生成已由#1892接入，ShortID生成与追加已由#1896接入；backend扩字段、出站/Profile及独立owner仍后继，永久ownership不变。唯一PR/Worker/资源尾项取#1889终包，旧1880/TLS验收与保全资源不重做、不接管。
 
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
 ## 已有能力与证明边界
+
+[#1896 中心服务端ShortID生成与追加](../pm/PM06/workers/reality-shortid-form.md#pm-独立验收与交付)已接既有8字节生成器→真实bodyless POST/common no-store→当前REALITY有效列表单项追加。保空/重复/顺序、客户端ShortID和其他编辑，沿原Submit/local/Save/同库重开/Compile；PM独立正常生产嵌入SPA/14migrations/新SQLite已亲跑，生成/取消/Submit零写、Save仅Draft、Compile纯读，身份Binding/A-B/历史/Task/applied保持。失败/取消/迟到隔离取本题定向证据；provider/renderer/Push不变，复用#1889应用证明，未建Node/VM或重跑旧矩阵。正常polling保持，预备不可用SSH key在解析阶段失败，sentinel零Node连接。完整PR/Role/Git/资源终态取原Issue，永久owner与保全不变。
 
 [#1892 中心REALITY配对生成与既有表单](../pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已接无输入标准库X25519→真实bodyless POST/common no-store→BuildController函数注入/router40→ApiClient→当前有效REALITY表单PrivateKey/PublicKey两编辑。PM独立新正常embedded SPA/14migrations/SQLite亲验真实生成只两字段、原Submit/Save、同DB新进程新页面重开/Compile与原网页一条显式Push，经真实SSH/SFTP/CLI/UDS/Agent/固定官方Core使本API对应公钥+原UUID新客户端取得VLESS marker、不匹配公钥拒绝。生成/local/Save/Compile零隐式应用，原identity/Binding/A-B/账本历史/旧Bundle保持，PublicKey仍只存储；新增失败/取消/手改/目标/text/pending/Node/API迟到隔离定向检查通过。预备Node/target/TLS/原身份与最小本地Freedom marker规则、system-manager隔离仍披露，只解除预备key前提；ShortID/target扫描/扩字段/出站/Profile/Bootstrap未计。原#1889 SQL500/九字段/身份与旧TLS协议矩阵不重跑，永久owner/保全保持；唯一PR及子链/全资源终态取原Issue终包。
 

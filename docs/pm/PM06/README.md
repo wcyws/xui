@@ -6,6 +6,8 @@ integrating `PM06-1896` 直属稳定 `SUPERVISOR`，承接 [#1896](https://githu
 
 唯一产品 branch `codex/pm06-reality-shortid-form-1896`；一次跨PM HTTP/composition/Web与必要current/catalog集成授权，永久PM00/PM16 owner不变。生成只变表单ShortIDs编辑，原保存/编译/显式Push分别承担持久与应用；失败/取消/失效响应保编辑。无自动Save/Apply、target扫描、扩字段/出站/Profile或业务删除权。完整能力和唯一PR/Worker/Git/本题资源尾项完成后返回，不追加独立目标。精确Role/提交/验收及收口取原Issue，PM树由Supervisor最后保全回收。
 
+PM已在固定产品提交独立核HTTP/函数注入与现consumer，亲跑正常生产嵌入SPA/14migrations/新SQLite真实生成与取消、原Submit/Save、同DB新进程新页面重开/Compile。生成/取消/Submit零写、Save仅Draft、Compile纯读，服务端列表/客户端与其他编辑保持；新增失败/迟到隔离定向检查通过。完整证明和限制取 [PM验收](workers/reality-shortid-form.md#pm-独立验收与交付)；唯一PR与子链/资源尾项终态取原Issue。
+
 ## 已交中心 REALITY 配对生成 #1892
 
 [#1892](https://github.com/wcyws/xui/issues/1892) / [PR #1893](https://github.com/wcyws/xui/pull/1893)及旧Role/资源已 accepted收口，不恢复。现 `GenerateRealityKeyPair`→bodyless POST `/api/v1/security/reality/keypair`→当前REALITY PrivateKey/PublicKey编辑→原Submit/local/Save/Compile/显式Push可用；PM已独立在正常embedded SPA/SQLite生成、原Save、同库重开/Compile和原网页显式Push/官方Core配对正负控亲验。有效合同与证明见 [原task](workers/reality-keypair-form.md#pm-独立验收与交付)。新ShortID任务复用现HTTP和失效机制，不重跑旧SQL500/九字段/身份/TLS矩阵或旧VM；target扫描/扩字段/出站/Profile仍后继。
@@ -22,7 +24,7 @@ PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 N
 
 [PM16 #1880](../PM16/workers/inbound-tls-form.md)给原C15-F02/F03增加已有VLESS/Hysteria2 TLS16/证书6完整表单consumer，沿同local/Save/重开/Compile/原显式Push；provider/wire/ownership不变。六出站专属字段仅保存，AllowInsecure=true仍可保存并真实编译失败，显式false恢复；证书文件为预备Node路径，不签发/分发。PM16独立新生产嵌入SPA/SQLite两P0新表单保存/实际文件锁500保全/同库重开Compile与原网页Push官方Core证书A-B/TLS版本和身份正负控通过，保存编译零隐式SSH/Apply；实际证明/身份策略边界取该任务，旧provider/1865矩阵不重验；REALITY/出站/Profile/ACME仍后继。
 
-[PM16 #1889](../PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已增加原C15-F02/F04的已有VLESS/REALITY九字段UI consumer。前四Target/ServerNames/PrivateKey/ShortIDs由原inbound renderer输出，后五Fingerprint/ServerName/PublicKey/ShortID/SpiderX仅保存；同local原Save/实际WAL500保输入恢复/同库重开Compile与一条网页显式Push通过PM独立新生产SPA/SQLite/官方Core亲验，新ShortID配原身份可用、旧ShortID和错身份拒绝，零隐式SSH/Apply。provider/wire/ownership不改；新表单使用隐藏私钥与逐行string[]，中心配对生成已由本题#1892接入并PM独立亲验，扩字段、出站/Profile仍后继，不重验旧provider/TLS矩阵。
+[PM16 #1889](../PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已增加原C15-F02/F04的已有VLESS/REALITY九字段UI consumer。前四Target/ServerNames/PrivateKey/ShortIDs由原inbound renderer输出，后五Fingerprint/ServerName/PublicKey/ShortID/SpiderX仅保存；同local原Save/实际WAL500保输入恢复/同库重开Compile与一条网页显式Push通过PM独立新生产SPA/SQLite/官方Core亲验，新ShortID配原身份可用、旧ShortID和错身份拒绝，零隐式SSH/Apply。provider/wire/ownership不改；新表单使用隐藏私钥与逐行string[]，中心配对生成已由#1892接入，单项服务端ShortID生成由#1896接入并PM独立亲验；扩字段、出站/Profile仍后继，不重验旧provider/TLS矩阵。
 
 ## 已交完整 XHTTP 入站 #1859
 

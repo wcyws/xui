@@ -14,11 +14,13 @@ Worker 初始 `gpt-6.1-sol/high`、never/full：现有字段控件、lossless ca
 
 旧 [TLS 任务](inbound-tls-form.md#当前值与表单操作)只取公共状态/组件 consumer 语义；#1880 已全闭合，不恢复旧 Role、停派/压缩例外或重做 TLS 证明。其他历史只按本题接口问题定位，不递归读取验收流水。
 
-## 当前生成 consumer：#1892
+## 当前生成 consumer：#1892 / #1896
 
 本#1889已交九字段表单的后继 [PM06 #1892](../../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已按本任Supervisor正式授权接入中心配对HTTP及现表单双字段消费，完整技术/失效/材料与PM亲验在该task。新增bodyless POST `/api/v1/security/reality/keypair`只生成匹配私钥/公钥，在有效表单把两项编辑改为Set；原Submit/local/Save/Compile/显式Push与side-filter保持，失败/取消/目标或文本/pending/Node/API变化后迟到响应保原编辑与新目标。PM独立正常embedded SPA/SQLite的真实两字段生成、原Save/同DB重开/Compile与原网页一条显式Push/官方Core新配对marker和不匹配公钥拒绝通过，零隐式应用；新增失败/取消/手改/迟到隔离已定向验证。
 
-以下“无HTTP/无生成”“预备key”及原验证只描述#1889历史交付边界；当前consumer以#1892新增合同补充，旧产品/SQL500/九字段/身份矩阵不重验。永久owner不变，无ShortID/target扫描/扩字段/出站/Profile或自动Save/Push。
+[PM06 #1896](../../PM06/workers/reality-shortid-form.md#pm-独立验收与交付)再接入既有中心ShortID provider及真实bodyless POST，在当前表单显式追加一个服务端值，保有效列表与客户端/其他编辑；沿现guard和原Submit/local/Save/同库重开/Compile。PM独立新生产SPA/SQLite闭环通过；本#1889的provider/renderer/Push未变，复用下方原应用证明。
+
+以下“无HTTP/无生成”“预备key”及原验证只描述#1889历史交付边界；当前consumer由#1892/#1896合同补充，旧SQL500/九字段/身份矩阵不重验。永久owner不变，无target扫描/扩字段/出站/Profile或自动Save/Push。
 
 ## 输入、操作与状态
 
