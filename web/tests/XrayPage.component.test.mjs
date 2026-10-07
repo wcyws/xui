@@ -515,6 +515,70 @@ try {
   await openFinalMask();await basicChange('Existing local FinalMask inbound','1');assert.equal(finalMaskDialog().length,0);
   savedBasicVersion=Number(stored.draft_version);
   console.log('FinalMask form -> original local/REST Save and preview/Diff/other-form/no-op/text/reload/restore invalidation: PASS (HTTP simulated)');
+  const proxyDialog = () => renderer.root.findAll(entry => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit outbound proxy fields');
+  const openProxy = async () => {
+    const index = parse(area('outbounds').props.value).findIndex(row => row.protocol === 'socks');
+    await basicChange('Existing local SOCKS5 or HTTP outbound', String(index)); await click('Edit outbound proxy fields');
+  };
+  const proxySet = async (name, value) => {
+    await changeInDialog('Edit outbound proxy fields', `${name} action`, 'set');
+    await changeInDialog('Edit outbound proxy fields', `${name} value`, value);
+  };
+  const proxies = parse(area('outbounds').props.value);
+  proxies.push({ id: 'socks-existing', tag: 'socks-original', protocol: 'socks', socks: { address: 'old.example', port: 1080, user_level: 0 } });
+  proxies.push({ id: 'http-existing', tag: 'http-original', protocol: 'http', http: { address: 'old-http.example', port: 8080, user_level: 0 } });
+  await edit('outbounds', stringify(proxies, null, 2));
+  await click('Save Draft');
+  const otherTexts = Object.fromEntries(['inbounds', 'core', 'raw_patch'].map(group => [group, area(group).props.value]));
+  await openProxy(); await proxySet('address', 'new.example'); await proxySet('port', '65535');
+  await proxySet('username', 'upstream-user'); await proxySet('password', 'upstream-secret'); await proxySet('user_level', '4294967295');
+  await click('Compile saved Draft'); assert.equal(proxyDialog().length, 0); // Original pending action discards open form edits.
+  await openProxy(); await proxySet('address', 'new.example'); await proxySet('port', '65535');
+  await proxySet('username', 'upstream-user'); await proxySet('password', 'upstream-secret'); await proxySet('user_level', '4294967295');
+  const localBeforeProxy = calls.length;
+  await click('Submit proxy to local Draft'); assert.equal(calls.length, localBeforeProxy);
+  assert.doesNotMatch(markup(), /Final JSON preview/);
+  for (const [group, text] of Object.entries(otherTexts)) assert.equal(area(group).props.value, text);
+  const submittedProxy = area('outbounds').props.value;
+  failSave = true; await click('Save Draft'); assert.equal(area('outbounds').props.value, submittedProxy);
+  failSave = false; await click('Save Draft'); assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['outbounds']);
+  assert.deepEqual(parse(area('outbounds').props.value).find(row => row.protocol === 'socks').socks,
+    parse('{"address":"new.example","port":65535,"user_level":4294967295,"username":"upstream-user","password":"upstream-secret"}'));
+  const originals = [
+    [() => openBasic(0), 'Submit to local Draft', 'Edit inbound basic fields'],
+    [openXHTTP, 'Submit XHTTP to local Draft', 'Edit inbound XHTTP fields'],
+    [openTransport, 'Submit transport to local Draft', 'Edit inbound transport fields'],
+    [openHysteria, 'Submit Hysteria to local Draft', 'Edit inbound Hysteria fields'],
+    [openTLS, 'Submit TLS to local Draft', 'Edit inbound TLS fields'],
+    [openReality, 'Submit REALITY to local Draft', 'Edit inbound REALITY fields'],
+    [openSockopt, 'Submit Sockopt to local Draft', 'Edit inbound Sockopt fields'],
+    [openFinalMask, 'Submit FinalMask to local Draft', 'Edit inbound FinalMask fields'],
+  ];
+  for (const [openOriginal, submit, dialogLabel] of originals) {
+    await openProxy(); await proxySet('address', 'stale-proxy'); await openOriginal();
+    await click(submit); assert.equal(proxyDialog().length, 0, `${submit} no-op must invalidate proxy`);
+    await openOriginal(); await openProxy(); await click('Submit proxy to local Draft');
+    assert.equal(renderer.root.findAll(entry => entry.props.role === 'dialog' && entry.props['aria-label'] === dialogLabel).length, 0,
+      `Proxy no-op must invalidate ${dialogLabel}`);
+    assert.equal(area('outbounds').props.value, submittedProxy);
+  }
+  await openReality(); deferPair = true; await act(async () => { button('Generate REALITY key pair').props.onClick(); });
+  const proxyPair = pairRequests.at(-1); await openProxy(); await click('Submit proxy to local Draft');
+  assert.equal(proxyPair.signal.aborted, true); await act(async () => proxyPair.resolve()); deferPair = false;
+  assert.doesNotMatch(area('inbounds').props.value, /late-private/);
+  for (const group of ['inbounds', 'outbounds']) {
+    await openProxy(); await proxySet('address', 'stale-text'); await edit(group, area(group).props.value);
+    assert.equal(proxyDialog().length, 0, `${group} no-op manual edit invalidates proxy`);
+  }
+  await openProxy(); await edit('core', area('core').props.value); await edit('raw_patch', area('raw_patch').props.value);
+  assert.equal(proxyDialog().length, 1); await click('Cancel proxy edit');
+  for (const action of ['Save Draft', 'Reload saved Draft']) {
+    await openProxy(); await proxySet('address', 'stale-action'); await click(action); assert.equal(proxyDialog().length, 0);
+  }
+  await openProxy(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(proxyDialog().length, 0);
+  savedBasicVersion = Number(stored.draft_version);
+  console.log('Outbound proxy -> original local/Save, all eight forms reciprocal no-op and generation/text/pending/reload/restore isolation: PASS (HTTP simulated)');
+
 
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
@@ -637,9 +701,11 @@ try {
   assert.match(markup(), /Failed to load Xray config/);
   await act(async () => renderer.unmount());
 
+  stored.document.outbounds = parse(submittedProxy);
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await openProxy(); await proxySet('address', 'stale-node-proxy');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -650,12 +716,14 @@ try {
   await openBasic(0);
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
+  assert.equal(proxyDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);
   assert.equal(xhttpDialog().length, 0);
   await act(async () => { navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`); });
   assert.equal(transportDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);
+  await openProxy(); await proxySet('address', 'stale-pending-proxy');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -666,6 +734,7 @@ try {
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
+  assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
   assert.equal(basicControl('Existing local FinalMask inbound').props.disabled,true);assert.equal(finalMaskDialog().length,0);
   assert.equal(basicControl('Existing local inbound').props.disabled, true);
@@ -690,6 +759,7 @@ try {
   deferSave = false;
   await openBasic(0);
   await basicChange('Inbound tag', 'api-stale-form');
+  await openProxy(); await proxySet('address', 'stale-api-proxy');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -702,6 +772,7 @@ try {
   assert.equal(transportDialog().length, 0);
   assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
+  assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
   assert.equal(hysteriaDialog().length, 0);assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);
