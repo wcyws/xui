@@ -8,6 +8,7 @@
 
 | Method | Route | Handler/registry | Service | Owner |
 |---|---|---|---|---|
+| POST | `/api/v1/security/reality/short-id` | C15-F06 附属 NewRealityShortIDHandler（无新 Function ID） | GenerateRealityShortID | PM06；integrating writer only，永久PM00/PM16 owner不变 |
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
 | GET | `/api/v1/nodes/{id}` | C02-F10 | C03-F04 | PM02 |
@@ -97,6 +98,12 @@
 | GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### C15-F06 附属 REALITY ShortID 生成 HTTP（#1896）
+
+**bodyless POST `/api/v1/security/reality/short-id`** 无Node/target/seed/选项输入，不消费body/query。成功200 common envelope的data为 `{short_id:string}`，真实provider产生8字节随机数的16字符lowercase hex，`Cache-Control: no-store`。缺generator503 UNAVAILABLE；生成失败500 INTERNAL_ERROR且无data、不公开原cause，直接handler方法保provider及writer error，request_id沿原链。C00-F04只绑定函数，C02-F01注册附属handler，route_count40→41；无新Function ID/DB/SSH/保存或应用。
+
+C29-F05经 `ApiClient.generateRealityShortID(signal?)` 只在当前有效VLESS/REALITY表单显式追加一项到ShortIDs编辑。Keep用原列表、Set用当前行、Unset用空列表；原非null非法列表先要求用户明确Set/Unset。保原字符串、空项、重复、顺序及客户端ShortID/其他编辑；现guard保失败、取消和迟到响应隔离。原Submit/local、Save、同库Compile和显式Push各自独立。完整合同、PM独立正常生产SPA/SQLite保存重开/Compile证明及限制取 [唯一任务](../pm/PM06/workers/reality-shortid-form.md#pm-独立验收与交付)；未变provider/renderer/Push只复用#1889应用证明。
 
 ### C15-F05 附属 REALITY 配对生成 HTTP（#1892）
 

@@ -1,12 +1,16 @@
 # PM16 — Web Application & Operations UI
 
+## 中心生成一个服务端 ShortID 的现表单消费 #1896
+
+[PM06 #1896](../PM06/workers/reality-shortid-form.md#pm-独立验收与交付)已在当前有效VLESS/REALITY表单增加显式生成并追加一个服务端ShortID的操作。Keep取原列表、Set取当前行、Unset取空列表；保空/重复/顺序、客户端ShortID和其他编辑，沿现取消/失效guard及原Submit/local/Save/Compile。PM独立正常嵌入SPA/新SQLite真实生成、Save与同库重开/Compile通过，生成/取消/Submit零写、Compile纯读。provider/renderer/Push未改，沿#1889原应用证明复用；本次不重跑旧矩阵或VM，永久owner不变。
+
 ## 已交已有 VLESS 入站 REALITY 九字段表单 #1889
 
 [#1889](https://github.com/wcyws/xui/issues/1889) / [PR #1890](https://github.com/wcyws/xui/pull/1890)及原PM/Worker、资源尾项已闭合，旧Role不恢复。当前已有VLESS/Kind=reality完整九字段表单沿同一local texts.inbounds、原Save/同库重开/Compile/显式Push；前四Target/ServerNames/PrivateKey/ShortIDs为服务端wire，后五仅存储，身份/Kind只读、隐藏私钥、Keep/Set/Unset/逐行数组/presence/数字token与全部原表单/JSON/history/restore/Diff保持。原PM独立新生产嵌入SPA/SQLite九值输入、实际WAL500保local与状态、解除恢复/同库重开Compile及原网页Push的ShortID/身份正负控通过，保存编译零隐式SSH/Apply。完整合同/预备输入/真实证明和生命周期取 [原任务](workers/inbound-reality-form.md#pm-独立验收与交付)及原Issue终包。
 
 integrating [PM06 #1892](../PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已在正式一次授权下接入本consumer的中心配对生成：新增bodyless POST `/api/v1/security/reality/keypair`，只在当前有效表单更新PrivateKey/PublicKey编辑，原Submit/local/Save/Compile/显式Push保持；失败/取消/迟到失效保编辑与目标。PM独立正常embedded SPA/SQLite真实生成两字段、原Save/同DB新进程新页面重开/Compile与一条原网页显式Push/官方Core对应公钥新连接marker及不匹配公钥拒绝通过，生成/local/Save/Compile零隐式应用。新增异步隔离定向检查通过；旧#1889零HTTP边界与原SQL500/九字段/身份证明仅按历史范围复用，永久PM16/PM00 owner不变，旧矩阵/fixture不重跑。
 
-ShortID生成、target扫描、REALITY扩字段、出站/Profile和其他独立目标仍后继；新能力只解除预备key前提，Node/target/TLS/原身份Binding/A-B与system-manager隔离继续披露，无自动Save/Push。
+中心ShortID生成由#1896接入；target扫描、REALITY扩字段、出站/Profile和其他独立目标仍后继。#1892配对应用证明的Node/target/TLS/原身份Binding/A-B与system-manager隔离继续披露，无自动Save/Push。
 
 ## 已交已有 VLESS/Hysteria2 入站 TLS 表单 #1880
 

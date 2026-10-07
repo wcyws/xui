@@ -151,6 +151,7 @@ const mockAvailableKernels: KernelPackage[] = [
 
 class MockApiClient implements ApiClient {
   readonly kind = 'mock' as const;
+  generateRealityShortID(signal?: AbortSignal) { return unavailableApiClient.generateRealityShortID(signal); }
   generateRealityKeyPair(signal?: AbortSignal) { return unavailableApiClient.generateRealityKeyPair(signal); }
 
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailableApiClient.listCredentials(); }

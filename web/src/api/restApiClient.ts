@@ -11,6 +11,7 @@ import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
   RealityKeyPair,
+  RealityShortID,
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
@@ -426,6 +427,30 @@ class RestApiClient implements ApiClient {
       return err('fetch', 'invalid_response', 'REALITY key pair response is invalid');
     }
     return ok({ private_key: body.data.private_key, public_key: body.data.public_key });
+  }
+  async generateRealityShortID(signal?: AbortSignal): Promise<Result<RealityShortID>> {
+    let response: Response;
+    try {
+      response = await fetch('/api/v1/security/reality/short-id', { method: 'POST', signal });
+    } catch (cause) {
+      if (signal?.aborted || (cause instanceof Error && cause.name === 'AbortError')) {
+        return err('network', 'aborted', 'REALITY short ID request was cancelled');
+      }
+      return err('network', 'unreachable', 'REALITY short ID request is unreachable');
+    }
+    let body: unknown;
+    try { body = parse(await response.text()); }
+    catch (cause) {
+      return signal?.aborted || (cause instanceof Error && cause.name === 'AbortError') ? err('network', 'aborted', 'REALITY short ID request was cancelled') :
+        err('fetch', 'invalid_response', 'REALITY short ID response is invalid');
+    }
+    const backend = parseBackendError(body);
+    if (backend) return { ok: false, error: backend };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) ||
+        !isObject(body.data) || !isNonEmptyString(body.data.short_id)) {
+      return err('fetch', 'invalid_response', 'REALITY short ID response is invalid');
+    }
+    return ok({ short_id: body.data.short_id });
   }
   listCredentials(): Promise<Result<CredentialView[]>> { return onboardingRequest('/api/v1/credentials', 'GET', (v): v is CredentialView[] => Array.isArray(v) && v.every(isCredentialView)); }
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return onboardingRequest('/api/v1/credentials', 'POST', isCredentialView, input); }

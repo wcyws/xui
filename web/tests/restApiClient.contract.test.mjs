@@ -24,6 +24,20 @@ try {
   const {mockApiClient}=await vite.ssrLoadModule('/src/api/mockApiClient.ts');const {unavailableApiClient}=await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
   assert.equal((await mockApiClient.generateRealityKeyPair()).ok,false);assert.equal((await unavailableApiClient.generateRealityKeyPair()).ok,false);
   }
+  {
+  const signal = new AbortController().signal;
+  let shortIDCalls=[];
+  globalThis.fetch=async(...args)=>{shortIDCalls.push(args);return new Response(JSON.stringify({ok:true,request_id:'short-id-request',data:{short_id:'0123456789abcdef'}}));};
+  assert.deepEqual(await restApiClient.generateRealityShortID(signal),{ok:true,value:{short_id:'0123456789abcdef'}});
+  assert.deepEqual(shortIDCalls,[['/api/v1/security/reality/short-id',{method:'POST',signal}]]);
+  globalThis.fetch=async()=>new Response(JSON.stringify({ok:false,request_id:'failed-short-id',error:{code:'INTERNAL_ERROR',message:'Internal server error',details:{safe:'detail'}}}),{status:500});
+  const shortIDFailure=await restApiClient.generateRealityShortID();assert.equal(shortIDFailure.ok,false);assert.equal(shortIDFailure.error.code,'INTERNAL_ERROR');assert.equal(shortIDFailure.error.requestId,'failed-short-id');assert.deepEqual(shortIDFailure.error.details,{safe:'detail'});
+  for(const body of ['bad-json',JSON.stringify({ok:true,request_id:'bad',data:{short_id:''}})]){globalThis.fetch=async()=>new Response(body);assert.equal((await restApiClient.generateRealityShortID()).error.cause,'invalid_response');}
+  globalThis.fetch=async()=>{throw new Error('private raw cause')};assert.equal((await restApiClient.generateRealityShortID()).error.cause,'unreachable');
+  const cancelled=new AbortController();cancelled.abort();assert.equal((await restApiClient.generateRealityShortID(cancelled.signal)).error.cause,'aborted');
+  const {mockApiClient}=await vite.ssrLoadModule('/src/api/mockApiClient.ts');const {unavailableApiClient}=await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+  assert.equal((await mockApiClient.generateRealityShortID()).ok,false);assert.equal((await unavailableApiClient.generateRealityShortID()).ok,false);
+  }
   const timestamp = '2026-08-31T01:02:03.000Z';
   const calls = [];
 

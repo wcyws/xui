@@ -1,5 +1,11 @@
 # PM06 当前 Reference
 
+## REALITY ShortID 追加
+
+PM在#1896实际只读核共享3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/inbounds/form/useSecurityActions.ts` randomizeShortIds及 `security/reality.tsx` ShortIDs按钮；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` ShortIds分支。Core解hex并使用8字节槽位，与XUI既有8字节→16位lowercase hex provider一致。沿用登记Reference ID，不改共享源码/manifest，不复制业务代码。
+
+采用面板用户显式按钮操作编辑值；不采用RandomUtil浏览器随机、整列表替换、split/trim/filter或额外字段/扫描。XUI改为一次中心bodyless POST `/api/v1/security/reality/short-id`、原Result/no-store和现表单guard，成功只将一个值加入有效ShortIDs列表，保空/重复/顺序与客户端ShortID。HTTP方法/错误沿实际已交keypair handler/common/composition/REST择优，生成与Submit/Save/Compile/显式Push独立。完整冻结行为与必要证明见 [本题task](workers/reality-shortid-form.md)。
+
 ## REALITY 配对生成
 
 PM在#1892实际只读核两个共享checkout，HEAD与指派一致且干净：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。Core实际读 `main/commands/all/{x25519,curve25519}.go` 和 `infra/conf/transport_security.go` 的REALITYConfig/Build；面板读 `frontend/src/pages/inbounds/form/useSecurityActions.ts` 的genRealityKeypair、`security/reality.tsx` 的key字段/按钮，以及 `internal/web/controller/server.go` getNewX25519Cert→`internal/web/service/server.go` GetNewX25519Cert。
