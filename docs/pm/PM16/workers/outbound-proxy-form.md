@@ -82,4 +82,12 @@ PM 固定源码实读/字节同 commit核验见 [Reference](../REFERENCE_NOTES.m
 
 ## PM 独立验收与交付
 
-本节由 PM 按实际结果填写；完整 lifecycle 与资源终态在 #1903/#5 终包，不预写未来 merge/accept/archive。
+2026-10-07，Worker 唯一实现 `ed21db4f1962cce4fcd5afb40bb970341233e9a0` 已集成为 PM 产品提交 `3fef87012282ee7775f1f69560e58acd54973e63`。PM 独立读完整八路径 diff、真实 DTO/provider/consumer、可运行入口全部输入和断言；新增消费者确实只回原 `editGroup`，没有 backend/API/schema/原业务删除。新表单、XrayPage 和受影响 XHTTP 公共交互测试通过，正常 `web/build-production.sh` 的 typecheck、production bundle 与嵌入 executable 通过。
+
+PM 自有 `.local/outbound-proxy-form/pm-run-01/` 是全新运行；从独立核验字节的 `source/` 执行 `run.py --repo <PM assigned> --run <PM 新目录> --binary <PM 本题 binary> --build`，使用正常 embedded SPA、14 migrations、新业务 SQLite 和新 secret key。两协议实际控件全部五字段经 Submit/原 Save 保存，包含 port 65535、user_level 4294967295、成对认证和 HTTP 空认证；原 Compile 精确输出 address/port/level，认证时 user/pass，空认证时省略 user/pass。一次真实 SOCKS 不成对认证 Save 后原 Validate 返回 valid=false、Compile 失败且无产物/preview，同表单纠正后原 Save/Compile 恢复。随后停止第一 Controller，以同 DB/key 启新进程及新浏览器 profile/page，打开每个目标，十个实际输入控件全部回读相符并再次 Compile；两个 Controller 均正常 exit0。
+
+一致快照覆盖全部14表/31 schema对象：Cancel/no-op/Submit/已有 Draft GET/实际控件回读/Validate/Compile 零写；每次原 Save 只改目标 Draft Document/version/time，其他 Document 组/出站臂、创建时间/applied、身份 Binding/A-B/非零账本、Task/revision/history 保持，schema 不变。真实请求记录无隐式 Push。原 typed 保存剔除 unknown、scalar 零值和空认证 omitempty 与 local lossless token/presence 保真分别表述，不声称 DB 原文保真。
+
+预备 Node/Core/API、身份/Binding/策略/非零账本/历史 applied/Task 明示在可运行 seed；它们不代表实际 Push/Bootstrap。normal polling 未改，AES-GCM 编码的预备不可解析 SSH key 在原解析阶段拒绝，sentinel 零 Node TCP 只限此前提。浏览器以 pinned Node22/Playwright/Chromium 运行，root 仅为该进程补既有 /work group 以通过 ugacl 遍历，无持久账号/权限/认证改动。私有 test credential/DB/raw Compile 只留本题 local，截图仅截新表单区域。本结果只证明新 UI、持久和原编译消费；不计真实上游认证转发或旧入站/SSH/VM矩阵。
+
+亲验原始来源：PM `pm-run-01/{run-result,first-browser-result,second-browser-result,migrations}.json`、`snapshots/`、`logs/`、`source/`、`reopened-form.png` 与 `pm-checks/results.json`；Worker 的 `delivery.md`、`run-03/`、失败 attempts、资源清单及完整 Git bundle 均由 PM 保全。精确 PR/head 验收、merge、Worker accept/自然终态/archive 和资源原路径/size/digest/回收事实落 [#1903](https://github.com/wcyws/xui/issues/1903) 与 [#5](https://github.com/wcyws/xui/issues/5)终包，本正文不预写未来生命周期事实。

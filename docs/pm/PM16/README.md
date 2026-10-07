@@ -6,7 +6,7 @@ integrating `PM16-1903` 直属稳定 SUPERVISOR，任务 [#1903](https://github.
 
 现 typed DTO、builder/renderer 与保存消费链完整；复用 Keep/Set/Unset、lossless 局部编辑和原共享失效机制，不造第二来源。PM 独占唯一正式 Worker、独立亲验、产品与必要 current/catalog 同 PR 合并和子链/全部资源收口，永久 owner 不变。本子集不计完整 OutboundEditor、创建删除/其他协议/Profile 或代理运行效果；旧入站/SSH/VM 矩阵不重验，accepted Role 不唤醒，独立保全不接管。目标与尾项完成才 delivered/自然 final，PM 原树交 Supervisor 保全回收。
 
-唯一正式 Worker `WORKER-PM16-1903` 已按 Sol/high、never/full 创建，assigned detached 冻结合同、真实非空首 turn/持久文件及原服务独立列表已核；原请求/结果与启动证据见 [#1903 首核回执](https://github.com/wcyws/xui/issues/1903#issuecomment-6037042399)。
+五字段表单已接同一 local `texts.outbounds`，Keep/Set/Unset 保原字段/presence/精确数值和隐藏密码；新旧全部表单 Submit 含 no-op 共用失效机制。PM 独立完整 diff/真实链/材料与正常 embedded SPA/14 migrations/新 SQLite 亲验两协议全部五字段原 Save、同 DB/key 新进程新页面十实际控件回读/Compile，成对/空认证及真实认证失败纠正通过。Cancel/no-op/Submit/回读/Compile 全表零写，Save 仅目标 Draft；normal polling、预备 key/sentinel 与环境限制明示。完整结果见 [独立验收](workers/outbound-proxy-form.md#pm-独立验收与交付)；唯一 Worker 启动取 [首核回执](https://github.com/wcyws/xui/issues/1903#issuecomment-6037042399)，精确 PR/Role/Git/全部资源终态只取 #1903/#5 终包。
 
 ## 已交已有两 P0 入站 FinalMask / QUIC 表单 #1900
 
