@@ -57,7 +57,7 @@ export function XHTTPField({ definition, original, edit, onChange }: {
           onChange={(event) => onChange({ ...edit, text: event.target.value })} />
       </label> : <label>Value
         <input aria-label={`${name} value`} value={edit.text} spellCheck={false} type={definition.sensitive ? 'password' : 'text'}
-          inputMode={kind === 'int32' || kind === 'int64' || kind === 'uint32' || kind === 'uint64' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
+          inputMode={kind === 'int32' || kind === 'int64' || kind === 'uint32' || kind === 'uint64' || kind === 'port' || (kind === 'range' && edit.rangeType === 'integer') ? 'numeric' : 'text'}
           onChange={(event) => onChange({ ...edit, text: event.target.value })} />
       </label>}
     </> : null}

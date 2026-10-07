@@ -1,6 +1,6 @@
 import { isLosslessNumber, LosslessNumber, parse, stringify } from 'lossless-json';
 
-export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'uint64' | 'strings' | 'headers'; hint?: string; multiline?: boolean; sensitive?: boolean };
+export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'uint64' | 'port' | 'strings' | 'headers'; hint?: string; multiline?: boolean; sensitive?: boolean };
 export const xhttpGroups: { title: string; fields: FieldDefinition[] }[] = [
   { title: 'Common', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
   { title: 'Padding', fields: [
@@ -81,9 +81,10 @@ function integer(text: string, bits: 32 | 64, json: boolean) {
 }
 function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
   switch (definition.kind) {
-    case 'uint32': case 'uint64': {
+    case 'uint32': case 'uint64': case 'port': {
       const match = /^(0|[1-9]\d*)$/.exec(edit.text);
       if (!match || match[0] !== edit.text) throw new Error('Use an unsigned decimal JSON integer, without signs, spaces, decimals or exponent.');
+      if (definition.kind === 'port' && (BigInt(edit.text) < 1n || BigInt(edit.text) > 65535n)) throw new Error('Port must be 1..65535.');
       const max = definition.kind === 'uint64' ? 18446744073709551615n : 4294967295n;
       if (BigInt(edit.text) > max) throw new Error(`Integer must fit ${definition.kind} (0..${max}).`);
       return new LosslessNumber(edit.text);

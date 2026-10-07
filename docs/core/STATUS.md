@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-稳定 SUPERVISOR 当前由 root 自有原服务环境承接，thread `01a115a2-d1a5-7bb0-aecb-d4e5eccc1ded` 的真实继任/前任自然 final、takeover 与精确 archive/root 原 cwd 读回已闭合，见 [#1403 接续回执](https://github.com/wcyws/xui/issues/1403#issuecomment-6034857675)。旧 #1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
+稳定 SUPERVISOR 由 root 自有原服务承接；最近换绑、前任自然终态与归档回执取 [#1403 接续来源](https://github.com/wcyws/xui/issues/1403#issuecomment-6036734704)，本届有限范围见 [公开指派](https://github.com/wcyws/xui/issues/1403#issuecomment-6036825695)。旧 #1900/#1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
 
-本届有限周期为 [#1900 已有两 P0 入站 FinalMask / QUIC 表单](../pm/PM16/workers/inbound-finalmask-form.md)：integrating PM16-1900 直属稳定 SUPERVISOR，TCP/UDP type+opaque settings JSON 有序列表与 QUIC14/UDP Hop typed 表单已复用原完整 provider接入；PM 独立正常生产两 P0 全控件 Save/同库新进程新页面实际控件回读/Compile及真实 validator 失败恢复已通过。唯一产品/必要 current/catalog PR、子链/Git/本题全资源收口终态取 [#1900](https://github.com/wcyws/xui/issues/1900)；结果及必要尾项后本届到界直接同 Role 交接，不追加 settings 内部 typed 化、出站/Profile 或运行效果目标。不改永久 owner、独立任务或全部指定保全，PM 自然 final 后原 assigned 树留 Supervisor。
+本届有限周期为 [#1903 已有 SOCKS5/HTTP 出站五字段表单](../pm/PM16/workers/outbound-proxy-form.md#pm-独立验收与交付)：integrating PM16-1903 直属稳定 SUPERVISOR，该子集已接当前 local→原 Save→同 DB/key 新进程新页面实际控件回读→Compile 并由 PM 独立亲验。唯一产品/必要 current/catalog PR 及子链/Git/全部本题资源终态取 #1903/#5 终包；结果及必要尾项后本届直接同 Role 交接，不追加其他协议/创建删除/Profile或代理网络效果，不重验已交入站/SSH/VM矩阵。永久 owner、独立任务及指定保全保持，PM 自然 final 后原树交 Supervisor保全回收。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 
@@ -15,6 +15,8 @@
 Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
 ## 已有能力与证明边界
+
+[#1903 已有 SOCKS5/HTTP 出站五字段表单](../pm/PM16/workers/outbound-proxy-form.md#pm-独立验收与交付)已接 C29-F04→C29-F06 同源 local；明确已有目标，address/port/username/password/user_level Keep/Set/Unset、只读身份/协议和隐藏密码，原新全部表单含 no-op 双向失效。PM 独立正常 embedded SPA/14 migrations/新 SQLite 亲跑两协议五控件原 Save、同 DB/key 新进程新浏览器十实际输入回读/Compile，成对/空认证和真实认证失败纠正通过。Cancel/no-op/Submit/GET/回读/Compile 全表零写，Save 仅目标 Draft Document/version/time，原字段/身份 BindingA-B/非零账本/Task/revision/applied/schema 保持。预备 Node/Core/API/身份策略历史、normal polling、不可用 SSH key 原解析拒绝/sentinel 零 TCP 与浏览器环境限制明示。provider/API/backend/Core/Push 不改，仅证明新 UI/持久/原编译消费；其他完整出站/创建删除/协议/Profile与实际上游认证转发仍后继。
 
 [#1900 已有两 P0 FinalMask/QUIC表单](../pm/PM16/workers/inbound-finalmask-form.md#pm-独立验收与交付)已接同级 typed Draft，保 TCP/UDP 有序/重复 mask、type+任意 opaque JSON、QUIC14/nested typed hop/presence/精确整数与原全部表单失效。PM 独立正常 embedded SPA/14 migrations/新 SQLite 亲跑两 P0 全控件 Submit/Save、同 DB 同 key 新进程新页面实际全控件回读/Compile及原 validator 失败修正恢复；Cancel/no-op/Submit/回读/Compile 全表零写、Save 仅 Draft Document/version/time，原字段、身份 BindingA-B/账本历史/Task/revision/applied 保持。预备 Node/Draft/Core/API/身份策略历史、normal polling、不可用 key 解析失败/sentinel 零 Node TCP 前提明示。provider/validator/backend/Core/Push不改，无隐式应用；只计 UI/持久/原编译消费，不计 mask/QUIC/UDP Hop 网络效果或旧 SQL500/TLS/SSH/VM矩阵。完整材料/唯一 PR/Role/Git/资源终态取原 Issue，不接管独立任务和指定保全。
 

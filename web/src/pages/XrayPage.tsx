@@ -20,6 +20,7 @@ import { InboundSockoptEditor } from '../features/xray/InboundSockoptEditor';
 import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor';
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
+import { OutboundProxyEditor } from '../features/xray/OutboundProxyEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
@@ -76,7 +77,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   const client = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
-  const [inboundsEditKey, setInboundsEditKey] = useState(0);
+  const [formsEditKey, setFormsEditKey] = useState(0);
   const [pending, setPending] = useState<string | null>('Loading saved Draft');
   const [error, setError] = useState<ApiError | null>(null);
   const [validation, setValidation] = useState<DraftValidation | null>(null);
@@ -188,7 +189,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
     finish();
   }
   function editGroup(group: DraftGroup, value: string) {
-    if (group === 'inbounds') setInboundsEditKey((key) => key + 1);
+    if (group === 'inbounds' || group === 'outbounds') setFormsEditKey((key) => key + 1);
     setTexts((current) => current ? { ...current, [group]: value } : current);
     setValidation(null);
     setPreview(null);
@@ -221,22 +222,24 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           <dt>last_applied_revision</dt><dd className="mono">{view.draft.last_applied_revision || 'None confirmed'}</dd>
         </dl>
         <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
-        <InboundBasicEditor key={`basic-${inboundsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
+        <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundXHTTPEditor key={`xhttp-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundXHTTPEditor key={`xhttp-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundTransportEditor key={`transport-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundTransportEditor key={`transport-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundHysteriaEditor key={`hysteria-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundHysteriaEditor key={`hysteria-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundTLSEditor key={`tls-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundTLSEditor key={`tls-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundRealityEditor key={`reality-${inboundsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundRealityEditor key={`reality-${formsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundSockoptEditor key={`sockopt-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundSockoptEditor key={`sockopt-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundFinalMaskEditor key={`finalmask-${inboundsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+        <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        <OutboundProxyEditor key={`proxy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('outbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
             <span>{group}{changed.includes(group) ? ' · unsaved' : ''}</span>

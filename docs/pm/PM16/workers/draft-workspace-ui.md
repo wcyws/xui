@@ -128,3 +128,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 FinalMask / QUIC 表单合同 #1900
 
 [本题](inbound-finalmask-form.md#pm-独立验收与交付)已接同一 local `texts.inbounds` 的已有 VLESS/Hysteria2 同级 FinalMask TCP/UDP type+opaque settings JSON 有序列表和 QUIC14/nested typed UDP Hop；C29-F04 直接组织 C29-F07，明确差异回原 editGroup。presence、任意 JSON/原精确 number token、Go integer 表示与 nested 列表动作见完整合同；所有原表单含 no-op Submit 共用 remount 失效，原 Save/重读/Compile/history/restore/Diff 保持。PM 独立正常 embedded SPA/14 migrations/新 SQLite 两 P0 全控件 Save、同 DB 同 key 新进程新页面全部实际控件回读/Compile、真实 validator 失败修正恢复已通过；全表 Submit/Compile 零写、Save 仅 Draft/身份 BindingA-B/历史保持。预备输入与 normal polling/不可用 key/sentinel 限制明示；UI 间接消费原 C16-F06，不改 provider/Core/Push，不计网络效果或重跑旧矩阵。
+
+## 当前 SOCKS5 / HTTP 出站五字段消费 #1903
+
+[#1903](outbound-proxy-form.md#pm-独立验收与交付)通过 C29-F04→C29-F06 OutboundProxyEditor 明确选择同一 local `texts.outbounds` 已有 socks/http，五 snake_case 字段 Keep/Set/Unset 的 lossless 差异只回原 editGroup。入站/出站相关文本及所有原新表单 Submit 含 no-op 共用 remount 失效，core/raw 独立编辑保持。原 Save/GET/Compile/显式 Push 分工不变；PM 独立正常 embedded SPA/14 migrations/新 SQLite 亲跑两协议五控件 Save、同 DB/key 新进程新浏览器十实际输入回读/Compile，以及成对/空认证、真实业务失败纠正和全表持久边界。完整行为、预备材料/normal polling/key/sentinel 限制取本题；不扩大本旧 workspace 的历史应用证明、backend/provider 或完整出站/Profile 范围。
