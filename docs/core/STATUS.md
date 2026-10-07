@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-稳定 SUPERVISOR 由 root 自有原服务承接；最近换绑、前任自然终态与归档回执取 [#1403 接续来源](https://github.com/wcyws/xui/issues/1403#issuecomment-6036734704)，本届有限范围见 [公开指派](https://github.com/wcyws/xui/issues/1403#issuecomment-6036825695)。旧 #1900/#1898/#1896/#1892/#1889/#1880 及其 Role/资源已收口，旧停令不覆盖本题，accepted Role 不唤醒。
+稳定 SUPERVISOR由root自有原服务承接；最近换绑、前任自然终态/精确归档与退出重叠取[#1403接续来源](https://github.com/wcyws/xui/issues/1403#issuecomment-6038145413)，本届有限周期取[公开指派](https://github.com/wcyws/xui/issues/1403#issuecomment-6038405495)。旧#1903及已交入站Role/资源已收口，accepted Role不唤醒，旧停令不覆盖当前任务。
 
-本届有限周期为 [#1903 已有 SOCKS5/HTTP 出站五字段表单](../pm/PM16/workers/outbound-proxy-form.md#pm-独立验收与交付)：integrating PM16-1903 直属稳定 SUPERVISOR，该子集已接当前 local→原 Save→同 DB/key 新进程新页面实际控件回读→Compile 并由 PM 独立亲验。唯一产品/必要 current/catalog PR 及子链/Git/全部本题资源终态取 #1903/#5 终包；结果及必要尾项后本届直接同 Role 交接，不追加其他协议/创建删除/Profile或代理网络效果，不重验已交入站/SSH/VM矩阵。永久 owner、独立任务及指定保全保持，PM 自然 final 后原树交 Supervisor保全回收。
+当前有限结果为[#1905已有Freedom/Blackhole出站表单](../pm/PM16/workers/outbound-direct-form.md)：integrating PM16-1905直属稳定SUPERVISOR，合同已冻结已有Freedom四常用成员和完整fragment/noises typed成员、Blackhole显式none/http，经原local→Save→同DB/key新进程新浏览器全实际控件回读→Compile。PM独占唯一正式Worker、独立亲验、唯一产品/必要current/catalog PR和子链/Git/全部本题资源收口；精确阶段取#1905/#5。本结果与必要尾项完成或取消后直接同Role交接，不追加其他协议/stream/Profile/创建删除复制/网络效果，不重验旧入站/SOCKS/HTTP/SQL500/TLS/SSH/VM矩阵。final_rules保原JSON，Freedom Compile不冒称Core接受；永久owner、独立任务与指定保全保持，PM自然final后原树交Supervisor保全回收。
 
 [#1882](https://github.com/wcyws/xui/issues/1882)的连续性规则与有界只读工具已由正式Supervisor在共享入口取版并执行原migrate，既有Role绑定、验收与暂停状态保持；实际回执留原Issue，独立任务owner不变。任务周期与交接只取[DELIVERY](DELIVERY.md)，操作取[WORKFLOW](CODEX_ROLE_WORKFLOW.md)；新任继承完整恢复授权与有效优先序，首次产品派工前公开有限范围并fresh核下一能力依据。
 

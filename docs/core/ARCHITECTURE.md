@@ -97,6 +97,8 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
+[#1905 已有Freedom/Blackhole表单](../pm/PM16/workers/outbound-direct-form.md)冻结同源consumer：C29-F04当前texts.outbounds → C29-F06明确已有目标、Freedom四scalar/fragment/noises typed成员及Blackhole显式response.type → 原editGroup/typed Save → 同库GET/CompileFrozen → 原outboundCarriers/BuildNodeIR/C13-F05/F11 → C17-F03原Freedom/Blackhole renderer。对象列表presence、精确数值、稳定行及原全表单失效复用现机制；final_rules继续原JSON来源，Web不拼最终配置、持久或自动应用。原Blackhole显式none/http错误边界保持，Freedom原builder无完整Core业务校验；本能力只证明表单/持久/原编译消费，其他协议/stream/Profile/创建删除复制/网络效果仍后继，永久owner不变。
+
 [#1896 中心服务端ShortID追加](../pm/PM06/workers/reality-shortid-form.md#pm-独立验收与交付)沿同一配置路径：BuildController注入既有无输入GenerateRealityShortID，router附属bodyless POST/no-store Result→ApiClient→当前REALITY表单的ShortIDs编辑→原Submit/local→Save→同库CompileFrozen/IR/renderer。只显式追加一个服务端值，保有效原列表、客户端ShortID与其他编辑；现共享guard隔离失败/取消/迟到结果。PM独立正常嵌入SPA/新SQLite生成、原Save、同DB新进程新页面重开/Compile通过，生成/取消/Submit零写、Save仅Draft、Compile纯读；没有隐式应用。provider/renderer/Push未改，应用证明复用#1889，永久ownership不变。
 
 [#1892 中心REALITY配对生成](../pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付)已接新附属bodyless POST：BuildController仅注入无输入的真实security X25519函数，BuildRouter注册HTTP/no-store Result；既有ApiClient→当前REALITY表单只更新PrivateKey/PublicKey编辑。原Submit/local→Save→同库CompileFrozen/IR/renderer→原显式Push仍唯一配置路径，生成不保存或应用，PublicKey只存储而不输出为服务端wire。PM独立正常embedded SPA/SQLite真实生成、原Save/同库新进程新页面重开/Compile及原网页一条显式Push/官方Core对应公钥新连接和不匹配公钥拒绝通过，生成/local/Save/Compile零隐式应用；新增失败取消与迟到隔离已定向验证，旧#1889零HTTP仅为历史边界，永久ownership不变。
