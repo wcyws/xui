@@ -65,3 +65,21 @@ Worker 完整实现及可运行材料/必要证据后 delivered 并立即自然 
 ## Worker 本人证据
 
 此节由唯一正式 Worker 在实现交付时追加。
+
+### WORKER-PM16-1957 实现与随交证据（2026-10-09）
+
+本人核真实 thread `01a11ccc-71d7-7152-bf3e-3464b3d5c964`、首非空 turn `01a11ccc-72a9-7531-a8cb-18bfb43e34ea`、Sol/high、never/full、root 原 HOME/CODEX_HOME/服务、持久列表与 paused0；assigned clean detached 起始 `e72a10bd2365bfb79589e6714897993cc0e16a20`，合同 v1。向直属 PM 首报 status 后实现，无辅助 agent/新 branch/PR。按两条取版指令 fetch/实读 PM docs-only `4c3b7f53f35578684af13dd41eb4fa85d22de15a`，原 detached 集成为 `ad8b0db940463758b36330578816720084b396b6`；C29-F04/F06 六适用行为字段 CSV/MD 同文核验留本人材料。
+
+本人实读固定 `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 inbound-clone.ts 全文、InboundsPage.tsx confirmClone 与 OutboundsTab.tsx mutate/openAdd/openEdit/onConfirm/confirmDelete/importOutbounds。采用显式源配置生成独立 local 对象、原表单编辑及另行保存；拒绝普通 JSON clone/shape fallback、随机 tag/port、直接 API 保存、自动 tag 引用传播及身份/运行计数复制，未复制 Reference 代码。本人文件 hash/范围与直接 provider/consumer 阅读记录见 [reference-read.json](/work/xui/.worktrees/worker-pm16-outbound-copy-1957/.local/outbound-copy-form/reference-read.json)、[provider-read.json](/work/xui/.worktrees/worker-pm16-outbound-copy-1957/.local/outbound-copy-form/provider-read.json)。
+
+产品实现提交 `8e924a42`：新 OutboundCopyEditor/outboundCopyFields 复用 readonly 六协议目录、readProxyOutbounds/isObject 与 lossless-json，复制只首空闲 ID/显式原 tag，并以完整原配置末尾追加；新入口只接原 XrayPage editGroup/formsEditKey/pending。实现只写获准五产品路径，现 create/proxy/协议表单/Go/API/schema/依赖均只读。`848f6644` 补本题高级/非活动 arms 保真组件证据，未改 runtime。源与副本均沿原表单独立编辑，Copy 不改引用；原 Save/Compile/入站 Basic 的显式 ID 路由为唯一持久与消费链。
+
+公共六源组件、本题 Page 模式 `XUI_OUTBOUND_COPY_ONLY=1 node web/tests/XrayPage.component.test.mjs`、typecheck 与正常 production build 均通过。组件证明原成员顺序/presence/null/unknown/大数和数字 token、ID 选择含不可复制对象、显式空/空白/重复 tag、open/Cancel/坏 row/arm/VLESS 排除；Page 证明二十原入口含 no-op 的双向失效、两 REALITY abort/迟到 guard、源副本相互独立编辑、Save 失败保 local、相关 text/pending/重读/恢复/Node/API 与 core/raw 独立。HTTP 模拟仅用于这组公共组件；未重跑旧全字段矩阵。
+
+唯一随交入口 [source/README.md](/work/xui/.worktrees/worker-pm16-outbound-copy-1957/.local/outbound-copy-form/source/README.md) 给另一 assigned checkout 的原命令和七 source 文件，run/seed/snapshot 薄适配只读复用合同 1946 稳定 source，1955 只取失效参考；未复制/解包/重跑旧 accepted 目标。实际完整成功结果在 [run/worker-04/summary.json](/work/xui/.worktrees/worker-pm16-outbound-copy-1957/.local/outbound-copy-form/run/worker-04/summary.json)，source/parent/build hashes 与实际输入/独立 expected、local/typed expected、raw HTTP/完整 Compile、实际控件及 selector inputValue/option 回读、全表 snapshots/assertions/进程退出/cleanup 同根保存。runtime 源 hash 与交付代码相同；后续提交只有本题测试及本节证据。
+
+本人 normal production 亲跑：新 SQLite/十四 migrations/持久 key/正常嵌入 SPA，从六已有源经真实 UI 复制 `outbound-2..7`，原 proxy 编辑 SOCKS 副本而源不变；未 Save 的 Compile 与完整基线相同。原 Save→同 DB/key 新 Controller/new browser，实读六新目标 ID/tag/protocol 与每类代表控件，另含 HY2 Auth/TLS/advanced 精确 uint64、WireGuard 有序 addresses/两 peers/敏感 key 与 reserved 原十进制输入，完整原 Compile 与前进程一致。原入站 Basic 明确选 HTTP 副本 ID 后 Save/Compile 按新 tag 路由。一次真实 duplicate 的 valid=false/Compile HTTP500/零产物，经原 Basic 明确纠正/Save/Compile 恢复；原 graph 对 dependency 的可达派生保留，不把 dependency 当转发。
+
+二十八 browser pure 操作及两正常 shutdown 的全 schema/十四表零写；四 Save 仅目标 Document/version/updated_at 且各 +1，created/applied/其他 Draft/Task/revision、真实 GlobalClient UUID/CoreEmail/stat、Binding、原 VLESS/internal service_uuid、独立非零 A/B 政策和 B contribution/cycle/lifetime 历史保持。全部前存 compiled config/json/maps/trace 仅允许新增对象及合法指针偏移、显式路由和可达 findings 派生。首次真实集成 checkpoint 已报 PM，未等待审批。
+
+prepared 源/示例上游/合成密钥及原 invalid-key/零 TCP sentinel 的 normal polling 隔离、local lossless 与 typed DB 零值/null/unknown/全 arm 规范化、renderer 省略/default/sorting/fingerprint/trace 区别均在 source README 分列。早期本人材料的 dependency warning 预期及 Sockopt 外层 Use/保留字节控件取值修正与真实失败 cleanup 见 material-corrections.json；产品未因此改 scope/provider。无 SQL-fault/SSH/Core/network/Push 新实验，无 C08-F07/C13-F01/跨节点/Relay/身份生命周期声明，无产品或材料债；PM 后续独立 exact-head 验收/集成及生命周期由 PM 处理。
