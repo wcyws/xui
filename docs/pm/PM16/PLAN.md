@@ -1,11 +1,11 @@
 # PM16 当前 Web 接入计划
 
-当前 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)：当前节点六类非 Relay 出站显式复制完整配置，现表单独立编辑、原 Save/同 DB-key 新 Controller/new browser 六目标及代表控件回读、原 Compile与原入站明确副本 ID 默认路由。行为、路径、可运行材料和最小亲验只取 [合同 v1](workers/outbound-copy-form.md)。旧创建/全部协议字段与 #1955 失效机制已交，稳定 runner/snapshot只读复用，不重验旧矩阵。
+当前 [#1959](https://github.com/wcyws/xui/issues/1959)、tracking [#5](https://github.com/wcyws/xui/issues/5)：当前 Node 两种 P0 已有源完整配置复制，仅新 id/tag/port；现表单独立编辑→原 Save→同 DB/key 新 Controller/new browser 两目标和代表控件回读→现 Clients 显式已有身份 Binding、保源关联→原 Compile/maps/trace/默认路由。完整行为/路径/可运行材料/最小亲验取 [合同 v1](workers/inbound-copy-form.md)。
 
-本人核 current/catalog、实际 lossless/ID/formsEditKey/typed provider 并实读固定 Reference，先提交冻结合同再分配唯一正式 detached Sol/high Worker。Worker 是唯一产品写入者，交实现、必要 source/实际输入/独立断言并小步验证提交；PM 单写必要领域/STATUS/ARCHITECTURE/C29-F04-F06 同文增量，永久 owner/calls/callers/points保持。确有路径反证沿原 Supervisor 链先明确。
+PM已独立读真实provider/Reference并冻结，唯一正式detached Sol/high Worker完整交回且自然final。PM单写必要领域/STATUS/ARCHITECTURE/C29-F04-F05八允许字段，CSV/MD精确镜像、非目标行/section及永久owner/calls/callers/edges/points保持；产品与必要current/catalog同唯一产品PR。
 
-PM 已独立审完整 diff/真实 provider-consumer/七份 source与实际输入断言，并在本人 assigned 亲跑公共复制/Page、typecheck/normalproduction build与同 DB/key 新 Controller/browser 最小场景通过；六副本实际回读、完整 Compile/显式副本 ID 路由及一次 duplicate 原失败纠正均闭合。全库写入边界、必要 source/实际结果与准备/local-typed-renderer/HTTP模拟分列见 [PM 独立验收](workers/outbound-copy-form.md#pm-独立验收与交付)。不追加旧全字段或理论错误/网络矩阵。
+PM已独立审完整diff/provider-consumer/八份executed source实际输入与独立断言，本人亲跑公共复制/Page/typecheck与全新normalproduction run/pm-01通过：两UI副本/原代表编辑/Save，同DB-key新Controller/browser七组实际控件回读，现Client显式Binding保源1/3加副本2/4，原Compile完整配置/真实身份/maps-trace-default-route；未Save读旧、一次duplicate原失败经Basic纠正恢复。18pure+2shutdown全表零写、三DraftSave仅目标三列各+1、一BindingSave分列。22原入口相互失效/两guard/Save失败保local为HTTP模拟；准备/polling/local-typed-renderer限制与材料取 [PM独立验收](workers/inbound-copy-form.md#pm-独立验收与交付)，不重验旧矩阵。
 
-同唯一产品 PR验收合并、Issue/#5/current、唯一 Worker 最新自然终态 close/fresh 精确 archive-readback、正常 Git/必要资源全部 PM尾项闭合后才 delivered/立即自然 final，PM原树/local branch留 Supervisor。只保指定资源/未提交成果/必要source输入结果一次稳定引用；DB/key/binary/cache/browser profile可回收，无全树 ignored/Gitadmin/历史备份，独立1937/1943/1947等治理不接管。checkpoint非审批，无阻塞继续。
+充分证据后唯一PR独立验收合并、Issue/#5/current/必要同步、Worker最新自然final后close/fresh精确archive-readback、正常Git/必要资源全部尾项闭合才delivered/立即自然final；PM原树/local branch clean留Supervisor。必要source/实际输入结果一次引用，无旧包复制解包重打/全树ignored-Gitadmin-历史备份，不唤醒accepted或接管1937/1943/1947/1950，指定保全保持。checkpoint非审批。
 
-本周期仅当前节点 UI/local/中心持久/原 Compile，无债；不扩跨节点C08-F07/C13-F01/Template/入站或VLESS复制/Relay/WARP/Profile/Go/API/schema/依赖/内部凭据或身份Binding/Core网络/SSH-Push，无业务删除授权。Zcode公开队列按PM自然职责核事实，同local复制/原表单失效/保存编译是内聚关键结果，无成本更低的独立旁包，不造队列工作或等待外部。
+仅同Node UI/local/中心持久/原Compile，无债；不自动复制身份/凭据/Binding/流量或重写引用，无Go/API/schema/依赖/renderer/业务删除、C08-F06/C12-F01/跨节点/Template/Relay/WARP/Profile/Core网络/SSH-Push。Zcode fresh四公开队列为空，复制/原共享失效/Binding/保存编译内聚，无更便宜独立旁包，不填队列、不等待。

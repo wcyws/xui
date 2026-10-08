@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 当前节点两种 P0 入站完整配置复制 #1959
+
+PM16-1959本人实读并核manifest/只读checkout `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/lib/xray/inbound-clone.ts`全文件、`pages/inbounds/InboundsPage.tsx` confirmClone、`CloneInboundModal.tsx` state/目标选择/submit。三文件SHA256与指定commit同字节，精确范围留assigned `.local/inbound-copy-form/pm-reference-read.json`；未冒用Supervisor回执。
+
+采用明确源配置→独立副本、配置与用户处理分离；XUI沿用户明确原tag/port、首空闲node-scoped ID/lossless local append/现表单/原Save与现Clients单独已有GlobalClient Binding。拒绝随机port/自动tag/listen重写、fallback/default修配置、直接API保存、多节点传播和用户/身份/计数复制，不复制外部业务代码或改共享checkout/global config。
+
+本人核readXHTTPInbounds/创建ID表示/OutboundCopy consumer、XrayPage editGroup/formsEditKey/两个REALITY guard、typed Document/Patch/Save、preview.projectInbound Enabled/InboundIDs→真实中心身份及原Compiler/路由。只改id/tag/port，其余配置/引用保持，Document无ClientRefs、新ID不自动继承Binding。完整冻结/材料/亲验见 [合同](workers/inbound-copy-form.md)，Worker必须自行实读记录。
+
 ## 当前节点六类非 Relay 出站复制 #1957
 
 本人 PM16-1957 实读已核 checkout/manifest `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/lib/xray/inbound-clone.ts` 完整70行、`pages/inbounds/InboundsPage.tsx` confirmClone、`pages/xray/outbounds/OutboundsTab.tsx` mutate/openAdd/openEdit/onConfirm/confirmDelete/importOutbounds；本人文件hash和范围留 `.local/outbound-copy-form/pm-reference-read.json`，没有借用上级阅读结论或复制源码。

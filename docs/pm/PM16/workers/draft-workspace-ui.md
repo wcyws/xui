@@ -193,3 +193,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前节点六类非 Relay 出站复制 consumer #1957
 
 [#1957](outbound-copy-form.md)在当前 texts.outbounds 选六非Relay已有源与显式新tag，首空闲node-scoped ID的完整独立副本尾追加，经现表单→原Save/同DB-key新Controller-browser代表控件回读→原Compile；原入站明确副本ID才改默认路由。纳入原editGroup/formsEditKey/no-op与两生成guard，保源/引用/unknown-null-token/其他组/身份Binding/internalservice/A-B历史。完整行为、最小可运行材料及独立亲验只取新合同；不扩本旧workspace已交证明或C08-F07/C13-F01/跨节点/Relay/网络Push。
+
+## 当前节点两种 P0 入站复制 consumer #1959
+
+[#1959](inbound-copy-form.md)在同texts.inbounds明确选已有VLESS/Hysteria2与新tag/port，首空闲inbound-n完整独立副本只改id/tag/port；原现表单/失效/Save/同DB-key新Controller-browser实际回读/现Clients显式已有身份Binding保源关联/原Compile完整配置-真实身份-maps-trace-default-route沿原链。Document不写ClientRefs，不自动关联或重写引用。完整行为/精确允许路径/随交材料和PM亲验边界只取新合同；本旧工作区历史证明不扩，不计C08-F06/C12-F01/跨节点/Relay/Core网络Push，原provider/owner保持。

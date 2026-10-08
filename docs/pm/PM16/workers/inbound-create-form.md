@@ -132,3 +132,7 @@ PM 本人完整审产品与最终两组件 diff、精确 allowlist、前述真�
 40 个 browser 全 schema/14 表比较：34 pure 全部行零写，4 Draft Save 仅目标 Document/version/provider UpdatedAt 且版本各+1/完整 typed 期望一致，2 独立 Binding Save 仅目标原关系 InboundIDs/Enabled/UpdatedAt，CreatedAt 与全部其他行保持。原 Client/stat/credential、其他 Binding、独立非零 A/B 政策及正 lifetime/cycle 贡献历史、其他 Node/Draft/Task/revision/applied 保持。两次 shutdown 比较通过，两 Controller 正常退出、sentinel 无 SSH 连接。
 
 必要可运行材料、明确 UI 输入和本人实际结果的唯一入口为 PM assigned `.local/inbound-create-form/DELIVERY.md` → `source/README.md`；Worker 原材料按 source hash 引用，不复制旧完整包。prepared Node/GlobalClient/旧配置/证书/合法 synthetic REALITY key 和正常 polling 下预备无效加密 SSH key 隔离已披露；local 词法、typed DB 规范化、renderer 派生以及 HTTP 模拟与 production 分列。证明止于 UI/中心持久/显式 Binding/原 Compile，不表示 Core/网络/SSH/Push/应用或 C12-F01 实现，无获准未完债。产品与必要 current/catalog 同唯一 PR；精确 PR、Worker 自然终态 close/精确归档读回、Issue/#5、Git 和必要资源事实仅取原任务与消息箱，PM 全尾项完成才 delivered，PM 原树留 Supervisor。
+
+## 后继同节点入站配置复制 consumer #1959
+
+[复制合同](inbound-copy-form.md)复用本题既有首空闲node-scoped ID/显式tag-port表示、现表单/原Save与独立已有身份Binding生产链，完整已有源只改id/tag/port尾追加；本旧创建合同及已交证明不扩。副本初始无用户，现Clients明确增加新IDs并保源关联后原Compile；不自动复制身份/凭据/Binding/流量或重写引用，不计C08-F06/C12-F01/跨节点/Core网络Push。必要source只读从本题稳定资源入口引用，不重做旧矩阵。
