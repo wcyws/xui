@@ -6,6 +6,8 @@ integrating `PM16-1940` 直属稳定 `SUPERVISOR`，任务 [#1940](https://githu
 
 PM 已核真实非空持久会话/配置/root 环境/clean assigned branch-dfd18d27，完整 current/provider/固定 Reference 已实读；先提交合同再冻结创建唯一正式 Worker，独立审 diff/source/真实链、正常生产亲验、产品及必要 current/catalog 同 PR 和子链/Git/必要资源收口。整个目标及 PM-owned 尾项完成才 delivered，原 PM 树留 Supervisor。旧九字段/HY2/全部旧能力复用不重验，accepted 不唤醒；只证明 UI/持久/原编译消费，无获准债，不扩 Relay/凭据创建/其他协议或 transport/WARP-Profile/创建删除复制/网络-Push 或独立治理。资源取现 GITHUB：指定资源、未提交成果、必要 source/实际输入结果/交接证据保一次引用，1937 取消旧完整树/ignored/Gitadmin/全历史矩阵，旧包不删不重打。
 
+唯一正式 Worker 已在冻结 commit `7507d948` 的 detached assigned 树实际启动，Sol/high、never/full、非空首 turn 与独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1940#issuecomment-6058238947)保存精确配置/版本和材料入口。Worker 本人取得版本/Reference 与产品证明尚待返回，PM 继续原目标。
+
 ## 已交已有 VLESS RAW+REALITY 出站连接九字段 #1936
 
 integrating `PM16-1936` 直属稳定 `SUPERVISOR`，任务 [#1936](https://github.com/wcyws/xui/issues/1936)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一产品 branch `codex/pm16-outbound-vless-connection-1936`。只在当前 local 明确选已有 VLESS RAW+REALITY，编辑 address/port/encryption/flow 与客户端 REALITY 五 string，沿原 Submit/Save、同 DB/key 新 Controller/新 browser 九实际控件回读和原 Compile。完整合同、精确路径、随交 source/PM 亲验及退出条件见 [任务 v1](workers/outbound-vless-connection-form.md)，步骤见 [PLAN](PLAN.md)，实际源码取舍见 [Reference](REFERENCE_NOTES.md#已有-vless-rawreality-出站连接九字段-1936)。
