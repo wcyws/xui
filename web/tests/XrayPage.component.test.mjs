@@ -771,6 +771,53 @@ try {
   savedBasicVersion=Number(stored.draft_version);
   console.log('Hysteria2 outbound TLS -> local/Save, thirteen forms reciprocal no-op, original generation/text/pending/reload/restore: PASS (HTTP simulated)');
 
+  const outboundFMDlg = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound Hysteria2 FinalMask fields');
+  const openOutboundFM = async () => {
+    const index = parse(area('outbounds').props.value).findIndex(row => row.id === 'hy2-existing');
+    await basicChange('Existing local Hysteria2 FinalMask outbound', String(index)); await click('Edit outbound Hysteria2 FinalMask fields');
+  };
+  const outboundFMChange = (name,value) => changeInDialog('Edit outbound Hysteria2 FinalMask fields',name,value);
+  const outboundFMSet = async value => {
+    await outboundFMChange('final_mask action','use');await outboundFMChange('quicParams action','use');
+    await outboundFMChange('congestion action','set');await outboundFMChange('congestion value',value);
+  };
+  const fmOutBefore = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  await openOutboundFM();await outboundFMSet('cancelled');await click('Cancel Hysteria2 FinalMask edit');assert.equal(area('outbounds').props.value,fmOutBefore.outbounds);
+  await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
+  await openOutboundFM();await outboundFMSet('bbr');const outFMCalls=calls.length;
+  await click('Submit Hysteria2 FinalMask to local Draft');assert.equal(calls.length,outFMCalls);
+  assert.equal(renderer.root.findAll(e=>e.props['aria-label']==='Compiled Draft preview'||e.props['aria-label']==='Draft versus applied revision').length,0);
+  const submittedOutboundFM=area('outbounds').props.value,expectedOutboundFM=parse(fmOutBefore.outbounds);
+  expectedOutboundFM.at(-1).hysteria2.final_mask={quicParams:{congestion:'bbr'}};
+  assert.deepEqual(parse(submittedOutboundFM),expectedOutboundFM);
+  for(const group of ['inbounds','core','raw_patch'])assert.equal(area(group).props.value,fmOutBefore[group]);
+  failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,submittedOutboundFM);
+  failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  for(const [openOriginal,submitLabel,dialogLabel] of [...originalForms,
+    [openWireGuard,'Submit WireGuard to local Draft','Edit outbound WireGuard fields'],
+    [openOutboundHY,'Submit Hysteria2 to local Draft','Edit outbound Hysteria2 fields'],
+    [openOutboundTLS,'Submit Hysteria2 TLS to local Draft','Edit outbound Hysteria2 TLS fields']]){
+    await openOutboundFM();await outboundFMSet('stale');await openOriginal();await click(submitLabel);
+    assert.equal(outboundFMDlg().length,0,`${submitLabel} no-op must invalidate outbound FinalMask`);
+    await openOriginal();await openOutboundFM();await click('Submit Hysteria2 FinalMask to local Draft');
+    assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,dialogLabel);
+    assert.equal(area('outbounds').props.value,submittedOutboundFM);
+  }
+  for(const [deferName,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(deferName==='pair')deferPair=true;else deferShortID=true;
+    await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openOutboundFM();await click('Submit Hysteria2 FinalMask to local Draft');assert.equal(request.signal.aborted,true);
+    await act(async()=>request.resolve());if(deferName==='pair')deferPair=false;else deferShortID=false;
+  }
+  assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);
+  for(const group of ['inbounds','outbounds']){await openOutboundFM();await outboundFMSet('stale-text');await edit(group,area(group).props.value);assert.equal(outboundFMDlg().length,0);}
+  await openOutboundFM();await edit('core',area('core').props.value);await edit('raw_patch',area('raw_patch').props.value);
+  assert.equal(outboundFMDlg().length,1);await click('Cancel Hysteria2 FinalMask edit');
+  for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']){await openOutboundFM();await outboundFMSet('stale-action');await click(action);assert.equal(outboundFMDlg().length,0);}
+  await openOutboundFM();await click('Restore selected Document');await click('Confirm restore');assert.equal(outboundFMDlg().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('Hysteria2 outbound nested FinalMask -> local/Save, fourteen forms reciprocal no-op, generation/text/pending/reload/restore: PASS (HTTP simulated)');
+
 
 
 
@@ -907,6 +954,7 @@ try {
   await openWireGuard(); await wireGuardSet('private_key', 'stale-node-private');
   await openOutboundHY(); await hySet('Auth','stale-node-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-node-outbound-tls');
+  await openOutboundFM();await outboundFMSet('stale-node-outbound-finalmask');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -919,7 +967,7 @@ try {
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
   assert.equal(wireGuardDialog().length, 0);
-  assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);
+  assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);
   assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);
@@ -932,6 +980,7 @@ try {
   await openWireGuard(); await wireGuardSet('private_key', 'stale-pending-private');
   await openOutboundHY(); await hySet('Auth','stale-pending-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-pending-outbound-tls');
+  await openOutboundFM();await outboundFMSet('stale-pending-outbound-finalmask');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -943,7 +992,7 @@ try {
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
-  assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
+  assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local Hysteria2 FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
@@ -975,6 +1024,7 @@ try {
   await openWireGuard(); await wireGuardSet('private_key', 'stale-api-private');
   await openOutboundHY(); await hySet('Auth','stale-api-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-api-outbound-tls');
+  await openOutboundFM();await outboundFMSet('stale-api-outbound-finalmask');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -989,7 +1039,7 @@ try {
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
-  assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
+  assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
   assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);

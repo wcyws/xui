@@ -85,6 +85,8 @@ Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。当前运�
 
 ### 4. Xray 配置有单一生成路径
 
+[#1924 Hysteria2 出站 FinalMask / QUIC](../pm/PM16/workers/outbound-hysteria-finalmask-form.md) 已接同一生成路径的新入口：C29-F04 当前 texts.outbounds→C29-F06 已有 Hysteria2 nested mask 表单→原 editGroup/PATCH typed Save→outbounds[].hysteria2.final_mask→preview.outboundCarriers/BuildNodeIR/C13-F07→C17-F03→C16-F06（先 C16-F05）→streamSettings.finalmask。原 provider/Go 调用边已闭合，Web 不生成最终 JSON；复用 TCP/UDP 有序 opaque settings、QUIC14/typed UDP Hop 的原 lossless/presence 控件和 formsEditKey。原 Save/新进程新浏览器全部实际控件回读/Compile 由 PM 独立正常 production 亲验，已独立亲跑全41实际输入原 Save/同 DB-key 新进程新 profile回读/Compile和非法congestion同表单纠正恢复通过；14次全表pure零写、3 Save仅目标Draft且version每次+1；local 词法保真、typed DB 规范化与 renderer 空值省略按原合同区分。旧 Auth/TLS 证明复用，不扩 backend/Core/Push/网络效果或永久 owner。
+
 ```text
 Draft / Client / Template
   → 同次冻结的配置、身份与显式 Core 元数据

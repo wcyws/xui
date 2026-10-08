@@ -43,7 +43,10 @@ function list(value: unknown, path: string): Row[] {
 }
 export function readFinalMaskObjects(inbound: Row) {
   if (!inbound || !['vless', 'hysteria2'].includes(String(inbound.protocol))) throw new Error('Select an existing VLESS or Hysteria2 inbound.');
-  const mask = object(inbound.final_mask, 'final_mask'), quic = object(mask.quicParams, 'quicParams');
+  return readFinalMaskValue(inbound.final_mask);
+}
+export function readFinalMaskValue(value: unknown) {
+  const mask = object(value, 'final_mask'), quic = object(mask.quicParams, 'quicParams');
   const hop = object(quic.udpHop, 'udpHop'), ports = object(hop.ports, 'ports'), interval = object(hop.interval, 'interval');
   list(mask.tcp, 'tcp'); list(mask.udp, 'udp'); list(ports.range, 'ports.range');
   return { mask, quic, hop, ports, interval };
@@ -56,7 +59,11 @@ export function newPortEdit(key: number, original: Row = {}): PortEdit {
   return { key, original, edits: fieldEdits(original, portFields) };
 }
 export function finalMaskEdit(inbound: Row): FinalMaskEdit {
-  const { mask, quic, ports, interval } = readFinalMaskObjects(inbound);
+  readFinalMaskObjects(inbound);
+  return finalMaskValueEdit(inbound.final_mask);
+}
+export function finalMaskValueEdit(value: unknown): FinalMaskEdit {
+  const { mask, quic, ports, interval } = readFinalMaskValue(value);
   const masks = (name: 'tcp' | 'udp'): ListEdit<MaskEdit> => {
     const rows = list(mask[name], name).map((row, key) => newMaskEdit(key, row));
     return { action: 'keep', rows, nextKey: rows.length };
@@ -87,7 +94,12 @@ function applyPresence(parent: Row, name: string, action: PresenceAction, value:
 }
 export function submitFinalMaskFields(text: string, index: number, edit: FinalMaskEdit) {
   const inbounds = readFinalMaskInbounds(text), inbound = inbounds[index];
-  const originals = readFinalMaskObjects(inbound);
+  readFinalMaskObjects(inbound);
+  return applyFinalMaskFields(inbound, edit) ? stringify(inbounds, null, 2)! : text;
+}
+// Shared local-field transform; callers choose the existing carrier container.
+export function applyFinalMaskFields(inbound: Row, edit: FinalMaskEdit): boolean {
+  const originals = readFinalMaskValue(inbound.final_mask);
   const before = stringify(inbound.final_mask), hadMask = Object.hasOwn(inbound, 'final_mask');
   applyPresence(inbound, 'final_mask', edit.action, () => {
     const mask = { ...originals.mask };
@@ -118,5 +130,5 @@ export function submitFinalMaskFields(text: string, index: number, edit: FinalMa
     });
     return mask;
   });
-  return hadMask === Object.hasOwn(inbound, 'final_mask') && before === stringify(inbound.final_mask) ? text : stringify(inbounds, null, 2)!;
+  return hadMask !== Object.hasOwn(inbound, 'final_mask') || before !== stringify(inbound.final_mask);
 }

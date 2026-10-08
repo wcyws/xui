@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 Hysteria2 出站 FinalMask / QUIC #1924
+
+PM 本次亲读并核固定 commit 同字节：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 infra/conf/transport_finalmask.go loaders/Mask/QuicParamsConfig/FinalMask 与 transport_internet.go FinalMask Build；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 frontend/src/schemas/protocols/stream/finalmask.ts、lib/xray/forms/fields/FinalMaskField.tsx、完整 pages/xray/outbounds/OutboundFormModal.tsx。五文件 digest 在 `.local/outbound-hysteria-finalmask/reference-read.json`；共享 checkout 只读，Worker 自己实读。
+
+采用独立 mask 列表/可选 QUIC 分组与直接同源 outbound 编辑；拒绝新版 udphop/extra flags、default bbr/空数组 seed、range-string/数值迁移、JS Number 大数、object-only settings、mount Kind 修复/默认 transport、换 type 清值及新依赖。XUI typed provider/pinned Core 优先，不复制 Reference 源码。
+
+原 Hysteria2Config.FinalMask、Draft preview 完整 arm、Compiler renderOutboundStreamSettings/RenderFinalMask 已闭合；复用完整入站列表/QUIC/XHTTPField/lossless，只补原 texts.outbounds 的 nested 入口与写回。完整合同/最小同库新进程新浏览器实际全控件回读/Compile 见 [本题](workers/outbound-hysteria-finalmask-form.md)，编译表达不称网络效果。
+
 ## 已有 Hysteria2 出站客户端 TLS #1922
 
 PM 本次亲读并核共享只读固定版本：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` 完整 TLSConfig/Build、`transport/internet/hysteria/dialer.go` Dial TLS consumer、`transport/internet/tls/config.go` verifyPeerCert/GetTLSConfig；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/schemas/protocols/security/tls.ts`、`pages/xray/outbounds/security/tls.tsx`。Worker 各自实读，不冒用上级阅读回执，不复制参考业务代码。
