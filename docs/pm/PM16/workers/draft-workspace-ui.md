@@ -169,3 +169,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## VLESS RAW+REALITY 出站 FinalMask consumer 合同 #1940
 
 [#1940](outbound-vless-finalmask-form.md#pm-独立验收与交付)已接同 C29-F06 原 FinalMask 入口的已有 VLESS RAW+REALITY matching 对象目标，只写 nested vless.final_mask；TCP/UDP 完整有序 type+opaque JSON/QUIC14/typed Hop、lossless presence 与原 HY2/全部 formsEditKey/生成 guard 保持。PM 独立 normal production 亲验全部45实际值控件原Save、同DB/key新Controller新browser逐项inputValue回读/原Compile及一次原congestion失败显式纠正，全schema/14表12pure+2shutdown零写、3Save仅目标Draft/version-time每次+1通过；内部身份/BindingA-B非零政策账本历史与完整其他产物保持。完整字段/允许路径/source/实际输入结果/准备限制取本题，不扩本旧工作区历史应用证明或网络/Push/Relay 创建/永久 owner。
+
+## 七 P0 出站共同基础 consumer 合同 #1942
+
+[#1942](outbound-basic-form.md) 冻结 C29-F06 同源 consumer：只取当前texts.outbounds已有七P0，tag保原必有string的Keep/Set、send_through原string Keep/Set/Unset，仅明确差异回原editGroup。纳入原formsEditKey/全部原新Submit含no-op失效/两生成guard；原Save、同DB-key新Controller新browser十四实际值控件回读和Compile仍唯一持久消费链。默认入站ID不改，由C17-F04取新tag；raw/opaque自写tag引用不扫描改名、dependency仅graph。原专用advanced/内部service身份/BindingA-B历史保持，local保真与typed规范化/renderer省略/排序-fingerprint-trace派生分开；完整source/实际输入断言与PM亲验取本题，不扩本旧workspace历史应用证明/网络Push/Relay创建或永久owner。

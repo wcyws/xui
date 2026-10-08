@@ -4,7 +4,7 @@
 
 integrating `PM16-1942` 直属稳定 `SUPERVISOR`，任务 [#1942](https://github.com/wcyws/xui/issues/1942)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-basic-1942`。只在当前 local 已有七 P0 出站共同编辑 tag/send_through，沿原 Submit/Save→同 DB-key 新 Controller、新 browser 全部实际控件回读→原 Compile，并证明默认路由按稳定 ID 输出新 tag。完整合同、精确路径、随交 source/本人亲验及退出条件见 [任务 v1](workers/outbound-basic-form.md)，步骤见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md#已有七-p0-出站共同基础字段-1942)。
 
-PM 先提交产品合同/PLAN，再从冻结 commit 创建唯一正式 detached Worker，默认 Sol/high、never/full；本人独立审完整 diff/provider/source 实际输入断言并在自身 normal production embedded SPA/现 migrations/新 SQLite/持久 key 亲跑约定关键链，负责唯一产品和必要 current/catalog、Worker/Issue-tracking/Git/必要资源收口。全部目标和 PM-owned 尾项闭合才 delivered/自然 final，PM 原树留 Supervisor。永久 ownership、内部 service_uuid/身份/协议/所有现专用高级表单保持；dependency 仅 graph，不当转发能力。本题仅 UI/中心持久/编译，无债，不扩网络 Push、Relay 创建/凭据生命周期、WARP/Profile、协议 transport 切换/创建删除复制或1937独立维护。只保指定资源、未提交成果与必要 source/实际结果/交接证据一次引用，旧包不动、不重验旧产品/唤醒 accepted。
+PM 先提交产品合同/PLAN，再从冻结 commit 创建唯一正式 detached Worker，默认 Sol/high、never/full；本人独立审完整 diff/provider/source 实际输入断言并在自身 normal production embedded SPA/现 migrations/新 SQLite/持久 key 亲跑约定关键链，负责唯一产品和必要 current/catalog、Worker/Issue-tracking/Git/必要资源收口。全部目标和 PM-owned 尾项闭合才 delivered/自然 final，PM 原树留 Supervisor。永久 ownership、内部 service_uuid/身份/协议/所有现专用高级表单保持；dependency 仅 graph，不当转发能力。本题仅 UI/中心持久/编译，无债，不扩网络 Push、Relay 创建/凭据生命周期、WARP/Profile、协议 transport 切换/创建删除复制或1937独立维护。只保指定资源、未提交成果与必要 source/实际结果/交接证据一次引用，旧包不动、不重验旧产品/唤醒 accepted。 唯一正式 Worker 已从冻结提交 `19a9a35c` materialize，实际默认 Sol/high、never/full、非空首 turn 和独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1942#issuecomment-6059283812)保存精确版本/配置。
 
 ## 已交现有出站 FinalMask 入口接入 VLESS RAW+REALITY #1940
 
