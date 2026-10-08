@@ -65,6 +65,22 @@ Worker 同时交可运行 source README、明确输入、独立 expected/断言�
 
 Zcode：PM fresh四公开队列为空；复制/原共享失效/独立Binding/保存编译为内聚关键结果，无冻结验收成本更低的独立旁包，不填mock/fixture队列、不等待。Worker不读、不管、不等待Zcode。
 
+## PM 独立验收与交付
+
+PM16-1959 本人固定审读 Worker 两提交完整 diff（最终 `4a740f9b7b327f600371336a5ce7996d9998f921`）、实际 provider-consumer/Reference、八份 executed source 的准备输入/literal expected/全对象断言及只读父 runner/seed/snapshot。不是用 Worker PASS 替代本人验收。最终产品只有新复制组件/fields、原 XrayPage 三行同源接线和必要公共组件；原 formsEditKey/pending、两个 REALITY guard、Client/Binding/Save/Compiler 与 renderer 保持。
+
+本人 assigned [可运行 source README](/work/xui/.worktrees/pm16-inbound-copy-1959/.local/inbound-copy-form/source/README.md) 是本题材料入口；[生产结果](/work/xui/.worktrees/pm16-inbound-copy-1959/.local/inbound-copy-form/run/pm-01/summary.json)、[实际控件回读](/work/xui/.worktrees/pm16-inbound-copy-1959/.local/inbound-copy-form/run/pm-01/actual-control-readbacks.json) 与同目录 source/input/expected/全表快照/原 HTTP/编译成功失败/哈希/cleanup 为本人新运行，产品三 source hash 与实际成功 build 一致。原固定 Reference 阅读及取舍见 [Reference](../REFERENCE_NOTES.md#当前节点两种-p0-入站完整配置复制-1959)。只读复用指定旧 source，未复制解包旧包或重跑旧全字段/网络矩阵。
+
+本人亲跑 `cd web && npm run typecheck`、`node tests/InboundCopyEditor.component.test.mjs`、`XUI_INBOUND_COPY_ONLY=1 node tests/XrayPage.component.test.mjs` 通过：两 P0 全 arms/null/unknown/精确 token/有序值、首空闲 ID、明确 tag-port/Cancel/source shape；22 个原入口与新 Copy 的双向 Submit/no-op 失效、两个迟到生成 guard、独立编辑、Save 失败保 local、相关文本/Node/API/真实 deferred pending/Save/重读/恢复。组件采用 HTTP 模拟，只证明 local/lifetime。
+
+本人用 source README 命令在全新 `run/pm-01` 亲跑 unchanged normalproduction embedded SPA/14 migrations/新 SQLite/持久 key 通过。两个旧源仅经新 UI Copy 建立为 inbound-2/4，原 Hysteria 表单只把 HY2 副本 timeout 改为120、源保持90；原 Save 前 Compile 完整等于旧产物。原 Save 后两个新 ID 无自动用户，旧 Binding 保持。同 DB/key 新 Controller、新 profile 实际回读两目标 ID/tag/port/protocol/默认出站及 Basic decryption/flow、gRPC、REALITY 隐藏密钥/有序 ServerNames、最大 uint64 HE delay、HY2 timeout、TLS/有序 ALPN/证书路径/最大 uint64 OCSP 共7组 inputValue。现 Clients 显式选已有 client-a，保源1/3、增加副本2/4并单独 Save Binding；原 Compile 核完整副本配置、真实 UUID/HY2Auth/CoreEmail/stat、全部 maps/每条实际 trace 指针及沿用 default_outbound_id 的真实 prepared-vless 路由。一次 duplicate tag 原 valid=false/Compile500无产物，经原 Basic 明确纠正/Save 恢复完整产物。
+
+全 schema/14表的22个浏览器阶段：18 pure 全部行保持，三 Draft Save 仅目标 Document/version/updated_at 且各+1、created/applied保持，一 Binding Save 单列仅原关系 membership/enabled/provider updated time、created及其他行保持；两正常 shutdown 另核 pure。源/其他 Binding、GlobalClient/统计身份、内部 VLESS service_uuid/RAW+REALITY、独立非零 A/B政策/贡献/周期历史及其他 Node/Draft/Task/revision 保持。只发生三 PATCH/一次 assign，Validate/Compile 原 POST{}，无自动保存/生成/Push。catalog 仅两行八允许字段，CSV/MD 全部精确镜像，其他行/section及 owner/calls/callers/edges/points保持；检查记录在 assigned catalog-final-scope.json。
+
+准备的 Node/Core/API/两旧源、证书-key、已有真实中心身份与独立政策历史为明确输入；normal polling 开启，以原无效加密 SSH-key/sentinel 隔离并实得零 TCP 连接，两个 Controller 正常停止。生产用 renderer 原支持的 matching 单 security arm，local 组件另证全 arms/null/unknown/词法精确；typed DB 规范化、renderer 省略/排序/派生指针分列，不扩大 validator 或声称每个 Core 值合法。仅 UI/local/中心持久/原 Compile，无 Core网络/SSH-Push、跨节点 C08-F06/C12-F01、自动身份/凭据/Binding/流量或引用改写，无债。
+
+产品及必要 current/catalog 同唯一产品 PR；精确合并/Issue/#5/Worker 自然终态 close/fresh archive-readback/正常 Git 与必要资源终态落 #1959/消息箱。PM 全部尾项闭合后才 delivered/立即自然 final，PM 原树/local branch clean 留 Supervisor；本段不预写未来生命周期。
+
 ## Worker evidence (append only)
 
 ### Worker 首个已验证产品步（2026-10-09）
@@ -77,7 +93,7 @@ Zcode：PM fresh四公开队列为空；复制/原共享失效/独立Binding/保
 
 首个产品提交 `a9ec44509b33a0a0371f3d7d3e041db792b2b508`。随后补齐另一个实际 VLESS outbound FinalMask Submit，公共 Page 共 **22** 原入口双向失效/no-op，并用真正 deferred Compile pending 核 disabled；本题组件、Page 和原 OutboundCopy 有界回归均通过，日志在 assigned `.local/inbound-copy-form/component-*.log`。没有 Go/API/schema/renderer/依赖/旧表单产品改动，未用辅助 agent。相关未变合同/本人阅读复用；直接链与实际注册/Binding/身份投影/两 P0 编译/默认路由已按本题适用源码核读。
 
-可重跑入口为 assigned [source/README.md](/work/xui/.worktrees/worker-pm16-inbound-copy-1959/.local/inbound-copy-form/source/README.md)，含 runner、准备输入、独立 literal expected、全对象断言和边界。本人只读复用指定 1951/1957 稳定 README/source 及其 common runner/snapshot，没有复制解包旧包或重跑旧全字段/网络矩阵。执行输入/父 source/产品 build hashes 在新运行 `run/worker-06`，README 列明正常 embedded build、新十四 migrations/SQLite/持久 key、同 DB/key 新 Controller/new browser profile 和必要工具。
+可重跑入口为 assigned [source/README.md](/work/xui/.worktrees/pm16-inbound-copy-1959/.local/inbound-copy-form/worker-evidence/source/README.md)，含 runner、准备输入、独立 literal expected、全对象断言和边界。本人只读复用指定 1951/1957 稳定 README/source 及其 common runner/snapshot，没有复制解包旧包或重跑旧全字段/网络矩阵。执行输入/父 source/产品 build hashes 在新运行 `run/worker-06`，README 列明正常 embedded build、新十四 migrations/SQLite/持久 key、同 DB/key 新 Controller/new browser profile 和必要工具。
 
 `run/worker-06/summary.json`、`actual-control-readbacks.json` 与两个 browser 日志为本次真实成功结果：两副本只经新 Copy UI 建立为 inbound-2/inbound-4；仅副本 HY2 timeout 经现表单改为120，源保持90。原 Save 前 Compile 全旧产物；原 Save 后新 ID 无自动身份，原关联保持。新进程/profile 实际回读两新目标 Basic ID/tag/port/protocol/默认出站及 decryption/flow、gRPC ServiceName、REALITY 密钥/有序 ServerNames、最大 uint64 Happy Eyeballs、HY2 timeout、TLS/有序 ALPN/证书路径/最大 uint64 OCSP 共7组代表控件 inputValue，Cancel 不写。现 Clients 显式保 inbound-1/3 并增加2/4，独立 Save 同一已有 client-a Binding；原 Compile 全副本配置、真实 UUID/HY2Auth/CoreEmail/stat、完整身份/成员/出站 maps、每条实际 trace 指针、源 default_outbound_id 的 prepared-vless 路由均与独立 oracle 一致。一次 duplicate tag 原 valid=false/Compile500无产物，同 Basic 纠正/Save 后完整产物恢复。
 
