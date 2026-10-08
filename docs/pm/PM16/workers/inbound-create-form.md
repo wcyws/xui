@@ -108,3 +108,14 @@ PM单写合同正文/README/PLAN/WEB/REFERENCE/必要current/catalog，Worker仅
 ## Worker evidence (append only)
 
 尚无本任务产品或生产证明，精确启动回执在原Issue登记。
+
+### WORKER-PM16-1951 — 2026-10-08 implementation and production evidence
+
+- 本人原 thread `01a11bf5-83b0-7912-b0f8-15071890d455`，assigned detached 冻结 `cdf62285c0696988ddd121eb23af971c7ed137ca`；root 原 HOME/CODEX_HOME/AppServer、Sol/high、never/full及非空 turn/持久列表实核。完整启动链/合同v1、适用current/catalog/provider和两指定fixed Reference本人实读；没有辅助agent/分支/PR/他人树操作。初始 `status` 和首次真实集成 `checkpoint` 已沿统一 role-mailbox 直属 PM16-1951 报告。
+- 产品小步提交 `73bf289a2952486c4353b25868e296964f8f8112`：仅新增 InboundCreateEditor/inboundCreateFields、XrayPage同源挂载/原Clients导航、两指定公共组件测试。最小matching arms、显式tag/port/VLESS decryption/optional flow、四transport/三security适用选择及HY2固定2/TLS；首空闲node-scoped ID和lossless旧对象保真。原editGroup/formsEditKey接全部旧入口双向no-op失效及两生成guard；不改provider/Go/API/schema/依赖/业务fallback，不放ClientRefs入Document。
+- 实际受影响两组件和 `npm --prefix web run typecheck` 通过，`git diff --check` 通过。组件HTTP为模拟；生产证据另列。日志位于本人 assigned `.local/inbound-create-form/{inbound-component,workspace-component,typecheck}.log`。
+- 必要可运行source、明确UI输入、复验命令与证明边界一起交：本人 `.local/inbound-create-form/DELIVERY.md` → `source/README.md` → run.py/snapshot.py/seed.go/browser.mjs/form-input.json。只读复用指定稳定父入口的runner/全表快照，记录parent/source/product hashes；没有复制解包重打旧完整包，没有重验旧网络/全字段矩阵。PM从自身assigned树/新run-root运行同材料，无需验收后另建大型入口。
+- 完整成功结果 `.local/inbound-create-form/run/worker-02/summary.json` 对应产品HEAD `73bf289a2952486c4353b25868e296964f8f8112`：原normalproduction build、现14 migrations、新SQLite、持久key、同库两个正常Controller与两个全新browser profile。空Node实际新增VLESS RAW/none；已有Node在旧local unknown/null/大数旁实际新增XHTTP/TLS、WS/none、gRPC/REALITY（明确flow）、HY2/Hysteria/TLS。所有新对象均来自新UI、必要配置和路由均原实际控件输入、原Save/Compile成功；typed Save规范化与local词法保真分列。
+- 第二Controller/newbrowser实际控件回读五个Basic和七个对应transport/security，共十二记录；新ID/tag/protocol/选择、必要值、证书路径和REALITY私钥实核。随后现Client列表明确选已有client-a-1951、现Node选择/新入站checkbox，原独立Save Binding，再原Compile验证真实UUID/HY2Auth/CoreEmail、binding/identity maps、全部trace指针及显式稳定ID默认路由消费。旧出站service_uuid/RAW-REALITY及旧compiled内容保留，仅新增及合法指针位移按稳定ID核。重复tag经原Save→Validate false→Compile无产物，原Basic纠正/Save恢复。
+- 全schema/全表40个阶段比较通过：34 pure全部行不变；4次Draft Save仅目标Document/version/provider时间且+1，完整typed期望相等；2次独立Binding Save仅原目标关系获准selection/enabled/provider时间，CreatedAt及其他行保持。原identity/stat/credential、其他Binding、独立非零A-B政策/正B lifetime-cycle贡献历史、其他Node/Draft/Task/revision/applied不变；两次Controller关闭比较也通过。准备输入和正常polling下预备无效加密SSH key隔离披露，独立sentinel零SSH连接，两Controller均正常停止。
+- `worker-01`保留为首次未完成集成：旧client trace合法位置偏移未进入source完整产物比较归一；修正断言后fresh `worker-02`完整通过，无产品修正。不以首次失败或组件模拟冒充生产完成。结果仅证明新增UI→中心持久/实际控件→显式已有Client Binding→原Compile/路由，不声称Core/网络/SSH/Push/已应用。Worker原范围实现和可运行材料无剩余债；PM独立验收/唯一产品PR及尾项仍由PM执行。
