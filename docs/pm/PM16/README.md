@@ -6,6 +6,8 @@ integrating `PM16-1930` 直属稳定 `SUPERVISOR`，任务 [#1930](https://githu
 
 原七 typed builder、Draft carrier 和 C17-F03/C16-F09 provider 复用，Mux 不是 XMUX；完整 signed int16、对象/成员 Keep-Use/Set-Unset、lossless/presence 与十六表单含 no-op 双向失效沿原机制。只证明 UI/持久/编译消费，不称所有协议/flow 运行兼容或网络效果；不扩 backend/API/schema/依赖、创建删除/身份/协议/Relay/WARP/Profile。PM 先提交合同，从含已启用 1699d0b1 收尾规则的冻结 commit 创建唯一正式 detached Worker，独立完整 diff/真实链/材料审查、normal production 亲验/唯一 PR 合并及全部子链/Git/资源收口；全部目标及尾项闭合才 delivered，自身完整树留 Supervisor。旧能力/完整资源不重验解包，accepted 不唤醒，独立任务和保全不接管。
 
+唯一正式 `WORKER-PM16-1930` 已从冻结合同提交启动；实际 Sol/high、never/full、非空首 turn、rollout 落盘与 assigned 持久列表已核。精确启动/1699d0b1 取版区分与后续理解回执只在 [#1930](https://github.com/wcyws/xui/issues/1930) / #5，材料留 assigned `.local/outbound-mux-form/`。
+
 ## 已交已有 VLESS / Hysteria2 出站 Sockopt / Happy Eyeballs #1926
 
 integrating `PM16-1926` 直属稳定 `SUPERVISOR`，任务 [#1926](https://github.com/wcyws/xui/issues/1926)、tracking [#5](https://github.com/wcyws/xui/issues/5)。只补当前local已有VLESS/Hysteria2同级`outbounds[].sockopt`完整20/HE4/custom6与有序XFF表单；原Submit/Save、同DB/key新Controller/新浏览器全部实际控件回读与Compile为唯一内聚结果。完整行为/精确路径/随交source及PM亲验已冻结在[任务v1](workers/outbound-sockopt-form.md)，执行步骤见[PLAN](PLAN.md)，实际固定源码取舍见[Reference](REFERENCE_NOTES.md#已有-vless--hysteria2-出站-sockopt--happy-eyeballs-1926)。
