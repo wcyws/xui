@@ -119,3 +119,5 @@
 
 - [跨节点Copy合同](workers/cross-node-inbound-copy.md)：完整typed配置和全部源成员引用，同一中心Draft/Binding事务；原独立provider语义保持。
 - [计划](PLAN.md)、[本人Reference实读](REFERENCE_NOTES.md)。Worker真实启动与实现证据随原任务更新；合同冻结不表示产品交付。
+
+唯一正式Worker `WORKER-PM15-1962`已启动：thread `01a11d7b-ce34-7602-8298-cb78e61bcbf2`、首turn `01a11d7b-cf13-7e82-b6bf-5a82cfa684ee`，assigned detached基线`c5494c1d`；实际gpt-6-astra/medium、never/full、持久rollout与本人cwd列表可见。创建请求/结果和列表证据在PM本树`.local/cross-node-inbound-copy/worker-create-{request,result}.json`、`worker-visible.json`；当前实施中，未验收。
