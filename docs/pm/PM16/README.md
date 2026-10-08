@@ -6,6 +6,8 @@ integrating `PM16-1926` 直属稳定 `SUPERVISOR`，任务 [#1926](https://githu
 
 现typed provider/两出站consumer已闭合，只复用必要入站Sockopt控件、同级lossless写回和原formsEditKey，将新入口纳入十五原新编辑器含no-op双向失效。VLESS原RAW+REALITY/service_uuid、HY2 endpoint/Auth/TLS/FinalMask及其他arm/xmux/mux保持；无新backend/API/schema/renderer/依赖或凭据UI。PM先提交合同/计划，再从冻结提交分配唯一正式detached Worker，独立完整diff/真实链/材料输入审查与normalproduction亲验、唯一PR/领域catalog/Issue/Worker自然终态验收归档及全资源normal回收。全部目标/PM-owned尾项闭合才delivered，PM原完整树留Supervisor；旧能力/旧大资源不重验解包，accepted不唤醒，独立owner/保全不改。只证明UI/持久/原编译消费，其他advanced/完整VLESS/Relay/WARP/Profile/创建删除复制/平台或网络效果仍后继。
 
+唯一正式 `WORKER-PM16-1926` 已从冻结合同提交实际启动，Sol/high、never/full、非空首turn与assigned detached独立持久列表已核。精确创建/运行配置和理解回执取[#1926](https://github.com/wcyws/xui/issues/1926)/#5及PM `.local/outbound-sockopt-form/worker-{request,result,live-verification}.json`；当前产品仍待Worker实现/随交材料、PM独立验收及全部尾项，启动不计交付。
+
 ## 已交已有 Hysteria2 出站 FinalMask / QUIC #1924
 
 integrating `PM16-1924` 直属稳定 `SUPERVISOR`，任务 [#1924](https://github.com/wcyws/xui/issues/1924)、tracking [#5](https://github.com/wcyws/xui/issues/5)。明确选择当前 local 已有 Hysteria2，编辑 nested `hysteria2.final_mask` 的 TCP/UDP 有序 type + 任意 opaque settings JSON、完整 QUIC14/typed UDP Hop，沿原 Submit/Save、同 DB/key 新 Controller/新浏览器全部实际控件回读、Compile。完整行为/精确路径/source 与 PM 亲验已冻结在 [任务 v1](workers/outbound-hysteria-finalmask-form.md)，步骤见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md#已有-hysteria2-出站-finalmask--quic-1924)。

@@ -152,3 +152,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 Hysteria2 出站 FinalMask / QUIC consumer 合同 #1924
 
 [#1924](outbound-hysteria-finalmask-form.md#pm-独立验收与交付) 已接同一 local `texts.outbounds` 的 C29-F06 新 consumer：只选已有 Hysteria2 普通对象，局部编辑 nested `hysteria2.final_mask` 的有序 TCP/UDP type+任意 opaque settings JSON、完整 QUIC14/typed UDP Hop。原 identity/version/transport/security 只读，Keep/Use/Unset、稳定列表、lossless/Go integer 范围、相关坏 shape 保 JSON及全部十四表单含 no-op 双向失效沿原控件/editGroup/formsEditKey。原 Save/同 DB-key 新 Controller/新浏览器全部实际控件回读/Compile仍唯一持久和生成链；PM独立完整diff/链路/八文件source输入审查及正常production全41实际输入Save/同DB-key新进程新profile回读/Compile、原congestion失败显式纠正通过；14 pure全表零写、3 Save仅目标Draft且version每次+1、身份BindingA-B非零账本历史保持，精确源材料/命令/全表保存边界取本题完整合同。旧 Auth/TLS与全部已交证明复用，不扩大本旧 workspace 历史证明、provider/Core/Push或mask/QUIC网络效果。
+
+## VLESS / Hysteria2 出站 Sockopt consumer 合同 #1926
+
+[#1926](outbound-sockopt-form.md)冻结同一local `texts.outbounds` 的C29-F06同级`outbounds[].sockopt` consumer：已有VLESS/Hysteria2，完整20/HE4/custom6与有序XFF，原入站字段交互/lossless/presence/稳定行和十五原新编辑器Submit含no-op双向formsEditKey失效。原identity五字段/相关Kind只读，VLESS RAW+REALITY/internal service_uuid及HY2 endpoint/Auth/TLS/FinalMask/xmux/mux/其他arm不编辑。原Save/同DB-key新Controller新profile全部实际控件回读/Compile仍唯一持久消费链，原renderer保HE absent及present0只输出1/4，TFO bool-number与精确HE uint64保持；完整输入/source与PM独立全表纯读/仅目标Draft保存亲验要求取本题，不扩大本旧workspace历史应用证明或其他协议/平台网络效果。
