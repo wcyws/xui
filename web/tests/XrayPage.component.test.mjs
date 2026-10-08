@@ -1077,6 +1077,14 @@ try {
 
   // VLESS uses the original Basic lifetime and Submit, including no-op invalidation.
   const setBasicFlow = async (value) => { await changeInDialog('Edit inbound basic fields','flow action','set'); await changeInDialog('Edit inbound basic fields','flow value',value); };
+  const persistedBeforeNewProtocol=stringify(stored.document),requestsBeforeNewProtocol=calls.length;
+  await openInboundCreate();await click('Add inbound to local Draft');
+  const newlyAdded=parse(area('inbounds').props.value),newIndex=newlyAdded.length-1;
+  await openBasic(newIndex);await setBasicFlow('new-unsaved-flow');await click('Submit to local Draft');
+  newlyAdded[newIndex].protocol_config.flow='new-unsaved-flow';
+  assert.deepEqual(parse(area('inbounds').props.value),newlyAdded);
+  assert.equal(stringify(stored.document),persistedBeforeNewProtocol);assert.equal(calls.length,requestsBeforeNewProtocol);
+  await click('Reload saved Draft');
   for (const [openOther, submitOther, dialogOther] of [
     [openXHTTP,'Submit XHTTP to local Draft','Edit inbound XHTTP fields'],
     [openOutboundBasic,'Submit outbound basic to local Draft','Edit outbound basic fields'],
