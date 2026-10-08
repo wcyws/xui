@@ -250,7 +250,12 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 
 3. **继任核理解，创建者核真实启动。** 首turn完成DELIVERY的来源/理解核对和环境/配置/持久列表核验，在原交接包指定位置写回事实与下一动作；影响接续的缺项先定向补齐。元数据用`thread/read(includeTurns=false)`及`thread/turns/list`，必要细节才用限定threadId/turnId的`thread/items/list`。旧资料读取不resume、不启动旧turn；无关历史不加载。创建者用结果中的新ID核回执和实际配置；接手前`status --live`仍指旧任，未绑定继任不能冒用Role的report/ack。
 
-Supervisor前任核继任ready后自然final；新任可在本次准备turn内做一次有界等候，再fresh核旧任终态并接管，不能长期轮询或开展业务填等待。新任若已自然结束准备turn，由创建者或原包点名的获授权人工终端显式续**这个继任ID**：必要时`rpc thread/resume`带`excludeTurns=true`，再`rpc turn/start`，沿原start结构填写threadId、已核model/effort/权限及“仅完成原交接”的非空输入。使用该ID所属服务（`--runtime-thread NEW_ID`），然后核实际turn。未换绑时Role的send仍发给旧任，不能拿它唤醒新任；旧任已停且没有接续执行者时如实留阻塞，checker不会代续未绑定继任。
+Supervisor同账号自动交接分两步，避免前后任在相邻时刻结束后无人接续：
+
+- **准备turn**：继任完成来源/理解核验并写ready后，直接自然final，交由创建者显式接续；不在准备turn等待前任退出或开始换绑。
+- **接管turn**：创建者核ready及继任准备turn的最新自然final、completed/error=null、空队列后，显式续**这个继任ID**。仍active时等其自然结束，不能仅凭一次active观察跳过接续并退出。必要时`rpc thread/resume`带`excludeTurns=true`，再`rpc turn/start`，沿原start结构填写threadId、已核model/effort/权限及非空接管输入；写清原交接包、旧任即将自然结束和交接后仍持续推进。使用该ID所属服务（`--runtime-thread NEW_ID`），核新turn非空并把请求/结果落原包后，前任马上自然final，不再追加工作。结果不明先核原请求，不盲发第二次。
+
+接管turn只补变化，fresh核前任最新自然final/completed/error=null且无在途执行、空队列后继续下步；需要时只做一次有界等候，不长期轮询。若前任仍活动而接管turn已结束，由原创建者或原包点名的获授权人工终端显式续原ID，未接续不称完成。未换绑时Role的send仍发给旧任，不能拿它唤醒继任；checker不会代续未绑定继任。旧任已经停止或用户直接创建继任时，沿实际终态继续，不人为补跑准备turn。
 
 4. **换绑原Role。** fresh确认前任无在途执行且继任完成核验；原已核下级返回事实出现新执行/矛盾时，先按DELIVERY处理原链。由继任本身或获授权人工终端换绑，已有用户会话不用create或register第二个Role。以下以Worker为例，其余Role相同：
 
