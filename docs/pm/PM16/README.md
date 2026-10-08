@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：两种 P0 入站本地创建 #1951
+## 当前任务：原 Basic 已有 VLESS 协议参数 #1953
+
+integrating `PM16-1953` 直属稳定 `SUPERVISOR`，任务 [#1953](https://github.com/wcyws/xui/issues/1953)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一分支 `codex/pm16-inbound-vless-protocol-1953`。在原 Basic 目标/打开/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local；原 Save→同 DB/key 新 Controller/new browser 两实际控件回读→原 Compile 消费中心真实身份。Hysteria2/原基础行为保持，非对象协议组不可编辑但原基础可用，不增并列选择器或自动 shape/seed。完整合同、精确路径、Worker 随交材料/PM 最小亲验与生命周期边界见 [本题](workers/inbound-vless-protocol-form.md)，本人 Reference 见 [实读取舍](REFERENCE_NOTES.md#原-basic-已有-vless-协议参数-1953)，安排见 [PLAN](PLAN.md)。
+
+当前仅完成 provider/Reference/合同冻结，未称实现或生产验收。唯一正式 Worker 从完整冻结提交启动；PM 独立审完整 diff/source 输入断言、本人 normalproduction 亲验、同唯一 PR 产品/必要 current/catalog 合并及所有 Worker/Git/必要资源尾项完成才 delivered/自然 final。只补 C29-F04/F05 consumer，不改 Go/API/schema/依赖/永久 owner/中心身份或出站内部 service_uuid；原 Compile 不证明所有 Core 取值合法，无债。旧成果/accepted/指定资源只读复用，不重验唤醒、解包复制旧树或接管独立治理；PM 原树留 Supervisor。
+
+## 已交两种 P0 入站本地创建 #1951
 
 [#1951](https://github.com/wcyws/xui/issues/1951)、tracking [#5](https://github.com/wcyws/xui/issues/5) 已接 VLESS/Hysteria2 本地新增→现表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→现 Client 页面显式已有身份 Binding→原 Compile 与明确默认路由。integrating PM16-1951 直属稳定 SUPERVISOR；完整两种最小 shape、显式输入、node-scoped 首空闲 ID、共享失效及精确路径见 [合同](workers/inbound-create-form.md)，本人 Reference 取舍见 [Reference](REFERENCE_NOTES.md#两种-p0-入站本地创建-1951)，当前能力与边界见 [PLAN](PLAN.md)。
 
