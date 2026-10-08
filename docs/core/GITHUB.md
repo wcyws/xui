@@ -46,6 +46,12 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 - 仓库启用合并后删除head，但仍核实际结果。关闭未合PR前确认唯一成果已有新PR/补丁/Issue承接，再删分支。脏worktree登记owner、文件和处理条件，禁止强删或回收共享根/指定保全资源。
 - 若fresh错误为当前用户token/credits/usage limit，不记项目RED。用户未要求换账号时保留原Session、Issue、分支、PR及成果，等待额度恢复；原对话“继续”即恢复原链，不再询问或额外探测额度。用户主动换账号时按[DELIVERY账号情形](DELIVERY.md#账号切换与原链恢复)转交整条活动链，保留同一Git任务和已验成果，由各继任核原任务/Git/允许路径后只做剩余项；旧会话按实际终态收口，不能把额度失败写成自然completed。模型沿用与明确收尾例外只取DELIVERY；换账号不创建第二个Issue/实现分支/PR。
 
+## 资源保全与引用
+
+新收口资源完整保全一次，放共享`.local/role-resources/<threadId>/`等稳定目录；不要放进上级临时工作树再逐层打包。终包记录原树/HEAD、保全回执路径及SHA256，上级引用子包并核hash，不复制一份新清单或原始包。资源保全不因子任务accepted而自动完成。
+
+[统一操作](CODEX_ROLE_WORKFLOW.md#完整资源保全)覆盖完整项目树（含ignored）、该linked worktree管理目录及HEAD祖先历史；管理者仍核原任务要求的外部资源/native会话等保全入口。确认完整范围、校验通过且原树无在途写入后，才分别核干净树/已合分支并正常回收。工具不删源、不覆盖既有包；失败保留原树，不以partial包作完成证据。指定保留的树/ref及历史包不迁移、不删除，旧包继续沿原入口读取。
+
 ## 完成核对
 
 PM核实际diff、调用与数据流、最小验证和未完成边界，按[用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)执行，
