@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[#1946 六种非 Relay 出站本地创建](../pm/PM16/workers/outbound-create-form.md)由正式 integrating PM16-1946 直属稳定 SUPERVISOR 承接：本周期只完成六种新增→现表单补齐→原 Save→同 DB/key 新 Controller/new browser 回读→原 Compile及显式新 ID 默认路由。真实现 provider 与本地/持久/编译链已核，完整领域合同和 Worker 材料/PM 亲验入口先冻结提交，再派唯一正式 Worker；目前尚未实现/验收。PM 单写本能力必要 current/catalog，与唯一产品 PR 同交；全部产品、子链、必要资源/Git尾项闭合才 delivered，PM 原树留 Supervisor。只 UI/持久/原编译，无债；不扩内部 VLESS/Relay/WARP/Profile/删除复制/Go-API-schema-依赖/网络 Push，独立1937/1943、accepted/旧包与指定保全不接管。
+
 [#1942 已有七 P0 出站共同基础表单](../pm/PM16/workers/outbound-basic-form.md#pm-独立验收与交付)已接同local tag/send_through→原Save→同DB-key新Controller新browser十四实际值回读→原Compile及稳定ID默认路由新tag。integrating PM16-1942独立审完整diff/provider/source实际输入断言，并在本人normalproduction/14migrations/新SQLite亲验通过；改名改变canonical排序、新trace实际指向与完整其他产物保持，一次原duplicate失败显式纠正。25browser pure+2shutdown全schema14表零写、3Save仅目标Draft/version/time各+1，内部service/Binding/非零A-B账本history/applied保持；十八表单no-op/两生成guard与Save失败为HTTP模拟，typecheck/build/受影响组件通过。PM负责唯一产品/必要current/catalog与Worker/Git/必要资源收口，精确终态取#1942/#5/原消息箱，全部尾项闭合才delivered、PM树留Supervisor。原provider/owner/协议/专用高级表单保持，dependency仅graph；只UI/持久/编译，无债或网络Push/Relay声明，1937独立维护不接管。必要证据一次引用、指定保全与旧包保持，旧已交/accepted不重验唤醒。
 
 [#1940 现有出站 FinalMask 入口接入 VLESS RAW+REALITY](../pm/PM16/workers/outbound-vless-finalmask-form.md#pm-独立验收与交付)已接 C29-F06 nested consumer；integrating PM16-1940 独立审完整 diff/provider/source 并在自身 normal production 亲验通过：TCP4/UDP8/QUIC14/typed Hop 共45实际值控件原Save、同DB/key新Controller新browser逐项inputValue回读、按tag原Compile及一次原congestion失败显式纠正。12 browser pure+2shutdown全schema/14表零写，3Save仅目标Draft Document/version/time每次+1；大整数、内部身份/Binding/独立非零A-B政策账本历史及完整其他compiled/maps/trace保持。HY2/internal service_uuid/RAW+REALITY和十七原表单失效保持，只证明UI/持久/原编译消费；输入、准备和限制取任务。产品及必要current/catalog同PR，精确PR/子链/Git/资源终态取#1940/#5/原消息箱；无债，PM原树留Supervisor。旧能力/accepted/旧大包不重验不唤醒不解包，按现GITHUB只保指定资源、未提交成果及必要source/实际输入结果一次引用，不恢复1937取消的矩阵；独立治理和指定保全不接管。
@@ -30,7 +32,7 @@
 
 [#1889 已有VLESS/REALITY九字段表单](../pm/PM16/workers/inbound-reality-form.md#pm-独立验收与交付)已接原typed Draft的直接UI consumer。PM独立新生产嵌入SPA/14migrations/SQLite亲验九值表单→原Save真实WAL500保local/全表/schema/Node→解除恢复→同库进程新页面重开Compile→一条原网页显式Push，经真实SSH/SFTP/CLI/UDS/Agent/官方Core使新ShortID B配原身份取得专属marker，旧A和错UUID拒绝。保存编译零隐式SSH/Apply，身份Binding/A-B/账本历史/旧Bundle保持；前四服务端成员入站输出、后五仅存储，私钥隐藏，原JSON/全部表单/history/restore/Diff保持。prepared key/target/TLS/Node/身份及system-manager隔离明示，中心配对生成已由#1892接入，ShortID生成与追加已由#1896接入；backend扩字段、出站/Profile及独立owner仍后继，永久ownership不变。唯一PR/Worker/资源尾项取#1889终包，旧1880/TLS验收与保全资源不重做、不接管。
 
-Role事件推送与项目级十分钟机械检查已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
+Role事件推送与[项目级机械检查](CODEX_ROLE_WORKFLOW.md#项目级机械检查)已部署，[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)保留授权和核查证据。恢复后能力选择只取[主链缺口](#尚未闭合的主链)及有关owner的fresh事实，以下已交证明按问题读取。
 
 ## 已有能力与证明边界
 

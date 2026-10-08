@@ -1,5 +1,15 @@
 # PM16 表单 Reference
 
+## 六种非 Relay 出站本地创建 #1946
+
+PM16-1946 本人于 2026-10-08 实读并核源码字节对应固定 commit，证明入口 `.local/outbound-create-form/provider-reference-proof.json`。
+
+- 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，`frontend/src/pages/xray/outbounds/OutboundFormModal.tsx` 的 add/edit initialization、协议 watcher、onOk→onConfirm 与 `outbound-form-helpers.ts` 的 buildAddModeValues/hysteriaStreamSlice。采用显式新增和同协议现表单、HY2 固定 Hysteria+TLS；拒绝默认 VLESS/用户 UUID、协议转换重建、tag trim/自动去重、wire JSON builder、分享导入、自动密钥及运行默认值。
+- Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，`infra/conf/hysteria.go` ClientConfig version2/address/port、`infra/conf/wireguard.go` 明确 key/endpoint/address 输入和 wire decoder。采用版本/显式外部输入边界，不把 Core 默认 address/MTU/allowedIPs 写到 XUI Draft，不增加 key generator/WARP/provider 或称本地 Compile 为网络证明。
+- XUI 实读 ir/types 的 ID 为 node-scoped 稳定引用，六原 builder 与现 empty-arm 表单可接；采用当前集合首个未占用 `outbound-n`，HTTP/LAN 可用，无认证用途。HY2 原 typed Go-cased Kind/Hysteria/TLS 与 version2 核定；只新对象结构，不调用会 seed timeout60 的 CreateTransport，不补旧对象。
+
+未复制外部代码；共享 Reference/旧 source 只读，Worker 仍须本人实读并末追加取舍。最小结构/精确行为只在 [合同](workers/outbound-create-form.md)。
+
 ## 现有出站 FinalMask 入口接入 VLESS RAW+REALITY #1940
 
 PM16-1940 本人核五文件与固定 commit 同字节并实读：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` loaders/Mask/QuicParamsConfig/FinalMask 和 `transport_internet.go` FinalMask Build；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/forms/fields/FinalMaskField.tsx`、`schemas/protocols/stream/finalmask.ts` 与 `pages/xray/outbounds/OutboundFormModal.tsx` 适用打开/编辑/FinalMask 接线。digest 取 assigned `.local/outbound-vless-finalmask/reference-read.json`，共享 checkout 只读。Worker 须本人实读记录，不冒用此回执、不复制外部源码。

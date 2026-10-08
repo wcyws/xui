@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：已有七 P0 出站共同基础表单 #1942
+## 当前能力：六种非 Relay 出站本地创建 #1946
+
+integrating `PM16-1946` 直属稳定 `SUPERVISOR`，任务 [#1946](https://github.com/wcyws/xui/issues/1946)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-create-1946`。本周期完成六协议新增→现有表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际回读→原 Compile，已有入站显式选择新 ID 默认路由；新增仅本地未保存，不自动改引用或应用。完整冻结输入输出/六最小 arm、node-scoped ID、原失效/允许路径、Worker 可运行材料和 PM 亲验入口见 [合同 v1](workers/outbound-create-form.md)，安排见 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#六种非-relay-出站本地创建-1946)。
+
+现 typed provider/六 builder/持久与原 compiler 已核，C29-F04/F06 本地创建 consumer 尚待本题实现与亲验；不实现或宣称 C13-F01。PM 单写必要 current/catalog，提交完整合同后分配唯一正式 detached Worker，默认 Sol/high、never/full；精确启动/产品/Role/Git/必要资源终态取 #1946/#5/原消息箱。默认 PM Sol/max，checkpoint 不审批；仅 UI/中心持久/原编译，无债。原 VLESS service_uuid/RAW+REALITY/Client/Binding/独立非零 A-B 历史及全部已交能力保持，Relay/WARP/Profile/删除复制/backend/网络 Push、独立 #1937/#1943 不扩；accepted 和旧包不唤醒、不复制解包重打。全部结果及 PM-owned 尾项闭合后才 delivered，原 PM 树留 Supervisor。
+
+## 已交已有七 P0 出站共同基础表单 #1942
 
 integrating `PM16-1942` 直属稳定 `SUPERVISOR`，任务 [#1942](https://github.com/wcyws/xui/issues/1942)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-basic-1942`。已有 freedom/blackhole/vless/hysteria2/socks/http/wireguard 共同 tag/send_through 表单已接同 local、原 Submit/Save/Compile；tag Keep/Set 无删除，send_through Keep/Set/Unset 不 trim 或补默认值。稳定 id/default_outbound_id 不改，原最小路由消费新 tag；raw/opaque 自写 tag 引用须自行保持一致，dependency 仅 graph。完整合同、精确路径、source/实际输入与限制见 [任务 v1](workers/outbound-basic-form.md)，执行见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md#已有七-p0-出站共同基础字段-1942)。
 
