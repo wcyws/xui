@@ -121,3 +121,7 @@ PM16-1946 本人在唯一 assigned/branch 独立核产品完整 diff、冻结 Re
 PM typecheck、两个公共组件、正常production build均exit0，实际日志及退出记录取 `.local/outbound-create-form/verification/`；十九入口含no-op双向失效、两生成guard/迟到结果、Save失败保local/NodeAPI-pending-reload-restore为HTTP模拟公共组件证明，不代替上述production结果。精确source输入与PM审查取 [source README](/work/xui/.worktrees/pm16-outbound-create-1946/.local/outbound-create-form/source/README.md) 和 `pm-source-review.json`。Worker必要177条source/成功结果已逐sha256核后单份保留，六canonical源共用上述source，171结果与原DELIVERY/清单及路径映射在 [worker-evidence](/work/xui/.worktrees/pm16-outbound-create-1946/.local/outbound-create-form/worker-evidence/DELIVERY.md)；本节入口取代Worker旧cwd链接，回收不复制旧包/ignored/Gitadmin。
 
 产品与必要current/catalog在同唯一PR；精确head review/merge、#1946/#5、Worker自然终态close/archive及正常Git/必要资源收口仅取原任务/消息箱的实际回执。该能力已独立亲验，无产品或材料债；不称C13-F01、内部凭据/Relay/WARP/Profile/删除复制/Go-API-schema-依赖/Core网络/Push交付。PM整结果及本人尾项闭合才delivered/立即自然final，原PM树/本地branch留Supervisor。
+
+## 当前配置复用 consumer 路由
+
+本创建合同和旧最小证明保持；当前节点六非Relay已有配置复制由 [#1957 独立合同](outbound-copy-form.md)接同local/现表单/原Save-重开-Compile与显式ID默认路由，完整源配置只改新ID/tag。#1946不因后继复制扩为其证明，跨节点C08-F07/C13-F01、VLESS内部凭据/Relay/WARP/Profile/删除及网络Push仍未由本创建consumer交付。

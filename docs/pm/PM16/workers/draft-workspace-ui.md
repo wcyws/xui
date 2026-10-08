@@ -189,3 +189,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 原 Basic 已有 VLESS 组合 consumer #1955
 
 [#1955](inbound-combination-form.md)在原 Basic 目标/对话框/Submit 内增加 transport/security 显式组合，与原基础和协议字段共同回同 local；最终未改组完全保持，实际改变组才清已知 typed arms 并建唯一空 matching arm，unknown/另一侧/协议/高级字段保持。WS+REALITY仅本次实际改变时阻止并保选择供显式纠正，坏组保基础/协议可用，警告不回显敏感参数。现 matching 专用表单补齐后，原 Save/同 DB-key 新 Controller/new browser 实际 Kind/字段控件回读/原 Compile 中心身份保持；原失效/两生成 guard、Save 失败保 local、保存前 Compile 读旧不变。完整本题合同/随交 source/PM 亲验及边界取新任务，旧协议/创建/基础/网络验收不扩；id/protocol/身份 Binding/出站内部 service_uuid/provider 保持，完整协议转换/Relay/Profile/网络 Push仍后继。
+
+## 当前节点六类非 Relay 出站复制 consumer #1957
+
+[#1957](outbound-copy-form.md)在当前 texts.outbounds 选六非Relay已有源与显式新tag，首空闲node-scoped ID的完整独立副本尾追加，经现表单→原Save/同DB-key新Controller-browser代表控件回读→原Compile；原入站明确副本ID才改默认路由。纳入原editGroup/formsEditKey/no-op与两生成guard，保源/引用/unknown-null-token/其他组/身份Binding/internalservice/A-B历史。完整行为、最小可运行材料及独立亲验只取新合同；不扩本旧workspace已交证明或C08-F07/C13-F01/跨节点/Relay/网络Push。
