@@ -1,12 +1,12 @@
 # PM16 当前 Web 接入计划
 
-[#1924](https://github.com/wcyws/xui/issues/1924) 由 integrating PM16-1924 接入已有 Hysteria2 nested FinalMask 完整表单；唯一产品 branch `codex/pm16-outbound-hysteria-finalmask-1924`，tracking [#5](https://github.com/wcyws/xui/issues/5)。完整行为、精确路径/source 和 PM 亲验取 [任务 v1](workers/outbound-hysteria-finalmask-form.md)。
+[#1926](https://github.com/wcyws/xui/issues/1926) 由 integrating PM16-1926 只接已有 VLESS/Hysteria2 同级 Sockopt / Happy Eyeballs 完整表单；唯一产品 branch `codex/pm16-outbound-sockopt-form-1926`，tracking [#5](https://github.com/wcyws/xui/issues/5)。完整行为、精确路径/source和PM亲验取[任务v1](workers/outbound-sockopt-form.md)。
 
-产品与 PM 独立正常 production 全控件保存/重开回读/Compile及原 validator 失败纠正已通过，证据见[独立验收](workers/outbound-hysteria-finalmask-form.md#pm-独立验收与交付)；唯一 PR 和完整生命周期事实取 #1924/#5。
+1. 完整 current/适用合同与固定Reference实读、CSV/MD同文、真实会话/Git/GitHub和provider-consumer已核。冻结20/HE4/custom6/XFF、TFO原类型/lossless/presence/十五表单失效及可运行材料；提交合同/领域计划后从冻结提交分配唯一正式detached Worker，核非空首turn/配置/持久列表/理解回执，冻结checkpoint无阻塞继续。
+2. Worker最小复用原入站Sockopt控件，只新同级出站consumer接原editGroup/Save/Compile；小步验证提交，交normal typecheck/build/实际受影响组件与production source/输入/脚本/全资源清单。PM单写必要current/catalog，与产品同唯一PR；无新Go/API/schema/renderer/依赖或业务删除。
+3. PM独立审完整diff/provider-consumer/材料输入断言，仅复制轻量source到自身树，以新run/pm-01默认normal production embedded SPA/生产migrations/新SQLite/持久SecretCodec亲跑：两已有出站全部20/HE4/custom6/XFF实际表单→原Submit/Save→同DB/key新Controller/新browser profile全部实际控件回读→原Compile按tag精准sockopt，覆盖TFO bool/number、精确uint64/原HE0输出归一及一次原enum失败显式表单修正。全表schema纯读零写、每Save仅目标Draft Document/version/time+1，其他协议arm/service身份/Client-Binding/A-B非零账本历史保持。
+4. 能力checkpoint无阻塞继续唯一PR exact-head review/merge、#1926/#5、Worker最新自然final/error=null/空队列→accept→再次fresh精确archive/root原cwd读回；全成功失败source/run/DB-key/cache/tmp/profile/deps/ignored/rawsymlink/空目录及Gitadmin/fullhistory逐项保全后normal无force回收。完整PM-owned目标/尾项闭合才delivered/自然final，自身原完整树交Supervisor。
 
-1. 实读 current/完整适用合同与固定 Reference，核真实 provider-consumer；冻结 nested TCP/UDP opaque JSON、QUIC14/typed hop、presence/lossless/共享失效和可运行材料。提交合同/计划，再从冻结提交分配唯一正式 detached Worker，核非空首 turn/配置/持久列表/理解回执，冻结 checkpoint 无阻塞继续。
-2. Worker 复用 FinalMask/XHTTPField/formsEditKey，仅新 nested consumer 接原 editGroup/Save/Compile；小步验证提交，交正常 typecheck/build/受影响组件和 production source/输入/脚本及全资源清单。PM 同步必要 current/两 catalog 行，无新 Go/API/schema/renderer 或业务删除。
-3. PM 独立完整 diff/真实链/source 输入断言，复制相对材料，在自身树亲跑正常 production embedded SPA/生产 migrations/新 SQLite：全部 TCP/UDP/QUIC14/多 typed range/interval 实际表单 → 原 Submit/Save → 同 DB/key 新 Controller/新浏览器全部实际控件回读 → 精准 Compile；一次原 validator 真失败同表单显式纠正。全表/schema 纯读零写、每次 Save 仅目标 Draft Document/version/time+1，原字段/身份 Binding/A-B/非零账本历史保持。
-4. 能力 checkpoint 无阻塞继续唯一产品 PR exact-head review/merge、#1924/#5、Worker 最新自然 final/error=null/空队列 → accept → 再次 fresh 精确 archive/root 原 cwd 读回；全 source/run/DB-key/cache/TMP/profile/deps/ignored/rawlink/Git admin/full history 保全后正常 Git 回收。全部 PM-owned 尾项完成才 delivered/自然 final，自身原树交 Supervisor。
+已交[#1924 FinalMask](workers/outbound-hysteria-finalmask-form.md#pm-独立验收与交付)、[#1922 TLS](workers/outbound-hysteria-tls-form.md#pm-独立验收与交付)、[#1920 endpoint/Auth](../PM06/workers/outbound-hysteria-auth.md)、[#1898入站Sockopt](workers/inbound-sockopt-form.md#pm-独立验收与交付)及其他旧能力按边界复用；accepted不唤醒，旧大资源不解包核验。不得追加Mux/XUDP、完整VLESS/Relay/WARP/Profile/创建删除复制、其他协议Sockopt/平台网络证明或旧SQL500/Auth/TLS/Core/SSH/VM矩阵；原RAW+REALITY/service_uuid与永久owner/独立1919/1882等任务及保全保持。
 
-已交 [#1922 TLS](workers/outbound-hysteria-tls-form.md#pm-独立验收与交付)、[#1920 endpoint/Auth](../PM06/workers/outbound-hysteria-auth.md) 及全部旧入站/出站证明按边界复用，不唤醒 accepted；不重验旧 SQL500/Auth/pin/SSH/VM/Core mask 网络矩阵或独立1919/1918。其他 advanced/Relay/WARP/Profile/创建删除复制/网络效果后继，永久 owner/保全不变。
+Zcode：本结果共享local/outbounds/formsEditKey/控件和同库持久consumer，是Codex下一步必需的内聚实现。无更便宜且隔离的真实独立产品包，不拆mock/fixture/成熟provider填队列，不等待外部结果。
