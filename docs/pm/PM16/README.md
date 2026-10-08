@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前节点六类非 Relay 出站复制 #1957
+## 当前节点两种 P0 入站完整配置复制 #1959
+
+integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://github.com/wcyws/xui/issues/1959)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-inbound-copy-1959`。同 Node/current local 明确选 VLESS/Hysteria2 源与新 tag/port，新首空闲 inbound-n 完整独立副本仅改 id/tag/port；现表单→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→现 Clients 显式已有身份 Binding、保源关联→原 Compile/maps/trace/默认路由。完整行为/路径/材料/亲验见 [合同 v1](workers/inbound-copy-form.md)，安排见 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点两种-p0-入站完整配置复制-1959)。
+
+PM已独立核 current/C29-F04-F05同文、真实typed provider/身份投影/原失效与固定Reference，冻结后创建唯一正式detached Sol/high Worker。复制只local，不自动生成或复制Client/凭据/Binding/流量、改源/引用/路由或Push；Document无ClientRefs。产品和必要current/catalog同唯一PR，owner/calls/callers/edges/points保持；仅UI/中心持久/原编译，无债，无Go/API/schema/依赖/renderer/业务删除/跨节点C08-F06/C12-F01/Relay/Core网络-Push授权。全部PM-owned验收合并/子链/Git/必要资源尾项闭合才delivered/自然final，PM原树留Supervisor；旧accepted/稳定包/指定资源与独立治理保持。
+
+## 已交当前节点六类非 Relay 出站复制 #1957
 
 integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`。当前 local 显式选择 Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard 源与新 tag，新 node-scoped ID 尾追加完整独立副本；现表单编辑→原 Save→同 DB/key 新 Controller/new browser 实际目标与代表控件回读→原 Compile及原入站明确副本 ID 默认路由。完整保真/失效/路径/随交材料与 PM 最小亲验取 [合同 v1](workers/outbound-copy-form.md)，安排见 [PLAN](PLAN.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#当前节点六类非-relay-出站复制-1957)。
 
