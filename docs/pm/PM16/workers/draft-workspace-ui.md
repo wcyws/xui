@@ -185,3 +185,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 原 Basic 已有 VLESS 协议参数 consumer #1953
 
 [#1953](inbound-vless-protocol-form.md#pm-独立验收与交付)复用当前 texts.inbounds/outbounds→原 Basic 已有目标/四基础字段+decryption/flow→同一 editGroup/formsEditKey→原 Save/同 DB-key 新 Controller/new browser 两实际控件回读→原 Compile。仅目标普通 protocol_config 两 string Keep/Set/Unset，不 trim/seed/清 unknown/null，非对象组不可编辑但原基础可用，敏感输入隐藏；相关原文本/目标/pending/Node/API/重读恢复/no-op Submit/两生成 guard 直接复用。真实中心 Client/Binding 决定 UUID/stat/CoreEmail/maps，flow用于每个实际绑定用户，不进 Document 第二身份源。原 Compile 只读保存值、空值由 renderer 省略，不证明全部 Core 取值合法；完整输入/随交 source/PM 亲验与全表最小边界见本题任务，无原 workspace 历史证明扩展或网络 Push 声明。
+
+## 原 Basic 已有 VLESS 组合 consumer #1955
+
+[#1955](inbound-combination-form.md)在原 Basic 目标/对话框/Submit 内增加 transport/security 显式组合，与原基础和协议字段共同回同 local；最终未改组完全保持，实际改变组才清已知 typed arms 并建唯一空 matching arm，unknown/另一侧/协议/高级字段保持。WS+REALITY仅本次实际改变时阻止并保选择供显式纠正，坏组保基础/协议可用，警告不回显敏感参数。现 matching 专用表单补齐后，原 Save/同 DB-key 新 Controller/new browser 实际 Kind/字段控件回读/原 Compile 中心身份保持；原失效/两生成 guard、Save 失败保 local、保存前 Compile 读旧不变。完整本题合同/随交 source/PM 亲验及边界取新任务，旧协议/创建/基础/网络验收不扩；id/protocol/身份 Binding/出站内部 service_uuid/provider 保持，完整协议转换/Relay/Profile/网络 Push仍后继。

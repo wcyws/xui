@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { basicFields, basicKind, readBasicInputs, submitBasicFields, vlessFields, vlessProtocolConfig, type BasicFields, type BasicInbound, type BasicOutbound } from './inboundBasicFields';
+import { basicFields, basicKind, inboundCombination, readBasicInputs, submitBasicFields, transportArms, vlessFields, vlessProtocolConfig, type BasicFields, type BasicInbound, type BasicOutbound, type InboundCombination } from './inboundBasicFields';
 import { XHTTPField } from './InboundXMUXFields';
 import { fieldEdits, type FieldEdits } from './xhttpFields';
 
@@ -39,8 +39,8 @@ export function InboundBasicEditor({ inboundsText, outboundsText, disabled, onSu
       onClick={() => setOpened({ index: Number(selected), inbounds: inboundsText, outbounds: outboundsText })}>Edit inbound basic fields</button>
     </> : null}
     {current ? <BasicForm inbound={inputs.inbounds[opened.index]} outbounds={inputs.outbounds}
-      onCancel={() => setOpened(null)} onSubmit={(original, fields, protocolEdits) => {
-        onSubmit(submitBasicFields(inboundsText, opened.index, original, fields, protocolEdits));
+      onCancel={() => setOpened(null)} onSubmit={(original, fields, protocolEdits, combination) => {
+        onSubmit(submitBasicFields(inboundsText, opened.index, original, fields, protocolEdits, combination));
         setOpened(null);
       }} /> : null}
   </section>;
@@ -50,12 +50,17 @@ function BasicForm({ inbound, outbounds, onCancel, onSubmit }: {
   inbound: BasicInbound;
   outbounds: BasicOutbound[];
   onCancel: () => void;
-  onSubmit: (original: BasicFields, fields: BasicFields, protocolEdits: FieldEdits | null) => void;
+  onSubmit: (original: BasicFields, fields: BasicFields, protocolEdits: FieldEdits | null, combination: InboundCombination | null) => void;
 }) {
   const [original] = useState(() => basicFields(inbound));
   const [fields, setFields] = useState(original);
   const protocol = vlessProtocolConfig(inbound);
   const [protocolEdits, setProtocolEdits] = useState(() => protocol ? fieldEdits(protocol, vlessFields) : null);
+  const [originalCombination] = useState(() => inboundCombination(inbound));
+  const [combination, setCombination] = useState(originalCombination);
+  const transportChanged = combination?.transport !== originalCombination?.transport;
+  const securityChanged = combination?.security !== originalCombination?.security;
+  const incompatible = (transportChanged || securityChanged) && combination?.transport === 'ws' && combination.security === 'reality';
   const portChanged = fields.port !== original.port;
   const portValid = !portChanged || (/^\d+$/.test(fields.port) && Number(fields.port) >= 1 && Number(fields.port) <= 65535);
   const outboundIndex = outbounds.findIndex((row) => row.id === fields.default_outbound_id);
@@ -89,8 +94,29 @@ function BasicForm({ inbound, outbounds, onCancel, onSubmit }: {
         onChange={(edit) => setProtocolEdits((current) => ({ ...current!, [definition.name]: edit }))} />)}</div>
         : <p className="muted">Protocol parameters are not editable: protocol_config must be an object. Original JSON is kept; basic fields remain editable.</p>}
     </section> : null}
+    {inbound.protocol === 'vless' ? <section aria-label="VLESS transport and security">
+      <h4>VLESS transport and security</h4>
+      {combination && originalCombination ? <>
+        <div className="inbound-basic-fields">
+          <label>transport.Kind<select aria-label="Inbound transport" value={combination.transport}
+            onChange={(event) => setCombination({ ...combination, transport: event.target.value as InboundCombination['transport'] })}>
+            {Object.keys(transportArms).map((kind) => <option key={kind} value={kind}>{kind}</option>)}
+          </select></label>
+          <label>security.Kind<select aria-label="Inbound security" value={combination.security}
+            onChange={(event) => setCombination({ ...combination, security: event.target.value as InboundCombination['security'] })}>
+            {['none', 'tls', 'reality'].map((kind) => <option key={kind} value={kind}>{kind}</option>)}
+          </select></label>
+        </div>
+        {transportChanged || securityChanged ? <p role="status">
+          {transportChanged ? `Transport: ${originalCombination.transport} → ${combination.transport}. ` : ''}
+          {securityChanged ? `Security: ${originalCombination.security} → ${combination.security}. ` : ''}
+          Submitting will clear the changed categories' original parameters. Complete them in the existing matching forms; changes are not saved.
+        </p> : null}
+        {incompatible ? <p role="alert" className="draft-edit-error">REALITY 不兼容 WebSocket. Explicitly choose a compatible transport or security before submitting.</p> : null}
+      </> : <p className="muted">Combination is not editable: transport and security must be objects with supported VLESS Kind values. Original JSON is kept; basic and protocol fields remain editable.</p>}
+    </section> : null}
     <div className="draft-actions">
-      <button type="button" disabled={!portValid} onClick={() => onSubmit(original, fields, protocolEdits)}>Submit to local Draft</button>
+      <button type="button" disabled={!portValid || incompatible} onClick={() => onSubmit(original, fields, protocolEdits, combination)}>Submit to local Draft</button>
       <button type="button" onClick={onCancel}>Cancel basic edit</button>
     </div>
   </div>;

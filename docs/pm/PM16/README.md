@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前已有 VLESS 传输 / 安全组合切换 #1955
+
+integrating `PM16-1955` 直属 `SUPERVISOR`，任务 [#1955](https://github.com/wcyws/xui/issues/1955)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一分支 `codex/pm16-inbound-combination-1955`。在原 Basic 已有 VLESS 目标内显式改 transport/security，与原基础及协议字段同 Submit→现匹配表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→原 Compile 中心身份消费。完整单 arm/未改保真/WS+REALITY/坏组/敏感提示/原失效/精确路径和最小材料见 [合同 v1](workers/inbound-combination-form.md)，安排见 [PLAN](PLAN.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#已有-vless-传输--安全组合切换-1955)。
+
+PM 已核真实 root 原服务、Sol/max、never/full、非空 turn/原生持久列表及 clean 基线 `d4882adb1abcbd8f67d05316311efe81e3b6b985`，完整适用 current/catalog 与真实 provider/Reference 亲读；冻结提交 `3dcc7769` 后唯一正式 detached Sol/high Worker 交回 clean `ac943278` 并自然 completed，[启动回执](https://github.com/wcyws/xui/issues/1955#issuecomment-6065322724)保存精确版本。PM 独立审全 diff/provider/actual source/输入断言，公共 Basic/Page/typecheck 和 normalproduction 亲验通过：原字段与 WS+TLS 同 Submit、单侧 gRPC/REALITY 保真，原 Save/同 DB-key 三新 Controller/browser 两次实际控件回读、12次真实身份 Compile、28次全表 pure 与三 Save 仅目标三列-version+1。输入/限制/结果见 [独立验收](workers/inbound-combination-form.md#pm-独立验收与交付)。产品与必要 current/catalog 同唯一 PR；合并、Worker 自然终态 close/fresh 精确归档/Git/必要资源收口后才 delivered/立即自然 final，PM 原树留 Supervisor。旧 #1953/创建/accepted/稳定资源只读复用，不重验或重打旧包；永久 owner/Go/API/schema/依赖/身份 Binding/出站内部 service_uuid 保持，仅 UI/local/中心持久/原 Compile，无债或网络 Push/完整协议转换声明。精确启动与最终生命周期只取 #1955/#5/原消息箱。
+
 ## 当前任务：原 Basic 已有 VLESS 协议参数 #1953
 
 integrating `PM16-1953` 直属稳定 `SUPERVISOR`，任务 [#1953](https://github.com/wcyws/xui/issues/1953)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一分支 `codex/pm16-inbound-vless-protocol-1953`。在原 Basic 目标/打开/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local；原 Save→同 DB/key 新 Controller/new browser 两实际控件回读→原 Compile 消费中心真实身份。Hysteria2/原基础行为保持，非对象协议组不可编辑但原基础可用，不增并列选择器或自动 shape/seed。完整合同、精确路径、Worker 随交材料/PM 最小亲验与生命周期边界见 [本题](workers/inbound-vless-protocol-form.md)，本人 Reference 见 [实读取舍](REFERENCE_NOTES.md#原-basic-已有-vless-协议参数-1953)，安排见 [PLAN](PLAN.md)。
@@ -164,7 +170,7 @@ PM独占唯一Worker管理及产品终验/合并；唯一Worker以Sol/high、det
 
 integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/default_outbound_id 基础表单，经同一份本地 typed Draft、原 Save/重开/Validate/Compile及用户原显式Push交付。精确行为/路径/单写者/最小证据见 [本任务](workers/inbound-basic-form.md)，步骤见 [PLAN](PLAN.md)，实际源码选择见 [REFERENCE_NOTES](REFERENCE_NOTES.md)。唯一正式 Worker `WORKER-PM16-1855` 已由PM创建，实际 Sol/high、never/full、assigned detached冻结版本及独立列表可见，启动回执见 [#1855](https://github.com/wcyws/xui/issues/1855#issuecomment-5977861519)；无辅助agent。
 
-已有基础表单已接入原 Xray 工作区：明确选已有两P0、id/protocol只读，四字段提交只改当前local texts.inbounds；原JSON和高级字段/其他文本保留，取消或无变化不改原文本，缺出站引用保持，相关文本/pending/Node/API改变关闭旧编辑。原Save成功才持久，Validate/Compile只读保存值，原显式Push才应用。PM独立正常Controller嵌入SPA/真实SQLite两P0保存/重开/编译、真实SQL500保输入与全表保全通过；原显式Push后真实VLESS新监听返回路由B、旧监听关闭，Push前旧路由A仍可用。完整协议/transport/security表单仍后继，永久owner不变；精确产品/Role/资源终态统一取 [#1855终包](https://github.com/wcyws/xui/issues/1855)，证据边界见 [任务验收](workers/inbound-basic-form.md#实现与独立验收证据)。
+已有基础表单已接入原 Xray 工作区：明确选已有两P0、id/protocol只读，四字段提交只改当前local texts.inbounds；原JSON和高级字段/其他文本保留，取消或无变化不改原文本，缺出站引用保持，相关文本/pending/Node/API改变关闭旧编辑。原Save成功才持久，Validate/Compile只读保存值，原显式Push才应用。PM独立正常Controller嵌入SPA/真实SQLite两P0保存/重开/编译、真实SQL500保输入与全表保全通过；原显式Push后真实VLESS新监听返回路由B、旧监听关闭，Push前旧路由A仍可用。完整协议转换仍后继；原 Basic 已有 VLESS 协议参数/组合消费取 #1953/#1955 当前任务，永久owner不变；精确产品/Role/资源终态统一取 [#1855终包](https://github.com/wcyws/xui/issues/1855)，证据边界见 [任务验收](workers/inbound-basic-form.md#实现与独立验收证据)。
 
 [#1859](../PM06/workers/xhttp-inbound-fields.md#pm-独立验收与交付)已接通后端完整 27 个 typed XHTTP 入站字段，原 JSON 工作区消费完整 `Transport.XHTTP` 与同级 `XMUX`，仍沿原 Save/Reload/Compile/Deployments 显式 Push。无需新增 Web 入口或最终 JSON 生成器；完整协议/transport/security 表单、完整出站 XHTTP 和 Profile 来源继续保留。integrating PM06 已亲验正常嵌入 SPA 保存/同库重开/Compile、原显式 Push/实际官方 Core 新连接与旧配置负控；保存仍不应用，客户端专属字段只声明保真/输出。PM06 单写本能力直接消费者说明，永久 PM16 owner 不变。
 

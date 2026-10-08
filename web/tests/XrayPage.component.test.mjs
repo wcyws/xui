@@ -140,6 +140,87 @@ try {
   const basicChange = async (label, value) => { await act(async () => { basicControl(label).props.onChange({ target: { value } }); }); };
   const openBasic = async (index) => { await basicChange('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };
   const basicDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound basic fields');
+  if (process.env.XUI_COMBINATION_ONLY === '1') {
+    // Prepared carriers exercise shared lifetime, without replaying old field matrices.
+    const base = {id:'',tag:'',protocol:'vless',port:443,protocol_config:{decryption:'none'},transport:{Kind:'raw',Raw:{}},security:{Kind:'none'}};
+    stored.document.inbounds.push(
+      {...base,id:'xh',tag:'xh',transport:{Kind:'xhttp',XHTTP:{}}},
+      {...base,id:'real',tag:'real',security:{Kind:'reality',Reality:{Target:'keep.test:443',PrivateKey:'hidden-original',ServerNames:['keep.test'],ShortIDs:['aabb']}}},
+      {...base,id:'hy',tag:'hy',protocol:'hysteria2',protocol_config:{version:2},transport:{Kind:'hysteria',Hysteria:{Version:2}},security:{Kind:'tls',TLS:{}}});
+    stored.document.outbounds.push(
+      {id:'socks',tag:'socks',protocol:'socks',socks:{}},
+      {id:'wg',tag:'wg',protocol:'wireguard',wireguard:{}},
+      {id:'oh',tag:'oh',protocol:'hysteria2',hysteria2:{version:2,transport:{Kind:'hysteria',Hysteria:{Version:2}},security:{Kind:'tls',TLS:{}}}},
+      {id:'ov',tag:'ov',protocol:'vless',vless:{service_uuid:'internal',transport:{Kind:'raw',Raw:{}},security:{Kind:'reality',Reality:{}}}});
+    await click('Reload saved Draft');
+    const dlg = label => renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===label);
+    const select = async (label,id,group='inbounds') => {
+      const index=parse(area(group).props.value).findIndex(row=>row.id===id);assert.ok(index>=0);
+      await basicChange(label,String(index));
+    };
+    const existing = (label,editLabel,id,group='inbounds') => async()=>{await select(label,id,group);await click(editLabel);};
+    const openCombination=()=>openBasic(0);
+    const setTransport=kind=>basicChange('Inbound transport',kind);
+    const others=[
+      [existing('Existing local XHTTP inbound','Edit inbound XHTTP fields','xh'),'Submit XHTTP to local Draft','Edit inbound XHTTP fields'],
+      [existing('Existing local WebSocket or gRPC inbound','Edit inbound transport fields','ib-a'),'Submit transport to local Draft','Edit inbound transport fields'],
+      [existing('Existing local Hysteria inbound','Edit inbound Hysteria fields','hy'),'Submit Hysteria to local Draft','Edit inbound Hysteria fields'],
+      [existing('Existing local TLS inbound','Edit inbound TLS fields','hy'),'Submit TLS to local Draft','Edit inbound TLS fields'],
+      [existing('Existing local REALITY inbound','Edit inbound REALITY fields','real'),'Submit REALITY to local Draft','Edit inbound REALITY fields'],
+      [existing('Existing local Sockopt inbound','Edit inbound Sockopt fields','ib-a'),'Submit Sockopt to local Draft','Edit inbound Sockopt fields'],
+      [existing('Existing local FinalMask inbound','Edit inbound FinalMask fields','ib-a'),'Submit FinalMask to local Draft','Edit inbound FinalMask fields'],
+      [existing('Existing local SOCKS5 or HTTP outbound','Edit outbound proxy fields','socks','outbounds'),'Submit proxy to local Draft','Edit outbound proxy fields'],
+      [existing('Existing local Freedom or Blackhole outbound','Edit outbound direct fields','ob-a','outbounds'),'Submit direct to local Draft','Edit outbound direct fields'],
+      [existing('Existing local WireGuard outbound','Edit outbound WireGuard fields','wg','outbounds'),'Submit WireGuard to local Draft','Edit outbound WireGuard fields'],
+      [existing('Existing local Hysteria2 outbound','Edit outbound Hysteria2 fields','oh','outbounds'),'Submit Hysteria2 to local Draft','Edit outbound Hysteria2 fields'],
+      [existing('Existing local Hysteria2 TLS outbound','Edit outbound Hysteria2 TLS fields','oh','outbounds'),'Submit Hysteria2 TLS to local Draft','Edit outbound Hysteria2 TLS fields'],
+      [existing('Existing local FinalMask outbound','Edit outbound FinalMask fields','oh','outbounds'),'Submit Hysteria2 FinalMask to local Draft','Edit outbound FinalMask fields'],
+      [existing('Existing local Sockopt outbound','Edit outbound Sockopt fields','ov','outbounds'),'Submit Sockopt to local Draft','Edit outbound Sockopt fields'],
+      [existing('Existing local Mux outbound','Edit outbound Mux fields','ov','outbounds'),'Submit Mux to local Draft','Edit outbound Mux fields'],
+      [existing('Existing local VLESS connection outbound','Edit outbound VLESS connection fields','ov','outbounds'),'Submit VLESS connection to local Draft','Edit outbound VLESS connection fields'],
+      [existing('Existing local basic outbound','Edit outbound basic fields','ob-a','outbounds'),'Submit outbound basic to local Draft','Edit outbound basic fields'],
+      [async()=>{await click('Add outbound');await basicChange('New outbound protocol','freedom');await basicChange('New outbound tag','added');},'Add outbound to local Draft','Add outbound'],
+      [async()=>{await click('Add inbound');for(const [k,v] of Object.entries({'New inbound protocol':'vless','New inbound tag':'added','New inbound port':'2345','New inbound transport':'raw','New inbound security':'none','New inbound decryption':'none'}))await basicChange(k,v);},'Add inbound to local Draft','Add inbound'],
+    ];
+    assert.equal(others.length,19);
+    for(const [openOther,submit,label] of others) {
+      const original=area('inbounds').props.value;
+      await openCombination();await setTransport('grpc');await openOther();await click(submit);
+      assert.equal(basicDialog().length,0,label);
+      if(!submit.startsWith('Add'))assert.equal(area('inbounds').props.value,original);
+      await openOther();await openCombination();await click('Submit to local Draft');assert.equal(dlg(label).length,0,label);
+      await click('Reload saved Draft');
+    }
+    const realityOpen=others[4][0];
+    for(const [kind,label,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]) {
+      await realityOpen();if(kind==='pair')deferPair=true;else deferShortID=true;
+      await act(async()=>{button(label).props.onClick();});const request=requests.at(-1);
+      await openCombination();await setTransport('grpc');await click('Submit to local Draft');
+      const local=area('inbounds').props.value;assert.equal(request.signal.aborted,true);
+      await act(async()=>request.resolve());assert.equal(area('inbounds').props.value,local);assert.equal(dlg('Edit inbound REALITY fields').length,0);
+      if(kind==='pair')deferPair=false;else deferShortID=false;await click('Reload saved Draft');
+    }
+    // One original Submit carries both axes, common fields and protocol fields.
+    const original=stored.document.inbounds[0],untouched=Object.fromEntries(['outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
+    await openCombination();await setTransport('grpc');await basicChange('Inbound security','tls');await basicChange('Inbound tag','edited');
+    await basicChange('flow action','set');await basicChange('flow value','explicit-flow');const n=calls.length;
+    await click('Submit to local Draft');assert.equal(calls.length,n);
+    const row=parse(area('inbounds').props.value)[0];
+    assert.deepEqual(row,{...original,tag:'edited',protocol_config:{...original.protocol_config,flow:'explicit-flow'},transport:{Kind:'grpc',GRPC:{}},security:{Kind:'tls',TLS:{}}});
+    for(const [g,value] of Object.entries(untouched))assert.equal(area(g).props.value,value);
+    const local=area('inbounds').props.value;failSave=true;await click('Save Draft');assert.equal(area('inbounds').props.value,local);assert.deepEqual(stored.document.inbounds[0],original);failSave=false;
+    await click('Save Draft');assert.deepEqual(stored.document.inbounds[0],row);
+    for(const g of ['inbounds','outbounds']){await openCombination();await setTransport('raw');await edit(g,area(g).props.value);assert.equal(basicDialog().length,0);}
+    await openCombination();await setTransport('raw');for(const g of ['core','raw_patch'])await edit(g,area(g).props.value);assert.equal(basicDialog().length,1);await click('Cancel basic edit');
+    for(const label of ['Save Draft','Reload saved Draft','Validate saved Draft','Compile saved Draft']){await openCombination();await setTransport('raw');await click(label);assert.equal(basicDialog().length,0);}
+    await click('Load revision history');await basicChange('Historical revision','original-history');await click('Restore selected Document');
+    await openCombination();await setTransport('raw');await click('Confirm restore');assert.equal(basicDialog().length,0);
+    await openCombination();await setTransport('raw');await basicChange('Existing local inbound','1');assert.equal(basicDialog().length,0);
+    await openCombination();await setTransport('raw');nodes.push({...nodes[0],id:'second-node'});await act(async()=>navigate('/nodes/second-node/xray'));assert.equal(basicDialog().length,0);
+    await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));await openCombination();await setTransport('raw');await act(async()=>swapClient(Object.create(restApiClient)));assert.equal(basicDialog().length,0);
+    assert.equal(stringify(runtime),runtimeBefore);
+    console.log('VLESS combination original Basic: PASS (HTTP simulated common submit, 19 reciprocal entry lifetimes, two generators, Save failure and target/text/Node/API/pending/restore)');
+  } else {
   const localInbounds = parse(area('inbounds').props.value);
   localInbounds[0].protocol_config.local = parse('9007199254740993124');
   localInbounds[0].protocol_config.decimal = parse('2.370');
@@ -1384,6 +1465,7 @@ try {
   assert.equal(stringify(parse(area('raw_patch').props.value)), '{"present":false,"value":null}');
   assert.equal(stringify(runtime), runtimeBefore);
   console.log('XrayPage component behavior: PASS (REST transport simulated; production acceptance belongs to PM)');
+  }
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;
