@@ -119,7 +119,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
 未加载先 `thread/resume(excludeTurns=true)`。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
-已验收或归档任务不自动重启，同一指令 ID 永不重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
+已验收或归档任务不自动重启，同一指令 ID 永不重发。每次RPC调用最多等待30秒，无关通知不延长期限；超时不自动重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
 暂停任务先按下方“暂停与恢复”处理原授权，`send`不绕过本Role或上级链的本地暂停/accepted门槛。
 
 `send` 自动附带可直接执行的回执命令。下级理解后明确填写安排；未处理可先 received，处理后 handled：
@@ -138,7 +138,7 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
 重要report先落盘，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
-同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
+同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者；重要报告的phase变化视为新事件，即使摘要和证据路径相同。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
 定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示已无pending或已消费，不能据此宣称撤回了turn。
 
 收到原生提醒，先执行：
