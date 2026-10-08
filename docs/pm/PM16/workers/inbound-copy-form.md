@@ -79,7 +79,7 @@ PM16-1959 本人固定审读 Worker 两提交完整 diff（最终 `4a740f9b7b327
 
 准备的 Node/Core/API/两旧源、证书-key、已有真实中心身份与独立政策历史为明确输入；normal polling 开启，以原无效加密 SSH-key/sentinel 隔离并实得零 TCP 连接，两个 Controller 正常停止。生产用 renderer 原支持的 matching 单 security arm，local 组件另证全 arms/null/unknown/词法精确；typed DB 规范化、renderer 省略/排序/派生指针分列，不扩大 validator 或声称每个 Core 值合法。仅 UI/local/中心持久/原 Compile，无 Core网络/SSH-Push、跨节点 C08-F06/C12-F01、自动身份/凭据/Binding/流量或引用改写，无债。
 
-产品及必要 current/catalog 同唯一产品 PR；精确合并/Issue/#5/Worker 自然终态 close/fresh archive-readback/正常 Git 与必要资源终态落 #1959/消息箱。PM 全部尾项闭合后才 delivered/立即自然 final，PM 原树/local branch clean 留 Supervisor；本段不预写未来生命周期。
+产品及必要 current/catalog 同 [唯一产品 PR #1960](https://github.com/wcyws/xui/pull/1960)；精确合并/Issue/#5/Worker 自然终态 close/fresh archive-readback/正常 Git 与必要资源终态落 #1959/消息箱。PM 全部尾项闭合后才 delivered/立即自然 final，PM 原树/local branch clean 留 Supervisor；本段不预写未来生命周期。
 
 ## Worker evidence (append only)
 

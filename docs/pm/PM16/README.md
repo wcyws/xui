@@ -6,7 +6,7 @@ integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://githu
 
 两 P0 完整配置复制 consumer 已接原保存与独立 Binding 编译链。PM 本人独立审完整 diff/provider、八份 executed source/实际输入/独立断言，并亲跑正常 embedded SPA/十四 migrations/新 SQLite-key：两 UI 副本经现表单独立编辑、原 Save，同 DB/key 新 Controller/browser 七组实际控件回读；现 Clients 保源1/3并显式增加副本2/4，原 Compile 完整配置/真实 UUID-HY2Auth-CoreEmail-stat/maps/每条 trace/默认路由一致。未 Save 读旧与一次 duplicate 原失败/Basic纠正闭合；18 pure+2 shutdown 全表零写、三 Draft Save 仅目标三列/version+1、一 Binding Save 分列。typecheck/复制组件/22原入口相互失效和两 guard 通过，HTTP模拟、准备与 local-typed-renderer 限制取 [PM 独立验收](workers/inbound-copy-form.md#pm-独立验收与交付)。
 
-唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同唯一 PR，精确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1959/原消息箱。配置复制只local，不自动生成或复制Client/凭据/Binding/流量、改源/引用/路由或Push；Document无ClientRefs，owner/calls/callers/edges/points保持。仅UI/中心持久/原编译，无债，无Go/API/schema/依赖/renderer/业务删除/跨节点C08-F06/C12-F01/Relay/Core网络-Push授权。全部PM-owned尾项闭合才delivered/自然final，PM原树留Supervisor；旧accepted/稳定包/指定资源与独立治理保持。
+唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同 [唯一 PR #1960](https://github.com/wcyws/xui/pull/1960)，精确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1959/原消息箱。配置复制只local，不自动生成或复制Client/凭据/Binding/流量、改源/引用/路由或Push；Document无ClientRefs，owner/calls/callers/edges/points保持。仅UI/中心持久/原编译，无债，无Go/API/schema/依赖/renderer/业务删除/跨节点C08-F06/C12-F01/Relay/Core网络-Push授权。全部PM-owned尾项闭合才delivered/自然final，PM原树留Supervisor；旧accepted/稳定包/指定资源与独立治理保持。
 
 ## 已交当前节点六类非 Relay 出站复制 #1957
 
