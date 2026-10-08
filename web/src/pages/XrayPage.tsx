@@ -17,6 +17,7 @@ import { InboundTransportEditor } from '../features/xray/InboundTransportEditor'
 import { InboundHysteriaEditor } from '../features/xray/InboundHysteriaEditor';
 import { InboundRealityEditor } from '../features/xray/InboundRealityEditor';
 import { InboundSockoptEditor } from '../features/xray/InboundSockoptEditor';
+import { OutboundSockoptEditor } from '../features/xray/OutboundSockoptEditor';
 import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor';
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
@@ -243,6 +244,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        <OutboundSockoptEditor key={`outbound-sockopt-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundProxyEditor key={`proxy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('outbounds', value)} />
         <OutboundDirectEditor key={`direct-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
