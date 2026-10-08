@@ -10,7 +10,7 @@ export const proxyAuthFields: FieldDefinition[] = [
   { name: 'username', kind: 'string' }, { name: 'password', kind: 'string', sensitive: true },
   { name: 'user_level', kind: 'uint32' },
 ];
-const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
+export const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 
 export function readProxyOutbounds(text: string): ProxyOutbound[] {
   const value = parse(text);

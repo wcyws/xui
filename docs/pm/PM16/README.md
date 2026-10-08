@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前目标：已有 VLESS / Hysteria2 出站 Sockopt / Happy Eyeballs #1926
+## 当前目标：已有七 P0 出站 Mux / XUDP 四字段 #1930
+
+integrating `PM16-1930` 直属稳定 `SUPERVISOR`，任务 [#1930](https://github.com/wcyws/xui/issues/1930)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一产品 branch `codex/pm16-outbound-mux-form-1930`。仅当前 local 已有七 P0 出站同级 mux 的 enabled/concurrency/xudpConcurrency/xudpProxyUDP443，原 Submit/Save、同 DB-key 新 Controller/新 browser 实际四控件回读与原 Compile 为一个结果。完整行为、精确路径、随交 source/PM 亲验及自然完成边界见 [任务 v1](workers/outbound-mux-form.md)，步骤见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md#已有七-p0-出站-mux--xudp-1930)。
+
+原七 typed builder、Draft carrier 和 C17-F03/C16-F09 provider 复用，Mux 不是 XMUX；完整 signed int16、对象/成员 Keep-Use/Set-Unset、lossless/presence 与十六表单含 no-op 双向失效沿原机制。只证明 UI/持久/编译消费，不称所有协议/flow 运行兼容或网络效果；不扩 backend/API/schema/依赖、创建删除/身份/协议/Relay/WARP/Profile。PM 先提交合同，从含已启用 1699d0b1 收尾规则的冻结 commit 创建唯一正式 detached Worker，独立完整 diff/真实链/材料审查、normal production 亲验/唯一 PR 合并及全部子链/Git/资源收口；全部目标及尾项闭合才 delivered，自身完整树留 Supervisor。旧能力/完整资源不重验解包，accepted 不唤醒，独立任务和保全不接管。
+
+新表单已接原消费链并通过 [PM 独立生产亲验](workers/outbound-mux-form.md#pm-独立验收与交付)：七目标一次 Save，同 DB/key 新 Controller/新 profile 的 28 个实际值控件及 35 个动作控件全部回读，原 Compile 和非法 policy 显式纠正恢复通过；36 pure 与两次 shutdown 全表零写，三次 Save 仅目标 Draft/version/time 每次 +1。十六表单双向 no-op/两旧生成 guard 由公共组件 HTTP 模拟证明。唯一 Worker 实际 Sol/high、never/full、冻结版本与 1699d0b1 章节取得回执已核；精确 PR/Role/Git/资源收口只取 [#1930](https://github.com/wcyws/xui/issues/1930) / #5，全部材料留 assigned `.local/outbound-mux-form/`。
+
+## 已交已有 VLESS / Hysteria2 出站 Sockopt / Happy Eyeballs #1926
 
 integrating `PM16-1926` 直属稳定 `SUPERVISOR`，任务 [#1926](https://github.com/wcyws/xui/issues/1926)、tracking [#5](https://github.com/wcyws/xui/issues/5)。只补当前local已有VLESS/Hysteria2同级`outbounds[].sockopt`完整20/HE4/custom6与有序XFF表单；原Submit/Save、同DB/key新Controller/新浏览器全部实际控件回读与Compile为唯一内聚结果。完整行为/精确路径/随交source及PM亲验已冻结在[任务v1](workers/outbound-sockopt-form.md)，执行步骤见[PLAN](PLAN.md)，实际固定源码取舍见[Reference](REFERENCE_NOTES.md#已有-vless--hysteria2-出站-sockopt--happy-eyeballs-1926)。
 
