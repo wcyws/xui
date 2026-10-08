@@ -5,12 +5,14 @@ from pathlib import Path
 import shlex
 import subprocess
 
+from mailbox import project_root
+
 
 def cron_line(db):
     # cron has a small environment; preserve this user's runtime locations explicitly.
     command = shlex.join(['env', 'PATH=' + os.environ['PATH'], 'HOME=' + os.environ['HOME'],
                          'CODEX_HOME=' + os.environ.get('CODEX_HOME', str(Path.home() / '.codex')),
-                         str(Path(__file__).with_name('role-mailbox').resolve()),
+                         str(project_root() / 'tools/role-mailbox/role-mailbox'),
                          '--db', str(db), 'check', '--quiet'])
     return '*/10 * * * * ' + command.replace('%', r'\%') + ' >> ' + shlex.quote(str(db.parent / 'check.log')) + ' 2>&1 # xui-role-mailbox-check ' + str(db)
 

@@ -277,6 +277,76 @@ class EventTests(unittest.TestCase):
         self.assertEqual(len(self.s.inbox('P', attention=True)), 1)
         self.assertEqual(self.s.role('W')['state'], 'working')
 
+    def test_archive_checks_former_binding_and_runtime_before_native_action(self):
+        self.n.add_thread('S2')
+        self.cli('takeover', '--role', 'S', '--thread', 'S2')
+        path = Path(self.tmp.name) / 'archive.json'
+        path.write_text(json.dumps({'threadId': 'S'}))
+        # A user reply can restart the predecessor after takeover. Even a stale
+        # completed turn must not override an active runtime observation.
+        for runtime, turn in [('active', 'inProgress'), ('active', 'completed'), ('idle', 'inProgress')]:
+            with self.subTest(runtime=runtime, turn=turn):
+                self.n.threads['S']['status'] = {'type': runtime}
+                self.n.threads['S']['turns'][0]['status'] = turn
+                with self.assertRaisesRegex(ValueError, 'original turn'):
+                    self.cli('rpc', 'thread/archive', '--file', str(path))
+                self.assertFalse(self.n.threads['S']['archived'])
+                self.assertEqual(self.s.role('S')['thread_id'], 'S2')
+                self.assertEqual(self.s.role('S')['paused'], 0)
+        self.n.threads['S']['status'] = {'type': 'idle'}
+        self.n.threads['S']['turns'][0]['status'] = 'completed'
+        self.cli('rpc', 'thread/archive', '--file', str(path))
+        self.assertTrue(self.n.threads['S']['archived'])
+        self.assertEqual(self.s.role('S')['paused'], 0)
+
+    def test_unreadable_role_does_not_hide_an_independent_role_failure(self):
+        from rpc import RPC
+        from unittest.mock import Mock
+        from websocket import WebSocketTimeoutException
+        self.n.add_thread('R', turn='failed')
+        self.s.register('R', 'Reviewer', 'S', 'R', 'test', 'contract', self.n)
+        original = self.n.call
+        transport = RPC()
+        transport.ws = Mock()
+        transport.ws.recv.side_effect = WebSocketTimeoutException('TEST PM service unavailable')
+
+        def disconnected(method, params):
+            if params.get('threadId') == 'P':
+                return transport.call(method, params)
+            return original(method, params)
+
+        with patch.object(self.n, 'call', side_effect=disconnected):
+            result = self.cli('check')
+            self.assertTrue(any(p.get('role') == 'P' and 'unavailable' in p['issue'] for p in result['problems']))
+            self.assertTrue(any(p.get('role') == 'R' and p['issue'] == 'native run failed' for p in result['problems']))
+            self.assertEqual(len(self.n.threads['S']['queue']), 1)
+            self.assertTrue(any(m['sender'] == 'R' for m in self.cli('attention', '--role', 'S')['messages']))
+
+    def test_unreadable_notice_does_not_prevent_other_pending_delivery(self):
+        first = self.report('W', 'decision')
+        self.s.report('P', 'decision', 'waiting', 'independent event', [])
+        original = self.n.call
+
+        def disconnected(method, params):
+            if method == 'thread/queue/list' and params.get('threadId') == 'P':
+                raise ConnectionError('TEST queue unavailable')
+            return original(method, params)
+
+        with patch.object(self.n, 'call', side_effect=disconnected):
+            result = self.cli('check')
+            self.assertTrue(any('queue unavailable' in p['issue'] for p in result['problems']))
+            self.assertEqual(len(self.n.threads['S']['queue']), 1)
+            self.assertEqual(len(self.n.threads['P']['queue']), 1)
+            self.assertIn(first['message_id'], [m['id'] for m in self.cli('attention', '--role', 'P')['messages']])
+
+    def test_cron_uses_shared_entry_even_when_installed_from_linked_worktree(self):
+        import install_check
+        from mailbox import project_root
+        with patch('install_check.__file__', str(project_root() / '.worktrees/temporary/tools/role-mailbox/install_check.py')):
+            line = install_check.cron_line(self.db)
+        self.assertIn(str(project_root() / 'tools/role-mailbox/role-mailbox'), line)
+        self.assertNotIn('/.worktrees/', line)
+
     def test_native_interrupted_manager_is_not_auto_resumed(self):
         self.n.threads['P']['turns'][0]['status'] = 'interrupted'
         self.n.threads['P']['status'] = {'type': 'notLoaded'}
@@ -296,8 +366,11 @@ class EventTests(unittest.TestCase):
         from subprocess import CompletedProcess
         previous = '# unrelated\n0 0 * * * /bin/true\n' + install_check.cron_line(self.db) + '\n'
         installed = []
+        original_run = install_check.subprocess.run
 
         def crontab(args, **kwargs):
+            if args[0] != 'crontab':
+                return original_run(args, **kwargs)
             if args == ['crontab', '-l']:
                 return CompletedProcess(args, 0, previous, '')
             installed.append(kwargs['input'])
