@@ -48,6 +48,7 @@ function FinalMaskForm({ outbound, onCancel, onSubmit }: { outbound: HysteriaOut
     <dl className="kv">{['id', 'tag', 'protocol', 'send_through', 'dependency_outbound_id'].map((name) => <div key={name}><dt>{name} (read-only)</dt><dd>{originalValue(outbound, name)}</dd></div>)}
       <dt>version (read-only)</dt><dd><code>{originalValue(originals.endpoint, 'version')}</code></dd>
       <dt>transport (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(originals.endpoint, ['transport', 'Kind'])}</code></dd>
+      <dt>transport.Hysteria.Version (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(originals.endpoint, ['transport', 'Hysteria', 'Version'])}</code></dd>
       <dt>security (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(originals.endpoint, ['security', 'Kind'])}</code></dd></dl>
     <p className="muted">Keep writes nothing. Use retains the original object/list or creates an empty one for absent/null. Unset removes only the selected key. Actions and collapsed groups retain your input.</p>
     <FinalMaskPresence name="final_mask" original={originals.endpoint} action={edit.action} onChange={(action) => setEdit((current) => ({ ...current, action }))} />

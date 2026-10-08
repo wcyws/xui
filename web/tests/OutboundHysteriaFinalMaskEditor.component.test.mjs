@@ -36,7 +36,7 @@ try {
   }
   await open();await use();const ui=JSON.stringify(renderer.toJSON());
   for(const type of ['fragment','sudoku','header-custom','xmc','salamander','mkcp-legacy','xdns','xicmp','noise','realm'])assert.ok(ui.includes(type));
-  assert.ok(!ui.includes('udphop'));
+  assert.ok(!ui.includes('udphop'));assert.ok(ui.includes('bad-original-kind'));assert.ok(ui.includes('transport.Hysteria.Version (read-only)'));assert.ok(!ui.includes('hidden-auth'));
   await change('tcp action','use');await change('udp action','use');await change('quicParams action','use');
   const fields={congestion:' force-brutal ',debug:'false',bbrProfile:'aggressive',brutalUp:' 10 mbps ',brutalDown:'',initStreamReceiveWindow:'9007199254740993123',maxStreamReceiveWindow:'18446744073709551615',initConnectionReceiveWindow:'0',maxConnectionReceiveWindow:'16384',maxIdleTimeout:'-9223372036854775808',keepAlivePeriod:'9223372036854775807',maxIncomingStreams:'0',disablePathMTUDiscovery:'true'};
   for(const [name,value] of Object.entries(fields))await set(name,value);
