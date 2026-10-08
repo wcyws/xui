@@ -1,0 +1,196 @@
+"""Supervisor continuation through the existing checker and original native IDs."""
+import json
+import os
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+from mailbox import SCHEMA, Store
+from rpc import Rejected
+import test_events
+
+
+class HandoffCheckTests(unittest.TestCase):
+    setUp = test_events.EventTests.setUp
+    tearDown = test_events.EventTests.tearDown
+    cli = test_events.EventTests.cli
+
+    def prepare(self):
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET state='accepted' WHERE id IN ('P','W')")
+        self.n.add_thread('S2')
+        self.s.remember_runtime('S2', self.n.socket_path)
+        self.result = self.db.parent / 'successor result.json'
+        self.result.write_text(json.dumps({'role': 'S', 'successor': True,
+            'previous_thread_id': 'S', 'thread_id': 'S2', 'stage': 'turn_started'}))
+        # The predecessor is still finishing, while the successor's first turn ended.
+        self.n.threads['S']['status'] = {'type': 'active'}
+        self.n.threads['S']['turns'][0]['status'] = 'inProgress'
+        with patch.dict(os.environ, CODEX_THREAD_ID='S'):
+            return self.cli('defer-handoff', '--file', str(self.result))
+
+    def finish_old(self):
+        self.n.threads['S']['status'] = {'type': 'idle'}
+        self.n.threads['S']['turns'][0]['status'] = 'completed'
+
+    def test_ended_successor_wakes_after_predecessor_finishes_and_completion_is_quiet(self):
+        self.prepare()
+        self.cli('defer-handoff', '--file', str(self.result))
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.finish_old()
+        self.cli('check')
+        q = self.n.threads['S2']['queue']
+        self.assertEqual(len(q), 1)
+        self.assertEqual(self.n.threads['S']['queue'], [])
+        text = q[0]['input'][0]['text']
+        self.assertIn('finish-handoff', text)
+        self.assertIn(str(self.result), text)
+        self.cli('check')
+        self.assertEqual(len(q), 1)
+        self.n.consume('S2')
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            result = self.cli('finish-handoff', '--file', str(self.result))
+        self.assertEqual(result['role']['thread_id'], 'S2')
+        self.assertTrue(self.n.threads['S']['archived'])
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+
+    def test_lost_add_reply_reconciles_original_and_unloaded_successor_is_resumed(self):
+        self.prepare(); self.finish_old()
+        self.n.threads['S2']['status'] = {'type': 'notLoaded'}
+        self.n.lose_add_reply = True
+        self.cli('check')
+        original = self.n.threads['S2']['queue'][0]['clientUserMessageId']
+        self.n.lose_add_reply = False
+        self.cli('check')
+        self.assertEqual(len(self.n.activations), 1)
+        self.assertEqual(self.n.activations[0][0], 'S2')
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.assertEqual(len(self.n.activations), 1)
+        self.assertEqual(self.s.one('SELECT * FROM notifications WHERE id=?', (original,))['state'], 'consumed')
+
+    def test_unknown_missing_input_is_not_replayed(self):
+        self.prepare(); self.finish_old()
+        self.n.lose_add_reply = True
+        self.cli('check')
+        self.n.threads['S2']['queue'].clear()
+        self.n.lose_add_reply = False
+        self.cli('check')
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.assertEqual(self.s.db.execute('SELECT count(*) FROM notifications').fetchone()[0], 1)
+
+    def test_pause_cancels_only_our_input_and_preserves_pending_handoff(self):
+        self.prepare(); self.finish_old(); self.cli('check')
+        self.n.call('thread/queue/add', {'threadId': 'S2', 'clientUserMessageId': 'user-input',
+                                      'input': [{'type': 'text', 'text': 'user work'}]})
+        self.cli('pause', '--role', 'S', '--from', 'S', '--reason', 'user paused')
+        self.assertEqual([q['clientUserMessageId'] for q in self.n.threads['S2']['queue']], ['user-input'])
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+        self.cli('unpause', '--role', 'S', '--from', 'S')
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 2)
+
+    def test_consumed_notice_cannot_bypass_pause_and_explicit_unpause_resumes_pending(self):
+        self.prepare(); self.finish_old(); self.cli('check'); self.n.consume('S2')
+        self.cli('pause', '--role', 'S', '--from', 'S', '--reason', 'user paused')
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'), self.assertRaises(ValueError):
+            self.cli('finish-handoff', '--file', str(self.result))
+        self.assertEqual(self.s.role('S')['thread_id'], 'S')
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.cli('unpause', '--role', 'S', '--from', 'S')
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+        self.n.consume('S2'); self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+
+    def test_not_ready_native_states_do_not_start_successor(self):
+        self.prepare(); self.finish_old()
+        for state in ('failed', 'interrupted'):
+            self.n.threads['S2']['turns'][0]['status'] = state
+            self.cli('check')
+            self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.n.threads['S2']['turns'][0]['status'] = 'completed'
+        self.cli('unpause', '--role', 'S', '--from', 'S')
+        self.n.call('thread/queue/add', {'threadId': 'S', 'clientUserMessageId': 'user-input', 'input': []})
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+
+    def test_wrong_actor_or_different_successor_cannot_replace_original(self):
+        self.prepare()
+        with patch.dict(os.environ, CODEX_THREAD_ID='P'), self.assertRaises(ValueError):
+            self.cli('defer-handoff', '--file', str(self.result))
+        changed = self.db.parent / 'other.json'
+        data = json.loads(self.result.read_text()); data['thread_id'] = 'S3'
+        changed.write_text(json.dumps(data)); self.n.add_thread('S3')
+        with self.assertRaises(ValueError):
+            self.cli('defer-handoff', '--file', str(changed))
+        self.finish_old(); self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+        self.assertEqual(self.n.threads['S3']['queue'], [])
+
+    def test_predecessor_new_turn_ending_is_a_new_continuation_fact(self):
+        self.prepare(); self.finish_old(); self.cli('check'); self.n.consume('S2')
+        self.n.threads['S']['turns'].insert(0, {'id': 'old-new-turn', 'status': 'inProgress', 'items': []})
+        self.n.threads['S']['status'] = {'type': 'active'}
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.finish_old(); self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+
+    def test_explicit_add_rejection_can_retry_without_recreating_successor(self):
+        self.prepare(); self.finish_old()
+        original = self.n.call
+        def rejected(method, params):
+            if method == 'thread/queue/add':
+                raise Rejected('TEST explicit rejection')
+            return original(method, params)
+        with patch.object(self.n, 'call', side_effect=rejected):
+            self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+
+    def test_business_messages_do_not_coalesce_into_or_cancel_handoff_notice(self):
+        self.prepare(); self.finish_old(); self.cli('check')
+        handoff_id = self.n.threads['S2']['queue'][0]['clientUserMessageId']
+        self.s.takeover('S', 'S2', self.n)
+        self.n.add_thread('P2')
+        self.s.register('P2', 'PM', 'S', 'P2', 'test', 'contract', self.n)
+        result = self.cli('report', '--role', 'P2', '--kind', 'decision', '--phase', 'choice',
+                          '--summary', 'choose', '--evidence', 'task.md')
+        self.assertNotEqual(result['notification']['id'], handoff_id)
+        self.assertEqual(len(self.n.threads['S2']['queue']), 2)
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            self.cli('handle', '--role', 'S', '--message', str(result['message_id']), '--note', 'resolved')
+        self.assertEqual([q['clientUserMessageId'] for q in self.n.threads['S2']['queue']], [handoff_id])
+
+    def test_schema_migration_does_not_pause_current_roles(self):
+        old = self.db.parent / 'before.sqlite3'
+        schema = SCHEMA.replace(' ,handoff TEXT\n', '')
+        self.assertNotEqual(schema, SCHEMA)
+        with sqlite3.connect(old) as db:
+            db.executescript(schema)
+            db.execute("INSERT INTO roles(id,kind,thread_id,cwd,goal,contract_ref,updated_at) VALUES('S','Supervisor','S','/test/S','goal','contract','now')")
+        store = Store(old)
+        try:
+            before = store.role('S')
+            self.assertTrue(store.migrate()['migrated'])
+            after = store.role('S')
+            self.assertEqual({k: after[k] for k in before}, before)
+            self.assertEqual(after['paused'], 0)
+            self.assertFalse(store.migrate()['migrated'])
+        finally:
+            store.db.close()
+
+
+if __name__ == '__main__':
+    unittest.main()

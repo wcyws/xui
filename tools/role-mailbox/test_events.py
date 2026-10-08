@@ -379,7 +379,7 @@ class EventTests(unittest.TestCase):
     def test_cron_install_preserves_other_jobs_and_has_one_project_entry(self):
         import install_check
         from subprocess import CompletedProcess
-        previous = '# unrelated\n0 0 * * * /bin/true\n' + install_check.cron_line(self.db) + '\n'
+        previous = '# unrelated\n0 0 * * * /bin/true\n' + install_check.cron_line(self.db).replace('*/5 ', '*/10 ', 1) + '\n'
         installed = []
         original_run = install_check.subprocess.run
 
@@ -395,7 +395,8 @@ class EventTests(unittest.TestCase):
             install_check.install(self.db)
         self.assertTrue(installed[0].startswith('# unrelated\n0 0 * * * /bin/true\n'))
         self.assertEqual(installed[0].count('# xui-role-mailbox-check'), 1)
-        self.assertIn('*/10 * * * * ', installed[0])
+        self.assertIn('*/5 * * * * ', installed[0])
+        self.assertNotIn('*/10 * * * * ', installed[0])
         self.assertIn('check --quiet', installed[0])
 
     def test_old_database_migration_preserves_rows_receipts_and_pauses_every_role(self):
