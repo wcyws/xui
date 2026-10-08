@@ -136,3 +136,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 Freedom / Blackhole 出站 consumer 合同 #1905
 
 [#1905](outbound-direct-form.md)已接同一local `texts.outbounds`的C29-F06消费子集：已有Freedom四scalar/完整fragment三typed range和完整有序noises、Blackhole显式response.type none/http。只读身份、Keep/Set/Unset及对象列表Keep/Use/Unset、精确int32/uint32/稳定行和全部原新表单含no-op相互失效沿现控件/formsEditKey；final_rules完全保原JSON能力。Submit只回原editGroup，原Save/同DB/key新进程新浏览器页面实际全控件回读/Compile分工保持；原未知/未编辑/presence/其他组和身份BindingA-B历史保持。Blackhole缺失或非法response保原错误并可显式纠正，Freedom现builder不代表Core完整业务校验。PM独立正常embedded SPA/14 migrations/新SQLite全字段保存、22实际控件同库新页面回读/Compile、none/http及一次原失败纠正通过，全表边界/预备输入/normalpolling隔离取[独立亲验](outbound-direct-form.md#pm-独立验收与交付)；不扩backend/API/renderer、其他协议/stream/Profile/创建删除复制或网络效果，不重验旧矩阵。
+
+## 当前 WireGuard 出站 consumer 合同 #1911
+
+[#1911](outbound-wireguard-form.md#pm-独立验收与交付)已接同一local `texts.outbounds`的C29-F06子集：明确已有WireGuard，hidden private/PSK、稳定addresses/peers、原Base64 reserved和signed int32 mtu；成员/列表presence及全部十一表单含no-op失效沿原editGroup/formsEditKey。原Save/同DB-key新进程新浏览器实际控件回读/Compile仍唯一持久和生成链，Interface/Workers保原值不编辑不输出。PM独立正常embedded SPA/14 migrations/全新SQLite五组完整输入原Save、同DB/key新Controller新profile十一实际控件回读/Compile及空endpoint原失败显式纠正通过，纯读/Submit/Compile全表schema零写、三Save仅目标Draft。随交可运行材料、预备输入/normal polling隔离与typed规范化边界取本题独立验收；不扩大本旧workspace合同/历史应用证明、backend、完整WARP或隧道效果。

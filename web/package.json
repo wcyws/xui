@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
+    "test:outbound-wireguard": "node tests/OutboundWireGuardEditor.component.test.mjs",
     "test:outbound-direct": "node tests/OutboundDirectEditor.component.test.mjs",
     "test:outbound-proxy": "node tests/OutboundProxyEditor.component.test.mjs",
     "test:finalmask": "node tests/InboundFinalMaskEditor.component.test.mjs"

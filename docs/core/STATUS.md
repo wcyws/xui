@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[#1911已有WireGuard出站已消费字段表单](../pm/PM16/workers/outbound-wireguard-form.md)由正式PM16-1911承担唯一产品和Worker子链。private_key/addresses/peers/reserved原Base64 bytes/mtu沿原local→Save→同DB/key新Controller新浏览器实际控件回读→Compile，表单已接且PM独立正常production亲验五组全值Save、同DB/key新Controller新浏览器十一实际控件回读/Compile及原失败显式纠正通过。全表读/Submit/Compile零写，三Save仅目标Draft，身份BindingA-B/非零账本历史保持；唯一Worker已accept，精确产品/Role/完整资源终态取#1911/#5终包。Interface/Workers保原值不编辑不输出；完整WARP/其他出站/创建删除复制/网络效果仍后继。必要current/catalog同产品PR，旧成果不重验、独立owner和全部指定保全保持。
+
 稳定 SUPERVISOR已在root自有原服务完成同Role接管、前任最新自然终态核验及精确归档；接续与退出重叠见[#1403](https://github.com/wcyws/xui/issues/1403)。[#1907](https://github.com/wcyws/xui/issues/1907)按[用户纠偏](../archive/2026-10-08_USER_HANDOFF_CORRECTION.md)恢复继任自动核前任自然终态→接管→归档，不强制准备turn先结束；具体操作只取WORKFLOW。继任沿原无人值守授权继续规划并实际执行下一紧密产品周期，不为本次纠偏重演交接或另开治理周期。旧#1903/#1905及已交入站Role/资源已收口，accepted Role不唤醒，旧停令不覆盖当前任务。
 
 [#1905已有Freedom/Blackhole出站表单](../pm/PM16/workers/outbound-direct-form.md#pm-独立验收与交付)已交付：已有Freedom四常用成员和完整fragment/noises typed成员、Blackhole显式none/http已接原local→Save→同DB/key新进程新浏览器全实际控件回读→Compile，并经PM独立正常生产全字段亲验通过。唯一产品PR、PM/Worker自然归档及全部本题资源/Git已收口，精确证据取#1905/#5。不重验旧入站/SOCKS/HTTP/SQL500/TLS/SSH/VM矩阵；final_rules保原JSON，Freedom Compile不冒称Core接受。其他协议/stream/Profile/创建删除复制/网络效果仍按后继事实选题，永久owner、独立任务与指定保全保持。

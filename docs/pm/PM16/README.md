@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 本任能力：已有 Freedom / Blackhole 出站表单 #1905
+## 本任能力：已有 WireGuard 出站已消费字段表单 #1911
+
+integrating `PM16-1911`，永久领域owner `PM16` 直属稳定 `SUPERVISOR`，任务 [#1911](https://github.com/wcyws/xui/issues/1911)，tracking [#5](https://github.com/wcyws/xui/issues/5)。已有WireGuard的private_key、addresses、ordered peers(endpoint/public_key/pre_shared_key)、原[]byte Base64 reserved和mtu表单沿当前local/原Save/同DB-key新Controller新浏览器实际全控件回读/Compile；具体交互/精确路径/随交材料与PM亲验取 [任务v1](workers/outbound-wireguard-form.md)，步骤取 [PLAN](PLAN.md)。Interface/Workers保持原值、不编辑且原renderer不输出；完整OutboundEditor/WARP向导及隧道效果仍后继。
+
+五组表单已接同一local与原formsEditKey；十个原编辑器和WireGuard共十一表单，Submit含no-op相互失效。PM独立读完整diff/provider-consumer/source与输入断言，正常production embedded SPA/14 migrations/全新SQLite全部五组原Save、同DB/key新Controller新浏览器十一实际输入回读/Compile、空endpoint原失败与同表单显式纠正通过。31全表/schema快照证明Cancel/no-op/Submit/读取/Compile零写，三次Save仅目标Draft，其他Node/Draft/协议arm/身份BindingA-B/非零账本历史Task-revision-applied保持。秘密摘要与password控件隐藏；normal polling、预备invalid-key/sentinel隔离及typed规范化边界见 [独立验收](workers/outbound-wireguard-form.md#pm-独立验收与交付)。唯一Worker已独立accept；精确唯一PR/自然final/archive/Git与全部资源终态只取#1911/#5终包，原PM树留Supervisor。旧成果不重验、accepted不唤醒、独立owner与STATUS保全不接管。
+
+## 已交已有 Freedom / Blackhole 出站表单 #1905
 
 integrating `PM16-1905` 直属稳定 SUPERVISOR，任务 [#1905](https://github.com/wcyws/xui/issues/1905)，tracking [#5](https://github.com/wcyws/xui/issues/5)。用户明确选 current local 已有 Freedom/Blackhole，编辑 Freedom 常用四成员及完整 fragment/noises typed 成员、Blackhole 显式 response.type none/http，沿原 Submit/local → Save → 同 DB/key 新进程新浏览器页面实际全控件回读 → Compile。完整行为、精确路径和随交可运行材料见 [唯一任务](workers/outbound-direct-form.md)，步骤取 [PLAN](PLAN.md)，固定源码取舍取 [Reference](REFERENCE_NOTES.md)。
 

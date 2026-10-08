@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 WireGuard 出站已消费字段表单 #1911
+
+PM实读固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/wireguard.go` 全文，3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/schemas/protocols/outbound/wireguard.ts`、`frontend/src/pages/xray/outbounds/protocols/wireguard.tsx` 全文；共享git对象只读。实际文件size/SHA256与采用/拒绝入口在本题local `reference-read.json`，Worker自己实读适用源。
+
+采用地址/peer/secret分组、稳定有序peer行与逗号分隔十进制reserved输入。XUI地址仍逐行原样string，成员Keep/Set/Unset、列表Keep/Use/Unset、不seed/trim；私钥及PSK摘要/password隐藏。Go reserved原[]byte在typed保存和当前renderer最终JSON均是Base64 string，不能照搬面板numeric-array wire；Set空或三0..255字节编码回原wire，Keep保原表示。MTU沿精确signed int32，仅输入表示由表单检查。
+
+拒绝Core和面板默认地址/MTU/AllowedIPs、密钥生成、psk/pubKey别名、KeepAlive/DomainStrategy/noKernelTun/remoteDNS及普通JS数字重建。现XUI builder只管必要文本/列表、reserved空或三bytes、MTU/Workers非负，不复制完整Core密钥/CIDR/endpoint校验。Interface/Workers保中性模型值、不编辑不输出、不映射runtime tun。完整交互和最小Save/同DB-key新进程新浏览器实际控件回读/Compile取 [任务](workers/outbound-wireguard-form.md)，不声称完整WARP、Core接受或隧道效果；local词法与原typedDB/omitempty规范化分开。
+
 ## 已有 Freedom / Blackhole 出站表单 #1905
 
 PM实核共享只读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读Core `infra/conf/blackhole.go`全文、`freedom.go`前210行字段/Build及Noise的delay/applyTo；面板outbound freedom/blackhole schemas与两个协议表单的常用、fragment/noises和显式response布局。六文件工作字节同固定commit，size/SHA256取本题 `.local/outbound-direct-form/reference-read.json`，共享Reference保持只读，Worker自行实读适用源码。

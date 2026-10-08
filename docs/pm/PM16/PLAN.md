@@ -1,12 +1,9 @@
-# 已有 Freedom / Blackhole 出站表单 — #1905
+# 已有 WireGuard 出站已消费字段表单 — #1911
 
-本任唯一结果和完整 v1 合同见 [任务](workers/outbound-direct-form.md)，固定 Reference 取 [实读取舍](REFERENCE_NOTES.md)。provider已闭合，Freedom nested presence/稳定noises行与全新旧表单失效需要共同验证；原 Submit/Save/同库新进程新页面全实际控件回读/Compile为能力边界。
+本任唯一结果与合同取 [任务v1](workers/outbound-wireguard-form.md)。真实provider与新consumer已闭合；PM已独立完成正常production亲验与全部十一表单公共失效验证，最小证明见任务独立验收。列表/bytes/secret与原表单失效共同验证，原local/Save/同DB-key新进程新浏览器实际全控件回读/Compile为边界。
 
-1. PM核自有root环境、实际持久thread/非空turn/Sol-max/never-full、assigned唯一branch/clean基线与列表，fresh Git/GitHub排重并读canonical/完整适用catalog/provider/Reference；首次status回SUPERVISOR。
-2. 在本树冻结完整合同和Worker随交运行入口/输入/断言/资源范围，scope checkpoint后创建唯一Sol-xhigh detached正式Worker，核真实首turn/config/持久列表并落原Issue/tracking；无阶段审批。
-3. Worker小步验证提交并随交可运行材料、首次真实集成checkpoint；PM维护单写必要current/catalog，独立读完整diff/真实provider-consumer及source输入断言，亲跑全新PM run的正常embedded SPA/production migrations/SQLite两协议全部新控件、原Save、同DB/key新进程新页面全部实际控件回读、Compile和一次Blackhole原失败纠正。
-4. 必要公共组件/页面/受影响测试、typecheck/正常build完成后能力checkpoint；唯一产品文档PR exact-head review/merge，原Issue/tracking、Worker独立accept/自然final/精确archive原cwd列表、完整原树逐项size/digest/rawsymlink/Gitbundle保全后干净detached树回收。精确结果与资源入口落#1905/#5和本题local终包，不预写未来完成。
+1. 核实际环境/持久thread-turn/config/assigned分支基线/list，完整读规定current/catalog/provider/Reference，首次status回SUPERVISOR；冻结具体交互、Worker随交材料与PM亲验路径，scope checkpoint后创建唯一默认Sol-high detached正式Worker，核实际首turn/config/list并落#1911/#5。
+2. Worker实现/接线、小步验证提交、首次真实集成checkpoint、随交可运行材料。PM单写必要current/catalog；独立读完整diff/provider-consumer/source输入断言，亲跑全新正常embedded SPA/production migrations/SQLite全部新控件→原Save→同DB/key新进程新浏览器实际回读→原Compile及一次原builder失败显式纠正。
+3. 证据足够后能力checkpoint，唯一产品与必要文档PR exact-head review/merge；原Issue/tracking、Worker独立accept/自然final/精确archive原cwd列表、完整原路径size/digest/rawsymlink/Gitbundle保全后正常回收干净detached树。
 
-完整能力及尾项后PM delivered/自然final，完整原树交Supervisor保全回收，本届到界不追加非紧密目标。旧#1903及已交入站/SSH/VM合同证明继续取原任务，不重跑旧矩阵、不唤醒accepted Role或触碰指定旧保全。
-
-产品和完整材料已交回；PM独立公共组件/页面/受影响共享回归/typecheck、正常build与新生产全字段保存/同库新进程新浏览器22实际控件回读/Compile及Blackhole原失败纠正已通过，取[独立验收](workers/outbound-direct-form.md#pm-独立验收与交付)。剩余精确PR/Role/资源管理事实只取#1905终包。
+整个能力与尾项才PM delivered/自然final，原PM树留Supervisor保全。本届不追加WARP向导/其他协议/advanced/创建删除复制/网络效果；旧成果不重验、accepted不恢复、独立owner与指定保全不接管。精确启动/验收/生命周期取#1911/#5及local终包，不预写未来完成。
