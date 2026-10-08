@@ -77,3 +77,47 @@ Worker 小步提交已验证功能、完整实现及必要可运行材料后 del
 ## Worker 本人证据
 
 由唯一正式 Worker 在此追加；PM 合同正文归 PM。
+
+
+### WORKER-PM16-1955 本人实现与实跑证据（2026-10-09）
+
+本人唯一正式 Worker，直属 PM16-1955；assigned `/work/xui/.worktrees/worker-pm16-inbound-combination-1955`，未使用辅助 agent、未创建 branch/PR。首次从 clean detached `3dcc7769c5f2e5089a4511b5f63cda6ea6bff737` 启动。实际非空 thread `01a11c89-149d-7b73-8f4c-e08eb68bc420` / turn `01a11c89-1562-7892-bc84-50c1decc62a6`；root HOME=/root、CODEX_HOME=/root/.codex 原服务；gpt-6.1-sol/high、never/danger-full-access、paused0。本人原生 metadata、turn/list、持久 list、当前 Role startup status 及本人 rollout 的实际 turn_context 分别保存在 [inbound-combination-form 启动证据](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/start-status.json)、[metadata](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/native-metadata.json)、[turn](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/native-turn.json)、[持久列表](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/native-list.json)、[实际配置](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/native-config.json)。原服务 socket `/root/.codex/app-server-control/app-server-control.sock`，启动及收尾 CLI/app-server 均 `0.161.0`，[版本](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/app-server-version.json)。未升档或换 thread。
+
+本人完整沿 README→USER_REQUIREMENTS/DELIVERY→合同 v1 读取，复用不变规则；读取本题 PM16 README/PLAN、WEB workspace/production、PRODUCT 适用产品/P0/身份/中心保存/内部凭据/非目标、ARCHITECTURE 生成链与方向。完整适用 C29-F04/F05、C12-F08/F09、C14-F03、C15-F02、C17-F02 与直接 edges 已读，CSV/MD 对齐结果在 [catalog-equality](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/catalog-equality.json)（C14-F03 task 等价相对链接例外与合同一致）。依当前 user 明确授权 fetch/read 原唯一 branch 的 PM docs-only `8bfa1b066f781b669f4cf4409034333fafd89596` 本题增量，无冲突 cherry-pick 为 `5433579bb2ecfd158b4931666a7843876aeb4703`，已 ack `pm16-1955-current-v1-8bfa1b06` handled；[增量](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/current-v1.diff)。正文/current/catalog 仍归 PM，Worker 仅追加本节。
+
+本人实际读取 provider/consumer：BasicEditor/fields 与 XrayPage 的 `editGroup/formsEditKey`、existing XHTTP/WS/gRPC/TLS/REALITY 控件及两生成 guard；`internal/controller/drafts/preview.go` 的 Enabled Binding/GlobalClient 投影、`internal/xraymodel/inbound/vless.go`、transport/security validation 和 `internal/xraymodel/compiler/inbounds.go` 的原 transport/security renderer。中心 Save typed Document 与原 Compile 的 provider 边界保持。
+
+本人实际 Reference 源码：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/inbounds/form/InboundFormModal.tsx`（newStreamSlice/onNetworkChange/两 selectors）、`useSecurityActions.ts`（onSecurityChange）；Core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_internet.go`（TransportProtocol.Build/StreamConfig.Build/security/对应 transport 消费）。本人文件 digest/读取范围/取舍见 [reference-read](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/reference-read.json)。采用显式两轴及已知 arm 切换；XUI 只按最终相对打开值的改变建一个空 matching arm。拒绝参考默认值、certificate 代选、自动 ShortID/keypair/SpiderX、额外 transports 和直接 wire JSON；未复制 Reference 代码。
+
+小步提交：`45e3c0c79b2833ef0fc31dcf007eba2c70348113` 增原 Basic 同一次 Submit 两轴与基础/协议参数；`551ee72cc040755bec907b20d1342cf70cf1e60e` 证明局部保真、共同生命周期与两生成 guard。Worker 产品仅 BasicEditor.tsx/inboundBasicFields.ts，两公共组件测试；已有 Page 接线和样式足够，没有改其他 helper、Page、package/deps/Go/API/schema/ClientsPage，没有业务代码删除。PM carry commit 独立列明，不冒作 Worker 产品提交。
+
+公共行为 RED→GREEN：安装原 lockfile 依赖后，真实 RED 为原 Basic 无 `Inbound transport` 控件，[red-basic](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/red-basic.log)；随后 GREEN。最后实际命令及结果：
+
+```sh
+npm --prefix web run typecheck
+node web/tests/InboundBasicEditor.component.test.mjs
+XUI_COMBINATION_ONLY=1 node web/tests/XrayPage.component.test.mjs
+node --check .local/inbound-combination-form/source/browser.mjs
+/work/xui/.local/role-mailbox/venv/bin/python -m py_compile .local/inbound-combination-form/source/run.py .local/inbound-combination-form/source/snapshot.py
+git diff --check
+```
+
+均退出 0；[typecheck](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/typecheck-02.log)、[Basic](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/basic-final.log)、[Page 本题模式](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/page-final.log)。Basic 覆盖四 transport / 三 security 空 matching shape、unknown/数值 token/presence/邻接及协议保持、单侧不改另一组、切出返回 byte-exact、Cancel、WS+REALITY 本次改变禁 Submit/显式纠正、既有不变组合可改基础、坏组保基础/协议、HY2 不暴露组合、提示不泄露原敏感值。Page 的 HTTP 模拟覆盖 19 原公共入口含 no-op 的双向失效、相关文本/目标/Node/API/pending/Save/reload/restore、core/raw 独立、Save 失败保 local、两生成请求 abort/迟到不写；不重跑旧全字段/网络矩阵。
+
+唯一最小 source 入口 [README](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/source/README.md)，[run.py](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/source/run.py)、[browser.mjs](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/source/browser.mjs)、[actual form-input](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/source/form-input.json)、[独立 literal expected](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/source/expected.json)、[snapshot adapter](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/source/snapshot.py)。只读复用合同稳定1953入口/父1946 runner和全表 oracle/1951 seed，必要 adapted seed 为 [本次 seed.go](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/run/worker-04/source/seed.go)，由 run.py 的适配产生。原资源未复制/解包/重打；本题 source、输入、结果、cache/temp 均 assigned local，normal ignored build 按原脚本。source 与 adapted seed 的独立 hash 清单在 [delivery-source-sha256](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/delivery-source-sha256.json)；每 run 同时记录原 parent、stable adapter、build、source、持久 key/binary hashes。
+
+实跑完整 production 命令（本次已占用 root；亲验用各自 unused run-root）：
+
+```sh
+/work/xui/.local/role-mailbox/venv/bin/python .local/inbound-combination-form/source/run.py --repo "$PWD" --run-root "$PWD/.local/inbound-combination-form/run/worker-04"
+```
+
+[production-04](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/production-04.log) 退出 0；构建/seed/三 browser/三 shutdown assertion 均 0，[summary](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/run/worker-04/summary.json)、[cleanup](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/run/worker-04/cleanup.json)，无 failure.json。构建 product HEAD `551ee72cc040755bec907b20d1342cf70cf1e60e`，之后仅本节证据。normal production embedded SPA、当前14 migrations、新 SQLite/同持久 key、三正常 Controller/三新 browser；正常 polling 保持，encrypted invalid SSH key 在 TCP 前拒绝，sentinel 零连接，三 Controller 正常退出 0。
+
+原 Basic 同次填原四基础字段/decryption/flow 与 raw+none→WS+TLS，现 WS/TLS/certificate 控件明确补齐，原 Save；新 Controller/browser 实际读回两 Kind/四基础/协议/WS/TLS/certificate 控件再 Compile。随后只 transport→gRPC，现 gRPC 补齐，整组 TLS 保真；只 security→REALITY，现 REALITY 服务端字段补齐，整组 gRPC 保真；每次原 Save/Compile。第三 Controller/browser 实际 Kind/gRPC/REALITY 控件回读/Compile。真实 UUID/CoreEmail/stat/client/binding maps/trace 全量保持，其他完整配置与 maps/validation/outputs 均以原 baseline+独立 literal 比较；目标 tag/default routing 合法变更，原 unreachable-outbound warning 保持原语义。
+
+每转换 Submit 与匹配表单补齐后的 Save 前 Compile 均仍是旧保存产物，共12次原 Compile 全量比对。summary 内25个 pure+3个 Save，再加三正常 shutdown pure：28个纯操作/退出全 schema/14表比较零变化；三 Save 仅目标 Document/draft_version/updated_at，版本 `2→3→4→5`，created/applied/身份/Binding/internal service/独立非零 A-B policies/lifetime/cycle/contribution/其他所有行保持。[实际控件回读](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/run/worker-04/actual-control-readbacks.json)、[snapshots](/work/xui/.worktrees/worker-pm16-inbound-combination-1955/.local/inbound-combination-form/run/worker-04/snapshots)、原 local expected/provider-normalized expected、完整 HTTP/Compile 均在该 run；没有 textarea/direct DB 写成功目标变化。准备种子只准备原已有状态。
+
+边界分别列明：公共 HTTP 模拟证明生命周期/Save failure/两生成 guard；production 证明 UI/local/中心持久/原 Compile，无 SQL500/Core/SSH/网络/Push 新矩阵。prepared identities/Bindings/非零历史不是创建/Binding/Bootstrap 证明。TLS cert/key 是明确示例 Node 路径，未创建/检查/分发；REALITY key 是披露的 synthetic compile 输入，不声明有效生成或运行连通性；Target/SNI 也是示例。原 Compile 不等于所有 Core 值合法或已应用。local unknown/presence/数值词法保真与 typed Document decoder 的 unknown/null/zero 规范化、renderer 的 nil/zero/omitempty/defaults 分别证明，不混称一致。worker-01/02/03 的 runner 断言依次纠正 lossless 比较、Save比较模式/命名及 Save 后 typed 基线，失败均保留 failure.json；所有进程已清理，最终以 worker-04 完整结果为准。
+
+首次真实集成 checkpoint 已沿原 mailbox 报 PM，继续完成未等待审批；最终只报告 Worker delivered，不代表 PM 独立验收、合并或 lifecycle 收口。
