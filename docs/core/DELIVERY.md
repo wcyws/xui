@@ -65,7 +65,7 @@ Supervisor/PM 提示链接 Zcode 对应职责。不要复制整套规则、全�
 - 自然 completed 且已返回结果进入验收/收口，不恢复重做。报告先到按[空闲与唤醒](#空闲等待与唤醒)区分短等收尾与普通等待；具体收口顺序见[操作](CODEX_ROLE_WORKFLOW.md#收口与自动交接)。额度/token/usage-limit 时先按下方区分原链恢复与账号切换，Git与成果保留见 [GITHUB](GITHUB.md#分支生命周期与回收)。
 - 所有Role的防漂移触发与交接要求取下节；Supervisor在自己的[route](../routes/SUPERVISOR.md#持续推进与交接)执行。
 
-日常收口用[close](CODEX_ROLE_WORKFLOW.md#收口与自动交接)，继任核原包后用[finish-handoff](CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)；资源保全按GITHUB执行。业务裁决归原owner，机械尾项不再由每届Role重写脚本。任务/验收证据取原Issue与终包，绑定/消息处理取消息箱，运行/归档取原生服务，资源取[GITHUB保全回执](GITHUB.md#资源保全与引用)；各自只证明自己的事实，启动提示和上级报告保留入口，不复制成另一份权威。
+日常收口用[close](CODEX_ROLE_WORKFLOW.md#收口与自动交接)，继任核原包后用[finish-handoff](CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)；资源保全按GITHUB执行。业务裁决归原owner，机械尾项不再由每届Role重写脚本。任务/验收证据取原Issue与终包，绑定/消息处理取消息箱，运行/归档取原生服务，资源取[GITHUB保全入口](GITHUB.md#资源保全与引用)；各自只证明自己的事实，启动提示和上级报告保留入口，不复制成另一份权威。
 
 ### Role 的防漂移与交接
 
