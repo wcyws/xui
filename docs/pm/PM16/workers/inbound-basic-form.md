@@ -75,3 +75,7 @@ PM实际独立终验 PASS：正常 `web/build-production.sh` 构建Controller并
 ## 后继 Hysteria 表单消费
 
 [#1867](hysteria-inbound-form.md#pm-独立验收与交付)在同一local `texts.inbounds`增加已有Hysteria2/Hysteria timeout与完整Masquerade八字段，实际Version只读、对象/成员presence与数字token保持。原本表单/JSON/history/restore/Diff和原Save/Compile/显式Push不改；PM独立新生产SPA/SQLite的新表单保存/失败保输入/同库重开/Compile与一条原网页Push→真实HTTP3 status/header/body和原合法/错误身份新连接通过。原合同/ownership与历史证据保持，专用认证/TLS/Profile/文件分发/出站仍后继。
+
+## 原 Basic 的 VLESS 协议参数 consumer #1953
+
+[#1953](inbound-vless-protocol-form.md)在原目标/打开/取消/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local。普通 protocol_config 两 string Keep/Set/Unset/敏感摘要与 password 复用现控件，非对象/absent 保原 JSON且原基础仍可用，Hysteria2 保持；原 editGroup/formsEditKey/相关目标文本与两生成 guard 沿用。原 Save/同 DB-key 新 Controller/new browser 两实际控件回读/原 Compile 投影真实中心身份，flow用于实际绑定用户，UUID/stat/Binding/A-B历史保持；原 renderer 省略空值且 Compile 不校验全部 Core 取值。完整本题材料/独立验收与剩余边界取新任务，原 #1855 四字段/网络证明不扩，不恢复本旧任务的完整资源备份指令。

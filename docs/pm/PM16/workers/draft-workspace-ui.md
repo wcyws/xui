@@ -181,3 +181,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 两种 P0 入站本地创建 consumer #1951
 
 [#1951](inbound-create-form.md#pm-独立验收与交付)已接 C29-F04/F05 同源 consumer：显式两协议/tag/port、VLESS 四 transport/适用三 security/decryption/optional flow，HY2 固定两版本2/Hysteria/TLS，首空闲 inbound-n 与最小 matching arms 尾追加→现表单→原 Save/同 DB-key 新 Controller/new browser 实际控件回读→现 Clients 显式已有 GlobalClient Binding→原 Compile/明确路由。新入口复用原 editGroup/formsEditKey/所有入口含 no-op/两生成 guard，不写 ClientRefs 或身份副本。PM 独立 normalproduction/14 migrations/新 SQLite 亲验五 UI 目标、十二控件记录、两 Binding 及真实身份 maps-trace-routing/duplicate 纠正通过，全表区分 pure/Draft Save/Binding Save；完整 source/输入与准备边界取该任务。只闭合本创建 consumer，不扩本旧 workspace 应用证明、C12-F01/出站内部身份/Relay/Profile/删除复制/Go-API-schema-依赖/Core 网络/Push 或永久 owner。
+
+## 原 Basic 已有 VLESS 协议参数 consumer #1953
+
+[#1953](inbound-vless-protocol-form.md)复用当前 texts.inbounds/outbounds→原 Basic 已有目标/四基础字段+decryption/flow→同一 editGroup/formsEditKey→原 Save/同 DB-key 新 Controller/new browser 两实际控件回读→原 Compile。仅目标普通 protocol_config 两 string Keep/Set/Unset，不 trim/seed/清 unknown/null，非对象组不可编辑但原基础可用，敏感输入隐藏；相关原文本/目标/pending/Node/API/重读恢复/no-op Submit/两生成 guard 直接复用。真实中心 Client/Binding 决定 UUID/stat/CoreEmail/maps，flow用于每个实际绑定用户，不进 Document 第二身份源。原 Compile 只读保存值、空值由 renderer 省略，不证明全部 Core 取值合法；完整输入/随交 source/PM 亲验与全表最小边界见本题任务，无原 workspace 历史证明扩展或网络 Push 声明。
