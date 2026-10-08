@@ -1,5 +1,16 @@
 # PM16 表单 Reference
 
+## 两种 P0 入站本地创建 #1951
+
+PM16-1951 本人于 2026-10-08 实读并逐文件核字节属于指定 commit，证据 `.local/inbound-create-form/reference-read.json`。
+
+- 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/pages/inbounds/form/InboundFormModal.tsx` 的 buildAddModeValues/newStreamSlice、protocol watcher、saveValues/协议选项，`frontend/src/lib/xray/inbound-defaults.ts` 的 VLESS/HY2/client factories。采用显式新增、协议/传输/安全分层、现有表单；拒绝默认VLESS/随机端口/自动tag/用户凭据、运行参数、HY2随机mask/证书及最终wire/API保存。
+- Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`infra/conf/vless.go`完整 inbound Build/decryption/flow 与 `infra/conf/hysteria.go` server Build/version/clients。decryption是独立协议配置，用户明确输入（可填none）；flow可选。Core接受性与当前XUI原样typed渲染分开，不宣称任意字段运行兼容。HY2版本固定2、auth由中心Client/Binding投影，不能用transport.Auth/UUID替代。
+- XUI亲读 typed Document.InboundConfig、两builder、ValidateInboundCombination、preview.projectInbound、现编辑控件和ClientsPage.BindingEditor：空matching arm可接原表单，首个空闲node-scoped inbound-n稳定ID沿已交出站做法；不调用seed Mode=auto/timeout60的CreateTransport。none不造arm，TLS/Reality仅空对象。新建不写ClientRefs/身份/内部service凭据，只读现保存/Binding/Compile生成链。
+
+未复制外部代码，不改共享Reference；Worker仍须本人实读记录采用取舍。完整最小结构和证明边界只在 [合同](workers/inbound-create-form.md)。
+
+
 ## 六种非 Relay 出站本地创建 #1946
 
 PM16-1946 本人于 2026-10-08 实读并核源码字节对应固定 commit，证明入口 `.local/outbound-create-form/provider-reference-proof.json`。
