@@ -153,6 +153,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	services := httpapi.Services{
 		InboundCopier:           templates.NewInboundCopier(transactor, draftRepository, clientRepository),
+		OutboundCopier:          templates.NewOutboundCopier(transactor, draftRepository),
 		RealityKeyPairGenerator: security.GenerateRealityKeyPair,
 		RealityShortIDGenerator: security.GenerateRealityShortID,
 		NodeTrafficReader:       nodeTraffic,

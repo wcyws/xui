@@ -121,6 +121,8 @@
 
 ## 当前领域合同
 
+- [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)复用原同tx `copyDraftTx`：纯GetTx读取最新保存源/目标，原PatchService仅接完整目标Outbounds列表→原GetTx/SaveTx。一次WithTx只改目标Document/version+1/UpdatedAt，缺行不初始化；源及其他组/applied/身份Binding/账本保持。无新provider或standalone保存责任变化，中心保存后仍由原控件独立Save/重开/Compile消费。
+
 - [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)增加 `SaveTx(ctx,tx,Draft)`复用原编码/三列UPDATE/readback，只用显式tx。F06在同一事务通过窄adapter调用原F02（GetOrCreate委派GetTx、Save委派SaveTx），缺保存行不创建，Version仍由F02加1。原standalone Save/Patch事务与错误合同保持；Copy独有Draft+Binding原子边界不扩为全局CAS，Profile缺provider保持真实失败。
 
 - 中心服务持久保存Node配置与修订，UI缓存不是唯一来源；保存返回已保存内容/标识但不更改节点运行配置。

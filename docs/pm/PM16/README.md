@@ -333,6 +333,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
+[#1965保存源跨节点出站Copy](../PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)接C29-F04/F06附属 `CrossNodeOutboundCopyEditor` 和真实 `copyOutbound`。六非Relay保存源、另Node/新tag及非空dependency/dialer各显式目标ID，一次中心保存目标；保源未保存local，失败保参数，秘密隐藏，成功显式链接原目标控件独立Save/同DB-key重开/Compile与目标入站路由。PM已独立normalproduction六复制及最小引用冲突/保存失败亲验；完整输入、保全边界与限制取任务。原local Copy/表单保持，无自动Save源/Push/路由或默认Freedom补入；canonical排序可能改变隐式默认出口，六类单值子集与历史集合缺口分列，完整C29/Template/Relay不据此完成。
+
 [#1852 独立 Node 解绑](../PM04/workers/client-unassign-workspace.md#pm独立验收与交付)由integrating PM04接通C29-F08实际Client/Node/持久Binding确认与bodyless DELETE；取消和真实SQL失败保identity/Binding/B输入，成功仅清该关联展示、保全局身份/其他Node和原assign，不自动Push/重试。正常嵌入SPA/SQLite重开、原Compiler和两真实Core已验：原显式Push前目标旧认证可用，成功后拒绝，另一Node同身份仍可用。永久PM16 owner不变，唯一产品/Worker/资源终态取1852/tracking830；partial及完整Clients仍缺。
 
 [#1835 全局 Client 删除](../PM04/workers/client-delete-workspace.md)接入同一 `/clients` 的真实身份确认与 bodyless DELETE：同库原子移除身份及全部独立 Binding，回真实受影响节点含disabled；缺失404，失败保目标/输入且事务不半删。其他身份/Binding、Draft、A/B和全部历史保留；成功只表示中心删除/本次未Push，原Compiler与用户显式Push消费后续保存状态。PM04已独立亲验正常嵌入SPA/SQLite真实失败保全、同库重开及原显式Push前可用后拒绝且其他身份可用；证据与隔离system-manager边界见任务。PM04负责共享集成和唯一产品/Worker收口，永久owner不变，不计完整C29-F08；精确生命周期取1835/tracking830。

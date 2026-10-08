@@ -163,6 +163,24 @@ try {
   assert.equal(calls.slice(beforeCrossCopy).filter(([, options]) => options.method === 'PATCH').length, 0);
   assert.ok(renderer.root.findAllByType('a').some(n => n.props.href === '/nodes/copy-target/xray'));
   await click('Cancel cross-node copy');await edit('inbounds', savedText);globalThis.fetch = pageFetch;
+  const beforeOutboundText=area('outbounds').props.value;
+  const localOutboundMarker=beforeOutboundText.replace('direct','unsaved-outbound-marker');
+  await edit('outbounds',localOutboundMarker);
+  globalThis.fetch=async(url,options)=>{
+    if(url==='/api/v1/nodes')return response(envelope([...nodes,{...nodes[0],id:'copy-target'}]));
+    if(url==='/api/v1/nodes/copy-target/draft')return response(envelope({draft:copyTarget,node_clients:[]}));
+    if(url.endsWith('/outbounds/ob-a/copy')){
+      assert.deepEqual(JSON.parse(options.body),{target_node_id:'copy-target',tag:'page-outbound',dependency_outbound_id:'',dialer_proxy_outbound_id:''});
+      return response(envelope({draft:copyTarget,outbound_id:'outbound-1'}));
+    }
+    return pageFetch(url,options);
+  };
+  await click('Copy saved outbound to another node');
+  await crossChange('Saved outbound copy source','ob-a');await crossChange('Cross-node outbound copy target','copy-target');await crossChange('Cross-node outbound copied tag','page-outbound');
+  await click('Copy and save outbound to target');
+  assert.equal(area('outbounds').props.value,localOutboundMarker);
+  await click('Cancel cross-node outbound copy');await edit('outbounds',beforeOutboundText);globalThis.fetch=pageFetch;
+
 
   const basicControl = (label) => renderer.root.find((entry) => ['input', 'select'].includes(entry.type) && entry.props['aria-label'] === label);
   const basicChange = async (label, value) => { await act(async () => { basicControl(label).props.onChange({ target: { value } }); }); };

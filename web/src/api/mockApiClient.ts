@@ -30,7 +30,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -194,6 +194,7 @@ class MockApiClient implements ApiClient {
 
   listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>> { return unavailableApiClient.listRevisions(nodeId); }
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>> { return unavailableApiClient.restoreDraft(nodeId, revisionId); }
+  copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailableApiClient.copyOutbound(sourceNodeId, outboundId, input); }
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailableApiClient.copyInbound(sourceNodeId, inboundId, input); }
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');

@@ -97,6 +97,8 @@
 
 ## 当前领域合同
 
+- [#1965 C13-F01六类单值子集](../PM15/workers/cross-node-outbound-copy.md)实现 `CreateOutbound(nodeID,CreateInput)(OutboundConfig,error)`：完整深复制neutral、advanced和七typed arms，只覆写明确ID/tag/dependency/dialer；实际源仅Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard。集合ID/tag保留检查与显式目标引用属于C08-F07，原builder/renderer不变。历史节点默认Freedom集合意图尚未实现，由PM05及相应节点集合caller接续；本子集不取消该意图，不补Freedom/重排/自动路由或保证隐式默认出口。VLESS/Relay及planned C20-F05消费未交。
+
 - [#1962 C12-F01](../PM15/workers/cross-node-inbound-copy.md)实现 `inbound.CreateInbound(nodeID,CreateInput)(InboundConfig,error)`纯值完整两P0 carrier：深复制可变transport/security/advanced/RawMessage/Profile与UI引用，只覆写明确ID/tag/port/default outbound；空tag从ID稳定生成。依赖ir/transport/security/advanced，不import controller；PM15适配到唯一持久Draft。现builder/compiler不变，Profile引用保留不意味着provider存在，其他计划caller不冒称接通。
 
 - C11-F04 聚合包含同次 `ir.NodeIR`、`[]inbound.InboundIR`、`[]outbound.OutboundIR` 与 warnings/validation 信息，交给 PM06 渲染；不携带 Node A/B Slot产品选择。精确签名与输入来源已在 [C11-F04](workers/C11-F04.md) 冻结。
@@ -127,7 +129,7 @@ PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`�
 
 [#1865 Hysteria2 入站 masquerade](../PM06/workers/hysteria-inbound-masquerade.md)扩充原 Hysteria arm，C12-F10 在同次 typed 生成中复制 arm/对象/scalar pointers/headers，并将八字段完整交 C17-F02。BuildNodeIR 原持久来源与 PM04 身份/Binding 投影保持；同库 Save/重开/Compile 已证明 final JSON/maps/Trace，PM06 独立原网页 Push/官方 Core HTTP3与合法身份隧道终验通过。永久 PM05 owner 不变，文件目录/TLS/上游为披露的运行前提。
 
-仍未闭合：真实 Profile 来源、Agent 同源 API 配置传写及完整 Push/Apply/运行确认。当前编译预览不保存 Draft、不产生节点应用成功。C11-F06、C12-F01–F06、C13-F01–F04 的未实现规划继续保留在本页 Function 索引与 catalog；没有实现不等于规划失效，本轮不启动开发。无 workaround。
+仍未闭合：真实 Profile 来源、Agent 同源 API 配置传写及完整 Push/Apply/运行确认。当前编译预览不保存 Draft、不产生节点应用成功。C12-F01已交两P0完整单值子集；C13-F01已交上述六非Relay完整单值子集，历史默认Freedom集合意图仍缺。C11-F06、C12-F02–F06、C13-F02–F04及未接caller规划继续保留在本页 Function 索引与 catalog；没有实现不等于规划失效，本轮不启动开发。无 workaround。
 
 Zcode 协议见 [ZCODE_COLLABORATION](../../core/ZCODE_COLLABORATION.md)；自然调度/收口时 fresh 核验并向 Supervisor 回执，动态队列不保存在本页。[#291/#1265 已验收的 mirror 证据](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)仅为既有编译样例来源，不是待接任务或新产品交付。
 

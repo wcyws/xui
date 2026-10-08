@@ -97,3 +97,7 @@ PM 本人完整审 `8e924a42` 五产品路径、`848f6644` 保真证据与 Worke
 typecheck、本题 Copy公共六协议/全部成员-null-unknown-number token/ID/显式tag/shape/Cancel及本题 Page公共二十原入口含no-op双向失效/两 REALITY abort迟到guard/独立编辑/Save失败保local全部本人exit0。Page与Save失败仅HTTP模拟；production未做 SQL-fault/Core/网络/SSH-Push或旧全字段矩阵。prepared源/例证上游与合成key、原invalid-key sentinel保持正常polling但先于TCP拒绝；local词法保真、原typedDB零值/unknown/null/全arm规范化和renderer省略/default/sorting/fingerprint/trace分列，不冒称Core全部值或认证合法。无获准未完债。
 
 必要 Worker [原结果和读取证据](/work/xui/.worktrees/pm16-outbound-copy-1957/.local/outbound-copy-form/worker-evidence/README.md) 已逐hash保全；新source只取上述唯一入口，DB/key/binary/cache/profile可回收，无全树ignored/Gitadmin/native全历史备份。产品与必要current/catalog同 [唯一产品 PR #1958](https://github.com/wcyws/xui/pull/1958)；准确PR head/独立验收合并、Issue/#5/Worker最新自然final-close-fresh精确archive/Git及必要资源终态只取原Issue和role-mailbox，不预写未来终态。PM全部尾项闭合才delivered/立即自然final，PM原树/local branch留Supervisor。
+
+## 后继保存源跨节点出站Copy #1965
+
+[#1965](../../PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)新增保存 `view.draft` 六非Relay源的附属中心保存命令及显式目标引用，保源local并由原目标表单独立Save/重开/Compile；本旧local Copy/workspace合同与历史证明保持。新入口、完整typed保全/默认Freedom集合缺口及本题独立生产证明只取新任务，不扩大旧网络/表单矩阵。

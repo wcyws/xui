@@ -776,6 +776,19 @@ try {
   const failedCopy=await restApiClient.copyInbound('source','inbound',copyInput);
   assert.equal(failedCopy.error.code,'CONFLICT');assert.equal(failedCopy.error.requestId,'copy-conflict');assert.equal(calls.length,1);
   for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.copyInbound('source','inbound',copyInput)).ok,false);
+  const outboundInput = { target_node_id: draft.node_id, tag: ' exact tag ', dependency_outbound_id: 'dep', dialer_proxy_outbound_id: 'dial' };
+  setFetch(stringify({ok:true,request_id:'copy-outbound-result',data:{draft,outbound_id:'outbound-4'}}));
+  const outboundResult = await restApiClient.copyOutbound('source /?', 'outbound /?', outboundInput);
+  assert.equal(outboundResult.ok,true);
+  assert.equal(calls[0][0],'/api/v1/nodes/source%20%2F%3F/outbounds/outbound%20%2F%3F/copy');
+  assert.deepEqual(JSON.parse(calls[0][1].body),outboundInput);
+  assert.equal(stringify(outboundResult.value.draft),stringify(draft));
+  setFetch({ok:false,request_id:'outbound-conflict',error:{code:'CONFLICT',message:'Conflict'}},409);
+  const outboundFailure=await restApiClient.copyOutbound('source','saved',outboundInput);
+  assert.equal(outboundFailure.error.code,'CONFLICT');assert.equal(outboundFailure.error.requestId,'outbound-conflict');
+  setFetch(stringify({ok:true,request_id:'wrong-target',data:{draft:{...draft,node_id:'other'},outbound_id:'outbound-4'}}));
+  assert.equal((await restApiClient.copyOutbound('source','saved',outboundInput)).error.cause,'invalid_response');
+  for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.copyOutbound('source','saved',outboundInput)).ok,false);
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

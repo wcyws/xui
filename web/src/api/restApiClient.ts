@@ -15,7 +15,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
+  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -345,7 +345,7 @@ function isDraftDiff(value: unknown, nodeId: string): value is DraftDiff {
 
 async function draftRequest<T>(
   nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
-  accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyInboundInput | { revision_id: string },
+  accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyOutboundInput | CopyInboundInput | { revision_id: string },
 ): Promise<Result<T>> {
   let response: Response;
   try {
@@ -630,6 +630,12 @@ class RestApiClient implements ApiClient {
 
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>> {
     return draftRequest(nodeId, '/draft/restore', 'POST', isNodeDraft, { revision_id: revisionId });
+  }
+
+  copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> {
+    return draftRequest(sourceNodeId, `/outbounds/${encodeURIComponent(outboundId)}/copy`, 'POST',
+      (value): value is CopyOutboundResult => isObject(value) && isNodeDraft(value.draft) &&
+        value.draft.node_id === input.target_node_id && isNonEmptyString(value.outbound_id), input);
   }
 
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>> {

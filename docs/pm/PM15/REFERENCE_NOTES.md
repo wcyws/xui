@@ -1,4 +1,19 @@
-# PM15 #1962 Reference实读
+# PM15 Reference实读
+
+## 六非Relay跨节点出站复制 #1965
+
+本人PM独立核两checkout clean、实际commit与manifest相符；逐文件SHA256及范围在本人树`.local/cross-node-outbound-copy/reference-read.json`。不沿用Reviewer阅读回执，不修改shared Reference，不复制Reference实现代码。
+
+| Reference / commit | 实际读取 | 采用与拒绝 |
+|---|---|---|
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | `frontend/src/pages/xray/outbounds/OutboundsTab.tsx:175–270`；`outbounds-tab-helpers.ts`、`frontend/src/lib/xray/inbound-clone.ts`全文 | 采用从目标配置取得候选dialer tag、显式独立append/原编辑入口及另行保存；拒绝普通JS JSON clone精度损失、清身份/默认disabled/随机port、rename传播、删除清理、首出站重排、订阅/多目标/直接Push。它没有证明XUI同款跨节点已保存出站能力。 |
+| Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | `infra/conf/xray.go:210–239,285–350,672–696`；`transport/internet/dialer.go:260–286`；`app/proxyman/outbound/outbound.go:80–118`；`app/dispatcher/default.go:436–490` | 核sendThrough/stream层次、dialer按tag取handler、首handler成为默认和无显式route时使用默认。采用graph ID与dialer tag分别显式映射，如实说明Normalize排序可能改变隐式默认出口；不扩Core/网络/默认策略实现。 |
+
+源码仅从`/work/xui/reference_projects/{MHSanaei__3x-ui,Xray-core}`只读。官方同固定版本[dialer lookup](https://raw.githubusercontent.com/XTLS/Xray-core/5ca6f4b7d4dc20a881d4330e498892697627ec0c/transport/internet/dialer.go)、[默认handler](https://raw.githubusercontent.com/XTLS/Xray-core/5ca6f4b7d4dc20a881d4330e498892697627ec0c/app/proxyman/outbound/outbound.go)亦本人读取；不运行Core或网络。
+
+历史节点默认Freedom意图来源为原报告第4节追到规划提交`8d25ad1b`与纯值合同`0921f53a`，生产缺Draft为空、Normalize/compiler没有自动补Freedom。此次六类单值构造不具target集合状态，不能据历史句创设默认tag/注入排序算法；保留未实现缺口及PM05/节点集合caller owner。完整实施合同只在[唯一任务](workers/cross-node-outbound-copy.md)。
+
+## 已交两P0跨节点入站Copy #1962
 
 本次PM独立核四checkout clean及commit，读取以下固定文件；核验原始值在本树`.local/cross-node-inbound-copy/reference-checkouts.json`。不沿用Reviewer已读回执，不修改shared Reference。
 

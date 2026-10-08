@@ -113,11 +113,14 @@
 
 ## 当前状态
 
-[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)实现一个单目标的完整typed配置和全部源成员引用同库原子保存结果，接正常嵌入SPA/目标重读/原Compile。目标已有Binding关联及Enabled保持，新Binding显式选择；身份与B复用，无自动Save local/Push、Profile provider或文件部署。独立验收和真实生命周期终态只取任务/#1962，不将合同/实现提交当delivered。
+[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)由唯一 integrating PM15-1965 负责：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。六类产品与PM独立亲验已完成；严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，唯一产品PR与Issue/Worker/Git资源生命周期精确事实取#1965。
+
+只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone/导出不据此称完成。
+
+[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。当前目标没有获准未完成债。
 
 ## 接口与任务证据
 
-- [唯一合同与PM验收](workers/cross-node-inbound-copy.md)：精确wire、C12-F01纯值、F06/F08及SaveTx/UpsertBindingTx、完整可运行材料和限制；原standalone provider保持。
-- [本人Reference实读](REFERENCE_NOTES.md)、[计划与完成边界](PLAN.md)。本题以外TemplateRepo/NodeClone/其他Copy/静态导出仍按各真实provider/consumer接续，旧栈不接管。
-
-唯一正式Worker `WORKER-PM15-1962`，thread `01a11d7b-ce34-7602-8298-cb78e61bcbf2`，assigned detached冻结基线`c5494c1d`，实际gpt-6-astra/medium、never/full；创建请求/结果及持久列表在PM本树`.local/cross-node-inbound-copy/worker-create-{request,result}.json`、`worker-visible.json`。自然终态、验收/归档与必要资源/Git收口事实落[#1962](https://github.com/wcyws/xui/issues/1962)及原消息箱，不从旧启动回执推定当前状态。
+- [#1965唯一合同、Worker材料与PM亲验](workers/cross-node-outbound-copy.md)：严格四string wire、完整carrier/目标引用与保留集合、原Tx保存/真实Web消费和最小证明；唯一产品PR及生命周期精确事实在原Issue。
+- [#1962已交合同与PM验收](workers/cross-node-inbound-copy.md)：旧入站Copy/身份Binding的有效合同与稳定证据。
+- [本人Reference实读](REFERENCE_NOTES.md)、[当前计划与完成边界](PLAN.md)。产品提交、PR Ready、PM产品亲验和Role/Git资源终态分别取证。
