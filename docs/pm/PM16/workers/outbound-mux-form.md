@@ -76,4 +76,12 @@ Worker 完成本人实现/验证/source/全部资源清单及进程收尾，提�
 
 ## Worker 证据
 
-待唯一正式 Worker 随交本人实现、Reference、验证、source/全部尝试及资源入口；不预写成功。
+唯一正式 `WORKER-PM16-1930` 已在指定 clean detached `c44d6c18` 核真实持久 thread/非空 turn、Sol/high、never/full/root 原环境，完整任务 v1 与已集成 `1699d0b1` 收尾规则实际取读；产品提交 `3171d698`。新增已有七 P0 同级 Mux 四字段表单，只复用原 lossless/XHTTPField、十进制 BigInt 范围与 formsEditKey，原 Submit/local、Save、Compile/显式 Push 分工保持。无 backend/API/schema/依赖/身份变更、业务删除或未完成债。
+
+Worker 独立实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/xray.go` MuxConfig/Build/OutboundDetourConfig 消费与 `app/proxyman/outbound/handler.go` 初始化/Dispatch，以及 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 Mux 控件、OutboundFormModal 接入、isMuxAllowed 和 outbound-form-adapter 的 muxFromWire/muxAllowed/保存条件。采用出站同级四字段独立分组，拒绝默认 seed、窄范围截断、未知替换和 disabled/协议/flow 隐藏丢值。原 Draft→preview.outboundCarriers→BuildNodeIR/七 builder→C17-F03/C16-F09 实链保持；Reference 与当前链/CSV-MD 共同字段核验入口在本人 `.local/outbound-mux-form/checkpoint.md`、`startup/`。
+
+公共组件（HTTP 模拟）与 typecheck 通过：七目标/四成员、完整 int16 表示范围、任意/空 policy、对象成员 presence/未编辑 token/Cancel-no-op/相关 shape/暂存输入；XrayPage 全十六表单双向 no-op、两种 REALITY 旧生成隔离及原 Save 失败保 local、Node/API/pending/重读恢复。实际受影响的原 XHTTP/出站 Sockopt 组件通过。首次工作区测试因新增测试回调错误等待故意挂起的生成请求，由 Worker 终止该次测试，修正回调后完整重跑通过；原日志保留，未改产品或伪报成功。
+
+Worker 仅一次默认正常 `web/build-production.sh`/embedded SPA/生产 14 migrations/新 SQLite 验证通过：同一合法七协议 Draft 的七组四字段实际表单共同一次 Save→同 DB/key 新 Controller/全新 browser profile 的 28 实际值控件和 35 动作控件全部 inputValue 回读→按 tag 精确顶层 Mux Compile；bool 两态、int16 正负/零/边界、三 policy/空 policy 仅输出 reject、一次原非法 policy HTTP500/无产物与同表单显式纠正恢复通过。39 浏览器比较中 36 pure/3 Save，另两次正常 shutdown 全 schema/14 表精确保全；每 Save 仅目标 Document/version/updated_at 且 +1，七出站原顺序/完整其他产物 maps/trace/协议 arm/internal service 身份/其他 Node Draft/Client-Binding/A-B 非零账本及历史保持。生产在实现已写入但尚未提交的原工作树运行，原 summary 真实观察 HEAD=c44d6c18；随后产品原样提交为3171d698，未篡改旧观察。PM 亲跑源另增加构建前源摘要，Worker 对最终有序目标断言回放全部41对持久快照通过。
+
+本人 assigned `.local/outbound-mux-form/source/` 随交八份可运行源码与 form-input（仅指定旧轻量源码适配，不复制旧 DB/key/cache/binary/PASS）；实际入口 `/work/xui/.local/role-mailbox/venv/bin/python .local/outbound-mux-form/source/run.py --repo "$PWD" --run-root "$PWD/.local/outbound-mux-form/run/pm-01"`。`delivery.md`、`attempts.json`、`product-paths.json`、`inventory-summary.json`/`inventory.jsonl` 为命令/所有尝试/全部资源及 normal ignored build 映射入口；`run/worker-01/` 保留实际执行源码/原结果/私有 DB-key/profile/cache/deps，原两 Controller 和 browser 正常退出、无本人验证进程，树交 PM 保全。只证明 UI/中心持久/原编译消费，不称七协议/flow 运行兼容、上游或 Mux/XUDP 网络效果/性能/Node 应用；normal polling 与无效 SSH key/TCP sentinel 隔离及 typed/local/renderer 边界见 source/README。首次集成 checkpoint 已经由统一消息箱交 PM，无阻塞继续；PM 独立验收/产品 PR/完整资源收口尚归 PM，不由 Worker 声称完成。
