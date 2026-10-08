@@ -634,6 +634,62 @@ try {
   savedBasicVersion = Number(stored.draft_version);
   console.log('Outbound direct -> original local/Save and failure retention; all nine old forms reciprocal no-op, generation/text/pending/reload/restore isolation: PASS (HTTP simulated)');
 
+  const wireGuardDialog = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound WireGuard fields');
+  const wireGuardRow = { id: 'wg-existing', tag: 'wg-kept', protocol: 'wireguard', wireguard: {
+    private_key: 'stored-private', addresses: ['old-address'], peers: [{ endpoint: 'old:1', public_key: 'stored-public' }],
+    reserved: 'AQID', mtu: 1400, interface: 'hint-kept', workers: parse('2.370'), unknown: parse('9007199254740993123'),
+  } };
+  const wgRows = parse(area('outbounds').props.value); wgRows.push(wireGuardRow);
+  await edit('outbounds', stringify(wgRows, null, 2)); await click('Save Draft');
+  const openWireGuard = async () => {
+    const index = parse(area('outbounds').props.value).findIndex(row => row.id === 'wg-existing');
+    await basicChange('Existing local WireGuard outbound', String(index)); await click('Edit outbound WireGuard fields');
+  };
+  const wireGuardChange = (label, value) => changeInDialog('Edit outbound WireGuard fields', label, value);
+  const wireGuardSet = async (name, value) => { await wireGuardChange(`${name} action`, 'set'); await wireGuardChange(`${name} value`, value); };
+  const wgBefore = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group => [group, area(group).props.value]));
+  await openWireGuard(); await wireGuardSet('private_key', 'cancelled-private'); await click('Cancel WireGuard edit');
+  assert.equal(area('outbounds').props.value, wgBefore.outbounds);
+  await openWireGuard(); await wireGuardSet('private_key', 'authored-private'); await wireGuardSet('reserved', '0,255,1'); await wireGuardSet('mtu', '-1');
+  await wireGuardChange('addresses action', 'use'); await wireGuardChange('addresses row 1', ' raw address ');
+  await wireGuardChange('peers action', 'use'); await wireGuardSet('endpoint', '');
+  const beforeWGCalls = calls.length;
+  await click('Submit WireGuard to local Draft'); assert.equal(calls.length, beforeWGCalls);
+  const submittedWireGuard = area('outbounds').props.value, wgExpected = parse(wgBefore.outbounds);
+  Object.assign(wgExpected.at(-1).wireguard, { private_key: 'authored-private', reserved: 'AP8B', mtu: parse('-1'), addresses: [' raw address '] });
+  wgExpected.at(-1).wireguard.peers[0].endpoint = '';
+  assert.deepEqual(parse(submittedWireGuard), wgExpected);
+  for (const group of ['inbounds','core','raw_patch']) assert.equal(area(group).props.value, wgBefore[group]);
+  failSave = true; await click('Save Draft'); assert.equal(area('outbounds').props.value, submittedWireGuard);
+  assert.deepEqual(stored.document.outbounds, parse(wgBefore.outbounds));
+  failSave = false; await click('Save Draft'); assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['outbounds']);
+  const originalForms = [...originals, [openProxy, 'Submit proxy to local Draft', 'Edit outbound proxy fields'],
+    [openDirect, 'Submit direct to local Draft', 'Edit outbound direct fields']];
+  for (const [openOriginal, submitLabel, dialogLabel] of originalForms) {
+    await openWireGuard(); await wireGuardSet('private_key', 'stale-private'); await openOriginal(); await click(submitLabel);
+    assert.equal(wireGuardDialog().length, 0, `${submitLabel} no-op must invalidate WireGuard`);
+    await openOriginal(); await openWireGuard(); await click('Submit WireGuard to local Draft');
+    assert.equal(renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === dialogLabel).length, 0,
+      `WireGuard no-op must invalidate ${dialogLabel}`);
+    assert.equal(area('outbounds').props.value, submittedWireGuard);
+  }
+  await openReality(); deferPair = true; await act(async () => { button('Generate REALITY key pair').props.onClick(); });
+  const wgPair = pairRequests.at(-1); await openWireGuard(); await click('Submit WireGuard to local Draft');
+  assert.equal(wgPair.signal.aborted, true); await act(async () => wgPair.resolve()); deferPair = false;
+  for (const group of ['inbounds','outbounds']) {
+    await openWireGuard(); await wireGuardSet('mtu', '99'); await edit(group, area(group).props.value); assert.equal(wireGuardDialog().length, 0);
+  }
+  await openWireGuard(); await edit('core', area('core').props.value); await edit('raw_patch', area('raw_patch').props.value);
+  assert.equal(wireGuardDialog().length, 1); await click('Cancel WireGuard edit');
+  for (const action of ['Save Draft','Compile saved Draft','Reload saved Draft']) {
+    await openWireGuard(); await wireGuardSet('private_key', 'stale-action-private'); await click(action); assert.equal(wireGuardDialog().length, 0);
+  }
+  await openWireGuard(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(wireGuardDialog().length, 0);
+  assert.equal(stringify(runtime), runtimeBefore);
+  savedBasicVersion = Number(stored.draft_version);
+  console.log('WireGuard -> original local/Save and failure retention; all 10 original forms reciprocal no-op, generation/text/pending/reload/restore isolation: PASS (HTTP simulated)');
+
+
 
   await click('Validate saved Draft');
   assert.match(markup(), /Model validation failed/);
@@ -757,11 +813,13 @@ try {
   await act(async () => renderer.unmount());
 
   stored.document.outbounds = parse(submittedProxy);
+  stored.document.outbounds.push(wireGuardRow);
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openProxy(); await proxySet('address', 'stale-node-proxy');
   await openDirect(); await directSet('redirect', 'stale-node-direct');
+  await openWireGuard(); await wireGuardSet('private_key', 'stale-node-private');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -773,6 +831,7 @@ try {
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
+  assert.equal(wireGuardDialog().length, 0);
   assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);
@@ -782,6 +841,7 @@ try {
   assert.equal(hysteriaDialog().length, 0);
   await openProxy(); await proxySet('address', 'stale-pending-proxy');
   await openDirect(); await directSet('redirect', 'stale-pending-direct');
+  await openWireGuard(); await wireGuardSet('private_key', 'stale-pending-private');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -792,6 +852,7 @@ try {
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
+  assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
@@ -820,6 +881,7 @@ try {
   await basicChange('Inbound tag', 'api-stale-form');
   await openProxy(); await proxySet('address', 'stale-api-proxy');
   await openDirect(); await directSet('redirect', 'stale-api-direct');
+  await openWireGuard(); await wireGuardSet('private_key', 'stale-api-private');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -833,6 +895,7 @@ try {
   assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
+  assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
   assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
