@@ -371,12 +371,8 @@ class Store:
                 f"回执命令：{command} ack --role {role_arg} --id {key_arg} "
                 "--stage handled --summary '你已理解并采取的安排'\n"
                 "尚未处理时可先用 --stage received；回执不代表任务完成。\n"
-                f"阶段变化用：{command} report --role {role_arg} --kind status "
-                "--phase '当前阶段' --summary '简短状态'\n"
-                "阻塞/待裁决/交付/能力检查点分别用 blocked/decision/delivered/checkpoint，"
-                "summary 写问题和影响或交付摘要；用可重复的 --evidence '路径或URL' 引用真实证据。\n"
-                "每次 report 替换当前状态；只在有变化时汇报。空闲等待/自然结束按 "
-                "docs/core/DELIVERY.md 的‘空闲、等待与唤醒’；交付仍由直接上级验收。\n")
+                "报告、等待与收口按 docs/core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑；"
+                "已读且版本未变则复用。\n")
 
     def command(self):
         root = project_root()
