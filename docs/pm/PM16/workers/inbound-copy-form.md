@@ -66,3 +66,9 @@ Worker 同时交可运行 source README、明确输入、独立 expected/断言�
 Zcode：PM fresh四公开队列为空；复制/原共享失效/独立Binding/保存编译为内聚关键结果，无冻结验收成本更低的独立旁包，不填mock/fixture队列、不等待。Worker不读、不管、不等待Zcode。
 
 ## Worker evidence (append only)
+
+### Worker 首个已验证产品步（2026-10-09）
+
+本人 thread `01a11d1a-7af4-7b01-ade5-c06a5c0a5f6c` / turn `01a11d1a-7bc6-77a1-a88d-8f554e1b9b33`，实际 Sol/high、never/full、root 自有 HOME/CODEX_HOME，assigned clean detached 冻结 HEAD 核验后已实际 ff 集成 PM current commit `7ab27b05c39eff8e4f1a818e0130c4789e039bec`。身份/持久列表/配置必要字段与 Reference 本人阅读 hash 在 assigned `.local/inbound-copy-form/`，未复用上级实读声明。本人核固定 3x-ui checkout/manifest `2730e4d071ae7d05225d44930463fccfa89b630e`，读 inbound-clone 全文件、InboundsPage confirmClone、CloneInboundModal 全文件；采用显式源和独立配置副本/身份分离，拒绝随机命名端口、listen重写、fallback、直接保存、多节点及用户计数复制。
+
+新 InboundCopyEditor/inboundCopyFields 只复用 readXHTTPInbounds 的必要 lossless row 读取，尾追加只改 id/tag/port；XrayPage 挂同 texts.inbounds、原 editGroup/formsEditKey/pending/现 Clients 导航，无额外样式或 provider 改动。`node web/tests/InboundCopyEditor.component.test.mjs`、`XUI_INBOUND_COPY_ONLY=1 node web/tests/XrayPage.component.test.mjs` 与 `cd web && npm run typecheck` 通过。公共两 P0 全对象/精确数值/null/unknown/顺序保真、首空闲 ID、明确 tag-port/Cancel/非P0排除；Page 21 原入口双向 Submit（含 no-op）、两个迟到生成 guard、源副本双向原 Basic 编辑、Save 失败保 local、相关文本/Node/API/pending/Save/重读/恢复通过。组件 HTTP 模拟，仅证明 local/lifetime；production/控件重开/Binding/Compile 尚待本题新运行，旧矩阵不重跑。

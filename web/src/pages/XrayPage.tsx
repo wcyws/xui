@@ -27,6 +27,7 @@ import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor'
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { InboundCreateEditor } from '../features/xray/InboundCreateEditor';
+import { InboundCopyEditor } from '../features/xray/InboundCopyEditor';
 import { OutboundHysteriaEditor } from '../features/xray/OutboundHysteriaEditor';
 import { OutboundHysteriaFinalMaskEditor } from '../features/xray/OutboundHysteriaFinalMaskEditor';
 import { OutboundHysteriaTLSEditor } from '../features/xray/OutboundHysteriaTLSEditor';
@@ -235,6 +236,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         </dl>
         <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
         <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(text) => editGroup('inbounds', text)} />
+        <InboundCopyEditor key={`inbound-copy-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <Link className="link-button" to="/clients">Open Clients to associate saved inbounds</Link>
         <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
