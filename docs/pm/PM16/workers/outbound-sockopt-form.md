@@ -92,4 +92,16 @@ PM独立完整diff/provider-consumer/材料输入断言和亲验后，必要curr
 
 ## Worker证据
 
-待唯一正式Worker写本结果实际实现、固定Reference、提交/运行命令、材料入口、结果和限制。
+唯一正式 `WORKER-PM16-1926` 本人完成本结果。初始 detached `8d8ba73cfdb420beb271bae947d000549c46b99c`；实际 thread `01a11a3d-0060-78c1-952b-48585106b1bf`、非空 turn `01a11a3d-0155-7871-a634-a23a7688153f`，Sol/high、never/full、原 root HOME/CODEX_HOME及本人独立持久列表已核，白名单证据见 assigned `.local/outbound-sockopt-form/{startup-live.json,turn-whitelist.json,config-whitelist.json,thread-list.json}`。全局默认 Astra/medium 与实际 turn 配置分列；未创建辅助agent、branch或PR。
+
+产品提交 `8ad149b54a584ccbe8507c1ba6829c81b79bd42b`：共享原入站 `SockoptFields` 与原lossless apply；新出站wrapper只选已有VLESS/Hysteria2、只改同级sockopt。原入站控件、原arms/内部service身份、十五原新表单双向Submit/no-op失效与旧生成guard保持。9个产品/测试路径均在allowlist，package仅注册测试，无依赖、Go/API/types/backend/renderer变更。PM纯文档 `24bc00153425e63d0dc02d2003c0f34680e35284` 本人已fetch/read变化并在干净点机械普通merge，集成提交 `860f23e3345b2b9d9dbe7e05b6243aee0a235b7d`，无冲突；PM current/catalog单写不变。
+
+本人实际只读固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 完整transport_sockopt.go及3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 指定modal适用lifecycle/Sockopt、完整transport/sockopt.tsx/schema/custom field/list。采用同级出站控件分组与稳定有序custom；拒绝外部seed/defaults/HE250、bool-only或非负TFO、漏network/错大小写/number custom.value、限制原string及JS Number uint64，未改共享checkout。完整九合同CSV/MD同文、PM06四provider与Draft工作区消费链已本人核读，证据catalog-same-text.json。
+
+执行 `npm --prefix web run typecheck`，及 `cd web` 后 `node tests/{OutboundSockoptEditor,InboundSockoptEditor,InboundXHTTPEditor,XrayPage}.component.test.mjs`（逐个执行）通过；各log在材料根。第一次typecheck的Row推断错误保留typecheck.log，已用原read别名类型注解修正，typecheck-02.log通过。公共组件证明HTTP模拟；生产证明独立如下，无历史矩阵扩验。
+
+完整八源码与form-input在 `.local/outbound-sockopt-form/source/`，原指定入口默认normal build本人实际运行 `run/worker-01`，退出0。新生产SPA/Controller、14生产migrations、新SQLite/持久SecretCodec、两正常Controller与全新profile；两已有合法出站20/HE4/custom6/XFF全实际控件Save、172 input/select/textarea回读、原Compile全config/json/maps/trace仅按tag目标sockopt差异。TFO负小数指数number与bool false、最大uint64/uint32精确；另HE显式zero只在原输出成为1/4且Draft保zero。一次原enum真实HTTP500无产物，经同表单显式修正Save/Compile恢复。
+
+19浏览器操作中16纯操作全schema/14表零写，3次Save仅目标Draft document/version/updated_at、每次version+1；另2次正常shutdown全表零写。所有其他Draft/Node/arms/service身份/Client/Binding、两Client非零ledger/watermark、独立A/B quota与历史Task/revision/applied均保留。证据run/worker-01/{summary.json,actual-control-readbacks.json,initial-checks.json,reopen-checks.json,snapshots/,*-response.json}及proof-review.json。两个Controller正常退出0、Chrome关闭，normal polling保持，预备invalid encrypted SSH key在TCP前失败、sentinel零连接，cleanup.json如实披露；不修改production制造证明。
+
+首次真实集成已沿role-mailbox报告 `checkpoint --phase first-integration`。提交序列、完整命令、成功/失败记录、源码快照差异说明与资源入口见delivery.md/attempts.json/source-manifest.json；inventory.jsonl/inventory-summary.json记录任务所有source/run/DB-key/binary/cache/tmp/profile/deps、normal ignored build原路径及rawsymlink/空目录。不借旧DB/cache/binary/PASS；run源码七个可执行/输入文件与随交版本字节同一，非执行README最终完善而原快照保留。仅证明UI/持久/原Compile消费，不证明OS setsockopt、HE竞速/性能、Core运行、Push或Node部署。PM复制完整源码到自身树用新run/pm-01亲验，独立accept/merge/archive与normal保全回收继续由原PM负责。
