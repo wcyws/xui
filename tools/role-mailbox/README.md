@@ -13,7 +13,7 @@ Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX
 日常Role不加载这些实验。`live_test.py`使用新独立测试目录，默认观察完整600秒正常检查；
 测试和仓库交付不代表生产安装，实际启用范围与后续核查取[部署记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
-正常收口/继任用统一`close`/`finish-handoff`，完整项目资源用`preserve`/`verify-preservation`；
+正常收口/继任用统一`close`/`finish-handoff`；`preserve`/`verify-preservation`保留但暂不推广。
 参数、前置和旧接口适用范围只取WORKFLOW。没有新增调度器或数据库状态。
 `test_closeout.py`与`test_runtimes.py`使用隔离原生协议替身验证顺序、重试及跨服务路由；
 `test_preservation.py`使用真实Git/文件系统验证含ignored资源的保全和源树回收后恢复。
