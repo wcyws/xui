@@ -585,4 +585,4 @@ a:hover {
 /* Freedom / Blackhole nested fields use the existing typed Draft form layout. */
 .outbound-direct-range, .outbound-direct-noise { border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; padding: 12px; min-width: 0; }
 
-.outbound-wireguard-peer { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 6px; }
+.outbound-wireguard-peer { margin: 0.75rem 0; padding: 0.75rem; min-width: 0; border: 1px solid var(--border); border-radius: 6px; }

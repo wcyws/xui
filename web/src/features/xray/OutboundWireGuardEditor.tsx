@@ -87,7 +87,7 @@ function WireGuardForm({ outbound, onCancel, onSubmit }: { outbound: WireGuardOu
       } }))}>Add addresses row</button>
       <p className="muted">One string per row. Empty values, duplicates and order are kept; no rows writes [].</p>
     </div> : null}
-    <h4>Peers</h4>
+    <details className="xhttp-group"><summary>Peers</summary>
     <WireGuardPresence name="peers" original={value} action={edit.peers.action}
       onChange={(action) => setEdit((current) => ({ ...current, peers: { ...current.peers, action } }))} />
     {edit.peers.action === 'use' ? <>
@@ -103,6 +103,7 @@ function WireGuardForm({ outbound, onCancel, onSubmit }: { outbound: WireGuardOu
         rows: [...current.peers.rows, newWireGuardPeer(current.peers.nextKey)], nextKey: current.peers.nextKey + 1,
       } }))}>Add peer</button>
     </> : null}
+    </details>
     <details className="xhttp-group"><summary>Reserved bytes and MTU</summary>
       <div className="xhttp-field"><label>reserved
         <select aria-label="reserved action" value={edit.reserved.action}

@@ -59,7 +59,7 @@ try {
   assert.equal(control('pre_shared_key value', 'Peer 1').props.value, ' psk raw ');
   await change('addresses action', 'keep'); await change('addresses action', 'use');
   assert.equal(control('addresses row 2').props.value, ' duplicate ');
-  const details = root().findByType('details'); await act(async () => { details.props.onToggle?.({ target: { open: false } }); });
+  assert.deepEqual(root().findAllByType('summary').map(e => e.children.join('')), ['Peers', 'Reserved bytes and MTU']);
   assert.equal(control('mtu value').props.value, '-2147483648');
   await click(submit);
   const expected = parse(input), value = expected[0].wireguard;
