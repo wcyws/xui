@@ -93,7 +93,7 @@ Worker 小步验证提交，首次真实集成 checkpoint 后继续完成材料�
 
 ## Worker 实际证据
 
-待唯一 Worker 末追加；尚未代表实现或验收。
+唯一 Worker 的实际成果如下；PM 独立验收见文末。
 
 ### WORKER-PM16-1946 实际交付证据（2026-10-08）
 
@@ -107,3 +107,17 @@ Worker 小步验证提交，首次真实集成 checkpoint 后继续完成材料�
 - 生产 91 份全 schema/14 表快照：38 browser pure 阶段 + 两 shutdown 均零写，5 次 Save（空列表 Freedom、五新增、重复 tag、纠正、显式路由）每次仅相应目标 Draft Document/version/updated_at 且 version+1；created/applied、其他 Draft/Node、prepared VLESS 全 arms/internalservice、两真实 Clients/四 Binding、独立非零 A/B 政策与贡献账本/history、Task/revision 全部保持。实际请求记录仅原 GET/PATCH/Validate/Compile，无其他写动作；两个 Controller 均正常退出0，SSH sentinel 连接0。准备隔离仍为原 SecretCodec 加密的无效 SSH key 阻断 normal polling 到 TCP，不能据此宣称一般网络运行证明。
 - local、typed、renderer 分列：既有 row 观察用 unknown/null/false/`9007199254740993123`/`1.20e+30` 在每次真实 UI append/原表单提交保持；原 typed Save 剔除 unknown、规范化所有零值 arms/null/presence，完整 Document 由原 typed serializer 对独立已检查的表单结果生成预期再全库比较。新 HY2 只固定两 v2/Hysteria/TLS，Auth/endpoint/SNI 由控件输入；UDPIdleTimeout 未输入，typed0 与 renderer60 分开，local/typed protocol=hysteria2 与原 compiled identity map/wire protocol=hysteria 分开。无 Core/隧道/上游/Push/Relay 生命周期证明，无接口阻挡或未完成债。
 - 首次真实集成 checkpoint 已通过统一 mailbox 回 PM 后继续完成。材料开发先后修正了本人准备 HY2 auth 重复、Chrome socket 长度与原 compiled map/reachability findings 的探针预期；`worker-01..04` 为未完成尝试，失败记录和正常进程 cleanup 可追溯，不能作为最终成功源。最终 source/executed source 哈希一致，完整结果仅 `worker-05`。Worker 仅交付成果，PM 的独立亲验、accept/merge/archive/树回收尚由 PM 执行。
+
+## PM 独立验收与交付
+
+PM16-1946 本人在唯一 assigned/branch 独立核产品完整 diff、冻结 Reference/typed provider/Save/renderer/maps/minimal routing，以及六 source 的实际 UI 输入与断言。Worker 两提交集成为 `2830b304`/`d10aea8c`，在后者亲跑合同原命令，新 run-root [pm-01 summary](/work/xui/.worktrees/pm16-outbound-create-1946/.local/outbound-create-form/run/pm-01/summary.json)。默认正常 `web/build-production.sh` 的 npm ci/build/Go嵌入SPA、14 migrations、新SQLite/持久key；两个正常Controller、两个fresh profiles、同库/key。
+
+六目标均由新Add UI生成，所有必要参数由原协议/客户端TLS表单输入，原Save后新进程/profile选择实际ID/tag/protocol并回读16项inputValue，原完整Compile一致。空列表Freedom `outbound-1`，已有合法VLESS `outbound-1`旁五种为`outbound-2..6`；初始精确最小arm与已有unknown/null/false/大整数/decimal token/全部arm/其他组三组保持已实测。HY2只新建两个v2/Hysteria/TLS，无timeout等运行默认；explicit Auth/endpoint/SNI为表单输入，typed timeout0与renderer60、typed hysteria2与原wire/maps hysteria分列。
+
+新增不改引用，原路由仍为prepared-vless；原入站基础表单显式选新HTTP `outbound-4`，Save/Compile得到created-http。原duplicate实际Validate `ok:true/valid:false`、Compile HTTP500/INTERNAL_ERROR/真实request_id且无data/产物，经原basic表单显式纠正/Save/Compile恢复。完整其他config/json/maps/trace按稳定ID/tag及合法pointer offsets保持，只显式路由及准确reachability findings派生改变；第二Controller完整编译结果相等。
+
+91全schema/14表快照：38browser pure+2shutdown零写，5Save每次仅目标Draft Document/version/updated_at且version+1，created/applied/其他Draft-Node、原VLESS全部arm/internalservice、两Clients/四Binding、独立非零A-B政策/贡献账本history、Task/revision保持。原typed serializer只将独立核过的本地表单结果规范化为完整expected Document，无DB/API写；Save快照与完整expected对比。两Controller正常exit0，SSH sentinel0。normal polling用无效加密SSH key在TCP前隔离，不能代表一般SSH/Core/上游/隧道运行证明。
+
+PM typecheck、两个公共组件、正常production build均exit0，实际日志及退出记录取 `.local/outbound-create-form/verification/`；十九入口含no-op双向失效、两生成guard/迟到结果、Save失败保local/NodeAPI-pending-reload-restore为HTTP模拟公共组件证明，不代替上述production结果。精确source输入与PM审查取 [source README](/work/xui/.worktrees/pm16-outbound-create-1946/.local/outbound-create-form/source/README.md) 和 `pm-source-review.json`。Worker必要177条source/成功结果已逐sha256核后单份保留，六canonical源共用上述source，171结果与原DELIVERY/清单及路径映射在 [worker-evidence](/work/xui/.worktrees/pm16-outbound-create-1946/.local/outbound-create-form/worker-evidence/DELIVERY.md)；本节入口取代Worker旧cwd链接，回收不复制旧包/ignored/Gitadmin。
+
+产品与必要current/catalog在同唯一PR；精确head review/merge、#1946/#5、Worker自然终态close/archive及正常Git/必要资源收口仅取原任务/消息箱的实际回执。该能力已独立亲验，无产品或材料债；不称C13-F01、内部凭据/Relay/WARP/Profile/删除复制/Go-API-schema-依赖/Core网络/Push交付。PM整结果及本人尾项闭合才delivered/立即自然final，原PM树/本地branch留Supervisor。

@@ -176,4 +176,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 六种非 Relay 出站本地创建 consumer #1946
 
-[#1946](outbound-create-form.md)冻结当前同源 C29-F04/F06 local consumer：显式六协议/tag、node-scoped 稳定 ID、唯一最小 arm 追加→现协议/基础表单补齐→原 Save/同 DB-key 新 Controller/new browser 实际回读/原 Compile及显式入站新 ID 默认路由。新入口沿原 editGroup/formsEditKey 与两生成 guard，保原对象/unknown/null/大数和其他组；添加仅本地未保存、不自动改路由或应用。实现/PM亲验尚待本题，完整必要 source/输入断言/边界只见该合同；不扩本旧 workspace 历史应用证明、C13-F01/内部 VLESS/Relay/WARP/Profile/删除复制/backend/网络 Push 或永久 owner。
+[#1946](outbound-create-form.md#pm-独立验收与交付)已接当前同源C29-F04/F06 local consumer：显式六协议/tag、node-scoped稳定ID、唯一最小arm追加→现协议/TLS表单补齐→原Save/同DB-key新Controller/newbrowser实际回读/原Compile及显式入站新ID默认路由。新入口沿原editGroup/formsEditKey/两生成guard，保原对象、unknown-null/大数和其他组；添加仅本地未保存、不自动改路由或应用。PM独立normalproduction亲验六UI创建/原控件输入、16实际值回读/完整Compile一致、原duplicate失败纠正和全表边界通过；完整source/输入断言/准备、local-typed-renderer限制取该任务。只证明本地/持久/原编译，不扩本旧workspace历史应用证明、C13-F01/内部VLESS/Relay/WARP/Profile/删除复制/backend/网络Push或永久owner。
