@@ -139,4 +139,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 当前 WireGuard 出站 consumer 合同 #1911
 
-[#1911](outbound-wireguard-form.md)冻结同一local `texts.outbounds`的C29-F06子集：明确已有WireGuard，hidden private/PSK、稳定addresses/peers、原Base64 reserved和signed int32 mtu；成员/列表presence及全表单含no-op失效沿原editGroup/formsEditKey。原Save/同DB-key新进程新浏览器实际控件回读/Compile仍唯一持久和生成链，Interface/Workers保原值不编辑不输出。Worker随交可运行材料、PM独立最小亲验及证明边界取本题合同；不扩大本旧workspace合同/历史应用证明、backend、完整WARP或隧道效果。
+[#1911](outbound-wireguard-form.md#pm-独立验收与交付)已接同一local `texts.outbounds`的C29-F06子集：明确已有WireGuard，hidden private/PSK、稳定addresses/peers、原Base64 reserved和signed int32 mtu；成员/列表presence及全部十一表单含no-op失效沿原editGroup/formsEditKey。原Save/同DB-key新进程新浏览器实际控件回读/Compile仍唯一持久和生成链，Interface/Workers保原值不编辑不输出。PM独立正常embedded SPA/14 migrations/全新SQLite五组完整输入原Save、同DB/key新Controller新profile十一实际控件回读/Compile及空endpoint原失败显式纠正通过，纯读/Submit/Compile全表schema零写、三Save仅目标Draft。随交可运行材料、预备输入/normal polling隔离与typed规范化边界取本题独立验收；不扩大本旧workspace合同/历史应用证明、backend、完整WARP或隧道效果。

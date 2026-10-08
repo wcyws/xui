@@ -97,7 +97,7 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
-[#1911 WireGuard表单](../pm/PM16/workers/outbound-wireguard-form.md)冻结同源consumer：C29-F04当前texts.outbounds→C29-F06已有WireGuard五组控件→原editGroup/typed Save→同DB/key新Controller/浏览器实际控件回读→原CompileFrozen/outboundCarriers/BuildNodeIR/C13-F08→C17-F03原WireGuard renderer。private/PSK隐藏、地址/peer稳定列表、reserved原Base64与精确int32、所有原新表单含no-op失效均沿现机制；Web不拼最终JSON。Interface/Workers保中性原值不编辑不输出，无新API/backend/renderer/应用路径；随交production浏览器材料由PM独立亲验，完整WARP/其他字段/网络效果仍后继。
+[#1911 WireGuard表单](../pm/PM16/workers/outbound-wireguard-form.md#pm-独立验收与交付)已接同源consumer：C29-F04当前texts.outbounds→C29-F06已有WireGuard五组控件→原editGroup/typed Save→同DB/key新Controller/浏览器实际控件回读→原CompileFrozen/outboundCarriers/BuildNodeIR/C13-F08→C17-F03原WireGuard renderer。private/PSK隐藏、地址/peer稳定列表、reserved原Base64与精确int32、所有原新表单含no-op失效均沿现机制；Web不拼最终JSON。Interface/Workers保中性原值不编辑不输出，无新API/backend/renderer/应用路径；PM已独立正常production亲验五组全值Save、同DB/key新Controller新浏览器十一实际控件回读/Compile及原失败纠正；全表只读/仅Draft保存边界保持。完整WARP/其他字段/网络效果仍后继。
 
 [#1905 已有Freedom/Blackhole表单](../pm/PM16/workers/outbound-direct-form.md#pm-独立验收与交付)已接同源consumer：C29-F04当前texts.outbounds → C29-F06明确已有目标、Freedom四scalar/fragment/noises typed成员及Blackhole显式response.type → 原editGroup/typed Save → 同库GET/CompileFrozen → 原outboundCarriers/BuildNodeIR/C13-F05/F11 → C17-F03原Freedom/Blackhole renderer。对象列表presence、精确数值、稳定行及原全表单失效复用现机制；final_rules继续原JSON来源，Web不拼最终配置、持久或自动应用。PM独立正常embedded SPA/生产SQLite全字段Save、同DB/key新Controller新浏览器22实际控件回读/Compile及原Blackhole失败纠正通过。原Blackhole显式none/http错误边界保持，Freedom原builder无完整Core业务校验；本能力只证明表单/持久/原编译消费，其他协议/stream/Profile/创建删除复制/网络效果仍后继，永久owner不变。
 

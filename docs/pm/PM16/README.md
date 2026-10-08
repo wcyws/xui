@@ -2,9 +2,9 @@
 
 ## 本任能力：已有 WireGuard 出站已消费字段表单 #1911
 
-integrating/永久owner `PM16-1911` 直属稳定 `SUPERVISOR`，任务 [#1911](https://github.com/wcyws/xui/issues/1911)，tracking [#5](https://github.com/wcyws/xui/issues/5)。已有WireGuard的private_key、addresses、ordered peers(endpoint/public_key/pre_shared_key)、原[]byte Base64 reserved和mtu表单沿当前local/原Save/同DB-key新Controller新浏览器实际全控件回读/Compile；具体交互/精确路径/随交材料与PM亲验取 [任务v1](workers/outbound-wireguard-form.md)，步骤取 [PLAN](PLAN.md)。Interface/Workers保持原值、不编辑且原renderer不输出；完整OutboundEditor/WARP向导及隧道效果仍后继。
+integrating `PM16-1911`，永久领域owner `PM16` 直属稳定 `SUPERVISOR`，任务 [#1911](https://github.com/wcyws/xui/issues/1911)，tracking [#5](https://github.com/wcyws/xui/issues/5)。已有WireGuard的private_key、addresses、ordered peers(endpoint/public_key/pre_shared_key)、原[]byte Base64 reserved和mtu表单沿当前local/原Save/同DB-key新Controller新浏览器实际全控件回读/Compile；具体交互/精确路径/随交材料与PM亲验取 [任务v1](workers/outbound-wireguard-form.md)，步骤取 [PLAN](PLAN.md)。Interface/Workers保持原值、不编辑且原renderer不输出；完整OutboundEditor/WARP向导及隧道效果仍后继。
 
-PM已核首turn/Sol-max/never-full/root原服务、assigned唯一干净分支基线及持久列表，实读固定Reference/原provider-consumer/完整适用合同，冻结列表/bytes/secret与共享失效行为。唯一正式 `WORKER-PM16-1911` 的Sol/high、never/full、冻结detached首turn与持久列表已核，见 [启动回执](https://github.com/wcyws/xui/issues/1911#issuecomment-6050174627)。管理唯一detached正式Worker、独立亲验和唯一产品+必要current/catalog PR、子链/完整资源/Git收口；整个目标才delivered，原PM树留Supervisor。旧成果不重验、accepted不唤醒、独立owner与STATUS保全不接管。
+五组表单已接同一local与原formsEditKey；十个原编辑器和WireGuard共十一表单，Submit含no-op相互失效。PM独立读完整diff/provider-consumer/source与输入断言，正常production embedded SPA/14 migrations/全新SQLite全部五组原Save、同DB/key新Controller新浏览器十一实际输入回读/Compile、空endpoint原失败与同表单显式纠正通过。31全表/schema快照证明Cancel/no-op/Submit/读取/Compile零写，三次Save仅目标Draft，其他Node/Draft/协议arm/身份BindingA-B/非零账本历史Task-revision-applied保持。秘密摘要与password控件隐藏；normal polling、预备invalid-key/sentinel隔离及typed规范化边界见 [独立验收](workers/outbound-wireguard-form.md#pm-独立验收与交付)。唯一Worker已独立accept；精确唯一PR/自然final/archive/Git与全部资源终态只取#1911/#5终包，原PM树留Supervisor。旧成果不重验、accepted不唤醒、独立owner与STATUS保全不接管。
 
 ## 已交已有 Freedom / Blackhole 出站表单 #1905
 
