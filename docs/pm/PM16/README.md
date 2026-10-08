@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 已保存两P0跨节点入站Copy #1962
+
+[#1962合同与生产证明](../PM15/workers/cross-node-inbound-copy.md)新增独立CrossNodeInboundCopyEditor：显式保存源/单一另Node、目标tag/port/outbound及新Binding Enabled，确认全部成员含disabled和目标已有状态、非敏感环境配置原值。REST一次保存目标Draft与派生Binding，失败保输入，source local未保存编辑不自动Save/丢弃；目标链接重读/编辑/原Compile真实身份与路由，同DB/key重开保持。旧同节点local Copy保持；无自动Push/凭据账本克隆/Profile provider/文件部署，永久owner不变。
+
 ## 当前节点两种 P0 入站完整配置复制 #1959
 
 integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://github.com/wcyws/xui/issues/1959)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-inbound-copy-1959`。同 Node/current local 明确选 VLESS/Hysteria2 源与新 tag/port，新首空闲 inbound-n 完整独立副本仅改 id/tag/port；现表单→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→现 Clients 显式已有身份 Binding、保源关联→原 Compile/maps/trace/默认路由。完整行为/路径/材料/亲验见 [合同 v1](workers/inbound-copy-form.md)，安排见 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点两种-p0-入站完整配置复制-1959)。

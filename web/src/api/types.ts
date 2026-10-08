@@ -747,3 +747,17 @@ export interface RealityKeyPair {
 export interface RealityShortID {
   short_id: string;
 }
+
+/** One saved inbound and its derived bindings, atomically saved to another node. */
+export interface CopyInboundInput {
+ target_node_id: string;
+ tag: string;
+ port: number;
+ default_outbound_id: string;
+ binding_defaults: Record<string, boolean>;
+}
+export interface CopyInboundResult {
+ draft: NodeDraft;
+ inbound_id: string;
+ bindings: NodeClientBinding[];
+}

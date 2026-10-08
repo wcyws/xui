@@ -121,6 +121,8 @@
 
 ## 当前领域合同
 
+- [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)增加 `SaveTx(ctx,tx,Draft)`复用原编码/三列UPDATE/readback，只用显式tx。F06在同一事务通过窄adapter调用原F02（GetOrCreate委派GetTx、Save委派SaveTx），缺保存行不创建，Version仍由F02加1。原standalone Save/Patch事务与错误合同保持；Copy独有Draft+Binding原子边界不扩为全局CAS，Profile缺provider保持真实失败。
+
 - 中心服务持久保存Node配置与修订，UI缓存不是唯一来源；保存返回已保存内容/标识但不更改节点运行配置。
 - PM17 保存并向 PM05 提供按 stable ID 对齐的完整 typed inbound/outbound carrier，包括实际 transport/security/advanced 及协议 arm；opaque Profile.Config 不自动成为字段 provider，不发明 profile 覆盖优先级。
 - 本次编译冻结 PM04 凭据、绑定与统计身份。按实际 inbound/protocol 投影 VLESS `Identity.uuid` 或 HY2 `Identity.hy2_auth`，保持 ClientID；同次 `ClientStatIdentity` 另传 PM06。C09-F08 不含凭据且不是跨 Draft/Client 原子快照，所需读接口由 PM04 提供，不让 compiler 再查 DB。

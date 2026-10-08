@@ -56,71 +56,9 @@ func (r *Repository) Save(ctx context.Context, input draft.Draft) (draft.Draft, 
 	var result draft.Draft
 	phase := "transaction"
 	err = r.tx.WithTx(ctx, func(tx *sql.Tx) error {
-		phase = "update"
-		updateResult, err := tx.ExecContext(
-			ctx,
-			updateDraftSQL,
-			input.Version,
-			string(encodedDocument),
-			updatedAt.Format(time.RFC3339Nano),
-			input.NodeID,
-		)
-		if err != nil {
-			return err
-		}
-		rows, err := updateResult.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if rows == 0 {
-			return sql.ErrNoRows
-		}
-
-		var (
-			gotNodeID           string
-			gotVersion          int64
-			gotDocument         string
-			createdAtRaw        string
-			updatedAtRaw        string
-			lastAppliedRevision string
-		)
-		if err := tx.QueryRowContext(ctx, selectDraftSQL, input.NodeID).Scan(
-			&gotNodeID,
-			&gotVersion,
-			&gotDocument,
-			&createdAtRaw,
-			&updatedAtRaw,
-			&lastAppliedRevision,
-		); err != nil {
-			return err
-		}
-
-		phase = "document"
-		decodedDocument, err := decodeDocument(gotDocument)
-		if err != nil {
-			return err
-		}
-
-		phase = "time"
-		createdAt, err := parseDraftTime(createdAtRaw)
-		if err != nil {
-			return err
-		}
-		persistedUpdatedAt, err := parseDraftTime(updatedAtRaw)
-		if err != nil {
-			return err
-		}
-
-		result = draft.Draft{
-			LastAppliedRevision: lastAppliedRevision,
-			NodeID:              gotNodeID,
-			Version:             gotVersion,
-			Document:            decodedDocument,
-			CreatedAt:           createdAt,
-			UpdatedAt:           persistedUpdatedAt,
-		}
-		phase = "commit"
-		return nil
+		var err error
+		result, err = writeDraft(ctx, tx, input, encodedDocument, updatedAt, &phase)
+		return err
 	})
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -180,3 +118,105 @@ func newSafeSaveCause(message string, cause error) error {
 func (e *safeSaveCause) Error() string { return e.message }
 
 func (e *safeSaveCause) Unwrap() error { return e.cause }
+
+// SaveTx saves and reads back through the supplied transaction; its caller owns commit/rollback.
+func (r *Repository) SaveTx(ctx context.Context, tx *sql.Tx, input draft.Draft) (draft.Draft, error) {
+	if ctx == nil {
+		return draft.Draft{}, invalidSaveError(input.NodeID, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return draft.Draft{}, failedSaveError(input.NodeID, "context", err)
+	}
+	if !validNodeID(input.NodeID) {
+		return draft.Draft{}, invalidSaveError(input.NodeID, "entity")
+	}
+	if r == nil || tx == nil {
+		return draft.Draft{}, unavailableSaveError(input.NodeID)
+	}
+
+	encodedDocument, err := json.Marshal(input.Document)
+	if err != nil {
+		return draft.Draft{}, failedSaveError(input.NodeID, "document", newSafeSaveCause("draft document encoding failed", err))
+	}
+	if _, err := decodeDocument(string(encodedDocument)); err != nil {
+		return draft.Draft{}, failedSaveError(input.NodeID, "document", newSafeSaveCause("draft document structure is invalid", err))
+	}
+
+	phase := "update"
+	saved, err := writeDraft(ctx, tx, input, encodedDocument, time.Now().UTC(), &phase)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return draft.Draft{}, notFoundSaveError(input.NodeID, err)
+		}
+		return draft.Draft{}, failedSaveError(input.NodeID, phase, err)
+	}
+	return saved, nil
+}
+
+func writeDraft(ctx context.Context, tx *sql.Tx, input draft.Draft, encodedDocument []byte, updatedAt time.Time, phase *string) (draft.Draft, error) {
+	*phase = "update"
+	updateResult, err := tx.ExecContext(
+		ctx,
+		updateDraftSQL,
+		input.Version,
+		string(encodedDocument),
+		updatedAt.Format(time.RFC3339Nano),
+		input.NodeID,
+	)
+	if err != nil {
+		return draft.Draft{}, err
+	}
+	rows, err := updateResult.RowsAffected()
+	if err != nil {
+		return draft.Draft{}, err
+	}
+	if rows == 0 {
+		return draft.Draft{}, sql.ErrNoRows
+	}
+
+	var (
+		gotNodeID           string
+		gotVersion          int64
+		gotDocument         string
+		createdAtRaw        string
+		updatedAtRaw        string
+		lastAppliedRevision string
+	)
+	if err := tx.QueryRowContext(ctx, selectDraftSQL, input.NodeID).Scan(
+		&gotNodeID,
+		&gotVersion,
+		&gotDocument,
+		&createdAtRaw,
+		&updatedAtRaw,
+		&lastAppliedRevision,
+	); err != nil {
+		return draft.Draft{}, err
+	}
+
+	*phase = "document"
+	decodedDocument, err := decodeDocument(gotDocument)
+	if err != nil {
+		return draft.Draft{}, err
+	}
+
+	*phase = "time"
+	createdAt, err := parseDraftTime(createdAtRaw)
+	if err != nil {
+		return draft.Draft{}, err
+	}
+	persistedUpdatedAt, err := parseDraftTime(updatedAtRaw)
+	if err != nil {
+		return draft.Draft{}, err
+	}
+
+	result := draft.Draft{
+		LastAppliedRevision: lastAppliedRevision,
+		NodeID:              gotNodeID,
+		Version:             gotVersion,
+		Document:            decodedDocument,
+		CreatedAt:           createdAt,
+		UpdatedAt:           persistedUpdatedAt,
+	}
+	*phase = "commit"
+	return result, nil
+}

@@ -29,6 +29,7 @@ import (
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
 	"github.com/wcyws/xui/internal/controller/telemetry"
+	"github.com/wcyws/xui/internal/controller/templates"
 	domaintraffic "github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/xraymodel/security"
 )
@@ -151,6 +152,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync)
 	services := httpapi.Services{
+		InboundCopier:           templates.NewInboundCopier(transactor, draftRepository, clientRepository),
 		RealityKeyPairGenerator: security.GenerateRealityKeyPair,
 		RealityShortIDGenerator: security.GenerateRealityShortID,
 		NodeTrafficReader:       nodeTraffic,

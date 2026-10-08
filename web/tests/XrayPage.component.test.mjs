@@ -136,6 +136,34 @@ try {
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
 
 
+  // The page consumes a saved source while keeping unsaved local text on success.
+  const pageFetch = globalThis.fetch;
+  const copyTarget = { ...stored, node_id: 'copy-target' };
+  globalThis.fetch = async (url, options) => {
+    if (url === '/api/v1/nodes') return response(envelope([...nodes, { ...nodes[0], id: 'copy-target' }]));
+    if (url === '/api/v1/nodes/copy-target/draft') return response(envelope({ draft: copyTarget, node_clients: [] }));
+    if (url.endsWith('/inbounds/ib-a/copy')) {
+      calls.push([url, options]);
+      assert.deepEqual(JSON.parse(options.body), { target_node_id: 'copy-target', tag: 'page-copy', port: 15443, default_outbound_id: 'ob-a', binding_defaults: { 'client-a': false } });
+      return response(envelope({ draft: copyTarget, inbound_id: 'inbound-1', bindings: [] }));
+    }
+    return pageFetch(url, options);
+  };
+  const savedText = area('inbounds').props.value;
+  const unsavedCopyText = savedText.replace('input', 'unsaved-page-input');
+  await edit('inbounds', unsavedCopyText);
+  const beforeCrossCopy = calls.length;
+  await click('Copy saved inbound to another node');
+  const crossChange = async (label, value) => { await act(async () => renderer.root.find(n => n.props['aria-label'] === label).props.onChange({ target: { value } })); };
+  await crossChange('Saved inbound copy source', 'ib-a');await crossChange('Cross-node copy target', 'copy-target');
+  await crossChange('Cross-node copied tag', 'page-copy');await crossChange('Cross-node copied port', '15443');
+  await crossChange('Target default outbound', 'id:ob-a');await crossChange('New binding client-a', 'false');
+  await click('Copy and save to target');
+  assert.equal(area('inbounds').props.value, unsavedCopyText);
+  assert.equal(calls.slice(beforeCrossCopy).filter(([, options]) => options.method === 'PATCH').length, 0);
+  assert.ok(renderer.root.findAllByType('a').some(n => n.props.href === '/nodes/copy-target/xray'));
+  await click('Cancel cross-node copy');await edit('inbounds', savedText);globalThis.fetch = pageFetch;
+
   const basicControl = (label) => renderer.root.find((entry) => ['input', 'select'].includes(entry.type) && entry.props['aria-label'] === label);
   const basicChange = async (label, value) => { await act(async () => { basicControl(label).props.onChange({ target: { value } }); }); };
   const openBasic = async (index) => { await basicChange('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };

@@ -97,6 +97,8 @@
 
 ## 当前领域合同
 
+- [#1962 C12-F01](../PM15/workers/cross-node-inbound-copy.md)实现 `inbound.CreateInbound(nodeID,CreateInput)(InboundConfig,error)`纯值完整两P0 carrier：深复制可变transport/security/advanced/RawMessage/Profile与UI引用，只覆写明确ID/tag/port/default outbound；空tag从ID稳定生成。依赖ir/transport/security/advanced，不import controller；PM15适配到唯一持久Draft。现builder/compiler不变，Profile引用保留不意味着provider存在，其他计划caller不冒称接通。
+
 - C11-F04 聚合包含同次 `ir.NodeIR`、`[]inbound.InboundIR`、`[]outbound.OutboundIR` 与 warnings/validation 信息，交给 PM06 渲染；不携带 Node A/B Slot产品选择。精确签名与输入来源已在 [C11-F04](workers/C11-F04.md) 冻结。
 - 输入复用 `inbound.ResolvedInbound` 的 Transport/Security/Sockopt/FinalMask/XMUX，以及 `outbound.ResolvedOutbound` 的 Sockopt/XMUX/Mux 和相应协议 arm；不能从 opaque ProtocolConfig/Profile.Config、tag 或空值补出这些字段。VLESS/HY2 outbound arm 内的 stream/security/finalmask、Relay 内部 ServiceUUID 均由实际领域来源提供。
 - 同一 Client 跨 VLESS/HY2 时，PM17 从同次 PM04 记录按入站分别投影 `Identity.uuid` / `Identity.hy2_auth`；PM05 对 builder 与 neutral trace 使用同一投影。持久统计身份另由 caller 传 PM06 `ClientStatIdentity`，不使用展示 label 或凭据生成。

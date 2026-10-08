@@ -4,6 +4,8 @@ PM17；[Function #200](https://github.com/wcyws/xui/issues/200)；[已合并 PR 
 
 ## 冻结 Save 合同
 
+后继[#1962](../../PM15/workers/cross-node-inbound-copy.md)新增 `SaveTx(ctx context.Context,tx *sql.Tx,input drafts.Draft)(drafts.Draft,error)`，消费传入事务，复用原编码/schema验证、三列UPDATE、UTC时间及同tx readback，NotFound不插入，保applied/CreatedAt。Tx变体不要求独立DB/runner、不Begin/Commit/Rollback；原Save的校验顺序/依赖/一次WithTx/error完整保留。Copy经原F02窄adapter消费；本次证明见新任务，以下原验收保持其原边界。
+
 `(*Repository).Save(ctx context.Context, input drafts.Draft) (drafts.Draft, error)`；复用 `NewRepository(db, tx)` 与现有 Draft/Document，无新类型/存储结构。根链：真实 app migration 2008 → F21 GetOrCreate → F22 Save → close/reopen → F21 read。
 
 - NodeID 是原样 UPDATE key，沿用 F21 非空且无首尾空白规则；nil context/非法 NodeID 返回 `invalid`，缺少 repository/db/tx 返回 `unavailable`。不引入反射 nil 或 callback 状态矩阵。

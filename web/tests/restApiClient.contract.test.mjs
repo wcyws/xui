@@ -762,6 +762,20 @@ try {
   assert.equal((await restApiClient.unassignClient(updateId, unassignNodeId)).error.cause, 'unreachable');
   assert.equal(calls.length, 1, 'unassign must not retry');
   for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.unassignClient(updateId, unassignNodeId)).ok, false);
+
+  const copyInput = { target_node_id: draft.node_id, tag: 'copied', port: 15443, default_outbound_id: '', binding_defaults: { 'new-client': false } };
+  const copyResponse = { draft, inbound_id: 'inbound-3', bindings: [] };
+  setFetch(stringify({ok:true,request_id:'copy-result',data:copyResponse}));
+  const copied = await restApiClient.copyInbound('source /?', 'inbound /?', copyInput);
+  assert.equal(copied.ok, true);
+  assert.equal(calls[0][0], '/api/v1/nodes/source%20%2F%3F/inbounds/inbound%20%2F%3F/copy');
+  assert.deepEqual(JSON.parse(calls[0][1].body), copyInput);
+  assert.equal(calls[0][1].method, 'POST');
+  assert.equal(stringify(copied.value.draft), stringify(draft));
+  setFetch({ok:false,request_id:'copy-conflict',error:{code:'CONFLICT',message:'Target conflict'}},409);
+  const failedCopy=await restApiClient.copyInbound('source','inbound',copyInput);
+  assert.equal(failedCopy.error.code,'CONFLICT');assert.equal(failedCopy.error.requestId,'copy-conflict');assert.equal(calls.length,1);
+  for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.copyInbound('source','inbound',copyInput)).ok,false);
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

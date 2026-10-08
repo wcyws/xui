@@ -163,6 +163,16 @@ POST /api/v1/nodes/{id}/test-ssh无body，成功六字段不变；每次显式fr
 
 显式retry_of必须引用同Node、failed、同冻结plan、非unknown Task；retry_root关联原安装marker。只续可证明停止且归属/字节未变的步骤，不归零已有counter。普通重复POST仍拒既有安装，不凭marker成功；共享Dispatcher由Controller在两领域恢复分类后一次启动。完整合同与正式发行/真systemd验收边界见[唯一任务](../pm/PM03/workers/bootstrap-managed-node.md)。
 
+### C08-F06 附属跨节点入站 Copy HTTP（#1962）
+
+`POST /api/v1/nodes/{id}/inbounds/{inbound_id}/copy` 的path为已保存源，body精确必填非null五字段 `target_node_id:string`、`tag:string`、`port:integer(1..65535)`、`default_outbound_id:string`、`binding_defaults:object<clientID,boolean>`。目标须不同；tag非空，目标tag/非零port冲突409。出站明确目标保存ID或空字符串“不建立该映射”，不代表直连。defaults精确涵盖源派生成员中缺目标Binding者，可显式{}；拒绝null bool/缺项/已有或非派生成员覆盖。新增strict仅本入口，原HTTP不改；不是C02-F16 NodeClone。
+
+成功200 common data `{draft,inbound_id,bindings}`，目标Draft与六字段 `node_id/client_id/inbound_ids/enabled/created_at/updated_at` Binding来自同tx真实readback，空成员[]；无GlobalClient凭据/B载体。格式/类型错API_BAD_JSON400，完整性/范围/extra/defaults错INVALID_ARGUMENT400，源/目标保存行或入站缺失404，unavailable503，其余provider code/cause及request_id沿common，外层事务错templates.copy_inbound_failed；失败不假200。
+
+C08-F06同库一次WithTx：纯GetTx/全部ListBindingsByNodeTx→避Document和所有Binding引用分配ID→纯C12-F01→原C10-F02窄tx adapter→C08-F08合并→原C09-F04窄tx adapter→commit。SaveTx/UpsertBindingTx新增显式`*sql.Tx`入口，保原编码/存在检查/时间/readback/error，不拥有事务生命周期；原standalone接口和事务责任保持。新入站与全部Binding任何后段失败均回滚，源disabled也复制引用，目标已有Enabled/关联/CreatedAt保持，新Binding显式bool。
+
+Web `copyInbound`由CrossNodeInboundCopyEditor实际消费，保源local未保存文本、失败参数及秘密隐藏；目标明确重读/编辑/Compile链接走原页面。Profile引用保持但无真实provider仍Compile失败；环境路径复制不部署文件，Copy不Compile/Push/写身份/账本/Task/revision/applied。完整[合同和PM生产验收](../pm/PM15/workers/cross-node-inbound-copy.md)。
+
 ### C02-F17 Draft GET HTTP冻结
 
 `GET /api/v1/nodes/{id}/draft` 无 request body，返回真实 `DraftView`（`draft`、`node_clients`）common envelope；单次调用 C10-F01。缺行初始化及 F08 失败保留初始化由 F01 负责，PM00 #1296 已接通真实 router/app，merge `cf1a399b`。

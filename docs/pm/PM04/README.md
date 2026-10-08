@@ -96,6 +96,8 @@
 
 ## 当前领域合同（2026-09-12）
 
+- [#1962 跨节点入站Copy](../PM15/workers/cross-node-inbound-copy.md)新增 `UpsertBindingTx(ctx,tx,binding)`供原F04的transaction-bound adapter消费。原standalone完整upsert、校验/回调/时间/error保持；成员合并属于PM15 F08，保目标既有关联/Enabled/CreatedAt，仅新Binding显式bool。全局身份与B不复制；全部写入由F06同库事务提交，永久owner不变。
+
 - 一个全局 Client身份可绑定多个节点；Binding只负责 Client/Inbound关联与启用状态，用户 B总额度按全局 Client跨节点累计，不能复制为每节点独立额度。
 - PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。
 - C09-F07 的当前绑定 + 已入账 lifetime 只读组合已按 [#1419](https://github.com/wcyws/xui/issues/1419) 转属 PM10；本领域 C01-F19 只提供完整 Binding，不解释 B 账本或节点运行状态。

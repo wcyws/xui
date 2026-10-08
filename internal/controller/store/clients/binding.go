@@ -88,47 +88,9 @@ func (r *Repository) UpsertBinding(ctx context.Context, input client.NodeClientB
 			return callbackErr
 		}
 
-		callbackPhase = "node_lookup"
-		var exists int
-		if err := tx.QueryRowContext(ctx, selectBindingNodeSQL, input.NodeID).Scan(&exists); err != nil {
-			if errors.Is(err, sql.ErrNoRows) {
-				callbackErr = fmt.Errorf("%w: %w", errBindingNodeNotFound, err)
-			} else {
-				callbackErr = err
-			}
+		persisted, callbackErr = writeBinding(ctx, tx, input, encodedInboundIDs, now, &callbackPhase)
+		if callbackErr != nil {
 			return callbackErr
-		}
-
-		callbackPhase = "client_lookup"
-		if err := tx.QueryRowContext(ctx, selectBindingClientSQL, input.ClientID).Scan(&exists); err != nil {
-			if errors.Is(err, sql.ErrNoRows) {
-				callbackErr = fmt.Errorf("%w: %w", errBindingClientNotFound, err)
-			} else {
-				callbackErr = err
-			}
-			return callbackErr
-		}
-
-		callbackPhase = "upsert"
-		if _, err := tx.ExecContext(
-			ctx,
-			upsertBindingSQL,
-			input.NodeID,
-			input.ClientID,
-			string(encodedInboundIDs),
-			bindingEnabledValue(input.Enabled),
-			now.Format(time.RFC3339Nano),
-			now.Format(time.RFC3339Nano),
-		); err != nil {
-			callbackErr = err
-			return err
-		}
-
-		callbackPhase = "readback"
-		persisted, err = scanBinding(ctx, tx, input.NodeID, input.ClientID)
-		if err != nil {
-			callbackErr = err
-			return err
 		}
 		callbackCompleted = true
 		return nil
@@ -272,4 +234,80 @@ func notFoundBindingError(input client.NodeClientBinding, cause error) error {
 
 func failedBindingError(input client.NodeClientBinding, phase string, cause error) error {
 	return diagnosticBindingError(CodeClientRepoUpsertBindingFailed, "node-client binding repository upsert failed", phase, input, cause)
+}
+
+// UpsertBindingTx writes through the caller transaction without owning its lifecycle.
+func (r *Repository) UpsertBindingTx(ctx context.Context, tx *sql.Tx, input client.NodeClientBinding) (client.NodeClientBinding, error) {
+	if ctx == nil {
+		return client.NodeClientBinding{}, invalidBindingError(input, "context")
+	}
+	if err := ctx.Err(); err != nil {
+		return client.NodeClientBinding{}, failedBindingError(input, "context", err)
+	}
+	if err := validateBinding(input); err != nil {
+		return client.NodeClientBinding{}, invalidBindingError(input, "entity")
+	}
+	if r == nil || tx == nil {
+		return client.NodeClientBinding{}, unavailableBindingError(input)
+	}
+
+	inboundIDs := cloneBindingStrings(input.InboundIDs)
+	encodedInboundIDs, err := json.Marshal(inboundIDs)
+	if err != nil {
+		return client.NodeClientBinding{}, failedBindingError(input, "encode", err)
+	}
+	phase := "node_lookup"
+	persisted, err := writeBinding(ctx, tx, input, encodedInboundIDs, time.Now().UTC(), &phase)
+	if err != nil {
+		if errors.Is(err, errBindingNodeNotFound) || errors.Is(err, errBindingClientNotFound) {
+			return client.NodeClientBinding{}, notFoundBindingError(input, err)
+		}
+		return client.NodeClientBinding{}, failedBindingError(input, phase, err)
+	}
+	return persisted, nil
+}
+
+func writeBinding(ctx context.Context, tx *sql.Tx, input client.NodeClientBinding, encodedInboundIDs []byte, now time.Time, phase *string) (client.NodeClientBinding, error) {
+	*phase = "node_lookup"
+	var exists int
+	var lookupErr error
+	if err := tx.QueryRowContext(ctx, selectBindingNodeSQL, input.NodeID).Scan(&exists); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			lookupErr = fmt.Errorf("%w: %w", errBindingNodeNotFound, err)
+		} else {
+			lookupErr = err
+		}
+		return client.NodeClientBinding{}, lookupErr
+	}
+
+	*phase = "client_lookup"
+	if err := tx.QueryRowContext(ctx, selectBindingClientSQL, input.ClientID).Scan(&exists); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			lookupErr = fmt.Errorf("%w: %w", errBindingClientNotFound, err)
+		} else {
+			lookupErr = err
+		}
+		return client.NodeClientBinding{}, lookupErr
+	}
+
+	*phase = "upsert"
+	if _, err := tx.ExecContext(
+		ctx,
+		upsertBindingSQL,
+		input.NodeID,
+		input.ClientID,
+		string(encodedInboundIDs),
+		bindingEnabledValue(input.Enabled),
+		now.Format(time.RFC3339Nano),
+		now.Format(time.RFC3339Nano),
+	); err != nil {
+		return client.NodeClientBinding{}, err
+	}
+
+	*phase = "readback"
+	persisted, err := scanBinding(ctx, tx, input.NodeID, input.ClientID)
+	if err != nil {
+		return client.NodeClientBinding{}, err
+	}
+	return persisted, nil
 }

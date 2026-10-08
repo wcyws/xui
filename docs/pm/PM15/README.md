@@ -113,10 +113,11 @@
 
 ## 当前状态
 
-本轮补齐中心保存/Push与导出来源责任，不宣称模板/导出已实现或运行验收。
-
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)实现一个单目标的完整typed配置和全部源成员引用同库原子保存结果，接正常嵌入SPA/目标重读/原Compile。目标已有Binding关联及Enabled保持，新Binding显式选择；身份与B复用，无自动Save local/Push、Profile provider或文件部署。独立验收和真实生命周期终态只取任务/#1962，不将合同/实现提交当delivered。
 
 ## 接口与任务证据
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+- [唯一合同与PM验收](workers/cross-node-inbound-copy.md)：精确wire、C12-F01纯值、F06/F08及SaveTx/UpsertBindingTx、完整可运行材料和限制；原standalone provider保持。
+- [本人Reference实读](REFERENCE_NOTES.md)、[计划与完成边界](PLAN.md)。本题以外TemplateRepo/NodeClone/其他Copy/静态导出仍按各真实provider/consumer接续，旧栈不接管。
+
+唯一正式Worker `WORKER-PM15-1962`，thread `01a11d7b-ce34-7602-8298-cb78e61bcbf2`，assigned detached冻结基线`c5494c1d`，实际gpt-6-astra/medium、never/full；创建请求/结果及持久列表在PM本树`.local/cross-node-inbound-copy/worker-create-{request,result}.json`、`worker-visible.json`。自然终态、验收/归档与必要资源/Git收口事实落[#1962](https://github.com/wcyws/xui/issues/1962)及原消息箱，不从旧启动回执推定当前状态。

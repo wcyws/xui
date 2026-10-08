@@ -14,7 +14,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -65,6 +65,7 @@ class UnavailableApiClient implements ApiClient {
 
   listRevisions(_nodeId: string): Promise<Result<RevisionSummary[]>> { return unavailable(); }
   restoreDraft(_nodeId: string, _revisionId: string): Promise<Result<NodeDraft>> { return unavailable(); }
+  async copyInbound(_sourceNodeId: string, _inboundId: string, _input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailable(); }
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return unavailable();
   }
