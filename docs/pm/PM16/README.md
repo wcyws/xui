@@ -6,7 +6,7 @@ integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://githu
 
 六源复制 consumer 已接原保存编译链。PM 独立审完整产品 diff、真实 provider-consumer、七份 source/实际输入与独立断言，并在本人 normalproduction 嵌入 SPA/十四 migrations/新 SQLite/持久 key 亲跑通过：六新 ID/tag/protocol 与原表单代表控件经同 DB/key 新 Controller/browser 实际回读，完整 Compile 保源配置，未 Save 读旧；原入站明确选 HTTP 副本 ID 才路由新 tag，duplicate 原失败经原 Basic 显式纠正恢复。二十八 pure+两 shutdown 全 schema/十四表零写，四 Save 仅目标三列/version+1；公共复制/Page、typecheck/正常 build 通过。准备、HTTP 模拟、local-typed-renderer及材料边界取 [PM 独立验收](workers/outbound-copy-form.md#pm-独立验收与交付)。
 
-唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同唯一 PR，准确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1957/原消息箱，不预写未来收口。所有 PM-owned 尾项闭合才 delivered/立即自然 final，PM 原树留 Supervisor。
+唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同 [唯一 PR #1958](https://github.com/wcyws/xui/pull/1958)，准确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1957/原消息箱，不预写未来收口。所有 PM-owned 尾项闭合才 delivered/立即自然 final，PM 原树留 Supervisor。
 
 只当前节点 local 配置复用，源/引用/unknown-null-number token、VLESS RAW+REALITY/internal service_uuid、身份 Binding/独立 A-B 历史保持；dependency 仅图。无 C08-F07/C13-F01/跨节点 Copy/Template/Relay/WARP/Profile/Go-API-schema-依赖/网络 Push声明或业务删除授权，无债。旧已交/accepted 与指定资源只读复用，不重验唤醒、复制解包旧包或接管独立治理；必要 source/实际输入结果保一次引用，不恢复全树 ignored/Gitadmin/历史备份。checkpoint 非审批，无阻塞继续。
 
