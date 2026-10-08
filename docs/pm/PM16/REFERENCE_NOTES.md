@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 VLESS 传输 / 安全组合切换 #1955
+
+PM16-1955 本人于 2026-10-09 核 manifest 与只读 checkout：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/inbounds/form/InboundFormModal.tsx` newStreamSlice/onNetworkChange 与 transport/security selector，`useSecurityActions.ts` onSecurityChange；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_internet.go` TransportProtocol.Build/StreamConfig.Build 的 network/security/REALITY 及 matching transport 消费。本人逐文件 SHA256/范围在 assigned `.local/inbound-combination-form/pm/reference-read.json`，没有冒用 Supervisor 阅读。
+
+采用显式分层选择和清除不匹配已知 arm，XUI 原 typed provider 恰一 matching arm 决定精确 shape；最终选择与打开相同的组完全不动。拒绝参考面板 schema 默认、证书代选、keypair/ShortID/SpiderX 自动生成、mKCP/HTTPUpgrade 或直接 wire JSON 写入。Core REALITY 限 RAW/XHTTP/gRPC，与原 XUI WS+REALITY 错误一致；由原 Submit 显式纠正，不自动降级另一侧。
+
+本人实读原 Basic/fields、WS-gRPC/TLS/REALITY/XHTTP matching consumer、共享敏感控件与 XrayPage editGroup/formsEditKey、Draft preview 身份投影、VLESS builder、ValidateInboundCombination/Transport/Security 和 CompileInbounds renderTransport/renderSecurity。组合只改变目标对应类别，保另一侧/协议/高级值；空 TLS/Reality 由原表单补齐，Compile 保原错误/中心身份，不称 Core 运行支持。完整行为与可运行最小材料取 [本题合同](workers/inbound-combination-form.md)，Worker 须本人实读适用源码、独立记录取舍。
+
 ## 原 Basic 已有 VLESS 协议参数 #1953
 
 PM16-1953 本人于 2026-10-08 实际核共享只读 checkout HEAD/字节：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/pages/inbounds/form/protocols/vless.tsx`；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` inbound Build/decryption 与 client.flow 至 fallback 边界。本人 digest/范围在 `.local/inbound-vless-protocol-form/pm/reference-read.json`，没有冒用上级阅读。

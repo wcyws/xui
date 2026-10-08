@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前已有 VLESS 传输 / 安全组合切换 #1955
+
+integrating `PM16-1955` 直属 `SUPERVISOR`，任务 [#1955](https://github.com/wcyws/xui/issues/1955)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一分支 `codex/pm16-inbound-combination-1955`。在原 Basic 已有 VLESS 目标内显式改 transport/security，与原基础及协议字段同 Submit→现匹配表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→原 Compile 中心身份消费。完整单 arm/未改保真/WS+REALITY/坏组/敏感提示/原失效/精确路径和最小材料见 [合同 v1](workers/inbound-combination-form.md)，安排见 [PLAN](PLAN.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#已有-vless-传输--安全组合切换-1955)。
+
+PM 已核真实 root 原服务、Sol/max、never/full、非空 turn/原生持久列表及 clean 基线 `d4882adb1abcbd8f67d05316311efe81e3b6b985`，完整适用 current/catalog 与真实 provider/Reference 亲读；冻结提交后创建唯一正式 detached Sol/high Worker。产品与必要 current/catalog 同唯一 PR，PM 独立审 diff/source 输入断言、normalproduction 亲验及合并、Worker 自然终态 close/fresh 精确归档/Git/必要资源收口后才 delivered/立即自然 final，PM 原树留 Supervisor。旧 #1953/创建/accepted/稳定资源只读复用，不重验或重打旧包；永久 owner/Go/API/schema/依赖/身份 Binding/出站内部 service_uuid 保持，仅 UI/local/中心持久/原 Compile，无债或网络 Push/完整协议转换声明。精确启动与最终生命周期只取 #1955/#5/原消息箱。
+
 ## 当前任务：原 Basic 已有 VLESS 协议参数 #1953
 
 integrating `PM16-1953` 直属稳定 `SUPERVISOR`，任务 [#1953](https://github.com/wcyws/xui/issues/1953)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一分支 `codex/pm16-inbound-vless-protocol-1953`。在原 Basic 目标/打开/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local；原 Save→同 DB/key 新 Controller/new browser 两实际控件回读→原 Compile 消费中心真实身份。Hysteria2/原基础行为保持，非对象协议组不可编辑但原基础可用，不增并列选择器或自动 shape/seed。完整合同、精确路径、Worker 随交材料/PM 最小亲验与生命周期边界见 [本题](workers/inbound-vless-protocol-form.md)，本人 Reference 见 [实读取舍](REFERENCE_NOTES.md#原-basic-已有-vless-协议参数-1953)，安排见 [PLAN](PLAN.md)。
