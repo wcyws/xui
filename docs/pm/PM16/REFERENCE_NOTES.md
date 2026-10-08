@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 当前节点六类非 Relay 出站复制 #1957
+
+本人 PM16-1957 实读已核 checkout/manifest `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/lib/xray/inbound-clone.ts` 完整70行、`pages/inbounds/InboundsPage.tsx` confirmClone、`pages/xray/outbounds/OutboundsTab.tsx` mutate/openAdd/openEdit/onConfirm/confirmDelete/importOutbounds；本人文件hash和范围留 `.local/outbound-copy-form/pm-reference-read.json`，没有借用上级阅读结论或复制源码。
+
+clone payload 显示明确源配置生成另一个对象；inbounds调用含直接API新增/随机port和清身份/运行计数，OutboundsTab则用显式local append/edit、另行保存并有自动tag引用传播。采用显式选源/新对象/独立编辑与单独保存的交互。它没有相同出站复制入口；XUI 本题在同node/current lossless文本保全配置，仅改新ID/显式tag，现表单与原Save/Compile消费。
+
+拒绝普通JSON parse/stringify舍入、shape fallback/default seed、随机tag/port、身份或运行计数复制/重建、直接API保存、多节点传播和自动引用清理/改名。新ID复用现node-scoped首空闲规则；VLESS内部service credential与普通Client分开，不能由Reference的入站clone推导其复制授权。完整产品行为与证据边界见 [合同](workers/outbound-copy-form.md)。
+
 ## 已有 VLESS 传输 / 安全组合切换 #1955
 
 PM16-1955 本人于 2026-10-09 核 manifest 与只读 checkout：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/inbounds/form/InboundFormModal.tsx` newStreamSlice/onNetworkChange 与 transport/security selector，`useSecurityActions.ts` onSecurityChange；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_internet.go` TransportProtocol.Build/StreamConfig.Build 的 network/security/REALITY 及 matching transport 消费。本人逐文件 SHA256/范围在 assigned `.local/inbound-combination-form/pm/reference-read.json`，没有冒用 Supervisor 阅读。
