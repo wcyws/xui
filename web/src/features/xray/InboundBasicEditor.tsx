@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { basicFields, readBasicInputs, submitBasicFields, type BasicFields, type BasicInbound, type BasicOutbound } from './inboundBasicFields';
+import { basicFields, basicKind, readBasicInputs, submitBasicFields, vlessFields, vlessProtocolConfig, type BasicFields, type BasicInbound, type BasicOutbound } from './inboundBasicFields';
+import { XHTTPField } from './InboundXMUXFields';
+import { fieldEdits, type FieldEdits } from './xhttpFields';
 
 export function InboundBasicEditor({ inboundsText, outboundsText, disabled, onSubmit }: {
   inboundsText: string;
@@ -37,8 +39,8 @@ export function InboundBasicEditor({ inboundsText, outboundsText, disabled, onSu
       onClick={() => setOpened({ index: Number(selected), inbounds: inboundsText, outbounds: outboundsText })}>Edit inbound basic fields</button>
     </> : null}
     {current ? <BasicForm inbound={inputs.inbounds[opened.index]} outbounds={inputs.outbounds}
-      onCancel={() => setOpened(null)} onSubmit={(original, fields) => {
-        onSubmit(submitBasicFields(inboundsText, opened.index, original, fields));
+      onCancel={() => setOpened(null)} onSubmit={(original, fields, protocolEdits) => {
+        onSubmit(submitBasicFields(inboundsText, opened.index, original, fields, protocolEdits));
         setOpened(null);
       }} /> : null}
   </section>;
@@ -48,10 +50,12 @@ function BasicForm({ inbound, outbounds, onCancel, onSubmit }: {
   inbound: BasicInbound;
   outbounds: BasicOutbound[];
   onCancel: () => void;
-  onSubmit: (original: BasicFields, fields: BasicFields) => void;
+  onSubmit: (original: BasicFields, fields: BasicFields, protocolEdits: FieldEdits | null) => void;
 }) {
   const [original] = useState(() => basicFields(inbound));
   const [fields, setFields] = useState(original);
+  const protocol = vlessProtocolConfig(inbound);
+  const [protocolEdits, setProtocolEdits] = useState(() => protocol ? fieldEdits(protocol, vlessFields) : null);
   const portChanged = fields.port !== original.port;
   const portValid = !portChanged || (/^\d+$/.test(fields.port) && Number(fields.port) >= 1 && Number(fields.port) <= 65535);
   const outboundIndex = outbounds.findIndex((row) => row.id === fields.default_outbound_id);
@@ -59,7 +63,9 @@ function BasicForm({ inbound, outbounds, onCancel, onSubmit }: {
   const edit = (field: keyof BasicFields, value: string) => setFields((current) => ({ ...current, [field]: value }));
   return <div role="dialog" aria-label="Edit inbound basic fields" className="inbound-basic-form">
     <dl className="kv"><dt>id (read-only)</dt><dd className="mono">{inbound.id}</dd>
-      <dt>protocol (read-only)</dt><dd>{inbound.protocol}</dd></dl>
+      <dt>protocol (read-only)</dt><dd>{inbound.protocol}</dd>
+      <dt>transport.Kind (read-only)</dt><dd>{basicKind(inbound, 'transport')}</dd>
+      <dt>security.Kind (read-only)</dt><dd>{basicKind(inbound, 'security')}</dd></dl>
     <div className="inbound-basic-fields">
       <label>tag<input aria-label="Inbound tag" value={fields.tag} onChange={(event) => edit('tag', event.target.value)} /></label>
       <label>listen<input aria-label="Inbound listen" value={fields.listen} onChange={(event) => edit('listen', event.target.value)} /></label>
@@ -76,8 +82,15 @@ function BasicForm({ inbound, outbounds, onCancel, onSubmit }: {
     {missing ? <p className="muted">Current default reference is missing; it stays unchanged unless you select another mapping. Backend validation/compilation reports unresolved references.</p> : null}
     {!portValid ? <p role="alert" className="draft-edit-error">Edited port must be an integer from 1 to 65535.</p> : null}
     <p className="muted">Unedited optional fields keep their original absent/null/empty values. Clearing listen or the default mapping submits an explicit empty string when changed.</p>
+    {inbound.protocol === 'vless' ? <section aria-label="VLESS protocol parameters">
+      <h4>VLESS protocol parameters</h4>
+      {protocol && protocolEdits ? <div className="xhttp-fields">{vlessFields.map((definition) => <XHTTPField key={definition.name}
+        definition={definition} original={protocol} edit={protocolEdits[definition.name]}
+        onChange={(edit) => setProtocolEdits((current) => ({ ...current!, [definition.name]: edit }))} />)}</div>
+        : <p className="muted">Protocol parameters are not editable: protocol_config must be an object. Original JSON is kept; basic fields remain editable.</p>}
+    </section> : null}
     <div className="draft-actions">
-      <button type="button" disabled={!portValid} onClick={() => onSubmit(original, fields)}>Submit to local Draft</button>
+      <button type="button" disabled={!portValid} onClick={() => onSubmit(original, fields, protocolEdits)}>Submit to local Draft</button>
       <button type="button" onClick={onCancel}>Cancel basic edit</button>
     </div>
   </div>;

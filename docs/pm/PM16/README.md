@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：两种 P0 入站本地创建 #1951
+## 当前任务：原 Basic 已有 VLESS 协议参数 #1953
+
+integrating `PM16-1953` 直属稳定 `SUPERVISOR`，任务 [#1953](https://github.com/wcyws/xui/issues/1953)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一分支 `codex/pm16-inbound-vless-protocol-1953`。在原 Basic 目标/打开/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local；原 Save→同 DB/key 新 Controller/new browser 两实际控件回读→原 Compile 消费中心真实身份。Hysteria2/原基础行为保持，非对象协议组不可编辑但原基础可用，不增并列选择器或自动 shape/seed。完整合同、精确路径、Worker 随交材料/PM 最小亲验与生命周期边界见 [本题](workers/inbound-vless-protocol-form.md)，本人 Reference 见 [实读取舍](REFERENCE_NOTES.md#原-basic-已有-vless-协议参数-1953)，安排见 [PLAN](PLAN.md)。
+
+原 Basic 两协议成员与原四字段共同 Submit 已接原 consumer；PM 独立审完整 diff/provider、六份 source 的实际输入与独立断言，在本人 normalproduction embedded SPA/14 migrations/新 SQLite/持久 key 亲跑通过。同 DB/key 新 Controller/fresh browser 六个实际控件回读，原 Compile 核两名真实绑定用户的 UUID/CoreEmail/stat/maps 与 decryption/flow；空 flow 省略及一条 null 原失败经同 Basic Unset/Save 恢复通过。16 browser pure+2 shutdown 全 schema/14 表零写，4 Save 仅目标 Document/version/time 且各+1，身份/四 Binding/独立非零 A-B 政策账本历史/其他 Draft/Task/revision/applied 与其他完整产物保持。相关公共组件/typecheck/normalbuild 通过，Save 失败及原失效/两生成 guard 为 HTTP 模拟；必要 source/实际输入结果与准备/local-typed-renderer 限制见 [PM 独立验收](workers/inbound-vless-protocol-form.md#pm-独立验收与交付)。
+
+唯一正式 Worker 完成合同及可运行材料后自然 final；产品与必要 current/catalog 同 [唯一 PR #1954](https://github.com/wcyws/xui/pull/1954)，精确合并/Worker close 归档/Git/必要资源终态只取 #1953/#5/原消息箱，不预写未来终态。PM 全部尾项完成才 delivered/自然 final，PM 原树和本地分支留 Supervisor。只补 C29-F04/F05 consumer，不改 Go/API/schema/依赖/永久 owner/中心身份或出站内部 service_uuid；原 Compile 不证明所有 Core 取值合法，无债。旧成果/accepted/指定资源只读复用，不重验唤醒、解包复制旧树或接管独立治理。
+
+## 已交两种 P0 入站本地创建 #1951
 
 [#1951](https://github.com/wcyws/xui/issues/1951)、tracking [#5](https://github.com/wcyws/xui/issues/5) 已接 VLESS/Hysteria2 本地新增→现表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→现 Client 页面显式已有身份 Binding→原 Compile 与明确默认路由。integrating PM16-1951 直属稳定 SUPERVISOR；完整两种最小 shape、显式输入、node-scoped 首空闲 ID、共享失效及精确路径见 [合同](workers/inbound-create-form.md)，本人 Reference 取舍见 [Reference](REFERENCE_NOTES.md#两种-p0-入站本地创建-1951)，当前能力与边界见 [PLAN](PLAN.md)。
 
