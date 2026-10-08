@@ -51,7 +51,7 @@ Codex 与 Zcode 看不到对方的对话、记忆、子 agent 或运行状态，
   已无价值则关闭。Zcode 不得直接领取 Reserve。
 - 规划、相关依赖变化、返回或收口时复核受影响的任务和 Reserve；向 Supervisor 简述发布结果、阻塞或
   取舍变化，不逐小函数重复空回执。发布后立即继续独立的 Codex 工作，同一任务不再创建 Codex Worker。
-- Zcode 返回不要求原 PM 常驻。只有 PM 槽位可用且不打断主线时，Supervisor 才恢复或创建同领域 PM 验收。
+- Zcode 返回不要求原 PM 常驻。只有 PM 槽位可用且不打断主线时，Supervisor 才沿原未完成目标恢复 PM，或在原目标已accepted时创建同领域新PM验收；不重开已验收Role。
 - 验收通过不创建 Worker；确需 Codex 技术返修时才按普通规则创建 Worker。
 
 Reviewer 只在真实的跨 PM、架构、ownership 或交付包排重问题中检查 Zcode ownership；普通 Worker

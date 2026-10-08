@@ -201,7 +201,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 ## 项目级机械检查
 
-用一个项目级入口每600秒检查：原生turn失败、下级异常结束而未报告交付/阻塞/待裁决，以及重要消息未解决的投递问题。只取必要runtime/turn摘要和持久投递记录，不读全量聊天或分析代码，不自动重派、中断、验收；管理者空闲但仍有下级执行是正常状态，turn completed不作为交付。
+用一个项目级入口每600秒检查：原生turn失败、下级异常结束而未报告交付/阻塞/待裁决，以及重要消息未解决的投递问题。只取必要runtime/turn摘要和持久投递记录，不读全量聊天或分析代码，不自动重派、中断、验收；单个Role/通知的服务读取失败记录原错误并继续核其余项，不把未查到当健康；管理者空闲但仍有下级执行是正常状态，turn completed不作为交付。
 
 ```sh
 "$RM" check --quiet
@@ -215,7 +215,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 /work/xui/tools/role-mailbox/setup.sh --install-check
 ```
 
-普通`setup.sh`安装依赖并init或migrate；`--install-check`另安装每十分钟的`check --quiet`，日志在共享运行区`.local/role-mailbox/check.log`。不为每个Role起守护进程，不另起daemon；原生桌面定时任务会调用模型，不作为此检查入口。安装与真实启用须分别记录，仓库交付或TEST成功不表示生产已启用。
+普通`setup.sh`安装依赖并init或migrate；`--install-check`另安装每十分钟的`check --quiet`，日志在共享运行区`.local/role-mailbox/check.log`，cron固定调用Git common-dir对应主工作区入口，不依赖可回收的linked worktree。不为每个Role起守护进程，不另起daemon；原生桌面定时任务会调用模型，不作为此检查入口。安装与真实启用须分别记录，仓库交付或TEST成功不表示生产已启用。
 尚无事件表的旧库必须显式`migrate`，保留Role、消息、指令和回执，并将所有旧Role置paused；新库新登记Role本地paused默认为0，仍受上级链限制。迁移、检查安装和恢复是不同动作，不能用启用检查来自动复工旧任务。本轮真实部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
 
 ## 收口与自动交接
@@ -230,7 +230,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
 `accept`清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。
-按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒，注册Role仍有活跃turn时拒绝归档，不借archive隐式中断。
+按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒；当前绑定及已换绑前任都核runtime与最新turn，任一仍活动即拒绝归档，不借archive隐式中断。
 必要中断仍用`rpc turn/interrupt`的threadId/turnId，由本Role管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
 确需恢复归档可见性时由管理者显式`rpc thread/unarchive`；不会因此启动新turn或解除暂停。
@@ -250,11 +250,21 @@ PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付
 
 3. **继任核理解，创建者核真实启动。** 首turn完成DELIVERY的来源/理解核对和环境/配置/持久列表核验，在原交接包指定位置写回事实与下一动作；影响接续的缺项先定向补齐。元数据用`thread/read(includeTurns=false)`及`thread/turns/list`，必要细节才用限定threadId/turnId的`thread/items/list`。旧资料读取不resume、不启动旧turn；无关历史不加载。创建者用结果中的新ID核回执和实际配置；接手前`status --live`仍指旧任，未绑定继任不能冒用Role的report/ack。
 
-Supervisor同账号自动交接由继任完成来源/理解核验后，自动核前任最新自然final、completed/error=null且无在途执行、空队列，再换绑并归档前任、继续原授权。**不要求继任先固定结束一次准备turn。** 创建者核实际启动、配置及ready理解回执后马上自然final，不再追加工作；继任需要时只作一次有界等候，再fresh核终态，不能用archive打断前任。
+Supervisor同账号自动交接由继任完成来源/理解核验后，自动核前任最新自然final、completed/error=null且无在途执行、空队列，再换绑并归档前任、继续原授权。继任可在首turn直接完成，不要求先结束准备turn。前任核ready后只落实以下接续输入并马上自然final，不再追加工作。
 
-若继任实际已结束而交接未完成，由原创建者或原包点名的获授权人工终端显式续**这个继任ID**，不另建。先核最新turn、真实final/error和队列，分清正常结束与运行异常；异常沿原链处理，未消费输入或请求结果不明先核原请求，不盲发第二次。必要时`rpc thread/resume`带`excludeTurns=true`，再`rpc turn/start`，使用该ID所属服务（`--runtime-thread NEW_ID`），沿原start结构传threadId、已核model/effort/权限及非空剩余接管输入。核实际非空turn并将请求/结果落原包后，创建者马上自然final。不能用一次active观察代替实际接续事实，也不为了走恢复分支要求正常运行的继任先结束。
+**前任退出前落实一次接续，不能以继任active替代。** 在原包保存指向唯一继任ID的非空接管输入、唯一`clientUserMessageId`及提交结果，用`rpc thread/queue/add`提交一次。该输入只要求核原包与前任最新终态后完成原交接；若已换绑并归档则结束这条重复提醒，不重复派工。继任仍忙时留在其原生队列，已经idle时按原生机制消费；notLoaded时核原队列后用`thread/resume(excludeTurns=true)`加载同一ID。调用沿该ID所属服务；确认原请求已排队或已消费，保存原queue/turn证据后前任立即final。不要额外`turn/start`同一已排队输入。
 
-继任续跑只补变化，仍须fresh核前任最新终态后继续；未满足门槛就保留原请求及接续owner，不预称完成。未换绑时Role的send仍发给旧任，不能拿它唤醒继任；checker不会代续未绑定继任，不为此新增常驻机制。
+接续请求字段如下；`input`正文第一行保留同一marker，便于只核原请求：
+
+```json
+{"threadId":"NEW_ID","clientUserMessageId":"handoff-UNIQUE_ID","input":[{"type":"text","text":"[handoff-UNIQUE_ID]\n按原交接包只补变化，核前任最新终态后接管归档；已完成则结束本提醒，不重复派工。"}]}
+```
+
+原生`clientUserMessageId`不是幂等保证。提交前在原包固定请求，结果不明时只查该ID队列及从提交前baseline起的指定turn/items；找到原marker即记排队/已消费，找不到仍记unknown并交原执行者核查，不换ID重发。现有创建result不能代替这个接续结果，也不能用一次active观察替代。恢复已有交接时先复用原请求，不重新创建继任。
+
+继任需要时只作一次有界等候并fresh核前任；不能用archive打断。到期仍活动时，若原接续输入尚在队列，可自然结束当前准备turn，由该输入续同一ID；已消费的当前turn不是未来唤醒。若仍有真实执行/用户新输入，且没有后续输入，记录具体未满足条件与接续owner，沿原链处理，不称自动接续已落实，不循环排队自唤醒。
+
+若继任在前任安排接续前已经结束，仍按上述一次队列输入续这个ID；异常先核最新turn、真实final/error和队列，沿原链处理。已绑定后的日常安排使用Role通信；未绑定时Role的send仍发给旧任，不能拿它唤醒继任。checker只检查已登记Role和重要消息，不执行交接包中的预存请求；本流程复用现有原生队列，不增加定时任务或常驻机制。
 
 4. **换绑原Role。** fresh确认前任无在途执行且继任完成核验；原已核下级返回事实出现新执行/矛盾时，先按DELIVERY处理原链。由继任本身或获授权人工终端换绑，已有用户会话不用create或register第二个Role。以下以Worker为例，其余Role相同：
 
@@ -271,7 +281,7 @@ Supervisor同账号自动交接由继任完成来源/理解核验后，自动核
 
 5. **核换绑、归档，再通知接续。** 读回当前绑定、原任务/成果、下级返回、暂停和未处理事项；先完成旧任归档读回，再发可能唤醒下级的通知或续派。
 
-归档前再次定向核旧ID最新turn与在途执行：原生队列可能在先前终态检查后消费，换绑不保证跨系统零竞态。旧提醒已成turn时等其按原交接安排自然结束，不能用archive中断。确认后精确archive旧ID并按原cwd/服务的archived列表读回，退出临时重叠。
+归档前再次定向核旧ID最新turn与在途执行：原生队列可能在先前终态检查后消费，换绑不保证跨系统零竞态。旧提醒已成turn时等其按原交接安排自然结束，不能用archive中断。确认后精确archive旧ID并按原cwd/服务的archived列表读回，退出临时重叠。Supervisor自动交接若在首turn已经完成，还须按原包的clientUserMessageId核本人队列，仅删除那条尚未消费的接续提醒并读回；已消费不谎称撤回，用户输入保留。
 
 随后新任以本人Role向直属上级一次`report --kind decision --phase takeover-complete`，给出旧/新thread、实际绑定/归档、原包、已接成果/剩余项和可执行安排；这是接手事实回执，不是再申请交接许可，未解除的停新增安排仍保持。无直属上级不发此报告。管理者新任还用`send`向直属未收口下级明确当前接续人、同一Role和原任务安排，优先合并下一条接续指令，在其恢复依赖工作前到达；不逐层广播、不等全员ack作为交接屏障，不唤醒accepted Role。暂停下级的通知留原任务，获准恢复时一并送达，不为通知解除pause。创建/ready、换绑、归档、通知各自取证；安全交回但目标未完的下级由新任沿原链续跑。账号切换按DELIVERY核整链条件，留旧账号收尾者仍通过已记录服务通信。
 
