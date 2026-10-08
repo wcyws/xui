@@ -22,6 +22,7 @@ import { OutboundVLESSConnectionEditor } from '../features/xray/OutboundVLESSCon
 import { OutboundMuxEditor } from '../features/xray/OutboundMuxEditor';
 import { OutboundBasicEditor } from '../features/xray/OutboundBasicEditor';
 import { OutboundCreateEditor } from '../features/xray/OutboundCreateEditor';
+import { OutboundCopyEditor } from '../features/xray/OutboundCopyEditor';
 import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor';
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
@@ -253,6 +254,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <OutboundCreateEditor key={`outbound-create-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(text) => editGroup('outbounds', text)} />
+        <OutboundCopyEditor key={`outbound-copy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundBasicEditor key={`outbound-basic-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('outbounds', text)} />
