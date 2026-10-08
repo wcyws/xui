@@ -511,6 +511,14 @@ class Store:
             self.db.execute(
                 "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? "
                 "WHERE id=? AND recipient=? AND handled_at IS NULL", (now(), actor["thread_id"], note, mid, role))
+            message = self.one('SELECT * FROM messages WHERE id=? AND recipient=?', (mid, role))
+            if message['kind'] == 'decision':
+                for settled in self.db.execute("SELECT id,evidence FROM messages WHERE sender=? AND recipient=? "
+                                               "AND kind='runtime_settled' AND handled_at IS NULL",
+                                               (message['sender'], role)).fetchall():
+                    if json.loads(settled['evidence'])[0]['report_id'] == mid:
+                        self.db.execute('UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? WHERE id=?',
+                                        (now(), actor['thread_id'], note, settled['id']))
         if not events.pending(self, role):
             events.cancel_notifications(self, role)
         return self.one("SELECT * FROM messages WHERE id=? AND recipient=?", (mid, role))
@@ -615,6 +623,41 @@ class Store:
                 return instruction  # Absence is not proof of rejection; never resend.
 
 
+def settle(store, manager, message_id, rpc, deadline):
+    """Observe one reported closing turn without locking, accepting or activating."""
+    message = store.one('SELECT * FROM messages WHERE id=?', (message_id,))
+    role = store.child(manager, message['sender'])
+    if message['recipient'] != manager or message['kind'] not in ('delivered', 'decision'):
+        raise ValueError('Settle requires a delivered/decision message to its direct manager')
+    thread_id, turn_id, observed = role['thread_id'], None, None
+    expected = 'delivered' if message['kind'] == 'delivered' else 'needs_decision'
+    while True:
+        role = store.child(manager, message['sender'])
+        if reason := events.local_gate(store, role['id']):
+            return {'state': 'held', 'reason': reason, 'message_id': message_id}
+        latest = store.one("SELECT id,handled_at FROM messages WHERE sender=? AND kind IN "
+                           "('delivered','decision','blocked','checkpoint') ORDER BY id DESC LIMIT 1",
+                           (role['id'],))
+        if role['thread_id'] != thread_id or role['state'] != expected or latest['id'] != message_id:
+            return {'state': 'changed', 'message_id': message_id}
+        if expected == 'needs_decision' and latest['handled_at'] is not None:
+            return {'state': 'handled', 'message_id': message_id}
+        if time.monotonic() >= deadline:
+            return {'state': 'pending', 'timed_out': True, 'message_id': message_id, 'live': observed}
+        observed = snapshot(rpc, thread_id)
+        turn = observed['turn'] or {}
+        if observed['cwd'] != role['cwd'] or (turn_id is not None and turn.get('id') != turn_id):
+            return {'state': 'changed', 'message_id': message_id, 'live': observed}
+        turn_id = turn.get('id')
+        if observed['runtime']['type'] == 'systemError' or turn.get('status') in ('failed', 'interrupted') or turn.get('error'):
+            return {'state': 'failed', 'message_id': message_id, 'live': observed}
+        if turn.get('status') == 'completed' and observed['runtime']['type'] in ('idle', 'notLoaded'):
+            queued = events.queued(rpc, thread_id)
+            return {'state': 'pending' if queued else 'settled', 'timed_out': False,
+                    'message_id': message_id, 'live': observed, 'queued_count': len(queued)}
+        time.sleep(max(0, min(2, deadline - time.monotonic())))
+
+
 def wait(store, role, seconds):
     """Linux inotify blocks on local commits, with no model or App Server polling."""
     libc = ctypes.CDLL(None, use_errno=True)
@@ -645,6 +688,9 @@ def main():
     sub.add_parser("migrate", help="Add event/runtime/review schema; pause only pre-event legacy roles")
     p = sub.add_parser('bind-runtime', help='Enroll a legacy project thread from its own App Server; no task or queue changes')
     p.add_argument('--thread', required=True)
+    p = sub.add_parser('settle', help='Observe a reported closing turn once, silently, for at most 60 seconds')
+    p.add_argument('--from', dest='sender', required=True)
+    p.add_argument('--message', type=int, required=True)
     p = sub.add_parser("check", help="One model-free runtime/delivery check")
     p.add_argument("--quiet", action="store_true", help="Print only new problems")
     p = sub.add_parser("rpc", help="Existing App Server lifecycle operations; JSON file input, no retries")
@@ -813,6 +859,15 @@ def main():
                     "FROM instructions WHERE sender=? ORDER BY created_at", (args.role,))]
             elif args.cmd == "wait":
                 result = wait(store, args.role, args.seconds)
+            elif args.cmd == 'settle':
+                with RoutedRPC(store.runtime_for, RPC, deadline=time.monotonic() + 60) as rpc:
+                    try:
+                        result = settle(store, args.sender, args.message, rpc, rpc.deadline)
+                    except (OSError, RuntimeError) as error:
+                        if time.monotonic() < rpc.deadline:
+                            raise
+                        result = {'state': 'pending', 'timed_out': True, 'message_id': args.message,
+                                  'observation_error': str(error)}
             elif args.cmd == "handle":
                 result = store.handle(args.role, args.message, args.note)
             elif args.cmd == "accept":

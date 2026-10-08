@@ -149,7 +149,7 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 "$RM" handle --role SUPERVISOR --message MESSAGE_ID --note '处理结论或所发后续指令ID'
 ```
 
-`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按原目标处理并逐条handle，交付仍须独立验收后accept；只等下级时按[DELIVERY](DELIVERY.md#空闲等待与唤醒)自然结束turn，不挂wait。普通回执仍可在`inbox`读取，查看本身不处理消息。
+`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按[DELIVERY消息分类](DELIVERY.md#空闲等待与唤醒)处理；事项完成才handle，交付仍须独立验收后accept。普通回执仍可在`inbox`读取，查看本身不处理消息。
 
 读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
@@ -189,6 +189,20 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 自动queue与resume之前，工具fresh核当前绑定及上级链的暂停、accepted、归档和原生运行状态；发现原生手动停止即置paused并清本集成提醒。通过统一`rpc thread/archive`或`rpc turn/interrupt`操作已登记的本人/直属下级时，也先登记暂停并清提醒，再执行原生动作；不要绕开统一入口后假设消息箱同步完成。
 桌面操作与队列自动消费存在竞态：已消费为turn的提醒不能靠queue/delete撤回，清队列不等于中断已有执行，不承诺原子零唤醒。提醒turn先读attention门槛，held即结束；已执行工作仍按原授权处理。归档态原生queue接口可能拒绝操作，因此先清本集成待执行项再归档。
 
+### 收尾短等
+
+已登记直属下级的delivered，或确需等退出的交接decision，使用其原消息ID：
+
+```sh
+"$RM" settle --from SUPERVISOR --message MESSAGE_ID
+```
+
+该只读命令静默观察原thread/turn，最多60秒（含连接/RPC预算），内部约两秒取一次精简状态；等待不持消息箱锁、不启动模型、不改状态或处理消息。已有自然completed/error=null、idle/notLoaded且无排队输入则立即返回settled。它不证明产品合格或子链安全，accept/archive仍核最新事实。
+
+返回pending表示到期或仍有排队输入；保留原报告，按DELIVERY结束，不重复调用。changed表示原报告/绑定/turn已变；held为暂停或已验收；handled为decision已处理；failed或命令错误保留真实异常，由管理者定向处理。超时的观测错误随结果返回，不当作已结束。
+
+宿主返回session_id时只续同一命令，不重启计时、不写等待进度。未绑定继任不适用此命令，按下方[同任务继任](#同任务继任与账号切换)的唯一接续请求处理。
+
 ### 手动等待诊断
 
 `wait`保留用于明确的手动诊断或测试，不承担常态监管：
@@ -210,7 +224,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 该命令执行一次机械检查；无新事件时无stdout、不调用模型、不发聊天消息。新运行异常生成`runtime_error`给直属上级，同一异常只通知一次，有新事实才更新；投递结果未明核原请求，不制造新的提交来试探。
 
-下级报告delivered/decision后仍可能执行收尾或处理新指令。检查器观察其最新turn自然completed/error=null且runtime idle/notLoaded时，生成一次`runtime_settled`给直属上级，引用原报告和实际thread/turn；去重保存在原消息记录，同一turn不会每轮重发。原提醒未消费时合并，已消费则接续上级核原事项、最新队列及子链事实；普通status/ack仍静默，不把该事件当验收或子链已安全返回。它按现有600秒检查周期发现，不承诺即时唤醒。暂停/accepted门槛保持。
+检查器对尚未accepted的delivered、尚未handle的decision观察最新turn自然completed/error=null且runtime idle/notLoaded，生成一次`runtime_settled`给直属上级，引用原报告和实际thread/turn；去重保存在原消息记录，同一turn不会每轮重发。已处理decision不再触发终态提醒；handle同时处理关联该decision的既有终态消息，清理仅限本集成未消费提醒。原提醒未消费时合并，已消费则接续上级核原事项、最新队列及子链事实；普通status/ack仍静默，不把该事件当验收或子链已安全返回。它按现有600秒检查周期发现，不承诺即时唤醒。暂停/accepted门槛保持。
 
 在当前用户已有cron启用唯一项目级检查项：
 
@@ -223,7 +237,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 ## 收口与自动交接
 
-下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查、写成验收证据，核下级自然终态及无待消费续跑输入后登记验收；报告到达时仍活动，保留delivered等待终态事件接续，不先accept再等final。依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
+下级按[DELIVERY](DELIVERY.md#空闲等待与唤醒)完成本人收尾后用delivered返回最终包并final。直接上级检查证据，需要时执行一次[收尾短等](#收尾短等)，核自然终态及无待消费续跑输入后登记验收。依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
 
 跨`exec_command`调用时检查前一返回的exit_code再发依赖调用；`await`返回不等于命令成功。同一shell/脚本内用明确失败阻断，验收证据写入成功后才accept、accept确认成功后才archive，不能让最后一行exit0掩盖前置失败。`handle`只登记处理说明，整改和交接分别用实际结果证明。
 
@@ -265,7 +279,7 @@ Supervisor同账号自动交接由继任完成来源/理解核验后，自动核
 
 原生`clientUserMessageId`不是幂等保证。提交前在原包固定请求，结果不明时只查该ID队列及从提交前baseline起的指定turn/items；找到原marker即记排队/已消费，找不到仍记unknown并交原执行者核查，不换ID重发。现有创建result不能代替这个接续结果，也不能用一次active观察替代。恢复已有交接时先复用原请求，不重新创建继任。
 
-继任需要时只作一次有界等候并fresh核前任；不能用archive打断。到期仍活动时，若原接续输入尚在队列，可自然结束当前准备turn，由该输入续同一ID；已消费的当前turn不是未来唤醒。若仍有真实执行/用户新输入，且没有后续输入，记录具体未满足条件与接续owner，沿原链处理，不称自动接续已落实，不循环排队自唤醒。
+继任需要时只作一次最多60秒的工具内静默等候并fresh核前任；不能用archive打断。到期仍活动时，若原接续输入尚在队列，可自然结束当前准备turn，由该输入续同一ID；已消费的当前turn不是未来唤醒。若仍有真实执行/用户新输入，且没有后续输入，记录具体未满足条件与接续owner，沿原链处理，不称自动接续已落实，不循环排队自唤醒。
 
 若继任在前任安排接续前已经结束，仍按上述一次队列输入续这个ID；异常先核最新turn、真实final/error和队列，沿原链处理。已绑定后的日常安排使用Role通信；未绑定时Role的send仍发给旧任，不能拿它唤醒继任。checker只检查已登记Role和重要消息，不执行交接包中的预存请求；本流程复用现有原生队列，不增加定时任务或常驻机制。
 

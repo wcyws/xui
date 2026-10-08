@@ -17,17 +17,24 @@ class Rejected(RuntimeError):
 class RPC:
     def __init__(self, socket_path=None):
         self.socket_path = socket_path
+        self.deadline = None
+
+    def remaining(self):
+        remaining = 30 if self.deadline is None else min(30, self.deadline - time.monotonic())
+        if remaining <= 0:
+            raise TimeoutError('App Server observation deadline exceeded')
+        return remaining
 
     def __enter__(self):
         if self.socket_path is None:
             daemon = json.loads(subprocess.check_output(
-                ["codex", "app-server", "daemon", "version"], text=True))
+                ["codex", "app-server", "daemon", "version"], text=True, timeout=self.remaining()))
             if daemon["status"] != "running":
                 raise RuntimeError("Current user's App Server is not running")
             self.socket_path = daemon["socketPath"]
-        sock = connect_socket(self.socket_path)
+        sock = connect_socket(self.socket_path, self.remaining())
         try:
-            self.ws = websocket.create_connection("ws://localhost/", socket=sock, timeout=30)
+            self.ws = websocket.create_connection("ws://localhost/", socket=sock, timeout=self.remaining())
         except Exception as error:
             sock.close()
             if isinstance(error, websocket.WebSocketException):
@@ -55,8 +62,9 @@ class RPC:
     def call(self, method, params):
         try:
             request_id = "mailbox-" + uuid.uuid4().hex
-            deadline = time.monotonic() + 30
-            self.ws.settimeout(30)
+            budget = self.remaining()
+            deadline = time.monotonic() + budget
+            self.ws.settimeout(budget)
             self.ws.send(json.dumps({"id": request_id, "method": method, "params": params}))
             while True:
                 remaining = deadline - time.monotonic()
@@ -81,9 +89,9 @@ class RPC:
             raise ConnectionError('App Server transport failed; request outcome may be unknown: ' + str(error)) from error
 
 
-def connect_socket(path):
+def connect_socket(path, timeout=30):
     sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    sock.settimeout(30)
+    sock.settimeout(timeout)
     try:
         sock.connect(path)
         return sock
@@ -95,12 +103,12 @@ def connect_socket(path):
         with receiver, sender:
             result = subprocess.run(
                 ['sudo', '-n', '--', sys.executable, __file__, '--connect-socket', path],
-                stdout=sender, stderr=subprocess.PIPE, text=True, timeout=35)
+                stdout=sender, stderr=subprocess.PIPE, text=True, timeout=timeout)
             if result.returncode:
                 raise RuntimeError('Cannot open registered App Server socket: ' + result.stderr.strip())
             _, fds, _, _ = socket.recv_fds(receiver, 1, 1)
         sock = socket.socket(fileno=fds[0])
-        sock.settimeout(30)
+        sock.settimeout(timeout)
         return sock
     except Exception:
         sock.close()
@@ -109,8 +117,9 @@ def connect_socket(path):
 
 class RoutedRPC:
     """One local creation connection; thread operations follow persisted endpoints."""
-    def __init__(self, runtime_for, factory=RPC):
+    def __init__(self, runtime_for, factory=RPC, deadline=None):
         self.runtime_for, self.factory = runtime_for, factory
+        self.deadline = deadline
         self.stack = ExitStack()
         self.connections = {}
 
@@ -122,7 +131,9 @@ class RoutedRPC:
 
     def connection(self, endpoint):
         if endpoint not in self.connections:
-            self.connections[endpoint] = self.stack.enter_context(self.factory(endpoint))
+            connection = self.factory(endpoint)
+            connection.deadline = self.deadline
+            self.connections[endpoint] = self.stack.enter_context(connection)
             self.connections[self.connections[endpoint].socket_path] = self.connections[endpoint]
         return self.connections[endpoint]
 

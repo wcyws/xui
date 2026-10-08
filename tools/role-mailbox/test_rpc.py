@@ -54,6 +54,21 @@ class RPCTests(unittest.TestCase):
             self.assertEqual(rpc.call('thread/read', {'threadId': 'fixture'}), {'read': True})
         self.assertEqual(len(rpc.ws.sent), 2)
 
+    def test_observation_deadline_is_shared_by_sequential_reads(self):
+        rpc = RPC()
+        rpc.deadline = 3
+        rpc.ws = TimedSocket({'method': 'turn/updated', 'params': {}})
+        with patch('time.monotonic', side_effect=lambda: rpc.ws.elapsed):
+            rpc.ws.response_after = 2
+            rpc.call('thread/read', {'threadId': 'fixture'})
+            rpc.ws.response_after = None
+            with self.assertRaises(TimeoutError):
+                rpc.call('thread/turns/list', {'threadId': 'fixture'})
+            self.assertEqual(rpc.ws.elapsed, 3)
+            with self.assertRaises(TimeoutError):
+                rpc.call('thread/queue/list', {'threadId': 'fixture'})
+        self.assertEqual(len(rpc.ws.sent), 2)
+
 
 if __name__ == '__main__':
     unittest.main()
