@@ -696,12 +696,13 @@ def main():
             with RoutedRPC(store.runtime_for if store else lambda _: None, RPC) as rpc:
                 if args.method in ("thread/archive", "turn/interrupt") and store:
                     with store.lock():
+                        if args.method == 'thread/archive':
+                            live = snapshot(rpc, params['threadId'])
+                            if (live['runtime']['type'] == 'active' or
+                                    (live['turn'] or {}).get('status') == 'inProgress'):
+                                raise ValueError('Wait for the original turn to end before archive; archive interrupts active native turns')
                         row = store.db.execute("SELECT * FROM roles WHERE thread_id=?", (params["threadId"],)).fetchone()
                         if row:
-                            if args.method == 'thread/archive':
-                                live = snapshot(rpc, params['threadId'])
-                                if (live['turn'] or {}).get('status') == 'inProgress':
-                                    raise ValueError('Wait for the original turn to end before archive; archive interrupts active native turns')
                             current = os.environ.get("CODEX_THREAD_ID")
                             manager = row["id"] if not current or current == row["thread_id"] else row["parent"]
                             events.pause(store, row["id"], manager, args.method, rpc)
