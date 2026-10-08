@@ -60,3 +60,11 @@ PM 独立审完整 diff/provider-consumer/全部 source 输入断言后，在自
 ## Worker 本人证据
 
 唯一正式 Worker 仅在此追加本人 Reference/取版/提交/source/输入/实际结果/限制/收尾，不预写 PM 验收。
+
+### Worker 取版与首段验证
+
+`WORKER-PM16-1940` 本人 thread `01a11b22-4626-7e42-954c-42ee9dc6b18e`、非空 turn `01a11b22-46ee-7d80-b79c-a67bfeb86c3b`，实际 `gpt-6.1-sol/high`、root 原 HOME/CODEX_HOME、never/full，assigned clean detached 冻结 `7507d94823499072a06182d099eb072a6f587bdb` 与持久列表已核。启动沿 README 完整读取 USER_REQUIREMENTS/DELIVERY、任务 v1 及适用 WEB/PRODUCT/ARCHITECTURE/CONFIG_FIELDS/catalog/provider；CSV/MD 共同正文核同文（空 calls 的 MD `—` 是展示）。首次 status 回执及原生 metadata 在本人 `.local/outbound-vless-finalmask/identity/`。
+
+本人实读固定 Xray-core `5ca6f4b7` loaders/Mask/QUIC14/FinalMask/Stream Build、3x-ui `2730e4d0` FinalMaskField/schema/OutboundFormModal 相关打开编辑接线；五文件字节与固定 commit 相同，SHA256 记录 `identity/references.json`。采用同源单入口、可选 QUIC/有序列表；不采用默认 seed、object-only settings、range-string/number 迁移、新 udphop/flags 或 mount 修 Kind；无外部源码复制。
+
+首段仅修改原 FinalMask editor/helper 和两个既有公共组件测试。VLESS 复用 `readVLESSObjects` 的原 RAW+REALITY/matching 检查，完整控件只写 nested `vless.final_mask`，HY2 保原 nested；XrayPage 接线/formsEditKey 无需改动。本人 typecheck、HY2/VLESS 全控件公共行为、页面全部十七表单含 no-op 相互失效及两个原生成 guard 验证通过；HTTP 模拟证据与生产证明分列。具体日志在 `.local/outbound-vless-finalmask/{component,page}.log`；生产 source/真实输入与 fresh 结果随后追加，不继承旧 PASS 或资源矩阵。
