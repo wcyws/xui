@@ -1,9 +1,22 @@
 import { isLosslessNumber, parse, stringify } from 'lossless-json';
+import { applyFields, originalValue, type FieldDefinition, type FieldEdits } from './xhttpFields';
 
 type Row = Record<string, unknown>;
 export type BasicFields = { tag: string; listen: string; port: string; default_outbound_id: string };
 export type BasicInbound = Row & { id: string; tag: string; protocol: string };
 export type BasicOutbound = Row & { id: string; tag: string; protocol: string };
+
+export const vlessFields: FieldDefinition[] = [
+  { name: 'decryption', kind: 'string', sensitive: true },
+  { name: 'flow', kind: 'string', hint: 'Common values: empty or xtls-rprx-vision. Applies to every actually bound user of this inbound; other strings are kept.' },
+];
+const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
+export function vlessProtocolConfig(inbound: BasicInbound): Row | null {
+  return inbound.protocol === 'vless' && isObject(inbound.protocol_config) ? inbound.protocol_config : null;
+}
+export function basicKind(inbound: BasicInbound, group: 'transport' | 'security') {
+  return isObject(inbound[group]) ? originalValue(inbound[group], 'Kind') : originalValue(inbound, group);
+}
 
 function rows(text: string, group: string): Row[] {
   const value = parse(text);
@@ -32,7 +45,7 @@ export function basicFields(row: BasicInbound): BasicFields {
 }
 
 // Change only the explicit field differences in the current local carrier.
-export function submitBasicFields(text: string, index: number, original: BasicFields, fields: BasicFields) {
+export function submitBasicFields(text: string, index: number, original: BasicFields, fields: BasicFields, protocolEdits: FieldEdits | null = null) {
   const inbounds = parse(text) as Row[];
   const row = inbounds[index];
   let changed = false;
@@ -41,5 +54,7 @@ export function submitBasicFields(text: string, index: number, original: BasicFi
     row[field] = field === 'port' ? Number(fields.port) : fields[field];
     changed = true;
   }
+  const protocol = vlessProtocolConfig(row as BasicInbound);
+  if (protocol && protocolEdits) changed = applyFields(protocol, vlessFields, protocolEdits) || changed;
   return changed ? stringify(inbounds, null, 2)! : text;
 }

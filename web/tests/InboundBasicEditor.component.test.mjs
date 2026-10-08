@@ -34,6 +34,23 @@ try {
   const open = async (index) => { await change('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };
   const update = async (patch) => { props = { ...props, ...patch }; await act(async () => { renderer.update(React.createElement(InboundBasicEditor, props)); }); };
   const dialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog');
+  // Original Basic is the public seam: one Submit carries both field groups.
+  await open(0);
+  await change('Inbound tag', 'common-submit');
+  await change('Inbound listen', '127.0.0.3');
+  await change('Inbound port', '2443');
+  await change('Inbound default outbound', '0');
+  await change('decryption action', 'set');
+  await change('decryption value', ' synthetic-decryption ');
+  assert.equal(control('decryption value').props.type, 'password');
+  await change('flow action', 'set');
+  await change('flow value', 'xtls-rprx-vision');
+  await click('Submit to local Draft');
+  const together = parse(input);
+  Object.assign(together[0], { tag: 'common-submit', listen: '127.0.0.3', port: 2443, default_outbound_id: ' direct/opaque ? ' });
+  Object.assign(together[0].protocol_config, { decryption: ' synthetic-decryption ', flow: 'xtls-rprx-vision' });
+  assert.equal(stringify(parse(submissions.at(-1))), stringify(together));
+  submissions.length = 0;
   assert.equal(control('Existing local inbound').findAllByType('option').length, 3);
   assert.match(markup(), /inbound\/opaque|hysteria2/);
   await open(0);
