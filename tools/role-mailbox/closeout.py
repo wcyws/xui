@@ -1,5 +1,6 @@
 """Two explicit mechanical tails; business review and resource removal stay outside."""
 import os
+import json
 
 import events
 from rpc import require_inactive
@@ -74,6 +75,12 @@ def finish_handoff(store, request, rpc):
         record = store.role(role)
         if record['state'] == 'accepted' or record['thread_id'] not in (old, new):
             raise ValueError('Original role is closed or binding changed; do not replay this handoff')
+        if record['handoff']:
+            handoff = json.loads(record['handoff'])
+            if (handoff['previous_thread_id'], handoff['thread_id']) != (old, new):
+                raise ValueError('Finish the original pending handoff; do not replace its thread pair')
+            if reason := events.local_gate(store, role):
+                raise ValueError('Automatic pending handoff is held: ' + reason)
         if store.db.execute('SELECT 1 FROM roles WHERE thread_id=? AND id!=?', (old, role)).fetchone():
             raise ValueError('Predecessor now belongs to another role; inspect the original handoff')
         info = require_inactive(rpc, old, 'handoff')
@@ -85,4 +92,5 @@ def finish_handoff(store, request, rpc):
             store.takeover(role, new, rpc)
         # Never reconstruct "previous" from the current binding after partial success.
         result = archive(store, rpc, old)
+        events.clear_handoff(store, role, rpc, old, new)
         return {'role': store.role(role), 'previous': info, 'archive': result}

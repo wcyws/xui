@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
 
 IMPORTANT = ('blocked', 'decision', 'delivered', 'checkpoint', 'runtime_error', 'runtime_settled')
+HANDOFF_PREFIX = 'rm-handoff-'
 
 
 def local_gate(store, role):
@@ -119,7 +120,8 @@ def push(store, role, rpc):
             # not swallow a new event that arrived after the manager read its inbox.
             for row in store.db.execute(
                     "SELECT * FROM notifications WHERE recipient=? AND thread_id=? "
-                    "AND state IN ('queued','unknown','cancelling') ORDER BY created_at", (role, record['thread_id'])).fetchall():
+                    "AND id NOT LIKE 'rm-handoff-%' AND state IN ('queued','unknown','cancelling') "
+                    "ORDER BY created_at", (role, record['thread_id'])).fetchall():
                 if row['state'] == 'cancelling':
                     return {'state': 'held', 'reason': 'Original notification cleanup unresolved; inspect before any new submission'}
                 candidate = reconcile(store, dict(row), rpc)
@@ -174,18 +176,24 @@ def push(store, role, rpc):
             return {'state': 'held', 'reason': str(error)}
 
 
-def cancel_notifications(store, role, rpc=None, old_thread=None):
-    rows = [dict(r) for r in store.db.execute(
-        "SELECT * FROM notifications WHERE recipient=? AND (state IN ('queued','unknown','cancelling') "
-        "OR (state='consumed' AND (? IS NOT NULL OR EXISTS "
-        "(SELECT 1 FROM messages WHERE notification_id=notifications.id AND handled_at IS NULL))))",
-        (role, old_thread))
-        if old_thread is None or r['thread_id'] == old_thread]
+def cancel_notifications(store, role, rpc=None, old_thread=None, notice_id=None):
+    if notice_id is not None:
+        rows = [dict(r) for r in store.db.execute(
+            "SELECT * FROM notifications WHERE recipient=? AND id=? "
+            "AND state IN ('queued','unknown','cancelling','consumed')", (role, notice_id))]
+    else:
+        rows = [dict(r) for r in store.db.execute(
+            "SELECT * FROM notifications WHERE recipient=? AND id NOT LIKE 'rm-handoff-%' "
+            "AND (state IN ('queued','unknown','cancelling') "
+            "OR (state='consumed' AND (? IS NOT NULL OR EXISTS "
+            "(SELECT 1 FROM messages WHERE notification_id=notifications.id AND handled_at IS NULL))))",
+            (role, old_thread))
+            if old_thread is None or r['thread_id'] == old_thread]
     if not rows:
         return
     if rpc is None:
         with RoutedRPC(store.runtime_for, RPC) as connection:
-            return cancel_notifications(store, role, connection, old_thread)
+            return cancel_notifications(store, role, connection, old_thread, notice_id)
     for notice in rows:
         with store.db:
             store.db.execute("UPDATE notifications SET state='cancelling' WHERE id=?", (notice['id'],))
@@ -217,6 +225,9 @@ def descendants(store, role):
 def cancel_tree(store, role, rpc=None):
     for member in descendants(store, role):
         cancel_notifications(store, member, rpc)
+        pending_handoff = store.role(member)['handoff']
+        if pending_handoff and (notice_id := json.loads(pending_handoff)['notice_id']):
+            cancel_notifications(store, member, rpc, notice_id=notice_id)
 
 
 def pause(store, role, manager, reason, rpc):
@@ -237,10 +248,15 @@ def unpause(store, role, manager):
             store.actor(role)
         else:
             store.child(manager, role)
-        if store.role(role)['state'] == 'accepted':
+        record = store.role(role)
+        if record['state'] == 'accepted':
             raise ValueError('Accepted task cannot be unpaused')
         with store.db:
             store.db.execute('UPDATE roles SET paused=0,pause_reason=NULL WHERE id=?', (role,))
+            if record['paused'] and record['handoff']:
+                handoff = json.loads(record['handoff'])
+                handoff['observed_turn'] = None
+                store.db.execute('UPDATE roles SET handoff=? WHERE id=?', (json.dumps(handoff), role))
         # No activation here. Explicit send handles stopped turns; check/push can
         # release reports when the native task is eligible again.
         return store.role(role)
@@ -274,13 +290,129 @@ def record_settled(store, role, info):
                       [{**info, 'report_id': report['id']}])
 
 
+def clear_handoff(store, role, rpc, old, new):
+    pending_handoff = store.role(role)['handoff']
+    if not pending_handoff:
+        return
+    handoff = json.loads(pending_handoff)
+    if (handoff['previous_thread_id'], handoff['thread_id']) != (old, new):
+        raise ValueError('Finish the original pending handoff; do not replace its thread pair')
+    if handoff['notice_id']:
+        cancel_notifications(store, role, rpc, notice_id=handoff['notice_id'])
+    with store.db:
+        store.db.execute('UPDATE roles SET handoff=NULL WHERE id=?', (role,))
+
+
+def handoff_ready(store, role, handoff, rpc):
+    if reason := local_gate(store, role):
+        return {'state': 'held', 'reason': reason}
+    record = store.role(role)
+    old, new = handoff['previous_thread_id'], handoff['thread_id']
+    if record['kind'] != 'Supervisor' or record['thread_id'] not in (old, new):
+        raise ValueError('Pending Supervisor handoff no longer matches its original binding')
+    previous = snapshot(rpc, old)
+    turn = previous['turn'] or {}
+    if (turn.get('status') != 'completed' or turn.get('error') is not None
+            or previous['runtime']['type'] not in ('idle', 'notLoaded') or queued(rpc, old)):
+        return {'state': 'pending'}
+    successor = snapshot(rpc, new)
+    require_unarchived(rpc, new, successor['cwd'])
+    turn = successor['turn'] or {}
+    if turn.get('status') == 'interrupted':
+        with store.db:
+            store.db.execute('UPDATE roles SET paused=1,pause_reason=? WHERE id=?',
+                             ('native interrupted successor turn ' + turn['id'], role))
+        cancel_tree(store, role, rpc)
+        return {'state': 'held', 'reason': 'Successor was interrupted; explicit unpause required'}
+    if (turn.get('status') not in ('completed', 'inProgress') or turn.get('error') is not None
+            or successor['runtime']['type'] not in ('idle', 'notLoaded', 'active')
+            or (successor['runtime']['type'] == 'active' and turn.get('status') != 'inProgress')):
+        return {'state': 'held', 'reason': 'Original successor is not ready; inspect its native runtime and turn'}
+    return {'state': 'ready', 'previous': previous, 'successor': successor}
+
+
+def check_handoff(store, role, rpc):
+    """Continue one recorded Supervisor pair after a new predecessor terminal fact."""
+    record = store.role(role)
+    if not record['handoff']:
+        return {'state': 'quiet'}
+    handoff = json.loads(record['handoff'])
+    old, new = handoff['previous_thread_id'], handoff['thread_id']
+    if reason := local_gate(store, role):
+        if handoff['notice_id']:
+            cancel_notifications(store, role, rpc, notice_id=handoff['notice_id'])
+        return {'state': 'held', 'reason': reason}
+    if record['thread_id'] == new:
+        from closeout import archived
+        previous = snapshot(rpc, old)
+        if archived(rpc, old, previous['cwd']):
+            clear_handoff(store, role, rpc, old, new)
+            return {'state': 'complete'}
+    readiness = handoff_ready(store, role, handoff, rpc)
+    if readiness['state'] != 'ready':
+        return readiness
+    notice = None
+    if handoff['notice_id']:
+        notice = store.one('SELECT * FROM notifications WHERE id=? AND recipient=? AND thread_id=?',
+                           (handoff['notice_id'], role, new))
+        if notice['state'] == 'cancelling':
+            cancel_notifications(store, role, rpc, notice_id=notice['id'])
+            notice = store.one('SELECT * FROM notifications WHERE id=?', (notice['id'],))
+        if notice['state'] in ('queued', 'unknown'):
+            notice = reconcile(store, notice, rpc)
+        if notice['state'] == 'unknown':
+            return {'state': 'held', 'reason': 'Original handoff notification outcome unresolved; do not resubmit'}
+        if (notice['state'] in ('consumed', 'retired')
+                and handoff['observed_turn'] == readiness['previous']['turn']['id']):
+            return {'state': 'quiet'}
+    # Complete eligibility reads before recording any new queue attempt. The
+    # same checks also protect a delayed resume of an already queued input.
+    readiness = handoff_ready(store, role, handoff, rpc)
+    if readiness['state'] != 'ready':
+        return readiness
+    handoff['observed_turn'] = readiness['previous']['turn']['id']
+    if notice is None or notice['state'] != 'queued':
+        key = HANDOFF_PREFIX + uuid.uuid4().hex
+        handoff['notice_id'] = key
+        with store.db:
+            store.db.execute('INSERT INTO notifications(id,recipient,thread_id,state,baseline_turn,created_at) '
+                             'VALUES(?,?,?,?,?,?)', (key, role, new, 'unknown',
+                             readiness['successor']['turn']['id'], datetime.now(timezone.utc).isoformat()))
+            store.db.execute('UPDATE roles SET handoff=? WHERE id=?', (json.dumps(handoff), role))
+        text = (marker({'id': key}) + '\n这是原Supervisor交接接续。只补原包变化，核来源、理解和前任最新自然终态；'
+                '条件满足后执行 ' + store.command() + ' finish-handoff --file ' + shlex.quote(handoff['result_path'])
+                + '，由该命令核暂停门槛及实际接管/归档。若暂停或条件未满足则保留原请求并结束本turn；'
+                '接管完成后沿原授权继续，已完成则结束本提醒，不重复派工。')
+        try:
+            result = rpc.call('thread/queue/add', {'threadId': new, 'clientUserMessageId': key,
+                                                'input': [{'type': 'text', 'text': text}]})
+        except Exception as error:
+            with store.db:
+                store.db.execute('UPDATE notifications SET state=?,error=? WHERE id=?',
+                                 ('rejected' if isinstance(error, Rejected) else 'unknown', str(error), key))
+            return store.one('SELECT * FROM notifications WHERE id=?', (key,))
+        with store.db:
+            store.db.execute("UPDATE notifications SET state='queued',queue_id=? WHERE id=?",
+                             (result['queuedSubmission']['id'], key))
+    else:
+        with store.db:
+            store.db.execute('UPDATE roles SET handoff=? WHERE id=?', (json.dumps(handoff), role))
+    if readiness['successor']['runtime']['type'] == 'notLoaded':
+        latest = handoff_ready(store, role, handoff, rpc)
+        if latest['state'] != 'ready':
+            return latest
+        rpc.call('thread/resume', {'threadId': new, 'excludeTurns': True})
+    return store.one('SELECT * FROM notifications WHERE id=?', (handoff['notice_id'],))
+
+
 def check(store, rpc):
     """One mechanical pass. No idle timers, model reviews, or automatic task repair."""
     problems = []
     with store.lock():
         roles = [dict(r) for r in store.db.execute('SELECT * FROM roles')]
         # Finish interrupted cleanup even for paused/accepted recipients.
-        for row in store.db.execute("SELECT DISTINCT recipient FROM notifications WHERE state='cancelling'").fetchall():
+        for row in store.db.execute("SELECT DISTINCT recipient FROM notifications WHERE state='cancelling' "
+                                    "AND id NOT LIKE 'rm-handoff-%'").fetchall():
             try:
                 cancel_notifications(store, row[0], rpc)
             except (Rejected, OSError, RuntimeError) as error:
@@ -328,7 +460,8 @@ def check(store, rpc):
                     record_settled(store, role, info)
             except (ValueError, OSError, RuntimeError) as error:
                 record_problem(store, role['id'], str(error), problems)
-        for row in store.db.execute("SELECT * FROM notifications WHERE state IN ('queued','unknown')").fetchall():
+        for row in store.db.execute("SELECT * FROM notifications WHERE state IN ('queued','unknown') "
+                                    "AND id NOT LIKE 'rm-handoff-%'").fetchall():
             notice = dict(row)
             if local_gate(store, notice['recipient']):
                 continue
@@ -352,6 +485,15 @@ def check(store, rpc):
                 record_problem(store, role['id'], result['reason'], problems)
             elif result.get('error'):
                 record_problem(store, role['id'], result['error'], problems)
+        for row in store.db.execute('SELECT id FROM roles WHERE handoff IS NOT NULL').fetchall():
+            try:
+                result = check_handoff(store, row['id'], rpc)
+                if result.get('state') == 'held' and not local_gate(store, row['id']):
+                    record_problem(store, row['id'], result['reason'], problems)
+                elif result.get('error'):
+                    record_problem(store, row['id'], result['error'], problems)
+            except (ValueError, OSError, RuntimeError) as error:
+                record_problem(store, row['id'], str(error), problems)
     return {'problems': problems}
 
 

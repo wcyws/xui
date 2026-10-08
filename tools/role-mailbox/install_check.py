@@ -14,7 +14,7 @@ def cron_line(db):
                          'CODEX_HOME=' + os.environ.get('CODEX_HOME', str(Path.home() / '.codex')),
                          str(project_root() / 'tools/role-mailbox/role-mailbox'),
                          '--db', str(db), 'check', '--quiet'])
-    return '*/10 * * * * ' + command.replace('%', r'\%') + ' >> ' + shlex.quote(str(db.parent / 'check.log')) + ' 2>&1 # xui-role-mailbox-check ' + str(db)
+    return '*/5 * * * * ' + command.replace('%', r'\%') + ' >> ' + shlex.quote(str(db.parent / 'check.log')) + ' 2>&1 # xui-role-mailbox-check ' + str(db)
 
 
 def install(db):

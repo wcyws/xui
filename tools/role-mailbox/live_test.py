@@ -1,6 +1,6 @@
 """Isolated event-push integration. New TEST threads/database; never production Roles.
 
-The quiet observation defaults to a full 600-second checker interval. Inspect the
+The quiet observation defaults to a full 300-second checker interval. Inspect the
 saved original IDs on failure; this harness never recreates an uncertain thread.
 """
 import argparse
@@ -20,7 +20,7 @@ def main():
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--model', required=True)
     parser.add_argument('--effort', required=True)
-    parser.add_argument('--quiet-seconds', type=int, default=600)
+    parser.add_argument('--quiet-seconds', type=int, default=300)
     parser.add_argument('--continue-after-quiet', action='store_true', help='Continue these original TEST IDs after a verified quiet interval, before event exercises')
     args = parser.parse_args()
     root = args.run.resolve()

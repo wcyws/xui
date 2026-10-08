@@ -10,10 +10,10 @@ Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX
 工具维护时按[验证记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_VALIDATION.md)定位行为测试、独立原生TEST及已知消费竞态；
 跨Linux用户服务路由的复现与root/capi原生TEST证据见[#1845](https://github.com/wcyws/xui/issues/1845)。
 全链跨账号继任（含Worker/Reviewer）、原指令读取及在途换绑门槛的隔离/原生TEST证据见[#1847](https://github.com/wcyws/xui/issues/1847)，行为回归位于`test_runtimes.py`。
-日常Role不加载这些实验。`live_test.py`使用新独立测试目录，默认观察完整600秒正常检查；
+日常Role不加载这些实验。`live_test.py`使用新独立测试目录，默认观察完整300秒正常检查；
 测试和仓库交付不代表生产安装，实际启用范围与后续核查取[部署记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 正常收口/继任用统一`close`/`finish-handoff`。
-参数、前置和旧接口适用范围只取WORKFLOW。没有新增调度器或数据库状态。
+参数、前置和旧接口适用范围只取WORKFLOW。Supervisor待交接用`defer-handoff`登记，由同一五分钟check接续；仅增加原旧/新会话对的持久待办，不另起服务。
 `test_closeout.py`与`test_runtimes.py`使用隔离原生协议替身验证顺序、重试及跨服务路由；
 设计、用户授权及实测边界见[本次记录](../../docs/archive/2026-10-08_ROLE_MECHANICAL_SIMPLIFICATION.md)。
