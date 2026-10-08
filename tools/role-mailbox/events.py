@@ -263,53 +263,56 @@ def check(store, rpc):
                 except (Rejected, OSError, RuntimeError) as error:
                     record_problem(store, role['id'], str(error), problems)
                 continue
-            info = snapshot(rpc, role['thread_id'])
-            turn = info['turn'] or {}
             try:
-                require_unarchived(rpc, role['thread_id'], role['cwd'])
-            except ValueError:
-                with store.db:
-                    store.db.execute("UPDATE roles SET paused=1,pause_reason='native archived' WHERE id=?", (role['id'],))
+                info = snapshot(rpc, role['thread_id'])
+                turn = info['turn'] or {}
                 try:
-                    cancel_tree(store, role['id'], rpc)
-                except (Rejected, OSError, RuntimeError) as error:
-                    record_problem(store, role['id'], str(error), problems)
-                continue
-            children = store.db.execute("SELECT 1 FROM roles WHERE parent=? AND state!='accepted' LIMIT 1", (role['id'],)).fetchone()
-            issue = None
-            if info['runtime']['type'] == 'systemError' or turn.get('status') == 'failed':
-                issue = 'native run failed'
-            elif turn.get('status') == 'interrupted':
-                with store.db:
-                    store.db.execute("UPDATE roles SET paused=1,pause_reason='native interrupted' WHERE id=?", (role['id'],))
-                cancel_tree(store, role['id'], rpc)
-                issue = 'native turn interrupted; automatic activation paused'
-            elif turn.get('status') == 'completed' and role['state'] == 'working' and role['parent'] and not children:
-                issue = 'turn ended without delivery, blocker or decision; inspect original task'
-            if issue:
-                key = json.dumps([turn.get('id'), issue, turn.get('error')], sort_keys=True)
-                if key != role['anomaly_key']:
+                    require_unarchived(rpc, role['thread_id'], role['cwd'])
+                except ValueError:
                     with store.db:
-                        store.db.execute('UPDATE roles SET anomaly_key=? WHERE id=?', (key, role['id']))
-                        if role['parent']:
-                            store.message(role['id'], role['parent'], 'runtime_error', issue,
-                                          [info])
-                    problems.append({'role': role['id'], 'issue': issue, 'turn': turn})
+                        store.db.execute("UPDATE roles SET paused=1,pause_reason='native archived' WHERE id=?", (role['id'],))
+                    cancel_tree(store, role['id'], rpc)
+                    continue
+                children = store.db.execute("SELECT 1 FROM roles WHERE parent=? AND state!='accepted' LIMIT 1", (role['id'],)).fetchone()
+                issue = None
+                if info['runtime']['type'] == 'systemError' or turn.get('status') == 'failed':
+                    issue = 'native run failed'
+                elif turn.get('status') == 'interrupted':
+                    with store.db:
+                        store.db.execute("UPDATE roles SET paused=1,pause_reason='native interrupted' WHERE id=?", (role['id'],))
+                    cancel_tree(store, role['id'], rpc)
+                    issue = 'native turn interrupted; automatic activation paused'
+                elif turn.get('status') == 'completed' and role['state'] == 'working' and role['parent'] and not children:
+                    issue = 'turn ended without delivery, blocker or decision; inspect original task'
+                if issue:
+                    key = json.dumps([turn.get('id'), issue, turn.get('error')], sort_keys=True)
+                    if key != role['anomaly_key']:
+                        with store.db:
+                            store.db.execute('UPDATE roles SET anomaly_key=? WHERE id=?', (key, role['id']))
+                            if role['parent']:
+                                store.message(role['id'], role['parent'], 'runtime_error', issue,
+                                              [info])
+                        problems.append({'role': role['id'], 'issue': issue, 'turn': turn})
+            except (ValueError, OSError, RuntimeError) as error:
+                record_problem(store, role['id'], str(error), problems)
         for row in store.db.execute("SELECT * FROM notifications WHERE state IN ('queued','unknown')").fetchall():
             notice = dict(row)
             if local_gate(store, notice['recipient']):
                 continue
-            original = reconcile(store, notice, rpc)
-            if original['state'] == 'queued':
-                info = snapshot(rpc, original['thread_id'])
-                if info['runtime']['type'] == 'notLoaded' and not native_gate(store, original['recipient'], rpc):
-                    rpc.call('thread/resume', {'threadId': original['thread_id'], 'excludeTurns': True})
-            elif original['state'] == 'unknown':
-                error = 'Original notification outcome unresolved; inspect before any new submission'
-                if notice['error'] != error:
-                    with store.db:
-                        store.db.execute('UPDATE notifications SET error=? WHERE id=?', (error, notice['id']))
-                    problems.append({'notification': notice['id'], 'issue': error})
+            try:
+                original = reconcile(store, notice, rpc)
+                if original['state'] == 'queued':
+                    info = snapshot(rpc, original['thread_id'])
+                    if info['runtime']['type'] == 'notLoaded' and not native_gate(store, original['recipient'], rpc):
+                        rpc.call('thread/resume', {'threadId': original['thread_id'], 'excludeTurns': True})
+                elif original['state'] == 'unknown':
+                    error = 'Original notification outcome unresolved; inspect before any new submission'
+                    if notice['error'] != error:
+                        with store.db:
+                            store.db.execute('UPDATE notifications SET error=? WHERE id=?', (error, notice['id']))
+                        problems.append({'notification': notice['id'], 'issue': error})
+            except (ValueError, OSError, RuntimeError) as error:
+                record_problem(store, notice['recipient'], str(error), problems)
         for role in roles:
             result = push(store, role['id'], rpc)
             if result.get('state') == 'held' and not local_gate(store, role['id']):

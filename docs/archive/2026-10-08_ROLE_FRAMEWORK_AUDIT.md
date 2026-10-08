@@ -1,0 +1,47 @@
+# 2026-10-08 Role框架审核与修复
+
+本页保存本次来源、实际覆盖和验证边界；不是第二份执行规则。任务为[#1910](https://github.com/wcyws/xui/issues/1910)，基线`34b4d588`。当前职责取[DELIVERY](../core/DELIVERY.md)，操作取[WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)，文档/Git同步取[GITHUB](../core/GITHUB.md)。
+
+## 用户原文
+
+> 请你查阅最近几次交接, 最近我都发现了supervisor交接问题, 我怀疑不止这个问题, 请你仔细审核, 整个框架的规则/文档等都审核一遍, 查找潜在的问题并修复. 修改文档请遵守文档规则. 不仅是文档, 都检查一遍可能存在的问题
+
+本次独立维护Role协作框架及直接工具，不接管正式SUPERVISOR，不控制产品PM/Worker或修改生产消息箱。产品业务实现、全部领域合同和保全资源不属于本次全文审核结论。
+
+## 交接证据
+
+- 10月5日两次准备/手动接续：原包`/work/xui/.local/supervisor-handoff-1880-closeout-20261005/handoff.md`及`supervisor-cycle-handoff-20261005-01a10b27/handoff.md`的交接段允许一次短等候后结束，由前任续原ID；当时压缩次数要求只作历史。同期[用户原文与方案更正](2026-10-04_INDEPENDENT_HANDOFF_MODEL_AUDIT.md)已明确取消压缩次数限制和Reviewer续任分支，保持下级安全交回。
+- 10月7日→8日的实际断点：前任`01a1165d-7265-7630-80ef-db9fb664d4fb`在北京时间23:05:33核ready时看到继任active，跳过接续；继任`01a116e2-a831-7a61-9d16-b94293456c94`在23:05:39结束准备，前任23:05:48结束，双方无待消费输入。原创建/ready核对在`/work/xui/.local/supervisor-outbound-direct-form-20261007/successor-result.json`，原继任turn及次日恢复调查见[#1907](https://github.com/wcyws/xui/issues/1907)。这是唤醒没有落实，不是缺产品授权。
+- 10月8日PR1908曾要求准备turn固定结束再启动，用户明确[纠偏](2026-10-08_USER_HANDOFF_CORRECTION.md)，PR1909撤销。定向读取前任上述原ID及继任`01a11903-61e4-7f03-9489-d94cc1100042`的准备/接管turn，确认用户新追问确会使前任再次活动；新任核最新turn后才换绑/归档。不能只复用早一次final。
+
+## 发现与处理
+
+| 问题 | 影响与修复 |
+|---|---|
+| active被当作自动接续已落实，双方可以相邻自然结束 | WORKFLOW改为前任核ready后向唯一继任原生队列落实一次接续输入并立即final。继任仍可首turn直接接管；若需结束准备，已有输入接续。原marker、unknown不重发及已完成提醒清理沿同一步骤闭合；不新增常驻机制或固定两轮 |
+| 归档保护只在roles表仍绑定旧thread时运行 | takeover后旧thread不再命中该行，前任被用户唤醒时可被archive隐式中断。公共CLI现在对目标runtime及最新turn先检查，换绑后的前任同样受保护；不改变继任绑定/暂停 |
+| 单个Role读取或通知核对失败会退出整个check | 后续独立Role的真实失败或重要消息被漏查。按Role/通知隔离读取错误，保留错误并继续其余项；WebSocket超时/断线在RPC边界转为连接错误供原处理链识别，无重试或假健康 |
+| 从linked worktree安装cron会固化临时源码入口 | 回收该树后检查失效。安装器改用Git common-dir的主工作区入口，原crontab其他任务和唯一项目条目保持 |
+| Zcode返回的“恢复PM”未区分目标终态 | 明确未完成目标沿原PM，已accepted目标用新PM承接，遵循DELIVERY的终态规则；不重新打开已验收Role |
+
+这些缺陷中，双终止有生产实证；归档遗漏、读取失败中断及临时cron入口为当前源码的可复现缺陷，不声称均已在生产发生。未将检查器扩成任务调度器，也未增加子链硬锁、Reviewer层、模型轮询或产品验证矩阵。
+
+## 实际覆盖
+
+| 范围 | 审核方式 |
+|---|---|
+| 文档入口、USER_REQUIREMENTS、DELIVERY、WORKFLOW、GITHUB、ZCODE_COLLABORATION，全部Role routes、Supervisor提醒、用户导航、项目skill | 正文阅读与相互引用/触发/权限/完成条件核对；相关链接及标题锚点扫描 |
+| catalog导航、DELIVERY_STAGES、archive维护规则、REVIEW_PROGRESS、GitHub三种Issue模板/PR模板/config | 正文核对，区分导航、规划、合同、历史与实际完成证据；不把旧审查覆盖当作本轮覆盖 |
+| 近期交接 | 上述指定原包交接段、前后任相关turn及用户原话，10月4–5日治理调查按相关原文/证据段读取；不遍历其他Role私有实现材料 |
+| Role工具生产源码 | mailbox.py、events.py、rpc.py、安装器、shell入口/setup全文；追创建/登记、send/ack/report、attention/handle/accept、pause、takeover/archive、runtime路由及checker调用链 |
+| 工具验证 | live_test.py流程阅读，既有测试相关段与新增回归逐项核对，全部自动测试执行；本轮未重建原生TEST会话 |
+| 运行入口与软提醒 | 只读核root项目cron现有入口正确；公开hooks/list返回项目compact提醒enabled/trusted、无warning/error，hash为`5f82e85233e4a873c11c74415334f060b4358333755278b0ba814716066c0b1e`；不把列表发现当作本轮已触发注入 |
+| 其他current文档 | 扫描已撤销压缩次数、Reviewer续任、准备turn强制结束等框架残留；PM业务任务只作命中核对，没有声称全文审查产品源码/全部领域合同 |
+
+## 验证与剩余边界
+
+从同一新测试文件对基线源码运行四项定向回归，归档三种活动观察、WebSocket超时导致独立Role漏查、队列读取失败阻断其他投递、临时cron入口均失败；修复后全部55项测试通过。使用真实SQLite、公共CLI和既有原生协议模拟边界，未操作生产Role或用模拟结果冒充原生会话交接实测。复现命令在[WORKFLOW工具维护](../core/CODEX_ROLE_WORKFLOW.md#工具维护与验证)，本次基线失败输出在`/work/xui/.local/framework-audit-20261008/baseline-red.txt`。
+
+交接时序核对覆盖：继任仍忙→排队→双方结束后保有输入；继任先结束→同ID队列消费；首turn已接管→清理仅本次重复提醒；提交回包不明→核原marker、不重发；用户重新唤醒前任→按最新终态等待。队列请求字段核本机schema；busy/idle/notLoaded及发送方退出后的原生消费依据[既有实测](2026-10-03_ROLE_EVENT_PUSH_VALIDATION.md#当前宿主原生证据)，本轮没有重跑原生交接，下一次正式交接的真实闭合仍须由原owner记录。
+
+原生队列与换绑/归档不具备跨系统原子事务；服务故障、用户新输入及未知提交结果仍须如实处理，不能承诺零竞态或未来绝不漂移。规则存在、代码测试、共享入口取版和在途会话取版回执是不同事实。合并、部署和受影响会话回执只在本任务记录，不预写已完成。

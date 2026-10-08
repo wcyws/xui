@@ -27,8 +27,10 @@ class RPC:
         sock = connect_socket(self.socket_path)
         try:
             self.ws = websocket.create_connection("ws://localhost/", socket=sock, timeout=30)
-        except Exception:
+        except Exception as error:
             sock.close()
+            if isinstance(error, websocket.WebSocketException):
+                raise ConnectionError(str(error)) from error
             raise
         try:
             self.call("initialize", {
@@ -36,8 +38,10 @@ class RPC:
                 "capabilities": {"experimentalApi": True},
             })
             self.ws.send(json.dumps({"method": "initialized", "params": {}}))
-        except Exception:
+        except Exception as error:
             self.ws.close()
+            if isinstance(error, websocket.WebSocketException):
+                raise ConnectionError(str(error)) from error
             raise
         return self
 
@@ -48,23 +52,26 @@ class RPC:
         return self
 
     def call(self, method, params):
-        request_id = "mailbox-" + uuid.uuid4().hex
-        self.ws.send(json.dumps({"id": request_id, "method": method, "params": params}))
-        while True:
-            raw = self.ws.recv()
-            if not raw:
-                raise ConnectionError("App Server disconnected; request outcome may be unknown")
-            message = json.loads(raw)
-            if "method" in message:
-                if "id" in message:
-                    raise RuntimeError("App Server requested " + message["method"]
-                                       + "; handle in original client; no approval was sent")
-                # Do not store or forward chat/tool/reasoning notifications.
-                continue
-            if message.get("id") == request_id:
-                if "error" in message:
-                    raise Rejected(json.dumps(message["error"], ensure_ascii=False))
-                return message["result"]
+        try:
+            request_id = "mailbox-" + uuid.uuid4().hex
+            self.ws.send(json.dumps({"id": request_id, "method": method, "params": params}))
+            while True:
+                raw = self.ws.recv()
+                if not raw:
+                    raise ConnectionError("App Server disconnected; request outcome may be unknown")
+                message = json.loads(raw)
+                if "method" in message:
+                    if "id" in message:
+                        raise RuntimeError("App Server requested " + message["method"]
+                                           + "; handle in original client; no approval was sent")
+                    # Do not store or forward chat/tool/reasoning notifications.
+                    continue
+                if message.get("id") == request_id:
+                    if "error" in message:
+                        raise Rejected(json.dumps(message["error"], ensure_ascii=False))
+                    return message["result"]
+        except websocket.WebSocketException as error:
+            raise ConnectionError('App Server transport failed; request outcome may be unknown: ' + str(error)) from error
 
 
 def connect_socket(path):
