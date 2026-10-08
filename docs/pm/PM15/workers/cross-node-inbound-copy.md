@@ -112,3 +112,19 @@ Reference：[PM实读与取舍](../REFERENCE_NOTES.md)。Worker按其中相同�
 ## Worker实施证据
 
 尚未创建；冻结提交后由PM创建唯一正式Worker，启动回执与实际结果在此追加。
+
+### Worker 实施与交付（2026-10-09）
+
+本人 `WORKER-PM15-1962`，直属 `PM15-1962`；真实非空 thread `01a11d7b-ce34-7602-8298-cb78e61bcbf2` / turn `01a11d7b-cf13-7e82-b6bf-5a82cfa684ee`，原服务 `/root/.codex/app-server-control/app-server-control.sock`。启动本人持久非ephemeral列表、latest turn及实际 `gpt-6-astra/medium` 已核，root、HOME=/root、CODEX_HOME=/root/.codex、never/full；assigned detached初始 `c5494c1d3d521c7c51f859e0c731b92527d70d10`，无辅助agent/第二branch/PR。docs唯一链、原shared四文件、适用产品/架构/current/provider与本冻结v1按本人实读执行；未修改冻结正文/current/catalog/shared/Reference，未介入旧Reviewer或Zcode。
+
+本人Reference实读：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/inbound-clone.ts`、`frontend/src/pages/inbounds/CloneInboundModal.tsx`全文及`InboundsPage.tsx:565–610`；panel `79a7542f5929734a67b8bfb5c381261aff0d9584` 的 `_panel-docs/help-articles/zh/PAGE_CONFIG_PROFILES.md`、`PAGE_INTERNAL_SQUADS.md`全文；backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 `prisma/schema.prisma:46–112,164–232,381–475`、`src/modules/nodes/nodes.service.ts:1–117,460–534`、`src/modules/config-profiles/config-profile.service.ts:136–304`、`src/modules/users/queries/get-prepared-config-with-users/get-prepared-config-with-users.handler.ts`全文；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go:248–297`。四checkout commit/clean本人核验。采用明确目标、配置/关联/身份分离与事务；拒绝清clients/listen、默认disabled/随机port、身份克隆、Profile修复、重启与文件部署；panel为文档证据，不冒称实现，没有复制Reference代码。
+
+产品小步提交：`a05b3699` 后端纯值/事务writer/公开生产入口与首RED→GREEN；`cdcb8e05` Web真实consumer、严格wire、完整成员/晚段回滚/重开Compile及受影响测试。实际链为同一transactor→GetTx双方/完整Bindings→pure F01→原PatchDraft tx adapter→CopyClientSet→原AssignClientToNode tx adapter→readback/commit；standalone原校验/事务/callback/时间/错误保留。新增按钮仅消费已保存源，显式目标出站与新Enabled选择；existing只读，成功保源local并给目标链接，无自动Save/Push。
+
+唯一稳定材料入口：[Worker可复跑证据](/work/xui/.worktrees/worker-pm15-cross-node-inbound-copy-1962/.local/cross-node-inbound-copy/run-20261009-01/README.md)。所有source/公开准备输入/独立literal expected/assertions/实际输出及PM本树新run-root命令在该入口，不依赖旧DB/旧包。首次真实production integration checkpoint已通过role-mailbox message930送PM并继续实施。
+
+最终 `production-final/`：标准build embedded SPA、真实SQLite/14 migrations，两P0实际Copy→目标Basic/TLS控件回读→关闭Controller/browser→同DB/key新Controller/newbrowser→原Compile完整literal JSON、UUID/HY2Auth/CoreEmail-stat/maps/trace/目标路由全部通过。源disabled与existing enabled/disabled、新true/false均覆盖；existing数组顺序/重复/旧引用保持，新ID跳过dangling；typed完整副本仅四明确覆写。409与真实SQLite后段Binding触发器500均保页面输入、全schema/14表零变化，原service另核真实late-failure cause；成功仅目标Draft三列/version+1与派生Binding变化，其他中心状态保持。完整输出、schema/表快照、网络原文与控件值均在稳定入口下。
+
+必要Go stores/templates HTTP/app/router/inbound回归、新增公开拒绝输入零写、REST/本组件/XrayPage、typecheck及正常production build通过，具体source/命令/log和早期准备失败记录见入口。产品实际改23个获准路径；另仅本节末追加，allowlist与diff-check通过。HTTP模拟/pure/准备SQL/typed规范化/renderer限制明确分列：成功Compile fixture不用原parser拒绝的unknown协议字段；RawMessage最大数/decimal由pure复制测试证明；Profile只保引用，原provider缺失不伪造；A远端运行账本未读取（无远端连接），中心A策略和B非零历史保持；Task/revision fixture为空且保持。无Core网络/部署/Push完成主张。
+
+Worker实施与可运行材料完成；PM独立亲验、current/catalog、唯一PR集成合并、Issue及Role归档/资源收口仍属PM，本文不冒称该生命周期已完成。原Worker Role保留供同任务返修。
