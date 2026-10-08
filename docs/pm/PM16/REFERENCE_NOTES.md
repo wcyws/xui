@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 已有 Hysteria2 出站上游认证与四字段 #1920
+
+integrating PM06 本次实读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的完整 `infra/conf/hysteria.go`、HysteriaConfig/Build、dialer 认证请求/响应和 hub AuthHTTP，固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 outbound/stream hysteria schemas 与 outbound transport/hysteria.tsx。完整实际阅读/采用拒绝在 [PM06 Reference](../PM06/REFERENCE_NOTES.md#hysteria2-出站上游认证)，不冒称旧 PM16 Role 本次实读，Worker 自行实读。
+
+采用 endpoint/address-port 与 transport/Auth-timeout 分层，实际 Version 只读；XUI 沿现 Keep/Set/Unset/lossless/password 控件，Auth 输入和原摘要隐藏。拒绝面板 defaults/seed、出站 masquerade、入站 fallback 认证、额外 bandwidth/旧 udphop 或普通 JSON 数字重建，无新依赖/别名/Client 关联。原 PM04 入站 validator 与保存/编译/显式 Push 边界保持；具体交互与最小产物运行证明取 [本题合同](../PM06/workers/outbound-hysteria-auth.md)。
+
 ## 已有 WireGuard 出站已消费字段表单 #1911
 
 PM实读固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/wireguard.go` 全文，3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/schemas/protocols/outbound/wireguard.ts`、`frontend/src/pages/xray/outbounds/protocols/wireguard.tsx` 全文；共享git对象只读。实际文件size/SHA256与采用/拒绝入口在本题local `reference-read.json`，Worker自己实读适用源。

@@ -140,3 +140,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 WireGuard 出站 consumer 合同 #1911
 
 [#1911](outbound-wireguard-form.md#pm-独立验收与交付)已接同一local `texts.outbounds`的C29-F06子集：明确已有WireGuard，hidden private/PSK、稳定addresses/peers、原Base64 reserved和signed int32 mtu；成员/列表presence及全部十一表单含no-op失效沿原editGroup/formsEditKey。原Save/同DB-key新进程新浏览器实际控件回读/Compile仍唯一持久和生成链，Interface/Workers保原值不编辑不输出。PM独立正常embedded SPA/14 migrations/全新SQLite五组完整输入原Save、同DB/key新Controller新profile十一实际控件回读/Compile及空endpoint原失败显式纠正通过，纯读/Submit/Compile全表schema零写、三Save仅目标Draft。随交可运行材料、预备输入/normal polling隔离与typed规范化边界取本题独立验收；不扩大本旧workspace合同/历史应用证明、backend、完整WARP或隧道效果。
+
+## 当前 Hysteria2 出站上游 consumer 合同 #1920
+
+[PM06 #1920](../../PM06/workers/outbound-hysteria-auth.md) 冻结同一 local `texts.outbounds` 的 C29-F06 子集：已有 Hysteria2 endpoint address/port 与 transport Auth/UDPIdleTimeout 四成员，默认 Keep/Set/Unset，原 identity/实际 version/security Kind 只读、Auth 原摘要/password 控件隐藏。Submit 仅原 editGroup，十二原新表单含 no-op 双向失效及原文本/Node/API/pending/Save/重读/恢复/旧生成隔离保持；未编辑 TLS/FinalMask/高级字段/其他 arms 与三组文本不变。新增 typed Auth 仅 outbound 非空原值输出，入站 Client/Binding/validator 不变；原 Save/同 DB-key 新进程新浏览器四实际控件回读/Compile与未改写产物官方 Core 认证正负证明取本题最小材料/PM 亲验。当前合同和唯一 Worker 已冻结启动，实际产品/验收/完整生命周期以 #1920 回归为准，不扩大本旧 workspace 历史证明或完整 OutboundEditor 目标。
