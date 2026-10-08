@@ -1,13 +1,13 @@
 # PM16 当前 Web 接入计划
 
-[#1936](https://github.com/wcyws/xui/issues/1936) 仅已有 VLESS RAW+REALITY 出站九连接参数，唯一产品 branch `codex/pm16-outbound-vless-connection-1936`，tracking [#5](https://github.com/wcyws/xui/issues/5)；完整行为/允许路径/source/亲验与自然完成边界取 [任务 v1](workers/outbound-vless-connection-form.md)。
+[#1940](https://github.com/wcyws/xui/issues/1940) 只在现出站 FinalMask 入口接入已有 VLESS RAW+REALITY，唯一 branch `codex/pm16-outbound-vless-finalmask-1940`、tracking [#5](https://github.com/wcyws/xui/issues/5)。完整合同/精确路径/随交 source 与独立亲验入口取 [任务 v1](workers/outbound-vless-finalmask-form.md)。
 
-1. PM 已核原指派、root 自有真实非空持久会话及实际 Sol/max、never/full、clean 唯一 branch/f6e8a173；完整适用 current、CSV/MD 共同字段同文、真实 provider-consumer 与固定 Reference 已实读。先提交完整合同计划，再从冻结 commit 分配唯一正式 detached Worker；默认 Sol/high，难点/依据取任务，核实际首 turn/config/列表与取得版本回执。能力 checkpoint 无阻塞继续。
-2. Worker 已实现两层九字段原控件/lossless consumer 和原 editGroup/formsEditKey 接线，小步验证提交；随交八个可运行 source、明确输入/断言及全部尝试。PM 已独立读完整七路径 diff/真实链与全部 source，核原产物哈希后仅移取八个源文件，未复制旧数据库/成果/大包。产品实现、组件 HTTP 模拟与生产证明分列。
-3. PM 已在自己树默认 normal embedded-SPA/生产 14 migrations/新 SQLite/持久 SecretCodec 亲验通过：九控件改变值/原 Save，同 DB/key 新 Controller/新 profile 全九 inputValue 回读/原 Compile；空 encryption 原真实失败无产物，同表单显式修正恢复。12 次浏览器纯操作及两次 shutdown 全 schema/14 表零写，三次 Save 仅目标 Draft Document/version/time 且每次 +1，其他产物/maps/trace/内部身份/Binding/独立 A-B 非零政策账本历史保持。typecheck、normal build 与两组实际受影响公共组件均通过；预备输入/normal polling 隔离/typed 与 local 边界取任务，不称 Core/Push/网络效果。
-4. PM 负责同一产品 PR 的 exact-head review/合并及必要 current/catalog。Worker 本人材料/记录/进程收尾后 delivered/final，PM 用 current close 核自然 completed/error-null/空队列、验收/再次 fresh 归档及 exact cwd 读回。资源按 GITHUB 在 shared 稳定目录完整一次保全并核 hash，范围包括含 ignored 全树/Git 管理目录/HEAD 祖先历史及 native/外部入口，齐后正常无 force 回收。精确执行终态取原 Issue/消息箱。
-5. 本题产品、必要文档、Issue/tracking、唯一 Worker/Git/完整资源及所有 PM-owned 尾项完成才 delivered，自身完整树留 Supervisor。精确终态取 #1936/#5/原消息箱，不为尾 SHA 另开文档 PR。
+1. 完整合同/current/provider/固定 Reference 已核；PM 从冻结提交创建唯一正式 detached Worker，默认 Sol/high，真实首 turn/config/列表与取得版本取原 Issue 启动回执。
+2. 现 FinalMask 单入口已接 VLESS 选择与 nested 写回，HY2/原 formsEditKey/生成 guard 保持；Worker 两次小步提交及六份必要 source/实际输入结果完成。PM 独立 typecheck/normal production build/两个受影响公共组件通过，HTTP 模拟与 production 分列，旧未改逻辑复用。
+3. PM 已独立审完整 diff/真实链/全部 source 输入断言，并亲跑 normal embedded SPA/14 migrations/新 SQLite/持久 SecretCodec：TCP4/UDP8/QUIC14/typed Hop 共 45 实际值控件 Save→同 DB-key 新 Controller/新 profile 全 inputValue 回读→原 Compile通过；精确大整数与一次原 congestion 失败显式纠正通过。12 browser pure+2 shutdown 全表零写，3 Save 仅目标 Draft Document/version/time且每次 +1，其他产物/maps/trace/内部身份/BindingA-B 非零政策账本历史保持。结果、准备和限制取 [独立验收](workers/outbound-vless-finalmask-form.md#pm-独立验收与交付)。
+4. 产品与 PM 单写的领域/current/两 catalog 行同一 PR，exact head 验收/合并；原 close 核 Worker 自然 completed/error=null/空队列、登记独立验收/fresh 精确归档并按原 cwd 列表读回。必要 source/实际输入结果/交接证据稳定保一次，正常无 force 回收干净 Worker 树及远端 head；指定资源/未提交成果保持，不做完整树/ignored/Gitadmin/全历史备份，旧包不删不重打。
+5. 唯一 PR、Issue/tracking、Worker/Git/必要资源全部 PM-owned 尾项闭合后才 delivered/自然 final，自身原树/本地分支留 Supervisor；精确终态取 #1940/#5/原消息箱，不为最终 SHA 另开文档 PR。
 
-无获准未完成债。原 RAW+REALITY/internal service_uuid 所有权、原表单/JSON/history/restore/Diff 保持；完整 Relay/凭据生命周期、VLESS 其他 transport/FinalMask、WARP/Profile、创建删除复制、网络/Push 或治理不扩。旧 #1930 及所有已交产品/完整大包不重验解包、accepted 不唤醒，独立 #1932/#1934/#1882 等与指定保全不接管。
+原 HY2/九连接字段/RAW+REALITY/internal service_uuid、JSON/全部表单/history/restore/Diff 与永久 owner 保持。无债；不扩 Relay/凭据创建、其他协议/transport、WARP/Profile、创建删除复制、Core 网络/Push 或治理。旧能力/大包不重验解包，accepted 不唤醒，指定保全不接管。
 
-Zcode：九字段共用同 local/formsEditKey 和持久 consumer，是 Codex 当前必需的内聚结果，无便宜且隔离的独立产品包；不拆 mock/fixture/成熟 provider 填队列或等待外部。fresh 公开四队列的本次观察取原任务启动回执，相关变化时再核。
+Zcode：共用 local/FinalMask 控件/失效/持久 consumer，是主线必需内聚结果，无更便宜独立包；fresh 四公开队列空，不拆 mock/fixture 填队列，不等待外部。

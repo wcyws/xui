@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 现有出站 FinalMask 入口接入 VLESS RAW+REALITY #1940
+
+PM16-1940 本人核五文件与固定 commit 同字节并实读：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` loaders/Mask/QuicParamsConfig/FinalMask 和 `transport_internet.go` FinalMask Build；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/forms/fields/FinalMaskField.tsx`、`schemas/protocols/stream/finalmask.ts` 与 `pages/xray/outbounds/OutboundFormModal.tsx` 适用打开/编辑/FinalMask 接线。digest 取 assigned `.local/outbound-vless-finalmask/reference-read.json`，共享 checkout 只读。Worker 须本人实读记录，不冒用此回执、不复制外部源码。
+
+采用已有出站同源入口、有序 mask 列表和可选 QUIC 分组；拒绝面板 object-only settings、默认 EMPTY/bbr/range seed、新版 udphop/extra flags、range-string-number 迁移、普通 JS Number 大数和 mount 修 Kind/transport。Pinned Core 的四 TCP/八 UDP、QUIC14/typed hop 与 XUI Go 原键优先；opaque settings 支持任意 JSON 不意味着 Core 接受。RAW 不作为抹掉存储字段的理由。现 VLESS FinalMask builder/preview/Compiler 已闭合，最小扩 HY2 入口选择及 nested 写回，不建并列框架、不改 provider。完整合同/可运行亲验取 [本题](workers/outbound-vless-finalmask-form.md)。
+
 ## 已有 VLESS RAW+REALITY 出站连接九字段 #1936
 
 PM16-1936 本人实际核 SHA/读源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 [REALITYConfig/Build](https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/infra/conf/transport_security.go) 客户端分支；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/security/reality.tsx`、`protocols/vless.tsx`、`OutboundFormModal.tsx` 安全/flow 接线及 `frontend/src/lib/xray/outbound-form-adapter.ts` vlessFromWire/vlessToWire。XUI 的 VLESS builder、security reality/vless/validation、CompileOutbounds、Draft outboundCarriers、Proxy/XHTTP 原控件和 XrayPage 失效链已实读，不继承上级阅读回执。

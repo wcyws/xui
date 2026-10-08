@@ -774,7 +774,7 @@ try {
   const outboundFMDlg = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound Hysteria2 FinalMask fields');
   const openOutboundFM = async () => {
     const index = parse(area('outbounds').props.value).findIndex(row => row.id === 'hy2-existing');
-    await basicChange('Existing local Hysteria2 FinalMask outbound', String(index)); await click('Edit outbound Hysteria2 FinalMask fields');
+    await basicChange('Existing local FinalMask outbound', String(index)); await click('Edit outbound FinalMask fields');
   };
   const outboundFMChange = (name,value) => changeInDialog('Edit outbound Hysteria2 FinalMask fields',name,value);
   const outboundFMSet = async value => {
@@ -950,6 +950,31 @@ try {
   await openVLESS();await click('Restore selected Document');await click('Confirm restore');assert.equal(vlessDlg().length,0);
   savedBasicVersion=Number(stored.draft_version);
   console.log('VLESS connection -> original local/Save, seventeen forms reciprocal no-op and both stale generation guards: PASS (HTTP simulated)');
+
+  const vlessFMDialog=()=>renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Edit outbound VLESS FinalMask fields');
+  const openVLESSFM=async()=>{const index=parse(area('outbounds').props.value).findIndex(r=>r.id==='vless-existing');await basicChange('Existing local FinalMask outbound',String(index));await click('Edit outbound FinalMask fields');};
+  const setVLESSFM=async value=>{for(const name of ['final_mask','quicParams'])await changeInDialog('Edit outbound VLESS FinalMask fields',`${name} action`,'use');await changeInDialog('Edit outbound VLESS FinalMask fields','congestion action','set');await changeInDialog('Edit outbound VLESS FinalMask fields','congestion value',value);};
+  const beforeVLESSFM=area('outbounds').props.value;
+  await openVLESSFM();await setVLESSFM('cancelled');await click('Cancel VLESS FinalMask edit');assert.equal(area('outbounds').props.value,beforeVLESSFM);
+  await click('Compile saved Draft');await openVLESSFM();await setVLESSFM('reno');await click('Submit VLESS FinalMask to local Draft');
+  assert.equal(renderer.root.findAll(e=>e.props['aria-label']==='Compiled Draft preview').length,0);
+  const submittedVLESSFM=area('outbounds').props.value,expectedFM=parse(beforeVLESSFM);expectedFM.find(r=>r.id==='vless-existing').vless.final_mask={quicParams:{congestion:'reno'}};assert.deepEqual(parse(submittedVLESSFM),expectedFM);
+  failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,submittedVLESSFM);failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  for(const [openOriginal,submitLabel,dialogLabel] of [...originalsVLESS,[openVLESS,'Submit VLESS connection to local Draft','Edit outbound VLESS connection fields']]){
+    await openVLESSFM();await setVLESSFM('stale');await openOriginal();const dlg=renderer.root.find(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel);
+    await act(async()=>dlg.findAllByType('button').find(e=>e.children.join('')===submitLabel).props.onClick());assert.equal(vlessFMDialog().length,0,submitLabel);
+    await openOriginal();await openVLESSFM();await click('Submit VLESS FinalMask to local Draft');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,dialogLabel);assert.equal(area('outbounds').props.value,submittedVLESSFM);
+  }
+  for(const [deferName,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(deferName==='pair')deferPair=true;else deferShortID=true;await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openVLESSFM();await click('Submit VLESS FinalMask to local Draft');assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());if(deferName==='pair')deferPair=false;else deferShortID=false;
+  }
+  assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);
+  for(const group of ['inbounds','outbounds']){await openVLESSFM();await setVLESSFM('stale');await edit(group,area(group).props.value);assert.equal(vlessFMDialog().length,0);}
+  for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']){await openVLESSFM();await setVLESSFM('stale');await click(action);assert.equal(vlessFMDialog().length,0);}
+  await openVLESSFM();await click('Restore selected Document');await click('Confirm restore');assert.equal(vlessFMDialog().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('VLESS FinalMask same entry -> nested local/Save failure retention, all seventeen editors reciprocal no-op and both generation guards: PASS (HTTP simulated)');
 
 
 
@@ -1134,7 +1159,7 @@ try {
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
-  assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local Hysteria2 FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
+  assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
   assert.equal(basicControl('Existing local VLESS connection outbound').props.disabled,true);assert.equal(vlessDlg().length,0);

@@ -165,3 +165,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## VLESS RAW+REALITY 出站连接 consumer 合同 #1936
 
 [#1936](outbound-vless-connection-form.md)已接 C29-F06 同源 consumer：明确已有 VLESS RAW+REALITY matching 对象的 address/port/encryption/flow 与五客户端 Reality string，只把九成员明确 lossless 差异交原 editGroup/formsEditKey；PM 独立 normal production 亲验原 Save/同 DB-key 新 Controller新browser九实际控件回读/Compile、原空 encryption 显式纠正及全表边界通过。internal service_uuid 不新增显示编辑生成/Client入口，RAW+REALITY/provider/side-filter不改，全部十七表单双向含no-op失效及原两生成guard由公共组件验证。完整行为、随交最小 source/PM 亲验输入与资源收口见本题；不扩本旧工作区历史应用证明/Core网络/Push或永久owner。
+
+## VLESS RAW+REALITY 出站 FinalMask consumer 合同 #1940
+
+[#1940](outbound-vless-finalmask-form.md#pm-独立验收与交付)已接同 C29-F06 原 FinalMask 入口的已有 VLESS RAW+REALITY matching 对象目标，只写 nested vless.final_mask；TCP/UDP 完整有序 type+opaque JSON/QUIC14/typed Hop、lossless presence 与原 HY2/全部 formsEditKey/生成 guard 保持。PM 独立 normal production 亲验全部45实际值控件原Save、同DB/key新Controller新browser逐项inputValue回读/原Compile及一次原congestion失败显式纠正，全schema/14表12pure+2shutdown零写、3Save仅目标Draft/version-time每次+1通过；内部身份/BindingA-B非零政策账本历史与完整其他产物保持。完整字段/允许路径/source/实际输入结果/准备限制取本题，不扩本旧工作区历史应用证明或网络/Push/Relay 创建/永久 owner。

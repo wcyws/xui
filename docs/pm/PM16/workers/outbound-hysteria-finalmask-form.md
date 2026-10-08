@@ -2,6 +2,8 @@
 
 ## 结果与职责
 
+当前同一入口的已有 VLESS RAW+REALITY 目标扩展取 [#1940 合同](outbound-vless-finalmask-form.md)；本任务 HY2 有效行为/历史证据保持，旧资源矩阵由现 GITHUB/1937 裁决覆盖。
+
 合同 v1。明确选择当前 local 已有 Hysteria2，编辑 nested `outbounds[].hysteria2.final_mask` 完整 TCP/UDP type + opaque JSON 列表与 QUIC14/typed UDP Hop，沿原 Submit/Save、同 DB/key 新 Controller/新浏览器全部实际控件回读、原 Compile。只交 UI/持久/原编译消费，不证明 mask/拥塞/跳端口网络效果。
 
 integrating `PM16-1924` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-1924` 直属 `PM16-1924`。任务 [#1924](https://github.com/wcyws/xui/issues/1924)，tracking [#5](https://github.com/wcyws/xui/issues/5)。唯一原 assignment `/work/xui/.local/supervisor-hysteria-tls-20261008/next-product-assignment.md` 只读。产品源基线 `9b672e6495686f537527feff9b6b644f4725af14`，唯一产品 branch `codex/pm16-outbound-hysteria-finalmask-1924`；产品与必要 current/catalog 同一 PR。

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
-import { parse } from 'lossless-json';
+import { parse, stringify } from 'lossless-json';
 import { createServer } from 'vite';
 const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),server:{middlewareMode:true},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
 let renderer;
@@ -19,7 +19,7 @@ try {
   const button=(label)=>renderer.root.findAllByType('button').find(e=>e.props['aria-label']===label||e.children.join('')===label);
   const change=async(label,value,scope)=>{await act(async()=>control(label,scope).props.onChange({target:{value}}));};
   const click=async(label)=>{assert.equal(button(label).props.disabled??false,false);await act(async()=>button(label).props.onClick());};
-  const open=async(index=0)=>{await change('Existing local Hysteria2 FinalMask outbound',String(index));await click('Edit outbound Hysteria2 FinalMask fields');};
+  const open=async(index=0)=>{await change('Existing local FinalMask outbound',String(index));await click('Edit outbound FinalMask fields');};
   const use=async()=>change('final_mask action','use');
   const set=async(name,value,scope)=>{await change(`${name} action`,'set',scope);await change(`${name} value`,value,scope);};
   const update=async(patch)=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(OutboundHysteriaFinalMaskEditor,props)));};
@@ -28,7 +28,7 @@ try {
   const port=n=>scope(`Port range ${n}`);
   const submit=()=>click('Submit Hysteria2 FinalMask to local Draft');
   const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
-  assert.equal(control('Existing local Hysteria2 FinalMask outbound').findAllByType('option').length,5);
+  assert.equal(control('Existing local FinalMask outbound').findAllByType('option').length,6);
   for(const index of [0,1,2,3]){
     await open(index);await submit();assert.equal(submissions.at(-1),input);
     await open(index);await use();await click('Cancel Hysteria2 FinalMask edit');assert.equal(dialogs().length,0);
@@ -74,13 +74,49 @@ try {
     ['range',['final_mask','quicParams','udpHop','ports'],['final_mask','quicParams','udpHop','ports']],['interval',['final_mask','quicParams','udpHop'],['final_mask','quicParams','udpHop']],
   ]){await open();for(const p of parents)await change(`${p} action`,'use');await change(`${name} action`,'unset');await submit();const e=parse(input);let obj=e[0].hysteria2;for(const p of path)obj=obj[p];delete obj[name];assert.deepEqual(parse(submissions.at(-1)),e);}
   await open(2);await use();for(const name of ['tcp','udp','quicParams','udpHop','ports','range','interval'])await change(`${name} action`,'use');await submit();assert.deepEqual(parse(submissions.at(-1))[2].hysteria2.final_mask,{tcp:[],udp:[],quicParams:{udpHop:{ports:{range:[]},interval:{}}}});
-  await open();await update({disabled:true});assert.equal(dialogs().length,0);await update({disabled:false});await open();await update({outboundsText:input+' '});assert.equal(dialogs().length,0);await open();await change('Existing local Hysteria2 FinalMask outbound','1');assert.equal(dialogs().length,0);
+  await open();await update({disabled:true});assert.equal(dialogs().length,0);await update({disabled:false});await open();await update({outboundsText:input+' '});assert.equal(dialogs().length,0);await open();await change('Existing local FinalMask outbound','1');assert.equal(dialogs().length,0);
   for(const bad of ['{','null','[{}]',...['7.0','[]','{"tcp":{}}','{"tcp":[null]}','{"udp":[3]}','{"quicParams":false}','{"quicParams":{"udpHop":[]}}','{"quicParams":{"udpHop":{"ports":7}}}','{"quicParams":{"udpHop":{"ports":{"range":[null]}}}}','{"quicParams":{"udpHop":{"interval":"5-10"}}}'].map(s=>`[{"id":"bad","tag":"bad","protocol":"hysteria2","hysteria2":{"final_mask":${s}}}]`)]){
-    await update({outboundsText:bad});if(control('Existing local Hysteria2 FinalMask outbound').findAllByType('option').length>1)await change('Existing local Hysteria2 FinalMask outbound','0');assert.equal(dialogs().length,0);assert.equal(button('Edit outbound Hysteria2 FinalMask fields').props.disabled,true);
+    await update({outboundsText:bad});if(control('Existing local FinalMask outbound').findAllByType('option').length>1)await change('Existing local FinalMask outbound','0');assert.equal(dialogs().length,0);assert.equal(button('Edit outbound FinalMask fields').props.disabled,true);
   }
   for(const arm of ['null','[]','3','false','"bad"']){
     await update({outboundsText:`[{"id":"bad","tag":"bad","protocol":"hysteria2","hysteria2":${arm}}]`});
-    await change('Existing local Hysteria2 FinalMask outbound','0');assert.equal(button('Edit outbound Hysteria2 FinalMask fields').props.disabled,true);
+    await change('Existing local FinalMask outbound','0');assert.equal(button('Edit outbound FinalMask fields').props.disabled,true);
   }
-  console.log('Outbound nested FinalMask component: PASS (TCP4/UDP8 opaque JSON, QUIC14/typed hop, exact integers, presence/order/stable rows/no-op/cancel/shape/lifetime)');
+  // Use every existing control against VLESS; only its nested arm may change.
+  const vrows=parse(input);
+  vrows[0].protocol='vless';vrows[0].vless={...vrows[0].hysteria2,service_uuid:'internal-only',transport:{Kind:'raw',Raw:{keep:true},WS:null},security:{Kind:'reality',Reality:{Target:'server-only',PrivateKey:'private-only',PublicKey:'keep'}}};
+  const vtext=stringify(vrows,null,2);
+  const vopen=async()=>{await change('Existing local FinalMask outbound','0');await click('Edit outbound FinalMask fields');};
+  const vsubmit=()=>click('Submit VLESS FinalMask to local Draft');
+  await update({outboundsText:vtext});await vopen();await vsubmit();assert.equal(submissions.at(-1),vtext);
+  await vopen();await use();await change('tcp action','use');await set('settings','false',row('TCP',1));await click('Cancel VLESS FinalMask edit');assert.equal(submissions.at(-1),vtext);
+  await vopen();assert.ok(!JSON.stringify(renderer.toJSON()).includes('internal-only'));assert.ok(!JSON.stringify(renderer.toJSON()).includes('private-only'));
+  await use();await change('tcp action','use');await change('udp action','use');await change('quicParams action','use');
+  for(const [name,value] of Object.entries(fields))await set(name,value);
+  await set('type','unknown-kept-as-string',row('TCP',2));await set('settings','[9007199254740993126,false,0,"",null,{"unknown":1.20e+30}]',row('TCP',2));
+  await click('Remove TCP mask 1');assert.equal(control('type value',row('TCP',1)).props.value,'unknown-kept-as-string');
+  await click('Add TCP mask');await set('settings','" opaque string "',row('TCP',2));
+  await set('settings','false',row('UDP',1));await set('settings','9007199254740993127',row('UDP',2));
+  await change('udpHop action','use');await change('ports action','use');await change('range action','use');await change('interval action','use');
+  await set('from','4294967295',port(2));await set('to','0',port(2));await click('Remove port range 1');
+  await set('from','-2147483648',scope('UDP Hop interval'));await set('to','2147483647',scope('UDP Hop interval'));
+  await vsubmit();const ve=parse(vtext),vf=ve[0].vless.final_mask,vq=vf.quicParams;
+  for(const [name,value] of Object.entries(fields))vq[name]=['debug','disablePathMTUDiscovery'].includes(name)?value==='true':['congestion','bbrProfile','brutalUp','brutalDown'].includes(name)?value:parse(value);
+  vf.tcp=[{type:'unknown-kept-as-string',settings:parse('[9007199254740993126,false,0,"",null,{"unknown":1.20e+30}]')},{settings:' opaque string '}];
+  vf.udp[0].settings=false;vf.udp[1].settings=parse('9007199254740993127');
+  vq.udpHop.ports.range=[{from:parse('4294967295'),to:parse('0')}];vq.udpHop.interval.from=parse('-2147483648');vq.udpHop.interval.to=parse('2147483647');
+  assert.deepEqual(parse(submissions.at(-1)),ve);
+  for(const raw of ['{}','[]','" string "','9007199254740993127','false','0','""','null']){
+    await vopen();await use();await change('tcp action','use');await set('settings',raw,row('TCP',1));await vsubmit();const e=parse(vtext);e[0].vless.final_mask.tcp[0].settings=parse(raw);assert.deepEqual(parse(submissions.at(-1)),e);
+  }
+  for(const value of [undefined,null,{}]){
+    const e=parse(vtext);if(value===undefined)delete e[0].vless.final_mask;else e[0].vless.final_mask=value;
+    const text=stringify(e);await update({outboundsText:text});await vopen();await vsubmit();assert.equal(submissions.at(-1),text);
+    await vopen();await use();await vsubmit();e[0].vless.final_mask={};assert.deepEqual(parse(submissions.at(-1)),e);
+    await vopen();await change('final_mask action','unset');await vsubmit();delete e[0].vless.final_mask;assert.deepEqual(parse(submissions.at(-1)),e);
+  }
+  for(const mutate of [e=>e.vless=null,e=>e.vless.transport.Kind='xhttp',e=>e.vless.security.Kind='tls',e=>e.vless.security.Reality=[],e=>e.vless.final_mask={tcp:[null]}]){
+    const e=parse(vtext);mutate(e[0]);await update({outboundsText:stringify(e)});await change('Existing local FinalMask outbound','0');assert.equal(button('Edit outbound FinalMask fields').props.disabled,true);assert.equal(dialogs().length,0);
+  }
+  console.log('HY2/VLESS same-entry nested FinalMask: PASS (complete controls, opaque JSON, exact integers, presence/stable rows/Cancel-noop/shape)');
 }finally{if(renderer)await act(async()=>renderer.unmount());await vite.close();}
