@@ -107,7 +107,7 @@ PM单写合同正文/README/PLAN/WEB/REFERENCE/必要current/catalog，Worker仅
 
 ## Worker evidence (append only)
 
-尚无本任务产品或生产证明，精确启动回执在原Issue登记。
+正式 Worker 的实际实现与生产证据如下；PM 独立亲验见后文，精确角色/Git 收口取原 Issue 和消息箱。
 
 ### WORKER-PM16-1951 — 2026-10-08 implementation and production evidence
 
@@ -120,3 +120,15 @@ PM单写合同正文/README/PLAN/WEB/REFERENCE/必要current/catalog，Worker仅
 - 全schema/全表40个阶段比较通过：34 pure全部行不变；4次Draft Save仅目标Document/version/provider时间且+1，完整typed期望相等；2次独立Binding Save仅原目标关系获准selection/enabled/provider时间，CreatedAt及其他行保持。原identity/stat/credential、其他Binding、独立非零A-B政策/正B lifetime-cycle贡献历史、其他Node/Draft/Task/revision/applied不变；两次Controller关闭比较也通过。准备输入和正常polling下预备无效加密SSH key隔离披露，独立sentinel零SSH连接，两Controller均正常停止。
 - `worker-01`保留为首次未完成集成：旧client trace合法位置偏移未进入source完整产物比较归一；修正断言后fresh `worker-02`完整通过，无产品修正。不以首次失败或组件模拟冒充生产完成。结果仅证明新增UI→中心持久/实际控件→显式已有Client Binding→原Compile/路由，不声称Core/网络/SSH/Push/已应用。Worker原范围实现和可运行材料无剩余债；PM独立验收/唯一产品PR及尾项仍由PM执行。
 - 定向续令 `pm16-1951-lifetime-assertions-01` 已原role显式handled回执：原Node/API/pending三段分别补新入口dialog关闭断言，pending补Add inbound disabled。仅公共seam四行测试，产品不变，不扩旧矩阵；受影响XrayPage组件重跑通过，日志 `.local/inbound-create-form/workspace-lifetime-component.log`。上述production的产品source不变，无需重复生产运行。
+
+## PM 独立验收与交付
+
+PM 本人完整审产品与最终两组件 diff、精确 allowlist、前述真实 provider/consumer，以及 Worker 六份 source 的实际控件输入、完整期望与全表断言。产品 `73bf289a` 集成为 `617b5c12`，末尾证据和定向生命周期断言分别集成为 `3b7ae6c9`、`ab1a8bde`；无产品返修、未授权路径或业务删除。PM 自身 typecheck、新建组件和最终 XrayPage 组件通过；二十入口含 no-op 相互失效、Node/API/pending/Save/重读/恢复、两旧生成 guard 和 Save 失败保 local 为公共 HTTP 模拟证明。
+
+本人在产品 HEAD `ab1a8bdec78d2d506ec2633dd4092caa3ec8f87f`，使用同六份材料、本人 assigned 新 `.local/inbound-create-form/run/pm-01`，亲跑默认原 `web/build-production.sh` 嵌入 SPA、现14 migrations、新 SQLite、持久 SecretCodec key、同库两个正常 Controller 和两个新 browser profile。source 及指定稳定父 runner/snapshot hashes 与 Worker 成功材料相同，审读记录 `.local/inbound-create-form/pm-source-audit.json`，运行结果 `run/pm-01/summary.json`；普通文档/catalog 同步不改上述产品源，不重跑未变产品。
+
+实际通过：空 Node 的 VLESS RAW/none，以及已有旧对象/unknown/null/大数 local token 旁的 XHTTP/TLS、WS/none、gRPC/REALITY（用户显式 flow）和 HY2/Hysteria/TLS，全部由新 UI 创建，必要值及默认出站由现表单输入。4 次原 Draft Save 后同 DB/key 新 Controller/new browser 回读五个 Basic、七个对应 transport/security 的十二实际控件记录；协议/Kind、必要值、证书路径和隐藏 REALITY key 控件均实核。现 Client 页面明确选已有 client-a-1951 和两 Node，勾选五个新稳定 ID、原 Save Binding 两次，再由原 Compile 输出真实 UUID/HY2Auth/CoreEmail/统计身份 maps、全部 trace 指针和显式路由 tag；旧内部出站及原完整产物只允许已核新增/合法指针位移。一次重复 tag 沿原 Save→Validate false→Compile HTTP500/无产物，原 Basic 纠正/Save 恢复。
+
+40 个 browser 全 schema/14 表比较：34 pure 全部行零写，4 Draft Save 仅目标 Document/version/provider UpdatedAt 且版本各+1/完整 typed 期望一致，2 独立 Binding Save 仅目标原关系 InboundIDs/Enabled/UpdatedAt，CreatedAt 与全部其他行保持。原 Client/stat/credential、其他 Binding、独立非零 A/B 政策及正 lifetime/cycle 贡献历史、其他 Node/Draft/Task/revision/applied 保持。两次 shutdown 比较通过，两 Controller 正常退出、sentinel 无 SSH 连接。
+
+必要可运行材料、明确 UI 输入和本人实际结果的唯一入口为 PM assigned `.local/inbound-create-form/DELIVERY.md` → `source/README.md`；Worker 原材料按 source hash 引用，不复制旧完整包。prepared Node/GlobalClient/旧配置/证书/合法 synthetic REALITY key 和正常 polling 下预备无效加密 SSH key 隔离已披露；local 词法、typed DB 规范化、renderer 派生以及 HTTP 模拟与 production 分列。证明止于 UI/中心持久/显式 Binding/原 Compile，不表示 Core/网络/SSH/Push/应用或 C12-F01 实现，无获准未完债。产品与必要 current/catalog 同唯一 PR；精确 PR、Worker 自然终态 close/精确归档读回、Issue/#5、Git 和必要资源事实仅取原任务与消息箱，PM 全尾项完成才 delivered，PM 原树留 Supervisor。

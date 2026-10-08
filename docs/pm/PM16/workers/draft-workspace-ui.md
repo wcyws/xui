@@ -177,3 +177,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 六种非 Relay 出站本地创建 consumer #1946
 
 [#1946](outbound-create-form.md#pm-独立验收与交付)已接当前同源C29-F04/F06 local consumer：显式六协议/tag、node-scoped稳定ID、唯一最小arm追加→现协议/TLS表单补齐→原Save/同DB-key新Controller/newbrowser实际回读/原Compile及显式入站新ID默认路由。新入口沿原editGroup/formsEditKey/两生成guard，保原对象、unknown-null/大数和其他组；添加仅本地未保存、不自动改路由或应用。PM独立normalproduction亲验六UI创建/原控件输入、16实际值回读/完整Compile一致、原duplicate失败纠正和全表边界通过；完整source/输入断言/准备、local-typed-renderer限制取该任务。只证明本地/持久/原编译，不扩本旧workspace历史应用证明、C13-F01/内部VLESS/Relay/WARP/Profile/删除复制/backend/网络Push或永久owner。
+
+## 两种 P0 入站本地创建 consumer #1951
+
+[#1951](inbound-create-form.md#pm-独立验收与交付)已接 C29-F04/F05 同源 consumer：显式两协议/tag/port、VLESS 四 transport/适用三 security/decryption/optional flow，HY2 固定两版本2/Hysteria/TLS，首空闲 inbound-n 与最小 matching arms 尾追加→现表单→原 Save/同 DB-key 新 Controller/new browser 实际控件回读→现 Clients 显式已有 GlobalClient Binding→原 Compile/明确路由。新入口复用原 editGroup/formsEditKey/所有入口含 no-op/两生成 guard，不写 ClientRefs 或身份副本。PM 独立 normalproduction/14 migrations/新 SQLite 亲验五 UI 目标、十二控件记录、两 Binding 及真实身份 maps-trace-routing/duplicate 纠正通过，全表区分 pure/Draft Save/Binding Save；完整 source/输入与准备边界取该任务。只闭合本创建 consumer，不扩本旧 workspace 应用证明、C12-F01/出站内部身份/Relay/Profile/删除复制/Go-API-schema-依赖/Core 网络/Push 或永久 owner。
