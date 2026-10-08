@@ -111,6 +111,7 @@ def push(store, role, rpc):
             return {'state': 'held', 'reason': reason}
         record = store.role(role)
         notice = None
+        added = False
         try:
             if reason := native_gate(store, role, rpc):
                 return {'state': 'held', 'reason': reason}
@@ -129,6 +130,9 @@ def push(store, role, rpc):
                                          [(notice['id'], m['id']) for m in work])
                 return notice
             info = snapshot(rpc, record['thread_id'])
+            # Complete fallible eligibility reads before recording a queue attempt.
+            if reason := native_gate(store, role, rpc):
+                return {'state': 'held', 'reason': reason}
             key = 'rm-' + uuid.uuid4().hex
             with store.db:
                 store.db.execute(
@@ -142,15 +146,9 @@ def push(store, role, rpc):
                     + '；若返回 held，结束本 turn；否则一次读取当前事项，沿原目标处理并逐条 handle。'
                     'checkpoint 是纠偏证据，不是新增审批。交付仍须独立验收后 accept。'
                     '有可执行工作继续；只等下级时自然结束，不挂 wait。')
-            # The lock serializes mailbox lifecycle operations. Native desktop actions
-            # can race; recheck before each activation and cancel only our entries.
-            if reason := native_gate(store, role, rpc):
-                with store.db:
-                    store.db.execute("UPDATE notifications SET state='cancelled',error=? WHERE id=?", (reason, key))
-                    store.db.execute('UPDATE messages SET notification_id=NULL WHERE notification_id=?', (key,))
-                return {'state': 'held', 'reason': reason}
             result = rpc.call('thread/queue/add', {'threadId': record['thread_id'], 'clientUserMessageId': key,
                               'input': [{'type': 'text', 'text': text}]})
+            added = True
             with store.db:
                 store.db.execute("UPDATE notifications SET state='queued',queue_id=? WHERE id=?",
                                  (result['queuedSubmission']['id'], key))
@@ -162,8 +160,12 @@ def push(store, role, rpc):
             return store.one('SELECT * FROM notifications WHERE id=?', (key,))
         except Exception as error:
             if notice:
-                # Even an error after add may mean the native input already exists.
+                # Only an explicit add rejection proves there is no native input.
+                # A lost reply or a failure after add must retain its assignment.
                 with store.db:
+                    if isinstance(error, Rejected) and not added:
+                        store.db.execute("UPDATE notifications SET state='rejected' WHERE id=?", (notice['id'],))
+                        store.db.execute('UPDATE messages SET notification_id=NULL WHERE notification_id=?', (notice['id'],))
                     store.db.execute('UPDATE notifications SET error=? WHERE id=?', (str(error), notice['id']))
                 return store.one('SELECT * FROM notifications WHERE id=?', (notice['id'],))
             return {'state': 'held', 'reason': str(error)}
@@ -172,7 +174,9 @@ def push(store, role, rpc):
 def cancel_notifications(store, role, rpc=None, old_thread=None):
     rows = [dict(r) for r in store.db.execute(
         "SELECT * FROM notifications WHERE recipient=? AND (state IN ('queued','unknown','cancelling') "
-        "OR (? IS NOT NULL AND state='consumed'))", (role, old_thread))
+        "OR (state='consumed' AND (? IS NOT NULL OR EXISTS "
+        "(SELECT 1 FROM messages WHERE notification_id=notifications.id AND handled_at IS NULL))))",
+        (role, old_thread))
         if old_thread is None or r['thread_id'] == old_thread]
     if not rows:
         return
