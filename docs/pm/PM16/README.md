@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：已有七 P0 出站共同基础表单 #1942
+## 当前能力：六种非 Relay 出站本地创建 #1946
+
+integrating `PM16-1946` 直属稳定 `SUPERVISOR`，任务 [#1946](https://github.com/wcyws/xui/issues/1946)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-create-1946`。本周期完成六协议新增→现有表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际回读→原 Compile，已有入站显式选择新 ID 默认路由；新增仅本地未保存，不自动改引用或应用。完整冻结输入输出/六最小 arm、node-scoped ID、原失效/允许路径、Worker 可运行材料和 PM 亲验入口见 [合同 v1](workers/outbound-create-form.md)，安排见 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#六种非-relay-出站本地创建-1946)。
+
+C29-F04/F06 六非 Relay 本地创建 consumer 已接现 typed provider/六 builder 与原持久/编译链；不实现或宣称 C13-F01。PM 独立审完整 diff/provider/六 source 实际输入断言，在本人 normal embedded SPA/14 migrations/新 SQLite/持久 key 亲跑：六种从新 UI 新增并经现协议/TLS 表单补齐，原 Save 后同 DB/key 新 Controller/fresh browser 六 ID/tag/protocol 与16实际 inputValue 回读，完整 Compile 一致；原入站明确选新 HTTP ID 才输出新路由 tag，原 duplicate valid=false/HTTP500无产物经同表单显式纠正恢复。38 browser pure+2 shutdown 全 schema/14表零写，5 Save 仅目标 Document/version/time且各+1；原 VLESS全arms/internalservice、Client/Binding/独立非零A-B历史/applied/Task/revision/其他Draft及完整其他compiled/maps/trace保持。typecheck/正常build/相关组件通过；十九入口相互失效、两生成guard/Save失败为HTTP模拟证据。source/实际输入结果、local-typed-renderer与polling准备限制取 [PM独立验收](workers/outbound-create-form.md#pm-独立验收与交付)。产品和必要current/catalog同唯一PR；精确PR/子链/Git/资源终态取 #1946/#5/原消息箱，不预写收口。仅UI/中心持久/原编译，无债；Relay/WARP/Profile/删除复制/backend/网络Push及独立1937/1943不扩，旧accepted/旧包不唤醒不重打，PM原树留Supervisor。
+
+## 已交已有七 P0 出站共同基础表单 #1942
 
 integrating `PM16-1942` 直属稳定 `SUPERVISOR`，任务 [#1942](https://github.com/wcyws/xui/issues/1942)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-basic-1942`。已有 freedom/blackhole/vless/hysteria2/socks/http/wireguard 共同 tag/send_through 表单已接同 local、原 Submit/Save/Compile；tag Keep/Set 无删除，send_through Keep/Set/Unset 不 trim 或补默认值。稳定 id/default_outbound_id 不改，原最小路由消费新 tag；raw/opaque 自写 tag 引用须自行保持一致，dependency 仅 graph。完整合同、精确路径、source/实际输入与限制见 [任务 v1](workers/outbound-basic-form.md)，执行见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md#已有七-p0-出站共同基础字段-1942)。
 
