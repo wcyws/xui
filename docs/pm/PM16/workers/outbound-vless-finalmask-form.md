@@ -82,3 +82,17 @@ PM 独立审完整 diff/provider-consumer/全部 source 输入断言后，在自
 正常 polling 未变；真实 codec 加密的故意无效 SSH 私钥在 connect 前失败，sentinel 零 TCP 连接，不等同健康 polling 或部署。45 值控件回读中的 settings 按原控件 pretty-print 呈现，以 lossless JSON 精确语义比对；local lexical/presence 保真与原 typed Go 的零值/null/unknown 剔除、RawMessage settings、renderer 空列表/nil QUIC 省略分开。只证明 UI/中心持久/原 Compile 消费，不证明 mask settings/Core 运行有效、QUIC/端口跳跃网络作用、Push/完整 Relay 或旧九字段/Auth/TLS/SSH/VM 矩阵。
 
 本人 `closeout.json` 确认成功 source 一致、所有记录的 runner/build/seed/browser/Controller 进程 PID 已不存在、两个 browser 显式 close、Controller 正常 exit0、sentinel 零连接；没有在途写入/辅助 agent。公共组件与页面 HTTP 模拟日志/typecheck、正常 production-build log 与生产结果分列。PM 正文/current/catalog 保持只读，单写者仍 PM；只交必要 source/实际输入结果/证据，不执行旧 preserve 两命令，不备份完整树/ignored/Gitadmin/历史，不删旧包或指定资源。assigned ignored 材料由 PM 在回收本树前保留至其稳定必要证据入口，不将 deps/browser/cache/binary/profile 变成保全前置。Worker 无未完成债；产品合并、独立验收及本 Role close/归档/Git 回收由 PM 执行。
+
+## PM 独立验收与交付
+
+PM 本人审完整产品/公共测试 diff、原 VLESS builder/preview/Compiler/FinalMask provider-consumer 与全部六份 source/真实输入/快照及浏览器断言。产品仅两份原 editor/helper；复用已有 readVLESSObjects matching RAW+REALITY 检查和原完整 FinalMask 控件，XrayPage/Go/API/types/dependency/lockfile 未改。Worker 两次小步提交在 PM 树集成为 `65e0cafb`/`c4f03918`，完整 Reference 本人及 Worker 各自实读和采用/拒绝已核，未复制外部源码。
+
+PM 在自身 assigned 树亲跑本合同原命令，`.local/outbound-vless-finalmask/run/pm-01/` 正常生产成功：原 build-production.sh embedded SPA、当前14 migrations、全新SQLite及原持久SecretCodec。Controller PID `1628499`→`1628733`、browser runner `1628508`→`1628741` 和 profile 不同，DB/key相同。TCP4/UDP8全部type/settings与QUIC14/三条有序重复range/interval，共45实际值控件经现单入口填写、Submit/Save后，在新Controller/新browser逐项inputValue回读。原Compile按tag比较nested streamSettings.finalmask；原完整其他config/json/maps/trace在恢复该目标FinalMask后逐项一致。`9007199254740993123`/`18446744073709551615`及opaque settings大数字精确保持。非法congestion真实HTTP500/INTERNAL_ERROR且无data/网页产物，同表单显式纠正Save/Compile恢复。
+
+全部schema/14表完整快照证明12次browser pure与两次shutdown零写，三次Save各只改变目标Draft Document/draft_version/updated_at，version恰+1、created_at/applied不变；其他Node/Draft/组/臂/顺序/RAW/server-only Reality/Sockopt/XMUX/Mux、HY2原nested FinalMask、distinct内部service_uuid/普通Clients/Binding、独立非零A-B政策、两Client非零watermark/lifetime/cycle/raw历史/revision/Task保持。源码断言及亲验实际结果共同支持此判断，不以Worker PASS替代验收。这里只准备中心已有政策和B历史，不证明Node侧A计量。
+
+PM typecheck与两个受影响公共组件亲跑通过，日志为 `.local/outbound-vless-finalmask/pm-{typecheck,component,page}.log`；十七表单含no-op Submit双向失效/两个原生成guard/Save失败保local使用HTTP模拟，与真实production分列。首typecheck曾与normal build的npm ci重装依赖相撞，未进入组件步骤，保存为 `pm-typecheck-dependency-race.log`；依赖安装结束后顺序重跑通过，产品未变，不冒用失败证据。
+
+精确输入/source hash/实际控件、HTTP/三Save与Compile响应、全表快照/build/进程和cleanup在pm-01；`source-review.json`与`pm-closeout.json`保存独立审查及进程均停止的读回。browser两次显式close、Controller正常exit0，normal polling未改，真实codec加密的故意无效SSH私钥在connect前失败，sentinel零TCP连接。隔离不代表健康polling/部署；settings原控件pretty-print按lossless JSON精确语义回读。local词法/presence、typedGo零/null/unknown规范化、settings RawMessage及renderer空列表/nil QUIC省略分别说明。本结果只证明UI/中心持久/原Compile消费，不计mask settings/Core运行有效、QUIC/UDP Hop网络作用、Push/完整Relay/旧九连接字段/AuthTLS/SSHVM矩阵。
+
+Worker必要材料已保至PM assigned `.local/outbound-vless-finalmask/worker-evidence/delivery.tar.gz`（SHA256 `990be0c54347b74dad2c3a328fcf7e27d09e89e062623e5dfe1abda53cfcae9d`，原manifest和closeout同处），仅必要source/实际输入结果/失败及进程证据，无完整树/ignored/deps/profile/binary/DB-key/Gitadmin/history或旧包。PM正常剩余产品合并、原Worker close/精确归档读回及干净树/head回收，精确终态只落#1940/#5/原消息箱与最终交接；不预写merge/accept/archive，不为终态另开PR。PM原树/本地分支留Supervisor，指定资源和旧完整包保持。

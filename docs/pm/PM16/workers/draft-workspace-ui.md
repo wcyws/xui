@@ -168,4 +168,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## VLESS RAW+REALITY 出站 FinalMask consumer 合同 #1940
 
-[#1940](outbound-vless-finalmask-form.md)冻结同 C29-F06 原 FinalMask 入口的已有 VLESS RAW+REALITY matching 对象目标，只写 nested vless.final_mask；TCP/UDP 完整有序 type+opaque JSON/QUIC14/typed Hop、lossless presence 与原 HY2/全部 formsEditKey/生成 guard 保持。原 Submit/Save/同 DB-key 新 Controller 新 browser 全实际控件回读/Compile仍唯一链，内部身份/RAW+REALITY 保持。完整字段/允许路径/source/输入断言与 PM 亲验取本题，不扩本旧工作区历史应用证明或网络/Push/Relay 创建/永久 owner。
+[#1940](outbound-vless-finalmask-form.md#pm-独立验收与交付)已接同 C29-F06 原 FinalMask 入口的已有 VLESS RAW+REALITY matching 对象目标，只写 nested vless.final_mask；TCP/UDP 完整有序 type+opaque JSON/QUIC14/typed Hop、lossless presence 与原 HY2/全部 formsEditKey/生成 guard 保持。PM 独立 normal production 亲验全部45实际值控件原Save、同DB/key新Controller新browser逐项inputValue回读/原Compile及一次原congestion失败显式纠正，全schema/14表12pure+2shutdown零写、3Save仅目标Draft/version-time每次+1通过；内部身份/BindingA-B非零政策账本历史与完整其他产物保持。完整字段/允许路径/source/实际输入结果/准备限制取本题，不扩本旧工作区历史应用证明或网络/Push/Relay 创建/永久 owner。
