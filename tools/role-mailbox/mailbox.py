@@ -18,6 +18,8 @@ from contextlib import contextmanager
 
 from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived, require_inactive
 import events
+import closeout
+import preservation
 
 
 def now():
@@ -691,6 +693,14 @@ def main():
     p = sub.add_parser('settle', help='Observe a reported closing turn once, silently, for at most 60 seconds')
     p.add_argument('--from', dest='sender', required=True)
     p.add_argument('--message', type=int, required=True)
+    p = sub.add_parser('finish-handoff', help='Take over and verify archive of the original predecessor; no creation or resend')
+    p.add_argument('--file', type=Path, required=True, help='Original create --successor result')
+    p = sub.add_parser('preserve', help='Preserve a closed direct child worktree; no source removal')
+    p.add_argument('--from', dest='sender', required=True)
+    p.add_argument('--role', required=True)
+    p.add_argument('--destination', type=Path, required=True, help='New shared .local directory, outside task trees')
+    p = sub.add_parser('verify-preservation', help='Verify an existing complete resource receipt without repacking')
+    p.add_argument('--receipt', type=Path, required=True)
     p = sub.add_parser("check", help="One model-free runtime/delivery check")
     p.add_argument("--quiet", action="store_true", help="Print only new problems")
     p = sub.add_parser("rpc", help="Existing App Server lifecycle operations; JSON file input, no retries")
@@ -728,7 +738,7 @@ def main():
     p.add_argument("--phase", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--evidence", action="append", default=[])
-    for name in ("status", "inbox", "outbox", "instructions", "wait", "handle", "accept", "takeover", "attention", "push", "pause", "unpause", "notifications", "review-evidence"):
+    for name in ("status", "inbox", "outbox", "instructions", "wait", "handle", "accept", "close", "takeover", "attention", "push", "pause", "unpause", "notifications", "review-evidence"):
         p = sub.add_parser(name)
         p.add_argument("--role", required=True)
         if name == "status":
@@ -740,7 +750,7 @@ def main():
         if name == "handle":
             p.add_argument("--message", type=int, required=True)
             p.add_argument("--note", required=True)
-        if name == "accept":
+        if name in ("accept", "close"):
             p.add_argument("--from", dest="sender", required=True)
             p.add_argument("--delivery", type=int, required=True)
             p.add_argument("--evidence", required=True, help="Manager's actual review evidence reference")
@@ -778,6 +788,8 @@ def main():
         finally:
             if store:
                 store.db.close()
+    elif args.cmd == 'verify-preservation':
+        result = preservation.verify(args.receipt)
     elif args.cmd == "init":
         args.db.parent.mkdir(parents=True, exist_ok=True)
         # Explicit initialization; never overwrite an existing mailbox.
@@ -872,6 +884,23 @@ def main():
                 result = store.handle(args.role, args.message, args.note)
             elif args.cmd == "accept":
                 result = store.accept(args.sender, args.role, args.delivery, args.evidence)
+            elif args.cmd in ('close', 'finish-handoff'):
+                with RoutedRPC(store.runtime_for, RPC) as rpc:
+                    if args.cmd == 'close':
+                        result = closeout.close(store, args.sender, args.role, args.delivery, args.evidence, rpc)
+                    else:
+                        result = closeout.finish_handoff(store, json.loads(args.file.read_text()), rpc)
+            elif args.cmd == 'preserve':
+                record = store.child(args.sender, args.role)
+                if record['state'] != 'accepted':
+                    raise ValueError('Preservation requires the accepted original child')
+                with RoutedRPC(store.runtime_for, RPC) as rpc:
+                    info = require_inactive(rpc, record['thread_id'], 'preservation')
+                    if info['cwd'] != record['cwd']:
+                        raise ValueError('Original worktree binding changed; inspect before preservation')
+                    if not closeout.archived(rpc, record['thread_id'], info['cwd']):
+                        raise ValueError('Verify original child archival before preservation')
+                result = preservation.save(record['cwd'], args.destination)
         finally:
             store.db.close()
     print(encoded(result))

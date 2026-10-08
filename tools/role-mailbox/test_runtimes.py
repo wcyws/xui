@@ -109,6 +109,24 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(accepted['state'], 'accepted')
         self.assertEqual(self.servers['capi-socket'].threads['successor']['queue'], [])
 
+    def test_finish_handoff_routes_archive_to_old_account_and_preserves_pause_and_failure(self):
+        self.current = 'capi-socket'
+        created = self.successor('S')
+        self.cli('pause', '--from', 'S', '--role', 'S', '--reason', 'explicit pause')
+        old = self.servers['root-socket']
+        old.threads['previous']['turns'][0].update(status='failed', error={'message': 'credits exhausted'})
+        old.reject_model_calls = True
+        os.environ['CODEX_THREAD_ID'] = created['thread_id']
+        args = ('finish-handoff', '--file', str(Path(self.tmp.name) / 'S-result.json'))
+        result = self.cli(*args)
+        self.assertEqual(result['role']['paused'], 1)
+        self.assertEqual(result['previous']['turn']['status'], 'failed')
+        self.assertEqual(result['previous']['turn']['error']['message'], 'credits exhausted')
+        self.assertTrue(old.threads['previous']['archived'])
+        self.assertFalse(self.servers['capi-socket'].threads[created['thread_id']]['archived'])
+        self.assertEqual(self.cli(*args)['archive']['id'], 'previous')
+        self.assertEqual(self.cli('attention', '--role', 'S')['state'], 'held')
+
     def test_existing_event_database_enrolls_legacy_thread_without_changing_roles(self):
         with sqlite3.connect(self.db) as db:
             db.execute('DROP TABLE thread_runtimes')
