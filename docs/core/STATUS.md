@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[#1940 现有出站 FinalMask 入口接入 VLESS RAW+REALITY](../pm/PM16/workers/outbound-vless-finalmask-form.md)由正式 integrating PM16-1940 直属稳定 SUPERVISOR 承接，tracking #5。PM 已核原 assignment/SHA、实际 Sol/max/root 环境/非空持久会话、clean assigned dfd18d27；先冻结领域合同/计划再管理唯一正式 Worker，负责独立正常生产全实际控件 Save/同 DB-key 新 Controller 新 browser 回读/Compile、产品同 PR 必要 current/catalog、子链/Git/必要资源全部收口。现 provider/完整 FinalMask 控件已闭合，只扩一个入口的 VLESS nested consumer；HY2/internal service_uuid/RAW+REALITY 保持，只证明 UI/持久/原编译消费。无债，checkpoint 无阻塞继续；旧能力/accepted/旧大包不重验不唤醒不解包，资源按现 GITHUB 的指定资源/未提交成果/必要 source 与实际输入结果一次引用，不恢复 1937 已取消矩阵。独立治理和指定保全不接管。
+
 [#1936 已有 VLESS RAW+REALITY 出站九连接参数](../pm/PM16/workers/outbound-vless-connection-form.md#pm-独立验收与交付)已接同 local→原 Submit/Save→同 DB-key 新 Controller/新 browser 九实际控件回读→原 Compile。integrating PM16-1936 独立完整 diff/真实链/八个 source 输入审查及 normal production embedded SPA/14 migrations/新 SQLite 亲验通过；内部 service_uuid 保全、server-only side-filter、完整其他产物/maps/trace及空 encryption 原真实失败显式纠正通过。12 次浏览器纯操作及两次 shutdown 全 schema/14 表零写，三次 Save 仅目标 Draft Document/version/time 每次 +1；身份/Binding/独立非零 A-B 政策账本历史保持。十七表单双向 no-op/两旧生成 guard 由公共组件 HTTP 模拟证明，typecheck/normalbuild通过。原 RAW+REALITY 保持，无新 backend/API/网络矩阵；只证明 UI/持久/原编译消费，预备输入/normalpolling 隔离/typed-local-renderer限制取任务。产品与必要 current/catalog 同 PR，精确 Role/Git/完整 shared稳定资源终态取 #1936/#5，自身完整树留 Supervisor。旧能力/旧完整大包不重验解包、accepted不唤醒，独立 #1932/#1934/#1882 等与指定保全不接管。
 
 [#1930 已有七 P0 出站 Mux / XUDP 四字段](../pm/PM16/workers/outbound-mux-form.md#pm-独立验收与交付)已交原 local/Save/同 DB-key 新进程新 browser 全控件回读/原 Compile consumer，PM 独立 normal production 亲验及全表只读/每 Save 仅目标 Draft 边界已通过。完整 signed int16/presence/token、HTTP模拟与production/typed-local-renderer限制取原任务；只证明 UI/持久/编译消费，不称协议flow运行兼容或网络效果。唯一产品/Role/Git/完整资源终态只取 #1930/#5，本题不重验旧成果或重打完整包。
