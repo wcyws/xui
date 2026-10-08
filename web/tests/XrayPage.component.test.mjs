@@ -48,6 +48,7 @@ try {
     message: 'Profile resolver failed', details: { path: 'profile_refs', phase: 'resolve' } } };
   let pairRequests=[];
   let deferPair=false;
+  let shortIDRequests=[], deferShortID=false;
   let failSave = false;
   let failXHTTPTransport = false;
   let deferSave = false, finishSave;
@@ -70,6 +71,7 @@ try {
     calls.push([url, options]);
     if (url === '/api/v1/security/reality/short-id') {
       assert.equal(options.method,'POST');assert.equal(Object.hasOwn(options,'body'),false);
+      if(deferShortID)return new Promise(resolve=>shortIDRequests.push({signal:options.signal,resolve:()=>resolve(response(envelope({short_id:'fedcba9876543210'})))}));
       return response(envelope({short_id:'0123456789abcdef'}));
     }
     if (url === '/api/v1/security/reality/keypair') {
@@ -715,6 +717,10 @@ try {
   await openReality(); deferPair=true; await act(async()=>{button('Generate REALITY key pair').props.onClick();});
   const hyPair=pairRequests.at(-1); await openOutboundHY(); await click('Submit Hysteria2 to local Draft');
   assert.equal(hyPair.signal.aborted,true); await act(async()=>hyPair.resolve()); deferPair=false;
+  await openReality(); deferShortID=true; await act(async()=>{button('Generate and add one server ShortID').props.onClick();});
+  const hyShortID=shortIDRequests.at(-1); await openOutboundHY(); await click('Submit Hysteria2 to local Draft');
+  assert.equal(hyShortID.signal.aborted,true); await act(async()=>hyShortID.resolve()); deferShortID=false;
+  assert.doesNotMatch(area('inbounds').props.value,/fedcba9876543210/);
   for(const group of ['inbounds','outbounds']) { await openOutboundHY(); await hySet('Auth','stale-text'); await edit(group,area(group).props.value); assert.equal(outboundHYDialog().length,0); }
   await openOutboundHY(); await edit('core',area('core').props.value); await edit('raw_patch',area('raw_patch').props.value); assert.equal(outboundHYDialog().length,1); await click('Cancel Hysteria2 edit');
   for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']) { await openOutboundHY(); await hySet('Auth','stale-action'); await click(action); assert.equal(outboundHYDialog().length,0); }
@@ -848,12 +854,14 @@ try {
 
   stored.document.outbounds = parse(submittedProxy);
   stored.document.outbounds.push(wireGuardRow);
+  stored.document.outbounds.push(expectedHY.at(-1));
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openProxy(); await proxySet('address', 'stale-node-proxy');
   await openDirect(); await directSet('redirect', 'stale-node-direct');
   await openWireGuard(); await wireGuardSet('private_key', 'stale-node-private');
+  await openOutboundHY(); await hySet('Auth','stale-node-outbound-auth');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -866,6 +874,7 @@ try {
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
   assert.equal(wireGuardDialog().length, 0);
+  assert.equal(outboundHYDialog().length,0);
   assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);
@@ -876,6 +885,7 @@ try {
   await openProxy(); await proxySet('address', 'stale-pending-proxy');
   await openDirect(); await directSet('redirect', 'stale-pending-direct');
   await openWireGuard(); await wireGuardSet('private_key', 'stale-pending-private');
+  await openOutboundHY(); await hySet('Auth','stale-pending-outbound-auth');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -887,6 +897,7 @@ try {
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
+  assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
@@ -916,6 +927,7 @@ try {
   await openProxy(); await proxySet('address', 'stale-api-proxy');
   await openDirect(); await directSet('redirect', 'stale-api-direct');
   await openWireGuard(); await wireGuardSet('private_key', 'stale-api-private');
+  await openOutboundHY(); await hySet('Auth','stale-api-outbound-auth');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -930,6 +942,7 @@ try {
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
+  assert.equal(outboundHYDialog().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
   assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
   assert.equal(xhttpDialog().length, 0);
