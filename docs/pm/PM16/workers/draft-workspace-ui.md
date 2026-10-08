@@ -156,3 +156,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## VLESS / Hysteria2 出站 Sockopt consumer 合同 #1926
 
 [#1926](outbound-sockopt-form.md#pm-独立验收与交付)已接同一local `texts.outbounds` 的C29-F06同级`outbounds[].sockopt` consumer：已有VLESS/Hysteria2，完整20/HE4/custom6与有序XFF，原入站字段交互/lossless/presence/稳定行和十五原新编辑器Submit含no-op双向formsEditKey失效。原identity五字段/相关Kind只读，VLESS RAW+REALITY/internal service_uuid及HY2 endpoint/Auth/TLS/FinalMask/xmux/mux/其他arm不编辑。原Save/同DB-key新Controller新profile全部实际控件回读/Compile仍唯一持久消费链，原renderer保HE absent及present0只输出1/4，TFO bool-number与精确HE uint64保持；PM独立完整diff/八source审查与normalproduction两目标全172实际控件Save/同DB-key新进程新profile回读/原Compile通过，16浏览器pure+2shutdown全表零写、3Save仅目标Draft/version/time每次+1；完整输入/source/实际结果与限制取本题，不扩大本旧workspace历史应用证明或其他协议/平台网络效果。
+
+## 七 P0 出站同级 Mux 四字段 consumer 合同 #1930
+
+[#1930](outbound-mux-form.md#pm-独立验收与交付) 已接 C29-F06 新同源 consumer：当前 `texts.outbounds` 明确选择已有七 P0，仅同级 mux 的 enabled/bool、concurrency 与 xudpConcurrency 完整 signed int16、xudpProxyUDP443 原 string。对象 Keep/Use/Unset、成员 Keep/Set/Unset 保未编辑 presence/token/空与未知 policy/disabled 其他成员，Cancel/no-op 原文；新表单挂原 editGroup/formsEditKey，与全部原表单含 no-op 双向失效。PM 已独立 normal production 七目标共同 Save/同 DB-key 新 Controller 新 browser 全部 28 实际值及 35 动作控件回读/原 Compile、非法 policy 显式纠正恢复和全表边界亲验通过，原 C17-F03/C16-F09 顶层 Mux 不变。完整 source/输入/断言/实际结果与 typed-local-renderer 限制取本题任务；不扩本旧工作区历史应用证明、协议/flow 运行兼容、Core/Push/网络矩阵或永久 owner。

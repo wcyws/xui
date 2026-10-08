@@ -1,6 +1,6 @@
 import { isLosslessNumber, LosslessNumber, parse, stringify } from 'lossless-json';
 
-export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int32' | 'int64' | 'uint32' | 'uint64' | 'port' | 'strings' | 'headers'; hint?: string; multiline?: boolean; sensitive?: boolean };
+export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int16' | 'int32' | 'int64' | 'uint32' | 'uint64' | 'port' | 'strings' | 'headers'; hint?: string; multiline?: boolean; sensitive?: boolean };
 export const xhttpGroups: { title: string; fields: FieldDefinition[] }[] = [
   { title: 'Common', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
   { title: 'Padding', fields: [
@@ -72,7 +72,7 @@ export function fieldEdits(object: Row, definitions: FieldDefinition[]): FieldEd
       headers: isObject(value) && Object.values(value).every((entry) => typeof entry === 'string') ? Object.entries(value) as [string, string][] : [] }];
   }));
 }
-function integer(text: string, bits: 32 | 64, json: boolean) {
+function integer(text: string, bits: 16 | 32 | 64, json: boolean) {
   const match = (json ? /^-?(0|[1-9]\d*)$/ : /^[+-]?\d+$/).exec(text);
   if (!match || match[0] !== text) throw new Error('Use a decimal integer, without spaces, decimals or exponent.');
   const number = BigInt(text), limit = 1n << BigInt(bits - 1);
@@ -89,6 +89,7 @@ function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
       if (BigInt(edit.text) > max) throw new Error(`Integer must fit ${definition.kind} (0..${max}).`);
       return new LosslessNumber(edit.text);
     }
+    case 'int16': return integer(edit.text, 16, true);
     case 'int32': return integer(edit.text, 32, true);
     case 'int64': return integer(edit.text, 64, true);
     case 'range': {

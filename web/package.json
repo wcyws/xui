@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
+    "test:outbound-mux": "node tests/OutboundMuxEditor.component.test.mjs",
     "test:outbound-sockopt": "node tests/OutboundSockoptEditor.component.test.mjs",
     "test:outbound-hysteria-finalmask": "node tests/OutboundHysteriaFinalMaskEditor.component.test.mjs",
     "test:outbound-hysteria-tls": "node tests/OutboundHysteriaTLSEditor.component.test.mjs",
