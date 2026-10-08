@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import time
@@ -221,10 +222,13 @@ def main():
         prior = info(S2)['turn']['id']
         source_result = root / 'P' / 'source-result.json'
         source_instruction = root / 'source-report.txt'
+        source_report = shlex.join(cli + ['report', '--role', 'P', '--kind', 'delivered',
+                                         '--phase', 'ready', '--summary', 'TEST source delivered',
+                                         '--evidence', str(source_result)])
         source_instruction.write_text(
             f'独立TEST：先ack handled；在 {source_result} 写JSON {{"marker":7}} 并读取核实。'
-            f'然后用本指令给出的report命令报告delivered，phase ready，summary TEST source delivered，'
-            f'--evidence {source_result}；结束turn。不要accept或操纵任何其他会话。')
+            f'然后执行以下命令报告delivered：\n{source_report}\n'
+            f'结束turn。不要accept或操纵任何其他会话。')
         command('send', '--from', 'S', '--to', 'P', '--id', 'TEST-source-report', '--file', str(source_instruction))
         settled(P)
         assert json.loads(source_result.read_text()) == {'marker': 7}
