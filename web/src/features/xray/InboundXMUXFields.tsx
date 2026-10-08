@@ -1,10 +1,11 @@
 import { fieldError, originalValue, xmuxFields, type FieldDefinition, type FieldEdit, type FieldEdits } from './xhttpFields';
 
-export function XHTTPField({ definition, original, edit, onChange }: {
+export function XHTTPField({ definition, original, edit, onChange, allowUnset = true }: {
   definition: FieldDefinition;
   original: Record<string, unknown>;
   edit: FieldEdit;
   onChange: (edit: FieldEdit) => void;
+  allowUnset?: boolean;
 }) {
   const { name, kind, hint } = definition;
   const error = fieldError(definition, edit);
@@ -12,7 +13,7 @@ export function XHTTPField({ definition, original, edit, onChange }: {
     <label>{name}
       <select aria-label={`${name} action`} value={edit.action}
         onChange={(event) => onChange({ ...edit, action: event.target.value as FieldEdit['action'] })}>
-        <option value="keep">Keep original</option><option value="set">Set value</option><option value="unset">Unset</option>
+        <option value="keep">Keep original</option><option value="set">Set value</option>{allowUnset ? <option value="unset">Unset</option> : null}
       </select>
     </label>
     <span className="muted xhttp-original">Original: <code>{definition.sensitive && Object.hasOwn(original, name) && original[name] !== null && original[name] !== '' ? 'stored value (hidden)' : originalValue(original, name)}</code></span>

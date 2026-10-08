@@ -976,6 +976,41 @@ try {
   savedBasicVersion=Number(stored.draft_version);
   console.log('VLESS FinalMask same entry -> nested local/Save failure retention, all seventeen editors reciprocal no-op and both generation guards: PASS (HTTP simulated)');
 
+  const outboundBasicDlg=()=>renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Edit outbound basic fields');
+  const openOutboundBasic=async()=>{const index=parse(area('outbounds').props.value).findIndex(r=>r.id==='vless-existing');await basicChange('Existing local basic outbound',String(index));await click('Edit outbound basic fields');};
+  const setOutboundBasic=async value=>{await changeInDialog('Edit outbound basic fields','tag action','set');await changeInDialog('Edit outbound basic fields','tag value',value);};
+  const basicBefore=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  await openOutboundBasic();await setOutboundBasic('cancel');await click('Cancel outbound basic edit');assert.equal(area('outbounds').props.value,basicBefore.outbounds);
+  await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
+  await openOutboundBasic();await setOutboundBasic(' renamed relay ');const basicCalls=calls.length;await click('Submit outbound basic to local Draft');assert.equal(calls.length,basicCalls);
+  const submittedBasic=area('outbounds').props.value,expectedBasic=parse(basicBefore.outbounds);expectedBasic.find(r=>r.id==='vless-existing').tag=' renamed relay ';assert.deepEqual(parse(submittedBasic),expectedBasic);
+  for(const group of ['inbounds','core','raw_patch'])assert.equal(area(group).props.value,basicBefore[group]);
+  assert.equal(renderer.root.findAll(e=>['Compiled Draft preview','Draft versus applied revision','Saved Draft validation'].includes(e.props['aria-label'])).length,0);
+  failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,submittedBasic);assert.deepEqual(stored.document.outbounds,parse(basicBefore.outbounds));failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  const basicOriginals=[...originalsVLESS,[openVLESS,'Submit VLESS connection to local Draft','Edit outbound VLESS connection fields']];assert.equal(basicOriginals.length,17);
+  const noopsBefore=calls.length;
+  for(const [openOriginal,submitLabel,dialogLabel] of basicOriginals){
+    await openOutboundBasic();await setOutboundBasic('stale');await openOriginal();const dlg=renderer.root.find(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel);
+    await act(async()=>dlg.findAllByType('button').find(e=>e.children.join('')===submitLabel).props.onClick());assert.equal(outboundBasicDlg().length,0,submitLabel);
+    await openOriginal();await openOutboundBasic();await click('Submit outbound basic to local Draft');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,dialogLabel);assert.equal(area('outbounds').props.value,submittedBasic);
+  }
+  // VLESS and HY2 share the original FinalMask entry; also exercise its VLESS selection.
+  await openOutboundBasic();await openVLESSFM();await click('Submit VLESS FinalMask to local Draft');assert.equal(outboundBasicDlg().length,0);
+  await openVLESSFM();await openOutboundBasic();await click('Submit outbound basic to local Draft');assert.equal(vlessFMDialog().length,0);
+  assert.equal(calls.length,noopsBefore);
+  for(const [deferName,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(deferName==='pair')deferPair=true;else deferShortID=true;await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openOutboundBasic();await click('Submit outbound basic to local Draft');assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());if(deferName==='pair')deferPair=false;else deferShortID=false;
+  }
+  assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);
+  for(const group of ['inbounds','outbounds']){await openOutboundBasic();await setOutboundBasic('stale');await edit(group,area(group).props.value);assert.equal(outboundBasicDlg().length,0);}
+  await openOutboundBasic();await edit('core',area('core').props.value);await edit('raw_patch',area('raw_patch').props.value);assert.equal(outboundBasicDlg().length,1);await click('Cancel outbound basic edit');
+  for(const action of ['Save Draft','Validate saved Draft','Compile saved Draft','Reload saved Draft']){await openOutboundBasic();await setOutboundBasic('stale');await click(action);assert.equal(outboundBasicDlg().length,0);}
+  await openOutboundBasic();await click('Restore selected Document');await click('Confirm restore');assert.equal(outboundBasicDlg().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('Outbound basic -> original local/Save failure retention, eighteen editors reciprocal no-op, both generation guards and text/pending/reload/restore: PASS (HTTP simulated)');
+
+
 
 
 
@@ -1111,6 +1146,7 @@ try {
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   await openProxy(); await proxySet('address', 'stale-node-proxy');
   await openDirect(); await directSet('redirect', 'stale-node-direct');
+  await openOutboundBasic();await setOutboundBasic('stale-node-basic');
   await openWireGuard(); await wireGuardSet('private_key', 'stale-node-private');
   await openOutboundHY(); await hySet('Auth','stale-node-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-node-outbound-tls');
@@ -1129,6 +1165,7 @@ try {
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
+  assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0);
   assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);
@@ -1141,6 +1178,7 @@ try {
   assert.equal(hysteriaDialog().length, 0);
   await openProxy(); await proxySet('address', 'stale-pending-proxy');
   await openDirect(); await directSet('redirect', 'stale-pending-direct');
+  await openOutboundBasic();await setOutboundBasic('stale-pending-basic');
   await openWireGuard(); await wireGuardSet('private_key', 'stale-pending-private');
   await openOutboundHY(); await hySet('Auth','stale-pending-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-pending-outbound-tls');
@@ -1158,7 +1196,7 @@ try {
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
-  assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
+  assert.equal(basicControl('Existing local basic outbound').props.disabled,true);assert.equal(outboundBasicDlg().length,0);assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
   assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
@@ -1191,6 +1229,7 @@ try {
   await basicChange('Inbound tag', 'api-stale-form');
   await openProxy(); await proxySet('address', 'stale-api-proxy');
   await openDirect(); await directSet('redirect', 'stale-api-direct');
+  await openOutboundBasic();await setOutboundBasic('stale-api-basic');
   await openWireGuard(); await wireGuardSet('private_key', 'stale-api-private');
   await openOutboundHY(); await hySet('Auth','stale-api-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-api-outbound-tls');
@@ -1211,6 +1250,7 @@ try {
   assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
+  assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
   assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
