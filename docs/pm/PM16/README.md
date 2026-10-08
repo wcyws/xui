@@ -4,7 +4,7 @@
 
 integrating `PM16-1936` 直属稳定 `SUPERVISOR`，任务 [#1936](https://github.com/wcyws/xui/issues/1936)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一产品 branch `codex/pm16-outbound-vless-connection-1936`。只在当前 local 明确选已有 VLESS RAW+REALITY，编辑 address/port/encryption/flow 与客户端 REALITY 五 string，沿原 Submit/Save、同 DB/key 新 Controller/新 browser 九实际控件回读和原 Compile。完整合同、精确路径、随交 source/PM 亲验及退出条件见 [任务 v1](workers/outbound-vless-connection-form.md)，步骤见 [PLAN](PLAN.md)，实际源码取舍见 [Reference](REFERENCE_NOTES.md#已有-vless-rawreality-出站连接九字段-1936)。
 
-内部 service_uuid 原样且不新增显示/编辑/生成/Client 入口，RAW+REALITY 限制保持；只补 Web consumer，无新 backend/API/schema/依赖或网络矩阵。PM 先提交合同计划，从冻结 commit 派唯一正式 detached Worker，独立完整 diff/真实链/材料审查与 normal production 亲验、唯一产品 PR/必要 current-catalog 同交及子链/Git/稳定资源收口。全部目标和 PM-owned 尾项完成才 delivered，自身完整树留 Supervisor；旧能力/大包不重验解包、accepted 不唤醒、独立 owner 和指定保全保持。当前处于合同冻结，实际实现/亲验及精确生命周期只取本题任务/#1936/#5。
+内部 service_uuid 原样且不新增显示/编辑/生成/Client 入口，RAW+REALITY 限制保持；只补 Web consumer，无新 backend/API/schema/依赖或网络矩阵。九字段表单已接原 local/Save/Compile；PM 独立完整 diff/真实链/材料审查及 normal production 亲验通过，同 DB/key 新 Controller/新 browser 九个实际控件回读一致，原空 encryption 编译失败经同表单显式修正恢复。12 次浏览器纯操作及两次 shutdown 全 schema/14 表零写，三次 Save 仅目标 Draft Document/version/time 每次 +1；其他产物/maps/trace、内部身份/Binding/非零 A-B 政策账本历史保持。十七表单双向 no-op/两旧生成 guard 为公共组件 HTTP 模拟证明；输入、typed/local/renderer 和本地消费限制见 [PM 独立验收](workers/outbound-vless-connection-form.md#pm-独立验收与交付)。产品与必要 current/catalog 同一 PR，精确 Role/Git/完整稳定资源终态只取 #1936/#5；全部目标及 PM-owned 尾项闭合才 delivered，自身完整树留 Supervisor。
 
 ## 已交已有七 P0 出站 Mux / XUDP 四字段 #1930
 

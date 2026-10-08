@@ -115,4 +115,14 @@ Zcode：九字段共用同 local/formsEditKey/持久 consumer，是当前 Codex 
 
 ## PM 独立验收与交付
 
-待本题真实实现及亲验后替换为当前事实；初始合同不预写 PASS/merge/accepted/archive。精确 Role/Git/资源终态落 #1936/#5 和原消息箱，最终 SHA 不另开文档 PR。
+PM 本人已独立完整审查冻结至 Worker 最终提交的七个精确允许路径、原共享控件与 editGroup/formsEditKey 接线、typed Draft/preview.outboundCarriers/BuildNodeIR/VLESS builder/SideOutbound renderer/Compile 链和全部八个随交源文件及真实输入断言；无 findings，无 Go/API/schema/依赖或业务删除。213 个原材料产物及最终源文件 hash 逐一核对；仅八个源文件移入本人 assigned `.local/outbound-vless-connection/source/`，没有复制 Worker DB/输出/包/认证。第一次 flow,omitempty 材料反证及限定存在性比较纠正如实保留，未补默认或扩大九字段差异。
+
+本人在顺序集成产品/证据提交后的树以本题默认命令亲跑 `run/pm-01`：原 normal build-production.sh/嵌入 SPA、生产 14 migrations/新 SQLite/持久 SecretCodec；九字段实际控件改变值、原 Submit/Save，同 DB/key 新 Controller/新 persistent browser profile 全九 `inputValue` 回读一致，原 Compile 按 tag 检查四协议 settings/五客户端 realitySettings、内部 id 保全及服务端四成员过滤通过。完整 config/json/maps/trace 仅九字段差异；空 encryption Save 后原 Compile HTTP500 INTERNAL_ERROR/无 data/UI 产物，同表单显式纠正 Save/Compile 恢复。
+
+PM 另核全部原始快照，12 次浏览器 pure 与两次 shutdown 全 schema/14 表零写，三次 Save 仅目标 Draft 的 Document/version/updated_at，版本 2→3→4→5；第一次 Document 恰九路径差异，后两次仅 encryption。两 Node/Draft、内部身份/两普通 Client/Binding、独立非零 A/B policies/usage/contribution/raw watermark/Task-revision-applied 历史、RAW/服务端 REALITY/FinalMask/Sockopt/XMUX/Mux 及其他 arms 保持。本人 `pm-independent-observations.json` 记录精确变化；实际输入/原 Save-Compile响应/HTTP/控件读回/全表 snapshots/截图/build与Controller日志在 `run/pm-01`，source/产物 hashes 在同资源入口。
+
+本人亲跑 `npm --prefix web run test:outbound-vless-connection`、`node web/tests/XrayPage.component.test.mjs` 和 `npm --prefix web run typecheck` 均 exit0：九成员 lossless/动作/相关坏 shape/Cancel-noop，以及十七表单双向 no-op、两原生成 guard、原 related text/Node/API/pending/Save/reload/restore/失败保 local 通过。组件验证为 HTTP 模拟，与上述真实生产证明分列；共享 helper 未改，未重跑旧网络矩阵。
+
+准备和证明边界沿随交 source/README：显式已有 RAW+REALITY/入站/Core/API/internal UUID/Binding/非零政策账本历史；normal polling 原样，真实 SecretCodec 加密的故意无效 SSH 私钥在 TCP 前失败，sentinel 零连接，不称健康 polling/Node 部署。`none.edited`/`authored-flow` 只证 XUI 作者值，不称 Core 兼容；local 词法、typed DB 零值/null/unknown 和原 omitempty 分开，无 defaults、Core/REALITY 网络/Push/完整 Relay 创建或其他臂证明。本人两 Controller 自然退出0、浏览器关闭、SSH sentinel 停止，cleanup 有实际 PID/观察。
+
+PM 本人完整验收材料入口 `.local/outbound-vless-connection/pm-acceptance.md`、`pm-fixed-review.json`、`source-transfer.json`、`pm-independent-observations.json` 和 `run/pm-01/summary.json`；产品与必要 current/catalog 同唯一 PR。精确 PR/Role 自然终态、close 验收-fresh归档、完整 shared 稳定子包/native/外部引用与正常 Git 回收只取 [#1936](https://github.com/wcyws/xui/issues/1936)/[tracking#5](https://github.com/wcyws/xui/issues/5) 和原消息箱；全部目标及本人尾项闭合才 delivered，自身完整树留 Supervisor，不为最终 SHA 另开文档 PR。

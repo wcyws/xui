@@ -164,4 +164,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## VLESS RAW+REALITY 出站连接 consumer 合同 #1936
 
-[#1936](outbound-vless-connection-form.md)冻结 C29-F06 同源 consumer：明确已有 VLESS RAW+REALITY matching 对象的 address/port/encryption/flow 与五客户端 Reality string，只把九成员明确 lossless 差异交原 editGroup/formsEditKey；原 Save/同 DB-key 新 Controller新browser九实际控件回读/Compile 分工保持。internal service_uuid 不新增显示编辑生成/Client入口，RAW+REALITY/provider/side-filter不改，全部十七表单双向含no-op失效及原两生成guard保留。完整行为、随交最小 source/PM 独立 normal production 亲验与资源收口见本題；实际结果留该任务，不扩本旧工作区历史应用证明/Core网络/Push或永久owner。
+[#1936](outbound-vless-connection-form.md)已接 C29-F06 同源 consumer：明确已有 VLESS RAW+REALITY matching 对象的 address/port/encryption/flow 与五客户端 Reality string，只把九成员明确 lossless 差异交原 editGroup/formsEditKey；PM 独立 normal production 亲验原 Save/同 DB-key 新 Controller新browser九实际控件回读/Compile、原空 encryption 显式纠正及全表边界通过。internal service_uuid 不新增显示编辑生成/Client入口，RAW+REALITY/provider/side-filter不改，全部十七表单双向含no-op失效及原两生成guard由公共组件验证。完整行为、随交最小 source/PM 亲验输入与资源收口见本题；不扩本旧工作区历史应用证明/Core网络/Push或永久owner。
