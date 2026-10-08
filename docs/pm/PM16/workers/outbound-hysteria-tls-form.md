@@ -73,3 +73,17 @@ PM 独立读完整固定 diff/provider-consumer 与材料输入/断言后亲跑�
 Worker 最后交 exact head/小步 commit 顺序、actual paths、验证命令/结果、source/输入/限制/全部失败 attempts/完整资源清单，再 delivered 与自然 final，不等验收。PM 形成能力集成证据向 Supervisor checkpoint 后无阻塞继续唯一产品 PR、必要文档/catalog、#1922/#5 与独立 acceptance。
 
 PM 核 Worker 最新自然 final/completed/error=null、无执行及空队列后才 accept；archive 前 fresh 核、精确 thread archive 并原 cwd archived 列表读回。全部成功失败资源清单须 path/type/mode/size/digest/rawsymlink，正常 build ignored 映射保全；完整原树/Git admin/bundle 与清单逐项核后正常回收干净 Worker 树及唯一产品远端/本地 branch。PM 全目标及 PM-owned 尾项闭合才 delivered/自然 final，完整 PM 原树留 Supervisor 保全回收。只等下级无独立工作时自然 final，由重要事件接续；独立 owner、保全与旧 accepted 不动。
+
+## PM 独立验收与交付
+
+PM 在固定产品 `b5de2b3daa5181bc64439386afbe6556a0121529` 独立完整读六路径 diff、原 Save/typed DB/preview/IR/renderer provider-consumer 与七文件 proof source/准备输入/断言，无范围或合同缺陷；产品与 Worker `5ddbd2827544e398f6f4e46e46dee9029f01cf05` 逐字节一致。Worker 已读并集成 PM 纯文档 `d5ddda7c`，精确回执保留原 instruction tls1922-doc-sync-001。
+
+PM 自身 `.local/outbound-hysteria-tls/pm-run/fresh-01` 默认 `source/run.py --repo <PM assigned> --run-root <fresh-01>` 重新正常 npm ci/build/staging/embedded executable，未跳 build；14 production migrations/新 SQLite/持久 SecretCodec、首 Controller PID1509286 正常停止后同 DB/key 新 Controller PID1509479/新 Chrome profile。十三实际 inputValue/select/行值回读与原 Compile 精确六共同/六客户端键、server-only 三成员不输出通过；ALPN/curves 空项重复顺序、name/ECH 原空白、AllowInsecure true Save 后 HTTP500 INTERNAL_ERROR/零产物与同表单显式 false Save/Compile 恢复通过。
+
+21 组全 schema/14 表快照比较：16 次 Read/Cancel/no-op/Submit/回读/Compile 零写、5 次 Save 仅目标 Draft Document/version/time 且版本各 +1；其他 Node/Draft、原 server-only/endpoint/Auth/timeout/FinalMask/其他 arms/组、身份 BindingA-B/准备的非零账本/历史 Task/revision/applied 保持。normal polling 未变，准备的不可用加密 SSH key 在解析阶段拒绝，TCP sentinel 零连接。
+
+运行消费与全字段表达分开：同表单明确改为可用于本次探针的 ALPN/curves、空 Fingerprint/name/ECH 后原 Save/Compile，未改写完整响应 `data.json` 字节直接交官方 `v26.7.28@5ca6f4b7` Core（binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`）。正确叶 pin 新 target PID1509723/probe PID1509737 经原 managed inbound/路由→受认证 HY2 upstream 得专属 marker/curl0/hit1。仅同表单改为错误合法 hex pin、Save/Compile，新 target PID1509946/probe PID1509959/新连接原证书拒绝/curl52/无 marker，累计 hit 仍1；两完整产物仅 pin 不同，前后摘要相等。正产物 SHA256 `6d49b26696250311181f6716d96b0ff8b356522faba82398d99079649ff060ba`，负产物 `87f01ec3ac36795d3ed67aa5f144e03b7acf72e630dbcf0de1889f37d730e4c5`。无编译后 TLS 注入或产物修改、target direct bypass、旧错 Auth 重演、Push/SSH/Node 部署或全部字段运行/公网可靠性声明。
+
+PM typecheck、`npm --prefix web run test:outbound-hysteria-tls` 与 `node web/tests/XrayPage.component.test.mjs` 通过；组件证明十三字段/presence/逐行/lossless/Cancel-no-op/相关 shape 及全部十三原新表单互相 no-op 失效、Save 失败保 local、原 text/目标/Node/API/pending/re读/恢复与旧生成 guard。HTTP 为模拟；真实 SQLite/Compile/Core 证据由上述独立默认 production run 承担。运行 source 与 Worker 成功 source 七文件逐字节相同。
+
+准备输入是新 DB/key/证书/Auth、managed identity/Binding/路由/原 debug raw_patch、nonzero ledger/history、孤立本地 upstream/probe/marker/无效 SSH key；不能把这些当自动生成或 Node 产品行为。保全全部成功/失败 attempts/source/DB-key/binary/deps/cache/TMP/profile/ignored build/rawsymlink，Worker 完整清单 20733 项由 PM 逐项核摘要与原链接，业务进程均正常停止。原私密材料只在 assigned `.local/outbound-hysteria-tls`，公开记录只放路径、摘要、结果。独立验收证据、精确唯一 PR/review/merge、Worker accept/自然 final/archive/原 cwd 列表及完整资源/Git 收口只取 #1922/#5 终包，不另开文档 PR记录生命周期 SHA。

@@ -6,7 +6,7 @@ integrating `PM16-1922` 直属稳定 `SUPERVISOR`，任务 [#1922](https://githu
 
 provider 已闭合，不改 backend/API/renderer；十三字段 Keep/Set/Unset、逐行数组、lossless 与十三原新表单 no-op 双向失效沿现机制。入站专属 RejectUnknownSNI/ECHServerKeys/Certificates 保值、不编辑、不由出站输出；AllowInsecure 可保存 true、原 Compile 真实失败，再显式 false 恢复。PM 单写必要领域/current/catalog，与唯一正式 detached Worker 产品同 PR，独立完整 diff/材料/真实链审查、亲验、合并及全部子链/Git/资源收口。旧 endpoint/Auth 和所有旧产品证明复用，accepted 不恢复；完整 OutboundEditor/其他 advanced/Relay/WARP/Profile/创建删除复制及 Node 部署不扩，永久 owner 与独立保全保持。
 
-唯一正式 `WORKER-PM16-1922` 已从冻结合同提交实际启动，默认 Sol/high、never/full、非空首 turn 与独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1922#issuecomment-6052106001)与 #5 保存精确配置/版本及材料入口。Worker 正在实现，PM 负责授权文档与独立验收，不把启动当产品交付。
+唯一正式 `WORKER-PM16-1922` 已从冻结合同提交实际启动，默认 Sol/high、never/full、非空首 turn 与独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1922#issuecomment-6052106001)与 #5 保存精确配置/版本及材料入口。十三字段已接原 local/editGroup，PM 独立完整 diff/provider-consumer/材料输入审查与正常 production embedded SPA/14 migrations/新 SQLite 亲验通过：原 Save、同 DB-key 新 Controller/新浏览器十三实际控件回读/Compile、AllowInsecure 真实失败显式 false 恢复、完整未改写官方 Core 正确 pin marker/仅表单错 pin 新连接证书拒绝。16 次纯操作零写，5 次 Save 仅目标 Draft，其他字段/身份 BindingA-B/非零账本历史保持；十三表单双向 no-op/原生成 guard 为 HTTP 模拟公共组件证明。完整准备和本地消费限制见[独立验收](workers/outbound-hysteria-tls-form.md#pm-独立验收与交付)，精确 PR/Role/Git/完整资源终态留 #1922/#5。
 
 ## 已交已有 Hysteria2 出站上游认证与四字段 #1920
 
