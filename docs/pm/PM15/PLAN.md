@@ -8,3 +8,5 @@
 4. 唯一产品PR合并、Issue/tracking、Worker自然final/close/fresh archive-readback及必要资源/Git完成后delivered，PM原干净树/branch留Supervisor。
 
 本题事务/共享接口/生产必要consumer不可拆Zcode，未识别独立有价值结果，不造侧包、不等待。旧同节点产品与accepted Role保持已交边界，不重跑。
+
+冻结、唯一Worker实施/一次环境摘要返修及PM独立生产亲验已完成，范围与实际证明见[PM验收](workers/cross-node-inbound-copy.md#pm-独立验收与交付)。合并及Role/Git/资源精确终态以#1962为唯一后续记录，不为元数据另开PR。

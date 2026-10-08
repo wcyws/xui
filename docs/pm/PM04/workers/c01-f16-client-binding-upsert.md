@@ -6,6 +6,8 @@
 
 ## 接口与合同
 
+- 后继[#1962 Copy](../../PM15/workers/cross-node-inbound-copy.md)增加 `UpsertBindingTx(ctx context.Context,tx *sql.Tx,input clients.NodeClientBinding)(clients.NodeClientBinding,error)`：仅依赖传入tx，复用原Node/Client检查、完整数组/Enabled写入、UTC时间及readback，失败零结果/保cause；不Begin/Commit/Rollback。原standalone输入/依赖顺序、一次WithTx及callback检查全部保持。PM15 F08合并目标关联后经原F04窄adapter调用，合并不是F16责任；Copy同事务失败回滚全部写入。下方原交付证据不冒称本次重新验收。
+
 - 输入/输出：`clients.NodeClientBinding` → `clients.NodeClientBinding`。
 - 最小字段：`NodeID string`、`ClientID string`、`InboundIDs []string`、`Enabled bool`、
   `CreatedAt time.Time`、`UpdatedAt time.Time`。`ClientID` 即 stable ClientRef；不得加入 GlobalClient

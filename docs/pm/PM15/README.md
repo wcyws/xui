@@ -113,11 +113,11 @@
 
 ## 当前状态
 
-[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已获得一次跨域集成授权，当前冻结合同，尚未实现/验收。唯一PM15-1962负责一个Worker、一个产品branch/PR及必要current/catalog（含STATUS）。完整目标、路径、wire、同事务与生产证明边界见任务；不接管旧TemplateRepo/export栈。
+[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)实现一个单目标的完整typed配置和全部源成员引用同库原子保存结果，接正常嵌入SPA/目标重读/原Compile。目标已有Binding关联及Enabled保持，新Binding显式选择；身份与B复用，无自动Save local/Push、Profile provider或文件部署。独立验收和真实生命周期终态只取任务/#1962，不将合同/实现提交当delivered。
 
 ## 接口与任务证据
 
-- [跨节点Copy合同](workers/cross-node-inbound-copy.md)：完整typed配置和全部源成员引用，同一中心Draft/Binding事务；原独立provider语义保持。
-- [计划](PLAN.md)、[本人Reference实读](REFERENCE_NOTES.md)。Worker真实启动与实现证据随原任务更新；合同冻结不表示产品交付。
+- [唯一合同与PM验收](workers/cross-node-inbound-copy.md)：精确wire、C12-F01纯值、F06/F08及SaveTx/UpsertBindingTx、完整可运行材料和限制；原standalone provider保持。
+- [本人Reference实读](REFERENCE_NOTES.md)、[计划与完成边界](PLAN.md)。本题以外TemplateRepo/NodeClone/其他Copy/静态导出仍按各真实provider/consumer接续，旧栈不接管。
 
-唯一正式Worker `WORKER-PM15-1962`已启动：thread `01a11d7b-ce34-7602-8298-cb78e61bcbf2`、首turn `01a11d7b-cf13-7e82-b6bf-5a82cfa684ee`，assigned detached基线`c5494c1d`；实际gpt-6-astra/medium、never/full、持久rollout与本人cwd列表可见。创建请求/结果和列表证据在PM本树`.local/cross-node-inbound-copy/worker-create-{request,result}.json`、`worker-visible.json`；当前实施中，未验收。
+唯一正式Worker `WORKER-PM15-1962`，thread `01a11d7b-ce34-7602-8298-cb78e61bcbf2`，assigned detached冻结基线`c5494c1d`，实际gpt-6-astra/medium、never/full；创建请求/结果及持久列表在PM本树`.local/cross-node-inbound-copy/worker-create-{request,result}.json`、`worker-visible.json`。自然终态、验收/归档与必要资源/Git收口事实落[#1962](https://github.com/wcyws/xui/issues/1962)及原消息箱，不从旧启动回执推定当前状态。

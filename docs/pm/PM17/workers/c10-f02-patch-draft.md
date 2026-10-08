@@ -4,6 +4,8 @@ PM17；[Function #1273](https://github.com/wcyws/xui/issues/1273)；[已合并 P
 
 ## 冻结接口与语义
 
+后继[#1962](../../PM15/workers/cross-node-inbound-copy.md)在F06持有的同一事务内绑定窄repository adapter：`GetOrCreate`委派纯`GetTx`（缺行不创建）、`Save`委派`SaveTx`。原F02代码/签名/整组替换/Version+1保持；以下两个repository各自事务与无跨调用原子保证继续描述原standalone消费，不描述这个显式tx-bound Copy caller。
+
 `NewPatchService(repository PatchRepository)`；最小接口复用 `DraftWriter` 并提供 `GetOrCreate(context.Context,string)(Draft,error)`。`PatchDraft(ctx context.Context,nodeID string,patch Patch)(Draft,error)`。
 
 `Patch` 只有四个可选typed字段：`Inbounds *[]InboundConfig`、`Outbounds *[]OutboundConfig`、`Core *CoreMetadata`、`RawPatch *RawPatch`。字段nil表示未提供/保留；非nil值整体替换该字段组。列表caller形成完整目标列表，显式空列表清空；不按ID合并、不引入JSON patch引擎或泛型框架。Core是完整显式metadata，零值可保存未配置态；RawPatch外层nil保留，非nil按Present/Value原值保存（含absent/null/value及大数文本）。SchemaVersion、NodeID、Version、timestamps不属于Patch。Traffic Policy/Quota和PM04身份/绑定不属于Patch；现有typed配置引用不等于策略body。

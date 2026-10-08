@@ -111,7 +111,7 @@ Reference：[PM实读与取舍](../REFERENCE_NOTES.md)。Worker按其中相同�
 
 ## Worker实施证据
 
-尚未创建；冻结提交后由PM创建唯一正式Worker，启动回执与实际结果在此追加。
+冻结时尚未创建；以下为唯一正式Worker启动及实际交付证据。
 
 ### Worker 实施与交付（2026-10-09）
 
@@ -121,7 +121,7 @@ Reference：[PM实读与取舍](../REFERENCE_NOTES.md)。Worker按其中相同�
 
 产品小步提交：`a05b3699` 后端纯值/事务writer/公开生产入口与首RED→GREEN；`cdcb8e05` Web真实consumer、严格wire、完整成员/晚段回滚/重开Compile及受影响测试。实际链为同一transactor→GetTx双方/完整Bindings→pure F01→原PatchDraft tx adapter→CopyClientSet→原AssignClientToNode tx adapter→readback/commit；standalone原校验/事务/callback/时间/错误保留。新增按钮仅消费已保存源，显式目标出站与新Enabled选择；existing只读，成功保源local并给目标链接，无自动Save/Push。
 
-唯一稳定材料入口：[Worker可复跑证据](/work/xui/.worktrees/worker-pm15-cross-node-inbound-copy-1962/.local/cross-node-inbound-copy/run-20261009-01/README.md)。所有source/公开准备输入/独立literal expected/assertions/实际输出及PM本树新run-root命令在该入口，不依赖旧DB/旧包。首次真实production integration checkpoint已通过role-mailbox message930送PM并继续实施。
+唯一稳定材料入口：[Worker可复跑证据](/work/xui/.worktrees/pm15-cross-node-inbound-copy-1962/.local/cross-node-inbound-copy/worker-source/README.md)。所有source/公开准备输入/独立literal expected/assertions/实际输出及PM本树新run-root命令在该入口，不依赖旧DB/旧包。首次真实production integration checkpoint已通过role-mailbox message930送PM并继续实施。
 
 最终 `production-final/`：标准build embedded SPA、真实SQLite/14 migrations，两P0实际Copy→目标Basic/TLS控件回读→关闭Controller/browser→同DB/key新Controller/newbrowser→原Compile完整literal JSON、UUID/HY2Auth/CoreEmail-stat/maps/trace/目标路由全部通过。源disabled与existing enabled/disabled、新true/false均覆盖；existing数组顺序/重复/旧引用保持，新ID跳过dangling；typed完整副本仅四明确覆写。409与真实SQLite后段Binding触发器500均保页面输入、全schema/14表零变化，原service另核真实late-failure cause；成功仅目标Draft三列/version+1与派生Binding变化，其他中心状态保持。完整输出、schema/表快照、网络原文与控件值均在稳定入口下。
 
@@ -134,3 +134,13 @@ Worker实施与可运行材料完成；PM独立亲验、current/catalog、唯一
 收到原PM指令并以handled回执933确认。在原Role/树仅改`CrossNodeInboundCopyEditor.tsx`及其组件测试、本节末证据：确认框白名单展示所选保存源的Listen、Sockopt interface/dialerProxy、TLS certificateFile/keyFile、Hysteria masquerade Type/Dir（现wire实际字段为Dir，不增加FileDir别名）与普通REALITY Target。URL形态REALITY目标、masquerade URL/content/headers、认证、PrivateKey/ECHServerKeys等仅显示已配置/需原编辑查看，无原对象dump、通用脱敏框架或wire/业务改变。
 
 代表组件测试实测非敏感原值可见、秘密/带凭据URL不可见及切换源，RED→GREEN；typecheck与正常production build通过。材料沿原稳定目录：`env-summary-red.log`、`env-summary-green.log`、`env-summary-typecheck.log`、`env-summary-build.log`。`browser.mjs`仅增加确认框listen及两P0 certificateFile/keyFile断言；新`env-summary-production/`标准embedded SPA新SQLite同DB/key两进程/新browser、两P0/完整literal Compile/409/真实后段回滚全部通过。现source hash见`env-summary-production/source-manifest.json`，材料及binary hash见`env-summary-hashes.json`；历史production-final证明保留，其旧browser hash不代表本次新source。PM可继续同入口指定本人新run-root及新binary独立亲验。
+
+## PM 独立验收与交付
+
+PM独立读完整产品diff及原provider、纯值深复制、HTTP/REST与组件路径，以及实际执行的run.py/browser.mjs、准备输入、人工literal expected及生成源/所有断言。审查后一次返修补齐确认框的非敏感环境原值，未改变wire或业务边界。集成产品HEAD `ac670609`；原后端在`70622430`通过六包store/templates HTTP/app/router/inbound回归，后续只有组件/测试及证据。最终REST/Copy组件/XrayPage、typecheck与正常production build通过；Page/REST的HTTP模拟不冒充生产证明。
+
+本人树新`pm-independent-01/`运行正常embedded SPA/14 migrations/全新SQLite，使用已审source和本人重建binary；两P0分别复制、明确目标outbound、existing on/off保留、新true/false、disabled源成员、避dangling ID、重复/旧引用保持通过。源未保存local在成功/409/500后保留；目标Basic/TLS控件以及Binding重读、同DB-key新Controller及新browser重开、原Compile完整literal JSON/真实UUID-HY2Auth/stat/maps/每条trace/目标路由通过。每次成功仅目标Draft三列/version+1及本次Binding变化；源/第三Node/身份/中心A策略/非零B历史/applied保持。409全schema/14表无写；真实SQLite trigger在末成员写前确认Draft及首Binding已经写入，然后失败，前后全库含schema一致；原service集成用例另外核精确cause，不能仅靠HTTP500推定晚段失败。
+
+必要材料唯一稳定入口为上方Worker可复跑证据；PM实际结果与manifest在本人`.local/cross-node-inbound-copy/pm-independent-01/`，核验命令/binary hash在`pm-verification.json`，原路径迁移映射在`source-relocation.json`。只保本题source/输入/独立expected/实际输出与小型必要日志，浏览器依赖按所留lock重新安装；不保全树、Gitadmin或旧历史包。公开无效SSH-key准备阻断正常polling连接；GET/PATCH初始化在baseline前，A远端账本未读取、Task/revision为空、Profile provider缺项及typed/renderer限制仍按Worker说明。无自动Push、网络/Core/文件部署完成主张。
+
+必要current/catalog与产品随唯一PR：严格14行/允许字段、五条实际边及同文镜像，永久owner/points与其他行不动。产品验收充分，无获准未完成债；精确PR合并、Issue/tracking、Worker自然final→close/fresh archive-readback、Git/资源终态在[#1962](https://github.com/wcyws/xui/issues/1962)和原消息箱记录，不预写尚未发生的生命周期。PM所有尾项完成才delivered，原干净树/branch留Supervisor。

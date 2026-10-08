@@ -1,8 +1,10 @@
 # XUI 当前状态
 
-当前协调核对：2026-10-08；能力证明按各原任务的核验范围使用。本页保存当前能力、主链缺口与保全入口；Git/GitHub/Role 和资源状态使用前 fresh 查询。角色职责、任务粒度、模型及通信规则只取 [DELIVERY](DELIVERY.md) 和其链接的操作文档。
+当前协调核对：2026-10-09；能力证明按各原任务的核验范围使用。本页保存当前能力、主链缺口与保全入口；Git/GitHub/Role 和资源状态使用前 fresh 查询。角色职责、任务粒度、模型及通信规则只取 [DELIVERY](DELIVERY.md) 和其链接的操作文档。
 
 ## 当前协调与工作方式
+
+[#1962 已保存两P0入站跨节点Copy](../pm/PM15/workers/cross-node-inbound-copy.md#pm-独立验收与交付)已接显式另一个Node/tag-port/目标outbound、源全部成员含disabled，在一次同库事务保存完整typed入站和独立Binding。保目标既有Enabled/关联顺序重复旧引用，新Binding明确true/false；同一GlobalClient/凭据/stat/B保持。PM独立审完整diff/provider/实际source输入与literal断言并本人正常embedded SPA亲验两P0、目标控件Binding重读、同DB-key新Controller/browser及原Compile完整身份/maps-trace/目标路由；409全库零写、真实SQLite后段Binding失败全回滚且页面保输入通过。确认展示非敏感环境原值，原standalone provider/纯值方向保持，无自动Save local/Push、Profile假provider或Node文件部署。准备/模拟/typed-renderer限制及唯一材料取任务；必要current/catalog同唯一产品PR，精确合并/Issue/Worker自然final-close-fresh归档/Git资源尾项取#1962，不以产品亲验替代生命周期。旧accepted/稳定包只读、指定保全与独立治理不动；PM全部尾项完成才delivered、原干净树branch留Supervisor。
 
 [#1959 两种 P0 同节点入站配置复制](../pm/PM16/workers/inbound-copy-form.md#pm-独立验收与交付)已接同local明确源/新tag-port/首空闲inbound-n完整副本，只改id/tag/port，沿现表单/原Save/现Clients显式已有身份Binding/原Compile。integrating PM16-1959独立审完整diff/provider/八source实际输入断言并本人normalproduction亲验通过：两副本/代表独立编辑、同DB-key新Controller-browser七组实际控件回读，保源1/3显式加2/4的Binding与完整配置/真实UUID-HY2Auth-CoreEmail-stat/maps/每条trace/默认路由；未Save旧产物、一次duplicate原失败Basic纠正闭合。18pure+2shutdown全schema14表零写、三DraftSave仅目标三列/version+1、一BindingSave分列；22原入口相互失效/两guard/Save失败为HTTP模拟，准备及local-typed-renderer限制取任务。必要current/catalog与产品同唯一PR，精确合并/Issue/#5/Worker自然final-close-fresh archive/Git/必要资源终态取原任务；PM全部尾项完成才delivered/立即自然final、原树留Supervisor。永久owner/直接边/provider/身份和独立非零A-B历史保持，仅UI/local/中心持久/原Compile，无债或自动身份/凭据/Binding/流量复制、跨节点C08-F06/C12-F01/Relay/Core网络Push/业务删除授权；旧accepted/稳定资源只读复用、指定保全和独立治理保持，必要材料一次引用，不重打旧包或全树ignored/Gitadmin/历史备份。
 
