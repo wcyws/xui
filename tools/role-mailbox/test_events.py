@@ -374,7 +374,7 @@ class EventTests(unittest.TestCase):
     def test_delivered_child_waiting_for_accept_does_not_make_idle_manager_abnormal(self):
         notice = self.report('W', 'delivered')
         self.assertEqual(self.cli('check')['problems'], [])
-        self.assertEqual([m['kind'] for m in self.s.inbox('P', attention=True)], ['delivered'])
+        self.assertEqual([m['kind'] for m in self.s.inbox('P', attention=True)], ['delivered', 'runtime_settled'])
 
     def test_cron_install_preserves_other_jobs_and_has_one_project_entry(self):
         import install_check

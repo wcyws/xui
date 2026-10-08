@@ -80,6 +80,33 @@ class LifecycleTests(unittest.TestCase):
         events.check(self.s, self.n)
         self.assertEqual(self.n.threads['P']['queue'], [])
 
+    def test_pause_and_takeover_do_not_replay_unresolved_native_submission(self):
+        self.n.lose_add_reply = True
+        report = self.report('W', 'blocked')
+        self.n.lose_add_reply = False
+        original = self.n.threads['P']['queue'].pop()
+        # Neither the queue nor turn history currently establishes the outcome.
+        with self.assertRaisesRegex(RuntimeError, 'unresolved'):
+            self.cli('pause', '--role', 'P', '--from', 'S', '--reason', 'user pause')
+        self.assertEqual(self.s.role('P')['paused'], 1)
+        self.n.add_thread('P2')
+        with self.assertRaisesRegex(RuntimeError, 'unresolved'):
+            self.cli('takeover', '--role', 'P', '--thread', 'P2')
+        self.assertEqual(self.s.role('P')['thread_id'], 'P')
+        self.cli('unpause', '--role', 'P', '--from', 'S')
+        events.check(self.s, self.n)
+        additional = self.report('W', 'decision', 'new fact while cleanup unresolved')
+        self.assertEqual(additional['notification']['state'], 'held')
+        self.assertEqual(self.n.threads['P']['queue'], [])
+        self.assertEqual(self.s.one('SELECT * FROM messages WHERE id=?',
+                                   (report['message_id'],))['notification_id'], report['notification']['id'])
+        # Original input becomes observable: retire only after confirmed removal.
+        self.n.threads['P']['queue'].append(original)
+        self.cli('pause', '--role', 'P', '--from', 'S', '--reason', 'user pause')
+        self.cli('unpause', '--role', 'P', '--from', 'S')
+        events.check(self.s, self.n)
+        self.assertEqual(len(self.n.threads['P']['queue']), 1)
+
     def test_send_refreshes_after_resume_consumes_pending_input(self):
         self.report('W', 'checkpoint')
         self.n.threads['P']['status'] = {'type': 'notLoaded'}
@@ -113,8 +140,12 @@ class LifecycleTests(unittest.TestCase):
     def test_cleanup_consumption_blocks_archive(self):
         self.check_cleanup_consumption('archive')
 
+    def test_cleanup_consumption_blocks_acceptance_until_reporting_turn_ends(self):
+        self.check_cleanup_consumption('accept')
+
     def check_cleanup_consumption(self, action):
         self.report('W', 'blocked')
+        delivery = self.report('P', 'delivered') if action == 'accept' else None
         self.n.add_thread('P2')
         call = self.n.call
         def consume_during_delete(method, params):
@@ -128,12 +159,25 @@ class LifecycleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'turn to end'):
                 if action == 'takeover':
                     self.cli('takeover', '--role', 'P', '--thread', 'P2')
+                elif action == 'accept':
+                    self.cli('accept', '--from', 'S', '--role', 'P', '--delivery',
+                             str(delivery['message_id']), '--evidence', 'review.md')
                 else:
                     request = self.db.parent / 'archive.json'
                     request.write_text(json.dumps({'threadId': 'P'}))
                     self.cli('rpc', 'thread/archive', '--file', str(request))
         self.assertEqual(self.s.role('P')['thread_id'], 'P')
         self.assertFalse(self.n.threads['P']['archived'])
+        if action == 'accept':
+            self.assertEqual(self.s.role('P')['state'], 'delivered')
+            self.n.consume('S')
+            self.n.threads['P']['status'] = {'type': 'idle'}
+            self.n.threads['P']['turns'][0]['status'] = 'completed'
+            events.check(self.s, self.n)
+            self.assertEqual(len(self.n.threads['S']['queue']), 1)
+            self.cli('accept', '--from', 'S', '--role', 'P', '--delivery',
+                     str(delivery['message_id']), '--evidence', 'review.md')
+            self.assertEqual(self.s.role('P')['state'], 'accepted')
 
     def test_accept_retry_completes_cleanup_without_changing_acceptance(self):
         self.report('W', 'checkpoint')
@@ -142,7 +186,7 @@ class LifecycleTests(unittest.TestCase):
                    str(delivery['message_id']), '--evidence', 'review.md')
         call = self.n.call
         def lose_delete_reply(method, params):
-            if method == 'thread/queue/delete':
+            if method == 'thread/queue/delete' and params['threadId'] == 'S':
                 raise TimeoutError('cleanup response lost')
             return call(method, params)
         with patch.object(self.n, 'call', side_effect=lose_delete_reply):
