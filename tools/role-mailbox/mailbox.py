@@ -526,7 +526,16 @@ class Store:
         if record["state"] == "accepted":
             if package["handling_note"] != evidence:
                 raise ValueError("Retry cleanup with the original acceptance evidence")
-        else:
+        if rpc is None:
+            with RoutedRPC(self.runtime_for, RPC) as connection:
+                return self.accept(manager, role, delivery, evidence, connection)
+        if record['state'] != 'accepted':
+            require_inactive(rpc, record['thread_id'], 'acceptance')
+        # Cleanup can consume an already queued reminder into a new turn. Keep
+        # delivery observable until that turn has also ended, before closing it.
+        events.cancel_tree(self, role, rpc)
+        if record['state'] != 'accepted':
+            require_inactive(rpc, record['thread_id'], 'acceptance')
             with self.db:
                 self.db.execute("UPDATE roles SET state='accepted',updated_at=? WHERE id=?", (now(), role))
                 self.db.execute(
@@ -537,7 +546,6 @@ class Store:
                 "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? "
                 "WHERE sender=? AND recipient=? AND kind='runtime_settled' AND handled_at IS NULL",
                 (now(), self.role(manager)["thread_id"], evidence, role, manager))
-        events.cancel_tree(self, role, rpc)
         if not events.pending(self, manager):
             events.cancel_notifications(self, manager, rpc)
         return self.role(role)

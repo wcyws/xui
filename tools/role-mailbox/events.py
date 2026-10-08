@@ -119,7 +119,9 @@ def push(store, role, rpc):
             # not swallow a new event that arrived after the manager read its inbox.
             for row in store.db.execute(
                     "SELECT * FROM notifications WHERE recipient=? AND thread_id=? "
-                    "AND state IN ('queued','unknown') ORDER BY created_at", (role, record['thread_id'])).fetchall():
+                    "AND state IN ('queued','unknown','cancelling') ORDER BY created_at", (role, record['thread_id'])).fetchall():
+                if row['state'] == 'cancelling':
+                    return {'state': 'held', 'reason': 'Original notification cleanup unresolved; inspect before any new submission'}
                 candidate = reconcile(store, dict(row), rpc)
                 if candidate['state'] in ('queued', 'unknown'):
                     notice = candidate
@@ -197,6 +199,8 @@ def cancel_notifications(store, role, rpc=None, old_thread=None):
                     if any(q['id'] == item['id'] for q in queued(rpc, notice['thread_id'])):
                         raise
                     # Already consumed: do not interrupt work. attention gates effects.
+        if not deleted and notice['state'] != 'consumed' and not find_input(rpc, notice):
+            raise RuntimeError('Original notification outcome unresolved; cannot retire or replay it')
         with store.db:
             store.db.execute('UPDATE notifications SET state=?,error=? WHERE id=?',
                              ('cancelled' if deleted else 'retired',

@@ -140,7 +140,7 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 重要report先落盘，提交前完成资格核验，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
 同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者；重要报告的phase变化视为新事件，即使摘要和证据路径相同。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
 提交前读取失败不登记未知提交；queue/add明确拒绝记rejected，原消息保留待下次正常check/push投递。已提交但回包不明，或提交成功后resume失败，继续核原请求，不能当未发送另投。
-定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示已无pending或已消费，不能据此宣称撤回了turn。
+定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示原输入已确认消费，不能据此宣称撤回了turn。清理时队列与原turn/items均找不到请求，仍是未知结果：保留`cancelling`和消息关联，不换绑、不释放重投；原执行者核同一请求，后续check只续核和清理。
 
 收到原生提醒，先执行：
 
@@ -223,7 +223,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 ## 收口与自动交接
 
-下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查、写成验收证据后登记验收；依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
+下级用 delivered 返回最终包，并留下 final 与持久证据。直接上级实际检查、写成验收证据，核下级自然终态及无待消费续跑输入后登记验收；报告到达时仍活动，保留delivered等待终态事件接续，不先accept再等final。依赖步骤顺序执行并确认前步成功，任一步失败先停住依赖动作，修正并核原结果后再继续，不能让失败命令后的accept或archive继续执行：
 
 跨`exec_command`调用时检查前一返回的exit_code再发依赖调用；`await`返回不等于命令成功。同一shell/脚本内用明确失败阻断，验收证据写入成功后才accept、accept确认成功后才archive，不能让最后一行exit0掩盖前置失败。`handle`只登记处理说明，整改和交接分别用实际结果证明。
 
@@ -232,7 +232,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 ```
 
 PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
-`accept`同时处理该Role给本管理者的终态接续消息，再清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。验收已登记但清理失败时，核原结果后以同一delivery和验收证据重调accept，仅完成余下清理，不改验收记录或重开任务。
+首次`accept`在清理该Role及其所属链本集成提醒前后均核无活动执行，随后才登记验收，同时处理该Role给本管理者的终态接续消息。清理失败或提醒已消费成活动turn时，保持delivered；用户输入和业务记录保留，工具不替管理者证明子链安全。accepted不得takeover或unpause。验收已登记但管理者提醒清理失败时，核原结果后以同一delivery和验收证据重调accept，仅完成余下清理，不改验收记录或重开任务。
 按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒；当前绑定及已换绑前任都核runtime与最新turn，当前绑定清理队列后再核一次；任一仍活动即拒绝归档，不借archive隐式中断。
 必要中断仍用`rpc turn/interrupt`的threadId/turnId，由本Role管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。

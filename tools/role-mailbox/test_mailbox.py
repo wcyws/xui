@@ -216,7 +216,7 @@ class MailboxTests(unittest.TestCase):
         self.assertEqual(self.store.role("P")["state"], "delivered")
         self.store.handle("S", result["message_id"], "read only")
         self.assertEqual(self.store.role("P")["state"], "delivered")
-        self.store.accept("S", "P", result["message_id"], "review.md")
+        self.store.accept("S", "P", result["message_id"], "review.md", self.server)
         self.assertEqual(self.store.role("P")["state"], "accepted")
 
     def test_review_scope_creation_and_read_only_cli_with_carry_in(self):
@@ -543,7 +543,7 @@ class MailboxTests(unittest.TestCase):
 
     def test_accepted_manager_cannot_create_worker_or_successor(self):
         delivery = self.store.report("P", "delivered", "ready", "Goal complete", ["result.json"])
-        self.store.accept("S", "P", delivery["message_id"], "review.md")
+        self.store.accept("S", "P", delivery["message_id"], "review.md", self.server)
         server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
         worker_result = Path(self.temp.name) / "worker-created.json"
         with self.assertRaisesRegex(ValueError, "accepted"):
@@ -562,7 +562,7 @@ class MailboxTests(unittest.TestCase):
         self.store.register("W", "Worker", "P", "w-thread", "test", "contract.md", self.server)
         original = self.store.send("P", "W", "original-work", "do it", self.server)
         delivery = self.store.report("P", "delivered", "ready", "Goal complete", ["result.json"])
-        self.store.accept("S", "P", delivery["message_id"], "review.md")
+        self.store.accept("S", "P", delivery["message_id"], "review.md", self.server)
         self.server.calls.clear()
         self.assertEqual(self.store.send("P", "W", "original-work", "do it", self.server), original)
         with self.assertRaisesRegex(ValueError, "accepted"):
