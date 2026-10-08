@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前目标：现有出站 FinalMask 入口接入 VLESS RAW+REALITY #1940
+## 当前能力：已有七 P0 出站共同基础表单 #1942
+
+integrating `PM16-1942` 直属稳定 `SUPERVISOR`，任务 [#1942](https://github.com/wcyws/xui/issues/1942)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-basic-1942`。已有 freedom/blackhole/vless/hysteria2/socks/http/wireguard 共同 tag/send_through 表单已接同 local、原 Submit/Save/Compile；tag Keep/Set 无删除，send_through Keep/Set/Unset 不 trim 或补默认值。稳定 id/default_outbound_id 不改，原最小路由消费新 tag；raw/opaque 自写 tag 引用须自行保持一致，dependency 仅 graph。完整合同、精确路径、source/实际输入与限制见 [任务 v1](workers/outbound-basic-form.md)，执行见 [PLAN](PLAN.md)，固定源码取舍见 [Reference](REFERENCE_NOTES.md#已有七-p0-出站共同基础字段-1942)。
+
+PM 独立审完整 diff/provider/六份 source 的实际输入断言，在本人 normal production embedded SPA/14 migrations/新 SQLite/持久 key 亲跑通过：七目标原 Save，同 DB/key 新 Controller/新 browser profile 全部14实际 inputValue 回读，七协议原 Compile 与稳定 ID 默认路由输出新 tag。改名确实改变 canonical 排序，按 ID 验新 trace 指向并保持其他完整 config/json/maps/trace；一次重复 tag 原失败经同表单显式纠正恢复。25 browser pure 加2 shutdown 全 schema/14表零写，3 Save 仅目标 Draft Document/version/time且各+1；所有其他行、internal service/Binding/独立非零 A-B 政策账本历史及 applied 保持。typecheck/正常 build/相关公共组件通过；十八表单双向 no-op/两生成 guard/Save失败为 HTTP 模拟证明。精确来源、准备、原空 send_through 的 typed 省略与限制见 [PM 独立验收](workers/outbound-basic-form.md#pm-独立验收与交付)。
+
+唯一正式 detached Worker 从冻结 `19a9a35c` 完成产品及可运行材料，实际 Sol/high、never/full、非空首 turn 与独立持久列表已核，[启动回执](https://github.com/wcyws/xui/issues/1942#issuecomment-6059283812)保存精确配置。产品与必要 current/catalog 同唯一 PR；精确 merge/Worker 自然终态验收归档/Git/必要资源收口只取 #1942/#5/原消息箱。全部目标和 PM-owned 尾项闭合才 delivered，PM 原树留 Supervisor。永久 ownership/身份/协议/原专用高级表单保持，仅 UI/中心持久/编译，无债或 Core 网络/Push/Relay 生命周期声明。1937 只保指定资源、未提交成果及必要 source/实际结果/交接证据一次引用，旧包不动，accepted/旧网络矩阵不重验唤醒，独立维护不接管。
+
+## 已交现有出站 FinalMask 入口接入 VLESS RAW+REALITY #1940
 
 integrating `PM16-1940` 直属稳定 `SUPERVISOR`，任务 [#1940](https://github.com/wcyws/xui/issues/1940)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-vless-finalmask-1940`。只扩现 FinalMask 入口，选 local 已有 VLESS RAW+REALITY 写 nested `vless.final_mask` 的完整 TCP/UDP type+opaque settings、QUIC14/typed UDP Hop，沿原 Save→同 DB/key 新 Controller/新 browser 全实际控件回读→Compile。原 HY2/service_uuid/RAW+REALITY 限制与共享编辑失效保持；完整合同/允许路径/随交 source/亲验入口见 [任务 v1](workers/outbound-vless-finalmask-form.md)，步骤取 [PLAN](PLAN.md)，本人源码取舍取 [Reference](REFERENCE_NOTES.md#现有出站-finalmask-入口接入-vless-rawreality-1940)。
 

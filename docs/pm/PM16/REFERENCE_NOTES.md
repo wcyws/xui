@@ -145,3 +145,11 @@ PM只读实核干净共享checkout：`MHSanaei__3x-ui@2730e4d071ae7d05225d449304
 XUI 的 `InboundConfig`/`DraftInbound` 已承载 tag/listen/port/default_outbound_id。`NormalizeDraft` 只在原后端编译路径把空listen投影为 `0.0.0.0`，空default表示无显式映射；`CompileMinimalRouting` 以现有 outbound ID 查实际tag。UI不持久化这些默认、不替换dangling引用。使用原 lossless-json 对当前本地 inbounds 文本改明确字段，保未编辑值、大数和absent/null。完整行为及实际证据见 [本任务](workers/inbound-basic-form.md)。
 
 实际编译器严格限制协议payload键：VLESS仅decryption/flow，HY2仅version=2；未知键仍可在local载体保留，但原编译返回错误，基础编辑不代修。PM生产证明按真实前提使用合法payload、现存sockopt字段及raw patch大数/null，组件另证明未知高级子树无损。只读 Xray-core HEAD `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 Freedom redirect 地址/端口语义用于双真实marker出站判定路由A→B，不改Reference或生成新业务默认。
+
+## 已有七 P0 出站共同基础字段 #1942
+
+PM16-1942 本人实际读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 infra/conf/xray.go OutboundDetourConfig/Build，以及 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 frontend/src/pages/xray/outbounds/OutboundFormModal.tsx 共同 tag/sendThrough 控件、frontend/src/lib/xray/outbound-form-adapter.ts rawOutboundToFormValues/formValuesToWirePayload。固定字节摘要与shared上级读取记录相符，本人阅读片段/字节存 assigned `.local/outbound-basic-form/reference/`；只读git命令使用精确safe.directory，不修改共享checkout。
+
+采用同协议共同基础分组和源地址含义，结合XUI原lossless/local/Save/Compile、tag Keep/Set（必有键）与send_through Keep/Set/Unset；不采用trim、强制非空tag、_bl_保留前缀、targetStrategy/协议切换/默认值或最终JSON重建。Core支持origin/srcip/CIDR的解释保留在Core，不新增UI业务validator或宣称主机绑定/网络适用。无外部源码复制。
+
+本人核XUI ir.OutboundConfig、drafts.OutboundConfig/preview.outboundCarriers、七typed builder共同Tag/SendThrough传递、C17-F03非空输出与C17-F04稳定ID→tag；dependency只graph，原normalize排序/fingerprint/maps/trace允许派生变化。C29-F04/F06和C17-F03/F04的CSV/MD共同字段机械同文，无Go/owner边变化。新任务只补共同Webconsumer，完整采用/拒绝与亲验合同见[任务](workers/outbound-basic-form.md)。
