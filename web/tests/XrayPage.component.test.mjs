@@ -171,6 +171,10 @@ try {
   await basicChange('Inbound listen', '127.0.0.2');
   await basicChange('Inbound port', '1443');
   await basicChange('Inbound default outbound', '1');
+  await basicChange('decryption action', 'set');
+  await basicChange('decryption value', ' synthetic-decryption ');
+  await basicChange('flow action', 'set');
+  await basicChange('flow value', 'xtls-rprx-vision');
   await edit('core', '{'); // Other groups remain independent, even invalid.
   assert.equal(basicDialog().length, 1);
   await click('Submit to local Draft');
@@ -181,6 +185,7 @@ try {
   assert.equal(area('raw_patch').props.value, beforeForm.raw_patch);
   const expectedLocal = parse(beforeForm.inbounds);
   Object.assign(expectedLocal[0], { tag: ' input-new ', listen: '127.0.0.2', port: 1443, default_outbound_id: ' local/block ? ' });
+  Object.assign(expectedLocal[0].protocol_config, { decryption: ' synthetic-decryption ', flow: 'xtls-rprx-vision' });
   assert.equal(stringify(parse(area('inbounds').props.value)), stringify(expectedLocal));
   await edit('core', beforeForm.core);
   failSave = true;
@@ -1070,6 +1075,37 @@ try {
   assert.ok(renderer.root.findAll(e=>e.props.to==='/clients').length);
   console.log('Inbound creation -> original local/Save failure retention, twenty entries reciprocal invalidation, both generators and original lifetime: PASS (HTTP simulated)');
 
+  // VLESS uses the original Basic lifetime and Submit, including no-op invalidation.
+  const setBasicFlow = async (value) => { await changeInDialog('Edit inbound basic fields','flow action','set'); await changeInDialog('Edit inbound basic fields','flow value',value); };
+  for (const [openOther, submitOther, dialogOther] of [
+    [openXHTTP,'Submit XHTTP to local Draft','Edit inbound XHTTP fields'],
+    [openOutboundBasic,'Submit outbound basic to local Draft','Edit outbound basic fields'],
+  ]) {
+    const before = area('inbounds').props.value;
+    await openBasic(0); await setBasicFlow('stale-protocol'); await openOther(); await click(submitOther);
+    assert.equal(basicDialog().length,0); assert.equal(area('inbounds').props.value,before);
+    await openOther(); await openBasic(0); await click('Submit to local Draft');
+    assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogOther).length,0);
+    assert.equal(area('inbounds').props.value,before);
+  }
+  for (const [kind,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]) {
+    await openReality(); if(kind==='pair')deferPair=true;else deferShortID=true;
+    await act(async()=>{button(generate).props.onClick();}); const request=requests.at(-1);
+    await openBasic(0); await setBasicFlow('explicit-protocol'); await click('Submit to local Draft');
+    const local=area('inbounds').props.value; assert.equal(request.signal.aborted,true);
+    await act(async()=>request.resolve()); assert.equal(area('inbounds').props.value,local); assert.equal(realityDialog().length,0);
+    if(kind==='pair')deferPair=false;else deferShortID=false;
+  }
+  const protocolLocal = area('inbounds').props.value;
+  await openBasic(0); await setBasicFlow('independent-core-raw');
+  await edit('core',area('core').props.value); await edit('raw_patch',area('raw_patch').props.value);
+  assert.equal(basicDialog().length,1); await click('Cancel basic edit'); assert.equal(area('inbounds').props.value,protocolLocal);
+  for (const group of ['inbounds','outbounds']) {
+    await openBasic(0);await setBasicFlow('stale-text');await edit(group,area(group).props.value);assert.equal(basicDialog().length,0);
+  }
+  await click('Reload saved Draft');
+  console.log('VLESS protocol original Basic -> common Submit/Save failure retention and original reciprocal no-op/text/generator guards: PASS (HTTP simulated)');
+
 
 
 
@@ -1089,13 +1125,13 @@ try {
 
   // A local basic submission invalidates the original saved-only result panels.
   await openBasic(0);
-  await basicChange('Inbound tag', 'result-invalidated');
+  await setBasicFlow('result-invalidated');
   await click('Submit to local Draft');
   assert.doesNotMatch(markup(), /Final JSON preview|Model validation failed/);
   await click('Compare saved Draft with last confirmed applied revision');
   assert.match(markup(), /No centrally confirmed applied revision/);
   await openBasic(0);
-  await basicChange('Inbound tag', 'result-invalidated-again');
+  await setBasicFlow('result-invalidated-again');
   await click('Submit to local Draft');
   assert.doesNotMatch(markup(), /No centrally confirmed applied revision/);
   await click('Reload saved Draft');
@@ -1225,7 +1261,7 @@ try {
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','123');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','stale-node-finalmask');
   await openBasic(0);
-  await basicChange('Inbound tag', 'stale-node-form');
+  await setBasicFlow('stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
   assert.equal(createDlg().length,0);
@@ -1295,7 +1331,7 @@ try {
   assert.match(markup(), /Central Draft loaded/);
   deferSave = false;
   await openBasic(0);
-  await basicChange('Inbound tag', 'api-stale-form');
+  await setBasicFlow('api-stale-form');
   await openProxy(); await proxySet('address', 'stale-api-proxy');
   await openDirect(); await directSet('redirect', 'stale-api-direct');
   await openOutboundBasic();await setOutboundBasic('stale-api-basic');

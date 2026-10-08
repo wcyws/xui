@@ -50,6 +50,66 @@ try {
   Object.assign(together[0], { tag: 'common-submit', listen: '127.0.0.3', port: 2443, default_outbound_id: ' direct/opaque ? ' });
   Object.assign(together[0].protocol_config, { decryption: ' synthetic-decryption ', flow: 'xtls-rprx-vision' });
   assert.equal(stringify(parse(submissions.at(-1))), stringify(together));
+  await open(0);
+  await change('flow action', 'unset'); // absent Unset is a byte-exact no-op
+  await click('Submit to local Draft');
+  assert.equal(submissions.at(-1), input);
+  await open(0);
+  await change('decryption action', 'set');
+  await change('decryption value', 'cancelled-protocol');
+  const beforeCancel = submissions.length;
+  await click('Cancel basic edit');
+  assert.equal(submissions.length, beforeCancel);
+  const unusual = input.replace('"huge":9007199254740993123', '"decryption":null,"flow":9007199254740993124,"huge":9007199254740993123');
+  await update({ inboundsText: unusual });
+  await open(0);
+  await click('Submit to local Draft');
+  assert.equal(submissions.at(-1), unusual); // Keep retains invalid/unknown original values
+  await open(0);
+  await change('decryption action', 'set');
+  await change('decryption value', '');
+  await change('flow action', 'set');
+  await change('flow value', '  unknown-flow  ');
+  await change('flow action', 'keep');
+  await change('flow action', 'set');
+  assert.equal(control('flow value').props.value, '  unknown-flow  ');
+  await click('Submit to local Draft');
+  const replaced = parse(unusual); Object.assign(replaced[0].protocol_config, { decryption: '', flow: '  unknown-flow  ' });
+  assert.equal(stringify(parse(submissions.at(-1))), stringify(replaced));
+  const storedStrings = stringify(replaced, null, 2);
+  await update({ inboundsText: storedStrings });
+  await open(0);
+  await change('decryption action', 'set');
+  await change('flow action', 'set');
+  await click('Submit to local Draft');
+  assert.equal(submissions.at(-1), storedStrings); // explicit same strings do not reformat
+  await open(0);
+  await change('flow action', 'unset');
+  await click('Submit to local Draft');
+  delete replaced[0].protocol_config.flow;
+  assert.equal(stringify(parse(submissions.at(-1))), stringify(replaced));
+  const secretInput = storedStrings.replace('"decryption": ""', '"decryption": "synthetic-stored-decryption"');
+  await update({ inboundsText: secretInput });
+  await open(0);
+  assert.doesNotMatch(markup(), /synthetic-stored-decryption/);
+  assert.match(markup(), /stored value \(hidden\)/);
+  await change('decryption action', 'set');
+  assert.equal(control('decryption value').props.value, 'synthetic-stored-decryption');
+  assert.equal(control('decryption value').props.type, 'password');
+  await click('Cancel basic edit');
+  for (const shape of ['absent', 'null', '[]', '9007199254740993125', '"original"']) {
+    const rows = parse(input); delete rows[0].protocol_config;
+    const text = shape === 'absent' ? stringify(rows) : stringify(rows).replace('"port":0', `"port":0,"protocol_config":${shape}`);
+    await update({ inboundsText: text }); await open(0);
+    assert.match(markup(), /Protocol parameters are not editable/);
+    assert.equal(renderer.root.findAll(e => e.props['aria-label'] === 'decryption action').length, 0);
+    await change('Inbound tag', 'basic-still-works'); await click('Submit to local Draft');
+    const expected = parse(text); expected[0].tag = 'basic-still-works';
+    assert.equal(stringify(parse(submissions.at(-1))), stringify(expected));
+  }
+  await update({ inboundsText: input }); await open(1);
+  assert.equal(renderer.root.findAll(e => e.props['aria-label'] === 'flow action').length, 0);
+  await click('Cancel basic edit');
   submissions.length = 0;
   assert.equal(control('Existing local inbound').findAllByType('option').length, 3);
   assert.match(markup(), /inbound\/opaque|hysteria2/);
