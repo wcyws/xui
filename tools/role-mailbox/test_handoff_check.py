@@ -15,14 +15,14 @@ class HandoffCheckTests(unittest.TestCase):
     tearDown = test_events.EventTests.tearDown
     cli = test_events.EventTests.cli
 
-    def prepare(self):
+    def prepare(self, stage='turn_started'):
         with self.s.db:
             self.s.db.execute("UPDATE roles SET state='accepted' WHERE id IN ('P','W')")
         self.n.add_thread('S2')
         self.s.remember_runtime('S2', self.n.socket_path)
         self.result = self.db.parent / 'successor result.json'
         self.result.write_text(json.dumps({'role': 'S', 'successor': True,
-            'previous_thread_id': 'S', 'thread_id': 'S2', 'stage': 'turn_started'}))
+            'previous_thread_id': 'S', 'thread_id': 'S2', 'stage': stage}))
         # The predecessor is still finishing, while the successor's first turn ended.
         self.n.threads['S']['status'] = {'type': 'active'}
         self.n.threads['S']['turns'][0]['status'] = 'inProgress'
@@ -57,6 +57,12 @@ class HandoffCheckTests(unittest.TestCase):
         self.assertTrue(self.n.threads['S']['archived'])
         self.cli('check')
         self.assertEqual(self.n.threads['S2']['queue'], [])
+
+    def test_original_creation_result_can_be_freshly_verified_without_rewriting_it(self):
+        self.prepare(stage='turn_started_unverified')
+        self.assertEqual(json.loads(self.result.read_text())['stage'], 'turn_started_unverified')
+        self.finish_old(); self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
 
     def test_lost_add_reply_reconciles_original_and_unloaded_successor_is_resumed(self):
         self.prepare(); self.finish_old()

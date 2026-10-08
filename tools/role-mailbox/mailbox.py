@@ -508,9 +508,8 @@ class Store:
     def defer_handoff(self, request, result_path, rpc):
         role = request['role']
         old, new = request.get('previous_thread_id'), request.get('thread_id')
-        if (not request.get('successor') or request.get('stage') != 'turn_started'
-                or not old or not new or old == new):
-            raise ValueError('Defer only the original verified successor creation result')
+        if not request.get('successor') or not old or not new or old == new:
+            raise ValueError('Use the original successor creation result with distinct old/new thread IDs')
         record = self.role(role)
         current = os.environ.get('CODEX_THREAD_ID')
         if current and current not in (old, new):
@@ -526,8 +525,10 @@ class Store:
             return {'role': role, 'state': 'deferred', 'handoff': existing}
         if not self.runtime_for(old) or not self.runtime_for(new):
             raise ValueError('Enroll both original thread services before deferring handoff')
-        if not snapshot(rpc, new)['turn']:
+        successor = snapshot(rpc, new)
+        if not successor['turn']:
             raise ValueError('Original successor has no first turn; inspect its creation result')
+        require_unarchived(rpc, new, successor['cwd'])
         if record['thread_id'] == new:
             info = snapshot(rpc, old)
             if closeout.archived(rpc, old, info['cwd']):
