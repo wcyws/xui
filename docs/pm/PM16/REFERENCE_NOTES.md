@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 已有 VLESS RAW+REALITY 出站连接九字段 #1936
+
+PM16-1936 本人实际核 SHA/读源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 [REALITYConfig/Build](https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/infra/conf/transport_security.go) 客户端分支；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/security/reality.tsx`、`protocols/vless.tsx`、`OutboundFormModal.tsx` 安全/flow 接线及 `frontend/src/lib/xray/outbound-form-adapter.ts` vlessFromWire/vlessToWire。XUI 的 VLESS builder、security reality/vless/validation、CompileOutbounds、Draft outboundCarriers、Proxy/XHTTP 原控件和 XrayPage 失效链已实读，不继承上级阅读回执。
+
+采用连接参数/客户端 REALITY 分组、原 string 的 fingerprint/serverName/publicKey/shortId/spiderX 与单 ShortID。Core 客户端解释指纹、公钥/ShortID 编码和 SpiderX，Core 空 SpiderX 的 `/` 不回写 XUI；publicKey 仍接受，其 password 别名不进入原 typed 合同。XUI service_uuid 为系统内部凭据，原 RAW+REALITY/side-filter/omitempty/协议 encryption-flow 层级保持；Web 只检表示。
+
+不采用 3x-ui 普通 UUID 编辑、443/none 默认回填、协议/Kind 切换、完整 wire 重建、reverse/testseed/mldsa 字段；不采用生成密钥或服务端 ShortIDs 代替上游参数。不复制外部源码；共享 checkout 只读，Git ownership 通过仅本命令 safe.directory 核 commit。Worker 须实际自读并在 [任务本人证据](workers/outbound-vless-connection-form.md#worker-本人证据) 保存自己的取舍。
+
 ## 已有七 P0 出站 Mux / XUDP #1930
 
 PM16-1930 实读固定本地源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/xray.go` MuxConfig/Build/OutboundDetourConfig 消费与 `app/proxyman/outbound/handler.go` 初始化/Dispatch；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/transport/mux.tsx`、`OutboundFormModal.tsx`、`outbound-form-helpers.ts` 与 `frontend/src/lib/xray/outbound-form-adapter.ts` muxFromWire/muxAllowed/保存条件。
