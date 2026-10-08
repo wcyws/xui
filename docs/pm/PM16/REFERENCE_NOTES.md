@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 已有七 P0 出站 Mux / XUDP #1930
+
+PM16-1930 实读固定本地源码：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/xray.go` MuxConfig/Build/OutboundDetourConfig 消费与 `app/proxyman/outbound/handler.go` 初始化/Dispatch；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/transport/mux.tsx`、`OutboundFormModal.tsx`、`outbound-form-helpers.ts` 与 `frontend/src/lib/xray/outbound-form-adapter.ts` muxFromWire/muxAllowed/保存条件。
+
+采用独立出站 Mux 四字段分组、Xray 原 bool/int16/int16/string 与同级位置；保 XUI 原空 policy 仅渲染 reject，不回写 Draft。拒绝面板默认 8/16、-1..1024 截断、unknown 替 reject、disabled/协议/flow 条件下隐藏/丢弃 mux。XUI 七 typed builder 统一保 Mux，C17-F03 在协议分支后统一消费；UI 只编辑这个已有高级配置。Xray 初始化/Dispatch 的 enabled/数值/UDP443 分支及上游依赖说明 typed Save/Compile 不能证明每种协议/flow 的运行兼容；界面简短说明，验收不扩网络矩阵。Worker 仍须独立实读、记录取舍，不复制外部源码。完整合同/随交入口见 [任务](workers/outbound-mux-form.md)。
+
 ## 已有 VLESS / Hysteria2 出站 Sockopt / Happy Eyeballs #1926
 
 PM本人核共享只读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，完整读`infra/conf/transport_sockopt.go`；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，实读`frontend/src/pages/xray/outbounds/OutboundFormModal.tsx`适用打开/编辑/提交与Sockopt接入、完整`transport/sockopt.tsx`、`frontend/src/schemas/protocols/stream/sockopt.ts`、`lib/xray/forms/fields/SockoptCustomField.tsx`及`lib/xray/forms/transport/CustomSockoptList.tsx`。共享checkout不改；Worker各自实读，不冒用上级回执、不复制外部业务源码。
