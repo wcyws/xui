@@ -1229,6 +1229,7 @@ try {
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
   assert.equal(createDlg().length,0);
+  assert.equal(inboundCreateDlg().length,0);
   assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0);
   assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
@@ -1262,6 +1263,8 @@ try {
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
   assert.equal(createDlg().length,0);
+  assert.equal(inboundCreateDlg().length,0);
+  assert.equal(button('Add inbound').props.disabled,true);
   assert.equal(basicControl('Existing local basic outbound').props.disabled,true);assert.equal(outboundBasicDlg().length,0);assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
   assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
@@ -1318,6 +1321,7 @@ try {
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
   assert.equal(createDlg().length,0);
+  assert.equal(inboundCreateDlg().length,0);
   assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
   assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
