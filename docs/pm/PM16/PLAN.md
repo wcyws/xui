@@ -1,7 +1,8 @@
 # PM16 当前 Web 接入计划
 
-[#1920](https://github.com/wcyws/xui/issues/1920) 由唯一 integrating PM06-1920 已在原 `texts.outbounds` 接入已有 Hysteria2 四字段上游表单；完整结果、单写路径、唯一 Worker/source/run 和 PM 亲验路径只取 [PM06 合同 v1](../PM06/workers/outbound-hysteria-auth.md)，执行步骤取其 [PLAN](../PM06/PLAN.md)。永久 PM16 ownership 和 tracking [#5](https://github.com/wcyws/xui/issues/5) 保持，无第二 PM16 实现链。
+[#1922](https://github.com/wcyws/xui/issues/1922) 由唯一 integrating PM16-1922 接入已有 Hysteria2 出站客户端 TLS 十三字段；完整合同、精确路径、随交材料与独立亲验取 [本任务 v1](workers/outbound-hysteria-tls-form.md)，tracking [#5](https://github.com/wcyws/xui/issues/5)，永久 owner 不变。
 
-1. 复用现 C29-F04→C29-F06、lossless 字段控件/formsEditKey 和原 Save/重读/Compile；四字段默认 Keep、Auth 隐藏，原 identity/version/Kind 只读，十二原新表单双向 no-op 失效。
-2. typed Auth 与 UI/测试/必要 current/catalog 同一产品 PR；PM06 已独立亲验正常 production embedded SPA/新 SQLite 四控件保存、同 DB/key 新进程新浏览器回读/Compile、timeout1 原失败显式纠正和未改写 Compiled.JSON 官方 Core 上游认证正负证明，通过要求/前提见任务独立验收。最小证据足够即收口，不扩旧矩阵或完整 TLS/advanced/其他能力。
-3. 能力/生命周期终态取 #1920，Web #5 留消费入口；旧 WireGuard/SOCKS/HTTP/Freedom/Blackhole及已交入站成果按原范围复用，accepted 不重启，独立框架/其他 owner 与 STATUS 指定保全保持。
+1. 实读 current、完整直接 provider/consumer 与固定 Reference，冻结十三字段/分组/presence/最小 source 和 PM 亲验路径；小步提交后从冻结提交分配唯一 detached 正式 Worker，核真实首 turn/配置/列表与理解回执，冻结 checkpoint 无阻塞继续。
+2. Worker 复用 C29-F04→C29-F06、lossless/XHTTPField/formsEditKey，十三成员只原 local 差异，十三原新表单含 no-op 双向失效；正常 typecheck/build/受影响组件及最小生产材料随实现返回。PM 同步必要 current/两 catalog 行，不写后端或借旧矩阵扩大任务。
+3. PM 独立完整 diff/真实链/source/输入断言，亲跑正常 embedded SPA/14 migrations/新 SQLite 十三实际控件原 Save→同 DB/key 新 Controller/新浏览器十三实际控件回读→Compile/side-filter、AllowInsecure 真失败显式 false 恢复、全表纯读及 Save 仅 Draft；新表单正确 pin 的完整未改写产物官方 Core marker、仅同表单错 pin 新 Core/连接拒绝。
+4. 能力集成 checkpoint 后无阻塞继续唯一产品 PR review/merge、#1922/#5、Worker 独立 accept/最新自然 final/error=null/空队列/fresh archive/原 cwd 列表、完整资源保全核验与正常回收。全部 PM-owned 尾项完才 delivered/自然 final，PM 原树留 Supervisor。旧 #1920 endpoint/Auth 及全部旧产品成果不重验、accepted 不唤醒、独立框架/其他 owner 与 STATUS 保全保持。

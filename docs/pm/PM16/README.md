@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前接入：已有 Hysteria2 出站上游认证与四字段 #1920
+## 当前能力：已有 Hysteria2 出站客户端 TLS #1922
+
+integrating `PM16-1922` 直属稳定 `SUPERVISOR`，任务 [#1922](https://github.com/wcyws/xui/issues/1922)、tracking [#5](https://github.com/wcyws/xui/issues/5)。当前已有 Hysteria2/TLS 出站的十三客户端 TLS 成员沿同一 local、原 Submit/Save、同 DB-key 新 Controller/新浏览器实际十三控件回读/Compile，并以完整未改写产物证明正确叶证书 pin 的上游 marker 与仅表单改错 pin 的新连接拒绝。完整行为、精确单写路径、随交材料与 PM 亲验固定在 [任务 v1](workers/outbound-hysteria-tls-form.md)，执行见 [PLAN](PLAN.md)、源码取舍见 [Reference](REFERENCE_NOTES.md#已有-hysteria2-出站客户端-tls-1922)。
+
+provider 已闭合，不改 backend/API/renderer；十三字段 Keep/Set/Unset、逐行数组、lossless 与十三原新表单 no-op 双向失效沿现机制。入站专属 RejectUnknownSNI/ECHServerKeys/Certificates 保值、不编辑、不由出站输出；AllowInsecure 可保存 true、原 Compile 真实失败，再显式 false 恢复。PM 单写必要领域/current/catalog，与唯一正式 detached Worker 产品同 PR，独立完整 diff/材料/真实链审查、亲验、合并及全部子链/Git/资源收口。旧 endpoint/Auth 和所有旧产品证明复用，accepted 不恢复；完整 OutboundEditor/其他 advanced/Relay/WARP/Profile/创建删除复制及 Node 部署不扩，永久 owner 与独立保全保持。
+
+## 已交已有 Hysteria2 出站上游认证与四字段 #1920
 
 本跨域结果由唯一 integrating `PM06-1920` 管理 [#1920](https://github.com/wcyws/xui/issues/1920)，Web tracking [#5](https://github.com/wcyws/xui/issues/5)，完整合同/材料/独立亲验和唯一 Worker 在 [PM06 task](../PM06/workers/outbound-hysteria-auth.md)，永久 PM16 ownership 不变。本题在当前同一 local `texts.outbounds` 增加 address/port/Auth/UDPIdleTimeout 四字段，选择已有 Hysteria2 与实际 Hysteria arm，原 identity/version/security Kind 只读；隐藏上游 Auth，Keep/Set/Unset 与原十二表单双向 no-op 失效沿既有控件/formsEditKey。
 
