@@ -21,6 +21,7 @@ import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor'
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { OutboundHysteriaEditor } from '../features/xray/OutboundHysteriaEditor';
+import { OutboundHysteriaFinalMaskEditor } from '../features/xray/OutboundHysteriaFinalMaskEditor';
 import { OutboundHysteriaTLSEditor } from '../features/xray/OutboundHysteriaTLSEditor';
 import { OutboundProxyEditor } from '../features/xray/OutboundProxyEditor';
 import { OutboundWireGuardEditor } from '../features/xray/OutboundWireGuardEditor';
@@ -249,6 +250,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <OutboundHysteriaEditor key={`outbound-hysteria-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('outbounds', value)} />
         <OutboundHysteriaTLSEditor key={`outbound-hysteria-tls-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('outbounds', value)} />
+        <OutboundHysteriaFinalMaskEditor key={`outbound-hysteria-finalmask-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('outbounds', value)} />
         <OutboundWireGuardEditor key={`wireguard-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('outbounds', value)} />
