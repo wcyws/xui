@@ -783,8 +783,11 @@ def main():
             p.add_argument("--seconds", type=float, default=600,
                            help="Event wait deadline (default: 600s); ordinary status/receipts do not return")
         if name in ('inbox', 'outbox'):
-            p.add_argument('--current', action='store_true',
-                           help='Omit settled instruction history of accepted tasks; keep unfinished tasks and uncertain receipts')
+            view = p.add_mutually_exclusive_group()
+            view.add_argument('--current', action='store_true', default=True,
+                              help='Default: omit settled instruction history; keep unfinished tasks and uncertain receipts')
+            view.add_argument('--all', dest='current', action='store_false',
+                              help='Include settled instruction history; inbox still returns only unhandled messages')
         if name == "handle":
             p.add_argument("--message", type=int, required=True)
             p.add_argument("--note", required=True)
