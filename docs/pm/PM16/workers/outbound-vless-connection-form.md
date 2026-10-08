@@ -88,7 +88,30 @@ Zcode：九字段共用同 local/formsEditKey/持久 consumer，是当前 Codex 
 
 ## Worker 本人证据
 
-由唯一正式 Worker 仅在此段记录实际冻结版本、首次核验、Reference 自读取舍、提交、命令/输入/结果/限制、可运行 source 和资源入口。产品验收及精确生命周期由 PM 在下段与原 Issue/消息箱处理。
+唯一 Worker `WORKER-PM16-1936` 在 assigned detached 冻结 `50f9930f64de5d4a6c184808afb7cd243d08ce67` 上执行 v1；首核真实 thread `01a11adf-ae34-7e91-9ed4-a8a4355f01d9`、非空 turn `01a11adf-af41-7ec0-a55f-dafcff954456`，持久列表可见，实际 `gpt-6.1-sol/high`、`never/danger-full-access`。root 自有 HOME/CODEX_HOME 与原 App Server 0.161.0 socket 保持，首次 status 已报告 PM。初始默认适用于两个 nested 层级的明确写回及内部身份保全；未升档、未创建分支/PR/辅助 agent。实际元数据与 allowlist 核验入口 `.local/outbound-vless-connection/startup.json`。
+
+本人实际读取固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` REALITYConfig/Build 客户端分支：Fingerprint/Core 校验、PublicKey（含参考新 Password 别名）、单 ShortId、SpiderX 默认与解释属于 Core。本人亦实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `security/reality.tsx`、`protocols/vless.tsx`、`OutboundFormModal.tsx` security/flow 接线及 `outbound-form-adapter.ts` vlessFromWire/vlessToWire。采用连接/客户端 REALITY 分组和单 ShortID；拒绝普通 UUID/Client 编辑、Kind 切换、443/none/chrome/`/` 回填、整 wire 重建、reverse/testseed/mldsa、Password 别名及生成。不是继承上级阅读回执，也没有复制外部产品源码。
+
+真实产品新增 `OutboundVLESSConnectionEditor` 和 `outboundVLESSConnectionFields`，复用原 lossless parser/applyFields/XHTTPField；C29-F04 同 texts.outbounds 经原 editGroup/formsEditKey 纳入十七表单失效。只写四协议成员与 Reality 五客户端成员；service_uuid 无新增显示/编辑/生成入口，RAW/服务端四成员/高级配置和其他 arms 保持。本人实读原 typed Draft/patch/preview.outboundCarriers、VLESS builder/security validation/side renderer/CompileOutbounds 链，未修改 Go/API/types/schema/依赖或业务/fallback。产品提交 `07f8741696312351d3148c5343fb00a5368fefb5`，后续提交仅本人证据。
+
+公共验证与生产证据分列：
+
+- `npm --prefix web run test:outbound-vless-connection`：九字段、Keep/Set/Unset、empty/unknown/whitespace、presence/数字 token、取消/no-op/相关坏 shape/目标-text-pending 失效、无内部凭据新增入口通过。
+- `node web/tests/XrayPage.component.test.mjs`：本表单与十六原表单双向 no-op 失效、两旧生成 guard、原 Save 失败保 local、related text/Node/API/pending/Save/重读/恢复及 core/raw 独立编辑通过；HTTP 模拟。`npm --prefix web run typecheck`、`git diff --check` 通过，既有共享控件未改，未重跑旧网络矩阵。日志在本人 `.local/outbound-vless-connection/{vless-component,xray-component,typecheck}.log`。
+- production `run/worker-03` 以产品提交 `07f87416` 默认运行原 normal build-production.sh/嵌入 SPA、生产 14 migrations/新 SQLite/持久 SecretCodec。九控件原 Submit/Save，同 DB/key 新 Controller、新 profile 九个实际 inputValue 回读/原 Compile 通过；按 tag 核四协议/五客户端 REALITY 层级、内部 id 保全及服务端四成员过滤。完整 compiled/config/maps/trace 仅九明确字段差异。空 encryption 原 Save 后 Compile HTTP500/error、无 data/UI 产物；同表单显式修正后 Save/Compile 恢复。
+- 12 次浏览器 pure 操作与两次正常 shutdown 全 schema/14 表零写；3 Save 每次只改目标 Draft Document/version/updated_at，version 恰 +1，created_at/applied/其他 Node/Draft/arms、两 Client/Binding、独立非零 A/B policy、非零 usage/contribution/raw watermark 与历史保持。准备值及全部观察在 `seed-input.json`、`form-input.json`、schema/全表 snapshots、原响应/HTTP/实际控件读回/截图/日志；不是只交 PASS。
+
+第一次真实集成 checkpoint `860` 已报告且继续。`run/worker-01` 原材料假设 baseline flow 键存在，真实 `Flow json:"flow,omitempty"` 将空值省略，Save 已发生但 snapshot KeyError；失败 source/输入/日志/快照/cleanup 原样保留。PM 指令 `pm16-1936-presence-fix-001` 已 handled：仅比较 copy 的九键恢复 baseline 存在性和值，有键恢复原值，无键移除，不用 get/default 补键、不扩大差异。`worker-02` 完整生产已通过；`worker-03` 在产品提交上收紧逐次 Save 的 encryption 精确值与 raw watermark 断言、记录 source hashes 后再次正常生产通过。公共测试准备中修正了 deferred generator 的 act 等待写法与 fixture 声明位置；仅测试材料问题，最终同原组件验证通过。
+
+随交可运行 source 在本人 assigned `.local/outbound-vless-connection/source/`（run.py/browser.mjs/seed.go/snapshot.py/form-input.json/README.md/env.sh/inventory.py）；各次 run 固定 source，最终 `source-sha256.json` 与 `artifact-sha256.json` 可核 hash。PM 移取 source 后在其集成树亲跑：
+
+```sh
+/work/xui/.local/role-mailbox/venv/bin/python .local/outbound-vless-connection/source/run.py --repo "$PWD" --run-root "$PWD/.local/outbound-vless-connection/run/pm-01"
+```
+
+准备前提：显式 Node/Core/API/入站/不同于普通 Client 的内部 UUID/Binding/endpoint；normal polling 原样，真实 SecretCodec 加密的无效 SSH 私钥在 dial 前失败，TCP sentinel 零连接。Chrome 来自 `/opt/google/chrome`、Playwright 1.58.2 仅用于生产浏览器脚本，依赖/cache/tmp 入本人 ignored 资源目录；早期 `npm ci --no-audit --no-fund` 使用 root 默认 npm cache，后续生产全部指定项目 cache。不存在认证移取。local 词法保真不称 typed DB 原文保真；flow 及五 REALITY 空值沿原省略，port/encryption 沿原 typed 零值，不补默认。`none.edited`/`authored-flow` 明确测试原样输出，不声明 Core 可运行。没有 Core/网络/Push/部署证明或完整 Relay 创建声明。
+
+本人两轮成功运行与首轮失败 Controller 均自然退出0，浏览器均关闭；最新 `run/worker-03/cleanup.json` 记录两实际 PID 全停/SSH 零连接。全部资源留在 assigned 完整树及 ignored `.local/outbound-vless-connection/`，独立审查/亲跑/accept/close/稳定完整保全与 Git 回收由 PM 继续，本人不提前声明 accepted 或最终产品交付。
 
 ## PM 独立验收与交付
 
