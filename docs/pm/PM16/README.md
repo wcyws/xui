@@ -7,6 +7,8 @@ integrating `PM16-1951` 直属稳定 `SUPERVISOR`，任务 [#1951](https://githu
 本结果仅 C29-F04/F05 的同源本地 consumer；Document 不写 ClientRefs/UUID/HY2 auth，身份仍由现 ClientsPage 单独保存 Binding，原 Compile 投影真实中心身份。不实现 C12-F01，不碰 VLESS 出站内部身份/Relay，不改 Go/API/schema/依赖或删除业务。已交六出站/全部旧表单与稳定资源只读复用，不重验旧矩阵、不唤醒 accepted、不复制解包旧包。PM 先提交完整冻结合同再创建唯一正式 detached Worker，独立审 diff/provider/source输入断言、亲验约定 normal production、验收合并唯一产品 PR并收完必要 current/catalog/Issue/Worker/Git/资源尾项，整个目标完成才 delivered/自然 final；PM 原树留 Supervisor，永久 ownership及独立保全保持，无债。准确产品与角色终态以本任务 Issue/#5/原消息箱为证，不预写未来收口。
 
 
+唯一正式 `WORKER-PM16-1951` 已从冻结合同 `cdf62285` 的 detached assigned 树实际启动，Sol/high、never/full、非空首 turn 与独立持久列表已核；精确 thread/turn/权限/来源见 [#1951 启动回执](https://github.com/wcyws/xui/issues/1951)。Worker 只写产品精确路径及任务末证据，不写 PM 正文/catalog，必要材料在各自 assigned `.local/inbound-create-form/`；PM 负责后续独立验收与全部收口。
+
 ## 已交六种非 Relay 出站本地创建 #1946
 
 integrating `PM16-1946` 直属稳定 `SUPERVISOR`，任务 [#1946](https://github.com/wcyws/xui/issues/1946)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-create-1946`。本周期完成六协议新增→现有表单补齐→原 Save→同 DB/key 新 Controller/new browser 实际回读→原 Compile，已有入站显式选择新 ID 默认路由；新增仅本地未保存，不自动改引用或应用。完整冻结输入输出/六最小 arm、node-scoped ID、原失效/允许路径、Worker 可运行材料和 PM 亲验入口见 [合同 v1](workers/outbound-create-form.md)，安排见 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#六种非-relay-出站本地创建-1946)。
