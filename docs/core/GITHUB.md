@@ -52,8 +52,6 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 
 保全范围覆盖完整项目树（含ignored）、该linked worktree管理目录及HEAD祖先历史；管理者仍核原任务要求的外部资源/native会话等保全入口。确认完整范围、校验通过且原树无在途写入后，才分别核干净树/已合分支并正常回收。失败保留原树，不以partial包作完成证据。指定保留的树/ref及历史包不迁移、不删除，旧包继续沿原入口读取。
 
-[`preserve`/`verify-preservation`](CODEX_ROLE_WORKFLOW.md#完整资源保全)工具保留但暂不推广；上述合同不依赖选用它，不要求在途Role更换保全方式或重打已有完整包。
-
 ## 完成核对
 
 PM核实际diff、调用与数据流、最小验证和未完成边界，按[用户工作原则](../user/USER_REQUIREMENTS.md#工作原则)执行，

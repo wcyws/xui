@@ -259,19 +259,6 @@ PM对Worker、Supervisor对Reviewer相同。`close`依次核原绑定、自然co
 
 必要中断由管理者决定，用`rpc turn/interrupt`并等实际终止，不凭超时中断。确需恢复归档可见性时显式`rpc thread/unarchive`，不启动新turn或解除暂停。依赖命令须检查前步exit_code，不能让后一步成功掩盖前置失败。
 
-## 完整资源保全
-
-**`preserve`/`verify-preservation`保留，暂不推广，不是日常必读或收口前置。** 原[GITHUB资源保全合同](GITHUB.md#资源保全与引用)仍完整适用；仅明确选择本工具时读本节。归档不删除工作树。工具由直属管理者对已accepted且已归档、无写入的干净linked worktree执行：
-
-```sh
-"$RM" preserve --from SUPERVISOR --role PM04-1411 --destination /work/xui/.local/role-resources/THREAD_ID
-"$RM" verify-preservation --receipt /work/xui/.local/role-resources/THREAD_ID/receipt.json
-```
-
-目标须为共享`.local`下未存在且不在源树内的目录。完整树（含ignored文件、空目录、链接及权限）、该树Git管理目录、HEAD完整祖先历史分别保存并校验，前后源清单一致才最后发布`receipt.json`。输出回执路径及SHA256；上级在原终包引用子包回执路径/hash，不将子包复制到自己的临时树。已有回执直接verify；半成品或源变化保留原树并查明原因，不覆盖重跑、不据半成品回收。
-
-该命令不复制工作树外的native会话、外部服务资源或认证，也不删除源树。原合同另有外部保全要求时仍逐项保留引用；完整范围核齐后才按GITHUB回收。验证可在源树回收后独立执行，须与终包记录的回执SHA256比对。
-
 ## 同任务继任与账号切换
 
 同账号上下文交接按[Role防漂移与交接](DELIVERY.md#role-的防漂移与交接)，先停新增并核下级当前段安全交回，再创建继任；只替换对应Role。有上级者以`decision`通知直属上级，由其创建，前后任直接读同一原包；Supervisor按自己的route平替，无需另设向用户报备。明确换账号按[账号情形](DELIVERY.md#账号切换与原链恢复)确定整链迁移或指定旧Role收尾。普通重连读原消息箱；原对话“继续”不进入本流程。

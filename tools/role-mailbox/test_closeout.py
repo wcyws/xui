@@ -108,15 +108,6 @@ class CloseoutTests(unittest.TestCase):
         with patch.dict(os.environ, CODEX_THREAD_ID='P2'), self.assertRaises(ValueError):
             self.handoff()
 
-    def test_preserve_requires_acceptance_and_archive_before_touching_files(self):
-        args = ('preserve', '--from', 'S', '--role', 'P', '--destination', str(self.db.parent / 'resources'))
-        with self.assertRaises(ValueError):
-            self.cli(*args)
-        delivery = self.report('P', 'delivered')['message_id']
-        self.cli('accept', '--from', 'S', '--role', 'P', '--delivery', str(delivery), '--evidence', 'review.md')
-        with self.assertRaises(ValueError):
-            self.cli(*args)
-        self.assertFalse((self.db.parent / 'resources').exists())
 
 
 if __name__ == '__main__':
