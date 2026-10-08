@@ -492,11 +492,19 @@ class Store:
                     mid = self.message(role, record["parent"], kind, summary, evidence)
         return {"role": self.role(role), "message_id": mid}
 
-    def inbox(self, role, attention=False):
+    def inbox(self, role, attention=False, current=False):
         self.actor(role)
-        sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL"
+        columns = 'messages.*'
+        if current:
+            columns += ', (SELECT state FROM roles WHERE id=messages.sender) AS task_state'
+        sql = 'SELECT ' + columns + ' FROM messages WHERE recipient=? AND handled_at IS NULL'
         if attention:
             sql += " AND kind IN ('blocked','decision','delivered','checkpoint','runtime_error','runtime_settled')"
+        if current:
+            sql += (" AND NOT (kind IN ('ack_received','ack_handled') AND EXISTS "
+                    "(SELECT 1 FROM instructions i JOIN roles r ON r.id=i.recipient "
+                    "WHERE i.id=messages.instruction_id AND r.state='accepted' "
+                    "AND i.transport='accepted' AND i.receipt='handled'))")
         return [dict(r) for r in self.db.execute(sql + " ORDER BY id", (role,))]
 
     def instructions(self, role):
@@ -774,6 +782,9 @@ def main():
         if name == "wait":
             p.add_argument("--seconds", type=float, default=600,
                            help="Event wait deadline (default: 600s); ordinary status/receipts do not return")
+        if name in ('inbox', 'outbox'):
+            p.add_argument('--current', action='store_true',
+                           help='Omit settled instruction history of accepted tasks; keep unfinished tasks and uncertain receipts')
         if name == "handle":
             p.add_argument("--message", type=int, required=True)
             p.add_argument("--note", required=True)
@@ -886,14 +897,20 @@ def main():
             elif args.cmd == 'review-evidence':
                 result = store.review_evidence(args.role)
             elif args.cmd == "inbox":
-                result = store.inbox(args.role)
+                result = store.inbox(args.role, current=args.current)
             elif args.cmd == "instructions":
                 result = store.instructions(args.role)
             elif args.cmd == "outbox":
                 store.actor(args.role)
-                result = [dict(r) for r in store.db.execute(
-                    "SELECT id,recipient,thread_id,transport,method,turn_id,error,receipt,updated_at "
-                    "FROM instructions WHERE sender=? ORDER BY created_at", (args.role,))]
+                columns = 'id,recipient,thread_id,transport,method,turn_id,error,receipt,updated_at'
+                if args.current:
+                    columns += ', (SELECT state FROM roles WHERE id=instructions.recipient) AS task_state'
+                sql = 'SELECT ' + columns + ' FROM instructions WHERE sender=?'
+                if args.current:
+                    sql += (" AND (transport!='accepted' OR receipt IS NULL OR receipt!='handled' "
+                            "OR EXISTS (SELECT 1 FROM roles r WHERE r.id=instructions.recipient "
+                            "AND r.state!='accepted'))")
+                result = [dict(r) for r in store.db.execute(sql + ' ORDER BY created_at', (args.role,))]
             elif args.cmd == "wait":
                 result = wait(store, args.role, args.seconds)
             elif args.cmd == 'settle':
@@ -919,6 +936,14 @@ def main():
                         result = closeout.finish_handoff(store, json.loads(args.file.read_text()), rpc)
         finally:
             store.db.close()
+    # Write receipts confirm the operation; full text stays in the read surfaces.
+    if args.cmd == 'report':
+        result['role'] = {key: result['role'][key] for key in
+                          ('id', 'parent', 'thread_id', 'state', 'phase', 'paused', 'updated_at')}
+    elif args.cmd == 'send':
+        result = {key: value for key, value in result.items() if key != 'body'}
+    elif args.cmd == 'handle':
+        result = {key: value for key, value in result.items() if key not in ('summary', 'evidence')}
     print(encoded(result))
     if isinstance(result, dict) and result.get("stage") in ("pending", "thread_created", "registered", "turn_started_unverified"):
         return 2
