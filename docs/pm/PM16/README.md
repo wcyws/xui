@@ -4,7 +4,9 @@
 
 integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`。当前 local 显式选择 Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard 源与新 tag，新 node-scoped ID 尾追加完整独立副本；现表单编辑→原 Save→同 DB/key 新 Controller/new browser 实际目标与代表控件回读→原 Compile及原入站明确副本 ID 默认路由。完整保真/失效/路径/随交材料与 PM 最小亲验取 [合同 v1](workers/outbound-copy-form.md)，安排见 [PLAN](PLAN.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#当前节点六类非-relay-出站复制-1957)。
 
-PM 已本人完整读原 assignment/intake/reference-read、适用 current/provider 与固定 Reference，核 clean 启动 HEAD8b3ef44b/fresh main、root 原服务 Sol/max、never/full、非空 turn/持久列表/paused0。先提交冻结合同，再创建唯一正式 detached Sol/high Worker；PM 单写必要 current/catalog，与产品同唯一 PR，独立审完整 diff/材料/真实链并亲验最小 production 场景。产品合并、Issue/#5、Worker 自然终态 close/fresh 精确 archive/Git/必要资源全部 PM-owned 尾项闭合才 delivered/立即自然 final，PM 原树留 Supervisor。精确生命周期只取 #1957/原消息箱。
+六源复制 consumer 已接原保存编译链。PM 独立审完整产品 diff、真实 provider-consumer、七份 source/实际输入与独立断言，并在本人 normalproduction 嵌入 SPA/十四 migrations/新 SQLite/持久 key 亲跑通过：六新 ID/tag/protocol 与原表单代表控件经同 DB/key 新 Controller/browser 实际回读，完整 Compile 保源配置，未 Save 读旧；原入站明确选 HTTP 副本 ID 才路由新 tag，duplicate 原失败经原 Basic 显式纠正恢复。二十八 pure+两 shutdown 全 schema/十四表零写，四 Save 仅目标三列/version+1；公共复制/Page、typecheck/正常 build 通过。准备、HTTP 模拟、local-typed-renderer及材料边界取 [PM 独立验收](workers/outbound-copy-form.md#pm-独立验收与交付)。
+
+唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同唯一 PR，准确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1957/原消息箱，不预写未来收口。所有 PM-owned 尾项闭合才 delivered/立即自然 final，PM 原树留 Supervisor。
 
 只当前节点 local 配置复用，源/引用/unknown-null-number token、VLESS RAW+REALITY/internal service_uuid、身份 Binding/独立 A-B 历史保持；dependency 仅图。无 C08-F07/C13-F01/跨节点 Copy/Template/Relay/WARP/Profile/Go-API-schema-依赖/网络 Push声明或业务删除授权，无债。旧已交/accepted 与指定资源只读复用，不重验唤醒、复制解包旧包或接管独立治理；必要 source/实际输入结果保一次引用，不恢复全树 ignored/Gitadmin/历史备份。checkpoint 非审批，无阻塞继续。
 

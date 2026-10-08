@@ -4,7 +4,7 @@
 
 本人核 current/catalog、实际 lossless/ID/formsEditKey/typed provider 并实读固定 Reference，先提交冻结合同再分配唯一正式 detached Sol/high Worker。Worker 是唯一产品写入者，交实现、必要 source/实际输入/独立断言并小步验证提交；PM 单写必要领域/STATUS/ARCHITECTURE/C29-F04-F06 同文增量，永久 owner/calls/callers/points保持。确有路径反证沿原 Supervisor 链先明确。
 
-PM 独立审完整 diff/真实 provider-consumer/随交 source与实际输入断言，在本人 assigned 亲跑公共复制/Page、本题 typecheck/normalproduction build与同 DB/key 新 Controller/browser 最小场景；真实重复 tag仅一条原失败/显式纠正，保全/准备/local-typed-renderer与 HTTP模拟分别列明。充分证据即收口，不追加全字段或理论错误/网络矩阵。
+PM 已独立审完整 diff/真实 provider-consumer/七份 source与实际输入断言，并在本人 assigned 亲跑公共复制/Page、typecheck/normalproduction build与同 DB/key 新 Controller/browser 最小场景通过；六副本实际回读、完整 Compile/显式副本 ID 路由及一次 duplicate 原失败纠正均闭合。全库写入边界、必要 source/实际结果与准备/local-typed-renderer/HTTP模拟分列见 [PM 独立验收](workers/outbound-copy-form.md#pm-独立验收与交付)。不追加旧全字段或理论错误/网络矩阵。
 
 同唯一产品 PR验收合并、Issue/#5/current、唯一 Worker 最新自然终态 close/fresh 精确 archive-readback、正常 Git/必要资源全部 PM尾项闭合后才 delivered/立即自然 final，PM原树/local branch留 Supervisor。只保指定资源/未提交成果/必要source输入结果一次稳定引用；DB/key/binary/cache/browser profile可回收，无全树 ignored/Gitadmin/历史备份，独立1937/1943/1947等治理不接管。checkpoint非审批，无阻塞继续。
 
