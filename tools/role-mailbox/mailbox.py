@@ -484,7 +484,7 @@ class Store:
                 previous = self.db.execute(
                     "SELECT * FROM messages WHERE sender=? AND kind IN ('blocked','decision','delivered','checkpoint') "
                     "ORDER BY id DESC LIMIT 1", (role,)).fetchone()
-                if previous and record['state'] == state and (previous["kind"], previous["summary"], previous["evidence"]) == (kind, summary, encoded(evidence)):
+                if previous and record['state'] == state and record['phase'] == phase and (previous["kind"], previous["summary"], previous["evidence"]) == (kind, summary, encoded(evidence)):
                     mid = previous["id"]
                 else:
                     mid = self.message(role, record["parent"], kind, summary, evidence)
