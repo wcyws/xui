@@ -113,10 +113,9 @@
 
 ## 当前状态
 
-本轮补齐中心保存/Push与导出来源责任，不宣称模板/导出已实现或运行验收。
-
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已获得一次跨域集成授权，当前冻结合同，尚未实现/验收。唯一PM15-1962负责一个Worker、一个产品branch/PR及必要current/catalog（含STATUS）。完整目标、路径、wire、同事务与生产证明边界见任务；不接管旧TemplateRepo/export栈。
 
 ## 接口与任务证据
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+- [跨节点Copy合同](workers/cross-node-inbound-copy.md)：完整typed配置和全部源成员引用，同一中心Draft/Binding事务；原独立provider语义保持。
+- [计划](PLAN.md)、[本人Reference实读](REFERENCE_NOTES.md)。Worker真实启动与实现证据随原任务更新；合同冻结不表示产品交付。
