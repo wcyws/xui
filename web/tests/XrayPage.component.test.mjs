@@ -186,8 +186,8 @@ try {
     if (process.env.XUI_INBOUND_COPY_ONLY === '1') {
       const copyDialog=()=>dlg('Copy inbound');
       const openCopy=async()=>{await click('Copy inbound');await select('Local inbound copy source','ib-a');await basicChange('Copied inbound tag','copy-local');await basicChange('Copied inbound port','8443');};
-      const originals=[[()=>openBasic(0),'Submit to local Draft','Edit inbound basic fields'],...others, [async()=>{await click('Copy outbound');await select('Local outbound copy source','ob-a','outbounds');await basicChange('Copied outbound tag','copy-out');},'Copy outbound to local Draft','Copy outbound']];
-      assert.equal(originals.length,21);
+      const originals=[[()=>openBasic(0),'Submit to local Draft','Edit inbound basic fields'],...others, [existing('Existing local FinalMask outbound','Edit outbound FinalMask fields','ov','outbounds'),'Submit VLESS FinalMask to local Draft','Edit outbound VLESS FinalMask fields'], [async()=>{await click('Copy outbound');await select('Local outbound copy source','ob-a','outbounds');await basicChange('Copied outbound tag','copy-out');},'Copy outbound to local Draft','Copy outbound']];
+      assert.equal(originals.length,22);
       const submit=async(label,dialog)=>{assert.equal(dlg(dialog).length,1,label);await act(async()=>dlg(dialog)[0].findAllByType('button').find(e=>e.children.join('')===label).props.onClick());};
       const baseline=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
       const startCalls=calls.length;
@@ -219,11 +219,12 @@ try {
       for(const g of ['inbounds','outbounds']){await openCopy();await edit(g,area(g).props.value);assert.equal(copyDialog().length,0);}
       await openCopy();for(const g of ['core','raw_patch'])await edit(g,area(g).props.value);assert.equal(copyDialog().length,1);await click('Cancel inbound copy');
       for(const label of ['Save Draft','Reload saved Draft','Validate saved Draft','Compile saved Draft']){await openCopy();await click(label);assert.equal(copyDialog().length,0);}
+      deferCompile=true;await openCopy();await act(async()=>{button('Compile saved Draft').props.onClick();});assert.equal(copyDialog().length,0);assert.equal(button('Copy inbound').props.disabled,true);await act(async()=>finishCompile());deferCompile=false;
       await click('Load revision history');await basicChange('Historical revision','original-history');await click('Restore selected Document');await openCopy();await click('Confirm restore');assert.equal(copyDialog().length,0);
       await openCopy();nodes.push({...nodes[0],id:'second-node'});await act(async()=>navigate('/nodes/second-node/xray'));assert.equal(copyDialog().length,0);
       await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));await openCopy();await act(async()=>swapClient(Object.create(restApiClient)));assert.equal(copyDialog().length,0);
       assert.equal(stringify(runtime),runtimeBefore);
-      console.log('Inbound copy Page: PASS (HTTP simulated, 21 reciprocal entries/no-ops, two guards, independent editing, Save retention, text/core/raw/pending/restore/Node/API)');
+      console.log('Inbound copy Page: PASS (HTTP simulated, 22 reciprocal entries/no-ops, two guards, independent editing, Save retention, text/core/raw/pending/restore/Node/API)');
     } else if (process.env.XUI_OUTBOUND_COPY_ONLY === '1') {
       const copyDialog=()=>dlg('Copy outbound');
       const openCopy=async()=>{await click('Copy outbound');await select('Local outbound copy source','ob-a','outbounds');await basicChange('Copied outbound tag','copy-local');};
