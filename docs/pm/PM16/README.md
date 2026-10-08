@@ -6,7 +6,7 @@ integrating `PM16-1926` 直属稳定 `SUPERVISOR`，任务 [#1926](https://githu
 
 现typed provider/两出站consumer已闭合，只复用必要入站Sockopt控件、同级lossless写回和原formsEditKey，将新入口纳入十五原新编辑器含no-op双向失效。VLESS原RAW+REALITY/service_uuid、HY2 endpoint/Auth/TLS/FinalMask及其他arm/xmux/mux保持；无新backend/API/schema/renderer/依赖或凭据UI。PM先提交合同/计划，再从冻结提交分配唯一正式detached Worker，独立完整diff/真实链/材料输入审查与normalproduction亲验、唯一PR/领域catalog/Issue/Worker自然终态验收归档及全资源normal回收。全部目标/PM-owned尾项闭合才delivered，PM原完整树留Supervisor；旧能力/旧大资源不重验解包，accepted不唤醒，独立owner/保全不改。只证明UI/持久/原编译消费，其他advanced/完整VLESS/Relay/WARP/Profile/创建删除复制/平台或网络效果仍后继。
 
-唯一正式 `WORKER-PM16-1926` 已从冻结合同提交实际启动，Sol/high、never/full、非空首turn与assigned detached独立持久列表已核。精确创建/运行配置和理解回执取[#1926](https://github.com/wcyws/xui/issues/1926)/#5及PM `.local/outbound-sockopt-form/worker-{request,result,live-verification}.json`；当前产品仍待Worker实现/随交材料、PM独立验收及全部尾项，启动不计交付。
+唯一正式 `WORKER-PM16-1926` 已交完整产品与八份可运行source/输入/断言。PM独立审完整diff/provider-consumer与材料，亲跑默认normalproduction embedded SPA/14 migrations/新SQLite：两已有出站完整20/HE4/custom6/XFF原Save、同DB/key新Controller/全新profile全部172实际控件回读及按tag原Compile通过。TFO负小数指数number与bool false、uint64最大值、HE显式zero只在输出归一1/4、一次原enum500无产物及同表单显式纠正恢复均通过；16浏览器pure+2shutdown全schema/14表零写、3Save仅目标Draft Document/version/time每次+1，原arms/service身份/BindingA-B非零账本历史及完整compiled/maps/trace保持。typecheck/normalbuild与出入站Sockopt、XHTTP、十五表单工作区组件亲跑通过，HTTP模拟与production分列。完整输入/限制与可运行入口见[独立验收](workers/outbound-sockopt-form.md#pm-独立验收与交付)；精确唯一PR、Worker自然终态accept-fresh archive及全资源normal回收事实只取[#1926](https://github.com/wcyws/xui/issues/1926)/#5，PM原完整树留Supervisor。
 
 ## 已交已有 Hysteria2 出站 FinalMask / QUIC #1924
 

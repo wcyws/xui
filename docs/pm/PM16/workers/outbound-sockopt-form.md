@@ -105,3 +105,25 @@ PM独立完整diff/provider-consumer/材料输入断言和亲验后，必要curr
 19浏览器操作中16纯操作全schema/14表零写，3次Save仅目标Draft document/version/updated_at、每次version+1；另2次正常shutdown全表零写。所有其他Draft/Node/arms/service身份/Client/Binding、两Client非零ledger/watermark、独立A/B quota与历史Task/revision/applied均保留。证据run/worker-01/{summary.json,actual-control-readbacks.json,initial-checks.json,reopen-checks.json,snapshots/,*-response.json}及proof-review.json。两个Controller正常退出0、Chrome关闭，normal polling保持，预备invalid encrypted SSH key在TCP前失败、sentinel零连接，cleanup.json如实披露；不修改production制造证明。
 
 首次真实集成已沿role-mailbox报告 `checkpoint --phase first-integration`。提交序列、完整命令、成功/失败记录、源码快照差异说明与资源入口见delivery.md/attempts.json/source-manifest.json；inventory.jsonl/inventory-summary.json记录任务所有source/run/DB-key/binary/cache/tmp/profile/deps、normal ignored build原路径及rawsymlink/空目录。不借旧DB/cache/binary/PASS；run源码七个可执行/输入文件与随交版本字节同一，非执行README最终完善而原快照保留。仅证明UI/持久/原Compile消费，不证明OS setsockopt、HE竞速/性能、Core运行、Push或Node部署。PM复制完整源码到自身树用新run/pm-01亲验，独立accept/merge/archive与normal保全回收继续由原PM负责。
+
+## PM 独立验收与交付
+
+PM本人独立审固定Worker完整产品/测试/文档diff、九产品路径allowlist、原入站控件必要提取与真实provider-consumer链，以及八份随交source的全部输入/实际控件/全schema全表/完整compiled断言。原ObjectControl/FastOpenField与整个有状态表单主体逐字核同，唯source/只读身份shell改名；未删除业务/fallback/兼容行为，无Go/API/types/依赖/schema/renderer修改。本页冻结合同在Worker证据前未改。正式纯文档已由原Worker机械普通merge且原指令handled回执/实际Git祖先已核。PM以ff-only集成固定提交；source逐份SHA256核同，绝不复制Worker DB/key/binary/cache/profile或其成功当独立证明。
+
+PM在自身assigned根亲跑唯一默认正常入口，退出0：
+
+```sh
+/work/xui/.local/role-mailbox/venv/bin/python .local/outbound-sockopt-form/source/run.py --repo "$PWD" --run-root "$PWD/.local/outbound-sockopt-form/run/pm-01"
+```
+
+`web/build-production.sh`原入口构建嵌入SPA与Controller；14原生产migrations、新SQLite和持久AES SecretCodec key、两个全新正常Controller PID、两全新浏览器profile。两已有出站全部20/HE4/custom6/XFF实际表单经原Submit/Save；同DB/key新Controller/profile回读每目标86个实际input/select/textarea，共172，全部value、action与TFO type逐项inputValue断言，无JSON摘要代替控件。VLESS number TFO输入负小数指数`-1.250e+1`在local保token，原typed float64重开为`-12.5`；HY2 bool false保持类型。HE最大uint64/uint32精确保存与Compile，另显式0在Draft仍0，只有原renderer输出interleave1/maxConcurrentTry4；不回写或实例化absent HE。custom六string/重复项/空成员/顺序与XFF空行/空格/逗号原样。按tag两目标streamSettings.sockopt精确匹配，完整config/json/其他输出/maps/trace替回原sockopt后与baseline完全一致。
+
+同表单显式Set unsupported domainStrategy，原Save后原Compile真实HTTP500 INTERNAL_ERROR且无data/UI产物；原表单显式还原合法string，Save/Compile恢复，无新Web业务validator或生产修补。19浏览器操作中的16 pure及两次正常shutdown均全sqlite_master/schema/14表列行零写；3次Save仅目标Draft Document/version/updated_at，每次version+1/time变，原created_at/applied/其他Node-Draft、protocol arms/internal service_uuid、两Client/Binding/非零ledger-watermark、独立A/B quota政策与历史Task/revision完全保持。
+
+预备输入仅合法已有endpoint/Auth/TLS、VLESS RAW+REALITY内部service_uuid与相关实际transport/security Kind、Node/Core/API、managed入站/身份Binding/非零账本历史；不交付创建/凭据/Relay能力。normal polling保持；预备invalid encrypted SSH private key在TCP前失败，loopback sentinel零连接如实披露，不作SSH/网络验收。两个Controller正常退出0/0、Chrome context正常关闭，完整DB/key/输入响应/截图/source snapshot/所有logs均保留本地，私密值不进入GitHub。
+
+PM亲跑`npm --prefix web run typecheck`及从web逐个执行`node tests/{OutboundSockoptEditor,InboundSockoptEditor,InboundXHTTPEditor,XrayPage}.component.test.mjs`通过；production默认normalbuild已通过。公共组件的完整表示/presence/token/稳定列表/坏shape/取消no-op及十五表单双向no-op、旧生成/target/text/NodeAPI/pending/Save失败保local/重读恢复均以HTTP模拟证明，和上述production材料分列。不重验旧SQL500/TLS/Auth/Core/SSH/VM/网络矩阵，不解包核旧大资源或唤醒accepted。
+
+PM材料根`.local/outbound-sockopt-form/`的`independent-review.json`、`pm-proof-review.json`、`pm-component-checks.json`、`run/pm-01/{summary.json,cleanup.json,actual-control-readbacks.json,initial-checks.json,reopen-checks.json,snapshots/}`与八文件source保存完整可运行证据，normal ignored build原路径纳入inventory。唯一产品/必要current/catalog同PR；精确head/merge SHA、Issue/#5、Worker最新自然final/completed/error=null/空队列→accept→再次fresh精确archive与root原cwd archived读回、完整Worker树所有成功失败/ignored/rawsymlink/空目录及Gitadmin/fullhistory逐项保全后normal无force回收，事实只在#1926/#5与PM终包记录。PM原完整树留Supervisor保全回收，不为生命周期尾SHA另开文档PR。
+
+本题只证明UI/持久/原Compiler消费；OS setsockopt、HE竞速/性能、Core运行、Push、Node部署及其他协议Sockopt/Mux/XUDP/完整VLESS/Relay/WARP/Profile/创建删除复制仍在既定边界外。local lossless和原typed零值/unknown剔除/TFO规范化按合同区分，既有Go调用边/provider/永久ownership与独立1919/1882/指定保全未改。
