@@ -184,4 +184,4 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 原 Basic 已有 VLESS 协议参数 consumer #1953
 
-[#1953](inbound-vless-protocol-form.md)复用当前 texts.inbounds/outbounds→原 Basic 已有目标/四基础字段+decryption/flow→同一 editGroup/formsEditKey→原 Save/同 DB-key 新 Controller/new browser 两实际控件回读→原 Compile。仅目标普通 protocol_config 两 string Keep/Set/Unset，不 trim/seed/清 unknown/null，非对象组不可编辑但原基础可用，敏感输入隐藏；相关原文本/目标/pending/Node/API/重读恢复/no-op Submit/两生成 guard 直接复用。真实中心 Client/Binding 决定 UUID/stat/CoreEmail/maps，flow用于每个实际绑定用户，不进 Document 第二身份源。原 Compile 只读保存值、空值由 renderer 省略，不证明全部 Core 取值合法；完整输入/随交 source/PM 亲验与全表最小边界见本题任务，无原 workspace 历史证明扩展或网络 Push 声明。
+[#1953](inbound-vless-protocol-form.md#pm-独立验收与交付)复用当前 texts.inbounds/outbounds→原 Basic 已有目标/四基础字段+decryption/flow→同一 editGroup/formsEditKey→原 Save/同 DB-key 新 Controller/new browser 两实际控件回读→原 Compile。仅目标普通 protocol_config 两 string Keep/Set/Unset，不 trim/seed/清 unknown/null，非对象组不可编辑但原基础可用，敏感输入隐藏；相关原文本/目标/pending/Node/API/重读恢复/no-op Submit/两生成 guard 直接复用。真实中心 Client/Binding 决定 UUID/stat/CoreEmail/maps，flow用于每个实际绑定用户，不进 Document 第二身份源。原 Compile 只读保存值、空值由 renderer 省略，不证明全部 Core 取值合法；完整输入/随交 source/PM 亲验与全表最小边界见本题任务，无原 workspace 历史证明扩展或网络 Push 声明。

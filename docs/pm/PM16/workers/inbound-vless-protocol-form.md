@@ -96,3 +96,24 @@ Zcode 本轮 fresh 四公开队列空；两字段/原 Basic/同 local/Save/中�
 20 browser stages 中 16 pure 全 schema/14 表零写，4 Save 各只改目标 Document/version/update time 且 version 精确 +1；两个正常 shutdown 另各全表零写。created/applied/原身份四 Binding/独立非零 A-B 政策与贡献水位及 cycle/lifetime 历史/其他 NodeDraft/Task/revision 全行保持。实际 HTTP/Compile/输入/expected/全表 checks/实际控件回读/source-build hashes 与进程退出结果均在成功 run；两个 Controller 正常 exit0、sentinel 零 TCP。normal polling 保持，encrypted invalid prepared SSH key 是隔离前提，不是通用网络结论。
 
 仅证明 UI/local/中心持久/原 Compile 消费；local token 保真、typed DB 规范化与 renderer 空值省略分别说明，不称完整协议/组合/Core 支持性/网络 SSH-Push/节点应用或 C12-F01。本人无获准未完债、无业务代码删除，PM-owned current/catalog/PR/独立验收合并与生命周期尾项由 PM 原链继续。必要 source/真实输入结果留本人 local；可重建 DB/key/binary/cache/profile 和重复 source 正常清理，交付/保留入口见本人 local `DELIVERY.md`。
+
+
+## PM 独立验收与交付
+
+integrating `PM16-1953` 本人独立审 Worker 四笔完整 diff 与全部实际 provider/consumer，集成后 product/test head `df92f633b3203806927a234cab82b464aef723fc`。只改两份 Basic 产品文件/两公共组件测试；原 XrayPage/共享字段/Go/API/schema/依赖/身份只读，原四字段和 HY2 保持。本人已独立运行 Basic/XrayPage/typecheck，最后未保存 local VLESS 从原 Basic 编辑的新增公共用例也通过。HTTP 模拟仅证明 local/Save 失败保输入与原 lifetime/no-op/生成 guard，不冒称生产持久。
+
+本人完整读随交 README/run.py/snapshot.py/browser.mjs/form-input.json/expected.json、实际生成 seed.go及已核固定 parent runner/全表 oracle；逐文件 hash核实际 Worker执行source和稳定 parent一致。expected literal独立于 authored input/新产品 helper，完整 UI local 先与原 Document+独立 expected比对，才用原 typed decoder规范化存储期望；seed/normalize不写本题成功目标编辑。准备已有 VLESS/HY2、两真实 GlobalClient/四 Binding、独立非零 A-B 政策/贡献水位和 cycle/lifetime 历史、其他 Draft/Task/revision/applied及内部出站 service_uuid明确单列；normalpolling保留，encrypted invalid SSH key/sentinel是隔离前提。
+
+本人在 assigned 新 `run/pm-01` 亲跑默认 unchanged `web/build-production.sh`，正常嵌入 SPA/14 migrations/新 SQLite与持久key、两个 normal Controller和两个 fresh browser/profile全部通过，构建和两进程正常 exit0。原 Basic实际四基础字段+两协议控件共同 Submit/原 Save；同 DB/key新 Controller/new browser从六 actual value控件回读一致，decryption显式切 Set回读后 Cancel，隐藏摘要/password保持。完整十二字段 Compile产物与保存前 baseline逐项比较，目标协议和明确 tag/listen/port/default路由及唯一 reachability finding允许派生变化；两真实UUID/CoreEmail/stat/identity-outbound maps与trace、旧 HY2/其他完整 config-json保持。unsaved Compile仍等于旧产物。
+
+原 Basic显式 Set flow空 string再 Save/Compile，每个实际 client.flow省略；唯一 negative flow:null由原 JSON编辑器明确输入（string控件不能写null，不作为成功表单编辑证明），Save后原 Compile500/INTERNAL_ERROR/无产物；同 Basic flow Unset/Save恢复与空flow完整产物相同。local token/presence保真由公共组件证明，typed DB规范化和renderer省略分别说明，不称XUI Compile已校验Core支持性。
+
+本人复用并独立复核20 browser阶段的全部schema/14表快照：16 pure零写，4 Save只目标 Document/version/update time且version各+1；另两正常shutdown全表零写。created/applied/原身份与四 Binding/独立非零 A-B政策账本历史/其他NodeDraft-Node/Task/revision所有行保持。完整输入/HTTP/Compile/实际控件/全表 checks/source-build hashes/exit与cleanup保留；无Core/网络/SSH-Push/完整协议组合/C12-F01声明，无获准未完债或业务删除。
+
+本人证据入口：
+
+- [可运行source/README](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/source/README.md)，项目venv Python `source/run.py --repo "$PWD" --run-root "$PWD/.local/inbound-vless-protocol-form/run/pm-01"`；重跑须选新的run-root。六份canonical source仅保一份。
+- [PM生产实际结果](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/run/pm-01/summary.json)、[独立判断](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/pm/production-review.json)、[完整source输入审查](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/pm/source-review.json)。
+- [Worker必要最终材料](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/worker-evidence/DELIVERY.md)、[原实际运行结果](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/worker-evidence/run/worker-04/summary.json)、[源与保全路由](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/worker-evidence/SOURCE_ROUTE.json)。原Worker路径在正常干净树回收后沿此入口读取，不另备份全树/ignored/Gitadmin/历史。
+
+产品及必要current/catalog同 [唯一PR #1954](https://github.com/wcyws/xui/pull/1954)。最终exact head/merge、Issue/#5、Worker自然completed/error=null→close/fresh精确archive及Git/必要资源收口只取原任务Issue/消息箱终包；不在产品commit预写未来终态或为最终SHA另建文档PR。全部PM-owned尾项完成才delivered并立即自然final，PM原树/本地分支留Supervisor。

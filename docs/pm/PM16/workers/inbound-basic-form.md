@@ -78,4 +78,4 @@ PM实际独立终验 PASS：正常 `web/build-production.sh` 构建Controller并
 
 ## 原 Basic 的 VLESS 协议参数 consumer #1953
 
-[#1953](inbound-vless-protocol-form.md)在原目标/打开/取消/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local。普通 protocol_config 两 string Keep/Set/Unset/敏感摘要与 password 复用现控件，非对象/absent 保原 JSON且原基础仍可用，Hysteria2 保持；原 editGroup/formsEditKey/相关目标文本与两生成 guard 沿用。原 Save/同 DB-key 新 Controller/new browser 两实际控件回读/原 Compile 投影真实中心身份，flow用于实际绑定用户，UUID/stat/Binding/A-B历史保持；原 renderer 省略空值且 Compile 不校验全部 Core 取值。完整本题材料/独立验收与剩余边界取新任务，原 #1855 四字段/网络证明不扩，不恢复本旧任务的完整资源备份指令。
+[#1953](inbound-vless-protocol-form.md#pm-独立验收与交付)在原目标/打开/取消/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local。普通 protocol_config 两 string Keep/Set/Unset/敏感摘要与 password 复用现控件，非对象/absent 保原 JSON且原基础仍可用，Hysteria2 保持；原 editGroup/formsEditKey/相关目标文本与两生成 guard 沿用。原 Save/同 DB-key 新 Controller/new browser 两实际控件回读/原 Compile 投影真实中心身份，flow用于实际绑定用户，UUID/stat/Binding/A-B历史保持；原 renderer 省略空值且 Compile 不校验全部 Core 取值。完整本题材料/独立验收与剩余边界取新任务，原 #1855 四字段/网络证明不扩，不恢复本旧任务的完整资源备份指令。
