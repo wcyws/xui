@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timezone
 from contextlib import contextmanager
 
-from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
+from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived, require_inactive
 import events
 
 
@@ -406,6 +406,15 @@ class Store:
             require_unarchived(rpc, role["thread_id"], role["cwd"])
             if info["cwd"] != role["cwd"]:
                 raise ValueError("Registered cwd differs from original thread")
+            if info["runtime"]["type"] == "notLoaded":
+                resume = {"threadId": role["thread_id"], "excludeTurns": True}
+                if model:
+                    resume["model"] = model
+                if effort:
+                    resume["config"] = {"model_reasoning_effort": effort}
+                rpc.call("thread/resume", resume)
+                # Resume may consume queued input and start a turn immediately.
+                info = snapshot(rpc, role["thread_id"])
             latest = info["turn"]
             running = latest and latest["status"] == "inProgress"
             if running and ((model and model != info["model"]) or (effort and effort != info["effort"])):
@@ -414,13 +423,6 @@ class Store:
                 raise ValueError("Original thread reports systemError; inspect it")
             if info["runtime"]["type"] == "active" and not running:
                 raise ValueError("Runtime and latest turn disagree; inspect original state")
-            if info["runtime"]["type"] == "notLoaded":
-                resume = {"threadId": role["thread_id"], "excludeTurns": True}
-                if model:
-                    resume["model"] = model
-                if effort:
-                    resume["config"] = {"model_reasoning_effort": effort}
-                rpc.call("thread/resume", resume)
             params = {"threadId": role["thread_id"], "input": [
                 {"type": "text", "text": self.guide(recipient, key) + "\n指令正文：\n" + body}]}
             method = "turn/steer" if running else "turn/start"
@@ -519,13 +521,17 @@ class Store:
         package = self.one("SELECT * FROM messages WHERE id=? AND sender=? AND recipient=? AND kind='delivered'",
                            (delivery, role, manager))
         latest = self.one("SELECT MAX(id) AS id FROM messages WHERE sender=? AND kind='delivered'", (role,))
-        if record["state"] != "delivered" or latest["id"] != package["id"]:
+        if latest["id"] != package["id"] or record["state"] not in ("delivered", "accepted"):
             raise ValueError("Accept only the current delivery after reviewing its evidence")
-        with self.db:
-            self.db.execute("UPDATE roles SET state='accepted',updated_at=? WHERE id=?", (now(), role))
-            self.db.execute(
-                "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? WHERE id=?",
-                (now(), self.role(manager)["thread_id"], evidence, delivery))
+        if record["state"] == "accepted":
+            if package["handling_note"] != evidence:
+                raise ValueError("Retry cleanup with the original acceptance evidence")
+        else:
+            with self.db:
+                self.db.execute("UPDATE roles SET state='accepted',updated_at=? WHERE id=?", (now(), role))
+                self.db.execute(
+                    "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? WHERE id=?",
+                    (now(), self.role(manager)["thread_id"], evidence, delivery))
         events.cancel_tree(self, role, rpc)
         if not events.pending(self, manager):
             events.cancel_notifications(self, manager, rpc)
@@ -543,9 +549,7 @@ class Store:
             return {'previous_thread': record['thread_id'], 'role': record}
         if self.db.execute('SELECT 1 FROM roles WHERE thread_id=?', (thread_id,)).fetchone():
             raise ValueError('Successor thread is already bound to a role')
-        previous = snapshot(rpc, record['thread_id'])
-        if previous['runtime']['type'] == 'active' or (previous['turn'] or {}).get('status') == 'inProgress':
-            raise ValueError('Wait for the original turn to end before takeover; do not overlap task executors')
+        previous = require_inactive(rpc, record['thread_id'], 'takeover')
         if (previous['turn'] or {}).get('status') == 'interrupted':
             with self.db:
                 self.db.execute('UPDATE roles SET paused=1,pause_reason=? WHERE id=? AND paused=0',
@@ -556,6 +560,7 @@ class Store:
         # An archived old thread with pending input must be explicitly unarchived
         # (without resume) for cleanup. A failure must leave the binding unchanged.
         events.cancel_notifications(self, role, rpc, old_thread=record["thread_id"])
+        require_inactive(rpc, record['thread_id'], 'takeover')
         with self.db:
             self.db.execute("UPDATE roles SET thread_id=?,cwd=?,updated_at=? WHERE id=?",
                             (info["id"], info["cwd"], now(), role))
@@ -697,15 +702,14 @@ def main():
                 if args.method in ("thread/archive", "turn/interrupt") and store:
                     with store.lock():
                         if args.method == 'thread/archive':
-                            live = snapshot(rpc, params['threadId'])
-                            if (live['runtime']['type'] == 'active' or
-                                    (live['turn'] or {}).get('status') == 'inProgress'):
-                                raise ValueError('Wait for the original turn to end before archive; archive interrupts active native turns')
+                            require_inactive(rpc, params['threadId'], 'archive')
                         row = store.db.execute("SELECT * FROM roles WHERE thread_id=?", (params["threadId"],)).fetchone()
                         if row:
                             current = os.environ.get("CODEX_THREAD_ID")
                             manager = row["id"] if not current or current == row["thread_id"] else row["parent"]
                             events.pause(store, row["id"], manager, args.method, rpc)
+                            if args.method == 'thread/archive':
+                                require_inactive(rpc, params['threadId'], 'archive')
                         result = rpc.call(args.method, params)
                 else:
                     if args.runtime_thread and params.get('threadId', args.runtime_thread) != args.runtime_thread:

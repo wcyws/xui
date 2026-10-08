@@ -153,6 +153,13 @@ def snapshot(rpc, thread_id):
     }
 
 
+def require_inactive(rpc, thread_id, action):
+    info = snapshot(rpc, thread_id)
+    if info['runtime']['type'] == 'active' or (info['turn'] or {}).get('status') == 'inProgress':
+        raise ValueError('Wait for the original turn to end before ' + action)
+    return info
+
+
 def require_unarchived(rpc, thread_id, cwd):
     rpc = rpc.for_thread(thread_id)
     cursor = None

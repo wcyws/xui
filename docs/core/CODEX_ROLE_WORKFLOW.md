@@ -118,7 +118,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 ```
 
 PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
-未加载先 `thread/resume(excludeTurns=true)`。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
+未加载先 `thread/resume(excludeTurns=true)`，随后重新读取runtime/最新turn，再决定start或steer；resume可能消费已有队列，不能复用恢复前的空闲状态。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
 已验收或归档任务不自动重启，同一指令 ID 永不重发。每次RPC调用最多等待30秒，无关通知不延长期限；超时不自动重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
 暂停任务先按下方“暂停与恢复”处理原授权，`send`不绕过本Role或上级链的本地暂停/accepted门槛。
 
@@ -137,8 +137,9 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 `status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录和其他命令的原字段保留，status消费者使用以上分组。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
-重要report先落盘，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
+重要report先落盘，提交前完成资格核验，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
 同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者；重要报告的phase变化视为新事件，即使摘要和证据路径相同。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
+提交前读取失败不登记未知提交；queue/add明确拒绝记rejected，原消息保留待下次正常check/push投递。已提交但回包不明，或提交成功后resume失败，继续核原请求，不能当未发送另投。
 定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示已无pending或已消费，不能据此宣称撤回了turn。
 
 收到原生提醒，先执行：
@@ -176,7 +177,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 ### 暂停与恢复
 
-暂停本人或直属下级时先保存明确标记和原因，再清除该Role及其所属链尚未执行的本集成提醒；业务消息、指令和回执保留，不删除用户自己的队列输入。父级暂停由链继承，不需要把每个下级的本地标记改写一遍：
+暂停本人或直属下级时先保存明确标记和原因，再清除该Role及其所属链尚未执行的本集成提醒；业务消息、指令和回执保留，不删除用户自己的队列输入。已消费提醒所关联的未处理事项也解除旧投递关联，获准恢复且原生状态允许后由正常check/push接续；已处理事项不重放。父级暂停由链继承，不需要把每个下级的本地标记改写一遍：
 
 ```sh
 "$RM" pause --from SUPERVISOR --role PM04-1411 --reason '本任务明确暂停原因'
@@ -229,8 +230,8 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 ```
 
 PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
-`accept`清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。
-按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒；当前绑定及已换绑前任都核runtime与最新turn，任一仍活动即拒绝归档，不借archive隐式中断。
+`accept`清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。验收已登记但清理失败时，核原结果后以同一delivery和验收证据重调accept，仅完成余下清理，不改验收记录或重开任务。
+按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒；当前绑定及已换绑前任都核runtime与最新turn，当前绑定清理队列后再核一次；任一仍活动即拒绝归档，不借archive隐式中断。
 必要中断仍用`rpc turn/interrupt`的threadId/turnId，由本Role管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。
 确需恢复归档可见性时由管理者显式`rpc thread/unarchive`；不会因此启动新turn或解除暂停。
@@ -275,7 +276,7 @@ Supervisor同账号自动交接由继任完成来源/理解核验后，自动核
 "$RM" outbox --role WORKER_TASK
 ```
 
-`takeover`拒绝仍active/inProgress的前任，不中断它；旧任interrupted时先登记暂停并清继承链提醒，再换绑，继任仍held。旧额度失败可接手但不改写成completed。工具清旧thread本集成残留提醒后只换thread/cwd，保留Role、parent、目标、合同、暂停和业务记录；符合门槛的待处理事项投递新绑定。它不创建、迁移或归档下级；同级交接下级绑定不变，整链账号迁移才逐层处理。
+`takeover`在清旧提醒前后均核前任，仍active/inProgress则拒绝换绑，不中断它；旧任interrupted时先登记暂停并清继承链提醒，再换绑，继任仍held。旧额度失败可接手但不改写成completed。工具清旧thread本集成残留提醒后只换thread/cwd，保留Role、parent、目标、合同、暂停和业务记录；符合门槛的待处理事项投递新绑定。它不创建、迁移或归档下级；同级交接下级绑定不变，整链账号迁移才逐层处理。
 
 `instructions`只供当前Role读取发给自己的原指令全文、原接收thread、传输状态及回执，包括前任未完成请求；查询不重投、不改回执。新任不得ack前任收到的指令。原请求结果未明由直接上级按原ID `reconcile`，找不到仍保留unknown；结合实际成果确定剩余项，必要时以新指令ID表达剩余工作，不重放已执行部分。上级自身换任后，原outbox和下级尚未处理的消息仍由原Role标识承接。
 
