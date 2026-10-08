@@ -868,6 +868,57 @@ try {
   savedBasicVersion = Number(stored.draft_version);
   console.log('Outbound Sockopt -> original local/Save failure retention, fifteen forms reciprocal no-op, generation/text/pending/reload/restore: PASS (HTTP simulated)');
 
+  const muxDlg = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound Mux fields');
+  const openMux = async () => {
+    const index = parse(area('outbounds').props.value).findIndex(row => row.id === 'hy2-existing');
+    await basicChange('Existing local Mux outbound', String(index)); await click('Edit outbound Mux fields');
+  };
+  const muxChange = (name, value) => changeInDialog('Edit outbound Mux fields', name, value);
+  const muxSet = async value => { await muxChange('mux action','use'); await muxChange('concurrency action','set'); await muxChange('concurrency value',value); };
+  const beforeMux = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group => [group,area(group).props.value]));
+  await openMux(); await muxSet('123'); await click('Cancel Mux edit'); assert.equal(area('outbounds').props.value,beforeMux.outbounds);
+  await click('Validate saved Draft'); await click('Compile saved Draft'); await click('Compare saved Draft with last confirmed applied revision');
+  await openMux(); await muxSet('-32768'); const muxCalls = calls.length; await click('Submit Mux to local Draft'); assert.equal(calls.length,muxCalls);
+  assert.equal(renderer.root.findAll(e => ['Compiled Draft preview','Draft versus applied revision','Saved Draft validation'].includes(e.props['aria-label'])).length,0);
+  const submittedMux = area('outbounds').props.value, expectedMux = parse(beforeMux.outbounds);
+  expectedMux.find(row => row.id === 'hy2-existing').mux = {...expectedMux.find(row => row.id === 'hy2-existing').mux,concurrency:parse('-32768')};
+  assert.deepEqual(parse(submittedMux),expectedMux);
+  for(const group of ['inbounds','core','raw_patch'])assert.equal(area(group).props.value,beforeMux[group]);
+  failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,submittedMux);assert.deepEqual(stored.document.outbounds,parse(beforeMux.outbounds));
+  failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  const beforeMuxNoops=calls.length;
+  const muxOriginals=[...originalForms,
+    [openWireGuard,'Submit WireGuard to local Draft','Edit outbound WireGuard fields'],
+    [openOutboundHY,'Submit Hysteria2 to local Draft','Edit outbound Hysteria2 fields'],
+    [openOutboundTLS,'Submit Hysteria2 TLS to local Draft','Edit outbound Hysteria2 TLS fields'],
+    [openOutboundFM,'Submit Hysteria2 FinalMask to local Draft','Edit outbound Hysteria2 FinalMask fields'],
+    [openOutboundSO,'Submit Sockopt to local Draft','Edit outbound Sockopt fields']];
+  assert.equal(muxOriginals.length,15);
+  for(const [openOriginal,submitLabel,dialogLabel] of muxOriginals){
+    await openMux();await muxSet('222');await openOriginal();
+    const originalDlg=renderer.root.find(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel);
+    await act(async()=>originalDlg.findAllByType('button').find(e=>e.children.join('')===submitLabel).props.onClick());
+    assert.equal(muxDlg().length,0,`${submitLabel} no-op invalidates Mux`);
+    await openOriginal();await openMux();await click('Submit Mux to local Draft');
+    assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,`Mux no-op invalidates ${dialogLabel}`);
+    assert.equal(area('outbounds').props.value,submittedMux);
+  }
+  assert.equal(calls.length,beforeMuxNoops,'no-op forms send no HTTP');
+  for(const [deferName,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(deferName==='pair')deferPair=true;else deferShortID=true;
+    await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openMux();await click('Submit Mux to local Draft');assert.equal(request.signal.aborted,true);
+    await act(async()=>request.resolve());if(deferName==='pair')deferPair=false;else deferShortID=false;
+  }
+  assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);
+  for(const group of ['inbounds','outbounds']){await openMux();await muxSet('333');await edit(group,area(group).props.value);assert.equal(muxDlg().length,0);}
+  await openMux();await edit('core',area('core').props.value);await edit('raw_patch',area('raw_patch').props.value);assert.equal(muxDlg().length,1);await click('Cancel Mux edit');
+  for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']){await openMux();await muxSet('444');await click(action);assert.equal(muxDlg().length,0);}
+  await openMux();await click('Restore selected Document');await click('Confirm restore');assert.equal(muxDlg().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('Mux -> local/Save failure retention, all sixteen forms reciprocal no-op, both stale generators, text/pending/reload/restore: PASS (HTTP simulated)');
+
+
 
 
 
@@ -1006,6 +1057,7 @@ try {
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-node-outbound-tls');
   await openOutboundFM();await outboundFMSet('stale-node-outbound-finalmask');
   await openOutboundSO(); await outboundSOSet('123');
+  await openMux(); await muxSet('123');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -1018,7 +1070,7 @@ try {
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
   assert.equal(wireGuardDialog().length, 0);
-  assert.equal(outboundSODlg().length,0);
+  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);
   assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
@@ -1034,6 +1086,7 @@ try {
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-pending-outbound-tls');
   await openOutboundFM();await outboundFMSet('stale-pending-outbound-finalmask');
   await openOutboundSO(); await outboundSOSet('456');
+  await openMux(); await muxSet('456');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -1048,6 +1101,7 @@ try {
   assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local Hysteria2 FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
+  assert.equal(basicControl('Existing local Mux outbound').props.disabled,true); assert.equal(muxDlg().length,0);
   assert.equal(basicControl('Existing local Sockopt outbound').props.disabled,true);assert.equal(outboundSODlg().length,0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
   assert.equal(basicControl('Existing local FinalMask inbound').props.disabled,true);assert.equal(finalMaskDialog().length,0);
@@ -1080,6 +1134,7 @@ try {
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-api-outbound-tls');
   await openOutboundFM();await outboundFMSet('stale-api-outbound-finalmask');
   await openOutboundSO(); await outboundSOSet('789');
+  await openMux(); await muxSet('789');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -1094,7 +1149,7 @@ try {
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
-  assert.equal(outboundSODlg().length,0);
+  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
   assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
