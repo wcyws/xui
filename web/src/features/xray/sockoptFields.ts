@@ -30,9 +30,9 @@ export const xffField: FieldDefinition = { name: 'trustedXForwardedFor', kind: '
 export type CustomSockoptEdit = { key: number; original: Row; edits: FieldEdits };
 export type FastOpenEdit = { action: 'keep' | 'set' | 'unset'; type: 'boolean' | 'number'; booleanText: string; numberText: string };
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
-export const readSockoptInbounds = readXHTTPInbounds;
+export const readSockoptInbounds: (text: string) => SockoptInbound[] = readXHTTPInbounds;
 export function readSockoptObject(inbound: SockoptInbound) {
-  if (!inbound || !['vless', 'hysteria2'].includes(inbound.protocol)) throw new Error('Select an existing VLESS or Hysteria2 inbound.');
+  if (!inbound || !['vless', 'hysteria2'].includes(inbound.protocol)) throw new Error('Select an existing VLESS or Hysteria2.');
   if (inbound.sockopt != null && !isObject(inbound.sockopt)) throw new Error('Selected sockopt must be an object, absent or null.');
   const sockopt = (inbound.sockopt ?? {}) as Row;
   if (sockopt.happyEyeballs != null && !isObject(sockopt.happyEyeballs)) throw new Error('happyEyeballs must be an object, absent or null.');
@@ -70,9 +70,14 @@ function removeValue(object: Row, name: string) {
 }
 export function submitSockoptFields(text: string, index: number, action: ObjectAction, edits: FieldEdits, fastOpen: FastOpenEdit,
   heAction: ObjectAction, heEdits: FieldEdits, customAction: ObjectAction, entries: CustomSockoptEdit[]) {
-  const inbounds = readSockoptInbounds(text), inbound = inbounds[index], original = readSockoptObject(inbound);
-  if (action === 'keep') return text;
-  if (action === 'unset') return removeValue(inbound, 'sockopt') ? stringify(inbounds, null, 2)! : text;
+  const inbounds = readSockoptInbounds(text);
+  return applySockoptFields(inbounds[index], action, edits, fastOpen, heAction, heEdits, customAction, entries) ? stringify(inbounds, null, 2)! : text;
+}
+export function applySockoptFields(inbound: SockoptInbound, action: ObjectAction, edits: FieldEdits, fastOpen: FastOpenEdit,
+  heAction: ObjectAction, heEdits: FieldEdits, customAction: ObjectAction, entries: CustomSockoptEdit[]) {
+  const original = readSockoptObject(inbound);
+  if (action === 'keep') return false;
+  if (action === 'unset') return removeValue(inbound, 'sockopt');
   const sockopt = { ...original };
   applyFields(sockopt, [...sockoptScalars, xffField], edits);
   if (fastOpen.action === 'set') writeValue(sockopt, 'tcpFastOpen', fastOpenValue(fastOpen));
@@ -86,5 +91,5 @@ export function submitSockoptFields(text: string, index: number, action: ObjectA
   else if (customAction === 'use') writeValue(sockopt, 'customSockopt', entries.map((entry) => {
     const value = { ...entry.original }; applyFields(value, customSockoptFields, entry.edits); return value;
   }));
-  return writeValue(inbound, 'sockopt', sockopt) ? stringify(inbounds, null, 2)! : text;
+  return writeValue(inbound, 'sockopt', sockopt);
 }
