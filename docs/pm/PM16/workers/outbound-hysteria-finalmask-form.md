@@ -68,3 +68,11 @@ PM独立完整diff/真实provider-consumer/材料输入断言后，在自身集�
 先做公共组件/真实页面新 nested 入口、完整字段、任意 JSON/大数/presence、稳定列表/Cancel-noop/相关 shape、十四原新编辑器含 no-op 双向失效/旧异步生成隔离、正常 typecheck/build/实际受影响测试。原未改控件按旧证据复用。每次验证完成小步 commit，首次真实集成 checkpoint 后继续；完整合同/source/清单才 report delivered（exact head/提交序列/可运行命令/实际结果/限制）并自然 final，不长期等待批准。
 
 完整材料清单涵盖自己本题所有 source/run/DB-key/binary/cache/TMP/profile/deps/成功失败/ignored/raw symlink，path/type/mode/size/digest/rawlink 与原路径映射；PM 检查后保全全树及 Git admin/full HEAD history，再正常回收干净 detached Worker 树。唯一产品分支/Git 按 GITHUB 回收，PM 原树交 Supervisor，资源与清单保留入口，无 force/共享根/旧保全回收。Zcode 本轮四公开队列空，同源 nested 编辑/失效/真实保存是内聚结果，无更便宜可独立包，不拆 fixture/mock 填队列。
+
+## PM 独立验收与交付
+
+PM 已独立完整审产品 diff/provider-consumer/八文件 source 与真实输入断言，并在自身树亲跑正常 production embedded SPA/14 migrations/新 SQLite：3 TCP+7 UDP/任意 opaque JSON、QUIC14/3 typed range+interval 全输入原 Save，同 DB/key 新 Controller/新浏览器 profile 的41个实际输入回读和按 tag 原 Compile通过；原非法 congestion HTTP500 INTERNAL_ERROR/无产物，同表单显式纠正 Save/Compile恢复。12 browser pure+2 shutdown 全 schema/14表零写、3 Save仅目标 Draft Document/version/time每次+1，原身份 Binding/A-B非零账本历史和其他字段保持。十四表单双向 no-op/生成隔离由公共组件 HTTP 模拟证明，typecheck/正常 build与新旧 FinalMask/工作区组件均亲跑通过。
+
+PM 的新 run/pm-01 使用默认原 web/build-production.sh、真实生产 migrations/repositories/services、独立 SQLite/持久 SecretCodec key和两正常 Controller进程；逐个 inputValue验证3TCP+7UDP type/settings、13 QUIC scalar和 nested udpHop的3 range/2 interval端点。精确整数包含9007199254740993123、uint64最大18446744073709551615及 signed stream9007199254740993126；完整 compiled config/json及其他输出/maps/trace仅选中 streamSettings.finalmask差异。原endpoint/Auth/TLS/sockopt/xmux/mux、其他出站和Document组、CreatedAt/applied/身份Bindings/两层策略账本/非零traffic及历史Task-revision保持。两Controller正常exit0、profiles关闭，normalpolling不改；预备invalid加密SSH key在解析前提下sentinel零TCP连接，不计SSH/部署。
+
+八文件 source/README/输入/命令与所有原失败尝试、实际读回/HTTP/全表快照在各 assigned `.local/outbound-hysteria-finalmask/`；PM已核 source与所交inventory/source.tar同字节并复制相对入口亲跑，Worker完整21027资源记录与私有整树tar逐项mode/size/digest/rawsymlink复核。产品/领域/current/两catalog行同唯一PR，精确提交、合并、Worker自然final→accept→fresh archive/root原cwd读回及全部Git/资源终态只取[#1924](https://github.com/wcyws/xui/issues/1924)/[#5](https://github.com/wcyws/xui/issues/5)，PM原树由Supervisor保全回收。只交UI/持久/原编译消费；原Auth/TLS/accepted及旧SQL500/pin/SSH/VM矩阵复用不重验，不计mask/拥塞/UDP Hop网络效果/Core运行/Push/Node部署。

@@ -6,7 +6,7 @@ integrating `PM16-1924` 直属稳定 `SUPERVISOR`，任务 [#1924](https://githu
 
 provider 已闭合，复用完整入站 FinalMask/lossless/formsEditKey，仅补原 outbounds nested consumer，不改 backend/API/renderer。PM 管理唯一正式 detached Worker，独立完整 diff/链路/材料审查、正常 production 亲验、唯一产品/必要 current/catalog PR 与全部子链/Git/资源收口；全部 PM-owned 尾项完成才 delivered，原 PM 树留 Supervisor。旧 Auth/TLS/全部已交能力与完整资源按边界复用，accepted 不唤醒，不扩网络效果/其他 advanced/协议/Relay/WARP/Profile/创建删除复制或独立1919/1918治理，永久 owner/指定保全保持。
 
-唯一正式 `WORKER-PM16-1924` 已从冻结合同提交实际启动，Sol/high、never/full、非空首 turn 与 assigned 独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1924#issuecomment-6052919099)保存精确配置/版本及材料入口。当前为实现阶段，创建不作产品交付或验收。
+唯一正式 `WORKER-PM16-1924` 已从冻结合同提交实际启动，Sol/high、never/full、非空首 turn 与 assigned 独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1924#issuecomment-6052919099)保存精确配置/版本及材料入口。PM 已独立完整审产品 diff/provider-consumer/八文件 source 与真实输入断言，并在自身树亲跑正常 production embedded SPA/14 migrations/新 SQLite：3 TCP+7 UDP/任意 opaque JSON、QUIC14/3 typed range+interval 全输入原 Save，同 DB/key 新 Controller/新浏览器 profile 的41个实际输入回读和按 tag 原 Compile通过；原非法 congestion HTTP500 INTERNAL_ERROR/无产物，同表单显式纠正 Save/Compile恢复。12 browser pure+2 shutdown 全 schema/14表零写、3 Save仅目标 Draft Document/version/time每次+1，原身份 Binding/A-B非零账本历史和其他字段保持。十四表单双向 no-op/生成隔离由公共组件 HTTP 模拟证明，typecheck/正常 build与新旧 FinalMask/工作区组件均亲跑通过。 完整准备、限制和可运行入口见[独立验收](workers/outbound-hysteria-finalmask-form.md#pm-独立验收与交付)；精确唯一 PR/Role/Git/全资源终态只取 #1924/#5。
 
 ## 已交已有 Hysteria2 出站客户端 TLS #1922
 
