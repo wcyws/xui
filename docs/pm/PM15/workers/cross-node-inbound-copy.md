@@ -128,3 +128,9 @@ Reference：[PM实读与取舍](../REFERENCE_NOTES.md)。Worker按其中相同�
 必要Go stores/templates HTTP/app/router/inbound回归、新增公开拒绝输入零写、REST/本组件/XrayPage、typecheck及正常production build通过，具体source/命令/log和早期准备失败记录见入口。产品实际改23个获准路径；另仅本节末追加，allowlist与diff-check通过。HTTP模拟/pure/准备SQL/typed规范化/renderer限制明确分列：成功Compile fixture不用原parser拒绝的unknown协议字段；RawMessage最大数/decimal由pure复制测试证明；Profile只保引用，原provider缺失不伪造；A远端运行账本未读取（无远端连接），中心A策略和B非零历史保持；Task/revision fixture为空且保持。无Core网络/部署/Push完成主张。
 
 Worker实施与可运行材料完成；PM独立亲验、current/catalog、唯一PR集成合并、Issue及Role归档/资源收口仍属PM，本文不冒称该生命周期已完成。原Worker Role保留供同任务返修。
+
+### Worker 环境原值摘要返修（pm15-1962-env-summary-01）
+
+收到原PM指令并以handled回执933确认。在原Role/树仅改`CrossNodeInboundCopyEditor.tsx`及其组件测试、本节末证据：确认框白名单展示所选保存源的Listen、Sockopt interface/dialerProxy、TLS certificateFile/keyFile、Hysteria masquerade Type/Dir（现wire实际字段为Dir，不增加FileDir别名）与普通REALITY Target。URL形态REALITY目标、masquerade URL/content/headers、认证、PrivateKey/ECHServerKeys等仅显示已配置/需原编辑查看，无原对象dump、通用脱敏框架或wire/业务改变。
+
+代表组件测试实测非敏感原值可见、秘密/带凭据URL不可见及切换源，RED→GREEN；typecheck与正常production build通过。材料沿原稳定目录：`env-summary-red.log`、`env-summary-green.log`、`env-summary-typecheck.log`、`env-summary-build.log`。`browser.mjs`仅增加确认框listen及两P0 certificateFile/keyFile断言；新`env-summary-production/`标准embedded SPA新SQLite同DB/key两进程/新browser、两P0/完整literal Compile/409/真实后段回滚全部通过。现source hash见`env-summary-production/source-manifest.json`，材料及binary hash见`env-summary-hashes.json`；历史production-final证明保留，其旧browser hash不代表本次新source。PM可继续同入口指定本人新run-root及新binary独立亲验。

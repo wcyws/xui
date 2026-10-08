@@ -8,7 +8,8 @@ const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url))
 let renderer;
 try {
  const {CrossNodeInboundCopyEditor}=await vite.ssrLoadModule('/src/features/xray/CrossNodeInboundCopyEditor.tsx');
- const source={draft:{node_id:'source',document:{inbounds:[{id:'vless',tag:'saved',port:443,protocol:'vless',security:{Reality:{PrivateKey:'must-not-display'}}}] }},node_clients:[{ClientID:'existing',Binding:{Enabled:false,InboundIDs:['vless']}},{ClientID:'new',Binding:{Enabled:true,InboundIDs:['vless']}}]};
+ const source={draft:{node_id:'source',document:{inbounds:[{id:'vless',tag:'saved',port:443,protocol:'vless',listen:'127.0.0.9',sockopt:{interface:'eth-copy',dialerProxy:'egress-copy'},security:{TLS:{Certificates:[{certificateFile:'/certs/copy.pem',keyFile:'/certs/copy-key.pem'}],ECHServerKeys:'secret-ech'},Reality:{Target:'cover.example.test:443',PrivateKey:'must-not-display'}},transport:{WS:{Headers:{Authorization:'secret-header'}},Hysteria:{Auth:'secret-auth',Masquerade:{Type:'file',Dir:'/srv/copy-cover',URL:'https://user:secret-url@example.test',Content:'secret-content',Headers:{Authorization:'secret-masquerade-header'}}}}}] }},node_clients:[{ClientID:'existing',Binding:{Enabled:false,InboundIDs:['vless']}},{ClientID:'new',Binding:{Enabled:true,InboundIDs:['vless']}}]};
+ source.draft.document.inbounds.push({...source.draft.document.inbounds[0],id:'vless-url',security:{Reality:{Target:'https://user:secret-reality-url@cover.example.test/path'}}});
  const target={draft:{document:{outbounds:[{id:'out',tag:'target-out'}]}},node_clients:[{ClientID:'existing',Binding:{Enabled:true,InboundIDs:['old']}}]};
  const calls=[];let resolveCopy;
  const client={listNodes:async()=>({ok:true,value:[{id:'source',alias:'Source'},{id:'target',alias:'Target'}]}),getDraft:async()=>({ok:true,value:target}),copyInbound:(...args)=>{calls.push(args);return new Promise(r=>resolveCopy=r)}};
@@ -25,7 +26,16 @@ try {
  assert.equal(button('Copy and save to target').props.disabled,true);
  await change('Target default outbound','id:out');await change('New binding new','false');
  assert.equal(button('Copy and save to target').props.disabled,false);
- assert.equal(JSON.stringify(renderer.toJSON()).includes('must-not-display'),false);
+ const summary = JSON.stringify(renderer.toJSON());
+ for (const value of ['127.0.0.9','eth-copy','egress-copy','/certs/copy.pem','/certs/copy-key.pem','cover.example.test:443','/srv/copy-cover']) assert.ok(summary.includes(value),value);
+ assert.ok(summary.includes('Confirm these saved values in the target environment'));
+ for (const secret of ['must-not-display','secret-ech','secret-header','secret-auth','secret-url','secret-content','secret-masquerade-header']) assert.equal(summary.includes(secret),false,secret);
+ assert.ok(summary.includes('Configured; inspect in the original editor'));
+ await change('Saved inbound copy source','vless-url');
+ assert.equal(JSON.stringify(renderer.toJSON()).includes('secret-reality-url'),false);
+ assert.ok(JSON.stringify(renderer.toJSON()).includes('REALITY target URL'));
+ await change('Saved inbound copy source','vless');await change('New binding new','false');
+
  await click('Copy and save to target');
  assert.deepEqual(calls,[['source','vless',{target_node_id:'target',tag:'copied',port:15443,default_outbound_id:'out',binding_defaults:{new:false}}]]);
  await act(async()=>resolveCopy({ok:false,error:{phase:'fetch',cause:'backend',message:'Conflict',code:'CONFLICT',requestId:'request-copy'}}));

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ApiClient, ApiError, CopyInboundResult, DraftView, NodeSummary } from '../../api';
 import { ErrorBlock, Spinner } from '../../components';
@@ -33,6 +33,34 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
   const existing = new Map(targetView?.node_clients.map((member) => [member.ClientID, member.Binding]));
   const newMembers = members.filter((member) => !existing.has(member.ClientID));
   const source = view.draft.document.inbounds.find((inbound) => inbound.id === sourceId);
+  // These are saved wire fields, not an object/configuration dump.
+  const masquerade = (source?.transport?.Hysteria as {
+    Masquerade?: { Type?: string; Dir?: string; URL?: string; Content?: string; Headers?: Record<string, string> };
+  } | null | undefined)?.Masquerade;
+  const realityTarget = source?.security?.Reality?.Target;
+  const targetHasURL = realityTarget && /:\/\/|[@?#]/.test(realityTarget);
+  const environmentValues: [string, string | undefined][] = [
+    ['Listen', source?.listen],
+    ['Sockopt interface', source?.sockopt?.interface],
+    ['Sockopt dialerProxy', source?.sockopt?.dialerProxy],
+    ['Masquerade type', masquerade?.Type],
+    ['Masquerade file directory', masquerade?.Dir],
+    ['REALITY target', targetHasURL ? undefined : realityTarget],
+  ];
+  source?.security?.TLS?.Certificates?.forEach((certificate, index) => {
+    environmentValues.push([`Certificate ${index + 1} certificateFile`, certificate.certificateFile],
+      [`Certificate ${index + 1} keyFile`, certificate.keyFile]);
+  });
+  const hiddenValues: [string, unknown][] = [
+    ['REALITY target URL', targetHasURL],
+    ['REALITY private key', source?.security?.Reality?.PrivateKey],
+    ['TLS ECH server keys', source?.security?.TLS?.ECHServerKeys],
+    ['Hysteria authentication', source?.transport?.Hysteria?.Auth],
+    ['WebSocket headers', source?.transport?.WS?.Headers],
+    ['Masquerade URL', masquerade?.URL],
+    ['Masquerade content', masquerade?.Content],
+    ['Masquerade headers', masquerade?.Headers],
+  ];
   const validPort = /^\d+$/.test(port) && Number(port) >= 1 && Number(port) <= 65535;
   async function selectTarget(id: string) {
     const request = ++generation.current;
@@ -91,6 +119,15 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
       </li>;
     })}</ul> : null}
     {source ? <p className="muted">Full saved {source.protocol} configuration will be copied. Confirm that listen addresses, interfaces, certificate paths, masquerade and REALITY targets fit the target environment. Sensitive values are hidden. Files and keys are not deployed. Profile references are retained; unavailable Profiles can still fail Compile.</p> : null}
+    {source ? <section aria-label="Saved target environment values">
+      <p>Confirm these saved values in the target environment:</p>
+      <dl className="kv">
+        {environmentValues.filter(([, value]) => value !== undefined && value !== '').map(([label, value]) =>
+          <Fragment key={label}><dt>{label}</dt><dd>{value}</dd></Fragment>)}
+        {hiddenValues.filter(([, value]) => !!value).map(([label]) =>
+          <Fragment key={label}><dt>{label}</dt><dd>Configured; inspect in the original editor. Value hidden.</dd></Fragment>)}
+      </dl>
+    </section> : null}
     {error ? <><ErrorBlock error={error} title="Cross-node copy failed" /><p role="alert">{error.code} · {error.requestId}</p></> : null}
     {saved ? <p role="status">Target central Draft and bindings saved ({saved.inbound_id}). This operation did not Push. <Link to={`/nodes/${encodeURIComponent(saved.draft.node_id)}/xray`}>Open target saved Draft to edit or Compile</Link></p> : null}
     <div className="draft-actions">
