@@ -20,7 +20,7 @@ Worker 初始 `gpt-6.1-sol/high`、never/full：provider 已闭合，现 lossles
 
 真实链：C29-F04 当前 `texts.outbounds` → C29-F06 本表单 → 原 `editGroup('outbounds', value)` → PATCH typed Draft/SQLite `outbounds[].hysteria2.security.TLS` → preview.outboundCarriers/BuildNodeIR/C13-F07 → C17-F03/C15-F03(SideOutbound) → `tlsSettings`。现 provider 与 carrier 完整传递；所有 backend/API/types/renderer 只读。Web 不生成最终 Xray JSON，Compile 不连接 SSH。
 
-直接实读源码：XrayPage、OutboundHysteriaEditor/outboundHysteriaFields、tlsFields/InboundTLSEditor、XHTTPField/xhttpFields；Draft document/types/patch/preview/frozen_compilation 与 repository/save 的相关真实输入链；outbound/hysteria2、compiler/outbounds、security/types/tls/validate 的适用完整函数。#1920 已交 endpoint/Auth/timeout 与入站身份/原产品证明按版本复用，不唤醒 accepted。
+直接实读源码：XrayPage、OutboundHysteriaEditor/outboundHysteriaFields、tlsFields/InboundTLSEditor、XHTTPField/xhttpFields；Draft document/types/patch/preview/frozen_compilation 与 repository/save 的相关真实输入链；outbound/hysteria2、compiler/outbounds、security/{security,tls,validation}.go 的适用完整函数。#1920 已交 endpoint/Auth/timeout 与入站身份/原产品证明按版本复用，不唤醒 accepted。
 
 ## 十三成员与普通布局
 

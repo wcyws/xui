@@ -6,6 +6,8 @@ integrating `PM16-1922` 直属稳定 `SUPERVISOR`，任务 [#1922](https://githu
 
 provider 已闭合，不改 backend/API/renderer；十三字段 Keep/Set/Unset、逐行数组、lossless 与十三原新表单 no-op 双向失效沿现机制。入站专属 RejectUnknownSNI/ECHServerKeys/Certificates 保值、不编辑、不由出站输出；AllowInsecure 可保存 true、原 Compile 真实失败，再显式 false 恢复。PM 单写必要领域/current/catalog，与唯一正式 detached Worker 产品同 PR，独立完整 diff/材料/真实链审查、亲验、合并及全部子链/Git/资源收口。旧 endpoint/Auth 和所有旧产品证明复用，accepted 不恢复；完整 OutboundEditor/其他 advanced/Relay/WARP/Profile/创建删除复制及 Node 部署不扩，永久 owner 与独立保全保持。
 
+唯一正式 `WORKER-PM16-1922` 已从冻结合同提交实际启动，默认 Sol/high、never/full、非空首 turn 与独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1922#issuecomment-6052106001)与 #5 保存精确配置/版本及材料入口。Worker 正在实现，PM 负责授权文档与独立验收，不把启动当产品交付。
+
 ## 已交已有 Hysteria2 出站上游认证与四字段 #1920
 
 本跨域结果由唯一 integrating `PM06-1920` 管理 [#1920](https://github.com/wcyws/xui/issues/1920)，Web tracking [#5](https://github.com/wcyws/xui/issues/5)，完整合同/材料/独立亲验和唯一 Worker 在 [PM06 task](../PM06/workers/outbound-hysteria-auth.md)，永久 PM16 ownership 不变。本题在当前同一 local `texts.outbounds` 增加 address/port/Auth/UDPIdleTimeout 四字段，选择已有 Hysteria2 与实际 Hysteria arm，原 identity/version/security Kind 只读；隐藏上游 Auth，Keep/Set/Unset 与原十二表单双向 no-op 失效沿既有控件/formsEditKey。

@@ -144,3 +144,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 当前 Hysteria2 出站上游 consumer 合同 #1920
 
 [PM06 #1920](../../PM06/workers/outbound-hysteria-auth.md#pm-独立验收与交付) 已接同一 local `texts.outbounds` 的 C29-F06 子集：已有 Hysteria2 endpoint address/port 与 transport Auth/UDPIdleTimeout 四成员，默认 Keep/Set/Unset，原 identity/实际 version/security Kind 只读、Auth 原摘要/password 控件隐藏。Submit 仅原 editGroup，十二原新表单含 no-op 双向失效及原文本/Node/API/pending/Save/重读/恢复/旧生成隔离保持；未编辑 TLS/FinalMask/高级字段/其他 arms 与三组文本不变。新增 typed Auth 仅 outbound 非空原值输出，入站 Client/Binding/validator 不变；原 Save/同 DB-key 新进程新浏览器四实际控件回读/Compile与未改写产物官方 Core 认证正负证明取本题最小材料/PM 亲验。PM06 已独立正常 production embedded SPA/14 migrations/新 SQLite 四实际控件保存重开/Compile、timeout1 原失败纠正及未改写官方 Core 认证正负亲验通过，全 schema/14 表纯读和四次仅目标 Draft Save 保原身份/非零账本历史；十二表单失效为公共组件证明，精确完整生命周期只取 #1920 终包，不扩大本旧 workspace 历史证明或完整 OutboundEditor 目标。
+
+## 当前 Hysteria2 出站客户端 TLS consumer 合同 #1922
+
+[#1922](outbound-hysteria-tls-form.md) 冻结同一 local `texts.outbounds` 的 C29-F06 十三客户端 TLS 成员：仅已有 Hysteria2/security.Kind=tls/TLS 普通对象，身份/相关 Kind/版本只读，Keep/Set/Unset 与逐行 string[] 的 lossless 明确差异回原 editGroup。十三原新表单 Submit 含 no-op 双向失效及原目标/text/Node/API/pending/Save/重读/恢复/生成 guard 保持；server-only 三成员、endpoint/Auth/timeout/FinalMask/其他 arm 与三组保持。原 Save/同 DB-key 新 Controller/新浏览器十三实际控件回读/Compile/side-filter、AllowInsecure 真失败显式 false 恢复沿原 provider。随交材料与 PM 独立正常 production/SQLite 亲验、完整未改写产物正确叶 pin marker/仅表单错 pin 新 Core 新连接证书拒绝，完整前提和边界取本题，不扩大本旧 workspace 历史应用证明或其他协议/advanced/Profile/Node 部署。
