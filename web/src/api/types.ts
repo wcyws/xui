@@ -218,6 +218,7 @@ export interface DraftGRPCSettings {
 }
 
 export interface DraftHysteriaSettings {
+  Auth?: string;
   Version: DraftNumber;
   UDPIdleTimeout: DraftNumber;
 }

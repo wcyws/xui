@@ -689,6 +689,40 @@ try {
   savedBasicVersion = Number(stored.draft_version);
   console.log('WireGuard -> original local/Save and failure retention; all 10 original forms reciprocal no-op, generation/text/pending/reload/restore isolation: PASS (HTTP simulated)');
 
+  const outboundHYDialog = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound Hysteria2 fields');
+  const hyRows = parse(area('outbounds').props.value); hyRows.push({id:'hy2-existing',tag:'hy2-kept',protocol:'hysteria2',hysteria2:{version:2,address:'old.example',port:443,transport:{Kind:'hysteria',Hysteria:{Version:2,UDPIdleTimeout:60,Auth:'hidden-upstream'}},security:{Kind:'tls'}}});
+  await edit('outbounds', stringify(hyRows,null,2)); await click('Save Draft');
+  const openOutboundHY = async () => {
+    const index=parse(area('outbounds').props.value).findIndex(row=>row.id==='hy2-existing');
+    await basicChange('Existing local Hysteria2 outbound',String(index)); await click('Edit outbound Hysteria2 fields');
+  };
+  const hySet = async (name,value) => { await changeInDialog('Edit outbound Hysteria2 fields',`${name} action`,'set'); await changeInDialog('Edit outbound Hysteria2 fields',`${name} value`,value); };
+  const beforeHY=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  await openOutboundHY(); await hySet('Auth','cancelled'); await click('Cancel Hysteria2 edit'); assert.equal(area('outbounds').props.value,beforeHY.outbounds);
+  await openOutboundHY(); for(const [name,value] of Object.entries({address:'new.example',port:'8443',Auth:' raw upstream ',UDPIdleTimeout:'0'})) await hySet(name,value);
+  const hyCalls=calls.length; await click('Submit Hysteria2 to local Draft'); assert.equal(calls.length,hyCalls);
+  const submittedHY=area('outbounds').props.value, expectedHY=parse(beforeHY.outbounds), endpointHY=expectedHY.at(-1).hysteria2;
+  Object.assign(endpointHY,{address:'new.example',port:parse('8443')}); Object.assign(endpointHY.transport.Hysteria,{Auth:' raw upstream ',UDPIdleTimeout:parse('0')});
+  assert.deepEqual(parse(submittedHY),expectedHY); for(const group of ['inbounds','core','raw_patch']) assert.equal(area(group).props.value,beforeHY[group]);
+  failSave=true; await click('Save Draft'); assert.equal(area('outbounds').props.value,submittedHY);
+  failSave=false; await click('Save Draft'); assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  for(const [openOriginal,submitLabel,dialogLabel] of [...originalForms,[openWireGuard,'Submit WireGuard to local Draft','Edit outbound WireGuard fields']]) {
+    await openOutboundHY(); await hySet('Auth','stale'); await openOriginal(); await click(submitLabel); assert.equal(outboundHYDialog().length,0,submitLabel);
+    await openOriginal(); await openOutboundHY(); await click('Submit Hysteria2 to local Draft');
+    assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,dialogLabel);
+    assert.equal(area('outbounds').props.value,submittedHY);
+  }
+  await openReality(); deferPair=true; await act(async()=>{button('Generate REALITY key pair').props.onClick();});
+  const hyPair=pairRequests.at(-1); await openOutboundHY(); await click('Submit Hysteria2 to local Draft');
+  assert.equal(hyPair.signal.aborted,true); await act(async()=>hyPair.resolve()); deferPair=false;
+  for(const group of ['inbounds','outbounds']) { await openOutboundHY(); await hySet('Auth','stale-text'); await edit(group,area(group).props.value); assert.equal(outboundHYDialog().length,0); }
+  await openOutboundHY(); await edit('core',area('core').props.value); await edit('raw_patch',area('raw_patch').props.value); assert.equal(outboundHYDialog().length,1); await click('Cancel Hysteria2 edit');
+  for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']) { await openOutboundHY(); await hySet('Auth','stale-action'); await click(action); assert.equal(outboundHYDialog().length,0); }
+  await openOutboundHY(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(outboundHYDialog().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('Hysteria2 outbound -> local/Save, twelve forms reciprocal no-op, original generation/text/pending/reload/restore: PASS (HTTP simulated)');
+
+
 
 
   await click('Validate saved Draft');
