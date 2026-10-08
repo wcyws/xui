@@ -1,5 +1,15 @@
 # PM16 表单 Reference
 
+## 已有 Hysteria2 出站客户端 TLS #1922
+
+PM 本次亲读并核共享只读固定版本：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` 完整 TLSConfig/Build、`transport/internet/hysteria/dialer.go` Dial TLS consumer、`transport/internet/tls/config.go` verifyPeerCert/GetTLSConfig；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/schemas/protocols/security/tls.ts`、`pages/xray/outbounds/security/tls.tsx`。Worker 各自实读，不冒用上级阅读回执，不复制参考业务代码。
+
+采用 SNI/ALPN/Fingerprint、pin/name 验证与高级客户端 TLS 分组及显式空 Fingerprint=None。XUI 使用十三原 Go-cased string/string[]/bool 与 Keep/Set/Unset、逐行原 string/lossless；拒绝默认 chrome/min-max/ALPN seed、面板 pin 数组/Base64 提示、cert 上传/生成、新字段和通用框架。pinned Core Build 以 hex SHA256 解析原 string，可逗号分隔多 pin；该解释与 verify name 都留 Core，不复制成 Web 业务校验，不代填安全字段。
+
+Hysteria Dial 使用原 GetTLSConfig；leaf pin 在原 VerifyPeerCertificate 验证中命中直接成功，错误 pin 明确拒绝。新 Core/新连接排除 client manager 连接复用。全十三字段保存/编译表达与唯一 pin 运行证明分别报告，不声称 Fingerprint/ECH 等每个成员都在 Hysteria 有运行效果。RejectUnknownSNI/ECHServerKeys/Certificates 只保原值且出站不输出；AllowInsecure 真保存/原编译错误及显式 false 恢复沿 PRODUCT/C15-F03。
+
+旧 #1920 证明 source 的正常生产 build、全表快照、同 DB/key 新进程/新 profile 与完整原响应产物可在本题新路径最小适配；旧成功失败运行材料不复跑。完整交互、材料入口、PM 亲验与证明限制取 [任务](workers/outbound-hysteria-tls-form.md)。
+
 ## 已有 Hysteria2 出站上游认证与四字段 #1920
 
 integrating PM06 本次实读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的完整 `infra/conf/hysteria.go`、HysteriaConfig/Build、dialer 认证请求/响应和 hub AuthHTTP，固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 outbound/stream hysteria schemas 与 outbound transport/hysteria.tsx。完整实际阅读/采用拒绝在 [PM06 Reference](../PM06/REFERENCE_NOTES.md#hysteria2-出站上游认证)，不冒称旧 PM16 Role 本次实读，Worker 自行实读。
