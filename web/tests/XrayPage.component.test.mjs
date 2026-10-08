@@ -1010,6 +1010,37 @@ try {
   savedBasicVersion=Number(stored.draft_version);
   console.log('Outbound basic -> original local/Save failure retention, eighteen editors reciprocal no-op, both generation guards and text/pending/reload/restore: PASS (HTTP simulated)');
 
+  const createDlg=()=>renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Add outbound');
+  const openCreate=async()=>{await click('Add outbound');await basicChange('New outbound protocol','freedom');await basicChange('New outbound tag','created-local');};
+  const createOriginals=[...basicOriginals,[openOutboundBasic,'Submit outbound basic to local Draft','Edit outbound basic fields']];
+  const creationBefore=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  const creationCalls=calls.length;await openReality();await openCreate();await click('Cancel outbound creation');
+  assert.equal(realityDialog().length,1,'open/Cancel must not invalidate valid editors');await click('Cancel REALITY edit');
+  assert.equal(area('outbounds').props.value,creationBefore.outbounds);assert.equal(calls.length,creationCalls);
+  for(const [openOriginal,submitLabel,dialogLabel] of createOriginals){
+    await openCreate();await openOriginal();const dlg=renderer.root.find(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel);
+    await act(async()=>dlg.findAllByType('button').find(e=>e.children.join('')===submitLabel).props.onClick());assert.equal(createDlg().length,0,submitLabel);
+    await openOriginal();await openCreate();const before=parse(area('outbounds').props.value);await click('Add outbound to local Draft');
+    assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,dialogLabel);
+    assert.deepEqual(parse(area('outbounds').props.value).slice(0,-1),before);
+  }
+  assert.equal(calls.length,creationCalls,'all local additions and no-ops send no HTTP');
+  assert.equal(area('inbounds').props.value,creationBefore.inbounds);
+  for(const group of ['core','raw_patch'])assert.equal(area(group).props.value,creationBefore[group]);
+  for(const [deferName,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(deferName==='pair')deferPair=true;else deferShortID=true;await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openCreate();await click('Add outbound to local Draft');assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());if(deferName==='pair')deferPair=false;else deferShortID=false;
+    assert.equal(realityDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);
+  }
+  for(const group of ['inbounds','outbounds']){await openCreate();await edit(group,area(group).props.value);assert.equal(createDlg().length,0);}
+  await openCreate();await edit('core',area('core').props.value);await edit('raw_patch',area('raw_patch').props.value);assert.equal(createDlg().length,1);await click('Cancel outbound creation');
+  const submittedCreation=area('outbounds').props.value;failSave=true;await openCreate();await click('Save Draft');assert.equal(createDlg().length,0);assert.equal(area('outbounds').props.value,submittedCreation);failSave=false;
+  for(const action of ['Validate saved Draft','Compile saved Draft','Reload saved Draft','Save Draft']){await openCreate();await click(action);assert.equal(createDlg().length,0);}
+  await openCreate();await click('Restore selected Document');await click('Confirm restore');assert.equal(createDlg().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('Creation -> local append/original Save failure retention, reciprocal editor invalidation, both generators, text/pending/reload/restore: PASS (HTTP simulated)');
+
+
 
 
 
@@ -1147,6 +1178,7 @@ try {
   await openProxy(); await proxySet('address', 'stale-node-proxy');
   await openDirect(); await directSet('redirect', 'stale-node-direct');
   await openOutboundBasic();await setOutboundBasic('stale-node-basic');
+  await openCreate();
   await openWireGuard(); await wireGuardSet('private_key', 'stale-node-private');
   await openOutboundHY(); await hySet('Auth','stale-node-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-node-outbound-tls');
@@ -1165,6 +1197,7 @@ try {
   await basicChange('Inbound tag', 'stale-node-form');
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
+  assert.equal(createDlg().length,0);
   assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0);
   assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
@@ -1179,6 +1212,7 @@ try {
   await openProxy(); await proxySet('address', 'stale-pending-proxy');
   await openDirect(); await directSet('redirect', 'stale-pending-direct');
   await openOutboundBasic();await setOutboundBasic('stale-pending-basic');
+  await openCreate();
   await openWireGuard(); await wireGuardSet('private_key', 'stale-pending-private');
   await openOutboundHY(); await hySet('Auth','stale-pending-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-pending-outbound-tls');
@@ -1196,6 +1230,7 @@ try {
   deferSave = true;
   let oldSave;
   await act(async () => { oldSave = button('Save Draft').props.onClick(); });
+  assert.equal(createDlg().length,0);
   assert.equal(basicControl('Existing local basic outbound').props.disabled,true);assert.equal(outboundBasicDlg().length,0);assert.equal(basicControl('Existing local WireGuard outbound').props.disabled, true); assert.equal(wireGuardDialog().length, 0);
   assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
@@ -1230,6 +1265,7 @@ try {
   await openProxy(); await proxySet('address', 'stale-api-proxy');
   await openDirect(); await directSet('redirect', 'stale-api-direct');
   await openOutboundBasic();await setOutboundBasic('stale-api-basic');
+  await openCreate();
   await openWireGuard(); await wireGuardSet('private_key', 'stale-api-private');
   await openOutboundHY(); await hySet('Auth','stale-api-outbound-auth');
   await openOutboundTLS();await outboundTLSSet('ServerName','stale-api-outbound-tls');
@@ -1250,6 +1286,7 @@ try {
   assert.equal(sockoptDialog().length,0);
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
+  assert.equal(createDlg().length,0);
   assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
   assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
