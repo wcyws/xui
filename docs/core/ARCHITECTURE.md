@@ -85,6 +85,8 @@ Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。当前运�
 
 ### 4. Xray 配置有单一生成路径
 
+[#1965保存出站Copy](../pm/PM15/workers/cross-node-outbound-copy.md)沿原BuildController同DB/transactor/DraftRepo→OutboundCopier→附属POST→一次GetTx源目标/保留ID-tag与显式目标引用→C13-F01完整纯值→原PatchService(copyDraftTx)只给完整目标Outbounds→原GetTx/SaveTx→commit→REST/原目标表单独立Save/同DB-key重开/原Compile显式入站路由。源与旧目标配置、身份Binding/账本和其他持久组保持；dependency只供graph，dialer取明确选中目标ID的tag。Copy只追加一个副本，不补默认Freedom/自动路由；canonical排序可能改变隐式默认出口，历史默认Freedom集合意图尚缺（PM05及相应集合caller），六类pure子集不取消规划。typed保全不扩大为opaque引用安全/其他五类Sockopt renderer或Core网络效果，完整合同/证明取任务。
+
 [#1962 已保存两P0跨节点Copy](../pm/PM15/workers/cross-node-inbound-copy.md)沿唯一持久链：C29-F05显式源/单目标→附属POST→C08-F06一次同库WithTx读源/目标Draft和全部Binding→C12-F01纯值完整独立carrier→原C10-F02窄tx adapter/GetTx-SaveTx→C08-F08保目标关联/Enabled、新Binding明确值→原C09-F04窄tx adapter/UpsertBindingTx。commit后真实目标重读→原CompileFrozen投影同一GlobalClient/真实UUID-HY2Auth/stat与目标路由。旧standalone provider、schema/依赖方向保持；无第二配置/身份来源，无自动Save local/Push/Profile provider或Node文件部署。
 
 [#1959 当前节点两种 P0 入站配置复制](../pm/PM16/workers/inbound-copy-form.md)沿同源链：C29-F04 texts.inbounds→C29-F05显式源/新tag-port/首空闲inbound-n完整lossless副本→现表单独立编辑→原editGroup/formsEditKey→原Save/PATCH typed Document.Inbounds→同库GET。Document没有ClientRefs；现C29-F08显式保存已有GlobalClient的独立Binding、保源IDs后，CompileFrozen/preview.projectInbound按Enabled/InboundIDs投影真实UUID/HY2Auth/stat→BuildNodeIR/两P0 builder→C17-F02完整配置/maps/trace。C17-F04沿保留的default_outbound_id取真实outbound tag，Copy不重写引用/自动改路由或继承身份。原provider/Go直接边/API/schema/依赖/renderer/永久owner保持，Submit只local/Save才持久/Compile只读保存；PM独立审完整diff/source并本人normalproduction两副本、七组实际控件回读、显式已有Binding保源加新、完整Compile及duplicate纠正/全表分列边界亲验通过；完整合同/材料/准备限制见任务，不引入第二身份或最终JSON来源，不扩C08-F06/C12-F01/跨节点/Relay/网络Push。

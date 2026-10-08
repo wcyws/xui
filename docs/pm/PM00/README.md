@@ -123,7 +123,9 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 ## 当前领域合同（2026-09-12）
 
-- [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)由现同一DB/transactor与Draft/Client repositories构造 `templates.NewInboundCopier` 并注入 `Services.InboundCopier`；附属POST source-node/inbound copy真实注册，生产route_count为42。构造只注入，无新DB/资源/消费者/迁移，原standalone调用和进程生命周期保持。
+- [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)仅从现同DB/transactor/DraftRepo构造 `templates.NewOutboundCopier` 并注入 `Services.OutboundCopier`；附属POST outbound copy真实注册，当前production route_count=43。不另开DB/资源/消费者，原copy_inbound/provider和进程生命周期保持；完整链/PM亲验取任务。
+
+- [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)由现同一DB/transactor与Draft/Client repositories构造 `templates.NewInboundCopier` 并注入 `Services.InboundCopier`；附属POST source-node/inbound copy真实注册，该交付时生产route_count为42。构造只注入，无新DB/资源/消费者/迁移，原standalone调用和进程生命周期保持。
 
 - 平台提供 caller-owned DB、唯一迁移 runner、Task 及 HTTP composition；领域配置持久化由 PM17、额度账本由 PM10负责，PM00不吸收领域规则。
 - Push/API 的接收或 Task 建立不等于节点已生效；Task 必须承载 PM07/PM08 返回的真实阶段与结果，最终结果通过真实 HTTP/IPC 链路交给 PM16。

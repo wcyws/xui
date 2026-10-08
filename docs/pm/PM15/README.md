@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)由唯一 integrating PM15-1965 负责：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。合同已冻结，产品尚未交付；唯一正式Worker在含合同提交后创建，实际实施/验收与生命周期取任务/#1965。
+[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)由唯一 integrating PM15-1965 负责：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。六类产品与PM独立亲验已完成；严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，唯一产品PR与Issue/Worker/Git资源生命周期精确事实取#1965。
 
 只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone/导出不据此称完成。
 

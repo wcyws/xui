@@ -4,6 +4,8 @@ PM17；[Function #1273](https://github.com/wcyws/xui/issues/1273)；[已合并 P
 
 ## 冻结接口与语义
 
+后继[#1965](../../PM15/workers/cross-node-outbound-copy.md)只读复用下述显式tx-bound adapter，F07只传完整目标Outbounds组。一次中心保存及保存失败零Copy提交由新caller负责；本原standalone合同/代码不改，真实生产证明取新任务。
+
 后继[#1962](../../PM15/workers/cross-node-inbound-copy.md)在F06持有的同一事务内绑定窄repository adapter：`GetOrCreate`委派纯`GetTx`（缺行不创建）、`Save`委派`SaveTx`。原F02代码/签名/整组替换/Version+1保持；以下两个repository各自事务与无跨调用原子保证继续描述原standalone消费，不描述这个显式tx-bound Copy caller。
 
 `NewPatchService(repository PatchRepository)`；最小接口复用 `DraftWriter` 并提供 `GetOrCreate(context.Context,string)(Draft,error)`。`PatchDraft(ctx context.Context,nodeID string,patch Patch)(Draft,error)`。
