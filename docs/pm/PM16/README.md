@@ -6,6 +6,8 @@ integrating `PM16-1924` 直属稳定 `SUPERVISOR`，任务 [#1924](https://githu
 
 provider 已闭合，复用完整入站 FinalMask/lossless/formsEditKey，仅补原 outbounds nested consumer，不改 backend/API/renderer。PM 管理唯一正式 detached Worker，独立完整 diff/链路/材料审查、正常 production 亲验、唯一产品/必要 current/catalog PR 与全部子链/Git/资源收口；全部 PM-owned 尾项完成才 delivered，原 PM 树留 Supervisor。旧 Auth/TLS/全部已交能力与完整资源按边界复用，accepted 不唤醒，不扩网络效果/其他 advanced/协议/Relay/WARP/Profile/创建删除复制或独立1919/1918治理，永久 owner/指定保全保持。
 
+唯一正式 `WORKER-PM16-1924` 已从冻结合同提交实际启动，Sol/high、never/full、非空首 turn 与 assigned 独立持久列表已核；[启动回执](https://github.com/wcyws/xui/issues/1924#issuecomment-6052919099)保存精确配置/版本及材料入口。当前为实现阶段，创建不作产品交付或验收。
+
 ## 已交已有 Hysteria2 出站客户端 TLS #1922
 
 integrating `PM16-1922` 直属稳定 `SUPERVISOR`，任务 [#1922](https://github.com/wcyws/xui/issues/1922)、tracking [#5](https://github.com/wcyws/xui/issues/5)。当前已有 Hysteria2/TLS 出站的十三客户端 TLS 成员沿同一 local、原 Submit/Save、同 DB-key 新 Controller/新浏览器实际十三控件回读/Compile，并以完整未改写产物证明正确叶证书 pin 的上游 marker 与仅表单改错 pin 的新连接拒绝。完整行为、精确单写路径、随交材料与 PM 亲验固定在 [任务 v1](workers/outbound-hysteria-tls-form.md)，源码取舍见 [Reference](REFERENCE_NOTES.md#已有-hysteria2-出站客户端-tls-1922)。
