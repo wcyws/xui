@@ -20,7 +20,7 @@ export type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, DirectionalTraffic, NodeResetReceipt, NodeResetResult, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
-  RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
+  CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
   DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSource,
   DashboardState,

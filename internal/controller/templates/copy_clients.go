@@ -2,9 +2,10 @@ package templates
 
 import (
 	"context"
+	"slices"
+
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/clients"
-	"slices"
 )
 
 // ClientAssigner is the existing complete-binding service bound to this transaction.

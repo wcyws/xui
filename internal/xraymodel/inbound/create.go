@@ -2,13 +2,14 @@ package inbound
 
 import (
 	"encoding/json"
+	"maps"
+	"slices"
+
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel/advanced"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"github.com/wcyws/xui/internal/xraymodel/security"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
-	"maps"
-	"slices"
 )
 
 // InboundConfig is a pure configuration value; membership belongs to the caller.
@@ -103,13 +104,13 @@ func CreateInbound(nodeID string, input CreateInput) (InboundConfig, error) {
 func cloneCopyJSONValue(value any) any {
 	switch v := value.(type) {
 	case map[string]any:
-		c := make(map[string]any, len(v))
+		c := maps.Clone(v)
 		for k, x := range v {
 			c[k] = cloneCopyJSONValue(x)
 		}
 		return c
 	case []any:
-		c := make([]any, len(v))
+		c := slices.Clone(v)
 		for i, x := range v {
 			c[i] = cloneCopyJSONValue(x)
 		}
