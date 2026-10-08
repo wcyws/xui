@@ -4,6 +4,7 @@ import json
 import socket
 import subprocess
 import sys
+import time
 import uuid
 
 import websocket
@@ -54,8 +55,14 @@ class RPC:
     def call(self, method, params):
         try:
             request_id = "mailbox-" + uuid.uuid4().hex
+            deadline = time.monotonic() + 30
+            self.ws.settimeout(30)
             self.ws.send(json.dumps({"id": request_id, "method": method, "params": params}))
             while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("App Server response deadline exceeded; request outcome may be unknown")
+                self.ws.settimeout(remaining)
                 raw = self.ws.recv()
                 if not raw:
                     raise ConnectionError("App Server disconnected; request outcome may be unknown")

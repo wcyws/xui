@@ -176,6 +176,21 @@ class EventTests(unittest.TestCase):
         self.assertNotEqual(recurrence['message_id'], first['message_id'])
         self.assertEqual(len(self.n.threads['P']['queue']), 1)
 
+    def test_changed_checkpoint_phase_notifies_after_previous_phase_was_handled(self):
+        def report(phase):
+            return self.cli('report', '--role', 'P', '--kind', 'checkpoint', '--phase', phase,
+                            '--summary', 'evidence ready', '--evidence', 'task.md')
+
+        first = report('scope-frozen')
+        self.n.consume('S')
+        self.cli('handle', '--role', 'S', '--message', str(first['message_id']), '--note', 'scope reviewed')
+        second = report('integration-ready')
+        self.assertNotEqual(first['message_id'], second['message_id'])
+        self.assertEqual([m['id'] for m in self.cli('attention', '--role', 'S')['messages']], [second['message_id']])
+        self.assertEqual(len(self.n.threads['S']['queue']), 1)
+        self.assertEqual(report('integration-ready')['message_id'], second['message_id'])
+        self.assertEqual(len(self.n.threads['S']['queue']), 1)
+
     def test_unloaded_loads_same_thread_and_keeps_configuration(self):
         self.n.threads['P']['status'] = {'type': 'notLoaded'}
         self.report('W', 'decision')
