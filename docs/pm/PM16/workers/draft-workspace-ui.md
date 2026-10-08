@@ -160,3 +160,8 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 ## 七 P0 出站同级 Mux 四字段 consumer 合同 #1930
 
 [#1930](outbound-mux-form.md#pm-独立验收与交付) 已接 C29-F06 新同源 consumer：当前 `texts.outbounds` 明确选择已有七 P0，仅同级 mux 的 enabled/bool、concurrency 与 xudpConcurrency 完整 signed int16、xudpProxyUDP443 原 string。对象 Keep/Use/Unset、成员 Keep/Set/Unset 保未编辑 presence/token/空与未知 policy/disabled 其他成员，Cancel/no-op 原文；新表单挂原 editGroup/formsEditKey，与全部原表单含 no-op 双向失效。PM 已独立 normal production 七目标共同 Save/同 DB-key 新 Controller 新 browser 全部 28 实际值及 35 动作控件回读/原 Compile、非法 policy 显式纠正恢复和全表边界亲验通过，原 C17-F03/C16-F09 顶层 Mux 不变。完整 source/输入/断言/实际结果与 typed-local-renderer 限制取本题任务；不扩本旧工作区历史应用证明、协议/flow 运行兼容、Core/Push/网络矩阵或永久 owner。
+
+
+## VLESS RAW+REALITY 出站连接 consumer 合同 #1936
+
+[#1936](outbound-vless-connection-form.md)已接 C29-F06 同源 consumer：明确已有 VLESS RAW+REALITY matching 对象的 address/port/encryption/flow 与五客户端 Reality string，只把九成员明确 lossless 差异交原 editGroup/formsEditKey；PM 独立 normal production 亲验原 Save/同 DB-key 新 Controller新browser九实际控件回读/Compile、原空 encryption 显式纠正及全表边界通过。internal service_uuid 不新增显示编辑生成/Client入口，RAW+REALITY/provider/side-filter不改，全部十七表单双向含no-op失效及原两生成guard由公共组件验证。完整行为、随交最小 source/PM 亲验输入与资源收口见本题；不扩本旧工作区历史应用证明/Core网络/Push或永久owner。

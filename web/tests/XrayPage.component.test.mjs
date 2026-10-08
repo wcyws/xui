@@ -918,6 +918,39 @@ try {
   savedBasicVersion=Number(stored.draft_version);
   console.log('Mux -> local/Save failure retention, all sixteen forms reciprocal no-op, both stale generators, text/pending/reload/restore: PASS (HTTP simulated)');
 
+  const vlessDlg = () => renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === 'Edit outbound VLESS connection fields');
+  const vlessRows = parse(area('outbounds').props.value);
+  vlessRows.push({id:'vless-existing',tag:'relay',protocol:'vless',vless:{address:'old.test',port:443,encryption:'none',service_uuid:'internal-kept',transport:{Kind:'raw'},security:{Kind:'reality',Reality:{PublicKey:'kept'}}}});
+  await edit('outbounds',stringify(vlessRows,null,2)); await click('Save Draft');
+  const openVLESS = async () => { const index=parse(area('outbounds').props.value).findIndex(r=>r.id==='vless-existing'); await basicChange('Existing local VLESS connection outbound',String(index));await click('Edit outbound VLESS connection fields'); };
+  const vlessSet = async value => {await changeInDialog('Edit outbound VLESS connection fields','address action','set');await changeInDialog('Edit outbound VLESS connection fields','address value',value);};
+  const beforeVLESS = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
+  await openVLESS();await vlessSet('cancel');await click('Cancel VLESS connection edit');assert.equal(area('outbounds').props.value,beforeVLESS.outbounds);
+  await click('Compile saved Draft');await openVLESS();await vlessSet('new.test');const vlessCalls=calls.length;await click('Submit VLESS connection to local Draft');assert.equal(calls.length,vlessCalls);
+  assert.equal(renderer.root.findAll(e=>e.props['aria-label']==='Compiled Draft preview').length,0);
+  const submittedVLESS=area('outbounds').props.value,expectedVLESS=parse(beforeVLESS.outbounds);expectedVLESS.at(-1).vless.address='new.test';assert.deepEqual(parse(submittedVLESS),expectedVLESS);
+  for(const group of ['inbounds','core','raw_patch'])assert.equal(area(group).props.value,beforeVLESS[group]);
+  failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,submittedVLESS);failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  const originalsVLESS=[...muxOriginals,[openMux,'Submit Mux to local Draft','Edit outbound Mux fields']];assert.equal(originalsVLESS.length,16);
+  const vlessNoopCalls=calls.length;
+  for(const [openOriginal,submitLabel,dialogLabel] of originalsVLESS){
+    await openVLESS();await vlessSet('stale');await openOriginal();const dlg=renderer.root.find(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel);
+    await act(async()=>dlg.findAllByType('button').find(e=>e.children.join('')===submitLabel).props.onClick());assert.equal(vlessDlg().length,0,submitLabel);
+    await openOriginal();await openVLESS();await click('Submit VLESS connection to local Draft');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogLabel).length,0,dialogLabel);assert.equal(area('outbounds').props.value,submittedVLESS);
+  }
+  assert.equal(calls.length,vlessNoopCalls);
+  for(const [deferName,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(deferName==='pair')deferPair=true;else deferShortID=true;await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openVLESS();await click('Submit VLESS connection to local Draft');assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());if(deferName==='pair')deferPair=false;else deferShortID=false;
+  }
+  assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);
+  for(const group of ['inbounds','outbounds']){await openVLESS();await vlessSet('stale');await edit(group,area(group).props.value);assert.equal(vlessDlg().length,0);}
+  await openVLESS();await edit('core',area('core').props.value);await edit('raw_patch',area('raw_patch').props.value);assert.equal(vlessDlg().length,1);await click('Cancel VLESS connection edit');
+  for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']){await openVLESS();await vlessSet('stale');await click(action);assert.equal(vlessDlg().length,0);}
+  await openVLESS();await click('Restore selected Document');await click('Confirm restore');assert.equal(vlessDlg().length,0);
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('VLESS connection -> original local/Save, seventeen forms reciprocal no-op and both stale generation guards: PASS (HTTP simulated)');
+
 
 
 
@@ -1047,6 +1080,7 @@ try {
   stored.document.outbounds = parse(submittedProxy);
   stored.document.outbounds.push(wireGuardRow);
   stored.document.outbounds.push(expectedHY.at(-1));
+  stored.document.outbounds.push(vlessRows.at(-1));
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
@@ -1058,6 +1092,7 @@ try {
   await openOutboundFM();await outboundFMSet('stale-node-outbound-finalmask');
   await openOutboundSO(); await outboundSOSet('123');
   await openMux(); await muxSet('123');
+  await openVLESS(); await vlessSet('stale-node-vless');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -1070,7 +1105,7 @@ try {
   await act(async () => { navigate('/nodes/second-node/xray'); });assert.equal(nodePair.signal.aborted,true);await act(async()=>nodePair.resolve());deferPair=false;
   assert.equal(proxyDialog().length, 0);
   assert.equal(wireGuardDialog().length, 0);
-  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);
+  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);
   assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
@@ -1087,6 +1122,7 @@ try {
   await openOutboundFM();await outboundFMSet('stale-pending-outbound-finalmask');
   await openOutboundSO(); await outboundSOSet('456');
   await openMux(); await muxSet('456');
+  await openVLESS(); await vlessSet('stale-pending-vless');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -1101,7 +1137,8 @@ try {
   assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local Hysteria2 FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
-  assert.equal(basicControl('Existing local Mux outbound').props.disabled,true); assert.equal(muxDlg().length,0);
+  assert.equal(basicControl('Existing local VLESS connection outbound').props.disabled,true);assert.equal(vlessDlg().length,0);
+  assert.equal(basicControl('Existing local Mux outbound').props.disabled,true); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
   assert.equal(basicControl('Existing local Sockopt outbound').props.disabled,true);assert.equal(outboundSODlg().length,0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
   assert.equal(basicControl('Existing local FinalMask inbound').props.disabled,true);assert.equal(finalMaskDialog().length,0);
@@ -1135,6 +1172,7 @@ try {
   await openOutboundFM();await outboundFMSet('stale-api-outbound-finalmask');
   await openOutboundSO(); await outboundSOSet('789');
   await openMux(); await muxSet('789');
+  await openVLESS(); await vlessSet('stale-api-vless');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -1149,7 +1187,7 @@ try {
   assert.equal(finalMaskDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/stale-finalmask/);
   assert.equal(proxyDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-proxy/);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
-  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);
+  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
   assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);
