@@ -5,6 +5,37 @@ type Row = Record<string, unknown>;
 export type BasicFields = { tag: string; listen: string; port: string; default_outbound_id: string };
 export type BasicInbound = Row & { id: string; tag: string; protocol: string };
 export type BasicOutbound = Row & { id: string; tag: string; protocol: string };
+export const transportArms = { raw: 'Raw', xhttp: 'XHTTP', ws: 'WS', grpc: 'GRPC' } as const;
+export type InboundCombination = { transport: keyof typeof transportArms; security: 'none' | 'tls' | 'reality' };
+
+export function inboundCombination(inbound: BasicInbound): InboundCombination | null {
+  const { transport, security } = inbound;
+  if (inbound.protocol !== 'vless' || !isObject(transport) || !isObject(security) ||
+      !Object.keys(transportArms).includes(transport.Kind as string) || !['none', 'tls', 'reality'].includes(security.Kind as string)) return null;
+  return { transport: transport.Kind as InboundCombination['transport'], security: security.Kind as InboundCombination['security'] };
+}
+
+function applyCombination(row: BasicInbound, selected: InboundCombination | null) {
+  const original = inboundCombination(row);
+  if (!original || !selected) return false;
+  let changed = false;
+  if (selected.transport !== original.transport) {
+    const group = row.transport as Row;
+    group.Kind = selected.transport;
+    for (const arm of ['Raw', 'XHTTP', 'WS', 'GRPC', 'Hysteria']) delete group[arm];
+    group[transportArms[selected.transport]] = {};
+    changed = true;
+  }
+  if (selected.security !== original.security) {
+    const group = row.security as Row;
+    group.Kind = selected.security;
+    delete group.TLS;
+    delete group.Reality;
+    if (selected.security !== 'none') group[selected.security === 'tls' ? 'TLS' : 'Reality'] = {};
+    changed = true;
+  }
+  return changed;
+}
 
 export const vlessFields: FieldDefinition[] = [
   { name: 'decryption', kind: 'string', sensitive: true },
@@ -45,7 +76,7 @@ export function basicFields(row: BasicInbound): BasicFields {
 }
 
 // Change only the explicit field differences in the current local carrier.
-export function submitBasicFields(text: string, index: number, original: BasicFields, fields: BasicFields, protocolEdits: FieldEdits | null = null) {
+export function submitBasicFields(text: string, index: number, original: BasicFields, fields: BasicFields, protocolEdits: FieldEdits | null = null, combination: InboundCombination | null = null) {
   const inbounds = parse(text) as Row[];
   const row = inbounds[index];
   let changed = false;
@@ -56,5 +87,6 @@ export function submitBasicFields(text: string, index: number, original: BasicFi
   }
   const protocol = vlessProtocolConfig(row as BasicInbound);
   if (protocol && protocolEdits) changed = applyFields(protocol, vlessFields, protocolEdits) || changed;
+  changed = applyCombination(row as BasicInbound, combination) || changed;
   return changed ? stringify(inbounds, null, 2)! : text;
 }

@@ -45,10 +45,18 @@ try {
   assert.equal(control('decryption value').props.type, 'password');
   await change('flow action', 'set');
   await change('flow value', 'xtls-rprx-vision');
+  await change('Inbound transport', 'grpc');
+  await change('Inbound security', 'tls');
+  assert.match(markup(), /ws → grpc/);
+  assert.match(markup(), /none → tls/);
+  assert.match(markup(), /clear.*parameters.*complete.*existing.*forms.*not saved/i);
+  assert.equal(submissions.length, 0);
   await click('Submit to local Draft');
   const together = parse(input);
   Object.assign(together[0], { tag: 'common-submit', listen: '127.0.0.3', port: 2443, default_outbound_id: ' direct/opaque ? ' });
   Object.assign(together[0].protocol_config, { decryption: ' synthetic-decryption ', flow: 'xtls-rprx-vision' });
+  together[0].transport = { Kind: 'grpc', GRPC: {} };
+  together[0].security = { Kind: 'tls', TLS: {} };
   assert.equal(stringify(parse(submissions.at(-1))), stringify(together));
   await open(0);
   await change('flow action', 'unset'); // absent Unset is a byte-exact no-op
