@@ -76,3 +76,23 @@ Zcode 本轮 fresh 四公开队列空；两字段/原 Basic/同 local/Save/中�
 ## Worker 本人证据
 
 仅正式 Worker 在此末追加本人实际实现、Reference、连续 commits、必要 RED/GREEN/typecheck/production 结果、唯一可运行材料和限制。
+
+### WORKER-PM16-1953 本人实现与随交证据（2026-10-09）
+
+本人 root 原服务，thread `01a11c41-6f51-77c3-a071-c101e002ef25`、非空首 turn `01a11c41-701b-7d91-959f-2ac6d54d16cd`；live 与持久列表核 Sol/high、never/full、assigned clean detached `6ddfed02a3975c5effea55e71ca49f575ca188aa`。合同 v1 与适用 current/catalog 镜像实际核读；STARTED/runtime/config/Reference 证据在本人 `.local/inbound-vless-protocol-form/`。服务全局默认与实际 thread 配置分别记录，没有改模型或另建 Role/分支/PR。
+
+原 Basic 现有目标/打开/取消/Submit 中增加 VLESS 协议组，复用 XHTTPField/FieldEdits/applyFields；decryption 隐藏原摘要、password 输入，flow 仅提示共同绑定用户语义。两个 string 与原四基础字段一次局部 lossless Submit；id/protocol/实际 Kind 只读。Keep、同值 Set、absent Unset/no-op 保原文；明确 Set 含空白/空值与原 null/非 string 替换、Unset 仅删所选键，其他键/presence/数字 token/对象/其他入站保持。非对象协议配置组明确不可编辑，原基础字段仍可用；HY2 保持。原 XrayPage 接线/失效机制直接复用，无 Go/API/schema/依赖/样式/第二选择器变更。
+
+连续提交：`265d0d1ccaa7165d03a7f0256894c69fda520521` 原共同 Submit 产品与 tracer test；`011b926b5a74e4d952edb3adc0b33fc988e85870` 保持/动作/原 workspace 失效；`06d0b3e88ac10b827e6bec22970404b16b45fa74` 未 Save 的新 VLESS 从原 Basic 编辑。产品四路径是两个 Basic 文件和两个既定公共组件测试。本人首次真实 RED：`RED-01.log`，基线缺 `decryption action` 控件；其后 GREEN-01/GREEN-02、XrayPage-05、typecheck-01 与正常 production build 均通过。新字段共同原 REST Save/模拟失败保 local、相关其他表单 no-op 双向失效、两旧生成 guard、core/raw 独立、Node/API/pending/重读恢复的证据为 HTTP 模拟，未冒称生产持久或 Core 证明。
+
+本人实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 完整 `frontend/src/pages/inbounds/form/protocols/vless.tsx`、Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `infra/conf/vless.go` inbound Build 至 decryption/fallback 边界，逐文件 SHA256 在 `reference-read.json`。采用清楚协议分组及服务端 decryption/实际 client.flow 的区分；拒绝面板 encryption 副本、生成 API/testseed/default none、协议重建和普通 UUID 控件。现 XUI string provider/中心投影/renderer 省略优先，不复制外部业务代码，也不把 Compile 成功等同 Core 合法性。
+
+唯一可运行材料：[source/README](/work/xui/.worktrees/worker-pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/source/README.md)，项目 venv Python `source/run.py --repo "$PWD" --run-root "$PWD/.local/inbound-vless-protocol-form/run/pm-01"`；PM 从本人 assigned 新 run-root 亲跑。稳定 #1951 seed 与 #1946 parent runner/全表 snapshot 只读适配并记精确 hashes，无旧包/树恢复或旧创建/网络矩阵。实际输入 `form-input.json` 与独立 literal `expected.json` 分开；每 Save 先将完整 UI local 与原 Document+独立 expected 比较，再用原 typed decoder 规范化 expected，没有用新产品 helper 重算期望。
+
+本人成功 production [worker-04/summary.json](/work/xui/.worktrees/worker-pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/run/worker-04/summary.json)：正常 `web/build-production.sh` embedded SPA、14 migrations/新 SQLite/持久 SecretCodec key、两个 normal Controller 与两个 fresh browser profile。两协议字段及原四字段实际控件一次 Submit/原 Save；同 DB/key 新 Controller/新 browser 六个实际值回读，两协议控件显式切 Set 回读后 Cancel 不 Submit。完整十二字段 Compile 比较通过，两个实际绑定 GlobalClient 的 UUID/CoreEmail/stat、identity/outbound maps 与中心 Binding 行不变；compiled inbound binding Tag 跟随明确改名，目标 decryption 与两个 client.flow 按原 provider 消费，旧 HY2/其他完整产物/trace 保持。原明确 default ID 输出新 route 与唯一实际 reachability finding 派生变化按独立 expected 断言。
+
+另一次原 Basic 显式 Set flow 空 string→原 Save/Compile，每个实际 client.flow 省略；仅一条 negative null 通过原 JSON 编辑器显式输入并 Save，原 Compile HTTP500/INTERNAL_ERROR、无产物，原 Basic flow Unset/Save 恢复与空 flow 完整产物相同。此 negative JSON 输入单列，不冒充新增 string 控件的成功编辑。首轮准备的非 matching TLS arm 被原 Compiler 拒绝；后续错误面板 selector 探针修正，均仅材料开发，原产品没有为探针改行为；成功可运行 source 已完整交齐。
+
+20 browser stages 中 16 pure 全 schema/14 表零写，4 Save 各只改目标 Document/version/update time 且 version 精确 +1；两个正常 shutdown 另各全表零写。created/applied/原身份四 Binding/独立非零 A-B 政策与贡献水位及 cycle/lifetime 历史/其他 NodeDraft/Task/revision 全行保持。实际 HTTP/Compile/输入/expected/全表 checks/实际控件回读/source-build hashes 与进程退出结果均在成功 run；两个 Controller 正常 exit0、sentinel 零 TCP。normal polling 保持，encrypted invalid prepared SSH key 是隔离前提，不是通用网络结论。
+
+仅证明 UI/local/中心持久/原 Compile 消费；local token 保真、typed DB 规范化与 renderer 空值省略分别说明，不称完整协议/组合/Core 支持性/网络 SSH-Push/节点应用或 C12-F01。本人无获准未完债、无业务代码删除，PM-owned current/catalog/PR/独立验收合并与生命周期尾项由 PM 原链继续。必要 source/真实输入结果留本人 local；可重建 DB/key/binary/cache/profile 和重复 source 正常清理，交付/保留入口见本人 local `DELIVERY.md`。
