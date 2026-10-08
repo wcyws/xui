@@ -31,18 +31,20 @@ class CurrentViewTests(unittest.TestCase):
             important = self.s.message('P', 'S', 'decision', 'original unresolved question', ['original.md'])
         before = {table: [tuple(r) for r in self.s.db.execute('SELECT * FROM ' + table)]
                   for table in ('roles', 'instructions', 'messages', 'notifications')}
-        outbox = self.cli('outbox', '--role', 'S', '--current')
+        outbox = self.cli('outbox', '--role', 'S')
         self.assertEqual({r['id'] for r in outbox}, {'old-received', 'old-unknown', 'current-handled'})
         self.assertEqual({r['id']: r['task_state'] for r in outbox},
                          {'old-received': 'accepted', 'old-unknown': 'accepted', 'current-handled': 'working'})
-        inbox = self.cli('inbox', '--role', 'S', '--current')
+        self.assertEqual(self.cli('outbox', '--role', 'S', '--current'), outbox)
+        inbox = self.cli('inbox', '--role', 'S')
         self.assertEqual({r['instruction_id'] for r in inbox},
                          {None, 'old-received', 'old-unknown', 'current-handled'})
         self.assertEqual(next(r for r in inbox if r['id'] == important)['summary'], 'original unresolved question')
         self.assertEqual(next(r for r in inbox if r['id'] == important)['task_state'], 'accepted')
+        self.assertEqual(self.cli('inbox', '--role', 'S', '--current'), inbox)
         # Full history and full original text remain available through existing reads.
-        self.assertEqual(len(self.cli('outbox', '--role', 'S')), 4)
-        self.assertEqual(len(self.cli('inbox', '--role', 'S')), len(inbox) + 2)
+        self.assertEqual(len(self.cli('outbox', '--role', 'S', '--all')), 4)
+        self.assertEqual(len(self.cli('inbox', '--role', 'S', '--all')), len(inbox) + 2)
         self.assertEqual(self.cli('instructions', '--role', 'P')[0]['body'], 'full original old-done')
         after = {table: [tuple(r) for r in self.s.db.execute('SELECT * FROM ' + table)] for table in before}
         self.assertEqual(after, before)
