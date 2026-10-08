@@ -117,3 +117,7 @@ integrating `PM16-1953` 本人独立审 Worker 四笔完整 diff 与全部实际
 - [Worker必要最终材料](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/worker-evidence/DELIVERY.md)、[原实际运行结果](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/worker-evidence/run/worker-04/summary.json)、[源与保全路由](/work/xui/.worktrees/pm16-inbound-vless-protocol-1953/.local/inbound-vless-protocol-form/worker-evidence/SOURCE_ROUTE.json)。原Worker路径在正常干净树回收后沿此入口读取，不另备份全树/ignored/Gitadmin/历史。
 
 产品及必要current/catalog同 [唯一PR #1954](https://github.com/wcyws/xui/pull/1954)。最终exact head/merge、Issue/#5、Worker自然completed/error=null→close/fresh精确archive及Git/必要资源收口只取原任务Issue/消息箱终包；不在产品commit预写未来终态或为最终SHA另建文档PR。全部PM-owned尾项完成才delivered并立即自然final，PM原树/本地分支留Supervisor。
+
+## 原 Basic 已有 VLESS 组合 consumer #1955
+
+[#1955](inbound-combination-form.md)在原 Basic 目标/对话框/Submit 内增加 transport/security 显式组合，与原基础和协议字段共同回同 local；最终未改组完全保持，实际改变组才清已知 typed arms 并建唯一空 matching arm，unknown/另一侧/协议/高级字段保持。WS+REALITY仅本次实际改变时阻止并保选择供显式纠正，坏组保基础/协议可用，警告不回显敏感参数。现 matching 专用表单补齐后，原 Save/同 DB-key 新 Controller/new browser 实际 Kind/字段控件回读/原 Compile 中心身份保持；原失效/两生成 guard、Save 失败保 local、保存前 Compile 读旧不变。完整本题合同/随交 source/PM 亲验及边界取新任务，旧协议/创建/基础/网络验收不扩；id/protocol/身份 Binding/出站内部 service_uuid/provider 保持，完整协议转换/Relay/Profile/网络 Push仍后继。

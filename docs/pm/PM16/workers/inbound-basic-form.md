@@ -79,3 +79,7 @@ PM实际独立终验 PASS：正常 `web/build-production.sh` 构建Controller并
 ## 原 Basic 的 VLESS 协议参数 consumer #1953
 
 [#1953](inbound-vless-protocol-form.md#pm-独立验收与交付)在原目标/打开/取消/Submit 内增加 decryption/flow 协议组，与原四基础字段一次回同 local。普通 protocol_config 两 string Keep/Set/Unset/敏感摘要与 password 复用现控件，非对象/absent 保原 JSON且原基础仍可用，Hysteria2 保持；原 editGroup/formsEditKey/相关目标文本与两生成 guard 沿用。原 Save/同 DB-key 新 Controller/new browser 两实际控件回读/原 Compile 投影真实中心身份，flow用于实际绑定用户，UUID/stat/Binding/A-B历史保持；原 renderer 省略空值且 Compile 不校验全部 Core 取值。完整本题材料/独立验收与剩余边界取新任务，原 #1855 四字段/网络证明不扩，不恢复本旧任务的完整资源备份指令。
+
+## 原 Basic 已有 VLESS 组合 consumer #1955
+
+[#1955](inbound-combination-form.md)在原 Basic 目标/对话框/Submit 内增加 transport/security 显式组合，与原基础和协议字段共同回同 local；最终未改组完全保持，实际改变组才清已知 typed arms 并建唯一空 matching arm，unknown/另一侧/协议/高级字段保持。WS+REALITY仅本次实际改变时阻止并保选择供显式纠正，坏组保基础/协议可用，警告不回显敏感参数。现 matching 专用表单补齐后，原 Save/同 DB-key 新 Controller/new browser 实际 Kind/字段控件回读/原 Compile 中心身份保持；原失效/两生成 guard、Save 失败保 local、保存前 Compile 读旧不变。完整本题合同/随交 source/PM 亲验及边界取新任务，旧协议/创建/基础/网络验收不扩；id/protocol/身份 Binding/出站内部 service_uuid/provider 保持，完整协议转换/Relay/Profile/网络 Push仍后继。
