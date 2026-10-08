@@ -123,7 +123,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 ```sh
 "$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
-"$RM" outbox --role SUPERVISOR
+"$RM" outbox --role SUPERVISOR --current
 "$RM" status --viewer SUPERVISOR --role PM04-1411
 ```
 
@@ -144,7 +144,8 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
-`status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录和其他命令的原字段保留，status消费者使用以上分组。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
+`report/send/handle`返回精简执行回执：report保留Role身份/绑定、state/phase/paused、更新时间、消息ID及投递结果；send省略重复指令正文；handle省略原消息正文/证据，保留处理人、时间和实际处理结论。错误、unknown状态及投递结果仍返回，执行回执不证明业务完成。完整原文和证据仍持久保存，按需从status、attention/inbox、instructions及已授权的review-evidence读取，不为核回执额外查询一遍。
+`status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录保持完整。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
 重要report先落盘，提交前完成资格核验，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
@@ -159,7 +160,9 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 "$RM" handle --role SUPERVISOR --message MESSAGE_ID --note '处理结论或所发后续指令ID'
 ```
 
-`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按[DELIVERY消息分类](DELIVERY.md#空闲等待与唤醒)处理；事项完成才handle，交付仍须独立验收后accept。普通回执仍可在`inbox`读取，查看本身不处理消息。
+`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按[DELIVERY消息分类](DELIVERY.md#空闲等待与唤醒)处理；事项完成才handle，交付仍须独立验收后accept。普通回执用`inbox --current`读取，查看本身不处理消息。
+
+日常管理及换任用`inbox/outbox --current`省略已验收任务中传输accepted且回执handled的旧指令流水；未收口下级的全部指令及未处理回执（含ack_handled）、任何未确认传输/回执及所有未处理重要消息仍返回。`task_state`标明所属任务状态，旧任务的未确认记录不表示应重启accepted Role。此选项不删除、handle或推定动作完成；去掉`--current`恢复原查询范围，inbox仍只返回未handle消息。同任务继任的`instructions`仍返回完整原指令，已handle但动作未完的事项仍按DELIVERY交接包承接。
 
 读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
@@ -296,8 +299,8 @@ Supervisor同账号自动交接由继任完成来源/理解核验后，核前任
 ```sh
 "$RM" finish-handoff --file /path/to/new-successor-result.json
 "$RM" instructions --role WORKER_TASK
-"$RM" inbox --role WORKER_TASK
-"$RM" outbox --role WORKER_TASK
+"$RM" inbox --role WORKER_TASK --current
+"$RM" outbox --role WORKER_TASK --current
 ```
 
 `finish-handoff`读取原create结果中的旧/新ID，核当前绑定仍属于这次交接，拒绝活动前任或用户排队输入，复用原`takeover`换绑，再fresh核前任并归档、精确读回。换绑后归档失败，用同一结果文件重调；不把当前新绑定误当旧任、不重新创建。旧额度失败保真实error，interrupted仍按原逻辑置paused；Role、parent、目标、合同、暂停、业务记录及下级绑定保持。登记过的待交接在归档读回并清理本次提醒后完成；换绑成功但归档未完成保留原待办。它不核业务ready或通知下级，前置和后续仍按本节执行。
