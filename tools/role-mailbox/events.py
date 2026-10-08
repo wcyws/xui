@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
 
-IMPORTANT = ('blocked', 'decision', 'delivered', 'checkpoint', 'runtime_error')
+IMPORTANT = ('blocked', 'decision', 'delivered', 'checkpoint', 'runtime_error', 'runtime_settled')
 
 
 def local_gate(store, role):
@@ -95,7 +95,7 @@ def reconcile(store, notice, rpc):
 
 
 def pending(store, role, unassigned=False):
-    sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL AND kind IN (?,?,?,?,?)"
+    sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL AND kind IN (?,?,?,?,?,?)"
     if unassigned:
         sql += ' AND notification_id IS NULL'
     return [dict(r) for r in store.db.execute(sql + ' ORDER BY id', (role, *IMPORTANT))]
@@ -119,7 +119,9 @@ def push(store, role, rpc):
             # not swallow a new event that arrived after the manager read its inbox.
             for row in store.db.execute(
                     "SELECT * FROM notifications WHERE recipient=? AND thread_id=? "
-                    "AND state IN ('queued','unknown') ORDER BY created_at", (role, record['thread_id'])).fetchall():
+                    "AND state IN ('queued','unknown','cancelling') ORDER BY created_at", (role, record['thread_id'])).fetchall():
+                if row['state'] == 'cancelling':
+                    return {'state': 'held', 'reason': 'Original notification cleanup unresolved; inspect before any new submission'}
                 candidate = reconcile(store, dict(row), rpc)
                 if candidate['state'] in ('queued', 'unknown'):
                     notice = candidate
@@ -197,6 +199,8 @@ def cancel_notifications(store, role, rpc=None, old_thread=None):
                     if any(q['id'] == item['id'] for q in queued(rpc, notice['thread_id'])):
                         raise
                     # Already consumed: do not interrupt work. attention gates effects.
+        if not deleted and notice['state'] != 'consumed' and not find_input(rpc, notice):
+            raise RuntimeError('Original notification outcome unresolved; cannot retire or replay it')
         with store.db:
             store.db.execute('UPDATE notifications SET state=?,error=? WHERE id=?',
                              ('cancelled' if deleted else 'retired',
@@ -249,6 +253,26 @@ def attention(store, role):
         return {'state': 'ready', 'messages': pending(store, role)}
 
 
+def record_settled(store, role, info):
+    """A report may wake its manager before the reporting turn has finished."""
+    kind = 'delivered' if role['state'] == 'delivered' else 'decision'
+    report = store.db.execute('SELECT id FROM messages WHERE sender=? AND kind=? ORDER BY id DESC LIMIT 1',
+                              (role['id'], kind)).fetchone()
+    if not report:
+        return
+    previous = store.db.execute("SELECT evidence FROM messages WHERE sender=? AND kind='runtime_settled' "
+                                "ORDER BY id DESC LIMIT 1", (role['id'],)).fetchone()
+    if previous:
+        observed = json.loads(previous['evidence'])[0]
+        if (observed['thread_id'], observed['turn']['id']) == (info['thread_id'], info['turn']['id']):
+            return
+    with store.db:
+        store.message(role['id'], role['parent'], 'runtime_settled',
+                      'Reporting turn naturally completed; revisit message ' + str(report['id'])
+                      + ' and fresh-check remaining lifecycle work; this is not acceptance or proof of child-chain completion',
+                      [{**info, 'report_id': report['id']}])
+
+
 def check(store, rpc):
     """One mechanical pass. No idle timers, model reviews, or automatic task repair."""
     problems = []
@@ -297,6 +321,10 @@ def check(store, rpc):
                                 store.message(role['id'], role['parent'], 'runtime_error', issue,
                                               [info])
                         problems.append({'role': role['id'], 'issue': issue, 'turn': turn})
+                elif (turn.get('status') == 'completed' and turn.get('error') is None
+                      and info['runtime']['type'] in ('idle', 'notLoaded') and role['parent']
+                      and role['state'] in ('delivered', 'needs_decision')):
+                    record_settled(store, role, info)
             except (ValueError, OSError, RuntimeError) as error:
                 record_problem(store, role['id'], str(error), problems)
         for row in store.db.execute("SELECT * FROM notifications WHERE state IN ('queued','unknown')").fetchall():
