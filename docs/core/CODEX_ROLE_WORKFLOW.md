@@ -202,13 +202,15 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 ## 项目级机械检查
 
-用一个项目级入口每600秒检查：原生turn失败、下级异常结束而未报告交付/阻塞/待裁决，以及重要消息未解决的投递问题。只取必要runtime/turn摘要和持久投递记录，不读全量聊天或分析代码，不自动重派、中断、验收；单个Role/通知的服务读取失败记录原错误并继续核其余项，不把未查到当健康；管理者空闲但仍有下级执行是正常状态，turn completed不作为交付。
+用一个项目级入口每600秒检查：原生turn失败、下级异常结束而未报告交付/阻塞/待裁决，已报告交付/待决事项的自然终态，以及重要消息未解决的投递问题。只取必要runtime/turn摘要和持久投递记录，不读全量聊天或分析代码，不自动重派、中断、验收；单个Role/通知的服务读取失败记录原错误并继续核其余项，不把未查到当健康；管理者空闲但仍有下级执行是正常状态，turn completed不作为交付。
 
 ```sh
 "$RM" check --quiet
 ```
 
-该命令执行一次机械检查；正常无stdout、不调用模型、不发聊天消息。新运行异常生成`runtime_error`给直属上级，同一异常只通知一次，有新事实才更新；投递结果未明核原请求，不制造新的提交来试探。
+该命令执行一次机械检查；无新事件时无stdout、不调用模型、不发聊天消息。新运行异常生成`runtime_error`给直属上级，同一异常只通知一次，有新事实才更新；投递结果未明核原请求，不制造新的提交来试探。
+
+下级报告delivered/decision后仍可能执行收尾或处理新指令。检查器观察其最新turn自然completed/error=null且runtime idle/notLoaded时，生成一次`runtime_settled`给直属上级，引用原报告和实际thread/turn；去重保存在原消息记录，同一turn不会每轮重发。原提醒未消费时合并，已消费则接续上级核原事项、最新队列及子链事实；普通status/ack仍静默，不把该事件当验收或子链已安全返回。它按现有600秒检查周期发现，不承诺即时唤醒。暂停/accepted门槛保持。
 
 在当前用户已有cron启用唯一项目级检查项：
 
@@ -230,7 +232,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 ```
 
 PM 对 Worker 执行同一动作；Reviewer 由 Supervisor 验收其判断交付。`accept` 按 DELIVERY 的终态边界锁定新工作，包括该 Role 发出/收到的新 `send`、`report`、创建下级及 `create --successor`；不能把 PM 中间 PR 当成整个 PM 目标验收。已有指令 ID 的幂等查询、摘要读取和必要收口保留。`handle` 不代替 `accept`，工具不代做代码/验证检查。
-`accept`清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。验收已登记但清理失败时，核原结果后以同一delivery和验收证据重调accept，仅完成余下清理，不改验收记录或重开任务。
+`accept`同时处理该Role给本管理者的终态接续消息，再清理该Role及其所属链待执行的本集成提醒，保留用户输入和业务记录；accepted不得takeover或unpause。验收已登记但清理失败时，核原结果后以同一delivery和验收证据重调accept，仅完成余下清理，不改验收记录或重开任务。
 按GITHUB完成收口，再核自然终态、用`rpc thread/archive`归档精确threadId并读archived列表；跨用户读取不带threadId的列表时用`rpc thread/list --runtime-thread THREAD_ID --file params.json`选择该thread所属服务。该入口按上方暂停门槛先清本集成提醒；当前绑定及已换绑前任都核runtime与最新turn，当前绑定清理队列后再核一次；任一仍活动即拒绝归档，不借archive隐式中断。
 必要中断仍用`rpc turn/interrupt`的threadId/turnId，由本Role管理者决定并等终止；不凭超时中断。
 归档不删除工作树，资源按 GITHUB 精确回收，保全资源不动。

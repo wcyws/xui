@@ -496,7 +496,7 @@ class Store:
         self.actor(role)
         sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL"
         if attention:
-            sql += " AND kind IN ('blocked','decision','delivered','checkpoint','runtime_error')"
+            sql += " AND kind IN ('blocked','decision','delivered','checkpoint','runtime_error','runtime_settled')"
         return [dict(r) for r in self.db.execute(sql + " ORDER BY id", (role,))]
 
     def instructions(self, role):
@@ -532,6 +532,11 @@ class Store:
                 self.db.execute(
                     "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? WHERE id=?",
                     (now(), self.role(manager)["thread_id"], evidence, delivery))
+        with self.db:
+            self.db.execute(
+                "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? "
+                "WHERE sender=? AND recipient=? AND kind='runtime_settled' AND handled_at IS NULL",
+                (now(), self.role(manager)["thread_id"], evidence, role, manager))
         events.cancel_tree(self, role, rpc)
         if not events.pending(self, manager):
             events.cancel_notifications(self, manager, rpc)

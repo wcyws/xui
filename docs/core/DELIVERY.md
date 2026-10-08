@@ -212,7 +212,7 @@ Worker完成合同后以`delivered`和真实final自然结束，PM继续验收�
 
 ## 状态汇报与高层核对
 
-所有Role在实际阶段变化时更新短状态，收到临时指令后明确回执；普通status、阶段证据追加和ack只保存摘要/回执，不启动上级。blocked、decision、delivered、checkpoint及新运行异常先持久保存，再通过原生queue推送直属上级；不自动逐级转发。PM能解决的自行处理，跨目标/ownership或用户裁决才上报Supervisor。无变化不重复写状态，正常执行和空闲不另设项目定时聊天通知。
+所有Role在实际阶段变化时更新短状态，收到临时指令后明确回执；普通status、阶段证据追加和ack只保存摘要/回执，不启动上级。blocked、decision、delivered、checkpoint、新运行异常及已报告交付/待决事项的自然终态接续先持久保存，再通过原生queue推送直属上级；不自动逐级转发。PM能解决的自行处理，跨目标/ownership或用户裁决才上报Supervisor。无变化不重复写状态，正常执行和空闲不另设项目定时聊天通知。
 原生队列提交/消费、查看、handle处理和accept验收是不同事实。上级一次读取当前重要事项，沿原任务处理并逐条handle；交付仍由直接上级核真实成果再accept。投递合并、去重及暂停门槛只见[通信操作](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，宿主进度输出不作为业务事件。
 无直接上级的Supervisor在消息箱更新自身短状态，裁决请求和最终交付仍在用户任务中报告。
 
