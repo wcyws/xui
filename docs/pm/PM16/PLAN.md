@@ -1,6 +1,6 @@
 # PM16 当前 Web 接入计划
 
-[#1942](https://github.com/wcyws/xui/issues/1942) 只交已有七 P0 出站共同 tag/send_through 表单、原 Save/同 DB-key 新 Controller 新 browser 全控件回读/Compile与稳定 ID 默认路由新 tag，tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-basic-1942`。完整产品合同/精确路径/source和PM亲验取 [任务v1](workers/outbound-basic-form.md)。
+[#1942](https://github.com/wcyws/xui/issues/1942) 只交已有七 P0 出站共同 tag/send_through 表单、原 Save/同 DB-key 新 Controller 新 browser 全控件回读/Compile与稳定 ID 默认路由新 tag，tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-basic-1942`。完整产品合同/精确路径/source和PM亲验取 [任务v1](workers/outbound-basic-form.md)。已有consumer及PM独立normalproduction亲验已通过，14实际值回读/稳定ID路由/原失败纠正和全表边界见 [独立验收](workers/outbound-basic-form.md#pm-独立验收与交付)；精确唯一PR与Role/Git/资源终态只取#1942/#5，以下保留本结果的执行与退出要求。
 
 1. PM 核 assignment/live Issue/原基线、适用 current/七 typed builder/C17-F03/F04、固定 Reference 和 catalog CSV/MD 同文后提交完整合同/PLAN；从冻结commit分配唯一正式detached Worker，默认Sol/high，核非空首turn/config/持久列表/实际取得版本。
 2. Worker 同 texts.outbounds 增共同基础入口，tag Keep/Set无Unset、send_through Keep/Set/Unset，接原editGroup/formsEditKey/十八表单双向no-op失效；小步验证提交，交必要normal production七目标seed/browser/snapshot/实际输入结果。PM单写领域/current/catalog，不接管产品实现或Worker证明材料。

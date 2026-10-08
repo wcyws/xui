@@ -80,3 +80,31 @@ PM独立审完整diff/provider-consumer/全部source实际输入断言后在本�
 `duplicate-validate-response.json` 原 valid=false/validation.duplicate_tag，`duplicate-response.json` 原 HTTP500/INTERNAL_ERROR 且无 data/页面无编译产物；同一表单明确纠正，再 Save/Compile 恢复。25 browser pure 加2正常 shutdown 的全 schema/14表逐行零写，3次 Save 仅目标 Draft Document/version/updated_at 且各+1；created_at/applied、其他 Draft、所有协议/高级 arm、Client/Binding/internal service、独立非零 A-B 政策/贡献/raw/cycle/lifetime/history、原 Task/revision 保持。
 
 实际 summary、seed/config/input、HTTP/Compile/Validate/full-table snapshots/断言/build-process/browser-process/cleanup 均在 `run/worker-01/`，两个 Controller 正常退出码0、browser 正常关闭、SSH sentinel 零连接。未运行 Core/网络/Push；normal polling 保持，预备 invalid SSH key 在 TCP 前解析失败作隔离。send_through 原空 string 本地明确 Set，但原 typed Save omitempty/renderer 省略，重开真实 value 为空；其余 arbitrary/空白 string 仅证明保存/输出，不声称主机绑定。local unknown/null/token 保真与原 typed 规范化分开；旧网络/45控件矩阵及保全包未触碰。checkpoint 已发 PM，未构成审批或验收。本人产品与约定材料已齐，PM 继续完整 diff/source 审查、自身亲跑、accept/merge/current/Role/Git 收口。
+
+## PM 独立验收与交付
+
+2026-10-08，PM16-1942 本人独立审全部产品差异与允许路径、原 provider-consumer、六份可运行 source/实际七目标输入及所有断言。Worker产品 `9432c48218617e8f010b55e69d42adc39ebe3a51` 和末证据 `eb6f9efb2272064cb9c644b38c612965f156fa08` 已集成本分支；未改 Go/API/types/schema/dependency 或业务/fallback/兼容逻辑，永久 owner/points/Go calls 保持。Worker 自然 completed/error=null/idle 的实际取证在 PM `worker-final-live.json`。#1943 source `2f2acfb6` 的等待/机械检查新规则已实读，正常 merge main `9cbcc712` 于 PM `5d2468b60c7cc09491e1f0e9773d89f2300f792d`；Worker 产品材料已全部交回，无在途规则/工具动作依赖，未重新唤醒或覆盖 Worker，精确回执见 [#1943](https://github.com/wcyws/xui/issues/1943#issuecomment-6059549801)。
+
+本人亲跑上方默认命令于自身新 `run/pm-01`，tested head `5d2468b60c7cc09491e1f0e9773d89f2300f792d`；原 `web/build-production.sh`/embedded SPA、14 current migrations/新 SQLite、真实 repositories 与持久 SecretCodec 成功。七个实际目标同时通过原 Submit/一次 Save，停原 Controller/browser 后，同 DB/key 新 Controller/全新 browser profile 逐一重开共同表单，全部14实际 value inputValue 与默认 Keep 动作回读一致。实际输入如下（string 不 trim）：
+
+| 稳定 outbound ID / 协议 | 新 tag | 明确 Set send_through |
+|---|---|---|
+| upstream-freedom / freedom | zz-direct-renamed | `127.0.0.2` |
+| upstream-blackhole / blackhole | a-block-renamed | `""` |
+| upstream-vless / vless | a-relay-renamed | `origin` |
+| upstream-hysteria2 / hysteria2 | zz-hy2-renamed | `srcip` |
+| upstream-socks / socks | b-socks-renamed | `" source-as-authored "` |
+| upstream-http / http | z-http-renamed | `127.0.0.3` |
+| upstream-wireguard / wireguard | a-wg-renamed | `10.19.42.2/32` |
+
+原 Compile 逐稳定 ID/tag核七协议/common output；inbound.default_outbound_id 仍为 upstream-vless，原 routing.outboundTag 为 a-relay-renamed。新 tag 确实改变原 canonical 排序，各 trace pointer 实际指向新产物；仅归回明确两字段/对应路由 tag/排序和索引后，完整其他 config/json/outbound_identities/maps/trace 与 baseline 相等。dependency 仍只是 graph，未推断转发能力。
+
+同表单将 VLESS tag 明确设为 zz-direct-renamed 后 Save，原 Validate HTTP200/valid=false/validation.duplicate_tag，原 Compile HTTP500/INTERNAL_ERROR 无 data且页面无编译产物；同表单明确改回 a-relay-renamed，再 Save/Compile 恢复。25 browser pure 加2正常 shutdown 对全 schema/14表逐行零写；3次 Save 仅目标 Draft Document/version/updated_at 且各+1，合计+3，created_at/last_applied_revision/其他 Draft与所有其他表行保持。七对象除共同两字段外原序/协议arms/sockopt/xmux/mux/final_mask不改，内部service_uuid不同于两Client UUID、Binding/独立非零A-B政策/贡献/raw-cycle-lifetime/原Task-revision历史保持。
+
+PM 本人 `npm run typecheck --prefix web`、`node web/tests/OutboundBasicEditor.component.test.mjs`、`node web/tests/XrayPage.component.test.mjs`、实际受影响 `OutboundMuxEditor.component.test.mjs` 与 `InboundXHTTPEditor.component.test.mjs` 全部通过。公共组件覆盖 local词法/presence/无Unset tag/原string/相关shape/Cancel-noop、十八表单双向含no-op失效、两个迟到REALITY生成guard/原Save失败与Node/API/pending/文本/Save重读恢复隔离；HTTP为模拟，与上述normal production证明分列，不重验旧网络矩阵。
+
+PM必要材料统一入口为本人 assigned `.local/outbound-basic-form/`：`source/` 六文件与 `independent-review.json` 的最终hash；`run/pm-01/` source hash、实际seed/config/form-input/14值回读/HTTP-Compile-Validate/全表快照和断言/build-process-退出/cleanup；`pm-component-checks.json` 与日志；`pm-acceptance.json` 本人结果复核。Worker必要新输入/结果/61全表快照及Reference/config/自然终态来源逐hash只保一次在 `worker-evidence/retained-manifest.json`，其可执行source复用已核同hash的PM source，不复制旧包/完整树/cache/deps/DB-key/binary/profile。具体资源引用与回收只取Issue/最终交接入口。
+
+两个 Controller 正常退出0、browser均关闭，sentinel零SSH连接；normal polling保持，预备加密但不可解析SSH key在TCP前失败用于隔离。send_through空string本地明确Set，原typed Save omitempty/renderer省略，重开实际输入为空；任意空白/source string只证明存储输出，不声称主机绑定/Core接受。local unknown/null/numeric词法与typedDB规范化分开。原身份/协议/所有advanced/专用表单保持，仅UI/中心持久/原Compile和稳定ID路由，无Core网络/Push/Relay/WARP/Profile声明或获准未完成债。
+
+产品与必要current/两catalog行同唯一PR；精确PR/merge、原Worker自然终态current close/accept/fresh archive读回、正常无force Git回收、必要材料稳定引用以及Issue/tracking终态取[#1942](https://github.com/wcyws/xui/issues/1942)/[#5](https://github.com/wcyws/xui/issues/5)/原消息箱。不预写这些尾项；全部完成才PM delivered，PM原树和本地唯一branch留Supervisor。
