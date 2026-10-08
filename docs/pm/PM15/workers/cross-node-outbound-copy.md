@@ -141,3 +141,23 @@ Reference本人实读commit/文件/采用拒绝见[PM Reference](../REFERENCE_NO
 ## Worker实施证据
 
 冻结时尚未创建；唯一正式Worker仅在此节末追加实际交付证据。
+
+### WORKER-PM15-1965 实施交付（2026-10-09）
+
+本人真实thread `01a11dd5-8fd9-73c2-a632-9b52ad704fa7` / 首非空turn `01a11dd5-90b2-7243-a3b2-10496c2b5a54`；从授权detached `cdbceef29b94d66c3be0d7a26ba4bb07719c4bf4`连续提交，无辅助agent/第二branch/Issue/PR。首次环境、持久列表、root与冻结理解取assigned `.local/cross-node-outbound-copy/startup.json`；首次实际公共集成checkpoint已通过原mailbox报告PM（message940），未当审批等待。
+
+实施提交：`ff8a2a3fa0b0554e5c6d1658e79a0efa83a642bf`（pure完整typed深复制、同库单Tx/原Patch adapter/HTTP/root/router）；`73b600e2afff8812e86ed06adb61ed24fdc3aeaa`（REST及真实Web保存源consumer、严格wire/引用/SaveTx回滚/pure/UI定向测试）。完整产品测试head为后者。只新增/修改冻结允许的20个产品路径；本节为任务末追加，未修改PM正文、19current/catalog、永久owner、原provider/renderer/表单/已交业务。路径和source hash检查取本人 `.local/cross-node-outbound-copy/source/path-audit.json`；`git diff --check`通过。
+
+公共normal BuildController/Copy HTTP最小RED404→GREEN200后可GET，pure完整七arm及可变树独立、actual VLESS拒绝、四required非null string/未知字段/语法类型尾随及cause/request_id、目标引用/known dangling与最小新SaveTx失败均通过；REST/newcomponent/Page和typecheck通过。旧六协议/原控件只作为稳定provider/consumer消费，没有重验旧全包、身份/账本或网络/Core矩阵。定向命令、实际日志、全部已提交test source入口取本人必要材料README。
+
+唯一随交source入口：assigned `.local/cross-node-outbound-copy/source/README.md`，包含本人 `run.py`、`browser.mjs`、`snapshot.py`、固定公开input、首次GREEN前独立literal预期生成源及完整expected-copies/compiled；不是PASS摘要。PM可直接跨assigned读source，以`--repo "$PWD"`与新的`--run-root`亲跑；默认调用PM树原production build。Worker正常 `web/build-production.sh`嵌入SPA及正式binary在完整产品head成功；源码未变，final使用此binary。真实最终输出只在本人source下 `production-final/`；完整source/inputs/expected/driver SHA256和binary hash在该运行目录。未复用旧DB/进程/秘密或复制旧1962包；独立小Playwright驱动只在本ignored source，不改产品dependency/锁文件。
+
+真实SPA从保存source依次复制Freedom/Blackhole/SOCKS5/HTTP/HY2/WG，源local未保存marker全过程保持；每副本完整typed对应独立expected，新ID `outbound-1..6`。HY2 dependency选`target-dep`而dialer另选`target-dial`，副本保存前者ID及后者`existing-dialer` tag，未激活VLESS carrier不激活/造身份。六次逐边界全schema/十四表快照只目标Document/version/UpdatedAt各+1；目标旧出站/顺序/Inbounds/Core/RawPatch/CreatedAt/applied、源/其他Node、原身份/重复Binding、非零A/B策略/历史/watermark、空Task/revision保持。随后通过原目标六控件代表inputValue读取，原HTTP副本address独立编辑Save一次，再原入站明确选择副本`outbound-5`另Save一次；source持久值完全不变。
+
+同SQLite/key关闭后正常新Controller和新browser重开，六原控件、HY2 TLS ALPN顺序/重复、目标dialer与HE `18446744073709551615`真实inputValue保持。两次原Compile完整literal JSON/config、三maps/trace一致，显式入站routing消费`copy-hysteria2`，HY2输出目标dialer tag；重开/Compile全表零写。原renderer的canonical排序、TLS server-only证书省略、其他五类sockopt未输出、WG interface/workers保存hint均未扩展，不将保存/Compile称网络/Core运行有效。
+
+小target变体保留旧default `outbound-1`/dependency `outbound-2` dangling，新ID跳到`outbound-3`，原Compile仍真实missing错误；typed dangling dialer tag409与chooser后目标映射缺失404，实际页面保输入/两选择/code/request_id且Copy边界全表零写。缺Freedom目标仅SOCKS+所求HTTP副本，不补Freedom/重排/自动路由。真实SQLite `node_drafts` SaveTx trigger500零结果/零提交，公开Go原cause `outbound_copy_save_failure`保持；只新保存边界，不重演旧Binding失败。fixture公开原Patch删除/恢复目标映射的两次独立准备写与Copy零写明确分列，未删产品业务。确认摘要隐藏既有auth/key并展示白名单环境值/默认出口提醒。
+
+Reference本人实读并记录：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` OutboundsTab/helpers/inbound-clone；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` infra/conf/xray、transport/internet/dialer、proxyman/outbound、dispatcher。采用明确候选/追加/编辑/Save、tag lookup及隐式默认语义；拒绝JS clone、身份重置/默认值/自动重排路由/Push或探测，没有抄Reference实现。原commit/文件hash/采用拒绝取本人 `.local/cross-node-outbound-copy/reference-read.json`。
+
+运行限制：所有auth/key是公开测试哨兵；正常polling以不可解析SSH key在网络前失败，第二启动实际日志`ssh: no key found`，无Node连接、Push/SSH执行/文件部署或Core网络验证。known typed保全不解释opaque，现集合默认Freedom意图/Relay/VLESS后继owner及原1937/1943/1947–1950/指定保全保持。Worker实施与可复跑材料完整交付，无本题未完成实现债；PM仍须独立fixed-head全diff/source/literal审查并本人亲跑，再完成唯一PR/合并/current/Issue/Worker自然close-fresh归档/Git资源收口。
