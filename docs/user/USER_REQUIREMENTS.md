@@ -29,7 +29,7 @@
 [CODEX_ROLE_WORKFLOW](../core/CODEX_ROLE_WORKFLOW.md)。普通任务选择、执行、环境修复与收口自主完成，
 不逐项请示；用户只与 Supervisor 对话，关键产品行为、范围冲突或未授权业务删除才经 Role 链请用户裁决。
 Supervisor 集中判断能力目标和关键路径，PM 对可验收结果的集成负责并管理 Worker，Reviewer 按需独立判断；不得用辅助 agent 冒充正式 Role。所有 Role 在派遣、冻结、范围变化和收口时按 [DELIVERY 的决策边界](../core/DELIVERY.md#任务决策与完成边界)核对职责、框架、产品 spec 与当前任务，不能以已读、上级已冻结或历史惯例代替实际符合。
-有可执行工作时自主推进，管理者只等下级时自然结束turn，由重要事件接续，不靠反复查询或状态播报维持活动；持续推进、检查点与唤醒边界只见[DELIVERY](../core/DELIVERY.md#空闲等待与唤醒)。
+有可执行工作时自主推进；[本轮用户纠偏](../archive/2026-10-08_ROLE_CLOSEOUT_SIMPLIFICATION.md)明确省token不是禁止必要的收尾短等。消息分类、等待与接续唯一见[DELIVERY](../core/DELIVERY.md#空闲等待与唤醒)。
 Role工具属于XUI附属产品，源码及运行资源归项目，不保留外部独立项目；所有Role的指令、回执、摘要、事件、暂停与交接使用统一操作入口，管理与验收责任仍由DELIVERY定义。
 
 ## 参考项目与提问顺序

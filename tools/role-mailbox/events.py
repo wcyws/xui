@@ -147,7 +147,8 @@ def push(store, role, rpc):
             text = (marker(notice) + '\n直属下级有待处理事项。先执行 ' + command + ' attention --role ' + shlex.quote(role)
                     + '；若返回 held，结束本 turn；否则一次读取当前事项，沿原目标处理并逐条 handle。'
                     'checkpoint 是纠偏证据，不是新增审批。交付仍须独立验收后 accept。'
-                    '有可执行工作继续；只等下级时自然结束，不挂 wait。')
+                    '按 docs/core/DELIVERY.md 的“空闲、等待与唤醒”按消息类型处理；'
+                    '最终收尾可用 settle 静默短等一次，普通工作等待自然结束 turn。')
             result = rpc.call('thread/queue/add', {'threadId': record['thread_id'], 'clientUserMessageId': key,
                               'input': [{'type': 'text', 'text': text}]})
             added = True
@@ -256,9 +257,9 @@ def attention(store, role):
 def record_settled(store, role, info):
     """A report may wake its manager before the reporting turn has finished."""
     kind = 'delivered' if role['state'] == 'delivered' else 'decision'
-    report = store.db.execute('SELECT id FROM messages WHERE sender=? AND kind=? ORDER BY id DESC LIMIT 1',
+    report = store.db.execute('SELECT id,handled_at FROM messages WHERE sender=? AND kind=? ORDER BY id DESC LIMIT 1',
                               (role['id'], kind)).fetchone()
-    if not report:
+    if not report or (kind == 'decision' and report['handled_at'] is not None):
         return
     previous = store.db.execute("SELECT evidence FROM messages WHERE sender=? AND kind='runtime_settled' "
                                 "ORDER BY id DESC LIMIT 1", (role['id'],)).fetchone()
