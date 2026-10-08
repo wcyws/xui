@@ -1,12 +1,10 @@
 # PM06 当前能力计划
 
-本任唯一目标 [#1896](https://github.com/wcyws/xui/issues/1896)，tracking [#298](https://github.com/wcyws/xui/issues/298)：已有中心 ShortID provider→真实附属HTTP→既有VLESS/REALITY表单显式加入一个服务端值→原local/Save→同库进程与新页面重开/Compile。完整合同与材料在 [唯一任务](workers/reality-shortid-form.md)。原#1892/#1889/#1880已accepted收口，旧Role/资源不唤醒、不重跑。
+本任唯一目标 [#1920](https://github.com/wcyws/xui/issues/1920)，tracking [#298](https://github.com/wcyws/xui/issues/298)，Web [#5](https://github.com/wcyws/xui/issues/5)：已有 Hysteria2 出站的 typed Auth 与同源 address/port/Auth/UDPIdleTimeout 四字段，原 Save→同 DB/key 新进程新浏览器四实际控件回读→Compile→完整未改写产物官方 Core 上游认证正负证明。完整结果/合同/材料/亲验路径在 [唯一任务 v1](workers/outbound-hysteria-auth.md#pm-独立验收与交付)。产品和 PM 最小独立生产/官方 Core 亲验已通过，精确 PR/Role/Git/全资源尾项仍只取 #1920 终包；以下保持本周期的完整执行和退出要求。旧已交成果不重验、不唤醒 accepted，独立 #1918/PR1919 与 STATUS 保全不接管。
 
-1. 核原授权、current/完整合同、实际Reference与provider/consumer，自主冻结bodyless POST、ShortIDs有效列表追加和现请求失效语义；同时明确Worker材料和PM亲验路径，报范围checkpoint。
-2. 从含冻结task提交分配唯一detached Sol/high Worker；先接真实HTTP与表单生产入口，再交完整实现及最小可运行材料。PM单写获准领域/current/catalog及用户原文，永久owner不变。
-3. PM独立读fixed diff、真实装配/consumer与材料断言，亲跑正常embedded SPA/新SQLite生成→原Submit/Save→同DB新进程/新页面重开→原Compile；定向生成/取消零持久及失败迟到保编辑。provider/renderer/Push未改时按#1889原范围复用应用证明，不扩旧SQL500/TLS/九字段/身份或SSH部署矩阵。
-4. 能力checkpoint后无明确阻塞继续唯一PR review/merge、原Issue/tracking/下游、Worker自然final/独立accept/精确archive及原cwd服务读回、分支与任务资源收口；整个目标和必要尾项完成才delivered/natural final。PM自身树与完整包交Supervisor最后保全回收，本届到界不追加独立目标。
+1. 核本人真实非空 thread/turn/config/root 环境/assigned branch-HEAD/持久列表，完整读原 assignment/current/Function/真实 provider-consumer/固定 Reference，首次 status；冻结 endpoint/transport 两组四字段交互与 Worker source/run、PM 亲验路径，范围 checkpoint 后无阻塞继续。
+2. 从包含本 task 的冻结提交分配并创建唯一默认 Sol/high detached 正式 Worker，核实际首 turn/config/列表。Worker 同交 typed provider、仅 outbound auth 输出、同源四字段接线、小步公共行为验证及 runnable production/browser/Core 材料；PM 单写必要领域/current/catalog，无第二实现分支/PR。
+3. PM 独立读完整固定 diff、真实传递与材料输入断言，亲跑正常 production embedded SPA/production migrations/新 SQLite 四实际控件 Save→同 DB/key 新 Controller 新浏览器控件回读→Compile、timeout1 原失败同表单纠正；未改写 Compiled.JSON 官方 Core 受认证上游 marker/错 Auth 新连接负控。核只读/仅目标 Draft 保存、原身份 BindingA-B/非零账本历史保持，不重跑旧矩阵。
+4. 能力 checkpoint 后继续唯一产品与必要文档 PR exact-head review/merge、#1920/#298/#5、Worker 独立 accept/最新自然 final/error=null/空队列、精确 archive/原 cwd 列表读回、全原路径资源 size/digest/rawsymlink 与 Git bundle 保全后正常回收干净树。全部能力与 PM-owned 尾项才 delivered/natural final；PM 完整原树留 Supervisor 最后保全回收。
 
-范围冻结、唯一Worker三连续提交及PM固定代码/生产新增链独立验证已完成；必要current/catalog随同一产品PR集成。剩余仅唯一PR与原Issue/tracking、Worker验收归档及Git/资源收口，真实终态取原Issue。
-
-本周期实现/返修/亲验与必要收口沿原会话。只等Worker且无独立工作自然结束turn，重要事件接续。普通技术自主，真实产品/未授权删除/超路径沿PM→SUPERVISOR处理；Zcode本链留Codex，不拆已有纯provider或填队列。全部独立owner及指定保全保持，无本题未完成债。
+本周期实现/返修/亲验与必要收口沿原会话。只等 Worker 且无独立工作自然结束 turn，重要事件接续。普通技术按 Reference 自主，真实产品/未授权删除/超路径沿 PM→SUPERVISOR 处理；Zcode 本结果涉及 auth 秘密、shared side 与同页保存状态，留 Codex 内聚主线，不拆 mock/fixture 填队列。完整 TLS/advanced/Relay/WARP/Profile/创建删除复制与部署效果均不追加，无本题未完成债。

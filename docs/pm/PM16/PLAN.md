@@ -1,9 +1,7 @@
-# 已有 WireGuard 出站已消费字段表单 — #1911
+# PM16 当前 Web 接入计划
 
-本任唯一结果与合同取 [任务v1](workers/outbound-wireguard-form.md)。真实provider与新consumer已闭合；PM已独立完成正常production亲验与全部十一表单公共失效验证，最小证明见任务独立验收。列表/bytes/secret与原表单失效共同验证，原local/Save/同DB-key新进程新浏览器实际全控件回读/Compile为边界。
+[#1920](https://github.com/wcyws/xui/issues/1920) 由唯一 integrating PM06-1920 已在原 `texts.outbounds` 接入已有 Hysteria2 四字段上游表单；完整结果、单写路径、唯一 Worker/source/run 和 PM 亲验路径只取 [PM06 合同 v1](../PM06/workers/outbound-hysteria-auth.md)，执行步骤取其 [PLAN](../PM06/PLAN.md)。永久 PM16 ownership 和 tracking [#5](https://github.com/wcyws/xui/issues/5) 保持，无第二 PM16 实现链。
 
-1. 核实际环境/持久thread-turn/config/assigned分支基线/list，完整读规定current/catalog/provider/Reference，首次status回SUPERVISOR；冻结具体交互、Worker随交材料与PM亲验路径，scope checkpoint后创建唯一默认Sol-high detached正式Worker，核实际首turn/config/list并落#1911/#5。
-2. Worker实现/接线、小步验证提交、首次真实集成checkpoint、随交可运行材料。PM单写必要current/catalog；独立读完整diff/provider-consumer/source输入断言，亲跑全新正常embedded SPA/production migrations/SQLite全部新控件→原Save→同DB/key新进程新浏览器实际回读→原Compile及一次原builder失败显式纠正。
-3. 证据足够后能力checkpoint，唯一产品与必要文档PR exact-head review/merge；原Issue/tracking、Worker独立accept/自然final/精确archive原cwd列表、完整原路径size/digest/rawsymlink/Gitbundle保全后正常回收干净detached树。
-
-整个能力与尾项才PM delivered/自然final，原PM树留Supervisor保全。本届不追加WARP向导/其他协议/advanced/创建删除复制/网络效果；旧成果不重验、accepted不恢复、独立owner与指定保全不接管。精确启动/验收/生命周期取#1911/#5及local终包，不预写未来完成。
+1. 复用现 C29-F04→C29-F06、lossless 字段控件/formsEditKey 和原 Save/重读/Compile；四字段默认 Keep、Auth 隐藏，原 identity/version/Kind 只读，十二原新表单双向 no-op 失效。
+2. typed Auth 与 UI/测试/必要 current/catalog 同一产品 PR；PM06 已独立亲验正常 production embedded SPA/新 SQLite 四控件保存、同 DB/key 新进程新浏览器回读/Compile、timeout1 原失败显式纠正和未改写 Compiled.JSON 官方 Core 上游认证正负证明，通过要求/前提见任务独立验收。最小证据足够即收口，不扩旧矩阵或完整 TLS/advanced/其他能力。
+3. 能力/生命周期终态取 #1920，Web #5 留消费入口；旧 WireGuard/SOCKS/HTTP/Freedom/Blackhole及已交入站成果按原范围复用，accepted 不重启，独立框架/其他 owner 与 STATUS 指定保全保持。

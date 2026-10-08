@@ -19,6 +19,7 @@ var ErrRenderHysteriaSettings = derr.New(CodeRenderHysteriaSettings, "hysteria s
 
 // HysteriaSettingsJSON is the typed Hysteria settings JSON surface.
 type HysteriaSettingsJSON struct {
+	Auth           string                  `json:"auth,omitempty"`
 	Version        uint32                  `json:"version"`
 	UDPIdleTimeout uint32                  `json:"udpIdleTimeout"`
 	Masquerade     *HysteriaMasqueradeJSON `json:"masquerade,omitempty"`
@@ -43,7 +44,12 @@ func RenderHysteriaSettings(config Config, side Side) (HysteriaSettingsJSON, err
 	if timeout == 0 {
 		timeout = 60
 	}
+	auth := ""
+	if side == SideOutbound {
+		auth = config.Hysteria.Auth
+	}
 	return HysteriaSettingsJSON{
+		Auth:           auth,
 		Version:        config.Hysteria.Version,
 		UDPIdleTimeout: timeout,
 		Masquerade:     renderHysteriaMasquerade(config.Hysteria.Masquerade),

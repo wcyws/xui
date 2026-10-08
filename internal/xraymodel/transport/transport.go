@@ -73,6 +73,7 @@ type GRPCSettings struct {
 
 // HysteriaSettings contains Hysteria transport settings.
 type HysteriaSettings struct {
+	Auth           string `json:"Auth,omitempty"`
 	Version        uint32
 	UDPIdleTimeout uint32
 	Masquerade     *HysteriaMasqueradeSettings `json:"Masquerade,omitempty"`

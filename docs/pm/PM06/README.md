@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：中心 REALITY ShortID 追加与既有表单 #1896
+## 当前能力：已有 Hysteria2 出站上游认证与四字段表单 #1920
+
+integrating `PM06-1920` 直属稳定 `SUPERVISOR`，唯一目标 [#1920](https://github.com/wcyws/xui/issues/1920)，tracking [#298](https://github.com/wcyws/xui/issues/298)，Web 消费入口 [#5](https://github.com/wcyws/xui/issues/5)。当前 local 已有 Hysteria2 出站 address/port 与 transport Auth/UDPIdleTimeout 四成员表单已接原 Submit/Save、同 DB/key 新 Controller/新浏览器实际控件回读/Compile。PM 已独立审完整 diff/材料/真实链并亲验正常 production embedded SPA/14 migrations/SQLite 四控件保存重开、timeout1 原失败显式纠正及完整未改写 Compiled.JSON 的官方 Core 上游认证 marker/错误 Auth 新连接负控。十二表单双向 no-op/原生成隔离为公共组件验证；全 schema/14 表纯读保持、四次 Save 仅目标 Draft，原身份/Binding/非零账本历史保持。实际前提和本地 compiled Core 消费边界取本题独立验收，精确产品/Role/资源终态只取 #1920。普通交互、精确单写路径、随交可运行材料与 PM 亲验取 [合同 v1](workers/outbound-hysteria-auth.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#hysteria2-出站上游认证)。
+
+新增共享 typed `Hysteria.Auth` 仅出站输出非空原 `auth`；入站不输出 transport auth，原 PM04 Client/Binding→settings.clients/validator 身份仍唯一。原 timeout0 仅输出60、出站非nil Masquerade拒绝、TLS/FinalMask/其他原表单/身份策略账本历史保持。唯一产品 branch `codex/pm06-outbound-hysteria-auth-1920`，必要产品/current/catalog 同一 PR，永久 ownership 不变。完整结果、Worker/产品 Git/本题资源和 PM-owned 尾项完成才交回，原 PM 树留 Supervisor；精确启动/验收/生命周期取 #1920，其他能力不追加。
+
+## 已交中心 REALITY ShortID 追加与既有表单 #1896
 
 integrating `PM06-1896` 直属稳定 `SUPERVISOR`，承接 [#1896](https://github.com/wcyws/xui/issues/1896) / [tracking #298](https://github.com/wcyws/xui/issues/298)。复用已交 `GenerateRealityShortID()`，经新真实HTTP在当前有效VLESS/REALITY表单显式加入一个服务端ShortID，保已有列表、客户端ShortID和其他编辑，沿原Submit/local、Save、同SQLite进程/新页面重开、Compile。完整行为、单写路径、唯一detached Worker及PM亲验材料见 [task](workers/reality-shortid-form.md)，步骤见 [PLAN](PLAN.md)，取舍见 [Reference](REFERENCE_NOTES.md#reality-shortid-追加)。
 
@@ -16,7 +22,7 @@ PM已在固定产品提交独立核HTTP/函数注入与现consumer，亲跑正�
 
 integrating PM `PM06-1865` 直属 `SUPERVISOR`，承接 [#1865](https://github.com/wcyws/xui/issues/1865) / [tracking #298](https://github.com/wcyws/xui/issues/298)。本能力扩充原 Hysteria transport 的 typed masquerade 八字段，沿原 JSON 工作区 Save、同库重开、Compile 与网页显式 Push 到固定官方 Core，证明实际 HTTP/3 响应及原合法身份隧道保持。精确输入/presence/side/最小验证、唯一 Worker 产品路径与 PM 单写文档见 [冻结任务](workers/hysteria-inbound-masquerade.md)，步骤见 [PLAN](PLAN.md)，实际参考取舍见 [REFERENCE_NOTES](REFERENCE_NOTES.md#hysteria2-masquerade)。
 
-认证仍由 PM04 全局 Client/Binding 与原 validator 提供，无 transport.Auth 或第二口令。新增字段原值保存、headers/指针隔离；无masquerade保持原两字段与默认404，timeout0只在输出变60。file依赖目标已有目录，proxy依赖可达上游；本provider不含表单，Hysteria表单已由下述PM16 #1867消费，出站、TLS/Profile与文件分发仍后继。唯一 Worker 由本 PM 创建、指导、独立验收与自然收口；实际配置/提交/资源状态取 #1865，不恢复旧 accepted 角色。产品与获准 current/catalog 同一 PR，永久 ownership 不变。
+入站认证仍由 PM04 全局 Client/Binding 与原 validator 提供，入站 renderer 不输出 transport auth 或第二口令。共享 typed Auth 的出站新能力取 [#1920](workers/outbound-hysteria-auth.md)，不改变 #1865 原历史认证证明。新增字段原值保存、headers/指针隔离；无masquerade保持原两字段与默认404，timeout0只在输出变60。file依赖目标已有目录，proxy依赖可达上游；本provider不含表单，Hysteria表单已由下述PM16 #1867消费，出站、TLS/Profile与文件分发仍后继。唯一 Worker 由本 PM 创建、指导、独立验收与自然收口；实际配置/提交/资源状态取 #1865，不恢复旧 accepted 角色。产品与获准 current/catalog 同一 PR，永久 ownership 不变。
 
 PM 独立正常 Controller 嵌入 SPA/14生产 migrations/新 SQLite 与隔离 Node 终验已通过：原 JSON 八字段 Save、实际 SQL500 保本地输入与全部状态、同库进程新页面重开、Compile，只改 Draft 且零隐式 SSH/Apply；原网页7次显式 Push 都确认新 revision applied。固定官方 Core 的 HTTP/3 实际返回 string201及status0默认200、file200、proxy上游TLS校验失败502及明确insecure后200、rewriteHost true/false对应上游Host、unset恢复404；每个模式原合法身份新隧道保持、错误身份无隧道。具体证据、预备输入与 system-manager 隔离见 [独立验收](workers/hysteria-inbound-masquerade.md#pm-独立验收与交付)，唯一 PR 与 Role/资源尾项只取 #1865 终包。
 

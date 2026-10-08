@@ -14,7 +14,7 @@ PM 对领域/current/catalog、唯一 Worker、独立生产验收、唯一产品
 
 真实链为原网页 `texts.inbounds` → C02-F18 → C10-F02/F22 保存真实 Document → GET 同库重开 → C10-F06 同事务冻结 Document/PM04 Client 与 Binding → C11-F04 → C12-F10 → C17-F02/C14-F08 → C17-F01 final JSON/maps/Trace → 原网页 Deployments 显式 Push/同次 Frozen/revision/策略/Bundle → SSH/SFTP/CLI/UDS/Agent → 官方 Core。生产跨层已完整携带 `transport.Config`；不为扩字段改 API、持久服务或 DB schema。BuildHysteria2InboundIR 新增字段须复制原 Hysteria arm/masquerade/scalar pointers/headers map，renderer 产物与源 carrier 分离；不能只确认局部签名。
 
-认证继续原 PM04 全局身份 `HY2Auth`/`XrayUserStatIdentity` 和独立 Binding，经真实 projection/`settings.clients` 到官方 Hysteria validator。不新增 transport.Auth/共享口令，不更改资格、策略、账本或受控重载语义。masquerade 只响应普通或未成功认证 HTTP/3 请求；合法 tunnel 仍沿原 auth/StreamDispatcher。
+当前入站认证继续原 PM04 全局身份 `HY2Auth`/`XrayUserStatIdentity` 和独立 Binding，经真实 projection/`settings.clients` 到官方 Hysteria validator；入站 renderer 不输出 transport auth/共享口令，不更改资格、策略、账本或受控重载语义。原 #1865 未新增 Auth 的历史事实保留；[#1920](outbound-hysteria-auth.md) 新增共享 typed Auth 仅用于出站上游输出，入站可保存但不消费为第二认证来源。masquerade 只响应普通或未成功认证 HTTP/3 请求；合法 tunnel 仍沿原 auth/StreamDispatcher。
 
 ## 精确输入、输出与 presence
 
@@ -44,7 +44,7 @@ renderer 保 `ValidateTransport(KindHysteria, config)` 优先，其后校验原 
 - proxy 要求明确 URL，`url.Parse` 成功、scheme 为 http 或 https、Host 非空；这是可运行 ReverseProxy 的基本输入，不做网络/证书预检、白名单或重试。RewriteHost/Insecure 按官方值消费，false 明确保留；不可达目标保官方502。
 - string 允许未提供 Content/Headers 与空内容；StatusCode unset/0为Core默认200，非0仅接受实际 pinned HTTP/3 writer 支持的100..999。1xx由Core先发informational header、写body时补200，204/304按HTTP语义不发送body；不照抄面板599上限或擅改值。StatusCode只在string分支校验；其他分支保留未消费值，不自动清除。
 - 不复制 headers 全validator、探测文件/URL、自动修正类型或恢复历史兼容。JSON 未知字段沿工程现有忽略惯例，不声明 `xForwarded` 支持。
-- 新 masquerade 为入站字段。`SideOutbound` 收到非nil Masquerade（包括空对象）明确返回 `transport.hysteria_masquerade_side_unsupported`，path `config.hysteria.masquerade`；不静默丢弃或输出未消费值。原无masquerade出站保持原两字段，不扩Hysteria2出站/Auth产品能力。compiler共享消费者测试须证明该边界与失败零产物。
+- 新 masquerade 为入站字段。`SideOutbound` 收到非nil Masquerade（包括空对象）明确返回 `transport.hysteria_masquerade_side_unsupported`，path `config.hysteria.masquerade`；不静默丢弃或输出未消费值。原 #1865 无masquerade出站的两字段兼容证明保持；新增上游 Auth consumer 取 [#1920](outbound-hysteria-auth.md)，其缺省/空 Auth 仍保持旧输出，本入站 masquerade 合同与历史证明不扩。compiler共享消费者测试须证明该边界与失败零产物。
 
 普通类型/内部clone组织由Worker择优，若观察与本冻结冲突给PM原假设、真实证据、影响和最小调整，继续其余独立部分；仅真实授权/产品/ownership冲突沿PM→Supervisor。无获准未完成债。
 
