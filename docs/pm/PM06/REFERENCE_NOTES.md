@@ -1,5 +1,13 @@
 # PM06 当前 Reference
 
+## Hysteria2 出站上游认证
+
+PM 在 #1920 本次实读两个干净共享 checkout：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/hysteria.go` 全文、`infra/conf/transport_method.go` 完整 HysteriaConfig/Build、`transport/internet/hysteria/dialer.go` 与 `hub.go` AuthHTTP/Listen；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/schemas/protocols/outbound/hysteria.ts`、`schemas/protocols/stream/hysteria.ts`、`pages/xray/outbounds/transport/hysteria.tsx`。沿用登记 Reference，无新 manifest ID，不改共享源码/配置，不复制业务代码。
+
+Core client settings 仅 version/address/port；HysteriaConfig.Build 将 Auth 原值传到 transport，dialer 以认证 header 发起 HTTP/3 请求并要求成功认证响应。入站 AuthHTTP 优先 validator 的实际 users，Core 另有 transport Auth fallback，但 XUI 继续 PRODUCT 的 PM04 Client/Binding→settings.clients/validator 单一入站身份，新增共享字段仅出站输出。Core timeout0 解释为60，非0为2..600，保存不回写默认。
+
+采用面板 endpoint 与 transport auth/timeout 分层，XUI 表单复用现 Keep/Set/Unset/lossless/password 控件，实际 Version 只读。拒绝面板 default seed、出站 masquerade、入站 fallback 认证和额外 congestion/up/down/udphop 字段；不新建认证 provider、Client 关联、探测或完整 TLS/advanced 表单。完整交互、随交材料与未改写官方 Core 认证正负证明范围见 [本题 task](workers/outbound-hysteria-auth.md)。
+
 ## REALITY ShortID 追加
 
 PM在#1896实际只读核共享3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/inbounds/form/useSecurityActions.ts` randomizeShortIds及 `security/reality.tsx` ShortIDs按钮；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` ShortIds分支。Core解hex并使用8字节槽位，与XUI既有8字节→16位lowercase hex provider一致。沿用登记Reference ID，不改共享源码/manifest，不复制业务代码。

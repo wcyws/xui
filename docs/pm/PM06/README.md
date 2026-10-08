@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：中心 REALITY ShortID 追加与既有表单 #1896
+## 当前能力：已有 Hysteria2 出站上游认证与四字段表单 #1920
+
+integrating `PM06-1920` 直属稳定 `SUPERVISOR`，唯一目标 [#1920](https://github.com/wcyws/xui/issues/1920)，tracking [#298](https://github.com/wcyws/xui/issues/298)，Web 消费入口 [#5](https://github.com/wcyws/xui/issues/5)。当前 local 已有 Hysteria2 出站 address/port 与 transport Auth/UDPIdleTimeout 四成员表单沿原 Submit/Save、同 DB/key 新 Controller/新浏览器实际控件回读/Compile，并以完整未改写 Compiled.JSON 的官方 Core 上游认证 marker/错误 Auth 负控证明消费。普通交互、精确单写路径、随交可运行材料与 PM 亲验取 [合同 v1](workers/outbound-hysteria-auth.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#hysteria2-出站上游认证)。
+
+新增共享 typed `Hysteria.Auth` 仅出站输出非空原 `auth`；入站不输出 transport auth，原 PM04 Client/Binding→settings.clients/validator 身份仍唯一。原 timeout0 仅输出60、出站非nil Masquerade拒绝、TLS/FinalMask/其他原表单/身份策略账本历史保持。唯一产品 branch `codex/pm06-outbound-hysteria-auth-1920`，必要产品/current/catalog 同一 PR，永久 ownership 不变。完整结果、Worker/产品 Git/本题资源和 PM-owned 尾项完成才交回，原 PM 树留 Supervisor；精确启动/验收/生命周期取 #1920，其他能力不追加。
+
+## 已交中心 REALITY ShortID 追加与既有表单 #1896
 
 integrating `PM06-1896` 直属稳定 `SUPERVISOR`，承接 [#1896](https://github.com/wcyws/xui/issues/1896) / [tracking #298](https://github.com/wcyws/xui/issues/298)。复用已交 `GenerateRealityShortID()`，经新真实HTTP在当前有效VLESS/REALITY表单显式加入一个服务端ShortID，保已有列表、客户端ShortID和其他编辑，沿原Submit/local、Save、同SQLite进程/新页面重开、Compile。完整行为、单写路径、唯一detached Worker及PM亲验材料见 [task](workers/reality-shortid-form.md)，步骤见 [PLAN](PLAN.md)，取舍见 [Reference](REFERENCE_NOTES.md#reality-shortid-追加)。
 
