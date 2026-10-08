@@ -89,3 +89,18 @@ PM 独立读完整固定 diff、真实 provider-consumer 和所有材料输入/�
 Worker 小步提交后报告 exact final head/提交顺序、actual paths、命令结果、材料入口/输入/限制/失败 attempts/资源清单，再 `delivered` 并自然 final，不等待上级验收。PM 继续唯一产品与必要文档 PR review/merge、#1920/#298/#5、独立 accept 与 Worker 最新自然 final/completed/error=null/空队列，精确 archive/原 cwd archived 列表读回。
 
 资源清单包含所有成功失败 source/run/DB/key/binary/bundle/cache/TMP/profile/staging/deps/ignored，原相对路径/type/size/digest/raw symlink；完整保全并核验后正常回收干净 Worker 树。全部产品、子链、Git 和 PM-owned 尾项完成才 PM delivered/自然 final；PM 完整原树留 Supervisor 最后保全回收。只等 Worker 时 PM 自然结束 turn，由重要事件接续，不挂 wait、不为普通 ack 另造治理工作。本周期不延任其他能力。
+
+
+## PM 独立验收与交付
+
+PM 在固定集成产品 `f087cb5957602cd17e6f5daf4aaca866063c862a` 独立实读三个产品提交完整 diff、12 个授权路径、原 `editGroup/formsEditKey`、typed Save/carrier/C13-F07/C17-F03/C14-F08 side 与 PM04 入站身份链，及随交 README/env/run/browser/seed/snapshot/inventory 的完整输入和断言。无跨路径生产改动、依赖/schema/API 新增、业务删除或未完成债。新共享 string Auth 精确保存，非空仅出站原值输出；入站仍原 clients/Binding/validator，缺省/空与 timeout/Version/side/非nil出站 Masquerade 错误保持。
+
+PM 亲跑三包 Go、typecheck、新表单和 XrayPage 公共组件及默认正常 `web/build-production.sh` 均通过。组件证明四成员/presence/精确 token/隐藏 Auth/取消/no-op/坏 shape，十二原新表单双向 Submit 含 no-op、Node/API/pending/文本/Save/重读/恢复与旧 REALITY pair/ShortID 迟到隔离；其 HTTP 为模拟，不称生产或旧运行矩阵重验。
+
+PM 原 assigned `.local/outbound-hysteria-auth/pm-run/fresh-02/` 以随交未改 source 的默认入口正常 build，真实 production Controller/embedded SPA/14 migrations/全新 SQLite/持久 SecretCodec，实际四控件输入 Submit/Save；正常退出首 Controller/浏览器后，同 DB/key 新 Controller 与新 profile 实际四 inputValue 回读相同、Auth 为 password，原 Compile 读取保存值。一次表单保存 timeout1 返回原500/INTERNAL_ERROR及可见 `Draft operation failed`，同表单显式改0 Save/Compile 恢复；存储0、输出60。全 schema/14 表的18次逐表差分中14次读/Cancel/no-op/Submit/Compile 零业务写、四次 Save 仅目标 Draft document/version/time，另一 Draft/Node、Client/Binding A-B/策略与非零 lifetime/cycle账本、Task/revision/applied/历史保持。所有进程退出、SSH sentinel零连接。
+
+同一真实 Compile 完整响应 `data.json` 原字节直接运行固定官方 Xray-core26.7.28/source `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。正例经原合法 managed identity/inbound→指定 `upstream-hy2`→受认证上游取得唯一 marker；target实际日志含原身份与路由、上游 access证身份与marker-direct。正例 compiled SHA256 `5a884cd3e38bb4d349cd2c1d02e139f9f768674d069e463381c1590e4b0a3c9d`；仅经同一表单改错Auth/Save/Compile的负例 SHA256 `44fc6fcd69640b77c7d94fd8cd1443e8662993f678884fc455d2136628171ecf`，配置仅Auth不同，新target/probe进程和连接返回 `auth failed code404`/curl52、marker仍仅1次。原响应字节、输出文件和运行前后digest一致，无后注入/改写目标产物或替代测试配置。
+
+预备输入披露：两 Node/Draft/managed Client/Binding、统计身份、策略/非零账本及成功历史 Task/revision/applied、有效 managed Hysteria2 inbound和指定路由、显式 TLS/信任/loopback Core API、编译前debug RawPatch、独立受认证上游及其精确 marker Freedom规则、独立 probe。normal polling保持，故意无效的加密SSH私钥使解析先于TCP失败，live sentinel零连接。首PM attempt构建通过但任务XDG隐藏原gh认证，未到产品证明；使用原gh配置取得公开pinned release后新run-root通过，未复制认证或改source。成功/失败source/run/DB/key/profile/deps/cache/build/TMP均保留。
+
+精确命令、原响应/控件/数据库差分/Core日志/cleanup、PM输入断言与审查在本题local `source/`、`pm-attempts.json`、`pm-independent-production-acceptance.json`、`pm-product-review.json` 和该run。Auth/身份/private key原值仅私有本地材料，公开摘要只给路径/digest/结果。本证明仅本地完整 compiled artifact 的官方 Core 上游认证消费，不称网页Push/SSH/Node部署、公网可靠性或性能；四字段子集不称完整OutboundEditor。唯一产品PR及Worker自然final/验收/精确archive/Git/全资源保全回收终态只取原 [#1920](https://github.com/wcyws/xui/issues/1920) 终包，本技术证据不预写这些尾项。

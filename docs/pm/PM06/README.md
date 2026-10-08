@@ -2,7 +2,7 @@
 
 ## 当前能力：已有 Hysteria2 出站上游认证与四字段表单 #1920
 
-integrating `PM06-1920` 直属稳定 `SUPERVISOR`，唯一目标 [#1920](https://github.com/wcyws/xui/issues/1920)，tracking [#298](https://github.com/wcyws/xui/issues/298)，Web 消费入口 [#5](https://github.com/wcyws/xui/issues/5)。合同冻结当前 local 已有 Hysteria2 出站 address/port 与 transport Auth/UDPIdleTimeout 四成员表单沿原 Submit/Save、同 DB/key 新 Controller/新浏览器实际控件回读/Compile；最小证明要求完整未改写 Compiled.JSON 的官方 Core 上游认证 marker/错误 Auth 负控。唯一正式 Worker 已实际启动，产品与独立亲验尚待完成。普通交互、精确单写路径、随交可运行材料与 PM 亲验取 [合同 v1](workers/outbound-hysteria-auth.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#hysteria2-出站上游认证)。
+integrating `PM06-1920` 直属稳定 `SUPERVISOR`，唯一目标 [#1920](https://github.com/wcyws/xui/issues/1920)，tracking [#298](https://github.com/wcyws/xui/issues/298)，Web 消费入口 [#5](https://github.com/wcyws/xui/issues/5)。当前 local 已有 Hysteria2 出站 address/port 与 transport Auth/UDPIdleTimeout 四成员表单已接原 Submit/Save、同 DB/key 新 Controller/新浏览器实际控件回读/Compile。PM 已独立审完整 diff/材料/真实链并亲验正常 production embedded SPA/14 migrations/SQLite 四控件保存重开、timeout1 原失败显式纠正及完整未改写 Compiled.JSON 的官方 Core 上游认证 marker/错误 Auth 新连接负控。十二表单双向 no-op/原生成隔离为公共组件验证；全 schema/14 表纯读保持、四次 Save 仅目标 Draft，原身份/Binding/非零账本历史保持。实际前提和本地 compiled Core 消费边界取本题独立验收，精确产品/Role/资源终态只取 #1920。普通交互、精确单写路径、随交可运行材料与 PM 亲验取 [合同 v1](workers/outbound-hysteria-auth.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#hysteria2-出站上游认证)。
 
 新增共享 typed `Hysteria.Auth` 仅出站输出非空原 `auth`；入站不输出 transport auth，原 PM04 Client/Binding→settings.clients/validator 身份仍唯一。原 timeout0 仅输出60、出站非nil Masquerade拒绝、TLS/FinalMask/其他原表单/身份策略账本历史保持。唯一产品 branch `codex/pm06-outbound-hysteria-auth-1920`，必要产品/current/catalog 同一 PR，永久 ownership 不变。完整结果、Worker/产品 Git/本题资源和 PM-owned 尾项完成才交回，原 PM 树留 Supervisor；精确启动/验收/生命周期取 #1920，其他能力不追加。
 

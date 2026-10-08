@@ -4,7 +4,7 @@
 
 本跨域结果由唯一 integrating `PM06-1920` 管理 [#1920](https://github.com/wcyws/xui/issues/1920)，Web tracking [#5](https://github.com/wcyws/xui/issues/5)，完整合同/材料/独立亲验和唯一 Worker 在 [PM06 task](../PM06/workers/outbound-hysteria-auth.md)，永久 PM16 ownership 不变。本题在当前同一 local `texts.outbounds` 增加 address/port/Auth/UDPIdleTimeout 四字段，选择已有 Hysteria2 与实际 Hysteria arm，原 identity/version/security Kind 只读；隐藏上游 Auth，Keep/Set/Unset 与原十二表单双向 no-op 失效沿既有控件/formsEditKey。
 
-typed Auth 仅 SideOutbound 输出非空原 `auth`；入站仍 PM04 Client/Binding→settings.clients/validator，不增加入站认证表单或第二口令。原 Submit/local、Save、同 DB/key 新进程新浏览器四实际控件回读/Compile，以及完整未改写产物官方 Core 受认证上游 marker/错误 Auth 负控为本题最小证明。当前合同已冻结、唯一正式 Worker 已启动，产品和验证尚待回归；PM06 负责唯一产品与必要文档/catalog PR、独立亲验/合并及完整子链资源收口，精确事实只取 #1920，不另派 PM16 Worker。完整 TLS/advanced/Relay/Profile/创建删除复制仍后继。
+typed Auth 仅 SideOutbound 输出非空原 `auth`；入站仍 PM04 Client/Binding→settings.clients/validator，不增加入站认证表单或第二口令。原 Submit/local、Save、同 DB/key 新进程新浏览器四实际控件回读/Compile，以及完整未改写产物官方 Core 受认证上游 marker/错误 Auth 负控为本题最小证明。PM06 已独立审完整 diff/材料/真实链，正常 production embedded SPA/14 migrations/SQLite 四实际控件 Save/同库新进程新浏览器回读/Compile、timeout1 原失败显式纠正及未改写官方 Core 认证正负证明通过；全 schema/14 表纯读和四次仅目标 Draft Save 保原身份/非零账本历史，十二表单失效为公共组件证明。PM06 负责唯一产品与必要文档/catalog PR、独立亲验/合并及完整子链资源收口，精确事实只取 #1920，不另派 PM16 Worker。完整 TLS/advanced/Relay/Profile/创建删除复制仍后继。
 
 ## 已交已有 WireGuard 出站已消费字段表单 #1911
 

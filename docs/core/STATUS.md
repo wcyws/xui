@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#1920 已有 Hysteria2 出站上游认证与四字段表单](../pm/PM06/workers/outbound-hysteria-auth.md) 由正式 integrating PM06-1920 管理唯一 Worker/产品链，永久 PM05/PM06/PM16 owner 不变。当前合同 v1 已冻结且唯一 Worker 实际启动；address/port/Auth/UDPIdleTimeout 沿原 local/Save/同 DB-key 新进程新浏览器四实际控件回读/Compile，并证明完整未改写产物的官方 Core 上游认证 marker/错误 Auth 负控。Auth 仅出站输出，入站身份/策略账本/历史和原表单保持；产品/必要文档/catalog 同唯一 PR，独立亲验及产品子链/Git/全资源收口完成才交付，精确事实在 #1920/#298/#5。旧成果/accepted 不重验不唤醒；独立 #1918/PR1919 由原 owner 沿 Supervisor 通知取版，不等待/接管。完整 TLS/advanced/Relay/WARP/Profile/创建删除复制不进入本周期。
+[#1920 已有 Hysteria2 出站上游认证与四字段表单](../pm/PM06/workers/outbound-hysteria-auth.md) 由正式 integrating PM06-1920 管理唯一 Worker/产品链，永久 PM05/PM06/PM16 owner 不变。四字段与 typed provider 已接且 PM 已独立完整 diff/材料/真实链和正常 production embedded SPA/14 migrations/SQLite/官方 Core 最小亲验通过；address/port/Auth/UDPIdleTimeout 沿原 local/Save/同 DB-key 新进程新浏览器四实际控件回读/Compile，并证明完整未改写产物的官方 Core 上游认证 marker/错误 Auth 负控。Auth 仅出站输出，入站身份/策略账本/历史和原表单保持；全 schema/14 表14次纯读、四次 Save 仅目标 Draft，十二表单双向 no-op/原生成隔离为公共组件验证。本地 compiled Core 消费不称 Node 部署；产品/必要文档/catalog 同唯一 PR，产品子链/Git/全资源终态只取 #1920 终包及 #298/#5 入口。旧成果/accepted 不重验不唤醒；独立 #1918/PR1919 由原 owner 沿 Supervisor 通知取版，不等待/接管。完整 TLS/advanced/Relay/WARP/Profile/创建删除复制不进入本周期。
 
 [#1911已有WireGuard出站已消费字段表单](../pm/PM16/workers/outbound-wireguard-form.md)由正式PM16-1911承担唯一产品和Worker子链。private_key/addresses/peers/reserved原Base64 bytes/mtu沿原local→Save→同DB/key新Controller新浏览器实际控件回读→Compile，表单已接且PM独立正常production亲验五组全值Save、同DB/key新Controller新浏览器十一实际控件回读/Compile及原失败显式纠正通过。全表读/Submit/Compile零写，三Save仅目标Draft，身份BindingA-B/非零账本历史保持；唯一Worker已accept，精确产品/Role/完整资源终态取#1911/#5终包。Interface/Workers保原值不编辑不输出；完整WARP/其他出站/创建删除复制/网络效果仍后继。必要current/catalog同产品PR，旧成果不重验、独立owner和全部指定保全保持。
 
