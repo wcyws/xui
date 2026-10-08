@@ -20,7 +20,7 @@ import type {
   CredentialView, CreateCredentialInput, CreateNodeInput, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
-  CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
   NodeDetail,
@@ -72,6 +72,7 @@ export interface ApiClient {
   // --- Persisted Draft workspace ---
   listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>>;
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>>;
+  copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>>;
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>>;
   getDraft(nodeId: string): Promise<Result<DraftView>>;
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;

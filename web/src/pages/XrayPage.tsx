@@ -27,6 +27,7 @@ import { InboundFinalMaskEditor } from '../features/xray/InboundFinalMaskEditor'
 import { InboundTLSEditor } from '../features/xray/InboundTLSEditor';
 import { InboundBasicEditor } from '../features/xray/InboundBasicEditor';
 import { InboundCreateEditor } from '../features/xray/InboundCreateEditor';
+import { CrossNodeOutboundCopyEditor } from '../features/xray/CrossNodeOutboundCopyEditor';
 import { CrossNodeInboundCopyEditor } from '../features/xray/CrossNodeInboundCopyEditor';
 import { InboundCopyEditor } from '../features/xray/InboundCopyEditor';
 import { OutboundHysteriaEditor } from '../features/xray/OutboundHysteriaEditor';
@@ -237,6 +238,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         </dl>
         <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={!!pending} />
+        <CrossNodeOutboundCopyEditor client={client} view={view} disabled={!!pending} />
         <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <InboundCopyEditor key={`inbound-copy-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}

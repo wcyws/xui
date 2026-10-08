@@ -761,3 +761,12 @@ export interface CopyInboundResult {
  inbound_id: string;
  bindings: NodeClientBinding[];
 }
+
+/** Copy one saved non-Relay outbound to a different node and save centrally. */
+export interface CopyOutboundInput {
+  target_node_id: string;
+  tag: string;
+  dependency_outbound_id: string;
+  dialer_proxy_outbound_id: string;
+}
+export interface CopyOutboundResult { draft: NodeDraft; outbound_id: string }
