@@ -63,4 +63,20 @@ PM独立审完整diff/provider-consumer/全部source实际输入断言后在本�
 
 ## Worker 实际证据（仅末追加）
 
-待本 Worker 实际交付。
+2026-10-08，正式 WORKER-PM16-1942 本人完成。产品提交 `9432c48218617e8f010b55e69d42adc39ebe3a51`，冻结 detached `19a9a35c8eded693a1d12de7dd04395158e1ec84`；原 thread `01a11b5c-3959-76a3-93fb-3003ffd5db48`、非空 turn `01a11b5c-3a4c-7592-918d-67bc64e09cd2`、native live/list/root配置证明集中在 assigned `.local/outbound-basic-form/{startup-status,startup-list,startup-request-config,environment}.json`。本人无分支/PR/辅助 agent；PM 仍为唯一集成与验收者。
+
+本人沿 docs/README 实读 USER_REQUIREMENTS/DELIVERY、本 route v1、PRODUCT 指定章节、ARCHITECTURE 总体/唯一生成路径/依赖方向、WEB Typed Draft/Production executable；C29-F04/F06/C17-F03/F04 的 CSV/MD 对应合同字段同文核对在 `.local/outbound-basic-form/catalog-comparison.json`（F04 MD 未列 Paths/Worker task，未将缺行伪作相反合同）。真实 provider 实读 `drafts/types.go/preview.go`、`ir/types.go`、原七 outbound builder、`compiler/outbounds.go/minimal_routing.go/compile_node.go/compile_trace.go`；直接共同字段与稳定 ID 消费复用，Go/API/types/dependencies 未修改。
+
+固定 Reference 本人实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c:infra/conf/xray.go` OutboundDetourConfig/Build SendThrough，以及 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 两指定文件的共同控件/rawOutboundToFormValues/formValuesToWirePayload。采用共同基础分组，不采用 trim/非空规则/保留前缀/targetStrategy/协议切换/默认值/最终 JSON 重建/Core 源地址 validator；精确文件 hash 与取舍在 `.local/outbound-basic-form/reference-read.json`，shared checkout 只读。
+
+新 OutboundBasicEditor 只取当前 texts.outbounds 的已有七 P0 目标，tag Keep/Set、send_through Keep/Set/Unset，通过原 lossless applyFields 与 editGroup/formsEditKey 返回明确共同字段差异。id/protocol/dependency 只读，内部 service_uuid 无新增入口。复用 XHTTPField 仅新增默认 true 的 allowUnset，以 tag 禁止删除动作；旧控件行为保持。原专用表单、JSON/history/restore/Diff/原 Save/Compile/显式 Push 保持，raw/opaque 自写 tag 不扫描改名。
+
+本人命令通过：`npm run typecheck --prefix web`；`node web/tests/OutboundBasicEditor.component.test.mjs`；`node web/tests/XrayPage.component.test.mjs`；实际受影响共享 `OutboundMuxEditor.component.test.mjs` 与 `InboundXHTTPEditor.component.test.mjs`；正常 `web/build-production.sh` 在下方原 run 默认实际运行成功。公共组件证明七协议共同字段、空/空白 string、presence/lossless tokens/非目标原样/Cancel-no-op/相关 shape/动作输入保持，十八编辑器双向 no-op、VLESS/HY2 同一 FinalMask 两选择、两 REALITY 迟到生成、原 Save 失败与目标/text/Node/API/pending/Save/重读/恢复失效；此部分为 HTTP 模拟，不称生产结果。
+
+必要可运行 source 与真实结果唯一入口为本 assigned 的 `.local/outbound-basic-form/`：`source/{README.md,run.py,seed.go,snapshot.py,browser.mjs,form-input.json}`、最终 `source-sha256.json`、`handoff.json` 及 `run/worker-01/`。只最小适配本页允许的旧 build/seed/full-schema snapshot 方法，没有复制/解包旧 Worker 包或复用旧 PASS。PM 按上方入口在自身树默认 build 亲跑；这些 ignored 材料可直接审 source 与实际输入断言，产品 Git diff 供完整复核。
+
+本人实际命令：`/work/xui/.local/role-mailbox/venv/bin/python .local/outbound-basic-form/source/run.py --repo "$PWD" --run-root "$PWD/.local/outbound-basic-form/run/worker-01"`。原 production build/embedded SPA、14 migrations/新 SQLite/真实 repositories/持久 SecretCodec 成功；七合法目标实际共同控件一次原 Save，同 DB/key 新 Controller/新 browser profile 全部14 inputValue 与原 Keep 动作回读通过（`actual-control-readbacks.json`）。原 Compile 按 ID/tag 核七协议/tag/sendThrough，稳定 `default_outbound_id=upstream-vless` 保持，routing outboundTag 为 `a-relay-renamed`；改名确实改变 canonical 排序，trace 指向新产物，其他完整 config/json/maps/trace 仅归回允许两字段/对应 routing tag/顺序索引后与 baseline 相等。
+
+`duplicate-validate-response.json` 原 valid=false/validation.duplicate_tag，`duplicate-response.json` 原 HTTP500/INTERNAL_ERROR 且无 data/页面无编译产物；同一表单明确纠正，再 Save/Compile 恢复。25 browser pure 加2正常 shutdown 的全 schema/14表逐行零写，3次 Save 仅目标 Draft Document/version/updated_at 且各+1；created_at/applied、其他 Draft、所有协议/高级 arm、Client/Binding/internal service、独立非零 A-B 政策/贡献/raw/cycle/lifetime/history、原 Task/revision 保持。
+
+实际 summary、seed/config/input、HTTP/Compile/Validate/full-table snapshots/断言/build-process/browser-process/cleanup 均在 `run/worker-01/`，两个 Controller 正常退出码0、browser 正常关闭、SSH sentinel 零连接。未运行 Core/网络/Push；normal polling 保持，预备 invalid SSH key 在 TCP 前解析失败作隔离。send_through 原空 string 本地明确 Set，但原 typed Save omitempty/renderer 省略，重开真实 value 为空；其余 arbitrary/空白 string 仅证明保存/输出，不声称主机绑定。local unknown/null/token 保真与原 typed 规范化分开；旧网络/45控件矩阵及保全包未触碰。checkpoint 已发 PM，未构成审批或验收。本人产品与约定材料已齐，PM 继续完整 diff/source 审查、自身亲跑、accept/merge/current/Role/Git 收口。
