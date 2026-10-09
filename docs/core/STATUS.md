@@ -4,6 +4,10 @@
 
 ## 当前协调与工作方式
 
+**下一任 Supervisor 文档任务：** 用户已将本次核心文档审计的 15 项问题交由本指派发布后沿现有交接链接管的下一任 SUPERVISOR 处理，完整问题、依据、允许路径及完成条件见 [#1969](https://github.com/wcyws/xui/issues/1969)。接管后先在任务回执实际接手并安排文档工作段，优先于新的无关产品派工；普通失效/错误/重复文档文字可核实后自主修正，关键业务选择或删除业务代码仍须另行确认。最新[用户原文](../archive/2026-10-09_USER_DOCUMENT_AUDIT_HANDOFF.md)可按需追溯。
+
+当前为**已指派待接手**，不代表已执行整改或已完成 Role 交接；本任务不改变现有在途子链、暂停、Role 绑定或保全。处理结果在 #1969 收口，完成后清掉本待办入口；持续授权仍取 [#1403](https://github.com/wcyws/xui/issues/1403)。
+
 [#1965六非Relay保存出站跨节点Copy](../pm/PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)已接完整typed保存源、非空dependency/dialer各显式目标ID及一次同库原Patch保存，保源local、目标旧配置和known typed悬空ID/tag。PM独立完整fixed-head diff/provider-consumer/runner与literal expected审查，正常embedded SPA/SQLite亲验六Copy、原目标控件/独立Save、同DB-key新Controller-browser重开/完整Compile及显式目标路由，最小悬空/冲突/缺mapping/保存失败边界；source/输入/实际结果和typed-opaque-renderer限制只取任务。只追加一个副本，不补Freedom/重排/自动路由；Normalize排序可能改变隐式默认出口，C13-F01六类单值子集不取消尚未实现的历史默认Freedom集合意图（PM05及相应caller owner后继），VLESS/Relay/完整Template未交。必要19current/9catalog行/3edge同唯一产品PR，精确合并/Issue/唯一Worker自然final-close-fresh归档/Git必要资源尾项取#1965；PM全部尾项完成才delivered，PM原干净树branch留Supervisor。
 
 [#1962 已保存两P0入站跨节点Copy](../pm/PM15/workers/cross-node-inbound-copy.md#pm-独立验收与交付)已接显式另一个Node/tag-port/目标outbound、源全部成员含disabled，在一次同库事务保存完整typed入站和独立Binding。保目标既有Enabled/关联顺序重复旧引用，新Binding明确true/false；同一GlobalClient/凭据/stat/B保持。PM独立审完整diff/provider/实际source输入与literal断言并本人正常embedded SPA亲验两P0、目标控件Binding重读、同DB-key新Controller/browser及原Compile完整身份/maps-trace/目标路由；409全库零写、真实SQLite后段Binding失败全回滚且页面保输入通过。确认展示非敏感环境原值，原standalone provider/纯值方向保持，无自动Save local/Push、Profile假provider或Node文件部署。准备/模拟/typed-renderer限制及唯一材料取任务；必要current/catalog同唯一产品PR，精确合并/Issue/Worker自然final-close-fresh归档/Git资源尾项取#1962，不以产品亲验替代生命周期。旧accepted/稳定包只读、指定保全与独立治理不动；PM全部尾项完成才delivered、原干净树branch留Supervisor。

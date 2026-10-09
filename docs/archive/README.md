@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-09 核心文档审计与下一任 Supervisor 指派](2026-10-09_USER_DOCUMENT_AUDIT_HANDOFF.md)：用户将逐项判断改为交下一任处理，完整 15 项及边界见 [#1969](https://github.com/wcyws/xui/issues/1969)；接手状态取 [STATUS 当前协调](../core/STATUS.md#当前协调与工作方式)。
+
 - [2026-10-09 进度量化与过时统计清理](2026-10-09_USER_PROGRESS_CLEANUP.md)：用户指出旧数字反复出现；清理旧表及索引，当前量化统一见[项目进度](../core/PROGRESS.md)，任务[#1967](https://github.com/wcyws/xui/issues/1967)。
 
 - [2026-10-08 Role日常回执与交接读取优化](2026-10-08_ROLE_FRAMEWORK_OPTIMIZATION.md)：用户补充鲁棒与token优化要求；短执行回执、当前事项查询、完整原文保留及验证边界，任务#1947。
