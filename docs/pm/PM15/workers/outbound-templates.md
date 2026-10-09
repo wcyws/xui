@@ -8,7 +8,7 @@
 
 唯一正式 `WORKER-PM15-1988` detached 完成整个产品与可运行材料，不逐 Function 派遣、不另开 PR/Issue。按 DELIVERY 选 `gpt-6.1-sol/high`、never/full：源、pure、事务 seam 和消费者已实查，主要难点是版本化完整值与正常页面状态隔离，边界已冻结，默认档适用。Worker 实际启动配置及原 request/result 由 PM 核验；运行中不借 steer 改档。PM 独占 current/catalog、产品集成/独立亲验/唯一 PR 合并、Worker accepted/archive 与必要资源回收；Supervisor 不越级管理 Worker。不使用辅助 agent。
 
-Worker 先沿 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/core/DELIVERY.md` → `docs/routes/PM_INDEX.md` → PM15 current 取本任务；本人完整读取适用正文、直接 provider/consumer 与 Reference，不能把旧/上级回执当自己的阅读。首次 report 给 PM：真实非空 thread/turn/model/effort/never/full，自有 capi HOME/CODEX_HOME/auth 属主权限/socket、完整分页持久列表，assigned/detached HEAD，读到的冻结版本及实际集成提交、已交边界/剩余项/单写者/下一动作。消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`，RPC 用 `/work/xui/.local/role-mailbox/venv/bin/python`。
+Worker 先沿 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/core/DELIVERY.md` → 本任务文件作为 Worker route；所需 PM15 current 作为选定上下文读取。本人完整读取适用正文、直接 provider/consumer 与 Reference，不能把旧/上级回执当自己的阅读。首次 report 给 PM：真实非空 thread/turn/model/effort/never/full，自有 capi HOME/CODEX_HOME/auth 属主权限/socket、完整分页持久列表，assigned/detached HEAD，读到的冻结版本及实际集成提交、已交边界/剩余项/单写者/下一动作。消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`，RPC 用 `/work/xui/.local/role-mailbox/venv/bin/python`。
 
 ## 历史候选继承与保存身份
 
@@ -121,7 +121,7 @@ BuildController 同一个 caller-owned DB、原 transactor、DraftRepo、新 Tem
 
 ## 必须实读的产品、合同、provider/consumer 与 Reference
 
-PM 已读原 assignment 四件、唯一 startup/current 正文，产品 definitions/P0/身份/保存应用/非目标、ARCHITECTURE 总体/单生成/依赖方向；Worker 本人按此实际取版：`docs/core/PRODUCT.md`、`ARCHITECTURE.md`、`REFERENCES.md`、`docs/catalog/README.md`、`API_COMMANDS.md` Draft/六 template 行与正文、下列全部适用 FUNCTION_CONTRACTS/CSV/edges，PM15 README/PLAN/REFERENCE_NOTES 与 [原 #1965 完整合同](cross-node-outbound-copy.md)、PM16 [Draft 工作区](../../PM16/workers/draft-workspace-ui.md)及页面 current。GITHUB、WORKFLOW 创建/通信/返回/收口与 ZCODE_COLLABORATION PM 职责在对应动作取。修改前和交付时读完整适用正文/直接引用，不以目录 scan 或摘要代替；未变 accepted 证明按固定版本复用。
+PM 已读原 assignment 四件、唯一 startup/current 正文，产品 definitions/P0/身份/保存应用/非目标、ARCHITECTURE 总体/单生成/依赖方向；Worker 本人按此实际取版：`docs/core/PRODUCT.md`、`ARCHITECTURE.md`、`REFERENCES.md`、`docs/catalog/README.md`、`API_COMMANDS.md` Draft/六 template 行与正文、下列全部适用 FUNCTION_CONTRACTS/CSV/edges，PM15 README/PLAN/REFERENCE_NOTES 与 [原 #1965 完整合同](cross-node-outbound-copy.md)、PM16 [Draft 工作区](../../PM16/workers/draft-workspace-ui.md)及页面 current。Worker 只取自身动作适用的 GITHUB/WORKFLOW；创建、Zcode 调度与 PM 管理职责由 PM 承担，Worker 不读、不管理、不等待 Zcode。修改前和交付时读完整适用正文/直接引用，不以目录 scan 或摘要代替；未变 accepted 证明按固定版本复用。
 
 实际代码：templates/copy_outbound.go 与 copy_inbound.go 的 TxRunner/DraftRepository/copyDraftTx；drafts/patch.go、get.go、document.go/types.go、preview.go/frozen_compilation.go；store/drafts GetTx/SaveTx/decoder；store/core transactor/migrate；app/controller/migrations、httpapi/router/common/errors/原 copy handler；C13 outbound/create.go 及其完整 clone providers（advanced_clone、vless transport/security/finalmask、wireguard peers、hysteria_masquerade/xhttp_fields）；web ApiClient/restApiClient/types lossless 路径、CrossNodeOutboundCopyEditor、XrayPage 与选定协议原编辑器。读取采用函数及直接 provider/consumer；不重跑其未变旧网络矩阵。
 
