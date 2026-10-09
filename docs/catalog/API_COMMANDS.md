@@ -282,7 +282,7 @@ POST `/api/v1/templates/{id}/instantiate`：
 
 无默认映射须明确`default_outbound_id:""`；源dialer为空则请求空，非空则独立选target唯一outbound ID取唯一非空tag，default是ID/dialer是tag，不猜同字符串或克隆依赖。入站arm不能带dependency，旧arm不能带port/default/type，缺type不猜新arm。一次原WithTx读current template/type/version、target已有Draft和全target Binding只读集合含disabled/悬空，occupied避所有入站ID与全部Binding InboundIDs，首空闲inbound-N；newtag/非零port沿#1962冲突规则。C12-F01完整深副本只给新ID/tag/port/default，必要dialer仅覆写返回独立副本，原copyDraftTx/Patch只传完整Inbounds追加一个、原SaveTx/Version+1/readback一次。无source/member/身份读写、Binding writer或第二tx；200 data恰`{template_id,template_version,inbound_id,draft}`，不含outbound_id/type，版本来自事务实际template。缺保存行真实失败不初始化，失败零result/cause/rollback，旧所有配置/Binding Enabled/成员/非零A-B/history/applied/Task/snapshots保持。
 
-新arm required/null/unknown/mixed/type不符/空值/port范围错400 INVALID_ARGUMENT；port string/小数/超Go int或原JSON结构错400 API_BAD_JSON；缺template/source/target/源inbound/dialer target404 NOT_FOUND。明确default ID缺目标沿#1962为400 INVALID_ARGUMENT，目标default/dialer ID歧义、dialer tag空/重复/引用条件错同400；目标inbound新tag或非零port冲突409 CONFLICT；seam缺503 UNAVAILABLE、SQL/坏snapshot/internal500 INTERNAL_ERROR安全message，原cause/request_id保留无data。
+新arm required/null/unknown/mixed/type不符/空值/port范围错400 INVALID_ARGUMENT；port string/小数/超Go int或原JSON结构错400 API_BAD_JSON；缺template/source/target/源inbound/dialer target404 NOT_FOUND。明确default ID只沿#1962目标存在性规则，缺目标为400 INVALID_ARGUMENT，不额外校验歧义/修复其他坏配置；仅dialer所选ID歧义、tag空/重复/引用条件错同400。目标inbound新tag或非零port冲突409 CONFLICT；seam缺503 UNAVAILABLE、SQL/坏snapshot/internal500 INTERNAL_ERROR安全message，原cause/request_id保留无data。
 
 按选中arm先核key集合再解其typed值；旧outbound valid JSON的unknown key无论值类型均保持INVALID_ARGUMENT，不因新增共享DTO预解码改变旧错误边界。
 

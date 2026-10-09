@@ -6,7 +6,7 @@
 
 本任务一个结果：正常 `/templates` 在原六类 outbound 之外增加 VLESS/Hysteria2 的 `inbound` 独立保存配置模板 CRUD/当前版本，显式同事务实例化一个目标保存入站；随后用户在原 Xray 控件独立编辑/Save，在原 Clients 显式关联已有 GlobalClient，同 DB/key 新 Controller/新 browser 重开，由原 Compile 消费真实身份与明确目标路由。模板更新/删除不改变实例及其后来关联。保存、Compile、运行分开。
 
-冻结 v1：本文定义新类型 DTO/schema、引用、错误、写边界、Worker 材料与 PM 亲验；尚未实现或验收的能力不称已交。PM 先提交本合同及必要 current，推送唯一 branch，然后创建唯一正式 detached `WORKER-PM15-1990`，不使用辅助 agent。Worker 默认 `gpt-6.1-sol/high`、never/full：现 carrier、pure、仓储与消费链已核清，所需类型分支/只读引用集合和页面闭环有明确合同，默认档适用；原 request/result 与实际配置回执由 PM 保存。
+冻结 v1.1：本文定义新类型 DTO/schema、引用、错误、写边界、Worker 材料与 PM 亲验；default ID沿#1962存在性规则，仅dialer要求唯一ID/唯一非空tag。尚未实现或验收的能力不称已交。PM 已先提交本合同及必要 current，推送唯一 branch，从原冻结42b8e696创建唯一正式 detached `WORKER-PM15-1990`，不使用辅助 agent。Worker 默认 `gpt-6.1-sol/high`、never/full：现 carrier、pure、仓储与消费链已核清，所需类型分支/只读引用集合和页面闭环有明确合同，默认档适用；原 request/result 与实际配置回执由 PM 保存，修订版本按精确提交实际取得/集成。
 
 Worker assigned `/work/xui/.worktrees/worker-pm15-inbound-templates-1990`，detached 于 PM 实际推送的冻结提交；精确 SHA 取原创建请求。唯一启动链为 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/core/DELIVERY.md` → 本任务。本文是 Worker route；不移交 PM 的 Zcode 管理。先核真实非空 thread/turn、实际 model/effort/never/full、自有 capi HOME/CODEX_HOME/auth 权限/socket/sudo、assigned/detached/HEAD、完整分页持久列表及允许路径，再沿统一入口向 PM status。必须实际 fetch/read/integrate 原冻结 SHA，并回执实际 HEAD、本文及 current 版本，不用收到通知代替取得。
 
@@ -93,13 +93,13 @@ name/source IDs 必须非空，无 trim/normalize；所选 type 必须 inbound/o
 | required missing/null、unknown/mixed-arm、未知 type/类型不符、空 name/source/target/tag、port 范围错 | 400 INVALID_ARGUMENT | 零写 |
 | 非对象/坏 JSON/空 body/尾随对象/字段 JSON 类型错误/1MiB 超限 | 400 API_BAD_JSON | 零写，沿原 DecodeJSON |
 | 缺 template/已保存 source/target/所选 inbound、缺独立 dialer target ID | 404 NOT_FOUND | 不借 GET 初始化 |
-| 所选 inbound ID/目标引用 ID 歧义、unsupported protocol、源非空 dialer未映射或源空却映射、dialer tag 空/重复 | 400 INVALID_ARGUMENT | 零写，不修复配置 |
+| 所选 inbound ID/所选 dialer目标 ID 歧义、unsupported protocol、源非空 dialer未映射或源空却映射、dialer tag 空/重复 | 400 INVALID_ARGUMENT | 零写，不修复配置 |
 | 明确非空 default ID 不在目标 Outbounds | 400 INVALID_ARGUMENT | 沿 #1962 原引用规则；不改成初始化/猜对象 |
 | 新 tag 与任何目标 inbound tag相同，或新 port 与任何非零目标 inbound port相同 | 409 CONFLICT | 零写；不修复其他对象 |
 | 必要 seam 不可用 | 503 UNAVAILABLE | 无假成功；Binding reader只在 inbound instantiate 必需 |
 | 坏持久 snapshot、SQL/readback/commit/internal错误 | 500 INTERNAL_ERROR | 原 tx rollback、零结果/cause；safe message不回显配置 |
 
-default 的有效目标 ID 也必须唯一，重复为 INVALID_ARGUMENT；空默认映射可用。新tag不额外引入跨 outbound tag/opaque 扫描规则，沿 #1962 入站冲突范围。bodyless三个 API 不 DecodeJSON 或读取 query，bodyful三个只解一个对象；不加重试、通用安全框架或新 debug 事件。
+default 非空ID只沿#1962检查存在于目标Outbounds，不新增歧义检查或修复其他坏配置；空默认映射可用。仅dialer映射要求所选目标ID唯一及其tag唯一非空。新tag不额外引入跨 outbound tag/opaque 扫描规则，沿 #1962 入站冲突范围。bodyless三个 API 不 DecodeJSON 或读取 query，bodyful三个只解一个对象；不加重试、通用安全框架或新 debug 事件。
 
 解码按实际选中arm核key集合后再解该arm typed字段；valid JSON中的旧unknown key无论其值类型均保持INVALID_ARGUMENT，不能因新共享DTO字段预解码而改变旧outbound未知字段错误。新inbound要求的string/int值类型仍沿DecodeJSON映射API_BAD_JSON；不设第二body读取或额外模板查询。
 
@@ -192,4 +192,4 @@ STATUS协作与保全原字节、1498 OPEN、c002锁/ref/bundle/归档、PM17 re
 
 ## 当前执行与证据
 
-PM intake 已独立核非空持久thread/turn、Sol/max/never/full、自有capi环境/socket/auth权限/sudo、完整分页thread/public列表、assigned/branch/HEAD/Issue/精确allowlist与catalog镜像；原件在PM assigned `.local/inbound-templates/preflight/`。新Worker尚未创建，产品和亲验尚待完成；冻结提交、实际Worker取版、固定返回与PM独立结果在发生后更新本文，Git/Role终态只取原Issue和消息箱。
+PM intake 已独立核非空持久thread/turn、Sol/max/never/full、自有capi环境/socket/auth权限/sudo、完整分页thread/public列表、assigned/branch/HEAD/Issue/精确allowlist与catalog镜像；原件在PM assigned `.local/inbound-templates/preflight/`。冻结42b8e696已推；唯一Worker实际thread `01a1213a-b801-7342-8b5c-ec253ec74be3`/非空turn `01a1213a-b8ce-78c0-937d-229b8b1c8e3f`，Sol/high/never/full、clean detached起点/完整持久列表已核，原request/result在PM `.local/inbound-templates/worker-create/`。本人取版/实读/集成回执、产品和亲验尚待完成；v1.1只修default原存在性规则。Worker负责后续本task实际证据，Git/Role终态只取原Issue和消息箱。
