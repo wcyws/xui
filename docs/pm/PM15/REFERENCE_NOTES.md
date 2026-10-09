@@ -1,5 +1,17 @@
 # PM15 Reference实读
 
+## 静态订阅文件整体导入 #1982
+
+PM15-1982 本人 fresh 核实际 assigned/基线、shared 3x-ui/Xray clean/HEAD，并读本次实际源码；原 Supervisor/Reviewer/accepted 包用于定位和有效比较，不冒用其本人阅读。精确 hash/范围在本人 assigned `.local/subscription-file-import/reference-read.json`，完整固定 v2rayN 归档在本题私有 reference 目录；shared Reference/原客户端保持不动。
+
+| 固定 Reference | 本人实读 | 采用/拒绝 |
+|---|---|---|
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | `internal/sub/controller.go:448–507` 的完整 LF 列表 StdEncoding | 只采用整体 RFC4648 padded Base64 包装，无外层 LF；拒绝公网路由、统计头、自动格式及回写 |
+| v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | 原 ConfigHandler AddBatchServers/common、FmtHandler、Utils Base64/IsBase64/query，原协议 Add、InitApp/ProfileItems、SqliteHelper/ProfileItem | 完整 Blob 原文本直接进入原批量方法，原 SQLite InsertAll/SaveConfig 后持久 readback；禁止 harness 预解码/手造 Profile。HY2 auth/PSK TrimEx、清 ALPN、pin→AllowInsecure 原限制如实保留，不改来源迁就 |
+| 同固定 v2rayN / Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | VLESSFmt/BaseFmt/Hysteria2Fmt、CoreConfigContextBuilder、CoreConfigV2rayService/V2rayOutboundService；原 source/TLS/transport 比较复用 #1978/#1980 | 从真正持久导入的代表 VLESS 用原生成链运行 pinned Xray；私有 CA 另供、proot/service bridge 的隔离范围不变，不称所有 HY2 参数或历史网络全矩阵再次验证 |
+
+普通格式细节与完整行为在 [唯一任务](workers/subscription-file-import.md)；新批量持久/连接证据须由本次真实执行取得，当前实读和冻结不是能力成功证明。
+
 ## VLESS WS/gRPC/XHTTP #1980
 
 PM15-1980 本人核两个 shared checkout clean/HEAD，实际读下列固定源码与真实生成调用；原 #1978 Reviewer/static raw 包仅作已交来源与定位，不冒用其阅读。新文件 hash、实际范围和入口在本人 assigned `.local/vless-transport-links-1980/reference-read.json`，完整原 v2rayN 归档在本题私有 reference 目录；未改 shared Reference/客户端。

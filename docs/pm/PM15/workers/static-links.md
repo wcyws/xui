@@ -1,6 +1,8 @@
-# 两P0 raw静态链接预览与下载 — #1978
+# 静态链接共享合同与两P0 raw原证明 — #1978/#1982
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
+
+本文件是 source/身份/限制/URI/一次结果的完整共享合同。#1978 的 raw 原证明及历史执行保持；当前新增 raw/Base64 分发和整份文件导入合同/本次证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 尚在实施周期，冻结合同不表示已成功交付。
 
 ## 冻结与执行
 
@@ -31,9 +33,9 @@ Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完
 }
 ```
 
-source省略默认applied，另一个显式值仅saved_draft；format仅raw。selection非空、同一个Node/Client的不同Inbound，原顺序即文件顺序，重复报错不排序去重。IDs保持原字符串；host为单个ASCII DNS或无zone的IP，不带scheme/path/port；port显式1..65535，IPv6 JoinHostPort。SNI对TLS/REALITY必须显式，none不需要。REALITY short ID缺省且最终只有一个候选时取唯一值，否则显式选择含允许的空值；Go用可空string区分省略与空。固定客户端fp=chrome。pin仅TLS可选单个公开SHA256 hex，不读远端证书/私钥补值；REALITY不接受pin，TLS不接受非空reality_short_id，其他不适用非空TLS输入INVALID_ARGUMENT。
+source省略默认applied，另一个显式值仅saved_draft；format显式raw或base64。selection非空、同一个Node/Client的不同Inbound，原顺序即文件顺序，重复报错不排序去重。IDs保持原字符串；host为单个ASCII DNS或无zone的IP，不带scheme/path/port；port显式1..65535，IPv6 JoinHostPort。SNI对TLS/REALITY必须显式，none不需要。REALITY short ID缺省且最终只有一个候选时取唯一值，否则显式选择含允许的空值；Go用可空string区分省略与空。固定客户端fp=chrome。pin仅TLS可选单个公开SHA256 hex，不读远端证书/私钥补值；REALITY不接受pin，TLS不接受非空reality_short_id，其他不适用非空TLS输入INVALID_ARGUMENT。
 
-`C29-F15→C02-F55→C24-F09`一次`C24-F01`准备source/当前事实/Node observation，再`C24-F04→C24-F02/F03`渲染，`C24-F08`只投影已经生成的结果。F04/F08不读provider、不再F01；一个Node source/observation每请求各一次。各provider分离读取，各自read_at，非全域原子快照，无全局事务/cache/新账本/重试。
+`C29-F15→C02-F55→C24-F09`一次`C24-F01`准备source/当前事实/Node observation；raw分支原`C24-F04→C24-F02/F03`，base64分支`C24-F05`调用同一原F04一次并仅包装其完整artifact.content，最后`C24-F08`只投影已经生成的结果。F05/F04/F08不读provider、不再F01；一个Node source/observation每请求各一次。各provider分离读取，各自read_at，非全域原子快照，无全局事务/cache/新账本/重试。
 
 `ExportResult{rows,artifact}`中row JSON固定如下；时间RFC3339Nano UTC，缺事实null，读时刻不替源recorded_at/Node observed_at。
 
@@ -54,7 +56,7 @@ source省略默认applied，另一个显式值仅saved_draft；format仅raw。se
 
 安全投影不返回完整Frozen/Compiled JSON/global credential对象/raw observation/无关Client/service identity；core_boot_id仅internal。exportable说明参数与当前限制满足，运行可unknown；blocked为已知绑定/资格/来源/运行冲突或必要选择不足；unsupported为本次无法完整表达的源参数并给确切字段path。
 
-任一selected blocked/unsupported则artifact=null，不给partial；全部exportable返回 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`。UTF8每URI一行、LF、末尾恰一个LF，无BOM/Base64/JSON/ZIP/其他认证。页面直接Blob同一content，下载不再POST或生成。
+任一selected blocked/unsupported则两种格式均artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。rows原URI/诊断不改，页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。
 
 ## 真provider与source
 
@@ -132,13 +134,13 @@ tools/static-links-proof/run.mjs
 docs/pm/PM15/workers/static-links.md
 ```
 
-PM先冻结task/prepare/run提交→Worker实施并更新末尾实施证据→PM独立验收时接回task单writer。Worker不改其他docs。PM唯一current/catalog writer，精确allowlist及字段/10新增7删除双方edge取原assignment/report4.2/4.3/5；本次F01/F02/F03/F04/F08/F09、C02F55/C29F15，附属C10F06/C22F03/C23F10与root/router；永久pm/active_pm/points/数量不变，caller-only provider保原task。F05/F06/F07保future未交，C09F07五处同义统一同文。
+PM先冻结task/prepare/run提交→Worker实施并更新末尾实施证据→PM独立验收时接回task单writer。Worker不改其他docs。PM唯一current/catalog writer，#1978当时精确allowlist及字段/10新增7删除双方edge取原assignment/report4.2/4.3/5；当时F01/F02/F03/F04/F08/F09、C02F55/C29F15，附属C10F06/C22F03/C23F10与root/router；永久pm/active_pm/points/数量不变，caller-only provider保原task。#1978当时F05/F06/F07为future；F05现在由#1982整份Base64文件任务接续，F06/F07仍未交，C09F07五处同义统一同文。
 
 无migration/store schema/身份Bindingsetter/compiler/rawpatch安全/NodeagentCLI/Push策略/TemplateRepo/Relay/Reference/oldaccepted改动；无业务代码或fallback删除授权。正常ignored构建仅Worker自己的web/dist、embedded spa/dist、web/xpanel-controller及`.local/static-links-1978/`必要运行/客户端材料；普通环境依赖自主修复，保全入口STATUS/GITHUB，旧树不覆盖、不全树复制。范围外或真实合同反证沿Worker→PM→Supervisor，正常checkpoint不是审批。
 
 ## 页面
 
-真实 `/clients`选现存GlobalClient/Node持久Binding；dialog使用已读**persisted** InboundIDs，包括当前Draft缺ID，标签可用saved view但不当source。原BindingEditor getDraft初始化行为保持；导出open/preview/download不额外GetOrCreate，不用unsaved勾选/身份缓冲/Node.Host。每项显式endpoint/TLS，默认applied、可选saved_draft；展示source/identity变化/currentBinding/中心B-A/Node runtime/精确reasons，只有同次artifact允许下载。切Client/Node/source/选择/endpoint/TLS或身份Binding Save使旧artifact失效，request token挡迟到，无cache。mock/unavailable的新method返回structured unavailable，不制造成功fallback。
+真实 `/clients`选现存GlobalClient/Node持久Binding；dialog使用已读**persisted** InboundIDs，包括当前Draft缺ID，标签可用saved view但不当source。原BindingEditor getDraft初始化行为保持；导出open/preview/download不额外GetOrCreate，不用unsaved勾选/身份缓冲/Node.Host。每项显式endpoint/TLS，默认applied、可选saved_draft，format默认raw、可选Base64；展示source/identity变化/currentBinding/中心B-A/Node runtime/精确reasons，只有同次artifact允许下载。切Client/Node/source/format/选择/endpoint/TLS或身份Binding Save使旧artifact失效，request token挡迟到旧格式，无cache；不在前端另编码。mock/unavailable的新method返回structured unavailable，不制造成功fallback。
 
 ## 最小可复跑材料与literal expected
 

@@ -1951,15 +1951,15 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
 | Responsibility | 将 LAN 静态导出请求薄适配到 C24-F09，沿现公共 envelope/error mapper。 |
-| Input | POST /api/v1/subscriptions/export 的完整 ExportRequest；source 缺省 applied 或 saved_draft、format=raw、单 Node selection 及显式 advertised/TLS。 |
-| Output | common JSON envelope 的 ExportResult{rows,artifact}，含同次安全诊断和 raw content；无流式另一文件。 |
+| Input | POST /api/v1/subscriptions/export 的完整 ExportRequest；source 缺省 applied 或 saved_draft、format=raw/base64、单 Node selection 及显式 advertised/TLS。 |
+| Output | common JSON envelope 的 ExportResult{rows,artifact}，含同次安全诊断、原 URI 和所选 raw/Base64 content；无流式另一文件或第二次生成。 |
 | Caller / actor | C02-F01;C29-F15 |
 | Calls | C02-F02;C02-F03;C24-F09 |
 | State / side effect | 仅 DecodeJSON→F09→WriteJSON；INVALID_ARGUMENT400、API_BAD_JSON400、当前 Client/Node 真缺404，源冲突/unsupported/blocked 为200 rows且artifact=null；mandatory provider失败原cause503/500无partial，optional观察仅safe unknown。无保存/Push或另取source。 |
 | Result / debug | API_EXPORT_SUBSCRIPTION；typed row reasons 显式投影，DomainError.Context 不冒充 API details，不泄 stderr/raw/凭据。 |
-| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
+| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
 | Implementation paths | internal/controller/httpapi/export/static.go; internal/controller/httpapi/export/static_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
 
 ## C02-F56 — `HandleGetTask(w,r)`
@@ -5660,7 +5660,7 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 一次读取所选真实来源与当前限制，准备连接参数及分层诊断；applied 不以当前身份重编译历史。 |
-| Input | ExportRequest：精确 client_id、source（缺省 applied 或显式 saved_draft）、format=raw、同 Node 非空不同 inbound selection，以及每项显式 advertised host/port/TLS；完整字段合同见 docs/pm/PM15/workers/static-links.md。 |
+| Input | ExportRequest：精确 client_id、source（缺省 applied 或显式 saved_draft）、format=raw/base64、同 Node 非空不同 inbound selection，以及每项显式 advertised host/port/TLS；完整字段合同见 docs/pm/PM15/workers/static-links.md。 |
 | Output | PreparedEndpoints：所选最终 compiled endpoint/原源认证及 source、当前身份变化、Binding、中心 B/A、独立 Node runtime 的安全诊断和各自 read_at；不是全域原子快照。 |
 | Caller / actor | C24-F06;C24-F07;C24-F09 |
 | Calls | C09-F07;C23-F10;C01-F12;C10-F06;C23-F12;C23-F01;C22-F03 |
@@ -5731,14 +5731,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | Base64 URI 列表。 |
-| Input | 未来格式集成取得符合 F01 source 合同的 preparedEndpoints。 |
-| Output | text file |
-| Caller / actor | future format integration planned |
+| Responsibility | 将原 F04 完整 URI 列表封装为 Base64 静态订阅文件，保持原 rows 与失败边界。 |
+| Input | F09 一次 F01 准备的 preparedEndpoints；与原 raw 相同 source/身份/限制/最终 URI 合同，不再次读取来源。 |
+| Output | ExportResult{rows,artifact}；rows 保原 URI/诊断，artifact 为 xui-subscription-base64.txt、text/plain; charset=utf-8、RFC4648 padded Base64 编码的原完整 UTF8/LF 列表；无外层 BOM/折行/末 LF，原 null 保 null。 |
+| Caller / actor | C24-F09 |
 | Calls | C24-F04 |
-| State / side effect | future planned，当前 raw production dispatcher 不调用；后继只封装既有 F04 raw renderer，不再次读取来源、不用当前身份替换历史。 |
-| Result / debug | 不启动订阅 server |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | #1982 冻结待实现：只调用原 C24-F04 一次并包装其完整 artifact.content，解码等于原顺序及末 LF；不逐行重渲染、不 F01/DB/SSH/编译/写入/cache/前端编码。blocked/unsupported 保 rows 与 artifact=null，mandatory error 保原 cause/零结果；不启动订阅 server。 |
+| Result / debug | 保原 rows/reasons 和 error cause；Base64 仅文件编码，不新增身份或信任。 |
+| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
+| Implementation paths | internal/controller/export/base64.go; internal/controller/export/base64_test.go |
+| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
 
 ## C24-F06 — `ExportXrayClientJSON(clientID, selection)`
@@ -5780,15 +5782,15 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 将已经生成的结果投影给 UI，预览与下载保持同一份内容。 |
-| Input | F04 已生成的 RenderedResult；不重新读取任何来源/provider。 |
-| Output | 同源 preview rows/URI/分层诊断与同一 artifact。 |
+| Input | F04 或 F05 已生成的 RenderedResult；不重新读取任何来源/provider。 |
+| Output | 同源 preview rows/原 URI/分层诊断与同次所选 raw/Base64 artifact；不解码或另编码下载。 |
 | Caller / actor | C24-F09 |
 | Calls | — |
-| State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件、不保存长期 URL。 |
+| State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件或改变所选格式、不保存长期 URL。 |
 | Result / debug | 原 recorded_at/read_at/observed_at 与 unknown/false/unapplied 保持，不伪运行确认。 |
-| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
+| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
 
 ## C24-F09 — `ExportStaticSubscription(ctx, request) (ExportResult, error)`
@@ -5797,16 +5799,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完成一个 Client 的两 P0 raw 静态预览与下载评估，VLESS 含 RAW/WS/gRPC/XHTTP。 |
-| Input | ExportRequest：精确 client_id、source 缺省 applied/显式 saved_draft、format 仅 raw、单 Node 非空不同入站选择及每项显式 endpoint/TLS。 |
-| Output | ExportResult{rows,artifact}；安全 source/endpoint/identity/Binding/中心 B-A/Node runtime、typed reasons、URI 和同次 raw artifact。 |
+| Responsibility | 完成一个 Client 的两 P0 raw/Base64 静态预览、下载与整体文件导入所需结果，VLESS 含 RAW/WS/gRPC/XHTTP。 |
+| Input | ExportRequest：精确 client_id、source 缺省 applied/显式 saved_draft、format 显式 raw/base64、单 Node 非空不同入站选择及每项显式 endpoint/TLS。 |
+| Output | ExportResult{rows,artifact}；安全 source/endpoint/identity/Binding/中心 B-A/Node runtime、typed reasons、原 URI 和同次所选 raw/Base64 artifact。 |
 | Caller / actor | C02-F55 |
-| Calls | C24-F08;C24-F04;C24-F01 |
-| State / side effect | F01 一次准备→F04 一次渲染→F08 结果投影；不调用 future F05/F06。缺省 applied 原不可变源，saved_draft 未应用；任一限制/unsupported 无 partial。无写入/初始化/Push/同步/缓存，mandatory provider error 整体失败，optional Node observation 安全 unknown。 |
+| Calls | C24-F08;C24-F04;C24-F01;C24-F05 |
+| State / side effect | #1982 冻结待实现：F01 一次准备→raw 原 F04，base64 F05 调原 F04 一次仅包装完整列表→F08 结果投影；不调用 future F06。缺省 applied 原不可变源，saved_draft 未应用；任一限制/unsupported artifact=null，无 partial。无写入/初始化/Push/同步/缓存/重复来源，mandatory provider error 整体失败，optional Node observation 安全 unknown。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 正常 Clients/HTTP 同一三行 Blob 经固定原 v2rayN 完整生成/Xray marker及 precise unsupported/no partial 见 docs/pm/PM15/workers/vless-transport-links.md；原 source/身份/HY2 证明见 docs/pm/PM15/workers/static-links.md，不重跑 accepted 矩阵。 |
+| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
+| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
 
 ## C25-F01 — `GetSystemInfo(nodeID)`
@@ -6547,16 +6549,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 在原 Clients 预览和下载两 P0 raw 静态链接，VLESS 含 RAW/WS/gRPC/XHTTP。 |
-| Input | Clients 页面真实 Client/Node 的 persisted Binding InboundIDs（含当前 Draft 缺 ID）、source 选择及每项显式 advertised/TLS；不取 unsaved 勾选/身份缓冲/Node.Host。 |
-| Output | 同次 source/身份变化/current Binding/中心 B-A/Node runtime/精准理由预览与 artifact Blob 下载。 |
+| Responsibility | 在原 Clients 选择 raw/Base64，预览两 P0 原 URI 和下载同次静态链接/整体订阅文件，VLESS 含 RAW/WS/gRPC/XHTTP。 |
+| Input | Clients 页面真实 Client/Node 的 persisted Binding InboundIDs（含当前 Draft 缺 ID）、source/format 选择（默认 raw，可选 Base64）及每项显式 advertised/TLS；不取 unsaved 勾选/身份缓冲/Node.Host。 |
+| Output | 同次 source/身份变化/current Binding/中心 B-A/Node runtime/精准理由及原 URI 预览，与所选格式同 artifact Blob 下载。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F55 |
-| State / side effect | 仅 UI/request 状态；调用 C02-F55，直接 Blob 同一 artifact.content，下载不二次 POST。切 Client/Node/source/selection/endpoint/TLS 或身份/Binding Save 使旧 artifact 失效，request token 隔离迟到。export open/preview/download 不初始化 Draft、不 Save/Push；原 BindingEditor 初始化行为保留；mock/unavailable 新方法明确 unavailable。 |
+| State / side effect | 仅 UI/request 状态；调用 C02-F55，直接 Blob 同一 artifact.content，下载不二次 POST/前端另编码；Base64 不新增身份或信任。切 Client/Node/source/format/selection/endpoint/TLS 或身份/Binding Save 使旧 artifact 失效，request token 隔离迟到旧格式。export open/preview/download 不初始化 Draft、不 Save/Push；原 BindingEditor 初始化行为保留；mock/unavailable 新方法明确 unavailable。 |
 | Result / debug | 显示 source 未应用、当前变化及未知运行限制，不造成功 fallback 或公网订阅 URL。 |
-| Minimal verification | 正常 embedded SPA/同次 preview-artifact-Blob 三 transport、固定原 v2rayN/Xray marker与原失效机制见 docs/pm/PM15/workers/vless-transport-links.md；原 source/身份/HY2 证明见 docs/pm/PM15/workers/static-links.md，不重跑 accepted 矩阵。 |
+| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts |
-| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
+| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
 
 ## C29-F16 — `RawConfigDebugPanel()`

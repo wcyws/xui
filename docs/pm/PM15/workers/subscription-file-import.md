@@ -1,0 +1,109 @@
+# 静态订阅文件整体导入 — #1982
+
+## 目标、职责与版本
+
+唯一产品 [#1982](https://github.com/wcyws/xui/issues/1982)，target `main`，产品分支 `codex/pm15-subscription-file-1982`；PM assigned `/work/xui/.worktrees/pm15-subscription-file-1982`，初始 clean `c7976ec87ac45657a2f49a2c7ae634caf2b450aa`。正式 integrating `PM15-1982` 直属稳定 `SUPERVISOR`；唯一正式 Worker `WORKER-PM15-1982` 直属该 PM，不使用辅助 agent，不另建 Issue、实现分支或第二产品 PR。Worker 使用 PM 分配的 detached tree，返回基于冻结提交的连续提交。
+
+交付的是正常 Clients 下载一份可整体导入的静态订阅文件：同一 Client–Node 持久 Binding 中已有入站，在原 dialog 选择 raw/Base64；同次返回 preview 和下载 Blob；完整 Blob 直接进入固定原 v2rayN 批量入口，实际持久产生多个 Profile，其中导入的代表 VLESS 经原生成链/Xray 连接 marker。helper、脚本准备、解析成功或未核退出都不是交付。
+
+本次新增格式的合同与必要证明唯一落点为本文件。完整 source/身份/限制/URI 合同仍只有 [static-links](static-links.md)，传输子集仍只有 [vless-transport-links](vless-transport-links.md)。#1978/#1980 已验比较及结果按版本复用，不冒用原 Role 实读、不重跑历史完整矩阵、不唤醒 accepted Role。原指派及路径审计在只读 `/work/xui/.local/supervisor-subscription-file-20261009/{assignment.md,reference-read.json,path-audit.json}`。
+
+PM 负责冻结、shared current/catalog 单写、集成、返修、独立亲验、唯一产品合并和 Worker/资源收口。Worker 交完整实现与最小可运行材料，在本文件记录自己的实读和执行，交回后本文件的验收/生命周期由 PM 单写。`status/checkpoint` 不等于交付或审批；持续自动推进有效，paused=0，旧手动停派不适用本题。边界冲突沿 Worker→PM→Supervisor 原链处理。
+
+## 完整格式、调用与错误合同
+
+原 `POST /api/v1/subscriptions/export` 接受 `format: "raw" | "base64"`，不添加自动格式猜测。其余 DTO、合法 selection、source 默认、身份、限制和 HTTP 错误完整复用共享合同：默认 `applied` 原不可变 Frozen，显式 `saved_draft` 原编译并标 unapplied；非空同 Node、不同已选入站，显式 advertised/TLS，不复制认证或来源。
+
+一次 F09 调原 F01 `BuildClientEndpoints(ctx, request)` 准备 source/当前事实，raw 分支原 F04；Base64 分支 F05 `ExportBase64(preparedEndpoints)` **调用原 F04 一次**，只包装 F04 完整 artifact，再交原 F08。F05 不读 source/数据库/观察、不逐行重渲染、不重编 applied、不请求另一个 raw HTTP。唯一新 active 边为 `C24-F09→C24-F05`，保既有 `F05→F04`；不加 `F05→F01`。
+
+| 格式 | filename | media_type | content |
+|---|---|---|---|
+| raw | `xui-links.txt` | `text/plain; charset=utf-8` | 原 F04 URI 按选择顺序拼 LF，包含末 LF；原字节保持 |
+| base64 | `xui-subscription-base64.txt` | `text/plain; charset=utf-8` | 原 F04 全部 content 的 UTF-8 字节，经 RFC4648 标准 alphabet/padding 编码为一段 ASCII；无 BOM、无折行、无外层末 LF |
+
+完整例：原 raw content 为 `vless://example\nhysteria2://example\n`，Base64 content 为 `dmxlc3M6Ly9leGFtcGxlCmh5c3RlcmlhMjovL2V4YW1wbGUK`；解码逐字节等于原列表，末 LF 也在编码内。此例仅说明封装，不声明这些示例 URI 可连接。preview `rows` 保持原 URI、顺序、source/identity/Binding/B/A/runtime/reasons，不将 URI 替换成 Base64；UUID/HY2Auth、百分号、Unicode、label、final patch 均不改。
+
+任一 row blocked/unsupported 时 F04 原 `artifact=null`，F05 原样保 rows/null；不能编码空值成成功文件，不能 partial。F01/F04 mandatory error 时保原 cause、零结果，HTTP 保原 400/404/500/503 及 source blocked/unsupported 200/诊断语义，不添加兜底、重试或特殊格式错误链。F05 不新增理论性校验或空 selection 业务行为，原 dispatcher 已负责合法输入。
+
+UI 增加 `Export format` select，选项 `Raw links`、`Base64 subscription file`，默认 raw，沿原输入失效机制管理 format。保原 `Export static links`、`Static links export`、`Preview static links` 和 raw 下载按钮；下载按钮显示当前 artifact 的确切文件名。format 变化清旧结果/下载并递增原 request token；迟到旧格式不能覆盖新格式，原 source/输入/Client/Node/Binding Save 失效保持。只 `new Blob([artifact.content], {type: artifact.media_type})`，不在前端编码或再 POST。说明 Base64 是文件编码，额外信任仍由客户端另供。
+
+导出只读：不初始化/保存、写 revision/Task/Push/reset、账本、快照，不新增 cache/source/DB。没有公开订阅 URL/token/server、远端刷新、all-clients/ZIP、多 Node、client JSON、Template/Relay/完整 VLESS 出站。原 unknown 不冒充执行，来源冲突/当前身份变化/限制差异的诊断及原 raw/transport 子集保持。
+
+## 本人 Reference 与 consumer 边界
+
+PM 已实际核 shared 3x-ui/Xray checkout clean/HEAD，并读取本次包装与固定 consumer 的适用正文；文件 hash/范围在 PM assigned `.local/subscription-file-import/reference-read.json`。原 Supervisor/Reviewer 记录仅定位，不能作为 Worker 本人实读。
+
+| 固定来源 | 本次适用原调用 | 采用与拒绝 |
+|---|---|---|
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | `internal/sub/controller.go:448–507`，逐 URI 加 LF，完整列表 `base64.StdEncoding.EncodeToString` | 只采用完整列表编码；拒绝公网路由/统计头/记录回写/自动格式 |
+| v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | `ConfigHandler.AddBatchServers` 1627–1714、common 2037–2150；原 Fmt、协议 Add、SQLite InsertAll/SaveConfig、AppManager.InitApp/ProfileItems、SqliteHelper/ProfileItem | 整份下载原文本直接 `AddBatchServers(config, text, "", false)`；原流程解码/解析/分配 ID/持久保存。harness 不预解码导入、不手造或手写 Profile、不改原客户端 |
+| 同固定 v2rayN | VLESSFmt、BaseFmt query 一次 decode、Hysteria2Fmt、ConfigHandler 协议 Add、CoreConfigContextBuilder、CoreConfigV2rayService/V2rayOutboundService | 从真实导入 readback 的 VLESS Profile 用原 ContextBuilder/Generator，不手造 outbound；如实核原字段转换 |
+| Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | 原 VLESS/TLS/final patch 范围取共享已验合同；实际运行固定 binary | 代表性连接证明新导入结果可用，不再做历史两 P0/三 transport/部署全矩阵 |
+
+原 v2rayN 批量路径会 `TrimEx` HY2 auth/PSK 等字段、清 HY2 ALPN；HY2 URI 带 pin 时原 consumer 转 `AllowInsecure=true`。这些限制不能靠 Base64 修复，不 trim/rewrite 原 source 迁就客户端。正向 HY2 fixture 使用无首尾空白的原 auth/PSK，保内部空格、保留字符和 Unicode；其 ALPN/pin 原值在文件里保真，readback 对原转换分别披露。原 #1978 官方 HY2 消费首尾空白与 pin/CA 比较仍有效，不宣称此固定 v2rayN 保全部 HY2 字段或已做 HY2 网络证明。VLESS 原 TrimEx 不可保值的 transport 输入仍精准 unsupported，gRPC 客户端本地调优、XHTTP extra 优先级仍取 #1980。
+
+私有 CA 必須另给 Xray `SSL_CERT_FILE`；URI/Base64 没有建立信任。原 proof 的 proot 仅隔离 Agent canonical config/unit 路径，native service-command bridge 控制实际 Core/proc/API；不称 host systemd/Bootstrap 证明。真实 normal Controller/DB/embedded SPA/Push/SSH/SFTP/CLI/UDS/Agent/生成/Xray/marker 均须执行并核退出。
+
+## 单写路径与文档责任
+
+Worker 仅可写以下 **12 个精确 tracked 路径**，不能扩整目录：
+
+```text
+internal/controller/export/static.go
+internal/controller/export/endpoints.go
+internal/controller/export/base64.go
+internal/controller/export/base64_test.go
+internal/controller/export/static_integration_test.go
+internal/controller/httpapi/export/static_test.go
+web/src/api/types.ts
+web/src/features/export/SubscriptionExportDialog.tsx
+web/src/features/export/SubscriptionExportDialog.test.tsx
+tools/static-links-proof/prepare.go
+tools/static-links-proof/run.mjs
+docs/pm/PM15/workers/subscription-file-import.md
+```
+
+`endpoints.go` **只改 validateRequest 合法 format 条件**，F01 source/事实组合其余行为不变。Go DTO、provider、renderer、consumer 及正常 root/HTTP handler 不另扩。preserve 原 raw/transport runner 入口；新增本次 mode 共用原准备/正常启动，不复制来源或另造证明平台。业务/fallback/兼容代码删除未授权，确需删除先报告作用/原因/影响，PM 沿原链处理。
+
+PM 单写其余 **13 个精确路径**：PM15 README/PLAN/REFERENCE_NOTES/static-links；PM16 README/WEB；core STATUS/ARCHITECTURE/DELIVERY_STAGES；catalog API_COMMANDS/active_function_ownership.csv/FUNCTION_CONTRACTS/active_call_edges.csv，完整名单取原 assignment/path-audit。只替换当前 raw-only/Base64 planned 与本次接线；保原有效行为及 accepted 证明，不预写 merge/archive。Worker 给这些文件的具体缺口位置，不自行改。
+
+catalog 保 534 Functions/permanent owner/points/signatures/其他字段，F04 row 不动；六行字段按原 assignment 精确子集修改，F01 仅 input format/共享指向，MD/CSV 同文，边仅 F09→F05。STATUS 保全段全保，#1498/c002/PM17 refs/old-stack/shared Reference/历史 accepted 消息资源不动。路径外必要文件先给精确用途和影响申请窄扩。
+
+执行 [DELIVERY 文档三步](../../../core/DELIVERY.md#文档与完成责任)：修改前完整读适用正文/引用/唯一落点，原位替换失效内容保有效合同与原证明，交付前完整检查最终适用正文/调用/引用。当前合同由 PM 冻结提交通过原分支发布，Worker 必须在自己的实际 detached tree 读取该版本并回 receipt，不使用共享可写副本。
+
+## 可运行材料与 PM 亲验路径
+
+所有 PM/Worker 运行材料只在各自 assigned `.local/subscription-file-import/`，normal ignored build 仅自身树。复用 `tools/static-links-proof/prepare.go` 与 `run.mjs` 的 normal 同库/root/Push/agent 链，新增 `file-deps`、`file-test-ui`、`file-proof`（按必要性可用 file-prepare/request/browser/consumer 内部入口），不改变 accepted mode。
+
+冻结新 literal：Node `subscription-file-node-1982`，Client `subscription-file-client-1982`，stat `subscription-file-stat-1982`；UUID `33333333-3333-4333-8333-333333333333`；HY2Auth `file:%41:@/?#+ 空格/用户`；Salamander PSK `file-psk:%41+ 空格/用户`。Node alias `Subscription %41+ 用户`；入站 ID `vless-file-1982`/`hy2-file-1982`，tag `a-vless-file`/`b-hy2-file`。VLESS typed port 23081 经原 final patch 成 23082，RAW/TLS/vision/ALPN `http/1.1`；HY2 23182/h3/Salamander；显式 host 127.0.0.1/SNI `subscription-file-1982.xui.test`，新私有 CA 和 leaf pin 独立派生。SSH 21882、HTTP 21982、Xray API 23282、marker 23382、consumer SOCKS 23482；marker `xui-subscription-file-proof-1982`，URL `http://127.0.0.1:23382/marker`。启动前核自己的端口/UDS 可用；Worker 与 PM proof 顺序跑，不共用运行实例或旧产物。
+
+Worker 自己新 root `.local/subscription-file-import/p1`。PM **独立亲跑**在自己的全新 `.local/subscription-file-import/p2`，命令：
+
+```sh
+node tools/static-links-proof/run.mjs file-deps
+node tools/static-links-proof/run.mjs file-test-ui
+node tools/static-links-proof/run.mjs file-proof .local/subscription-file-import/p2 http://127.0.0.1:21982
+```
+
+PM 先读全部 diff/literal/runner 和真实 provider/consumer，核源码 hash，与固定归档未改，再复用 Worker 材料亲跑，不能只接其报告。最小有辨识力 Go dispatcher/编码/null/error/HTTP 格式及 UI format 迟到/失效/同 Blob 回归；TypeScript/build 按实际变化。source/身份/限制及历史 raw/transport 全矩阵不重复。
+
+必要新证据分别保存并断言：
+
+1. 正常 Clients 原 dialog 选择 Base64、同一次 POST request/response/rows、真实 Blob；独立解码字节等于该次 rows URI 顺序加末 LF，literal auth/label/final 字段完整；raw 与 format 失效/迟到、blocked/unsupported/null、mandatory 零结果做最小相关检查。
+2. **完整 Blob 原文本**直接进原 `AddBatchServers`，原 `InitApp`/Config/SQLite 数据目录，返回真实导入数为 2；真实 `ProfileItem` 持久 readback 数量、端点、认证、label、VLESS 参数/HY2 可保字段以及原 ALPN/pin 转换。原方法自己分配真实 ID/写 SQLite/SaveConfig。保存完整 input hash/SQLite/config/readback；在导入 process 自然退出后核数据库，不能内存结果冒充持久。
+3. 从该 readback 的 VLESS 原 Profile 走原 ContextBuilder/Generator，固定 Xray26.7.28 真实运行，经 SOCKS 请求 marker，核内容/退出及生成 config 中源 UUID/final port/flow/TLS/SNI/ALPN/pin。私有 CA 额外信任与隔离范围明确。
+4. 复用现 trace 自然获得本次导出 HTTP goroutine/stack 零写、生产 poll 独立写；不开第二证明实验室。记录 fresh ports/进程清理与 runner 退出 0；不把准备、decode、import、marker 互相替代。
+
+## Worker 启动、报告与完成
+
+创建前 PM 已判断：产品接线薄，但整份 Blob/原批量 SQLite 与原生成/Xray 证明材料需同一 Worker 连通，选 `gpt-6.1-sol/xhigh`，never/full；不拆消费者旁包或辅助 agent。真实 thread/turn/assigned/配置只能由 create/result 与 Worker 首次核验填执行证据，不预造。Worker route 为本文件，从实际 docs/README 唯一链进来，完整读本合同、shared static/transport、七 catalog/API、直接 provider/consumer、适用 PRODUCT/ARCHITECTURE/Reference 和通信返回正文；Worker 不管理 Zcode。
+
+统一入口 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`，RPC 用 `/work/xui/.local/role-mailbox/venv/bin/python`。capi 自有 HOME/CODEX_HOME/认证/socket；首次 fresh 核非空 thread/turn、实际 model/effort/never/full、自己的分页持久列表、detached/HEAD/Issue/路径和取得合同版本，向 **PM15-1982** `report --kind status`：来源理解、已交证明边界、剩余、本人允许写入、下一授权动作。只向 PM 报告，不能查询上级控制链。
+
+集成链首次真正连通后 `checkpoint` 给真实最小证据并继续，无阻塞不等审批。遇具体缺口/范围冲突沿原链，不自行扩大；按 DELIVERY 管理周期及压缩自查，安全交回仍续同任务原链。完成后 commit 连续成果/完整任务执行/可复跑材料，实际检查 clean/no在途进程，`delivered` 后立即自然简短 final，真实 completed/error=null/无待消费续跑输入由 PM 独立核。不预写 accepted/archive；PM 返修用原 Worker/Issue/分支/PR，不另创建实现者。
+
+PM 自己已在规划自然节点分别查四个 Zcode execution/return 标签，均为空；本结果接线/文件/批量持久/连接共享一次结果，拆冻合同/验收不更省，故不拆旁包；旧 #292 非依赖。后续返回自然节点按当前协议核。
+
+## 执行与验收
+
+本节尚无实施或能力成功证明。Worker 在实际执行后替换为本人实读、提交/检查、完整材料和剩余；交回后 PM 接管本节，补自己的独立亲验、唯一产品及子链/资源真实结果。精确 merge/Issue/accepted/archive 各自取实际回执，阶段材料不等于完成。
