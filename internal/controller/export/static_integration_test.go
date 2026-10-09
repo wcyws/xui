@@ -28,6 +28,7 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/transport"
 	"net/url"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -125,6 +126,59 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	if r.Artifact == nil || r.Rows[0].InboundID != "h" || r.Rows[0].Runtime.State != "unknown" || applied.calls != 1 || saved.calls != 0 || obs.calls != 1 || !strings.HasSuffix(r.Artifact.Content, "\n") {
 		t.Fatal(r)
 	}
+	// Native shares the same real providers and retained source authentication.
+	port := 23484
+	nativeReq := req
+	nativeReq.Format, nativeReq.LocalSOCKSPort, nativeReq.Selection = "xray_json", &port, req.Selection[:1]
+	native, nativeErr := service.ExportStaticSubscription(ctx, nativeReq)
+	must(nativeErr)
+	if native.Artifact == nil || native.Artifact.Filename != "xui-xray-client.json" || *native.Rows[0].URI != *r.Rows[0].URI || applied.calls != 2 || saved.calls != 0 || obs.calls != 2 {
+		t.Fatal(native, applied.calls, saved.calls, obs.calls)
+	}
+	negative, tooLarge := -1, 65536
+	for _, badPort := range []*int{nil, new(int), &negative, &tooLarge} {
+		bad := nativeReq
+		bad.LocalSOCKSPort = badPort
+		got, err := service.ExportStaticSubscription(ctx, bad)
+		if !errors.Is(err, errorsContract.ErrInvalid) || got.Rows != nil || got.Artifact != nil || applied.calls != 2 || obs.calls != 2 {
+			t.Fatal(got, err)
+		}
+	}
+	for _, selection := range [][]ex.Selection{nil, req.Selection} {
+		bad := nativeReq
+		bad.Selection = selection
+		if got, err := service.ExportStaticSubscription(ctx, bad); !errors.Is(err, errorsContract.ErrInvalid) || got.Rows != nil || got.Artifact != nil || applied.calls != 2 || obs.calls != 2 {
+			t.Fatal(got, err)
+		}
+	}
+	checkNative := func(raw ex.ExportResult, index int) ex.ExportResult {
+		t.Helper()
+		input := req
+		input.Format, input.LocalSOCKSPort, input.Selection = "xray_json", &port, req.Selection[index:index+1]
+		beforeApplied, beforeSaved, beforeObserved := applied.calls, saved.calls, obs.calls
+		got, err := service.ExportStaticSubscription(ctx, input)
+		must(err)
+		wantRow, gotRow := raw.Rows[index], got.Rows[0]
+		// Separate reads retain their own timestamps; compare all source facts.
+		if gotRow.Source != nil {
+			source := *gotRow.Source
+			source.ReadAt = wantRow.Source.ReadAt
+			gotRow.Source = &source
+		}
+		gotRow.Identity.ReadAt = wantRow.Identity.ReadAt
+		gotRow.Binding.ReadAt = wantRow.Binding.ReadAt
+		gotRow.CenterB.ReadAt = wantRow.CenterB.ReadAt
+		if gotRow.CenterA != nil {
+			centerA := *gotRow.CenterA
+			centerA.ReadAt = wantRow.CenterA.ReadAt
+			gotRow.CenterA = &centerA
+		}
+		gotRow.Runtime.ReadAt = wantRow.Runtime.ReadAt
+		if !reflect.DeepEqual(gotRow, wantRow) || obs.calls != beforeObserved+1 || input.Source == "saved_draft" && (saved.calls != beforeSaved+1 || applied.calls != beforeApplied) || input.Source != "saved_draft" && (applied.calls != beforeApplied+1 || saved.calls != beforeSaved) {
+			t.Fatal(got, applied.calls, saved.calls, obs.calls)
+		}
+		return got
+	}
 	parsed, err := url.Parse(*r.Rows[0].URI)
 	must(err)
 	user := parsed.User.Username()
@@ -138,9 +192,13 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	db.SetMaxOpenConns(1)
 	_, err = db.Exec(`PRAGMA query_only=ON`)
 	must(err)
+	req.LocalSOCKSPort = &negative // raw/base64 ignore an extra decodable port.
 	r = evaluate()
 	if r.Artifact == nil {
 		t.Fatal(r)
+	}
+	if checkNative(r, 0).Artifact == nil {
+		t.Fatal("query-only native export")
 	}
 	// The new dispatcher reads the original source once and preserves raw URI bytes.
 	rawContent := r.Artifact.Content
@@ -161,10 +219,16 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	if r.Artifact == nil || !*r.Rows[0].Identity.ChangedSinceSource || !strings.Contains(r.Artifact.Content, "11111111-1111-4111-8111-111111111111") {
 		t.Fatal(r)
 	}
+	if got := checkNative(r, 1); got.Artifact == nil || !strings.Contains(got.Artifact.Content, "11111111-1111-4111-8111-111111111111") {
+		t.Fatal("native applied replaced historical identity", got)
+	}
 	req.Source = "saved_draft"
 	r = evaluate()
 	if r.Artifact == nil || r.Rows[0].Runtime.State != "unapplied" || r.Rows[0].Source.RevisionID != nil || r.Rows[0].Source.DraftVersion != frozen.Draft.Version || !strings.Contains(r.Artifact.Content, "22222222-2222-4222-8222-222222222222") {
 		t.Fatal(r)
+	}
+	if got := checkNative(r, 0); got.Artifact == nil || !strings.Contains(got.Artifact.Content, "changed:%41+ 用户") {
+		t.Fatal("native saved lost current authentication", got)
 	}
 	req.Source = "applied"
 	missing := req
@@ -183,6 +247,9 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	r = evaluate()
 	if r.Artifact != nil || r.Rows[0].Runtime.State != "observed_allow" || r.Rows[1].Runtime.State != "observed_block" || r.Rows[1].Status != "blocked" {
 		t.Fatal(r)
+	}
+	if checkNative(r, 1).Artifact != nil {
+		t.Fatal("native allowed selected Node block")
 	}
 	limits.Decisions[2].Allowed = true
 	// Change real center policies without changing the safe Node observation.
@@ -217,6 +284,9 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	r = evaluate()
 	if r.Artifact != nil || !hasReason(r.Rows[0], "center_client_policy_pending_sync") || !hasReason(r.Rows[0], "center_client_disabled") {
 		t.Fatal("center limit hidden by warning", r)
+	}
+	if checkNative(r, 0).Artifact != nil {
+		t.Fatal("native allowed center block")
 	}
 	policy.Enabled = true
 	policy.ExpiresAt = nil
@@ -273,6 +343,9 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	r = evaluate()
 	if r.Artifact == nil || r.Rows[0].Runtime.State != "unknown" {
 		t.Fatal(r)
+	}
+	if checkNative(r, 0).Artifact == nil {
+		t.Fatal("native optional observation failed export")
 	}
 	binding.Enabled = false
 	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
@@ -332,6 +405,10 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	req.Format = "base64"
 	if result, err := service.ExportStaticSubscription(ctx, req); err == nil || result.Artifact != nil || result.Rows != nil {
 		t.Fatal("base64 mandatory error was not zero", result, err)
+	}
+	req.Format, req.LocalSOCKSPort = "xray_json", &port
+	if result, err := service.ExportStaticSubscription(ctx, req); err == nil || result.Artifact != nil || result.Rows != nil {
+		t.Fatal("native mandatory error was not zero", result, err)
 	}
 
 }

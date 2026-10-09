@@ -73,7 +73,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `updateClient(clientID,patch)` / Clients independent identity editor | `PATCH /api/v1/clients/{encodeURIComponent(clientID)}`, exact optional name/email/vless_uuid/hy2_auth | `{client: original eight fields, affected_node_ids: all actual Binding node IDs including disabled}`; central save and explicit Push separate |
 | `deleteClient(clientID)` / Clients current identity confirmation | Bodyless `DELETE /api/v1/clients/{encodeURIComponent(clientID)}`; path is the only target | `{client_id, affected_node_ids}` from committed identity/all-Binding deletion, including disabled, sorted IDs or `[]`; missing 404, failed transaction retains both tables; historical data retained |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
-| `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw or base64/single-Node selection with explicit advertised/TLS | Same-result original URI rows/provenance/typed reasons and selected-format artifact, or null artifact; [shared source/DTO contract](../PM15/workers/static-links.md), [VLESS subset](../PM15/workers/vless-transport-links.md), [whole file import contract #1982](../PM15/workers/subscription-file-import.md) |
+| `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw/base64/xray_json, original single-Node selection and explicit advertised/TLS; xray_json requires exactly one selection and explicit integer local_socks_port 1..65535 | Same-result original URI rows/provenance/typed reasons and selected-format artifact, or null artifact; native complete content preview and original Blob. [Shared source/DTO](../PM15/workers/static-links.md), [VLESS subset](../PM15/workers/vless-transport-links.md), [whole file #1982](../PM15/workers/subscription-file-import.md), [native #1984](../PM15/workers/xray-client-json.md) |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
@@ -196,7 +196,7 @@ Draft/version/applied, Traffic, Task/revision. Component HTTP fixtures are separ
 from this production proof. Identity update/delete, partial/delete/reset
 Bindings and B quota/expiry/contributions/synchronization remain outside this subset.
 
-## Two P0 static links and subscription files
+## Two P0 static links, subscription files and single-connection Xray JSON
 
 The [shared source/DTO/identity contract](../PM15/workers/static-links.md) defines the connected static export;
 [#1980](../PM15/workers/vless-transport-links.md) adds VLESS WS/gRPC/XHTTP to the existing RAW subset.
@@ -209,7 +209,7 @@ inputs do not become export selections or credentials. Users enter each advertis
 host/port and applicable SNI/pin/REALITY short ID explicitly. Source defaults to the
 original applied Frozen; saved_draft is an explicit, unapplied alternative.
 The original dialog defaults to Raw links and offers Base64 subscription file through
-the Export format selector. Base64 wraps the original full UTF8/LF list once on the
+the Export format selector. The [#1984 native contract](../PM15/workers/xray-client-json.md) adds Xray client JSON, exactly one explicit selection and a required local SOCKS port (initially blank, integer 1..65535). Zero or multiple selections and invalid ports disable preview; no first connection or port default is inferred. Base64 wraps the original full UTF8/LF list once on the
 backend; it keeps original preview URIs, authentication, labels and diagnostics.
 
 The result keeps source/version/recorded/read times, final listen and advertised
@@ -226,9 +226,9 @@ LF-terminated line. Base64 is `xui-subscription-base64.txt`, standard RFC4648 pa
 encoding of the entire raw UTF8 list including its final LF, with no outer BOM,
 line wrapping or final LF. Both use `text/plain; charset=utf-8`. Blob downloads the
 exact returned content without another POST, renderer or frontend encoding.
-Any blocked or unsupported selected row leaves artifact null in both formats.
+The native artifact is xui-xray-client.json/application/json: one complete UTF8 object, two-space indent and final LF, one 127.0.0.1 SOCKS noauth/UDP inbound and one selected proxy outbound. Show the complete artifact.content preview and download that same Blob without frontend JSON construction. Any blocked or unsupported selected row leaves artifact null in all formats.
 Client/Node/source/format/selection,
-advertised/TLS changes or identity/Binding Save invalidate the old artifact;
+advertised/TLS/local SOCKS port changes or identity/Binding Save invalidate the old artifact;
 request tokens isolate late responses from the previous format. Mock/unavailable providers report honest
 unavailable for this method. Fixed consumer versions, literal inputs, normal
 embedded-SPA/SQLite/Push and same-file marker proof are recorded in the task;
@@ -240,8 +240,7 @@ AddBatchServers, real SQLite VLESS/HY2 Profile readback after the import process
 and the persisted imported VLESS through its original ContextBuilder/Generator/Xray
 to a marker. The new fixture used its own database and CA; the runner exited zero.
 Original v2rayN HY2 TrimEx, cleared ALPN and pin-to-AllowInsecure conversions remain
-consumer limitations; Base64 changes no trust or source fields. Client JSON,
-all clients, public subscription servers and remote refresh remain outside this result.
+consumer limitations; Base64 changes no trust or source fields. Fixed Xray native leaf pin verification succeeds on an exact leaf hash before CA/SNI; without a pin normal CA/SNI is required. This differs from the official HY2 URI consumer above. PM independently ran a fresh private p2 through normal Clients and original Push: one POST per connection, full preview equal to artifact and original Blob, then each unmodified file directly to pinned Xray config-test/run and its separate VLESS/HY2 marker. VLESS used normal private CA/SNI with extra SSL_CERT_FILE; HY2 used the new exact native leaf pin with no extra CA. The runner exited zero, export stack/HTTP goroutine writes were zero, independent polling remained active, and all task ports were released. These native files contain one loopback SOCKS and one selected proxy; they do not expand the internal outbound editor. All clients, full internal VLESS outbound editing, public subscription servers and remote refresh remain outside this result.
 
 ## Typed Draft workspace
 

@@ -1951,15 +1951,15 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
 | Responsibility | 将 LAN 静态导出请求薄适配到 C24-F09，沿现公共 envelope/error mapper。 |
-| Input | POST /api/v1/subscriptions/export 的完整 ExportRequest；source 缺省 applied 或 saved_draft、format=raw/base64、单 Node selection 及显式 advertised/TLS。 |
-| Output | common JSON envelope 的 ExportResult{rows,artifact}，含同次安全诊断、原 URI 和所选 raw/Base64 content；无流式另一文件或第二次生成。 |
+| Input | 原POST /api/v1/subscriptions/export完整ExportRequest：source缺省applied/显式saved_draft，format=raw/base64/xray_json，原显式advertised/TLS与同Node selection；仅xray_json恰一连接和显式local_socks_port整数1..65535。 |
+| Output | common JSON envelope的ExportResult{rows,artifact}：同次安全诊断/原URI与raw/Base64/native JSON文件；无第二文件生成接口。 |
 | Caller / actor | C02-F01;C29-F15 |
 | Calls | C02-F02;C02-F03;C24-F09 |
 | State / side effect | 仅 DecodeJSON→F09→WriteJSON；INVALID_ARGUMENT400、API_BAD_JSON400、当前 Client/Node 真缺404，源冲突/unsupported/blocked 为200 rows且artifact=null；mandatory provider失败原cause503/500无partial，optional观察仅safe unknown。无保存/Push或另取source。 |
 | Result / debug | API_EXPORT_SUBSCRIPTION；typed row reasons 显式投影，DomainError.Context 不冒充 API details，不泄 stderr/raw/凭据。 |
-| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
+| Minimal verification | 原thin HTTP/common/error/route/root证明保持；native typed wire、读取前端口/单选INVALID_ARGUMENT、API_BAD_JSON与mandatory cause503/零结果已通过；exact filename/media pairing与PM独立原Blob固定Core两marker已核，不重跑历史全矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/httpapi/export/static.go; internal/controller/httpapi/export/static_test.go |
-| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
 
 ## C02-F56 — `HandleGetTask(w,r)`
@@ -5660,9 +5660,9 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 一次读取所选真实来源与当前限制，准备连接参数及分层诊断；applied 不以当前身份重编译历史。 |
-| Input | ExportRequest：精确 client_id、source（缺省 applied 或显式 saved_draft）、format=raw/base64、同 Node 非空不同 inbound selection，以及每项显式 advertised host/port/TLS；完整字段合同见 docs/pm/PM15/workers/static-links.md。 |
+| Input | ExportRequest：精确client_id、source缺省applied/显式saved_draft、format=raw/base64/xray_json、显式advertised/TLS；raw/base64保持同Node非空不同selection，xray_json恰一个selection与显式local_socks_port整数1..65535（读取前验证）。共享来源见docs/pm/PM15/workers/static-links.md，新格式见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Output | PreparedEndpoints：所选最终 compiled endpoint/原源认证及 source、当前身份变化、Binding、中心 B/A、独立 Node runtime 的安全诊断和各自 read_at；不是全域原子快照。 |
-| Caller / actor | C24-F06;C24-F07;C24-F09 |
+| Caller / actor | C24-F07;C24-F09 |
 | Calls | C09-F07;C23-F10;C01-F12;C10-F06;C23-F12;C23-F01;C22-F03 |
 | State / side effect | 只读；applied 经 C10-F06 附属 ReadAppliedExportSource 读原 GetTx/LastAppliedRevision/GetRevision，saved_draft 一次 CompileFrozen且标 unapplied。当前 Client/F07/B/A 和 C22-F03 薄观察各读一次，不初始化 Draft、不写 revision/身份/Binding/ledger/policy/snapshot/Task，不 Push/reset/同步或缓存。原成员认证取 patch 后 compiled；当前身份只比较、当前 Binding/B 真限制独立生效，A/运行未知不造执行。完整 runtime 需同 Node/revision/core、有效窗口与所选入站组关联，已知 false/来源冲突不被中心 B=true 覆盖。 安全已知中心/Node A quota-mode或Client B eligible-reason-expires_at不同只给typed待同步warning；unknown/source_mismatch/缺事实不比较，不自动同步或覆盖独立限制。 |
 | Result / debug | source/recorded_at/read_at、identity_changed_since_source、当前 Binding/B/A 与 Node observed_at 分开；缺/错源、unsupported、运行 unknown/冲突给安全 typed reasons，不回显 raw/服务端 key/当前新认证。 |
@@ -5716,7 +5716,7 @@
 | Responsibility | 按选择原顺序每行一个 URI；VLESS RAW/WS/gRPC/XHTTP 与 HY2 使用同次 raw artifact。 |
 | Input | C24-F01 同次 PreparedEndpoints，已含最终源参数及分层限制；不再展开来源。 |
 | Output | RenderedResult{rows,artifact}；所有所选 exportable 时同次 UTF8 raw artifact，否则 artifact=null，无 partial 文件。 |
-| Caller / actor | C24-F05;C24-F09 |
+| Caller / actor | C24-F05;C24-F09;C24-F06 |
 | Calls | C24-F02;C24-F03 |
 | State / side effect | 纯渲染，仅调用 F02/F03；不读 provider/F01。UTF8/LF、末尾恰一个 LF、无 BOM/Base64/JSON/ZIP，filename=xui-links.txt、media_type=text/plain; charset=utf-8；任一 blocked/unsupported 不给 partial artifact。 |
 | Result / debug | 同次 rows/URI/content 来源一致；不生成长期订阅 URL 或附加身份。 |
@@ -5743,20 +5743,22 @@
 | Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
 
-## C24-F06 — `ExportXrayClientJSON(clientID, selection)`
+## C24-F06 — `ExportXrayClientJSON(preparedEndpoints, localSOCKSPort)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 生成 Xray 客户端配置。 |
-| Input | 未来客户端 JSON 格式的 selection/source/显式 endpoint/本地端口；source 必须遵守 F01，不以最新身份替换 applied 历史。 |
-| Output | JSON file |
-| Caller / actor | future format integration planned |
-| Calls | C24-F01 |
-| State / side effect | future planned，未进入本次 raw production dispatcher；后继经 F01 一次取得来源与当前限制，不另造身份或 applied。 |
-| Result / debug | P0 支持 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Responsibility | 把本次 F04 生成的单个受限 URI 投影为直接运行的完整 Xray 客户端文件，保持原来源/身份/限制成功边界。 |
+| Input | F09 同次 F01 已准备的唯一 selected endpoint 与显式 local_socks_port 整数1..65535；不直读来源，完整 native 格式见 docs/pm/PM15/workers/xray-client-json.md。 |
+| Output | ExportResult{rows,artifact}：保原 F04 URI/安全诊断，成功为 xui-xray-client.json、application/json、完整单SOCKS/单proxy JSON；blocked/unsupported 保 artifact=null。 |
+| Caller / actor | C24-F09 |
+| Calls | C24-F04 |
+| State / side effect | 仅调用原F04一次并投影同次唯一URI；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 |
+| Result / debug | 同次原 URI 的受限 native 映射；保 source/auth/endpoint/extra 与原 reasons，不泄服务端 key/证书路径，native leaf pin 与官方 HY2 URI 的 CA/SNI 边界分开。 |
+| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 |
+| Implementation paths | internal/controller/export/xray_client.go; internal/controller/export/xray_client_test.go; internal/controller/export/static_integration_test.go |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
 
 ## C24-F07 — `ExportAllClients(selection)`
@@ -5782,15 +5784,15 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 将已经生成的结果投影给 UI，预览与下载保持同一份内容。 |
-| Input | F04 或 F05 已生成的 RenderedResult；不重新读取任何来源/provider。 |
-| Output | 同源 preview rows/原 URI/分层诊断与同次所选 raw/Base64 artifact；不解码或另编码下载。 |
+| Input | F04/F05/F06 已生成的 ExportResult；不重新读取任何来源/provider，不解码或重生成原文件。 |
+| Output | 同源preview rows/原URI/分层诊断与同次raw/Base64/native JSON artifact；完整native内容直接预览及Blob，不另编码下载。 |
 | Caller / actor | C24-F09 |
 | Calls | — |
 | State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件或改变所选格式、不保存长期 URL。 |
 | Result / debug | 原 recorded_at/read_at/observed_at 与 unknown/false/unapplied 保持，不伪运行确认。 |
-| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
+| Minimal verification | 原raw/Base64同结果证明保持；F06结果不变投影、native完整preview/原Blob/无第二POST和格式/端口迟到失效回归已通过，PM独立新p2真实SPA同文件两marker已核，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
 
 ## C24-F09 — `ExportStaticSubscription(ctx, request) (ExportResult, error)`
@@ -5799,16 +5801,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完成一个 Client 的两 P0 raw/Base64 静态预览、下载与整体文件导入所需结果，VLESS 含 RAW/WS/gRPC/XHTTP。 |
-| Input | ExportRequest：精确 client_id、source 缺省 applied/显式 saved_draft、format 显式 raw/base64、单 Node 非空不同入站选择及每项显式 endpoint/TLS。 |
-| Output | ExportResult{rows,artifact}；安全 source/endpoint/identity/Binding/中心 B-A/Node runtime、typed reasons、原 URI 和同次所选 raw/Base64 artifact。 |
+| Responsibility | 统一静态raw/Base64与单连接Xray JSON格式分发，复用一次来源与当前限制准备。 |
+| Input | ExportRequest：精确client_id、source缺省applied/显式saved_draft、format=raw/base64/xray_json；原同Node非空不同selection及显式endpoint/TLS保持，xray_json仅一个selection且显式local_socks_port整数1..65535。 |
+| Output | ExportResult{rows,artifact}；安全source/endpoint/identity/Binding/中心B-A/Node runtime、typed reasons、原URI和同次raw/Base64/native JSON artifact。 |
 | Caller / actor | C02-F55 |
-| Calls | C24-F08;C24-F04;C24-F01;C24-F05 |
-| State / side effect | F01 一次准备→raw 原 F04，base64 F05 调原 F04 一次仅包装完整列表→F08 结果投影；不调用 future F06。缺省 applied 原不可变源，saved_draft 未应用；任一限制/unsupported artifact=null，无 partial。无写入/初始化/Push/同步/缓存/重复来源，mandatory provider error 整体失败，optional Node observation 安全 unknown。 |
+| Calls | C24-F08;C24-F04;C24-F01;C24-F05;C24-F06 |
+| State / side effect | 一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06调用原F04一次受限native投影，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
+| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；native端口/单选读取前拒绝、一次F01/F04、applied/saved/限制/mandatory零结果、同artifact与真实HTTP/SPA原Blob固定Core两marker均已通过，PM独立新p2原runner退出0，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
 
 ## C25-F01 — `GetSystemInfo(nodeID)`
@@ -6549,16 +6551,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 在原 Clients 选择 raw/Base64，预览两 P0 原 URI 和下载同次静态链接/整体订阅文件，VLESS 含 RAW/WS/gRPC/XHTTP。 |
-| Input | Clients 页面真实 Client/Node 的 persisted Binding InboundIDs（含当前 Draft 缺 ID）、source/format 选择（默认 raw，可选 Base64）及每项显式 advertised/TLS；不取 unsaved 勾选/身份缓冲/Node.Host。 |
-| Output | 同次 source/身份变化/current Binding/中心 B-A/Node runtime/精准理由及原 URI 预览，与所选格式同 artifact Blob 下载。 |
+| Responsibility | 把静态raw/Base64及直接运行的单连接Xray JSON接入原正常Clients导出dialog，以同次artifact预览下载。 |
+| Input | 正常Clients真实Client/Node的persisted Binding IDs，原source/advertised/TLS与format选择（默认raw，可选base64/xray_json）；native显式恰一选择及本地SOCKS端口，初始空白，不取unsaved身份/Binding或Node.Host。 |
+| Output | 同次安全source/身份/current限制/runtime/精确reasons与原URI；native另显示完整artifact.content，原Blob按所选文件名/媒体下载。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F55 |
-| State / side effect | 仅 UI/request 状态；调用 C02-F55，直接 Blob 同一 artifact.content，下载不二次 POST/前端另编码；Base64 不新增身份或信任。切 Client/Node/source/format/selection/endpoint/TLS 或身份/Binding Save 使旧 artifact 失效，request token 隔离迟到旧格式。export open/preview/download 不初始化 Draft、不 Save/Push；原 BindingEditor 初始化行为保留；mock/unavailable 新方法明确 unavailable。 |
+| State / side effect | 仅UI/request状态，原C02-F55单次请求与Blob下载保持；native一连接与显式本地端口、完整content预览，不前端拼JSON。Client/Node/source/format/selection/endpoint/TLS/local port或身份Binding Save使旧artifact失效，原token隔离迟到。无初始化/Save/Push；原BindingEditor与mock/unavailable真实边界保持。 |
 | Result / debug | 显示 source 未应用、当前变化及未知运行限制，不造成功 fallback 或公网订阅 URL。 |
-| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
+| Minimal verification | 原raw/Base64 UI证明保持；native显式单选/本地端口、完整JSONpreview/同Blob/无额外POST、格式/端口及原身份Binding失效和迟到响应回归已通过。PM独立新p2正常Clients/嵌入SPA直接原Blob固定Core VLESS/HY2两marker退出0，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts |
-| Worker task | docs/pm/PM15/workers/subscription-file-import.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
 
 ## C29-F16 — `RawConfigDebugPanel()`

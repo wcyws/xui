@@ -13,6 +13,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const [open, setOpen] = useState(false);
   const [source, setSource] = useState<'applied' | 'saved_draft'>('applied');
   const [format, setFormat] = useState<StaticExportRequest['format']>('raw');
+  const [localSOCKSPort, setLocalSOCKSPort] = useState('');
   const [connections, setConnections] = useState<Connection[]>([]);
   const [result, setResult] = useState<StaticExportResult | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
@@ -21,7 +22,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const bindingVersion = JSON.stringify(binding);
   function invalidate() { request.current++; setResult(null); setError(null); setPending(false); }
   useEffect(() => {
-    invalidate(); setOpen(false); setSource('applied'); setFormat('raw');
+    invalidate(); setOpen(false); setSource('applied'); setFormat('raw'); setLocalSOCKSPort('');
     setConnections(binding.inbound_ids.map(id => ({ id, selected: true, host: '', port: '', sni: '', pin: '', sid: '', explicitSid: false })));
     return () => { request.current++; };
   }, [api, clientId, nodeId, bindingVersion, identityVersion, disabled]);
@@ -29,7 +30,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   async function preview() {
     const token = ++request.current;
     setPending(true); setError(null); setResult(null);
-    const input: StaticExportRequest = { client_id: clientId, source, format, selection: connections.filter(c => c.selected).map(c => ({
+    const input: StaticExportRequest = { client_id: clientId, source, format, ...(format === 'xray_json' ? { local_socks_port: Number(localSOCKSPort) } : {}), selection: connections.filter(c => c.selected).map(c => ({
       node_id: nodeId, inbound_id: c.id, advertised: { host: c.host, port: Number(c.port) },
       tls: { server_name: c.sni, ...(c.pin ? { pin_sha256: c.pin } : {}), ...(c.explicitSid ? { reality_short_id: c.sid } : {}) },
     })) };
@@ -54,8 +55,12 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
         <option value="applied">Last applied revision</option><option value="saved_draft">Saved Draft (unapplied)</option>
       </select></label>
       <label>Export format <select aria-label="Export format" value={format} onChange={e => { invalidate(); setFormat(e.target.value as typeof format); }}>
-        <option value="raw">Raw links</option><option value="base64">Base64 subscription file</option>
+        <option value="raw">Raw links</option><option value="base64">Base64 subscription file</option><option value="xray_json">Xray client JSON</option>
       </select></label>
+      {format === 'xray_json' ? <>
+        <label>Local SOCKS port <input aria-label="Local SOCKS port" value={localSOCKSPort} onChange={e => { invalidate(); setLocalSOCKSPort(e.target.value); }} /></label>
+        <p>Select one connection. Xray listens on 127.0.0.1 with unauthenticated SOCKS and UDP enabled. An exact leaf certificate pin establishes trust in Xray; without a pin, normal CA and server name verification apply. Official Hysteria URI clients require CA and server name verification in addition to a pin.</p>
+      </> : null}
       <p>Base64 encodes the complete links file. Additional certificate trust is supplied in your client.</p>
       {connections.map((c, i) => <fieldset key={c.id}>
         <legend>{inbounds.find(v => v.id === c.id)?.tag ?? c.id} ({c.id})</legend>
@@ -66,11 +71,12 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
         </label>)}
         <label><input type="checkbox" aria-label={`Explicit short ID ${c.id}`} checked={c.explicitSid} onChange={e => change(i, { explicitSid: e.target.checked })} />Use explicit REALITY short ID (may be empty)</label>
       </fieldset>)}
-      <button type="button" disabled={pending || selected.length === 0 || selected.some(c => !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535)} onClick={preview}>Preview static links</button>
-      <button type="button" disabled={!result?.artifact || pending} onClick={download}>Download {result?.artifact?.filename ?? (format === 'base64' ? 'xui-subscription-base64.txt' : 'xui-links.txt')}</button>
+      <button type="button" disabled={pending || selected.length === 0 || format === 'xray_json' && (selected.length !== 1 || !/^\d+$/.test(localSOCKSPort) || Number(localSOCKSPort) < 1 || Number(localSOCKSPort) > 65535) || selected.some(c => !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535)} onClick={preview}>Preview static links</button>
+      <button type="button" disabled={!result?.artifact || pending} onClick={download}>Download {result?.artifact?.filename ?? (format === 'xray_json' ? 'xui-xray-client.json' : format === 'base64' ? 'xui-subscription-base64.txt' : 'xui-links.txt')}</button>
       <button type="button" onClick={() => { invalidate(); setOpen(false); }}>Close export</button>
       {pending ? <Spinner label="Reading static link sources…" /> : null}
       {error ? <ErrorBlock error={error} title="Static export failed" /> : null}
+      {format === 'xray_json' && result?.artifact ? <pre aria-label="Xray client JSON preview">{result.artifact.content}</pre> : null}
       {result?.rows.map(row => <article key={row.inbound_id}>
         <h4>{row.label} · {row.status}</h4>
         <p>Source: {row.source?.kind ?? 'absent'}; {row.source?.unapplied ? 'unapplied' : row.source?.revision_id ?? 'no revision'}. Node runtime: {row.runtime.state}.</p>

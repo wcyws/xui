@@ -63,7 +63,7 @@ var (
 
 var proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = 21878, 21978, 23278, 23378
 var proofCredential, proofSSHPassword, proofStat = "static-proof-credential-1978", "static-proof-ssh-1978", "static-proof-stat"
-var transportFixture, fileFixture bool
+var transportFixture, fileFixture, nativeFixture bool
 
 // Literal expectations are independent of the static renderer and are persisted
 // before the fixture runs Compile or the export HTTP handler.
@@ -97,7 +97,50 @@ func fileExpected(pin string) map[string]any {
 	}
 }
 
+// These are literal client expectations, independent of export rendering.
+func nativeExpected(pin string) map[string]any {
+	socks := func(port int) []any {
+		return []any{map[string]any{"tag": "socks", "listen": "127.0.0.1", "port": port, "protocol": "socks", "settings": map[string]any{"auth": "noauth", "udp": true}}}
+	}
+	extra := map[string]any{"sessionIDPlacement": "header", "sessionIDKey": "X-Session-1984", "seqPlacement": "query", "seqKey": "seq1984", "xPaddingBytes": "100-200", "xPaddingObfsMode": false, "noGRPCHeader": false, "noSSEHeader": false, "scMaxBufferedPosts": 7, "xmux": map[string]any{"hKeepAlivePeriod": 0}}
+	vless := map[string]any{
+		"tag": "proxy", "protocol": "vless",
+		"settings": map[string]any{"address": "127.0.0.1", "port": 23084, "id": "44444444-4444-4444-8444-444444444444", "encryption": "none"},
+		"streamSettings": map[string]any{
+			"network": "xhttp", "security": "tls",
+			"tlsSettings":   map[string]any{"serverName": "xray-client-1984.xui.test", "fingerprint": "chrome", "alpn": []string{"h2", "http/1.1"}},
+			"xhttpSettings": map[string]any{"host": "xray-client-1984.xui.test", "path": "/xhttp1984", "mode": "packet-up", "extra": extra},
+		},
+	}
+	hy2 := map[string]any{
+		"tag": "proxy", "protocol": "hysteria",
+		"settings": map[string]any{"version": 2, "address": "127.0.0.1", "port": 23184},
+		"streamSettings": map[string]any{
+			"network": "hysteria", "security": "tls",
+			"hysteriaSettings": map[string]any{"version": 2, "auth": "native:%41:@/?#+ 空格/用户"},
+			"tlsSettings":      map[string]any{"serverName": "xray-client-1984.xui.test", "alpn": []string{"h3"}, "pinnedPeerCertSha256": pin},
+			"finalmask":        map[string]any{"udp": []any{map[string]any{"type": "salamander", "settings": map[string]any{"password": " native-psk:%41+ 空格/用户 "}}}},
+		},
+	}
+	return map[string]any{"node_id": proofNode, "client_id": proofClient, "pin_sha256": pin, "configs": map[string]any{
+		"vless": map[string]any{"inbounds": socks(23484), "outbounds": []any{vless}},
+		"hy2":   map[string]any{"inbounds": socks(23584), "outbounds": []any{hy2}},
+	}}
+}
+
 func main() {
+	if len(os.Args) == 3 && strings.HasPrefix(os.Args[1], "native-") {
+		nativeFixture = true
+		proofNode, proofClient, proofUUID, proofSNI = "xray-client-node-1984", "xray-client-client-1984", "44444444-4444-4444-8444-444444444444", "xray-client-1984.xui.test"
+		proofAuth, proofPSK = "native:%41:@/?#+ 空格/用户", " native-psk:%41+ 空格/用户 "
+		proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = 21884, 21984, 23284, 23384
+		proofCredential, proofSSHPassword, proofStat = "native-credential-1984", "native-ssh-1984", "native-stat-1984"
+		os.Args[1] = strings.TrimPrefix(os.Args[1], "native-")
+		if os.Args[1] == "prepare" {
+			os.Args = []string{os.Args[0], os.Args[2]}
+		}
+	}
+
 	if len(os.Args) == 3 && strings.HasPrefix(os.Args[1], "file-") {
 		fileFixture = true
 		proofNode, proofClient, proofUUID, proofSNI = "subscription-file-node-1982", "subscription-file-client-1982", "33333333-3333-4333-8333-333333333333", "subscription-file-1982.xui.test"
@@ -156,6 +199,9 @@ func main() {
 	must(os.MkdirAll(filepath.Join(root, "node/var/lib/xui"), 0700))
 	ctx := context.Background()
 	pin := certificates(root)
+	if nativeFixture {
+		writeJSON(filepath.Join(root, "expected.json"), nativeExpected(pin))
+	}
 	if transportFixture {
 		writeJSON(filepath.Join(root, "expected.json"), transportExpected(pin))
 	}
@@ -190,6 +236,9 @@ func main() {
 	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: proofClient, Name: "Static proof user", Email: "proof@xui.test", VLESSUUID: proofUUID, HY2Auth: proofAuth, XrayUserStatIdentity: proofStat})
 	must(err)
 	inboundIDs := []string{"vless-proof-1978", "hy2-proof-1978"}
+	if nativeFixture {
+		inboundIDs = []string{"vless-json-1984", "hy2-json-1984"}
+	}
 	if fileFixture {
 		inboundIDs = []string{"vless-file-1982", "hy2-file-1982"}
 	}
@@ -226,6 +275,12 @@ func main() {
 		inbounds[1].ID, inbounds[1].Tag, inbounds[1].Port = "hy2-file-1982", "b-hy2-file", 23182
 	}
 
+	if nativeFixture {
+		inbounds[0].ID, inbounds[0].Tag, inbounds[0].Port = "vless-json-1984", "a-vless-json-1984", 23083
+		inbounds[0].Transport = transport.Config{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{Host: stringPointer(proofSNI), Path: stringPointer("/xhttp1984"), Mode: "packet-up", SessionIDPlacement: stringPointer("query"), SessionIDKey: stringPointer("outer-ignored")}}
+		inbounds[0].Security = tls([]string{"h2", "http/1.1"})
+		inbounds[1].ID, inbounds[1].Tag, inbounds[1].Port = "hy2-json-1984", "b-hy2-json-1984", 23184
+	}
 	outbounds := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct-proof-1978", Tag: "direct-proof", Protocol: ir.ProtocolFreedom}}}
 	if transportFixture {
 		for i := range inbounds {
@@ -241,6 +296,12 @@ func main() {
 		outbounds[0].ID, outbounds[0].Tag = "direct-file-1982", "direct-file-1982"
 	}
 
+	if nativeFixture {
+		for i := range inbounds {
+			inbounds[i].DefaultOutboundID = "direct-native-1984"
+		}
+		outbounds[0].ID, outbounds[0].Tag = "direct-native-1984", "direct-native-1984"
+	}
 	dr := storedrafts.NewRepository(db, tx)
 	patcher := drafts.NewPatchService(dr)
 	_, err = patcher.PatchDraft(ctx, proofNode, drafts.Patch{Inbounds: &inbounds, Outbounds: &outbounds, Core: &drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: fmt.Sprintf("127.0.0.1:%d", proofAPIPort)}})
@@ -253,6 +314,10 @@ func main() {
 	all := frozen.Compiled.Config["inbounds"].([]any)
 	for _, value := range all {
 		in := value.(map[string]any)
+		if nativeFixture && in["tag"] == "a-vless-json-1984" {
+			in["port"] = 23084
+			in["streamSettings"].(map[string]any)["xhttpSettings"].(map[string]any)["extra"] = map[string]any{"host": "ignored.xui.test", "path": "/ignored", "mode": "stream-one", "sessionIDPlacement": "header", "sessionIDKey": "X-Session-1984", "seqPlacement": "query", "seqKey": "seq1984", "xPaddingBytes": "100-200", "xPaddingObfsMode": false, "noGRPCHeader": false, "noSSEHeader": false, "scMaxBufferedPosts": 7, "xmux": map[string]any{"hKeepAlivePeriod": 0}}
+		}
 		if transportFixture {
 			if in["tag"] == "a-ws-proof" {
 				in["port"] = 23080
@@ -276,7 +341,7 @@ func main() {
 	finalOutbounds := frozen.Compiled.Config["outbounds"].([]any)
 	for _, value := range finalOutbounds {
 		out := value.(map[string]any)
-		if out["tag"] == "direct-proof" || transportFixture && out["tag"] == "direct-transport-1980" || fileFixture && out["tag"] == "direct-file-1982" {
+		if out["tag"] == "direct-proof" || transportFixture && out["tag"] == "direct-transport-1980" || fileFixture && out["tag"] == "direct-file-1982" || nativeFixture && out["tag"] == "direct-native-1984" {
 			out["settings"].(map[string]any)["finalRules"] = []any{map[string]any{"action": "allow", "network": "tcp", "port": strconv.Itoa(proofMarkerPort), "ip": []string{"127.0.0.1"}}}
 		}
 	}
@@ -294,7 +359,22 @@ func main() {
 		panic("preparation must not mark applied")
 	}
 	writeJSON(filepath.Join(root, "controller.json"), map[string]any{"database": map[string]any{"path": cfg.DatabasePath, "busy_timeout": "5s"}, "http": map[string]any{"enabled": true, "bind_address": "127.0.0.1", "port": proofHTTPPort}, "https": map[string]any{"enabled": false}, "secret_codec": map[string]any{"key_file": filepath.Join(root, "secret-key")}})
-	if fileFixture {
+	if nativeFixture {
+		v := selection("vless-json-1984", 23084, "")
+		delete(v["tls"].(map[string]any), "pin_sha256")
+		for name, selection := range map[string]map[string]any{"vless": v, "hy2": selection("hy2-json-1984", 23184, pin)} {
+			port := 23484
+			if name == "hy2" {
+				port = 23584
+			}
+			request := map[string]any{"client_id": proofClient, "source": "applied", "format": "xray_json", "local_socks_port": port, "selection": []any{selection}}
+			writeJSON(filepath.Join(root, "request-"+name+".json"), request)
+			if name == "vless" {
+				writeJSON(filepath.Join(root, "request.json"), request)
+			}
+		}
+		writeJSON(filepath.Join(root, "literal-input.json"), map[string]any{"typed_inbounds": inbounds, "raw_patch": json.RawMessage(patch), "binding": map[string]any{"node_id": proofNode, "client_id": proofClient, "inbound_ids": inboundIDs, "enabled": true}})
+	} else if fileFixture {
 		writeJSON(filepath.Join(root, "request.json"), map[string]any{"client_id": proofClient, "format": "base64", "selection": []any{selection("vless-file-1982", 23082, pin), selection("hy2-file-1982", 23182, pin)}})
 		writeJSON(filepath.Join(root, "literal-input.json"), map[string]any{"typed_inbounds": inbounds, "raw_patch": json.RawMessage(patch), "binding": map[string]any{"node_id": proofNode, "client_id": proofClient, "inbound_ids": inboundIDs, "enabled": true}})
 	} else if !transportFixture {

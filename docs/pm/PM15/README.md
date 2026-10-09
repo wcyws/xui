@@ -113,20 +113,23 @@
 
 ## 当前状态
 
-[#1982 静态订阅文件整体导入](workers/subscription-file-import.md)已接通并通过PM独立亲验：正常Clients原dialog选择raw/Base64；一次F01/source准备，F05调用原F04一次包装完整列表，再交F08同次preview/Blob。整份Blob原文本直接进入固定v2rayN7.25.4原AddBatchServers，导入自然退出后真实SQLite持久VLESS/HY2两Profile；其中导入VLESS经原ContextBuilder/Generator/Xray26.7.28连接marker，独立新p2实际退出0。原source/身份/限制/URI不变，HY2原TrimEx/清ALPN/pin转换与额外私有CA、隔离范围如实保留。首轮p1因REST文件名漏接退出1，decision985只准许该条件窄修；失败材料与新p1b/p2分开。PM15-1982管理唯一正式Worker、单写shared current/catalog，完整实现、取版回执、13/13单写路径和亲验证据取唯一任务；产品/Issue及Worker自然终态/accepted/archive/Git资源收口取#1982实际终包，PM自身clean树/分支留Supervisor。
+[#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已接通并由PM在独立新p2亲验：正常Clients显式选择一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2 marker。F09一次F01准备，F06调用原F04一次受限URI投影，F08同artifact；一个loopback SOCKS/唯一proxy，无新来源或身份。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；已交官方HY2 URI仍正常CA/SNI加pin，二者边界分开。
 
-[#1980 VLESS WS/gRPC/XHTTP 静态链接](workers/vless-transport-links.md)已接通原正常 Clients raw 导出；PM 已在全新私有 fixture 独立亲验同一 Blob 三行经固定原 v2rayN Resolve/InitApp/真实 Config/ContextBuilder/Generator → Xray 的三个 marker。最终 patch 与源 UUID 保真，XHTTP effective extra 替换后外层 host/path/mode 优先，TrimEx 改值精准 unsupported，gRPC 采用客户端本地调优；source/身份/限制/HTTP/root/同 artifact 继续取 #1978 共享合同。私有 CA 额外信任、proot 隔离、原始材料与精确产品/Worker/Git 收口入口见唯一任务及 #1980。完整自动推进授权已恢复，历史 #1978 手动暂停不约束后续；其余Template/Relay/client JSON/all-clients缺口仍如下列范围。
+原raw/Base64能力保持：applied取原不可变Frozen的最终认证，saved_draft一次CompileFrozen标未应用；当前Binding/B/A与安全Node观察分层，unknown不造执行、任一已知限制/来源冲突/unsupported不给partial。VLESS支持RAW/WS/gRPC/XHTTP的final参数子集，XHTTP effective extra替换后外层host/path/mode优先，原TrimEx改值拒绝与gRPC本地调优边界不扩。所有格式预览与下载取同次artifact，格式/输入/身份或Binding Save使旧结果失效；导出不初始化/Save/Push/同步。
 
-[#1978两P0 raw静态链接预览下载](workers/static-links.md)已接通正常 Clients →同库原 provider/HTTP/root→同次 preview/artifact Blob；PM已独立亲验下载文件经 v2rayN7.25.4原 Resolve/真实 Config/ContextBuilder→Xray26.7.28及官方 Hysteria app/v2.13.0 Config/client访问 marker。默认 applied 保原不可变 Frozen 的最终认证，显式 saved_draft 标未应用；当前 Binding/B/A与安全 Node运行事实分层，unknown不造执行，已知限制/来源冲突/unsupported无partial，策略差异仅提示待同步。输入/选择/身份或Binding Save使旧结果失效。精确运行输入、只读trace、私有CA额外信任和产品/Worker/Git收口取唯一任务与Issue。
+旧证明按版本复用：[#1978](workers/static-links.md)正常root/原Push/嵌入SPA同Blob经原v2rayN/Xray及官方HY2到两个marker；[#1980](workers/vless-transport-links.md)同Blob三个VLESS transport经固定原v2rayN完整生成/Xray三个marker；[#1982](workers/subscription-file-import.md)完整Blob进入原AddBatchServers、导入自然退出后真实SQLite持久两Profile及其中VLESS原生成/Xray marker。额外私有CA、proot/service bridge隔离与原consumer HY2 TrimEx/清ALPN/pin转换局限保持，失败与成功run分别取原任务，不重跑旧完整矩阵。完整自动推进授权已恢复，历史#1978手动暂停不约束本题。
+
+PM15-1984负责本结果的产品集成、独立亲验与唯一[PR #1985](https://github.com/wcyws/xui/pull/1985)/[Issue #1984](https://github.com/wcyws/xui/issues/1984)、唯一正式Worker及资源收口。Worker仅写15个授权产品/新任务路径，PM单写13个current/catalog路径；完整例子、最小材料、PM实际新p2证据及取版receipt只在唯一任务，精确Git/Role终态取原Issue。PM自身clean assigned/branch留Supervisor，STATUS指定资源保持。
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
 
-只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，客户端JSON及all-clients导出仍未交。
+只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，单连接客户端JSON由#1984补齐正常Clients同次原Blob直接固定Core的VLESS/HY2两marker，all-clients仍未交。
 
-[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。当前目标没有获准未完成债。
+[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。原Copy结果没有获准未完成债；#1984仅补单连接客户端文件，未扩大Copy范围。
 
 ## 接口与任务证据
 
+- [#1984 唯一native合同与PM亲验路径](workers/xray-client-json.md)：显式本地端口、完整配置例子、受限URI到native映射、pin信任差异及原Blob固定Core两marker；实现及PM独立新p2两marker已通过，精确产品与Role资源终态取原Issue。
 - [#1982 唯一文件导入合同与 PM 亲验路径](workers/subscription-file-import.md)：整份原列表 Base64、同次 Blob/原 AddBatchServers/持久 Profiles/代表 VLESS marker、精确单写范围与消费者原局限；完整实现和PM独立亲验已通过，精确产品/Role/Git终态取#1982。
 - [#1980 唯一 transport 合同与亲验路径](workers/vless-transport-links.md)：WS/gRPC/XHTTP final 字段、extra 优先级、TrimEx/local tuning 与 PM 独立同 Blob/固定原 consumer 三 marker 证明；原始材料和精确生命周期见任务及 Issue。
 - [#1978唯一合同与PM独立亲验](workers/static-links.md)：raw DTO/历史source/当前限制/URI子集、同一文件两真实客户端消费、只读trace与必要来源反证；精确生命周期在原Issue。

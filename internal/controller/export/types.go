@@ -7,10 +7,11 @@ import (
 )
 
 type ExportRequest struct {
-	ClientID  string      `json:"client_id"`
-	Source    string      `json:"source"`
-	Format    string      `json:"format"`
-	Selection []Selection `json:"selection"`
+	ClientID       string      `json:"client_id"`
+	Source         string      `json:"source"`
+	Format         string      `json:"format"`
+	LocalSOCKSPort *int        `json:"local_socks_port,omitempty"`
+	Selection      []Selection `json:"selection"`
 }
 type Selection struct {
 	NodeID     string     `json:"node_id"`

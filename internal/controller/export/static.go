@@ -19,6 +19,8 @@ func (s *Service) ExportStaticSubscription(ctx context.Context, r ExportRequest)
 	var rendered ExportResult
 	if r.Format == "base64" {
 		rendered, err = ExportBase64(endpoints)
+	} else if r.Format == "xray_json" {
+		rendered, err = ExportXrayClientJSON(endpoints, *r.LocalSOCKSPort)
 	} else {
 		rendered, err = ExportRawLinks(endpoints)
 	}
