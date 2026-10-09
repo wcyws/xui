@@ -4,7 +4,7 @@ React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
-the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw/Base64 preview/download under the #1982 contract (new file proof pending). Other client
+the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw/Base64 preview/download with whole-file import independently verified under #1982. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -235,9 +235,10 @@ embedded-SPA/SQLite/Push and same-file marker proof are recorded in the task;
 PM independently verified the three VLESS transport lines from the same Blob through original v2rayN Resolve/InitApp/real Config/ContextBuilder/Generator and pinned Xray to real markers. The fixture supplies private CA trust separately via SSL_CERT_FILE; the URI alone does not establish that trust. Original RAW and official HY2 Config/client proofs remain in #1978; export writes were zero with independent production polling writes observed.
 Official HY2 with a private CA requires extra client trust; URI pin does not
 replace normal CA/SNI verification. [#1982](../PM15/workers/subscription-file-import.md)
-requires the complete downloaded Base64 text to enter original v2rayN AddBatchServers,
-real SQLite VLESS/HY2 Profile readback and an imported VLESS through its original
-ContextBuilder/Generator/Xray to a marker; this new evidence is still pending.
+independently verified the complete downloaded Base64 text entering original v2rayN
+AddBatchServers, real SQLite VLESS/HY2 Profile readback after the import process exited,
+and the persisted imported VLESS through its original ContextBuilder/Generator/Xray
+to a marker. The new fixture used its own database and CA; the runner exited zero.
 Original v2rayN HY2 TrimEx, cleared ALPN and pin-to-AllowInsecure conversions remain
 consumer limitations; Base64 changes no trust or source fields. Client JSON,
 all clients, public subscription servers and remote refresh remain outside this result.

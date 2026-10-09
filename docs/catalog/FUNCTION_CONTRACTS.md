@@ -1957,7 +1957,7 @@
 | Calls | C02-F02;C02-F03;C24-F09 |
 | State / side effect | 仅 DecodeJSON→F09→WriteJSON；INVALID_ARGUMENT400、API_BAD_JSON400、当前 Client/Node 真缺404，源冲突/unsupported/blocked 为200 rows且artifact=null；mandatory provider失败原cause503/500无partial，optional观察仅safe unknown。无保存/Push或另取source。 |
 | Result / debug | API_EXPORT_SUBSCRIPTION；typed row reasons 显式投影，DomainError.Context 不冒充 API details，不泄 stderr/raw/凭据。 |
-| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
+| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
 | Implementation paths | internal/controller/httpapi/export/static.go; internal/controller/httpapi/export/static_test.go |
 | Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
@@ -5736,9 +5736,9 @@
 | Output | ExportResult{rows,artifact}；rows 保原 URI/诊断，artifact 为 xui-subscription-base64.txt、text/plain; charset=utf-8、RFC4648 padded Base64 编码的原完整 UTF8/LF 列表；无外层 BOM/折行/末 LF，原 null 保 null。 |
 | Caller / actor | C24-F09 |
 | Calls | C24-F04 |
-| State / side effect | #1982 冻结待实现：只调用原 C24-F04 一次并包装其完整 artifact.content，解码等于原顺序及末 LF；不逐行重渲染、不 F01/DB/SSH/编译/写入/cache/前端编码。blocked/unsupported 保 rows 与 artifact=null，mandatory error 保原 cause/零结果；不启动订阅 server。 |
+| State / side effect | 只调用原 C24-F04 一次并包装其完整 artifact.content，解码等于原顺序及末 LF；不逐行重渲染、不 F01/DB/SSH/编译/写入/cache/前端编码。blocked/unsupported 保 rows 与 artifact=null，mandatory error 保原 cause/零结果；不启动订阅 server。 |
 | Result / debug | 保原 rows/reasons 和 error cause；Base64 仅文件编码，不新增身份或信任。 |
-| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
+| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
 | Implementation paths | internal/controller/export/base64.go; internal/controller/export/base64_test.go |
 | Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
@@ -5788,7 +5788,7 @@
 | Calls | — |
 | State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件或改变所选格式、不保存长期 URL。 |
 | Result / debug | 原 recorded_at/read_at/observed_at 与 unknown/false/unapplied 保持，不伪运行确认。 |
-| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
+| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
 | Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
@@ -5804,9 +5804,9 @@
 | Output | ExportResult{rows,artifact}；安全 source/endpoint/identity/Binding/中心 B-A/Node runtime、typed reasons、原 URI 和同次所选 raw/Base64 artifact。 |
 | Caller / actor | C02-F55 |
 | Calls | C24-F08;C24-F04;C24-F01;C24-F05 |
-| State / side effect | #1982 冻结待实现：F01 一次准备→raw 原 F04，base64 F05 调原 F04 一次仅包装完整列表→F08 结果投影；不调用 future F06。缺省 applied 原不可变源，saved_draft 未应用；任一限制/unsupported artifact=null，无 partial。无写入/初始化/Push/同步/缓存/重复来源，mandatory provider error 整体失败，optional Node observation 安全 unknown。 |
+| State / side effect | F01 一次准备→raw 原 F04，base64 F05 调原 F04 一次仅包装完整列表→F08 结果投影；不调用 future F06。缺省 applied 原不可变源，saved_draft 未应用；任一限制/unsupported artifact=null，无 partial。无写入/初始化/Push/同步/缓存/重复来源，mandatory provider error 整体失败，optional Node observation 安全 unknown。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
+| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
 | Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 
@@ -6556,7 +6556,7 @@
 | Calls | C02-F55 |
 | State / side effect | 仅 UI/request 状态；调用 C02-F55，直接 Blob 同一 artifact.content，下载不二次 POST/前端另编码；Base64 不新增身份或信任。切 Client/Node/source/format/selection/endpoint/TLS 或身份/Binding Save 使旧 artifact 失效，request token 隔离迟到旧格式。export open/preview/download 不初始化 Draft、不 Save/Push；原 BindingEditor 初始化行为保留；mock/unavailable 新方法明确 unavailable。 |
 | Result / debug | 显示 source 未应用、当前变化及未知运行限制，不造成功 fallback 或公网订阅 URL。 |
-| Minimal verification | 本次最小验证要求：raw/Base64 原分发、完整列表字节/null/mandatory error、format 失效与迟到、正常 Clients 同 Blob 直接原 AddBatchServers/真实 SQLite Profiles/代表 VLESS 原生成链及 Xray marker；精确行为与亲验路径见 docs/pm/PM15/workers/subscription-file-import.md，尚待本次实际执行，不重跑 #1978/#1980 accepted 完整矩阵。 |
+| Minimal verification | 相关Go/HTTP与原format组件回归已通过；PM独立新fixture核正常Clients同Blob完整文本直接原AddBatchServers、导入自然退出后真实SQLite两Profile、持久VLESS原生成链/Xray marker及runner退出0；完整字节/null/mandatory零结果、format双向迟到/失效和原REST条件保持见 docs/pm/PM15/workers/subscription-file-import.md，不重跑#1978/#1980 accepted完整矩阵。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts |
 | Worker task | docs/pm/PM15/workers/subscription-file-import.md |
 

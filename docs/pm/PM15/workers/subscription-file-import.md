@@ -42,7 +42,7 @@ PM 已实际核 shared 3x-ui/Xray checkout clean/HEAD，并读取本次包装与
 
 原 v2rayN 批量路径会 `TrimEx` HY2 auth/PSK 等字段、清 HY2 ALPN；HY2 URI 带 pin 时原 consumer 转 `AllowInsecure=true`。这些限制不能靠 Base64 修复，不 trim/rewrite 原 source 迁就客户端。正向 HY2 fixture 使用无首尾空白的原 auth/PSK，保内部空格、保留字符和 Unicode；其 ALPN/pin 原值在文件里保真，readback 对原转换分别披露。原 #1978 官方 HY2 消费首尾空白与 pin/CA 比较仍有效，不宣称此固定 v2rayN 保全部 HY2 字段或已做 HY2 网络证明。VLESS 原 TrimEx 不可保值的 transport 输入仍精准 unsupported，gRPC 客户端本地调优、XHTTP extra 优先级仍取 #1980。
 
-私有 CA 必須另给 Xray `SSL_CERT_FILE`；URI/Base64 没有建立信任。原 proof 的 proot 仅隔离 Agent canonical config/unit 路径，native service-command bridge 控制实际 Core/proc/API；不称 host systemd/Bootstrap 证明。真实 normal Controller/DB/embedded SPA/Push/SSH/SFTP/CLI/UDS/Agent/生成/Xray/marker 均须执行并核退出。
+私有 CA 必须另给 Xray `SSL_CERT_FILE`；URI/Base64 没有建立信任。原 proof 的 proot 仅隔离 Agent canonical config/unit 路径，native service-command bridge 控制实际 Core/proc/API；不称 host systemd/Bootstrap 证明。真实 normal Controller/DB/embedded SPA/Push/SSH/SFTP/CLI/UDS/Agent/生成/Xray/marker 均须执行并核退出。
 
 ## 单写路径与文档责任
 
@@ -135,3 +135,25 @@ PM纯文档 `88f04e0238dcb230d4bdceb5b700df93033cfd35` 实际 fetch并 cherry-pi
 必要验证实际通过：`go test ./internal/controller/export ./internal/controller/httpapi/export -count=1`（完整列表/一次原source、blocked/unsupported null、mandatory零结果/cause、HTTP格式），`node tools/static-links-proof/run.mjs file-test-ui`（默认raw、format双向迟到隔离/同Blob/原输入与Save失效），`npm --prefix web run typecheck`；p1b真实normal build再次包含最新REST的TypeScript/Vite/controller/CLI/Agent构建，原consumer构建0警告/0错误并实际导入/生成自然退出0。各日志在 `go-tests.log`、`ui-tests.log`、`typecheck.log`、`p1b.log`；未重跑accepted历史矩阵。首次真实部分链checkpoint983和完整链checkpoint990边界准确，最终路径/文档/clean/进程核验随交付短包返回。
 
 文档唯一新增格式/执行落点仍本任务，最终适用全文/引用/调用/原限制均由Worker核；只写授权13路径，PM纯文档取版分清origin/本地副本。此为Worker实证交付，PM自己的全新p2独立亲验与accept/产品生命周期尚由PM决定；其余current/catalog由PM单写，不预写merge/archive或代PM验收。
+
+
+## PM 独立亲验与交付
+
+PM15-1982 实际集成完整 Worker 连续实现：`1a168db6→203ad0bc`、`60b2ecb6→adaa4148`、`6019d76e→8d0ce9b3`、最终执行文档 `07ef3e48→63a173dc`；PM 自有文档 `88f04e02/b4cc6887` 的 Worker 副本 `38b30e4d/cd05c2c9` 不重复导入。独立审完整差异、原 F01/provider/URI/dispatcher/REST/UI 与原批量 consumer/持久/生成调用；补丁严格26产品/13Worker路径，endpoints仅format条件、REST仅两个冻结filename。原534 Functions/permanent owner、F04整行/其余字段、唯一新F09→F05边、STATUS全部保全段及shared/accepted资源保持。
+
+本人在 clean `8d0ce9b327e35010cfe44f7f7d71cf7999774c61`、全新 assigned `.local/subscription-file-import/p2` 运行冻结的 `file-proof`，宿主session **57803实际退出0**（UTC 2026-10-09 09:42:10开始）。独立源码/依赖、数据库、私有CA、Node/Core/浏览器/导入进程全部与Worker分开；后续只更新文档，不重跑未变产品。原始材料/日志在本题 `p2/`、`pm-proof.log`，本人逐项核验短包 `pm-capability-evidence.json`，不是接收Worker报告作本人证明。
+
+| 实际亲验结果 | PM assigned `.local/subscription-file-import/` 原始证据 |
+|---|---|
+| 正常14 migrations/持久Client–Node Binding/Draft，原Push→SSH/SFTP/CLI/UDS/Agent/Core/限制应用成功；Task `ffed590fdc5ee292e6e171d5bac8b573`，revision `7743422d7270457fdb70bc46b9365a64`、DraftVersion3与LastApplied/原Frozen/Node receipt一致 | `p2/{literal-input,push-result,persistent-source-readback}.json`；应用前source=null/artifact=null在`before-applied-response.json` |
+| 原Clients默认raw→Base64；一次页面POST同次两原URI preview/Blob948 ASCII字节，hash `a519aa313288321b68a4311d89ec0f7370b6d5854d891d2ffef5291f975e6de7`；独立解码711 UTF8字节恰为两URI原顺序及末LF，无外层BOM/折行/LF | `p2/browser-{request,response,preview,proof}.json`、`browser-subscription.txt`、`artifact-sha256.json`；仅核字节的`decoded-for-verification.txt`不送导入 |
+| 整份真实Blob原文本直接原 `AddBatchServers(config,text,"",false)`，原InitApp/Config/InsertAll/SaveConfig返回2；导入进程自然退出后直接SQLite核两真实Profile，第二进程原ProfileItems从同数据库再读 | `p2/v2rayN-{import,persistence,sqlite-readback,persisted-profiles}.json`和`v2rayn-data/v2rayN/guiConfigs/{guiNDB.db,guiNConfig.json}`；VLESS ID `5494876186504540929`、HY2 ID `5305096402122929535` |
+| 两Profile完整可保字段与原URI/literal对应：endpoint/认证/label/SNI/pin，VLESS原UUID、final23082、RAW/TLS/vision/http1.1/chrome，HY2原auth/Salamander内部保留字符、空格及Unicode；原ALPN h3→空、pin→AllowInsecure=true单独披露 | 原数据库readback/`consumer-results.json`；没有改source/URI迁就TrimEx，未新增HY2网络证明 |
+| 持久导入VLESS原ContextBuilder/Generator输出，固定Xray26.7.28/真实SOCKS访问marker `xui-subscription-file-proof-1982`；UUID/23082/flow/TLS/SNI/ALPN/pin逐项匹配；新leaf DER SHA256 `7d368fd9b820668b1636a6ac39ae680b07b6035d109ec8b0693eaa8c69539299`独立核得 | `p2/v2rayN-{local-config,config}.json`、`v2rayN-xray.log`、`v2rayN-marker.txt`、`proof-ca.crt`；私有CA通过SSL_CERT_FILE另供 |
+| 固定v2rayN全部431原归档文件前后逐字/hash未改；三export请求stack/HTTPgoroutine均零写，原poll两次独立写；全链实际退出0后无fixture进程、七TCP/HY2UDP重新bind成功 | `p2/original-consumer-{before,after}.json`、`db-trace.jsonl`、`db-trace-summary.json`、`ports-released.json`，`pm-capability-evidence.json` |
+
+本人相关Go两个包、原format组件最小回归均实际退出0，日志 `pm-go.log`/`pm-ui.log`；原F01一次source/observation、完整列表/null/mandatory零结果/cause、HTTP格式和默认raw/格式双向迟到/原Save输入失效均有辨识力断言。最新REST由正常p2 TypeScript/Vite/Controller/CLI/Agent构建与真实浏览器响应核；原consumer构建0warnings/errors，import/generate进程分别自然退出0。补充实际REST模块回放原p2响应及raw/null/error：两冻结filename接受、未知filename/错误rows/media/content/envelope/JSON拒绝、原backend/network cause和单fetch保持，`pm-rest-check.json/log`明确fetch模拟。该回放首轮exit1仅因harness误以普通JSON number比原lossless-json对象，改为原lossless stringify线值比较后exit0，未改产品；`pm-rest-check-first-failure.log`保留。Worker p1原exit1/已清理证据也保留，不冒称先前成功、不重跑#1978/#1980 accepted历史矩阵。
+
+Worker delivered991的必要61份原始失败/成功日志、request/response/Blob、真实SQLite/Config、Profile readback/marker/trace、Reference hashes、取版/最终task与交付短包已逐字复制到PM本题 `worker-return-evidence/`（375949bytes），manifest保原路径/新路径/hash及Worker07ef3e48。保留p1真实exit1和已清理证据，不备份整树、可重建SDK/下载/二进制或原认证；Worker树回收前先保这些必要材料，PM独立p2仍是验收依据。
+
+本题返回自然节点本人fresh核四个Zcode execution/return标签仍为空，保单个完整结果，旧#292不作依赖。唯一产品/Issue、Worker completed/error=null/无排队输入、accept/精确归档及必要证据迁移/Git回收的最终事实由原Issue与PM交付包记录；本节已核能力，未预写未来merge/archive。PM自身clean assigned树/分支留Supervisor。

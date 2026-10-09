@@ -10,7 +10,7 @@ PM15-1982 本人 fresh 核实际 assigned/基线、shared 3x-ui/Xray clean/HEAD�
 | v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | 原 ConfigHandler AddBatchServers/common、FmtHandler、Utils Base64/IsBase64/query，原协议 Add、InitApp/ProfileItems、SqliteHelper/ProfileItem | 完整 Blob 原文本直接进入原批量方法，原 SQLite InsertAll/SaveConfig 后持久 readback；禁止 harness 预解码/手造 Profile。HY2 auth/PSK TrimEx、清 ALPN、pin→AllowInsecure 原限制如实保留，不改来源迁就 |
 | 同固定 v2rayN / Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | VLESSFmt/BaseFmt/Hysteria2Fmt、CoreConfigContextBuilder、CoreConfigV2rayService/V2rayOutboundService；原 source/TLS/transport 比较复用 #1978/#1980 | 从真正持久导入的代表 VLESS 用原生成链运行 pinned Xray；私有 CA 另供、proot/service bridge 的隔离范围不变，不称所有 HY2 参数或历史网络全矩阵再次验证 |
 
-普通格式细节与完整行为在 [唯一任务](workers/subscription-file-import.md)；新批量持久/连接证据须由本次真实执行取得，当前实读和冻结不是能力成功证明。
+普通格式细节与完整行为在 [唯一任务](workers/subscription-file-import.md)。PM已在独立新p2正常Clients同Blob完整输入原AddBatchServers，核导入自然退出后真实SQLite两Profile，并从持久VLESS走原ContextBuilder/Generator/Xray marker，真实runner退出0；431个原归档文件前后未改。独立输入/CA/readback/trace和原consumer限制取本题pm-capability-evidence.json及任务亲验节，原实读不替代执行。实际REST只接受raw文件名的漏项由decision985窄扩后修复，其他解码条件保持；首次Worker失败p1与后续成功p1b/PM p2分开。
 
 ## VLESS WS/gRPC/XHTTP #1980
 

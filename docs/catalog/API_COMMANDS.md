@@ -108,7 +108,7 @@ HTTP200 common envelope 的 `data` 为 `ExportResult{rows,artifact}`。每行安
 
 invalid shape/source/format/ID/endpoint 为 INVALID_ARGUMENT400，malformed JSON 沿 DecodeJSON 为 API_BAD_JSON400，当前 Client/Node 真缺404。无 applied 指针、缺/错 Node 修订、源无成员、unsupported 或已知限制为200行诊断；mandatory SQL/provider 操作失败保原 cause503/500且无 partial，optional observation 仅 safe unknown。applied get-only 不依赖 current Compile，saved_draft 一次原 CompileFrozen 标未应用；无初始化、身份/Binding/策略/账本/snapshot/revision/Task 写或自动 Push/同步。正常route/root/同库原Push/页面及同Blob下载行的v2rayN7.25.4真实Config/ContextBuilder→Xray26.7.28和官方Hysteria app/v2.13.0 Config/client marker已由PM独立亲验；导出只读trace及额外私有CA信任、system-manager隔离限制由唯一任务记录。
 
-#1982 以完整原 Blob 文本直接进入固定原 `AddBatchServers(config,text,"",false)`，真实 SQLite 多 Profile readback 和其中导入 VLESS 原生成/Xray marker 为整份文件证据，当前尚待本次执行。原 consumer 的 HY2 TrimEx/清 ALPN/pin→AllowInsecure 局限、私有 CA 额外信任与 proot/service bridge 范围按唯一任务披露；Base64 只封装，不改原 auth/URI/来源/限制，不启动公开订阅服务或远端刷新。
+#1982 以完整原 Blob 文本直接进入固定原 `AddBatchServers(config,text,"",false)`，导入进程自然退出后的真实SQLite多Profile readback及其中持久导入VLESS原生成/Xray marker已由PM独立新fixture亲验，真实runner退出0。原 consumer 的 HY2 TrimEx/清 ALPN/pin→AllowInsecure 局限、私有 CA 额外信任与 proot/service bridge 范围按唯一任务披露；Base64 只封装，不改原 auth/URI/来源/限制，不启动公开订阅服务或远端刷新。
 
 ### C15-F06 附属 REALITY ShortID 生成 HTTP（#1896）
 
