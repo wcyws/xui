@@ -6,7 +6,7 @@
 
 用户明确允许本轮在**文档工作已完成**的前提下推进项目，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md#文档完成后的推进授权)。[#1969](https://github.com/wcyws/xui/issues/1969)的15项整改及[#1973](https://github.com/wcyws/xui/issues/1973)的工作方式落实均已合并、关闭；Supervisor核实该前提后沿正式Role链推进产品。文档责任持续生效，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。
 
-SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实；恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
+用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实，历史 #1978 手动暂停不约束新任务。恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。当前 PM15-1980 正在冻结并实施 [VLESS WS/gRPC/XHTTP 静态链接](../pm/PM15/workers/vless-transport-links.md)，尚未新增连接证明；原两 P0 raw source/身份/HTTP/root/同 artifact 已交边界复用。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 ## 已有能力与证明边界
 

@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-09 恢复项目自动推进与交接原文](2026-10-09_USER_AUTO_RESUME_CORRECTION.md)：用户再次明确自动授权；current 要求见 [当前接管](../user/USER_REQUIREMENTS.md#当前接管与文档维护)，实际 Role/任务状态见 STATUS。
+
 - [2026-10-09 暂停产品推进、整理文档与职责纠偏](2026-10-09_USER_DOCUMENT_CLEANUP.md)：文档工作方式的纠正/确认及文档完成后允许本轮推进的原文；15项处置见 [#1969](https://github.com/wcyws/xui/issues/1969)，工作方式落实见 [#1973](https://github.com/wcyws/xui/issues/1973)。
 
 - [2026-10-09 核心文档审计与下一任 Supervisor 指派](2026-10-09_USER_DOCUMENT_AUDIT_HANDOFF.md)：用户将逐项判断改为交下一任处理，完整 15 项及边界见 [#1969](https://github.com/wcyws/xui/issues/1969)；接手状态取 [STATUS 当前协调](../core/STATUS.md#当前协调与工作方式)。
