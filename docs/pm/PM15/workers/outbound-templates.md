@@ -227,4 +227,75 @@ STATUS `协作与保全` 段原字节、#1498、c002、PM17 refs/old-stack.bundl
 
 ## Worker 实际取版、实现与可运行结果
 
-本节由唯一 Worker 在取得冻结后填自己的实读/集成 commit、实际命令/input schema/固定产品材料、结果与限制。当前尚未启动、不预写 PASS/accepted；PM亲验与产品/Role/旧候选资源终态取 #1988。
+Worker 已完成整个六类产品、正常页面和可运行入口，尚未由 PM accepted。产品固定提交 `69364ba60b369b1f661619aad36fcf0a05110f03`（28 个实际产品文件）；本结果正文另提交，PM 对照实际实现更新 current/catalog、独立新输入亲验和产品/Role/资源收口。
+
+### 本人取版与安全配置
+
+本人是唯一 `WORKER-PM15-1988`，直属 `PM15-1988`，assigned `/work/xui/.worktrees/worker-pm15-outbound-templates-1988`；始终 detached，不创建第二 branch/PR/Issue、不使用辅助 agent。原冻结 `af4b30c48d3560972665b4c0983d9a5cd37eee49`，首核 PM 集成 HEAD 同此版本。完整读 shared 四件、上述唯一 Worker route/冻结正文、适用 PRODUCT/ARCHITECTURE/catalog 双镜像/edges、直接 provider/consumer 与固定 Reference 后实现。
+
+首 turn 与交付前实际 live 均是 thread `01a120cc-d187-7b30-9d7b-ca627cd0fa11` / turn `01a120cc-d25c-7552-a89d-aa80bb90b507`，`gpt-6.1-sol/high`；原 turn_context 明确 approval `never` / sandbox `danger-full-access`。uid 1002 capi，自有 HOME `/home/capi` 0750、CODEX_HOME `/home/capi/.codex` 0770、auth.json 0600、自有 app-server-control socket 0600，属主 capi；未输出或复制认证内容。assigned 过滤的完整持久 thread 分页已落盘，`nextCursor=null`，非空原 thread/turn；不是空新会话或来源推断。
+
+已处理 route 指令 `pm15-1988-worker-route-001`，任务原位修正提交 `1a5b591e26954bf3185febac64f44628c9831f81`；PM 已集成为 `eea3e87233927de596120cf5ee9087c3289b67a5`。随后 fetch origin、完整实读本题 PM 文档提交 `a2e862382dcc4fbf307d9317634d83b5e0212415` 的正文/相关引用，按 `pm15-1988-doc-sync-001` 唯一机械接收授权 cherry-pick 为 `e91a0138c10491a26919003e6ed1bdc4bdee1666`，无冲突，保自己的 route 修正；两指令均 handled 并给 PM status。Worker 不编辑 current/catalog。534 行/owner/永久 IDs 保持，两镜像适用正文与 edges 已核；表格空 Calls 的 `—` 与 CSV 空字段表示差异按原约定记录，未改永久归属。
+
+安全配置、实读 bytes/SHA256、实际 Reference commit/采用拒绝、catalog 取版和 live 证据在 assigned `.local/outbound-templates/{safe-config.json,turn-config.json,read-hashes.json,reference-receipt.json,catalog-receipt.json,runtime-delivery.json}`；shared preservation 完整解析并按 exact 相同对象去重的本人实读副本为 `preservation-complete-deduplicated.json`，不替代 shared 原件。Reference 三个实际 HEAD 与上表一致：remnawave 持久定义/身份分离、3x-ui 明确选择/append/原 edit、Xray-core ID/tag/route/dialer 语义采用；自动应用、商业/cache、浏览器 JSON clone/联动重排、改 Core/renderer 均拒绝。旧 stack 选择性适配 entity/opaque CRUD/错误 cause/SQL，未 cherry-pick 旧平台。3006 实际 SQL 字节 SHA256 为 `b4cb7f0f4c62ea19b3b9d57b1277b0d1247c5f0c73c1e8880b94e3a30b96d85b`，与固定原源码一致。
+
+首次真实能力证据已向 PM `report checkpoint`（消息 1031）：正常 Controller/SQLite 六类 typed roundtrip、同 tx 原 SaveTx SQL 失败 cause/零结果/rollback、缺源不初始化及 root 接线；当时剩余浏览器/材料，未提前称整个产品已交。
+
+### 最终真实方法、DTO 与消费边
+
+- `store/templates.Repository`：`Create/Update/Delete/Get/List` 及必要 `GetTx/CreateTx/UpdateTx`，原五字段 opaque entity；3006 原身份由 `app.RunControllerMigrations` 正常加入，旧14→3006 前向和同库重开 skip，有旧 credential 非空原行保持断言。
+- `templates.Service`：`CreateTemplate/UpdateTemplate/DeleteTemplate/GetTemplate/ListTemplates/InstantiateTemplate`；完整 `OutboundSnapshot` 只在原 payload，普通 `TemplateView` 白名单；`TemplateInput/InstantiateInput/DeleteReport/InstantiateResult` 的 wire 与本冻结表一致。
+- `httpapi/templates.Handler.Handle/ServeHTTP` + `BuildRouter` 六真实路由（总45→51），同一 `BuildController` 的 DB/原 transactor/DraftRepo/TemplateRepo/Service。bodyless List/Get/Delete 不 DecodeJSON；其余四字段严格，domain/writer 原 cause 保留。
+- Create/Update 真实边分别源 `DraftRepository.GetTx` + template `CreateTx` / 当前 `GetTx` 后源 `GetTx` + `UpdateTx`；均一 `C01-F02 WithTx`，没有 source GetOrCreate。Instantiate 当前 template `GetTx` → target `GetTx` → 两引用独立明确 target 映射/保留 ID/tag 集合 → 原 `outbound.CreateOutbound`（C13-F01）→ 原 `copyDraftTx`/`PatchDraft`（C10-F02）→ 同 tx SaveTx 一次 Version+1，只 append Outbounds。Get/List 实读，Delete 仅定义。
+- `ApiClient/restApiClient` 同名六方法，沿原 lossless parse/stringify/envelope；unavailable/mock 诚实 unavailable。`TemplatesPage` 使用真实 Node list/Draft GET 与六方法；App `/templates` 实际接入，成功链接原 `XrayPage`，消费原 `OutboundProxyEditor`、`InboundBasicEditor` 的 local/Save/Compile，不改原 provider/renderer。
+
+### 最小 checks 与 fixed 输入证明
+
+相关 checks 全部退出 0：下面六 Go packages（包括正常 root 六类 complete typed/API/保存失败/引用/缺源/旧实例保持及迁移旧行保留）、REST/page 状态测试、TypeScript、正常 production SPA/build。日志为 assigned `.local/outbound-templates/{checks-final.log,ui-final.log,typecheck-final.log,build-fixed.log,proof-fixed.log}`。Go 六类真实集成逐字段比较原保存载体，覆盖 inactive VLESS/其他 arms、RawMessage uint64 最大整数、XMUX/XHTTP int64 最大整数、Mux int16 两端、指针零、数组顺序、Sockopt any 规范化值、HY2/TLS/masquerade、WG peer/reserved/PSK 和 SOCKS5/HTTP 上游认证；不是仅 API stub 成功。未重跑未变 accepted 网络矩阵。
+
+```sh
+PATH=/usr/local/go/bin:$PATH go test ./internal/controller/app ./internal/controller/httpapi ./internal/controller/templates ./internal/controller/store/templates ./internal/controller/httpapi/templates ./migrations/controller/templates
+node tools/outbound-templates-proof/run.mjs test
+npm --prefix web run typecheck
+node tools/outbound-templates-proof/run.mjs build
+node tools/outbound-templates-proof/run.mjs proof --input .local/outbound-templates/worker-fixed/input.json --run-dir .local/outbound-templates/worker-fixed/run --db .local/outbound-templates/worker-fixed/controller.sqlite3 --key .local/outbound-templates/worker-fixed/codec.key --port 32807
+```
+
+最后两命令在产品固定提交后实际执行，均退出 0；本结果正文变化无需重跑产品。fixed 输入 SHA256 `40627667641d8455c678099832bdf9fde91badccd901f4ca30aeaea55ea7bb50`；正常 embedded SPA binary SHA256 `bdfb46931b200ecef1b81bf11d17dbb162449abddc147df08bf05eadda031cd7`。代表为 HTTP，上游 port_v1=32195 / port_v2=32295 / 原 target local Save=32395 / unsaved local=32495；随机生产模板 ID `720263c0e58632179b66a1a4d2e965d2`，原首空闲 IDs `outbound-1`、`outbound-2`。真实全 CRUD/v1 source 不跟随/v2 old instance 不变/DELETE 实例保持；SQL target SaveTx trigger失败500、原原因保留/零结果在 Go、browser 输入/code/request_id 保持/all tables rollback；原控件独立 Save、新 Controller+新 browser 同 DB/key Compile、`target-inbound` 显式指向 v2 tag、unsaved 排除/no Push 均有断言。
+
+原材料在 `worker-fixed/run/`：`input.json`、`expected.json`（原 fixture 数据，不用新模板 helper 产生 oracle）、`00-prepared.db.json` 至 `10-reopened-compiled.db.json`、`http.json`（含实际方法/路径）、`compiled.json`、`proof.json`、`last-page.png`、两次正常 Controller 日志。输入/DB/key/原响应含仅本次测试认证，留私有，不把 key 内容贴到报告。`proof.json` 摘要不代替可执行源码或 PM 自己亲跑。
+
+### PM 独立新 literal 的参数与命令
+
+两个 tracked 入口：`tools/outbound-templates-proof/prepare.go`（SHA256 `45950213d34fba038df80655f50c00415279f75fad47fab67c17d9686c880f06`）和 `run.mjs`（`30da83034a0a478c8759b1867bfdff3db5d83ac7b4230ee35dc140e96b311869`）。在 PM assigned checkout 执行，路径由该文件的实际 repo 根解析；一切输入/DB/key/run-dir/依赖/cache 位于该 checkout 自己 `.local/outbound-templates/`。需要 Node/npm、Go（默认 `/usr/local/go/bin/go`）及可运行 Chrome（默认 `/usr/bin/google-chrome`），本次实际 Node26.8.2/Go1.25.0/Chrome154.0.8037.97。`deps` 从既有 package/lock 私有 npm ci，playwright1.56.1 仅私有安装；不修改产品 package/lock。`build` 调用原 `web/build-production.sh`，私有 npm wrapper 仅把其 ci 的安装 prefix 放私有 deps/web，web/node_modules 链接该目录，原 build/typecheck/staging/embed/main 不变。Go temp/module/build cache 与 npm cache 均私有。
+
+PM 新建自己的 0600 `pm-p2/input.json`，完整19字段如下；所有字符串填非空新 literal，source/target 不同，tag_v1/tag_v2 不同，IDs 使用普通字母数字和连字符方便 browser 路径识别，认证/名称/哨兵与 Worker 不同。选择真实格式的新 UUID、32-byte base64 WG key（仅 fixture）与 HTTP endpoint；六整数端口1..65535，前四不同，`--port` 另选空闲1025..65535。模板/实例严禁预造；不要复用 Worker DB/key/output。
+
+| 字段 | 类型 / 用途 |
+|---|---|
+| source_id, target_id, client_id | string；原保存 source/target/Client fixture 身份 |
+| template_name, tag_v1, tag_v2 | string；生产 API 创建名称、两次明确实例 tag |
+| address, port_v1, port_v2 | string, integer, integer；原保存 HTTP/SOCKS/HY2 endpoint 和更新前后值 |
+| local_port, unsaved_port | integer；原表单真实 Save 值与仅 local、不应 Compile 的值 |
+| username, password | string；原 HTTP/SOCKS 上游认证，逐值断言 |
+| vless_uuid, hy2_auth, wg_key | string；原 Client 身份及 HY2/WG typed fixture |
+| sentinel | string；非零 UI/credential/history/Task/ledger 原状态 |
+| inbound_port, api_port | integer；原 target inbound/API fixture |
+
+```sh
+node tools/outbound-templates-proof/run.mjs deps
+node tools/outbound-templates-proof/run.mjs test
+npm --prefix web run typecheck
+node tools/outbound-templates-proof/run.mjs build
+node tools/outbound-templates-proof/run.mjs proof --input .local/outbound-templates/pm-p2/input.json --run-dir .local/outbound-templates/pm-p2/run --db .local/outbound-templates/pm-p2/controller.sqlite3 --key .local/outbound-templates/pm-p2/codec.key --port 32811
+```
+
+`pm-p2/` 先存在用于写 input，`run/`、DB/key 必须不存在；可加 `--go /实际/go --chrome /实际/chrome --binary /正常构建/controller`。runner 自己 finally 关 browser/Controller，不结束他人进程。`prepare.go -mode prepare|snapshot|fail-on|fail-off -input ... -db ... -key ... -output ...` 为 runner 的有限模式；仅原 fixtures/完整 table 读取和关键 SaveTx SQL trigger，生产模板/实例完全经正常页面 API。准备非零 Client/Binding、历史 revision/applied、A=987654321/B=123456789、contribution uplink123/downlink456、success Task，作为保持哨兵，非模板自动副作用。
+
+固定产品断言独立取原 DB 保存 source 的 `source-http` 全载体，加仅四个明确覆盖值比较新 instance；保存/source version/update/delete/route/new-process Compile 以 PM 输入及逐阶段 all SQLite tables 实际值比较。Create/Update/Delete 只 templates；instantiate 仅 target Draft/version/time；原 source/target Save 仅对应 Draft；其余 rows、metadata、source、identity、账本/history/applied/Task 不变，不排除 node_snapshots。Compile 原输出明确断言 v2 endpoint、原认证、显式 route 与 unsaved 值未进入，不靠 Worker PASS 或新模板 helper 复制预期。
+
+### 证明边界与剩余单写者
+
+正常 polling 未禁用：原 fixture 用原加密 codec 的不可解析 SSH private-key 数据，真实 polling 在认证解析处失败、尚未网络连接，本次 all-table 比较无 snapshot 写；这仅让本题可控保存/Compile 证明免于环境网络变动，不宣称观察成功或模板运行成功。不执行 Core、部署文件或旧六协议网络矩阵。source/template/浏览器 local/保存/Compile/run 分别明确；`GET Draft` 独立初始化与后续 F08 失败不回滚的原边界已在页上披露，Create/Update/Instantiate 缺保存行用 GetTx 失败，不借此声称撤销独立 GET 初始化。
+
+无 scope 外必要写路径、无业务源码/fallback/兼容删除；仅撤换原 Templates 占位页面接入点，授权 DELETE 仅定义。指定保全、两个 accepted 未确认流水与 paused Workers 未操作。Worker 完整交付后自然 final；PM 单写 current/catalog，独立亲跑新 p2、唯一产品 PR/Issue 接受/合并/归档及证据/旧候选资源收口。普通技术没有待审批项，本结果不自行验收或预写 PM 终态。
