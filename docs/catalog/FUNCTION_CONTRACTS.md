@@ -5677,16 +5677,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 生成实际可表达的 VLESS RAW none/TLS/REALITY 静态 URI。 |
-| Input | 所选 patch 后最终 VLESS compiled endpoint、源成员认证与显式 advertised/TLS；不以 Draft 端口或当前 Client 覆盖源。 |
-| Output | VLESS URI 或 typed unsupported reason（含最终 compiled 字段 path）；私钥及无关身份不出结果。 |
+| Responsibility | 生成实际可表达的 VLESS RAW/WS/gRPC/XHTTP 静态 URI，保持源身份与有效 final 参数。 |
+| Input | 所选 patch 后最终 VLESS compiled endpoint/有效 method-network-config、源成员认证与显式 advertised/TLS；不以 Draft 端口或当前 Client 覆盖源。 |
+| Output | VLESS URI 或 typed unsupported reason（含有效最终 compiled 字段 path）；私钥/下载流/无关身份不出结果。 |
 | Caller / actor | C24-F04 |
 | Calls | — |
-| State / side effect | 纯渲染；decryption 恰 none→encryption=none，raw/tcp、源 UUID、per-client flow 优先否则最终 settings.flow，空或 TLS/REALITY vision；TLS 显式 SNI/fp=chrome/有序普通 ALPN/可选单叶 pin。REALITY 从最终 32byte X25519 privateKey 派生 pbk，显式 SNI/sid 属于最终候选，min/max 容纳 pinned Xray26.7.28。userinfo/query/fragment 各一次 RFC3986 编解码，空格 %20、字面 +/%/Unicode 保真；无法完整表达的传输、mask、握手参数给精确 unsupported，不丢字段/改认证。 |
-| Result / debug | 保留最终 flow/port/TLS/REALITY 客户端公开参数及精确理由；不输出服务端 privateKey/证书路径/stat 或其他 Client。 |
-| Minimal verification | 下载行经 v2rayN7.25.4 VLESSFmt.Resolve/真实 CoreConfig→Xray26.7.28 访问 marker；最终 patch、原 UUID/flow/TLS、REALITY 派生与保密及 non-none decryption 反证见 docs/pm/PM15/workers/static-links.md。 |
-| Implementation paths | internal/controller/export/vless.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| State / side effect | 纯渲染；decryption 恰 none→encryption=none，有效 method/network/config 取 Core 优先级，raw/tcp/WS/gRPC/XHTTP、源 UUID、per-client flow 优先否则最终 settings.flow，空 flow；vision 仅 RAW TLS/REALITY；TLS 显式 SNI/fp=chrome/有序普通 ALPN/可选单叶 pin。REALITY 从最终 32byte X25519 privateKey 派生 pbk，显式 SNI/sid 属于最终候选，min/max 容纳 pinned Xray26.7.28。userinfo/query/fragment 各一次 RFC3986 编解码，空格 %20、字面 +/%/Unicode 保真；无法完整表达的传输、mask、握手参数给精确 unsupported，不丢字段/改认证。 WS host/path、gRPC serviceName/authority/multiMode 按真实消费者表达；gRPC 本地调优取客户端 Config，不要求服务器相等。XHTTP extra 替换外层高级字段后只保外层 host/path/mode，公开字段 lossless JSON 表达；TrimEx 改值、有效 headers/downloadSettings/未知字段等精准 unsupported。 |
+| Result / debug | 保留源 UUID、有效端口/transport/TLS/REALITY 公开参数及精准 unsupported；XHTTP effective extra 优先级、TrimEx 和 gRPC 本地调优取唯一任务，不输出服务器秘密/完整 StreamSettings。 |
+| Minimal verification | WS/gRPC/XHTTP 下载同行经固定 v2rayN7.25.4 原 Resolve→InitApp/真实 Config/ContextBuilder/Generator→Xray26.7.28 三 marker、extra 优先级/TrimEx/once decode/precise unsupported 见 docs/pm/PM15/workers/vless-transport-links.md；RAW/TLS/REALITY 原证明见 docs/pm/PM15/workers/static-links.md。 |
+| Implementation paths | internal/controller/export/vless.go; internal/controller/export/vless_transport.go; internal/controller/export/vless_transport_test.go; internal/controller/export/static_integration_test.go |
+| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
 
 
 ## C24-F03 — `BuildHysteria2ShareLink(endpoint, client)`
@@ -5713,16 +5713,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 按选择原顺序每行一个 URI，生成一次可预览与下载的 raw artifact。 |
+| Responsibility | 按选择原顺序每行一个 URI；VLESS RAW/WS/gRPC/XHTTP 与 HY2 使用同次 raw artifact。 |
 | Input | C24-F01 同次 PreparedEndpoints，已含最终源参数及分层限制；不再展开来源。 |
 | Output | RenderedResult{rows,artifact}；所有所选 exportable 时同次 UTF8 raw artifact，否则 artifact=null，无 partial 文件。 |
 | Caller / actor | C24-F05;C24-F09 |
 | Calls | C24-F02;C24-F03 |
 | State / side effect | 纯渲染，仅调用 F02/F03；不读 provider/F01。UTF8/LF、末尾恰一个 LF、无 BOM/Base64/JSON/ZIP，filename=xui-links.txt、media_type=text/plain; charset=utf-8；任一 blocked/unsupported 不给 partial artifact。 |
 | Result / debug | 同次 rows/URI/content 来源一致；不生成长期订阅 URL 或附加身份。 |
-| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
+| Minimal verification | 正常 Clients/HTTP 同一三行 Blob 经固定原 v2rayN 完整生成/Xray marker及 precise unsupported/no partial 见 docs/pm/PM15/workers/vless-transport-links.md；原 source/身份/HY2 证明见 docs/pm/PM15/workers/static-links.md，不重跑 accepted 矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
 
 
 ## C24-F05 — `ExportBase64(preparedEndpoints)`
@@ -5797,16 +5797,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 完成一个 Client 的两 P0 raw 静态预览与下载评估。 |
+| Responsibility | 完成一个 Client 的两 P0 raw 静态预览与下载评估，VLESS 含 RAW/WS/gRPC/XHTTP。 |
 | Input | ExportRequest：精确 client_id、source 缺省 applied/显式 saved_draft、format 仅 raw、单 Node 非空不同入站选择及每项显式 endpoint/TLS。 |
 | Output | ExportResult{rows,artifact}；安全 source/endpoint/identity/Binding/中心 B-A/Node runtime、typed reasons、URI 和同次 raw artifact。 |
 | Caller / actor | C02-F55 |
 | Calls | C24-F08;C24-F04;C24-F01 |
 | State / side effect | F01 一次准备→F04 一次渲染→F08 结果投影；不调用 future F05/F06。缺省 applied 原不可变源，saved_draft 未应用；任一限制/unsupported 无 partial。无写入/初始化/Push/同步/缓存，mandatory provider error 整体失败，optional Node observation 安全 unknown。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
+| Minimal verification | 正常 Clients/HTTP 同一三行 Blob 经固定原 v2rayN 完整生成/Xray marker及 precise unsupported/no partial 见 docs/pm/PM15/workers/vless-transport-links.md；原 source/身份/HY2 证明见 docs/pm/PM15/workers/static-links.md，不重跑 accepted 矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
 
 
 ## C25-F01 — `GetSystemInfo(nodeID)`
@@ -6547,16 +6547,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 在 Clients 预览和下载所选两 P0 raw 静态链接。 |
+| Responsibility | 在原 Clients 预览和下载两 P0 raw 静态链接，VLESS 含 RAW/WS/gRPC/XHTTP。 |
 | Input | Clients 页面真实 Client/Node 的 persisted Binding InboundIDs（含当前 Draft 缺 ID）、source 选择及每项显式 advertised/TLS；不取 unsaved 勾选/身份缓冲/Node.Host。 |
 | Output | 同次 source/身份变化/current Binding/中心 B-A/Node runtime/精准理由预览与 artifact Blob 下载。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F55 |
 | State / side effect | 仅 UI/request 状态；调用 C02-F55，直接 Blob 同一 artifact.content，下载不二次 POST。切 Client/Node/source/selection/endpoint/TLS 或身份/Binding Save 使旧 artifact 失效，request token 隔离迟到。export open/preview/download 不初始化 Draft、不 Save/Push；原 BindingEditor 初始化行为保留；mock/unavailable 新方法明确 unavailable。 |
 | Result / debug | 显示 source 未应用、当前变化及未知运行限制，不造成功 fallback 或公网订阅 URL。 |
-| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
+| Minimal verification | 正常 embedded SPA/同次 preview-artifact-Blob 三 transport、固定原 v2rayN/Xray marker与原失效机制见 docs/pm/PM15/workers/vless-transport-links.md；原 source/身份/HY2 证明见 docs/pm/PM15/workers/static-links.md，不重跑 accepted 矩阵。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
 
 
 ## C29-F16 — `RawConfigDebugPanel()`
