@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-09 进度量化与过时统计清理](2026-10-09_USER_PROGRESS_CLEANUP.md)：用户指出旧数字反复出现；清理旧表及索引，当前量化统一见[项目进度](../core/PROGRESS.md)，任务[#1967](https://github.com/wcyws/xui/issues/1967)。
+
 - [2026-10-08 Role日常回执与交接读取优化](2026-10-08_ROLE_FRAMEWORK_OPTIMIZATION.md)：用户补充鲁棒与token优化要求；短执行回执、当前事项查询、完整原文保留及验证边界，任务#1947。
 - [2026-10-08 Supervisor交接纳入同一五分钟机械检查](2026-10-08_ROLE_HANDOFF_CHECK.md)：原继任接续、通知去重与全局周期调整，任务#1943。
 - [2026-10-08 Role全生命周期审核与preserve删除](2026-10-08_ROLE_FRAMEWORK_END_TO_END.md)：用户明确删除保全工具并授权全面核验；相关历史要求及本轮证据入口。
@@ -334,8 +336,6 @@
 - [2026-09-13 中心持久配置与同次读取边界](https://github.com/wcyws/xui/issues/1249#issuecomment-5653618308)：PM17 C01-F21 首片、生产 migration 特许、后继 PM04 事务读入口与 PM17 冻结责任、历史六级 stack 的 exact heads 和保全交接；定向判断，不是产品验收。
 
 - [2026-09-13 完整编译输入衔接Review](https://github.com/wcyws/xui/issues/1235#issuecomment-5653079646)：PM05薄节点聚合到PM06 compiler的输入边界、现有身份provider与生产装配缺口、下一任务和文档修订责任；不是产品验收。
-
-- [2026-09-13 项目实现覆盖量化](../core/PROGRESS_2026-09-13.md)：534个Function/1571点分母、主线实现证据和统计限制；不是全产品端到端验收。
 
 - [2026-09-13 稳定身份到真实 Compiler 输出的依赖判断](https://github.com/wcyws/xui/issues/715#issuecomment-5651474691)：定向 Reference/生产代码证据；建议 PM06 C17-F02 在单一产品 PR 闭合稳定身份与精确入站映射。只读分析，不是验收或已交付声明；资格、Agent、Apply/revision 前置仍独立存在。
 

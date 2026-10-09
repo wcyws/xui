@@ -139,7 +139,7 @@ Draft 工作区独立验收直接加载生产 executable 的嵌入 SPA，运行�
 3. **资格同步与策略入口**：#1805已闭合实际Core/source/API/maps配对、Agent连续计量与当前限制执行；跨节点F11→F12资格同步由#1809接通；显式A/B setter与管理入口由#1811接通；#1829显式Client B reset已接，Node A读取/reset由#1831接通，自动周期仍后继。离线节点只执行最近收到资格，不表示中心B新变化已及时到达；生产成功贡献轮询现触发实际同步；策略编辑及显式Client B reset复用当前同owner语义；离线目标保真实未知，不因中心提交宣称已执行。见[PM10](../pm/PM10/README.md)。
 4. **其余编辑与展示**：Draft四组typed JSON、两P0本地创建接现表单/原保存重开/现Client显式Binding与原Compile、已有两P0基础四字段和已有VLESS/XHTTP27+唯一XMUX6完整表单/原保存重读校验Compile、确认applied两层Diff、安全历史列表/明确 Document 新保存恢复及网页 Push/单 Task 手动读取已交。Client/Binding 的全局列表/明确选择、创建、按 ID 读取、[#1833 四字段身份编辑](../pm/PM04/workers/client-identity-update.md#pm独立验收与交付)、[#1835 全局身份及全部Binding原子删除](../pm/PM04/workers/client-delete-workspace.md#pm独立验收与交付)、[#1852 独立Node解绑](../pm/PM04/workers/client-unassign-workspace.md#pm独立验收与交付)与完整关联保存/编译消费已接通，B策略入口及真实B周期/历史/全部节点贡献只读展示见#1811/#1827；完整协议表单、Binding partial、持久同步/执行展示、自动周期管理、直接历史部署、rich 日志/stream 与真实 Profile 来源仍缺；缺 Profile 保留真实解析错误。完整 snapshot latest/history/applied 与相应展示仍有缺口，见 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM09](../pm/PM09/README.md)及各 UI owner。
 
-旧 Function/points 覆盖数是固定基线的实现估算，不是用户流程完成率；按需查 [进度基线](PROGRESS_2026-09-13.md)与[历史索引](../archive/README.md)，本页不沿用旧百分比描述当前交付。
+量化进度统一见[项目进度](PROGRESS.md)：使用前核最近日期、生产基线及其后实际交付，变化后更新同一入口。不得从历史交接或记忆继承旧百分比；本页与各 PM 任务保存实际能力和剩余项。
 
 ## 协作与保全
 
