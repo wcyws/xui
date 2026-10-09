@@ -10,7 +10,7 @@ PM15-1980 本人核两个 shared checkout clean/HEAD，实际读下列固定源�
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | frontend/src/lib/xray/inbound-link.ts WS/gRPC/XHTTP/extra 分支 | 采用参数名称/交互定位；拒绝 fallback host/port、清参数和更宽 encryption/flow，不用它代替 Xray 生效语义。 |
 | v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | VLESSFmt/BaseFmt Resolve/query；Utils.ParseQueryString、Extension.TrimEx；V2rayOutboundService WS/gRPC/XHTTP；AppManager.InitApp/ConfigHandler、CoreConfigContextBuilder 与 CoreConfigV2rayService 原生成入口 | query 一次 decode，TrimEx 会改变 host/path/serviceName/authority/mode 的首尾空白则精准 unsupported；XHTTP JSON extra 原传给 Core，gRPC 采用 Config 本地默认60/20/false/0。完整原 Config/ContextBuilder/Generator 是运行依据，尚未新增连接证明，不手造 outbound 或改客户端。 |
 
-字段/unsupported 和最小真实材料只在 [唯一任务](workers/vless-transport-links.md)。原 source/身份/current/HTTP/root/同 artifact 合同和 #1978 已验结果继续复用；本次实际 Worker/PM 三 transport 结果发生后更新。
+字段/unsupported 和最小真实材料只在 [唯一任务](workers/vless-transport-links.md)。PM 在本题私有目录构建固定原 ServiceLib（0 warnings/errors），实际走原 Resolve/InitApp/Config/ContextBuilder/Generator：WS 首尾空白会被 TrimEx 改值，gRPC 内部保留字符与原本地60/20默认保留，XHTTP extra 的 int64 最大值、false/0保持；原始生成 config/Profile与日志见本题 `pm-consumer-contract-verification.json`。这是消费者合同验证，尚未新增产品连接证明。原 source/身份/current/HTTP/root/同 artifact 合同和 #1978 已验结果继续复用；实际三 transport 产品亲验后更新唯一任务。
 
 ## 两P0 raw静态链接 #1978
 
