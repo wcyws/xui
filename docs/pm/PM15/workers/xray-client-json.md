@@ -172,7 +172,7 @@ native 仅覆盖当前 F04 可接受的 RAW/WS/gRPC/XHTTP VLESS 和 HY2 v2/hyste
 
 PM本人实读 hash/范围在 assigned `.local/xray-client-json/intake/reference-read.json`；源码实读仅证明实施依据，不能当运行证明。shared 原 checkout、官方 snapshot、原下载文件只读。
 
-- 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/default.json`、`json_service.go` 的完整配置/genVless/genHysteria2/genStreamSettings。采用完整客户端配置与 auth 正确层次；拒绝 template 默认10808/10809、DNS/direct/block/stats/routing、多入站、猜SNI/SID、完整服务端 stream/masq 复制、公网订阅/缓存。
+- 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/default.json`、`json_service.go` 的完整配置、genVless（840）、genHy（940）、streamData（681）。采用完整客户端配置与 auth 正确层次；拒绝 template 默认10808/10809、DNS/direct/block/stats/routing、多入站、猜SNI/SID、完整服务端 stream/masq 复制、公网订阅/缓存。
 - Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：infra/conf 的 vless/hysteria/socks/transport_internet/transport_method/transport_security/transport_finalmask，以及 TLS verifyPeerCert/GetTLSConfig、Hysteria auth/dialer、单 outbound manager/dispatcher。采用以上真实字段/alias/extra/默认出口；不引入不存在的 native Hysteria client settings.auth 或 server clients。
 - 官方 Hysteria app/v2.13.0 `ca8fbd874fd6ca82413948de6dc5924405e103e1` 的 `app/cmd/client.go` snapshot fillTLSConfig/parseURI，只用于已交 URI 消费边界比较，不作为本次 native 执行者。
 
@@ -206,7 +206,7 @@ docs/pm/PM15/workers/xray-client-json.md
 
 PM单写原 assignment 的 PM15 README/PLAN/REFERENCE_NOTES/shared static task、PM16 README/WEB、STATUS/ARCHITECTURE/DELIVERY_STAGES/API_COMMANDS 及两 catalog/edges 的精确行列；Worker不写这些文件。文档先原位整理完整相关正文：共享入口扩 format/显式本地端口并保原 rows/source/TLS/错误与旧证明；current 保已交与未交能力；新完整格式/native例子只放本文件。catalog 仅 F06/F09/F08/F55/F15 指定字段、F01 input/caller、F04 caller，调用边仅上述三项；534行、所有其余 owner/point/cells/edges保持。STATUS 保全段、#1498、两历史accepted未确认、c002/PM17 refs/old-stack/共享root不动，不reconcile/唤醒。
 
-Worker按自身 cwd 唯一路线读 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX→PM15 current，加本文件及上述共享/static/transport/API/UI/PRODUCT/ARCHITECTURE/catalog 相关完整正文和原 Reference；不扫全历史、不冒用 PM 实读。首 turn 核真实非空 thread/turn、实际 model/effort/never/full、capi自有身份认证、持久 cwd 分页列表、detached HEAD/Issue/allowlist，报告原来源理解、已交证明边界、剩余/写入者/下一授权。对冻结版本执行实际 fetch/read/integrate，并以具体 commit/路径/HEAD/report receipt；后续必要文档变更同样发精确版本并核实际取版，不把发送当 acquisition。
+Worker按自身 cwd 唯一路线读 docs/README→USER_REQUIREMENTS→DELIVERY→本任务文件（Worker route），再读任务指定的PM15 current背景及上述共享/static/transport/API/UI/PRODUCT/ARCHITECTURE/catalog 相关完整正文和原 Reference；PM_INDEX仅为PM route。不扫全历史、不冒用 PM 实读。首 turn 核真实非空 thread/turn、实际 model/effort/never/full、capi自有身份认证、持久 cwd 分页列表、detached HEAD/Issue/allowlist，报告原来源理解、已交证明边界、剩余/写入者/下一授权。对冻结版本执行实际 fetch/read/integrate，并以具体 commit/路径/HEAD/report receipt；后续必要文档变更同样发精确版本并核实际取版，不把发送当 acquisition。
 
 唯一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`；RPC用共享 `/work/xui/.local/role-mailbox/venv/bin/python`。Worker只向PM report，PM向稳定SUPERVISOR report，不私发历史thread。合同冻结/首次集成/PM能力证明用checkpoint并继续，不等待逐项技术批准。Zcode自然规划/返回节点核价值、依赖与成本；本结果共享DTO/dispatcher/页面/runner关键路径不强拆，#292不是依赖。
 
@@ -224,4 +224,4 @@ PM自己在 assigned 全新 `.local/xray-client-json/p2` 运行可复跑的新 f
 
 ## 返回、验收与资源终态
 
-当前未创建/未交付 Worker；合同冻结后由PM创建并核唯一真实回执。Worker完成本段以真实delivery报告自然final；turn completion/idle仅表示执行状态，不表示accepted。PM独立审、返修、亲验、补完整current/catalog/PR正文并合并同一唯一PR，同步关闭#1984，然后管理Worker自然completed/error=null/无queued/无子链的accept/archive与资源收口。任务证据先迁入稳定role-resources并核文件/hash/路径，再仅回收本次Worker detached tree；PM自己的clean assigned/branch留Supervisor。全部能力、必要文档、唯一PR/Issue和Worker/资源真实闭合后才报告delivered并立即自然final。
+唯一正式Worker已在冻结3e10904d detached树启动；PM亲核真实thread `01a1203d-cf74-71a1-a1ee-ca6d7c104967`、非空turn `01a1203d-d044-7302-ae23-fa08d7cf02bf`、实际gpt-6.1-sol/xhigh/never/full及持久cwd分页列表。原唯一request/result/start-verified在PM assigned `.local/xray-client-json/`，产品尚未交付；已核Worker实际fetch/read/cherry-pick PM current回执92c916a6，后续必要版本继续按实际取版receipt。Worker完成本段以真实delivery报告自然final；turn completion/idle仅表示执行状态，不表示accepted。PM独立审、返修、亲验、补完整current/catalog/PR正文并合并唯一[PR #1985](https://github.com/wcyws/xui/pull/1985)，同步关闭#1984，然后管理Worker自然completed/error=null/无queued/无子链的accept/archive与资源收口。任务证据先迁入稳定role-resources并核文件/hash/路径，再仅回收本次Worker detached tree；PM自己的clean assigned/branch留Supervisor。全部能力、必要文档、唯一PR/Issue和Worker/资源真实闭合后才报告delivered并立即自然final。
