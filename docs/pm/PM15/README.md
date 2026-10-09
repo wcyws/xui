@@ -90,8 +90,8 @@
 
 ## 建议起步
 
-1. `C01-F40` — `TemplateRepo.Create(ctx, template)`
-2. `C08-F01` — `CreateTemplate(type, source)`
+1. `C01-F40` — `TemplateRepo.Create(ctx, template)`（本六类模板已接线，见当前状态）
+2. `C08-F01` — `CreateTemplate(ctx, input)`（本六类模板已交，其他模板类型另取范围）
 3. `C24-F01` — `BuildClientEndpoints(ctx, request)`
 
 建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-当前唯一 integrating PM15-1988 负责 [#1988 六类保存出站模板](workers/outbound-templates.md)：正常 `/templates` 从明确保存源建立独立快照，真实 CRUD/当前版本、显式实例化一个目标保存出站，再沿原表单 Save、同库重开 Compile。完整 DTO/原 3006 SQL 身份/同 tx 集合规则/秘密隐藏/GET 初始化披露、Reference、33 Worker/15 PM 单写路径和独立新输入证明只在该唯一冻结。本题已完成本人实读与旧候选接续登记，完整冻结af4b30c4已推送、唯一Worker已实际启动并取得detached冻结；产品尚未交，PM负责独立亲验/同一产品PR和Issue/原候选及子链资源收口，checkpoint不等待普通技术审批。
+[#1988 六类保存出站模板](workers/outbound-templates.md)已接通正常 `/templates`：明确保存源建立独立完整 typed 快照，真实 CRUD/当前版本、同事务显式实例化一个目标保存出站，再沿原表单独立 Save、同库新 Controller/新浏览器重开 Compile。PM15-1988 已实读固定产品与可运行入口，独立新 p2 亲跑退出0；原上游认证、v1/v2与旧实例独立、删除保实例、SQL Save失败零结果回滚、显式入站路由和15表非零其他状态保持已核。完整 DTO/3006原SQL/引用集合/秘密与GET边界、Reference和证明只在唯一任务；唯一产品PR/Issue、旧候选及Worker/资源精确终态取#1988。
 
 历史 PR227/229/231/233/235 与 Issue226/228/230/232/234 已由本人实读、[登记 #1988 继承/保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)并关闭旧重复候选，不作为已验收生产能力。五个 head/patch及固定六源码保留到新成果合并承接，owner PM15-1988；五字段 entity/CRUD 与 3006/create_templates 原 SQL 选择性适配，新 typed 当前版本放原 payload，不机械合旧平台，不运行旧模型。
 
@@ -125,7 +125,7 @@
 
 ## 接口与任务证据
 
-- [#1988 唯一六类模板完整冻结](workers/outbound-templates.md)：真实 CRUD/版本快照/同tx显式实例化/正常页面与原表单消费、旧候选承接、Worker可运行材料与PM独立新输入亲验；尚未交付。
+- [#1988 唯一六类模板合同与独立亲验](workers/outbound-templates.md)：真实 CRUD/当前快照/同tx显式实例化、正常页面与原表单Save/重开Compile、旧候选承接与可运行材料；实现和PM独立新p2亲验已通过，精确产品/Role/资源终态取#1988。
 - [#1986 唯一集合/ZIP合同与独立亲验路径](workers/all-clients-export.md)：逐项原F09、完整原结果/文件字节、正常Clients临时集合与同次ZIP Blob、两真实不同认证Client及解出原文件消费；实现与PM独立新p2亲验已通过，精确合并/资源终态取#1986。
 - [#1984 唯一native合同与PM亲验路径](workers/xray-client-json.md)：显式本地端口、完整配置例子、受限URI到native映射、pin信任差异及原Blob固定Core两marker；实现及PM独立新p2两marker已通过，精确产品与Role资源终态取原Issue。
 - [#1982 唯一文件导入合同与 PM 亲验路径](workers/subscription-file-import.md)：整份原列表 Base64、同次 Blob/原 AddBatchServers/持久 Profiles/代表 VLESS marker、精确单写范围与消费者原局限；完整实现和PM独立亲验已通过，精确产品/Role/Git终态取#1982。

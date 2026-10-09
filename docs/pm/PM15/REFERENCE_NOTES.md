@@ -2,7 +2,7 @@
 
 ## 六类保存出站模板 #1988
 
-PM15-1988本人在assigned初始48b69413875d407cab80ddd8285bf3e3bc33a18c核原四件派单、完整产品/框架/current及适用catalog双镜像/edges，实际source/pure/Tx/Patch/HTTP/root/REST/原表单消费；共享Reference三checkout clean/固定HEAD已核。本人完整读固定末旧stack六源码及五原PR/Issue，SHA256与原Git对象相同，已在[#1988](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)登记继承/保全并关闭重复候选，五heads仍保留。记录在本人 `.local/outbound-templates/preflight/reference-read.json` 和 `legacy/source-verification.json`，完整冻结/新输入亲验只在 [唯一任务](workers/outbound-templates.md)。目前是阅读与冻结事实，产品和PM独立验证尚未完成。
+PM15-1988本人在assigned初始48b69413875d407cab80ddd8285bf3e3bc33a18c核原四件派单、完整产品/框架/current及适用catalog双镜像/edges，实际source/pure/Tx/Patch/HTTP/root/REST/原表单消费；共享Reference三checkout clean/固定HEAD已核。本人完整读固定末旧stack六源码及五原PR/Issue，SHA256与原Git对象相同，已在[#1988](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)登记继承/保全并关闭重复候选，五heads仍保留。记录在本人 `.local/outbound-templates/preflight/reference-read.json` 和 `legacy/source-verification.json`，完整冻结/新输入亲验只在 [唯一任务](workers/outbound-templates.md)。PM已完整读固定产品69364ba6及prepare.go/run.mjs，集成15c7d4e6后以19字段全部不同的新p2输入亲跑正常Controller/SQLite/embedded SPA退出0；原typed/认证、CRUD与旧实例独立、SQL回滚、原Save/新进程重开Compile/显式route和15表其他非零状态已核。精确结果/命令/限制取唯一任务，合并/Role/资源终态取#1988。
 
 | 固定Reference | 本人适用完整函数及直接源 | 采用/拒绝 |
 |---|---|---|
@@ -11,7 +11,7 @@ PM15-1988本人在assigned初始48b69413875d407cab80ddd8285bf3e3bc33a18c核原�
 | Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | OutboundDetourConfig/checkChainProxyConfig/Build；AddHandler/default、routedDispatch与dialerProxy tag | 保原ID/tag与显式/隐式默认区别，不改renderer/Core；不据保存/Compile宣称运行或新协议网络效果 |
 | 原模板stack `47ff23b6a00ccb0aa28057f95009170b7ad55881` | 五字段entity、全部CRUD与tests、3006/create_templates精确原SQL | 选择性适配真实CRUD与SQL身份，版本/source/typed快照放原payload；拒绝机械合旧平台/泛化反射防御，未接线候选不当accepted |
 
-Worker须记录自己的实读与实际冻结集成版本。PM随后独立读fixed产品/runner并以自己新literal p2输入亲跑normal Controller/SQLite/SPA/原表单Save、同库重开Compile和关键SQL失败；旧#1965及全部已交导出按未变版本复用，不重复验收或唤醒accepted。
+Worker自己的实读与原冻结/route/current实际集成回执已核。PM新p2原始证据为assigned `.local/outbound-templates/pm-p2/pm-capability-evidence.json`及run/逐阶段15表、HTTP、完整原source与编译产物；源快照/原认证与local/保存/Compile分开，normal polling在原无效private-key解析处失败尚未网络，无Core运行/部署。必要证据收口时迁稳定role-resources；旧#1965及全部已交导出按未变版本复用，不重复验收或唤醒accepted。
 
 ## 多 Client 静态文件 ZIP #1986
 

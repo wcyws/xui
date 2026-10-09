@@ -97,7 +97,7 @@
 
 ## 当前领域合同
 
-- [#1988模板实例化](../PM15/workers/outbound-templates.md)已冻结新增C08-F04集合caller，消费原C13-F01六类完整pure，仅四明确覆写；ID/tag/typed悬空引用与两独立target映射检查由F04在原事务承担。原pure/七arm深副本及renderer行为不改，产品/新实例消费尚未交；无默认Freedom集合/自动route/新内部凭据，历史集合意图与VLESS/Relay缺口保持。
+- [#1988模板实例化](../PM15/workers/outbound-templates.md)已接新增C08-F04集合caller，消费原C13-F01六类完整pure，仅四明确覆写；ID/tag/typed悬空引用与两独立target映射检查由F04在原事务承担。原pure/七arm深副本及renderer行为不改，产品及PM独立新p2原控件Save/重开Compile/显式route消费已通过；无默认Freedom集合/自动route/新内部凭据，历史集合意图与VLESS/Relay缺口保持。
 
 - [#1965 C13-F01六类单值子集](../PM15/workers/cross-node-outbound-copy.md)实现 `CreateOutbound(nodeID,CreateInput)(OutboundConfig,error)`：完整深复制neutral、advanced和七typed arms，只覆写明确ID/tag/dependency/dialer；实际源仅Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard。集合ID/tag保留检查与显式目标引用属于C08-F07，原builder/renderer不变。历史节点默认Freedom集合意图尚未实现，由PM05及相应节点集合caller接续；本子集不取消该意图，不补Freedom/重排/自动路由或保证隐式默认出口。VLESS/Relay及planned C20-F05消费未交。
 

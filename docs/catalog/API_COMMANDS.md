@@ -246,7 +246,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 ## 六类保存出站模板 #1988
 
-本题完整冻结见[唯一任务](../pm/PM15/workers/outbound-templates.md)，当前产品尚未交。六API使用正常Controller同DB/TemplateService，type仅 `outbound`、protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、两引用required bool和命名环境；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
+本题完整冻结见[唯一任务](../pm/PM15/workers/outbound-templates.md)，产品及PM独立新p2正常Controller/SQLite/embedded SPA亲验已通过，精确方法与可运行材料、原记录/15表比较见唯一任务，合并/Role/资源终态取#1988。六API使用正常Controller同DB/TemplateService，type仅 `outbound`、protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、两引用required bool和命名环境；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
 
 POST `/api/v1/templates` 和 PATCH `/api/v1/templates/{id}` 接相同完整四字段：
 

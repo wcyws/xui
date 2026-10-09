@@ -123,7 +123,7 @@
 
 - [#1978静态链接来源合同](../PM15/workers/static-links.md)在 C10-F06 同 Function 增加 get-only `ReadAppliedExportSource`：短事务只读已有 Draft 的 LastAppliedRevision，事务后原 GetRevision 读取不可变 Frozen 并核目标 Node；原认证、版本/记录时间与读取时间保持。无指针、缺修订、错 Node 给源诊断，真实存储失败保 cause；不初始化或 Compile 当前 Draft，当前可解码而不可编译不阻断历史。显式 saved_draft 仍一次原 CompileFrozen、标未应用，原 CompilePreview/不可变/Save≠Push 不变。已接入正常静态导出，PM独立原Push形成applied、历史认证/当前不可Compile及saved新认证证明取唯一任务。
 
-- [#1988六类保存出站模板](../PM15/workers/outbound-templates.md)冻结沿原GetTx/SaveTx和C10-F02：Create/Update只取明确source已保存值，不初始化；Instantiate同caller事务读当前template/target，C13-F01完整副本后仅追加完整Outbounds，原copyDraftTx/Patch一次Version+1/readback，其他组/metadata/身份/历史保持。模板更新/删除不改旧实例，不改standalone语义或编译/Push；GET可独立初始化/F08失败不回滚保持原披露。产品尚未交，PM15承担新正常SPA/原Save/同库重开Compile亲验，不重新验收原provider。
+- [#1988六类保存出站模板](../PM15/workers/outbound-templates.md)已接原GetTx/SaveTx和C10-F02：Create/Update只取明确source已保存值，不初始化；Instantiate同caller事务读当前template/target，C13-F01完整副本后仅追加完整Outbounds，原copyDraftTx/Patch一次Version+1/readback，其他组/metadata/身份/历史保持。模板更新/删除不改旧实例，不改standalone语义或编译/Push；GET可独立初始化/F08失败不回滚保持原披露。PM15独立新p2正常SPA/SQLite/原Save/同库新Controller-browser重开Compile亲验退出0，15表其他非零状态保持；精确产品与Role/资源终态取#1988，不重新验收原provider。
 
 - [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)复用原同tx `copyDraftTx`：纯GetTx读取最新保存源/目标，原PatchService仅接完整目标Outbounds列表→原GetTx/SaveTx。一次WithTx只改目标Document/version+1/UpdatedAt，缺行不初始化；源及其他组/applied/身份Binding/账本保持。无新provider或standalone保存责任变化，中心保存后仍由原控件独立Save/重开/Compile消费。
 
