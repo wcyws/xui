@@ -68,7 +68,7 @@ PM 已实际核 shared checkout clean/HEAD，并读本轮相关源码；原共�
 
 扩展现有 `tools/static-links-proof/{prepare.go,run.mjs}`，新增 #1980 运行入口/私有目录，保留 #1978 原入口但不运行其 accepted 矩阵。Worker 交前先写独立 literal inputs/expected，不能从新增 renderer 输出反算 expected；运行材料在本人 task.local，tracked runner 可从干净树重建。复用真实 migration/repo/Patch/Compile、私有 SSH/Agent/system-manager 隔离、原 POST Push/Task/Frozen、正常嵌入 SPA/Clients/Blob、固定原 consumer 库与 Xray、HTTP/SQLite 行写 trace，不新造替代 provider/编译/客户端。
 
-正例新 Node/Client/三个持久 Binding，VLESS UUID `22222222-2222-4222-8222-222222222222`；SNI `vless-transport-1980.xui.test`，私有 CA 签真实 leaf，pin 从 DER 独立 SHA256，显式 advertised `127.0.0.1` 与三个新端口。WS TLS/path `/ws1980`、host 为上述 SNI、ALPN http/1.1；gRPC TLS/serviceName `grpc1980`、authority 为上述 SNI、multiMode=true、ALPN h2，server idle/health 与 v2rayN 本地默认不同仍可连接；XHTTP TLS/path `/xhttp1980`、host 为上述 SNI、mode=packet-up、ALPN h2/http/1.1。
+正例新 Node/Client，同一 Client–Node 的一个持久 Binding，InboundIDs 明确包含三个目标入站；VLESS UUID `22222222-2222-4222-8222-222222222222`；SNI `vless-transport-1980.xui.test`，私有 CA 签真实 leaf，pin 从 DER 独立 SHA256，显式 advertised `127.0.0.1` 与三个新端口。WS TLS/path `/ws1980`、host 为上述 SNI、ALPN http/1.1；gRPC TLS/serviceName `grpc1980`、authority 为上述 SNI、multiMode=true、ALPN h2，server idle/health 与 v2rayN 本地默认不同仍可连接；XHTTP TLS/path `/xhttp1980`、host 为上述 SNI、mode=packet-up、ALPN h2/http/1.1。
 
 XHTTP 正例 effective extra 用非默认 `sessionIDPlacement=header, sessionIDKey=X-Session-1980, seqPlacement=query, seqKey=seq1980` 和公开 padding 字段；外层放不同 session/seq 高级值，extra 里放被外层覆盖的不同 host/path/mode，证明真实优先级。固定 expected 必须清楚写外层有效 host/path/mode、extra 有效高级值和 URI 一次解码后的对象；不能只断言有 extra。至少一个 transport 的端口或字段由 raw patch 改变，核 final/source/URI/生成 config 一致。端口/ID/marker/工具根采用本题独立 namespace，运行前核空闲。
 
