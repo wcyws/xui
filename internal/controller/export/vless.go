@@ -168,21 +168,24 @@ func uri(scheme, auth string, e PreparedEndpoint, q url.Values) string {
 	return scheme + "://" + component(auth) + "@" + net.JoinHostPort(e.Selection.Advertised.Host, strconv.Itoa(e.Selection.Advertised.Port)) + "?" + strings.ReplaceAll(q.Encode(), "+", "%20") + "#" + component(e.Row.Label)
 }
 
-// RenderVLESS uses the final selected member and RAW/TLS/REALITY parameters.
+// RenderVLESS uses the final selected member and effective transport parameters.
 func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 	settings := object(e.Final["settings"])
 	stream := object(e.Final["streamSettings"])
 	if text(settings["decryption"]) != "none" {
 		return "", unsupported(e.Path + ".settings.decryption"), nil
 	}
-	network := text(stream["network"])
-	if network != "raw" && network != "tcp" {
-		return "", unsupported(e.Path + ".streamSettings.network"), nil
+	network, networkField := vlessNetwork(stream)
+	if network == "" {
+		return "", unsupported(e.Path + ".streamSettings." + networkField), nil
 	}
 	if reason := rejectFields(stream, e.Path+".streamSettings", "finalmask", "testseed", "reverse"); reason != nil {
 		return "", reason, nil
 	}
 	for _, field := range []string{"rawSettings", "tcpSettings"} {
+		if network != "tcp" || field == "tcpSettings" && stream["rawSettings"] != nil {
+			continue
+		}
 		raw := object(stream[field])
 		if reason := rejectFields(raw, e.Path+".streamSettings."+field, "acceptProxyProtocol"); reason != nil {
 			return "", reason, nil
@@ -199,7 +202,13 @@ func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 	if auth == "" {
 		return "", unsupported(e.Path + ".settings.clients.id"), nil
 	}
-	q := url.Values{"encryption": {"none"}, "type": {"tcp"}}
+	q := url.Values{"encryption": {"none"}, "type": {network}}
+	if network == "ws" && text(stream["security"]) == "reality" {
+		return "", unsupported(e.Path + ".streamSettings.security"), nil
+	}
+	if reason := vlessTransport(e, stream, network, q); reason != nil {
+		return "", reason, nil
+	}
 	reason, err := tlsQuery(e, stream, q)
 	if err != nil || reason != nil {
 		return "", reason, err
@@ -209,7 +218,7 @@ func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 		flow = text(settings["flow"])
 	}
 	if flow != "" {
-		if flow != "xtls-rprx-vision" || q.Get("security") == "none" {
+		if flow != "xtls-rprx-vision" || q.Get("security") == "none" || network != "tcp" {
 			return "", unsupported(e.Path + ".settings.flow"), nil
 		}
 		q.Set("flow", flow)

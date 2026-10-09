@@ -420,3 +420,114 @@ func TestHY2UnsupportedFinalParametersSuppressWholeFile(t *testing.T) {
 		})
 	}
 }
+
+// This fixture proves final patch/source/one Binding behavior through real
+// storage and CompileFrozen. Running/applied confirmation is proved by run.mjs.
+func TestVLESSTransportRealFinalPatchProvider(t *testing.T) {
+	ctx := context.Background()
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.db"), DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, err = app.RunControllerMigrations(ctx, db)
+	must(err)
+	tx := core.NewTransactor(db)
+	cr := sc.NewRepository(db, tx)
+	dr := sd.NewRepository(db, tx)
+	nr := sn.NewRepository(db, tx)
+	pr := st.NewRepository(db)
+	ledger := st.NewContributionRepository(db)
+	_, err = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "cred1980", Name: "proof", Kind: credentials.CredentialKindPassword, Username: "proof", EncryptedSecret: []byte("opaque")})
+	must(err)
+	_, err = nr.Create(ctx, nodes.Node{ID: "node1980", Alias: "transport", Host: "ssh.test", SSHPort: 22, CredentialID: "cred1980"})
+	must(err)
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: "client1980", Name: "proof", Email: "proof@xui.test", VLESSUUID: "22222222-2222-4222-8222-222222222222", HY2Auth: "unused-1980", XrayUserStatIdentity: "stat1980"})
+	must(err)
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: "node1980", ClientID: "client1980", InboundIDs: []string{"ws1980", "grpc1980", "xhttp1980"}, Enabled: true})
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node1980", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: "client1980", QuotaBytes: 100, Enabled: true})
+	must(err)
+	ins := []drafts.InboundConfig{}
+	for i, id := range []string{"ws1980", "grpc1980", "xhttp1980"} {
+		ins = append(ins, drafts.InboundConfig{ID: id, Tag: id, Protocol: ir.ProtocolVLESS, Port: 1234 + i, DefaultOutboundID: "direct", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`), Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindNone}})
+	}
+	outs := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct", Tag: "direct", Protocol: ir.ProtocolFreedom}}}
+	patcher := drafts.NewPatchService(dr)
+	_, err = patcher.PatchDraft(ctx, "node1980", drafts.Patch{Inbounds: &ins, Outbounds: &outs, Core: &drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: "127.0.0.1:10085"}})
+	must(err)
+	preview := drafts.NewPreviewService(tx, dr, cr)
+	frozen, err := preview.CompileFrozen(ctx, "node1980")
+	must(err)
+	all := frozen.Compiled.Config["inbounds"].([]any)
+	for _, value := range all {
+		in := value.(map[string]any)
+		switch in["tag"] {
+		case "ws1980":
+			in["port"] = 23080
+			in["streamSettings"] = map[string]any{"network": "raw", "method": "websocket", "security": "none", "wsSettings": map[string]any{"host": "outer", "path": "/final %41+"}}
+		case "grpc1980":
+			in["streamSettings"] = map[string]any{"network": "grpc", "security": "none", "grpcSettings": map[string]any{"serviceName": "grpc1980", "authority": "authority1980", "multiMode": true, "idle_timeout": 9}}
+		case "xhttp1980":
+			in["streamSettings"] = map[string]any{"network": "splithttp", "security": "none", "xhttpSettings": map[string]any{"host": "outer", "path": "/outer", "mode": "packet-up", "sessionIDKey": "shadowed", "extra": map[string]any{"host": "ignored", "path": "/ignored", "mode": "stream-one", "sessionIDPlacement": "header", "sessionIDKey": "X-Session-1980", "seqPlacement": "query", "seqKey": "seq1980"}}}
+		}
+	}
+	raw, err := json.Marshal(map[string]any{"inbounds": all})
+	must(err)
+	_, err = patcher.PatchDraft(ctx, "node1980", drafts.Patch{RawPatch: &drafts.RawPatch{Present: true, Value: raw}})
+	must(err)
+	saved := &countingSaved{reader: preview}
+	obs := &observing{}
+	service := ex.NewService(cr, nr, traffic.NewClientNodeReader(cr, ledger), traffic.NewClientEligibilityService(pr, ledger), traffic.NewPolicyService(pr, nr, cr, nil, nil), drafts.NewAppliedExportSourceReader(tx, dr, dr), saved, obs)
+	req := ex.ExportRequest{ClientID: "client1980", Source: "saved_draft", Format: "raw"}
+	for _, id := range []string{"ws1980", "grpc1980", "xhttp1980"} {
+		req.Selection = append(req.Selection, ex.Selection{NodeID: "node1980", InboundID: id, Advertised: ex.Advertised{Host: "127.0.0.1", Port: 443}})
+	}
+	db.SetMaxOpenConns(1)
+	_, err = db.Exec("PRAGMA query_only=ON")
+	must(err)
+	result, err := service.ExportStaticSubscription(ctx, req)
+	must(err)
+	if result.Artifact == nil || len(result.Rows) != 3 || saved.calls != 1 || obs.calls != 1 {
+		t.Fatal(result, saved.calls, obs.calls)
+	}
+	for i, row := range result.Rows {
+		u, err := url.Parse(*row.URI)
+		must(err)
+		if u.User.Username() != "22222222-2222-4222-8222-222222222222" || !row.Source.Unapplied || !row.Binding.Selected {
+			t.Fatal(row)
+		}
+		if i == 0 && (u.Query().Get("path") != "/final %41+" || *row.Endpoint.ListenPort != 23080) {
+			t.Fatal(row)
+		}
+		if i == 2 && !strings.Contains(u.Query().Get("extra"), "X-Session-1980") {
+			t.Fatal(row)
+		}
+	}
+	_, err = db.Exec("PRAGMA query_only=OFF")
+	must(err)
+	// Unsupported effective final field leaves all rows but no partial file.
+	for _, value := range all {
+		in := value.(map[string]any)
+		if in["tag"] == "ws1980" {
+			in["streamSettings"].(map[string]any)["wsSettings"].(map[string]any)["path"] = " /trimmed"
+		}
+	}
+	raw, err = json.Marshal(map[string]any{"inbounds": all})
+	must(err)
+	_, err = patcher.PatchDraft(ctx, "node1980", drafts.Patch{RawPatch: &drafts.RawPatch{Present: true, Value: raw}})
+	must(err)
+	result, err = service.ExportStaticSubscription(ctx, req)
+	must(err)
+	if result.Artifact != nil || result.Rows[0].Status != "unsupported" || !strings.HasSuffix(result.Rows[0].Reasons[len(result.Rows[0].Reasons)-1].Path, ".wsSettings.path") {
+		t.Fatal(result)
+	}
+}
