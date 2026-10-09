@@ -113,11 +113,11 @@
 
 ## 当前状态
 
-[#1986 多 Client 静态文件 ZIP](workers/all-clients-export.md)已冻结，产品实施和亲验尚未完成。正常 Clients 明确加入不同 Client 各自现有 Binding 的原连接请求，C24-F07按序逐项原F09一次，返回逐Client完整原结果；全部可导出才有同次完整ZIP，任一blocked/unsupported整包null，mandatory保cause/零整体结果。ZIP entry保原raw/Base64/native字节，页面只解外层Base64为Blob，不重建文件或另POST。
+[#1986 多 Client 静态文件 ZIP](workers/all-clients-export.md)已接通并由PM15-1986在独立新p2亲验通过：两真实不同认证Client同次ZIP标准解出原native，固定Xray分别VLESS/HY2 marker；raw/Base64混包原字节也保持。正常 Clients 明确加入不同 Client 各自现有 Binding 的原连接请求，C24-F07按序逐项原F09一次，返回逐Client完整原结果；全部可导出才有同次完整ZIP，任一blocked/unsupported整包null，mandatory保cause/零整体结果。ZIP entry保原raw/Base64/native字节，页面只解外层Base64为Blob，不重建文件或另POST。
 
 唯一 PM15-1986负责本能力产品集成/亲验/唯一PR与Issue、唯一正式Worker及资源收口；PM先提交完整冻结与current，Worker取得实际提交后单写27个产品/新任务最大路径，PM单写14个current/catalog路径。完整DTO/文件名/页面失效、精确字段与调用边、最小Worker材料和PM独立新p2输入/亲验只在唯一任务；冻结及能力checkpoint后继续。PM自身clean assigned/唯一branch与原证据留Supervisor，STATUS全部保全保持。
 
-唯一正式WORKER-PM15-1986已实际创建：thread `01a12081-67c3-7463-9b3c-a7b5f8c7d393`、非空首turn `01a12081-6895-7423-8687-5aa85ea5bd0b`，Sol/xhigh、never/full、自有环境及assigned分页持久列表已核，detached `9d8464ac839348cc68ed28d986098bf2fbd13997`。本人取版/实读回执待原Worker返回；实际创建与核验文件在PM `.local/all-clients-export/worker-{create-request,created-result,start-verified}.json`，唯一产品[PR #1987](https://github.com/wcyws/xui/pull/1987)仍draft。
+唯一正式WORKER-PM15-1986已实际创建：thread `01a12081-67c3-7463-9b3c-a7b5f8c7d393`、非空首turn `01a12081-6895-7423-8687-5aa85ea5bd0b`，Sol/xhigh、never/full、自有环境及assigned分页持久列表已核，detached `9d8464ac839348cc68ed28d986098bf2fbd13997`。Worker实际取得/实读冻结9d8464ac并将文档8b5ad41f实际集成为5cc3afa0，任务措辞修7e1bba6e；连续产品0c15cdc3/2fd41d15及固定产品新p3材料已交PM，PM集成为9188e3b2/df0fded0并在本人新p2通过。实际启动/源码与PM独立证明在各自本题私有目录和唯一任务；后续文档取版、[唯一PR #1987](https://github.com/wcyws/xui/pull/1987)及Worker验收归档/必要证据迁移与资源终态取[#1986](https://github.com/wcyws/xui/issues/1986)，不从报告推定自然终态。
 
 [#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已接通并由PM在独立新p2亲验：正常Clients显式选择一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2 marker。F09一次F01准备，F06调用原F04一次受限URI投影，F08同artifact；一个loopback SOCKS/唯一proxy，无新来源或身份。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；已交官方HY2 URI仍正常CA/SNI加pin，二者边界分开。
 
@@ -129,13 +129,13 @@
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
 
-只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，单连接客户端JSON由#1984补齐正常Clients同次原Blob直接固定Core的VLESS/HY2两marker；all-clients由#1986冻结实施，仍未交付。
+只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，单连接客户端JSON由#1984补齐正常Clients同次原Blob直接固定Core的VLESS/HY2两marker；多Client集合/ZIP由#1986接通并独立新p2亲验原文件消费，完整产品/Role终态取该Issue。
 
 [#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。原Copy结果没有获准未完成债；#1984仅补单连接客户端文件，未扩大Copy范围。
 
 ## 接口与任务证据
 
-- [#1986 唯一集合/ZIP合同与独立亲验路径](workers/all-clients-export.md)：逐项原F09、完整原结果/文件字节、正常Clients临时集合与同次ZIP Blob、两真实不同认证Client及解出原文件消费；当前冻结，待实施和PM亲验。
+- [#1986 唯一集合/ZIP合同与独立亲验路径](workers/all-clients-export.md)：逐项原F09、完整原结果/文件字节、正常Clients临时集合与同次ZIP Blob、两真实不同认证Client及解出原文件消费；实现与PM独立新p2亲验已通过，精确合并/资源终态取#1986。
 - [#1984 唯一native合同与PM亲验路径](workers/xray-client-json.md)：显式本地端口、完整配置例子、受限URI到native映射、pin信任差异及原Blob固定Core两marker；实现及PM独立新p2两marker已通过，精确产品与Role资源终态取原Issue。
 - [#1982 唯一文件导入合同与 PM 亲验路径](workers/subscription-file-import.md)：整份原列表 Base64、同次 Blob/原 AddBatchServers/持久 Profiles/代表 VLESS marker、精确单写范围与消费者原局限；完整实现和PM独立亲验已通过，精确产品/Role/Git终态取#1982。
 - [#1980 唯一 transport 合同与亲验路径](workers/vless-transport-links.md)：WS/gRPC/XHTTP final 字段、extra 优先级、TrimEx/local tuning 与 PM 独立同 Blob/固定原 consumer 三 marker 证明；原始材料和精确生命周期见任务及 Issue。

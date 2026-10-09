@@ -63,7 +63,7 @@
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52 | C25-F07 | PM13 |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53 | C25-F11 | PM13 |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
-| POST | `/api/v1/subscriptions/export`；附属 `/api/v1/subscriptions/export/all-clients` | C02-F55 | C24-F09；附属 C24-F07 | PM15；raw/base64/xray_json、原source/显式endpoint；native恰一连接及显式local端口→同次原URI/diagnostics/artifact；集合/ZIP冻结待实现，完整合同见下节 |
+| POST | `/api/v1/subscriptions/export`；附属 `/api/v1/subscriptions/export/all-clients` | C02-F55 | C24-F09；附属 C24-F07 | PM15；raw/base64/xray_json、原source/显式endpoint；native恰一连接及显式local端口→同次原URI/diagnostics/artifact；集合/ZIP已接通并由PM独立亲验原文件消费，完整合同见下节 |
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
 | GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
 | GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
@@ -102,7 +102,7 @@
 
 ### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986）
 
-[#1986唯一集合/ZIP合同](../pm/PM15/workers/all-clients-export.md)已冻结，当前待实现和PM独立亲验。附属 POST `/api/v1/subscriptions/export/all-clients` 接受 `{clients: ExportRequest[]}`：非空、精确ClientID唯一，每项原source/格式/同Node selection/native单选与显式端口保持。C02-F55薄适配F07，按序每项原F09一次，不直接F01/共享source。data为 `{clients:[{client_id,entry_name,result:原完整ExportResult}],artifact:ZIP|null}`；自己的artifact=null则entry_name=null，其他原结果保持。全部原artifact可用才有 `xui-all-clients.zip/application/zip/encoding=base64`，内存标准ZIP成功Close再发布，编号目录加原固定filename，每entry字节等于同次原content。任一selected blocked/unsupported仍读全部Client但整包null，mandatory保cause/零整体结果；无跳过/partial。正常Clients临时集合、完整逐Client预览及同次ZIP Blob，Web只解外层Base64一次不另POST或重建内层文件。完整字段/文件名/失效/最小材料及独立新输入只在新任务；下列原单项/source/身份/限制/消费者信任合同不变。
+[#1986唯一集合/ZIP合同](../pm/PM15/workers/all-clients-export.md)已实现并由PM独立新p2亲验通过，完整产品和Role终态取#1986。附属 POST `/api/v1/subscriptions/export/all-clients` 接受 `{clients: ExportRequest[]}`：非空、精确ClientID唯一，每项原source/格式/同Node selection/native单选与显式端口保持。C02-F55薄适配F07，按序每项原F09一次，不直接F01/共享source。data为 `{clients:[{client_id,entry_name,result:原完整ExportResult}],artifact:ZIP|null}`；自己的artifact=null则entry_name=null，其他原结果保持。全部原artifact可用才有 `xui-all-clients.zip/application/zip/encoding=base64`，内存标准ZIP成功Close再发布，编号目录加原固定filename，每entry字节等于同次原content。任一selected blocked/unsupported仍读全部Client但整包null，mandatory保cause/零整体结果；无跳过/partial。正常Clients临时集合、完整逐Client预览及同次ZIP Blob，Web只解外层Base64一次不另POST或重建内层文件。完整字段/文件名/失效/最小材料及独立新输入只在新任务；下列原单项/source/身份/限制/消费者信任合同不变。
 
 请求 `ExportRequest` 包含精确 `client_id`、`source`（省略为 `applied`，另一个值为 `saved_draft`）、显式 `format=raw/base64/xray_json`、同一个 Node 的非空不同入站 `selection`；每项显式给 `node_id/inbound_id`、`advertised.host/port` 与适用的 `tls.server_name/pin_sha256/reality_short_id`。IDs 不规范化，源/最终 compiled 端口与用户给出的连接入口分开；完整字段、null/省略、支持子集和安全投影取 [共享合同](../pm/PM15/workers/static-links.md)，完整Base64/批量导入合同取 [#1982唯一任务](../pm/PM15/workers/subscription-file-import.md)。单连接native完整例子与pin边界取 [#1984唯一任务](../pm/PM15/workers/xray-client-json.md)，实现与PM独立正常Clients原Blob直接固定Core两marker已通过，精确证据取该任务。仅xray_json要求恰一selection及显式local_socks_port整数1..65535；省略/null/无效端口或零/多选择在provider读取前INVALID_ARGUMENT400，typed非整数/字符串沿API_BAD_JSON400。raw/base64原多选择与source行为保持，不使用额外可解码本地端口。
 

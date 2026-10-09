@@ -333,11 +333,11 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-[#1986 多Client静态ZIP](../PM15/workers/all-clients-export.md)由integrating PM15-1986冻结实施，当前尚无新产品证明。正常Clients原已保存Binding导出dialog可明确加入各Client原请求，临时集合支持替换/移除/清空及一次preview；每Client原facts/完整文件与同次ZIP Blob，Web只解外层Base64。相关输入/持久身份或Binding变化和API沿token使旧结果失效；不新Save/Push或身份来源，原单项能力保持。完整DTO/ZIP/失效、精确单写和Worker材料/PM独立新p2路径只在唯一任务，永久PM16 owner保持。
+[#1986 多Client静态ZIP](../PM15/workers/all-clients-export.md)由integrating PM15-1986接通并独立新p2亲验：两真实不同认证Client正常页面同次ZIP标准解出两原native直接固定Xray VLESS/HY2 marker，raw/Base64混包原字节与auth隔离已核。正常Clients原已保存Binding导出dialog可明确加入各Client原请求，临时集合支持替换/移除/清空及一次preview；每Client原facts/完整文件与同次ZIP Blob，Web只解外层Base64。相关输入/身份编辑或Save/Binding Save/解绑删除重读和API沿token使旧结果失效；不新Save/Push或身份来源，原单项能力保持。完整DTO/ZIP/失效、精确单写和Worker材料/PM独立新p2路径只在唯一任务，永久PM16 owner保持。
 
 [#1984 单连接Xray客户端JSON](../PM15/workers/xray-client-json.md)由integrating PM15-1984接通并独立新p2亲验：原Clients导出dialog增加xray_json、恰一个persisted Binding连接及显式本地SOCKS端口，预览完整同次artifact.content并下载原Blob，固定Xray直接运行分别VLESS/HY2 marker。后端只投影同次原受限URI，Web不拼JSON；native leaf pin与已交官方HY2 URI的CA/SNI边界分开。完整字段/例子、最小材料与PM新p2独立亲验只在唯一任务；Worker授权产品/新任务，PM单写current/API/catalog，永久PM16 owner及其他UI缺口保持。
 
-已交raw/Base64维持正常Clients source/身份/current限制/安全runtime/原URI预览与同次Blob。默认applied保历史final认证，saved_draft标未应用；格式、选择、advertised/TLS/本地端口及身份/Binding Save沿原token使旧artifact失效，导出不初始化Draft/Save/Push。[#1978共享合同](../PM15/workers/static-links.md)保存完整DTO/来源/限制与原RAW/HY2消费证明；[#1980](../PM15/workers/vless-transport-links.md)保存VLESS RAW之外WS/gRPC/XHTTP final子集、effective extra/TrimEx/本地调优与同Blob固定原v2rayN完整生成/Xray三个marker；[#1982](../PM15/workers/subscription-file-import.md)保存完整Base64 Blob→原AddBatchServers→真实持久两Profile→导入VLESS原生成/Xray marker。既有PM独立证明、私有CA额外信任/隔离及原HY2字段转换局限按版本复用，不把新native当完整内部VLESS出站或all-clients已交。
+已交raw/Base64维持正常Clients source/身份/current限制/安全runtime/原URI预览与同次Blob。默认applied保历史final认证，saved_draft标未应用；格式、选择、advertised/TLS/本地端口及身份/Binding Save沿原token使旧artifact失效，导出不初始化Draft/Save/Push。[#1978共享合同](../PM15/workers/static-links.md)保存完整DTO/来源/限制与原RAW/HY2消费证明；[#1980](../PM15/workers/vless-transport-links.md)保存VLESS RAW之外WS/gRPC/XHTTP final子集、effective extra/TrimEx/本地调优与同Blob固定原v2rayN完整生成/Xray三个marker；[#1982](../PM15/workers/subscription-file-import.md)保存完整Base64 Blob→原AddBatchServers→真实持久两Profile→导入VLESS原生成/Xray marker。既有PM独立证明、私有CA额外信任/隔离及原HY2字段转换局限按版本复用，原#1984单项证明不代替#1986集合证明，完整内部VLESS出站边界保持。
 
 [#1965保存源跨节点出站Copy](../PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)接C29-F04/F06附属 `CrossNodeOutboundCopyEditor` 和真实 `copyOutbound`。六非Relay保存源、另Node/新tag及非空dependency/dialer各显式目标ID，一次中心保存目标；保源未保存local，失败保参数，秘密隐藏，成功显式链接原目标控件独立Save/同DB-key重开/Compile与目标入站路由。PM已独立normalproduction六复制及最小引用冲突/保存失败亲验；完整输入、保全边界与限制取任务。原local Copy/表单保持，无自动Save源/Push/路由或默认Freedom补入；canonical排序可能改变隐式默认出口，六类单值子集与历史集合缺口分列，完整C29/Template/Relay不据此完成。
 
@@ -373,7 +373,7 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 
-- [all-clients-export（#1986集合/ZIP；PM15 integrating，C29-F15仍归PM16，当前冻结）](../PM15/workers/all-clients-export.md)
+- [all-clients-export（#1986集合/ZIP；PM15 integrating，C29-F15仍归PM16，实现与PM新p2亲验已通过）](../PM15/workers/all-clients-export.md)
 - [subscription-file-import（#1982 整体文件；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/subscription-file-import.md)
 - [vless-transport-links（#1980；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/vless-transport-links.md)
 - [static-links（共享 DTO/source/限制与原 #1978 证明）](../PM15/workers/static-links.md)

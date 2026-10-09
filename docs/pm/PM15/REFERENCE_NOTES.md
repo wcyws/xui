@@ -2,7 +2,7 @@
 
 ## 多 Client 静态文件 ZIP #1986
 
-PM15-1986本人核实际assigned/冻结基线、shared两checkout clean/固定HEAD，完整读取原派单与Issue、当前共享source/格式/身份/限制正文及真实F09/provider/HTTP/root/REST/Clients/runner；Supervisor和旧accepted回执仅定位，不冒用本人实读。实际源码hash/范围在本人assigned `.local/all-clients-export/reference-read.json`，完整新合同和独立新p2亲验路径只在 [唯一任务](workers/all-clients-export.md)。当前为冻结与实施依据，尚无本题产品执行证明。
+PM15-1986本人核实际assigned/冻结基线、shared两checkout clean/固定HEAD，完整读取原派单与Issue、当前共享source/格式/身份/限制正文及真实F09/provider/HTTP/root/REST/Clients/runner；Supervisor和旧accepted回执仅定位，不冒用本人实读。实际源码hash/范围在本人assigned `.local/all-clients-export/reference-read.json`，完整新合同和独立新p2亲验路径只在 [唯一任务](workers/all-clients-export.md)。本题实现与PM本人独立新p2正常Controller/SQLite/原Push/嵌入SPA同ZIP、原文件字节/认证隔离及固定Xray两个marker已通过；执行证据在本人同题pm-capability-evidence.json及唯一任务，Worker自己的实读/固定产品p3材料分别取该任务的Worker节。
 
 | 固定Reference | 本人适用实读 | 采用/拒绝 |
 |---|---|---|
@@ -10,7 +10,7 @@ PM15-1986本人核实际assigned/冻结基线、shared两checkout clean/固定HE
 | Go1.25.0 本机标准库 | archive/zip/writer.go NewWriter/Create/CreateHeader/Close全文 | 原UTF8字节顺序entry、成功Close后发布；不引第三方归档、密码或持久库 |
 | Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | main/run.go executeRun/startXray；outbound默认handler；TLS verifyPeerCert/GetTLSConfig | 解出的完整原native直接config-test/run/marker，leaf pin和正常CA/SNI按原语义；不改Core或文件迁就 |
 
-原raw/Base64/native的有效比较和已交矩阵按未改版本复用。新ZIP内层保三格式原字节，native pin与官方HY2 URI CA界分别保持；Worker也读适用全文并记录自己的commit/hash/采用拒绝。PM后续在本人assigned新私有输入亲跑同一已交runner，源码实读、Worker执行和PM亲验分别取证。
+原raw/Base64/native的有效比较和已交矩阵按未改版本复用。新ZIP内层保三格式原字节，native pin与官方HY2 URI CA界分别保持；Worker也读适用全文并记录自己的commit/hash/采用拒绝。PM已在本人assigned新私有输入亲跑同一已交runner，实际exit0、两原文件hash不变、原source/stat成员对应、export零写与独立poll写/端口退出已核；源码实读、Worker执行和PM亲验分别取证。
 
 ## 单连接 Xray 客户端 JSON #1984
 
