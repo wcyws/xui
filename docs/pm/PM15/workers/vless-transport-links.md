@@ -80,7 +80,7 @@ XHTTP 正例 effective extra 用非默认 `sessionIDPlacement=header, sessionIDK
 
 Worker 首次 scope/真实 HTTP/Clients/consumer 集成后报 capability checkpoint 并继续，不等审批。交完整 fixed-head、必要测试、原始 literal/响应/Blob/生成配置/marker/trace/version/log 和可运行命令，任务文件记录实测范围/限制，给 PM single-writer 文档精确位置。
 
-PM 独立读全部 product diff、literal 输入与 runner，集成 Worker 连续提交后在自己 assigned 的全新 `.local/vless-transport-links-1980/pm-proof-*` root 亲跑正常 Clients → same artifact → 原 v2rayN 完整生成 → Xray → 三个 marker；核 extra 优先级、local tuning、TrimEx/unsupported 和 final patch 的关键证据，并检查足够的相关回归。原 #1978/其他 accepted 矩阵不重跑。
+PM 独立读全部 product diff、literal 输入与 runner，集成 Worker 连续提交后在自己 assigned 的全新短 `.local/vless-transport-links-1980/p2` root 亲跑正常 Clients → same artifact → 原 v2rayN 完整生成 → Xray → 三个 marker；核 extra 优先级、local tuning、TrimEx/unsupported 和 final patch 的关键证据，并检查足够的相关回归。root 保持短路径以满足 Linux UDS 长度限制，重跑用尚未存在的 p3/p4。原 #1978/其他 accepted 矩阵不重跑。
 
 Worker 完整交付后 `delivered` 并立即自然 final，不等 PM 许可。PM 完成上述独立判断/亲验、必要 current/原文/catalog 同 PR、唯一产品 PR 合并、Issue 关闭、Worker 最新自然 completed/error=null 与无在途写入/待消费续跑输入的 accept/final-close、精确 Git/最小材料保全后才 `delivered` 并立即简短自然 final；PM 自身 clean tree/branch 留 Supervisor。整个目标尚未完成只 report status/checkpoint/decision，不用 delivered 表示提交/运行准备/解析成功。
 
@@ -131,4 +131,18 @@ Go 导出/HTTP 包检查、三行 Blob/原失效机制组件检查、TypeScript 
 
 ### 交回 PM 单写验收位置
 
-本任务冻结合同不改；交回后 PM 接单写本实际证据段的独立亲验/最终验收/PR/lifecycle。PM current 待准确更新的位置：PM15 README116/128、PLAN3、REFERENCE_NOTES11/13 的待验证措辞；PM16 README336 的静态 consumer能力说明；STATUS9/静态导出能力行的当前证明状态。catalog 四行已声明冻结范围，验收时按实际结果核 Minimal verification 与当前索引，不扩大 owner/534/调用边。原 static-links85 已链接本题，保持原 accepted 范围；用户要求/原文及其余 PM 单写来源按原 assignment 同产品 PR 收口。首次 checkpoint 的终态误报已更正；按 DELIVERY 的准确交回规则，Worker 停止新增实质判断，安全交回既有完整产品与运行事实，以 decision 提交原 PM 接续验收，不以 delivered 越过该交回安排。PM 独立亲验和唯一产品 PR/Issue/Role/Git 收口尚待 PM，Worker 结果不代替 acceptance。
+交回后 PM 接单写本实际证据段的独立亲验/最终验收/PR/lifecycle。首次 checkpoint 的终态误报已更正；原 Worker 按 DELIVERY 停止新增实质判断，以 decision974 安全交回既有完整产品与运行事实。PM fresh 核原 turn 的自然 final、completed/error=null、空队列与无在途运行后，安排同一 Worker Role 的唯一继任核原包、换绑/归档并完成剩余最终交付记录；原 decision 不改称 delivered。创建及接管回执见本题 `worker-successor-request.json`、`worker-successor-result.json`、`worker-old-natural-return.json` 和继任 `successor-startup.json`；不新派实现、不重跑已验成果，永久 owner 与唯一产品 branch/PR 保持。
+
+### PM 独立亲验与同 PR 文档
+
+PM15-1980 本人先读全部七路径产品 diff、独立 literal 与真实 provider/consumer/runner，再集成四实现提交为 clean 产品 head **`99b53373a2905fb1cefaa101b9bb8835e1326bd9`**。第一次候选运行在正常 Push 前被 overlay 中重复 import 阻断，保留原 exit1 日志；原 Worker 修正仅 proof overlay 后，PM 在全新短 root `.local/vless-transport-links-1980/p2` 重新完整运行，**runner 退出0**。这次使用自己的 SDK/固定原 ServiceLib、Xray 与依赖环境；ServiceLib 的209个原文件在运行前后与固定归档 hash 全部相同，不修改客户端。
+
+真实正常 Push 的 Task **`9996d8f207eb15a541f7294e98127fd3`** succeeded/applied，revision/runningRevision **`35533d23e267e5258bb10a87560f43b5`**，draft version3。PM 只读 SQLite 核同一 Client–Node 一个持久 Binding 的三个 InboundIDs、原 UUID、当前 applied 指针/原 Frozen、compiled JSON/config 与实际 active Core 配置相同；WS typed23079 经 raw patch 后 final/URI/原生成23080。
+
+同一次正常 Clients POST 的 preview、响应 artifact 与实际下载 Blob 逐字节一致：**1385 bytes、三行、末 LF、无 BOM、SHA256 `5887fba1c2bc38103d4662c93b193df3de79f13e9e93da1944f259cb1ca0f452`**。三行分别经固定原 Resolve → InitApp/真实 Config → ContextBuilder.Build → Generator → Xray，实际收到 `xui-vless-transport-proof-1980-ws`、`xui-vless-transport-proof-1980-grpc`、`xui-vless-transport-proof-1980-xhttp`。独立检查三生成配置及 marker 服务端 URL/body，核 XHTTP 外层 host/path/packet-up 覆盖 extra 的不同 basic 值、extra 非默认 session/seq/padding 胜过被遮蔽外层、gRPC 原客户端本地60/20/false/0与server9/4/true/12345不同仍连接。
+
+PM 的相关 Go renderer/provider/HTTP 与原 TLS helper 回归、三行 artifact/UI 失效机制检查和正常 TypeScript/嵌入 SPA build 通过；未重跑 #1978 accepted 矩阵。实际三次 export 请求的 HTTP goroutine 与 export 调用栈行写均 **0**，原 production poll 独立 **2** 次行写，总追踪10写；poll 没停。最终日志/trace在 runner 退出后读取，十个冻结端口均 bind 核释放。
+
+原始结果在 PM `p2/` 和 `p2.log`；PM 的独立只读核验 `p2-pm-independent-verification.json`、产品审查 `pm-candidate-review.json`、原文件 hash `pm-original-consumer-files.json` 与能力短包 `pm-capability-evidence.json` 指向实际来源。消费者解析/TrimEx/int64 characterization 单独保留在 `pm-consumer-contract-verification.json`，不冒称连接证明。私有 CA 通过独立 `SSL_CERT_FILE=p2/proof-ca.crt` 信任，URI/pin 不替代该信任；私有 proot/canonical unit/native service bridge 的隔离限制保持，不称宿主 systemd/Bootstrap 证明。
+
+PM15 current/Reference、PM16 current/API、STATUS 静态能力/主链缺口、ARCHITECTURE 单生成链、DELIVERY_STAGES 原位同步本实际结果；catalog 源/镜像只改授权四行字段，仍为534 Function，owner/points/签名/DTO/调用边保持。原用户两句自动恢复原文无损保全并由 USER_REQUIREMENTS/archive 索引，原 static-links 保留共享合同与 accepted 证明、只更新能力指向和历史暂停界。文档按 DELIVERY 完整适用正文→原位整理→最终全文核对，STATUS 全部指定保全段逐字不变。产品 merge、Issue、Worker delivered/accept/归档、最小材料与准确 Git 资源终态统一记入[唯一 Issue1980](https://github.com/wcyws/xui/issues/1980)；能力证明与生命周期分别取证。

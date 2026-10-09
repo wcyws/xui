@@ -73,7 +73,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `updateClient(clientID,patch)` / Clients independent identity editor | `PATCH /api/v1/clients/{encodeURIComponent(clientID)}`, exact optional name/email/vless_uuid/hy2_auth | `{client: original eight fields, affected_node_ids: all actual Binding node IDs including disabled}`; central save and explicit Push separate |
 | `deleteClient(clientID)` / Clients current identity confirmation | Bodyless `DELETE /api/v1/clients/{encodeURIComponent(clientID)}`; path is the only target | `{client_id, affected_node_ids}` from committed identity/all-Binding deletion, including disabled, sorted IDs or `[]`; missing 404, failed transaction retains both tables; historical data retained |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
-| `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw/single-Node selection with explicit advertised/TLS | Same-result rows/provenance/typed reasons and raw artifact, or null artifact; [complete #1978 contract](../PM15/workers/static-links.md) |
+| `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw/single-Node selection with explicit advertised/TLS | Same-result rows/provenance/typed reasons and raw artifact, or null artifact; [shared source/DTO contract](../PM15/workers/static-links.md), [VLESS RAW/WS/gRPC/XHTTP subset and proof](../PM15/workers/vless-transport-links.md) |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
@@ -198,7 +198,11 @@ Bindings and B quota/expiry/contributions/synchronization remain outside this su
 
 ## Two P0 raw static links
 
-The [#1978 contract and independent proof](../PM15/workers/static-links.md) defines the connected static export:
+The [shared source/DTO/identity contract](../PM15/workers/static-links.md) defines the connected static export;
+[#1980](../PM15/workers/vless-transport-links.md) adds VLESS WS/gRPC/XHTTP to the existing RAW subset.
+Transport fields come from the final patched compiled member. XHTTP effective extra replaces outer advanced fields,
+then outer host/path/mode takes priority. Client TrimEx changes and parameters outside the declared subset yield precise unsupported;
+gRPC local tuning comes from real client Config and need not equal server tuning.
 Clients uses the selected real Client/Node's persisted Binding InboundIDs, including
 IDs missing from the current Draft view. Unsaved Binding checkboxes and identity
 inputs do not become export selections or credentials. Users enter each advertised
@@ -221,7 +225,7 @@ advertised/TLS changes or identity/Binding Save invalidate the old artifact;
 request tokens isolate late responses. Mock/unavailable providers report honest
 unavailable for this method. Fixed consumer versions, literal inputs, normal
 embedded-SPA/SQLite/Push and same-file marker proof are recorded in the task;
-PM independently verified that exact Blob file through original v2rayN Resolve/real Config/ContextBuilder and pinned Xray, and official HY2 Config/client, to a real marker. Export writes were zero with independent production polling writes observed.
+PM independently verified the three VLESS transport lines from the same Blob through original v2rayN Resolve/InitApp/real Config/ContextBuilder/Generator and pinned Xray to real markers. The fixture supplies private CA trust separately via SSL_CERT_FILE; the URI alone does not establish that trust. Original RAW and official HY2 Config/client proofs remain in #1978; export writes were zero with independent production polling writes observed.
 Official HY2 with a private CA requires extra client trust; URI pin does not
 replace normal CA/SNI verification. Base64/client JSON/all clients remain planned.
 
