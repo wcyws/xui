@@ -101,7 +101,7 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
-[#1988六类保存出站模板](../pm/PM15/workers/outbound-templates.md)已接同一生成链并由PM独立新p2正常Controller/SQLite/SPA/原Save/新进程重开Compile亲验：保存source GetTx→独立typed当前snapshot/version→原templates payload，显式同tx读取当前template/target→原C13-F01深副本→copyDraftTx/原Patch只追加一个Outbounds→原SaveTx/version+1。普通模板预览仅安全metadata/命名环境，完整值与原上游认证仍在typed快照；版本变动/删除定义不回写实例。原3006/create_templates SQL身份保持，不新增身份/账本或第二生成来源，不自动Push/路由/Freedom。原GET Draft独立初始化与snapshot/local/saved/Compile/run各有边界，原目标表单继续消费。
+原[#1988六类outbound模板](../pm/PM15/workers/outbound-templates.md)已接保存source GetTx→独立typed当前snapshot/version→原templates payload，同tx读取当前template/target→C13-F01深副本→copyDraftTx/原Patch仅Outbounds追加→SaveTx/version+1，原独立SPA/SQLite/Save-重开Compile证明复用。[#1990两P0inbound模板](../pm/PM15/workers/inbound-templates.md)冻结同一仓储/API链新增inbound schema：source.GetTx只配置、不读成员，实例同tx读current template/target与全部target Binding只读占用集合，newID避disabled/悬空，C12-F01深副本加明确dialer映射→原Patch仅完整Inbounds追加一个→SaveTx/version+1；新产品/PM亲验待完成。用户随后原Xray独立Save、原Clients关联已有GlobalClient，再原CompileFrozen投影真实UUID/HY2Auth/stat与明确路由；模板不写Binding/身份/账本。普通预览仅safe metadata/命名环境，完整秘密配置保typed快照，版本更新/删除定义不回写实例/后来关联。原五字段/3006 SQL/outbound carrier-wire保持，无第二生成来源/自动Push/路由/Freedom；原GET初始化与snapshot/local/saved/Compile/run边界继续披露。
 
 Web 表单只有一条保存/生成路径：C29-F04 当前 texts → C29-F05/F06/F07 明确局部编辑 → 原 editGroup/formsEditKey → Save/PATCH typed Document → 同库 CompileFrozen → BuildNodeIR → PM06 renderer/Compiler。编辑保留未改字段、presence 和精确数值；local 文本保真、typed 保存规范化及 renderer 省略/方向过滤是三个边界。Submit 只改 local，Save 才持久，Compile 只读保存内容，应用由显式 Push 完成。Web 不自拼最终 JSON，不保存第二份身份；输入/目标/pending/API 变化沿现失效机制隔离旧结果。
 

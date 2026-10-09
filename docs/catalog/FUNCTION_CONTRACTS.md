@@ -62,14 +62,14 @@
 |---|---|
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 显式依赖注入并注册模块；保留同一Node repository与共享SSH manager供正式命令构造生产调度。 同Node repo/SSH/Task repo组装Bootstrap service并注册node.bootstrap，与Push共用一个Dispatcher。 本次只装配 source reader/Node observation/B-A getter/纯原因与 export，不执行导出或策略。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988只组装同库TemplateRepo/Service与六template capability，不执行CRUD/实例化。 |
-| Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler 本列表服务复用同DB的现clientRepository。 本题ClientUpdater复用同一transactor/clientRepository。 本题ClientDeleter复用同一transactor/clientRepository。 #1852 ClientUnassigner复用原同库clientRepository，仅DeleteBinding seam。 #1965以现同DB/transactor/draftRepository构造OutboundCopier，无Client writer依赖。 本次 source/observation/资格/A 与纯原因/export 复用同库原 repos/transactor/PreviewService 和共享 SSH。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988同caller DB/transactor/DraftRepo与新TemplateRepo构造唯一TemplateService。 |
-| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 同一Node repository/HostKeyProvider/共享SSH manager注入PM02 HostKeyConfirmer；SSH tester绑定fresh测试准备。 同一Task repo/registry/runner/Dispatcher装配ClientResetService与Services.ClientTrafficResetter，exact client.traffic.reset注册。 Services.ClientUpdater真实注入。 Services.ClientDeleter真实注入。 Services.DraftDiffer真实同库注入。 Services.RevisionLister/DraftResetter由现draftRepository与同一个patchService注入。 Services.ClientUnassigner真实注入。 Services.RealityKeyPairGenerator直接绑定security.GenerateRealityKeyPair，构建仅注入。 Services.RealityShortIDGenerator直接绑定既有security.GenerateRealityShortID，构建仅注入。 同DB/transactor注入Services.InboundCopier。 #1965 Services.OutboundCopier真实同库注入。 注入同源 static exporter 与 subscriptions/export thin handler，无新增 DB/Dispatcher。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988注入六template handlers使用同一TemplateService。 |
+| Responsibility | 显式依赖注入并注册模块；保留同一Node repository与共享SSH manager供正式命令构造生产调度。 同Node repo/SSH/Task repo组装Bootstrap service并注册node.bootstrap，与Push共用一个Dispatcher。 本次只装配 source reader/Node observation/B-A getter/纯原因与 export，不执行导出或策略。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988只组装同库TemplateRepo/Service与六template capability，不执行CRUD/实例化。 #1990仅原同DB reader装配，不执行业务，不增加constructor直接业务调用边。 |
+| Input | 已迁移 caller-owned DB、SecretCodec、SPA handler、HTTPServer；NodePollingScheduler/summary reader 可选；正式命令用同 DB 绑定生产 scheduler 本列表服务复用同DB的现clientRepository。 本题ClientUpdater复用同一transactor/clientRepository。 本题ClientDeleter复用同一transactor/clientRepository。 #1852 ClientUnassigner复用原同库clientRepository，仅DeleteBinding seam。 #1965以现同DB/transactor/draftRepository构造OutboundCopier，无Client writer依赖。 本次 source/observation/资格/A 与纯原因/export 复用同库原 repos/transactor/PreviewService 和共享 SSH。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988同caller DB/transactor/DraftRepo与新TemplateRepo构造唯一TemplateService。 #1990复用原同库clientRepository的ListBindingsByNodeTx，只读reader明确注入原TemplateService。 |
+| Output | *Controller；同DB/transactor Draft/Client/revision/A/B、真实NodePusher与node.push registry/runner/Dispatcher、原Node repository和共享SSH manager。 #1801同DB ClientAssigner构造并注入Services。 同一Node repository/HostKeyProvider/共享SSH manager注入PM02 HostKeyConfirmer；SSH tester绑定fresh测试准备。 同一Task repo/registry/runner/Dispatcher装配ClientResetService与Services.ClientTrafficResetter，exact client.traffic.reset注册。 Services.ClientUpdater真实注入。 Services.ClientDeleter真实注入。 Services.DraftDiffer真实同库注入。 Services.RevisionLister/DraftResetter由现draftRepository与同一个patchService注入。 Services.ClientUnassigner真实注入。 Services.RealityKeyPairGenerator直接绑定security.GenerateRealityKeyPair，构建仅注入。 Services.RealityShortIDGenerator直接绑定既有security.GenerateRealityShortID，构建仅注入。 同DB/transactor注入Services.InboundCopier。 #1965 Services.OutboundCopier真实同库注入。 注入同源 static exporter 与 subscriptions/export thin handler，无新增 DB/Dispatcher。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988注入六template handlers使用同一TemplateService。 #1990原TemplateService六route/51计数新增inbound branch，仅BindingReader seam，无writer/new resource。 |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C06-F02;C09-F12;C23-F08;C23-F04;C23-F06;C09-F02;C09-F03;C10-F07;C10-F11;C10-F09;C09-F06 |
-| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 #1825在现clientRepository上构造NewClientListReader并注入Services.ClientListReader，只组装纯读列表，无新DB/迁移/资源或后台消费者。 #1829以同库Client/Contribution repositories、现F12和原TaskCreator/store/Dispatcher构造reset域；F12同一无状态实例供策略setter与reset，不启动第二Dispatcher或后台消费者。 本次同NodeRepo/SSH/Task registry/单Dispatcher注入NodeTrafficReader及NodeResetService。 本题NewClientUpdater(transactor,clientRepository)注入Services.ClientUpdater；不新建DB/资源/Dispatcher，不启动消费者。 本题NewClientDeleter(transactor,clientRepository)注入Services.ClientDeleter；只组装，无新DB/资源/Dispatcher或自动删除consumer。 #1837复用现previewService/draftRepository构造NewDiffService并注入DraftDiffer；只组装纯读能力，无新DB/资源/Dispatcher/自动执行。 本能力复用原draftRepository及单一PatchService，构造NewRevisionListService/NewResetService并注入Services；只组装，无新DB/迁移/资源/Dispatcher/后台消费者。 #1852 NewClientUnassigner(clientRepository)注入Services；只装配原DB，不开资源/新Dispatcher或自动consumer。 #1892注入无状态RealityKeyPairGenerator函数，不在BuildController执行生成，无新DB/资源/Dispatcher/消费者；原生命周期保持。 #1896注入无状态ShortID函数，不执行生成，不新建DB/资源/Dispatcher或consumer；原生命周期保持。 #1962用现draftRepository/clientRepository/transactor构造templates.NewInboundCopier，只组装，无新DB/资源/后台消费者。 #1965 templates.NewOutboundCopier复用现transactor/draftRepository，只注入，不执行Copy/开新资源/消费者，原生命周期保持。 同 DB 原 Draft/Client/revision 与 PreviewService 构造 applied reader，现 Node/SSH 构造 observation，原 B/A getter 与纯原因供 exporter；只注入不读取/执行，不打开资源或启动新 consumer，不把 constructor 注入写成业务直接调用边。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988同DB/transactor/DraftRepo+TemplateRepo组装TemplateService，仅注入，不打开/迁移资源、执行template业务、注册新Dispatcher或消费者；constructor Calls不伪记业务直调。 |
+| State / side effect | 复用现有DB/transactor、Draft/Client repositories构造drafts.GetService（注入clients.NewNodeClientListReader）、PatchService、PreviewService与ValidationService并注入Services；保留现Node repository与owned SSH manager。正式runController在BuildController后用同一已迁移DB的现F11 repository构造并注入生产C22-F01/F02；BuildController不打开/迁移/关闭资源或启动消费者；非关键polling/telemetry缺失不阻塞HTTP/API/SPA。 #1789复用PreviewService与同DB repositories构造生产Push Service，注册node.push handler并注入Services.NodePusher；这里只组装，进程执行由StartController启动。 #1801用现clientRepository构造clients.NewClientAssigner并注入Services.ClientAssigner，不新建DB/迁移或旁路writer。 本题NewProductionNodePollingScheduler同caller DB组合原贡献repo、B/Binding reader、共享SSH和F11→F12coordinator；BuildController资源/启动责任及非关键polling边界不改。 BuildController在原同一已迁移DB/Node和Client repositories/共享SSH manager装配PM10策略服务、现F12与独立A sender；HTTP能力不依赖optional polling可用。现polling结构/时序不变，无新队列或后台worker。 本目标仅用现Node repository/provider及唯一SSH manager的uncached观察/CloseConnection组装显式host-key确认并注入Services；不打开新DB、不增pool/Dispatcher、不启动自动重试或确认后的SSH/Bootstrap。资源生命周期与所有既有业务装配保持。 #1825在现clientRepository上构造NewClientListReader并注入Services.ClientListReader，只组装纯读列表，无新DB/迁移/资源或后台消费者。 #1829以同库Client/Contribution repositories、现F12和原TaskCreator/store/Dispatcher构造reset域；F12同一无状态实例供策略setter与reset，不启动第二Dispatcher或后台消费者。 本次同NodeRepo/SSH/Task registry/单Dispatcher注入NodeTrafficReader及NodeResetService。 本题NewClientUpdater(transactor,clientRepository)注入Services.ClientUpdater；不新建DB/资源/Dispatcher，不启动消费者。 本题NewClientDeleter(transactor,clientRepository)注入Services.ClientDeleter；只组装，无新DB/资源/Dispatcher或自动删除consumer。 #1837复用现previewService/draftRepository构造NewDiffService并注入DraftDiffer；只组装纯读能力，无新DB/资源/Dispatcher/自动执行。 本能力复用原draftRepository及单一PatchService，构造NewRevisionListService/NewResetService并注入Services；只组装，无新DB/迁移/资源/Dispatcher/后台消费者。 #1852 NewClientUnassigner(clientRepository)注入Services；只装配原DB，不开资源/新Dispatcher或自动consumer。 #1892注入无状态RealityKeyPairGenerator函数，不在BuildController执行生成，无新DB/资源/Dispatcher/消费者；原生命周期保持。 #1896注入无状态ShortID函数，不执行生成，不新建DB/资源/Dispatcher或consumer；原生命周期保持。 #1962用现draftRepository/clientRepository/transactor构造templates.NewInboundCopier，只组装，无新DB/资源/后台消费者。 #1965 templates.NewOutboundCopier复用现transactor/draftRepository，只注入，不执行Copy/开新资源/消费者，原生命周期保持。 同 DB 原 Draft/Client/revision 与 PreviewService 构造 applied reader，现 Node/SSH 构造 observation，原 B/A getter 与纯原因供 exporter；只注入不读取/执行，不打开资源或启动新 consumer，不把 constructor 注入写成业务直接调用边。 #1986已用同一export.NewService实例同时注入Services.StaticExporter/AllClientsExporter，原同DB/repos/source与共享SSH不变，同实例/实际路由及PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP原文件消费已通过。 #1988同DB/transactor/DraftRepo+TemplateRepo组装TemplateService，仅注入，不打开/迁移资源、执行template业务、注册新Dispatcher或消费者；constructor Calls不伪记业务直调。 #1990 NewService(transactor,draftRepository,templateRepository,clientRepository)只注入ListBindingsByNodeTx只读集合，旧outbound/CRUD不新增reader gate。原3006 SQL/五字段仓储/六route与DB/Dispatcher/consumer生命周期保持，constructor Calls原样。 |
 | Result / debug | APP_BUILD_COMPONENT；显式注入且禁止隐藏全局单例 |
-| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 列表最小同DB HTTP创建/读取/重开与嵌入SPA consumer见PM04 #1825任务。 正常嵌入SPA/HTTP/SQLite新增链已亲验通过，见[PM04 #1825独立验收](../pm/PM04/workers/client-list-workspace.md#pm独立验收与交付)。 #1829原composition/单Dispatcher/HTTP/真实Core与嵌入SPA及cancel-drain/recovery验证见 docs/pm/PM10/workers/client-b-reset.md。 本题真实SQLite事务/冲突/关联读取与commit失败回滚/重开、HTTP精确PATCH及页面consumer；PM固定head生产证明见 docs/pm/PM04/workers/client-identity-update.md#pm独立验收与交付。 本题最小同库原子删除/完整disabled节点范围/历史保全/实际SQL失败回滚、原Get/List/重开及原Compiler/显式Push与嵌入SPA证明见 docs/pm/PM04/workers/client-delete-workspace.md。 #1837同库真实Diff与嵌入SPA来源/两层变更/关键失败及pure-read见PM17 task。 本次精确双Node/其他Client、disabled/空Binding、错复合键/缺失、真实SQLite失败保全及同库重开；原Compiler与正常Controller嵌入SPA/原显式Push双官方Core证明见 docs/pm/PM04/workers/client-unassign-workspace.md#pm独立验收与交付。 #1892新增无输入真实生成HTTP/生产函数注入与表单配对应用最小证明见 docs/pm/PM06/workers/reality-keypair-form.md。 PM06已独立在ef435760亲跑新增正常embedded SPA/14migrations/SQLite真实生成两key编辑→原Save/同DB新进程新页面重开/Compile→原网页一条显式Push/官方Core对应API公钥新连接marker和不匹配公钥拒绝；生成/local/Save/Compile零隐式应用，新失败/取消/手改/NodeAPI/pending/text迟到隔离通过。精确证据和披露边界见 docs/pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付。 #1896 PM独立fixed产品正常embedded SPA/14migrations/新SQLite真实生成与取消→原Submit/Save→同DB新进程新页面重开/Compile通过；生成/取消/Submit零写、Save仅Draft、Compile纯读，列表/客户端其他编辑及身份Binding/A-B/history/Task/applied保持。新增Result/失败/取消/迟到隔离定向检查通过，provider/renderer/Push未改而复用#1889应用证明。精确新证明与polling预备无效SSH key/零Node连接限制见 docs/pm/PM06/workers/reality-shortid-form.md#pm-独立验收与交付。 本题最小正常embedded SPA/SQLite六Copy、原控件/独立Save、同DB-key新Controller-browser/完整Compile与显式路由、引用冲突/SaveTx失败的PM独立证明见 docs/pm/PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付；不重验旧表单/协议/Core网络矩阵。 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 #1986已验证同实例实际all-clients路由、normal Controller/SQLite/嵌入SPA同ZIP及解出原文件消费；PM独立新p2见 docs/pm/PM15/workers/all-clients-export.md。 #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | 生产双Node关键路径与PM固定head独立验收见[唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)；Controller同库默认polling、真实SSH/CLI/UDS、独立NodeDB/Agent/官方Core/Stats/F05与新连接。服务管理命令隔离真实Core，非宿主systemd/Bootstrap；不重跑历史完整矩阵。 Bootstrap HTTP202→真实SQLite/Dispatcher→unknown及恢复不重放定向验证见PM03任务。 列表最小同DB HTTP创建/读取/重开与嵌入SPA consumer见PM04 #1825任务。 正常嵌入SPA/HTTP/SQLite新增链已亲验通过，见[PM04 #1825独立验收](../pm/PM04/workers/client-list-workspace.md#pm独立验收与交付)。 #1829原composition/单Dispatcher/HTTP/真实Core与嵌入SPA及cancel-drain/recovery验证见 docs/pm/PM10/workers/client-b-reset.md。 本题真实SQLite事务/冲突/关联读取与commit失败回滚/重开、HTTP精确PATCH及页面consumer；PM固定head生产证明见 docs/pm/PM04/workers/client-identity-update.md#pm独立验收与交付。 本题最小同库原子删除/完整disabled节点范围/历史保全/实际SQL失败回滚、原Get/List/重开及原Compiler/显式Push与嵌入SPA证明见 docs/pm/PM04/workers/client-delete-workspace.md。 #1837同库真实Diff与嵌入SPA来源/两层变更/关键失败及pure-read见PM17 task。 本次精确双Node/其他Client、disabled/空Binding、错复合键/缺失、真实SQLite失败保全及同库重开；原Compiler与正常Controller嵌入SPA/原显式Push双官方Core证明见 docs/pm/PM04/workers/client-unassign-workspace.md#pm独立验收与交付。 #1892新增无输入真实生成HTTP/生产函数注入与表单配对应用最小证明见 docs/pm/PM06/workers/reality-keypair-form.md。 PM06已独立在ef435760亲跑新增正常embedded SPA/14migrations/SQLite真实生成两key编辑→原Save/同DB新进程新页面重开/Compile→原网页一条显式Push/官方Core对应API公钥新连接marker和不匹配公钥拒绝；生成/local/Save/Compile零隐式应用，新失败/取消/手改/NodeAPI/pending/text迟到隔离通过。精确证据和披露边界见 docs/pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付。 #1896 PM独立fixed产品正常embedded SPA/14migrations/新SQLite真实生成与取消→原Submit/Save→同DB新进程新页面重开/Compile通过；生成/取消/Submit零写、Save仅Draft、Compile纯读，列表/客户端其他编辑及身份Binding/A-B/history/Task/applied保持。新增Result/失败/取消/迟到隔离定向检查通过，provider/renderer/Push未改而复用#1889应用证明。精确新证明与polling预备无效SSH key/零Node连接限制见 docs/pm/PM06/workers/reality-shortid-form.md#pm-独立验收与交付。 本题最小正常embedded SPA/SQLite六Copy、原控件/独立Save、同DB-key新Controller-browser/完整Compile与显式路由、引用冲突/SaveTx失败的PM独立证明见 docs/pm/PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付；不重验旧表单/协议/Core网络矩阵。 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 #1986已验证同实例实际all-clients路由、normal Controller/SQLite/嵌入SPA同ZIP及解出原文件消费；PM独立新p2见 docs/pm/PM15/workers/all-clients-export.md。 #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | cmd/xpanel-controller; internal/controller/app;internal/controller/app/controller.go;internal/controller/app/controller_test.go;internal/controller/app/outbound_copy_integration_test.go;internal/controller/app/outbound_template_integration_test.go |
 | Implementation paths | cmd/xpanel-controller; internal/controller/app;internal/controller/app/controller.go;internal/controller/app/controller_test.go;internal/controller/app/outbound_copy_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
@@ -423,9 +423,9 @@
 | Responsibility | 查询节点客户端绑定。 |
 | Input | node_id；Tx 入口显式接收 caller-owned *sql.Tx |
 | Output | []NodeClientBinding：client_id ASC，含 disabled，空 slice 非 nil，失败 nil |
-| Caller / actor | C09-F08;C10-F06;C10-F05;C08-F06 |
+| Caller / actor | C09-F08;C10-F06;C10-F05;C08-F06;C08-F04 |
 | Calls | — |
-| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 #1962 F06同tx读取源/目标全部Binding含disabled；作为完整成员及ID占用依据。 |
+| State / side effect | 原 Get/List 直接读 DB；Tx 入口只读传入 tx，不自开/结束事务。PM17/C10-F06 已在 #1263/#1264 实现同一短事务消费；错误零值/无 partial、原排序/NotFound/cause 不变。 #1962 F06同tx读取源/目标全部Binding含disabled；作为完整成员及ID占用依据。 #1990 C08-F04同caller-owned tx只读全部target Binding InboundIDs占用集合含disabled/悬空/重复，防新ID激活原关联；不读source成员/改变Enabled或调用writer，原顺序/错误/cause保持。 |
 | Result / debug | BINDING_REPO_LIST_NODE |
 | Minimal verification | 真实 SQLite 单连接未提交 node/binding/credential/stat 读取及原直接读链兼容；见 PM04 workers/c01-f12-f18-tx-read.md。 |
 
@@ -2031,14 +2031,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
-| Responsibility | 六类保存出站模板Create薄HTTP适配，领域副作用交C08-F01。 |
-| Input | type=outbound/name/source_node_id/source_outbound_id四required non-null string；name/source IDs非空，明确保存源 |
-| Output | HTTP200 common envelope data=安全TemplateView{id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at/references/environment}；无payload/完整outbound/secret；失败无data/原request_id |
+| Responsibility | 保存配置模板Create薄HTTP适配：保六outbound，新增两P0inbound；副作用归C08-F01，原route/common/request_id不改。 |
+| Input | 两个严格四string arm：type=outbound/name/source_node_id/source_outbound_id（原wire保持）或type=inbound/name/source_node_id/source_inbound_id；required/non-null，name/source IDs非空无trim，mixed/unknown拒绝；只明确保存值GetTx |
+| Output | HTTP200 common data=安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md；失败无data/原request_id |
 | Caller / actor | C02-F01;C29-F09 |
 | Calls | C08-F01;C02-F02;C02-F03 |
-| State / side effect | common单对象/1MiB解码；required/null/未知字段为INVALID_ARGUMENT，顶层null同missing，非对象/坏JSON/字段类型为API_BAD_JSON；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 |
+| State / side effect | 原DecodeJSON只一个对象/1MiB；type/scope严格互斥arm，required/null/unknown/mixed/空或port范围400 INVALID_ARGUMENT，非对象/坏JSON/字段类型（含port小数或string）400 API_BAD_JSON。缺保存source/target/template/inbound/dialer映射404，default缺ID沿#1962为400，歧义/引用条件400，tag/非零port冲突409，seam缺503，SQL/internal500 safe message、无data；domain+writer原cause/request_id保留。原outbound四字段wire/response不扩，成功只真实metadata或saved result，不dumpsecret/no retry，完整合同见docs/pm/PM15/workers/inbound-templates.md |
 | Result / debug | 无新增API_TEMPLATE事件；common envelope/request_id，Handle保留domain与writer原cause；无payload/凭据日志 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/httpapi/templates/templates.go;internal/controller/httpapi/templates/templates_test.go;internal/controller/httpapi/router.go;internal/controller/httpapi/router_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -2049,14 +2049,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
-| Responsibility | 六类保存出站模板Update薄HTTP适配，领域副作用交C08-F02。 |
-| Input | path template_id；type=outbound/name/source_node_id/source_outbound_id四required non-null string；name/source IDs非空，明确保存源 |
-| Output | HTTP200 common envelope data=安全TemplateView{id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at/references/environment}；无payload/完整outbound/secret；失败无data/原request_id |
+| Responsibility | 保存配置模板Update薄HTTP适配：保六outbound，新增两P0inbound；副作用归C08-F02，原route/common/request_id不改。 |
+| Input | path template_id；两个严格四string arm：type=outbound/name/source_node_id/source_outbound_id（原wire保持）或type=inbound/name/source_node_id/source_inbound_id；required/non-null，name/source IDs非空无trim，mixed/unknown拒绝；只明确保存值GetTx |
+| Output | HTTP200 common data=安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md；失败无data/原request_id |
 | Caller / actor | C02-F01;C29-F09 |
 | Calls | C08-F02;C02-F02;C02-F03 |
-| State / side effect | common单对象/1MiB解码；required/null/未知字段为INVALID_ARGUMENT，顶层null同missing，非对象/坏JSON/字段类型为API_BAD_JSON；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 |
+| State / side effect | 原DecodeJSON只一个对象/1MiB；type/scope严格互斥arm，required/null/unknown/mixed/空或port范围400 INVALID_ARGUMENT，非对象/坏JSON/字段类型（含port小数或string）400 API_BAD_JSON。缺保存source/target/template/inbound/dialer映射404，default缺ID沿#1962为400，歧义/引用条件400，tag/非零port冲突409，seam缺503，SQL/internal500 safe message、无data；domain+writer原cause/request_id保留。原outbound四字段wire/response不扩，成功只真实metadata或saved result，不dumpsecret/no retry，完整合同见docs/pm/PM15/workers/inbound-templates.md |
 | Result / debug | 无新增API_TEMPLATE事件；common envelope/request_id，Handle保留domain与writer原cause；无payload/凭据日志 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/httpapi/templates/templates.go;internal/controller/httpapi/templates/templates_test.go;internal/controller/httpapi/router.go;internal/controller/httpapi/router_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -2067,14 +2067,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
-| Responsibility | 六类保存出站模板Delete薄HTTP适配，领域副作用交C08-F03。 |
+| Responsibility | 保存配置模板Delete薄HTTP适配：保六outbound，新增两P0inbound；副作用归C08-F03，原route/common/request_id不改。 |
 | Input | path template_id；bodyless |
 | Output | HTTP200 common envelope data=DeleteReport{template_id}；失败无data/原request_id |
 | Caller / actor | C02-F01;C29-F09 |
 | Calls | C08-F03;C02-F03 |
-| State / side effect | bodyless，不调用DecodeJSON/不读取query；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 |
+| State / side effect | bodyless，不调用DecodeJSON/不读取query；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 按actual type运送新inbound或原outbound safe view/删除定义，不读body/query，原wire/error保持；具体source/references互斥arm见docs/pm/PM15/workers/inbound-templates.md |
 | Result / debug | 无新增API_TEMPLATE事件；common envelope/request_id，Handle保留domain与writer原cause；无payload/凭据日志 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/httpapi/templates/templates.go;internal/controller/httpapi/templates/templates_test.go;internal/controller/httpapi/router.go;internal/controller/httpapi/router_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -2085,14 +2085,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
-| Responsibility | 六类保存出站模板Instantiate薄HTTP适配，领域副作用交C08-F04。 |
-| Input | path template_id；target_node_id/tag/dependency_outbound_id/dialer_proxy_outbound_id四required non-null string |
-| Output | HTTP200 common envelope data=InstantiateResult{template_id,template_version,outbound_id,draft}；失败无data/原request_id |
+| Responsibility | 保存配置模板Instantiate薄HTTP适配：保六outbound，新增两P0inbound；副作用归C08-F04，原route/common/request_id不改。 |
+| Input | path template_id；原outbound四required string target_node_id/tag/dependency_outbound_id/dialer_proxy_outbound_id，不加type；新inbound恰type=inbound/target_node_id/tag/port/default_outbound_id/dialer_proxy_outbound_id，port整数1..65535/default明确ID或空，dialer另选target唯一ID取唯一非空tag，源空则映射空；两arm互斥 |
+| Output | HTTP200 common data=按实际选中arm返回InstantiateResult{template_id,template_version,outbound_id,draft}（原outbound保持）或{template_id,template_version,inbound_id,draft}；真实保存Draft/事务实际template version，无另一ID/type；失败零result/cause；失败无data/原request_id |
 | Caller / actor | C02-F01;C29-F09 |
 | Calls | C08-F04;C02-F02;C02-F03 |
-| State / side effect | common单对象/1MiB解码；required/null/未知字段为INVALID_ARGUMENT，顶层null同missing，非对象/坏JSON/字段类型为API_BAD_JSON；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 |
+| State / side effect | 原DecodeJSON只一个对象/1MiB；type/scope严格互斥arm，required/null/unknown/mixed/空或port范围400 INVALID_ARGUMENT，非对象/坏JSON/字段类型（含port小数或string）400 API_BAD_JSON。缺保存source/target/template/inbound/dialer映射404，default缺ID沿#1962为400，歧义/引用条件400，tag/非零port冲突409，seam缺503，SQL/internal500 safe message、无data；domain+writer原cause/request_id保留。原outbound四字段wire/response不扩，成功只真实metadata或saved result，不dumpsecret/no retry，完整合同见docs/pm/PM15/workers/inbound-templates.md |
 | Result / debug | 无新增API_TEMPLATE事件；common envelope/request_id，Handle保留domain与writer原cause；无payload/凭据日志 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/httpapi/templates/templates.go;internal/controller/httpapi/templates/templates_test.go;internal/controller/httpapi/router.go;internal/controller/httpapi/router_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -2103,14 +2103,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
-| Responsibility | 六类保存出站模板List薄HTTP适配，领域副作用交C08-F10。 |
+| Responsibility | 保存配置模板List薄HTTP适配：保六outbound，新增两P0inbound；副作用归C08-F10，原route/common/request_id不改。 |
 | Input | bodyless，无filter/query |
-| Output | HTTP200 common envelope data=ID升序[]安全TemplateView，空[]；失败无data/原request_id |
+| Output | HTTP200 common data=ID升序混合两type安全TemplateView[]、空[]；失败无data/原request_id |
 | Caller / actor | C02-F01;C29-F09 |
 | Calls | C08-F10;C02-F03 |
-| State / side effect | bodyless，不调用DecodeJSON/不读取query；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 |
+| State / side effect | bodyless，不调用DecodeJSON/不读取query；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 按actual type运送新inbound或原outbound safe view/删除定义，不读body/query，原wire/error保持；具体source/references互斥arm见docs/pm/PM15/workers/inbound-templates.md |
 | Result / debug | 无新增API_TEMPLATE事件；common envelope/request_id，Handle保留domain与writer原cause；无payload/凭据日志 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/httpapi/templates/templates.go;internal/controller/httpapi/templates/templates_test.go;internal/controller/httpapi/router.go;internal/controller/httpapi/router_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -2121,14 +2121,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | transport / 3 |
-| Responsibility | 六类保存出站模板Get薄HTTP适配，领域副作用交C08-F11。 |
+| Responsibility | 保存配置模板Get薄HTTP适配：保六outbound，新增两P0inbound；副作用归C08-F11，原route/common/request_id不改。 |
 | Input | path template_id；bodyless |
-| Output | HTTP200 common envelope data=安全TemplateView{id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at/references/environment}；无payload/完整outbound/secret；失败无data/原request_id |
+| Output | HTTP200 common data=安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md；失败无data/原request_id |
 | Caller / actor | C02-F01;C29-F09 |
 | Calls | C08-F11;C02-F03 |
-| State / side effect | bodyless，不调用DecodeJSON/不读取query；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 |
+| State / side effect | bodyless，不调用DecodeJSON/不读取query；同common200/400/404/409/503/500与原request_id，不fake成功或重试；准确只运输安全metadata，Instantiate返回原已保存typed Draft但页面不dump，原source/身份/保存边界见唯一任务。 按actual type运送新inbound或原outbound safe view/删除定义，不读body/query，原wire/error保持；具体source/references互斥arm见docs/pm/PM15/workers/inbound-templates.md |
 | Result / debug | 无新增API_TEMPLATE事件；common envelope/request_id，Handle保留domain与writer原cause；无payload/凭据日志 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/httpapi/templates/templates.go;internal/controller/httpapi/templates/templates_test.go;internal/controller/httpapi/router.go;internal/controller/httpapi/router_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3116,14 +3116,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 从明确source保存Draft的唯一六类出站建立完整独立typed快照。 |
-| Input | type=outbound/name/source_node_id/source_outbound_id四required non-null string；name/source IDs非空，明确保存源 |
-| Output | 安全TemplateView{id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at/references/environment}；无payload/完整outbound/secret，version=1/新template ID |
+| Responsibility | 从明确已保存配置建立独立当前模板；六类outbound保持，新增VLESS/Hysteria2 inbound配置，不快照源成员/身份。 |
+| Input | 两个严格四string arm：type=outbound/name/source_node_id/source_outbound_id（原wire保持）或type=inbound/name/source_node_id/source_inbound_id；required/non-null，name/source IDs非空无trim，mixed/unknown拒绝；只明确保存值GetTx |
+| Output | 安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md；新template ID/current version1 |
 | Caller / actor | C02-F59 |
 | Calls | C01-F21;C01-F40;C01-F02 |
-| State / side effect | caller-owned一次WithTx：source.GetTx不初始化→schema xui-outbound-template/v1/type outbound/version1/source保存version-time→CreateTx/readback；完整原typed/opaque/数值/顺序/上游认证保留，只写模板行，source后变不追随。 |
+| State / side effect | 一次WithTx：source.GetTx→所选唯一outbound六类或inbound两P0→完整typed schema/source/version快照→CreateTx/readback/version1；原OutboundSnapshot/TemplateSource/carrier、五字段repo/3006 SQL不改，inbound新schema在原payload。不读source Binding/GlobalClient/本地编辑，不接payload/finalJSON/auth；无类型隐式转换/历史表/cache/CAS/第二真相/自动同步或实例回写。safe view只白名单/版本来源，完整秘密配置保值。 |
 | Result / debug | 无新增模板事件；普通预览隐藏秘密，原domain/cause及事务错误保留；实际保存、Compile和运行分开 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/templates/types.go;internal/controller/templates/doc.go;internal/controller/templates/service.go;internal/controller/templates/instantiate.go;internal/controller/app/outbound_template_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3134,14 +3134,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 明确重新取所选保存源形成新当前独立快照，更新名字和版本。 |
-| Input | template_id；type=outbound/name/source_node_id/source_outbound_id四required non-null string；name/source IDs非空，明确保存源 |
-| Output | 安全TemplateView{id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at/references/environment}；无payload/完整outbound/secret，当前version+1、created_at保持 |
+| Responsibility | 显式重新取同模板type的保存源形成新当前独立配置快照与名字/version；旧实例/后来关联不回写。 |
+| Input | template_id；两个严格四string arm：type=outbound/name/source_node_id/source_outbound_id（原wire保持）或type=inbound/name/source_node_id/source_inbound_id；required/non-null，name/source IDs非空无trim，mixed/unknown拒绝；只明确保存值GetTx |
+| Output | 安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md；current version+1保ID/created_at，type必须相同 |
 | Caller / actor | C02-F60 |
 | Calls | C01-F42;C01-F21;C01-F41;C01-F02 |
-| State / side effect | 一次WithTx：GetTx当前template/version→source.GetTx/唯一六类→当前version+1/typed快照→UpdateTx/readback；不接local/payload/finalJSON/auth body，无历史浏览/恢复/自动同步，不回写旧实例。 |
+| State / side effect | 一次WithTx：GetTx当前template/type/version→请求type同原→source.GetTx→所选唯一outbound六类或inbound两P0→完整typed schema/source/version快照→UpdateTx/readback保created_at/version+1；原OutboundSnapshot/TemplateSource/carrier、五字段repo/3006 SQL不改，inbound新schema在原payload。不读source Binding/GlobalClient/本地编辑，不接payload/finalJSON/auth；无类型隐式转换/历史表/cache/CAS/第二真相/自动同步或实例回写。safe view只白名单/版本来源，完整秘密配置保值。 |
 | Result / debug | 无新增模板事件；普通预览隐藏秘密，原domain/cause及事务错误保留；实际保存、Compile和运行分开 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/templates/types.go;internal/controller/templates/doc.go;internal/controller/templates/service.go;internal/controller/templates/instantiate.go;internal/controller/app/outbound_template_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3152,14 +3152,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 删除模板定义，不删除已有实例。 |
+| Responsibility | 显式删除inbound或outbound一条定义，保所有旧实例及后来显式身份关联。 |
 | Input | template_id |
 | Output | DeleteReport{template_id}，实际删除；缺行NOT_FOUND |
 | Caller / actor | C02-F61 |
 | Calls | C01-F44 |
-| State / side effect | 只调用原repo显式Delete一次；不访问/回写Node Draft、身份/Binding/账本/applied/Task或自动Push。 |
+| State / side effect | 只调用原repo显式Delete一次；不访问/回写Node Draft、身份/Binding/账本/applied/Task或自动Push。 新inbound与旧outbound均只删definition，版本/实例/后来原Clients关联独立，原Delete错误/cause不变。 |
 | Result / debug | 无新增模板事件；普通预览隐藏秘密，原domain/cause及事务错误保留；实际保存、Compile和运行分开 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/templates/types.go;internal/controller/templates/doc.go;internal/controller/templates/service.go;internal/controller/templates/instantiate.go;internal/controller/app/outbound_template_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3170,14 +3170,14 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 当前模板完整typed深副本，显式追加一个独立目标保存出站。 |
-| Input | 明确template_id/target_node_id/新tag/dependency_outbound_id/dialer_proxy_outbound_id；两引用独立明确选目标唯一ID，源为空则请求空 |
-| Output | InstantiateResult{template_id,template_version,outbound_id,draft}；实际已保存Draft与事务中实际当前模板版本，失败零结果/cause |
+| Responsibility | 原outbound同tx单实例保持；新增两P0 inbound完整独立配置实例，仅读target Binding占用、不复制源成员/身份，明确保存一个目标入站。 |
+| Input | 原outbound四required string target_node_id/tag/dependency_outbound_id/dialer_proxy_outbound_id，不加type；新inbound恰type=inbound/target_node_id/tag/port/default_outbound_id/dialer_proxy_outbound_id，port整数1..65535/default明确ID或空，dialer另选target唯一ID取唯一非空tag，源空则映射空；两arm互斥 |
+| Output | 按实际选中arm返回InstantiateResult{template_id,template_version,outbound_id,draft}（原outbound保持）或{template_id,template_version,inbound_id,draft}；真实保存Draft/事务实际template version，无另一ID/type；失败零result/cause |
 | Caller / actor | C02-F62 |
-| Calls | C10-F02;C01-F41;C01-F21;C01-F02;C13-F01 |
-| State / side effect | 同caller-owned WithTx读current template/target.GetTx，不读source/初始化；首空闲outbound-N避开现ID/typed default/dependency悬空ID，新tag避开现tag及in/out Sockopt.DialerProxy；dependency按目标唯一ID，dialer另选唯一ID取唯一非空tag，不猜同字符串/克隆依赖/解析opaque。原C13-F01只覆写ID/tag/dependency/dialer；copyDraftTx+原Patch仅完整Outbounds追加一个，Version+1/SaveTx/readback一次。保其他目标组/对象/序/metadata/源/原上游认证/身份/账本/applied/Task；无第二tx/DB/cache/CAS/retry/自动Push/Freedom/排序/路由。失败rollback/零结果/cause，之前独立GET初始化不归该rollback；版本更新/删定义不改旧实例。 |
+| Calls | C10-F02;C01-F41;C01-F21;C01-F02;C13-F01;C01-F18;C12-F01 |
+| State / side effect | 同caller-owned WithTx读current template/target.GetTx，不读source/初始化；首空闲outbound-N避开现ID/typed default/dependency悬空ID，新tag避开现tag及in/out Sockopt.DialerProxy；dependency按目标唯一ID，dialer另选唯一ID取唯一非空tag，不猜同字符串/克隆依赖/解析opaque。原C13-F01只覆写ID/tag/dependency/dialer；copyDraftTx+原Patch仅完整Outbounds追加一个，Version+1/SaveTx/readback一次。保其他目标组/对象/序/metadata/源/原上游认证/身份/账本/applied/Task；无第二tx/DB/cache/CAS/retry/自动Push/Freedom/排序/路由。失败rollback/零结果/cause，之前独立GET初始化不归该rollback；版本更新/删定义不改旧实例。 新inbound arm在同一个caller-owned tx内current template/type/version/target.GetTx/全部target ListBindingsByNodeTx；occupied为所有入站ID+全部Binding InboundIDs含disabled/悬空，首空闲inbound-N。tag/非零port沿#1962冲突，default明确唯一ID或空（缺ID原400规则），非空dialer另选target唯一ID取唯一非空tag；不猜同字符串/修其他对象。C12-F01完整deep-copy只给ID/tag/port/default，必要dialer仅改其独立返回副本；copyDraftTx/Patch只非nil完整Inbounds追加一个，SaveTx一次Version+1/readback。只target Inbounds/version/time改变，不读source/GlobalClient、不调用Binding writer、保原Enabled/成员/所有非零账本历史/applied/Task/snapshot；user随后原Xray Save/Clients显式关联/原Compile消费真实身份。原outbound carrier/wire/分支完全保持，无新DB/初始化/机制。 |
 | Result / debug | 无新增模板事件；普通预览隐藏秘密，原domain/cause及事务错误保留；实际保存、Compile和运行分开 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/templates/types.go;internal/controller/templates/doc.go;internal/controller/templates/service.go;internal/controller/templates/instantiate.go;internal/controller/app/outbound_template_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3270,12 +3270,12 @@
 | Kind / points | service / 3 |
 | Responsibility | 列出实际当前定义和安全版本/source/环境事实。 |
 | Input | 无filter/query参数；内部调用TemplateRepo.List(ctx,TemplateFilter{}) |
-| Output | ID升序[]安全TemplateView，空[]，无secret/payload |
+| Output | ID升序[]安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md，空[]、失败无partial |
 | Caller / actor | C02-F63 |
 | Calls | C01-F43 |
-| State / side effect | 纯读原repo，当前schema/type/六协议安全投影；坏payload失败保cause无partial，无Draft初始化/保存或secret日志。 |
+| State / side effect | 纯读原repo，按actual type/schema解读原六outbound或新两P0inbound当前完整snapshot；safe source/references为互斥arm、只命名环境白名单，旧wire/source/false bool字段保持。坏payload失败原cause无partial，不dumpsecret，不初始化/save/访问成员或自动回读source。 |
 | Result / debug | 无新增模板事件；普通预览隐藏秘密，原domain/cause及事务错误保留；实际保存、Compile和运行分开 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/templates/types.go;internal/controller/templates/doc.go;internal/controller/templates/service.go;internal/controller/templates/instantiate.go;internal/controller/app/outbound_template_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3288,12 +3288,12 @@
 | Kind / points | service / 3 |
 | Responsibility | 读取当前实际模板定义及安全版本/source/环境事实。 |
 | Input | template_id |
-| Output | 安全TemplateView{id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at/references/environment}；无payload/完整outbound/secret |
+| Output | 安全tagged TemplateView{id/name/type/schema_version/version/protocol/source/created_at/updated_at/references/environment}；outbound保持原source.outbound_id/两个required bool，新inbound source.inbound_id/只dialer_proxy_required；不含payload/full config/secret，精确wire见docs/pm/PM15/workers/inbound-templates.md |
 | Caller / actor | C02-F64 |
 | Calls | C01-F41 |
-| State / side effect | 纯读repo，schema/type/六协议明确校验；不静默兼容旧opaque任意配置，缺行NOT_FOUND、坏snapshot安全失败/cause；不初始化/保存/输出secret。 |
+| State / side effect | 纯读原repo，按actual type/schema解读原六outbound或新两P0inbound当前完整snapshot；safe source/references为互斥arm、只命名环境白名单，旧wire/source/false bool字段保持。坏payload失败原cause无partial，不dumpsecret，不初始化/save/访问成员或自动回读source。 |
 | Result / debug | 无新增模板事件；普通预览隐藏秘密，原domain/cause及事务错误保留；实际保存、Compile和运行分开 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | internal/controller/templates/types.go;internal/controller/templates/doc.go;internal/controller/templates/service.go;internal/controller/templates/instantiate.go;internal/controller/app/outbound_template_integration_test.go |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
@@ -3522,9 +3522,9 @@
 | Output | F22实际持久Draft/数据库时间；失败零Draft且provider code/cause保持 |
 | Caller / actor | C02-F18;C08-F04;C08-F06;C08-F07;C10-F10;C19-F05;C20-F04;C20-F05;C20-F06;C20-F07;C20-F08;C21-F10;C10-F09 |
 | Calls | C01-F21;C01-F22 |
-| State / side effect | F21读取/创建→显式字段组替换→已读Version+1→F22保存；新行首次patch为2，空patch仍保存加1；两个repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 #1962 Copy在自身同tx内注入窄adapter，GetOrCreate委派纯GetTx（缺行不创建），Save委派SaveTx；原签名及字段组完整替换/Version+1职责不变。上述独立事务说明继续适用于原standalone调用。 #1965 F07复用同tx copyDraftTx，仅传目标完整Outbounds组，原GetTx/SaveTx持久一次Version+1；source及其他组保持，standalone责任不改。 #1988 C08-F04沿同一copyDraftTx仅追加完整Outbounds，一次Version+1/GetTx/SaveTx；模板/目标读与Patch同caller事务，不改原standalone语义。 |
+| State / side effect | F21读取/创建→显式字段组替换→已读Version+1→F22保存；新行首次patch为2，空patch仍保存加1；两个repo调用各自事务，不提供跨调用原子性/CAS/并发合并保证。 #1962 Copy在自身同tx内注入窄adapter，GetOrCreate委派纯GetTx（缺行不创建），Save委派SaveTx；原签名及字段组完整替换/Version+1职责不变。上述独立事务说明继续适用于原standalone调用。 #1965 F07复用同tx copyDraftTx，仅传目标完整Outbounds组，原GetTx/SaveTx持久一次Version+1；source及其他组保持，standalone责任不改。 #1988 C08-F04沿同一copyDraftTx仅追加完整Outbounds，一次Version+1/GetTx/SaveTx；模板/目标读与Patch同caller事务，不改原standalone语义。 #1990 C08-F04同tx copyDraftTx根据actual type只非nil完整Inbounds或Outbounds追加一个，GetTx/SaveTx一次Version+1；standalone原两个repo调用独立事务语义、签名和其他Patch组保持。 |
 | Result / debug | 不接收Traffic Policy/Quota/PM04身份或绑定；schema/NodeID/Version/time不属于Patch；显式Core组按原值替换，未提交则保留；不隐式改target/API、不默认填充/编译/Push/推进applied；F03继续保存caller Version。F18 按其冻结 HTTP DTO 消费本签名，PM00 #1280 已完成真实 router/app 装配；其余 caller 仍须按真实实现核对，不据此宣称全部接通。 #1965保存源Copy仅显式完整Outbounds组，同事务归F07，错误无Copy提交，不调用编译/Push。 |
-| Minimal verification | 真实migration/repository连续局部编辑→reopen，未选typed字段保留、RawPatch三态大数、版本+1；编码失败保已有行，provider cause；见task。 本题最小正常embedded SPA/SQLite六Copy、原控件/独立Save、同DB-key新Controller-browser/完整Compile与显式路由、引用冲突/SaveTx失败的PM独立证明见 docs/pm/PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付；不重验旧表单/协议/Core网络矩阵。 #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | 真实migration/repository连续局部编辑→reopen，未选typed字段保留、RawPatch三态大数、版本+1；编码失败保已有行，provider cause；见task。 本题最小正常embedded SPA/SQLite六Copy、原控件/独立Save、同DB-key新Controller-browser/完整Compile与显式路由、引用冲突/SaveTx失败的PM独立证明见 docs/pm/PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付；不重验旧表单/协议/Core网络矩阵。 #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 
 
@@ -3796,12 +3796,12 @@
 |---|---|
 | Owner | PM05 / Xray Domain & Protocol Model |
 | Kind / points | service / 3 |
-| Responsibility | 构造独立完整入站配置值，不承载身份成员或持久化。 |
+| Responsibility | 构造独立完整入站配置值，不承载身份成员或持久化。 #1990新增C08-F04配置模板caller，pure继续不承载成员/身份/持久化。 |
 | Input | PM05纯值InboundConfig Source、明确ID/Tag/Port/DefaultOutboundID；完整typed字段覆盖当前Draft carrier，PM15唯一适配；仅两P0。 |
 | Output | 深复制可变typed配置，仅覆写ID/tag/port/目标outbound；空Tag取明确ID稳定值。 |
-| Caller / actor | C08-F06;C20-F04;C21-F11 |
+| Caller / actor | C08-F06;C20-F04;C21-F11;C08-F04 |
 | Calls | — |
-| State / side effect | 依赖ir/transport/security/advanced，不import controller。所有typed transport/security/sockopt/finalmask/xmux、Profile/Traffic引用、protocol RawMessage数字文本/UI metadata保留；不清配置或造Profile provider。实际caller C08-F06，C20-F04/C21-F11仍是计划caller。 |
+| State / side effect | 依赖ir/transport/security/advanced，不import controller。所有typed transport/security/sockopt/finalmask/xmux、Profile/Traffic引用、protocol RawMessage数字文本/UI metadata保留；不清配置或造Profile provider。实际caller C08-F06，C20-F04/C21-F11仍是计划caller。 #1990 C08-F04复用完整deep-copy，只传明确新ID/tag/port/default；source DialerProxy目标映射仅由模板caller在独立返回副本上覆盖，pure/旧Copy语义不改；其他计划caller仍不称实现。 |
 | Result / debug | 自动生成稳定 tag；纯值操作，不持久化/不SSH；调用方经C10-F02/F03保存结果。 |
 | Minimal verification | 完整值仅明确override、源副本可变值独立、RawMessage最大数/原词法及稳定tag；生产持久/Compile见 docs/pm/PM15/workers/cross-node-inbound-copy.md |
 
@@ -6498,14 +6498,14 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 正常/templates管理六类单outbound独立定义，显式实例化一个目标保存出站并交原编辑器消费。 |
-| Input | 真实Node list/saved Draft GET和六template API；明确source Node/outbound、current模板、target/新tag/两引用 |
-| Output | 实际列表/安全预览/version/source环境、显式CRUD与一个保存实例/原Xray目标链接；错误保输入/code/request_id |
+| Responsibility | 正常/templates保六outbound，新增两P0inbound完整保存配置定义/当前版本/显式单目标实例；原Xray编辑Save、原Clients关联已有GlobalClient、重开Compile为独立消费。 |
+| Input | 真实Node list/saved Draft GET和原六template API；明确type、source Node/inbound或outbound、当前template、target/tag及该arm独立引用，inbound port/default明确ID或空 |
+| Output | 混合两type实际列表/safe preview/current version/source环境、显式CRUD与单保存实例摘要/原Xray链接；inbound加原Clients显式关联入口，无自动导航或local覆盖；失败保input/code/request_id |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F59;C02-F60;C02-F61;C02-F62;C02-F63;C02-F64;C02-F08;C02-F17 |
-| State / side effect | 只维护UI/query/local状态，真实结果来自API；Create/Update取明确保存源，Delete确认/旧实例不变，Instantiate明确target/tag/两引用，成功给原目标链接不自动跳转/覆盖其他local。source/target/template/API/reload/cancel/edit变更按request token使旧待提交/结果及迟到response失效，失败保输入/code/request_id，无poll/retry/mock成功。列表/预览白名单不dumpsecret，环境实际值适用性由用户确认；GET Draft可独立version1初始化/F08失败不rollback，模板命令GetTx缺行失败；snapshot/local/saved/Compile/run区分。 |
+| State / side effect | 只维护UI/query/local状态，真实结果来自API；Create/Update取明确保存源，Delete确认/旧实例不变，Instantiate明确target/tag/两引用，成功给原目标链接不自动跳转/覆盖其他local。source/target/template/API/reload/cancel/edit变更按request token使旧待提交/结果及迟到response失效，失败保输入/code/request_id，无poll/retry/mock成功。列表/预览白名单不dumpsecret，环境实际值适用性由用户确认；GET Draft可独立version1初始化/F08失败不rollback，模板命令GetTx缺行失败；snapshot/local/saved/Compile/run区分。 新增type/source-inbound/port/default arm沿原token：type/source/target/template/API/reload/cancel/newedit使旧selection/saved/error/notice/pending及迟到结果失效。port初始空、default初始未选→明确空或ID；dialer另选独立ID。safe source/ref判别union，不读配置/身份dump，不默默复制成员。成功只newinbound/actualtemplateversion及原target/Clients链接；user随后原显式Save/Binding/Compile，无模板writer/自动Push。 |
 | Result / debug | 保存成功/Compile/运行分开；普通预览隐藏秘密，无automaticPush/同步 |
-| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 |
+| Minimal verification | #1988相关Go六包/REST-page/TypeScript/normal embedded build均0；PM独立新p2正常Controller/SQLite/SPA亲验CRUD/v1-v2独立、SQL保存失败零data回滚、原控件Save/新进程新browser重开Compile/显式route/15表非零其他状态保持exit0。精确输入/命令与证据见唯一任务；未重跑旧accepted网络矩阵。 #1990新类型验证/PM亲验尚待完成：两P0正常Controller/SQLite/embeddedSPA CRUD与v1-v2独立、newID避disabled/悬空Binding且无成员写、原Xray实际控件Save/原Clients关联/新Controller-browser同DB-key Compile真实UUID-HY2Auth/stat和明确路由、真实SQL SaveTx零partial/原cause、分阶段全部15表含node_snapshots保非零其他状态；严格wire/token/REST-page/TS/normal build，最小材料与边界见docs/pm/PM15/workers/inbound-templates.md；旧#1988/#1962证明按未变版本复用，不重验网络矩阵。 |
 | Paths | web/src/pages/TemplatesPage.tsx;web/src/pages/TemplatesPage.test.tsx;web/src/api/types.ts;web/src/api/ApiClient.ts;web/src/api/restApiClient.ts;web/src/api/templates.test.ts;web/src/App.tsx |
 | Worker task | docs/pm/PM15/workers/outbound-templates.md |
 

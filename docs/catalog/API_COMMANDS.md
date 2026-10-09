@@ -67,12 +67,12 @@
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
 | GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
 | GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
-| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15 |
-| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15 |
-| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15 |
-| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15 |
-| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15 |
-| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15 |
+| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
+| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
+| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
+| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
+| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
+| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
 | GET | `/api/v1/credentials` | C02-F71 | C04-F09 | PM02 |
 | POST | `/api/v1/credentials` | C02-F72 | C04-F01 | PM02 |
 | GET | `/api/v1/credentials/{id}` | C02-F73 | C04-F08 | PM02 |
@@ -244,11 +244,11 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
 
-## 六类保存出站模板 #1988
+## 保存配置模板原六类outbound #1988 新两P0inbound #1990
 
-本题完整冻结见[唯一任务](../pm/PM15/workers/outbound-templates.md)，产品及PM独立新p2正常Controller/SQLite/embedded SPA亲验已通过，精确方法与可运行材料、原记录/15表比较见唯一任务，合并/Role/资源终态取#1988。六API使用正常Controller同DB/TemplateService，type仅 `outbound`、protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、两引用required bool和命名环境；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
+原outbound完整合同见[唯一任务](../pm/PM15/workers/outbound-templates.md)，产品及PM独立新p2正常Controller/SQLite/embedded SPA亲验已通过，精确方法与可运行材料、原记录/15表比较见唯一任务，合并/Role/资源终态取#1988。六API使用正常Controller同DB/TemplateService；原outbound protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard。新[#1990两P0inbound](../pm/PM15/workers/inbound-templates.md)已冻结、产品/PM亲验待完成，复用原五字段payload/六route/51计数，不新增迁移/版本表/第二真相。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、两引用required bool和命名环境；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
 
-POST `/api/v1/templates` 和 PATCH `/api/v1/templates/{id}` 接相同完整四字段：
+POST `/api/v1/templates` 和 PATCH `/api/v1/templates/{id}` 原outbound完整四字段保持：
 
 ```json
 {"type":"outbound","name":"HTTP snapshot","source_node_id":"saved-source","source_outbound_id":"http-1"}
@@ -256,7 +256,15 @@ POST `/api/v1/templates` 和 PATCH `/api/v1/templates/{id}` 接相同完整四�
 
 四字段均required/non-null string，name/source IDs非空，无trim/ID normalize，type只接受outbound。source明确保存值GetTx，缺行不初始化；Create新template ID/version1，Update在同tx读原当前version、重取明确保存source、形成version+1，保ID/created_at。成功HTTP200 common data=实际TemplateView，坏快照/unsupported不fake成功；不接local/payload/finalJSON或手写auth。
 
-GET `/api/v1/templates` bodyless、无filter/query，200 data为实际ID升序TemplateView[]，空[]；GET `/api/v1/templates/{id}` bodyless，200当前safe view、缺行404。DELETE同路径bodyless，200 data=`{"template_id":"actual-id"}`，缺行404；显式删除仅一模板定义，不回写/删除任何既有实例或关联身份。版本更新和删除后旧实例独立。
+新inbound POST/PATCH恰四required/non-null string：
+
+```json
+{"type":"inbound","name":"VLESS saved snapshot","source_node_id":"literal-source","source_inbound_id":"literal-vless"}
+```
+
+name/source IDs非空无trim，source GetTx恰一个保存入站、仅vless/hysteria2，不读源Binding/GlobalClient。inbound/outbound必须用各自source arm，另一arm即使null/空也mixed拒绝；Update须actual type相同，可显式另选该type内保存源/协议，当前version+1保ID/created_at，不追随源后来变化。新schema=`xui-inbound-template/v1`、首版1、source(node_id,inbound_id,draft_version,saved_at)、完整typed InboundConfig在原payload；safe TemplateView共有字段与outbound相同，但source恰inbound分支、references恰`{dialer_proxy_required:bool}`，无outbound_id/dependency_required。environment只原非空Listen/Sockopt interface/Masquerade type/file directory/普通REALITY target/有序Certificate N certificateFile-keyFile，沿原credential URL隐藏规则，不dump私钥/auth/ECH/headers/content/opaque；原payload完整秘密不改。
+
+GET `/api/v1/templates` bodyless、无filter/query，200 data为实际ID升序混合类型TemplateView[]，空[]；GET `/api/v1/templates/{id}` bodyless，200当前safe view、缺行404。DELETE同路径bodyless，200 data=`{"template_id":"actual-id"}`，缺行404；显式删除仅一模板定义，不回写/删除任何既有实例或关联身份。版本更新和删除后旧实例独立。
 
 POST `/api/v1/templates/{id}/instantiate`：
 
@@ -266,9 +274,21 @@ POST `/api/v1/templates/{id}/instantiate`：
 
 四字段均required/non-null string，target/tag非空；两引用源为空则必须空，源非空则各自明确选择target唯一outbound ID，dialer再取唯一非空tag，不猜字符串同对象。一次原caller-owned WithTx读取事务中实际当前template version和已保存target，首空闲outbound-N避开target IDs/typed default/dependency悬空ID，新tag避开现tag及typed in/out DialerProxy，原C13-F01只覆写四值后原copyDraftTx/Patch仅Outbounds追加一个、Version+1/SaveTx/readback。200 data=`{template_id,template_version,outbound_id,draft}`，Draft为实际保存完整原typed值，网页仅成功摘要/原目标链接而不dump秘密。target可为原source节点，实例化不读source。无第二tx/cache/CAS/retry，失败零result/rollback保cause，无partial。
 
+新inbound instantiate恰六required/non-null字段：五string加JSON integer port1..65535，旧outbound请求不加type，`type:"outbound"`仍属unknown拒绝。
+
+```json
+{"type":"inbound","target_node_id":"literal-target","tag":"new-vless","port":24443,"default_outbound_id":"target-route-id","dialer_proxy_outbound_id":"target-dialer-id"}
+```
+
+无默认映射须明确`default_outbound_id:""`；源dialer为空则请求空，非空则独立选target唯一outbound ID取唯一非空tag，default是ID/dialer是tag，不猜同字符串或克隆依赖。入站arm不能带dependency，旧arm不能带port/default/type，缺type不猜新arm。一次原WithTx读current template/type/version、target已有Draft和全target Binding只读集合含disabled/悬空，occupied避所有入站ID与全部Binding InboundIDs，首空闲inbound-N；newtag/非零port沿#1962冲突规则。C12-F01完整深副本只给新ID/tag/port/default，必要dialer仅覆写返回独立副本，原copyDraftTx/Patch只传完整Inbounds追加一个、原SaveTx/Version+1/readback一次。无source/member/身份读写、Binding writer或第二tx；200 data恰`{template_id,template_version,inbound_id,draft}`，不含outbound_id/type，版本来自事务实际template。缺保存行真实失败不初始化，失败零result/cause/rollback，旧所有配置/Binding Enabled/成员/非零A-B/history/applied/Task/snapshots保持。
+
+新arm required/null/unknown/mixed/type不符/空值/port范围错400 INVALID_ARGUMENT；port string/小数/超Go int或原JSON结构错400 API_BAD_JSON；缺template/source/target/源inbound/dialer target404 NOT_FOUND。明确default ID缺目标沿#1962为400 INVALID_ARGUMENT，目标default/dialer ID歧义、dialer tag空/重复/引用条件错同400；目标inbound新tag或非零port冲突409 CONFLICT；seam缺503 UNAVAILABLE、SQL/坏snapshot/internal500 INTERNAL_ERROR安全message，原cause/request_id保留无data。
+
+按选中arm先核key集合再解其typed值；旧outbound valid JSON的unknown key无论值类型均保持INVALID_ARGUMENT，不因新增共享DTO预解码改变旧错误边界。
+
 common envelope为200 `{ok:true,request_id,data}` 或失败 `{ok:false,request_id,error:{code,message,...}}`。缺字段/null/unknown或type值不符400 INVALID_ARGUMENT，顶层null按missing，非对象/字段JSON类型/坏JSON400 API_BAD_JSON；缺template/source/target/reference404 NOT_FOUND，歧义/引用条件/协议400 INVALID_ARGUMENT，新tag保留冲突409 CONFLICT，不可用503 UNAVAILABLE，SQL/internal500 INTERNAL_ERROR安全message、原cause与writer error保留但不回显配置。bodyless三个API不调DecodeJSON，bodyful三个沿原single object/1MiB。
 
-正常Templates真实Node/Draft选择与Create/Update/Delete确认/Instantiate按钮，切换source/target/template/API/Reload/Cancel/编辑使旧选择/结果及迟到response按token失效，失败保输入/code/request_id。成功保存实例后给原Xray目标链接，独立原控件local编辑/Save/同库重开Compile，版本更新/删除不改旧实例。GET Draft自身可先F21初始化空version1后F08失败，初始化不rollback；模板命令仅GetTx缺保存行失败，该读行为独立披露，不称template事务副作用。snapshot/local/保存/Compile/运行分开，无自动Push、identity/Binding/账本/applied/Task写、默认Freedom/自动route；Normalize排序可能改变隐式默认出口，用户沿原inbound明确路由。完整内部VLESS/Relay、入站/全节点模板、NodeClone不在本期。
+正常Templates真实Node/Draft选择与Create/Update/Delete确认/Instantiate按钮，切换source/target/template/API/Reload/Cancel/编辑使旧选择/结果及迟到response按token失效，失败保输入/code/request_id。成功保存实例后给原Xray目标链接，独立原控件local编辑/Save/同库重开Compile，版本更新/删除不改旧实例。GET Draft自身可先F21初始化空version1后F08失败，初始化不rollback；模板命令仅GetTx缺保存行失败，该读行为独立披露，不称template事务副作用。snapshot/local/保存/Compile/运行分开，无自动Push、identity/Binding/账本/applied/Task写、默认Freedom/自动route；Normalize排序可能改变隐式默认出口，用户沿原inbound明确路由。新增inbound成功只摘要新ID/版本与原Xray/Clients链接，不自动导航或覆盖原local；用户原实际控件独立Save、原Clients显式关联已有GlobalClient后，新Controller/新browser同DB-key重开原Compile消费真实UUID/HY2Auth/stat与明确路由。类型变化亦沿原token使旧选择/迟到结果失效；版本更新/删定义不改实例/后来Binding。完整typed/opaque/最大数/presence保全基于实际source.GetTx，不恢复保存前词法，Profile缺provider仍真实失败。完整内部VLESS/Relay、全节点模板、NodeClone不在本期，原outbound证明与wire按未变版本复用。
 
 ## Node commands
 
