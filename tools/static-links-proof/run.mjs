@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { readFile, writeFile, mkdir, access, copyFile, cp } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, copyFile, cp, symlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -53,7 +53,8 @@ const browserScript = "import { chromium } from '../deps/browser/node_modules/pl
 const v2rayNProgram = "using ServiceLib;\nvar root=Path.GetFullPath(args[0]);\nDirectory.SetCurrentDirectory(root);\nvar data=Path.Combine(root,\"v2rayn-data\");Directory.CreateDirectory(data);\nEnvironment.SetEnvironmentVariable(\"XDG_DATA_HOME\",data);\nEnvironment.SetEnvironmentVariable(Global.LocalAppData,\"1\");\nvar uri=File.ReadAllLines(Path.Combine(root,\"browser-links.txt\"))[0];\nvar node=VLESSFmt.Resolve(uri,out var message) ?? throw new Exception(message);\nif(node.Password!=\"11111111-1111-4111-8111-111111111111\"||node.Address!=\"127.0.0.1\"||node.Port!=23078||node.GetProtocolExtra().Flow!=\"xtls-rprx-vision\"||node.StreamSecurity!=\"tls\"||node.Sni!=\"static-links-1978.xui.test\"||node.Alpn!=\"http/1.1\"||node.CertSha==\"\") throw new Exception(\"literal consumed profile mismatch\");\nnode.IndexId=\"static-proof\";\nif(!AppManager.Instance.InitApp())throw new Exception(\"InitApp failed\");\nvar config=AppManager.Instance.Config;\nconfig.Inbound[0].LocalPort=23478;\nconfig.GuiItem.EnableStatistics=false;\nconfig.GuiItem.DisplayRealTimeSpeed=false;\nvar built=await CoreConfigContextBuilder.Build(config,node);\nif(!built.Success)throw new Exception(\"CoreConfigContextBuilder failed\");\nvar generated=new CoreConfigV2rayService(built.Context).GenerateClientConfigContent();\nif(!generated.Success)throw new Exception(generated.Msg);\nvar text=generated.Data?.ToString()??throw new Exception(\"empty generated config\");\nFile.WriteAllText(Path.Combine(root,\"v2rayN-config.json\"),text);\nFile.WriteAllText(Path.Combine(root,\"v2rayN-profile.json\"),JsonUtils.Serialize(node));\nConsole.WriteLine(\"pinned v2rayN VLESSFmt.Resolve -> InitApp/real Config -> CoreConfigContextBuilder.Build -> GenerateClientConfigContent: PASS\");\n";
 const hysteriaTest = "package cmd\nimport (\n \"context\"\n \"encoding/json\"\n \"io\"\n \"net\"\n \"net/http\"\n \"os\"\n \"path/filepath\"\n \"strings\"\n \"testing\"\n \"time\"\n \"github.com/apernet/hysteria/core/v2/client\"\n)\nfunc TestStaticProof1978(t *testing.T) {\n root:=os.Getenv(\"STATIC_PROOF_ROOT\");if root==\"\" {t.Fatal(\"STATIC_PROOF_ROOT required\")}\n data,err:=os.ReadFile(filepath.Join(root,\"browser-links.txt\"));if err!=nil{t.Fatal(err)}\n lines:=strings.Split(strings.TrimSuffix(string(data),\"\\n\"),\"\\n\")\n c:=clientConfig{Server:lines[1],TLS:clientConfigTLS{CA:filepath.Join(root,\"proof-ca.crt\")}}\n cfg,err:=c.Config();if err!=nil{t.Fatal(err)}\n if c.Auth!=\"proof:%41:@/?#+ 空格/用户\"||c.Obfs.Salamander.Password!=\" psk:%41+ 空格/用户 \"||c.Server!=\"127.0.0.1:23178\"||c.TLS.SNI!=\"static-links-1978.xui.test\"||c.TLS.Insecure||c.TLS.PinSHA256==\"\" {t.Fatal(\"literal consumed HY2 fields mismatch\")}\n b,_:=json.Marshal(map[string]any{\"auth\":c.Auth,\"password\":c.Obfs.Salamander.Password,\"server\":c.Server,\"sni\":c.TLS.SNI,\"insecure\":c.TLS.Insecure,\"pin\":c.TLS.PinSHA256,\"obfs\":c.Obfs.Type,\"extra_ca\":c.TLS.CA});os.WriteFile(filepath.Join(root,\"hysteria-consumed.json\"),b,0600)\n hy,_,err:=client.NewClient(cfg);if err!=nil{t.Fatal(err)};defer hy.Close()\n httpc:=http.Client{Timeout:10*time.Second,Transport:&http.Transport{DialContext:func(_ context.Context,_,address string)(net.Conn,error){return hy.TCP(address)}}}\n response,err:=httpc.Get(\"http://127.0.0.1:23378/marker\");if err!=nil{t.Fatal(err)};defer response.Body.Close();marker,err:=io.ReadAll(response.Body);if err!=nil||string(marker)!=\"xui-static-links-proof-1978\"{t.Fatal(\"marker mismatch\",err)}\n os.WriteFile(filepath.Join(root,\"hysteria-marker.txt\"),marker,0600)\n t.Log(\"official server URI -> Config -> client.NewClient -> real marker PASS; extra private CA trust disclosed\")\n}\n";
 
-if (mode === 'all-clients-deps') { await nativeDependencies(); process.exit(0); }
+if (mode === 'all-clients-deps') { await allClientsWebDependencies(); await nativeDependencies(); process.exit(0); }
+if (mode === 'all-clients-source-receipt') { await allClientsPersistentSourceReceipt(); process.exit(0); }
 if (mode === 'all-clients-test-ui') { await testUI(); process.exit(0); }
 if (mode === 'all-clients-proof') { assert.ok(fixture, 'private fixture input required'); await serve(); }
 if (mode === 'native-deps') { await nativeDependencies(); process.exit(0); }
@@ -992,9 +993,14 @@ async function allClientsBrowserProof() {
     await add(batch.clients[0]);assert.equal(await page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).isDisabled(),true);
     assert.equal(await page.getByRole('button',{name:`Remove ${fixture.clients[0].id} from ZIP`,exact:true}).count(),1);
     const summaries=await page.getByLabel('Client ZIP collection',{exact:true}).locator(':scope > article > p:first-child').allTextContents();assert.equal(summaries[0].startsWith(fixture.clients[0].id),true);assert.equal(summaries[1].startsWith(fixture.clients[1].id),true);
+    await page.getByRole('button',{name:'Preview Client ZIP',exact:true}).click();
+    await page.waitForFunction(()=>!Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Download xui-all-clients.zip').disabled);
+    await page.getByRole('button',{name:'Save Client identity',exact:true}).click();
+    assert.equal(await page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).isDisabled(),true);
+    await page.waitForFunction(()=>!Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Save Client identity').disabled);
     await page.getByRole('button',{name:`Remove ${fixture.clients[0].id} from ZIP`,exact:true}).click();
     await page.getByRole('button',{name:'Clear ZIP collection',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Preview Client ZIP',exact:true}).isDisabled(),true);
-    await writeFile(resolve(root,'browser-proof.json'),JSON.stringify({fixture_id:fixture.fixture_id,batch_posts:batchPosts,single_posts:singlePosts,add_performed_no_post:true,full_per_client_preview:true,zip_blob_original_bytes:true,replace_preserves_order:true,replace_invalidates:true,remove_clear:true},null,2));
+    await writeFile(resolve(root,'browser-proof.json'),JSON.stringify({fixture_id:fixture.fixture_id,batch_posts:batchPosts,single_posts:singlePosts,add_performed_no_post:true,full_per_client_preview:true,zip_blob_original_bytes:true,replace_preserves_order:true,replace_invalidates:true,identity_save_invalidates:true,remove_clear:true},null,2));
     console.log('normal Clients two persisted identities -> one batch POST -> full original previews/ZIP Blob/standard unzip: PASS');
     // Different original inner formats stay unchanged inside the same ZIP.
     const mixed={clients:batch.clients.map((c,i)=>({...c,format:i===0?'raw':'base64'}))};
@@ -1003,7 +1009,50 @@ async function allClientsBrowserProof() {
     for(let i=0;i<2;i++) {const r=mixedEnvelope.data.clients[i].result;const raw=i===0?r.artifact.content:Buffer.from(r.artifact.content,'base64').toString();assert.equal(raw,r.rows.map(row=>row.uri).join('\n')+'\n');const u=new URL(r.rows[0].uri);assert.equal(decodeURIComponent(u.username),i===0?fixture.clients[i].vless_uuid:fixture.clients[i].hy2_auth);}
   } finally { await browser.close(); }
 }
+async function allClientsWebDependencies() {
+  const directory = resolve('.local/all-clients-export/web-deps');
+  await mkdir(directory, { recursive: true });
+  await copyFile('web/package.json', resolve(directory, 'package.json'));
+  await copyFile('web/package-lock.json', resolve(directory, 'package-lock.json'));
+  await command('npm', ['ci', '--prefix', directory]);
+  try { await access('web/node_modules'); } catch { await symlink(resolve(directory, 'node_modules'), 'web/node_modules'); }
+}
 async function allClientsPersistentSourceReceipt() {
-  const script=`import json,sqlite3,sys\nfrom pathlib import Path\nr=Path(sys.argv[1]);fixture=json.loads((r/'expected.json').read_text())['fixture'];db=sqlite3.connect('file:'+str(r/'controller.db')+'?mode=ro',uri=True);db.row_factory=sqlite3.Row\ndraft=dict(db.execute('select * from node_drafts where node_id=?',(fixture['node_id'],)).fetchone());revision=draft['last_applied_revision'];row=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone());assert revision\nprint(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_version':draft['draft_version'],'revision_present':bool(row),'source_kind':'normal Push immutable revision; read-only receipt','client_ids':[c['id'] for c in fixture['clients']]},ensure_ascii=False))`;
-  const result=spawnSync('python3',['-c',script,root],{encoding:'utf8'});await writeFile(resolve(root,'persistent-source.log'),result.stdout+result.stderr);assert.equal(result.status,0);await writeFile(resolve(root,'persistent-source.json'),result.stdout);
+  const script = `import base64,json,sqlite3,sys
+from pathlib import Path
+r=Path(sys.argv[1]);fixture=json.loads((r/'expected.json').read_text())['fixture']
+db=sqlite3.connect('file:'+str(r/'controller.db')+'?mode=ro',uri=True);db.row_factory=sqlite3.Row
+draft=dict(db.execute('select * from node_drafts where node_id=?',(fixture['node_id'],)).fetchone())
+revision=draft['last_applied_revision'];assert revision
+row=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone());assert row['node_id']==fixture['node_id']
+frozen=json.loads(row['frozen']);compiled=frozen['Compiled']
+assert json.loads(base64.b64decode(compiled['JSON']))==compiled['Config']
+assert compiled['NodeID']==fixture['node_id']
+identities={c['ClientID']:c['CoreEmail'] for c in compiled['ClientIdentities']}
+source_clients={c['ID']:c for c in frozen['Clients']}
+inbounds={c['tag']:c for c in compiled['Config']['inbounds']}
+assert len(fixture['clients'])==len(identities)==len(source_clients)==2
+assert len(compiled['InboundBindings'])==2
+assert len({c['vless_uuid'] for c in fixture['clients']})==len({c['hy2_auth'] for c in fixture['clients']})==len({c['xray_user_stat_identity'] for c in fixture['clients']})==2
+members=[]
+for c in fixture['clients']:
+    client_id=c['id'];stat=c['xray_user_stat_identity'];source=source_clients[client_id]
+    assert source['VLESSUUID']==c['vless_uuid'] and source['HY2Auth']==c['hy2_auth'] and source['XrayUserStatIdentity']==stat
+    assert identities[client_id]==stat
+    binding=next(b for b in frozen['Bindings'] if b['ClientID']==client_id)
+    assert binding['NodeID']==fixture['node_id'] and binding['Enabled'] is True
+    assert set(binding['InboundIDs'])=={b['InboundID'] for b in compiled['InboundBindings']}
+    for b in compiled['InboundBindings']:
+        assert b['ClientIDs']==[v['id'] for v in fixture['clients']]
+        inbound=inbounds[b['Tag']];assert inbound['protocol']==b['Protocol']
+        clients=inbound['settings']['clients'];assert len(clients)==2
+        member=next(v for v in clients if v['email']==stat)
+        if b['Protocol']=='vless': assert member['id']==c['vless_uuid']
+        elif b['Protocol']=='hysteria': assert member['auth']==c['hy2_auth']
+        else: raise AssertionError('unexpected fixture protocol')
+        members.append({'client_id':client_id,'inbound_id':b['InboundID'],'tag':b['Tag'],'protocol':b['Protocol'],'source_stat_identity':stat,'own_original_auth_matches':True})
+print(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_version':draft['draft_version'],'source_kind':'normal Push immutable revision; read-only receipt','frozen_compiled_json_matches':True,'client_identities':compiled['ClientIdentities'],'inbound_bindings':compiled['InboundBindings'],'members':members,'stat_only_in_source_mapping':True},ensure_ascii=False))`;
+  const result=spawnSync('python3',['-c',script,root],{encoding:'utf8'});
+  await writeFile(resolve(root,'persistent-source.log'),result.stdout+result.stderr);assert.equal(result.status,0);
+  await writeFile(resolve(root,'persistent-source.json'),result.stdout);
 }

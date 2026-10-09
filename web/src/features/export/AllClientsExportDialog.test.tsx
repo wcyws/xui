@@ -27,6 +27,15 @@ export async function testAllClientsExportDialog(assert: { equal: (actual: unkno
   await click('Preview Client ZIP'); const late = resolve!;
   await act(() => { version++; tree.update(view()); }); await act(() => { late({ ok: true, value: result }); }); assert.equal(button('Download xui-all-clients.zip').props.disabled, true);
   await click('Preview Client ZIP'); await act(() => { resolve!({ ok: true, value: { ...result, artifact: null } }); }); assert.equal(button('Download xui-all-clients.zip').props.disabled, true);
+  await click('Preview Client ZIP'); const oldAPIResponse = resolve!;
+  await act(() => { tree.update(view(unavailableApiClient)); });
+  await act(() => { oldAPIResponse({ ok: true, value: result }); });
+  assert.equal(button('Download xui-all-clients.zip').props.disabled, true);
+  await act(() => { tree.update(view()); });
+  await click('Preview Client ZIP'); const unmountedResponse = resolve!;
+  await act(() => { tree.unmount(); });
+  await act(() => { unmountedResponse({ ok: true, value: result }); });
+  await act(() => { tree = create(view()); }); await click('Open Client ZIP');
   await click('Remove a from ZIP'); assert.equal(clients.length, 1); await click('Clear ZIP collection'); assert.equal(button('Preview Client ZIP').props.disabled, true);
   await act(() => { tree.unmount(); });
 }

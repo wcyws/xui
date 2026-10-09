@@ -166,12 +166,12 @@ export function ClientsPage() {
         </dl>
       </> : null}
     </section>
-    {identity ? <ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
+    {identity ? <div onChangeCapture={invalidateZIP} onSubmitCapture={invalidateZIP}><ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
       setIdentity(saved.client);
       setCreated(false);
       void reloadList();
-    }} /> : null}
-    {identity ? <ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={(report) => {
+    }} /></div> : null}
+    {identity ? <div onClickCapture={invalidateZIP}><ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={(report) => {
       identityDrafts.current.delete(report.client_id);
       request.current++;
       setIdentity(null);
@@ -182,7 +182,7 @@ export function ClientsPage() {
       setCreated(false);
       setDeleted(report);
       void reloadList();
-    }} /> : null}
+    }} /></div> : null}
     {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}
