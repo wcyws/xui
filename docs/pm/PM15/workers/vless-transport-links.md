@@ -86,4 +86,49 @@ Worker 完整交付后 `delivered` 并立即自然 final，不等 PM 许可。PM
 
 ## 实际执行与证据
 
-尚未创建 Worker、尚未实施或验证；真实创建回执、实现/运行 head、PM 亲验与资源终态由相应 writer 在发生后原位更新，精确产品 PR/生命周期索引取本 Issue。
+WORKER-PM15-1980 本人于 2026-10-09 在 assigned 树完成实现与完整消费；PM 验收/PR/生命周期仍由 PM 单写。启动回执 `.local/vless-transport-links-1980/startup.json` 记录真实非空 thread `01a11fad-6c6a-7d72-8eab-52fe3580e072`、turn `01a11fad-6d29-7703-b6c5-547b729b9d19`、gpt-6.1-sol/xhigh/never/full、本人 capi 环境、完整分页持久列表、初始 clean detached `8441db6086892d56f7357fd07b40c3b12844860f`、Issue/branch 排重与合同 hash。
+
+PM 文档来源已 fetch/实际读/无冲突 cherry-pick：Binding 澄清 `155207223fa4a4af275106f7a69fcc4f1da88b18` → `b97fee1fc37cb3d56fc2440f1d8179f67bee322b`；原 consumer characterization `d2b2e5e1b8744b2ce28140bdd53be7192511c600` → `d5d62d63`；catalog `eda9e527b49a5a7cd01f7378e3a821d8dae1da44` → `4fe16937`。后两项实际全文 hash、534 行、四行 CSV/MD 同文核验见本人 `catalog-sync-read.json`；Worker 没有自行写 PM current/catalog。
+
+产品固定 clean head **`2a17cc89f5553822295d19e9dfa819e4158be7ac`**，连续实现提交 `ee83286f`、`1d2bad9f`、`01db1a96`、`2a17cc89`。七个 Worker 产品路径变化：有效 transport renderer、定向 renderer/provider/UI 检查和原 prepare/runner 新入口。原 dialog 已支持任意持久 Binding IDs，故无需修改组件实现；HTTP/root/source/provider/DTO/typed schema/Node Apply/原 UUID 均沿现实现。
+
+本人 Reference 实读文件 hash/范围与采用/拒绝见 `.local/vless-transport-links-1980/reference-read.json`，真实 provider/root/consumer 见 `provider-chain-read.json`。shared Xray/3x-ui clean 且 HEAD 分别为本合同固定值；私有完整 v2rayN 固定归档 431 个原始文件在消费运行后逐文件仍相同（`original-consumer-source.json`）。薄 harness 为旁边 `TransportProofRuntime` 项目，只 ProjectReference 原 ServiceLib，不修改原客户端文件或生成 outbound。实际 Xray26.7.28、SDK10.0.401、Chrome154.0.8037.97、Go/Node 和二进制/归档 SHA256 见 `actual-versions.json`、proof `versions.json` 与启动日志。SDK 本人从官方原主地址下载并安装，未复制 PM SDK/认证。
+
+### 可复跑入口与已跑范围
+
+从 assigned 干净树运行，HTTP/SSH/Core/SOCKS 冻结端口须空闲，root 必须是本人任务目录内的全新短路径（Linux UDS 长度限制）：
+
+```sh
+node tools/static-links-proof/run.mjs transport-deps
+/usr/local/go/bin/go test ./internal/controller/export ./internal/controller/httpapi/export -count=1
+node tools/static-links-proof/run.mjs transport-test-ui
+(cd web && npm run typecheck)
+node tools/static-links-proof/run.mjs transport-proof .local/vless-transport-links-1980/p1
+# 重跑改用全新短 root p2/p3；不执行1978入口。
+```
+
+Go 导出/HTTP 包检查、三行 Blob/原失效机制组件检查、TypeScript 和正常 embedded SPA build 通过。literal 预期先于新 renderer GREEN，见 `literal-expected.json`、`literal-before-green-receipt.json`；prepare 将独立 `expected.json` 在 Compile/导出前写下。有效 `downloadSettings={}` 曾被空对象判定遗漏，本人核固定 Core 的非 nil Build 后补精确拒绝，保留 RED/GREEN 日志；outer 遮蔽及 null 默认继续通过。aliases/final patch、内部 `%41`/`+`/空格/Unicode、TrimEx 首尾改值、WS 必需 headers/PROXY、gRPC 本地调优、XHTTP extra 替换/空值/lossless number/precise unsupported/no partial 在定向检查内；未重跑 #1978 或其他 accepted 矩阵。
+
+### 本人真实同 Blob 三 marker
+
+完整运行 `.local/vless-transport-links-1980/p1`，原始总日志 `p1.log`，**退出码 0**；`p1/proof-head.json` 为上述 clean head。正常 Controller → SSH/SFTP → 原 CLI/UDS/Agent → Push Task → Frozen/实际 Xray Apply 成功：Task `6d115e7005d994460bdba799993296f2`、revision/runningRevision `3dedca3d4622f5c10fda2be79b938670`。同库实际仅一个 `node_client_bindings` 行，其 InboundIDs 为三目标，见 `p1/persisted-binding.json`；原 UUID `22222222-2222-4222-8222-222222222222`、Binding/B/A/runtime observed_allow 保持。
+
+正常 Clients 默认 applied 同一次 POST 三行预览/响应 artifact/浏览器 Blob 完全同 bytes：1385 bytes，UTF8/LF 三行/末 LF/无 BOM，SHA256 **`6d197bb6dae0565444106d64eec91b3deb4dad9e16ed540e8e0ac4ad927ce1d3`**。原始 request/response、preview、`browser-links.txt`、`artifact-sha256.json` 和 `browser-proof.json` 均在 p1；下载没有第二 POST，输入/source/Binding Save 仍使结果失效。
+
+| 同文件行 | 原生成配置与真实 marker | 关键结果 |
+|---|---|---|
+| 1 WS | `v2rayN-config-0.json` / `v2rayN-marker-ws.txt` | typed23079 → raw patch final/URI/生成23080；host/path/TLS/SNI/pin/ALPN 保持；marker body `xui-vless-transport-proof-1980-ws`。 |
+| 2 gRPC | `v2rayN-config-1.json` / `v2rayN-marker-grpc.txt` | serviceName/authority/multi 保持，原真实 Config 本地 idle60/health20/false/0 与 server9/4/true/12345 不同仍连接；marker body `xui-vless-transport-proof-1980-grpc`。 |
+| 3 XHTTP | `v2rayN-config-2.json` / `v2rayN-marker-xhttp.txt` | 外层 host/path/packet-up 胜过 extra 中 ignored 值；effective session header/X-Session-1980、seq query/seq1980 与 padding 对象逐值相同，遮蔽 outer 不混入；marker body `xui-vless-transport-proof-1980-xhttp`。 |
+
+每行消费均直接读同一 `browser-links.txt` 对应行，经原 Resolve → InitApp/真实 Config → ContextBuilder.Build → Generator，完整 ServiceLib 构建 0 Warning/0 Error，再原 Xray 启动与 curl SOCKS 实际访问 marker。原 Profile/本地 Config/三生成配置、三 Xray 日志、marker 服务端时刻/URL、body 与 `consumer-results.json` 全保留。附加最小原 consumer literal/TrimEx characterization 保存 `v2rayN-literal-config.json`、`v2rayN-trim-config.json` 和 `consumer-literal-inputs.json`；这些解析/生成反证没有冒充连接结果。
+
+私有 CA 通过独立 `SSL_CERT_FILE=p1/proof-ca.crt` 提供，URI 不含 CA 或 insecure；pin 从 leaf DER 独立 SHA256。私有 proot 只隔离 canonical Agent config/unit 路径，native service-command server 控制真实 Core/proc/API；不是宿主 systemd/Bootstrap/公开部署证明。
+
+最终 `p1/db-trace-summary.json`：3 次导出请求，export 调用栈行写 **0**、各 HTTP goroutine 请求期间行写 **0**；原 production poll 独立 **2** 次行写（contribution watermarks/usage），总追踪10写，未记录 SQL row 值。原 Push/Save/poll 写独立归因，原生产 polling 没停。完整 trace/Controller/Agent/SSH/Core 原日志保留。首次较长 root 在启动前触及 UDS 限制的失败材料保留；checkpoint 曾提前报告退出/trace终态，随即更正，最终这里只采用实核退出0后的 summary/端口回执。
+
+`verification.json` 是本人综合索引，含原始来源/版本/Blob/三 marker/trace；`ports-released.json` 已逐一 bind 核10冻结端口释放。本人运行进程/写入已收束（见退出0及端口回执）、shared Reference/STATUS 保全资源不改动。最终产品 diff/连续 commit/材料 hash 索引在本人任务目录 `delivery.json`、`worker-product.patch`、`pm-document-imports.patch`、`materials-sha256.json`。
+
+### 交回 PM 单写验收位置
+
+本任务冻结合同不改；交回后 PM 接单写本实际证据段的独立亲验/最终验收/PR/lifecycle。PM current 待准确更新的位置：PM15 README116/128、PLAN3、REFERENCE_NOTES11/13 的待验证措辞；PM16 README336 的静态 consumer能力说明；STATUS9/静态导出能力行的当前证明状态。catalog 四行已声明冻结范围，验收时按实际结果核 Minimal verification 与当前索引，不扩大 owner/534/调用边。原 static-links85 已链接本题，保持原 accepted 范围；用户要求/原文及其余 PM 单写来源按原 assignment 同产品 PR 收口。首次 checkpoint 的终态误报已更正；按 DELIVERY 的准确交回规则，Worker 停止新增实质判断，安全交回既有完整产品与运行事实，以 decision 提交原 PM 接续验收，不以 delivered 越过该交回安排。PM 独立亲验和唯一产品 PR/Issue/Role/Git 收口尚待 PM，Worker 结果不代替 acceptance。
