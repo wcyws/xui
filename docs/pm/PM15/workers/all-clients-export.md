@@ -105,7 +105,7 @@ call edges只移除 `C24-F07→C24-F01`，新增 `C24-F07→C24-F09`、`C02-F55�
 
 ## 本人 Reference 与复跑材料
 
-PM 本人已核两个 shared checkout clean/固定 HEAD并实读下列适用完整源码，hash/实际范围在 PM assigned `.local/all-clients-export/reference-read.json`。Worker也记录自己的实读，不抄 Supervisor/PM/accepted 的声明。
+Worker 本人已核两个 shared checkout clean/固定 HEAD并实读下列适用完整源码，实际 hash/范围与采用拒绝在 Worker assigned `.local/all-clients-export/reference-read.json`；PM 本人来源记录在 PM assigned 同题目录。两者分别保留，Supervisor/PM/accepted 的阅读不冒用为 Worker 实读。
 
 | 固定来源 | 适用正文 | 采用/拒绝 |
 |---|---|---|
@@ -119,16 +119,50 @@ PM 本人已核两个 shared checkout clean/固定 HEAD并实读下列适用完�
 
 ```sh
 node tools/static-links-proof/run.mjs all-clients-deps
+node tools/static-links-proof/run.mjs all-clients-test-ui
 node tools/static-links-proof/run.mjs all-clients-proof .local/all-clients-export/p1 http://127.0.0.1:21986 .local/all-clients-export/worker-input.json
 ```
 
-deps 在本题私有目录，固定 Xray26.7.28 官方ZIP SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`、原 proot commit `25dc6a3134891f98a79f57ce1c2c1b23ff15cad1`、Playwright1.64.0/宿主Chrome；真实version/hash与退出保存。无需重新下载构建原v2rayN矩阵，原native直接消费已足本题最小真实消费。
+`all-clients-deps` 从本树 web/package-lock 在本题私有 web-deps 执行 npm ci；缺 web/node_modules 时只建指向该目录的链接，既有依赖入口保留。Core/browser/proot deps 在本题私有目录，固定 Xray26.7.28 官方ZIP SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`、原 proot commit `25dc6a3134891f98a79f57ce1c2c1b23ff15cad1`、Playwright1.64.0/宿主Chrome；真实version/hash与退出保存。无需重新下载构建原v2rayN矩阵，原native直接消费已足本题最小真实消费。
 
 本题唯一私有 fixture JSON 输入：`fixture_id,node_id,server_name,clients`；`clients`恰两个完整literal `{id,name,email,vless_uuid,hy2_auth,xray_user_stat_identity}`。Worker用 `worker-private-1986`、`zip-worker-node-1986`、`zip-worker-1986.xui.test`，Client `zip-worker-a-1986`/`zip-worker-b-1986`，UUID分别 `88888888-8888-4888-8888-888888888888`/`99999999-9999-4999-8999-999999999999`，auth/stat不同并含 `%41`/`+`/Unicode。两个 Client 均经原 ClientCreator/Assigner建真实独立身份与 enabled Binding（VLESS/HY2两ID）和显式 B；源不能手造导出或 applied，必须原 Push形成不可变修订。固定私有端口 SSH21886/HTTP21986/VLESS23086/HY2 UDP23186/Core API23286/marker23386/两SOCKS23486、23586；短root确保UDS<108bytes，前后端口bind可核。PSK按原native可保真值，证书随机新建；所有literal expected在导出之前从fixture输入/明确合同保存，不从生成结果反推。
 
 正常 Clients 实际加入 A 的 native VLESS 单连接和 B 的 native HY2 单连接，显式各本地端口，集合一次POST、完整per-Client预览及一个ZIP Blob。解压标准ZIP，按JSON映射核全部entry数量/顺序/原完整内容/UTF8字节/hash相等；ZIP/native文件核各自原认证及原完整内容不串用户；stat identity只在原source成员映射核对应关系，不新增到ZIP/native文件，native既有字段保持。**至少一个解出的完整原native文件不改字节，直接固定Xray config-test/run取得真实marker**；复用原两consumer loop可对两原文件分别消费，记录额外CA/leaf pin、argv/PID/自然退出和marker。可在同fixture补一次raw A/Base64 B集合验证三格式原字节，旧消费者矩阵不重跑。
 
 Go/HTTP测试覆盖逐项F09/F01/source读取次数与顺序、三格式原字节、两个真实不同认证Client、applied/current身份隔离、任一blocked/unsupported全ZIP null但全部原诊断、mandatory后项失败零结果/原cause、不合法集合与native读取前拒绝；ZIP用标准Reader解压验证完整entry，而非只匹配编码字符串。REST/UI定向验证实际POST/result lossless字段/编码Blob、正常加入替换移除清空、多Client原facts、同次预览下载无第二POST、状态失效与迟到响应。root/router测试验证同实例实际新路由；必要包测试/typecheck与原正常运行链足够，不写形式Gate或扩大旧测试。
+
+## Worker 实施与实际证明
+
+### 首轮取得与本人实读
+
+本人唯一 thread `01a12081-67c3-7463-9b3c-a7b5f8c7d393`，首个非空 turn `01a12081-6895-7423-8687-5aa85ea5bd0b`；原请求、持久 thread/read 与按 assigned cwd、limit=10 的完整 thread/list 一页仅本人，nextCursor=null，分别在本树 `.local/all-clients-export/{thread-read.json,thread-list.json}`。实际 rollout `turn_context` 在 `runtime-context.json` 核 gpt-6.1-sol/xhigh、never、danger-full-access；`runtime-live-final.json` fresh 核同 thread/turn、inProgress/error=null，不把进行中称为 completed。本人 Linux capi、HOME=/home/capi、CODEX_HOME=/home/capi/.codex，自有 auth.json mode600 和自有 App Server Unix socket；只记录属主/权限/路径，不输出认证内容。`environment.json` 保存实际环境、socket、detached HEAD与冻结祖先，`allowed-paths.json` 精确27路径。
+
+首次在 assigned 实际 fetch origin codex/pm15-all-clients-export-1986，detached HEAD 为 `9d8464ac839348cc68ed28d986098bf2fbd13997`，包含原冻结 `f536c703b29497eb2ec1049e55677a64a44b011e`。从本树 README→USER_REQUIREMENTS→DELIVERY→本 Worker route 完整读冻结任务/current，按指定范围实读 PRODUCT/ARCHITECTURE、共享 source/身份/current限制/三格式/native端口及pin完整对应正文、catalog 双镜像及调用边、原真实 provider/consumer/runner和上表 Reference，向 PM 返回实际取得/理解/旧证据边界后实施。`source-read.json` 保存实际文件 blob/hash、范围及依据，`reference-read.json` 保存本人源码行范围/hash/固定HEAD、采用与拒绝；原 assignment/path-audit/reference-read 只读作授权来源，不冒用他人或旧 accepted 的实读/运行证明。
+
+文档指令实际取得 `8b5ad41f86a73c9315a433272ec158281cd6690c`，本树 cherry-pick 实际为 `5cc3afa0e7c9b0a23bec89fac6d99ec900609097`，仅指定 STATUS/PM15 README 文档；本人新任务两项措辞修订独立提交 `7e1bba6e173021a766ec600e54798ac7fdc2469d`。已回执实际集成SHA；PM start-receipt-001核三必要blob与PM79078468同版后不重复pick。同题全部实施由本人单写27最大路径，必要产品/材料22路径及本任务实际使用，PM单写14个current/catalog。无辅助agent、另一分支/Issue/PR、集合外扩展或业务fallback删除。
+
+### 产品与固定版本运行
+
+连续产品提交 `0c15cdc367c919d69b114df0bc5fbff1cc52cd38` 和 `2fd41d1527521f51cfd20a0315186cf4f954171a` 已返回 PM。domain 全集合读取前校验，按序每项原 F09/F01一次，标准内存ZIP保全部原文件；HTTP薄common与同 exporter root/router 已接线，实际 route_count=45。正常 Clients 临时集合从原持久 Binding输入加入，原位替换/移除/清空；每次预览一次批量POST，下载只解外层Base64为Blob，显示逐Client完整原结果。选择/输入/身份编辑或保存开始/Binding/解绑/删除/reload使旧结果失效；API清集合与token丢迟到响应，原业务provider/renderer/历史认证/current限制保持。
+
+首个新 p1 正常 Controller/SQLite/原 Push/嵌入SPA/REST/ZIP已形成并发送 checkpoint1014；该检查点没有作为审批等待。随后两原文件直接消费、trace、退出均完成。因新增身份保存开始失效链，在**clean固定产品2fd41d15**以新 p3 作最后同题运行；`p3/proof-head.json` 记录实际HEAD和空tracked status。命令为上述 proof 入口将 root 改 `.local/all-clients-export/p3`，输入仍本人 worker-input.json；日志 `p3-run.log` exit0。之后只补文档，不再占用同题端口或重跑未变产品/旧矩阵。
+
+| 本人实际结果 | 本树 `.local/all-clients-export/` 证据入口 |
+|---|---|
+| 两新不同认证Client经原Create/Assign/显式B及同SQLite原Push产生不可变修订 `664e8ccab5f51f7e5219a6d15da14a78`，非SQL伪applied | p3/clients-readback.json、expected.json、push-result.json、persistent-source.json |
+| 正常页面A native VLESS、B native HY2加入零POST；初次preview一批POST/零单项POST；逐Client完整内容/URI/来源/限制和下载Blob相等；再preview一次专测identity Save失效，每次下载均无第二POST；原位替换保持顺序/移除/清空通过 | p3/browser-proof.json、browser-batch-request.json、browser.zip.response.json、browser.zip.verify.json |
+| Python标准ZIP Reader核恰两entry及顺序/名字映射，各UTF8字节与同次原content相等；VLESS 723bytes/HY2 1068bytes，认证不串用户；另同fixture raw A/Base64 B ZIP保原完整内层文本，无前端重建 | p3/browser.zip、extracted/client-0001及0002/xui-xray-client.json、mixed.zip.verify.json |
+| 两完整解出原native文件直接固定Xray config-test/run，各test_exit=0/run_exit=0、单独SOCKS marker命中；VLESS额外私有CA无pin、HY2leafpin无额外CA；原文件hash前后相等 | p3/native-consumption.json、vless-config-test.log、hy2-config-test.log、vless-marker.txt、hy2-marker.txt；markers为xui-all-clients-1986-vless及hy2 |
+| 原修订只读核Frozen.Compiled.JSON/Config相等、InboundBindings两入站/两Client、ClientIdentities及每名Client各stat/auth/member与fixture对应；stat仅核原source映射，不加入ZIP/native文件 | p3/persistent-source.json/log；亦沿原p1修订补同断言，未重建实验室 |
+| 4次导出含no-source/初次ZIP/保存失效再preview/mixed，导出stack写0、HTTP goroutine写0；独立production poll写4，记录table/stack不记录rowdata，identity显式Save与导出分开 | p3/db-trace-summary.json、db-trace.jsonl、controller-trace.go、overlay.json |
+| 两consumer与Controller/Agent正常exit0；fixture SSH按原SIGTERM退出；8 TCP与HY2 UDP bind释放，12:06:18 UTC全部退净 | p3/native-consumption.json、ports-released.json；精确PID/argv/退出已存，无在途运行 |
+| 四相关Go包、REST/dialog/Blob/输入与API/卸载迟到、typecheck及正常SPA build通过；新增F07/App/HTTP count=1定向非缓存通过（router此筛选无匹配，原完整router包已通过） | go-tests.log、go-all-clients-final.log、ui-tests.log、typecheck.log、p3-run.log；deps/versions.json、deps-observation.json记录固定Core/Go/Chrome/Playwright实际版本及hash |
+
+可只读重核既有修订，不开Controller/端口：`node tools/static-links-proof/run.mjs all-clients-source-receipt .local/all-clients-export/p3`。失败的早期一次App接口静态比较编译错误和新test错误类型已修正，成功证据以上述实际后继为准；两真实运行p1/p3均成功。私有 proot及service-command bridge控制真实Core/CLI/API，但不是宿主systemd/Bootstrap证明；私有CA与native pin信任差异保持原披露。旧raw/Base64/native accepted矩阵按未改版本复用，未重验、调查或唤醒历史paused/accepted/#1498。
+
+### 精确文档交回
+
+PM单写14路径的原位措辞/字段缺口在本树 `.local/all-clients-export/pm-document-handoff.md`，双镜像实际字段建议在 `pm-catalog-handoff.json`；任务状态、固定产品证明与PM待亲验分开。C24-F07/F55/F29/root/router从冻结待实施替换为当前实际；F07→F09、F55→F07与F01 actor移除F07已按原授权，永久owner/534条/其他列及调用保持。没有必要集合外扩展或未决技术裁决。PM用本人新p2亲验、最终current/catalog/唯一PR及Issue合并、材料稳定迁移和生命周期资源收口仍由PM完成，Worker不自行accept/merge/archive。
 
 ## PM 独立新输入与验收
 
@@ -143,7 +177,7 @@ PM独立核两真实Client/Get/Binding/同SQLite/原Push来源，POST与完整ro
 
 ## 交付、文档与子链收口
 
-当前状态：合同已冻结，产品尚未实施；native/raw/Base64历史已交，新的集合与ZIP尚无运行证明。冻结checkpoint后继续；首个真实HTTP/root/页面集成及能力checkpoint都是检查点，不等审批。唯一 Worker交完整实现、最小材料、测试/真实运行与文档缺口，delivered后立即自然final；PM核自然completed/error、独立亲验及唯一产品PR/Issue合并后才accept/归档Worker。
+当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验及最终共享current/catalog、唯一PR/Issue合并与收口仍待PM完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker完整交回后delivered并立即自然final，PM核自然completed/error、独立亲验及产品合并后才accept/归档Worker。
 
 必要current/catalog/共享正文与产品同PR原位整理；发布依赖文档实际fetch/read/integrate指定版本并回执，再执行依赖动作。仅文档变更不重跑未变产品测试。PM产品验收/返修/合并、Worker验收/归档/必要证据稳定迁移及worktree资源回收归PM；Supervisor只核本PM能力短包/文档/生命周期。PM clean assigned/唯一branch及本人原证据留Supervisor。
 
