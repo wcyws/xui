@@ -46,7 +46,7 @@ PM 已实际核 shared 3x-ui/Xray checkout clean/HEAD，并读取本次包装与
 
 ## 单写路径与文档责任
 
-Worker 仅可写以下 **12 个精确 tracked 路径**，不能扩整目录：
+Worker 仅可写以下 **13 个精确 tracked 路径**，不能扩整目录：
 
 ```text
 internal/controller/export/static.go
@@ -56,6 +56,7 @@ internal/controller/export/base64_test.go
 internal/controller/export/static_integration_test.go
 internal/controller/httpapi/export/static_test.go
 web/src/api/types.ts
+web/src/api/restApiClient.ts
 web/src/features/export/SubscriptionExportDialog.tsx
 web/src/features/export/SubscriptionExportDialog.test.tsx
 tools/static-links-proof/prepare.go
@@ -63,7 +64,9 @@ tools/static-links-proof/run.mjs
 docs/pm/PM15/workers/subscription-file-import.md
 ```
 
-`endpoints.go` **只改 validateRequest 合法 format 条件**，F01 source/事实组合其余行为不变。Go DTO、provider、renderer、consumer 及正常 root/HTTP handler 不另扩。preserve 原 raw/transport runner 入口；新增本次 mode 共用原准备/正常启动，不复制来源或另造证明平台。业务/fallback/兼容代码删除未授权，确需删除先报告作用/原因/影响，PM 沿原链处理。
+`endpoints.go` **只改 validateRequest 合法 format 条件**，F01 source/事实组合其余行为不变。`restApiClient.ts` **只在 isStaticExportResult 的 artifact.filename 条件接受原 xui-links.txt 或冻结 xui-subscription-base64.txt**；其余 rows、媒体、content、envelope、null、error 和单 fetch 语义不变，不扩 API/test 目录，不增加编码、来源或校验机制。该第13条 Worker/第26条产品路径由 Supervisor decision985 窄扩授权，更新的原 assignment SHA256 为 `4100605d0ad724c52614688a76c74d4e1d6042bd696f899c7054109eea305f6f`。原 raw filename 条件真实漏接本次能力，修补不改变新业务目标或授权业务删除；PM 发布本合同精确提交，Worker 实际 fetch/读取/集成回执后才能写该路径。
+
+Go DTO、provider、renderer及正常 root/HTTP handler 不另扩。preserve 原 raw/transport runner 入口；新增本次 mode 共用原准备/正常启动，不复制来源或另造证明平台。业务/fallback/兼容代码删除未授权，确需删除先报告作用/原因/影响，PM 沿原链处理。
 
 PM 单写其余 **13 个精确路径**：PM15 README/PLAN/REFERENCE_NOTES/static-links；PM16 README/WEB；core STATUS/ARCHITECTURE/DELIVERY_STAGES；catalog API_COMMANDS/active_function_ownership.csv/FUNCTION_CONTRACTS/active_call_edges.csv，完整名单取原 assignment/path-audit。只替换当前 raw-only/Base64 planned 与本次接线；保原有效行为及 accepted 证明，不预写 merge/archive。Worker 给这些文件的具体缺口位置，不自行改。
 
@@ -77,7 +80,7 @@ catalog 保 534 Functions/permanent owner/points/signatures/其他字段，F04 r
 
 冻结新 literal：Node `subscription-file-node-1982`，Client `subscription-file-client-1982`，stat `subscription-file-stat-1982`；UUID `33333333-3333-4333-8333-333333333333`；HY2Auth `file:%41:@/?#+ 空格/用户`；Salamander PSK `file-psk:%41+ 空格/用户`。Node alias `Subscription %41+ 用户`；入站 ID `vless-file-1982`/`hy2-file-1982`，tag `a-vless-file`/`b-hy2-file`。VLESS typed port 23081 经原 final patch 成 23082，RAW/TLS/vision/ALPN `http/1.1`；HY2 23182/h3/Salamander；显式 host 127.0.0.1/SNI `subscription-file-1982.xui.test`，新私有 CA 和 leaf pin 独立派生。SSH 21882、HTTP 21982、Xray API 23282、marker 23382、consumer SOCKS 23482；marker `xui-subscription-file-proof-1982`，URL `http://127.0.0.1:23382/marker`。启动前核自己的端口/UDS 可用；Worker 与 PM proof 顺序跑，不共用运行实例或旧产物。
 
-Worker 自己新 root `.local/subscription-file-import/p1`。PM **独立亲跑**在自己的全新 `.local/subscription-file-import/p2`，命令：
+Worker 首轮 `.local/subscription-file-import/p1` 在真实 Base64 HTTP 响应后因原 REST filename 条件被拒而退出1，未进入完整导入/marker成功；原失败日志和已清理端口/进程证据保留。获准窄扩后用全新 `.local/subscription-file-import/p1b` 重跑，不复用 p1 的响应或产物作成功。PM **独立亲跑**在自己的全新 `.local/subscription-file-import/p2`，命令：
 
 ```sh
 node tools/static-links-proof/run.mjs file-deps
