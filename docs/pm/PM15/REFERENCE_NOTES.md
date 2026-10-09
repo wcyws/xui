@@ -1,5 +1,17 @@
 # PM15 Reference实读
 
+## VLESS WS/gRPC/XHTTP #1980
+
+PM15-1980 本人核两个 shared checkout clean/HEAD，实际读下列固定源码与真实生成调用；原 #1978 Reviewer/static raw 包仅作已交来源与定位，不冒用其阅读。新文件 hash、实际范围和入口在本人 assigned `.local/vless-transport-links-1980/reference-read.json`，完整原 v2rayN 归档在本题私有 reference 目录；未改 shared Reference/客户端。
+
+| 固定 Reference | 本人实读 | 采用/拒绝 |
+|---|---|---|
+| Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | infra/conf/transport_internet.go 有效 method/network/config 优先级；transport_method.go WS/GRPC/SplitHTTP/XMUX 与 extra Build；transport/internet/websocket、grpc、splithttp 的 config/hub/dialer 适用正文 | 采用真实 alias、peer path/host/service、有效 extra 替换后外层 host/path/mode 优先；gRPC 调优与 WS heartbeat 是本地值，不要求对端相等。拒绝 WS+REALITY、不能完整 URI 表达的 headers/downloadSettings，不能合并已遮蔽 XHTTP 外层高级字段。 |
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | frontend/src/lib/xray/inbound-link.ts WS/gRPC/XHTTP/extra 分支 | 采用参数名称/交互定位；拒绝 fallback host/port、清参数和更宽 encryption/flow，不用它代替 Xray 生效语义。 |
+| v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | VLESSFmt/BaseFmt Resolve/query；Utils.ParseQueryString、Extension.TrimEx；V2rayOutboundService WS/gRPC/XHTTP；AppManager.InitApp/ConfigHandler、CoreConfigContextBuilder 与 CoreConfigV2rayService 原生成入口 | query 一次 decode，TrimEx 会改变 host/path/serviceName/authority/mode 的首尾空白则精准 unsupported；XHTTP JSON extra 原传给 Core，gRPC 采用 Config 本地默认60/20/false/0。完整原 Config/ContextBuilder/Generator 已用于同 Blob 三行真实连接证明，不手造 outbound 或改客户端。 |
+
+字段/unsupported 和最小真实材料只在 [唯一任务](workers/vless-transport-links.md)。PM 在本题私有目录构建固定原 ServiceLib（0 warnings/errors），实际走原 Resolve/InitApp/Config/ContextBuilder/Generator：WS 首尾空白会被 TrimEx 改值，gRPC 内部保留字符与原本地60/20默认保留，XHTTP extra 的 int64 最大值、false/0保持；原始生成 config/Profile与日志见本题 `pm-consumer-contract-verification.json`。这些消费者合同验证与产品连接证明分开保存。PM 已在本题全新私有 p2 通过正常 Push/Clients 同 Blob 三行走固定原 v2rayN 完整生成与 Xray 到达三个 marker，原 ServiceLib 的209个文件运行前后与固定归档 hash 一致；真实结果在 pm-capability-evidence.json 和唯一任务。私有 CA 信任由 SSL_CERT_FILE 另供，不由 URI 建立。原 source/身份/current/HTTP/root/同 artifact 合同和 #1978 已验结果继续复用。
+
 ## 两P0 raw静态链接 #1978
 
 PM本人核shared两checkout clean、精确commit和相关文件SHA256，原12份在线source snapshot hash与facts匹配；实际读源码/调用，复用定位而不冒用Reviewer回执。原snapshot在 `/work/xui/.local/supervisor-static-links-20261009/review/sources/` 只读，文件hash/固定URL入口取facts.online_source_snapshots；本轮具体读取/工具配置证据在PM `.local/static-links-1978/`。

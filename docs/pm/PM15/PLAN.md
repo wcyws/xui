@@ -1,7 +1,9 @@
-# PM15 #1978结果与完成边界
+# PM15 当前能力目标与完成边界
 
-两P0 raw静态链接已闭合真实provider→HTTP/root→Clients预览→同次Blob下载→指定客户端消费。默认applied从原LastApplied/不可变Frozen取最终认证，显式saved_draft经原CompileFrozen并标未应用；当前身份变化、Binding/B/A与独立Node观察分别表达。完整合同、allowlist、可运行材料与PM独立验收在[唯一任务](workers/static-links.md)。
+本轮 #1980 已为正常 Clients 静态 raw 导出补齐 VLESS WS/gRPC/XHTTP。原 #1978 的 source/身份/限制/HTTP/root/同 artifact 共享合同复用；唯一完整任务、单写范围、fixed Reference 字段表达与 PM 亲验路径在 [vless-transport-links](workers/vless-transport-links.md)。
 
-PM独立亲验新SQLite/正常嵌入SPA/原显式Push形成真实applied，同一下载文件经v2rayN原Resolve/真实Config/ContextBuilder→pinnedXray和官方HY2 Config/client访问marker；历史身份/不可Compile、当前限制、策略差异/unknown、unsupported与导出只读的必要反证已核。产品PR与Issue、唯一Worker自然final-close和准确Git/最小必要资源沿原目标收口，精确终态在原Issue；PM自身clean树/branch留Supervisor，本周期后手动交接，不自动派下一段。
+有效 final 参数、XHTTP extra 替换规则、客户端 TrimEx 与 gRPC 本地调优边界已冻结并实现；唯一正式 Worker 交同一完整结果。PM 已独立读 diff/literal/runner，在自己全新私有 root 亲验正常嵌入 SPA/同库/原 Push →同 Blob 三行→固定 v2rayN 原 Resolve/InitApp/Config/ContextBuilder/Generator→Xray 的三个 marker，相关 renderer/provider/UI 与原 TLS helper 回归通过；未重跑 #1978 或其他 accepted 矩阵。必要 current、用户原文/index 和 catalog 同产品 PR；精确 merge/Issue/Worker 自然终态及资源收口见 #1980，不在计划中预写。
 
-原[六非Relay出站Copy](workers/cross-node-outbound-copy.md)和[两P0入站Copy](workers/cross-node-inbound-copy.md)保持已交范围；默认Freedom集合、其他Template/Relay、Base64/client JSON/all-clients仍未交。私有CA额外信任与URI消费分别披露。本结果没有独立Zcode旁包，#292 Reserve不作依赖。
+完整自动推进授权已经恢复；#1978 原轮“手动交接”仅为历史实际安排，不成为本题停令。PM 自身 clean tree/branch 留 Supervisor；创建/交付/accept/归档与 merge 各自取真实回执，不用 idle 或 checkpoint 代替完成。
+
+已交 [两 P0 raw 静态链接](workers/static-links.md)、[六非 Relay 出站 Copy](workers/cross-node-outbound-copy.md)、[两 P0 入站 Copy](workers/cross-node-inbound-copy.md)保持原范围。默认 Freedom 集合、其他 Template/Relay、Base64/client JSON/all-clients 仍未交，私有 CA 额外信任与 URI 消费分别披露。本题不拆独立 Zcode 旁包，旧 #292 Reserve 不是依赖。

@@ -12,7 +12,7 @@
 
 Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完整任务启动；取得同一冻结版本，首核本人持久thread/非空turn/config/cwd/HEAD/allowlist并report status说明理解及安排。产品适用原文：PRODUCT定义/P0/身份/保存应用/两层A-B/Relay/非目标；ARCHITECTURE总体/单一生成/依赖方向；PM15 README/PLAN/REFERENCE_NOTES；PM17 Frozen/GetRevision/LastApplied/Compile、PM04 Client/Binding、PM10 B/A/ledger/getter、PM09 observation/runtime-confirmation、PM16 Clients/API/WEB、PM00 composition的完整适用章节和真实provider。catalog本链完整CSV/MD行及双边edge，导航取catalog/README；已读未变复用。旧1965只取Copy保存≠Compile≠显式Push边界，旧全部矩阵不重验。
 
-完成顺序：首次真实HTTP/root/REST/页面集成后checkpoint纠偏且继续；交同一fixed-head实现及下面可运行材料、必要测试和实际结果；Worker完整交付用delivered并立即自然final。PM单写current/catalog，亲验真实消费、合并唯一产品PR、Issue/Worker自然close与Git/必要资源收口后才delivered并立即自然final。PM自身clean树/branch留Supervisor，本产品后手动交接、不派下一周期。
+#1978 历史完成顺序：首次真实HTTP/root/REST/页面集成后checkpoint纠偏且继续；交同一fixed-head实现及下面可运行材料、必要测试和实际结果；Worker完整交付用delivered并立即自然final。PM单写current/catalog，亲验真实消费、合并唯一产品PR、Issue/Worker自然close与Git/必要资源收口后才delivered并立即自然final。当时 PM自身clean树/branch留Supervisor，本产品后手动交接、不派下一周期；此历史安排不约束已经恢复自动推进授权的 #1980。
 
 ## 入口、一次生成与文件
 
@@ -82,7 +82,7 @@ PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读�
 
 | 分支 | 此次支持 | 精准unsupported边界 |
 |---|---|---|
-| VLESS RAW none/TLS/REALITY | decryption恰none→encryption=none；vless源UUID；raw/tcp→type=tcp；per-client非空flow优先，否则final settings.flow；空或xtls-rprx-vision，vision限TLS/REALITY RAW | 缺/空/非none decryption含MLKEM不能照抄encryption；WS/gRPC/XHTTP、RAW HTTP header、TCP/UDP mask/testseed/reverse等给final字段path |
+| VLESS RAW none/TLS/REALITY | decryption恰none→encryption=none；vless源UUID；raw/tcp→type=tcp；per-client非空flow优先，否则final settings.flow；空或xtls-rprx-vision，vision限TLS/REALITY RAW | 缺/空/非none decryption含MLKEM不能照抄encryption；RAW HTTP header、TCP/UDP mask/testseed/reverse等给final字段path。WS/gRPC/XHTTP 原 #1978 未交边界由 [#1980 唯一 transport 合同](vless-transport-links.md)接续，共享 DTO/source/身份/限制/HTTP/root/同 artifact 规则保持。 |
 | VLESS TLS | 显式SNI/security=tls/fp=chrome；final ALPN普通token源顺序逗号，缺/空省略；可选pin→native pcs叶pin语义 | token自身逗号、客户端额外CA/mTLS/ECH/不能表示握手要求，服务端cert/key/path不输出 |
 | VLESS REALITY | final 32byte RawURL Base64 privateKey→标准crypto/ecdh.X25519 NewPrivateKey.PublicKey→pbk RawURL Base64；显式SNI属于final serverNames；sid属于shortIds；fp/flow；final min/maxClientVer需容纳pinned26.7.28 | storedpublicKey/target不作pbk，privateKey不出response/file/log；附加不可表示握手字段精准reason |
 | HY2 Hysteria TLS | finalversion2；selected成员原完整HY2Auth userinfo；hysteria2显式host/port/SNI、insecure=0；ALPN缺/空按WithNextProto h3或显式仅[h3]，可输出alpn=h3 | customALPN官方不消费；UUID/stat/transportAuth不代auth，不抄客户端默认带宽/congestion |
@@ -228,4 +228,4 @@ fixture预备真实Node/身份/Binding/B/A/短期证书；proot仅隔离canonica
 
 Worker最终返修的必要54份原始response/Blob/marker/trace/运行与测试log、Reference hashes及原task已按字节复制至本PM assigned `.local/static-links-1978/worker-return-evidence/`（共161772bytes），`manifest.json`保原路径、新路径/哈希/Worker06f387a9及delivered959；这是完成Worker树回收前的最小证据保全，不保全旧开发试跑、可重建SDK/下载/二进制或整树。PM独立`pm-proof2{,-identity}`仍是本次验收依据，旧accepted/指定共享资源未触碰。
 
-本结果已满足两P0 raw必要证明，获准current/catalog同步本实际能力，永久owner/534 Function和未授权文档保持。唯一产品PR/Issue、最新959 Worker自然close、准确Git和最小必要资源终态在原Issue与PM交付包记录，不预写merge/archive。旧Copy/独立Save/Compile/显式Push、默认Freedom集合缺口、其他Template/Relay/Base64/client JSON/all-clients分别保留；本轮结束后Supervisor暂停并手动交接，不自动派下一周期。
+本结果已满足两P0 raw必要证明，获准current/catalog同步本实际能力，永久owner/534 Function和未授权文档保持。唯一产品PR/Issue、最新959 Worker自然close、准确Git和最小必要资源终态在原Issue与PM交付包记录，不预写merge/archive。旧Copy/独立Save/Compile/显式Push、默认Freedom集合缺口、其他Template/Relay/Base64/client JSON/all-clients分别保留；#1978 当时 Supervisor 暂停并手动交接的安排是历史事实，后续 [用户恢复自动推进原文](../../../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效，current 执行见 DELIVERY/STATUS。

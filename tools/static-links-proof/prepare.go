@@ -28,6 +28,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -51,7 +52,7 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
 
-const (
+var (
 	proofNode   = "static-proof-node-1978"
 	proofClient = "static-proof-client"
 	proofUUID   = "11111111-1111-4111-8111-111111111111"
@@ -60,7 +61,42 @@ const (
 	proofSNI    = "static-links-1978.xui.test"
 )
 
+var proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = 21878, 21978, 23278, 23378
+var proofCredential, proofSSHPassword, proofStat = "static-proof-credential-1978", "static-proof-ssh-1978", "static-proof-stat"
+var transportFixture bool
+
+// Literal expectations are independent of the static renderer and are persisted
+// before the fixture runs Compile or the export HTTP handler.
+func transportExpected(pin string) map[string]any {
+	return map[string]any{
+		"node_id": "vless-transport-node-1980", "client_id": "vless-transport-client-1980", "vless_uuid": "22222222-2222-4222-8222-222222222222",
+		"host": "127.0.0.1", "server_name": "vless-transport-1980.xui.test", "pin_sha256": pin, "source": "applied", "filename": "xui-links.txt", "media_type": "text/plain; charset=utf-8",
+		"marker": "xui-vless-transport-proof-1980", "marker_url": "http://127.0.0.1:23480/marker",
+		"rows": []any{
+			map[string]any{"id": "ws-proof-1980", "port": 23080, "type": "ws", "host": "vless-transport-1980.xui.test", "path": "/ws1980", "alpn": []string{"http/1.1"}},
+			map[string]any{"id": "grpc-proof-1980", "port": 23180, "type": "grpc", "serviceName": "grpc1980", "authority": "vless-transport-1980.xui.test", "mode": "multi", "alpn": []string{"h2"}},
+			map[string]any{"id": "xhttp-proof-1980", "port": 23280, "type": "xhttp", "host": "vless-transport-1980.xui.test", "path": "/xhttp1980", "mode": "packet-up", "alpn": []string{"h2", "http/1.1"}, "extra": map[string]any{
+				"sessionIDPlacement": "header", "sessionIDKey": "X-Session-1980", "seqPlacement": "query", "seqKey": "seq1980", "xPaddingBytes": "100-200", "xPaddingObfsMode": false, "xPaddingKey": "pad1980", "xPaddingHeader": "X-Padding-1980", "xPaddingPlacement": "header", "xPaddingMethod": "repeat-x",
+			}},
+		},
+		"server_grpc_tuning":   map[string]any{"idle_timeout": 9, "health_check_timeout": 4, "permit_without_stream": true, "initial_windows_size": 12345, "user_agent": "server-1980"},
+		"client_grpc_defaults": map[string]any{"idle_timeout": 60, "health_check_timeout": 20, "permit_without_stream": false, "initial_windows_size": 0},
+		"typed_ws_port":        23079, "socks_ports": []int{23580, 23680, 23780},
+	}
+}
+
 func main() {
+	if len(os.Args) == 3 && strings.HasPrefix(os.Args[1], "transport-") {
+		transportFixture = true
+		proofNode, proofClient, proofUUID, proofSNI = "vless-transport-node-1980", "vless-transport-client-1980", "22222222-2222-4222-8222-222222222222", "vless-transport-1980.xui.test"
+		proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = 21880, 21980, 23380, 23480
+		proofCredential, proofSSHPassword, proofStat = "transport-credential-1980", "transport-ssh-1980", "transport-stat-1980"
+		os.Args[1] = strings.TrimPrefix(os.Args[1], "transport-")
+		if os.Args[1] == "prepare" {
+			os.Args = []string{os.Args[0], os.Args[2]}
+		}
+	}
+
 	if len(os.Args) == 3 && os.Args[1] == "node-init" {
 		root, err := filepath.Abs(os.Args[2])
 		must(err)
@@ -96,6 +132,9 @@ func main() {
 	must(os.MkdirAll(filepath.Join(root, "node/var/lib/xui"), 0700))
 	ctx := context.Background()
 	pin := certificates(root)
+	if transportFixture {
+		writeJSON(filepath.Join(root, "expected.json"), transportExpected(pin))
+	}
 	key := make([]byte, 32)
 	_, err = rand.Read(key)
 	must(err)
@@ -110,16 +149,20 @@ func main() {
 	_, err = app.RunControllerMigrations(ctx, db)
 	must(err)
 	tx := storecore.NewTransactor(db)
-	secret := codec.Encode([]byte("static-proof-ssh-1978"))
+	secret := codec.Encode([]byte(proofSSHPassword))
 	must(secret.Err())
-	_, err = storecredentials.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "static-proof-credential-1978", Name: "static proof", Kind: credentials.CredentialKindPassword, Username: "static-proof", EncryptedSecret: secret.Value()})
+	_, err = storecredentials.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: proofCredential, Name: "static proof", Kind: credentials.CredentialKindPassword, Username: "static-proof", EncryptedSecret: secret.Value()})
 	must(err)
-	_, err = storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: proofNode, Alias: "Static proof", Host: "127.0.0.1", SSHPort: 21878, CredentialID: "static-proof-credential-1978"})
+	_, err = storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: proofNode, Alias: "Static proof", Host: "127.0.0.1", SSHPort: proofSSHPort, CredentialID: proofCredential})
 	must(err)
 	cr := storeclients.NewRepository(db, tx)
-	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: proofClient, Name: "Static proof user", Email: "proof@xui.test", VLESSUUID: proofUUID, HY2Auth: proofAuth, XrayUserStatIdentity: "static-proof-stat"})
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: proofClient, Name: "Static proof user", Email: "proof@xui.test", VLESSUUID: proofUUID, HY2Auth: proofAuth, XrayUserStatIdentity: proofStat})
 	must(err)
-	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: proofNode, ClientID: proofClient, InboundIDs: []string{"vless-proof-1978", "hy2-proof-1978"}, Enabled: true})
+	inboundIDs := []string{"vless-proof-1978", "hy2-proof-1978"}
+	if transportFixture {
+		inboundIDs = []string{"ws-proof-1980", "grpc-proof-1980", "xhttp-proof-1980"}
+	}
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: proofNode, ClientID: proofClient, InboundIDs: inboundIDs, Enabled: true})
 	must(err)
 	pr := storetraffic.NewRepository(db)
 	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: proofNode, QuotaBytes: 1073741824, Mode: trafficpolicy.NodeUsageModeSumInOut})
@@ -136,10 +179,25 @@ func main() {
 		{ID: "vless-proof-1978", Tag: "a-vless-proof", Protocol: ir.ProtocolVLESS, Listen: "127.0.0.1", Port: 23077, DefaultOutboundID: "direct-proof-1978", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`), Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: tls([]string{"http/1.1"})},
 		{ID: "hy2-proof-1978", Tag: "b-hy2-proof", Protocol: ir.ProtocolHysteria2, Listen: "127.0.0.1", Port: 23178, DefaultOutboundID: "direct-proof-1978", ProtocolConfig: json.RawMessage(`{"version":2}`), Transport: transport.Config{Kind: transport.KindHysteria, Hysteria: &transport.HysteriaSettings{Version: 2, UDPIdleTimeout: 60}}, Security: tls([]string{"h3"}), FinalMask: advanced.FinalMaskConfig{UDP: []advanced.UDPMask{{Type: "salamander", Settings: &rawMask}}}},
 	}
+	if transportFixture {
+		inbounds = []drafts.InboundConfig{
+			{ID: "ws-proof-1980", Tag: "a-ws-proof", Protocol: ir.ProtocolVLESS, Listen: "127.0.0.1", Port: 23079, DefaultOutboundID: "direct-proof-1978", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`), Transport: transport.Config{Kind: transport.KindWS, WS: &transport.WSSettings{Host: proofSNI, Path: "/ws1980", HeartbeatPeriod: 7}}, Security: tls([]string{"http/1.1"})},
+			{ID: "grpc-proof-1980", Tag: "b-grpc-proof", Protocol: ir.ProtocolVLESS, Listen: "127.0.0.1", Port: 23180, DefaultOutboundID: "direct-proof-1978", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`), Transport: transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: "grpc1980", Authority: proofSNI, MultiMode: true, IdleTimeout: 9, HealthCheckTimeout: 4, PermitWithoutStream: true, InitialWindowsSize: 12345, UserAgent: "server-1980"}}, Security: tls([]string{"h2"})},
+			{ID: "xhttp-proof-1980", Tag: "c-xhttp-proof", Protocol: ir.ProtocolVLESS, Listen: "127.0.0.1", Port: 23280, DefaultOutboundID: "direct-proof-1978", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`), Transport: transport.Config{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{Host: stringPointer(proofSNI), Path: stringPointer("/xhttp1980"), Mode: "packet-up", SessionIDPlacement: stringPointer("query"), SessionIDKey: stringPointer("outer-session"), SeqPlacement: stringPointer("header"), SeqKey: stringPointer("Outer-Seq")}}, Security: tls([]string{"h2", "http/1.1"})},
+		}
+	}
+
 	outbounds := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct-proof-1978", Tag: "direct-proof", Protocol: ir.ProtocolFreedom}}}
+	if transportFixture {
+		for i := range inbounds {
+			inbounds[i].DefaultOutboundID = "direct-transport-1980"
+		}
+		outbounds[0].ID = "direct-transport-1980"
+		outbounds[0].Tag = "direct-transport-1980"
+	}
 	dr := storedrafts.NewRepository(db, tx)
 	patcher := drafts.NewPatchService(dr)
-	_, err = patcher.PatchDraft(ctx, proofNode, drafts.Patch{Inbounds: &inbounds, Outbounds: &outbounds, Core: &drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: "127.0.0.1:23278"}})
+	_, err = patcher.PatchDraft(ctx, proofNode, drafts.Patch{Inbounds: &inbounds, Outbounds: &outbounds, Core: &drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: fmt.Sprintf("127.0.0.1:%d", proofAPIPort)}})
 	must(err)
 	preview := drafts.NewPreviewService(tx, dr, cr)
 	frozen, err := preview.CompileFrozen(ctx, proofNode)
@@ -149,7 +207,16 @@ func main() {
 	all := frozen.Compiled.Config["inbounds"].([]any)
 	for _, value := range all {
 		in := value.(map[string]any)
-		if in["tag"] == "a-vless-proof" {
+		if transportFixture {
+			if in["tag"] == "a-ws-proof" {
+				in["port"] = 23080
+			}
+			if in["tag"] == "c-xhttp-proof" {
+				extra := map[string]any{"host": "ignored.xui.test", "path": "/ignored", "mode": "stream-one", "sessionIDPlacement": "header", "sessionIDKey": "X-Session-1980", "seqPlacement": "query", "seqKey": "seq1980", "xPaddingBytes": "100-200", "xPaddingObfsMode": false, "xPaddingKey": "pad1980", "xPaddingHeader": "X-Padding-1980", "xPaddingPlacement": "header", "xPaddingMethod": "repeat-x"}
+				in["streamSettings"].(map[string]any)["xhttpSettings"].(map[string]any)["extra"] = extra
+			}
+		}
+		if !transportFixture && in["tag"] == "a-vless-proof" {
 			in["port"] = 23078
 			in["settings"].(map[string]any)["flow"] = "xtls-rprx-vision"
 		}
@@ -159,8 +226,8 @@ func main() {
 	finalOutbounds := frozen.Compiled.Config["outbounds"].([]any)
 	for _, value := range finalOutbounds {
 		out := value.(map[string]any)
-		if out["tag"] == "direct-proof" {
-			out["settings"].(map[string]any)["finalRules"] = []any{map[string]any{"action": "allow", "network": "tcp", "port": "23378", "ip": []string{"127.0.0.1"}}}
+		if out["tag"] == "direct-proof" || transportFixture && out["tag"] == "direct-transport-1980" {
+			out["settings"].(map[string]any)["finalRules"] = []any{map[string]any{"action": "allow", "network": "tcp", "port": strconv.Itoa(proofMarkerPort), "ip": []string{"127.0.0.1"}}}
 		}
 	}
 	patchFields := map[string]any{"outbounds": finalOutbounds}
@@ -176,13 +243,20 @@ func main() {
 	if frozen.Draft.LastAppliedRevision != "" {
 		panic("preparation must not mark applied")
 	}
-	writeJSON(filepath.Join(root, "controller.json"), map[string]any{"database": map[string]any{"path": cfg.DatabasePath, "busy_timeout": "5s"}, "http": map[string]any{"enabled": true, "bind_address": "127.0.0.1", "port": 21978}, "https": map[string]any{"enabled": false}, "secret_codec": map[string]any{"key_file": filepath.Join(root, "secret-key")}})
-	writeJSON(filepath.Join(root, "request.json"), map[string]any{"client_id": proofClient, "format": "raw", "selection": []any{selection("vless-proof-1978", 23078, pin), selection("hy2-proof-1978", 23178, pin)}})
-	writeJSON(filepath.Join(root, "expected.json"), map[string]any{"node_id": proofNode, "client_id": proofClient, "vless_uuid": proofUUID, "hy2_auth": proofAuth, "salamander_password": proofPSK, "host": "127.0.0.1", "vless_port": 23078, "hy2_port": 23178, "server_name": proofSNI, "vless_flow": "xtls-rprx-vision", "vless_alpn": []string{"http/1.1"}, "hy2_alpn": []string{"h3"}, "pin_sha256": pin, "marker": "xui-static-links-proof-1978", "marker_url": "http://127.0.0.1:23378/marker", "filename": "xui-links.txt", "media_type": "text/plain; charset=utf-8", "source": "applied"})
+	writeJSON(filepath.Join(root, "controller.json"), map[string]any{"database": map[string]any{"path": cfg.DatabasePath, "busy_timeout": "5s"}, "http": map[string]any{"enabled": true, "bind_address": "127.0.0.1", "port": proofHTTPPort}, "https": map[string]any{"enabled": false}, "secret_codec": map[string]any{"key_file": filepath.Join(root, "secret-key")}})
+	if !transportFixture {
+		writeJSON(filepath.Join(root, "request.json"), map[string]any{"client_id": proofClient, "format": "raw", "selection": []any{selection("vless-proof-1978", 23078, pin), selection("hy2-proof-1978", 23178, pin)}})
+		writeJSON(filepath.Join(root, "expected.json"), map[string]any{"node_id": proofNode, "client_id": proofClient, "vless_uuid": proofUUID, "hy2_auth": proofAuth, "salamander_password": proofPSK, "host": "127.0.0.1", "vless_port": 23078, "hy2_port": 23178, "server_name": proofSNI, "vless_flow": "xtls-rprx-vision", "vless_alpn": []string{"http/1.1"}, "hy2_alpn": []string{"h3"}, "pin_sha256": pin, "marker": "xui-static-links-proof-1978", "marker_url": "http://127.0.0.1:23378/marker", "filename": "xui-links.txt", "media_type": "text/plain; charset=utf-8", "source": "applied"})
+	} else {
+		writeJSON(filepath.Join(root, "request.json"), map[string]any{"client_id": proofClient, "format": "raw", "selection": []any{selection("ws-proof-1980", 23080, pin), selection("grpc-proof-1980", 23180, pin), selection("xhttp-proof-1980", 23280, pin)}})
+		writeJSON(filepath.Join(root, "literal-input.json"), map[string]any{"typed_inbounds": inbounds, "raw_patch": json.RawMessage(patch), "binding": map[string]any{"node_id": proofNode, "client_id": proofClient, "inbound_ids": inboundIDs, "enabled": true}})
+	}
+
 	write(filepath.Join(root, "prepared-core.json"), frozen.Compiled.JSON)
 	fmt.Println("prepared existing-provider fixture; no revision/applied/Push; root=" + root)
 }
 
+func stringPointer(s string) *string { return &s }
 func selection(id string, port int, pin string) map[string]any {
 	return map[string]any{"node_id": proofNode, "inbound_id": id, "advertised": map[string]any{"host": "127.0.0.1", "port": port}, "tls": map[string]any{"server_name": proofSNI, "pin_sha256": pin}}
 }
@@ -241,13 +315,13 @@ func serveProofSSH(root string) {
 	signer, err := ssh.NewSignerFromKey(key)
 	must(err)
 	config := &ssh.ServerConfig{PasswordCallback: func(meta ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
-		if meta.User() != "static-proof" || !bytes.Equal(password, []byte("static-proof-ssh-1978")) {
+		if meta.User() != "static-proof" || !bytes.Equal(password, []byte(proofSSHPassword)) {
 			return nil, errors.New("authentication rejected")
 		}
 		return nil, nil
 	}}
 	config.AddHostKey(signer)
-	listener, err := net.Listen("tcp", "127.0.0.1:21878")
+	listener, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", proofSSHPort))
 	must(err)
 	defer listener.Close()
 	server := &proofSSH{root: root}

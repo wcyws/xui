@@ -113,6 +113,8 @@
 
 ## 当前状态
 
+[#1980 VLESS WS/gRPC/XHTTP 静态链接](workers/vless-transport-links.md)已接通原正常 Clients raw 导出；PM 已在全新私有 fixture 独立亲验同一 Blob 三行经固定原 v2rayN Resolve/InitApp/真实 Config/ContextBuilder/Generator → Xray 的三个 marker。最终 patch 与源 UUID 保真，XHTTP effective extra 替换后外层 host/path/mode 优先，TrimEx 改值精准 unsupported，gRPC 采用客户端本地调优；source/身份/限制/HTTP/root/同 artifact 继续取 #1978 共享合同。私有 CA 额外信任、proot 隔离、原始材料与精确产品/Worker/Git 收口入口见唯一任务及 #1980。完整自动推进授权已恢复，历史 #1978 手动暂停不约束后续；未交格式/Template/Relay 范围保持下列缺口。
+
 [#1978两P0 raw静态链接预览下载](workers/static-links.md)已接通正常 Clients →同库原 provider/HTTP/root→同次 preview/artifact Blob；PM已独立亲验下载文件经 v2rayN7.25.4原 Resolve/真实 Config/ContextBuilder→Xray26.7.28及官方 Hysteria app/v2.13.0 Config/client访问 marker。默认 applied 保原不可变 Frozen 的最终认证，显式 saved_draft 标未应用；当前 Binding/B/A与安全 Node运行事实分层，unknown不造执行，已知限制/来源冲突/unsupported无partial，策略差异仅提示待同步。输入/选择/身份或Binding Save使旧结果失效。精确运行输入、只读trace、私有CA额外信任和产品/Worker/Git收口取唯一任务与Issue。
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
@@ -123,6 +125,7 @@
 
 ## 接口与任务证据
 
+- [#1980 唯一 transport 合同与亲验路径](workers/vless-transport-links.md)：WS/gRPC/XHTTP final 字段、extra 优先级、TrimEx/local tuning 与 PM 独立同 Blob/固定原 consumer 三 marker 证明；原始材料和精确生命周期见任务及 Issue。
 - [#1978唯一合同与PM独立亲验](workers/static-links.md)：raw DTO/历史source/当前限制/URI子集、同一文件两真实客户端消费、只读trace与必要来源反证；精确生命周期在原Issue。
 - [#1965唯一合同、Worker材料与PM亲验](workers/cross-node-outbound-copy.md)：严格四string wire、完整carrier/目标引用与保留集合、原Tx保存/真实Web消费和最小证明；唯一产品PR及生命周期精确事实在原Issue。
 - [#1962已交合同与PM验收](workers/cross-node-inbound-copy.md)：旧入站Copy/身份Binding的有效合同与稳定证据。

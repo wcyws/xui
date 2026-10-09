@@ -46,5 +46,21 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
     await click('Preview static links'); const pending = resolve!; props = { ...props, ...patch }; await act(() => { tree.update(view()); });
     await act(() => { pending({ ok: true, value: result }); }); assert.equal(tree.root.findAll((v: any) => v.props.role === 'dialog').length, 0); await ready();
   }
+  // Three transport rows share one persisted Client-Node Binding and Blob.
+  props = { ...props, clientId: 'client', nodeId: 'node', binding: { ...binding, inbound_ids: ['ws', 'grpc', 'xhttp'] } };
+  await act(() => { tree.update(view()); });
+  await click('Export static links');
+  for (const [i, id] of ['ws', 'grpc', 'xhttp'].entries()) {
+    await change('Export host ' + id, '127.0.0.1'); await change('Export port ' + id, String(23080 + i));
+  }
+  const previousCalls = calls.length;
+  await click('Preview static links');
+  assert.equal(calls[previousCalls].selection.map(s => s.inbound_id).join(','), 'ws,grpc,xhttp');
+  const three = { rows: [], artifact: { filename: 'xui-links.txt', media_type: 'text/plain; charset=utf-8', content: 'vless://ws\nvless://grpc\nvless://xhttp\n' } };
+  await act(() => { resolve!({ ok: true, value: three }); });
+  URL.createObjectURL = value => { blob = value as Blob; return 'blob:three'; }; URL.revokeObjectURL = () => {};
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ click: () => {} }) } });
+  await click('Download xui-links.txt'); assert.equal(await blob!.text(), three.artifact.content); assert.equal(calls.length, previousCalls + 1);
+  URL.createObjectURL = oldURL; URL.revokeObjectURL = oldRevoke; Object.defineProperty(globalThis, 'document', { configurable: true, value: oldDoc });
   await act(() => { tree.unmount(); });
 }
