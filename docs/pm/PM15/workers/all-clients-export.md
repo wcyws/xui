@@ -49,7 +49,7 @@ HTTP200 的 `data` 精确形状：
 
 ## 原共享来源、格式与信任边界
 
-完整共有 DTO/source/身份/限制/URI 只在 [static-links](static-links.md) 的“入口、一次生成与文件”“真 provider / source”“最终参数”“错误与安全”“页面”正文；[subscription-file-import](subscription-file-import.md) 的“完整格式、调用与错误合同”“本人 Reference 与 consumer 边界”；[vless-transport-links](vless-transport-links.md) 的“复用的共享合同”“固定 transport 表达”；[xray-client-json](xray-client-json.md) 的完整 wire/配置例子、一次来源/native映射与固定 pin 正文均适用。修改与交付时完整读适用正文并原位整理，旧实验流水不通扫。本题 ZIP 全合同及新证据只在本文件，原任务只接共有调用/入口。
+完整共有 DTO/source/身份/限制/URI 只在 [static-links](static-links.md) 的“入口、一次生成与文件”“真provider与source”“最终参数与URI子集”“错误”“页面”正文；[subscription-file-import](subscription-file-import.md) 的“完整格式、调用与错误合同”“本人 Reference 与 consumer 边界”；[vless-transport-links](vless-transport-links.md) 的“复用的共享合同”“固定 transport 表达”；[xray-client-json](xray-client-json.md) 的“完整 wire 与同文件行为”“一次来源、受限 URI 与 native 映射”“固定 Reference 与信任边界”正文均适用。修改与交付时完整读适用正文并原位整理，旧实验流水不通扫。本题 ZIP 全合同及新证据只在本文件，原任务只接共有调用/入口。
 
 applied 原不可变 Frozen 最终成员认证，current 身份仅变化诊断，当前 Binding/B/A 与独立可信 Node 观察分层；saved_draft 一次原 CompileFrozen 明确 unapplied。原 VLESS RAW/WS/gRPC/XHTTP、HY2 支持子集、URI component escaping、auth/PSK/extra/lossless数值不变；固定消费者 TrimEx/清 ALPN/pin 转换边界不由 ZIP 修复。native 无 pin 正常 CA/SNI，固定 Xray leaf pin 命中先于 CA/SNI；官方 HY2 URI 正常 CA/SNI 再 pin，不能混写。额外私有 CA 信任和原 proot/service-command bridge 隔离继续披露。
 
@@ -126,7 +126,7 @@ deps 在本题私有目录，固定 Xray26.7.28 官方ZIP SHA256 `8195d909f1109b
 
 本题唯一私有 fixture JSON 输入：`fixture_id,node_id,server_name,clients`；`clients`恰两个完整literal `{id,name,email,vless_uuid,hy2_auth,xray_user_stat_identity}`。Worker用 `worker-private-1986`、`zip-worker-node-1986`、`zip-worker-1986.xui.test`，Client `zip-worker-a-1986`/`zip-worker-b-1986`，UUID分别 `88888888-8888-4888-8888-888888888888`/`99999999-9999-4999-8999-999999999999`，auth/stat不同并含 `%41`/`+`/Unicode。两个 Client 均经原 ClientCreator/Assigner建真实独立身份与 enabled Binding（VLESS/HY2两ID）和显式 B；源不能手造导出或 applied，必须原 Push形成不可变修订。固定私有端口 SSH21886/HTTP21986/VLESS23086/HY2 UDP23186/Core API23286/marker23386/两SOCKS23486、23586；短root确保UDS<108bytes，前后端口bind可核。PSK按原native可保真值，证书随机新建；所有literal expected在导出之前从fixture输入/明确合同保存，不从生成结果反推。
 
-正常 Clients 实际加入 A 的 native VLESS 单连接和 B 的 native HY2 单连接，显式各本地端口，集合一次POST、完整per-Client预览及一个ZIP Blob。解压标准ZIP，按JSON映射核全部entry数量/顺序/原完整内容/UTF8字节/hash相等；核A文件只含A源认证/stat意图、B文件只含B，不交叉混用。**至少一个解出的完整原native文件不改字节，直接固定Xray config-test/run取得真实marker**；复用原两consumer loop可对两原文件分别消费，记录额外CA/leaf pin、argv/PID/自然退出和marker。可在同fixture补一次raw A/Base64 B集合验证三格式原字节，旧消费者矩阵不重跑。
+正常 Clients 实际加入 A 的 native VLESS 单连接和 B 的 native HY2 单连接，显式各本地端口，集合一次POST、完整per-Client预览及一个ZIP Blob。解压标准ZIP，按JSON映射核全部entry数量/顺序/原完整内容/UTF8字节/hash相等；ZIP/native文件核各自原认证及原完整内容不串用户；stat identity只在原source成员映射核对应关系，不新增到ZIP/native文件，native既有字段保持。**至少一个解出的完整原native文件不改字节，直接固定Xray config-test/run取得真实marker**；复用原两consumer loop可对两原文件分别消费，记录额外CA/leaf pin、argv/PID/自然退出和marker。可在同fixture补一次raw A/Base64 B集合验证三格式原字节，旧消费者矩阵不重跑。
 
 Go/HTTP测试覆盖逐项F09/F01/source读取次数与顺序、三格式原字节、两个真实不同认证Client、applied/current身份隔离、任一blocked/unsupported全ZIP null但全部原诊断、mandatory后项失败零结果/原cause、不合法集合与native读取前拒绝；ZIP用标准Reader解压验证完整entry，而非只匹配编码字符串。REST/UI定向验证实际POST/result lossless字段/编码Blob、正常加入替换移除清空、多Client原facts、同次预览下载无第二POST、状态失效与迟到响应。root/router测试验证同实例实际新路由；必要包测试/typecheck与原正常运行链足够，不写形式Gate或扩大旧测试。
 
