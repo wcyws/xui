@@ -1,4 +1,4 @@
-# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984
+# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
@@ -17,6 +17,8 @@ Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完
 #1978 历史完成顺序：首次真实HTTP/root/REST/页面集成后checkpoint纠偏且继续；交同一fixed-head实现及下面可运行材料、必要测试和实际结果；Worker完整交付用delivered并立即自然final。PM单写current/catalog，亲验真实消费、合并唯一产品PR、Issue/Worker自然close与Git/必要资源收口后才delivered并立即自然final。当时 PM自身clean树/branch留Supervisor，本产品后手动交接、不派下一周期；此历史安排不约束已经恢复自动推进授权的 #1980。
 
 ## 入口、一次生成与文件
+
+#1986的附属集合入口/完整ZIP合同只在 [all-clients-export](all-clients-export.md)，实现与PM独立新p2同ZIP/原文件消费已通过，精确产品与Role终态取#1986。正常Clients明确加入不同Client各自现有Binding请求；C02-F55附属all-clients→F07按序逐项原F09一次，F09以下共享源/格式/限制完全保持。任一selected blocked/unsupported整ZIP null并保逐Client原结果，mandatory保cause/零整体结果；每个ZIP entry保同次原artifact.content，外层Base64二进制由Web解一次Blob，无新source/renderer或第二POST。本页原单项DTO/文件和历史已交证明不扩大为集合证明。
 
 `POST /api/v1/subscriptions/export`，C02-F55薄 `DecodeJSON→C24-F09→WriteAPIResultContext`。domain `ExportStaticSubscription(ctx, ExportRequest) (ExportResult,error)`。
 
@@ -139,6 +141,8 @@ PM先冻结task/prepare/run提交→Worker实施并更新末尾实施证据→PM
 无migration/store schema/身份Bindingsetter/compiler/rawpatch安全/NodeagentCLI/Push策略/TemplateRepo/Relay/Reference/oldaccepted改动；无业务代码或fallback删除授权。正常ignored构建仅Worker自己的web/dist、embedded spa/dist、web/xpanel-controller及`.local/static-links-1978/`必要运行/客户端材料；普通环境依赖自主修复，保全入口STATUS/GITHUB，旧树不覆盖、不全树复制。范围外或真实合同反证沿Worker→PM→Supervisor，正常checkpoint不是审批。
 
 ## 页面
+
+[#1986集合页面](all-clients-export.md)从下述原dialog输入明确Add to ZIP，各精确ClientID原位替换/移除/清空；逐Client完整原result和同次ZIP外层Base64 decode Blob，每次preview一POST、下载无第二POST。相关输入、身份编辑/Save、Binding Save/Unassign/Delete/Reload和集合编辑使旧结果失效，API变更清集合，token拒迟到；本题完整wire/ZIP与独立亲验只取新任务。
 
 真实 `/clients`选现存GlobalClient/Node持久Binding；dialog使用已读**persisted** InboundIDs，包括当前Draft缺ID，标签可用saved view但不当source。原BindingEditor getDraft初始化行为保持；导出open/preview/download不额外GetOrCreate，不用unsaved勾选/身份缓冲/Node.Host。每项显式endpoint/TLS，默认applied、可选saved_draft，format默认raw、可选Base64及xray_json（恰一连接与显式本地端口）；展示source/identity变化/currentBinding/中心B-A/Node runtime/精确reasons，只有同次artifact允许下载。切Client/Node/source/format/选择/endpoint/TLS/本地端口或身份Binding Save使旧artifact失效，request token挡迟到旧格式，无cache；不在前端另编码。mock/unavailable的新method返回structured unavailable，不制造成功fallback。 native完整JSON及pin说明取新任务；旧URI的官方HY2 CA要求保持，不混同固定Xray native leaf pin。
 

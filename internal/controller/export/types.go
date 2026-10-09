@@ -117,6 +117,25 @@ type ExportResult struct {
 	Artifact *Artifact `json:"artifact"`
 }
 
+type ExportAllClientsRequest struct {
+	Clients []ExportRequest `json:"clients"`
+}
+type ClientExport struct {
+	ClientID  string       `json:"client_id"`
+	EntryName *string      `json:"entry_name"`
+	Result    ExportResult `json:"result"`
+}
+type ZIPArtifact struct {
+	Filename  string `json:"filename"`
+	MediaType string `json:"media_type"`
+	Encoding  string `json:"encoding"`
+	Content   string `json:"content"`
+}
+type ExportAllClientsResult struct {
+	Clients  []ClientExport `json:"clients"`
+	Artifact *ZIPArtifact   `json:"artifact"`
+}
+
 // PreparedEndpoint retains selected source authentication privately until render.
 type PreparedEndpoint struct {
 	Row       Row

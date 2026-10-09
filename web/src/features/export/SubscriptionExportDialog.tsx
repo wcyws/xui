@@ -6,8 +6,9 @@ import type { StaticExportRequest, StaticExportResult, NodeClientBinding, DraftI
 import { ErrorBlock, Spinner } from '../../components';
 
 type Connection = { id: string; selected: boolean; host: string; port: string; sni: string; pin: string; sid: string; explicitSid: boolean };
-export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, identityVersion, disabled = false }: {
+export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, identityVersion, disabled = false, onAddToZIP, onInvalidate }: {
   clientId: string; nodeId: string; binding: NodeClientBinding; inbounds: DraftInbound[]; identityVersion: string; disabled?: boolean;
+  onAddToZIP?: (input: StaticExportRequest) => void; onInvalidate?: () => void;
 }) {
   const api = useApiClient();
   const [open, setOpen] = useState(false);
@@ -20,21 +21,23 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const [pending, setPending] = useState(false);
   const request = useRef(0);
   const bindingVersion = JSON.stringify(binding);
-  function invalidate() { request.current++; setResult(null); setError(null); setPending(false); }
+  function invalidate() { request.current++; setResult(null); setError(null); setPending(false); onInvalidate?.(); }
   useEffect(() => {
     invalidate(); setOpen(false); setSource('applied'); setFormat('raw'); setLocalSOCKSPort('');
     setConnections(binding.inbound_ids.map(id => ({ id, selected: true, host: '', port: '', sni: '', pin: '', sid: '', explicitSid: false })));
     return () => { request.current++; };
   }, [api, clientId, nodeId, bindingVersion, identityVersion, disabled]);
   function change(index: number, patch: Partial<Connection>) { invalidate(); setConnections(values => values.map((v, i) => i === index ? { ...v, ...patch } : v)); }
-  async function preview() {
-    const token = ++request.current;
-    setPending(true); setError(null); setResult(null);
-    const input: StaticExportRequest = { client_id: clientId, source, format, ...(format === 'xray_json' ? { local_socks_port: Number(localSOCKSPort) } : {}), selection: connections.filter(c => c.selected).map(c => ({
+  function exportInput(): StaticExportRequest {
+    return { client_id: clientId, source, format, ...(format === 'xray_json' ? { local_socks_port: Number(localSOCKSPort) } : {}), selection: connections.filter(c => c.selected).map(c => ({
       node_id: nodeId, inbound_id: c.id, advertised: { host: c.host, port: Number(c.port) },
       tls: { server_name: c.sni, ...(c.pin ? { pin_sha256: c.pin } : {}), ...(c.explicitSid ? { reality_short_id: c.sid } : {}) },
     })) };
-    const response = await api.exportStaticSubscription(input);
+  }
+  async function preview() {
+    const token = ++request.current;
+    setPending(true); setError(null); setResult(null);
+    const response = await api.exportStaticSubscription(exportInput());
     if (token !== request.current) return;
     if (response.ok) setResult(response.value); else setError(response.error);
     setPending(false);
@@ -46,6 +49,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
     const a = document.createElement('a'); a.href = url; a.download = artifact.filename; a.click(); URL.revokeObjectURL(url);
   }
   const selected = connections.filter(c => c.selected);
+  const cannotPreview = pending || selected.length === 0 || format === 'xray_json' && (selected.length !== 1 || !/^\d+$/.test(localSOCKSPort) || Number(localSOCKSPort) < 1 || Number(localSOCKSPort) > 65535) || selected.some(c => !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535);
   return <>
     <button type="button" disabled={disabled || binding.inbound_ids.length === 0} onClick={() => { invalidate(); setOpen(true); }}>Export static links</button>
     {open ? <section className="panel" role="dialog" aria-label="Static links export">
@@ -71,7 +75,8 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
         </label>)}
         <label><input type="checkbox" aria-label={`Explicit short ID ${c.id}`} checked={c.explicitSid} onChange={e => change(i, { explicitSid: e.target.checked })} />Use explicit REALITY short ID (may be empty)</label>
       </fieldset>)}
-      <button type="button" disabled={pending || selected.length === 0 || format === 'xray_json' && (selected.length !== 1 || !/^\d+$/.test(localSOCKSPort) || Number(localSOCKSPort) < 1 || Number(localSOCKSPort) > 65535) || selected.some(c => !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535)} onClick={preview}>Preview static links</button>
+      <button type="button" disabled={cannotPreview} onClick={preview}>Preview static links</button>
+      {onAddToZIP ? <button type="button" disabled={cannotPreview || disabled} onClick={() => { onAddToZIP(exportInput()); invalidate(); setOpen(false); }}>Add to ZIP</button> : null}
       <button type="button" disabled={!result?.artifact || pending} onClick={download}>Download {result?.artifact?.filename ?? (format === 'xray_json' ? 'xui-xray-client.json' : format === 'base64' ? 'xui-subscription-base64.txt' : 'xui-links.txt')}</button>
       <button type="button" onClick={() => { invalidate(); setOpen(false); }}>Close export</button>
       {pending ? <Spinner label="Reading static link sources…" /> : null}

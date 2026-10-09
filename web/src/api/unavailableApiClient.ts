@@ -1,4 +1,4 @@
-import type { StaticExportRequest, StaticExportResult } from './types';
+import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Honest production default while no real REST provider exists.
  *
@@ -31,6 +31,7 @@ const unavailable = <T>(): Promise<Result<T>> =>
   );
 
 class UnavailableApiClient implements ApiClient {
+  exportAllClients(_input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> { return unavailable(); }
   exportStaticSubscription(_input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailable(); }
   readonly kind = 'unavailable' as const;
   generateRealityShortID(_signal?: AbortSignal): Promise<Result<RealityShortID>> { return unavailable(); }

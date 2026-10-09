@@ -1,4 +1,4 @@
-import type { StaticExportRequest, StaticExportResult } from './types';
+import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Production same-origin REST client.
  *
@@ -403,6 +403,9 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 }
 
 class RestApiClient implements ApiClient {
+  exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> {
+    return staticExportRequest(input, isAllClientsExportResult, '/api/v1/subscriptions/export/all-clients');
+  }
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>> {
     return staticExportRequest(input, isStaticExportResult);
   }
@@ -876,9 +879,13 @@ function isStaticExportResult(v: unknown): v is StaticExportResult {
   });
   return rowsValid && (v.artifact === null || isObject(v.artifact) && typeof v.artifact.content === 'string' && ((v.artifact.filename === 'xui-links.txt' || v.artifact.filename === 'xui-subscription-base64.txt') && v.artifact.media_type === 'text/plain; charset=utf-8' || v.artifact.filename === 'xui-xray-client.json' && v.artifact.media_type === 'application/json'));
 }
-async function staticExportRequest(input: StaticExportRequest, accepts: (v: unknown) => v is StaticExportResult): Promise<Result<StaticExportResult>> {
+function isAllClientsExportResult(v: unknown): v is AllClientsExportResult {
+  if (!isObject(v) || !Array.isArray(v.clients) || !v.clients.every(c => isObject(c) && typeof c.client_id === 'string' && (c.entry_name === null || typeof c.entry_name === 'string') && isStaticExportResult(c.result))) return false;
+  return v.artifact === null || isObject(v.artifact) && v.artifact.filename === 'xui-all-clients.zip' && v.artifact.media_type === 'application/zip' && v.artifact.encoding === 'base64' && typeof v.artifact.content === 'string';
+}
+async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExportRequest, accepts: (v: unknown) => v is T, path = '/api/v1/subscriptions/export'): Promise<Result<T>> {
   let response: Response;
-  try { response = await fetch('/api/v1/subscriptions/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }); }
+  try { response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }); }
   catch { return err('network', 'unreachable', 'Static export response is unreachable'); }
   let body: unknown;
   try { body = parse(await response.text()); }

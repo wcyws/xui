@@ -1,12 +1,13 @@
+import { AllClientsExportDialog } from '../features/export/AllClientsExportDialog';
 import { SubscriptionExportDialog } from '../features/export/SubscriptionExportDialog';
 import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
 import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
 import { ClientUnassignPanel } from '../features/clients/ClientUnassignPanel';
-import type { ClientDeleteReport } from '../api/types';
+import type { ClientDeleteReport, StaticExportRequest } from '../api/types';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
-import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding, type ClientPatch, type NodeSummary } from '../api';
 import { useNodes } from '../hooks/useApiData';
@@ -28,6 +29,14 @@ function OperationError({ error }: { error: ApiError | null }) {
 export function ClientsPage() {
   const api = useApiClient();
   const nodes = useNodes();
+  const [zipClients, setZIPClients] = useState<StaticExportRequest[]>([]);
+  const [zipVersion, setZIPVersion] = useState(0);
+  const invalidateZIP = useCallback(() => setZIPVersion(v => v + 1), []);
+  const addToZIP = useCallback((input: StaticExportRequest) => {
+    invalidateZIP();
+    setZIPClients(values => values.some(v => v.client_id === input.client_id) ? values.map(v => v.client_id === input.client_id ? input : v) : [...values, input]);
+  }, [invalidateZIP]);
+  useEffect(() => { setZIPClients([]); invalidateZIP(); }, [api, invalidateZIP]);
   const identityDrafts = useRef(new Map<string, Required<ClientPatch>>());
   const [input, setInput] = useState(emptyIdentity);
   const [lookupId, setLookupId] = useState('');
@@ -44,6 +53,7 @@ export function ClientsPage() {
   const lifetime = useRef(0);
   const request = useRef(0);
   async function reloadList() {
+    invalidateZIP();
     const token = ++listRequest.current;
     setListLoading(true);
     setListError(null);
@@ -61,6 +71,7 @@ export function ClientsPage() {
   }, [api]);
 
   function changeTarget(id: string) {
+    invalidateZIP();
     request.current++;
     setLookupId(id);
     setIdentity(null);
@@ -71,6 +82,7 @@ export function ClientsPage() {
     setDeleted(null);
   }
   async function loadIdentity(create: boolean, clientId = lookupId) {
+    invalidateZIP();
     const currentLifetime = lifetime.current;
     const token = ++request.current;
     setIdentity(null);
@@ -111,6 +123,9 @@ export function ClientsPage() {
         </tr>)}</tbody>
       </table> : null}
     </section>
+    <AllClientsExportDialog clients={zipClients} version={zipVersion}
+      onRemove={id => { invalidateZIP(); setZIPClients(values => values.filter(v => v.client_id !== id)); }}
+      onClear={() => { invalidateZIP(); setZIPClients([]); }} />
     {deleted ? <section className="panel" aria-label="Client deletion result">
       <h2>Client {deleted.client_id} deleted</h2>
       <p role="status">Central identity deleted. This workspace did not Push; node application has not been checked.</p>
@@ -151,12 +166,12 @@ export function ClientsPage() {
         </dl>
       </> : null}
     </section>
-    {identity ? <ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
+    {identity ? <div onChangeCapture={invalidateZIP} onSubmitCapture={invalidateZIP}><ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
       setIdentity(saved.client);
       setCreated(false);
       void reloadList();
-    }} /> : null}
-    {identity ? <ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={(report) => {
+    }} /></div> : null}
+    {identity ? <div onClickCapture={invalidateZIP}><ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={(report) => {
       identityDrafts.current.delete(report.client_id);
       request.current++;
       setIdentity(null);
@@ -167,7 +182,7 @@ export function ClientsPage() {
       setCreated(false);
       setDeleted(report);
       void reloadList();
-    }} /> : null}
+    }} /></div> : null}
     {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}
@@ -177,18 +192,18 @@ export function ClientsPage() {
       {nodes.loading ? <Spinner label="Loading saved nodes…" /> : null}
       {nodes.error ? <OperationError error={nodes.error} /> : null}
       <label className="draft-node-selector">Saved Node
-        <select aria-label="Saved Node" value={nodeId} disabled={nodes.loading || !!nodes.error} onChange={(event) => setNodeId(event.target.value)}>
+        <select aria-label="Saved Node" value={nodeId} disabled={nodes.loading || !!nodes.error} onChange={(event) => { invalidateZIP(); setNodeId(event.target.value); }}>
           <option value="">Select a saved node</option>
           {nodes.data?.map((node) => <option key={node.id} value={node.id}>{node.alias} · {node.host} ({node.id})</option>)}
         </select>
       </label>
       {nodes.data?.length === 0 ? <EmptyState>No saved nodes.</EmptyState> : null}
-      {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} client={identity} nodeId={nodeId} node={nodes.data?.find((node) => node.id === nodeId)} /> : null}
+      {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} client={identity} nodeId={nodeId} node={nodes.data?.find((node) => node.id === nodeId)} onAddToZIP={addToZIP} onInvalidate={invalidateZIP} /> : null}
     </section> : null}
   </>;
 }
 
-function BindingEditor({ client, nodeId, node }: { client: GlobalClient; nodeId: string; node: NodeSummary | undefined }) {
+function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { client: GlobalClient; nodeId: string; node: NodeSummary | undefined; onAddToZIP: (input: StaticExportRequest) => void; onInvalidate: () => void }) {
   const clientId = client.id;
   const api = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
@@ -202,6 +217,7 @@ function BindingEditor({ client, nodeId, node }: { client: GlobalClient; nodeId:
   const request = useRef(0);
 
   function begin(label: string) {
+    onInvalidate();
     setPending(label);
     setError(null);
     setSaved(false);
@@ -276,12 +292,12 @@ function BindingEditor({ client, nodeId, node }: { client: GlobalClient; nodeId:
         </fieldset>
         <button type="submit" disabled={!!pending || unassigning || enabled === '' || missing.length > 0}>Save Binding</button>
       </form>
-      {binding ? <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} /> : null}
+      {binding ? <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} onAddToZIP={onAddToZIP} onInvalidate={onInvalidate} /> : null}
       {binding ? <details open><summary>Persisted Binding</summary>
         <pre className="draft-json" aria-label="Persisted Binding">{JSON.stringify(binding, null, 2)}</pre>
       </details> : null}
       {node ? <ClientUnassignPanel client={client} node={node} disabled={!!pending || !binding}
-        onPending={setUnassigning} onUnassigned={() => {
+        onPending={value => { onInvalidate(); setUnassigning(value); }} onUnassigned={() => {
           request.current++;
           setBinding(null);
           setSaved(false);

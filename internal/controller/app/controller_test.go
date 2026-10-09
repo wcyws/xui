@@ -898,3 +898,19 @@ func TestBuildControllerGlobalClientListThroughHTTP(t *testing.T) {
 		t.Fatalf("reopened HTTP list=%#v, want=%#v", after, got)
 	}
 }
+
+func TestBuildControllerAllClientsExporterAndRoute(t *testing.T) {
+	deps, _, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if any(controller.Services.StaticExporter) != any(controller.Services.AllClientsExporter) {
+		t.Fatal("export routes must share one service")
+	}
+	w := httptest.NewRecorder()
+	httpapi.BuildRouter(controller.Services).ServeHTTP(w, httptest.NewRequest("POST", "/api/v1/subscriptions/export/all-clients", strings.NewReader(`{"clients":[]}`)))
+	if w.Code != 400 || !strings.Contains(w.Body.String(), "INVALID_ARGUMENT") {
+		t.Fatal(w.Code, w.Body.String())
+	}
+}

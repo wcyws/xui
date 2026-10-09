@@ -152,8 +152,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	policyService := domaintraffic.NewPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync)
+	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	services := httpapi.Services{
-		StaticExporter:          domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager)),
+		StaticExporter:          exporter,
+		AllClientsExporter:      exporter,
 		InboundCopier:           templates.NewInboundCopier(transactor, draftRepository, clientRepository),
 		OutboundCopier:          templates.NewOutboundCopier(transactor, draftRepository),
 		RealityKeyPairGenerator: security.GenerateRealityKeyPair,

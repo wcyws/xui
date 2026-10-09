@@ -795,3 +795,9 @@ export interface StaticExportRow {
   status: 'exportable' | 'blocked' | 'unsupported'; reasons: StaticExportReason[]; uri: string | null;
 }
 export interface StaticExportResult { rows: StaticExportRow[]; artifact: { filename: string; media_type: string; content: string } | null }
+
+export interface AllClientsExportRequest { clients: StaticExportRequest[] }
+export interface AllClientsExportResult {
+  clients: { client_id: string; entry_name: string | null; result: StaticExportResult }[];
+  artifact: { filename: 'xui-all-clients.zip'; media_type: 'application/zip'; encoding: 'base64'; content: string } | null;
+}
