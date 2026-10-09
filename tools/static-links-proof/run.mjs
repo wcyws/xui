@@ -211,7 +211,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   const binds = ['-b', `${resolve(nodeRoot, 'etc/xui/agent')}:/etc/xui/agent`, '-b', `${resolve(nodeRoot, 'etc/systemd/system')}:/etc/systemd/system`];
   const originalMain = resolve('cmd/xpanel-controller/main.go');
   const tracedMain = resolve(root, 'controller-trace.go');
-  await writeFile(tracedMain, (await readFile(originalMain, 'utf8')).replace('import (', 'import (\n "encoding/json"\n "net/http"\n "runtime"\n "sync"\n "strings"\n "modernc.org/sqlite"').replace('return app.StartController(ctx, controller)', 'controller.HTTPServer = staticTraceServer{controller.HTTPServer}\n return app.StartController(ctx, controller)') + traceHarness);
+  await writeFile(tracedMain, (await readFile(originalMain, 'utf8')).replace('import (', 'import (\n "encoding/json"\n "net/http"\n "runtime"\n "sync"\n "modernc.org/sqlite"').replace('return app.StartController(ctx, controller)', 'controller.HTTPServer = staticTraceServer{controller.HTTPServer}\n return app.StartController(ctx, controller)') + traceHarness);
   const overlay = resolve(root, 'overlay.json'); await writeFile(overlay, JSON.stringify({ Replace: { [originalMain]: tracedMain } }));
   await command('/usr/local/go/bin/go', ['build', '-overlay', overlay, '-o', resolve(root, 'controller-trace'), './cmd/xpanel-controller']);
   env.XUI_STATIC_TRACE = resolve(root, 'db-trace.jsonl');
