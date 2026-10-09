@@ -333,6 +333,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
+[#1984 单连接Xray客户端JSON](../PM15/workers/xray-client-json.md)由integrating PM15-1984冻结待实施/亲验：原Clients导出dialog新增xray_json、恰一个persisted Binding连接与显式本地SOCKS端口，预览完整同次artifact.content并下载原Blob，固定Xray直接运行分别VLESS/HY2 marker。DTO/source/限制/错误和raw/Base64保持，格式及本地端口变化沿原token失效；后端native映射，Web不拼JSON。native leaf pin命中先于CA/SNI、无pin正常CA/SNI，与旧官方HY2 URI消费者边界区分；完整例子/最小材料/PM新p2路径只在唯一任务。PM单写精确current/API/catalog，Worker只写授权产品/新任务，永久PM16 owner与其他UI缺口不变。
+
 正常 Clients 两 P0 raw 静态链接已接通 source/身份/current 限制、预览和同次 artifact Blob；VLESS 在原 RAW 之外支持 WS/gRPC/XHTTP 的 final 参数子集。共享 DTO/source/限制与 HY2 取 [#1978合同](../PM15/workers/static-links.md)，三个 transport、有效 extra/TrimEx/本地调优及 PM 独立同 Blob→固定 v2rayN 原 Config/ContextBuilder/Generator→Xray marker 证明取 [#1980唯一任务](../PM15/workers/vless-transport-links.md)。本次 [#1982整体订阅文件](../PM15/workers/subscription-file-import.md)已接通原dialog raw/Base64选择、同次原URI preview/Blob→原AddBatchServers/真实持久VLESS/HY2 Profiles→导入VLESS原生成/Xray marker，PM独立新fixture已亲验完整链及实际退出0；不前端另编码。默认 applied 保历史认证、saved_draft 标未应用，切 format/选择/输入或身份/Binding Save 使旧结果失效，迟到旧格式隔离；导出不初始化 Draft/Save/Push。原 consumer HY2 TrimEx/ALPN/pin 转换及私有 CA 信任/隔离范围保持，永久 PM16 owner 和其他 UI 缺口保持。
 
 [#1965保存源跨节点出站Copy](../PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)接C29-F04/F06附属 `CrossNodeOutboundCopyEditor` 和真实 `copyOutbound`。六非Relay保存源、另Node/新tag及非空dependency/dialer各显式目标ID，一次中心保存目标；保源未保存local，失败保参数，秘密隐藏，成功显式链接原目标控件独立Save/同DB-key重开/Compile与目标入站路由。PM已独立normalproduction六复制及最小引用冲突/保存失败亲验；完整输入、保全边界与限制取任务。原local Copy/表单保持，无自动Save源/Push/路由或默认Freedom补入；canonical排序可能改变隐式默认出口，六类单值子集与历史集合缺口分列，完整C29/Template/Relay不据此完成。

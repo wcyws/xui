@@ -1,12 +1,12 @@
 # XUI 当前状态
 
-当前文档核对：2026-10-09，产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，本次整体订阅文件合同见[#1982](../pm/PM15/workers/subscription-file-import.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
+当前文档核对：2026-10-09，产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，本次单连接native合同与亲验路径见[#1984](../pm/PM15/workers/xray-client-json.md)，当前冻结待实现/亲验。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
 
 ## 当前协调与工作方式
 
 用户明确允许本轮在**文档工作已完成**的前提下推进项目，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md#文档完成后的推进授权)。[#1969](https://github.com/wcyws/xui/issues/1969)的15项整改及[#1973](https://github.com/wcyws/xui/issues/1973)的工作方式落实均已合并、关闭；Supervisor核实该前提后沿正式Role链推进产品。文档责任持续生效，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。
 
-用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实，历史 #1978 手动暂停不约束新任务。恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。本轮 [VLESS WS/gRPC/XHTTP 静态链接](../pm/PM15/workers/vless-transport-links.md)已接通原 Clients raw 入口，PM 独立同 Blob→固定原 v2rayN 完整生成/Xray 三 marker 已验；精确产品与 Role 收口取 #1980。原两 P0 raw source/身份/HTTP/root/同 artifact 已交边界复用。本次#1982已接原Clients raw/Base64/同Blob→原AddBatchServers真实持久VLESS/HY2 Profiles→导入VLESS原生成链/Xray marker；PM管理唯一Worker、单写共享current/catalog，并在新私有p2独立亲跑核实际退出0。原consumer的HY2字段转换、额外私有CA与隔离范围如实保留；精确能力及产品/Role收口取唯一任务与Issue。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
+用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实，历史 #1978 手动暂停不约束新任务。恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。本轮 [VLESS WS/gRPC/XHTTP 静态链接](../pm/PM15/workers/vless-transport-links.md)已接通原 Clients raw 入口，PM 独立同 Blob→固定原 v2rayN 完整生成/Xray 三 marker 已验；精确产品与 Role 收口取 #1980。原两 P0 raw source/身份/HTTP/root/同 artifact 已交边界复用。本次#1982已接原Clients raw/Base64/同Blob→原AddBatchServers真实持久VLESS/HY2 Profiles→导入VLESS原生成链/Xray marker；PM管理唯一Worker、单写共享current/catalog，并在新私有p2独立亲跑核实际退出0。原consumer的HY2字段转换、额外私有CA与隔离范围如实保留；精确能力及产品/Role收口取唯一任务与Issue。本次#1984由PM15-1984冻结完整native合同并管理唯一正式Worker，PM负责同Blob固定Core的VLESS/HY2独立亲验与完整产品/文档/子链收口；source/身份/限制/旧证明保持，未完成不预写delivered。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 ## 已有能力与证明边界
 

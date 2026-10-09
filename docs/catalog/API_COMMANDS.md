@@ -63,7 +63,7 @@
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52 | C25-F07 | PM13 |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53 | C25-F11 | PM13 |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
-| POST | `/api/v1/subscriptions/export` | C02-F55 | C24-F09 | PM15；raw/base64、原source/显式 endpoint → 同次原URI/diagnostics/所选artifact；完整合同见下节 |
+| POST | `/api/v1/subscriptions/export` | C02-F55 | C24-F09 | PM15；raw/base64/xray_json、原source/显式endpoint；native恰一连接及显式local端口→同次原URI/diagnostics/artifact；完整合同见下节 |
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
 | GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
 | GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
@@ -100,11 +100,11 @@
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
 
-### C02-F55 两 P0 静态链接与整体订阅文件（#1978/#1982）
+### C02-F55 两P0静态链接、订阅文件与单连接Xray JSON（#1978/#1982/#1984）
 
-请求 `ExportRequest` 包含精确 `client_id`、`source`（省略为 `applied`，另一个值为 `saved_draft`）、显式 `format=raw/base64`、同一个 Node 的非空不同入站 `selection`；每项显式给 `node_id/inbound_id`、`advertised.host/port` 与适用的 `tls.server_name/pin_sha256/reality_short_id`。IDs 不规范化，源/最终 compiled 端口与用户给出的连接入口分开；完整字段、null/省略、支持子集和安全投影取 [共享合同](../pm/PM15/workers/static-links.md)，完整新格式/批量导入合同取 [#1982唯一任务](../pm/PM15/workers/subscription-file-import.md)。
+请求 `ExportRequest` 包含精确 `client_id`、`source`（省略为 `applied`，另一个值为 `saved_draft`）、显式 `format=raw/base64/xray_json`、同一个 Node 的非空不同入站 `selection`；每项显式给 `node_id/inbound_id`、`advertised.host/port` 与适用的 `tls.server_name/pin_sha256/reality_short_id`。IDs 不规范化，源/最终 compiled 端口与用户给出的连接入口分开；完整字段、null/省略、支持子集和安全投影取 [共享合同](../pm/PM15/workers/static-links.md)，完整Base64/批量导入合同取 [#1982唯一任务](../pm/PM15/workers/subscription-file-import.md)。单连接native完整例子与pin边界取 [#1984唯一任务](../pm/PM15/workers/xray-client-json.md)，当前合同冻结待实施/亲验。仅xray_json要求恰一selection及显式local_socks_port整数1..65535；省略/null/无效端口或零/多选择在provider读取前INVALID_ARGUMENT400，typed非整数/字符串沿API_BAD_JSON400。raw/base64原多选择与source行为保持，不使用额外可解码本地端口。
 
-HTTP200 common envelope 的 `data` 为 `ExportResult{rows,artifact}`。每行安全显示 source/原记录与读取时间、最终 listen 与 advertised、身份变化/current Binding/中心 B-A/独立 runtime、`status/reasons/uri`；`ok=true` 仅表示评估完成。一次 F01/source 准备，raw 原 F04，base64 经 F05 调 F04 一次只包完整列表，再 F08 投影。全部所选 exportable 才有 artifact：raw `xui-links.txt` 为原 UTF8 URI 顺序/LF/末 LF，base64 `xui-subscription-base64.txt` 为该完整字节的 RFC4648 padded Base64、无外层 BOM/折行/末 LF；媒体类型均 `text/plain; charset=utf-8`。两种格式 rows 保原 URI/诊断，任一 blocked/unsupported 均 artifact=null。页面 Blob 使用此同次 content，不另 POST/前端编码；format 变化也沿原 token 隔离迟到旧结果。exportable 可伴 runtime unknown，不代表 Node 已应用/执行。
+HTTP200 common envelope 的 `data` 为 `ExportResult{rows,artifact}`。每行安全显示 source/原记录与读取时间、最终 listen 与 advertised、身份变化/current Binding/中心 B-A/独立 runtime、`status/reasons/uri`；`ok=true` 仅表示评估完成。一次 F01/source 准备，raw 原 F04，base64 经 F05 调 F04 一次只包完整列表，xray_json经F06调用原F04一次受限native投影，再F08同结果。全部所选 exportable 才有 artifact：raw `xui-links.txt` 为原 UTF8 URI 顺序/LF/末 LF，base64 `xui-subscription-base64.txt` 为该完整字节的 RFC4648 padded Base64、无外层 BOM/折行/末 LF；媒体类型均 `text/plain; charset=utf-8`。native为xui-xray-client.json/application/json、UTF8完整单loopback SOCKS/唯一proxy对象、两空格缩进和末LF；完整content预览及原Blob。所有格式rows保原URI/诊断，任一 blocked/unsupported 均 artifact=null。页面 Blob 使用此同次 content，不另 POST/前端编码；format及本地端口变化也沿原token 隔离迟到旧结果。exportable 可伴 runtime unknown，不代表 Node 已应用/执行。
 
 invalid shape/source/format/ID/endpoint 为 INVALID_ARGUMENT400，malformed JSON 沿 DecodeJSON 为 API_BAD_JSON400，当前 Client/Node 真缺404。无 applied 指针、缺/错 Node 修订、源无成员、unsupported 或已知限制为200行诊断；mandatory SQL/provider 操作失败保原 cause503/500且无 partial，optional observation 仅 safe unknown。applied get-only 不依赖 current Compile，saved_draft 一次原 CompileFrozen 标未应用；无初始化、身份/Binding/策略/账本/snapshot/revision/Task 写或自动 Push/同步。正常route/root/同库原Push/页面及同Blob下载行的v2rayN7.25.4真实Config/ContextBuilder→Xray26.7.28和官方Hysteria app/v2.13.0 Config/client marker已由PM独立亲验；导出只读trace及额外私有CA信任、system-manager隔离限制由唯一任务记录。
 

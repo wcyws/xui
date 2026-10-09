@@ -1,5 +1,17 @@
 # PM15 Reference实读
 
+## 单连接 Xray 客户端 JSON #1984
+
+PM15-1984本人核实际assigned/clean140a8f6、原派单四文件、shared两checkout clean/固定HEAD，并实读当前provider/renderer/HTTP/REST/dialog及下列源码；原accepted包仅定位和有效比较。本人hash/范围在assigned `.local/xray-client-json/intake/reference-read.json`。完整新格式及native例子只在 [唯一任务](workers/xray-client-json.md)；当前仅合同冻结，不声称运行成功。
+
+| 固定Reference | 本人实读 | 采用/拒绝 |
+|---|---|---|
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | internal/sub/default.json全文；json_service.go constructor/GetJson/getConfig/tlsData/realityData/genVless/genHy | 采用完整客户端配置及auth/transport/security层次；拒绝模板默认10808/10809、DNS/direct/block/stats/routing、猜SNI/SID、全stream/masq复制与公网缓存 |
+| Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | infra/conf vless/hysteria/socks/transport_internet/transport_method/transport_security/transport_finalmask；TLS verifyPeerCert/GetTLSConfig、Hysteria auth/dialer、outbound manager/dispatcher | 单简式VLESS endpoint、HY2 settings.version/address/port与hysteriaSettings.auth正确层、原extra替换/数值保真、单默认出口。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；不输出allowInsecure=true或server clients/key/证书/masq |
+| 官方HY2 app/v2.13.0 `ca8fbd874fd6ca82413948de6dc5924405e103e1` | 原只读client.go snapshot fillTLSConfig/parseURI | 旧URI消费者正常CA/SNI加pin，与本次固定Xray native pin区分；不作为本次native执行者，不重跑旧矩阵 |
+
+本题新私有fixture将从正常Clients取得两个原Blob直接运行固定Core；VLESS正常私有CA另供，HY2用新证书实际native leaf pin且不供该CA。实现/字段/marker/只读trace和完整产品/Role终态待实际独立亲验，不冒用旧证明。
+
 ## 静态订阅文件整体导入 #1982
 
 PM15-1982 本人 fresh 核实际 assigned/基线、shared 3x-ui/Xray clean/HEAD，并读本次实际源码；原 Supervisor/Reviewer/accepted 包用于定位和有效比较，不冒用其本人阅读。精确 hash/范围在本人 assigned `.local/subscription-file-import/reference-read.json`，完整固定 v2rayN 归档在本题私有 reference 目录；shared Reference/原客户端保持不动。

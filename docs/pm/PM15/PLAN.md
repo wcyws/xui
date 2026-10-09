@@ -1,9 +1,11 @@
 # PM15 当前能力目标与完成边界
 
-本轮 #1982 交正常 Clients 静态订阅文件整体导入，原 raw 及 #1978 source/身份/限制/HTTP/root/同 artifact、#1980 WS/gRPC/XHTTP 表达和有效验收按版本复用。唯一完整格式合同、单写范围、固定 Reference/原 consumer 和 PM 亲验路径在 [subscription-file-import](workers/subscription-file-import.md)。
+本轮 #1984 交正常Clients单连接Xray客户端JSON：显式一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2真实marker。完整字段/例子/native映射、单写范围、最小Worker材料与PM独立新p2亲验路径只在 [xray-client-json](workers/xray-client-json.md)。当前原源码已读、合同已冻结；实现、PM亲验、产品及子链终态尚未完成，不把checkpoint当accepted。
 
-raw/Base64、F01→F05 包原 F04→F08、同次 Blob、原 AddBatchServers/真实持久 Profiles/代表 VLESS marker 已实现并通过PM独立亲验。唯一正式 Worker交完整实现与可复跑材料，首次p1实际exit1的REST filename漏接由decision985获准窄修；全新p1b实际exit0。PM审完整diff/literal/runner和原consumer，在自己的全新 `.local/subscription-file-import/p2` 用正常嵌入SPA/同库/原Push亲跑并核exit0，VLESS/HY2保值及原consumer转换、代表连接和最小相关回归均已核，不重跑历史完整矩阵。必要 current/API/catalog 同唯一产品 PR；merge/Issue/Worker 自然终态及资源收口按实际回执，不在计划中预写。
+原 #1978 source/身份/限制/HTTP/root/同artifact、#1980 VLESS RAW/WS/gRPC/XHTTP、#1982 raw/Base64整体文件/原AddBatchServers持久两Profile/导入VLESS marker按有效版本复用，不重跑完整旧矩阵、不改原消费者或下载文件。新链F09一次F01→F06调用原F04一次受限URI/native投影→F08；不新身份/source/DB/SSH/Compile/前端JSON renderer，单loopback SOCKS及唯一proxy。无pin正常CA/SNI；固定Xray native leaf pin命中先于CA/SNI，官方HY2 URI仍正常CA/SNI加pin，不能混写。
 
-完整自动推进授权已经恢复；#1978 原轮“手动交接”仅为历史实际安排，不成为本题停令。PM 自身 clean tree/branch 留 Supervisor；创建/交付/accept/归档与 merge 各自取真实回执，不用 idle 或 checkpoint 代替完成。
+唯一正式Worker实施授权产品子集与唯一新任务，PM单写assignment精确current/catalog并管理取版回执、集成/返修/独立亲验、同唯一产品PR/Issue与Worker自然终态/accepted/archive及资源收口。合同/首次集成/能力阶段checkpoint后继续普通技术择优；整个目标及文档/子链/Git资源真实闭合才delivered并立即自然final，PM自身clean assigned/branch留Supervisor。新native runtime仅各自assigned .local/xray-client-json，原证据稳定迁移映射和STATUS全部保全保持，不reconcile/唤醒历史accepted。
 
-已交 [三 transport raw 链接](workers/vless-transport-links.md)、[两 P0 raw 静态链接](workers/static-links.md)、[六非 Relay 出站 Copy](workers/cross-node-outbound-copy.md)、[两 P0 入站 Copy](workers/cross-node-inbound-copy.md)保持原范围。默认 Freedom 集合、其他 Template/Relay、client JSON/all-clients 仍未交；Base64整体文件及其真实批量持久/代表VLESS连接已核，私有 CA 额外信任与 URI/客户端局限分别披露。本题规划与返回自然节点四个 Zcode execution/return 标签均为空，完整文件链不拆独立旁包，旧 #292 Reserve 不是依赖。
+已交 [三transport raw链接](workers/vless-transport-links.md)、[两P0 raw静态链接](workers/static-links.md)、[整体Base64文件](workers/subscription-file-import.md)、[六非Relay出站Copy](workers/cross-node-outbound-copy.md)、[两P0入站Copy](workers/cross-node-inbound-copy.md)保持原证明与边界。完整内部VLESS出站编辑、默认Freedom集合、其他Template/Relay和all-clients仍未交。完整自动推进授权保持，历史#1978手动交接不成为本题停令。
+
+自然规划节点已核Zcode四个execution/return标签均空；本结果共享dispatcher/DTO/UI/runner关键链，不强拆低价值旁包，#292 Reserve不是依赖。返回时fresh核依赖/价值/成本与公共状态，结论只对当时事实有效。
