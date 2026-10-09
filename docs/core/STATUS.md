@@ -1,12 +1,12 @@
 # XUI 当前状态
 
-当前文档核对：2026-10-09，产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
+当前文档核对：2026-10-09，产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，本次整体订阅文件合同见[#1982](../pm/PM15/workers/subscription-file-import.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
 
 ## 当前协调与工作方式
 
 用户明确允许本轮在**文档工作已完成**的前提下推进项目，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md#文档完成后的推进授权)。[#1969](https://github.com/wcyws/xui/issues/1969)的15项整改及[#1973](https://github.com/wcyws/xui/issues/1973)的工作方式落实均已合并、关闭；Supervisor核实该前提后沿正式Role链推进产品。文档责任持续生效，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。
 
-用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实，历史 #1978 手动暂停不约束新任务。恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。本轮 [VLESS WS/gRPC/XHTTP 静态链接](../pm/PM15/workers/vless-transport-links.md)已接通原 Clients raw 入口，PM 独立同 Blob→固定原 v2rayN 完整生成/Xray 三 marker 已验；精确产品与 Role 收口取 #1980。原两 P0 raw source/身份/HTTP/root/同 artifact 已交边界复用。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
+用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实，历史 #1978 手动暂停不约束新任务。恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。本轮 [VLESS WS/gRPC/XHTTP 静态链接](../pm/PM15/workers/vless-transport-links.md)已接通原 Clients raw 入口，PM 独立同 Blob→固定原 v2rayN 完整生成/Xray 三 marker 已验；精确产品与 Role 收口取 #1980。原两 P0 raw source/身份/HTTP/root/同 artifact 已交边界复用。本次 #1982 冻结原 Clients raw/Base64/同 Blob→原 AddBatchServers 真实持久 VLESS/HY2 Profiles→导入 VLESS 原生成链/Xray marker；PM 管唯一 Worker，单写共享 current/catalog并在新私有 p2 独立亲验，当前尚待实施和能力成功证明。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 ## 已有能力与证明边界
 
@@ -63,7 +63,7 @@
 
 1. **Node 管理与命令**：完整 Node CRUD、同 ID 凭据变化事件链、cert/cleanup 与配置重载等其余 Agent 入口仍按 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)、[PM02](../pm/PM02/README.md)、[PM12](../pm/PM12/README.md)判断。显式 A/B reset 已交，不再笼统列作未实现。
 2. **流量与读侧**：自动周期、持久同步/执行展示、完整 snapshot latest/history/applied 和 rich Task 日志/stream 仍缺，owner 为 [PM10](../pm/PM10/README.md)、[PM09](../pm/PM09/README.md)及对应 UI owner。账本时间不证明在线新鲜，离线节点只执行最近收到资格。
-3. **配置与复用**：真实 Profile 来源、完整协议转换、VLESS 出站 XHTTP/WS/gRPC 等当前内部 RAW+REALITY 范围外的完整编辑、DownloadSettings、直接历史部署与 Binding partial 尚未闭合。已交表单见上表，不再笼统称其余传输/安全表单全缺。完整 Template、Node Clone、其他静态导出格式及 VLESS/Relay Copy 仍未交；两 P0 raw 预览下载及原指定客户端消费由 #1978 接通，VLESS WS/gRPC/XHTTP 的 final 子集及同 Blob 三 marker 由 #1980 补齐；这是入站客户端链接导出，完整内部 VLESS 出站编辑仍保上述范围。分别取 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md)、[PM15](../pm/PM15/README.md)合同。
+3. **配置与复用**：真实 Profile 来源、完整协议转换、VLESS 出站 XHTTP/WS/gRPC 等当前内部 RAW+REALITY 范围外的完整编辑、DownloadSettings、直接历史部署与 Binding partial 尚未闭合。已交表单见上表，不再笼统称其余传输/安全表单全缺。完整 Template、Node Clone、client JSON/all-clients 等其他静态导出及 VLESS/Relay Copy 仍未交；Base64整体文件由 #1982 本次推进，尚待独立亲验；两 P0 raw 预览下载及原指定客户端消费由 #1978 接通，VLESS WS/gRPC/XHTTP 的 final 子集及同 Blob 三 marker 由 #1980 补齐；这是入站客户端链接导出，完整内部 VLESS 出站编辑仍保上述范围。分别取 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md)、[PM15](../pm/PM15/README.md)合同。
 4. **完整 P0 后续领域**：完整 Relay、证书签发/续签链、WARP、运维写操作、完整备份恢复与 DD/重装仍未闭合，取 [PM11](../pm/PM11/README.md)、[PM12](../pm/PM12/README.md)、[PM13](../pm/PM13/README.md)、[PM14](../pm/PM14/README.md)。证书安装/读取及备份 Artifact 局部存在，不等于整链完成。
 5. **unknown 的证明限制**：有限 owner 窗口外不能补认原 Push；这是既定边界，不是强制消灭所有 unknown 的新需求，见 [运行确认合同](../pm/PM09/workers/runtime-confirmation.md)。
 
