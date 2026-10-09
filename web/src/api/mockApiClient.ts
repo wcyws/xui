@@ -1,4 +1,4 @@
-import type { StaticExportRequest, StaticExportResult } from './types';
+import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Mock implementation of `ApiClient`.
  *
@@ -151,6 +151,7 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> { return unavailableApiClient.exportAllClients(input); }
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailableApiClient.exportStaticSubscription(input); }
   readonly kind = 'mock' as const;
   generateRealityShortID(signal?: AbortSignal) { return unavailableApiClient.generateRealityShortID(signal); }

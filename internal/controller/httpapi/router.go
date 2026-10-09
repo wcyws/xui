@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 44
+	routerRouteCount = 45
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -34,6 +34,7 @@ const (
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
 	StaticExporter          exporthttp.StaticExporter
+	AllClientsExporter      exporthttp.AllClientsExporter
 	InboundCopier           templatehttp.InboundCopier
 	OutboundCopier          templatehttp.OutboundCopier
 	RealityShortIDGenerator securityhttp.RealityShortIDGenerator
@@ -83,6 +84,7 @@ type Services struct {
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
 	api.Handle("POST /api/v1/subscriptions/export", exporthttp.NewHandler(services.StaticExporter))
+	api.Handle("POST /api/v1/subscriptions/export/all-clients", exporthttp.NewAllClientsHandler(services.AllClientsExporter))
 	api.Handle("POST /api/v1/nodes/{id}/inbounds/{inbound_id}/copy", templatehttp.NewCopyHandler(services.InboundCopier))
 	api.Handle("POST /api/v1/nodes/{id}/outbounds/{outbound_id}/copy", templatehttp.NewOutboundCopyHandler(services.OutboundCopier))
 	api.Handle("POST /api/v1/security/reality/short-id", securityhttp.NewRealityShortIDHandler(services.RealityShortIDGenerator))

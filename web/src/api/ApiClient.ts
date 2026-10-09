@@ -1,4 +1,4 @@
-import type { StaticExportRequest, StaticExportResult } from './types';
+import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * The swappable data-access boundary for XUI web.
  *
@@ -41,6 +41,7 @@ export interface TaskObserver {
 }
 
 export interface ApiClient {
+  exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>>;
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>>;
   generateRealityShortID(signal?: AbortSignal): Promise<Result<RealityShortID>>;
   generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>>;

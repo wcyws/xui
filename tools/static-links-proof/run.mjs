@@ -5,19 +5,23 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
-const [mode, rootArgument, baseArgument] = process.argv.slice(2);
+const [mode, rootArgument, baseArgument, fixtureArgument] = process.argv.slice(2);
+const allClientsProof = mode?.startsWith('all-clients-') ?? false;
+const fixturePath = allClientsProof && fixtureArgument ? resolve(fixtureArgument) : null;
+const fixture = fixturePath ? JSON.parse(await readFile(fixturePath, 'utf8')) : null;
 const nativeProof = mode?.startsWith('native-') ?? false;
 const fileProof = mode?.startsWith('file-') ?? false;
 const transportProof = mode?.startsWith('transport-') ?? false;
-const base = baseArgument ?? (nativeProof ? 'http://127.0.0.1:21984' : fileProof ? 'http://127.0.0.1:21982' : transportProof ? 'http://127.0.0.1:21980' : 'http://127.0.0.1:21978');
-const root = resolve(rootArgument ?? (nativeProof ? '.local/xray-client-json/p1' : fileProof ? '.local/subscription-file-import/proof' : transportProof ? '.local/vless-transport-links-1980/proof' : '.local/static-links-1978/proof'));
+const base = baseArgument ?? (allClientsProof ? 'http://127.0.0.1:21986' : nativeProof ? 'http://127.0.0.1:21984' : fileProof ? 'http://127.0.0.1:21982' : transportProof ? 'http://127.0.0.1:21980' : 'http://127.0.0.1:21978');
+const root = resolve(rootArgument ?? (allClientsProof ? '.local/all-clients-export/p1' : nativeProof ? '.local/xray-client-json/p1' : fileProof ? '.local/subscription-file-import/proof' : transportProof ? '.local/vless-transport-links-1980/proof' : '.local/static-links-1978/proof'));
 if (nativeProof) assert.ok(root.startsWith(resolve('.local/xray-client-json') + '/'), 'native materials must stay in this task directory');
 if (fileProof) assert.ok(root.startsWith(resolve('.local/subscription-file-import') + '/'), 'file materials must stay in this task directory');
 if (transportProof) assert.ok(root.startsWith(resolve('.local/vless-transport-links-1980') + '/'), 'transport materials must stay in this task directory');
-const deps = resolve(nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
-const nodeID = nativeProof ? 'xray-client-node-1984' : fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
-const apiPort = nativeProof ? 23284 : fileProof ? 23282 : transportProof ? 23380 : 23278;
-const markerPort = nativeProof ? 23384 : fileProof ? 23382 : transportProof ? 23480 : 23378;
+if (allClientsProof) assert.ok(root.startsWith(resolve('.local/all-clients-export') + '/'), 'batch materials stay in this task directory');
+const deps = resolve(allClientsProof ? '.local/all-clients-export/deps' : nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
+const nodeID = allClientsProof ? fixture?.node_id : nativeProof ? 'xray-client-node-1984' : fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
+const apiPort = allClientsProof ? 23286 : nativeProof ? 23284 : fileProof ? 23282 : transportProof ? 23380 : 23278;
+const markerPort = allClientsProof ? 23386 : nativeProof ? 23384 : fileProof ? 23382 : transportProof ? 23480 : 23378;
 
 // Private build overlay adds observation only; production main, root and poll
 // are otherwise preserved. No SQL values or credentials enter this trace.
@@ -39,7 +43,7 @@ func init(){sqlite.RegisterConnectionHook(func(conn sqlite.ExecQuerierContext,_ 
 })}
 type staticTraceServer struct{ app.HTTPServer }
 func(s staticTraceServer)Start(ctx context.Context,handler http.Handler)error{return s.HTTPServer.Start(ctx,http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
- if r.URL.Path!="/api/v1/subscriptions/export"{handler.ServeHTTP(w,r);return}
+ if r.URL.Path!="/api/v1/subscriptions/export" && r.URL.Path!="/api/v1/subscriptions/export/all-clients"{handler.ServeHTTP(w,r);return}
  staticTrace(map[string]any{"kind":"export_begin","at":time.Now().UTC()});handler.ServeHTTP(w,r)
  staticTrace(map[string]any{"kind":"export_end","at":time.Now().UTC()})
 }))}
@@ -49,6 +53,9 @@ const browserScript = "import { chromium } from '../deps/browser/node_modules/pl
 const v2rayNProgram = "using ServiceLib;\nvar root=Path.GetFullPath(args[0]);\nDirectory.SetCurrentDirectory(root);\nvar data=Path.Combine(root,\"v2rayn-data\");Directory.CreateDirectory(data);\nEnvironment.SetEnvironmentVariable(\"XDG_DATA_HOME\",data);\nEnvironment.SetEnvironmentVariable(Global.LocalAppData,\"1\");\nvar uri=File.ReadAllLines(Path.Combine(root,\"browser-links.txt\"))[0];\nvar node=VLESSFmt.Resolve(uri,out var message) ?? throw new Exception(message);\nif(node.Password!=\"11111111-1111-4111-8111-111111111111\"||node.Address!=\"127.0.0.1\"||node.Port!=23078||node.GetProtocolExtra().Flow!=\"xtls-rprx-vision\"||node.StreamSecurity!=\"tls\"||node.Sni!=\"static-links-1978.xui.test\"||node.Alpn!=\"http/1.1\"||node.CertSha==\"\") throw new Exception(\"literal consumed profile mismatch\");\nnode.IndexId=\"static-proof\";\nif(!AppManager.Instance.InitApp())throw new Exception(\"InitApp failed\");\nvar config=AppManager.Instance.Config;\nconfig.Inbound[0].LocalPort=23478;\nconfig.GuiItem.EnableStatistics=false;\nconfig.GuiItem.DisplayRealTimeSpeed=false;\nvar built=await CoreConfigContextBuilder.Build(config,node);\nif(!built.Success)throw new Exception(\"CoreConfigContextBuilder failed\");\nvar generated=new CoreConfigV2rayService(built.Context).GenerateClientConfigContent();\nif(!generated.Success)throw new Exception(generated.Msg);\nvar text=generated.Data?.ToString()??throw new Exception(\"empty generated config\");\nFile.WriteAllText(Path.Combine(root,\"v2rayN-config.json\"),text);\nFile.WriteAllText(Path.Combine(root,\"v2rayN-profile.json\"),JsonUtils.Serialize(node));\nConsole.WriteLine(\"pinned v2rayN VLESSFmt.Resolve -> InitApp/real Config -> CoreConfigContextBuilder.Build -> GenerateClientConfigContent: PASS\");\n";
 const hysteriaTest = "package cmd\nimport (\n \"context\"\n \"encoding/json\"\n \"io\"\n \"net\"\n \"net/http\"\n \"os\"\n \"path/filepath\"\n \"strings\"\n \"testing\"\n \"time\"\n \"github.com/apernet/hysteria/core/v2/client\"\n)\nfunc TestStaticProof1978(t *testing.T) {\n root:=os.Getenv(\"STATIC_PROOF_ROOT\");if root==\"\" {t.Fatal(\"STATIC_PROOF_ROOT required\")}\n data,err:=os.ReadFile(filepath.Join(root,\"browser-links.txt\"));if err!=nil{t.Fatal(err)}\n lines:=strings.Split(strings.TrimSuffix(string(data),\"\\n\"),\"\\n\")\n c:=clientConfig{Server:lines[1],TLS:clientConfigTLS{CA:filepath.Join(root,\"proof-ca.crt\")}}\n cfg,err:=c.Config();if err!=nil{t.Fatal(err)}\n if c.Auth!=\"proof:%41:@/?#+ 空格/用户\"||c.Obfs.Salamander.Password!=\" psk:%41+ 空格/用户 \"||c.Server!=\"127.0.0.1:23178\"||c.TLS.SNI!=\"static-links-1978.xui.test\"||c.TLS.Insecure||c.TLS.PinSHA256==\"\" {t.Fatal(\"literal consumed HY2 fields mismatch\")}\n b,_:=json.Marshal(map[string]any{\"auth\":c.Auth,\"password\":c.Obfs.Salamander.Password,\"server\":c.Server,\"sni\":c.TLS.SNI,\"insecure\":c.TLS.Insecure,\"pin\":c.TLS.PinSHA256,\"obfs\":c.Obfs.Type,\"extra_ca\":c.TLS.CA});os.WriteFile(filepath.Join(root,\"hysteria-consumed.json\"),b,0600)\n hy,_,err:=client.NewClient(cfg);if err!=nil{t.Fatal(err)};defer hy.Close()\n httpc:=http.Client{Timeout:10*time.Second,Transport:&http.Transport{DialContext:func(_ context.Context,_,address string)(net.Conn,error){return hy.TCP(address)}}}\n response,err:=httpc.Get(\"http://127.0.0.1:23378/marker\");if err!=nil{t.Fatal(err)};defer response.Body.Close();marker,err:=io.ReadAll(response.Body);if err!=nil||string(marker)!=\"xui-static-links-proof-1978\"{t.Fatal(\"marker mismatch\",err)}\n os.WriteFile(filepath.Join(root,\"hysteria-marker.txt\"),marker,0600)\n t.Log(\"official server URI -> Config -> client.NewClient -> real marker PASS; extra private CA trust disclosed\")\n}\n";
 
+if (mode === 'all-clients-deps') { await nativeDependencies(); process.exit(0); }
+if (mode === 'all-clients-test-ui') { await testUI(); process.exit(0); }
+if (mode === 'all-clients-proof') { assert.ok(fixture, 'private fixture input required'); await serve(); }
 if (mode === 'native-deps') { await nativeDependencies(); process.exit(0); }
 if (mode === 'native-test-ui') { await testUI(); process.exit(0); }
 if (mode === 'native-proof') { await serve(); }
@@ -100,6 +107,7 @@ console.log('real HTTP rows/artifact byte contract: PASS; browser and real clien
 
 }
 async function serve() {
+  if (allClientsProof) await assertAllClientsPortsFree();
   if (nativeProof) await assertNativePortsFree();
   if (transportProof) await assertTransportPortsFree();
   if (fileProof) {
@@ -125,13 +133,13 @@ async function serve() {
     throw new Error('fixture did not become ready');
   };
   const exists = async path => { try { await access(path); return true; } catch { return false; } };
-  if (mode !== 'proof-identity' && !nativeProof) {
+  if (mode !== 'proof-identity' && !nativeProof && !allClientsProof) {
     await command('npm', ['run', 'build'], { cwd: resolve('web') });
     await cp(resolve('web/dist'), resolve('internal/controller/app/spa/dist'), { recursive: true });
     await command('/usr/local/go/bin/go', ['build', '-o', resolve('web/xpanel-controller'), './cmd/xpanel-controller']);
   }
-  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(nativeProof ? ['native-prepare'] : fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root]);
-  if (nativeProof || transportProof || fileProof) {
+  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(allClientsProof ? ['all-clients-prepare'] : nativeProof ? ['native-prepare'] : fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root, ...(allClientsProof ? [fixturePath] : [])]);
+  if (allClientsProof || nativeProof || transportProof || fileProof) {
     await copyFile(resolve(deps, 'versions.json'), resolve(root, 'versions.json'));
     const crt = await readFile(resolve(root, 'node/var/lib/xui/proof-server.crt'), 'utf8');
     const der = Buffer.from(crt.replace(/-----[^-]+-----/g, '').replace(/\s/g, ''), 'base64');
@@ -143,7 +151,7 @@ async function serve() {
   await writeFile(resolve(root, 'proof-head.json'), JSON.stringify({ head: gitHead.stdout.trim(), tracked_status: gitStatus.stdout, mode, started_at: new Date().toISOString() }, null, 2));
   for (const name of ['xnode', 'xnode-agent']) run('/usr/local/go/bin/go', ['build', '-o', resolve(root, name), `./cmd/${name}`], { env: { ...process.env, CGO_ENABLED: '0' } });
   run('/usr/local/go/bin/go', ['build', '-o', resolve(root, 'prepare'), './tools/static-links-proof/prepare.go']);
-  run(resolve(root, 'prepare'), [nativeProof ? 'native-node-init' : fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root]);
+  run(resolve(root, 'prepare'), [allClientsProof ? 'all-clients-node-init' : nativeProof ? 'native-node-init' : fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root, ...(allClientsProof ? [fixturePath] : [])]);
   const nodeRoot = resolve(root, 'node');
   await mkdir(resolve(nodeRoot, 'etc/xui/agent'), { recursive: true });
   const cfg = { traffic_interval: '1s', state_db_path: resolve(nodeRoot, 'var/lib/xui/state.db'), ipc_socket_path: resolve(nodeRoot, 's'), core: { type: 'xray', api_address: `127.0.0.1:${apiPort}` } };
@@ -231,7 +239,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   const tracedMain = resolve(root, 'controller-trace.go');
   await writeFile(tracedMain, (await readFile(originalMain, 'utf8')).replace('import (', 'import (\n "encoding/json"\n "net/http"\n "runtime"\n "sync"\n "modernc.org/sqlite"').replace('return app.StartController(ctx, controller)', 'controller.HTTPServer = staticTraceServer{controller.HTTPServer}\n return app.StartController(ctx, controller)') + traceHarness);
   const replace = { [originalMain]: tracedMain };
-  if (nativeProof) {
+  if (nativeProof || allClientsProof) {
     // Keep generated SPA assets in this task; overlay the standard embed staging.
     await command('npm', ['run', 'typecheck'], { cwd: resolve('web') });
     const dist = resolve(deps, 'spa/dist');
@@ -253,14 +261,14 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   try {
     await start('proot', [...binds, resolve(root, 'xnode-agent')], 'agent', { env });
     await waitFor(() => exists(cfg.ipc_socket_path));
-    await start(resolve(root, 'prepare'), [nativeProof ? 'native-ssh' : fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root], 'ssh', { env });
+    await start(resolve(root, 'prepare'), [allClientsProof ? 'all-clients-ssh' : nativeProof ? 'native-ssh' : fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root, ...(allClientsProof ? [fixturePath] : [])], 'ssh', { env });
     await waitFor(() => exists(resolve(root, 'ssh-ready')));
     const { createServer } = await import('node:http');
     marker = createServer((req, res) => {
-      if (nativeProof && ['/marker/vless', '/marker/hy2'].includes(req.url)) {
+      if ((nativeProof || allClientsProof) && ['/marker/vless', '/marker/hy2'].includes(req.url)) {
         const name = req.url.split('/').at(-1);
         writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
-        res.end(`xui-xray-client-json-1984-${name}`); return;
+        res.end(allClientsProof ? `xui-all-clients-1986-${name}` : `xui-xray-client-json-1984-${name}`); return;
       }
       if (transportProof && ['/marker/ws', '/marker/grpc', '/marker/xhttp'].includes(req.url)) {
         const name = req.url.split('/').at(-1);
@@ -273,7 +281,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await start(resolve(root, 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
     await waitFor(async () => { try { return (await fetch(`${base}/api/v1/clients`)).status === 200; } catch { return false; } });
     const before = await (await fetch(`${base}/api/v1/subscriptions/export`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: await readFile(resolve(root, 'request.json'), 'utf8') })).json();
-    if (nativeProof || fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
+    if (allClientsProof || nativeProof || fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
     assert.equal(before.data.artifact, null);assert.equal(before.data.rows[0].source, null);
     const accepted = await (await fetch(`${base}/api/v1/nodes/${nodeID}/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     await writeFile(resolve(root, 'push-accepted.json'), JSON.stringify(accepted, null, 2));
@@ -283,19 +291,20 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await waitFor(async () => { task = await (await fetch(`${base}/api/v1/tasks/${encodeURIComponent(taskID)}`)).json();return ['succeeded', 'failed'].includes(task.data.status); });
     await writeFile(resolve(root, 'push-result.json'), JSON.stringify(task, null, 2));
     assert.equal(task.data.status, 'succeeded', JSON.stringify(task.data.payload));
-    if (!nativeProof) {
+    if (!nativeProof && !allClientsProof) {
     const probe = await start(process.execPath, ['tools/static-links-proof/run.mjs', fileProof ? 'file-request' : transportProof ? 'transport-request' : 'request', root, base], 'request');
     assert.equal(await new Promise(r => probe.once('exit', r)), 0);
     }
     console.log('normal Controller/Node/SSH/SFTP/CLI/UDS/Agent/Push: PASS; fixture running', root);
     console.log('Private proot isolates canonical Agent config/unit paths; native service-command server controls actual Core/proc/API. Not host systemd/Bootstrap proof.');
-    if (nativeProof) { await nativeBrowserProof(); await nativeConsumers(); }
+    if (allClientsProof) { await allClientsBrowserProof(); await nativeConsumers(); }
+    else if (nativeProof) { await nativeBrowserProof(); await nativeConsumers(); }
     else if (fileProof) { await fileBrowserProof(); await fileConsumers(); }
     else if (transportProof) { await transportBrowserProof(); await transportConsumers(); }
     else if (mode === 'proof') { await browserProof(); await consumers(); await identityProof(false); }
     else if (mode === 'proof-identity') { await identityProof(true); }
     else { await stopped; }
-    if (mode === 'proof' || nativeProof || transportProof || fileProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
+    if (mode === 'proof' || allClientsProof || nativeProof || transportProof || fileProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
     marker.close();
   } finally {
     marker?.close();
@@ -313,10 +322,15 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   assert.ok(spans.every(v => v.end));
   assert.ok(!writes.some(v => spans.some(s => v.goroutine === s.begin.goroutine && v.at >= s.begin.at && v.at <= s.end.at)), 'export HTTP goroutine must perform zero row writes during each request');
   const pollWrites = writes.filter(v => v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode')));
-  if (mode === 'proof' || nativeProof || transportProof || fileProof) assert.ok(pollWrites.length > 0, 'production polling must remain active and independently visible');
+  if (mode === 'proof' || allClientsProof || nativeProof || transportProof || fileProof) assert.ok(pollWrites.length > 0, 'production polling must remain active and independently visible');
   assert.ok((await readFile(resolve(root, 'controller.log'), 'utf8')).includes('CONTROLLER_TRAFFIC_SYNC'), 'original production poll must execute');
   await writeFile(resolve(root, 'db-trace-summary.json'), JSON.stringify({ export_requests: trace.filter(v => v.kind === 'export_begin').length, export_stack_writes: 0, export_http_goroutine_writes: 0, export_goroutines: [...requestGoroutines], production_poll_writes: pollWrites.length, poll_tables: [...new Set(pollWrites.map(v => v.table))], total_writes: writes.length, row_data_recorded: false }, null, 2));
   if (mode === 'proof') await command(process.execPath, ['tools/static-links-proof/run.mjs', 'proof-identity', root + '-identity', base]);
+  if (allClientsProof) {
+    await allClientsPersistentSourceReceipt();
+    await assertAllClientsPortsFree();
+    await writeFile(resolve(root, 'ports-released.json'), JSON.stringify({tcp_ports:[21886,21986,23086,23186,23286,23386,23486,23586],udp_port:23186,bind_checks_passed:true,children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode})),finished_at:new Date().toISOString()},null,2));
+  }
   if (nativeProof) {
     await nativePersistentSourceReceipt();
     await assertNativePortsFree();
@@ -368,7 +382,7 @@ async function testUI() {
   const { createServer } = await import(pathToFileURL(resolve('web/node_modules/vite/dist/node/index.js')));
   const renderer = await import(pathToFileURL(resolve('web/node_modules/react-test-renderer/index.js')));
   const vite = await createServer({ root: resolve('web'), server: { middlewareMode: true }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom' });
-  try { const { testStaticExportDialog } = await vite.ssrLoadModule('/src/features/export/SubscriptionExportDialog.test.tsx'); await testStaticExportDialog(assert, renderer); if (nativeProof) { const { testStaticExportXray } = await vite.ssrLoadModule('/src/api/staticExportXray.test.ts'); await testStaticExportXray(assert); } console.log('component Blob/no-repeat/stale-input/Save/client/node token: PASS'); }
+  try { if (allClientsProof) { const { testAddToZIPInput } = await vite.ssrLoadModule('/src/features/export/SubscriptionExportDialog.test.tsx'); await testAddToZIPInput(assert, renderer); const { testAllClientsExportDialog } = await vite.ssrLoadModule('/src/features/export/AllClientsExportDialog.test.tsx'); await testAllClientsExportDialog(assert, renderer); const { testStaticExportAllClients } = await vite.ssrLoadModule('/src/api/staticExportAllClients.test.ts'); await testStaticExportAllClients(assert); } const { testStaticExportDialog } = await vite.ssrLoadModule('/src/features/export/SubscriptionExportDialog.test.tsx'); await testStaticExportDialog(assert, renderer); if (nativeProof) { const { testStaticExportXray } = await vite.ssrLoadModule('/src/api/staticExportXray.test.ts'); await testStaticExportXray(assert); } console.log('component Blob/no-repeat/stale-input/Save/client/node token: PASS'); }
   finally { await vite.close(); }
 }
 async function consumers() {
@@ -884,7 +898,7 @@ async function nativeBrowserProof() {
 async function nativeConsumers() {
   const expected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));const results=[];
   for(const name of ['vless','hy2']) {
-    const file=resolve(root,`browser-${name}.json`);const bytes=await readFile(file);const hash=createHash('sha256').update(bytes).digest('hex');
+    const file=resolve(root,allClientsProof ? `extracted/client-${name==='vless'?'0001':'0002'}/xui-xray-client.json` : `browser-${name}.json`);const bytes=await readFile(file);const hash=createHash('sha256').update(bytes).digest('hex');
     assert.deepEqual(JSON.parse(bytes),expected.configs[name]);
     const binary=resolve(deps,'xray/xray');
     const test=spawnSync(binary,['run','-test','-config',file],{encoding:'utf8'});
@@ -902,10 +916,10 @@ async function nativeConsumers() {
         if(!ready)await new Promise(r=>setTimeout(r,50));
       }
       assert.equal(ready,true);
-      await command('curl',['-fsS','--max-time','15','--noproxy','','--proxy',`socks5h://127.0.0.1:${port}`,`http://127.0.0.1:23384/marker/${name}`,'-o',resolve(root,`${name}-marker.txt`)]);
-      assert.equal(await readFile(resolve(root,`${name}-marker.txt`),'utf8'),`xui-xray-client-json-1984-${name}`);
+      await command('curl',['-fsS','--max-time','15','--noproxy','','--proxy',`socks5h://127.0.0.1:${port}`,`http://127.0.0.1:${markerPort}/marker/${name}`,'-o',resolve(root,`${name}-marker.txt`)]);
+      assert.equal(await readFile(resolve(root,`${name}-marker.txt`),'utf8'),allClientsProof ? `xui-all-clients-1986-${name}` : `xui-xray-client-json-1984-${name}`);
       assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'),hash);
-      results.push({name,file,sha256_before:hash,sha256_after:hash,config_test_exit:test.status,argv:[binary,'run','-config',file],extra_ca:name==='vless'?env.SSL_CERT_FILE:null,leaf_pin:name==='hy2',marker:`xui-xray-client-json-1984-${name}`,pid:child.pid});
+      results.push({name,file,sha256_before:hash,sha256_after:hash,config_test_exit:test.status,argv:[binary,'run','-config',file],extra_ca:name==='vless'?env.SSL_CERT_FILE:null,leaf_pin:name==='hy2',marker:allClientsProof ? `xui-all-clients-1986-${name}` : `xui-xray-client-json-1984-${name}`,pid:child.pid});
     } finally {child.kill('SIGTERM');await exit;}
     Object.assign(results[results.length-1],{run_exit:child.exitCode,run_signal:child.signalCode});
   }
@@ -914,5 +928,82 @@ async function nativeConsumers() {
 }
 async function nativePersistentSourceReceipt() {
   const script=`import json,sqlite3,sys\nfrom pathlib import Path\nr=Path(sys.argv[1]);db=sqlite3.connect('file:'+str(r/'controller.db')+'?mode=ro',uri=True);db.row_factory=sqlite3.Row\ndraft=dict(db.execute('select * from node_drafts where node_id=?',('xray-client-node-1984',)).fetchone());revision=draft['last_applied_revision'];row=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone());\nprint(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_version':draft['draft_version'],'revision_present':bool(row),'receipt':json.loads((r/'push-result.json').read_text()),'source_kind':'normal Push immutable revision; read-only receipt'},ensure_ascii=False))`;
+  const result=spawnSync('python3',['-c',script,root],{encoding:'utf8'});await writeFile(resolve(root,'persistent-source.log'),result.stdout+result.stderr);assert.equal(result.status,0);await writeFile(resolve(root,'persistent-source.json'),result.stdout);
+}
+
+async function assertAllClientsPortsFree() {
+  const { createServer } = await import('node:net'); const { createSocket } = await import('node:dgram');
+  for (const port of [21886,21986,23086,23186,23286,23386,23486,23586]) {
+    const server = createServer();
+    await new Promise((ok,reject) => { server.once('error',reject); server.listen(port,'127.0.0.1',ok); });
+    await new Promise(ok=>server.close(ok));
+  }
+  const udp = createSocket('udp4');
+  await new Promise((ok,reject)=>{udp.once('error',reject);udp.bind(23186,'127.0.0.1',ok);}); await new Promise(ok=>udp.close(ok));
+  assert.ok(Buffer.byteLength(resolve(root,'node/s'))<108 && Buffer.byteLength(resolve(root,'cm'))<108,'use a short new task root for Linux UDS');
+}
+async function verifyBatchZIP(envelope, filename, directory) {
+  const data=envelope.data;assert.equal(envelope.ok,true);assert.equal(data.clients.length,2);
+  assert.equal(data.artifact.filename,'xui-all-clients.zip');assert.equal(data.artifact.media_type,'application/zip');assert.equal(data.artifact.encoding,'base64');
+  const responsePath=resolve(root,filename+'.response.json');await writeFile(responsePath,JSON.stringify(envelope,null,2));
+  const script=`import base64,hashlib,json,sys,zipfile,io\nfrom pathlib import Path\nr=Path(sys.argv[1]);data=json.loads((r/sys.argv[2]).read_text())['data'];blob=(r/sys.argv[3]).read_bytes();assert blob==base64.b64decode(data['artifact']['content'],validate=True)\nz=zipfile.ZipFile(io.BytesIO(blob));assert z.namelist()==[c['entry_name'] for c in data['clients']];assert len(z.infolist())==2\nresults=[]\nfor c in data['clients']:\n b=z.read(c['entry_name']);assert b==c['result']['artifact']['content'].encode('utf-8');p=r/sys.argv[4]/c['entry_name'];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);results.append({'client_id':c['client_id'],'entry_name':c['entry_name'],'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'original_content_equal':True})\nprint(json.dumps({'entries':results,'zip_sha256':hashlib.sha256(blob).hexdigest(),'standard_zip_reader':True}))`;
+  const result=spawnSync('python3',['-c',script,root,filename+'.response.json',filename,directory],{encoding:'utf8'});
+  await writeFile(resolve(root,filename+'.verify.log'),result.stdout+result.stderr);assert.equal(result.status,0);await writeFile(resolve(root,filename+'.verify.json'),result.stdout);
+}
+async function allClientsBrowserProof() {
+  const { chromium } = await import(pathToFileURL(resolve(deps,'browser/node_modules/playwright/index.mjs')));
+  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const page=await browser.newPage({acceptDownloads:true});page.setDefaultTimeout(30000);
+  const expected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));
+  const batch=JSON.parse(await readFile(resolve(root,'batch-request.json'),'utf8'));
+  let batchPosts=0,singlePosts=0;page.on('request',r=>{if(r.url().endsWith('/subscriptions/export/all-clients'))batchPosts++;if(r.url().endsWith('/subscriptions/export'))singlePosts++;});
+  try {
+    await page.goto(base+'/clients');
+    const liveClients=await (await fetch(base+'/api/v1/clients')).json();assert.equal(liveClients.ok,true);
+    for(const input of fixture.clients) {const current=liveClients.data.find(c=>c.id===input.id);for(const key of Object.keys(input))assert.equal(current[key],input[key]);}
+    await writeFile(resolve(root,'clients-readback.json'),JSON.stringify(liveClients,null,2));
+    const add=async input=>{
+      await page.getByRole('button',{name:`Select Client ${input.client_id}`,exact:true}).click();
+      await page.getByLabel('Saved Node',{exact:true}).selectOption(nodeID);
+      await page.getByRole('button',{name:'Export static links',exact:true}).click();
+      await page.getByLabel('Export format',{exact:true}).selectOption(input.format);
+      await page.getByLabel('Local SOCKS port',{exact:true}).fill(String(input.local_socks_port));
+      for(const id of ['vless-zip-1986','hy2-zip-1986'])await page.getByLabel(`Export inbound ${id}`,{exact:true}).setChecked(id===input.selection[0].inbound_id);
+      const selection=input.selection[0];
+      for(const [key,value] of [['host',selection.advertised.host],['port',String(selection.advertised.port)],['sni',selection.tls.server_name],['pin',selection.tls.pin_sha256??'']])await page.getByLabel(`Export ${key} ${selection.inbound_id}`,{exact:true}).fill(value);
+      await page.getByRole('button',{name:'Add to ZIP',exact:true}).click();
+    };
+    await add(batch.clients[0]);await add(batch.clients[1]);assert.equal(batchPosts,0);assert.equal(singlePosts,0);
+    await page.getByRole('button',{name:'Open Client ZIP',exact:true}).click();
+    const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/subscriptions/export/all-clients')),page.getByRole('button',{name:'Preview Client ZIP',exact:true}).click()]);
+    assert.equal(response.status(),200);const envelope=await response.json();assert.deepEqual(response.request().postDataJSON(),batch);
+    for(let i=0;i<2;i++) {
+      const c=envelope.data.clients[i],name=i===0?'vless':'hy2';assert.equal(c.client_id,fixture.clients[i].id);assert.equal(c.entry_name,`client-000${i+1}/xui-xray-client.json`);assert.equal(c.result.rows.length,1);
+      const row=c.result.rows[0];assert.equal(row.source.kind,'applied');assert.equal(row.source.unapplied,false);assert.equal(row.status,'exportable');assert.equal(row.binding.present,true);assert.equal(row.binding.enabled,true);assert.equal(row.binding.selected,true);assert.equal(row.identity.changed_since_source,false);assert.equal(row.center_b.eligible,true);
+      assert.deepEqual(JSON.parse(c.result.artifact.content),expected.configs[name]);
+      assert.equal(c.result.artifact.content.includes(fixture.clients[1-i].vless_uuid),false);assert.equal(c.result.artifact.content.includes(fixture.clients[1-i].hy2_auth),false);
+      await page.getByLabel(`ZIP file preview ${c.client_id}`,{exact:true}).waitFor();assert.equal(await page.getByLabel(`ZIP file preview ${c.client_id}`,{exact:true}).textContent(),c.result.artifact.content);assert.equal(await page.getByLabel(`ZIP URI ${c.client_id} ${row.inbound_id}`,{exact:true}).textContent(),row.uri);
+    }
+    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).click()]);
+    assert.equal(download.suggestedFilename(),'xui-all-clients.zip');await download.saveAs(resolve(root,'browser.zip'));assert.equal(batchPosts,1);assert.equal(singlePosts,0);
+    await verifyBatchZIP(envelope,'browser.zip','extracted');
+    await writeFile(resolve(root,'browser-batch-request.json'),JSON.stringify(response.request().postDataJSON(),null,2));
+    // Replacing an existing Client preserves order and invalidates the old ZIP.
+    await add(batch.clients[0]);assert.equal(await page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).isDisabled(),true);
+    assert.equal(await page.getByRole('button',{name:`Remove ${fixture.clients[0].id} from ZIP`,exact:true}).count(),1);
+    const summaries=await page.getByLabel('Client ZIP collection',{exact:true}).locator(':scope > article > p:first-child').allTextContents();assert.equal(summaries[0].startsWith(fixture.clients[0].id),true);assert.equal(summaries[1].startsWith(fixture.clients[1].id),true);
+    await page.getByRole('button',{name:`Remove ${fixture.clients[0].id} from ZIP`,exact:true}).click();
+    await page.getByRole('button',{name:'Clear ZIP collection',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Preview Client ZIP',exact:true}).isDisabled(),true);
+    await writeFile(resolve(root,'browser-proof.json'),JSON.stringify({fixture_id:fixture.fixture_id,batch_posts:batchPosts,single_posts:singlePosts,add_performed_no_post:true,full_per_client_preview:true,zip_blob_original_bytes:true,replace_preserves_order:true,replace_invalidates:true,remove_clear:true},null,2));
+    console.log('normal Clients two persisted identities -> one batch POST -> full original previews/ZIP Blob/standard unzip: PASS');
+    // Different original inner formats stay unchanged inside the same ZIP.
+    const mixed={clients:batch.clients.map((c,i)=>({...c,format:i===0?'raw':'base64'}))};
+    const mixedResponse=await fetch(base+'/api/v1/subscriptions/export/all-clients',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(mixed)});assert.equal(mixedResponse.status,200);const mixedEnvelope=await mixedResponse.json();
+    await writeFile(resolve(root,'mixed.zip'),Buffer.from(mixedEnvelope.data.artifact.content,'base64'));await verifyBatchZIP(mixedEnvelope,'mixed.zip','mixed-extracted');
+    for(let i=0;i<2;i++) {const r=mixedEnvelope.data.clients[i].result;const raw=i===0?r.artifact.content:Buffer.from(r.artifact.content,'base64').toString();assert.equal(raw,r.rows.map(row=>row.uri).join('\n')+'\n');const u=new URL(r.rows[0].uri);assert.equal(decodeURIComponent(u.username),i===0?fixture.clients[i].vless_uuid:fixture.clients[i].hy2_auth);}
+  } finally { await browser.close(); }
+}
+async function allClientsPersistentSourceReceipt() {
+  const script=`import json,sqlite3,sys\nfrom pathlib import Path\nr=Path(sys.argv[1]);fixture=json.loads((r/'expected.json').read_text())['fixture'];db=sqlite3.connect('file:'+str(r/'controller.db')+'?mode=ro',uri=True);db.row_factory=sqlite3.Row\ndraft=dict(db.execute('select * from node_drafts where node_id=?',(fixture['node_id'],)).fetchone());revision=draft['last_applied_revision'];row=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone());assert revision\nprint(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_version':draft['draft_version'],'revision_present':bool(row),'source_kind':'normal Push immutable revision; read-only receipt','client_ids':[c['id'] for c in fixture['clients']]},ensure_ascii=False))`;
   const result=spawnSync('python3',['-c',script,root],{encoding:'utf8'});await writeFile(resolve(root,'persistent-source.log'),result.stdout+result.stderr);assert.equal(result.status,0);await writeFile(resolve(root,'persistent-source.json'),result.stdout);
 }

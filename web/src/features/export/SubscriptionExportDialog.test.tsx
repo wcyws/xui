@@ -105,3 +105,20 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
   assert.equal(button('Download xui-links.txt').props.disabled, true);
   await act(() => { tree.unmount(); });
 }
+
+export async function testAddToZIPInput(assert: { equal: (actual: unknown, expected: unknown) => void }, renderer: { create: (element: React.ReactElement) => any; act: (fn: () => unknown) => Promise<void> }) {
+  const { create, act } = renderer;
+  let added: StaticExportRequest | undefined, posts = 0, invalidations = 0;
+  const api: ApiClient = { ...unavailableApiClient, exportStaticSubscription: async () => { posts++; return unavailableApiClient.exportStaticSubscription({ client_id: 'a', format: 'raw', selection: [] }); } };
+  const binding: NodeClientBinding = { node_id: 'n', client_id: 'a', inbound_ids: ['v'], enabled: true, created_at: '2026-10-09T00:00:00Z', updated_at: '2026-10-09T00:00:00Z' };
+  let tree: any;
+  await act(() => { tree = create(<ApiProvider client={api}><SubscriptionExportDialog clientId="a" nodeId="n" binding={binding} inbounds={[]} identityVersion="saved" onAddToZIP={input => { added = input; }} onInvalidate={() => { invalidations++; }} /></ApiProvider>); });
+  const button = (label: string) => tree.root.findAllByType('button').find((v: any) => v.children.join('') === label);
+  await act(() => { button('Export static links').props.onClick(); });
+  assert.equal(button('Add to ZIP').props.disabled, true);
+  for (const [name, value] of [['host', 'edge.test'], ['port', '443']]) await act(() => { tree.root.find((v: any) => v.type === 'input' && v.props['aria-label'] === `Export ${name} v`).props.onChange({ target: { value } }); });
+  assert.equal(button('Add to ZIP').props.disabled, false);
+  await act(() => { button('Add to ZIP').props.onClick(); });
+  assert.equal(added!.client_id, 'a'); assert.equal(added!.source, 'applied'); assert.equal(added!.format, 'raw'); assert.equal(added!.selection[0].inbound_id, 'v'); assert.equal(added!.selection[0].advertised.host, 'edge.test'); assert.equal(posts, 0); assert.equal(invalidations > 0, true);
+  await act(() => { tree.unmount(); });
+}
