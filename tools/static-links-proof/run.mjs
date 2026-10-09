@@ -215,13 +215,14 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   const overlay = resolve(root, 'overlay.json'); await writeFile(overlay, JSON.stringify({ Replace: { [originalMain]: tracedMain } }));
   await command('/usr/local/go/bin/go', ['build', '-overlay', overlay, '-o', resolve(root, 'controller-trace'), './cmd/xpanel-controller']);
   env.XUI_STATIC_TRACE = resolve(root, 'db-trace.jsonl');
+  let marker;
   try {
     await start('proot', [...binds, resolve(root, 'xnode-agent')], 'agent', { env });
     await waitFor(() => exists(cfg.ipc_socket_path));
     await start(resolve(root, 'prepare'), [transportProof ? 'transport-ssh' : 'ssh', root], 'ssh', { env });
     await waitFor(() => exists(resolve(root, 'ssh-ready')));
     const { createServer } = await import('node:http');
-    const marker = createServer((req, res) => {
+    marker = createServer((req, res) => {
       if (transportProof && ['/marker/ws', '/marker/grpc', '/marker/xhttp'].includes(req.url)) {
         const name = req.url.split('/').at(-1);
         writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
@@ -253,6 +254,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     if (mode === 'proof' || transportProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
     marker.close();
   } finally {
+    marker?.close();
     commandServer.close();
     for (const child of children.reverse()) { try { process.kill(-child.pid, 'SIGTERM'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
     try { const pid = Number(await readFile(resolve(root, 'service/pid'), 'utf8'));if (pid) process.kill(pid, 'SIGTERM'); } catch {}
@@ -471,8 +473,8 @@ var config=AppManager.Instance.Config;
 config.Inbound[0].LocalPort=expected["socks_ports"]![index]!.GetValue<int>();config.GuiItem.EnableStatistics=false;config.GuiItem.DisplayRealTimeSpeed=false;
 File.WriteAllText(Path.Combine(root,"v2rayN-local-config-"+index+".json"),JsonUtils.Serialize(config));
 if(index==0) {
- var probe=VLESSFmt.Resolve("vless://22222222-2222-4222-8222-222222222222@127.0.0.1:23080?encryption=none&type=ws&security=none&host=inside%20%2541%2B&path=%2Finside%20%2541%2B#literal%20%2541%2B",out var probeMsg)??throw new Exception(probeMsg);
- if(probe.GetTransportExtra().Host!="inside %41+"||probe.GetTransportExtra().Path!="/inside %41+"||probe.Remarks!="literal %41+")throw new Exception("one decode changed literal values");
+ var probe=VLESSFmt.Resolve("vless://22222222-2222-4222-8222-222222222222@127.0.0.1:23080?encryption=none&type=ws&security=none&host=inside%20%2541%2B%20%E7%94%A8%E6%88%B7&path=%2Finside%20%2541%2B%20%E7%94%A8%E6%88%B7#literal%20%2541%2B%20%E7%94%A8%E6%88%B7",out var probeMsg)??throw new Exception(probeMsg);
+ if(probe.GetTransportExtra().Host!="inside %41+ 用户"||probe.GetTransportExtra().Path!="/inside %41+ 用户"||probe.Remarks!="literal %41+ 用户")throw new Exception("one decode changed literal values");
  probe.IndexId="literal-decode-1980";
  var probeBuilt=await CoreConfigContextBuilder.Build(config,probe);if(!probeBuilt.Success)throw new Exception("literal probe context failed");
  var probeGenerated=new CoreConfigV2rayService(probeBuilt.Context).GenerateClientConfigContent();if(!probeGenerated.Success)throw new Exception("literal probe generation failed");
@@ -498,13 +500,13 @@ async function transportConsumers() {
   const dotnet=resolve(deps,'dotnet/dotnet');await command(dotnet,['build',resolve(project,'TransportProof.csproj'),'-o',resolve(project,'bin/proof')]);
   const expected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));
   const names=['ws','grpc','xhttp'];const materials=[];
-  await writeFile(resolve(root,'consumer-literal-inputs.json'),JSON.stringify({decode:{host:'inside %41+',path:'/inside %41+',label:'literal %41+'},trim:{parsed_host:' trim ',parsed_path:' /trim ',generated_host:'trim',generated_path:'/trim'}},null,2));
+  await writeFile(resolve(root,'consumer-literal-inputs.json'),JSON.stringify({decode:{host:'inside %41+ 用户',path:'/inside %41+ 用户',label:'literal %41+ 用户'},trim:{parsed_host:' trim ',parsed_path:' /trim ',generated_host:'trim',generated_path:'/trim'}},null,2));
   for(let i=0;i<3;i++) {
     await command(dotnet,[resolve(project,'bin/proof/TransportProof.dll'),root,String(i)]);
     const config=JSON.parse(await readFile(resolve(root,`v2rayN-config-${i}.json`),'utf8'));
     if(i===0) {
       const literal=JSON.parse(await readFile(resolve(root,'v2rayN-literal-config.json'),'utf8')).outbounds.find(v=>v.tag==='proxy').streamSettings.wsSettings;
-      assert.equal(literal.host,'inside %41+');assert.equal(literal.path,'/inside %41+');
+      assert.equal(literal.host,'inside %41+ 用户');assert.equal(literal.path,'/inside %41+ 用户');
       const trim=JSON.parse(await readFile(resolve(root,'v2rayN-trim-config.json'),'utf8')).outbounds.find(v=>v.tag==='proxy').streamSettings.wsSettings;
       assert.equal(trim.host,'trim');assert.equal(trim.path,'/trim');
     }
