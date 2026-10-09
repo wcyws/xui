@@ -201,9 +201,7 @@ health adapter 仍检查 `xray.service`。
   架构。其他架构必须在下载、安装或执行前明确报不支持。
 - Controller 只负责选择明确的目标版本、触发节点部署链并接收分阶段结果；下载、平台识别、asset 选择、
   校验、安装/执行的具体步骤和失败位置必须由节点侧真实报告，不得用 Controller 上传或 fake 成功替代。
-- 当前 `xnode init/bootstrap` 仍要求本地已有 `-agent-binary`，不代表节点自下载链已经实现；后续 Function
-  必须按 fresh Reviewer 的 ownership/provider/consumer 分析接通真实下载与校验，不得沿用旧 C07-F03
-  `UploadNodeBinaries` 语义。
+- public `xnode init/bootstrap` 的 `-agent-binary` 是本地安装源参数。Controller Bootstrap 已通过节点侧脚本自动识别架构、下载固定版本资产、核验 digest，再调用安装入口；两种入口的输入边界不同。真实实现与证明范围见 [PM03 下载与管理安装合同](../pm/PM03/workers/bootstrap-managed-node.md)，不能从 public CLI 的本地参数推出整个下载链未实现，也不能据此宣称 public CLI 自行解析发行并下载。
 
 ## TLS `allowInsecure` 与 pinned Xray 映射
 

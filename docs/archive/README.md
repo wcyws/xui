@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-09 暂停产品推进、整理文档与职责纠偏](2026-10-09_USER_DOCUMENT_CLEANUP.md)：本轮只整理文档；各 Role 原职责与 Supervisor 全局核对落实，15项处置见 [#1969](https://github.com/wcyws/xui/issues/1969)。
+
 - [2026-10-09 核心文档审计与下一任 Supervisor 指派](2026-10-09_USER_DOCUMENT_AUDIT_HANDOFF.md)：用户将逐项判断改为交下一任处理，完整 15 项及边界见 [#1969](https://github.com/wcyws/xui/issues/1969)；接手状态取 [STATUS 当前协调](../core/STATUS.md#当前协调与工作方式)。
 
 - [2026-10-09 进度量化与过时统计清理](2026-10-09_USER_PROGRESS_CLEANUP.md)：用户指出旧数字反复出现；清理旧表及索引，当前量化统一见[项目进度](../core/PROGRESS.md)，任务[#1967](https://github.com/wcyws/xui/issues/1967)。

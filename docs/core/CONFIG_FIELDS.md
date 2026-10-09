@@ -69,6 +69,8 @@ QUIC Params：
    - 可选 flow：`xtls-rprx-vision`
    - 适合低延迟、低开销、无需域名证书的国外节点链路。
 
+以下两项保留为后续候选预设；[PRODUCT](PRODUCT.md#中转入口身份与内部凭据)授权的当前 P0 Relay 仅为上述 VLESS + RAW + REALITY，候选不代表当前实现或交付承诺。
+
 2. `vless_raw_encryption`
    - Protocol：VLESS
    - Transport：RAW
@@ -101,9 +103,9 @@ QUIC Params：
 
 - `protocol: hysteria`
 - `settings.version: 2`
-- `settings.users[]`: `auth`, `email` 等目标版本字段。
+- XUI 输出 `settings.clients[]`：`auth` 来自 GlobalClient/Binding，`email` 为稳定统计身份。pinned Xray Core 同时接受 `users`/`clients`，非 nil `clients` 优先；这是 Core 的兼容输入，不是 XUI 的第二身份来源。
 - Transport 固定为 Hysteria Transport。
-- `hysteriaSettings`: version、auth、udpIdleTimeout、masquerade。
+- 入站 `hysteriaSettings` 输出 version、udpIdleTimeout、masquerade；认证只来自 `settings.clients`，不输出 transport auth。共享 Hysteria 模型仍保存 Auth，仅 SideOutbound 输出到 `hysteriaSettings.auth`；出站不接受 masquerade。
 - QUIC 调优统一进入 `finalmask.quicParams`。
 - 客户端变更允许受控重载 Xray。
 

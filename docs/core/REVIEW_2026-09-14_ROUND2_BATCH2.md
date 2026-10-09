@@ -53,7 +53,7 @@
 - PM09 `5f39de74`：定向核对七份文档的实际修订正文与差异，并全文读 [领域报告](../pm/PM09/DOCUMENT_REPAIR_1303.md)。reader/polling 分离、真实 Task List consumer、单运行 collector 及旧 assertion 证据均已整理；四条原待办已删除。本次仅把其报告启动账号/home/cwd流水改为中性描述，领域原文不变。
 - PM04 `5c39cdfb`：实际 diff 已删除 C02-F27 已解决 catalog 待办；对应 current edge 仍无 DecodeJSON 假边，原 bodyless GET/验证保留。
 - PM13 `8a26d805`：逐项读取 README、C02-F50、C25-F04 的修订 diff；已改为真实 HTTP/只读 UI consumer，并区分写操作/Task 后继。结合本次 Web/route/app 代码再次确认接入，不以 commit 声明替代内容核对。
-- PM02 `068d80e5`：全文读领域修复报告，定向核对16份改动文档的修订正文，确认 host-key、CredentialView、已接入 consumer 与旧 catalog 待办已整理；不是重做34份全文。四条旧文档待办从本报告删除，逐文件状态同步。host-key 确认链与 CredentialView 缺 id 仍是产品差距。按 PRODUCT“Node 修改合同”、API_COMMANDS HTTP目标及完整 `nodes/update.go`、`credentials/view.go`，本次同步修正 C03-F02 responsibility 四字段范围、C04-F05 debug 的含 id 目标/三字段事实；完整合同与 CSV 一致，调用/反向关系未变。PM02报告中两项 catalog 请求已处理；本次按追加授权同步其报告请求状态，全局索引已由 Supervisor 登记。
+- PM02 `068d80e5`：全文读领域修复报告，定向核对16份改动文档的修订正文，确认 host-key、CredentialView、已接入 consumer 与旧 catalog 待办已整理；不是重做34份全文。四条旧文档待办从本报告删除，逐文件状态同步。host-key 确认链与 CredentialView ID 的后续交付见 [Node onboarding](../pm/PM02/workers/node-onboarding.md)，此处不再列当前欠账。按 PRODUCT“Node 修改合同”、API_COMMANDS HTTP目标及完整 `nodes/update.go`、`credentials/view.go`，本次同步修正 C03-F02 responsibility 四字段范围、C04-F05 debug 的含 id 目标/三字段事实；完整合同与 CSV 一致，调用/反向关系未变。PM02报告中两项 catalog 请求已处理；本次按追加授权同步其报告请求状态，全局索引已由 Supervisor 登记。
 - PM09 报告指出的 `internal/controller/dashboard/summary.go:44–45` 旧 provider 注释仍在允许文档范围外；交 PM09/PM00 后续获授权时处理，不计作产品或文档业务缺口已清零。
 
 N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI 目标均保留：现有 leaf 未覆盖并不等于目标错误。PM11/PM15 本批只有 README、没有 task；已理解产品边界，未开展对应全领域代码审计，不声称领域清零或实现完成。
@@ -143,9 +143,9 @@ N09-F06 catalog 的失败恢复/限制重施加及 C27-F01 的配置打包/UI �
 
 | 原发现 | 已解决的文档问题与证据 | 保留的产品边界 |
 |---|---|---|
-| pool/RunStream 无 consumer 旧状态 | C05-F02/F04/F05 与 README 已写明真实 consumer；`app/controller.go:93–117` 接入 pool、SSH test、Kernel reader，Bootstrap layout/state 实际调用 RunStream。 | 健康复用/重连、完整 Bootstrap 与 Task UI stream 未闭合。 |
-| Upload / already-uploaded 旧输入 | C05-F06、C07-F06 已按 PRODUCT 节点自下载目标整理；`node_state.go:35–38,156–161` 仍只携带 NodeID/本地产物路径，不把路径当校验证据。 | 下载/校验编排和 C07-F09 仍缺；源码旧注释列为范围外建议。 |
-| config-only 与待 merge 旧阻塞 | C07-F04/F06 已记录 #990/#993 合并；`templates.go:77` 无参数 ExecStart 与文档一致。 | Core/API 同源传递及 PM01 canonical config writer 仍缺。 |
+| pool/RunStream 无 consumer 旧状态 | C05-F02/F04/F05 与 README 已写明真实 consumer；`app/controller.go:93–117` 接入 pool、SSH test、Kernel reader，Bootstrap layout/state 实际调用 RunStream。 | 本批未验收运行链；后续 Bootstrap 见 [PM03](../pm/PM03/workers/bootstrap-managed-node.md)，当前其余缺口见 STATUS。 |
+| Upload / already-uploaded 旧输入 | C05-F06、C07-F06 已按 PRODUCT 节点自下载目标整理；`node_state.go:35–38,156–161` 仍只携带 NodeID/本地产物路径，不把路径当校验证据。 | 后续下载/校验编排已由 [PM03](../pm/PM03/workers/bootstrap-managed-node.md)交付；此行仅保留当时查读范围。 |
+| config-only 与待 merge 旧阻塞 | C07-F04/F06 已记录 #990/#993 合并；`templates.go:77` 无参数 ExecStart 与文档一致。 | 后续同源配置 writer 与管理安装已由 [#1813](../pm/PM03/workers/bootstrap-managed-node.md)接通。 |
 
 C07-F02 catalog 的磁盘/内存/端口目标与当前五命令探测范围不同；本批只定位代码入口，未把这些规划删掉，也未把 arm/386 的探测识别误作产品发布支持。P0 双架构与下载前拒绝其他架构仍以 PRODUCT 为准。
 
@@ -257,7 +257,7 @@ Zcode: none（本批是跨域文档集成，没有交付新 Function 或触发�
 
 已确认的范围外建议保留三项：PM09/PM00 `internal/controller/dashboard/summary.go:44–45` 的旧 provider 注释；PM03 `internal/controller/bootstrap/node_state.go:31–33` 的 already-uploaded 注释；PM16 `web/src/api/restApiClient.ts:4–6` 的旧 REST 范围注释。三处均未改代码，不需要新产品取舍。
 
-产品缺口继续以 STATUS 与各 PM current 为准：host-key 确认/地址比较、CredentialView id；节点自下载/校验、Core/API传递与Agent config writer；完整采集/贡献账本/资格与限制/Apply/Agent装配；Web 写操作、rich Task/stream 等。原113份清单已读不等于这些能力完成；PM06另18份本轮未重读，全部源码、测试、历史与新增未列文档未作全文验收。本次允许路径内已确认内容发现均已处理；结构检查发现的下述5项历史入链已由 Supervisor 补齐，仍不能保证未读内容或以后执行零问题。
+产品缺口只在 [STATUS](STATUS.md#尚未闭合的主链)与各 PM current 维护。本批阅读不构成产品验收；旧 host-key、CredentialView ID、下载/配置 writer、流量/Apply 与 Web 写入口欠账已由后续产品任务更新，不能从本报告恢复派工。原113份清单已读不等于这些能力完成；PM06另18份本轮未重读，全部源码、测试、历史与新增未列文档未作全文验收。本次允许路径内已确认内容发现均已处理；结构检查发现的下述5项历史入链已由 Supervisor 补齐，仍不能保证未读内容或以后执行零问题。
 
 最终文档验证结果与 exact commit 见 #1303/#1304 同次回执；本次没有产品变更或测试，不增加流程 gate。Supervisor已同步最终结果、历史入链及Issue/PR旧待办；总PR/Issue/main/Role终态见#1303最终回执；Reviewer 不合并或关闭总任务。Zcode none：公开 Reserve #287 没有新增 accepted Reference ID，#288 没有本轮独立离线场景包需求；文档复核没有可独立投递项，不改变已启用接口或制造任务。
 

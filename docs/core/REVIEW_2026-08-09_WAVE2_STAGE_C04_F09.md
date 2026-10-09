@@ -1,5 +1,7 @@
 # Wave 2 catalog/provider conflict review: C04-F09 ListCredentials (2026-08-09)
 
+本文保留原 provider/caller 评审证据；公开四字段投影按 [Node onboarding 合同](../pm/PM02/workers/node-onboarding.md)更新，旧核验时间不代表当前重新验收。
+
 ## Why the edge is mandatory
 
 真实数据路径只有下列一种与全部既有合同同时兼容：
@@ -9,12 +11,12 @@ C01-F60 Repository.List
   -> []SSHCredential in deterministic ID order
   -> C04-F09 ListCredentials
   -> for each entity: C04-F05 MaskCredential
-  -> []CredentialView{Name, Type, UpdatedAt}, same order
+  -> []CredentialView{ID, Name, Type, UpdatedAt}, same order
   -> C02-F71 HandleListCredentials
 ```
 
 - `SSHCredential` 是 persistence entity，包含 ID、Name、Kind、Username、EncryptedSecret、CreatedAt、UpdatedAt。
-- `CredentialView` 是已发布的唯一 public projection，精确只有 JSON `name/type/updated_at`；ID、username、ciphertext/secret、createdAt被明确排除。
+- `CredentialView` 是已发布的唯一 public projection，精确只有 JSON `id/name/type/updated_at`；username、ciphertext/secret、createdAt被明确排除。
 - `Repository.List` 的职责是返回 entity，并已保证 deterministic `ORDER BY id ASC`、non-nil empty slice、opaque bytes isolation、read-only及失败时无 partial rows；它不拥有 public projection。
 - `MaskCredential` 是现有无 error、无副作用的唯一 entity→view provider；既有 C04-F08 已真实采用相同 composition。
 - C04-F09 的 active callee 必须包含 C01-F60 与 C04-F05，才能沿唯一 provider seam 将 persistence entities 投影为 public views；不能泄漏 entity、复制 projection 或添加 fake/no-op 调用。
@@ -27,7 +29,7 @@ C01-F60 Repository.List
 2. 对每一项精确消费现有 C04-F05 `MaskCredential` 语义，返回现有 `CredentialView`，保持 repository提供的顺序；不得 sort、filter、deduplicate、normalize或重新生成时间。
 3. 空列表保持成功的 non-nil empty view slice；repository失败保持 error与无 partial output语义，不 swallow、wrap成新不兼容错误或继续 projection。
 4. 整条 service路径read-only，无 secret decode/log/cache/HTTP/SSH side effect。
-5. 输出不得含 ID、username、EncryptedSecret/secret/ciphertext或CreatedAt，也不得通过 entity embedding、parallel DTO、map/custom marshaler或 debug metadata旁路携带。
+5. 输出含原持久 ID，不得含 username、EncryptedSecret/secret/ciphertext或CreatedAt，也不得通过 entity embedding、parallel DTO、map/custom marshaler或 debug metadata旁路携带。
 6. C04-F09 仅承担 list service；HTTP adapter、router 与 process composition 分别由对应调用层负责。
 
 ## Fresh verification

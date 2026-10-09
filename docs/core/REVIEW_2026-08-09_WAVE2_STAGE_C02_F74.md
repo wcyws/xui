@@ -3,7 +3,7 @@
 ## Evidence and correction
 
 - Merged `CredentialUpdater.UpdateCredential(ctx,id,patch)` returns `CredentialView`, produced by the unique C04-F05 projection from the entity actually returned by repository Update.
-- `CredentialView` has exactly JSON `name`, `type`, and `updated_at`. No `SSHCredentialView` Go type exists. Persistence ID, username, secret/ciphertext and CreatedAt remain outside the public view.
+- The current `CredentialView` has exactly JSON `id`, `name`, `type`, and `updated_at`, as integrated by [Node onboarding](../pm/PM02/workers/node-onboarding.md). No `SSHCredentialView` Go type exists. Username, secret/ciphertext and CreatedAt remain outside the public view; the original review evidence below is historical.
 - Existing C02-F71/F72/F73 handlers all consume service-owned `CredentialView`, pass the exact request context, and use `common.WriteAPIResultContext`; none constructs a second credential projection.
 - Existing C02-F72 proves a body-bearing credential handler uses `common.DecodeJSON` and stops before its service on decode failure. C02-F73 proves credential ID comes only from `r.PathValue("id")` and service/writer causes remain observable.
 - Immutable `docs/source/planning_v2.0/` remains unchanged historical planning evidence, including its legacy `SSHCredentialView` spelling.
