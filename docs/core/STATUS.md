@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-用户明确本轮**停止产品推进，集中整理文档**，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md)。本轮15项修正范围、职责落实与处置证据见 [#1969](https://github.com/wcyws/xui/issues/1969)，实际完成状态取原 Issue。完成本轮文档交付后不自动开启产品周期。
+用户明确本轮**停止产品推进，集中整理文档**，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md)。文档工作方式按用户确认方案落实，任务与处置证据见 [#1973](https://github.com/wcyws/xui/issues/1973)，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。完成本轮文档交付后不自动开启产品周期。
 
 既有 SUPERVISOR 暂停及前任无在途直属下级的交回证据见 [#1403](https://github.com/wcyws/xui/issues/1403)，使用前核当前状态；本次文档整理不改变 Role 绑定、账号、暂停或指定保全。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)，实际操作只取 [WORKFLOW](CODEX_ROLE_WORKFLOW.md)。
 

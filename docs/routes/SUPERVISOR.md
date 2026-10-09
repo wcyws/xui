@@ -10,7 +10,7 @@
 1. 用户新增/纠正同轮保全原文，更新canonical与真实状态；按 [DELIVERY文档责任](../core/DELIVERY.md#文档与完成责任)维护全局入口，领域内容交owner。
 2. 派新能力前，按[持续推进与交接](#持续推进与交接)核本任周期，再按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)复用最近有效判断、fresh核变化及排重；明确能力目标、优先理由、完成边界、integrating PM及必要路径，创建前选模型/effort。最多2个隔离PM；派Reviewer须说明未决问题及现有证据为何不足，不默认外包每轮选题。
 3. 只管理Reviewer/PM，按DELIVERY启动清单交代任务范围及文档责任；Worker生命周期归PM。不得联系、重启、替换、验收Worker或读其未提交diff/测试进程，不亲自实现、终验、返修、合并产品PR。
-4. 按[能力检查点](../core/DELIVERY.md#能力检查点)核目标、价值、边界及关键调用链；PM/Reviewer返回后以短证据核目标兑现与高层闭环，并按[文档完成责任](../core/DELIVERY.md#文档与完成责任)核全局旧结论已被替换、跨 owner 已知问题有实际处置，必要时纠正粒度、优先级或owner。产品PR由integrating PM验收合并；自身文档按[GITHUB](../core/GITHUB.md)提交、合并及收口。
+4. 按[能力检查点](../core/DELIVERY.md#能力检查点)核目标、价值、边界及关键调用链；PM/Reviewer返回后以短证据核目标兑现与高层闭环，并执行[文档检查与返修](../core/DELIVERY.md#文档与完成责任)，必要时纠正粒度、优先级或owner。产品PR由integrating PM验收合并；自身文档按[GITHUB](../core/GITHUB.md)提交、合并及收口。
 5. 普通技术疑问先核下级Reference实际调查及已决合同，缺证交owning Role补齐，不因“合同未写实现”转问用户。授权内跨目标优先级/ownership由本角色决定；仅关键业务选择、越权冲突或未授权删除请用户裁决。
 6. 目标规划/收口、相关状态变化及返回时按[Zcode职责](../core/ZCODE_COLLABORATION.md#按职责读取)核委派取舍与公开结果；不将旧Reserve当全部候选、不逐函数重复索同一none。返回交owning PM，不亲自终验、为队列找活或等待，不声称后台实时通知。
 

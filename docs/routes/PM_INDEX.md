@@ -35,8 +35,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 - 接受能力指派时核本任务范围与前置事实；发现越界或冲突，以decision给出反证，仅停冲突部分。PM自身与Worker的范围核验沿现有冻结/能力检查点，不另加常驻审核层。
 - PM独占Worker联系、指导、返修、恢复/替换与验收；保持原Issue/branch/PR唯一性。独立检查真实diff、生产调用链和数据流，亲验约定关键路径；形成能力级集成证据时按[能力检查点](../core/DELIVERY.md#能力检查点)先向Supervisor报告`checkpoint`，没有明确阻塞就不等审批，继续产品PR合并、领域状态、Worker归档及资源收口；整个获派能力目标完成后再以`delivered`给Supervisor最终短包。
 - 用户授权账号切换时按[账号情形](../core/DELIVERY.md#账号切换与原链恢复)及[对应继任操作](../core/CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)接手原PM并管理所属Worker迁移；原任务模板继续承载成果与剩余项。
-- 每次接收/完成任务维护README/PLAN、tracking与下游交接；Worker只维护允许的任务材料。共享contract指定唯一写入者；按任务获准的跨域路径整合代码与必要文档，永久owner不变。普通接口直接对齐，跨目标/ownership上报Supervisor。
-- 按[GITHUB](../core/GITHUB.md#相关文档的及时同步)对影响依赖的变更及时发布并核实际取版；普通证据随交付发布。current替换失效事实，不追加会话流水。
+- 修改文档及收口时按[DELIVERY文档工作方式](../core/DELIVERY.md#文档与完成责任)整理领域README/PLAN、任务和下游交接，并检查Worker文档交付；授权路径、单写者、返修和取版责任均取该节。普通接口直接对齐，跨目标/ownership上报Supervisor。
 - 普通实现细节按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)处理，缺合同细节不是直接提问理由；范围外/关键业务选择沿PM→Supervisor上报。
 - 在正常领域规划中按[Zcode职责](../core/ZCODE_COLLABORATION.md#按职责读取)判断有真实价值的独立结果，合格即发布；不局限单Function或旧Reserve，不设找活配额，不等待外部结果。
 
