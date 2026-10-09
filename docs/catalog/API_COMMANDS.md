@@ -106,7 +106,7 @@
 
 HTTP200 common envelope 的 `data` 为 `ExportResult{rows,artifact}`。每行安全显示 source/原记录与读取时间、最终 listen 与 advertised、身份变化/current Binding/中心 B-A/独立 runtime、`status/reasons/uri`；`ok=true` 仅表示评估完成。全部所选 exportable 才有 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content}`，UTF8 每 URI 一行、末尾一个 LF、无 BOM；任一 blocked/unsupported 为 artifact=null。页面 Blob 使用此同次 content，不另 POST 下载；exportable 可伴 runtime unknown，不代表 Node 已应用/执行。
 
-invalid shape/source/format/ID/endpoint 为 INVALID_ARGUMENT400，malformed JSON 沿 DecodeJSON 为 API_BAD_JSON400，当前 Client/Node 真缺404。无 applied 指针、缺/错 Node 修订、源无成员、unsupported 或已知限制为200行诊断；mandatory SQL/provider 操作失败保原 cause503/500且无 partial，optional observation 仅 safe unknown。applied get-only 不依赖 current Compile，saved_draft 一次原 CompileFrozen 标未应用；无初始化、身份/Binding/策略/账本/snapshot/revision/Task 写或自动 Push/同步。真实 route/root/页面与下载行的 v2rayN7.25.4→Xray26.7.28、官方 Hysteria app/v2.13.0 消费及额外私有 CA 信任证明由唯一任务记录；合同冻结不等同产品已运行。
+invalid shape/source/format/ID/endpoint 为 INVALID_ARGUMENT400，malformed JSON 沿 DecodeJSON 为 API_BAD_JSON400，当前 Client/Node 真缺404。无 applied 指针、缺/错 Node 修订、源无成员、unsupported 或已知限制为200行诊断；mandatory SQL/provider 操作失败保原 cause503/500且无 partial，optional observation 仅 safe unknown。applied get-only 不依赖 current Compile，saved_draft 一次原 CompileFrozen 标未应用；无初始化、身份/Binding/策略/账本/snapshot/revision/Task 写或自动 Push/同步。正常route/root/同库原Push/页面及同Blob下载行的v2rayN7.25.4真实Config/ContextBuilder→Xray26.7.28和官方Hysteria app/v2.13.0 Config/client marker已由PM独立亲验；导出只读trace及额外私有CA信任、system-manager隔离限制由唯一任务记录。
 
 ### C15-F06 附属 REALITY ShortID 生成 HTTP（#1896）
 

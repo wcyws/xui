@@ -64,7 +64,7 @@ PM17同C10-F06附属 `ReadAppliedExportSource(ctx,nodeID) (AppliedExportSource,e
 
 显式saved_draft已有 `PreviewService.CompileFrozen`一次：同一短Tx Draft/Binding/完整Client，之后BuildNodeIR→CompileNode/patch最终值。缺保存Draft no_saved_draft行诊断，不初始化；编译或provider操作错误请求失败。revision_id=null、源Version/UpdatedAt、unapplied=true，非当前Node已运行。
 
-PM09同C22-F03附属 `ReadNodeObservation(ctx,nodeID)`：同root Node.Get/共享SSH runner，一次固定 `xnode snapshot --json`、nil stdin；先处理transport/exit再未变ParseNodeSnapshot一次，internal保完整observation及read_at。核可用Traffic/RunningConfig/RuntimeConfirmation的NodeID；不据response.request_id假称发出请求关联。parser五段及runtime段隔离规则保持。读侧不Poll/F11/F12/持久snapshot/Task/同步。可选SSH/分段失败安全unknown，不输出stderr/raw/路径/auth。
+PM09同C22-F03附属 `ReadNodeObservation(ctx,nodeID)`：同root Node.Get/共享SSH runner，一次固定 `xnode snapshot --json`、nil stdin；先处理transport/exit再未变ParseNodeSnapshot一次，internal保完整observation及read_at。核可用Traffic/RuntimeConfirmation的NodeID；原RunningConfigState持久行没有NodeID，不能替代独立runtime confirmation；不据response.request_id假称发出请求关联。parser五段及runtime段隔离规则保持。读侧不Poll/F11/F12/持久snapshot/Task/同步。可选SSH/分段失败安全unknown，不输出stderr/raw/路径/auth。
 
 PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读取安全普通值：Binding/B/A/安全运行事实。无telemetry import、DB/SSH/readiness；F01做关联投影。保永久owner，不拆provider前置任务。
 
@@ -73,7 +73,7 @@ PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读�
 3. 当前B false blocked，disabled→expired(now>=ExpiresAt)→quota_exhausted包括quota0；缺policy blockedunknown，不造eligible；无Usage仅在已有policy下按原0周期；mandatory操作失败整体error。B不是Node接收执行，水位不是资格。
 4. 当前A缺行node_policy_missing未知，真实0 center_node_quota_zero blocked但不声称Node执行；正quota耗尽只用Node CycleUsage/执行决定，不用lifetime/网卡/用户方向推算。操作失败保错误，无默认mode/quota。
 5. runtime confirmed=true且Node/revision/core/type/version对上applied，完整所选eligibility/decision才observed_allow/block。decisions按node→inbound→该组clients顺序，selectedClient重复时只读selectedInbound组；缺组/资格/关联unknown。保原observed/read_at和安全NodeA/B。
-6. 旧三字段snapshot/水位/中心指针/SSH接受不当运行确认；缺段、失效live-window、离线/失败unknown，源/当前Binding/B满足仍可下载且明确未确认运行/限制，无自创90s阈值。confirmed实际revision不同source_mismatch blocked；已知NodeA/selected有效决定false blocked，不被中心B=true覆盖。中心A/B不同只提示待同步，不宣称synced/enforced。
+6. 旧三字段snapshot/水位/中心指针/SSH接受不当运行确认；缺段、失效live-window、离线/失败unknown，源/当前Binding/B满足仍可下载且明确未确认运行/限制，无自创90s阈值。confirmed实际revision不同source_mismatch blocked；已知NodeA/selected有效决定false blocked，不被中心B=true覆盖。安全已知双方的中心/Node A quota或mode不同给center_node_policy_pending_sync，Client B eligible/reason/expires_at不同给center_client_policy_pending_sync；unknown/source_mismatch或任一侧缺事实不比较。只提示待同步，不宣称synced/enforced或自动同步，双方限制仍独立阻断。
 7. saved_draft始终unapplied，不借旧revision允许证明未来逐入站；Node独立A已知false仍限制。导出只读，不Push/reset/identity或Binding写/策略同步/ledger写/Task/snapshot写。
 
 ## 最终参数与URI子集
@@ -208,4 +208,24 @@ v2rayN移除测试工厂引用，私有StaticProofRuntime仅ProjectReference固�
 
 ## PM独立验收与交付
 
-产品尚未实施和亲验。旧Copy/显式Save/Compile/Push、默认Freedom集合缺口、其他Template/Relay/格式未交分别保留；本任务不预写成功。
+PM在同assigned独立实读fixed-head全链/原provider/runner/literal expected后，集成首轮d1871bfd→7d1e9e14、5904285b→19acf0f1及两项返修117575b2→396a3e1b、06f387a9→87fdca4e；原PM文档c1841ca5/ea383d83已双方实际集成，PM与Worker最终完整tree diff为空。亲验clean head `87fdca4ea17e1a0e11751a897a024f19205b85a5`，后续仅获准current/task文档，不重跑未变产品。原955未验收，当前959是返修交付；Worker最新revision turn completed/error=null，验收/归档与Git回收只在原Issue记录最终事实。
+
+本人执行并核原输出：相关七Go包 `PATH=/usr/local/go/bin:$PATH go test ./internal/controller/export ./internal/controller/httpapi/export ./internal/controller/drafts ./internal/controller/telemetry ./internal/controller/traffic ./internal/controller/app ./internal/controller/httpapi` 全通过；现renderer `node tools/static-links-proof/run.mjs test-ui`、REST合同和原Clients组件两入口通过，正常生产typecheck/Vite及原ServiceLib构建0 warnings/errors。对应PM日志在本assigned `.local/static-links-1978/pm-{go,ui,rest-compat,clients-compat}.log`。真实repo测试覆盖缺/错source、mandatory SQL/解码cause、Binding/B/A/所选组/unknown/冲突与known false；center/Node已知差异warning不掩盖限制，相同/未知不伪差异；最终raw patch、标准REALITY从原CompileFrozen派生公开pbk/shortID/SNI/minmax、服务端私钥不泄露、non-none decryption/GECKO/customALPN等精确unsupported与无partial。测试seam/源fixture不是实际applied证明。
+
+PM自有ignored `.local/static-links-1978/trace/compose-run.py`从当前tracked runner仅替换SQLite追踪overlay。原production main/runController/同DB十四migrations/providers/embeddedSPA/轮询保持，记录真实HTTP goroutine边界及SQLite pre-update行写，不记录raw SQL/行数据/credential；`verify-trace.py`以原Push/Task及生产poll实际写作正控。运行 `PATH=/usr/local/go/bin:$PATH python3 .local/static-links-1978/trace/compose-run.py` 后，`PATH=/usr/local/go/bin:$PATH node .local/static-links-1978/trace/pm-proof.mjs proof .local/static-links-1978/pm-proof2` 在新root一次完整结束0（UTC2026-10-09 06:35:51–06:36:35），含顺序新`pm-proof2-identity`；两proof-head实际记录同clean head。材料在本assigned `.local/static-links-1978/pm-proof2{,-identity}/`，总日志`pm-proof2.log`，独立核验`verify-materials.py`及`pm-proof-verification.json`。
+
+前一次新PM fixture `pm-proof` 的原Push和页面已通，在消费工程build遇.NET符号链接ProjectReference别名导致restore依赖为空，退出1并正确停在消费前；不算客户端成功。PM将自己ignored deps/v2rayN符号链接换为同一固定commit原源码archive的真实目录后复跑上述新fixture；431个原文件与archive逐字相等，无Reference/产品/runner改写、测试factory、手写outbound或认证复制。首次失败日志`pm-proof.log`保留。
+
+本次正常POST Push实际Task `a0e10775a43e6df2bb9fd3d7b37fc6ff` succeeded/原完整receipt各阶段success，形成Revision `af0aea6287f13e3db8e95e17a65ed24b`/DraftVersion3；SSH/SFTP上传→原CLI/UDS/Agent→官方Xray实际PID/API/正常限制协调，数据库LastApplied、不可变Frozen、Node active.json与receipt/source一致。未直接SQL造applied。typed port23077经原rawpatch最终23078/vision及原literal认证，Web真实选Client/持久Binding/显式advertised/TLS。
+
+真Clients默认applied两row observed_allow，preview/响应artifact/browser Blob和`xui-links.txt`均645 UTF8 bytes，SHA256 `f0ac4cca8e311234e2e2a3d36bdfe0c8839ab080138ccc5eec8d302b56c72eb1`，两URI/每行LF/末一个LF、无BOM，总POST1。input/source/BindingSave失效及迟到/client/node guard真实页面/组件核验。原v2rayN7.25.4完整Resolve→InitApp/Config→ContextBuilder→Generator产出outbound，pinnedXray26.7.28经真实SOCKS访问marker；同文件第二行经官方HY2原server URI→Config/client.NewClient真TCP访问相同marker。两marker文件恰27bytes `xui-static-links-proof-1978`；auth `proof:%41:@/?#+ 空格/用户`、PSK ` psk:%41+ 空格/用户 `逐次解码保真。叶pin独立从本fixture证书DER核得 `3ed683b2f8b240220fa46f32632c360de821a976c2b77393d7cd6bb6d85411ac`，实际消费SNI/pin/ALPN/obfs一致。HY2另显式信任私有CA、insecure=false；URI不能单独建立该信任，不称任意HY2消费者都保真。
+
+PM真实HTTP/SQLite trace5导出请求全部结束、导出行写0；同进程生产poll独立写两表client_contribution_watermarks/client_traffic_usage共2次，原Task写4次，身份/Binding Save等原动作分别归属，总写11。完整`trace-proof.json`及db-trace.jsonl有原栈/时间；无写DB快照不替代trace。新identity fixture4导出栈0写，原poll执行但初始空traffic没有账本写，准确保留。
+
+主fixture原PATCH身份不Push：applied200旧UUID/HY2、changed=true且Version3；saved500保原固定认证数组managed-invariant CompileFrozen失败，不清patch。独立新可编译fixture原Push Task `b3f4e173e25eefa2c4838a87a10f7a2c` succeeded形成Revision `85490ed9a1f63d3cf6af79156a4341fa`，修改身份前后Version3；applied200仍旧认证，saved200新UUID2222…/`changed:%41+ 用户`、revision=null/unapplied。真实SQLite重读核新current/旧Frozen/原applied指针，未宣称旧Node可连接新auth。
+
+fixture预备真实Node/身份/Binding/B/A/短期证书；proot仅隔离canonical Agent配置/unit，私有SSH/SFTP和native服务命令桥控制实际Core/proc/loaded argv/API，GODEBUG asyncpreemptoff=1为harness环境。不是宿主systemd或Bootstrap验收；原RawPatch仅给默认阻止私网的pinnedFreedom放行自有127.0.0.1:23378 marker，没有改生产默认出口。全部任务子进程/网络listener已停；TCP TIME_WAIT不当活动listener。材料固定客户端版本/输入和构建前提，不扩所有客户端/Core/部署矩阵。
+
+Worker最终返修的必要54份原始response/Blob/marker/trace/运行与测试log、Reference hashes及原task已按字节复制至本PM assigned `.local/static-links-1978/worker-return-evidence/`（共161772bytes），`manifest.json`保原路径、新路径/哈希/Worker06f387a9及delivered959；这是完成Worker树回收前的最小证据保全，不保全旧开发试跑、可重建SDK/下载/二进制或整树。PM独立`pm-proof2{,-identity}`仍是本次验收依据，旧accepted/指定共享资源未触碰。
+
+本结果已满足两P0 raw必要证明，获准current/catalog同步本实际能力，永久owner/534 Function和未授权文档保持。唯一产品PR/Issue、最新959 Worker自然close、准确Git和最小必要资源终态在原Issue与PM交付包记录，不预写merge/archive。旧Copy/独立Save/Compile/显式Push、默认Freedom集合缺口、其他Template/Relay/Base64/client JSON/all-clients分别保留；本轮结束后Supervisor暂停并手动交接，不自动派下一周期。

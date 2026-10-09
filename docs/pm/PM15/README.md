@@ -92,7 +92,7 @@
 
 1. `C01-F40` — `TemplateRepo.Create(ctx, template)`
 2. `C08-F01` — `CreateTemplate(type, source)`
-3. `C24-F01` — `BuildClientEndpoints(clientID, selection)`
+3. `C24-F01` — `BuildClientEndpoints(ctx, request)`
 
 建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
 
@@ -113,17 +113,17 @@
 
 ## 当前状态
 
-[#1978两P0 raw静态链接预览下载](workers/static-links.md)是当前唯一 integrating PM15-1978 目标：默认原applied或显式saved_draft、当前Binding/B/A与安全Node运行事实分层，最终参数生成同次preview/artifact；正常Clients下载须经真实v2rayN/Xray和官方HY2消费。完整任务及最小可执行准备已冻结，唯一正式Worker已创建并取得该版本；首次root/原Push/页面Blob材料已有，产品尚待指定客户端完整消费与PM独立亲验。PM单写current/catalog，完成产品/PR/Worker/Git资源才交付。
+[#1978两P0 raw静态链接预览下载](workers/static-links.md)已接通正常 Clients →同库原 provider/HTTP/root→同次 preview/artifact Blob；PM已独立亲验下载文件经 v2rayN7.25.4原 Resolve/真实 Config/ContextBuilder→Xray26.7.28及官方 Hysteria app/v2.13.0 Config/client访问 marker。默认 applied 保原不可变 Frozen 的最终认证，显式 saved_draft 标未应用；当前 Binding/B/A与安全 Node运行事实分层，unknown不造执行，已知限制/来源冲突/unsupported无partial，策略差异仅提示待同步。输入/选择/身份或Binding Save使旧结果失效。精确运行输入、只读trace、私有CA额外信任和产品/Worker/Git收口取唯一任务与Issue。
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
 
-只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone/导出不据此称完成。
+只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；raw之外的Base64、客户端JSON及all-clients导出仍未交。
 
 [#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。当前目标没有获准未完成债。
 
 ## 接口与任务证据
 
-- [#1978唯一冻结与最小运行材料](workers/static-links.md)：raw DTO/历史source/当前限制/URI子集、精确跨路径授权、真实客户端消费与PM独立验收责任。
+- [#1978唯一合同与PM独立亲验](workers/static-links.md)：raw DTO/历史source/当前限制/URI子集、同一文件两真实客户端消费、只读trace与必要来源反证；精确生命周期在原Issue。
 - [#1965唯一合同、Worker材料与PM亲验](workers/cross-node-outbound-copy.md)：严格四string wire、完整carrier/目标引用与保留集合、原Tx保存/真实Web消费和最小证明；唯一产品PR及生命周期精确事实在原Issue。
 - [#1962已交合同与PM验收](workers/cross-node-inbound-copy.md)：旧入站Copy/身份Binding的有效合同与稳定证据。
 - [本人Reference实读](REFERENCE_NOTES.md)、[当前计划与完成边界](PLAN.md)。产品提交、PR Ready、PM产品亲验和Role/Git资源终态分别取证。

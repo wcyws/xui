@@ -102,7 +102,7 @@
 - PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。
 - C09-F07 的当前绑定 + 已入账 lifetime 只读组合已按 [#1419](https://github.com/wcyws/xui/issues/1419) 转属 PM10；本领域 C01-F19 只提供完整 Binding，不解释 B 账本或节点运行状态。
 - 保存 Client/Binding不隐式改写节点运行配置；配置相关变更经中心持久化与明确 Push生效，运行限制同步由 PM10合同定义。
-- [#1978静态导出消费](../PM15/workers/static-links.md)已冻结为读取当前真实 Client 与完整 persisted Binding，但 applied 链接认证来自原不可变 Frozen 的最终所选成员；当前身份只作变化诊断，不覆盖历史。Binding present/enabled/所选 IDs 与当前中心 B 是独立限制，原源成员不能覆盖当前开关。saved_draft 才经原 CompileFrozen 使用当前身份并标未应用；不调用身份/Binding setter，不把 lifetime 水位或当前 B=true 当 Node 执行。实际接入与证明取唯一任务。
+- [#1978静态导出消费](../PM15/workers/static-links.md)已接通读取当前真实 Client 与完整 persisted Binding，但 applied 链接认证来自原不可变 Frozen 的最终所选成员；当前身份只作变化诊断，不覆盖历史。Binding present/enabled/所选 IDs 与当前中心 B 是独立限制，原源成员不能覆盖当前开关。saved_draft 才经原 CompileFrozen 使用当前身份并标未应用；不调用身份/Binding setter，不把 lifetime 水位或当前 B=true 当 Node 执行。正常同库/历史身份与saved新认证的PM独立证明取唯一任务。
 
 ## 当前状态
 

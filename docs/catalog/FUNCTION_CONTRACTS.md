@@ -5389,7 +5389,7 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 契约版本校验与映射。 附属薄运输读验证目标 Node、处理 SSH/exit 并原 parser 一次，internal 保同条 raw/read_at；导出只投影必要安全事实。 |
 | Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 附属 reader 在同 root 注入 Node.Get/共享 SSH Run，固定 xnode snapshot --json、nil stdin，各一次后交原 parser；parser 本身不 SSH。 |
-| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 附属 ReadObservation 包含原完整 Observation 与独立 UTC ReadAt，仅由 consumer 做安全投影。 |
+| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 |
 | Caller / actor | C03-F08;C22-F02;C19-F04;C23-F04;C24-F01 |
 | Calls | C01-F07;C05-F04 |
 | State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 附属 ReadNodeObservation 仅 Node.Get/SSH Run/未改 parser，不 Poll/F11/F12/持久 snapshot/Task/同步；核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行没有 NodeID，不以其独立持久标识替代 runtime confirmation，不假造发出 request_id 关联；运输/缺段/失效为安全 unknown，完整匹配由 consumer 关联。原 parser 五段与隔离规则不改。 |
@@ -5664,7 +5664,7 @@
 | Output | PreparedEndpoints：所选最终 compiled endpoint/原源认证及 source、当前身份变化、Binding、中心 B/A、独立 Node runtime 的安全诊断和各自 read_at；不是全域原子快照。 |
 | Caller / actor | C24-F06;C24-F07;C24-F09 |
 | Calls | C09-F07;C23-F10;C01-F12;C10-F06;C23-F12;C23-F01;C22-F03 |
-| State / side effect | 只读；applied 经 C10-F06 附属 ReadAppliedExportSource 读原 GetTx/LastAppliedRevision/GetRevision，saved_draft 一次 CompileFrozen且标 unapplied。当前 Client/F07/B/A 和 C22-F03 薄观察各读一次，不初始化 Draft、不写 revision/身份/Binding/ledger/policy/snapshot/Task，不 Push/reset/同步或缓存。原成员认证取 patch 后 compiled；当前身份只比较、当前 Binding/B 真限制独立生效，A/运行未知不造执行。完整 runtime 需同 Node/revision/core、有效窗口与所选入站组关联，已知 false/来源冲突不被中心 B=true 覆盖。 |
+| State / side effect | 只读；applied 经 C10-F06 附属 ReadAppliedExportSource 读原 GetTx/LastAppliedRevision/GetRevision，saved_draft 一次 CompileFrozen且标 unapplied。当前 Client/F07/B/A 和 C22-F03 薄观察各读一次，不初始化 Draft、不写 revision/身份/Binding/ledger/policy/snapshot/Task，不 Push/reset/同步或缓存。原成员认证取 patch 后 compiled；当前身份只比较、当前 Binding/B 真限制独立生效，A/运行未知不造执行。完整 runtime 需同 Node/revision/core、有效窗口与所选入站组关联，已知 false/来源冲突不被中心 B=true 覆盖。 安全已知中心/Node A quota-mode或Client B eligible-reason-expires_at不同只给typed待同步warning；unknown/source_mismatch/缺事实不比较，不自动同步或覆盖独立限制。 |
 | Result / debug | source/recorded_at/read_at、identity_changed_since_source、当前 Binding/B/A 与 Node observed_at 分开；缺/错源、unsupported、运行 unknown/冲突给安全 typed reasons，不回显 raw/服务端 key/当前新认证。 |
 | Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
 | Implementation paths | internal/controller/export/endpoints.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |

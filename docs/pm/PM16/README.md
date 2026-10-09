@@ -333,7 +333,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-[#1978两P0 raw静态链接](../PM15/workers/static-links.md)已冻结 Clients consumer：真实 Client/Node 的 persisted Binding IDs（含当前 Draft 缺 ID）与显式 advertised/TLS，默认 applied 或 saved_draft；预览 source/身份变化/current Binding/中心 B-A/Node runtime/精准理由，直接 Blob 同次 artifact，下载不二次生成。切选择/输入或身份/Binding Save 使旧结果失效，迟到隔离；export 不初始化 Draft/Save/Push，原 BindingEditor 行为保持。产品正在集成/亲验，完整 DTO/支持子集/真实客户端及私有 CA 证明取唯一任务；永久 PM16 owner 不变，其他 UI 缺口保留。
+[#1978两P0 raw静态链接](../PM15/workers/static-links.md)已接通 Clients consumer：真实 Client/Node 的 persisted Binding IDs（含当前 Draft 缺 ID）与显式 advertised/TLS，默认 applied 或 saved_draft；预览 source/身份变化/current Binding/中心 B-A/Node runtime/精准理由，直接 Blob 同次 artifact，下载不二次生成。切选择/输入或身份/Binding Save 使旧结果失效，迟到隔离；export 不初始化 Draft/Save/Push，原 BindingEditor 行为保持。PM已独立亲验正常嵌入SPA/同库/原Push、同Blob两指定客户端marker与迟到/Save失效；完整DTO/支持子集/私有CA限制取唯一任务；永久 PM16 owner 不变，其他 UI 缺口保留。
 
 [#1965保存源跨节点出站Copy](../PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)接C29-F04/F06附属 `CrossNodeOutboundCopyEditor` 和真实 `copyOutbound`。六非Relay保存源、另Node/新tag及非空dependency/dialer各显式目标ID，一次中心保存目标；保源未保存local，失败保参数，秘密隐藏，成功显式链接原目标控件独立Save/同DB-key重开/Compile与目标入站路由。PM已独立normalproduction六复制及最小引用冲突/保存失败亲验；完整输入、保全边界与限制取任务。原local Copy/表单保持，无自动Save源/Push/路由或默认Freedom补入；canonical排序可能改变隐式默认出口，六类单值子集与历史集合缺口分列，完整C29/Template/Relay不据此完成。
 

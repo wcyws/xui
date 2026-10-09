@@ -4,7 +4,7 @@ React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
-the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, and Node persisted-traffic reads with manual A reset/Task results. Other client
+the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw-link preview/download. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -198,7 +198,7 @@ Bindings and B quota/expiry/contributions/synchronization remain outside this su
 
 ## Two P0 raw static links
 
-The [#1978 frozen task](../PM15/workers/static-links.md) defines the current integration:
+The [#1978 contract and independent proof](../PM15/workers/static-links.md) defines the connected static export:
 Clients uses the selected real Client/Node's persisted Binding InboundIDs, including
 IDs missing from the current Draft view. Unsaved Binding checkboxes and identity
 inputs do not become export selections or credentials. Users enter each advertised
@@ -221,7 +221,7 @@ advertised/TLS changes or identity/Binding Save invalidate the old artifact;
 request tokens isolate late responses. Mock/unavailable providers report honest
 unavailable for this method. Fixed consumer versions, literal inputs, normal
 embedded-SPA/SQLite/Push and same-file marker proof are recorded in the task;
-integration and PM independent acceptance remain pending at contract freeze.
+PM independently verified that exact Blob file through original v2rayN Resolve/real Config/ContextBuilder and pinned Xray, and official HY2 Config/client, to a real marker. Export writes were zero with independent production polling writes observed.
 Official HY2 with a private CA requires extra client trust; URI pin does not
 replace normal CA/SNI verification. Base64/client JSON/all clients remain planned.
 

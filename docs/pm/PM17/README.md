@@ -121,7 +121,7 @@
 
 ## 当前领域合同
 
-- [#1978静态链接来源合同](../PM15/workers/static-links.md)在 C10-F06 同 Function 增加 get-only `ReadAppliedExportSource`：短事务只读已有 Draft 的 LastAppliedRevision，事务后原 GetRevision 读取不可变 Frozen 并核目标 Node；原认证、版本/记录时间与读取时间保持。无指针、缺修订、错 Node 给源诊断，真实存储失败保 cause；不初始化或 Compile 当前 Draft，当前可解码而不可编译不阻断历史。显式 saved_draft 仍一次原 CompileFrozen、标未应用，原 CompilePreview/不可变/Save≠Push 不变。合同已冻结，实际接入与证明取唯一任务。
+- [#1978静态链接来源合同](../PM15/workers/static-links.md)在 C10-F06 同 Function 增加 get-only `ReadAppliedExportSource`：短事务只读已有 Draft 的 LastAppliedRevision，事务后原 GetRevision 读取不可变 Frozen 并核目标 Node；原认证、版本/记录时间与读取时间保持。无指针、缺修订、错 Node 给源诊断，真实存储失败保 cause；不初始化或 Compile 当前 Draft，当前可解码而不可编译不阻断历史。显式 saved_draft 仍一次原 CompileFrozen、标未应用，原 CompilePreview/不可变/Save≠Push 不变。已接入正常静态导出，PM独立原Push形成applied、历史认证/当前不可Compile及saved新认证证明取唯一任务。
 
 - [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)复用原同tx `copyDraftTx`：纯GetTx读取最新保存源/目标，原PatchService仅接完整目标Outbounds列表→原GetTx/SaveTx。一次WithTx只改目标Document/version+1/UpdatedAt，缺行不初始化；源及其他组/applied/身份Binding/账本保持。无新provider或standalone保存责任变化，中心保存后仍由原控件独立Save/重开/Compile消费。
 
