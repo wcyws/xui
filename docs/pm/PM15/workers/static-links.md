@@ -1,4 +1,4 @@
-# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984
+# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
@@ -17,6 +17,8 @@ Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完
 #1978 历史完成顺序：首次真实HTTP/root/REST/页面集成后checkpoint纠偏且继续；交同一fixed-head实现及下面可运行材料、必要测试和实际结果；Worker完整交付用delivered并立即自然final。PM单写current/catalog，亲验真实消费、合并唯一产品PR、Issue/Worker自然close与Git/必要资源收口后才delivered并立即自然final。当时 PM自身clean树/branch留Supervisor，本产品后手动交接、不派下一周期；此历史安排不约束已经恢复自动推进授权的 #1980。
 
 ## 入口、一次生成与文件
+
+#1986的附属集合入口/完整ZIP合同只在 [all-clients-export](all-clients-export.md)，当前冻结待实施/亲验。正常Clients明确加入不同Client各自现有Binding请求；C02-F55附属all-clients→F07按序逐项原F09一次，F09以下共享源/格式/限制完全保持。任一selected blocked/unsupported整ZIP null并保逐Client原结果，mandatory保cause/零整体结果；每个ZIP entry保同次原artifact.content，外层Base64二进制由Web解一次Blob，无新source/renderer或第二POST。本页原单项DTO/文件和历史已交证明不扩大为集合证明。
 
 `POST /api/v1/subscriptions/export`，C02-F55薄 `DecodeJSON→C24-F09→WriteAPIResultContext`。domain `ExportStaticSubscription(ctx, ExportRequest) (ExportResult,error)`。
 

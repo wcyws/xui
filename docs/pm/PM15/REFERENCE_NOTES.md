@@ -1,5 +1,17 @@
 # PM15 Reference实读
 
+## 多 Client 静态文件 ZIP #1986
+
+PM15-1986本人核实际assigned/冻结基线、shared两checkout clean/固定HEAD，完整读取原派单与Issue、当前共享source/格式/身份/限制正文及真实F09/provider/HTTP/root/REST/Clients/runner；Supervisor和旧accepted回执仅定位，不冒用本人实读。实际源码hash/范围在本人assigned `.local/all-clients-export/reference-read.json`，完整新合同和独立新p2亲验路径只在 [唯一任务](workers/all-clients-export.md)。当前为冻结与实施依据，尚无本题产品执行证明。
+
+| 固定Reference | 本人适用实读 | 采用/拒绝 |
+|---|---|---|
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | internal/sub/service.go inboundLinks；frontend/src/hooks/useClients.ts exportClients；frontend/src/utils/index.ts FileManager | 明确各身份结果和同次Blob；拒绝email normalize/fallback host/跳过失败/public订阅，不把单项下载当ZIP证明 |
+| Go1.25.0 本机标准库 | archive/zip/writer.go NewWriter/Create/CreateHeader/Close全文 | 原UTF8字节顺序entry、成功Close后发布；不引第三方归档、密码或持久库 |
+| Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | main/run.go executeRun/startXray；outbound默认handler；TLS verifyPeerCert/GetTLSConfig | 解出的完整原native直接config-test/run/marker，leaf pin和正常CA/SNI按原语义；不改Core或文件迁就 |
+
+原raw/Base64/native的有效比较和已交矩阵按未改版本复用。新ZIP内层保三格式原字节，native pin与官方HY2 URI CA界分别保持；Worker也读适用全文并记录自己的commit/hash/采用拒绝。PM后续在本人assigned新私有输入亲跑同一已交runner，源码实读、Worker执行和PM亲验分别取证。
+
 ## 单连接 Xray 客户端 JSON #1984
 
 PM15-1984本人核实际assigned/clean140a8f6、原派单四文件、shared两checkout clean/固定HEAD，并实读当前provider/renderer/HTTP/REST/dialog及下列源码；原accepted包仅定位和有效比较。本人hash/范围在assigned `.local/xray-client-json/intake/reference-read.json`。完整新格式及native例子只在 [唯一任务](workers/xray-client-json.md)；原源码实读与PM独立运行证据分开，实际新p2结果见该任务的PM亲验节。
