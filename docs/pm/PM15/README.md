@@ -113,7 +113,9 @@
 
 ## 当前状态
 
-[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)由唯一 integrating PM15-1965 负责：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。六类产品与PM独立亲验已完成；严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，唯一产品PR与Issue/Worker/Git资源生命周期精确事实取#1965。
+[#1978两P0 raw静态链接预览下载](workers/static-links.md)是当前唯一 integrating PM15-1978 目标：默认原applied或显式saved_draft、当前Binding/B/A与安全Node运行事实分层，最终参数生成同次preview/artifact；正常Clients下载经真实v2rayN/Xray和官方HY2消费。完整任务及最小可执行准备已冻结，产品尚未实施/亲验；PM管理唯一正式Worker、单写current/catalog，完成产品/PR/Worker/Git资源才交付。
+
+[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
 
 只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone/导出不据此称完成。
 
@@ -121,6 +123,7 @@
 
 ## 接口与任务证据
 
+- [#1978唯一冻结与最小运行材料](workers/static-links.md)：raw DTO/历史source/当前限制/URI子集、精确跨路径授权、真实客户端消费与PM独立验收责任。
 - [#1965唯一合同、Worker材料与PM亲验](workers/cross-node-outbound-copy.md)：严格四string wire、完整carrier/目标引用与保留集合、原Tx保存/真实Web消费和最小证明；唯一产品PR及生命周期精确事实在原Issue。
 - [#1962已交合同与PM验收](workers/cross-node-inbound-copy.md)：旧入站Copy/身份Binding的有效合同与稳定证据。
 - [本人Reference实读](REFERENCE_NOTES.md)、[当前计划与完成边界](PLAN.md)。产品提交、PR Ready、PM产品亲验和Role/Git资源终态分别取证。

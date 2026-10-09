@@ -1,5 +1,19 @@
 # PM15 Reference实读
 
+## 两P0 raw静态链接 #1978
+
+PM本人核shared两checkout clean、精确commit和相关文件SHA256，原12份在线source snapshot hash与facts匹配；实际读源码/调用，复用定位而不冒用Reviewer回执。原snapshot在 `/work/xui/.local/supervisor-static-links-20261009/review/sources/` 只读，文件hash/固定URL入口取facts.online_source_snapshots；本轮具体读取/工具配置证据在PM `.local/static-links-1978/`。
+
+| 固定Reference | 实读入口 | 采用/拒绝 |
+|---|---|---|
+| Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | infra/conf/vless.go、hysteria.go、transport_security.go、transport_finalmask.go；transport/internet/tls/config.go pin/ALPN、hysteria/hub.go h3、finalmask/salamander/config.go/salamander.go | final clients优先/flow继承、decryption none范围、标准X25519公钥派生、原ALPN、native leaf pcs和官方HY2 CA差异、Salamander原>=4bytes。packetSize正值已是GECKO，不能当标准Salamander静默导出。 |
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | frontend/src/lib/xray/inbound-link.ts common/VLESS/HY2/resolveAddr，hosts/host-link.ts | 借其参数分支/分享交互定位；拒绝address/443/REALITY target/首shortID猜测、直接publicKey照抄、userinfo未逐component编码、GECKO/fm泛兼容。XUI显式advertised/TLS并精准unsupported。 |
+| v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | VLESSFmt.cs全文、BaseFmt197–354、Utils182–225、CoreConfigV2rayService1–78、V2rayOutboundService147–375/499–619及ProfileItem；Hysteria2Fmt Resolve/query/pin/obfs | VLESS主消费原Resolve→真实CoreConfig生成；RAW tcp别名、flow/TLS/REALITY和query一次decode，空格%20/字面+%2B。HY2 PSK TrimEx、pin→AllowInsecure是反证，不更改源身份适配它。 |
+| 官方Hysteria app/v2.13.0 `ca8fbd874fd6ca82413948de6dc5924405e103e1` | app/cmd/client.go snapshot360–425/517–655：fillTLSConfig、parseURI、Config fillers | HY2完整auth/obfs/userinfo/query原解析为主消费，实际连接marker；pin callback仍正常CA+SNI验证，私有CA额外信任必须披露。官方未消费customALPN/GECKO范围，给字段unsupported。 |
+| mihomo1.19.32 `88dcbf7f1614a67c3b36b848ee3592dfa92ada36` | common/convert/converter.go HY2分支72–119 | URL.User.String已转义文本当password是保留字符反证，不能宣称所有Mihomo可用，也不改auth/另设认证库。 |
+
+比较已有效，无重复全局选择。完整合同只有[唯一任务](workers/static-links.md)，真实消费尚待本产品实现和PM亲验，源码阅读不作运行成功证据。
+
 ## 六非Relay跨节点出站复制 #1965
 
 本人PM独立核两checkout clean、实际commit与manifest相符；逐文件SHA256及范围在本人树`.local/cross-node-outbound-copy/reference-read.json`。不沿用Reviewer阅读回执，不修改shared Reference，不复制Reference实现代码。
