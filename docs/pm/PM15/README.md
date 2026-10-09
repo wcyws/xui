@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-[#1982 静态订阅文件整体导入](workers/subscription-file-import.md)已冻结：正常 Clients 原 dialog 选择 raw/Base64；一次 F01/source 准备，Base64 经 F05 包原 F04 完整列表再交 F08，同次 preview/Blob 直接进入固定原 v2rayN AddBatchServers，核真实持久 VLESS/HY2 Profiles 和导入 VLESS 的原生成链/Xray marker。PM15-1982 管唯一 Worker，单写 shared current/catalog，并在自己的全新 p2 独立亲跑；当前尚无新增实现或能力成功证据。普通编码/filename/UI 细节、12/13 精确单写路径、Reference/消费者限制和亲验路径只在唯一任务。完整自动推进有效，不等逐项审批。
+[#1982 静态订阅文件整体导入](workers/subscription-file-import.md)已冻结：正常 Clients 原 dialog 选择 raw/Base64；一次 F01/source 准备，Base64 经 F05 包原 F04 完整列表再交 F08，同次 preview/Blob 直接进入固定原 v2rayN AddBatchServers，核真实持久 VLESS/HY2 Profiles 和导入 VLESS 的原生成链/Xray marker。PM15-1982 管唯一 Worker，单写 shared current/catalog，并在自己的全新 p2 独立亲跑；当前尚无新增实现或能力成功证据。唯一 Worker 已从冻结92b9d010分配 detached `/work/xui/.worktrees/worker-pm15-subscription-file-1982`，实际 thread `01a11ffa-96c6-7e42-9390-ec1fcca55bb3`/首 turn `01a11ffa-97ab-76c0-b14e-0717992e75a3`、gpt-6.1-sol/xhigh/never/full 和自有socket/分页列表已由 PM核，Worker首报已核冻结task SHA256 c0e042de…，shared/API文档88f04e02实际fetch/read/cherry-pick为38b30e4d；PM已核该六文件与发布版一致，创建和取版原始回执在本题私有目录。普通编码/filename/UI 细节、12/13 精确单写路径、Reference/消费者限制和亲验路径只在唯一任务。完整自动推进有效，不等逐项审批。
 
 [#1980 VLESS WS/gRPC/XHTTP 静态链接](workers/vless-transport-links.md)已接通原正常 Clients raw 导出；PM 已在全新私有 fixture 独立亲验同一 Blob 三行经固定原 v2rayN Resolve/InitApp/真实 Config/ContextBuilder/Generator → Xray 的三个 marker。最终 patch 与源 UUID 保真，XHTTP effective extra 替换后外层 host/path/mode 优先，TrimEx 改值精准 unsupported，gRPC 采用客户端本地调优；source/身份/限制/HTTP/root/同 artifact 继续取 #1978 共享合同。私有 CA 额外信任、proot 隔离、原始材料与精确产品/Worker/Git 收口入口见唯一任务及 #1980。完整自动推进授权已恢复，历史 #1978 手动暂停不约束后续；未交格式/Template/Relay 范围保持下列缺口。
 
