@@ -874,7 +874,7 @@ function isStaticExportResult(v: unknown): v is StaticExportResult {
       (rt.client_b === null || isObject(rt.client_b) && typeof rt.client_b.eligible === 'boolean' && typeof rt.client_b.reason === 'string' && nullableString(rt.client_b.expires_at)) &&
       (rt.decision === null || isObject(rt.decision) && typeof rt.decision.inbound_allowed === 'boolean' && typeof rt.decision.client_allowed === 'boolean' && typeof rt.decision.reason === 'string');
   });
-  return rowsValid && (v.artifact === null || isObject(v.artifact) && typeof v.artifact.content === 'string' && v.artifact.filename === 'xui-links.txt' && v.artifact.media_type === 'text/plain; charset=utf-8');
+  return rowsValid && (v.artifact === null || isObject(v.artifact) && typeof v.artifact.content === 'string' && (v.artifact.filename === 'xui-links.txt' || v.artifact.filename === 'xui-subscription-base64.txt') && v.artifact.media_type === 'text/plain; charset=utf-8');
 }
 async function staticExportRequest(input: StaticExportRequest, accepts: (v: unknown) => v is StaticExportResult): Promise<Result<StaticExportResult>> {
   let response: Response;
