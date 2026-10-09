@@ -333,7 +333,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-[#1984 单连接Xray客户端JSON](../PM15/workers/xray-client-json.md)由integrating PM15-1984冻结待实施/亲验：原Clients导出dialog增加xray_json、恰一个persisted Binding连接及显式本地SOCKS端口，预览完整同次artifact.content并下载原Blob，固定Xray直接运行分别VLESS/HY2 marker。后端只投影同次原受限URI，Web不拼JSON；native leaf pin与已交官方HY2 URI的CA/SNI边界分开。完整字段/例子、最小材料与PM新p2独立亲验只在唯一任务；Worker授权产品/新任务，PM单写current/API/catalog，永久PM16 owner及其他UI缺口保持。
+[#1984 单连接Xray客户端JSON](../PM15/workers/xray-client-json.md)由integrating PM15-1984接通并独立新p2亲验：原Clients导出dialog增加xray_json、恰一个persisted Binding连接及显式本地SOCKS端口，预览完整同次artifact.content并下载原Blob，固定Xray直接运行分别VLESS/HY2 marker。后端只投影同次原受限URI，Web不拼JSON；native leaf pin与已交官方HY2 URI的CA/SNI边界分开。完整字段/例子、最小材料与PM新p2独立亲验只在唯一任务；Worker授权产品/新任务，PM单写current/API/catalog，永久PM16 owner及其他UI缺口保持。
 
 已交raw/Base64维持正常Clients source/身份/current限制/安全runtime/原URI预览与同次Blob。默认applied保历史final认证，saved_draft标未应用；格式、选择、advertised/TLS/本地端口及身份/Binding Save沿原token使旧artifact失效，导出不初始化Draft/Save/Push。[#1978共享合同](../PM15/workers/static-links.md)保存完整DTO/来源/限制与原RAW/HY2消费证明；[#1980](../PM15/workers/vless-transport-links.md)保存VLESS RAW之外WS/gRPC/XHTTP final子集、effective extra/TrimEx/本地调优与同Blob固定原v2rayN完整生成/Xray三个marker；[#1982](../PM15/workers/subscription-file-import.md)保存完整Base64 Blob→原AddBatchServers→真实持久两Profile→导入VLESS原生成/Xray marker。既有PM独立证明、私有CA额外信任/隔离及原HY2字段转换局限按版本复用，不把新native当完整内部VLESS出站或all-clients已交。
 

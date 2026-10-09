@@ -209,7 +209,7 @@ inputs do not become export selections or credentials. Users enter each advertis
 host/port and applicable SNI/pin/REALITY short ID explicitly. Source defaults to the
 original applied Frozen; saved_draft is an explicit, unapplied alternative.
 The original dialog defaults to Raw links and offers Base64 subscription file through
-the Export format selector. The [#1984 native contract](../PM15/workers/xray-client-json.md) is frozen for an Xray client JSON option, exactly one explicit selection and a required local SOCKS port (initially blank, integer 1..65535). Implementation and independent marker proof are pending; no first-connection or port default is inferred. Base64 wraps the original full UTF8/LF list once on the
+the Export format selector. The [#1984 native contract](../PM15/workers/xray-client-json.md) adds Xray client JSON, exactly one explicit selection and a required local SOCKS port (initially blank, integer 1..65535). Zero or multiple selections and invalid ports disable preview; no first connection or port default is inferred. Base64 wraps the original full UTF8/LF list once on the
 backend; it keeps original preview URIs, authentication, labels and diagnostics.
 
 The result keeps source/version/recorded/read times, final listen and advertised
@@ -226,7 +226,7 @@ LF-terminated line. Base64 is `xui-subscription-base64.txt`, standard RFC4648 pa
 encoding of the entire raw UTF8 list including its final LF, with no outer BOM,
 line wrapping or final LF. Both use `text/plain; charset=utf-8`. Blob downloads the
 exact returned content without another POST, renderer or frontend encoding.
-The frozen native artifact is xui-xray-client.json/application/json: one complete UTF8 object, two-space indent and final LF, one 127.0.0.1 SOCKS noauth/UDP inbound and one selected proxy outbound. Show the complete artifact.content preview and download that same Blob without frontend JSON construction. Any blocked or unsupported selected row leaves artifact null in all formats.
+The native artifact is xui-xray-client.json/application/json: one complete UTF8 object, two-space indent and final LF, one 127.0.0.1 SOCKS noauth/UDP inbound and one selected proxy outbound. Show the complete artifact.content preview and download that same Blob without frontend JSON construction. Any blocked or unsupported selected row leaves artifact null in all formats.
 Client/Node/source/format/selection,
 advertised/TLS/local SOCKS port changes or identity/Binding Save invalidate the old artifact;
 request tokens isolate late responses from the previous format. Mock/unavailable providers report honest
@@ -240,7 +240,7 @@ AddBatchServers, real SQLite VLESS/HY2 Profile readback after the import process
 and the persisted imported VLESS through its original ContextBuilder/Generator/Xray
 to a marker. The new fixture used its own database and CA; the runner exited zero.
 Original v2rayN HY2 TrimEx, cleared ALPN and pin-to-AllowInsecure conversions remain
-consumer limitations; Base64 changes no trust or source fields. Fixed Xray native leaf pin verification succeeds on an exact leaf hash before CA/SNI; without a pin normal CA/SNI is required. This differs from the official HY2 URI consumer above. The new native-file proof must use a fresh private fixture and unmodified Blob files directly with pinned Xray for separate VLESS/HY2 markers. All clients, full internal VLESS outbound editing, public subscription servers and remote refresh remain outside this result.
+consumer limitations; Base64 changes no trust or source fields. Fixed Xray native leaf pin verification succeeds on an exact leaf hash before CA/SNI; without a pin normal CA/SNI is required. This differs from the official HY2 URI consumer above. PM independently ran a fresh private p2 through normal Clients and original Push: one POST per connection, full preview equal to artifact and original Blob, then each unmodified file directly to pinned Xray config-test/run and its separate VLESS/HY2 marker. VLESS used normal private CA/SNI with extra SSL_CERT_FILE; HY2 used the new exact native leaf pin with no extra CA. The runner exited zero, export stack/HTTP goroutine writes were zero, independent polling remained active, and all task ports were released. These native files contain one loopback SOCKS and one selected proxy; they do not expand the internal outbound editor. All clients, full internal VLESS outbound editing, public subscription servers and remote refresh remain outside this result.
 
 ## Typed Draft workspace
 

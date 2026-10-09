@@ -113,23 +113,23 @@
 
 ## 当前状态
 
-[#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已完成原源码实读与完整合同冻结，尚待实现/PM亲验。目标为正常Clients显式选择一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2 marker。F09一次F01准备，F06调用原F04一次受限URI投影，F08同artifact；一个loopback SOCKS/唯一proxy，无新来源或身份。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；已交官方HY2 URI仍正常CA/SNI加pin，二者边界分开。
+[#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已接通并由PM在独立新p2亲验：正常Clients显式选择一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2 marker。F09一次F01准备，F06调用原F04一次受限URI投影，F08同artifact；一个loopback SOCKS/唯一proxy，无新来源或身份。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；已交官方HY2 URI仍正常CA/SNI加pin，二者边界分开。
 
 原raw/Base64能力保持：applied取原不可变Frozen的最终认证，saved_draft一次CompileFrozen标未应用；当前Binding/B/A与安全Node观察分层，unknown不造执行、任一已知限制/来源冲突/unsupported不给partial。VLESS支持RAW/WS/gRPC/XHTTP的final参数子集，XHTTP effective extra替换后外层host/path/mode优先，原TrimEx改值拒绝与gRPC本地调优边界不扩。所有格式预览与下载取同次artifact，格式/输入/身份或Binding Save使旧结果失效；导出不初始化/Save/Push/同步。
 
 旧证明按版本复用：[#1978](workers/static-links.md)正常root/原Push/嵌入SPA同Blob经原v2rayN/Xray及官方HY2到两个marker；[#1980](workers/vless-transport-links.md)同Blob三个VLESS transport经固定原v2rayN完整生成/Xray三个marker；[#1982](workers/subscription-file-import.md)完整Blob进入原AddBatchServers、导入自然退出后真实SQLite持久两Profile及其中VLESS原生成/Xray marker。额外私有CA、proot/service bridge隔离与原consumer HY2 TrimEx/清ALPN/pin转换局限保持，失败与成功run分别取原任务，不重跑旧完整矩阵。完整自动推进授权已恢复，历史#1978手动暂停不约束本题。
 
-PM15-1984管理唯一正式WORKER-PM15-1984，Worker只写15个授权产品/新任务路径，PM单写13个current/catalog路径并负责独立集成/返修/亲验、唯一[PR #1985](https://github.com/wcyws/xui/pull/1985)/Issue与子链资源收口。Worker从冻结3e10904d detached启动，真实thread `01a1203d-cf74-71a1-a1ee-ca6d7c104967`/首非空turn `01a1203d-d044-7302-ae23-fa08d7cf02bf`，PM亲核gpt-6.1-sol/xhigh/never/full、capi自有daemon与持久分页列表；唯一request/result/start-verified在assigned `.local/xray-client-json/`，启动不是交付。完整例子/最小材料/PM独立新p2路径和实际文档取版receipt只在唯一任务；PM自身clean assigned/branch留Supervisor，STATUS指定资源保持。
+PM15-1984负责本结果的产品集成、独立亲验与唯一[PR #1985](https://github.com/wcyws/xui/pull/1985)/[Issue #1984](https://github.com/wcyws/xui/issues/1984)、唯一正式Worker及资源收口。Worker仅写15个授权产品/新任务路径，PM单写13个current/catalog路径；完整例子、最小材料、PM实际新p2证据及取版receipt只在唯一任务，精确Git/Role终态取原Issue。PM自身clean assigned/branch留Supervisor，STATUS指定资源保持。
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
 
-只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，单连接客户端JSON由#1984冻结待实现/亲验，all-clients仍未交。
+只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，单连接客户端JSON由#1984补齐正常Clients同次原Blob直接固定Core的VLESS/HY2两marker，all-clients仍未交。
 
-[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。原Copy结果没有获准未完成债；当前#1984能力仍待交。
+[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。原Copy结果没有获准未完成债；#1984仅补单连接客户端文件，未扩大Copy范围。
 
 ## 接口与任务证据
 
-- [#1984 唯一native合同与PM亲验路径](workers/xray-client-json.md)：显式本地端口、完整配置例子、受限URI到native映射、pin信任差异及原Blob固定Core两marker；当前合同冻结，实际交付待验。
+- [#1984 唯一native合同与PM亲验路径](workers/xray-client-json.md)：显式本地端口、完整配置例子、受限URI到native映射、pin信任差异及原Blob固定Core两marker；实现及PM独立新p2两marker已通过，精确产品与Role资源终态取原Issue。
 - [#1982 唯一文件导入合同与 PM 亲验路径](workers/subscription-file-import.md)：整份原列表 Base64、同次 Blob/原 AddBatchServers/持久 Profiles/代表 VLESS marker、精确单写范围与消费者原局限；完整实现和PM独立亲验已通过，精确产品/Role/Git终态取#1982。
 - [#1980 唯一 transport 合同与亲验路径](workers/vless-transport-links.md)：WS/gRPC/XHTTP final 字段、extra 优先级、TrimEx/local tuning 与 PM 独立同 Blob/固定原 consumer 三 marker 证明；原始材料和精确生命周期见任务及 Issue。
 - [#1978唯一合同与PM独立亲验](workers/static-links.md)：raw DTO/历史source/当前限制/URI子集、同一文件两真实客户端消费、只读trace与必要来源反证；精确生命周期在原Issue。

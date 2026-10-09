@@ -4,7 +4,7 @@
 
 ## 目标与当前阶段
 
-正常 Clients 选择一个 persisted Binding 连接，显式给本地端口，预览并下载同次完整 Xray 客户端 JSON；固定 Xray26.7.28 直接运行原 Blob 文件，分别经 VLESS 和 HY2 到真实 marker。Worker 本段实现与全新 fixture 证明已完成：正常 Clients/原 HTTP/原 Push/同次完整预览与原 Blob，两个原文件直接运行固定 Core 分别命中 marker。实际提交与证据见后段；PM 独立亲验、唯一 PR 合并及产品/Role 资源收口仍待 PM 完成。
+正常 Clients 选择一个 persisted Binding 连接，显式给本地端口，预览并下载同次完整 Xray 客户端 JSON；固定 Xray26.7.28 直接运行原 Blob 文件，分别经 VLESS 和 HY2 到真实 marker。实现与 PM 独立新 p2 亲验已通过：正常 Clients/原 HTTP/原 Push/同次完整预览与原 Blob，两个原文件直接运行固定 Core 分别命中 marker。完整行为、最小复跑材料和 PM 亲验见下文；唯一产品 PR/Issue、Worker accepted/archive 与资源的精确终态取原 #1984，不由运行成功推定。
 
 [#1978 共享 source/身份/限制/HTTP/root/只读合同](static-links.md)、[#1980 VLESS transport 子集](vless-transport-links.md)、[#1982 raw/Base64 同文件及原批量消费](subscription-file-import.md)已 accepted，按版本复用。原证据已按 incoming handoff 迁入 `/work/xui/.local/role-resources/`，旧 PM 树回收不表示材料丢失。本题不重跑旧完整矩阵，不改旧消费者来造成功；Template/Relay、all-clients、完整内部 VLESS 出站编辑、新身份来源仍未交。
 
@@ -170,7 +170,7 @@ native 仅覆盖当前 F04 可接受的 RAW/WS/gRPC/XHTTP VLESS 和 HY2 v2/hyste
 
 ## 固定 Reference 与信任边界
 
-PM 原实读 hash/范围取原授权 `reference-read.json`；Worker 本人实读 hash/范围在 Worker assigned `.local/xray-client-json/intake/reference-read.json`，二者不互相代称。源码实读仅证明实施依据，不能当运行证明。shared 原 checkout、官方 snapshot、原下载文件只读。
+PM 本人实读 hash/范围在 PM assigned `.local/xray-client-json/intake/reference-read.json`，原授权包 `reference-read.json` 仅作来源定位；Worker 本人实读取其 assigned 同名入口，二者不互相代称。源码实读仅证明实施依据，不能当运行证明。shared 原 checkout、官方 snapshot、原下载文件只读。
 
 - 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/default.json`、`json_service.go` 的完整配置、genVless（840）、genHy（940）、streamData（681）。采用完整客户端配置与 auth 正确层次；拒绝 template 默认10808/10809、DNS/direct/block/stats/routing、多入站、猜SNI/SID、完整服务端 stream/masq 复制、公网订阅/缓存。
 - Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：infra/conf 的 vless/hysteria/socks/transport_internet/transport_method/transport_security/transport_finalmask，以及 TLS verifyPeerCert/GetTLSConfig、Hysteria auth/dialer、单 outbound manager/dispatcher。采用以上真实字段/alias/extra/默认出口；不引入不存在的 native Hysteria client settings.auth 或 server clients。
@@ -289,4 +289,23 @@ native-deps 只准备固定 proot/Xray/Playwright，使用现有 Google Chrome�
 
 ## 返回、验收与资源终态
 
-唯一正式Worker已在冻结3e10904d detached树启动；PM亲核真实thread `01a1203d-cf74-71a1-a1ee-ca6d7c104967`、非空turn `01a1203d-d044-7302-ae23-fa08d7cf02bf`、实际gpt-6.1-sol/xhigh/never/full及持久cwd分页列表。原唯一request/result/start-verified在PM assigned `.local/xray-client-json/`，Worker 本段实现与证明已完成、准备交回，PM 产品亲验/accepted 尚未完成；已核Worker实际fetch/read/cherry-pick PM current回执92c916a6，后续必要版本继续按实际取版receipt。Worker完成本段以真实delivery报告自然final；turn completion/idle仅表示执行状态，不表示accepted。PM独立审、返修、亲验、补完整current/catalog/PR正文并合并唯一[PR #1985](https://github.com/wcyws/xui/pull/1985)，同步关闭#1984，然后管理Worker自然completed/error=null/无queued/无子链的accept/archive与资源收口。任务证据先迁入稳定role-resources并核文件/hash/路径，再仅回收本次Worker detached tree；PM自己的clean assigned/branch留Supervisor。全部能力、必要文档、唯一PR/Issue和Worker/资源真实闭合后才报告delivered并立即自然final。
+唯一正式Worker由 PM 管理，真实启动、模型、原唯一 request/result 与四次必要文档 acquisition 见前段。Worker 已交回产品和材料；PM 已独立审读实现/provider/consumer，并完成自己的新 p2。turn completion/idle 仅表示执行状态，不能替代 accepted；精确 delivery、最新 completed/error=null、空队列/无子链、PM 实际验收及 archive 的机械回执取原 [Issue #1984](https://github.com/wcyws/xui/issues/1984) 与消息箱。
+
+PM 收口唯一 [PR #1985](https://github.com/wcyws/xui/pull/1985) 和 Issue，先将 Worker 必要证据迁入稳定 `/work/xui/.local/role-resources/01a1203d-cf74-71a1-a1ee-ca6d7c104967/xray-client-json/` 并核原文件/hash/路径，再仅回收本次 clean detached Worker 树。PM 自己的 clean assigned/branch 留 Supervisor，STATUS 指定资源、原 accepted 材料和两条历史未确认记录保持。全部能力、必要文档、唯一PR/Issue与Worker/资源真实闭合后才报告delivered并立即自然final。
+
+## PM 独立亲验与集成判断（2026-10-09）
+
+PM 仅集成 Worker 自主产品 `64bfbad8` → `00beebab` 与任务证据 `8e5fcdeb` → `943a1598`，未重复 cherry-pick PM-only 文档提交。亲验时 clean HEAD 为 `943a1598b6a6ed8e9b964e6aeb02e0ec5004ebe1`；实际审过完整 diff、原 F01/F04/F09/HTTP/REST/dialog 及 fixed Core 源码，确认一次来源准备、一次受限 URI 与唯一所选 outbound，没有新增身份/数据源或业务删除。
+
+PM 自己 assigned `.local/xray-client-json/` 的 `pm-go-test-command.json`/`pm-go-test-exit.json`/`.log` 保存 `/usr/local/go/bin/go test -count=1 -v ./internal/controller/export ./internal/controller/httpapi/export ./internal/controller/app` 原 exit=0；设置自己的 `XUI_NATIVE_CORE`，十个实际 emitted native 分支均完成原固定 Core config-test。`pm-ui-test-command.json`/`pm-ui-test-exit.json`/`.log` 保存原 `native-test-ui` exit=0，覆盖原 raw/Base64 和新增 REST 配对、端口/完整预览/同 Blob/迟到失效。源码未变，后续仅整理必要文档，不重复产品矩阵。
+
+PM 用自己固定 hash 的 Core/proot/Playwright 和全新 p2 运行原 `native-proof`：`p2-command.json`/`p2-exit.json`/`p2.log` 的原 exit=0，正常生产构建/嵌入 SPA、14迁移新库、原 Controller/SSH/SFTP/CLI/UDS/Agent/Push 及 Clients。准备时没有 revision/applied，Push 后真实 immutable revision 为 `d33813cabc701e7c139b7f56eb87c4eb`；PM 另以 mode=ro 读取持久 Binding、revision、成功 Task，原记录在 `p2/pm-persistent-readback.json`。未使用 Worker 的库/证书或下载文件。
+
+| PM 原 Blob | 字节数 | SHA256（完整预览/下载/直接 Core 运行前后相同） | marker |
+|---|---:|---|---|
+| `p2/browser-vless.json` | 1342 | `128fce0a0e6473a0d09265bab3b7d8ea9f1bd476a70fda9a9b68fac3fb1f7a94` | `xui-xray-client-json-1984-vless` |
+| `p2/browser-hy2.json` | 1082 | `c927b944dfe0d626a7aa20a6eea5993b2808accca5e4211eba6b1a0e577ef5db` | `xui-xray-client-json-1984-hy2` |
+
+PM 将两次实际请求和完整配置逐字段比对本文件前面的独立 literal（仅以新证书 DER 实际 hash 替换 pin 占位）；正常 Clients 每个连接一次 POST，原 rows/source/URI 与同次完整 preview=artifact=原 Blob。两文件分别执行原 `xray run -test -config <同原文件>` 和 `xray run -config <同原文件>`，两次配置 test、运行及 marker均成功。VLESS 无 pin，正常 CA/SNI 另供本次 `SSL_CERT_FILE`；HY2 不供额外 CA，实际 native leaf pin 为 `d06a820a6c6fb4d7aa9ba46e476a7d75cb4d1a69f35923fa163c325c3bd2bf89`，原完整 auth/PSK 保持。
+
+`p2/db-trace-summary.json` 核3次 export（含未 applied 反证）栈及 HTTP goroutine写入均0，原 production poll 独立2写；全部6个实际 PID 已消失，TCP/UDP端口重新 bind 成功。`pm-capability-evidence.json` 总入口保存本人的字段/请求/hash/marker/来源/只读与原 Reference hash 未变核验；原始输出在 `p2/`，不用 Worker PASS 文本代替。此证据仅证明原隔离 proot/service-command bridge 下的真实 Core/proc/API，不扩为宿主 systemd、Bootstrap 或旧全矩阵；完整内部VLESS出站、Template/Relay/all-clients仍未交。

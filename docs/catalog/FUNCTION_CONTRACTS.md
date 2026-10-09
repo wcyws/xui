@@ -1957,7 +1957,7 @@
 | Calls | C02-F02;C02-F03;C24-F09 |
 | State / side effect | 仅 DecodeJSON→F09→WriteJSON；INVALID_ARGUMENT400、API_BAD_JSON400、当前 Client/Node 真缺404，源冲突/unsupported/blocked 为200 rows且artifact=null；mandatory provider失败原cause503/500无partial，optional观察仅safe unknown。无保存/Push或另取source。 |
 | Result / debug | API_EXPORT_SUBSCRIPTION；typed row reasons 显式投影，DomainError.Context 不冒充 API details，不泄 stderr/raw/凭据。 |
-| Minimal verification | 原thin HTTP/common/error/route/root证明保持；新增native typed wire、端口单选错误、exact filename/media pairing与PM独立原Blob固定Core两marker按 docs/pm/PM15/workers/xray-client-json.md 冻结，待实际实施/亲验，不重跑历史全矩阵。 |
+| Minimal verification | 原thin HTTP/common/error/route/root证明保持；native typed wire、读取前端口/单选INVALID_ARGUMENT、API_BAD_JSON与mandatory cause503/零结果已通过；exact filename/media pairing与PM独立原Blob固定Core两marker已核，不重跑历史全矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/httpapi/export/static.go; internal/controller/httpapi/export/static_test.go |
 | Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
@@ -5754,9 +5754,9 @@
 | Output | ExportResult{rows,artifact}：保原 F04 URI/安全诊断，成功为 xui-xray-client.json、application/json、完整单SOCKS/单proxy JSON；blocked/unsupported 保 artifact=null。 |
 | Caller / actor | C24-F09 |
 | Calls | C24-F04 |
-| State / side effect | 合同冻结待实现：仅调用原F04一次并投影同次唯一URI；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 |
+| State / side effect | 仅调用原F04一次并投影同次唯一URI；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 |
 | Result / debug | 同次原 URI 的受限 native 映射；保 source/auth/endpoint/extra 与原 reasons，不泄服务端 key/证书路径，native leaf pin 与官方 HY2 URI 的 CA/SNI 边界分开。 |
-| Minimal verification | 本次冻结最小验证：F01/F04各一次、单选择/显式端口先拒绝、native各支持分支/Core schema、auth/PSK/int64/false/0、null/mandatory零结果，以及PM独立正常Clients原Blob直接固定Xray运行VLESS/HY2两marker；实际结果待实现，不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 |
+| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/export/xray_client.go; internal/controller/export/xray_client_test.go; internal/controller/export/static_integration_test.go |
 | Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
@@ -5790,7 +5790,7 @@
 | Calls | — |
 | State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件或改变所选格式、不保存长期 URL。 |
 | Result / debug | 原 recorded_at/read_at/observed_at 与 unknown/false/unapplied 保持，不伪运行确认。 |
-| Minimal verification | 原raw/Base64同结果证明保持；本次F06结果不变投影、native完整预览/原Blob/无第二POST及格式/端口迟到失效按 docs/pm/PM15/workers/xray-client-json.md 冻结，实际结果待实现与PM亲验。 |
+| Minimal verification | 原raw/Base64同结果证明保持；F06结果不变投影、native完整preview/原Blob/无第二POST和格式/端口迟到失效回归已通过，PM独立新p2真实SPA同文件两marker已核，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
 | Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
@@ -5806,9 +5806,9 @@
 | Output | ExportResult{rows,artifact}；安全source/endpoint/identity/Binding/中心B-A/Node runtime、typed reasons、原URI和同次raw/Base64/native JSON artifact。 |
 | Caller / actor | C02-F55 |
 | Calls | C24-F08;C24-F04;C24-F01;C24-F05;C24-F06 |
-| State / side effect | 本次native合同冻结待实现：一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06调用原F04一次受限native投影，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 |
+| State / side effect | 一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06调用原F04一次受限native投影，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；本次native端口/单选择在provider读取前拒绝、一次F01/F04、同artifact/失败边界、真实HTTP/SPA/原Blob固定Core两marker验证按 docs/pm/PM15/workers/xray-client-json.md 冻结，待实际实现与PM亲验。 |
+| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；native端口/单选读取前拒绝、一次F01/F04、applied/saved/限制/mandatory零结果、同artifact与真实HTTP/SPA原Blob固定Core两marker均已通过，PM独立新p2原runner退出0，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
 | Worker task | docs/pm/PM15/workers/xray-client-json.md |
 
@@ -6556,9 +6556,9 @@
 | Output | 同次安全source/身份/current限制/runtime/精确reasons与原URI；native另显示完整artifact.content，原Blob按所选文件名/媒体下载。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F55 |
-| State / side effect | 本次native合同冻结待实现：仅UI/request状态，原C02-F55单次请求与Blob下载保持；native一连接与显式本地端口、完整content预览，不前端拼JSON。Client/Node/source/format/selection/endpoint/TLS/local port或身份Binding Save使旧artifact失效，原token隔离迟到。无初始化/Save/Push；原BindingEditor与mock/unavailable真实边界保持。 |
+| State / side effect | 仅UI/request状态，原C02-F55单次请求与Blob下载保持；native一连接与显式本地端口、完整content预览，不前端拼JSON。Client/Node/source/format/selection/endpoint/TLS/local port或身份Binding Save使旧artifact失效，原token隔离迟到。无初始化/Save/Push；原BindingEditor与mock/unavailable真实边界保持。 |
 | Result / debug | 显示 source 未应用、当前变化及未知运行限制，不造成功 fallback 或公网订阅 URL。 |
-| Minimal verification | 原raw/Base64 UI证明保持；native单选/端口、完整JSON预览/原Blob、不再POST、格式/本地端口失效与迟到响应按 docs/pm/PM15/workers/xray-client-json.md 冻结，PM新私有正常SPA/Core两marker待实际亲验。 |
+| Minimal verification | 原raw/Base64 UI证明保持；native显式单选/本地端口、完整JSONpreview/同Blob/无额外POST、格式/端口及原身份Binding失效和迟到响应回归已通过。PM独立新p2正常Clients/嵌入SPA直接原Blob固定Core VLESS/HY2两marker退出0，见 docs/pm/PM15/workers/xray-client-json.md。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts |
 | Worker task | docs/pm/PM15/workers/xray-client-json.md |
 

@@ -2,7 +2,7 @@
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
-本文件是 source/身份/限制/URI/一次结果的完整共享合同。单连接native格式由 [#1984唯一任务](xray-client-json.md)冻结待交，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；当前新增 raw/Base64 分发和整份文件导入合同/本次证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
+本文件是 source/身份/限制/URI/一次结果的完整共享合同。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
 
 ## 冻结与执行
 
@@ -33,9 +33,9 @@ Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完
 }
 ```
 
-source省略默认applied，另一个显式值仅saved_draft；format显式raw/base64/xray_json。raw/base64保持selection非空、同一个Node/Client的不同Inbound及原文件顺序，重复报错不排序去重；本次冻结xray_json仅一个selection且显式local_socks_port，精确省略/null/错误见#1984唯一任务。IDs保持原字符串；host为单个ASCII DNS或无zone的IP，不带scheme/path/port；port显式1..65535，IPv6 JoinHostPort。SNI对TLS/REALITY必须显式，none不需要。REALITY short ID缺省且最终只有一个候选时取唯一值，否则显式选择含允许的空值；Go用可空string区分省略与空。固定客户端fp=chrome。pin仅TLS可选单个公开SHA256 hex，不读远端证书/私钥补值；REALITY不接受pin，TLS不接受非空reality_short_id，其他不适用非空TLS输入INVALID_ARGUMENT。
+source省略默认applied，另一个显式值仅saved_draft；format显式raw/base64/xray_json。raw/base64保持selection非空、同一个Node/Client的不同Inbound及原文件顺序，重复报错不排序去重；xray_json仅一个selection且显式local_socks_port，精确省略/null/错误见#1984唯一任务。IDs保持原字符串；host为单个ASCII DNS或无zone的IP，不带scheme/path/port；port显式1..65535，IPv6 JoinHostPort。SNI对TLS/REALITY必须显式，none不需要。REALITY short ID缺省且最终只有一个候选时取唯一值，否则显式选择含允许的空值；Go用可空string区分省略与空。固定客户端fp=chrome。pin仅TLS可选单个公开SHA256 hex，不读远端证书/私钥补值；REALITY不接受pin，TLS不接受非空reality_short_id，其他不适用非空TLS输入INVALID_ARGUMENT。
 
-`C24-F09`验证请求后只调一次`C24-F01`准备source/当前事实：raw分支原`C24-F04→C24-F02/F03`；base64经`C24-F05`调用原F04一次包装完整列表；本次冻结的xray_json经`C24-F06(preparedEndpoints,localSOCKSPort)`调用原F04一次，将其单个受限URI投影native。最后`C24-F08`只投影已经生成的结果。F05/F06/F04/F08不读provider、不再F01；每请求一个Node source/observation各一次，各read_at独立，非全域原子快照，无新事务/cache/身份库/重试。
+`C24-F09`验证请求后只调一次`C24-F01`准备source/当前事实：raw分支原`C24-F04→C24-F02/F03`；base64经`C24-F05`调用原F04一次包装完整列表；xray_json经`C24-F06(preparedEndpoints,localSOCKSPort)`调用原F04一次，将其单个受限URI投影native。最后`C24-F08`只投影已经生成的结果。F05/F06/F04/F08不读provider、不再F01；每请求一个Node source/observation各一次，各read_at独立，非全域原子快照，无新事务/cache/身份库/重试。
 
 `ExportResult{rows,artifact}`中row JSON固定如下；时间RFC3339Nano UTC，缺事实null，读时刻不替源recorded_at/Node observed_at。
 
@@ -56,7 +56,7 @@ source省略默认applied，另一个显式值仅saved_draft；format显式raw/b
 
 安全投影不返回完整Frozen/Compiled JSON/global credential对象/raw observation/无关Client/service identity；core_boot_id仅internal。exportable说明参数与当前限制满足，运行可unknown；blocked为已知绑定/资格/来源/运行冲突或必要选择不足；unsupported为本次无法完整表达的源参数并给确切字段path。
 
-任一selected blocked/unsupported则所有格式均artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。rows原URI/诊断不改，页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。 本次xray_json恰一selection、显式local_socks_port整数1..65535；缺失/null/越界/零或多选择在读取前INVALID_ARGUMENT400。raw/base64多选和额外可解码端口不影响旧行为。native artifact=xui-xray-client.json/application/json、完整UTF8单配置/两空格缩进/末LF，完整content预览/原Blob，无第二POST或前端JSON重建；精确映射/error/native信任边界取#1984任务，当前冻结待实现。
+任一selected blocked/unsupported则所有格式均artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。rows原URI/诊断不改，页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。 xray_json恰一selection、显式local_socks_port整数1..65535；缺失/null/越界/零或多选择在读取前INVALID_ARGUMENT400。raw/base64多选和额外可解码端口不影响旧行为。native artifact=xui-xray-client.json/application/json、完整UTF8单配置/两空格缩进/末LF，完整content预览/原Blob，无第二POST或前端JSON重建；精确映射/error/native信任边界和PM独立新p2两原文件Core/marker证据取#1984任务，原renderer/source/限制子集保持。
 
 ## 真provider与source
 
@@ -134,13 +134,13 @@ tools/static-links-proof/run.mjs
 docs/pm/PM15/workers/static-links.md
 ```
 
-PM先冻结task/prepare/run提交→Worker实施并更新末尾实施证据→PM独立验收时接回task单writer。Worker不改其他docs。PM唯一current/catalog writer，#1978当时精确allowlist及字段/10新增7删除双方edge取原assignment/report4.2/4.3/5；当时F01/F02/F03/F04/F08/F09、C02F55/C29F15，附属C10F06/C22F03/C23F10与root/router；永久pm/active_pm/points/数量不变，caller-only provider保原task。#1978当时F05/F06/F07为future；F05现在由#1982整份Base64文件任务接续，F06由#1984冻结待交、F07仍未交，C09F07五处同义统一同文。
+PM先冻结task/prepare/run提交→Worker实施并更新末尾实施证据→PM独立验收时接回task单writer。Worker不改其他docs。PM唯一current/catalog writer，#1978当时精确allowlist及字段/10新增7删除双方edge取原assignment/report4.2/4.3/5；当时F01/F02/F03/F04/F08/F09、C02F55/C29F15，附属C10F06/C22F03/C23F10与root/router；永久pm/active_pm/points/数量不变，caller-only provider保原task。#1978当时F05/F06/F07为future；F05现在由#1982整份Base64文件任务接续，F06由#1984补齐单连接native文件、F07仍未交，C09F07五处同义统一同文。
 
 无migration/store schema/身份Bindingsetter/compiler/rawpatch安全/NodeagentCLI/Push策略/TemplateRepo/Relay/Reference/oldaccepted改动；无业务代码或fallback删除授权。正常ignored构建仅Worker自己的web/dist、embedded spa/dist、web/xpanel-controller及`.local/static-links-1978/`必要运行/客户端材料；普通环境依赖自主修复，保全入口STATUS/GITHUB，旧树不覆盖、不全树复制。范围外或真实合同反证沿Worker→PM→Supervisor，正常checkpoint不是审批。
 
 ## 页面
 
-真实 `/clients`选现存GlobalClient/Node持久Binding；dialog使用已读**persisted** InboundIDs，包括当前Draft缺ID，标签可用saved view但不当source。原BindingEditor getDraft初始化行为保持；导出open/preview/download不额外GetOrCreate，不用unsaved勾选/身份缓冲/Node.Host。每项显式endpoint/TLS，默认applied、可选saved_draft，format默认raw、可选Base64及本次冻结xray_json（恰一连接与显式本地端口）；展示source/identity变化/currentBinding/中心B-A/Node runtime/精确reasons，只有同次artifact允许下载。切Client/Node/source/format/选择/endpoint/TLS/本地端口或身份Binding Save使旧artifact失效，request token挡迟到旧格式，无cache；不在前端另编码。mock/unavailable的新method返回structured unavailable，不制造成功fallback。 native完整JSON及pin说明取新任务；旧URI的官方HY2 CA要求保持，不混同固定Xray native leaf pin。
+真实 `/clients`选现存GlobalClient/Node持久Binding；dialog使用已读**persisted** InboundIDs，包括当前Draft缺ID，标签可用saved view但不当source。原BindingEditor getDraft初始化行为保持；导出open/preview/download不额外GetOrCreate，不用unsaved勾选/身份缓冲/Node.Host。每项显式endpoint/TLS，默认applied、可选saved_draft，format默认raw、可选Base64及xray_json（恰一连接与显式本地端口）；展示source/identity变化/currentBinding/中心B-A/Node runtime/精确reasons，只有同次artifact允许下载。切Client/Node/source/format/选择/endpoint/TLS/本地端口或身份Binding Save使旧artifact失效，request token挡迟到旧格式，无cache；不在前端另编码。mock/unavailable的新method返回structured unavailable，不制造成功fallback。 native完整JSON及pin说明取新任务；旧URI的官方HY2 CA要求保持，不混同固定Xray native leaf pin。
 
 ## 最小可复跑材料与literal expected
 
@@ -230,4 +230,4 @@ fixture预备真实Node/身份/Binding/B/A/短期证书；proot仅隔离canonica
 
 Worker最终返修的必要54份原始response/Blob/marker/trace/运行与测试log、Reference hashes及原task已按字节复制至本PM assigned `.local/static-links-1978/worker-return-evidence/`（共161772bytes），`manifest.json`保原路径、新路径/哈希/Worker06f387a9及delivered959；这是完成Worker树回收前的最小证据保全，不保全旧开发试跑、可重建SDK/下载/二进制或整树。PM独立`pm-proof2{,-identity}`仍是本次验收依据，旧accepted/指定共享资源未触碰。
 
-本结果已满足两P0 raw必要证明，获准current/catalog同步本实际能力，永久owner/534 Function和未授权文档保持。唯一产品PR/Issue、最新959 Worker自然close、准确Git和最小必要资源终态在原Issue与PM交付包记录，不预写merge/archive。旧Copy/独立Save/Compile/显式Push、默认Freedom集合缺口、#1978当时未交Base64由[#1982](subscription-file-import.md)接续，其他Template/Relay/all-clients仍保留，单连接client JSON由[#1984](xray-client-json.md)冻结待交；#1978 当时 Supervisor 暂停并手动交接的安排是历史事实，后续 [用户恢复自动推进原文](../../../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效，current 执行见 DELIVERY/STATUS。
+本结果已满足两P0 raw必要证明，获准current/catalog同步本实际能力，永久owner/534 Function和未授权文档保持。唯一产品PR/Issue、最新959 Worker自然close、准确Git和最小必要资源终态在原Issue与PM交付包记录，不预写merge/archive。旧Copy/独立Save/Compile/显式Push、默认Freedom集合缺口、#1978当时未交Base64由[#1982](subscription-file-import.md)接续，其他Template/Relay/all-clients仍保留，单连接client JSON由[#1984](xray-client-json.md)补齐原Blob直接固定Core的VLESS/HY2两marker；#1978 当时 Supervisor 暂停并手动交接的安排是历史事实，后续 [用户恢复自动推进原文](../../../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效，current 执行见 DELIVERY/STATUS。
