@@ -4,9 +4,9 @@
 
 ## 当前协调与工作方式
 
-用户明确本轮**停止产品推进，集中整理文档**，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md)。文档工作方式按用户确认方案落实，任务与处置证据见 [#1973](https://github.com/wcyws/xui/issues/1973)，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。完成本轮文档交付后不自动开启产品周期。
+用户明确允许本轮在**文档工作已完成**的前提下推进项目，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md#文档完成后的推进授权)。[#1969](https://github.com/wcyws/xui/issues/1969)的15项整改及[#1973](https://github.com/wcyws/xui/issues/1973)的工作方式落实均已合并、关闭；Supervisor核实该前提后沿正式Role链推进产品。文档责任持续生效，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。
 
-既有 SUPERVISOR 暂停及前任无在途直属下级的交回证据见 [#1403](https://github.com/wcyws/xui/issues/1403)，使用前核当前状态；本次文档整理不改变 Role 绑定、账号、暂停或指定保全。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)，实际操作只取 [WORKFLOW](CODEX_ROLE_WORKFLOW.md)。
+SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱的当前事实；恢复依本次明确授权通过 [WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)执行，不能仅由文档合并推定。已交成果及指定保全保持；后续任务先复用有效比较、核实际依赖和排重，按职责完成文档与产品收口。工具事件/检查部署证据见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 ## 已有能力与证明边界
 
@@ -58,7 +58,7 @@
 
 ## 尚未闭合的主链
 
-以下是缺口及证明边界，不是本轮派遣队列；本轮仅整理文档。
+以下是缺口及证明边界，不是派遣队列；具体工作段由Supervisor结合当前授权、有效比较和真实依赖确定。
 
 1. **Node 管理与命令**：完整 Node CRUD、同 ID 凭据变化事件链、cert/cleanup 与配置重载等其余 Agent 入口仍按 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)、[PM02](../pm/PM02/README.md)、[PM12](../pm/PM12/README.md)判断。显式 A/B reset 已交，不再笼统列作未实现。
 2. **流量与读侧**：自动周期、持久同步/执行展示、完整 snapshot latest/history/applied 和 rich Task 日志/stream 仍缺，owner 为 [PM10](../pm/PM10/README.md)、[PM09](../pm/PM09/README.md)及对应 UI owner。账本时间不证明在线新鲜，离线节点只执行最近收到资格。
@@ -70,7 +70,7 @@
 
 ## 协作与保全
 
-Zcode 使用[唯一协议](ZCODE_COLLABORATION.md)，具体取舍只对原任务和当时输入有效；不沿用 #1811 的旧“本轮 none”作为新结论。本轮文档问题已有确定范围，由本任务集成，不为队列另拆产品任务。
+Zcode 使用[唯一协议](ZCODE_COLLABORATION.md)，具体取舍只对原任务和当时输入有效；不沿用 #1811 的旧“本轮 none”作为新结论，在自然规划与收口时核当前价值、隔离条件和成本，不为队列制造任务。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 

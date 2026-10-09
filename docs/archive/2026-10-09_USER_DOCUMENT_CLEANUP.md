@@ -16,6 +16,14 @@
 
 > 同意
 
+## 文档完成后的推进授权
+
+用户在正式SUPERVISOR手动接管期间补充：
+
+> 本轮允许你推进项目
+
+> 前提是文档工作已完成
+
 ## 来源与现行规则
 
 前次[审计指派原文](2026-10-09_USER_DOCUMENT_AUDIT_HANDOFF.md)及15项处置见 [#1969](https://github.com/wcyws/xui/issues/1969)；本次确认的方案与实施证据见 [#1973](https://github.com/wcyws/xui/issues/1973)。现行文档工作方式只取 [DELIVERY](../core/DELIVERY.md#文档与完成责任)，本轮安排只取 [STATUS](../core/STATUS.md#当前协调与工作方式)。
