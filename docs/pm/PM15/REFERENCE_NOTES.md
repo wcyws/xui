@@ -12,7 +12,9 @@ PM本人核shared两checkout clean、精确commit和相关文件SHA256，原12�
 | 官方Hysteria app/v2.13.0 `ca8fbd874fd6ca82413948de6dc5924405e103e1` | app/cmd/client.go snapshot360–425/517–655：fillTLSConfig、parseURI、Config fillers | HY2完整auth/obfs/userinfo/query原解析为主消费，实际连接marker；pin callback仍正常CA+SNI验证，私有CA额外信任必须披露。官方未消费customALPN/GECKO范围，给字段unsupported。 |
 | mihomo1.19.32 `88dcbf7f1614a67c3b36b848ee3592dfa92ada36` | common/convert/converter.go HY2分支72–119 | URL.User.String已转义文本当password是保留字符反证，不能宣称所有Mihomo可用，也不改auth/另设认证库。 |
 
-比较已有效，无重复全局选择。完整合同只有[唯一任务](workers/static-links.md)，真实消费尚待本产品实现和PM亲验，源码阅读不作运行成功证据。
+PM另从固定 commit 取得完整 v2rayN 原 ServiceLib，实读 CoreConfigContextBuilder、AppManager.InitApp、ConfigHandler.LoadConfig 及原 inbound/routing/DNS/template 生成链，用私有 .NET SDK10.0.401/runtime10.0.12 构建原库（0 warnings/errors）。本人最小 ignored harness 已实际执行原 VLESSFmt.Resolve→CoreConfigContextBuilder→GenerateClientConfigContent，确认 RAW别名、UUID、最终端口、vision、TLS/SNI/ALPN进入真实 outbound；该准备输入不是产品下载行，尚不作为产品连通证明。官方 Xray/HY2 二进制真实 version/commit 与 hash、私有工具路径存于本题 `.local/static-links-1978/consumers/versions.json`。
+
+比较已有效，无重复全局选择。完整合同只有[唯一任务](workers/static-links.md)，真实消费尚待本产品实现和PM亲验，源码阅读或客户端准备不作产品运行成功证据。
 
 ## 六非Relay跨节点出站复制 #1965
 

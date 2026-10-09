@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-[#1978两P0 raw静态链接预览下载](workers/static-links.md)是当前唯一 integrating PM15-1978 目标：默认原applied或显式saved_draft、当前Binding/B/A与安全Node运行事实分层，最终参数生成同次preview/artifact；正常Clients下载经真实v2rayN/Xray和官方HY2消费。完整任务及最小可执行准备已冻结，产品尚未实施/亲验；PM管理唯一正式Worker、单写current/catalog，完成产品/PR/Worker/Git资源才交付。
+[#1978两P0 raw静态链接预览下载](workers/static-links.md)是当前唯一 integrating PM15-1978 目标：默认原applied或显式saved_draft、当前Binding/B/A与安全Node运行事实分层，最终参数生成同次preview/artifact；正常Clients下载须经真实v2rayN/Xray和官方HY2消费。完整任务及最小可执行准备已冻结，唯一正式Worker已创建并取得该版本；首次root/原Push/页面Blob材料已有，产品尚待指定客户端完整消费与PM独立亲验。PM单写current/catalog，完成产品/PR/Worker/Git资源才交付。
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
 

@@ -4,7 +4,7 @@
 
 PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition调用原ParseNodeSnapshot，只消费成功traffic段并核source/目标。原六字段及行时间保留，另加Controller read_at；它不证明采集新鲜度或完整性，Node=null仍保方向组。其他段独立错误不抹去有效traffic；不写中心snapshot、不触发F11/F12、不改变polling、readonly runtime_confirmation或Dashboard readiness。见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。
 
-当前 #1823 的 snapshot 保留原五段，新增可缺的独立 typed runtime_confirmation 段；旧缺段为 unavailable，新段坏只使确认不可消费。确认经同一连续 owner 只读观察当前运行及限制，不从旧持久行推断成功；只供本次 Push 的一次 observeUnknown 消费，不扫描历史 unknown。完整合同、41 路径授权及逐阶段验收见 [唯一任务](workers/runtime-confirmation.md)。
+当前 #1823 的 snapshot 保留原五段及可缺的独立 typed runtime_confirmation 段；旧缺段为 unavailable，新段坏只使确认不可消费。确认经同一连续 owner 只读观察当前运行及限制，不从旧持久行推断成功；PM07 本次 Push 的一次 observeUnknown 沿原完整门槛，不扫描历史 unknown。[#1978静态导出](../PM15/workers/static-links.md)的已冻结附属只读 consumer 另按同条来源安全投影当前观察，不能由中心 applied 或旧确认推断运行，也不推进 applied。原 provider/窗口/逐阶段证明见 [运行确认任务](workers/runtime-confirmation.md)。
 
 - 建议波次：Wave 3
 - 范围规模：42 个 Function ID / 113 Function Points
@@ -320,6 +320,8 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 ## C22-F03 版本化纯解析
 
 `ParseNodeSnapshot(raw []byte) (NodeObservation, error)` 在Linux直接引用现metrics、stateslots、PM10 traffic与PM12 cert类型。输入实际完整CommandResponse raw，核type/显式ok/request_id、实际data版本及五段必要字段。缺/未知版本或不完整数据报错；失败信封保留现CommandError code/message/context及raw/request_id，不构造观察。五段Value/int64 DurationNS/nullable Error保内部Unavailable、合法空、部分失败与独立成功；无default/fallback、采集、状态写入或Go cause重建。
+
+同 Function 的 [#1978附属 ReadNodeObservation](../PM15/workers/static-links.md)合同只在薄 adapter 执行原 Node.Get/共享 SSH Run，一次固定 `xnode snapshot --json`、nil stdin，先处理 transport/exit 再一次未改 parser。internal 保同条 raw/read_at，核可用 Traffic/RunningConfig/RuntimeConfirmation 的 NodeID；导出仅安全关联原 revision/core/observed_at/A-B/所选入站组决定。缺段、失效窗口或离线为 unknown，不合成 request_id 关联、ready/applied/执行；不 Poll/F11/F12/写中心 snapshot/Task/同步。原 parser 五段与隔离规则不改，实际接入与证明取唯一任务。
 
 完整Raw和RequestID供关联，不宣称已与发出request匹配。NodeObservation不合成node_id/observed_at/ready/applied/confirmed-zero，不改变三字段readiness。保PM10旧/解绑累计与逐行UpdatedAt、PM12当前PEM和完整LastResult.Time，多源非原子；duration不是采样时间。真实生产五源/F07→版本化F08→registry→parser已独立验证，具体签名、Reference、错误与固定证据见[本片task](workers/c22-f03-parse-node-snapshot.md)。C22-F04成功traffic段已直接消费既有PM10 F11 repository；C22-F02 单节点 SSH caller 已在 #1439 接续；#1447 的 C22-F01 可调用调度已消费 F02，PM00 #1456 已接入正式命令。C03-F08 production caller、完整F04 latest/history/applied与其余 Agent 命令/周期仍后继。
 

@@ -63,7 +63,7 @@
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52 | C25-F07 | PM13 |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53 | C25-F11 | PM13 |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
-| POST | `/api/v1/subscriptions/export` | C02-F55 | C24-F09 | PM15 |
+| POST | `/api/v1/subscriptions/export` | C02-F55 | C24-F09 | PM15；raw/source/显式 endpoint → 同次 rows/diagnostics/artifact；完整合同见下节 |
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
 | GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
 | GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
@@ -99,6 +99,14 @@
 | GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### C02-F55 两 P0 raw 静态链接（#1978）
+
+请求 `ExportRequest` 包含精确 `client_id`、`source`（省略为 `applied`，另一个值为 `saved_draft`）、`format=raw`、同一个 Node 的非空不同入站 `selection`；每项显式给 `node_id/inbound_id`、`advertised.host/port` 与适用的 `tls.server_name/pin_sha256/reality_short_id`。IDs 不规范化，源/最终 compiled 端口与用户给出的连接入口分开；完整字段、null/省略、支持子集和安全投影取 [唯一任务](../pm/PM15/workers/static-links.md)。
+
+HTTP200 common envelope 的 `data` 为 `ExportResult{rows,artifact}`。每行安全显示 source/原记录与读取时间、最终 listen 与 advertised、身份变化/current Binding/中心 B-A/独立 runtime、`status/reasons/uri`；`ok=true` 仅表示评估完成。全部所选 exportable 才有 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content}`，UTF8 每 URI 一行、末尾一个 LF、无 BOM；任一 blocked/unsupported 为 artifact=null。页面 Blob 使用此同次 content，不另 POST 下载；exportable 可伴 runtime unknown，不代表 Node 已应用/执行。
+
+invalid shape/source/format/ID/endpoint 为 INVALID_ARGUMENT400，malformed JSON 沿 DecodeJSON 为 API_BAD_JSON400，当前 Client/Node 真缺404。无 applied 指针、缺/错 Node 修订、源无成员、unsupported 或已知限制为200行诊断；mandatory SQL/provider 操作失败保原 cause503/500且无 partial，optional observation 仅 safe unknown。applied get-only 不依赖 current Compile，saved_draft 一次原 CompileFrozen 标未应用；无初始化、身份/Binding/策略/账本/snapshot/revision/Task 写或自动 Push/同步。真实 route/root/页面与下载行的 v2rayN7.25.4→Xray26.7.28、官方 Hysteria app/v2.13.0 消费及额外私有 CA 信任证明由唯一任务记录；合同冻结不等同产品已运行。
 
 ### C15-F06 附属 REALITY ShortID 生成 HTTP（#1896）
 
