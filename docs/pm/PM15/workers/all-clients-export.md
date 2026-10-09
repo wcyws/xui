@@ -160,9 +160,13 @@ Go/HTTP测试覆盖逐项F09/F01/source读取次数与顺序、三格式原字�
 
 可只读重核既有修订，不开Controller/端口：`node tools/static-links-proof/run.mjs all-clients-source-receipt .local/all-clients-export/p3`。失败的早期一次App接口静态比较编译错误和新test错误类型已修正，成功证据以上述实际后继为准；两真实运行p1/p3均成功。私有 proot及service-command bridge控制真实Core/CLI/API，但不是宿主systemd/Bootstrap证明；私有CA与native pin信任差异保持原披露。旧raw/Base64/native accepted矩阵按未改版本复用，未重验、调查或唤醒历史paused/accepted/#1498。
 
-### 精确文档交回
+### 最终文档取得与交回
 
-PM单写14路径的原位措辞/字段缺口在本树 `.local/all-clients-export/pm-document-handoff.md`，双镜像实际字段建议在 `pm-catalog-handoff.json`；任务状态、Worker固定产品证明与PM独立亲验来源分开。C24-F07/F55/F29/root/router从冻结待实施替换为当前实际；F07→F09、F55→F07与F01 actor移除F07已按原授权，永久owner/534条/其他列及调用保持。没有必要集合外扩展或未决技术裁决。PM本人新p2已亲验通过，最终current/catalog发布与实际取版、唯一PR及Issue合并、材料稳定迁移和生命周期资源收口仍由PM完成，Worker不自行accept/merge/archive。
+PM 已发布唯一分支的纯文档 `cb12eaa896bcfdccbd004df15d304c53d2700127`，父 `df0fded00b6c0081c0180a4bab1bfcf65491812b`。Worker 本人在原 assigned detached 树实际 `git fetch origin codex/pm15-all-clients-export-1986` 并 cherry-pick 该指定 commit，**实际集成SHA为 `afc469b52a9dc221a3382e119be9b38135a51c05`**。13个 changed current/catalog 路径全部与源提交逐blob相同；完整读本题适用正文，实读范围、实际sha/blob/hash及理解在 `.local/all-clients-export/final-current-receipt.json`。这些PM独写文件仅通过指定commit集成，Worker未自行编辑。第14最大路径 active_call_edges.csv 在冻结已含原授权三项变更，本次与冻结同blob无需重复改；534条Function/IDs/points/永久owner、非授权字段与STATUS保全段保持，5个changed Function完整CSV行与MD适用字段同文。
+
+实际取得的 current 准确区分新增已实现/PM独立新p2亲验与旧矩阵按版本复用：每项原F09一次/F01及三renderer、历史final认证/current限制保持，逐Client完整原result及标准ZIP原content字节，外层Base64只decode Blob；任一selected blocked/unsupported全null保诊断，mandatory原cause零结果；stat只核原source映射，native字段及pin/CA边界不变。PM本人p2、Worker本人p3与各自源码实读来源分别记录，整个实验2次browser Preview而首Preview/Download仅1POST，Add和Download无POST。纯文档同步未重测产品或占用端口。
+
+原精确文档建议在 `pm-document-handoff.md`、`pm-catalog-handoff.json`，现已被以上实取PM版本取代为实际字段；没有未交集合外必需路径或技术裁决。Worker此前 delivered1017 未包含本次最终同步，PM已handle但未accept；本次连同最终取版、任务与完整材料重新交回，验收只使用最新交付及自然终态。唯一任务仍由Worker单写到此次明确交回，PM随后接回维护。
 
 ## PM 独立新输入与亲验结果
 
@@ -184,11 +188,11 @@ node tools/static-links-proof/run.mjs all-clients-proof .local/all-clients-expor
 | 两完整解出原文件直接固定Xray config-test/run，两个独立marker、前后hash相等、test/run exit0；PID2087175/2087203自然退出，全部TCP/UDP由PM重新bind通过；VLESS额外私有CA、HY2原leafpin边界保持 | p2/native-consumption.json、ports-released.json、versions.json；markers为xui-all-clients-1986-vless及hy2 |
 | 导出stack与HTTP goroutine均0写，原production poll独立4写；实验4次export含no-source、首preview、失效再preview、mixed，不声明整个实验仅一POST | p2/db-trace-summary.json、db-trace.jsonl；不记录rowdata |
 
-产品与约定最小材料的 PM 独立亲验已经完成，最终共享current/catalog发布与Worker实际取版回执、唯一PR/Issue合并及生命周期/资源收口由PM继续。尚未因亲验通过预写accepted/archive/merge。产品不再重测，不占用同题端口；若仍发现约定材料缺项，沿原未accepted Worker补齐，不能交PM重建实验室。
+产品与约定最小材料的 PM 独立亲验已经完成，共享current/catalog已发布并由Worker实取实读集成回执；唯一PR/Issue合并及生命周期/资源收口由PM继续。尚未因亲验通过预写accepted/archive/merge。产品不再重测，不占用同题端口；若仍发现约定材料缺项，沿原未accepted Worker补齐，不能交PM重建实验室。
 
 ## 交付、文档与子链收口
 
-当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验已通过，最终共享current/catalog发布与Worker实际取版、唯一PR/Issue合并与收口仍待PM完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker完整交回后delivered并立即自然final，PM核自然completed/error、独立亲验及产品合并后才accept/归档Worker。
+当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验已通过，最终共享current/catalog发布与Worker实际取版/实读/同blob集成已完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker在本次最终版本完整交回后新delivered并立即自然final。当前fresh Issue #1986仍OPEN，唯一PR #1987仍OPEN/draft、mergedAt=null（原读取在本树 `.local/all-clients-export/{issue-final-current.json,pr-final-current.json}`）；不预写merge/accepted/archive。PM核最新交付与自然completed/error、完成产品合并及必要证据稳定迁移/资源收口后按原链验收归档。
 
 必要current/catalog/共享正文与产品同PR原位整理；发布依赖文档实际fetch/read/integrate指定版本并回执，再执行依赖动作。仅文档变更不重跑未变产品测试。PM产品验收/返修/合并、Worker验收/归档/必要证据稳定迁移及worktree资源回收归PM；Supervisor只核本PM能力短包/文档/生命周期。PM clean assigned/唯一branch及本人原证据留Supervisor。
 
