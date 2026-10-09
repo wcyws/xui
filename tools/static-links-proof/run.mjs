@@ -95,7 +95,10 @@ console.log('real HTTP rows/artifact byte contract: PASS; browser and real clien
 }
 async function serve() {
   if (transportProof) await assertTransportPortsFree();
-  if (fileProof) await assertFilePortsFree();
+  if (fileProof) {
+    await assertFilePortsFree();
+    await writeFile(root+'.ports-before.json',JSON.stringify({tcp_ports:[21882,21982,23082,23182,23282,23382,23482],udp_port:23182,bind_checks_passed:true,checked_at:new Date().toISOString()},null,2));
+  }
   const children = [];
   const stopped = new Promise(r => { process.once('SIGTERM', r); process.once('SIGINT', r); });
   const run = (program, args, options = {}) => {
@@ -242,6 +245,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await start(resolve(root, 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
     await waitFor(async () => { try { return (await fetch(`${base}/api/v1/clients`)).status === 200; } catch { return false; } });
     const before = await (await fetch(`${base}/api/v1/subscriptions/export`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: await readFile(resolve(root, 'request.json'), 'utf8') })).json();
+    if (fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
     assert.equal(before.data.artifact, null);assert.equal(before.data.rows[0].source, null);
     const accepted = await (await fetch(`${base}/api/v1/nodes/${nodeID}/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     await writeFile(resolve(root, 'push-accepted.json'), JSON.stringify(accepted, null, 2));
@@ -282,6 +286,11 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   assert.ok((await readFile(resolve(root, 'controller.log'), 'utf8')).includes('CONTROLLER_TRAFFIC_SYNC'), 'original production poll must execute');
   await writeFile(resolve(root, 'db-trace-summary.json'), JSON.stringify({ export_requests: trace.filter(v => v.kind === 'export_begin').length, export_stack_writes: 0, export_http_goroutine_writes: 0, export_goroutines: [...requestGoroutines], production_poll_writes: pollWrites.length, poll_tables: [...new Set(pollWrites.map(v => v.table))], total_writes: writes.length, row_data_recorded: false }, null, 2));
   if (mode === 'proof') await command(process.execPath, ['tools/static-links-proof/run.mjs', 'proof-identity', root + '-identity', base]);
+  if (fileProof) {
+    await filePersistentSourceReceipt();
+    await assertFilePortsFree();
+    await writeFile(resolve(root,'ports-released.json'),JSON.stringify({tcp_ports:[21882,21982,23082,23182,23282,23382,23482],udp_port:23182,bind_checks_passed:true,finished_at:new Date().toISOString()},null,2));
+  }
   process.exit(0);
 }
 
@@ -673,25 +682,28 @@ await SQLiteHelper.Instance.DisposeDbConnectionAsync();
 Console.WriteLine("original v2rayN "+phase+" process complete");
 `; }
 async function fileConsumers() {
+  await fileOriginalConsumerReceipt('original-consumer-before.json');
   const project = resolve(deps, 'v2rayN/v2rayN/SubscriptionFileProofRuntime');await mkdir(project, {recursive:true});
   await writeFile(resolve(project,'Program.cs'),fileV2rayNProgram());
   await writeFile(resolve(project,'SubscriptionFileProof.csproj'),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><ProjectReference Include="../ServiceLib/ServiceLib.csproj" /></ItemGroup></Project>');
   await copyFile(resolve(project,'../ServiceLib/GlobalUsings.cs'),resolve(project,'GlobalUsings.cs'));
   const dotnet=resolve(deps,'dotnet/dotnet');
   const env={...process.env,DOTNET_CLI_HOME:resolve(deps,'dotnet-home'),NUGET_PACKAGES:resolve(deps,'nuget'),TMPDIR:resolve(deps,'tmp')};await mkdir(env.TMPDIR,{recursive:true});
-  await command(dotnet,['build',resolve(project,'SubscriptionFileProof.csproj'),'-o',resolve(project,'bin/proof')],{env});
+  await command(dotnet,['build',resolve(project,'SubscriptionFileProof.csproj'),'-o',resolve(project,'bin/proof'),'--disable-build-servers','/p:UseSharedCompilation=false'],{env});
   const dll=resolve(project,'bin/proof/SubscriptionFileProof.dll');
   await command(dotnet,[dll,root,'import'],{env}); // Original import process must have exited successfully before SQLite verification.
   const imported=JSON.parse(await readFile(resolve(root,'v2rayN-import.json'),'utf8'));
-  const sqliteProof=`import sqlite3,json,sys
+  const sqliteProof=`import sqlite3,json,sys,hashlib
 from pathlib import Path
 p=Path(sys.argv[1]);d=json.loads((p/'v2rayN-import.json').read_text())
 with sqlite3.connect('file:'+d['db']+'?mode=ro',uri=True) as db:
  db.row_factory=sqlite3.Row
  rows=[dict(r) for r in db.execute('select * from ProfileItem')]
 assert len(rows)==2 and len({r['IndexId'] for r in rows})==2 and all(r['IndexId'] for r in rows)
+config=Path(d['config_directory'])/'guiNConfig.json';config_bytes=config.read_bytes()
+assert isinstance(json.loads(config_bytes),dict)
 (p/'v2rayN-sqlite-readback.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
-(p/'v2rayN-persistence.json').write_text(json.dumps({'db':d['db'],'db_bytes':Path(d['db']).stat().st_size,'count':len(rows),'config_files':[str(f) for f in Path(d['config_directory']).glob('*.json')],'import_process_exited':True},indent=2))
+(p/'v2rayN-persistence.json').write_text(json.dumps({'db':d['db'],'db_bytes':Path(d['db']).stat().st_size,'db_sha256':hashlib.sha256(Path(d['db']).read_bytes()).hexdigest(),'count':len(rows),'config_file':str(config),'config_bytes':len(config_bytes),'config_sha256':hashlib.sha256(config_bytes).hexdigest(),'import_process_exited':True},indent=2))
 `;
   await command('python3',['-c',sqliteProof,root]);
   const blob=await readFile(resolve(root,'browser-subscription.txt'));
@@ -714,5 +726,37 @@ assert len(rows)==2 and len({r['IndexId'] for r in rows})==2 and all(r['IndexId'
     assert.equal(await readFile(resolve(root,'v2rayN-marker.txt'),'utf8'),expected.marker);
   } finally {xray.kill('SIGTERM');await new Promise(r=>xray.exitCode!==null||xray.signalCode!==null?r():xray.once('exit',r));}
   await writeFile(resolve(root,'consumer-results.json'),JSON.stringify({input:'browser-subscription.txt',input_sha256:imported.input_sha256,original_bulk_count:2,persisted_count:2,vless_index_id:vless.IndexId,generated_from_persisted_profile:true,marker:expected.marker,extra_private_ca:resolve(root,'proof-ca.crt'),hy2_limitations:{trim_auth_psk:true,source_alpn:'h3',persisted_alpn:hy.Alpn,source_insecure:'0',persisted_allow_insecure:hy.AllowInsecure,pin:hy.CertSha}},null,2));
+  await fileOriginalConsumerReceipt('original-consumer-after.json');
   console.log('complete same Blob -> original AddBatchServers -> real SQLite two Profiles -> persisted VLESS original generator/Xray marker: PASS');
+}
+
+async function fileOriginalConsumerReceipt(filename) {
+  const script = `import tarfile,hashlib,json,sys
+from pathlib import Path
+a=Path(sys.argv[1]);tree=Path(sys.argv[2]);out=Path(sys.argv[3]);files=[]
+with tarfile.open(a) as archive:
+ for m in archive.getmembers():
+  if not m.isfile(): continue
+  rel='/'.join(m.name.split('/')[1:]);original=archive.extractfile(m).read();current=(tree/rel).read_bytes()
+  assert current==original,rel
+  files.append({'path':rel,'sha256':hashlib.sha256(current).hexdigest()})
+out.write_text(json.dumps({'commit':'7d6a967c18c697f28dc6917122ed3a4993fcf336','count':len(files),'all_original_files_unchanged':True,'archive_sha256':hashlib.sha256(a.read_bytes()).hexdigest(),'files':files},indent=2))
+`;
+  await command('python3',['-c',script,resolve(deps,'2dust_v2rayN.tar.gz'),resolve(deps,'v2rayN'),resolve(root,filename)]);
+}
+
+async function filePersistentSourceReceipt() {
+  const script = `import sqlite3,json,sys
+from pathlib import Path
+p=Path(sys.argv[1]);expected=json.loads((p/'expected.json').read_text());result=json.loads((p/'browser-response.json').read_text())['data'];revision=result['rows'][0]['source']['revision_id']
+with sqlite3.connect('file:'+str(p/'controller.db')+'?mode=ro',uri=True) as db:
+ db.row_factory=sqlite3.Row
+ binding=dict(db.execute('select * from node_client_bindings where node_id=? and client_id=?',(expected['node_id'],'subscription-file-client-1982')).fetchone())
+ frozen=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone())
+ task=dict(db.execute('select * from tasks where id=?',(json.loads((p/'push-result.json').read_text())['data']['id'],)).fetchone())
+assert binding['enabled']==1 and json.loads(binding['inbound_ids'])==expected['inbound_ids']
+assert frozen['node_id']==expected['node_id'] and task['status']=='success' and json.loads(task['payload'])['revision_id']==revision
+(p/'persistent-source-readback.json').write_text(json.dumps({'binding':binding,'revision':frozen,'push_task':task},ensure_ascii=False,indent=2))
+`;
+  await command('python3',['-c',script,root]);
 }

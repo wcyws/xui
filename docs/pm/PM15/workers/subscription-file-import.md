@@ -115,4 +115,8 @@ WORKER-PM15-1982 本人在 assigned detached clean `92b9d01087d2ca2f13b99ead90c1
 
 PM纯文档 `88f04e0238dcb230d4bdceb5b700df93033cfd35` 实际 fetch并 cherry-pick 为 `38b30e4d`，本人完整读 PM16 current/WEB API与static段、API C02-F55、core static正文并 handled/receipt。此导入只含 PM 六个文档路径，无本人越权改单写；原冻结业务合同/12路径/literal不变，PM不重复cherry-pick该导入。新实现继续基于此 detached 链返回连续提交。
 
-文档唯一新增格式/执行落点仍本任务；Worker只原位替换本节，保完整共享合同及原有效证明。其余current/catalog由PM单写，现行冻结“待实施/亲验”表述由PM在实际验收后原位更新。当前实现与运行材料处于验证，尚无本次完整导入或连接成功声明；最终结果在真实runner退出后替换本段。
+首次实现提交 `1a168db641e3c319cb76316dcb2926875e436d31` 含原 dispatcher/F05包装、UI格式、最小回归及新file runner；Go两个适用包、UI回归和TypeScript通过，normal build通过。首次全新 `.local/subscription-file-import/p1` 实跑 **退出1**：原Push成功（Task `41a127c2310dc41f129185562ea1a7d6`、revision `1f7d33f059353af21125df7a706c526f`），HTTP完整Base64/literal断言通过，但原REST consumer只接受raw filename，把Base64响应判为 `fetch/invalid_response`，浏览器等待URI超时。该次没有Blob/批量导入/marker或最终trace成功证据；原日志和失败事实在 `p1.log`、`p1-failure.json`、`p1/request.log`，本人端口与进程已停净，不预解码旧HTTP冒充批量成功。
+
+具体必要路径缺口为 `web/src/api/restApiClient.ts` 的 `isStaticExportResult` artifact filename predicate（原877行），仅需接受合同两个确切filename，其余校验/解析/错误链保留。Worker原decision984已向PM申请，PM原request985确认并沿原链申请窄扩；Worker handled原指令986，**获准前不写该文件**，不申请额外test路径。独立原consumer构建退出0、0警告/0错误，固定归档431个原文件逐字节核未改；这只证明材料可构建，尚不等于实际导入。允许runner内增加源码前后hash、实际SQLite/Config文件与hash、Binding/Frozen/Task持久readback、端口前后核验；获准后在连续原链提交并用全新 `p1b` 重跑完整文件链，失败p1保留，停净后PM在自己的新root顺序亲验。
+
+文档唯一新增格式/执行落点仍本任务；Worker只原位替换本节，保完整共享合同及原有效证明。其余current/catalog由PM单写，现行冻结“待实施/亲验”表述由PM在实际验收后原位更新。当前未交付，下一动作依赖上述精确窄扩；最终结果在真实runner退出后替换本段。
