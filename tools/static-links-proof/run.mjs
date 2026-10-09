@@ -497,12 +497,15 @@ async function transportConsumers() {
   await writeFile(resolve(project,'Program.cs'),transportV2rayNProgram());
   await writeFile(resolve(project,'TransportProof.csproj'),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><ProjectReference Include="../ServiceLib/ServiceLib.csproj" /></ItemGroup></Project>');
   await copyFile(resolve(project,'../ServiceLib/GlobalUsings.cs'),resolve(project,'GlobalUsings.cs'));
-  const dotnet=resolve(deps,'dotnet/dotnet');await command(dotnet,['build',resolve(project,'TransportProof.csproj'),'-o',resolve(project,'bin/proof')]);
+  const dotnet=resolve(deps,'dotnet/dotnet');
+  const dotnetEnv={...process.env,DOTNET_CLI_HOME:resolve(deps,'dotnet-home'),NUGET_PACKAGES:resolve(deps,'nuget'),TMPDIR:resolve(deps,'tmp')};
+  await mkdir(dotnetEnv.TMPDIR,{recursive:true});
+  await command(dotnet,['build',resolve(project,'TransportProof.csproj'),'-o',resolve(project,'bin/proof')],{env:dotnetEnv});
   const expected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));
   const names=['ws','grpc','xhttp'];const materials=[];
   await writeFile(resolve(root,'consumer-literal-inputs.json'),JSON.stringify({decode:{host:'inside %41+ 用户',path:'/inside %41+ 用户',label:'literal %41+ 用户'},trim:{parsed_host:' trim ',parsed_path:' /trim ',generated_host:'trim',generated_path:'/trim'}},null,2));
   for(let i=0;i<3;i++) {
-    await command(dotnet,[resolve(project,'bin/proof/TransportProof.dll'),root,String(i)]);
+    await command(dotnet,[resolve(project,'bin/proof/TransportProof.dll'),root,String(i)],{env:dotnetEnv});
     const config=JSON.parse(await readFile(resolve(root,`v2rayN-config-${i}.json`),'utf8'));
     if(i===0) {
       const literal=JSON.parse(await readFile(resolve(root,'v2rayN-literal-config.json'),'utf8')).outbounds.find(v=>v.tag==='proxy').streamSettings.wsSettings;
