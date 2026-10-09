@@ -36,7 +36,7 @@ PM 已实际核 shared 3x-ui/Xray checkout clean/HEAD，并读取本次包装与
 | 固定来源 | 本次适用原调用 | 采用与拒绝 |
 |---|---|---|
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | `internal/sub/controller.go:448–507`，逐 URI 加 LF，完整列表 `base64.StdEncoding.EncodeToString` | 只采用完整列表编码；拒绝公网路由/统计头/记录回写/自动格式 |
-| v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | `ConfigHandler.AddBatchServers` 1627–1714、common 2037–2150；原 Fmt、协议 Add、SQLite InsertAll/SaveConfig、AppManager.InitApp/ProfileItems、SqliteHelper/ProfileItem | 整份下载原文本直接 `AddBatchServers(config, text, "", false)`；原流程解码/解析/分配 ID/持久保存。harness 不预解码导入、不手造或手写 Profile、不改原客户端 |
+| v2rayN7.25.4 `7d6a967c18c697f28dc6917122ed3a4993fcf336` | `ConfigHandler.AddBatchServers` 2037–2135、common 1627–1704；原 Fmt、协议 Add、SQLite InsertAll/SaveConfig、AppManager.InitApp/ProfileItems、SqliteHelper/ProfileItem | 整份下载原文本直接 `AddBatchServers(config, text, "", false)`；原流程解码/解析/分配 ID/持久保存。harness 不预解码导入、不手造或手写 Profile、不改原客户端 |
 | 同固定 v2rayN | VLESSFmt、BaseFmt query 一次 decode、Hysteria2Fmt、ConfigHandler 协议 Add、CoreConfigContextBuilder、CoreConfigV2rayService/V2rayOutboundService | 从真实导入 readback 的 VLESS Profile 用原 ContextBuilder/Generator，不手造 outbound；如实核原字段转换 |
 | Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | 原 VLESS/TLS/final patch 范围取共享已验合同；实际运行固定 binary | 代表性连接证明新导入结果可用，不再做历史两 P0/三 transport/部署全矩阵 |
 
@@ -119,6 +119,19 @@ PM纯文档 `88f04e0238dcb230d4bdceb5b700df93033cfd35` 实际 fetch并 cherry-pi
 
 具体必要路径缺口为 `web/src/api/restApiClient.ts` 的 `isStaticExportResult` artifact filename predicate（原877行），仅接受合同两个确切filename，其余校验/解析/错误链保留。Worker原decision984已向PM申请，PM原request985确认并沿原链申请窄扩；获准前本人未写该文件，不申请额外test路径。Supervisor decision985窄扩授权由PM `b4cc6887` 实际fetch/cherry-pick为 `cd05c2c9`，README冲突采用PM发布原完整文件，其余执行保留；本人完整读更新原assignment/path-audit及task授权/亲验正文，assignment SHA256 `4100605d0ad724c52614688a76c74d4e1d6042bd696f899c7054109eea305f6f`、audit `8060c844ff15ffdec19efbe6146177789d18d6be383074984fc86d77bc29f9da`、取版task `50bd36dfb6e5027a56a8a417cbdfc0627b79ee1f83946d5ec4015b4a52cc51d3`。handled/receipt989后才补上述单predicate；PM不重复集成文档副本，未取等价实现203ad0bc。
 
-独立原consumer构建退出0、0警告/0错误，固定归档431个原文件逐字节核未改；这只证明材料可构建，尚不等于实际导入。允许runner内增加源码前后hash、实际SQLite/Config文件与hash、Binding/Frozen/Task持久readback、端口前后核验；本次继续全新 `p1b` 完整文件链，失败p1保留，停净后PM在自己的新root顺序亲验。
+独立原consumer构建退出0、0警告/0错误，固定归档431个原文件逐字节核未改；独立构建只证明材料可构建。`60b2ecb6` 在允许runner内增加源码前后hash、实际SQLite/Config文件与hash、Binding/Frozen/Task持久readback、端口前后核验；`6019d76edcfe1b21a66c9ea6e54a5e578fdf6d69` 只修已授权REST predicate及本执行记录。新 `p1b` 以下实际成功与原失败p1分别保留。
 
-文档唯一新增格式/执行落点仍本任务；Worker只原位替换本节，保完整共享合同及原有效证明。其余current/catalog由PM单写，现行冻结“待实施/亲验”表述由PM在实际验收后原位更新。当前未交付，授权已实际取得，正在全新文件链验证；最终结果在真实runner退出后替换本段。
+本人全新 `.local/subscription-file-import/p1b` 在 clean `6019d76e` 实际运行，宿主session `88193` 核 **退出0**，非脚本准备或未核退出。材料/日志只在本人题内目录；正常 ignored build只在本人树。关键证据：
+
+| 实际链路与结果 | 本人 `.local/subscription-file-import/` 证据 |
+|---|---|
+| 正常14 migrations/原provider持久Binding与Draft、原Push/SSH/SFTP/CLI/UDS/Agent应用；Task `8e6fab69e7b44c19b634ba0e409869c6` succeeded，revision `5abe61088da3ec79b7480cd6f6b1c23b`；typed23081/final23082、两个入站源身份/限制/observed_allow完整 | `p1b.log`，`p1b/{literal-input,push-result,persistent-source-readback,response-raw,before-applied-response}.json`；应用前blocked/null保持 |
+| 原Clients默认raw→Base64，**一次**POST同次预览与真实Blob；948 ASCII字节无外层LF，SHA256 `395b896fe403fb96cdce3805ec0b222a922ace406c7fecb0ae20618387c84147`；独立解码711 UTF8字节等于同次两个URI顺序加末LF，literal auth/PSK/Unicode/label/final字段保持；format/source/Binding Save失效 | `p1b/browser-{request,response,preview,proof}.json`、`p1b/browser-subscription.txt`、`p1b/artifact-sha256.json`；`decoded-for-verification.txt`仅核字节，**不作为导入input** |
+| 原完整Blob文本直接 `ConfigHandler.AddBatchServers(config,text,"",false)`，原InitApp/Config/SQLite，真实返回2；导入进程自然退出后SQLite readback两条真实Profile：VLESS ID `5241294692594808762`、HY2 ID `5671205410074967103`，原客户端自行分配/InsertAll/SaveConfig | `p1b/v2rayN-{import,persistence,sqlite-readback}.json`；`p1b/v2rayn-data/v2rayN/guiConfigs/{guiNDB.db,guiNConfig.json}`，分别69632/4789字节及hash保存 |
+| 另一进程从同实际数据库ProfileItems读取持久VLESS，原ContextBuilder/Generator生成，固定Xray26.7.28用独立私有CA连接真实SOCKS marker；生成UUID/23082/vision/TLS/SNI/http1.1/pin与输入一致 | `p1b/v2rayN-{persisted-profiles,local-config,config}.json`、`p1b/v2rayN-xray.log`、`p1b/v2rayN-marker.txt`，内容 `xui-subscription-file-proof-1982`；`consumer-results.json` |
+| 固定v2rayN归档全部431原文件前后逐字节/hash未改；没有手造source/Profile/outbound。原HY2内部literal保持，ALPN h3→空、pin→AllowInsecure=true、TrimEx限制如实披露；未新增HY2网络声称 | `p1b/original-consumer-{before,after}.json`，`p1b/consumer-results.json`；私有CA/proot范围仍取上文 |
+| 本次3次export stack及HTTPgoroutine均**零写**，原生产poll2次独立写；runner退出0后本人进程为空，七TCP及HY2UDP端口实际bind核释放 | `p1b/db-trace.jsonl`、`p1b/db-trace-summary.json`、`p1b.ports-before.json`、`p1b/ports-released.json`、`p1b/runner-result.json` |
+
+必要验证实际通过：`go test ./internal/controller/export ./internal/controller/httpapi/export -count=1`（完整列表/一次原source、blocked/unsupported null、mandatory零结果/cause、HTTP格式），`node tools/static-links-proof/run.mjs file-test-ui`（默认raw、format双向迟到隔离/同Blob/原输入与Save失效），`npm --prefix web run typecheck`；p1b真实normal build再次包含最新REST的TypeScript/Vite/controller/CLI/Agent构建，原consumer构建0警告/0错误并实际导入/生成自然退出0。各日志在 `go-tests.log`、`ui-tests.log`、`typecheck.log`、`p1b.log`；未重跑accepted历史矩阵。首次真实部分链checkpoint983和完整链checkpoint990边界准确，最终路径/文档/clean/进程核验随交付短包返回。
+
+文档唯一新增格式/执行落点仍本任务，最终适用全文/引用/调用/原限制均由Worker核；只写授权13路径，PM纯文档取版分清origin/本地副本。此为Worker实证交付，PM自己的全新p2独立亲验与accept/产品生命周期尚由PM决定；其余current/catalog由PM单写，不预写merge/archive或代PM验收。
