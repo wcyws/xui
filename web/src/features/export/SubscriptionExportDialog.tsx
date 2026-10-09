@@ -12,6 +12,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const api = useApiClient();
   const [open, setOpen] = useState(false);
   const [source, setSource] = useState<'applied' | 'saved_draft'>('applied');
+  const [format, setFormat] = useState<StaticExportRequest['format']>('raw');
   const [connections, setConnections] = useState<Connection[]>([]);
   const [result, setResult] = useState<StaticExportResult | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
@@ -20,7 +21,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const bindingVersion = JSON.stringify(binding);
   function invalidate() { request.current++; setResult(null); setError(null); setPending(false); }
   useEffect(() => {
-    invalidate(); setOpen(false); setSource('applied');
+    invalidate(); setOpen(false); setSource('applied'); setFormat('raw');
     setConnections(binding.inbound_ids.map(id => ({ id, selected: true, host: '', port: '', sni: '', pin: '', sid: '', explicitSid: false })));
     return () => { request.current++; };
   }, [api, clientId, nodeId, bindingVersion, identityVersion, disabled]);
@@ -28,7 +29,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   async function preview() {
     const token = ++request.current;
     setPending(true); setError(null); setResult(null);
-    const input: StaticExportRequest = { client_id: clientId, source, format: 'raw', selection: connections.filter(c => c.selected).map(c => ({
+    const input: StaticExportRequest = { client_id: clientId, source, format, selection: connections.filter(c => c.selected).map(c => ({
       node_id: nodeId, inbound_id: c.id, advertised: { host: c.host, port: Number(c.port) },
       tls: { server_name: c.sni, ...(c.pin ? { pin_sha256: c.pin } : {}), ...(c.explicitSid ? { reality_short_id: c.sid } : {}) },
     })) };
@@ -52,6 +53,10 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
       <label>Configuration source <select aria-label="Export source" value={source} onChange={e => { invalidate(); setSource(e.target.value as typeof source); }}>
         <option value="applied">Last applied revision</option><option value="saved_draft">Saved Draft (unapplied)</option>
       </select></label>
+      <label>Export format <select aria-label="Export format" value={format} onChange={e => { invalidate(); setFormat(e.target.value as typeof format); }}>
+        <option value="raw">Raw links</option><option value="base64">Base64 subscription file</option>
+      </select></label>
+      <p>Base64 encodes the complete links file. Additional certificate trust is supplied in your client.</p>
       {connections.map((c, i) => <fieldset key={c.id}>
         <legend>{inbounds.find(v => v.id === c.id)?.tag ?? c.id} ({c.id})</legend>
         <label><input type="checkbox" aria-label={`Export inbound ${c.id}`} checked={c.selected} onChange={e => change(i, { selected: e.target.checked })} />Include this inbound</label>
@@ -62,7 +67,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
         <label><input type="checkbox" aria-label={`Explicit short ID ${c.id}`} checked={c.explicitSid} onChange={e => change(i, { explicitSid: e.target.checked })} />Use explicit REALITY short ID (may be empty)</label>
       </fieldset>)}
       <button type="button" disabled={pending || selected.length === 0 || selected.some(c => !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535)} onClick={preview}>Preview static links</button>
-      <button type="button" disabled={!result?.artifact || pending} onClick={download}>Download xui-links.txt</button>
+      <button type="button" disabled={!result?.artifact || pending} onClick={download}>Download {result?.artifact?.filename ?? (format === 'base64' ? 'xui-subscription-base64.txt' : 'xui-links.txt')}</button>
       <button type="button" onClick={() => { invalidate(); setOpen(false); }}>Close export</button>
       {pending ? <Spinner label="Reading static link sources…" /> : null}
       {error ? <ErrorBlock error={error} title="Static export failed" /> : null}

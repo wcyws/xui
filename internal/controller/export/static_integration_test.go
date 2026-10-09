@@ -142,6 +142,17 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	if r.Artifact == nil {
 		t.Fatal(r)
 	}
+	// The new dispatcher reads the original source once and preserves raw URI bytes.
+	rawContent := r.Artifact.Content
+	beforeApplied, beforeObserved := applied.calls, obs.calls
+	req.Format = "base64"
+	encoded := evaluate()
+	decoded, decodeErr := base64.StdEncoding.Strict().DecodeString(encoded.Artifact.Content)
+	must(decodeErr)
+	if string(decoded) != rawContent || applied.calls != beforeApplied+1 || obs.calls != beforeObserved+1 || saved.calls != 0 || encoded.Rows[0].InboundID != "h" {
+		t.Fatal(encoded)
+	}
+	req.Format = "raw"
 	_, err = db.Exec(`PRAGMA query_only=OFF`)
 	must(err)
 	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "client", clients.ClientPatch{VLESSUUID: str("22222222-2222-4222-8222-222222222222"), HY2Auth: str("changed:%41+ 用户")})
@@ -318,6 +329,11 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {
 		t.Fatal("mandatory SQL failure hidden", r, e)
 	}
+	req.Format = "base64"
+	if result, err := service.ExportStaticSubscription(ctx, req); err == nil || result.Artifact != nil || result.Rows != nil {
+		t.Fatal("base64 mandatory error was not zero", result, err)
+	}
+
 }
 func hasReason(row ex.Row, code string) bool {
 	for _, reason := range row.Reasons {

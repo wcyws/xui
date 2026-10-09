@@ -72,7 +72,7 @@ func validHost(host string) bool {
 	return true
 }
 func validateRequest(r ExportRequest) error {
-	if strings.TrimSpace(r.ClientID) == "" || r.Format != "raw" || r.Source != "applied" && r.Source != "saved_draft" || len(r.Selection) == 0 {
+	if strings.TrimSpace(r.ClientID) == "" || r.Format != "raw" && r.Format != "base64" || r.Source != "applied" && r.Source != "saved_draft" || len(r.Selection) == 0 {
 		return derrors.Invalid("invalid static export request", "ExportStaticSubscription")
 	}
 	seen := map[string]bool{}

@@ -6,14 +6,16 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const [mode, rootArgument, baseArgument] = process.argv.slice(2);
+const fileProof = mode?.startsWith('file-') ?? false;
 const transportProof = mode?.startsWith('transport-') ?? false;
-const base = baseArgument ?? (transportProof ? 'http://127.0.0.1:21980' : 'http://127.0.0.1:21978');
-const root = resolve(rootArgument ?? (transportProof ? '.local/vless-transport-links-1980/proof' : '.local/static-links-1978/proof'));
+const base = baseArgument ?? (fileProof ? 'http://127.0.0.1:21982' : transportProof ? 'http://127.0.0.1:21980' : 'http://127.0.0.1:21978');
+const root = resolve(rootArgument ?? (fileProof ? '.local/subscription-file-import/proof' : transportProof ? '.local/vless-transport-links-1980/proof' : '.local/static-links-1978/proof'));
+if (fileProof) assert.ok(root.startsWith(resolve('.local/subscription-file-import') + '/'), 'file materials must stay in this task directory');
 if (transportProof) assert.ok(root.startsWith(resolve('.local/vless-transport-links-1980') + '/'), 'transport materials must stay in this task directory');
-const deps = resolve(transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
-const nodeID = transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
-const apiPort = transportProof ? 23380 : 23278;
-const markerPort = transportProof ? 23480 : 23378;
+const deps = resolve(fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
+const nodeID = fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
+const apiPort = fileProof ? 23282 : transportProof ? 23380 : 23278;
+const markerPort = fileProof ? 23382 : transportProof ? 23480 : 23378;
 
 // Private build overlay adds observation only; production main, root and poll
 // are otherwise preserved. No SQL values or credentials enter this trace.
@@ -45,6 +47,11 @@ const browserScript = "import { chromium } from '../deps/browser/node_modules/pl
 const v2rayNProgram = "using ServiceLib;\nvar root=Path.GetFullPath(args[0]);\nDirectory.SetCurrentDirectory(root);\nvar data=Path.Combine(root,\"v2rayn-data\");Directory.CreateDirectory(data);\nEnvironment.SetEnvironmentVariable(\"XDG_DATA_HOME\",data);\nEnvironment.SetEnvironmentVariable(Global.LocalAppData,\"1\");\nvar uri=File.ReadAllLines(Path.Combine(root,\"browser-links.txt\"))[0];\nvar node=VLESSFmt.Resolve(uri,out var message) ?? throw new Exception(message);\nif(node.Password!=\"11111111-1111-4111-8111-111111111111\"||node.Address!=\"127.0.0.1\"||node.Port!=23078||node.GetProtocolExtra().Flow!=\"xtls-rprx-vision\"||node.StreamSecurity!=\"tls\"||node.Sni!=\"static-links-1978.xui.test\"||node.Alpn!=\"http/1.1\"||node.CertSha==\"\") throw new Exception(\"literal consumed profile mismatch\");\nnode.IndexId=\"static-proof\";\nif(!AppManager.Instance.InitApp())throw new Exception(\"InitApp failed\");\nvar config=AppManager.Instance.Config;\nconfig.Inbound[0].LocalPort=23478;\nconfig.GuiItem.EnableStatistics=false;\nconfig.GuiItem.DisplayRealTimeSpeed=false;\nvar built=await CoreConfigContextBuilder.Build(config,node);\nif(!built.Success)throw new Exception(\"CoreConfigContextBuilder failed\");\nvar generated=new CoreConfigV2rayService(built.Context).GenerateClientConfigContent();\nif(!generated.Success)throw new Exception(generated.Msg);\nvar text=generated.Data?.ToString()??throw new Exception(\"empty generated config\");\nFile.WriteAllText(Path.Combine(root,\"v2rayN-config.json\"),text);\nFile.WriteAllText(Path.Combine(root,\"v2rayN-profile.json\"),JsonUtils.Serialize(node));\nConsole.WriteLine(\"pinned v2rayN VLESSFmt.Resolve -> InitApp/real Config -> CoreConfigContextBuilder.Build -> GenerateClientConfigContent: PASS\");\n";
 const hysteriaTest = "package cmd\nimport (\n \"context\"\n \"encoding/json\"\n \"io\"\n \"net\"\n \"net/http\"\n \"os\"\n \"path/filepath\"\n \"strings\"\n \"testing\"\n \"time\"\n \"github.com/apernet/hysteria/core/v2/client\"\n)\nfunc TestStaticProof1978(t *testing.T) {\n root:=os.Getenv(\"STATIC_PROOF_ROOT\");if root==\"\" {t.Fatal(\"STATIC_PROOF_ROOT required\")}\n data,err:=os.ReadFile(filepath.Join(root,\"browser-links.txt\"));if err!=nil{t.Fatal(err)}\n lines:=strings.Split(strings.TrimSuffix(string(data),\"\\n\"),\"\\n\")\n c:=clientConfig{Server:lines[1],TLS:clientConfigTLS{CA:filepath.Join(root,\"proof-ca.crt\")}}\n cfg,err:=c.Config();if err!=nil{t.Fatal(err)}\n if c.Auth!=\"proof:%41:@/?#+ 空格/用户\"||c.Obfs.Salamander.Password!=\" psk:%41+ 空格/用户 \"||c.Server!=\"127.0.0.1:23178\"||c.TLS.SNI!=\"static-links-1978.xui.test\"||c.TLS.Insecure||c.TLS.PinSHA256==\"\" {t.Fatal(\"literal consumed HY2 fields mismatch\")}\n b,_:=json.Marshal(map[string]any{\"auth\":c.Auth,\"password\":c.Obfs.Salamander.Password,\"server\":c.Server,\"sni\":c.TLS.SNI,\"insecure\":c.TLS.Insecure,\"pin\":c.TLS.PinSHA256,\"obfs\":c.Obfs.Type,\"extra_ca\":c.TLS.CA});os.WriteFile(filepath.Join(root,\"hysteria-consumed.json\"),b,0600)\n hy,_,err:=client.NewClient(cfg);if err!=nil{t.Fatal(err)};defer hy.Close()\n httpc:=http.Client{Timeout:10*time.Second,Transport:&http.Transport{DialContext:func(_ context.Context,_,address string)(net.Conn,error){return hy.TCP(address)}}}\n response,err:=httpc.Get(\"http://127.0.0.1:23378/marker\");if err!=nil{t.Fatal(err)};defer response.Body.Close();marker,err:=io.ReadAll(response.Body);if err!=nil||string(marker)!=\"xui-static-links-proof-1978\"{t.Fatal(\"marker mismatch\",err)}\n os.WriteFile(filepath.Join(root,\"hysteria-marker.txt\"),marker,0600)\n t.Log(\"official server URI -> Config -> client.NewClient -> real marker PASS; extra private CA trust disclosed\")\n}\n";
 
+if (mode === 'file-deps') { await dependencies(); process.exit(0); }
+if (mode === 'file-test-ui') { await testUI(); process.exit(0); }
+if (mode === 'file-request') { await fileRequest(); process.exit(0); }
+if (mode === 'file-consumers') { await fileConsumers(); process.exit(0); }
+if (mode === 'file-proof') { await serve(); }
 if (mode === 'transport-deps') { await dependencies(); process.exit(0); }
 if (mode === 'transport-test-ui') { await testUI(); process.exit(0); }
 if (mode === 'transport-consumers') { await transportConsumers(); process.exit(0); }
@@ -88,6 +95,10 @@ console.log('real HTTP rows/artifact byte contract: PASS; browser and real clien
 }
 async function serve() {
   if (transportProof) await assertTransportPortsFree();
+  if (fileProof) {
+    await assertFilePortsFree();
+    await writeFile(root+'.ports-before.json',JSON.stringify({tcp_ports:[21882,21982,23082,23182,23282,23382,23482],udp_port:23182,bind_checks_passed:true,checked_at:new Date().toISOString()},null,2));
+  }
   const children = [];
   const stopped = new Promise(r => { process.once('SIGTERM', r); process.once('SIGINT', r); });
   const run = (program, args, options = {}) => {
@@ -112,8 +123,8 @@ async function serve() {
     await cp(resolve('web/dist'), resolve('internal/controller/app/spa/dist'), { recursive: true });
     await command('/usr/local/go/bin/go', ['build', '-o', resolve('web/xpanel-controller'), './cmd/xpanel-controller']);
   }
-  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root]);
-  if (transportProof) {
+  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root]);
+  if (transportProof || fileProof) {
     await copyFile(resolve(deps, 'versions.json'), resolve(root, 'versions.json'));
     const crt = await readFile(resolve(root, 'node/var/lib/xui/proof-server.crt'), 'utf8');
     const der = Buffer.from(crt.replace(/-----[^-]+-----/g, '').replace(/\s/g, ''), 'base64');
@@ -125,7 +136,7 @@ async function serve() {
   await writeFile(resolve(root, 'proof-head.json'), JSON.stringify({ head: gitHead.stdout.trim(), tracked_status: gitStatus.stdout, mode, started_at: new Date().toISOString() }, null, 2));
   for (const name of ['xnode', 'xnode-agent']) run('/usr/local/go/bin/go', ['build', '-o', resolve(root, name), `./cmd/${name}`], { env: { ...process.env, CGO_ENABLED: '0' } });
   run('/usr/local/go/bin/go', ['build', '-o', resolve(root, 'prepare'), './tools/static-links-proof/prepare.go']);
-  run(resolve(root, 'prepare'), [transportProof ? 'transport-node-init' : 'node-init', root]);
+  run(resolve(root, 'prepare'), [fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root]);
   const nodeRoot = resolve(root, 'node');
   await mkdir(resolve(nodeRoot, 'etc/xui/agent'), { recursive: true });
   const cfg = { traffic_interval: '1s', state_db_path: resolve(nodeRoot, 'var/lib/xui/state.db'), ipc_socket_path: resolve(nodeRoot, 's'), core: { type: 'xray', api_address: `127.0.0.1:${apiPort}` } };
@@ -219,7 +230,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   try {
     await start('proot', [...binds, resolve(root, 'xnode-agent')], 'agent', { env });
     await waitFor(() => exists(cfg.ipc_socket_path));
-    await start(resolve(root, 'prepare'), [transportProof ? 'transport-ssh' : 'ssh', root], 'ssh', { env });
+    await start(resolve(root, 'prepare'), [fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root], 'ssh', { env });
     await waitFor(() => exists(resolve(root, 'ssh-ready')));
     const { createServer } = await import('node:http');
     marker = createServer((req, res) => {
@@ -228,12 +239,13 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
         writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
         res.end(`xui-vless-transport-proof-1980-${name}`); return;
       }
-      if (req.url !== '/marker') { res.writeHead(404);res.end();return; } res.end('xui-static-links-proof-1978');
+      if (req.url !== '/marker') { res.writeHead(404);res.end();return; } res.end(fileProof ? 'xui-subscription-file-proof-1982' : 'xui-static-links-proof-1978');
     });
     await new Promise(r => marker.listen(markerPort, '127.0.0.1', r));
     await start(resolve(root, 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
     await waitFor(async () => { try { return (await fetch(`${base}/api/v1/clients`)).status === 200; } catch { return false; } });
     const before = await (await fetch(`${base}/api/v1/subscriptions/export`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: await readFile(resolve(root, 'request.json'), 'utf8') })).json();
+    if (fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
     assert.equal(before.data.artifact, null);assert.equal(before.data.rows[0].source, null);
     const accepted = await (await fetch(`${base}/api/v1/nodes/${nodeID}/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     await writeFile(resolve(root, 'push-accepted.json'), JSON.stringify(accepted, null, 2));
@@ -243,15 +255,16 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await waitFor(async () => { task = await (await fetch(`${base}/api/v1/tasks/${encodeURIComponent(taskID)}`)).json();return ['succeeded', 'failed'].includes(task.data.status); });
     await writeFile(resolve(root, 'push-result.json'), JSON.stringify(task, null, 2));
     assert.equal(task.data.status, 'succeeded', JSON.stringify(task.data.payload));
-    const probe = await start(process.execPath, ['tools/static-links-proof/run.mjs', transportProof ? 'transport-request' : 'request', root, base], 'request');
+    const probe = await start(process.execPath, ['tools/static-links-proof/run.mjs', fileProof ? 'file-request' : transportProof ? 'transport-request' : 'request', root, base], 'request');
     assert.equal(await new Promise(r => probe.once('exit', r)), 0);
     console.log('normal Controller/Node/SSH/SFTP/CLI/UDS/Agent/Push: PASS; fixture running', root);
     console.log('Private proot isolates canonical Agent config/unit paths; native service-command server controls actual Core/proc/API. Not host systemd/Bootstrap proof.');
-    if (transportProof) { await transportBrowserProof(); await transportConsumers(); }
+    if (fileProof) { await fileBrowserProof(); await fileConsumers(); }
+    else if (transportProof) { await transportBrowserProof(); await transportConsumers(); }
     else if (mode === 'proof') { await browserProof(); await consumers(); await identityProof(false); }
     else if (mode === 'proof-identity') { await identityProof(true); }
     else { await stopped; }
-    if (mode === 'proof' || transportProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
+    if (mode === 'proof' || transportProof || fileProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
     marker.close();
   } finally {
     marker?.close();
@@ -269,10 +282,15 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   assert.ok(spans.every(v => v.end));
   assert.ok(!writes.some(v => spans.some(s => v.goroutine === s.begin.goroutine && v.at >= s.begin.at && v.at <= s.end.at)), 'export HTTP goroutine must perform zero row writes during each request');
   const pollWrites = writes.filter(v => v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode')));
-  if (mode === 'proof' || transportProof) assert.ok(pollWrites.length > 0, 'production polling must remain active and independently visible');
+  if (mode === 'proof' || transportProof || fileProof) assert.ok(pollWrites.length > 0, 'production polling must remain active and independently visible');
   assert.ok((await readFile(resolve(root, 'controller.log'), 'utf8')).includes('CONTROLLER_TRAFFIC_SYNC'), 'original production poll must execute');
   await writeFile(resolve(root, 'db-trace-summary.json'), JSON.stringify({ export_requests: trace.filter(v => v.kind === 'export_begin').length, export_stack_writes: 0, export_http_goroutine_writes: 0, export_goroutines: [...requestGoroutines], production_poll_writes: pollWrites.length, poll_tables: [...new Set(pollWrites.map(v => v.table))], total_writes: writes.length, row_data_recorded: false }, null, 2));
   if (mode === 'proof') await command(process.execPath, ['tools/static-links-proof/run.mjs', 'proof-identity', root + '-identity', base]);
+  if (fileProof) {
+    await filePersistentSourceReceipt();
+    await assertFilePortsFree();
+    await writeFile(resolve(root,'ports-released.json'),JSON.stringify({tcp_ports:[21882,21982,23082,23182,23282,23382,23482],udp_port:23182,bind_checks_passed:true,finished_at:new Date().toISOString()},null,2));
+  }
   process.exit(0);
 }
 
@@ -295,7 +313,7 @@ async function dependencies() {
   await archive('proot-me/proot', '25dc6a3134891f98a79f57ce1c2c1b23ff15cad1', proot);
   await command('make', ['-C', resolve(proot, 'src'), '-j4']);
   await archive('2dust/v2rayN', '7d6a967c18c697f28dc6917122ed3a4993fcf336', resolve(deps, 'v2rayN'));
-  if (!transportProof) await archive('apernet/hysteria', 'ca8fbd874fd6ca82413948de6dc5924405e103e1', resolve(deps, 'hysteria'));
+  if (!transportProof && !fileProof) await archive('apernet/hysteria', 'ca8fbd874fd6ca82413948de6dc5924405e103e1', resolve(deps, 'hysteria'));
   const xrayZip = resolve(deps, 'xray.zip'); await download('https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-64.zip', xrayZip);
   assert.equal(createHash('sha256').update(await readFile(xrayZip)).digest('hex'), '8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40');
   await mkdir(resolve(deps, 'xray'), { recursive: true }); await command('unzip', ['-o', xrayZip, '-d', resolve(deps, 'xray')]);
@@ -304,7 +322,7 @@ async function dependencies() {
   await mkdir(resolve(deps, 'browser'), { recursive: true });
   await command('npm', ['install', '--prefix', resolve(deps, 'browser'), '--no-save', 'playwright@1.64.0']);
   await command(resolve(deps, 'xray/xray'), ['version']); await command(resolve(deps, 'dotnet/dotnet'), ['--version']);
-  await writeFile(resolve(deps, 'versions.json'), JSON.stringify({ xray: { version: '26.7.28', commit: '5ca6f4b7d4dc20a881d4330e498892697627ec0c', zip_sha256: '8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40' }, v2rayN: { version: '7.25.4', commit: '7d6a967c18c697f28dc6917122ed3a4993fcf336' }, hysteria: transportProof ? null : { version: 'app/v2.13.0', commit: 'ca8fbd874fd6ca82413948de6dc5924405e103e1' }, proot_commit: '25dc6a3134891f98a79f57ce1c2c1b23ff15cad1', dotnet_sdk: '10.0.401', browser: '/usr/bin/google-chrome' }, null, 2));
+  await writeFile(resolve(deps, 'versions.json'), JSON.stringify({ xray: { version: '26.7.28', commit: '5ca6f4b7d4dc20a881d4330e498892697627ec0c', zip_sha256: '8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40' }, v2rayN: { version: '7.25.4', commit: '7d6a967c18c697f28dc6917122ed3a4993fcf336' }, hysteria: transportProof || fileProof ? null : { version: 'app/v2.13.0', commit: 'ca8fbd874fd6ca82413948de6dc5924405e103e1' }, proot_commit: '25dc6a3134891f98a79f57ce1c2c1b23ff15cad1', dotnet_sdk: '10.0.401', browser: '/usr/bin/google-chrome' }, null, 2));
 }
 async function browserProof() {
   const path = resolve(root, 'browser-proof.mjs'); await writeFile(path, browserScript, { mode: 0o600 });
@@ -538,4 +556,207 @@ async function transportConsumers() {
   }
   await writeFile(resolve(root,'consumer-results.json'),JSON.stringify(materials,null,2));
   console.log('same downloaded file -> original pinned v2rayN full chain -> Xray -> three real markers: PASS; private CA trust supplied separately');
+}
+
+async function assertFilePortsFree() {
+  const { createServer } = await import('node:net');
+  const { createSocket } = await import('node:dgram');
+  const ports = [21882, 21982, 23082, 23182, 23282, 23382, 23482];
+  for (const port of ports) {
+    const server = createServer();
+    await new Promise((ok, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', ok); });
+    await new Promise(ok => server.close(ok));
+  }
+  const udp = createSocket('udp4');
+  await new Promise((ok, reject) => { udp.once('error', reject); udp.bind(23182, '127.0.0.1', ok); });
+  await new Promise(ok => udp.close(ok));
+  assert.ok(Buffer.byteLength(resolve(root, 'node/s')) < 108 && Buffer.byteLength(resolve(root, 'cm')) < 108, 'fixture UDS paths must fit Linux sockaddr_un');
+}
+async function assertFileResult(result, expected) {
+  assert.equal(result.rows.length, 2);
+  assert.equal(result.artifact.filename, expected.filename);
+  assert.equal(result.artifact.media_type, expected.media_type);
+  assert.match(result.artifact.content, /^[A-Za-z0-9+/]+={0,2}$/);
+  const bytes = Buffer.from(result.artifact.content, 'base64');
+  assert.equal(bytes.toString('base64'), result.artifact.content);
+  assert.equal(bytes.toString('utf8'), result.rows.map(r => r.uri).join('\n') + '\n');
+  for (let i = 0; i < 2; i++) {
+    const row = result.rows[i];
+    assert.equal(row.node_id, expected.node_id);assert.equal(row.inbound_id, expected.inbound_ids[i]);
+    assert.equal(row.label, expected.node_alias + ' / ' + expected.inbound_ids[i]);
+    assert.equal(row.status, 'exportable');assert.equal(row.source.kind, 'applied');assert.equal(row.source.unapplied, false);
+    assert.equal(row.source.revision_id, result.rows[0].source.revision_id);assert.ok(row.source.revision_id);
+    assert.equal(row.identity.changed_since_source, false);
+    assert.equal(row.binding.present && row.binding.enabled && row.binding.selected, true);
+    assert.equal(row.center_b.eligible, true);assert.equal(row.center_a.quota_bytes, 1073741824);
+    assert.equal(row.runtime.state, 'observed_allow');assert.equal(row.runtime.revision_id, row.source.revision_id);
+    const uri = new URL(row.uri);const q = uri.searchParams;
+    assert.equal(uri.hostname, expected.host);assert.equal(decodeURIComponent(uri.hash.slice(1)), row.label);
+    assert.equal(decodeURIComponent(uri.username + (uri.password ? ':' + uri.password : '')), i === 0 ? expected.vless_uuid : expected.hy2_auth);
+    assert.equal(Number(uri.port), i === 0 ? expected.vless_port : expected.hy2_port);
+    assert.equal(row.endpoint.listen_port, i === 0 ? expected.vless_port : expected.hy2_port);
+    assert.equal(q.get('sni'), expected.server_name);
+    if (i === 0) {
+      assert.equal(q.get('flow'), expected.vless_flow);assert.equal(q.get('type'), 'tcp');assert.equal(q.get('encryption'), 'none');
+      assert.equal(q.get('security'), 'tls');assert.equal(q.get('alpn'), 'http/1.1');assert.equal(q.get('pcs'), expected.pin_sha256);
+    } else {
+      assert.equal(q.get('insecure'), '0');assert.equal(q.get('alpn'), 'h3');assert.equal(q.get('obfs'), 'salamander');
+      assert.equal(q.get('obfs-password'), expected.salamander_password);assert.equal(q.get('pinSHA256'), expected.pin_sha256);
+    }
+  }
+}
+async function fileRequest() {
+  const request = JSON.parse(await readFile(resolve(root, 'request.json'), 'utf8'));
+  const expected = JSON.parse(await readFile(resolve(root, 'expected.json'), 'utf8'));
+  const response = await fetch(`${base}/api/v1/subscriptions/export`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
+  const body = await response.text();await writeFile(resolve(root, 'response-raw.json'), body);
+  assert.equal(response.status, 200);const envelope = JSON.parse(body);assert.equal(envelope.ok, true);
+  await assertFileResult(envelope.data, expected);
+  console.log('normal HTTP applied/Base64 complete list and literal source fields: PASS');
+}
+async function fileBrowserProof() {
+  const script = `import assert from 'node:assert/strict';
+import {chromium} from '../deps/browser/node_modules/playwright/index.mjs';
+import {readFile,writeFile} from 'node:fs/promises';
+const [root,base]=process.argv.slice(2);const req=JSON.parse(await readFile(root+'/request.json','utf8'));
+const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+try {
+ const page=await browser.newPage({acceptDownloads:true});page.setDefaultTimeout(30000);
+ const exports=[];page.on('response',async r=>{if(r.url().endsWith('/subscriptions/export'))exports.push({request:r.request().postDataJSON(),response:await r.json()});});
+ await page.goto(base+'/clients');await page.getByRole('button',{name:'Select Client subscription-file-client-1982',exact:true}).click();
+ await page.getByLabel('Saved Node',{exact:true}).selectOption('subscription-file-node-1982');await page.getByRole('button',{name:'Export static links',exact:true}).click();
+ assert.equal(await page.getByLabel('Export format',{exact:true}).inputValue(),'raw');
+ await page.getByLabel('Export format',{exact:true}).selectOption('base64');
+ for(const s of req.selection){await page.getByLabel('Export host '+s.inbound_id,{exact:true}).fill(s.advertised.host);await page.getByLabel('Export port '+s.inbound_id,{exact:true}).fill(String(s.advertised.port));await page.getByLabel('Export sni '+s.inbound_id,{exact:true}).fill(s.tls.server_name);await page.getByLabel('Export pin '+s.inbound_id,{exact:true}).fill(s.tls.pin_sha256);}
+ await page.getByRole('button',{name:'Preview static links',exact:true}).click();await page.getByLabel('Preview URI vless-file-1982',{exact:true}).waitFor();
+ const previews=await Promise.all(req.selection.map(s=>page.getByLabel('Preview URI '+s.inbound_id,{exact:true}).textContent()));
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-subscription-base64.txt',exact:true}).click()]);
+ await download.saveAs(root+'/browser-subscription.txt');const bytes=await readFile(root+'/browser-subscription.txt');
+ assert.equal(exports.length,1);assert.equal(exports[0].request.format,'base64');assert.equal(bytes.toString('utf8'),exports[0].response.data.artifact.content);
+ assert.equal(Buffer.from(bytes.toString('utf8'),'base64').toString('utf8'),previews.join('\\n')+'\\n');assert.equal(download.suggestedFilename(),'xui-subscription-base64.txt');
+ await writeFile(root+'/browser-request.json',JSON.stringify(exports[0].request,null,2));await writeFile(root+'/browser-response.json',JSON.stringify(exports[0].response,null,2));await writeFile(root+'/browser-preview.json',JSON.stringify(previews,null,2));
+ await page.getByLabel('Export format',{exact:true}).selectOption('raw');assert.equal(await page.getByRole('button',{name:'Download xui-links.txt',exact:true}).isDisabled(),true);
+ await page.getByLabel('Export source',{exact:true}).selectOption('saved_draft');assert.equal(await page.getByRole('button',{name:'Download xui-links.txt',exact:true}).isDisabled(),true);
+ await page.getByRole('button',{name:'Save Binding',exact:true}).click();await page.getByRole('dialog',{name:'Static links export'}).waitFor({state:'hidden'});
+ await writeFile(root+'/browser-proof.json',JSON.stringify({export_posts:exports.length,default_format:'raw',selected_format:'base64',download:download.suggestedFilename(),bytes:bytes.length,same_response_blob:true,decoded_preview_with_final_lf:true,format_source_binding_save_invalidate:true},null,2));
+} finally {await browser.close();}
+`;
+  const path = resolve(root, 'file-browser-proof.mjs');await writeFile(path, script);
+  await command(process.execPath, [path, root, base]);
+  const expected = JSON.parse(await readFile(resolve(root, 'expected.json'), 'utf8'));
+  const result = JSON.parse(await readFile(resolve(root, 'browser-response.json'), 'utf8')).data;
+  await assertFileResult(result, expected);
+  const blob = await readFile(resolve(root, 'browser-subscription.txt'));
+  const decoded = Buffer.from(blob.toString('utf8'), 'base64');
+  await writeFile(resolve(root, 'decoded-for-verification.txt'), decoded); // Verification only; import consumes original Blob.
+  await writeFile(resolve(root, 'artifact-sha256.json'), JSON.stringify({file:'browser-subscription.txt',bytes:blob.length,sha256:createHash('sha256').update(blob).digest('hex'),decoded_bytes:decoded.length,decoded_sha256:createHash('sha256').update(decoded).digest('hex')},null,2));
+  console.log('embedded SPA original Clients dialog -> one Base64 POST/preview/same Blob: PASS');
+}
+function fileV2rayNProgram() { return `using ServiceLib;
+var root=Path.GetFullPath(args[0]);var phase=args[1];Directory.SetCurrentDirectory(root);
+var data=Path.Combine(root,"v2rayn-data");Directory.CreateDirectory(data);
+Environment.SetEnvironmentVariable("XDG_DATA_HOME",data);Environment.SetEnvironmentVariable(Global.LocalAppData,"1");
+if(!AppManager.Instance.InitApp())throw new Exception("original InitApp failed");
+var config=AppManager.Instance.Config;
+if(phase=="import") {
+ if((await AppManager.Instance.ProfileItems(""))!.Count!=0)throw new Exception("consumer database must be new");
+ var text=File.ReadAllText(Path.Combine(root,"browser-subscription.txt"),Encoding.UTF8);
+ var count=await ConfigHandler.AddBatchServers(config,text,"",false);
+ if(count!=2)throw new Exception("original bulk import count: "+count);
+ File.WriteAllText(Path.Combine(root,"v2rayN-import.json"),JsonUtils.Serialize(new {count,input="browser-subscription.txt",input_sha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(text))).ToLowerInvariant(),db=Utils.GetConfigPath("guiNDB.db"),config_directory=Utils.GetConfigPath()}));
+} else if(phase=="generate") {
+ var profiles=(await AppManager.Instance.ProfileItems(""))!;
+ if(profiles.Count!=2||profiles.Any(p=>string.IsNullOrEmpty(p.IndexId))||profiles.Select(p=>p.IndexId).Distinct().Count()!=2)throw new Exception("actual persisted profile count/IDs mismatch");
+ File.WriteAllText(Path.Combine(root,"v2rayN-persisted-profiles.json"),JsonUtils.Serialize(profiles));
+ var node=profiles.Single(p=>p.ConfigType==EConfigType.VLESS);
+ if(node.Password!="33333333-3333-4333-8333-333333333333"||node.Address!="127.0.0.1"||node.Port!=23082||node.GetProtocolExtra().Flow!="xtls-rprx-vision"||node.GetProtocolExtra().VlessEncryption!="none"||node.Sni!="subscription-file-1982.xui.test"||node.Alpn!="http/1.1")throw new Exception("persisted VLESS fields mismatch");
+ var hy=profiles.Single(p=>p.ConfigType==EConfigType.Hysteria2);
+ if(hy.Password!="file:%41:@/?#+ 空格/用户"||hy.GetProtocolExtra().SalamanderPass!="file-psk:%41+ 空格/用户"||hy.Address!="127.0.0.1"||hy.Port!=23182||hy.Alpn!=""||!hy.GetAllowInsecure())throw new Exception("persisted HY2 fields/original conversion mismatch");
+ config.Inbound[0].LocalPort=23482;config.GuiItem.EnableStatistics=false;config.GuiItem.DisplayRealTimeSpeed=false;
+ File.WriteAllText(Path.Combine(root,"v2rayN-local-config.json"),JsonUtils.Serialize(config));
+ var built=await CoreConfigContextBuilder.Build(config,node);if(!built.Success)throw new Exception("original persisted Profile ContextBuilder failed");
+ var generated=new CoreConfigV2rayService(built.Context).GenerateClientConfigContent();if(!generated.Success)throw new Exception(generated.Msg);
+ File.WriteAllText(Path.Combine(root,"v2rayN-config.json"),generated.Data?.ToString()??throw new Exception("empty generated config"));
+} else throw new Exception("unknown proof phase");
+await SQLiteHelper.Instance.DisposeDbConnectionAsync();
+Console.WriteLine("original v2rayN "+phase+" process complete");
+`; }
+async function fileConsumers() {
+  await fileOriginalConsumerReceipt('original-consumer-before.json');
+  const project = resolve(deps, 'v2rayN/v2rayN/SubscriptionFileProofRuntime');await mkdir(project, {recursive:true});
+  await writeFile(resolve(project,'Program.cs'),fileV2rayNProgram());
+  await writeFile(resolve(project,'SubscriptionFileProof.csproj'),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><ProjectReference Include="../ServiceLib/ServiceLib.csproj" /></ItemGroup></Project>');
+  await copyFile(resolve(project,'../ServiceLib/GlobalUsings.cs'),resolve(project,'GlobalUsings.cs'));
+  const dotnet=resolve(deps,'dotnet/dotnet');
+  const env={...process.env,DOTNET_CLI_HOME:resolve(deps,'dotnet-home'),NUGET_PACKAGES:resolve(deps,'nuget'),TMPDIR:resolve(deps,'tmp')};await mkdir(env.TMPDIR,{recursive:true});
+  await command(dotnet,['build',resolve(project,'SubscriptionFileProof.csproj'),'-o',resolve(project,'bin/proof'),'--disable-build-servers','/p:UseSharedCompilation=false'],{env});
+  const dll=resolve(project,'bin/proof/SubscriptionFileProof.dll');
+  await command(dotnet,[dll,root,'import'],{env}); // Original import process must have exited successfully before SQLite verification.
+  const imported=JSON.parse(await readFile(resolve(root,'v2rayN-import.json'),'utf8'));
+  const sqliteProof=`import sqlite3,json,sys,hashlib
+from pathlib import Path
+p=Path(sys.argv[1]);d=json.loads((p/'v2rayN-import.json').read_text())
+with sqlite3.connect('file:'+d['db']+'?mode=ro',uri=True) as db:
+ db.row_factory=sqlite3.Row
+ rows=[dict(r) for r in db.execute('select * from ProfileItem')]
+assert len(rows)==2 and len({r['IndexId'] for r in rows})==2 and all(r['IndexId'] for r in rows)
+config=Path(d['config_directory'])/'guiNConfig.json';config_bytes=config.read_bytes()
+assert isinstance(json.loads(config_bytes),dict)
+(p/'v2rayN-sqlite-readback.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+(p/'v2rayN-persistence.json').write_text(json.dumps({'db':d['db'],'db_bytes':Path(d['db']).stat().st_size,'db_sha256':hashlib.sha256(Path(d['db']).read_bytes()).hexdigest(),'count':len(rows),'config_file':str(config),'config_bytes':len(config_bytes),'config_sha256':hashlib.sha256(config_bytes).hexdigest(),'import_process_exited':True},indent=2))
+`;
+  await command('python3',['-c',sqliteProof,root]);
+  const blob=await readFile(resolve(root,'browser-subscription.txt'));
+  assert.equal(imported.input_sha256,createHash('sha256').update(blob).digest('hex'));assert.equal(imported.count,2);
+  await command(dotnet,[dll,root,'generate'],{env});
+  const expected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));
+  const profiles=JSON.parse(await readFile(resolve(root,'v2rayN-sqlite-readback.json'),'utf8'));
+  const vless=profiles.find(p=>p.Password===expected.vless_uuid),hy=profiles.find(p=>p.Password===expected.hy2_auth);
+  assert.ok(vless&&hy);assert.equal(vless.Port,expected.vless_port);assert.equal(hy.Port,expected.hy2_port);
+  for(const [p,id] of [[vless,'vless-file-1982'],[hy,'hy2-file-1982']]) {assert.equal(p.Address,expected.host);assert.equal(p.Remarks,expected.node_alias+' / '+id);assert.equal(p.Sni,expected.server_name);assert.equal(p.CertSha,expected.pin_sha256);}
+  assert.equal(JSON.parse(hy.ProtoExtra).SalamanderPass,expected.salamander_password);assert.equal(hy.Alpn,'');assert.equal(hy.AllowInsecure,'true');
+  const config=JSON.parse(await readFile(resolve(root,'v2rayN-config.json'),'utf8'));const out=config.outbounds.find(v=>v.tag==='proxy');
+  assert.equal(out.settings.id,expected.vless_uuid);assert.equal(out.settings.address,expected.host);assert.equal(out.settings.port,expected.vless_port);assert.equal(out.settings.flow,expected.vless_flow);assert.equal(out.settings.encryption,'none');
+  assert.equal(out.streamSettings.security,'tls');assert.equal(out.streamSettings.tlsSettings.serverName,expected.server_name);assert.deepEqual(out.streamSettings.tlsSettings.alpn,expected.vless_alpn);assert.equal(out.streamSettings.tlsSettings.pinnedPeerCertSha256,expected.pin_sha256);
+  const {open}=await import('node:fs/promises');const log=await open(resolve(root,'v2rayN-xray.log'),'a',0o600);
+  const xray=spawn(resolve(deps,'xray/xray'),['run','-config',resolve(root,'v2rayN-config.json')],{stdio:['ignore',log.fd,log.fd],env:{...process.env,SSL_CERT_FILE:resolve(root,'proof-ca.crt')}});await log.close();
+  try {
+    await new Promise(r=>setTimeout(r,500));
+    await command('curl',['-fsS','--max-time','15','--noproxy','','--proxy',`socks5h://127.0.0.1:${expected.socks_port}`,expected.marker_url,'-o',resolve(root,'v2rayN-marker.txt')]);
+    assert.equal(await readFile(resolve(root,'v2rayN-marker.txt'),'utf8'),expected.marker);
+  } finally {xray.kill('SIGTERM');await new Promise(r=>xray.exitCode!==null||xray.signalCode!==null?r():xray.once('exit',r));}
+  await writeFile(resolve(root,'consumer-results.json'),JSON.stringify({input:'browser-subscription.txt',input_sha256:imported.input_sha256,original_bulk_count:2,persisted_count:2,vless_index_id:vless.IndexId,generated_from_persisted_profile:true,marker:expected.marker,extra_private_ca:resolve(root,'proof-ca.crt'),hy2_limitations:{trim_auth_psk:true,source_alpn:'h3',persisted_alpn:hy.Alpn,source_insecure:'0',persisted_allow_insecure:hy.AllowInsecure,pin:hy.CertSha}},null,2));
+  await fileOriginalConsumerReceipt('original-consumer-after.json');
+  console.log('complete same Blob -> original AddBatchServers -> real SQLite two Profiles -> persisted VLESS original generator/Xray marker: PASS');
+}
+
+async function fileOriginalConsumerReceipt(filename) {
+  const script = `import tarfile,hashlib,json,sys
+from pathlib import Path
+a=Path(sys.argv[1]);tree=Path(sys.argv[2]);out=Path(sys.argv[3]);files=[]
+with tarfile.open(a) as archive:
+ for m in archive.getmembers():
+  if not m.isfile(): continue
+  rel='/'.join(m.name.split('/')[1:]);original=archive.extractfile(m).read();current=(tree/rel).read_bytes()
+  assert current==original,rel
+  files.append({'path':rel,'sha256':hashlib.sha256(current).hexdigest()})
+out.write_text(json.dumps({'commit':'7d6a967c18c697f28dc6917122ed3a4993fcf336','count':len(files),'all_original_files_unchanged':True,'archive_sha256':hashlib.sha256(a.read_bytes()).hexdigest(),'files':files},indent=2))
+`;
+  await command('python3',['-c',script,resolve(deps,'2dust_v2rayN.tar.gz'),resolve(deps,'v2rayN'),resolve(root,filename)]);
+}
+
+async function filePersistentSourceReceipt() {
+  const script = `import sqlite3,json,sys
+from pathlib import Path
+p=Path(sys.argv[1]);expected=json.loads((p/'expected.json').read_text());result=json.loads((p/'browser-response.json').read_text())['data'];revision=result['rows'][0]['source']['revision_id']
+with sqlite3.connect('file:'+str(p/'controller.db')+'?mode=ro',uri=True) as db:
+ db.row_factory=sqlite3.Row
+ binding=dict(db.execute('select * from node_client_bindings where node_id=? and client_id=?',(expected['node_id'],'subscription-file-client-1982')).fetchone())
+ frozen=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone())
+ task=dict(db.execute('select * from tasks where id=?',(json.loads((p/'push-result.json').read_text())['data']['id'],)).fetchone())
+assert binding['enabled']==1 and json.loads(binding['inbound_ids'])==expected['inbound_ids']
+assert frozen['node_id']==expected['node_id'] and task['status']=='success' and json.loads(task['payload'])['revision_id']==revision
+(p/'persistent-source-readback.json').write_text(json.dumps({'binding':binding,'revision':frozen,'push_task':task},ensure_ascii=False,indent=2))
+`;
+  await command('python3',['-c',script,root]);
 }
