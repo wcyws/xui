@@ -333,6 +333,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
+[#1988 六类保存出站模板](../PM15/workers/outbound-templates.md)由唯一integrating PM15-1988承担正常 `/templates` 全CRUD/独立当前版本快照、显式实例化一个目标保存出站及原控件Save/同库重开Compile。实现及PM独立新p2正常Controller/SQLite/SPA/原Save/新进程重开Compile亲验已通过：真实Node/保存源与target选择、安全metadata/环境、两引用独立映射、Delete确认、token隔离迟到响应/失败保输入，GET Draft可独立初始化/F08失败不回滚须单独披露。Worker单写33产品/任务、PM单写15current/catalog同唯一产品PR，永久PM16 owner不变；本期仅Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard，不扩完整内部VLESS/Relay/入站或全节点模板/NodeClone，不自动Push/身份/账本写。旧#1965和#1986全部accepted边界按未变版本复用。
+
 [#1986 多Client静态ZIP](../PM15/workers/all-clients-export.md)由integrating PM15-1986接通并独立新p2亲验：两真实不同认证Client正常页面同次ZIP标准解出两原native直接固定Xray VLESS/HY2 marker，raw/Base64混包原字节与auth隔离已核。正常Clients原已保存Binding导出dialog可明确加入各Client原请求，临时集合支持替换/移除/清空及一次preview；每Client原facts/完整文件与同次ZIP Blob，Web只解外层Base64。相关输入/身份编辑或Save/Binding Save/解绑删除重读和API沿token使旧结果失效；不新Save/Push或身份来源，原单项能力保持。完整DTO/ZIP/失效、精确单写和Worker材料/PM独立新p2路径只在唯一任务，永久PM16 owner保持。
 
 [#1984 单连接Xray客户端JSON](../PM15/workers/xray-client-json.md)由integrating PM15-1984接通并独立新p2亲验：原Clients导出dialog增加xray_json、恰一个persisted Binding连接及显式本地SOCKS端口，预览完整同次artifact.content并下载原Blob，固定Xray直接运行分别VLESS/HY2 marker。后端只投影同次原受限URI，Web不拼JSON；native leaf pin与已交官方HY2 URI的CA/SNI边界分开。完整字段/例子、最小材料与PM新p2独立亲验只在唯一任务；Worker授权产品/新任务，PM单写current/API/catalog，永久PM16 owner及其他UI缺口保持。
@@ -373,6 +375,7 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 
+- [outbound-templates（#1988六类模板完整冻结；PM15 integrating，C29-F09永久归PM16，实现及PM独立新p2亲验已通过）](../PM15/workers/outbound-templates.md)
 - [all-clients-export（#1986集合/ZIP；PM15 integrating，C29-F15仍归PM16，实现与PM新p2亲验已通过）](../PM15/workers/all-clients-export.md)
 - [subscription-file-import（#1982 整体文件；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/subscription-file-import.md)
 - [vless-transport-links（#1980；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/vless-transport-links.md)

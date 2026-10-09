@@ -1,13 +1,13 @@
 # PM15 当前能力目标与完成边界
 
-本轮 #1986 交正常 Clients 多 Client 静态文件 ZIP：明确加入不同 Client 各自现有持久 Binding 连接，逐项原 F09 一次取得完整原结果/文件，同次预览和 ZIP Blob，解压原文件真实消费。完整集合/DTO/ZIP/文件名/页面失效、精确41路径/catalog字段与三个调用边、Worker可复跑材料及PM独立新p2输入/亲验只在 [all-clients-export](workers/all-clients-export.md)。实现与PM独立新p2亲验已通过：两真实不同认证Client正常页面同次完整ZIP，标准解出原文件的认证/字节隔离及固定Xray两marker已核；精确PR/Issue及Worker收口取#1986，不从checkpoint或创建回执推定终态。
+本轮唯一 #1988 六类保存出站模板产品及PM独立新p2亲验已通过：正常 `/templates` 明确选择保存 source Node/outbound，独立 typed 快照与当前版本 CRUD，同事务显式实例化一个目标保存出站，原表单独立编辑/Save、同DB/key新Controller/新浏览器重开与原Compile/明确路由。完整业务/DTO/原3006 SQL身份/集合事务/秘密与GET边界、Reference、精确单写路径和可运行证明只在 [outbound-templates](workers/outbound-templates.md)。Go六包、REST/page、TypeScript和normal embedded build均退出0；15表逐阶段核CRUD/实例独立、SQL关键失败回滚与非零其他状态保持。精确合并/Role/资源终态取#1988。
 
-原 #1978 source/身份/current限制/HTTP/root/同artifact、#1980 VLESS RAW/WS/gRPC/XHTTP、#1982 raw/Base64整体文件/原AddBatchServers持久两Profile/导入VLESS marker、#1984 native原Blob直接固定Core VLESS/HY2两marker按未改版本复用，不重跑旧完整矩阵、不改原消费者或文件。新F07按输入顺序调用原F09，不直接F01、不共享Node source或原子快照；任一selected blocked/unsupported整ZIP null而保各原诊断，mandatory保cause/零整体结果。内层三格式原字节保持，外层ZIP明确Base64二进制载体，Web只decode一次Blob无第二POST。native leaf pin先于CA/SNI，无pin正常CA/SNI，官方HY2 URI正常CA/SNI加pin保持。
+历史 PR227/229/231/233/235 与五Issue由 #1988 [接续保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)，保head/patch到新成果合并承接；不机械合旧平台或运行旧模型。五字段实体/CRUD及原样3006/create_templates SQL沿本题适配，版本/source/完整typed放原payload。原#1965六类pure/目标引用保留集合/原Patch/原控件消费已交，按未改版本复用。
 
-唯一正式Worker实施27个产品/新任务最大路径，PM单写14个current/catalog路径。PM先提交完整冻结及current，再创建Worker detached取该实际SHA并收其阅读/集成回执；PM管理产品集成/返修/独立亲验、同唯一PR/Issue合并、Worker自然终态/accepted/archive和必要证据稳定迁移及资源回收。冻结与能力checkpoint后继续，不等普通技术逐项审批；整个目标及文档/子链/Git资源闭合才delivered并立即自然final。PM自身clean assigned/唯一branch及原证据留Supervisor。
+完整冻结af4b30c4、route修正版和必要current已由唯一Worker实取实读集成，产品69364ba6/结果1b7d1d0a已集成到PM分支15c7d4e6后亲验。Worker只写33产品/新任务最大路径，PM单写15current/catalog，同唯一产品PR/Issue。PM管理产品合并、Worker自然终态/accepted/archive、旧候选及必要证据稳定迁移/资源回收。能力检查点已沿原链报告；整个能力及文档/子链/Git资源闭合才delivered并立即自然final。PM自身clean assigned/唯一branch及原证据留Supervisor。
 
-新增runtime/input/deps只在本人assigned `.local/all-clients-export/`，复用原normal Controller/SQLite/Push/嵌入SPA runner，PM用自己新literal输入在新p2亲跑，不接受Worker汇总替代。材料缺口交原未accepted Worker补；仅文档变化不重跑未变产品。STATUS全部保全、1498、两历史accepted未确认和两paused Worker不reconcile/重发/调查/唤醒。完整自动推进授权已恢复，历史暂停不约束本题。
+Worker已交最小normal Controller/SQLite/embedded SPA可复跑材料，PM使用19字段全部不同的新p2 input和新DB/key亲跑退出0：source变化不追随、当前模板version更新/删除不改旧实例、一个真实SQL保存失败无partial，原目标控件Save/同库重开Compile和一个明确路由。六类完整typed/上游认证由真实repo/service/root集成断言；normal polling在原无效keyfixture解析处失败尚未网络，不排除snapshot表，不宣称Core运行。新增runtime/input/deps只在各assigned `.local/outbound-templates/`，仅文档变化不重跑产品，旧六协议网络矩阵不重验。
 
-已交 [native JSON](workers/xray-client-json.md)、[整体Base64文件](workers/subscription-file-import.md)、[三transport raw链接](workers/vless-transport-links.md)、[两P0 raw链接](workers/static-links.md)、[六非Relay出站Copy](workers/cross-node-outbound-copy.md)、[两P0入站Copy](workers/cross-node-inbound-copy.md)保持原证明及消费/CA/隔离边界。完整内部VLESS出站编辑、默认Freedom集合、Template/Relay/NodeClone仍未交；本轮集合/ZIP原文件消费已亲验，不扩大这些领域。
+#1978/#1980/#1982/#1984/#1986 raw/transport/Base64/native/ZIP全已交，原文件字节/身份/CA/隔离与指定原consumer证据按未变版本复用，不重验accepted。模板本期仅Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard的单outbound定义与显式实例化；完整内部VLESS/Relay、入站/全节点模板、NodeClone、默认Freedom、Profile、订阅刷新仍未交，无自动Push/身份/Binding/账本写。
 
-自然规划与收口按Zcode PM职责核实际依赖/价值/隔离成本。本题DTO/dispatcher/页面/ZIP原文件消费共享紧密关键链，无独立划算旁包；Supervisor本轮已核四execution/return标签空，#292 Reserve不是依赖，不逐Function索none。后继按当时输入重新判断，不把旧空队列作永久政策。
+STATUS/1498/c002/PM17/历史native等指定保全、两历史accepted未确认与paused Worker保持，不reconcile/重发/调查/唤醒。自然规划/收口按Zcode PM职责核价值/依赖，shared schema/DTO/tx/SPA在同关键链，旧模板候选归本任务承接；无独立划算旁包，不等#292或制造队列。

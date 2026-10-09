@@ -90,8 +90,8 @@
 
 ## 建议起步
 
-1. `C01-F40` — `TemplateRepo.Create(ctx, template)`
-2. `C08-F01` — `CreateTemplate(type, source)`
+1. `C01-F40` — `TemplateRepo.Create(ctx, template)`（本六类模板已接线，见当前状态）
+2. `C08-F01` — `CreateTemplate(ctx, input)`（本六类模板已交，其他模板类型另取范围）
 3. `C24-F01` — `BuildClientEndpoints(ctx, request)`
 
 建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
@@ -113,28 +113,19 @@
 
 ## 当前状态
 
-[#1986 多 Client 静态文件 ZIP](workers/all-clients-export.md)已接通并由PM15-1986在独立新p2亲验通过：两真实不同认证Client同次ZIP标准解出原native，固定Xray分别VLESS/HY2 marker；raw/Base64混包原字节也保持。正常 Clients 明确加入不同 Client 各自现有 Binding 的原连接请求，C24-F07按序逐项原F09一次，返回逐Client完整原结果；全部可导出才有同次完整ZIP，任一blocked/unsupported整包null，mandatory保cause/零整体结果。ZIP entry保原raw/Base64/native字节，页面只解外层Base64为Blob，不重建文件或另POST。
+[#1988 六类保存出站模板](workers/outbound-templates.md)已接通正常 `/templates`：明确保存源建立独立完整 typed 快照，真实 CRUD/当前版本、同事务显式实例化一个目标保存出站，再沿原表单独立 Save、同库新 Controller/新浏览器重开 Compile。PM15-1988 已实读固定产品与可运行入口，独立新 p2 亲跑退出0；原上游认证、v1/v2与旧实例独立、删除保实例、SQL Save失败零结果回滚、显式入站路由和15表非零其他状态保持已核。完整 DTO/3006原SQL/引用集合/秘密与GET边界、Reference和证明只在唯一任务；唯一产品PR/Issue、旧候选及Worker/资源精确终态取#1988。
 
-唯一 PM15-1986负责本能力产品集成/亲验/唯一PR与Issue、唯一正式Worker及资源收口；PM先提交完整冻结与current，Worker取得实际提交后单写27个产品/新任务最大路径，PM单写14个current/catalog路径。完整DTO/文件名/页面失效、精确字段与调用边、最小Worker材料和PM独立新p2输入/亲验只在唯一任务；冻结及能力checkpoint后继续。PM自身clean assigned/唯一branch与原证据留Supervisor，STATUS全部保全保持。
+历史 PR227/229/231/233/235 与 Issue226/228/230/232/234 已由本人实读、[登记 #1988 继承/保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)并关闭旧重复候选，不作为已验收生产能力。五个 head/patch及固定六源码保留到新成果合并承接，owner PM15-1988；五字段 entity/CRUD 与 3006/create_templates 原 SQL 选择性适配，新 typed 当前版本放原 payload，不机械合旧平台，不运行旧模型。
 
-唯一正式WORKER-PM15-1986已实际创建：thread `01a12081-67c3-7463-9b3c-a7b5f8c7d393`、非空首turn `01a12081-6895-7423-8687-5aa85ea5bd0b`，Sol/xhigh、never/full、自有环境及assigned分页持久列表已核，detached `9d8464ac839348cc68ed28d986098bf2fbd13997`。Worker实际取得/实读冻结9d8464ac并将文档8b5ad41f实际集成为5cc3afa0，任务措辞修7e1bba6e；连续产品0c15cdc3/2fd41d15及固定产品新p3材料已交PM，PM集成为9188e3b2/df0fded0并在本人新p2通过。实际启动/源码与PM独立证明在各自本题私有目录和唯一任务；后续文档取版、[唯一PR #1987](https://github.com/wcyws/xui/pull/1987)及Worker验收归档/必要证据迁移与资源终态取[#1986](https://github.com/wcyws/xui/issues/1986)，不从报告推定自然终态。
+[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：完整 typed 保存值、两引用独立明确映射、保目标其他状态/typed悬空引用、一次原Patch事务、原控件独立Save/同DB-key重开Compile及显式目标路由。新模板沿这条真实 provider/consumer 链；只追加一个请求出站，不补Freedom、重排或自动路由，Normalize排序可能改变隐式默认出口。完整内部VLESS/Relay、入站/全节点模板、NodeClone、默认Freedom集合仍未交。
 
-[#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已接通并由PM在独立新p2亲验：正常Clients显式选择一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2 marker。F09一次F01准备，F06调用原F04一次受限URI投影，F08同artifact；一个loopback SOCKS/唯一proxy，无新来源或身份。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；已交官方HY2 URI仍正常CA/SNI加pin，二者边界分开。
+[#1986 多Client静态文件ZIP](workers/all-clients-export.md)及[PR #1987](https://github.com/wcyws/xui/pull/1987)已交并由原PM独立新p2亲验：逐Client完整原F09结果、同次完整ZIP、标准解出原native的VLESS/HY2两marker及认证/原字节隔离。旧[#1984 native](workers/xray-client-json.md)、[#1982 整体Base64](workers/subscription-file-import.md)、[#1980 三transport](workers/vless-transport-links.md)、[#1978 raw](workers/static-links.md)与[#1962 入站Copy](workers/cross-node-inbound-copy.md)按未变版本复用；原source/身份/限制、客户端字段转换、CA/pin与隔离边界保持，不重验/唤醒accepted。精确终态及稳定材料取各原Issue/任务，不复制旧Worker活动流水。
 
-原raw/Base64能力保持：applied取原不可变Frozen的最终认证，saved_draft一次CompileFrozen标未应用；当前Binding/B/A与安全Node观察分层，unknown不造执行、任一已知限制/来源冲突/unsupported不给partial。VLESS支持RAW/WS/gRPC/XHTTP的final参数子集，XHTTP effective extra替换后外层host/path/mode优先，原TrimEx改值拒绝与gRPC本地调优边界不扩。所有格式预览与下载取同次artifact，格式/输入/身份或Binding Save使旧结果失效；导出不初始化/Save/Push/同步。
-
-旧证明按版本复用：[#1978](workers/static-links.md)正常root/原Push/嵌入SPA同Blob经原v2rayN/Xray及官方HY2到两个marker；[#1980](workers/vless-transport-links.md)同Blob三个VLESS transport经固定原v2rayN完整生成/Xray三个marker；[#1982](workers/subscription-file-import.md)完整Blob进入原AddBatchServers、导入自然退出后真实SQLite持久两Profile及其中VLESS原生成/Xray marker。额外私有CA、proot/service bridge隔离与原consumer HY2 TrimEx/清ALPN/pin转换局限保持，失败与成功run分别取原任务，不重跑旧完整矩阵。完整自动推进授权已恢复，历史#1978手动暂停不约束本题。
-
-原native唯一[PR #1985](https://github.com/wcyws/xui/pull/1985)/[Issue #1984](https://github.com/wcyws/xui/issues/1984)及稳定材料保持已交来源；只在有问题时按指定handoff追原证据，不重验/唤醒accepted或把旧PM树回收视作材料丢失。
-
-[#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交：六类完整typed保存值，源非空dependency/dialer分别显式映射目标现存ID，保known typed悬空ID/tag、源local与目标旧配置，一次同库原Patch adapter保存，原控件/独立编辑Save/同DB-key重开/原Compile及显式目标路由闭合。严格四string HTTP/完整typed保值、原目标控件独立Save与同DB-key重开Compile的合同和证明取[任务](workers/cross-node-outbound-copy.md#pm-独立验收与交付)，精确生命周期取#1965。
-
-只追加请求副本，不补默认Freedom、不重排旧出站、不自动路由；现Normalize排序可能改变隐式默认出口。C13-F01本次六类单值能力不实现历史节点默认Freedom集合意图，该缺口由PM05及相应节点集合caller owner后继接续。VLESS/Relay、其他Template/NodeClone不据此称完成；Base64整体文件导入及持久代表VLESS连接由 #1982 补齐，单连接客户端JSON由#1984补齐正常Clients同次原Blob直接固定Core的VLESS/HY2两marker；多Client集合/ZIP由#1986接通并独立新p2亲验原文件消费，完整产品/Role终态取该Issue。
-
-[#1962 已保存两P0入站跨节点Copy](workers/cross-node-inbound-copy.md)已交，原完整typed配置/同库Binding保存及原Compile身份/路由证明按原任务范围复用；旧standalone provider保持，不重验、不恢复accepted。原Copy结果没有获准未完成债；#1984仅补单连接客户端文件，未扩大Copy范围。
+模板快照与实例独立；source/local/保存/Compile/运行分开，显式保存不自动Push或身份/账本写。PM自身clean assigned/唯一branch及原证据留Supervisor，STATUS指定保全保持。PM在自然规划/收口按Zcode核实际价值/依赖：shared DTO/schema/事务/SPA在同关键链，本题承接旧模板候选，不另派旁包或等待#292。
 
 ## 接口与任务证据
 
+- [#1988 唯一六类模板合同与独立亲验](workers/outbound-templates.md)：真实 CRUD/当前快照/同tx显式实例化、正常页面与原表单Save/重开Compile、旧候选承接与可运行材料；实现和PM独立新p2亲验已通过，精确产品/Role/资源终态取#1988。
 - [#1986 唯一集合/ZIP合同与独立亲验路径](workers/all-clients-export.md)：逐项原F09、完整原结果/文件字节、正常Clients临时集合与同次ZIP Blob、两真实不同认证Client及解出原文件消费；实现与PM独立新p2亲验已通过，精确合并/资源终态取#1986。
 - [#1984 唯一native合同与PM亲验路径](workers/xray-client-json.md)：显式本地端口、完整配置例子、受限URI到native映射、pin信任差异及原Blob固定Core两marker；实现及PM独立新p2两marker已通过，精确产品与Role资源终态取原Issue。
 - [#1982 唯一文件导入合同与 PM 亲验路径](workers/subscription-file-import.md)：整份原列表 Base64、同次 Blob/原 AddBatchServers/持久 Profiles/代表 VLESS marker、精确单写范围与消费者原局限；完整实现和PM独立亲验已通过，精确产品/Role/Git终态取#1982。

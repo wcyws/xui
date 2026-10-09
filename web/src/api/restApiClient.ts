@@ -1,3 +1,4 @@
+import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Production same-origin REST client.
@@ -403,6 +404,13 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 }
 
 class RestApiClient implements ApiClient {
+ createTemplate(input: TemplateInput) { return templateRequest('/api/v1/templates', 'POST', isTemplateView, input); }
+ updateTemplate(id: string, input: TemplateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'PATCH', isTemplateView, input); }
+ deleteTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'DELETE', (v): v is TemplateDeleteReport => isObject(v) && v.template_id === id); }
+ getTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'GET', isTemplateView); }
+ listTemplates() { return templateRequest('/api/v1/templates', 'GET', (v): v is TemplateView[] => Array.isArray(v) && v.every(isTemplateView)); }
+ instantiateTemplate(id: string, input: TemplateInstantiateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}/instantiate`, 'POST', (v): v is TemplateInstantiateResult => isObject(v) && v.template_id === id && isQuota(v.template_version) && typeof v.outbound_id === 'string' && isNodeDraft(v.draft) && v.draft.node_id === input.target_node_id, input); }
+
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> {
     return staticExportRequest(input, isAllClientsExportResult, '/api/v1/subscriptions/export/all-clients');
   }
@@ -989,4 +997,22 @@ export function nodeResetResult(task: TaskRecord, nodeId: string): NodeResetResu
       v.received !== null && !isNodeResetReceipt(v.received, nodeId)) return null;
   if (v.outcome === 'completed' && (!isObject(v.received) || v.received.execution !== 'complete' || v.transport_error !== undefined)) return null;
   return v as unknown as NodeResetResult;
+}
+
+function isTemplateView(v: unknown): v is TemplateView {
+ if (!isObject(v) || typeof v.id !== 'string' || typeof v.name !== 'string' || v.type !== 'outbound' || v.schema_version !== 'xui-outbound-template/v1' || !isQuota(v.version) ||
+  !['freedom', 'blackhole', 'socks', 'http', 'hysteria2', 'wireguard'].includes(String(v.protocol)) || !isTimestamp(v.created_at) || !isTimestamp(v.updated_at)) return false;
+ const s = v.source, r = v.references;
+ return isObject(s) && typeof s.node_id === 'string' && typeof s.outbound_id === 'string' && isQuota(s.draft_version) && isTimestamp(s.saved_at) &&
+  isObject(r) && typeof r.dependency_required === 'boolean' && typeof r.dialer_proxy_required === 'boolean' && Array.isArray(v.environment) && v.environment.every(x => isObject(x) && typeof x.name === 'string' && typeof x.value === 'string');
+}
+async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: TemplateInput | TemplateInstantiateInput): Promise<Result<T>> {
+ let response: Response;
+ try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: stringify(input) }) }); }
+ catch { return err('network', 'unreachable', 'Template response is unreachable; operation result is unknown'); }
+ let body: unknown;
+ try { body = parse(await response.text()); } catch { return err('fetch', 'invalid_response', 'Template response is invalid'); }
+ const backend = parseBackendError(body); if (backend) return { ok: false, error: backend };
+ if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data)) return err('fetch', 'invalid_response', 'Template response is invalid');
+ return ok(body.data);
 }
