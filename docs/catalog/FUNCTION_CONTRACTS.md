@@ -2208,7 +2208,7 @@
 | Kind / points | transport / 3 |
 | Responsibility | List masked credentials. |
 | Input | none |
-| Output | SSHCredentialView[] |
+| Output | CredentialView[] |
 | Caller / actor | C02-F01;C29-F02 |
 | Calls | C04-F09;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
@@ -2240,7 +2240,7 @@
 | Kind / points | transport / 3 |
 | Responsibility | Get masked credential. |
 | Input | credential_id |
-| Output | SSHCredentialView |
+| Output | CredentialView |
 | Caller / actor | C02-F01 |
 | Calls | C04-F08;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
@@ -2576,7 +2576,7 @@
 | Kind / points | service / 3 |
 | Responsibility | Read and mask one credential. |
 | Input | credential_id |
-| Output | SSHCredentialView |
+| Output | CredentialView |
 | Caller / actor | C02-F73 |
 | Calls | C01-F58;C04-F05 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
@@ -2592,7 +2592,7 @@
 | Kind / points | service / 3 |
 | Responsibility | List masked credentials. |
 | Input | none |
-| Output | []SSHCredentialView |
+| Output | []CredentialView |
 | Caller / actor | C02-F71 |
 | Calls | C01-F60;C04-F05 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |

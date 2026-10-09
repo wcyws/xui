@@ -252,7 +252,7 @@ Supervisor待交接按下方`defer-handoff`登记，由同一check观察前任�
 
 ## 收口与自动交接
 
-下级完成本人收尾后用delivered返回最终包并自然final。直属管理者按[DELIVERY](DELIVERY.md#空闲等待与唤醒)亲验、完成必要Git合并及子链收口；报告先到时用一次[收尾短等](#收尾短等)。证据写入成功后，正常收口只执行：
+下级完成本人收尾后用delivered返回最终包并自然final。产品由 integrating PM 亲验、合并并收口 Worker；Supervisor 核 PM 的能力证据短包与生命周期，文档由获授权集成者验收合并，均按[DELIVERY](DELIVERY.md#文档与完成责任)各自职责执行；报告先到时用一次[收尾短等](#收尾短等)。证据写入成功后，正常收口只执行：
 
 ```sh
 "$RM" close --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md

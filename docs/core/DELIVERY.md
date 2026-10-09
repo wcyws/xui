@@ -201,6 +201,7 @@ Worker完成合同后以`delivered`和真实final自然结束，PM继续验收�
 - 用户重要表达同轮保全一次并索引；稳定裁决进入对应canonical。STATUS只保存当前控制状态、能力缺口/owner与保全入口；PM current/catalog保存完整有效合同。更新时替换失效状态，不追加逐轮SHA/取版/验收流水。任务保存本次差异和证据入口；日志与历史事实在Issue/PR或archive按需读取，不进入通用启动链。
 - 影响在途行为、权限或接口的文档发布后立即沿原 Role 链通知，依赖工作前实际fetch/read/集成并回执；普通证据追加随交付发布，不打断无关分支。细节只认 [GITHUB同步](GITHUB.md#相关文档的及时同步)。
 - Supervisor在派遣时将本能力必要的全局事实、接口说明与精确catalog字段一并授权integrating PM同产品PR更新，共享文件保持单写者，永久owner不变；独立全局裁决/通用框架变更才另有Supervisor文档任务。产品与生命周期的记录位置只见[GITHUB](GITHUB.md#分支与-pr)。Reviewer整理本次分析及精确owner建议；获明确路径授权才落盘。PM维护领域README/PLAN、tracking、Worker/PR状态与下游；Worker维护任务/Function证据，超权限索引交PM。
+- 每次交付时，交付者在原任务说明本次能力变化所影响的旧结论已替换在哪里、完整合同与必要证据入口，以及超出允许路径而交给 owner 的未解决项。直接管理者在既有验收中核这些实际差异；Supervisor 核全局能力/缺口是否相互一致，并对已知跨 owner 文档问题跟到原任务关闭。发现与本次交付有关的旧约束或假欠账仍在 current，就由责任 owner 同次修正；仅追加成果段或声称“已同步文档”不算文档完成。不新增报告文件、周期审批或全项目重复验收。
 - 普通产品 PR 由 integrating PM 验收/合并，收口 Issue、领域文档、Worker 与其分支/干净工作树；Supervisor管理 PM/Reviewer 结束。文档任务由指定集成者收口，参与总PR仅提交不等于获准合并。具体唯一性与回收见 GITHUB。
 
 ## 空闲、等待与唤醒

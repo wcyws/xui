@@ -35,7 +35,7 @@ Catalog 共修改10个 Function 行的相关字段，删除2条假边、增加1�
 
 PM09 的 provider/read-model 与 polling 混写、Task List与单运行collector旧说明已清理；后续范围与精确证据见[续批报告](REVIEW_2026-09-14_ROUND2_BATCH2.md)。
 
-PM01/03 README 的 Agent config writer/Core/API 同源传递缺口本批只读文字，未完整核对 writer/provider，不判定已解决。PM08/10/16 的40份正文已由续批实际全文复核，通用指令及领域文档发现均已由对应 owner 修正，本次定向核实见续批处理表；本报告原始阅读范围不随续批冒增。未展开源码仍按相关性复核。PM01 新增 agent.health 目标差距说明已保留；本批未重验该运行行为，未改动 catalog/API 产品目标。
+当时未完整核验 PM01/03 的 Agent config writer/Core/API 传递和 health 运行行为；该未核范围不能继续作为当前欠账，后续交付见 [PM03 管理安装](../pm/PM03/workers/bootstrap-managed-node.md)。PM08/10/16 的40份正文由续批全文复核，文档发现经 owner 修正；原始阅读计数不随续批增加，本批未改 catalog/API 产品目标。
 
 ## 验证与索引交接
 

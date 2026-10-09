@@ -82,7 +82,7 @@
 | POST | `/api/v1/tasks/{id}/cancel` | C02-F01领域adapter | C06-F07 | PM00；taskID → cancellation result |
 | POST | `/api/v1/tasks/{id}/retry` | C02-F01领域adapter | C06-F08 | PM00；taskID → new Task; unknown先核对 |
 | GET | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 仅中心B事实；缺身份/策略404 |
-| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式B额度/启用/到期 → saved/policy/sync/sync_error；周期/reset未实现 |
+| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式B额度/启用/到期 → saved/policy/sync/sync_error；本 PATCH 不执行 reset；显式 reset 使用上列独立 POST，自动周期未实现 |
 | GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A事实；缺身份/策略404 |
 | PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode → saved/policy/sync/sync_error |
 | POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |

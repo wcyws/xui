@@ -53,6 +53,8 @@ Role工具属于XUI附属产品，源码及运行资源归项目，不保留外�
 
 ## 当前接管与文档维护
 
+[2026-10-09 本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md)明确暂停产品推进、集中整理文档并核各 Role 文档责任及 Supervisor 全局监管；本轮完成后不自动开启产品周期。当前安排只在 STATUS，执行责任只在 DELIVERY，既有持续推进授权受本轮限制。
+
 用户[2026-10-03 新轮授权](../archive/2026-10-03_USER_AUTOMATIC_RESUME.md)要求最大程度自动推进；普通技术先查参考项目，确实无法确定且涉及架构或必须由用户决定的业务事项才询问。Role 框架在实际工作中自评，观察记入项目 `.local/` 临时文件，不另建常驻审核层。业务删除仍遵循既有确认边界。
 
 未另行限定时持续推进并按 Supervisor route 自动交接；用户明确手动交接时仅约束该轮，不延伸为后续停派规则。用户[2026-10-07 无人值守授权](../archive/2026-10-07_USER_UNATTENDED_CONTINUATION.md)明确后续不值守，实查 Reference 仍无法自主解决且需要用户裁决的停顿点才请求用户；继任承接持续授权。自动推进原文见[本轮接管与自动推进](../archive/2026-09-27_USER_AUTOMATIC_CONTINUATION.md)，历史手动交接原文见[功能优先与职责持续生效](../archive/2026-09-27_USER_FUNCTION_FIRST.md#第八条原文)；账号切换与原对话继续按[DELIVERY](../core/DELIVERY.md#账号切换与原链恢复)区分，最新[三种情形及全链实施授权原文](../archive/2026-10-04_USER_ACCOUNT_MIGRATION.md)为来源；额度中断的历史接管原文见[额度中断接管](../archive/2026-09-28_CREDIT_LIMIT_TAKEOVER.md)；动态指派和完成边界只见STATUS。

@@ -19,12 +19,12 @@
 - 保留 `xnode bootstrap`，保留现有 flags 和 human-readable 输出；这是兼容入口，不改名删除。
 - `bootstrap` 增加 `--node-id`（必填）、`--state-db`（可选）和 `--root`（可选）；缺少 Node ID 必须在任何主机写入前稳定失败，不能再返回“成功但无身份”。
 - 同一 N00-F01 adapter 新增规范入口 `xnode init`；它与 `bootstrap` 使用同一个解析后 config 和同一个 `InitNode`，不得复制编排。
-- `xnode init --json` 是 PM03 `C07-F06` 的稳定 provider seam：`--json` 表示 stdout 输出 `InitResult` JSON；Node ID、路径和既有 installer 参数仍通过 flags 传入，不使用第二套 stdin schema。错误写 stderr、进程非零退出，stdout 不混入 human 文本。
-- `bootstrap --json` 与 `init --json` 都使用同一 JSON printer；不得让两个命令产生两套 schema 或行为。C07-F06 向 `init` 同时传入 Controller-owned Node ID 与已上传的 agent binary path；不得依赖隐式 hostname/ID 或第二套 state initializer。
+- public `xnode init --json` 的本地安装合同：`--json` 表示 stdout 输出 `InitResult` JSON；Node ID、路径和既有 installer 参数仍通过 flags 传入，不使用第二套 stdin schema。错误写 stderr、进程非零退出，stdout 不混入 human 文本。
+- `bootstrap --json` 与 `init --json` 都使用同一 JSON printer；不得让两个命令产生两套 schema 或行为。本地入口显式接收 Node ID 与已有 agent binary path。当前 Controller 下载校验后调用 `bootstrap-managed --json`，完整链见 [PM03 合同](../pm/PM03/workers/bootstrap-managed-node.md)；不能沿用旧上传/init 调用说明。
 
 ## Node ID 与 default meta 冻结
 
-- 权威 Node ID 只能来自 `InitNodeConfig.NodeID`，最终由 PM03 `C07-F06 InitializeNodeState(plan)` 从 Controller Bootstrap plan 传给远端 CLI。Node 端不得生成 UUID、读取 hostname 代替、trim 后静默改值或沿用 Bundle 中的 ID。
+- 权威 Node ID 只能来自 `InitNodeConfig.NodeID`，Controller 管理安装的身份来自冻结 Bootstrap plan，经其独立 CLI adapter 传入同一初始化器。Node 端不得生成 UUID、读取 hostname 代替、trim 后静默改值或沿用 Bundle 中的 ID。
 - 输入必须非空且无首尾空白；合法值逐字节保存。重入时 same exact ID 成功；若 DB 已有不同 `node.id`，必须在任何覆盖前以结构化 identity-conflict 失败。
 - exact metadata vocabulary 是 `node.id`。PM01 state core 提供常量供 installer 使用；PM08 的 `deploy.NodeIDMetaKey` 保持相同值。
 - default meta 的精确最小集合只有一行：`node.id = <exact NodeID>`。

@@ -28,7 +28,7 @@ reference_projects/<owner>__<repository>/
 ## 谁负责什么
 
 - **Supervisor**：核对产品级参考用途、下级调查证据与已有裁决；自身判断涉及实现细节时同样遵循参考优先顺序，按需定向读取或交对应 Role 调查，不代替领域实现和产品终验。
-- **Reviewer**：当多个 PM 共用一个仓库或需要全局判断时，选择仓库和 commit，维护 Manifest。
+- **Reviewer**：当多个 PM 共用一个仓库或需要全局判断时，提出仓库和 commit 建议；取得明确文档集成授权且 Manifest 在允许路径内时才维护，否则交指定集成者落盘。
 - **PM**：围绕本领域的具体问题定向阅读；必要时在本 PM 目录创建 `REFERENCE_NOTES.md`。
 - **Worker**：围绕当前实现实际读取适用源码，PM 指定文件作为起点；不足时按 canonical 顺序补查，不把“未指定”或“已有契约”当免读依据，不遍历整个仓库。
 
@@ -44,7 +44,7 @@ reference_projects/<owner>__<repository>/
 | x-panel | `xeefei/X-Panel` | 加密中转、入口/落地联动、域名、Cloudflare 和证书产品流程 |
 | xray-install | `XTLS/Xray-install` | Xray 版本、安装、升级、systemd、service user 和目录布局 |
 | lego | `go-acme/lego` | ACME、DNS Provider、签发、续签、撤销和错误分类 |
-| acme-sh | `acmesh-official/acme.sh` | 核对现有 N09 adapter 的策略持久化、到期续签、安装与 reload；不作为 Controller HTTPS provider |
+| acme-sh | `acmesh-official/acme.sh` | 已选 Node ACME 适配参考：策略持久化、到期续签、安装与 reload；当前交付范围取 PM12，不作为 Controller HTTPS provider |
 | reinstall | `bin456789/reinstall` | Debian DD/重装、网络、磁盘、引导和重连恢复 |
 | xboard | `cedar2025/Xboard` | 用户指定：跨节点用户流量、节点统计与用户资格分发；不照搬商业套餐或中心 HTTP/WS 拓扑 |
 | 1panel | `1Panel-dev/1Panel` | 用户指定：节点选择与配置应用交互；公开网卡监控不是用户额度账本，Pro 多节点实现不得臆测 |
@@ -67,7 +67,7 @@ reference_projects/<owner>__<repository>/
 | PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui 的常用状态与统计展示 |
 | PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅 |
 | PM11 | Relay | X-Panel 的入口/落地流程；Xray-core 的协议字段 |
-| PM12 | Domain/Certificate | lego 的 ACME/DNS；X-Panel 的产品流程；Node 自治不可删除 |
+| PM12 | Domain/Certificate | 已选 acme.sh 的 Node ACME 适配；lego 作 ACME/DNS 与文件读写对照；X-Panel 产品流程。Node 自治与 Controller 显式 PEM HTTPS 来源分开 |
 | PM13 | System Operations | 默认无外部项目，依据 Debian/Linux 标准行为和 XUI 契约 |
 | PM14 | DD/Restore | reinstall 的 DD/网络/磁盘/引导；Xray-install 的重装后布局 |
 | PM15 | Template/Export | 3x-ui 的链接/导出；Remnawave 的模板/节点/配置关系 |
