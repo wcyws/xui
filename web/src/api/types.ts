@@ -801,3 +801,16 @@ export interface AllClientsExportResult {
   clients: { client_id: string; entry_name: string | null; result: StaticExportResult }[];
   artifact: { filename: 'xui-all-clients.zip'; media_type: 'application/zip'; encoding: 'base64'; content: string } | null;
 }
+
+export interface TemplateSource { node_id: string; outbound_id: string; draft_version: number; saved_at: string }
+export interface TemplateView {
+ id: string; name: string; type: 'outbound'; schema_version: 'xui-outbound-template/v1'; version: number;
+ protocol: 'freedom' | 'blackhole' | 'socks' | 'http' | 'hysteria2' | 'wireguard'; source: TemplateSource;
+ created_at: string; updated_at: string;
+ references: { dependency_required: boolean; dialer_proxy_required: boolean };
+ environment: { name: string; value: string }[];
+}
+export interface TemplateInput { type: 'outbound'; name: string; source_node_id: string; source_outbound_id: string }
+export interface TemplateInstantiateInput { target_node_id: string; tag: string; dependency_outbound_id: string; dialer_proxy_outbound_id: string }
+export interface TemplateInstantiateResult { template_id: string; template_version: number; outbound_id: string; draft: NodeDraft }
+export interface TemplateDeleteReport { template_id: string }

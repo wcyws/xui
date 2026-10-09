@@ -1,5 +1,5 @@
 /**
- * Route table. Dashboard/Nodes/Xray/Clients/Deployments/Tasks/System/NotFound are
+ * Route table. Dashboard/Nodes/Xray/Clients/Templates/Deployments/Tasks/System/NotFound are
  * implemented; the remaining Wave 3-5 pages are reserved placeholder slots.
  */
 
@@ -14,6 +14,7 @@ import {
   PlaceholderPage,
   SystemPage,
   TasksPage,
+  TemplatesPage,
   XrayPage,
 } from './pages';
 
@@ -28,7 +29,7 @@ const router = createBrowserRouter([
       { path: 'xray', element: <XrayPage /> },
       { path: 'clients', element: <ClientsPage /> },
       // Reserved Wave 3-5 slots: reachable but intentionally empty.
-      { path: 'templates', element: <PlaceholderPage title="Templates" wave="Wave 3" /> },
+      { path: 'templates', element: <TemplatesPage /> },
       { path: 'export', element: <PlaceholderPage title="Export" wave="Wave 4" /> },
       { path: 'deployments', element: <DeploymentsPage /> },
       { path: 'tasks', element: <TasksPage /> },

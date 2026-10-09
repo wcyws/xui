@@ -11,3 +11,5 @@ export { PlaceholderPage } from './PlaceholderPage';
 export type { PlaceholderPageProps } from './PlaceholderPage';
 
 export { ClientsPage } from './ClientsPage';
+
+export { TemplatesPage } from './TemplatesPage';

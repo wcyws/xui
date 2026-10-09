@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 45
+	routerRouteCount = 51
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -33,6 +33,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	TemplateService         templatehttp.TemplateService
 	StaticExporter          exporthttp.StaticExporter
 	AllClientsExporter      exporthttp.AllClientsExporter
 	InboundCopier           templatehttp.InboundCopier
@@ -83,6 +84,9 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	for _, route := range []string{"POST /api/v1/templates", "PATCH /api/v1/templates/{id}", "DELETE /api/v1/templates/{id}", "GET /api/v1/templates", "GET /api/v1/templates/{id}", "POST /api/v1/templates/{id}/instantiate"} {
+		api.Handle(route, templatehttp.NewHandler(services.TemplateService))
+	}
 	api.Handle("POST /api/v1/subscriptions/export", exporthttp.NewHandler(services.StaticExporter))
 	api.Handle("POST /api/v1/subscriptions/export/all-clients", exporthttp.NewAllClientsHandler(services.AllClientsExporter))
 	api.Handle("POST /api/v1/nodes/{id}/inbounds/{inbound_id}/copy", templatehttp.NewCopyHandler(services.InboundCopier))

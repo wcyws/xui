@@ -1,3 +1,4 @@
+import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * The swappable data-access boundary for XUI web.
@@ -41,6 +42,13 @@ export interface TaskObserver {
 }
 
 export interface ApiClient {
+ createTemplate(input: TemplateInput): Promise<Result<TemplateView>>;
+ updateTemplate(id: string, input: TemplateInput): Promise<Result<TemplateView>>;
+ deleteTemplate(id: string): Promise<Result<TemplateDeleteReport>>;
+ getTemplate(id: string): Promise<Result<TemplateView>>;
+ listTemplates(): Promise<Result<TemplateView[]>>;
+ instantiateTemplate(id: string, input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>>;
+
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>>;
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>>;
   generateRealityShortID(signal?: AbortSignal): Promise<Result<RealityShortID>>;

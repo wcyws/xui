@@ -1,3 +1,4 @@
+import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Mock implementation of `ApiClient`.
@@ -197,6 +198,13 @@ class MockApiClient implements ApiClient {
 
   listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>> { return unavailableApiClient.listRevisions(nodeId); }
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>> { return unavailableApiClient.restoreDraft(nodeId, revisionId); }
+
+ createTemplate(input: TemplateInput) { return unavailableApiClient.createTemplate(input); }
+ updateTemplate(id: string, input: TemplateInput) { return unavailableApiClient.updateTemplate(id, input); }
+ deleteTemplate(id: string): Promise<Result<TemplateDeleteReport>> { return unavailableApiClient.deleteTemplate(id); }
+ getTemplate(id: string): Promise<Result<TemplateView>> { return unavailableApiClient.getTemplate(id); }
+ listTemplates(): Promise<Result<TemplateView[]>> { return unavailableApiClient.listTemplates(); }
+ instantiateTemplate(id: string, input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailableApiClient.instantiateTemplate(id, input); }
   copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailableApiClient.copyOutbound(sourceNodeId, outboundId, input); }
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailableApiClient.copyInbound(sourceNodeId, inboundId, input); }
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {

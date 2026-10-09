@@ -1,3 +1,4 @@
+import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Honest production default while no real REST provider exists.
@@ -68,6 +69,13 @@ class UnavailableApiClient implements ApiClient {
 
   listRevisions(_nodeId: string): Promise<Result<RevisionSummary[]>> { return unavailable(); }
   restoreDraft(_nodeId: string, _revisionId: string): Promise<Result<NodeDraft>> { return unavailable(); }
+
+ async createTemplate(_input: TemplateInput): Promise<Result<TemplateView>> { return unavailable(); }
+ async updateTemplate(_id: string, _input: TemplateInput): Promise<Result<TemplateView>> { return unavailable(); }
+ async deleteTemplate(_id: string): Promise<Result<TemplateDeleteReport>> { return unavailable(); }
+ async getTemplate(_id: string): Promise<Result<TemplateView>> { return unavailable(); }
+ async listTemplates(): Promise<Result<TemplateView[]>> { return unavailable(); }
+ async instantiateTemplate(_id: string, _input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailable(); }
   async copyOutbound(_sourceNodeId: string, _outboundId: string, _input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailable(); }
   async copyInbound(_sourceNodeId: string, _inboundId: string, _input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailable(); }
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {

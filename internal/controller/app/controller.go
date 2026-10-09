@@ -26,6 +26,7 @@ import (
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	storetemplates "github.com/wcyws/xui/internal/controller/store/templates"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	domaintasks "github.com/wcyws/xui/internal/controller/tasks"
@@ -154,6 +155,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	services := httpapi.Services{
+		TemplateService:         templates.NewService(transactor, draftRepository, storetemplates.NewRepository(deps.DB, transactor)),
 		StaticExporter:          exporter,
 		AllClientsExporter:      exporter,
 		InboundCopier:           templates.NewInboundCopier(transactor, draftRepository, clientRepository),

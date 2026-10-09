@@ -15,7 +15,14 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
 	coremigrations "github.com/wcyws/xui/migrations/controller/core"
+	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
+	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
+	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
+	snapshotmigrations "github.com/wcyws/xui/migrations/controller/snapshots"
+	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
+	trafficmigrations "github.com/wcyws/xui/migrations/controller/traffic"
 	"modernc.org/sqlite"
 )
 
@@ -44,8 +51,8 @@ const (
 	wantClientQuotaName           = "create_client_quota_policies"
 	wantContributionLedgerVersion = 2012
 	wantContributionLedgerName    = "create_client_contribution_ledger"
-	wantAppliedVersion            = 2014
-	wantAppliedName               = "add_node_ssh_trust_endpoint"
+	wantAppliedVersion            = 3006
+	wantAppliedName               = "create_templates"
 )
 
 func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t *testing.T) {
@@ -59,13 +66,13 @@ func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t
 		t.Fatal("RunControllerMigrations() applied no migrations, want persisted draft and node quota migrations")
 	}
 	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
-		t.Fatalf("last applied migration = %#v, want 2013/add_node_applied_revision", got)
+		t.Fatalf("last applied migration = %#v, want 3006/create_templates", got)
 	}
 	if report.CurrentVersion != wantAppliedVersion {
 		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantContributionLedgerVersion)
 	}
 	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
-		t.Fatalf("last migration metadata = %#v, want 2013/add_node_applied_revision", got[len(got)-1])
+		t.Fatalf("last migration metadata = %#v, want 3006/create_templates", got[len(got)-1])
 	}
 	if got := countRows(t, db, "node_snapshots"); got != 0 {
 		t.Fatalf("node_snapshots rows after migration = %d, want 0", got)
@@ -121,13 +128,14 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
 			{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 			{Version: 2013, Name: "add_node_applied_revision"},
+			{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
 			{Version: wantAppliedVersion, Name: wantAppliedName},
 		},
 		CurrentVersion: wantAppliedVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "tasks"}) {
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "tasks", "templates"}) {
 		t.Fatalf("first tables = %#v, want controller tables including node_drafts and node_revisions", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
@@ -150,6 +158,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
 		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 		{Version: 2013, Name: "add_node_applied_revision"},
+		{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
@@ -169,7 +178,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
 	if len(second.Applied) != 0 || second.CurrentVersion != wantAppliedVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 2014", second)
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 3006", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -222,12 +231,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 14 {
-			t.Fatalf("migration report = %#v, want fourteen applied/current 2014", report)
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 15 {
+			t.Fatalf("migration report = %#v, want fifteen applied/current 3006", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=14") || !strings.Contains(output, "current_version=2014") {
+	if !strings.Contains(output, "applied_count=15") || !strings.Contains(output, "current_version=3006") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -317,7 +326,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 			t.Fatal("conflicting metadata error = nil")
 		}
 		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 2014/no applied", report)
+			t.Fatalf("conflicting metadata report = %#v, want current 3006/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -337,6 +346,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: wantClientQuotaVersion, Name: wantClientQuotaName},
 		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 		{Version: 2013, Name: "add_node_applied_revision"},
+		{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
@@ -528,4 +538,45 @@ func countRows(t *testing.T, db *sql.DB, table string) int {
 		t.Fatalf("count %s rows: %v", table, err)
 	}
 	return count
+}
+
+func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "forward.db")
+	db, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	definitions := []storecore.Migration{}
+	for _, d := range [][]storecore.Migration{credentialmigrations.Definitions(), nodemigrations.Definitions(), clientmigrations.Definitions(), taskmigrations.Definitions(), snapshotmigrations.Definitions(), draftmigrations.Definitions(), trafficmigrations.Definitions()} {
+		definitions = append(definitions, d...)
+	}
+	old, err := storecore.NewMigrator(db, definitions).Migrate(ctx)
+	if err != nil || len(old.Applied) != 14 || old.CurrentVersion != 2014 {
+		t.Fatalf("original14 boundary: %#v %v", old, err)
+	}
+	// This is a pre-existing opaque credential row, not a template or instance.
+	_, err = db.Exec(`INSERT INTO ssh_credentials(id,name,kind,username,encrypted_secret,created_at,updated_at) VALUES('old-sentinel','old-name','password','old-user',X'00FF','2026-01-01T00:00:00Z','2026-01-01T00:00:00Z')`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	forward, err := app.RunControllerMigrations(ctx, db)
+	if err != nil || len(forward.Applied) != 1 || forward.Applied[0] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) {
+		t.Fatalf("forward %#v %v", forward, err)
+	}
+	db.Close()
+	db, err = sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	reopened, err := app.RunControllerMigrations(ctx, db)
+	if err != nil || len(reopened.Applied) != 0 || reopened.CurrentVersion != 3006 {
+		t.Fatal("reopen identity differs")
+	}
+	var payload, name, stamp string
+	if err = db.QueryRow(`SELECT hex(encrypted_secret),name,updated_at FROM ssh_credentials WHERE id='old-sentinel'`).Scan(&payload, &name, &stamp); err != nil || payload != "00FF" || name != "old-name" || stamp != "2026-01-01T00:00:00Z" {
+		t.Fatal("old row changed")
+	}
 }
