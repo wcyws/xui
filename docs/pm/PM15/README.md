@@ -117,6 +117,8 @@
 
 唯一 PM15-1986负责本能力产品集成/亲验/唯一PR与Issue、唯一正式Worker及资源收口；PM先提交完整冻结与current，Worker取得实际提交后单写27个产品/新任务最大路径，PM单写14个current/catalog路径。完整DTO/文件名/页面失效、精确字段与调用边、最小Worker材料和PM独立新p2输入/亲验只在唯一任务；冻结及能力checkpoint后继续。PM自身clean assigned/唯一branch与原证据留Supervisor，STATUS全部保全保持。
 
+唯一正式WORKER-PM15-1986已实际创建：thread `01a12081-67c3-7463-9b3c-a7b5f8c7d393`、非空首turn `01a12081-6895-7423-8687-5aa85ea5bd0b`，Sol/xhigh、never/full、自有环境及assigned分页持久列表已核，detached `9d8464ac839348cc68ed28d986098bf2fbd13997`。本人取版/实读回执待原Worker返回；实际创建与核验文件在PM `.local/all-clients-export/worker-{create-request,created-result,start-verified}.json`，唯一产品[PR #1987](https://github.com/wcyws/xui/pull/1987)仍draft。
+
 [#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已接通并由PM在独立新p2亲验：正常Clients显式选择一个persisted Binding连接及本地SOCKS端口→同次完整JSON预览/原Blob→固定Xray26.7.28直接运行，分别VLESS/HY2 marker。F09一次F01准备，F06调用原F04一次受限URI投影，F08同artifact；一个loopback SOCKS/唯一proxy，无新来源或身份。native leaf pin命中先于CA/SNI，无pin正常CA/SNI；已交官方HY2 URI仍正常CA/SNI加pin，二者边界分开。
 
 原raw/Base64能力保持：applied取原不可变Frozen的最终认证，saved_draft一次CompileFrozen标未应用；当前Binding/B/A与安全Node观察分层，unknown不造执行、任一已知限制/来源冲突/unsupported不给partial。VLESS支持RAW/WS/gRPC/XHTTP的final参数子集，XHTTP effective extra替换后外层host/path/mode优先，原TrimEx改值拒绝与gRPC本地调优边界不扩。所有格式预览与下载取同次artifact，格式/输入/身份或Binding Save使旧结果失效；导出不初始化/Save/Push/同步。
