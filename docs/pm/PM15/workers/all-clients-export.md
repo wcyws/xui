@@ -162,22 +162,33 @@ Go/HTTP测试覆盖逐项F09/F01/source读取次数与顺序、三格式原字�
 
 ### 精确文档交回
 
-PM单写14路径的原位措辞/字段缺口在本树 `.local/all-clients-export/pm-document-handoff.md`，双镜像实际字段建议在 `pm-catalog-handoff.json`；任务状态、固定产品证明与PM待亲验分开。C24-F07/F55/F29/root/router从冻结待实施替换为当前实际；F07→F09、F55→F07与F01 actor移除F07已按原授权，永久owner/534条/其他列及调用保持。没有必要集合外扩展或未决技术裁决。PM用本人新p2亲验、最终current/catalog/唯一PR及Issue合并、材料稳定迁移和生命周期资源收口仍由PM完成，Worker不自行accept/merge/archive。
+PM单写14路径的原位措辞/字段缺口在本树 `.local/all-clients-export/pm-document-handoff.md`，双镜像实际字段建议在 `pm-catalog-handoff.json`；任务状态、Worker固定产品证明与PM独立亲验来源分开。C24-F07/F55/F29/root/router从冻结待实施替换为当前实际；F07→F09、F55→F07与F01 actor移除F07已按原授权，永久owner/534条/其他列及调用保持。没有必要集合外扩展或未决技术裁决。PM本人新p2已亲验通过，最终current/catalog发布与实际取版、唯一PR及Issue合并、材料稳定迁移和生命周期资源收口仍由PM完成，Worker不自行accept/merge/archive。
 
-## PM 独立新输入与验收
+## PM 独立新输入与亲验结果
 
-PM自己已写私有 `.local/all-clients-export/pm-input.json`，fixture `pm-private-1986`、Node `zip-pm-node-1986`、SNI `zip-pm-1986.xui.test`；Client `zip-pm-a-1986`/`zip-pm-b-1986`，UUID `66666666-6666-4666-8666-666666666666`/`77777777-7777-4777-8777-777777777777`，各auth/stat不同。PM在**本人assigned**新p2执行同已交runner，先亲读实际diff/producer→consumer、fixture和literal expected，核独立输入不同于Worker，再亲跑：
+PM15-1986 在本人 assigned `/work/xui/.worktrees/pm15-all-clients-export-1986`，以集成产品 `df0fded00b6c0081c0180a4bab1bfcf65491812b`（与 Worker 2fd41d15 的22产品路径逐blob同版）独立实读 producer→consumer/输入/断言后，使用本人新 `pm-private-1986`、Node `zip-pm-node-1986`、SNI `zip-pm-1986.xui.test`，两Client `zip-pm-a-1986`/`zip-pm-b-1986` 和分别独立 UUID/auth/stat，在新 p2 执行已交入口；输入明确不同于Worker，未复用旧输出改名。
 
 ```sh
 node tools/static-links-proof/run.mjs all-clients-deps
 node tools/static-links-proof/run.mjs all-clients-proof .local/all-clients-export/p2 http://127.0.0.1:21986 .local/all-clients-export/pm-input.json
 ```
 
-PM独立核两真实Client/Get/Binding/同SQLite/原Push来源，POST与完整rows/认证/限制/ZIP映射、同次preview/Blob/解压字节、至少一完整原native实际config-test/run/marker；trace原导出stack及HTTP goroutine零写，原poll独立保持。核真实进程退出/端口释放、deps/version/Reference未改和原材料可复跑。Worker缺运行材料/证明前提交**原未accepted Worker**补，不先accept再由PM重写实验室。Worker测试与PM独立运行分开，失败保原输入/cause且标明后继成功，不抹掉失败。
+**以下运行与独立判断属于 PM，不是 Worker 运行。** 明确来源为 PM assigned `.local/all-clients-export/pm-capability-evidence.json`、p2-run.log与p2各原证据。Worker本人本轮只读该PM发布记录、核22产品blob相等和其18个证据文件hash，记录在 Worker assigned `.local/all-clients-export/pm-proof-source.json`；不把PM实读或运行当作本人。PM以原role-mailbox指令 `pm15-1986-independent-proof-result-001` 返回以下实际结果：
+
+| PM 本人亲验结果 | PM assigned `.local/all-clients-export/` 原证据 |
+|---|---|
+| 正常Controller/同SQLite/两真实新Client原Create/Binding/原Push/嵌入SPA，p2-run exit0；Go四包、UI/API定向、typecheck均0 | pm-capability-evidence.json、p2-run.log、p2/proof-head.json、clients-readback.json |
+| 正常原Push Task `6687685a74c1c918c89d49779972f290` succeeded/applied，实际来源revision `9bf9e66466468384c26697181184ac4c`；PM只读SQLite核Frozen.Compiled.JSON/Config、InboundBindings/ClientIdentities、各Client原auth/stat成员映射及当前persisted Binding | p2/push-result.json、persistent-source.json、controller.db；stat仅原source映射，不加入native/ZIP文件 |
+| 初次Preview/Download共一batch POST；Add和Download无POST；browser-proof.batch_posts=2的第二次是显式替换后再次Preview专测identity Save失效；原位替换/移除/清空及完整原facts保真 | p2/browser-proof.json、browser.zip.response.json、browser.zip；pm-capability-evidence.json的browser_posts分列两次 |
+| 真实下载ZIP等于同次外层Base64载体；标准解包两native及raw/Base64混包，entry映射/全部UTF8原字节/认证隔离通过；A原native719bytes SHA256 `7a183bd2b5598f2ca50c55e38ff2d409070a7fe0ccaf6f36ad3ac736d66b6fcd`，B1069bytes SHA256 `0db08235b96ebfa59ea7d4c9da5c71f775420d702962e62b40762835d651cecd` | p2/browser.zip.verify.json、mixed.zip.verify.json、extracted/client-0001及0002/xui-xray-client.json；原native字段不变 |
+| 两完整解出原文件直接固定Xray config-test/run，两个独立marker、前后hash相等、test/run exit0；PID2087175/2087203自然退出，全部TCP/UDP由PM重新bind通过；VLESS额外私有CA、HY2原leafpin边界保持 | p2/native-consumption.json、ports-released.json、versions.json；markers为xui-all-clients-1986-vless及hy2 |
+| 导出stack与HTTP goroutine均0写，原production poll独立4写；实验4次export含no-source、首preview、失效再preview、mixed，不声明整个实验仅一POST | p2/db-trace-summary.json、db-trace.jsonl；不记录rowdata |
+
+产品与约定最小材料的 PM 独立亲验已经完成，最终共享current/catalog发布与Worker实际取版回执、唯一PR/Issue合并及生命周期/资源收口由PM继续。尚未因亲验通过预写accepted/archive/merge。产品不再重测，不占用同题端口；若仍发现约定材料缺项，沿原未accepted Worker补齐，不能交PM重建实验室。
 
 ## 交付、文档与子链收口
 
-当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验及最终共享current/catalog、唯一PR/Issue合并与收口仍待PM完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker完整交回后delivered并立即自然final，PM核自然completed/error、独立亲验及产品合并后才accept/归档Worker。
+当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验已通过，最终共享current/catalog发布与Worker实际取版、唯一PR/Issue合并与收口仍待PM完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker完整交回后delivered并立即自然final，PM核自然completed/error、独立亲验及产品合并后才accept/归档Worker。
 
 必要current/catalog/共享正文与产品同PR原位整理；发布依赖文档实际fetch/read/integrate指定版本并回执，再执行依赖动作。仅文档变更不重跑未变产品测试。PM产品验收/返修/合并、Worker验收/归档/必要证据稳定迁移及worktree资源回收归PM；Supervisor只核本PM能力短包/文档/生命周期。PM clean assigned/唯一branch及本人原证据留Supervisor。
 
