@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-当前唯一 integrating PM15-1988 负责 [#1988 六类保存出站模板](workers/outbound-templates.md)：正常 `/templates` 从明确保存源建立独立快照，真实 CRUD/当前版本、显式实例化一个目标保存出站，再沿原表单 Save、同库重开 Compile。完整 DTO/原 3006 SQL 身份/同 tx 集合规则/秘密隐藏/GET 初始化披露、Reference、33 Worker/15 PM 单写路径和独立新输入证明只在该唯一冻结。本题已完成本人实读与旧候选接续登记，产品尚未交；冻结提交后分配唯一 detached Worker，PM负责独立亲验/同一产品PR和Issue/原候选及子链资源收口，checkpoint不等待普通技术审批。
+当前唯一 integrating PM15-1988 负责 [#1988 六类保存出站模板](workers/outbound-templates.md)：正常 `/templates` 从明确保存源建立独立快照，真实 CRUD/当前版本、显式实例化一个目标保存出站，再沿原表单 Save、同库重开 Compile。完整 DTO/原 3006 SQL 身份/同 tx 集合规则/秘密隐藏/GET 初始化披露、Reference、33 Worker/15 PM 单写路径和独立新输入证明只在该唯一冻结。本题已完成本人实读与旧候选接续登记，完整冻结af4b30c4已推送、唯一Worker已实际启动并取得detached冻结；产品尚未交，PM负责独立亲验/同一产品PR和Issue/原候选及子链资源收口，checkpoint不等待普通技术审批。
 
 历史 PR227/229/231/233/235 与 Issue226/228/230/232/234 已由本人实读、[登记 #1988 继承/保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)并关闭旧重复候选，不作为已验收生产能力。五个 head/patch及固定六源码保留到新成果合并承接，owner PM15-1988；五字段 entity/CRUD 与 3006/create_templates 原 SQL 选择性适配，新 typed 当前版本放原 payload，不机械合旧平台，不运行旧模型。
 

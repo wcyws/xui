@@ -101,6 +101,8 @@ PM05 `BuildNodeIR` 同次生成neutral模型、typed入站/出站及稳定成员
 
 PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立保存用户/绑定/统计身份。
 
+[#1988六类保存出站模板](../pm/PM15/workers/outbound-templates.md)沿同一生成链冻结，产品尚未交：保存source GetTx→独立typed当前snapshot/version→原templates payload，显式同tx读取当前template/target→原C13-F01深副本→copyDraftTx/原Patch只追加一个Outbounds→原SaveTx/version+1。普通模板预览仅安全metadata/命名环境，完整值与原上游认证仍在typed快照；版本变动/删除定义不回写实例。原3006/create_templates SQL身份保持，不新增身份/账本或第二生成来源，不自动Push/路由/Freedom。原GET Draft独立初始化与snapshot/local/saved/Compile/run各有边界，原目标表单继续消费。
+
 Web 表单只有一条保存/生成路径：C29-F04 当前 texts → C29-F05/F06/F07 明确局部编辑 → 原 editGroup/formsEditKey → Save/PATCH typed Document → 同库 CompileFrozen → BuildNodeIR → PM06 renderer/Compiler。编辑保留未改字段、presence 和精确数值；local 文本保真、typed 保存规范化及 renderer 省略/方向过滤是三个边界。Submit 只改 local，Save 才持久，Compile 只读保存内容，应用由显式 Push 完成。Web 不自拼最终 JSON，不保存第二份身份；输入/目标/pending/API 变化沿现失效机制隔离旧结果。
 
 表单、创建、同节点复制的当前范围及完整任务入口见 [STATUS 编辑范围](STATUS.md#配置工作区已经接通的编辑范围)。它们复用上述链，不逐个复制验收流水。关键依赖和方向：

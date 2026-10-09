@@ -244,6 +244,32 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
 
+## 六类保存出站模板 #1988
+
+本题完整冻结见[唯一任务](../pm/PM15/workers/outbound-templates.md)，当前产品尚未交。六API使用正常Controller同DB/TemplateService，type仅 `outbound`、protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、两引用required bool和命名环境；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
+
+POST `/api/v1/templates` 和 PATCH `/api/v1/templates/{id}` 接相同完整四字段：
+
+```json
+{"type":"outbound","name":"HTTP snapshot","source_node_id":"saved-source","source_outbound_id":"http-1"}
+```
+
+四字段均required/non-null string，name/source IDs非空，无trim/ID normalize，type只接受outbound。source明确保存值GetTx，缺行不初始化；Create新template ID/version1，Update在同tx读原当前version、重取明确保存source、形成version+1，保ID/created_at。成功HTTP200 common data=实际TemplateView，坏快照/unsupported不fake成功；不接local/payload/finalJSON或手写auth。
+
+GET `/api/v1/templates` bodyless、无filter/query，200 data为实际ID升序TemplateView[]，空[]；GET `/api/v1/templates/{id}` bodyless，200当前safe view、缺行404。DELETE同路径bodyless，200 data=`{"template_id":"actual-id"}`，缺行404；显式删除仅一模板定义，不回写/删除任何既有实例或关联身份。版本更新和删除后旧实例独立。
+
+POST `/api/v1/templates/{id}/instantiate`：
+
+```json
+{"target_node_id":"saved-target","tag":"new-http","dependency_outbound_id":"","dialer_proxy_outbound_id":""}
+```
+
+四字段均required/non-null string，target/tag非空；两引用源为空则必须空，源非空则各自明确选择target唯一outbound ID，dialer再取唯一非空tag，不猜字符串同对象。一次原caller-owned WithTx读取事务中实际当前template version和已保存target，首空闲outbound-N避开target IDs/typed default/dependency悬空ID，新tag避开现tag及typed in/out DialerProxy，原C13-F01只覆写四值后原copyDraftTx/Patch仅Outbounds追加一个、Version+1/SaveTx/readback。200 data=`{template_id,template_version,outbound_id,draft}`，Draft为实际保存完整原typed值，网页仅成功摘要/原目标链接而不dump秘密。target可为原source节点，实例化不读source。无第二tx/cache/CAS/retry，失败零result/rollback保cause，无partial。
+
+common envelope为200 `{ok:true,request_id,data}` 或失败 `{ok:false,request_id,error:{code,message,...}}`。缺字段/null/unknown或type值不符400 INVALID_ARGUMENT，顶层null按missing，非对象/字段JSON类型/坏JSON400 API_BAD_JSON；缺template/source/target/reference404 NOT_FOUND，歧义/引用条件/协议400 INVALID_ARGUMENT，新tag保留冲突409 CONFLICT，不可用503 UNAVAILABLE，SQL/internal500 INTERNAL_ERROR安全message、原cause与writer error保留但不回显配置。bodyless三个API不调DecodeJSON，bodyful三个沿原single object/1MiB。
+
+正常Templates真实Node/Draft选择与Create/Update/Delete确认/Instantiate按钮，切换source/target/template/API/Reload/Cancel/编辑使旧选择/结果及迟到response按token失效，失败保输入/code/request_id。成功保存实例后给原Xray目标链接，独立原控件local编辑/Save/同库重开Compile，版本更新/删除不改旧实例。GET Draft自身可先F21初始化空version1后F08失败，初始化不rollback；模板命令仅GetTx缺保存行失败，该读行为独立披露，不称template事务副作用。snapshot/local/保存/Compile/运行分开，无自动Push、identity/Binding/账本/applied/Task写、默认Freedom/自动route；Normalize排序可能改变隐式默认出口，用户沿原inbound明确路由。完整内部VLESS/Relay、入站/全节点模板、NodeClone不在本期。
+
 ## Node commands
 
 统一走SSH → xnode → `/run/xui/agent.sock` → 注册handler。PM01拥有公共registry，领域PM拥有参数与副作用；不增加Node HTTP。下面列目标消费函数，具体Go方法签名由领域实施保持同等语义。

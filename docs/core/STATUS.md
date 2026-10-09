@@ -8,7 +8,7 @@
 
 用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取[#1403](https://github.com/wcyws/xui/issues/1403)与消息箱当前事实，历史#1978手动暂停不约束新任务。恢复按明确授权和[WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)，不由文档合并推定。
 
-当前唯一integrating PM15-1988负责[#1988六类保存出站模板](../pm/PM15/workers/outbound-templates.md)：真实CRUD/独立typed当前版本快照、显式同tx保存一个目标出站、正常Templates页面及原表单Save/同库重开Compile。本人实读并在新实现前登记/关闭五旧重复模板候选，原heads/固定源码保留到新交付承接；产品尚未交。PM先提交完整冻结/必要current再创建唯一detached Worker，单写33产品/15current/catalog；独立亲验/同一产品PR与Issue/旧候选及子链资源收口归该PM。普通技术自主冻结，checkpoint不等待新审批，具体完成边界与最小新输入证明取唯一任务。
+当前唯一integrating PM15-1988负责[#1988六类保存出站模板](../pm/PM15/workers/outbound-templates.md)：真实CRUD/独立typed当前版本快照、显式同tx保存一个目标出站、正常Templates页面及原表单Save/同库重开Compile。本人实读并在新实现前登记/关闭五旧重复模板候选，原heads/固定源码保留到新交付承接；产品尚未交。完整冻结af4b30c4/必要current已推送、唯一detached Worker已实际启动并取得该版，单写33产品/15current/catalog；独立亲验/同一产品PR与Issue/旧候选及子链资源收口归该PM。普通技术自主冻结，checkpoint不等待新审批，具体完成边界与最小新输入证明取唯一任务。
 
 原[#1986多Client静态文件ZIP](../pm/PM15/workers/all-clients-export.md)及#1978/#1980/#1982/#1984已全交，原F09完整结果/同次ZIP/标准解出文件、认证/字节隔离、固定原consumer/两marker等证据按未变版本复用。#1965六类pure/引用保留集合/原Patch/控件消费同样保持已交，不重验/唤醒accepted。本题仅六类单outbound模板，不扩大完整内部VLESS/Relay、入站/全节点模板、NodeClone或默认Freedom，不自动Push/身份/账本写。保存/Compile/运行分开，GET初始化独立披露；指定保全及两未确认历史accepted/paused保持。工具事件部署入口见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
