@@ -174,6 +174,53 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 		t.Fatal(r)
 	}
 	limits.Decisions[2].Allowed = true
+	// Change real center policies without changing the safe Node observation.
+	if r = evaluate(); hasReason(r.Rows[0], "center_node_policy_pending_sync") || hasReason(r.Rows[0], "center_client_policy_pending_sync") {
+		t.Fatal("equal policies warned", r)
+	}
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 200, Mode: trafficpolicy.NodeUsageModeMaxInOut})
+	must(err)
+	expires := time.Now().UTC().Add(time.Hour)
+	policy.ExpiresAt = &expires
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	r = evaluate()
+	if r.Artifact == nil || !hasReason(r.Rows[0], "center_node_policy_pending_sync") || !hasReason(r.Rows[0], "center_client_policy_pending_sync") {
+		t.Fatal("known policy differences missing", r)
+	}
+	obs.value.Observation.RuntimeConfirmation.Value.Confirmed = false
+	r = evaluate()
+	if r.Artifact == nil || hasReason(r.Rows[0], "center_node_policy_pending_sync") || hasReason(r.Rows[0], "center_client_policy_pending_sync") {
+		t.Fatal("unknown compared", r)
+	}
+	obs.value.Observation.RuntimeConfirmation.Value.Confirmed = true
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 0, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	r = evaluate()
+	if r.Artifact != nil || !hasReason(r.Rows[0], "center_node_policy_pending_sync") || !hasReason(r.Rows[0], "center_node_quota_zero") {
+		t.Fatal("center A limit hidden by warning", r)
+	}
+	policy.Enabled = false
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	r = evaluate()
+	if r.Artifact != nil || !hasReason(r.Rows[0], "center_client_policy_pending_sync") || !hasReason(r.Rows[0], "center_client_disabled") {
+		t.Fatal("center limit hidden by warning", r)
+	}
+	policy.Enabled = true
+	policy.ExpiresAt = nil
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	limits.ClientEligibilities[0].Eligible = false
+	limits.ClientEligibilities[0].Reason = "disabled"
+	r = evaluate()
+	if r.Artifact != nil || !hasReason(r.Rows[0], "center_client_policy_pending_sync") || !hasReason(r.Rows[0], "runtime_client_ineligible") {
+		t.Fatal("Node limit hidden by center eligibility", r)
+	}
+	limits.ClientEligibilities[0].Eligible = true
+	limits.ClientEligibilities[0].Reason = ""
 	limits.Decisions[0].Allowed = false
 	r = evaluate()
 	if r.Artifact != nil || r.Rows[0].Status != "blocked" {
@@ -271,6 +318,14 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {
 		t.Fatal("mandatory SQL failure hidden", r, e)
 	}
+}
+func hasReason(row ex.Row, code string) bool {
+	for _, reason := range row.Reasons {
+		if reason.Code == code {
+			return true
+		}
+	}
+	return false
 }
 func str(s string) *string { return &s }
 func TestRenderFinalParametersAndRealitySecrets(t *testing.T) {

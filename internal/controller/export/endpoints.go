@@ -193,6 +193,7 @@ func (s *Service) BuildClientEndpoints(ctx context.Context, r ExportRequest) ([]
 		} else {
 			resolveMember(&endpoint, config, frozen, r.ClientID, client)
 			projectRuntime(&endpoint.Row, obs, frozen, r.ClientID)
+			projectPolicyDifferences(&endpoint.Row)
 		}
 		input := traffic.UnavailabilityInput{BindingPresent: row.Binding.Present, BindingEnabled: row.Binding.Enabled, BindingSelected: row.Binding.Selected, ClientEligible: b.Eligible, ClientReason: b.Reason}
 		if a != nil {
@@ -218,6 +219,23 @@ func (s *Service) BuildClientEndpoints(ctx context.Context, r ExportRequest) ([]
 		rows = append(rows, endpoint)
 	}
 	return rows, nil
+}
+
+// Only compare already associated, known facts. Differences are warnings;
+// center limits and observed Node limits retain their independent blocking.
+func projectPolicyDifferences(row *Row) {
+	if row.Runtime.State == "unknown" || row.Runtime.State == "source_mismatch" {
+		return
+	}
+	if center, node := row.CenterA, row.Runtime.NodeA; center != nil && node != nil && (center.QuotaBytes != node.QuotaBytes || center.UsageMode != node.UsageMode) {
+		row.Reasons = append(row.Reasons, Reason{Code: "center_node_policy_pending_sync", Message: "Center Node A policy differs from the observed Node policy; synchronization is pending"})
+	}
+	if center, node := row.CenterB, row.Runtime.ClientB; center.Eligible != nil && node != nil {
+		sameExpiry := center.ExpiresAt == nil && node.ExpiresAt == nil || center.ExpiresAt != nil && node.ExpiresAt != nil && center.ExpiresAt.Equal(*node.ExpiresAt)
+		if *center.Eligible != node.Eligible || center.Reason != node.Reason || !sameExpiry {
+			row.Reasons = append(row.Reasons, Reason{Code: "center_client_policy_pending_sync", Message: "Center Client B eligibility differs from the observed Node eligibility; synchronization is pending"})
+		}
+	}
 }
 func resolveMember(e *PreparedEndpoint, config map[string]any, frozen drafts.FrozenCompilation, clientID string, current clients.GlobalClient) {
 	tag := ""
