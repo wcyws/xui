@@ -227,7 +227,7 @@ STATUS `协作与保全` 段原字节、#1498、c002、PM17 refs/old-stack.bundl
 
 ## Worker 实际取版、实现与可运行结果
 
-Worker 已完成整个六类产品、正常页面和可运行入口，尚未由 PM accepted。产品固定提交 `69364ba60b369b1f661619aad36fcf0a05110f03`（28 个实际产品文件）；本结果正文另提交，PM 对照实际实现更新 current/catalog、独立新输入亲验和产品/Role/资源收口。
+Worker 已完成整个六类产品、正常页面和可运行入口，尚未由 PM accepted。产品固定提交 `69364ba60b369b1f661619aad36fcf0a05110f03`（28 个实际产品文件）；结果正文 `1b7d1d0af4aef898a50f019f4f6a9270c7332d60` 与产品已由 PM 集成并完成独立新输入亲验，事实见下；PM 继续负责 current/catalog 和产品/Role/资源收口。
 
 ### 本人取版与安全配置
 
@@ -248,6 +248,19 @@ Worker 已完成整个六类产品、正常页面和可运行入口，尚未由 
 - `httpapi/templates.Handler.Handle/ServeHTTP` + `BuildRouter` 六真实路由（总45→51），同一 `BuildController` 的 DB/原 transactor/DraftRepo/TemplateRepo/Service。bodyless List/Get/Delete 不 DecodeJSON；其余四字段严格，domain/writer 原 cause 保留。
 - Create/Update 真实边分别源 `DraftRepository.GetTx` + template `CreateTx` / 当前 `GetTx` 后源 `GetTx` + `UpdateTx`；均一 `C01-F02 WithTx`，没有 source GetOrCreate。Instantiate 当前 template `GetTx` → target `GetTx` → 两引用独立明确 target 映射/保留 ID/tag 集合 → 原 `outbound.CreateOutbound`（C13-F01）→ 原 `copyDraftTx`/`PatchDraft`（C10-F02）→ 同 tx SaveTx 一次 Version+1，只 append Outbounds。Get/List 实读，Delete 仅定义。
 - `ApiClient/restApiClient` 同名六方法，沿原 lossless parse/stringify/envelope；unavailable/mock 诚实 unavailable。`TemplatesPage` 使用真实 Node list/Draft GET 与六方法；App `/templates` 实际接入，成功链接原 `XrayPage`，消费原 `OutboundProxyEditor`、`InboundBasicEditor` 的 local/Save/Compile，不改原 provider/renderer。
+
+精确服务 Go 签名取固定 `service.go/instantiate.go`，如下（参数名 `id` 即 templateID）：
+
+```go
+func (s *Service) CreateTemplate(ctx context.Context, input TemplateInput) (TemplateView, error)
+func (s *Service) UpdateTemplate(ctx context.Context, id string, input TemplateInput) (TemplateView, error)
+func (s *Service) DeleteTemplate(ctx context.Context, id string) (DeleteReport, error)
+func (s *Service) ListTemplates(ctx context.Context) ([]TemplateView, error)
+func (s *Service) GetTemplate(ctx context.Context, id string) (TemplateView, error)
+func (s *Service) InstantiateTemplate(ctx context.Context, id string, input InstantiateInput) (InstantiateResult, error)
+```
+
+`ListTemplates(ctx)` 无 filter 参数，内部仍调用 repo `List(ctx, TemplateFilter{})`；`InstantiateTemplate(ctx, templateID, input)` 的 `TargetNodeID` 位于 `InstantiateInput` 内，不另传 target 参数。DTO 原定义 `type InstantiateInput struct{ TargetNodeID, Tag, DependencyOutboundID, DialerProxyOutboundID string }` 保持。PM 单写 current/catalog 对齐实际签名，Worker 不编辑这些路径。
 
 ### 最小 checks 与 fixed 输入证明
 
@@ -294,8 +307,20 @@ node tools/outbound-templates-proof/run.mjs proof --input .local/outbound-templa
 
 固定产品断言独立取原 DB 保存 source 的 `source-http` 全载体，加仅四个明确覆盖值比较新 instance；保存/source version/update/delete/route/new-process Compile 以 PM 输入及逐阶段 all SQLite tables 实际值比较。Create/Update/Delete 只 templates；instantiate 仅 target Draft/version/time；原 source/target Save 仅对应 Draft；其余 rows、metadata、source、identity、账本/history/applied/Task 不变，不排除 node_snapshots。Compile 原输出明确断言 v2 endpoint、原认证、显式 route 与 unsaved 值未进入，不靠 Worker PASS 或新模板 helper 复制预期。
 
+### PM 独立 p2 亲验实际结果与本次读取回执
+
+PM 已完整读固定产品 `69364ba60b369b1f661619aad36fcf0a05110f03` / 结果 `1b7d1d0af4aef898a50f019f4f6a9270c7332d60`，分别集成为 `e3dbe95bfc54ec70880537efa8cc34c6d4fb3acb` / `15c7d4e612207df97329b5a5d112a360c532f3bb`，由 PM 本人用19字段全部异于 Worker 的新 literal p2、私有新 DB/key/端口/run-dir 运行正常 Controller/SQLite/embedded SPA，退出 0。Go 六包、REST/page、build 后串行 TypeScript、normal production build 全部 0；原产品无返修项。此项是 PM 亲跑事实，Worker 本次只实际读取其直接证据摘要，没有亲跑或重跑 PM 输入。
+
+PM evidence 根为 `/work/xui/.worktrees/pm15-outbound-templates-1988/.local/outbound-templates/pm-p2/`：`pm-capability-evidence.json` 与 `run/{expected.json,http.json,00-prepared.db.json..10-reopened-compiled.db.json,compiled.json,proof.json,last-page.png}`。摘要实读 bytes=1963、SHA256=`74203bd9a5496214de0e960ed1c0c018f3d70efa8afe0a74b5474e8b1b23838d`，`checked_at=2026-10-09T13:54:47.490612+00:00`，`fixed_integrated_head=15c7d4e612207df97329b5a5d112a360c532f3bb`。PM input SHA256=`9072439a2a97a19fa1eee9ba58f25dd3cee5aaf4aa2f306fdf51cf419848a6b1`，normal embedded binary SHA256=`d7a656f19b16bbd90de288afa175a26970f705cb21fdfeec6f465d28745c87a9`，实际 template=`c135474d6ef9ae68a2727eeb2ff81612`，新 `outbound-1` / `outbound-2`。
+
+原意图映射 tracked19字段及原 fixture `source-http`：`port_v1=32621`、source V2 `port_v2=32622`、target 原 local Save `local_port=32623`、仅 local `unsaved_port=32624`；source V2 与 target local 仅分别改 port，原认证沿两份 snapshot 保值。秘密、私有 input/key、原 payload 不贴正文。
+
+PM 实核全部15 SQLite tables（含 node_snapshots）逐阶段比较、独立原 saved carrier equal、完整 typed/原认证保留、Update/Delete 仅当前定义变化、SQL500 zero data/rollback、原 Save、新 Controller+browser 同 DB/key Compile 和明确 route、unsaved 排除，以及非零 identity/Binding/A-B/history/applied/Task 保持。正常 polling 是 `SSH_AUTH ssh: no key found` 在网络前失败，node_snapshots 仍纳入比较；无 Core 执行/部署/accepted 网络重验，与原证明边界一致。
+
+`pm15-1988-final-doc-001` 本次只授权该任务文件收口：Worker 完整重读实际 HEAD `1b7d1d0af4aef898a50f019f4f6a9270c7332d60` 的本任务正文、固定服务签名/DTO，以及上述 capability-evidence 全摘要，原位补此结果、task-only 提交交回。原 thread 最新已自然完成 turn 为 `01a120cc-d25c-7552-a89d-aa80bb90b507`（completed/error=null）；本次原 thread 续跑 turn `01a120f4-fe4b-7303-aa7b-7b8325c2cd49` 读取时 inProgress/error=null，`gpt-6.1-sol/high`，不预写本次尚未发生的 completed。当前仍未 PM accepted；产品 PR/merge、Worker accepted/archive 与证据/旧候选资源收口仍由 PM 负责。
+
 ### 证明边界与剩余单写者
 
 正常 polling 未禁用：原 fixture 用原加密 codec 的不可解析 SSH private-key 数据，真实 polling 在认证解析处失败、尚未网络连接，本次 all-table 比较无 snapshot 写；这仅让本题可控保存/Compile 证明免于环境网络变动，不宣称观察成功或模板运行成功。不执行 Core、部署文件或旧六协议网络矩阵。source/template/浏览器 local/保存/Compile/run 分别明确；`GET Draft` 独立初始化与后续 F08 失败不回滚的原边界已在页上披露，Create/Update/Instantiate 缺保存行用 GetTx 失败，不借此声称撤销独立 GET 初始化。
 
-无 scope 外必要写路径、无业务源码/fallback/兼容删除；仅撤换原 Templates 占位页面接入点，授权 DELETE 仅定义。指定保全、两个 accepted 未确认流水与 paused Workers 未操作。Worker 完整交付后自然 final；PM 单写 current/catalog，独立亲跑新 p2、唯一产品 PR/Issue 接受/合并/归档及证据/旧候选资源收口。普通技术没有待审批项，本结果不自行验收或预写 PM 终态。
+无 scope 外必要写路径、无业务源码/fallback/兼容删除；仅撤换原 Templates 占位页面接入点，授权 DELETE 仅定义。指定保全、两个 accepted 未确认流水与 paused Workers 未操作。Worker 补齐本次交付正文后自然 final；PM 已独立亲跑新 p2，继续单写 current/catalog，并负责唯一产品 PR/Issue 接受/合并/归档及证据/旧候选资源收口。普通技术没有待审批项，本结果不自行验收或预写 PM 终态。
