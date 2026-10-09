@@ -192,7 +192,7 @@ node tools/static-links-proof/run.mjs all-clients-proof .local/all-clients-expor
 
 ## 交付、文档与子链收口
 
-当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验已通过，最终共享current/catalog发布与Worker实际取版/实读/同blob集成已完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker在本次最终版本完整交回后新delivered并立即自然final。当前fresh Issue #1986仍OPEN，唯一PR #1987仍OPEN/draft、mergedAt=null（原读取在本树 `.local/all-clients-export/{issue-final-current.json,pr-final-current.json}`）；不预写merge/accepted/archive。PM核最新交付与自然completed/error、完成产品合并及必要证据稳定迁移/资源收口后按原链验收归档。
+当前状态：产品、可复跑材料、本人实读/启动回执与固定产品新p3集合/ZIP/原文件消费/只读trace/退出证明已由唯一Worker完成；PM本人新输入p2独立亲验已通过，最终共享current/catalog发布与Worker实际取版/实读/同blob集成已完成。首个真实HTTP/root/页面集成及能力checkpoint已交，未作为审批等待；旧native/raw/Base64矩阵未重验。Worker在本次最终版本完整交回后新delivered并立即自然final。Worker本次交回时读到 Issue #1986为OPEN、唯一PR #1987为OPEN/draft、mergedAt=null（该时间点原读取在Worker本树 `.local/all-clients-export/{issue-final-current.json,pr-final-current.json}`）；不预写merge/accepted/archive。PM核最新交付与自然completed/error，独立验收及产品合并满足后按原链accept/归档；必要证据稳定迁移与hash映射先于物理worktree回收。产品、Role与资源最终事实只取[#1986](https://github.com/wcyws/xui/issues/1986)，上述Worker交回时点不作为后续live状态。
 
 必要current/catalog/共享正文与产品同PR原位整理；发布依赖文档实际fetch/read/integrate指定版本并回执，再执行依赖动作。仅文档变更不重跑未变产品测试。PM产品验收/返修/合并、Worker验收/归档/必要证据稳定迁移及worktree资源回收归PM；Supervisor只核本PM能力短包/文档/生命周期。PM clean assigned/唯一branch及本人原证据留Supervisor。
 
