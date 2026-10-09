@@ -161,7 +161,35 @@ Worker扩runner：新私有Node root、同产品xnode/xnode-agent及pinned官方
 
 ## Worker实施证据
 
-冻结时尚未创建；由唯一Worker在本节记录实际实现/Reference阅读/运行命令与结果，保持上方合同。PM验收接回writer后补独立运行与完整适用正文入口，精确PR/Git/Worker生命周期在原Issue。
+Worker完成本授权实现与可运行材料，**尚待PM独立亲验，不称product complete**。固定代码/runner提交 `d1871bfd29b08bdb2da362e10b3ede2229ea4a5f`；实际取版基线97914b1c，fetch后集成PM文档c1841ca5为本detached `8372210431000646e6a8664a0ed6cb6a941623a8`，后者无需PM重复cherry-pick。仅27精确授权代码路径及本节证据，无新branch/PR/Issue/agent、current/catalog改写、schema/compiler/Node业务改动或业务删除。
+
+本人已沿assigned唯一链读适用合同及真实repo/CompileFrozen/ParseNodeSnapshot/SSH/root入口。只读Reference实际HEAD为Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。定向实读Xray vless/hysteria、transport_security/finalmask、TLS pin/ALPN、hysteria h3、Salamander密码/packetSize；3x-ui inbound-link common/VLESS374–483、HY2776–850、resolveAddr1339–1419。采用分支定位，拒绝猜host/SNI/publicKey、GECKO泛映射和userinfo改写。原在线snapshot VLESSFmt SHA256 `db41efd8d68c975697053a0583e4841d91e8f191c6f15d3bebd5b4de5986f636`、官方client.go SHA256 `c154495caffc593e6878dfa2b372d8475b8714bd962ee13e75ec01b4c30fee41`与原facts相等；实际原VLESSFmt.Resolve/Profile/CoreConfigV2rayService/V2rayOutbound及官方fillTLSConfig360–425/parseURI→Config517–655读取，完整ServiceLib原AppManager.InitApp/ContextBuilder/生成链被下述真实调用。定向文件哈希留本树 `.local/static-links-1978/worker-reference-hashes.json`；不复刻全局比较、不冒用Reviewer阅读或产品成功。
+
+实现为原provider分离只读→最终Compiled成员→URI安全投影：applied短Tx原GetTx后原GetRevision，saved一次原CompileFrozen；观察同共享SSH固定snapshot并原parser；纯ExplainUnavailable、薄HTTP/root44routes、真实REST/Clients dialog和同次Blob。中心与Node A/B分开；选中Inbound组决策、身份变化、source_mismatch及unknown保真；任何selected失败无partial。TLS pin和REALITY派生仅公开所需字段，错误保cause；既有lossless-json保int64，token防迟到及切换/Save失效。mock/unavailable明确新method unavailable。
+
+从本assigned树复跑（Linux已有Go `/usr/local/go/bin/go`、Node/npm、Python3、curl/tar/unzip/make/pkg-config/libtalloc-dev及 `/usr/bin/google-chrome`；依赖均放本树ignored，无认证复制）：
+
+```sh
+export PATH=/usr/local/go/bin:$PATH
+npm --prefix web ci
+node tools/static-links-proof/run.mjs deps
+node tools/static-links-proof/run.mjs test-ui
+go test ./internal/controller/export ./internal/controller/drafts ./internal/controller/telemetry ./internal/controller/traffic ./internal/controller/httpapi/export ./internal/controller/httpapi ./internal/controller/app -run 'Test(Static|RenderFinal|HY2Unsupported|ReadAppliedExport|ReadNodeObservation|ExplainUnavailable|BuildRouter|BuildController$)' -count=1
+node tools/static-links-proof/run.mjs proof .local/static-links-1978/NEW_PM_FIXTURE
+```
+
+NEW_PM_FIXTURE及其`-identity`必须不存在，使用冻结端口。deps已实际执行通过；下载原固定commit v2rayN7.25.4/官方HY2 app/v2.13.0，Xray官方zip校SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，私有SDK10.0.401、playwright1.64.0、Chrome实版154.0.8037.97；版本表在deps/versions.json。proof自行正常Vite/TS build→嵌入SPA→构建原Controller/CLI/Agent、14migrations新库并执行原正常Push，不手填applied。私有Gooverlay只给原Controller main加HTTP边界和SQLite真实PreUpdateHook表/op/栈探针，原root/生产poll保留，无行数据/credential。正常无overlay executable也完成构建。
+
+固定head新运行2026-10-09 UTC06:15:53–06:16:33，runner退出0；每fixture proof-head.json记录上述head且tracked_status空。完整材料位于本assigned `.local/static-links-1978/fixed-d1871bfd/`和`fixed-d1871bfd-identity/`，总日志`fixed-d1871bfd.log`；必要测试7包及component通过在`fixed-d1871bfd-tests.log`/`fixed-d1871bfd-ui.log`。Vite137modules及原ServiceLib构建0warnings/0errors均通过。具体证据：
+
+- 主fixture正常Push Task `b5fe7a923e67daee6704dc07283dd7f2` succeeded；原Revision `834788d03674e01e04d73c1524a3e00a`、DraftVersion3。真实SSH/SFTP/CLI/UDS/Agent/Node同库在transport.jsonl、push-accepted/result、Controller/Agent/service日志。prepared-core仅准备不是运行。
+- 真嵌入SPA `/clients`现存Client/Node/持久Binding→默认applied两行preview→browser-links.txt **645 UTF8bytes**，SHA256 `a03844bdecf5ac16140ee4856e1f34b747d875b4e63dc6ff618306d2a8cc09e5`；逐字等browser-response artifact/两preview行+末尾LF、无BOM，下载总export POST1。port/source变更及真实Save Binding使旧artifact失效；重选/身份Save/BindingSave/Client/Node/迟到隔离另由现有ViteSSR/renderer定向测试。两个row真实runtime observed_allow，A/B/revision/core/version关联均在browser-response.json。
+- 同一browser-links.txt第一行经原v2rayN7.25.4 VLESSFmt.Resolve→原CoreConfigV2rayService.GenerateClientConfigContent，消费UUID/explicit127.0.0.1:23078/vision/TLS/SNI/pin/ALPN后pinnedXray26.7.28真client SOCKS→literalmarker，文件v2rayN-profile/config/marker及日志。第二行作为原官方HY2 Config的Server→parseURI→Config→client.NewClient真TCP→相同marker；hysteria-consumed/marker及总日志核完整auth/%41/Unicode和PSK首尾空格。两marker文件恰`xui-static-links-proof-1978`。HY2额外信任本fixture私有CA，insecure=false且pin/正常SNI验证；URI自身不建立自签名信任。
+- db-trace.jsonl真实export begin/end5请求，**导出调用栈写0**；生产poll独立写2，表client_contribution_watermarks/client_traffic_usage，总写11（原Push/真实Save/身份修改另列栈），summary不把静默DB当证明。独立identity fixture4请求导出栈0写；其初始原poll实际执行但新空traffic无账本写，不伪造poll写。
+- 主fixture原PATCH新UUID/HY2、不Push，applied200旧auth+changed=true/Version3；saved500原CompileFrozen managedcredential-array invariant拒绝，identity两响应原status/envelope完整留存。按PM identity-fixture-001，独立新fixture只不固定认证inbounds数组，仍原repo/同库/正常Push Task `bf63cbbae65b9d063512f55a5b8fd3fe` succeeded；修改身份前后Version3，applied200保旧auth，saved200新UUID2222…/`changed:%41+ 用户`且revision=null/unapplied，未声称旧Node连接新auth。无编译器/认证清除或成功伪造。
+- 真实repo定向Go覆盖缺source/缺修订、可解码但Compile失败、SQL/解码cause、currentClient/Node真缺、Bindingdisabled/unassigned、Bfalse、unknown/confirmedfalse/缺selectedgroup/source_mismatch及NodeAfalse不被中心覆盖。错Node修订用repository seam失败注入；测试内CreateRevision/SetApplied仅source fixture，非运行应用证明。REALITY从原CompileFrozen source取得/标准X25519派生，另测shortID/SNI/minmax和私钥不出response；decryption非none、GECKO正packetSize、customALPN/多mask/额外setting/nonemptyQUIC给精准unsupported及全部无partial，不扩客户端矩阵。
+
+环境限制准确保留：host namespace/mount受限，使用固定proot commit25dc6a3隔离canonical Agent config/unit、私有原SSH/SFTP/同owner和native服务命令桥操控实际Core/loaded argv/proc/API；GODEBUG asyncpreemptoff=1是harness环境修复。不是宿主systemd/Bootstrap验收。pinnedXrayFreedom默认阻止私网marker，原fixture RawPatch仅允许127.0.0.1 TCP23378自有marker；原端口23077→23078/flow及literal认证/PSK保持，没有改生产默认出口。早期客户端marker超时和REST lossless端口校验遗漏已定位修复；固定head新运行全部通过，不把早期失败写成功。PM自己的独立trace与新fixture仍由PM亲跑，产品验收/合并/close不属于Worker完成声明。
 
 ## PM独立验收与交付
 
