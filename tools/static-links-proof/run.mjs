@@ -6,16 +6,18 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const [mode, rootArgument, baseArgument] = process.argv.slice(2);
+const nativeProof = mode?.startsWith('native-') ?? false;
 const fileProof = mode?.startsWith('file-') ?? false;
 const transportProof = mode?.startsWith('transport-') ?? false;
-const base = baseArgument ?? (fileProof ? 'http://127.0.0.1:21982' : transportProof ? 'http://127.0.0.1:21980' : 'http://127.0.0.1:21978');
-const root = resolve(rootArgument ?? (fileProof ? '.local/subscription-file-import/proof' : transportProof ? '.local/vless-transport-links-1980/proof' : '.local/static-links-1978/proof'));
+const base = baseArgument ?? (nativeProof ? 'http://127.0.0.1:21984' : fileProof ? 'http://127.0.0.1:21982' : transportProof ? 'http://127.0.0.1:21980' : 'http://127.0.0.1:21978');
+const root = resolve(rootArgument ?? (nativeProof ? '.local/xray-client-json/p1' : fileProof ? '.local/subscription-file-import/proof' : transportProof ? '.local/vless-transport-links-1980/proof' : '.local/static-links-1978/proof'));
+if (nativeProof) assert.ok(root.startsWith(resolve('.local/xray-client-json') + '/'), 'native materials must stay in this task directory');
 if (fileProof) assert.ok(root.startsWith(resolve('.local/subscription-file-import') + '/'), 'file materials must stay in this task directory');
 if (transportProof) assert.ok(root.startsWith(resolve('.local/vless-transport-links-1980') + '/'), 'transport materials must stay in this task directory');
-const deps = resolve(fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
-const nodeID = fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
-const apiPort = fileProof ? 23282 : transportProof ? 23380 : 23278;
-const markerPort = fileProof ? 23382 : transportProof ? 23480 : 23378;
+const deps = resolve(nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
+const nodeID = nativeProof ? 'xray-client-node-1984' : fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
+const apiPort = nativeProof ? 23284 : fileProof ? 23282 : transportProof ? 23380 : 23278;
+const markerPort = nativeProof ? 23384 : fileProof ? 23382 : transportProof ? 23480 : 23378;
 
 // Private build overlay adds observation only; production main, root and poll
 // are otherwise preserved. No SQL values or credentials enter this trace.
@@ -47,6 +49,10 @@ const browserScript = "import { chromium } from '../deps/browser/node_modules/pl
 const v2rayNProgram = "using ServiceLib;\nvar root=Path.GetFullPath(args[0]);\nDirectory.SetCurrentDirectory(root);\nvar data=Path.Combine(root,\"v2rayn-data\");Directory.CreateDirectory(data);\nEnvironment.SetEnvironmentVariable(\"XDG_DATA_HOME\",data);\nEnvironment.SetEnvironmentVariable(Global.LocalAppData,\"1\");\nvar uri=File.ReadAllLines(Path.Combine(root,\"browser-links.txt\"))[0];\nvar node=VLESSFmt.Resolve(uri,out var message) ?? throw new Exception(message);\nif(node.Password!=\"11111111-1111-4111-8111-111111111111\"||node.Address!=\"127.0.0.1\"||node.Port!=23078||node.GetProtocolExtra().Flow!=\"xtls-rprx-vision\"||node.StreamSecurity!=\"tls\"||node.Sni!=\"static-links-1978.xui.test\"||node.Alpn!=\"http/1.1\"||node.CertSha==\"\") throw new Exception(\"literal consumed profile mismatch\");\nnode.IndexId=\"static-proof\";\nif(!AppManager.Instance.InitApp())throw new Exception(\"InitApp failed\");\nvar config=AppManager.Instance.Config;\nconfig.Inbound[0].LocalPort=23478;\nconfig.GuiItem.EnableStatistics=false;\nconfig.GuiItem.DisplayRealTimeSpeed=false;\nvar built=await CoreConfigContextBuilder.Build(config,node);\nif(!built.Success)throw new Exception(\"CoreConfigContextBuilder failed\");\nvar generated=new CoreConfigV2rayService(built.Context).GenerateClientConfigContent();\nif(!generated.Success)throw new Exception(generated.Msg);\nvar text=generated.Data?.ToString()??throw new Exception(\"empty generated config\");\nFile.WriteAllText(Path.Combine(root,\"v2rayN-config.json\"),text);\nFile.WriteAllText(Path.Combine(root,\"v2rayN-profile.json\"),JsonUtils.Serialize(node));\nConsole.WriteLine(\"pinned v2rayN VLESSFmt.Resolve -> InitApp/real Config -> CoreConfigContextBuilder.Build -> GenerateClientConfigContent: PASS\");\n";
 const hysteriaTest = "package cmd\nimport (\n \"context\"\n \"encoding/json\"\n \"io\"\n \"net\"\n \"net/http\"\n \"os\"\n \"path/filepath\"\n \"strings\"\n \"testing\"\n \"time\"\n \"github.com/apernet/hysteria/core/v2/client\"\n)\nfunc TestStaticProof1978(t *testing.T) {\n root:=os.Getenv(\"STATIC_PROOF_ROOT\");if root==\"\" {t.Fatal(\"STATIC_PROOF_ROOT required\")}\n data,err:=os.ReadFile(filepath.Join(root,\"browser-links.txt\"));if err!=nil{t.Fatal(err)}\n lines:=strings.Split(strings.TrimSuffix(string(data),\"\\n\"),\"\\n\")\n c:=clientConfig{Server:lines[1],TLS:clientConfigTLS{CA:filepath.Join(root,\"proof-ca.crt\")}}\n cfg,err:=c.Config();if err!=nil{t.Fatal(err)}\n if c.Auth!=\"proof:%41:@/?#+ 空格/用户\"||c.Obfs.Salamander.Password!=\" psk:%41+ 空格/用户 \"||c.Server!=\"127.0.0.1:23178\"||c.TLS.SNI!=\"static-links-1978.xui.test\"||c.TLS.Insecure||c.TLS.PinSHA256==\"\" {t.Fatal(\"literal consumed HY2 fields mismatch\")}\n b,_:=json.Marshal(map[string]any{\"auth\":c.Auth,\"password\":c.Obfs.Salamander.Password,\"server\":c.Server,\"sni\":c.TLS.SNI,\"insecure\":c.TLS.Insecure,\"pin\":c.TLS.PinSHA256,\"obfs\":c.Obfs.Type,\"extra_ca\":c.TLS.CA});os.WriteFile(filepath.Join(root,\"hysteria-consumed.json\"),b,0600)\n hy,_,err:=client.NewClient(cfg);if err!=nil{t.Fatal(err)};defer hy.Close()\n httpc:=http.Client{Timeout:10*time.Second,Transport:&http.Transport{DialContext:func(_ context.Context,_,address string)(net.Conn,error){return hy.TCP(address)}}}\n response,err:=httpc.Get(\"http://127.0.0.1:23378/marker\");if err!=nil{t.Fatal(err)};defer response.Body.Close();marker,err:=io.ReadAll(response.Body);if err!=nil||string(marker)!=\"xui-static-links-proof-1978\"{t.Fatal(\"marker mismatch\",err)}\n os.WriteFile(filepath.Join(root,\"hysteria-marker.txt\"),marker,0600)\n t.Log(\"official server URI -> Config -> client.NewClient -> real marker PASS; extra private CA trust disclosed\")\n}\n";
 
+if (mode === 'native-deps') { await nativeDependencies(); process.exit(0); }
+if (mode === 'native-test-ui') { await testUI(); process.exit(0); }
+if (mode === 'native-proof') { await serve(); }
+if (mode === 'native-prepare') { await command('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', 'native-prepare', root]); process.exit(0); }
 if (mode === 'file-deps') { await dependencies(); process.exit(0); }
 if (mode === 'file-test-ui') { await testUI(); process.exit(0); }
 if (mode === 'file-request') { await fileRequest(); process.exit(0); }
@@ -94,6 +100,7 @@ console.log('real HTTP rows/artifact byte contract: PASS; browser and real clien
 
 }
 async function serve() {
+  if (nativeProof) await assertNativePortsFree();
   if (transportProof) await assertTransportPortsFree();
   if (fileProof) {
     await assertFilePortsFree();
@@ -118,13 +125,13 @@ async function serve() {
     throw new Error('fixture did not become ready');
   };
   const exists = async path => { try { await access(path); return true; } catch { return false; } };
-  if (mode !== 'proof-identity') {
+  if (mode !== 'proof-identity' && !nativeProof) {
     await command('npm', ['run', 'build'], { cwd: resolve('web') });
     await cp(resolve('web/dist'), resolve('internal/controller/app/spa/dist'), { recursive: true });
     await command('/usr/local/go/bin/go', ['build', '-o', resolve('web/xpanel-controller'), './cmd/xpanel-controller']);
   }
-  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root]);
-  if (transportProof || fileProof) {
+  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(nativeProof ? ['native-prepare'] : fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root]);
+  if (nativeProof || transportProof || fileProof) {
     await copyFile(resolve(deps, 'versions.json'), resolve(root, 'versions.json'));
     const crt = await readFile(resolve(root, 'node/var/lib/xui/proof-server.crt'), 'utf8');
     const der = Buffer.from(crt.replace(/-----[^-]+-----/g, '').replace(/\s/g, ''), 'base64');
@@ -136,7 +143,7 @@ async function serve() {
   await writeFile(resolve(root, 'proof-head.json'), JSON.stringify({ head: gitHead.stdout.trim(), tracked_status: gitStatus.stdout, mode, started_at: new Date().toISOString() }, null, 2));
   for (const name of ['xnode', 'xnode-agent']) run('/usr/local/go/bin/go', ['build', '-o', resolve(root, name), `./cmd/${name}`], { env: { ...process.env, CGO_ENABLED: '0' } });
   run('/usr/local/go/bin/go', ['build', '-o', resolve(root, 'prepare'), './tools/static-links-proof/prepare.go']);
-  run(resolve(root, 'prepare'), [fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root]);
+  run(resolve(root, 'prepare'), [nativeProof ? 'native-node-init' : fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root]);
   const nodeRoot = resolve(root, 'node');
   await mkdir(resolve(nodeRoot, 'etc/xui/agent'), { recursive: true });
   const cfg = { traffic_interval: '1s', state_db_path: resolve(nodeRoot, 'var/lib/xui/state.db'), ipc_socket_path: resolve(nodeRoot, 's'), core: { type: 'xray', api_address: `127.0.0.1:${apiPort}` } };
@@ -223,17 +230,38 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   const originalMain = resolve('cmd/xpanel-controller/main.go');
   const tracedMain = resolve(root, 'controller-trace.go');
   await writeFile(tracedMain, (await readFile(originalMain, 'utf8')).replace('import (', 'import (\n "encoding/json"\n "net/http"\n "runtime"\n "sync"\n "modernc.org/sqlite"').replace('return app.StartController(ctx, controller)', 'controller.HTTPServer = staticTraceServer{controller.HTTPServer}\n return app.StartController(ctx, controller)') + traceHarness);
-  const overlay = resolve(root, 'overlay.json'); await writeFile(overlay, JSON.stringify({ Replace: { [originalMain]: tracedMain } }));
+  const replace = { [originalMain]: tracedMain };
+  if (nativeProof) {
+    // Keep generated SPA assets in this task; overlay the standard embed staging.
+    await command('npm', ['run', 'typecheck'], { cwd: resolve('web') });
+    const dist = resolve(deps, 'spa/dist');
+    await command(process.execPath, [resolve('web/node_modules/vite/bin/vite.js'), 'build', '--outDir', dist, '--emptyOutDir'], { cwd: resolve('web') });
+    const { readdir } = await import('node:fs/promises');
+    async function assets(directory, relative = '') {
+      for (const entry of await readdir(directory, { withFileTypes: true })) {
+        const path = relative + entry.name;
+        if (entry.isDirectory()) await assets(resolve(directory, entry.name), path + '/');
+        else replace[resolve('internal/controller/app/spa/dist', path)] = resolve(directory, entry.name);
+      }
+    }
+    await assets(dist);
+  }
+  const overlay = resolve(root, 'overlay.json'); await writeFile(overlay, JSON.stringify({ Replace: replace }));
   await command('/usr/local/go/bin/go', ['build', '-overlay', overlay, '-o', resolve(root, 'controller-trace'), './cmd/xpanel-controller']);
   env.XUI_STATIC_TRACE = resolve(root, 'db-trace.jsonl');
   let marker;
   try {
     await start('proot', [...binds, resolve(root, 'xnode-agent')], 'agent', { env });
     await waitFor(() => exists(cfg.ipc_socket_path));
-    await start(resolve(root, 'prepare'), [fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root], 'ssh', { env });
+    await start(resolve(root, 'prepare'), [nativeProof ? 'native-ssh' : fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root], 'ssh', { env });
     await waitFor(() => exists(resolve(root, 'ssh-ready')));
     const { createServer } = await import('node:http');
     marker = createServer((req, res) => {
+      if (nativeProof && ['/marker/vless', '/marker/hy2'].includes(req.url)) {
+        const name = req.url.split('/').at(-1);
+        writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
+        res.end(`xui-xray-client-json-1984-${name}`); return;
+      }
       if (transportProof && ['/marker/ws', '/marker/grpc', '/marker/xhttp'].includes(req.url)) {
         const name = req.url.split('/').at(-1);
         writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
@@ -245,7 +273,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await start(resolve(root, 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
     await waitFor(async () => { try { return (await fetch(`${base}/api/v1/clients`)).status === 200; } catch { return false; } });
     const before = await (await fetch(`${base}/api/v1/subscriptions/export`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: await readFile(resolve(root, 'request.json'), 'utf8') })).json();
-    if (fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
+    if (nativeProof || fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
     assert.equal(before.data.artifact, null);assert.equal(before.data.rows[0].source, null);
     const accepted = await (await fetch(`${base}/api/v1/nodes/${nodeID}/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     await writeFile(resolve(root, 'push-accepted.json'), JSON.stringify(accepted, null, 2));
@@ -255,24 +283,27 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await waitFor(async () => { task = await (await fetch(`${base}/api/v1/tasks/${encodeURIComponent(taskID)}`)).json();return ['succeeded', 'failed'].includes(task.data.status); });
     await writeFile(resolve(root, 'push-result.json'), JSON.stringify(task, null, 2));
     assert.equal(task.data.status, 'succeeded', JSON.stringify(task.data.payload));
+    if (!nativeProof) {
     const probe = await start(process.execPath, ['tools/static-links-proof/run.mjs', fileProof ? 'file-request' : transportProof ? 'transport-request' : 'request', root, base], 'request');
     assert.equal(await new Promise(r => probe.once('exit', r)), 0);
+    }
     console.log('normal Controller/Node/SSH/SFTP/CLI/UDS/Agent/Push: PASS; fixture running', root);
     console.log('Private proot isolates canonical Agent config/unit paths; native service-command server controls actual Core/proc/API. Not host systemd/Bootstrap proof.');
-    if (fileProof) { await fileBrowserProof(); await fileConsumers(); }
+    if (nativeProof) { await nativeBrowserProof(); await nativeConsumers(); }
+    else if (fileProof) { await fileBrowserProof(); await fileConsumers(); }
     else if (transportProof) { await transportBrowserProof(); await transportConsumers(); }
     else if (mode === 'proof') { await browserProof(); await consumers(); await identityProof(false); }
     else if (mode === 'proof-identity') { await identityProof(true); }
     else { await stopped; }
-    if (mode === 'proof' || transportProof || fileProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
+    if (mode === 'proof' || nativeProof || transportProof || fileProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
     marker.close();
   } finally {
     marker?.close();
     commandServer.close();
     for (const child of children.reverse()) { try { process.kill(-child.pid, 'SIGTERM'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
     try { const pid = Number(await readFile(resolve(root, 'service/pid'), 'utf8'));if (pid) process.kill(pid, 'SIGTERM'); } catch {}
+    await Promise.all(children.map(child => child.exitCode !== null || child.signalCode !== null ? undefined : new Promise(r => child.once('exit', r))));
   }
-  await Promise.all(children.map(child => child.exitCode !== null || child.signalCode !== null ? undefined : new Promise(r => child.once('exit', r))));
   const trace = (await readFile(env.XUI_STATIC_TRACE, 'utf8')).trim().split('\n').map(v => JSON.parse(v));
   const writes = trace.filter(v => v.kind === 'write');
   assert.ok(!writes.some(v => v.stack.some(s => s.includes('/controller/export.') || s.includes('/httpapi/export.'))));
@@ -282,10 +313,15 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   assert.ok(spans.every(v => v.end));
   assert.ok(!writes.some(v => spans.some(s => v.goroutine === s.begin.goroutine && v.at >= s.begin.at && v.at <= s.end.at)), 'export HTTP goroutine must perform zero row writes during each request');
   const pollWrites = writes.filter(v => v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode')));
-  if (mode === 'proof' || transportProof || fileProof) assert.ok(pollWrites.length > 0, 'production polling must remain active and independently visible');
+  if (mode === 'proof' || nativeProof || transportProof || fileProof) assert.ok(pollWrites.length > 0, 'production polling must remain active and independently visible');
   assert.ok((await readFile(resolve(root, 'controller.log'), 'utf8')).includes('CONTROLLER_TRAFFIC_SYNC'), 'original production poll must execute');
   await writeFile(resolve(root, 'db-trace-summary.json'), JSON.stringify({ export_requests: trace.filter(v => v.kind === 'export_begin').length, export_stack_writes: 0, export_http_goroutine_writes: 0, export_goroutines: [...requestGoroutines], production_poll_writes: pollWrites.length, poll_tables: [...new Set(pollWrites.map(v => v.table))], total_writes: writes.length, row_data_recorded: false }, null, 2));
   if (mode === 'proof') await command(process.execPath, ['tools/static-links-proof/run.mjs', 'proof-identity', root + '-identity', base]);
+  if (nativeProof) {
+    await nativePersistentSourceReceipt();
+    await assertNativePortsFree();
+    await writeFile(resolve(root, 'ports-released.json'), JSON.stringify({tcp_ports:[21884,21984,23084,23184,23284,23384,23484,23584],udp_port:23184,bind_checks_passed:true,children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode})),finished_at:new Date().toISOString()},null,2));
+  }
   if (fileProof) {
     await filePersistentSourceReceipt();
     await assertFilePortsFree();
@@ -332,7 +368,7 @@ async function testUI() {
   const { createServer } = await import(pathToFileURL(resolve('web/node_modules/vite/dist/node/index.js')));
   const renderer = await import(pathToFileURL(resolve('web/node_modules/react-test-renderer/index.js')));
   const vite = await createServer({ root: resolve('web'), server: { middlewareMode: true }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom' });
-  try { const { testStaticExportDialog } = await vite.ssrLoadModule('/src/features/export/SubscriptionExportDialog.test.tsx'); await testStaticExportDialog(assert, renderer); console.log('component Blob/no-repeat/stale-input/Save/client/node token: PASS'); }
+  try { const { testStaticExportDialog } = await vite.ssrLoadModule('/src/features/export/SubscriptionExportDialog.test.tsx'); await testStaticExportDialog(assert, renderer); if (nativeProof) { const { testStaticExportXray } = await vite.ssrLoadModule('/src/api/staticExportXray.test.ts'); await testStaticExportXray(assert); } console.log('component Blob/no-repeat/stale-input/Save/client/node token: PASS'); }
   finally { await vite.close(); }
 }
 async function consumers() {
@@ -759,4 +795,124 @@ assert frozen['node_id']==expected['node_id'] and task['status']=='success' and 
 (p/'persistent-source-readback.json').write_text(json.dumps({'binding':binding,'revision':frozen,'push_task':task},ensure_ascii=False,indent=2))
 `;
   await command('python3',['-c',script,root]);
+}
+
+async function nativeDependencies() {
+  await mkdir(deps, { recursive: true });
+  const proot = resolve(deps, 'proot-25dc6a3134891f98a79f57ce1c2c1b23ff15cad1');
+  try { await access(resolve(proot, 'src/proot')); } catch {
+    const tar = resolve(deps, 'proot.tar.gz');
+    await command('curl', ['-fL', 'https://codeload.github.com/proot-me/proot/tar.gz/25dc6a3134891f98a79f57ce1c2c1b23ff15cad1', '-o', tar]);
+    await mkdir(proot, { recursive: true });
+    await command('tar', ['-xzf', tar, '--strip-components=1', '-C', proot]);
+    await command('make', ['-C', resolve(proot, 'src'), '-j4']);
+  }
+  const zip = resolve(deps, 'xray.zip');
+  try { await access(zip); } catch { await command('curl', ['-fL', 'https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-64.zip', '-o', zip]); }
+  const zipHash = createHash('sha256').update(await readFile(zip)).digest('hex');
+  assert.equal(zipHash, '8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40');
+  await mkdir(resolve(deps, 'xray'), { recursive: true });
+  await command('unzip', ['-o', zip, '-d', resolve(deps, 'xray')]);
+  const version = spawnSync(resolve(deps, 'xray/xray'), ['version'], { encoding: 'utf8' });
+  assert.equal(version.status, 0); assert.ok(version.stdout.includes('Xray 26.7.28')); console.log(version.stdout);
+  await mkdir(resolve(deps, 'browser'), { recursive: true });
+  await command('npm', ['install', '--prefix', resolve(deps, 'browser'), '--no-save', 'playwright@1.64.0']);
+  await writeFile(resolve(deps, 'versions.json'), JSON.stringify({ xray: { version: '26.7.28', commit: '5ca6f4b7d4dc20a881d4330e498892697627ec0c', zip_sha256: zipHash, binary_sha256: createHash('sha256').update(await readFile(resolve(deps, 'xray/xray'))).digest('hex'), version_output: version.stdout }, proot_commit: '25dc6a3134891f98a79f57ce1c2c1b23ff15cad1', browser: '/usr/bin/google-chrome', native_consumer: 'original Blob file directly to Xray; no external generator' }, null, 2));
+}
+async function assertNativePortsFree() {
+  const { createServer } = await import('node:net'); const { createSocket } = await import('node:dgram');
+  for (const port of [21884,21984,23084,23184,23284,23384,23484,23584]) {
+    const server = createServer();
+    await new Promise((ok,reject) => { server.once('error',reject); server.listen(port,'127.0.0.1',ok); });
+    await new Promise(ok=>server.close(ok));
+  }
+  const udp = createSocket('udp4');
+  await new Promise((ok,reject)=>{udp.once('error',reject);udp.bind(23184,'127.0.0.1',ok);}); await new Promise(ok=>udp.close(ok));
+  assert.ok(Buffer.byteLength(resolve(root,'node/s'))<108 && Buffer.byteLength(resolve(root,'cm'))<108,'use a short new task root for Linux UDS');
+}
+async function nativeBrowserProof() {
+  const { chromium } = await import(pathToFileURL(resolve(deps,'browser/node_modules/playwright/index.mjs')));
+  const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+  const page = await browser.newPage({acceptDownloads:true}); page.setDefaultTimeout(30000);
+  const expected = JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));
+  let posts=0;page.on('request',r=>{if(r.url().endsWith('/subscriptions/export'))posts++;});
+  try {
+    await page.goto(base+'/clients');
+    await page.getByRole('button',{name:'Select Client xray-client-client-1984',exact:true}).click();
+    await page.getByLabel('Saved Node',{exact:true}).selectOption('xray-client-node-1984');
+    await page.getByRole('button',{name:'Export static links',exact:true}).click();
+    await page.getByLabel('Export format',{exact:true}).selectOption('xray_json');
+    assert.equal(await page.getByLabel('Local SOCKS port',{exact:true}).inputValue(),'');
+    assert.equal(await page.getByRole('button',{name:'Preview static links',exact:true}).isDisabled(),true);
+    await page.getByLabel('Local SOCKS port',{exact:true}).fill('23484');
+    for (const [id,port] of [['vless-json-1984',23084],['hy2-json-1984',23184]]) {
+      await page.getByLabel(`Export host ${id}`,{exact:true}).fill('127.0.0.1');
+      await page.getByLabel(`Export port ${id}`,{exact:true}).fill(String(port));
+    }
+    assert.equal(await page.getByRole('button',{name:'Preview static links',exact:true}).isDisabled(),true);
+    const proofs=[];
+    for(const name of ['vless','hy2']) {
+      const input=JSON.parse(await readFile(resolve(root,`request-${name}.json`),'utf8'));const selection=input.selection[0];
+      for(const id of ['vless-json-1984','hy2-json-1984'])await page.getByLabel(`Export inbound ${id}`,{exact:true}).setChecked(id===selection.inbound_id);
+      await page.getByLabel('Local SOCKS port',{exact:true}).fill(String(input.local_socks_port));
+      for(const [field,value] of [['host',selection.advertised.host],['port',String(selection.advertised.port)],['sni',selection.tls.server_name],['pin',selection.tls.pin_sha256??'']])await page.getByLabel(`Export ${field} ${selection.inbound_id}`,{exact:true}).fill(value);
+      const previous=posts;
+      const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/subscriptions/export')),page.getByRole('button',{name:'Preview static links',exact:true}).click()]);
+      assert.equal(response.status(),200);const envelope=await response.json();assert.equal(envelope.ok,true);
+      const sent=response.request().postDataJSON();assert.deepEqual(sent,input);
+      const result=envelope.data;assert.equal(result.rows.length,1);const row=result.rows[0];
+      assert.equal(row.inbound_id,selection.inbound_id);assert.equal(row.source.kind,'applied');assert.equal(row.source.unapplied,false);assert.equal(row.status,'exportable');assert.equal(row.binding.present,true);assert.equal(row.binding.enabled,true);assert.equal(row.binding.selected,true);
+      assert.equal(result.artifact.filename,'xui-xray-client.json');assert.equal(result.artifact.media_type,'application/json');
+      assert.deepEqual(JSON.parse(result.artifact.content),expected.configs[name]);
+      await page.getByLabel('Xray client JSON preview',{exact:true}).waitFor();
+      const preview=await page.getByLabel('Xray client JSON preview',{exact:true}).textContent();assert.equal(preview,result.artifact.content);
+      assert.equal(await page.getByLabel(`Preview URI ${selection.inbound_id}`,{exact:true}).textContent(),row.uri);
+      const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-xray-client.json',exact:true}).click()]);
+      const filename=resolve(root,`browser-${name}.json`);await download.saveAs(filename);const blob=await readFile(filename);
+      assert.equal(download.suggestedFilename(),'xui-xray-client.json');assert.equal(blob.toString(),preview);assert.equal(posts-previous,1);
+      await writeFile(resolve(root,`browser-${name}-response.json`),JSON.stringify(envelope,null,2));
+      await writeFile(resolve(root,`browser-${name}-request.json`),JSON.stringify(sent,null,2));
+      await writeFile(resolve(root,`preview-${name}.txt`),preview);
+      proofs.push({name,filename,suggested_filename:download.suggestedFilename(),bytes:blob.length,sha256:createHash('sha256').update(blob).digest('hex'),export_posts:posts-previous,preview_artifact_blob_equal:true,runtime:row.runtime.state,revision:row.source.revision_id});
+      await page.getByLabel('Local SOCKS port',{exact:true}).fill(String(input.local_socks_port+1));assert.equal(await page.getByRole('button',{name:'Download xui-xray-client.json',exact:true}).isDisabled(),true);
+    }
+    await writeFile(resolve(root,'browser-proof.json'),JSON.stringify({proofs,total_export_posts:posts,port_initially_blank:true,multi_selection_rejected:true,port_change_invalidates:true},null,2));
+
+    console.log('normal Clients -> one POST per selected connection -> full JSON preview and original Blob: PASS');
+  } finally { await browser.close(); }
+}
+async function nativeConsumers() {
+  const expected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));const results=[];
+  for(const name of ['vless','hy2']) {
+    const file=resolve(root,`browser-${name}.json`);const bytes=await readFile(file);const hash=createHash('sha256').update(bytes).digest('hex');
+    assert.deepEqual(JSON.parse(bytes),expected.configs[name]);
+    const binary=resolve(deps,'xray/xray');
+    const test=spawnSync(binary,['run','-test','-config',file],{encoding:'utf8'});
+    await writeFile(resolve(root,`${name}-config-test.log`),test.stdout+test.stderr);assert.equal(test.status,0);
+    const env={...process.env};delete env.SSL_CERT_FILE;delete env.SSL_CERT_DIR;
+    if(name==='vless')env.SSL_CERT_FILE=resolve(root,'proof-ca.crt');
+    const {open}=await import('node:fs/promises');const log=await open(resolve(root,`${name}-xray.log`),'a',0o600);
+    const child=spawn(binary,['run','-config',file],{env,stdio:['ignore',log.fd,log.fd]});await log.close();
+    const exit=new Promise(r=>child.once('exit',r));
+    try {
+      const port=expected.configs[name].inbounds[0].port;
+      const {createConnection}=await import('node:net');let ready=false;
+      for(let i=0;i<100&&!ready;i++) {
+        ready=await new Promise(r=>{const s=createConnection({host:'127.0.0.1',port});s.once('connect',()=>{s.destroy();r(true);});s.once('error',()=>r(false));});
+        if(!ready)await new Promise(r=>setTimeout(r,50));
+      }
+      assert.equal(ready,true);
+      await command('curl',['-fsS','--max-time','15','--noproxy','','--proxy',`socks5h://127.0.0.1:${port}`,`http://127.0.0.1:23384/marker/${name}`,'-o',resolve(root,`${name}-marker.txt`)]);
+      assert.equal(await readFile(resolve(root,`${name}-marker.txt`),'utf8'),`xui-xray-client-json-1984-${name}`);
+      assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'),hash);
+      results.push({name,file,sha256_before:hash,sha256_after:hash,config_test_exit:test.status,argv:[binary,'run','-config',file],extra_ca:name==='vless'?env.SSL_CERT_FILE:null,leaf_pin:name==='hy2',marker:`xui-xray-client-json-1984-${name}`,pid:child.pid});
+    } finally {child.kill('SIGTERM');await exit;}
+    Object.assign(results[results.length-1],{run_exit:child.exitCode,run_signal:child.signalCode});
+  }
+  await writeFile(resolve(root,'native-consumption.json'),JSON.stringify({results,source_files_unmodified:true,children_stopped:true},null,2));
+  console.log('original two Blob files directly to fixed Xray config-test/run and separate SOCKS markers: PASS');
+}
+async function nativePersistentSourceReceipt() {
+  const script=`import json,sqlite3,sys\nfrom pathlib import Path\nr=Path(sys.argv[1]);db=sqlite3.connect('file:'+str(r/'controller.db')+'?mode=ro',uri=True);db.row_factory=sqlite3.Row\ndraft=dict(db.execute('select * from node_drafts where node_id=?',('xray-client-node-1984',)).fetchone());revision=draft['last_applied_revision'];row=dict(db.execute('select * from node_revisions where revision_id=?',(revision,)).fetchone());\nprint(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_version':draft['draft_version'],'revision_present':bool(row),'receipt':json.loads((r/'push-result.json').read_text()),'source_kind':'normal Push immutable revision; read-only receipt'},ensure_ascii=False))`;
+  const result=spawnSync('python3',['-c',script,root],{encoding:'utf8'});await writeFile(resolve(root,'persistent-source.log'),result.stdout+result.stderr);assert.equal(result.status,0);await writeFile(resolve(root,'persistent-source.json'),result.stdout);
 }

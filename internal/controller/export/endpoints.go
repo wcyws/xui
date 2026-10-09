@@ -72,8 +72,11 @@ func validHost(host string) bool {
 	return true
 }
 func validateRequest(r ExportRequest) error {
-	if strings.TrimSpace(r.ClientID) == "" || r.Format != "raw" && r.Format != "base64" || r.Source != "applied" && r.Source != "saved_draft" || len(r.Selection) == 0 {
+	if strings.TrimSpace(r.ClientID) == "" || r.Format != "raw" && r.Format != "base64" && r.Format != "xray_json" || r.Source != "applied" && r.Source != "saved_draft" || len(r.Selection) == 0 {
 		return derrors.Invalid("invalid static export request", "ExportStaticSubscription")
+	}
+	if r.Format == "xray_json" && (len(r.Selection) != 1 || r.LocalSOCKSPort == nil || *r.LocalSOCKSPort < 1 || *r.LocalSOCKSPort > 65535) {
+		return derrors.Invalid("Xray JSON requires one connection and an explicit local SOCKS port from 1 to 65535", "ExportStaticSubscription")
 	}
 	seen := map[string]bool{}
 	for _, s := range r.Selection {
