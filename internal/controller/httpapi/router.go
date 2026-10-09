@@ -12,6 +12,7 @@ import (
 	dashboardhttp "github.com/wcyws/xui/internal/controller/httpapi/dashboard"
 	deploymenthttp "github.com/wcyws/xui/internal/controller/httpapi/deployment"
 	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
+	exporthttp "github.com/wcyws/xui/internal/controller/httpapi/export"
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
 	securityhttp "github.com/wcyws/xui/internal/controller/httpapi/security"
 	systemopshttp "github.com/wcyws/xui/internal/controller/httpapi/systemops"
@@ -24,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 43
+	routerRouteCount = 44
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -32,6 +33,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	StaticExporter          exporthttp.StaticExporter
 	InboundCopier           templatehttp.InboundCopier
 	OutboundCopier          templatehttp.OutboundCopier
 	RealityShortIDGenerator securityhttp.RealityShortIDGenerator
@@ -80,6 +82,7 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/subscriptions/export", exporthttp.NewHandler(services.StaticExporter))
 	api.Handle("POST /api/v1/nodes/{id}/inbounds/{inbound_id}/copy", templatehttp.NewCopyHandler(services.InboundCopier))
 	api.Handle("POST /api/v1/nodes/{id}/outbounds/{outbound_id}/copy", templatehttp.NewOutboundCopyHandler(services.OutboundCopier))
 	api.Handle("POST /api/v1/security/reality/short-id", securityhttp.NewRealityShortIDHandler(services.RealityShortIDGenerator))

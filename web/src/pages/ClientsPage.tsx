@@ -1,3 +1,4 @@
+import { SubscriptionExportDialog } from '../features/export/SubscriptionExportDialog';
 import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
 import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
 import { ClientUnassignPanel } from '../features/clients/ClientUnassignPanel';
@@ -275,6 +276,7 @@ function BindingEditor({ client, nodeId, node }: { client: GlobalClient; nodeId:
         </fieldset>
         <button type="submit" disabled={!!pending || unassigning || enabled === '' || missing.length > 0}>Save Binding</button>
       </form>
+      {binding ? <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} /> : null}
       {binding ? <details open><summary>Persisted Binding</summary>
         <pre className="draft-json" aria-label="Persisted Binding">{JSON.stringify(binding, null, 2)}</pre>
       </details> : null}

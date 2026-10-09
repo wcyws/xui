@@ -770,3 +770,27 @@ export interface CopyOutboundInput {
   dialer_proxy_outbound_id: string;
 }
 export interface CopyOutboundResult { draft: NodeDraft; outbound_id: string }
+
+export interface StaticExportRequest {
+  client_id: string;
+  source?: 'applied' | 'saved_draft';
+  format: 'raw';
+  selection: { node_id: string; inbound_id: string; advertised: { host: string; port: number };
+    tls: { server_name: string; reality_short_id?: string; pin_sha256?: string } }[];
+}
+export interface StaticExportReason { code: string; path?: string; message: string }
+export interface StaticExportRow {
+  node_id: string; inbound_id: string; protocol: string; label: string;
+  source: { kind: 'applied' | 'saved_draft'; revision_id: string | null; draft_version: DraftNumber; recorded_at: string; read_at: string; unapplied: boolean } | null;
+  endpoint: { advertised_host: string; advertised_port: DraftNumber; listen: string | null; listen_port: DraftNumber | null };
+  identity: { changed_since_source: boolean | null; read_at: string };
+  binding: { present: boolean; enabled: boolean; selected: boolean; read_at: string };
+  center_b: { eligible: boolean | null; reason: string; expires_at: string | null; read_at: string };
+  center_a: { quota_bytes: DraftNumber; usage_mode: string; read_at: string } | null;
+  runtime: { state: 'unknown' | 'observed_allow' | 'observed_block' | 'source_mismatch' | 'unapplied'; revision_id: string | null; core_type: string | null; core_version: string | null; observed_at: string | null; read_at: string;
+    node_a: { quota_bytes: DraftNumber; usage_mode: string; cycle_usage: DraftNumber; allowed: boolean } | null;
+    client_b: { eligible: boolean; reason: string; expires_at: string | null } | null;
+    decision: { inbound_allowed: boolean; client_allowed: boolean; reason: string } | null };
+  status: 'exportable' | 'blocked' | 'unsupported'; reasons: StaticExportReason[]; uri: string | null;
+}
+export interface StaticExportResult { rows: StaticExportRow[]; artifact: { filename: string; media_type: string; content: string } | null }

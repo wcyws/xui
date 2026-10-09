@@ -1,0 +1,70 @@
+package export
+
+import (
+	"context"
+	"strings"
+)
+
+func (s *Service) ExportStaticSubscription(ctx context.Context, r ExportRequest) (ExportResult, error) {
+	if r.Source == "" {
+		r.Source = "applied"
+	}
+	if err := validateRequest(r); err != nil {
+		return ExportResult{}, err
+	}
+	endpoints, err := s.BuildClientEndpoints(ctx, r)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	rendered, err := ExportRawLinks(endpoints)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	return PreviewExport(rendered), nil
+}
+func ExportRawLinks(endpoints []PreparedEndpoint) (ExportResult, error) {
+	result := ExportResult{Rows: make([]Row, 0, len(endpoints))}
+	links := make([]string, 0, len(endpoints))
+	complete := true
+	for _, e := range endpoints {
+		if e.Final != nil && e.Member != nil {
+			var link string
+			var reason *Reason
+			var err error
+			switch e.Row.Protocol {
+			case "vless":
+				link, reason, err = RenderVLESS(e)
+			case "hysteria":
+				link, reason, err = RenderHysteria2(e)
+			default:
+				reason = unsupported(e.Path + ".protocol")
+			}
+			if err != nil {
+				return ExportResult{}, err
+			}
+			if reason != nil {
+				e.Row.Reasons = append(e.Row.Reasons, *reason)
+				if e.Row.Status == "exportable" {
+					e.Row.Status = "unsupported"
+					if reason.Code != "unsupported_parameter" {
+						e.Row.Status = "blocked"
+					}
+				}
+			} else if e.Row.Status == "exportable" {
+				e.Row.URI = &link
+				links = append(links, link)
+			}
+		}
+		if e.Row.URI == nil {
+			complete = false
+		}
+		result.Rows = append(result.Rows, e.Row)
+	}
+	if complete {
+		result.Artifact = &Artifact{"xui-links.txt", "text/plain; charset=utf-8", strings.Join(links, "\n") + "\n"}
+	}
+	return result, nil
+}
+
+// PreviewExport projects the already rendered result without another read.
+func PreviewExport(result ExportResult) ExportResult { return result }
