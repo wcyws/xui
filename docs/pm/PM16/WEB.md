@@ -4,7 +4,7 @@ React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
-the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, and Node persisted-traffic reads with manual A reset/Task results. Other client
+the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw-link preview/download. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
@@ -73,6 +73,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `updateClient(clientID,patch)` / Clients independent identity editor | `PATCH /api/v1/clients/{encodeURIComponent(clientID)}`, exact optional name/email/vless_uuid/hy2_auth | `{client: original eight fields, affected_node_ids: all actual Binding node IDs including disabled}`; central save and explicit Push separate |
 | `deleteClient(clientID)` / Clients current identity confirmation | Bodyless `DELETE /api/v1/clients/{encodeURIComponent(clientID)}`; path is the only target | `{client_id, affected_node_ids}` from committed identity/all-Binding deletion, including disabled, sorted IDs or `[]`; missing 404, failed transaction retains both tables; historical data retained |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
+| `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw/single-Node selection with explicit advertised/TLS | Same-result rows/provenance/typed reasons and raw artifact, or null artifact; [complete #1978 contract](../PM15/workers/static-links.md) |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
@@ -194,6 +195,35 @@ were prepared; no Client/Binding was preseeded. SQLite verifies unchanged
 Draft/version/applied, Traffic, Task/revision. Component HTTP fixtures are separate
 from this production proof. Identity update/delete, partial/delete/reset
 Bindings and B quota/expiry/contributions/synchronization remain outside this subset.
+
+## Two P0 raw static links
+
+The [#1978 contract and independent proof](../PM15/workers/static-links.md) defines the connected static export:
+Clients uses the selected real Client/Node's persisted Binding InboundIDs, including
+IDs missing from the current Draft view. Unsaved Binding checkboxes and identity
+inputs do not become export selections or credentials. Users enter each advertised
+host/port and applicable SNI/pin/REALITY short ID explicitly. Source defaults to the
+original applied Frozen; saved_draft is an explicit, unapplied alternative.
+
+The result keeps source/version/recorded/read times, final listen and advertised
+endpoint, current identity-change/Binding/B/A facts, independent safe Node runtime
+and exact unsupported/blocked reasons separate. Unknown runtime is unconfirmed,
+central applied/B eligibility does not prove current execution. Applied credentials
+remain from the original final compiled member after current identity edits;
+saved_draft uses the original CompileFrozen path. No export action initializes a
+Draft, saves, synchronizes limits or Pushes. The original Binding editor keeps its
+existing Draft GET behavior.
+
+Preview and download use one artifact. Blob downloads its exact UTF8 content,
+one URI per LF-terminated line, without another POST or renderer. Any blocked or
+unsupported selected row leaves artifact null. Client/Node/source/selection,
+advertised/TLS changes or identity/Binding Save invalidate the old artifact;
+request tokens isolate late responses. Mock/unavailable providers report honest
+unavailable for this method. Fixed consumer versions, literal inputs, normal
+embedded-SPA/SQLite/Push and same-file marker proof are recorded in the task;
+PM independently verified that exact Blob file through original v2rayN Resolve/real Config/ContextBuilder and pinned Xray, and official HY2 Config/client, to a real marker. Export writes were zero with independent production polling writes observed.
+Official HY2 with a private CA requires extra client trust; URI pin does not
+replace normal CA/SNI verification. Base64/client JSON/all clients remain planned.
 
 ## Typed Draft workspace
 

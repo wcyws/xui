@@ -1,0 +1,50 @@
+import React from 'react';
+import { ApiProvider } from '../../api';
+import { unavailableApiClient } from '../../api/unavailableApiClient';
+import { SubscriptionExportDialog } from './SubscriptionExportDialog';
+import type { StaticExportRequest, StaticExportResult, NodeClientBinding } from '../../api/types';
+import type { ApiClient } from '../../api/ApiClient';
+
+// The tracked proof runner executes this using existing Vite SSR/renderer.
+export async function testStaticExportDialog(assert: { equal: (actual: unknown, expected: unknown) => void }, renderer: { create: (element: React.ReactElement) => any; act: (fn: () => unknown) => Promise<void> }) {
+  const { create, act } = renderer;
+  const calls: StaticExportRequest[] = [];
+  let resolve: ((value: any) => void) | undefined;
+  const api: ApiClient = { ...unavailableApiClient, exportStaticSubscription: input => { calls.push(input); return new Promise(r => { resolve = r; }); } };
+  const binding: NodeClientBinding = { node_id: 'node', client_id: 'client', inbound_ids: ['missing-from-draft'], enabled: true, created_at: '2026-10-09T00:00:00Z', updated_at: '2026-10-09T00:00:00Z' };
+  let props = { clientId: 'client', nodeId: 'node', binding, inbounds: [], identityVersion: 'old' };
+  const view = () => <ApiProvider client={api}><SubscriptionExportDialog {...props} /></ApiProvider>;
+  let tree: any;
+  await act(() => { tree = create(view()); });
+  const button = (name: string) => tree.root.findAllByType('button').find((v: any) => v.children.join('') === name);
+  const input = (name: string) => tree.root.find((v: any) => v.type === 'input' && v.props['aria-label'] === name);
+  const click = async (name: string) => { assert.equal(button(name).props.disabled ?? false, false); await act(() => { button(name).props.onClick(); }); };
+  const change = async (name: string, value: string) => { await act(() => { input(name).props.onChange({ target: { value } }); }); };
+  const ready = async () => { await click('Export static links'); await change('Export host missing-from-draft', 'explicit.test'); await change('Export port missing-from-draft', '443'); };
+  const result: StaticExportResult = { rows: [], artifact: { filename: 'xui-links.txt', media_type: 'text/plain; charset=utf-8', content: 'literal-link\n' } };
+  await ready(); await click('Preview static links');
+  assert.equal(calls[0].source, 'applied'); assert.equal(calls[0].selection[0].inbound_id, 'missing-from-draft');
+  await act(() => { resolve!({ ok: true, value: result }); });
+  assert.equal(button('Download xui-links.txt').props.disabled, false);
+  let blob: Blob | undefined; let clicked = false;
+  const oldURL = URL.createObjectURL, oldRevoke = URL.revokeObjectURL, oldDoc = globalThis.document;
+  URL.createObjectURL = value => { blob = value as Blob; return 'blob:test'; }; URL.revokeObjectURL = () => {};
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ click: () => { clicked = true; } }) } });
+  await click('Download xui-links.txt'); assert.equal(clicked, true); assert.equal(await blob!.text(), result.artifact!.content); assert.equal(calls.length, 1);
+  URL.createObjectURL = oldURL; URL.revokeObjectURL = oldRevoke; Object.defineProperty(globalThis, 'document', { configurable: true, value: oldDoc });
+  await change('Export port missing-from-draft', '444'); assert.equal(button('Download xui-links.txt').props.disabled, true);
+  await click('Preview static links'); const late = resolve!;
+  await change('Export host missing-from-draft', 'new.test'); await act(() => { late({ ok: true, value: result }); }); assert.equal(button('Download xui-links.txt').props.disabled, true);
+  await click('Preview static links'); const oldSource = resolve!;
+  await act(() => { tree.root.find((v: any) => v.type === 'select' && v.props['aria-label'] === 'Export source').props.onChange({ target: { value: 'saved_draft' } }); });
+  await act(() => { oldSource({ ok: true, value: result }); }); assert.equal(button('Download xui-links.txt').props.disabled, true);
+  await click('Preview static links'); const oldSelection = resolve!;
+  await act(() => { input('Export inbound missing-from-draft').props.onChange({ target: { checked: false } }); });
+  await act(() => { oldSelection({ ok: true, value: result }); }); assert.equal(button('Download xui-links.txt').props.disabled, true);
+  await act(() => { input('Export inbound missing-from-draft').props.onChange({ target: { checked: true } }); });
+  for (const patch of [{ identityVersion: 'saved' }, { binding: { ...binding, updated_at: '2026-10-09T00:00:01Z' } }, { clientId: 'other' }, { nodeId: 'other' }]) {
+    await click('Preview static links'); const pending = resolve!; props = { ...props, ...patch }; await act(() => { tree.update(view()); });
+    await act(() => { pending({ ok: true, value: result }); }); assert.equal(tree.root.findAll((v: any) => v.props.role === 'dialog').length, 0); await ready();
+  }
+  await act(() => { tree.unmount(); });
+}

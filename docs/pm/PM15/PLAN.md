@@ -1,10 +1,7 @@
-# PM15 #1965计划
+# PM15 #1978结果与完成边界
 
-唯一目标、完整授权/合同与最小证明见[任务](workers/cross-node-outbound-copy.md)。
+两P0 raw静态链接已闭合真实provider→HTTP/root→Clients预览→同次Blob下载→指定客户端消费。默认applied从原LastApplied/不可变Frozen取最终认证，显式saved_draft经原CompileFrozen并标未应用；当前身份变化、Binding/B/A与独立Node观察分别表达。完整合同、allowlist、可运行材料与PM独立验收在[唯一任务](workers/static-links.md)。
 
-1. 本人完整核原指派/report/facts/current/provider/Reference，冻结四string wire、完整值/显式目标引用及Worker可复跑材料和PM亲验合同，提交后创建唯一正式Worker。
-2. 原Worker小步完成pure carrier、同Tx原Patch保存、新附属HTTP/正常root及真实Web consumer和生产材料；PM处理反证并单写获准current/catalog同产品PR。
-3. PM独立审完整fixed-head diff/真实provider-consumer/runner输入与literal expected，本人正常embedded SPA/SQLite六Copy、原控件/独立Save、同DB-key新Controller-browser重开/Compile显式路由及最小引用冲突/保存失败亲验。
-4. 充分即唯一PR合并、原Issue/tracking/current、Worker自然final-close-fresh精确archive读回与正常Git/必要资源收口；全部PM-owned尾项完成才delivered/立即自然final，PM原干净树branch留Supervisor。
+PM独立亲验新SQLite/正常嵌入SPA/原显式Push形成真实applied，同一下载文件经v2rayN原Resolve/真实Config/ContextBuilder→pinnedXray和官方HY2 Config/client访问marker；历史身份/不可Compile、当前限制、策略差异/unknown、unsupported与导出只读的必要反证已核。产品PR与Issue、唯一Worker自然final-close和准确Git/最小必要资源沿原目标收口，精确终态在原Issue；PM自身clean树/branch留Supervisor，本周期后手动交接，不自动派下一段。
 
-不补默认Freedom或自动路由，C13六类纯值子集与历史节点默认Freedom集合缺口分别说明；VLESS/Relay未交。原1962/六协议/旧表单和accepted稳定资源只读复用，不重验/复制重打。Zcode没有独立且划算的真实交付包，紧密集成不拆旁包、不等待。六类产品实施及PM独立亲验已完成；最小源/输入/literal expected/实际结果取[任务验收](workers/cross-node-outbound-copy.md#pm-独立验收与交付)。唯一产品PR和全部PM-owned尾项的精确终态取原Issue/消息箱，产品亲验不代替生命周期。
+原[六非Relay出站Copy](workers/cross-node-outbound-copy.md)和[两P0入站Copy](workers/cross-node-inbound-copy.md)保持已交范围；默认Freedom集合、其他Template/Relay、Base64/client JSON/all-clients仍未交。私有CA额外信任与URI消费分别披露。本结果没有独立Zcode旁包，#292 Reserve不作依赖。

@@ -123,7 +123,9 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 ## 当前领域合同（2026-09-12）
 
-- [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)仅从现同DB/transactor/DraftRepo构造 `templates.NewOutboundCopier` 并注入 `Services.OutboundCopier`；附属POST outbound copy真实注册，当前production route_count=43。不另开DB/资源/消费者，原copy_inbound/provider和进程生命周期保持；完整链/PM亲验取任务。
+- [#1978静态导出](../PM15/workers/static-links.md)已装配原同 DB/repos/transactor/PreviewService 的 get-only applied reader，同 Node/共享 SSH 的 observation，现 B/A getter与纯原因供 static exporter；root只组装/注入，不执行读取，不开新 DB/资源/Dispatcher/消费者。C02-F55 POST `/api/v1/subscriptions/export`已注册，route_count=44；源/资格/URI规则仍归原领域，正常嵌入SPA/同库/原Push与真实文件消费已由PM独立亲验，完整证明和隔离限制取唯一任务。
+
+- [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)仅从现同DB/transactor/DraftRepo构造 `templates.NewOutboundCopier` 并注入 `Services.OutboundCopier`；附属POST outbound copy真实注册，该交付时production route_count=43。不另开DB/资源/消费者，原copy_inbound/provider和进程生命周期保持；完整链/PM亲验取任务。
 
 - [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)由现同一DB/transactor与Draft/Client repositories构造 `templates.NewInboundCopier` 并注入 `Services.InboundCopier`；附属POST source-node/inbound copy真实注册，该交付时生产route_count为42。构造只注入，无新DB/资源/消费者/迁移，原standalone调用和进程生命周期保持。
 

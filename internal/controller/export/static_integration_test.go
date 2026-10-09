@@ -1,0 +1,422 @@
+package export_test
+
+import (
+	"context"
+	"crypto/ecdh"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	errorsContract "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	"github.com/wcyws/xui/internal/controller/app"
+	"github.com/wcyws/xui/internal/controller/clients"
+	"github.com/wcyws/xui/internal/controller/credentials"
+	"github.com/wcyws/xui/internal/controller/drafts"
+	ex "github.com/wcyws/xui/internal/controller/export"
+	"github.com/wcyws/xui/internal/controller/nodes"
+	sc "github.com/wcyws/xui/internal/controller/store/clients"
+	core "github.com/wcyws/xui/internal/controller/store/core"
+	cred "github.com/wcyws/xui/internal/controller/store/credentials"
+	sd "github.com/wcyws/xui/internal/controller/store/drafts"
+	sn "github.com/wcyws/xui/internal/controller/store/nodes"
+	st "github.com/wcyws/xui/internal/controller/store/traffic"
+	"github.com/wcyws/xui/internal/controller/telemetry"
+	"github.com/wcyws/xui/internal/controller/traffic"
+	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/security"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
+	"net/url"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+type observing struct {
+	calls int
+	value telemetry.ReadObservation
+	err   error
+}
+
+func (o *observing) ReadNodeObservation(context.Context, string) (telemetry.ReadObservation, error) {
+	o.calls++
+	return o.value, o.err
+}
+
+type countingApplied struct {
+	calls  int
+	reader *drafts.AppliedExportSourceReader
+}
+
+func (a *countingApplied) ReadAppliedExportSource(ctx context.Context, id string) (drafts.AppliedExportSource, error) {
+	a.calls++
+	return a.reader.ReadAppliedExportSource(ctx, id)
+}
+
+type countingSaved struct {
+	calls  int
+	reader *drafts.PreviewService
+}
+
+func (a *countingSaved) CompileFrozen(ctx context.Context, id string) (drafts.FrozenCompilation, error) {
+	a.calls++
+	return a.reader.CompileFrozen(ctx, id)
+}
+func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
+	ctx := context.Background()
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.db"), DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err = app.RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	tx := core.NewTransactor(db)
+	nr := sn.NewRepository(db, tx)
+	cr := sc.NewRepository(db, tx)
+	dr := sd.NewRepository(db, tx)
+	pr := st.NewRepository(db)
+	ledger := st.NewContributionRepository(db)
+	must := func(e error) {
+		t.Helper()
+		if e != nil {
+			t.Fatal(e)
+		}
+	}
+	_, err = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "cred", Name: "proof", Kind: credentials.CredentialKindPassword, Username: "proof", EncryptedSecret: []byte("opaque")})
+	must(err)
+	_, err = nr.Create(ctx, nodes.Node{ID: "node", Alias: "用户 +%41", Host: "ssh-only.test", SSHPort: 22, CredentialID: "cred"})
+	must(err)
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: "client", Name: "proof", Email: "proof@xui.test", VLESSUUID: "11111111-1111-4111-8111-111111111111", HY2Auth: "proof:%41:@/?#+ 空格/用户", XrayUserStatIdentity: "private-stat"})
+	must(err)
+	binding := clients.NodeClientBinding{NodeID: "node", ClientID: "client", InboundIDs: []string{"v", "h"}, Enabled: true}
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	policy := traffic.GlobalClientPolicy{ClientID: "client", QuotaBytes: 100, Enabled: true}
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	ins := []drafts.InboundConfig{{ID: "v", Tag: "v", Protocol: ir.ProtocolVLESS, Port: 1234, DefaultOutboundID: "direct", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`), Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindNone}}, {ID: "h", Tag: "h", Protocol: ir.ProtocolHysteria2, Port: 2345, DefaultOutboundID: "direct", ProtocolConfig: json.RawMessage(`{"version":2}`), Transport: transport.Config{Kind: transport.KindHysteria, Hysteria: &transport.HysteriaSettings{Version: 2}}, Security: security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{ALPN: []string{"h3"}}}}}
+	outs := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct", Tag: "direct", Protocol: ir.ProtocolFreedom}}}
+	meta := drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: "127.0.0.1:10085"}
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins, Outbounds: &outs, Core: &meta})
+	must(err)
+	preview := drafts.NewPreviewService(tx, dr, cr)
+	frozen, err := preview.CompileFrozen(ctx, "node")
+	must(err)
+	rev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, frozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "node", rev.RevisionID))
+	applied := &countingApplied{reader: drafts.NewAppliedExportSourceReader(tx, dr, dr)}
+	saved := &countingSaved{reader: preview}
+	obs := &observing{}
+	service := ex.NewService(cr, nr, traffic.NewClientNodeReader(cr, ledger), traffic.NewClientEligibilityService(pr, ledger), traffic.NewPolicyService(pr, nr, cr, nil, nil), applied, saved, obs)
+	req := ex.ExportRequest{ClientID: "client", Format: "raw", Selection: []ex.Selection{{NodeID: "node", InboundID: "h", Advertised: ex.Advertised{Host: "::1", Port: 5432}, TLS: ex.TLSInput{ServerName: "sni.test"}}, {NodeID: "node", InboundID: "v", Advertised: ex.Advertised{Host: "public.test", Port: 4321}}}}
+	evaluate := func() ex.ExportResult {
+		t.Helper()
+		r, e := service.ExportStaticSubscription(ctx, req)
+		must(e)
+		return r
+	}
+	r := evaluate()
+	if r.Artifact == nil || r.Rows[0].InboundID != "h" || r.Rows[0].Runtime.State != "unknown" || applied.calls != 1 || saved.calls != 0 || obs.calls != 1 || !strings.HasSuffix(r.Artifact.Content, "\n") {
+		t.Fatal(r)
+	}
+	parsed, err := url.Parse(*r.Rows[0].URI)
+	must(err)
+	user := parsed.User.Username()
+	if password, ok := parsed.User.Password(); ok {
+		user += ":" + password
+	}
+	if user != "proof:%41:@/?#+ 空格/用户" || parsed.Host != "[::1]:5432" || parsed.Query().Get("insecure") != "0" {
+		t.Fatal(parsed, user)
+	}
+	// Production read chain must work on a query-only connection, including its short transaction.
+	db.SetMaxOpenConns(1)
+	_, err = db.Exec(`PRAGMA query_only=ON`)
+	must(err)
+	r = evaluate()
+	if r.Artifact == nil {
+		t.Fatal(r)
+	}
+	_, err = db.Exec(`PRAGMA query_only=OFF`)
+	must(err)
+	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "client", clients.ClientPatch{VLESSUUID: str("22222222-2222-4222-8222-222222222222"), HY2Auth: str("changed:%41+ 用户")})
+	must(err)
+	r = evaluate()
+	if r.Artifact == nil || !*r.Rows[0].Identity.ChangedSinceSource || !strings.Contains(r.Artifact.Content, "11111111-1111-4111-8111-111111111111") {
+		t.Fatal(r)
+	}
+	req.Source = "saved_draft"
+	r = evaluate()
+	if r.Artifact == nil || r.Rows[0].Runtime.State != "unapplied" || r.Rows[0].Source.RevisionID != nil || r.Rows[0].Source.DraftVersion != frozen.Draft.Version || !strings.Contains(r.Artifact.Content, "22222222-2222-4222-8222-222222222222") {
+		t.Fatal(r)
+	}
+	req.Source = "applied"
+	missing := req
+	missing.ClientID = "absent"
+	if _, e := service.ExportStaticSubscription(ctx, missing); !errors.Is(e, errorsContract.ErrNotFound) {
+		t.Fatal("missing client", e)
+	}
+	missing = req
+	missing.Selection = []ex.Selection{{NodeID: "absent", InboundID: "v", Advertised: ex.Advertised{Host: "host.test", Port: 443}}}
+	if _, e := service.ExportStaticSubscription(ctx, missing); !errors.Is(e, errorsContract.ErrNotFound) {
+		t.Fatal("missing node", e)
+	}
+	limits := &metrics.RuntimeLimits{NodeQuotaBytes: 100, NodeUsageMode: trafficpolicy.NodeUsageModeSumInOut, ClientEligibilities: []metrics.RuntimeEligibility{{ClientID: "client", Eligible: true}}, Decisions: []metrics.RuntimeDecision{{Scope: metrics.RuntimeScope{Type: "node", ID: "node"}, Allowed: true}, {Scope: metrics.RuntimeScope{Type: "inbound", ID: "v"}, Allowed: true}, {Scope: metrics.RuntimeScope{Type: "client", ID: "client"}, Allowed: false, Reason: "v-block"}, {Scope: metrics.RuntimeScope{Type: "inbound", ID: "h"}, Allowed: true}, {Scope: metrics.RuntimeScope{Type: "client", ID: "client"}, Allowed: true}}}
+	confirmation := metrics.RuntimeConfirmation{NodeID: "node", RevisionID: rev.RevisionID, CoreType: "xray", CoreVersion: "26.7.28", ObservedAt: time.Now().UTC(), Confirmed: true, Limits: limits}
+	obs.value = telemetry.ReadObservation{Observation: telemetry.NodeObservation{RuntimeConfirmation: &telemetry.NodeObservationSection[metrics.RuntimeConfirmation]{Value: confirmation}}, ReadAt: time.Now().UTC()}
+	r = evaluate()
+	if r.Artifact != nil || r.Rows[0].Runtime.State != "observed_allow" || r.Rows[1].Runtime.State != "observed_block" || r.Rows[1].Status != "blocked" {
+		t.Fatal(r)
+	}
+	limits.Decisions[2].Allowed = true
+	// Change real center policies without changing the safe Node observation.
+	if r = evaluate(); hasReason(r.Rows[0], "center_node_policy_pending_sync") || hasReason(r.Rows[0], "center_client_policy_pending_sync") {
+		t.Fatal("equal policies warned", r)
+	}
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 200, Mode: trafficpolicy.NodeUsageModeMaxInOut})
+	must(err)
+	expires := time.Now().UTC().Add(time.Hour)
+	policy.ExpiresAt = &expires
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	r = evaluate()
+	if r.Artifact == nil || !hasReason(r.Rows[0], "center_node_policy_pending_sync") || !hasReason(r.Rows[0], "center_client_policy_pending_sync") {
+		t.Fatal("known policy differences missing", r)
+	}
+	obs.value.Observation.RuntimeConfirmation.Value.Confirmed = false
+	r = evaluate()
+	if r.Artifact == nil || hasReason(r.Rows[0], "center_node_policy_pending_sync") || hasReason(r.Rows[0], "center_client_policy_pending_sync") {
+		t.Fatal("unknown compared", r)
+	}
+	obs.value.Observation.RuntimeConfirmation.Value.Confirmed = true
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 0, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	r = evaluate()
+	if r.Artifact != nil || !hasReason(r.Rows[0], "center_node_policy_pending_sync") || !hasReason(r.Rows[0], "center_node_quota_zero") {
+		t.Fatal("center A limit hidden by warning", r)
+	}
+	policy.Enabled = false
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	r = evaluate()
+	if r.Artifact != nil || !hasReason(r.Rows[0], "center_client_policy_pending_sync") || !hasReason(r.Rows[0], "center_client_disabled") {
+		t.Fatal("center limit hidden by warning", r)
+	}
+	policy.Enabled = true
+	policy.ExpiresAt = nil
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	limits.ClientEligibilities[0].Eligible = false
+	limits.ClientEligibilities[0].Reason = "disabled"
+	r = evaluate()
+	if r.Artifact != nil || !hasReason(r.Rows[0], "center_client_policy_pending_sync") || !hasReason(r.Rows[0], "runtime_client_ineligible") {
+		t.Fatal("Node limit hidden by center eligibility", r)
+	}
+	limits.ClientEligibilities[0].Eligible = true
+	limits.ClientEligibilities[0].Reason = ""
+	limits.Decisions[0].Allowed = false
+	r = evaluate()
+	if r.Artifact != nil || r.Rows[0].Status != "blocked" {
+		t.Fatal(r)
+	}
+	limits.Decisions[0].Allowed = true
+	obs.value.Observation.RuntimeConfirmation.Value.Confirmed = false
+	r = evaluate()
+	if r.Artifact == nil || r.Rows[0].Runtime.State != "unknown" || r.Rows[0].Runtime.NodeA != nil {
+		t.Fatal("unconfirmed", r)
+	}
+	obs.value.Observation.RuntimeConfirmation.Value.Confirmed = true
+	groups := limits.Decisions
+	limits.Decisions = groups[:3]
+	r = evaluate()
+	if r.Artifact == nil || r.Rows[0].Runtime.State != "unknown" || r.Rows[0].Runtime.Decision != nil {
+		t.Fatal("missing selected group", r)
+	}
+	limits.Decisions = groups
+	limits.ClientEligibilities[0].Eligible = false
+	if evaluate().Artifact != nil {
+		t.Fatal("known Node B false allowed")
+	}
+	limits.ClientEligibilities[0].Eligible = true
+	req.Source = "saved_draft"
+	limits.Decisions[0].Allowed = false
+	r = evaluate()
+	if r.Artifact != nil || r.Rows[0].Runtime.State != "unapplied" || r.Rows[0].Runtime.Decision != nil || r.Rows[0].Runtime.NodeA == nil {
+		t.Fatal("saved uses independent Node A only", r)
+	}
+	req.Source = "applied"
+	limits.Decisions[0].Allowed = true
+	obs.value.Observation.RuntimeConfirmation.Value.RevisionID = "different"
+	r = evaluate()
+	if r.Artifact != nil || r.Rows[0].Runtime.State != "source_mismatch" {
+		t.Fatal(r)
+	}
+	obs.err = errors.New("optional SSH failure")
+	r = evaluate()
+	if r.Artifact == nil || r.Rows[0].Runtime.State != "unknown" {
+		t.Fatal(r)
+	}
+	binding.Enabled = false
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	if evaluate().Artifact != nil {
+		t.Fatal("disabled binding allowed")
+	}
+	binding.Enabled = true
+	binding.InboundIDs = []string{"v"}
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	if evaluate().Artifact != nil {
+		t.Fatal("unassigned allowed")
+	}
+	binding.InboundIDs = []string{"v", "h"}
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	policy.Enabled = false
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	if evaluate().Artifact != nil {
+		t.Fatal("center B false allowed")
+	}
+	policy.Enabled = true
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	// REALITY must pass through the original saved source compiler, not a
+	// manually substituted client configuration. The final source holds the key.
+	keyBytes := make([]byte, 32)
+	keyBytes[0] = 9
+	key, err := ecdh.X25519().NewPrivateKey(keyBytes)
+	must(err)
+	secret := base64.RawURLEncoding.EncodeToString(keyBytes)
+	ins[0].Security = security.SecurityConfig{Kind: security.KindReality, Reality: &security.RealitySettings{Target: "sni.test:443", ServerNames: []string{"sni.test"}, PrivateKey: secret, ShortIDs: []string{"abcd"}}}
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	req.Source = "saved_draft"
+	req.Selection = []ex.Selection{{NodeID: "node", InboundID: "v", Advertised: ex.Advertised{Host: "public.test", Port: 443}, TLS: ex.TLSInput{ServerName: "sni.test"}}}
+	r = evaluate()
+	if r.Artifact == nil {
+		t.Fatal("compiled REALITY", r)
+	}
+	u, err := url.Parse(*r.Rows[0].URI)
+	must(err)
+	if u.Query().Get("pbk") != base64.RawURLEncoding.EncodeToString(key.PublicKey().Bytes()) || u.Query().Get("sid") != "abcd" {
+		t.Fatal("source-derived REALITY", u)
+	}
+	safe, err := json.Marshal(r)
+	must(err)
+	if strings.Contains(string(safe), secret) {
+		t.Fatal("private key escaped source")
+	}
+	db.Close()
+	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {
+		t.Fatal("mandatory SQL failure hidden", r, e)
+	}
+}
+func hasReason(row ex.Row, code string) bool {
+	for _, reason := range row.Reasons {
+		if reason.Code == code {
+			return true
+		}
+	}
+	return false
+}
+func str(s string) *string { return &s }
+func TestRenderFinalParametersAndRealitySecrets(t *testing.T) {
+	e := ex.PreparedEndpoint{Row: ex.Row{Protocol: "vless", Status: "exportable", Label: "用户 +%41"}, Selection: ex.Selection{Advertised: ex.Advertised{Host: "public.test", Port: 443}, TLS: ex.TLSInput{ServerName: "sni.test"}}, Path: "compiled.inbounds[2]", Member: map[string]any{"id": "11111111-1111-4111-8111-111111111111"}, Final: map[string]any{"settings": map[string]any{"decryption": "none", "flow": "xtls-rprx-vision"}, "streamSettings": map[string]any{"network": "raw", "security": "tls", "tlsSettings": map[string]any{"alpn": []any{"h2", "http/1.1"}}}}}
+	link, reason, err := ex.RenderVLESS(e)
+	if err != nil || reason != nil {
+		t.Fatal(reason, err)
+	}
+	u, _ := url.Parse(link)
+	if u.Query().Get("flow") != "xtls-rprx-vision" || u.Query().Get("alpn") != "h2,http/1.1" {
+		t.Fatal(link)
+	}
+	settings := e.Final["settings"].(map[string]any)
+	settings["decryption"] = "mlkem"
+	if _, r, _ := ex.RenderVLESS(e); r == nil || r.Path != "compiled.inbounds[2].settings.decryption" {
+		t.Fatal(r)
+	}
+	settings["decryption"] = "none"
+	raw := make([]byte, 32)
+	raw[0] = 9
+	key, _ := ecdh.X25519().NewPrivateKey(raw)
+	secret := base64.RawURLEncoding.EncodeToString(raw)
+	stream := e.Final["streamSettings"].(map[string]any)
+	stream["security"] = "reality"
+	reality := map[string]any{"privateKey": secret, "publicKey": "wrong-stored", "target": "wrong.target:443", "serverNames": []any{"sni.test"}, "shortIds": []any{""}, "minClientVer": "26.7.28", "maxClientVer": "26.7.28"}
+	stream["realitySettings"] = reality
+	link, reason, err = ex.RenderVLESS(e)
+	if err != nil || reason != nil || strings.Contains(link, secret) {
+		t.Fatal(reason, err)
+	}
+	u, _ = url.Parse(link)
+	if u.Query().Get("pbk") != base64.RawURLEncoding.EncodeToString(key.PublicKey().Bytes()) || !u.Query().Has("sid") {
+		t.Fatal(link)
+	}
+	reality["shortIds"] = []any{"", "abcd"}
+	if _, r, _ := ex.RenderVLESS(e); r == nil || r.Code != "reality_short_id_required" {
+		t.Fatal(r)
+	}
+	e.Selection.TLS.RealityShortID = str("")
+	reality["minClientVer"] = "26.7.29"
+	if _, r, _ := ex.RenderVLESS(e); r == nil || !strings.HasSuffix(r.Path, "minClientVer") {
+		t.Fatal(r)
+	}
+	// A selected unsupported row suppresses the entire artifact.
+	result, err := ex.ExportRawLinks([]ex.PreparedEndpoint{e})
+	if err != nil || result.Artifact != nil || result.Rows[0].URI != nil {
+		t.Fatal(result, err)
+	}
+}
+
+func TestHY2UnsupportedFinalParametersSuppressWholeFile(t *testing.T) {
+	base := ex.PreparedEndpoint{Row: ex.Row{Protocol: "hysteria", Status: "exportable"}, Selection: ex.Selection{Advertised: ex.Advertised{Host: "host.test", Port: 443}, TLS: ex.TLSInput{ServerName: "sni.test"}}, Path: "compiled.inbounds[4]", Member: map[string]any{"auth": "proof:%41:@/?#+ 空格/用户"}, Final: map[string]any{"settings": map[string]any{"version": 2}, "streamSettings": map[string]any{"network": "hysteria", "hysteriaSettings": map[string]any{"version": 2}, "security": "tls", "tlsSettings": map[string]any{"alpn": []any{"h3"}}, "finalmask": map[string]any{"udp": []any{map[string]any{"type": "salamander", "settings": map[string]any{"password": " psk:%41+ 空格/用户 ", "packetSize": 0}}}}}}}
+	link, r, err := ex.RenderHysteria2(base)
+	if err != nil || r != nil {
+		t.Fatal(r, err)
+	}
+	u, _ := url.Parse(link)
+	if u.Query().Get("obfs-password") != " psk:%41+ 空格/用户 " {
+		t.Fatal(link)
+	}
+	cases := []struct {
+		path   string
+		mutate func(map[string]any)
+	}{
+		{".tlsSettings.alpn", func(s map[string]any) { s["tlsSettings"].(map[string]any)["alpn"] = []any{"custom"} }},
+		{".finalmask.udp[0].settings.packetSize", func(s map[string]any) {
+			s["finalmask"].(map[string]any)["udp"].([]any)[0].(map[string]any)["settings"].(map[string]any)["packetSize"] = 123
+		}},
+		{".finalmask.udp[0].settings.other", func(s map[string]any) {
+			s["finalmask"].(map[string]any)["udp"].([]any)[0].(map[string]any)["settings"].(map[string]any)["other"] = 0
+		}},
+		{".finalmask.udp", func(s map[string]any) {
+			m := s["finalmask"].(map[string]any)
+			m["udp"] = append(m["udp"].([]any), m["udp"].([]any)[0])
+		}},
+		{".finalmask.quicParams", func(s map[string]any) {
+			s["finalmask"].(map[string]any)["quicParams"] = map[string]any{"maxIdleTimeout": 3}
+		}},
+	}
+	for _, c := range cases {
+		t.Run(c.path, func(t *testing.T) {
+			raw, _ := json.Marshal(base.Final)
+			var cloned map[string]any
+			json.Unmarshal(raw, &cloned)
+			e := base
+			e.Final = cloned
+			c.mutate(cloned["streamSettings"].(map[string]any))
+			result, err := ex.ExportRawLinks([]ex.PreparedEndpoint{base, e})
+			if err != nil || result.Artifact != nil || result.Rows[1].Status != "unsupported" || !strings.HasSuffix(result.Rows[1].Reasons[0].Path, c.path) {
+				t.Fatal(result, err)
+			}
+		})
+	}
+}

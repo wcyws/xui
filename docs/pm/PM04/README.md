@@ -102,6 +102,7 @@
 - PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。
 - C09-F07 的当前绑定 + 已入账 lifetime 只读组合已按 [#1419](https://github.com/wcyws/xui/issues/1419) 转属 PM10；本领域 C01-F19 只提供完整 Binding，不解释 B 账本或节点运行状态。
 - 保存 Client/Binding不隐式改写节点运行配置；配置相关变更经中心持久化与明确 Push生效，运行限制同步由 PM10合同定义。
+- [#1978静态导出消费](../PM15/workers/static-links.md)已接通读取当前真实 Client 与完整 persisted Binding，但 applied 链接认证来自原不可变 Frozen 的最终所选成员；当前身份只作变化诊断，不覆盖历史。Binding present/enabled/所选 IDs 与当前中心 B 是独立限制，原源成员不能覆盖当前开关。saved_draft 才经原 CompileFrozen 使用当前身份并标未应用；不调用身份/Binding setter，不把 lifetime 水位或当前 B=true 当 Node 执行。正常同库/历史身份与saved新认证的PM独立证明取唯一任务。
 
 ## 当前状态
 
@@ -156,7 +157,7 @@ preview := drafts.NewPreviewService(transactor, draftRepo, clientRepo)
 compiled, err := preview.CompilePreview(ctx, nodeID)
 ```
 
-实际实现见 [preview.go](../../../internal/controller/drafts/preview.go)、[Draft GetTx](../../../internal/controller/store/drafts/get.go)、[GetService](../../../internal/controller/drafts/get.go)；真实装配见 [controller.go](../../../internal/controller/app/controller.go) 与 [router.go](../../../internal/controller/httpapi/router.go)。PM17 仍拥有冻结与协议投影，compiler 不读数据库、不临时生成身份。预览不创建缺失Draft、不保存版本/运行状态。现[PM16 Draft网页](../PM16/workers/draft-workspace-ui.md)、本包`/clients`及[PM07生产Push](../PM07/workers/center-push-1789.md)已消费保存输入；Client/Binding保存不自动Push，不自动生成B policy。Profile provider、完整Client管理与流量资格/限制同步仍按永久owner后继闭合。
+实际实现见 [preview.go](../../../internal/controller/drafts/preview.go)、[Draft GetTx](../../../internal/controller/store/drafts/get.go)、[GetService](../../../internal/controller/drafts/get.go)；真实装配见 [controller.go](../../../internal/controller/app/controller.go) 与 [router.go](../../../internal/controller/httpapi/router.go)。PM17 仍拥有冻结与协议投影，compiler 不读数据库、不临时生成身份。预览不创建缺失Draft、不保存版本/运行状态。现[PM16 Draft网页](../PM16/workers/draft-workspace-ui.md)、本包`/clients`及[PM07生产Push](../PM07/workers/center-push-1789.md)已消费保存输入；Client/Binding保存不自动Push，不自动生成B policy。当前 B getter、资格同步和显式 A/B 保存/同步已由 [PM10原入口](../PM10/README.md#当前领域合同)接通；完整 Client 管理、Profile 与持久执行展示等剩余目标仍按永久 owner 后继闭合。
 
 ## 接口依据与跨域项
 

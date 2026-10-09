@@ -130,6 +130,8 @@ PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Se
 
 已保存输入对中心确认应用版本的 Diff 复用正常 BuildController 的同 DB preview/repository：一次 `CompileFrozen` 得到 Draft/Bindings/完整Clients/Compiled 和该 Draft 的 LastAppliedRevision；`GetRevision` 从原不可变 NodeRevision 读历史 Frozen，绝不用当前身份重编译历史。`DiffService` 分别比较业务源投影与两份实际 Compiled.JSON，bodyless GET `/api/v1/nodes/{id}/draft/diff` 经原 Xray 工作区显式 Compare 消费；保数值文本、缺侧/null与数组顺序，来源独立显示。Diff不初始化/保存、不创建revision/Task、不推进applied或触发SSH/Push；无applied明确不可比较、历史缺失/错Node/编译失败保真实错误。中心last_applied只说明最后确认，不证明Node此刻运行。精确合同、实际调用边纠正及生产嵌入SPA验收见 [PM17 Diff](../pm/PM17/workers/draft-applied-diff.md#pm独立验收与交付)。
 
+静态 raw 导出按 [#1978唯一合同](../pm/PM15/workers/static-links.md)已接入一个生成/读侧：Clients 的 persisted Binding IDs 与显式 advertised/TLS → C02-F55 → C24-F09 一次 C24-F01 准备 → C24-F04 渲染 → C24-F08 投影 → 同一 artifact Blob。applied 经 C10-F06 get-only 薄读 LastAppliedRevision/原不可变 Frozen，不 Compile 当前 Draft 或替换历史认证；saved_draft 一次原 CompileFrozen且标未应用。当前 Client/完整 Binding/B/A 分离读取，C22-F03薄 Node/SSH adapter 接一次未改 parser，导出只安全关联实际 revision/core/有效窗口/所选入站组及时间；unknown 不造执行，已知限制/源冲突/unsupported 无 partial。root 复用同 DB/repos/SSH 注入，不增加 DB/消费者；导出不初始化、保存、建 revision/Task、入账或自动 Push/同步。中心/Node已知策略差异仅提示待同步，任一侧限制仍独立生效。PM已独立亲验正常root/原Push/嵌入SPA、同Blob的两指定客户端marker及导出零写入/后台poll独立写；完整运行输入与私有CA、system-manager隔离限制取唯一任务。
+
 - Web 不直接拼 Xray JSON。
 - REST DTO 由后端提供方定义并给出示例；PM16 在 `web/src/api` 或对应 feature 中维护 TypeScript 类型。初期不要求引入 OpenAPI/codegen。
 - Compiler 不连接 SSH。

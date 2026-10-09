@@ -16,6 +16,7 @@ import (
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	domaindeployment "github.com/wcyws/xui/internal/controller/deployment"
 	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
+	domainexport "github.com/wcyws/xui/internal/controller/export"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -152,6 +153,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync)
 	services := httpapi.Services{
+		StaticExporter:          domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager)),
 		InboundCopier:           templates.NewInboundCopier(transactor, draftRepository, clientRepository),
 		OutboundCopier:          templates.NewOutboundCopier(transactor, draftRepository),
 		RealityKeyPairGenerator: security.GenerateRealityKeyPair,

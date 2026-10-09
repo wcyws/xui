@@ -1,3 +1,4 @@
+import type { StaticExportRequest, StaticExportResult } from './types';
 /**
  * Production same-origin REST client.
  *
@@ -402,6 +403,10 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 }
 
 class RestApiClient implements ApiClient {
+  exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>> {
+    return staticExportRequest(input, isStaticExportResult);
+  }
+
   readonly kind = 'rest' as const;
 
   async generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>> {
@@ -848,6 +853,42 @@ export function sshTrustChallenge(error: ApiError, nodeId: string): SSHTrustRequ
       !['endpoint', 'algorithm', 'fingerprint'].every((key) => isNonEmptyString((v.observed as JsonObject)[key]))) return null;
   return v as unknown as SSHTrustRequired;
 }
+function isStaticExportResult(v: unknown): v is StaticExportResult {
+  if (!isObject(v) || !Array.isArray(v.rows)) return false;
+  const nullableString = (x: unknown) => x === null || typeof x === 'string';
+  const nullableBoolean = (x: unknown) => x === null || typeof x === 'boolean';
+  const rowsValid = v.rows.every(row => {
+    if (!isObject(row) || !['node_id', 'inbound_id', 'protocol', 'label'].every(k => typeof row[k] === 'string') ||
+        !['exportable', 'blocked', 'unsupported'].includes(String(row.status)) || !nullableString(row.uri) || !Array.isArray(row.reasons) ||
+        !row.reasons.every(r => isObject(r) && typeof r.code === 'string' && typeof r.message === 'string' && (r.path === undefined || typeof r.path === 'string'))) return false;
+    const s = row.source, i = row.identity, b = row.binding, cb = row.center_b, ca = row.center_a, rt = row.runtime, ep = row.endpoint;
+    return (s === null || isObject(s) && ['applied', 'saved_draft'].includes(String(s.kind)) && nullableString(s.revision_id) && isQuota(s.draft_version) && isTimestamp(s.recorded_at) && isTimestamp(s.read_at) && typeof s.unapplied === 'boolean') &&
+      isObject(i) && nullableBoolean(i.changed_since_source) && isTimestamp(i.read_at) &&
+      isObject(b) && ['present', 'enabled', 'selected'].every(k => typeof b[k] === 'boolean') && isTimestamp(b.read_at) &&
+      isObject(cb) && nullableBoolean(cb.eligible) && typeof cb.reason === 'string' && nullableString(cb.expires_at) && isTimestamp(cb.read_at) &&
+      (ca === null || isObject(ca) && isQuota(ca.quota_bytes) && typeof ca.usage_mode === 'string' && isTimestamp(ca.read_at)) &&
+      isObject(ep) && typeof ep.advertised_host === 'string' && isQuota(ep.advertised_port) && nullableString(ep.listen) && (ep.listen_port === null || isQuota(ep.listen_port)) &&
+      isObject(rt) && ['unknown', 'observed_allow', 'observed_block', 'source_mismatch', 'unapplied'].includes(String(rt.state)) &&
+      ['revision_id', 'core_type', 'core_version', 'observed_at'].every(k => nullableString(rt[k])) && isTimestamp(rt.read_at) &&
+      (rt.node_a === null || isObject(rt.node_a) && isQuota(rt.node_a.quota_bytes) && isQuota(rt.node_a.cycle_usage) && typeof rt.node_a.usage_mode === 'string' && typeof rt.node_a.allowed === 'boolean') &&
+      (rt.client_b === null || isObject(rt.client_b) && typeof rt.client_b.eligible === 'boolean' && typeof rt.client_b.reason === 'string' && nullableString(rt.client_b.expires_at)) &&
+      (rt.decision === null || isObject(rt.decision) && typeof rt.decision.inbound_allowed === 'boolean' && typeof rt.decision.client_allowed === 'boolean' && typeof rt.decision.reason === 'string');
+  });
+  return rowsValid && (v.artifact === null || isObject(v.artifact) && typeof v.artifact.content === 'string' && v.artifact.filename === 'xui-links.txt' && v.artifact.media_type === 'text/plain; charset=utf-8');
+}
+async function staticExportRequest(input: StaticExportRequest, accepts: (v: unknown) => v is StaticExportResult): Promise<Result<StaticExportResult>> {
+  let response: Response;
+  try { response = await fetch('/api/v1/subscriptions/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }); }
+  catch { return err('network', 'unreachable', 'Static export response is unreachable'); }
+  let body: unknown;
+  try { body = parse(await response.text()); }
+  catch { return err('fetch', 'invalid_response', 'Static export response is invalid'); }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data)) return err('fetch', 'invalid_response', 'Static export response is invalid');
+  return ok(body.data);
+}
+
 async function onboardingRequest<T>(path: string, method: 'GET' | 'POST', accepts: (v: unknown) => v is T, input?: unknown, status = 200): Promise<Result<T>> {
   let response: Response;
   try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
