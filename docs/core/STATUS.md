@@ -6,7 +6,11 @@
 
 用户明确允许本轮在**文档工作已完成**的前提下推进项目，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md#文档完成后的推进授权)。[#1969](https://github.com/wcyws/xui/issues/1969)的15项整改及[#1973](https://github.com/wcyws/xui/issues/1973)的工作方式落实均已合并、关闭；Supervisor核实该前提后沿正式Role链推进产品。文档责任持续生效，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。
 
-用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取 [#1403](https://github.com/wcyws/xui/issues/1403)与消息箱当前事实，历史#1978手动暂停不约束新任务。恢复只按本次明确授权和[WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)，不能由文档合并推定。当前[#1986多Client静态文件ZIP](../pm/PM15/workers/all-clients-export.md)由PM15-1986接通并独立新p2亲验：正常Clients明确加入各Client持久Binding原请求，逐项原F09一次/完整原结果、全选可用才有同次完整ZIP Blob，原文件解压消费；正常Controller/SQLite/原Push/嵌入SPA的两真实不同认证Client同ZIP、标准解出原native直接固定Xray VLESS/HY2两marker、原字节与认证隔离及export零写已通过；唯一产品PR/Issue、正式Worker验收归档及必要证据迁移/资源收口归该PM，精确终态取#1986，不由checkpoint推定。原[#1984单连接Xray客户端JSON](../pm/PM15/workers/xray-client-json.md)保已交证明来源：正常Clients显式单连接/本地端口、同次完整预览与原Blob直接固定Core的VLESS/HY2两marker。原#1978/#1980/#1982有效source/身份/限制、raw/Base64与指定原客户端证明按未改版本复用，consumer字段转换、额外私有CA和隔离范围保持；本题只补显式集合/ZIP，不扩大完整内部VLESS出站/Template/Relay等其他缺口。完整能力与产品/Role证据取唯一任务和Issue；后继选题先复用有效比较、核实际依赖和排重，指定保全保持。工具事件部署入口见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
+用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取[#1403](https://github.com/wcyws/xui/issues/1403)与消息箱当前事实，历史#1978手动暂停不约束新任务。恢复按明确授权和[WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)，不由文档合并推定。
+
+当前唯一integrating PM15-1988负责[#1988六类保存出站模板](../pm/PM15/workers/outbound-templates.md)：真实CRUD/独立typed当前版本快照、显式同tx保存一个目标出站、正常Templates页面及原表单Save/同库重开Compile。本人实读并在新实现前登记/关闭五旧重复模板候选，原heads/固定源码保留到新交付承接；产品尚未交。PM先提交完整冻结/必要current再创建唯一detached Worker，单写33产品/15current/catalog；独立亲验/同一产品PR与Issue/旧候选及子链资源收口归该PM。普通技术自主冻结，checkpoint不等待新审批，具体完成边界与最小新输入证明取唯一任务。
+
+原[#1986多Client静态文件ZIP](../pm/PM15/workers/all-clients-export.md)及#1978/#1980/#1982/#1984已全交，原F09完整结果/同次ZIP/标准解出文件、认证/字节隔离、固定原consumer/两marker等证据按未变版本复用。#1965六类pure/引用保留集合/原Patch/控件消费同样保持已交，不重验/唤醒accepted。本题仅六类单outbound模板，不扩大完整内部VLESS/Relay、入站/全节点模板、NodeClone或默认Freedom，不自动Push/身份/账本写。保存/Compile/运行分开，GET初始化独立披露；指定保全及两未确认历史accepted/paused保持。工具事件部署入口见[部署记录](../archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
 ## 已有能力与证明边界
 
