@@ -63,7 +63,7 @@ var (
 
 var proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = 21878, 21978, 23278, 23378
 var proofCredential, proofSSHPassword, proofStat = "static-proof-credential-1978", "static-proof-ssh-1978", "static-proof-stat"
-var transportFixture bool
+var transportFixture, fileFixture bool
 
 // Literal expectations are independent of the static renderer and are persisted
 // before the fixture runs Compile or the export HTTP handler.
@@ -85,7 +85,31 @@ func transportExpected(pin string) map[string]any {
 	}
 }
 
+func fileExpected(pin string) map[string]any {
+	return map[string]any{
+		"node_id": "subscription-file-node-1982", "client_id": "subscription-file-client-1982", "vless_uuid": "33333333-3333-4333-8333-333333333333",
+		"hy2_auth": "file:%41:@/?#+ 空格/用户", "salamander_password": "file-psk:%41+ 空格/用户", "node_alias": "Subscription %41+ 用户",
+		"host": "127.0.0.1", "vless_port": 23082, "typed_vless_port": 23081, "hy2_port": 23182, "server_name": "subscription-file-1982.xui.test",
+		"vless_flow": "xtls-rprx-vision", "vless_alpn": []string{"http/1.1"}, "hy2_alpn": []string{"h3"}, "pin_sha256": pin,
+		"marker": "xui-subscription-file-proof-1982", "marker_url": "http://127.0.0.1:23382/marker", "socks_port": 23482,
+		"filename": "xui-subscription-base64.txt", "media_type": "text/plain; charset=utf-8", "source": "applied",
+		"inbound_ids": []string{"vless-file-1982", "hy2-file-1982"},
+	}
+}
+
 func main() {
+	if len(os.Args) == 3 && strings.HasPrefix(os.Args[1], "file-") {
+		fileFixture = true
+		proofNode, proofClient, proofUUID, proofSNI = "subscription-file-node-1982", "subscription-file-client-1982", "33333333-3333-4333-8333-333333333333", "subscription-file-1982.xui.test"
+		proofAuth, proofPSK = "file:%41:@/?#+ 空格/用户", "file-psk:%41+ 空格/用户"
+		proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = 21882, 21982, 23282, 23382
+		proofCredential, proofSSHPassword, proofStat = "file-credential-1982", "file-ssh-1982", "subscription-file-stat-1982"
+		os.Args[1] = strings.TrimPrefix(os.Args[1], "file-")
+		if os.Args[1] == "prepare" {
+			os.Args = []string{os.Args[0], os.Args[2]}
+		}
+	}
+
 	if len(os.Args) == 3 && strings.HasPrefix(os.Args[1], "transport-") {
 		transportFixture = true
 		proofNode, proofClient, proofUUID, proofSNI = "vless-transport-node-1980", "vless-transport-client-1980", "22222222-2222-4222-8222-222222222222", "vless-transport-1980.xui.test"
@@ -135,6 +159,9 @@ func main() {
 	if transportFixture {
 		writeJSON(filepath.Join(root, "expected.json"), transportExpected(pin))
 	}
+	if fileFixture {
+		writeJSON(filepath.Join(root, "expected.json"), fileExpected(pin))
+	}
 	key := make([]byte, 32)
 	_, err = rand.Read(key)
 	must(err)
@@ -153,12 +180,19 @@ func main() {
 	must(secret.Err())
 	_, err = storecredentials.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: proofCredential, Name: "static proof", Kind: credentials.CredentialKindPassword, Username: "static-proof", EncryptedSecret: secret.Value()})
 	must(err)
-	_, err = storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: proofNode, Alias: "Static proof", Host: "127.0.0.1", SSHPort: proofSSHPort, CredentialID: proofCredential})
+	alias := "Static proof"
+	if fileFixture {
+		alias = "Subscription %41+ 用户"
+	}
+	_, err = storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: proofNode, Alias: alias, Host: "127.0.0.1", SSHPort: proofSSHPort, CredentialID: proofCredential})
 	must(err)
 	cr := storeclients.NewRepository(db, tx)
 	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: proofClient, Name: "Static proof user", Email: "proof@xui.test", VLESSUUID: proofUUID, HY2Auth: proofAuth, XrayUserStatIdentity: proofStat})
 	must(err)
 	inboundIDs := []string{"vless-proof-1978", "hy2-proof-1978"}
+	if fileFixture {
+		inboundIDs = []string{"vless-file-1982", "hy2-file-1982"}
+	}
 	if transportFixture {
 		inboundIDs = []string{"ws-proof-1980", "grpc-proof-1980", "xhttp-proof-1980"}
 	}
@@ -187,6 +221,11 @@ func main() {
 		}
 	}
 
+	if fileFixture {
+		inbounds[0].ID, inbounds[0].Tag, inbounds[0].Port = "vless-file-1982", "a-vless-file", 23081
+		inbounds[1].ID, inbounds[1].Tag, inbounds[1].Port = "hy2-file-1982", "b-hy2-file", 23182
+	}
+
 	outbounds := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct-proof-1978", Tag: "direct-proof", Protocol: ir.ProtocolFreedom}}}
 	if transportFixture {
 		for i := range inbounds {
@@ -195,6 +234,13 @@ func main() {
 		outbounds[0].ID = "direct-transport-1980"
 		outbounds[0].Tag = "direct-transport-1980"
 	}
+	if fileFixture {
+		for i := range inbounds {
+			inbounds[i].DefaultOutboundID = "direct-file-1982"
+		}
+		outbounds[0].ID, outbounds[0].Tag = "direct-file-1982", "direct-file-1982"
+	}
+
 	dr := storedrafts.NewRepository(db, tx)
 	patcher := drafts.NewPatchService(dr)
 	_, err = patcher.PatchDraft(ctx, proofNode, drafts.Patch{Inbounds: &inbounds, Outbounds: &outbounds, Core: &drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: fmt.Sprintf("127.0.0.1:%d", proofAPIPort)}})
@@ -216,6 +262,10 @@ func main() {
 				in["streamSettings"].(map[string]any)["xhttpSettings"].(map[string]any)["extra"] = extra
 			}
 		}
+		if fileFixture && in["tag"] == "a-vless-file" {
+			in["port"] = 23082
+			in["settings"].(map[string]any)["flow"] = "xtls-rprx-vision"
+		}
 		if !transportFixture && in["tag"] == "a-vless-proof" {
 			in["port"] = 23078
 			in["settings"].(map[string]any)["flow"] = "xtls-rprx-vision"
@@ -226,7 +276,7 @@ func main() {
 	finalOutbounds := frozen.Compiled.Config["outbounds"].([]any)
 	for _, value := range finalOutbounds {
 		out := value.(map[string]any)
-		if out["tag"] == "direct-proof" || transportFixture && out["tag"] == "direct-transport-1980" {
+		if out["tag"] == "direct-proof" || transportFixture && out["tag"] == "direct-transport-1980" || fileFixture && out["tag"] == "direct-file-1982" {
 			out["settings"].(map[string]any)["finalRules"] = []any{map[string]any{"action": "allow", "network": "tcp", "port": strconv.Itoa(proofMarkerPort), "ip": []string{"127.0.0.1"}}}
 		}
 	}
@@ -244,7 +294,10 @@ func main() {
 		panic("preparation must not mark applied")
 	}
 	writeJSON(filepath.Join(root, "controller.json"), map[string]any{"database": map[string]any{"path": cfg.DatabasePath, "busy_timeout": "5s"}, "http": map[string]any{"enabled": true, "bind_address": "127.0.0.1", "port": proofHTTPPort}, "https": map[string]any{"enabled": false}, "secret_codec": map[string]any{"key_file": filepath.Join(root, "secret-key")}})
-	if !transportFixture {
+	if fileFixture {
+		writeJSON(filepath.Join(root, "request.json"), map[string]any{"client_id": proofClient, "format": "base64", "selection": []any{selection("vless-file-1982", 23082, pin), selection("hy2-file-1982", 23182, pin)}})
+		writeJSON(filepath.Join(root, "literal-input.json"), map[string]any{"typed_inbounds": inbounds, "raw_patch": json.RawMessage(patch), "binding": map[string]any{"node_id": proofNode, "client_id": proofClient, "inbound_ids": inboundIDs, "enabled": true}})
+	} else if !transportFixture {
 		writeJSON(filepath.Join(root, "request.json"), map[string]any{"client_id": proofClient, "format": "raw", "selection": []any{selection("vless-proof-1978", 23078, pin), selection("hy2-proof-1978", 23178, pin)}})
 		writeJSON(filepath.Join(root, "expected.json"), map[string]any{"node_id": proofNode, "client_id": proofClient, "vless_uuid": proofUUID, "hy2_auth": proofAuth, "salamander_password": proofPSK, "host": "127.0.0.1", "vless_port": 23078, "hy2_port": 23178, "server_name": proofSNI, "vless_flow": "xtls-rprx-vision", "vless_alpn": []string{"http/1.1"}, "hy2_alpn": []string{"h3"}, "pin_sha256": pin, "marker": "xui-static-links-proof-1978", "marker_url": "http://127.0.0.1:23378/marker", "filename": "xui-links.txt", "media_type": "text/plain; charset=utf-8", "source": "applied"})
 	} else {

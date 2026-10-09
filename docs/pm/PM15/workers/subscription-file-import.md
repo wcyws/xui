@@ -106,4 +106,10 @@ PM 自己已在规划自然节点分别查四个 Zcode execution/return 标签�
 
 ## 执行与验收
 
-本节尚无实施或能力成功证明。Worker 在实际执行后替换为本人实读、提交/检查、完整材料和剩余；交回后 PM 接管本节，补自己的独立亲验、唯一产品及子链/资源真实结果。精确 merge/Issue/accepted/archive 各自取实际回执，阶段材料不等于完成。
+WORKER-PM15-1982 本人在 assigned detached clean `92b9d01087d2ca2f13b99ead90c19385d5f61c6a` 开始；完整合同 SHA256 `c0e042de7e64966beb5f98fa0f63ffb0765f22f00d88d21bef59bb8096448ecb`。本人非空持久 thread `01a11ffa-96c6-7e42-9390-ec1fcca55bb3`、turn `01a11ffa-97ab-76c0-b14e-0717992e75a3` 的实际 `gpt-6.1-sol/xhigh/never/full` 由原 turn_context 与 status/live 核实，capi 自有 HOME/CODEX_HOME/socket，分页持久列表找到本人。daemon 全局默认与本 turn 显式配置区分，不据默认冒报。原始回执在本人 `.local/subscription-file-import/startup.json`、`thread-read.json`、`turns.json`、`persistent-list.json`。
+
+本人从 assigned README 唯一链完整读 USER_REQUIREMENTS/DELIVERY、本任务与 shared static/transport 合同、七 catalog 源/镜像/API和直接边、适用 PRODUCT/ARCHITECTURE、WORKFLOW 创建/通信/返回；原 Supervisor assignment/reference-read/path-audit只作核边界，#1978/#1980有效证明按版本复用、不唤醒或重跑原矩阵。Reference 本人实读和 hash 在 `.local/subscription-file-import/reference-read.json`：3x-ui原完整列表编码；固定原 v2rayN AddBatchServers/common、Fmt/协议 Add、真实ID/SQLite/SaveConfig、InitApp/ProfileItems、ContextBuilder/Generator及字段转换。采用原完整列表包装/真实批量导入；拒绝公开服务、自动格式和源字段重写。shared Xray/3x-ui HEAD clean与冻结一致。
+
+PM纯文档 `88f04e0238dcb230d4bdceb5b700df93033cfd35` 实际 fetch并 cherry-pick 为 `38b30e4d`，本人完整读 PM16 current/WEB API与static段、API C02-F55、core static正文并 handled/receipt。此导入只含 PM 六个文档路径，无本人越权改单写；原冻结业务合同/12路径/literal不变，PM不重复cherry-pick该导入。新实现继续基于此 detached 链返回连续提交。
+
+文档唯一新增格式/执行落点仍本任务；Worker只原位替换本节，保完整共享合同及原有效证明。其余current/catalog由PM单写，现行冻结“待实施/亲验”表述由PM在实际验收后原位更新。当前实现与运行材料处于验证，尚无本次完整导入或连接成功声明；最终结果在真实runner退出后替换本段。

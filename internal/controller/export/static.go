@@ -16,7 +16,12 @@ func (s *Service) ExportStaticSubscription(ctx context.Context, r ExportRequest)
 	if err != nil {
 		return ExportResult{}, err
 	}
-	rendered, err := ExportRawLinks(endpoints)
+	var rendered ExportResult
+	if r.Format == "base64" {
+		rendered, err = ExportBase64(endpoints)
+	} else {
+		rendered, err = ExportRawLinks(endpoints)
+	}
 	if err != nil {
 		return ExportResult{}, err
 	}
