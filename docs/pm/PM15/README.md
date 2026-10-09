@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-[#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已完成原源码实读与完整合同冻结，尚待实现/亲验：原Clients格式选择新增xray_json与显式本地SOCKS端口，F09一次F01→F06调用原F04一次受限URI→F08同artifact，完整单loopback SOCKS/单proxy JSON直接交固定Xray分别验证VLESS/HY2 marker。native叶pin命中先于CA/SNI，与已交官方HY2 URI仍需正常CA/SNI的边界分开；无pin正常CA/SNI。PM15-1984单写精确current/catalog，管理唯一正式Worker、独立集成/返修/亲验/合并及资源收口；完整例子、single writer、最小材料与PM新私有p2路径取唯一任务。
+[#1984 单连接 Xray 客户端 JSON](workers/xray-client-json.md)已完成原源码实读与完整合同冻结，尚待实现/亲验：原Clients格式选择新增xray_json与显式本地SOCKS端口，F09一次F01→F06调用原F04一次受限URI→F08同artifact，完整单loopback SOCKS/单proxy JSON直接交固定Xray分别验证VLESS/HY2 marker。native叶pin命中先于CA/SNI，与已交官方HY2 URI仍需正常CA/SNI的边界分开；无pin正常CA/SNI。PM15-1984单写精确current/catalog，管理唯一正式Worker、独立集成/返修/亲验/合并及资源收口；完整例子、single writer、最小材料与PM新私有p2路径取唯一任务。 唯一产品draft [PR #1985](https://github.com/wcyws/xui/pull/1985)已创建；正式WORKER-PM15-1984从冻结3e10904d detached启动，真实thread `01a1203d-cf74-71a1-a1ee-ca6d7c104967`/首非空turn `01a1203d-d044-7302-ae23-fa08d7cf02bf`，PM亲核gpt-6.1-sol/xhigh、never/full、capi自有daemon与持久分页列表。原唯一request/result与本人核验存assigned `.local/xray-client-json/worker-{request,result,start-verified}.json`；运行回执不代替产品交付。
 
 [#1982 静态订阅文件整体导入](workers/subscription-file-import.md)已接通并通过PM独立亲验：正常Clients原dialog选择raw/Base64；一次F01/source准备，F05调用原F04一次包装完整列表，再交F08同次preview/Blob。整份Blob原文本直接进入固定v2rayN7.25.4原AddBatchServers，导入自然退出后真实SQLite持久VLESS/HY2两Profile；其中导入VLESS经原ContextBuilder/Generator/Xray26.7.28连接marker，独立新p2实际退出0。原source/身份/限制/URI不变，HY2原TrimEx/清ALPN/pin转换与额外私有CA、隔离范围如实保留。首轮p1因REST文件名漏接退出1，decision985只准许该条件窄修；失败材料与新p1b/p2分开。PM15-1982管理唯一正式Worker、单写shared current/catalog，完整实现、取版回执、13/13单写路径和亲验证据取唯一任务；产品/Issue及Worker自然终态/accepted/archive/Git资源收口取#1982实际终包，PM自身clean树/分支留Supervisor。
 
