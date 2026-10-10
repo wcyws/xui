@@ -1,5 +1,16 @@
 # PM15 Reference实读
 
+## 整份 node 保存模板 #1993
+
+PM15-1993 在 assigned `62bb6c29cf9aa80ca0a5119c1c4fff9e40a350c6` 本人实读当前文档链/授权五文件/完整适用15行 catalog 与六模板 API、旧两类型任务及原 provider/consumer。GetTx/SaveTx/四组 Patch/copyDraftTx/全 target Binding reader/root、完整 TemplatesPage/REST arm/原 Xray Save/Clients关联/CompileFrozen身份投影均已核；原证据按未变版本复用，不把实读当产品验证。实际路径/hash/范围在 assigned `.local/node-templates/preflight/provider-consumer-read.json`，当前完整产品合同与证明输入/oracle只有 [node-templates](workers/node-templates.md)。
+
+| 固定 Reference / 本人实读 | 选择与原因 |
+|---|---|
+| remnawave/backend `b22970cc88481a7e278b5767721672a18f8b2ada`；config-profile.service get/list/create/update/updateTransactional，repository create/findByUUID/update/getAll/getByUUID及includeInbounds/includeNodes，converter/entity、ConfigProfiles/ConfigProfileInbounds/ToNodes模型 | 配置定义/节点关联/身份分离与真实保存查询适用；不采 finalJSON来源、排序/healing/清clients、cache/squad、关联重建或更新模板自动 startAllNodes。XUI未配置target可直接保内部集合ID/tag/引用。 |
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`；inbound-clone.ts全文和 coerceInboundJsonField | 独立配置与成员分离适用；XUI独立GlobalClient/Binding故不采其UUID跨node理由、清listen/默认disabled/随机port/计数重置、JS JSON clone/fallback空配置。 |
+
+两个共享 checkout 固定 HEAD/clean 已核、只读。普通新 node schema/DTO/空值/错误沿实际 typed 保存/原 decoder 择优冻结，不索 Supervisor 逐字段批准，不加通用校验/克隆注册层。Worker 必须本人实读并回执实际冻结版本，不能冒用本人的或历史回执。当前产品/独立生产亲验尚待完成；旧1990原271+16附录/184源映射与旧固定消费者保全，不重跑 accepted 网络矩阵。
+
 ## 两P0已保存入站模板 #1990
 
 PM15-1990在assigned初始`c608471af4caf4fb40805217f4c5d15210c513d1`完整读原assignment四文件/公开Issue、当前启动链/适用产品架构/catalog双镜像/六API，以及#1988模板和#1962入站Copy完整适用合同；实际同库模板仓储、GetTx/SaveTx、Patch适配、全部Binding读取、pure深副本、HTTP/root/REST/Templates与原Clients身份投影已读。本人source/hash/实际Reference版本与public/runtime/allowlist原件在assigned `.local/inbound-templates/preflight/`，固定产品与任务已精确集成，PM独立完整读diff/实际provider-consumer及runner输入-oracle，用自己的全部新literal/fresh DB-key亲跑正常Controller/SQLite/嵌入SPA两P0和SQL失败，48阶段完整15表/schema核对通过；新合同/材料/边界只有 [inbound-templates](workers/inbound-templates.md)。

@@ -127,7 +127,7 @@
 
 - [#1965保存出站Copy](../PM15/workers/cross-node-outbound-copy.md)复用原同tx `copyDraftTx`：纯GetTx读取最新保存源/目标，原PatchService仅接完整目标Outbounds列表→原GetTx/SaveTx。一次WithTx只改目标Document/version+1/UpdatedAt，缺行不初始化；源及其他组/applied/身份Binding/账本保持。无新provider或standalone保存责任变化，中心保存后仍由原控件独立Save/重开/Compile消费。
 
-- [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)增加 `SaveTx(ctx,tx,Draft)`复用原编码/三列UPDATE/readback，只用显式tx。F06在同一事务通过窄adapter调用原F02（GetOrCreate委派GetTx、Save委派SaveTx），缺保存行不创建，Version仍由F02加1。原standalone Save/Patch事务与错误合同保持；Copy独有Draft+Binding原子边界不扩为全局CAS，Profile缺provider保持真实失败。
+- [#1962 跨节点Copy](../PM15/workers/cross-node-inbound-copy.md)增加 `SaveTx(ctx,tx,Draft)`复用原编码/三列UPDATE/readback，只用显式tx。F06在同一事务通过窄adapter调用原F02（GetOrCreate委派GetTx、Save委派SaveTx），缺保存行不创建，Version仍由F02加1。原standalone Save/Patch事务与错误合同保持；Copy独有Draft+Binding原子边界不扩为全局CAS，Profile缺provider保持真实失败。 [#1993 node模板](../PM15/workers/node-templates.md)冻结C08-F04新增分支：同caller-owned tx读current template/已有未配置target/全部空Binding，解码完整Document仅明确APIAddress，copyDraftTx传四个完整非nil组→原Patch/SaveTx一次Version+1/readback；保target NodeID/CreatedAt/applied，失败零result/原cause/rollback。原standalone两个repo独立事务及旧两模板单组追加保持，不新增root/provider装配；产品亲验待交。
 
 - 中心服务持久保存Node配置与修订，UI缓存不是唯一来源；保存返回已保存内容/标识但不更改节点运行配置。
 - PM17 保存并向 PM05 提供按 stable ID 对齐的完整 typed inbound/outbound carrier，包括实际 transport/security/advanced 及协议 arm；opaque Profile.Config 不自动成为字段 provider，不发明 profile 覆盖优先级。

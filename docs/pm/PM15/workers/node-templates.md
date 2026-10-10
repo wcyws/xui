@@ -1,0 +1,193 @@
+# #1993 整份保存配置的独立 node 模板
+
+## 目标、版本与责任
+
+唯一产品任务 [#1993](https://github.com/wcyws/xui/issues/1993)，tracking [#1403](https://github.com/wcyws/xui/issues/1403)。integrating PM `PM15-1993`，直属稳定 `SUPERVISOR`；PM assigned `/work/xui/.worktrees/pm15-node-templates`，唯一产品 branch `codex/pm15-node-templates`，初始 `62bb6c29cf9aa80ca0a5119c1c4fff9e40a350c6`。本文件与必要 current 的冻结提交是唯一 Worker 起点；创建后实际 request/result、thread、冻结 HEAD 与取读回执落本任务的交付记录和原 Issue，不填假值。
+
+正常 `/templates` 增加第三种 `node` 模板：明确 source Node 的整份已保存 typed `drafts.Document` 独立快照、CRUD/当前版本，明确实例化到已有未配置、无 applied、全部 Binding 为空的 target。保完整四组和内部 ID/tag/顺序/引用，仅覆写用户明确输入的目标 Core APIAddress。随后由用户原 Xray 控件独立编辑/Save、原 Clients 显式关联已有 GlobalClient、同 DB/key 新 Controller 与新 browser 原 Compile 实际消费两 P0 身份及完整配置。
+
+源的 active inbound 仅 VLESS/Hysteria2，active outbound 仅 Freedom/Blackhole/SOCKS/HTTP/Hysteria2/WireGuard；inactive VLESS arm 必须保值。已有目标覆盖/合并、NodeClone、完整内部 VLESS/Relay、自动 Push 及默认 Freedom 集合仍不在本能力。原两种单值模板、Copy、静态导出已交合同与证明继续有效，不宣称全模板完成。
+
+PM 单写下面 13 份 current/catalog，先冻结本文件并提交必要 current，再创建唯一正式 detached `WORKER-PM15-1993`。Worker 初始 `gpt-6.1-sol/xhigh`、never/full、自有 capi 环境：已有 provider 足够，完整载体与三个互斥 wire arm、同 tx 保存及生产证明需要较细核对，选择允许升档而不增加协作者。Worker 不另建 branch/PR、不使用辅助 agent、不承担 PM 的 Zcode 管理；只向 PM15-1993 报告，PM 产品独立验收和合并。
+
+## 首读与实际依赖
+
+按 assigned `docs/README.md` 唯一链 → USER_REQUIREMENTS → DELIVERY → 本任务（Worker route），取 PM15 current/REFERENCE_NOTES、PRODUCT 的定义/P0/身份/高级配置/保存应用/非目标、ARCHITECTURE 的总体/依赖/单生成、下列完整适用 catalog/API 与实际 provider/consumer。创建和通信按 CODEX_ROLE_WORKFLOW 的本人动作；无须读 PM 的 Zcode 管理章节。
+
+本人应完整读同任务授权 `/work/xui/.local/supervisor-node-templates-20261010/{assignment.md,cycle-publication.md,path-audit.json,catalog-read.json,dedup-decision.json}` 与同文 Issue1993。不要把旧活动 PM/Worker 指令当当前派单。原 [inbound-templates](inbound-templates.md) 的完整两 P0 typed/配置身份/保存消费与原 [outbound-templates](outbound-templates.md) carrier/wire 是直接前提；原 [入站 Copy](cross-node-inbound-copy.md) 只复用已有 Tx adapter/provider，模板不复用成员复制。
+
+| 实际链 | 必须本人核的 provider/consumer |
+|---|---|
+| C08-F01/F11 → C01-F21/F40/F41/F02 | templates types/service/inbound_template；store/templates 原五字段 CreateTx/UpdateTx/GetTx/scan；draft GetTx 与 decodeDocument |
+| C08-F04 → C01-F42/F21/F18/C10-F02 | instantiate/instantiate_inbound/copy_inbound 的 copyDraftTx；ListBindingsByNodeTx 全集合；Document/EmptyDocument/types/PatchService/SaveTx；app/controller.go 原同库 reader 注入 |
+| C02-F59..F64 → templates service | HTTP templates 的严格请求解码、common DecodeJSON/error/result；六 route 的既有 router 只读 |
+| C29-F09 → REST → 原保存消费 | 完整 TemplatesPage 与 templates API types/decoder/tests；原 XrayPage Save/Compile 与 ClientsPage BindingEditor/assignClient；CompileFrozen/BuildNodeIR 的 UUID/HY2Auth/stat/default/dialer 真实投影 |
+| 正常证明 | 原 tools/inbound-templates-proof/prepare.go/run.mjs 的私有输入、正常 Controller/SQLite/嵌入 SPA、独立 oracle/全表阶段比较/进程清理；只复用组织，不重跑旧 accepted 网络矩阵 |
+
+PM15-1993 已在 assigned 初始 HEAD 实读以上入口，证据 `.local/node-templates/preflight/provider-consumer-read.json`。Worker 必须自己实读所用完整函数和直接 provider/consumer；不足定向补查，不冒用 PM 或前任回执。
+
+固定 Reference 只读：remnawave/backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 config-profile.service get/list/create/update/updateTransactional，repository 对应持久方法、converter/entity、ConfigProfiles/ConfigProfileInbounds/ToNodes 模型；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 inbound-clone.ts 与 coerceInboundJsonField。采用配置定义/节点关联/用户身份分离、独立配置与真实持久读取；拒绝 finalJSON 输入、clean clients/healing、关联全删重建/cache/squad/自动 startAllNodes、清 listen/默认 disabled/随机端口/计数重置、JS JSON clone 和空配置 fallback。普通 Go/JSON/React 选择沿当前代码择优，不要求 Supervisor 逐字段批准。
+
+## 完整快照与版本合同
+
+新增 payload schema `xui-node-template/v1`，精确对象：`{schema_version,type,version,source,document}`，`type:"node"`，`source:{node_id,draft_version,saved_at}`；`document` 为原 `xui-draft/v1` 整份 typed Document。保原五字段 Template entity/SQL/3006 迁移，不加列、历史表、cache/CAS/自动同步或第二真相。
+
+Create 在原 WithTx 中对明确 source NodeID 调 GetTx，序列化完整 Document，再原 CreateTx/readback；新 template ID/current version1。Update 读已有 current template，要求同一 actual type，再读取本次明确保存 source，替换完整当前 snapshot、version+1、原 UpdateTx/readback；可明确换源，不能换模板 type。Get/List 按持久 actual type 解码安全 view；List 非 nil 空集合，混合三类型保持原排序。Delete 只删除模板定义，实例及后来的身份关联保持。源后续保存/成员变化、模板更新/删除都不追随或回写旧实例；模板 version 与 source/target Draft version 分开。
+
+source 只读配置，不读取 source Binding/GlobalClient。完整保留 Inbounds/Outbounds/Core/RawPatch、内部 ID/tag/顺序/default_outbound_id/dependency_outbound_id/dialer tag、typed 与 opaque/RawMessage、大数/presence、RawPatch absent/null/value、所有未选协议 arm、ProfileRefs/UI 字段和配置中的秘密。仅按 active protocol 判断授权，不把 inactive VLESS 值当 active VLESS；实际 VLESS outbound/其他未授权 active protocol 拒绝。不得从 Compiled 逆建、拣子字段重造、清秘密、修复 Profile/bad config 或恢复保存前数字词法。source 的 NodeID、Draft version/created/applied/revision、SSH/Node 资源、Client/Binding/A-B/账本/Task 不进入 Document 副本。
+
+## HTTP 与安全 view：第三个互斥 arm
+
+原六路由和 common envelope/status/code/request_id 不变；原两 arm 的精确 required/unknown/null/wire/response 取原任务，原字段不能新增或省略。新 node wire 如下，全部字段 required、non-null、string；name/source/target/APIAddress 非空、原值不 trim。未知或混合字段即使为 null 也拒绝；body 仍原 1MiB/单 JSON 值。这里只要求明确非空 APIAddress，不增地址语法/推断规则，原 Compile 负责实际适用性。
+
+| 原路由 | node arm |
+|---|---|
+| POST /api/v1/templates | `{"type":"node","name":"saved-node","source_node_id":"source"}` |
+| PATCH /api/v1/templates/{id} | 与 Create 同三字段，要求持久 template actual type=node |
+| GET /api/v1/templates / GET /api/v1/templates/{id} | 只返回下面安全三类型 union，node source 不带单值 selector |
+| DELETE /api/v1/templates/{id} | 保原 `{"template_id":"id"}`，只定义 |
+| POST /api/v1/templates/{id}/instantiate | `{"type":"node","target_node_id":"target","api_address":"127.0.0.1:16102"}` |
+
+node 安全 TemplateView 精确 10 个 top-level key：`id,name,type,schema_version,version,source,created_at,updated_at,counts,environment`；`source` 精确 3 个 key `node_id,draft_version,saved_at`；`counts:{inbounds:number,outbounds:number}` 为实际集合长度（含零），`environment:[]EnvironmentValue{name,value}` 非 nil。没有 protocol/references、单 inbound/outbound ID、document/payload/raw patch/身份/秘密。环境由原命名白名单聚合，包含 Core type/target version/APIAddress 及各入出站的 Listen/port/interface/证书文件或上游地址等必要适用信息；必须命名所属入出站，拒绝枚举任意 opaque 字段或把 auth/私钥/Sockopt dialer 字符串当环境。沿原含 `://` 或 `@?#` 的认证环境隐藏规则；UI 说明文件/监听/上游需用户在原编辑器核查。
+
+node InstantiateResult 精确 `{"type":"node","template_id":"id","template_version":1,"draft":<真实 target Draft>}`，不伪造 inbound_id/outbound_id；原 inbound/outbound 结果完全保持。REST decoder 逐 arm 校验 exact keys/schema/source/counts/真实 target NodeID，继续 lossless-json；必要类型扩展不改变旧 payload 或浏览器数值。Go struct/helper 的具体组织由 Worker 沿原风格选择，不能为第三 arm 引入通用注册框架。
+
+原错误映射保留：输入/actual type 不匹配/未授权 active protocol INVALID/400，缺模板/source/target NOT_FOUND/404，已配置/applied/Binding target CONFLICT/409，坏持久 snapshot 沿原 templates.snapshot_invalid/500，真实 tx/provider/Save 失败 INTERNAL_ERROR/500 且直接调用保原 cause。失败零 result、HTTP 无 partial data，不回显配置/SQL 内部文本，不重试或假成功。
+
+## Instantiate：一个 tx、一个完整 target 保存
+
+1. 原 WithTx 内读 current template/GetTx target/现 ListBindingsByNodeTx 的全部 target Binding；所有 reader 与 Save 使用同一个 caller-owned `*sql.Tx`，不读 source、不开第二事务/DB。root reader 已注入，不增装配/调用边。
+2. target 必须有原保存行，其 Document schema 沿原 decoder 为 xui-draft/v1；`len(Inbounds)==0 && len(Outbounds)==0`（nil/空都空）、`Core==CoreMetadata{}`、`RawPatch.Present==false` 且 Value 为 omitted/nil/空白或 JSON null，才是未配置。Present=true 即使 value=null 也不是空态；Present=false 但有非 null value 也不视为空态。target.LastAppliedRevision 必须为空；全部 Binding slice 长度必须零，disabled/空 InboundIDs/悬空记录也不能忽略。不给 version=1 条件，不要求 Node 元数据、A/B/history/Task/snapshot 为零，不清除/合并既有状态；missing target GetTx 原404且不初始化。
+3. 解码取得独立完整 Document，仅赋 `Document.Core.APIAddress=input.APIAddress`。CoreType/TargetVersion、监听/端口/证书文件/其他地址、所有 ID/tag/顺序/引用保值；不改名/生成 ID/身份、不补 Freedom/默认路由、不搬文件或修复坏配置。
+4. 复用现 `copyDraftTx` + `drafts.NewPatchService`，四个完整组 Inbounds/Outbounds/Core/RawPatch 全部非 nil；一次原 SaveTx/readback、target Version+1。原 Patch 可能再 GetTx 同一 target，允许原行为；禁止绕过 Patch 或复制 source Draft envelope。保 target NodeID/CreatedAt/LastAppliedRevision 和全部独立状态；UpdatedAt 为原数据库返回。只有 commit 成功才返回 current template version 和真实保存 Draft；任一失败零 result/cause/rollback。
+
+原 standalone Patch 的两个 repo 调用/独立事务责任不变；原两单值模板仍仅完整追加一个对应组并原 SaveTx。无 source Binding/identity read 或 Binding writer、自动 Compile/Push/SSH/Task。正常 Draft GET 可先独立初始化空行再 F08 身份读取失败；这与模板命令各自事务分开披露。
+
+## 正常 Templates 与原消费者
+
+第三 type=node 的源选择只 Saved Node 和读回 Draft 当前版本，不要单 inbound/outbound selector；保存使用 backend source GetTx，不送浏览器 Document/local。预览显示来源/current version/两个实际 count 和命名环境/未配置目标要求，不伪造 singular protocol。显式 target 与 APIAddress 输入；node 不显示 tag/单值 port/default/dependency/dialer 映射控件，内部集合引用保值。新旧类型同 List/Get/CRUD/current version，Update 同 actual type 重新取明确保存 source，确认 Delete 只定义。
+
+成功显示真实 template version/target Draft version 和原 Xray/Clients 链接，不导航、不覆盖别的 local workspace、不自动关联/Compile/Push。沿原 token 在 type/source/target/template/API/Reload/Cancel/新编辑变化时使旧选择/结果失效并拒绝迟到响应；pending/error/notice 的原行为保持，失败保用户输入/code/request_id。适用性由用户原 Xray 控件独立检查/编辑/Save；原 Clients 给已有 GlobalClient 明确选择两 P0 target inbound 与 enabled 后保存，原 CompileFrozen 才投影真实 UUID/HY2Auth/stat/default/dialer。Compile 对原 Profile/raw patch/Core/API/引用错误照常返回，中心保存/Compile 都不代表运行。
+
+## 精确单写 allowlist
+
+Worker 最多以下 23 个产品/任务路径，按实际需要使用，不要求填满；新的文件可创建，其他 provider/consumer 全只读。唯一 Worker assigned `/work/xui/.worktrees/worker-pm15-node-templates-1993`，detached 于本合同冻结提交；不得触碰 PM current、其他树/共享资源或自行建第二产品 branch。
+
+```text
+internal/controller/templates/types.go
+internal/controller/templates/doc.go
+internal/controller/templates/service.go
+internal/controller/templates/instantiate.go
+internal/controller/templates/inbound_template.go
+internal/controller/templates/node_template.go
+internal/controller/templates/node_template_test.go
+internal/controller/templates/instantiate_node.go
+internal/controller/templates/instantiate_node_test.go
+internal/controller/httpapi/templates/templates.go
+internal/controller/httpapi/templates/templates_test.go
+internal/controller/app/node_template_integration_test.go
+web/src/api/types.ts
+web/src/api/ApiClient.ts
+web/src/api/restApiClient.ts
+web/src/api/unavailableApiClient.ts
+web/src/api/mockApiClient.ts
+web/src/api/templates.test.ts
+web/src/pages/TemplatesPage.tsx
+web/src/pages/TemplatesPage.test.tsx
+tools/node-templates-proof/prepare.go
+tools/node-templates-proof/run.mjs
+docs/pm/PM15/workers/node-templates.md
+```
+
+PM 单写 13 current/catalog：PM15 README/PLAN/REFERENCE_NOTES；PM16 README/WEB；PM17 README；PM04 README；core STATUS/ARCHITECTURE/DELIVERY_STAGES；catalog API_COMMANDS/active_function_ownership.csv/FUNCTION_CONTRACTS.md。本文件首次冻结归 PM，Worker 以后只追加真实交付材料/代码链/取版/命令/结果，不擅改冻结业务边界。
+
+catalog 只 15 行：C08-F01/F02/F03/F04/F10/F11、C02-F59..F64、C29-F09 仅 name/input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task；C01-F18 仅 state_contract 的 F04 全部空 Binding caller 事实；C10-F02 仅 state_contract/test/active_worker_task 的 F04 四组分支。源/MD 所有适用字段同文，含 Paths/Worker task（缺原字段只镜像补回源表值）。534 永久 owner/ID/points、原 calls/callers/active_call_edges 不变。scope 外若实际必需，先给确切 provider/consumer、路径与原因交 PM→Supervisor 窄扩；本题无业务代码/fallback/历史兼容删除授权。
+
+## Worker 必交可运行材料与完整 caller input
+
+产品同时交 tracked `tools/node-templates-proof/prepare.go` 与 `run.mjs`，不交结论替代 runner。私有 deps/input/DB/key/Controller/config/browser/日志在各自 assigned `.local/node-templates/`，不改依赖锁、产品配置或旧证明脚本。沿原脚本组织提供 `deps/test/build/proof` 模式；正常 `web/build-production.sh` 编译真实 embedded SPA/Controller，不能用开发 server/mock 替代；deps 安装在本任务私有目录，必要 node_modules 指向同树私有依赖，清理仅本题拥有内容。
+
+`prepare.go -mode prepare|snapshot|fail-on|fail-off -input <caller JSON> -db <fresh SQLite> -key <fresh key> -output <JSON>`：仅建立原 domain fixture/原 migration 和两类旧 template baseline；第三类型模板与实例必须经正常 browser/API 创建，不能 SQL 或新 service 预置假成功。prepare 拒绝复用现存 DB/key，真实随机新 key 自有0600，原14 migrations→仅原3006 forward→reopen0 验证。snapshot 保存所有15业务表的全部行/列与完整 schema，blob 为 hex、稳定排序，大数 lossless；fail-on/off 只针对 retry_target 的 node_drafts 原 Save UPDATE 安装/移除一个真实 SQLite RAISE(ABORT) trigger。
+
+完整 caller 输入形状如下；Worker 用自己 w1 literal，PM 读 fixed diff 与完整 input/oracle 后另写全部新 p2 literal/fresh DB-key，不能只换 run-dir。支持可明确选择 Chrome 路径/私有依赖路径，不造通用实验室。
+
+```json
+{
+  "fixture_id":"node-1993-w1",
+  "source_id":"node-1993-w1-source",
+  "target_v1_id":"node-1993-w1-v1",
+  "target_v2_id":"node-1993-w1-v2",
+  "retry_target_id":"node-1993-w1-retry",
+  "legacy_target_id":"node-1993-w1-legacy",
+  "configured_target_id":"node-1993-w1-configured",
+  "binding_target_id":"node-1993-w1-bound-empty",
+  "applied_target_id":"node-1993-w1-applied-empty",
+  "missing_target_id":"node-1993-w1-missing",
+  "client_id":"node-1993-w1-client",
+  "guard_client_id":"node-1993-w1-guard-client",
+  "template_name":"node 1993 w1 version one",
+  "template_name_v2":"node 1993 w1 version two",
+  "listen":"127.0.0.11",
+  "interface":"node-1993-w1-iface",
+  "certificate_file":"/fixture/node-1993-w1-cert.pem",
+  "key_file":"/fixture/node-1993-w1-key.pem",
+  "source_api_address":"127.0.0.1:16101",
+  "target_v1_api_address":"127.0.0.1:16102",
+  "target_v2_api_address":"127.0.0.1:16103",
+  "retry_api_address":"127.0.0.1:16104",
+  "vless_uuid":"13dd7709-687f-4b08-8dd8-7e964c3be240",
+  "hy2_auth":" node-1993-w1/+?#@ auth ",
+  "stat_identity":"node-1993-w1-stable-stat",
+  "vless":{"id":"node-1993-w1-in-vless","tag":"node-1993-w1-vless","port":39711,"edited_tag":"node-1993-w1-vless-edited","edited_port":39713,"unsaved_port":39714},
+  "hysteria2":{"id":"node-1993-w1-in-hy2","tag":"node-1993-w1-hy2","port":39712},
+  "outbounds":{
+    "freedom":{"id":"node-1993-w1-out-free","tag":"node-1993-w1-free"},
+    "blackhole":{"id":"node-1993-w1-out-block","tag":"node-1993-w1-block"},
+    "socks":{"id":"node-1993-w1-out-socks","tag":"node-1993-w1-socks"},
+    "http":{"id":"node-1993-w1-out-http","tag":"node-1993-w1-http"},
+    "hysteria2":{"id":"node-1993-w1-out-hy2","tag":"node-1993-w1-hy2-out"},
+    "wireguard":{"id":"node-1993-w1-out-wg","tag":"node-1993-w1-wg"}
+  },
+  "outbound_template_name":"node 1993 w1 legacy outbound",
+  "outbound_instance_tag":"node-1993-w1-legacy-out",
+  "inbound_template_name":"node 1993 w1 legacy inbound",
+  "inbound_instance_tag":"node-1993-w1-legacy-in",
+  "inbound_instance_port":39715
+}
+```
+
+prepare 独立构造并输出 expected typed source：两 P0 inbound 与按上表顺序的六 outbound；原完整 inactive carrier、opaque max uint64/typed max int64/false pointer/null/零值/有序数组/UI 保值 witness；原 Core xray/26.7.28 与明确 source API；RawPatch 为可编译对象（log warning 与 opaque 大数 witness）。实际两入站 default_outbound_id 均明确 freedom ID、VLESS inbound Sockopt dialer=freedom tag、HTTP dependency=freedom ID、SOCKS Sockopt dialer=freedom tag，Compile 不补路由；原 auth/TLS/文件配置用本次 caller literal。ProfileRefs 的非空保值与真实缺 provider 错误放相关 Go 测试，不修复成能编译 fixture。
+
+target_v1/v2/retry 为已保存 EmptyDocument，其中至少一目标通过原 Patch 明确保存空四组而 version>1，证明不靠version1；legacy target 有旧单值模板所需明确 freedom 候选，configured target 有配置；binding target 是空 Document 但 disabled/空或悬空 InboundIDs Binding；applied target 是空 Document 且有真实本节点历史 applied。另在独立 source/configured/guard 状态中建立非零 Client/Binding、Node A/B policy、watermark/usage、revision/applied、Task 与 node_snapshots；这些不是新实例的额外拒绝条件。用原加密的无效 SSH private-key fixture 阻止真实连接，保原 Controller polling 运行并记录其实际结果，不关闭 polling 或排除 snapshot 表。
+
+## 独立 oracle、动作与命令
+
+runner 必须保存 caller input 原字节、prepare expected、15表/schema prepared snapshot、独立 oracle、每阶段 HTTP 请求/原 envelope/code/request_id/SQL cause、页面控件/实际行为、原 Compile 完整 JSON/config/maps/trace、同 DB/key 新进程/新 browser 记录和实际 commands/exit。先核 saved source 与 prepare 的独立 typed expected 相等；之后预期 Document 从这个已核 source 单独 lossless 深副本，只改明确 target API，不调用新产品 helper/从结果反造 oracle。v2 expected 仅原 Xray 明确保存的源变化；旧实例和后来 Binding/identity 的 expected 始终独立保留。
+
+必须沿正常 embedded SPA/SQLite 完成整条能力：Create/List/Get/安全 node preview/v1实例；未保存 source local 不入 snapshot；原 source Save 不追随 v1；显式 Update 同type→current v2、新空 target 得 v2，旧实例保持；target 原代表 VLESS tag/port 控件独立 Save，未保存 local 不入原 Compile；原 Clients 显式关联已存在 client 到两 P0 target ID，启用后重开同 DB/key 新 Controller、新 browser 原 Compile，assert 真实 UUID/HY2Auth/stat/两入站明确 default 与 dialer、六 outbound 配置及 Core/raw patch；再 Update/Delete 只定义，旧实例与后来 Binding 不变。各阶段只允许实际动作的精确行变化，不把整个 node_drafts 或 bindings 表放开。
+
+已配置 target、空 Document 但 disabled/空或悬空 Binding、已有 applied、missing target 分别真实409/404零写；一个真实 retry target Save SQL500/no data/原 cause，trigger baseline 与失败后所有15表/schema逐项完全相等；移除 trigger 后用户显式 retry 成功。必要 Go 证据证明 current template/target/all Binding/readback/save 同一 caller tx、一次 Save/commit、失败零 result，无 source Binding read/writer。只触及两条旧 arm 的实际 CRUD/实例及 mixed list、baseline payload bytes/原3006 SQL hash；不重跑旧 accepted 网络/字段矩阵。
+
+Worker 在自己的 assigned 运行并记录，PM 在自己的 assigned 亲跑以下实际命令；脚本应接受这些参数并写出默认可复查 artifact，不依赖旧 accepted 树或外部临时状态：
+
+```sh
+go test ./internal/controller/templates ./internal/controller/httpapi/templates ./internal/controller/app -count=1
+node tools/node-templates-proof/run.mjs --mode deps
+node tools/node-templates-proof/run.mjs --mode test
+node tools/node-templates-proof/run.mjs --mode build
+node tools/node-templates-proof/run.mjs --mode proof --input .local/node-templates/pm-p2/input.json --db .local/node-templates/pm-p2/controller.sqlite3 --key .local/node-templates/pm-p2/controller.key --run-dir .local/node-templates/pm-p2/run --controller web/xpanel-controller --port 16190 --chrome /usr/bin/google-chrome
+```
+
+test 模式跑相关 templates REST/page 测试与 TypeScript；build 必须调用正常 web/build-production.sh。deps 可复用同 assigned 已核安装，但自己 fresh DB/key 和 literal 不复用。未完成材料/失败由原未 accepted Worker 返修；PM 不在 accept 后长期代做产品/证明实现。相关验证与生产链足够即止，不新增全量测试、安全专项/Core/Push/部署要求。Worker delivered 后立即自然 final，普通 status/ack 安静；无独立工作自然结束等现有事件。
+
+## 文档、验收与资源闭合
+
+PM 冻结后向 Supervisor 报 capability checkpoint，Worker 首次实际新链集成向 PM 报 checkpoint，PM 完整产品亲验后向 Supervisor 报 checkpoint；这不暂停已有授权，也不等逐项批准。必要 current 和本任务实际取版应有 fetch/read/integrate 回执，branch 不自动同步。实现/材料缺项交回原 Worker；发生业务裁决/越权/未授权删除沿原链，不自行扩大。
+
+同唯一产品 PR 包含完整适用 current/双 catalog/API 和真实任务材料；PM 读 fixed diff/provider-consumer/runner full input-oracle，以自己新 literal/fresh DB-key 亲跑，核业务链/真实引用/全部15表含非零 snapshot/旧两 arm 与原SQL字节/文档/allowlist。合并、Issue 收口、Worker 自然 completed/error=null、accepted/精确 archive、必要 source→stable role-resources 文件/bytes/hash、干净 detached树/Git登记/本题临时进程与依赖清理闭合后，PM 才 delivered 并立即自然 final。PM 自身 clean assigned/唯一 branch/原 DB-key 与证据留 Supervisor，不备份完整 checkout/Git admin/cache。
+
+STATUS 协作与保全原字节、1498 OPEN、c002/PM17 refs/old-stack/native/role-probe/shared.local/十指定 heads 原样。两历史 accepted 未确认不 reconcile/重发，paused 不调查/唤醒。#1990 原271文件+16修复附录+184源映射（复用145/新增39）、#1988 final202文件66255193bytes（非181中途）、#1986 PM134/Worker169稳定映射分别保全，不从旧树回收推定遗失。
+
+## 实际交付记录
+
+冻结/Worker取版、产品/材料提交、实际命令/结果与限制、PM独立验收、唯一PR/Issue、自然终态/accepted/archive和精确资源映射发生后在此记录；当前只冻结合同，尚未交产品或验收。
