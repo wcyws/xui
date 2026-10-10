@@ -148,6 +148,7 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 
 ## 当前领域合同
 
+- [#1995 源A配置克隆](../PM15/workers/node-clone.md)按原C03-F09默认策略与当前独立A模型：source存在中心Node A行则原quota_bytes/mode复制到新NodeID，0仍耗尽、missing仍missing。附属GetNodeQuotaTx/PutNodeQuotaTx与pure clone helper使用F05同一caller tx，只中心保存/readback，不调用SetNodePolicy同步分支，不复制B/Binding/账本/cycle/lifetime/raw/水位或执行状态。原显式SetNodePolicy仍保存后同步，同值显式PATCH亦同步；source后来变动不追随，结果及原A GET给真实新策略。实现/正常消费者与SQL后段失败全表证明正在原任务，不冒报已验。
 - Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。

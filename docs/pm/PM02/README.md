@@ -110,6 +110,7 @@
 
 ## 当前领域合同
 
+- [#1995 新NodeClone](../PM15/workers/node-clone.md)由 integrating PM15-1995 冻结并推进：C03-F09在caller tx核source Node，通过原C03-F01/NodeCreator与窄CreateTx生成全新ID/本次时间；alias/host/port/已有credential全取明确请求，GetTx/CreateTx复用原验证/SQL/error。Node记录不继承source endpoint/credential/trust/资源/计数，完整Document及可选源A由F05同一tx编排；原standalone Create/Get保持，无自动SSH/Bootstrap。Tx入口当前随真实consumer实现，不能当ready；完整证明/产品与Role收口取原Issue。
 - 中心持久化 Node 与 Credential，向 PM03提供精确 endpoint、CredentialRef 与内存 AuthMaterial；不承载配置草稿、用户额度或用量账本。
 - 凭据变更后的连接失效由事件/节点映射、PM00 C00-F08 与 PM03 C05-F03接通，不能把已完成的 CloseConnection leaf误报为整条失效链完成。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；不得把旧阶段的全部 transport细节一概当成待用户审批。
