@@ -1,13 +1,13 @@
-# PM15 当前能力目标与完成边界
+# PM15 当前能力与完成边界
 
-本轮唯一 #1988 六类保存出站模板产品及PM独立新p2亲验已通过：正常 `/templates` 明确选择保存 source Node/outbound，独立 typed 快照与当前版本 CRUD，同事务显式实例化一个目标保存出站，原表单独立编辑/Save、同DB/key新Controller/新浏览器重开与原Compile/明确路由。完整业务/DTO/原3006 SQL身份/集合事务/秘密与GET边界、Reference、精确单写路径和可运行证明只在 [outbound-templates](workers/outbound-templates.md)。Go六包、REST/page、TypeScript和normal embedded build均退出0；15表逐阶段核CRUD/实例独立、SQL关键失败回滚与非零其他状态保持。精确合并/Role/资源终态取#1988。
+本轮唯一 [#1990](https://github.com/wcyws/xui/issues/1990) 已实现原正常 Templates 的 VLESS/Hysteria2 已保存入站独立完整配置模板 CRUD/当前版本，显式同 tx 追加一个目标保存入站；原 Xray 控件独立编辑/Save、原 Clients 关联已有 GlobalClient、同 DB/key 新 Controller/新 browser 重开 Compile 已由 PM 用独立新p2亲跑通过。完整 DTO/schema/引用/秘密/GET 边界、Reference、25条 Worker 单写路径与实际可运行材料只在 [inbound-templates](workers/inbound-templates.md)。
 
-历史 PR227/229/231/233/235 与五Issue由 #1988 [接续保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)，保head/patch到新成果合并承接；不机械合旧平台或运行旧模型。五字段实体/CRUD及原样3006/create_templates SQL沿本题适配，版本/source/完整typed放原payload。原#1965六类pure/目标引用保留集合/原Patch/原控件消费已交，按未改版本复用。
+PM精确集成固定产品/任务并独立读完整diff、实际provider/consumer和tracked prepare.go/run.mjs输入及oracle；相关5个Go包count=1、REST/page、TypeScript/正常嵌入SPA构建与生产亲跑均exit0。48阶段完整15表/schema保持按模板、实例、原Save、独立Binding和Compile分别核；真实SQLite目标Save失败HTTP500/no data/cause及全表零partial、解除trigger后用户显式retry已证。新ID避全部disabled/悬空Binding，源成员与身份不继承；实际UUID/HY2Auth/stat/default/dialer消费见[PM独立验收](workers/inbound-templates.md#pm-独立验收与交付)。
 
-完整冻结af4b30c4、route修正版和必要current已由唯一Worker实取实读集成，产品69364ba6/结果1b7d1d0a已集成到PM分支15c7d4e6后亲验。Worker只写33产品/新任务最大路径，PM单写15current/catalog，同唯一产品PR/Issue。PM管理产品合并、Worker自然终态/accepted/archive、旧候选及必要证据稳定迁移/资源回收。能力检查点已沿原链报告；整个能力及文档/子链/Git资源闭合才delivered并立即自然final。PM自身clean assigned/唯一branch及原证据留Supervisor。
+原五字段实体/CRUD及3006/create_templates SQL保持，新 inbound schema/version/source/fulltyped仍在原payload；无版本表/cache/CAS/第二真相。原[#1988](workers/outbound-templates.md)六类outbound正确合同及已交证明按未改版本复用，本分支仅做实际触及的carrier、混合列表与一条HTTP旧wire CRUD/实例兼容。原[#1962](workers/cross-node-inbound-copy.md)两P0 pure/原Patch及真实身份消费者语义保持，模板只读目标Binding占用集合、不复制成员或调用writer。
 
-Worker已交最小normal Controller/SQLite/embedded SPA可复跑材料，PM使用19字段全部不同的新p2 input和新DB/key亲跑退出0：source变化不追随、当前模板version更新/删除不改旧实例、一个真实SQL保存失败无partial，原目标控件Save/同库重开Compile和一个明确路由。六类完整typed/上游认证由真实repo/service/root集成断言；normal polling在原无效keyfixture解析处失败尚未网络，不排除snapshot表，不宣称Core运行。新增runtime/input/deps只在各assigned `.local/outbound-templates/`，仅文档变化不重跑产品，旧六协议网络矩阵不重验。
+PM单写16current/catalog与初始任务合同；唯一detached Worker交25路径内产品/任务/最小材料，同唯一产品PR/Issue，不逐Function派遣。完整产品与同PR文档、PM亲验、唯一PR合并、Worker自然final/accepted/精确archive、必要证据source→稳定role-resources/hash和Git/干净树/临时进程资源均闭合才delivered并立即自然final；精确终态只取原Issue/消息箱。PM自身clean assigned/唯一branch和原证据留Supervisor。
 
-#1978/#1980/#1982/#1984/#1986 raw/transport/Base64/native/ZIP全已交，原文件字节/身份/CA/隔离与指定原consumer证据按未变版本复用，不重验accepted。模板本期仅Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard的单outbound定义与显式实例化；完整内部VLESS/Relay、入站/全节点模板、NodeClone、默认Freedom、Profile、订阅刷新仍未交，无自动Push/身份/Binding/账本写。
+#1988/#1962及#1978/#1980/#1982/#1984/#1986证明按未变固定版本复用，不重验/唤醒accepted。本期仅两P0单inbound配置定义与实例；完整内部VLESS/Relay、全节点模板、NodeClone、默认Freedom、Profile、订阅刷新仍未交，无自动Push/身份/Binding/账本写，不要求本题Core运行/部署。
 
-STATUS/1498/c002/PM17/历史native等指定保全、两历史accepted未确认与paused Worker保持，不reconcile/重发/调查/唤醒。自然规划/收口按Zcode PM职责核价值/依赖，shared schema/DTO/tx/SPA在同关键链，旧模板候选归本任务承接；无独立划算旁包，不等#292或制造队列。
+STATUS协作与保全原字节、1498 OPEN/c002/PM17/old-stack/native/role-probe/shared.local/指定heads、两历史accepted未确认与paused Worker保持，不reconcile/重发/调查/唤醒。#1988最终202文件66255193bytes与旧181中途区别、#1986 PM134/Worker169稳定映射保留。自然规划/收口由PM核Zcode职责/准入/公开状态；本题shared schema/DTO/tx/SPA同关键链无划算旁包，不等#292，不移交Zcode管理给Worker。无独立工作自然结束，自动授权持续有效。

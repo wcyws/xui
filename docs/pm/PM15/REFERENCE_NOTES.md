@@ -1,5 +1,17 @@
 # PM15 Reference实读
 
+## 两P0已保存入站模板 #1990
+
+PM15-1990在assigned初始`c608471af4caf4fb40805217f4c5d15210c513d1`完整读原assignment四文件/公开Issue、当前启动链/适用产品架构/catalog双镜像/六API，以及#1988模板和#1962入站Copy完整适用合同；实际同库模板仓储、GetTx/SaveTx、Patch适配、全部Binding读取、pure深副本、HTTP/root/REST/Templates与原Clients身份投影已读。本人source/hash/实际Reference版本与public/runtime/allowlist原件在assigned `.local/inbound-templates/preflight/`，固定产品与任务已精确集成，PM独立完整读diff/实际provider-consumer及runner输入-oracle，用自己的全部新literal/fresh DB-key亲跑正常Controller/SQLite/嵌入SPA两P0和SQL失败，48阶段完整15表/schema核对通过；新合同/材料/边界只有 [inbound-templates](workers/inbound-templates.md)。
+
+| 固定Reference | 本人适用完整函数/直接provider | 采用/拒绝 |
+|---|---|---|
+| remnawave/backend `b22970cc88481a7e278b5767721672a18f8b2ada` | config-profile.service get/list/create/updateTransactional；repository create/findByUUID/update/getConfigProfileByUUID；converter/entity与ConfigProfiles/ConfigProfileInbounds/ToNodes模型 | 配置定义/节点关系/身份分离与真实持久查询；拒绝finalJSON来源、清clients/healing、cache/squad/联动删改和自动startAllNodes |
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` | inbound-clone.ts全文及dbinbound.ts的coerceInboundJsonField直接provider | 独立配置复用与成员分离；拒绝清listen/默认disabled/计数重置/随机port/普通JS JSON clone和输入兜底 |
+| Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` | InboundDetourConfig/Build和dialer.go显式DialerProxy查outbound handler | 入站配置与dialer tag/default ID分离，只覆盖独立副本中的明确映射；原renderer/Core/网络行为保持 |
+
+共享checkout只读、HEAD/clean/hash已核；Worker必须自己实读并给实际取版/集成回执，不能冒用本人的或历史回执。原#1988/#1962与静态raw/transport/Base64/native/ZIP的已交证明按固定未变版本复用，accepted不唤醒；#1988最终202文件66255193bytes及#1986 PM134/Worker169稳定映射保持。新PM亲验用全部新literal/真实Client与fresh DB-key，材料与原结果发生后落唯一任务，不把源码阅读当验证。
+
 ## 六类保存出站模板 #1988
 
 PM15-1988本人在assigned初始48b69413875d407cab80ddd8285bf3e3bc33a18c核原四件派单、完整产品/框架/current及适用catalog双镜像/edges，实际source/pure/Tx/Patch/HTTP/root/REST/原表单消费；共享Reference三checkout clean/固定HEAD已核。本人完整读固定末旧stack六源码及五原PR/Issue，SHA256与原Git对象相同，已在[#1988](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)登记继承/保全并关闭重复候选，五heads仍保留。记录在本人 `.local/outbound-templates/preflight/reference-read.json` 和 `legacy/source-verification.json`，完整冻结/新输入亲验只在 [唯一任务](workers/outbound-templates.md)。PM已完整读固定产品69364ba6及prepare.go/run.mjs，集成15c7d4e6后以19字段全部不同的新p2输入亲跑正常Controller/SQLite/embedded SPA退出0；原typed/认证、CRUD与旧实例独立、SQL回滚、原Save/新进程重开Compile/显式route和15表其他非零状态已核。精确结果/命令/限制取唯一任务，合并/Role/资源终态取#1988。

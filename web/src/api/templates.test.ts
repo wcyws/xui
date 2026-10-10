@@ -69,6 +69,95 @@ export async function testTemplatesREST(assert: any) {
       respond(data);
       assert.equal((await restApiClient.getTemplate(view.id)).ok, false);
     }
+    const inbound = {
+      ...view,
+      type: "inbound",
+      schema_version: "xui-inbound-template/v1",
+      protocol: "vless",
+      source: {
+        node_id: "source",
+        inbound_id: "vless",
+        draft_version: 7,
+        saved_at: time,
+      },
+      references: { dialer_proxy_required: true },
+    };
+    respond(inbound);
+    assert.equal((await restApiClient.getTemplate(view.id)).ok, true);
+    const inInput = {
+      type: "inbound" as const,
+      name: "literal",
+      source_node_id: "source",
+      source_inbound_id: "vless",
+    };
+    respond(inbound);
+    assert.equal((await restApiClient.createTemplate(inInput)).ok, true);
+    assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), inInput);
+    respond([view, inbound]);
+    assert.equal((await restApiClient.listTemplates()).ok, true);
+    for (const bad of [
+      { ...inbound, source: { ...inbound.source, outbound_id: null } },
+      {
+        ...inbound,
+        references: { ...inbound.references, dependency_required: false },
+      },
+      { ...inbound, schema_version: "xui-outbound-template/v1" },
+      { ...view, source: inbound.source },
+      { ...inbound, protocol: "http" },
+    ]) {
+      respond(bad);
+      assert.equal((await restApiClient.getTemplate(view.id)).ok, false);
+    }
+    const savedDraft = {
+      node_id: "target",
+      draft_version: 2,
+      created_at: time,
+      updated_at: time,
+      last_applied_revision: "",
+      document: {
+        schema_version: "xui-draft/v1",
+        inbounds: [],
+        outbounds: [],
+        core: {
+          core_type: "xray",
+          target_version: "26.7.28",
+          api_address: "127.0.0.1:1",
+        },
+        raw_patch: { present: false, value: null },
+      },
+    };
+    const instance = {
+      template_id: view.id,
+      template_version: 2,
+      inbound_id: "inbound-3",
+      draft: savedDraft,
+    };
+    const request = {
+      type: "inbound" as const,
+      target_node_id: "target",
+      tag: "literal",
+      port: 24443,
+      default_outbound_id: "",
+      dialer_proxy_outbound_id: "",
+    };
+    respond(instance);
+    assert.equal(
+      (await restApiClient.instantiateTemplate(view.id, request)).ok,
+      true,
+    );
+    assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), parse(stringify(request)!));
+    for (const bad of [
+      { ...instance, outbound_id: null },
+      { ...instance, inbound_id: "" },
+      { ...instance, type: "inbound" },
+      { ...instance, draft: { ...savedDraft, node_id: "other" } },
+    ]) {
+      respond(bad);
+      assert.equal(
+        (await restApiClient.instantiateTemplate(view.id, request)).ok,
+        false,
+      );
+    }
     globalThis.fetch = async () =>
       new Response(
         '{"ok":false,"request_id":"failure-id","error":{"code":"INTERNAL_ERROR","message":"safe failure"}}',

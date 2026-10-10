@@ -96,3 +96,43 @@ func TestHandlerRetainsDomainAndWriterCauses(t *testing.T) {
 		t.Fatal("cause lost")
 	}
 }
+
+func TestInboundAndLegacyStrictArms(t *testing.T) {
+	create := `{"type":"inbound","name":"n","source_node_id":"node","source_inbound_id":"i"}`
+	inst := `{"type":"inbound","target_node_id":"node","tag":"tag","port":1,"default_outbound_id":"","dialer_proxy_outbound_id":""}`
+	for _, tc := range []struct {
+		body, code string
+		instance   bool
+	}{
+		{create, "", false}, {inst, "", true},
+		{strings.Replace(create, `"source_inbound_id":"i"`, `"source_inbound_id":null`, 1), "INVALID_ARGUMENT", false},
+		{strings.TrimSuffix(create, "}") + `,"source_outbound_id":3}`, "INVALID_ARGUMENT", false},
+		{strings.Replace(create, `"name":"n"`, `"name":3`, 1), "API_BAD_JSON", false},
+		{strings.TrimSuffix(inst, "}") + `,"dependency_outbound_id":3}`, "INVALID_ARGUMENT", true},
+		{strings.Replace(inst, `"port":1`, `"port":null`, 1), "INVALID_ARGUMENT", true},
+		{strings.Replace(inst, `"port":1`, `"port":"1"`, 1), "API_BAD_JSON", true},
+		{strings.Replace(inst, `"port":1`, `"port":1.5`, 1), "API_BAD_JSON", true},
+		{strings.Replace(inst, `"port":1`, `"port":9223372036854775808`, 1), "API_BAD_JSON", true},
+		{strings.Replace(inst, `"default_outbound_id":""`, `"default_outbound_id":false`, 1), "API_BAD_JSON", true},
+		{`{"target_node_id":"node","tag":"tag","dependency_outbound_id":"","dialer_proxy_outbound_id":"","type":3}`, "INVALID_ARGUMENT", true},
+		{`{"target_node_id":"node","tag":"tag","dependency_outbound_id":"","dialer_proxy_outbound_id":"","port":"wrong"}`, "INVALID_ARGUMENT", true},
+		{`{"type":"outbound","name":"n","source_node_id":"node","source_outbound_id":"o","source_inbound_id":3}`, "INVALID_ARGUMENT", false},
+	} {
+		t.Run(tc.body, func(t *testing.T) {
+			s := &stub{}
+			r := httptest.NewRequest("POST", "/", strings.NewReader(tc.body))
+			if tc.instance {
+				r.SetPathValue("id", "saved")
+			}
+			w := httptest.NewRecorder()
+			NewHandler(s).ServeHTTP(w, r)
+			if tc.code == "" {
+				if w.Code != 200 || s.calls != 1 {
+					t.Fatalf("valid arm: %d %s calls%d", w.Code, w.Body, s.calls)
+				}
+			} else if w.Code != 400 || !strings.Contains(w.Body.String(), tc.code) || s.calls != 0 {
+				t.Fatalf("invalid arm: %d %s calls%d", w.Code, w.Body, s.calls)
+			}
+		})
+	}
+}

@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/clients"
 	"github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"strconv"
@@ -23,14 +24,18 @@ type TemplateRepository interface {
 	List(context.Context, TemplateFilter) ([]Template, error)
 	Delete(context.Context, string) error
 }
+type BindingReader interface {
+	ListBindingsByNodeTx(context.Context, *sql.Tx, string) ([]clients.NodeClientBinding, error)
+}
 type Service struct {
 	tx        TxRunner
 	drafts    DraftRepository
 	templates TemplateRepository
+	bindings  BindingReader
 }
 
-func NewService(tx TxRunner, drafts DraftRepository, templates TemplateRepository) *Service {
-	return &Service{tx, drafts, templates}
+func NewService(tx TxRunner, drafts DraftRepository, templates TemplateRepository, bindings BindingReader) *Service {
+	return &Service{tx, drafts, templates, bindings}
 }
 func (s *Service) available() error {
 	if s == nil || s.tx == nil || s.drafts == nil || s.templates == nil {
@@ -84,7 +89,7 @@ func snapshotFrom(draft drafts.Draft, id string, version int64) ([]byte, error) 
 	return bytes, nil
 }
 func validInput(ctx context.Context, input TemplateInput) error {
-	if ctx == nil || input.Type != "outbound" || input.Name == "" || input.SourceNodeID == "" || input.SourceOutboundID == "" {
+	if ctx == nil || (input.Type != "outbound" && input.Type != "inbound") || input.Name == "" || input.SourceNodeID == "" || (input.Type == "outbound" && (input.SourceOutboundID == "" || input.SourceInboundID != "")) || (input.Type == "inbound" && (input.SourceInboundID == "" || input.SourceOutboundID != "")) {
 		return derrors.New(derrors.CodeInvalid, "template input is invalid")
 	}
 	return nil
@@ -106,7 +111,7 @@ func (s *Service) CreateTemplate(ctx context.Context, input TemplateInput) (Temp
 		if err != nil {
 			return err
 		}
-		payload, err := snapshotFrom(source, input.SourceOutboundID, 1)
+		payload, err := snapshotForInput(source, input, 1)
 		if err != nil {
 			return err
 		}
@@ -138,15 +143,18 @@ func (s *Service) UpdateTemplate(ctx context.Context, id string, input TemplateI
 		if err != nil {
 			return err
 		}
-		snapshot, err := readSnapshot(current)
+		snapshot, err := templateView(current)
 		if err != nil {
 			return err
+		}
+		if snapshot.Type != input.Type {
+			return derrors.New(derrors.CodeInvalid, "template type cannot change")
 		}
 		source, err := s.drafts.GetTx(ctx, tx, input.SourceNodeID)
 		if err != nil {
 			return err
 		}
-		payload, err := snapshotFrom(source, input.SourceOutboundID, snapshot.Version+1)
+		payload, err := snapshotForInput(source, input, snapshot.Version+1)
 		if err != nil {
 			return err
 		}
@@ -202,6 +210,13 @@ func (s *Service) DeleteTemplate(ctx context.Context, id string) (DeleteReport, 
 	return DeleteReport{id}, nil
 }
 func templateView(v Template) (TemplateView, error) {
+	kind, err := snapshotType(v)
+	if err != nil {
+		return TemplateView{}, err
+	}
+	if kind == "inbound" {
+		return inboundTemplateView(v)
+	}
 	snapshot, err := readSnapshot(v)
 	if err != nil {
 		return TemplateView{}, err
@@ -245,5 +260,5 @@ func templateView(v Template) (TemplateView, error) {
 			add(fmt.Sprintf("WireGuard endpoint %d", i+1), peer.Endpoint)
 		}
 	}
-	return TemplateView{v.ID, v.Name, snapshot.Type, snapshot.SchemaVersion, snapshot.Version, c.Protocol, snapshot.Source, v.CreatedAt, v.UpdatedAt, TemplateReferences{c.DependencyOutboundID != "", c.Sockopt.DialerProxy != ""}, environment}, nil
+	return TemplateView{v.ID, v.Name, snapshot.Type, snapshot.SchemaVersion, snapshot.Version, c.Protocol, TemplateViewSource{NodeID: snapshot.Source.NodeID, OutboundID: &snapshot.Source.OutboundID, DraftVersion: snapshot.Source.DraftVersion, SavedAt: snapshot.Source.SavedAt}, v.CreatedAt, v.UpdatedAt, TemplateReferences{boolPointer(c.DependencyOutboundID != ""), c.Sockopt.DialerProxy != ""}, environment}, nil
 }

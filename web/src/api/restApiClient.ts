@@ -409,7 +409,7 @@ class RestApiClient implements ApiClient {
  deleteTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'DELETE', (v): v is TemplateDeleteReport => isObject(v) && v.template_id === id); }
  getTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'GET', isTemplateView); }
  listTemplates() { return templateRequest('/api/v1/templates', 'GET', (v): v is TemplateView[] => Array.isArray(v) && v.every(isTemplateView)); }
- instantiateTemplate(id: string, input: TemplateInstantiateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}/instantiate`, 'POST', (v): v is TemplateInstantiateResult => isObject(v) && v.template_id === id && isQuota(v.template_version) && typeof v.outbound_id === 'string' && isNodeDraft(v.draft) && v.draft.node_id === input.target_node_id, input); }
+ instantiateTemplate(id: string, input: TemplateInstantiateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}/instantiate`, 'POST', (v): v is TemplateInstantiateResult => isObject(v) && Object.keys(v).length === 4 && v.template_id === id && isQuota(v.template_version) && (('type' in input && input.type === 'inbound') ? isNonEmptyString(v.inbound_id) && !('outbound_id' in v) : isNonEmptyString(v.outbound_id) && !('inbound_id' in v)) && isNodeDraft(v.draft) && v.draft.node_id === input.target_node_id, input); }
 
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> {
     return staticExportRequest(input, isAllClientsExportResult, '/api/v1/subscriptions/export/all-clients');
@@ -1000,11 +1000,11 @@ export function nodeResetResult(task: TaskRecord, nodeId: string): NodeResetResu
 }
 
 function isTemplateView(v: unknown): v is TemplateView {
- if (!isObject(v) || typeof v.id !== 'string' || typeof v.name !== 'string' || v.type !== 'outbound' || v.schema_version !== 'xui-outbound-template/v1' || !isQuota(v.version) ||
-  !['freedom', 'blackhole', 'socks', 'http', 'hysteria2', 'wireguard'].includes(String(v.protocol)) || !isTimestamp(v.created_at) || !isTimestamp(v.updated_at)) return false;
+ if (!isObject(v) || Object.keys(v).length !== 11 || typeof v.id !== 'string' || typeof v.name !== 'string' || !isQuota(v.version) || !isTimestamp(v.created_at) || !isTimestamp(v.updated_at)) return false;
  const s = v.source, r = v.references;
- return isObject(s) && typeof s.node_id === 'string' && typeof s.outbound_id === 'string' && isQuota(s.draft_version) && isTimestamp(s.saved_at) &&
-  isObject(r) && typeof r.dependency_required === 'boolean' && typeof r.dialer_proxy_required === 'boolean' && Array.isArray(v.environment) && v.environment.every(x => isObject(x) && typeof x.name === 'string' && typeof x.value === 'string');
+ if (!isObject(s) || Object.keys(s).length !== 4 || typeof s.node_id !== 'string' || !isQuota(s.draft_version) || !isTimestamp(s.saved_at) || !isObject(r) || typeof r.dialer_proxy_required !== 'boolean' || !Array.isArray(v.environment) || !v.environment.every(x => isObject(x) && typeof x.name === 'string' && typeof x.value === 'string')) return false;
+ if (v.type === 'outbound') return v.schema_version === 'xui-outbound-template/v1' && ['freedom', 'blackhole', 'socks', 'http', 'hysteria2', 'wireguard'].includes(String(v.protocol)) && typeof s.outbound_id === 'string' && !('inbound_id' in s) && Object.keys(r).length === 2 && typeof r.dependency_required === 'boolean';
+ return v.type === 'inbound' && v.schema_version === 'xui-inbound-template/v1' && ['vless', 'hysteria2'].includes(String(v.protocol)) && typeof s.inbound_id === 'string' && !('outbound_id' in s) && Object.keys(r).length === 1 && !('dependency_required' in r);
 }
 async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: TemplateInput | TemplateInstantiateInput): Promise<Result<T>> {
  let response: Response;
