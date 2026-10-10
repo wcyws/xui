@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { NodeOnboarding } from '../features/nodes/NodeOnboarding';
+import { NodeClone } from '../features/nodes/NodeClone';
 import { NodeQuotaEditor } from '../features/traffic/NodeQuotaEditor';
 import { NodeTrafficPanel } from '../features/traffic/NodeTrafficPanel';
 import { NodeResetPanel } from '../features/traffic/NodeResetPanel';
@@ -18,6 +19,7 @@ export function NodesPage() {
       <PageHeader title="Nodes" subtitle="Persisted node records" />
       <button disabled={loading} onClick={() => setRefreshKey((old) => old + 1)}>刷新 Node 列表</button>
       <NodeOnboarding nodes={data ?? []} onCreated={() => setRefreshKey((old) => old + 1)} />
+      <NodeClone nodes={data ?? []} onCreated={() => setRefreshKey((old) => old + 1)} />
 
       {loading ? <Spinner label="Loading nodes…" /> : null}
       {error ? <ErrorBlock error={error} title="Failed to load nodes" /> : null}

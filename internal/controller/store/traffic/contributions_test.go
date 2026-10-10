@@ -36,8 +36,8 @@ func TestContributionRepositoryIngestsRealNodeSnapshotsAndReopens(t *testing.T) 
 	controllerPath := filepath.Join(t.TempDir(), "controller.db")
 	db := openControllerDB(t, controllerPath)
 	preQuota := runPreQuotaMigrations(t, db)
-	if preQuota.CurrentVersion != 2009 {
-		t.Fatalf("pre-quota migration version = %d, want 2009", preQuota.CurrentVersion)
+	if preQuota.CurrentVersion != 2014 {
+		t.Fatalf("pre-quota migration version = %d, want 2014", preQuota.CurrentVersion)
 	}
 	trafficDefinitions := trafficmigrations.Definitions()
 	pre2012, err := storecore.NewMigrator(db, trafficDefinitions[:2]).Migrate(ctx)
@@ -49,19 +49,22 @@ func TestContributionRepositoryIngestsRealNodeSnapshotsAndReopens(t *testing.T) 
 			{Version: 2010, Name: "create_node_quota_policies"},
 			{Version: 2011, Name: "create_client_quota_policies"},
 		},
-		CurrentVersion: 2011,
+		CurrentVersion: 2014,
 	}) {
-		t.Fatalf("2011 migration report = %#v, want only 2010/2011", pre2012)
+		t.Fatalf("2011 migration report = %#v, want only 2010/2011 applied/current 2014", pre2012)
 	}
 	firstMigration, err := app.RunControllerMigrations(ctx, db)
 	if err != nil {
 		t.Fatalf("RunControllerMigrations() error = %v", err)
 	}
 	if !reflect.DeepEqual(firstMigration, storecore.MigrationReport{
-		Applied:        []storecore.AppliedMigration{{Version: 2012, Name: "create_client_contribution_ledger"}},
-		CurrentVersion: 2012,
+		Applied: []storecore.AppliedMigration{
+			{Version: 2012, Name: "create_client_contribution_ledger"},
+			{Version: 3006, Name: "create_templates"},
+		},
+		CurrentVersion: 3006,
 	}) {
-		t.Fatalf("2011 to production migration report = %#v, want only 2012", firstMigration)
+		t.Fatalf("2011 to production migration report = %#v, want 2012 and 3006/current 3006", firstMigration)
 	}
 	repository := storetraffic.NewContributionRepository(db)
 
@@ -258,8 +261,8 @@ WHERE scope_type = 'client' AND scope_id = 'client-shared'`, 40, growthSourceUpd
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(secondMigration.Applied) != 0 || secondMigration.CurrentVersion != 2012 {
-		t.Fatalf("reopen migration report = %#v, want no applied/current 2012", secondMigration)
+	if len(secondMigration.Applied) != 0 || secondMigration.CurrentVersion != 3006 {
+		t.Fatalf("reopen migration report = %#v, want no applied/current 3006", secondMigration)
 	}
 	reopenedRepository := storetraffic.NewContributionRepository(reopened)
 	if repeated, err := reopenedRepository.IngestClientContributions(ctx, grownSnapshot); err != nil {

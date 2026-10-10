@@ -1,11 +1,11 @@
 # PM15 当前能力与完成边界
 
-本轮唯一 [#1993](workers/node-templates.md) 已接通正常 Templates 第三 node 类型：整份保存 typed Document 独立 CRUD/current version，同 tx 保存到已有未配置、无 applied、全部 Binding 为空的 target；保完整四组及内部 ID/tag/引用，仅明确 target APIAddress。完整产品、可运行材料及 PM 自己51字段全新 literal/fresh DB-key 的38阶段生产亲验已通过；完整 DTO/schema/空态、23 Worker/13 PM 单写路径、Reference、输入/oracle/运行命令只取唯一任务。
+本轮唯一 [#1995 新 Node 与完整保存配置克隆](workers/node-clone.md)：正常Nodes明确保存源与五个新字段，一次原WithTx读source Node/Draft/可选A，创建新Node、初始化空target、caller显式Version2交原F03/SaveTx完整保存，再复制存在的独立A quota/mode（0保原义、缺仍缺）。保完整四组/ID/tag/内部引用/typed opaque/presence；不复制source身份/成员/B/账本/信任/envelope/applied/Task/资源，不自动SSH/Bootstrap/关联/Compile/Push。
 
-已有 GetTx/全部 Binding reader/copyDraftTx/四组 Patch/SaveTx 和 root 注入可直接复用，原 calls/edges/534 owner/ID/points 不变。原两种模板 carrier/wire/3006字节保持，旧 accepted 网络矩阵不重跑；本题相关三 Go 包/REST-page/TypeScript/正常 embedded build 均 exit0，整条生产 CRUD/v1-v2-v3/原控件 Save/原 Clients 关联/同 DB-key 新 Controller-browser 两 P0身份 Compile/SQL500 零 partial/全部15表含非零 snapshot 保全已亲验通过。材料缺项返原未 accepted Worker，不在 accept 后长期代做。
+原#1993完整Document载体/未配置目标模板与#1990两P0/#1988六出站、Copy/静态格式已交，按未变合同/证明复用。新Node/F21/A caller-tx入口已随同一生产consumer接通，原standalone保持。唯一detached正式Worker（Sol/xhigh）已自然交付完整实现和可运行材料；本题复合事务/DTO/root/UI同关键链无合格划算旁包，不等292、不交Worker管理Zcode。
 
-原[#1990](workers/inbound-templates.md)产品1991/镜像1992已合且所有子链 accepted/archive/资源闭合；原[#1988](workers/outbound-templates.md)、[#1962](workers/cross-node-inbound-copy.md)、[#1965](workers/cross-node-outbound-copy.md)及静态 raw/transport/Base64/native/ZIP 合同与独立证明按未变版本复用。271原文件+16修复附录+184源映射（145复用39新增）、1988 final202/66255193（非181中途）、1986 PM134/Worker169稳定保全，不复制旧活动流水。
+本轮PM已实读fixed diff/provider-consumer/input-oracle，独立用自己全部新literal/fresh DB-key亲跑正常Nodes、完整Clone/独立A、原Xray Save、Clients明确已有GlobalClient、同DB-key新Controller/browser Compile真实两P0UUID/HY2Auth/stat/default-dialer/六outbound/Core/raw；新Node已写后真实SQL失败全15表/schema零partial及显式retry，26阶段/31子命令退出0。原polling保留、snapshot完整包含；九Go包完整无skip、REST-page/TS/正常build全部通过，无新Core/Push/部署专项。完整输入、oracle、实际命令和独立验收原件取原Issue/PR。
 
-本能力仅未配置目标的独立配置复用，不复制源成员/身份/节点资源/envelope，不自动 Compile/Push。已有目标覆盖/合并、NodeClone、完整内部 VLESS/Relay、默认 Freedom 集合仍未交。必要同 PR 文档、PM亲验、唯一产品 PR/Issue、Worker自然 final/accepted/精确archive、必要资源 source→stable/bytes/hash及干净树/Git/临时进程闭合后才 delivered/立即自然 final；PM 自身 clean assigned/唯一 branch/原 DB-key 与证据留 Supervisor。
+完整能力/亲验、同PR16 current/catalog含edge、唯一PR/Issue、Worker自然final/completed/error=null/accepted/精确archive和必要source→stable bytes/hash/树/Git/临时资源闭合后才delivered并立即自然final。PM自己的clean assigned/唯一已合branch/原DB-key及证据留Supervisor。已有目标覆盖/合并、完整内部VLESS/Relay和默认Freedom仍后继，不能称全NodeClone或全模板完成。
 
-STATUS协作与保全原字节、1498 OPEN/c002/PM17/old-stack/native/role-probe/shared.local/指定heads、两历史accepted未确认与paused保持，不reconcile/重发/调查/唤醒。PM自然规划/收口判断本题shared schema/DTO/tx/SPA同关键链无合格划算旁包，不等292、不逐Function重复none、不交Worker管理Zcode。已有授权持续，普通status/ack安静，无独立工作自然结束等现有事件。
+原1993稳定163/20095113+closure11/53133分别manifest、cleanup107 reuse101/new6/96376及pm/pm-p2 DB-key只引用原入口；旧1990/1988/1986必要保全保持，不重复累计材料或重验accepted。STATUS协作与保全原字节、1498/c002/PM17/old-stack/native/managed/role-probe/shared.local及十heads、两历史accepted未确认和paused保持。持续授权有效，普通status/ack安静，无独立工作自然结束等既有事件。

@@ -653,6 +653,13 @@ export interface CredentialView { id: string; name: string; type: 'password' | '
 export interface CreateCredentialInput { name: string; type: 'password' | 'private_key'; username: string; secret: string }
 export interface CreateNodeInput { alias: string; host: string; port: number; credential: string }
 export interface CreatedNode { ID: string; Alias: string; Host: string; SSHPort: number; CredentialID: string; CreatedAt: string; UpdatedAt: string }
+export interface CloneNodeInput extends CreateNodeInput { api_address: string }
+export interface CloneNodeResult {
+  node: CreatedNode;
+  draft: NodeDraft;
+  source: { node_id: string; draft_version: DraftNumber; saved_at: string };
+  node_policy: NodeQuotaPolicy | null;
+}
 export interface SSHTestResult { dns: boolean; connect: boolean; auth: boolean; command: boolean; uname: string; os_release: string }
 export interface HostKeyCandidate { endpoint: string; algorithm: string; fingerprint: string }
 export interface SSHTrust { endpoint: string | null; algorithm: string; fingerprint: string; version: string; confirmed: boolean }

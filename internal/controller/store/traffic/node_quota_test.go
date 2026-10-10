@@ -28,8 +28,8 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	dbPath := filepath.Join(t.TempDir(), "controller.db")
 	db := openControllerDB(t, dbPath)
 	base := runPreQuotaMigrations(t, db)
-	if base.CurrentVersion != 2009 || len(base.Applied) != 9 {
-		t.Fatalf("pre-quota migration report = %#v, want nine migrations/current 2009", base)
+	if base.CurrentVersion != 2014 || len(base.Applied) != 11 {
+		t.Fatalf("pre-quota migration report = %#v, want eleven migrations/current 2014", base)
 	}
 	first, err := app.RunControllerMigrations(ctx, db)
 	if err != nil {
@@ -40,10 +40,11 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 			{Version: 2010, Name: "create_node_quota_policies"},
 			{Version: 2011, Name: "create_client_quota_policies"},
 			{Version: 2012, Name: "create_client_contribution_ledger"},
+			{Version: 3006, Name: "create_templates"},
 		},
-		CurrentVersion: 2012,
+		CurrentVersion: 3006,
 	}) {
-		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want 2010, 2011 and 2012", first)
+		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want 2010, 2011, 2012 and 3006/current 3006", first)
 	}
 	repository := storetraffic.NewRepository(db)
 
@@ -138,8 +139,8 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != 2012 {
-		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 2012", second)
+	if len(second.Applied) != 0 || second.CurrentVersion != 3006 {
+		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 3006", second)
 	}
 	repository = storetraffic.NewRepository(reopened)
 	for _, want := range []controllertraffic.NodeQuotaPolicy{replacement, wants[1], wants[2]} {
