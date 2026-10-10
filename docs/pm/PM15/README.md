@@ -124,7 +124,7 @@
 
 [#1986 多 Client ZIP](workers/all-clients-export.md)与[#1984 native](workers/xray-client-json.md)、[#1982 Base64](workers/subscription-file-import.md)、[#1980 三 transport](workers/vless-transport-links.md)、[#1978 raw](workers/static-links.md)已交，正确源/身份/限制/原字节/固定 consumer 与网络证明按未变版本复用，不重验或唤醒 accepted；PM134/Worker169稳定映射保持。
 
-本轮完整克隆合同、31 Worker/16 PM单写路径（含edge）、Reference、完整输入/独立oracle/实际命令只有 [node-clone](workers/node-clone.md)。PM本人从fresh f5668567核原授权、当前完整适用catalog/API及直接provider/consumer；普通DTO/Tx adapter/Go组织据真实provider自主选择。原polling保留并披露、不排除snapshot；独立新literal/fresh DB-key的原Nodes→Clone→Xray Save→Clients已有身份→新Controller/browser Compile和newNode已写后SQL失败零partial为本轮约定证明，当前未冒报通过。相关Go/REST-page/TS/normalbuild足够即止，不新Core/Push专项。
+本轮完整克隆合同、34 Worker/16 PM单写路径（含edge）、Reference、完整输入/独立oracle/实际命令只有 [node-clone](workers/node-clone.md)。原31路径按Supervisor原指令 `sup-1995-traffic-test-scope-1068` 窄扩三个现有store/traffic测试，仅修正迁移报告预期及对应失败文字，不改生产或业务断言、不skip；原decision1068、基线复现及修复验证随同一任务/Issue保留。PM本人从fresh f5668567核原授权、当前完整适用catalog/API及直接provider/consumer；普通DTO/Tx adapter/Go组织据真实provider自主选择。原polling保留并披露、不排除snapshot；独立新literal/fresh DB-key的原Nodes→Clone→Xray Save→Clients已有身份→新Controller/browser Compile和newNode已写后SQL失败零partial为本轮约定证明，当前未冒报通过。相关Go/REST-page/TS/normalbuild足够即止，不新Core/Push专项。
 
 本题复合事务/DTO/root/UI同关键链没有合格划算Zcode旁包，不等292、不逐Function重复none，不交Worker管理Zcode。完整产品/亲验、同PR必要文档、唯一PR/Issue、Worker自然final/completed/error=null/accepted/精确archive、source→stable bytes/hash及干净树/Git/临时资源闭合后才delivered并立即自然final；PM自身clean assigned/唯一已合branch/原DB-key及必要证据留Supervisor。STATUS协作与保全原字节、1498/历史accepted未确认/paused保持。
 ## 接口与任务证据

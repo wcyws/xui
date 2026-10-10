@@ -8,7 +8,7 @@
 
 用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取[#1403](https://github.com/wcyws/xui/issues/1403)与消息箱当前事实，历史#1978手动暂停不约束新任务。恢复按明确授权和[WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)，不由文档合并推定。
 
-当前唯一 integrating PM15-1995按[#1995完整任务](../pm/PM15/workers/node-clone.md)冻结正常Nodes从明确已保存源建立新Node/完整独立Document与源已配置A quota/mode（0原义、missing仍missing）。用户明确alias/host/port/已有credential/APIAddress；一次原caller tx读源/新Node/F21空target/F03显式Version2完整Replace-SaveTx/可选A，不复制source成员/身份/B/账本/信任/envelope/applied/Task/资源，不自动SSH/Bootstrap/Compile/Push。Node/F21/A尚缺Tx入口随同一consumer交，非ready。PM单写16current/catalog含edge，唯一detachedWorker31路径/完整输入-oracle/命令取任务；产品独立亲验/同PR/子链与资源全部闭合才delivered/自然final。
+当前唯一 integrating PM15-1995按[#1995完整任务](../pm/PM15/workers/node-clone.md)冻结正常Nodes从明确已保存源建立新Node/完整独立Document与源已配置A quota/mode（0原义、missing仍missing）。用户明确alias/host/port/已有credential/APIAddress；一次原caller tx读源/新Node/F21空target/F03显式Version2完整Replace-SaveTx/可选A，不复制source成员/身份/B/账本/信任/envelope/applied/Task/资源，不自动SSH/Bootstrap/Compile/Push。Node/F21/A尚缺Tx入口随同一consumer交，非ready。PM单写16current/catalog含edge，唯一detachedWorker34路径/完整输入-oracle/命令取任务；原decision1068仅窄扩三个现有迁移报告测试断言，产品独立亲验/同PR/子链与资源全部闭合才delivered/自然final。
 
 原#1993整份node模板已由PR1994合并、Issue1993闭，PM/Worker accepted/archive/Git资源闭合；38阶段原Save/Clients/新Controller-browser两P0身份Compile/全15表含snapshot/SQL500证明按未变版本复用，稳定163/20095113+closure11/53133及cleanup107 reuse101/new6/96376分别manifest/DB-key pm/pm-p2取原Issue。原#1990两P0/#1988六outbound、#1962/#1965 Copy与#1978/#1980/#1982/#1984/#1986静态全交，不重验/唤醒accepted。本轮新NodeClone限两P0active inbound/六active outbound/inactive VLESS保值，已有目标覆盖/合并、完整内部VLESS/Relay、默认Freedom仍后继。原polling保留、全15表/schema不排除snapshot；保存/Compile/运行与GET独立初始化分开。指定保全/1498/两历史accepted未确认/paused保持。
 
