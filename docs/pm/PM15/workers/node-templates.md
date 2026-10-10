@@ -190,7 +190,7 @@ STATUS 协作与保全原字节、1498 OPEN、c002/PM17 refs/old-stack/native/ro
 
 ## 实际交付记录
 
-冻结/Worker取版、产品/材料提交、实际命令/结果与限制、PM独立验收、唯一PR/Issue、自然终态/accepted/archive和精确资源映射发生后在此记录；当前只冻结合同，尚未交产品或验收。
+冻结/Worker取版与完整产品/材料交回已发生，下节保留原Worker实际记录；PM独立完整亲验也已通过，见本文PM验收节。精确唯一PR/Issue、自然终态/accepted/archive与资源终态取原Issue1993和稳定terminal.json，不预写未来终态。
 
 
 ### WORKER-PM15-1993 实际产品交回（2026-10-10）
@@ -236,3 +236,31 @@ configured/disabled-empty-Binding/applied-empty真实409、missing目标404零�
 产品和 tracked prepare/run 材料提交为 `654e6b215bce680ce62ffaa566925e9cdd8c5a58`（19路径）；本文单独任务交回提交随后跟进，PM按这两个连续提交集成。最终完整能力证明 `.local/node-templates/w1/run-delivery/proof.json` 为38阶段PASS，原SQLite/key仍保留。完整文件bytes/hash清单见 `.local/node-templates/evidence-manifest.json`；范围/只读provider字节核对和证明进程退出见 `.local/node-templates/preflight/final-scope.json`。
 
 原 renderer 对HTTP dependency与SOCKS Sockopt dialer的运行字段投影保持其当前行为；本题证明这两项完整typed值经模板/实例/原Save保值，P0 inbound明确default路由与VLESS dialer实际出现在Compile。六outbound实际settings、身份映射/trace、Core/API与raw大数均断言；没有将配置保值或Compile结果宣称为节点运行。
+
+## PM 独立验收与交付
+
+PM15-1993从冻结 `70ae5a7f8a2d7aecc80209dd87e8dfea62a95656` 完整审固定20路径 diff、真实provider/consumer与tracked prepare.go/run.mjs全部input/expected/oracle；原63文件delivery manifest逐项bytes/hash一致。原连续 product `654e6b215bce680ce62ffaa566925e9cdd8c5a58`/task `143b9456e4be430a506620b7e08063bf7f35ded6` 直接ff到唯一产品branch，产品代码/材料字节未另改；本节及13 current/catalog归PM收口。
+
+本人亲验cwd `/work/xui/.worktrees/pm15-node-templates`，input `.local/node-templates/pm-p2/input.json` 的51个literal全部与w1不同，SHA256 `3bbe877af2b311de483836198fcdf394bb370290132e2f57de79308dd46ac61e`；fresh原 `pm-p2/controller.sqlite3`/capi-owned0600 `pm-p2/controller.key`。实际Client `node-1993-p2-member`、UUID `269ac8f6-8f5c-4c71-b192-3b49b47bf271`、HY2Auth `PM15-p2/+?#@ identity auth`/stat `node-1993-p2-stat-identity`、原两P0保存端口39823/39822和未保存39824；target APIs16202/16203/16204由本人明确输入。完整expected源与保存source核对后独立lossless深副本只改APIAddress，v2只取原Xray实际Save变化，不从结果反建oracle。
+
+实际命令与日志均本人执行exit0，私有Go/npm cache仅本task，不改HOME/CODEX_HOME；完整args/exit见各mode commands及 `pm-p2/run/commands.json`：
+
+```sh
+env PATH=/usr/local/go/bin:$PATH GOTMPDIR=$PWD/.local/node-templates/go-tmp GOCACHE=$PWD/.local/node-templates/go-cache GOMODCACHE=$PWD/.local/node-templates/go-mod go test ./internal/controller/templates ./internal/controller/httpapi/templates ./internal/controller/app -count=1
+node tools/node-templates-proof/run.mjs --mode deps
+node tools/node-templates-proof/run.mjs --mode test
+node tools/node-templates-proof/run.mjs --mode build
+node tools/node-templates-proof/run.mjs --mode proof --input .local/node-templates/pm-p2/input.json --db .local/node-templates/pm-p2/controller.sqlite3 --key .local/node-templates/pm-p2/controller.key --run-dir .local/node-templates/pm-p2/run --controller web/xpanel-controller --port 16290 --chrome /usr/bin/google-chrome
+```
+
+三Go包/REST-page/TypeScript/正常 `web/build-production.sh` 全部exit0，生产binary SHA256 `149bc16f39b652dd04bbcc56a3c917f445751a46c1d00053fd58c43073a85371`。38阶段正常SQLite/Controller/embeddedSPA完成node Create/List/Get/十字段safe preview、v1/v2/v3 current与新空target版本独立、原source未保存local不入snapshot、source Save不追随v1、旧实例不回写；整份四组/内部ID-tag/顺序/default-dependency-dialer/typed-opaque/presence/inactive VLESS仅target API不同。原两arm真实CRUD/实例/mixed及两个legacy baseline payload原字节保持；14旧migrations→仅原3006→reopen零新增，原3006 SQL SHA256 `b4cb7f0f4c62ea19b3b9d57b1277b0d1247c5f0c73c1e8880b94e3a30b96d85b`。
+
+原target Xray VLESS实际控件独立Submit/Save，仅本Draft document/version/time且+1，未保存39824不入Compile；原Clients给已有GlobalClient显式关联两P0 ID/enabled，仅新增对应Binding。同DB/key两个新Controller PID2345439/2346247、两个fresh browser实际控件回读edited tag/39823，原Compile真实消费UUID/HY2Auth/stat、两P0 default/dialer、六outbound配置/Core/raw最大uint64/maps/trace；Update v3/Delete仅定义，旧实例和后来Binding保持。两个Controller均exit0，端口16290及本题进程已结束。
+
+configured、空配置但disabled/空IDs Binding、真实applied与missing target各409/404零写；真实Save SQL ABORT返回500 `INTERNAL_ERROR`/无data/request_id `1884bce82f90407425ade6f5e254b851`，原页面保API输入/错误ID，真实root原SQL cause `node_template_sql_cause`与零直接result记录在 `sql-cause.log`。`33-trigger-baseline.db.json`和`34-sql-failed.db.json`全部15表/schema逐项完全相等，移除trigger后用户显式retry成功，结束无trigger。相关Go还实证同caller tx消费未提交current template/target/全部Binding、一次SaveTx及save后caller失败整体rollback。
+
+全部38阶段本人另读原件逐行核准许变化，不放开整张Draft/Binding表；独立非零A/B、watermark/usage/revision/applied/Task及node_snapshots一行保持，schema仅明确trigger创建/移除。原production polling保持、fixture无效private key在网络前真实 `SSH_AUTH: ssh: no key found`，不关闭poll或排除snapshot表。原件/独立核对在本人 `.local/node-templates/{acceptance.md,pm-p2/run/,pm-p2/pm-verification.json}`。
+
+只证明未配置目标整份保存配置与原Save/身份Compile。完整typed保存不等于所有renderer方向输出；SOCKS dialer/HTTP dependency完整保存保持，原renderer不因此获得新输出；ProfileRefs非空保值及缺真实provider错误由Go证明，不修复。HY2Auth原repository拒首尾空白，w1样例由PM原位纠正且如实记录，产品/provider未trim或修改；文件/地址适用性仍用户沿原控件处理。旧accepted网络矩阵按未变版本复用，无新Core/Push/部署要求；已有目标覆盖/合并、NodeClone、完整内部VLESS/Relay、默认Freedom集合仍未交。
+
+产品与全部适用current/双catalog/API同唯一PR；精确合并、Issue、Worker自然completed/error=null/accepted/精确archive及source→stable bytes/hash/Git/临时资源终态取 [#1993](https://github.com/wcyws/xui/issues/1993)、原消息箱和 `/work/xui/.local/role-resources/pm15-node-templates-1993/{evidence-manifest.json,acceptance.md,terminal.json}`。PM自身clean assigned/唯一branch及原DB-key与证据留Supervisor，不复制完整checkout/Gitadmin/cache。全部尾项闭合才delivered并立即自然final；本节产品亲验不提前声明生命周期已完成。

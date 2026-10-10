@@ -1,8 +1,8 @@
 # PM15 当前能力与完成边界
 
-本轮唯一 [#1993](workers/node-templates.md) 冻结正常 Templates 第三 node 类型：整份保存 typed Document 独立 CRUD/current version，同 tx 保存到已有未配置、无 applied、全部 Binding 为空的 target；保完整四组及内部 ID/tag/引用，仅明确 target APIAddress。产品、材料、PM 自己新 literal/fresh DB-key 亲验尚待完成；完整 DTO/schema/空态、23 Worker/13 PM 单写路径、Reference、输入/oracle/运行命令只取唯一任务。
+本轮唯一 [#1993](workers/node-templates.md) 已接通正常 Templates 第三 node 类型：整份保存 typed Document 独立 CRUD/current version，同 tx 保存到已有未配置、无 applied、全部 Binding 为空的 target；保完整四组及内部 ID/tag/引用，仅明确 target APIAddress。完整产品、可运行材料及 PM 自己51字段全新 literal/fresh DB-key 的38阶段生产亲验已通过；完整 DTO/schema/空态、23 Worker/13 PM 单写路径、Reference、输入/oracle/运行命令只取唯一任务。
 
-已有 GetTx/全部 Binding reader/copyDraftTx/四组 Patch/SaveTx 和 root 注入可直接复用，原 calls/edges/534 owner/ID/points 不变。原两种模板 carrier/wire/3006字节保持，旧 accepted 网络矩阵不重跑；本题只相关 Go/REST-page/TypeScript/正常 embedded build 与整条生产 CRUD/v1-v2/原控件 Save/原 Clients 关联/同 DB-key 新 Controller-browser 两 P0身份 Compile/SQL500 零 partial/全部15表含非零 snapshot 保全。材料缺项返原未 accepted Worker，不在 accept 后长期代做。
+已有 GetTx/全部 Binding reader/copyDraftTx/四组 Patch/SaveTx 和 root 注入可直接复用，原 calls/edges/534 owner/ID/points 不变。原两种模板 carrier/wire/3006字节保持，旧 accepted 网络矩阵不重跑；本题相关三 Go 包/REST-page/TypeScript/正常 embedded build 均 exit0，整条生产 CRUD/v1-v2-v3/原控件 Save/原 Clients 关联/同 DB-key 新 Controller-browser 两 P0身份 Compile/SQL500 零 partial/全部15表含非零 snapshot 保全已亲验通过。材料缺项返原未 accepted Worker，不在 accept 后长期代做。
 
 原[#1990](workers/inbound-templates.md)产品1991/镜像1992已合且所有子链 accepted/archive/资源闭合；原[#1988](workers/outbound-templates.md)、[#1962](workers/cross-node-inbound-copy.md)、[#1965](workers/cross-node-outbound-copy.md)及静态 raw/transport/Base64/native/ZIP 合同与独立证明按未变版本复用。271原文件+16修复附录+184源映射（145复用39新增）、1988 final202/66255193（非181中途）、1986 PM134/Worker169稳定保全，不复制旧活动流水。
 

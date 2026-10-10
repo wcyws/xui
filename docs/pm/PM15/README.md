@@ -113,7 +113,7 @@
 
 ## 当前状态
 
-本任唯一 integrating `PM15-1993` 承接 [#1993 整份保存 node 模板](workers/node-templates.md)：正常 `/templates` 第三类型独立快照整个已保存 typed Document、CRUD/current version，同 tx 明确实例化到已有 EmptyDocument、无 applied、全部 Binding 为空的 target。完整保四组/内部 ID/tag/顺序/引用，仅明确覆写 target Core APIAddress；不复制 source 成员/身份/envelope/Node 资源，不自动 Push。合同已冻结，产品与 PM 独立亲验尚未完成；唯一 detached Worker、23 个最大产品/任务路径、PM 单写13 current/catalog 与实际输入/oracle/命令取唯一任务，不逐 Function 派工。
+本任唯一 integrating `PM15-1993` 承接 [#1993 整份保存 node 模板](workers/node-templates.md)：正常 `/templates` 第三类型独立快照整个已保存 typed Document、CRUD/current version，同 tx 明确实例化到已有 EmptyDocument、无 applied、全部 Binding 为空的 target。完整保四组/内部 ID/tag/顺序/引用，仅明确覆写 target Core APIAddress；不复制 source 成员/身份/envelope/Node 资源，不自动 Push。完整产品和 PM 独立新 p2 亲验已通过：正常 SQLite/Controller/embedded SPA 38 阶段 node CRUD/v1-v2-v3、原 Xray 独立 Save、原 Clients 明确关联已有身份及同 DB/key 新 Controller/browser 两 P0 Compile，真实 SQL500 无 data/原 cause/全部15表含非零 snapshot 零 partial；相关三 Go 包、REST/page、TypeScript 和正常 build 均 exit0。唯一 detached Worker 从冻结70ae5a7f交回连续 product654e6b21/task143b9456，实际20/23路径；PM 单写13 current/catalog，完整 input/oracle/命令和限制取唯一任务。
 
 原 [#1990 两 P0 inbound](workers/inbound-templates.md) 产品 [#1991](https://github.com/wcyws/xui/pull/1991) 与镜像修正 [#1992](https://github.com/wcyws/xui/pull/1992) 已合，全部子链 accepted/archive/资源闭合；正确完整配置合同和 PM 独立新 p2 的原 Save/Clients/新 Controller-browser Compile、48 阶段15表/schema/真实 SQL500 零 partial 证明只取原任务和 Issue，不沿用旧活动指令。原 [#1988 六类 outbound](workers/outbound-templates.md) 五字段 payload/3006 SQL/carrier-wire、CRUD/独立版本/同 tx 实例化/原 Save-重开 Compile 与保全证明按未变版本复用；最终202文件66255193bytes区别于181中途，五候选[继承/保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)保持。
 
@@ -121,11 +121,11 @@
 
 [#1986 多 Client ZIP](workers/all-clients-export.md)与[#1984 native](workers/xray-client-json.md)、[#1982 Base64](workers/subscription-file-import.md)、[#1980 三 transport](workers/vless-transport-links.md)、[#1978 raw](workers/static-links.md)已交，正确源/身份/限制/原字节/固定 consumer 与网络证明按未变版本复用，不重验或唤醒 accepted；PM134/Worker169稳定映射保持。
 
-PM 已亲读固定 provider/consumer 与适用 Reference，创建前当前分页56 open Issue/25 open PR/36 heads（含新1993），10指定保全 head 逐 SHA 一致、无重复候选、四 Zcode label 空。自然规划判断：本题 shared schema/DTO/tx/SPA 同关键链无合格划算旁包，不等292或逐 Function重复 none；Worker 不承接 PM 的 Zcode 管理。完整能力、PM 自己新 literal/fresh DB-key 生产亲验、同 PR 完整文档、唯一 PR/Issue、Worker 自然 final/accepted/精确 archive/必要 source→stable bytes/hash 与干净树/Git/临时资源全部闭合后才 delivered 并立即自然 final。PM 自身 clean assigned/唯一 branch/原 DB-key 与证据留 Supervisor；STATUS指定保全/1498/两历史 accepted 未确认/paused 原样，无独立工作自然结束。
+PM 本人已审 fixed diff、完整 provider/consumer、Reference 与 runner input/oracle，51个全部新 literal/fresh DB-key 的独立原件逐阶段核对通过；完整来源、输入/命令、运行限制和必要证据取唯一任务。自然规划与收口判断：shared schema/DTO/tx/SPA 同关键链无合格划算旁包，不等292或逐 Function重复 none；Worker 不承接 PM 的 Zcode 管理。产品与全部必要 current/catalog 同唯一 PR，精确 merge/Issue、Worker 自然 completed/error=null/accepted/archive 及 source→stable bytes/hash/Git/临时资源终态只取 [#1993](https://github.com/wcyws/xui/issues/1993) 和原消息箱；全部尾项闭合才 delivered 并立即自然 final。PM 自身 clean assigned/唯一 branch/原 DB-key 与证据留 Supervisor；STATUS指定保全/1498/两历史 accepted 未确认/paused 原样。
 
 ## 接口与任务证据
 
-- [#1993 唯一整份 node 模板合同](workers/node-templates.md)：第三互斥 arm/完整四组/未配置 target/只明确 APIAddress、原 Save/Clients/新 Controller-browser Compile 与完整 caller input/oracle/实际命令；冻结阶段，尚未产品交付或亲验。
+- [#1993 唯一整份 node 模板合同](workers/node-templates.md)：第三互斥 arm/完整四组/未配置 target/只明确 APIAddress、原 Save/Clients/新 Controller-browser Compile 与完整 caller input/oracle/实际命令；完整产品及 PM 新 p2 的38阶段生产亲验已通过，实际输入/命令/证据与剩余能力边界取该任务。
 - [#1990 唯一两P0入站模板合同](workers/inbound-templates.md)：新inbound schema/strict arm、安全view、同tx只读Binding/深副本/原Patch，原Save/Clients关联/新Controller-browser Compile及最小可运行亲验；实现与PM独立新p2亲验已通过，精确输入/命令、全表比较及运行限制取该任务。
 - [#1988 唯一六类模板合同与独立亲验](workers/outbound-templates.md)：真实 CRUD/当前快照/同tx显式实例化、正常页面与原表单Save/重开Compile、旧候选承接与可运行材料；实现和PM独立新p2亲验已通过，精确产品/Role/资源终态取#1988。
 - [#1986 唯一集合/ZIP合同与独立亲验路径](workers/all-clients-export.md)：逐项原F09、完整原结果/文件字节、正常Clients临时集合与同次ZIP Blob、两真实不同认证Client及解出原文件消费；实现与PM独立新p2亲验已通过，精确合并/资源终态取#1986。

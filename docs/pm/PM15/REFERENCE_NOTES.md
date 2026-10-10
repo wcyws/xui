@@ -9,7 +9,7 @@ PM15-1993 在 assigned `62bb6c29cf9aa80ca0a5119c1c4fff9e40a350c6` 本人实读�
 | remnawave/backend `b22970cc88481a7e278b5767721672a18f8b2ada`；config-profile.service get/list/create/update/updateTransactional，repository create/findByUUID/update/getAll/getByUUID及includeInbounds/includeNodes，converter/entity、ConfigProfiles/ConfigProfileInbounds/ToNodes模型 | 配置定义/节点关联/身份分离与真实保存查询适用；不采 finalJSON来源、排序/healing/清clients、cache/squad、关联重建或更新模板自动 startAllNodes。XUI未配置target可直接保内部集合ID/tag/引用。 |
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`；inbound-clone.ts全文和 coerceInboundJsonField | 独立配置与成员分离适用；XUI独立GlobalClient/Binding故不采其UUID跨node理由、清listen/默认disabled/随机port/计数重置、JS JSON clone/fallback空配置。 |
 
-两个共享 checkout 固定 HEAD/clean 已核、只读。普通新 node schema/DTO/空值/错误沿实际 typed 保存/原 decoder 择优冻结，不索 Supervisor 逐字段批准，不加通用校验/克隆注册层。Worker 必须本人实读并回执实际冻结版本，不能冒用本人的或历史回执。当前产品/独立生产亲验尚待完成；旧1990原271+16附录/184源映射与旧固定消费者保全，不重跑 accepted 网络矩阵。
+两个共享 checkout 固定 HEAD/clean 已核、只读。普通新 node schema/DTO/空值/错误沿实际 typed 保存/原 decoder 择优冻结，不索 Supervisor 逐字段批准，不加通用校验/克隆注册层。Worker 必须本人实读并回执实际冻结版本，不能冒用本人的或历史回执。产品654e6b21/task143b9456完整 fixed diff/runner-input-oracle已审；PM本人51字段全部新literal/fresh DB-key正常embedded SPA的38阶段完整版本链、原Save/Clients关联/新Controller-browser两P0身份Compile、SQL500全15表零partial与相关三Go/REST-page/TS/正常build已通过，实际原件与限制取唯一任务；旧1990原271+16附录/184源映射与旧固定消费者保全，不重跑 accepted 网络矩阵。
 
 ## 两P0已保存入站模板 #1990
 
