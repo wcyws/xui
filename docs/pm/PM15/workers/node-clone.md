@@ -254,3 +254,40 @@ STATUS全部指定1498/c002/PM17/old-stack/native/managed/role-probe/shared.loca
 ## 实际交付记录
 
 创建原request/result与配置、Worker实读/取版/实际提交、测试与生产原件、PM固定产品独立亲验、PR/Issue及Role/Git/资源收口以发生后的原Issue和本节精确证据入口为准；本冻结没有预写产品成功或未来accept/merge/archive。
+
+### Worker 实现与原件（2026-10-10）
+
+`WORKER-PM15-1995` 本人 thread `01a1266a-9f45-7bd3-8bdd-77e8d5e3b5ef`、首 turn `01a1266a-a027-73a1-afc2-9355ab9e250d`；实际 Sol/xhigh、never/full、自有 capi HOME/CODEX_HOME/auth/socket/owner0600/sudo、完整持久分页与 assigned/detached/frozen HEAD 已核，原件在本人 assigned `.local/node-clone/intake/`，不重建 PM 保存的原创建 request/result。完整冻结任务实际读 `23eb32d09ecbe4247c9b87253d8df08a1576fc50`；PM 纯文档 `7603ca7c7493dcdf791f05ac9357568efe1e9438` 实际 fetch/cherry-pick 为 `b8fad749f98579e201040a8e5de0008747fd606e`，其后 `3e80085cbcc9c815b94efca7ffc11340b0c0d5bb` 为 `ecbf085ee58422c7df2f8461e38eb3dac09a335a`。接口/API、15 CSV 全字段与对应 MD/current 已实读，未变字段复用首读；精确 raw/hash 取 `intake/7603-integrated.json`、`7603-catalog-rows.json`、`7603-catalog-contracts.md`、`3e800-integrated.json`。同步保全所有未提交产品，没有第二 branch。
+
+产品提交 `302a5116eed8accbe8e62d69e3a9bfdef60bd955`：同 root 构造 `templates.NewNodeCloner`；`NodeCloner.CloneNode(ctx,sourceID,CloneNodeInput)(CloneNodeResult,error)` 一次原 WithTx，经 `NodeRecordCloner.CloneNodeRecord`/原 `NodeCreator`/`CreateTx`、source `GetTx`、target `GetOrCreateTx`、显式 Version2/原 `ReplaceService(copyDraftTx)`/`SaveTx`，以及 `traffic.CloneNodePolicy`/原 SQL quota Tx getter-putter，提交后返回四字段结果。HTTP strict 五字段仅一次域调用，Web 独立确认/source A 读取、lossless result、原 token 失效与列表/链接完整接线。旧 standalone、SetNodePolicy 同值显式保存后同步、polling 原样。
+
+实际 Worker 产品写入22路径、加本 task 共23路径，全部属于原31；精确逐路径在 `fixed-product.json`，未需要的允许测试文件不创建。tracked `tools/node-clone-proof/prepare.go`/`run.mjs` 是冻结原件，经实际全部约定材料运行成功，无需改动。相对已集成 docs 的 `fixed-product.diff` SHA256 `8331ff82c60c3f747afad4646c0591c45848eccca7db34c72f8ddcc5bf03defd`；完整连续提交与最终 task diff 另取交付 manifest。
+
+本人 Reference 实读固定 remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 nodes.service.ts createNode、nodes.repository.ts create/findByUUID/addInboundsToNode、prisma/schema.prisma Nodes/ConfigProfiles/Inbounds/association；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 inbound-clone.ts、dbinbound.ts coerce。采用 metadata/config/membership 分开及保存源真实读取；不采用原项目自动启动/缓存/profile-squad、分段提交或 trim/客户端重置/随机 port/JS 局部 clone/空配置兜底。读文件/hash/采用判断取 intake；未改 Reference。
+
+### 实际输入、oracle、命令与结果
+
+以下原件均在本人 assigned `.local/node-clone/`。`worker-input.json` 保上方完整 JSON 原字节，SHA256 `3457222edeab451950e9039df9cccffed7aae474b6038b24c055a25309ce416c`；`worker-proof/input.json` 相同。本人原 fresh `worker.db`/`worker-key` 由 prepare 生成（key0600，不在文档回显），没有初始化 source 的 F01 或预设 clone 结果。PM 亲验须另用其新 literal/fresh DB-key。
+
+| 实际命令（本人 assigned cwd） | 退出与原件 |
+|---|---|
+| `node tools/node-clone-proof/run.mjs deps` | 0；`deps.log`、`deps-commands.json`；任务私有 npm/browser dependencies |
+| `node tools/node-clone-proof/run.mjs test` | 0；`web-test.log`、`test-commands.json`；REST/page + 原 `npm --prefix web run typecheck` 0 |
+| 上方原九包 `go test -count=1`（原 GOTMPDIR/GOCACHE/GOMODCACHE） | 1；`go-tests.log`、`go-baseline.json`；八包通过，store/traffic 三冻结已有迁移 report 断言失配，处置按下段 |
+| 原 Go env 下 `/usr/local/go/bin/go test -count=1 -v ./internal/controller/app -run TestNodeClone` | 0；`clone-final-go.log`；真实 SQLite driver cause/errors.As、zero result、同 caller Tx 指针/一次 Save、写后 cause 三表全部旧行/行数无 partial |
+| `node tools/node-clone-proof/run.mjs build` | 0；`build.log`、`build-commands.json`；原 build-production.sh，仅 npm ci prefix 指向本人私有依赖，正常 embedded SPA executable |
+| 上方完整 `node tools/node-clone-proof/run.mjs proof --input .../worker-input.json --run-dir .../worker-proof --db .../worker.db --key .../worker-key --port 19095`（完整绝对参数见原 commands） | 0；`proof.log`、`proof-commands.json`、`worker-proof/commands.json`；31子命令和两正常 Controller 退出均0，无被杀异常 |
+
+独立 `worker-proof/expected.json` 导出 prepare 完整源并核数据库保存行，旧14迁移→原3006前向1迁移/重开0已记录；`oracle.json` 独立仅覆写明确 APIAddress 得 clone，随后仅原控件 tag/port 得 edited，未从 clone response 生成 expected。`compiled.json` 是同 DB/key 新 Controller/new browser 原 Compile 的实际完整返回，包含两P0真实 UUID/HY2Auth/stat/Binding、default/dialer、六outbound/Core/raw。正常 executable SHA256 `675f862e829e5da701d8b3b06f21aa2d97059552753433495833728306b059d0`，与 proof 记录相同。
+
+`worker-proof/http.json` 保存实际42请求/回包记录、浏览器请求和原控件输入；26份 `00-prepared.db.json` 至 `25-final-shutdown.db.json` 逐阶段完整15表/schema，包含非零 node_snapshots，不排除表。正常确认无写→new Node/full Draft/version2/独立A→A GET→source 后来 Save/显式 A 保存同步不追随→0/missing 两代表→原 Xray local/Save→原 Clients 显式同一已有身份关联→关闭/新进程新页面重开/Compile→missing saved row/bad credential/active unsupported 零写→new Node 已插入后真实 Draft UPDATE trigger SQL500/无data/request_id/完整表无 partial→移除 trigger/显式retry→最终正常退出均通过。`proof.json` 是结果索引，判断仍须审原输入/oracle/diff/全表及真实返回。
+
+原全九包有三项旧报告失败：`store/traffic/client_policy_test.go:26`、`contributions_test.go:39`、`node_quota_test.go:31`。共享 `runPreQuotaMigrations` 已包括2013/2014，旧期望9/current2009；后续 upgrade/reopen 又未纳入现有3006。三原测试 SHA 与冻结完全相同，`go-baseline.json` 保存逐文件原字节 hash及原失败命令；PM 原产品基线也独立复现。原31无此写权限，PM 正沿 Supervisor 请求精确窄扩，Worker 未改该三文件。已执行的精确 `-skip` 定向结果九包0仅存 `related-go-skip.log`/`related-go-skip-commands.json` 辅助定位，**不作为最终全相关 Go 通过证明**；待原链授权处置后补真实不跳过的九包退出。
+
+首次真实集成 checkpoint 已交原消息1063及 `checkpoint.md`/`clone-integration.log`，不等于 ready/accept。本任务当前产品及生产材料就绪，尚待相关 Go 旧 report 处置与最终交包；PM 独立亲验、合并、自然 completed/error=null/accepted/archive/资源收口尚未发生。
+
+### 限制与必要保全
+
+原生产 polling 保持，两次 Controller 启动均有 `NODE_POLL_SCHEDULE` 无效 fixture private-key 的 `ssh: no key found` 原日志。它属于原调度；clone 本身无 SSH/Bootstrap/Compile/Push，新节点加入原列表后仍按原 scheduler 行为。fixture 不可认证，实际26阶段含启动/退出的完整15表比较未见额外 snapshot/Task/B/账本写；不据此把正常生产 polling 称为只读或保证其不会独立写。source A 显式 PATCH 的保存成功与同步失败原义见实际返回。
+
+完整 typed 保存及原 Compile 证明保留原 Profile provider/renderer 方向/HY2Auth 首尾空白、文件/证书/接口/上游地址适用限制；本 fixture 文件路径并无真实分发，不新增 Core/network/Push证明，不声称运行或全 NodeClone完成。原accepted/paused及STATUS资源保持；只本人必要输入、DB/key和原证据由 PM 沿 source→stable 收口，manifest排除checkout/cache/Gitadmin，不由Worker自建稳定归档。
