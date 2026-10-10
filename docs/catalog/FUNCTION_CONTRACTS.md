@@ -3200,7 +3200,7 @@
 | Worker task | docs/pm/PM15/workers/node-templates.md |
 
 
-## C08-F05 — `CloneFullNodeDraft(ctx, sourceNodeID, input)`
+## C08-F05 — `NodeCloner.CloneNode(ctx, sourceNodeID, CloneNodeInput) (CloneNodeResult, error)`
 
 | Field | Current contract |
 |---|---|
@@ -3208,7 +3208,7 @@
 | Kind / points | service / 3 |
 | Responsibility | 新Node完整配置复合命令的唯一transaction owner：一次原WithTx读源Node/saved Draft/可选A，创建新Node/F21空target/原F03完整Replace-SaveTx/可选A，全部同caller tx；不创建临时template。 |
 | Input | 已有保存source NodeID及明确新alias/host/port/已有credential/api_address；source实际saved xui-draft/v1 Document，active两P0inbound/六outbound，inactiveVLESS与全typed/opaque/presence/内部引用保值；可选source已保存独立A。 |
-| Output | commit后NodeCloneResult{Node,Draft,Source{NodeID,DraftVersion,SavedAt},NodePolicy?}；全新Node、完整独立Document仅改Core.APIAddress、显式DraftVersion2/新envelope/applied空、源A quota/mode精确readback或null；失败zero result保原cause。 |
+| Output | commit后CloneNodeResult{Node,Draft,Source{NodeID,DraftVersion,SavedAt},NodePolicy?}；全新Node、完整独立Document仅改Core.APIAddress、显式DraftVersion2/新envelope/applied空、源A quota/mode精确readback或null；失败zero result保原cause。 |
 | Caller / actor | C02-F16 |
 | Calls | C10-F03;C03-F09;C01-F21;C23-F01;C01-F02 |
 | State / side effect | GetTx缺保存行不初始化，不调用C10-F01/身份；F21 GetOrCreateTx初始化本命令new target EmptyDocument/version1，caller以target envelope/显式Version2交原F03+copyDraftTx SaveTx/readback。源A存在只复制quota/mode（0耗尽）、missing保持missing；源后续Save/A不追随。Node元数据/时间明确全新，source envelope/applied/Client/Binding/B/账本/计数/trust/revision/Task/snapshot/文件资源不复制。任一步/commit失败整体rollback，原cause、无partial，不新DB/migration/CAS/retry/补偿删除或自动SSH/Bootstrap/关联/Compile/Push。 |
