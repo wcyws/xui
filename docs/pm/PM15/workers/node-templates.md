@@ -136,7 +136,7 @@ catalog 只 15 行：C08-F01/F02/F03/F04/F10/F11、C02-F59..F64、C29-F09 仅 na
   "target_v2_api_address":"127.0.0.1:16103",
   "retry_api_address":"127.0.0.1:16104",
   "vless_uuid":"13dd7709-687f-4b08-8dd8-7e964c3be240",
-  "hy2_auth":" node-1993-w1/+?#@ auth ",
+  "hy2_auth":"node-1993-w1/+?#@ auth",
   "stat_identity":"node-1993-w1-stable-stat",
   "vless":{"id":"node-1993-w1-in-vless","tag":"node-1993-w1-vless","port":39711,"edited_tag":"node-1993-w1-vless-edited","edited_port":39713,"unsaved_port":39714},
   "hysteria2":{"id":"node-1993-w1-in-hy2","tag":"node-1993-w1-hy2","port":39712},
@@ -191,3 +191,48 @@ STATUS 协作与保全原字节、1498 OPEN、c002/PM17 refs/old-stack/native/ro
 ## 实际交付记录
 
 冻结/Worker取版、产品/材料提交、实际命令/结果与限制、PM独立验收、唯一PR/Issue、自然终态/accepted/archive和精确资源映射发生后在此记录；当前只冻结合同，尚未交产品或验收。
+
+
+### WORKER-PM15-1993 实际产品交回（2026-10-10）
+
+本人唯一正式 Worker 为 `WORKER-PM15-1993`，直属 `PM15-1993`（thread `01a125f9-2d9c-74f0-8f3f-875062145cd3`）。本人 thread `01a12612-9a3e-7851-9bc9-df603121f1a6`、首次真实 turn `01a12612-9aff-7661-8414-4468ae406501`；assigned `/work/xui/.worktrees/worker-pm15-node-templates-1993`。本人实际 model/effort 为 `gpt-6.1-sol/xhigh`，never/danger-full-access，非空 active/inProgress、error=null；capi uid1002、自有 `/home/capi`/`/home/capi/.codex`，auth capi/0600，原 native socket capi，sudo -n 成功。全持久列表和 assigned 列表完整分页各一页，本人可见；没有 auxiliary agent、第二 branch/PR 或 PM Zcode 管理动作。
+
+本人完整授权五材料和 live OPEN Issue1993、assigned 唯一链、当前任务/current、适用完整15 catalog/API、指定 provider/consumer 和固定 Reference 均实际取读。执行 `git fetch origin codex/pm15-node-templates`、`git merge --ff-only 70ae5a7f8a2d7aecc80209dd87e8dfea62a95656`，结果 Already up to date；实际集成、初始 detached HEAD 与完整 current/task 冻结均为 `70ae5a7f8a2d7aecc80209dd87e8dfea62a95656`。本人回执已由 mailbox status 发直属 PM。本人读摘要/版本摘要在 `.local/node-templates/preflight/provider-consumer-read.json`，原身份/分页/Issue/23 allowlist/current核对在同目录；这是本人读取证据，不冒用 PM 回执。
+
+产品使用23路径中的20个（19产品/材料、1任务记录）。PM current/catalog 13路径不写；原 Copy、provider、pure、store、root BindingReader 注入、router、原 XrayPage/ClientsPage、原3006迁移保持原字节。当前调用链：原 C08 Create/Update WithTx → source GetTx → nodeSnapshotFrom 序列化完整 typed Document → 原五字段 template repo CreateTx/UpdateTx/readback；Get/List 按 actual type 走 node safe view，旧两 arm wire 保持；Instantiate 原 WithTx → current template/target GetTx、全部 target ListBindingsByNodeTx → node 空态/applied/Binding 判定 → 仅 Core.APIAddress 覆写 → 原 copyDraftTx/PatchService 四组非nil → 一次 SaveTx/readback → commit 后真实 Draft/result。没有 source Binding/Client read 或 identity writer。
+
+HTTP 仍六原路由，node Create/Update 三字段、Instantiate 三字段互斥 arm；node view 10字段、source3字段、实际counts与有所属顺序的白名单环境，省略单值 protocol/references/selector。REST lossless decoder、Templates 第三类型与原 token 接通；node 源只选择 saved Node，不送 local Document，目标API明确输入。原两类型 selector/tag/reference 控件继续工作；node 成功显示真实两个版本及原 Xray/Clients 链接。没有自动关联、Compile、Push、导航或覆盖其他 local workspace。
+
+Reference 固定 remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的配置 CRUD/repository/entity/converter/models，以及3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 clone/coerce。采用配置定义、节点关联、用户身份分离及独立保存；不采用 clean clients/healing/cache/squad/全删重建/自动启动/清listen/随机端口/计数重置/JS JSON clone/空配置fallback。普通 Go JSON、React/DTO/错误处理按已有结构实现，不增注册框架或通用实验室。
+
+#### 证明输入纠正和实际夹具
+
+PM mailbox 指令 `pm15-1993-checkpoint1056-input-fix` 决定将上方 caller 示例原位改为 `"hy2_auth":"node-1993-w1/+?#@ auth"`，本人已 handled 回执。最初示例首尾空白被原 PM04 `store/clients/repository.go` validClientText 拒绝，原 CreateClient 直传；本人未 TrimSpace、未改 provider，也不宣称 GlobalClient 支持首尾空白。实际 w1 input 与上方修正后的完整 literal 一致；保内部空白、`/+?#@`、实际秘密原值。主链可编译 active inbound protocol_config 用原支持字段；opaque uint64/null/零/有序数组放完整 outbound carrier/RawPatch，typed max int64/false presence放 inactive VLESS transport arm。HY2 outbound version=2 是原编译要求。ProfileRefs非空保值和真实缺provider错误由Go真实root测试证明，未修复配置。
+
+独立 `prepare.go` 只经原domain建立8个Node/saved drafts、2已有GlobalClient/原Binding、非零policy/ledger/revision/applied/Task/snapshot和旧两template baseline。原14 migrations到2014 → 仅3006 forward → reopen0；每次拒绝已有DB/key、随机新key0600；node模板全部由正常SPA/HTTP创建。target_v1原四组空Save后version2、其他空目标version1；空但disabled/空ID Binding和真实applied空目标拒绝。target_v1非零NodeQuota/snapshot保持，未要求独立状态清零。原polling保持开启，原加密无效private-key fixture产生 `SSH_AUTH: ssh: no key found`，完整记录在两个Controller日志；全部15表比较含非零node_snapshots，没有排除polling表。
+
+#### 实际命令、结果与保留材料
+
+本人运行（assigned cwd，Go实际二进制 `/usr/local/go/bin/go`；runner默认该路径且支持 `--go`）：
+
+```sh
+/usr/local/go/bin/go test ./internal/controller/templates ./internal/controller/httpapi/templates ./internal/controller/app -count=1
+node tools/node-templates-proof/run.mjs --mode deps
+node tools/node-templates-proof/run.mjs --mode test
+node tools/node-templates-proof/run.mjs --mode build
+node tools/node-templates-proof/run.mjs --mode proof --input .local/node-templates/w1/input.json --db .local/node-templates/w1/controller-delivery.sqlite3 --key .local/node-templates/w1/controller-delivery.key --run-dir .local/node-templates/w1/run-delivery --controller web/xpanel-controller --port 16190 --chrome /usr/bin/google-chrome
+```
+
+Go三相关包、templates REST/page与TypeScript、原 `web/build-production.sh`正常 embedded SPA/Controller均exit0。依赖仅本题私有 `.local/node-templates/deps/{web,browser}`，web/node_modules指向本题私有web依赖；原package-lock和build脚本未改。build npm audit/React Router未来flag/Vite chunk size仅原工具输出，不追加本题机制或全量矩阵。
+
+主证据为 `.local/node-templates/w1/run-delivery/`：`input.json`完整原字节、`expected.json`独立typed source/原迁移/SQL hash、`oracle.json`已核source独立lossless副本、`00-prepared.db.json`及全部38阶段15表/schema、`http.json`实际请求input/envelope/code/request_id/页面控制、`compiled.json`完整原Compile JSON/maps/trace、`commands.json`原Go/Controller实际argv/exit/新process pid/同DB-key/Chrome记录、`sql-cause.log`真实root Save失败cause/零result和`proof.json`结论/hash、两个Controller日志与最后页面。实际完整input sha256为 `78da18c041e806b12168dfc297d7248e57e5b549e5f3ca837401653aa0e288c1`；正常binary sha256为 `97c45b6e26ae311adc086f8dd49e9712b8020b9e41afaae168fe483ad84a787b`。原3006 SQL sha256为 `b4cb7f0f4c62ea19b3b9d57b1277b0d1247c5f0c73c1e8880b94e3a30b96d85b`。
+
+完整链assert：Create/List/Get/10key安全preview/v1整份实例仅API覆写；source未保存local零写；原source VLESS tag/port Save不追随v1；明确Update current2、v2空target得新快照；target原控件独立Save、未保存local不进入Compile；原Clients明确关联已有client的两P0原ID/enabled；同DB/key新的正常Controller和browser读回原Saved Draft、原Compile实际UUID/HY2Auth/stat/default/dialer及六outbound配置/Core/raw大数/maps/trace；再Update3/Delete仅定义、实例和后来Binding不变。旧inbound/outbound均实际CRUD/实例和mixed list，旧baseline payload bytes始终相等；未重跑旧accepted网络矩阵。
+
+configured/disabled-empty-Binding/applied-empty真实409、missing目标404零初始化；retry_target实际SQLite原Save UPDATE trigger导致HTTP500/INTERNAL_ERROR/no data/原request_id/保输入。trigger baseline与失败后15表+完整schema逐项相等，移除后用户显式retry成功；测试独立真实root保原SQLite cause `node_template_sql_cause (1811)`/零result。caller-owned Tx测试在相同tx内先写current version7/target19，所有current/target/allBinding/Patch/readback/一次Save读到该版，再caller主动失败，模板与target和前写全部回滚。没有第二tx/DB、retry或partial result。
+
+首实际新链checkpoint已通过mailbox message1056发PM，PM明确仅checkpoint不accept。最终产品/material提交和任务记录交回后Worker报告delivered并立即自然final；PM仍须读取fixed diff/完整runner input-oracle，以自己全部新p2 literal/freshDB-key亲跑原冻结命令后产品accept/合并/Issue及资源闭合。原DB/key、必要证据及本题deps供PM核验保留；所有证明Controller/browser已停止，清理闭合由PM沿原流程处理。保护资源/历史accepted/paused对象未reconcile、重发、调查、唤醒或回收。
+
+产品和 tracked prepare/run 材料提交为 `654e6b215bce680ce62ffaa566925e9cdd8c5a58`（19路径）；本文单独任务交回提交随后跟进，PM按这两个连续提交集成。最终完整能力证明 `.local/node-templates/w1/run-delivery/proof.json` 为38阶段PASS，原SQLite/key仍保留。完整文件bytes/hash清单见 `.local/node-templates/evidence-manifest.json`；范围/只读provider字节核对和证明进程退出见 `.local/node-templates/preflight/final-scope.json`。
+
+原 renderer 对HTTP dependency与SOCKS Sockopt dialer的运行字段投影保持其当前行为；本题证明这两项完整typed值经模板/实例/原Save保值，P0 inbound明确default路由与VLESS dialer实际出现在Compile。六outbound实际settings、身份映射/trace、Core/API与raw大数均断言；没有将配置保值或Compile结果宣称为节点运行。
