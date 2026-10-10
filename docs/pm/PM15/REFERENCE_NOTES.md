@@ -2,14 +2,14 @@
 
 ## 新 Node 与完整保存配置克隆 #1995
 
-PM15-1995本人在assigned初始f56685670503a104094996dca78473d43a8820aa实读原assignment/cycle/path-audit/fresh-public-state，实际CSV/MD15行与baseline完整原行相符；C10-F03源/镜像6个字段措辞与缺Paths/Worker task按真实原Replace合同整理。本人核NodeCreator/NodeRepo、F21/GetTx/SaveTx/Replace/copyDraftTx、完整nodeProtocols/Document、独立A repo/setter、root/router/正常Nodes与原Xray/Clients/Compile消费者。新Node/F21/A Tx尚缺，随本消费者扩展；不把阅读当产品验收。本人hash/环境/持久列表/原Issue与分页GitHub只在assigned `.local/node-clone/intake/`，完整合同/输入/oracle/命令只有[node-clone](workers/node-clone.md)。
+PM15-1995本人在assigned初始f56685670503a104094996dca78473d43a8820aa实读原assignment/cycle/path-audit/fresh-public-state，实际CSV/MD15行与baseline完整原行相符；C10-F03源/镜像6个字段措辞与缺Paths/Worker task按真实原Replace合同整理。本人核NodeCreator/NodeRepo、F21/GetTx/SaveTx/Replace/copyDraftTx、完整nodeProtocols/Document、独立A repo/setter、root/router/正常Nodes与原Xray/Clients/Compile消费者。原缺Node/F21/A Tx已由同一真实consumer的附属能力实现，原standalone保持。PM另读固定22产品路径、授权三报告测试diff与26最终Worker路径、tracked工具输入/oracle，并独立执行新literal/fresh DB-key完整关键链；26阶段/31子命令、九Go包无skip、REST-page/TS/normalbuild通过，不把阅读当执行证明。本人hash/环境/持久列表/原Issue与分页GitHub只在assigned `.local/node-clone/intake/`，完整合同/输入/oracle/命令只有[node-clone](workers/node-clone.md)。
 
 | 固定Reference/本人实读 | 采用与拒绝 |
 |---|---|
 | remnawave/backend b22970cc88481a7e278b5767721672a18f8b2ada；nodes.service createNode、nodes.repository create/findByUUID/addInboundsToNode、schema Nodes/ConfigProfiles/ConfigProfileInbounds/ToNodes | 元数据、配置及成员分离、持久读回适用；不采自动startNode、trim地址、实时Profile/cache/squad或分步遗留 |
 | 3x-ui 2730e4d071ae7d05225d44930463fccfa89b630e；完整inbound-clone.ts与coerceInboundJsonField | 独立配置复用与成员分离；不采清clients/listen、随机port/disabled/计数重置、JS JSON clone或空配置fallback |
 
-共享两个checkout固定HEAD/clean只读，本人实读不冒用Supervisor/旧accepted回执。普通DTO、schema、安全错误/Tx adapter与Go组织依据原provider择优；clone只复制中心A配置而旧SetNodePolicy继续保存后同步。Worker自己读完整直接provider/consumer/Reference并回执冻结版本；PM后续亲验另用全新literal/fresh DB-key，原polling/snapshot/原限制保留。
+共享两个checkout固定HEAD/clean只读，本人实读不冒用Supervisor/旧accepted回执。普通DTO、schema、安全错误/Tx adapter与Go组织依据原provider择优；clone只复制中心A配置而旧SetNodePolicy继续保存后同步。Worker已本人实读完整直接provider/consumer/Reference并回执实际冻结及后续PM文档版本；PM独立亲验另用全新literal/fresh DB-key，原polling/snapshot/原限制保留。实际输入和完整命令/原件索引在PM assigned `.local/node-clone/`，原Issue #1995/PR #1996给精确验收与资源收口，不重验accepted旧矩阵。
 
 ## 整份 node 保存模板 #1993
 

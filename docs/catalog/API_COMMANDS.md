@@ -304,7 +304,7 @@ instantiate精确三required/non-null string：`{"type":"node","target_node_id":
 
 ### 新Node与完整保存Document克隆 #1995
 
-原planned `POST /api/v1/nodes/{id}/clone` 在[#1995唯一合同](../pm/PM15/workers/node-clone.md)落生产，当前实现/亲验正在该任务。path id为同库已有且有保存Draft的source；body精确五required/non-null字段：`{"alias":"new node","host":"127.0.0.62","port":23062,"credential":"existing-id","api_address":"127.0.0.1:17102"}`。前四沿原Node Create wire/validation，原值不trim；APIAddress显式非空，不默认host/port或改旧入口。不收已有target/final Document/source local/identity/secret/reset/deploy选项；unknown/null/missing拒绝，原common一JSON/1MiB保持。
+原planned `POST /api/v1/nodes/{id}/clone` 在[#1995唯一合同](../pm/PM15/workers/node-clone.md)已落生产并通过PM独立freshDB-key的26阶段正常Nodes/原Save-Clients/新Controller-browser身份Compile、写后真实SQL500全15表/schema零partial与显式retry；九Go包无skip、REST-page/TS/normalbuild通过，完整输入/oracle/命令与收口取原Issue #1995/PR #1996。path id为同库已有且有保存Draft的source；body精确五required/non-null字段：`{"alias":"new node","host":"127.0.0.62","port":23062,"credential":"existing-id","api_address":"127.0.0.1:17102"}`。前四沿原Node Create wire/validation，原值不trim；APIAddress显式非空，不默认host/port或改旧入口。不收已有target/final Document/source local/identity/secret/reset/deploy选项；unknown/null/missing拒绝，原common一JSON/1MiB保持。
 
 C02-F16只decode→一次C08-F05→common Result。F05一次原WithTx读source Node/saved Draft/可选A，C03-F09在同caller tx核source并原NodeCreator+CreateTx生成新ID/时间，F21 GetOrCreateTx初始化本新target EmptyDocument/version1，caller明确Version2交原F03/ReplaceService+copyDraftTx→SaveTx/readback。F03不建行/增版；F05不C10-F01或身份初始化。完整source typed Document仅覆写明确Core.APIAddress，active两P0inbound/六outbound，inactiveVLESS及四组/ID/tag/顺序/default-dependency-dialer/typed opaque大数/presence/ProfileRefs/UI/配置秘密保值；无临时template或Compile逆建。
 
