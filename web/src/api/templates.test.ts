@@ -126,6 +126,46 @@ export async function testTemplatesREST(assert: any) {
         raw_patch: { present: false, value: null },
       },
     };
+    const node = {
+      id: view.id, name: "whole node", type: "node",
+      schema_version: "xui-node-template/v1", version: view.version,
+      source: {node_id: "source", draft_version: view.version, saved_at: time},
+      created_at: time, updated_at: time,
+      counts: {inbounds: 0, outbounds: 6}, environment: [],
+    };
+    respond(node);
+    const nodeRead = await restApiClient.getTemplate(view.id);
+    assert.equal(nodeRead.ok, true);
+    if (nodeRead.ok) assert.equal(String(nodeRead.value.version), "9223372036854775807");
+    const nodeInput = {type: "node" as const, name: " whole ", source_node_id: " source "};
+    assert.equal((await restApiClient.createTemplate(nodeInput)).ok, true);
+    assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), nodeInput);
+    respond([node, inbound, view]);
+    assert.equal((await restApiClient.listTemplates()).ok, true);
+    for (const bad of [
+      {...node, protocol: null}, {...node, references: {}},
+      {...node, source: {...node.source, inbound_id: null}},
+      {...node, counts: {inbounds: -1, outbounds: 6}},
+      {...node, counts: {...node.counts, extra: 0}},
+      {...node, environment: [{name: "x", value: "x", secret: "x"}]},
+      {...node, schema_version: "xui-inbound-template/v1"},
+    ]) {
+      respond(bad);
+      assert.equal((await restApiClient.getTemplate(view.id)).ok, false);
+    }
+    const nodeRequest = {type: "node" as const, target_node_id: "target", api_address: " explicit literal "};
+    const nodeResult = {type: "node", template_id: view.id, template_version: view.version, draft: savedDraft};
+    respond(nodeResult);
+    assert.equal((await restApiClient.instantiateTemplate(view.id, nodeRequest)).ok, true);
+    assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), nodeRequest);
+    for (const bad of [
+      {...nodeResult, inbound_id: null}, {...nodeResult, outbound_id: "x"},
+      {...nodeResult, type: "inbound"},
+      {...nodeResult, draft: {...savedDraft, node_id: "other"}},
+    ]) {
+      respond(bad);
+      assert.equal((await restApiClient.instantiateTemplate(view.id, nodeRequest)).ok, false);
+    }
     const instance = {
       template_id: view.id,
       template_version: 2,

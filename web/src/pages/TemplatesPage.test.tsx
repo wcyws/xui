@@ -191,3 +191,58 @@ export async function testTemplatesPage(
       });
   }
 }
+
+export async function testNodeTemplatePage(assert: any, create: any, act: any) {
+  const time = "2026-10-10T00:00:00Z";
+  const view: TemplateView = {
+    id: "node-template", name: "node", type: "node", schema_version: "xui-node-template/v1", version: 2,
+    source: {node_id: "source", draft_version: 7, saved_at: time},
+    created_at: time, updated_at: time, counts: {inbounds: 2, outbounds: 6}, environment: [],
+  };
+  const savedDraft = {
+    node_id: "target", draft_version: 3, created_at: time, updated_at: time,
+    last_applied_revision: "", document: {schema_version: "xui-draft/v1", inbounds: [], outbounds: [], core: {}, raw_patch: {present: false, value: null}},
+  } as any;
+  const inputs: unknown[] = [];
+  let resolveInstance: any;
+  const client: ApiClient = {
+    ...unavailableApiClient,
+    listNodes: async () => ({ok: true, value: [{id: "source", alias: "source"}, {id: "target", alias: "target"}] as any}),
+    listTemplates: async () => ({ok: true, value: [view]}),
+    getTemplate: async () => ({ok: true, value: view}),
+    getDraft: async id => ({ok: true, value: {draft: {...savedDraft, node_id: id}, node_clients: []} as any}),
+    instantiateTemplate: async (_id, input) => {
+      inputs.push(input);
+      return new Promise(resolve => {resolveInstance = resolve;});
+    },
+  };
+  let renderer: any;
+  try {
+    await act(async () => {renderer = create(<MemoryRouter><TemplatesWorkspace client={client} /></MemoryRouter>);});
+    const control = (label: string) => renderer.root.find((x: any) => ["input", "select"].includes(x.type) && x.props["aria-label"] === label);
+    const change = async (label: string, value: string) => {await act(async () => {control(label).props.onChange({target: {value}});});};
+    const click = async () => {await act(async () => {renderer.root.findAllByType("button").find((x: any) => x.children.join("") === "Instantiate and save node").props.onClick();});};
+    await change("Current template", view.id);
+    await change("Template target Node", "target");
+    await change("Template target APIAddress", " literal API ");
+    assert.equal(renderer.root.findAll((x: any) => x.props["aria-label"] === "Template new tag").length, 0);
+    assert.equal(renderer.root.findAll((x: any) => x.props["aria-label"] === "Template source inbound").length, 0);
+    await click();
+    assert.deepEqual(inputs, [{type: "node", target_node_id: "target", api_address: " literal API "}]);
+    await change("Template target APIAddress", "new literal");
+    await act(async () => {resolveInstance({ok: true, value: {type: "node", template_id: view.id, template_version: 2, draft: savedDraft}});});
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /Central Draft saved/);
+    assert.equal(control("Template target APIAddress").props.value, "new literal");
+    await click();
+    await act(async () => {resolveInstance({ok: false, error: {phase: "fetch", cause: "backend_error", message: "safe SQL failure", code: "INTERNAL_ERROR", requestId: "node-sql-request"}});});
+    assert.equal(control("Template target APIAddress").props.value, "new literal");
+    assert.match(JSON.stringify(renderer.toJSON()), /node-sql-request/);
+    await click();
+    await change("Template type", "inbound");
+    await act(async () => {resolveInstance({ok: true, value: {type: "node", template_id: view.id, template_version: 2, draft: savedDraft}});});
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /Central Draft saved/);
+    assert.equal(control("Template type").props.value, "inbound");
+  } finally {
+    if (renderer) await act(async () => {renderer.unmount();});
+  }
+}

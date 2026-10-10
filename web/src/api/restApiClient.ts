@@ -409,7 +409,7 @@ class RestApiClient implements ApiClient {
  deleteTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'DELETE', (v): v is TemplateDeleteReport => isObject(v) && v.template_id === id); }
  getTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'GET', isTemplateView); }
  listTemplates() { return templateRequest('/api/v1/templates', 'GET', (v): v is TemplateView[] => Array.isArray(v) && v.every(isTemplateView)); }
- instantiateTemplate(id: string, input: TemplateInstantiateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}/instantiate`, 'POST', (v): v is TemplateInstantiateResult => isObject(v) && Object.keys(v).length === 4 && v.template_id === id && isQuota(v.template_version) && (('type' in input && input.type === 'inbound') ? isNonEmptyString(v.inbound_id) && !('outbound_id' in v) : isNonEmptyString(v.outbound_id) && !('inbound_id' in v)) && isNodeDraft(v.draft) && v.draft.node_id === input.target_node_id, input); }
+ instantiateTemplate(id: string, input: TemplateInstantiateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}/instantiate`, 'POST', (v): v is TemplateInstantiateResult => isObject(v) && Object.keys(v).length === 4 && v.template_id === id && isQuota(v.template_version) && (('type' in input && input.type === 'node') ? v.type === 'node' && !('inbound_id' in v) && !('outbound_id' in v) : ('type' in input && input.type === 'inbound') ? isNonEmptyString(v.inbound_id) && !('outbound_id' in v) : isNonEmptyString(v.outbound_id) && !('inbound_id' in v)) && isNodeDraft(v.draft) && v.draft.node_id === input.target_node_id, input); }
 
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> {
     return staticExportRequest(input, isAllClientsExportResult, '/api/v1/subscriptions/export/all-clients');
@@ -1000,6 +1000,14 @@ export function nodeResetResult(task: TaskRecord, nodeId: string): NodeResetResu
 }
 
 function isTemplateView(v: unknown): v is TemplateView {
+ if (isObject(v) && v.type === 'node') {
+  const s = v.source, c = v.counts;
+  return Object.keys(v).length === 10 && !('protocol' in v) && !('references' in v) && !('document' in v) && !('payload' in v) &&
+   typeof v.id === 'string' && typeof v.name === 'string' && v.schema_version === 'xui-node-template/v1' && isQuota(v.version) && isTimestamp(v.created_at) && isTimestamp(v.updated_at) &&
+   isObject(s) && Object.keys(s).length === 3 && typeof s.node_id === 'string' && isQuota(s.draft_version) && isTimestamp(s.saved_at) &&
+   isObject(c) && Object.keys(c).length === 2 && isQuota(c.inbounds) && isQuota(c.outbounds) &&
+   Array.isArray(v.environment) && v.environment.every(x => isObject(x) && Object.keys(x).length === 2 && typeof x.name === 'string' && typeof x.value === 'string');
+ }
  if (!isObject(v) || Object.keys(v).length !== 11 || typeof v.id !== 'string' || typeof v.name !== 'string' || !isQuota(v.version) || !isTimestamp(v.created_at) || !isTimestamp(v.updated_at)) return false;
  const s = v.source, r = v.references;
  if (!isObject(s) || Object.keys(s).length !== 4 || typeof s.node_id !== 'string' || !isQuota(s.draft_version) || !isTimestamp(s.saved_at) || !isObject(r) || typeof r.dialer_proxy_required !== 'boolean' || !Array.isArray(v.environment) || !v.environment.every(x => isObject(x) && typeof x.name === 'string' && typeof x.value === 'string')) return false;

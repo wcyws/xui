@@ -13,7 +13,14 @@ import (
 // InstantiateTemplate reads the current snapshot and saves one independent value
 // in the caller-owned transaction. It never rereads or changes the source.
 func (s *Service) InstantiateTemplate(ctx context.Context, id string, input InstantiateInput) (InstantiateResult, error) {
-	if ctx == nil || id == "" || input.TargetNodeID == "" || input.Tag == "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
+	if ctx == nil || id == "" || input.TargetNodeID == "" {
+		return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
+	}
+	if input.Type == "node" {
+		if input.APIAddress == "" || input.Tag != "" || input.Port != 0 || input.DefaultOutboundID != "" || input.DependencyOutboundID != "" || input.DialerProxyOutboundID != "" {
+			return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
+		}
+	} else if input.Tag == "" || input.APIAddress != "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
 		return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 	}
 	if err := s.available(); err != nil {
@@ -27,6 +34,13 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 		}
 		kind, err := snapshotType(current)
 		if err != nil {
+			return err
+		}
+		if kind == "node" {
+			if input.Type != "node" {
+				return derrors.New(derrors.CodeInvalid, "template type does not match request")
+			}
+			result, err = s.instantiateNode(ctx, tx, current, input)
 			return err
 		}
 		if kind == "inbound" {
