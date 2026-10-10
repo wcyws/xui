@@ -333,7 +333,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-正常 `/templates` 当前由唯一integrating PM15-1990在[#1990合同](../PM15/workers/inbound-templates.md)冻结新增VLESS/Hysteria2 `inbound`：明确保存Node/入站建立独立完整配置CRUD/当前版本，同tx实例化一个目标保存入站，newID避全部target Binding含disabled/悬空、不复制源成员/身份；原Xray实际控件独立编辑/Save、原Clients显式关联已有GlobalClient、同DB/key新Controller/新browser重开Compile消费真实身份/明确路由。原[#1988六类outbound](../PM15/workers/outbound-templates.md)已交CRUD/版本/Save/重开Compile、秘密/GET/迟到隔离证明按未变版本复用，原wire/持久carrier/3006 SQL保持；新类型产品与PM亲验尚待完成。safe view只必要type/source/version/命名环境，default ID与dialer tag独立选择；GET初始化继续独立披露，模板命令GetTx不初始化。Worker单写25产品/任务、PM单写16current/catalog同唯一产品PR，永久PM16 owner不变；无自动Push/Binding/身份/账本写，完整内部VLESS/Relay、全节点模板/NodeClone仍后继。
+正常 `/templates` 当前由唯一integrating PM15-1990按[#1990合同](../PM15/workers/inbound-templates.md)已实现新增VLESS/Hysteria2 `inbound`：明确保存Node/入站建立独立完整配置CRUD/当前版本，同tx实例化一个目标保存入站，newID避全部target Binding含disabled/悬空、不复制源成员/身份；原Xray实际控件独立编辑/Save、原Clients显式关联已有GlobalClient、同DB/key新Controller/新browser重开Compile消费真实身份/明确路由。原[#1988六类outbound](../PM15/workers/outbound-templates.md)已交CRUD/版本/Save/重开Compile、秘密/GET/迟到隔离证明按未变版本复用，原wire/持久carrier/3006 SQL保持；新类型实现与PM独立新p2正常Controller/SQLite/嵌入SPA亲验已通过，48阶段15表/schema及真实SQL失败保持已核；精确结果与限制取唯一任务。safe view只必要type/source/version/命名环境，default ID与dialer tag独立选择；GET初始化继续独立披露，模板命令GetTx不初始化。Worker单写25产品/任务、PM单写16current/catalog同唯一产品PR，永久PM16 owner不变；无自动Push/Binding/身份/账本写，完整内部VLESS/Relay、全节点模板/NodeClone仍后继。
 
 [#1986 多Client静态ZIP](../PM15/workers/all-clients-export.md)由integrating PM15-1986接通并独立新p2亲验：两真实不同认证Client正常页面同次ZIP标准解出两原native直接固定Xray VLESS/HY2 marker，raw/Base64混包原字节与auth隔离已核。正常Clients原已保存Binding导出dialog可明确加入各Client原请求，临时集合支持替换/移除/清空及一次preview；每Client原facts/完整文件与同次ZIP Blob，Web只解外层Base64。相关输入/身份编辑或Save/Binding Save/解绑删除重读和API沿token使旧结果失效；不新Save/Push或身份来源，原单项能力保持。完整DTO/ZIP/失效、精确单写和Worker材料/PM独立新p2路径只在唯一任务，永久PM16 owner保持。
 
@@ -375,7 +375,7 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。已交付 leaf 不等于完整业务链完成。
 
-- [inbound-templates（#1990两P0新增类型完整冻结/最小材料与原Save-Clients-Compile消费；PM15 integrating，C29-F09永久归PM16，当前产品与独立亲验待完成）](../PM15/workers/inbound-templates.md)
+- [inbound-templates（#1990两P0新增类型完整冻结/最小材料与原Save-Clients-Compile消费；PM15 integrating，C29-F09永久归PM16，实现与PM独立新p2亲验已通过）](../PM15/workers/inbound-templates.md)
 - [outbound-templates（#1988六类outbound完整合同与有效独立证明，持久/wire保持）](../PM15/workers/outbound-templates.md)
 - [all-clients-export（#1986集合/ZIP；PM15 integrating，C29-F15仍归PM16，实现与PM新p2亲验已通过）](../PM15/workers/all-clients-export.md)
 - [subscription-file-import（#1982 整体文件；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/subscription-file-import.md)

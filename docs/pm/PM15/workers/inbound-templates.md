@@ -240,3 +240,32 @@ Go实际命令 `/usr/local/go/bin/go test ./internal/controller/templates ./inte
 限制：只两P0保存配置模板；完整保存typed与原renderer方向过滤不同，保存前词法/Profile缺provider不补；文件/地址适用性由用户处理，没有本题Core/Push/SSH/网络证明。旧#1988/#1962和静态consumer/网络固定未变证明复用，未重验accepted。未改STATUS/1498/c002/PM17 refs/old-stack/native/role-probe/shared.local或指定heads；未reconcile/重发两历史accepted未确认/调查paused。
 
 资源：两final自己启动的Controller/browser均自然cleanup完，33301/34301无监听，未留xpanel-controller或Playwright进程；SQL失败trigger已解除。只本task ignored私有input/DB/key/deps/cache/logs和正常build artifacts保留供PM实取与后续稳定映射，本人不回收PM/旧Role材料。固定产品树clean，最终task-only文档提交后clean；原Git detached连续commit，PM取得fixed source/自己的fresh亲验后管理唯一PR及全部接受尾项。
+
+## PM 独立验收与交付
+
+PM15-1990实际取得Worker固定product `8903b2d05b9dd84bf14878a86f24f39cb4deff91`/task HEAD `b43469d9f711929ed34c65944ddcbdde3b30088e`，读完整19文件diff及实际provider/consumer和tracked prepare.go/run.mjs全部输入、fixture及oracle。精确cherry-pick为 `459879e7d4d558154db59e76eebb6c5fbfd390d1`/`7779c5e14f6db2681a124acf4957ba0ea12bbabd`，产品/任务19文件字节与Worker一致；Worker原134文件delivery manifest逐项bytes/hash已核。后续本节/current/catalog由PM写，产品代码保持此固定版本。
+
+PM亲验cwd为 `/work/xui/.worktrees/pm15-inbound-templates-1990`。自己的input `.local/inbound-templates/acceptance/pm-input.json`（SHA256 `ae960f8acf38edc6fca8438083a81506a1188e39453031d4565785c93f29393f`）按实际prepare字段 `refs`/`outbound` 给全部新literal：新source/target/模板名、tag/ports/环境路径、真实Client UUID/HY2Auth/stat及default/dialer ID；fresh `pm-p2.db`/`pm-p2.key`。两P0保存编辑port分别29813/29913，未保存local为29814/29914；真实Client `pm15-p2-1990-client-oct10`、UUID `0f2b0d18-9d46-4f72-aaf8-30b01990cc61`、统计identity `pm15-1990-p2-stat@identity.invalid`与自己新的HY2Auth均从原Client投影，Compile实际default/dialer tag为 `pm15-p2-target-default-1990`/`pm15-p2-target-dialer-1990`。prepare在正常命令前写完整literal oracle/source/target/六旧carrier，PM另读原始HTTP、完整DB阶段和compiled真实内容核对，不以runner布尔总结代替。
+
+精确命令（日志均在自己的 `.local/inbound-templates/acceptance/`）：
+
+```sh
+/usr/local/go/bin/go test -mod=readonly -count=1 ./internal/controller/templates ./internal/controller/app ./internal/controller/httpapi/templates ./internal/controller/store/templates ./migrations/controller/templates
+node tools/inbound-templates-proof/run.mjs deps
+node tools/inbound-templates-proof/run.mjs test
+node tools/inbound-templates-proof/run.mjs build
+node tools/inbound-templates-proof/run.mjs --input .local/inbound-templates/acceptance/pm-input.json --db .local/inbound-templates/acceptance/pm-p2.db --key .local/inbound-templates/acceptance/pm-p2.key --controller web/xpanel-controller --run-dir .local/inbound-templates/acceptance/pm-p2-run --port 60491
+```
+
+5个相关Go包count=1、REST lossless/strict wire/error与Templates实际控件/迟到隔离、TypeScript/原normal embedded build均exit0；正常Controller/SQLite/嵌入SPA生产亲跑exit0。PM独立构建binary SHA256 `184dba945506b4b94c31f4bde81c65403f6770af99e2909ccf25b872456188ed`；`go-test.log`/`ui-test.log`/`build.log`/`pm-p2.log`、run原始oracle/proof/http/compiled/48阶段DB与 `independent-result.json`留原件。
+
+亲验逐项结果：
+
+- 两P0正常Templates完整CRUD/current v1-v2、明确保存源独立快照、local不入快照，newID依次3/5/6/7避全部原Binding的2/4；所有旧Binding含disabled/悬空始终原字节/Enabled保持，源成员未继承。模板Update/Delete后旧实例与后续独立Binding不回写。原六存量carrier/schema/3006 SQL保持，混合列表及一个原HTTP四字段wire完整CRUD/实例兼容通过。
+- 原两P0Xray实际基础控件Submit/Save各自保存tag/port，原Clients显式给已有真实Client关联新实例；新Controller进程、新browser同DB-key回读原保存控件，再原Compile完整JSON/身份maps/Trace/路由核对，真实UUID/HY2Auth/stat及显式default/dialer被消费，未保存local未消费。96 HTTP、80命令、14实际控件动作原记录保留。
+- 48阶段全部15表及sqlite schema均比较，模板CRUD仅templates、实例与用户Save仅应有Draft行及完整组/Version+1，原Clients独立关联仅其Binding行；Compile/GET只读/新进程重开无写。其他groups/metadata、Node/B策略/usage/水位、原非零A-B/history/applied/Task/Revision/snapshot全保留。`29-shutdown`/`30-reopened`/`31-compiled-readonly`全部内容一致。
+- 一个真实目标UPDATE触发SQLite ABORT，HTTP500 `INTERNAL_ERROR`/无data/request_id `90abdfe01b80bf53fcb6cbf86283325c`及原cause保留；`33-trigger-baseline`与`34-sql-failed`全15表/schema严格相同，无partial。移除明确trigger后用户显式retry得到inbound-8，正常结束trigger已解除、60491端口已回收；tag/port冲突、缺引用/源/目标及strict key/null/typed/range错误均按原wire返回并保持完整表。
+
+原#1988/#1962及静态导出/网络证明按未改固定版本复用。本题只证明新配置持久链及正常Compile；未要求Core运行/Push/SSH部署。原production polling保持首次/30秒行为，fixture无效private key在SSH网络前失败；原日志和非零node_snapshots全表witness保留，无过滤。完整typed保存与原renderer规范化、Profile缺provider和证书/文件环境需用户处理的边界保持。
+
+必要原件按source/bytes/SHA256迁到 `/work/xui/.local/role-resources/pm15-inbound-templates-1990/`，映射 `evidence-manifest.json`、PM完整验收 `acceptance.md` 与 `terminal.json`；原request/result保留，Worker自然终态/accepted/精确归档、唯一产品PR/Issue和Git/资源最终事实取[#1990](https://github.com/wcyws/xui/issues/1990)。PM自身clean assigned/唯一branch与原证据留Supervisor。本节只记录已发生产品亲验，不把checkpoint或PR Ready当整个周期交付。

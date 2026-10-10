@@ -96,7 +96,7 @@
 
 ## 当前领域合同（2026-09-12）
 
-- [#1962 跨节点入站Copy](../PM15/workers/cross-node-inbound-copy.md)新增 `UpsertBindingTx(ctx,tx,binding)`供原F04的transaction-bound adapter消费。原standalone完整upsert、校验/回调/时间/error保持；成员合并属于PM15 F08，保目标既有关联/Enabled/CreatedAt，仅新Binding显式bool。全局身份与B不复制；全部写入由F06同库事务提交。[#1990配置模板](../PM15/workers/inbound-templates.md)另冻结C08-F04同tx仅消费现ListBindingsByNodeTx全部target Binding占用集合，含disabled/悬空，避新ID意外激活原关联；不读源成员/GlobalClient或调用writer，既有身份/Binding原状态不变。用户随后原Clients显式关联已有GlobalClient，原Compile投影真实UUID/HY2Auth/stat；新产品与PM亲验待完成，永久owner及原写侧语义不变。
+- [#1962 跨节点入站Copy](../PM15/workers/cross-node-inbound-copy.md)新增 `UpsertBindingTx(ctx,tx,binding)`供原F04的transaction-bound adapter消费。原standalone完整upsert、校验/回调/时间/error保持；成员合并属于PM15 F08，保目标既有关联/Enabled/CreatedAt，仅新Binding显式bool。全局身份与B不复制；全部写入由F06同库事务提交。[#1990配置模板](../PM15/workers/inbound-templates.md)已接C08-F04同tx仅消费现ListBindingsByNodeTx全部target Binding占用集合，含disabled/悬空，避新ID意外激活原关联；不读源成员/GlobalClient或调用writer，既有身份/Binding原状态不变。用户随后原Clients显式关联已有GlobalClient，原Compile投影真实UUID/HY2Auth/stat；实现与PM独立新p2的占用集合保全/原Clients关联和新进程Compile亲验已通过，永久owner及原写侧语义不变。
 
 - 一个全局 Client身份可绑定多个节点；Binding只负责 Client/Inbound关联与启用状态，用户 B总额度按全局 Client跨节点累计，不能复制为每节点独立额度。
 - PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。

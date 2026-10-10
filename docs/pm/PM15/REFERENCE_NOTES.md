@@ -2,7 +2,7 @@
 
 ## 两P0已保存入站模板 #1990
 
-PM15-1990在assigned初始`c608471af4caf4fb40805217f4c5d15210c513d1`完整读原assignment四文件/公开Issue、当前启动链/适用产品架构/catalog双镜像/六API，以及#1988模板和#1962入站Copy完整适用合同；实际同库模板仓储、GetTx/SaveTx、Patch适配、全部Binding读取、pure深副本、HTTP/root/REST/Templates与原Clients身份投影已读。本人source/hash/实际Reference版本与public/runtime/allowlist原件在assigned `.local/inbound-templates/preflight/`，当前只完成冻结，产品与独立亲验尚待完成；新合同/材料/边界只有 [inbound-templates](workers/inbound-templates.md)。
+PM15-1990在assigned初始`c608471af4caf4fb40805217f4c5d15210c513d1`完整读原assignment四文件/公开Issue、当前启动链/适用产品架构/catalog双镜像/六API，以及#1988模板和#1962入站Copy完整适用合同；实际同库模板仓储、GetTx/SaveTx、Patch适配、全部Binding读取、pure深副本、HTTP/root/REST/Templates与原Clients身份投影已读。本人source/hash/实际Reference版本与public/runtime/allowlist原件在assigned `.local/inbound-templates/preflight/`，固定产品与任务已精确集成，PM独立完整读diff/实际provider-consumer及runner输入-oracle，用自己的全部新literal/fresh DB-key亲跑正常Controller/SQLite/嵌入SPA两P0和SQL失败，48阶段完整15表/schema核对通过；新合同/材料/边界只有 [inbound-templates](workers/inbound-templates.md)。
 
 | 固定Reference | 本人适用完整函数/直接provider | 采用/拒绝 |
 |---|---|---|
