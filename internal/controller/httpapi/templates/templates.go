@@ -44,7 +44,7 @@ func (p *templateRequest) UnmarshalJSON(b []byte) error {
 		sourceKey = "source_inbound_id"
 	}
 	for k := range fields {
-		if k != "type" && k != "name" && k != "source_node_id" && k != sourceKey {
+		if k != "type" && k != "name" && k != "source_node_id" && k != sourceKey || (kind != nil && *kind == "node" && k == sourceKey) {
 			p.Invalid = true
 			return nil
 		}
@@ -66,11 +66,14 @@ func (p *templateRequest) UnmarshalJSON(b []byte) error {
 	if kind != nil && *kind == "inbound" {
 		source = wire.Inbound
 	}
-	if wire.Type == nil || wire.Name == nil || wire.Node == nil || source == nil {
+	if wire.Type == nil || wire.Name == nil || wire.Node == nil || (source == nil && (kind == nil || *kind != "node")) {
 		p.Invalid = true
 		return nil
 	}
 	p.Input = domain.TemplateInput{Type: *wire.Type, Name: *wire.Name, SourceNodeID: *wire.Node}
+	if *wire.Type == "node" {
+		return nil
+	}
 	if *wire.Type == "inbound" {
 		p.Input.SourceInboundID = *source
 	} else {
@@ -96,15 +99,20 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 			return nil
 		}
 	}
+	node := kind != nil && *kind == "node"
 	inbound := kind != nil && *kind == "inbound"
 	for k := range fields {
 		allowed := k == "target_node_id" || k == "tag" || k == "dialer_proxy_outbound_id" || (!inbound && k == "dependency_outbound_id") || (inbound && (k == "type" || k == "port" || k == "default_outbound_id"))
+		if node {
+			allowed = k == "type" || k == "target_node_id" || k == "api_address"
+		}
 		if !allowed {
 			p.Invalid = true
 			return nil
 		}
 	}
 	var wire struct {
+		APIAddress *string `json:"api_address"`
 		Type       *string `json:"type"`
 		Node       *string `json:"target_node_id"`
 		Tag        *string `json:"tag"`
@@ -115,6 +123,14 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 	}
 	if err := json.Unmarshal(b, &wire); err != nil {
 		return err
+	}
+	if node {
+		if wire.Node == nil || wire.APIAddress == nil {
+			p.Invalid = true
+			return nil
+		}
+		p.Input = domain.InstantiateInput{Type: "node", TargetNodeID: *wire.Node, APIAddress: *wire.APIAddress}
+		return nil
 	}
 	if wire.Node == nil || wire.Tag == nil || wire.Dialer == nil || (inbound && (wire.Port == nil || wire.Default == nil)) || (!inbound && wire.Dependency == nil) {
 		p.Invalid = true

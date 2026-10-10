@@ -2,6 +2,7 @@ package templates
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	domain "github.com/wcyws/xui/internal/controller/templates"
 	"net/http"
@@ -9,6 +10,47 @@ import (
 	"strings"
 	"testing"
 )
+
+func TestNodeStrictRequestArms(t *testing.T) {
+	create := `{"type":"node","name":" literal ","source_node_id":" source "}`
+	instantiate := `{"type":"node","target_node_id":" target ","api_address":" explicit literal "}`
+	var c templateRequest
+	if err := json.Unmarshal([]byte(create), &c); err != nil || c.Invalid || c.Input.Name != " literal " || c.Input.SourceNodeID != " source " {
+		t.Fatalf("node create literal lost: %+v %v", c, err)
+	}
+	var i instantiateRequest
+	if err := json.Unmarshal([]byte(instantiate), &i); err != nil || i.Invalid || i.Input.APIAddress != " explicit literal " || i.Input.TargetNodeID != " target " {
+		t.Fatalf("node instantiate literal lost: %+v %v", i, err)
+	}
+	for _, body := range []string{
+		`{"type":"node","name":"n"}`,
+		`{"type":"node","name":"n","source_node_id":null}`,
+		strings.TrimSuffix(create, "}") + `,"source_outbound_id":null}`,
+		strings.TrimSuffix(create, "}") + `,"source_inbound_id":"i"}`,
+		strings.TrimSuffix(create, "}") + `,"document":{}}`,
+	} {
+		var request templateRequest
+		if err := json.Unmarshal([]byte(body), &request); err != nil || !request.Invalid {
+			t.Fatalf("node mixed or missing field accepted: %s %v", body, err)
+		}
+	}
+	for _, body := range []string{
+		`{"type":"node","target_node_id":"n"}`,
+		`{"type":"node","target_node_id":"n","api_address":null}`,
+		strings.TrimSuffix(instantiate, "}") + `,"tag":null}`,
+		strings.TrimSuffix(instantiate, "}") + `,"port":1}`,
+		strings.TrimSuffix(instantiate, "}") + `,"dialer_proxy_outbound_id":""}`,
+	} {
+		var request instantiateRequest
+		if err := json.Unmarshal([]byte(body), &request); err != nil || !request.Invalid {
+			t.Fatalf("node mixed or missing field accepted: %s %v", body, err)
+		}
+	}
+	var wrong instantiateRequest
+	if err := json.Unmarshal([]byte(`{"type":"node","target_node_id":"n","api_address":3}`), &wrong); err == nil {
+		t.Fatal("wrong node field type accepted")
+	}
+}
 
 type stub struct {
 	calls   int

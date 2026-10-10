@@ -67,12 +67,12 @@
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
 | GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
 | GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
-| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
-| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
-| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
-| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
-| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
-| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15；[两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990) |
+| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
 | GET | `/api/v1/credentials` | C02-F71 | C04-F09 | PM02 |
 | POST | `/api/v1/credentials` | C02-F72 | C04-F01 | PM02 |
 | GET | `/api/v1/credentials/{id}` | C02-F73 | C04-F08 | PM02 |
@@ -288,7 +288,19 @@ POST `/api/v1/templates/{id}/instantiate`：
 
 common envelope为200 `{ok:true,request_id,data}` 或失败 `{ok:false,request_id,error:{code,message,...}}`。缺字段/null/unknown或type值不符400 INVALID_ARGUMENT，顶层null按missing，非对象/字段JSON类型/坏JSON400 API_BAD_JSON；缺template/source/target/reference404 NOT_FOUND，歧义/引用条件/协议400 INVALID_ARGUMENT，新tag保留冲突409 CONFLICT，不可用503 UNAVAILABLE，SQL/internal500 INTERNAL_ERROR安全message、原cause与writer error保留但不回显配置。bodyless三个API不调DecodeJSON，bodyful三个沿原single object/1MiB。
 
-正常Templates真实Node/Draft选择与Create/Update/Delete确认/Instantiate按钮，切换source/target/template/API/Reload/Cancel/编辑使旧选择/结果及迟到response按token失效，失败保输入/code/request_id。成功保存实例后给原Xray目标链接，独立原控件local编辑/Save/同库重开Compile，版本更新/删除不改旧实例。GET Draft自身可先F21初始化空version1后F08失败，初始化不rollback；模板命令仅GetTx缺保存行失败，该读行为独立披露，不称template事务副作用。snapshot/local/保存/Compile/运行分开，无自动Push、identity/Binding/账本/applied/Task写、默认Freedom/自动route；Normalize排序可能改变隐式默认出口，用户沿原inbound明确路由。新增inbound成功只摘要新ID/版本与原Xray/Clients链接，不自动导航或覆盖原local；用户原实际控件独立Save、原Clients显式关联已有GlobalClient后，新Controller/新browser同DB-key重开原Compile消费真实UUID/HY2Auth/stat与明确路由。类型变化亦沿原token使旧选择/迟到结果失效；版本更新/删定义不改实例/后来Binding。完整typed/opaque/最大数/presence保全基于实际source.GetTx，不恢复保存前词法，Profile缺provider仍真实失败。完整内部VLESS/Relay、全节点模板、NodeClone不在本期，原outbound证明与wire按未变版本复用。
+正常Templates真实Node/Draft选择与Create/Update/Delete确认/Instantiate按钮，切换source/target/template/API/Reload/Cancel/编辑使旧选择/结果及迟到response按token失效，失败保输入/code/request_id。成功保存实例后给原Xray目标链接，独立原控件local编辑/Save/同库重开Compile，版本更新/删除不改旧实例。GET Draft自身可先F21初始化空version1后F08失败，初始化不rollback；模板命令仅GetTx缺保存行失败，该读行为独立披露，不称template事务副作用。snapshot/local/保存/Compile/运行分开，无自动Push、identity/Binding/账本/applied/Task写、默认Freedom/自动route；Normalize排序可能改变隐式默认出口，用户沿原inbound明确路由。新增inbound成功只摘要新ID/版本与原Xray/Clients链接，不自动导航或覆盖原local；用户原实际控件独立Save、原Clients显式关联已有GlobalClient后，新Controller/新browser同DB-key重开原Compile消费真实UUID/HY2Auth/stat与明确路由。类型变化亦沿原token使旧选择/迟到结果失效；版本更新/删定义不改实例/后来Binding。完整typed/opaque/最大数/presence保全基于实际source.GetTx，不恢复保存前词法，Profile缺provider仍真实失败。原#1990不覆盖整份node；其#1993整份node合同与已通过的PM亲验见下，已有目标覆盖/合并、完整内部VLESS/Relay、NodeClone仍未交，原outbound证明与wire按未变版本复用。
+
+### 整份保存 node 模板 #1993
+
+第三互斥 arm 的完整合同与可运行 caller input/oracle 在[node-templates](../pm/PM15/workers/node-templates.md)。POST/PATCH精确三required/non-null string：`{"type":"node","name":"saved-node","source_node_id":"source"}`；source只原GetTx读取整份xui-draft/v1 Document，不读成员/身份/local。新payload `xui-node-template/v1` 恰schema_version/type/version/source/document，source恰node_id/draft_version/saved_at；独立version1、显式同type Update重读保存source/version+1，Get/List混合三类，Delete只定义，更新/删除不回写实例或后来关联。原两arm/五字段实体/3006 SQL/51路由计数不变。
+
+node安全view恰10个top key：id/name/type/schema_version/version/source/created_at/updated_at/counts/environment；source恰node_id/draft_version/saved_at，counts恰inbounds/outbounds实际长度，environment非nil命名白名单（Core type/version/APIAddress及所属入出站适用环境），原认证URL隐藏规则；无protocol/references/单值ID/document/payload/raw patch/秘密。payload保完整typed/opaque/大数/presence/未选arm/ID/tag/顺序/default/dependency/dialer/ProfileRefs/UI及四组；active源仅两P0inbound/六类outbound，actual VLESS outbound拒绝而inactive VLESS保值。
+
+instantiate精确三required/non-null string：`{"type":"node","target_node_id":"target","api_address":"127.0.0.1:16102"}`；name/source/target/APIAddress原非空不trim，不添地址语法校验，unknown/mixed即使null拒绝。原caller-owned WithTx读current template/已有target GetTx与全部Binding；target仅无入出站/Core全空/RawPatch.Present=false且Value omitted/nil/空白/null、LastAppliedRevision空、所有Binding集合空才允许，disabled/空IDs/悬空记录不能忽略。version不是空态依据；无关Node/A-B/history/Task/snapshot不加条件；missing target404不初始化，已有配置/applied/Binding409零写，不清除/合并。
+
+完整独立Document仅覆写明确target Core APIAddress，其余Core/四组/所有内部引用保值；copyDraftTx+原Patch四完整非nil组→一次SaveTx/Version+1/readback，保target NodeID/CreatedAt/applied，commit后200 common data恰`{type:"node",template_id,template_version,draft}`，无inbound_id/outbound_id。无source读取/Binding writer/第二tx/DB/自动Compile-Push-SSH-Task。输入/类型/未授权protocol400，缺失404，target状态409，坏snapshot沿原500，真实SQL/tx失败500且无partial data/原cause/request_id保持，不回显内部故障或重试。
+
+页面第三类型只Saved Node/source version/target/明确APIAddress、实际counts与命名环境、真实保存摘要/原Xray-Clients链接，原token使type/source/target/template/API/Reload/Cancel/编辑的旧选择及迟到结果失效。用户原控件独立Save、原Clients关联已有GlobalClient后，同DB-key新Controller/browser原Compile实际消费两P0 UUID/HY2Auth/stat与default/dialer；原GET独立初始化、文件/地址/Profile适用性与保存/Compile/运行分开。产品与PM独立51字段全新p2/fresh DB-key的38阶段正常SQLite/Controller/embeddedSPA亲验已通过：CRUD/v1-v2-v3、原Save/Clients关联、新进程/browser实际两P0身份Compile、真实SQL500/no data/request_id/原cause及全15表/schema含非零snapshot零partial/显式retry，相关三Go/REST-page/TS/正常build均exit0；完整输入/oracle/命令与renderer/provider/文件地址适用性只取任务。已有目标覆盖/合并、NodeClone/完整内部VLESS-Relay未交，原已accepted网络矩阵不重跑。
 
 ## Node commands
 

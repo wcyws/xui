@@ -89,7 +89,7 @@ func snapshotFrom(draft drafts.Draft, id string, version int64) ([]byte, error) 
 	return bytes, nil
 }
 func validInput(ctx context.Context, input TemplateInput) error {
-	if ctx == nil || (input.Type != "outbound" && input.Type != "inbound") || input.Name == "" || input.SourceNodeID == "" || (input.Type == "outbound" && (input.SourceOutboundID == "" || input.SourceInboundID != "")) || (input.Type == "inbound" && (input.SourceInboundID == "" || input.SourceOutboundID != "")) {
+	if ctx == nil || (input.Type != "outbound" && input.Type != "inbound" && input.Type != "node") || input.Name == "" || input.SourceNodeID == "" || (input.Type == "outbound" && (input.SourceOutboundID == "" || input.SourceInboundID != "")) || (input.Type == "inbound" && (input.SourceInboundID == "" || input.SourceOutboundID != "")) || (input.Type == "node" && (input.SourceInboundID != "" || input.SourceOutboundID != "")) {
 		return derrors.New(derrors.CodeInvalid, "template input is invalid")
 	}
 	return nil
@@ -214,6 +214,9 @@ func templateView(v Template) (TemplateView, error) {
 	if err != nil {
 		return TemplateView{}, err
 	}
+	if kind == "node" {
+		return nodeTemplateView(v)
+	}
 	if kind == "inbound" {
 		return inboundTemplateView(v)
 	}
@@ -260,5 +263,5 @@ func templateView(v Template) (TemplateView, error) {
 			add(fmt.Sprintf("WireGuard endpoint %d", i+1), peer.Endpoint)
 		}
 	}
-	return TemplateView{v.ID, v.Name, snapshot.Type, snapshot.SchemaVersion, snapshot.Version, c.Protocol, TemplateViewSource{NodeID: snapshot.Source.NodeID, OutboundID: &snapshot.Source.OutboundID, DraftVersion: snapshot.Source.DraftVersion, SavedAt: snapshot.Source.SavedAt}, v.CreatedAt, v.UpdatedAt, TemplateReferences{boolPointer(c.DependencyOutboundID != ""), c.Sockopt.DialerProxy != ""}, environment}, nil
+	return TemplateView{v.ID, v.Name, snapshot.Type, snapshot.SchemaVersion, snapshot.Version, c.Protocol, TemplateViewSource{NodeID: snapshot.Source.NodeID, OutboundID: &snapshot.Source.OutboundID, DraftVersion: snapshot.Source.DraftVersion, SavedAt: snapshot.Source.SavedAt}, v.CreatedAt, v.UpdatedAt, TemplateReferences{boolPointer(c.DependencyOutboundID != ""), c.Sockopt.DialerProxy != ""}, environment, nil}, nil
 }

@@ -19,7 +19,7 @@ func snapshotType(v Template) (string, error) {
 	if err := json.Unmarshal(v.Payload, &header); err != nil {
 		return "", snapshotError(err)
 	}
-	if header.Type != "inbound" && header.Type != "outbound" {
+	if header.Type != "inbound" && header.Type != "outbound" && header.Type != "node" {
 		return "", snapshotError(errors.New("unsupported template type"))
 	}
 	return header.Type, nil
@@ -35,6 +35,9 @@ func readInboundSnapshot(v Template) (InboundSnapshot, error) {
 	return snapshot, nil
 }
 func snapshotForInput(source drafts.Draft, input TemplateInput, version int64) ([]byte, error) {
+	if input.Type == "node" {
+		return nodeSnapshotFrom(source, version)
+	}
 	if input.Type == "outbound" {
 		return snapshotFrom(source, input.SourceOutboundID, version)
 	}
