@@ -1,4 +1,5 @@
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
+import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Mock implementation of `ApiClient`.
@@ -152,6 +153,7 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailableApiClient.cloneNode(sourceId, input); }
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> { return unavailableApiClient.exportAllClients(input); }
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailableApiClient.exportStaticSubscription(input); }
   readonly kind = 'mock' as const;

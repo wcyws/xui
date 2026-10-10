@@ -1,4 +1,5 @@
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
+import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Honest production default while no real REST provider exists.
@@ -41,6 +42,7 @@ class UnavailableApiClient implements ApiClient {
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailable(); }
   createCredential(_input: CreateCredentialInput): Promise<Result<CredentialView>> { return unavailable(); }
   createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
+  cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }
   testNodeSSH(_nodeId: string): Promise<Result<SSHTestResult>> { return unavailable(); }
   confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
   bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }

@@ -1,4 +1,5 @@
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
+import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * The swappable data-access boundary for XUI web.
@@ -70,6 +71,7 @@ export interface ApiClient {
   listCredentials(): Promise<Result<CredentialView[]>>;
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>>;
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>>;
+  cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>>;
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>>;
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>>;
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>>;

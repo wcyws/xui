@@ -1,4 +1,5 @@
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
+import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 /**
  * Production same-origin REST client.
@@ -404,6 +405,19 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 }
 
 class RestApiClient implements ApiClient {
+  async cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>> {
+    const result = await templateRequest(`/api/v1/nodes/${encodeURIComponent(sourceId)}/clone`, 'POST',
+      (v): v is CloneNodeResult => isObject(v) && Object.keys(v).length === 4 && isObject(v.node) &&
+        isCreatedNode({ ...v.node, SSHPort: Number(String(v.node.SSHPort)) }) &&
+        v.node.ID !== sourceId && v.node.Alias === input.alias && v.node.Host === input.host &&
+        String(v.node.SSHPort) === String(input.port) && v.node.CredentialID === input.credential &&
+        isNodeDraft(v.draft) && v.draft.node_id === v.node.ID && String(v.draft.draft_version) === '2' &&
+        v.draft.last_applied_revision === '' && v.draft.document.core.api_address === input.api_address &&
+        isObject(v.source) && Object.keys(v.source).length === 3 && v.source.node_id === sourceId &&
+        isDiffVersion(v.source.draft_version) && isTimestamp(v.source.saved_at) &&
+        (v.node_policy === null || isNodeQuota(v.node_policy) && Object.keys(v.node_policy).length === 3 && v.node_policy.node_id === v.node.ID), input);
+    return result.ok ? ok({ ...result.value, node: { ...result.value.node, SSHPort: Number(String(result.value.node.SSHPort)) } }) : result;
+  }
  createTemplate(input: TemplateInput) { return templateRequest('/api/v1/templates', 'POST', isTemplateView, input); }
  updateTemplate(id: string, input: TemplateInput) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'PATCH', isTemplateView, input); }
  deleteTemplate(id: string) { return templateRequest(`/api/v1/templates/${encodeURIComponent(id)}`, 'DELETE', (v): v is TemplateDeleteReport => isObject(v) && v.template_id === id); }
@@ -1014,7 +1028,7 @@ function isTemplateView(v: unknown): v is TemplateView {
  if (v.type === 'outbound') return v.schema_version === 'xui-outbound-template/v1' && ['freedom', 'blackhole', 'socks', 'http', 'hysteria2', 'wireguard'].includes(String(v.protocol)) && typeof s.outbound_id === 'string' && !('inbound_id' in s) && Object.keys(r).length === 2 && typeof r.dependency_required === 'boolean';
  return v.type === 'inbound' && v.schema_version === 'xui-inbound-template/v1' && ['vless', 'hysteria2'].includes(String(v.protocol)) && typeof s.inbound_id === 'string' && !('outbound_id' in s) && Object.keys(r).length === 1 && !('dependency_required' in r);
 }
-async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: TemplateInput | TemplateInstantiateInput): Promise<Result<T>> {
+async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: TemplateInput | TemplateInstantiateInput | CloneNodeInput): Promise<Result<T>> {
  let response: Response;
  try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: stringify(input) }) }); }
  catch { return err('network', 'unreachable', 'Template response is unreachable; operation result is unknown'); }
