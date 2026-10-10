@@ -78,7 +78,7 @@ source/输入/ApiClient 改变、取消或卸载沿原 request-token 惯例使�
 
 ## 精确写入边界与文档责任
 
-Worker 允许下面 31 精确路径（未实际需要的不创建）；PM 冻结提交后两 tracked tools 与本 task 转 Worker 单写。其他直接 provider/consumer 只读。原业务代码/fallback/兼容删除没有授权；必要未列路径先给位置、依赖、原因，由 PM→Supervisor 窄扩，授权范围内普通保行为 Tx 扩展不另请审批。
+Worker 允许下面 34 精确路径（原冻结31，decision1068窄扩3；未实际需要的不创建）；PM 冻结提交后两 tracked tools 与本 task 转 Worker 单写。其他直接 provider/consumer 只读。原业务代码/fallback/兼容删除没有授权；必要未列路径先给位置、依赖、原因，由 PM→Supervisor 窄扩，授权范围内普通保行为 Tx 扩展不另请审批。
 
 ```text
 internal/controller/nodes/clone.go
@@ -89,6 +89,9 @@ internal/controller/store/drafts/get_or_create_tx.go
 internal/controller/store/drafts/get_or_create_tx_test.go
 internal/controller/store/traffic/node_quota_tx.go
 internal/controller/store/traffic/node_quota_tx_test.go
+internal/controller/store/traffic/client_policy_test.go
+internal/controller/store/traffic/contributions_test.go
+internal/controller/store/traffic/node_quota_test.go
 internal/controller/traffic/clone_node_policy.go
 internal/controller/traffic/clone_node_policy_test.go
 internal/controller/templates/clone_node.go
@@ -261,7 +264,7 @@ STATUS全部指定1498/c002/PM17/old-stack/native/managed/role-probe/shared.loca
 
 产品提交 `302a5116eed8accbe8e62d69e3a9bfdef60bd955`：同 root 构造 `templates.NewNodeCloner`；`NodeCloner.CloneNode(ctx,sourceID,CloneNodeInput)(CloneNodeResult,error)` 一次原 WithTx，经 `NodeRecordCloner.CloneNodeRecord`/原 `NodeCreator`/`CreateTx`、source `GetTx`、target `GetOrCreateTx`、显式 Version2/原 `ReplaceService(copyDraftTx)`/`SaveTx`，以及 `traffic.CloneNodePolicy`/原 SQL quota Tx getter-putter，提交后返回四字段结果。HTTP strict 五字段仅一次域调用，Web 独立确认/source A 读取、lossless result、原 token 失效与列表/链接完整接线。旧 standalone、SetNodePolicy 同值显式保存后同步、polling 原样。
 
-实际 Worker 产品写入22路径、加本 task 共23路径，全部属于原31；精确逐路径在 `fixed-product.json`，未需要的允许测试文件不创建。tracked `tools/node-clone-proof/prepare.go`/`run.mjs` 是冻结原件，经实际全部约定材料运行成功，无需改动。相对已集成 docs 的 `fixed-product.diff` SHA256 `8331ff82c60c3f747afad4646c0591c45848eccca7db34c72f8ddcc5bf03defd`；完整连续提交与最终 task diff 另取交付 manifest。
+实际 Worker 新功能产品写入22路径，授权旧迁移报告修正另3路径，加本 task 共26路径，全部属于现34；精确逐路径在 `fixed-product.json`，未需要的允许测试文件不创建。tracked `tools/node-clone-proof/prepare.go`/`run.mjs` 是冻结原件，经实际全部约定材料运行成功，无需改动。相对已集成 docs 的 `fixed-product.diff` SHA256 `8331ff82c60c3f747afad4646c0591c45848eccca7db34c72f8ddcc5bf03defd`；完整连续提交与最终 task diff 另取交付 manifest。
 
 本人 Reference 实读固定 remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 nodes.service.ts createNode、nodes.repository.ts create/findByUUID/addInboundsToNode、prisma/schema.prisma Nodes/ConfigProfiles/Inbounds/association；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 inbound-clone.ts、dbinbound.ts coerce。采用 metadata/config/membership 分开及保存源真实读取；不采用原项目自动启动/缓存/profile-squad、分段提交或 trim/客户端重置/随机 port/JS 局部 clone/空配置兜底。读文件/hash/采用判断取 intake；未改 Reference。
 
@@ -273,7 +276,7 @@ STATUS全部指定1498/c002/PM17/old-stack/native/managed/role-probe/shared.loca
 |---|---|
 | `node tools/node-clone-proof/run.mjs deps` | 0；`deps.log`、`deps-commands.json`；任务私有 npm/browser dependencies |
 | `node tools/node-clone-proof/run.mjs test` | 0；`web-test.log`、`test-commands.json`；REST/page + 原 `npm --prefix web run typecheck` 0 |
-| 上方原九包 `go test -count=1`（原 GOTMPDIR/GOCACHE/GOMODCACHE） | 1；`go-tests.log`、`go-baseline.json`；八包通过，store/traffic 三冻结已有迁移 report 断言失配，处置按下段 |
+| 上方原九包 `go test -count=1`（原 GOTMPDIR/GOCACHE/GOMODCACHE） | 初次1，授权 report 修正后完整重跑0；`go-tests.log`/`go-baseline.json` 保初次失败，`go-final.log`/`go-final-commands.json` 保无skip最终结果 |
 | 原 Go env 下 `/usr/local/go/bin/go test -count=1 -v ./internal/controller/app -run TestNodeClone` | 0；`clone-final-go.log`；真实 SQLite driver cause/errors.As、zero result、同 caller Tx 指针/一次 Save、写后 cause 三表全部旧行/行数无 partial |
 | `node tools/node-clone-proof/run.mjs build` | 0；`build.log`、`build-commands.json`；原 build-production.sh，仅 npm ci prefix 指向本人私有依赖，正常 embedded SPA executable |
 | 上方完整 `node tools/node-clone-proof/run.mjs proof --input .../worker-input.json --run-dir .../worker-proof --db .../worker.db --key .../worker-key --port 19095`（完整绝对参数见原 commands） | 0；`proof.log`、`proof-commands.json`、`worker-proof/commands.json`；31子命令和两正常 Controller 退出均0，无被杀异常 |
@@ -282,9 +285,9 @@ STATUS全部指定1498/c002/PM17/old-stack/native/managed/role-probe/shared.loca
 
 `worker-proof/http.json` 保存实际42请求/回包记录、浏览器请求和原控件输入；26份 `00-prepared.db.json` 至 `25-final-shutdown.db.json` 逐阶段完整15表/schema，包含非零 node_snapshots，不排除表。正常确认无写→new Node/full Draft/version2/独立A→A GET→source 后来 Save/显式 A 保存同步不追随→0/missing 两代表→原 Xray local/Save→原 Clients 显式同一已有身份关联→关闭/新进程新页面重开/Compile→missing saved row/bad credential/active unsupported 零写→new Node 已插入后真实 Draft UPDATE trigger SQL500/无data/request_id/完整表无 partial→移除 trigger/显式retry→最终正常退出均通过。`proof.json` 是结果索引，判断仍须审原输入/oracle/diff/全表及真实返回。
 
-原全九包有三项旧报告失败：`store/traffic/client_policy_test.go:26`、`contributions_test.go:39`、`node_quota_test.go:31`。共享 `runPreQuotaMigrations` 已包括2013/2014，旧期望9/current2009；后续 upgrade/reopen 又未纳入现有3006。三原测试 SHA 与冻结完全相同，`go-baseline.json` 保存逐文件原字节 hash及原失败命令；PM 原产品基线也独立复现。原31无此写权限，PM 正沿 Supervisor 请求精确窄扩，Worker 未改该三文件。已执行的精确 `-skip` 定向结果九包0仅存 `related-go-skip.log`/`related-go-skip-commands.json` 辅助定位，**不作为最终全相关 Go 通过证明**；待原链授权处置后补真实不跳过的九包退出。
+原全九包有三项旧报告失败：`store/traffic/client_policy_test.go:26`、`contributions_test.go:39`、`node_quota_test.go:31`。共享 `runPreQuotaMigrations` 已包括2013/2014，旧期望9/current2009；后续 upgrade/reopen 又未纳入现有3006。修改前这三原测试 SHA 与冻结完全相同，`go-baseline.json` 保存逐文件原字节 hash及原失败命令；PM 原产品基线也独立复现。稳定 Supervisor 原 `sup-1995-traffic-test-scope-1068`/decision1068，经 PM `pm15-1995-traffic-path-authorized-1068` 下达窄扩34。本人只改上述三精确文件的 MigrationReport 预期及对应失败文字：base11/current2014（原只查version不加count），partial原Applied/current2014，production原traffic Applied追加3006/create_templates及current3006，reopen0/current3006；helper/测试名/业务断言/生产/migration/schema/SQL未动。原授权全文保在本人 `intake/sup-1995-traffic-test-scope-1068.md`。原完整九包命令无 skip 重跑退出0，原件 `go-final.log`、`go-final-commands.json`。先前精确 `-skip` 定向结果仅保辅助定位，**不作为最终全相关 Go 通过证明**。
 
-首次真实集成 checkpoint 已交原消息1063及 `checkpoint.md`/`clone-integration.log`，不等于 ready/accept。本任务当前产品及生产材料就绪，尚待相关 Go 旧 report 处置与最终交包；PM 独立亲验、合并、自然 completed/error=null/accepted/archive/资源收口尚未发生。
+首次真实集成 checkpoint 已交原消息1063及 `checkpoint.md`/`clone-integration.log`，不等于 ready/accept。本任务当前实现、全部材料及完整相关 Go 验证完成；PM 独立亲验、合并、自然 completed/error=null/accepted/archive/资源收口尚未发生。
 
 ### 限制与必要保全
 
