@@ -115,6 +115,8 @@
 
 本任唯一 integrating `PM15-1990` 承接 [#1990两P0已保存入站模板](workers/inbound-templates.md)：正常 `/templates` 增加 VLESS/Hysteria2 `inbound` 独立完整配置CRUD/当前版本，同tx明确实例化一个目标保存入站；原Xray实际控件独立编辑/Save、原Clients关联已有GlobalClient、同DB/key新Controller/新browser重开Compile消费真实身份及明确路由。当前合同已冻结，产品/PM独立亲验尚待完成。新schema仍在原五字段payload，原3006 SQL/旧outbound载体wire保持；newID避目标全部Binding含disabled/悬空，reader只读、不复制成员/身份。完整DTO/引用/秘密/GET/25路径与最小材料、亲验边界只在唯一任务；PM单写16current/catalog，唯一detached Worker，唯一产品PR/Issue与全部子链/Git/资源闭合才delivered/自然final。
 
+唯一正式 `WORKER-PM15-1990` 已在 `/work/xui/.worktrees/worker-pm15-inbound-templates-1990` detached 启动，真实 thread `01a1213a-b801-7342-8b5c-ec253ec74be3`、当前非空 turn `01a125b8-3a34-7762-919b-0d237413717a`，实际 `gpt-6.1-sol/high`、never/full；现有provider和明确合同适用默认档。原request/result留PM assigned `.local/inbound-templates/worker-create/`。Worker已实际fetch/read/集成冻结v1.1 `c65e6d68508b56772f2cad853af77ab19e57de06`（任务sha256 `b42ea12ce2fff2f243139256c301386027968db5ce35c62653d67d57529f51c4`，消息箱回执1046）；正在完成产品与可运行材料，尚未delivered或被PM验收。当前启动与恢复事实取[#1990](https://github.com/wcyws/xui/issues/1990#issuecomment-6097390642)，不把旧turn额度失败当当前故障。
+
 原[#1988六类outbound模板](workers/outbound-templates.md)已交CRUD/独立版本/同tx实例化/原Save与同库新进程重开Compile，PM独立新p2及15表保全/SQL失败证明按未变版本复用；正确完整合同和旧五候选[继承/保全](https://github.com/wcyws/xui/issues/1988#issuecomment-6081498170)取原Issue，不重开候选或复制旧活动流水。#1988最终202文件66255193bytes与旧181中途区别保持，新任不从旧树回收推定遗失。
 
 [#1965 六非Relay已保存出站跨节点Copy](workers/cross-node-outbound-copy.md)已交完整typed/目标两引用/原Patch/原控件保存编译消费；旧outbound只做新分支触及兼容，不补Freedom/重排/自动路由。#1990沿[#1962两P0pure和原保存/身份消费者](workers/cross-node-inbound-copy.md)接配置模板，区别于Copy的源成员复制；只读取目标Binding占用集合，实例后由用户原Clients独立关联。完整内部VLESS/Relay、全节点模板、NodeClone、默认Freedom集合仍未交。
