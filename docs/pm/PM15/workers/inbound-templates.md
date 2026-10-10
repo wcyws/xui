@@ -192,4 +192,51 @@ STATUS协作与保全原字节、1498 OPEN、c002锁/ref/bundle/归档、PM17 re
 
 ## 当前执行与证据
 
-PM intake 已独立核非空持久thread/turn、Sol/max/never/full、自有capi环境/socket/auth权限/sudo、完整分页thread/public列表、assigned/branch/HEAD/Issue/精确allowlist与catalog镜像；原件在PM assigned `.local/inbound-templates/preflight/`。冻结42b8e696已推；唯一Worker实际thread `01a1213a-b801-7342-8b5c-ec253ec74be3`/非空turn `01a1213a-b8ce-78c0-937d-229b8b1c8e3f`，Sol/high/never/full、clean detached起点/完整持久列表已核，原request/result在PM `.local/inbound-templates/worker-create/`。本人取版/实读/集成回执、产品和亲验尚待完成；v1.1只修default原存在性规则。Worker负责后续本task实际证据，Git/Role终态只取原Issue和消息箱。
+Worker产品/可运行材料已完成，固定产品commit `8903b2d05b9dd84bf14878a86f24f39cb4deff91`；本文证据随后独立detached提交，最终HEAD以原消息箱delivered为准。PM独立亲验/产品验收、唯一PR合并/Issue关闭/accepted/archive仍归PM；Worker完成不称PM验收。
+
+本人来源、取得与角色：唯一WORKER-PM15-1990/直属PM15-1990，无辅助或下级。原thread `01a1213a-b801-7342-8b5c-ec253ec74be3`，当前turn `01a125b8-3a34-7762-919b-0d237413717a`，本次实核model `gpt-6.1-sol`/high、never/danger-full-access、error=null。原Oct9额度403是旧turn终态；本turn开始上下文cwd曾为/work/xui，最新native thread/read cwd已是assigned，全部产品工具显式workdir=assigned。HOME=/home/capi，CODEX_HOME=/home/capi/.codex，UID1002，auth与原AppServer控制socket均本人0600，sudo -n true通过；不输出auth内容。首核完整persistent list四条/一页、assigned一条/一页原件保在本人 `.local/inbound-templates/preflight/`，本turnthread/read及turn_context亦保留。不新建替代thread或调查paused/历史accepted。
+
+实际只fetch唯一origin/codex/pm15-inbound-templates-1990，先取得/实读42b8e696，再ff取得/实读v1.1 `c65e6d68508b56772f2cad853af77ab19e57de06`，task SHA256 `b42ea12ce2fff2f243139256c301386027968db5ce35c62653d67d57529f51c4`。PM README仅两行新current `2bf964f24450a11fa3feefe83b5918fd68796f59`实fetch/show/read后cherry-pick为`2b71e9d50f173cb8995229ef22c5ab9182bfdbe7`，保在途产品；未旁合main。原instruction handled回执1042/1045/1046/1047，能力checkpoint1048后继续工作。来源理解为独立已保存配置与明确目标引用、原保存/身份消费者闭环，default只存在性、dialer唯一ID/唯一非空tag；PM current/catalog单写与Worker25路径保持。
+
+实读current版本：README SHA256 `5c9a22ce99c62c745fc968cb5ac396056b53ca3678056ad3c7265d3752799ac1`；PLAN `bcd332377bb292bf80ff2c9f06a8f8c1d4e5880766e2d626db880b60df52736d`；REFERENCE_NOTES `ab388b0cc4e7d291a40aed85132a9843a981119e1e26dd66b98580562ad91bf9`。本人按启动链实读PRODUCT适用P0/身份配置分离/保存应用/内部凭据/非目标与ARCHITECTURE总体/单生成/依赖，完整#1988/#1962合同和全部任务直接provider-consumer。17适用catalog ID为C08-F01/02/03/04/10/11、C02-F59..64、C29-F09、C00-F04、C01-F18、C12-F01、C10-F02；CSV用BOM-aware DictReader，与MD相同input/output/responsibility/caller/calls/state/debug/test逐字段比对一致（Calls空CSV和MD破折号均无call），六API完整正文实读。原双镜像/取版hash原件 `preflight/{mirror-sections,acquisition-hashes,own-mailbox-receipts,path-audit}.json`，不沿用PM实读回执。
+
+实现：原五字段Template/3006 SQL/OutboundSnapshot/TemplateSource/六carrier保持；new InboundSnapshot完整typed payload，service按实际type形成safe互斥source/references。CRUD沿原仓储和事务，Update同type/current version+1。新实例沿同tx current template/target/全部target只读Binding→原CreateInbound深副本，仅ID/tag/port/default及明确dialer tag→原copyDraftTx/Patch完整Inbounds追加一个/SaveTx一次。无源成员或GlobalClient读取、Binding writer、新DB/迁移/版本库/cache/fallback。HTTP一个DecodeJSON先raw keyset后选中typed arm，旧未知字段值类型仍INVALID；新字段类型错误APIBAD/范围INVALID。REST判别/互斥结果与原页面generation token接两类型，port空/default未选，明确空默认或ID；default选择用option index运输真实ID，避免任意caller ID与空映射占位值碰撞。成功只实际ID/version与原Xray/Clients链接；原Xray/Clients/App路由/pure/Copy/Draft/Client服务未改。
+
+### 本人Reference实读
+
+共享三个checkout实际HEAD/clean与表中固定SHA相同，本人hash原件 `preflight/{reference-checkouts,reference-files}.json`。remnawave `src/modules/config-profiles/config-profile.service.ts`完整get/list/create/update/updateConfigProfileTransactional（37..74、136..303），repository完整create/findByUUID/update/getConfigProfileByUUID及所用持久查询，converter全文、UniversalConverter直接provider全文、ConfigProfile/Inbound/WithInboundsAndNodes entity全文与prisma/schema.prisma421..475三模型。采用独立配置定义、关系和真实持久查询；拒绝finalJSON/排序修复、清clients/healing/关系全删重建、cache/squad/自动restart/实时引用。
+
+3x-ui `frontend/src/lib/xray/inbound-clone.ts`全文及`frontend/src/models/dbinbound.ts`完整coerceInboundJsonField52..69：采用配置与成员分开/独立副本；拒绝清listen、默认disabled、随机port/计数重置、JS JSON clone和coercion空对象兜底。Xray-core `infra/conf/xray.go`InboundDetourConfig/Build101..210、`transport/internet/dialer.go`显式DialerProxy handler260..286完整：采用真实dialer tag与default ID分离，沿原renderer；不改Core/网络。原pure CreateInbound/advanced clone、CloneXHTTPSettings/cloneXHTTPValue、CloneHysteriaSettings/cloneHysteriaValue直接provider完整读，保存typed规范化边界取原GetTx decoder，未承诺保存前数字词法恢复。
+
+### 可运行材料、自己的输入和oracle
+
+tracked入口为 `tools/inbound-templates-proof/prepare.go` 和 `run.mjs`，不依赖外部Worker脚本。所有命令cwd为assigned；私有deps/cache/runtime/input/output留assigned `.local/inbound-templates/`。prepare四mode完整支持，旧14→正常3006 forward→reopen零迁移；只预建明确原domain fixtures/六legacy outbound payload，new inbound模板及实例全部通过正常API/页面创建。snapshot实际15表加sqlite schema、BLOB原字节、稳定全row内容排序，不过滤node_snapshots/统计/时间。fail-on只目标UPDATE真实ABORT，基线包含trigger；fail-off精确移除。
+
+运行环境：Go1.25.0 linux/amd64 `/usr/local/go/bin/go`，Node26.8.2，Google Chrome154.0.8037.97 `/usr/bin/google-chrome`，Playwright1.56.1。`node tools/inbound-templates-proof/run.mjs deps`用原web package-lock npm ci安装assigned私有`deps/web`，browser npm install playwright@1.56.1到`deps/browser`；web/node_modules仅指向本task私有deps。Prettier3.6.2只用于允许文件格式化，PM运行不需它。正常 `run.mjs build`沿web/build-production.sh，产物`web/xpanel-controller` SHA256 `1c0f29c4859cdae78980a45ffe24280f6dc970ce889407df3f97142942f0d0cb`，嵌入正常SPA，原polling配置行为保持；fixture加密无效private key防实验室正常poll去真实SSH，未替换production入口/禁用polling。
+
+自己的全字段真实input分别`worker-p1/input.json`、`worker-p2/input.json`（均0600），SHA256分别`048d5c2549d732ac4cf1d8cd8ac2b2ef1af018ac26e6ec239c8f2607c8945e50`、`808934ba49ce65d478c758a7a2dcc78afad89675ef4e40809fb2805a2d4f3bf8`。两输入Node/模板/Client/目标ID与tag/端口/路径/UUID/Auth/stat均独立literal；DB/key均fresh。输入逐字段按上方v1合同读，不产生替代caller值。固定边界仅原inbound-1及占用inbound-2/4、disabled witness UUID、core version、正常非零A/B/history计数/原六高级carrier最大数和presence；不是固定Worker目标或主身份。
+
+独立oracle在正常被测命令前持久：逐字段input、literal期望新ID3/5/6/7/8、原已保存source/target的完整typed基线与六legacy payload/schema；期望new config由该基线仅覆明确五值，期望original Save仅明确tag/port，未从实例化或compiled输出反推。`worker-p1/final/oracle.json` SHA256 `8a9122e6d4c69cb62f02b33477ffad816f8bf626aece7310fa52c23d5fe01562`；p2 `a99d3f946f0d04490091db33987bbbbe76bd7d30d9c59ce6d6a1938972c00322`。本task source SHA256：prepare `4d0fcb9dbd911eb53634b6721389a593f5491b1000aba4b1122b65ba85088d7a`，runner `0152b1977db3ed58c82438c8482457e70c68ecb8a148184ec5fc8645c8dec4f0`。
+
+实际成功命令（两次exit0）：
+
+```sh
+node tools/inbound-templates-proof/run.mjs --input .local/inbound-templates/worker-p1/input.json --db .local/inbound-templates/worker-p1/final.sqlite3 --key .local/inbound-templates/worker-p1/final.key --controller web/xpanel-controller --run-dir .local/inbound-templates/worker-p1/final --port 33301
+node tools/inbound-templates-proof/run.mjs --input .local/inbound-templates/worker-p2/input.json --db .local/inbound-templates/worker-p2/final.sqlite3 --key .local/inbound-templates/worker-p2/final.key --controller web/xpanel-controller --run-dir .local/inbound-templates/worker-p2/final --port 34301
+```
+
+PM重跑先deps/build，再按v1自己的全部新literal写private input，以上五路径/HTTP port全部换成自己的fresh目录/DB/key；run-dir必须尚不存在，已存在DB/key明确失败，无覆盖。可单用prepare `-mode snapshot|fail-on|fail-off -input ... -db ... -key ... -output ...`核独立全表或trigger；完整正常脚本自行清进程。
+
+两成功原件`worker-p{1,2}/final.log`，各final目录含input/expected/oracle、每阶段全15表/schema `.db.json`、controller原日志、HTTP/status/body（含request_id）、commands/实际控件inputValue/Submit/Save、完整compiled config/json/client_identities/inbound_bindings/outbound_identities/validation/trace、最终proof.json。p1 proof SHA256 `148f09a646d4ea81a1f6a2c92e7116b5d5adc538df75c50cd44d3375205ba061`；p2 `4e32e49037a8c841478435753d010e5c4c71c7bb80c3be84b780a9200e5054f0`。首跑中间失败run/run-b/run-c是脚本option可见性或LosslessNumber oracle表示比较问题，均非通过原件，保原原因；run-d是首完整checkpoint，最终固定源以两final成功为准。
+
+### 本人验证结果、限制与资源
+
+Go实际命令 `/usr/local/go/bin/go test ./internal/controller/templates ./internal/controller/app ./internal/controller/httpapi/templates ./internal/controller/store/templates ./migrations/controller/templates` exit0（`go-final.log`）。真实SQLite覆盖两P0全typed/max/RawMessage/order/pointer-zero/opaque、安全DTO、v1-v2独立/ID3-5、真实SQL原因/零result/无data/rollback、缺保存source/target无初始化、dialer/source歧义/范围/tag-port冲突；caller tx实际未提交template v7、target default与Binding占用被同tx消费，真实SaveTx后caller失败整tx回滚。只读reader类型无身份/Binding writer，源成员不读；默认重复ID仍按存在性成功，原outbound回归保持。
+
+`node tools/inbound-templates-proof/run.mjs test`、`npm --prefix web run typecheck` exit0（`ui-final.log`/`typecheck-final.log`），覆盖lossless safe判别/互斥result、mixed response拒绝/原code-request_id、迟到success/newtype迟到failure隔离和原cancel。`run.mjs build` exit0（`build-final.log`），原Vite包体积提示非失败，不另扩性能目标。
+
+两正常生产final均实际Create/List/Get/Update/Delete/两版本实例化、saved source变化不追随/未保存source local不入模板、原目标实际basic控件Submit零DB写与Save一Draft版本、未保存target local不入Compile；原Clients已有identity显式追加3/5/6/7，只该Binding变化，disabled悬空2/4保持。Delete定义后instance/后来Binding保持，new process/new browser同DB-key读实际edited值、Compile真实VLESS UUID/HY2Auth/stat、明确default tag及独立dialer tag。旧六payload/schema/migration字节保留，一条旧四字段outbound CRUD/instantiate成功。每阶段全部15表保全原非零A/B/ledger/history/applied/task/revision/snapshot，触及对象仅对应definition/targetDraft/后续独立sourceSave/targetSave/显式Binding；Compile/纯读/shutdown全表相等。真实SQL ABORT HTTP500/INTERNAL_ERROR/request_id/无data、输入保持、全15表/schema无partial，解除trigger后明确重试inbound-8；缺source/target/default/dialer、tag/port冲突、mixed/null/port类型/范围均零写。
+
+限制：只两P0保存配置模板；完整保存typed与原renderer方向过滤不同，保存前词法/Profile缺provider不补；文件/地址适用性由用户处理，没有本题Core/Push/SSH/网络证明。旧#1988/#1962和静态consumer/网络固定未变证明复用，未重验accepted。未改STATUS/1498/c002/PM17 refs/old-stack/native/role-probe/shared.local或指定heads；未reconcile/重发两历史accepted未确认/调查paused。
+
+资源：两final自己启动的Controller/browser均自然cleanup完，33301/34301无监听，未留xpanel-controller或Playwright进程；SQL失败trigger已解除。只本task ignored私有input/DB/key/deps/cache/logs和正常build artifacts保留供PM实取与后续稳定映射，本人不回收PM/旧Role材料。固定产品树clean，最终task-only文档提交后clean；原Git detached连续commit，PM取得fixed source/自己的fresh亲验后管理唯一PR及全部接受尾项。
