@@ -14,6 +14,29 @@ type Template struct {
 }
 type TemplateFilter struct{}
 
+const InboundTemplateSchema = "xui-inbound-template/v1"
+
+type InboundTemplateSource struct {
+	NodeID       string    `json:"node_id"`
+	InboundID    string    `json:"inbound_id"`
+	DraftVersion int64     `json:"draft_version"`
+	SavedAt      time.Time `json:"saved_at"`
+}
+type InboundSnapshot struct {
+	SchemaVersion string                `json:"schema_version"`
+	Type          string                `json:"type"`
+	Version       int64                 `json:"version"`
+	Source        InboundTemplateSource `json:"source"`
+	Inbound       drafts.InboundConfig  `json:"inbound"`
+}
+type TemplateViewSource struct {
+	NodeID       string    `json:"node_id"`
+	OutboundID   *string   `json:"outbound_id,omitempty"`
+	InboundID    *string   `json:"inbound_id,omitempty"`
+	DraftVersion int64     `json:"draft_version"`
+	SavedAt      time.Time `json:"saved_at"`
+}
+
 const OutboundTemplateSchema = "xui-outbound-template/v1"
 
 type TemplateSource struct {
@@ -30,8 +53,8 @@ type OutboundSnapshot struct {
 	Outbound      drafts.OutboundConfig `json:"outbound"`
 }
 type TemplateReferences struct {
-	DependencyRequired  bool `json:"dependency_required"`
-	DialerProxyRequired bool `json:"dialer_proxy_required"`
+	DependencyRequired  *bool `json:"dependency_required,omitempty"`
+	DialerProxyRequired bool  `json:"dialer_proxy_required"`
 }
 type EnvironmentValue struct {
 	Name  string `json:"name"`
@@ -46,20 +69,24 @@ type TemplateView struct {
 	SchemaVersion string             `json:"schema_version"`
 	Version       int64              `json:"version"`
 	Protocol      ir.ProtocolKind    `json:"protocol"`
-	Source        TemplateSource     `json:"source"`
+	Source        TemplateViewSource `json:"source"`
 	CreatedAt     time.Time          `json:"created_at"`
 	UpdatedAt     time.Time          `json:"updated_at"`
 	References    TemplateReferences `json:"references"`
 	Environment   []EnvironmentValue `json:"environment"`
 }
-type TemplateInput struct{ Type, Name, SourceNodeID, SourceOutboundID string }
+type TemplateInput struct{ Type, Name, SourceNodeID, SourceOutboundID, SourceInboundID string }
 type DeleteReport struct {
 	TemplateID string `json:"template_id"`
 }
-type InstantiateInput struct{ TargetNodeID, Tag, DependencyOutboundID, DialerProxyOutboundID string }
+type InstantiateInput struct {
+	TargetNodeID, Tag, DependencyOutboundID, DialerProxyOutboundID, Type, DefaultOutboundID string
+	Port                                                                                    int
+}
 type InstantiateResult struct {
 	TemplateID      string       `json:"template_id"`
 	TemplateVersion int64        `json:"template_version"`
-	OutboundID      string       `json:"outbound_id"`
+	OutboundID      string       `json:"outbound_id,omitempty"`
+	InboundID       string       `json:"inbound_id,omitempty"`
 	Draft           drafts.Draft `json:"draft"`
 }

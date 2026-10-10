@@ -13,7 +13,7 @@ import (
 // InstantiateTemplate reads the current snapshot and saves one independent value
 // in the caller-owned transaction. It never rereads or changes the source.
 func (s *Service) InstantiateTemplate(ctx context.Context, id string, input InstantiateInput) (InstantiateResult, error) {
-	if ctx == nil || id == "" || input.TargetNodeID == "" || input.Tag == "" {
+	if ctx == nil || id == "" || input.TargetNodeID == "" || input.Tag == "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
 		return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 	}
 	if err := s.available(); err != nil {
@@ -24,6 +24,20 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 		current, err := s.templates.GetTx(ctx, tx, id)
 		if err != nil {
 			return err
+		}
+		kind, err := snapshotType(current)
+		if err != nil {
+			return err
+		}
+		if kind == "inbound" {
+			if input.Type != "inbound" {
+				return derrors.New(derrors.CodeInvalid, "template type does not match request")
+			}
+			result, err = s.instantiateInbound(ctx, tx, current, input)
+			return err
+		}
+		if input.Type != "" {
+			return derrors.New(derrors.CodeInvalid, "template type does not match request")
 		}
 		snapshot, err := readSnapshot(current)
 		if err != nil {
@@ -94,7 +108,7 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 			return err
 		}
 
-		result = InstantiateResult{id, snapshot.Version, created.ID, saved}
+		result = InstantiateResult{TemplateID: id, TemplateVersion: snapshot.Version, OutboundID: created.ID, Draft: saved}
 		return nil
 	})
 	if err != nil {

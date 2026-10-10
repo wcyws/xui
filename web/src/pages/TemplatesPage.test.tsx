@@ -155,6 +155,24 @@ export async function testTemplatesPage(
       JSON.stringify(renderer.toJSON()),
       /INTERNAL_ERROR|failure-sentinel/,
     );
+    await click("Create template from saved source");
+    await change("Template type", "inbound");
+    await act(async () =>
+      resolveCreate({
+        ok: false,
+        error: {
+          phase: "fetch",
+          cause: "backend_error",
+          message: "late failure",
+          code: "INTERNAL_ERROR",
+          requestId: "old-type-failure",
+        },
+      }),
+    );
+    assert.equal(control("Template type").props.value, "inbound");
+    assert.equal(control("Template source Node").props.value, "");
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /old-type-failure/);
+    await change("Template type", "outbound");
     await change("Current template", "template");
     await click("Delete template definition");
     assert.equal(

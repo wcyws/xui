@@ -803,14 +803,12 @@ export interface AllClientsExportResult {
 }
 
 export interface TemplateSource { node_id: string; outbound_id: string; draft_version: number; saved_at: string }
-export interface TemplateView {
- id: string; name: string; type: 'outbound'; schema_version: 'xui-outbound-template/v1'; version: number;
- protocol: 'freedom' | 'blackhole' | 'socks' | 'http' | 'hysteria2' | 'wireguard'; source: TemplateSource;
- created_at: string; updated_at: string;
- references: { dependency_required: boolean; dialer_proxy_required: boolean };
- environment: { name: string; value: string }[];
-}
-export interface TemplateInput { type: 'outbound'; name: string; source_node_id: string; source_outbound_id: string }
-export interface TemplateInstantiateInput { target_node_id: string; tag: string; dependency_outbound_id: string; dialer_proxy_outbound_id: string }
-export interface TemplateInstantiateResult { template_id: string; template_version: number; outbound_id: string; draft: NodeDraft }
+interface TemplateMetadata { id: string; name: string; version: number; created_at: string; updated_at: string; environment: {name: string; value: string}[] }
+export type TemplateView = TemplateMetadata & (
+ { type: 'outbound'; schema_version: 'xui-outbound-template/v1'; protocol: 'freedom' | 'blackhole' | 'socks' | 'http' | 'hysteria2' | 'wireguard'; source: TemplateSource; references: {dependency_required: boolean; dialer_proxy_required: boolean} } |
+ { type: 'inbound'; schema_version: 'xui-inbound-template/v1'; protocol: 'vless' | 'hysteria2'; source: {node_id: string; inbound_id: string; draft_version: number; saved_at: string}; references: {dialer_proxy_required: boolean} }
+);
+export type TemplateInput = {type: 'outbound'; name: string; source_node_id: string; source_outbound_id: string} | {type: 'inbound'; name: string; source_node_id: string; source_inbound_id: string};
+export type TemplateInstantiateInput = {target_node_id: string; tag: string; dependency_outbound_id: string; dialer_proxy_outbound_id: string} | {type: 'inbound'; target_node_id: string; tag: string; port: number; default_outbound_id: string; dialer_proxy_outbound_id: string};
+export type TemplateInstantiateResult = {template_id: string; template_version: number; draft: NodeDraft} & ({outbound_id: string; inbound_id?: never} | {inbound_id: string; outbound_id?: never});
 export interface TemplateDeleteReport { template_id: string }

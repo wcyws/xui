@@ -23,39 +23,115 @@ type Handler struct{ service TemplateService }
 
 func NewHandler(service TemplateService) *Handler { return &Handler{service} }
 
+// Decode the key set before typed values so unknown fields keep their domain error.
 type templateRequest struct {
-	Type             *string `json:"type"`
-	Name             *string `json:"name"`
-	SourceNodeID     *string `json:"source_node_id"`
-	SourceOutboundID *string `json:"source_outbound_id"`
-	fields           map[string]json.RawMessage
+	Input   domain.TemplateInput
+	Invalid bool
 }
 
 func (p *templateRequest) UnmarshalJSON(b []byte) error {
-	type wire templateRequest
-	if err := json.Unmarshal(b, &p.fields); err != nil {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(b, &fields); err != nil {
 		return err
 	}
-	return json.Unmarshal(b, (*wire)(p))
+	var kind *string
+	var kindErr error
+	if raw, ok := fields["type"]; ok {
+		kindErr = json.Unmarshal(raw, &kind)
+	}
+	sourceKey := "source_outbound_id"
+	if kind != nil && *kind == "inbound" {
+		sourceKey = "source_inbound_id"
+	}
+	for k := range fields {
+		if k != "type" && k != "name" && k != "source_node_id" && k != sourceKey {
+			p.Invalid = true
+			return nil
+		}
+	}
+	if kindErr != nil {
+		return kindErr
+	}
+	var wire struct {
+		Type     *string `json:"type"`
+		Name     *string `json:"name"`
+		Node     *string `json:"source_node_id"`
+		Outbound *string `json:"source_outbound_id"`
+		Inbound  *string `json:"source_inbound_id"`
+	}
+	if err := json.Unmarshal(b, &wire); err != nil {
+		return err
+	}
+	source := wire.Outbound
+	if kind != nil && *kind == "inbound" {
+		source = wire.Inbound
+	}
+	if wire.Type == nil || wire.Name == nil || wire.Node == nil || source == nil {
+		p.Invalid = true
+		return nil
+	}
+	p.Input = domain.TemplateInput{Type: *wire.Type, Name: *wire.Name, SourceNodeID: *wire.Node}
+	if *wire.Type == "inbound" {
+		p.Input.SourceInboundID = *source
+	} else {
+		p.Input.SourceOutboundID = *source
+	}
+	return nil
 }
 
 type instantiateRequest struct {
-	TargetNodeID          *string `json:"target_node_id"`
-	Tag                   *string `json:"tag"`
-	DependencyOutboundID  *string `json:"dependency_outbound_id"`
-	DialerProxyOutboundID *string `json:"dialer_proxy_outbound_id"`
-	fields                map[string]json.RawMessage
+	Input   domain.InstantiateInput
+	Invalid bool
 }
 
 func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
-	type wire instantiateRequest
-	if err := json.Unmarshal(b, &p.fields); err != nil {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(b, &fields); err != nil {
 		return err
 	}
-	return json.Unmarshal(b, (*wire)(p))
+	var kind *string
+	if raw, ok := fields["type"]; ok {
+		if err := json.Unmarshal(raw, &kind); err != nil {
+			p.Invalid = true
+			return nil
+		}
+	}
+	inbound := kind != nil && *kind == "inbound"
+	for k := range fields {
+		allowed := k == "target_node_id" || k == "tag" || k == "dialer_proxy_outbound_id" || (!inbound && k == "dependency_outbound_id") || (inbound && (k == "type" || k == "port" || k == "default_outbound_id"))
+		if !allowed {
+			p.Invalid = true
+			return nil
+		}
+	}
+	var wire struct {
+		Type       *string `json:"type"`
+		Node       *string `json:"target_node_id"`
+		Tag        *string `json:"tag"`
+		Dependency *string `json:"dependency_outbound_id"`
+		Dialer     *string `json:"dialer_proxy_outbound_id"`
+		Default    *string `json:"default_outbound_id"`
+		Port       *int    `json:"port"`
+	}
+	if err := json.Unmarshal(b, &wire); err != nil {
+		return err
+	}
+	if wire.Node == nil || wire.Tag == nil || wire.Dialer == nil || (inbound && (wire.Port == nil || wire.Default == nil)) || (!inbound && wire.Dependency == nil) {
+		p.Invalid = true
+		return nil
+	}
+	p.Input = domain.InstantiateInput{TargetNodeID: *wire.Node, Tag: *wire.Tag, DialerProxyOutboundID: *wire.Dialer}
+	if inbound {
+		p.Input.Type = "inbound"
+		p.Input.Port = *wire.Port
+		p.Input.DefaultOutboundID = *wire.Default
+	} else {
+		p.Input.DependencyOutboundID = *wire.Dependency
+	}
+	return nil
 }
 func invalidRequest() error {
-	return derrors.New(derrors.CodeInvalid, "all four template fields are required and must not be null; unknown fields are not accepted")
+	return derrors.New(derrors.CodeInvalid, "template fields must match the selected type and be present and non-null")
 }
 func write[T any](w http.ResponseWriter, r *http.Request, v T, err error) error {
 	if err != nil {
@@ -70,20 +146,13 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) error {
 		if err := common.DecodeJSON(r, &request); err != nil {
 			return write(w, r, domain.InstantiateResult{}, err)
 		}
-		for k := range request.fields {
-			switch k {
-			case "target_node_id", "tag", "dependency_outbound_id", "dialer_proxy_outbound_id":
-			default:
-				return write(w, r, domain.InstantiateResult{}, invalidRequest())
-			}
-		}
-		if request.TargetNodeID == nil || request.Tag == nil || request.DependencyOutboundID == nil || request.DialerProxyOutboundID == nil {
+		if request.Invalid {
 			return write(w, r, domain.InstantiateResult{}, invalidRequest())
 		}
 		if h == nil || h.service == nil {
 			return write(w, r, domain.InstantiateResult{}, derrors.New(derrors.CodeUnavailable, "templates are unavailable"))
 		}
-		v, err := h.service.InstantiateTemplate(r.Context(), r.PathValue("id"), domain.InstantiateInput{*request.TargetNodeID, *request.Tag, *request.DependencyOutboundID, *request.DialerProxyOutboundID})
+		v, err := h.service.InstantiateTemplate(r.Context(), r.PathValue("id"), request.Input)
 		return write(w, r, v, err)
 	}
 	if r.Method == http.MethodPost || r.Method == http.MethodPatch {
@@ -91,20 +160,13 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) error {
 		if err := common.DecodeJSON(r, &request); err != nil {
 			return write(w, r, domain.TemplateView{}, err)
 		}
-		for k := range request.fields {
-			switch k {
-			case "type", "name", "source_node_id", "source_outbound_id":
-			default:
-				return write(w, r, domain.TemplateView{}, invalidRequest())
-			}
-		}
-		if request.Type == nil || request.Name == nil || request.SourceNodeID == nil || request.SourceOutboundID == nil {
+		if request.Invalid {
 			return write(w, r, domain.TemplateView{}, invalidRequest())
 		}
 		if h == nil || h.service == nil {
 			return write(w, r, domain.TemplateView{}, derrors.New(derrors.CodeUnavailable, "templates are unavailable"))
 		}
-		input := domain.TemplateInput{*request.Type, *request.Name, *request.SourceNodeID, *request.SourceOutboundID}
+		input := request.Input
 		var v domain.TemplateView
 		var err error
 		if r.Method == http.MethodPost {

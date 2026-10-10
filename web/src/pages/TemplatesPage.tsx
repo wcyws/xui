@@ -7,7 +7,11 @@ import {
   type DraftView,
   type NodeSummary,
 } from "../api";
-import type { TemplateView, TemplateInstantiateResult } from "../api/types";
+import type {
+  TemplateView,
+  TemplateInstantiateResult,
+  TemplateInput,
+} from "../api/types";
 import { ErrorBlock, PageHeader, Spinner } from "../components";
 
 const protocols = [
@@ -32,6 +36,9 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   const [view, setView] = useState<TemplateView | null>(null);
   const [sourceId, setSourceId] = useState("");
   const [source, setSource] = useState<DraftView | null>(null);
+  const [type, setType] = useState<"outbound" | "inbound">("outbound");
+  const [port, setPort] = useState("");
+  const [defaultId, setDefaultId] = useState("");
   const [outboundId, setOutboundId] = useState("");
   const [targetId, setTargetId] = useState("");
   const [target, setTarget] = useState<DraftView | null>(null);
@@ -66,6 +73,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setOutboundId("");
     setTargetId("");
     setTarget(null);
+    setDefaultId("");
     setDependency("");
     setDialer("");
     setPending("Reading saved nodes and templates");
@@ -93,6 +101,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setSourceId(id);
     setSource(null);
     setOutboundId("");
+    setDefaultId("");
     setDependency("");
     setDialer("");
     if (!id) return;
@@ -107,6 +116,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     const token = invalidate();
     setTargetId(id);
     setTarget(null);
+    setDefaultId("");
     setDependency("");
     setDialer("");
     if (!id) return;
@@ -121,6 +131,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     const token = invalidate();
     setSelected(id);
     setView(null);
+    setDefaultId("");
     setDependency("");
     setDialer("");
     if (!id) return;
@@ -128,6 +139,15 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     const result = await client.getTemplate(id);
     if (!current(token)) return;
     if (result.ok) {
+      if (result.value.type !== type) {
+        setType(result.value.type);
+        setSourceId("");
+        setSource(null);
+        setOutboundId("");
+        setTargetId("");
+        setTarget(null);
+        setPort("");
+      }
       setView(result.value);
       setName(result.value.name);
     } else setError(result.error);
@@ -139,12 +159,20 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setPending(
       update ? "Updating current template version" : "Creating template",
     );
-    const input = {
-      type: "outbound" as const,
-      name,
-      source_node_id: sourceId,
-      source_outbound_id: outboundId,
-    };
+    const input: TemplateInput =
+      type === "inbound"
+        ? {
+            type,
+            name,
+            source_node_id: sourceId,
+            source_inbound_id: outboundId,
+          }
+        : {
+            type,
+            name,
+            source_node_id: sourceId,
+            source_outbound_id: outboundId,
+          };
     const result = await (update
       ? client.updateTemplate(selected, input)
       : client.createTemplate(input));
@@ -152,6 +180,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     if (result.ok) {
       setSelected(result.value.id);
       setView(result.value);
+      setDefaultId("");
       setDependency("");
       setDialer("");
       setTemplates((rows) =>
@@ -186,13 +215,28 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   async function instantiate() {
     if (!view || !target) return;
     const token = invalidate();
-    setPending("Instantiating and saving one outbound");
-    const result = await client.instantiateTemplate(view.id, {
-      target_node_id: targetId,
-      tag,
-      dependency_outbound_id: dependency,
-      dialer_proxy_outbound_id: dialer,
-    });
+    setPending(`Instantiating and saving one ${view.type}`);
+    const result = await client.instantiateTemplate(
+      view.id,
+      view.type === "inbound"
+        ? {
+            type: "inbound",
+            target_node_id: targetId,
+            tag,
+            port: Number(port),
+            default_outbound_id:
+              defaultId === "__none__"
+                ? ""
+                : target.draft.document.outbounds[Number(defaultId)].id,
+            dialer_proxy_outbound_id: dialer,
+          }
+        : {
+            target_node_id: targetId,
+            tag,
+            dependency_outbound_id: dependency,
+            dialer_proxy_outbound_id: dialer,
+          },
+    );
     if (!current(token)) return;
     if (result.ok) {
       setSaved(result.value);
@@ -205,11 +249,11 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     <>
       <PageHeader
         title="Templates"
-        subtitle="Independent snapshots of saved Freedom, Blackhole, SOCKS5, HTTP, Hysteria2 and WireGuard outbounds."
+        subtitle="Independent saved VLESS/Hysteria2 inbound configurations and Freedom, Blackhole, SOCKS5, HTTP, Hysteria2 and WireGuard outbounds."
       />
       <section
         className="panel templates-workspace"
-        aria-label="Saved outbound templates"
+        aria-label="Saved configuration templates"
       >
         <p>
           Creating and updating use the backend saved source, never unsaved
@@ -251,7 +295,8 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             <option value="">Select a saved template</option>
             {templates.map((row) => (
               <option key={row.id} value={row.id}>
-                {row.name} · {row.protocol} · v{String(row.version)} ({row.id})
+                {row.name} · {row.type} · {row.protocol} · v
+                {String(row.version)} ({row.id})
               </option>
             ))}
           </select>
@@ -265,11 +310,16 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               <dd>{view.id}</dd>
               <dt>Current version</dt>
               <dd>{String(view.version)}</dd>
+              <dt>Type</dt>
+              <dd>{view.type}</dd>
               <dt>Protocol</dt>
               <dd>{view.protocol}</dd>
               <dt>Saved source</dt>
               <dd>
-                {view.source.node_id} / {view.source.outbound_id}
+                {view.source.node_id} /{" "}
+                {view.type === "inbound"
+                  ? view.source.inbound_id
+                  : view.source.outbound_id}
               </dd>
               <dt>Source Draft version</dt>
               <dd>{String(view.source.draft_version)}</dd>
@@ -319,6 +369,32 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         ) : null}
         <h3>Create or explicitly update from a saved source</h3>
         <label>
+          Template type
+          <select
+            aria-label="Template type"
+            value={type}
+            onChange={(event) => {
+              invalidate();
+              setType(event.target.value as "inbound" | "outbound");
+              setSelected("");
+              setView(null);
+              setSourceId("");
+              setSource(null);
+              setOutboundId("");
+              setTargetId("");
+              setTarget(null);
+              setDependency("");
+              setDialer("");
+              setDefaultId("");
+              setPort("");
+              setTag("");
+            }}
+          >
+            <option value="outbound">Outbound</option>
+            <option value="inbound">Inbound (VLESS / Hysteria2)</option>
+          </select>
+        </label>
+        <label>
           Saved source Node
           <select
             aria-label="Template source Node"
@@ -336,20 +412,29 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
           </select>
         </label>
         <label>
-          Saved source outbound
+          Saved source {type}
           <select
-            aria-label="Template source outbound"
+            aria-label={`Template source ${type}`}
             value={outboundId}
             onChange={(event) => {
               invalidate();
               setOutboundId(event.target.value);
+              setDefaultId("");
               setDependency("");
               setDialer("");
             }}
           >
-            <option value="">Select a saved outbound</option>
-            {source?.draft.document.outbounds
-              .filter((row) => protocols.includes(row.protocol))
+            <option value="">Select a saved {type}</option>
+            {(type === "inbound"
+              ? source?.draft.document.inbounds
+              : source?.draft.document.outbounds
+            )
+              ?.filter((row) =>
+                (type === "inbound"
+                  ? ["vless", "hysteria2"]
+                  : protocols
+                ).includes(row.protocol),
+              )
               .map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag} · {row.protocol}
@@ -384,7 +469,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             Create template from saved source
           </button>
           <button
-            disabled={!!pending || !editable || !view}
+            disabled={!!pending || !editable || !view || view.type !== type}
             onClick={() => {
               void store(true);
             }}
@@ -392,7 +477,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             Update current version from saved source
           </button>
         </div>
-        <h3>Explicitly instantiate and save one outbound</h3>
+        <h3>Explicitly instantiate and save one {view?.type ?? type}</h3>
         <label>
           Saved target Node
           <select
@@ -411,7 +496,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
           </select>
         </label>
         <label>
-          New outbound tag
+          New {view?.type ?? type} tag
           <input
             aria-label="Template new tag"
             value={tag}
@@ -421,7 +506,44 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             }}
           />
         </label>
-        {view?.references.dependency_required ? (
+        {view?.type === "inbound" ? (
+          <>
+            <label>
+              New inbound port
+              <input
+                aria-label="Template new port"
+                type="number"
+                min="1"
+                max="65535"
+                value={port}
+                onChange={(event) => {
+                  invalidate();
+                  setPort(event.target.value);
+                }}
+              />
+            </label>
+            <label>
+              Target default outbound
+              <select
+                aria-label="Template target default"
+                value={defaultId}
+                onChange={(event) => {
+                  invalidate();
+                  setDefaultId(event.target.value);
+                }}
+              >
+                <option value="">Select explicitly</option>
+                <option value="__none__">No explicit mapping</option>
+                {target?.draft.document.outbounds.map((row, index) => (
+                  <option key={index} value={String(index)}>
+                    {row.id} · {row.tag}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
+        ) : null}
+        {view?.type === "outbound" && view.references.dependency_required ? (
           <label>
             Target dependency outbound
             <select
@@ -466,28 +588,44 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
           <p>Dialer proxy: absent in the template; kept empty.</p>
         )}
         <p className="muted">
-          Instantiation saves one independent outbound centrally. It does not
-          Push. Canonical sorting may change the implicit default outbound;
+          Instantiation saves one independent configuration centrally. It does
+          not Push. Canonical sorting may change the implicit default outbound;
           choose a target inbound route explicitly in the original workspace.
         </p>
+        {view?.type === "inbound" ? (
+          <p>
+            Complete configuration includes environment settings and secrets. No
+            source members are copied. Associate existing users explicitly in
+            Clients before Compile.
+          </p>
+        ) : null}
         <button
           disabled={
             !!pending ||
             !view ||
             !target ||
             !tag ||
-            (view.references.dependency_required && !dependency) ||
+            (view.type === "outbound" &&
+              view.references.dependency_required &&
+              !dependency) ||
+            (view.type === "inbound" &&
+              (!defaultId ||
+                !port ||
+                !Number.isInteger(Number(port)) ||
+                Number(port) < 1 ||
+                Number(port) > 65535)) ||
             (view.references.dialer_proxy_required && !dialer)
           }
           onClick={() => {
             void instantiate();
           }}
         >
-          Instantiate and save outbound
+          Instantiate and save {view?.type ?? type}
         </button>
         <button
           onClick={() => {
             invalidate();
+            setDefaultId("");
             setDependency("");
             setDialer("");
           }}
@@ -496,12 +634,18 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         </button>
         {saved ? (
           <p role="status">
-            Central Draft saved: {saved.outbound_id}, template version{" "}
-            {String(saved.template_version)}. Compile and running state are
-            separate.{" "}
+            Central Draft saved: {saved.inbound_id ?? saved.outbound_id},
+            template version {String(saved.template_version)}. Compile and
+            running state are separate.{" "}
             <Link to={`/nodes/${encodeURIComponent(saved.draft.node_id)}/xray`}>
               Open target saved Draft to edit, Save or Compile
             </Link>
+            {saved.inbound_id ? (
+              <>
+                {" "}
+                · <Link to="/clients">Associate existing users in Clients</Link>
+              </>
+            ) : null}
           </p>
         ) : null}
       </section>
