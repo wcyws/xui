@@ -1,5 +1,11 @@
 # PM02 — Node Inventory, Credentials & Repositories
 
+## 当前正常 Nodes 删除未投入使用的空 Node #2009
+
+唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。Assigned `/work/xui/.worktrees/pm02-unused-node-delete`、唯一 branch `codex/pm02-unused-node-delete`、基线 `2628d9ff11a44e43aecfb8bb585cb9053283316d`；当前冻结 [完整合同](workers/unused-node-delete.md) 与派工前个人新 literal/fresh DB-key/预先 oracle，提交推送后创建唯一 detached Worker。后端和页面是一段完整结果：exact Node确认→新bodyless DELETE→同DB原tx八表无行guard/只删Node→单字段同ID报告/真实list及相关局部目标刷新→同key新Controller-browser幸存项回读。任何empty/disabled/zero/历史终态附属行409，缺失404，SQL原500/cause/request_id；失败保确认、unknown不重放、双方真实settle互斥和迟到隔离，幸存输入/Task原关联/独立历史保持。
+
+PM负责该Worker、独立亲验、产品与13适用current/catalog同一PR、merge/Issue与38-5/Worker全链收口；普通checkpoint非审批。原通用NodeRepo.Delete/schema/common/SSH pool不改，新受限入口附属C01-F09接C03-F03/C02-F12/root/router52→53，无新Function或业务代码删除。完整Node级联/远端卸载及其它CRUD仍后继。#2007/#2005/#2003/#2001按未改provider复用原有效证明；相关PM16当前由本题integration维护，不唤醒accepted。实际证据与最新自然终态只取本合同/消息箱，不预写完成。
+
 - 建议波次：Wave 2
 - 范围规模：41 个 Function ID / 113 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
