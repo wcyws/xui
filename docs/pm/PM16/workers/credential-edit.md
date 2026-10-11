@@ -82,7 +82,17 @@ Worker 收完临时 HTTP/SSH/browser 进程、必要记录和 source manifest �
 
 ## Worker 交付记录
 
-本节仅由 Worker 写实际固定提交、阅读/取版回执、最小材料/准确命令/结果/限制与临时资源终态。未交付不预写完成。
+Worker `WORKER-PM16-2005` 在原 assigned detached 完成实现与随交证明，待 PM 独立亲验；不宣称 accepted/merge。产品固定提交为 `b83b956d`（可选 PATCH/editor）、`5804a106b442ee5893adf746900de8cfba2ca9d2`（真实多行原文本及保存后明确目标）、`ad70150fc44c55b890068ab32e8aa7a96737819b`（真实 Save settle 前 exactID/source 管理锁、safe list 消费 guard、精确 Task/迟到断言）。未用 NodesPage/NodeEdit 许可路径不制造改动；Worker 仅11产品路径及本交付节，无 Go/schema/package 变更。PM 的12个 current/catalog 实际提交 `4f80231df37819d92fa6984a03c6fb940f317938` 已本人 fetch/read/integrate 为 `9d4387666bff729633347fb5f07605cb17c1b374`，无范围变化，PM 单写字节保持。
+
+本人原启动/身份/完整持久分页和实际 Reference 阅读/hash/取舍在 assigned `.local/credential-edit/identity/{live.json,turn-context.json,environment.json,reference.json,understanding.md,current-sync.md}`；当前 task 写本节前完整冻结 hash 恰 `17f4850557e32918455db1d718bb52b6979151c797b1faf86b3affe9781553ca`，本节外原 bytes 不改。本人 PM16/PM02 适用 current、完整 #2003 task/provider 与指定1Panel源码已实读；#2003 cache/Close/generation accepted 原证明按未改版本复用，无重跑/重包。原普通status、真实首次集成 checkpoint 及所有本题临时指令 handled 回执在唯一消息箱（最新1125）。
+
+最小可运行材料入口是 assigned `.local/credential-edit/source/README.md`，准确 source/input/keys/proof SHA256 及角色/版本/资源终态在 `.local/credential-edit/delivery-manifest.json`。source 包含 README/run.py/seed.go/snapshot.py/browser.mjs/oracle.py/auth.go/ssh.go、来源 hashes、Worker 独立 input/expected/SSH keys；只复制本题必要薄源，不复制旧 DB/key/binary。README 给 Worker 已执行与 PM 可直接执行命令、环境、全部 source 作用、输入/阶段/presence oracle、失败 attempt 和限制。PM revision03/input/expected/oracle/keys 原 bytes 全部只读；源已只读核其 oracle，Worker 未运行 PM seed/Save/SSH。Worker 独立 literal `worker2005-新-6b58f94b` 和新 SSH keys；每次 run-root 新随机 DB-key。
+
+最终实际命令（cwd 本 Worker assigned）：`python3 .local/credential-edit/source/run.py --repo "$PWD" --input "$PWD/.local/credential-edit/source/worker-input.json" --expected "$PWD/.local/credential-edit/source/worker-expected.json" --run-root "$PWD/.local/credential-edit/worker-final"`。正常 `web/build-production.sh` 原 embedded SPA/Controller/HTTP/真实迁移 SQLite，18条实际结果在 `worker-final/summary.json`：明确已有安全目标、Cancel/no-change零写、name-only、UTF-8/LF password 与 private_key真实控件→原PATCH持久、原显式SSH最小认证/commands、AFTER UPDATE真实abort零partial且安全code/request_id/保输入、移除trigger后原Save明确恢复、同DB-key新Controller/browser实际安全控件和空替换字段。每阶段全部15非空表/完整schema，仅本次presence字段及UpdatedAt可变；最终及reopen完整schema直接精确比seeded。初次7 nonGET、reopen0，无自动SSH/confirm/Bootstrap/Compile/Push。
+
+受影响 focused REST/CredentialEdit/NodesPage/NodeEdit+Clone/traffic/reset/PolicyEntry及TS全部通过，准确命令/exit在 `proof/focused-final.json`、`focused-final.log`。实际NodesPage断言旧Task恰原ID/node_id、name-only保安装输入、auth success/unknown清test/challenge/安装前提、明确failure保输入/前提、unrelated credential不失效、pending/failed list不创建、Cancel/重读/共享目标切换后PATCH settle前仍管理互斥、late结果不恢复editor/写旧safe target、API A→B→A旧callback不影响新源、独立A/历史不整页remount；fixture只证UI交互。
+
+所有 attempt 临时HTTP/SSH/browser已停止且已核实际PID不存在。最终SSH/两Controller returncode0，browser/context已正常关闭，DB integrity=ok及WAL checkpoint完成，见 `worker-final/{cleanup.json,*-exit.json,database-close.json}`、manifest。正常polling未关，`sampling.json` 分列4个实际xnode请求/exit127和原采样诊断，独立表实测0写；受控目标没有真实xnode runtime，不冒生产纯读证明。SSHTest主动Close只证认证消费，不冒缓存失效；历史Task/revision/applied只是保全哨兵，不冒远程Bootstrap/Compile。早期失败attempt及原因在README/原failure.json保留，最终以worker-final固定hash为准。raw/秘密/DB-key材料0600；cache/tmp/deps及本题新可复跑材料留assigned供PM，不改任何PM bytes或保全旧资源。
 
 ## PM 独立验收与交付
 
