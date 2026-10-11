@@ -18,7 +18,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
   const [editing, setEditing] = useState(false);
   const [managementBusy, setManagementBusy] = useState(false);
   useEffect(() => { setEditing(false); }, [client, refreshKey]);
-  useEffect(() => { setManagementBusy(false); setInstalling(false); }, [client]);
+  useEffect(() => { setSelected(''); setManagementBusy(false); setInstalling(false); }, [client]);
   const [acceptedTask, setAcceptedTask] = useState<TaskRecord | null>(null);
   const [installing, setInstalling] = useState(false);
   const [receiptRevision, setReceiptRevision] = useState(0);
@@ -29,6 +29,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
   useEffect(() => {
     let current = true;
+    setCredentials([]); setCredential(''); setLoadingCredentials(true);
     client.listCredentials().then((result) => {
       if (!current) return;
       setLoadingCredentials(false);
@@ -99,6 +100,7 @@ function PersistedNodeManagement({ node, editing, onBusyChange, onEdit, onBootst
   const request = useRef(0);
   useEffect(() => {
     request.current++; setBusy(false); onBusyChange(false); setTest(null); setChallenge(null); setError(null); setMessage('');
+    setRelease(''); setCore(''); setVersion(''); setAPI('');
     return () => { request.current++; };
   }, [client]);
   const [busy, setBusy] = useState(false);
