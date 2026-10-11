@@ -6,7 +6,7 @@
 
 Integrating PM `PM00-2018` 直属 `SUPERVISOR`；唯一产品分支 `codex/pm00-task-feedback-2018`，assigned `/work/xui/.worktrees/pm00-task-feedback-2018`，原基线 `a36b5b18c4f2cd46885602b75bb8aab8a9e66fc8`。PM 首核 native/rollout `01a12ba1-9295-7683-9b0e-039c89e25e1a`、gpt-6-astra/medium、never/full、自有 capi，证据 `.local/task-feedback/preflight.md`。永久 PM00/PM07/PM16 ownership 不变。
 
-冻结 v1，2026-10-11。唯一正式 Worker 标识 `WORKER-PM00-2018`，直属 PM00-2018，assigned `/work/xui/.worktrees/worker-pm00-task-feedback-2018`，detached 于本合同提交；创建请求/结果与真实配置回执保留在 PM `.local/task-feedback/worker-request.json`、`worker-created.json` 和原 Issue。初始 gpt-6.1-sol/max：本结果需要共同实现持久顺序、流式读取、原 Push 生命周期与正常浏览器证明，选允许的 max 档；无辅助 agent。
+冻结 v1（原提交 b22fdf3d），2026-10-11；文档窄补充按指令 `sup2018-catalog-caller-1201`。唯一正式 Worker 标识 `WORKER-PM00-2018`，直属 PM00-2018，assigned `/work/xui/.worktrees/worker-pm00-task-feedback-2018`，detached 于本合同提交；真实thread `01a12ba8-41f8-7632-ae9e-ca9e04ba0312`、首turn `01a12ba8-42e0-7481-afaa-f460519b3ab4` 已核native active/error=null及rollout，gpt-6.1-sol/max、never/full、自有capi；cwd列表1条/nextCursor=null，基线b22fdf3d。创建请求/结果与真实配置回执保留在 PM `.local/task-feedback/worker-request.json`、`worker-created.json` 和原 Issue。初始 gpt-6.1-sol/max：本结果需要共同实现持久顺序、流式读取、原 Push 生命周期与正常浏览器证明，选允许的 max 档；无辅助 agent。
 
 共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，工具 `/work/xui/tools/role-mailbox/role-mailbox`。启动完整读 [README](../../../README.md) 唯一链，本文件是 Worker route；职责取 [DELIVERY](../../../core/DELIVERY.md)，通信/创建/正常 close 取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。首次核配置/环境/cwd/HEAD并 report status，首次真实集成向 PM checkpoint，最后 delivered 后自然 final。只由 PM 联系、验收、合并和归档 Worker。
 
@@ -78,7 +78,7 @@ PM冻结以下预期，不接受Worker自写PASS作为oracle。实际PM literal�
 
 PM已按CSV正常解析并核MD对应正文；仅 C00-F04/C02-F01 的既有Worker task镜像少了#2011入口，同本次获授权字段一并原位修正。catalog授权只限 C00-F03/F04/F05、C01-F27/F28/F29/F30/F31、C02-F01/F05/F56/F57、C06-F03/F04/F05、C19-F04、C29-F17 的原授权字段；永久owner/points不变，不把构造注入写成业务调用。原名API表含planned路由，不以已列出冒称已实现。
 
-本结果必要新直接边预计：C06-F03 -> C06-F05；C19-F04 -> C06-F04/C06-F05；C02-F05 -> C01-F28（直接读当前Task，已有C01-F31读日志）；C29-F17 -> C02-F56/C02-F57。原 C06-F04->C01-F29、C06-F05->C01-F30、C02-F57->C02-F05、C02-F01->C02-F57继续。bodyless events不调用DecodeJSON，删除该路由旧规划 C02-F57->C02-F02边及caller字段只在授权ID内；C02-F03原common错误写入仍保留。若最终真实实现分层不同，PM按真实caller/callee同步上述授权端点，不凭计划造边，不扩未授权ID。API_COMMANDS补events完整wire/错误/cursor及生产接线，reference_manifest仅更新实际读取依据。
+本结果必要新直接边预计：C06-F03 -> C06-F05；C19-F04 -> C06-F04/C06-F05；C02-F05 -> C01-F28（直接读当前Task，已有C01-F31读日志）；C29-F17 -> C02-F56/C02-F57。原 C06-F04->C01-F29、C06-F05->C01-F30、C02-F57->C02-F05、C02-F01->C02-F57继续。bodyless events不调用DecodeJSON，删除该路由旧规划 C02-F57->C02-F02边；Supervisor指令 `sup2018-catalog-caller-1201` 补充授权仅C02-F02的CSV `called_by_or_actor`和MD `Caller / actor`移除C02-F57，其余caller原值/顺序及所有其他字段不改；C02-F03原common错误写入仍保留。若最终真实实现分层不同，PM按真实caller/callee同步上述授权端点，不凭计划造边，不扩未授权ID。API_COMMANDS补events完整wire/错误/cursor及生产接线，reference_manifest仅更新实际读取依据。
 
 ## Reference 本人实读与采用
 
