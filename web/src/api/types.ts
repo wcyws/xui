@@ -817,6 +817,6 @@ export type TemplateView = TemplateMetadata & (
  { type: 'node'; schema_version: 'xui-node-template/v1'; source: {node_id: string; draft_version: number; saved_at: string}; counts: {inbounds: number; outbounds: number} }
 );
 export type TemplateInput = {type: 'outbound'; name: string; source_node_id: string; source_outbound_id: string} | {type: 'inbound'; name: string; source_node_id: string; source_inbound_id: string} | {type: 'node'; name: string; source_node_id: string};
-export type TemplateInstantiateInput = {target_node_id: string; tag: string; dependency_outbound_id: string; dialer_proxy_outbound_id: string} | {type: 'inbound'; target_node_id: string; tag: string; port: number; default_outbound_id: string; dialer_proxy_outbound_id: string} | {type: 'node'; target_node_id: string; api_address: string};
+export type TemplateInstantiateInput = {target_node_id: string; tag: string; dependency_outbound_id: string; dialer_proxy_outbound_id: string} | {type: 'inbound'; target_node_id: string; tag: string; port: number; default_outbound_id: string; dialer_proxy_outbound_id: string} | {type: 'node'; target_node_id: string; api_address: string; replace_document?: true};
 export type TemplateInstantiateResult = {template_id: string; template_version: number; draft: NodeDraft} & ({outbound_id: string; inbound_id?: never; type?: never} | {inbound_id: string; outbound_id?: never; type?: never} | {type: 'node'; inbound_id?: never; outbound_id?: never});
 export interface TemplateDeleteReport { template_id: string }

@@ -38,6 +38,8 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   const [source, setSource] = useState<DraftView | null>(null);
   const [type, setType] = useState<"outbound" | "inbound" | "node">("outbound");
   const [apiAddress, setAPIAddress] = useState("");
+  const [nodeAction, setNodeAction] = useState<"instantiate" | "replace">("instantiate");
+  const [confirmReplace, setConfirmReplace] = useState(false);
   const [port, setPort] = useState("");
   const [defaultId, setDefaultId] = useState("");
   const [outboundId, setOutboundId] = useState("");
@@ -61,6 +63,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setNotice("");
     setSaved(null);
     setConfirmDelete(false);
+    setConfirmReplace(false);
     return generation.current;
   }
   const current = (token: number) =>
@@ -219,11 +222,12 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   }
   async function instantiate() {
     if (!view || !target) return;
+    if (view.type === "node" && nodeAction === "replace" && !confirmReplace) return;
     const token = invalidate();
     setPending(view.type === "node" ? "Instantiating and saving node configuration" : `Instantiating and saving one ${view.type}`);
     const result = await client.instantiateTemplate(
       view.id,
-      view.type === "node" ? {type: "node", target_node_id: targetId, api_address: apiAddress} : view.type === "inbound"
+      view.type === "node" ? {type: "node", target_node_id: targetId, api_address: apiAddress, ...(nodeAction === "replace" ? {replace_document: true as const} : {})} : view.type === "inbound"
         ? {
             type: "inbound",
             target_node_id: targetId,
@@ -514,7 +518,14 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
           />
         </label>
         : null}
-        {(view?.type ?? type) === "node" ? <><label>Target Core APIAddress<input aria-label="Template target APIAddress" value={apiAddress} onChange={event => {invalidate(); setAPIAddress(event.target.value);}} /></label><p>The target must have an empty saved configuration, no applied revision and no bindings. Internal IDs, tags and references are kept. Check listeners, upstream addresses and files in Xray; associate existing users in Clients.</p></> : null}
+        {(view?.type ?? type) === "node" ? <>
+          <label>Node template action<select aria-label="Node template action" value={nodeAction} onChange={event => {invalidate(); setNodeAction(event.target.value as "instantiate" | "replace");}}>
+            <option value="instantiate">Instantiate into an unconfigured target</option>
+            <option value="replace">Replace the complete saved target configuration</option>
+          </select></label>
+          <label>Target Core APIAddress<input aria-label="Template target APIAddress" value={apiAddress} onChange={event => {invalidate(); setAPIAddress(event.target.value);}} /></label>
+          {nodeAction === "instantiate" ? <p>The target must have an empty saved configuration, no applied revision and no bindings. Internal IDs, tags and references are kept. Check listeners, upstream addresses and files in Xray; associate existing users in Clients.</p> : <p>Replace Inbounds, Outbounds, Core and RawPatch from this complete template. All target bindings must be absent, including disabled bindings. The existing applied revision and running configuration stay unchanged. Check and Save in Xray, associate existing users in Clients, then explicitly Compile or Push.</p>}
+        </> : null}
         {view?.type === "inbound" ? (
           <>
             <label>
@@ -626,11 +637,20 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             (view.type !== "node" && view.references.dialer_proxy_required && !dialer)
           }
           onClick={() => {
-            void instantiate();
+            if (view?.type === "node" && nodeAction === "replace") {
+              invalidate();
+              setConfirmReplace(true);
+            } else void instantiate();
           }}
         >
-          Instantiate and save {view?.type ?? type}
+          {view?.type === "node" && nodeAction === "replace" ? "Review complete replacement" : `Instantiate and save ${view?.type ?? type}`}
         </button>
+        {confirmReplace && view?.type === "node" && target ? <div role="dialog" aria-label="Replace complete saved configuration">
+          <p>Template {view.name} ({view.id}), version {String(view.version)} → target {nodes.find(node => node.id === targetId)?.alias} ({targetId}), read Draft version {String(target.draft.draft_version)}.</p>
+          <p>Replace all Inbounds, Outbounds, Core and RawPatch. Target Core APIAddress: {apiAddress}. All bindings must be absent. Keep the existing applied revision and running configuration; saving centrally does not apply it.</p>
+          <button onClick={() => {void instantiate();}}>Confirm complete replacement and save</button>
+          <button onClick={() => invalidate()}>Cancel replacement</button>
+        </div> : null}
         <button
           onClick={() => {
             invalidate();
@@ -645,7 +665,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         {saved ? (
           <p role="status">
             Central Draft saved: {saved.type === "node" ? `node configuration at Draft version ${String(saved.draft.draft_version)}` : (saved.inbound_id ?? saved.outbound_id)},
-            template version {String(saved.template_version)}. Compile and
+            target {saved.draft.node_id}, template {saved.template_id} version {String(saved.template_version)}. Compile and
             running state are separate.{" "}
             <Link to={`/nodes/${encodeURIComponent(saved.draft.node_id)}/xray`}>
               Open target saved Draft to edit, Save or Compile

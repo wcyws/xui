@@ -29,7 +29,11 @@ func (s *Service) instantiateNode(ctx context.Context, tx *sql.Tx, current Templ
 	if err != nil {
 		return InstantiateResult{}, err
 	}
-	if !unconfiguredNode(target) || len(bindings) != 0 {
+	if input.ReplaceDocument {
+		if len(bindings) != 0 {
+			return InstantiateResult{}, derrors.New(derrors.CodeConflict, "node template replacement requires a target without bindings")
+		}
+	} else if !unconfiguredNode(target) || len(bindings) != 0 {
 		return InstantiateResult{}, derrors.New(derrors.CodeConflict, "node template requires an unconfigured target without applied revision or bindings")
 	}
 	d := snapshot.Document

@@ -104,7 +104,7 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 	for k := range fields {
 		allowed := k == "target_node_id" || k == "tag" || k == "dialer_proxy_outbound_id" || (!inbound && k == "dependency_outbound_id") || (inbound && (k == "type" || k == "port" || k == "default_outbound_id"))
 		if node {
-			allowed = k == "type" || k == "target_node_id" || k == "api_address"
+			allowed = k == "type" || k == "target_node_id" || k == "api_address" || k == "replace_document"
 		}
 		if !allowed {
 			p.Invalid = true
@@ -120,16 +120,19 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 		Dialer     *string `json:"dialer_proxy_outbound_id"`
 		Default    *string `json:"default_outbound_id"`
 		Port       *int    `json:"port"`
+		Replace    *bool   `json:"replace_document"`
 	}
 	if err := json.Unmarshal(b, &wire); err != nil {
 		return err
 	}
 	if node {
-		if wire.Node == nil || wire.APIAddress == nil {
+		_, replacePresent := fields["replace_document"]
+		if wire.Node == nil || wire.APIAddress == nil || (replacePresent && (wire.Replace == nil || !*wire.Replace)) {
 			p.Invalid = true
 			return nil
 		}
 		p.Input = domain.InstantiateInput{Type: "node", TargetNodeID: *wire.Node, APIAddress: *wire.APIAddress}
+		p.Input.ReplaceDocument = replacePresent
 		return nil
 	}
 	if wire.Node == nil || wire.Tag == nil || wire.Dialer == nil || (inbound && (wire.Port == nil || wire.Default == nil)) || (!inbound && wire.Dependency == nil) {

@@ -23,6 +23,8 @@ for (let n = 0; n < args.length; n += 2) {
 const mode = opts.mode ?? positionalMode;
 const go = opts.go ?? "/usr/local/go/bin/go";
 const deps = resolve(opts.deps ?? resolve(privateRoot, "deps"));
+const depsParent = resolve(deps, "..");
+const taskRoot = opts.deps && depsParent !== privateRoot ? privatePath(depsParent) : privateRoot;
 const executions = [];
 function privatePath(value) {
   const p = resolve(value);
@@ -42,20 +44,20 @@ async function command(exe, args, options = {}) {
         ...process.env,
         ...options.env,
         PATH: options.env?.PATH ?? "/usr/local/go/bin:" + process.env.PATH,
-        GOTMPDIR: resolve(privateRoot, "go-tmp"),
-        GOCACHE: resolve(privateRoot, "go-cache"),
-        GOMODCACHE: resolve(privateRoot, "go-mod"),
-        npm_config_cache: resolve(privateRoot, "npm-cache"),
+        GOTMPDIR: resolve(taskRoot, "go-tmp"),
+        GOCACHE: resolve(taskRoot, "go-cache"),
+        GOMODCACHE: resolve(taskRoot, "go-mod"),
+        npm_config_cache: resolve(taskRoot, "npm-cache"),
       },
     });
     child.on("error", reject);
     child.on("exit", (code, signal) => {
-      executions.push({exe, args, cwd: repo, exit_code: code, signal});
+      executions.push({exe, args, cwd: repo, exit_code: code, signal, env: {GOTMPDIR: resolve(taskRoot,"go-tmp"),GOCACHE: resolve(taskRoot,"go-cache"),GOMODCACHE: resolve(taskRoot,"go-mod"),npm_config_cache: resolve(taskRoot,"npm-cache")}});
       code === 0 ? resolvePromise() : reject(new Error(`${exe} exited ${code}`));
     });
   });
 }
-await mkdir(resolve(privateRoot, "go-tmp"), { recursive: true, mode: 0o700 });
+await mkdir(resolve(taskRoot, "go-tmp"), { recursive: true, mode: 0o700 });
 if (mode === "deps") {
   await mkdir(resolve(deps, "web"), { recursive: true });
   for (const f of ["package.json", "package-lock.json"])
@@ -105,6 +107,7 @@ if (mode === "deps") {
     const page = await vite.ssrLoadModule("/src/pages/TemplatesPage.test.tsx");
     await page.testTemplatesPage(assert, renderer.create, renderer.act);
     await page.testNodeTemplatePage(assert, renderer.create, renderer.act);
+    await page.testNodeTemplateReplacementPage(assert, renderer.create, renderer.act);
     console.log(
       "REST lossless/schema/error and Templates late-response/public-controls: PASS",
     );
@@ -116,7 +119,7 @@ if (mode === "deps") {
 } else if (mode === "build") {
   const link = resolve(repo, "web/node_modules");
   assert.equal(await realpath(link), resolve(deps, "web/node_modules"));
-  const bin = resolve(privateRoot, "build-bin");
+  const bin = resolve(taskRoot, "build-bin");
   await mkdir(bin, { recursive: true });
   const npmCLI = await realpath("/usr/local/bin/npm");
   await writeFile(
@@ -132,18 +135,18 @@ if (mode === "deps") {
     env: {
       ...process.env,
       PATH: bin + ":/usr/local/go/bin:" + process.env.PATH,
-      npm_config_cache: resolve(privateRoot, "npm-cache"),
+      npm_config_cache: resolve(taskRoot, "npm-cache"),
     },
   });
   // The original build script runs unchanged; only its dependency install prefix is private.
   assert.equal(await realpath(link), resolve(deps, "web/node_modules"));
-} else if (mode === "proof") {
+} else if (mode === "proof" || mode === "replace-proof") {
   await proof();
 } else
   throw new Error(
-    "usage: run.mjs deps|test|build|proof --input private.json --run-dir private/new-run --db private/new.db --key private/new-key --port new-port [--binary normal-build] [--chrome executable]",
+    "usage: run.mjs deps|test|build|proof|replace-proof --input private.json --run-dir private/new-run --db private/new.db --key private/new-key --port new-port [--binary normal-build] [--chrome executable]",
   );
-await writeFile(resolve(privateRoot,`${mode}-commands.json`),JSON.stringify({runner:process.argv,exit_code:0,executions},null,2),{mode:0o600});
+await writeFile(resolve(taskRoot,`${mode}-commands.json`),JSON.stringify({runner:process.argv,exit_code:0,executions},null,2),{mode:0o600});
 async function proof() {
   const inputPath = privatePath(opts.input),
     run = privatePath(opts["run-dir"]),
@@ -169,7 +172,7 @@ async function proof() {
     "-key",
     key,
   ];
-  await command(go, [...prepareArgs, "-output", resolve(run, "expected.json")]);
+  await command(go, [...prepareArgs, ...(mode === "replace-proof" ? ["-mode", "replace-prepare"] : []), "-output", resolve(run, "expected.json")]);
   const { parse, stringify } = await import(
     pathToFileURL(
       resolve(deps, "web/node_modules/lossless-json/lib/esm/index.js"),
@@ -196,6 +199,7 @@ async function proof() {
   const base = `http://127.0.0.1:${port}`;
   let controller,
     browser,
+    browserRecord,
     page,
     before,
     stageNumber = 0;
@@ -297,6 +301,13 @@ async function proof() {
       headless: true,
       args: ["--no-sandbox"],
     });
+    const cdp = await browser.newBrowserCDPSession();
+    const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
+    await cdp.detach();
+    const browserProcess = processInfo.find(process => process.type === "browser");
+    assert.ok(browserProcess, "actual browser PID required");
+    browserRecord = {exe: chrome, kind: "browser", pid: browserProcess.id, headless: true, args: ["--no-sandbox"], closed: false};
+    executions.push(browserRecord);
     page = await browser.newPage();
     page.setDefaultTimeout(20000);
     page.on("response", async (response) => {
@@ -323,6 +334,10 @@ async function proof() {
   async function stop() {
     if (browser) {
       await browser.close();
+      browserRecord.closed = true;
+      const fs = await import("node:fs");
+      browserRecord.pid_present_after_close = fs.existsSync(`/proc/${browserRecord.pid}`);
+      assert.equal(browserRecord.pid_present_after_close, false, "browser exited");
       browser = null;
     }
     if (controller) {
@@ -430,8 +445,151 @@ async function proof() {
     unchanged(a,b,['templates']);assert.deepEqual(b.templates.filter(x=>x.id!==id),a.templates.filter(x=>x.id!==id));
     assert.deepEqual(b.templates.filter(x=>x.id.startsWith(i.fixture_id+'-legacy-')),oracle.legacy);
   }
+  function verifyCompiled(compiled,want) {
+    const final=typeof compiled.config==='string'?parse(compiled.config):compiled.config;assert.ok(final);
+    for(const [kind,tag,portValue] of [['vless',want.inbounds[0].tag,Number(String(want.inbounds[0].port))],['hysteria2',want.inbounds[1].tag,Number(String(want.inbounds[1].port))]]){
+      const inbound=final.inbounds.find(x=>x.tag===tag);assert.equal(Number(String(inbound.port)),portValue);assert.equal(inbound.listen,i.listen);assert.ok(inbound.settings.clients.some(x=>kind==='vless'?x.id===i.vless_uuid:x.auth===i.hy2_auth));assert.ok(stringify(inbound).includes(i.stat_identity));
+      assert.ok(final.routing.rules.some(x=>x.inboundTag?.includes(tag)&&x.outboundTag===i.outbounds.freedom.tag));if(kind==='vless')assert.equal(inbound.streamSettings.sockopt.dialerProxy,i.outbounds.freedom.tag);
+    }
+    assert.ok(!stringify(final).includes(String(i.vless.unsaved_port)));assert.ok(stringify(compiled).includes(i.client_id));
+    for(const entry of Object.values(i.outbounds))assert.ok(final.outbounds.some(x=>x.tag===entry.tag));
+    const out=tag=>final.outbounds.find(x=>x.tag===tag);
+    assert.equal(out(i.outbounds.freedom.tag).settings.domainStrategy,'UseIPv4');
+    assert.equal(out(i.outbounds.blackhole.tag).settings.response.type,'none');
+    for(const entry of [i.outbounds.socks,i.outbounds.http]){
+      const settings=out(entry.tag).settings;
+      assert.equal(settings.address,i.listen);assert.equal(Number(String(settings.port)),i.vless.port);
+      assert.equal(settings.user,i.fixture_id+'-username');assert.equal(settings.pass,i.hy2_auth);
+    }
+    assert.equal(Number(String(out(i.outbounds.hysteria2.tag).settings.version)),2);
+    assert.equal(out(i.outbounds.hysteria2.tag).settings.address,i.listen);
+    assert.equal(Number(String(out(i.outbounds.hysteria2.tag).settings.port)),i.hysteria2.port);
+    assert.equal(out(i.outbounds.hysteria2.tag).streamSettings.hysteriaSettings.auth,i.hy2_auth);
+    assert.equal(out(i.outbounds.hysteria2.tag).streamSettings.tlsSettings.serverName,'fixture.test');
+    assert.equal(out(i.outbounds.wireguard.tag).settings.secretKey,want.outbounds[5].wireguard.private_key);
+    assert.deepEqual(out(i.outbounds.wireguard.tag).settings.address,want.outbounds[5].wireguard.addresses);
+    assert.equal(out(i.outbounds.wireguard.tag).settings.peers[0].preSharedKey,i.hy2_auth);
+    assert.equal(out(i.outbounds.wireguard.tag).settings.peers[0].endpoint,want.outbounds[5].wireguard.peers[0].endpoint);
+    assert.equal(out(i.outbounds.wireguard.tag).settings.reserved,want.outbounds[5].wireguard.reserved);
+    assert.equal(compiled.node_id,i.target_v1_id);assert.equal(compiled.core_type,'xray');assert.equal(compiled.target_version,'26.7.28');assert.equal(compiled.api_address,i.target_v1_api_address);
+    assert.deepEqual(compiled.client_identities,[{ClientID:i.client_id,CoreEmail:i.stat_identity}]);
+    for(const entry of [i.vless,i.hysteria2]){
+      assert.deepEqual(compiled.inbound_bindings.find(x=>x.InboundID===entry.id).ClientIDs,[i.client_id]);
+      assert.equal(compiled.trace.inbound[entry.id].length,1);
+    }
+    for(const entry of Object.values(i.outbounds)){
+      assert.equal(compiled.outbound_identities.find(x=>x.OutboundID===entry.id).Tag,entry.tag);
+      assert.equal(compiled.trace.outbound[entry.id].length,1);
+    }
+    assert.equal(compiled.trace.client[i.client_id].length,2);assert.deepEqual(compiled.trace.node[i.target_v1_id],['']);assert.equal(compiled.validation.valid,true);
+    assert.deepEqual(want.outbounds.find(x=>x.id===i.outbounds.socks.id).sockopt.dialerProxy,i.outbounds.freedom.tag,'stored SOCKS dialer preserved');
+    assert.ok(stringify(final).includes(i.target_v1_api_address.split(':').at(-1)));assert.equal(final.log.loglevel,'warning');assert.equal(String(final.log.witness),'18446744073709551615');
+  }
+
+  async function replacement() {
+    before=await stage('prepared');
+    assert.equal(Object.keys(before).filter(x=>x!=='schema').length,15);
+    const expected=parse(await readFile(resolve(run,'expected.json'),'utf8'));
+    assert.deepEqual(document(before,i.source_id),expected.source);
+    for(const id of [i.target_v1_id,i.retry_target_id]) {
+      assert.deepEqual(document(before,id),expected.old);
+      assert.ok(row(before,id).last_applied_revision);
+      assert.ok(before.node_revisions.some(x=>x.revision_id===row(before,id).last_applied_revision));
+      assert.equal(before.node_client_bindings.filter(x=>x.node_id===id).length,0);
+      for(const group of ['inbounds','outbounds','core','raw_patch'])assert.notDeepEqual(expected.old[group],expected.source[group]);
+    }
+    for(const table of ['clients','node_client_bindings','node_revisions','tasks','node_quota_policies','client_quota_policies','client_contribution_watermarks','client_traffic_usage','node_snapshots'])assert.ok(before[table].length>0,table+' nonzero');
+    assert.equal(before.node_quota_policies.find(x=>x.node_id===i.source_id).mode,'outbound_only');
+    assert.equal(before.node_quota_policies.find(x=>x.node_id===i.target_v1_id).mode,'sum_in_out');
+    oracle={input:i,source:clone(expected.source),old:clone(expected.old),v1:wantTarget(expected.source,i.target_v1_api_address),edited:null,schema:before.schema};
+    await writeFile(resolve(run,'oracle.json'),stringify(oracle,null,2),{mode:0o600});
+    await start();let next=await stage('started');unchanged(before,next);before=next;
+    // Create through normal Templates using saved source; an earlier local edit stays local.
+    await basicOpen(i.source_id,i.vless.id);await localEdit(i.vless.tag,i.vless.unsaved_port);
+    next=await stage('source-unsaved');unchanged(before,next);before=next;
+    await templatesPage();await chooseSource();await page.getByLabel('Template name',{exact:true}).fill(i.template_name);
+    const path='/api/v1/templates';
+    const created=(await action('Create template from saved source',path)).data;safe(created,oracle.source,i.template_name,1);
+    next=await stage('template-created');unchanged(before,next,['templates']);assert.equal(next.templates.length,before.templates.length+1);assert.deepEqual(snapshot(next,created.id).document,oracle.source);before=next;
+    const endpoint=path+'/'+created.id+'/instantiate';
+    await chooseTarget(i.target_v1_id,i.target_v1_api_address);
+    await page.getByLabel('Node template action',{exact:true}).selectOption('replace');
+    await page.getByRole('button',{name:'Review complete replacement',exact:true}).click();
+    const dialog=page.getByRole('dialog',{name:'Replace complete saved configuration'});
+    await dialog.waitFor();const confirmation=await dialog.textContent();
+    for(const text of [created.id,i.target_v1_id,String(row(before,i.target_v1_id).draft_version),'Inbounds','Outbounds','Core','RawPatch'])assert.ok(confirmation.includes(text));
+    controls.push({action:'replacement-review',text:confirmation});
+    next=await stage('confirmation-no-write');unchanged(before,next);before=next;
+    await page.getByRole('button',{name:'Cancel replacement',exact:true}).click();
+    next=await stage('cancel-no-write');unchanged(before,next);before=next;
+    assert.equal(commands.filter(x=>x.path===endpoint&&x.method==='POST').length,0);
+    await page.getByRole('button',{name:'Review complete replacement',exact:true}).click();
+    const first=(await action('Confirm complete replacement and save',endpoint)).data;
+    assert.deepEqual(Object.keys(first).sort(),['type','template_id','template_version','draft'].sort());assert.equal(first.type,'node');assert.equal(String(first.template_version),'1');
+    next=await stage('complete-replacement');savedChange(before,next,i.target_v1_id,oracle.v1);assert.deepEqual(first.draft.document,oracle.v1);before=next;
+    assert.equal(commands.filter(x=>x.path===endpoint&&x.method==='POST').length,1);
+    assert.ok((await page.locator('[role="status"]').allTextContents()).join(' ').includes(i.target_v1_id));
+    // Source Save and explicit template v2 update leave the saved target independent.
+    await basicOpen(i.source_id,i.vless.id);await localEdit(i.vless.edited_tag,i.vless.edited_port);
+    const sourceV2=clone(oracle.source);sourceV2.inbounds[0].tag=i.vless.edited_tag;sourceV2.inbounds[0].port=parse(String(i.vless.edited_port));
+    await saveNode(i.source_id);next=await stage('source-saved-later');savedChange(before,next,i.source_id,sourceV2);assert.deepEqual(snapshot(next,created.id).document,oracle.source);before=next;
+    await templatesPage();await selectCurrent(created.id);await chooseSource();await page.getByLabel('Template name',{exact:true}).fill(i.template_name_v2);
+    const updated=(await action('Update current version from saved source',path+'/'+created.id,'PATCH')).data;safe(updated,sourceV2,i.template_name_v2,2);
+    next=await stage('template-v2');unchanged(before,next,['templates']);assert.deepEqual(snapshot(next,created.id).document,sourceV2);assert.deepEqual(document(next,i.target_v1_id),oracle.v1);before=next;
+    // Both P0 basic controls Submit local, then independently Save.
+    oracle.edited=clone(oracle.v1);
+    for(const [n,entry] of [i.vless,i.hysteria2].entries()) {
+      await basicOpen(i.target_v1_id,entry.id);await localEdit(entry.edited_tag,entry.edited_port);
+      next=await stage('target-local-'+n);unchanged(before,next);before=next;
+      oracle.edited.inbounds[n].tag=entry.edited_tag;oracle.edited.inbounds[n].port=parse(String(entry.edited_port));
+      await saveNode(i.target_v1_id);next=await stage('target-saved-'+n);savedChange(before,next,i.target_v1_id,oracle.edited);before=next;
+    }
+    oracle.source_v2=sourceV2;
+    await writeFile(resolve(run,'oracle.json'),stringify(oracle,null,2),{mode:0o600});
+    await page.goto(base+'/clients');await page.getByLabel('Exact Client ID',{exact:true}).fill(i.client_id);await action('Read identity',`/api/v1/clients/${i.client_id}`,'GET');
+    await page.getByLabel('Saved Node',{exact:true}).selectOption(i.target_v1_id);
+    for(const id of [i.vless.id,i.hysteria2.id]){await page.getByLabel(`Inbound ${id}`,{exact:true}).waitFor();await page.getByLabel(`Inbound ${id}`,{exact:true}).check();}
+    await page.getByLabel('Binding enabled',{exact:true}).selectOption('true');
+    await action('Save Binding',`/api/v1/clients/${i.client_id}/assign`);
+    next=await stage('explicit-clients-binding');unchanged(before,next,['node_client_bindings']);
+    const binding=next.node_client_bindings.find(x=>x.node_id===i.target_v1_id&&x.client_id===i.client_id);assert.deepEqual(parse(binding.inbound_ids),[i.vless.id,i.hysteria2.id]);assert.equal(String(binding.enabled),'1');
+    assert.deepEqual(next.node_client_bindings.filter(x=>x!==binding),before.node_client_bindings);before=next;
+    await stop();next=await stage('shutdown');unchanged(before,next);before=next;
+    await start();next=await stage('reopened');unchanged(before,next);before=next;
+    for(const entry of [i.vless,i.hysteria2]) {
+      await basicOpen(i.target_v1_id,entry.id);assert.equal(await page.getByLabel('Inbound tag',{exact:true}).inputValue(),entry.edited_tag);assert.equal(await page.getByLabel('Inbound port',{exact:true}).inputValue(),String(entry.edited_port));
+      controls.push({action:'fresh-controller-browser-read',id:entry.id,tag:entry.edited_tag,port:entry.edited_port});
+      await page.getByRole('button',{name:'Cancel basic edit',exact:true}).click();
+    }
+    await basicOpen(i.target_v1_id,i.vless.id);await localEdit(i.vless.edited_tag,i.vless.unsaved_port);
+    next=await stage('reopened-local-unsaved');unchanged(before,next);before=next;
+    const compiled=(await action('Compile saved Draft',`/api/v1/nodes/${i.target_v1_id}/draft/compile`)).data;
+    await writeFile(resolve(run,'compiled.json'),stringify(compiled,null,2),{mode:0o600});verifyCompiled(compiled,oracle.edited);
+    next=await stage('compile-readonly');unchanged(before,next);before=next;
+    for(const [label,target,selector,status,code] of [['old-configured',i.retry_target_id,false,409,'CONFLICT'],['disabled-empty-binding',i.binding_target_id,true,409,'CONFLICT'],['now-bound',i.target_v1_id,true,409,'CONFLICT'],['missing',i.missing_target_id,true,404,'NOT_FOUND']]) {
+      const rejected=await api(endpoint,'POST',{type:'node',target_node_id:target,api_address:i.retry_api_address,...(selector?{replace_document:true}:{})},status);assert.equal(rejected.error.code,code);
+      next=await stage(label+'-zero-write');unchanged(before,next);before=next;
+    }
+    await templatesPage();await selectCurrent(created.id);await chooseTarget(i.retry_target_id,i.retry_api_address);await page.getByLabel('Node template action',{exact:true}).selectOption('replace');
+    await command(go,[...prepareArgs,'-mode','replace-fail-on']);before=await stage('postwrite-trigger-baseline');
+    await page.getByRole('button',{name:'Review complete replacement',exact:true}).click();
+    const failed=await action('Confirm complete replacement and save',endpoint,'POST',500);
+    assert.equal(failed.error.code,'INTERNAL_ERROR');assert.ok(!('data'in failed));assert.ok(!stringify(failed).includes('postwrite_cause'));assert.equal(await page.getByLabel('Template target APIAddress',{exact:true}).inputValue(),i.retry_api_address);assert.ok((await page.locator('[role="alert"]').allTextContents()).join(' ').includes(failed.request_id));
+    next=await stage('postwrite-sql-failed');unchanged(before,next);before=next;
+    const fs=await import('node:fs'),log=resolve(run,'sql-cause.log'),fd=fs.openSync(log,'w',0o600);
+    try {await command(go,['test','./internal/controller/app','-run','^TestNodeTemplateReplacementPostWriteSQLCauseAndRetry$','-count=1','-v'],{stdio:['ignore',fd,fd]});}finally{fs.closeSync(fd);}
+    assert.ok((await readFile(log,'utf8')).includes('replace_node_template_postwrite_cause'));
+    await command(go,[...prepareArgs,'-mode','fail-off']);next=await stage('trigger-removed');unchanged(before,next,['schema']);assert.deepEqual(next.schema,before.schema.filter(x=>x.name!=='fail_node_template_proof'));before=next;
+    await page.getByRole('button',{name:'Review complete replacement',exact:true}).click();
+    const retry=(await action('Confirm complete replacement and save',endpoint)).data;assert.equal(String(retry.template_version),'2');
+    next=await stage('explicit-retry');savedChange(before,next,i.retry_target_id,wantTarget(sourceV2,i.retry_api_address));before=next;
+    await stop();next=await stage('final-shutdown');unchanged(before,next);
+    await writeFile(resolve(run,'proof.json'),stringify({result:'PASS',mode:'replace-proof',stages:stageNumber,template_id:created.id,failed_request_id:failed.request_id,db,key,binary,binary_sha256:createHash('sha256').update(await readFile(binary)).digest('hex'),limitations:['Central save/Compile are separate from running state.','Original polling stays enabled; this fixture SSH_AUTH failure does not guarantee production polling cannot independently write.','Original Profile/renderer/HY2Auth limits unchanged.']},null,2),{mode:0o600});
+    console.log('normal Templates confirm/cancel, full replacement/preservation, original two-P0 Save/Clients/fresh-process Compile, postwrite SQL rollback/retry: PASS');
+  }
   let oracle;
   try {
+    if (mode === 'replace-proof') { await replacement(); return; }
     before=await stage('prepared');assert.equal(Object.keys(before).filter(x=>x!=='schema').length,15);
     const expected=parse(await readFile(resolve(run,'expected.json'),'utf8'));
     assert.deepEqual(document(before,i.source_id),expected.source,'independent typed fixture vs saved source');
@@ -488,44 +646,7 @@ async function proof() {
     await basicOpen(i.target_v1_id,i.vless.id);assert.equal(await page.getByLabel('Inbound tag',{exact:true}).inputValue(),i.vless.edited_tag);assert.equal(await page.getByLabel('Inbound port',{exact:true}).inputValue(),String(i.vless.edited_port));
     controls.push({action:'new-controller-browser-saved-read',tag:i.vless.edited_tag,port:i.vless.edited_port});await page.getByRole('button',{name:'Cancel basic edit',exact:true}).click();
     const compiled=(await action('Compile saved Draft',`/api/v1/nodes/${i.target_v1_id}/draft/compile`)).data;await writeFile(resolve(run,'compiled.json'),stringify(compiled,null,2),{mode:0o600});
-    const final=typeof compiled.config==='string'?parse(compiled.config):compiled.config;assert.ok(final);
-    for(const [kind,tag,portValue] of [['vless',i.vless.edited_tag,i.vless.edited_port],['hysteria2',i.hysteria2.tag,i.hysteria2.port]]){
-      const inbound=final.inbounds.find(x=>x.tag===tag);assert.equal(Number(String(inbound.port)),portValue);assert.equal(inbound.listen,i.listen);assert.ok(inbound.settings.clients.some(x=>kind==='vless'?x.id===i.vless_uuid:x.auth===i.hy2_auth));assert.ok(stringify(inbound).includes(i.stat_identity));
-      assert.ok(final.routing.rules.some(x=>x.inboundTag?.includes(tag)&&x.outboundTag===i.outbounds.freedom.tag));if(kind==='vless')assert.equal(inbound.streamSettings.sockopt.dialerProxy,i.outbounds.freedom.tag);
-    }
-    assert.ok(!stringify(final).includes(String(i.vless.unsaved_port)));assert.ok(stringify(compiled).includes(i.client_id));
-    for(const entry of Object.values(i.outbounds))assert.ok(final.outbounds.some(x=>x.tag===entry.tag));
-    const out=tag=>final.outbounds.find(x=>x.tag===tag);
-    assert.equal(out(i.outbounds.freedom.tag).settings.domainStrategy,'UseIPv4');
-    assert.equal(out(i.outbounds.blackhole.tag).settings.response.type,'none');
-    for(const entry of [i.outbounds.socks,i.outbounds.http]){
-      const settings=out(entry.tag).settings;
-      assert.equal(settings.address,i.listen);assert.equal(Number(String(settings.port)),i.vless.port);
-      assert.equal(settings.user,i.fixture_id+'-username');assert.equal(settings.pass,i.hy2_auth);
-    }
-    assert.equal(Number(String(out(i.outbounds.hysteria2.tag).settings.version)),2);
-    assert.equal(out(i.outbounds.hysteria2.tag).settings.address,i.listen);
-    assert.equal(Number(String(out(i.outbounds.hysteria2.tag).settings.port)),i.hysteria2.port);
-    assert.equal(out(i.outbounds.hysteria2.tag).streamSettings.hysteriaSettings.auth,i.hy2_auth);
-    assert.equal(out(i.outbounds.hysteria2.tag).streamSettings.tlsSettings.serverName,'fixture.test');
-    assert.equal(out(i.outbounds.wireguard.tag).settings.secretKey,oracle.edited.outbounds[5].wireguard.private_key);
-    assert.deepEqual(out(i.outbounds.wireguard.tag).settings.address,oracle.edited.outbounds[5].wireguard.addresses);
-    assert.equal(out(i.outbounds.wireguard.tag).settings.peers[0].preSharedKey,i.hy2_auth);
-    assert.equal(out(i.outbounds.wireguard.tag).settings.peers[0].endpoint,oracle.edited.outbounds[5].wireguard.peers[0].endpoint);
-    assert.equal(out(i.outbounds.wireguard.tag).settings.reserved,oracle.edited.outbounds[5].wireguard.reserved);
-    assert.equal(compiled.node_id,i.target_v1_id);assert.equal(compiled.core_type,'xray');assert.equal(compiled.target_version,'26.7.28');assert.equal(compiled.api_address,i.target_v1_api_address);
-    assert.deepEqual(compiled.client_identities,[{ClientID:i.client_id,CoreEmail:i.stat_identity}]);
-    for(const entry of [i.vless,i.hysteria2]){
-      assert.deepEqual(compiled.inbound_bindings.find(x=>x.InboundID===entry.id).ClientIDs,[i.client_id]);
-      assert.equal(compiled.trace.inbound[entry.id].length,1);
-    }
-    for(const entry of Object.values(i.outbounds)){
-      assert.equal(compiled.outbound_identities.find(x=>x.OutboundID===entry.id).Tag,entry.tag);
-      assert.equal(compiled.trace.outbound[entry.id].length,1);
-    }
-    assert.equal(compiled.trace.client[i.client_id].length,2);assert.deepEqual(compiled.trace.node[i.target_v1_id],['']);assert.equal(compiled.validation.valid,true);
-    assert.deepEqual(document(before,i.target_v1_id).outbounds.find(x=>x.id===i.outbounds.socks.id).sockopt.dialerProxy,i.outbounds.freedom.tag,'stored SOCKS dialer preserved');
-    assert.ok(stringify(final).includes(i.target_v1_api_address.split(':').at(-1)));assert.equal(final.log.loglevel,'warning');assert.equal(String(final.log.witness),'18446744073709551615');
+    verifyCompiled(compiled,oracle.edited);
     next=await stage('compiled-readonly');unchanged(before,next);before=next;
     await templatesPage();await selectCurrent(created.id);await chooseSource();await page.getByLabel('Template name',{exact:true}).fill(i.template_name_v2);
     const again=(await action('Update current version from saved source',path+'/'+created.id,'PATCH')).data;assert.equal(String(again.version),'3');next=await stage('updated-after-binding');templateChange(before,next,created.id);before=next;

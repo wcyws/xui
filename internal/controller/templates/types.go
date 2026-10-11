@@ -104,6 +104,7 @@ type InstantiateInput struct {
 	TargetNodeID, Tag, DependencyOutboundID, DialerProxyOutboundID, Type, DefaultOutboundID string
 	APIAddress                                                                              string
 	Port                                                                                    int
+	ReplaceDocument                                                                         bool
 }
 type InstantiateResult struct {
 	Type            string       `json:"type,omitempty"`

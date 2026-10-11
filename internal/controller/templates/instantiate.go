@@ -20,7 +20,7 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 		if input.APIAddress == "" || input.Tag != "" || input.Port != 0 || input.DefaultOutboundID != "" || input.DependencyOutboundID != "" || input.DialerProxyOutboundID != "" {
 			return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 		}
-	} else if input.Tag == "" || input.APIAddress != "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
+	} else if input.ReplaceDocument || input.Tag == "" || input.APIAddress != "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
 		return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 	}
 	if err := s.available(); err != nil {
