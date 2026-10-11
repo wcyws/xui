@@ -107,14 +107,14 @@ PM17持久Document保存typed配置、引用及显式Core元数据；PM04独立�
 
 Web 表单只有一条保存/生成路径：C29-F04 当前 texts → C29-F05/F06/F07 明确局部编辑 → 原 editGroup/formsEditKey → Save/PATCH typed Document → 同库 CompileFrozen → BuildNodeIR → PM06 renderer/Compiler。编辑保留未改字段、presence 和精确数值；local 文本保真、typed 保存规范化及 renderer 省略/方向过滤是三个边界。Submit 只改 local，Save 才持久，Compile 只读保存内容，应用由显式 Push 完成。Web 不自拼最终 JSON，不保存第二份身份；输入/目标/pending/API 变化沿现失效机制隔离旧结果。
 
-表单、创建、同节点复制的当前范围及完整任务入口见 [STATUS 编辑范围](STATUS.md#配置工作区已经接通的编辑范围)。它们复用上述链，不逐个复制验收流水。关键依赖和方向：
+表单、创建、同节点复制与显式本地删除的当前范围及完整任务入口见 [STATUS 编辑范围](STATUS.md#配置工作区已经接通的编辑范围)。它们复用上述链，不逐个复制验收流水。关键依赖和方向：
 
 - VLESS/HY2 入站身份由 PM04 Client/Binding 投影进 `settings.clients`；VLESS decryption/flow 为协议参数。入站复制只复制配置，需显式关联已有身份；跨节点 saved Copy 的 Binding 原子性按上方 PM15 合同。
 - XHTTP 可选字段与唯一同级 XMUX 经 C14/Compiler 输出；客户端专属字段入站仅保存/输出。WS/gRPC 经各自 renderer，非正 timeout/负 window 只在输出归零。HY2 masquerade 仅入站；共享 Auth 仅出站 transport 输出，timeout 0 输出 60。
 - TLS/REALITY 经原 SideInbound/SideOutbound 过滤。入站 REALITY 前四服务端字段输出，后五仅保存；配对/ShortID 附属 POST 只返回生成值到表单，未 Save 不持久。AllowInsecure 的 pinned 版本错误取 PRODUCT；证书文件提供方不由表单代替。
 - Sockopt 在 typed 配置同级，经 C16-F03 生成 streamSettings.sockopt；出站仅 VLESS/HY2 消费。FinalMask 经 C16-F06/F05；Mux 经 C16-F09 输出顶层，与 XMUX 分开。精确字段及平台/网络证明边界取原任务。
 - 出站 typed carriers → PM05 七协议 builder → C17-F03；VLESS 保内部 service_uuid/RAW+REALITY，不开放普通用户 UUID。Freedom final_rules 留原 JSON；WG Interface/Workers 仅保存。dependency 只作 graph/fingerprint；C17-F04 按明确 default_outbound_id 查真实 tag，改名/复制不自动重写路由。
-- 本地创建/同节点复制只进入原 typed 文本和保存链；保源与其他对象，新的 node-scoped ID/tag 与明确引用按任务生成。完整 Template/跨节点 Copy 不由本地复制推定；跨节点事务路径只见上方两段。
+- 本地创建/同节点复制只进入原 typed 文本和保存链；保源与其他对象，新的 node-scoped ID/tag 与明确引用按任务生成。[#1999显式本地删除](../pm/PM16/workers/outbound-delete-form.md#pm-独立验收与交付)已接同一链的六普通协议 consumer并经PM独立正常保存/重开/完整Compile亲验：明确单对象/最终确认，存活 default/dependency 精确ID与in/out同级dialer精确tag阻止并定位，只减该对象、保完整幸存配置/顺序/三文本；复用原shared key/pending/no-op/两guard，原Save才持久、未Save Compile仍旧。所选自引用随对象删除，opaque不解释；隐式default可能变化、不补Freedom或自动清引用。C13-F03未接Go service状态保持，无新调用边；完整 Template/跨节点 Copy 不由本地操作推定，跨节点事务路径只见上方两段。
 
 PM04 的显式身份创建/按 ID 读取/四字段身份更新/全局删除与完整 Binding assign 已由同库 Controller 装配及 `/clients` 消费；Binding 只经自身 repository 保存节点/入站关联与明确 Enabled，不调用 Draft patch，不隐式创建 B 策略。网页重读中心状态，用户进入原 Xray 工作区显式重新编译；保存、编译和实际 Push 各自独立。
 

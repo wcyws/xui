@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import React from 'react';
+import { act, create } from 'react-test-renderer';
+import { parse, stringify } from 'lossless-json';
+import { createServer } from 'vite';
+const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),server:{middlewareMode:true},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
+let renderer;
+try {
+  const {OutboundDeleteEditor}=await vite.ssrLoadModule('/src/features/xray/OutboundDeleteEditor.tsx');
+  const protocols=['freedom','blackhole','socks','http','hysteria2','wireguard'];
+  const rows=parse(`[${protocols.map((protocol,i)=>`{"id":"id-${i}","tag":"tag-${i}","protocol":"${protocol}","${protocol}":{"secret":"hidden","large":18446744073709551615,"decimal":1.20e+30,"nil":null},"dependency_outbound_id":null,"sockopt":null,"unknown":9007199254740993123,"inactive":false}`).join(',')},{"id":"internal","tag":"internal","protocol":"vless","vless":{"service_uuid":"private"}},{"id":"opaque","tag":"opaque","protocol":"unknown"}]`);
+  const text=stringify(rows,null,2),submissions=[];
+  let props={nodeId:'node / actual',inboundsText:'[{}]',outboundsText:text,disabled:false,onSubmit:value=>submissions.push(value)};
+  await act(async()=>{renderer=create(React.createElement(OutboundDeleteEditor,props));});
+  const control=()=>renderer.root.find(e=>e.type==='select'&&e.props['aria-label']==='Local outbound delete target');
+  const button=label=>renderer.root.findAllByType('button').find(e=>e.children.join('')===label);
+  const click=async label=>act(async()=>button(label).props.onClick());
+  const select=async i=>act(async()=>control().props.onChange({target:{value:String(i)}}));
+  const update=async patch=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(OutboundDeleteEditor,props)));};
+  const alerts=()=>JSON.stringify(renderer.toJSON());
+  const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
+  for(let i=0;i<6;i++) {
+    await click('Delete outbound');assert.equal(control().props.value,'');assert.equal(control().findAllByType('option').length,7);
+    assert.equal(button('Review outbound deletion').props.disabled,true);await select(i);
+    const n=submissions.length;await click('Review outbound deletion');
+    const markup=JSON.stringify(renderer.toJSON());assert.ok(markup.includes(props.nodeId));assert.ok(markup.includes(rows[i].id));assert.ok(markup.includes(rows[i].tag));
+    assert.ok(!markup.includes('hidden')&&!markup.includes('private')&&!markup.includes('service_uuid'));
+    await click('Cancel outbound deletion');assert.equal(submissions.length,n);assert.equal(props.outboundsText,text);
+    await click('Delete outbound');await select(i);assert.equal(submissions.length,n);await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+    assert.equal(submissions.length,n+1);assert.deepEqual(parse(submissions.at(-1)),rows.filter((_,j)=>j!==i));
+    for(const token of ['18446744073709551615','1.20e+30','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));assert.equal(dialogs().length,0);
+  }
+  const target={id:' id ',tag:' tag ',protocol:'http',http:null,dependency_outbound_id:17,sockopt:42};
+  const survivor={id:'keep',tag:'keep',protocol:'vless',opaque:{default_outbound_id:target.id},vless:{sockopt:{dialerProxy:target.tag}}};
+  const blocked=async(ins,outs,paths)=>{
+    await update({inboundsText:stringify(ins),outboundsText:stringify(outs)});await click('Delete outbound');await select(0);
+    assert.equal(button('Review outbound deletion').props.disabled,true);for(const path of paths)assert.ok(alerts().includes(path),path);
+    await click('Cancel outbound deletion');
+  };
+  await blocked([{default_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],[target,{...survivor,dependency_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],['inbounds[0].default_outbound_id','inbounds[0].sockopt.dialerProxy','outbounds[1].dependency_outbound_id','outbounds[1].sockopt.dialerProxy']);
+  for(const value of [undefined,null,'']) {
+    await update({inboundsText:stringify([{default_outbound_id:value,sockopt:{dialerProxy:value},port:'unvalidated',protocol:17}]),outboundsText:stringify([target,{...survivor,dependency_outbound_id:value,sockopt:{dialerProxy:value}}])});
+    await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+  }
+  // ID and tag have separate exact namespaces; whitespace is never normalized.
+  await update({inboundsText:stringify([{default_outbound_id:target.tag,sockopt:{dialerProxy:target.id}}]),outboundsText:stringify([target,{...survivor,dependency_outbound_id:'id',sockopt:{dialerProxy:'tag'}}])});
+  await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+  for(const value of [false,7,[],{}]) {
+    await blocked([{default_outbound_id:value}],[target,survivor],['inbounds[0].default_outbound_id']);
+    await blocked([{}],[target,{...survivor,dependency_outbound_id:value}],['outbounds[1].dependency_outbound_id']);
+    await blocked([{sockopt:{dialerProxy:value}}],[target,survivor],['inbounds[0].sockopt.dialerProxy']);
+    await blocked([{}],[target,{...survivor,sockopt:{dialerProxy:value}}],['outbounds[1].sockopt.dialerProxy']);
+  }
+  for(const value of [false,7,[], 'text']) {
+    await blocked([{sockopt:value}],[target,survivor],['inbounds[0].sockopt']);
+    await blocked([{}],[target,{...survivor,sockopt:value}],['outbounds[1].sockopt']);
+  }
+  for(const field of ['id','tag']) {
+    await blocked([{}],[{...target,[field]:''},survivor],[`outbounds[0].${field}`]);
+    await blocked([{}],[target,{...survivor,[field]:target[field]}],[`outbounds[0].${field}`,`outbounds[1].${field}`]);
+  }
+  await update({inboundsText:'[{}]',outboundsText:stringify([target,survivor,survivor])});await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Cancel outbound deletion');
+  for(const inboundsText of ['{','null','{}','[null]','[[]]','[1]']) {await update({inboundsText});assert.equal(button('Delete outbound').props.disabled,true);}
+  for(const outboundsText of ['{','null','{}','[null]','[[]]','[{}]','[{"id":"x","tag":7,"protocol":"http"}]','[]',stringify([survivor])]) {await update({inboundsText:'[]',outboundsText});assert.equal(button('Delete outbound').props.disabled,true);}
+  for(const patch of [{nodeId:'new'},{inboundsText:'[] '},{outboundsText:text+' '},{disabled:true}]) {
+    await update({nodeId:'node',inboundsText:'[]',outboundsText:text,disabled:false});await click('Delete outbound');await select(0);await click('Review outbound deletion');await update(patch);assert.equal(dialogs().length,0);
+  }
+  console.log('Outbound deletion: PASS (six candidates, explicit single object/final confirmation/Cancel, complete lossless survivors, all exact reference locations, minimal shapes and lifetime)');
+} finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}
