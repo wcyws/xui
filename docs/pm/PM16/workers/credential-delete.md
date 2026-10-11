@@ -111,6 +111,36 @@ python3 .local/credential-delete/source/run.py \
 
 ## Worker 交付记录
 
+### PM未accepted返修后的最终版本 v2
+
+2026-10-11，原指令 `pm16-2007-proof-complete-v1` 和 `pm16-2007-clone-refresh-preservation` 已handled（1135/1136）。最新固定产品 `f971a1fa3f5fca9a0c8a991f58cfabd359547ad5` 在原 `f0efa1f6` 上补4条已有授权路径：同API Clone凭据refresh只先禁消费/失效迟到quota-save，fresh list仍含explicit credential则保确认、既有saved receipt/error和其它输入；已删ID才清无效选择/确认/result。原API换源/手改invalidate保持。新增NodeClone及NodesPage删除refresh fixture核幸存确认/回执、pending/failed禁Save、late quota/save不写新状态、错误保留与已删目标不可Save。累计16/17 tracked路径，仍无Go/common/schema/依赖或其它Worker，冻结非Worker正文未改。
+
+NodesPage新增真实typed `SSHTrustRequired`（经现 `sshTrustChallenge`校验）交互：旧endpoint `old-trust.example:2227`、version `9007199254741099`、新candidate `new-trust.example:2228`/`SHA256:delete-candidate` 在取消删除、原500失败、显式safe-list重读、无关成功删除及再重读后，原信任确认组件/candidate/管理安装输入/原Task-node与独立A值保持，confirm仍可用且零隐式confirm；最后用户明确确认调用恰原nodeID/expected_version/observed三字段。管理fixture仅交互，不宣称真实SSH/Core。
+
+保留原 `source/`、两次fixed proof及全部失败raw原bytes，最新可运行源为 [source-v2/README.md](../../../../.local/credential-delete/source-v2/README.md)，同样支持原六必需参数，PM复制/阅读本版源后使用自己的预先4文件亲验。新browser精确构造预定trigger sqlite_master四字段entry，断言installed完整schema恰等于原每条entry/SQL字符串加唯一 `credential_delete_abort AFTER DELETE ... RAISE(ABORT,'credential proof delete abort')`；不以length代证明。后续failure与完整installed比较、remove与完整seeded比较仍执行。README修正为重开列出两幸存ID、只显式选择private_key幸存项于三selector，空替换秘密核回读，不再过称逐项选择两幸存。预先input/expected/oracle/key hash与首次相同；本人未运行/改PM预固定bytes。
+
+准确命令（本人assigned cwd；本次新run-root，复跑需新目录）：
+
+```sh
+python3 .local/credential-delete/source-v2/run.py \
+  --repo "$PWD" \
+  --input "$PWD/.local/credential-delete/source-v2/worker-input.json" \
+  --expected "$PWD/.local/credential-delete/source-v2/worker-expected.json" \
+  --oracle "$PWD/.local/credential-delete/source-v2/oracle.py" \
+  --key-file "$PWD/.local/credential-delete/worker.key" \
+  --run-root "$PWD/.local/credential-delete/worker-revision-v2"
+```
+
+最新 `worker-revision-v2/summary.json` 25结果/16完整snapshot/15非空表、Cancel/两无引用删除/真FK500/真AFTER DELETE abort与原确认恢复/同DB-key新Controller-browser/三个safe选择及预先输入保全均通过；initial5nonGET=3成功+2失败DELETE，reopen0mutation。所有seed/normalbuild/browser/比较进程exit0。原schema33条，只trigger安装到34，failure完全保34、移除后与seeded33逐条相同；全部50→47行只三个exact credential行消失。原polling保持，六条实际connection-refused诊断与独立写0分列；仍只normalSPA/HTTP/SQLite、安全控件与保全，历史Task/revision/applied哨兵/管理fixture和旧SSH/Core/cache证明边界不变。
+
+受影响 `node tests/NodesPage.component.test.mjs`、`node tests/NodeEdit.component.test.mjs`（含新增Clone/原REST）、`node tests/CredentialDelete.component.test.mjs` 与 `npm run typecheck` 本版均exit0，八组全量准确command/log/hash在 `focused-results-v2.json`（其余未变4组复用）。最终normalbuild通过，原Vite chunk提示。`revision-v2-attempts.md`/`nodeedit-clone-v2-attempt1.log` 保留一次fixture未resolve Promise而挂起、主动中断exit130的实际尝试，后修fixtureblock回调并成功，不改旧失败为PASS。
+
+最新source逐文件hash在 `worker-revision-v2/source-sha256.json`，该manifest SHA256 `a4fe15b4646538e16a7cecc375590c7cae9ba153c89447c4b82c7e89c655f6c6`；summary `541eca477132c79b11a583ffe3a8c5fb86937ccad7c99b8db5440b35d9980476`；normalbinary `3268c467eca0bbd967f204c66cd3d6db00d2dd969ba0cc87268a7620d41bf500`；完整v2源/input/newDB-key/binary/raw/focusedmanifest `delivery-sha256-v2.json` SHA256 `f8b78487448b3afded4b15310cbc645607c60d4ea73d3ba3066e9c681ced2574`。原 `delivery-sha256.json` 每项本人重新核相同；原四预先input/expected/oracle/key hash保持如下首次记录。最终source逐项与run记录匹配，fixed产品bytes未变。
+
+最终Controller PID2621745/2621964均正常exit0、两个browser/context均关闭，cleanup及实际/proc不存在再核；raw/key/DB0600/binary0700。本人完整必要产品/source/结果与限制已补齐，原未accepted链再次delivered/立即自然final；PM独立审最新source和fixed并亲验/唯一PR/merge/accept/archive/Git收口。
+
+### 首次随交记录（原版本与原材料保留）
+
 2026-10-11，唯一 `WORKER-PM16-2007` 已完成本人产品和必要随交材料，交直属 PM 独立验收；不预写 PM accepted/merge/archive。固定产品提交 `f0efa1f6dffed6ffb389182c35ccd6ac345cbea1`，本人 detached 自冻结 `953f2fc6013844e0788d85df8c1eb0e339c24640`，产品14条加本节共15条授权tracked路径，无其它 Worker/辅助agent。PM通知 `b04e353a9cb2fed6614755dc7382136843e732f7` 已实际fetch/read本题current/catalog变更、核冻结本文件原版本完全相同并handled（消息1133）；本人未合入/改PM13current/catalog。首次真实集成checkpoint已交（消息1131），没有阻塞或新增审批。
 
 本人完整来源理解复用本文件启动链，实际首thread `01a129cb-f860-7f02-8b68-4b7042d01184`、非空turn `01a129cb-f951-78a3-a51e-ba934990b11e`、`gpt-6.1-sol/high`、never/danger-full-access。自有capi uid1002、HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`，auth/config及socket本人owner/0600，sudo实际root；现有capi daemon/socket未重启或改global。持久global unarchived1页4条/archived8页756条、cwd unarchived1页1条/archived1页0条，全部末页nextCursor=null。身份、分页、原Issue/provider/catalog合同与通知取版回执在本人 `.local/credential-delete/identity/`；通知理解在 `identity/pm-current-b04e353a.json`。
