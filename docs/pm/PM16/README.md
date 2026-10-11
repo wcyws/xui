@@ -2,13 +2,11 @@
 
 ## 当前正常 Nodes 删除未投入使用的空 Node #2009
 
-唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。后端与正常Nodes页面同一完整结果，实际assigned/branch、完整八表原子guard与页面合同、随交/独立亲验材料取 [PM02唯一任务](../PM02/workers/unused-node-delete.md)，当前分工取 [PLAN](PLAN.md)。同Role接管后已恢复同一PM与唯一Worker，持续授权和paused0保持，旧安全返回不再表示停工。
+唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。完整正常Nodes exact确认→原tx八表guard单删→单字段报告/真实list与局部目标、失败/unknown/实际settle及幸存状态合同取 [PM02唯一任务](../PM02/workers/unused-node-delete.md)，下一分工取 [PLAN](PLAN.md)。
 
-正常exact Node最终确认→新bodyless DELETE→原tx八表无行guard/唯一Node删除→单字段报告/真实list与局部目标更新已接线。任一empty/disabled/zero/历史终态附属行409，缺失404，SQL保原500；失败保确认、unknown不重放、saved/list错误分列。删除与十类consumer按source/exactNode双向实际settle互斥，target/refresh/API ABA/unmount迟到隔离；幸存输入、Clone确认/回执/error、旧Task原Node和独立A-history保持。
+本次PM发布事实偏移按 `sup-2009-pm-safe-return-1158` 安全交回，原授权/paused0/唯一PM-Worker/branch/PR保持，不是产品裁决。已验证集成8ff5c84b与current05ab0e17有效；PM五Go包和REST/Nodes删除及原Nodes/NodeEdit/traffic/reset组件/TS/normalWeb build亲跑通过。原Worker最新报告1162已交clean detached44b774f5和正常SPA材料，task按bytes导入PMfa91cd19；本次最新自然final/completed/error=null、notLoaded/空queue、无在途验证写或子链，175项原材料hash/owner/mode保全，未accepted/归档/回收。
 
-当前集成产品/任务 `8ff5c84ba19320809611dcb253430b5e0891c3a6` 已push [唯一 draft PR2010](https://github.com/wcyws/xui/pull/2010)。PM五Go包focused以及本集成树REST、删除/原Nodes/NodeEdit/traffic/reset组件、TS与normalWeb build亲验通过；十consumer双向在途、unknown后显式GET、Clone三状态及Task读取的fixed-key证据已核实际版本。完整normal embedded SPA/原HTTP/SQLite随交材料仍由原Worker完成；PM随后用派工前corrected v2独立输入亲跑全15表/schema、真实占用、AFTER DELETE非FK abort和同key新Controller/browser，不提前accept。
-
-PM02负责本题Web/current/永久5 integration、13适用文档与七catalog行48cells同PR、产品独立验收merge及Issue/Worker/Git资源收口，不联系旧accepted PM。原schema v2、错误版本/hash、input-key原bytes及实际取版回执保持。无自动解绑/删凭据/附属行或远端卸载，通用Delete/schema/SSH pool不改；完整Node CRUD仍后继。普通checkpoint非审批，完整结果及收口才delivered。
+完整PM独立亲验仍未开始：同Role接续PM实读最新source/断言并用派工前corrected v2不同input/freshDB-key亲跑正常embeddedSPA/原HTTP/SQLite全15表/schema、真实占用/AFTER DELETE零partial原确认恢复与同key新Controller/browser；缺材料返原未accepted Worker。产品与13适用current/catalog七row48cells同 [唯一 draft PR2010](https://github.com/wcyws/xui/pull/2010)，之后PM独立验收merge关闭2009/同步38和5、Worker accepted/archive/Git必要资源闭合才完整delivered。旧错误expected/oracle/hash/input-key来源保留，旧accepted证明按版本复用；不联系旧accepted PM。无自动解绑/删凭据/附属行/远端卸载，完整Node CRUD仍后继。
 
 ## 已交正常 Nodes 明确删除无引用凭据 #2007
 
