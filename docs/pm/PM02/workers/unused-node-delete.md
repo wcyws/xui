@@ -115,6 +115,12 @@ PM亲自完整读最新fixed/provider/source/输入断言，再在自己新run-r
 
 ## Worker 执行与交付
 
+2026-10-11 恢复原完整任务 `pm02-2009-resume-01a12a4a`，新turn `01a12a54-00fa-75a2-89ac-71e46a38cf0c` 实际 Sol/max never/full。三文档发布0254e69b/3f7b5f2d/a0d8d30d按顺序cherry-pick到0a06b356，四变化path与a0d8d30d bytes相等，handled1153，receipt保本人.local。补完整trust/snapshot/DraftSave/GetTx/GetOrCreateTx/contribution实读及hash；未改后端八guard证据复用。原安全返回记录是阶段记录，等待已被恢复指令取代。
+
+最新页面固定 `f5e8bbd58c688377c3932d3dabda1c774ee4a863`（94041281加distinct traffic key修正）。十类 consumer双向source-exactNode actualsettle、取消/target/refresh/API ABA、unknown必须在实际settle后显式GET、幸存Clone确认/receipt/error、Reset目标缺席与blocked独立Task token、Bootstrap精确Task ID/kind/Node与换源迟到均有真实组件断言。`consumer-matrix-fixed-key.log` 自然exit0/hash `b2b73e70c8c4ab1e60072e4666d8e3c98fd367f6136ae7f89210feab14d9015b`、`nodes-page-fixed-key.log` exit0/hash `3bce60952d3f07db895895ce3d505660ffac8192e2b4398b3ce868bbde8705fc`，当前source与fixed树逐bytes相等；Reset/NodeEdit/TS亦实际通过。命令/exit/hash/来源最新入口 `.local/unused-node-delete/checks/index.json` 与 `fixed-key-version.json`。
+
+checkpoint1155引用的 `consumer-matrix-final.log` **不是通过**：94041281的quota/traffic直接siblings同key引发循环警告，本人只TERM该测试PID2662967，session23154真实exit143；原24354828bytes/hash `5bf33a6d242370fba2ccd1beddd8ab1dada2592b352897edff3475c359b9796d` 原样0600保留。1156及本段纠正来源，仅distinct-key固定后的实际raw适用。旧index原bytes另保 `index-safe-return-5de5785a.json`，前序失败/fixture限制不删不倒写。当前无在途组件验证、无子链；完整正常SPA/HTTP/SQLite材料仍由本人继续建立与亲跑，尚未delivered，不将组件哨兵冒成新SSH/Core/cache。
+
 2026-10-11 本次按直属 PM 指令 `pm02-2009-safe-return-1148` 安全交回当前已派段；#2009 **部分完成，未 delivered/accepted**。指令因上级自身交接要求收束当前页面与必要验证，不是产品拒绝；撤回的错误祖先注记不作代码依据。原 scope、paused0、唯一原 thread/assigned、模型与权限保持，下一接续仍是同一 Worker，PM 核保全及自然终态后沿原链恢复。
 
 本人 `WORKER-PM02-2009` thread `01a12a22-ade1-7353-9628-ecba5b3c2fa4`、首真实 turn `01a12a22-aec5-7412-9593-9b388f641893`，native 与本人 rollout 实际 `gpt-6.1-sol/max`、never/full。只核本人 capi HOME/CODEX_HOME/auth/config 的 owner-mode、socket 实际 target/daemon/sudo；global/cwd archived/unarchived 四组完整 sourceKinds appServer/cli/vscode/exec 分页游标耗尽，未读上级控制链。来源 assignment hash、scope/intake/cycle/公开1403 comment及 assigned唯一文档链已读；七 Function 完整 MD/CSV 字段与适用 current 均取实际版本。schema v2 发布 `57cdd82ad22d40543f2c234ea30225f99a224f82` fetch/cherry-pick为 `3c0d2cf1f907e5040c328f118ef21523f82df23f`；current/catalog `286be671c330ee674e3894359d548f445abda667` 为 `14fcf615a89a2db09a85c0c167b3609dd2e45c87`，11必要 path bytes相等且handled回执。两者是内容取得，不声称原PM提交是Worker HEAD祖先；task执行段之前hash `aa6f6965127b589b9a1066a0533914af738858a98dbd9316691faf0d6680fbbf`。
