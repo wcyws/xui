@@ -63,6 +63,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `deleteCredential` / single safe credential final confirmation (#2007) | Original bodyless `DELETE /api/v1/credentials/{encodeURIComponent(exactID)}`; path is the only target, no query | Original same-ID `DeleteReport{id}`; real list and this page's create/NodeEdit/Clone safe selectors reread. Real reference/SQL failures retain original HTTP500 `INTERNAL_ERROR`, generic message and request_id |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
 | `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
+| `deleteNode` / unused Node (#2009 independently verified) | Bodyless, queryless `DELETE /api/v1/nodes/{encodeURIComponent(exactID)}` after one final confirmation | Same-ID single-field report only after the original DB transaction checks all eight dependent tables; 409 occupied, 404 missing, safe 500 error |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
 | `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
 | `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
@@ -160,18 +161,25 @@ settlement in both directions. Cancel, refresh, hidden/reopened confirmation, ta
 changes, API A-to-B-to-A and unmount isolate late results without releasing a pending
 request's lock. Existing local props/state/request tokens provide this behavior.
 
-Worker implementation and normal embedded SPA/HTTP/SQLite material are currently in
-progress. PM independently runs a pre-authored different literal/fresh DB-key: real
-mistaken empty Node creation, Cancel, single delete, real occupied refusal, true
-AFTER DELETE non-FK abort with zero partial state and explicit recovery in the original
-confirmation, then a new Controller/browser using the same DB/key. The full schema and
-all fifteen nonempty tables retain every row/column/BLOB except the specified real
-Node Create/Delete deltas. Trigger install/failure/removal and startup/shutdown spans
-are checked separately; normal polling diagnostics and independently observed writes
-are reported separately. Backend guards use all eight actual tables individually;
-browser occupation is representative. Component/history sentinels do not establish
-new SSH/Core/cache behavior. No automatic unbinding, credential/dependent deletion,
-new pool invalidation, SSH, Bootstrap, Compile or Push occurs.
+The same-role successor PM independently reviewed the fixed diff, real providers and
+consumers, all four runtime sources and pre-authored external input/expected/oracle.
+The PM ran the normal embedded SPA/HTTP/SQLite with a different original literal and
+fresh DB/key/binary: real mistaken empty Node creation, Cancel with zero DELETEs,
+exact single deletion, empty Draft and zero A-policy refusals, a true AFTER DELETE
+non-FK write followed by ABORT with zero partial state, explicit recovery in the same
+confirmation, and a new Controller/browser reading the same DB/key. All 40 browser
+results and 19 complete snapshots passed. Every row/column/BLOB and the full schema
+of fifteen nonempty tables were compared, allowing only the specified Node Create/
+Delete deltas and explicit trigger installation/removal. Startup/shutdown spans
+passed; 11 normal polling diagnostics and independently observed zero other-table
+writes are separate. The runner and all 12 normal subprocess commands exited zero.
+The five Go and seven Web checks reuse personally reviewed successful logs for
+unchanged product bytes; the original matrix exit143 remains a separate failure.
+Backend guards cover all eight actual tables individually; browser occupation is
+representative. Component/history sentinels do not establish new SSH/Core/cache
+behavior. No automatic unbinding, credential/dependent deletion, new pool invalidation,
+SSH, Bootstrap, Compile or Push occurs. Exact commands, hashes and limitations are in
+the [PM acceptance record](../PM02/workers/unused-node-delete.md#pm-独立验收与收口).
 
 ## Existing Node metadata editing #2001
 

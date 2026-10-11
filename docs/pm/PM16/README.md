@@ -1,12 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前正常 Nodes 删除未投入使用的空 Node #2009
+## 正常 Nodes 删除未投入使用的空 Node #2009
 
-唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。完整正常Nodes exact确认→原tx八表guard单删→单字段报告/真实list与局部目标、失败/unknown/实际settle及幸存状态合同取 [PM02唯一任务](../PM02/workers/unused-node-delete.md)，下一分工取 [PLAN](PLAN.md)。
+唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，[能力 #2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。明确 exact ID/alias/host/port最终确认→同DB原tx八表guard单删Node→同ID单字段报告/真实list与局部目标更新已接通；失败保原确认、unknown不重放，exactNode/source双向互斥到actual settle，迟到隔离、幸存Clone确认回执/Task原Node/独立A-history保持。
 
-本次PM发布事实偏移按 `sup-2009-pm-safe-return-1158` 安全交回，原授权/paused0/唯一PM-Worker/branch/PR保持，不是产品裁决。已验证集成8ff5c84b与current05ab0e17有效；PM五Go包和REST/Nodes删除及原Nodes/NodeEdit/traffic/reset组件/TS/normalWeb build亲跑通过。原Worker最新报告1162已交clean detached44b774f5和正常SPA材料，task按bytes导入PMfa91cd19；本次最新自然final/completed/error=null、notLoaded/空queue、无在途验证写或子链，175项原材料hash/owner/mode保全，未accepted/归档/回收。
+同Role接续PM独立审fixed/provider/最新四source及派工前外部input/expected/oracle，以不同原literal/freshDB-key亲跑正常embedded SPA/原HTTP/SQLite通过：40结果/19完整快照/15非空表全行列BLOB/schema，真实误建/Cancel零DELETE/精确单删/emptyDraft-zeroA占用409/AFTER DELETE非FK先写后ABORT零partial与原确认恢复/同key新Controller-browser已删缺席和幸存控件回读。12正常子命令和runner均exit0；原五Go/七Web已核成功证据按未变产品复用，失败143与fixed-key新raw分列。
 
-完整PM独立亲验仍未开始：同Role接续PM实读最新source/断言并用派工前corrected v2不同input/freshDB-key亲跑正常embeddedSPA/原HTTP/SQLite全15表/schema、真实占用/AFTER DELETE零partial原确认恢复与同key新Controller/browser；缺材料返原未accepted Worker。产品与13适用current/catalog七row48cells同 [唯一 draft PR2010](https://github.com/wcyws/xui/pull/2010)，之后PM独立验收merge关闭2009/同步38和5、Worker accepted/archive/Git必要资源闭合才完整delivered。旧错误expected/oracle/hash/input-key来源保留，旧accepted证明按版本复用；不联系旧accepted PM。无自动解绑/删凭据/附属行/远端卸载，完整Node CRUD仍后继。
+产品和全部13适用current/catalog、七完整MD/48cells同 [唯一 PR2010](https://github.com/wcyws/xui/pull/2010)，完整合同/实际输入命令/证明限制及同岗位接续取 [PM02唯一任务](../PM02/workers/unused-node-delete.md#pm-独立验收与收口)，后继边界取 [PLAN](PLAN.md)。精确merge/Issue/Worker accepted-archive/Git必要资源事实只取#2009和原消息箱；前任发布erratum和安全交回原件保留。无自动解绑/删凭据或附属行/远端卸载，typedtrust/Task/history仅保全及组件交互，不新证SSH/Core/cache；完整Node CRUD仍后继。
 
 ## 已交正常 Nodes 明确删除无引用凭据 #2007
 
@@ -397,7 +397,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。
 
-已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/fresh SSH/显式trust确认/精确Bootstrap、kernels、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
+已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
 Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、持久同步/执行展示、Node A reset/自动周期、直接历史部署等操作页面继续按现行真实合同完成；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
