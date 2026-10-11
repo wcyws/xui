@@ -137,7 +137,7 @@ Worker 首 turn 核自己的非空 thread/turn、模型 effort/never/full（nati
 
 ## Worker 实现与运行证据
 
-Worker `WORKER-PM10-2016` 已实现并交固定 detached commit；完整 hash、逐文件 SHA256、实际命令/exit 和原材料索引记 assigned `.local/client-observation-worker/delivery.json`、`source-manifest.json`。本节为 Worker 交付事实，PM 尚未验收。
+Worker `WORKER-PM10-2016` 已实现并交固定 detached commit；完整 hash、逐文件 SHA256、实际命令/exit 和原材料索引记 assigned `.local/client-observation-worker/delivery.json`、`source-manifest.json`。本节为 Worker 交付时点的事实；后续 PM 验收与生命周期取末节及原 Issue/消息箱。
 
 实际链为正常 `cmd/xpanel-controller` → `BuildController` 同 DB 的新 `Services.ClientObservationReader` → 新 GET → 原 `ListClientNodes`/纯 `GetClientEligibility`/共享原 `GetNodeDetail` → 原完整持久观察安全 reader/parser。构造函数无业务调用。仅 `limits.client_eligibilities` 的精确 Client 给出节点 B，保持 disabled Binding、原时间纳秒、nullable expiry 与安全未知；任何真实依赖错误返回零整体和原 cause。新 REST/Clients 独立区域首次及显式 refresh 读取，失效 token 阻止 Client/API/卸载迟到响应，错误清除旧成功，mock/unavailable 明确不可用。修改限上列精确路径及本节；原 setter/F11/F12/Node/parser/poller、账本、静态导出、fallback、catalog/current 与永久 ownership 保持。
 
@@ -181,4 +181,37 @@ npm --prefix web run typecheck
 
 ## PM 独立验收与产品收口
 
-尚未验收。产品实现/材料、PM 独立关键链与 fixed diff review、同 PR current/catalog/调用双方、exact PR/head/merge、Worker 自然终态/accept/archive/原材料与 Git 回收依次据真实结果登记；不先写未来完成。
+PM 已独立审 Worker fixed commit `8686ab8e2fe0c09763cbad82a38050a252b522a3` 的 27 个授权文件及完整材料，逐文件 SHA256 与固定 Git blob 相同，task 外侧冻结合同未变；产品实际集成为 `f75e2bf49ae9784c8f2e7d8d70dd9f20fa39aa8e`。真实链为正常 constructor 同 DB 注入→router/attached GET→原完整 Binding/纯 B getter/安全 Node detail→REST→正常 Clients 独立 panel；原 parser/poller/F11-F12/Node/Core/账本及所有 setter 没有产品变动。无新的 Function ID、schema/库、SSH GET/同步/poll/retry/cache；没有业务代码删除。
+
+PM 在任何生产动作前写不同 literal 与独立预期，原件位于 assigned `.local/client-observation-pm/`：`acceptance-input-p1.json` SHA256 `232ef8e97d3922ed676f558ea241eb5f908a6b0980de94d7fcebf321f0f6e282`，`acceptance-oracle-p1.json` SHA256 `8990aa44b6314ff0f0a0a557a1bd385ef41a81bd70d301496fe6a5c67d3ad142`。新 IDs/UUID、quota `123456789`、到期 `2032-07-08T09:10:11.987654321Z` 和历史贡献 `13/29` 均从输入产生；预期没有从产品输出回填。`oracle-v1.json` 与派前 probe 原件保持。
+
+本人实际运行：
+
+```sh
+node tools/client-observation-proof/run.mjs \
+  --input .local/client-observation-pm/acceptance-input-p1.json \
+  --root "$PWD/.local/client-observation-pm/acceptance-p1" \
+  --key "$PWD/.local/client-observation-pm/acceptance-p1/secret.key" \
+  --core /work/xui/.local/pm08-n04-f07-1524/xray \
+  --browser /work/xui/.local/worker-pm09-node-latest-details-2011/deps/browser/node_modules/playwright/index.mjs
+PATH=/usr/local/go/bin:$PATH go test \
+  ./internal/controller/traffic ./internal/controller/httpapi/traffic \
+  ./internal/controller/httpapi ./internal/controller/app \
+  -run 'Test(ClientObservation|ObservedClientB|BuildRouter|BuildController|GetClientEligibility)' -count=1
+node tools/client-observation-proof/tests.mjs
+npm --prefix web run typecheck
+```
+
+runner、正常 Go/web production build、44 个实际子命令、相关 Go 四包、REST/component 和 TypeScript 均 exit 0；原日志及 `.exit` 保存在本人目录。`pm-independent-acceptance.json` 是 PM 按原材料独立重算/核对的结果索引，不能替代各原件。
+
+| 本人独立核验 | 实际结果及原件 |
+| --- | --- |
+| 新 DB/key 的真实正向来源 | 本次原 Push→SSH/SFTP→原 CLI/UDS/RunAgent/官方 Core→未改默认完整 poller。`producer-source.json`、原 `raw-000002.json` 与持久 `persisted-raw.json` 的 SHA256 全为 `82db377d4e4637cf77ec913a3f30d43e159197ee9ef97a86ec9a999c4f0d1c9d`，同 DB 实际 BLOB 再核相同。原 Node/producer 源 `4c30039b` 未变，Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。 |
+| 精确目标、时间与历史边界 | 原确认含另一 Client，但产品仅目标 Client；`observed_at=2026-10-11T14:14:08.41746029Z`、`received_at=2026-10-11T14:14:08.419058583Z` 对应原 raw/存储，read 时间独立。disabled Binding 保留节点历史 B；中心 disabled 与旧 allow 为 different，无观察/空 Binding/缺 policy 明确 unknown。原 `/traffic` 仍包含历史解绑 13/29，历史 Node 不进入新观察列表。 |
+| 完整 DB 与调用栈 | 10 组 GET/浏览器前后完整 schema/全部 16 表 columns/rows/精确类型及 BLOB 全等，无排除表；9 份 GET 直接栈证据只含 SQL query，零 write/SSH。原 default polling 独立 9 SSH/20 query/2 exec，有完整持久写入及前后快照。原 overlay 仅附加栈/时间日志，normal binary 没有 overlay。 |
+| 真失败与恢复 | 实际观察表 rename 引发 SQLite `no such table: node_observations` cause、HTTP500/INTERNAL_ERROR 无 data，旧成功清除；显式恢复/refresh 回到 known，unsaved identity edit 保留。`actual-read-cause.log`、`get-failure/recovery-proof.json`、`browser-failure.*` 保留。 |
+| 正常 UI 与同 key 重开 | 正常未加 overlay 的 `cmd/xpanel-controller`、embedded SPA 与新 Chrome 实际 HTTP/controls 已核，浏览器图片亲看。同 DB/key 新 Controller、新 browser 保原 observed/received/B，read_at 更新；`reopened-proof.json`、`normal-read.json`、`browser-first/reopen/normal.*` 保存。 |
+
+全部原件在本人 `acceptance-p1/`。证明复用 accepted 本地 SSH/SFTP 和隔离 system-manager helper，实际 CLI/Agent/官方 Core；只证明最小 Apply/observe 来源，不宣称 host systemd、Bootstrap、外网流量或旧 accepted 全矩阵。本次历史贡献是明确 fixture，正向 runtime 仅上述原 stdout。故障/恢复 rename 留下 sqlite_master CREATE TABLE 表名加引号的文本差异，该完整 DDL 保留；列值/BLOB 恢复，每次 GET 前后仍要求完整 schema 全等。Node producer 在正向 poll 后退出，后续读的是持久历史，原 scheduler 继续独立运行；没有遗留本题进程或 test-owned unit。
+
+实现、授权 current/catalog 与调用双方在唯一 [PR #2017](https://github.com/wcyws/xui/pull/2017) 交付；八行允许字段、三条真实新调用边、模块分组 counts/永久 ownership 已核。最终 exact head/merge、#2016 关闭、Worker 最新自然终态/accept/archive、原材料入口/owner/mode/hash 与本任务 Git 资源回收按实际结果留原 Issue/消息箱，不在此预写未来状态。

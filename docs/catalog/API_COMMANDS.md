@@ -269,13 +269,13 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 ### Client 中心当前 B 与最近持久观察 GET #2016
 
-附属 C23-F05 `NewClientObservationReader(...).GetClientObservation(ctx,clientID)` 与 C02-F40 `HandleGetClientObservation` 冻结为 bodyless `GET /api/v1/clients/{id}/observation`，PathValue 为唯一目标，无 query/body 解码，响应及 REST fetch `no-store`。common 200 data 为 `{client_id,center_b:{value,unknown_reason,read_at},nodes:[{node_id,node_alias,binding_enabled,value,unknown_reason,observed_at,received_at,read_at,comparison}]}`，全部字段必含，nodes 保原当前 Binding NodeID 顺序/disabled/真实 []。
+附属 C23-F05 `NewClientObservationReader(...).GetClientObservation(ctx,clientID)` 与 C02-F40 `HandleGetClientObservation` 已接通 bodyless `GET /api/v1/clients/{id}/observation`，PathValue 为唯一目标，无 query/body 解码，响应及 REST fetch `no-store`。common 200 data 为 `{client_id,center_b:{value,unknown_reason,read_at},nodes:[{node_id,node_alias,binding_enabled,value,unknown_reason,observed_at,received_at,read_at,comparison}]}`，全部字段必含，nodes 保原当前 Binding NodeID 顺序/disabled/真实 []。
 
 `value` 是 `{eligible:boolean,reason:""|"disabled"|"expired"|"quota_exhausted",expires_at:UTC RFC3339Nano|null}|null`；已知 true 对应空 reason，false 保原拒绝 reason。center 未知仅 `client_policy_missing`，不创建策略；Node 缺观察/确认/可用确认/精确Client分别安全原因 `observation_missing/confirmation_missing/confirmation_unavailable/client_missing`，有效 false 确认保 `no_live_window/window_invalid/limits_unconfirmed`。已知 value 的 unknown_reason=null，unknown value=null；已知 null expiry 为无到期。center read_at 是原 getter 判定 now；Node observed_at/received_at 保原时间（缺源 null），read_at 为本次原安全详情读完成，UTC纳秒字符串不经浏览器 Date 重造。
 
 链路为 C09-F07 身份/全部当前 Binding→C23-F12 纯 getter→每 Node C03-F04 原安全持久详情。仅无错误且 confirmed=true 的精确 Node/Client `limits.client_eligibilities` 取三字段，不从 decisions、traffic、running 行、Binding.Enabled 或旧 setter 回执推 B。双方 known 三字段/可空 expiry 的精确 instant 全同才 `same`，任一不同 `different`，任一未知 `unknown`；历史比较不证明现在在线/同步/enforced/applied。缺 Client404、空目标400、缺依赖503、真实DB/完整解析/目标错配原common500，failure无data且保cause/request_id，不把失败变空成功。
 
-正常 Clients 独立 panel 初次/显式 Refresh 一次 GET，loading/empty/known/unknown/error分开，Client/API ABA/卸载迟到隔离，保原其它输入。原 `/traffic` 全历史解绑账本、lossless整数/时间保持；新列表仅当前 Binding。无GET SSH/写/sync/poll/第二库/全局原子读事务；原 parser/poller/F11-F12/Node/执行不改。完整字段、独立输入-oracle、可运行正常Controller/嵌入SPA/同key新进程-browser/完整16表零写零SSH与原poll独立分类以及PM亲验只取[唯一任务](../pm/PM10/workers/client-observation.md)，当前为合同冻结待验收。
+正常 Clients 独立 panel 初次/显式 Refresh 一次 GET，loading/empty/known/unknown/error分开，Client/API ABA/卸载迟到隔离，保原其它输入。原 `/traffic` 全历史解绑账本、lossless整数/时间保持；新列表仅当前 Binding。无GET SSH/写/sync/poll/第二库/全局原子读事务；原 parser/poller/F11-F12/Node/执行不改。完整字段、独立输入-oracle、可运行正常Controller/嵌入SPA/同key新进程-browser/完整16表零写零SSH与原poll独立分类以及PM亲验只取[唯一任务](../pm/PM10/workers/client-observation.md)，PM本人独立新literal/DB-key的正常生产、同key新进程-browser、真读失败恢复及完整16表GET零写零SSH亲验已通过。
 
 ## 保存配置模板原六类outbound #1988 新两P0inbound #1990
 
