@@ -172,7 +172,7 @@ node tools/node-templates-proof/run.mjs replace-proof --deps "$REPLACE_HOME/deps
 
 ## 当前安排与收口
 
-冻结尚待唯一Worker启动与实现，尚无本题PASS/验收。PM在自身assigned完整读fixed diff/provider-consumer/runner输入-oracle，再用自己全部新literal/fresh DB-key亲跑同样必要关键路径；Worker PASS不能代替PM亲验。能力checkpoint后继续同PR正文/catalog/产品合并/Issue关闭/子链资源收口，不等批准。
+唯一 Worker 已交固定实现/材料并自然完成。PM 在自身 assigned 完整读 fixed diff/provider-consumer/runner，已用独立新 literal/fresh DB-key 与 fixture 前完整 oracle 亲跑正常生产关键路径，27阶段及三Go包/REST-page/TS/normalbuild通过。原 delivered1082 已由 PM 独立 accepted、精确 archive 原 ID；能力 checkpoint1084 已报告稳定 SUPERVISOR。同 PR 正文/catalog、唯一产品合并/Issue关闭及最后 Git/PM 证据资源收口沿本周期继续，不等批准。实际结果见下方 PM 节。
 
 只有完整产品亲验、全部12current/catalog与本任务同PR、唯一PR合并/Issue闭合、Worker自然final/completed/error=null/accepted/精确archive、必要source→stable bytes/hash、干净树/Git/临时资源闭合后PM才向Supervisor delivered，随后立即自然final。自己的clean assigned/唯一已合branch/原DB-key及必要证据留Supervisor，不备份checkout/Gitadmin/cache。原1995 worker94/37604613、pm124/38497879、1993原映射与DB-key/normalbinary、1990/1988final202/1986保持，不重复累计。1498/c002/PM17/old-stack/native/managed/role-probe/shared.local与十保全heads保持；两历史accepted未确认不reconcile/重发，paused不调查唤醒。
 
@@ -223,4 +223,32 @@ deps/test/build/runner 全部工具 cache/temp 显式落本题子目录，原 HO
 
 ## PM独立亲验与产品/子链收口
 
-待本人亲验和实际完成后补结论/证据；冻结不当已验或delivered。
+PM 本人已完整实读 Worker 固定 `6f4878e14aa22f076aeacaf24ccc80ab0f81a337` / `14344d1f9249506085136d4eeebc10838aa26b67` 的实现/tests/原两 proof 扩展，按序集成为 `92b01097bf26a53983c8179627e4e30a2ff68635` / `b4aab009a21823cf1b4af16e8afdc7cbe8fa7825`，原改动文件逐字节相同。本人 actual thread `01a12853-30d3-7ae1-a4ca-121002a3e399`，Sol/max、never/full、自有 capi HOME/CODEX_HOME/auth/socket/sudo 与完整持久分页首 turn 已核；来源/环境/原 Issue/GitHub 基线在本人 `.local/node-templates/replace-intake/`，唯一原 create request/result/materialization 在 `replace-control/`。不借 Worker 或历史 accepted 亲验结论。
+
+本人独立完整 `input.json` 为2979bytes，SHA256 `2d82d6281270e92f2b44824e7db1b3120cad8f339f8a3c88aaf14fa608bbbf2e`，即上方 PM literal；与 Worker 全部 IDs/tag/endpoints/UUID/auth/stat/独立状态值不同。正常 build 二进制 `web/xpanel-controller` 29944936bytes，SHA256 `53115be69046f9840ce39421ac48cb1a226afd3e9de1253ebad442295c0f9b98`。全新 DB/key 为本人 `.local/node-templates/replace-1997-pm/controller.db` / `secret.key`，亲跑前不存在，原字节保留且私有0600。
+
+本人 `independent-oracle.py` 只读自己的输入与原 typed 零值形状，按上方 carrier 规则构造完整 source/old/v1/source-v2/两P0 edited/retry；不取 producer、Instantiate 或 Compile 结果作为 expected。`independent-oracle.json` SHA256 `48ffa99025ba51efd1af8f9c98edd604a70e8902a4c284278f75878416059661` 在 fixture/结果前冻结，`oracle-before-run-hash.json` 保原时点。`verify-independent.py` 对真实各阶段全四组、每表每列/完整 sqlite_master、原 HTTP/Compile/PID及命令退出独立断言通过；完整代码及 `verification.json` 随本题必要原件保留，可按同 typed 来源复核。
+
+本人独立正常 embeddedSPA/Controller/SQLite `replace-proof` 一次完整亲跑27阶段 PASS：
+
+- 正常 Templates 用原保存 source 创建 v1，先前未 Save 的 local 不进入模板。实际 review 显示模板/目标/version2和四组，确认前及 Cancel 全15表/schema零写，最终一次确认才 POST；target version2→3，仅 document/draft_version/updated_at三列改变。完整新四组只有 APIAddress 与 source 不同，旧 applied/revision/created_at/Node/credential/trust及独立 A-B/身份/账本/Task/非零snapshot/资源保持。
+- 原 source 独立 Save/template显式更新v2不追随旧 target；原 Xray 两P0 basic Submit零写、分别 Save 后 target3→4→5。原 Clients 将已有 GlobalClient 明确关联两P0；同DB/key新 Controller/browser 重开读真实保存值，原 Compile 投影 VLESS UUID/HY2Auth/stat/default-dialer及六 outbound/Core/raw/大数、原身份 maps/Trace。未 Save 的后来 local 不进入 Compile，Compile只读，原 applied/Frozen及独立状态仍保持。
+- 原无selector对配置target409；新selector对disabled/[]代表Binding及后来已关联target409；missing404零初始化，全部零写。retry target已 UPDATE 后真实 AFTER trigger错误 HTTP500/安全INTERNAL_ERROR/无data/request_id `782fab43734a9ac46d4c90b68265c257`，cause1811原 errors.Is/As保留，完整15表/fault-on34项schema零partial。去trigger只恢复完整33项schema；用户重新明确确认，retry2→3采用current模板v2完整Document，仅APIAddress覆写。
+- 两正常 Controller PID2475678/2476441 exit0，浏览器2475687/2476450已close，四 `/proc` 均消失。相关三个Go包完整 `-count=1`、现REST/page（含确认取消/迟到/失败及client变化）、TS、原正常生产build均exit0；没有旧完整CRUD/历史矩阵重验或Core/Push专项。
+
+本人实际命令，cwd为 assigned，工具缓存/临时目录全部本题私有，完整 command/env/PID/exit 原记录随材料：
+
+```sh
+REPLACE_HOME="$PWD/.local/node-templates/replace-1997-pm"
+GOTMPDIR="$REPLACE_HOME/go-tmp" GOCACHE="$REPLACE_HOME/go-cache" GOMODCACHE="$REPLACE_HOME/go-mod" /usr/local/go/bin/go test ./internal/controller/templates ./internal/controller/httpapi/templates ./internal/controller/app -count=1
+node tools/node-templates-proof/run.mjs test --deps "$REPLACE_HOME/deps"
+node tools/node-templates-proof/run.mjs build --deps "$REPLACE_HOME/deps"
+node tools/node-templates-proof/run.mjs replace-proof --deps "$REPLACE_HOME/deps" --input "$REPLACE_HOME/input.json" --run-dir "$REPLACE_HOME/run" --db "$REPLACE_HOME/controller.db" --key "$REPLACE_HOME/secret.key" --port 24137 --binary "$PWD/web/xpanel-controller" --chrome /usr/bin/google-chrome
+python3 "$REPLACE_HOME/verify-independent.py"
+```
+
+PM 亲验材料包括原 input、fixture 前完整 oracle/构造代码、27份全15表/schema、HTTP/实际控件、Compile、SQL cause、原命令日志、正常可执行及DB/key。原Polling保持，fixture SSH_AUTH失败不保证生产polling不能独立写；保存/Compile不当部署，原Profile/renderer方向/HY2Auth限制保持。
+
+唯一 Worker 原 delivered1082 自然 completed/error=null/notLoaded/空队列后，PM依据上述独立验收执行原 `close`；accepted并精确归档读回 `01a12868-39ee-7ef3-8d8e-95752f3a148c`，原输出在本人 `replace-control/worker-close-result.json`。81必要原件37179636bytes先逐source/Worker-private/stable字节/hash核同，另原manifest共82项37218084bytes已稳定于 `/work/xui/.local/role-resources/pm15-node-template-replace-1997/worker/`；`source-stable-manifest.json` SHA256 `d59924c74824b5782f1dd8d0db4797237495dd43920163ba3ce93ea789751e80`。不包含checkout/Gitadmin/cache/前期探索库，原DB/key/normalbinary保持。
+
+同唯一产品 [PR1998](https://github.com/wcyws/xui/pull/1998) 更新全部12适用current/catalog与本task，只C08-F04/C02-F62/C29-F09三行八字段24cells可变，534 ID/owner/points/名称/calls/actor/edge及其余cells、STATUS协作与保全原字节保持。PM能力checkpoint1084已报告稳定SUPERVISOR；精确产品合并/Issue关闭、PM source→stable实际映射/干净树/Git临时资源终态取 [Issue1997](https://github.com/wcyws/xui/issues/1997)，完成全部条件才PM delivered并立即自然final。旧1995/1993/1990/1988/1986原稳定映射、normalbinary/DB-key与指定保全不重复累计或重验；本题无划算独立Zcode旁包，没有业务未完成或新裁决项。

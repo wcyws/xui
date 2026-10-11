@@ -8,7 +8,7 @@ PM15-1997本人从assigned基线f635057c读原assignment/intake/path-audit/cycle
 |---|---|
 | remnawave/backend b22970cc88481a7e278b5767721672a18f8b2ada；nodes.service.ts完整updateNode、repositories/nodes.repository.ts findByUUID/update、dtos/update-node.dto.ts | 显式配置选择、Node元数据与配置/成员分离；拒绝remove/add成员、live profile引用、trim元数据、自动startNode/cache/events及分段写入。XUI沿全Binding空与原中心四组保存/显式Push。 |
 
-共享checkout固定HEAD/clean只读已核。Worker须本人读源码/Reference并回执实际冻结commit，不冒用本人的或旧accepted回执。普通selector presence/DTO/Go/React组织据真实decoder/provider自主择优；只新显式分支，原三字段guard保留。PM独立新literal/freshDB-key亲验尚待；不重跑原1993/1995accepted矩阵，源A复制与本题保目标A分开，polling/snapshot/Profile/renderer/HY2Auth限制保持。
+共享checkout固定HEAD/clean只读已核。Worker已本人读源码/Reference并回执原冻结及后续实际取版，独立实读材料已核，不冒用本人的或旧accepted回执。普通selector presence/DTO/Go/React组织据真实decoder/provider自主择优；只新显式分支，原三字段guard保留。PM完整实读固定实现/tests/原两proof扩展后，独立新literal/freshDB-key与替换前完整oracle亲验27阶段、全15表完整schema及原两P0消费者/target写后SQL零partial-retry通过，三Go/REST-page/TS/正常build exit0；实际输入/命令/结论只在本任务PM节。不重跑原1993/1995accepted矩阵，源A复制与本题保目标A分开，polling/snapshot/Profile/renderer/HY2Auth限制保持。
 
 ## 新 Node 与完整保存配置克隆 #1995
 
