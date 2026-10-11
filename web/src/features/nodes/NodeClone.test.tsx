@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { ApiProvider } from '../../api/context';
 import type { ApiClient } from '../../api/ApiClient';
 import { unavailableApiClient } from '../../api/unavailableApiClient';
-import type { CloneNodeResult, NodeQuotaPolicy } from '../../api/types';
+import type { CloneNodeResult, CredentialView, NodeQuotaPolicy } from '../../api/types';
 import type { Result } from '../../api/errors';
 import { NodeClone } from './NodeClone';
 
@@ -11,13 +11,15 @@ export async function testNodeClone(assert: any, create: (element: React.ReactEl
   let resolveQuota: (v: Result<NodeQuotaPolicy>) => void = () => {};
   let resolveClone: (v: Result<CloneNodeResult>) => void = () => {};
   let calls = 0, created = 0;
+  let credentials: CredentialView[] = [{ id: 'credential', name: 'existing', type: 'password', updated_at: '2026-10-10T00:00:00Z' }];
+  let delayRead = false, failRead = false, finishRead: (v: Result<CredentialView[]>) => void = () => {};
   const client: ApiClient = { ...unavailableApiClient,
-    listCredentials: async () => ({ ok: true, value: [{ id: 'credential', name: 'existing', type: 'password', updated_at: '2026-10-10T00:00:00Z' }] }),
+    listCredentials: async () => delayRead ? new Promise(resolve => { finishRead = resolve; }) : failRead ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'list failed' } } : { ok: true, value: [...credentials] },
     getNodeQuota: async () => new Promise(resolve => { resolveQuota = resolve; }),
     cloneNode: async () => { calls++; return new Promise(resolve => { resolveClone = resolve; }); },
   };
   const nodes = [{ id: 'source', alias: 'saved', host: '127.0.0.1', sshPort: 22 }, { id: 'other', alias: 'other' }] as any;
-  const tree = (api: ApiClient) => <MemoryRouter><ApiProvider client={api}><NodeClone nodes={nodes} onCreated={() => { created++; }} /></ApiProvider></MemoryRouter>;
+  const tree = (api: ApiClient, refresh = 0) => <MemoryRouter><ApiProvider client={api}><NodeClone credentialRefreshKey={refresh} nodes={nodes} onCreated={() => { created++; }} /></ApiProvider></MemoryRouter>;
   let renderer: any;
   await act(async () => { renderer = create(tree(client)); });
   const root = () => renderer.root;
@@ -40,5 +42,38 @@ export async function testNodeClone(assert: any, create: (element: React.ReactEl
   await act(async () => { button('克隆新节点').props.onClick(); }); await act(async () => { resolveQuota({ ok: false, error: { phase: 'fetch', cause: 'backend', message: 'quota unavailable', code: 'INTERNAL_ERROR' } as any }); }); assert.equal(button('确认克隆新节点'), undefined);
   await confirm(); await act(async () => { button('确认克隆新节点').props.onClick(); }); const oldAPI = resolveClone;
   await act(async () => { renderer.update(tree({ ...client })); oldAPI({ ok: true, value: { node: { ID: 'old-api' } } as any }); }); assert.equal(created, 0);
+  await act(async () => { renderer.unmount(); });
+  await act(async () => { renderer = create(tree(client)); });
+  await edit('Clone source Node', 'source'); await edit('Clone new alias', 'surviving-input'); await edit('Clone new host', '127.0.0.62'); await edit('Clone credential', 'credential'); await edit('Clone Core APIAddress', '127.0.0.1:17102');
+  await confirm(); assert.ok(button('确认克隆新节点'));
+  delayRead = true; await act(async () => renderer.update(tree(client, 1)));
+  assert.equal(button('确认克隆新节点').props.disabled, true); const beforeRead = calls;
+  await act(async () => { button('确认克隆新节点').props.onClick(); }); assert.equal(calls, beforeRead);
+  await act(async () => finishRead({ ok: true, value: credentials })); delayRead = false;
+  assert.equal(button('确认克隆新节点').props.disabled, false); assert.equal(control('Clone new alias').props.value, 'surviving-input');
+  failRead = true; await act(async () => renderer.update(tree(client, 2)));
+  assert.ok(button('确认克隆新节点')); assert.equal(button('确认克隆新节点').props.disabled, true);
+  failRead = false; await act(async () => renderer.update(tree(client, 3)));
+  await act(async () => { button('确认克隆新节点').props.onClick(); });
+  const savedResult = { node: { ID: 'saved-clone' }, draft: { draft_version: 2 }, source: { node_id: 'source', draft_version: 1, saved_at: 'saved-time' }, node_policy: null } as any;
+  await act(async () => resolveClone({ ok: true, value: savedResult })); assert.equal(created, 1); assert.match(text(), /saved-clone/);
+  await act(async () => renderer.update(tree(client, 4))); assert.match(text(), /saved-clone/);
+  // Credential-only rereads invalidate pending quota/save completions without
+  // discarding an already accepted surviving confirmation or result.
+  await act(async () => { button('克隆新节点').props.onClick(); }); const lateQuota = resolveQuota;
+  await act(async () => renderer.update(tree(client, 5)));
+  await act(async () => lateQuota({ ok: true, value: { node_id: 'source', quota_bytes: 999, node_usage_mode: 'sum_in_out' } }));
+  assert.equal(button('确认克隆新节点'), undefined);
+  await confirm(); await act(async () => { button('确认克隆新节点').props.onClick(); }); const lateSave = resolveClone;
+  await act(async () => renderer.update(tree(client, 6)));
+  await act(async () => lateSave({ ok: true, value: { ...savedResult, node: { ID: 'late-refresh-save' } } }));
+  assert.equal(created, 1); assert.doesNotMatch(text(), /late-refresh-save/); assert.ok(button('确认克隆新节点'));
+  credentials = []; await act(async () => renderer.update(tree(client, 7)));
+  assert.equal(control('Clone credential').props.value, ''); assert.equal(button('确认克隆新节点'), undefined); assert.equal(button('克隆新节点').props.disabled, true); assert.equal(control('Clone new alias').props.value, 'surviving-input');
+  credentials = [{ id: 'credential', name: 'existing', type: 'password', updated_at: '2026-10-10T00:00:00Z' }];
+  await act(async () => renderer.update(tree(client, 8))); await edit('Clone credential', 'credential');
+  await confirm(); await act(async () => { button('确认克隆新节点').props.onClick(); });
+  await act(async () => resolveClone({ ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'INTERNAL_ERROR', requestId: 'preserved-clone-error', message: 'failed' } }));
+  await act(async () => renderer.update(tree(client, 9))); assert.match(text(), /preserved-clone-error/);
   await act(async () => { renderer.unmount(); });
 }

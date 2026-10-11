@@ -15,7 +15,7 @@ import { unavailableApiClient } from './unavailableApiClient';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
@@ -484,6 +484,10 @@ class RestApiClient implements ApiClient {
   }
   listCredentials(): Promise<Result<CredentialView[]>> { return onboardingRequest('/api/v1/credentials', 'GET', (v): v is CredentialView[] => Array.isArray(v) && v.every(isCredentialView)); }
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return onboardingRequest('/api/v1/credentials', 'POST', isCredentialView, input); }
+  deleteCredential(id: string): Promise<Result<CredentialDeleteReport>> {
+    return onboardingRequest(`/api/v1/credentials/${encodeURIComponent(id)}`, 'DELETE',
+      (v): v is CredentialDeleteReport => isObject(v) && Object.keys(v).length === 1 && v.id === id);
+  }
   updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>> {
     return onboardingRequest(`/api/v1/credentials/${encodeURIComponent(id)}`, 'PATCH', (v): v is CredentialView => isCredentialView(v) && v.id === id, patch);
   }
@@ -925,7 +929,7 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH', accepts: (v: unknown) => v is T, input?: unknown, status = 200): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200): Promise<Result<T>> {
   let response: Response;
   try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
   catch { return err('network', 'unreachable', 'Node management response is unreachable; operation result is unknown'); }

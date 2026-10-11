@@ -3,11 +3,14 @@ import { useApiClient } from '../../api';
 import type { ApiError, CreatedNode, CredentialView, NodeSummary, NodeUpdatePatch } from '../../api';
 import { ErrorBlock } from '../../components';
 
-export function NodeEdit({ node, onSaved, onCancel }: {
+export function NodeEdit({ node, onSaved, onCancel, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onSavePendingChange }: {
+  credentialRefreshKey?: number; deletingCredentials?: string[]; savingCredentials?: string[]; onSavePendingChange?: (id: string, pending: boolean) => void;
   node: NodeSummary; onSaved: (node: CreatedNode) => void; onCancel: () => void;
 }) {
   const client = useApiClient();
   const request = useRef(0);
+  const credentialRequest = useRef(0);
+  const saving = useRef(false);
   const [alias, setAlias] = useState(node.alias);
   const [host, setHost] = useState(node.host);
   const [port, setPort] = useState(String(node.sshPort));
@@ -18,16 +21,26 @@ export function NodeEdit({ node, onSaved, onCancel }: {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   useEffect(() => {
-    const token = ++request.current;
+    ++request.current;
     setAlias(node.alias); setHost(node.host); setPort(String(node.sshPort)); setCredential(node.credentialId);
     setPending(false); setError(null); setCredentials([]); setCredentialError(null); setLoading(true);
-    client.listCredentials().then(result => {
-      if (token !== request.current) return;
-      setLoading(false);
-      if (result.ok) setCredentials(result.value); else setCredentialError(result.error);
-    });
     return () => { request.current++; };
   }, [client, node]);
+  useEffect(() => {
+    request.current++;
+    const token = ++credentialRequest.current;
+    setPending(false);
+    setCredentials([]); setCredentialError(null); setLoading(true);
+    client.listCredentials().then(result => {
+      if (token !== credentialRequest.current) return;
+      setLoading(false);
+      if (result.ok) {
+        setCredentials(result.value);
+        setCredential(old => result.value.some(c => c.id === old) ? old : '');
+      } else setCredentialError(result.error);
+    });
+    return () => { credentialRequest.current++; };
+  }, [client, node, credentialRefreshKey]);
   const patch: NodeUpdatePatch = {};
   if (alias !== node.alias) patch.alias = alias;
   if (host !== node.host) patch.host = host;
@@ -36,10 +49,14 @@ export function NodeEdit({ node, onSaved, onCancel }: {
   const changed = Object.keys(patch).length > 0;
   const valid = !!alias && !!host && !!credential && !!port && Number.isInteger(Number(port)) && Number(port) >= 1 && Number(port) <= 65535;
   async function save() {
-    if (!changed || !valid || pending || loading || credentialError) return;
+    if (!changed || !valid || pending || saving.current || loading || credentialError || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)) return;
     const token = ++request.current;
+    saving.current = true;
+    const savedCredentialID = credential;
+    onSavePendingChange?.(savedCredentialID, true);
     setPending(true); setError(null);
     const result = await client.updateNode(node.id, patch);
+    saving.current = false; onSavePendingChange?.(savedCredentialID, false);
     if (token !== request.current) return;
     setPending(false);
     if (!result.ok) { setError(result.error); return; }
@@ -56,13 +73,13 @@ export function NodeEdit({ node, onSaved, onCancel }: {
       <label>SSH 地址 <input aria-label="编辑 SSH 地址" value={host} onChange={e => setHost(e.target.value)} /></label>
       <label>SSH 端口 <input aria-label="编辑 SSH 端口" type="number" min="1" max="65535" step="1" value={port} onChange={e => setPort(e.target.value)} /></label>
       <label>已有凭据 <select aria-label="编辑 SSH 凭据" disabled={loading || !!credentialError} value={credential} onChange={e => setCredential(e.target.value)}>
-        {!credentials.some(c => c.id === node.credentialId) ? <option value={node.credentialId}>{node.credentialId}</option> : null}
-        {credentials.map(c => <option key={c.id} value={c.id}>{c.name} · {c.type} · {c.id}</option>)}
+        <option value="">请选择已有凭据</option>
+        {credentials.map(c => <option key={c.id} value={c.id} disabled={deletingCredentials.includes(c.id)}>{c.name} · {c.type} · {c.id}</option>)}
       </select></label>
-      <button disabled={pending || loading || !!credentialError || !valid || !changed} onClick={save}>保存 Node 修改</button>
+      <button disabled={pending || saving.current || loading || !!credentialError || !valid || !changed || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)} onClick={save}>保存 Node 修改</button>
     </fieldset>
     {pending ? <p role="status">正在保存 Node…</p> : null}
-    <button onClick={() => { request.current++; onCancel(); }}>取消 Node 编辑</button>
+    <button onClick={() => { request.current++; credentialRequest.current++; onCancel(); }}>取消 Node 编辑</button>
     <p>保存仅修改中心 Node 元数据。连接信息变化后，请显式重新测试 SSH。</p>
   </section>;
 }

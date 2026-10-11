@@ -31,13 +31,21 @@ export function NodesPage() {
     setRefreshKey(old => old + 1);
   };
   const [selected, setSelected] = useState('');
+  const [credentialRefreshKey, setCredentialRefreshKey] = useState(0);
+  const [deleteTarget, setDeleteTarget] = useState<{ client: typeof client; id: string } | null>(null);
+  const [credentialWrites, setCredentialWrites] = useState<{ client: typeof client; id: string; kind: 'delete' | 'save' }[]>([]);
+  const deleting = [...credentialWrites.filter(w => w.client === client && w.kind === 'delete').map(w => w.id), ...(deleteTarget?.client === client ? [deleteTarget.id] : [])];
+  const saving = credentialWrites.filter(w => w.client === client && w.kind === 'save').map(w => w.id);
+  const pendingCredential = (id: string, pending: boolean, kind: 'delete' | 'save') => {
+    setCredentialWrites(old => pending ? [...old, { client, id, kind }] : old.filter(w => !(w.client === client && w.id === id && w.kind === kind)));
+  };
 
   return (
     <div className="page">
       <PageHeader title="Nodes" subtitle="Persisted node records" />
       <button disabled={loading} onClick={() => setRefreshKey((old) => old + 1)}>刷新 Node 列表</button>
-      <NodeOnboarding nodes={nodes} refreshKey={refreshKey} onUpdated={updated} onCreated={() => setRefreshKey((old) => old + 1)} />
-      <NodeClone key={source.generation} nodes={nodes} onCreated={() => setRefreshKey((old) => old + 1)} />
+      <NodeOnboarding deletingCredentials={deleting} savingCredentials={saving} onDeleteTargetChange={id => setDeleteTarget(id ? { client, id } : null)} onDeletePendingChange={(id, pending) => pendingCredential(id, pending, 'delete')} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')} credentialRefreshKey={credentialRefreshKey} onCredentialsChanged={() => setCredentialRefreshKey(v => v + 1)} nodes={nodes} refreshKey={refreshKey} onUpdated={updated} onCreated={() => setRefreshKey((old) => old + 1)} />
+      <NodeClone key={source.generation} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')} nodes={nodes} onCreated={() => setRefreshKey((old) => old + 1)} />
 
       {loading ? <Spinner label="Loading nodes…" /> : null}
       {error ? <ErrorBlock error={error} title="Failed to load nodes" /> : null}

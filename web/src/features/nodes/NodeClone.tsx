@@ -5,11 +5,14 @@ import type { ApiError } from '../../api/errors';
 import type { CloneNodeInput, CloneNodeResult, CredentialView, NodeQuotaPolicy, NodeSummary } from '../../api/types';
 import { ErrorBlock } from '../../components';
 
-export function NodeClone({ nodes, onCreated }: { nodes: NodeSummary[]; onCreated: () => void }) {
+export function NodeClone({ nodes, onCreated, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onSavePendingChange }: { credentialRefreshKey?: number; deletingCredentials?: string[]; savingCredentials?: string[]; onSavePendingChange?: (id: string, pending: boolean) => void; nodes: NodeSummary[]; onCreated: () => void }) {
   const api = useApiClient();
   const request = useRef(0);
+  const saving = useRef(false);
+  const [loadingCredentials, setLoadingCredentials] = useState(true);
   const [source, setSource] = useState('');
   const [input, setInput] = useState<CloneNodeInput>({ alias: '', host: '', port: 22, credential: '', api_address: '' });
+  const currentCredential = useRef(input.credential); currentCredential.current = input.credential;
   const [credentials, setCredentials] = useState<CredentialView[]>([]);
   const [credentialError, setCredentialError] = useState<ApiError | null>(null);
   const [pending, setPending] = useState(false);
@@ -21,18 +24,30 @@ export function NodeClone({ nodes, onCreated }: { nodes: NodeSummary[]; onCreate
     setPending(false); setConfirmation(null); setResult(null); setError(null);
   }
   useEffect(() => {
-    invalidate(); setCredentials([]); setCredentialError(null);
+    invalidate();
+  }, [api]);
+  useEffect(() => {
+    request.current++; setPending(false);
+    setCredentials([]); setCredentialError(null); setLoadingCredentials(true);
     let current = true;
     api.listCredentials().then(value => {
       if (!current) return;
-      if (value.ok) setCredentials(value.value); else setCredentialError(value.error);
+      setLoadingCredentials(false);
+      if (value.ok) {
+        setCredentials(value.value);
+        if (!value.value.some(c => c.id === currentCredential.current)) {
+          setInput(old => ({ ...old, credential: '' }));
+          setConfirmation(null); setResult(null); setError(null);
+        }
+      } else setCredentialError(value.error);
     });
     return () => { current = false; request.current++; };
-  }, [api]);
+  }, [api, credentialRefreshKey]);
   function edit<K extends keyof CloneNodeInput>(key: K, value: CloneNodeInput[K]) {
     invalidate(); setInput(old => ({ ...old, [key]: value }));
   }
   async function confirm() {
+    if (saving.current || loadingCredentials || credentialError || (deletingCredentials.includes(input.credential) || savingCredentials.includes(input.credential)) || !credentials.some(c => c.id === input.credential)) return;
     invalidate(); const token = request.current; setPending(true);
     const value = await api.getNodeQuota(source);
     if (token !== request.current) return;
@@ -42,9 +57,12 @@ export function NodeClone({ nodes, onCreated }: { nodes: NodeSummary[]; onCreate
     else setError(value.error);
   }
   async function create() {
-    if (!confirmation) return;
+    if (!confirmation || saving.current || loadingCredentials || credentialError || (deletingCredentials.includes(input.credential) || savingCredentials.includes(input.credential)) || !credentials.some(c => c.id === input.credential)) return;
     const token = ++request.current; setPending(true); setError(null); setResult(null);
+    const savedCredentialID = input.credential;
+    saving.current = true; onSavePendingChange?.(savedCredentialID, true);
     const value = await api.cloneNode(source, input);
+    saving.current = false; onSavePendingChange?.(savedCredentialID, false);
     if (token !== request.current) return;
     setPending(false); setConfirmation(null);
     if (value.ok) { setResult(value.value); onCreated(); }
@@ -64,19 +82,19 @@ export function NodeClone({ nodes, onCreated }: { nodes: NodeSummary[]; onCreate
     <label>新名称 <input aria-label="Clone new alias" value={input.alias} onChange={e => edit('alias', e.target.value)} /></label>
     <label>新 SSH 地址 <input aria-label="Clone new host" value={input.host} onChange={e => edit('host', e.target.value)} /></label>
     <label>新 SSH 端口 <input aria-label="Clone SSH port" type="number" min="1" max="65535" value={input.port} onChange={e => edit('port', Number(e.target.value))} /></label>
-    <label>已有凭据 <select aria-label="Clone credential" value={input.credential} onChange={e => edit('credential', e.target.value)}>
+    <label>已有凭据 <select aria-label="Clone credential" disabled={loadingCredentials || !!credentialError} value={input.credential} onChange={e => edit('credential', e.target.value)}>
       <option value="">请选择已有凭据</option>
-      {credentials.map(credential => <option key={credential.id} value={credential.id}>{credential.name} · {credential.type} · {credential.id}</option>)}
+      {credentials.map(credential => <option key={credential.id} value={credential.id} disabled={deletingCredentials.includes(credential.id)}>{credential.name} · {credential.type} · {credential.id}</option>)}
     </select></label>
     <label>新 Core API 地址 <input aria-label="Clone Core APIAddress" value={input.api_address} onChange={e => edit('api_address', e.target.value)} /></label>
-    <button disabled={pending || !selected || !input.alias || !input.host || !input.credential || !input.api_address || !Number.isInteger(input.port) || input.port < 1 || input.port > 65535} onClick={confirm}>克隆新节点</button>
+    <button disabled={pending || saving.current || loadingCredentials || !!credentialError || (deletingCredentials.includes(input.credential) || savingCredentials.includes(input.credential)) || !credentials.some(c => c.id === input.credential) || !selected || !input.alias || !input.host || !input.credential || !input.api_address || !Number.isInteger(input.port) || input.port < 1 || input.port > 65535} onClick={confirm}>克隆新节点</button>
     <button onClick={invalidate}>取消克隆</button>
     {pending ? <p role="status">正在请求…</p> : null}
     {confirmation && selected ? <div aria-label="确认克隆">
       <p>源：{selected.alias} · {source}；新节点：{input.alias} · {input.host}:{input.port} · 凭据 {input.credential} · Core API {input.api_address}</p>
       <p>源 A：{policyText(confirmation.policy)}</p>
       <p>复制源已保存的 A quota/mode，0 表示耗尽、缺失仍缺失；仅中心保存，不表示限制已同步。以克隆成功结果中的实际源保存版本和 A 为准。</p>
-      <button disabled={pending} onClick={create}>确认克隆新节点</button>
+      <button disabled={pending || saving.current || loadingCredentials || !!credentialError || (deletingCredentials.includes(input.credential) || savingCredentials.includes(input.credential)) || !credentials.some(c => c.id === input.credential)} onClick={create}>确认克隆新节点</button>
     </div> : null}
     {result ? <div>
       <p role="status">新 Node 已保存：{result.node.ID}；Draft 版本 {String(result.draft.draft_version)}；源 {result.source.node_id} 保存版本 {String(result.source.draft_version)} · {result.source.saved_at}；A：{policyText(result.node_policy)}。尚未应用。</p>

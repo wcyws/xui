@@ -318,6 +318,60 @@ try {
   assert.equal(button('创建 Node').props.disabled,true);const pendingCreate=calls.length;await act(async()=>button('创建 Node').props.onClick());assert.equal(calls.length,pendingCreate);
   delayCredentialList=false;await click('重读凭据列表');await act(async()=>stale({ok:true,value:[{...bCredential,name:'late stale credential'}]}));
   assert.doesNotMatch(markup(),/late stale credential/);assert.equal(control('A quota bytes').props.value,'789');
+  // Deleting an unrelated credential preserves the accepted Task, management
+  // prerequisites and independent A/history subtree. This is interaction proof.
+  const disposable = { ...bCredential, id: 'delete/unreferenced', name: 'delete safe' };
+  let deleteList = [bCredential, disposable], refuseDelete = true;
+  const deletionAPI = { ...isolated,
+    listCredentials: async () => ({ ok: true, value: [...deleteList] }),
+    deleteCredential: async id => {
+      if (refuseDelete) return { ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'INTERNAL_ERROR', requestId: 'delete-refusal', message: 'internal error' } };
+      deleteList = deleteList.filter(c => c.id !== id); return { ok: true, value: { id } };
+    },
+  };
+  await act(async () => renderer.update(React.createElement(ApiProvider, { client: deletionAPI }, React.createElement(NodesPage))));
+  await change('管理已有 Node', bNode.id); await click('测试 SSH（fresh）');
+  await change('Node release', 'v0.1.3'); await change('Core type', 'xray'); await change('Core version', '26.7.28'); await change('Core API 地址', 'delete-input-preserved');
+  await change('A quota bytes', '789');
+  const aBeforeDelete = renderer.root.findByProps({ 'aria-label': 'A quota bytes' }).parent.parent;
+  await change('SSH 凭据', disposable.id); await click('删除此凭据'); await click('取消凭据删除');
+  await click('删除此凭据'); await click('确认删除此凭据'); assert.match(markup(), /delete-refusal/); exactTask();
+  assert.equal(control('Core API 地址').props.value, 'delete-input-preserved'); assert.equal(button('开始 Bootstrap').props.disabled, false);
+  refuseDelete = false; await click('确认删除此凭据'); exactTask();
+  assert.equal(control('Core API 地址').props.value, 'delete-input-preserved'); assert.equal(button('开始 Bootstrap').props.disabled, false); assert.match(markup(), /SSH 测试完成/);
+  assert.equal(control('A quota bytes').props.value, '789'); assert.equal(control('A quota bytes').parent.parent, aBeforeDelete);
+  // A current typed trust challenge must also survive credential-only reads
+  // and deletion. Its original version/candidate remain the explicit confirm input.
+  const trustDisposable = { ...disposable, id: 'delete/trust-unrelated' };
+  deleteList = [bCredential, trustDisposable]; refuseDelete = true;
+  const deleteChallenge = { type: 'ssh_trust_confirmation_required', node_id: bNode.id,
+    trusted: { endpoint: 'old-trust.example:2227', algorithm: 'ssh-ed25519', fingerprint: 'SHA256:delete-old', version: '9007199254741099', confirmed: false },
+    observed: { endpoint: 'new-trust.example:2228', algorithm: 'ssh-ed25519', fingerprint: 'SHA256:delete-candidate' },
+  };
+  const confirmations = [];
+  const trustDeletionAPI = { ...deletionAPI,
+    testNodeSSH: async () => ({ ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'CONFLICT', requestId: 'typed-trust-request', message: 'confirm trust', details: deleteChallenge } }),
+    confirmHostKey: async (id, input) => { confirmations.push({ id, input }); return { ok: true, value: { node_id: id, trusted: { ...deleteChallenge.trusted, ...deleteChallenge.observed, confirmed: true } } }; },
+  };
+  await act(async () => renderer.update(React.createElement(ApiProvider, { client: trustDeletionAPI }, React.createElement(NodesPage))));
+  await change('管理已有 Node', bNode.id); await click('测试 SSH（fresh）');
+  await change('Node release', 'v0.1.3'); await change('Core type', 'xray'); await change('Core version', '26.7.28'); await change('Core API 地址', 'trust-delete-input'); await change('A quota bytes', '790');
+  const trustBefore = renderer.root.findByProps({ 'aria-label': 'SSH 信任确认' });
+  const trustMarkup = JSON.stringify(trustBefore.findAllByType('dd').map(x => x.children));
+  const preservedChallenge = () => {
+    const current = renderer.root.findByProps({ 'aria-label': 'SSH 信任确认' });
+    assert.equal(current, trustBefore); assert.equal(JSON.stringify(current.findAllByType('dd').map(x => x.children)), trustMarkup);
+    assert.equal(button('确认此主机密钥').props.disabled, false); exactTask();
+    assert.equal(control('Core API 地址').props.value, 'trust-delete-input'); assert.equal(control('A quota bytes').props.value, '790');
+    assert.deepEqual(confirmations, []);
+  };
+  await change('SSH 凭据', trustDisposable.id); await click('删除此凭据'); await click('取消凭据删除'); preservedChallenge();
+  await click('删除此凭据'); await click('确认删除此凭据'); assert.match(markup(), /delete-refusal/); preservedChallenge();
+  await click('重读凭据列表'); preservedChallenge();
+  refuseDelete = false; await click('删除此凭据'); await click('确认删除此凭据'); preservedChallenge();
+  await click('重读凭据列表'); preservedChallenge();
+  await click('确认此主机密钥');
+  assert.deepEqual(confirmations, [{ id: bNode.id, input: { expected_version: deleteChallenge.trusted.version, ...deleteChallenge.observed } }]);
   console.log('NodesPage component: PASS (exact wire, errors, confirmation/retest, manual Task, target switch, pending/failed API source isolation)');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
