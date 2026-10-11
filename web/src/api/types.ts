@@ -826,3 +826,43 @@ export interface TemplateDeleteReport { template_id: string }
 /** Original single-credential committed DELETE report. */
 export interface CredentialDeleteReport { id: string }
 export interface NodeDeleteReport { id: string }
+
+/** Saved observations from the center DB. These never imply current online state. */
+export interface SavedSection<T> { value: T; duration_ns: string; error: string | null }
+export interface SavedSystem {
+ cpu: { usage_percent: number; sample_interval_ms: number } | null;
+ load: { load1: number; load5: number; load15: number } | null;
+ memory: { total_bytes: string; available_bytes: string; used_bytes: string } | null;
+ swap: { total_bytes: string; free_bytes: string; used_bytes: string } | null;
+ disk: { path: string; total_bytes: string; free_bytes: string; used_bytes: string } | null;
+ network: { name: string; received_bytes: string; sent_bytes: string }[] | null;
+ uptime: { seconds: string } | null;
+ kernel: { release: string } | null;
+ unavailable: Record<string, string> | null;
+}
+export interface SavedXray {
+ runtime: { pid: number; rss_bytes: string; started_at: string; exit_status: number } | null;
+ version: string | null; automatic_restart_count: string | null;
+ listeners: { protocol: string; address: string; port: number }[] | null;
+ unavailable: Record<string, string> | null;
+}
+export interface SavedRunningConfig { source_revision_id: string; requested_revision_id: string; running_revision_id: string; core_type: string; core_version: string; runtime_state: string; status: string }
+export interface SavedDirection { scope_id: string; uplink_total: string; downlink_total: string; cycle_usage: string; updated_at: string }
+export interface SavedTraffic {
+ node_id: string; source: string;
+ node: { inbound_total: string; outbound_total: string; cycle_usage: string; updated_at: string } | null;
+ clients: SavedDirection[] | null; inbounds: SavedDirection[] | null; outbounds: SavedDirection[] | null;
+}
+export interface SavedCertificate { profile_id: string; dns_names: string[] | null; not_after: string; last_result: { stage: string; outcome: string; time: string; failure_step: string } }
+export interface SavedConfirmation {
+ node_id: string; revision_id: string; core_type: string; core_version: string; observed_at: string; confirmed: boolean; reason: string;
+ limits: { node_usage_mode: string; node_quota_bytes: string; node_cycle_usage: string; client_eligibilities: { client_id: string; eligible: boolean; reason: string; expires_at: string | null }[]; decisions: { scope: { type: string; id: string }; allowed: boolean; reason: string }[] } | null;
+}
+export interface SavedObservation {
+ node_id: string; received_at: string; schema_version: string; request_id: string;
+ system: SavedSection<SavedSystem>; xray: SavedSection<SavedXray>;
+ running_config: SavedSection<SavedRunningConfig | null>; traffic: SavedSection<SavedTraffic>;
+ certificates: SavedSection<SavedCertificate[] | null>;
+ runtime_confirmation: SavedSection<SavedConfirmation | null> | null;
+}
+export interface SavedNodeDetail { node: NodeSummary; observation: SavedObservation | null; read_at: string }

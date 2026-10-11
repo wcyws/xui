@@ -1,3 +1,4 @@
+import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
@@ -192,6 +193,7 @@ class MockApiClient implements ApiClient {
     return ok(summary);
   }
 
+  async getNodeDetail(_id: string): Promise<Result<SavedNodeDetail>> { return err('network', 'unreachable', 'Saved observation provider unavailable'); }
   async listNodes(): Promise<Result<NodeSummary[]>> {
     await delay(READ_LATENCY_MS);
     return ok(clone(mockNodes));

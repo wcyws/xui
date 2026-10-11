@@ -17,8 +17,11 @@ import (
 
 func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	first := snapshotmigrations.Definitions()
-	if len(first) != 1 || first[0].Version != 2007 || first[0].Name != "create_node_snapshots" || first[0].Up == nil {
-		t.Fatalf("Definitions() = %#v, want one 2007/create_node_snapshots/up migration", first)
+	if len(first) != 2 || first[0].Version != 2007 || first[0].Name != "create_node_snapshots" || first[0].Up == nil {
+		t.Fatalf("Definitions() = %#v, want 2007/create_node_snapshots and 3007/create_node_observations", first)
+	}
+	if first[1].Version != 3007 || first[1].Name != "create_node_observations" || first[1].Up == nil {
+		t.Fatal(first[1])
 	}
 	first[0].Version = 99
 	first[0].Name = "mutated"
@@ -35,10 +38,19 @@ func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("first Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 4 || report.Applied[3].Version != 2007 || report.Applied[3].Name != "create_node_snapshots" || report.CurrentVersion != 2007 {
-		t.Fatalf("first migration report = %#v, want 2007/create_node_snapshots as current", report)
+	if len(report.Applied) != 6 || report.Applied[3].Version != 2007 || report.Applied[3].Name != "create_node_snapshots" || report.CurrentVersion != 3007 {
+		t.Fatalf("first migration report = %#v, want 3007/create_node_observations as current", report)
 	}
 
+	var observationSQL string
+	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE name='node_observations'`).Scan(&observationSQL); err != nil {
+		t.Fatal(err)
+	}
+	for _, fragment := range []string{"node_id TEXT PRIMARY KEY", "received_at TEXT NOT NULL", "raw BLOB NOT NULL", "REFERENCES nodes(id) ON UPDATE RESTRICT ON DELETE RESTRICT"} {
+		if !strings.Contains(observationSQL, fragment) {
+			t.Fatal("complete schema missing", fragment, observationSQL)
+		}
+	}
 	var tableSQL string
 	if err := db.QueryRow(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'node_snapshots'`).Scan(&tableSQL); err != nil {
 		t.Fatalf("observe node_snapshots schema: %v", err)
@@ -68,8 +80,8 @@ func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("idempotent Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != 2007 {
-		t.Fatalf("idempotent migration report = %#v, want no-op/current 2007", report)
+	if len(report.Applied) != 0 || report.CurrentVersion != 3007 {
+		t.Fatalf("idempotent migration report = %#v, want no-op/current 3007", report)
 	}
 }
 

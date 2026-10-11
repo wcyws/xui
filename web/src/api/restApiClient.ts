@@ -1,3 +1,4 @@
+import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
@@ -131,6 +132,20 @@ function parseNodeSummary(value: unknown): NodeSummary | null {
     createdAt: value.created_at,
     updatedAt: value.updated_at,
   };
+}
+
+// The Go response is an explicit allowlist. Require the observation envelope,
+// section availability and exact strings without converting counters to Number.
+function isSavedObservation(value: unknown, id: string): value is SavedObservation {
+  if (!isObject(value) || value.node_id !== id || value.schema_version !== 'snapshot.xui/v1' || !isNonEmptyString(value.request_id) || !isTimestamp(value.received_at)) return false;
+  const section = (v: unknown) => isObject(v) && 'value' in v && typeof v.duration_ns === 'string' && /^-?\d+$/.test(v.duration_ns) && (v.error === null || typeof v.error === 'string');
+  if (!['system', 'xray', 'running_config', 'traffic', 'certificates'].every(k => section(value[k]))) return false;
+  if (!(value.runtime_confirmation === null || section(value.runtime_confirmation))) return false;
+  const traffic = (value.traffic as JsonObject).value;
+  if (!isObject(traffic)) return false;
+  const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);
+  if (traffic.node !== null && (!isObject(traffic.node) || !['inbound_total', 'outbound_total', 'cycle_usage'].every(k => exact((traffic.node as JsonObject)[k])))) return false;
+  return ['clients', 'inbounds', 'outbounds'].every(k => traffic[k] === null || Array.isArray(traffic[k]) && (traffic[k] as unknown[]).every(r => isObject(r) && typeof r.scope_id === 'string' && ['uplink_total', 'downlink_total', 'cycle_usage'].every(field => exact(r[field]))));
 }
 
 function parseNodeList(body: unknown): NodeSummary[] | null {
@@ -541,6 +556,20 @@ class RestApiClient implements ApiClient {
     }
 
     return dashboardUnavailable('invalid_response');
+  }
+
+  async getNodeDetail(id: string): Promise<Result<SavedNodeDetail>> {
+    let response: Response;
+    try { response = await fetch('/api/v1/nodes/' + encodeURIComponent(id), { method: 'GET', cache: 'no-store' }); }
+    catch { return err('network', 'unreachable', 'Node detail request is unreachable'); }
+    let body: unknown;
+    try { body = await response.json(); } catch { return nodeListInvalidResponse(); }
+    const failure = parseBackendError(body);
+    if (failure) return { ok: false, error: failure };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !isObject(body.data)) return nodeListInvalidResponse();
+    const data = body.data; const node = parseNodeSummary(data.node);
+    if (!node || node.id !== id || !isTimestamp(data.read_at) || !(data.observation === null || isSavedObservation(data.observation, id))) return nodeListInvalidResponse();
+    return ok({ node, observation: data.observation, read_at: data.read_at });
   }
 
   async listNodes(): Promise<Result<NodeSummary[]>> {

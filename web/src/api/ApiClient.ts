@@ -1,3 +1,4 @@
+import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
@@ -79,6 +80,7 @@ export interface ApiClient {
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>>;
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>>;
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>>;
+  getNodeDetail(id: string): Promise<Result<SavedNodeDetail>>;
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
   getNode(id: string): Promise<Result<NodeDetail>>;

@@ -25,6 +25,7 @@ import (
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storesnapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	storetemplates "github.com/wcyws/xui/internal/controller/store/templates"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
@@ -195,6 +196,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeListReader:          domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:             domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
 		NodeDeleter:             domainnodes.NewNodeDeleter(nodeRepository),
+		NodeDetailReader:        domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor))),
 		NodeHostKeyConfirmer:    domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:           domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
 		TaskReader:              domaintasks.NewTaskReader(taskRepository),

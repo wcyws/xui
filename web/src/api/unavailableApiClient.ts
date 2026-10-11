@@ -1,3 +1,4 @@
+import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
@@ -65,6 +66,7 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  getNodeDetail(_id: string): Promise<Result<SavedNodeDetail>> { return unavailable(); }
   listNodes(): Promise<Result<NodeSummary[]>> {
     return unavailable();
   }

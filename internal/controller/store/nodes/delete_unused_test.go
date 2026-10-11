@@ -156,3 +156,28 @@ func TestRepositoryDeleteUnusedInvalidDependenciesAndTransactionCauses(t *testin
 		}
 	}
 }
+
+func TestRepositoryDeleteUnusedCompleteObservationSource(t *testing.T) {
+	db, repo, runner := unusedNodeFixture(t)
+	id := "exact/Node %2F"
+	if _, err := db.Exec(`INSERT INTO node_observations(node_id,received_at,raw) VALUES(?,'2026-01-02T03:04:05Z',X'00FF')`, id); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.DeleteUnused(context.Background(), id); !errors.Is(err, derrors.ErrConflict) || runner.calls != 1 {
+		t.Fatal(err, runner.calls)
+	}
+	if _, err := repo.Get(context.Background(), id); err != nil {
+		t.Fatal(err)
+	}
+	// The new table is a real RESTRICT reference, independent of its raw
+	// content and independent of DeleteUnused's existing ownership checks.
+	if _, err := db.Exec(`DELETE FROM nodes WHERE id=?`, id); err == nil {
+		t.Fatal("observation FK allowed generic delete")
+	}
+	if _, err := db.Exec(`INSERT INTO node_observations(node_id,received_at,raw) VALUES('absent','2026-01-02T03:04:05Z',X'00')`); err == nil {
+		t.Fatal("observation FK allowed absent Node")
+	}
+	if err := repo.DeleteUnused(context.Background(), "surviving-node"); err != nil {
+		t.Fatal(err)
+	}
+}

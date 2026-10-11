@@ -4,7 +4,10 @@ package telemetry
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"log/slog"
+	"time"
 
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 )
@@ -16,12 +19,19 @@ type NodeSnapshotRunner interface {
 
 // NodeSnapshotPoller pulls one Node observation and books its traffic section.
 type NodeSnapshotPoller struct {
-	runner NodeSnapshotRunner
-	store  *NodeSnapshotStore
+	runner       NodeSnapshotRunner
+	store        *NodeSnapshotStore
+	observations ObservationWriter
 }
 
 func NewNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapshotStore) *NodeSnapshotPoller {
 	return &NodeSnapshotPoller{runner: runner, store: store}
+}
+
+// NewCompleteNodeSnapshotPoller adds the independent saved-observation stage
+// to the existing traffic/coordinator polling chain.
+func NewCompleteNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapshotStore, observations ObservationWriter) *NodeSnapshotPoller {
+	return &NodeSnapshotPoller{runner: runner, store: store, observations: observations}
 }
 
 func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (NodeObservation, error) {
@@ -37,7 +47,20 @@ func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (NodeO
 	if err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
 	}
-	if err := p.store.StoreNodeSnapshot(ctx, nodeID, observation); err != nil {
+	receivedAt := time.Now().UTC()
+	trafficErr := p.store.StoreNodeSnapshot(ctx, nodeID, observation)
+	var savedErr error
+	if p.observations != nil {
+		savedErr = observationTargetMatches(nodeID, observation)
+		if savedErr == nil {
+			savedErr = p.observations.UpsertObservation(ctx, SavedNodeObservation{NodeID: nodeID, ReceivedAt: receivedAt, Raw: observation.Raw})
+		}
+		slog.InfoContext(ctx, "CONTROLLER_OBSERVATION_SAVE", "node_id", nodeID, "received_at", receivedAt, "saved", savedErr == nil)
+		if savedErr != nil {
+			savedErr = fmt.Errorf("complete observation save stage: %w", savedErr)
+		}
+	}
+	if err := errors.Join(trafficErr, savedErr); err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
 	}
 	return observation, nil
