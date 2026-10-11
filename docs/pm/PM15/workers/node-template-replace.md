@@ -180,7 +180,46 @@ node tools/node-templates-proof/run.mjs replace-proof --deps "$REPLACE_HOME/deps
 
 ## Worker实际交付
 
-待唯一Worker补本人真实取版/实读、实现commit、完整新input/oracle/实际命令/结果/限制与必要原件清单。
+本人 WORKER-PM15-1997 已完成本题实现与约定亲验，交直属 PM15-1997 集成/独立验收。实现、tests、原两 proof 扩展 commit：`6f4878e14aa22f076aeacaf24ccc80ab0f81a337`，detached tree；未建 branch/PR/辅助 agent/子会话，未管理 Zcode。本 Worker 交付记录另提交，两个精确 commit 随 delivered 返回；PM 唯一产品 PR 仍 #1998，本区不代写 PM 验收、未来 merge 或 archive。
+
+本人取版与实读：
+
+- 冻结本人 fetch/核 HEAD `de57fdd057061ddd20d842267dc694ca67627391`；完整读本 task 与原四来源，再沿实际 assigned README → USER_REQUIREMENTS → DELIVERY → Worker route → 本 task。实际身份 thread `01a12868-39ee-7ef3-8d8e-95752f3a148c`、turn `01a12868-3adb-7ef3-9b57-d22e6cc2b0b4`，本人 live/持久原 turn_context 核 `gpt-6.1-sol/xhigh`、never/danger-full-access，持久 thread/list 全分页 `nextCursor:null`。uid1002 capi；HOME/CODEX_HOME owner1002、mode0750/0770；auth/socket owner1002、mode0600，实际 socket 与 sudo-n exit0，只记录 metadata、不回显 secret。
+- PM 原 README commit `b6c577b580eab5a4550fc4be74309a05b41f7445` 本人 fetch/读正文，cherry-pick 实际 `2ee11031a5ec860583aba45df2ed1c8d504e871a`。PM 原 oracle commit `6b1acad678fedf64346eadeac0f021b9384081a8` 本人 fetch/读一词修正，cherry-pick 实际 `a6f9a843b2c5a780bcefa9cc274de34afe7dcc08`；源 A 用原 provider 支持的 outbound_only、目标 sum_in_out，不改 provider。原两指令已 handled；decision1079 交 PM 处理，不作为审批等待。
+- 定向本人读 PRODUCT P0/身份/保存应用/独立 A-B/硬边界，ARCHITECTURE 总体/依赖/单生成/模板段，实际 C08-F04/C02-F62/C29-F09 完整 current 三行、适用 API/直接 provider-consumer，PM15 README/PLAN/REFERENCE_NOTES 及相关 PM17/PM16/core；534 唯一 IDs，三行八字段 MD/CSV 本人核完全相同。catalog-baseline 只核对。#1993 仅完整 node/原未配置入口/PM亲验边界；#1995 仅新 NodeClone/源 A；不递归历史或重验 accepted。
+- 本人完整读 F04/instantiateNode/readNodeSnapshot/types、HTTP/node-arm decoder/common DecodeJSON、TemplatesPage/REST/types、Patch/copyDraftTx/GetTx/SaveTx、全 Binding ListBindingsByNodeTx、同 root/router、原 Xray Save/Clients Assign/CompileFrozen 与身份投影。固定只读 remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的完整 updateNode、findByUUID/update repository、DTO 已本人实读；采用明确配置选择及元数据/成员分离，拒绝成员 remove/add、live profile/trim/start/cache/events/分段写入。实际来源 commit/bytes/hash、read scope/采用原因在 `intake/`，不借用 PM/历史回执。
+
+本次实际改动 14/15 Worker 路径（原 instantiate_node_test.go 未制造改动），PM 单写 12 current/catalog 无 Worker 修改。HTTP 仅 node arm 接 true selector、严格拒 false/null/错误类型和旧两 arm 混入；Go bool 新分支只替换原 unconfigured guard，原无 selector 分支保留。原同一个 WithTx/current snapshot/target.GetTx/全 Binding 只读及 copyDraftTx/Patch/SaveTx/readback 复用，无第二 tx/DB/schema/迁移/CAS/cache/身份策略/自动 SSH-Compile-Push。正常页面新动作先 review、最终确认才 POST；取消/编辑/动作/来源/目标/template/API/Reload/client/unmount 沿原 token 失效。成功真实 target/template/version 和原 Xray/Clients 链接，失败保输入/code/request_id。
+
+本人必要验证均 exit0：相关三个 Go 包完整 `-count=1`（templates、httpapi/templates、app），现 REST/page（含 replacement 确认取消/迟到响应/失败与 client 变化）及 TS，原 `web/build-production.sh` 正常嵌入 SPA binary，原两 proof 中本题 `replace-prepare`/`replace-proof`/写后故障模式。最终正常运行 `run-6` 为 27 阶段；未跑旧 proof 全 CRUD/历史矩阵、全仓测试或 Core/Push专项。前两次准备校验在浏览器启动前因 proof 断言误用 SQL mode 列名停止，已修；后续补浏览器 PID/完整 sqlite_master 的必要重跑分别使用新 DB/key，最终仅 run-6 作为完整交付 oracle。原模式保留，原显式 `.local/node-templates/deps` 与本题各 Role 子目录仍可用。
+
+材料根为本人 assigned 下 `.local/node-templates/replace-1997-worker/`，目录0700/私有文件0600。完整 Worker 新 literal 的 `input.json` 原字节3957、SHA256 `fee6e723d2177c274dd1effa2379e6bcd35a4c40f06d4d20b76d60ae3cbd94ea`；全新 `worker-r1997-fresh-*` IDs/tag/路径/endpoint/UUID/auth/stat/额度/历史哨兵与 PM input 独立。最终 fresh DB/key 为 `controller-6.db` / `secret-6.key`。`run-6/input.json` 原字节副本、`expected.json` 完整 source/old、独立 `oracle.json` v1/source-v2/两P0 edited、`compiled.json` 最终配置/maps/Trace、27份 `*.db.json`、`http.json` method/path/input/body/status/request_id/UI controls、`commands.json` cwd/env/exit/PID 与两份原 polling log 全部保留；`verification.json` 另逐阶段核完整变化，`go-tests.log`/`go-test-command.json`、REST/TS/build/proof log 与 commands、`intake/` 实读版本在同根。
+
+最终亲验事实：
+
+- saved target/retry 原两入六出/Core/RawPatch 四组均不同，真实旧 CompileFrozen/CreateRevision/非空 applied，零 Binding；既有 Node/credential/trust、源 A outbound_only/目标 A sum_in_out 各不同额度、已有 Client B/真实贡献水位、非零 Task/snapshot 均进入全部15表基线。初始 sqlite_master 全33项（含 autoindex 与 SQL null）；fault-on 34项，去本题 trigger 后仍33项。
+- 正常 Templates 创建 v1 只读保存 source，source 先前 local 未 Save 不进入模板。新动作 review/Cancel 前后全部15表/schema相同、无 instantiate POST。最终确认一次 POST，target version2→3，仅 document/draft_version/updated_at 三列改，完整四组等于模板仅 APIAddress 覆写；created_at/旧 applied/immutable revision 及其他表保持。
+- 原 source Save 与显式 template v2 更新不追随旧 target；原 Xray 两P0 basic Submit 均零写，随后各自独立 Save，target version3→4→5；原 Clients 将已有 GlobalClient 明确关联两P0 IDs/enabled，只增目标 Binding。新 Controller/browser 同 DB/key读真实保存编辑，原 Compile消费真实 VLESS UUID/HY2Auth/stat、default/dialer、六 outbound/Core/API/raw/大数、身份 maps/Trace；后来未 Save 的 local port 不进入 Compile。Compile只读，旧 applied/Frozen、源/member/A-B/账本/Task/snapshot/credential/trust一直保持。
+- 原无 selector 请求对已有配置 target409；disabled/空 IDs Binding target409，原 Clients 已关联 target再替换409；missing target404且零初始化。均 full15/schema零写。真实 retry target UPDATE 进入 AFTER trigger 后 HTTP500/INTERNAL_ERROR、无 data/安全 message、request_id `b5dc51131991de1fb48d1fbc4a05a3e3`；原 SQL cause `replace_node_template_postwrite_cause (1811)` 的 errors.Is/As 在真实 Go test 日志保留，失败全15表/fault-on schema逐值相同。去 trigger 仅 schema恢复，用户再次 review/明确确认 retry 用当前模板v2、retry version2→3完整替换。另同 caller tx 测试核 current template/target、一次 WithTx/Binding read/SaveTx、commit失败零result及真实回滚。
+- 两正常 Controller PID2465650/2466423 exit0；两实际 Chrome PID2465658/2466432 已 close，/proc 均不存在。正常 binary 原件 `web/xpanel-controller` 29954120 bytes，SHA256 `bc38f907fd24338fd808b17ffd0fe86088a4eb88d22a6778fa3c95b89f26486e`，随原 DB/key保留。
+
+本人实际命令（cwd 为 assigned；完整参数和退出证据在 commands）：
+
+```sh
+REPLACE_HOME="$PWD/.local/node-templates/replace-1997-worker"
+node tools/node-templates-proof/run.mjs deps --deps "$REPLACE_HOME/deps"
+GOTMPDIR="$REPLACE_HOME/go-tmp" GOCACHE="$REPLACE_HOME/go-cache" GOMODCACHE="$REPLACE_HOME/go-mod" /usr/local/go/bin/go test ./internal/controller/templates ./internal/controller/httpapi/templates ./internal/controller/app -count=1
+node tools/node-templates-proof/run.mjs test --deps "$REPLACE_HOME/deps"
+node tools/node-templates-proof/run.mjs build --deps "$REPLACE_HOME/deps"
+node tools/node-templates-proof/run.mjs replace-proof --deps "$REPLACE_HOME/deps" --input "$REPLACE_HOME/input.json" --run-dir "$REPLACE_HOME/run-6" --db "$REPLACE_HOME/controller-6.db" --key "$REPLACE_HOME/secret-6.key" --port 24127 --binary "$PWD/web/xpanel-controller" --chrome /usr/bin/google-chrome
+```
+
+deps/test/build/runner 全部工具 cache/temp 显式落本题子目录，原 HOME/CODEX_HOME/auth 不改。复跑须换未存在 DB/key/空 run-dir（最终原件不是可覆盖重跑输入）；`prepare.go` 的 snapshot/replace-fail-on/fail-off 与真实 cause 定向 Go test 的实际命令均由 runner 保存。
+
+必要原件已实际 source→本人私有 `delivery/` 复制并逐 bytes/hash 比较，精确双绝对路径与 SHA256见 `manifest.json`，实现源文件另 `implementation-source-manifest.json`；不包含 checkout/Gitadmin/cache 或早期探索库。此处 stable 只是本 Role 必要证据保留，不冒称 PM archive。最终 task 交付记录和精确提交信息随最终 manifest 保留。
+
+限制：中心保存与 Compile 不证明运行/部署；旧 applied只是原历史 fixture指针，未造新 Push成功。原 polling 确实保持，fixture无效 SSH private key 在 SSH_AUTH 失败，日志可查，**不保证 production polling 不能独立写**。原缺 Profile provider、renderer方向及 HY2Auth 首尾空白拒绝限制保持；文件/地址/Interface未运行 Core。本题无产品合同未完成项；PM独立新 input/freshDB-key 亲验、唯一产品PR/current集成与验收/资源收口仍由 PM 执行。
+
 
 ## PM独立亲验与产品/子链收口
 
