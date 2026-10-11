@@ -1,6 +1,6 @@
 # 当前节点六普通出站显式本地删除 #1999
 
-## 当前合同 v1：冻结待实现
+## 当前合同 v1：已接通并经 PM 独立亲验
 
 唯一结果：[Issue #1999](https://github.com/wcyws/xui/issues/1999) 的正常 Xray 当前同 Node local 删除，沿原 Save、同 DB/key 新 Controller/browser 重开和原 Compile 消费。integrating `PM16-1999` 直属稳定 `SUPERVISOR`；唯一产品分支 `codex/pm16-outbound-delete`，初始基线 `d94bb2a9b7e7f69ee65172ea4fcff0a9b44da3eb`。原指派和全部边界取 `/work/xui/.local/supervisor-outbound-delete-20261011/assignment.md`，公开周期取 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6104289753)。旧 accepted 不恢复。
 
@@ -66,7 +66,7 @@ PM 单写十个 current/catalog（README/PLAN/WEB/REFERENCE_NOTES、STATUS/ARCHI
 /work/xui/.local/role-mailbox/venv/bin/python .local/outbound-delete-form/source/run.py --repo "$PWD" --input "$PWD/.local/outbound-delete-form/source/worker-input.json" --run-root "$PWD/.local/outbound-delete-form/run/worker-01"
 ```
 
-PM 在本人 assigned 同命令使用 `pm-input.json` 与 `run/pm-01`。默认原 `web/build-production.sh` /正常 Controller/embedded SPA；新 key、同库两进程、全新 browser profile、assigned cache/tmp（不改 HOME/CODEX_HOME/auth）、正常停进程、HTTP/完整 Compile 与所有快照保留。只保必要 source/input/结果/原 DB-key/normal binary 和 manifest，checkout/Gitadmin/cache 不做备份。
+PM 在本人 assigned 同命令使用 `pm-input.json` 与 `run/pm-01`。默认原 `web/build-production.sh` /正常 Controller/embedded SPA；新 key、同库两进程、全新 browser profile、assigned cache/tmp（不改 HOME/CODEX_HOME/auth）、正常停进程、HTTP/完整 Compile 与所有快照保留。只保必要 source/input/结果/原 DB-key/normal binary 和 manifest，checkout/Gitadmin/cache 不做备份。稳定可运行九source分别在 `/work/xui/.local/role-resources/01a128b9-1905-7e23-ae0a-546541a840fb/task-evidence/source/`（Worker）与 `/work/xui/.local/role-resources/01a128a0-109c-71f3-b82d-144b33f43299/task-evidence/source/`（PM）；另一授权 checkout 只将这九份本题源取到本人 assigned `.local/outbound-delete-form/source/`，按上方命令使用本人不同新 literal/fresh run-root，无需恢复旧 checkout/cache。
 
 最小证据闭环：
 
@@ -81,7 +81,7 @@ PM 独立读完整 fixed diff、真实 provider-consumer、每个 source 输入�
 
 Worker 首次核非空 thread/turn/model/effort/never/full、自有 HOME/CODEX_HOME/auth/socket owner/mode/sudo、detached cwd/HEAD/allowlist、完整持久 thread/list 分页含 cwd、原合同版，再用共享 venv 的 role-mailbox `report --role WORKER-PM16-1999 --kind status` 交来源理解/版本/证明边界/剩余项/写者/下一动作。实现关键共享链形成 checkpoint 时继续授权工作。只通过 `/work/xui/tools/role-mailbox/role-mailbox` 与直属 PM 通信。
 
-完整实现、最小可运行材料和本人新场景证据已提交后 `delivered` 并立即自然 final；不自行 accept/archive，不管理 PM 文档/Zcode/其它 Role。PM 独立验收/合理返修、唯一 PR 产品与十文档收口、合并及 Issue/#5 关闭同步、Worker 最新自然 completed/error=null/accepted/精确 archive、source→stable bytes/hash 和临时 Git/资源闭合后才向稳定 SUPERVISOR delivered/自然 final。checkpoint 不是审批。原1997/1995/1993/1990/1988final202/1986与 STATUS 全指定保全、1498/十 heads/c002/PM17/old-stack/native/managed/role-probe/shared.local/两历史 accepted未确认和 paused 不动，不 reconcile 或越级调查。
+完整实现、最小可运行材料和本人新场景证据已提交后 `delivered` 并立即自然 final；不自行 accept/archive，不管理 PM 文档/Zcode/其它 Role。PM 独立验收/合理返修、唯一 PR 产品与十文档收口、合并及任务 Issue 关闭/#5 结果同步、Worker 最新自然 completed/error=null/accepted/精确 archive、source→stable bytes/hash 和临时 Git/资源闭合后才向稳定 SUPERVISOR delivered/自然 final。checkpoint 不是审批。原1997/1995/1993/1990/1988final202/1986与 STATUS 全指定保全、1498/十 heads/c002/PM17/old-stack/native/managed/role-probe/shared.local/两历史 accepted未确认和 paused 不动，不 reconcile 或越级调查。
 
 ## Worker 本人交付记录
 
@@ -103,4 +103,12 @@ local 词法/presence、原 Go typed unknown/omitempty/null/零值规范化、re
 
 ## PM 独立验收与交付
 
-待本人完整 fixed diff/provider/source 审查、fresh literal/DB-key 亲验及同 PR/子链/Git/资源收口后写实。
+PM 本人独立完整审固定产品 `1d5a132038a5e5633682bc41f8ea414278b505b3`、Worker记录 `9f8cc1c028a62d98717207c7e8cab15d8e2dfb75` 与最小断言返修 `5a8a04738b0bba4424ae8cec0893ccd177bd3a8d` 全diff，真实provider-consumer与九source/两完整不同新literal/预先独立oracle输入和断言；集成本唯一branch分别为 `4e43e111`/`ffa39511`/`4bb84047`。产品只五允许路径，新组件/helper接原editGroup/formsEditKey/pending；原helpers、Go/API/schema/依赖/renderer/polling与调用边不变，styles未用。返修只原Save失败分别核code与request_id，产品hash相同，原normal证明复用；没有accepted后补材料或产品债。
+
+本人不同新 `pm-1999` literal/fresh SQLite-key，在 assigned `.local/outbound-delete-form/run/pm-01` 按默认正常build命令一次亲跑完成。真实页面Cancel零local/HTTP/DB写，四typed存活引用实际阻止并给位置；原Inbound Basic明确选保留Freedom、原Inbound Sockopt明确转保留HY2，再通过新Delete控件依次删六类代表，每次仅一个，完整幸存对象/顺序和inbounds/core/raw三文本原字节保持（两入站引用另由原表单明确修改）。未Save Validate/完整Compile读旧保存值；原Save只PATCH实际inbounds/outbounds，目标Document/draft_version/updated_at三列变化且2→3。原DB-key的新Controller/全新browser实际新候选不含六目标/VLESS内部身份，六幸存原协议控件、两P0基础与显式默认路由、真实中心Client/Binding回读一致。保存前、保存后、重开三份HTTP12Compile完整config/json/client/inbound/outbound maps、warnings/validation和每条Trace与预先literal oracle深比较相等，合法排序/trace变化按稳定ID/tag对齐，没有从实际回包构造预期。
+
+29浏览器pure、两启动跨度和两正常shutdown全schema/15表所有行比较通过，三个非零node_snapshots、另两个NodeDraft、applied/revision/Task、身份/四Binding、独立A/B非零政策和账本/watermark保持；仅一Save目标三列且version+1。两Controller进程exit0/正常停止、无fixture sentinel连接，原HTTP/各local文本/完整snapshot/source/inputs/oracles及原DB-key/normalbinary已稳定保存。PM本题组件、`XUI_OUTBOUND_DELETE_ONLY=1`页面与TS exit0，核23相关入口与no-op双向失效、两真实生成请求Abort/晚回包guard、Save失败local/code/request_id分别保留与生命周期；Worker受影响Copy/combination公共模式已通过。HTTP模拟与正常生产分列，prepare-only不计UI证据，不重跑旧accepted/全仓Go/SQLfault/Core网络-Push。
+
+local词法/presence/lossless numeric-token与完整幸存对象保持；新literal初次进入原typed Document的omitempty/null/零值/unknown与Go JSON tag规范化独立记录，正常local保存后完整typed值无额外差异。renderer继续按tag/id排序、选active arms、省略/默认与端侧过滤（WG interface/workers只保存，VLESS服务端字段只保值）；这些不推成运行不变。页面披露隐式default可能变化及opaque限制，可用原Basic明确保留出口，不自动清引用/路由/成员或补Freedom。VLESS/internal凭据不候选，C13-F03未接Go service保持；原polling不改，invalid SSH_AUTH仅隔离该次fixture，不保证生产polling不能独立写。无产品/材料债。
+
+唯一正式Worker最新返修turn `01a128c7-eb39-7992-a622-5350a7339700`已自然final_answer/completed/error=null，无在途写入/队列，PM独立accept后精确archive读回。Worker必要214文件（原213+manifest）已从本人新assigned稳定到 `/work/xui/.local/role-resources/01a128b9-1905-7e23-ae0a-546541a840fb/task-evidence/`，逐bytes/sha256全相等，原manifest `f0c2b50e976fc6a7f8a5dba112af2682946793ed1df472a412b10038aeae6204`。PM必要source/本人正常输入结果/验收与原DB-key/normalbinary稳定到 `/work/xui/.local/role-resources/01a128a0-109c-71f3-b82d-144b33f43299/task-evidence/`，只新增本题文件，不重包旧1997/1995/1993/1990/1988final202/1986。原始DB和二进制运行配置仍记录assigned执行路径，迁移的bytes不改写；另一checkout重跑使用完整source与新run-root，原DB-key成对保留。精确manifest、merge/Issue/#5、Workerclose及树/Git临时资源闭合事实只取[#1999](https://github.com/wcyws/xui/issues/1999)/原消息箱，产品与十current/catalog同[唯一PR#2000](https://github.com/wcyws/xui/pull/2000)，不为最终SHA/archive尾项另开PR。

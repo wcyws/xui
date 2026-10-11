@@ -114,7 +114,7 @@ Web 表单只有一条保存/生成路径：C29-F04 当前 texts → C29-F05/F06
 - TLS/REALITY 经原 SideInbound/SideOutbound 过滤。入站 REALITY 前四服务端字段输出，后五仅保存；配对/ShortID 附属 POST 只返回生成值到表单，未 Save 不持久。AllowInsecure 的 pinned 版本错误取 PRODUCT；证书文件提供方不由表单代替。
 - Sockopt 在 typed 配置同级，经 C16-F03 生成 streamSettings.sockopt；出站仅 VLESS/HY2 消费。FinalMask 经 C16-F06/F05；Mux 经 C16-F09 输出顶层，与 XMUX 分开。精确字段及平台/网络证明边界取原任务。
 - 出站 typed carriers → PM05 七协议 builder → C17-F03；VLESS 保内部 service_uuid/RAW+REALITY，不开放普通用户 UUID。Freedom final_rules 留原 JSON；WG Interface/Workers 仅保存。dependency 只作 graph/fingerprint；C17-F04 按明确 default_outbound_id 查真实 tag，改名/复制不自动重写路由。
-- 本地创建/同节点复制只进入原 typed 文本和保存链；保源与其他对象，新的 node-scoped ID/tag 与明确引用按任务生成。[#1999显式本地删除](../pm/PM16/workers/outbound-delete-form.md)冻结同一链的六普通协议 consumer：明确单对象/最终确认，存活 default/dependency 精确ID与in/out同级dialer精确tag阻止并定位，只减该对象、保完整幸存配置/顺序/三文本；复用原shared key/pending/no-op/两guard，原Save才持久、未Save Compile仍旧。所选自引用随对象删除，opaque不解释；隐式default可能变化、不补Freedom或自动清引用。C13-F03未接Go service状态保持，无新调用边；完整 Template/跨节点 Copy 不由本地操作推定，跨节点事务路径只见上方两段。
+- 本地创建/同节点复制只进入原 typed 文本和保存链；保源与其他对象，新的 node-scoped ID/tag 与明确引用按任务生成。[#1999显式本地删除](../pm/PM16/workers/outbound-delete-form.md#pm-独立验收与交付)已接同一链的六普通协议 consumer并经PM独立正常保存/重开/完整Compile亲验：明确单对象/最终确认，存活 default/dependency 精确ID与in/out同级dialer精确tag阻止并定位，只减该对象、保完整幸存配置/顺序/三文本；复用原shared key/pending/no-op/两guard，原Save才持久、未Save Compile仍旧。所选自引用随对象删除，opaque不解释；隐式default可能变化、不补Freedom或自动清引用。C13-F03未接Go service状态保持，无新调用边；完整 Template/跨节点 Copy 不由本地操作推定，跨节点事务路径只见上方两段。
 
 PM04 的显式身份创建/按 ID 读取/四字段身份更新/全局删除与完整 Binding assign 已由同库 Controller 装配及 `/clients` 消费；Binding 只经自身 repository 保存节点/入站关联与明确 Enabled，不调用 Draft patch，不隐式创建 B 策略。网页重读中心状态，用户进入原 Xray 工作区显式重新编译；保存、编译和实际 Push 各自独立。
 

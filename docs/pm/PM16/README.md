@@ -4,7 +4,7 @@
 
 当前唯一 integrating `PM16-1999` 直属稳定 `SUPERVISOR`；[#1999](https://github.com/wcyws/xui/issues/1999)、assigned `/work/xui/.worktrees/pm16-outbound-delete`、唯一 branch `codex/pm16-outbound-delete`。正常同 Node current local 明确选一个六普通协议 outbound，最终确认，按存活 typed ID/tag 引用阻止并定位；只删一个，完整幸存值/顺序/三个其它文本保持。原 Save/同 DB-key新 Controller-browser/完整 Compile；隐式 default可能变化，用户原 Basic可显式选保留出口，不自动清引用/补Freedom或保证流量不变。VLESS/internal凭据不进入候选，C13-F03仍未接Go服务。
 
-完整冻结合同、七 Worker允许路径、十 current/catalog单写与正常材料/独立oracle见 [本任务](workers/outbound-delete-form.md)，当前安排只取 [PLAN](PLAN.md)，本人实读/取舍见 [Reference](REFERENCE_NOTES.md#当前节点六普通出站显式本地删除-1999)。唯一正式 detached `WORKER-PM16-1999` 已从已推冻结 `1313ec0f` 启动，原thread `01a128b9-1905-7e23-ae0a-546541a840fb` / turn `01a128b9-19ed-7ea0-80c6-04c21c79c470`，实际Sol/high、never/full和完整列表cwd可见已核；create原request/result及live evidence在本人assigned `.local/outbound-delete-form/identity/`。入口待实现，创建/派工/准备provider核验不是能力验收。PM负责管理原唯一Worker、独立fresh literal/DB-key亲验、同唯一PR合并/Issue/子链/Git与必要证据收口，原accepted能力保有效合同与唯一原证据。
+正常删除入口已接通并由 PM 独立亲验；完整行为、允许路径、可运行材料及 local/typed/renderer 限制见 [本任务与独立验收](workers/outbound-delete-form.md#pm-独立验收与交付)，当前安排只取 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点六普通出站显式本地删除-1999)。PM 独立读完整 fixed diff/provider 和九 source/不同新 literal/独立 oracle，亲跑正常 embedded SPA：取消、四类引用阻止、原 Basic/Sockopt 明确改引用、六单删、未 Save 旧 Compile、原 Save 后同 DB-key 新 Controller/browser 实际候选/六幸存控件/两 P0 身份路由回读及三份完整 12 字段 Compile 相等。29 pure 与两启动跨度/两 shutdown 全 schema/15 表保全，一 Save 仅目标三列/version+1；组件/23相关入口与两 guard/Save失败两字段、TS/normalbuild通过。唯一正式 Worker 已自然 final/completed/error=null、独立 accepted/精确 archive；产品与十 current/catalog 同 [唯一 PR #2000](https://github.com/wcyws/xui/pull/2000)，精确合并/Issue/#5/Git/资源终态只取 #1999/原消息箱，原 accepted 合同与唯一证据保持。
 
 ## 已保存两P0跨节点入站Copy #1962
 
