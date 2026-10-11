@@ -6,6 +6,8 @@
 
 Integrating PM `PM00-2018` 直属 `SUPERVISOR`；唯一产品分支 `codex/pm00-task-feedback-2018`，assigned `/work/xui/.worktrees/pm00-task-feedback-2018`，原基线 `a36b5b18c4f2cd46885602b75bb8aab8a9e66fc8`。PM 首核 native/rollout `01a12ba1-9295-7683-9b0e-039c89e25e1a`、gpt-6-astra/medium、never/full、自有 capi，证据 `.local/task-feedback/preflight.md`。永久 PM00/PM07/PM16 ownership 不变。
 
+用户最新安排（`sup2018-manual-handoff-20261011`）是“本次自然停止后手动交接”：停止新增独立目标/替代Worker/额外会话，现唯一Worker和#2018实现、返修、PM独立亲验、合并及正常子链/材料收口继续；完整交付后delivered并自然final，由Supervisor高层收口，用户手动交接。若确需安全交回或继任先沿原链decision，不自行创建。
+
 冻结 v1（原提交 b22fdf3d），2026-10-11；文档窄补充按指令 `sup2018-catalog-caller-1201`。唯一正式 Worker 标识 `WORKER-PM00-2018`，直属 PM00-2018，assigned `/work/xui/.worktrees/worker-pm00-task-feedback-2018`，detached 于本合同提交；真实thread `01a12ba8-41f8-7632-ae9e-ca9e04ba0312`、首turn `01a12ba8-42e0-7481-afaa-f460519b3ab4` 已核native active/error=null及rollout，gpt-6.1-sol/max、never/full、自有capi；cwd列表1条/nextCursor=null，基线b22fdf3d。创建请求/结果与真实配置回执保留在 PM `.local/task-feedback/worker-request.json`、`worker-created.json` 和原 Issue。初始 gpt-6.1-sol/max：本结果需要共同实现持久顺序、流式读取、原 Push 生命周期与正常浏览器证明，选允许的 max 档；无辅助 agent。
 
 共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，工具 `/work/xui/tools/role-mailbox/role-mailbox`。启动完整读 [README](../../../README.md) 唯一链，本文件是 Worker route；职责取 [DELIVERY](../../../core/DELIVERY.md)，通信/创建/正常 close 取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。首次核配置/环境/cwd/HEAD并 report status，首次真实集成向 PM checkpoint，最后 delivered 后自然 final。只由 PM 联系、验收、合并和归档 Worker。
