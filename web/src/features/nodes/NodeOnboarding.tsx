@@ -21,8 +21,13 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
   const [credentialError, setCredentialError] = useState<ApiError | null>(null);
   const [savedCredential, setSavedCredential] = useState<CredentialView | null>(null);
   const [authRevision, setAuthRevision] = useState(0);
+  const [credentialSaves, setCredentialSaves] = useState<{ source: typeof client; ids: string[] }>({ source: client, ids: [] });
+  const pendingCredentials = credentialSaves.source === client ? credentialSaves.ids : [];
   const credentialRequest = useRef(0);
-  const currentSource = useRef(client); currentSource.current = client;
+  const currentSource = useRef(client);
+  const sourceGeneration = useRef(0);
+  if (currentSource.current !== client) { currentSource.current = client; sourceGeneration.current++; }
+  const sourceToken = sourceGeneration.current;
   const [managementBusy, setManagementBusy] = useState(false);
   useEffect(() => { setEditing(false); }, [client, refreshKey]);
   useEffect(() => { setSelected(''); setManagementBusy(false); setInstalling(false); }, [client]);
@@ -43,6 +48,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
     if (result.ok) setCredentials(result.value); else setCredentialError(result.error);
   }
   useEffect(() => {
+    setCredentialSaves({ source: client, ids: [] });
     setSavedCredential(null); setCredential(''); setInput({ name: '', type: 'password', username: '', secret: '' });
     readCredentials();
     return () => { credentialRequest.current++; };
@@ -57,6 +63,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
     setInput((old) => ({ ...old, secret: '' })); setMessage('凭据已持久保存。');
   };
   const createNode = async () => {
+    if (loadingCredentials || credentialError || !credentials.some(c => c.id === credential)) return;
     setBusy(true); setError(null); setMessage('');
     const result = await client.createNode({ alias, host, port: Number(port), credential });
     if (!active.current) return;
@@ -67,7 +74,11 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
   const node = nodes.find((n) => n.id === selected);
   const selectedCredential = credentials.find(c => c.id === credential);
   const currentNode = useRef(node); currentNode.current = node;
-  const authChanged = (id: string) => { if (active.current && currentSource.current === client && currentNode.current?.credentialId === id) { setAuthRevision(v => v + 1); setReceiptRevision(v => v + 1); } };
+  const authChanged = (id: string) => { if (active.current && currentSource.current === client && sourceToken === sourceGeneration.current && currentNode.current?.credentialId === id) { setAuthRevision(v => v + 1); setReceiptRevision(v => v + 1); } };
+  const credentialPending = (id: string, pending: boolean) => {
+    if (!active.current || currentSource.current !== client || sourceToken !== sourceGeneration.current) return;
+    setCredentialSaves(old => ({ source: client, ids: pending ? [...(old.source === client ? old.ids : []), id] : old.ids.filter(value => value !== id) }));
+  };
   const credentialSaved = (value: CredentialView) => {
     setSavedCredential(value); setEditingCredential(null); setCredentials(old => old.map(c => c.id === value.id ? value : c));
     setMessage(`凭据已持久保存：${value.name} · ${value.type} · ${value.id}。正在重读列表。`);
@@ -88,7 +99,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
         {savedCredential?.id === credential && !credentials.some(c => c.id === credential) ? <option value={savedCredential.id}>{savedCredential.name} · {savedCredential.type} · {savedCredential.id}（已保存；待列表重读）</option> : null}
         {credentials.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.type} · {c.id}</option>)}
       </select></label>
-      <button disabled={!selectedCredential || editing || !!editingCredential || (node?.credentialId === credential && (managementBusy || installing))} onClick={() => { setEditingCredential(selectedCredential ?? null); setMessage(''); }}>编辑此凭据</button>
+      <button disabled={!selectedCredential || pendingCredentials.includes(credential) || editing || !!editingCredential || (node?.credentialId === credential && (managementBusy || installing))} onClick={() => { setEditingCredential(selectedCredential ?? null); setMessage(''); }}>编辑此凭据</button>
       <details><summary>创建凭据</summary>
         <label>凭据名称 <input aria-label="凭据名称" value={input.name} onChange={(e) => setInput({ ...input, name: e.target.value })} /></label>
         <label>凭据类型 <select aria-label="凭据类型" value={input.type} onChange={(e) => setInput({ ...input, type: e.target.value as CreateCredentialInput['type'] })}><option value="password">password</option><option value="private_key">private_key</option></select></label>
@@ -99,22 +110,22 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
         <button disabled={busy || !!editingCredential || !input.name || !input.username || !input.secret} onClick={createCredential}>保存新凭据</button>
       </details>
     </fieldset>
-    {editingCredential ? <CredentialEdit credential={editingCredential} onCancel={() => setEditingCredential(null)} onSaved={credentialSaved} onAuthChanged={authChanged} /> : null}
+    {editingCredential ? <CredentialEdit credential={editingCredential} onCancel={() => setEditingCredential(null)} onSaved={credentialSaved} onAuthChanged={authChanged} onPendingChange={credentialPending} /> : null}
     <fieldset disabled={busy}>
       <legend>2. 创建持久 Node</legend>
       <label>Node 名称 <input aria-label="Node 名称" value={alias} onChange={(e) => setAlias(e.target.value)} /></label>
       <label>SSH 地址 <input aria-label="SSH 地址" value={host} onChange={(e) => setHost(e.target.value)} /></label>
       <label>SSH 端口 <input aria-label="SSH 端口" type="number" min="1" max="65535" value={port} onChange={(e) => setPort(e.target.value)} /></label>
-      <button disabled={busy || !alias || !host || !credential || !port} onClick={createNode}>创建 Node</button>
+      <button disabled={busy || loadingCredentials || !!credentialError || !selectedCredential || !alias || !host || !port} onClick={createNode}>创建 Node</button>
       <p>保存后使用持久地址执行管理动作；修改这些创建输入不会修改已有 Node。</p>
     </fieldset>
     <label>管理已有 Node <select aria-label="管理已有 Node" disabled={busy || installing} value={selected} onChange={(e) => { setEditing(false); setEditingCredential(null); setManagementBusy(false); setSelected(e.target.value); }}>
       <option value="">请选择 Node</option>
       {nodes.map((n) => <option key={n.id} value={n.id}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
     </select></label>
-    {node ? <button disabled={busy || installing || managementBusy || editing || !!editingCredential} onClick={() => setEditing(true)}>编辑此 Node</button> : null}
+    {node ? <button disabled={busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => setEditing(true)}>编辑此 Node</button> : null}
     {node && editing ? <NodeEdit key={JSON.stringify([node.id, refreshKey])} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`Node 已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
-    {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} authRevision={authRevision} editing={editing || editingCredential?.id === node.credentialId} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
+    {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} authRevision={authRevision} editing={editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
     {acceptedTask ? <BootstrapTaskReceipt key={`${selected}/${receiptRevision}/${acceptedTask.id}`} accepted={acceptedTask} /> : null}
   </section>;
 }
