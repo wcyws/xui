@@ -85,7 +85,19 @@ Worker 首次核非空 thread/turn/model/effort/never/full、自有 HOME/CODEX_H
 
 ## Worker 本人交付记录
 
-待正式 Worker 写实际 HEAD、采用/拒绝 Reference、最小测试/生产运行路径、结果和限制。
+本人 `WORKER-PM16-1999`，原 thread `01a128b9-1905-7e23-ae0a-546541a840fb` / turn `01a128b9-19ed-7ea0-80c6-04c21c79c470`；fresh 实核 `gpt-6.1-sol/high`、never/full、自有 capi HOME/CODEX_HOME/auth/socket owner/mode、sudo 与完整持久 thread/list 分页含 assigned cwd。证据在本人 `.local/outbound-delete-form/identity/`，不回显认证内容。初始 detached `1313ec0fcb4fd7801504f881d0fe589d8a620eba`，实读并 ff 集成 PM 单写 `a59a7ac3e795571dcd2d4e2bbc45c34c61ee207e`，无冲突，handled 回执原指令 `pm16-1999-current-sync-a59`。正文 v1 不变；本文只改本节，十 current/catalog 仍归 PM。
+
+固定产品提交 `1d5a132038a5e5633682bc41f8ea414278b505b3`：五个产品/测试允许路径，新组件与 lossless helper 只移除明确选择的一个实际 index，单独最终确认，聚合全部存活 typed 引用/最小 shape 错误。沿原 `editGroup('outbounds')`、formsEditKey/pending、Save；无 Go/API/schema/依赖或原业务代码删除。未用 styles。交付记录另作文档提交；完整最终 detached HEAD、两提交次序与源字节 manifest 见本人 `.local/outbound-delete-form/delivery/fixed-head.json`，不 push/PR/merge。
+
+本人完整读唯一启动链、本 v1、规定 PRODUCT/ARCHITECTURE/current C29-F04/F06 与 C13-F03、原四 Draft HTTP、实际页面/相关 helper/key/两 guard、REST/typed/Patch/store/router/app/IR/builders/compiler/Trace。本人核 clean pinned 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab mutate/confirmDelete、reference-cleanup plan/apply，以及 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 outbound Manager.GetDefaultHandler/AddHandler。采用明确对象、最终确认、local 与 Save 分开；拒绝普通 JSON clone、tag 级联引用/路由/balancer/dialer 清理、observer 同步及自动重载，未复制外部代码。隐式默认变化已披露，原 Basic 可显式选择幸存对象；C13-F03 仍未接 Go DeleteOutbound service。
+
+最小验证日志在本人 `.local/outbound-delete-form/tests/`：新组件、本题 `XUI_OUTBOUND_DELETE_ONLY=1` 页面模式，以及受影响 `XUI_OUTBOUND_COPY_ONLY=1`、`XUI_INBOUND_COPY_ONLY=1`、`XUI_COMBINATION_ONLY=1` 原公共模式和 TS 均 exit 0。核六候选无自动选择/独立最终确认/Cancel、四类精确路径与 ID-tag 分离、缺失-null-empty/自引用/所选重复/必要 parser、完整 lossless 幸存与原大数/数值 token、23 相关入口及 no-op 双向失效、两真实生成请求 abort/晚回包不写、原 Save 失败 local/code/request_id 保留及生命周期。公共模式是 HTTP 模拟证据；正常生产证据分列，不跑全仓 Go/SQLfault/Core/Push。并发 Vite 非使用的 websocket 端口提示及原 normalbuild 已有 audit/chunk 提示保留在原日志，未调整依赖。
+
+本人 fresh literal/DB/key 最终正常运行 `.local/outbound-delete-form/run/worker-04/`，执行本节上方默认命令仅将 run-root 改为 `run/worker-04`。原 `web/build-production.sh`/embedded SPA 正常二进制在固定产品 HEAD 构建；源码 hash 与 fixed commit 完全一致。真实控件 Cancel、四类阻止、原 Basic/Sockopt 明确改两引用、六次逐对象删除及三文本保全、未 Save Validate/完整旧 Compile、原 Save 实际 inbounds/outbounds 组与 version +1、同 DB/key 新 Controller/新 profile 回读六幸存原控件/两 P0 显式路由/真实中心身份 Binding，保存前/后/重开三份完整 HTTP12 Compile 与独立 literal oracle 全字段深比较均通过。完整 HTTP、实际 local 文本、回读、全 schema/15 表快照、启动跨度与两次 shutdown 比较、两进程 returncode 0/无 sentinel 连接及原 DB/key/binary 均保留。此前 worker-01/02 是本人脚本原控件标签/折叠定位错误，完整失败与 cleanup 保留；修正真实控件后 worker-03 全通过，worker-04 在固定提交加跨启动比较，不改 oracle 或弱化断言。
+
+完整九份可运行 source（两份不同新 literal、独立 oracle、browser/run/seed/snapshot/README/parent manifest）在本人 `.local/outbound-delete-form/source/`；parent 四原 source 本人只读与逐 hash 核相同，不执行旧 accepted 目标。PM-input 与 oracle 原字节保持；最小 runner 只增实际源码 hash/启动跨度断言，snapshot 增 seeded 非零当前实体校验，source 全文件与 executed source 一致。另一授权 assigned checkout 取得这些源后使用自己的 literal/fresh run-root 即可沿正常框架复跑。
+
+local 词法/presence、原 Go typed unknown/omitempty/null/零值规范化、renderer active-arm/排序/默认/省略与 runtime 分列在本人 `.local/outbound-delete-form/delivery/` 和各 mode-boundaries；保存的完整合法差异不以节选替代。全部 15 表/schema、3 非零 snapshot、独立其它节点/A-B/账本-watermark/身份 Binding/applied/revision/Task 保全，仅目标 Draft document/version/updated_at 三列变化。原 polling 未改，无效 SSH_AUTH 只隔离本次 fixture；没有 Core 网络或 Push 运行成功声明。材料完整 byte/hash 在 delivery manifest；剩余由 PM 独立 diff/provider/source 阅读和本人 PM literal 亲验、产品 cherry-pick 与接受收口，本人报告 delivered 后自然 final，不等 accept/archive。
 
 ## PM 独立验收与交付
 
