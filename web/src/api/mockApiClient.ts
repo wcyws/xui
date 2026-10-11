@@ -30,7 +30,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
-  CredentialView, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -162,6 +162,7 @@ class MockApiClient implements ApiClient {
 
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailableApiClient.listCredentials(); }
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return unavailableApiClient.createCredential(input); }
+  updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>> { return unavailableApiClient.updateCredential(id, patch); }
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>> { return unavailableApiClient.updateNode(nodeId, patch); }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return unavailableApiClient.testNodeSSH(nodeId); }
