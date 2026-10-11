@@ -119,3 +119,13 @@ PM亲跑并读取原阶段日志：实际traffic源错仍存其他成功段；�
 PM还亲跑新完整保存阶段/安全投影/同库HTTP/3007迁移/新DeleteUnused来源定向Go检查与router检查（[定向日志](/work/xui/.local/pm09-node-latest-details-2011/pm-targeted-tests.log)、[router日志](/work/xui/.local/pm09-node-latest-details-2011/pm-router-tests.log)），原命令真实Agent/默认30秒测试64.524秒通过（[原命令日志](/work/xui/.local/pm09-node-latest-details-2011/pm-production-command.log)）。原NodesPage与新NodeDetails组件/REST精度/target-source ABA/重读/关闭/卸载检查通过，正常web build及embedded浏览器通过。原整包scheduler日志串扰失败仍按Worker原记录保留，不把未改上游全部重验设为Gate。
 
 PM首次run的内存断言通过但快照文件覆盖，已作为明确材料缺陷返修；旧run及原失败证据保留，不能用首次run冒称完整多时点落盘证明。修后上述新run重新亲验和逐文件比较补齐了该缺项。获准12个catalog行只改67个允许字段、96个MD镜像字段与两条实际边；非白名单raw行/MD块、永久owner/points与STATUS保全段均未动，[文档核查](/work/xui/.local/pm09-node-latest-details-2011/documentation-check.json)。history/applied/可信readiness、当前网络执行与完整Node CRUD仍独立；没有新增产品审批项。
+
+### #2011 当前文档补正（原 delivery 1183 退回）
+
+Supervisor在产品PR2014合并后核对发现当前文档尚有缺项：WEB的deleteNode表格及当前删除说明未完整列入第九来源；四个catalog字段仍同时保留当前“八表”和后附“九来源”，Node详情说明又误挂在ShortID章节。产品证明、材料返修和Worker原生命周期已核通过，但PM delivery1183因此退回，不能把原终包视为本目标最终完成。
+
+按同一#2011授权，以原assigned的`codex/pm09-node-latest-details-doc-fix`仅作必要文档修正：WEB当前入口及说明统一九来源，Node详情移到API boundary下并从API表链接其唯一正文；C01-F09/C03-F03/C02-F12/C29-F02原位整理当前九来源条件，CSV与四个完整MD块的对应字段一致。#2009旧八来源/15表/ABORT证明、其余raw行/MD块、调用边、owner/ID及产品字节保持。原final-package/closeout/delivery1183原件保存在`/work/xui/.local/pm09-node-latest-details-2011/before-doc-fix-1183/`，不覆盖旧终态记录。
+
+本次仅核文档全文、内部链接、允许字段差量及未变产品bytes，复用上述PM产品亲验与Worker accepted/archive，不重跑产品或唤醒Worker。唯一必要doc-only修正PR及其合并、Issue和分支回收、新delivered终态取原#2011和消息箱；它不属于新产品能力周期。
+
+定向文档核查已通过（`/work/xui/.local/pm09-node-latest-details-2011/doc-fix-verification.json`）：仅上述四个文档路径，CSV四行七个responsibility/state_contract字段变化，四个MD完整块的40个对应字段与CSV一致（含补齐原Paths/Worker task镜像）；其他raw行/MD块、edges、STATUS与全部产品文件保持。WEB的#2009历史验收段逐字不变，Node详情正文逐字不变且仅一份、正确隶属API boundary，新增锚点链接可定位。原DeleteUnused源码只读核得九来源；无产品重测或新Worker动作。
