@@ -318,6 +318,28 @@ try {
   assert.equal(button('创建 Node').props.disabled,true);const pendingCreate=calls.length;await act(async()=>button('创建 Node').props.onClick());assert.equal(calls.length,pendingCreate);
   delayCredentialList=false;await click('重读凭据列表');await act(async()=>stale({ok:true,value:[{...bCredential,name:'late stale credential'}]}));
   assert.doesNotMatch(markup(),/late stale credential/);assert.equal(control('A quota bytes').props.value,'789');
+  // Deleting an unrelated credential preserves the accepted Task, management
+  // prerequisites and independent A/history subtree. This is interaction proof.
+  const disposable = { ...bCredential, id: 'delete/unreferenced', name: 'delete safe' };
+  let deleteList = [bCredential, disposable], refuseDelete = true;
+  const deletionAPI = { ...isolated,
+    listCredentials: async () => ({ ok: true, value: [...deleteList] }),
+    deleteCredential: async id => {
+      if (refuseDelete) return { ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'INTERNAL_ERROR', requestId: 'delete-refusal', message: 'internal error' } };
+      deleteList = deleteList.filter(c => c.id !== id); return { ok: true, value: { id } };
+    },
+  };
+  await act(async () => renderer.update(React.createElement(ApiProvider, { client: deletionAPI }, React.createElement(NodesPage))));
+  await change('管理已有 Node', bNode.id); await click('测试 SSH（fresh）');
+  await change('Node release', 'v0.1.3'); await change('Core type', 'xray'); await change('Core version', '26.7.28'); await change('Core API 地址', 'delete-input-preserved');
+  await change('A quota bytes', '789');
+  const aBeforeDelete = renderer.root.findByProps({ 'aria-label': 'A quota bytes' }).parent.parent;
+  await change('SSH 凭据', disposable.id); await click('删除此凭据'); await click('取消凭据删除');
+  await click('删除此凭据'); await click('确认删除此凭据'); assert.match(markup(), /delete-refusal/); exactTask();
+  assert.equal(control('Core API 地址').props.value, 'delete-input-preserved'); assert.equal(button('开始 Bootstrap').props.disabled, false);
+  refuseDelete = false; await click('确认删除此凭据'); exactTask();
+  assert.equal(control('Core API 地址').props.value, 'delete-input-preserved'); assert.equal(button('开始 Bootstrap').props.disabled, false); assert.match(markup(), /SSH 测试完成/);
+  assert.equal(control('A quota bytes').props.value, '789'); assert.equal(control('A quota bytes').parent.parent, aBeforeDelete);
   console.log('NodesPage component: PASS (exact wire, errors, confirmation/retest, manual Task, target switch, pending/failed API source isolation)');
 } finally {
   if (renderer) await act(async () => renderer.unmount());

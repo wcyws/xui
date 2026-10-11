@@ -20,7 +20,7 @@ import type { Result } from './errors';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -70,6 +70,7 @@ export interface ApiClient {
   // --- Nodes ---
   listCredentials(): Promise<Result<CredentialView[]>>;
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>>;
+  deleteCredential(id: string): Promise<Result<CredentialDeleteReport>>;
   updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>>;
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>>;
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>>;
