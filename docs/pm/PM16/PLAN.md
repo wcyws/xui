@@ -2,7 +2,7 @@
 
 当前唯一 [#1999](https://github.com/wcyws/xui/issues/1999)：正常 Xray 当前同 Node local 显式选择/最终确认，删除未被 typed 引用的六普通协议 outbound；原 Save→同 DB/key 新 Controller/browser 重开→原 Compile。integrating `PM16-1999` 直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm16-outbound-delete`，唯一 branch `codex/pm16-outbound-delete`。完整行为、七 Worker/十 PM 文档路径和最小材料见 [合同 v1](workers/outbound-delete-form.md)；旧 #1959 计划已结束，原有效证据仍在 [入站复制任务](workers/inbound-copy-form.md#pm-独立验收与交付)。
 
-PM 已本人核实际启动/自有认证/完整持久分页、原指派与 current 合同、真实 provider/consumer 及 pinned Reference；删除入口待正式 Worker 实现，未冒报产品完成。PM 冻结 task/必要 current 和两份不同新 literal、独立完整 before/after oracle、正常 Controller/SQLite 薄适配起点，先提交推送再从原冻结提交创建唯一 detached `WORKER-PM16-1999`。Sol/high：引用/保真/共享失效已核清，有界 UI 与原材料适配适用默认档。
+PM 已本人核实际启动/自有认证/完整持久分页、原指派与 current 合同、真实 provider/consumer 及 pinned Reference；删除入口待正式 Worker 实现，未冒报产品完成。PM 冻结 task/必要 current 和两份不同新 literal、独立完整 before/after oracle、正常 Controller/SQLite 薄适配起点，冻结提交 `1313ec0fcb4fd7801504f881d0fe589d8a620eba` 已推送；唯一 detached `WORKER-PM16-1999` 已从该提交启动，原 thread `01a128b9-1905-7e23-ae0a-546541a840fb` /首 turn `01a128b9-19ed-7ea0-80c6-04c21c79c470`，create原结果/live与完整thread/list分页含cwd已核实际Sol/high、never/full及可见，启动原件取本人 `.local/outbound-delete-form/identity/worker-request.json`/`worker-result.json`/`worker-materialized.json`。Sol/high：引用/保真/共享失效已核清，有界 UI 与原材料适配适用默认档。
 
 引用按 inbound default/outbound dependency 的精确 ID 与 in/out 同级 dialerProxy 的精确 tag；任一存活引用阻止并定位，缺失/null/empty 无引用、必要错误 shape/所选重复身份不猜测。只删一个实际对象，完整幸存配置/order/lossless 与三文本保留；隐式 default 可能改变，原 inbound Basic 可显式选保留出口。无自动清引用/补 Freedom/Save/Push、无 VLESS/internal credential 候选；C13-F03 未接 Go service 状态保持。
 

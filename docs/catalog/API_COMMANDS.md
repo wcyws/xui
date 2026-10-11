@@ -206,7 +206,7 @@ PM16 C29-F08也用该GET读取所选Node已保存入站及完整Binding，GET非
 
 `{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`，#1789新增持久读取 `last_applied_revision`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
 
-PM16 C29-F04网页仅显式保存改变的四组typed值并重读持久结果；保未提交组、RawPatch presence/null/value和大数number文本，保存不Push、不声称已应用。
+PM16 C29-F04网页仅显式保存改变的四组typed值并重读持久结果；保未提交组、RawPatch presence/null/value和大数number文本，保存不Push、不声称已应用。[#1999当前同Node普通出站删除](../pm/PM16/workers/outbound-delete-form.md)冻结新的local consumer：六候选/单对象最终确认/存活typed ID-tag引用阻止，删除本身零HTTP，原Save才将完整剩余Outbounds交本PATCH。若用户原Basic/Sockopt明确改了引用，Inbounds也按原差异保存；每Save原Version+1，失败保local/code/request_id。无DELETE outbound API、C13-F03新Go service或自动改引用/Save/Compile/Push；local词法保真与原typed持久规范化分开，未Save Validate/Compile仍读旧保存值。
 
 ### C02-F19 Draft validate HTTP冻结
 
