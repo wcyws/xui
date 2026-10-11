@@ -39,12 +39,21 @@ type CredentialUpdaterRepository interface {
 type CredentialUpdater struct {
 	repository CredentialUpdaterRepository
 	codec      secretEncoder
+	changes    *ChangeEvents
 }
 
 // NewCredentialUpdater binds the caller-owned repository and existing secret
 // codec used by UpdateCredential. Dependency validation occurs at call time.
 func NewCredentialUpdater(repository CredentialUpdaterRepository, codec SecretCodec) *CredentialUpdater {
 	return newCredentialUpdater(repository, codec)
+}
+
+// NewCredentialUpdaterWithChanges binds the Controller-owned synchronous
+// invalidation source. Standalone callers retain NewCredentialUpdater.
+func NewCredentialUpdaterWithChanges(repository CredentialUpdaterRepository, codec SecretCodec, changes *ChangeEvents) *CredentialUpdater {
+	u := newCredentialUpdater(repository, codec)
+	u.changes = changes
+	return u
 }
 
 func newCredentialUpdater(repository CredentialUpdaterRepository, codec secretEncoder) *CredentialUpdater {
@@ -107,6 +116,11 @@ func (u *CredentialUpdater) UpdateCredential(ctx context.Context, credentialID s
 			merged.CreatedAt.Format(time.RFC3339Nano),
 			merged.UpdatedAt.Format(time.RFC3339Nano),
 		)
+	}
+	if patch.Secret != nil || current.Kind != updated.Kind || current.Username != updated.Username {
+		// Update has committed. Invalidation failures are observable warnings,
+		// never a rollback or a failed-save response.
+		_ = u.changes.CredentialChanged(ctx, updated.ID)
 	}
 	return MaskCredential(updated), nil
 }
