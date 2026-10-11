@@ -82,6 +82,8 @@ PM已按CSV正常解析并核MD对应正文；仅 C00-F04/C02-F01 的既有Worke
 
 本结果必要新直接边预计：C06-F03 -> C06-F05；C19-F04 -> C06-F04/C06-F05；C02-F05 -> C01-F28（直接读当前Task，已有C01-F31读日志）；C29-F17 -> C02-F56/C02-F57。原 C06-F04->C01-F29、C06-F05->C01-F30、C02-F57->C02-F05、C02-F01->C02-F57继续。bodyless events不调用DecodeJSON，删除该路由旧规划 C02-F57->C02-F02边；Supervisor指令 `sup2018-catalog-caller-1201` 补充授权仅C02-F02的CSV `called_by_or_actor`和MD `Caller / actor`移除C02-F57，其余caller原值/顺序及所有其他字段不改；C02-F03原common错误写入仍保留。若最终真实实现分层不同，PM按真实caller/callee同步上述授权端点，不凭计划造边，不扩未授权ID。API_COMMANDS补events完整wire/错误/cursor及生产接线，reference_manifest仅更新实际读取依据。
 
+Supervisor指令 `sup2018-web-doc-1203` 补充PM单写 `docs/pm/PM16/WEB.md`：仅开头本题能力短句、API boundary中的Task方法/consumer/请求输出行、one-fetch/no-polling/replay及相应Task/stream契约、Tech debt本题已交/未交边界和唯一task链接；通用 `Every method returns Result<T>` 只按最终实际订阅形状作必需限定。原审读版本blob `994762abd1df4871ce592323e6860ff0b1c8bb78`。最终同产品PR按真实实现与PM亲验证据更新，不提前称完成；旧rich `listTasks/getTask/watchTask` 的unavailable/mock及未接远端stdout/stderr保持，其他领域正文不清理。此授权不给Worker新增文件或产品范围。
+
 ## Reference 本人实读与采用
 
 - `remnawave/backend@b22970cc88481a7e278b5767721672a18f8b2ada`：`src/queue/_nodes/processors/start-node.processor.ts`，已看实际执行及结果更新/事件；采用在真实执行点反馈状态。拒绝BullMQ/Redis/cache/HTTP节点拓扑与自动重试，lastStatusMessage不是有序Task日志。不复制外部实现。
