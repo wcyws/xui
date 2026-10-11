@@ -63,7 +63,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `deleteCredential` / single safe credential final confirmation (#2007) | Original bodyless `DELETE /api/v1/credentials/{encodeURIComponent(exactID)}`; path is the only target, no query | Original same-ID `DeleteReport{id}`; real list and this page's create/NodeEdit/Clone safe selectors reread. Real reference/SQL failures retain original HTTP500 `INTERNAL_ERROR`, generic message and request_id |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
 | `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
-| `deleteNode` / unused Node (#2009 independently verified) | Bodyless, queryless `DELETE /api/v1/nodes/{encodeURIComponent(exactID)}` after one final confirmation | Same-ID single-field report only after the original DB transaction checks all eight dependent tables; 409 occupied, 404 missing, safe 500 error |
+| `deleteNode` / unused Node (#2009 independently verified) | Bodyless, queryless `DELETE /api/v1/nodes/{encodeURIComponent(exactID)}` after one final confirmation | Same-ID single-field report only after the original DB transaction checks all nine dependent sources, including node_observations; 409 occupied, 404 missing, safe 500 error |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
 | `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
 | `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
@@ -78,7 +78,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `deleteClient(clientID)` / Clients current identity confirmation | Bodyless `DELETE /api/v1/clients/{encodeURIComponent(clientID)}`; path is the only target | `{client_id, affected_node_ids}` from committed identity/all-Binding deletion, including disabled, sorted IDs or `[]`; missing 404, failed transaction retains both tables; historical data retained |
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
 | `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw/base64/xray_json, original single-Node selection and explicit advertised/TLS; xray_json requires exactly one selection and explicit integer local_socks_port 1..65535 | Same-result original URI rows/provenance/typed reasons and selected-format artifact, or null artifact; native complete content preview and original Blob. [Shared source/DTO](../PM15/workers/static-links.md), [VLESS subset](../PM15/workers/vless-transport-links.md), [whole file #1982](../PM15/workers/subscription-file-import.md), [native #1984](../PM15/workers/xray-client-json.md) |
-| `getNodeDetail` / Nodes explicit details | Bodyless `GET /api/v1/nodes/{id}`, no-store | Same DB saved Node plus nullable complete observation/read_at; no SSH or writes; int64/uint64 decimal strings, original row times/error/unavailable, historical confirmation only |
+| [`getNodeDetail` / Nodes explicit details](#node-saved-details-2011) | Bodyless `GET /api/v1/nodes/{id}`, no-store | Same DB saved Node plus nullable complete observation/read_at; no SSH or writes; int64/uint64 decimal strings, original row times/error/unavailable, historical confirmation only |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Central A policy; PATCH includes separate saved/sync/sync_error facts |
@@ -133,6 +133,10 @@ Client identity editing keeps per-selected-Client drafts for the page lifetime. 
 
 Client deletion confirms the currently loaded identity using ID/name/email and explains all Binding removal, retained history and explicit Push. Cancel performs no request. One explicit DELETE returns the committed ID and full related Node range; the result remains distinct from list refresh errors. Success clears only the deleted target/workspace and its page identity draft, rereads the list and keeps creation/other-target input. Failure retains the target and editing with code/request_id; an untrusted response leaves deletion unchecked without retry. Target/API/unmount changes isolate late results. No deletion action invokes F12, SSH, Task, Compiler or Push; the original Xray/Deployments links support explicit subsequent actions. New mock/unavailable deletion remains unavailable, with the old fallback retained. Exact contract and independent proof: [PM04 #1835](../PM04/workers/client-delete-workspace.md).
 
+### Node saved details #2011
+
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增表进入原DeleteUnused同tx九来源保护；#2009八来源的历史验收不重写。完整wire/安全字段及独立正常embeddedSPA亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。原rich getNode接口仍unavailable，不用旧mock或Xray配置DTO代替新详情。
+
 ## Node A observation and manual reset
 
 Nodes reads persisted counters on selection and explicit refresh. Failed reads retain the prior observation and its read_at as old evidence; null Node never becomes zero. Local direction cycles are not the global Client B ledger. The separate reset panel retains the original Task association and safe eight-field receipt, including committed-but-unavailable and unknown outcomes. Complete proves that execution only, not that every user is allowed or current usage remains zero. No automatic Task read, usage refresh, retry or Push occurs; unsaved A inputs survive these actions. Normal embedded Controller/SSH/CLI/Agent/Core acceptance and bounded component evidence are recorded in [the PM10 contract](../PM10/workers/node-a-traffic.md#pm独立验收与交付).
@@ -144,10 +148,11 @@ the normal Nodes page and the new backend route. The user selects a persisted No
 from the current source's successful seven-field list and finally confirms its exact
 ID, alias, host and SSH port. One bodyless, queryless DELETE uses that encoded ID.
 The same DB's original transaction checks existence and any row in Draft, Revision,
-Binding, trust, snapshot, A-policy, contribution watermark or Task before deleting
+Binding, trust, readiness snapshot, A-policy, contribution watermark, Task, or the
+complete node_observations record (nine sources) before deleting
 only the Node row. Empty, disabled, zero and terminal historical rows also return
 409 CONFLICT; missing returns 404 and SQL/transaction errors retain the original
-500 INTERNAL_ERROR, cause and request_id. The original general Delete and schema stay.
+500 INTERNAL_ERROR, cause and request_id. The original general Delete and existing table schemas stay.
 Complete used-Node cascade and remote uninstall remain successor work.
 
 The committed single-field same-ID report and real list refresh failure are separate.
@@ -636,7 +641,3 @@ The [PM06 task](../PM06/workers/reality-keypair-form.md#pm-独立验收与交付
 ## Central server ShortID append #1896
 
 The [PM06 task](../PM06/workers/reality-shortid-form.md#pm-独立验收与交付) defines bodyless `POST /api/v1/security/reality/short-id` and `ApiClient.generateRealityShortID(signal?)`, consuming the existing server generator with the common Result/no-store response. The current VLESS/REALITY editor appends one value to its effective ShortIDs edits: original rows for Keep, current rows for Set, empty for Unset. Empty strings, duplicates, order, client ShortID and all other edits remain. The existing shared request guard cancels stale generation after manual edits or workspace invalidation; Submit, Save and Compile retain their roles. PM ran the normal embedded production SPA/new SQLite generation and cancellation, original Submit/Save, same-DB new-process/new-page reopen and Compile; only Save changes Draft. The unchanged provider/renderer/Push reuse #1889 application evidence. No Node deployment or old SQL500/TLS/nine-field/identity matrix was rerun; normal polling encounters an intentionally unusable prepared SSH key before dial, and the sentinel observes zero Node connections. Exact acceptance and lifecycle remain in the task and original Issue.
-
-### Node saved details #2011
-
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增表进入原DeleteUnused同tx九来源保护；#2009八来源的历史验收不重写。完整wire/安全字段及独立正常embeddedSPA亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。原rich getNode接口仍unavailable，不用旧mock或Xray配置DTO代替新详情。
