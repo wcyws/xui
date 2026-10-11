@@ -10,7 +10,7 @@
 
 该已交周期 integrating `PM16-1999` 直属稳定 `SUPERVISOR`；[#1999](https://github.com/wcyws/xui/issues/1999)、assigned `/work/xui/.worktrees/pm16-outbound-delete`、唯一 branch `codex/pm16-outbound-delete`。正常同 Node current local 明确选一个六普通协议 outbound，最终确认，按存活 typed ID/tag 引用阻止并定位；只删一个，完整幸存值/顺序/三个其它文本保持。原 Save/同 DB-key新 Controller-browser/完整 Compile；隐式 default可能变化，用户原 Basic可显式选保留出口，不自动清引用/补Freedom或保证流量不变。VLESS/internal凭据不进入候选，C13-F03仍未接Go服务。
 
-正常删除入口已接通并由 PM 独立亲验；完整行为、允许路径、可运行材料及 local/typed/renderer 限制见 [本任务与独立验收](workers/outbound-delete-form.md#pm-独立验收与交付)，当前安排只取 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点六普通出站显式本地删除-1999)。PM 独立读完整 fixed diff/provider 和九 source/不同新 literal/独立 oracle，亲跑正常 embedded SPA：取消、四类引用阻止、原 Basic/Sockopt 明确改引用、六单删、未 Save 旧 Compile、原 Save 后同 DB-key 新 Controller/browser 实际候选/六幸存控件/两 P0 身份路由回读及三份完整 12 字段 Compile 相等。29 pure 与两启动跨度/两 shutdown 全 schema/15 表保全，一 Save 仅目标三列/version+1；组件/23相关入口与两 guard/Save失败两字段、TS/normalbuild通过。唯一正式 Worker 已自然 final/completed/error=null、独立 accepted/精确 archive；产品与十 current/catalog 同 [唯一 PR #2000](https://github.com/wcyws/xui/pull/2000)，精确合并/Issue/#5/Git/资源终态只取 #1999/原消息箱，原 accepted 合同与唯一证据保持。
+正常删除入口已接通并由 PM 独立亲验；完整行为、允许路径、可运行材料及 local/typed/renderer 限制见 [本任务与独立验收](workers/outbound-delete-form.md#pm-独立验收与交付)，该周期安排已结束，原 accepted 合同/终态仍取本任务与 #1999，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点六普通出站显式本地删除-1999)。PM 独立读完整 fixed diff/provider 和九 source/不同新 literal/独立 oracle，亲跑正常 embedded SPA：取消、四类引用阻止、原 Basic/Sockopt 明确改引用、六单删、未 Save 旧 Compile、原 Save 后同 DB-key 新 Controller/browser 实际候选/六幸存控件/两 P0 身份路由回读及三份完整 12 字段 Compile 相等。29 pure 与两启动跨度/两 shutdown 全 schema/15 表保全，一 Save 仅目标三列/version+1；组件/23相关入口与两 guard/Save失败两字段、TS/normalbuild通过。唯一正式 Worker 已自然 final/completed/error=null、独立 accepted/精确 archive；产品与十 current/catalog 同 [唯一 PR #2000](https://github.com/wcyws/xui/pull/2000)，精确合并/Issue/#5/Git/资源终态只取 #1999/原消息箱，原 accepted 合同与唯一证据保持。
 
 ## 已保存两P0跨节点入站Copy #1962
 
@@ -344,6 +344,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
 
 ## 当前状态
+
+[#2001已有Node元数据编辑](workers/node-edit.md)已冻结正常持久目标四字段/presence PATCH、原管理互斥/迟到失效与旧Task关联，当前由唯一正式Worker实施；PM独立fixed diff/source/本人新literal-freshDB-key亲验及同PR文档/合并/资源收口尚待完成。原NodeUpdater/trust/pool不改，保存与运行分离，完整Node CRUD/同ID凭据内容事件链仍后继。
 
 原 integrating PM15-1995 [#1995 新NodeClone](../PM15/workers/node-clone.md)已接通并独立验收正常Nodes的独立克隆section：明确保存source/new alias/host/SSH port/已有credential/APIAddress，确认展示source A实际quota/mode或未配置（0原义），结果展示真实newID/Draft/source版本/A并刷新原列表及原Xray/Clients链接。失败保输入/code/request_id，source/input/ApiClient/取消/卸载沿request-token使旧确认/结果/迟到响应失效；不自动导航/关联/Compile/SSH/Bootstrap/Push。后续用户原Xray Save、Clients显式已有GlobalClient、同DB-key新Controller/browser Compile仍原消费者。34 Worker/16 PM路径与完整input/oracle/命令只取任务，三个现有迁移报告测试按Supervisor原decision1068窄扩，产品及PM独立freshDB-key的26阶段原Save-Clients-新Controller/browser Compile、全15表/schema写后SQL500零partial/retry与Go/REST-page/TS/normalbuild通过，精确原件与收口取原Issue #1995/PR #1996，永久PM16 owner不变；原添加管理/A/流量入口保持。
 

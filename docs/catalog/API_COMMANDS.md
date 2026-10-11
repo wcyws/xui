@@ -12,7 +12,7 @@
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
 | GET | `/api/v1/nodes/{id}` | C02-F10 | C03-F04 | PM02 |
-| PATCH | `/api/v1/nodes/{id}` | C02-F11 | C03-F02 | PM02 |
+| PATCH | `/api/v1/nodes/{id}` | C02-F11；C29-F02 #2001已有Node editor消费原handler | C03-F02；四字段presence、原persisted Node及pool/trust边界 | PM02；integrating PM16只接Web consumer |
 | DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
 | POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
 | POST | `/api/v1/nodes/{id}/ssh-host-key/confirm` | PM02 NewConfirmHostKeyHandler (thin domain adapter, no new Function ID) | PM02 HostKeyConfirmer / PM03 uncached observer / PM02 same-repo CAS | PM02；integrating writer only，永久PM03 transport/PM00 composition ownership不变 |
@@ -167,6 +167,13 @@ POST /api/v1/nodes/{id}/test-ssh无body，成功六字段不变；每次显式fr
 前向2014迁移保留旧key，endpoint=NULL/confirmed=false/trust_version=1；绝不用nodes当前地址回填为确认或删旧行冒first-seen。现表无trust行才自动记录首次key/current endpoint。已有Node实际endpoint变化与待确认标记在同一Update事务；变回旧地址仍待确认。pool借用/发布校验同DB当前trust，invalidate generation拦截late dial；变更前已借出的命令可能失败/unknown，不撤销或自动重放。
 
 网页新增链仍复用C02-F15精确node_release/core和原九字段getTaskRecord；首版可明确选择已固定v0.1.3/xray/26.7.28，api_address必须用户填写。手动只读本次接受的exact Task ID；关联Bootstrap succeeded/completed才称管理完成，failed与phase=unknown原样显示，kind/payload不解释为新协议。完整目标与最小生产证明见唯一PM02任务；原1813/1815安装、发行和retry_of合同保持。
+
+
+### 已有 Node 元数据 PATCH #2001
+
+现 C02-F11 已注册于正常 Controller，path 为 exact persisted NodeID；body 的四个可选字段为 alias/host/ssh_port/credential_id，缺失保原值、显式 null 拒绝，不使用 Create 的 port/credential 别名。HTTP200 返回原大写完整 persisted Node `ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt`，common envelope/code/request_id保持；provider做原 Get→presence merge→Update→实际连接变化后 CloseConnection，close失败不撤销持久成功。host/port变更仅原事务改既有trust confirmed=false/version+1；credentialID-only只清pool不改host trust，alias-only保持。
+
+C29-F02 [#2001合同](../pm/PM16/workers/node-edit.md)冻结正常已有Node明确选择/四字段编辑/显式Save，实施和PM独立验收待交。只变化字段，无变化零PATCH；encodeURIComponent原ID，安全既有CredentialView；成功真实列表/管理目标与同DB-key新Controller/browser回读，失败保input/code/request_id且unknown不自动重发。Cancel/目标/重读/API/unmount使迟到Save/凭据响应失效，不称撤销服务器写入。编辑与同目标管理在途互斥，连接变化沿原key清旧SSH/challenge/安装前提，旧Task原关联保持。只目标变化字段/time及trust两列，15表/schema与Draft/version/applied/身份/Binding/独立A-B/账本/Task/snapshot/templates/credentials/其他Node保持；保存不自动SSH/confirm/bootstrap/Compile/Push，polling原样。唯一新直接边C29-F02→C02-F11，无新API/provider/机制。
 
 ### C02-F15 管理 Bootstrap（#1813）
 
