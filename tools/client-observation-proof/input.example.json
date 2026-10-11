@@ -1,0 +1,13 @@
+{
+  "client_id": "worker2016-client",
+  "other_client_id": "worker2016-other",
+  "node_id": "worker2016-live",
+  "unobserved_node_id": "worker2016-unobserved",
+  "empty_client_id": "worker2016-empty",
+  "expires_at": "2031-03-04T05:06:07.123456789Z",
+  "quota_bytes": 1000000000,
+  "vless_uuid": "11111111-1111-4111-8111-111111111111",
+  "historical_node_id": "worker2016-history",
+  "historical_uplink": 7,
+  "historical_downlink": 11
+}

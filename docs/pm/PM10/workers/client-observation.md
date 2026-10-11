@@ -137,7 +137,47 @@ Worker 首 turn 核自己的非空 thread/turn、模型 effort/never/full（nati
 
 ## Worker 实现与运行证据
 
-待正式 Worker 填写：固定 commit、实际调用链/修改路径、input/oracle/原 producer 源与 hash、可运行材料命令和实际 exit、DB/HTTP/浏览器证据及精确限制。其它合同和 PM 验收正文由 PM 单写。
+Worker `WORKER-PM10-2016` 已实现并交固定 detached commit；完整 hash、逐文件 SHA256、实际命令/exit 和原材料索引记 assigned `.local/client-observation-worker/delivery.json`、`source-manifest.json`。本节为 Worker 交付事实，PM 尚未验收。
+
+实际链为正常 `cmd/xpanel-controller` → `BuildController` 同 DB 的新 `Services.ClientObservationReader` → 新 GET → 原 `ListClientNodes`/纯 `GetClientEligibility`/共享原 `GetNodeDetail` → 原完整持久观察安全 reader/parser。构造函数无业务调用。仅 `limits.client_eligibilities` 的精确 Client 给出节点 B，保持 disabled Binding、原时间纳秒、nullable expiry 与安全未知；任何真实依赖错误返回零整体和原 cause。新 REST/Clients 独立区域首次及显式 refresh 读取，失效 token 阻止 Client/API/卸载迟到响应，错误清除旧成功，mock/unavailable 明确不可用。修改限上列精确路径及本节；原 setter/F11/F12/Node/parser/poller、账本、静态导出、fallback、catalog/current 与永久 ownership 保持。
+
+首次真实启动原件为 `startup-environment.json`、`native-thread.json`、`native-turn.json`、`native-list-pages.json`、`native-creation-actual.json`：本人非空 thread/turn、`gpt-6.1-sol/high`、native 和本人 rollout 的 `never/full`、assigned detached `4c30039b`、capi 环境/文件权限与真实 socket/daemon/sudo/list 分页已核，本人 paused 保持。PM 文档指令 `pm2016-doc-version-1107df39` 已 fetch/read/handled；实际 `1107df39` task、八行 catalog/caller/current 收取原件留 `task-1107df39.md`、`catalog-1107df39-changes.json`、`docs-1107df39.diff`，v1 仅 leading 空格修正，未集成 PM 文档。Reference 按本题指定实际版本读取，仅采用中心资格与节点关联分离。
+
+可重跑入口与前置/精确边界见 [proof README](../../../../tools/client-observation-proof/README.md)。PM 可先换独立 literal input，再用新的 assigned `.local` root/key 执行：
+
+```sh
+node tools/client-observation-proof/run.mjs \
+  --input tools/client-observation-proof/input.example.json \
+  --root "$PWD/.local/client-observation-worker/run-new" \
+  --key "$PWD/.local/client-observation-worker/run-new/secret.key" \
+  --core /work/xui/.local/pm08-n04-f07-1524/xray \
+  --browser /work/xui/.local/worker-pm09-node-latest-details-2011/deps/browser/node_modules/playwright/index.mjs
+PATH=/usr/local/go/bin:$PATH go test \
+  ./internal/controller/traffic ./internal/controller/httpapi/traffic \
+  ./internal/controller/httpapi ./internal/controller/app \
+  -run 'Test(ClientObservation|ObservedClientB|BuildRouter|BuildController|GetClientEligibility)' -count=1
+node tools/client-observation-proof/tests.mjs
+npm --prefix web run typecheck
+```
+
+最终完整生产运行 `r6` 的 runner exit 0，`executions.json` 44 个实际子命令全部 exit 0，包含正常 web/Go production build、原入口的无 overlay 正常二进制 HTTP/新浏览器。Go 四包、REST/component contracts、TypeScript 均 exit 0（各 `*-final.log`）。测试包括顺序/原 cause、缺策略/观察/确认/可用 limits/精确 Client、三字段及 null/纳秒比较、同库 query_only、损坏完整 raw/错目标、HTTP 200/400/404/503/500/no-store、迟到响应/ABA/API/卸载/编辑输入保持；存储确认 fixture 明确仅用于关联。
+
+`r6/input.json` 与独立 `r6/oracle.json` 在任何 DB/Node 动作之前持久化，SHA256 分别为 `bb06d0abc0b3a7faf1ba578921eef7f4f07b55c902dc10330acb22fe7c9c5630`、`f88415c6ab972063cea260fb01c8938ef6e290de02fd94715541f81addc1d200`。预期来自外部 literal 和原合同，未用产品输出回填。原历史解绑 7/11 是显式存储 fixture；`original-traffic.json` 实测旧 watermarks/usage 保留而新节点列表排除历史 Node。
+
+真实 positive 由本次原 Push → SSH/SFTP → 原 CLI/UDS/RunAgent → official Core Apply → 默认完整 poller 产生并持久化，未借旧 false/no_live_window 或静态 DB 拼 raw。原 producer 源 `4c30039b7297209aaf362e5349d8e71b5c344424`，Core Xray `26.7.28/5ca6f4b`，Core SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。`r6/producer-source.json` 指向原 SSH stdout `raw-000002.json` 与存储 BLOB `persisted-raw.json`，两者 SHA256 均 `7c376e6ff6e83baa0ae87dd70bac80626da5d5ccb1c60702dc11b98e3f25ab3c`。保留另一个 Client 的原 raw，产品只公开精确目标三字段。原 `observed_at`/`received_at` 精确对应及新 read_at 已核；最后增加的逐字符串时间断言亦独立在 r6 原件运行，见 `material-final-check.json`。
+
+生产材料均在 assigned `.local/client-observation-worker/r6/`：
+
+| 原件 | 已核实际结果 |
+| --- | --- |
+| `*-before.json` / `*-after.json`、`final.json` | 24 个完整 SQLite schema/sql 定义及全部 16 表 columns/rows/精确类型值/BLOB 快照；9 个 GET/浏览器读取对完整相等，无排除表。 |
+| `*-proof.json`、`trace.jsonl`、`overlay/` | GET 栈仅 SQL query，零 SQL write/SSH；private overlay 只附加 SQL/共享 SSH 栈和时间，原 provider/result/default scheduler 保留。 |
+| `before-default-polling.json`、`after-default-polling.json`、`default-polling-classification.json` | 默认 polling 独立分类实际 9 SSH、20 SQL query、2 SQL exec，包含原完整观察持久写入；不归因 GET。 |
+| `get-failure-proof.json`、`actual-read-cause.log`、`get-recovery-proof.json`、`browser-failure.*` | 真实 rename 导致 SQLite `no such table: node_observations` cause、HTTP 500 无 data；显式恢复/refresh 后重读，浏览器错误时旧成功清除、原 unsaved identity edit 保持。 |
+| `reopened-proof.json`、`browser-reopen.*`、`normal-read.json`、`browser-normal.*` | 同原 DB/key 新 Controller/新浏览器仍读原历史 B 和时间，新 read_at；无 overlay 正常二进制亦通过实际 HTTP/嵌入 SPA。 |
+| `binding-disabled-proof.json`、`center-different-proof.json`、`empty-proof.json` | Binding disabled 仍保历史 same；中心显式 disabled 与历史允许 different；无策略真实空 Bindings 为 []/中心未知。 |
+
+证明使用原 accepted 本地 SSH/SFTP 与隔离 system-manager helper，实际原 CLI/Agent/Core；仅本次 test-owned unit、私有 DB/key/进程，未证明 host systemd、Bootstrap、外部网络流量或旧 accepted 全矩阵。正向 poll 后 producer 退出，随后 GET 是原持久历史读取，默认 scheduler 仍独立运行。故障/恢复显式 rename 在 sqlite_master 中留下表名加双引号的 SQL 文本差异；该 DDL 原件保留，全部列值/BLOB 恢复，每次 GET 前后仍完整精确相等。原始失败 r1/r2/r3 及修正后的 r4/r5/r6 分开保留（`failed-runs.json`），不冒充成功。全部 DB/key/raw/log 保原 capi owner/private mode，无在途证明进程；PM 验收后负责保全与回收。
 
 ## PM 独立验收与产品收口
 
