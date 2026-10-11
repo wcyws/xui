@@ -1,0 +1,82 @@
+# Node 最近完整观察与正常详情 — #2011
+
+## 唯一结果与责任
+
+Integrating PM09-2011，直属 SUPERVISOR；唯一 [Issue #2011](https://github.com/wcyws/xui/issues/2011)，领域 [#805](https://github.com/wcyws/xui/issues/805)，Supervisor [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6108718592)。原指派 `/work/xui/.local/supervisor-node-latest-details-20261011/assignment.md` 与 Issue/Git 为授权来源。本合同 v1 冻结于基线 `1ee225b41e50a41315ed980e507136b5ff9ebd7a`。
+
+正常 Nodes 从真实持久列表明确选择一个 Node，读取中心七字段和最近保存的完整五段观察/可空独立确认；原生产 30 秒 polling / shared SSH / CLI / Agent / parser 将观察落同一 Controller DB，正常 embedded SPA 经只读 GET 消费，关闭重开同 DB/key 与 browser 后仍可读。一个内聚 Worker 完成实现、接线与可运行材料；PM 独立判断/亲验/返修/合并及同 PR 文档收口。没有产品审批 Gate、获准未完成债或辅助 agent。
+
+PM assigned `/work/xui/.worktrees/pm09-node-latest-details-2011`，唯一分支 `codex/pm09-node-latest-details`。Worker assigned `/work/xui/.worktrees/worker-pm09-node-latest-details-2011`，detached 从本合同提交启动，返回提交供 PM cherry-pick；不另建分支/Issue/PR。消息箱本人 `WORKER-PM09-2011`、上级 `PM09-2011`，共享 `/work/xui/.local/role-mailbox/state.sqlite3`，统一通信 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。首次核验后 status，首次真实集成证据 checkpoint，完整交付后 delivered 并自然 final。
+
+PM 初始及当前 `gpt-6-astra/medium`、never/full，自有 capi 环境；本人 native / rollout 非空 turn / 全分页列表证据 `/work/xui/.local/pm09-node-latest-details-2011/startup.json`。Worker 初始 `gpt-6.1-sol/xhigh`、never/full：合同已界定，但新观察保存、原入账阶段与 Go/Web 安全投影及真实运行材料需共同实现，选择默认以上一档；不用 Astra high。真实 thread/turn/配置与回执在原 Issue/消息箱和本题 `.local` 记录，不预写成功。
+
+## 启动、适用合同与 Reference
+
+按 docs/README 唯一链 → USER_REQUIREMENTS → 完整 DELIVERY → 本任务；不展开旧 accepted Role/历史流水。PRODUCT 读产品定义、Controller 运行、中心保存与节点应用、两层流量/清零、Dashboard readiness；ARCHITECTURE 读总体框架、Controller runtime、垂直领域包及依赖方向。按 catalog 导航读完整适用行及 MD：C00-F04、C02-F01/F10/F12、C03-F03/F04、C22-F02/F04、C01-F09/F35/F36、C29-F02；直接依赖 F03 parser/F11 coordinator 与现 GET/list/common 要实读代码。Function 是索引，不拆派工。GITHUB 与 WORKFLOW 取当前动作章节；Worker 不读/管理 Zcode。
+
+原静态比较 `/work/xui/.local/supervisor-static-links-20261009/review/report.md` §§1–3 仅复用来源/读取时间/readiness/运行确认边界；其历史“reader 缺失”已由 #1978 修复，不恢复该待办。fresh 实际 `ReadNodeObservation` 已有，正式 polling 仍只 traffic 入账。旧确认与当前执行不同，未改上游不重跑已 accepted Apply/网络或 #2009 八表/ABORT 矩阵。
+
+PM 已实读 clean Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada`：`src/modules/nodes/nodes.service.ts#getOneNode`、完整 `models/node.response.model.ts`、`nodes-system-cache.service.ts`。采用中心对象加已取得状态的只读聚合；拒绝 Redis/回连、缺失转零和 cache 作为 online。Worker 按 REFERENCES 实读此起点及需要的实际源码，记录采用/拒绝理由；不把 PM 阅读当自己实读，不复制其商业字段。
+
+## 持久化与生产阶段合同
+
+1. 原 scheduler 默认 30 秒、shared SSH Run 的固定 `xnode snapshot --json`/nil stdin、CLI request 校验、原 parser 保持。transport/非零 exit/整体 parser 失败不产生新完整记录，保旧值和原 cause；不从失败 stdout 造成功。
+2. 最小新增表 `node_observations`：同 DB 每个 Node 一行，`node_id` 主键/真实 nodes FK RESTRICT、`received_at` Controller 完成接收/解析的 UTC RFC3339Nano、`raw` 完整命令响应字节 BLOB。不另存反序列化副本/新账本/历史图表。新增 migration **3007** `create_node_observations`，现已核 2001–2014/3006 注册不冲突；复用 snapshots.Definitions 与原 runner，同库升级保原所有 schema/数据，只增新表及 migration 元数据。readiness 原 2007/node_snapshots、三字段 API、90 秒语义原样。
+3. 新保存使用 caller-owned transactor，原子替换一行；失败保旧 raw/time，原 SQL/tx cause 可 errors.Is/As 追溯。最近按 Controller received_at，不以 Node 旧行时间排序；迟到较旧 received_at 不覆盖更新观察。GET 不自修复坏记录。
+4. 完整记录关联以本次实际 SSH 目标为主；无错 traffic 与有效无错 runtime_confirmation 若有 NodeID，须等于目标才能保存整份。段错误/合法缺确认仍保完整 raw；失败段里的默认/零 ID 不用于否定真实传输目标。不可用确认仍不可消费。Node 删除的 race 由同 DB FK/tx 保真实失败，不建新的锁框架。
+5. **先沿原成功 traffic 规则执行原 F11/coordinator（含提交后 F12），再独立尝试完整观察保存**，received_at 在前面实际收包时固定。traffic.Error 或其目标错误不调用 F11，但若整份的可用身份关联成立，其他成功段仍保存。F11 失败或 F12 失败不阻止保存完整观察。完整保存失败不撤销/重放 F11、不跳过其 F12、不改变 B/水位语义。有效 traffic 不能因新 runtime 身份检查失败而丢弃原入账；此时整份拒存，原 traffic 独立完成并报告两者阶段。
+6. 保原 `GlobalUsageUpdate.Ingested/Contribution/ClientResults` 诊断与同步阶段 cause。新增完整保存错误明确其阶段，多个错误同时保留（可用 errors.Join），不能只报最后一个；PollNode 既有 error 返回零 observation 合同保持，已保存/已入账事实由阶段诊断与实际 repository 读回证明。不加重试/补偿/缓存或改 coordinator。
+7. 新表真实 Node 引用加入原 DeleteUnused **同一 tx** 存在/占用检查；任意观察行都占用409，不改 generic Delete/其他八表逻辑、不做级联/卸载。仅新增来源的409和未占用可删证明；原 #2009 已接受证据不重做。
+
+## 详情 API 与安全投影
+
+`GET /api/v1/nodes/{id}` bodyless，原 native PathValue / context / common envelope；同库 Node.Get + 最近观察读 + 安全投影。Node 不存在404；存在但未采集 HTTP200 `observation:null`；真实读取/持久内容解析失败返回原安全错误码/request_id，不伪成未采集/空成功。缺依赖503。HTTP 响应 no-store。不触发 SSH/F11/F12、Draft 初始化、Task、保存或其他动作。
+
+响应 `data={node,observation,read_at}`：`node` 使用与 list 相同 snake_case 七字段 `id/alias/host/ssh_port/credential_id/created_at/updated_at`；`read_at` 是本次中心读取完成时间。`observation` 非空时含 `node_id/received_at/schema_version/request_id` 与 `system/xray/running_config/traffic/certificates/runtime_confirmation`。原 RequestID 仅材料标识，不说它是 Controller 生成请求。每段保 `value/duration_ns/error`；缺确认 null。安全 error 表示段失败、Unavailable 保键及不可用含义；原错误文本只存 raw/内部，不把任意 stderr/路径/配置内容原样公开。
+
+安全字段边界：
+- system 全部已定义 cpu/load/memory/swap/disk/network/uptime/kernel 值与 unavailable 键；缺值保持 null/缺失，合法空集合保持。
+- xray 已定义 runtime（PID/RSS/StartedAt/ExitStatus）、version/restart count/listeners 与 unavailable 键，明确这些是当次采集值。
+- running_config 返回源/请求/运行 revision、core type/version、runtimeState/status；不出 BinaryPath/ConfigPath，不展示完整配置。持久运行行没有采样时钟，不补 received_at 为 Node 时间。
+- traffic 保原 node_id/source、node nullable、clients/inbounds/outbounds 全部原有行、ScopeID、方向 lifetime/cycle、各自 UpdatedAt；不按现 Binding 过滤、不当中心 B 或实时网卡速率。
+- certificates 保 profile_id/dns_names/not_after/完整 last_result（stage/outcome/time/failure_step），不出 certificate_path/PEM/私钥。
+- runtime_confirmation 保安全原 Node/revision/core/version/observed_at/confirmed/reason/limits（完整 A 与 client eligibility、按原序 decisions），省 core_boot_id；明确“采集当时确认”，不由持久 true 声称现在 online/ready/applied/enforced。
+- 所有 int64/uint64（含 duration、字节/用量/uptime/restart）转精确十进制字符串；原 float 指标仍 number，端口/PID等有界整数可 number。禁止通过 JS Number 中转、未知填零、反射任意原材料字段公开。
+
+Go 公共 DTO 可放获准 nodes/get.go，新解析投影放 telemetry 新文件并在 app 显式注入；注意现 telemetry→nodes 依赖，避免 nodes→telemetry 环。可复用当前 NodeTrafficReader 的函数注入方式，不新增通用层。具体薄接口/布局由 Worker 自主选择，须保持上述数据含义。
+
+## 正常 Nodes consumer
+
+原表增加明确“详情”入口，独立详情面板/关闭/“重读已保存观察”。中心记录、中心最近收到时间、本次读取时间、每段值/单位/行时间/耗时/失败分别可读；用字段和表格，不以原始 JSON 作为唯一界面。未采集如实提示；所有历史观察始终注明非当前在线/执行保证，离线后最后观察仍可显示，不另造90秒 ready 状态或自动 SSH。
+
+详情选择/API source（含 A→B→A）/显式重读/关闭/卸载拒绝迟到响应。成功列表才可选择当前 Node，已删目标失效；读错误保明确失败并可手动重读恢复。不整页 remount，原管理输入、A/traffic/Clone、原 Task-Node 关联保持。不得自动打开详情而增加页面加载 SSH，新增 mock/unavailable 方法诚实不可用。
+
+## 允许路径与单写者
+
+Worker 产品：`internal/controller/telemetry/` 仅新 DTO/投影/保存/poll 及对应测试，原 parser/read-only export reader语义不改；`internal/controller/store/snapshots/`；`migrations/controller/snapshots/`；新 `internal/controller/nodes/get.go,get_test.go` 与 `internal/controller/httpapi/nodes/get.go,get_test.go`；`internal/controller/app/controller.go,production_polling.go,migrations.go` 及受影响现测试/新 `node_detail_integration_test.go`；`internal/controller/httpapi/router.go,router_test.go`；`internal/controller/store/nodes/delete_unused.go,delete_unused_test.go` 仅新增引用；`cmd/xpanel-controller/production_polling_integration_test.go`。
+
+Worker Web：`web/src/pages/NodesPage.tsx`；新 `web/src/features/nodes/NodeDetails.tsx`；`web/src/api/ApiClient.ts,types.ts,restApiClient.ts,unavailableApiClient.ts,mockApiClient.ts,index.ts` 仅本能力；新 `web/src/api/node-detail.test.ts`；`web/tests/NodesPage.component.test.mjs`、新 `web/tests/NodeDetails.component.test.mjs`。不得扩大到其他表单/hooks/package依赖。
+
+Worker 只更新本任务的实现/材料/结果小节，冻结正文修改先给 PM 反证。普通可运行临时材料与新鲜结果允许在 `/work/xui/.local/worker-pm09-node-latest-details-2011/`，不提交 build/binary/DB/key。PM 独占 `/work/xui/.local/pm09-node-latest-details-2011/` 与其他本题获准 canonical 文档。若原证明入口必须改一个未列文件，先精确报告路径/原因，不暗增。
+
+PM 文档唯一落点：本任务完整合同，PM09 README 替换失效的完整观察缺口和旧当前任务；PM00/PM02/PM10 README、PM16 README/WEB/PLAN 原位同步接口/来源，STATUS/DELIVERY_STAGES 同步能力/缺口并原样保留保全段，API_COMMANDS更新对应GET/polling/新增占用。catalog 仅原指派12行限定字段/完整MD同文及真实直接边；永久owner/points等保持，不把注入写业务边。现 C22-F02 CSV/MD 有文字和排版差异，PM 在本次同步为同一现行合同。Worker不写这些 canonical。现公开Zcode四队列均空；本题schema/polling/阶段/新provider共同验证，不可独立外派，无队列填充。
+
+## 最小充分证明与 PM 独立输入
+
+Worker 必须随结果交可重跑入口，支持 PM 的外部 input JSON / 独立 literals / 新 DB-key，不让 PM 再开发一套验收工程。复用真实已有 Agent/CLI 隔离入口和正常 Controller build/browser 启动模式；不得直接 seed node_observations 或用 HTTP/采集 mock 冒真实落库。可预置**Node 端**真实状态/CounterRepo和测试凭据；明确隔离 service-manager/Core 边界，无需新网络/Apply矩阵。
+
+PM 在派工前确定以下 oracle：主目标 `pm09-observed-2011`，未采集目标 `pm09-uncollected-2011`，客户端 `pm09-client-2011`；主 Node 上行 lifetime `9007199254741217`、下行 `117`，local cycle `29`，旧逐行时间 `2021-04-05T06:07:08Z`；running revision `pm09-old-revision-2011`。另一个 counter scope 用不同时间/整数，防止统一时间或聚合替代。独立已存 readiness=`offline` 且旧时间；非零 Draft/version/applied、Client/Binding、A/B/水位、Task、credential 与其他 Node 作为最小保全状态，必须记录实际合法 fixture，不能伪称执行证明。PM可在亲跑前更换固定 literals，不能按输出反填期望。
+
+必要结果：
+1. 正常 embedded SPA / real HTTP / SQLite / 原 shared SSH→真实CLI→Agent→parser→polling，主Node五段完整值/大整数/分段时间及确认缺失或 false，readiness不变；未采集Node为null。实际默认30秒下一轮原F11不重计，最近收到刷新而旧行时间保持。
+2. 实际源失败至少覆盖 traffic 错但其他段保存、其他段错但有效traffic入账；原 raw byte/time 读回/原 parser 完整相等、合法空与Unavailable/段error和nullable确认精确保留。目标不符拒存原整份；有效traffic/确认错目标的独立入账边界做必要定向证明。
+3. 新表真实 SQL 写失败（已有旧值上以 trigger ABORT）保旧 raw/time，原有效traffic本轮仍准确入账/F12事实不被回滚或重放；原F11实际SQL失败仍可保存完整观察；F12错误保Ingested/Contribution及原cause。不需重跑F12全网络矩阵，复用已交真实coordinator并给最小阶段证据。
+4. 关闭采集目标后，新Controller同DB/key和新browser仍经正常GET/控件读旧完整观察，GET/刷新零SSH/零写/零Draft初始化/零Task；用独立SQL全行列/schema对比，把原后台polling允许差量与GET分开。HTTP读取真实失败/移除故障后手动恢复，不用mock证明此链。
+5. 原DeleteUnused新来源单独引用返回409、未引用可删；其他旧八表/ABORT矩阵按未改provider复用。迁移前原schema/data、升级后只增附属表/metadata；同DB-key重开幂等。
+6. 必要 Go 定向/包检查、REST精度、NodeDetails/受影响Nodes交互、TypeScript与normal embedded build；包含target/source/重读/关闭迟到隔离及原独立输入/Task关联保全。完整审查真实diff/provider-consumer；产品证据充分即收口，不追覆盖率或复制旧数量目标。
+
+PM 必须本人检查输入/断言/实际输出并亲跑上述关键入口，不能接受 Worker PASS 文本。若必要材料缺少，由原未accepted Worker修复；PM仅修自己一次性探针错误。所有失败原日志保持，成功证据不替换失败历史。
+
+## 实现、证据与剩余项
+
+当前已完成原指派/环境/基线/真实provider与Reference核验、v1合同和独立oracle冻结；产品尚未实现。首轮 Worker实际启动/材料/实现/亲验/产品PR及最终生命周期由本节和原Issue按真实结果记录。
