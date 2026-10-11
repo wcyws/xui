@@ -1,8 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前正常 Nodes 已有凭据编辑 #2005
+## 当前正常 Nodes 明确删除无引用凭据 #2007
 
-当前唯一 integrating `PM16-2005` 直属稳定 `SUPERVISOR`；[#2005](https://github.com/wcyws/xui/issues/2005)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)、assigned `/work/xui/.worktrees/pm16-credential-edit`、唯一 branch `codex/pm16-credential-edit`，基线 `bcb08e0441df4aa4f698aeb871d8a6800d2d0dd1`。正常 Nodes 明确选已有安全凭据，name/type 变化及可选新 username/secret 经原 PATCH 保存同 ID，刷新真实四字段列表；关联管理的旧 SSH/challenge/安装前提失效，name-only 保原有效输入。完整合同、14 Worker/13 PM 路径、随交运行材料与 PM 独立正常 SPA/SQLite/新 Controller-browser/显式新认证亲验见 [完整合同与独立验收](workers/credential-edit.md#pm-独立验收与交付)，安排只取 [PLAN](PLAN.md)，本人 Reference 见 [本题](REFERENCE_NOTES.md#正常-nodes-已有凭据编辑-2005)。
+当前唯一 integrating `PM16-2007` 直属稳定 `SUPERVISOR`，[#2007](https://github.com/wcyws/xui/issues/2007)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)，assigned `/work/xui/.worktrees/pm16-credential-delete`、唯一 branch `codex/pm16-credential-delete`，基线 `ae38685f90eff017be648f77ef678199a00f918f`。正常 Nodes 明确已读安全凭据/最终确认→原 bodyless exact-ID DELETE→真实 SQLite RESTRICT→同ID报告/真实安全list与创建、NodeEdit、Clone选择刷新→同DB-key新Controller/browser幸存控件回读。取消零写、真实引用/SQL失败恢复、迟到与unknown不重放、独立状态保全均在本结果；原wire引用失败为500 INTERNAL_ERROR，不改Go/common或伪称409。完整行为、17 Worker/13 PM路径、预先独立input-oracle及随交/亲验入口取 [唯一合同](workers/credential-delete.md)，当前安排取 [PLAN](PLAN.md)，本人Reference取 [本题](REFERENCE_NOTES.md#正常-nodes-明确删除无引用凭据-2007)。PM先冻结提交推送，再创建唯一正式detached Worker；尚未交付网页删除，不以派工称完成。
+
+## 已交正常 Nodes 已有凭据编辑 #2005
+
+原 integrating `PM16-2005` 已结束该周期；[#2005](https://github.com/wcyws/xui/issues/2005)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)、assigned `/work/xui/.worktrees/pm16-credential-edit`、唯一 branch `codex/pm16-credential-edit`，基线 `bcb08e0441df4aa4f698aeb871d8a6800d2d0dd1`。正常 Nodes 明确选已有安全凭据，name/type 变化及可选新 username/secret 经原 PATCH 保存同 ID，刷新真实四字段列表；关联管理的旧 SSH/challenge/安装前提失效，name-only 保原有效输入。完整合同、14 Worker/13 PM 路径、随交运行材料与 PM 独立正常 SPA/SQLite/新 Controller-browser/显式新认证亲验见 [完整合同与独立验收](workers/credential-edit.md#pm-独立验收与交付)，旧周期已交付，本人 Reference 见 [本题](REFERENCE_NOTES.md#正常-nodes-已有凭据编辑-2005)。
 
 [#2003 后端同 ID 认证失效](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)已交，原提交→精确 Node 映射→C00-F08/shared Close/下一正常 Run 与独立证明按未改版本复用。现网页 `updateCredential`/局部 editor 已接通并通过 PM 本人不同新 literal/fresh DB-key 正常 embedded SPA→原 HTTP→真实 SQLite、同 DB-key 新 Controller/browser 安全控件亲验；18条结果包含两种新认证的原显式 SSH 消费及真 SQL 更新后 abort/原 Save 恢复，完整15非空表/schema与独立状态保持。八组受影响 REST/Nodes/CredentialEdit/NodeEdit-Clone/A/traffic/reset/TS 均通过。安全 view 仍无 username/secret，秘密仅可选替换输入、留空保持；真实 PATCH settle 前维持 exactID/source 管理互斥，成功或可能提交 unknown 的认证编辑清当前关联旧前提，name-only/明确失败保输入，原 Task 保原目标。唯一 detached Worker 的产品固定提交、可运行材料和 PM 判断取本题；[唯一 PR #2006](https://github.com/wcyws/xui/pull/2006)同交全部适用文档，精确 merge/Issue/accepted/archive/Git资源终态取 #2005/原消息箱。保存不自动测试/确认/安装/Compile/Push，新 SSHTest 主动 Close 仅证认证消费。
 

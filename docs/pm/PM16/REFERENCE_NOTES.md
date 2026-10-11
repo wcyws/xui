@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 正常 Nodes 明确删除无引用凭据 #2007
+
+PM16-2007本人核clean `/work/xui/reference_projects/1panel-20260912` HEAD `e7ef35740ccd5ea026e091ee15168a2ba35ab923`，实际读host/index.vue的明确single-row删除/onBatchDelete/search、components/del-dialog/index.vue全文、api/modules/terminal.ts全文。本人hash/实际读取范围在`.local/credential-delete/pm-reference.json`，完整文件hash与Worker本人读取要求取[唯一合同](workers/credential-delete.md#reference本人实读与取舍)。只该单路径safe.directory，不改Reference/global配置，不借Supervisor回执。
+
+采用已读明确目标/最终确认/pending禁止重复/成功真实刷新；拒绝batch、host与credential混合、POST删除拓扑、默认root、秘密回读/Base64和通用callback-dialog新抽象。XUI原bodyless exact-ID DELETE/SQLite RESTRICT及same-ID报告优先；引用私有码实际映射500 INTERNAL_ERROR/generic，按真实wire显示，不扩common。本人核三个selector各自列表及原局部request/source generation，冻结必要刷新/保存互斥/输入和独立状态保持，普通方法由Worker自主。预先不同新literal/input-oracle/DBkey已固定，normalSPA-HTTP-SQLite及同key新Controller-browser材料随Worker交付后由PM本人亲验；旧#2005/#2003只复用原证明边界。
+
 ## 正常 Nodes 已有凭据编辑 #2005
 
 PM16-2005 本人实读 clean 1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923`：`frontend/src/views/terminal/host/operate/index.vue` 全文、`host/index.vue` 的 onOpenDialog/明确 edit actor/本地 row 副本、`frontend/src/api/modules/terminal.ts` 全文。三原文件 SHA256 与 assignment/intake 精确一致，实际读取及运行身份证据在本人 assigned `.local/credential-edit/identity/reference.json`；Worker 本人的三源码hash/阅读取舍已随交，PM核原字节一致，各自未借上级回执代本人阅读。
