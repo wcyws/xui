@@ -134,6 +134,7 @@ Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wc
 
 ## 当前领域合同（2026-09-12）
 
+- [PM10 #2016](../PM10/workers/client-observation.md)已冻结最近持久观察的新只读 consumer：当前 Binding（含disabled）节点的原 C03-F04 安全详情，仅取精确 Client 的可用确认 `client_eligibilities` 三字段、原 observed_at/received_at 与本次 read_at，和中心当前 B 比较历史值。缺观察/可用确认/Client 未知，真实存储/完整解析失败保原错误；不从 decisions/traffic/running 行推 B，不改本域 parser/poller/完整 writer/F11-F12，不建立第二账本或当前执行保证。产品亲验待该任务收口。
 - 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
 - 本次 Push 丢回执复用一次真实 SSH snapshot/parser；原 running_config 持久行和日常 StoreNodeSnapshot traffic 入账不推进 applied。#1823 独立运行确认须来自本人整体成功 Apply 的有效连续 owner 窗口，完整证明当前 revision 与已执行限制才由 PM07 推进 applied；重启/恢复、失效或限制未执行仍 unknown，不扫描历史或重放。完整门槛与证明见 [当前任务](workers/runtime-confirmation.md)，[#1789 原债](../PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)保留历史。
 - PM10是全局B账本与去重归并唯一owner；PM09不建立第二份可裁决额度账本。中心离线后的旧快照不能显示成实时全局额度或节点已执行的新限制。

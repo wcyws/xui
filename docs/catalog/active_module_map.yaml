@@ -1,6 +1,6 @@
 - pm: PM00
   title: Controller Platform, Store Core & Task Runtime
-  outcome: 建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。
+  outcome: 建立 Controller 启动、共享结果/错误、HTTP common、SQLite 核心、Task Engine 与 Task Repository。 #2016同callerDB只读B观察薄装配/附属route54→55，原资源生命周期保持，合同及待验收取PM10任务。
   wave: Wave 1
   function_count: 41
   function_points: 114
@@ -127,7 +127,7 @@
   - N01-F02
 - pm: PM02
   title: Node Inventory, Credentials & Repositories
-  outcome: 管理 Node、SSH 凭据、连接测试、节点探针入口及对应 Repository/REST adapters。
+  outcome: 管理 Node、SSH 凭据、连接测试、节点探针入口及对应 Repository/REST adapters。 #2016复用原安全NodeDetail持久读侧给Clients目标B历史consumer，不改Node/凭据及DeleteUnused。
   wave: Wave 2
   function_count: 41
   function_points: 113
@@ -535,7 +535,7 @@
     - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
-  outcome: 建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。
+  outcome: 建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。 #2011最近完整观察已存同库；#2016只读消费原安全投影，原parser/poller/F11-F12与无当前执行保证保持。
   wave: Wave 3
   function_count: 42
   function_points: 113
@@ -617,7 +617,7 @@
   - N10-F01
 - pm: PM10
   title: Traffic, Quota & Node Autonomy
-  outcome: 节点A本地计量/执行；中心用户B跨节点账本、资格同步，离线继续本地限制并恢复补账。
+  outcome: 节点A本地计量/执行；中心用户B跨节点账本、资格同步，离线继续本地限制并恢复补账。 #2016冻结Clients中心当前B与当前Binding节点最近持久观察B/时间/已知值比较，原账本保持；亲验待任务。
   wave: Wave 3
   function_count: 45
   function_points: 131
@@ -677,6 +677,9 @@
   owned_paths:
   - internal/controller/traffic
   - internal/controller/httpapi/traffic
+  - internal/controller/traffic/client_observation.go
+  - internal/controller/httpapi/traffic/client_observation.go
+  - tools/client-observation-proof
   - internal/controller/store/traffic
   - migrations/controller/traffic
   - internal/node/traffic
@@ -1005,7 +1008,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。
+  outcome: 实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。 #2016冻结实际Clients独立B observation GET/panel、显式刷新/迟到隔离，历史不确认当前执行，原编辑保持。
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40
@@ -1036,6 +1039,8 @@
   - web/src/features/nodes
   - web/src/features/xray
   - web/src/features/clients
+  - web/src/features/traffic/ClientObservationPanel.tsx
+  - web/src/api/clientObservation.test.ts
   - web/src/features/templates
   - web/src/features/export
   - web/src/features/deployments

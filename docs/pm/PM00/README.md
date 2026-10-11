@@ -6,6 +6,8 @@
 
 BuildController只装配同DB/transactor的NodeDetailReader；生产polling注入完整writer，原消费者/资源生命周期保持。现迁移最高3007/create_node_observations，保原2001..2014及3006身份；GET注册后共54路由。
 
+[PM10 #2016](../PM10/workers/client-observation.md)冻结同 caller DB 原 ClientNodeReader/ClientEligibilityService/安全 NodeDetailReader 的薄组合与 `Services.ClientObservationReader`：附属 bodyless `GET /api/v1/clients/{id}/observation` 接 C02-F40，新路由54→55，constructor仅注入不执行业务。原 `/traffic`、Node detail、default polling/共享SSH、DB/migration/Dispatcher与资源生命周期保持；完整实现及正常生产/同key重开/读零写零SSH亲验待任务收口，永久 PM00 ownership 不变。
+
 ## 中心 REALITY ShortID 附属 HTTP 装配 #1896
 
 [PM06 #1896](../PM06/workers/reality-shortid-form.md#pm-独立验收与交付)新增 `Services.RealityShortIDGenerator` 直绑既有 `security.GenerateRealityShortID`，BuildController仅注入，BuildRouter注册bodyless POST `/api/v1/security/reality/short-id`，计数40→41。原common Result/no-store返回一个short_id，缺seam503/生成失败500；生成无DB/SSH/保存或应用。PM独立生产嵌入SPA/新SQLite生成、原Save、同库新进程新页面重开/Compile通过；精确合同、材料和限制取任务，永久平台owner不变。
