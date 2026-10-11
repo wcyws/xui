@@ -1,5 +1,15 @@
 # PM15 Reference实读
 
+## 已有配置目标显式整份模板替换 #1997
+
+PM15-1997本人从assigned基线f635057c读原assignment/intake/path-audit/cycle、实际启动链/current与PRODUCT/ARCHITECTURE适用段；三行原源/MD八字段逐字核对，完整适用catalog/API与直接provider/consumer本人实读。F04/instantiateNode/readNodeSnapshot/types、现HTTP decoder、TemplatesPage/REST、Patch/copyDraftTx/GetTx/SaveTx、全部Binding ListByNodeTx、原同root/router、Xray Save/Clients Assign/CompileFrozen/BuildNodeIR已有，无新增provider/tx/迁移必要。完整范围/input-oracle/材料只有[node-template-replace](workers/node-template-replace.md)；阅读不当产品PASS，原件在本人 `.local/node-templates/replace-intake/`。
+
+| 固定Reference/本人实读 | 采用与拒绝 |
+|---|---|
+| remnawave/backend b22970cc88481a7e278b5767721672a18f8b2ada；nodes.service.ts完整updateNode、repositories/nodes.repository.ts findByUUID/update、dtos/update-node.dto.ts | 显式配置选择、Node元数据与配置/成员分离；拒绝remove/add成员、live profile引用、trim元数据、自动startNode/cache/events及分段写入。XUI沿全Binding空与原中心四组保存/显式Push。 |
+
+共享checkout固定HEAD/clean只读已核。Worker须本人读源码/Reference并回执实际冻结commit，不冒用本人的或旧accepted回执。普通selector presence/DTO/Go/React组织据真实decoder/provider自主择优；只新显式分支，原三字段guard保留。PM独立新literal/freshDB-key亲验尚待；不重跑原1993/1995accepted矩阵，源A复制与本题保目标A分开，polling/snapshot/Profile/renderer/HY2Auth限制保持。
+
 ## 新 Node 与完整保存配置克隆 #1995
 
 PM15-1995本人在assigned初始f56685670503a104094996dca78473d43a8820aa实读原assignment/cycle/path-audit/fresh-public-state，实际CSV/MD15行与baseline完整原行相符；C10-F03源/镜像6个字段措辞与缺Paths/Worker task按真实原Replace合同整理。本人核NodeCreator/NodeRepo、F21/GetTx/SaveTx/Replace/copyDraftTx、完整nodeProtocols/Document、独立A repo/setter、root/router/正常Nodes与原Xray/Clients/Compile消费者。原缺Node/F21/A Tx已由同一真实consumer的附属能力实现，原standalone保持。PM另读固定22产品路径、授权三报告测试diff与26最终Worker路径、tracked工具输入/oracle，并独立执行新literal/fresh DB-key完整关键链；26阶段/31子命令、九Go包无skip、REST-page/TS/normalbuild通过，不把阅读当执行证明。本人hash/环境/持久列表/原Issue与分页GitHub只在assigned `.local/node-clone/intake/`，完整合同/输入/oracle/命令只有[node-clone](workers/node-clone.md)。
