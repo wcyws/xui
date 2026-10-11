@@ -115,7 +115,7 @@
 - 同ID凭据认证变化按 [#2003唯一合同](workers/credential-invalidation.md#唯一结果与行为合同)：成功提交后 PM02来源以原context一次NodeRepo.List精确CredentialID映射，PM00 C00-F08本Controller绑定逐Node调用原PM03 CloseConnection；后续正常consumer读新持久认证。name-only/保存失败不失效，已提交映射/close失败保saved view与安全cause诊断；不能把Close leaf或SSHTest成功当整条证明。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；不得把旧阶段的全部 transport细节一概当成待用户审批。
 - CredentialView 的 [API 目标](../../catalog/API_COMMANDS.md#http)统一为 `id/name/type/updated_at`，不得输出秘密；生产投影已补齐该四字段。
-- 当前 [PM16 #2005](../PM16/workers/credential-edit.md)冻结正常 Nodes 既有凭据 editor→原 C02-F74：只变化 name/type，可选非空新 username/secret 原 UTF-8，空替换省略保持。同 ID 安全 view/真实 list，关联管理局部互斥及认证保存成功/可能提交 unknown 后旧前提失效，name-only/明确失败保有效输入，旧 Task 保原目标。无 username/secret 回读、新 provider 或保存自动管理请求；新 SSHTest 仅证认证消费，#2003原失效矩阵保持。
+- [PM16 #2005](../PM16/workers/credential-edit.md#pm-独立验收与交付)已接通正常 Nodes 既有凭据 editor→原 C02-F74：只变化 name/type，可选非空新 username/secret 原 UTF-8，空替换省略保持。同 ID 安全 view/真实 list，关联管理局部互斥及认证保存成功/可能提交 unknown 后旧前提失效，name-only/明确失败保有效输入，旧 Task 保原目标。无 username/secret 回读、新 provider 或保存自动管理请求；PM本人新literal/freshDB-key的正常embedded SPA/真实SQLite、真保存失败恢复、15非空表/schema及同key新Controller-browser安全控件回读通过；原显式新password/private_key SSHTest仅证认证消费，#2003原失效矩阵保持。
 
 ## 当前状态
 
@@ -123,7 +123,7 @@
 
 [#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。同ID认证保存后的来源/精确Node映射/C00-F08失效由独立 [#2003](workers/credential-invalidation.md)实现和证明，不能借用1817显式SSHTest的主动Close当本题缓存失效证据；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 
-PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。已交 `PM02-2003` 周期及唯一 [#2003合同与独立验收](workers/credential-invalidation.md#pm-独立验收与交付)保留原证明，不恢复旧活动指派。原同ID认证保存后的同步来源/精确映射/C00-F08注册解除及shared失效已接通；PM本人不同新literal/fresh32-byte key在正常BuildController/StartController/原Router执行PATCH→SQLite→真实SSH正常Run，两个关联Node旧close/新auth、另一Nodecache、name-only/真实保存失败/late generation和完整15表/schema保持均通过。相关source/失败/生命周期/原wire三包focused和Controller编译通过，无前端变化不重跑旧矩阵。唯一Worker已自然final/completed/error=null；独立验收、唯一产品PR/Git与accepted/archive/必要材料stable收口的精确结果取Issue/原消息箱，不预写终态。永久PM02/03/16/00 ownership不变；当前由 [PM16 #2005](../PM16/workers/credential-edit.md)承接有界凭据编辑UI与关联管理状态，完整Node CRUD/凭据删除仍后继，无保存自动远端动作。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。已交 `PM02-2003` 周期及唯一 [#2003合同与独立验收](workers/credential-invalidation.md#pm-独立验收与交付)保留原证明，不恢复旧活动指派。原同ID认证保存后的同步来源/精确映射/C00-F08注册解除及shared失效已接通；PM本人不同新literal/fresh32-byte key在正常BuildController/StartController/原Router执行PATCH→SQLite→真实SSH正常Run，两个关联Node旧close/新auth、另一Nodecache、name-only/真实保存失败/late generation和完整15表/schema保持均通过。相关source/失败/生命周期/原wire三包focused和Controller编译通过，无前端变化不重跑旧矩阵。唯一Worker已自然final/completed/error=null；独立验收、唯一产品PR/Git与accepted/archive/必要材料stable收口的精确结果取Issue/原消息箱，不预写终态。永久PM02/03/16/00 ownership不变；现 [PM16 #2005](../PM16/workers/credential-edit.md#pm-独立验收与交付)有界凭据编辑UI与关联管理状态已接通且独立亲验通过，完整Node CRUD/凭据删除仍后继，无保存自动远端动作。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
 
 ## 接口与任务证据
 
