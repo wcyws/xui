@@ -129,7 +129,7 @@ try {
   assert.equal(control('Core API 地址').props.value,''); assert.equal(button('开始 Bootstrap').props.disabled,true);
   assert.doesNotMatch(markup(),/SSH 测试完成/); assert.match(markup(),/task\/exact|原目标/);
   credentialFailure=null; credentialListFailure=true; await click('保存凭据修改');
-  assert.match(markup(),/凭据已持久保存/); assert.match(markup(),/凭据列表重读失败/); assert.equal(button('编辑此凭据').props.disabled,true);
+  assert.match(markup(),/凭据已持久保存/); assert.match(markup(),/凭据列表重读失败/); assert.equal(control('SSH 凭据').props.value,credential.id); assert.match(markup(),/已保存凭据/); assert.equal(button('编辑此凭据').props.disabled,true);
   credentialListFailure=false; await click('重读凭据列表'); await click('编辑此凭据'); assert.equal(control('替换 SSH secret').props.value,''); await click('取消凭据编辑');
   conflict=true; await click('测试 SSH（fresh）'); assert.match(markup(),/SHA256:new/);
   await click('编辑此凭据'); await change('替换 SSH secret','new'); await click('保存凭据修改'); assert.doesNotMatch(markup(),/SHA256:new/);
@@ -261,6 +261,22 @@ try {
   assert.equal(button('开始 Bootstrap').props.disabled, true);
   assert.match(markup(), /task\/exact|原目标/);
 
+  // A/history state stays local across credential refresh and edit.
+  const isolated = { ...third,
+    listCredentials: async()=> delayCredentialList ? new Promise(resolve=>{finishCredentialList=resolve;}) : {ok:true,value:[bCredential]},
+    getNodeQuota: async()=>({ok:true,value:{node_id:bNode.id,quota_bytes:'12',node_usage_mode:'sum_in_out'}}),
+    getNodeTraffic: async()=>({ok:false,error:{phase:'fetch',cause:'backend_error',code:'UNAVAILABLE',message:'traffic unavailable'}}),
+    updateCredential: async(id,patch)=>({ok:true,value:{...bCredential,...patch}}),
+  };
+  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:isolated},React.createElement(NodesPage))));
+  const aButton=renderer.root.findAllByType('button').find(b=>b.children[0]==='编辑 A · '); await act(async()=>aButton.props.onClick());
+  await change('A quota bytes','789'); await change('SSH 凭据',bCredential.id); await click('编辑此凭据');
+  await change('替换 SSH secret','local secret'); await click('重读凭据列表');
+  assert.equal(renderer.root.findAllByProps({'aria-label':'编辑已有凭据'}).length,0);assert.equal(control('A quota bytes').props.value,'789');
+  assert.match(markup(),/task\/exact|原目标/);
+  delayCredentialList=true; await act(async()=>{button('重读凭据列表').props.onClick();});const stale=finishCredentialList;
+  delayCredentialList=false;await click('重读凭据列表');await act(async()=>stale({ok:true,value:[{...bCredential,name:'late stale credential'}]}));
+  assert.doesNotMatch(markup(),/late stale credential/);assert.equal(control('A quota bytes').props.value,'789');
   console.log('NodesPage component: PASS (exact wire, errors, confirmation/retest, manual Task, target switch, pending/failed API source isolation)');
 } finally {
   if (renderer) await act(async () => renderer.unmount());

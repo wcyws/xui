@@ -59,9 +59,7 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged }:
       <label>名称 <input aria-label="编辑凭据名称" value={name} onChange={e => setName(e.target.value)} /></label>
       <label>类型 <select aria-label="编辑凭据类型" value={type} onChange={e => setType(e.target.value as CredentialView['type'])}><option value="password">password</option><option value="private_key">private_key</option></select></label>
       <label>新用户名 <input aria-label="替换 SSH 用户名" autoComplete="off" value={username} onChange={e => setUsername(e.target.value)} /></label>
-      <label>{type === 'password' ? '新密码' : '新私钥'} {type === 'password'
-        ? <input aria-label="替换 SSH secret" type="password" autoComplete="new-password" value={secret} onChange={e => setSecret(e.target.value)} />
-        : <textarea aria-label="替换 SSH secret" autoComplete="off" value={secret} onChange={e => setSecret(e.target.value)} />}</label>
+      <label>{type === 'password' ? '新密码（原文本）' : '新私钥'} <textarea aria-label="替换 SSH secret" autoComplete="off" value={secret} onChange={e => setSecret(e.target.value)} /></label>
       <button disabled={pending || !changed} onClick={save}>保存凭据修改</button>
     </fieldset>
     {pending ? <p role="status">正在保存凭据…</p> : null}

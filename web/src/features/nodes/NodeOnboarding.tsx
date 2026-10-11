@@ -19,6 +19,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
   const [editing, setEditing] = useState(false);
   const [editingCredential, setEditingCredential] = useState<CredentialView | null>(null);
   const [credentialError, setCredentialError] = useState<ApiError | null>(null);
+  const [savedCredential, setSavedCredential] = useState<CredentialView | null>(null);
   const [authRevision, setAuthRevision] = useState(0);
   const credentialRequest = useRef(0);
   const currentSource = useRef(client); currentSource.current = client;
@@ -42,7 +43,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
     if (result.ok) setCredentials(result.value); else setCredentialError(result.error);
   }
   useEffect(() => {
-    setCredential(''); setInput({ name: '', type: 'password', username: '', secret: '' });
+    setSavedCredential(null); setCredential(''); setInput({ name: '', type: 'password', username: '', secret: '' });
     readCredentials();
     return () => { credentialRequest.current++; };
   }, [client]);
@@ -68,7 +69,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
   const currentNode = useRef(node); currentNode.current = node;
   const authChanged = (id: string) => { if (active.current && currentSource.current === client && currentNode.current?.credentialId === id) { setAuthRevision(v => v + 1); setReceiptRevision(v => v + 1); } };
   const credentialSaved = (value: CredentialView) => {
-    setEditingCredential(null); setCredentials(old => old.map(c => c.id === value.id ? value : c));
+    setSavedCredential(value); setEditingCredential(null); setCredentials(old => old.map(c => c.id === value.id ? value : c));
     setMessage(`凭据已持久保存：${value.name} · ${value.type} · ${value.id}。正在重读列表。`);
     readCredentials();
   };
@@ -76,6 +77,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
     <h2>添加与管理 Node</h2>
     {error ? <><ErrorBlock error={error} title="Node 管理请求失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
+    {savedCredential ? <p aria-label="已保存凭据">已保存凭据：{savedCredential.name} · {savedCredential.type} · {savedCredential.id}</p> : null}
     {credentialError ? <><ErrorBlock error={credentialError} title="凭据列表重读失败" /><p>已保存结果以原保存回包为准；请显式重读凭据列表。</p></> : null}
     <button onClick={readCredentials}>重读凭据列表</button>
     <fieldset disabled={busy || loadingCredentials}>
@@ -83,6 +85,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: 
       {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
       <label>SSH 凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => { setEditingCredential(null); setCredential(e.target.value); }}>
         <option value="">请选择凭据</option>
+        {savedCredential?.id === credential && !credentials.some(c => c.id === credential) ? <option value={savedCredential.id}>{savedCredential.name} · {savedCredential.type} · {savedCredential.id}（已保存；待列表重读）</option> : null}
         {credentials.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.type} · {c.id}</option>)}
       </select></label>
       <button disabled={!selectedCredential || editing || !!editingCredential || (node?.credentialId === credential && (managementBusy || installing))} onClick={() => { setEditingCredential(selectedCredential ?? null); setMessage(''); }}>编辑此凭据</button>
