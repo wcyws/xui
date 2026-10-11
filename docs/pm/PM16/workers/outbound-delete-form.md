@@ -99,6 +99,8 @@ Worker 首次核非空 thread/turn/model/effort/never/full、自有 HOME/CODEX_H
 
 local 词法/presence、原 Go typed unknown/omitempty/null/零值规范化、renderer active-arm/排序/默认/省略与 runtime 分列在本人 `.local/outbound-delete-form/delivery/` 和各 mode-boundaries；保存的完整合法差异不以节选替代。全部 15 表/schema、3 非零 snapshot、独立其它节点/A-B/账本-watermark/身份 Binding/applied/revision/Task 保全，仅目标 Draft document/version/updated_at 三列变化。原 polling 未改，无效 SSH_AUTH 只隔离本次 fixture；没有 Core 网络或 Push 运行成功声明。材料完整 byte/hash 在 delivery manifest；剩余由 PM 独立 diff/provider/source 阅读和本人 PM literal 亲验、产品 cherry-pick 与接受收口，本人报告 delivered 后自然 final，不等 accept/archive。
 
+本次合理返修按 PM 指令 `pm16-1999-save-error-assertion`：原 Save 失败位置将 `/INTERNAL_ERROR|req-failure/` 拆为分别匹配 `INTERNAL_ERROR`、`req-failure` 两条断言，确证原 code 和 request_id 同时保留。仅重跑本题 `XUI_OUTBOUND_DELETE_ONLY=1` 页面模式，exit 0；不改变产品/error 逻辑，不增加故障框架。原 `1089` delivered 和两提交保留，补交 detached commit 次序见既有 fixed-head.json。本次只改允许测试路径与本人记录；source/oracle/PM-input、三个产品实现文件和原组件测试字节不变，worker-04 normalbuild/正常场景证明继续复用，不重跑正常生产或旧模式。既有 validation.json 与 manifest 更新本次结果/固定 HEAD/完整 bytes-hash，未新增材料入口；仍由 PM 亲验和接受收口。
+
 ## PM 独立验收与交付
 
 待本人完整 fixed diff/provider/source 审查、fresh literal/DB-key 亲验及同 PR/子链/Git/资源收口后写实。

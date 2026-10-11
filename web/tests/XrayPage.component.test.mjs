@@ -260,7 +260,7 @@ try {
       }
       await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
       await openDelete();await remove();assert.doesNotMatch(markup(),/Final JSON preview|Model validation failed/);
-      const local=area('outbounds').props.value;failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,local);assert.deepEqual(parse(stringify(stored.document.outbounds)),parse(baseline.outbounds));assert.match(markup(),/INTERNAL_ERROR|req-failure/);failSave=false;
+      const local=area('outbounds').props.value;failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,local);assert.deepEqual(parse(stringify(stored.document.outbounds)),parse(baseline.outbounds));assert.match(markup(),/INTERNAL_ERROR/);assert.match(markup(),/req-failure/);failSave=false;
       await click('Save Draft');assert.deepEqual(stored.document.outbounds,parse(local));assert.deepEqual(Object.keys(parse(calls.filter(([,o])=>o.method==='PATCH').at(-1)[1].body)),['outbounds']);
       // Keep a remaining candidate for each lifetime check.
       const openRemaining=async()=>{await click('Delete outbound');await select('Local outbound delete target','socks','outbounds');await click('Review outbound deletion');};
