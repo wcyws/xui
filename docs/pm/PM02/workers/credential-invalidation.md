@@ -1,0 +1,75 @@
+# 同 ID 凭据更新后的 SSH 连接失效（#2003）
+
+## 执行关系与启动
+
+冻结 v1，2026-10-11；产品基线 `f8e68314aa53a4a82b9cebef89139123f875fea8`。唯一任务 [#2003](https://github.com/wcyws/xui/issues/2003)，永久 [tracking #38](https://github.com/wcyws/xui/issues/38)，唯一产品分支 `codex/pm02-credential-invalidation`、一个产品 PR。Integrating `PM02-2003` 直属稳定 `SUPERVISOR`；PM assigned `/work/xui/.worktrees/pm02-credential-invalidation`，thread `01a12930-c5e3-7da2-a47a-5835846d223a`，实际 Sol/max、never/full。
+
+唯一正式 `WORKER-PM02-2003` 直属 PM02-2003；PM 提交推送本合同后分配 `/work/xui/.worktrees/worker-pm02-credential-invalidation-2003`，detached 于合同提交。初始 `gpt-6.1-sol/high`、never/full、自有 capi：Get/Encode/Update、List 和 generation leaf 已核清，主要难点是有界同步来源与生命周期接线；默认档适用。实际启动 ID/turn/config 和唯一 create request/result 取 Issue/消息箱及 PM `.local/credential-invalidation/`，不预写已启动。确有判断难点由 PM 按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)在原自然新 turn 升档。
+
+从本人 assigned [docs/README](../../../README.md) 唯一链完整读 USER_REQUIREMENTS、DELIVERY，以本文件为 Worker route；首次核本人非空 thread/turn、model/effort/never/full、uid/HOME/CODEX_HOME/auth/socket owner/mode/sudo、cwd/detached/HEAD 与允许路径，核 global/cwd archived/unarchived 完整持久分页，记录自身 `.local/credential-invalidation/intake/` 并 `report --kind status` 给直接 PM。通信唯一入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享 venv/消息箱 `/work/xui/.local/role-mailbox/{venv,state.sqlite3}`；[通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)和 [GITHUB](../../../core/GITHUB.md)按动作读。Worker不使用辅助 agent，不管理/等待 Zcode；普通技术自主，关键业务/越权/未授权删除沿 Worker→PM→SUPERVISOR。
+
+实现前完整读本合同和 [PM02 current](../README.md#当前领域合同)、[PM00 Node SSH 装配](../../PM00/README.md#node-ssh信任装配-1817)、[PM03 current/pool](../../PM03/README.md#当前状态)。PRODUCT 取产品定义/Controller运行、中心保存/节点应用、身份/A-B、Node修改、非目标/不可违反边界；ARCHITECTURE取总体框架/Controller生命周期/共享内核/垂直领域/依赖方向。由 [catalog](../../../catalog/README.md)定位完整 C04-F02、C00-F08、C01-F10、C05-F03、C02-F74及直接 Get/Update/Encode/Mask/ResolveAuth/GetConnection 合同和原凭据 HTTP 输入。源码实读原 updater、NodeRepo.List、CredentialRepo.Update、codec/view/auth、BuildController/StartController、router/credential handler、shared manager/dial/正常Run。原 [C04-F02说明](c04-f02-update-credential-117.md)只复用更新链，旧“Mask无id”失效；[node-onboarding](node-onboarding.md#4-同源信任旧数据并发与旧连接)只取现 pool/trust/进程边界，不重跑已交 Bootstrap/Web/旧安全矩阵。
+
+## 唯一结果与行为合同
+
+原 `PATCH /api/v1/credentials/{id}` 成功保存同 ID 认证材料 → PM02 同步变更来源及当前 Node 映射 → C00-F08 本 Controller 真实绑定 → 原 shared C05-F03 逐 Node 失效 → 后续正常 SSH consumer 通过原持久 AuthResolver 以新认证建立连接。事件、mock callback、Close leaf 或 SSHTest 更新后成功都不能单独代表完成。无获准未完成债；本任以整条结果、独立亲验、同 PR 文档、Issue/tracking 与 Worker/Git/必要资源收口为结束点。
+
+- **更新来源**：保留旧 `NewCredentialUpdater(repository, codec)` 独立调用方式；production root 注入本 Controller 的窄 PM02 来源。原 exact ID、presence merge、可选 Encode、仓储实际返回实体及唯一 Mask 顺序保持。name-only、显式相同 type/username及无认证变化不发布；type/username 实际变化，或显式非空 secret 成功保存时发布。显式 secret 即使文本相同也发布，不为比较新增解密/秘密副本。Get/Encode/Update失败不发布、不查询映射、不关闭，原 cause/安全诊断及 zero view 保持。
+- **查询时点与同步范围**：仓储 Update 成功提交之后、成功返回 view 之前，PM02 来源以原请求 context 一次 `NodeRepo.List(ctx, NodeFilter{})` 查询当时已持久 Node；只选择 `node.CredentialID == updated.ID`，保真实返回顺序和 exact NodeID。来源/通知只携必要非秘密身份（credential/node IDs），不携 username/plaintext/ciphertext/完整实体。绑定已解除后后续通知不再查询/调用旧 callback；无关联是空集合。不能从更新前快照或缓存猜关系，不新增查询/表/过滤器。
+- **已提交失败边界**：映射失败如实 warning（阶段 list_nodes）；不声称已完成失效、不回滚或将已提交凭据报为保存失败。每个关联 Node 均调用原 CloseConnection，一项 close error 不阻止其余调用；聚合真实 cause 返回到来源并记录安全 warning（阶段 close_connection、opaque IDs）。最终 HTTP仍返回 exact committed 四字段 view。原请求若提交后取消而 List 失败，同属已提交但未完成失效的可观测边界；不换 context兜底、不建全池清理/补偿/outbox/重放。同步 callback 在 PATCH成功返回前完成；不制造跨请求、多进程强原子性。
+- **注册与解除**：PM02 来源是本 Controller 的窄通知对象；C00-F08只把该来源注册到同一个既有 manager，返回解除该实际绑定的函数。每个 Controller只建立一次本题绑定，核心接线不依赖 optional polling。BuildController在可能失败的构建步骤完成后注册，失败构建不遗留监听/资源；不启动SSH。Controller保留该解除函数；StartController退出/原失败返回均在原HTTP排空、取消/Dispatcher排空之后，解除绑定再关闭该 shared manager，caller随后关DB。解除后的新更新不调用旧pool，已经执行的callback沿原调用完成；不引入全局常驻监听或新锁链。
+- **generation与远端命令**：复用原 CloseConnection 的先evict、无cache也generation++、锁外Close、late dial禁止publish、失败不回池。已经借出的远端命令不声称被撤销，unknown不重放。原Node PATCH/显式SSH test/信任确认、pool消费者、polling/Dispatcher顺序保持。
+- **安全与状态**：CredentialView仍恰为 `id/name/type/updated_at`，原 name/type/username/secret 输入、null/absent与 UTF-8 secret 语义不改。只目标credential原允许字段/UpdatedAt变化；其他凭据、全部Node metadata及host trust/key/confirmed/version/first_seen_at、Draft/immutable Revision/applied、Client/Binding、独立A-B/账本/水位、Task/snapshot/template保持。认证变化不改host trust，不自动SSH test/confirm/安装/Core/Compile/Push。后续正常consumer明确或既有正常调用才连SSH。
+
+普通实现方法由Worker选择；满足以上单来源/方向/失败边界即可，不建通用event bus、新pool/cache、队列、重试或fallback，不新增Web或删除业务代码。当前永久ownership保持 PM02来源/映射、PM00接线/Controller生命周期、PM03共享pool。
+
+## Reference：各自本人读取
+
+固定 clean [1Panel e7ef35740ccd5ea026e091ee15168a2ba35ab923](https://github.com/1Panel-dev/1Panel/tree/e7ef35740ccd5ea026e091ee15168a2ba35ab923)，共享只读 `/work/xui/reference_projects/1panel-20260912`。PM已本人读 `agent/app/service/host.go` TestLocalConn/Update，及 `agent/utils/ssh/ssh.go` 全文；Worker也须本人核commit/clean并实读该范围，在交付给出文件hash与采用/拒绝依据。可使用该单目录 `git -c safe.directory=...`，不改全局配置或参考源码。
+
+采用从当前已保存认证构造新SSH client，持久更新与关闭旧连接分离；拒绝 InsecureIgnoreHostKey、秘密回读、默认timeout、IPv6推测和新通信拓扑。XUI原加密/安全view/host-trust优先，不复制外部代码。上级阅读回执不能代替本人源码阅读。
+
+## 单写者、允许路径与文档落点
+
+Worker最多以下13个 tracked 路径，未用不制造变更：
+
+1. `internal/controller/credentials/update.go`
+2. `internal/controller/credentials/update_test.go`
+3. `internal/controller/credentials/change_events.go`（新）
+4. `internal/controller/credentials/change_events_test.go`（新）
+5. `internal/controller/app/credential_invalidation.go`（新）
+6. `internal/controller/app/credential_invalidation_test.go`（新）
+7. `internal/controller/app/credential_invalidation_integration_test.go`（新）
+8. `internal/controller/app/controller.go`
+9. `internal/controller/app/controller_test.go`
+10. `internal/controller/app/start_controller.go`
+11. `internal/controller/app/start_controller_test.go`
+12. `internal/controller/httpapi/credentials/handler_test.go`（仅本题原wire保持）
+13. 本文件（Worker仅在下方交付记录写实际实现/材料/结果/限制；行为合同由PM单写）
+
+各自 assigned `.local/credential-invalidation/`只放本题必要输入/oracle/proof source/运行结果/缓存。额外必要tracked路径或责任变化给PM具体影响，由原链处理后落回合同，不凭物理权限扩范围。NodeRepo/SSH manager业务、schema/migration、Web/package/go.mod/依赖不修改；不删除业务、安全诊断或兼容调用。
+
+本文是本题行为/验收唯一落点；现有 C04-F02说明保留原更新链并修正过时view/新增来源，node-onboarding只替换“同ID失效尚未闭合”的当前缺口，旧1817实现和证据边界保留。PM单写：PM02 README/C04-F02说明/node-onboarding、PM03 README、PM00 README、STATUS、ARCHITECTURE、DELIVERY_STAGES、API_COMMANDS、active_function_ownership.csv、FUNCTION_CONTRACTS.md、active_call_edges.csv，共12个current/catalog路径，同产品PR。PM02 current原位替换旧1817活动指派，STATUS当前协调/保全段及其他能力保持；不能称完整Node CRUD/凭据编辑UI完成。
+
+catalog仅 C00-F08 responsibility/input/output/state_contract/debug_event/test/paths/active_worker_task 八格、C04-F02同八格及calls九格、C01-F10 called_by_or_actor一格、C05-F03 state_contract/debug_event/test三格、C02-F74同三格，最多24cells；唯一新增C04-F02→C01-F10，双方calls/caller同步。534身份/owner/points/name/其他cells、529其他MD块和其余raw字节保全；五块MD同CSV全文且含Paths/Worker task，缺失项只补CSV当前原值。Worker只交精确缺口，PM独立完整读正文及引用、原位整理并验收。
+
+## 随交材料与 PM 亲验
+
+薄扩现Go app/SQLite/HTTP/本地SSH设施，主要材料落允许的 integration test，不新建生产实验室。随交源码、准确命令、前提、input/oracle/result路径和所有断言的证明范围。真实链与fixture测试分开标明，不以PASS文本/compile代替生产证据。
+
+关键integration test支持测试专用 `XUI_CREDENTIAL_INVALIDATION_TEST_INPUT` JSON文件：`literal`为本次新对象/认证literal前缀，`secret_key_base64`为fresh32-byte key，`run_dir`为本人授权`.local/credential-invalidation/`内结果目录。未提供文件时用普通独立测试fixture；这不是生产配置项。输入/DB/key/原始snapshot留0600，不输出秘密；只输出阶段、计数、非秘密身份或hash。PM在亲验前自己生成不同literal/freshkey及运行目录，读完整源码/输入/预先oracle后执行同入口。
+
+最小证明：
+
+- 正常 `BuildController`/`BuildRouter`、真实迁移SQLite/codec和受控真实SSH握手；两个Node共用目标credential，另一个不同credential。原正常shared Run（或原traffic GET）预热并证明cache hit；host key经原真实provider首次建立。原HTTP PATCH显式secret成功后，在同Controller无手动清pool下两个旧连接失效，随后正常consumer各新认证成功，另一Node仍复用旧连接；可观测authenticated次数/旧连接关闭与新认证，而非只mock回调。
+- name-only及相同type/username保cache；真实SQLite保存失败保原认证/cache/安全错误；空关联与exact映射、一个close失败仍处理全部、提交后映射失败保saved view与cause，用最薄fixture补关键顺序。原四字段view及code/request_id不泄secret。
+- 解除及正常/失败退出后callback/pool生命周期正确；用本题事件与受控真实late dial证明原generation边界确被调用，不重跑未变化leaf全部矩阵。
+- PATCH前完整各表/schema oracle，允许变化仅目标credential原mutable字段/UpdatedAt，其ID/CreatedAt保持；全部Node/trust与其他凭据完全不变。复用现fixture给独立Draft/Revision/applied、Client/Binding、A-B/账本/水位、Task/snapshot/template有意义的既存值并比较，不测旧业务流程或用SQL预置更新后结果。后续consumer读取不产生独立业务写入。
+
+Worker运行相关credential/update、来源/接线/收尾和真实链测试及Controller编译，gofmt/diff/13路径检查即可；无Web变化不重跑前端或全仓/历史矩阵。首次真实集成后按 [checkpoint](../../../core/DELIVERY.md#能力检查点)报PM，继续完整结果。缺必要材料或实际前提不符，交原未accepted Worker补齐；PM不先accepted后长期自己开发证明。
+
+Worker固定提交及本人的必要proof source/input/oracle/result manifest交PM；收完本人临时进程与必要记录后才delivered，立即自然final。PM独立读fixed diff/真实provider/每份proof source输入断言，亲跑新literal/freshDBkey关键链，完整读修改后的current/catalog，在同产品PR验收merge，关闭2003/同步永久38，核Worker最新自然final/completed/error=null、accepted/精确archive，必要source→stable bytes-hash及任务树/Git/资源闭合后才给Supervisor delivered。PM clean assigned/已合branch及必要材料留Supervisor最终收口。
+
+## Worker 交付记录
+
+尚未启动；实际启动回执、fixed提交、完整修改链、本人Reference和可运行命令/材料/结果由唯一Worker交付后原位填写。已交2001及旧accepted、1498/STATUS指定资源/十heads/c002/PM17/old-stack/native/managed/role-probe/shared.local、两历史accepted未确认和paused保持，不reconcile/重发或越级调查。

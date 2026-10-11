@@ -122,12 +122,13 @@
 
 [#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。凭据同ID内容更新的event-source、credential-to-node映射及C00-F08失效链仍未接通；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 
-PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating 目标 [#1817](https://github.com/wcyws/xui/issues/1817) 冻结于 [唯一任务](workers/node-onboarding.md)：网页凭据/持久Node→显式fresh SSH及变化信任确认→既有Bootstrap→本次exact Task手动终态。唯一分支 `codex/pm02-node-onboarding`；正式Worker启动及精确生命周期取该Issue/原消息箱，能力的独立生产验收已通过；最终合并与Role收口取Issue终包。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating `PM02-2003` 直属稳定 `SUPERVISOR`，唯一 [#2003合同](workers/credential-invalidation.md)：原同ID凭据PATCH成功保存认证→PM02同步来源/当前Node精确映射→C00-F08本Controller绑定→原shared CloseConnection→后续正常consumer新认证。唯一分支 `codex/pm02-credential-invalidation`；PM先冻结推送，再分配唯一正式detached Worker并独立亲验完整结果、同PR文档和产品merge/生命周期收口。name-only/保存失败、host trust及独立状态保持，无凭据编辑UI或保存自动运行。正式启动、实际配置与终态取Issue/原消息箱；旧1817/2001已交不重验。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
 
 ## 接口与任务证据
 
 以下技术说明按Function/接口精确读取；实际实现状态以fresh代码为准，调用合同以本页和active catalog为准。
 
+  - [同ID凭据更新与SSH失效](workers/credential-invalidation.md)
   - [C02-F11 PATCH](workers/C02-F11.md)
   - [C03-F02 UpdateNode](workers/C03-F02.md)
   - [C02-F08 Node List HTTP](workers/c02-f08-handle-list-nodes.md)
