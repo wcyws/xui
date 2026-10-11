@@ -1,8 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前节点六普通出站显式本地删除 #1999
+## 当前正常 Nodes 已有 Node 元数据编辑 #2001
 
-当前唯一 integrating `PM16-1999` 直属稳定 `SUPERVISOR`；[#1999](https://github.com/wcyws/xui/issues/1999)、assigned `/work/xui/.worktrees/pm16-outbound-delete`、唯一 branch `codex/pm16-outbound-delete`。正常同 Node current local 明确选一个六普通协议 outbound，最终确认，按存活 typed ID/tag 引用阻止并定位；只删一个，完整幸存值/顺序/三个其它文本保持。原 Save/同 DB-key新 Controller-browser/完整 Compile；隐式 default可能变化，用户原 Basic可显式选保留出口，不自动清引用/补Freedom或保证流量不变。VLESS/internal凭据不进入候选，C13-F03仍未接Go服务。
+当前唯一 integrating `PM16-2001` 直属稳定 `SUPERVISOR`；[#2001](https://github.com/wcyws/xui/issues/2001)、assigned `/work/xui/.worktrees/pm16-node-edit`、唯一 branch `codex/pm16-node-edit`。正常 Nodes 明确选已有 Node，编辑 alias/host/ssh_port/已有 credential_id，显式保存到现 PATCH，只提交变化字段；真实列表/原管理目标刷新，同 DB/key 新 Controller/browser 实际控件回读。行为、14 Worker/12 PM 路径、不同新 literal/PM 预先独立 oracle 与材料见 [冻结合同 v1](workers/node-edit.md)，安排只取 [PLAN](PLAN.md)，本人取舍见 [本题 Reference](REFERENCE_NOTES.md#正常-nodes-已有-node-元数据编辑-2001)。
+
+原四字段 provider/root/大写 persisted Node 回包已接通，正常 Web editor/update method 尚待本题消费。编辑与同目标管理在途互斥，连接字段保存沿原管理 key 失效旧 SSH/challenge/安装前提，旧 Task 保原关联。原 trust/pool、Draft/身份/独立 A-B 与其它 Node 保持；保存不自动 SSH/confirm/bootstrap/Compile/Push。PM 先提交推送冻结文档，再创建唯一正式 detached Worker，独立管理/亲验/唯一 PR 合并及子链收口，不用辅助 agent；当前未交付。
+
+## 已交当前节点六普通出站显式本地删除 #1999
+
+该已交周期 integrating `PM16-1999` 直属稳定 `SUPERVISOR`；[#1999](https://github.com/wcyws/xui/issues/1999)、assigned `/work/xui/.worktrees/pm16-outbound-delete`、唯一 branch `codex/pm16-outbound-delete`。正常同 Node current local 明确选一个六普通协议 outbound，最终确认，按存活 typed ID/tag 引用阻止并定位；只删一个，完整幸存值/顺序/三个其它文本保持。原 Save/同 DB-key新 Controller-browser/完整 Compile；隐式 default可能变化，用户原 Basic可显式选保留出口，不自动清引用/补Freedom或保证流量不变。VLESS/internal凭据不进入候选，C13-F03仍未接Go服务。
 
 正常删除入口已接通并由 PM 独立亲验；完整行为、允许路径、可运行材料及 local/typed/renderer 限制见 [本任务与独立验收](workers/outbound-delete-form.md#pm-独立验收与交付)，当前安排只取 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点六普通出站显式本地删除-1999)。PM 独立读完整 fixed diff/provider 和九 source/不同新 literal/独立 oracle，亲跑正常 embedded SPA：取消、四类引用阻止、原 Basic/Sockopt 明确改引用、六单删、未 Save 旧 Compile、原 Save 后同 DB-key 新 Controller/browser 实际候选/六幸存控件/两 P0 身份路由回读及三份完整 12 字段 Compile 相等。29 pure 与两启动跨度/两 shutdown 全 schema/15 表保全，一 Save 仅目标三列/version+1；组件/23相关入口与两 guard/Save失败两字段、TS/normalbuild通过。唯一正式 Worker 已自然 final/completed/error=null、独立 accepted/精确 archive；产品与十 current/catalog 同 [唯一 PR #2000](https://github.com/wcyws/xui/pull/2000)，精确合并/Issue/#5/Git/资源终态只取 #1999/原消息箱，原 accepted 合同与唯一证据保持。
 
