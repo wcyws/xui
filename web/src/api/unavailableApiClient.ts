@@ -14,7 +14,7 @@ import { err, type Result } from './errors';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -41,6 +41,7 @@ class UnavailableApiClient implements ApiClient {
 
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailable(); }
   createCredential(_input: CreateCredentialInput): Promise<Result<CredentialView>> { return unavailable(); }
+  updateCredential(_id: string, _patch: CredentialUpdatePatch): Promise<Result<CredentialView>> { return unavailable(); }
   updateNode(_nodeId: string, _patch: NodeUpdatePatch): Promise<Result<CreatedNode>> { return unavailable(); }
   createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
   cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }

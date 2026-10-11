@@ -59,6 +59,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `getDashboardSummary` / Dashboard | `GET /api/v1/dashboard/summary` | `state`, `generatedAt`, `source.kind`, `source.observedAt` |
 | `listNodes` / Nodes, System, Deployments, Xray and Clients selectors | `GET /api/v1/nodes` | Seven persisted Node fields, mapped to camelCase; provider order retained |
 | `listCredentials` / `createCredential` / Nodes | `GET/POST /api/v1/credentials`; POST name/type/username/secret | Safe id/name/type/updated_at; secret is original UTF-8, retained only in edit memory until successful save |
+| `updateCredential` / existing credential editor (#2005 independently verified) | Original `PATCH /api/v1/credentials/{encoded exact ID}`; changed name/type and optional nonempty username/secret only | Same safe four fields; original UTF-8 replacement bytes, no secret readback; real list and same-key new Controller/browser safe controls verified under #2005 |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
 | `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
@@ -138,6 +139,43 @@ Nodes reads persisted counters on selection and explicit refresh. Failed reads r
 The [independently verified task](workers/node-edit.md#pm-独立验收与交付) adds an explicit editor to the existing saved-Node management target. Opening reads the actual alias/host/SSH port/existing safe credential, and Save sends only changed snake_case fields to the original PATCH. No change sends no PATCH. Cancel clears local editing only; target/Refresh/API/unmount changes isolate late Save and credential results. Failures retain inputs and show code/request_id separately; an unknown response is not retried.
 
 Save consumes the original complete Go-cased persisted Node and rereads the real list/management target. API replacement clears old targets/credentials while the new list is pending or failed; late old reads cannot restore them. Only the current API supplies targets and safe credentials. Same-API refreshes preserve management inputs; Clone resets locally on API replacement, preserving the independent A/history page state. Same-target SSH/confirm/Bootstrap in progress blocks entering edit; editing blocks new same-target management. Connection fields rebuild the original ID/host/port/credential key and clear old SSH/challenge/installation inputs; accepted Task keeps its original Node/Task association. Alias-only keeps the connection key. Original provider/pool/trust behavior remains: host/port reset only confirmed/version, credential-only clears pool without changing host trust. Draft/identity/independent A-B/history/other Nodes stay separate; Save does not SSH/confirm/bootstrap/Compile/Push. Mock/unavailable update remains honestly unavailable. PM independently ran its different pre-dispatch literal with a fresh DB/key in the normal embedded SPA/Controller: Cancel/no-change, three actual Saves, exact presence/seven-field response, full 15-table/schema preservation and same-key new Controller/browser controls for all three Nodes passed. Public Nodes/NodeEdit/Clone/A/traffic/reset, TS and normalbuild passed. HTTP management fixtures cover interaction only; historical revision/applied/Task are preservation sentinels. Normal polling remains enabled; isolated invalid fixture keys do not imply production cannot write.
+
+## Existing credential editing #2005
+
+The [independently verified task](workers/credential-edit.md#pm-独立验收与交付) selects an existing credential from the
+real four-field list, then opens a local name/type copy with empty optional replacement
+username/secret controls; a textarea preserves password LF and full private-key text. Empty replacements are omitted; changed name/type and nonempty
+replacement strings go to the original exact-ID PATCH unchanged. No change or Cancel
+sends no PATCH. Success keeps the same safe ID, clears replacements and rereads the real
+list; a failed list read remains distinct from an already successful Save. The saved safe target remains visible, while failed/pending lists cannot feed create/edit consumers. Definite Save
+failure retains inputs and separate code/request_id. Unknown may have committed, retains
+inputs and is never automatically retried. Target/API/explicit credential Refresh/Cancel/
+unmount isolate late reads and Saves; Refresh closes the editor and requires a newly
+read safe target before reopening. Username/secret never enter readback, URL, logs,
+storage, Task or persistent cache. Mock/unavailable stays honestly unavailable.
+
+Credential editing and relevant selected-Node SSH/confirm/Bootstrap are locally exclusive;
+the existing Node editor shares only the necessary credential refresh and exclusion.
+Real PATCH pending state remains keyed by exact credential/source until settlement, even
+when Cancel/Refresh/target change closes the editor. Source generations isolate old
+callbacks after API A→B→A. Late successful/unknown authentication settlement invalidates
+only the currently associated Node before releasing its management lock.
+Successful or possibly committed unknown authentication edits clear old test/challenge/
+installation prerequisites only when the current management Node uses that exact credential.
+Name-only and definite Save failure keep valid management inputs. Accepted Task retains its
+original Node association. Independent A/history remains mounted; no Save triggers SSH,
+confirmation, installation, Compile or Push. The unchanged [#2003 backend proof](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)
+owns committed exact-Node mapping/shared Close/next Run, while this task's fresh explicit
+SSHTest proves new stored authentication consumption only. PM independently read the fixed
+diff, real providers and all source/input assertions, then ran its own new literal/fresh
+DB-key in the normal embedded SPA/HTTP/SQLite. All 18 results passed: actual safe controls
+after successful Saves and same-key new Controller/browser reopen, original-byte password/
+private-key authentication, real AFTER UPDATE abort/input-safe error/explicit recovery and
+14 full 15-table/schema comparisons. Final/reopened schema equals the seeded schema.
+Eight affected component/REST/typecheck groups and the normal production build passed.
+Polling stayed enabled; four real xnode requests exited127 on this minimal SSH target,
+with independently observed zero table writes. This does not prove production polling
+cannot write, remote OS/Bootstrap/Core execution, or cache invalidation.
 
 ## Node onboarding
 
@@ -470,7 +508,7 @@ The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applie
 ## Tech debt (milestone scope)
 
 - Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
-- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above; full CRUD and same-ID credential content events remain separate goals.
+- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Credential deletion and full CRUD remain separate goals.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push

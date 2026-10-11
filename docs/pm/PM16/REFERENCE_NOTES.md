@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 正常 Nodes 已有凭据编辑 #2005
+
+PM16-2005 本人实读 clean 1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923`：`frontend/src/views/terminal/host/operate/index.vue` 全文、`host/index.vue` 的 onOpenDialog/明确 edit actor/本地 row 副本、`frontend/src/api/modules/terminal.ts` 全文。三原文件 SHA256 与 assignment/intake 精确一致，实际读取及运行身份证据在本人 assigned `.local/credential-edit/identity/reference.json`；Worker 本人的三源码hash/阅读取舍已随交，PM核原字节一致，各自未借上级回执代本人阅读。
+
+采用明确 persisted 目标/本地隔离输入/显式保存后刷新、认证编辑清旧测试结论；拒绝秘密或 username 回读、Base64 wire、默认 root、保存前测试门槛及 host/credential 混合拓扑。XUI 原安全四字段/可选 PATCH、保存与运行分离优先。本人已核真实 handler/Get-presence-Encode-Update-Mask/同 ID 后端失效/root，以及 NodesPage/NodeOnboarding/NodeEdit/ApiClient；固定产品的明确安全目标/本地副本/多行原 UTF-8 替换、真实列表和关联管理互斥已核，并由本人新 literal/fresh DB-key正常生产链亲验通过，完整行为/路径/source及判断落 [本题唯一合同](workers/credential-edit.md#pm-独立验收与交付)。#2003 完整后端证明按未改版本复用，新显式 SSHTest 只证明认证消费。
+
 ## 正常 Nodes 已有 Node 元数据编辑 #2001
 
 PM16-2001 本人实读 clean `/work/xui/reference_projects/remnawave__backend` HEAD `b22970cc88481a7e278b5767721672a18f8b2ada`：`src/modules/nodes/nodes.service.ts` 完整 updateNode、`repositories/nodes.repository.ts` findByUUID/update、`dtos/update-node.dto.ts`，核三文件与本题 intake SHA256 同字节。不借 Supervisor 回执；Worker 同样本人实读，不能把本段当自己的阅读证明。

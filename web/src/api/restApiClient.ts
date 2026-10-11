@@ -15,7 +15,7 @@ import { unavailableApiClient } from './unavailableApiClient';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
@@ -484,6 +484,9 @@ class RestApiClient implements ApiClient {
   }
   listCredentials(): Promise<Result<CredentialView[]>> { return onboardingRequest('/api/v1/credentials', 'GET', (v): v is CredentialView[] => Array.isArray(v) && v.every(isCredentialView)); }
   createCredential(input: CreateCredentialInput): Promise<Result<CredentialView>> { return onboardingRequest('/api/v1/credentials', 'POST', isCredentialView, input); }
+  updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>> {
+    return onboardingRequest(`/api/v1/credentials/${encodeURIComponent(id)}`, 'PATCH', (v): v is CredentialView => isCredentialView(v) && v.id === id, patch);
+  }
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}`, 'PATCH',
       (value): value is CreatedNode => isCreatedNode(value) && value.ID === nodeId, patch);
@@ -859,7 +862,7 @@ async function policyRequest<T>(kind: 'nodes' | 'clients', id: string, accepts: 
 }
 
 function isCredentialView(value: unknown): value is CredentialView {
-  return isObject(value) && isNonEmptyString(value.id) && typeof value.name === 'string' &&
+  return isObject(value) && Object.keys(value).length === 4 && isNonEmptyString(value.id) && typeof value.name === 'string' &&
     (value.type === 'password' || value.type === 'private_key') && isTimestamp(value.updated_at);
 }
 function isCreatedNode(value: unknown): value is CreatedNode {
