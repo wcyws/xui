@@ -95,7 +95,45 @@ PM 独立审查/亲跑和全部适用 current/catalog 同 PR 验收合并；唯�
 
 ## Worker 交付记录
 
-待唯一正式 Worker 实际启动并交固定成果后填本人实现/实读/测试/source/限制与版本；当前未交付。
+唯一正式 WORKER-PM16-2001 本人完成有界实现，直属 PM16-2001，无辅助 agent/下级/额外 branch/PR。产品 fixed commit `6e3dd31b17d433e80a6bf597782a18f1d5687425`，12 个代码/测试路径；加本 Worker 记录共 13/14，styles 未用。assigned detached 起始 `259a91c3`；PM 单写文档 `3837a1e5` 已 fetch、本人读相关完整正文/三合同并安全整合为 `d816f95c`，不是 Worker 自行编写的 PM 文档。独立验收/合并/accepted 仍归 PM，本记录不代作判断。
+
+首 turn 本人亲核 thread `01a128fd-c555-7202-9dcc-a240b6ad2735` / 非空 turn `01a128fd-c61f-70f3-ac32-839b76ea6952`，实际 gpt-6.1-sol/high、never/danger-full-access，capi uid1002、自有 `/home/capi` 与 CODEX_HOME、auth600/socket600 属主1002、sudo可用。完整持久 global 未归档4/归档747（1/8页）、assigned cwd 未归档1/归档0；本人仅未归档列表可见。Issue2001 OPEN与首次周期6104886446本人核实。来源/运行原结果在 assigned `.local/node-edit/intake/{runtime,thread,source-read}.json` 与四份分页精简结果，不回显 secret。
+
+本人沿 README→USER_REQUIREMENTS→DELIVERY→本 task 完整读取职责、文档三步/生命周期/通信、assignment/intake/cycle/path-audit/public-dedup统计与相关对象；适用 PRODUCT Node修改/中心保存/身份/独立A-B/非目标、ARCHITECTURE总体依赖，C29-F02/C02-F11/C03-F02完整CSV/MD/API与PM02有效更新、node-onboarding trust/管理合同。本人读真实 NodeUpdater/Get-merge-Update-close、Repository/update/host-key、PATCH handler/router/root、ApiClient/types/rest、NodeOnboarding管理key、NodeClone/useNodes/useAsync；不执行旧历史矩阵、不唤醒accepted。
+
+Reference 本人实读 clean remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 `nodes.service.ts`完整 updateNode、repository findByUUID/update与 update DTO。采用明确已有对象/presence，拒绝trim/Profile替换/流量/自动startNode/cache/events；没有复制外部代码。完整三文件hash/本人范围与原provider hash在 `intake/source-read.json`，不借上级回执。
+
+实现：正常 Nodes 明确选择管理目标后打开 NodeEdit，只读安全既有凭据；按实际值发送变化四字段，无变化禁 Save/零PATCH。REST使用 exact encodeURIComponent ID与原大写完整七字段结果，目标错拒绝；失败保输入/code/request_id，无自动重发。成功真实结果更新原列表/管理目标并重读；刷新保留管理组件，alias-only沿原连接key，连接字段重建清旧SSH/challenge/安装输入。同目标管理在途禁编辑，编辑禁新管理；旧Task原关联保持。Cancel/目标/刷新/API/卸载隔离迟到Save/凭据，取消不称撤销服务器写。mock/unavailable诚实不可用，Go/provider/schema/package/依赖及独立A/traffic/reset/polling保持。
+
+本人 fixed product 亲跑命令（PM用不同预先input/expected及全新run-root）：
+
+```sh
+python3 .local/node-edit/source/run.py --repo "$PWD" --input .local/node-edit/source/worker-input.json --expected .local/node-edit/source/worker-expected.json --run-root .local/node-edit/worker-final
+```
+
+正常生产结果：`worker-final/summary.json` 11项检查（8 pure、3 Save），Cancel/nochange零PATCH；alias-only/credential-only/host-port-credential三次页面真实Save，exact URL/presence/七大写字段/common request_id，真实列表/管理heading和控件。全部15表/schema逐阶段完整比较，另两Node与ID/created_at、Draft/version/applied/revision、Client/Binding、非零A-B/账本/水位、Task/snapshot/templates/凭据内容保持；host-port仅目标trust confirmed=0/version+1，credential-only trust不变。两启动跨度/两shutdown各零写；同DB/key新Controller/newbrowser实际三Node控件回读，两Controller退出0、两browser关闭。
+
+公共检查均exit0：NodeEdit REST/component（含原Clone REST/component）、NodesPage原创建/SSH-confirm-retest/手动Task及新busy/alias保持/连接失效/原Task关联/实际Refresh/API迟到隔离、NodeTrafficPanel、NodeResetPanel、PolicyEntryPage、TS；正常production build在final runner exit0。记录 `checks.json` 指向完整命令日志与hash。探索的前置环境/seed接线错误已阻断并修正（Go PATH、原Draft GetOrCreate），未以失败记完成；曾有一个未退出的旧测试调用已终止，最终检查进程正常完成。
+
+随交 source 共11原件，完整用途/输入/预先断言/命令/限制见 `.local/node-edit/source/README.md`；只所用parent原件hash见 `parent-sha256.json`，只引用不恢复旧树。全部source SHA256如下：
+
+| source | SHA256 |
+|---|---|
+| `README.md` | `e3e1ae540e297b04b3dd7a9f509398fdfa962b806d754228d72aa71d51e256d0` |
+| `browser.mjs` | `d3ecc968022feac4f5ff9a5d7665cffe445b834b4f8c88cf89e57ba12e80c000` |
+| `oracle.py` | `be7db25171685b655b253ac361905c59b2a58edaf33d38fdd5f17bcaaac42549` |
+| `parent-sha256.json` | `d45fe9720aec8c0029bdfa311a4e5398aa57533578d0b9dfe5dae7272641ce0b` |
+| `pm-expected.json` | `5c8f1744b84e36b453a45ce2a0d266a6cc75a1b858654b0b1aac670b774eab26` |
+| `pm-input.json` | `83bb821a87f4c3bdd2b0da3d492f77f866d4347e57a98f1ea58a22548d04ff41` |
+| `run.py` | `e429c249e2570bfd70c66585d511e9ae1e2e859fad64da3ac5b1d1a45daf15fa` |
+| `seed.go` | `ebb44e95fbc192f236dc9542e275b984b28f8c539f88bcce81a1aebfd66af223` |
+| `snapshot.py` | `536ed14f04b8cc4b90e74283d93fc6a99ca8e323e67b8c026037c775f2ab886d` |
+| `worker-expected.json` | `66efb5771b42971d3f1141b6ad4046c02c1e3ed381e34a37944832ccd9af46b4` |
+| `worker-input.json` | `f716dd55bccb510d74db7fae1d22294e1c1e09046a0fcae6ff7eda9ed952f1f9` |
+
+实际source稳定manifest `source-sha256.json` SHA256 `695dd357b3499f779c5cc347b2f37af82a174f116bb04b572ce9f24e4f0616f2`；final 90结果/DB/key/normalbinary稳定manifest `results-sha256.json` SHA256 `0476a75734f4aba45eb55b51fb0735c7a624d3b45c1927c535c5b0c41547ac7c`，两次bytes读取相等。实际HTTP/input/readbacks/完整snapshots/build-browser-controller命令和exit/cleanup原件均列入；不备份全树/Gitadmin/cache。最终材料映射与Git精确提交取 `.local/node-edit/DELIVERY.md`，PM协调资源最终闭合。
+
+证明限制：正常Save仅中心Node元数据/trust持久变化；原管理HTTP成功/challenge/Task只是组件fixture，未执行新SSH网络/confirm/Bootstrap/Compile/Push/Core。历史revision/applied/Task仅保全哨兵，不称编译/应用。原encrypted deliberately-invalid private keys隔离polling TCP，仅本fixture15表零额外写，不推生产不能独立写。无获准未完成实现债；PM独立审每个source/输入/断言、不同literal/freshDB-key亲验和12current/catalog同PR/merge/accept/archive仍待其本人完成。
 
 ## PM 独立验收与交付
 
