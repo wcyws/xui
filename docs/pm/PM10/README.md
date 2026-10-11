@@ -4,6 +4,8 @@
 
 integrating `PM10-2016` 直属 `SUPERVISOR`，唯一产品 branch `codex/pm10-client-observation`。已按原 provider 冻结 [完整 Worker 结果](workers/client-observation.md)：正常 Clients 的实际 Client，独立 bodyless `/observation` 只读中心当前 B 与每个当前 Binding（含disabled）的最近持久观察 B，分列读取/观察/接收时间及已知相同/不同/未知。原 `/traffic` 历史解绑账本不变；相同/不同仅比较历史值，不确认当前同步/执行。一个正式 Worker 实现与交可运行正常生产材料，PM 独立亲验后同一 PR 集成授权 current/catalog；此段为合同冻结，尚未产品验收，永久 ownership 不变。
 
+唯一正式 `WORKER-PM10-2016` / thread `01a12b33-0018-7e91-b23b-ab3ffb16e2bf` 在 detached `4c30039b` 的 `/work/xui/.worktrees/worker-pm10-client-observation-2016` 实施；真实首turn `01a12b33-0104-7400-aa21-2c853e6ccced` 的 native/rollout Sol/high never/full/capi/持久列表可见性已由 PM 核实。唯一 [draft PR #2017](https://github.com/wcyws/xui/pull/2017)，[公开冻结及启动原包](https://github.com/wcyws/xui/issues/2016#issuecomment-6109718909)保存真实阶段；Worker 已交首次薄链 checkpoint，完整 production 材料和 PM fixed-diff/正常新DB-key关键链亲验仍待交付。未 accepted/merged，不恢复旧Role。
+
 ## 当前 Node 最近完整观察与正常详情 #2011
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
