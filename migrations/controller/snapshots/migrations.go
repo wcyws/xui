@@ -43,5 +43,18 @@ func Definitions() []storecore.Migration {
 				return err
 			},
 		},
+		{
+			Version: 3007,
+			Name:    "create_node_observations",
+			Up: func(tx *sql.Tx) error {
+				_, err := tx.Exec(`CREATE TABLE node_observations (
+					node_id TEXT PRIMARY KEY,
+					received_at TEXT NOT NULL,
+					raw BLOB NOT NULL,
+					FOREIGN KEY(node_id) REFERENCES nodes(id) ON UPDATE RESTRICT ON DELETE RESTRICT
+				)`)
+				return err
+			},
+		},
 	}
 }

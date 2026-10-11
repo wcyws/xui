@@ -10,6 +10,7 @@ import (
 	"database/sql"
 	"encoding/base64"
 	"encoding/binary"
+	"encoding/json"
 	"errors"
 	"io"
 	"log/slog"
@@ -33,6 +34,7 @@ import (
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storesnapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
 	statecore "github.com/wcyws/xui/internal/node/state/core"
@@ -65,7 +67,7 @@ func TestRunControllerProductionPollingRealAgentCLI(t *testing.T) {
 	databasePath := filepath.Join(t.TempDir(), "controller.db")
 	seedDB := openProductionPollingDB(t, databasePath)
 	report, err := app.RunControllerMigrations(context.Background(), seedDB)
-	if err != nil || report.CurrentVersion != 2012 {
+	if err != nil || report.CurrentVersion != 3007 {
 		t.Fatalf("real Controller migration version=%d error=%v", report.CurrentVersion, err)
 	}
 	seedProductionPollingClient(t, seedDB)
@@ -132,6 +134,24 @@ func TestRunControllerProductionPollingRealAgentCLI(t *testing.T) {
 		t.Fatalf("authenticated SSH persisted host keys=%d error=%v", hostKeys, err)
 	}
 
+	observations := storesnapshots.NewRepository(readDB, nil)
+	firstObservation, err := observations.GetObservation(context.Background(), productionFirstNode)
+	if err != nil || firstObservation == nil {
+		t.Fatal("production complete observation missing", err)
+	}
+	response, err = http.Get(baseURL + "/api/v1/nodes/" + productionFirstNode)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var detail struct {
+		Data nodes.SavedNodeDetail `json:"data"`
+	}
+	err = json.NewDecoder(response.Body).Decode(&detail)
+	response.Body.Close()
+	if err != nil || response.StatusCode != 200 || detail.Data.Observation == nil || detail.Data.Observation.Traffic.Value.Clients[0].UplinkTotal != strconv.FormatInt(productionUplink, 10) {
+		t.Fatal("production detail precision", detail, err)
+	}
+
 	// The scheduler is serial. When the second Node starts its real SSH exec in
 	// round two, the first Node's PollNode and F11 call have already returned.
 	waitProductionPollingExecs(t, nextSSH, 2, 35*time.Second)
@@ -139,12 +159,19 @@ func TestRunControllerProductionPollingRealAgentCLI(t *testing.T) {
 	if time.Since(started) < 29*time.Second || firstSSH.execCount() != 2 {
 		t.Fatalf("default 30-second second pass missing: first=%d elapsed=%s", firstSSH.execCount(), time.Since(started))
 	}
-	if strings.Contains(logs.String(), "NODE_POLL_SCHEDULE") {
-		t.Fatalf("real polling reported a Node failure: %s", logs.String())
+	// This original fixture has no global eligibility policy. F11 is
+	// committed and F12 reports that existing failure; complete saving is
+	// independently successful and must not turn it into a clean PollNode.
+	if !strings.Contains(logs.String(), "synchronize eligibility after contribution commit") || !strings.Contains(logs.String(), "CONTROLLER_OBSERVATION_SAVE") {
+		t.Fatalf("missing independent F12/save diagnostics: %s", logs.String())
 	}
 	secondLedger, err := ledgerRepo.GetClientLedger(context.Background(), productionClient)
 	if err != nil || secondLedger.Usage == nil || *secondLedger.Usage != *firstLedger.Usage || len(secondLedger.Watermarks) != 2 || secondLedger.Watermarks[0] != firstLedger.Watermarks[0] {
 		t.Fatalf("repeat F05 B/watermark changed after serial barrier: first=%+v second=%+v error=%v", firstLedger, secondLedger, err)
+	}
+	secondObservation, err := observations.GetObservation(context.Background(), productionFirstNode)
+	if err != nil || secondObservation == nil || !secondObservation.ReceivedAt.After(firstObservation.ReceivedAt) {
+		t.Fatal("second production complete receipt missing", err)
 	}
 	views, err = controllertraffic.NewClientNodeReader(storeclients.NewRepository(readDB, nil), ledgerRepo).ListClientNodes(context.Background(), productionClient)
 	if err != nil || len(views) != 1 || views[0].BookedLifetime == nil || *views[0].BookedLifetime != firstLedger.Watermarks[0] {
@@ -165,7 +192,7 @@ func TestRunControllerProductionPollingRealAgentCLI(t *testing.T) {
 	if firstSSH.execCount() != firstCount || nextSSH.execCount() != nextCount {
 		t.Fatalf("SSH exec after full canceled period: first=%d/%d next=%d/%d", firstSSH.execCount(), firstCount, nextSSH.execCount(), nextCount)
 	}
-	t.Logf("PASS runController real 2012 DB, two sorted Node Agent/CLI SSH execs %d/%d, F05/F07 positive B, repeat unchanged, HTTP/SPA/readiness, cancel", firstCount, nextCount)
+	t.Logf("PASS runController real 3007 DB, two sorted Node Agent/CLI SSH execs %d/%d, F05/F07 positive B, repeat unchanged, HTTP/SPA/readiness, cancel", firstCount, nextCount)
 }
 
 func TestRunControllerProductionPollingListFailureKeepsHTTP(t *testing.T) {
@@ -561,4 +588,33 @@ func (s *productionPollingSSHServer) close() {
 	}
 	s.mu.Unlock()
 	s.wg.Wait()
+}
+
+// TestNodeLatestDetailsExternalInputMaterial is the committed entry to the
+// normal production/browser material. It creates a new DB and key, uses the
+// real binaries and default scheduler, and never seeds node_observations.
+func TestNodeLatestDetailsExternalInputMaterial(t *testing.T) {
+	input := os.Getenv("XUI_PM09_MATERIAL_INPUT")
+	if input == "" {
+		t.Skip("set XUI_PM09_MATERIAL_INPUT and XUI_PM09_MATERIAL_RUN_ROOT for the full material")
+	}
+	root := os.Getenv("XUI_PM09_MATERIAL_RUN_ROOT")
+	if root == "" {
+		t.Fatal("XUI_PM09_MATERIAL_RUN_ROOT must name a new material directory")
+	}
+	repo, err := filepath.Abs(filepath.Join("..", ".."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	source := "/work/xui/.local/worker-pm09-node-latest-details-2011/source/run.py"
+	args := []string{source, "--repo", repo, "--input", input, "--run-root", root}
+	if key := os.Getenv("XUI_PM09_MATERIAL_KEY_FILE"); key != "" {
+		args = append(args, "--key-file", key)
+	}
+	cmd := exec.Command("python3", args...)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	if err := cmd.Run(); err != nil {
+		t.Fatal(err)
+	}
 }

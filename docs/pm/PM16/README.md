@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前 Node 最近完整观察与正常详情 #2011
+
+由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
+
+getNodeDetail/SavedNodeDetail与原rich getNode分开；后者仍不可用。新详情关闭/重读/目标与API来源ABA/卸载隔离迟到响应，保管理输入、幸存Clone、A及原Task-Node关联。
+
 ## 正常 Nodes 删除未投入使用的空 Node #2009
 
 唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，[能力 #2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。明确 exact ID/alias/host/port最终确认→同DB原tx八表guard单删Node→同ID单字段报告/真实list与局部目标更新已接通；失败保原确认、unknown不重放，exactNode/source双向互斥到actual settle，迟到隔离、幸存Clone确认回执/Task原Node/独立A-history保持。
@@ -403,7 +409,7 @@ Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 que
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 
-未完成的产品目标仍保留：Nodes 复制与完整详情；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
+未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）；#2011最近完整观察详情已接通，历史/可信readiness仍独立；System 内核安装/更新、系统升级、优化、重启/命令操作；rich Task 阶段/日志与生产 stream；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
 
 ## 接口与任务证据
 

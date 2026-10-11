@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 Node 最近完整观察与正常详情 #2011
+
+由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
+
+观察中的client行是Node本地贡献，中心B仍只从原账本读；received_at不改逐行UpdatedAt，不重算周期/资格，不触发读侧F11/F12或覆盖现有同步结果。
+
 [Node A读取与显式周期重置 #1831](https://github.com/wcyws/xui/issues/1831) 已通过PM独立生产验收：现Nodes按需SSH读取真实持久四scope，准确cycle/manual epoch同事务提交，同owner按当前A/最近B/本地到期实际施限；HTTP202后手动读取原Task，另行显式刷新用量。真实官方Core的新连接变化、丢回执unknown、已提交但执行失败与正常嵌入SPA均已证明。完整合同与证据见 [唯一任务](workers/node-a-traffic.md#pm独立验收与交付)，唯一 [产品PR #1832](https://github.com/wcyws/xui/pull/1832)、tracking [#715](https://github.com/wcyws/xui/issues/715)；最终合并与Worker/资源终态留原Issue/消息箱，不扩大永久ownership。
 
 已交 integrating `PM10-1829` 的 [#1829](https://github.com/wcyws/xui/issues/1829) 已接通：Clients 明确选择一个全局 Client，显式重置 B 本周期，经 HTTP202/真实 Task、同库短事务与原 F12/SSH/CLI/UDS/Agent/官方 Core 同步当前限制，再手动读取该次结果和显式刷新账本。PM 独立验证 B 耗尽拒绝→reset 后新连接可用、disabled 仍拒绝、离线目标保中心提交和其他节点结果，以及真实嵌入 SPA/缺策略/网络失败保编辑。完整合同与最小证明见 [唯一任务](workers/client-b-reset.md#pm独立验收与交付)，[计划](PLAN.md)，tracking [#715](https://github.com/wcyws/xui/issues/715)，唯一 [产品 PR #1830](https://github.com/wcyws/xui/pull/1830)；精确 Git、Worker 接受/自然终态/归档与资源收口回执留原 Issue/消息箱。
@@ -342,7 +348,7 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
-节点水位表示已入账lifetime，不是节点B周期分摊。F07 已提供完整当前 Binding 与可空已入账水位；F05 全局 B cycle 与既有 GetClientPolicy 已由 #1482 组合为全局资格只读服务 GetClientEligibility。后继 F12 仍需消费 F07 当前绑定候选，完成目标裁剪、SSH 下发和节点持久限制执行回报；完整 F05 未同步状态仍缺。本类型不含synced/enforced/applied；正式 SSH/Controller polling 已按 #1459 消费 F11，HTTP/UI、Agent 周期/config writer、完整 latest/history/applied read model 及 PM07 applied 仍未接入。
+节点水位表示已入账lifetime，不是节点B周期分摊。F07提供完整当前Binding与可空已入账水位；F05全局B cycle和GetClientPolicy由#1482组合为GetClientEligibility。#1809已接原F11提交后F12/共享SSH/同owner保存与执行结果；完整F05未同步状态展示仍缺。本账本类型不含synced/enforced/applied。#2011最近完整观察与正常详情仅提供原采集事实，独立于本账本及当前同步/执行判定，history/applied读模型仍后继。
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
 
@@ -364,7 +370,7 @@ PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一W
 
 固定产品验收 `7f1e9cff712e9a3e9eccc910d855eb52540856f9` 与Worker `eaa5cb528755cdbea4737f1de1712799d2f5b046` 的七产品/测试文件一致。PM运行新repo两主例、两受影响策略原例和app两迁移例，共6 PASS、0 SKIP（repo0.273s/app0.092s）。真实Node SQLite/Meta/CounterRepo→N05-F07→F08/command/parser Traffic.Value→Controller账本；两node同Client、四scope、旧时间/缺node、混合方向、不同cycle/history、失败后全回滚/恢复一次、2011升级/reopen均已证明。F08其他段使用测试provider空值，无全仓test/lint、Core安装或生产polling完成声明。
 
-PM09 已在 [#1427](https://github.com/wcyws/xui/issues/1427) 直接消费本 API 并维护自己的 F04/README；原[#805交接](https://github.com/wcyws/xui/issues/805#issuecomment-5754647996)已兑现其 traffic 子片，PM00 #1459 又接通正式 production poll。完整 latest/history/applied 仍独立。PM00永久拥有production composition；原F11片仅特许app迁移测试的版本/表集/metadata同步，已留[#17交付](https://github.com/wcyws/xui/issues/17#issuecomment-5754648141)，未另开PM00任务。
+PM09 已在 [#1427](https://github.com/wcyws/xui/issues/1427) 直接消费本 API 并维护自己的 F04/README；原[#805交接](https://github.com/wcyws/xui/issues/805#issuecomment-5754647996)已兑现其 traffic 子片，PM00 #1459 又接通正式 production poll。最近完整观察与只读详情已由#2011接通，history/applied仍独立。PM00永久拥有production composition；原F11片仅特许app迁移测试的版本/表集/metadata同步，已留[#17交付](https://github.com/wcyws/xui/issues/17#issuecomment-5754648141)，未另开PM00任务。
 
 ## 最近交付
 

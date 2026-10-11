@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NodeOnboarding } from '../features/nodes/NodeOnboarding';
 import { NodeClone } from '../features/nodes/NodeClone';
+import { NodeDetails } from '../features/nodes/NodeDetails';
 import { NodeDelete } from '../features/nodes/NodeDelete';
 import { NodeQuotaEditor } from '../features/traffic/NodeQuotaEditor';
 import { NodeTrafficPanel } from '../features/traffic/NodeTrafficPanel';
@@ -40,6 +41,8 @@ export function NodesPage() {
     setRefreshKey(old => old + 1);
   };
   const [selected, setSelected] = useState('');
+  const [detailTarget, setDetailTarget] = useState<{client: typeof client; generation: number; id: string} | null>(null);
+  const detailNode = detailTarget?.client === client && detailTarget.generation === generation ? nodes.find(n => n.id === detailTarget.id) : undefined;
   const [nodeDeletion, setNodeDeletion] = useState<{ client: typeof client; generation: number; node: NodeSummary } | null>(null);
   const [deleted, setDeleted] = useState<{ client: typeof client; generation: number; id: string } | null>(null);
   const [nodeRequests, setNodeRequests] = useState<{ client: typeof client; id: string; kind: string }[]>([]);
@@ -97,7 +100,7 @@ export function NodesPage() {
         <table className="node-table">
           <thead>
             <tr>
-              <th>ID</th><th>Traffic policy</th><th>删除</th>
+              <th>ID</th><th>Traffic policy</th><th>删除</th><th>详情</th>
               <th>Alias</th>
               <th>Host</th>
               <th>SSH port</th>
@@ -111,6 +114,7 @@ export function NodesPage() {
               <tr key={node.id}>
                 <td className="mono">{node.id}</td><td><button disabled={!nodesReady || deletingNodes.includes(node.id)} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id)) setSelected(node.id); }}>编辑 A · {node.id}</button></td>
                 <td><button disabled={!nodesReady || deletingNodes.includes(node.id) || busyNodes.includes(node.id)} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !busyNodes.includes(node.id)) setNodeDeletion({ client, generation, node }); }}>删除 Node · {node.id}</button></td>
+                <td><button disabled={!nodesReady} onClick={() => { if (nodesReady) setDetailTarget({ client, generation, id: node.id }); }}>详情 · {node.id}</button></td>
                 <td>{node.alias}</td>
                 <td className="mono">{node.host}</td>
                 <td>{node.sshPort}</td>
@@ -122,6 +126,7 @@ export function NodesPage() {
           </tbody>
         </table>
       ) : null}
+      {detailNode ? <NodeDetails node={detailNode} selectable={nodesReady} onClose={() => setDetailTarget(null)} /> : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} /> : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
       <NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />

@@ -19,9 +19,10 @@ const nodeInUseSQL = `SELECT
     EXISTS (SELECT 1 FROM node_snapshots WHERE node_id = ?) OR
     EXISTS (SELECT 1 FROM node_quota_policies WHERE node_id = ?) OR
     EXISTS (SELECT 1 FROM client_contribution_watermarks WHERE node_id = ?) OR
-    EXISTS (SELECT 1 FROM tasks WHERE node_id = ?)`
+    EXISTS (SELECT 1 FROM tasks WHERE node_id = ?) OR
+    EXISTS (SELECT 1 FROM node_observations WHERE node_id = ?)`
 
-// DeleteUnused removes only an existing Node with no row in any of its eight
+// DeleteUnused removes only an existing Node with no row in any of its nine
 // persistent consumers. Existence, guards and DELETE share the original TxRunner.
 // The general Delete entry point and SQLite cascade rules remain unchanged.
 func (r *Repository) DeleteUnused(ctx context.Context, nodeID string) error {
@@ -46,7 +47,7 @@ func (r *Repository) DeleteUnused(ctx context.Context, nodeID string) error {
 			return err
 		}
 		var inUse bool
-		if err := tx.QueryRowContext(ctx, nodeInUseSQL, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID).Scan(&inUse); err != nil {
+		if err := tx.QueryRowContext(ctx, nodeInUseSQL, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID, nodeID).Scan(&inUse); err != nil {
 			return err
 		}
 		if inUse {

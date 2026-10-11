@@ -5,6 +5,7 @@ import (
 
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storesnapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/controller/traffic"
@@ -18,6 +19,6 @@ func NewProductionNodePollingScheduler(controller *Controller, db *sql.DB) NodeP
 	bindings := traffic.NewClientNodeReader(storeclients.NewRepository(db, storecore.NewTransactor(db)), ledger)
 	sync := traffic.NewEligibilitySynchronizer(eligibility, bindings, controller.connectionManager)
 	store := telemetry.NewNodeSnapshotStore(traffic.NewContributionCoordinator(ledger, sync))
-	poller := telemetry.NewNodeSnapshotPoller(controller.connectionManager, store)
+	poller := telemetry.NewCompleteNodeSnapshotPoller(controller.connectionManager, store, storesnapshots.NewRepository(db, storecore.NewTransactor(db)))
 	return telemetry.NewNodePollingScheduler(controller.nodeRepository, poller)
 }

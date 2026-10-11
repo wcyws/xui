@@ -43,3 +43,5 @@ export { unavailableApiClient } from './unavailableApiClient';
 export { mockApiClient } from './mockApiClient';
 export { restApiClient, sshTrustChallenge, clientResetResult, nodeResetResult } from './restApiClient';
 export { ApiProvider, useApiClient } from './context';
+
+export type { SavedNodeDetail, SavedObservation, SavedSection, SavedTraffic } from './types';

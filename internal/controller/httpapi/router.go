@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 53
+	routerRouteCount = 54
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -41,6 +41,7 @@ type Services struct {
 	OutboundCopier          templatehttp.OutboundCopier
 	RealityShortIDGenerator securityhttp.RealityShortIDGenerator
 	RealityKeyPairGenerator securityhttp.RealityKeyPairGenerator
+	NodeDetailReader        nodehttp.NodeDetailReader
 	NodeTrafficReader       traffichttp.NodeTrafficReader
 	NodeTrafficResetter     traffichttp.NodeTrafficResetter
 	NodeBootstrapper        bootstraphttp.NodeBootstrapper
@@ -96,6 +97,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/nodes/{id}/outbounds/{outbound_id}/copy", templatehttp.NewOutboundCopyHandler(services.OutboundCopier))
 	api.Handle("POST /api/v1/security/reality/short-id", securityhttp.NewRealityShortIDHandler(services.RealityShortIDGenerator))
 	api.Handle("POST /api/v1/security/reality/keypair", securityhttp.NewRealityKeyPairHandler(services.RealityKeyPairGenerator))
+	api.Handle("GET /api/v1/nodes/{id}", nodehttp.NewGetHandler(services.NodeDetailReader))
 	api.Handle("GET /api/v1/nodes/{id}/traffic", traffichttp.NewNodeTrafficHandler(services.NodeTrafficReader))
 	api.Handle("POST /api/v1/nodes/{id}/traffic/reset", traffichttp.NewNodeResetHandler(services.NodeTrafficResetter))
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
