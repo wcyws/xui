@@ -2,6 +2,10 @@
 
 ## 当前任务与版本
 
+2026-10-11 接续：稳定 SUPERVISOR 已正式同Role接管，按 `sup-2009-successor-continue-01a12a4a` 恢复同一 PM02-2009 和唯一 WORKER-PM02-2009；此前安全交回已完成，以下安全返回记录是阶段证据，不再表示停工。原完整#2009/PR2010、Sol/max never/full、assigned/唯一branch、持续授权与paused0保持。当前PM新turn `01a12a52-5fdd-7493-8f98-6b7590cc95a4`，恢复前clean HEAD/remote `3f7b5f2dfee387f2fda290a8c05e89a165a9ea41`，原Workerdetached5de5785a尚未accepted。接管依据只引用 `/work/xui/.local/supervisor-unused-node-delete-20261011/successor-takeover.json` / `successor-ready.json`，不查或私发上级thread。
+
+原Worker继续完整provider实读、必要多consumer/source-exactNode双向actualsettle/ABA/target/refresh/unmount/Task-history-幸存Clone验证及同scope返修、normalbuild和最新最小normalembeddedSPA/原HTTP/SQLite外部runner/自有独立新input-key-DB/raw/binary；PM继续完整fixed/provider/source/input断言与派工前corrected v2独立亲验、13适用current/catalog同PR、merge关闭2009/同步38-5及Worker自然终态/accepted/archive/Git必要资源闭合。现有源疑点仍待验证，阶段Go/REST/component/TS证据复用，完整page/normalSPA尚未验收；原错误expected/oracle/input-key/schema-v2依据与旧accepted资源保持。普通checkpoint非审批，完成完整目标和收口才delivered。
+
 唯一能力 [#2009](https://github.com/wcyws/xui/issues/2009)，integrating `PM02-2009` 直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)，相关 Web [#5](https://github.com/wcyws/xui/issues/5)。PM assigned `/work/xui/.worktrees/pm02-unused-node-delete`、唯一 branch `codex/pm02-unused-node-delete`，基线 `2628d9ff11a44e43aecfb8bb585cb9053283316d`。本合同由 PM 先冻结并提交推送，再创建唯一正式 detached `WORKER-PM02-2009`；冻结d6ca09be后已创建唯一Worker thread `01a12a22-ade1-7353-9628-ecba5b3c2fa4`、首turn `01a12a22-aec5-7412-9593-9b388f641893`，实际Sol/max never/full、detached冻结HEAD，产品尚未交付。原自动推进授权、paused0 保持，普通 checkpoint 不是审批。
 
 原始指派 `/work/xui/.local/supervisor-unused-node-delete-20261011/assignment.md` SHA256 `4e17e61227d637f906dd20d0b9643178ea50143fda4a3a37acadbe8bd022b7b5`，同目录 `scope.json`、`intake.json`、`cycle-publication.md` 全文适用；[本任公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6107126163)。本页是本结果唯一行为/交付合同，精确路径与 catalog 权限以 scope 为准。

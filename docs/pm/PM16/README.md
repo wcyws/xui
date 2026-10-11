@@ -2,6 +2,10 @@
 
 ## 当前正常 Nodes 删除未投入使用的空 Node #2009
 
+2026-10-11 接续：稳定 SUPERVISOR 已正式同Role接管，按 `sup-2009-successor-continue-01a12a4a` 恢复同一 PM02-2009 和唯一 WORKER-PM02-2009；此前安全交回已完成，以下安全返回记录是阶段证据，不再表示停工。原完整#2009/PR2010、Sol/max never/full、assigned/唯一branch、持续授权与paused0保持。当前PM新turn `01a12a52-5fdd-7493-8f98-6b7590cc95a4`，恢复前clean HEAD/remote `3f7b5f2dfee387f2fda290a8c05e89a165a9ea41`，原Workerdetached5de5785a尚未accepted。接管依据只引用 `/work/xui/.local/supervisor-unused-node-delete-20261011/successor-takeover.json` / `successor-ready.json`，不查或私发上级thread。
+
+原Worker继续完整provider实读、必要多consumer/source-exactNode双向actualsettle/ABA/target/refresh/unmount/Task-history-幸存Clone验证及同scope返修、normalbuild和最新最小normalembeddedSPA/原HTTP/SQLite外部runner/自有独立新input-key-DB/raw/binary；PM继续完整fixed/provider/source/input断言与派工前corrected v2独立亲验、13适用current/catalog同PR、merge关闭2009/同步38-5及Worker自然终态/accepted/archive/Git必要资源闭合。现有源疑点仍待验证，阶段Go/REST/component/TS证据复用，完整page/normalSPA尚未验收；原错误expected/oracle/input-key/schema-v2依据与旧accepted资源保持。普通checkpoint非审批，完成完整目标和收口才delivered。
+
 最新安全点：唯一Worker已决策1150并自然final/completed/error=null、queue空、无在途验证或子链，fixed页面33b9612d及交回task5de5785a已集成PM3b61b7ee/3e4f3021；原38份材料hash/mode核相同，clean detached树保留未accepted。完整目标仍缺多consumer/ABA证明、normalbuild和正常SPA/SQLite/全15表/同key新Controller-browser材料与PM亲验；准确剩余项/当前写者/原链终态入口取[唯一任务](../PM02/workers/unused-node-delete.md#pm-独立验收与收口)，原#2009/PR2010与未收口槽保持。
 
 本题正在沿原链安全交回：Supervisor 本人 checkpoint1147 处理偏移触发同Role交接，不是产品拒绝或权限变化；原schema v2与真实内容取版回执保持，撤回的祖先断言不作为证据。后端a7e95835→PM59eb71da已在[唯一 draft PR2010](https://github.com/wcyws/xui/pull/2010)，PM五Go包focused通过；唯一Worker收当前页面段/必要验证，正常embedded SPA运行材料和PM独立正常网页亲验尚未开始。准确成果/未决/实际自然终态由[原任务](../PM02/workers/unused-node-delete.md)与PM消息箱承接；原2009/38/5、完整范围及paused0保持，未完不delivered/accept，不删必要材料、不另派替代。
