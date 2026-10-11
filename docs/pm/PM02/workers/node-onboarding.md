@@ -1,5 +1,7 @@
 # 网页 Node 添加、SSH 信任确认与管理 Bootstrap（#1817）
 
+当前转接：本文件保留 #1817 完整合同与原安装/信任证明；[#2001 Node 元数据 editor](../../PM16/workers/node-edit.md#pm-独立验收与交付)和 [#2003 同 ID 认证失效](credential-invalidation.md#pm-独立验收与交付)已经独立交付。现 [PM16 #2005 冻结合同](../../PM16/workers/credential-edit.md)只接已有安全凭据 name/type 与可选 username/secret 原 PATCH、真实安全列表/新 Controller-browser 控件回读及关联管理前提；原创建/显式 SSH/确认/Bootstrap/Task 入口保持。#2005 新显式 SSHTest 主动 Close 仅证明持久新认证消费，不重跑或替代 #2003 缓存/late-generation 证明；本文件以下旧作用域和证据不扩大为新亲验。
+
 ## 冻结及执行关系
 
 冻结 v1，2026-10-03；基线 `e9ca20103e674147741fa311792ea1e2f02e1679`，本轮 fetch 后 origin/main 同值。唯一任务 [#1817](https://github.com/wcyws/xui/issues/1817)，tracking [#38](https://github.com/wcyws/xui/issues/38)，相关 #269/#5；唯一实现分支 `codex/pm02-node-onboarding`，一个产品 PR。
