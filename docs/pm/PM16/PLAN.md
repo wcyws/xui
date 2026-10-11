@@ -1,11 +1,11 @@
 # PM16 当前 Web 接入计划
 
-当前 [#1959](https://github.com/wcyws/xui/issues/1959)、tracking [#5](https://github.com/wcyws/xui/issues/5)：当前 Node 两种 P0 已有源完整配置复制，仅新 id/tag/port；现表单独立编辑→原 Save→同 DB/key 新 Controller/new browser 两目标和代表控件回读→现 Clients 显式已有身份 Binding、保源关联→原 Compile/maps/trace/默认路由。完整行为/路径/可运行材料/最小亲验取 [合同 v1](workers/inbound-copy-form.md)。
+当前唯一 [#1999](https://github.com/wcyws/xui/issues/1999)：正常 Xray 当前同 Node local 显式选择/最终确认，删除未被 typed 引用的六普通协议 outbound；原 Save→同 DB/key 新 Controller/browser 重开→原 Compile。integrating `PM16-1999` 直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm16-outbound-delete`，唯一 branch `codex/pm16-outbound-delete`。完整行为、七 Worker/十 PM 文档路径和最小材料见 [合同 v1](workers/outbound-delete-form.md)；旧 #1959 计划已结束，原有效证据仍在 [入站复制任务](workers/inbound-copy-form.md#pm-独立验收与交付)。
 
-PM已独立读真实provider/Reference并冻结，唯一正式detached Sol/high Worker完整交回且自然final。PM单写必要领域/STATUS/ARCHITECTURE/C29-F04-F05八允许字段，CSV/MD精确镜像、非目标行/section及永久owner/calls/callers/edges/points保持；产品与必要current/catalog同唯一产品PR。
+PM 已本人核实际启动/自有认证/完整持久分页、原指派与 current 合同、真实 provider/consumer 及 pinned Reference；删除入口待正式 Worker 实现，未冒报产品完成。PM 冻结 task/必要 current 和两份不同新 literal、独立完整 before/after oracle、正常 Controller/SQLite 薄适配起点，先提交推送再从原冻结提交创建唯一 detached `WORKER-PM16-1999`。Sol/high：引用/保真/共享失效已核清，有界 UI 与原材料适配适用默认档。
 
-PM已独立审完整diff/provider-consumer/八份executed source实际输入与独立断言，本人亲跑公共复制/Page/typecheck与全新normalproduction run/pm-01通过：两UI副本/原代表编辑/Save，同DB-key新Controller/browser七组实际控件回读，现Client显式Binding保源1/3加副本2/4，原Compile完整配置/真实身份/maps-trace-default-route；未Save读旧、一次duplicate原失败经Basic纠正恢复。18pure+2shutdown全表零写、三DraftSave仅目标三列各+1、一BindingSave分列。22原入口相互失效/两guard/Save失败保local为HTTP模拟；准备/polling/local-typed-renderer限制与材料取 [PM独立验收](workers/inbound-copy-form.md#pm-独立验收与交付)，不重验旧矩阵。
+引用按 inbound default/outbound dependency 的精确 ID 与 in/out 同级 dialerProxy 的精确 tag；任一存活引用阻止并定位，缺失/null/empty 无引用、必要错误 shape/所选重复身份不猜测。只删一个实际对象，完整幸存配置/order/lossless 与三文本保留；隐式 default 可能改变，原 inbound Basic 可显式选保留出口。无自动清引用/补 Freedom/Save/Push、无 VLESS/internal credential 候选；C13-F03 未接 Go service 状态保持。
 
-充分证据后唯一PR独立验收合并、Issue/#5/current/必要同步、Worker最新自然final后close/fresh精确archive-readback、正常Git/必要资源全部尾项闭合才delivered/立即自然final；PM原树/local branch clean留Supervisor。必要source/实际输入结果一次引用，无旧包复制解包重打/全树ignored-Gitadmin-历史备份，不唤醒accepted或接管1937/1943/1947/1950，指定保全保持。checkpoint非审批。
+Worker 管实现与本人新 literal/fresh DB-key 证据，PM 管 current/catalog、指导返修、独立完整 fixed diff/provider/source 输入断言审查和本人正常 UI→Save→重开→完整 Compile。全 schema/15 表含非零 snapshot保全；local/typed/renderer/运行分列，原 polling 不改。组件/TS/normalbuild足够即止，无旧 accepted 重验、Go/SQLfault/Core网络/Push新专项。
 
-仅同Node UI/local/中心持久/原Compile，无债；不自动复制身份/凭据/Binding/流量或重写引用，无Go/API/schema/依赖/renderer/业务删除、C08-F06/C12-F01/跨节点/Template/Relay/WARP/Profile/Core网络/SSH-Push。Zcode fresh四公开队列为空，复制/原共享失效/Binding/保存编译内聚，无更便宜独立旁包，不填队列、不等待。
+本题删除/共享页面/引用确认失效内聚，无划算独立 Zcode 旁包；自然规划核当前五公开标签，不填队列或等待 #292。catalog 只两行八字段与完整 MD 同文，534 身份/owner/points/name/calls/callers/其它 cells、532其它块及 STATUS协作保全原字节不动。产品/十文档同唯一 PR；合并/Issue关闭、Worker 自然 completed/error=null/accepted/精确archive、必要 source→stable bytes/hash与临时树Git资源闭合后才 delivered/自然final。PM自己 clean assigned/唯一已合 branch与必要原 DB/key/normalbinary/manifest留 Supervisor；旧指定资源保持，checkpoint不是审批。

@@ -1,20 +1,26 @@
 # PM16 — Web Application & Operations UI
 
+## 当前节点六普通出站显式本地删除 #1999
+
+当前唯一 integrating `PM16-1999` 直属稳定 `SUPERVISOR`；[#1999](https://github.com/wcyws/xui/issues/1999)、assigned `/work/xui/.worktrees/pm16-outbound-delete`、唯一 branch `codex/pm16-outbound-delete`。正常同 Node current local 明确选一个六普通协议 outbound，最终确认，按存活 typed ID/tag 引用阻止并定位；只删一个，完整幸存值/顺序/三个其它文本保持。原 Save/同 DB-key新 Controller-browser/完整 Compile；隐式 default可能变化，用户原 Basic可显式选保留出口，不自动清引用/补Freedom或保证流量不变。VLESS/internal凭据不进入候选，C13-F03仍未接Go服务。
+
+完整冻结合同、七 Worker允许路径、十 current/catalog单写与正常材料/独立oracle见 [本任务](workers/outbound-delete-form.md)，当前安排只取 [PLAN](PLAN.md)，本人实读/取舍见 [Reference](REFERENCE_NOTES.md#当前节点六普通出站显式本地删除-1999)。入口尚待正式 detached Worker 实现；创建/派工/准备provider核验不是能力验收。PM负责管理原唯一Worker、独立fresh literal/DB-key亲验、同唯一PR合并/Issue/子链/Git与必要证据收口，原accepted能力保有效合同与唯一原证据。
+
 ## 已保存两P0跨节点入站Copy #1962
 
 [#1962合同与生产证明](../PM15/workers/cross-node-inbound-copy.md)新增独立CrossNodeInboundCopyEditor：显式保存源/单一另Node、目标tag/port/outbound及新Binding Enabled，确认全部成员含disabled和目标已有状态、非敏感环境配置原值。REST一次保存目标Draft与派生Binding，失败保输入，source local未保存编辑不自动Save/丢弃；目标链接重读/编辑/原Compile真实身份与路由，同DB/key重开保持。旧同节点local Copy保持；无自动Push/凭据账本克隆/Profile provider/文件部署，永久owner不变。
 
-## 当前节点两种 P0 入站完整配置复制 #1959
+## 已交当前节点两种 P0 入站完整配置复制 #1959
 
-integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://github.com/wcyws/xui/issues/1959)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-inbound-copy-1959`。同 Node/current local 明确选 VLESS/Hysteria2 源与新 tag/port，新首空闲 inbound-n 完整独立副本仅改 id/tag/port；现表单→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→现 Clients 显式已有身份 Binding、保源关联→原 Compile/maps/trace/默认路由。完整行为/路径/材料/亲验见 [合同 v1](workers/inbound-copy-form.md)，安排见 [PLAN](PLAN.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点两种-p0-入站完整配置复制-1959)。
+integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://github.com/wcyws/xui/issues/1959)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-inbound-copy-1959`。同 Node/current local 明确选 VLESS/Hysteria2 源与新 tag/port，新首空闲 inbound-n 完整独立副本仅改 id/tag/port；现表单→原 Save→同 DB/key 新 Controller/new browser 实际控件回读→现 Clients 显式已有身份 Binding、保源关联→原 Compile/maps/trace/默认路由。完整行为/路径/材料/亲验见 [合同 v1](workers/inbound-copy-form.md)，本人实读取舍见 [Reference](REFERENCE_NOTES.md#当前节点两种-p0-入站完整配置复制-1959)。
 
 两 P0 完整配置复制 consumer 已接原保存与独立 Binding 编译链。PM 本人独立审完整 diff/provider、八份 executed source/实际输入/独立断言，并亲跑正常 embedded SPA/十四 migrations/新 SQLite-key：两 UI 副本经现表单独立编辑、原 Save，同 DB/key 新 Controller/browser 七组实际控件回读；现 Clients 保源1/3并显式增加副本2/4，原 Compile 完整配置/真实 UUID-HY2Auth-CoreEmail-stat/maps/每条 trace/默认路由一致。未 Save 读旧与一次 duplicate 原失败/Basic纠正闭合；18 pure+2 shutdown 全表零写、三 Draft Save 仅目标三列/version+1、一 Binding Save 分列。typecheck/复制组件/22原入口相互失效和两 guard 通过，HTTP模拟、准备与 local-typed-renderer 限制取 [PM 独立验收](workers/inbound-copy-form.md#pm-独立验收与交付)。
 
-唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同 [唯一 PR #1960](https://github.com/wcyws/xui/pull/1960)，精确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1959/原消息箱。配置复制只local，不自动生成或复制Client/凭据/Binding/流量、改源/引用/路由或Push；Document无ClientRefs，owner/calls/callers/edges/points保持。仅UI/中心持久/原编译，无债，无Go/API/schema/依赖/renderer/业务删除/跨节点C08-F06/C12-F01/Relay/Core网络-Push授权。全部PM-owned尾项闭合才delivered/自然final，PM原树留Supervisor；旧accepted/稳定包/指定资源与独立治理保持。
+唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同 [唯一 PR #1960](https://github.com/wcyws/xui/pull/1960)，精确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1959/原消息箱。配置复制只local，不自动生成或复制Client/凭据/Binding/流量、改源/引用/路由或Push；Document无ClientRefs，owner/calls/callers/edges/points保持。仅UI/中心持久/原编译，无债，无Go/API/schema/依赖/renderer/业务删除/跨节点C08-F06/C12-F01/Relay/Core网络-Push授权。原PM-owned尾项及稳定原件保全只取 #1959/原消息箱；旧accepted/稳定包/指定资源与独立治理保持。
 
 ## 已交当前节点六类非 Relay 出站复制 #1957
 
-integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`。当前 local 显式选择 Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard 源与新 tag，新 node-scoped ID 尾追加完整独立副本；现表单编辑→原 Save→同 DB/key 新 Controller/new browser 实际目标与代表控件回读→原 Compile及原入站明确副本 ID 默认路由。完整保真/失效/路径/随交材料与 PM 最小亲验取 [合同 v1](workers/outbound-copy-form.md)，安排见 [PLAN](PLAN.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#当前节点六类非-relay-出站复制-1957)。
+integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`。当前 local 显式选择 Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard 源与新 tag，新 node-scoped ID 尾追加完整独立副本；现表单编辑→原 Save→同 DB/key 新 Controller/new browser 实际目标与代表控件回读→原 Compile及原入站明确副本 ID 默认路由。完整保真/失效/路径/随交材料与 PM 最小亲验取 [合同 v1](workers/outbound-copy-form.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#当前节点六类非-relay-出站复制-1957)。
 
 六源复制 consumer 已接原保存编译链。PM 独立审完整产品 diff、真实 provider-consumer、七份 source/实际输入与独立断言，并在本人 normalproduction 嵌入 SPA/十四 migrations/新 SQLite/持久 key 亲跑通过：六新 ID/tag/protocol 与原表单代表控件经同 DB/key 新 Controller/browser 实际回读，完整 Compile 保源配置，未 Save 读旧；原入站明确选 HTTP 副本 ID 才路由新 tag，duplicate 原失败经原 Basic 显式纠正恢复。二十八 pure+两 shutdown 全 schema/十四表零写，四 Save 仅目标三列/version+1；公共复制/Page、typecheck/正常 build 通过。准备、HTTP 模拟、local-typed-renderer及材料边界取 [PM 独立验收](workers/outbound-copy-form.md#pm-独立验收与交付)。
 

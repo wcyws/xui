@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 当前节点六普通出站显式本地删除 #1999
+
+PM16-1999本人实读 clean pinned `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab.tsx mutate/confirmDelete 与 reference-cleanup.ts planOutboundDeletion/applyOutboundDeletion/applyCleanup；`XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 app/proxyman/outbound/outbound.go GetDefaultHandler/AddHandler。本人 hash/精确范围及原正常1946 build/seed/snapshot parent只读取证在 assigned `.local/outbound-delete-form/identity/source-baseline.json`，不借Supervisor回执或重跑accepted。
+
+采用实际目标选择/单独最终确认/只改local/另行Save；拒绝按tag级联路由-balancer-dialer清理、observer同步、普通JSON克隆和自动重载。XUI原typed default/dependency是ID，sockopt同级dialer是tag；检查存活引用并定位，所选自身随删。IR按tag/id排序而Core首outbound承担隐式default，必须披露可能变化，由原入站Basic显式选择保留出口；不补Freedom或新增引用真相。
+
+本人核现lossless parser/helpers、XrayPage共享formsEditKey/两guard、原REST/typed Document/Patch/Save/preview/BuildNodeIR/六builder/C17输出与显式ID路由。独立新literal/oracle/完整15表schema含snapshot与可运行薄适配见 [本题合同](workers/outbound-delete-form.md)。C13-F03代码未接DeleteOutbound provider，仅复用其不自动清引用产品含义；local保真、typed持久规范化、renderer、省略/排序和运行限度分开。
+
 ## 当前节点两种 P0 入站完整配置复制 #1959
 
 PM16-1959本人实读并核manifest/只读checkout `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/lib/xray/inbound-clone.ts`全文件、`pages/inbounds/InboundsPage.tsx` confirmClone、`CloneInboundModal.tsx` state/目标选择/submit。三文件SHA256与指定commit同字节，精确范围留assigned `.local/inbound-copy-form/pm-reference-read.json`；未冒用Supervisor回执。
