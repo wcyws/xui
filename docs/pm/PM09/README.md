@@ -128,7 +128,7 @@ PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition
 
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。
 
-唯一正式 `WORKER-PM09-2011` 在已分配 detached 工作树从合同 `8a432df5` 启动；初始 `gpt-6.1-sol/xhigh`、never/full，真实非空 turn/native/rollout/分页列表已核。实现及材料由 Worker 单写，PM 独立验收/返修/合并并单写获准 current/catalog；启动与交付生命周期精确证据取原 Issue/消息箱及 `/work/xui/.local/pm09-node-latest-details-2011/worker-native-verified.json`。Worker fixed f42e271f 已返回，PM在独立产品分支审真实diff/provider并亲跑新DB/key正常生产材料；具体验收与最终Git/Role事实见唯一任务和原Issue。
+唯一正式 Worker 已交回固定产品和可复跑材料；PM本人审真实diff/provider/consumer，以派工前独立预期、新DB/key亲跑正常生产链、真实阶段失败及同DB-key重开，修正材料命名覆盖后独立核七份完整快照通过。产品与全部授权current/catalog同 [唯一PR #2014](https://github.com/wcyws/xui/pull/2014)；合同、输入/命令/证明限制见唯一任务，精确merge/Worker验收归档/Git资源终态取原Issue/消息箱。
 
 原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整latest保存由PollNode独立调用C01-F35附属UpsertObservation；F04仍是原traffic入账阶段，history/applied/可信readiness与events不据此完成。
 

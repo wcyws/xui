@@ -90,6 +90,32 @@ Worker WORKER-PM09-2011 已完成同一生产链：migration3007/snapshots 同�
 
 整包检查 [go-packages.log](/work/xui/.local/worker-pm09-node-latest-details-2011/go-packages.log) 发现未改 scheduler startup 测试异步日志串入下一测试的旧竞态；同测试 [scheduler-isolated.log](/work/xui/.local/worker-pm09-node-latest-details-2011/scheduler-isolated.log) 隔离通过，不扩改原调度行为。run-01..05/旧测试失败日志保留，不替换为成功。[startup.json](/work/xui/.local/worker-pm09-node-latest-details-2011/startup.json) 本人真实 thread/turn、Sol/xhigh、never/full、自有环境和clean detached；[reference.md](/work/xui/.local/worker-pm09-node-latest-details-2011/reference.md) 本人实读实际Reference与采用/拒绝理由。
 
-定向材料返修 `pm09-2011-repair-material-snapshot-names`：仅分开 `source/run.py` 的 `snapshot_name/table_name`，不改 SQL/断言或固定产品 `f42e271f`。旧入口/README/delivery与336个旧run文件哈希保存在 [repair-snapshot-names-before](/work/xui/.local/worker-pm09-node-latest-details-2011/repair-snapshot-names-before/old-run-sha256.json)，全部未变，不重写旧run。用独立替换输入、全新DB/key/root经提交内入口 [run-09-snapshot-names](/work/xui/.local/worker-pm09-node-latest-details-2011/run-09-snapshot-names/result.json) 复跑12项通过（[45.32秒日志](/work/xui/.local/worker-pm09-node-latest-details-2011/repair-snapshot-names-run.log)）。七份各阶段命名snapshot均可读、每份完整16表/列/行/BLOB，无 templates.json；[磁盘独立读取核查](/work/xui/.local/worker-pm09-node-latest-details-2011/snapshot-names-verification.json) 核时间顺序、polling仅四表差量、reopen与read-failure前后全schema/行列相等、after-all-get行列相等、原CLI/raw一致。人工读故障恢复的schema表名双引号差异单列。修正版入口差异与新delivery见 [repair-snapshot-names.diff](/work/xui/.local/worker-pm09-node-latest-details-2011/repair-snapshot-names.diff) 和 [delivery-snapshot-names.json](/work/xui/.local/worker-pm09-node-latest-details-2011/delivery-snapshot-names.json)；PM仍未accept，将亲跑修正版并独立读差量。
+定向材料返修 `pm09-2011-repair-material-snapshot-names`：仅分开 `source/run.py` 的 `snapshot_name/table_name`，不改 SQL/断言或固定产品 `f42e271f`。旧入口/README/delivery与336个旧run文件哈希保存在 [repair-snapshot-names-before](/work/xui/.local/worker-pm09-node-latest-details-2011/repair-snapshot-names-before/old-run-sha256.json)，全部未变，不重写旧run。用独立替换输入、全新DB/key/root经提交内入口 [run-09-snapshot-names](/work/xui/.local/worker-pm09-node-latest-details-2011/run-09-snapshot-names/result.json) 复跑12项通过（[45.32秒日志](/work/xui/.local/worker-pm09-node-latest-details-2011/repair-snapshot-names-run.log)）。七份各阶段命名snapshot均可读、每份完整16表/列/行/BLOB，无 templates.json；[磁盘独立读取核查](/work/xui/.local/worker-pm09-node-latest-details-2011/snapshot-names-verification.json) 核时间顺序、polling仅四表差量、reopen与read-failure前后全schema/行列相等、after-all-get行列相等、原CLI/raw一致。人工读故障恢复的schema表名双引号差异单列。修正版入口差异与新delivery见 [repair-snapshot-names.diff](/work/xui/.local/worker-pm09-node-latest-details-2011/repair-snapshot-names.diff) 和 [delivery-snapshot-names.json](/work/xui/.local/worker-pm09-node-latest-details-2011/delivery-snapshot-names.json)；返修交回时PM尚未accept，后续亲验见下节。
 
-Worker实现/必要材料完成，尚无 PM 产品终验/合并/归档；canonical/catalog/current由 PM 单写。本节随实现提交，具体 commit 与 delivered 回执见消息箱和 Worker 结果。PM 独立检查 diff/provider/输入断言并亲跑关键入口后决定返修或集成。
+Worker实现/必要材料已交回，canonical/catalog/current由 PM 单写。具体commit与delivered回执见原消息箱；PM独立终验见下节，合并/归档终态取原Issue。
+
+## PM 独立验收与收口
+
+PM09-2011 已独立审 Worker fixed `f42e271f` 的完整 diff、原 provider/实际 caller 与安全 consumer，集成为 `954080ce`；返修 `a10f6cc6` 仅改本任务证据说明，材料入口只修命名变量，产品没有变化。当前完整能力通过 PM 产品验收；唯一 [PR #2014](https://github.com/wcyws/xui/pull/2014) 同交实现、本任务及13份授权current/catalog，精确merge/Issue/Worker accepted-archive与Git回收终态取 #2011/原消息箱，不预写未来终态。
+
+派工前 PM [独立输入与预期](/work/xui/.local/pm09-node-latest-details-2011/pm-oracle-v1.json)：Node `pm09-observed-2011`、未采集Node `pm09-uncollected-2011`、Client `pm09-client-2011`；client上/下行 `9007199254741217/117`、本地cycle `29`、时间 `2021-04-05T06:07:08Z`，另inbound `503/809/37` 与 `2022-08-09T10:11:12Z`；旧running revision `pm09-old-revision-2011`、旧readiness offline/`2020-01-02T03:04:05Z`。PM用同一冻结预期、全新DB及自动生成新32-byte key亲跑原生产链；Node端Repo/CounterRepo/PEM是采集输入，不直接seed新表，旧readiness/Draft/version/applied/revision/Task/Binding/A/B为明确保全fixture，不冒充本次Apply。
+
+亲跑命令：
+
+```sh
+python3 /work/xui/.local/worker-pm09-node-latest-details-2011/source/run.py \
+  --repo /work/xui/.worktrees/pm09-node-latest-details-2011 \
+  --input /work/xui/.local/pm09-node-latest-details-2011/pm-oracle-v1.json \
+  --run-root /work/xui/.local/pm09-node-latest-details-2011/pm-independent-run-v2
+python3 /work/xui/.local/pm09-node-latest-details-2011/verify-independent.py
+```
+
+[修后正常运行12项结果](/work/xui/.local/pm09-node-latest-details-2011/pm-independent-run-v2/result.json)、[原日志](/work/xui/.local/pm09-node-latest-details-2011/pm-independent-run-v2.log)和 [PM独立磁盘读取核查](/work/xui/.local/pm09-node-latest-details-2011/pm-independent-verification.json)均通过。入口SHA256为`2b80765865fdf0dc6b27a1e8556559f28d5eaf7573074aefef14a26d726769ff`。七份独立命名快照每份完整16表/列/行/BLOB，polling前31行、后33行，仅原B账本/水位/hostkey和新观察四表变化；readiness和其他12表原值保持。新表前向迁移只增一表和一metadata记录，原15表业务值不变。原SSH stdout `raw-007.json`与保存BLOB字节相同，原parser typed DeepEqual通过；大整数保持string及原值，收到时间不替换各行旧时间，正常页面显示全部五段与未确认runtime。
+
+PM亲跑并读取原阶段日志：实际traffic源错仍存其他成功段；缺真实PEM时traffic有效入账；新保存ABORT保原raw/time而F11提交及F12结果保留；原F11 SQL失败仍保存完整观察且原cause可见。实际F12经原CLI/Agent保存资格，但fixture没有applied bundle/source，`saved=true/execution=unavailable/failure_phase=source`，不伪称执行。实际Xray进程/RSS与空listeners被采集；PRoot版本读取限制如实为Unavailable，service-manager只隔离只读属性。runtime为false/no_live_window，旧running行不成为当前执行证明。
+
+停SSH/Agent/Core后用同DB-key新Controller和新浏览器打开/关闭/重读：七份磁盘材料中before/after-reopen及read-failure-before/after分别完整schema/行相等，SSH命令日志无新增；最终GET前后所有行相等。人工ALTER TABLE读故障/恢复只留下sqlite_master表名引号差异，独立列出，不冒充GET写入。真实HTTP500保safe code/request_id，手动重读恢复；未采集null与失败区分、管理输入保持。正常409/无引用删除通过；新表单独引用/FK保护由定向SQLite检查，不重跑#2009旧八来源/ABORT矩阵。
+
+PM还亲跑新完整保存阶段/安全投影/同库HTTP/3007迁移/新DeleteUnused来源定向Go检查与router检查（[定向日志](/work/xui/.local/pm09-node-latest-details-2011/pm-targeted-tests.log)、[router日志](/work/xui/.local/pm09-node-latest-details-2011/pm-router-tests.log)），原命令真实Agent/默认30秒测试64.524秒通过（[原命令日志](/work/xui/.local/pm09-node-latest-details-2011/pm-production-command.log)）。原NodesPage与新NodeDetails组件/REST精度/target-source ABA/重读/关闭/卸载检查通过，正常web build及embedded浏览器通过。原整包scheduler日志串扰失败仍按Worker原记录保留，不把未改上游全部重验设为Gate。
+
+PM首次run的内存断言通过但快照文件覆盖，已作为明确材料缺陷返修；旧run及原失败证据保留，不能用首次run冒称完整多时点落盘证明。修后上述新run重新亲验和逐文件比较补齐了该缺项。获准12个catalog行只改67个允许字段、96个MD镜像字段与两条实际边；非白名单raw行/MD块、永久owner/points与STATUS保全段均未动，[文档核查](/work/xui/.local/pm09-node-latest-details-2011/documentation-check.json)。history/applied/可信readiness、当前网络执行与完整Node CRUD仍独立；没有新增产品审批项。
