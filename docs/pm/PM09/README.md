@@ -124,11 +124,11 @@ PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：本次Push丢回执后的有限运行确认 #1823
+## 当前任务：Node 最近完整观察与正常详情 #2011
 
-Integrating `PM09-1823`，直属SUPERVISOR；[能力 #1823](https://github.com/wcyws/xui/issues/1823)、[tracking #805](https://github.com/wcyws/xui/issues/805)。唯一分支 `codex/pm09-runtime-confirmation-1823` 从 `d8a8c93c795bd18d8631279094f10b239f6e26ea` 推进，同产品PR闭合同owner只读provider→snapshot/CLI/SSH/parser→PM07 Task/applied；永久owner不变。完整行为、41候选路径、15行catalog字段、当前限制/连续来源门槛与最小真实证明见[唯一任务](workers/runtime-confirmation.md)。
+Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。当前正在闭合原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。
 
-PM 已在固定产品 head `b83c775a` 独立审阅完整 diff 和实际调用/数据流，亲跑真实生产链 22.370s PASS、六包定向兼容/cause 检查 PASS，零 SKIP；current/catalog/API 与代码同 [PR #1824](https://github.com/wcyws/xui/pull/1824)。独立验收与设施边界见任务；Worker/Issue/merge/归档及资源精确终态由 tracking 保存，不恢复历史角色。
+唯一正式 `WORKER-PM09-2011` 在已分配 detached 工作树从合同 `8a432df5` 启动；初始 `gpt-6.1-sol/xhigh`、never/full，真实非空 turn/native/rollout/分页列表已核。实现及材料由 Worker 单写，PM 独立验收/返修/合并并单写获准 current/catalog；启动与交付生命周期精确证据取原 Issue/消息箱及 `/work/xui/.local/pm09-node-latest-details-2011/worker-native-verified.json`。产品尚未验收，不把冻结或启动作为交付。
 
 ## 当前领域合同（2026-09-12）
 
