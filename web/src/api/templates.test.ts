@@ -158,6 +158,9 @@ export async function testTemplatesREST(assert: any) {
     respond(nodeResult);
     assert.equal((await restApiClient.instantiateTemplate(view.id, nodeRequest)).ok, true);
     assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), nodeRequest);
+    const replacementRequest = {...nodeRequest, replace_document: true as const};
+    assert.equal((await restApiClient.instantiateTemplate(view.id, replacementRequest)).ok, true);
+    assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), replacementRequest);
     for (const bad of [
       {...nodeResult, inbound_id: null}, {...nodeResult, outbound_id: "x"},
       {...nodeResult, type: "inbound"},

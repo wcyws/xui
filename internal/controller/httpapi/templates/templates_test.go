@@ -55,6 +55,7 @@ func TestNodeStrictRequestArms(t *testing.T) {
 type stub struct {
 	calls   int
 	failure error
+	input   domain.InstantiateInput
 }
 
 func (s *stub) CreateTemplate(context.Context, domain.TemplateInput) (domain.TemplateView, error) {
@@ -77,9 +78,45 @@ func (s *stub) GetTemplate(context.Context, string) (domain.TemplateView, error)
 	s.calls++
 	return domain.TemplateView{ID: "actual"}, s.failure
 }
-func (s *stub) InstantiateTemplate(context.Context, string, domain.InstantiateInput) (domain.InstantiateResult, error) {
+func (s *stub) InstantiateTemplate(_ context.Context, _ string, input domain.InstantiateInput) (domain.InstantiateResult, error) {
 	s.calls++
+	s.input = input
 	return domain.InstantiateResult{}, s.failure
+}
+
+func TestNodeReplacementSelectorPresenceAndType(t *testing.T) {
+	base := `{"type":"node","target_node_id":" target ","api_address":" literal "`
+	for _, tc := range []struct{ suffix, code string }{
+		{`}`, ""}, {`,"replace_document":true}`, ""},
+		{`,"replace_document":false}`, "INVALID_ARGUMENT"}, {`,"replace_document":null}`, "INVALID_ARGUMENT"},
+		{`,"replace_document":"true"}`, "API_BAD_JSON"}, {`,"replace_document":1}`, "API_BAD_JSON"},
+		{`,"replace_document":{}}`, "API_BAD_JSON"}, {`,"replace_document":[]}`, "API_BAD_JSON"},
+		{`,"replace_document":true,"tag":null}`, "INVALID_ARGUMENT"},
+	} {
+		t.Run(tc.suffix, func(t *testing.T) {
+			s := &stub{}
+			r := httptest.NewRequest("POST", "/", strings.NewReader(base+tc.suffix))
+			r.SetPathValue("id", "template")
+			w := httptest.NewRecorder()
+			NewHandler(s).ServeHTTP(w, r)
+			if tc.code == "" {
+				if w.Code != 200 || s.calls != 1 || s.input.ReplaceDocument != strings.Contains(tc.suffix, "true") || s.input.TargetNodeID != " target " || s.input.APIAddress != " literal " {
+					t.Fatal("selector/literals lost", w.Code, s.input)
+				}
+			} else if w.Code != 400 || s.calls != 0 || !strings.Contains(w.Body.String(), tc.code) || strings.Contains(w.Body.String(), `"data"`) {
+				t.Fatal("invalid selector reached service or wrong envelope", w.Code, w.Body)
+			}
+		})
+	}
+	for _, body := range []string{
+		`{"target_node_id":"n","tag":"t","dependency_outbound_id":"","dialer_proxy_outbound_id":"","replace_document":null}`,
+		`{"type":"inbound","target_node_id":"n","tag":"t","port":1,"default_outbound_id":"","dialer_proxy_outbound_id":"","replace_document":true}`,
+	} {
+		var request instantiateRequest
+		if err := json.Unmarshal([]byte(body), &request); err != nil || !request.Invalid {
+			t.Fatal("selector mixed into legacy arm", err)
+		}
+	}
 }
 func TestBodyfulSchemaAndBodylessDoNotRead(t *testing.T) {
 	s := &stub{}

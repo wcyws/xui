@@ -3,6 +3,7 @@ package main
 
 import (
 	"context"
+	"crypto/ed25519"
 	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
@@ -41,6 +42,7 @@ import (
 	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
 	templatemigrations "github.com/wcyws/xui/migrations/controller/templates"
 	trafficmigrations "github.com/wcyws/xui/migrations/controller/traffic"
+	"golang.org/x/crypto/ssh"
 	"os"
 	"path/filepath"
 	"sort"
@@ -57,6 +59,18 @@ type Entry struct {
 	UnsavedPort int    `json:"unsaved_port"`
 }
 type Input struct {
+	Old            *Input          `json:"old"`
+	OldRawPatch    drafts.RawPatch `json:"raw_patch"`
+	GuardVLESSUUID string          `json:"guard_vless_uuid"`
+	Preservation   struct {
+		SourceQuotaBytes int64     `json:"source_quota_bytes"`
+		TargetQuotaBytes int64     `json:"target_quota_bytes"`
+		ClientQuotaBytes int64     `json:"client_quota_bytes"`
+		UplinkTotal      int64     `json:"uplink_total"`
+		DownlinkTotal    int64     `json:"downlink_total"`
+		ObservedAt       time.Time `json:"observed_at"`
+		TaskProgress     int       `json:"task_progress"`
+	} `json:"preservation"`
 	FixtureID          string `json:"fixture_id"`
 	SourceID           string `json:"source_id"`
 	TargetV1ID         string `json:"target_v1_id"`
@@ -122,7 +136,7 @@ func main() {
 	var i Input
 	must(json.Unmarshal(b, &i))
 	ctx := context.Background()
-	if *mode == "prepare" {
+	if *mode == "prepare" || *mode == "replace-prepare" {
 		for _, p := range []string{*dbPath, *keyPath} {
 			if _, e = os.Stat(p); !os.IsNotExist(e) {
 				panic("fresh DB/key required")
@@ -142,11 +156,15 @@ func main() {
 		_, e = db.Exec(`CREATE TRIGGER fail_node_template_proof BEFORE UPDATE ON node_drafts WHEN NEW.node_id=` + sqlLiteral(i.RetryTargetID) + ` BEGIN SELECT RAISE(ABORT,'node_template_proof_save_failure'); END`)
 		must(e)
 		return
+	case "replace-fail-on":
+		_, e = db.Exec(`CREATE TRIGGER fail_node_template_proof AFTER UPDATE ON node_drafts WHEN NEW.node_id=` + sqlLiteral(i.RetryTargetID) + ` AND NEW.draft_version=OLD.draft_version+1 AND NEW.document<>OLD.document BEGIN SELECT RAISE(ABORT,'replace_node_template_postwrite_cause'); END`)
+		must(e)
+		return
 	case "fail-off":
 		_, e = db.Exec(`DROP TRIGGER fail_node_template_proof`)
 		must(e)
 		return
-	case "prepare":
+	case "prepare", "replace-prepare":
 	default:
 		panic("unknown mode")
 	}
@@ -184,6 +202,10 @@ func main() {
 	must(e)
 	dr := storedrafts.NewRepository(db, tx)
 	patch := drafts.NewPatchService(dr)
+	if *mode == "replace-prepare" {
+		prepareReplacement(ctx, db, tx, i, cred, dr, patch, *output)
+		return
+	}
 	for _, id := range []string{i.SourceID, i.TargetV1ID, i.TargetV2ID, i.RetryTargetID, i.LegacyTargetID, i.ConfiguredTargetID, i.BindingTargetID, i.AppliedTargetID} {
 		_, e = storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: id, Alias: id, Host: "127.0.0.1", SSHPort: 22, CredentialID: cred})
 		must(e)
@@ -333,16 +355,82 @@ func snapshot(db *sql.DB, output string) {
 		})
 		result[table] = values
 	}
-	rows, e := db.Query(`SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name`)
+	rows, e := db.Query(`SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name`)
 	must(e)
 	schema := []map[string]any{}
 	for rows.Next() {
 		var kind, name, table string
 		var sqlText sql.NullString
 		must(rows.Scan(&kind, &name, &table, &sqlText))
-		schema = append(schema, map[string]any{"type": kind, "name": name, "table": table, "sql": sqlText.String})
+		var schemaSQL any
+		if sqlText.Valid {
+			schemaSQL = sqlText.String
+		}
+		schema = append(schema, map[string]any{"type": kind, "name": name, "table": table, "sql": schemaSQL})
 	}
 	must(rows.Close())
 	result["schema"] = schema
 	write(output, result)
+}
+
+// Replacement uses the same carriers and all-table snapshot as the original proof.
+// It prepares old state only; the normal Templates page performs the replacement.
+func prepareReplacement(ctx context.Context, db *sql.DB, tx *core.Transactor, i Input, cred string, dr *storedrafts.Repository, patch *drafts.PatchService, output string) {
+	if i.Old == nil {
+		panic("complete old caller input required")
+	}
+	for _, id := range []string{i.SourceID, i.TargetV1ID, i.RetryTargetID, i.BindingTargetID} {
+		_, e := storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: id, Alias: id, Host: "127.0.0.1", SSHPort: 22, CredentialID: cred})
+		must(e)
+		_, e = dr.GetOrCreate(ctx, id)
+		must(e)
+	}
+	seed := sha256.Sum256([]byte(i.FixtureID + "-host-key"))
+	public, e := ssh.NewPublicKey(ed25519.NewKeyFromSeed(seed[:]).Public())
+	must(e)
+	_, e = storenodes.NewRepository(db, tx).SaveHostKey(ctx, nodes.HostKeyRecord{NodeID: i.TargetV1ID, Endpoint: "127.0.0.1:22", Algorithm: public.Type(), MarshaledPublicKey: public.Marshal(), Fingerprint: ssh.FingerprintSHA256(public)})
+	must(e)
+	save := func(id string, d drafts.Document) {
+		_, e := patch.PatchDraft(ctx, id, drafts.Patch{Inbounds: &d.Inbounds, Outbounds: &d.Outbounds, Core: &d.Core, RawPatch: &d.RawPatch})
+		must(e)
+	}
+	source, old := document(i), document(*i.Old)
+	old.RawPatch = i.Old.OldRawPatch
+	save(i.SourceID, source)
+	cr := storeclients.NewRepository(db, tx)
+	_, e = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: i.ClientID, Name: i.FixtureID, Email: i.FixtureID + "@example.test", VLESSUUID: i.VLESSUUID, HY2Auth: i.HY2Auth, XrayUserStatIdentity: i.StatIdentity})
+	must(e)
+	_, e = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: i.GuardClientID, Name: i.FixtureID + " guard", Email: i.FixtureID + "-guard@example.test", VLESSUUID: i.GuardVLESSUUID, HY2Auth: i.FixtureID + "-guard-auth", XrayUserStatIdentity: i.FixtureID + "-guard-stat"})
+	must(e)
+	_, e = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: i.SourceID, ClientID: i.ClientID, InboundIDs: []string{i.VLESS.ID, i.Hysteria2.ID}, Enabled: true})
+	must(e)
+	for _, id := range []string{i.TargetV1ID, i.RetryTargetID} {
+		save(id, old)
+		frozen, e := drafts.NewPreviewService(tx, dr, cr).CompileFrozen(ctx, id)
+		must(e)
+		revision := id + "-old-revision"
+		_, e = dr.CreateRevision(ctx, drafts.NodeRevision{RevisionID: revision, Frozen: frozen})
+		must(e)
+		must(dr.SetAppliedRevision(ctx, id, revision))
+	}
+	save(i.BindingTargetID, old)
+	_, e = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: i.BindingTargetID, ClientID: i.GuardClientID, InboundIDs: []string{}, Enabled: false})
+	must(e)
+	pr := storetraffic.NewRepository(db)
+	for _, p := range []traffic.NodeQuotaPolicy{{NodeID: i.SourceID, QuotaBytes: i.Preservation.SourceQuotaBytes, Mode: trafficpolicy.NodeUsageModeOutboundOnly}, {NodeID: i.TargetV1ID, QuotaBytes: i.Preservation.TargetQuotaBytes, Mode: trafficpolicy.NodeUsageModeSumInOut}} {
+		_, e = pr.PutNodeQuota(ctx, p)
+		must(e)
+	}
+	_, e = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: i.ClientID, QuotaBytes: i.Preservation.ClientQuotaBytes, Enabled: true})
+	must(e)
+	_, e = storetraffic.NewContributionRepository(db).IngestClientContributions(ctx, trafficcontract.TrafficContributionSnapshot{NodeID: i.SourceID, Source: i.FixtureID, Clients: []trafficcontract.DirectionalTrafficObservation{{ScopeID: i.ClientID, UplinkTotal: i.Preservation.UplinkTotal, DownlinkTotal: i.Preservation.DownlinkTotal, UpdatedAt: i.Preservation.ObservedAt}}})
+	must(e)
+	_, e = db.Exec(`INSERT INTO node_snapshots(node_id,state,observed_at) VALUES(?,'ready',?)`, i.TargetV1ID, i.Preservation.ObservedAt.Format(time.RFC3339Nano))
+	must(e)
+	tasks := storetasks.NewRepository(db, tx)
+	_, e = tasks.Create(ctx, contracttask.Task{ID: i.FixtureID + "-task", Kind: "proof.history", NodeID: &i.TargetV1ID, Payload: json.RawMessage(`{"sentinel":18446744073709551615}`), Status: contracttask.StatusQueued})
+	must(e)
+	_, e = tasks.UpdateStatus(ctx, i.FixtureID+"-task", contracttask.StatusSuccess, "history", i.Preservation.TaskProgress)
+	must(e)
+	write(output, map[string]any{"input": i, "source": source, "old": old})
 }

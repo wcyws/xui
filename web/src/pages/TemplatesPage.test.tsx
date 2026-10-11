@@ -246,3 +246,56 @@ export async function testNodeTemplatePage(assert: any, create: any, act: any) {
     if (renderer) await act(async () => {renderer.unmount();});
   }
 }
+
+export async function testNodeTemplateReplacementPage(assert: any, create: any, act: any) {
+  const time = "2026-10-11T00:00:00Z";
+  const view: TemplateView = {id: "replace-template", name: "complete", type: "node", schema_version: "xui-node-template/v1", version: 4, source: {node_id: "source", draft_version: 8, saved_at: time}, created_at: time, updated_at: time, counts: {inbounds: 2, outbounds: 6}, environment: []};
+  const draft = {node_id: "target", draft_version: 19, created_at: time, updated_at: time, last_applied_revision: "old-revision", document: {schema_version: "xui-draft/v1", inbounds: [], outbounds: [], core: {}, raw_patch: {present: true, value: {private: "never-render-secret"}}}} as any;
+  const inputs: unknown[] = [];
+  let finish: any;
+  const client: ApiClient = {...unavailableApiClient,
+    listNodes: async () => ({ok: true, value: [{id: "source", alias: "source"}, {id: "target", alias: "target alias"}] as any}),
+    listTemplates: async () => ({ok: true, value: [view]}),
+    getTemplate: async () => ({ok: true, value: view}),
+    getDraft: async id => ({ok: true, value: {draft: {...draft, node_id: id}, node_clients: []} as any}),
+    instantiateTemplate: async (_id, input) => {inputs.push(input); return new Promise(resolve => {finish = resolve;});},
+  };
+  let renderer: any;
+  try {
+    await act(async () => {renderer = create(<MemoryRouter><TemplatesWorkspace client={client}/></MemoryRouter>);});
+    const control = (label: string) => renderer.root.find((x: any) => ["input", "select"].includes(x.type) && x.props["aria-label"] === label);
+    const change = async (label: string, value: string) => {await act(async () => {control(label).props.onChange({target: {value}});});};
+    const click = async (label: string) => {await act(async () => {renderer.root.findAllByType("button").find((x: any) => x.children.join("") === label).props.onClick();});};
+    const dialogs = () => renderer.root.findAll((x: any) => x.props.role === "dialog");
+    await change("Current template",view.id); await change("Template target Node","target");
+    await change("Template target APIAddress"," literal replacement "); await change("Node template action","replace");
+    await click("Review complete replacement");
+    assert.equal(inputs.length,0); assert.equal(dialogs().length,1);
+    assert.match(JSON.stringify(renderer.toJSON()),/replace-template|target alias|19|Inbounds|Outbounds|Core|RawPatch/);
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/never-render-secret/);
+    await click("Cancel replacement"); assert.equal(inputs.length,0); assert.equal(dialogs().length,0);
+    await click("Review complete replacement"); await change("Template target APIAddress","changed"); assert.equal(dialogs().length,0);
+    await click("Review complete replacement"); await change("Node template action","instantiate"); assert.equal(dialogs().length,0);
+    await change("Node template action","replace"); await click("Review complete replacement");
+    await click("Confirm complete replacement and save");
+    assert.deepEqual(inputs,[{type:"node",target_node_id:"target",api_address:"changed",replace_document:true}]);
+    await change("Template name","edited");
+    await act(async () => {finish({ok:true,value:{type:"node",template_id:view.id,template_version:4,draft}});});
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
+    await click("Review complete replacement"); await click("Confirm complete replacement and save");
+    await act(async () => {finish({ok:false,error:{phase:"fetch",cause:"backend_error",message:"safe failure",code:"INTERNAL_ERROR",requestId:"replace-failure"}});});
+    assert.equal(control("Template target APIAddress").props.value,"changed"); assert.match(JSON.stringify(renderer.toJSON()),/replace-failure/);
+    await click("Review complete replacement"); await click("Confirm complete replacement and save");
+    await click("Cancel pending template action");
+    await act(async () => {finish({ok:true,value:{type:"node",template_id:view.id,template_version:4,draft}});});
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
+    await change("Template target APIAddress","retry"); await click("Review complete replacement");
+    await click("Confirm complete replacement and save");
+    await act(async () => {finish({ok:true,value:{type:"node",template_id:view.id,template_version:4,draft}});});
+    assert.match(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
+    assert.equal(renderer.root.findAllByType("a").some((x:any)=>x.props.href==="/nodes/target/xray"),true);
+    await click("Review complete replacement");
+    await act(async () => {renderer.update(<MemoryRouter><TemplatesWorkspace client={{...client}}/></MemoryRouter>);});
+    assert.equal(dialogs().length,0);
+  } finally {if(renderer) await act(async()=>{renderer.unmount();});}
+}
