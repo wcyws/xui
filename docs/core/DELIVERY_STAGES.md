@@ -73,7 +73,7 @@ Reviewer复核产品主链：
 
 | 用户能力 | 主要 PM 链路 | 边界说明 |
 |---|---|---|
-| 添加并接管 Node | PM16 UI → PM02 Node/Credential → PM03 SSH/Bootstrap → PM01 Node Platform → PM09 Snapshot | Node 不主动回连；Bootstrap 完成后通过 SSH/IPC 读取状态 |
+| 添加、维护并接管 Node | PM16 UI → PM02 Node/Credential → PM03 SSH/Bootstrap → PM01 Node Platform → PM09 Snapshot | Node 不主动回连；Bootstrap 完成后通过 SSH/IPC 读取状态。[#2001已有Node维护](../pm/PM16/workers/node-edit.md#pm-独立验收与交付)已接正常四字段编辑→原PATCH→真实列表/管理目标→同DB-key新Controller/browser控件回读，PM不同literal/freshDB-key亲验及完整15表/schema保全通过；只变化字段，原trust/pool与独立Draft/身份/A-B保持。编辑与同目标管理互斥，连接变化旧前提失效/旧Task保原关联；保存不自动SSH/confirm/bootstrap/Compile/Push |
 | 编辑并部署 Xray | PM16 UI → PM17 Draft/Revision → PM05 IR → PM06 Compiler → PM07 Controller Deployment → PM03 SSH → PM08 Node Apply | Web 不拼 JSON；Compiler 不连 SSH；PM07 落盘共享 Bundle contract，PM08 评审并消费；中心持久保存配置并 Push；Node 只有一套运行配置，负责原子应用。[#1999六普通出站本地删除](../pm/PM16/workers/outbound-delete-form.md#pm-独立验收与交付)已接当前同Node明确单对象/最终确认、typed存活引用精确ID-tag阻止且定位、lossless幸存配置/顺序/三文本保全→原Save/同DB-key新Controller-browser/完整Compile。复用shared/no-op/两guard，未Save读旧，不清引用/补Freedom，隐式default可能变化；C13-F03仍未接Go服务，无新API/调用边。local/typed/renderer/运行分列，原polling/全15表schema含snapshot保持；PM独立不同新literal/freshDB-key正常embeddedSPA取消/四引用阻止/六单删/原Save/新Controller-browser原控件及完整12Compile亲验通过，无Core网络/Push运行声明 |
 | 流量、配额和到期自治 | PM10 Policy/Counter/Quota/Enforcement → PM07 Bundle contract/Deployment → PM08 Apply/Xray runtime → PM09 Snapshot/Dashboard → PM16 UI | 节点额度独立，耗尽禁用本节点全部用户；用户额度跨节点累计；Node 执行本地及最近下发限制，中心恢复连接后补账汇总并同步限制；离线继续服务并接受可能超额 |
 | 域名和证书 | PM16 UI → PM12 Controller policy/Cloudflare → PM03 transport → PM12 Node ACME → PM08 Xray reload → PM09 status | 首次策略由中心 Push，续签由 Node 自治 |

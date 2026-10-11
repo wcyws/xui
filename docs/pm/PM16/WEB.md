@@ -60,6 +60,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `listNodes` / Nodes, System, Deployments, Xray and Clients selectors | `GET /api/v1/nodes` | Seven persisted Node fields, mapped to camelCase; provider order retained |
 | `listCredentials` / `createCredential` / Nodes | `GET/POST /api/v1/credentials`; POST name/type/username/secret | Safe id/name/type/updated_at; secret is original UTF-8, retained only in edit memory until successful save |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
+| `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
 | `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
 | `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
@@ -131,6 +132,12 @@ Client deletion confirms the currently loaded identity using ID/name/email and e
 ## Node A observation and manual reset
 
 Nodes reads persisted counters on selection and explicit refresh. Failed reads retain the prior observation and its read_at as old evidence; null Node never becomes zero. Local direction cycles are not the global Client B ledger. The separate reset panel retains the original Task association and safe eight-field receipt, including committed-but-unavailable and unknown outcomes. Complete proves that execution only, not that every user is allowed or current usage remains zero. No automatic Task read, usage refresh, retry or Push occurs; unsaved A inputs survive these actions. Normal embedded Controller/SSH/CLI/Agent/Core acceptance and bounded component evidence are recorded in [the PM10 contract](../PM10/workers/node-a-traffic.md#pm独立验收与交付).
+
+## Existing Node metadata editing #2001
+
+The [independently verified task](workers/node-edit.md#pm-独立验收与交付) adds an explicit editor to the existing saved-Node management target. Opening reads the actual alias/host/SSH port/existing safe credential, and Save sends only changed snake_case fields to the original PATCH. No change sends no PATCH. Cancel clears local editing only; target/Refresh/API/unmount changes isolate late Save and credential results. Failures retain inputs and show code/request_id separately; an unknown response is not retried.
+
+Save consumes the original complete Go-cased persisted Node and rereads the real list/management target. API replacement clears old targets/credentials while the new list is pending or failed; late old reads cannot restore them. Only the current API supplies targets and safe credentials. Same-API refreshes preserve management inputs; Clone resets locally on API replacement, preserving the independent A/history page state. Same-target SSH/confirm/Bootstrap in progress blocks entering edit; editing blocks new same-target management. Connection fields rebuild the original ID/host/port/credential key and clear old SSH/challenge/installation inputs; accepted Task keeps its original Node/Task association. Alias-only keeps the connection key. Original provider/pool/trust behavior remains: host/port reset only confirmed/version, credential-only clears pool without changing host trust. Draft/identity/independent A-B/history/other Nodes stay separate; Save does not SSH/confirm/bootstrap/Compile/Push. Mock/unavailable update remains honestly unavailable. PM independently ran its different pre-dispatch literal with a fresh DB/key in the normal embedded SPA/Controller: Cancel/no-change, three actual Saves, exact presence/seven-field response, full 15-table/schema preservation and same-key new Controller/browser controls for all three Nodes passed. Public Nodes/NodeEdit/Clone/A/traffic/reset, TS and normalbuild passed. HTTP management fixtures cover interaction only; historical revision/applied/Task are preservation sentinels. Normal polling remains enabled; isolated invalid fixture keys do not imply production cannot write.
 
 ## Node onboarding
 
@@ -463,9 +470,7 @@ The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applie
 ## Tech debt (milestone scope)
 
 - Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
-- Node copy/detail and System kernel install/update, upgrade,
-  optimization, reboot/command actions remain product goals, not delivered by
-  the read-only Nodes/System subsets.
+- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above; full CRUD and same-ID credential content events remain separate goals.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push

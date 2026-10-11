@@ -118,7 +118,7 @@
 
 ## 当前状态
 
-已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id；[C03-F02](workers/C03-F02.md) 已在连接字段实际变化且保存成功后清理旧 pool connection。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
+已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id，并返回大写完整 persisted Node；[C03-F02](workers/C03-F02.md) 保原 Get→presence merge→Update→连接字段实际变化后 CloseConnection，close失败不回滚已保存值。host/port变更只在原repo事务将既有trust confirmed=false/version+1；credentialID-only清pool不改host trust，alias-only保持。[#2001正常已有Node editor](../PM16/workers/node-edit.md#pm-独立验收与交付)已由PM16接通并独立亲验消费该provider：只变化字段、真实列表/管理目标和同DB-key新进程控件回读、完整15表/schema保全。编辑与同目标管理互斥，API换源先取本源列表/安全凭据，连接资料变化清旧SSH/challenge/安装输入、旧Task保原关联；无新后端或保存自动运行。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
 
 [#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。凭据同ID内容更新的event-source、credential-to-node映射及C00-F08失效链仍未接通；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 

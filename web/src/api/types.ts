@@ -652,6 +652,7 @@ export interface ClientTrafficSave { saved: true; policy: ClientTrafficPolicy; s
 export interface CredentialView { id: string; name: string; type: 'password' | 'private_key'; updated_at: string }
 export interface CreateCredentialInput { name: string; type: 'password' | 'private_key'; username: string; secret: string }
 export interface CreateNodeInput { alias: string; host: string; port: number; credential: string }
+export interface NodeUpdatePatch { alias?: string; host?: string; ssh_port?: number; credential_id?: string }
 export interface CreatedNode { ID: string; Alias: string; Host: string; SSHPort: number; CredentialID: string; CreatedAt: string; UpdatedAt: string }
 export interface CloneNodeInput extends CreateNodeInput { api_address: string }
 export interface CloneNodeResult {

@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 正常 Nodes 已有 Node 元数据编辑 #2001
+
+PM16-2001 本人实读 clean `/work/xui/reference_projects/remnawave__backend` HEAD `b22970cc88481a7e278b5767721672a18f8b2ada`：`src/modules/nodes/nodes.service.ts` 完整 updateNode、`repositories/nodes.repository.ts` findByUUID/update、`dtos/update-node.dto.ts`，核三文件与本题 intake SHA256 同字节。不借 Supervisor 回执；Worker 同样本人实读，不能把本段当自己的阅读证明。
+
+采用明确已有对象与 presence 元数据更新，拒绝 trim/Profile 成员替换/流量字段/自动 startNode/cache/events。XUI 原 PATCH 只 alias/host/ssh_port/credential_id，返回完整大写 persisted Node；NodeUpdater Get/merge/Update 后按实际连接变化清 pool，repo 仅 host/port 变化改既有 trust confirmed/version。保存与配置运行分离，不复制外部代码或扩 provider。
+
+本人核真实 NodeUpdater/repository/handler/router/composition、Web ApiClient/NodeOnboarding 局部 busy、原 ID/host/port/credential 管理 key、NodeClone/useNodes/useAsync 刷新。按现管理目标最小接 editor，普通 UI 组织由 Worker 据实自主，冻结互斥/真实刷新/迟到隔离及旧 Task 原关联。不同新 literal/PM authored oracle 已预先固定；本人完整审 fixed diff/11 source/每个输入断言后，以 pm literal/fresh DB-key 亲跑正常嵌入 SPA，三真实 Save/15 表/schema保全/同 DB-key 新 Controller-browser控件回读通过。本人 API pending/failed 反例已亲证旧目标不可 Save，公共管理前提/旧 Task/Clone/A/traffic/reset 与 TS/normalbuild通过；来源/hash/fixture与历史哨兵限制见 [独立验收](workers/node-edit.md#pm-独立验收与交付)。旧 accepted 证据复用，不执行旧场景。
+
 ## 当前节点六普通出站显式本地删除 #1999
 
 PM16-1999本人实读 clean pinned `MHSanaei/3x-ui@2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab.tsx mutate/confirmDelete 与 reference-cleanup.ts planOutboundDeletion/applyOutboundDeletion/applyCleanup；`XTLS/Xray-core@5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 app/proxyman/outbound/outbound.go GetDefaultHandler/AddHandler。本人 hash/精确范围及原正常1946 build/seed/snapshot parent只读取证在 assigned `.local/outbound-delete-form/identity/source-baseline.json`，不借Supervisor回执或重跑accepted。
