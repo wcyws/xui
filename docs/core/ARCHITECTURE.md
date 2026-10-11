@@ -49,6 +49,8 @@ Browser
 - Push与Bootstrap使用同一Task registry/runner/Dispatcher。StartController先完成各自旧queued/running的unknown分类，再一次Start；原HTTP结束、取消排空任务后，解除本Controller实际凭据失效绑定，再关SSH，caller关DB；BuildController可能失败的步骤完成后才被动注册一次，不启动consumer。Bootstrap private plan不从持久payload重建或自动重派。
 - 初始管理安装输入由Controller固定 PUBLIC wcyws/xui-releases 可信发行与空typed BuildNodeIR→CompileNode产生；Node install adapter接唯一Compiled.JSON及同源canonical Agent API，调用官方checker与StartConfiguredCore。它不写业务Draft/A/B/Bundle/revision；fresh health/snapshot的managed只属于本次Task，缺source仍unavailable。源码仓库保持PRIVATE；发行仅公开manifest元数据与六资产，公共tag绑定metadata R，manifest声明私有源码H；resolver按R核metadata与已验digest的manifest字节一致并冻结H/R，不推私有Git对象。正式发布与现场验收见[PM03唯一任务](../pm/PM03/workers/bootstrap-managed-node.md)。
 
+- [PM02 #2009未使用Node受限删除](../pm/PM02/workers/unused-node-delete.md)当前接入正常Nodes→新bodyless exact-ID C02-F12→C03-F03→同DB C01-F09附属受限入口；一原tx核存在及Draft/Revision/Binding/trust/snapshot/A-policy/watermark/Task八表任意行无，才只删Node并回同ID单字段report，empty/disabled/zero/历史Task也409，missing404，SQL原500/cause/request_id。原genericDelete/schema/sharedSSH/polling/Task资源不改，root只同库注入、router52→53。局部exactNode/source双向实际settle互斥、失败原confirm显式恢复/unknown不重放、真实list与提交分列、迟到隔离和幸存Clone/Task原关联/独立A-history保留；无解绑/删凭据附属行/远端卸载/新pool失效或自动SSH-Compile-Push。完整级联仍后继；PM本人独立正常SPA-HTTP-SQLite与同key新Controller-browser验收通过，40结果/19完整快照/15非空表全schema及行列BLOB仅明确Node差量，true AFTER DELETE先写后ABORT零partial/原confirm恢复已核。实际source/外部预先输入/命令与限制取本题，旧accepted矩阵按未改provider复用。
+
 ## 代码组织原则
 
 ### 1. 共享内核保持很小

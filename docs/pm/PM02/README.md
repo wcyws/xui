@@ -1,5 +1,13 @@
 # PM02 — Node Inventory, Credentials & Repositories
 
+## 正常 Nodes 删除未投入使用的空 Node #2009
+
+[本能力 #2009](https://github.com/wcyws/xui/issues/2009)由唯一 integrating `PM02-2009` 负责，直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。正常 Nodes 明确核 exact ID/alias/host/port，最终确认后一次 bodyless DELETE；同 DB 原事务核存在及八表无任意附属行，才只删该 Node，并返回单字段同 ID 报告和真实列表。empty/disabled/zero/历史终态也占用409，缺失404，SQL/事务失败保原500/cause/request_id。
+
+PM同Role继任已绑定并精确归档前任，沿原授权独立完整审 fixed/provider/最新四份 source、外部派工前 input/expected/oracle。以原不同 literal `pm02-2009-personal-4b92d713`、新 DB/key/正常 binary 亲跑正常 embedded SPA→原 HTTP→真实 SQLite 通过：40项浏览器结果、19完整快照、15非空表/所有行列/BLOB/完整schema，真实误建/取消/精确单删、empty Draft和zero A占用拒绝、AFTER DELETE非FK先写后ABORT零partial及原确认显式恢复、同DB-key新Controller/browser幸存控件回读。12正常子命令与runner均exit0；原五Go/七Web成功日志按未变代码复用，原失败143单列。
+
+真实settle互斥/迟到隔离、失败保确认/unknown不重放、幸存Clone确认回执/Task原Node/独立A-history保全通过。31产品测试+task/全部13适用文档、七完整MD/48cells同 [唯一 PR2010](https://github.com/wcyws/xui/pull/2010)；完整输入/source/命令、原交接与证明限制取 [唯一任务](workers/unused-node-delete.md#pm-独立验收与收口)，精确Git/Issue/Worker accepted-archive及必要材料收口只取#2009和原消息箱。原generic Delete/schema/common/sharedSSH/polling保持，无级联/远端卸载/自动解绑或附属、credential删除；完整Node CRUD仍后继。
+
 - 建议波次：Wave 2
 - 范围规模：41 个 Function ID / 113 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -110,6 +118,7 @@
 
 ## 当前领域合同
 
+- [#2009未使用Node受限删除](workers/unused-node-delete.md#pm-独立验收与收口)已接通C29-F02→C02-F12→C03-F03→同库C01-F09 DeleteUnused：原事务核存在和八类任意附属行为空才删一Node。PM独立正常SPA/HTTP/SQLite、true AFTER DELETE先写后ABORT零partial/原确认恢复及同DB-key新Controller-browser亲验通过，40结果/19完整快照/全15非空表schema与行列BLOB仅明确Node差量；generic Delete/schema/sharedSSH保持。
 - [#1995 新NodeClone](../PM15/workers/node-clone.md)由 integrating PM15-1995 接通并独立验收：C03-F09在caller tx核source Node，通过原C03-F01/NodeCreator与窄CreateTx生成全新ID/本次时间；alias/host/port/已有credential全取明确请求，GetTx/CreateTx复用原验证/SQL/error。Node记录不继承source endpoint/credential/trust/资源/计数，完整Document及可选源A由F05同一tx编排；原standalone Create/Get保持，无自动SSH/Bootstrap。Tx入口已随真实consumer实现，PM独立原Nodes/Save-Clients/新Controller-browser Compile及新Node写后真实SQL全15表/schema零partial/retry通过；完整证明/产品与Role收口取原Issue #1995/PR #1996。
 - 中心持久化 Node 与 Credential，向 PM03提供精确 endpoint、CredentialRef 与内存 AuthMaterial；不承载配置草稿、用户额度或用量账本。
 - 同ID凭据认证变化按 [#2003唯一合同](workers/credential-invalidation.md#唯一结果与行为合同)：成功提交后 PM02来源以原context一次NodeRepo.List精确CredentialID映射，PM00 C00-F08本Controller绑定逐Node调用原PM03 CloseConnection；后续正常consumer读新持久认证。name-only/保存失败不失效，已提交映射/close失败保saved view与安全cause诊断；不能把Close leaf或SSHTest成功当整条证明。
@@ -121,7 +130,7 @@
 
 ## 当前状态
 
-已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id，并返回大写完整 persisted Node；[C03-F02](workers/C03-F02.md) 保原 Get→presence merge→Update→连接字段实际变化后 CloseConnection，close失败不回滚已保存值。host/port变更只在原repo事务将既有trust confirmed=false/version+1；credentialID-only清pool不改host trust，alias-only保持。[#2001正常已有Node editor](../PM16/workers/node-edit.md#pm-独立验收与交付)已由PM16接通并独立亲验消费该provider：只变化字段、真实列表/管理目标和同DB-key新进程控件回读、完整15表/schema保全。编辑与同目标管理互斥，API换源先取本源列表/安全凭据，连接资料变化清旧SSH/challenge/安装输入、旧Task保原关联；无新后端或保存自动运行。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
+已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md)、[#2009受限Delete](workers/unused-node-delete.md#pm-独立验收与收口) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id，并返回大写完整 persisted Node；[C03-F02](workers/C03-F02.md) 保原 Get→presence merge→Update→连接字段实际变化后 CloseConnection，close失败不回滚已保存值。host/port变更只在原repo事务将既有trust confirmed=false/version+1；credentialID-only清pool不改host trust，alias-only保持。[#2001正常已有Node editor](../PM16/workers/node-edit.md#pm-独立验收与交付)已由PM16接通并独立亲验消费该provider：只变化字段、真实列表/管理目标和同DB-key新进程控件回读、完整15表/schema保全。编辑与同目标管理互斥，API换源先取本源列表/安全凭据，连接资料变化清旧SSH/challenge/安装输入、旧Task保原关联；无新后端或保存自动运行。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
 
 [#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。同ID认证保存后的来源/精确Node映射/C00-F08失效由独立 [#2003](workers/credential-invalidation.md)实现和证明，不能借用1817显式SSHTest的主动Close当本题缓存失效证据；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 

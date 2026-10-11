@@ -825,3 +825,4 @@ export interface TemplateDeleteReport { template_id: string }
 
 /** Original single-credential committed DELETE report. */
 export interface CredentialDeleteReport { id: string }
+export interface NodeDeleteReport { id: string }

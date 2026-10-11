@@ -23,26 +23,32 @@ function Directions({ title, rows }: { title: string; rows: DirectionalTraffic[]
     </table>}
   </>;
 }
-export function NodeTrafficPanel({ nodeId }: { nodeId: string }) {
+export function NodeTrafficPanel({ nodeId, blocked = false, onPendingChange }: { nodeId: string; blocked?: boolean; onPendingChange?: (id: string, pending: boolean) => void }) {
   const api = useApiClient();
   const [observation, setObservation] = useState<NodeTraffic | null>(null);
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const request = useRef(0);
+  const inFlight = useRef<{ api: typeof api; nodeId: string; token: number }[]>([]);
+  const busy = inFlight.current.some(r => r.api === api && r.nodeId === nodeId);
   async function reload() {
+    if (blocked || inFlight.current.some(r => r.api === api && r.nodeId === nodeId)) return;
     const token = ++request.current;
     setLoading(true); setCurrent(false); setError(null);
+    inFlight.current.push({ api, nodeId, token }); onPendingChange?.(nodeId, true);
     const response = await api.getNodeTraffic(nodeId);
+    inFlight.current = inFlight.current.filter(r => r.token !== token); onPendingChange?.(nodeId, false);
     if (token !== request.current) return;
     if (response.ok) { setObservation(response.value); setCurrent(true); }
     else setError(response.error);
     setLoading(false);
   }
   useEffect(() => { setObservation(null); void reload(); return () => { request.current++; }; }, [api, nodeId]);
+  useEffect(() => { if (blocked) { request.current++; setLoading(false); setCurrent(false); } }, [blocked]);
   return <section className="panel" aria-label="Node 持久用量">
     <div className="draft-actions"><h2>Node 持久用量 · {nodeId}</h2>
-      <button type="button" disabled={loading} onClick={reload}>{observation ? '刷新用量' : '读取节点用量'}</button></div>
+      <button type="button" disabled={blocked || loading || busy} onClick={reload}>{observation ? '刷新用量' : '读取节点用量'}</button></div>
     <p>已持久记录；采集完整性和新鲜度未证明</p>
     <p className="muted">精确 bytes 为权威，易读值按 1024 换算。A 本周期按节点当时有效模式提交，不按中心当前模式重算。</p>
     {loading ? <Spinner label="正在读取节点用量…" /> : null}

@@ -22,7 +22,7 @@ try {
     if (defer) { defer = false; return new Promise((resolve) => { finish = () => resolve(response()); }); }
     return response();
   };
-  const tree = (id) => React.createElement(ApiProvider, { client: restApiClient }, React.createElement(NodeResetPanel, { nodeId: id }));
+  const tree = (id, blocked = false) => React.createElement(ApiProvider, { client: restApiClient }, React.createElement(NodeResetPanel, { nodeId: id, blocked }));
   const text = (v) => typeof v === 'string' ? v : Array.isArray(v) ? v.map(text).join('') : v?.children ? text(v.children) : '';
   const markup = () => text(renderer.toJSON());
   const button = (label) => renderer.root.findAllByType('button').find((b) => text(b.props.children) === label);
@@ -50,6 +50,13 @@ try {
   value = task('other', 'task / 1'); await click('读取重置 Task');
   assert.match(markup(), /Task 关联失配/); assert.match(markup(), /原目标：node \/ 1/);
   assert.equal(calls.filter(([, o]) => o.method === 'POST').length, 3, 'only explicit reset; no mutation from Task/target changes');
+  value = task('node / 1'); value.phase = 'independent-task-read'; defer = true;
+  await act(async () => { void button('读取重置 Task').props.onClick(); });
+  await act(async () => renderer.update(tree('second', true)));
+  await act(async () => finish());
+  assert.match(markup(), /independent-task-read/, 'blocking a Node action must not invalidate an independent original Task GET');
+  assert.equal(button('重置此 Node A 本周期').props.disabled, true);
+  assert.equal(button('读取重置 Task').props.disabled, false);
   console.log('NodeResetPanel PASS: explicit acceptance/read, commit with execution failure, exact original Task association and late target; REST fixtures only');
 } finally {
   globalThis.fetch = originalFetch;

@@ -63,6 +63,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `deleteCredential` / single safe credential final confirmation (#2007) | Original bodyless `DELETE /api/v1/credentials/{encodeURIComponent(exactID)}`; path is the only target, no query | Original same-ID `DeleteReport{id}`; real list and this page's create/NodeEdit/Clone safe selectors reread. Real reference/SQL failures retain original HTTP500 `INTERNAL_ERROR`, generic message and request_id |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
 | `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
+| `deleteNode` / unused Node (#2009 independently verified) | Bodyless, queryless `DELETE /api/v1/nodes/{encodeURIComponent(exactID)}` after one final confirmation | Same-ID single-field report only after the original DB transaction checks all eight dependent tables; 409 occupied, 404 missing, safe 500 error |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
 | `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
 | `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
@@ -134,6 +135,51 @@ Client deletion confirms the currently loaded identity using ID/name/email and e
 ## Node A observation and manual reset
 
 Nodes reads persisted counters on selection and explicit refresh. Failed reads retain the prior observation and its read_at as old evidence; null Node never becomes zero. Local direction cycles are not the global Client B ledger. The separate reset panel retains the original Task association and safe eight-field receipt, including committed-but-unavailable and unknown outcomes. Complete proves that execution only, not that every user is allowed or current usage remains zero. No automatic Task read, usage refresh, retry or Push occurs; unsaved A inputs survive these actions. Normal embedded Controller/SSH/CLI/Agent/Core acceptance and bounded component evidence are recorded in [the PM10 contract](../PM10/workers/node-a-traffic.md#pm独立验收与交付).
+
+## Unused Node deletion #2009
+
+The [PM02 integration task](../PM02/workers/unused-node-delete.md) freezes one result for
+the normal Nodes page and the new backend route. The user selects a persisted Node
+from the current source's successful seven-field list and finally confirms its exact
+ID, alias, host and SSH port. One bodyless, queryless DELETE uses that encoded ID.
+The same DB's original transaction checks existence and any row in Draft, Revision,
+Binding, trust, snapshot, A-policy, contribution watermark or Task before deleting
+only the Node row. Empty, disabled, zero and terminal historical rows also return
+409 CONFLICT; missing returns 404 and SQL/transaction errors retain the original
+500 INTERNAL_ERROR, cause and request_id. The original general Delete and schema stay.
+Complete used-Node cascade and remote uninstall remain successor work.
+
+The committed single-field same-ID report and real list refresh failure are separate.
+Pending or failed current-source lists cannot supply old candidates for new Node
+actions. Only deleted management/edit/Clone-source/A/traffic targets become invalid;
+surviving inputs, explicit Clone confirmation/receipt/error, accepted Task's original
+Node and independent A/history remain. Failure keeps the original confirmation for
+explicit recovery. Unknown may have committed and never replays automatically; an
+explicit reread is read-only. Exact Node/source exclusion covers edit Save, management
+test/confirm/Bootstrap, Clone source read/save and A/traffic/reset until actual request
+settlement in both directions. Cancel, refresh, hidden/reopened confirmation, target
+changes, API A-to-B-to-A and unmount isolate late results without releasing a pending
+request's lock. Existing local props/state/request tokens provide this behavior.
+
+The same-role successor PM independently reviewed the fixed diff, real providers and
+consumers, all four runtime sources and pre-authored external input/expected/oracle.
+The PM ran the normal embedded SPA/HTTP/SQLite with a different original literal and
+fresh DB/key/binary: real mistaken empty Node creation, Cancel with zero DELETEs,
+exact single deletion, empty Draft and zero A-policy refusals, a true AFTER DELETE
+non-FK write followed by ABORT with zero partial state, explicit recovery in the same
+confirmation, and a new Controller/browser reading the same DB/key. All 40 browser
+results and 19 complete snapshots passed. Every row/column/BLOB and the full schema
+of fifteen nonempty tables were compared, allowing only the specified Node Create/
+Delete deltas and explicit trigger installation/removal. Startup/shutdown spans
+passed; 11 normal polling diagnostics and independently observed zero other-table
+writes are separate. The runner and all 12 normal subprocess commands exited zero.
+The five Go and seven Web checks reuse personally reviewed successful logs for
+unchanged product bytes; the original matrix exit143 remains a separate failure.
+Backend guards cover all eight actual tables individually; browser occupation is
+representative. Component/history sentinels do not establish new SSH/Core/cache
+behavior. No automatic unbinding, credential/dependent deletion, new pool invalidation,
+SSH, Bootstrap, Compile or Push occurs. Exact commands, hashes and limitations are in
+the [PM acceptance record](../PM02/workers/unused-node-delete.md#pm-独立验收与收口).
 
 ## Existing Node metadata editing #2001
 

@@ -190,8 +190,10 @@ try {
   await change('编辑 Node 名称', 'late save');
   await act(async () => { button('保存 Node 修改').props.onClick(); });
   await click('刷新 Node 列表');
-  assert.equal(renderer.root.findAllByProps({ 'aria-label': '编辑已有 Node' }).length, 0);
-  await click('编辑此 Node'); await change('编辑 Node 名称', 'new edit');
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': '编辑已有 Node' }).length, 1);
+  assert.equal(control('编辑 Node 名称').props.value, 'late save');
+  assert.equal(button('保存 Node 修改').props.disabled, true);
+  await change('编辑 Node 名称', 'new edit');
   await act(async () => finishSave(response({ ID: first.id, Alias: 'late save', Host: 'old', SSHPort: 22, CredentialID: credential.id, CreatedAt: timestamp, UpdatedAt: timestamp })));
   assert.equal(control('编辑 Node 名称').props.value, 'new edit');
   assert.doesNotMatch(markup(), /管理目标：.*late save/);
@@ -208,7 +210,7 @@ try {
   await change('Clone Core APIAddress', '127.0.0.1:9000');
   assert.equal(button('克隆新节点').props.disabled, false);
   delayedList = true; await click('刷新 Node 列表');
-  assert.equal(button('编辑此 Node').props.disabled, false); // same API keeps management
+  assert.equal(button('编辑此 Node').props.disabled, true); // pending list preserves inputs but cannot supply actions
   assert.equal(control('Core API 地址').props.value, 'old-api-input');
   let finishBList;
   const bCredentialReads = [];
@@ -272,6 +274,7 @@ try {
   assert.equal(control('Core API 地址').props.value, '');
   assert.match(markup(), /task\/exact|原目标/);
 
+  await act(async () => finishBList({ ok: true, value: [{ ...bNode, alias: 'saved to B' }] }));
   await click('测试 SSH（fresh）'); assert.match(markup(), /SSH 测试完成/);
   await change('Node release', 'v0.1.3'); await change('Core type', 'xray');
   await change('Core version', '26.7.28'); await change('Core API 地址', 'b-api-input');
