@@ -7,7 +7,9 @@ import { CredentialEdit } from './CredentialEdit';
 import { NodeEdit } from './NodeEdit';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
 
-export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged }: {
+export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true, deletingNodes = [], editingNodes = [], managementNodes = [], onNodePendingChange, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged }: {
+  nodesReady?: boolean; deletingNodes?: string[]; editingNodes?: string[]; managementNodes?: string[];
+  onNodePendingChange?: (id: string, pending: boolean, kind: string) => void;
   credentialRefreshKey?: number; deletingCredentials?: string[]; savingCredentials?: string[];
   onDeleteTargetChange?: (id: string | null) => void; onDeletePendingChange?: (id: string, pending: boolean) => void;
   onSavePendingChange?: (id: string, pending: boolean) => void; onCredentialsChanged?: () => void; nodes: NodeSummary[]; onCreated: () => void; onUpdated?: (node: CreatedNode) => void; refreshKey?: number }) {
@@ -34,7 +36,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0, cr
   if (currentSource.current !== client) { currentSource.current = client; sourceGeneration.current++; }
   const sourceToken = sourceGeneration.current;
   const [managementBusy, setManagementBusy] = useState(false);
-  useEffect(() => { setEditing(false); }, [client, refreshKey]);
+  useEffect(() => { setEditing(false); }, [client]);
   useEffect(() => { setSelected(''); setManagementBusy(false); setInstalling(false); }, [client]);
   const [acceptedTask, setAcceptedTask] = useState<TaskRecord | null>(null);
   const [installing, setInstalling] = useState(false);
@@ -72,7 +74,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0, cr
   const createCredential = async () => {
     setBusy(true); setError(null); setMessage('');
     const result = await client.createCredential(input);
-    if (!active.current) return;
+    if (!active.current || currentSource.current !== client || sourceGeneration.current !== sourceToken) return;
     setBusy(false);
     if (!result.ok) { setError(result.error); return; }
     setCredentials((old) => [...old, result.value]); setCredential(result.value.id);
@@ -85,7 +87,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0, cr
     setBusy(true); setError(null); setMessage('');
     const result = await client.createNode({ alias, host, port: Number(port), credential });
     onSavePendingChange?.(savedCredentialID, false);
-    if (!active.current) return;
+    if (!active.current || currentSource.current !== client || sourceGeneration.current !== sourceToken) return;
     setBusy(false);
     if (!result.ok) { setError(result.error); return; }
     setSelected(result.value.ID); setMessage(`Node 已持久保存：${result.value.ID}。请显式测试 SSH。`); onCreated();
@@ -156,18 +158,18 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0, cr
       <button disabled={busy || loadingCredentials || !!credentialError || (!selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || editingCredential?.id === credential) || !alias || !host || !port} onClick={createNode}>创建 Node</button>
       <p>保存后使用持久地址执行管理动作；修改这些创建输入不会修改已有 Node。</p>
     </fieldset>
-    <label>管理已有 Node <select aria-label="管理已有 Node" disabled={busy || installing} value={selected} onChange={(e) => { setEditing(false); setEditingCredential(null); setManagementBusy(false); setSelected(e.target.value); }}>
+    <label>管理已有 Node <select aria-label="管理已有 Node" disabled={!nodesReady || busy || installing} value={selected} onChange={(e) => { setEditing(false); setEditingCredential(null); setManagementBusy(false); setSelected(e.target.value); }}>
       <option value="">请选择 Node</option>
-      {nodes.map((n) => <option key={n.id} value={n.id}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
+      {nodes.map((n) => <option key={n.id} value={n.id} disabled={deletingNodes.includes(n.id)}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
     </select></label>
-    {node ? <button disabled={busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => setEditing(true)}>编辑此 Node</button> : null}
-    {node && editing ? <NodeEdit key={JSON.stringify([node.id, refreshKey])} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`Node 已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
-    {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} authRevision={authRevision} editing={editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
+    {node ? <button disabled={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !editingNodes.includes(node.id) && !managementNodes.includes(node.id)) setEditing(true); }}>编辑此 Node</button> : null}
+    {node && editing ? <NodeEdit key={node.id} refreshKey={refreshKey} blocked={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'edit')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`Node 已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
+    {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
     {acceptedTask ? <BootstrapTaskReceipt key={`${selected}/${receiptRevision}/${acceptedTask.id}`} accepted={acceptedTask} /> : null}
   </section>;
 }
 
-function PersistedNodeManagement({ node, authRevision, editing, onBusyChange, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; authRevision: number; editing: boolean; onBusyChange: (busy: boolean) => void; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
+function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNodePendingChange, onBusyChange, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; authRevision: number; refreshKey: number; editing: boolean; onNodePendingChange: (id: string, pending: boolean) => void; onBusyChange: (busy: boolean) => void; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
   const client = useApiClient();
   const request = useRef(0);
   useEffect(() => {
@@ -175,6 +177,7 @@ function PersistedNodeManagement({ node, authRevision, editing, onBusyChange, on
     setRelease(''); setCore(''); setVersion(''); setAPI('');
     return () => { request.current++; };
   }, [client, authRevision]);
+  useEffect(() => { request.current++; setBusy(false); onBusyChange(false); }, [refreshKey]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [test, setTest] = useState<SSHTestResult | null>(null);
@@ -185,9 +188,11 @@ function PersistedNodeManagement({ node, authRevision, editing, onBusyChange, on
   const [version, setVersion] = useState('');
   const [api, setAPI] = useState('');
   const testSSH = async () => {
+    if (busy || editing) return;
     const token = ++request.current;
-    setBusy(true); onBusyChange(true); setTest(null); setChallenge(null); setError(null); setMessage('');
+    setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setTest(null); setChallenge(null); setError(null); setMessage('');
     const result = await client.testNodeSSH(node.id);
+    onNodePendingChange(node.id, false);
     if (token !== request.current) return;
     setBusy(false); onBusyChange(false);
     if (result.ok) { setTest(result.value); setMessage('SSH 测试完成。'); }
@@ -195,20 +200,23 @@ function PersistedNodeManagement({ node, authRevision, editing, onBusyChange, on
   };
   const confirm = async () => {
     const token = ++request.current;
-    if (!challenge) return;
-    setBusy(true); onBusyChange(true); setError(null); setMessage('');
+    if (!challenge || busy || editing) return;
+    setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setError(null); setMessage('');
     const result = await client.confirmHostKey(node.id, { expected_version: challenge.trusted.version, ...challenge.observed });
+    onNodePendingChange(node.id, false);
     if (token !== request.current) return;
     setBusy(false); onBusyChange(false); setChallenge(null); setTest(null);
     if (result.ok) setMessage('信任已保存，请再次测试 SSH');
     else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
   };
   const bootstrap = async () => {
+    if (busy || editing) return;
     const token = ++request.current;
-    setBusy(true); onBusyChange(true); setError(null); setMessage(''); onBootstrapStart();
+    setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setError(null); setMessage(''); onBootstrapStart();
     const result = await client.bootstrapNode(node.id, { node_release: release, core: { type: 'xray', version, api_address: api } });
+    onNodePendingChange(node.id, false);
+    onBootstrapEnd(token === request.current && result.ok ? result.value : null);
     if (token !== request.current) return;
-    onBootstrapEnd(result.ok ? result.value : null);
     setBusy(false); onBusyChange(false);
     if (result.ok) { setMessage('Bootstrap 已接受，尚未确认管理安装完成。'); }
     else setError(result.error);

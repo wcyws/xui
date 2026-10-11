@@ -3,7 +3,8 @@ import { useApiClient } from '../../api';
 import type { ApiError, CreatedNode, CredentialView, NodeSummary, NodeUpdatePatch } from '../../api';
 import { ErrorBlock } from '../../components';
 
-export function NodeEdit({ node, onSaved, onCancel, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onSavePendingChange }: {
+export function NodeEdit({ node, onSaved, onCancel, refreshKey = 0, blocked = false, onNodePendingChange, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onSavePendingChange }: {
+  refreshKey?: number; blocked?: boolean; onNodePendingChange?: (id: string, pending: boolean) => void;
   credentialRefreshKey?: number; deletingCredentials?: string[]; savingCredentials?: string[]; onSavePendingChange?: (id: string, pending: boolean) => void;
   node: NodeSummary; onSaved: (node: CreatedNode) => void; onCancel: () => void;
 }) {
@@ -25,7 +26,8 @@ export function NodeEdit({ node, onSaved, onCancel, credentialRefreshKey = 0, de
     setAlias(node.alias); setHost(node.host); setPort(String(node.sshPort)); setCredential(node.credentialId);
     setPending(false); setError(null); setCredentials([]); setCredentialError(null); setLoading(true);
     return () => { request.current++; };
-  }, [client, node]);
+  }, [client, node.id, node.alias, node.host, node.sshPort, node.credentialId]);
+  useEffect(() => { request.current++; setPending(false); return () => { request.current++; }; }, [client, node, refreshKey]);
   useEffect(() => {
     request.current++;
     const token = ++credentialRequest.current;
@@ -40,7 +42,7 @@ export function NodeEdit({ node, onSaved, onCancel, credentialRefreshKey = 0, de
       } else setCredentialError(result.error);
     });
     return () => { credentialRequest.current++; };
-  }, [client, node, credentialRefreshKey]);
+  }, [client, node.id, credentialRefreshKey]);
   const patch: NodeUpdatePatch = {};
   if (alias !== node.alias) patch.alias = alias;
   if (host !== node.host) patch.host = host;
@@ -49,14 +51,16 @@ export function NodeEdit({ node, onSaved, onCancel, credentialRefreshKey = 0, de
   const changed = Object.keys(patch).length > 0;
   const valid = !!alias && !!host && !!credential && !!port && Number.isInteger(Number(port)) && Number(port) >= 1 && Number(port) <= 65535;
   async function save() {
-    if (!changed || !valid || pending || saving.current || loading || credentialError || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)) return;
+    if (blocked || !changed || !valid || pending || saving.current || loading || credentialError || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)) return;
     const token = ++request.current;
     saving.current = true;
     const savedCredentialID = credential;
     onSavePendingChange?.(savedCredentialID, true);
+    onNodePendingChange?.(node.id, true);
     setPending(true); setError(null);
     const result = await client.updateNode(node.id, patch);
     saving.current = false; onSavePendingChange?.(savedCredentialID, false);
+    onNodePendingChange?.(node.id, false);
     if (token !== request.current) return;
     setPending(false);
     if (!result.ok) { setError(result.error); return; }
@@ -76,7 +80,7 @@ export function NodeEdit({ node, onSaved, onCancel, credentialRefreshKey = 0, de
         <option value="">请选择已有凭据</option>
         {credentials.map(c => <option key={c.id} value={c.id} disabled={deletingCredentials.includes(c.id)}>{c.name} · {c.type} · {c.id}</option>)}
       </select></label>
-      <button disabled={pending || saving.current || loading || !!credentialError || !valid || !changed || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)} onClick={save}>保存 Node 修改</button>
+      <button disabled={blocked || pending || saving.current || loading || !!credentialError || !valid || !changed || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)} onClick={save}>保存 Node 修改</button>
     </fieldset>
     {pending ? <p role="status">正在保存 Node…</p> : null}
     <button onClick={() => { request.current++; credentialRequest.current++; onCancel(); }}>取消 Node 编辑</button>

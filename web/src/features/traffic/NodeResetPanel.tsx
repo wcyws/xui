@@ -2,21 +2,26 @@ import { useEffect, useRef, useState } from 'react';
 import { useApiClient, nodeResetResult, type ApiError, type TaskRecord } from '../../api';
 import { ErrorBlock, Spinner } from '../../components';
 
-export function NodeResetPanel({ nodeId }: { nodeId: string }) {
+export function NodeResetPanel({ nodeId, blocked = false, onPendingChange }: { nodeId: string; blocked?: boolean; onPendingChange?: (id: string, pending: boolean) => void }) {
   const api = useApiClient();
   const [task, setTask] = useState<TaskRecord | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [unknown, setUnknown] = useState(false);
   const request = useRef(0);
+  const resetting = useRef(false);
   useEffect(() => {
     setPending(false); setError(null); setUnknown(false);
     return () => { request.current++; };
   }, [api, nodeId]);
+  useEffect(() => { if (blocked) { request.current++; setPending(false); } }, [blocked]);
   async function reset() {
+    if (blocked || resetting.current || pending) return;
     const token = ++request.current;
     setPending(true); setError(null); setUnknown(false);
+    resetting.current = true; onPendingChange?.(nodeId, true);
     const response = await api.resetNodeTraffic(nodeId);
+    resetting.current = false; onPendingChange?.(nodeId, false);
     if (token !== request.current) return;
     if (response.ok) setTask(response.value);
     else { setError(response.error); setUnknown(response.error.cause === 'unreachable' || response.error.cause === 'invalid_response'); }
@@ -37,7 +42,7 @@ export function NodeResetPanel({ nodeId }: { nodeId: string }) {
   return <section className="panel" aria-label="Node A 周期重置">
     <h2>Node A 周期重置 · {nodeId}</h2>
     <p>只清此 Node A 已持久的本周期；历史和用户 B 保留，其他限制仍有效。</p>
-    <button type="button" disabled={pending} onClick={reset}>重置此 Node A 本周期</button>
+    <button type="button" disabled={blocked || pending || resetting.current} onClick={reset}>重置此 Node A 本周期</button>
     {pending ? <Spinner label="正在处理请求…" /> : null}
     {error ? <ErrorBlock error={error} title="重置请求或 Task 读取失败" /> : null}
     {unknown ? <p role="status">本次接受与提交结果未知；不会自动重发。刷新用量只能读取现值，不能证明本次提交。</p> : null}

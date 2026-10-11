@@ -15,7 +15,7 @@ import { unavailableApiClient } from './unavailableApiClient';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
@@ -494,6 +494,10 @@ class RestApiClient implements ApiClient {
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}`, 'PATCH',
       (value): value is CreatedNode => isCreatedNode(value) && value.ID === nodeId, patch);
+  }
+  deleteNode(nodeId: string): Promise<Result<NodeDeleteReport>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}`, 'DELETE',
+      (value): value is NodeDeleteReport => isObject(value) && Object.keys(value).length === 1 && value.id === nodeId);
   }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/test-ssh`, 'POST', isSSHTestResult); }
