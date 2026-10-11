@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApiClient, sshTrustChallenge } from '../../api';
-import type { ApiError, CredentialView, CreateCredentialInput, NodeSummary, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import type { ApiError, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
 import { ErrorBlock } from '../../components';
+import { NodeEdit } from './NodeEdit';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
 
-export function NodeOnboarding({ nodes, onCreated }: { nodes: NodeSummary[]; onCreated: () => void }) {
+export function NodeOnboarding({ nodes, onCreated, onUpdated, refreshKey = 0 }: { nodes: NodeSummary[]; onCreated: () => void; onUpdated?: (node: CreatedNode) => void; refreshKey?: number }) {
   const client = useApiClient();
   const [credentials, setCredentials] = useState<CredentialView[]>([]);
   const [loadingCredentials, setLoadingCredentials] = useState(true);
@@ -14,6 +15,10 @@ export function NodeOnboarding({ nodes, onCreated }: { nodes: NodeSummary[]; onC
   const [host, setHost] = useState('');
   const [port, setPort] = useState('22');
   const [selected, setSelected] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [managementBusy, setManagementBusy] = useState(false);
+  useEffect(() => { setEditing(false); }, [client, refreshKey]);
+  useEffect(() => { setManagementBusy(false); setInstalling(false); }, [client]);
   const [acceptedTask, setAcceptedTask] = useState<TaskRecord | null>(null);
   const [installing, setInstalling] = useState(false);
   const [receiptRevision, setReceiptRevision] = useState(0);
@@ -78,19 +83,24 @@ export function NodeOnboarding({ nodes, onCreated }: { nodes: NodeSummary[]; onC
       <button disabled={busy || !alias || !host || !credential || !port} onClick={createNode}>创建 Node</button>
       <p>保存后使用持久地址执行管理动作；修改这些创建输入不会修改已有 Node。</p>
     </fieldset>
-    <label>管理已有 Node <select aria-label="管理已有 Node" disabled={busy || installing} value={selected} onChange={(e) => setSelected(e.target.value)}>
+    <label>管理已有 Node <select aria-label="管理已有 Node" disabled={busy || installing} value={selected} onChange={(e) => { setEditing(false); setManagementBusy(false); setSelected(e.target.value); }}>
       <option value="">请选择 Node</option>
       {nodes.map((n) => <option key={n.id} value={n.id}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
     </select></label>
-    {node ? <PersistedNodeManagement key={`${node.id}/${node.host}/${node.sshPort}/${node.credentialId}`} node={node} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
+    {node ? <button disabled={busy || installing || managementBusy || editing} onClick={() => setEditing(true)}>编辑此 Node</button> : null}
+    {node && editing ? <NodeEdit key={JSON.stringify([node.id, refreshKey])} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`Node 已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
+    {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} editing={editing} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
     {acceptedTask ? <BootstrapTaskReceipt key={`${selected}/${receiptRevision}/${acceptedTask.id}`} accepted={acceptedTask} /> : null}
   </section>;
 }
 
-function PersistedNodeManagement({ node, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
+function PersistedNodeManagement({ node, editing, onBusyChange, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; editing: boolean; onBusyChange: (busy: boolean) => void; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
   const client = useApiClient();
-  const active = useRef(true);
-  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+  const request = useRef(0);
+  useEffect(() => {
+    request.current++; setBusy(false); onBusyChange(false); setTest(null); setChallenge(null); setError(null); setMessage('');
+    return () => { request.current++; };
+  }, [client]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [test, setTest] = useState<SSHTestResult | null>(null);
@@ -101,28 +111,31 @@ function PersistedNodeManagement({ node, onEdit, onBootstrapStart, onBootstrapEn
   const [version, setVersion] = useState('');
   const [api, setAPI] = useState('');
   const testSSH = async () => {
-    setBusy(true); setTest(null); setChallenge(null); setError(null); setMessage('');
+    const token = ++request.current;
+    setBusy(true); onBusyChange(true); setTest(null); setChallenge(null); setError(null); setMessage('');
     const result = await client.testNodeSSH(node.id);
-    if (!active.current) return;
-    setBusy(false);
+    if (token !== request.current) return;
+    setBusy(false); onBusyChange(false);
     if (result.ok) { setTest(result.value); setMessage('SSH 测试完成。'); }
     else { setError(result.error); setChallenge(sshTrustChallenge(result.error, node.id)); }
   };
   const confirm = async () => {
+    const token = ++request.current;
     if (!challenge) return;
-    setBusy(true); setError(null); setMessage('');
+    setBusy(true); onBusyChange(true); setError(null); setMessage('');
     const result = await client.confirmHostKey(node.id, { expected_version: challenge.trusted.version, ...challenge.observed });
-    if (!active.current) return;
-    setBusy(false); setChallenge(null); setTest(null);
+    if (token !== request.current) return;
+    setBusy(false); onBusyChange(false); setChallenge(null); setTest(null);
     if (result.ok) setMessage('信任已保存，请再次测试 SSH');
     else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
   };
   const bootstrap = async () => {
-    setBusy(true); setError(null); setMessage(''); onBootstrapStart();
+    const token = ++request.current;
+    setBusy(true); onBusyChange(true); setError(null); setMessage(''); onBootstrapStart();
     const result = await client.bootstrapNode(node.id, { node_release: release, core: { type: 'xray', version, api_address: api } });
+    if (token !== request.current) return;
     onBootstrapEnd(result.ok ? result.value : null);
-    if (!active.current) return;
-    setBusy(false);
+    setBusy(false); onBusyChange(false);
     if (result.ok) { setMessage('Bootstrap 已接受，尚未确认管理安装完成。'); }
     else setError(result.error);
   };
@@ -132,17 +145,17 @@ function PersistedNodeManagement({ node, onEdit, onBootstrapStart, onBootstrapEn
     {busy ? <p role="status">请求处理中…</p> : null}
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
-    <button disabled={busy} onClick={testSSH}>测试 SSH（fresh）</button>
+    <button disabled={busy || editing} onClick={testSSH}>测试 SSH（fresh）</button>
     {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
-    {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
-    <fieldset disabled={busy}>
+    {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
+    <fieldset disabled={busy || editing}>
       <legend>3. 管理基础安装</legend>
       <p>只安装 Node 管理基础；业务配置仍需另行保存与 Push。未知已有安装继续拒绝覆盖。</p>
       <label>Node release <select aria-label="Node release" value={release} onChange={(e) => { setRelease(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="v0.1.3">v0.1.3</option></select></label>
       <label>Core type <select aria-label="Core type" value={core} onChange={(e) => { setCore(e.target.value); onEdit(); }}><option value="">请选择 Core</option><option value="xray">xray</option></select></label>
       <label>Core version <select aria-label="Core version" value={version} onChange={(e) => { setVersion(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="26.7.28">26.7.28</option></select></label>
       <label>Core API 地址 <input aria-label="Core API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
-      <button disabled={busy || !test?.command || !test.auth || !release || !core || !version || !api} onClick={bootstrap}>开始 Bootstrap</button>
+      <button disabled={busy || editing || !test?.command || !test.auth || !release || !core || !version || !api} onClick={bootstrap}>开始 Bootstrap</button>
     </fieldset>
 
   </section>;
