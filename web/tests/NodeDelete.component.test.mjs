@@ -104,5 +104,180 @@ try {
   assert.equal(renderer.root.findByProps({ 'aria-label': 'A quota bytes' }).props.value, '8123');
   assert.equal(exactButton('删除 Node · ' + survivor.id).props.disabled, true);
   assert.deepEqual(pageCalls.filter(c => c[0] === 'delete'), [['delete', target.id], ['delete', target.id]]);
+  await act(async () => renderer.unmount());
+  pageNodes = [target, survivor]; failList = false;
+  pageApi.resetNodeTraffic = async id => ({ ok: true, value: { id: 'original-reset-task', kind: 'node.traffic.reset', node_id: id, status: 'queued', phase: 'queued', progress: 0, created_at: time, updated_at: time, payload: { node_id: id, outcome: 'queued', received: null } } });
+  pageApi.getTaskRecord = async id => ({ ok: true, value: { id, kind: 'node.traffic.reset', node_id: target.id, status: 'running', phase: 'independent-read', progress: 1, created_at: time, updated_at: time, payload: { node_id: target.id, outcome: 'queued', received: null } } });
+  await act(async () => { renderer = create(React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client: pageApi }, React.createElement(NodesPage)))); });
+  await act(async () => exactButton('编辑 A · ' + target.id).props.onClick());
+  await click('重置此 Node A 本周期');
+  assert.match(markup(), /original-reset-task/);
+  pageNodes = [survivor];
+  await click('刷新 Node 列表');
+  assert.match(markup(), /original-reset-task/, 'an absent selected Node must preserve the accepted original Task subtree');
+  assert.equal(button('重置此 Node A 本周期').props.disabled, true);
+  await click('读取重置 Task'); assert.match(markup(), /independent-read/);
+  for (const outcome of ['success', 'unknown']) {
+    await act(async () => renderer.unmount());
+    pageNodes = [target, survivor]; let oldDelete;
+    pageApi.deleteNode = async () => new Promise(resolve => { oldDelete = resolve; });
+    const pageTree = client => React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client }, React.createElement(NodesPage)));
+    await act(async () => { renderer = create(pageTree(pageApi)); });
+    await act(async () => exactButton('删除 Node · ' + target.id).props.onClick());
+    await act(async () => { void button('确认删除此 Node').props.onClick(); });
+    const otherApi = { ...pageApi, listNodes: async () => ({ ok: true, value: [survivor] }) };
+    await act(async () => renderer.update(pageTree(otherApi)));
+    await act(async () => renderer.update(pageTree(pageApi)));
+    await change('Clone new alias', 'new-source-input');
+    let listReads = 0;
+    const originalList = pageApi.listNodes;
+    pageApi.listNodes = async () => { listReads++; return originalList(); };
+    await act(async () => oldDelete(outcome === 'success' ? { ok: true, value: { id: target.id } } : { ok: false, error: { phase: 'network', cause: 'unreachable', message: 'old-source-unknown' } }));
+    assert.equal(listReads, 0, 'a late old generation must not initiate a refresh in the new source');
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, true, 'a current list read before actual delete settlement needs an explicit reread');
+    assert.equal(renderer.root.findByProps({ 'aria-label': 'Clone new alias' }).props.value, 'new-source-input');
+    assert.doesNotMatch(markup(), /Node 已删除|old-source-unknown/);
+    if (outcome === 'success') pageNodes = [survivor];
+    await click('刷新 Node 列表');
+    assert.equal(listReads, 1);
+    assert.equal(exactButton('删除 Node · ' + survivor.id).props.disabled, false);
+    pageApi.listNodes = originalList;
+  }
+  for (const cause of ['unreachable', 'invalid_response']) {
+    await act(async () => renderer.unmount());
+    pageNodes = [target, survivor]; let unknownDelete;
+    pageApi.deleteNode = async id => { pageCalls.push(['unknown-delete', id]); return new Promise(resolve => { unknownDelete = resolve; }); };
+    await act(async () => { renderer = create(React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client: pageApi }, React.createElement(NodesPage)))); });
+    await act(async () => exactButton('删除 Node · ' + target.id).props.onClick());
+    await act(async () => { void button('确认删除此 Node').props.onClick(); });
+    await click('刷新 Node 列表');
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, true, 'a successful reread cannot release a still in-flight delete');
+    const count = pageCalls.filter(c => c[0] === 'unknown-delete').length;
+    await act(async () => unknownDelete({ ok: false, error: { phase: 'fetch', cause, message: 'unknown-after-refresh' } }));
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, true, 'a list read before actual unknown settlement is not a safe current candidate');
+    assert.match(markup(), /需核清/);
+    assert.equal(pageCalls.filter(c => c[0] === 'unknown-delete').length, count);
+    await click('刷新 Node 列表');
+    assert.equal(exactButton('删除 Node · ' + survivor.id).props.disabled, false);
+    assert.equal(pageCalls.filter(c => c[0] === 'unknown-delete').length, count, 'explicit recovery is GET only');
+  }
+  const matrix = [
+    { name: 'NodeEdit Save', method: 'updateNode', prepare: async () => { await change('管理已有 Node', target.id); await click('编辑此 Node'); await change('编辑 Node 名称', 'matrix-save'); }, start: '保存 Node 修改', hide: async () => click('取消 Node 编辑') },
+    { name: 'SSHTest', method: 'testNodeSSH', prepare: async () => change('管理已有 Node', target.id), start: '测试 SSH（fresh）', hide: async () => change('管理已有 Node', survivor.id) },
+    { name: 'HostKey confirm', method: 'confirmHostKey', prepare: async () => { await change('管理已有 Node', target.id); await click('测试 SSH（fresh）'); }, start: '确认此主机密钥', hide: async () => click('取消确认') },
+    { name: 'Bootstrap', method: 'bootstrapNode', prepare: async () => { await change('管理已有 Node', target.id); await click('测试 SSH（fresh）'); await change('Node release', 'v0.1.3'); await change('Core type', 'xray'); await change('Core version', '26.7.28'); await change('Core API 地址', 'matrix-bootstrap'); }, start: '开始 Bootstrap', hide: async () => click('刷新 Node 列表') },
+    { name: 'Clone quota', method: 'getNodeQuota', prepare: async () => { await change('Clone source Node', target.id); await change('Clone new alias', 'matrix-clone'); await change('Clone new host', '127.0.0.1'); await change('Clone credential', 'credential'); await change('Clone Core APIAddress', 'matrix-api'); }, start: '克隆新节点', hide: async () => click('取消克隆') },
+    { name: 'Clone save', method: 'cloneNode', prepare: async () => { await change('Clone source Node', target.id); await change('Clone new alias', 'matrix-clone'); await change('Clone new host', '127.0.0.1'); await change('Clone credential', 'credential'); await change('Clone Core APIAddress', 'matrix-api'); await click('克隆新节点'); }, start: '确认克隆新节点', hide: async () => change('Clone source Node', survivor.id) },
+    { name: 'A read', method: 'getNodeQuota', prepare: async () => { await act(async () => exactButton('编辑 A · ' + target.id).props.onClick()); }, start: '重新读取中心 A', hide: async () => { await act(async () => exactButton('编辑 A · ' + survivor.id).props.onClick()); } },
+    { name: 'A save', method: 'patchNodeQuota', prepare: async () => { await act(async () => exactButton('编辑 A · ' + target.id).props.onClick()); await change('A quota bytes', '431'); }, start: async () => { void renderer.root.findByProps({ 'aria-label': '保存 Node A' }).props.onSubmit({ preventDefault() {} }); }, hide: async () => { await act(async () => exactButton('编辑 A · ' + survivor.id).props.onClick()); } },
+    { name: 'traffic read', method: 'getNodeTraffic', prepare: async () => { await act(async () => exactButton('编辑 A · ' + target.id).props.onClick()); }, start: '读取节点用量', hide: async () => click('刷新 Node 列表') },
+    { name: 'traffic reset', method: 'resetNodeTraffic', prepare: async () => { await act(async () => exactButton('编辑 A · ' + target.id).props.onClick()); }, start: '重置此 Node A 本周期', hide: async () => { await act(async () => exactButton('编辑 A · ' + survivor.id).props.onClick()); } },
+  ];
+  for (const scenario of matrix) {
+    await act(async () => renderer.unmount());
+    let pendingConsumer, deferConsumer = false, consumerCalls = 0, deletes = 0;
+    const challenge = { type: 'ssh_trust_confirmation_required', node_id: target.id, trusted: { endpoint: null, algorithm: 'ssh-ed25519', fingerprint: 'SHA256:old', version: '5', confirmed: false }, observed: { endpoint: target.host + ':' + target.sshPort, algorithm: 'ssh-ed25519', fingerprint: 'SHA256:new' } };
+    const api = { ...pageApi, listNodes: async () => ({ ok: true, value: [target, survivor] }),
+      deleteNode: async () => { deletes++; return failure; },
+      getNodeQuota: async id => ({ ok: true, value: { node_id: id, quota_bytes: 7, node_usage_mode: 'sum_in_out' } }),
+      getNodeTraffic: async () => failure,
+      updateNode: async () => failure, cloneNode: async () => failure, patchNodeQuota: async () => failure, resetNodeTraffic: async () => failure,
+      testNodeSSH: async () => scenario.method === 'confirmHostKey' ? { ...failure, error: { ...failure.error, details: challenge } } : { ok: true, value: { auth: true, command: true } },
+      confirmHostKey: async () => failure, bootstrapNode: async () => failure,
+    };
+    const originalConsumer = api[scenario.method];
+    api[scenario.method] = async (...args) => { consumerCalls++; if (deferConsumer) { deferConsumer = false; return new Promise(resolve => { pendingConsumer = resolve; }); } return originalConsumer(...args); };
+    const pageTree = client => React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client }, React.createElement(NodesPage)));
+    await act(async () => { renderer = create(pageTree(api)); });
+    await scenario.prepare(); deferConsumer = true; const before = consumerCalls;
+    await act(async () => { if (typeof scenario.start === 'function') await scenario.start(); else void button(scenario.start).props.onClick(); });
+    assert.equal(consumerCalls, before + 1, scenario.name + ' really starts');
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, true, scenario.name + ' blocks same target delete');
+    assert.equal(exactButton('删除 Node · ' + survivor.id).props.disabled, false, scenario.name + ' allows independent target');
+    await scenario.hide();
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, true, scenario.name + ' stays locked after local hide/target/refresh');
+    await act(async () => exactButton('删除 Node · ' + target.id).props.onClick()); assert.equal(deletes, 0);
+    const other = { ...api, listNodes: async () => ({ ok: true, value: [target, survivor] }) };
+    await act(async () => renderer.update(pageTree(other)));
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, false, scenario.name + ' lock is source-specific');
+    await act(async () => renderer.update(pageTree(api)));
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, true, scenario.name + ' survives API A-B-A');
+    await act(async () => pendingConsumer(failure));
+    assert.equal(exactButton('删除 Node · ' + target.id).props.disabled, false, scenario.name + ' releases only at real settle');
+    assert.doesNotMatch(markup(), /original-409/, scenario.name + ' old UI result stays isolated');
+    console.log('actual-settle consumer PASS: ' + scenario.name);
+  }
+  for (const scenario of matrix) {
+    await act(async () => renderer.unmount());
+    let pendingDelete, consumerCalls = 0, deletionCalls = 0;
+    const challenge = { type: 'ssh_trust_confirmation_required', node_id: target.id, trusted: { endpoint: null, algorithm: 'ssh-ed25519', fingerprint: 'SHA256:old', version: '5', confirmed: false }, observed: { endpoint: target.host + ':' + target.sshPort, algorithm: 'ssh-ed25519', fingerprint: 'SHA256:new' } };
+    const api = { ...pageApi, listNodes: async () => ({ ok: true, value: [target, survivor] }),
+      deleteNode: async () => { deletionCalls++; return new Promise(resolve => { pendingDelete = resolve; }); },
+      getNodeQuota: async id => ({ ok: true, value: { node_id: id, quota_bytes: 7, node_usage_mode: 'sum_in_out' } }),
+      getNodeTraffic: async () => failure, updateNode: async () => failure, cloneNode: async () => failure, patchNodeQuota: async () => failure, resetNodeTraffic: async () => failure,
+      testNodeSSH: async () => scenario.method === 'confirmHostKey' ? { ...failure, error: { ...failure.error, details: challenge } } : { ok: true, value: { auth: true, command: true } }, confirmHostKey: async () => failure, bootstrapNode: async () => failure,
+    };
+    const originalConsumer = api[scenario.method];
+    api[scenario.method] = async (...args) => { consumerCalls++; return originalConsumer(...args); };
+    await act(async () => { renderer = create(React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client: api }, React.createElement(NodesPage)))); });
+    await scenario.prepare(); const before = consumerCalls;
+    await act(async () => exactButton('删除 Node · ' + target.id).props.onClick());
+    await act(async () => { void button('确认删除此 Node').props.onClick(); });
+    const tryBlocked = async () => {
+      if (typeof scenario.start === 'function') await act(scenario.start);
+      else { assert.equal(button(scenario.start).props.disabled, true, scenario.name + ' disabled while delete is in flight'); await act(async () => { await button(scenario.start).props.onClick(); }); }
+      assert.equal(consumerCalls, before, scenario.name + ' does not reach API while delete is in flight');
+    };
+    await tryBlocked(); await click('取消 Node 删除'); await tryBlocked();
+    await click('刷新 Node 列表'); await tryBlocked();
+    assert.equal(deletionCalls, 1, 'cancel/refresh does not replay DELETE');
+    await act(async () => pendingDelete(failure));
+    if (typeof scenario.start !== 'function') assert.equal(button(scenario.start).props.disabled, false, scenario.name + ' restored after definite failure settles');
+    await act(async () => { if (typeof scenario.start === 'function') await scenario.start(); else await button(scenario.start).props.onClick(); });
+    assert.equal(consumerCalls, before + 1, scenario.name + ' explicit recovery only after actual settlement');
+    console.log('delete-to-consumer PASS: ' + scenario.name);
+  }
+  for (const outcome of ['confirmation', 'receipt', 'error']) {
+    await act(async () => renderer.unmount());
+    let nodes = [target, survivor]; let deleteOther;
+    const saved = { node: { ID: 'surviving-clone-receipt' }, draft: { draft_version: 2 }, source: { node_id: survivor.id, draft_version: 1, saved_at: time }, node_policy: null };
+    const api = { ...pageApi, listNodes: async () => ({ ok: true, value: [...nodes] }),
+      getNodeQuota: async id => ({ ok: true, value: { node_id: id, quota_bytes: 7, node_usage_mode: 'sum_in_out' } }),
+      cloneNode: async () => outcome === 'receipt' ? { ok: true, value: saved } : { ...failure, error: { ...failure.error, requestId: 'surviving-clone-error' } },
+      deleteNode: async () => new Promise(resolve => { deleteOther = resolve; }),
+    };
+    await act(async () => { renderer = create(React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client: api }, React.createElement(NodesPage)))); });
+    await change('Clone source Node', survivor.id); await change('Clone new alias', 'surviving-clone-input'); await change('Clone new host', '127.0.0.1'); await change('Clone credential', 'credential'); await change('Clone Core APIAddress', 'surviving-clone-api');
+    await click('克隆新节点'); if (outcome !== 'confirmation') await click('确认克隆新节点');
+    const cloneBefore = renderer.root.findByProps({ 'aria-label': '克隆新 Node' });
+    await act(async () => exactButton('删除 Node · ' + target.id).props.onClick());
+    await act(async () => { void button('确认删除此 Node').props.onClick(); });
+    nodes = [survivor]; await act(async () => deleteOther({ ok: true, value: { id: target.id } }));
+    assert.equal(renderer.root.findByProps({ 'aria-label': '克隆新 Node' }), cloneBefore, 'same API survivor Clone stays mounted');
+    assert.equal(renderer.root.findByProps({ 'aria-label': 'Clone new alias' }).props.value, 'surviving-clone-input');
+    if (outcome === 'confirmation') assert.equal(button('确认克隆新节点').props.disabled, false);
+    else assert.match(markup(), outcome === 'receipt' ? /surviving-clone-receipt/ : /surviving-clone-error/);
+    console.log('survivor Clone PASS: ' + outcome);
+  }
+  await act(async () => renderer.unmount());
+  let taskRead, taskReads = 0;
+  const accepted = { id: 'bootstrap-original', kind: 'node.bootstrap', node_id: target.id, status: 'queued', phase: 'queued', progress: 0, created_at: time, updated_at: time, payload: {} };
+  const taskApi = { ...pageApi, listNodes: async () => ({ ok: true, value: [target, survivor] }),
+    testNodeSSH: async () => ({ ok: true, value: { auth: true, command: true } }), bootstrapNode: async () => ({ ok: true, value: accepted }),
+    getTaskRecord: async () => { taskReads++; return new Promise(resolve => { taskRead = resolve; }); },
+  };
+  const taskTree = client => React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client }, React.createElement(NodesPage)));
+  await act(async () => { renderer = create(taskTree(taskApi)); });
+  await change('管理已有 Node', target.id); await click('测试 SSH（fresh）'); await change('Node release', 'v0.1.3'); await change('Core type', 'xray'); await change('Core version', '26.7.28'); await change('Core API 地址', 'task-api'); await click('开始 Bootstrap');
+  await act(async () => { void button('读取本次 Task').props.onClick(); }); const oldTaskRead = taskRead;
+  const nextTaskApi = { ...taskApi, getTaskRecord: async () => ({ ok: true, value: { ...accepted, phase: 'current-task-source' } }) };
+  await act(async () => renderer.update(taskTree(nextTaskApi)));
+  await click('读取本次 Task');
+  await act(async () => oldTaskRead({ ok: true, value: { ...accepted, phase: 'late-old-task-source' } }));
+  assert.match(markup(), /current-task-source/); assert.doesNotMatch(markup(), /late-old-task-source/);
+  await change('管理已有 Node', survivor.id); assert.match(markup(), /bootstrap-original/);
+  nextTaskApi.getTaskRecord = async () => ({ ok: true, value: { ...accepted, id: 'wrong-task-same-node' } });
+  await click('读取本次 Task'); assert.match(markup(), /Task 目标不匹配/); assert.match(markup(), /bootstrap-original/); assert.doesNotMatch(markup(), /wrong-task-same-node/);
+  assert.equal(taskReads, 1);
   console.log('Node DELETE REST/confirmation PASS: exact single target, cancel, failure recovery, unknown no replay, actual settle callbacks and late isolation; component fixtures only');
 } finally { if (renderer) await act(async () => renderer.unmount()); await vite.close(); }

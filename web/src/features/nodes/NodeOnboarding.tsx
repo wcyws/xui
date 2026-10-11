@@ -245,19 +245,20 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
 
 function BootstrapTaskReceipt({ accepted }: { accepted: TaskRecord }) {
   const client = useApiClient();
-  const active = useRef(true);
-  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+  const request = useRef(0);
   const [task, setTask] = useState(accepted);
   const [read, setRead] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
+  useEffect(() => { request.current++; setBusy(false); setRead(false); setError(null); return () => { request.current++; }; }, [client]);
   const refreshTask = async () => {
-    if (!task) return;
+    if (!task || busy) return;
+    const token = ++request.current;
     setBusy(true); setError(null); setRead(false);
     const result = await client.getTaskRecord(task.id);
-    if (!active.current) return;
+    if (token !== request.current) return;
     setBusy(false);
-    if (result.ok && result.value.node_id === accepted.node_id) { setTask(result.value); setRead(true); }
+    if (result.ok && result.value.id === accepted.id && result.value.kind === accepted.kind && result.value.node_id === accepted.node_id) { setTask(result.value); setRead(true); }
     else setError(result.ok ? { phase: 'fetch', cause: 'invalid_response', message: 'Task 目标不匹配' } : result.error);
   };
   return <section aria-label="本次 Bootstrap Task">

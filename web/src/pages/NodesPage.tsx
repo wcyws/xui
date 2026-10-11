@@ -18,6 +18,7 @@ export function NodesPage() {
   const currentSource = useRef({ client, generation: 0 });
   if (currentSource.current.client !== client) currentSource.current = { client, generation: currentSource.current.generation + 1 };
   const generation = currentSource.current.generation;
+  const currentRefresh = useRef(refreshKey); currentRefresh.current = refreshKey;
   const [uncheckedList, setUncheckedList] = useState<{ client: typeof client; generation: number; refreshKey: number } | null>(null);
   const active = useRef(true);
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
@@ -55,16 +56,15 @@ export function NodesPage() {
   const busyNodes = nodeRequests.filter(w => w.client === client && w.kind !== 'delete').map(w => w.id);
   const nodeDeleted = (id: string) => {
     if (!active.current || currentSource.current.client !== client) return;
-    if (currentSource.current.generation === generation) {
-      setSource(old => ({ ...old, nodes: old.nodes.filter(node => node.id !== id) }));
-      setSelected(old => old === id ? '' : old);
-      setNodeDeletion(old => old === currentDeletion ? null : old);
-      setDeleted({ client, generation, id });
-    }
+    if (currentSource.current.generation !== generation) { deletionUnchecked(); return; }
+    setSource(old => ({ ...old, nodes: old.nodes.filter(node => node.id !== id) }));
+    setSelected(old => old === id ? '' : old);
+    setNodeDeletion(old => old === currentDeletion ? null : old);
+    setDeleted({ client, generation, id });
     setRefreshKey(old => old + 1);
   };
   const deletionUnchecked = () => {
-    if (active.current && currentSource.current.client === client && currentSource.current.generation === generation) setUncheckedList({ client, generation, refreshKey });
+    if (active.current && currentSource.current.client === client) setUncheckedList({ client, generation: currentSource.current.generation, refreshKey: currentRefresh.current });
   };
   const [credentialRefreshKey, setCredentialRefreshKey] = useState(0);
   const [deleteTarget, setDeleteTarget] = useState<{ client: typeof client; id: string } | null>(null);
@@ -83,6 +83,7 @@ export function NodesPage() {
       <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes} onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')} nodes={nodes} onCreated={() => setRefreshKey((old) => old + 1)} />
 
       {deleted?.client === client && deleted.generation === generation ? <p role="status">Node 已删除：{deleted.id}。列表读取结果如下。</p> : null}
+      {uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey ? <p role="status">Node 删除结果需核清；请显式刷新 Node 列表后再操作。</p> : null}
       {currentDeletion && nodes.some(n => n.id === currentDeletion.node.id) ? <NodeDelete key={JSON.stringify([generation, currentDeletion.node.id])} node={currentDeletion.node} refreshKey={refreshKey} blocked={!nodesReady || busyNodes.includes(currentDeletion.node.id) || nodeRequests.some(w => w.client === client && w.id === currentDeletion.node.id && w.kind === 'delete')} onPendingChange={(id, pending) => pendingNode(id, pending, 'delete')} onDeleted={nodeDeleted} onUnchecked={deletionUnchecked} onReread={() => setRefreshKey(old => old + 1)} onCancel={() => setNodeDeletion(null)} /> : null}
 
       {loading ? <Spinner label="Loading nodes…" /> : null}
@@ -122,10 +123,8 @@ export function NodesPage() {
         </table>
       ) : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} /> : null}
-      {selected && nodes.some((n) => n.id === selected) ? <>
-        <NodeTrafficPanel key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} />
-        <NodeResetPanel nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />
-      </> : null}
+      {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
+      <NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />
     </div>
   );
 }
