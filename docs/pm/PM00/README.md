@@ -157,13 +157,9 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 本次跨域接入由 integrating PM07 [#1789 / PR #1790](https://github.com/wcyws/xui/pull/1790) 完成生产 Push/Task 与 applied 的实现和独立真实链验证，永久平台 owner 仍为 PM00；正式 Worker与最终收口只在 [PM07当前入口](../PM07/README.md#当前状态) 维护，下列 #1456 等记录保留各自证据边界。
 
-领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮唯一任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同和交付证据见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、五条产品允许路径与命令级验收在 `2abb96aa6cdddb99c3a82a16b604c78b593c7120` 冻结。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮 integrating PM00-2018 负责 [#2018 真实任务进展与持久日志](workers/task-feedback.md)：生产 Task/原 node.push → 同库有序日志 → SSE/replay → 正常 `/tasks`，范围与 PM 独立验收 oracle 已冻结。唯一产品分支 `codex/pm00-task-feedback-2018`；Worker 配置/实际启动、fixed head、验收和最终 Git/Role 收口取原任务及 Issue。本轮无辅助 agent，原已 accepted 任务与暂停保全保持。
 
-唯一实际执行Worker为 `WORKER-PM00-1456-R2` / thread `01a0d373-95e6-7331-9de7-368c2750ca03`，非空turn `01a0d373-9753-7990-804c-afde8c7f04b8`；已核 `gpt-6-sol/high`、`danger-full-access/never`、`capi`自有环境、App Server原生列表与干净detached `/work/xui/.worktrees/worker-pm00-c00-f04-1456` 启动HEAD `2abb96aa6cdddb99c3a82a16b604c78b593c7120`。Worker已fetch/read并实际集成PM00 README `f795196b5bc6d7d979eb474990dd56c8125321eb` 与 `8b8917673bcdf73e932cb955d905d7ace32b87a0`，两条消息箱指令均handled。Worker仅五条授权产品路径及本task交付 fixed `969403033656584886579bbde246f473313b6baa`；原turn自然completed/error=null，PM按交付66独立验收并accepted。唯一产品 [PR #1459](https://github.com/wcyws/xui/pull/1459) 集成该固定产品与本轮领域文档。
-
-PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `StartController` 定向测试：命令2项、app6项PASS，0 SKIP；既有可信persisted readiness及`BuildController`再各1项PASS，0 SKIP。命令级两持久Node/加密凭据/host key经隔离Agent与真实CLI/SSH进入同库F11，F05/F07读回正B；第二个默认30秒轮次以后继Node真实SSH exec证明前一Node F04/F11已返回，再核前一Node的B、两向水位及`ReceivedAt`不变，取消后完整下一周期无新exec。HTTP/SPA可服务，同步首次List失败保cause且不阻断；贡献入账不伪造三字段readiness。仅交正式Controller已持久贡献轮询，Agent周期/maps、VPS自动部署、完整F01/F02/F04/latest/history/applied/readiness、资格/限制均未随本片完成。
-
-首个空会话的原 `rpc thread/start` 明确返回thread `01a0d371-364a-7322-882b-28aef03b70d2` / `gpt-6-sol/high` / never/full；原 `rpc turn/start` **直接**向此ID提交1条3064字的非空input和显式同配置，却同步返回 code `-32600`、message `thread not found: 01a0d371-364a-7322-882b-28aef03b70d2`，不是结果不明或`send`失败。定向`thread/read`为`notLoaded`、`turns=[]`，原rollout文件不存在，原`thread/turns/list`报`invalid paginated history lineage: missing source rollout`，`thread/resume`与`thread/archive`均报`no rollout found for thread id`；原工作树未有第二个执行者。确认无原turn后才在同一干净detached树用同任务启动R2，立即取得非空turn并核列表。原消息箱行保留为未materialize异常元数据，工具无法归档无rollout的原ID；不重发原请求、不创建第三会话或把原行计为活动Worker。
+#1456 的生产轮询已由 [PR #1459](https://github.com/wcyws/xui/pull/1459) 交付，真实命令、原 Worker 和初次未 materialize 会话的历史证据见 [原任务](workers/c00-f04-production-node-polling.md)。这不是本轮活动派工。
 
 前项 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323) 已由唯一 [PR #1324](https://github.com/wcyws/xui/pull/1324) 交付，增强 C00-F04/C02-F01 而不增加 Function 计数。产品固定 `b9e211b51a2d7f25d80388f821d0fb6cde0fe1e5`，Worker final `3868bb3cb726089bf4a8c09887fa993619f0597b` 仅多任务文档，产品树一致。21 项 focused app/router 测试通过，见 [验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458) 与 [task](workers/draft-validate-composition.md)。旧文档复查有效证据留在 [复查记录](DOCUMENT_REVIEW_1310.md)。
 
@@ -181,6 +177,8 @@ PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `
 - 已有Draft GET/PATCH/validate/compile不重复派遣；#1789 消费保存输入，已接通固定revision/Bundle→真实Apply回包→中心applied。现Draft工作区与本包Client身份/完整Binding网页已消费既有接口；完整协议/身份管理、差异/Revision/Rollback、Profile/Bootstrap来源及unknown的现场运行证据确认仍由对应owner后继完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
+
+- [真实 Task 进展与持久日志 #2018](workers/task-feedback.md)
 
 以下索引包含本领域所有任务说明。有效函数签名、输入输出、错误、Reference与固定验证保留；旧执行权限和阶段状态不形成第二启动链。原始交付差异可按各任务Issue/PR固定提交追溯。
 
