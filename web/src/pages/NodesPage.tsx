@@ -123,7 +123,7 @@ export function NodesPage() {
         </table>
       ) : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} /> : null}
-      {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
+      {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
       <NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />
     </div>
   );
