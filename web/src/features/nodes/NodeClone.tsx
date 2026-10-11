@@ -12,6 +12,7 @@ export function NodeClone({ nodes, onCreated, credentialRefreshKey = 0, deleting
   const [loadingCredentials, setLoadingCredentials] = useState(true);
   const [source, setSource] = useState('');
   const [input, setInput] = useState<CloneNodeInput>({ alias: '', host: '', port: 22, credential: '', api_address: '' });
+  const currentCredential = useRef(input.credential); currentCredential.current = input.credential;
   const [credentials, setCredentials] = useState<CredentialView[]>([]);
   const [credentialError, setCredentialError] = useState<ApiError | null>(null);
   const [pending, setPending] = useState(false);
@@ -23,14 +24,21 @@ export function NodeClone({ nodes, onCreated, credentialRefreshKey = 0, deleting
     setPending(false); setConfirmation(null); setResult(null); setError(null);
   }
   useEffect(() => {
-    invalidate(); setCredentials([]); setCredentialError(null); setLoadingCredentials(true);
+    invalidate();
+  }, [api]);
+  useEffect(() => {
+    request.current++; setPending(false);
+    setCredentials([]); setCredentialError(null); setLoadingCredentials(true);
     let current = true;
     api.listCredentials().then(value => {
       if (!current) return;
       setLoadingCredentials(false);
       if (value.ok) {
         setCredentials(value.value);
-        setInput(old => ({ ...old, credential: value.value.some(c => c.id === old.credential) ? old.credential : '' }));
+        if (!value.value.some(c => c.id === currentCredential.current)) {
+          setInput(old => ({ ...old, credential: '' }));
+          setConfirmation(null); setResult(null); setError(null);
+        }
       } else setCredentialError(value.error);
     });
     return () => { current = false; request.current++; };

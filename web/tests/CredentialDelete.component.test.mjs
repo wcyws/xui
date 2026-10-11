@@ -103,5 +103,18 @@ try {
     assert.equal(button('删除此凭据').props.disabled, false, kind + ' settled');
     await act(async () => renderer.unmount());
   }
+  credentials = [first, second];
+  const clonePageClient = { ...client, cloneNode: async () => ({ ok: true, value: { node: { ID: 'page-saved-clone' }, draft: { draft_version: 2 }, source: { node_id: node.id, draft_version: 1, saved_at: time }, node_policy: null } }) };
+  await act(async () => { renderer = create(page(clonePageClient)); });
+  await change('Clone source Node', node.id); await change('Clone new alias', 'survivor-clone'); await change('Clone new host', 'survivor-host'); await change('Clone Core APIAddress', 'api'); await change('Clone credential', second.id);
+  await click('克隆新节点'); assert.equal(button('确认克隆新节点').props.disabled, false);
+  await change('SSH 凭据', first.id); await click('删除此凭据'); await click('确认删除此凭据');
+  await act(async () => finishDelete({ ok: true, value: { id: first.id } }));
+  assert.equal(button('确认克隆新节点').props.disabled, false); assert.equal(control('Clone credential').props.value, second.id); assert.equal(control('Clone new alias').props.value, 'survivor-clone');
+  await click('确认克隆新节点'); assert.match(text(), /page-saved-clone/);
+  await click('重读凭据列表'); assert.match(text(), /page-saved-clone/); assert.equal(control('Clone new alias').props.value, 'survivor-clone');
+  await change('SSH 凭据', second.id); await click('删除此凭据'); await click('确认删除此凭据');
+  await act(async () => finishDelete({ ok: true, value: { id: second.id } }));
+  assert.doesNotMatch(text(), /page-saved-clone/); assert.equal(control('Clone credential').props.value, ''); assert.equal(button('克隆新节点').props.disabled, true);
   console.log('Credential DELETE exact wire, final confirmation, real settlement lock, unknown/late isolation and three consumer refresh checks passed');
 } finally { if (renderer) await act(async () => renderer.unmount()); await vite.close(); }
