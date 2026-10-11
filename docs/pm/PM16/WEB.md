@@ -135,6 +135,44 @@ Client deletion confirms the currently loaded identity using ID/name/email and e
 
 Nodes reads persisted counters on selection and explicit refresh. Failed reads retain the prior observation and its read_at as old evidence; null Node never becomes zero. Local direction cycles are not the global Client B ledger. The separate reset panel retains the original Task association and safe eight-field receipt, including committed-but-unavailable and unknown outcomes. Complete proves that execution only, not that every user is allowed or current usage remains zero. No automatic Task read, usage refresh, retry or Push occurs; unsaved A inputs survive these actions. Normal embedded Controller/SSH/CLI/Agent/Core acceptance and bounded component evidence are recorded in [the PM10 contract](../PM10/workers/node-a-traffic.md#pm独立验收与交付).
 
+## Unused Node deletion #2009
+
+The [PM02 integration task](../PM02/workers/unused-node-delete.md) freezes one result for
+the normal Nodes page and the new backend route. The user selects a persisted Node
+from the current source's successful seven-field list and finally confirms its exact
+ID, alias, host and SSH port. One bodyless, queryless DELETE uses that encoded ID.
+The same DB's original transaction checks existence and any row in Draft, Revision,
+Binding, trust, snapshot, A-policy, contribution watermark or Task before deleting
+only the Node row. Empty, disabled, zero and terminal historical rows also return
+409 CONFLICT; missing returns 404 and SQL/transaction errors retain the original
+500 INTERNAL_ERROR, cause and request_id. The original general Delete and schema stay.
+Complete used-Node cascade and remote uninstall remain successor work.
+
+The committed single-field same-ID report and real list refresh failure are separate.
+Pending or failed current-source lists cannot supply old candidates for new Node
+actions. Only deleted management/edit/Clone-source/A/traffic targets become invalid;
+surviving inputs, explicit Clone confirmation/receipt/error, accepted Task's original
+Node and independent A/history remain. Failure keeps the original confirmation for
+explicit recovery. Unknown may have committed and never replays automatically; an
+explicit reread is read-only. Exact Node/source exclusion covers edit Save, management
+test/confirm/Bootstrap, Clone source read/save and A/traffic/reset until actual request
+settlement in both directions. Cancel, refresh, hidden/reopened confirmation, target
+changes, API A-to-B-to-A and unmount isolate late results without releasing a pending
+request's lock. Existing local props/state/request tokens provide this behavior.
+
+Worker implementation and normal embedded SPA/HTTP/SQLite material are currently in
+progress. PM independently runs a pre-authored different literal/fresh DB-key: real
+mistaken empty Node creation, Cancel, single delete, real occupied refusal, true
+AFTER DELETE non-FK abort with zero partial state and explicit recovery in the original
+confirmation, then a new Controller/browser using the same DB/key. The full schema and
+all fifteen nonempty tables retain every row/column/BLOB except the specified real
+Node Create/Delete deltas. Trigger install/failure/removal and startup/shutdown spans
+are checked separately; normal polling diagnostics and independently observed writes
+are reported separately. Backend guards use all eight actual tables individually;
+browser occupation is representative. Component/history sentinels do not establish
+new SSH/Core/cache behavior. No automatic unbinding, credential/dependent deletion,
+new pool invalidation, SSH, Bootstrap, Compile or Push occurs.
+
 ## Existing Node metadata editing #2001
 
 The [independently verified task](workers/node-edit.md#pm-独立验收与交付) adds an explicit editor to the existing saved-Node management target. Opening reads the actual alias/host/SSH port/existing safe credential, and Save sends only changed snake_case fields to the original PATCH. No change sends no PATCH. Cancel clears local editing only; target/Refresh/API/unmount changes isolate late Save and credential results. Failures retain inputs and show code/request_id separately; an unknown response is not retried.

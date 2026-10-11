@@ -7,3 +7,9 @@
 验证来源：实现 `9aba03b847e5accb66eebefad1c30f747cf88c58`，accepted head `1dd96c647577eb6e228d83bdc50b7f282fc3afd5`。真实 migrated DB 证明 target-only、survivor/credential preservation、close/reopen、rollback、caller DB reuse；focused `TestRepositoryDelete` 通过。
 
 交付来源：[PR #413](https://github.com/wcyws/xui/pull/413)。
+
+## #2009 同 Function 受限附属入口
+
+原通用 `Repository.Delete`、原单SQL/错误合同、代码和以上有效证明保持。当前 [#2009唯一合同](unused-node-delete.md) 在同 C01-F09新增受限 `DeleteUnused`，由新C03-F03/C02-F12消费：一原同DB TxRunner事务内确认exact Node存在，检查Draft/Revision/Binding/trust/snapshot/A-policy/watermark/Task八表没有任何该node_id行，才删唯一Node并确定commit。empty/disabled/zero/历史终态也占用409 CodeConflict，缺失404，SQL/tx保原cause/common500；失败无partial，不调用原自开tx Delete或触发现schema trust/snapshot级联。无新Function/schema/自动解绑/删credential/附属行/远端卸载/SSH pool变动。
+
+当前产品实现和PM独立亲验尚未交回；受限入口的真实八guard/正常SPA-HTTP-SQLite/AFTER DELETE abort及同key新Controller-browser证明由本题随交并由PM独立验收，不以PR413通用leaf证明替代。完整已使用Node级联仍是后继。

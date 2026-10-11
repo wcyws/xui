@@ -2,7 +2,7 @@
 
 ## 当前正常 Nodes 删除未投入使用的空 Node #2009
 
-本题唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关永久 Web [#5](https://github.com/wcyws/xui/issues/5)。后端与正常Nodes页面同一完整结果；实际assigned/branch、八表原子guard、exactID最终确认/失败恢复/真实list、双向真实settle互斥、独立输入与随交/亲验材料均取 [PM02唯一合同](../PM02/workers/unused-node-delete.md)，当前安排取 [PLAN](PLAN.md)。当前正在冻结，尚未创建Worker或交付产品；PM02负责本题Web/current/永久5 integration，不联系旧accepted PM。无自动解绑/删凭据/附属行或远端卸载，完整NodeCRUD仍后继。
+本题唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关永久 Web [#5](https://github.com/wcyws/xui/issues/5)。后端与正常Nodes页面同一完整结果；实际assigned/branch、八表原子guard、exactID最终确认/失败恢复/真实list、双向真实settle互斥、独立输入与随交/亲验材料均取 [PM02唯一合同](../PM02/workers/unused-node-delete.md)，当前安排取 [PLAN](PLAN.md)。task/current已冻结push d6ca09be，schema事实v2修正57cdd82a已由唯一detached Worker完整取版并集成，当前实现/正常材料尚未交回；PM02负责本题Web/current/永久5 integration，不联系旧accepted PM。无自动解绑/删凭据/附属行或远端卸载，完整NodeCRUD仍后继。
 
 ## 已交正常 Nodes 明确删除无引用凭据 #2007
 
