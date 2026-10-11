@@ -113,6 +113,8 @@
 
 ## 当前状态
 
+冻结 `de57fdd057061ddd20d842267dc694ca67627391` 已推送至唯一branch，唯一draft产品 [PR #1998](https://github.com/wcyws/xui/pull/1998)。唯一正式detached `WORKER-PM15-1997` 从该commit启动，assigned `/work/xui/.worktrees/worker-pm15-node-template-replace-1997`；原thread `01a12868-39ee-7ef3-8d8e-95752f3a148c`、首turn `01a12868-3adb-7ef3-9b57-d22e6cc2b0b4`，live/本人turn_context确认Sol/xhigh、never/full，完整持久分页独立可见。原唯一create request/result和materialization保存在PM本题 `.local/node-templates/replace-control/`；Worker本人实读/取版回执及实际实现、PM亲验仍待，不能把真实启动当交付。
+
 本任唯一 integrating `PM15-1997` 冻结 [#1997 已有配置目标显式整份模板替换](workers/node-template-replace.md)：正常Templates新 `replace_document:true`/最终确认后，原一次caller tx读current template/已有target/全Binding空，以完整独立四组仅覆写APIAddress交原Patch/一次SaveTx/version+1/readback。允许旧applied及immutable revision且保持，Node/独立A-B/身份/账本/Task/snapshot/资源保持；缺target不初始化、不复制成员/策略、不自动SSH/Compile/Push。原无selector三字段node入口/未配置无applied全Binding空guard及两单值arm保持。先提交推送完整冻结/input-oracle与必要current，再唯一正式detached Worker；本题实现及PM独立freshDB-key亲验尚待，不把冻结当PASS。
 
 原 integrating `PM15-1995` 已交 [#1995 新 Node 与完整保存配置克隆](workers/node-clone.md)。正常 Nodes 明确已保存 source 与新 alias/host/port/已有credential/Core APIAddress，一次原 caller tx 创建新 Node、F21 空 target 与原 F03 完整 Replace/SaveTx，并复制源存在的独立 A quota/mode（0原义，missing仍missing）。完整四组/内部ID-tag引用、typed/opaque/presence保值；不复制 source成员/身份/B/账本/信任/envelope/applied/Task/资源，不自动SSH/Bootstrap/Compile/Push。Node/F21/A的附属Tx入口已随同一生产consumer接通，原standalone保持；PM已独立验收正常Controller/SQLite/embeddedSPA完整关键链，精确实现、验收与Role/Git/资源终态取[#1995](https://github.com/wcyws/xui/issues/1995)和[PR #1996](https://github.com/wcyws/xui/pull/1996)。 原PR1996已合/Issue已闭，原证明按版本复用；其复制源A与本题保持目标A是不同命令。
