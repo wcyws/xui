@@ -6,7 +6,7 @@ PM16-2001 本人实读 clean `/work/xui/reference_projects/remnawave__backend` H
 
 采用明确已有对象与 presence 元数据更新，拒绝 trim/Profile 成员替换/流量字段/自动 startNode/cache/events。XUI 原 PATCH 只 alias/host/ssh_port/credential_id，返回完整大写 persisted Node；NodeUpdater Get/merge/Update 后按实际连接变化清 pool，repo 仅 host/port 变化改既有 trust confirmed/version。保存与配置运行分离，不复制外部代码或扩 provider。
 
-本人核真实 NodeUpdater/repository/handler/router/composition、Web ApiClient/NodeOnboarding 局部 busy、原 ID/host/port/credential 管理 key、NodeClone/useNodes/useAsync 刷新。按现管理目标最小接 editor，普通 UI 组织由 Worker 据实自主，冻结互斥/真实刷新/迟到隔离及旧 Task 原关联。不同新 literal/PM authored oracle 已预先固定，source 薄适配/15 表/schema/新进程回读见 [本题合同](workers/node-edit.md#预先输入独立-oracle-与随交-source)；旧 accepted 证据复用，不执行旧场景。
+本人核真实 NodeUpdater/repository/handler/router/composition、Web ApiClient/NodeOnboarding 局部 busy、原 ID/host/port/credential 管理 key、NodeClone/useNodes/useAsync 刷新。按现管理目标最小接 editor，普通 UI 组织由 Worker 据实自主，冻结互斥/真实刷新/迟到隔离及旧 Task 原关联。不同新 literal/PM authored oracle 已预先固定；本人完整审 fixed diff/11 source/每个输入断言后，以 pm literal/fresh DB-key 亲跑正常嵌入 SPA，三真实 Save/15 表/schema保全/同 DB-key 新 Controller-browser控件回读通过。本人 API pending/failed 反例已亲证旧目标不可 Save，公共管理前提/旧 Task/Clone/A/traffic/reset 与 TS/normalbuild通过；来源/hash/fixture与历史哨兵限制见 [独立验收](workers/node-edit.md#pm-独立验收与交付)。旧 accepted 证据复用，不执行旧场景。
 
 ## 当前节点六普通出站显式本地删除 #1999
 

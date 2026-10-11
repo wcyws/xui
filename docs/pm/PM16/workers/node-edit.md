@@ -157,4 +157,31 @@ python3 .local/node-edit/source/run.py --repo "$PWD" --input .local/node-edit/so
 
 ## PM 独立验收与交付
 
-待 PM 独立审查/本人新 literal/fresh DB-key 亲验完成后记录实际结果与材料映射；当前未验收、未合并、未 delivered。
+PM16-2001 本人完成产品独立验收。完整审原13允许路径 fixed diff、实际 NodeUpdater/repository/PATCH handler/router/normal composition 与 Reference；返修三路径/公共断言和 Worker记录本人完整审，11 source/每个输入/预先 oracle/断言本人读，不把 Worker PASS 当结论。修订 source/provider/Reference 未变且本人重新核字节；当前 Worker产品 `3cd5f8f2acdf8b33b1e0370d64eb2afe5ea6beb2`、记录 `3da4e4f061043215b2f1d2ab89c091f43d5c4f2b` 已安全整合，本人亲验代码 HEAD `db0109db29d0beacccae683cfc6ba29306f55654`。PM12current/catalog由本人单写，不改永久owner/后端/机制。
+
+本人以冻结前 pm literal/expected 和 fresh DB-key 运行原单入口：
+
+```sh
+python3 .local/node-edit/source/run.py --repo "$PWD" --input .local/node-edit/source/pm-input.json --expected .local/node-edit/source/pm-expected.json --run-root .local/node-edit/pm-run
+```
+
+实际正常 production embedded SPA/Controller/SQLite/Chrome：11 browser checks（8pure+3Save），Cancel四输入/no-change零PATCH零写；alias Save仅alias/time，credential-only仅credential_id/time且全部trust字节不变，host/port/credential Save仅三变化字段/time及目标trust confirmed=0/version+1。原ID/created_at、旧trust endpoint/key/fingerprint/time与另两Node完整保全。每次页面PATCH准确encoded原ID/变化presence/HTTP200/common request_id/原大写完整七字段，真实列表/管理heading/editor控件读回；同DB/key新Controller、新browser从控件读回三Node，未以seed改后结果/API直写代替UI。
+
+本人另审实际HTTP、controls及逐阶段完整snapshots，8pure、3Save和四个启动/关闭跨度均比较完整15表/schema/allrows/BLOB；原Draft/version/applied/revision、Client/Binding、非零独立A/B/账本/水位、Task/snapshot/templates/credentials保持。PM key SHA256 `4ae98f7047a0c20d8b4614a9bf3827a03b6619a9d80d885134508b2447eac678` 与 Worker新key `047988e7928b0fac35a45e925b5fe3845dd64cbd580ba141a8c46df68b92d6fd` 不同；两正常Controller均exit0，两browser/context关闭，normalbuild通过。
+
+本人亲跑 `NodeEdit.component`（含REST与原Clone REST/component）、`NodesPage.component`、`NodeTrafficPanel.component`、`NodeResetPanel.component`、`PolicyEntryPage.component`、TS全部exit0。分别核presence/nochange/精确ID、取消/切换/重读/API/卸载迟到Save/凭据、失败保input且code/request_id分别可见；原创建/SSH-challenge-confirm-retest、同目标busy、alias管理输入保持/连接保存清旧前提/旧Task原关联。本人原API反例修订后pending/failed旧目标不可选/编辑，B.update零调用；公共入口还核迟到A不恢复、新B自己的list/credentials后Save，以及SSH/challenge/安装输入API换源失效。并行Vite组件harness有port-in-use诊断但全部断言/进程正常0，未改生产provider或端口机制。
+
+必要材料已从本人/Worker assigned逐件转存并两次byte/hash核实：
+
+| owner | 唯一稳定入口 | 必要材料与manifest |
+|---|---|---|
+| PM | `/work/xui/.local/role-resources/01a128ef-2e2c-7512-aca7-1ff03efef2c5/task-evidence/` | `source/`11原件、`pm-run/`实际输入/HTTP/controls/15表snapshots/命令exit/原DB-key-binary，`pm-fixed-review-final.json`/`pm-result-review.json`/`pm-checks.json`与首turn/唯一request-result/直接回执；`stable-sha256.json`逐件核hash |
+| Worker | `/work/xui/.local/role-resources/01a128fd-c555-7202-9dcc-a240b6ad2735/task-evidence/` | `source/`11原件、`worker-repair-final/`90实际结果/原DB-key-binary、当前DELIVERY/checks/pathaudit/intake/source与result manifests；当前source695dd357、results7a48139e、deliverya0929834均本人两次核hash，旧首次结果只保小历史引用 |
+
+稳定材料清单/原件映射只取各 `preservation-map.json`/`stable-sha256.json`；不保存完整checkout/Gitadmin/cache/deps或失败尝试树。材料可由另授权checkout采用同source/新run-root运行；父source仅所用原件引用/hash，未恢复旧树。
+
+证明限制：当前正常Save只中心Node/trust持久变化；HTTP管理成功/challenge/Task只是组件fixture。历史revision/applied/Task为inert保全哨兵，不称Compile/application。原polling保持，encrypted invalid fixture private keys只隔离此fixture TCP，不推生产不会独立写。没有新Core/SSH网络/confirm/Bootstrap/Push/Compile、全仓Go/SQLfault/旧pool矩阵，无获准未完成产品/材料债。
+
+catalog本人机械核仅C29-F02九fields+C02-F11 caller一field共10cells/两CSV原位行；534身份/owner/其它cells、532其它MD块/其余rawtext和948原edges保持，只新增准确C29-F02→C02-F11，完整MD同文含C02-F11原CSV Paths/task。STATUS协调/保全原字节保持。五公开Zcode标签为空，同UI方法/目标失效链无划算独立旁包，不为队列造任务/等292。
+
+Worker最新turn `01a1290b-828f-73b2-b50c-7ea446970199`已本人核自然final/completed/error=null。唯一PR及精确合并、Issue2001关闭/#5同步、latest delivery1101 accepted/精确archive、remote head/Worker树/临时资源闭合的最后事实只取原 #2001/消息箱及稳定 `closure.json`，不预写未来终态。全部尾项完才PM delivered并立即自然final；PM clean assigned/已合branch/必要材料留Supervisor，旧accepted/STATUS/1498/十heads/指定资源保持。
