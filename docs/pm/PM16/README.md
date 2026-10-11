@@ -1,8 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前正常 Nodes 已有 Node 元数据编辑 #2001
+## 当前正常 Nodes 已有凭据编辑 #2005
 
-当前唯一 integrating `PM16-2001` 直属稳定 `SUPERVISOR`；[#2001](https://github.com/wcyws/xui/issues/2001)、assigned `/work/xui/.worktrees/pm16-node-edit`、唯一 branch `codex/pm16-node-edit`。正常 Nodes 明确选已有 Node，编辑 alias/host/ssh_port/已有 credential_id，显式保存到现 PATCH，只提交变化字段；真实列表/原管理目标刷新，同 DB/key 新 Controller/browser 实际控件回读。行为、14 Worker/12 PM 路径、不同新 literal/PM 预先独立 oracle 与材料见 [冻结合同 v1](workers/node-edit.md)，安排只取 [PLAN](PLAN.md)，本人取舍见 [本题 Reference](REFERENCE_NOTES.md#正常-nodes-已有-node-元数据编辑-2001)。
+当前唯一 integrating `PM16-2005` 直属稳定 `SUPERVISOR`；[#2005](https://github.com/wcyws/xui/issues/2005)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)、assigned `/work/xui/.worktrees/pm16-credential-edit`、唯一 branch `codex/pm16-credential-edit`，基线 `bcb08e0441df4aa4f698aeb871d8a6800d2d0dd1`。正常 Nodes 明确选已有安全凭据，name/type 变化及可选新 username/secret 经原 PATCH 保存同 ID，刷新真实四字段列表；关联管理的旧 SSH/challenge/安装前提失效，name-only 保原有效输入。完整合同、14 Worker/13 PM 路径、随交运行材料与 PM 独立正常 SPA/SQLite/新 Controller-browser/显式新认证亲验见 [冻结 v1](workers/credential-edit.md)，安排只取 [PLAN](PLAN.md)，本人 Reference 见 [本题](REFERENCE_NOTES.md#正常-nodes-已有凭据编辑-2005)。
+
+[#2003 后端同 ID 认证失效](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)已交，原提交→精确 Node 映射→C00-F08/shared Close/下一正常 Run 与独立证明按未改版本复用；本题只接网页编辑和相关局部状态。秘密为可选替换输入、留空保持，安全 view 无 username/secret；不自动测试/确认/安装/Compile/Push。唯一正式 detached Worker 在合同提交推送后由 PM 启动并核真实回执；完成事实只取 #2005/消息箱，不预写已交。
+
+## 已交正常 Nodes 已有 Node 元数据编辑 #2001
+
+正常四字段/presence PATCH、原 provider/trust/pool 和完整有效证明见 [原任务](workers/node-edit.md#pm-独立验收与交付)；该周期已结束，旧活动指派由本题替换，不重启 accepted Role。
 
 正常 Web editor/update method 已消费原四字段 provider/root/大写 persisted Node，并通过 PM 独立亲验。Cancel/no-change 零写；alias-only、credential-only、host/port/credential 三次真实页面 Save 只提交变化字段，真实列表/管理目标和同 DB/key 新 Controller/browser 三 Node 控件回读通过。完整 15 表/schema 保全；host/port 仅改原 trust confirmed/version，credential-only 不改 trust。编辑与同目标管理在途互斥，连接或 API 换源使旧 SSH/challenge/安装前提失效，旧 Task 保原关联；新 API pending/failed 不消费旧目标/凭据，同 API 刷新和 alias-only 保管理输入。PM 本人读 fixed diff/provider/全部 source/预先 oracle，以不同新 literal/fresh DB-key 亲跑，公共 Nodes/NodeEdit/Clone/A/traffic/reset、TS/normalbuild 通过。保存不自动 SSH/confirm/bootstrap/Compile/Push，fixture 管理/历史哨兵与运行证明分列，原 polling 保持。完整证据与限制见 [独立验收](workers/node-edit.md#pm-独立验收与交付)；唯一 PR、Issue/#5、Worker自然终态/验收归档与 Git/资源尾项只取原 #2001/消息箱，不预写未来终态。
 
@@ -345,7 +351,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-[#2001已有Node元数据编辑](workers/node-edit.md#pm-独立验收与交付)已接正常持久目标四字段/presence PATCH、真实刷新/同DB-key新进程控件回读，并通过PM本人不同literal/freshDB-key亲验。Cancel/no-change零写、alias-only/credential-only保持trust、host/port仅trust两列变化、完整15表/schema保全；管理互斥/API来源隔离/旧SSH前提失效/旧Task关联及受影响组件、TS/normalbuild通过。原NodeUpdater/trust/pool不改，保存与运行分离；完整Node CRUD/同ID凭据内容事件链仍后继。
+[#2001已有Node元数据编辑](workers/node-edit.md#pm-独立验收与交付)已接正常持久目标四字段/presence PATCH、真实刷新/同DB-key新进程控件回读，并通过PM本人不同literal/freshDB-key亲验。Cancel/no-change零写、alias-only/credential-only保持trust、host/port仅trust两列变化、完整15表/schema保全；管理互斥/API来源隔离/旧SSH前提失效/旧Task关联及受影响组件、TS/normalbuild通过。原NodeUpdater/trust/pool不改，保存与运行分离；完整 Node CRUD 仍后继；同 ID 后端认证失效已由 [#2003](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)交付，当前网页编辑与关联管理状态由 [#2005](workers/credential-edit.md)推进。
 
 原 integrating PM15-1995 [#1995 新NodeClone](../PM15/workers/node-clone.md)已接通并独立验收正常Nodes的独立克隆section：明确保存source/new alias/host/SSH port/已有credential/APIAddress，确认展示source A实际quota/mode或未配置（0原义），结果展示真实newID/Draft/source版本/A并刷新原列表及原Xray/Clients链接。失败保输入/code/request_id，source/input/ApiClient/取消/卸载沿request-token使旧确认/结果/迟到响应失效；不自动导航/关联/Compile/SSH/Bootstrap/Push。后续用户原Xray Save、Clients显式已有GlobalClient、同DB-key新Controller/browser Compile仍原消费者。34 Worker/16 PM路径与完整input/oracle/命令只取任务，三个现有迁移报告测试按Supervisor原decision1068窄扩，产品及PM独立freshDB-key的26阶段原Save-Clients-新Controller/browser Compile、全15表/schema写后SQL500零partial/retry与Go/REST-page/TS/normalbuild通过，精确原件与收口取原Issue #1995/PR #1996，永久PM16 owner不变；原添加管理/A/流量入口保持。
 

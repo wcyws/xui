@@ -1,0 +1,89 @@
+# 正常 Nodes 已有凭据编辑与管理前提失效（#2005）
+
+## 执行关系与版本
+
+冻结 v1，2026-10-11。唯一任务 [#2005](https://github.com/wcyws/xui/issues/2005)，永久 [PM16 tracking #5](https://github.com/wcyws/xui/issues/5)，唯一产品分支 `codex/pm16-credential-edit`、一个产品 PR；产品基线 `bcb08e0441df4aa4f698aeb871d8a6800d2d0dd1`。Integrating `PM16-2005` 直属稳定 `SUPERVISOR`；PM assigned `/work/xui/.worktrees/pm16-credential-edit`，正式 thread `01a1296c-d7bc-7873-9860-1d0e88c8cd85`，实际 `gpt-6.1-sol/max`、never/full、自有 capi。
+
+唯一正式 `WORKER-PM16-2005` 直属 PM16-2005。PM 提交推送本合同后分配 `/work/xui/.worktrees/worker-pm16-credential-edit-2005`，detached 于合同提交。初始 `gpt-6.1-sol/high`、never/full、自有 capi：真实 PATCH/安全四字段/同 ID 后端失效及原组件路径已清楚，主要难点是写入专用字段和局部管理状态；默认档适用。实际 thread/非空 turn/config/materialization、唯一 request/result 与回执只取原 Issue/消息箱及 PM `.local/credential-edit/worker/`。必要升档按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)沿原 thread 的自然新 turn，不重建。
+
+本轮结束条件是完整网页维护结果、PM 独立亲验、全部适用同 PR 文档、唯一 Issue/PR、Worker/Git/必要资源闭合；合理返修沿本任务，独立新目标留后继。无获准未完成债。上位来源是 `/work/xui/.local/supervisor-credential-edit-20261011/assignment.md`，SHA256 `4daa5eebdb70de853fbbf5ca1e0915665664a9b2d1f3f51ecc3662c14341c9b6`，以及同目录完整 intake/cycle-publication/path-audit；[公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6105812841)。
+
+## 启动与直接依赖
+
+Worker 从本人 assigned [docs/README](../../../README.md)唯一链完整读 USER_REQUIREMENTS/DELIVERY，以本文件为 route。首 turn 核本人真实非空 thread/turn/model/effort/never/full、uid/HOME/CODEX_HOME/auth/config owner-mode、socket 实际 target/现有 daemon/sudo、assigned/detached/HEAD；完整持久 global/cwd archived/unarchived 分页。证据只写本人 `.local/credential-edit/identity/`，给 PM 普通 status 说明实际取得版本、provider 和已交证明边界、剩余项/单写者/下一原授权。
+
+通信统一 `/work/xui/tools/role-mailbox/role-mailbox`，共享 venv/唯一箱 `/work/xui/.local/role-mailbox/{venv,state.sqlite3}`；读 [通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，Git 动作读 [GITHUB](../../../core/GITHUB.md)。首次真实集成时给 PM checkpoint，继续授权工作；checkpoint 不是审批。Worker 不使用辅助 agent，不读取/管理/等待 Zcode。关键业务/越权/未授权业务删除给出具体影响沿 Worker→PM→Supervisor，普通文件内实现与证据组织自主。
+
+实现前本人完整读本合同及 PM16 README 当前任务/领域合同、PLAN、WEB 的 API/Node 编辑/onboarding/债/正常 build，REFERENCE_NOTES 本题；PM02 README 当前合同/状态、[node-onboarding](../../PM02/workers/node-onboarding.md#4-同源信任旧数据并发与旧连接)的现管理/信任边界、[#2003 原完整 task](../../PM02/workers/credential-invalidation.md)。旧 1817/2001/2003 只理解未改 provider 和证明限制，不恢复历史派工或重跑 accepted 矩阵。
+
+PRODUCT 读产品定义/Controller运行/P0/中心保存与身份/A-B/Node修改/非目标与不可违反边界；ARCHITECTURE 读总体/Controller process/共享内核/垂直包/依赖方向。由 [catalog](../../../catalog/README.md)完整读 C29-F02、C02-F71、C02-F74 及直接 Get/Update/Encode/Mask/List 的适用合同，API 读 Credential 与 Nodes 管理输入。源码本人核 NodesPage/NodeOnboarding/NodeEdit、ApiClient/types/rest/mock/unavailable/index、credential handler/updater/view/codec/repo、真实 root/router 与原认证 consumer。
+
+完整链：正常嵌入 SPA 的 Nodes editor → same-origin `ApiClient.updateCredential` → 原 C02-F74/C04-F02/codec/SQLite → 原安全四字段及真实 list → 相关管理 UI 前提失效 → 用户原显式 fresh SSH 消费新持久认证。后端 #2003 的提交后精确 Node 映射/C00-F08/shared Close/下一正常 Run 新认证、注册解除及 PM 独立矩阵已交，按当前未改版本复用；本题不修改该链，SSHTest 的主动 Close 只证明新认证消费。
+
+## 完整行为合同
+
+1. **目标与输入。** 正常 `/nodes` 明确选择已读取的安全凭据，显示目标 name/type/exact ID，再打开局部 editor。原创建入口保留。安全 view 仍恰 `id/name/type/updated_at`；编辑 name/type 从所选安全值进入本地副本。用户名和 secret 是用户可选的新替换值，初始为空，说明留空保持；不回显/读取旧 username/secret/ciphertext，不用掩码、默认 root 或 storage 推测旧值。type 仅 `password/private_key`，不加 passphrase/类型。
+2. **只保存明确变化。** `CredentialUpdatePatch` 仅可选 name/type/username/secret，name/type 只发相对本次安全基线的变化，非空 username/secret 替换按原 UTF-8 原样发；空替换省略。无 Trim/Base64/拆分/默认值；输入的空白原字节留给既有 provider 判断。无变化不发 PATCH，保存前 Cancel 零写。每次 Save 仅一次 `PATCH /api/v1/credentials/{encodeURIComponent(exactID)}`，不改后端 null/absent/未知字段/空值/错误规则，不调用创建或另一目标接口。
+3. **持久结果与安全错误。** 成功核 exact ID 与原四字段，清本地替换输入，更新所选目标并真实 list 重读；list 失败与已保存成功分开，保明确目标并提供原显式重读，不谎称保存失败。重读不自动选择另一凭据。保存失败保本次全部输入，安全 code/request_id 分别显示；网络/非法回包等未知结果说明可能已保存，不自动重放或称未写入。秘密只在本次控件/显式请求内存，成功、取消、换目标/API、卸载时清除，不进入 URL/log/storage/Task/持久前端 cache。
+4. **局部状态与迟到隔离。** 沿现 request token/组件状态隔离 list/Save。目标切换、显式凭据重读、Cancel、API换源、卸载结束本次 editor 并清替换秘密；迟到旧读/旧 Save 不能恢复旧 editor 或写进新目标/API。显式重读重新取得本源安全值后由用户再打开，失败不消费旧来源。原 Node 列表刷新仅作用其原状态，不能整页 remount 清独立 A、历史或另一入口。原已接受 Task 的 ID/原 Node 关联保持。
+5. **管理互斥及认证前提。** 本次 editor 与当前关联 Node 的 SSH test/host-key confirm/Bootstrap 在途互斥；进入编辑后阻止关联管理新动作，相关管理在途禁止进入该 editor。与已有 NodeEdit 的必要共享凭据/目标接线局部互斥，禁止同一状态被两 editor 同时写。明确 type 变化、非空 username 或 secret 替换属于 UI 可知的认证编辑；safe view 无旧 username，不能假称可判断其相等。认证保存成功或可能已提交的未知结果后，当前管理 Node 的 credentialId 与 exact ID 相同才清旧 SSH test/challenge/安装前提，用户通过原入口显式再测；name-only 成功及真实明确保存失败保原有效管理输入。原 Task 保原目标关联，不称撤销已发命令。保存/取消/刷新均不自动 SSH/confirm/bootstrap/Compile/Push。
+6. **后端与独立状态保持。** 后端按 #2003 实际 type/username 变化或显式非空 secret 保存才失效，同 secret 仍失效；name-only/保存失败不失效，提交后 list/close 失败仍 saved 并保真实安全 warning。Web 不从 HTTP 成功称所有旧连接已关或 Node 已运行新配置。仅目标 credential 本次明确字段/UpdatedAt 可变；ID/CreatedAt、其他 credential、全部 Node metadata/host trust、Draft/version/Revision/applied、Client/Binding、独立 A/B/history/账本水位、Task/snapshot/template 与全 schema 保持。原 polling 保留，实际独立采样写入须按原行为分列。
+
+## Reference：各自本人实读
+
+共享只读 `reference_projects/1panel-20260912`，clean HEAD `e7ef35740ccd5ea026e091ee15168a2ba35ab923`。各自核 commit/clean/hash 并本人读 `frontend/src/views/terminal/host/operate/index.vue` 全文（SHA256 `16d9b87bec791a641a641bdfebab6ee3af02a4ee065f9faed1687f0295b39091`）、`host/index.vue` 的 onOpenDialog/明确 edit actor（全文 hash `cead870f8c55b978912361e68524e2f2bc31de7000d7d2ad4453dc63c5141b32`）、`frontend/src/api/modules/terminal.ts` 全文（`7bc50a290a40b68ca62abfe8ffb58cd45ecc4b995e6292d027699c78f297db02`）。仅允许该单路径 `git -c safe.directory=...`，不改全局配置/参考源码。
+
+采用 persisted 明确目标/本地副本/显式保存与刷新、认证变动清旧测试结论；XUI 安全 view/可选 PATCH 优先，拒绝 row 秘密回读、Base64 wire、默认 root、保存前 test 门槛及 host/credential 混合拓扑。上级回执不替代本人阅读；Worker 交自己的 hash/取舍入口。
+
+## 允许路径与文档单写者
+
+Worker 最多14个 tracked 路径，未用不制造变更：
+
+- `web/src/pages/NodesPage.tsx`
+- `web/src/features/nodes/NodeOnboarding.tsx`
+- `web/src/features/nodes/CredentialEdit.tsx`（新）
+- `web/src/features/nodes/NodeEdit.tsx`（仅本题共享安全凭据刷新/互斥必要接线）
+- `web/src/api/types.ts`
+- `web/src/api/ApiClient.ts`
+- `web/src/api/restApiClient.ts`
+- `web/src/api/mockApiClient.ts`
+- `web/src/api/unavailableApiClient.ts`
+- `web/src/api/index.ts`
+- `web/src/api/credential-update.test.ts`（新）
+- `web/tests/CredentialEdit.component.test.mjs`（新，含本题 REST 入口）
+- `web/tests/NodesPage.component.test.mjs`（只受影响实际入口）
+- 本文件（PM 先冻结；Worker 只写下方交付记录）
+
+各自 assigned `.local/credential-edit/` 可放本题新 literal/预先 oracle/proof source/新 DB-key/结果/cache。Worker 最小随交入口取该目录 `source/README.md`、`run.py`、`seed.go`、`snapshot.py`、`browser.mjs` 及必要薄本地 SSH/凭据解码源；具体文件内组织自主。无 Go 业务/schema/migration/package/依赖变更或业务删除授权；额外必要 tracked 路径/责任变化沿原链给具体影响。
+
+PM 单写13个 current/catalog，与产品同 PR：PM16 README/PLAN/WEB/REFERENCE_NOTES、PM02 README/node-onboarding、core STATUS/ARCHITECTURE/DELIVERY_STAGES、catalog API_COMMANDS/active_function_ownership.csv/FUNCTION_CONTRACTS.md/active_call_edges.csv。本文件是本结果唯一冻结落点；README/PLAN 原位替换旧 #2001 活动指派，旧有效证明仍直达。WEB/PM02/onboarding 只修正当前缺口与转接，1817/2001/2003 旧证明范围保持；STATUS 只本能力/主链缺口，协调/协作保全不改。普通文档差异由 PM 在本题修复。
+
+catalog 只 C29-F02 responsibility/input/output/state_contract/debug_event/test/paths/active_worker_task/calls 九格及 C02-F74 called_by_or_actor 一格，最多10 cells；唯一新增 C29-F02→C02-F74，F71 不重复。两完整 MD 同 CSV、含 Paths/task；534 身份/owner/points/name/其他 cells、532 其他 MD 块及950原 edges/raw 保持。C29 旧“secret只创建”原位调整为创建/本题替换请求内存，C02-F74 原后端合同及证明不改。
+
+## 随交材料与 PM 独立亲验
+
+Worker 随实现交完整可运行 source、准确命令/前提/输入/oracle/结果与限制，支持 PM 自己不同新 literal/fresh DB-key；不能只给 PASS、compile-only marker 或 fixture HTTP。薄复用原 Node 编辑 source 的正常 build/browser/全表 snapshot 模式：`/work/xui/.local/role-resources/01a128ef-2e2c-7512-aca7-1ff03efef2c5/task-evidence/source/README.md`。只复制需适配的最小源到本题 `.local` 并留来源 hash，旧 DB/key/binary/材料不改、不重包。#2003 原独立材料只在 `/work/xui/.local/role-resources/01a12930-c5e3-7da2-a47a-5835846d223a/task-evidence/`，本题不重跑缓存/late-generation 矩阵。
+
+PM 在派工前固定自己的新 literal 与 credential presence oracle 于 `.local/credential-edit/pm-proof/`；Worker 保留原 bytes，可由自己不同输入运行同 source。oracle 只由预先明确输入计算，不能读取实际 Save 结果构造 expected，也不 SQL 预置更新后结果。允许预备现存 Node/加密 credential/原 host trust 及独立非零各表状态；fixture 历史 revision/applied/Task 只保全载体，不作 Compile/远程 Bootstrap 证明。原始 secret/DB-key/raw0600，不输出公开材料。
+
+必须交且 PM 本人亲跑：
+
+1. 正常 `web/build-production.sh` 嵌入 SPA/唯一 Controller executable/原 HTTP/真实迁移 SQLite，页面明确已有 credential；Cancel/no-change 零 PATCH/零写，name-only 真 Save 与安全列表更新。
+2. 同对象明确新 username/原 password bytes 真 Save，password/private_key 选择及相应新秘密原 bytes 进入原持久认证；只本次 presence 字段/time 改变。同 DB-key 新 Controller/新 browser 通过实际安全选择/editor 控件回读名称/type/ID，username/secret 仍空且安全 HTTP 四字段。
+3. 对本题受控真实本地 SSH 目标，经原显式 fresh SSH 最小证明新 username/password/private-key 可认证及原 command 成功，原 host trust 保持。可用现 x/crypto SSH 薄测试服务器/设施，正常 polling 不关闭；实际采样请求/诊断与独立写入分列，不将 SSHTest 主动 Close 冒作 #2003 缓存失效证明。无自动安装/Compile/Push。
+4. 至少一个真实 SQLite UPDATE 后 abort 保存失败/安全 code-request_id/保输入/全表零 partial，再由用户原 Save 明确恢复。仅新 DB 内临时故障 trigger，清除后完整原 schema 比较保持，不能改生产 schema。每个阶段对照全部15个非空业务表/完整 schema、其他 credential/Node/trust、独立 Draft/身份/A-B/history/水位/Task/snapshot/template；按请求字段给允许变化，不关闭组件/polling冒纯读证明。
+5. 本题 focused 公共 component/REST 直接证明关联旧 test/challenge/安装前提失效、name-only 保留、在途互斥、unknown 可能提交保输入、明确失败保前提、原 Task 关联及无保存自动管理请求；target/API/重读/Cancel/unmount 的迟到 Save/list 隔离、独立 A/历史保持。fixture 管理结果只证明 UI 交互。
+
+合理受影响 REST/Nodes/CredentialEdit/NodeEdit/Clone/A/traffic/reset、TypeScript、正常 Web+Controller build 即可；未改领域 leaf 不追加测试，不重跑旧产品矩阵。PM 独立完整读 fixed diff/provider/每个 proof 输入断言与全部 source 后亲跑关键链，不接受自报 PASS。必要材料缺失或错误前提交原未 accepted Worker 补齐，不能先 accepted 后长期自建证明。
+
+Worker 收完临时 HTTP/SSH/browser 进程、必要记录和 source manifest 后报 delivered，立即自然 final。PM 独立验收后同唯一 PR 合产品/全部适用文档，关闭2005/同步永久5，核 Worker 最新自然 final/completed/error=null、accepted/精确 archive、必要 source→stable bytes-hash及树/Git/资源闭合后才给 Supervisor delivered/立即自然 final。PM clean assigned/已合 branch/必要材料留 Supervisor 收口；Supervisor 不终验产品或管理 Worker。
+
+旧 accepted/1498/STATUS十heads/c002/PM17/old-stack/native/managed/role-probe/shared.local、两历史 accepted 未确认与 paused 保全，不 reconcile/重发/越级调查。Zcode 本题凭据/生命周期同 consumer 内聚、无划算隔离旁包，五公开标签已核空，不造队列或等待292；持续自动授权与原自然边界保持。
+
+## Worker 交付记录
+
+本节仅由 Worker 写实际固定提交、阅读/取版回执、最小材料/准确命令/结果/限制与临时资源终态。未交付不预写完成。
+
+## PM 独立验收与交付
+
+本节由 PM 在实际 fixed diff/source/关键链亲验与文档完成后填写；精确 merge/Issue/Worker/Git/资源终态落原 Issue/消息箱，不预写未来终态。
