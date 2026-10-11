@@ -11,7 +11,7 @@
 | POST | `/api/v1/security/reality/short-id` | C15-F06 附属 NewRealityShortIDHandler（无新 Function ID） | GenerateRealityShortID | PM06；integrating writer only，永久PM00/PM16 owner不变 |
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
-| GET | `/api/v1/nodes/{id}` | C02-F10 | C03-F04 | PM02 |
+| GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md) |
 | PATCH | `/api/v1/nodes/{id}` | C02-F11；C29-F02 #2001已有Node editor消费原handler | C03-F02；四字段presence、原persisted Node及pool/trust边界 | PM02；integrating PM16只接Web consumer |
 | DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
 | POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
@@ -181,7 +181,7 @@ C29-F02 [#2001合同与独立验收](../pm/PM16/workers/node-edit.md#pm-独立�
 
 ### 未使用 Node 受限 DELETE #2009
 
-[PM02完整任务](../pm/PM02/workers/unused-node-delete.md#pm-独立验收与收口) 已接通 `DELETE /api/v1/nodes/{id}`：path为已有exact NodeID，bodyless/noquery，无options/cascade，Web一次encodeURIComponent，Go只native PathValue，不调用C02-F02。C02-F12→C03-F03→C01-F09附属受限DeleteUnused在同DB原tx确认存在、检查八表任意该node_id关联行均无，才唯一Node DELETE并确定commit。八表为node_drafts/node_revisions/node_client_bindings/node_ssh_host_keys/node_snapshots/node_quota_policies/client_contribution_watermarks/tasks；empty Draft、disabled/empty Binding、unconfirmed trust、offline snapshot、zero A/watermark、历史终态Task都409 CodeConflict。缺失404，依赖503，SQL/tx保原500 INTERNAL_ERROR/generic internal error/cause/request_id及writer error。
+[PM02完整任务](../pm/PM02/workers/unused-node-delete.md#pm-独立验收与收口) 已接通 `DELETE /api/v1/nodes/{id}`：path为已有exact NodeID，bodyless/noquery，无options/cascade，Web一次encodeURIComponent，Go只native PathValue，不调用C02-F02。C02-F12→C03-F03→C01-F09附属受限DeleteUnused在同DB原tx确认存在、检查原八表加node_observations共九来源任意该node_id关联行均无，才唯一Node DELETE并确定commit。原八表为node_drafts/node_revisions/node_client_bindings/node_ssh_host_keys/node_snapshots/node_quota_policies/client_contribution_watermarks/tasks；empty Draft、disabled/empty Binding、unconfirmed trust、offline snapshot、zero A/watermark、历史终态Task都409 CodeConflict。缺失404，依赖503，SQL/tx保原500 INTERNAL_ERROR/generic internal error/cause/request_id及writer error。
 
 成功200原common data恰 `{id: exactID}` 单字段，无deleted/cascade布尔；原general NodeRepo.Delete/schema/common/polling/SSH pool保持。C00-F04同原NodeRepo注入NodeDeleter，C02-F01真实注册该route后52→53，无新Function。正常Nodes明确核ID/alias/host/port最终confirm，一次一次请求、Cancel零DELETE；提交报告与真实list错误分列、当前源pending/failed不能消费旧候选、只删目标相关局部状态失效。sameNode/source与edit-management-Clone源-A-traffic/reset双向互斥到真实settle，取消/刷新/隐藏重开/target/API A→B→A/unmount迟到隔离；失败保原confirm显式恢复，unknown可能提交不自动重放。幸存输入/Clone确认回执/原Task-Node/独立历史保持，无自动解绑/删credential或附属行/远端卸载/新pool失效/SSH-Bootstrap-Compile-Push。完整已使用Node级联仍后继；PM本人不同派工前literal/freshDB-key正常SPA/HTTP/SQLite与同key新Controller-browser独立亲验40结果/19完整快照/15非空表全行列BLOB/schema通过，真实误建/Cancel/单删/emptyDraft-zeroA409/AFTER DELETE先写后ABORT零partial原确认恢复已核。12正常命令exit0，原五Go/七Web按未变代码复用；11条polling诊断与独立其它表0写分列，typedtrust/Task/history不新证SSH/Core/cache。实际input/oracle/source/命令及限制只取本任务。
 
@@ -260,6 +260,12 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 既有 `GET /api/v1/nodes/{id}/draft` 的 common data中 `draft.last_applied_revision` 返回中心持久确认的revision标识，初始空字符串。它与当前 `draft_version/document` 分开；之后的中心保存只更新编辑内容，保持旧applied，成功finalize只更新标识且不覆盖新编辑/时间。PATCH返回同一持久字段，caller不能用保存输入推进它。前向2013 migration保留既有身份，不从旧记录初始化假成功。
 
 本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
+
+### Node 最近完整观察 GET 与生产采集 #2011
+
+`GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
+
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。
 
 ## 保存配置模板原六类outbound #1988 新两P0inbound #1990
 

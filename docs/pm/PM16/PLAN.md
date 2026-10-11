@@ -1,5 +1,9 @@
 # PM16 当前 Web 接入计划
 
+当前 #2011 最近完整观察/正常只读详情由 integrating PM09-2011 接通，完整合同与亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。正常Nodes明确详情、关闭、重读只取同DB已保存观察；原管理/Clone/A/Task保持。history/可信readiness/持久同步执行展示仍独立，不据旧观察宣称当前在线或限制已执行。新增node_observations纳入原DeleteUnused同tx保护，以下#2009八表与15非空表证明保留其原交付时点。
+
+## 已交 #2009 证据与保全
+
 正常 Nodes 未使用 Node 删除 [#2009](https://github.com/wcyws/xui/issues/2009)由唯一 integrating `PM02-2009` 沿原授权完成独立产品验收，直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。Assigned `/work/xui/.worktrees/pm02-unused-node-delete`、唯一 branch `codex/pm02-unused-node-delete`、基线 `2628d9ff11a44e43aecfb8bb585cb9053283316d`；31产品测试+task/13 PMdocs/七row48cells同唯一PR2010，精确结果取 [PM02唯一任务](../PM02/workers/unused-node-delete.md#pm-独立验收与收口)。
 
 正常Nodes最终exact目标确认、bodyless单删、同DB原tx八表任意行占用保护、单字段报告/真实list与局部目标更新已接通。PM同Role继任独立读fixed/provider/最新四source及派工前不同input/expected/oracle，以新DB/key/正常binary亲跑正常embeddedSPA/原HTTP/SQLite通过：40结果、19完整快照、全15非空表/allrows/columns/BLOB/fullschema，仅明确Create/Delete Node差量；Cancel零DELETE、emptyDraft-zeroA真实占用409、AFTER DELETE非FK先写后ABORT零partial与原确认恢复、同key新Controller/browser已删缺席和幸存控件回读。12正常子命令与runner退出0，所有启动/停止跨度与trigger安装/失败/移除已核，11条polling诊断与独立其它表0写分列。

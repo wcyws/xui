@@ -1,5 +1,11 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 当前 Node 最近完整观察与正常详情 #2011
+
+由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
+
+BuildController只装配同DB/transactor的NodeDetailReader；生产polling注入完整writer，原消费者/资源生命周期保持。现迁移最高3007/create_node_observations，保原2001..2014及3006身份；GET注册后共54路由。
+
 ## 中心 REALITY ShortID 附属 HTTP 装配 #1896
 
 [PM06 #1896](../PM06/workers/reality-shortid-form.md#pm-独立验收与交付)新增 `Services.RealityShortIDGenerator` 直绑既有 `security.GenerateRealityShortID`，BuildController仅注入，BuildRouter注册bodyless POST `/api/v1/security/reality/short-id`，计数40→41。原common Result/no-store返回一个short_id，缺seam503/生成失败500；生成无DB/SSH/保存或应用。PM独立生产嵌入SPA/新SQLite生成、原Save、同库新进程新页面重开/Compile通过；精确合同、材料和限制取任务，永久平台owner不变。
@@ -169,7 +175,7 @@ PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `
 ## 尚未闭合的主链
 
 - #1789 已接通 `node.push` 的Task创建/注册/进程执行与结果读取；其他Task的生产调度、Retry HTTP、SetPhase、Task日志/events/artifact、取消及相应持久化/HTTP仍为独立规划，不因本次结果删除。
-- Dashboard持久读侧已接通；正式命令现接入#1456已持久贡献轮询，仍独立读取可信三字段快照。持续采集与可信三字段快照写入、完整observation latest/history/applied仍由对应provider后继闭合，贡献入账不推导ready。
+- Dashboard持久读侧已接通；正式命令现接入#1456已持久贡献轮询，仍独立读取可信三字段快照。完整observation latest与正常只读详情已由#2011接通；持续可信三字段快照写入及history/applied仍由对应provider后继闭合，贡献入账不推导ready。
 - 已有Draft GET/PATCH/validate/compile不重复派遣；#1789 消费保存输入，已接通固定revision/Bundle→真实Apply回包→中心applied。现Draft工作区与本包Client身份/完整Binding网页已消费既有接口；完整协议/身份管理、差异/Revision/Rollback、Profile/Bootstrap来源及unknown的现场运行证据确认仍由对应owner后继完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
