@@ -13,7 +13,7 @@ try {
   const second = { ...first, id: 'credential/two', name: 'safe two' };
   let finish, delayed = false, failure = null, saved = [], invalidated = [], calls = [], cancelled = 0;
   const api = { kind: 'rest', updateCredential: async (id, patch) => { calls.push([id, patch]); return delayed ? new Promise(resolve => { finish = resolve; }) : failure ? { ok: false, error: failure } : { ok: true, value: { ...first, ...Object.fromEntries(Object.entries(patch).filter(([k]) => ['name', 'type'].includes(k))) } }; } };
-  const tree = (credential = first, client = api) => React.createElement(ApiProvider, { client }, React.createElement(CredentialEdit, { credential, onSaved: v => saved.push(v), onCancel: () => cancelled++, onAuthChanged: id => invalidated.push(id) }));
+  const tree = (credential = first, client = api) => React.createElement(ApiProvider, { client }, React.createElement(CredentialEdit, { credential, onSaved: v => saved.push(v), onCancel: () => cancelled++, onAuthChanged: id => invalidated.push(id), onPendingChange: () => {} }));
   const button = label => renderer.root.findAllByType('button').find(b => b.children.includes(label));
   const control = label => renderer.root.findByProps({ 'aria-label': label });
   const change = async (label,value) => act(async () => control(label).props.onChange({ target: { value } }));

@@ -3,13 +3,12 @@ import { useApiClient } from '../../api';
 import type { ApiError, CredentialUpdatePatch, CredentialView } from '../../api';
 import { ErrorBlock } from '../../components';
 
-export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged }: {
+export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged, onPendingChange }: {
   credential: CredentialView; onSaved: (value: CredentialView) => void;
-  onCancel: () => void; onAuthChanged: (id: string) => void;
+  onCancel: () => void; onAuthChanged: (id: string) => void; onPendingChange: (id: string, pending: boolean) => void;
 }) {
   const client = useApiClient();
   const request = useRef(0);
-  const inFlightAuth = useRef<string | null>(null);
   const [name, setName] = useState(credential.name);
   const [type, setType] = useState(credential.type);
   const [username, setUsername] = useState('');
@@ -18,7 +17,7 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged }:
   const [error, setError] = useState<ApiError | null>(null);
   useEffect(() => {
     setName(credential.name); setType(credential.type); setUsername(''); setSecret(''); setPending(false); setError(null);
-    return () => { request.current++; if (inFlightAuth.current) onAuthChanged(inFlightAuth.current); inFlightAuth.current = null; };
+    return () => { request.current++; };
   }, [client, credential]);
   const patch: CredentialUpdatePatch = {};
   if (name !== credential.name) patch.name = name;
@@ -31,22 +30,21 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged }:
   async function save() {
     if (!changed || pending) return;
     const token = ++request.current;
-    setPending(true); setError(null); inFlightAuth.current = authChanged ? credential.id : null;
+    setPending(true); setError(null); onPendingChange(credential.id, true);
     const result = await client.updateCredential(credential.id, patch);
+    if (authChanged && (result.ok || result.error.cause !== 'backend_error')) onAuthChanged(credential.id);
+    onPendingChange(credential.id, false);
     if (token !== request.current) return;
-    setPending(false); inFlightAuth.current = null;
+    setPending(false);
     if (!result.ok) {
       setError(result.error);
-      if (authChanged && result.error.cause !== 'backend_error') onAuthChanged(credential.id);
       return;
     }
     if (result.value.id !== credential.id) {
       setError({ phase: 'fetch', cause: 'invalid_response', message: '凭据保存目标不匹配' });
-      if (authChanged) onAuthChanged(credential.id);
       return;
     }
     setUsername(''); setSecret('');
-    if (authChanged) onAuthChanged(credential.id);
     onSaved(result.value);
   }
   return <section aria-label="编辑已有凭据">
@@ -63,6 +61,6 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged }:
       <button disabled={pending || !changed} onClick={save}>保存凭据修改</button>
     </fieldset>
     {pending ? <p role="status">正在保存凭据…</p> : null}
-    <button onClick={() => { request.current++; if (inFlightAuth.current) onAuthChanged(inFlightAuth.current); inFlightAuth.current = null; setUsername(''); setSecret(''); onCancel(); }}>取消凭据编辑</button>
+    <button onClick={() => { request.current++; setUsername(''); setSecret(''); onCancel(); }}>取消凭据编辑</button>
   </section>;
 }
