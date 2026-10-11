@@ -122,7 +122,7 @@
 
 [#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。同ID认证保存后的来源/精确Node映射/C00-F08失效由独立 [#2003](workers/credential-invalidation.md)实现和证明，不能借用1817显式SSHTest的主动Close当本题缓存失效证据；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 
-PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating `PM02-2003` 直属稳定 `SUPERVISOR`，唯一 [#2003合同](workers/credential-invalidation.md)，唯一分支 `codex/pm02-credential-invalidation`。合同提交 `f2672e60`已推送，唯一正式 detached `WORKER-PM02-2003`已从该版开始整个可验收结果；PM单写本题current/catalog，收到固定实现及完整材料后独立亲验、同产品PR合并并收口生命周期。name-only/保存失败、host trust及独立状态保持，无凭据编辑UI或保存自动运行。正式启动、实际配置与终态取Issue/原消息箱；旧1817/2001已交不重验。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。integrating `PM02-2003` 直属稳定 `SUPERVISOR`，唯一 [#2003合同与独立验收](workers/credential-invalidation.md#pm-独立验收与交付)。原同ID认证保存后的同步来源/精确映射/C00-F08注册解除及shared失效已接通；PM本人不同新literal/fresh32-byte key在正常BuildController/StartController/原Router执行PATCH→SQLite→真实SSH正常Run，两个关联Node旧close/新auth、另一Nodecache、name-only/真实保存失败/late generation和完整15表/schema保持均通过。相关source/失败/生命周期/原wire三包focused和Controller编译通过，无前端变化不重跑旧矩阵。唯一Worker已自然final/completed/error=null；独立验收、唯一产品PR/Git与accepted/archive/必要材料stable收口的精确结果取Issue/原消息箱，不预写终态。永久PM02/03/16/00 ownership不变；凭据编辑UI与完整Node CRUD仍后继，无保存自动远端动作。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
 
 ## 接口与任务证据
 

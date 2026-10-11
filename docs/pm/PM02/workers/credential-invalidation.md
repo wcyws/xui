@@ -72,7 +72,7 @@ Worker固定提交及本人的必要proof source/input/oracle/result manifest交
 
 ## Worker 交付记录
 
-唯一 WORKER-PM02-2003 已完成本人实现与可运行材料，待 PM 独立新输入亲验/merge/accepted/archive。源码固定 `102e3c62315b0e28161c430528a6c47a688db97a`；本人 fetch/read PM 文档 `af2b2ba02f48bfa65ba4a15ac33c9c9e189dda80` 的完整指定 current/API/五 Function 正文及精确 diff，代码先提交后在原 detached 集成至 `ce03a505182a6b1319cfd11cdb37c5e38a01ba61`，原冻结行为 SHA256 `b3a6946b95ec587f4ac1865311edb1e19ff6bec142e78524ef1ad80eec6ddf46` 未改；无新 branch/PR/push、辅助 agent 或业务删除。
+唯一 WORKER-PM02-2003 已完成本人实现与可运行材料，固定最终提交 `570c9128094727272ed75015282330f1c8990446`并自然final/completed/error=null；PM本人独立亲验结果见下节，产品/Git与accepted/archive精确终态取原Issue/消息箱。源码固定 `102e3c62315b0e28161c430528a6c47a688db97a`；本人 fetch/read PM 文档 `af2b2ba02f48bfa65ba4a15ac33c9c9e189dda80` 的完整指定 current/API/五 Function 正文及精确 diff，代码先提交后在原 detached 集成至 `ce03a505182a6b1319cfd11cdb37c5e38a01ba61`，原冻结行为 SHA256 `b3a6946b95ec587f4ac1865311edb1e19ff6bec142e78524ef1ad80eec6ddf46` 未改；无新 branch/PR/push、辅助 agent 或业务删除。
 
 实现闭环：旧 NewCredentialUpdater 保持，production 使用 WithChanges 注入单 Controller 的 PM02 ChangeEvents；实际 kind/username 变化或显式 secret 保存成功后，原 context 一次 NodeRepo.List 做 exact CredentialID/返回顺序映射，C00-F08 绑定同一既有 manager 并逐 Node CloseConnection/聚合 cause。提交后 List/close 失败返回原 committed Mask 四字段，安全 warning 保真实 cause；不回滚/重试/另建 pool。Build 的可失败步骤之后绑定一次；Start 的 HTTP 返回、取消与 Dispatcher 排空之后解除，继而关 manager，DB 仍 caller 持有。只改本人授权10个源码/测试路径；未用 controller_test/handler_test 不制造变更，本交付段为第11个 Worker tracked 路径。
 
@@ -88,4 +88,27 @@ Worker固定提交及本人的必要proof source/input/oracle/result manifest交
 
 `proof/focused-final.log`通过 credential/update/source、app接线/正常退出/HTTP失败/原恢复失败、原credential HTTP输入/四字段/common code/request_id检查。真实commit后原context取消→原Node List失败仍保saved view，warning errors.Is(context.Canceled)；fixture exact mapping/空关联/一项close失败继续及全部cause/解除后零List，已进入callback正常完成。原Dispatcher/TaskRunner/SQLite终态写完才解除的独立测试 `proof/dispatcher-drain.log`通过。Controller Go编译 `proof/controller-build-final.log`通过；仅编译，不将fresh SPA marker二进制当网页运行证明。gofmt/diff/13路径核通过，不重跑前端或旧历史矩阵。
 
-必要 source/input/预先oracle/result/准确命令/Reference与资源核对在 assigned `.local/credential-invalidation/`，delivery-manifest.json及delivery.md为最终入口。全部本人临时HTTP/SSH/测试执行已退出，manager关闭/caller DB可用后由test关闭、无残留WAL/SHM或本人测试进程；缓存非验收材料。PM本人不同输入亲验、12 current/catalog完整复核、产品PR/merge、Issue/tracking、Worker自然final/accepted/archive、必要材料stable保全及任务树回收仍由 PM 完成。已交2001/旧accepted、1498/STATUS保全十heads/c002/PM17/old-stack/native/managed/role-probe/shared.local、两历史accepted未确认和paused保持，不reconcile/重发/越级调查。
+必要 source/input/预先oracle/result/准确命令/Reference与资源核对由delivery-manifest.json及delivery.md进入，已由PM逐份hash核验并复制必要原件至PM assigned `.local/credential-invalidation/stable/worker/`，source→stable原字节/hash一致。117份4911512bytes包含完整源码/输入/DB/oracle/结果/命令与原manifest；唯一编译marker binary为可再生输出，不作为生产网页证明/必要保全，原hash/日志保留，checkout/cache不打包。全部本人临时HTTP/SSH/测试执行已退出，manager关闭/caller DB可用后由test关闭、无残留WAL/SHM或本人测试进程。PM负责12 current/catalog复核、同产品PR合并和Issue/tracking/accepted精确archive/任务树收口，精确结果只落原Issue/消息箱。已交2001/旧accepted、1498/STATUS保全十heads/c002/PM17/old-stack/native/managed/role-probe/shared.local、两历史accepted未确认和paused保持，不reconcile/重发/越级调查。
+
+## PM 独立验收与交付
+
+PM本人完整读fixed diff、新来源/接线/全部proof source，以及原Get/Update/NodeRepo.List/Mask/ResolveAuth/codec/manager/Dial/Run/原HTTP/router和所用all-table/Document fixture；43份固定源码快照与本人checkout同字节。Worker必要117份材料全hash验证，实际current版本取得/集成、最新natural final/completed/error=null均已实核。验收未委托上级或辅助agent。
+
+2026-10-11本人于原assigned `6de43894`集成实现，以不同新literal/fresh32-byte key和独立run_dir亲跑 `TestCredentialInvalidationProduction`，先准备自身input/oracle；原正常BuildController/StartController/BuildRouter的HTTP PATCH→真实迁移SQLite/AES→原同manager普通Run/受控真实SSH通过。预热1/1/1；成功secret更新后2/2/1、两个目标旧连接各close1，另Node保持原cache。name-only/相同type-username/null secret与真实SQLite保存失败保cache；显式same secret失效，之后事件在无cache实际认证中递增原generation，旧dial CONFLICT/publish、零命令并关闭，后续新auth4/3/1；解除后新保存不再调用旧pool，HTTP/Dispatcher收尾后manager关闭且caller DB仍可用。
+
+本人独立解读完整before/逐阶段snapshot与HTTP/result，并按原presence逐请求对照：name-only仅name/time可变，后续secret阶段仅ciphertext/time可变；目标ID/CreatedAt保持。全部15表均含非零既存输入，完整16项schema对象及所有其他credential/Node/trust/独立Draft/revision/applied、Client/Binding、A-B/账本水位、Task/snapshot/template保持。SQLite integrity为ok、无残留trigger；四字段view/request_id/错误code保持，输入/key/DB/raw snapshots0600且不输出秘密。预存frozen/applied仅保全输入，不作Compile/Apply声明。
+
+本人命令（cwd为PM assigned，Go1.25.0，无新增依赖）：
+
+```sh
+GOCACHE=$PWD/.local/credential-invalidation/cache XUI_CREDENTIAL_INVALIDATION_TEST_INPUT=$PWD/.local/credential-invalidation/pm-proof/input.json /usr/local/go/bin/go test -count=1 -timeout=60s -run '^TestCredentialInvalidationProduction$' -v ./internal/controller/app
+GOCACHE=$PWD/.local/credential-invalidation/cache /usr/local/go/bin/go test -count=1 -timeout=60s -v ./internal/controller/credentials ./internal/controller/app ./internal/controller/httpapi/credentials -run 'TestCredentialUpdater|TestChangeEvents|TestWireCredentialInvalidation|TestCredentialInvalidation|TestBuildController$|TestStartController|TestHandleUpdateCredential'
+GOCACHE=$PWD/.local/credential-invalidation/cache /usr/local/go/bin/go build -o .local/credential-invalidation/pm-proof/xpanel-controller ./cmd/xpanel-controller
+python3 .local/credential-invalidation/pm-proof/check_result.py
+python3 .local/credential-invalidation/catalog/audit_documents.py
+git diff --check
+```
+
+关键链exit0；相关三包25个top-level focused通过、0FAIL/0SKIP，source exact/context/空关联/提交失败/close继续、真实commit后List取消cause、正常/HTTP失败/恢复失败及原Dispatcher终态排空后解除均覆盖，Controller编译exit0。本人最初shell无go PATH，改用已装`/usr/local/go/bin/go`后执行上述真实命令，不增加依赖或更改全局配置；无Web修改不重跑前端/旧accepted矩阵。结果在PM `.local/credential-invalidation/pm-proof/{input,oracle,independent-result-audit}.json`、`run/`及`logs/`；stable材料和source→stable核对由 `.local/credential-invalidation/stable/worker-source-stable-manifest.json`进入，待Supervisor收口本PM clean assigned后仍沿原manifest核必要原件。
+
+本题12个current/catalog已完整相关复读并原位替换同ID失效缺口/旧错误投影；24许可cells、五完整MD块与CSV一致、仅C04-F02→C01-F10新边，534身份/owner/points/name、529其他MD块、原949edges及其余raw保持；STATUS协调/保全原文和旧1817/2001有效证据保持。实际产品合并、Issue2003关闭/永久38同步、Worker独立accepted/精确archive及tree/Git资源尾项以原Issue终包为准，无已获准未完成产品债。
