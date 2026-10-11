@@ -2,7 +2,7 @@
 
 ## 当前任务与版本
 
-唯一能力 [#2009](https://github.com/wcyws/xui/issues/2009)，integrating `PM02-2009` 直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)，相关 Web [#5](https://github.com/wcyws/xui/issues/5)。PM assigned `/work/xui/.worktrees/pm02-unused-node-delete`、唯一 branch `codex/pm02-unused-node-delete`，基线 `2628d9ff11a44e43aecfb8bb585cb9053283316d`。本合同由 PM 先冻结并提交推送，再创建唯一正式 detached `WORKER-PM02-2009`；当前尚未创建、没有产品完成声明。原自动推进授权、paused0 保持，普通 checkpoint 不是审批。
+唯一能力 [#2009](https://github.com/wcyws/xui/issues/2009)，integrating `PM02-2009` 直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)，相关 Web [#5](https://github.com/wcyws/xui/issues/5)。PM assigned `/work/xui/.worktrees/pm02-unused-node-delete`、唯一 branch `codex/pm02-unused-node-delete`，基线 `2628d9ff11a44e43aecfb8bb585cb9053283316d`。本合同由 PM 先冻结并提交推送，再创建唯一正式 detached `WORKER-PM02-2009`；冻结d6ca09be后已创建唯一Worker thread `01a12a22-ade1-7353-9628-ecba5b3c2fa4`、首turn `01a12a22-aec5-7412-9593-9b388f641893`，实际Sol/max never/full、detached冻结HEAD，产品尚未交付。原自动推进授权、paused0 保持，普通 checkpoint 不是审批。
 
 原始指派 `/work/xui/.local/supervisor-unused-node-delete-20261011/assignment.md` SHA256 `4e17e61227d637f906dd20d0b9643178ea50143fda4a3a37acadbe8bd022b7b5`，同目录 `scope.json`、`intake.json`、`cycle-publication.md` 全文适用；[本任公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6107126163)。本页是本结果唯一行为/交付合同，精确路径与 catalog 权限以 scope 为准。
 
@@ -95,7 +95,7 @@ catalog严格最多七行48cells及七完整MD镜像含Paths/Worker task，Imple
 
 正常browser关键路径必须可用外部输入跑：原真实 createNode表单创建误建空Node→原exact成功POST NodeID绑定→Cancel零DELETE→最终确认单删/同ID单字段report/真实list；至少empty Draft/zero A真实占用409；原无附属abort目标安装真正 `AFTER DELETE ON nodes ... RAISE(ABORT,...)` 非FK trigger→原confirm DELETE SQL500/all表零partial→明确移除trigger后在原confirm显式恢复；同DB-key新Controller/新browser真实列表已删缺席、幸存管理/edit/Clone/A目标可选。不能通过删除占用行实现成功。
 
-全15基线表须非空，完整schema项/all rows/all columns/BLOB逐项oracle：`schema_migrations`、`ssh_credentials`、`nodes`、`node_ssh_host_keys`、`node_drafts`、`node_revisions`、`global_clients`、`node_client_bindings`、`node_snapshots`、`tasks`、`templates`、`node_quota_policies`、`client_traffic_policies`、`client_traffic_usage`、`client_contribution_watermarks`。只允许指定real Create/Delete的精确Node差量。seed→启动、每一步读/写、trigger完整schema安装/失败/移除、shutdown、同key重启/重读跨度分别核；schema不能exclude或只数table。原polling保持，实际diagnostic与独立写的snapshot结论分列。历史Revision/applied/Task/typedtrust为保全哨兵，不冒称本题SSH/Core/pool/Compile/Push。
+全15基线表须非空，完整schema项/all rows/all columns/BLOB逐项oracle：`schema_migrations`、`ssh_credentials`、`nodes`、`node_ssh_host_keys`、`node_drafts`、`node_revisions`、`clients`、`node_client_bindings`、`node_snapshots`、`tasks`、`templates`、`node_quota_policies`、`client_quota_policies`、`client_traffic_usage`、`client_contribution_watermarks`。只允许指定real Create/Delete的精确Node差量。seed→启动、每一步读/写、trigger完整schema安装/失败/移除、shutdown、同key重启/重读跨度分别核；schema不能exclude或只数table。原polling保持，实际diagnostic与独立写的snapshot结论分列。历史Revision/applied/Task/typedtrust为保全哨兵，不冒称本题SSH/Core/pool/Compile/Push。
 
 ## PM 派工前独立输入与亲验
 
@@ -103,9 +103,15 @@ PM已在创建Worker之前独立编写不同literal `pm02-2009-personal-4b92d713
 
 PM亲自完整读最新fixed/provider/source/输入断言，再在自己新run-root、DB/key、normalbinary运行外部预先输入；允许复用Worker可运行入口，独立性来自预先输入/判断/亲跑。不使用Worker的旧key/DB/输入/已知输出，不以PASS文本或测试名代替。材料缺失返原未accepted Worker，必要修正在同一原合同与会话，不先accept再另开证明任务。
 
+## 基线 schema 事实修订 v2
+
+原冻结 `d6ca09be` 的十五表清单与PM预先expected/oracle误写了 `global_clients`、`client_traffic_policies`；派工前基线实际名称为 `clients`、`client_quota_policies`，直接依据 clients migration:31、traffic migration:44、app/migrations_test.go:138与获准stable snapshot.py:30。本修订只改该既有事实及直接派生oracle，不改migration、创建兼容表、忽略表或放宽完整schema比较，八guard/产品目标/scope不变。
+
+保留原冻结commit及 `.local/unused-node-delete/pm-proof/original-d6ca09be/` 的错误expected/oracle/pre-dispatch哈希；当前corrected expected/oracle hash与依据写 `schema-fact-v2-sha256.json`，input/key原bytes相同。该修订依据先存基线schema，不来自运行产品输出；原pre-dispatch记录不冒称已正确。唯一Worker已创建，PM发布本修正版后沿原Worker定向取得/集成回执，产品尚未accept。最新验收读取current corrected expected/oracle并核v2 manifest。
+
 ## Worker 执行与交付
 
-尚未启动。由唯一Worker填写本人identity/Reference、固定commit、真实验证和最新运行材料，PM交回后接手本页。
+已创建上述唯一Worker，尚未交回产品。由该Worker填写本人identity/Reference、固定commit、真实验证和最新运行材料，PM交回后接手本页。
 
 ## PM 独立验收与收口
 
