@@ -129,14 +129,16 @@
 |---|---|
 | Owner | PM00 / Controller Platform, Store Core & Task Runtime |
 | Kind / points | orchestrator / 3 |
-| Responsibility | Register PM-owned callback that closes cached node connections when a credential changes. |
-| Input | event source/SSH pool |
-| Output | unsubscribe func |
+| Responsibility | 将本Controller的PM02窄凭据变更来源绑定到原shared CloseConnection，返回解除该实际绑定的函数。 |
+| Input | 本Controller PM02同步来源；同一shared SSH manager的CloseConnection |
+| Output | unsubscribe func；逐Node关闭的真实error回传到来源 |
 | Caller / actor | process entrypoint / container lifecycle |
 | Calls | C05-F03 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | APP_WIRE_CREDENTIAL_INVALIDATION |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | BuildController在可能失败的构建步骤后仅注册一次，不启动SSH或依赖optional polling。来源提供提交后精确关联NodeID，逐Node调用C05-F03，一项失败仍处理其余并聚合cause。Controller保存实际解除函数；StartController原HTTP/取消/Dispatcher排空后先解除再关shared manager，caller再关DB。解除后新更新不再查询映射或调用旧callback，已开始的同步callback沿原调用完成。无新pool、队列或后台consumer。 |
+| Result / debug | APP_WIRE_CREDENTIAL_INVALIDATION；已提交list_nodes/close_connection失败由来源安全warning保cause，保存仍成功。 |
+| Minimal verification | 按#2003唯一任务验证同Controller真实注册/解除、构建失败无绑定、正常及失败退出收尾；原PATCH→SQLite→两共享Credential Node旧连接关闭/新认证及另一Node缓存保持，事件驱动late dial拒绝publish。 |
+| Paths | internal/controller/app/credential_invalidation.go; internal/controller/app/controller.go; internal/controller/app/start_controller.go |
+| Worker task | docs/pm/PM02/workers/credential-invalidation.md |
 
 
 ## C01-F01 — `Migrate(ctx)`
@@ -298,11 +300,13 @@
 | Responsibility | 查询节点列表。 |
 | Input | NodeFilter |
 | Output | []Node |
-| Caller / actor | C03-F05;C22-F01;C28-F01 |
+| Caller / actor | C03-F05;C22-F01;C28-F01;C04-F02 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | NODE_REPO_LIST |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Paths | internal/controller/store; migrations/controller |
+| Worker task | C01-F10 |
 
 
 ## C01-F11 — `ClientRepo.Create(ctx, client)`
@@ -2304,9 +2308,11 @@
 | Output | CredentialView |
 | Caller / actor | C02-F01 |
 | Calls | C04-F02;C02-F02;C02-F03 |
-| State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
-| Result / debug | API_CREDENTIAL_UPDATE；CredentialView包含id/name/type/updated_at，不回传秘密。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 原path唯一exact CredentialID及可选name/type/username/secret输入、null/absent/未知字段语义不变；只一次调用C04-F02，返回同id/name/type/updated_at四字段及原common code/request_id。成功保存认证的同步失效在callee完成；name-only或保存失败不失效。提交后映射/close失败仍为saved成功，安全warning归来源；无新route、秘密回读或自动SSH测试/安装/Compile/Push。 |
+| Result / debug | API_CREDENTIAL_UPDATE；CredentialView恰id/name/type/updated_at，无username/secret/ciphertext/created_at，原cause/request_id保持。 |
+| Minimal verification | #2003原handler输入/四字段/common envelope与失败cause测试；PM独立本人freshliteral/freshDBkey在正常BuildController/BuildRouter执行原PATCH→真实SQLite→shared SSH再认证，name-only/真实SQL失败及完整独立状态保持。 |
+| Paths | internal/controller/httpapi |
+| Worker task | C02-F74 |
 
 
 ## C02-F75 — `HandleDeleteCredential(w,r)`
@@ -2527,14 +2533,16 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 更新凭据。 |
-| Input | credential patch |
-| Output | CredentialView |
+| Responsibility | 按原presence语义更新凭据，成功保存认证变化后由PM02同步来源以NodeRepo.List映射全部精确关联Node。 |
+| Input | exact credential ID与原name/type/username/secret可选patch；可注入本Controller窄来源 |
+| Output | 实际仓储返回实体的安全CredentialView：id/name/type/updated_at |
 | Caller / actor | C02-F74 |
-| Calls | C04-F06;C01-F58;C01-F59;C04-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 保存后返回唯一安全投影；SSH Pool 失效等待 C00-F08/C05-F03 与 credential event-source 集成；CredentialView包含id/name/type/updated_at，不回传秘密。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Calls | C04-F06;C01-F58;C01-F59;C04-F05;C01-F10 |
+| State / side effect | 保原Get→presence merge/可选Encode→Update→唯一Mask及独立构造调用。仅实际type/username变化或显式非空secret成功保存触发；name-only/同type和username/保存失败不触发。提交后以原context一次NodeRepo.List(NodeFilter{})，仅CredentialID exact等于已更新ID，保返回顺序；通知仅opaque credential/node IDs。C00-F08同步逐Node关闭在成功view返回前完成。list/close失败保已提交view与真实cause安全warning，不回滚、重试或全pool兜底；解除后新更新不查询旧映射。只目标credential允许字段/time变化，host trust和独立业务状态保持，无自动SSH测试/安装/Compile/Push。 |
+| Result / debug | 保存后返回唯一四字段安全投影；认证变化同步通知关联Node失效。已提交映射或关闭失败以list_nodes/close_connection阶段安全warning，保真实cause，不回传秘密。 |
+| Minimal verification | 按#2003唯一任务验证实际auth变化/显式secret、name-only与同type/username、Get/Encode/Update失败零通知、提交后一次exact List/context/顺序、空关联/映射失败保saved view；真实HTTP/SQLite/shared SSH再认证与完整表/schema保全。 |
+| Paths | internal/controller/credentials/update.go; internal/controller/credentials/change_events.go |
+| Worker task | docs/pm/PM02/workers/credential-invalidation.md |
 
 
 ## C04-F03 — `DeleteCredential(id)`
@@ -2692,10 +2700,11 @@
 | Output | error |
 | Caller / actor | C00-F08;C03-F02;C03-F06;PM02 HostKeyConfirmer (post-commit) |
 | Calls | — |
-| State / side effect | 有效Node的invalidate在无cache时也递增generation；先evict再close且不持pool锁执行close。close失败不回池，late dial不能重新发布；Node PATCH、显式SSH test及信任确认提交后共用此入口。已在变更前借出的远端命令不能撤销，受影响未知结果不重放。 |
-| Result / debug | 连接资料实际变更/显式SSH测试/确认提交后失效；同ID凭据内容更新event-source/C00-F08链仍独立未闭合。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 有效Node的invalidate在无cache时也递增generation；先evict再close且不持pool锁执行close。close失败不回池，late dial不能重新发布；Node PATCH、显式SSH test、信任确认提交后及同ID认证保存后经C00-F08共用此入口。逐Node独立失效，已借出命令不声称撤销，unknown不重放；host trust/业务状态不改。 |
+| Result / debug | 连接资料实际变更/显式SSH测试/信任确认/同ID认证保存后的全部精确关联Node失效；复用原generation和锁外Close，失败不回池。 |
+| Minimal verification | 复用已交pool leaf证据；#2003只以本题事件和受控真实late dial核generation调用、两个共享credential Node旧连接关闭/正常consumer新认证、其它Node仍cache hit；逐Nodeclose失败继续由接线fixture验证，不重跑旧矩阵。 |
 | Worker task | docs/pm/PM02/workers/node-onboarding.md |
+| Paths | internal/controller/sshtransport |
 
 ## C05-F04 — `Run(ctx, nodeID, command, stdin)`
 

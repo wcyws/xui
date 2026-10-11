@@ -112,7 +112,7 @@
 
 - [#1995 新NodeClone](../PM15/workers/node-clone.md)由 integrating PM15-1995 接通并独立验收：C03-F09在caller tx核source Node，通过原C03-F01/NodeCreator与窄CreateTx生成全新ID/本次时间；alias/host/port/已有credential全取明确请求，GetTx/CreateTx复用原验证/SQL/error。Node记录不继承source endpoint/credential/trust/资源/计数，完整Document及可选源A由F05同一tx编排；原standalone Create/Get保持，无自动SSH/Bootstrap。Tx入口已随真实consumer实现，PM独立原Nodes/Save-Clients/新Controller-browser Compile及新Node写后真实SQL全15表/schema零partial/retry通过；完整证明/产品与Role收口取原Issue #1995/PR #1996。
 - 中心持久化 Node 与 Credential，向 PM03提供精确 endpoint、CredentialRef 与内存 AuthMaterial；不承载配置草稿、用户额度或用量账本。
-- 凭据变更后的连接失效由事件/节点映射、PM00 C00-F08 与 PM03 C05-F03接通，不能把已完成的 CloseConnection leaf误报为整条失效链完成。
+- 同ID凭据认证变化按 [#2003唯一合同](workers/credential-invalidation.md#唯一结果与行为合同)：成功提交后 PM02来源以原context一次NodeRepo.List精确CredentialID映射，PM00 C00-F08本Controller绑定逐Node调用原PM03 CloseConnection；后续正常consumer读新持久认证。name-only/保存失败不失效，已提交映射/close失败保saved view与安全cause诊断；不能把Close leaf或SSHTest成功当整条证明。
 - 首次 SSH 接入自动记录 host-key；key/endpoint 变化后的 re-accept 必须经 UI 确认；不得把旧阶段的全部 transport细节一概当成待用户审批。
 - CredentialView 的 [API 目标](../../catalog/API_COMMANDS.md#http)统一为 `id/name/type/updated_at`，不得输出秘密；生产投影已补齐该四字段。
 
@@ -120,9 +120,9 @@
 
 已交付 Node/Credential repository、codec与基础 service/adapter；当前 `BuildController`/`BuildRouter` 已接通 [Node List](workers/c02-f08-handle-list-nodes.md)、[SSH test](workers/c02-f13-handle-test-node-ssh.md)、[PATCH](workers/C02-F11.md) 和凭据 CRUD。PATCH 仅接受 alias、host、ssh_port、credential_id，并返回大写完整 persisted Node；[C03-F02](workers/C03-F02.md) 保原 Get→presence merge→Update→连接字段实际变化后 CloseConnection，close失败不回滚已保存值。host/port变更只在原repo事务将既有trust confirmed=false/version+1；credentialID-only清pool不改host trust，alias-only保持。[#2001正常已有Node editor](../PM16/workers/node-edit.md#pm-独立验收与交付)已由PM16接通并独立亲验消费该provider：只变化字段、真实列表/管理目标和同DB-key新进程控件回读、完整15表/schema保全。编辑与同目标管理互斥，API换源先取本源列表/安全凭据，连接资料变化清旧SSH/challenge/安装输入、旧Task保原关联；无新后端或保存自动运行。List 仅返回七字段持久元数据；筛选/排序及最近 Snapshot 展示仍是有效后继规划。C28-F01 当前直接读 C01-F10，不经过 C03-F05。
 
-[#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。凭据同ID内容更新的event-source、credential-to-node映射及C00-F08失效链仍未接通；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
+[#1817](workers/node-onboarding.md) 已接通网页凭据创建/选择、持久Node创建/选择、显式fresh SSH、首次自动记key及已有key/endpoint/legacy确认、显式Bootstrap和手动exact Task终态。2014迁移保留旧key，未知endpoint待确认；同库CAS与pool snapshot/generation阻止过期确认和late dial。同ID认证保存后的来源/精确Node映射/C00-F08失效由独立 [#2003](workers/credential-invalidation.md)实现和证明，不能借用1817显式SSHTest的主动Close当本题缓存失效证据；完整CRUD UI/Probe/health与rich Task仍不在本能力内。
 
-PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating `PM02-2003` 直属稳定 `SUPERVISOR`，唯一 [#2003合同](workers/credential-invalidation.md)：原同ID凭据PATCH成功保存认证→PM02同步来源/当前Node精确映射→C00-F08本Controller绑定→原shared CloseConnection→后续正常consumer新认证。唯一分支 `codex/pm02-credential-invalidation`；PM先冻结推送，再分配唯一正式detached Worker并独立亲验完整结果、同PR文档和产品merge/生命周期收口。name-only/保存失败、host trust及独立状态保持，无凭据编辑UI或保存自动运行。正式启动、实际配置与终态取Issue/原消息箱；旧1817/2001已交不重验。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
+PM tracking：[Issue #38](https://github.com/wcyws/xui/issues/38)。当前 integrating `PM02-2003` 直属稳定 `SUPERVISOR`，唯一 [#2003合同](workers/credential-invalidation.md)，唯一分支 `codex/pm02-credential-invalidation`。合同提交 `f2672e60`已推送，唯一正式 detached `WORKER-PM02-2003`已从该版开始整个可验收结果；PM单写本题current/catalog，收到固定实现及完整材料后独立亲验、同产品PR合并并收口生命周期。name-only/保存失败、host trust及独立状态保持，无凭据编辑UI或保存自动运行。正式启动、实际配置与终态取Issue/原消息箱；旧1817/2001已交不重验。永久PM02/03/16/00 ownership不变。旧文档整理证据见 [第二轮修复报告](DOCUMENT_REPAIR_1303.md)。
 
 ## 接口与任务证据
 

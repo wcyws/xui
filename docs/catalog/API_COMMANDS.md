@@ -76,7 +76,7 @@
 | GET | `/api/v1/credentials` | C02-F71 | C04-F09 | PM02 |
 | POST | `/api/v1/credentials` | C02-F72 | C04-F01 | PM02 |
 | GET | `/api/v1/credentials/{id}` | C02-F73 | C04-F08 | PM02 |
-| PATCH | `/api/v1/credentials/{id}` | C02-F74 | C04-F02 | PM02 |
+| PATCH | `/api/v1/credentials/{id}` | C02-F74；原wire保持 | C04-F02；认证成功提交后同步来源/Node精确映射→C00-F08→shared CloseConnection | PM02；[#2003完整合同](../pm/PM02/workers/credential-invalidation.md#唯一结果与行为合同) |
 | DELETE | `/api/v1/credentials/{id}` | C02-F75 | C04-F03 | PM02 |
 | GET | `/api/v1/tasks?limit={positiveInteger}` | C02-F76 | C28-F04 | PM00；九字段Task wire；独立TasksPage由C29-F17消费 |
 | POST | `/api/v1/tasks/{id}/cancel` | C02-F01领域adapter | C06-F07 | PM00；taskID → cancellation result |
@@ -158,7 +158,7 @@ C29-F08 `/clients` 首次、显式刷新及创建成功重读列表；识别行�
 
 ### 网页 Node 添加与 SSH 信任确认
 
-Credential GET/POST 的统一安全data为id/name/type/updated_at；POST输入仍为name/type/username/secret（secret为原UTF-8字符串，type=password或private_key），成功200。Node POST仍精确alias/host/port/credential，成功200的原Go Node字段ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt保持；list仍七字段snake_case。已有PATCH的alias/host/ssh_port/credential_id、缺失/null/未知字段行为不变，不为UI加输入别名。
+Credential GET/POST/PATCH 的统一安全data恰为id/name/type/updated_at；POST输入仍为name/type/username/secret（secret为原UTF-8字符串，type=password或private_key），成功200。Credential PATCH仍原exact path与可选name/type/username/secret，null/absent/未知字段和原common code/request_id不改；按 [#2003唯一合同](../pm/PM02/workers/credential-invalidation.md#唯一结果与行为合同)，实际type/username变化或显式secret成功提交后，以原context一次NodeRepo.List精确关联并同步逐Node Close，后续正常consumer使用新持久认证。name-only/相同type和username/保存失败不失效；已提交list/close失败保HTTP saved成功并安全warning，不回滚或重试，host trust/独立状态保持，无保存自动SSH test/安装/Compile/Push。Node POST仍精确alias/host/port/credential，成功200的原Go Node字段ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt保持；list仍七字段snake_case。Node PATCH的alias/host/ssh_port/credential_id、缺失/null/未知字段行为不变，不为UI加输入别名。
 
 POST /api/v1/nodes/{id}/test-ssh无body，成功六字段不变；每次显式fresh握手。已记录key/地址变化或legacy endpoint未知时HTTP409：ok=false，request_id，error.code=CONFLICT，error.details={type:"ssh_trust_confirmation_required",node_id,trusted:{endpoint:string|null,algorithm,fingerprint,version:string,confirmed:boolean},observed:{endpoint,algorithm,fingerprint}}。只由Node域adapter安全投影，不改common通用mapper或输出原key bytes/cause/凭据。
 
