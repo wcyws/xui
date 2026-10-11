@@ -111,7 +111,39 @@ python3 .local/credential-delete/source/run.py \
 
 ## Worker 交付记录
 
-尚未创建；Worker只在本节记录自己的实际版本/来源/实现、随交材料、准确命令与结果/限制/临时进程终态。产品和全部13current/catalog同唯一PR由PM独立验收合并。Worker完成本人全部工作后delivered并立即自然final；PM核最新自然final/completed/error=null再accepted/精确archive，正常回收clean detached树与Git登记，将本题必要source/input/新DB-key/DB/normalbinary/raw/hash保留。旧accepted/paused/1498/STATUS指定资源/十heads/两历史accepted未确认不reconcile或重发，不查上级控制链。
+2026-10-11，唯一 `WORKER-PM16-2007` 已完成本人产品和必要随交材料，交直属 PM 独立验收；不预写 PM accepted/merge/archive。固定产品提交 `f0efa1f6dffed6ffb389182c35ccd6ac345cbea1`，本人 detached 自冻结 `953f2fc6013844e0788d85df8c1eb0e339c24640`，产品14条加本节共15条授权tracked路径，无其它 Worker/辅助agent。PM通知 `b04e353a9cb2fed6614755dc7382136843e732f7` 已实际fetch/read本题current/catalog变更、核冻结本文件原版本完全相同并handled（消息1133）；本人未合入/改PM13current/catalog。首次真实集成checkpoint已交（消息1131），没有阻塞或新增审批。
+
+本人完整来源理解复用本文件启动链，实际首thread `01a129cb-f860-7f02-8b68-4b7042d01184`、非空turn `01a129cb-f951-78a3-a51e-ba934990b11e`、`gpt-6.1-sol/high`、never/danger-full-access。自有capi uid1002、HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`，auth/config及socket本人owner/0600，sudo实际root；现有capi daemon/socket未重启或改global。持久global unarchived1页4条/archived8页756条、cwd unarchived1页1条/archived1页0条，全部末页nextCursor=null。身份、分页、原Issue/provider/catalog合同与通知取版回执在本人 `.local/credential-delete/identity/`；通知理解在 `identity/pm-current-b04e353a.json`。
+
+本人完整实读clean1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 三原文件；hash和取舍在 `identity/reference.json`，host全文 `cead870f8c55b978912361e68524e2f2bc31de7000d7d2ad4453dc63c5141b32`、dialog全文 `9de3e04bfeefc8adf9eebddb9b384ef9c9a412947a6415017721a6d8c27a13ea`、terminal全文 `7bc50a290a40b68ca62abfe8ffb58cd45ecc4b995e6292d027699c78f297db02`。仅该单路径safe.directory，采用明确单对象/最终确认/在途阻重复/真实search，拒绝batch、POST删除、defaultroot、Base64/秘密回读及通用dialog框架。
+
+产品接原bodyless exact-ID DELETE与严格同ID单字段报告。正常NodeOnboarding最终确认、明确失败保原确认/code-request_id、unknown核清不重放；页面仅用局部props/真实request-settlement锁和刷新序号接Node创建/NodeEdit/Clone。三个安全list pending/failed不可Save，刷新保其他表单输入。相关保存反向禁止删除，Cancel/重读/隐藏重开仍保真实DELETE/Save锁；target/API A→B→A/重读/卸载迟到隔离，旧同源settle只发新真实list读取，不直接改新来源值或恢复确认。原凭据编辑、Node管理test/challenge/安装输入、接受Task原Node关联及独立A/history保持。Go/common/codec/pool/schema/依赖未改，没有业务代码删除、自动解绑/删Node/级联/远端动作。
+
+全部本人材料在 assigned `.local/credential-delete/`。可运行入口 [source/README.md](../../../../.local/credential-delete/source/README.md)，实际六source `README.md/run.py/seed.go/snapshot.py/browser.mjs/oracle.py`；`run.py`支持合同六个必需参数及可选Chrome路径。旧源仅从指定stable两README取run/seed/snapshot原bytes保在 `parent-source/`，hash见 `parent-source-sha256.json`，seed原bytes `253fa04c1193e53d55798a2ed2961c2af7e3cdbee0feaded83b9e5cb0851ab6d`；旧DB/key/binary/input/原材料未复制、改写或重包。
+
+本人不同新literal `worker2007-新-11ee8242`、5凭据/3Node/完整15非空表/非零A-B账本水位/history哨兵与管理-NodeEdit-Clone-A输入在 `source/worker-input.json`；新32-byte Base64持久 `worker.key`，无他人auth/key使用。预先 `source/worker-expected.json` 由本人 `oracle.py.expected(input)` 生成，仅按输入算删除集合、安全字段、请求数及输入值；执行前核一致。PM自己4个固定文件bytes保持，Worker没有执行其seed/亲验。
+
+最终准确命令（cwd本人assigned；run-root本次执行前不存在，复跑须换新目录）：
+
+```sh
+python3 .local/credential-delete/source/run.py \
+  --repo "$PWD" \
+  --input "$PWD/.local/credential-delete/source/worker-input.json" \
+  --expected "$PWD/.local/credential-delete/source/worker-expected.json" \
+  --oracle "$PWD/.local/credential-delete/source/oracle.py" \
+  --key-file "$PWD/.local/credential-delete/worker.key" \
+  --run-root "$PWD/.local/credential-delete/worker-final-02"
+```
+
+真实结果 `worker-final-02/summary.json`：25条结果、16份完整SQLite快照，正常 `web/build-production.sh`/seed/browser及所有比较命令exit0。Cancel零DELETE且全行schema保持；password/private_key各原exact-ID/bodyless/no-query删除成功，同ID报告和三个实际safe控件更新；真实Node引用HTTP500 INTERNAL_ERROR/generic/request_id/无data保原确认；真正AFTER DELETE trigger非FK abort保全部行，安装期间完整schema33→34条、失败schema34完全保持，DROP后schema33直接比seeded，原可见确认显式恢复。合计仅5次nonGET（3成功/2失败DELETE），其余行列/BLOB bytes完全保持，50→49→48→47行只消失三个目标credential行；15表全部持续非空。两启动/关闭跨度及同DB-key新Controller/browser实际幸存三个selector/空替换秘密已核，重开0mutation。浏览器初值逐个等于预先input，所有实际表单管理/创建/NodeEdit/Clone/A值在Cancel、成功及两种失败后保持。原HTTP、安全四字段list、控件回读、两截图、完整sqlite_master/全部行列、accurate cmd/pid/exit/build/hash均在同run-root，不以summary代原材料。
+
+准确hash：input `c51040256f923c0bf223f2d74c994e975ad1279cd6143a39cc3c8b9acdfc5947`；预先expected `8f01bee66555340ea2356080c4451e36c9441d0076f40376247c99618a728ebc`；oracle `97abb7fddb5dadbaec11115223057130c430a1496fb54d6261c0b734020396b8`；新key `de6e84d41def5b59d75d7976bad30298e160db98c4acd0a4a761e3479456b6da`；normalController `78bc04aa066a309839377177cdd1607d36b56761858b6b1ed08ec8708f06fa8e`。所有source逐文件hash在 `worker-final-02/source-sha256.json`（该manifest SHA256 `7e1cd4645c2456e786f0d481886ee21607fe39395196d3daee55d46ad38a14b9`）；summary SHA256 `eb986cefa64635ae2a8d8a417585c105fa026a08334a9b24f2cf24546602ece9`。完整身份/Reference/source/input-key/DB/binary/raw材料manifest `delivery-sha256.json` SHA256 `3ac853ddf08c8898d96586016cad5fe739a5e0dd6e4e065b7a7a09f55746bda4`；final source bytes与run内逐文件hash再核一致，产品HEAD未变。
+
+八组focused与TS结果/准确cwd-command/原log/hash在 `focused-results.json`，均exit0：本人web cwd执行 `node tests/CredentialDelete.component.test.mjs`、`node tests/NodesPage.component.test.mjs`、`node tests/NodeEdit.component.test.mjs`（含原Clone）、`node tests/CredentialEdit.component.test.mjs`、`node tests/NodeTrafficPanel.component.test.mjs`、`node tests/NodeResetPanel.component.test.mjs`、`node tests/PolicyEntryPage.component.test.mjs`、`npm run typecheck`。前三REST合同随组件入口；删除unknown/404/exactwire/目标/API ABA/Cancel重读卸载/在途settle锁/NodeEdit-Clone-create-credential-save反向锁/三个selector不可消费均实际断言。NodesPage新删除交互断言保原Task exactID/Node、SSH测试与管理安装输入及A子树/值；traffic/reset/A未变验证按既得结果复用。`git diff --check`及allowlist核通过。正常构建只原Vite chunk-size提示；不为此扩范围。
+
+限制和失败完整入口 `failure-attempts.md`、早期 `worker-live/worker-live-02/worker-live-03/worker-final/` 原日志/退出/raw。原polling一直开启；最终六条实际NODE_POLL_SCHEDULE connection-refused诊断在 `sampling.json` 单列，完整前后快照独立证明本次独立写0，不推生产polling不写。loopback隔离端口/作者认证只供本题保全，不证真实SSH/remote OS/xnode/Bootstrap/Core/Compile/Push或#2003缓存失效；历史Task/revision/applied只保全哨兵，管理Task/迟到fixture只证交互。未重跑2003或旧SSH/Core/缓存矩阵。
+
+临时进程已全部停止：最终Controller PID2619921、2620105均正常exit0，两个新browser/context均关闭；cleanup原记录与/proc实际不存在已核。raw/key/DB0600、normalbinary0700；材料留本人local由PM验收/保全，产品+本节fixed提交供PM独立检查、亲验、唯一PR/merge/accepted/archive和Git收口。本人没有剩余实现/必要材料项；Worker delivered后立即自然final，不管理或等待上级控制链。
 
 ## PM 独立验收与交付
 
