@@ -232,7 +232,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=52") {
+	if !strings.Contains(logs.String(), "route_count=53") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
@@ -873,6 +873,27 @@ type routerNodeUpdater struct {
 	calls   int
 	nodeID  string
 	patch   domainnodes.UpdateNodePatch
+}
+
+type routerNodeDeleter struct {
+	id    string
+	calls int
+}
+
+func (d *routerNodeDeleter) DeleteNode(_ context.Context, id string) (domainnodes.DeleteReport, error) {
+	d.id = id
+	d.calls++
+	return domainnodes.DeleteReport{ID: id}, nil
+}
+
+func TestBuildRouterNodeDeleteExactEncodedID(t *testing.T) {
+	d := &routerNodeDeleter{}
+	router := BuildRouter(Services{NodeDeleter: d, SPA: http.NotFoundHandler()})
+	r := httptest.NewRecorder()
+	router.ServeHTTP(r, httptest.NewRequest("DELETE", "/api/v1/nodes/exact%2FNode%20%252F", nil))
+	if r.Code != 200 || d.calls != 1 || d.id != "exact/Node %2F" {
+		t.Fatal(r.Code, d.id, r.Body.String())
+	}
 }
 
 func (u *routerNodeUpdater) UpdateNode(_ context.Context, nodeID string, patch domainnodes.UpdateNodePatch) (domainnodes.Node, error) {

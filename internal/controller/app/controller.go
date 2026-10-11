@@ -194,6 +194,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeCreator:             domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:          domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:             domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
+		NodeDeleter:             domainnodes.NewNodeDeleter(nodeRepository),
 		NodeHostKeyConfirmer:    domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:           domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
 		TaskReader:              domaintasks.NewTaskReader(taskRepository),
