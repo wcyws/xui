@@ -88,10 +88,15 @@ func StartController(ctx context.Context, controller *Controller) error {
 }
 
 func closeControllerConnectionManager(controller *Controller) {
-	if controller == nil || controller.connectionManager == nil {
+	if controller == nil {
 		return
 	}
-	_ = controller.connectionManager.Close()
+	if controller.unbindCredentialInvalidation != nil {
+		controller.unbindCredentialInvalidation()
+	}
+	if controller.connectionManager != nil {
+		_ = controller.connectionManager.Close()
+	}
 }
 
 func logNodePollingUnavailable(cause error) {

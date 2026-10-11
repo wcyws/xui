@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log/slog"
 	"net/http"
@@ -10,7 +11,11 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/httpapi"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	controllertasks "github.com/wcyws/xui/internal/controller/tasks"
 )
 
 var (
@@ -261,4 +266,116 @@ func (s *startControllerScheduler) ScheduleNodePolling(ctx context.Context) erro
 	s.ctx = ctx
 	close(s.called)
 	return s.err
+}
+
+func TestCredentialInvalidationLifecycleOrdering(t *testing.T) {
+	for _, kind := range []string{"normal", "http-failure", "recovery-failure"} {
+		t.Run(kind, func(t *testing.T) {
+			deps, db, _, _, _ := buildControllerTestDependencies(t)
+			serverReturned := false
+			var processCtx context.Context
+			deps.HTTPServer = &startControllerHTTPServer{called: make(chan struct{}), run: func(ctx context.Context, _ http.Handler) error {
+				processCtx = ctx
+				serverReturned = true
+				if kind == "http-failure" {
+					return errStartControllerHTTP
+				}
+				return nil
+			}}
+			controller, err := BuildController(deps)
+			if err != nil {
+				t.Fatal(err)
+			}
+			calls := 0
+			original := controller.unbindCredentialInvalidation
+			controller.unbindCredentialInvalidation = func() {
+				calls++
+				if kind != "recovery-failure" && (!serverReturned || processCtx.Err() == nil) {
+					t.Fatal("unbind preceded HTTP return/process cancellation")
+				}
+				_, err := controller.connectionManager.GetConnection(context.Background(), "missing-lifecycle-node")
+				if errors.Is(err, derrors.ErrUnavailable) {
+					t.Fatal("manager closed before unbind")
+				}
+				original()
+			}
+			if kind == "recovery-failure" {
+				if err := db.Close(); err != nil {
+					t.Fatal(err)
+				}
+			}
+			err = StartController(context.Background(), controller)
+			if kind == "normal" && err != nil {
+				t.Fatal(err)
+			}
+			if kind == "http-failure" && !errors.Is(err, errStartControllerHTTP) {
+				t.Fatal("HTTP failure cause lost", err)
+			}
+			if kind == "recovery-failure" && (err == nil || serverReturned) {
+				t.Fatal("recovery failure did not stop before HTTP")
+			}
+			if calls != 1 {
+				t.Fatal("binding not removed exactly once during shutdown")
+			}
+			if _, err := controller.connectionManager.GetConnection(context.Background(), "missing-lifecycle-node"); !errors.Is(err, derrors.ErrUnavailable) {
+				t.Fatal("manager not closed after unbind", err)
+			}
+		})
+	}
+}
+
+// Real Dispatcher/TaskRunner and SQLite terminal persistence must settle before
+// unbinding. The task handler is only a controlled cancellation fixture; this
+// does not execute Bootstrap, Push or any remote business operation.
+func TestCredentialInvalidationUnbindAfterDispatcherDrain(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	registry := controllertasks.NewHandlerRegistry()
+	tasks := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	entered, settled := make(chan struct{}), make(chan struct{})
+	if err := registry.RegisterHandler("credential-lifecycle-fixture", func(ctx context.Context, _ contracttask.Task) error {
+		close(entered)
+		<-ctx.Done()
+		close(settled)
+		return ctx.Err()
+	}); err != nil {
+		t.Fatal(err)
+	}
+	controller.dispatcher = controllertasks.NewDispatcher(controllertasks.NewTaskRunner(tasks, registry))
+	controller.HTTPServer = &startControllerHTTPServer{called: make(chan struct{}), run: func(context.Context, http.Handler) error {
+		if _, err := controller.dispatcher.Enqueue(func() (contracttask.Task, error) {
+			return tasks.Create(context.Background(), contracttask.Task{ID: "credential-lifecycle-task", Kind: "credential-lifecycle-fixture", Payload: json.RawMessage(`{"fixture":"drain"}`), Status: contracttask.StatusQueued})
+		}); err != nil {
+			t.Fatal(err)
+		}
+		<-entered
+		return errStartControllerHTTP
+	}}
+	unbound := false
+	original := controller.unbindCredentialInvalidation
+	controller.unbindCredentialInvalidation = func() {
+		select {
+		case <-settled:
+		default:
+			t.Fatal("unbound while accepted handler still executing")
+		}
+		terminal, err := tasks.Get(context.Background(), "credential-lifecycle-task")
+		if err != nil || terminal.Status != contracttask.StatusFailed {
+			t.Fatal("unbind preceded real terminal persistence", err)
+		}
+		original()
+		unbound = true
+	}
+	if err := StartController(context.Background(), controller); !errors.Is(err, errStartControllerHTTP) {
+		t.Fatal(err)
+	}
+	if !unbound {
+		t.Fatal("actual unbind missing")
+	}
+	if err := db.Ping(); err != nil {
+		t.Fatal("caller DB closed before drain")
+	}
 }

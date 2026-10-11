@@ -64,7 +64,7 @@ error={code:"CONFLICT", message:安全短文,
 
 ## 4. 同源信任、旧数据、并发与旧连接
 
-唯一信任仍为同DB `node_ssh_host_keys`，PM02 provider/repo拥有。现 [provider](../../../../internal/controller/nodes/host_key_provider.go) 接收endpoint却未持久化，现 [SaveHostKey](../../../../internal/controller/store/nodes/host_key.go) 对变化key直接UPDATE；不能宣称变化确认已经交付。
+唯一信任仍为同DB `node_ssh_host_keys`，PM02 provider/repo拥有。[provider](../../../../internal/controller/nodes/host_key_provider.go)与 [SaveHostKey](../../../../internal/controller/store/nodes/host_key.go)已按#1817实现下述同源endpoint/key确认；#2003复用这份trust，不因认证材料变化更新信任或另建来源。
 
 最小技术冻结：
 
@@ -72,10 +72,10 @@ error={code:"CONFLICT", message:安全短文,
 2. **普通Verify**：endpoint是持久Node `Host/SSHPort` 的net.JoinHostPort，与Dialer所用一致；不建DNS/IP第二信任源。repo在一次短事务核当前Node/endpoint，再首次插入或同key/同endpoint/confirmed只读成功；已有行变化/legacy待确认返回typed challenge，不把它当first-seen，不自动更新key。并发首次插入也必须重新比较同源行，第二个不同key不能覆盖第一个。
 3. **Node地址变更**：[Repository.Update](../../../../internal/controller/store/nodes/update.go)在其现事务读取真实旧host/port；实际变更与已有trust的confirmed=false/version递增一起提交，保旧key/endpoint。地址改走再改回仍需确认；alias或仅credential_id变化不改变key信任。原NodeUpdater的保存后CloseConnection及close失败warning不回滚保持。
 4. **显式确认**：PM02 service只注入PM03窄观察/closer接口，避免PM02反向import PM03循环。PM03观察复用现Dialer/解析/Node/Auth源，fresh连接在实际key callback取得候选后停止，不认证/不执行命令/不写信任，不建token/pending缓存或第二pool。先比对用户所见候选；网络在事务外，随后同repo短事务核当前Node endpoint和expected trust_version，CAS写入候选key/endpoint/confirmed=true/version+1，保first_seen_at。confirm只更新已有trust行，无行不能由confirm造首次信任。其他确认、Node更新或本次观察已不同导致不接受；用户再显式test取得新challenge，普通数据库失败也不接受、不自动重试。
-5. **pool借用/发布**：现 [GetConnection](../../../../internal/controller/sshtransport/manager.go) cache hit只按nodeID直接返回，且Close后late dial可能重新publish，必须修在原manager。cache项关联实际endpoint/credential_id/trust_version及握手key；借用/发布核同repo的Node+trust snapshot，pending/变化不能取旧连接。invalidate即使无cache也递增逐Node内存generation；先evict再close，late dial/loser关掉，关闭后不publish，connect_count仍仅计新纳入pool的authenticated connection。保留现NodeRepo.Get/ResolveAuth/Dial，不加keepalive/singleflight/健康平台。
+5. **pool借用/发布**：#1817已在原 [GetConnection](../../../../internal/controller/sshtransport/manager.go)实现cache项关联实际endpoint/credential_id/trust_version及握手key；借用/发布核同repo的Node+trust snapshot，pending/变化不能取旧连接。invalidate即使无cache也递增逐Node内存generation；先evict再close，late dial/loser关掉，关闭后不publish，connect_count仍仅计新纳入pool的authenticated connection。#2003仅以来源/接线调用这份Close/generation，不修改manager；保留原NodeRepo.Get/ResolveAuth/Dial，不加keepalive/singleflight/健康平台。
 6. **显式测试与确认失效**：test先invalidate一次再原Run链fresh握手；确认提交后共用CloseConnection阻断旧连接/late dial。close失败不回池，不回滚已经保存的信任。正常其他Run继续复用经当前状态授权的连接；缓存不承担持续探测远端换key，显式test负责当前握手。变更前已借出的远端命令可能失败/unknown，不能撤销已发生动作或自动重放。
 
-关键影响：所有既有trust行都缺endpoint，升级后这批Node需要一次UI确认，不能静默恢复为首次信任。共享SSH消费者（Bootstrap/Push/polling/A-B同步）同样遵守该gate，不能为了旧操作继续而开旁路；其领域错误/partial/unknown保持原合同，不把新Node409硬塞进Task协议。原同ID凭据内容更新event-source/映射/C00-F08失效仍独立未闭合，本次不声称解决。
+关键影响：所有既有trust行都缺endpoint，升级后这批Node需要一次UI确认，不能静默恢复为首次信任。共享SSH消费者（Bootstrap/Push/polling/A-B同步）同样遵守该gate，不能为了旧操作继续而开旁路；其领域错误/partial/unknown保持原合同，不把新Node409硬塞进Task协议。同ID认证保存后的来源/NodeRepo.List精确映射/C00-F08绑定与进程解除由独立 [#2003任务](credential-invalidation.md#唯一结果与行为合同)负责；复用本段原generation/Close与trust边界，1817显式test/旧矩阵不证明该缓存失效链。
 
 ## 5. Reference：真实源码与采用边界
 

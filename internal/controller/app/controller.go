@@ -77,16 +77,17 @@ type Dependencies struct {
 // StartController can close the pool at process shutdown; all other
 // dependencies remain caller owned.
 type Controller struct {
-	Services             httpapi.Services
-	HTTPServer           HTTPServer
-	NodePollingScheduler NodePollingScheduler
-	nodeRepository       *storenodes.Repository
-	connectionManager    *sshtransport.ConnectionManager
-	deployment           *domaindeployment.Service
-	bootstrap            *domainbootstrap.Service
-	clientReset          *domaintraffic.ClientResetService
-	nodeReset            *domaintraffic.NodeResetService
-	dispatcher           *domaintasks.Dispatcher
+	Services                     httpapi.Services
+	HTTPServer                   HTTPServer
+	NodePollingScheduler         NodePollingScheduler
+	nodeRepository               *storenodes.Repository
+	connectionManager            *sshtransport.ConnectionManager
+	unbindCredentialInvalidation func()
+	deployment                   *domaindeployment.Service
+	bootstrap                    *domainbootstrap.Service
+	clientReset                  *domaintraffic.ClientResetService
+	nodeReset                    *domaintraffic.NodeResetService
+	dispatcher                   *domaintasks.Dispatcher
 }
 
 // BuildController composes the real client create/read/update/assign, credential, Draft get/patch/validate/preview,
@@ -154,6 +155,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
+	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
 	services := httpapi.Services{
 		NodeCloner:              templates.NewNodeCloner(transactor, domainnodes.NewNodeRecordCloner(nodeRepository), draftRepository, trafficRepository),
 		TemplateService:         templates.NewService(transactor, draftRepository, storetemplates.NewRepository(deps.DB, transactor), clientRepository),
@@ -179,7 +181,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		CredentialReader:        domaincredentials.NewCredentialReader(repository),
 		CredentialListReader:    domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:       domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
-		CredentialUpdater:       domaincredentials.NewCredentialUpdater(repository, deps.SecretCodec),
+		CredentialUpdater:       domaincredentials.NewCredentialUpdaterWithChanges(repository, deps.SecretCodec, credentialChanges),
 		CredentialDeleter:       domaincredentials.NewCredentialDeleter(repository),
 		DraftReader:             domaindrafts.NewGetService(draftRepository, domainclients.NewNodeClientListReader(clientRepository)),
 		DraftPatcher:            patchService,
@@ -202,16 +204,17 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 
 	return &Controller{
-		Services:             services,
-		HTTPServer:           deps.HTTPServer,
-		NodePollingScheduler: deps.NodePollingScheduler,
-		nodeRepository:       nodeRepository,
-		connectionManager:    connectionManager,
-		deployment:           pushService,
-		bootstrap:            bootstrapService,
-		clientReset:          clientReset,
-		nodeReset:            nodeReset,
-		dispatcher:           dispatcher,
+		Services:                     services,
+		HTTPServer:                   deps.HTTPServer,
+		NodePollingScheduler:         deps.NodePollingScheduler,
+		nodeRepository:               nodeRepository,
+		connectionManager:            connectionManager,
+		unbindCredentialInvalidation: WireCredentialInvalidation(credentialChanges, connectionManager),
+		deployment:                   pushService,
+		bootstrap:                    bootstrapService,
+		clientReset:                  clientReset,
+		nodeReset:                    nodeReset,
+		dispatcher:                   dispatcher,
 	}, nil
 }
 

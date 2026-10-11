@@ -13,6 +13,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
+	"github.com/wcyws/xui/internal/controller/nodes"
 )
 
 func TestCredentialUpdaterAppliesIndependentAndCombinedPatches(t *testing.T) {
@@ -491,5 +492,71 @@ func assertCredentialUpdateDomainError(t *testing.T, err error, wantCode derrors
 	}
 	if !reflect.DeepEqual(domainErr.Context, wantContext) {
 		t.Fatalf("error context = %#v, want %#v", domainErr.Context, wantContext)
+	}
+}
+
+func TestCredentialUpdaterCommittedChangesOnly(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		patch  CredentialUpdatePatch
+		fail   string
+		notify bool
+	}{
+		{name: "name only", patch: CredentialUpdatePatch{Name: updateString("renamed")}},
+		{name: "same auth fields", patch: CredentialUpdatePatch{Type: updateKind(CredentialKindPassword), Username: updateString("user")}},
+		{name: "username", patch: CredentialUpdatePatch{Username: updateString("new-user")}, notify: true},
+		{name: "type", patch: CredentialUpdatePatch{Type: updateKind(CredentialKindPrivateKey)}, notify: true},
+		{name: "explicit secret including same text", patch: CredentialUpdatePatch{Secret: updateBytes([]byte("secret"))}, notify: true},
+		{name: "get failure", patch: CredentialUpdatePatch{Secret: updateBytes([]byte("secret"))}, fail: "get"},
+		{name: "encode failure", patch: CredentialUpdatePatch{Secret: updateBytes([]byte("secret"))}, fail: "encode"},
+		{name: "save failure", patch: CredentialUpdatePatch{Secret: updateBytes([]byte("secret"))}, fail: "update"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			order := []string{}
+			repo := &recordingCredentialUpdaterRepository{entity: SSHCredential{ID: "exact-id", Name: "name", Kind: CredentialKindPassword, Username: "user", EncryptedSecret: []byte("cipher")}, events: &order}
+			encoder := &recordingUpdateEncoder{output: []byte("encoded"), events: &order}
+			cause := errors.New("callee failed")
+			switch tc.fail {
+			case "get":
+				repo.getErr = cause
+			case "update":
+				repo.updateErr = cause
+			case "encode":
+				encoder.err = cause
+			}
+			lists := 0
+			source := NewChangeEvents(changeListerFunc(func(got context.Context, _ nodes.NodeFilter) ([]nodes.Node, error) {
+				lists++
+				order = append(order, "list")
+				if got != ctx || repo.updateCalls != 1 {
+					t.Fatal("notification before save or different context")
+				}
+				return []nodes.Node{{ID: "node", CredentialID: "exact-id"}}, nil
+			}))
+			source.Bind(func(_ context.Context, ids []string) error {
+				order = append(order, "close")
+				if !reflect.DeepEqual(ids, []string{"node"}) {
+					t.Fatal("identity")
+				}
+				return cause
+			})
+			updater := newCredentialUpdater(repo, encoder)
+			updater.changes = source
+			view, err := updater.UpdateCredential(ctx, "exact-id", tc.patch)
+			if tc.fail != "" {
+				if !errors.Is(err, cause) || view != (CredentialView{}) {
+					t.Fatal("save failure changed")
+				}
+			} else if err != nil || view.ID != "exact-id" {
+				t.Fatal("committed view lost after close failure")
+			}
+			if (lists == 1) != tc.notify {
+				t.Fatal("unexpected notification")
+			}
+			if tc.notify && (len(order) < 3 || order[len(order)-3] != "update" || order[len(order)-2] != "list" || order[len(order)-1] != "close") {
+				t.Fatal("commit/list/close ordering")
+			}
+		})
 	}
 }
