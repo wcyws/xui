@@ -1,5 +1,7 @@
 # PM16 当前 Web 接入计划
 
+最新安全点：唯一Worker已决策1150并自然final/completed/error=null、queue空、无在途验证或子链，fixed页面33b9612d及交回task5de5785a已集成PM3b61b7ee/3e4f3021；原38份材料hash/mode核相同，clean detached树保留未accepted。完整目标仍缺多consumer/ABA证明、normalbuild和正常SPA/SQLite/全15表/同key新Controller-browser材料与PM亲验；准确剩余项/当前写者/原链终态入口取[唯一任务](../PM02/workers/unused-node-delete.md#pm-独立验收与收口)，原#2009/PR2010与未收口槽保持。
+
 当前按 `sup-2009-safe-return-1147` 安全交回当前已派段，原授权与paused0保持。Supervisor 本人撤回其checkpoint1147错误祖先注记并停新增/新验收，完整更正见 `/work/xui/.local/supervisor-unused-node-delete-20261011/checkpoint-1147-erratum.md`。不是本题产品拒绝；原schema v2、57cdd82a→3c0d2cf1及286be671→14fcf615的实际内容取得/集成回执保留。PM59eb71da已集成后端固定a7e95835，五Go包focused通过，[唯一 draft PR2010](https://github.com/wcyws/xui/pull/2010) 保持未验收。唯一Worker按PM已handled的`pm02-2009-safe-return-1148`收当前页面/必要focused验证，normalSPA材料尚未开始；安全点交准确fixed/raw/缺项，未完用decision/自然final等待同一原链接续。完整SPA/SQLite亲验、13current/catalog同PR与merge/Issue-Role-Git资源收口仍是后续原任务，不提前accept/归档、不新增角色或范围。
 
 当前唯一 [#2009](https://github.com/wcyws/xui/issues/2009)：正常 Nodes 明确核对已有 exact Node ID/alias/host/port并最终确认，新bodyless/noquery DELETE经同DB原tx八表无行guard只删该Node，单字段同ID报告与真实list/相关局部目标更新，同DB-key新Controller/browser确认已删缺席和幸存控件。Integrating `PM02-2009` 直属稳定 `SUPERVISOR`、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)，assigned `/work/xui/.worktrees/pm02-unused-node-delete`、唯一branch `codex/pm02-unused-node-delete`，基线 `2628d9ff11a44e43aecfb8bb585cb9053283316d`。完整行为/31产品测试与13 PM文档/精确七catalog/随交材料/独立亲验取 [PM02唯一任务](../PM02/workers/unused-node-delete.md)。

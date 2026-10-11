@@ -129,6 +129,18 @@ PM亲自完整读最新fixed/provider/source/输入断言，再在自己新run-r
 
 ## PM 独立验收与收口
 
-尚未进行产品验收或merge。最终逐项记录真实亲验、唯一PR、Issue/38/5与Worker自然终态/accepted/精确archive/Git资源闭合；全结果达成才完成本任。
+2026-10-11 本次按 `sup-2009-safe-return-1147` 与 `pm02-2009-safe-return-1148` 安全交回，**完整#2009未完成/未验收/未合并**。Supervisor 本人 checkpoint1147 的Git祖先断言exit1后仍继续handle，撤回“修正合同为Worker固定a7e95835祖先”注记；完整更正仍取 `/work/xui/.local/supervisor-unused-node-delete-20261011/checkpoint-1147-erratum.md`。这不是产品拒绝，本题范围/独立验收merge权限/持续授权/paused0保持；不依据错误祖先注记改产品，内容取得与回执、schema v2依据派工前既有schema的修正及原错误版本/input-key保持。
+
+已集成Worker后端a7e95835→PM59eb71da、当前页面33b9612d→PM3b61b7ee、Worker执行交回5de5785a→PM3e4f3021，全部在[唯一 draft PR #2010](https://github.com/wcyws/xui/pull/2010)；产品与适用13 PMdocs/48cells仍同一PR。PM本人完整实读后端固定diff及provider，在assigned亲跑五受影响Go包本题focused exit0，命令与原raw在 `.local/unused-node-delete/pm-focused/backend-integration.log`，判断见 `backend-checkpoint.md`；真实八表/非FK AFTER DELETE回滚/cause-request_id/writer与同DBroot/router接线属于后端集成证据。PM已读页面固定diff与新增REST/组件断言及Worker raw，16页面产品文件与task执行交回字节相同，但**未亲跑页面完整验证或正常SPA**，不把Worker PASS文本作为完整产品验收。
+
+Worker决策报告1150已交回当前段/准确未决。本人按原报告使用一次settle并定向native核最新turn `01a12a22-aec5-7412-9593-9b388f641893` 自然final/completed/error=null；runtime idle随后notLoaded、queue全分页空、该turn无inProgress工具项，未启动/中断/归档它。无注册子任务，已有Go/Node/npm验证结束；无Controller/browser/runner被启动。保留自有AppServer/MCP环境，不把它们当在途产品写入。38份必要Worker材料逐hash/uid1002/mode0600与task原hash核相同，detached HEAD5de5785a clean；材料入口保持 Worker assigned `.local/unused-node-delete/README.md` / `material-index.json` / `checks/index.json` / `safe-return-processes.json`，不复制或回收其树/cache/deps，未accepted Worker仍占原槽。
+
+PM亲验前新literal/input/fresh secret.key及corrected expected/oracle保持 `.local/unused-node-delete/pm-proof/`，原 `pre-dispatch-sha256.json` 与错误版本 `original-d6ca09be/` 保留；当前v2四文件hash/mode/uid及input-key原bytes已核。当前expected SHA256 `1a06062d9b63e3f7bb2b8e8e3d7b752784bc172978e036fc0c27c4c3b98b8d71`、oracle `e73a4b0de191818688ef8f088d5b8034103292b136f0573022eccdcd9f3add71`，依据清单见 `schema-fact-v2-sha256.json`，不从产品输出回填预期。schema57cdd82a→Worker3c0d2cf1、catalog286be671→14fcf615真实内容集成回执1144/1145有效，后者十一path相等记录在 `.local/unused-node-delete/review/worker-doc-acquisition.json`；不存在上级错误祖先断言的依赖。
+
+**未决与下一原授权写者**：同一Worker待原PM接续，补上段列出的provider完整实读、局部状态与必要多consumer/ABA验证/返修、normalbuild及最新正常embeddedSPA/HTTP/SQLite外部runner与其独立新input/oracle/key/DB证明。PM只在完整随交后实读fixed/provider/source/输入断言，用派工前个人不同输入和freshDB-key亲跑完整15非空表/all columns/BLOB/fullschema/trigger安装-失败-移除/启动关闭/同key新Controller-browser；缺材料仍返原未accepted Worker。页面尚待特别核：`NodesPage`因目标缺席清selected而条件卸载Reset子树时原Task/独立history的保留；`NodeResetPanel` blocked变化对独立Task读取的token影响；旧删除success/unknown在API A→B→A与真实list重读之间的迟到处理，以及同API幸存Clone确认/回执/error。这里是fixed源上的待检查项，不宣称已出现真实生产失败，也不为旧Supervisor先裁决。
+
+完成后由原PM更新全部适用current/catalog、同PR独立验收/merge关闭2009与同步永久38/相关5、Worker自然终态/accepted/精确archive和Git/必要资源收口；目前PR仍draft、2009/38/5均OPEN，未accepted/归档/回收任一Role或产品树。PM02/PM16 current与永久38/5已同步安全交回及正确证据边界，不通知旧accepted PM。scope机械检查仍为七行48cells/完整七MD，534身份、527其它raw行块/951原edges与STATUS两指定段byte-hash保持；两树34未改provider与其余231本地refs保持，旧accepted证明按未改版本复用。
+
+本次PM自有thread `01a12a13-c7f4-7f41-b354-5df754c13505`、原turn `01a12a13-c8d6-7662-8047-b9c5f80b55a4`、Sol/max never/full、assigned/唯一branch保持，无本人继任请求。本人当前写者仅本安全交回task/current与本地记录；完成提交push、处理Worker安全返回决策并清本集成提醒、核本人queue空之后用decision唤醒原parent SUPERVISOR，立即自然final。自身completed/error=null须由原链读取最新原生终态，不能在退出前预写；本次目标未完不delivered/accept，不创建/替换任何PM或Worker。继任Supervisor只接续同一已有PM/Worker。本人必要记录入口 `.local/unused-node-delete/`；`review/safe-return-native.json`、`worker-safe-return-material-check.json`、`safe-return-resource-audit.json`与最终manifest保留实际核验，当前Git/消息箱/native各自证明对应事实。
 
 Zcode本题危险删除/原子guard/局部state不合准入且无划算独立旁包，fresh五执行labels为空，不造活等292。1498/STATUS指定资源/c002/PM17refs/old-stack/十heads/两历史accepted未确认与旧accepted/paused保持。仅必要本题source/raw/key/DB/normalbinary稳定保一次；旧原件保全，工作树正常no-force回收，不恢复全树ignored/cache/Gitadmin。完整Node级联/远端卸载及其它CRUD是后继，完成本题不追加目标。

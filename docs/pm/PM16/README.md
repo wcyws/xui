@@ -2,6 +2,8 @@
 
 ## 当前正常 Nodes 删除未投入使用的空 Node #2009
 
+最新安全点：唯一Worker已决策1150并自然final/completed/error=null、queue空、无在途验证或子链，fixed页面33b9612d及交回task5de5785a已集成PM3b61b7ee/3e4f3021；原38份材料hash/mode核相同，clean detached树保留未accepted。完整目标仍缺多consumer/ABA证明、normalbuild和正常SPA/SQLite/全15表/同key新Controller-browser材料与PM亲验；准确剩余项/当前写者/原链终态入口取[唯一任务](../PM02/workers/unused-node-delete.md#pm-独立验收与收口)，原#2009/PR2010与未收口槽保持。
+
 本题正在沿原链安全交回：Supervisor 本人 checkpoint1147 处理偏移触发同Role交接，不是产品拒绝或权限变化；原schema v2与真实内容取版回执保持，撤回的祖先断言不作为证据。后端a7e95835→PM59eb71da已在[唯一 draft PR2010](https://github.com/wcyws/xui/pull/2010)，PM五Go包focused通过；唯一Worker收当前页面段/必要验证，正常embedded SPA运行材料和PM独立正常网页亲验尚未开始。准确成果/未决/实际自然终态由[原任务](../PM02/workers/unused-node-delete.md)与PM消息箱承接；原2009/38/5、完整范围及paused0保持，未完不delivered/accept，不删必要材料、不另派替代。
 
 本题唯一 integrating `PM02-2009` 直属稳定 `SUPERVISOR`，能力 [#2009](https://github.com/wcyws/xui/issues/2009)、永久 [#38](https://github.com/wcyws/xui/issues/38)、相关永久 Web [#5](https://github.com/wcyws/xui/issues/5)。后端与正常Nodes页面同一完整结果；实际assigned/branch、八表原子guard、exactID最终确认/失败恢复/真实list、双向真实settle互斥、独立输入与随交/亲验材料均取 [PM02唯一合同](../PM02/workers/unused-node-delete.md)，当前安排取 [PLAN](PLAN.md)。task/current已冻结push d6ca09be，schema事实v2修正57cdd82a已由唯一detached Worker完整取版并集成，当前实现/正常材料尚未交回；PM02负责本题Web/current/永久5 integration，不联系旧accepted PM。无自动解绑/删凭据/附属行或远端卸载，完整NodeCRUD仍后继。
