@@ -2,7 +2,7 @@
 
 当前唯一 [#2005](https://github.com/wcyws/xui/issues/2005)：正常 Nodes 明确选择已有安全凭据，编辑 name/type 及可选新 username/secret，经原 PATCH 保存同 ID，刷新真实安全列表与关联管理状态，同 DB-key 新 Controller/browser 安全控件回读。Integrating `PM16-2005` 直属稳定 `SUPERVISOR`，永久 [tracking #5](https://github.com/wcyws/xui/issues/5)，assigned `/work/xui/.worktrees/pm16-credential-edit`，唯一 branch `codex/pm16-credential-edit`，基线 `bcb08e0441df4aa4f698aeb871d8a6800d2d0dd1`。完整行为、14 Worker/13 PM 路径、随交入口及独立亲验取 [冻结合同 v1](workers/credential-edit.md)。
 
-PM 先提交推送合同/必要 current，再创建唯一正式 detached Sol/high、never/full、自有 capi Worker，核真实非空 turn/配置/持久可见性。Worker 负责有界 editor/真实 REST/关联管理接线及必要可运行 source；PM 单写 current/catalog，独立读 fixed diff/provider/每个 source 输入断言，以自己的不同新 literal/fresh DB-key 亲跑正常 embedded SPA→原 HTTP→SQLite、同 DB-key 新 Controller/browser 和原显式新 SSH 认证，完成同 PR 文档、merge、Issue/永久5、Worker/Git/必要资源收口。
+PM 已提交推送冻结 v1 `311efd94d72abc24614f3f54483b7fe9dc82200d`，并按唯一 request/result 创建正式 detached `WORKER-PM16-2005`，thread `01a12977-5301-7100-8ab5-5a2ad76d1807`，真实非空 turn、Sol/high never/full、自有 capi/持久 global-cwd 可见性已核；[启动回执](https://github.com/wcyws/xui/issues/2005#issuecomment-6105899710)。Worker 负责有界 editor/真实 REST/关联管理接线及必要可运行 source；PM 单写 current/catalog，独立读 fixed diff/provider/每个 source 输入断言，以自己的不同新 literal/fresh DB-key 亲跑正常 embedded SPA→原 HTTP→SQLite、同 DB-key 新 Controller/browser 和原显式新 SSH 认证，完成同 PR 文档、merge、Issue/永久5、Worker/Git/必要资源收口。
 
 安全 view 仍恰 id/name/type/updated_at；空替换保持，name/type 只变化字段，明确非空 username/secret 原 UTF-8 不 Trim/Base64/defaultroot。无变化/保存前 Cancel 零 PATCH，失败保输入/code/request_id，未知可能提交不自动重放。关联管理在途与 editor 局部互斥；认证成功/可能已提交的未知保存使旧 test/challenge/安装前提失效，name-only 保原有效输入，旧 Task 保原 Node 关联。目标/API/显式凭据重读/Cancel/unmount 隔离迟到结果，独立 A/历史和原 polling 保持。保存不自动 SSH/confirm/bootstrap/Compile/Push。
 

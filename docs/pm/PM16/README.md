@@ -4,7 +4,7 @@
 
 当前唯一 integrating `PM16-2005` 直属稳定 `SUPERVISOR`；[#2005](https://github.com/wcyws/xui/issues/2005)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)、assigned `/work/xui/.worktrees/pm16-credential-edit`、唯一 branch `codex/pm16-credential-edit`，基线 `bcb08e0441df4aa4f698aeb871d8a6800d2d0dd1`。正常 Nodes 明确选已有安全凭据，name/type 变化及可选新 username/secret 经原 PATCH 保存同 ID，刷新真实四字段列表；关联管理的旧 SSH/challenge/安装前提失效，name-only 保原有效输入。完整合同、14 Worker/13 PM 路径、随交运行材料与 PM 独立正常 SPA/SQLite/新 Controller-browser/显式新认证亲验见 [冻结 v1](workers/credential-edit.md)，安排只取 [PLAN](PLAN.md)，本人 Reference 见 [本题](REFERENCE_NOTES.md#正常-nodes-已有凭据编辑-2005)。
 
-[#2003 后端同 ID 认证失效](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)已交，原提交→精确 Node 映射→C00-F08/shared Close/下一正常 Run 与独立证明按未改版本复用；本题只接网页编辑和相关局部状态。秘密为可选替换输入、留空保持，安全 view 无 username/secret；不自动测试/确认/安装/Compile/Push。唯一正式 detached Worker 在合同提交推送后由 PM 启动并核真实回执；完成事实只取 #2005/消息箱，不预写已交。
+[#2003 后端同 ID 认证失效](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)已交，原提交→精确 Node 映射→C00-F08/shared Close/下一正常 Run 与独立证明按未改版本复用；本题只接网页编辑和相关局部状态。秘密为可选替换输入、留空保持，安全 view 无 username/secret；不自动测试/确认/安装/Compile/Push。冻结提交 `311efd94d72abc24614f3f54483b7fe9dc82200d` 已推送；唯一正式 detached `WORKER-PM16-2005` 已沿原 request/result 启动，thread `01a12977-5301-7100-8ab5-5a2ad76d1807`、实际 Sol/high never/full及非空原 turn、持久分页可见性已核。Worker 单写产品/随交材料、PM 单写 current/catalog；[启动回执](https://github.com/wcyws/xui/issues/2005#issuecomment-6105899710)，完成事实只取 #2005/消息箱，不预写已交。
 
 ## 已交正常 Nodes 已有 Node 元数据编辑 #2001
 
