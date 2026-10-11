@@ -2,7 +2,7 @@
 
 ## 当前正常 Nodes 明确删除无引用凭据 #2007
 
-当前唯一 integrating `PM16-2007` 直属稳定 `SUPERVISOR`，[#2007](https://github.com/wcyws/xui/issues/2007)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)，assigned `/work/xui/.worktrees/pm16-credential-delete`、唯一 branch `codex/pm16-credential-delete`，基线 `ae38685f90eff017be648f77ef678199a00f918f`。正常 Nodes 明确已读安全凭据/最终确认→原 bodyless exact-ID DELETE→真实 SQLite RESTRICT→同ID报告/真实安全list与创建、NodeEdit、Clone选择刷新→同DB-key新Controller/browser幸存控件回读。取消零写、真实引用/SQL失败恢复、迟到与unknown不重放、独立状态保全均在本结果；原wire引用失败为500 INTERNAL_ERROR，不改Go/common或伪称409。完整行为、17 Worker/13 PM路径、预先独立input-oracle及随交/亲验入口取 [唯一合同](workers/credential-delete.md)，当前安排取 [PLAN](PLAN.md)，本人Reference取 [本题](REFERENCE_NOTES.md#正常-nodes-明确删除无引用凭据-2007)。PM先冻结提交推送，再创建唯一正式detached Worker；尚未交付网页删除，不以派工称完成。
+当前唯一 integrating `PM16-2007` 直属稳定 `SUPERVISOR`，[#2007](https://github.com/wcyws/xui/issues/2007)、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)，assigned `/work/xui/.worktrees/pm16-credential-delete`、唯一 branch `codex/pm16-credential-delete`，基线 `ae38685f90eff017be648f77ef678199a00f918f`。正常 Nodes 明确已读安全凭据/最终确认→原 bodyless exact-ID DELETE→真实 SQLite RESTRICT→同ID报告/真实安全list与创建、NodeEdit、Clone选择刷新→同DB-key新Controller/browser幸存控件回读。取消零写、真实引用/SQL失败恢复、迟到与unknown不重放、独立状态保全均在本结果；原wire引用失败为500 INTERNAL_ERROR，不改Go/common或伪称409。完整行为、17 Worker/13 PM路径、预先独立input-oracle及随交/亲验入口取 [唯一合同](workers/credential-delete.md)，当前安排取 [PLAN](PLAN.md)，本人Reference取 [本题](REFERENCE_NOTES.md#正常-nodes-明确删除无引用凭据-2007)。PM冻结提交 `953f2fc6` 已推送，唯一正式 detached `WORKER-PM16-2007` 已在该版本进入实现；网页删除和完整正常生产材料尚未交付，PM负责全部13current/catalog及本人独立亲验。
 
 ## 已交正常 Nodes 已有凭据编辑 #2005
 

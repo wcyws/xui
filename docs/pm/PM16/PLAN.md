@@ -2,7 +2,7 @@
 
 当前唯一 [#2007](https://github.com/wcyws/xui/issues/2007)：正常 Nodes 明确选择已读安全凭据/最终确认，经原 bodyless exact-ID DELETE 删除无 Node 引用的单对象，真实安全list及创建、NodeEdit、Clone选择更新，同DB-key新Controller/browser确认已删ID缺席和幸存控件。Integrating `PM16-2007` 直属稳定 `SUPERVISOR`、永久 [tracking #5](https://github.com/wcyws/xui/issues/5)，assigned `/work/xui/.worktrees/pm16-credential-delete`、唯一branch `codex/pm16-credential-delete`，基线 `ae38685f90eff017be648f77ef678199a00f918f`。完整行为/17 Worker、13 PM文档路径/预先独立input-oracle/随交亲验入口只取 [唯一任务](workers/credential-delete.md)。
 
-原删除service/repo/handler/root/router和SQLite RESTRICT已存在，Web method/UI尚未接。PM本人已读原assignment/公开周期/current完整合同/真实provider和clean1Panel，先提交推送冻结task/current，再分配唯一正式detached `WORKER-PM16-2007`；Worker完成完整实现与正常embedded SPA/HTTP/SQLite可运行材料，PM独立检查fixed/source/input断言并用自己的不同新literal/freshDB-key亲验，负责唯一产品PR与全部适用文档、merge及生命周期/资源收口。checkpoint只纠偏，无阻塞继续原授权；未完成材料交原未accepted Worker补齐，不先验收后长期自建证明。
+原删除service/repo/handler/root/router和SQLite RESTRICT已存在，Web method/UI尚未交付。PM本人已读原assignment/公开周期/current完整合同/真实provider和clean1Panel，冻结task/current `953f2fc6` 已提交推送，唯一正式detached `WORKER-PM16-2007` 已在该版本进入实现，实际来源/环境/模型持久回执由PM本人核对。Worker完成完整实现与正常embedded SPA/HTTP/SQLite可运行材料，PM单写13current/catalog，独立检查fixed/source/input断言并用自己的不同新literal/freshDB-key亲验，负责唯一产品PR、merge及生命周期/资源收口。checkpoint只纠偏，无阻塞继续原授权；未完成材料交原未accepted Worker补齐，不先验收后长期自建证明。
 
 仅无引用才删除；真实引用失败保现500 INTERNAL_ERROR/generic wire与原cause，不扩common或伪称409。取消零DELETE，成功只删exact credential行并真实重读相关safe selector，读取pending/failed不能消费旧目标；失败保原确认/输入，unknown可能已提交不自动重放。删除和同凭据编辑/相关保存局部互斥，真实DELETE settle前Cancel/重读/隐藏重开不能解同对象锁；目标/API A→B→A/重读/unmount隔离迟到结果。管理test/challenge/安装输入、原Task原Node关联/独立A-history保持，无自动SSH/解绑/删Node/级联/新pool失效/Compile/Push。
 

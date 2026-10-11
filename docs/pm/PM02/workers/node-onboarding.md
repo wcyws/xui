@@ -25,7 +25,7 @@ Worker负责以下代码/测试和受影响技术合同、catalog、PM00/03/16 c
 
 `创建/选择可识别凭据 → 持久创建 Node/选择已有 Node → 用户显式 fresh SSH test → 首次自动记录，或展示旧/新信任并显式确认 → 再次显式 SSH test → 用户明确 node_release/Core type/version/API → Bootstrap POST → 手动 GET 本次接受的 exact Task ID`
 
-成功结束是**本次 Node 管理基础安装完成**；不是业务配置、业务 revision、流量策略执行或所有节点 ready。已有 Node 表及独立 A 编辑入口保留，不补全 Node detail/编辑/删除/复制；凭据只提供选择/创建，不补全凭据 CRUD UI 或同 ID 凭据内容更新的事件失效链。
+原 #1817 的成功结束是**本次 Node 管理基础安装完成**；不是业务配置、业务 revision、流量策略执行或所有节点 ready。已有 Node 表及独立 A 编辑入口保留，该原证明只含凭据选择/创建和 Node 添加/管理。当前已有 Node 编辑由 [#2001](../../PM16/workers/node-edit.md#pm-独立验收与交付)、新 Node 克隆由 [#1995](../../PM15/workers/node-clone.md)、凭据编辑由 [#2005](../../PM16/workers/credential-edit.md#pm-独立验收与交付)、同 ID 认证失效由 [#2003](credential-invalidation.md#pm-独立验收与交付)分别交付；无引用凭据单删按 [#2007 唯一合同](../../PM16/workers/credential-delete.md)接入原删除 provider，当前交付状态取 PM16。完整 Node detail/删除与凭据完整 CRUD 不从 #1817 的安装证明推定。
 
 凭据/Node先真实持久创建；后续SSH或安装失败保留已创建记录。管理动作只使用实际保存Node的metadata，创建表单的新输入不能冒充该Node已保存的地址，也不隐式PATCH；失败保输入与真实错误，修正/后续动作仍须明确触发。
 
@@ -33,14 +33,14 @@ Worker负责以下代码/测试和受影响技术合同、catalog、PM00/03/16 c
 
 ## 3. 已有生产链与最小 HTTP 冻结
 
-现 [NodesPage](../../../../web/src/pages/NodesPage.tsx) 只有真实 list 和 A 编辑。现 [BuildController](../../../../internal/controller/app/controller.go) 已以同一 DB/transactor/Node repo/Auth/HostKeyProvider/SSH manager 组装 Create/test-ssh/Bootstrap，router真实27条；Task读取已装配。三个缺口是 CredentialView 无 id、普通 SaveHostKey 自动换 key、网页没有消费/确认入口；不需要重新实现已交 Bootstrap。
+现 [NodesPage](../../../../web/src/pages/NodesPage.tsx) 已消费真实 list、独立 A、凭据创建/选择/编辑、Node 创建/编辑/克隆、显式 SSH/确认/Bootstrap 与手动 exact Task。[BuildController](../../../../internal/controller/app/controller.go) 以同一 DB/transactor/Node repo/Auth/HostKeyProvider/SSH manager 装配原管理链及凭据 CRUD，原安全 CredentialView 已包含 id，首次记录与变化确认已按下方合同分开。本节保存 #1817 的精确 wire 和已交信任机制，不沿用当时的缺口或路由数量作当前前提，也不重新实现 Bootstrap。#2007 仅接 C29-F02→原 C02-F75→C04-F03→真实 SQLite RESTRICT：bodyless exact-ID 单删/同 ID 报告，引用私有码经原 common 实际为 HTTP500 INTERNAL_ERROR/generic message；不改 Go/common、自动解绑/删 Node/级联或新增 pool 失效。
 
 | 动作 | 精确输入 | 输出/必要变更 |
 |---|---|---|
-| 凭据选择 | `GET /api/v1/credentials`，无 body | 统一安全 `id/name/type/updated_at`；只给现 [CredentialView](../../../../internal/controller/credentials/view.go) 补既定 id，列表按 name/type/id 可识别 |
+| 凭据选择 | `GET /api/v1/credentials`，无 body | 现 [CredentialView](../../../../internal/controller/credentials/view.go) 恰为安全 `id/name/type/updated_at`，列表按 name/type/id 可识别；#1817 已补齐 id，秘密不回读 |
 | 凭据创建 | `POST /api/v1/credentials`，原 `name/type/username/secret`；type为password或private_key，**secret为原UTF-8字符串，不是base64** | 原200 common data四字段；服务真实加密落同DB。不回传 username/secret/ciphertext/created_at；输入只在表单/显式请求内存，不入Task/storage/log |
 | Node创建 | `POST /api/v1/nodes`，**原 `alias/host/port/credential`** | 原200 data仍是 `ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt`；前端按该原wire消费再重读七字段snake_case列表，不造新别名 |
-| 已有PATCH | 原 `alias/host/ssh_port/credential_id` | 原缺失/null/未知字段规则和成功DTO保持；只在其repo同事务补信任待确认标记，不新增全Node编辑UI |
+| 已有PATCH | 原 `alias/host/ssh_port/credential_id` | 原缺失/null/未知字段规则和成功DTO保持；host/port在repo同事务改既有信任待确认标记。#2001 已接四字段 editor，原 #1817 不据此扩称全 Node CRUD |
 | 显式SSH测试 | `POST /api/v1/nodes/{id}/test-ssh`，无body | 成功六字段 `dns/connect/auth/command/uname/os_release`不改；每次fresh握手，原true/uname/os-release保留；信任变化新增安全409，其余四阶段503/error保持 |
 | 明确信任 | **新增** `POST /api/v1/nodes/{id}/ssh-host-key/confirm` | 下述四字段输入、鲜活观察与原子确认；只保存信任，绝不自动执行SSH test/Bootstrap |
 | Bootstrap | 原 `POST /api/v1/nodes/{id}/bootstrap`，`node_release`与 `core:{type,version,api_address}`；既有retry_of合同保留 | 原202 queued九字段Task。首版可明确选择固定v0.1.3/xray/26.7.28；API必须用户显式填写，不给默认API/latest/URL/checksum/arch。首版不必加入retry UI |
@@ -238,6 +238,8 @@ Zcode：provided fresh公开队列空；本链凭据/信任/安装入口是主�
 冲突键：credentials:public-view, nodes:ssh-trust-row-and-migration, nodes:endpoint-update, ssh:pool-generation-and-borrow, http:nodes-confirm-route, web:NodesPage-and-ApiClient, app:same-db-ssh-composition, catalog:node-onboarding-closure。
 
 ## 10. 当前进展与证据入口
+
+原 #1817 下述正常嵌入 SPA/真实 SSH/隔离 VM 安装及信任证明仍按原版本复用。后续 #2001/#1995/#2003/#2005 的保存、认证失效和安全控件证明各取自己的任务；[#2007](../../PM16/workers/credential-delete.md)负责无引用凭据单删、真实引用/SQL失败恢复及三个安全 selector 刷新，保管理 test/challenge/安装输入、原 Task/Node 关联和独立 A/history。其正常 SPA/HTTP/SQLite 与同 DB-key 新 Controller/browser 证明由 Worker 随交、PM16 独立亲验，不补新 SSH/Core 或重跑本节旧安装矩阵；当前结果取 [PM16](../../PM16/README.md)。
 
 实现固定头 `6acd07b49f9d8d620f1963599d68fa8a1f22d21b` 已由PM独立读实际diff/生产调用链并验收。Worker四个连续提交、62个实现/技术文档路径；加PM合同/current/STATUS后65/70路径。17行48字段、7条新边及双方/Markdown镜像精确审计通过，未扩路径。
 

@@ -60,6 +60,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `listNodes` / Nodes, System, Deployments, Xray and Clients selectors | `GET /api/v1/nodes` | Seven persisted Node fields, mapped to camelCase; provider order retained |
 | `listCredentials` / `createCredential` / Nodes | `GET/POST /api/v1/credentials`; POST name/type/username/secret | Safe id/name/type/updated_at; secret is original UTF-8, retained only in edit memory until successful save |
 | `updateCredential` / existing credential editor (#2005 independently verified) | Original `PATCH /api/v1/credentials/{encoded exact ID}`; changed name/type and optional nonempty username/secret only | Same safe four fields; original UTF-8 replacement bytes, no secret readback; real list and same-key new Controller/browser safe controls verified under #2005 |
+| `deleteCredential` / single safe credential final confirmation (#2007 frozen, implementation pending) | Original bodyless `DELETE /api/v1/credentials/{encodeURIComponent(exactID)}`; path is the only target, no query | Original same-ID `DeleteReport{id}`; real list and this page's create/NodeEdit/Clone safe selectors reread. Real reference/SQL failures retain original HTTP500 `INTERNAL_ERROR`, generic message and request_id |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
 | `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
@@ -176,6 +177,39 @@ Eight affected component/REST/typecheck groups and the normal production build p
 Polling stayed enabled; four real xnode requests exited127 on this minimal SSH target,
 with independently observed zero table writes. This does not prove production polling
 cannot write, remote OS/Bootstrap/Core execution, or cache invalidation.
+
+## Single unreferenced credential deletion #2007
+
+The [frozen task](workers/credential-delete.md) adds one explicit safe target and final
+confirmation in normal `/nodes`, using the existing bodyless exact-ID DELETE. Cancel sends
+no DELETE. SQLite RESTRICT allows deletion only when no Node references the credential;
+the original private `CREDENTIAL_IN_USE` code maps through common to HTTP500
+`INTERNAL_ERROR` with the generic `internal error` message. The UI preserves that safe wire
+and does not infer a specific reference cause from it. The original backend, common,
+schema and pool remain the providers for this capability.
+
+Successful deletion consumes only the same-ID report, separates committed deletion from
+list-read errors, and truly rereads the safe list and this page's create/NodeEdit/Clone
+selectors. Pending or failed reads cannot feed old credentials into saves; surviving
+choices and unrelated input stay usable. Definite failure retains the original target
+confirmation and code/request_id. Unknown may have committed and is not automatically
+replayed. Target/API A→B→A/explicit reread/Cancel/unmount isolate late results. Deletion,
+same-credential editing and related saves are locally exclusive through actual request
+settlement; hiding or cancelling a pending confirmation does not release its source lock.
+Management test/challenge/installation input, accepted Task's original ID/Node and the
+independent A/history areas remain. Deletion performs no unbinding, Node deletion,
+cascade, new pool invalidation, remote action, Compile or Push.
+
+Implementation and the required runnable evidence are pending. Worker must deliver normal
+embedded SPA/original HTTP/real SQLite proof for Cancel, password/private-key deletion,
+real Node-reference rejection, real AFTER DELETE abort with zero partial writes and
+explicit recovery in the original confirmation, then a new Controller/browser on the
+same DB/key. PM independently reads fixed product/provider/source/input assertions and
+runs its different pre-dispatch literal/fresh DB-key, comparing all rows/columns in all
+15 nonempty baseline tables and full schema at each stage and process boundary. Polling
+stays enabled; observed diagnostics and independent writes are reported separately.
+Component/REST fixtures prove interaction only; #2005 and #2003 retain their original
+proof boundaries, with no new SSH/Core or cache matrix required.
 
 ## Node onboarding
 
@@ -508,7 +542,7 @@ The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applie
 ## Tech debt (milestone scope)
 
 - Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
-- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Credential deletion and full CRUD remain separate goals.
+- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Single unreferenced credential deletion is the current #2007 frozen task above; its implementation and independent production proof are pending. Full CRUD remains a successor.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push
