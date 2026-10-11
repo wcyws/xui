@@ -95,6 +95,26 @@ PM 独立审查/亲跑和全部适用 current/catalog 同 PR 验收合并；唯�
 
 ## Worker 交付记录
 
+### 当前返修交付（原 delivered1099 未 accepted）
+
+按 PM 原指令 `pm16-2001-api-origin-fix-001` 继续原唯一 Worker。本人完整核当前 diff 与真实状态边界，并已 handled 回执；同 thread `01a128fd-c555-7202-9dcc-a240b6ad2735`、当前非空 turn `01a1290b-828f-73b2-b50c-7ea446970199`，fresh live gpt-6.1-sol/high，原 never/full/assigned detached 与 14 路径授权不变。压缩恢复按 DELIVERY 短查，未换任。当前 fixed product `3cd5f8f2acdf8b33b1e0370d64eb2afe5ea6beb2` 接续原 `6e3dd31b`/Worker记录 `714801b7`，只修改原 NodesPage/NodeOnboarding/NodesPage 公共测试三路径，共仍 13/14；不写 PM12current/catalog。
+
+修复真实缺项：原列表副本在 API 换源 pending/failed 时仍提供旧 API Node，旧测试仅立即成功替换未覆盖此边界。现在列表成功结果携真实 client 来源，页面换源同步清旧 targets，只当前 API 结果可进入列表；同 API 显式刷新仍保原列表/管理连接与 alias-only 安装输入。只 Clone consumer 在 API 换源局部 key 重置，旧源/凭据选择不能跨 API 使用；没有全页面 key 刷新、没有修改 hooks/provider。NodeOnboarding 换源清目标选择，安全凭据清原选项/选择并重新 loading，忽略原 API 迟到读取；管理 effect 同时清 SSH/challenge 与 release/core/version/api 安装前提。accepted Task 保原 ID/Node 关联；未扩整旧创建事件或管理矩阵。
+
+本人原公共 NodesPage 入口验证：A 选目标/旧 challenge/安装输入/Clone 输入，同 API deferred Refresh 仍保管理；换 B 且 list pending 时旧 Node 编辑/管理消失、Clone 禁用、两凭据 consumer 无旧选项；迟到 A list 不恢复目标；B list failed 后仍无旧目标，显式刷新取得 B 自己成功列表才可选择，B 自己 safe credentials loading 完成才 Save，唯一 B Save 使用 B 列表 Node；另 API 换源前成功 SSH/安装输入失效，原 accepted Task ID/Node 关联仍在。组件/REST fixture 只证明交互，不称真实远程管理。当前 `NodesPage.component`、`NodeEdit.component`（含原 Clone REST/component）、TS 全 exit0；未变的 A/traffic/reset 原模块检查复用原固定版本，明确未重跑。命令/输出/hash 在 `.local/node-edit/checks.json`。
+
+本人当前 fixed product freshDB-key 正常亲跑：
+
+```sh
+python3 .local/node-edit/source/run.py --repo "$PWD" --input .local/node-edit/source/worker-input.json --expected .local/node-edit/source/worker-expected.json --run-root .local/node-edit/worker-repair-final
+```
+
+`worker-repair-final/build-inputs.json`/`summary.json` 记录真实 `3cd5f8f2`：预先 worker literal/expected/oracle 不变，11 browser checks、Cancel/nochange 零 PATCH、alias-only/credential-only/host-port-credential 三真实 Save，准确 presence/exact encodedID/原大写7字段/code-request_id、真实列表/管理目标和同DB-key新Controller/newbrowser三Node控件回读。全部15表/schema及原独立状态逐 pure/Save/两启动/两shutdown比较；仅合同允许 Node/trust 字段改变；两正常 Controller exit0、两 browser关闭，normalbuild exit0。没有新 SSH网络/confirm/Bootstrap/Compile/Push/Core，fixture polling 隔离与历史哨兵限制同下文。
+
+11 source 完全沿下文清单/每件 SHA256，未改6薄适配或预先5原件；`source-sha256.json` SHA256 `695dd357b3499f779c5cc347b2f37af82a174f116bb04b572ce9f24e4f0616f2`。最新90实际结果/原DB-key-normalbinary `results-sha256.json` SHA256 `7a48139ef582c04c33c63b91db12e8d4fab6e783b3fa0aa586332dabdf0df841`，全部进程停止后两次bytes-hash一致。原 `worker-final` 与 `previous-results-sha256.json`（SHA256 `0476a75734f4aba45eb55b51fb0735c7a624d3b45c1927c535c5b0c41547ac7c`）保原引用，不能证明新 fixed。最新版本/材料/命令/限制与最后 Worker文档commit取 `.local/node-edit/DELIVERY.md`。PM独立审新diff/每source与输入断言、另pm literal/freshDB-key亲跑、同PR12current/catalog/merge与本人自然completed/error=null后accept/archive及资源闭合仍由PM完成。
+
+### 首次交付历史记录（原 fixed6e3dd31b，不证明本次返修）
+
 唯一正式 WORKER-PM16-2001 本人完成有界实现，直属 PM16-2001，无辅助 agent/下级/额外 branch/PR。产品 fixed commit `6e3dd31b17d433e80a6bf597782a18f1d5687425`，12 个代码/测试路径；加本 Worker 记录共 13/14，styles 未用。assigned detached 起始 `259a91c3`；PM 单写文档 `3837a1e5` 已 fetch、本人读相关完整正文/三合同并安全整合为 `d816f95c`，不是 Worker 自行编写的 PM 文档。独立验收/合并/accepted 仍归 PM，本记录不代作判断。
 
 首 turn 本人亲核 thread `01a128fd-c555-7202-9dcc-a240b6ad2735` / 非空 turn `01a128fd-c61f-70f3-ac32-839b76ea6952`，实际 gpt-6.1-sol/high、never/danger-full-access，capi uid1002、自有 `/home/capi` 与 CODEX_HOME、auth600/socket600 属主1002、sudo可用。完整持久 global 未归档4/归档747（1/8页）、assigned cwd 未归档1/归档0；本人仅未归档列表可见。Issue2001 OPEN与首次周期6104886446本人核实。来源/运行原结果在 assigned `.local/node-edit/intake/{runtime,thread,source-read}.json` 与四份分页精简结果，不回显 secret。
