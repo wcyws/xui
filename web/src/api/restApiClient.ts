@@ -1,3 +1,4 @@
+import type { ClientObservation } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -759,6 +760,19 @@ class RestApiClient implements ApiClient {
       ? ok(task) : err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.');
   }
 
+  async getClientObservation(clientId: string): Promise<Result<ClientObservation>> {
+    let response: Response;
+    try { response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/observation`, { method: 'GET', cache: 'no-store' }); }
+    catch { return err('network', 'unreachable', 'Client B observation is unavailable'); }
+    let body: unknown;
+    try { body = JSON.parse(await response.text()); }
+    catch { return err('fetch', 'invalid_response', 'Client B observation response is invalid'); }
+    const backendError = parseBackendError(body);
+    if (backendError) return { ok: false, error: backendError };
+    return response.status === 200 && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) && isClientObservation(body.data, clientId)
+      ? ok(body.data) : err('fetch', 'invalid_response', 'Client B observation response is invalid');
+  }
+
   getClientTraffic(clientId: string): Promise<Result<ClientTraffic>> {
     return clientTrafficRequest(clientId);
   }
@@ -1081,4 +1095,24 @@ async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH'
  const backend = parseBackendError(body); if (backend) return { ok: false, error: backend };
  if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data)) return err('fetch', 'invalid_response', 'Template response is invalid');
  return ok(body.data);
+}
+
+function isClientObservation(value: unknown, id: string): value is ClientObservation {
+  const utc = (v: unknown) => isTimestamp(v) && v.endsWith('Z');
+  const nullableTime = (v: unknown) => v === null || utc(v);
+  const b = (v: unknown) => v === null || isObject(v) && typeof v.eligible === 'boolean' && typeof v.reason === 'string' &&
+    (v.eligible ? v.reason === '' : ['disabled', 'expired', 'quota_exhausted'].includes(String(v.reason))) && nullableTime(v.expires_at);
+  if (!isObject(value) || value.client_id !== id || !isObject(value.center_b) || !Array.isArray(value.nodes)) return false;
+  const center = value.center_b;
+  if (!b(center.value) || !utc(center.read_at) || (center.value === null ? center.unknown_reason !== 'client_policy_missing' : center.unknown_reason !== null)) return false;
+  const ids = new Set<string>();
+  return value.nodes.every(n => {
+    if (!isObject(n) || !isNonEmptyString(n.node_id) || ids.has(n.node_id) || typeof n.node_alias !== 'string' || typeof n.binding_enabled !== 'boolean' ||
+      !b(n.value) || !nullableTime(n.observed_at) || !nullableTime(n.received_at) || !utc(n.read_at) || typeof n.comparison !== 'string' || !['same', 'different', 'unknown'].includes(n.comparison)) return false;
+    ids.add(n.node_id);
+    if (n.value === null) {
+      if (typeof n.unknown_reason !== 'string' || !['observation_missing', 'confirmation_missing', 'confirmation_unavailable', 'no_live_window', 'window_invalid', 'limits_unconfirmed', 'client_missing'].includes(String(n.unknown_reason))) return false;
+    } else if (n.unknown_reason !== null || n.observed_at === null || n.received_at === null) return false;
+    return (n.value === null || center.value === null) ? n.comparison === 'unknown' : n.comparison !== 'unknown';
+  });
 }

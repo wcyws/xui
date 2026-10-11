@@ -866,3 +866,14 @@ export interface SavedObservation {
  runtime_confirmation: SavedSection<SavedConfirmation | null> | null;
 }
 export interface SavedNodeDetail { node: NodeSummary; observation: SavedObservation | null; read_at: string }
+
+export interface ObservedClientB { eligible: boolean; reason: '' | 'disabled' | 'expired' | 'quota_exhausted'; expires_at: string | null }
+export interface ClientObservation {
+  client_id: string;
+  center_b: { value: ObservedClientB | null; unknown_reason: 'client_policy_missing' | null; read_at: string };
+  nodes: Array<{
+    node_id: string; node_alias: string; binding_enabled: boolean; value: ObservedClientB | null;
+    unknown_reason: 'observation_missing' | 'confirmation_missing' | 'confirmation_unavailable' | 'no_live_window' | 'window_invalid' | 'limits_unconfirmed' | 'client_missing' | null;
+    observed_at: string | null; received_at: string | null; read_at: string; comparison: 'same' | 'different' | 'unknown';
+  }>;
+}

@@ -6,6 +6,8 @@
 
 DeleteUnused原同tx保护新增node_observations任意行（含损坏raw），总计九来源；原八来源/#2009已验矩阵保持，只新增来源/FK证明。详情缺Node404、无观察200/null、真实读取/解析错误500，不隐去失败。
 
+[PM10 #2016](../PM10/workers/client-observation.md)已接通附属 Clients B 观察 consumer，直接复用本 C03-F04 `GetNodeDetail` 的原安全持久投影/目标校验，当前 Binding 节点含disabled，仅读取该 Client B 与原时间。原 Node GET、Node/凭据资源、DeleteUnused 和持久读侧不改；历史 B 相同/不同不确认当前同步/执行，真实读取失败不变空成功。PM独立新literal/DB-key的正常生产及真读失败恢复亲验已通过，原件与边界取该任务，永久 PM02 ownership 保持。
+
 ## 正常 Nodes 删除未投入使用的空 Node #2009
 
 [本能力 #2009](https://github.com/wcyws/xui/issues/2009)由唯一 integrating `PM02-2009` 负责，直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。正常 Nodes 明确核 exact ID/alias/host/port，最终确认后一次 bodyless DELETE；同 DB 原事务核存在及八表无任意附属行，才只删该 Node，并返回单字段同 ID 报告和真实列表。empty/disabled/zero/历史终态也占用409，缺失404，SQL/事务失败保原500/cause/request_id。

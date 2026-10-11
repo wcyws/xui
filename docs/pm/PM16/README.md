@@ -263,6 +263,8 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 ## Client B 账本与节点贡献读取 #1827
 
+[#2016](../PM10/workers/client-observation.md)已由 integrating PM10 接通并独立亲验 `ClientObservationPanel` 与 bodyless `/observation`：已读实际 Client 下显示中心当前 B 和当前 Binding（含disabled）Node 的最近持久观察 B，known三字段/可空到期、原观察/接收/本次读取时间及same/different/unknown。原 `/traffic` 仍包括历史解绑贡献；观察列表只按当前 Binding。新区域初次/显式Refresh，loading/empty/unknown/error分开、Client/API/卸载迟到隔离，保其它编辑。正常Controller/embeddedSPA、新DB/key及同key重开、真读取失败/手动恢复、完整16表和GET零写零SSH均已亲验，原件与限制取任务；历史值相同或不同均不确认现在同步/执行，不新增SSH/sync/poll/cache，永久PM16 owner保持。
+
 同一 `/clients` 已读真实身份挂载独立 `ClientTrafficPanel`，首次/显式刷新调用 bodyless `GET /api/v1/clients/{id}/traffic`。中心同库身份检查后读取原持久账本；全局 B cycle/history 与每节点已入账 lifetime 分列，包含历史解绑节点、原 source/源记录更新时间/接收时间。Usage null 与真实零、无水位与零行分开；`lossless-json`/DraftNumber、BigInt 保 int64 精确 bytes 与 IEC 易读展示。刷新/真实失败保持身份/Binding/B 编辑，目标切换后的迟到响应不覆盖新 Client。
 
 本次读取无法确认节点当前同步/执行，不构造 synced/enforced/applied 或复用旧 setter 回执；不触发采集/F12/SSH/Push/reset，不新增 polling/重试、Node A读取或周期管理。永久PM16 ownership不变；完整合同和 PM 独立真实嵌入SPA/同库证明在 [PM10任务](../PM10/workers/client-traffic-read.md)，产品/Worker收口事实在 [#1827](https://github.com/wcyws/xui/issues/1827)。
@@ -405,7 +407,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload 或发明 logs/phases。
 
-Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、持久同步/执行展示、Node A reset/自动周期、直接历史部署等操作页面继续按现行真实合同完成；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面仍消费原列表。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、Node A reset/自动周期、直接历史部署等操作页面继续按现行真实合同完成；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 

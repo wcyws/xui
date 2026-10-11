@@ -157,6 +157,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
+	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
 		NodeCloner:              templates.NewNodeCloner(transactor, domainnodes.NewNodeRecordCloner(nodeRepository), draftRepository, trafficRepository),
 		TemplateService:         templates.NewService(transactor, draftRepository, storetemplates.NewRepository(deps.DB, transactor), clientRepository),
@@ -171,6 +172,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeBootstrapper:        bootstrapService,
 		TrafficPolicy:           policyService,
 		ClientTrafficReader:     domaintraffic.NewClientTrafficReader(clientRepository, ledger),
+		ClientObservationReader: domaintraffic.NewClientObservationReader(domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), nodeDetail),
 		ClientTrafficResetter:   clientReset,
 		ClientListReader:        domainclients.NewClientListReader(clientRepository),
 		ClientReader:            domainclients.NewClientReader(clientRepository),
@@ -196,7 +198,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeListReader:          domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:             domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
 		NodeDeleter:             domainnodes.NewNodeDeleter(nodeRepository),
-		NodeDetailReader:        domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor))),
+		NodeDetailReader:        nodeDetail,
 		NodeHostKeyConfirmer:    domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:           domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
 		TaskReader:              domaintasks.NewTaskReader(taskRepository),

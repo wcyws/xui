@@ -5,6 +5,7 @@ import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
 import { ClientUnassignPanel } from '../features/clients/ClientUnassignPanel';
 import type { ClientDeleteReport, StaticExportRequest } from '../api/types';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
+import { ClientObservationPanel } from '../features/traffic/ClientObservationPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
@@ -184,6 +185,7 @@ export function ClientsPage() {
       void reloadList();
     }} /></div> : null}
     {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
+    {identity ? <ClientObservationPanel clientId={identity.id} /> : null}
     {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
     {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}
     {identity ? <section className="panel client-workspace" aria-label="Node binding workspace">

@@ -1,3 +1,4 @@
+import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -57,6 +58,7 @@ class UnavailableApiClient implements ApiClient {
   resetClientTraffic(_clientId: string): Promise<Result<TaskRecord>> { return unavailable(); }
   getNodeTraffic(_nodeId: string): Promise<Result<NodeTraffic>> { return unavailable(); }
   resetNodeTraffic(_nodeId: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  getClientObservation(_clientId: string): Promise<Result<ClientObservation>> { return unavailable(); }
   getClientTraffic(_clientId: string): Promise<Result<ClientTraffic>> { return unavailable(); }
   async getClientTrafficPolicy(_id: string): Promise<Result<ClientTrafficPolicy>> { return unavailable(); }
   async patchClientTrafficPolicy(_id: string, _patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return unavailable(); }

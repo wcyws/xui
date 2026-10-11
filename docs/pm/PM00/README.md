@@ -4,7 +4,9 @@
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
-BuildController只装配同DB/transactor的NodeDetailReader；生产polling注入完整writer，原消费者/资源生命周期保持。现迁移最高3007/create_node_observations，保原2001..2014及3006身份；GET注册后共54路由。
+BuildController只装配同DB/transactor的NodeDetailReader；生产polling注入完整writer，原消费者/资源生命周期保持。现迁移最高3007/create_node_observations，保原2001..2014及3006身份；#2011 GET注册时共54路由，#2016新增一路至55。
+
+[PM10 #2016](../PM10/workers/client-observation.md)已接通同 caller DB 原 ClientNodeReader/ClientEligibilityService/安全 NodeDetailReader 的薄组合与 `Services.ClientObservationReader`：附属 bodyless `GET /api/v1/clients/{id}/observation` 接 C02-F40，新路由54→55，constructor仅注入不执行业务。原 `/traffic`、Node detail、default polling/共享SSH、DB/migration/Dispatcher与资源生命周期保持；正常生产/嵌入SPA、同key新进程-browser/真读失败恢复、16表及GET零写零SSH的PM本人亲验已通过，原件与限制取任务，永久 PM00 ownership 不变。
 
 ## 中心 REALITY ShortID 附属 HTTP 装配 #1896
 

@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 Client B 持久观察视图 #2016
+
+[#2016](workers/client-observation.md) 由 integrating `PM10-2016` 接通并完成 PM 独立产品亲验，唯一 [产品 PR #2017](https://github.com/wcyws/xui/pull/2017) 同时交付实现、授权 current/catalog 与调用双方合同，永久 ownership 保持。正常 Clients 的实际 Client 下，独立 bodyless `/observation` 只读中心当前 B 与每个当前 Binding（含 disabled）节点最近持久观察中的精确 Client B；中心判定/读取、原 Node 观察、原 Controller 接收与本次 detail 读取时间分列，已知值比较为相同/不同，缺源为未知。历史比较不能确认当前在线、同步或执行，原 `/traffic` 历史解绑账本与 null/零保持。
+
+PM 以不同 literal、全新 DB/key 亲跑原 Push/SSH/CLI/UDS/Agent/官方 Core 的正向来源、正常 Controller/HTTP/嵌入 SPA、同 key 新进程与新浏览器、真实 SQLite 读失败及显式恢复；全部 16 表/schema/列值/BLOB 和 GET 零写零 SSH 已核，原 default polling 独立分类。输入、源/hash、命令、实际结果与隔离边界见 [任务验收](workers/client-observation.md#pm-独立验收与产品收口)。精确 Git、Worker 自然终态/接受/归档及原材料回收留原 Issue/消息箱，不恢复旧 accepted Role。
+
 ## 当前 Node 最近完整观察与正常详情 #2011
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
@@ -159,7 +165,7 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
 - [#1978静态链接读侧](../PM15/workers/static-links.md)已接通只消费原 GetClientEligibility(ctx,id,now)、GetNodePolicy 与完整当前 Binding：B 缺 policy/disabled/expired/quota exhausted 限制导出，A 缺行未知、真实零阻断，中心正 quota 不证明 Node 尚有额度或已执行。C23-F10 `ExplainUnavailable(UnavailabilityInput)`只组合调用方已读普通安全值，无 DB/SSH/telemetry/readiness；Node A/B/所选入站决定与中心资格分层，unknown 不造零/false，已知 Node false 不被中心 B=true 覆盖。F01仅在双方事实已知且安全关联时提示中心/Node A quota-mode或Client B eligible-reason-expiry差异待同步，不自动同步或覆盖任一侧限制。原 ledger/周期/离线/同步执行边界不变，PM独立真实provider/限额反证和生产poll独立写证明取唯一任务。
-- `C23-F05/C02-F40`账本读侧先检查同库Client存在，再复用原GetClientLedger；一份可空Usage给全局B周期/历史，全部Watermarks给已入账节点lifetime与原source/time，不按当前Binding过滤。已接Clients页首次/显式刷新，精确int64/UTC纳秒、null/零和失败保持；完整持久同步执行展示仍缺真实provider，不构造当前执行状态。
+- `C23-F05/C02-F40`原账本读侧先检查同库Client存在，再复用原GetClientLedger；一份可空Usage给全局B周期/历史，全部Watermarks给已入账节点lifetime与原source/time，不按当前Binding过滤。已接Clients页首次/显式刷新，精确int64/UTC纳秒、null/零和失败保持。[#2016附属 `/observation`](workers/client-observation.md)已接通独立中心当前B/当前Binding最近持久观察B读侧，使用C09-F07/C23-F12纯getter/C03-F04安全详情并通过PM独立生产亲验；历史值比较不构造当前同步/执行保证。
 - `C09-F07 ListClientNodes` 归 PM10：只组合 PM04 C01-F19 的完整当前 Binding 与 C23-F05 已交 repository 的可空已入账 lifetime 水位；保留 disabled/顺序/空与缺 Client 区别。全局 B cycle 与历史解绑贡献仍只从 F05 读，不映射为每节点 B 周期；F07 不给资格、同步或实际应用状态。
 - `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用，PM00 [#1459](https://github.com/wcyws/xui/pull/1459) 已让正式 Controller 每 30 秒经现有 SSH 链拉取并在同一已迁移 DB 入账；#1482 已交全局 B 资格只读判定，完整F11/F12生产链由#1809接通：原repository成功后对snapshot distinct ClientID（含duplicate/迟报）计算当前B并触达全部当前Binding候选，同owner保存独立资格、按真实source/effective限制执行并返回逐Node事实。同步失败不回滚入账或丢弃其他结果，显式setter由#1811接入；#1829显式Client B reset提交后也复用当前F12，保每Node真实结果，不重放周期mutation。
 - 独立F12按owner成功保存顺序保存在同NodeDB精确metadata key，内容ID只关联不排序。raw Bundle仍为来源证据；新Push运行替换前覆盖已收资格，仅未接F12成员使用匹配种子，同effective成功后保存。完整wire/carrier/适用与执行结果、partial/blocked和退出合同见[资格同步任务](workers/client-eligibility-sync.md)。
@@ -357,6 +363,8 @@ PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一W
 固定验收 `93491722e1979a24570b6525aeeed46816505ff7` 的三个产品/测试blob与Worker381e1654一致；PM在assigned cd2a运行新方法两项测试，2 PASS/0 SKIP/0.161s。真实production migrations→Node SQLite/Meta/CounterRepo→F07→Ingest→Get，双node/其他client、不同history/cycle、三种空/零状态、旧/重复/reopen、query_only/纳秒不变与真实错误保因均通过；无全仓test/lint或Core/F08重跑。最终merge与资源回收见#715。
 
 跨owner后续建议已持久交接：[PM09 #805](https://github.com/wcyws/xui/issues/805#issuecomment-5754787993)区分入账repository和完整F04/history/applied，[PM07 #7](https://github.com/wcyws/xui/issues/7#issuecomment-5754783155)区分已交PM17版本provider和部署调用，[PM04 #830](https://github.com/wcyws/xui/issues/830#issuecomment-5754783295)清理旧文档任务当前派遣。由各owner下次自然intake处理，无新文档专项或越权修改。
+
+[#2016附属观察读侧](workers/client-observation.md)复用原资格/完整Binding/安全已存观察，独立于以上账本：中心当前B与每个当前Binding最近观察B的三字段/原时间/known值比较已接通，并通过PM独立正常生产亲验。原账本历史解绑贡献、null/零和getter/同步consumer保持；历史相同或不同不能确认现在同步/执行。
 
 ## 已交付入账 repository
 

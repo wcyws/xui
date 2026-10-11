@@ -1,3 +1,4 @@
+import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -58,6 +59,7 @@ export interface ApiClient {
   readonly kind: 'mock' | 'rest' | 'unavailable';
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;
   patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>>;
+  getClientObservation(clientId: string): Promise<Result<ClientObservation>>;
   getClientTraffic(clientId: string): Promise<Result<ClientTraffic>>;
   resetClientTraffic(clientId: string): Promise<Result<TaskRecord>>;
   getNodeTraffic(nodeId: string): Promise<Result<NodeTraffic>>;
