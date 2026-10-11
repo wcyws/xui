@@ -2,7 +2,7 @@
 
 ## 任务与冻结版本
 
- integrating PM `PM10-2016` 的唯一任务是 [#2016](https://github.com/wcyws/xui/issues/2016)，永久领域 [#715](https://github.com/wcyws/xui/issues/715)，相关 #5/#805/#38/#17。唯一上级为 `SUPERVISOR`（thread `01a12b0d-36cb-7281-aa46-9951845a6d86`）；高层授权只取只读 `/work/xui/.local/supervisor-client-observation-20261011/assignment.md` 与[公开冻结](https://github.com/wcyws/xui/issues/1403#issuecomment-6109422721)。本文件是 PM 按实际 provider 冻结的一个完整 Worker 结果，版本 v1，2026-10-11。普通技术与产品合并已授权，checkpoint 用于边界/证据传递。
+integrating PM `PM10-2016` 的唯一任务是 [#2016](https://github.com/wcyws/xui/issues/2016)，永久领域 [#715](https://github.com/wcyws/xui/issues/715)，相关 #5/#805/#38/#17。唯一上级为 `SUPERVISOR`（thread `01a12b0d-36cb-7281-aa46-9951845a6d86`）；高层授权只取只读 `/work/xui/.local/supervisor-client-observation-20261011/assignment.md` 与[公开冻结](https://github.com/wcyws/xui/issues/1403#issuecomment-6109422721)。本文件是 PM 按实际 provider 冻结的一个完整 Worker 结果，版本 v1，2026-10-11。普通技术与产品合并已授权，checkpoint 用于边界/证据传递。
 
 PM assigned `/work/xui/.worktrees/pm10-client-observation`，唯一产品 branch `codex/pm10-client-observation`，基线 `11b33d6e8d8ee424272569c2125bcff9df32d54f`。一个正式 Worker `WORKER-PM10-2016` 使用 `/work/xui/.worktrees/worker-pm10-client-observation-2016` 的 detached HEAD 交 commit；不建另一产品 branch/PR，不使用辅助 agent。PM 独立验收、同一 PR 集成产品与授权 current/catalog，永久 ownership 保持。
 
