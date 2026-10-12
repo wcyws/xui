@@ -87,7 +87,8 @@
 | PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode → saved/policy/sync/sync_error |
 | POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
 | POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter；C29-F13显式consumer | C25-F02 | 已接bodyless/queryless固定索引刷新 → HTTP202匹配Node/kind `node.apt.update` 的queued九字段Task；真实退出/双流/unknown不重放见[#2020](../pm/PM13/workers/apt-update.md) |
-| POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter | C25-F06 | PM13；kernel → Task |
+| GET | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F06 | 200实际installed/image/有效标准GRUB菜单、持久default/next/prev与确认snapshot，支持外明确reason/不可提交；只读无Task或配置生成，见[#2024](../pm/PM13/workers/kernel-default.md) |
+| POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13准确菜单影响确认 | C25-F06 | 恰entry_id/snapshot两个required非null string → 202匹配原Node/kind node.kernel.default的queued九字段Task；标准默认写入/生成及有效回读分别存原payload，设置不等于运行，见[#2024](../pm/PM13/workers/kernel-default.md) |
 | POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter | C25-F08 | PM13；preset → Task |
 | POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter | C25-F09 | PM13；selected services → Task |
 | POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
@@ -260,6 +261,14 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 既有 `GET /api/v1/nodes/{id}/draft` 的 common data中 `draft.last_applied_revision` 返回中心持久确认的revision标识，初始空字符串。它与当前 `draft_version/document` 分开；之后的中心保存只更新编辑内容，保持旧applied，成功finalize只更新标识且不覆盖新编辑/时间。PATCH返回同一持久字段，caller不能用保存输入推进它。前向2013 migration保留既有身份，不从旧记录初始化假成功。
 
 本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
+
+### C25-F06 附属默认内核 GET/POST（#2024）
+
+正常 System 从明确持久 Node 读取实际已安装具体 image 包、当前已生成标准 GRUB 菜单及有效默认关系，准确选择 normal full ID 后确认；原 available 列表、包安装及默认设置是不同事实。bodyless/queryless GET 同路径200 common envelope的data为 `KernelDefaultState`：node_id/status/reason?/snapshot、installed、entries、default/next_entry/prev_saved_entry/save_default/observed_at，完整字段只取[唯一合同](../pm/PM13/workers/kernel-default.md)。ready的snapshot来自该次实际输入字节指纹；GET无配置生成/修改、Task、安装或成功缓存。未配GRUB/已知支持外返回200 unsupported和明确reason；缺Node404，依赖503，真实读取失败保原cause/request_id。
+
+POST仅 `{"entry_id":"GET实际full ID","snapshot":"该次确认SHA256"}`，两required非null string；未知/重复/缺项/null/类型/尾随JSON沿原DecodeJSON拒绝，领域不接受命令/路径/自由脚本。原202只表示接受匹配Node/kind的queued九字段Task `node.kernel.default`。同Task/registry/单Dispatcher与共享认证SSH：一次性私有admission→执行前完整候选/输入复核→标准无-o预览→唯一fixed-ID产品drop-in→一次update-grub→实际config/menu/env/image有效回读。real preview/write/generate exits分别保存；set/progress100仅在有效持久默认确认后成立，非0/unknown/partial/回读失败与反馈持久失败保真实事实，最后payload/日志尝试后原runner写终态。
+
+完整grubenv/next/prev/saved和其它菜单/启动参数保持；next_entry仍优先一次，fixed默认取代saved记忆来源，不表示重启、当前运行或固件一定采用。标准旧标题兼容重写行随full ID消失的准确例外只取唯一合同；自定义动态/条件布局不能猜成功。旧queued/running在Dispatcher Start前分类保原selection/已录退出与观察、不重建授权或重放。原Task GET/events/Tasks消费本操作真实标准GRUB双流与安全system来源；System显式刷新真实GET、取消零POST、apt/install/default局部pending至actualsettle，来源/Node含ABA/候选/选择/unmount隔离迟到结果，无自动retry/新日志平台。产品和PM独立亲验/资源终态见唯一任务与[#2024](https://github.com/wcyws/xui/issues/2024)。
 
 ### C02-F51 准确内核包安装 #2022
 

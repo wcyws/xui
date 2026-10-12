@@ -37,7 +37,7 @@ System 使用原持久 Node 和当前 API/source 的原 kernel list。页面明�
 
 apt 刷新与安装的 POST pending 按本页明确目标/来源和真实请求 settle 相互排斥；不增加全局调度或轮询安装控制。返回202后执行归原单 Dispatcher，浏览器关闭只停止本页读取，不取消后台；真实 apt 锁冲突失败直接显示，未知 POST 不自动 retry。迟到响应、Node/API/list/选择换代及 unmount 不覆盖当前选择/当前结果。mock/unavailable 与 production API 同步最小接口；不删除旧业务流程。
 
-中心 Draft/Node/凭据/身份/独立 A-B/账本、旧 Task/applied 和共享运行资源保持；远端包管理自身必须变更的依赖/包文件按真实记录。不得显式设置默认启动项、重启主机/Core/Agent、改变它们策略、清旧内核、全系统升级或 DD。Node IPC 的 N11/N02 安装缺口留给后续独立任务。
+中心 Draft/Node/凭据/身份/独立 A-B/账本、旧 Task/applied 和共享运行资源保持；远端包管理自身必须变更的依赖/包文件按真实记录。不得显式设置默认启动项、重启主机/Core/Agent、改变它们策略、清旧内核、全系统升级或 DD。Node IPC 的 N11/N02 安装缺口留给后续独立任务。 独立后续[#2024默认设置](kernel-default.md#worker-交付与-pm-验收)现消费已安装成果并取得真实有效GRUB默认/原Task结果；它不改变本#2022原安装操作未显式切换默认项的合同和证明。
 
 ## 精确允许路径与单写者
 

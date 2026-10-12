@@ -91,17 +91,17 @@
 
 ## 当前领域合同
 
-- 内核列表 GET 通过 C25-F04/共享SSH返回只读结果，不创建Task。[#2020 apt索引刷新](workers/apt-update.md)与[#2022具体内核包安装](workers/kernel-install.md)共用原同库Task/单Dispatcher/SSH：System准确三字段选择及影响确认后，原POST/202接受queued Task，真实apt/dpkg与原Tasks记录安装观察。安装不等于运行该内核；标准依赖/initramfs/hooks可能更新启动材料，未显式切换默认项/重启。断连/unknown不自动重试，默认启动项、系统升级/优化/重启、命令及独立Node IPC仍为后继。
+- 内核列表 GET 通过 C25-F04/共享SSH返回 apt available，只读且不创建Task；[#2020](workers/apt-update.md)/[#2022](workers/kernel-install.md)沿原同库Task/单Dispatcher/SSH提供索引刷新与准确包安装，安装不等于运行。独立[#2024](workers/kernel-default.md)补真实installed/image/current GRUB菜单与默认状态读取、full ID/snapshot影响确认→原POST202/Task→标准fixed-ID配置生成及有效回读→原Tasks/System显式刷新/同DB-key重开；保env/其它菜单参数，下一次覆盖与持久默认分开，无重启/运行保证。升级/优化/重启/命令与独立Node IPC仍后继，unknown不自动重试。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前唯一 integrating `PM13-2024` 直属稳定 `SUPERVISOR`，在唯一分支 `codex/pm13-kernel-default-2024` 以`54e5fdfd`冻结[#2024完整默认项合同](workers/kernel-default.md)，正式创建唯一 `WORKER-PM13-2024`；其实际持久thread/非空首turn/配置/cwd回执见任务与本题Issue/消息箱。目标为已安装内核/准确有效菜单与影响确认→原POST202/单Dispatcher/共享SSH→真实默认配置及回读→原Tasks/同DB-key新Controller-browser；冻结与启动不是交付，产品/材料/独立亲验/同PR文档及子链收口仍需完成。已accepted[#2022](workers/kernel-install.md)/[PR #2023](https://github.com/wcyws/xui/pull/2023)和旧[#2020](workers/apt-update.md)/[PR #2021](https://github.com/wcyws/xui/pull/2021)按原Issue/消息箱只读复用，不恢复旧Role/运行环境；#2020收尾缺失事实保持。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)。独立能力[#2024完整合同与亲验](workers/kernel-default.md#worker-交付与-pm-验收)由 integrating PM13-2024在唯一产品[PR #2025](https://github.com/wcyws/xui/pull/2025)接通真实installed/准确有效菜单与影响确认→原POST202/单Dispatcher/共享SSH→标准默认配置及有效回读→原Tasks/同DB-key新Controller-browser；PM预先独立Bookworm50→47与真实write2失败、完整保全亲验通过。唯一正式Worker已返回固定成果及可运行材料；精确自然终态/验收归档、Git资源和merge事实只取原Issue/消息箱最终包。accepted[#2022](workers/kernel-install.md)/[PR #2023](https://github.com/wcyws/xui/pull/2023)和旧[#2020](workers/apt-update.md)/[PR #2021](https://github.com/wcyws/xui/pull/2021)按原版本只读复用，不恢复旧Role/运行环境；原#2020与#2016Serena缺失分别留真。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
-- 下游[#1095](https://github.com/wcyws/xui/pull/1095)的只读kernel列表保持；正常System现可显式固定apt索引刷新或准确三字段内核包安装/最终确认，原POST/202返回queued九字段Task。两种POST局部互斥至真实settle；Node/API/list/选择换代隔离迟到结果，原Task保原Node。真实apt双流/结果沿原Tasks，真0后dpkg三字段installed才称安装完成；非0、未知退出/null和未确认安装保实情，同DB/key新进程回看原ID，旧未完操作不重放；kernel Refresh仍独立GET。
-- 原#2020派工前独立节点/包名/版本、新DB/key正常Controller/SPA与真实Debian/认证SSH证明：索引A变化、B保持，真0/100/断连、SQL=SSE=页面/SSH双流及17表/schema保全，原[验收](workers/apt-update.md#pm独立验收与交付)保持。#2022 PM另用预先声明的Debian12 Bookworm真实包、独立Node A/B及fresh DB/key亲跑正常System确认→原202/Task→共享SSH真apt/dpkg→原Tasks/同key新Controller-browser；准确已配置包/官方镜像hash、真实initramfs/hooks和依赖原件、B真实apt锁失败/未安装、旧queued/running不重放及17表/schema保全通过，见[独立验收](workers/kernel-install.md#pm-独立验收与收口)。默认项/升级/优化/重启/命令与其它Task/Node IPC仍缺；旧[#1303/#1304](https://github.com/wcyws/xui/pull/1304)仅历史文档修复。
+- 下游[#1095](https://github.com/wcyws/xui/pull/1095)原available列表保持；System可显式apt索引刷新、准确三字段包安装或[#2024](workers/kernel-default.md)已安装内核的准确GRUB默认选择。默认区同路径GET实际installed/menu/default，确认列来源/目标/next与prev影响及fixed取代saved来源，POST仅entry_id/snapshot，202匹配原Node/kind queued九字段Task；三种POST局部pending至真实settle，source/Node含ABA/list/选择换代/unmount隔离迟到结果。原Tasks记录真实退出、阶段/前后回读；退出0不等于有效default，旧未完授权不重放/真实事实保持。各Refresh独立只读，设置不等于运行目标内核。
+- 原#2020派工前独立节点/包名/版本、新DB/key正常Controller/SPA与真实Debian/认证SSH证明：索引A变化、B保持，真0/100/断连、SQL=SSE=页面/SSH双流及17表/schema保全，原[验收](workers/apt-update.md#pm独立验收与交付)保持。#2022 PM另用预先声明的Debian12 Bookworm真实包、独立Node A/B及fresh DB/key亲跑正常System确认→原202/Task→共享SSH真apt/dpkg→原Tasks/同key新Controller-browser；准确已配置包/官方镜像hash、真实initramfs/hooks和依赖原件、B真实apt锁失败/未安装、旧queued/running不重放及17表/schema保全通过，见[独立验收](workers/kernel-install.md#pm-独立验收与收口)。独立#2024已由PM预先Bookworm50→47/新Node-DBkey正常生产亲验默认设置成功、另一节点只读write2失败/默认保持，SQL=SSE=DOM、同key新Controller-browser、旧任务不重放及17表/远端字节保全通过，见[默认设置亲验](workers/kernel-default.md#worker-交付与-pm-验收)。安装和设置均不等于运行目标，next/prev覆盖保持。升级/优化/重启/命令与其它Task/Node IPC仍缺；旧[#1303/#1304](https://github.com/wcyws/xui/pull/1304)仅历史文档修复。
 
 ## 接口与任务证据
 
