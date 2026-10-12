@@ -78,7 +78,15 @@ PM亲跑前完整审固定 diff、实际 direct provider/consumer、Worker脚本
 
 ## Worker 交付
 
-尚未交付。Worker只在本段原位填写实际 fixed commit、修改链路、关键验证、必需可运行材料原件与 hash、真实失败/限制及交付消息 ID；不得把 queued/运行中或待补材料标为完成。
+Worker 实现 fixed commit `ae8ae338b5cf23b1f41ed06e43af99e7f0a47f72`；v1.1 原纯 docs `57fbe93905f2b5b9f2192f91f47c171d27196f2e` 实际集成为 `df2dd9527c319f5cecc3d24d6bf771ea3752a7e1`。正常 System 精确三字段选择/影响确认→POST202 原 queued Task→原唯一 Dispatcher/一次性内存授权→共享 SSH 真实 apt/dpkg→原双流/system SQL/SSE/Tasks，恢复保已录 exit/installed 且不重放。未改原 store/Task/SSH/schema/migrations；普通准备/安装失败均保真实语义。
+
+必需可运行材料位于 Worker assigned `.local/kernel-install/`：`README.md` 的外部 input/rootfs/root/key/binary 命令，`run-production`、`prepare-debian.py`、`browser.mjs`、固定 `fixture/kernel_install_production_test.go`、`normal-controller`、官方镜像/参考及16个新装真包（含内核及必要依赖）`.deb`、实际 initramfs/hooks/dpkg 原件，详见 `verification.md`。正常 executable SHA256 `c01a580fb6f65279bb7266fb322a30029ccdad69b68b930809164641f3a5ae68`；完整材料选定原件 `SHA256SUMS`（5622项）SHA256 `bacb4f165795f9d7c177e170f20e73ebe733d3367887a372bd277e89c3a2afb8`，范围在 `manifest.json`，可直接 `sha256sum -c SHA256SUMS`。
+
+真实 Debian13 run3 为新根/DB/key，与前次密钥不同，binary与fixed正常build完全一致：Task `ae16ad78d0648630872599b5bfcdd9ab` apt0且精确三字段 installed，Task `f930f9c875b8dd14e02253721492dfda` 真实锁 apt100且未安装。原 queued/running恢复不重放；同DB/key新Controller及新browser回看两原Task，SQL/SSE/DOM逐条相等。中心schema/独立行及B dpkg不被A写错；源/keyring与同一官方rootfs独立安装前原件hash相等，具体比较基础和原件见 `run3/source-keyring-independent-proof.json`。镜像11708352 bytes与官方deb内hash吻合，真实initrd17748969 bytes/标准hooks保留。
+
+Go相关包、四个真实repo/Dispatcher focused用例（prepare拒绝、apt0未确认、无exit、SQL写失败）、恢复已录事实、Web组件/REST、typecheck及正常production build通过；原始输出随交。首次真实集成checkpoint消息1228。早期准备/build/browser失败原件保留；额外final-run官方下载超过旧材料180秒观察期，收尾后原Task `427c7dd324ae633549947d9085b716dc` failed/unknown/null，未重试；材料观察期现600秒，产品无重试。fixed-run错误复用key已在准备阶段停止，无DB/产品POST。容器不允许mount namespace，采用独立chroot且未挂宿主root/boot/block设备；真实标准hooks/initramfs成立，不等于运行/启动新内核。
+
+三条PM指令均handled；交付消息ID以本段提交后正式mailbox `delivered` 回执和Worker自然final为准（避免发送后再修改材料）。PM已独立集成产品为 `cd8d5a57` 并开始自己的Bookworm亲验，Worker不以此宣称accepted，不等待亲验结束；PM独立验收、current/catalog、review/merge/close职责保持。
 
 ## PM 独立验收与收口
 
