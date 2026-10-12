@@ -89,6 +89,27 @@ func TestGRUBStandardSelectorsAndCandidatePaths(t *testing.T) {
 	}
 }
 
+func TestGRUBBookwormStandardFirmwareIsPreserved(t *testing.T) {
+	raw := strings.Replace(defaultTestConfig("0", true), grubFirmwareSection, grubBookwormFirmwareSection, 1)
+	reader := NewKernelDefaultReader(defaultReadNodes{}, &defaultReadRunner{config: raw})
+	state, err := reader.GetKernelDefault(context.Background(), "node")
+	if err != nil || state.Status != "ready" || len(state.Entries) != 1 {
+		t.Fatalf("standard Bookworm firmware: %+v %v", state, err)
+	}
+	before, reason := parseGRUBMenu([]byte(raw), defaultTestImages())
+	after, nextReason := parseGRUBMenu([]byte(strings.Replace(raw, `set default="0"`, `set default="`+state.Entries[0].EntryID+`"`, 1)), defaultTestImages())
+	if reason != "" || nextReason != "" || !sameGRUBGeneration(before, after) || after.sections["/etc/grub.d/30_uefi-firmware"] != grubBookwormFirmwareSection {
+		t.Fatal("standard firmware was not preserved")
+	}
+	changed := strings.Replace(raw, "\tfwsetup\n", "\treboot\n", 1)
+	if _, reason := parseGRUBMenu([]byte(changed), defaultTestImages()); reason != "conditional_menu_unsupported" {
+		t.Fatalf("unknown firmware command accepted: %s", reason)
+	}
+	if before.observe("uefi-firmware", "fixed") != nil || before.observe("2", "fixed") != nil {
+		t.Fatal("firmware was treated as an installed kernel")
+	}
+}
+
 func TestGRUBOnlyStandardTitleCorrectionMayChange(t *testing.T) {
 	raw := defaultTestConfig("Debian GNU/Linux, with Linux "+defaultTestRelease, true)
 	menu, reason := parseGRUBMenu([]byte(raw), defaultTestImages())

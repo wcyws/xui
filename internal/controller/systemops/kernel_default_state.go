@@ -369,6 +369,7 @@ var grubTitleCorrection = regexp.MustCompile(`^if \[ "x\$default" = ('(?:[^']|'\
 // Preserve these exact standard conditional sections without treating the
 // firmware entry as an installed kernel or interpreting arbitrary conditions.
 const grubFirmwareSection = "if [ \"$grub_platform\" = \"efi\" ]; then\n\tfwsetup --is-supported\n\tif [ \"$?\" = 0 ]; then\n\t\tmenuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {\n\t\t\tfwsetup\n\t\t}\n\tfi\nfi\n"
+const grubBookwormFirmwareSection = "menuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {\n\tfwsetup\n}\n"
 const grubBLISection = "if [ \"$grub_platform\" = \"efi\" ]; then\n  insmod bli\nfi\n"
 const grubCustomSection = "if [ -f  ${config_directory}/custom.cfg ]; then\n  source ${config_directory}/custom.cfg\nelif [ -z \"${config_directory}\" -a -f  $prefix/custom.cfg ]; then\n  source $prefix/custom.cfg\nfi\n"
 
@@ -409,6 +410,9 @@ func parseGRUBMenu(raw []byte, images map[string]KernelDefaultInstalled) (*grubM
 	}
 	for name, expected := range map[string]string{"/etc/grub.d/30_uefi-firmware": grubFirmwareSection, "/etc/grub.d/25_bli": grubBLISection, "/etc/grub.d/41_custom": grubCustomSection} {
 		if body, exists := menu.sections[name]; exists && body != expected && strings.TrimSpace(body) != "" {
+			if name == "/etc/grub.d/30_uefi-firmware" && body == grubBookwormFirmwareSection {
+				continue
+			}
 			return nil, "conditional_menu_unsupported"
 		}
 	}
