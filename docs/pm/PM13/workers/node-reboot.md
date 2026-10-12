@@ -110,7 +110,7 @@ PM先只读原SSH22取得：Debian12、systemd `252.39-1~deb12u2`、真实运行
 
 上述实际事实取代原“新cloud53→50”亲验假设。原 `.local/node-reboot/pm/acceptance-input.json` 与SHA256 `5a534ed67a8dde41e770ff05f8176fa2079c15da54b3d92cb83714b1b3bddfd5` 不改；新的派工前输入 `.local/node-reboot/pm/acceptance-input-v2-user-vm.json`，SHA256 `878bc8fa5c6d2098aac5336c5cfaf332cc0fbf9be1454e44e3447fde795da5a4`，在任何用户VM产品操作前固定。目标Node `pm13-2026-reboot-user-vm22-A`；NodeB复用已建新题只读比较节点 `pm13-2026-reboot-juniper-B`，不新增VM。中心新 `.local/node-reboot/pm/run2-user-vm/` DB/key及本地22268，用户VM认证经正常Credential/Node/原共享SSH。用正常现有installed/default UI准备准确52真实full菜单ID，随后正常reboot验证新boot与实际52，不为重复accepted安装矩阵重新安装50。真实inhibitor拒绝和>300秒标准关机服务延迟在同用户VM分次明确操作，观察范围/不重放及完整中心/节点保全合同保持。
 
-资源广泛授权不扩产品重装/命令平台，也不要求破坏既有状态；仅本题必要fixture、标准inhibitor/延迟服务和原已授权default操作。没有Core时明示仅OS/kernel及完整系统信息和declared持久账本/限制保全，不冒业务ready。Worker已收到两次最新安排，精确文档取版与实际授权commit沿同一任务补录，无新增审批/checkpoint或Role。
+资源广泛授权不扩产品重装/命令平台，也不要求破坏既有状态；仅本题必要fixture、标准inhibitor/延迟服务和原已授权default操作。没有Core时明示仅OS/kernel及完整系统信息和declared持久账本/限制保全，不冒业务ready。已完整读并集成Supervisor已合PR2028精确文档版本 `7e5b3e398c2356799bb19d557d00841cf4dc94e3`（USER_REQUIREMENTS测试VM约定、两条遮蔽密码原文及archive入口），PM实际集成commit `410a5d61aa19018adc9ee192e01c54b79bf1c631`；独立输入v2冻结commit `6f22a7ec`。Worker已收到两次最新安排，须从原链实际fetch/read并集成同文档和本任务v2后回执，未取得前不写已取版。无新增审批/checkpoint或Role。
 
 ## Worker 交付
 
