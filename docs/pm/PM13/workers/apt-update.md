@@ -68,4 +68,12 @@ PM单写 catalog 仅原高层许可的 C00-F04/F05、C02-F01、C25-F02、C29-F13
 
 ## Worker交付
 
-尚未创建；由唯一Worker在本节填写实际实现、提交、可运行材料、验证及未完成/反证，不预写成功。
+`WORKER-PM13-2020` 已完成本人实现与验证，detached产品/fixture提交 `30afd6cad6a421b70439323c5d48a8d3e061faec`（基线 `150316d97019696121d7b943eac098be0408dc54`）；由PM取回到唯一分支/PR并独立验收。无获准未完成债、未决路径或业务反证；未accept/merge/close。
+
+正常System显式选持久Node，bodyless/queryless固定apt POST返回原九字段202queued Task；同DB/原TaskCreator、唯一Dispatcher/registry/TaskRunner、shared RunStream与原持久双流/Task GET/events/Tasks闭环。固定命令按本合同；实际exit0、known非零、unknown严格区分，raw0、安全payload与取消后有界收尾。新process旧queued/running apt只分类unknown不重放，终态原样；原kernel Refresh仍独立GET。仅allowlist19产品/最小测试文件与本Worker节，未改schema、旧业务或指定保全。
+
+最终本人输入worker-cedar/apt-worker-cedar-a/apt-worker-fir-b与独立版本6.1.0-1→2→3、全新DB/key，normal executable/embedded SPA→真实认证SSH→官方Debian bookworm apt2.6.1→原Tasks/kernel已通过。成功Task `24ea2cccc9d9d45aa2a648f338677d6d`：真下载等待期running/apt_running/stdout，关browser继续一次，真exit0和双流warning；失败 `e11748686a2f951a9d1783d3f08c64af` 真HTTP503/apt100；断连 `dd0b08ff10a6ae8243039f1760d6e34e` 真SSH断连/unknown/null。A恰3次固定apt，B0；独立B索引保持旧。同DB/key新Controller/newbrowser原ID回看，SQL六字段=SSE，source/stream/sequence/message/UTCtime与页面一致，双流拼接=真实SSH原bytes。17表完整schema/行列/BLOB保全仅tasks/task_logs差量；预备非空Client/Binding、Draft/revision、A/B/旧Task；源/keyring/dpkg hash相同，首次trust分列，default polling缺xnode真实127单列。
+
+随交原件与可运行入口在 assigned `.local/apt-update/`：`README.md`（PM不同外部input、fresh root/DB/key及normalbuild/run/清理）、`run-production`、`prepare-debian.py`、`browser.mjs`、`input.schema.json`、Debian官方rootfs来源/hash、本地fixture依赖；`verification.md`、r11/result/DB/key/SQL/SSE/browser/SSH/保全/退出原件与初始失败日志。首次真实r8 checkpoint已沿正式消息箱交回，最终r11包含补齐独立非空保全与SQL↔SSE↔DOM。binary SHA256 `61923125b1265791c5da03be571ad99e8bf0e4553df80fade8ccd33c150b1471`。
+
+受影响Go六包、SQLite真实sink失败/恢复最小检查、UTF8、HTTP cause、REST、System组件、TypeScript与原正常build通过；最终测试调整相关包/组件再次通过，原Vite大chunk提醒保留。sink输出seam仅作focused检查，真实执行仅取r11。r1..r10准备/权限/材料/编译原失败完整保存并在README解释，真实断连HTTP BrokenPipe对应unknown；未把假apt/SSH stub/mock PASS当真实执行，未重做#2018矩阵。实际apt/SSH/React官方Reference取证见材料；产品只定向URI userinfo处理、合法UTF8保持，非法byte显式表示，不补造汇总历史。PM本人不同input亲验、同PR current/catalog文档集成及验收合并仍由PM负责。
