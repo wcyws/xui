@@ -6,7 +6,7 @@
 
 完整原授权见 [Issue #2022](https://github.com/wcyws/xui/issues/2022) 与 `/work/xui/.local/supervisor-kernel-install-20261012/assignment.md`；领域 [#1076](https://github.com/wcyws/xui/issues/1076)，Supervisor [#1403](https://github.com/wcyws/xui/issues/1403)。Integrating PM `PM13-2022` 直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm13-kernel-install-2022`，唯一产品分支 `codex/pm13-kernel-install-2022`，原基线 `07163b82c27738c18c824589afbff5470cf10a0b`。
 
-冻结 v1，2026-10-12；v1.1仅把原“禁止强制降级/改hold”落实为apt显式false选项，并明确恢复保已记录退出事实，目标/路径不变。唯一未收口正式 Worker 为 `WORKER-PM13-2022`，直属 PM13-2022，assigned `/work/xui/.worktrees/worker-pm13-kernel-install-2022`，由 PM 分配 detached 于v1提交；真实创建结果及取版回执在 PM `.local/kernel-install/pm/` 与原 Issue，不复用 accepted Role。初始 `gpt-6.1-sol/high`：原 Task/apt/SSH 已连通，本题准确包选择、dpkg 证明和页面确认的边界已核清，使用 Worker 默认档。never/full、自有 capi、无辅助 agent；唯一产品 PR 由 PM 独立验收及合并。
+冻结 v1，2026-10-12；v1.1仅把原“禁止强制降级/改hold”落实为apt显式false选项，并明确恢复保已记录退出事实，目标/路径不变。本题唯一正式 Worker 为 `WORKER-PM13-2022`，直属 PM13-2022，assigned `/work/xui/.worktrees/worker-pm13-kernel-install-2022`，由 PM 分配 detached 于v1提交；真实创建结果及取版回执在 PM `.local/kernel-install/pm/` 与原 Issue，不复用 accepted Role。初始 `gpt-6.1-sol/high`：原 Task/apt/SSH 已连通，本题准确包选择、dpkg 证明和页面确认的边界已核清，使用 Worker 默认档。never/full、自有 capi、无辅助 agent；唯一产品 PR 由 PM 独立验收及合并。
 
 共享工具 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`。完整沿 [README](../../../README.md) 唯一链进入 Worker route；职责、模型和生命周期只取 [DELIVERY](../../../core/DELIVERY.md)，创建、通信、自然 close 取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。首 turn 核本人真实环境/配置、thread/非空 turn、assigned/HEAD、持久 global/cwd 全分页后向 PM report status；首次真实集成 checkpoint、具体 blocked/decision、完整 delivered 按 current。普通进度不唤醒。工具前置失败立即停止依赖动作，保原请求及真实结果，不重复创建。
 
@@ -14,7 +14,7 @@
 
 PM 已核 [PRODUCT](../../../core/PRODUCT.md) 产品定义/P0/Task、[ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体/依赖/Controller 资源、[STATUS](../../../core/STATUS.md) 本题能力，以及 [catalog 导航](../../../catalog/README.md) 的下列适用 active 行与对应 MD；两份内容一致。直接读原 `KernelListReader`、`AptUpdateService`/`apt_output`、HTTP/common、Controller/StartController、TaskCreator/registry/单 Dispatcher/RunTask/Feedback、TaskRepo、共享 SSH Run/RunStream 和 SystemPage/ApiClient/hooks。旧 [#2020](apt-update.md)、[Task 日志 #2018](../../PM00/workers/task-feedback.md)、[System #1095](../../PM16/workers/c29-f13-system-page.md) 复用已验生产能力，不重做旧矩阵。
 
-生产链为 C29-F13 → C02-F51 `POST /api/v1/nodes/{id}/system/kernel/install` → C25-F05 → 原 C06-F01/C01-F28 同 caller DB Task 创建 → 原 C06-F02 registry/唯一 Dispatcher/RunTask → 本域一次性执行授权 → 原 C05-F05 共享 SSH → 原 C06-F04/F05、C01-F29/F30/F31/F34 payload/phase/日志 → 原 Task GET/events/Tasks。执行前本域消费原 C01-F07 NodeReader、C25-F04 列表（原 `cat /etc/os-release`、`apt-cache dumpavail`）、C05-F04 固定只读架构/安装状态查询；provider 保原语义，只增加真实直接 caller。C00-F04 同库构造并注册本 kind；C00-F05 恢复后才启动原 Dispatcher；构造注入不是业务 calls。
+生产链为 C29-F13 → C02-F51 `POST /api/v1/nodes/{id}/system/kernel/install` → C25-F05 → 原 C06-F01→C01-F27 同 caller DB Task 创建、C01-F28 原读侧 → 原 C06-F02 registry/唯一 Dispatcher/RunTask → 本域一次性执行授权 → 原 C05-F05 共享 SSH → 原 C06-F04/F05、C01-F29/F30/F31/F34 payload/phase/日志 → 原 Task GET/events/Tasks。执行前本域消费原 C01-F07 NodeReader、C25-F04 列表（原 `cat /etc/os-release`、`apt-cache dumpavail`）、C05-F04 固定只读架构/安装状态查询；provider 保原语义，只增加真实直接 caller。C00-F04 同库构造并注册本 kind；C00-F05 恢复后才启动原 Dispatcher；构造注入不是业务 calls。
 
 原 Task 九字段和 `success`→HTTP `succeeded` 映射不变。SSH manager、TaskRepo、registry、runner、Dispatcher、DB/migrations 和日志读取各只有原资源；不建第二存储、全局调度或另一 Task executor。未列 Task/SSH/store/Node 实现只读。C25-F05→C05-F05 已有 planned edge，不能重复造边。
 
@@ -94,4 +94,24 @@ Go相关包、四个真实repo/Dispatcher focused用例（prepare拒绝、apt0�
 
 ## PM 独立验收与收口
 
-尚未验收。PM完成本人关键链、同PR current/catalog、独立 review及产品合并后，核唯一Worker最新非async自然final/completed且error=null/空queue，按原 delivery close/精确archive；必要材料成功保全、仅本题干净Git资源收口后才report delivered并立即自然final。Supervisor接管PM accept/archive及同Role自动交接；未完安全交回用decision保原任务，不假交付腾槽。
+PM13-2022 已独立产品验收通过。派Worker前冻结本人外部输入/镜像oracle `.local/kernel-install/pm/acceptance-input.json`（SHA256 `a54a0b47b47eb8dc7af92b8fa5c29dc9264006ecf46fa1fd31a1e5f37408cf5d`）：官方Debian12 Bookworm amd64，独立目标 `pm13-2022-real-A/B`，准确 `linux-image-6.1.0-50-cloud-amd64` / `6.1.176-1` / `amd64`，两新根初始均无该包。独立官方OCI layer SHA256 `7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39`；PM正常production build和嵌入SPA二进制SHA256 `1c973bfd959a65578a34b5136d13cf46b07cf32e9226c7b99c0016789f2afbf0`。产品集成 `cd8d5a57`，v1.1 `57fbe939`，观察材料fixture补充 `9f8ca3f0`（原Worker `d38b054e`，只改opt-in context，正常二进制不变）；本人用新 `real-run3`/DB/key跑原材料，原输入及失败环境均未复用。
+
+正常System实际选择A原列表三字段→影响确认/取消零POST→最终确认一次原POST/202 queued九字段Task `27f898f448e96be21460674d777c6247`→同库单Dispatcher/共享认证SSH真实apt退出0→dpkg精确四字段installed，Task为success/installed/progress100，96条真实双流及system日志。真实官方内核deb SHA256 `efe19f605b6f54a8352e68d85a629abb2d30b72a085faef603a9152590baa791`；实际镜像14149568 bytes/SHA256 `3d616aa853fe11b1c0ea99a1cdb4fb6ddc9010ba7c4562de700ad94264989654`匹配先验；实际11个新包（含所选内核与10个必要依赖）的官方索引/.deb/hash、dpkg差量和标准hooks保原件。initramfs真实生成14403065 bytes/SHA256 `899bbb5fcefafa03caba6101095262e8c45b955f6f20e5b8b8fc27e108c058f9`。没有用假包或apt脚本，标准安装只证明已安装，不证明运行/启动该内核；无宿主root/boot/块设备挂载，容器限制使目标采用独立chroot。
+
+B同样明确选择/确认一次原Task `54433080eb85927d2af9aaf55dee6663`，另一进程真实POSIX dpkg frontend锁导致apt退出100；Task failed、payload failed/exit100/installed=null，6条实际stderr/system，B安装前后dpkg完全一致。原正常Controller PID3019991→同DB/key正常重启PID3027175；旧queued/running本kind分类failed/unknown/null，不重放。之后再次启动同一正常binary的Controller PID3027451，两个新浏览器回看上述两个原ID，SQL=SSE=DOM六字段、按sequence和逐流SSH原bytes相等；任务独立行全等。中心17表/37条完整schema前后核过，仅tasks/task_logs变化，Draft/revisions/applied/身份/凭据/Binding/A-B/ledger/history及其它表保持；两个目标etc/apt和keyrings完整本次前后hash保持。四个实际apt全局true配置被生产显式false选项覆盖也在真实目标核过。
+
+原首轮180秒、次轮600秒材料观察不足使两个独立Task `6e39ea03dda8ec9f41597cda44c306d8` / `2fbed338d86050c5c96533fbf2906919` 正常shutdown后failed/unknown/exit=null，真实下载/输出/DB/key与未完成事实保留；没有重放原Task。唯一原Worker未accepted时只补每Task1800秒、B锁2100秒、fixture70分/Go75分，产品命令不变；第三个全新环境完成上述关键链。四个真实repo/Dispatcher focused（准备拒绝零安装、apt0但dpkg未确认、无退出证明、真实SQL日志append失败）及保已记录事实恢复已核；PM必要五Go包、System组件/REST、typecheck与正常build退出0，不复制旧任务矩阵。
+
+可运行原件和PM自查入口为 `.local/kernel-install/pm/{real-run3,independent-runtime-audit.json,catalog-audit.json,supplement-receipt.json}`；材料已成功保全到 `/work/xui/.local/pm13-kernel-install-2022/pm/`（3438项SHA256SUMS `8891e8a0a8d4c21a6b2c0079cbf5fb1f64d27b554b37f4837b79b1aad204957e`），唯一Worker原1233及最新1237分别保到同根 `worker/`、`worker-final/`（5622/5641项，完整SHA256SUMS分别 `bacb4f165795f9d7c177e170f20e73ebe733d3367887a372bd277e89c3a2afb8` / `a6d225f8cb5ca595c7681c3aa702666f5b11525b2b3cbcf3b799560ac98825ec`），三份全项hash再次核对后才回收Worker assigned。复跑用新绝对root/DB/key及这里保全的正常binary/官方rootfs，不重放原数据：
+
+```sh
+sudo -n -E .local/kernel-install/run-production \
+  --input /absolute/pm-new-input.json \
+  --root /absolute/assigned/.local/kernel-install/new-run \
+  --key-file /absolute/new-key \
+  --binary /absolute/assigned/web/xpanel-controller \
+  --rootfs /absolute/official-bookworm-rootfs.tar.gz
+python3 .local/kernel-install/readback-existing.py /absolute/assigned/.local/kernel-install/new-run
+```
+
+同一产品PR[#2023](https://github.com/wcyws/xui/pull/2023)原位同步本题PM00/PM13/PM16/core/current及17个真实变化catalog行/10条新直调边，其它行/永久owner/points保持。产品merge、唯一Worker最新交付1237对应非async自然final/completed-error=null/空queue的close与精确archive、必要材料hash保全及本题干净Git资源终态只取原[#2022](https://github.com/wcyws/xui/issues/2022)/正式mailbox。全部成立后PM才report delivered并立即自然final；Supervisor接管PM accept/archive及同Role自动交接。原277暂停、指定PM17refs/old-stack/c002/历史heads/两accepted outbox、#2020已验成果与收尾缺失事实保持。

@@ -59,7 +59,7 @@
 | POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12 |
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49 | C25-F03 | PM13 |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
-| POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51 | C25-F05 | PM13 |
+| POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52 | C25-F07 | PM13 |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53 | C25-F11 | PM13 |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
@@ -261,6 +261,12 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
 
+### C02-F51 准确内核包安装 #2022
+
+正常System只选当前持久Node/原kernel列表的准确name/version/architecture，列所需依赖/initramfs/标准hooks可能更新启动菜单并最终确认，取消零POST。原POST body恰三个必填非null string，无命令/URL/额外选项；沿common错误与原202 queued九字段Task，kind=node.kernel.install，payload保node_id/package/outcome/实际exit_code或null/真实installed观察/error_code。202只表示接受，浏览器关页不取消，unknown不自动重试。
+
+C25-F05在原TaskCreator/单Dispatcher内接受不可变一次性内存授权，执行前原C25-F04复核Debian12/13完整三字段、固定dpkg native架构。一次共享SSH RunStream固定apt-get -q=1 -y --no-remove --no-install-recommends，Pattern-Only=true及force/downgrade/held选项明确false，仅单参数name:arch=version；允许正常必要依赖/hooks。真apt0后固定dpkg-query完全匹配三字段installed才报告包安装；非0failed保实码，无退出unknown/null，未确认保已知0与观察；部分变化不回滚或重试。沿原SQL/SSE/Tasks source=node.kernel.install；旧queued/running未知分类保已记录事实且不恢复授权。未显式切换默认项/重启，安装不表示运行该内核。完整冻结、官方版本与PM独立生产证明见[唯一任务](../pm/PM13/workers/kernel-install.md#pm-独立验收与收口)。
+
 ### C02-F57 Task 真实事件与持久日志 #2018
 
 正常 Controller 已接 bodyless `GET /api/v1/tasks/{id}/events`，同 TaskRepository 读取九字段当前 Task 和独立日志。`after`可省略为0；提供时为唯一非空十进制非负int64，`Last-Event-ID`提供时优先且同样校验，非法query不因header存在被忽略。初次Task/日志读取成功才打开 `200 text/event-stream`、`Cache-Control: no-store`；bad cursor400、missing404、依赖503、真实查询500沿common envelope及request_id，失败无data。
@@ -275,7 +281,7 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 每次最多256条、500ms短查询，不持事务等待；满批先继续排空，连接1024上限可在刚好终页时先回page，下一页读取后end。HTTP/浏览器断开只取消读侧，进程退出取消SSE后沿原Dispatcher/SSH/DB顺序收完。GET不写Task/日志、不SSH/Apply或重放副作用。
 
-TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不补造历史；单条message≤4096 UTF-8 bytes，Feedback输入≤65536并分块，source为task.runner/node.push。生产只接真实runner与Push安全system阶段/结果，不接远端stdout/stderr或完整配置/凭据/任意错误。正常 `/tasks` 保最近20列表，精确URL `?task_id=...`详情初读后订阅；显式Reconnect保cursor/记录、Next释放旧页、Read from start归零，同DB/key新Controller/browser保原记录。旧rich listTasks/getTask/watchTask仍unavailable。完整合同、生产材料与PM独立验收见[唯一任务](../pm/PM00/workers/task-feedback.md#pm独立验收)。
+TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不补造历史；单条message≤4096 UTF-8 bytes，Feedback输入≤65536并分块，source为task.runner/node.push/node.apt.update/node.kernel.install。#2018真实runner/Push安全system证明保持；#2020/#2022两个明确apt操作分别提供真实stdout/stderr及安全system，复用原逐流UTF-8/URI处理；不开放其他远端source或完整配置/凭据/任意错误。正常 `/tasks` 保最近20列表，精确URL `?task_id=...`详情初读后订阅；显式Reconnect保cursor/记录、Next释放旧页、Read from start归零，同DB/key新Controller/browser保原记录。旧rich listTasks/getTask/watchTask仍unavailable。完整合同、生产材料与PM独立验收见[唯一任务](../pm/PM00/workers/task-feedback.md#pm独立验收)。
 
 ### Node 最近完整观察 GET 与生产采集 #2011
 

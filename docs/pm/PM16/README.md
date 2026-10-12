@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 真实 Task 进展、持久日志与 System 索引刷新
+## 真实 Task 进展、持久日志与 System 内核包安装
 
-正常 `/tasks` 保持最近20条列表，打开精确Task ID后读取九字段当前记录并订阅同库持久日志；支持保存URL、显式重连/分页回放和同DB/key新Controller、新browser回看。runner/node.push写安全system记录，当前 `node.apt.update` 另有固定apt的真实stdout/stderr/system；阶段/原始进度来自Task，不从payload推造历史。读失败保最后已知状态，关闭详情不取消后台；旧无日志如实为空，旧queued/running按原域failed/unknown分类、不自动重放。其他远端输出、旧rich Task/history、Retry/Cancel/artifacts仍未接。
+正常 `/tasks` 保持最近20条列表，打开精确Task ID后读取九字段当前记录并订阅同库持久日志；支持保存URL、显式重连/分页回放和同DB/key新Controller、新browser回看。runner/node.push写安全system记录，当前 `node.apt.update` 与 `node.kernel.install` 分别提供固定索引刷新/准确内核包安装的真实apt stdout/stderr与安全system；阶段/原始进度来自Task，不从payload推造历史。读失败保最后已知状态，关闭详情不取消后台；旧无日志如实为空，旧queued/running按原域failed/unknown分类、不自动重放。其他远端输出、旧rich Task/history、Retry/Cancel/artifacts仍未接。
 
-正常 System 对明确持久Node显式“刷新 apt 索引”，固定bodyless/queryless POST返回匹配Node/kind的202queued九字段Task及原Tasks链接；pending防重复，目标/API换源及A→B→A隔离晚到结果，已接受任务保原Node关联。未知POST不自动重试，实际0/非零/断连unknown从原Task回看；原kernel Refresh保持独立GET。PM本人用预先不同节点/包名/版本与freshDB-key亲跑正常SPA/Controller、真实Debian/认证SSH、SQL/SSE/DOM/双流与同库重开，17表及独立配置/软件保全通过，见 [PM13 #2020](../PM13/workers/apt-update.md#pm独立验收与交付)。
+正常System对明确持久Node显式固定apt索引刷新，或选择原kernel列表的准确name/version/architecture、核对依赖/initramfs/标准hooks及可能更新启动菜单后最终确认安装；取消零POST，原POST/202只接受匹配Node/kind的queued九字段Task及原Tasks链接。两种请求局部pending互斥至真实settle，Node/API含ABA/list/选择换代及unmount隔离晚到结果，原Task保原Node；unknown不自动重试，关页不取消后台，kernel Refresh独立GET。真apt0且dpkg精确installed才表示包安装，不表示运行该内核。#2020原[独立证明](../PM13/workers/apt-update.md#pm独立验收与交付)保持；#2022 PM用预先独立Debian12包/Node与fresh DB/key亲跑正常SPA→Controller/原Task→真实SSH apt/dpkg→SQL/SSE/DOM/同key新进程-browser，官方包/镜像hash、真实依赖/initramfs/hooks、另一目标真锁失败/未安装、恢复不重放与17表/schema保全通过，见[唯一合同与亲验](../PM13/workers/kernel-install.md#pm-独立验收与收口)。
 
 PM已用派工前独立输入、新DB/key亲跑正常executable/embedded SPA、真实SSH/SFTP/CLI/UDS/Agent/官方Core，验证等待中阶段/日志、真实失败、SQL严格后缀、分页、读错恢复、断连继续、同库重开，以及完整库保全和读取零写零SSH。仅systemctl/busctl隔离，不称宿主systemd或Bootstrap验收。 唯一合同、命令与原件见 [PM00任务](../PM00/workers/task-feedback.md#pm独立验收)，永久PM16 ownership保持。
 
@@ -414,13 +414,13 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。
 
-已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels/显式apt索引刷新、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload；#2018详情及#2020apt消费独立持久日志/SSE，不从快照发明logs/phases。
+已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels/显式apt索引刷新/准确三字段内核包安装、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload；#2018详情及#2020 apt/#2022 kernel-install消费独立持久日志/SSE，不从快照发明logs/phases。
 
 Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面保原列表，并按#2018消费精确Task实时记录和持久日志。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、Node A reset/自动周期、直接历史部署等操作页面继续按现行真实合同完成；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 
-未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）；#2011最近完整观察详情已接通，历史/可信readiness仍独立；System 内核安装/更新、系统升级、优化、重启/命令操作；旧rich Task/history与其他远端stdout/stderr（#2018已交正常TaskRecord事件及安全system日志，#2020已接固定apt双流）；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
+未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）；#2011最近完整观察详情已接通，历史/可信readiness仍独立；System默认启动项切换、系统升级、优化、重启/命令及独立Node IPC；旧rich Task/history与其他远端stdout/stderr（#2018已交正常TaskRecord事件及安全system日志，#2020/#2022已接固定apt索引刷新/准确内核包安装双流）；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
 
 ## 接口与任务证据
 

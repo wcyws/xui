@@ -91,17 +91,17 @@
 
 ## 当前领域合同
 
-- 内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；已交 [#2020 apt 索引刷新](workers/apt-update.md) 复用原 Task/共享 SSH RunStream。本轮 [#2022 具体内核包安装](workers/kernel-install.md) 冻结完整三字段选择、显式确认、原 POST/202、真实 apt/dpkg 安装事实与同库回看；仍在实现，不能以冻结合同冒充生产能力。用户操作目标明确，断连不自动重复执行；默认启动项、重启、整机升级及独立 Node IPC 不在本轮。
+- 内核列表 GET 通过 C25-F04/共享SSH返回只读结果，不创建Task。[#2020 apt索引刷新](workers/apt-update.md)与[#2022具体内核包安装](workers/kernel-install.md)共用原同库Task/单Dispatcher/SSH：System准确三字段选择及影响确认后，原POST/202接受queued Task，真实apt/dpkg与原Tasks记录安装观察。安装不等于运行该内核；标准依赖/initramfs/hooks可能更新启动材料，未显式切换默认项/重启。断连/unknown不自动重试，默认启动项、系统升级/优化/重启、命令及独立Node IPC仍为后继。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前 integrating `PM13-2022` 直属稳定 `SUPERVISOR`，唯一任务 [#2022](workers/kernel-install.md)，唯一未收口正式 Worker 标识 `WORKER-PM13-2022`，创建/取版/验收回执取原 Issue 与本题材料。旧 [#2020](workers/apt-update.md) 已由 `PM13-2020` 独立亲验；`WORKER-PM13-2020` 的原交付/自然完成、[PR #2021](https://github.com/wcyws/xui/pull/2021) 及收尾缺失事实保持，不复用 accepted Role。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；本题 integrating `PM13-2022` 直属稳定 `SUPERVISOR`，已独立验收[#2022](workers/kernel-install.md)，唯一产品[PR #2023](https://github.com/wcyws/xui/pull/2023)；唯一正式Worker `WORKER-PM13-2022` 的原交付、自然完成/close/archive与Git保全终态只取原Issue/消息箱。旧[#2020](workers/apt-update.md)由`PM13-2020`独立亲验，原`WORKER-PM13-2020`交付/自然完成、[PR #2021](https://github.com/wcyws/xui/pull/2021)及收尾缺失事实保持，不复用accepted Role。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
-- 下游 [#1095](https://github.com/wcyws/xui/pull/1095) 的只读内核列表保持；正常 System 现可对明确持久 Node 显式刷新 apt 索引，返回202/queued九字段 Task，原 Tasks 持续消费真实 apt 双流和持久结果。实际 exit0、非零、断连unknown分开；同DB/key新进程回看原ID，旧未完操作不重放，原kernel Refresh仍为独立GET。
-- PM使用派工前独立节点/包名/版本、新DB/key亲跑正常Controller/SPA与真实Debian/认证SSH：索引A变化、B保持，真0/100/断连、SQL=SSE=页面与双流原bytes、17表/schema保全及必要Go/Web/build通过，见[验收](workers/apt-update.md#pm独立验收与交付)。安装、升级、重启、任意命令及其余Task/IPC仍缺；旧 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 仅为历史文档修复。
+- 下游[#1095](https://github.com/wcyws/xui/pull/1095)的只读kernel列表保持；正常System现可显式固定apt索引刷新或准确三字段内核包安装/最终确认，原POST/202返回queued九字段Task。两种POST局部互斥至真实settle；Node/API/list/选择换代隔离迟到结果，原Task保原Node。真实apt双流/结果沿原Tasks，真0后dpkg三字段installed才称安装完成；非0、未知退出/null和未确认安装保实情，同DB/key新进程回看原ID，旧未完操作不重放；kernel Refresh仍独立GET。
+- 原#2020派工前独立节点/包名/版本、新DB/key正常Controller/SPA与真实Debian/认证SSH证明：索引A变化、B保持，真0/100/断连、SQL=SSE=页面/SSH双流及17表/schema保全，原[验收](workers/apt-update.md#pm独立验收与交付)保持。#2022 PM另用预先声明的Debian12 Bookworm真实包、独立Node A/B及fresh DB/key亲跑正常System确认→原202/Task→共享SSH真apt/dpkg→原Tasks/同key新Controller-browser；准确已配置包/官方镜像hash、真实initramfs/hooks和依赖原件、B真实apt锁失败/未安装、旧queued/running不重放及17表/schema保全通过，见[独立验收](workers/kernel-install.md#pm-独立验收与收口)。默认项/升级/优化/重启/命令与其它Task/Node IPC仍缺；旧[#1303/#1304](https://github.com/wcyws/xui/pull/1304)仅历史文档修复。
 
 ## 接口与任务证据
 

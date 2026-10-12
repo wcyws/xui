@@ -16,7 +16,7 @@
 
 直接链：System/ApiClient → C02-F01所属 systemops HTTP adapter → C25-F02 → 原 NodeRepo.Get、TaskCreator/Create、同 DB Task repo 与唯一 Dispatcher/registry/runner → 同一共享 SSH `RunStream` → 真实 apt；实际 producer 通过原 Feedback/TaskLog repo → 原 Task GET/events → 原 Tasks consumer。新 adapter 使用已有 planned apt-update route，不新造 Function ID。构造注入不伪记业务调用。C05-F05 源码 `run_stream.go`/`run.go`、Task `create.go`/`run.go`/`dispatcher.go`/`feedback.go`/registry及 store/HTTP events 只读复用；Task wire/schema、其它 kind 和旧 Push/Bootstrap/A-B/readiness 业务不改。
 
-原 [Task日志合同 #2018](../../PM00/workers/task-feedback.md) 的六字段日志、sequence、读取边界和生命周期完整复用；其手动交接安排仅属于前任一轮。原 [内核provider](C25-F04.md) 与 [System子集](../../PM16/workers/c29-f13-system-page.md) 保留只读 GET 与原验证历史。本题不宣称补齐 Node `system.apt-update` IPC/N11-F01；若实际源码反证必须改变方向，先报 PM，再由 PM 向 Supervisor 说明，不扩 Node 平台。
+原 [Task日志合同 #2018](../../PM00/workers/task-feedback.md) 的六字段日志、sequence、读取边界和生命周期完整复用；其手动交接安排仅属于前任一轮。原 [内核provider](C25-F04.md) 与 [System子集](../../PM16/workers/c29-f13-system-page.md) 保留只读 GET 与原验证历史；后续[#2022](kernel-install.md)仅复用本题原逐流UTF-8/URI处理、同库Task/单Dispatcher与共享SSH，新增明确source的准确内核包安装。两个POST页面pending局部互斥至真实settle，原#2020验证/运行原件不重写或重跑。本题不宣称补齐 Node `system.apt-update` IPC/N11-F01；若实际源码反证必须改变方向，先报 PM，再由 PM 向 Supervisor 说明，不扩 Node 平台。
 
 ## 固定操作、Task 与结果
 
