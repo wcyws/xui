@@ -38,6 +38,8 @@ import type {
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
+  KernelDefaultState,
+  KernelDefaultSelection,
   NodeDetail,
   NodeSummary,
   Task,
@@ -205,6 +207,14 @@ class MockApiClient implements ApiClient {
 
   installKernel(_nodeId: string, _selection: KernelPackage): Promise<Result<TaskRecord>> {
     return unavailableApiClient.runAptUpdate(_nodeId);
+  }
+
+  getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>> {
+    return unavailableApiClient.getKernelDefault(nodeId);
+  }
+
+  setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.setDefaultKernel(nodeId, selection);
   }
 
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {

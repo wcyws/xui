@@ -133,7 +133,7 @@ health adapter 仍检查 `xray.service`。
   `updated_at`、`created_at` 和 `id`；详情抽屉展示完整九字段，`payload` 只作为 opaque JSON 展示。
 - 不从 Task wire 合成 `target`/`global`、百分比、phases、logs 或 `canceled`。Task列表没有分页器；未来列表分页
   必须先由后端新增 `items` 加 `cursor`/`has_more` 合同，前端不得从固定 20 条结果伪造分页。
-- 正常Task详情按精确ID读取当前记录及独立持久TaskLog；#2018 runner/node.push阶段与结果写安全system，#2020 `node.apt.update` 与#2022 `node.kernel.install` 分别提供固定索引刷新/准确内核包安装的真实apt stdout/stderr及安全system阶段，其他未接远端输出不伪造。原始progress保持，日志按Task内sequence有序、显式重连/下一页/从头回看有界；关闭页面不取消后台，同DB/key新进程可回看，旧无日志为空、旧未完Task按原域unknown分类不重放。读失败与业务终态分开。完整边界见[Task合同](../pm/PM00/workers/task-feedback.md)及[apt来源](../pm/PM13/workers/apt-update.md)、[kernel-install来源](../pm/PM13/workers/kernel-install.md)。
+- 正常Task详情按精确ID读取当前记录及独立持久TaskLog；#2018 runner/node.push安全system、#2020 node.apt.update固定索引刷新、#2022 node.kernel.install准确包安装与[#2024 node.kernel.default](../pm/PM13/workers/kernel-default.md)标准GRUB默认操作各自真实工具stdout/stderr/安全system来源明确，未接远端输出不伪造。原始progress保持，日志按Task内sequence有序，显式重连/下一页/从头回看有界；关闭页面不取消后台，同DB/key新进程可回看，旧无日志为空、旧未完Task按原域unknown分类保原事实不重放。读失败与业务终态分开，设置默认不等于运行目标。完整边界见[Task合同](../pm/PM00/workers/task-feedback.md)、[apt](../pm/PM13/workers/apt-update.md)、[kernel-install](../pm/PM13/workers/kernel-install.md)与#2024唯一来源。
 - C28-F01/C02-F58 继续只提供 persisted Snapshot readiness summary，不加入 Task 数据。
 
 ### Dashboard persisted Snapshot readiness

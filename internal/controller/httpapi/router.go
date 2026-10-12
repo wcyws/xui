@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 58
+	routerRouteCount = 60
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -81,6 +81,8 @@ type Services struct {
 	TaskListReader          taskhttp.TaskListReader
 	KernelListReader        systemopshttp.KernelListReader
 	KernelInstaller         systemopshttp.KernelInstaller
+	KernelDefaultReader     systemopshttp.KernelDefaultReader
+	KernelDefaultSetter     systemopshttp.KernelDefaultSetter
 	DashboardSummaryReader  controllerdashboard.SummaryReader
 	SPA                     http.Handler
 }
@@ -91,6 +93,8 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("GET /api/v1/nodes/{id}/system/kernel/default", systemopshttp.NewKernelDefaultHandler(services.KernelDefaultReader, nil))
+	api.Handle("POST /api/v1/nodes/{id}/system/kernel/default", systemopshttp.NewKernelDefaultHandler(nil, services.KernelDefaultSetter))
 	api.Handle("POST /api/v1/nodes/{id}/system/kernel/install", systemopshttp.NewKernelInstallHandler(services.KernelInstaller))
 	api.Handle("POST /api/v1/nodes/{id}/system/apt-update", systemopshttp.NewAptUpdateHandler(services.AptUpdater))
 	api.Handle("GET /api/v1/tasks/{id}/events", taskhttp.NewEventsHandler(services.TaskLogReader))

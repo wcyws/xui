@@ -135,6 +135,45 @@ export interface KernelPackage {
   architecture: string;
 }
 
+export interface InstalledKernel extends KernelPackage {
+  status: string;
+  release: string;
+}
+
+export interface KernelDefaultEntry {
+  entry_id: string;
+  title: string;
+  release: string;
+  package: KernelPackage;
+}
+
+export interface KernelDefaultObservation {
+  selector: string;
+  entry_id: string;
+  title: string;
+  release: string;
+  mode: 'fixed' | 'saved' | 'once';
+}
+
+export interface KernelDefaultState {
+  node_id: string;
+  status: 'ready' | 'unsupported';
+  reason?: string;
+  snapshot: string | null;
+  installed: InstalledKernel[];
+  entries: KernelDefaultEntry[];
+  default: KernelDefaultObservation | null;
+  next_entry: KernelDefaultObservation | null;
+  prev_saved_entry: string | null;
+  save_default: boolean;
+  observed_at: string;
+}
+
+export interface KernelDefaultSelection {
+  entry_id: string;
+  snapshot: string;
+}
+
 export interface InboundSummary {
   id: string;
   /** Protocol label, e.g. "vless", "vmess", "trojan". */

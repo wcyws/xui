@@ -811,6 +811,31 @@ try {
     setFetch({ok:true,request_id:'kernel-request',data:task},200);assert.equal((await restApiClient.installKernel('node/exact',selection)).ok,false);
     for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.installKernel('node/exact',selection)).ok,false);
   }
+  {
+    const {mockApiClient}=await vite.ssrLoadModule('/src/api/mockApiClient.ts');
+    const {unavailableApiClient}=await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+    const pkg={name:'linux-image-6.12.94+deb13-cloud-amd64',version:'6.12.94-1',architecture:'amd64'};
+    const entry={entry_id:'gnulinux-advanced-uuid>gnulinux-6.12.94+deb13-cloud-amd64-advanced-uuid',title:'Advanced>Debian 94',release:'6.12.94+deb13-cloud-amd64',package:pkg};
+    const state={node_id:'node/exact',status:'ready',snapshot:'a'.repeat(64),installed:[{...pkg,status:'installed',release:entry.release}],entries:[entry],default:{selector:'0',entry_id:entry.entry_id,title:entry.title,release:entry.release,mode:'fixed'},next_entry:null,prev_saved_entry:null,save_default:false,observed_at:timestamp};
+    setFetch({ok:true,request_id:'default-read',data:state});assert.deepEqual(await restApiClient.getKernelDefault('node/exact'),{ok:true,value:state});
+    assert.deepEqual(calls,[['/api/v1/nodes/node%2Fexact/system/kernel/default',{method:'GET'}]]);
+    for(const malformed of [{...state,node_id:'other'},{...state,snapshot:null},{...state,default:null},{...state,next_entry:{...state.default,mode:'other'}},{...state,installed:[{...pkg,status:'available',release:entry.release}]}]){
+      setFetch({ok:true,request_id:'invalid-default',data:malformed});assert.equal((await restApiClient.getKernelDefault('node/exact')).error.cause,'invalid_response');
+    }
+    const unsupported={...state,status:'unsupported',reason:'custom_config_unsupported',snapshot:null,default:null};
+    setFetch({ok:true,request_id:'unsupported-default',data:unsupported});assert.deepEqual(await restApiClient.getKernelDefault('node/exact'),{ok:true,value:unsupported});
+    const task={id:'default-task',node_id:'node/exact',kind:'node.kernel.default',status:'queued',phase:'queued',progress:0,payload:{opaque:true},created_at:timestamp,updated_at:timestamp};
+    const selection={entry_id:entry.entry_id,snapshot:state.snapshot};
+    setFetch({ok:true,request_id:'default-write',data:task},202);assert.deepEqual(await restApiClient.setDefaultKernel('node/exact',selection),{ok:true,value:task});
+    assert.deepEqual(calls,[['/api/v1/nodes/node%2Fexact/system/kernel/default',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(selection)}]]);
+    for(const malformed of [{...task,kind:'node.kernel.install'},{...task,node_id:'other'},{...task,status:'succeeded'}]){
+      setFetch({ok:true,request_id:'default-write',data:malformed},202);assert.equal((await restApiClient.setDefaultKernel('node/exact',selection)).error.cause,'invalid_response');
+    }
+    setFetch({ok:true,request_id:'default-write',data:task},200);assert.equal((await restApiClient.setDefaultKernel('node/exact',selection)).ok,false);
+    setFetch({ok:false,request_id:'default-error',error:{code:'UNAVAILABLE',message:'actual SSH unavailable'}},503);
+    const failure=await restApiClient.getKernelDefault('node/exact');assert.equal(failure.error.requestId,'default-error');assert.equal(failure.error.code,'UNAVAILABLE');
+    for(const client of [mockApiClient,unavailableApiClient]){assert.equal((await client.getKernelDefault('node/exact')).ok,false);assert.equal((await client.setDefaultKernel('node/exact',selection)).ok,false);}
+  }
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

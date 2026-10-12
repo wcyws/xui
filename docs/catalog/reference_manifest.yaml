@@ -48,6 +48,26 @@ repositories:
     adopted: exact name-architecture-version, native architecture, no-remove and normal mandatory dependencies/hooks, four force-downgrade-held options explicitly false, actual apt exit followed by exact installed dpkg observation, original Task-SSH-UTF8-URI feedback and no replay
     rejected: meta or latest or expression input, simulated packages, force or hold change or repair or retry, default boot switch or reboot, apt zero as installed or running kernel proof
     verification: actual fixed published source and official Debian deb/index hashes read; Worker Debian13 and PM independent Debian12 normal Controller-embedded SPA through shared authenticated SSH and real apt-dpkg, package image-initramfs-hooks and same DB-key new process-browser proven
+- id: debian-grub2
+  repository: https://sources.debian.org/src/grub2/
+  local_path: null
+  classification: [official_system_operation_reference]
+  users: [PM13, PM00, PM16]
+  reference_scope: [installed_kernel_menu_selection, persistent_default, submenu_id, effective_generated_config, next_and_prev_saved_entry, standard_config_generation]
+  excluded_scope: [bootloader_installation, firmware_changes, arbitrary_grub_scripts, reboot, automatic_repair]
+  clone_when: not required; read the concrete Debian published source release and official binary package
+  pinned_ref: ['2.06-13+deb12u2', '2.12-9+deb13u2']
+  pinned_commit: null
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-12'
+  kernel_default_2024_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/kernel-default.md
+    source_files: [util/grub-set-default.in, util/grub.d/00_header.in, util/grub.d/10_linux.in, util/grub-mkconfig.in, util/grub-mkconfig_lib.in, grub-core/normal/menu.c, util/grub.d/30_uefi-firmware.in, util/grub.d/25_bli.in, util/grub.d/41_custom.in]
+    actual_deb_reference: grub2-common usr/sbin/update-grub from both pinned Debian releases
+    adopted: current installed image and real menu full ID, separate persistent and once/recovery defaults, product fixed-ID drop-in, standard generation and effective config-menu-env readback, unchanged other menu and env
+    rejected: setter exit0 as success, available packages or uname as menu proof, clearing next or prev arrangements, generic GRUB interpreter, new bootloader installation or reboot or repair
+    verification: fixed published source and official package hashes read; Worker Debian13 saved107 to fixed full-ID94 and PM independent Debian12 numeric0-50 to fixed full-ID47 through normal executable-SPA, original Task-single Dispatcher-shared authenticated SSH, standard tools and effective config readback proven; real other-node readonly write2 failure, full SQL-SSE-DOM logs, same DB-key new Controller-browser and center-env-menu-image preservation verified; no reboot or complete EFI platform proof claimed
 - id: xray-core
   repository: XTLS/Xray-core
   local_path: reference_projects/Xray-core

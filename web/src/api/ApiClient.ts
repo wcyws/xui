@@ -28,6 +28,8 @@ import type {
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
+  KernelDefaultState,
+  KernelDefaultSelection,
   NodeDetail,
   NodeSummary,
   Task,
@@ -95,6 +97,8 @@ export interface ApiClient {
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
   installKernel(nodeId: string, selection: KernelPackage): Promise<Result<TaskRecord>>;
+  getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
+  setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;
   getNode(id: string): Promise<Result<NodeDetail>>;
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;

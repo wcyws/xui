@@ -22,6 +22,8 @@ import type {
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
+  KernelDefaultState,
+  KernelDefaultSelection,
   NodeDetail,
   NodeSummary,
   Task,
@@ -78,6 +80,14 @@ class UnavailableApiClient implements ApiClient {
   }
 
   installKernel(_nodeId: string, _selection: KernelPackage): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  getKernelDefault(_nodeId: string): Promise<Result<KernelDefaultState>> {
+    return unavailable();
+  }
+
+  setDefaultKernel(_nodeId: string, _selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
     return unavailable();
   }
 

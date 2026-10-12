@@ -24,6 +24,8 @@ import type {
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSummary,
   KernelPackage,
+  KernelDefaultState,
+  KernelDefaultSelection,
   NodeDetail,
   NodeSummary,
   Task,
@@ -195,6 +197,21 @@ function parseKernelList(body: unknown): KernelPackage[] | null {
     kernels.push(kernel);
   }
   return kernels;
+}
+
+function isKernelDefaultState(value: unknown): value is KernelDefaultState {
+  if (!isObject(value) || !isNonEmptyString(value.node_id) || !['ready', 'unsupported'].includes(String(value.status)) ||
+      !isTimestamp(value.observed_at) || typeof value.save_default !== 'boolean' ||
+      !Array.isArray(value.installed) || !Array.isArray(value.entries) ||
+      !(value.prev_saved_entry === null || typeof value.prev_saved_entry === 'string')) return false;
+  const observation = (v: unknown) => v === null || isObject(v) &&
+    ['selector', 'entry_id', 'title', 'release'].every(k => typeof v[k] === 'string') && ['fixed', 'saved', 'once'].includes(String(v.mode));
+  if (!observation(value.default) || !observation(value.next_entry)) return false;
+  if (!value.installed.every(v => parseKernelPackage(v) !== null && isObject(v) && v.status === 'installed' && typeof v.release === 'string')) return false;
+  if (!value.entries.every(v => isObject(v) && ['entry_id', 'title', 'release'].every(k => isNonEmptyString(v[k])) && parseKernelPackage(v.package) !== null)) return false;
+  return value.status === 'ready'
+    ? typeof value.snapshot === 'string' && /^[a-f0-9]{64}$/.test(value.snapshot) && value.default !== null
+    : value.snapshot === null && isNonEmptyString(value.reason);
 }
 
 function parseBackendError(body: unknown): ApiError | null {
@@ -605,6 +622,18 @@ class RestApiClient implements ApiClient {
       const task = parseTaskRecord(v);
       return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.kernel.install' && task.node_id === nodeId && task.status === 'queued';
     }, { name: selection.name, version: selection.version, architecture: selection.architecture }, 202);
+  }
+
+  getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/kernel/default`, 'GET',
+      (v): v is KernelDefaultState => isKernelDefaultState(v) && v.node_id === nodeId);
+  }
+
+  setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/kernel/default`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.kernel.default' && task.node_id === nodeId && task.status === 'queued';
+    }, { entry_id: selection.entry_id, snapshot: selection.snapshot }, 202);
   }
 
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {

@@ -1,13 +1,14 @@
 /** System page: select a persisted node and read its available kernels. */
 
 import { useEffect, useRef, useState } from 'react';
-import { useAvailableKernels, useSystemNodes } from '../hooks/useApiData';
+import { useAvailableKernels, useKernelDefault, useSystemNodes } from '../hooks/useApiData';
 import { useApiClient } from '../api';
 import type { ApiClient } from '../api/ApiClient';
 import type { ApiError, TaskRecord } from '../api';
 import type { AsyncState } from '../hooks/useAsync';
-import type { KernelPackage, NodeSummary } from '../api/types';
+import type { KernelPackage, KernelDefaultEntry, KernelDefaultState, NodeSummary } from '../api/types';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
+import { KernelDefaultPanel, type KernelDefaultControl } from '../features/system/KernelDefaultPanel';
 
 export interface SystemPageViewProps {
   nodes: AsyncState<NodeSummary[]>;
@@ -17,6 +18,7 @@ export interface SystemPageViewProps {
   onRefresh: () => void;
   apt?: { pending: boolean; error: ApiError | null; task: TaskRecord | null; onStart: () => void };
   install?: { pending: boolean; selection: KernelPackage | null; confirming: boolean; error: ApiError | null; task: TaskRecord | null; onSelect: (selection: KernelPackage) => void; onReview: () => void; onCancel: () => void; onConfirm: () => void };
+  kernelDefault?: { state: AsyncState<KernelDefaultState | null>; control: KernelDefaultControl };
 }
 
 export function SystemPageView({
@@ -27,6 +29,7 @@ export function SystemPageView({
   onRefresh,
   apt,
   install,
+  kernelDefault,
 }: SystemPageViewProps) {
   const selectedNode = nodes.data?.find((node) => node.id === selectedNodeId);
 
@@ -34,7 +37,7 @@ export function SystemPageView({
     <div className="page">
       <PageHeader
         title="System"
-        subtitle="Debian apt indexes and available kernels"
+        subtitle="Debian installed kernels, GRUB defaults and package indexes"
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>
@@ -82,6 +85,8 @@ export function SystemPageView({
         </section>
       ) : null}
       {apt?.task ? <section className="panel"><p>任务已接受：{apt.task.node_id} · {apt.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(apt.task.id)}`}>查看原任务 {apt.task.id}</a><p>接受不等于执行完成；Task 中保留实际输出和结果。</p></section> : null}
+
+      {kernelDefault ? <KernelDefaultPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} state={kernelDefault.state} control={kernelDefault.control} /> : null}
 
       {nodes.data && nodes.data.length > 0 && !selectedNodeId ? (
         <EmptyState>Select a node to view available kernels.</EmptyState>
@@ -151,6 +156,7 @@ export function SystemPage() {
   const [refreshKey, setRefreshKey] = useState(0);
   const selectedNode = !nodes.loading && !nodes.error ? nodes.data?.find((n) => n.id === selectedNodeId) : undefined;
   const kernels = useAvailableKernels(selectedNode?.id, refreshKey);
+  const kernelDefault = useKernelDefault(selectedNode?.id, refreshKey);
   const [aptState, setAptState] = useState<{ source: ApiClient; pending: boolean; error: ApiError | null; task: TaskRecord | null }>(() => ({ source: client, pending: false, error: null, task: null }));
   const current = useRef({ client, selectedNodeId, mounted: true, generation: 0 });
   if (current.current.client !== client || current.current.selectedNodeId !== selectedNodeId) {
@@ -161,12 +167,18 @@ export function SystemPage() {
   const selectedKernel = kernelSelection?.generation === current.current.generation && kernelSelection?.list === kernels.data && !kernels.loading && !kernels.error ? kernelSelection : null;
   const installCurrent = useRef({ selectedKernel, selectedNode });
   installCurrent.current = { selectedKernel, selectedNode };
+  const [defaultSelection, setDefaultSelection] = useState<{ generation: number; read: KernelDefaultState; value: KernelDefaultEntry; confirming: boolean } | null>(null);
+  const [defaultTask, setDefaultTask] = useState<{ source: ApiClient; error: ApiError | null; task: TaskRecord | null }>({ source: client, error: null, task: null });
+  const selectedDefault = defaultSelection?.generation === current.current.generation && defaultSelection?.read === kernelDefault.data && !kernelDefault.loading && !kernelDefault.error && kernelDefault.data?.node_id === selectedNode?.id && kernelDefault.data?.status === 'ready' ? defaultSelection : null;
+  const defaultCurrent = useRef({ selectedDefault, selectedNode });
+  defaultCurrent.current = { selectedDefault, selectedNode };
   const pending = useRef(false);
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const start = async () => {
     if (!selectedNode || pending.current) return;
     pending.current = true;
     setKernelSelection(null);
+    setDefaultSelection(null);
     const generation = current.current.generation;
     const target = selectedNode.id;
     setAptState({ source: client, pending: true, error: null, task: aptState.source === client ? aptState.task : null });
@@ -182,6 +194,7 @@ export function SystemPage() {
   const confirmInstall = async () => {
     if (!selectedNode || !selectedKernel?.confirming || pending.current) return;
     pending.current = true;
+    setDefaultSelection(null);
     const generation = current.current.generation;
     const target = selectedNode.id;
     setAptState((s) => ({ ...s, pending: true }));
@@ -194,19 +207,39 @@ export function SystemPage() {
     setInstallState((s) => ({ source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Kernel Task response is invalid' } : result.error }));
     setKernelSelection((s) => s ? { ...s, confirming: false } : null);
   };
+  const confirmDefault = async () => {
+    if (!selectedNode || !selectedDefault?.confirming || !selectedDefault.read.snapshot || pending.current) return;
+    pending.current = true;
+    setKernelSelection(null);
+    const generation = current.current.generation;
+    const target = selectedNode.id;
+    setAptState(s => ({ ...s, pending: true }));
+    setDefaultTask(s => ({ ...s, source: client, error: null }));
+    const result = await client.setDefaultKernel(target, { entry_id: selectedDefault.value.entry_id, snapshot: selectedDefault.read.snapshot });
+    pending.current = false;
+    if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
+    if (!current.current.mounted || current.current.client !== client || current.current.generation !== generation || defaultCurrent.current.selectedDefault !== selectedDefault || defaultCurrent.current.selectedNode?.id !== target) return;
+    const accepted = result.ok && result.value.node_id === target && result.value.kind === 'node.kernel.default' && result.value.status === 'queued';
+    setDefaultTask(s => ({ source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Kernel default Task response is invalid' } : result.error }));
+    setDefaultSelection(s => s ? { ...s, confirming: false } : null);
+  };
 
   return (
     <SystemPageView
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}
-      onNodeChange={(id) => { setSelection({ source: client, id }); setKernelSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); }}
-      onRefresh={() => { setKernelSelection(null); setRefreshKey((current) => current + 1); }}
+      onNodeChange={(id) => { current.current.generation += 1; setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); }}
+      onRefresh={() => { setKernelSelection(null); setDefaultSelection(null); setRefreshKey((current) => current + 1); }}
       apt={{ pending: aptState.pending, error: aptState.source === client ? aptState.error : null, task: aptState.source === client ? aptState.task : null, onStart: start }}
       install={{ pending: aptState.pending, selection: selectedKernel?.value ?? null, confirming: selectedKernel?.confirming ?? false, error: installState.source === client ? installState.error : null, task: installState.source === client ? installState.task : null,
         onSelect: (value) => { if (!pending.current && kernels.data) setKernelSelection({ generation: current.current.generation, list: kernels.data, value, confirming: false }); },
         onReview: () => { if (!pending.current && selectedKernel) setKernelSelection({ ...selectedKernel, confirming: true }); },
         onCancel: () => setKernelSelection((s) => s ? { ...s, confirming: false } : null), onConfirm: confirmInstall }}
+      kernelDefault={{ state: kernelDefault, control: { pending: aptState.pending, selection: selectedDefault?.value ?? null, confirming: selectedDefault?.confirming ?? false, error: defaultTask.source === client ? defaultTask.error : null, task: defaultTask.source === client ? defaultTask.task : null,
+        onSelect: value => { if (!pending.current && kernelDefault.data?.status === 'ready' && kernelDefault.data.entries.includes(value)) setDefaultSelection({ generation: current.current.generation, read: kernelDefault.data, value, confirming: false }); },
+        onReview: () => { if (!pending.current && selectedDefault) setDefaultSelection({ ...selectedDefault, confirming: true }); },
+        onCancel: () => setDefaultSelection(s => s ? { ...s, confirming: false } : null), onConfirm: confirmDefault } }}
     />
   );
 }

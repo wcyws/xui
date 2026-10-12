@@ -16,6 +16,7 @@ const (
 	SourceNodePush      = "node.push"
 	SourceAptUpdate     = "node.apt.update"
 	SourceKernelInstall = "node.kernel.install"
+	SourceKernelDefault = "node.kernel.default"
 
 	MaxLogMessageBytes = 4096
 	MaxLogInputBytes   = 65536
@@ -37,6 +38,6 @@ type TaskLog struct {
 func (l TaskLog) ValidInput(messageLimit int) bool {
 	return l.TaskID != "" && utf8.ValidString(l.TaskID) &&
 		(l.Stream == StreamStdout || l.Stream == StreamStderr || l.Stream == StreamSystem) &&
-		(l.Source == SourceRunner || l.Source == SourceNodePush || l.Source == SourceAptUpdate || l.Source == SourceKernelInstall) &&
+		(l.Source == SourceRunner || l.Source == SourceNodePush || l.Source == SourceAptUpdate || l.Source == SourceKernelInstall || l.Source == SourceKernelDefault) &&
 		utf8.ValidString(l.Message) && len(l.Message) <= messageLimit
 }
