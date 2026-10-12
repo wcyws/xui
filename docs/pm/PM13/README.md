@@ -96,7 +96,7 @@
 
 ## 当前状态
 
-- 新独立能力 [#2026 唯一冻结合同](workers/node-reboot.md) 由 integrating PM13-2026 沿正常System/原202Task/同库单Dispatcher/共享认证SSH实现一次标准reboot、有界只读恢复及真实新boot/kernel/SystemInfo，亲验与同PR文档集成由PM负责。派工前固定PM独立新Debian12磁盘/GRUB启动Node、准确53→50内核、新DB-key与真实inhibitor/接受但未新启动反例；唯一正式 Worker 已启动并取得 assignment v1.1，当前实现原Task/SSH/生产接线与可运行材料，PM独立镜像/目标包已按官方hash核实，尚未生产交付。#2024持久默认已验但不等于运行，旧accepted Role/材料不重开；升级/优化/命令与独立Node IPC保持后继。
+- 新独立能力 [#2026 唯一冻结合同](workers/node-reboot.md) 由 integrating PM13-2026 沿正常System/原202Task/同库单Dispatcher/共享认证SSH实现一次标准reboot、有界只读恢复及真实新boot/kernel/SystemInfo，亲验与同PR文档集成由PM负责。唯一正式Worker已交首个真实Debian13磁盘GRUB/原Task/同kernel新boot接线检查点及固定实现，完整能力尚未交付。按用户新资源与部署澄清，PM优先单写10.1.2.22、实际Debian12运行53/已安装52，独立输入v2在产品操作前固定；原cloud53→50输入与失败/成功原件保留，不再新增同类自建VM。当前中心本地只是development/test，最终Docker/内外网部署合同与未完边界取[PRODUCT](../../core/PRODUCT.md#controller-运行与交付裁决)/[STATUS](../../core/STATUS.md)；本题不扩Docker。#2024持久默认已验但不等于运行，旧accepted Role/材料不重开；升级/优化/命令与独立Node IPC保持后继。
 - PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)。独立能力[#2024完整合同与亲验](workers/kernel-default.md#worker-交付与-pm-验收)由 integrating PM13-2024在唯一产品[PR #2025](https://github.com/wcyws/xui/pull/2025)接通真实installed/准确有效菜单与影响确认→原POST202/单Dispatcher/共享SSH→标准默认配置及有效回读→原Tasks/同DB-key新Controller-browser；PM预先独立Bookworm50→47与真实write2失败、完整保全亲验通过。唯一正式Worker已返回固定成果及可运行材料；精确自然终态/验收归档、Git资源和merge事实只取原Issue/消息箱最终包。accepted[#2022](workers/kernel-install.md)/[PR #2023](https://github.com/wcyws/xui/pull/2023)和旧[#2020](workers/apt-update.md)/[PR #2021](https://github.com/wcyws/xui/pull/2021)按原版本只读复用，不恢复旧Role/运行环境；原#2020与#2016Serena缺失分别留真。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
