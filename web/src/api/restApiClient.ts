@@ -600,6 +600,13 @@ class RestApiClient implements ApiClient {
     return nodes ? ok(nodes) : nodeListInvalidResponse();
   }
 
+  runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/apt-update`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.apt.update' && task.node_id === nodeId && task.status === 'queued';
+    }, undefined, 202);
+  }
+
   async listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>> {
     let response: Response;
     try {

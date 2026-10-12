@@ -94,6 +94,7 @@ export interface ApiClient {
   getNodeDetail(id: string): Promise<Result<SavedNodeDetail>>;
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
+  runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;
   getNode(id: string): Promise<Result<NodeDetail>>;
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
   /** Push only the node's centrally saved configuration; acceptance is not application. */

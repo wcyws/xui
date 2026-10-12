@@ -89,21 +89,19 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
-- 已交付的内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；安装、升级、重启等写操作的 Task/IPC 链仍须分别实现并返回真实阶段和结果。用户明确触发的危险操作保持目标明确，不因断连自动重复执行。
+- 内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；本题 [#2020 apt 索引刷新](workers/apt-update.md) 在原 Task/共享 SSH RunStream 上新增固定显式操作，完整输入、实时输出、退出/unknown及同库回看合同见该任务。安装、升级、重启等其余 Task/IPC 链仍分别实现；用户操作目标明确，断连不自动重复执行。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；无未收口产品 Worker。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；[#2020](workers/apt-update.md) 由 integrating `PM13-2020` 实现集成并完成本人独立亲验，直属 `SUPERVISOR`。唯一正式 `WORKER-PM13-2020` 已交付并自然完成；真实创建、取版、验收和最终 Git/Role 回执取原 Issue 与 [PR #2021](https://github.com/wcyws/xui/pull/2021)，不复用 accepted Role。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
-- 下游 [#1095](https://github.com/wcyws/xui/pull/1095) 已交付 C29-F13 只读内核列表页面；安装、升级、重启、
-  命令执行及其 Task/完整运维 UI 仍未闭合，不能把列表读取视为运维整链完成。
-- 当前仅沿 [#1303](https://github.com/wcyws/xui/issues/1303)/[#1304](https://github.com/wcyws/xui/pull/1304)
-  修正文档消费状态；既有验证证据见下列 task，本次未运行产品测试或恢复产品任务。
+- 下游 [#1095](https://github.com/wcyws/xui/pull/1095) 的只读内核列表保持；正常 System 现可对明确持久 Node 显式刷新 apt 索引，返回202/queued九字段 Task，原 Tasks 持续消费真实 apt 双流和持久结果。实际 exit0、非零、断连unknown分开；同DB/key新进程回看原ID，旧未完操作不重放，原kernel Refresh仍为独立GET。
+- PM使用派工前独立节点/包名/版本、新DB/key亲跑正常Controller/SPA与真实Debian/认证SSH：索引A变化、B保持，真0/100/断连、SQL=SSE=页面与双流原bytes、17表/schema保全及必要Go/Web/build通过，见[验收](workers/apt-update.md#pm独立验收与交付)。安装、升级、重启、任意命令及其余Task/IPC仍缺；旧 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 仅为历史文档修复。
 
 ## 接口与任务证据
 

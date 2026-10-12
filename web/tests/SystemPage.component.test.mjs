@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import TestRenderer from 'react-test-renderer';
 import { createServer } from 'vite';
 
 const vite = await createServer({
@@ -120,14 +121,29 @@ try {
     getTask: async () => ({ ok: false, error: { phase: 'unknown', cause: 'unknown', message: 'unused' } }),
     watchTask: () => () => undefined,
   };
-  renderToStaticMarkup(
-    React.createElement(
-      ApiProvider,
-      { client },
-      React.createElement(SystemPage),
-    ),
-  );
+  const { act } = TestRenderer;
+  const requests = [];
+  let finishPost;
+  const liveClient = { ...client, runAptUpdate: (id) => { requests.push(id); return new Promise((r) => { finishPost = r; }); } };
+  let renderer;
+  await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: liveClient }, React.createElement(SystemPage))); });
   assert.equal(kernelCalls, 0);
+  const select = () => renderer.root.findByType('select');
+  await act(async () => { select().props.onChange({ target: { value: node.id } }); });
+  const aptButton = () => renderer.root.findAllByType('button').find((b) => b.children.join('') === '刷新 apt 索引');
+  await act(async () => { aptButton().props.onClick(); aptButton().props.onClick(); });
+  assert.deepEqual(requests, [node.id]);
+  await act(async () => { select().props.onChange({ target: { value: '' } }); });
+  await act(async () => { finishPost({ ok: true, value: { id: 'late', kind: 'node.apt.update', node_id: node.id, status: 'queued' } }); });
+  assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /任务已接受|late/);
+  await act(async () => { select().props.onChange({ target: { value: node.id } }); });
+  await act(async () => { aptButton().props.onClick(); });
+  const newClient = { ...liveClient, listNodes: () => new Promise(() => {}) };
+  await act(async () => { renderer.update(React.createElement(ApiProvider, { client: newClient }, React.createElement(SystemPage))); });
+  assert.equal(renderer.root.findAllByType('select').length, 0);
+  await act(async () => { finishPost({ ok: true, value: { id: 'old-source', kind: 'node.apt.update', node_id: node.id, status: 'queued' } }); });
+  assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /任务已接受|old-source/);
+  await act(async () => { renderer.unmount(); });
 
   console.log('SystemPage component test: PASS');
 } finally {

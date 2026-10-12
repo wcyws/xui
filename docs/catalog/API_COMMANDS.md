@@ -86,7 +86,7 @@
 | GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A事实；缺身份/策略404 |
 | PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode → saved/policy/sync/sync_error |
 | POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
-| POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter | C25-F02 | PM13；无 → Task |
+| POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter；C29-F13显式consumer | C25-F02 | 已接bodyless/queryless固定索引刷新 → HTTP202匹配Node/kind `node.apt.update` 的queued九字段Task；真实退出/双流/unknown不重放见[#2020](../pm/PM13/workers/apt-update.md) |
 | POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter | C25-F06 | PM13；kernel → Task |
 | POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter | C25-F08 | PM13；preset → Task |
 | POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter | C25-F09 | PM13；selected services → Task |

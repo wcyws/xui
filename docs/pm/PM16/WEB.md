@@ -2,7 +2,7 @@
 
 React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
-persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
+persisted Nodes, available kernels, explicit fixed apt index refresh, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads and bounded persistent Task events on `/tasks`, the typed Draft editing/validation/compile workspace,
 the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw/Base64 preview/download with whole-file import independently verified under #1982. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
@@ -68,6 +68,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
 | `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
 | `listAvailableKernels(nodeID)` / System | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/system/kernels` | Ordered `name/version/architecture` rows |
+| `runAptUpdate(nodeID)` / System explicit “刷新 apt 索引” | Bodyless, queryless `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/system/apt-update` | HTTP202 exact nine-field queued TaskRecord, matching `node_id` and fixed `node.apt.update`; retain original Task link |
 | `listTaskRecords` / independent Tasks | `GET /api/v1/tasks?limit=20` | Nine-field `TaskRecord[]`; opaque kind/payload, no rich Task conversion |
 | `pushNodeConfig(nodeID)` / Deployments | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`, JSON `{}` only | HTTP 202 complete queued `TaskRecord`; retain `data.id` |
 | `getTaskRecord(taskID)` / Tasks exact-ID details, Deployments and Nodes manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
@@ -94,7 +95,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 
 Each single-request invocation performs one fetch. GETs are bodyless; the independent
 Tasks list uses its fixed limit and Task events use the cursor query above. System requests kernels only after explicit
-Node selection or manual Refresh. Clients read the list initially and after a successful create, identity save or deletion; list Refresh, row selection, create, exact-ID read, confirmed identity deletion and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
+Node selection or manual Refresh. Apt index refresh requires its separate explicit button and never replaces the kernel GET. Pending submission blocks duplicates; target/API generation changes, including A→B→A, discard late replies while accepted Task links keep their original Node. An unknown POST is never automatically repeated. Clients read the list initially and after a successful create, identity save or deletion; list Refresh, row selection, create, exact-ID read, confirmed identity deletion and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
 explicit user actions. Xray Save, Reload saved Draft, Validate, and Compile preview
 are explicit actions; validate/compile consume centrally saved data. The single-request operations add no application retry, polling or mock fallback. Tasks details first read the exact ID, then open one SSE subscription; the server reads current Task/logs every 500ms, and the UI provides explicit reconnect, next-page and read-from-start actions. These reads never replay business execution.
 The REST client still delegates `getNode`, `getXrayConfig`, and rich
@@ -126,7 +127,7 @@ Contract:
 - The independent Push area remains usable alongside the original rich history's
   production unavailable error. Explicit mock injection preserves old rich
   history; its new Push/exact-record methods return structured unavailable.
-- `watchTaskRecordEvents` returns an unsubscribe function and reports reads through its observer. Normal Tasks details keep the original nine fields and opaque payload, display persistent logs as text, isolate Task/API changes and retain last known state on a read error. Each page holds at most1024 logs; next-page retains the sequence, read-from-start resets it, and reconnect retains existing records/cursor. Closing details/browser stops only reads. Same DB/key in a new Controller/browser retains records; old tasks without logs remain empty. Production logs currently contain fixed safe `system` records from `task.runner` and `node.push`, not remote stdout/stderr. See the [Task feedback contract and independent production evidence](../PM00/workers/task-feedback.md#pm独立验收).
+- `watchTaskRecordEvents` returns an unsubscribe function and reports reads through its observer. Normal Tasks details keep the original nine fields and opaque payload, display persistent logs as text, isolate Task/API changes and retain last known state on a read error. Each page holds at most1024 logs; next-page retains the sequence, read-from-start resets it, and reconnect retains existing records/cursor. Closing details/browser stops only reads. Same DB/key in a new Controller/browser retains records; old tasks without logs remain empty. Production logs contain fixed safe `system` records from `task.runner`/`node.push` and real fixed-apt `stdout`/`stderr` plus safe `system` from `node.apt.update`. Apt proven exit0, nonzero and unconfirmed exit/null stay distinct; progress remains raw0 and old unfinished apt Tasks become unknown without replay. See [Task feedback](../PM00/workers/task-feedback.md#pm独立验收) and [apt independent production evidence](../PM13/workers/apt-update.md#pm独立验收与交付).
 - The older rich `watchTask` interface also returns an unsubscribe function. Its phase/log stream exists only in the explicitly injected mock provider; production rich `listTasks/getTask/watchTask` remain delegated to `unavailableApiClient`.
 
 Client identity editing keeps per-selected-Client drafts for the page lifetime. Successful save updates the returned target and list without clearing independent Node/Binding/B inputs; failures keep editing and backend code/request_id. A lost or untrusted response leaves the save result unchecked and does not retry. Target/API/unmount changes isolate late results. The saved scope includes disabled bindings and says only this workspace did not Push this save; reopening loads central state with application unchecked. Existing Compile and Deployments navigation remains explicit. Stable ClientID/stat/created_at and Binding/A/B/history are preserved. Exact new PATCH and production proof: [PM04 #1833](../PM04/workers/client-identity-update.md#pm独立验收与交付).
@@ -609,13 +610,13 @@ The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applie
 
 ## Tech debt (milestone scope)
 
-- Old rich Task/history/`watchTask` and remote stdout/stderr remain unavailable; normal TaskRecord events and persistent safe system logs are connected under #2018. Node detail and the original rich Xray snapshot client reads remain unavailable.
+- Old rich Task/history/`watchTask` and other remote stdout/stderr remain unavailable; normal TaskRecord events/safe system logs are connected under #2018 and fixed-apt dual streams under #2020. Node detail and the original rich Xray snapshot client reads remain unavailable.
 - The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Single unreferenced credential deletion is connected and independently verified under #2007 above, including the original reference/SQL failures and same-key new Controller/browser safe controls. Full CRUD remains a successor.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push
   and exact Task results; its original rich history provider is still unavailable.
-  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Revision/Rollback and old rich history/remote stdout-stderr remain product goals;
+  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Revision/Rollback and old rich history/other remote stdout-stderr remain product goals;
   the separate Xray workspace connects typed JSON editing/save/read/validation/compile and saved-to-applied comparison.
 
 See [PM16 current](README.md),

@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 56
+	routerRouteCount = 57
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -33,6 +33,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	AptUpdater              systemopshttp.AptUpdater
 	NodeCloner              templatehttp.NodeCloner
 	TemplateService         templatehttp.TemplateService
 	StaticExporter          exporthttp.StaticExporter
@@ -89,6 +90,7 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/nodes/{id}/system/apt-update", systemopshttp.NewAptUpdateHandler(services.AptUpdater))
 	api.Handle("GET /api/v1/tasks/{id}/events", taskhttp.NewEventsHandler(services.TaskLogReader))
 	api.Handle("POST /api/v1/nodes/{id}/clone", templatehttp.NewCloneNodeHandler(services.NodeCloner))
 	for _, route := range []string{"POST /api/v1/templates", "PATCH /api/v1/templates/{id}", "DELETE /api/v1/templates/{id}", "GET /api/v1/templates", "GET /api/v1/templates/{id}", "POST /api/v1/templates/{id}/instantiate"} {

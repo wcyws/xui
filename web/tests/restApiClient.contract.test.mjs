@@ -378,6 +378,19 @@ try {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
   }]]);
 
+  const aptTask = { ...accepted, kind: 'node.apt.update', node_id: nodeId };
+  setFetch({ ok: true, request_id: 'apt-accepted', data: aptTask }, 202);
+  assert.deepEqual(await restApiClient.runAptUpdate(nodeId), { ok: true, value: aptTask });
+  assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/system/apt-update`, { method: 'POST' }]]);
+  for (const bad of [{ ...aptTask, status: 'succeeded' }, { ...aptTask, node_id: 'other' }, { ...aptTask, kind: 'node.push' }, { ...aptTask, extra: 'field' }]) {
+    setFetch({ ok: true, request_id: 'apt-invalid', data: bad }, 202);
+    assert.equal((await restApiClient.runAptUpdate(nodeId)).error.cause, 'invalid_response');
+    assert.equal(calls.length, 1);
+  }
+  setFetch(null, 200, true);
+  assert.equal((await restApiClient.runAptUpdate(nodeId)).error.cause, 'unreachable');
+  assert.equal(calls.length, 1);
+
   const finalTask = { ...accepted, status: 'succeeded', phase: 'applied', progress: 109 };
   setFetch({ ok: true, request_id: 'req-task-get', data: finalTask });
   result = await restApiClient.getTaskRecord(accepted.id);
