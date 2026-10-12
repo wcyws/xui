@@ -33,7 +33,7 @@
 
 ## 范围与剩余目标
 
-原#1095交付只包含可用内核只读展示，原合同与下方验证历史保持。当前 [PM13 #2020](../../PM13/workers/apt-update.md#pm独立验收与交付) 已在正常System增加明确持久Node的显式固定apt索引刷新、202queued九字段Task及原Tasks链接；pending防重复、Node/API迟到隔离与unknown不重试，真实双流/结果及同库重开由原Tasks消费。原kernel选择/Refresh仍独立GET。内核安装/更新、系统升级、优化、重启或任意命令仍是后继目标；无应用retry/cache或production mock fallback，索引刷新不代表完整System完成。
+原#1095交付只包含可用内核只读展示，原合同与下方验证历史保持。当前 [PM13 #2020](../../PM13/workers/apt-update.md#pm独立验收与交付) 已在正常System增加明确持久Node的显式固定apt索引刷新、202queued九字段Task及原Tasks链接；pending防重复、Node/API迟到隔离与unknown不重试，真实双流/结果及同库重开由原Tasks消费。原kernel选择/Refresh仍独立GET。后续[#2022](../../PM13/workers/kernel-install.md#pm-独立验收与收口)已接当前source/Node/list准确三字段选择与影响最终确认→原POST/202 node.kernel.install→共享SSH真apt/dpkg→原Tasks/同库回看；取消零POST、两种POST局部pending到真实settle与Node/API/list/选择/unmount迟到隔离。真apt0且精确dpkg installed只证明包安装，必要依赖/initramfs/hooks可能更新启动材料，未显式换默认或重启。默认启动项切换、系统升级、优化、重启/命令及独立Node IPC仍后继；无应用retry/cache或production mock fallback，索引刷新不代表完整System完成。
 
 ## 原 Worker 证据（2026-09-06）
 
@@ -45,4 +45,4 @@
 - Exact implementation commit：`af4a0b1cfda5ef89dffcd4c10feb9bf43c46a9d9`；唯一 PR：[#1095](https://github.com/wcyws/xui/pull/1095)，目标 `main`，已关联 Worker Issue #1094 与 PM tracking #5；现已合并，merge SHA `a96f911e4d42df0331f0e1a5d91b3b5c6d228037`（本轮 fresh GitHub 核验为 MERGED）。
 - 验证：`npm ci`、`npm run typecheck`、`npm run build`、`node tests/restApiClient.contract.test.mjs`、`node tests/SystemPage.component.test.mjs`、`git diff --check` 与 changed-path allowlist audit 均通过。component test 覆盖 SSR loading/empty/error/success 视图，并记录 SSR 未选择时零 kernel 请求。SSR 不执行 useEffect，不能替代浏览器选择/Refresh 请求次数验证；未选择短路另有源码 guard，单次 encoded GET 有 REST contract 证据。原交付未做真实浏览器事件 smoke，未引入 browser test dependency。本子集遗留项：无。
 
-当前REST、固定apt Task与旧rich Task边界见 [WEB](../WEB.md#api-boundary)，领域目标见 [PM16 README](../README.md)；#2020真实运行与独立验收不借用上方原#1095的SSR证明。
+当前REST、固定apt Task与旧rich Task边界见 [WEB](../WEB.md#api-boundary)，领域目标见 [PM16 README](../README.md)；#2020和[#2022内核包安装](../../PM13/workers/kernel-install.md#pm-独立验收与收口)的真实运行/独立验收不借用上方原#1095的SSR证明。

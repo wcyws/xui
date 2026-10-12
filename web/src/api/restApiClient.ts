@@ -600,6 +600,13 @@ class RestApiClient implements ApiClient {
     return nodes ? ok(nodes) : nodeListInvalidResponse();
   }
 
+  installKernel(nodeId: string, selection: KernelPackage): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/kernel/install`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.kernel.install' && task.node_id === nodeId && task.status === 'queued';
+    }, { name: selection.name, version: selection.version, architecture: selection.architecture }, 202);
+  }
+
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/apt-update`, 'POST', (v): v is TaskRecord => {
       const task = parseTaskRecord(v);
