@@ -112,6 +112,8 @@ PM先只读原SSH22取得：Debian12、systemd `252.39-1~deb12u2`、真实运行
 
 资源广泛授权不扩产品重装/命令平台，也不要求破坏既有状态；仅本题必要fixture、标准inhibitor/延迟服务和原已授权default操作。没有Core时明示仅OS/kernel及完整系统信息和declared持久账本/限制保全，不冒业务ready。已完整读并集成Supervisor已合PR2028精确文档版本 `7e5b3e398c2356799bb19d557d00841cf4dc94e3`（USER_REQUIREMENTS测试VM约定、两条遮蔽密码原文及archive入口），PM实际集成commit `410a5d61aa19018adc9ee192e01c54b79bf1c631`；独立输入v2冻结commit `6f22a7ec`。Worker已收到两次最新安排，须从原链实际fetch/read并集成同文档和本任务v2后回执，未取得前不写已取版。无新增审批/checkpoint或Role。
 
+2026-10-12 已取得并读Supervisor PR2030 merged `a88ec4d0a733279fe2c5a9b1cb2310651387aed1` 的六精确路径及完整新增澄清原文，PM实际集成commit `4e4cd0042e71da6c89b54e5a75bced00783b831f`。正式Node是外部供应商VM，用户VM仅模拟；最终Controller/UI须支持Docker镜像/启动方式及内网/公网访问，也可直接安装Linux物理机/VM。本题材料的“中心本地”只指当前development/test，本能力不交Docker、不宣称容器部署已验；STATUS明示后继缺项。Supervisor上述全局段临时单写已结束，本题仍仅维护reboot影响段，不改部署裁决。Worker须原位实际取版/集成回执后使用，原Task及VM单写者安排保持。
+
 ## Worker 交付
 
 由唯一Worker随实际成果填写固定commit、实际正常binary/source版本、可运行入口、真实启动/命令/新boot/Task/失败证明、检查、保全与准确限制；无成果时不预写成功。
