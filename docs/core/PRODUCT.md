@@ -4,7 +4,7 @@
 
 ## 产品定义
 
-XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节点。
+XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节点的中心管理服务。正式节点通常是外部供应商提供的虚拟机；当前用户提供的 VM 用于模拟节点环境。
 
 - Controller：Web UI、配置 Draft/Template、Xray Compiler、Task、SSH/SFTP、部署和状态查看。
 - Node：`xray`、`xnode-agent`、`xnode` CLI、本地 SQLite、systemd/ACME/apt/DD adapters。
@@ -13,6 +13,8 @@ XUI/XPanel 是部署在 NAS 或 Linux Docker 中的局域网中心管理器，�
 
 ## Controller 运行与交付裁决
 
+- 最终中心服务必须支持 Docker 容器部署，交付可运行的容器镜像及启动方式；启动后，用户可通过部署环境的内网或公网地址访问中心 UI 并控制节点。基础镜像由实现者按实际依赖选择，Alpine 不是指定要求；同时保留中心直接安装在 Linux 物理机或虚拟机上的方式。
+- “中心控制台保持本地”只描述当前开发测试安排，不限制最终部署位置或网络访问范围。中心容器承载原 Controller/API/嵌入式 SPA；节点服务仍在被管理的外部节点运行。用户[部署澄清原文](../archive/2026-10-12_USER_NODE_TEST_VM.md)是本条来源。
 - HTTP 与 HTTPS 独立启用：允许只启用一个或同时启用，但至少启用一个；默认 HTTP `80` 开、HTTPS
   `443` 关。
 - Controller HTTP/API/SPA 可在 polling/telemetry 等非关键后台组件缺失、初始化失败或尚未实现时启动；
