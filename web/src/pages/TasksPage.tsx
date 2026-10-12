@@ -1,8 +1,10 @@
 /** Independent recent-task records page. */
 
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import type { TaskRecord } from '../api';
 import { useTaskRecords } from '../hooks/useApiData';
+import { useTaskEvents } from '../hooks/useTaskEvents';
 import type { AsyncState } from '../hooks/useAsync';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
 
@@ -12,6 +14,7 @@ export interface TasksPageViewProps {
   onSelectTask: (task: TaskRecord) => void;
   onCloseDetails: () => void;
   onRefresh: () => void;
+  details?: React.ReactNode;
 }
 
 function TaskDetails({ task, onClose }: { task: TaskRecord; onClose: () => void }) {
@@ -55,6 +58,7 @@ export function TasksPageView({
   onSelectTask,
   onCloseDetails,
   onRefresh,
+  details,
 }: TasksPageViewProps) {
   return (
     <div className="page">
@@ -114,24 +118,53 @@ export function TasksPageView({
         </table>
       ) : null}
 
-      {selectedTask ? <TaskDetails task={selectedTask} onClose={onCloseDetails} /> : null}
+      {details ?? (selectedTask ? <TaskDetails task={selectedTask} onClose={onCloseDetails} /> : null)}
     </div>
+  );
+}
+
+function LiveTaskDetails({ taskId, onClose }: { taskId: string; onClose: () => void }) {
+  const events = useTaskEvents(taskId);
+  return (
+    <section className="task-live-details" aria-label={`Task events ${taskId}`}>
+      {events.task ? <TaskDetails task={events.task} onClose={onClose} /> :
+        <div className="panel__head"><h2>Task {taskId}</h2><button type="button" className="link-button" onClick={onClose}>Close</button></div>}
+      <div className="task-log-panel">
+        <h2>Persistent task logs</h2>
+        {events.loading ? <Spinner label="Loading task events…" /> : null}
+        {events.error ? <ErrorBlock error={events.error} title="Task events read failed or disconnected" /> : null}
+        {events.error ? <button type="button" className="link-button" onClick={events.reconnect}>Reconnect</button> : null}
+        {!events.loading && !events.error && events.logs.length === 0 ? <EmptyState>No recorded logs on this page.</EmptyState> : null}
+        {events.ended ? <p>Task finished. Subscription closed.</p> : null}
+        {events.page ? <p>This page has reached its log limit.</p> : null}
+        {events.logs.length > 0 ? <ol className="task-logs">
+          {events.logs.map((log) => <li key={log.sequence} data-sequence={log.sequence}>
+            <div className="task-log-meta"><time>{log.created_at}</time><span>#{log.sequence}</span><span>{log.stream}</span><span>{log.source}</span></div>
+            <pre>{log.message}</pre>
+          </li>)}
+        </ol> : null}
+        {events.page ? <button type="button" className="link-button" onClick={events.nextPage}>Next log page</button> : null}
+        {events.page || events.ended ? <button type="button" className="link-button" onClick={events.replay}>Read from start</button> : null}
+        <p><a href={`?task_id=${encodeURIComponent(taskId)}`}>Open this task in a new browser</a></p>
+      </div>
+    </section>
   );
 }
 
 export function TasksPage() {
   const [refreshKey, setRefreshKey] = useState(0);
-  const [selectedTask, setSelectedTask] = useState<TaskRecord | null>(null);
+  const [params, setParams] = useSearchParams();
+  const taskId = params.get('task_id') ?? undefined;
   const tasks = useTaskRecords(refreshKey);
 
   return (
     <TasksPageView
       tasks={tasks}
-      selectedTask={selectedTask}
-      onSelectTask={setSelectedTask}
-      onCloseDetails={() => setSelectedTask(null)}
+      selectedTask={null}
+      onSelectTask={(task) => setParams({ task_id: task.id })}
+      onCloseDetails={() => setParams({})}
+      details={taskId ? <LiveTaskDetails taskId={taskId} onClose={() => setParams({})} /> : null}
       onRefresh={() => {
-        setSelectedTask(null);
         setRefreshKey((current) => current + 1);
       }}
     />

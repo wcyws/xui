@@ -142,7 +142,9 @@ func (err *serverComponentError) Unwrap() error {
 
 func serveNetHTTP(ctx context.Context, handler http.Handler, listener net.Listener) error {
 
-	server := &http.Server{Handler: handler}
+	// Request-scoped streams must stop with the process before Shutdown waits
+	// for them. Producer collection and SSH/DB ownership remain in the caller.
+	server := &http.Server{Handler: handler, BaseContext: func(net.Listener) context.Context { return ctx }}
 	serveErr := make(chan error, 1)
 	serveReady := make(chan struct{}, 1)
 	go func() {

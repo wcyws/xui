@@ -11,7 +11,7 @@ import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, 
  * unsubscribe function without invoking the observer or scheduling work.
  */
 
-import type { ApiClient, TaskObserver } from './ApiClient';
+import type { ApiClient, TaskObserver, TaskRecordObserver } from './ApiClient';
 import { err, type Result } from './errors';
 import type {
   RealityKeyPair,
@@ -35,6 +35,10 @@ const unavailable = <T>(): Promise<Result<T>> =>
   );
 
 class UnavailableApiClient implements ApiClient {
+  watchTaskRecordEvents(_taskId: string, _after: string, observer: TaskRecordObserver): () => void {
+    observer.onError({ phase: 'network', cause: 'unreachable', message: 'Persistent task events are unavailable from this API source.' });
+    return () => undefined;
+  }
   exportAllClients(_input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> { return unavailable(); }
   exportStaticSubscription(_input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailable(); }
   readonly kind = 'unavailable' as const;

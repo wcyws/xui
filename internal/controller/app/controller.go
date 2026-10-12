@@ -202,6 +202,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeHostKeyConfirmer:    domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:           domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
 		TaskReader:              domaintasks.NewTaskReader(taskRepository),
+		TaskLogReader:           taskRepository,
 		TaskListReader:          controllerdashboard.NewRecentTaskReader(taskLister),
 		KernelListReader:        domainsystemops.NewKernelListReader(connectionManager),
 		DashboardSummaryReader:  deps.DashboardSummaryReader,

@@ -40,6 +40,7 @@ type Transport interface {
 	Upload(context.Context, string, string, string) (sshtransport.TransferResult, error)
 }
 type TaskStore interface {
+	tasks.FeedbackRepository
 	List(context.Context, contracttask.TaskFilter) ([]contracttask.Task, error)
 	UpdatePayload(context.Context, string, json.RawMessage, string, int) error
 	UpdateStatus(context.Context, string, contracttask.Status, string, int) (contracttask.Task, error)
@@ -88,12 +89,13 @@ type Service struct {
 	transport   Transport
 	creator     *tasks.TaskCreator
 	store       TaskStore
+	feedback    *tasks.Feedback
 	dispatcher  *tasks.Dispatcher
 	pending     sync.Map
 }
 
 func NewService(compiler FrozenCompiler, revisions RevisionCreator, quotas QuotaReader, eligibility traffic.ClientEligibilityReader, applied AppliedWriter, transport Transport, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {
-	return &Service{compiler: compiler, revisions: revisions, quotas: quotas, eligibility: eligibility, applied: applied, transport: transport, creator: creator, store: store, dispatcher: dispatcher}
+	return &Service{compiler: compiler, revisions: revisions, quotas: quotas, eligibility: eligibility, applied: applied, transport: transport, creator: creator, store: store, feedback: tasks.NewFeedback(store), dispatcher: dispatcher}
 }
 
 // Start retains the standalone Push lifecycle for existing callers.
@@ -122,10 +124,10 @@ func (s *Service) RecoverInterrupted(ctx context.Context) error {
 			return err
 		}
 		result.Outcome, result.Phase, result.ErrorCode = "unknown", "process_interrupted", "deployment.process_interrupted"
-		if err := s.persistResult(ctx, task.ID, result); err != nil {
-			return err
-		}
-		if _, err := s.store.UpdateStatus(ctx, task.ID, contracttask.StatusFailed, "unknown", task.Progress); err != nil {
+		feedbackErr := s.recordPhase(ctx, task.ID, "process_interrupted", "Push classified as interrupted in this process.")
+		resultErr := s.persistResult(ctx, task.ID, result)
+		_, statusErr := s.store.UpdateStatus(ctx, task.ID, contracttask.StatusFailed, "unknown", task.Progress)
+		if err := errors.Join(feedbackErr, resultErr, statusErr); err != nil {
 			return err
 		}
 	}
@@ -182,47 +184,52 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 	}
 	plan := value.(DeploymentPlan)
 	result := PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "failed", Phase: "upload"}
+	feedbackErr := s.recordPhase(ctx, task.ID, "upload", "Push entering upload.")
 	remote, transfer, err := s.UploadDeployment(ctx, plan)
 	result.TransferredBytes = transfer.Bytes
 	if err != nil {
 		result.ErrorCode = "deployment.upload_failed"
-		return errors.Join(err, s.persistResult(ctx, task.ID, result))
+		return errors.Join(err, feedbackErr, s.persistResult(ctx, task.ID, result))
 	}
 	result.Phase = "apply"
+	feedbackErr = errors.Join(feedbackErr, s.recordPhase(ctx, task.ID, "apply", "Push entering apply."))
 	receipt, exit, err := s.ApplyDeployment(ctx, plan, remote)
 	result.SSHExitCode = &exit
 	if err != nil {
 		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "deployment.receipt_unknown"
+		feedbackErr = errors.Join(feedbackErr, s.recordPhase(ctx, task.ID, "observation", "Push observing runtime after an unknown receipt."))
 		result.Observation = s.observeUnknown(ctx, plan)
 		if successfulRuntimeConfirmation(plan, result.Observation) {
 			result.Phase = "finalize"
+			feedbackErr = errors.Join(feedbackErr, s.recordPhase(ctx, task.ID, "finalize", "Push entering finalize after runtime confirmation."))
 			if finalizeErr := s.finalizeRuntimeConfirmation(ctx, plan, result.Observation); finalizeErr != nil {
 				result.ErrorCode = "deployment.finalize_failed"
-				return errors.Join(err, finalizeErr, s.persistResult(ctx, task.ID, result))
+				return errors.Join(err, finalizeErr, feedbackErr, s.persistResult(ctx, task.ID, result))
 			}
 			result.Outcome, result.Phase = "applied", "applied"
 			// Keep the lost-receipt diagnostic, but let the runner record success.
 			// A payload failure still retains both its cause and the original loss.
-			if persistErr := s.persistResult(ctx, task.ID, result); persistErr != nil {
+			if persistErr := errors.Join(feedbackErr, s.persistResult(ctx, task.ID, result)); persistErr != nil {
 				return errors.Join(err, persistErr)
 			}
 			return nil
 		}
-		return errors.Join(err, s.persistResult(ctx, task.ID, result))
+		return errors.Join(err, feedbackErr, s.persistResult(ctx, task.ID, result))
 	}
 	result.Receipt = &receipt
 	if !receipt.OK {
 		result.Phase = receipt.Data.FailurePhase
 		result.ErrorCode = "node.deploy_apply_failed"
-		return errors.Join(errors.New("Node application failed"), s.persistResult(ctx, task.ID, result))
+		return errors.Join(errors.New("Node application failed"), feedbackErr, s.persistResult(ctx, task.ID, result))
 	}
 	result.Phase = "finalize"
+	feedbackErr = errors.Join(feedbackErr, s.recordPhase(ctx, task.ID, "finalize", "Push entering finalize."))
 	if err := s.FinalizeDeployment(ctx, plan, receipt); err != nil {
 		result.ErrorCode = "deployment.finalize_failed"
-		return errors.Join(err, s.persistResult(ctx, task.ID, result))
+		return errors.Join(err, feedbackErr, s.persistResult(ctx, task.ID, result))
 	}
 	result.Outcome, result.Phase = "applied", "applied"
-	return s.persistResult(ctx, task.ID, result)
+	return errors.Join(feedbackErr, s.persistResult(ctx, task.ID, result))
 }
 
 func (s *Service) UploadDeployment(ctx context.Context, plan DeploymentPlan) (string, sshtransport.TransferResult, error) {
@@ -282,7 +289,29 @@ func (s *Service) persistResult(ctx context.Context, taskID string, result PushR
 	if result.Outcome == "applied" {
 		progress = 100
 	}
-	return s.store.UpdatePayload(persistCtx, taskID, encoded, result.Phase, progress)
+	// The original result must be attempted even when feedback has failed.
+	resultErr := s.store.UpdatePayload(persistCtx, taskID, encoded, result.Phase, progress)
+	message := "Push result: failed."
+	switch result.Outcome {
+	case "applied":
+		if resultErr == nil {
+			message = "Push result persisted: applied."
+		} else {
+			message = "Push applied; result persistence failed."
+		}
+	case "unknown":
+		message = "Push result: unknown."
+	}
+	_, logErr := s.feedback.AppendLog(persistCtx, taskID, contracttask.StreamSystem, contracttask.SourceNodePush, message)
+	return errors.Join(resultErr, logErr)
+}
+
+func (s *Service) recordPhase(ctx context.Context, taskID, phase, message string) error {
+	persistCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	phaseErr := s.feedback.SetPhase(persistCtx, taskID, phase, 0)
+	_, logErr := s.feedback.AppendLog(persistCtx, taskID, contracttask.StreamSystem, contracttask.SourceNodePush, message)
+	return errors.Join(phaseErr, logErr)
 }
 
 func (s *Service) observeUnknown(ctx context.Context, plan DeploymentPlan) *SnapshotObservation {

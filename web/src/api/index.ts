@@ -5,6 +5,7 @@
 export type {
   ApiClient,
   TaskObserver,
+  TaskRecordObserver,
 } from './ApiClient';
 export { isOk, isErr } from './ApiClient';
 export type {
@@ -32,6 +33,7 @@ export type {
   OutboundSummary,
   Task,
   TaskRecord,
+  TaskLogRecord,
   TaskKind,
   TaskLogEntry,
   TaskPhase,

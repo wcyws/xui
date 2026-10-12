@@ -193,12 +193,22 @@ func TestTaskRunnerDoesNotRunHandlerWhenRunningUpdateFails(t *testing.T) {
 }
 
 type recordingTaskRunnerRepository struct {
+	logs          []contracttask.TaskLog
 	got           contracttask.Task
 	getErr        error
 	getCalls      int
 	statusUpdates []taskRunnerStatusUpdate
 	updates       []contracttask.Task
 	updateErrors  []error
+}
+
+func (r *recordingTaskRunnerRepository) SetPhase(context.Context, string, string, int) error {
+	return nil
+}
+
+func (r *recordingTaskRunnerRepository) AppendLog(_ context.Context, log contracttask.TaskLog) (int64, error) {
+	r.logs = append(r.logs, log)
+	return int64(len(r.logs)), nil
 }
 
 func (r *recordingTaskRunnerRepository) Get(ctx context.Context, taskID string) (contracttask.Task, error) {

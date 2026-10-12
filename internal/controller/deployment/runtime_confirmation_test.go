@@ -12,6 +12,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
+	"github.com/wcyws/xui/internal/controller/tasks"
 	"github.com/wcyws/xui/internal/node/metrics"
 )
 
@@ -53,6 +54,12 @@ type confirmationStore struct {
 	result PushResult
 }
 
+func (s *confirmationStore) SetPhase(context.Context, string, string, int) error { return nil }
+
+func (s *confirmationStore) AppendLog(context.Context, contracttask.TaskLog) (int64, error) {
+	return 1, nil
+}
+
 func (s *confirmationStore) List(context.Context, contracttask.TaskFilter) ([]contracttask.Task, error) {
 	return nil, nil
 }
@@ -86,7 +93,7 @@ func TestRuntimeConfirmationKeepsFinalizeAndPayloadCauses(t *testing.T) {
 			if tc == "payload" {
 				store.err = dbErr
 			}
-			service := &Service{transport: transport, applied: writer, store: store}
+			service := &Service{transport: transport, applied: writer, store: store, feedback: tasks.NewFeedback(store)}
 			service.pending.Store("task", plan)
 			err := service.HandleTask(context.Background(), contracttask.Task{ID: "task"})
 			if transport.reads != 1 {
@@ -116,7 +123,7 @@ func TestRuntimeConfirmationKeepsFinalizeAndPayloadCauses(t *testing.T) {
 	transport := &confirmationTransport{snapshot: raw, loss: loss}
 	writer := &confirmationWriter{}
 	store := &confirmationStore{}
-	service := &Service{transport: transport, applied: writer, store: store}
+	service := &Service{transport: transport, applied: writer, store: store, feedback: tasks.NewFeedback(store)}
 	service.pending.Store("task", plan)
 	if err := service.HandleTask(context.Background(), contracttask.Task{ID: "task"}); !errors.Is(err, loss) || writer.applied || store.result.Outcome != "unknown" {
 		t.Fatal("mismatched observation confirmed", err)

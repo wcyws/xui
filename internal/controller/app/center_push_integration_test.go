@@ -277,6 +277,15 @@ func TestCenterPushProductionChain(t *testing.T) {
 	})
 	// Request has ended and its connection is closed while the real Node is
 	// still applying. Subsequent edits/policy changes must not alter this input.
+	liveRepository := storetasks.NewRepository(controllerDB, tx)
+	liveTask, err := liveRepository.Get(ctx, first.ID)
+	if err != nil || liveTask.Status != contracttask.StatusRunning || liveTask.Phase != "apply" || liveTask.Progress != 0 {
+		t.Fatalf("live Push feedback: %#v %v", liveTask, err)
+	}
+	liveLogs, err := liveRepository.ListLogs(ctx, first.ID, 0)
+	if err != nil || len(liveLogs) < 3 || liveLogs[0].Source != contracttask.SourceRunner || liveLogs[1].Message != "Push entering upload." || liveLogs[2].Message != "Push entering apply." {
+		t.Fatalf("live Push logs: %#v %v", liveLogs, err)
+	}
 	document.Inbounds[0].Tag = "later-edited-inbound"
 	newEdit := pushSaveHTTP(t, client, base, nodeID, document)
 	if newEdit.LastAppliedRevision != "" || newEdit.Version <= edit.Version {
@@ -290,6 +299,10 @@ func TestCenterPushProductionChain(t *testing.T) {
 	}
 	firstDone := pushWaitTask(t, client, base, first.ID)
 	firstResult := pushDecodeResult(t, firstDone.Payload)
+	finalLogs, err := liveRepository.ListLogs(ctx, first.ID, 0)
+	if err != nil || len(finalLogs) != 6 || finalLogs[3].Message != "Push entering finalize." || finalLogs[4].Message != "Push result persisted: applied." || finalLogs[5].Source != contracttask.SourceRunner {
+		t.Fatalf("final Push logs: %#v %v", finalLogs, err)
+	}
 	if firstDone.Status != "succeeded" || firstResult.Outcome != "applied" || firstResult.Receipt == nil || !firstResult.Receipt.Data.Enforcement.Complete || firstResult.Receipt.Data.Enforcement.CoreBootID == "" {
 		if firstResult.Receipt != nil {
 			for _, stage := range firstResult.Receipt.Data.Apply.Stages {
@@ -844,10 +857,16 @@ type pushSSHServer struct {
 	mu                          sync.Mutex
 	conns                       []net.Conn
 	applies, snapshots, uploads int
+	execs                       []pushSSHExec
 	dropNext                    bool
 	afterApply                  chan struct{}
 	releaseApply                chan struct{}
 	wg                          sync.WaitGroup
+}
+
+type pushSSHExec struct {
+	At      time.Time `json:"at"`
+	Command string    `json:"command"`
 }
 
 func pushStartSSH(t *testing.T, root string) *pushSSHServer {
@@ -933,6 +952,9 @@ func (s *pushSSHServer) session(channel ssh.Channel, requests <-chan *ssh.Reques
 			return
 		}
 		_ = request.Reply(true, nil)
+		s.mu.Lock()
+		s.execs = append(s.execs, pushSSHExec{At: time.Now().UTC(), Command: payload.Command})
+		s.mu.Unlock()
 		var process *exec.Cmd
 		drop := false
 		var afterApply, releaseApply chan struct{}

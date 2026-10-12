@@ -1,5 +1,10 @@
 # PM07 — Controller Deployment & Push Planning
 
+## Task反馈生产接入 #2018
+
+原Push在upload/apply/有限observation/finalize及结果写入处调用共享Feedback，安全system记录与Task阶段持久到同caller库。反馈失败保cause，仍尝试原必要Apply/Finalize/结果，不回滚已应用事实；runner最后写终态。原#1789/#1823整体回包、failed/unknown、有限确认及恢复边界保持。正常Tasks/SSE与真实双Node/新DB-key亲验由 [PM00唯一任务](../PM00/workers/task-feedback.md#pm独立验收)记录；未接远端stdout/stderr，永久ownership不变。
+
+
 当前 #1823 在本次 Push 原有一次 observeUnknown 中消费同次 SSH/CLI 关联的完整 runtime_confirmation；匹配私有 plan 的 Node/revision/Core 类型与版本、boot/时间和安全 limits 后调用原 applied writer，结果保存成功返回 nil，使 runner 为 succeeded/applied。正常 ApplyReceipt 与确认是两种证据，真实失败/partial 不被确认覆盖；DB/payload 错误保 cause。旧 Task 九字段、opaque payload、最新 Draft 和 counter/raw 保持。完整合同及验收进度见 [本次运行确认合同](../PM09/workers/runtime-confirmation.md)。
 
 - 建议波次：Wave 3

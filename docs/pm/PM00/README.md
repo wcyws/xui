@@ -4,7 +4,7 @@
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
-BuildController只装配同DB/transactor的NodeDetailReader；生产polling注入完整writer，原消费者/资源生命周期保持。现迁移最高3007/create_node_observations，保原2001..2014及3006身份；#2011 GET注册时共54路由，#2016新增一路至55。
+BuildController只装配同DB/transactor的NodeDetailReader；生产polling注入完整writer，原消费者/资源生命周期保持。该片迁移3007/create_node_observations保原身份；#2018前向3008/create_task_logs后最高3008。#2011 GET注册时共54路由，#2016新增一路至55，#2018 events为56。
 
 [PM10 #2016](../PM10/workers/client-observation.md)已接通同 caller DB 原 ClientNodeReader/ClientEligibilityService/安全 NodeDetailReader 的薄组合与 `Services.ClientObservationReader`：附属 bodyless `GET /api/v1/clients/{id}/observation` 接 C02-F40，新路由54→55，constructor仅注入不执行业务。原 `/traffic`、Node detail、default polling/共享SSH、DB/migration/Dispatcher与资源生命周期保持；正常生产/嵌入SPA、同key新进程-browser/真读失败恢复、16表及GET零写零SSH的PM本人亲验已通过，原件与限制取任务，永久 PM00 ownership 不变。
 
@@ -157,30 +157,28 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 本次跨域接入由 integrating PM07 [#1789 / PR #1790](https://github.com/wcyws/xui/pull/1790) 完成生产 Push/Task 与 applied 的实现和独立真实链验证，永久平台 owner 仍为 PM00；正式 Worker与最终收口只在 [PM07当前入口](../PM07/README.md#当前状态) 维护，下列 #1456 等记录保留各自证据边界。
 
-领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮唯一任务为 [#1456 C00-F04正式Controller生产轮询组装](https://github.com/wcyws/xui/issues/1456)，冻结执行合同和交付证据见[本任务](workers/c00-f04-production-node-polling.md)。本轮新PM沿唯一分支 `codex/pm00-c00-f04-production-polling` 从 `e9bdb6ddf6d9ef9195feb4f9528ab69d2d0765dc` 启动，原task固定 `6f9fad09222bcb1403f3f5b2d74c4060c4ffa05a`；已实读并集成最新纯STATUS main `9f43b1217ff22a04e7d8d781236d01a828782e7b`。生产constructor、五条产品允许路径与命令级验收在 `2abb96aa6cdddb99c3a82a16b604c78b593c7120` 冻结。旧#1323完成后的暂停仅属于旧轮，不限制本轮已授权#1456。
+领域 tracking：[Issue #17](https://github.com/wcyws/xui/issues/17)。本轮 integrating PM00-2018 负责 [#2018 真实任务进展与持久日志](workers/task-feedback.md)：生产 Task/原 node.push → 同库有序日志 → SSE/replay → 正常 `/tasks`，实现及PM预先独立输入、新DB/key正常生产亲验已通过，真实system日志与未接远端输出边界见唯一任务。唯一产品分支 `codex/pm00-task-feedback-2018`；Worker 配置/实际启动、fixed head、验收和最终 Git/Role 收口取原任务及 Issue。本轮无辅助 agent，原已 accepted 任务与暂停保全保持。
 
-唯一实际执行Worker为 `WORKER-PM00-1456-R2` / thread `01a0d373-95e6-7331-9de7-368c2750ca03`，非空turn `01a0d373-9753-7990-804c-afde8c7f04b8`；已核 `gpt-6-sol/high`、`danger-full-access/never`、`capi`自有环境、App Server原生列表与干净detached `/work/xui/.worktrees/worker-pm00-c00-f04-1456` 启动HEAD `2abb96aa6cdddb99c3a82a16b604c78b593c7120`。Worker已fetch/read并实际集成PM00 README `f795196b5bc6d7d979eb474990dd56c8125321eb` 与 `8b8917673bcdf73e932cb955d905d7ace32b87a0`，两条消息箱指令均handled。Worker仅五条授权产品路径及本task交付 fixed `969403033656584886579bbde246f473313b6baa`；原turn自然completed/error=null，PM按交付66独立验收并accepted。唯一产品 [PR #1459](https://github.com/wcyws/xui/pull/1459) 集成该固定产品与本轮领域文档。
-
-PM在 fixed 产品head真实构建SPA并独立运行正式 `runController` 与 `StartController` 定向测试：命令2项、app6项PASS，0 SKIP；既有可信persisted readiness及`BuildController`再各1项PASS，0 SKIP。命令级两持久Node/加密凭据/host key经隔离Agent与真实CLI/SSH进入同库F11，F05/F07读回正B；第二个默认30秒轮次以后继Node真实SSH exec证明前一Node F04/F11已返回，再核前一Node的B、两向水位及`ReceivedAt`不变，取消后完整下一周期无新exec。HTTP/SPA可服务，同步首次List失败保cause且不阻断；贡献入账不伪造三字段readiness。仅交正式Controller已持久贡献轮询，Agent周期/maps、VPS自动部署、完整F01/F02/F04/latest/history/applied/readiness、资格/限制均未随本片完成。
-
-首个空会话的原 `rpc thread/start` 明确返回thread `01a0d371-364a-7322-882b-28aef03b70d2` / `gpt-6-sol/high` / never/full；原 `rpc turn/start` **直接**向此ID提交1条3064字的非空input和显式同配置，却同步返回 code `-32600`、message `thread not found: 01a0d371-364a-7322-882b-28aef03b70d2`，不是结果不明或`send`失败。定向`thread/read`为`notLoaded`、`turns=[]`，原rollout文件不存在，原`thread/turns/list`报`invalid paginated history lineage: missing source rollout`，`thread/resume`与`thread/archive`均报`no rollout found for thread id`；原工作树未有第二个执行者。确认无原turn后才在同一干净detached树用同任务启动R2，立即取得非空turn并核列表。原消息箱行保留为未materialize异常元数据，工具无法归档无rollout的原ID；不重发原请求、不创建第三会话或把原行计为活动Worker。
+#1456 的生产轮询已由 [PR #1459](https://github.com/wcyws/xui/pull/1459) 交付，真实命令、原 Worker 和初次未 materialize 会话的历史证据见 [原任务](workers/c00-f04-production-node-polling.md)。这不是本轮活动派工。
 
 前项 [Draft 校验生产装配 #1323](https://github.com/wcyws/xui/issues/1323) 已由唯一 [PR #1324](https://github.com/wcyws/xui/pull/1324) 交付，增强 C00-F04/C02-F01 而不增加 Function 计数。产品固定 `b9e211b51a2d7f25d80388f821d0fb6cde0fe1e5`，Worker final `3868bb3cb726089bf4a8c09887fa993619f0597b` 仅多任务文档，产品树一致。21 项 focused app/router 测试通过，见 [验收](https://github.com/wcyws/xui/pull/1324#issuecomment-5732967458) 与 [task](workers/draft-validate-composition.md)。旧文档复查有效证据留在 [复查记录](DOCUMENT_REVIEW_1310.md)。
 
 - **Controller**：配置、持久密钥、HTTP/HTTPS、编译时嵌入SPA与真实命令入口已交付。正式命令现以同一已迁移DB、`BuildController`的Node repository及共享SSH manager组装C22-F01/F02/F03/F04→F11已持久贡献轮询；`StartController`以原child context启动，退出取消/排空后按 [#2003生命周期](../PM02/workers/credential-invalidation.md#唯一结果与行为合同)先解除本Controller凭据失效绑定，再关闭自身SSH manager，DB及注入资源由caller持有。`web/build-production.sh`已验证真实SPA构建；配置/资源边界见[启动合同](workers/controller-runnable-config-startup-contract-640.md)。
 - **SQLite**：唯一Migrator/Transactor、Health和WAL一致性backup已交付。`RunControllerMigrations`显式组合credentials/nodes/clients/tasks/snapshots/drafts/traffic，#1789 的2013/add_node_applied_revision保持；#1817前向2014/add_node_ssh_trust_endpoint保旧key/first_seen_at，legacy endpoint=NULL、confirmed=false、trust_version=1。既有migration身份与旧Draft行applied为空保持。
-- **Task**：Repository Create/Get/UpdateStatus/List及本次安全结果 `UpdatePayload` 已接生产 Push。domain仍为queued/running/success/failed；RunTask读取handler更新后的phase/progress再写终态，失败保handler与持久化cause。Push的unknown用failed状态下的phase/payload表达，不扩公共九字段、日志或重试协议。Retry既有函数保留旧Task并创建新queued Task，未注册HTTP且不自动运行。
-- **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`页面消费通用列表，不把Task混入Dashboard summary。
+- **Task**：Repository Create/Get/UpdateStatus/List及本次安全结果 `UpdatePayload` 已接生产 Push。domain仍为queued/running/success/failed；RunTask读取handler更新后的phase/progress再写终态，失败保handler与持久化cause。Push的unknown用failed状态下的phase/payload表达，不扩公共九字段或重试协议；#2018新增独立TaskLog表、SetPhase和有界AppendLog/ListLogs，runner与原Push写真实安全system记录。Retry既有函数保留旧Task并创建新queued Task，未注册HTTP且不自动运行。
+- **Task HTTP**：详情C02-F56与通用列表C02-F76（必填正整数limit）已接真实持久化链，列表经C28-F04→C06-F09→C01-F34。九字段DTO只将success映射为succeeded，其余状态/payload保持；PM16独立`/tasks`保通用列表，精确GET与bodyless events流按原ID读取当前九字段/独立日志；SSE每批256、每连接1024，显式重连/下一页，不写库/SSH。初读失败走common，开流后安全error；请求随Controller退出取消，不把Task混入Dashboard summary。
 - **Dashboard**：[#1156](https://github.com/wcyws/xui/pull/1156)已将真实NodeRepo.List与persisted Snapshot reader接入命令/HTTP；缺少或不可信快照为unavailable，可信完整集合按实际状态返回ready/not_ready。polling缺失不阻断HTTP，也不单独决定已有快照的可用性；#1456只接生产贡献拉取，不由此生成三字段readiness。
 - **Draft HTTP**：[PATCH #1280](https://github.com/wcyws/xui/pull/1280)、[compile #1286](https://github.com/wcyws/xui/pull/1286)、[GET #1296](https://github.com/wcyws/xui/pull/1296)及[validate #1324](https://github.com/wcyws/xui/pull/1324)均已装配。GET初始化缺行且F08失败保留已提交初始化；PATCH只保存中心；compile读取保存Document并保持Draft/version/applied不变；validate只读保存配置与同事务PM04身份，返回模型报告（配置失败仍为200/data.valid=false/findings，缺Draft404且不创建）。完整接口、独有Reference与固定验证分别留在下方任务；这些历史装配证据不扩大范围。现Draft网页、Client/Binding网页与独立Push/Apply消费分别见PM16 #1797、本包#1801及PM07 #1789。
 
 ## 尚未闭合的主链
 
-- #1789 已接通 `node.push` 的Task创建/注册/进程执行与结果读取；其他Task的生产调度、Retry HTTP、SetPhase、Task日志/events/artifact、取消及相应持久化/HTTP仍为独立规划，不因本次结果删除。
+- #1789 已接通 `node.push` 的Task创建/注册/进程执行与结果读取；本题#2018已交SetPhase/持久Task日志/events及正常Tasks consumer，其他领域专属阶段/远端输出、Retry HTTP/artifact/取消仍为独立规划，不因本次结果删除。
 - Dashboard持久读侧已接通；正式命令现接入#1456已持久贡献轮询，仍独立读取可信三字段快照。完整observation latest与正常只读详情已由#2011接通；持续可信三字段快照写入及history/applied仍由对应provider后继闭合，贡献入账不推导ready。
 - 已有Draft GET/PATCH/validate/compile不重复派遣；#1789 消费保存输入，已接通固定revision/Bundle→真实Apply回包→中心applied。现Draft工作区与本包Client身份/完整Binding网页已消费既有接口；完整协议/身份管理、差异/Revision/Rollback、Profile/Bootstrap来源及unknown的现场运行证据确认仍由对应owner后继完成。保存、上传、接受命令或unknown不等于节点生效。
 
 ## 接口与任务证据
+
+- [真实 Task 进展与持久日志 #2018](workers/task-feedback.md)
 
 以下索引包含本领域所有任务说明。有效函数签名、输入输出、错误、Reference与固定验证保留；旧执行权限和阶段状态不形成第二启动链。原始交付差异可按各任务Issue/PR固定提交追溯。
 

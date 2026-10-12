@@ -109,3 +109,7 @@ PM在唯一产品PR exact head独立检查生产调用/数据流并亲跑上述�
 - Worker完整最终交付消息558，文档5e2c97b4实际集成/读取为4c4a8e08并按消息557回执；原turn自然completed/error=null，PM已登记accepted。原六份交付/验证材料保存在PM assigned `.local/worker-evidence`，PM验收说明 `.local/pm-independent-acceptance.md`。归档精确thread、干净Worker树回收、产品远端/local分支及PM assigned收口事实随合并登记于上述最终包，PM由Supervisor接受后归档，不恢复历史角色。
 
 本轮唯一获准未完成债仍是unknown之后凭现场运行/限制证据确认成功：后继owner PM09（必要PM08）、consumer PM07；当前snapshot只是实际持久观察，不是恢复确认、applied或readiness。
+
+## 后继真实Task反馈 #2018
+
+原历史验收版本保持。当前原Push通过C06-F04/F05在真实upload/apply/有限observation/finalize/结果处写Task阶段与安全system日志；runner写running/handler结果，日志失败保cause但不跳过原必要副作用、Finalize/结果/恢复尝试。Task九字段、安全payload、failed/unknown及原有限运行确认不变；GET/SSE纯读同库，关闭浏览器不取消执行。实现、独立新DB-key/正常embedded SPA/真实Core与同库重开验证见[PM00唯一合同](../../PM00/workers/task-feedback.md#pm独立验收)，不将system日志称作原远端stdout/stderr。

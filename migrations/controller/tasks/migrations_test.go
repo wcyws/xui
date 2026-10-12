@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -15,8 +16,8 @@ import (
 
 func TestDefinitionsCreateTasksMigration(t *testing.T) {
 	first := taskmigrations.Definitions()
-	if len(first) != 1 || first[0].Version != 2006 || first[0].Name != "create_tasks" || first[0].Up == nil {
-		t.Fatalf("Definitions() = %#v, want one 2006/create_tasks/up migration", first)
+	if len(first) != 2 || first[0].Version != 2006 || first[0].Name != "create_tasks" || first[0].Up == nil || first[1].Version != 3008 || first[1].Name != "create_task_logs" || first[1].Up == nil {
+		t.Fatalf("Definitions() = %#v, want original 2006 and forward 3008", first)
 	}
 	first[0].Version = 99
 	first[0].Name = "mutated"
@@ -34,7 +35,7 @@ func TestTaskMigrationCreatesSchemaAndIsIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 1 || report.Applied[0].Version != 2006 || report.Applied[0].Name != "create_tasks" || report.CurrentVersion != 2006 {
+	if len(report.Applied) != 2 || report.Applied[0].Version != 2006 || report.Applied[0].Name != "create_tasks" || report.CurrentVersion != 3008 {
 		t.Fatalf("migration report = %#v", report)
 	}
 
@@ -62,7 +63,7 @@ func TestTaskMigrationCreatesSchemaAndIsIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("idempotent Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != 2006 {
+	if len(report.Applied) != 0 || report.CurrentVersion != 3008 {
 		t.Fatalf("idempotent report = %#v", report)
 	}
 }
@@ -101,4 +102,50 @@ func openMigrationDB(t *testing.T) *sql.DB {
 		t.Fatalf("db.Ping() error = %v", err)
 	}
 	return db
+}
+
+func TestTaskLogsForwardMigrationPreservesExistingTaskAndIdentity(t *testing.T) {
+	db := openMigrationDB(t)
+	defer db.Close()
+	old := taskmigrations.Definitions()[:1]
+	if _, err := storecore.NewMigrator(db, old).Migrate(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`INSERT INTO tasks VALUES(' exact old ','old.kind',NULL,' {"opaque":"原件"} ','running','old-phase',41,'2026-01-01T00:00:00Z','2026-02-01T00:00:00Z')`); err != nil {
+		t.Fatal(err)
+	}
+	read := func(query string) []any {
+		rows, err := db.Query(query)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		columns, _ := rows.Columns()
+		if !rows.Next() {
+			t.Fatal("missing old row")
+		}
+		values := make([]any, len(columns))
+		destinations := make([]any, len(columns))
+		for i := range values {
+			destinations[i] = &values[i]
+		}
+		if err := rows.Scan(destinations...); err != nil {
+			t.Fatal(err)
+		}
+		return values
+	}
+	beforeTask := read(`SELECT * FROM tasks`)
+	beforeIdentity := read(`SELECT * FROM schema_migrations WHERE version=2006`)
+	beforeSQL := read(`SELECT sql FROM sqlite_master WHERE name='tasks'`)
+	report, err := storecore.NewMigrator(db, taskmigrations.Definitions()).Migrate(context.Background())
+	if err != nil || len(report.Applied) != 1 || report.CurrentVersion != 3008 {
+		t.Fatal(report, err)
+	}
+	if !reflect.DeepEqual(beforeTask, read(`SELECT * FROM tasks`)) || !reflect.DeepEqual(beforeIdentity, read(`SELECT * FROM schema_migrations WHERE version=2006`)) || !reflect.DeepEqual(beforeSQL, read(`SELECT sql FROM sqlite_master WHERE name='tasks'`)) {
+		t.Fatal("forward migration rewrote original data, SQL or metadata")
+	}
+	var logs int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM task_logs`).Scan(&logs); err != nil || logs != 0 {
+		t.Fatal("historical logs backfilled", logs, err)
+	}
 }

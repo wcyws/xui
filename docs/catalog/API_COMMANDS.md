@@ -261,6 +261,22 @@ Push的opaque `payload`保存安全领域结果：`revision_id/outcome/phase/tra
 
 本次 Push 的真实整体成功回包，或丢回执后原一次 snapshot 中符合 #1823 完整门槛的当前运行确认，才能调用原 writer 写该标识。上传、exit0、单阶段、恢复、旧 confirmed 行及原五段观察均不充分。不扫描历史 unknown、不自动重放。完整门槛与证据见 [当前 task](../pm/PM09/workers/runtime-confirmation.md)。
 
+### C02-F57 Task 真实事件与持久日志 #2018
+
+正常 Controller 已接 bodyless `GET /api/v1/tasks/{id}/events`，同 TaskRepository 读取九字段当前 Task 和独立日志。`after`可省略为0；提供时为唯一非空十进制非负int64，`Last-Event-ID`提供时优先且同样校验，非法query不因header存在被忽略。初次Task/日志读取成功才打开 `200 text/event-stream`、`Cache-Control: no-store`；bad cursor400、missing404、依赖503、真实查询500沿common envelope及request_id，失败无data。
+
+| event | data / id | 含义 |
+|---|---|---|
+| `task` | 原九字段DTO，无id | 初次及当前字段变化；success只映射succeeded，不推进日志cursor |
+| `log` | 六字段 `task_id,sequence,stream,source,message,created_at`，id为sequence十进制 | Task内有序且严格大于after；sequence为JSON int64，Web保精确十进制string |
+| `page` | `{after,more:true}`，无id | 本连接已送1024条日志并关闭，可显式按after接下一页 |
+| `end` | `{after}`，无id | 当前Task终态且已读日志排空，订阅结束 |
+| `error` | `{code:"TASK_EVENTS_READ_FAILED",message:安全固定文案}`，无id | 开流后真实查询失败，保最后已知业务状态、关闭并由用户显式重连 |
+
+每次最多256条、500ms短查询，不持事务等待；满批先继续排空，连接1024上限可在刚好终页时先回page，下一页读取后end。HTTP/浏览器断开只取消读侧，进程退出取消SSE后沿原Dispatcher/SSH/DB顺序收完。GET不写Task/日志、不SSH/Apply或重放副作用。
+
+TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不补造历史；单条message≤4096 UTF-8 bytes，Feedback输入≤65536并分块，source为task.runner/node.push。生产只接真实runner与Push安全system阶段/结果，不接远端stdout/stderr或完整配置/凭据/任意错误。正常 `/tasks` 保最近20列表，精确URL `?task_id=...`详情初读后订阅；显式Reconnect保cursor/记录、Next释放旧页、Read from start归零，同DB/key新Controller/browser保原记录。旧rich listTasks/getTask/watchTask仍unavailable。完整合同、生产材料与PM独立验收见[唯一任务](../pm/PM00/workers/task-feedback.md#pm独立验收)。
+
 ### Node 最近完整观察 GET 与生产采集 #2011
 
 `GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
