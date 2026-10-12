@@ -91,12 +91,12 @@
 
 ## 当前领域合同
 
-- 内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；本题 [#2020 apt 索引刷新](workers/apt-update.md) 在原 Task/共享 SSH RunStream 上新增固定显式操作，完整输入、实时输出、退出/unknown及同库回看合同见该任务。安装、升级、重启等其余 Task/IPC 链仍分别实现；用户操作目标明确，断连不自动重复执行。
+- 内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；已交 [#2020 apt 索引刷新](workers/apt-update.md) 复用原 Task/共享 SSH RunStream。本轮 [#2022 具体内核包安装](workers/kernel-install.md) 冻结完整三字段选择、显式确认、原 POST/202、真实 apt/dpkg 安装事实与同库回看；仍在实现，不能以冻结合同冒充生产能力。用户操作目标明确，断连不自动重复执行；默认启动项、重启、整机升级及独立 Node IPC 不在本轮。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；[#2020](workers/apt-update.md) 由 integrating `PM13-2020` 实现集成并完成本人独立亲验，直属 `SUPERVISOR`。唯一正式 `WORKER-PM13-2020` 已交付并自然完成；真实创建、取版、验收和最终 Git/Role 回执取原 Issue 与 [PR #2021](https://github.com/wcyws/xui/pull/2021)，不复用 accepted Role。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前 integrating `PM13-2022` 直属稳定 `SUPERVISOR`，唯一任务 [#2022](workers/kernel-install.md)，唯一未收口正式 Worker 标识 `WORKER-PM13-2022`，创建/取版/验收回执取原 Issue 与本题材料。旧 [#2020](workers/apt-update.md) 已由 `PM13-2020` 独立亲验；`WORKER-PM13-2020` 的原交付/自然完成、[PR #2021](https://github.com/wcyws/xui/pull/2021) 及收尾缺失事实保持，不复用 accepted Role。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
