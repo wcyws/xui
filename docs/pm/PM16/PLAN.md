@@ -1,5 +1,10 @@
 # PM16 当前 Web 接入计划
 
+## Task 当前已接与后继边界 #2018
+
+正常 `/tasks` 保持最近20条列表，打开精确Task ID后读取九字段当前记录并订阅同库持久日志；支持保存URL、显式重连/分页回放和同DB/key新Controller、新browser回看。真实runner与node.push在执行点写安全system记录，阶段/原始进度来自Task，不从payload推造历史。读失败保最后已知状态，关闭详情不取消后台；旧无日志记录如实为空，旧queued/running仍按原域failed/unknown分类、不自动重放。远端stdout/stderr、旧rich Task/history、Retry/Cancel/artifacts仍未接入本能力。 由integrating PM00在同一PR集成交付；独立亲验与真实剩余边界取 [唯一任务](../PM00/workers/task-feedback.md#pm独立验收)。
+
+
 当前 [#2016 Clients B 观察](../PM10/workers/client-observation.md)由 integrating PM10 实现并完成本人独立产品亲验：在实际 Client 下独立只读中心当前 B 与每个当前 Binding 节点最近持久观察 B，分列四类时间、已知相同/不同/未知，保原身份/Binding/B/账本/reset/导出。初次/显式刷新，无poll/sync，历史相同不确认当前执行；正常嵌入SPA/同key新进程-browser/真实失败恢复/16表读零写零SSH亲验已通过，原始材料与边界见该任务，永久PM16 ownership保持。
 
 #2011 最近完整观察/正常只读详情已由 integrating PM09-2011 交付，完整合同与亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。正常Nodes明确详情、关闭、重读只取同DB已保存观察；原管理/Clone/A/Task保持。history/可信readiness与当前同步执行保证仍独立，不据旧观察宣称当前在线或限制已执行。新增node_observations纳入原DeleteUnused同tx保护，以下#2009八表与15非空表证明保留其原交付时点。

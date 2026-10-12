@@ -65,7 +65,7 @@ Reviewer复核产品主链：
 3. 中心保存配置并 Push，节点原子应用单套运行配置；
 4. Controller 离线时 Node 继续服务并执行本地节点限制及最近下发的用户限制；恢复后补账、汇总跨节点用户用量并同步限制，接受可能超额；证书按已下发策略自治；
 5. Relay、Template、Export、System、DD/Restore；
-6. UI 能看到最终 JSON、Diff、Task 阶段、日志和状态。
+6. UI 能看到最终 JSON、Diff、Task 阶段、日志和状态。#2018已闭合生产runner/原node.push→同SQLite有序安全system日志→SSE/replay→正常/tasks精确ID消费与同库重开；PM独立正常生产、真实Core成败、读错恢复与读取零写零SSH见[唯一合同](../pm/PM00/workers/task-feedback.md#pm独立验收)。远端stdout/stderr与旧rich历史不纳入本片完成。
 
 这是一轮全局复核，不扩张为独立治理工程。
 

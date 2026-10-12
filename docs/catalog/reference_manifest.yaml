@@ -244,6 +244,18 @@ repositories:
     backend_files: [src/modules/config-profiles/config-profile.service.ts, src/modules/users/queries/get-prepared-config-with-users/get-prepared-config-with-users.handler.ts]
     adopted: configuration separate from identities; runtime assembly reads current managed users
     rejected: mutable profile as immutable revision history, automatic deployment, template healing and commercial topology
+  task_feedback_2018_evidence:
+    document: docs/pm/PM00/workers/task-feedback.md
+    backend_repository: remnawave/backend
+    backend_commit: b22970cc88481a7e278b5767721672a18f8b2ada
+    backend_files: [src/queue/_nodes/processors/start-node.processor.ts]
+    adopted: report real execution phases and results at producer points
+    rejected: BullMQ, Redis, cache, automatic retries and Node callback topology
+    official_references:
+    - https://www.sqlite.org/lang_transaction.html
+    - https://html.spec.whatwg.org/multipage/server-sent-events.html
+    - https://react.dev/reference/react/useEffect
+    go_source: /usr/local/go/src/net/http/responsecontroller.go and server.go
 - id: x-panel
   repository: xeefei/X-Panel
   local_path: reference_projects/xeefei__X-Panel

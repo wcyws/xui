@@ -115,3 +115,16 @@ Supervisor指令 `sup2018-web-doc-1203` 补充PM单写 `docs/pm/PM16/WEB.md`：�
 ## PM恢复与测试适配授权（2026-10-12）
 
 Supervisor `sup2018-resume-natural-finish-20261012` 据用户明确授权恢复本题至自然完成；已解除本人旧native中断暂停并进入原Worker交付审读/独立验收。补充准确路径 `web/tests/TasksPage.component.test.mjs`，仅适配本题Router/Task接口并保原列表、九字段、opaque payload及错误恢复覆盖；`cmd/xpanel-controller/production_polling_integration_test.go`在原PM授权内，仅将迁移末版本断言/文案3007更新3008。PM已整合Worker随交最小补丁，未扩其他目录或Worker任务。原手动交接边界保持：当前#2018完整收口后自然返回，由Supervisor准备手动交接，不自动继任或新增独立目标。
+
+## PM独立验收
+
+2026-10-12，PM本人读固定Worker diff/provider/完整随交入口，产品整合837713c4/9916e7c9/ec9711b8，608246cb仅两处获准旧测试及授权记录。预先b22fdf3冻结oracle与PM原input使用新DB/key亲跑正常生产：节点feedback-pm-orchid-a/cobalt-b、client feedback-pm-heron；正常binary SHA256 `4c44ee7b76ab7713557e1cb5b578f270615e54a0c67e0d3b708b3cf9a7da5b32`。Worker脚本result.source_commit是fixture源dfc8e81，PM所有生产改动文件与其相同，不能混写binary归因。
+
+- A真实Task `d7f5f9f8a7c5d39fa391129b3e63974b`在SSH/CLI/UDS/Agent/官方Core等待时，正常browser显示running/apply/raw0及持久1..3；关闭详情/browser后后台仍一次执行，succeeded/applied100及1..6。B `86abc4ca983b6dd11f795ebc058abeee`实际Core启动失败，failed/install0，原失败/恢复payload保留，无假applied；两Node/revision隔离。
+- SQL完整六字段对照HTTP after/Last-Event-ID严格后缀；旧无日志为空、404/400，1030显式service边界fixture的256批/1024页与下一页6条、browser从头读取通过。真实AFTER INSERT ABORT返回0，恢复1031；真实查询失败初读500/开流error/页面保laststate、原表恢复后显式Reconnect通过。
+- 同DB/key新Controller pid与新browser保原ID/sequence/message/time；打开SSE时SIGTERM正常退出，旧queued/running按process_interrupted failed/unknown分类，不重放。完整producer schema/行列/BLOB对照只node_drafts/node_revisions/tasks/task_logs变化，只A.applied推进；独立GET/关闭/重连窗口全库值及SSH exec数组完全相同。默认polling未关，启动/重开采集分列。
+- 正常build/TS、七相关Go包、三个REST/组件命令通过；首轮cmd测试在build暂存完成前报embedded index missing，原失败保留，完成build后原cmd全部测试（无overlay）65.507s通过。PM独立raw audit脚本再次核SQL/SSE/完整快照/来源与资源，未以Worker PASS代验收。
+
+实际命令、原件、binary归因与测试限制保存在PM `.local/task-feedback/pm-acceptance.md`、`pm-run1/`、`pm-audit.py`；Worker归档173项（manifest列172文件+manifest）sha256 `9acd50ce988b408a22cd272a07017fd3362ea072d94f754f78d56f211790b1fa`，已逐项校验。生产只真实安全system记录，远端stdout/stderr和旧rich接口仍未接；systemctl/busctl隔离不称宿主systemd/Bootstrap。未变原Apply/协议矩阵按原证据复用。
+
+同PR文档按真实字段更新，catalog实际17ID/99字段，F02仅caller窄改，六新增边两端及旧DecodeJSON边移除一致，owner/points及其它字段保持；C01-F27未改。产品验收通过，最终merge、Issue关闭、Worker close/archive、Git与材料稳定保全入口取原Issue2018及消息箱，不在本提交预写成功。

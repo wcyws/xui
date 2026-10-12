@@ -3,7 +3,7 @@
 React + TypeScript + Vite engineering shell for XUI web with an API-client
 boundary. Production uses the same-origin REST provider for Dashboard summary,
 persisted Nodes, available kernels, ordinary TaskRecord lists, saved-config Push,
-exact TaskRecord reads, the typed Draft editing/validation/compile workspace,
+exact TaskRecord reads and bounded persistent Task events on `/tasks`, the typed Draft editing/validation/compile workspace,
 the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw/Base64 preview/download with whole-file import independently verified under #1982. Other client
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
@@ -70,7 +70,8 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `listAvailableKernels(nodeID)` / System | `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/system/kernels` | Ordered `name/version/architecture` rows |
 | `listTaskRecords` / independent Tasks | `GET /api/v1/tasks?limit=20` | Nine-field `TaskRecord[]`; opaque kind/payload, no rich Task conversion |
 | `pushNodeConfig(nodeID)` / Deployments | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`, JSON `{}` only | HTTP 202 complete queued `TaskRecord`; retain `data.id` |
-| `getTaskRecord(taskID)` / Deployments and Nodes manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
+| `getTaskRecord(taskID)` / Tasks exact-ID details, Deployments and Nodes manual Refresh | `GET /api/v1/tasks/{encodeURIComponent(taskID)}` | HTTP 200 exact nine-field `TaskRecord` |
+| `watchTaskRecordEvents(taskID, after, observer)` / Tasks details | Bodyless `GET /api/v1/tasks/{encoded ID}/events?after={cursor}`; nonzero cursor also in `Last-Event-ID` | Unsubscribe function; observer receives nine-field Task, six-field TaskLog (sequence as lossless decimal string), page/end or read error |
 | `listClients()` / Clients initial/explicit Refresh/create-success read | Bodyless `GET /api/v1/clients`, no query | Complete eight-field GlobalClient array, ID ascending, empty `[]`; identification rows show only ID/name/email |
 | `createClient(input)` / Clients explicit Create | `POST /api/v1/clients`, six explicit identity fields | Eight-field persisted GlobalClient; existing decoder rules retained |
 | `getClientObservation(clientId)` / independent Clients B observation (#2016) | Bodyless `GET /api/v1/clients/{encodeURIComponent(exactID)}/observation`, `no-store`; initial/explicit Refresh only | Exact client_id, center_b(value/unknown_reason/read_at), current Binding nodes including disabled (node_id/node_alias/binding_enabled/value/unknown_reason/observed_at/received_at/read_at/comparison). Nullable B/expiry and original UTC nanoseconds remain; same/different compares historical values, unknown stays unknown; common code/request_id failures |
@@ -91,11 +92,11 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `compileDraft(nodeID)` / Xray explicit Compile preview | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/compile`, JSON `{}` | All twelve backend fields, including final JSON object/maps/validation/trace |
 | `diffDraft(nodeID)` / Xray explicit Compare saved | Bodyless `GET /api/v1/nodes/{encodeURIComponent(nodeID)}/draft/diff` | `DraftDiff`: current/applied provenance, business and final JSON add/remove/replace; compared/changed or no_applied_revision/null; real failures preserved |
 
-Each invocation performs one fetch. GETs are bodyless; only the independent
-Tasks list adds the fixed query above. System requests kernels only after explicit
+Each single-request invocation performs one fetch. GETs are bodyless; the independent
+Tasks list uses its fixed limit and Task events use the cursor query above. System requests kernels only after explicit
 Node selection or manual Refresh. Clients read the list initially and after a successful create, identity save or deletion; list Refresh, row selection, create, exact-ID read, confirmed identity deletion and complete Binding save/reload are explicit actions. Deployments Push and exact Task Refresh are
 explicit user actions. Xray Save, Reload saved Draft, Validate, and Compile preview
-are explicit actions; validate/compile consume centrally saved data. There is no application retry, polling, replay or mock fallback.
+are explicit actions; validate/compile consume centrally saved data. The single-request operations add no application retry, polling or mock fallback. Tasks details first read the exact ID, then open one SSE subscription; the server reads current Task/logs every 500ms, and the UI provides explicit reconnect, next-page and read-from-start actions. These reads never replay business execution.
 The REST client still delegates `getNode`, `getXrayConfig`, and rich
 `listTasks/getTask/watchTask` to `unavailableApiClient`; backend route existence
 alone does not mean its UI consumer is connected. The mock client is available
@@ -106,7 +107,7 @@ Contract:
 
 - Policy quotas retain lossless int64; expiry retains RFC3339 nanoseconds and absent/null semantics. B enabled requires an explicit choice. HTTP200 means central save; Node saved, applicability and execution are separate. Reload reads central facts only and clears the old execution receipt. An empty target list never means all nodes executed. Exact contract and embedded-SPA proof: [#1811 task](../PM10/workers/explicit-policy-entry.md).
 
-- Every method returns a `Result<T>` — `{ ok: true, value }` or
+- Every single-request method returns a `Result<T>` — `{ ok: true, value }` or
   `{ ok: false, error }` where `error` is a structured `ApiError` with
   `phase` + `cause` + `message`. The boundary never swallows errors and never
   throws for expected failures.
@@ -125,10 +126,8 @@ Contract:
 - The independent Push area remains usable alongside the original rich history's
   production unavailable error. Explicit mock injection preserves old rich
   history; its new Push/exact-record methods return structured unavailable.
-- The `watchTask` interface returns an unsubscribe function. Phase/log streaming
-  exists only in the explicitly injected mock provider; production delegates it
-  to `unavailableApiClient`. Ordinary TaskRecord REST is connected, but rich Task
-  reads and production streaming are not.
+- `watchTaskRecordEvents` returns an unsubscribe function and reports reads through its observer. Normal Tasks details keep the original nine fields and opaque payload, display persistent logs as text, isolate Task/API changes and retain last known state on a read error. Each page holds at most1024 logs; next-page retains the sequence, read-from-start resets it, and reconnect retains existing records/cursor. Closing details/browser stops only reads. Same DB/key in a new Controller/browser retains records; old tasks without logs remain empty. Production logs currently contain fixed safe `system` records from `task.runner` and `node.push`, not remote stdout/stderr. See the [Task feedback contract and independent production evidence](../PM00/workers/task-feedback.md#pm独立验收).
+- The older rich `watchTask` interface also returns an unsubscribe function. Its phase/log stream exists only in the explicitly injected mock provider; production rich `listTasks/getTask/watchTask` remain delegated to `unavailableApiClient`.
 
 Client identity editing keeps per-selected-Client drafts for the page lifetime. Successful save updates the returned target and list without clearing independent Node/Binding/B inputs; failures keep editing and backend code/request_id. A lost or untrusted response leaves the save result unchecked and does not retry. Target/API/unmount changes isolate late results. The saved scope includes disabled bindings and says only this workspace did not Push this save; reopening loads central state with application unchecked. Existing Compile and Deployments navigation remains explicit. Stable ClientID/stat/created_at and Binding/A/B/history are preserved. Exact new PATCH and production proof: [PM04 #1833](../PM04/workers/client-identity-update.md#pm独立验收与交付).
 
@@ -610,13 +609,13 @@ The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applie
 
 ## Tech debt (milestone scope)
 
-- Rich Task/stream, Node detail and the original rich Xray snapshot client reads remain unavailable.
+- Old rich Task/history/`watchTask` and remote stdout/stderr remain unavailable; normal TaskRecord events and persistent safe system logs are connected under #2018. Node detail and the original rich Xray snapshot client reads remain unavailable.
 - The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System kernel install/update, upgrade, optimization, reboot/command actions remain product goals. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Single unreferenced credential deletion is connected and independently verified under #2007 above, including the original reference/SQL failures and same-key new Controller/browser safe controls. Full CRUD remains a successor.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push
   and exact Task results; its original rich history provider is still unavailable.
-  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Revision/Rollback and rich logs/stream remain product goals;
+  Full protocol forms, Client identity update/delete/partial relationship management, B quota/expiry/contributions/synchronization, Revision/Rollback and old rich history/remote stdout-stderr remain product goals;
   the separate Xray workspace connects typed JSON editing/save/read/validation/compile and saved-to-applied comparison.
 
 See [PM16 current](README.md),
