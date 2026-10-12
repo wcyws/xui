@@ -221,6 +221,10 @@ class MockApiClient implements ApiClient {
     return unavailableApiClient.runAptUpdate(nodeId);
   }
 
+  rebootNode(nodeId: string): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.rebootNode(nodeId);
+  }
+
   async listAvailableKernels(_nodeId: string): Promise<Result<KernelPackage[]>> {
     await delay(READ_LATENCY_MS);
     return ok(clone(mockAvailableKernels));

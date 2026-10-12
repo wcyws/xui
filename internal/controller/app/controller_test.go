@@ -541,6 +541,7 @@ func assertBuildControllerServices(t *testing.T, controller *Controller, deps De
 		controller.Services.KernelListReader == nil ||
 		controller.Services.KernelDefaultReader == nil ||
 		controller.Services.KernelDefaultSetter == nil ||
+		controller.Services.NodeRebooter == nil ||
 		controller.Services.DraftDiffer == nil || controller.Services.RevisionLister == nil || controller.Services.DraftResetter == nil {
 		t.Fatal("Controller.Services has a nil client, credential, Node, Task, or system operations seam")
 	}

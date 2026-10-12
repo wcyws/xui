@@ -257,6 +257,9 @@ func parseServices(output []byte) ([]ServiceInfo, error) {
 		if line == "" {
 			continue
 		}
+		if line == "To show all installed unit files use 'systemctl list-unit-files'." {
+			continue
+		}
 		fields := strings.Fields(line)
 		if len(fields) == 0 {
 			continue

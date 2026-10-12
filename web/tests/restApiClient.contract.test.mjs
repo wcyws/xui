@@ -66,6 +66,30 @@ try {
     };
   };
 
+  {
+    const target = 'node/exact one';
+    const rebootTask = { id: 'original-reboot', node_id: target, kind: 'node.reboot', payload: { exit_code: null, outcome: 'queued' }, status: 'queued', phase: '', progress: 0, created_at: timestamp, updated_at: timestamp };
+    setFetch({ ok: true, request_id: 'reboot-accepted', data: rebootTask }, 202);
+    assert.deepEqual(await restApiClient.rebootNode(target), { ok: true, value: rebootTask });
+    assert.deepEqual(calls, [['/api/v1/nodes/node%2Fexact%20one/system/reboot', { method: 'POST' }]]);
+    for (const bad of [{ ...rebootTask, kind: 'node.push' }, { ...rebootTask, node_id: 'other' }, { ...rebootTask, status: 'succeeded' }, { ...rebootTask, extra: true }, { ...rebootTask, updated_at: '' }]) {
+      setFetch({ ok: true, request_id: 'reboot-invalid', data: bad }, 202);
+      assert.equal((await restApiClient.rebootNode(target)).error.cause, 'invalid_response');
+    }
+    setFetch({ ok: true, request_id: 'reboot-not-202', data: rebootTask }, 200);
+    assert.equal((await restApiClient.rebootNode(target)).error.cause, 'invalid_response');
+    setFetch({ ok: false, request_id: 'reboot-unavailable', error: { code: 'UNAVAILABLE', message: 'actual dispatcher unavailable' } }, 503);
+    assert.equal((await restApiClient.rebootNode(target)).error.requestId, 'reboot-unavailable');
+    setFetch('bad JSON');
+    assert.equal((await restApiClient.rebootNode(target)).error.cause, 'invalid_response');
+    setFetch(null, 200, true);
+    assert.equal((await restApiClient.rebootNode(target)).error.cause, 'unreachable');
+    const { mockApiClient } = await vite.ssrLoadModule('/src/api/mockApiClient.ts');
+    const { unavailableApiClient } = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+    assert.equal((await mockApiClient.rebootNode(target)).ok, false);
+    assert.equal((await unavailableApiClient.rebootNode(target)).ok, false);
+  }
+
   const assertOneBodylessGet = () => {
     assert.equal(calls.length, 1);
     assert.equal(calls[0][0], '/api/v1/nodes');
