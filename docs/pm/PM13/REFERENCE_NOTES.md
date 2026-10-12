@@ -20,3 +20,13 @@
 - 官方 [bookworm Packages](https://deb.debian.org/debian/dists/bookworm/main/binary-amd64/Packages.xz)、[trixie Packages](https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz) 及实际signed image `.deb`：bookworm `linux-image-6.1.0-50-cloud-amd64`/`6.1.176-1`，trixie `linux-image-6.12.107+deb13-cloud-amd64`/`6.12.107-1`，均amd64。按官方索引hash核包，直接读image postinst、linux-base 4.12.1~deb12u1/4.12.1 的linux-run-hooks与initramfs-tools 0.142+deb12u3/0.148.4 maintainer：生成initramfs、标准hooks可能更新启动菜单，不能宣称boot文件不变。采用标准发行版流程，未显式切换默认项/重启；[Kernel Handbook hooks](https://kernel-team.pages.debian.net/kernel-handbook/ch-update-hooks.html) 说明同一边界，目标具体行为以两个发行版真实包为准，不把较新手册包拆分套到Debian12/13。
 
 实际源文件、完整URL/版本/hash在本题 PM `.local/kernel-install/pm/references/`；唯一完整合同和派工前独立目标见 [kernel-install](workers/kernel-install.md)。只读原#2020参考，不修改/执行旧稳定运行材料；本题新原件和真实验收随Issue/PR保全，不复制Debian代码进产品。
+
+## #2024 已安装内核的 GRUB 默认项
+
+问题：已安装包必须关联当前真实有效菜单，准确固定持久默认并保其它启动安排；setter退出0不足确认，设置不等于已运行目标内核。
+
+- 官方 bookworm grub2 `2.06-13+deb12u2` 的 [grub-set-default.in](https://sources.debian.org/data/main/g/grub2/2.06-13+deb12u2/util/grub-set-default.in)、`00_header.in`、`10_linux.in`、`grub-mkconfig.in`，只读 Supervisor 固定原件；PM补读相关完整脚本。trixie `2.12-9+deb13u2` 补取 [00_header](https://sources.debian.org/data/main/g/grub2/2.12-9+deb13u2/util/grub.d/00_header.in)、[10_linux](https://sources.debian.org/data/main/g/grub2/2.12-9+deb13u2/util/grub.d/10_linux.in)、[mkconfig](https://sources.debian.org/data/main/g/grub2/2.12-9+deb13u2/util/grub-mkconfig.in)、mkconfig_lib，实际对比差异并读默认/菜单/生成关键段；set-default已核与bookworm同字节，不声称两源码树全通读。set-default清prev/next且最后exit0；00_header优先next、默认分支可saved、prev另恢复saved；采用保完整env的准确fixed ID drop-in与标准生成/回读，不用该setter清无关安排或仅写env冒成功。
+- 两版本 [grub-core/normal/menu.c](https://sources.debian.org/data/main/g/grub2/2.12-9+deb13u2/grub-core/normal/menu.c) 的 `get_entry_number`、`menuentry_eq`、`grub_menu_execute_entry`：numeric/title/ID、submenu path与转义是实际菜单选择机制；10_linux的simple ID不含release、版本normal/recovery ID包含release及设备ID。采用当前实际normal full ID/对应image/dpkg三字段和单独当前默认/once/recovery观察；拒绝available包、uname、包版本或拼接未读到的菜单作为同一事实，不造通用GRUB解释器。
+- Debian官方两个 grub2-common `.deb` 内 `/usr/sbin/update-grub` 均为 `exec grub-mkconfig -o /boot/grub/grub.cfg`；mkconfig source主配置及排序drop-ins、执行实际生成器并做script-check后写文件。采用末位具名产品default drop-in、真实预览/生成和实际config/menu/env回读，冲突/支持外真实原因不可提交；不自动安装bootloader/改固件/重启/repair。官方两个真实installed内核、多entry标准菜单与隔离真实文件系统证明见[唯一合同](workers/kernel-default.md)。
+
+实际来源/版本/bytes/SHA256在只读 `/work/xui/.local/supervisor-kernel-default-20261012/references/manifest.json` 和本题 PM `.local/kernel-default/references/manifest.json`，官方包及PM派工前独立image oracle在 `.local/kernel-default/pm/references/`。只读复用#2020/#2022参考与已验入口，不执行其旧root/DB/key、不复制外部源码进产品。采用/拒绝边界与支持条件只取唯一任务冻结；最终实际源码/材料仍由PM独立核验。
