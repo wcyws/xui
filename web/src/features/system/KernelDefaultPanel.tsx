@@ -46,6 +46,9 @@ export function KernelDefaultPanel({ node, state, control }: {
         {control.confirming ? <div role="dialog" aria-label="确认默认内核">
           <p>目标节点：{node.id} · {node.host}:{node.sshPort}</p>
           <p className="mono">{control.selection.title}<br />{control.selection.entry_id}<br />{control.selection.package.name} · {control.selection.package.version} · {control.selection.package.architecture} · image {control.selection.release}</p>
+          <p className="mono" data-default-observation="current">当前持久默认：{data.default ? <>{data.default.title} · image {data.default.release}<br />来源：{data.default.mode}（{data.default.mode === 'saved' ? 'saved_entry 记忆默认' : '固定默认'}）<br />selector: {data.default.selector} · ID: {data.default.entry_id}</> : '未解析'}</p>
+          <p className="mono" data-default-observation="next">next_entry：{data.next_entry ? <>{data.next_entry.title} · image {data.next_entry.release}<br />selector: {data.next_entry.selector} · ID: {data.next_entry.entry_id}。仍优先覆盖一次。</> : '无；按持久默认项。'}</p>
+          <p className="mono" data-default-observation="prev">prev_saved_entry：{data.prev_saved_entry ?? '无'}。保留原恢复安排。</p>
           <p>将写入固定 ID 默认配置，先检查标准 GRUB 预览，再执行 update-grub 并读取有效配置。菜单或输入已变化时拒绝此确认；失败可能留下部分配置，需先检查原任务并 Refresh。</p>
           <p>不重启节点，也不切换当前运行内核。next_entry 仍优先一次；prev_saved_entry 与 saved_entry、GRUB_SAVEDEFAULT 和其它菜单保留。固定默认覆盖 saved 记忆模式。</p>
           <button type="button" disabled={control.pending} onClick={control.onCancel}>取消</button>

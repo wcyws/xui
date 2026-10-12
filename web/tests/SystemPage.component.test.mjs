@@ -187,7 +187,19 @@ try {
   assert.deepEqual(reads,[node.id]);
   const chooseDefault=()=>renderer.root.findAllByType('button').filter(b=>['选择默认项','已选择默认项'].includes(b.children.join('')))[1].props.onClick();
   const reviewDefault=async()=>{await act(async()=>chooseDefault());await act(async()=>button('核对默认启动影响').props.onClick())};
-  await reviewDefault();assert.match(JSON.stringify(renderer.toJSON()),/next_entry.*prev_saved_entry.*saved_entry/);
+  const dialogText=element=>element.children.map(child=>typeof child==='string'?child:dialogText(child)).join('');
+  const assertDefaultDialog=state=>{
+    const dialog=renderer.root.findByProps({role:'dialog','aria-label':'确认默认内核'});
+    const currentText=dialogText(dialog.findByProps({'data-default-observation':'current'}));
+    assert.ok(currentText.includes(state.default.title));assert.ok(currentText.includes('image '+state.default.release));
+    assert.ok(currentText.includes('来源：'+state.default.mode+'（'+(state.default.mode==='saved'?'saved_entry 记忆默认':'固定默认')+'）'));
+    assert.ok(currentText.includes('selector: '+state.default.selector));assert.ok(currentText.includes('ID: '+state.default.entry_id));
+    const nextText=dialogText(dialog.findByProps({'data-default-observation':'next'}));
+    assert.ok(nextText.includes(state.next_entry.title));assert.ok(nextText.includes('image '+state.next_entry.release));
+    assert.ok(nextText.includes('selector: '+state.next_entry.selector));assert.ok(nextText.includes('ID: '+state.next_entry.entry_id));
+    assert.ok(dialogText(dialog.findByProps({'data-default-observation':'prev'})).includes('prev_saved_entry：'+state.prev_saved_entry));
+  };
+  await reviewDefault();assertDefaultDialog(defaultState(node.id));
   await act(async()=>button('取消').props.onClick());assert.equal(defaults.length,0);
   await act(async()=>button('核对默认启动影响').props.onClick());
   await act(async()=>{button('确认设置默认内核').props.onClick();button('确认设置默认内核').props.onClick();aptButton().props.onClick()});
@@ -202,6 +214,12 @@ try {
   await act(async()=>resolveDefault({ok:true,value:{id:'accepted-default',node_id:node.id,kind:'node.kernel.default',status:'queued'}}));
   assert.match(JSON.stringify(renderer.toJSON()),/tasks\?task_id=accepted-default/);
   await reviewDefault();
+  const savedState=id=>({...defaultState(id),default:{...defaultState(id).default,selector:'gnulinux-simple-uuid',mode:'saved'}});
+  const savedDefault={...defaultClient,getKernelDefault:async id=>({ok:true,value:savedState(id)})};
+  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:savedDefault},React.createElement(SystemPage))));
+  await act(async()=>select().props.onChange({target:{value:node.id}}));
+  await reviewDefault();assertDefaultDialog(savedState(node.id));
+  await act(async()=>button('取消').props.onClick());assert.equal(defaults.length,2);
   const unavailableDefault={...defaultClient,getKernelDefault:async id=>({ok:true,value:{...defaultState(id),status:'unsupported',reason:'custom_config_unsupported',snapshot:null}})};
   await act(async()=>renderer.update(React.createElement(ApiProvider,{client:unavailableDefault},React.createElement(SystemPage))));
   assert.equal(button('确认设置默认内核'),undefined);
