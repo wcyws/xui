@@ -90,6 +90,7 @@ type Controller struct {
 	nodeReset                    *domaintraffic.NodeResetService
 	aptUpdate                    *domainsystemops.AptUpdateService
 	kernelInstall                *domainsystemops.KernelInstallService
+	kernelDefault                *domainsystemops.KernelDefaultService
 	dispatcher                   *domaintasks.Dispatcher
 }
 
@@ -162,6 +163,11 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	aptUpdate := domainsystemops.NewAptUpdateService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	kernelList := domainsystemops.NewKernelListReader(connectionManager)
 	kernelInstall := domainsystemops.NewKernelInstallService(nodeRepository, kernelList, connectionManager, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	kernelDefaultReader := domainsystemops.NewKernelDefaultReader(nodeRepository, connectionManager)
+	kernelDefault := domainsystemops.NewKernelDefaultService(nodeRepository, kernelDefaultReader, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.KernelDefaultTaskKind, kernelDefault.HandleTask); err != nil {
+		return nil, buildControllerError("kernel_default_handler", err)
+	}
 	if err := registry.RegisterHandler(domainsystemops.KernelInstallTaskKind, kernelInstall.HandleTask); err != nil {
 		return nil, buildControllerError("kernel_install_handler", err)
 	}
@@ -172,6 +178,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	services := httpapi.Services{
 		AptUpdater:              aptUpdate,
 		KernelInstaller:         kernelInstall,
+		KernelDefaultReader:     kernelDefaultReader,
+		KernelDefaultSetter:     kernelDefault,
 		NodeCloner:              templates.NewNodeCloner(transactor, domainnodes.NewNodeRecordCloner(nodeRepository), draftRepository, trafficRepository),
 		TemplateService:         templates.NewService(transactor, draftRepository, storetemplates.NewRepository(deps.DB, transactor), clientRepository),
 		StaticExporter:          exporter,
@@ -235,6 +243,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		nodeReset:                    nodeReset,
 		aptUpdate:                    aptUpdate,
 		kernelInstall:                kernelInstall,
+		kernelDefault:                kernelDefault,
 		dispatcher:                   dispatcher,
 	}, nil
 }

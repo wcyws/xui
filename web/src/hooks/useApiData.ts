@@ -12,7 +12,7 @@ import type {
   TaskRecord,
   XrayConfigSnapshot,
 } from '../api';
-import type { KernelPackage } from '../api/types';
+import type { KernelPackage, KernelDefaultState } from '../api/types';
 import type { Result } from '../api';
 import { useAsync } from './useAsync';
 
@@ -49,6 +49,22 @@ export function useAvailableKernels(nodeId: string | undefined, refreshKey = 0) 
       return { ok: true, value: { source: c, nodeId, refreshKey, result } };
     },
     [client, nodeId, refreshKey],
+  );
+  if (state.error) return { loading: false, error: state.error, data: null };
+  if (state.loading || state.data?.source !== client || state.data.nodeId !== nodeId || state.data.refreshKey !== refreshKey) return { loading: true, error: null, data: null };
+  return state.data.result.ok
+    ? { loading: false, error: null, data: state.data.result.value }
+    : { loading: false, error: state.data.result.error, data: null };
+}
+
+export function useKernelDefault(nodeId: string | undefined, refreshKey = 0) {
+  const client = useApiClient();
+  const state = useAsync<{ source: typeof client; nodeId: string | undefined; refreshKey: number; result: Result<KernelDefaultState | null> }>(
+    client,
+    async (c) => {
+      const result: Result<KernelDefaultState | null> = nodeId ? await c.getKernelDefault(nodeId) : { ok: true, value: null };
+      return { ok: true, value: { source: c, nodeId, refreshKey, result } };
+    }, [client, nodeId, refreshKey],
   );
   if (state.error) return { loading: false, error: state.error, data: null };
   if (state.loading || state.data?.source !== client || state.data.nodeId !== nodeId || state.data.refreshKey !== refreshKey) return { loading: true, error: null, data: null };
