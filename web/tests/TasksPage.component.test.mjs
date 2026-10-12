@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { act, create } from 'react-test-renderer';
 import { createServer } from 'vite';
@@ -158,7 +159,7 @@ try {
       React.createElement(
         ApiProvider,
         { client },
-        React.createElement(TasksPage),
+        React.createElement(MemoryRouter, null, React.createElement(TasksPage)),
       ),
     );
   });

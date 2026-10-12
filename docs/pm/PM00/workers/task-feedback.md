@@ -111,3 +111,7 @@ Supervisor指令 `sup2018-web-doc-1203` 补充PM单写 `docs/pm/PM16/WEB.md`：�
 **实际验证**：Go相关七包通过（Task store/runtime/migration、deployment、HTTP task/router、app）；真实反馈三处SQLite abort仍保持Apply/Finalize/result与真实applied事实、terminal顺序/错误cause，旧2006 SQL/metadata/Task前向保全通过。原关联TestCenterPushProductionChain本轮真实全链通过23.95s；新增正常runController openedSSE退出通过。REST/组件/TypeScript与正常production build通过；仅保留已有Vite大chunk/React Router未来flag警告，不加无需求机制。全部日志/命令/验证界限见本人 `.local/task-feedback/verification.md`。
 
 **交给PM的最小集成适配**：原allowlist外 `cmd/xpanel-controller/production_polling_integration_test.go:70/195`写死3007，需仅末版本/日志文案改3008；`web/tests/TasksPage.component.test.mjs`旧container测试未包Router，需仅MemoryRouter包TasksPage。Worker未编辑原两文件，具体最小补丁在本人 `.local/task-feedback/minimal-test-adaptation.patch`，decision报告1211与后续具体证据沿原链给PM。cmd全部原测试经Go overlay仅该3007->3008替换通过64.375s（含真实default poll/Agent/CLI/SSH/贡献与cancel等待），旧component全部原断言经本地MemoryRouter适配通过；这是可审补丁证明，不能称原未经适配tests已全过或额外路径已授权。PM在唯一PR决定整合或授权适配，其余current/catalog、亲验/合并/accepted由PM单写；产品业务无待裁决调整。
+
+## PM恢复与测试适配授权（2026-10-12）
+
+Supervisor `sup2018-resume-natural-finish-20261012` 据用户明确授权恢复本题至自然完成；已解除本人旧native中断暂停并进入原Worker交付审读/独立验收。补充准确路径 `web/tests/TasksPage.component.test.mjs`，仅适配本题Router/Task接口并保原列表、九字段、opaque payload及错误恢复覆盖；`cmd/xpanel-controller/production_polling_integration_test.go`在原PM授权内，仅将迁移末版本断言/文案3007更新3008。PM已整合Worker随交最小补丁，未扩其他目录或Worker任务。原手动交接边界保持：当前#2018完整收口后自然返回，由Supervisor准备手动交接，不自动继任或新增独立目标。

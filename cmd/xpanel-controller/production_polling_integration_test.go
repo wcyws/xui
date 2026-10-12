@@ -67,7 +67,7 @@ func TestRunControllerProductionPollingRealAgentCLI(t *testing.T) {
 	databasePath := filepath.Join(t.TempDir(), "controller.db")
 	seedDB := openProductionPollingDB(t, databasePath)
 	report, err := app.RunControllerMigrations(context.Background(), seedDB)
-	if err != nil || report.CurrentVersion != 3007 {
+	if err != nil || report.CurrentVersion != 3008 {
 		t.Fatalf("real Controller migration version=%d error=%v", report.CurrentVersion, err)
 	}
 	seedProductionPollingClient(t, seedDB)
@@ -192,7 +192,7 @@ func TestRunControllerProductionPollingRealAgentCLI(t *testing.T) {
 	if firstSSH.execCount() != firstCount || nextSSH.execCount() != nextCount {
 		t.Fatalf("SSH exec after full canceled period: first=%d/%d next=%d/%d", firstSSH.execCount(), firstCount, nextSSH.execCount(), nextCount)
 	}
-	t.Logf("PASS runController real 3007 DB, two sorted Node Agent/CLI SSH execs %d/%d, F05/F07 positive B, repeat unchanged, HTTP/SPA/readiness, cancel", firstCount, nextCount)
+	t.Logf("PASS runController real 3008 DB, two sorted Node Agent/CLI SSH execs %d/%d, F05/F07 positive B, repeat unchanged, HTTP/SPA/readiness, cancel", firstCount, nextCount)
 }
 
 func TestRunControllerProductionPollingListFailureKeepsHTTP(t *testing.T) {
