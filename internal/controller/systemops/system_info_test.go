@@ -58,6 +58,37 @@ func TestSystemInfoReaderGetSystemInfoUsesFixedRunOrderAndParsesResults(t *testi
 	}
 }
 
+func TestSystemInfoReaderPreservesCompleteServicesWithExactDebianFooter(t *testing.T) {
+	const footer = "To show all installed unit files use 'systemctl list-unit-files'."
+	for _, version := range []string{"12", "13"} {
+		responses := successfulResponses()
+		responses[0].stdout = "ID=debian\nVERSION_ID=" + version + "\n"
+		responses[4].stdout += footer + "\n"
+		runner := &recordingRunner{responses: responses}
+		got, err := NewSystemInfoReader(runner).GetSystemInfo(context.Background(), "node-1")
+		if err != nil || got.OSVersion != version || len(got.Packages) != 2 || len(got.Services) != 3 || got.Services[1].Active != "inactive" || got.Services[2].Active != "failed" {
+			t.Fatal(got, err)
+		}
+		if len(runner.calls) != 5 || runner.calls[4].command != servicesCommand {
+			t.Fatal("original fixed provider commands changed")
+		}
+	}
+	for _, malformed := range []string{
+		"To show all installed unit files use 'systemctl list-unit-files'",
+		"To show all installed unit files use 'systemctl other'.",
+		footer + " unexpected",
+		"unknown footer",
+		"bad.service loaded active",
+	} {
+		responses := successfulResponses()
+		responses[4].stdout += malformed + "\n"
+		got, err := NewSystemInfoReader(&recordingRunner{responses: responses}).GetSystemInfo(context.Background(), "node-1")
+		if err == nil || !reflect.DeepEqual(got, SystemInfo{}) {
+			t.Fatal("nearby malformed output was accepted", malformed, got, err)
+		}
+	}
+}
+
 func TestSystemInfoReaderGetSystemInfoStopsWithZeroOutputOnCommandOrParseFailure(t *testing.T) {
 	cause := stderrors.New("provider failure")
 	cases := []struct {

@@ -100,6 +100,7 @@ export interface ApiClient {
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;
+  rebootNode(nodeId: string): Promise<Result<TaskRecord>>;
   getNode(id: string): Promise<Result<NodeDetail>>;
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
   /** Push only the node's centrally saved configuration; acceptance is not application. */

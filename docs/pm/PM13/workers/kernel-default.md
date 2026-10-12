@@ -113,4 +113,4 @@ PM本人取该2文件fixed diff及逐字新browser SHA256 `8fd625d65fa01a21a625f
 
 早期失败原件分列保留：PM初boot标准initramfs已挂sysfs而重复mount导致PID1 exit32/panic、首run1缺新secret-key导致fixture exit1未启normal child、首次B浏览器只读握手timeout未POST；均停止依赖动作并按实际前置修复，不把后来成功覆盖成初次通过。Worker早期包字段/真实下载interrupt130/缺缓存apt100及focused driver错误、第一真实integration1与最新fixed-run1分别保全。实际具名新Controller/QEMU已正常停止，B测试只读挂载已解除/双方sync0、宿主/boot与主grub路径未变；必要原件由PM在回收前按最终清单成功保存并验证，原2020/2016各自缺失仍留真，不用本题副本补称恢复。
 
-同产品PR同步PM13/PM00/PM16/core当前能力与剩余边界、两条真实default API及Reference，catalog仅18个实际变化的授权Function字段/同文MD与10条直接边，未使用C01-F28/其它516行/永久owner-points和原边保持。原#2018/#2020/#2022证明不扩写；升级/优化/重启/任意命令/Node IPC及其它旧rich/远端输出保持后继。设置只证明有效持久默认，next_entry仍优先一次，不能称已经运行目标内核。
+同产品PR同步PM13/PM00/PM16/core当前能力与剩余边界、两条真实default API及Reference，catalog仅18个实际变化的授权Function字段/同文MD与10条直接边，未使用C01-F28/其它516行/永久owner-points和原边保持。原#2018/#2020/#2022证明不扩写；该#2024原证明未验重启；后续[#2026](node-reboot.md)独立闭合显式标准重启和真实新boot/SystemInfo。升级/优化/任意命令/Node IPC及其它旧rich/远端输出保持后继。设置只证明有效持久默认，next_entry仍优先一次，不能称已经运行目标内核。

@@ -95,6 +95,10 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  rebootNode(_nodeId: string): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
   listAvailableKernels(_nodeId: string): Promise<Result<KernelPackage[]>> {
     return unavailable();
   }

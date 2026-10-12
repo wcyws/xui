@@ -91,6 +91,7 @@ type Controller struct {
 	aptUpdate                    *domainsystemops.AptUpdateService
 	kernelInstall                *domainsystemops.KernelInstallService
 	kernelDefault                *domainsystemops.KernelDefaultService
+	nodeReboot                   *domainsystemops.NodeRebootService
 	dispatcher                   *domaintasks.Dispatcher
 }
 
@@ -174,9 +175,14 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domainsystemops.AptUpdateTaskKind, aptUpdate.HandleTask); err != nil {
 		return nil, buildControllerError("apt_update_handler", err)
 	}
+	nodeReboot := domainsystemops.NewNodeRebootService(nodeRepository, connectionManager, connectionManager, connectionManager, domainsystemops.NewSystemInfoReader(connectionManager), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.NodeRebootTaskKind, nodeReboot.HandleTask); err != nil {
+		return nil, buildControllerError("node_reboot_handler", err)
+	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
 		AptUpdater:              aptUpdate,
+		NodeRebooter:            nodeReboot,
 		KernelInstaller:         kernelInstall,
 		KernelDefaultReader:     kernelDefaultReader,
 		KernelDefaultSetter:     kernelDefault,
@@ -244,6 +250,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		aptUpdate:                    aptUpdate,
 		kernelInstall:                kernelInstall,
 		kernelDefault:                kernelDefault,
+		nodeReboot:                   nodeReboot,
 		dispatcher:                   dispatcher,
 	}, nil
 }

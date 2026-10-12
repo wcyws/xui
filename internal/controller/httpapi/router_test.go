@@ -24,6 +24,23 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 )
 
+type routerRebooter struct{ target string }
+
+func (s *routerRebooter) RebootNode(_ context.Context, id string) (contracttask.Task, error) {
+	s.target = id
+	return contracttask.Task{ID: "one-original", Kind: "node.reboot", NodeID: &id, Status: contracttask.StatusQueued}, nil
+}
+
+func TestBuildRouterNodeRebootExactBodylessRoute(t *testing.T) {
+	service := &routerRebooter{}
+	router := BuildRouter(Services{NodeRebooter: service, SPA: http.NotFoundHandler()})
+	response := httptest.NewRecorder()
+	router.ServeHTTP(response, httptest.NewRequest("POST", "/api/v1/nodes/node%2Fexact%20one/system/reboot", nil))
+	if response.Code != 202 || service.target != "node/exact one" || !strings.Contains(response.Body.String(), `"status":"queued"`) {
+		t.Fatal(response.Code, service.target, response.Body.String())
+	}
+}
+
 func TestBuildRouter(t *testing.T) {
 	var logs strings.Builder
 	previousLogger := slog.Default()
@@ -232,7 +249,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=60") {
+	if !strings.Contains(logs.String(), "route_count=61") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }

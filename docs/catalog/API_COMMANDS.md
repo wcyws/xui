@@ -60,7 +60,7 @@
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49 | C25-F03 | PM13 |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
-| POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52 | C25-F07 | PM13 |
+| POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52：bodyless/queryless、精确path Node，原common/Request-ID | C25-F07：原HTTP202九字段queued Task kind=node.reboot；一次标准SSH重启，有界只读新boot/完整系统信息观察，unknown不重放 | PM13；[唯一合同与实际验收状态](../pm/PM13/workers/node-reboot.md)，不改既有default/next/prev，不新增Node IPC |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53 | C25-F11 | PM13 |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
 | POST | `/api/v1/subscriptions/export`；附属 `/api/v1/subscriptions/export/all-clients` | C02-F55 | C24-F09；附属 C24-F07 | PM15；raw/base64/xray_json、原source/显式endpoint；native恰一连接及显式local端口→同次原URI/diagnostics/artifact；集合/ZIP已接通并由PM独立亲验原文件消费，完整合同见下节 |
