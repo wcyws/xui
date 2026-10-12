@@ -116,7 +116,21 @@ PM先只读原SSH22取得：Debian12、systemd `252.39-1~deb12u2`、真实运行
 
 ## Worker 交付
 
-由唯一Worker随实际成果填写固定commit、实际正常binary/source版本、可运行入口、真实启动/命令/新boot/Task/失败证明、检查、保全与准确限制；无成果时不预写成功。
+2026-10-12 唯一 `WORKER-PM13-2026` 在 assigned detached worktree 交付：产品实现 `293906cd71536dbb677bd4307eabca28c8fb0455`，canonical snapshot/显式远端host与分侧凭据fixture `d31363dbb9c6bdb0f39acc5d66e487cba49808ce`，必要事实/持久失败边界测试 `91d7ee3441f92147d2c12b17ead82475f745b0a6`。不另建branch/PR/Role，不修改共享Task/SSH/store/schema或Node源码，types/hooks未改。assignment v1.1、资源v2及PR2030六文档已实际fetch/read/cherry-pick；六blob与PM的4e4cd004同一版本，原件在本树 `.local/node-reboot/preflight/deployment-a88-acquisition.json`，已正式回执。此段只记录Worker实证，不代写PM验收。
+
+正常System明确Node及影响确认、bodyless202九字段Task、同库唯一Dispatcher与一次原认证SSH标准reboot、固定期限只读恢复/同一新boot完整C25-F01、原Tasks/SSE和同DB-key重开均已接入。原provider仅修准确systemctl展示末行；其余固定命令、完整service rows与严格解析保持。缺admission/重复handler不发SSH也不写掉已存退出/观察；旧queued/running本kind只分类unknown，不能恢复授权或重放。命令后pool精确失效，即使socket close报错仍按原trust重新只读观察；没有Core时不承诺配置或限制业务ready。
+
+首真实接线checkpoint1277使用另存b2正常binary（SHA256 `3509faa2a1c1a3c9071b711e1d0c8b042548f33d966fd0eda2d72fc6d0b18ddd`），原Task `0070124f7917d727bef4a109b137c64c`、Node `worker13-2026-reboot-cedar-A`：标准命令一次、真实exit0，84.2029秒后boot由 `999018e3-7a70-48a5-8f22-49603e8aa283` 变为 `d0814f8e-4047-4492-a365-487cd054a9ce`，同kernel `6.12.111+deb13-cloud-amd64`，新boot包围的完整OS/version/arch/packages/services、rebooted/100。原新Debian13磁盘经BIOS/GRUB/发行版initramfs，QEMU未使用固定kernel启动；实际argv、串口、boot/菜单/hash与原POST/Task/events在本树 `.local/node-reboot/worker-run1/`。未用sshd/container restart或写boot_id代替真实重启。
+
+b0原Task在prepare失败且零reboot；b1确有command exit0，但旧socket close中止观察，原failed/unknown、after null保留，不能称300秒unknown或成功。全部b0/b1/b2 binary、原HEAD+diff/new-files/hash及编译/fixture/浏览器失败原件保持。固定91d7ee34源在build前另存source.tar，新b3正常executable/embedded SPA SHA256 `a4b320a271389da6f3857b7aa74bc4006999382839944536a3b7ecf1038081d0`；实际同DB-key新process/新browser零POST回看b2原Task，b3没有再发OS reboot。browser早期apt/install已成功终态，资源变更时显式停止下一default/reboot，原关闭失败保存，不冒完整真实UI准备/重启通过。
+
+canonical Node state.db按原migration准备6表非空declared身份/配置/账本/限制fixture；完整schema、每列行/BLOB、`/etc/xui`与持久文件内容/权限、SSH host-key hash前后比较通过，标准boots记录推进另列。中心原snapshot Repository补齐缺失offline历史后才建立17表全非空正式before；完整schema/各列行/BLOB比较通过，不追认早期空表。六个明确declared queued/running/exit null/0/7旧Task在同key重开后仅分类unknown，原事实与其它表/终态Task保留；这些退出来源是fixture，不冒实际命令退出。b3回看及停止后17表不变，原九字段/完整payload和七条日志SQL=GET=SSE=DOM直接比较通过，见 `controller4/sql-get-sse-dom-b3.json`；真实GRUB next/prev/default及标准boot变化与运行kernel分开。
+
+可运行入口为本树 `.local/node-reboot/README.md`、`manifest.json` 与冻结 `materials-versions/m3-delivery/`。参数化磁盘/预下载image、正常Controller/SPA启动、原Tasks/browser、显式hosts/分侧private_key或resource_file密码、canonical Node/中心全量只读比较、原Task SQL/SSE/DOM比较、同key进程控制和精准停止工具齐备。标准block shutdown inhibitor和ExecStop sleep350/TimeoutStopSec400仅prepare/inspect/stop，从不代发reboot或替换systemctl/SSH；user VM仍PM唯一操作者，Worker未连接/操作，停止新增同类VM。PM预冻结v1/v2输入保持，installed-only准确target_package/default UI材料可直接亲跑；真实用户Debian12的52、新UI操作、拒绝和300秒unknown由PM独立记录，不预写PASS。本地中心仅development/test，最终Docker/内外网/物理VM部署目标不冒本题已验。
+
+受影响5 Go包、必要SystemPage/REST合同、TypeScript与正常production build通过，原日志在 `.local/node-reboot/preflight/`。focused实际覆盖同kernel新boot；缺exit新boot保null而可确认、同旧boot进度0；新boot再次变化不得取跨boot完整信息；已知非0不得外部newboot洗成功；prepare/日志失败不发命令；重复/无admission零再SSH且保原事实；命令后日志与最终落盘失败保原cause，不用成功遮盖。既有同文测试复用；没有把失败Go LSP当语义证明。
+
+收口前本人opt-in fixture自然PASS，所有自身Controller/浏览器/QEMU相关PID已不存在，原11个Task为5 success/6 failed、无在途业务写入；仅精准停止本人本题资源，保留两盘、DB/key/config、串口/Task/失败/binary/source/hash及材料版本。实际收据见 `.local/node-reboot/worker-run1/final-runtime-state.json` 与 `controller4/b3-safe-stop/`、`vm/{a,b}/safe-stop/`；不停止或销毁用户/PM资源。281paused/279accepted、旧accepted Roles/root/DB-key/outbox、shared.local、c002/PM17 refs/old-stack/其它树及旧Serena/#2024早期binary限制保持，不重hash旧40GB。完整Worker成果正式delivered后自然final；PM独立验收、集成/merge和Role归档归PM。
 
 ## PM 独立验收与收口
 
