@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-12 用户提供节点测试虚拟机](2026-10-12_USER_NODE_TEST_VM.md)：后续真实节点测试优先使用用户资源，类似虚拟机需求可找用户；密码及完整原文仅保存在本机受限文件。
+
 - [2026-10-09 恢复项目自动推进与交接原文](2026-10-09_USER_AUTO_RESUME_CORRECTION.md)：用户再次明确自动授权；current 要求见 [当前接管](../user/USER_REQUIREMENTS.md#当前接管与文档维护)，实际 Role/任务状态见 STATUS。
 
 - [2026-10-09 暂停产品推进、整理文档与职责纠偏](2026-10-09_USER_DOCUMENT_CLEANUP.md)：文档工作方式的纠正/确认及文档完成后允许本轮推进的原文；15项处置见 [#1969](https://github.com/wcyws/xui/issues/1969)，工作方式落实见 [#1973](https://github.com/wcyws/xui/issues/1973)。
