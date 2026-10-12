@@ -88,6 +88,10 @@ Go相关包、四个真实repo/Dispatcher focused用例（prepare拒绝、apt0�
 
 三条PM指令均handled；交付消息ID以本段提交后正式mailbox `delivered` 回执和Worker自然final为准（避免发送后再修改材料）。PM已独立集成产品为 `cd8d5a57` 并开始自己的Bookworm亲验，Worker不以此宣称accepted，不等待亲验结束；PM独立验收、current/catalog、review/merge/close职责保持。
 
+原交付1233尚未accepted；按 `pm2022-material-observation-return` 仅补材料观察期限。固定补充commit `d38b054ea51f7c17504c2e144ccf493181411d67` 只改opt-in fixture context12m→70m；实际 `run-production`/`browser.mjs` 每Task观察1800秒、B真实锁2100秒、Go test75m，两次完整观察加控制余量均落fixture期限内，业务命令/正常binary不变。PM原两次下载超时的Task/failed/unknown/null和原输出/DB/key/shutdown仍保留，原Task不重放。PM实测26.2MB/600s，较大的Worker41.8MB下载约958秒，30分钟单Task期限容纳该速度下载及安装/hooks。未重跑Worker完整安装或旧矩阵，仅脚本语法/期限关系检查及fixture编译（未提供root，执行SKIP）。
+
+补充脚本/fixture/patch/检查/准确外部参数命令见 `.local/kernel-install/observation-supplement/README.md`；下一独立运行先将d38b054e集成到执行材料的assigned，再以原 `--input/--root/--key-file/--binary/--rootfs` 新根/DB/key命令运行。原1233脚本/docs/hash归档保在自己的 `original-delivery-1233/`，未写PM材料目录。新完整 `SHA256SUMS` 5641项均校验通过，SHA256 `a6d225f8cb5ca595c7681c3aa702666f5b11525b2b3cbcf3b799560ac98825ec`；补充run-production hash `bd465cd741cb8257f2cc45858eb186f6a43ebe9390ccb2a87499cf5adf2460f1`、browser hash `8346f1eadc8ec017ec02445f9af2f676219c1a69cbb5bd1fc7c695faf3bfa473`。新delivered回执仍以本段完整提交后正式mailbox及自然final为准，独立亲验仍由PM继续。
+
 ## PM 独立验收与收口
 
 尚未验收。PM完成本人关键链、同PR current/catalog、独立 review及产品合并后，核唯一Worker最新非async自然final/completed且error=null/空queue，按原 delivery close/精确archive；必要材料成功保全、仅本题干净Git资源收口后才report delivered并立即自然final。Supervisor接管PM accept/archive及同Role自动交接；未完安全交回用decision保原任务，不假交付腾槽。
