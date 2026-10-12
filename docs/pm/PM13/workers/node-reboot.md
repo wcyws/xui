@@ -8,6 +8,8 @@
 
 PM 本人真实 thread `01a12ff9-1a68-7693-a680-30caa2dcbfae`、首非空 turn `01a12ff9-1b2f-78b3-9f2f-eaaf659dc2de` 已核 gpt-6.1-sol/max、never/full、自有 capi 认证/socket/sudo、assigned branch/HEAD 与 global/cwd 归档及非归档完整分页；证据 `.local/node-reboot/preflight/`。独立目标与 oracle 在派工前固定于本文件及 `.local/node-reboot/pm/acceptance-input.json`，SHA256 `5a534ed67a8dde41e770ff05f8176fa2079c15da54b3d92cb83714b1b3bddfd5`。
 
+assignment v1.1 的原任务取版/授权实际集成 commit 为 `4ba10f991fb8a0a8349a18a3d2713c1e706600e0`；本行记录该已存在提交后，再按两处 caller 补授权同步导航。普通取版回执沿 PM13-2026→稳定 SUPERVISOR，不新增审批/checkpoint或等待。
+
 唯一正式 `WORKER-PM13-2026` 直属 PM13-2026，assigned `/work/xui/.worktrees/worker-pm13-node-reboot-2026`，detached 于本冻结文档提交，返回 commits，不另建分支/PR。初始 gpt-6.1-sol/max：一次执行与失去退出证据后的真实新启动判定、同库取消排空、磁盘经 GRUB 的可重启 Debian 与可亲跑正常 SPA 材料必须共同实现，使用 Worker 允许的 max；never/full、自有 capi，无辅助 agent、不默认 Reviewer。真实创建/首 turn/取版回执和最终生命周期只取原 Issue/消息箱及 PM `.local/node-reboot/worker-{request,created,runtime-receipt}.json`，不预写成功。
 
 启动走 [docs/README](../../../README.md) 唯一链 → USER_REQUIREMENTS → 完整 [DELIVERY](../../../core/DELIVERY.md) → 本 Worker route。首核本人真实 thread/非空 turn/配置权限、cwd/HEAD、自有 HOME/CODEX_HOME/auth/config/gh/socket owner-mode/sudo（不输出秘密）及 global/cwd archived 与非 archived 全分页，以 `WORKER-PM13-2026` 向直属 PM report status/所取版本。消息箱工具 `/work/xui/tools/role-mailbox/role-mailbox`，运行 DB `/work/xui/.local/role-mailbox/state.sqlite3`，通信/创建/收口只取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，Git 只取 [GITHUB](../../../core/GITHUB.md)。首个真实集成 checkpoint 后继续；完整交付才 delivered 并立即自然 final。普通技术自主择优；关键业务、越权路径或业务删除沿 Worker→PM→Supervisor 原链报告。
