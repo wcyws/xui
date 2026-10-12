@@ -16,6 +16,7 @@ export interface SystemPageViewProps {
   onNodeChange: (nodeId: string) => void;
   onRefresh: () => void;
   apt?: { pending: boolean; error: ApiError | null; task: TaskRecord | null; onStart: () => void };
+  install?: { pending: boolean; selection: KernelPackage | null; confirming: boolean; error: ApiError | null; task: TaskRecord | null; onSelect: (selection: KernelPackage) => void; onReview: () => void; onCancel: () => void; onConfirm: () => void };
 }
 
 export function SystemPageView({
@@ -25,6 +26,7 @@ export function SystemPageView({
   onNodeChange,
   onRefresh,
   apt,
+  install,
 }: SystemPageViewProps) {
   const selectedNode = nodes.data?.find((node) => node.id === selectedNodeId);
 
@@ -107,6 +109,7 @@ export function SystemPageView({
                 <th>Name</th>
                 <th>Version</th>
                 <th>Architecture</th>
+                {install ? <th>选择</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -115,12 +118,27 @@ export function SystemPageView({
                   <td className="mono">{kernel.name}</td>
                   <td>{kernel.version}</td>
                   <td>{kernel.architecture}</td>
+                  {install ? <td><button type="button" disabled={install.pending || kernels.loading || !!kernels.error || nodes.loading || !!nodes.error} onClick={() => install.onSelect(kernel)}>{install.selection === kernel ? '已选择' : '选择内核'}</button></td> : null}
                 </tr>
               ))}
             </tbody>
           </table>
         </section>
       ) : null}
+      {selectedNode && install?.selection && !kernels.loading && !kernels.error ? <section className="panel">
+        <h2>安装具体内核包</h2>
+        <p>{selectedNode.alias} · {selectedNode.id}</p>
+        <p className="mono">{install.selection.name} · {install.selection.version} · {install.selection.architecture}</p>
+        <button type="button" disabled={install.pending || nodes.loading || !!nodes.error} onClick={install.onReview}>核对安装影响</button>
+        {install.confirming ? <div role="dialog" aria-label="确认安装内核">
+          <p>目标：{selectedNode.id} · {install.selection.name} · {install.selection.version} · {install.selection.architecture}</p>
+          <p>将安装此精确版本及所需依赖，生成 initramfs 并执行 Debian 标准 hooks，启动菜单可能更新。安装不会自动改变当前运行内核。</p>
+          <button type="button" disabled={install.pending} onClick={install.onCancel}>取消</button>
+          <button type="button" disabled={install.pending || nodes.loading || !!nodes.error} onClick={install.onConfirm}>{install.pending ? '正在提交…' : '确认安装'}</button>
+        </div> : null}
+      </section> : null}
+      {install?.error ? <section className="panel"><ErrorBlock error={install.error} title="未确认安装任务接受" /><p>结果可能未知；先查看 Tasks，页面不会自动重发。</p></section> : null}
+      {install?.task ? <section className="panel"><p>任务已接受：{install.task.node_id} · {install.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(install.task.id)}`}>查看原安装任务 {install.task.id}</a><p>接受不等于安装完成；以任务中的真实输出和 dpkg 安装观察为准。</p></section> : null}
     </div>
   );
 }
@@ -138,11 +156,17 @@ export function SystemPage() {
   if (current.current.client !== client || current.current.selectedNodeId !== selectedNodeId) {
     current.current = { client, selectedNodeId, mounted: true, generation: current.current.generation + 1 };
   }
+  const [kernelSelection, setKernelSelection] = useState<{ generation: number; list: KernelPackage[] | null; value: KernelPackage; confirming: boolean } | null>(null);
+  const [installState, setInstallState] = useState<{ source: ApiClient; error: ApiError | null; task: TaskRecord | null }>({ source: client, error: null, task: null });
+  const selectedKernel = kernelSelection?.generation === current.current.generation && kernelSelection?.list === kernels.data && !kernels.loading && !kernels.error ? kernelSelection : null;
+  const installCurrent = useRef({ selectedKernel, selectedNode });
+  installCurrent.current = { selectedKernel, selectedNode };
   const pending = useRef(false);
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const start = async () => {
     if (!selectedNode || pending.current) return;
     pending.current = true;
+    setKernelSelection(null);
     const generation = current.current.generation;
     const target = selectedNode.id;
     setAptState({ source: client, pending: true, error: null, task: aptState.source === client ? aptState.task : null });
@@ -155,15 +179,34 @@ export function SystemPage() {
     const accepted = result.ok && result.value.node_id === target && result.value.kind === 'node.apt.update' && result.value.status === 'queued';
     setAptState((s) => ({ source: client, pending: false, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Apt Task response is invalid' } : result.error }));
   };
+  const confirmInstall = async () => {
+    if (!selectedNode || !selectedKernel?.confirming || pending.current) return;
+    pending.current = true;
+    const generation = current.current.generation;
+    const target = selectedNode.id;
+    setAptState((s) => ({ ...s, pending: true }));
+    setInstallState((s) => ({ ...s, source: client, error: null }));
+    const result = await client.installKernel(target, selectedKernel.value);
+    pending.current = false;
+    if (current.current.mounted) setAptState((s) => ({ ...s, pending: false }));
+    if (!current.current.mounted || current.current.client !== client || current.current.generation !== generation || installCurrent.current.selectedKernel !== selectedKernel || installCurrent.current.selectedNode?.id !== target) return;
+    const accepted = result.ok && result.value.node_id === target && result.value.kind === 'node.kernel.install' && result.value.status === 'queued';
+    setInstallState((s) => ({ source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Kernel Task response is invalid' } : result.error }));
+    setKernelSelection((s) => s ? { ...s, confirming: false } : null);
+  };
 
   return (
     <SystemPageView
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}
-      onNodeChange={(id) => { setSelection({ source: client, id }); setAptState((s) => ({ ...s, error: null })); }}
-      onRefresh={() => setRefreshKey((current) => current + 1)}
+      onNodeChange={(id) => { setSelection({ source: client, id }); setKernelSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); }}
+      onRefresh={() => { setKernelSelection(null); setRefreshKey((current) => current + 1); }}
       apt={{ pending: aptState.pending, error: aptState.source === client ? aptState.error : null, task: aptState.source === client ? aptState.task : null, onStart: start }}
+      install={{ pending: aptState.pending, selection: selectedKernel?.value ?? null, confirming: selectedKernel?.confirming ?? false, error: installState.source === client ? installState.error : null, task: installState.source === client ? installState.task : null,
+        onSelect: (value) => { if (!pending.current && kernels.data) setKernelSelection({ generation: current.current.generation, list: kernels.data, value, confirming: false }); },
+        onReview: () => { if (!pending.current && selectedKernel) setKernelSelection({ ...selectedKernel, confirming: true }); },
+        onCancel: () => setKernelSelection((s) => s ? { ...s, confirming: false } : null), onConfirm: confirmInstall }}
     />
   );
 }

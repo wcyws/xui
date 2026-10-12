@@ -59,6 +59,11 @@ func StartController(ctx context.Context, controller *Controller) error {
 		}
 	}
 	if controller.dispatcher != nil {
+		if controller.kernelInstall != nil {
+			if err := controller.kernelInstall.RecoverInterrupted(childCtx); err != nil {
+				return startControllerError(err)
+			}
+		}
 		if controller.aptUpdate != nil {
 			if err := controller.aptUpdate.RecoverInterrupted(childCtx); err != nil {
 				return startControllerError(err)

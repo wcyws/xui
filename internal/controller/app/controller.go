@@ -89,6 +89,7 @@ type Controller struct {
 	clientReset                  *domaintraffic.ClientResetService
 	nodeReset                    *domaintraffic.NodeResetService
 	aptUpdate                    *domainsystemops.AptUpdateService
+	kernelInstall                *domainsystemops.KernelInstallService
 	dispatcher                   *domaintasks.Dispatcher
 }
 
@@ -159,12 +160,18 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
 	aptUpdate := domainsystemops.NewAptUpdateService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	kernelList := domainsystemops.NewKernelListReader(connectionManager)
+	kernelInstall := domainsystemops.NewKernelInstallService(nodeRepository, kernelList, connectionManager, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.KernelInstallTaskKind, kernelInstall.HandleTask); err != nil {
+		return nil, buildControllerError("kernel_install_handler", err)
+	}
 	if err := registry.RegisterHandler(domainsystemops.AptUpdateTaskKind, aptUpdate.HandleTask); err != nil {
 		return nil, buildControllerError("apt_update_handler", err)
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
 		AptUpdater:              aptUpdate,
+		KernelInstaller:         kernelInstall,
 		NodeCloner:              templates.NewNodeCloner(transactor, domainnodes.NewNodeRecordCloner(nodeRepository), draftRepository, trafficRepository),
 		TemplateService:         templates.NewService(transactor, draftRepository, storetemplates.NewRepository(deps.DB, transactor), clientRepository),
 		StaticExporter:          exporter,
@@ -210,7 +217,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		TaskReader:              domaintasks.NewTaskReader(taskRepository),
 		TaskLogReader:           taskRepository,
 		TaskListReader:          controllerdashboard.NewRecentTaskReader(taskLister),
-		KernelListReader:        domainsystemops.NewKernelListReader(connectionManager),
+		KernelListReader:        kernelList,
 		DashboardSummaryReader:  deps.DashboardSummaryReader,
 		SPA:                     deps.SPA,
 	}
@@ -227,6 +234,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		clientReset:                  clientReset,
 		nodeReset:                    nodeReset,
 		aptUpdate:                    aptUpdate,
+		kernelInstall:                kernelInstall,
 		dispatcher:                   dispatcher,
 	}, nil
 }

@@ -145,6 +145,33 @@ try {
   assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /任务已接受|old-source/);
   await act(async () => { renderer.unmount(); });
 
+  // Installation confirmation belongs to the current Node/source/list selection.
+  const installs=[]; let resolveInstall; let resolveList;
+  const installClient={...client, listNodes:async()=>({ok:true,value:[node,{...node,id:'node/beta',alias:'Beta'}]}), installKernel:(id,pkg)=>{installs.push({id,pkg});return new Promise(r=>{resolveInstall=r})}, runAptUpdate:(id)=>{requests.push(id);return Promise.resolve({ok:true,value:{node_id:id,kind:'node.apt.update',status:'queued',id:'apt'}})}};
+  await act(async()=>{renderer=TestRenderer.create(React.createElement(ApiProvider,{client:installClient},React.createElement(SystemPage)))});
+  const button=(name)=>renderer.root.findAllByType('button').find(b=>b.children.join('')===name);
+  await act(async()=>{select().props.onChange({target:{value:node.id}})});
+  await act(async()=>{button('选择内核').props.onClick();button('核对安装影响')?.props.onClick()});
+  await act(async()=>{button('核对安装影响').props.onClick()});
+  assert.match(JSON.stringify(renderer.toJSON()),/initramfs.*hooks/);
+  await act(async()=>{button('取消').props.onClick()});assert.equal(installs.length,0);
+  await act(async()=>{button('核对安装影响').props.onClick()});
+  await act(async()=>{button('确认安装').props.onClick();button('确认安装').props.onClick();aptButton().props.onClick()});
+  assert.deepEqual(installs,[{id:node.id,pkg:kernels[0]}]);assert.equal(renderer.root.findAllByType('button').filter(b=>b.children.join('')==='正在提交…').every(b=>b.props.disabled),true);
+  await act(async()=>{select().props.onChange({target:{value:'node/beta'}});select().props.onChange({target:{value:node.id}})});
+  await act(async()=>{resolveInstall({ok:true,value:{id:'old-install',node_id:node.id,kind:'node.kernel.install',status:'queued'}})});
+  assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/old-install/);
+  await act(async()=>{button('选择内核').props.onClick()});await act(async()=>{button('核对安装影响').props.onClick()});
+  await act(async()=>{button('Refresh').props.onClick()});assert.equal(button('确认安装'),undefined);
+  await act(async()=>{button('选择内核').props.onClick()});await act(async()=>{button('核对安装影响').props.onClick()});
+  const sourceB={...installClient,listAvailableKernels:()=>new Promise(r=>{resolveList=r})};
+  await act(async()=>{renderer.update(React.createElement(ApiProvider,{client:sourceB},React.createElement(SystemPage)))});
+  assert.equal(button('确认安装'),undefined);
+  await act(async()=>{select().props.onChange({target:{value:node.id}})});
+  assert.equal(button('选择内核'),undefined);
+  await act(async()=>{resolveList({ok:false,error:{phase:'fetch',cause:'unknown',message:'actual list failed'}})});
+  assert.equal(button('选择内核'),undefined);assert.equal(button('确认安装'),undefined);
+  await act(async()=>{renderer.unmount()});
   console.log('SystemPage component test: PASS');
 } finally {
   await vite.close();

@@ -802,6 +802,15 @@ try {
   setFetch(stringify({ok:true,request_id:'wrong-target',data:{draft:{...draft,node_id:'other'},outbound_id:'outbound-4'}}));
   assert.equal((await restApiClient.copyOutbound('source','saved',outboundInput)).error.cause,'invalid_response');
   for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.copyOutbound('source','saved',outboundInput)).ok,false);
+  {
+    const selection={name:'linux-image-6.12.107+deb13-cloud-amd64',version:'6.12.107-1',architecture:'amd64'};
+    const task={id:'kernel-task',kind:'node.kernel.install',node_id:'node/exact',payload:{package:selection},status:'queued',phase:'',progress:0,created_at:timestamp,updated_at:timestamp};
+    setFetch({ok:true,request_id:'kernel-request',data:task},202);const installedTask=await restApiClient.installKernel('node/exact',selection); assert.equal(installedTask.ok,true); assert.equal(installedTask.value.id,task.id); assert.equal(installedTask.value.kind,task.kind); assert.deepEqual(installedTask.value.payload,task.payload);
+    assert.equal(calls[0][0],'/api/v1/nodes/node%2Fexact/system/kernel/install');assert.equal(calls[0][1].method,'POST');assert.deepEqual(JSON.parse(calls[0][1].body),selection);
+    for(const modified of [{...task,kind:'node.apt.update'},{...task,node_id:'other'},{...task,status:'succeeded'}]) {setFetch({ok:true,request_id:'kernel-request',data:modified},202);assert.equal((await restApiClient.installKernel('node/exact',selection)).error.cause,'invalid_response')}
+    setFetch({ok:true,request_id:'kernel-request',data:task},200);assert.equal((await restApiClient.installKernel('node/exact',selection)).ok,false);
+    for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.installKernel('node/exact',selection)).ok,false);
+  }
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

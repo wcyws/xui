@@ -77,6 +77,10 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  installKernel(_nodeId: string, _selection: KernelPackage): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
   runAptUpdate(_nodeId: string): Promise<Result<TaskRecord>> {
     return unavailable();
   }

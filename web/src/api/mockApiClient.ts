@@ -203,6 +203,10 @@ class MockApiClient implements ApiClient {
     return ok(clone(mockNodes));
   }
 
+  installKernel(_nodeId: string, _selection: KernelPackage): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.runAptUpdate(_nodeId);
+  }
+
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {
     return unavailableApiClient.runAptUpdate(nodeId);
   }
