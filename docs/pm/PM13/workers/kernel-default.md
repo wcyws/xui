@@ -30,7 +30,7 @@ PM 已按唯一链读取 PRODUCT 产品定义/P0/Task、ARCHITECTURE 总体/依�
 
 采用最短可保 env 的发行版持久机制：产品唯一 `/etc/default/grub.d/zz-xui-kernel-default.cfg` 内容为具名 XUI 标识与一个准确 quoted `GRUB_DEFAULT` full ID assignment，权限0644；只创建/更新这一个 default drop-in，必要时创建标准 drop-in 目录。已有非本产品格式同名文件或按 `LC_ALL=C` 源顺序位于其后的 drop-in 是明确冲突，不覆盖用户内容/不随意改名绕过。原主配置、其它 drop-in/生成器/菜单/内核/启动参数保持。
 
-Task 在修改前重新读取当前状态，精确匹配前端确认 snapshot 和选择；无匹配拒绝执行，不换新目标。先用标准 `LC_ALL=C grub-mkconfig` 无 `-o` 生成一次只供私有准备解析的真实预览，真实 exit0、目标仍有效且所有非 `00_header` 菜单生成内容与当前菜单保持才继续；不向公开日志输出整份配置。必要末次读取防止准备期间来源换代。写唯一 drop-in 后一次固定 `LC_ALL=C update-grub`，标准工具生成真实 `/boot/grub/grub.cfg`。所有用户值只取当前服务候选并引用成单个受约束参数/字面量，无 shell/路径/URL/命令输入。
+Task 在修改前重新读取当前状态，精确匹配前端确认 snapshot 和选择；无匹配拒绝执行，不换新目标。先用标准 `LC_ALL=C grub-mkconfig` 无 `-o` 生成一次只供私有准备解析的真实预览，真实 exit0、目标仍有效且所有非 `00_header` 菜单生成内容与当前菜单保持才继续；不向公开日志输出整份配置。标准 `10_linux` 随旧式标题 default 生成的、已按两版本源码验证的标题兼容重写行，在切换准确 full ID 后可正常消失；只排除这些准确语法行比较，其它菜单项、命令和参数必须保持，不据此放开任意 default 重写。必要末次读取防止准备期间来源换代。写唯一 drop-in 后一次固定 `LC_ALL=C update-grub`，标准工具生成真实 `/boot/grub/grub.cfg`。所有用户值只取当前服务候选并引用成单个受约束参数/字面量，无 shell/路径/URL/命令输入。
 
 完成后必须固定读取 actual config/menu/env/installed，与当前 menu 的实际持久 default 解析结果核对所选 full ID/包/release；核其它菜单、启动参数与 env 保持。标准工具 exit0 只是一项退出事实，不是设置完成。持久 default 匹配而 next_entry 仍指其它项时报告“持久默认已设置、现有下一次覆盖仍优先”，不声称下一次实际运行一定为目标。读取/生成期间真实变化、部分写入、非0、断连或回读失败如实保存，不自动回滚/repair/retry。具体固定读命令、解析分工和 Go 接口由 Worker 在上述真实支持与边界内最小实现。
 
