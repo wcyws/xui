@@ -1,0 +1,106 @@
+# 正常 System 重启 Node 与真实新启动观察 — #2026
+
+## 目标、正式关系与冻结版本
+
+冻结 v1，2026-10-12。正常 `/system` 明确选择持久 Node 并确认断连影响，沿既定 bodyless `POST /api/v1/nodes/{id}/system/reboot` → 原 HTTP202 queued 九字段 Task → 同库单 Dispatcher、共享认证 SSH 恰一次标准 OS reboot → 有界只读恢复及真实新启动/系统信息 → 原 `/tasks` 与同 DB-key 新 Controller/browser 回看。命令接受、断连、SSH 恢复与 exit0 都不等于新启动；真实 kernel 与既有 next/prev/default 安排分开。
+
+唯一高层授权 [#2026](https://github.com/wcyws/xui/issues/2026)，原件 `/work/xui/.local/supervisor-node-reboot-20261012/assignment.md` 与 live Issue 正文一致，SHA256 `8bd5583ae598b38d0410b030a9f89483ec537fb8b17844cd866f8e0c41fd6626`。tracking [#1076](https://github.com/wcyws/xui/issues/1076)，关联 PM00 [#17](https://github.com/wcyws/xui/issues/17)、PM03 [#269](https://github.com/wcyws/xui/issues/269)、PM16 [#5](https://github.com/wcyws/xui/issues/5)，Supervisor [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM13-2026` 直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm13-node-reboot-2026`，唯一产品分支 `codex/pm13-node-reboot-2026`，基线 `a534516c9dc1242a101160201a96818ad82011d4`。
+
+PM 本人真实 thread `01a12ff9-1a68-7693-a680-30caa2dcbfae`、首非空 turn `01a12ff9-1b2f-78b3-9f2f-eaaf659dc2de` 已核 gpt-6.1-sol/max、never/full、自有 capi 认证/socket/sudo、assigned branch/HEAD 与 global/cwd 归档及非归档完整分页；证据 `.local/node-reboot/preflight/`。独立目标与 oracle 在派工前固定于本文件及 `.local/node-reboot/pm/acceptance-input.json`，SHA256 `5a534ed67a8dde41e770ff05f8176fa2079c15da54b3d92cb83714b1b3bddfd5`。
+
+唯一正式 `WORKER-PM13-2026` 直属 PM13-2026，assigned `/work/xui/.worktrees/worker-pm13-node-reboot-2026`，detached 于本冻结文档提交，返回 commits，不另建分支/PR。初始 gpt-6.1-sol/max：一次执行与失去退出证据后的真实新启动判定、同库取消排空、磁盘经 GRUB 的可重启 Debian 与可亲跑正常 SPA 材料必须共同实现，使用 Worker 允许的 max；never/full、自有 capi，无辅助 agent、不默认 Reviewer。真实创建/首 turn/取版回执和最终生命周期只取原 Issue/消息箱及 PM `.local/node-reboot/worker-{request,created,runtime-receipt}.json`，不预写成功。
+
+启动走 [docs/README](../../../README.md) 唯一链 → USER_REQUIREMENTS → 完整 [DELIVERY](../../../core/DELIVERY.md) → 本 Worker route。首核本人真实 thread/非空 turn/配置权限、cwd/HEAD、自有 HOME/CODEX_HOME/auth/config/gh/socket owner-mode/sudo（不输出秘密）及 global/cwd archived 与非 archived 全分页，以 `WORKER-PM13-2026` 向直属 PM report status/所取版本。消息箱工具 `/work/xui/tools/role-mailbox/role-mailbox`，运行 DB `/work/xui/.local/role-mailbox/state.sqlite3`，通信/创建/收口只取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，Git 只取 [GITHUB](../../../core/GITHUB.md)。首个真实集成 checkpoint 后继续；完整交付才 delivered 并立即自然 final。普通技术自主择优；关键业务、越权路径或业务删除沿 Worker→PM→Supervisor 原链报告。
+
+## 已读来源、接线与 owner
+
+PM 已完整取得本题 C00-F04/F05、C02-F01/F52、C25-F07、C29-F13，以及直接 provider C25-F01、C05-F03/F04/F05/F10、C06-F01/F02/F04/F05、C01-F07/F29/F30/F31/F34 的 CSV/MD 同文合同；读取实际 SystemInfo、TaskCreator/registry/runner/Dispatcher/Feedback、Task store、Run/RunStream/CloseConnection、Controller/StartController、HTTP 与 System/ApiClient/hooks，复用原 [Task 反馈合同](../../PM00/workers/task-feedback.md)。产品取 [PRODUCT](../../../core/PRODUCT.md) P0、中心保存/应用、两层账本限制与 Task；框架取 [ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体、Task 生命周期及依赖方向，缺口取 [STATUS](../../../core/STATUS.md)。
+
+调用链：C29-F13 → C02-F01 注册 C02-F52 thin adapter → C25-F07 `RebootNode(ctx, nodeID)` → 原 C01-F07 验真实持久 Node、C06-F01 创建 Task 与原 Dispatcher admission → 原 RunTask 调已注册 handler → C25-F01/共享 C05-F04 只读前后观察，C05-F05 一次标准命令双流，C05-F03 精确 Node 失效旧连接 → C06-F04/F05、C01-F29/F30 持久阶段/事实/日志 → 原 C01-F31/Task GET/events/Tasks。C01-F34 仅恢复分类。C00-F04 同 caller-owned DB/registry/SSH/creator/Feedback/单 Dispatcher 构造并注册；C00-F05 在唯一 Dispatcher.Start 前分类旧任务，退出取消排空后解绑/关 SSH，DB 仍归 caller。
+
+永久 PM00/PM03/PM13/PM16 ownership 不变。C05-F10 Ping 没有实现，真实恢复用原 Run，不新增 Ping；constructor 注入不当作业务调用。N02-F18/N11-F08 仍 planned，不造 Node IPC。accepted [#2020](apt-update.md)、[#2022](kernel-install.md)、[#2024](kernel-default.md) 与原 Task 反馈只读复用，不恢复旧 Role/运行根/DB-key，不重跑旧矩阵。
+
+## 一次命令与新启动判据
+
+仅支持本题已核 Debian 12/13、Linux `/proc/sys/kernel/random/boot_id` 和 systemd 的标准重启。固定执行一次：
+
+```sh
+LC_ALL=C SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 systemctl --no-ask-password --check-inhibitors=yes reboot
+```
+
+不带 force、ignore-inhibitors、dry-run、boot-loader/firmware/reboot-argument、kexec 或 soft-reboot 操作，不自动 sudo、安装包、切默认、清 env 或 repair。上述环境变量按 systemd 官方语义关闭自动 kexec/soft-reboot 优化以完成真实 kernel 启动，标准关闭及既有启动安排保持。已有 SSH 用户权限不够或 inhibitor 拒绝是本次真实失败。
+
+执行前用原 C25-F01 取得完整 OS/version、kernel、arch、packages、services；用固定 `cat /proc/sys/kernel/random/boot_id` 在该信息前后读有效 UUID，两次必须相同且 OS 为 Debian12/13。前置失败或期间 boot 变化不执行 reboot。保存基线及安全阶段成功后再发一次命令，不把已有 Task payload 当可恢复授权。
+
+执行用 process context，prepare 总限30秒、命令总限30秒。命令返回后恢复观察总限300秒；只读 boot_id 每次最多5秒，失败/同旧 boot 后间隔2秒，不越总 deadline。发现不同 boot_id 后用原 C25-F01 读取完整新系统信息（最多30秒且受剩余总期限限制），再读 boot_id；同一个新 boot 的完整信息才构成新启动证明。核查期间 boot 再变化或信息未完整，保已观察值并继续有界只读观察。最后事实/日志落盘使用原风格独立最多5秒的 persistence context；取消迅速退出，不把恢复脱离进程长期运行。参数为本题固定实现常量，无新用户配置或重试平台。
+
+命令后先调用原精确 `CloseConnection(nodeID)` 使旧 pooled connection 失效；读观察出现失效连接再精确关闭，下一读重新按原 Node/credential/trust 获取连接。不得重录 trust、接受改变的 host key、改变认证或重发 reboot。相同 kernel release 可以是真重启；不同 release 或 SSH 恢复独立不足证明。systemd services 如实记录 active/inactive 等状态，不要求全 active，不据此冒 Core/应用/限制 ready。
+
+## Task 事实、错误与日志
+
+原九字段 Task、domain success→HTTP succeeded、HTTP/common envelope 和 Request-ID 不变。kind/source 均为 `node.reboot`。POST 只取精确 path id，无 body/query 业务输入；nil runtime unavailable、未知 Node not_found，未接受不造成功 Task。原 TaskCreator 和 Dispatcher 的原子 admission 只存本进程 taskID→准确 Node，一次 LoadAndDelete；页面/HTTP 关闭只取消请求或读侧，已接受执行仍归原进程。
+
+本题单一安全 payload：`node_id`、`outcome`（queued/rebooted/failed/unknown）、`stage`（queued/prepare/command/recovery/verify/complete）、`command_outcome`（not_started/accepted/failed/unknown）、nullable `exit_code`、nullable `before`/`after`、可选固定 `error_code`。观察含真实 `boot_id`、UTC `observed_at`、nullable `system_info`；system_info 映射原 provider 的 os/os_version/kernel/arch/packages(name/version)/services(unit/load/active/sub)，不扩 provider。已获得 boot_id 而信息失败时也保存部分真实观察，不伪造完整 after。阶段/结构可在同一结果内按实际必要最小调整，但这组事实及语义不可丢。
+
+- nil RunStream error 才有实际 exit0；原 `ssh.ExitError` 的无 signal 真实非负退出可保存。没有退出证据必须 null，command result 零值不可当0。已知非0为 failed/command failed；准备未执行为 failed/not_started。其它可能执行的断连、超时或 missing exit 是 unknown/command unknown。
+- 保存命令结果后再只读恢复。期限内出现不同 boot_id 且完整新 system_info 同 boot：outcome rebooted；exit 若缺仍 null、command unknown，不能补造0。正常拒绝非0保 failed，不用后来的普通外部开机改写命令成功。
+- 命令接受但始终旧 boot/未取得完整新信息、连接认证或信任恢复失败、取消和进程退出：unknown/明确固定原因，保真实退出及全部观察，不自动重试。原 Task terminal 可 failed 但 payload unknown 表示待确认，UI不得自动重放。
+- progress 只在新启动/完整系统信息确认后100，其它阶段0。Feedback 或最终落盘失败不能隐瞒；保已取得实际事实和 cause，Task runner 按既有错误终态，不用0退出遮盖日志失败。
+- RecoverInterrupted 在唯一 Dispatcher.Start 前只列本 kind 的旧 queued/running，将其 failed/unknown/process_interrupted，保 exit/null、command_outcome、before/after 与已观察 stage；不发 SSH、不恢复 admission、不重放。原 terminal/其它 kind 不改。
+
+实际 stdout/stderr 复用现有本域输出处理和具名 SourceNodeReboot；安全 system 文案说明prepare、一次命令接受/拒绝/未知、有界恢复、不同 boot/完整观察和最终结果。公开日志不复制 credential、配置、完整远端错误或任意 payload；真实命令无输出不伪造。所有日志沿原 Feedback→TaskLog→GET/events/Tasks 的 sequence/stream/source/message/UTC 与 UTF-8/URI规则，读侧零 SSH/零写，不建第二套详情/结果缓存。
+
+## System 交互与既有默认安排
+
+只有来自当前 ApiClient 的持久 Node 可 review/confirm。重启区列精确 Node 与短暂断连影响，明确按节点既有启动安排；沿现有 kernel-default GET/面板独立显示真实持久 default、next_entry 与 prev_saved_entry，读取失败显示未知原因也不伪造。重启无需修改或要求存在 GRUB 默认合同，服务端基线/新 kernel 事实由原 Task payload/日志展示，默认区不冒运行状态。
+
+`ApiClient.rebootNode(nodeId)` 返回 `Result<TaskRecord>`；REST 只 bodyless POST，必须202、九字段、queued、kind/nodeID匹配，unavailable/mock不演示成功。确认取消零 POST；确认最多一次，和 apt/install/default 共用 pending 到真实 POST settle，不提前解除。目标/API source/ABA/generation/刷新或其它选择换代、unmount 与迟到结果沿现有机制隔离，旧确认不能指向新 Node，旧 Task 保准确原 Node/kind链接；unknown 不自动retry。原 available、apt、install、default 和 Tasks 功能保持。原 `/tasks` 直接显示真实payload、阶段/原progress及日志，同DB/key新浏览器按原ID回看；无新增运行事实缓存/新详情页。
+
+## Worker 实际文件与 PM 文档集成
+
+Worker 冻结仅必要文件（新增标明“新”）：
+
+| 文件 | 本题改动 |
+|---|---|
+| 新 `internal/controller/systemops/node_reboot.go`、`node_reboot_test.go` | 一次 admission/命令、boot/system_info、期限/分类/恢复，必要 focused 行为证明 |
+| 新 `internal/controller/httpapi/systemops/node_reboot.go`、`node_reboot_test.go` | C02-F52 bodyless202/common adapter |
+| `internal/controller/app/controller.go`、`controller_test.go` | 原共享资源构造注册、注入及真实接线 |
+| `internal/controller/app/start_controller.go`、`start_controller_test.go` | 原恢复分类/唯一 Start/取消排空闭环 |
+| `internal/controller/httpapi/router.go`、`router_test.go` | 原路由/Services 接入，仅本题新增路由 |
+| `internal/contracts/task/log.go`；必要新 `log_test.go` | 仅具名 node.reboot source/验证 |
+| `web/src/api/ApiClient.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`mockApiClient.ts` | reboot 方法与真实202/Task校验 |
+| `web/src/pages/SystemPage.tsx`；新 `web/src/features/system/NodeRebootPanel.tsx` | 显式Node、影响确认、pending/换代隔离与原Task链接 |
+| `web/src/styles.css` | 必要重启确认布局，沿既有样式 |
+| `web/tests/SystemPage.component.test.mjs`、`restApiClient.contract.test.mjs` | 真实交互/REST合同的必要检查 |
+| 新 `internal/controller/app/node_reboot_production_test.go` | opt-in 外部输入准备同库非空状态、启动/停止/同key重开正常二进制；不替换生产caller/SSH/Task |
+| 自己 `.local/node-reboot/` | 可运行VM/浏览器/SSH脚本、外部输入、binary版本、DB-key、串口/事实/失败原件/README/manifest |
+
+`types.ts`、`useApiData.ts` 已获上层允许，但当前原 TaskRecord/Node/default hooks 足够，默认不改；确有同题必要先在本任务给准确理由后由PM冻结。上述三个目录已授权，仅同题必要拆文件可由PM精确补表；不借目录修改其它业务。`web/build-production.sh` 只运行（命令 PATH 显式加入 `/usr/local/go/bin`；现Go1.25.0已核），执行前保存已亲跑binary/源版本/hash，禁止覆盖唯一原件。其它 Task/SSH/store/schema/migration/Node/cmd代码只读，不删除业务/fallback/兼容逻辑。
+
+PM 单写 assignment 所列 PM13/PM03/PM00/PM16、core 和 catalog 本题段，同一个产品PR；唯一技术落点本文件，Reference决策在 PM13 REFERENCE_NOTES，current原位替换“重启未接”与增加实际provider/source/lifecycle，原#2018/#2020/#2022/#2024证明/缺失限制不扩写。catalog仅 assignment 精确20 IDs 的 name/input/output/calls/called_by_or_actor/debug_event/test/paths/active_worker_task/responsibility/state_contract 及对应MD、真实新增/替代直接边；永久 owner/points/owned paths 不动，C01-F28不动。Worker只能修改本文件下方“Worker 交付”段，给PM跨文档精确缺口；不直接写其它文档，不合并/自归档。
+
+## Reference 与派工前独立亲验
+
+实际官方源码/版本/文件及采用拒绝见 [REFERENCE_NOTES](../REFERENCE_NOTES.md#2026-标准重启与真实新启动)，原件在 PM `.local/node-reboot/references/`。已读 Debian12/13 systemctl reboot/inhibitor/非阻塞，systemd v252/v252.39及 Debian257.13 的 `src/systemctl/systemctl-start-special.c`、`systemctl-logind.c`，Linux v6.1/v6.12 `drivers/char/random.c` boot_id，现 Go x/crypto v0.54.0 `ssh/session.go` 与实际 XUI provider。Worker依实际实现补读，不把已有冻结当免读，不复制外部源码。
+
+先交真实 OS reboot、原共享 SSH 恢复与正常生产接线 checkpoint，再推进最终 UI/完整收口；可使用新正常Controller直接原POST验证早期链，最终必须实际 embedded SPA。Worker自己使用新的 Debian13 或 Debian12、独立 Node/DB-key/输入/UUID；新可重启资源必须从磁盘经固件/GRUB/发行版 initramfs 启动，不能 `qemu -kernel`、容器重启、重启sshd、改boot_id文件或mock整个引导链。保存实际启动命令/串口、kernel、boot_id、镜像和包版本/hash；没有完整EFI/arm64/硬件矩阵声明。
+
+Worker随交参数化最短 prepare-VM/run-production/browser/只读事实读取/停止入口与完整README。PM先审 fixed diff、provider、脚本断言及oracle，再实际运行这些材料和本人预定输入，不自造第二个证明平台、不先accept后补验收。
+
+PM独立目标：新官方 Debian12 genericcloud amd64 `20261006-2623`，datedURL及官方SHA512在预先input，初始官方 `linux-image-6.1.0-53-cloud-amd64`/`6.1.187-1`；用正常既有 install/default UI 准备具体目标 `linux-image-6.1.0-50-cloud-amd64`/`6.1.176-1`/amd64。目标官方main Packages.xz已实际读取，`.deb` 26,484,304bytes/SHA256 `efe19f605b6f54a8352e68d85a629abb2d30b72a085faef603a9152590baa791`，image/实际菜单从该新盘独立读，不沿旧root。新 Node `pm13-2026-reboot-magnolia-A` / `pm13-2026-reboot-juniper-B`，新 `.local/node-reboot/pm/run1/` DB/key，端口23266/23267、Controller22266须先核未占用。身份 `pm13-2026/preserved-client`、配置标记 `PM13-2026-MAGNOLIA-PRESERVED`，完整非空 Draft/immutable revision/applied/Node/credential/Binding、A/B policy/ledger和原Task保全；UUID由新镜像/盘实际取得，不猜菜单ID。
+
+本人核心案例：A normalSystem review/取消零POST，最终一次原POST202→新boot及完整info、实际运行50；B新VM真实 block shutdown inhibitor，标准命令真实非0/未新启动/failed，日志不能给强制替代；A另次真实标准关机服务 ExecStop 延迟超过300秒，使 command已接受但期限内无新启动，保 exit0或实际缺exit/oldboot、unknown/不自动重放，后续普通关机结束发生的新boot单独记录不改旧Task成功。真实延迟只在新验收VM布置标准service，不替换 systemctl/SSH，不改boot_id/默认/force来凑证明。same-kernel newboot、缺退出但已观察新boot、旧boot不能成功等最小focused检查补足边界，不代替真实案例。
+
+每次原Task准确Node/kind/九字段、实际source双流/阶段、SQL=SSE=DOM；关闭页面后process独立执行，按原ID恢复读取。停止Controller后同DB/key新进程、新browser回看相同终态及日志，旧本kind queued/running（含真实记录null/0/non0/before/after）只分类unknown、不SSH/不重放，其它terminal保持。中心完整17表/schema/每列行及BLOB比较，只声明本题Tasks/logs、恢复分类及标准boot/真实telemetry正常推进，绝不“全部DB字节静止”凑保全。节点保SSH host keys/身份、`/etc/xui`/`/var/lib/xui`已有配置/状态/账本限制、内核/initrd/GRUB输入与持久default；GRUB自己的next消费/prev恢复、系统日志/启动状态真实变化独立说明，不能误称产品清账或承诺Core业务ready。没有现场Core时明确材料边界，不伪造Node平台。
+
+只做受影响 Go/Web/REST/TypeScript 与正常 production build、必要真实最小矩阵。失败和原件按不同运行版本保存；PM实际亲跑 executable/source/hash在后续build前另存。本题可再生缓存与必要binary/VM/DB-key/serial/输入/脚本/原件先区分，成功保存验证后才回收；不重hash旧40GB、不执行/修改旧accepted材料。281paused/279accepted、c002、PM17 refs、old-stack.bundle、1498/历史heads、其它工作树/共享.local、两个accepted旧outbox及#2020/#2016Serena缺失与#2024早期PMbinary缺失边界保持。
+
+PM完成fixed-head独立亲验/返修、唯一产品PR与同PR文档merge/Issue关闭、Worker最新自然final/completed-error=null/close精确归档、Git/材料收口后才完整delivered并立即自然final，由Supervisor高层收口/自然交接。未完安全交回用decision保同一任务，压缩按DELIVERY短自查继续，不追加非紧密目标。
+
+## Worker 交付
+
+由唯一Worker随实际成果填写固定commit、实际正常binary/source版本、可运行入口、真实启动/命令/新boot/Task/失败证明、检查、保全与准确限制；无成果时不预写成功。
+
+## PM 独立验收与收口
+
+由PM在亲跑后原位记录实际版本/输入、结果、剩项与材料入口；精确merge和Role终态仅引用原Issue/消息箱实证。
