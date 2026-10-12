@@ -1180,7 +1180,7 @@
 | Responsibility | 统一 body 解码与错误格式。 |
 | Input | HTTP Request |
 | Output | error |
-| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F22;C02-F24;C02-F26;C02-F28;C02-F30;C02-F31;C02-F33;C02-F34;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F52;C02-F53;C02-F54;C02-F55;C02-F59;C02-F60;C02-F62;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74;C10-F09;C02-F01 |
+| Caller / actor | C02-F09;C02-F10;C02-F11;C02-F14;C02-F15;C02-F16;C02-F18;C02-F19;C02-F20;C02-F22;C02-F24;C02-F26;C02-F28;C02-F30;C02-F31;C02-F33;C02-F34;C02-F41;C02-F42;C02-F43;C02-F44;C02-F45;C02-F46;C02-F47;C02-F48;C02-F49;C02-F51;C02-F53;C02-F54;C02-F55;C02-F59;C02-F60;C02-F62;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F72;C02-F74;C10-F09;C02-F01 |
 | Calls | — |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。F18复用本解码入口读取四组presence-aware DTO，不增加第二套body读取；具体对象/组null规则见F18。 F20复用本入口解码空struct请求；{}及null接受，unknown忽略但不成为编译override。 C02-F28消费精确新PATCH map DTO：JSON格式/类型/trailing由本decoder，unknown/null/空patch语义交F28；原decoder不变。 #2024附属C02-F01 default adapter沿原single-object/1MiB/EOF检查，领域selection decoder拒绝重复/未知/缺项/null/非string；不接受命令/路径。 |
 | Result / debug | API_BAD_JSON |
@@ -1955,7 +1955,7 @@
 | Input | node_id |
 | Output | Task |
 | Caller / actor | C02-F01 |
-| Calls | C25-F07;C02-F02;C02-F03 |
+| Calls | C25-F07;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_REBOOT |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
