@@ -11,7 +11,8 @@ import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, 
  */
 
 import { parse, stringify, isLosslessNumber } from 'lossless-json';
-import type { ApiClient, TaskObserver } from './ApiClient';
+import type { ApiClient, TaskObserver, TaskRecordObserver } from './ApiClient';
+import { watchTaskRecordEvents } from './taskEvents';
 import { err, ok, type ApiError, type Result } from './errors';
 import { unavailableApiClient } from './unavailableApiClient';
 import type {
@@ -421,6 +422,9 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 }
 
 class RestApiClient implements ApiClient {
+  watchTaskRecordEvents(taskId: string, after: string, observer: TaskRecordObserver): () => void {
+    return watchTaskRecordEvents(taskId, after, observer, parseTaskRecord);
+  }
   async cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>> {
     const result = await templateRequest(`/api/v1/nodes/${encodeURIComponent(sourceId)}/clone`, 'POST',
       (v): v is CloneNodeResult => isObject(v) && Object.keys(v).length === 4 && isObject(v.node) &&

@@ -32,6 +32,7 @@ import type {
   NodeSummary,
   Task,
   TaskRecord,
+	TaskLogRecord,
   TaskLogEntry,
   XrayConfigSnapshot,
 } from './types';
@@ -42,6 +43,14 @@ export interface TaskObserver {
   onTask: (task: Task) => void;
   /** Called for each newly appended log line (after onTask for the same tick). */
   onLog?: (entry: TaskLogEntry) => void;
+}
+
+export interface TaskRecordObserver {
+  onTask: (task: TaskRecord) => void;
+  onLog: (log: TaskLogRecord) => void;
+  onPage: (after: string) => void;
+  onEnd: (after: string) => void;
+  onError: (error: import('./errors').ApiError) => void;
 }
 
 export interface ApiClient {
@@ -115,6 +124,7 @@ export interface ApiClient {
   listTaskRecords(): Promise<Result<TaskRecord[]>>;
   /** Read the exact accepted Task ID without converting to a rich Task. */
   getTaskRecord(taskId: string): Promise<Result<TaskRecord>>;
+  watchTaskRecordEvents(taskId: string, after: string, observer: TaskRecordObserver): () => void;
   listTasks(): Promise<Result<Task[]>>;
   getTask(id: string): Promise<Result<Task>>;
   /** Subscribe to observable Task updates. Returns an unsubscribe function. */

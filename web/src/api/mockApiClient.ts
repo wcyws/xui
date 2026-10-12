@@ -21,7 +21,7 @@ import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, 
  */
 
 import { unavailableApiClient } from './unavailableApiClient';
-import type { ApiClient, TaskObserver } from './ApiClient';
+import type { ApiClient, TaskObserver, TaskRecordObserver } from './ApiClient';
 import { err, ok, type ApiError, type Result } from './errors';
 import {
   mockDashboardSummary,
@@ -155,6 +155,9 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  watchTaskRecordEvents(taskId: string, after: string, observer: TaskRecordObserver): () => void {
+    return unavailableApiClient.watchTaskRecordEvents(taskId, after, observer);
+  }
   cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailableApiClient.cloneNode(sourceId, input); }
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>> { return unavailableApiClient.exportAllClients(input); }
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailableApiClient.exportStaticSubscription(input); }

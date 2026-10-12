@@ -82,6 +82,16 @@ export interface TaskRecord {
   updated_at: string;
 }
 
+/** Production persistent log, with an exact decimal int64 cursor. */
+export interface TaskLogRecord {
+  task_id: string;
+  sequence: string;
+  stream: 'stdout' | 'stderr' | 'system';
+  source: string;
+  message: string;
+  created_at: string;
+}
+
 /**
  * The seven persisted fields returned by the production node-list route.
  * Status, health, and Xray data belong to richer detail/mock views and are not

@@ -70,5 +70,5 @@ export function useTasks() {
 
 export function useTaskRecords(refreshKey = 0) {
   const client = useApiClient();
-  return useAsync<TaskRecord[]>(client, (c) => c.listTaskRecords(), [refreshKey]);
+  return useAsync<TaskRecord[]>(client, (c) => c.listTaskRecords(), [client, refreshKey]);
 }

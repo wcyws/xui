@@ -18,6 +18,7 @@ const taskPersistenceTimeout = 5 * time.Second
 // TaskRunnerRepository is the narrow persistence seam consumed by the task
 // runner.
 type TaskRunnerRepository interface {
+	FeedbackRepository
 	Get(context.Context, string) (contracttask.Task, error)
 	UpdateStatus(context.Context, string, contracttask.Status, string, int) (contracttask.Task, error)
 }
@@ -26,11 +27,12 @@ type TaskRunnerRepository interface {
 type TaskRunner struct {
 	repository TaskRunnerRepository
 	registry   *HandlerRegistry
+	feedback   *Feedback
 }
 
 // NewTaskRunner binds the caller-owned Task repository and handler registry.
 func NewTaskRunner(repository TaskRunnerRepository, registry *HandlerRegistry) *TaskRunner {
-	return &TaskRunner{repository: repository, registry: registry}
+	return &TaskRunner{repository: repository, registry: registry, feedback: NewFeedback(repository)}
 }
 
 // RunTask reads one Task, runs its exact registered handler once, and
@@ -63,12 +65,21 @@ func (r *TaskRunner) RunTask(ctx context.Context, taskID string) (contracttask.T
 		return contracttask.Task{}, err
 	}
 
+	_, feedbackErr := r.feedback.AppendLog(persistCtx, taskID, contracttask.StreamSystem, contracttask.SourceRunner, "Task running.")
 	cancelPersistence()
 	handlerErr := handler(ctx, running)
 	// Cancellation can arrive while the repository waits for its connection,
 	// after the handler has finished. Give terminal persistence its own bound.
 	persistCtx, cancelTerminal := context.WithTimeout(context.WithoutCancel(ctx), taskPersistenceTimeout)
 	defer cancelTerminal()
+	message := "Task handler completed."
+	if handlerErr != nil {
+		message = "Task handler returned an error."
+	}
+	_, logErr := r.feedback.AppendLog(persistCtx, taskID, contracttask.StreamSystem, contracttask.SourceRunner, message)
+	if feedbackErr != nil || logErr != nil {
+		handlerErr = errors.Join(handlerErr, feedbackErr, logErr)
+	}
 	latest, readErr := r.repository.Get(persistCtx, taskID)
 	if readErr != nil {
 		return contracttask.Task{}, errors.Join(handlerErr, readErr)
