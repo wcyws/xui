@@ -4,7 +4,9 @@ package app
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -17,6 +19,7 @@ import (
 	"testing"
 	"time"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
@@ -39,9 +42,60 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/compiler"
 )
 
+type rebootFixtureCredential struct {
+	Type           domaincredentials.CredentialKind `json:"type"`
+	Username       string                           `json:"username"`
+	PrivateKeyFile string                           `json:"private_key_file"`
+	ResourceFile   string                           `json:"resource_file"`
+}
+
+type rebootFixtureGuests struct {
+	Hosts          map[string]string                  `json:"hosts"`
+	Ports          map[string]int                     `json:"ports"`
+	PrivateKeyFile string                             `json:"private_key_file"`
+	Credentials    map[string]rebootFixtureCredential `json:"credentials"`
+}
+
+func (g rebootFixtureGuests) credential(side string) (domaincredentials.CreateCredentialInput, error) {
+	spec, explicit := g.Credentials[side]
+	if !explicit {
+		spec = rebootFixtureCredential{Type: domaincredentials.CredentialKindPrivateKey, Username: "root", PrivateKeyFile: g.PrivateKeyFile}
+	}
+	input := domaincredentials.CreateCredentialInput{Type: spec.Type, Username: spec.Username}
+	switch spec.Type {
+	case domaincredentials.CredentialKindPassword:
+		info, err := os.Stat(spec.ResourceFile)
+		if err != nil || info.Mode().Perm() != 0600 {
+			return input, errors.New("password resource must be the caller-owned private 0600 file")
+		}
+		raw, err := os.ReadFile(spec.ResourceFile)
+		var resource struct {
+			Username string `json:"username"`
+			Password string `json:"password"`
+		}
+		if err != nil || json.Unmarshal(raw, &resource) != nil || resource.Password == "" {
+			return input, errors.New("private password resource could not be read")
+		}
+		if input.Username == "" {
+			input.Username = resource.Username
+		}
+		input.Secret = []byte(resource.Password)
+	case domaincredentials.CredentialKindPrivateKey:
+		raw, err := os.ReadFile(spec.PrivateKeyFile)
+		if err != nil || len(raw) == 0 {
+			return input, errors.New("private SSH key fixture could not be read")
+		}
+		input.Secret = raw
+	default:
+		return input, errors.New("fixture credential type must be password or private_key")
+	}
+	return input, nil
+}
+
 // External-input opt-in fixture: only prepare nonempty caller-owned data and
 // control the normal executable. It never replaces SSH, reboot or production
-// Task execution. Guests are fresh disks booted through BIOS and GRUB.
+// Task execution. Node endpoints can be caller-provided VMs or existing test
+// disks; Controller preparation makes no SSH connection to either endpoint.
 func TestNodeRebootProductionFixture(t *testing.T) {
 	root := os.Getenv("NODE_REBOOT_PRODUCTION_ROOT")
 	if root == "" {
@@ -61,17 +115,10 @@ func TestNodeRebootProductionFixture(t *testing.T) {
 	if err != nil || json.Unmarshal(raw, &input) != nil || input.NodeA == "" || input.NodeB == "" || input.NodeA == input.NodeB || input.ClientID == "" || input.ControllerPort == 0 {
 		t.Fatal("external input with independent node/client IDs and port required")
 	}
-	var guests struct {
-		Ports          map[string]int `json:"ports"`
-		PrivateKeyFile string         `json:"private_key_file"`
-	}
+	var guests rebootFixtureGuests
 	raw, err = os.ReadFile(filepath.Join(root, "guests.json"))
 	if err != nil || json.Unmarshal(raw, &guests) != nil || guests.Ports["a"] == 0 || guests.Ports["b"] == 0 {
 		t.Fatal("real guest endpoints required")
-	}
-	privateKey, err := os.ReadFile(guests.PrivateKeyFile)
-	if err != nil || len(privateKey) == 0 {
-		t.Fatal("fresh private SSH credential required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Hour)
 	defer cancel()
@@ -94,11 +141,21 @@ func TestNodeRebootProductionFixture(t *testing.T) {
 	}
 	defer closeControllerConnectionManager(c)
 	for i, id := range []string{input.NodeA, input.NodeB} {
-		credential, err := c.Services.CredentialCreator.CreateCredential(ctx, domaincredentials.CreateCredentialInput{Name: input.Case + "-ssh-" + strconv.Itoa(i), Type: domaincredentials.CredentialKindPrivateKey, Username: "root", Secret: privateKey})
+		side := []string{"a", "b"}[i]
+		credentialInput, err := guests.credential(side)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := c.nodeRepository.Create(ctx, domainnodes.Node{ID: id, Alias: []string{input.NodeAAlias, input.NodeBAlias}[i], Host: "127.0.0.1", SSHPort: guests.Ports[[]string{"a", "b"}[i]], CredentialID: credential.ID}); err != nil {
+		credentialInput.Name = input.Case + "-ssh-" + strconv.Itoa(i)
+		credential, err := c.Services.CredentialCreator.CreateCredential(ctx, credentialInput)
+		if err != nil {
+			t.Fatal(err)
+		}
+		host := guests.Hosts[side]
+		if host == "" {
+			host = "127.0.0.1" // Original private-key, port-forwarded VM input.
+		}
+		if _, err := c.nodeRepository.Create(ctx, domainnodes.Node{ID: id, Alias: []string{input.NodeAAlias, input.NodeBAlias}[i], Host: host, SSHPort: guests.Ports[side], CredentialID: credential.ID}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -150,6 +207,7 @@ func TestNodeRebootProductionFixture(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	seedRebootFixtureSnapshots(t, ctx, db, []string{input.NodeA, input.NodeB})
 	if _, err := storetemplates.NewRepository(db, tx).Create(ctx, templates.Template{ID: input.Case + "/preserved-template", Name: input.Marker, Payload: json.RawMessage(`{"schema_version":1,"fixture":"preserved"}`)}); err != nil {
 		t.Fatal(err)
 	}
@@ -258,6 +316,113 @@ func TestNodeRebootProductionFixture(t *testing.T) {
 		kernelWriteJSON(t, filepath.Join(root, fmt.Sprintf("response-%d.json", command.ID)), response)
 	}
 	t.Fatal(ctx.Err())
+}
+
+// This explicit fixture control repairs only absent declared snapshot rows in
+// an already running caller-owned root, using the original repository. It does
+// not start another Controller, overwrite existing observations, or use SSH.
+func TestNodeRebootProductionSeedSnapshot(t *testing.T) {
+	root := os.Getenv("NODE_REBOOT_PRODUCTION_ROOT")
+	if root == "" {
+		t.Skip("explicit seed_snapshot fixture control with caller-owned root")
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "input.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var input struct {
+		NodeA string `json:"node_a"`
+		NodeB string `json:"node_b"`
+	}
+	if json.Unmarshal(raw, &input) != nil || input.NodeA == "" || input.NodeB == "" {
+		t.Fatal("existing exact fixture input required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	db, err := OpenControllerDB(ctx, ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: 5 * time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	seedRebootFixtureSnapshots(t, ctx, db, []string{input.NodeA, input.NodeB})
+	kernelWriteJSON(t, filepath.Join(root, "seed-snapshot-result.json"), map[string]any{"operation": "seed_snapshot", "node_ids": []string{input.NodeA, input.NodeB}, "source": "original UpsertLatest only absent rows", "declared_readiness": "offline; fixture is not Core-ready evidence"})
+}
+
+func seedRebootFixtureSnapshots(t *testing.T, ctx context.Context, db *sql.DB, nodeIDs []string) {
+	t.Helper()
+	repo := storesnapshots.NewRepository(db, storecore.NewTransactor(db))
+	for _, id := range nodeIDs {
+		if _, err := repo.GetLatest(ctx, id); err == nil {
+			continue
+		} else if !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatal(err)
+		}
+		if err := repo.UpsertLatest(ctx, telemetry.NodeSnapshot{NodeID: id, State: telemetry.NodeSnapshotStateOffline, ObservedAt: time.Now().UTC()}); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestNodeRebootFixtureSnapshotSeedOnlyFillsAbsentObservations(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer closeControllerConnectionManager(c)
+	ctx := context.Background()
+	credential, err := c.Services.CredentialCreator.CreateCredential(ctx, domaincredentials.CreateCredentialInput{Name: "snapshot-seed-fixture", Type: domaincredentials.CredentialKindPassword, Username: "root", Secret: []byte("declared-test-only")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ids []string
+	for _, id := range []string{"seed-existing", "seed-absent"} {
+		if _, err := c.nodeRepository.Create(ctx, domainnodes.Node{ID: id, Alias: id, Host: "127.0.0.1", SSHPort: 22, CredentialID: credential.ID}); err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, id)
+	}
+	repo := storesnapshots.NewRepository(db, storecore.NewTransactor(db))
+	existing := telemetry.NodeSnapshot{NodeID: ids[0], State: telemetry.NodeSnapshotStateNotReady, ObservedAt: time.Now().UTC().Add(-time.Hour)}
+	if err := repo.UpsertLatest(ctx, existing); err != nil {
+		t.Fatal(err)
+	}
+	seedRebootFixtureSnapshots(t, ctx, db, ids)
+	actual, err := repo.GetLatest(ctx, ids[0])
+	if err != nil || !reflect.DeepEqual(actual, existing) {
+		t.Fatal("seed overwrote existing historical observation", actual, err)
+	}
+	absent, err := repo.GetLatest(ctx, ids[1])
+	if err != nil || absent.State != telemetry.NodeSnapshotStateOffline || absent.ObservedAt.IsZero() {
+		t.Fatal(absent, err)
+	}
+}
+
+func TestNodeRebootFixtureCredentialsUsePrivateResourceAndPreserveKeyInput(t *testing.T) {
+	directory := t.TempDir()
+	resource := filepath.Join(directory, "resource.json")
+	if err := os.WriteFile(resource, []byte(`{"username":"root","password":" declared test password "}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	key := filepath.Join(directory, "private-key")
+	if err := os.WriteFile(key, []byte("declared fixture key\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	guests := rebootFixtureGuests{PrivateKeyFile: key, Credentials: map[string]rebootFixtureCredential{"a": {Type: domaincredentials.CredentialKindPassword, ResourceFile: resource}}}
+	a, err := guests.credential("a")
+	if err != nil || a.Type != domaincredentials.CredentialKindPassword || a.Username != "root" || string(a.Secret) != " declared test password " {
+		t.Fatal("private resource credential was not preserved exactly")
+	}
+	b, err := guests.credential("b")
+	if err != nil || b.Type != domaincredentials.CredentialKindPrivateKey || b.Username != "root" || string(b.Secret) != "declared fixture key\n" {
+		t.Fatal("original private-key input changed")
+	}
+	if err := os.Chmod(resource, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := guests.credential("a"); err == nil {
+		t.Fatal("password was read from a public resource file")
+	}
 }
 
 func TestNodeRebootRecoveryPreservesRealRepositoryFacts(t *testing.T) {
