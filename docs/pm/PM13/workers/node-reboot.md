@@ -65,6 +65,7 @@ Worker 冻结仅必要文件（新增标明“新”）：
 | 文件 | 本题改动 |
 |---|---|
 | 新 `internal/controller/systemops/node_reboot.go`、`node_reboot_test.go` | 一次 admission/命令、boot/system_info、期限/分类/恢复，必要 focused 行为证明 |
+| `internal/controller/systemops/system_info.go`、`system_info_test.go` | decision1274 真实Debian12/13反证：仅识别并跳过 `To show all installed unit files use 'systemctl list-unit-files'.` 准确标准展示末行；保原固定命令、完整service行、严格解析及all-or-error，必要原输出/错误近似行检查 |
 | 新 `internal/controller/httpapi/systemops/node_reboot.go`、`node_reboot_test.go` | C02-F52 bodyless202/common adapter |
 | `internal/controller/app/controller.go`、`controller_test.go` | 原共享资源构造注册、注入及真实接线 |
 | `internal/controller/app/start_controller.go`、`start_controller_test.go` | 原恢复分类/唯一 Start/取消排空闭环 |
@@ -78,6 +79,8 @@ Worker 冻结仅必要文件（新增标明“新”）：
 | 自己 `.local/node-reboot/` | 可运行VM/浏览器/SSH脚本、外部输入、binary版本、DB-key、串口/事实/失败原件/README/manifest |
 
 `types.ts`、`useApiData.ts` 已获上层允许，但当前原 TaskRecord/Node/default hooks 足够，默认不改；确有同题必要先在本任务给准确理由后由PM冻结。上述三个目录已授权，仅同题必要拆文件可由PM精确补表；不借目录修改其它业务。`web/build-production.sh` 只运行（命令 PATH 显式加入 `/usr/local/go/bin`；现Go1.25.0已核），执行前保存已亲跑binary/源版本/hash，禁止覆盖唯一原件。其它 Task/SSH/store/schema/migration/Node/cmd代码只读，不删除业务/fallback/兼容逻辑。
+
+2026-10-12 Worker decision1274 的首次正常binary/原POST202 Task在prepare失败、零reboot，原C25-F01把上述systemctl展示末行误作service。PM本人从新Debian12原固定命令取得相同末行，原324包与service rows完整保留，并读 systemd stable252.39/实际Debian257.13 `src/systemctl/systemctl-list-units.c` 的 `output_units_list` 与官方manpage同文。该两文件属于原获授权systemops目录且是本题完整系统信息必需provider修正，PM按上述表精确补齐；不删远端输出、不改fixture环境来使parser通过，不扩provider职责/DTO或降低其它错误校验，旧#1078证明保持自身边界。无业务删除或新审批，继续同一Worker/产品PR与既定亲验输入。
 
 PM 单写 assignment 所列 PM13/PM03/PM00/PM16、core 和 catalog 本题段，同一个产品PR；唯一技术落点本文件，Reference决策在 PM13 REFERENCE_NOTES，current原位替换“重启未接”与增加实际provider/source/lifecycle，原#2018/#2020/#2022/#2024证明/缺失限制不扩写。catalog仅 assignment 精确20 IDs 的 name/input/output/calls/called_by_or_actor/debug_event/test/paths/active_worker_task/responsibility/state_contract 及对应MD、真实新增/替代直接边；永久 owner/points/owned paths 不动，C01-F28不动。v1.1 仅另授权 `docs/catalog/active_function_ownership.csv` 的 C02-F02 行 `called_by_or_actor` 删除准确分号项 `C02-F52`，以及 `docs/catalog/FUNCTION_CONTRACTS.md` 的 C02-F02 block `Caller / actor` 同项同步；与原已授权 F52.calls 删除 C02-F02 及 F52→F02 边同一产品PR闭环。C02-F02 其它字段/caller/源码/owner/points/paths/原证明和 C02-F03 保持；实际字段修改须在本取版记录集成后。Worker只能修改本文件下方“Worker 交付”段，给PM跨文档精确缺口；不直接写其它文档，不合并/自归档。
 

@@ -83,14 +83,14 @@ repositories:
   node_reboot_2026_evidence:
     document: docs/pm/PM13/REFERENCE_NOTES.md
     contract: docs/pm/PM13/workers/node-reboot.md
-    source_files: [src/systemctl/systemctl-start-special.c, src/systemctl/systemctl-logind.c]
+    source_files: [src/systemctl/systemctl-start-special.c, src/systemctl/systemctl-logind.c, src/systemctl/systemctl-list-units.c]
     official_references:
     - https://manpages.debian.org/bookworm/systemd/systemctl.1.en.html
     - https://manpages.debian.org/trixie/systemd/systemctl.1.en.html
     - https://github.com/systemd/systemd-stable/tree/v252.39/src/systemctl
     - https://sources.debian.org/src/systemd/257.13-1~deb13u1/src/systemctl/
     source_versions: bookworm manual 252.36-1~deb12u1; dated PM cloud image package 252.39-1~deb12u2; trixie manual and Debian source 257.13-1~deb13u1; versions kept distinct
-    adopted: one standard systemctl reboot with no-ask-password and check-inhibitors=yes; SYSTEMCTL_SKIP_AUTO_KEXEC=1 and SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1; return means acceptance, followed only by bounded observations using the original authenticated SSH
+    adopted: one standard systemctl reboot with no-ask-password and check-inhibitors=yes; SYSTEMCTL_SKIP_AUTO_KEXEC=1 and SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1; return means acceptance, followed only by bounded observations using the original authenticated SSH; original complete system-info parser only recognizes the exact standard list-units display footer
     rejected: acceptance or exit0 as completed reboot, force or ignored inhibitors, new boot or firmware selection, product fallback command or replay
     verification: concrete published functions and manuals read before dispatch; upstream stable v257.13 URL 404 retained and actual Debian source used; source hashes and exact versions in PM new task materials; live product proof remains pending Worker and PM runs
 - id: linux-boot-id
