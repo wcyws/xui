@@ -77,3 +77,18 @@ PM单写 catalog 仅原高层许可的 C00-F04/F05、C02-F01、C25-F02、C29-F13
 随交原件与可运行入口在 assigned `.local/apt-update/`：`README.md`（PM不同外部input、fresh root/DB/key及normalbuild/run/清理）、`run-production`、`prepare-debian.py`、`browser.mjs`、`input.schema.json`、Debian官方rootfs来源/hash、本地fixture依赖；`verification.md`、r11/result/DB/key/SQL/SSE/browser/SSH/保全/退出原件与初始失败日志。首次真实r8 checkpoint已沿正式消息箱交回，最终r11包含补齐独立非空保全与SQL↔SSE↔DOM。binary SHA256 `61923125b1265791c5da03be571ad99e8bf0e4553df80fade8ccd33c150b1471`。
 
 受影响Go六包、SQLite真实sink失败/恢复最小检查、UTF8、HTTP cause、REST、System组件、TypeScript与原正常build通过；最终测试调整相关包/组件再次通过，原Vite大chunk提醒保留。sink输出seam仅作focused检查，真实执行仅取r11。r1..r10准备/权限/材料/编译原失败完整保存并在README解释，真实断连HTTP BrokenPipe对应unknown；未把假apt/SSH stub/mock PASS当真实执行，未重做#2018矩阵。实际apt/SSH/React官方Reference取证见材料；产品只定向URI userinfo处理、合法UTF8保持，非法byte显式表示，不补造汇总历史。PM本人不同input亲验、同PR current/catalog文档集成及验收合并仍由PM负责。
+
+## PM独立验收与交付
+
+2026-10-12，PM本人审完整产品diff、实际Task/SSH/store/HTTP与System consumer，取回Worker产品/交付两提交至唯一分支：产品 `e0f6b674c2da2f471328751676297891d84e0ddb`，交付材料 `29dea0aa1b60be416dada87445df1dab59c0beac`。冻结v1、产品与本题current/catalog在同一 [PR #2021](https://github.com/wcyws/xui/pull/2021)；最终exact head、实际merge、Issue关闭、Worker close/archive和Git回收取原[#2020](https://github.com/wcyws/xui/issues/2020)与正式消息箱验收材料，不在自身commit预写未来回执。无获准未完成债。
+
+独立预期先于派工保存为 `pm-input.json`；本人使用新 `pm13-2020-亲验甲`/`pm13-2020-亲验乙`、包 `linux-image-6.12.2020-pm13-amd64`、版本 `1.0-pm13→2.0-pm13→3.0-pm13`，自建新DB与严格32-byte Base64 key。复用随交入口，仅将本地fixture包名改为外部输入，不改产品或预期；原Worker输入/DB/key不作oracle。正常命令顺序为 `PATH=/usr/local/go/bin:$PATH bash web/build-production.sh`，随后 `sudo -n -E .local/apt-update/run-production --input <pm-run-input.json> --root <pm-run1> --key-file <pm-fresh-key> --binary <assigned/web/xpanel-controller>`，实跑退出0。
+
+- 正常嵌入SPA `/system` 一次真实POST/202queued → 认证SSH/真实Debian apt2.6.1下载等待 → 原Tasks `running/apt_running` 与真实stdout；关browser后原操作继续一次。成功Task `ac7f88f72d6d733f335fb76270ad9a15` 真exit0/succeeded/completed/raw0，含真实stderr warning；原kernel reader甲版本1→2、乙保持1，手动Refresh仅GET。
+- 真实仓库HTTP503使apt退出100，Task `6fc493b61f9e2b127a3a22fdfcf6acd3` 为failed/exit100；切实际SSH连接，Task `b533a46fac6bbb5254779a11445576a5` 为failed/unknown/null，未冒成功。新Controller PID不同，原成功Task/日志/DOM保持；预置旧queued/running只分类unknown。SSH原件甲恰3次固定apt、乙0次，没有自动重放。
+- PM另以只读SQLite直接核全部37条schema与17表columns/rows/BLOB；原非空Node、Client/Binding、Draft/immutable revision、A/B policy、凭据/trust及旧Task保持，只tasks/task_logs变化。源/keyring/dpkg已安装状态哈希同前。成功/失败/unknown每条SQL六字段与SSE相同，逐流message拼接与真实SSH原bytes相同；sequence/UTCtime/source/stream/message与页面及重开完全一致。首次trust在生产窗口前分列；default polling真实缺xnode127单列，不借此称Node IPC/Agent验收。
+- 受影响Go systemops、HTTP adapter/router、Task/runtime/store/app通过；REST、System交互组件、TypeScript与原正常build通过。非法UTF-8显式表示、跨分片URI认证处理、真实SQLite sink失败/已写前缀与恢复由最小focused检查证明；sink seam不替代上述真实apt。原npm/Vite提醒与受控断连BrokenPipe保留，所有fixture Controller/私有服务正常退出。
+
+本人binary SHA256 `8ce638579cef05964a8db9c80718afa5c99bade8d25cca945113675f0618516a`；原Worker复验包SHA256 `94aa96392c4b92f7870f05e5528d95ad087830115a989c8acc8ecf33355d1913`，177随交文件逐一核hash。最终保全入口 `/work/xui/.local/pm13-apt-update-2020/README.md`：PM独立输入/原件/audit、Worker原失败与最终原件、复验包/官方来源、exact-head review/close/Git材料均从同一入口查。DB/key仅受限本机材料保存，不提交秘密；普通收口不备份项目树/全部Git历史。原assigned地址是执行来源，回收后以该入口为准。
+
+该验收证明两个隔离官方Debian运行根、真实认证SSH、正常Controller/SPA及原Task/kernel消费者；不扩大到生产机群、Node system.apt-update IPC、安装/升级/重启、源/信任修改或自动apt修复。其余目标与全部指定保全保持，唯一Worker及PM生命周期按原层级正常收口。

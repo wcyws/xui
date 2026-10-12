@@ -24,7 +24,7 @@ PM 已直读 contract Task、TaskRepo Create/Get/UpdateStatus/UpdatePayload、Ta
 
 ## 持久日志与生产写入合同
 
-- 新 `TaskLog` 独立于公共 Task：`task_id`、`sequence`、`stream`、`source`、`message`、`created_at`。sequence 是 task 内从1开始的正整数；taskID 原样精确匹配，source 是明确生产来源（至少 `task.runner`、`node.push`），stream 仅 `stdout`/`stderr`/`system`。本轮生产只接安全 system 阶段/结果；不接不受控远端输出、不把system标成终端原始输出。时间由 repository 在写入时产生 UTC。
+- 新 `TaskLog` 独立于公共 Task：`task_id`、`sequence`、`stream`、`source`、`message`、`created_at`。sequence 是 task 内从1开始的正整数；taskID 原样精确匹配，source 是明确生产来源，stream 仅 `stdout`/`stderr`/`system`。#2018生产只接 `task.runner`、`node.push` 的安全system阶段/结果，原验证历史保持；当前 [#2020 apt消费者](../../PM13/workers/apt-update.md#pm独立验收与交付) 仅新增source `node.apt.update`，接固定apt的真实双流及本题system阶段，沿原SQL/GET/events/Tasks消费，不放开任意source或不受控远端输出。时间由 repository 在写入时产生 UTC。
 - 同一 caller DB 新增前向 migration `3008/create_task_logs`；只新增日志表/所需 task-sequence 键，不改历史 migration identity/SQL，不回填日志，不删旧 Task，不增加 cache/中间件/第二持久来源。每条 append 在原 caller-owned transaction 中分配 sequence 并插入，同task并发成功记录顺序唯一；失败不宣称已提交，保原cause，不无限重试。不要在持有长读事务时等待新记录。
 - repository `AppendLog(ctx, log)` 返回持久 sequence；日志只追加。单条 message 最多4096 UTF-8 bytes；无效 stream/source、空taskID/非法UTF-8/超限明确 invalid，缺Task not_found，DB/transaction失败保cause。服务 `AppendLog` 接最多65536 UTF-8 bytes，按字符边界拆成不大于4096 bytes的有序块；超总限先拒绝。分块若后续失败，已提交前缀如实保留并返回错误，不伪造整体原子性。
 - `ListLogs(ctx, taskID, after)` 只读 `sequence > after` 升序，after 是非负整数，单次最多256条。缺Task not_found，存在但无日志返回空；不TrimSpace/默认替换ID，不因空结果建Task。禁止从最新payload/phase合成过去日志。
