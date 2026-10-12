@@ -102,6 +102,16 @@ PM独立目标：新官方 Debian12 genericcloud amd64 `20261006-2623`，datedUR
 
 PM完成fixed-head独立亲验/返修、唯一产品PR与同PR文档merge/Issue关闭、Worker最新自然final/completed-error=null/close精确归档、Git/材料收口后才完整delivered并立即自然final，由Supervisor高层收口/自然交接。未完安全交回用decision保同一任务，压缩按DELIVERY短自查继续，不追加非紧密目标。
 
+## 用户资源补充与独立输入 v2
+
+2026-10-12 已取得 `sup-2026-user-provided-vm-20261012` 及后续覆盖它的 `sup-2026-user-vm-unrestricted-20261012`。用户自建 `10.1.2.22`/root VM 用途及破坏性操作均已授权；中心控制台留本地。凭据和准确原文仅在 Git ignored、0600 的 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，密码不写本任务、报告、Issue、Git或日志。PM13-2026统一安排该VM且当前唯一操作者是PM；唯一Worker只实现/提供材料，不并行连接或操作。停止新增同类自建VM；已有新题VM、真实失败和成功原件保留，类似必要新增VM先由PM给Supervisor具体规格，再找用户。
+
+PM先只读原SSH22取得：Debian12、systemd `252.39-1~deb12u2`、真实运行 `6.1.0-53-amd64`，boot_id `4b82a919-422f-4043-aa79-72478a544d5c`；`/dev/vda1` ext4、BIOS/GRUB正常cmdline、5GiB盘，现有已安装 `linux-image-6.1.0-52-amd64`/`6.1.180-1` 和53/`6.1.187-1`，内核/initrd均存在、grubenv为空；有私网IPv4/公网IPv6，无观察到XUI路径、Node数据库或Core。只读原件 `.local/node-reboot/pm/user-vm-readonly/`；未据此宣称产品ready。第一次resource未指定SSH端口而机械参数失败原件单留，使用标准22后核验成功；未发生远端修改或秘密输出。
+
+上述实际事实取代原“新cloud53→50”亲验假设。原 `.local/node-reboot/pm/acceptance-input.json` 与SHA256 `5a534ed67a8dde41e770ff05f8176fa2079c15da54b3d92cb83714b1b3bddfd5` 不改；新的派工前输入 `.local/node-reboot/pm/acceptance-input-v2-user-vm.json`，SHA256 `878bc8fa5c6d2098aac5336c5cfaf332cc0fbf9be1454e44e3447fde795da5a4`，在任何用户VM产品操作前固定。目标Node `pm13-2026-reboot-user-vm22-A`；NodeB复用已建新题只读比较节点 `pm13-2026-reboot-juniper-B`，不新增VM。中心新 `.local/node-reboot/pm/run2-user-vm/` DB/key及本地22268，用户VM认证经正常Credential/Node/原共享SSH。用正常现有installed/default UI准备准确52真实full菜单ID，随后正常reboot验证新boot与实际52，不为重复accepted安装矩阵重新安装50。真实inhibitor拒绝和>300秒标准关机服务延迟在同用户VM分次明确操作，观察范围/不重放及完整中心/节点保全合同保持。
+
+资源广泛授权不扩产品重装/命令平台，也不要求破坏既有状态；仅本题必要fixture、标准inhibitor/延迟服务和原已授权default操作。没有Core时明示仅OS/kernel及完整系统信息和declared持久账本/限制保全，不冒业务ready。Worker已收到两次最新安排，精确文档取版与实际授权commit沿同一任务补录，无新增审批/checkpoint或Role。
+
 ## Worker 交付
 
 由唯一Worker随实际成果填写固定commit、实际正常binary/source版本、可运行入口、真实启动/命令/新boot/Task/失败证明、检查、保全与准确限制；无成果时不预写成功。
