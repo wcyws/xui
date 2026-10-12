@@ -89,7 +89,7 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
-	api.Handle("GET /api/v1/tasks/{id}/events", taskhttp.NewEventsHandler(services.TaskReader, services.TaskLogReader))
+	api.Handle("GET /api/v1/tasks/{id}/events", taskhttp.NewEventsHandler(services.TaskLogReader))
 	api.Handle("POST /api/v1/nodes/{id}/clone", templatehttp.NewCloneNodeHandler(services.NodeCloner))
 	for _, route := range []string{"POST /api/v1/templates", "PATCH /api/v1/templates/{id}", "DELETE /api/v1/templates/{id}", "GET /api/v1/templates", "GET /api/v1/templates/{id}", "POST /api/v1/templates/{id}/instantiate"} {
 		api.Handle(route, templatehttp.NewHandler(services.TemplateService))

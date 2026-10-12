@@ -23,16 +23,16 @@ const (
 )
 
 type TaskLogReader interface {
+	Get(context.Context, string) (contracttask.Task, error)
 	ListLogs(context.Context, string, int64) ([]contracttask.TaskLog, error)
 }
 
 type EventsHandler struct {
-	tasks TaskReader
-	logs  TaskLogReader
+	logs TaskLogReader
 }
 
-func NewEventsHandler(tasks TaskReader, logs TaskLogReader) *EventsHandler {
-	return &EventsHandler{tasks: tasks, logs: logs}
+func NewEventsHandler(logs TaskLogReader) *EventsHandler {
+	return &EventsHandler{logs: logs}
 }
 
 func (h *EventsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -46,16 +46,13 @@ func (h *EventsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 func (h *EventsHandler) HandleTaskEvents(w http.ResponseWriter, r *http.Request) error {
 	taskID := r.PathValue("id")
 	after, err := parseTaskEventCursor(r)
-	if err == nil && (h == nil || isNilLike(h.tasks) || isNilLike(h.logs)) {
+	if err == nil && (h == nil || isNilLike(h.logs)) {
 		err = derrors.Unavailable("task events are unavailable", "httpapi.tasks.HandleTaskEvents")
 	}
 	var task contracttask.Task
 	var logs []contracttask.TaskLog
 	if err == nil {
-		task, err = h.tasks.GetTask(r.Context(), taskID)
-	}
-	if err == nil {
-		logs, err = h.logs.ListLogs(r.Context(), taskID, after)
+		task, logs, err = h.readTaskEvents(r.Context(), taskID, after)
 	}
 	if err != nil {
 		return joinErrors(err, common.WriteAPIResultContext(w, r.Context(), result.Err[any](err)))
@@ -115,10 +112,7 @@ func (h *EventsHandler) StreamTaskEvents(w http.ResponseWriter, r *http.Request,
 			return nil
 		}
 		var readErr error
-		task, readErr = h.tasks.GetTask(r.Context(), taskID)
-		if readErr == nil {
-			logs, readErr = h.logs.ListLogs(r.Context(), taskID, after)
-		}
+		task, logs, readErr = h.readTaskEvents(r.Context(), taskID, after)
 		if readErr != nil {
 			if r.Context().Err() != nil {
 				return nil
@@ -126,6 +120,16 @@ func (h *EventsHandler) StreamTaskEvents(w http.ResponseWriter, r *http.Request,
 			return eventReadError(w, controller, readErr)
 		}
 	}
+}
+
+// The stream's initial and subsequent reads share the same repository seam.
+func (h *EventsHandler) readTaskEvents(ctx context.Context, taskID string, after int64) (contracttask.Task, []contracttask.TaskLog, error) {
+	task, err := h.logs.Get(ctx, taskID)
+	if err != nil {
+		return task, nil, err
+	}
+	logs, err := h.logs.ListLogs(ctx, taskID, after)
+	return task, logs, err
 }
 
 func parseTaskEventCursor(r *http.Request) (int64, error) {
