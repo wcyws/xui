@@ -89,21 +89,20 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
-- 已交付的内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；安装、升级、重启等写操作的 Task/IPC 链仍须分别实现并返回真实阶段和结果。用户明确触发的危险操作保持目标明确，不因断连自动重复执行。
+- 内核列表 GET 通过 C25-F04/SSH 返回只读结果，不创建 Task；本题 [#2020 apt 索引刷新](workers/apt-update.md) 在原 Task/共享 SSH RunStream 上新增固定显式操作，完整输入、实时输出、退出/unknown及同库回看合同见该任务。安装、升级、重启等其余 Task/IPC 链仍分别实现；用户操作目标明确，断连不自动重复执行。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；无未收口产品 Worker。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前能力由 integrating `PM13-2020` 负责，直属 `SUPERVISOR`，唯一任务 [#2020](workers/apt-update.md)。唯一正式 Worker 按原 Issue 的真实启动回执登记，尚未创建。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
 - 下游 [#1095](https://github.com/wcyws/xui/pull/1095) 已交付 C29-F13 只读内核列表页面；安装、升级、重启、
   命令执行及其 Task/完整运维 UI 仍未闭合，不能把列表读取视为运维整链完成。
-- 当前仅沿 [#1303](https://github.com/wcyws/xui/issues/1303)/[#1304](https://github.com/wcyws/xui/pull/1304)
-  修正文档消费状态；既有验证证据见下列 task，本次未运行产品测试或恢复产品任务。
+- 当前推进正常 System 显式 apt 索引刷新、真实 Task/双流持久日志与原内核 consumer；PM独立亲验、同产品PR文档/catalog及Role/Git收口均属于本题完成边界。旧 [#1303/#1304](https://github.com/wcyws/xui/pull/1304) 是历史文档修复，不限制新能力。
 
 ## 接口与任务证据
 
