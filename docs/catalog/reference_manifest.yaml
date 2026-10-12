@@ -68,6 +68,58 @@ repositories:
     adopted: current installed image and real menu full ID, separate persistent and once/recovery defaults, product fixed-ID drop-in, standard generation and effective config-menu-env readback, unchanged other menu and env
     rejected: setter exit0 as success, available packages or uname as menu proof, clearing next or prev arrangements, generic GRUB interpreter, new bootloader installation or reboot or repair
     verification: fixed published source and official package hashes read; Worker Debian13 saved107 to fixed full-ID94 and PM independent Debian12 numeric0-50 to fixed full-ID47 through normal executable-SPA, original Task-single Dispatcher-shared authenticated SSH, standard tools and effective config readback proven; real other-node readonly write2 failure, full SQL-SSE-DOM logs, same DB-key new Controller-browser and center-env-menu-image preservation verified; no reboot or complete EFI platform proof claimed
+- id: debian-systemd-reboot
+  repository: https://sources.debian.org/src/systemd/
+  local_path: null
+  classification: [official_system_operation_reference]
+  users: [PM13, PM00, PM03, PM16]
+  reference_scope: [standard_reboot, asynchronous_acceptance, explicit_shutdown_inhibitors, noninteractive_command, automatic_kexec_and_soft_reboot_environment]
+  excluded_scope: [force_reboot, ignore_inhibitors, boot_selection_changes, firmware_changes, automatic_repair, command_replay]
+  clone_when: not required; read the concrete Debian published source and upstream stable functions
+  pinned_ref: ['upstream v252', 'upstream stable v252.39', 'Debian 257.13-1~deb13u1']
+  pinned_commit: null
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-12'
+  node_reboot_2026_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/node-reboot.md
+    source_files: [src/systemctl/systemctl-start-special.c, src/systemctl/systemctl-logind.c]
+    official_references:
+    - https://manpages.debian.org/bookworm/systemd/systemctl.1.en.html
+    - https://manpages.debian.org/trixie/systemd/systemctl.1.en.html
+    - https://github.com/systemd/systemd-stable/tree/v252.39/src/systemctl
+    - https://sources.debian.org/src/systemd/257.13-1~deb13u1/src/systemctl/
+    source_versions: bookworm manual 252.36-1~deb12u1; dated PM cloud image package 252.39-1~deb12u2; trixie manual and Debian source 257.13-1~deb13u1; versions kept distinct
+    adopted: one standard systemctl reboot with no-ask-password and check-inhibitors=yes; SYSTEMCTL_SKIP_AUTO_KEXEC=1 and SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1; return means acceptance, followed only by bounded observations using the original authenticated SSH
+    rejected: acceptance or exit0 as completed reboot, force or ignored inhibitors, new boot or firmware selection, product fallback command or replay
+    verification: concrete published functions and manuals read before dispatch; upstream stable v257.13 URL 404 retained and actual Debian source used; source hashes and exact versions in PM new task materials; live product proof remains pending Worker and PM runs
+- id: linux-boot-id
+  repository: https://github.com/torvalds/linux
+  local_path: null
+  classification: [official_kernel_observation_reference]
+  users: [PM13, PM00, PM03, PM16]
+  reference_scope: [kernel_boot_id, same_boot_complete_system_information, missing_ssh_exit_evidence]
+  excluded_scope: [node_ipc_platform, ping_platform, synthetic_boot_marker, core_business_readiness]
+  clone_when: not required; read the fixed Linux proc sysctl implementation
+  pinned_ref: [v6.1, v6.12]
+  pinned_commit: null
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-12'
+  node_reboot_2026_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/node-reboot.md
+    source_files: [drivers/char/random.c]
+    official_references:
+    - https://docs.kernel.org/admin-guide/sysctl/kernel.html#random
+    - https://github.com/torvalds/linux/blob/v6.1/drivers/char/random.c
+    - https://github.com/torvalds/linux/blob/v6.12/drivers/char/random.c
+    - https://cloud.debian.org/images/cloud/bookworm/20261006-2623/
+    - https://cloudinit.readthedocs.io/en/22.4.2/topics/datasources/nocloud.html
+    ssh_library: golang.org/x/crypto@v0.54.0
+    ssh_file: ssh/session.go
+    adopted: real readonly boot_id before and after one command, complete original C25-F01 observation bracketed within the same new boot, nullable actual exit evidence, exact Node pool invalidation preserving original authentication and host trust
+    rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
+    verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; new complete disk boot and production Task-SPA proof remains pending Worker and PM runs
 - id: xray-core
   repository: XTLS/Xray-core
   local_path: reference_projects/Xray-core
