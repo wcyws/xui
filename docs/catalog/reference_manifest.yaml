@@ -3,6 +3,29 @@ policy: minimal direct references; source checkout is driven by concrete impleme
 checkout_root: reference_projects
 managed_by: REVIEWER
 repositories:
+- id: debian-apt
+  repository: https://sources.debian.org/src/apt/2.6.1/
+  local_path: null
+  classification: [official_system_operation_reference]
+  users: [PM13, PM00, PM16]
+  reference_scope: [fixed_index_update, logging_output, real_exit_status, error_on_any]
+  excluded_scope: [package_install_upgrade, source_trust_changes, automatic_apt_repair]
+  clone_when: not required; read the published source release for the concrete operation
+  pinned_ref: '2.6.1'
+  pinned_commit: null
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-12'
+  apt_update_2020_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    source_files: [apt-private/private-update.cc, apt-private/private-cmndline.cc, apt-private/acqprogress.cc, apt-pkg/update.cc]
+    official_references:
+    - https://manpages.debian.org/bookworm/apt/apt-get.8.en.html
+    - https://manpages.debian.org/trixie/apt/apt-get.8.en.html
+    ssh_library: golang.org/x/crypto@v0.54.0
+    ssh_file: ssh/session.go
+    adopted: fixed apt-get -q=1 --error-on=any update, actual stdout/stderr and proven exit status through existing RunStream
+    rejected: quiet level 2 implicit yes, automatic repair or replay, fabricated progress, missing exit status as zero
+    verification: published Debian source and current Go module read; original files and SHA256 retained in PM .local/apt-update/references
 - id: xray-core
   repository: XTLS/Xray-core
   local_path: reference_projects/Xray-core

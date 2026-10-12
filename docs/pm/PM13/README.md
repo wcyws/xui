@@ -96,7 +96,7 @@
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前能力由 integrating `PM13-2020` 负责，直属 `SUPERVISOR`，唯一任务 [#2020](workers/apt-update.md)。唯一正式 Worker 按原 Issue 的真实启动回执登记，尚未创建。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前能力由 integrating `PM13-2020` 负责，直属 `SUPERVISOR`，唯一任务 [#2020](workers/apt-update.md)。唯一正式 `WORKER-PM13-2020` 已从冻结提交 `150316d9` 在自己的 detached 工作树启动并取得版本，正在实现；真实 thread/turn、配置与取版回执见原 Issue 及 PM `.local/apt-update/worker-startup.json`，不复用 accepted Role。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
