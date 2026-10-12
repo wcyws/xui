@@ -15,6 +15,7 @@ import (
 
 const rebootTestOldBoot = "940f2ea0-aaf1-4dc0-a679-80885f959911"
 const rebootTestNewBoot = "22c2ee1b-1595-4064-8e83-5b686a791c10"
+const rebootTestThirdBoot = "453bda98-fb4c-4ec3-afd2-a1799a2f8e7b"
 
 type rebootTestRunner struct {
 	t              *testing.T
@@ -29,6 +30,7 @@ type rebootTestRunner struct {
 	onCommand      func()
 	infoFailure    bool
 	closeErr       error
+	verifyChanged  bool
 }
 
 func (r *rebootTestRunner) Run(ctx context.Context, node, command string, stdin []byte) (sshtransport.CommandResult, error) {
@@ -45,6 +47,9 @@ func (r *rebootTestRunner) Run(ctx context.Context, node, command string, stdin 
 		boot := rebootTestOldBoot
 		if (r.executions > 0 && !r.sameBoot) || (r.prepareChanged && r.bootReads == 2) {
 			boot = rebootTestNewBoot
+		}
+		if r.verifyChanged && r.executions > 0 && r.bootReads%2 == 0 {
+			boot = rebootTestThirdBoot
 		}
 		return sshtransport.CommandResult{Stdout: []byte(boot + "\n")}, nil
 	}
@@ -213,6 +218,97 @@ func TestNodeRebootOldBootAndIncompleteNewInfoRemainUnknownWithinBound(t *testin
 		if latest.Progress != 0 {
 			t.Fatal("unconfirmed progress", latest.Progress)
 		}
+	}
+}
+
+func TestNodeRebootChangingNewBootCannotAcceptCrossBootSystemInfo(t *testing.T) {
+	runner := &rebootTestRunner{verifyChanged: true}
+	service, store, task := rebootTestService(t, runner)
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Millisecond)
+	defer cancel()
+	if err := service.HandleTask(ctx, task); err == nil {
+		t.Fatal("system information spanning two new boots was accepted")
+	}
+	result := rebootTestResult(t, store, task.ID)
+	if result.Outcome != "unknown" || result.Before.BootID != rebootTestOldBoot || result.After.BootID != rebootTestThirdBoot || result.After.SystemInfo != nil || result.ExitCode == nil || *result.ExitCode != 0 || runner.executions != 1 {
+		t.Fatal("changing new boot lost its partial facts or became success")
+	}
+	latest, _ := store.Get(context.Background(), task.ID)
+	if latest.Progress != 0 {
+		t.Fatal("cross-boot progress was confirmed")
+	}
+}
+
+func TestNodeRebootMissingExitAndOldBootStayUnknownWithZeroProgress(t *testing.T) {
+	runner := &rebootTestRunner{sameBoot: true, commandErr: errors.New("no SSH exit was observed")}
+	service, store, task := rebootTestService(t, runner)
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Millisecond)
+	defer cancel()
+	if err := service.HandleTask(ctx, task); err == nil {
+		t.Fatal("missing exit and old boot were accepted")
+	}
+	result := rebootTestResult(t, store, task.ID)
+	latest, _ := store.Get(context.Background(), task.ID)
+	if result.Outcome != "unknown" || result.CommandOutcome != "unknown" || result.ExitCode != nil || result.After.BootID != rebootTestOldBoot || result.After.SystemInfo != nil || latest.Progress != 0 || runner.executions != 1 {
+		t.Fatal("missing exit or new-boot proof was fabricated")
+	}
+}
+
+type rebootFailureStore struct {
+	*defaultTaskStore
+	logCause     error
+	finalCause   error
+	commandRan   bool
+	finalFailure bool
+}
+
+func (s *rebootFailureStore) AppendLog(ctx context.Context, log contracttask.TaskLog) (int64, error) {
+	if s.commandRan && s.logCause != nil && log.Stream == contracttask.StreamSystem {
+		return 0, s.logCause
+	}
+	return s.defaultTaskStore.AppendLog(ctx, log)
+}
+
+func (s *rebootFailureStore) UpdatePayload(ctx context.Context, id string, raw json.RawMessage, phase string, progress int) error {
+	if s.finalCause != nil && progress == 100 {
+		s.finalFailure = true
+		return s.finalCause
+	}
+	return s.defaultTaskStore.UpdatePayload(ctx, id, raw, phase, progress)
+}
+
+func TestNodeRebootPostCommandFeedbackAndFinalPersistenceKeepFailureCauses(t *testing.T) {
+	for _, failLog := range []bool{true, false} {
+		t.Run(map[bool]string{true: "post-command-log", false: "final-persistence"}[failLog], func(t *testing.T) {
+			runner := &rebootTestRunner{}
+			service, original, task := rebootTestService(t, runner)
+			cause := errors.New("declared original persistence cause")
+			store := &rebootFailureStore{defaultTaskStore: original}
+			if failLog {
+				store.logCause = cause
+			} else {
+				store.finalCause = cause
+			}
+			runner.onCommand = func() { store.commandRan = true }
+			service.store = store
+			if err := service.HandleTask(context.Background(), task); err == nil || !errors.Is(err, cause) {
+				t.Fatal("new-boot observation hid the original feedback/persistence error")
+			}
+			result := rebootTestResult(t, original, task.ID)
+			if runner.executions != 1 {
+				t.Fatal("feedback failure repeated the reboot command")
+			}
+			if failLog {
+				if result.Outcome != "rebooted" || result.After.SystemInfo == nil || result.ErrorCode != "reboot.feedback_failed" || result.ExitCode == nil || *result.ExitCode != 0 || result.CommandOutcome != "accepted" {
+					t.Fatal("known new boot or feedback failure was lost")
+				}
+			} else {
+				latest, _ := original.Get(context.Background(), task.ID)
+				if !store.finalFailure || latest.Progress != 0 || result.Outcome != "unknown" || result.ExitCode == nil || *result.ExitCode != 0 {
+					t.Fatal("failed final persistence produced a false persisted success")
+				}
+			}
+		})
 	}
 }
 
