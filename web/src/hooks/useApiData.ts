@@ -13,6 +13,7 @@ import type {
   XrayConfigSnapshot,
 } from '../api';
 import type { KernelPackage } from '../api/types';
+import type { Result } from '../api';
 import { useAsync } from './useAsync';
 
 export function useDashboardSummary() {
@@ -23,6 +24,20 @@ export function useDashboardSummary() {
 export function useNodes(refreshKey = 0) {
   const client = useApiClient();
   return useAsync<NodeSummary[]>(client, (c) => c.listNodes(), [refreshKey]);
+}
+
+// Keep System's explicit write target tied to the client which supplied it,
+// including the render before useAsync clears a changed client's old data.
+export function useSystemNodes() {
+  const client = useApiClient();
+  const state = useAsync<{ source: typeof client; result: Result<NodeSummary[]> }>(
+    client, async (c) => ({ ok: true, value: { source: c, result: await c.listNodes() } }), [client],
+  );
+  if (state.error) return { loading: false, error: state.error, data: null };
+  if (state.loading || state.data?.source !== client) return { loading: true, error: state.error, data: null };
+  return state.data.result.ok
+    ? { loading: false, error: null, data: state.data.result.value }
+    : { loading: false, error: state.data.result.error, data: null };
 }
 
 export function useAvailableKernels(nodeId: string | undefined, refreshKey = 0) {
