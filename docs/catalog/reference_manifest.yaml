@@ -92,7 +92,7 @@ repositories:
     source_versions: bookworm manual 252.36-1~deb12u1; dated PM cloud image package 252.39-1~deb12u2; trixie manual and Debian source 257.13-1~deb13u1; versions kept distinct
     adopted: one standard systemctl reboot with no-ask-password and check-inhibitors=yes; SYSTEMCTL_SKIP_AUTO_KEXEC=1 and SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1; return means acceptance, followed only by bounded observations using the original authenticated SSH; original complete system-info parser only recognizes the exact standard list-units display footer
     rejected: acceptance or exit0 as completed reboot, force or ignored inhibitors, new boot or firmware selection, product fallback command or replay
-    verification: concrete published functions and manuals read before dispatch; upstream stable v257.13 URL 404 retained and actual Debian source used; source hashes and exact versions in PM new task materials; live product proof remains pending Worker and PM runs
+    verification: concrete published functions and manuals read before dispatch; upstream stable v257.13 URL 404 retained and actual Debian source used; source hashes and exact versions in PM new task materials; Worker real Debian13 same-kernel new boot and PM independent supplied Debian12 VM53-to52 via normal System-original202Task-singleDispatcher-sharedSSH confirmed; real shutdown block exit1 and standard350second shutdown delay reached300second unknown, later readonly new boot did not rewrite Task; full SQL-GET-SSE-DOM and same DB-key new Controller-browser plus complete state preservation verified, versions and limitations in the contract
 - id: linux-boot-id
   repository: https://github.com/torvalds/linux
   local_path: null
@@ -119,7 +119,7 @@ repositories:
     ssh_file: ssh/session.go
     adopted: real readonly boot_id before and after one command, complete original C25-F01 observation bracketed within the same new boot, nullable actual exit evidence, exact Node pool invalidation preserving original authentication and host trust
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
-    verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; new complete disk boot and production Task-SPA proof remains pending Worker and PM runs
+    verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
   repository: XTLS/Xray-core
   local_path: reference_projects/Xray-core

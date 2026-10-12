@@ -1958,7 +1958,7 @@
 | Calls | C25-F07;C02-F03 |
 | State / side effect | thin adapter仅一次RebootNode(r.Context(),r.PathValue(id))并复用原common writer成功200→202；不读body、不启动第二执行器、解释payload或伪rebooted。HTTP请求结束不取消已接受process Task；202只接受，真实结果读原Tasks。 |
 | Result / debug | API_NODE_REBOOT；真202queued只接受，失败保domain/writer cause与安全common code/request_id。 |
-| Minimal verification | bodyless精确encoded ID/202原九字段、typed-nil unavailable、domain/writer错误；normalSystem/原Task实际消费及PM独立运行见 docs/pm/PM13/workers/node-reboot.md |
+| Minimal verification | thin bodyless精确encoded ID/202原九字段、typed-nil unavailable、domain及writer错误focused通过；#2026 PM独立用户VM/Debian12、产品操作前v2/新Node-DBkey正常embedded SPA：原System installed-default52→一次bodyless202 Task/原共享SSH→17.625秒不同真实boot并完整308包/85service、运行52；真实block exit1/无新boot和350秒标准关机延迟在300秒内unknown、后来只读新boot不改旧Task；SQL=GET=SSE=DOM、同key新Controller/四新browser零POST、6旧queued/running保null0或7及观察不重放，全17表/schema/各列行BLOB、Node6表/配置身份账本限制/hostkeys及reboot boot输入保全通过。实际版本/原件/局限见 docs/pm/PM13/workers/node-reboot.md#pm-独立验收与收口；原accepted provider证明不扩大，无Core或Docker部署声明。 |
 | Paths | internal/controller/httpapi/systemops/node_reboot.go;internal/controller/httpapi/systemops/node_reboot_test.go;internal/controller/httpapi/router.go |
 | Worker task | docs/pm/PM13/workers/node-reboot.md |
 
@@ -2838,8 +2838,8 @@
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 #2026 C25-F07实际恢复由原C05-F04 Run与精确C05-F03失效旧pool完成；删除本题planned Ping caller，C05-F10及C26-F05目标仍未实现。 |
 | Result / debug | 与网络代理测速区分 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2026 本题实现与正常System/一次Task-SSH、新boot及完整SystemInfo、有界unknown和同DB-key回看验证入口为 docs/pm/PM13/workers/node-reboot.md；原provider证明保持自身版本边界。 |
-| Worker task | C05-F10;docs/pm/PM13/workers/node-reboot.md |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Worker task | C05-F10 |
 
 ## C06-F01 — `CreateTask(kind, nodeID, payload)`
 
@@ -6034,7 +6034,7 @@
 | Calls | C05-F05;C25-F01;C05-F04;C05-F03;C01-F07;C06-F01;C06-F04;C06-F05;C01-F29;C01-F34 |
 | State / side effect | 原Node.Get/TaskCreator/单Dispatcher admission存本进程taskID→精确Node，LoadAndDelete一次，不从payload恢复授权。原C25-F01完整Debian系统info由两次相同boot_id包围，prepare总30秒；一次共享RunStream执行 LC_ALL=C SYSTEMCTL_SKIP_AUTO_KEXEC=1 SYSTEMCTL_SKIP_AUTO_SOFT_REBOOT=1 systemctl --no-ask-password --check-inhibitors=yes reboot，命令总30秒，标准inhibitor/权限拒绝保真非0，缺退出不造0。命令后精确CloseConnection失效旧pool，再原Run只读boot_id，每次≤5秒/间隔2秒/恢复总300秒；不同boot_id且同一个新boot包围完整system_info才rebooted/100，其余0/unknown。缺命令退出可由真实新boot独立确认，但command_outcome仍unknown、exit仍null；已知非0不改成功。原UTF-8/URI双流和安全system经Feedback写同Task/logs，读侧零SSH/零写。退出/重开只分类本kind旧queued/running failed/unknown/process_interrupted，保已有exit/观察/stage/command_outcome，绝不重放；取消和最终持久有界。标准启动安排及认证/host trust保持，无force/repair/改默认/包操作/Ping/NodeIPC，真实kernel独立于next/prev/default，不证明Core业务ready。 |
 | Result / debug | source=node.reboot，reboot_prepare/command/recovery/verify/complete；202或exit0仅接受，真非0failed、无退出null/unknown、新boot及同boot完整系统信息才rebooted；不冒Core/config/limit ready。 |
-| Minimal verification | 必要focused新boot同kernel、missing-exit保null、新boot期间再变化/完整info失败、真非0/反馈失败、旧Task保事实与无admission不覆写；normal production与PM预先独立用户Debian12真实磁盘GRUB目标52、有界unknown/SQL-SSE-DOM/同key新Controller-browser及完整保全入口见 docs/pm/PM13/workers/node-reboot.md；现场验收状态仅取该任务。 |
+| Minimal verification | 必要focused通过：同kernel新boot、缺exit新boot保null/command unknown、旧boot/不完整info/新boot再变不得成功；已知非0不被外部boot洗成功，prepare/反馈失败零命令，重复/无admission零SSH且不覆原事实，命令后日志/最终落盘保cause。Worker独立Debian13原正常binary/Task经完整磁盘BIOS-GRUB真同kernel新boot及同DB-key回看通过；#2026 PM独立用户VM/Debian12、产品操作前v2/新Node-DBkey正常embedded SPA：原System installed-default52→一次bodyless202 Task/原共享SSH→17.625秒不同真实boot并完整308包/85service、运行52；真实block exit1/无新boot和350秒标准关机延迟在300秒内unknown、后来只读新boot不改旧Task；SQL=GET=SSE=DOM、同key新Controller/四新browser零POST、6旧queued/running保null0或7及观察不重放，全17表/schema/各列行BLOB、Node6表/配置身份账本限制/hostkeys及reboot boot输入保全通过。实际版本/原件/局限见 docs/pm/PM13/workers/node-reboot.md#pm-独立验收与收口；原accepted provider证明不扩大，无Core或Docker部署声明。 |
 | Paths | internal/controller/systemops/node_reboot.go;internal/controller/systemops/node_reboot_test.go;internal/controller/app/node_reboot_production_test.go |
 | Worker task | docs/pm/PM13/workers/node-reboot.md |
 
@@ -6641,7 +6641,7 @@
 | Calls | C02-F08;C02-F50;C02-F01;C02-F51;C02-F52 |
 | State / side effect | 仅current source/持久Node供动作，default仍current ready候选/fullID/snapshot/next-prev影响确认，读取失败如实未知。reboot review明确准确Node及短暂断连，取消零POST，确认一次bodyless原F52。apt/install/default/reboot本页共用pending至实际POST settle，source/Node含ABA/刷新/列表选择/unmount隔离迟到；换代失效旧确认，原Task保准确Node/kind。原202只接受，unknown不自动retry；新boot/完整系统info与实际kernel由原Tasks保存并回看，不建前端事实cache/新详情/Task平台。安装/设置默认不等于运行，reboot保持既有next/prev/default安排，OS新boot不推Core/config/limit ready。 |
 | Result / debug | Web显式Node/影响确认；原202仅接受，真实退出/有界恢复/新boot/kernel与系统状态从原Task/日志读取；default与once/prev安排独立显示。 |
-| Minimal verification | #2020实际消费者与PM本人新输入/DB-key正常Controller/SPA→真实Debian/SSH→Task/kernel、同库重开和保全证据见 docs/pm/PM13/workers/apt-update.md#pm独立验收与交付。 #2022准确三字段/202、真实apt/dpkg、SQL-SSE-Tasks/同DB-key重开、失败与不重放验证见 docs/pm/PM13/workers/kernel-install.md#pm-独立验收与收口。 #2024固定实现/最小Go-Web-REST/正常build及PM独立Bookworm50→47、新Node-DBkey生产SPA-HTTP-共享SSH实际成功/只读write2失败、SQL=SSE=DOM、同key新Controller-browser/17表-schema和远端字节保全见 docs/pm/PM13/workers/kernel-default.md#worker-交付与-pm-验收；原provider不重跑历史矩阵。 #2026 本题实现与正常System/一次Task-SSH、新boot及完整SystemInfo、有界unknown和同DB-key回看验证入口为 docs/pm/PM13/workers/node-reboot.md；原provider证明保持自身版本边界。 |
+| Minimal verification | #2020实际消费者与PM本人新输入/DB-key正常Controller/SPA→真实Debian/SSH→Task/kernel、同库重开和保全证据见 docs/pm/PM13/workers/apt-update.md#pm独立验收与交付。 #2022准确三字段/202、真实apt/dpkg、SQL-SSE-Tasks/同DB-key重开、失败与不重放验证见 docs/pm/PM13/workers/kernel-install.md#pm-独立验收与收口。 #2024固定实现/最小Go-Web-REST/正常build及PM独立Bookworm50→47、新Node-DBkey生产SPA-HTTP-共享SSH实际成功/只读write2失败、SQL=SSE=DOM、同key新Controller-browser/17表-schema和远端字节保全见 docs/pm/PM13/workers/kernel-default.md#worker-交付与-pm-验收；原provider不重跑历史矩阵。 #2026 PM独立用户VM/Debian12、产品操作前v2/新Node-DBkey正常embedded SPA：原System installed-default52→一次bodyless202 Task/原共享SSH→17.625秒不同真实boot并完整308包/85service、运行52；真实block exit1/无新boot和350秒标准关机延迟在300秒内unknown、后来只读新boot不改旧Task；SQL=GET=SSE=DOM、同key新Controller/四新browser零POST、6旧queued/running保null0或7及观察不重放，全17表/schema/各列行BLOB、Node6表/配置身份账本限制/hostkeys及reboot boot输入保全通过。实际版本/原件/局限见 docs/pm/PM13/workers/node-reboot.md#pm-独立验收与收口；原accepted provider证明不扩大，无Core或Docker部署声明。 |
 | Paths | web/src/pages/SystemPage.tsx;web/src/hooks/useApiData.ts;web/src/api/ApiClient.ts;web/src/api/restApiClient.ts;web/tests/SystemPage.component.test.mjs;web/tests/restApiClient.contract.test.mjs;web/src/features/system/KernelDefaultPanel.tsx;web/src/features/system/NodeRebootPanel.tsx |
 | Worker task | C29-F13;docs/pm/PM13/workers/apt-update.md;docs/pm/PM13/workers/kernel-install.md;docs/pm/PM13/workers/kernel-default.md;docs/pm/PM13/workers/node-reboot.md |
 

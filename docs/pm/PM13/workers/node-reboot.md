@@ -104,11 +104,11 @@ PM完成fixed-head独立亲验/返修、唯一产品PR与同PR文档merge/Issue�
 
 ## 用户资源补充与独立输入 v2
 
-2026-10-12 已取得 `sup-2026-user-provided-vm-20261012` 及后续覆盖它的 `sup-2026-user-vm-unrestricted-20261012`。用户自建 `10.1.2.22`/root VM 用途及破坏性操作均已授权；中心控制台留本地。凭据和准确原文仅在 Git ignored、0600 的 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，密码不写本任务、报告、Issue、Git或日志。PM13-2026统一安排该VM且当前唯一操作者是PM；唯一Worker只实现/提供材料，不并行连接或操作。停止新增同类自建VM；已有新题VM、真实失败和成功原件保留，类似必要新增VM先由PM给Supervisor具体规格，再找用户。
+2026-10-12 已取得 `sup-2026-user-provided-vm-20261012` 及后续覆盖它的 `sup-2026-user-vm-unrestricted-20261012`。用户自建 `10.1.2.22`/root VM 用途及破坏性操作均已授权；中心控制台在当前开发测试中留本地，最终部署合同见下方PR2030取版记录。凭据和准确原文仅在 Git ignored、0600 的 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，密码不写本任务、报告、Issue、Git或日志。PM13-2026统一安排该VM且当前唯一操作者是PM；唯一Worker只实现/提供材料，不并行连接或操作。停止新增同类自建VM；已有新题VM、真实失败和成功原件保留，类似必要新增VM先由PM给Supervisor具体规格，再找用户。
 
 PM先只读原SSH22取得：Debian12、systemd `252.39-1~deb12u2`、真实运行 `6.1.0-53-amd64`，boot_id `4b82a919-422f-4043-aa79-72478a544d5c`；`/dev/vda1` ext4、BIOS/GRUB正常cmdline、5GiB盘，现有已安装 `linux-image-6.1.0-52-amd64`/`6.1.180-1` 和53/`6.1.187-1`，内核/initrd均存在、grubenv为空；有私网IPv4/公网IPv6，无观察到XUI路径、Node数据库或Core。只读原件 `.local/node-reboot/pm/user-vm-readonly/`；未据此宣称产品ready。第一次resource未指定SSH端口而机械参数失败原件单留，使用标准22后核验成功；未发生远端修改或秘密输出。
 
-上述实际事实取代原“新cloud53→50”亲验假设。原 `.local/node-reboot/pm/acceptance-input.json` 与SHA256 `5a534ed67a8dde41e770ff05f8176fa2079c15da54b3d92cb83714b1b3bddfd5` 不改；新的派工前输入 `.local/node-reboot/pm/acceptance-input-v2-user-vm.json`，SHA256 `878bc8fa5c6d2098aac5336c5cfaf332cc0fbf9be1454e44e3447fde795da5a4`，在任何用户VM产品操作前固定。目标Node `pm13-2026-reboot-user-vm22-A`；NodeB复用已建新题只读比较节点 `pm13-2026-reboot-juniper-B`，不新增VM。中心新 `.local/node-reboot/pm/run2-user-vm/` DB/key及本地22268，用户VM认证经正常Credential/Node/原共享SSH。用正常现有installed/default UI准备准确52真实full菜单ID，随后正常reboot验证新boot与实际52，不为重复accepted安装矩阵重新安装50。真实inhibitor拒绝和>300秒标准关机服务延迟在同用户VM分次明确操作，观察范围/不重放及完整中心/节点保全合同保持。
+上述实际事实取代原“新cloud53→50”亲验假设。原 `.local/node-reboot/pm/acceptance-input.json` 与SHA256 `5a534ed67a8dde41e770ff05f8176fa2079c15da54b3d92cb83714b1b3bddfd5` 不改；资源补充后的产品操作前独立输入 `.local/node-reboot/pm/acceptance-input-v2-user-vm.json`（资源补充晚于Worker创建，不称派工前输入），SHA256 `878bc8fa5c6d2098aac5336c5cfaf332cc0fbf9be1454e44e3447fde795da5a4`，在任何用户VM产品操作前固定。目标Node `pm13-2026-reboot-user-vm22-A`；NodeB复用已建新题只读比较节点 `pm13-2026-reboot-juniper-B`，不新增VM。中心新 `.local/node-reboot/pm/run2-user-vm/` DB/key及本地22268，用户VM认证经正常Credential/Node/原共享SSH。用正常现有installed/default UI准备准确52真实full菜单ID，随后正常reboot验证新boot与实际52，不为重复accepted安装矩阵重新安装50。真实inhibitor拒绝和>300秒标准关机服务延迟在同用户VM分次明确操作，观察范围/不重放及完整中心/节点保全合同保持。
 
 资源广泛授权不扩产品重装/命令平台，也不要求破坏既有状态；仅本题必要fixture、标准inhibitor/延迟服务和原已授权default操作。没有Core时明示仅OS/kernel及完整系统信息和declared持久账本/限制保全，不冒业务ready。已完整读并集成Supervisor已合PR2028精确文档版本 `7e5b3e398c2356799bb19d557d00841cf4dc94e3`（USER_REQUIREMENTS测试VM约定、两条遮蔽密码原文及archive入口），PM实际集成commit `410a5d61aa19018adc9ee192e01c54b79bf1c631`；独立输入v2冻结commit `6f22a7ec`。Worker已收到两次最新安排，须从原链实际fetch/read并集成同文档和本任务v2后回执，未取得前不写已取版。无新增审批/checkpoint或Role。
 
@@ -134,4 +134,23 @@ canonical Node state.db按原migration准备6表非空declared身份/配置/账�
 
 ## PM 独立验收与收口
 
-由PM在亲跑后原位记录实际版本/输入、结果、剩项与材料入口；精确merge和Role终态仅引用原Issue/消息箱实证。
+2026-10-12，PM本人审固定diff、原Task/SSH/provider与实际可运行材料后，使用独立输入v2在用户VM完成正常executable/embedded SPA亲验。派工前v1及其官方image/50包下载、SHA与原新盘保持原件；v2在任何用户VM产品操作前冻结，准确52目标取该VM真实已安装包及完整菜单ID，不追认v2为派工前输入。NodeA为 `pm13-2026-reboot-user-vm22-A`、NodeB为只读比较的 `pm13-2026-reboot-juniper-B`，新中心DB/key在 `.local/node-reboot/pm/run2-user-vm/`。PM是用户VM唯一操作者，Worker未连接或操作；未新增同类VM。
+
+| 实际正常System入口与原Task | 真实结果与证明边界 |
+| --- | --- |
+| installed/default准备 `e192eb29040874b38c082b0b20ddda14` | 原已验default入口选真实完整52菜单ID，单POST202后有效回读默认52；此时仍运行53、boot_id不变。只变化具名default drop-in和grub.cfg，不宣称设置即运行。 |
+| 显式reboot `5706626a60ae8e0fcf28e911b08eeb76` | 取消及Node A→B→A过期确认零POST；双点击仅一次bodyless原202 queued九字段Task，随后关闭页面，后台正常执行。17.625秒，真实exit0/accepted，boot `4b82a919-422f-4043-aa79-72478a544d5c` → `ab0342f1-6610-4f1a-9492-64c347ea7157`，实际 `6.1.0-52-amd64`，同一新boot包围的原完整SystemInfo为Debian12、308包/85服务，与独立原5命令逐项一致；succeeded/rebooted/100。 |
+| 标准shutdown block inhibitor `62893f84b4d8cd54b91ca8f186643d46` | 原 `systemd-inhibit --what=shutdown --mode=block` 已只读核存在，产品单标准命令真实exit1，1.492秒 failed/failed/0、after null、原stderr保持；旧boot未变，没有force、替代命令或恢复观察洗成功。 |
+| 标准ExecStop sleep350 `ee027b1b35c1cffb6f5467d5d36d44d3` | 单标准命令exit0/accepted，300秒内只观察旧boot，301.472秒返回failed/unknown/0及 `reboot.recovery_unconfirmed`，旧after/不完整SystemInfo保持。真实关机服务13:43:29Z开始、13:49:19Z结束；后来只读观察新boot `ca7561ae-0470-4d4b-9d9b-1b66f43d3c2c`/同52，原Task及全部日志完全不改、不重放。第一次只读SSH timeout原件保留，第二次只读成功。 |
+
+四个原Task的九字段和完整日志逐项SQL=GET=SSE=DOM。正常结束原p0进程后，以同DB/key启动p1新Controller与四个fresh browser回看上述记录：全部零POST、字段/payload/logs保持。六个明确declared queued/running旧reboot Task覆盖exit null/0/7及旧before/after，由原StartController仅分类failed/unknown/process_interrupted，保原命令及退出/观察，不从payload重建授权；这些fixture退出不冒真实SSH证据。完整17表schema、每列行及BLOB比较，仅准确Task/log与该六旧Task分类变化，其余中心Draft/身份/绑定/credential/SSH信任、两层账本/限制保持。Node原canonical6表非空declared状态及身份/配置/SSH host keys、内核/initrd/GRUB输入在reboot前后保持，真实标准boot记录另列；B全程boot不变。这里验证OS/kernel与完整SystemInfo及持久状态保全，没有Core，不宣称配置应用、Core服务或额度业务ready。
+
+PM实际首跑p0-integrated-b2 SHA256 `3509faa2a1c1a3c9071b711e1d0c8b042548f33d966fd0eda2d72fc6d0b18ddd`、源码tar/patch/new-files在后续build前另存；固定产品来自Worker `293906cd71536dbb677bd4307eabca28c8fb0455`，PM实际集成 `b2cf31adc3ac17766519e085dce5d2aa04481de5`。fixture `d31363db` 集成为 `254205ab64065253ecc524d79bdbfdbd9046fe6b`；PM该固定源码正常production build为p1，SHA256 `b0d9821b35f262f7e06b316ae84716d26aff609c9d3d2dbe5b5f0fe456b02c88`，源码tar SHA256 `646906d696b3f130a7447b7627e94f837a24ecfae43864d7266db2f0abfc7408`。两binary嵌入的Go VCS metadata分别显示旧base及a88ec4d0/modifiedfalse，不能当本题clean HEAD归属；实际assigned packageDir、固定源码原件与runtime blob逐项同文另证，p1没有另发OS reboot。必要边界测试 `91d7ee34` 集成 `f8eb59b9e4e33cd2e06c53546267d8c333c5e687`，Worker最终交付段 `9d4a69d1` 集成 `0bbee32e97bca23c401fba2ffdbdbe4cf1e04493`。
+
+受影响5 Go包、fixture和必要reboot事实/反馈/持久失败cause、SystemPage/REST合同、TypeScript及正常production build通过；reuse有效原测试，不扩大旧accepted矩阵。并行Web检查的Vite端口提示、首次空snapshot失败、早期Go LSP及原编译/browser失败保持各自原件；REST顺序重跑通过。原锁定依赖build的audit/chunk提示仅记录，不扩依赖变更。
+
+原UI默认/next/prev与实际运行kernel分别显示；用户VM实际grubenv无next/prev覆盖，本次由既有BIOS/GRUB/发行版initramfs正常引导52，不能推出其它EFI/架构或一次性覆盖矩阵。官方Reference、输入、正常启动argv/串口、真实POST/Task/events/DOM与完整状态比较入口为 `.local/node-reboot/pm/independent-verification.md`、`run2-user-vm/pm-normal-reboot-proof.json`、`pm-delay-unknown-tail-proof.json`、`sql-get-sse-dom-p1-{default,success,refusal,unknown}.json`、`controller-restart-preservation.json`、`six-interrupted-task-classification.json` 和 `controller-final-preservation.json`。
+
+Worker正式delivered1298后已自然completed/error=null、queue0；PM已亲读/审工具、版本与原件，核71项交付文件hash及失败原件、自身PID均停止、clean detached最终 `9d4a69d1267237f06612dfd321517d06080d1066`。PR2030六文档的Worker实际取得/集成为 `bbf6362d8265d050a4136709766853118364fcbf`，本题v2边界为 `11bb04a8bd7c847755eaead0b18f4b0bfee792cd`；PM实核六blob与merged a88ec4d0及PM4e4cd004同文，回执已沿原链处理。PM所有本题Controller/browser/新题QEMU已按各自精准停止入口停止，DB/key/磁盘/串口/全部版本与失败保持；用户VM正常运行新52，inhibitor和延迟unit不enabled且inactive。必要Worker材料在回收工作树前保存至 `/work/xui/.local/pm13-node-reboot-2026/worker/` 并按全部文件/hash/权限验证；原目录映射与验收材料取同目录保全收据。
+
+本地中心只为当前开发测试。最终Docker/内外网访问与直接Linux物理机/VM部署合同按PR2030保持，Docker交付/部署验证仍未完成，不混入本能力。281paused/279accepted、指定资源、两个accepted旧outbox、旧Serena和#2024早期PMbinary缺失界限保持，不执行/修改旧root/DB-key或重hash旧40GB。产品同PR current/catalog收口、精确PR head/merge、Issue关闭、Worker close归档及Git/材料结果只引用原[#2026](https://github.com/wcyws/xui/issues/2026)终包和消息箱；未预写merge/accepted。
