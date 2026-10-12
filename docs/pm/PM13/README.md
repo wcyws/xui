@@ -96,7 +96,7 @@
 
 ## 当前状态
 
-- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前唯一 integrating `PM13-2024` 直属稳定 `SUPERVISOR`，在唯一分支 `codex/pm13-kernel-default-2024` 冻结[#2024完整默认项合同](workers/kernel-default.md)，随后创建唯一 `WORKER-PM13-2024`，实际创建/取版回执取本题Issue与消息箱。目标为已安装内核/准确有效菜单与影响确认→原POST202/单Dispatcher/共享SSH→真实默认配置及回读→原Tasks/同DB-key新Controller-browser；冻结不是交付，产品/材料/独立亲验/同PR文档及子链收口仍需完成。已accepted[#2022](workers/kernel-install.md)/[PR #2023](https://github.com/wcyws/xui/pull/2023)和旧[#2020](workers/apt-update.md)/[PR #2021](https://github.com/wcyws/xui/pull/2021)按原Issue/消息箱只读复用，不恢复旧Role/运行环境；#2020收尾缺失事实保持。
+- PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)；当前唯一 integrating `PM13-2024` 直属稳定 `SUPERVISOR`，在唯一分支 `codex/pm13-kernel-default-2024` 以`54e5fdfd`冻结[#2024完整默认项合同](workers/kernel-default.md)，正式创建唯一 `WORKER-PM13-2024`；其实际持久thread/非空首turn/配置/cwd回执见任务与本题Issue/消息箱。目标为已安装内核/准确有效菜单与影响确认→原POST202/单Dispatcher/共享SSH→真实默认配置及回读→原Tasks/同DB-key新Controller-browser；冻结与启动不是交付，产品/材料/独立亲验/同PR文档及子链收口仍需完成。已accepted[#2022](workers/kernel-install.md)/[PR #2023](https://github.com/wcyws/xui/pull/2023)和旧[#2020](workers/apt-update.md)/[PR #2021](https://github.com/wcyws/xui/pull/2021)按原Issue/消息箱只读复用，不恢复旧Role/运行环境；#2020收尾缺失事实保持。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
