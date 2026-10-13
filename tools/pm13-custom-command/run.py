@@ -41,6 +41,8 @@ ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
 ssh.connect(profile['host'], port=profile.get('ssh_port') or 22, username=profile['username'], password=profile['password'])
 process = None
 controller_log = None
+directory_created = False
+remote_execution_stopped = False
 env = dict(os.environ, PATH='/usr/local/go/bin:' + os.environ['PATH'], CUSTOM_COMMAND_PRODUCTION_ROOT=str(root),
            CUSTOM_COMMAND_PLAYWRIGHT=str(args.playwright.resolve()), CUSTOM_COMMAND_CHROMIUM=str(args.chromium.resolve()))
 
@@ -178,6 +180,7 @@ try:
     directory = manifest['remote_directory']
     # A fresh directory avoids overwriting any previous proof or user effects.
     remote('test ! -e ' + shlex.quote(directory) + ' && mkdir -p ' + shlex.quote(directory))
+    directory_created = True
     (root / 'vm-environment.txt').write_bytes(remote('cat /etc/os-release; ssh -V 2>&1; getent passwd $(id -u); readlink /bin/sh'))
     with socket.socket() as listener:
         listener.bind(('127.0.0.1', 0))
@@ -224,8 +227,13 @@ try:
     stop()
     # Stop this run's command and its child processes, preserving other work.
     stop_remote_execution(directory)
+    remote_execution_stopped = True
     save('result.json', {'manifest_sha256': hashlib.sha256(args.manifest.read_bytes()).hexdigest(), 'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(), 'source_diff_sha256': hashlib.sha256(subprocess.check_output(['git', 'diff', 'HEAD'], cwd=repo)).hexdigest(), 'cases': [c['id'] for c in manifest['cases']], 'independent_state_equal': before == after, 'effects': effects, 'controller_stopped': True, 'browser_stopped': True, 'remote_execution_stopped': True})
     print('Complete proof saved in', root)
 finally:
     stop()
-    ssh.close()
+    try:
+        if directory_created and not remote_execution_stopped:
+            stop_remote_execution(directory)
+    finally:
+        ssh.close()
