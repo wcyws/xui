@@ -34,7 +34,7 @@ review 固定当前 API source、Node对象/列表版本、generation 与 comman
 
 ## 直接 provider/consumer 与写入分工
 
-完整适用合同：C25-F11/C02-F53/C29-F13；C00-F04/F05/C02-F01装配；C05-F05及其C05-F02认证信任链；C06-F01/F02/F03/F04/F05与C01-F27/F28/F29/F30/F31；C01-F07原Node.Get确认已保存目标、C01-F34原Task.List分类旧任务；C02-F02/F03/F05/F56/F57、C06-F10、C29-F17原Task消费者。原合同和源码均已核；catalog规划边不冒充生产入口。本题原 commands 尚未注册。
+完整适用合同：C25-F11/C02-F53/C29-F13；C00-F04/F05/C02-F01装配；C05-F05及其C05-F02认证信任链；C06-F01/F02/F03/F04/F05与C01-F27/F28/F29/F30/F31；C01-F07原Node.Get确认已保存目标、C01-F34原Task.List分类旧任务；C02-F02/F03/F05/F56/F57、C06-F10、C29-F17原Task消费者。原合同和源码均已核；原 commands 已实际注册并接正常 System，生产 Task/SSH 和原 Tasks 消费由下方独立亲验证明。
 
 唯一 Worker 直接写全部已授权产品实现、装配、接线与证明材料，PM 实现期间不并写这些文件：
 
@@ -75,7 +75,7 @@ Worker首次真实集成用checkpoint给PM，完整材料/提交与明确远端�
 
 ## 资源和未完成边界
 
-VM `10.1.2.22` 任意用途含破坏/重装已授权，认证只读 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，其ssh_port=0按已核实际默认22使用，不回显或复制profile。Worker是开发验证期间唯一远端写者；PM此时只读或本地工作。交付明确停止其Controller/browser/远端执行并移交，随后PM是亲验唯一写者；不同新run目录保旧原件。
+VM `10.1.2.22` 任意用途含破坏/重装已授权，认证只读 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，其ssh_port=0按已核实际默认22使用，不回显或复制profile。Worker开发验证期间是唯一远端写者，交付消息1347已明确停止其Controller/browser/远端执行并移交；随后PM独占写入亲验，亲验执行也已全部停止。不同新run目录与远端效果保旧原件，精确Role/Git收口取原Issue及消息箱。
 
 STATUS指定c002/锁/refs、PM17保全refs/old-stack.bundle、1498、历史树/shared.local和旧已验binary/DB-key/必要原件保持，原失件事实不改写。不需新VM或Docker宿主写入；当前Controller本地只为测试，最终Docker/LAN已有成果按原证明边界复用。
 
@@ -89,4 +89,10 @@ Worker 完整产品提交 `72b57da7`，可运行材料修订 `711054b1bf0e7a6582
 
 必要Go四包、System component、REST contract和CustomCommand竞态检查通过；原 `web/build-production.sh` 生成的新嵌入SPA正常包通过。首真实全链 `worker/run-03` 已用原mailbox checkpoint消息1343报告。最终 `worker/run-final-05/result.json` 对固定干净源码 `711054b1bf0e7a65826223f10328dbfc1585b772` 的正常包证明exit0/23、断连unknown、真实running/queued中断后同DB/key/newbrowser从原Tasks回看；SQL/GET/SSE/DOM一致，普通URI/长UTF-8/双流/无末尾换行保留，效果前三各一次、queued零次。独立Node/credential/Draft/Client政策/Node配额/贡献账本及schema前后相等。包sha256 `8915faa02b212a40571ce91366a4c78a94fdb3ecead06b91aaace36da32480eb`，manifest sha256 `78e41be87a56ae597db13c49353274266afde68a11fd29457c4d0ae04d53e0a7`。全部运行原件仅 `/work/xui/.local/pm13-custom-command-2041/worker/`，总入口 `verification.json`，不含认证；旧binary/DB/key、失败运行原件与远端效果目录保留。
 
-本次VM为Debian12/root/bash；真实非0仅保exit与收到的双流、完整性false。`run-final-04`立即杀SSH父进程未传出预期前缀，正确unknown/null，失败原件保留；Worker最终示例留0.2秒发送窗口再杀，PM冻结输入不改，未知只保实际收到输出。断连后原pool可保dead transport，材料正常重开Controller取得新pool，不重放旧命令。最终Controller/browser/本命令及子进程全部已停止，`local-execution-after-stop.json`、`all-worker-remote-execution-after-stop.json` 和最终run远端停止前后原件可核；Worker不再远端写，明确交PM13-2041作为后续唯一远端写者。Worker交付不代表PM已验收；PM独立input/亲验、产品集成/merge和领域/global/catalog/Role/Git收口仍由PM记录。
+本次VM为Debian12/root/bash；真实非0仅保exit与收到的双流、完整性false。`run-final-04`立即杀SSH父进程未传出预期前缀，正确unknown/null，失败原件保留；Worker最终示例留0.2秒发送窗口再杀，PM冻结输入不改，未知只保实际收到输出。断连后原pool可保dead transport，材料正常重开Controller取得新pool，不重放旧命令。最终Controller/browser/本命令及子进程全部已停止，`local-execution-after-stop.json`、`all-worker-remote-execution-after-stop.json` 和最终run远端停止前后原件可核；Worker不再远端写并明确移交PM。固定交付9e31c40f与原消息1347的自然completed/error=null已实际核，验收归档及资源回收事实只记原Issue/消息箱。
+
+PM本人已集成Worker产品与材料、完整检查实际provider/consumer及原Task日志边界，并以派工前冻结manifest直接跑新normalbuild、新DB/key与正常嵌入System/原Tasks。原件在 `/work/xui/.local/pm13-custom-command-2041/pm-run-01/`；包sha256 `e643e1f2343aafa4caddfc688b34844c64cc2b2224eabdacae9ee99e02ce90ee`，运行源码HEAD `f433b177421856bbe2a3c0338859e027fa1743b9`，当时未提交变化仅本题授权文档，internal/web/tools产品树与Worker固定交付一致。PM正常build、Go服务/HTTP/root四包、System组件与REST合同检查通过；Worker竞态和未改的原Tasks分页/SSH及其它操作按已有版本复用。
+
+独立成功命令原stdout5179 bytes（1700个“界”、普通含userinfo URI、无末尾换行）、stderr21 bytes精确一致，exit0/output_complete=true且效果一次；另一条双流原stdout22/stderr21 bytes、真实exit23/complete=false。PM原立即断连命令实际保收到的25-byte前缀及效果一次，结果unknown/null/false；真实running/queued在Controller中断后，同DB/key新Controller和newbrowser回看分别保26-byte原前缀/零输出、unknown/null/false，running效果一次、queued零次。Cancel零POST，五条Confirm各一次202，所有新browser回读零POST；无重试或旧授权重建。
+
+PM独立直接查真实SQLite并核HTTP请求/原GET/SSE/Tasks DOM：九字段经原既有SQL/domain `success`→HTTP `succeeded` 映射一致，payload/有序逐流日志完全一致且单记录≤4096 bytes。15个Task/log外独立表的完整行列/BLOB与完整schema前后保持；Node/credential/Draft/Client政策/Node配额/贡献账本未变。原始输入hash仍为预先冻结值，实际Controller/browser及本命令远端子进程已全停；复核结果为本题 `.local/pm-independent-check.json`。产品PR、合并、Worker精确accept/archive与Git资源尾项沿[原Issue #2041](https://github.com/wcyws/xui/issues/2041)同轮记录，不在current预写未来收口或补独立能力。
