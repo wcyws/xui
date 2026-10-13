@@ -96,7 +96,9 @@
 
 ## 当前状态
 
-- [#2026节点重启](workers/node-reboot.md)已接正常System明确Node/断连影响确认→一次bodyless202 Task→同库单Dispatcher/共享认证SSH标准reboot→300秒有界只读恢复。只有不同boot_id且同一新boot完整SystemInfo才rebooted/100；命令接受/断连/SSH恢复不足，unknown保原exit/null及观察且不重放，真实kernel与default/next/prev分列、不推Core业务ready。PM用户VM独立53→52、真实拒绝/延迟unknown、SQL=SSE=DOM/同key新Controller-browser及中心/节点保全见唯一task；原Debian13与失败原件保持。用户VM仍优先单写、不新增同类VM，中心本地仅测试；最终Docker/内外网部署尚未交，取[PRODUCT](../../core/PRODUCT.md#controller-运行与交付裁决)/[STATUS](../../core/STATUS.md)。旧accepted Role/材料不重开。
+- 本题[#2035系统包升级](workers/system-upgrade.md)由 integrating `PM13-2035` 按 v1 合同推进；唯一正式 `WORKER-PM13-2035` 已在项目内 detached 树启动，gpt-6.1-sol/xhigh、never/full，真实thread/首turn/config/持久列表回执在原Issue与PM `.local/system-upgrade/worker-created.json`。实现、PM独立验收、同一产品PR及Worker自然/Git/材料收口沿该任务，不以创建或Ready称交付。
+
+- [#2026节点重启](workers/node-reboot.md)已接正常System明确Node/断连影响确认→一次bodyless202 Task→同库单Dispatcher/共享认证SSH标准reboot→300秒有界只读恢复。只有不同boot_id且同一新boot完整SystemInfo才rebooted/100；命令接受/断连/SSH恢复不足，unknown保原exit/null及观察且不重放，真实kernel与default/next/prev分列、不推Core业务ready。PM用户VM独立53→52、真实拒绝/延迟unknown、SQL=SSE=DOM/同key新Controller-browser及中心/节点保全见唯一task；原Debian13与失败原件保持。用户VM仍优先单写、不新增同类VM，中心本地仅测试；[#2032](../PM00/workers/controller-docker-deployment.md)已交Docker镜像与正常LAN控制链，普通-p/public客户端与生产TLS信任仍按原证明限制；取[PRODUCT](../../core/PRODUCT.md#controller-运行与交付裁决)/[STATUS](../../core/STATUS.md)。旧accepted Role/材料不重开。
 - PM tracking：[#1076](https://github.com/wcyws/xui/issues/1076)。独立能力[#2024完整合同与亲验](workers/kernel-default.md#worker-交付与-pm-验收)由 integrating PM13-2024在唯一产品[PR #2025](https://github.com/wcyws/xui/pull/2025)接通真实installed/准确有效菜单与影响确认→原POST202/单Dispatcher/共享SSH→标准默认配置及有效回读→原Tasks/同DB-key新Controller-browser；PM预先独立Bookworm50→47与真实write2失败、完整保全亲验通过。唯一正式Worker已返回固定成果及可运行材料；精确自然终态/验收归档、Git资源和merge事实只取原Issue/消息箱最终包。accepted[#2022](workers/kernel-install.md)/[PR #2023](https://github.com/wcyws/xui/pull/2023)和旧[#2020](workers/apt-update.md)/[PR #2021](https://github.com/wcyws/xui/pull/2021)按原版本只读复用，不恢复旧Role/运行环境；原#2020与#2016Serena缺失分别留真。
 - C25-F01 系统信息读取与 C25-F04 内核列表 provider 已交付；C02-F50 已由
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
