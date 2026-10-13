@@ -60,12 +60,31 @@ repositories:
     adopted: one marked regular XUI sysctl.d file containing only the selected keys and exact byte readback; later configuration and kernel-module availability may change boot outcome
     rejected: loader exit zero or persistent file as guaranteed reboot or all-connection proof, other configuration edits, global loader execution, new modules-load or service mechanisms
     verification: v252 and v257 loader and sysctl.d manual read; v252 standard-conf and actual VM manual and unit read; VM actually systemd252.39; production execution and reboot verification are separate facts
+- id: systemd-provider-cleanup
+  repository: https://github.com/systemd/systemd
+  local_path: null
+  classification: [official_system_operation_reference]
+  users: [PM13, PM00, PM03, PM16]
+  reference_scope: [exact_service_stop, real_stop_propagation, stop_when_unneeded, separate_stop_and_package_remove_observation]
+  excluded_scope: [disable, mask, force, ignore_dependencies, permanent_stop_guarantee, node_ipc_platform]
+  clone_when: not required; read fixed upstream source and the actual supplied Node
+  pinned_ref: [v252, v257]
+  pinned_commit: ['e8dc52766e1fdb4f8c09c3ab654d1270e1090c8d', '70bae7648f2c18010187c9cf20093155eaa26029']
+  checkout_status: fixed_source_read_only
+  last_verified: '2026-10-13'
+  provider_cleanup_2046_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/provider-cleanup.md
+    source_files: [man/systemctl.xml, man/systemd.unit.xml, src/systemctl/systemctl-start-unit.c, src/core/transaction.c, src/core/unit-dependency-atom.c, src/basic/unit-def.c]
+    adopted: exact service IDs and real dependency effects; independent after_stop and package-owned unit-file observation; one standard stop before explicitly confirmed package remove
+    rejected: unsupported stop dry-run as plan, systemctl exit0 as complete stop proof, uninstall observation forced to match pre-uninstall structure, automatic target expansion
+    verification: v252 actual relevant functions and v257 dependency atoms read; supplied VM is Debian12 with systemd252.39; source comparison and readonly preflight do not claim production execution
 - id: debian-apt
   repository: https://sources.debian.org/src/apt/2.6.1/
   local_path: null
   classification: [official_system_operation_reference]
   users: [PM13, PM00, PM16]
-  reference_scope: [fixed_index_update, exact_kernel_package_install, explicit_upgrade_and_dist_upgrade, current_sources_and_indexes, configuration_preservation, dpkg_package_comparison, native_architecture, dpkg_installed_proof, standard_kernel_hooks, logging_output, real_exit_status, error_on_any, apt_uri_userinfo]
+  reference_scope: [fixed_index_update, exact_kernel_package_install, explicit_upgrade_and_dist_upgrade, explicit_package_remove, actual_apt_scope_guard, current_sources_and_indexes, configuration_preservation, dpkg_package_comparison, native_architecture, dpkg_installed_proof, standard_kernel_hooks, logging_output, real_exit_status, error_on_any, apt_uri_userinfo]
   excluded_scope: [distribution_migration, source_trust_changes, implicit_index_refresh, automatic_apt_repair, default_boot_switch, reboot]
   clone_when: not required; read the published source release for the concrete operation
   pinned_ref: '2.6.1'
@@ -120,6 +139,16 @@ repositories:
     adopted: exact enum modes under current sources and indexes, explicit false implicit-update and force options, confold and UCF configuration preservation, noninteractive configured answers, standard hooks and real dpkg before-after comparison
     rejected: distribution migration, implicit index refresh or reboot, force or autoremove or repair or retry, zero-value exit as zero, exit0 as all-packages-current or Core-ready proof
     verification: fixed official APT upgrade-helper and install-option functions plus dpkg-debconf-ucf sources read; runtime inputs and independent evidence are scoped by the sole task
+  provider_cleanup_2046_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/provider-cleanup.md
+    source_versions: ['2.6.1', '3.0.3']
+    source_commits: ['a626a66fece0a7d680e40b9e35b66e29fe9ae12c', '45bebdfb891535d15e66e860aab1ee7c7b2ecaab']
+    source_files: [doc/apt-get.8.xml, doc/apt.conf.5.xml, apt-private/private-install.cc, apt-pkg/deb/dpkgpm.cc]
+    dpkg_query_source: https://sources.debian.org/data/main/d/dpkg/1.21.23/man/dpkg-query.pod
+    adopted: exact installed package architecture and version; visible actual simulation actions; per-invocation official Pre-Install-Pkgs Version3 hook rejects unconfirmed remove or any install/configure before dpkg; explicit false purge and automatic or force options; conffile and package-unit observations kept separate
+    rejected: simulation as execution guarantee, automatic target expansion, purge or autoremove or upgrade, overriding existing hooks, printing APT configuration space, exit0 as full effect proof
+    verification: fixed APT functions and official dpkg-query source read; v3 actions include both architectures and versions and hook failure aborts before dpkg; Debian12 actual readonly preflight retained; runtime and independent evidence remain scoped by the sole task
 - id: needrestart-kernel-observation
   repository: https://github.com/liske/needrestart
   local_path: null

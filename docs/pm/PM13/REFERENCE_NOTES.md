@@ -1,5 +1,15 @@
 # PM13 参考选择
 
+## #2046 明确服务停止与软件包移除
+
+问题：用户明确选择 service 和 package:architecture 后，如何准确准备并限定影响，经原 Task/认证 SSH 停止服务和移除包，分别保存停止阶段、卸载后与失败/未知事实。
+
+- 固定 systemd v252 commit `e8dc52766e1fdb4f8c09c3ab654d1270e1090c8d` 的 `man/systemctl.xml`、`man/systemd.unit.xml`、`src/systemctl/systemctl-start-unit.c`、`src/core/transaction.c`、`src/core/unit-dependency-atom.c` 和 `src/basic/unit-def.c`：stop 可传播到 RequiredBy/RequisiteOf/BoundBy/ConsistsOf/PropagatesStopTo，forward dependency 的 StopWhenUnneeded 另有实际影响；ExecStop 失败不必使 systemctl 返回非零。采用准确 `.service`、必要真实关系、一次 no-ask-password/job-mode=fail stop 和独立 after_stop，不用 unsupported stop dry-run、disable/mask/ignore-dependencies 或永久停止保证。包移走它提供的 unit 文件是已确认 remove 的实际作用；卸载后按真实归属、文件与包观察解释 LoadState/字段变化，不要求保卸载前结构。v257 commit `70bae7648f2c18010187c9cf20093155eaa26029` 的 dependency atom 定向比较保持这一边界，未现场运行 Debian13。
+- 固定 APT2.6.1 commit `a626a66fece0a7d680e40b9e35b66e29fe9ae12c` 的 `doc/apt-get.8.xml`、`apt-private/private-install.cc`、`apt-pkg/deb/dpkgpm.cc` 和 `doc/apt.conf.5.xml`：remove 保 conffile，purge/autoremove 是不同操作；simulation 不持锁，不能担保执行时方案。Pre-Install-Pkgs 官方 Version3 协议提供真实动作及 old/new version、architecture，hook 非零在 dpkg 前中止。采用全部实际删除包等于明确选择、无 install/configure 的有限方案；一次 remove 的专属临时 hook 校验实际求解，追加而不覆盖原 hooks，丢弃且不输出配置空间，危险/自动选项显式 false。两版本 REMOVE 同时用于 Remove/Purge，故另明确 Purge=false；不把协议标志单独当保配置证明。APT3.0.3 解引用 commit `45bebdfb891535d15e66e860aab1ee7c7b2ecaab` 的 dpkgpm/private-install 关键段已实际比较，V3 与危险动作检查保持。
+- 固定 Debian dpkg1.21.23 `man/dpkg-query.pod` 的 showformat、Package/Architecture/Version/Protected/Essential/Priority、db:Status-Status 与文件归属查询：名称显示可能带架构，包字段不是所有状态都可用；配置保留、包不再 installed 和 unit 文件移除各是独立事实。采用实际精确身份/版本/状态，缺字段保 null，不从包名猜服务归属或从退出零值推完整清理。共享 Run/RunStream、原 aptOutput、Feedback、单 Dispatcher 和 System generation/pending 按本任已读源码复用，未复制外部实现或增加平台。
+
+Supervisor固定原件在 `/work/xui/.local/supervisor-provider-cleanup-20261013/references/`；本任补读的固定 URL/SHA256 原件在 `/work/xui/.local/pm13-provider-cleanup-2046/references/{intake.json,trixie-intake.json}`。本人只读 NodeVM 实核 Debian12/systemd252.39/APT2.6.1/dpkg1.21.23 及真实 show/dpkg/simulation 输出，原管理与配置状态取 `vm-preflight.json`/`debian-read-shapes.json`。本段是冻结依据，实际运行和独立验收仍待完成；最小输入/DTO/命令、同组件 conffile 样本、Worker随交材料及PM派工前独立输入只取 [唯一合同](workers/provider-cleanup.md)，不借旧能力回执冒本题亲验。
+
 ## #2044 单节点有限网络调优
 
 问题：三个明确 sysctl设置如何通过原Task/认证SSH执行，并准确区分运行回读、自有持久输入与部分/未知事实；不建立任意sysctl编辑器或网络加速承诺。
