@@ -1,3 +1,4 @@
+import type { SystemUpgradeMode } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -99,6 +100,7 @@ export interface ApiClient {
   installKernel(nodeId: string, selection: KernelPackage): Promise<Result<TaskRecord>>;
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;
+  runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;
   rebootNode(nodeId: string): Promise<Result<TaskRecord>>;
   getNode(id: string): Promise<Result<NodeDetail>>;

@@ -1,3 +1,4 @@
+import type { SystemUpgradeMode } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -634,6 +635,13 @@ class RestApiClient implements ApiClient {
       const task = parseTaskRecord(v);
       return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.kernel.default' && task.node_id === nodeId && task.status === 'queued';
     }, { entry_id: selection.entry_id, snapshot: selection.snapshot }, 202);
+  }
+
+  runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/upgrade`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.system.upgrade' && task.node_id === nodeId && task.status === 'queued' && task.phase === '' && task.progress === 0;
+    }, { mode }, 202);
   }
 
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {

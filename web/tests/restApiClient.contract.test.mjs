@@ -860,6 +860,20 @@ try {
     const failure=await restApiClient.getKernelDefault('node/exact');assert.equal(failure.error.requestId,'default-error');assert.equal(failure.error.code,'UNAVAILABLE');
     for(const client of [mockApiClient,unavailableApiClient]){assert.equal((await client.getKernelDefault('node/exact')).ok,false);assert.equal((await client.setDefaultKernel('node/exact',selection)).ok,false);}
   }
+  {
+    const task = { id: 'upgrade-task', kind: 'node.system.upgrade', node_id: 'node/exact %2F', payload: { opaque: true }, status: 'queued', phase: '', progress: 0, created_at: timestamp, updated_at: timestamp };
+    for (const mode of ['upgrade', 'dist-upgrade']) {
+      setFetch({ ok: true, request_id: 'upgrade-request', data: task }, 202);
+      assert.deepEqual(await restApiClient.runSystemUpgrade(task.node_id, mode), { ok: true, value: task });
+      assert.equal(calls[0][0], '/api/v1/nodes/node%2Fexact%20%252F/system/upgrade'); assert.equal(calls.length, 1);
+      assert.deepEqual(JSON.parse(calls[0][1].body), { mode });
+    }
+    for (const modified of [{ ...task, node_id: 'other' }, { ...task, kind: 'node.apt.update' }, { ...task, status: 'succeeded' }, { ...task, phase: 'completed' }, { ...task, progress: 100 }, { ...task, extra: true }]) {
+      setFetch({ ok: true, request_id: 'upgrade-request', data: modified }, 202); assert.equal((await restApiClient.runSystemUpgrade(task.node_id, 'upgrade')).error.cause, 'invalid_response');
+    }
+    setFetch({ ok: true, request_id: 'upgrade-request', data: task }, 200); assert.equal((await restApiClient.runSystemUpgrade(task.node_id, 'upgrade')).ok, false);
+    for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.runSystemUpgrade(task.node_id, 'upgrade')).ok, false);
+  }
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();
