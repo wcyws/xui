@@ -81,9 +81,19 @@ PM credential literal `PM00-2032-independent-password`、password/root（secret�
 
 ## Worker交付
 
-已取得冻结 `c6be81f466a742468a0a2de9053611de47e8718d` 与 assignment SHA256 `231bc434df29207f373a769a2cab2e48024cfd7de794d1221ca68cd500b03e49`（同 live #2032 正文）。真实 thread `01a1332d-ac3c-7460-96d5-132bddb6ed62`，首非空 turn `01a1332d-acfc-78b0-802d-77922449c01e`，实际 `gpt-6.1-sol/high`、never/full、自有 capi。assigned 干净 detached，auth/config/gh/socket 均本人0600、sudo可用；完整分页 global非归档4/归档787（8页），cwd非归档1/归档0，本人只在非归档可见。创建原结果由PM保存，取版/配置与分页在本人 `.local/controller-docker/startup/`，首次 `report status/source-acquired` 已回执。
+`WORKER-PM00-2033` 已完成本结果；取得冻结 `c6be81f466a742468a0a2de9053611de47e8718d` 与 assignment SHA256 `231bc434df29207f373a769a2cab2e48024cfd7de794d1221ca68cd500b03e49`（同 live #2032 正文）。真实 thread `01a1332d-ac3c-7460-96d5-132bddb6ed62`，首非空 turn `01a1332d-acfc-78b0-802d-77922449c01e`，实际 `gpt-6.1-sol/high`、never/full、自有 capi。assigned detached，auth/config/gh/socket 均本人0600、sudo可用；完整分页 global非归档4/归档787（8页），cwd非归档1/归档0，本人只在非归档可见。创建原结果由PM保存，配置/取版/分页在本人 `.local/controller-docker/startup/`；当前线程参数明确覆盖全局默认。
 
-按原合同首次回执后独占本题 host/Node 实操；PM仅本地准备。产品及运行结果正在完成，尚未交回操作权，无 PM 验收/合并事实。
+产品提交 `66ded7c39631392d65fce870bd80957e53584ab9`，最终精确context提交 `b43c6f1542f43e36930ef8c0a0890c2323255708`；仅新增Dockerfile/.dockerignore，原producer及所有业务/Go/npm/schema/web源码未改。固定Node22/Go1.25/Debian基底，原 `CGO_ENABLED=0 bash web/build-production.sh` 两次真实构建；逐文件525项tracked必要context保embed markers，所有生成SPA只由freshbuild产生。最终新增image层只有CA、新binary与运行目录，exec ENTRYPOINT，无DB/key/TLS/历史/工具链。Reference固定源码及官方multi-stage/bind/publish/stop已实读；采用产物/持久输入分离，拒绝Core/多进程/数据库平台/latest前端/loopback拓扑。
+
+最终 `linux/amd64` tag `xui-controller:2033-b43c6f15`，image `sha256:a62ac9e4fd9b829739a2aed12c94c4f392c6ccd07093bd4f18027e77b28cfa15`。实际save归档 SHA256 `c604d36a226c4334916f887ef1224d41cb166c9d7c013453c529274269323d1d`，本地 `artifacts/xui-controller-2033-b43c6f15.tar` 与remote `worker/artifacts-b43c6f15/` 原件均保留；首版另tag/archive未覆。镜像提取binary SHA256 `9f90e5cc4929da0f1095fbd0a332263a45e2721db5560e5e0c6c2d0ed3b966b3`，Go1.25.14/CGO0/linux/amd64；其字节与PM前置兼容binary相同，但真实Workerbuild直接消费本题source/context，不以旧binary入镜像。无VCS stamp（.git排除），来源由Git/source tar/per-file manifest与完整buildlog对应。相同提取binary直接在Linux非loopback SPA/API200、SIGTERM exit0，保直接运行版本。
+
+正常HTTP `http://10.1.2.3:18034` / 显式测试TLS `https://10.1.2.3:18434` 新嵌入SPA已亲跑：正常Nodes表单创建credential `eaf46280b6ae8e99883869799a01f598`、Node `606cef902fb7611ee87c6cb315647c28`（独立Worker literal），freshSSH四true/原首次trust、System真实available kernels；fixedapt一次202/queued Task `c9d93e8e9d56282d2a0ff81e3d8dac2d` 实际exit0/succeeded/completed/raw0，14条原日志。正常stop/remove/load同image、同整个DB目录+原key新container/newbrowser回读零POST；旧Task所有字段及日志sequence/message/source/stream/time精确SQL=HTTP=SSE=DOM。随后显式freshSSH/System/第二fixedapt `05789fc2122f4f56f1e5949a8ead80ff` 真exit0、11条日志；最终恰2终态Task25logs，无重放。当前真实apt没有stderr/warning，不合成双流/警告，原provider证据不扩大为本次运行。
+
+缺key、非法filekey、非法env覆盖validfile、显式TLS缺pair/不匹配pair均APP_CONFIG_FAILED/exit1、freshDB目录空、启动preflight早于DB/listener。同DB不同有效32bytekey实际解密失败，正常freshSSH返回原common500/INTERNAL_ERROR，server保credentials.secret_decode；恢复原key新container后freshSSH/System成功。首错key浏览器材料误预期503，已按实际mapper修正500并重跑，失败原件保全，未改产品。
+
+薄可复跑材料在本人 `.local/controller-docker/`：`run-docker.py`、参数化且已实跑替换/停止的 `lifecycle.py`、正常浏览器 `verify-docker.mjs`、`verify-image.py`、`verify-sql.py`、`direct-binary-smoke.py`、README/verification、safe literal/真实IDs/commands、source/contextmanifest、image/binary/buildinfo、全运行/失败/SQL/SSE/DOM/截图/停止metadata及ignored0600DB/key/TLS。PM按README换独立输入亲验；材料版本保留在materials-versions，内容hash清单另存，未用PM DB/key/IDs。只观察LAN；本受限host实际hostnetwork/AppArmor unconfined不是产品特权/部署需求，未实测普通-p/publicclient。显式测试TLS不称生产信任，OS/SSH/System不称Core ready，无reboot/安装/源变更或新VM。
+
+**已交回host/Node操作权。** 所有本人Controller/失败容器已正常SIGTERM停止并移除，最终exit0/running=false/pid0，实际独立ps worker-2033为空，无在途build/host/Node写入/apt；daemon未停改。交回checkpoint message1307与 `operation-handoff.md`，自此未经PM新交棒仅本地材料/交付节整理。全部新增host写入仅remote worker子树，默认daemon/四服务/系统/网络与指定旧保全未改。PM独立验收、唯一PR/合并/Issue与Role收口仍由PM负责；本节不写accepted或未来合并事实。
 
 ## PM独立验收与收口
 
