@@ -2,7 +2,7 @@
 
 ## Controller Docker 部署 #2032
 
-本题 integrating PM00-2032 交付可运行 Controller Docker 镜像与正常部署入口；原单程序/API/嵌入 SPA/SQLite/加密凭据/共享出站SSH和Linux直接运行合同保持，永久ownership不变。完整技术冻结、宿主test写入边界、唯一Worker、派工前独立输入和正常UI/外部Node/同DB-key容器替换的验收预期见[唯一任务](workers/controller-docker-deployment.md)。实际runtime/构建前置已核；镜像与能力验收未完成，不由Dockerfile或宿主旧binary替代。
+Integrating PM00-2032 已交可 save/load/run 的 `linux/amd64` Controller 镜像 `xui-controller:2033-b43c6f15`，原生产单程序/API/嵌入SPA/SQLite/加密凭据/共享出站SSH和Linux直接运行合同保持，永久ownership不变。PM独立正常LAN UI/API、外部Node SSH/System/两次固定apt、同整DB/key新容器/新browser回读与继续控制、旧Task/log不重放、key/TLS拒绝及原key恢复和SIGTERMexit0已通过。实际版本、原件及[build/save/load/run说明](CONTROLLER_DEPLOYMENT.md)、[唯一合同与亲验](workers/controller-docker-deployment.md)是入口。实测LAN；普通-p/public/生产证书信任未实测，受限host runtime不成为产品部署平台要求；本轮完成后的用户手动root接续取任务正文。
 
 ## 当前 Node 最近完整观察与正常详情 #2011
 
