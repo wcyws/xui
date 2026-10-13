@@ -12,7 +12,7 @@
 
 PM cwd `/work/xui/.worktrees/pm10-client-traffic-read-1827`。Worker cwd `/work/xui/.worktrees/pm10-client-traffic-worker-1827`，**获准 detached**，从本合同已提交 head 创建；启动提示给精确 SHA。不得新建实现分支/PR或自行换树。普通稳定 repository 读链，初始 Worker `gpt-6.1-sol/high`，PM `gpt-6.1-sol/max`；权限均 never/full。升档仅按 DELIVERY 原 thread 新 turn，当前目标和权限不变。
 
-消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`。通信/首次核真实 thread、非空 turn、model/effort、权限、自有 Linux HOME/CODEX_HOME/config/认证（不输出 secret）、cwd/HEAD、独立列表可见性与启动 status，按 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。仅操作本人/直属链，不修改工具/DB，不读其他 Role 未提交 diff、个人认证/记忆，不动 #1821 或共享/保全资源。首次真实 integration 用 checkpoint 给 PM；普通状态保存摘要，交付用 delivered 并自然 final。Worker 不读/管理/等待 Zcode。
+消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`。通信/首次核真实 thread、非空 turn、model/effort、权限、自有 Linux HOME/CODEX_HOME/config/认证（不输出 secret）、cwd/HEAD、独立列表可见性与启动 status，按 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。仅操作本人/直属链，不修改工具/DB，不读其他 Role 未提交 diff、个人认证/记忆，不动 #1821 或共享/保全资源。首次真实 integration 用 checkpoint 给 PM；普通状态保存摘要，交付用 delivered 并自然 final。
 
 ## 真实公共 seam 与输入输出
 
@@ -109,7 +109,6 @@ Worker每个已验证内聚部分小步提交，给 commit、变更路径、命�
 
 PM已实际读 `/work/xui/reference_projects/xboard-20260912-4f48e61`，HEAD `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`：`app/Http/Routes/V1/UserRoute.php` 的 GET getSubscribe；`app/Http/Controllers/V1/User/UserController.php:131` 从中心 User 取 u/d；`app/Jobs/TrafficFetchJob.php:32` 独立 incrementEach 入账后才排资格检查。Xboard u/d→本片 Usage 双方向；XUI额外保独立 cycle/lifetime 与完整每Node来源水位。采用中心持久账本与读写分离；不采用商业 plan/倍率、Redis/job拓扑、reset side effect或将读取当节点执行。Worker也实际读这三个起点；不改共享 checkout，Git可用精确 `-c safe.directory=<该路径>` 只读核版本。
 
-Zcode由PM按 [PM范围](../../../core/ZCODE_COLLABORATION.md#owningintegrating-pm)处理：本结果需新服务/DTO/HTTP/composition/UI共验，为当前主线必需，拆分冻结/验收成本高，无独立可丢弃产品包，不填队列、不等待；本轮 fresh 四公开标签 Issue/PR均无OPEN。以后有真实变化再核，不恢复accepted历史。
 
 ## 执行与交付证据
 

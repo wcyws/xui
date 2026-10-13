@@ -79,9 +79,11 @@ PM 独立读完整 fixed diff、真实 provider-consumer、每个 source 输入�
 
 ## 报告与完成
 
-Worker 首次核非空 thread/turn/model/effort/never/full、自有 HOME/CODEX_HOME/auth/socket owner/mode/sudo、detached cwd/HEAD/allowlist、完整持久 thread/list 分页含 cwd、原合同版，再用共享 venv 的 role-mailbox `report --role WORKER-PM16-1999 --kind status` 交来源理解/版本/证明边界/剩余项/写者/下一动作。实现关键共享链形成 checkpoint 时继续授权工作。只通过 `/work/xui/tools/role-mailbox/role-mailbox` 与直属 PM 通信。
+启动及来源理解回执按 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)，使用本题已分配的 detached cwd、冻结版本、allowlist 与 `WORKER-PM16-1999` 标识，经[统一通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)向直属 PM 报告。关键共享链形成真实证据时给 checkpoint，继续授权工作；完整实现、可运行材料和本人新场景证据提交后 delivered 并自然 final。
 
-完整实现、最小可运行材料和本人新场景证据已提交后 `delivered` 并立即自然 final；不自行 accept/archive，不管理 PM 文档/Zcode/其它 Role。PM 独立验收/合理返修、唯一 PR 产品与十文档收口、合并及任务 Issue 关闭/#5 结果同步、Worker 最新自然 completed/error=null/accepted/精确 archive、source→stable bytes/hash 和临时 Git/资源闭合后才向稳定 SUPERVISOR delivered/自然 final。checkpoint 不是审批。原1997/1995/1993/1990/1988final202/1986与 STATUS 全指定保全、1498/十 heads/c002/PM17/old-stack/native/managed/role-probe/shared.local/两历史 accepted未确认和 paused 不动，不 reconcile 或越级调查。
+PM 按 [DELIVERY 的工作方式](../../../core/DELIVERY.md#pm-与-worker-的实际工作方式)独立验收及返修，按 [GITHUB](../../../core/GITHUB.md)完成唯一产品 PR、十份文档及任务 Issue/#5 同步；Worker 自然终态、验收归档、source→stable bytes/hash 和本题临时 Git/资源闭合后，再向稳定 SUPERVISOR delivered 并自然 final。Worker 不自行 accept/archive 或管理 PM 文档及其他 Role。
+
+原1997/1995/1993/1990/1988final202/1986及 STATUS 全指定保全、1498/十 heads/c002/PM17/old-stack/native/managed/role-probe/shared.local/两历史 accepted未确认和 paused 保持，不 reconcile 或越级调查。
 
 ## Worker 本人交付记录
 

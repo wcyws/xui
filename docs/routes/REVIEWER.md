@@ -20,7 +20,6 @@
 短证据包：检查范围/基线、结论、推荐owner/任务、接口与路径、Reference、真实阻塞、下一步和永久证据链接。
 按[统一通信](../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)回执指令、报告阻塞/待裁决和交付短包；完成本次判断及获授权的文档交付后自然返回，由Supervisor处理重要事件、验收及管理归档。
 用户授权账号切换时按[账号情形](../core/DELIVERY.md#账号切换与原链恢复)及[对应继任操作](../core/CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)承接原判断任务。
-只有本次判断涉及公开协作ownership时读[Zcode](../core/ZCODE_COLLABORATION.md#按职责读取)。
 
 ## 具体治理问题核查
 

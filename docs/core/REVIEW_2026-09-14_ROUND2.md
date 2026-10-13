@@ -63,7 +63,7 @@ PM09 的 provider/read-model 与 polling 混写、Task List与单运行collector
 | [routes/PM_INDEX](../routes/PM_INDEX.md) | 全文含真实Worker模板；Reference栏不再只填“无”，须按canonical记录已查范围与实际依据。 |
 | [DELIVERY](DELIVERY.md) | 全文；修复恢复/assigned cwd、文档共享目录、PM Session归档和高层验证责任歧义，默认并发与本轮限制分开。 |
 | [GITHUB](GITHUB.md) | 全文；产品生命周期与文档集成者分开，同一总PR参与者不得自行merge/另建；额度恢复不免除正常fresh核对。 |
-| [ZCODE_COLLABORATION](ZCODE_COLLABORATION.md) | 全文；接口启用、外部运行未知、自然发布/返回验收边界一致；禁止投递项旧“Slot apply”改为当前节点配置Apply。 |
+| [ZCODE_COLLABORATION](https://github.com/wcyws/xui/blob/46479658264e2cd90f40367e97a55f0b59c60d9c/docs/core/ZCODE_COLLABORATION.md) | 全文；接口启用、外部运行未知、自然发布/返回验收边界一致；禁止投递项旧“Slot apply”改为当前节点配置Apply。 |
 | [ARCHITECTURE](ARCHITECTURE.md) | 全文；主链与PRODUCT的中心保存、单配置、A/B额度、Core边界一致；澄清共享包不等于全部归PM00。 |
 | [PRODUCT](PRODUCT.md) | 全文；保留既有业务目标、离线/恢复、身份、Node PATCH、host-key确认等裁决；本次不改。 |
 | [REFERENCES](REFERENCES.md) | 全文；删除契约明确免读、Supervisor一律不查源码和默认经Reviewer入链的歧义；实际阅读与是否clone分开。 |
@@ -74,7 +74,7 @@ PM09 的 provider/read-model 与 polling 混写、Task List与单运行collector
 | [.github/ISSUE_TEMPLATE/config.yml](../../.github/ISSUE_TEMPLATE/config.yml) | 全文；允许blank issue，可承载文档任务，不强造Function。 |
 | [.github/ISSUE_TEMPLATE/function-task.yml](../../.github/ISSUE_TEMPLATE/function-task.yml) | 全文；仅Function用途，目标/路径/最小证明与GITHUB一致。 |
 | [.github/ISSUE_TEMPLATE/pm-tracking.yml](../../.github/ISSUE_TEMPLATE/pm-tracking.yml) | 全文；领域tracking、current与交接字段一致。 |
-| [.github/ISSUE_TEMPLATE/zcode-frozen.yml](../../.github/ISSUE_TEMPLATE/zcode-frozen.yml) | 全文；与协议frozen字段一致；填表不代替PM准入判断，不实际投递。 |
+| [.github/ISSUE_TEMPLATE/zcode-frozen.yml](https://github.com/wcyws/xui/blob/46479658264e2cd90f40367e97a55f0b59c60d9c/.github/ISSUE_TEMPLATE/zcode-frozen.yml) | 全文；与协议frozen字段一致；填表不代替PM准入判断，不实际投递。 |
 | [.github/pull_request_template.md](../../.github/pull_request_template.md) | 治理批次全文；582551d0 已改为 Role/Task 或 document Issue，产品 PM/Function/Worker 字段按适用填写，本次定向核实。 |
 
 另全文读本报告、REVIEW_PROGRESS、BATCH2及PM02领域修复报告；历史仅全文展开本次第二轮用户原文与2026-09-14 Supervisor职责纠正原文，用于核对复用、目录及模型裁决，没有通读历史。PM02 `068d80e5` 的16份修订正文定向核对，不计新全文；此前40份PM08/10/16未重做。

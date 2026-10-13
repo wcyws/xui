@@ -8,4 +8,4 @@
 
 完整能力已亲验；Worker自然final/completed/error=null后已accepted并精确archive原ID，81必要原件加原manifest共82项37218084bytes已实际稳定映射。同PR全部正文/catalog、唯一PR合并/Issue闭合、PM source→stable bytes/hash与树/Git/临时资源闭合后才delivered，随即自然final；最终结果取Issue1997/PR1998。PM自身clean assigned/唯一已合branch/原DB-key及必要证据留Supervisor，不备份checkout/Gitadmin/cache。有Binding目标覆盖、合并、完整内部VLESS/Relay/defaultFreedom仍后继，不称全NodeClone或全模板完成。
 
-本题同事务/DTO/页面确认无划算独立Zcode旁包，不等292、不逐Function派工、不交Worker管Zcode；PM正常规划/收口核新价值。STATUS协作与保全原bytes、1498/c002/PM17/old-stack/native/managed/role-probe/shared.local与十heads、两历史accepted未确认和paused保持。持续授权有效，普通status/ack安静，无独立工作自然结束等现事件。
+STATUS协作与保全原bytes、1498/c002/PM17/old-stack/native/managed/role-probe/shared.local与十heads、两历史accepted未确认和paused保持。持续授权有效，普通status/ack安静，无独立工作自然结束等现事件。

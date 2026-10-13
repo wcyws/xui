@@ -4,17 +4,9 @@
 
 ## 当前协调与工作方式
 
-用户明确允许本轮在**文档工作已完成**的前提下推进项目，原文见[本轮指令](../archive/2026-10-09_USER_DOCUMENT_CLEANUP.md#文档完成后的推进授权)。[#1969](https://github.com/wcyws/xui/issues/1969)的15项整改及[#1973](https://github.com/wcyws/xui/issues/1973)的工作方式落实均已合并、关闭；Supervisor核实该前提后沿正式Role链推进产品。文档责任持续生效，执行只取 [DELIVERY](DELIVERY.md#文档与完成责任)。
+持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
 
-用户[恢复自动推进与交接原文](../archive/2026-10-09_USER_AUTO_RESUME_CORRECTION.md)已生效；SUPERVISOR接管及实际暂停/恢复取[#1403](https://github.com/wcyws/xui/issues/1403)与消息箱当前事实，历史#1978手动暂停不约束新任务。恢复按明确授权和[WORKFLOW](CODEX_ROLE_WORKFLOW.md#暂停与恢复)，不由文档合并推定。
-
-integrating `PM16-1999` 直属稳定 `SUPERVISOR` 已接通并独立验收 [#1999 当前同Node六普通出站显式本地删除](../pm/PM16/workers/outbound-delete-form.md#pm-独立验收与交付)：正常Xray明确单对象/最终确认，存活typed default/dependency精确ID及同级in/out dialer精确tag阻止并定位，完整幸存lossless/顺序与三文本保持。PM本人不同新literal/fresh DB-key正常 embedded SPA 取消/四引用阻止/原Basic-Sockopt改引用/六单删、原Save、同DB-key新Controller/browser六幸存控件/两P0身份路由回读及三份完整HTTP12Compile独立oracle一致；29pure和两启动跨度/两shutdown全schema15表含三个非零snapshot保全，一Save仅目标三列/version+1。组件/23相关入口no-op与两guard/Save失败两字段、TS/normalbuild通过；唯一Worker已自然final/completed-null、accepted/精确archive。产品/十current同唯一PR2000，精确Git/Issue/资源终态取#1999/原消息箱；隐式default可能变化、不自动清引用/补Freedom，VLESS/internal与C13-F03未接Go边界保持。原polling及旧accepted/全部指定保全不动，不称Core网络/Push运行不变。
-
-原 integrating `PM15-1997` 已实现并独立验收 [#1997 已有配置目标显式整份模板替换](../pm/PM15/workers/node-template-replace.md)：正常Templates新 `replace_document:true`/最终确认后，原一次caller tx读current template/已有target/全Binding空，以完整独立四组仅覆写APIAddress交原Patch/一次SaveTx/version+1/readback。允许旧applied及immutable revision且保持，Node/独立A-B/身份/账本/Task/snapshot/资源保持；缺target不初始化、不复制成员/策略、不自动SSH/Compile/Push。原无selector三字段node入口/未配置无applied全Binding空guard及两单值arm保持。唯一正式detached Worker已交固定实现并自然completed/error=null；PM本人独立新literal/freshDB-key、替换前完整oracle的正常embeddedSPA亲验27阶段通过，三Go包完整/REST-page/TS/normalbuild exit0。全15表与完整schema、原Save-Clients-新Controller/browser两P0Compile、target写后SQL500原cause/无data/request_id零partial及显式retry已核。Worker已独立accepted并精确archive，唯一产品PR1998及最终Git/资源终态取Issue1997。
-
-原 integrating PM15-1995按[#1995完整任务](../pm/PM15/workers/node-clone.md)已接通并独立验收正常Nodes从明确已保存源建立新Node/完整独立Document与源已配置A quota/mode（0原义、missing仍missing）。用户明确alias/host/port/已有credential/APIAddress；一次原caller tx读源/新Node/F21空target/F03显式Version2完整Replace-SaveTx/可选A，不复制source成员/身份/B/账本/信任/envelope/applied/Task/资源，不自动SSH/Bootstrap/Compile/Push。Node/F21/A附属Tx已随同一consumer接通，PM独立fresh DB-key的26阶段/31子命令及九Go包无skip、REST-page/TS/normalbuild通过。原PR1996已合/Issue已闭；Worker与PM已accepted/archive，worker94/37604613与pm124/38497879稳定原件/DB-key/normalbinary保持，原decision1068迁移报告测试的窄扩证据取任务。
-
-原#1993整份node模板已由PR1994合并、Issue1993闭，PM/Worker accepted/archive/Git资源闭合；38阶段原Save/Clients/新Controller-browser两P0身份Compile/全15表含snapshot/SQL500证明按未变版本复用，稳定163/20095113+closure11/53133及cleanup107 reuse101/new6/96376分别manifest/DB-key pm/pm-p2取原Issue。原#1990两P0/#1988六outbound、#1962/#1965 Copy与#1978/#1980/#1982/#1984/#1986静态全交，不重验/唤醒accepted。原新NodeClone限两P0active inbound/六active outbound/inactive VLESS保值，零Binding已有配置替换由#1997实现并通过PM独立亲验；有Binding覆盖、合并、完整内部VLESS/Relay、默认Freedom仍后继。原polling保留、全15表/schema不排除snapshot；保存/Compile/运行与GET独立初始化分开。指定保全/1498/两历史accepted未确认/paused保持。
+已交能力及证明边界见下表，精确验收、Role/Git 与资源终态取各原任务。文档工作持续按 [DELIVERY](DELIVERY.md#文档与完成责任)完成，不能用已合并记录代替实际核对。
 
 ## 已有能力与证明边界
 
@@ -73,20 +65,22 @@ integrating `PM16-1999` 直属稳定 `SUPERVISOR` 已接通并独立验收 [#199
 
 ## 尚未闭合的主链
 
-以下是缺口及证明边界，不是派遣队列；具体工作段由Supervisor结合当前授权、有效比较和真实依赖确定。
+以下是缺口及证明边界，不是派遣队列；Supervisor 结合当前授权、有效比较和真实依赖选择工作段。已交能力及原任务入口见上文，不重复其验收流水。
 
-1. **Node 管理与命令**：[#2001已有Node四字段编辑](../pm/PM16/workers/node-edit.md#pm-独立验收与交付)已接通并通过PM本人正常生产亲验：只变化字段、原pool/trust、局部管理互斥/API来源隔离/旧Task原关联，真实刷新/同DB-key新进程控件回读及完整15表/schema保全；保存不运行。同ID凭据认证失效已由[#2003](../pm/PM02/workers/credential-invalidation.md#pm-独立验收与交付)接通并经PM本人新literal/freshkey的原PATCH/SQLite/shared SSH亲验，不借旧SSHTest/已交pool leaf证据称完成。有界凭据编辑UI与管理状态已由 [#2005合同与独立验收](../pm/PM16/workers/credential-edit.md#pm-独立验收与交付)接通并亲跑正常SPA/SQLite、同key新Controller-browser安全控件及真保存失败恢复/完整15非空表schema通过，安全四字段/可选原UTF-8/局部互斥迟到/原Task关联保持，不借新 SSHTest 的主动 Close 重称 #2003 缓存证明。无引用凭据单删已由 [#2007完整合同与独立验收](../pm/PM16/workers/credential-delete.md#pm-独立验收与交付)接通并通过PM本人不同新literal/freshDB-key正常SPA/HTTP/SQLite：取消/两单删、原引用500/真AFTER DELETE abort零partial与原确认恢复、三个真实safe selector/同key新Controller-browser回读及全部15非空表完整schema保持；focused/TS/normalbuild与独立状态保全通过，不借旧#2005证明。未使用Node受限删除已由[#2009](../pm/PM02/workers/unused-node-delete.md#pm-独立验收与收口)接通并由PM独立正常SPA/HTTP/SQLite、同DB-key新Controller/browser亲验通过，八表占用保护/精确单删/真实ABORT零partial/原确认恢复及15非空表完整保全已核；只证明中心未使用Node删除。完整 Node CRUD、cert/cleanup 与配置重载等其余 Agent 入口仍按 [API 合同](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)、[PM02](../pm/PM02/README.md)、[PM12](../pm/PM12/README.md)判断。显式 A/B reset 已交，不再笼统列作未实现。
-2. **流量与读侧**：#2011同库最近完整观察/正常Nodes详情已交；[#2016](../pm/PM10/workers/client-observation.md)已接通正常Clients中心当前B与当前Binding最近历史B/独立时间/值比较，并通过PM本人新DB-key正常SPA/同key新进程-browser/真读取失败恢复及16表GET零写零SSH亲验。自动周期、当前同步/执行保证、snapshot history/applied/可信readiness 仍缺；#2018正常TaskRecord事件/持久system日志与#2020固定apt索引刷新/#2022准确内核包安装双流已交，旧rich Task/history与其他远端stdout-stderr仍缺，owner 为 [PM10](../pm/PM10/README.md)、[PM09](../pm/PM09/README.md)及对应 UI owner。历史观察和账本时间不证明现在在线或已执行，离线节点只执行最近收到资格。
-3. **配置与复用**：真实 Profile 来源、完整协议转换、VLESS 出站 XHTTP/WS/gRPC 等当前内部 RAW+REALITY 范围外的完整编辑、DownloadSettings、直接历史部署与 Binding partial 尚未闭合。已交表单见上表，不再笼统称其余传输/安全表单全缺。六类单outbound模板已由[#1988](../pm/PM15/workers/outbound-templates.md)接通并独立新p2亲验；两P0入站模板由[#1990](../pm/PM15/workers/inbound-templates.md)接通并由PM独立新p2亲验原Save/Clients/重开Compile与真实SQL失败、逐阶段15表保全；未配置目标整份node模板由[#1993](../pm/PM15/workers/node-templates.md)接通并由PM独立新p2亲验完整版本链/原Save-Clients-新进程Compile及SQL500全15表保全；零Binding已有配置显式整份替换由#1997实现并通过PM独立亲验；有Binding覆盖、合并及完整VLESS/Relay Copy仍后继；有界新Node Clone由[#1995](../pm/PM15/workers/node-clone.md)接通，PM独立完整关键链亲验已通过；多Client集合/ZIP由[#1986](../pm/PM15/workers/all-clients-export.md)接通并独立新p2亲验同次完整ZIP及标准解出原文件消费；单连接client JSON由#1984补齐正常Clients同次原Blob直接固定Core VLESS/HY2两marker，完整内部VLESS出站编辑边界保持；Base64整体文件由#1982补齐，完整原Blob批量持久两Profile及代表导入VLESS连接已独立亲验；两 P0 raw 预览下载及原指定客户端消费由 #1978 接通，VLESS WS/gRPC/XHTTP 的 final 子集及同 Blob 三 marker 由 #1980 补齐；这是入站客户端链接导出，完整内部 VLESS 出站编辑仍保上述范围。分别取 [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md)、[PM15](../pm/PM15/README.md)合同。
-4. **完整 P0 后续领域**：完整 Relay、证书签发/续签链、WARP、固定apt索引刷新/准确内核包安装/已安装内核默认设置/显式标准节点重启以外的运维写操作（包括系统升级、优化、任意命令与独立Node IPC）、完整备份恢复与 DD/重装仍未闭合，取 [PM11](../pm/PM11/README.md)、[PM12](../pm/PM12/README.md)、[PM13](../pm/PM13/README.md)、[PM14](../pm/PM14/README.md)。证书安装/读取及备份 Artifact 局部存在，不等于整链完成。
-5. **unknown 的证明限制**：有限 owner 窗口外不能补认原 Push；这是既定边界，不是强制消灭所有 unknown 的新需求，见 [运行确认合同](../pm/PM09/workers/runtime-confirmation.md)。
-6. **中心部署的证明边界**：[#2032](../pm/PM00/workers/controller-docker-deployment.md)已交可运行linux/amd64 Docker镜像、build/save/load/run及同DB-key替换、直接Linux方式，PM正常LAN UI/API→容器原SSH→外部Node/System/fixedapt/原Task链已亲验，中心部署交付缺口已解除。实际仅LAN，普通-p、公网客户端/生产TLS信任未实测；公网须部署者提供真实地址/路由/入站和正确证书，准确前提见[部署说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md)。当前测试宿主仅test目录写入与Node VM任意用途授权分开，本地中心不是最终部署约束，OS证据不冒Core ready。
+| 领域 | 剩余能力与证明边界 | owner / 合同入口 |
+|---|---|---|
+| Node 管理与命令 | 已有 Node 四字段编辑、认证失效处理、凭据编辑/无引用单删、未使用 Node 受限删除及显式 A/B reset 已交。完整 Node CRUD、cert/cleanup、配置重载等其余 Agent 入口仍需按合同判断；保存不等于运行，中心未使用 Node 删除不等于级联或远端卸载 | [API](../catalog/API_COMMANDS.md)、[PM01](../pm/PM01/README.md)、[PM02](../pm/PM02/README.md)、[PM12](../pm/PM12/README.md) |
+| 流量与读侧 | 最近完整观察、中心当前 B 与 Binding 最近历史 B 已交；自动周期、当前同步/执行保证、snapshot history/applied/可信 readiness 仍缺。历史观察或账本时间不证明现在在线/已执行，离线节点只执行最近收到资格。TaskRecord事件/持久日志和已交 System 操作双流不等于旧 rich Task/history 或其他远端输出 | [PM10](../pm/PM10/README.md)、[PM09](../pm/PM09/README.md)、[PM16](../pm/PM16/README.md) |
+| 配置与复用 | 真实 Profile 来源、完整协议转换、内部 RAW+REALITY 范围外的 VLESS 出站 XHTTP/WS/gRPC 等完整编辑、DownloadSettings、直接历史部署、Binding partial、有 Binding 覆盖、合并及完整 VLESS/Relay Copy 尚未闭合。已交表单、模板、Node Clone 和客户端导出按上文复用；入站客户端链接导出不表示完整内部 VLESS 出站编辑已交 | [PM16](../pm/PM16/README.md)、[PM17](../pm/PM17/README.md)、[PM04](../pm/PM04/README.md)、[PM15](../pm/PM15/README.md) |
+| 其余 P0 领域 | 完整 Relay、证书签发/续签、WARP、固定 apt 索引刷新/准确内核安装/默认设置/显式节点重启以外的运维写操作（包括系统升级、优化、任意命令与独立 Node IPC）、完整备份恢复及 DD/重装仍未闭合。证书安装/读取、备份 Artifact 局部存在不等于整链完成 | [PM11](../pm/PM11/README.md)、[PM12](../pm/PM12/README.md)、[PM13](../pm/PM13/README.md)、[PM14](../pm/PM14/README.md) |
+| Push 确认 | 有限 owner 窗口外不能补认原 Push；保留 unknown 是既定边界，不是必须消灭全部 unknown 的新需求 | [PM09 运行确认](../pm/PM09/workers/runtime-confirmation.md) |
+| 中心部署 | #2032 已交 linux/amd64 Docker build/save/load/run、同 DB-key 替换及直接 Linux 方式，LAN UI/API→容器 SSH→外部 Node/System/apt/Task 已亲验。普通 -p、公网和生产 TLS 信任未实测，须部署者提供真实地址、路由、入站及正确证书；测试宿主仅 test 目录写入与 Node VM 任意用途权限分开。本地中心不是最终部署限制，OS 证据不冒 Core ready | [PM00 原任务](../pm/PM00/workers/controller-docker-deployment.md)、[部署说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md) |
 
-当前没有可复算的总完成率，见[项目进度](PROGRESS.md)；使用能力事实前核其日期及后续实际交付。
+当前没有可复算的总完成率，见[项目进度](PROGRESS.md)；使用能力事实前核日期和后续实际交付。
 
 ## 协作与保全
 
-Zcode 使用[唯一协议](ZCODE_COLLABORATION.md)，具体取舍只对原任务和当时输入有效；不沿用 #1811 的旧“本轮 none”作为新结论，在自然规划与收口时核当前价值、隔离条件和成本，不为队列制造任务。
+Zcode 旧任务与成果承接记录见[原控制 Issue #260](https://github.com/wcyws/xui/issues/260)，公开入口退役不证明外部执行端已停止。旧 PR、分支及下列指定资源继续保全。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
