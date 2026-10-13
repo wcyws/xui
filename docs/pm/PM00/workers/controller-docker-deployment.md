@@ -81,7 +81,9 @@ PM credential literal `PM00-2032-independent-password`、password/root（secret�
 
 ## Worker交付
 
-尚未创建正式 Worker。由 Worker 只更新本节：取得冻结commit/真实首turn配置回执、实际修改文件与提交、真实产物/镜像/可复跑材料、外部控制与替换/失败结果、实操交回边界和限制。这里不代写PM验收或未来合并/accepted事实。
+已取得冻结 `c6be81f466a742468a0a2de9053611de47e8718d` 与 assignment SHA256 `231bc434df29207f373a769a2cab2e48024cfd7de794d1221ca68cd500b03e49`（同 live #2032 正文）。真实 thread `01a1332d-ac3c-7460-96d5-132bddb6ed62`，首非空 turn `01a1332d-acfc-78b0-802d-77922449c01e`，实际 `gpt-6.1-sol/high`、never/full、自有 capi。assigned 干净 detached，auth/config/gh/socket 均本人0600、sudo可用；完整分页 global非归档4/归档787（8页），cwd非归档1/归档0，本人只在非归档可见。创建原结果由PM保存，取版/配置与分页在本人 `.local/controller-docker/startup/`，首次 `report status/source-acquired` 已回执。
+
+按原合同首次回执后独占本题 host/Node 实操；PM仅本地准备。产品及运行结果正在完成，尚未交回操作权，无 PM 验收/合并事实。
 
 ## PM独立验收与收口
 
