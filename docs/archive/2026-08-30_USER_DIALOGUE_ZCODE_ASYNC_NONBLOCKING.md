@@ -1,8 +1,5 @@
 # 2026-08-30 Zcode 自然异步、Codex 非阻塞协作原始表达
 
-本文件保留本轮直接形成 current Zcode 协作规则的关键原始表达摘录。current 要求与执行协议分别回到
-`docs/user/USER_REQUIREMENTS.md` 和 `docs/core/ZCODE_COLLABORATION.md`；本文不保存 live 队列。
-
 > 我的意思是别codex干两小时做铺垫，Zcode15分钟做完，不划算。你还记得我说的？
 
 > 我只想有一个supervisor, 而不是两个并发.  怎么修改职责, 以及PM职责?  关键是完全不block codex开发
