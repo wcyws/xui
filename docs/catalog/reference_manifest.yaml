@@ -8,13 +8,13 @@ repositories:
   local_path: null
   classification: [official_system_operation_reference]
   users: [PM13, PM00, PM16]
-  reference_scope: [fixed_index_update, exact_kernel_package_install, native_architecture, dpkg_installed_proof, standard_kernel_hooks, logging_output, real_exit_status, error_on_any, apt_uri_userinfo]
-  excluded_scope: [full_system_upgrade, source_trust_changes, automatic_apt_repair, default_boot_switch, reboot]
+  reference_scope: [fixed_index_update, exact_kernel_package_install, explicit_upgrade_and_dist_upgrade, current_sources_and_indexes, configuration_preservation, dpkg_package_comparison, native_architecture, dpkg_installed_proof, standard_kernel_hooks, logging_output, real_exit_status, error_on_any, apt_uri_userinfo]
+  excluded_scope: [distribution_migration, source_trust_changes, implicit_index_refresh, automatic_apt_repair, default_boot_switch, reboot]
   clone_when: not required; read the published source release for the concrete operation
   pinned_ref: '2.6.1'
   pinned_commit: null
   checkout_status: published_source_read_only
-  last_verified: '2026-10-12'
+  last_verified: '2026-10-13'
   apt_update_2020_evidence:
     document: docs/pm/PM13/REFERENCE_NOTES.md
     source_files: [apt-private/private-update.cc, apt-private/private-cmndline.cc, apt-private/acqprogress.cc, apt-pkg/update.cc, apt-pkg/acquire-item.cc]
@@ -48,6 +48,40 @@ repositories:
     adopted: exact name-architecture-version, native architecture, no-remove and normal mandatory dependencies/hooks, four force-downgrade-held options explicitly false, actual apt exit followed by exact installed dpkg observation, original Task-SSH-UTF8-URI feedback and no replay
     rejected: meta or latest or expression input, simulated packages, force or hold change or repair or retry, default boot switch or reboot, apt zero as installed or running kernel proof
     verification: actual fixed published source and official Debian deb/index hashes read; Worker Debian13 and PM independent Debian12 normal Controller-embedded SPA through shared authenticated SSH and real apt-dpkg, package image-initramfs-hooks and same DB-key new process-browser proven
+  system_upgrade_2035_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/system-upgrade.md
+    source_versions: ['2.6.1', '3.0.3']
+    source_files: [apt-private/private-upgrade.cc, apt-private/private-install.cc]
+    official_references:
+    - https://manpages.debian.org/bookworm/apt/apt-get.8.en.html
+    - https://manpages.debian.org/trixie/apt/apt-get.8.en.html
+    - https://manpages.debian.org/bookworm/dpkg/dpkg.1.en.html
+    - https://manpages.debian.org/bookworm/dpkg/dpkg-query.1.en.html
+    - https://manpages.debian.org/bookworm/debconf-doc/debconf.7.en.html
+    - https://manpages.debian.org/bookworm/ucf/ucf.1.en.html
+    adopted: exact enum modes under current sources and indexes, explicit false implicit-update and force options, confold and UCF configuration preservation, noninteractive configured answers, standard hooks and real dpkg before-after comparison
+    rejected: distribution migration, implicit index refresh or reboot, force or autoremove or repair or retry, zero-value exit as zero, exit0 as all-packages-current or Core-ready proof
+    verification: fixed official APT upgrade-helper and install-option functions plus dpkg-debconf-ucf sources read; runtime inputs and independent evidence are scoped by the sole task
+- id: needrestart-kernel-observation
+  repository: https://github.com/liske/needrestart
+  local_path: null
+  classification: [official_system_operation_reference]
+  users: [PM13, PM00, PM16]
+  reference_scope: [optional_read_only_kernel_hint, batch_kernel_records, list_only_service_hook]
+  excluded_scope: [mandatory_tool_install, automatic_service_restart, automatic_reboot, whole_system_reboot_false, upgrade_causality]
+  clone_when: not required; read pinned upstream source functions
+  pinned_ref: ['v3.6', 'v3.11']
+  pinned_commit: [baf5e5480f6dc30b7f4bcb7030677e63dbbfd0a9, 6d7a76b065dc82386f3e10a77f4cb1bca853804b]
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-13'
+  system_upgrade_2035_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/system-upgrade.md
+    source_files: [needrestart, perl/lib/NeedRestart/Kernel.pm]
+    adopted: optional installed-tool batch kernel probe with actual exit0 and unique version-KSTA-KCUR-KEXP; kernel status2-or3 yields sourced true hint that may predate upgrade, all other system-wide cases remain unknown
+    rejected: missing marker or status1 as whole-system false, unattributed reboot hint, tool installation in the operation, automatic restart or replay
+    verification: pinned upstream kernel constants and batch/list-only functions read; no Debian13 runtime claim from source reading
 - id: debian-grub2
   repository: https://sources.debian.org/src/grub2/
   local_path: null

@@ -136,4 +136,21 @@ Worker实现固定提交 `dc401986`（领域/HTTP/同库runtime/恢复及最小�
 
 ## PM独立验收与收口
 
-尚未验收。精确产品、Role、Git及材料终态由PM亲验后落原Issue/最终包，current不得预写完成。
+PM本人在2026-10-13亲自审固定 `dc401986+a7822dce` 实现/直接provider/断言并集成，独立来源/输入先于派工冻结。正常 `web/build-production.sh` 另存 PM v1 binary，SHA256 `c33c6f3f938323b3bbbbabeaa64858a51a32e99c6d5acb6a1adad518a5f7f394`；21产品源码与Worker固定版本一致，正常嵌入SPA/原HTTP/Task/认证SSH实跑，不替换provider。独立Node `pm132035-maintenance-new-p1` 与另一持久Node、原声明 `pm132035-unique-center-p1.sqlite3` 及派工前新key真实使用，未消费Worker DB/IDs/key。
+
+| PM实际Task | 本人先验输入/独立观察与结果 |
+|---|---|
+| upgrade `0feafa249d48ae1daf12d4ea67c02c2f` | 原官方smartcols u1→u3，exit0/completed；完整345→345包恰一差异，headers meta176保持、新53headers缺。关页时原Task仍running，后台完成后原Tasks/SQL/GET/SSE/DOM一致。 |
+| dist-upgrade `bfa4c78dd4c491022b63dde567ea69f7` | 标准meta176→187及新增53headers amd64/common，exit0/completed；恰三差异，运行52/原boot保持。 |
+| locked apt `834fb11ec5b56740fd6e793d10e83a66` | 本人新fcntl锁/真实PID身份后标准apt exit100/failed；完整before/after和changes=[]，原Task及双流一致。锁按本人PID/start身份回收。 |
+| changed-then-failed `c8135e5d4799b5b124dbeba03db44038` | 新输入smartcols u1，标准Post-Invoke测试返回43导致APT真实100/failed；实际u3与一差异和完整after保留，不以失败抹去事实。临时exact hook已移除。 |
+| interrupted `c74d6e5dd7cf1527c8034918a8a06d1d` | 标准apt中原sink已观察本人Pre-Invoke marker后对本normal Controller SIGTERM；failed/unknown，真实exit缺失保持null，347包before完整、after/changes null、process_interrupted。同key新Controller/新browser回看不改旧结果。 |
+| explicit follow-up `92d20e502e597a92b9826c2f7c0a3c30` | later独立dpkg确认测试准备仍为smartcols u1，本人先保存新输入/预期、fresh核锁/hook后在同key新Controller正常System另行明确确认；新Task真实u1→u3/0/completed。原unknown及六旧Task保持，不是自动retry或重放。 |
+
+本人正常页面每轮初始mode空/取消零POST/确认一次精确body/原queued九字段202；真实反馈沿原SQL-GET-SSE-DOM全部Task字段与逐条双流日志核对。ordinary升级保依赖目标而dist新增真实依赖，不冒整发行版迁移。升级前本人只读needrestart已报告3/运行52/expected53，后续source=needrestart.kernel/true明确是已存在提示，不归因本次升级；缺工具null/四状态解析、反馈失败/exit0观察缺失等边界由固定实现与Worker原实跑/最小测试证明，不扩大本人的真机矩阵。
+
+停normal Controller后在同DB/key加入本人六旧queued/running样本（null/0/100，保原dist完整before/after/changes/reboot），正常新启动仅failed/unknown/raw0，全部原事实逐值保持、每个日志零；前后独立dpkg、apt history、Node完整数据库/文件/boot完全相同。五有效Task与一旧Task分别新browser零POST回看，原Task保持；最终另行新确认又证明同key新Controller真实认证消费。中心全部18 schema条目/17表/所有列行BLOB核对，非Task配置/全局身份/Binding/A-B/账本/revision/template与既有trust保持，仅首次新Node真实host trust及Task/log差量有来源；原Node六表/配置身份账本限制/hostkeys/sources/indices与运行/boot不变。派工前Node完整backup与23个保护文件到Worker后/PM后也逐值/hash相同，没有以空表或计数代替保全。
+
+PM五个受影响Go包、REST/组件、normal TS/build均通过；同PR领域/core/catalog的18行CSV/MD及8新直接edge双方一致、全部既有edge与planned N02-F17/N11-F02保持，新增行相对链接与reference YAML解析通过。旧C00-F05→C06-F03 caller字段不对称为本题前事实，保留原边且不越界修仓储/runner合同。版本/原件/真实工具读取失败、必要材料修正与Go linked-worktree VCS字段限制保留，不把退出0当所有最新/Core ready，不重跑accepted Docker/newboot或历史完整矩阵。
+
+本题稳定材料已映射至 `/work/xui/.local/pm13-system-upgrade-2035/README.md`：Worker原181材料/manifest与源码/binary版本、PM原input/源/先验deb与Node原件、独立新DB/key/全部Task/失败/SSE/DOM/oracle/截图、正常build及逐值review；可运行同DB-key回看配置在该根 `replay/`，原路径作为历史来源保留。运行Controller均已正常SIGTERM停、本人/Worker锁/hook已收、无在途apt；最后smartcols/bsd u3、headers meta187与53、官方needrestart3.6，原52/boot保持。保必要材料不复制deps/Git/Codex-capi认证，启动全分页仅留元数据/cursor、不保preview秘密。唯一产品PR、Issue closure、正式Worker自然completed/errornull/验收archive与精确Git资源事实落[原Issue2035](https://github.com/wcyws/xui/issues/2035)及稳定终包；不另建PR补SHA。永久ownership与全部指定旧accepted/54ack/两outbox/c002/PM17refs/bundle/1498和失件边界保持。
