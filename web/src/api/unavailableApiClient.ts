@@ -1,4 +1,4 @@
-import type { SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -89,6 +89,10 @@ class UnavailableApiClient implements ApiClient {
   }
 
   setDefaultKernel(_nodeId: string, _selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  applyNetworkTuning(_nodeId: string, _preset: NetworkTuningPreset): Promise<Result<TaskRecord>> {
     return unavailable();
   }
 

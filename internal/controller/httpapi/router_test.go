@@ -26,6 +26,23 @@ import (
 
 type routerRebooter struct{ target string }
 
+type routerNetworkTuner struct{ target, preset string }
+
+func (s *routerNetworkTuner) ApplyNetworkTuning(_ context.Context, id, preset string) (contracttask.Task, error) {
+	s.target, s.preset = id, preset
+	return contracttask.Task{ID: "original-tuning", Kind: "node.network.tuning", NodeID: &id, Status: contracttask.StatusQueued}, nil
+}
+
+func TestBuildRouterNetworkTuningExactRoute(t *testing.T) {
+	s := &routerNetworkTuner{}
+	router := BuildRouter(Services{NetworkTuner: s, SPA: http.NotFoundHandler()})
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, httptest.NewRequest("POST", "/api/v1/nodes/node%2Fexact%20%252F/system/tuning", strings.NewReader(`{"preset":"bbr-fq-tfo"}`)))
+	if w.Code != 202 || s.target != "node/exact %2F" || s.preset != "bbr-fq-tfo" {
+		t.Fatal(w.Code, s)
+	}
+}
+
 func (s *routerRebooter) RebootNode(_ context.Context, id string) (contracttask.Task, error) {
 	s.target = id
 	return contracttask.Task{ID: "one-original", Kind: "node.reboot", NodeID: &id, Status: contracttask.StatusQueued}, nil
@@ -265,7 +282,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=62") {
+	if !strings.Contains(logs.String(), "route_count=63") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }
