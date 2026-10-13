@@ -250,7 +250,7 @@
 | Responsibility | 读取节点记录。 |
 | Input | node_id #1995附属GetTx使用caller-owned *sql.Tx、原source NodeID纯读同表。 |
 | Output | Node GetTx复用原scanner/时间decoder/error，missing真实NotFound/sql.ErrNoRows，失败zero Node。 |
-| Caller / actor | C03-F02;C03-F04;C03-F09;C05-F02;C23-F01;C23-F04;C23-F06;C22-F03;C25-F02;C25-F05;C25-F06;C25-F07;C25-F03 |
+| Caller / actor | C03-F02;C03-F04;C03-F09;C05-F02;C23-F01;C23-F04;C23-F06;C22-F03;C25-F02;C25-F05;C25-F06;C25-F07;C25-F03;C25-F11 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 GetTx只读已有Node，不复制secret/trust/计数，不拥有tx生命周期；原Get direct DB保持。 #2035 C25-F03只读取exact persisted Node，missing仍NotFound；不改Node/凭据/trust/配置。 |
 | Result / debug | NODE_REPO_GET |
@@ -702,7 +702,7 @@
 | Responsibility | 查询任务。 |
 | Input | TaskFilter |
 | Output | []Task |
-| Caller / actor | C06-F09;C19-F04;C07-F09;C25-F02;C25-F05;C25-F06;C25-F07;C25-F03 |
+| Caller / actor | C06-F09;C19-F04;C07-F09;C25-F02;C25-F05;C25-F06;C25-F07;C25-F03;C25-F11 |
 | Calls | — |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 #2022由C25-F05按kind=node.kernel.install读取旧记录，仅本域分类queued/running不重放；仓储查询语义不变。 #2024本域在Dispatcher Start前原List(kind=node.kernel.default)取旧任务分类，不重放；本repository读侧保持。 #2026 C25-F07在唯一Dispatcher.Start之前原List(kind=node.reboot)读取旧任务，仅分类本kind queued/running，provider纯读语义不变。 #2035 C25-F03在同一Dispatcher.Start前原List(kind=node.system.upgrade)读取旧queued/running仅分类，不授予SSH执行，本repository纯读语义保持。 |
 | Result / debug | TASK_REPO_LIST |
@@ -6100,7 +6100,7 @@
 | Input | 用户输入命令 |
 | Output | Task |
 | Caller / actor | C02-F53 |
-| Calls | C05-F05 |
+| Calls | C05-F05;C01-F07;C01-F34 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | UI 显示 stdout/stderr/exit code |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |

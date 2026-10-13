@@ -34,7 +34,7 @@ review 固定当前 API source、Node对象/列表版本、generation 与 comman
 
 ## 直接 provider/consumer 与写入分工
 
-完整适用合同：C25-F11/C02-F53/C29-F13；C00-F04/F05/C02-F01装配；C05-F05及其C05-F02认证信任链；C06-F01/F02/F03/F04/F05与C01-F27/F28/F29/F30/F31；C02-F02/F03/F05/F56/F57、C06-F10、C29-F17原Task消费者。原合同和源码均已核；catalog规划边不冒充生产入口。本题原 commands 尚未注册。
+完整适用合同：C25-F11/C02-F53/C29-F13；C00-F04/F05/C02-F01装配；C05-F05及其C05-F02认证信任链；C06-F01/F02/F03/F04/F05与C01-F27/F28/F29/F30/F31；C01-F07原Node.Get确认已保存目标、C01-F34原Task.List分类旧任务；C02-F02/F03/F05/F56/F57、C06-F10、C29-F17原Task消费者。原合同和源码均已核；catalog规划边不冒充生产入口。本题原 commands 尚未注册。
 
 唯一 Worker 直接写全部已授权产品实现、装配、接线与证明材料，PM 实现期间不并写这些文件：
 
@@ -50,7 +50,7 @@ Worker在原 assigned tree 完成可运行的完整产品结果，自行跑正�
 
 沿现成 provider 的最小公共接法为 `CustomCommandTaskKind`、`NewCustomCommandService(nodes, runner, creator, store, dispatcher)` / `RunCustomCommand(ctx,nodeID,command)` / `HandleTask` / `RecoverInterrupted`；日志常量 `contracttask.SourceCustomCommand`。HTTP `CustomCommandRunner` 同签名、`NewCustomCommandHandler(service)`。Web `runCustomCommand(nodeId,command):Promise<Result<TaskRecord>>`；`CustomCommandPanel` 可沿原 panel 模式接 `node: NodeSummary|undefined` 和 `control:CustomCommandControl{command,pending,confirming,error,task,onCommand,onReview,onCancel,onConfirm}`（回调均void；onCommand接string）。Worker对完整调用链负责，普通内部方法和组件接法自主选择；这些接法不设PM落盘依赖。
 
-PM同一产品PR原位整理 `docs/pm/PM13/README.md`、本task，PM00/PM16 README本链，STATUS本能力/缺口、ARCHITECTURE System装配、DELIVERY_STAGES System链、REFERENCES本题依据。catalog源 `active_function_ownership.csv` 与镜像 `FUNCTION_CONTRACTS.md` 仅授权ID（包括C02-F02/F03）实际受影响 input/output/calls/called_by_or_actor/debug_event/test/paths/active_worker_task/responsibility/state_contract；不改owner/points/粒度。`active_call_edges.csv`只本接线/日志/Task直接边；`API_COMMANDS.md`只/commands完整合同及本System现状。唯一完整行为落本task；现行摘要替换“任意命令未接”旧结论，保优化/模板/独立NodeIPC及旧rich/其它输出缺口；无变化provider不为形式累加历史验收流水。直接引用一起核，不另建附属文档PR或改通用Role政策。
+PM同一产品PR原位整理 `docs/pm/PM13/README.md`、本task，PM00/PM16 README本链，STATUS本能力/缺口、ARCHITECTURE System装配、DELIVERY_STAGES System链、REFERENCES本题依据。catalog源 `active_function_ownership.csv` 与镜像 `FUNCTION_CONTRACTS.md` 仅授权ID（包括C02-F02/F03）实际受影响 input/output/calls/called_by_or_actor/debug_event/test/paths/active_worker_task/responsibility/state_contract；另按原Issue精确授权，C01-F07/F34仅CSV called_by_or_actor和对应MD Caller / actor追加C25-F11，与C25-F11.calls及两条direct edge同轮同步，两个provider其他字段/代码/行为保持。不改owner/points/粒度。`active_call_edges.csv`只本接线/日志/Task直接边；`API_COMMANDS.md`只/commands完整合同及本System现状。唯一完整行为落本task；现行摘要替换“任意命令未接”旧结论，保优化/模板/独立NodeIPC及旧rich/其它输出缺口；无变化provider不为形式累加历史验收流水。直接引用一起核，不另建附属文档PR或改通用Role政策。
 
 ## Reference 与取舍
 
