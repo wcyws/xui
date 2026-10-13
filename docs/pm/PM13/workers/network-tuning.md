@@ -4,7 +4,7 @@
 
 冻结 v1，2026-10-13。正常 System 明确选择持久 Node 和一个有限 preset，完整核对三个键值、账号权限、运行及持久影响，Confirm 后沿原 planned tuning POST、同库 Task/唯一 Dispatcher/共享认证 SSH 设置；原 Tasks 持久展示真实阶段、退出及前后观察。同 DB-key 新 Controller/browser 只回看，不恢复旧执行授权。
 
-Integrating `PM13-2044` 直属 `SUPERVISOR`，任务 [#2044](https://github.com/wcyws/xui/issues/2044)，tracking [#1076](https://github.com/wcyws/xui/issues/1076)。完整授权原件 `/work/xui/.local/supervisor-network-tuning-20261013/assignment.md`（SHA256 `df367c9c1980adafe66b1e0bad7beefbfecd006e0212b2c8ed26c8fb09e50ece`，与 live Issue 正文相同）。唯一产品分支 `codex/pm13-network-tuning-2044`，PM assigned `/work/xui/.worktrees/pm13-network-tuning-2044`，原基线 `55d82f42371e57f44d8fa1d6b6a7b800bc30e7ed`。
+Integrating `PM13-2044` 直属 `SUPERVISOR`，任务 [#2044](https://github.com/wcyws/xui/issues/2044)，tracking [#1076](https://github.com/wcyws/xui/issues/1076)。完整授权原件 `/work/xui/.local/supervisor-network-tuning-20261013/assignment.md` 当前 v1.1（SHA256 `1ad213a6c00f53c6ab05a47d7e2e5ca648e02c493f62068f32133c7ef90967d7`，PM取得后核与 live Issue 正文相同）。v1.1只补 catalog `C06-F03.calls`/MD Calls追加`C25-F08`及一条`C06-F03→C25-F08`直接边，依据原RunTask注册handler实际调用；不准runner源码、owner/points或F03其它字段。初始冻结79bacbcd引用的v1 hash保留在原startup证据，Worker代码/材料范围不变。唯一产品分支 `codex/pm13-network-tuning-2044`，PM assigned `/work/xui/.worktrees/pm13-network-tuning-2044`，原基线 `55d82f42371e57f44d8fa1d6b6a7b800bc30e7ed`。
 
 唯一正式 Worker `WORKER-PM13-2044`，直属本 PM；PM 先提交本冻结，再分配 `/work/xui/.worktrees/worker-pm13-network-tuning-2044` detached 于该提交。初始及最近配置 `gpt-6.1-sol/max`、never/full：本结果需共同判断 sysctl 非原子写入、持久文件证据、原生产一次性授权及七操作确认隔离，采用获准 max 档。真实创建/首 turn/列表配置回执保存在共享材料 `worker-request.json`、`worker-result.json`、`worker-startup.json`，实际启动后由 PM 写原 Issue/tracking；创建结果不明只查原请求。没有辅助会话授权，不创建辅助 agent，不重启旧 accepted Role。
 
