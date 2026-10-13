@@ -99,6 +99,26 @@ Worker随结果提供上述可运行tools，接受外部input、新run目录及�
 
 PM独立读固定diff、真实providers/consumers与入口输入/断言，再亲跑成功、实际持久失败partial和同库重开/保全关键链；可以使用随交入口，不重写同实验室、不复制旧全矩阵。相关systemops/HTTP/router/app Go、原System/REST组件/TS、正常productionbuild满足即可。验收材料缺项原位交原Worker返修；普通技术不等Supervisor逐项批准。
 
+## Worker交付与PM独立亲验
+
+唯一Worker固定实现 `ec18905d01c4150ad6dfe0539c24d5df25938010`，材料SQLite读取关闭修正 `c56e08216eb87883884629eeee0278cd0c1d168b`；26个变更文件均在冻结allowlist，未改docs或另起分支/PR。PM按顺序集成到本题分支，亲验产品head `1fbbd31f135843d869d5cc7e09f173847cec20f8`。Worker原turn已自然completed/error=null；实现/材料返回不代表产品合并或Role验收，精确生命周期只在原Issue/消息箱收口。
+
+PM先独立读固定diff、实际Node/Task repositories、唯一registry/runner/Dispatcher、认证SSH RunStream及原Tasks consumer，核严格请求、一次admission、五阶段真实退出与after、marked regular文件、反馈失败保事实、七操作pending及来源/确认失效。实际C25-F08只调用C05-F05、C01-F07/F34、C06-F01/F04/F05、C01-F29；caller为C02-F01、C06-F03与C00-F05恢复。构造仅注入/注册，原planned tuning route落真实注册，route_count62→63；没有新Task wire/schema/资源或改Tasks消费。
+
+本人使用派工前 `pm-input.json` 的 Cedar Node/Heron Client，success baseline fq_codel/reno/1、failure baseline fq_codel/cubic/0；未替换成Worker输入或expected。PM assigned实际执行原 `web/build-production.sh`，保存新normalbinary（SHA256 `661954755c6c8d21ac1e24841025f876e4e22db697fd438fd67941895b0caf93`）后，以随交 `tools/pm13-network-tuning/run.py` 在新独占 `pm-run-20261013T120733Z` 创建fresh DB/随机持久key，经正常嵌入SPA/原REST/唯一Dispatcher/共享认证SSH亲跑。VM现场为Debian12、Linux6.1.0-52-amd64、procps4.0.2、systemd252.39，账号root/bash；测试seed用原加密credential和Go ObserveHostKey真实协商的信任，未放宽provider，profile秘密只本机使用。
+
+- 完整review核准确Node/host:port、三个键值、权限和运行/持久影响；Cancel零POST，完整schema/列/行/BLOB与远端观察保持。Confirm一次真实202/no-store/九字段queued Task。
+- Task `832c48640b7d25ac4615df6e10c29111`：实际before fq_codel/reno/1、after fq/bbr/3，设置exit0、五阶段exit0，自有文件准确字节回读；原Task succeeded/applied/100，21条持久日志。
+- Task `2bb182158eb883edddc34dab0e5e7283`：仅本题marked文件暂设immutable，实际before fq_codel/cubic/0、runtime exit0/after fq/bbr/3，write_persistence exit1，readexit0且文件字节未变；原Task failed/partial/0、persistence failed，23条日志。运行效果保持，无自动回滚/重试。
+- 本人逐项核真实SQL Task及日志与GET、SSE、原Tasks DOM同文，序号/stream/source/message一致，SQL-SSE的UTC created_at原值一致。原Task opaque payload保真实before/after、退出及文件字节，不据202、exit0或进度冒整体ready。
+- 同DB/key第三个正常Controller、新browser回看原成功/partial ID和日志不变。七kind各queued/running共14条旧Task只分类unknown；本kind旧running以本run真实partial为历史输入，已记录观察、exit、file及原历史日志完整保持，远端三值/file不变、无执行日志。旧apt恢复按其原无退出前提用null，不声称保人工退出fixture；其它六provider证明按原版本复用。
+- 17表完整schema/列/行/BLOB核对，独立非空Draft、Client、Binding、A-B策略/贡献水位与累计、历史revision-applied、加密凭据与host trust保持，原terminal Task/log字节保持。默认polling继续实际运行，三个进程均真实xnode不可用exit127，单列原diagnostics；不伪造Snapshot或宣称本VM Node账本可用。VM其它sysctl文件、现接口qdisc、boot_id、/etc/xui、/var/lib/xui及当前Core配置字节/hash保持。
+- 三个Controller均SIGTERM/exit0，browser finally关闭、SSH关闭，PID已不存在；没有测试mount，immutable已清，本题文件恢复原absent、运行值恢复原fq/bbr/3，原态与最终读回完全相同，cleanup_errors为空。全部读取关闭后本人核149个产物hash一致，binary/DB-key、真实失败和原件保留。
+
+原件与可复跑入口：共享材料根下 `pm-fixed-diff-review.json`、`pm-physical-verification.json`、`pm-build-20261013T120641Z/`、`pm-run-20261013T120733Z/`；Worker完整包 `worker/delivery.md/json`、最终 `worker/run-05/` 与固定build/checks。Worker初始host-key fixture失败run-01、旧apt fixture前提失败run-02及SQLite哈希关闭修正前run-04原件保留，不覆盖或改称成功。PM受影响四Go包、TypeScript、System component、REST contract及normalbuild全exit0；之后只改docs/catalog不重复未变产品矩阵。
+
+上述只证明本次三个运行值与标准sysctl.d持久输入、真实partial及原Tasks回看/不重放；Debian13只有固定源码定向比较，没有现场运行验收。后序配置/模块/权限仍可能改变启动结果，不保证重启后、现有连接全部切换、全应用TFO、加速或Core/config/limit ready。产品current/catalog由PM在本题同一PR集成，merge、Worker accept/archive、Git资源及PM结束事实只取原Issue终包，不预写未来状态。
+
 ## 文档、检查点与结束条件
 
 本文件是完整行为合同；PM13 README/REFERENCE_NOTES为能力入口/Reference，原Task/SSH/UI owning README及PM16本System合同只定向整理新增语义。PM按assignment精确权限在同一产品PR同步STATUS的System已交/缺口、ARCHITECTURE本服务装配、DELIVERY_STAGES此纵向链、PRODUCT真实Task日志来源。catalog只实际变化的获准ID/字段及真实direct边，两端一致，Paths/Worker task现有镜像也全字段核同文；不改永久owner/points/owned paths，不为未用ID强改。
