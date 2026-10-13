@@ -9,7 +9,7 @@
 | Docker save tar SHA256 | `c604d36a226c4334916f887ef1224d41cb166c9d7c013453c529274269323d1d` |
 | 镜像内 executable SHA256 | `9f90e5cc4929da0f1095fbd0a332263a45e2721db5560e5e0c6c2d0ed3b966b3`；Go1.25.14/CGO0/linux-amd64 |
 
-保存的实际镜像：`/work/xui/.local/pm00-controller-docker-2032/worker/m1-delivered-3dc1350e/artifacts/xui-controller-2033-b43c6f15.tar`。同目录 `source/source-b43c6f1542f43e36930ef8c0a0890c2323255708.tar` 和逐文件 manifest、完整 build log 对应源版本；`artifacts/image-final-inspected/xpanel-controller` 是镜像提取的直接运行原件。Image ID、save tar 的文件 SHA256 和 executable SHA256 各自标识不同对象；未发布 registry digest。源码 context 排除 `.git`，binary 无 VCS stamp，不据其推断来源。
+保存的实际镜像：`/work/xui/.local/pm00-controller-docker-2032/worker/m1-delivered-3dc1350e/artifacts/xui-controller-2033-b43c6f15.tar`。该材料根 `worker/m1-delivered-3dc1350e/` 下的 `source/source-b43c6f1542f43e36930ef8c0a0890c2323255708.tar` 和逐文件 manifest、完整 build log 对应源版本；`artifacts/image-final-inspected/xpanel-controller` 是镜像提取的直接运行原件。Image ID、save tar 的文件 SHA256 和 executable SHA256 各自标识不同对象；未发布 registry digest。源码 context 排除 `.git`，binary 无 VCS stamp，不据其推断来源。
 
 ## 构建、保存和加载
 
