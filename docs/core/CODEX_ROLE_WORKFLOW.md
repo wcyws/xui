@@ -110,7 +110,7 @@ Worker 将 `kind` 设为 `Worker`、`parent` 设为自己的 PM 标识；Reviewe
 已有用户会话首次绑定 Supervisor 消息箱时，用 `register --role SUPERVISOR --kind Supervisor --thread <已有真实threadId> --goal <目标> --contract <合同>`；
 这是登记已有会话，不创建新会话。
 
-核结果文件中的 threadId/turnId、基线和实际配置，用 `status --live`、`rpc thread/list` 的 cwd/分页过滤及可用桌面列表核独立可见。
+核结果文件中的 threadId/turnId、基线和实际配置，用 `status --live`、按 cwd 过滤的 `rpc thread/list` 及可用桌面列表核独立可见。列表在工具侧分页定位指定 ID，只返回匹配条目和分页是否结束；找到后停止，结果不明才扩大范围，不把全局或归档列表正文带入模型。
 `thread/start` 先公布预定 rollout 路径，首次 turn 前该文件尚不存在；独立执行 `rpc thread/start`、再等人工登记/命名、最后 `rpc turn/start`
 可能在首 turn 前打开侧栏时遇到缺失文件；若连接已断开且空会话被卸载，后续首 turn 也可能失败。跨连接不等于必然失败，
 但正式 Role 不采用这种允许人为停顿的分步创建用法。工具把创建、登记、首 turn 连续执行，缩短这个窗口；
@@ -282,7 +282,7 @@ PM对Worker、Supervisor对Reviewer相同。`close`依次核原绑定、自然co
 
 同一连接创建并启动非空首 turn；结果含 `successor=true`、`previous_thread_id`，不登记第二个 Role，也不立即换绑。保存原请求和结果，退出码2或结果不明只核原请求，不改结果路径重派。首 turn 准备计入并发；临时重叠必要性由创建者判断，工具不代判，按 DELIVERY 记录新旧任、重叠原因及退出条件，不扩业务槽。
 
-继任首 turn 完成 DELIVERY 的来源/理解、环境/配置和持久列表核验，在原包指定位置写回事实与下一动作，先补影响接续的缺项。元数据取 `thread/read(includeTurns=false)`、`thread/turns/list`，细节才限定 threadId/turnId 读 `thread/items/list`；不 resume 或启动旧 turn、不加载无关历史。创建者按新 ID 核回执和实际配置；未换绑时 `status --live` 仍指旧任，继任不得冒用 Role 的 report/ack。
+继任首 turn 按 DELIVERY 的本次接续范围核来源/理解、环境/配置及目标会话持久可见性，在原包指定位置写回事实与下一动作。元数据取 `thread/read(includeTurns=false)`，最新终态限定 `thread/turns/list` 页数；有缺项才按 threadId/turnId/条目定向读 `thread/items/list`。大 JSON、清单和命令输出先在工具侧提取所需字段或完整相关段落，模型只接收当前判断所需内容；截断时补缺段，不反复重放整个输出。旧资料读取不 resume、不启动旧 turn；创建者按新 ID 核回执和配置；未换绑时 `status --live` 仍指旧任，继任不得冒用 Role 的 report/ack。
 
 3. **接管、归档并读回。** fresh 核前任无活动执行或用户排队输入、继任核验已完成；下级返回事实出现新执行或矛盾时先按 DELIVERY 处理原链。继任本身或获授权人工终端执行下列命令，其余 Role 换用自己的标识：
 

@@ -15,7 +15,7 @@
 
 ## 用户原始表达
 
-- [2026-10-13 交接文档精简与 Zcode 审核](2026-10-13_USER_HANDOFF_DOCUMENT_COMPRESSION.md)：要求语义完整、整体修改；本地改稿完成后授权临时接管本次合入。
+- [2026-10-13 交接文档精简与 Zcode 审核](2026-10-13_USER_HANDOFF_DOCUMENT_COMPRESSION.md)：语义完整、整体修改；授权临时合入、直接删除停用规则并核查实际交接开销。
 
 - [2026-10-13 本轮完成后由用户手动接续 Supervisor 至 root](2026-10-13_USER_MANUAL_SUPERVISOR_HANDOFF.md)：用户先答 capi 后更正 root；当前 capi 链继续完成完整 #2032 和正常收口，本轮不自动创建 Supervisor 继任，永久交接规则不改。
 

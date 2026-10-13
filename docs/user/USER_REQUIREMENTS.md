@@ -47,12 +47,10 @@
 - 已批准并交付的业务删除仅覆盖 Bundle Slot字段/暂存切换、N08-F02 A/B校验及直接消费者，以及 N03-F07/F08、N07-F01、N02-F10、N10-F03 的旧A/B状态和 slot.list兼容。不重问、不重做，范围外另确认；历史migration、其他state/计数/raw baseline、文件/二进制及失败恢复继续保留。精确证据见[运行状态迁移](../core/REVIEW_2026-09-13_RUNNING_STATE.md)及[原文索引](../archive/README.md)。
 - 另已批准 N06-F05 `applyFullAllowed` 重建后重复热删拒绝 VLESS 的旧循环，改为读取真实用户集合/核 boot 后报告。日常 F06/F07、Node A F10 和真实错误/部分结果保留；仅此一项，不扩至其他业务或备用流程。[授权原文](../archive/2026-09-28_USER_F05_INPUT_TAKEOVER.md#删除确认时的用户表达)。
 
-- Zcode 协作入口退役，不再投递、领取或接回任务；既有有效成果与指定资源按 [STATUS 保全](../core/STATUS.md#协作与保全)。
-
 ## 当前接管与文档维护
 
 当前工作段和暂停限制只取 [STATUS 当前协调](../core/STATUS.md#当前协调与工作方式)，优先于持续推进授权。
-未另行限定时最大程度自动推进并按 [Supervisor route](../routes/SUPERVISOR.md#持续推进与交接)自动交接，继任承接原授权。明确手动交接只约束该轮；#1978 的历史手动暂停不约束后续任务，不重复请求推进/交接批准。
+未另行限定时最大程度自动推进并按 [Supervisor route](../routes/SUPERVISOR.md#持续推进与交接)自动交接，继任承接原授权。明确手动交接只约束该轮。
 
 后续无人值守。普通技术先实查 Reference；仍无法自主解决且涉及架构或必须由用户决定的业务事项时才询问，业务删除保持既有确认边界。Role 框架在实际工作中自评，观察记入项目 `.local/` 临时文件，不另建常驻审核层。
 账号切换、额度/服务故障及原对话“继续”按 [账号情形](../core/DELIVERY.md#账号切换与原链恢复)区分。事件、检查点和暂停只取 DELIVERY 与 WORKFLOW；部署不自动解除生产暂停。
