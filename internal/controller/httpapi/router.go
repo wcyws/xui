@@ -33,6 +33,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	SystemUpgrader          systemopshttp.SystemUpgrader
 	AptUpdater              systemopshttp.AptUpdater
 	NodeRebooter            systemopshttp.NodeRebooter
 	NodeCloner              templatehttp.NodeCloner
@@ -94,6 +95,7 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/nodes/{id}/system/upgrade", systemopshttp.NewSystemUpgradeHandler(services.SystemUpgrader))
 	api.Handle("POST /api/v1/nodes/{id}/system/reboot", systemopshttp.NewNodeRebootHandler(services.NodeRebooter))
 	api.Handle("GET /api/v1/nodes/{id}/system/kernel/default", systemopshttp.NewKernelDefaultHandler(services.KernelDefaultReader, nil))
 	api.Handle("POST /api/v1/nodes/{id}/system/kernel/default", systemopshttp.NewKernelDefaultHandler(nil, services.KernelDefaultSetter))
