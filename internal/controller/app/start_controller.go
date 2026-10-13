@@ -59,6 +59,11 @@ func StartController(ctx context.Context, controller *Controller) error {
 		}
 	}
 	if controller.dispatcher != nil {
+		if controller.customCommand != nil {
+			if err := controller.customCommand.RecoverInterrupted(childCtx); err != nil {
+				return startControllerError(err)
+			}
+		}
 		if controller.systemUpgrade != nil {
 			if err := controller.systemUpgrade.RecoverInterrupted(childCtx); err != nil {
 				return startControllerError(err)

@@ -68,7 +68,7 @@ reference_projects/<owner>__<repository>/
 | PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅 |
 | PM11 | Relay | X-Panel 的入口/落地流程；Xray-core 的协议字段 |
 | PM12 | Domain/Certificate | 已选 acme.sh 的 Node ACME 适配；lego 作 ACME/DNS 与文件读写对照；X-Panel 产品流程。Node 自治与 Controller 显式 PEM HTTPS 来源分开 |
-| PM13 | System Operations | 默认无外部项目，依据 Debian/Linux 标准行为和 XUI 契约 |
+| PM13 | System Operations | 无默认外部项目；Debian/Linux行为及实际OpenSSH/x.crypto SSH库为依据。单次命令定向读固定OpenSSH session.c、Debian bash/dash、x.crypto session.go；React cleanup与1Panel明确host/textarea交互仅用于当前System确认，拒PTY/批量/模板/分行trim。实际版本/采用与排除见[#2041 Reference](../pm/PM13/workers/custom-command.md#reference-与取舍) |
 | PM14 | DD/Restore | reinstall 的 DD/网络/磁盘/引导；Xray-install 的重装后布局 |
 | PM15 | Template/Export | 3x-ui 的链接/导出；Remnawave 的模板/节点/配置关系 |
 | PM16 | Web UI | Remnawave 的 Dashboard；3x-ui 的 Xray/Client/Export UI；Xray-core 仅用于字段事实；X-Panel 仅用于 Relay/Certificate 页面流程 |

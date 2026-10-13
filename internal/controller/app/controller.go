@@ -88,6 +88,7 @@ type Controller struct {
 	bootstrap                    *domainbootstrap.Service
 	clientReset                  *domaintraffic.ClientResetService
 	nodeReset                    *domaintraffic.NodeResetService
+	customCommand                *domainsystemops.CustomCommandService
 	systemUpgrade                *domainsystemops.SystemUpgradeService
 	aptUpdate                    *domainsystemops.AptUpdateService
 	kernelInstall                *domainsystemops.KernelInstallService
@@ -162,6 +163,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
+	customCommand := domainsystemops.NewCustomCommandService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.CustomCommandTaskKind, customCommand.HandleTask); err != nil {
+		return nil, buildControllerError("custom_command_handler", err)
+	}
 	systemUpgrade := domainsystemops.NewSystemUpgradeService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.SystemUpgradeTaskKind, systemUpgrade.HandleTask); err != nil {
 		return nil, buildControllerError("system_upgrade_handler", err)
@@ -186,6 +191,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		CustomCommandRunner:     customCommand,
 		SystemUpgrader:          systemUpgrade,
 		AptUpdater:              aptUpdate,
 		NodeRebooter:            nodeReboot,
@@ -253,6 +259,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		bootstrap:                    bootstrapService,
 		clientReset:                  clientReset,
 		nodeReset:                    nodeReset,
+		customCommand:                customCommand,
 		systemUpgrade:                systemUpgrade,
 		aptUpdate:                    aptUpdate,
 		kernelInstall:                kernelInstall,
