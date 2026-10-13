@@ -57,7 +57,7 @@
 | POST | `/api/v1/hostnames` | C02-F68 | C21-F02 | PM12 |
 | GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12 |
 | POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12 |
-| POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49 | C25-F03 | PM13 |
+| POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49严格mode；C29-F13明确Node/mode/影响确认 | C25-F03原Task/单Dispatcher/认证SSH标准apt | 恰一个required非null string mode=upgrade/dist-upgrade → 原202匹配Node/kind node.system.upgrade的queued九字段Task；重复/unknown/missing/null/类型400，missing404/runtime503/create500。真实退出与dpkg before/after/changes、具名kernel重启提示分列，不改sources/自动索引刷新或重启，exit0不冒所有最新，见[#2035唯一合同](../pm/PM13/workers/system-upgrade.md) |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52：bodyless/queryless、精确path Node，原common/Request-ID | C25-F07：原HTTP202九字段queued Task kind=node.reboot；一次标准SSH重启，有界只读新boot/完整系统信息观察，unknown不重放 | PM13；[唯一合同与实际验收状态](../pm/PM13/workers/node-reboot.md)，不改既有default/next/prev，不新增Node IPC |

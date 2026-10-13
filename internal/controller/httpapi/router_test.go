@@ -41,6 +41,22 @@ func TestBuildRouterNodeRebootExactBodylessRoute(t *testing.T) {
 	}
 }
 
+type routerUpgrader struct{ target, mode string }
+
+func (s *routerUpgrader) RunSystemUpgrade(_ context.Context, id, mode string) (contracttask.Task, error) {
+	s.target, s.mode = id, mode
+	return contracttask.Task{ID: "original-upgrade", Kind: "node.system.upgrade", NodeID: &id, Status: contracttask.StatusQueued}, nil
+}
+func TestBuildRouterSystemUpgradeExactRoute(t *testing.T) {
+	service := &routerUpgrader{}
+	router := BuildRouter(Services{SystemUpgrader: service, SPA: http.NotFoundHandler()})
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, httptest.NewRequest("POST", "/api/v1/nodes/node%2Fexact%20%252F/system/upgrade", strings.NewReader(`{"mode":"dist-upgrade"}`)))
+	if w.Code != 202 || service.target != "node/exact %2F" || service.mode != "dist-upgrade" {
+		t.Fatal(w.Code, service.target, service.mode)
+	}
+}
+
 func TestBuildRouter(t *testing.T) {
 	var logs strings.Builder
 	previousLogger := slog.Default()

@@ -926,3 +926,5 @@ export interface ClientObservation {
     observed_at: string | null; received_at: string | null; read_at: string; comparison: 'same' | 'different' | 'unknown';
   }>;
 }
+
+export type SystemUpgradeMode = 'upgrade' | 'dist-upgrade';

@@ -24,7 +24,7 @@ PM 已直读 contract Task、TaskRepo Create/Get/UpdateStatus/UpdatePayload、Ta
 
 ## 持久日志与生产写入合同
 
-- 新 `TaskLog` 独立于公共 Task：`task_id`、`sequence`、`stream`、`source`、`message`、`created_at`。sequence是task内从1开始正整数，精确taskID，stream仅stdout/stderr/system，repository产生UTC。#2018原producer只接task.runner/node.push安全system且原证明保持；[#2020](../../PM13/workers/apt-update.md)仅扩node.apt.update固定apt双流，[#2022](../../PM13/workers/kernel-install.md)仅扩node.kernel.install准确包安装真实apt双流，独立[#2024](../../PM13/workers/kernel-default.md)仅扩node.kernel.default标准GRUB默认操作双流/安全阶段及真实前后回读；[#2026](../../PM13/workers/node-reboot.md)只新增具名node.reboot标准重启双流/安全阶段及真实前后boot/SystemInfo，命令exit与新boot事实分开、unknown不重放，不扩#2018原证明。均沿原Feedback/SQL/GET/events/Tasks、UTF-8/URI处理与恢复顺序，无任意source/新日志平台；新增source不借用#2018原生产证明。
+- 新 `TaskLog` 独立于公共 Task：`task_id`、`sequence`、`stream`、`source`、`message`、`created_at`。sequence是task内从1开始正整数，精确taskID，stream仅stdout/stderr/system，repository产生UTC。#2018原producer只接task.runner/node.push安全system且原证明保持；[#2020](../../PM13/workers/apt-update.md)仅扩node.apt.update固定apt双流，[#2022](../../PM13/workers/kernel-install.md)仅扩node.kernel.install准确包安装真实apt双流，独立[#2024](../../PM13/workers/kernel-default.md)仅扩node.kernel.default标准GRUB默认操作双流/安全阶段及真实前后回读；[#2026](../../PM13/workers/node-reboot.md)只新增具名node.reboot标准重启双流/安全阶段及真实前后boot/SystemInfo，命令exit与新boot事实分开、unknown不重放，不扩#2018原证明。均沿原Feedback/SQL/GET/events/Tasks、UTF-8/URI处理与恢复顺序，无任意source/新日志平台；新增source不借用#2018原生产证明。 [#2035](../../PM13/workers/system-upgrade.md)仅扩具名node.system.upgrade标准apt双流/安全阶段，真实退出/包观察/kernel提示由该域判据保存；原UTF-8/URI、sequence/UTC与查询语义保持，不扩大#2018原证明。
 - 同一 caller DB 新增前向 migration `3008/create_task_logs`；只新增日志表/所需 task-sequence 键，不改历史 migration identity/SQL，不回填日志，不删旧 Task，不增加 cache/中间件/第二持久来源。每条 append 在原 caller-owned transaction 中分配 sequence 并插入，同task并发成功记录顺序唯一；失败不宣称已提交，保原cause，不无限重试。不要在持有长读事务时等待新记录。
 - repository `AppendLog(ctx, log)` 返回持久 sequence；日志只追加。单条 message 最多4096 UTF-8 bytes；无效 stream/source、空taskID/非法UTF-8/超限明确 invalid，缺Task not_found，DB/transaction失败保cause。服务 `AppendLog` 接最多65536 UTF-8 bytes，按字符边界拆成不大于4096 bytes的有序块；超总限先拒绝。分块若后续失败，已提交前缀如实保留并返回错误，不伪造整体原子性。
 - `ListLogs(ctx, taskID, after)` 只读 `sequence > after` 升序，after 是非负整数，单次最多256条。缺Task not_found，存在但无日志返回空；不TrimSpace/默认替换ID，不因空结果建Task。禁止从最新payload/phase合成过去日志。
@@ -90,7 +90,6 @@ Supervisor指令 `sup2018-web-doc-1203` 补充PM单写 `docs/pm/PM16/WEB.md`：�
 - SQLite 官方 `https://www.sqlite.org/lang_transaction.html`：多读单写、读快照及升级BUSY；采用短事务原子分配sequence，读stream不跨等待持事务，不加重试层。
 - 当前Go标准库 `/usr/local/go/src/net/http/responsecontroller.go` Flush错误和 `server.go` BaseContext/Shutdown；采用真实flush和请求/进程退出关联。SSE官方 `https://html.spec.whatwg.org/multipage/server-sent-events.html` 的text/event-stream、event/id、Last-Event-ID/close；不将SSE断开当业务取消。
 - React官方 `https://react.dev/reference/react/useEffect` 的setup/cleanup/dependencies；用任务/API来源变化清理订阅并隔离迟到数据。官方页面本轮缓存于PM `.local/task-feedback/`，Worker仍需本人定向阅读适用API。
-- Zcode本结果涉及shared contract/migration/concurrency/lifecycle及必须共同验收的provider/UI，按current不投递主链，没有划算的独立旁包，不为填队列造任务。
 
 ## Worker交付
 

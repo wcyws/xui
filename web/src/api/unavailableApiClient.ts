@@ -1,3 +1,4 @@
+import type { SystemUpgradeMode } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -88,6 +89,10 @@ class UnavailableApiClient implements ApiClient {
   }
 
   setDefaultKernel(_nodeId: string, _selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  runSystemUpgrade(_nodeId: string, _mode: SystemUpgradeMode): Promise<Result<TaskRecord>> {
     return unavailable();
   }
 

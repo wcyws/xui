@@ -9,6 +9,8 @@ import type { AsyncState } from '../hooks/useAsync';
 import type { KernelPackage, KernelDefaultEntry, KernelDefaultState, NodeSummary } from '../api/types';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
 import { KernelDefaultPanel, type KernelDefaultControl } from '../features/system/KernelDefaultPanel';
+import { SystemUpgradePanel, type SystemUpgradeControl } from '../features/system/SystemUpgradePanel';
+import type { SystemUpgradeMode } from '../api/types';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
 
 export interface SystemPageViewProps {
@@ -21,6 +23,7 @@ export interface SystemPageViewProps {
   install?: { pending: boolean; selection: KernelPackage | null; confirming: boolean; error: ApiError | null; task: TaskRecord | null; onSelect: (selection: KernelPackage) => void; onReview: () => void; onCancel: () => void; onConfirm: () => void };
   kernelDefault?: { state: AsyncState<KernelDefaultState | null>; control: KernelDefaultControl };
   reboot?: NodeRebootControl;
+  upgrade?: SystemUpgradeControl;
 }
 
 export function SystemPageView({
@@ -33,6 +36,7 @@ export function SystemPageView({
   install,
   kernelDefault,
   reboot,
+  upgrade,
 }: SystemPageViewProps) {
   const selectedNode = nodes.data?.find((node) => node.id === selectedNodeId);
 
@@ -40,7 +44,7 @@ export function SystemPageView({
     <div className="page">
       <PageHeader
         title="System"
-        subtitle="Debian installed kernels, GRUB defaults, package indexes and Node reboot"
+        subtitle="Debian installed kernels, GRUB defaults, package indexes, system upgrade and Node reboot"
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>
@@ -89,6 +93,7 @@ export function SystemPageView({
       ) : null}
       {apt?.task ? <section className="panel"><p>任务已接受：{apt.task.node_id} · {apt.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(apt.task.id)}`}>查看原任务 {apt.task.id}</a><p>接受不等于执行完成；Task 中保留实际输出和结果。</p></section> : null}
 
+      {upgrade ? <SystemUpgradePanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={upgrade} /> : null}
       {kernelDefault ? <KernelDefaultPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} state={kernelDefault.state} control={kernelDefault.control} /> : null}
       {reboot ? <NodeRebootPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={reboot} /> : null}
 
@@ -181,11 +186,19 @@ export function SystemPage() {
   const selectedReboot = rebootSelection?.generation === current.current.generation && rebootSelection?.node === selectedNode && rebootSelection?.list === nodes.data ? rebootSelection : null;
   const rebootCurrent = useRef({ selectedReboot, selectedNode });
   rebootCurrent.current = { selectedReboot, selectedNode };
+  const [upgradeMode, setUpgradeMode] = useState<{ generation: number; mode: SystemUpgradeMode | '' }>({ generation: 0, mode: '' });
+  const mode = upgradeMode.generation === current.current.generation ? upgradeMode.mode : '';
+  const [upgradeSelection, setUpgradeSelection] = useState<{ generation: number; node: NodeSummary; list: NodeSummary[]; mode: SystemUpgradeMode } | null>(null);
+  const [upgradeState, setUpgradeState] = useState<{ source: ApiClient; error: ApiError | null; task: TaskRecord | null }>({ source: client, error: null, task: null });
+  const selectedUpgrade = upgradeSelection?.generation === current.current.generation && upgradeSelection?.node === selectedNode && upgradeSelection?.list === nodes.data && upgradeSelection?.mode === mode ? upgradeSelection : null;
+  const upgradeCurrent = useRef({ selectedUpgrade, selectedNode });
+  upgradeCurrent.current = { selectedUpgrade, selectedNode };
   const pending = useRef(false);
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const start = async () => {
     if (!selectedNode || pending.current) return;
     pending.current = true;
+    setUpgradeSelection(null);
     setKernelSelection(null);
     setDefaultSelection(null);
     setRebootSelection(null);
@@ -204,6 +217,7 @@ export function SystemPage() {
   const confirmInstall = async () => {
     if (!selectedNode || !selectedKernel?.confirming || pending.current) return;
     pending.current = true;
+    setUpgradeSelection(null);
     setDefaultSelection(null);
     setRebootSelection(null);
     const generation = current.current.generation;
@@ -221,6 +235,7 @@ export function SystemPage() {
   const confirmDefault = async () => {
     if (!selectedNode || !selectedDefault?.confirming || !selectedDefault.read.snapshot || pending.current) return;
     pending.current = true;
+    setUpgradeSelection(null);
     setKernelSelection(null);
     setRebootSelection(null);
     const generation = current.current.generation;
@@ -238,6 +253,7 @@ export function SystemPage() {
   const confirmReboot = async () => {
     if (!selectedNode || !selectedReboot || rebootCurrent.current.selectedReboot !== selectedReboot || rebootCurrent.current.selectedNode !== selectedNode || pending.current) return;
     pending.current = true;
+    setUpgradeSelection(null);
     setKernelSelection(null);
     setDefaultSelection(null);
     const generation = current.current.generation;
@@ -253,24 +269,47 @@ export function SystemPage() {
     setRebootSelection(null);
   };
 
+  const confirmUpgrade = async () => {
+    if (!selectedNode || !selectedUpgrade || upgradeCurrent.current.selectedUpgrade !== selectedUpgrade || upgradeCurrent.current.selectedNode !== selectedNode || pending.current) return;
+    pending.current = true;
+    setKernelSelection(null);
+    setDefaultSelection(null);
+    setRebootSelection(null);
+    const generation = current.current.generation;
+    const target = selectedNode.id;
+    setAptState(s => ({ ...s, pending: true }));
+    setUpgradeState(s => ({ ...s, source: client, error: null }));
+    const result = await client.runSystemUpgrade(target, selectedUpgrade.mode);
+    pending.current = false;
+    if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
+    if (!current.current.mounted || current.current.client !== client || current.current.generation !== generation || upgradeCurrent.current.selectedUpgrade !== selectedUpgrade || upgradeCurrent.current.selectedNode !== selectedNode) return;
+    const accepted = result.ok && result.value.node_id === target && result.value.kind === 'node.system.upgrade' && result.value.status === 'queued';
+    setUpgradeState(s => ({ source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'System upgrade Task response is invalid' } : result.error }));
+    setUpgradeSelection(null);
+  };
+
   return (
     <SystemPageView
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}
-      onNodeChange={(id) => { current.current.generation += 1; setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); }}
-      onRefresh={() => { current.current.generation += 1; setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setRefreshKey((current) => current + 1); }}
+      onNodeChange={(id) => { current.current.generation += 1; setUpgradeSelection(null); setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); }}
+      onRefresh={() => { current.current.generation += 1; setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setRefreshKey((current) => current + 1); }}
+      upgrade={{ mode, pending: aptState.pending, confirming: selectedUpgrade !== null, error: upgradeState.source === client ? upgradeState.error : null, task: upgradeState.source === client ? upgradeState.task : null,
+        onMode: value => { if (!pending.current) { setUpgradeMode({ generation: current.current.generation, mode: value }); setUpgradeSelection(null); } },
+        onReview: () => { if (!pending.current && selectedNode && nodes.data && mode) { setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data, mode }); } },
+        onCancel: () => setUpgradeSelection(null), onConfirm: confirmUpgrade }}
       apt={{ pending: aptState.pending, error: aptState.source === client ? aptState.error : null, task: aptState.source === client ? aptState.task : null, onStart: start }}
       install={{ pending: aptState.pending, selection: selectedKernel?.value ?? null, confirming: selectedKernel?.confirming ?? false, error: installState.source === client ? installState.error : null, task: installState.source === client ? installState.task : null,
         onSelect: (value) => { if (!pending.current && kernels.data) setKernelSelection({ generation: current.current.generation, list: kernels.data, value, confirming: false }); },
-        onReview: () => { if (!pending.current && selectedKernel) setKernelSelection({ ...selectedKernel, confirming: true }); },
+        onReview: () => { if (!pending.current && selectedKernel) { setUpgradeSelection(null); setKernelSelection({ ...selectedKernel, confirming: true }); } },
         onCancel: () => setKernelSelection((s) => s ? { ...s, confirming: false } : null), onConfirm: confirmInstall }}
       kernelDefault={{ state: kernelDefault, control: { pending: aptState.pending, selection: selectedDefault?.value ?? null, confirming: selectedDefault?.confirming ?? false, error: defaultTask.source === client ? defaultTask.error : null, task: defaultTask.source === client ? defaultTask.task : null,
         onSelect: value => { if (!pending.current && kernelDefault.data?.status === 'ready' && kernelDefault.data.entries.includes(value)) setDefaultSelection({ generation: current.current.generation, read: kernelDefault.data, value, confirming: false }); },
-        onReview: () => { if (!pending.current && selectedDefault) setDefaultSelection({ ...selectedDefault, confirming: true }); },
+        onReview: () => { if (!pending.current && selectedDefault) { setUpgradeSelection(null); setDefaultSelection({ ...selectedDefault, confirming: true }); } },
         onCancel: () => setDefaultSelection(s => s ? { ...s, confirming: false } : null), onConfirm: confirmDefault } }}
       reboot={{ pending: aptState.pending, confirming: selectedReboot !== null, error: rebootState.source === client ? rebootState.error : null, task: rebootState.source === client ? rebootState.task : null,
-        onReview: () => { if (!pending.current && selectedNode && nodes.data) { setKernelSelection(null); setDefaultSelection(null); setRebootSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data }); } },
+        onReview: () => { if (!pending.current && selectedNode && nodes.data) { setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data }); } },
         onCancel: () => setRebootSelection(null), onConfirm: confirmReboot }}
     />
   );

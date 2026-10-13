@@ -1,3 +1,4 @@
+import type { SystemUpgradeMode } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -215,6 +216,10 @@ class MockApiClient implements ApiClient {
 
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
     return unavailableApiClient.setDefaultKernel(nodeId, selection);
+  }
+
+  runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.runSystemUpgrade(nodeId, mode);
   }
 
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>> {

@@ -88,6 +88,7 @@ type Controller struct {
 	bootstrap                    *domainbootstrap.Service
 	clientReset                  *domaintraffic.ClientResetService
 	nodeReset                    *domaintraffic.NodeResetService
+	systemUpgrade                *domainsystemops.SystemUpgradeService
 	aptUpdate                    *domainsystemops.AptUpdateService
 	kernelInstall                *domainsystemops.KernelInstallService
 	kernelDefault                *domainsystemops.KernelDefaultService
@@ -161,6 +162,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
+	systemUpgrade := domainsystemops.NewSystemUpgradeService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.SystemUpgradeTaskKind, systemUpgrade.HandleTask); err != nil {
+		return nil, buildControllerError("system_upgrade_handler", err)
+	}
 	aptUpdate := domainsystemops.NewAptUpdateService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	kernelList := domainsystemops.NewKernelListReader(connectionManager)
 	kernelInstall := domainsystemops.NewKernelInstallService(nodeRepository, kernelList, connectionManager, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
@@ -181,6 +186,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		SystemUpgrader:          systemUpgrade,
 		AptUpdater:              aptUpdate,
 		NodeRebooter:            nodeReboot,
 		KernelInstaller:         kernelInstall,
@@ -247,6 +253,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		bootstrap:                    bootstrapService,
 		clientReset:                  clientReset,
 		nodeReset:                    nodeReset,
+		systemUpgrade:                systemUpgrade,
 		aptUpdate:                    aptUpdate,
 		kernelInstall:                kernelInstall,
 		kernelDefault:                kernelDefault,
