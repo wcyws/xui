@@ -8,7 +8,7 @@
 
 PM assigned `/work/xui/.worktrees/pm00-controller-docker-2032`，唯一产品分支 `codex/pm00-controller-docker-2032`，源码基线 `14ad92b37b979c1e6115ceadfcf9fdc587e44c78`。宿主权限文档已 commit/push `b82ac2fc5f7d718ff4dd956c48dbd4f5f5eb3523`。本冻结 v1（2026-10-13）提交后，Worker assigned `/work/xui/.worktrees/worker-pm00-controller-docker-2032` detached 于包含本文件的冻结提交，返回提交，不另建实现分支/PR。真实创建结果/首非空 turn/取版回执落原 Issue 与 PM `.local/controller-docker/worker-created.json`，创建前不预写 Active。
 
-Worker 初始 `gpt-6.1-sol/high`：实际 runtime、生产脚本与出站 TCP 前提已核清，剩余是有界单程序打包及正常 UI/持久输入验证，默认配置适用。后续真实难点按 [DELIVERY](../../../core/DELIVERY.md) 原任务升档，不扩范围。自然周期边界是本完整 Docker 能力、必要修正、PM 亲验、产品合并及 Worker/材料/Git 收口；不重开旧 accepted 任务。
+Worker 初始 `gpt-6.1-sol/high`：实际 runtime、生产脚本与出站 TCP 前提已核清，剩余是有界单程序打包及正常 UI/持久输入验证，默认配置适用。后续真实难点按 [DELIVERY](../../../core/DELIVERY.md) 原任务升档，不扩范围。自然周期边界是本完整 Docker 能力、必要修正、PM 亲验、产品合并及 Worker/材料/Git 收口；不重开旧 accepted 任务。用户本轮选择[完成后手动接续 Supervisor 至 root](../../../archive/2026-10-13_USER_MANUAL_SUPERVISOR_HANDOFF.md)：当前 capi 原链继续全部 #2032，不立即迁移、pause 或中断；PM delivered/natural final 和 Supervisor 高层收口后，由用户在 root 自有环境启动继任，本轮不自动 create/defer-handoff/排队启动新 Supervisor。只改变本轮接续方式，不改全局默认或完整持续推进授权。
 
 ## 启动来源与真实调用链
 
@@ -61,7 +61,7 @@ Worker detached树 `.local/controller-docker/` 下交薄、可复跑材料（不
 
 PM长保 `/work/xui/.local/pm00-controller-docker-2032/`；原开发机mount失败、旧生产binary/source/独立输入全保。283paused/281accepted、c002、PM17六refs/old-stack.bundle、1498/历史heads/其他树/两个accepted旧outbox不动。旧40GB及#2026稳定材料不重hash；p0/p1/b0–b3/VCSmetadata与旧失件边界不修饰。
 
-PM单写同一个产品 PR 的14项文档：本文件合同/PM亲验；新增 `docs/pm/PM00/CONTROLLER_DEPLOYMENT.md`；PM00 README；#640仅Docker消费者；PM16 README/WEB/#656仅生产消费/部署边界；PRODUCT/ARCHITECTURE仅部署段；STATUS仅Docker缺口；reference_manifest只附现3x-ui/remnawave两个ID的固定源码/采用拒绝证据；已发布host原文/archive索引/USER_REQUIREMENTS仅资源段。加Dockerfile/.dockerignore/条件性脚本共原assignment17项，不扩大catalog/其他current。Worker不写PM当前状态或其他owner文档。
+PM单写同一个产品 PR 的文档：本文件合同/PM亲验；新增 `docs/pm/PM00/CONTROLLER_DEPLOYMENT.md`；PM00 README；#640仅Docker消费者；PM16 README/WEB/#656仅生产消费/部署边界；PRODUCT/ARCHITECTURE仅部署段；STATUS仅Docker缺口；reference_manifest只附现3x-ui/remnawave两个ID的固定源码/采用拒绝证据；已发布host原文/archive索引/USER_REQUIREMENTS仅资源段；本轮手动root接续原文及该索引。加Dockerfile/.dockerignore/条件性脚本共最新assignment18项，不扩大catalog/其他current。Worker不写PM当前状态或其他owner文档。
 
 ## PM派工前独立输入与验收预期
 
