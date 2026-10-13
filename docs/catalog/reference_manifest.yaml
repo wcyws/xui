@@ -3,6 +3,63 @@ policy: minimal direct references; source checkout is driven by concrete impleme
 checkout_root: reference_projects
 managed_by: REVIEWER
 repositories:
+- id: linux-network-tuning
+  repository: https://github.com/torvalds/linux
+  local_path: null
+  classification: [official_network_sysctl_reference]
+  users: [PM13, PM00, PM03, PM16]
+  reference_scope: [tcp_default_congestion_control, fq_default_qdisc, tcp_fastopen_bitmap, actual_sysctl_readback, kernel_module_autoload]
+  excluded_scope: [performance_guarantee, existing_socket_reconfiguration, tc_interface_replacement, arbitrary_sysctl_editor, automatic_network_restart]
+  clone_when: not required; read the fixed source files for the three selected settings
+  pinned_ref: [v6.1, v6.12]
+  pinned_commit: [830b3c68c1fb1e9176028d02ef86f3cf76aa2476, adc218676eef25575469234709c2d87185ca223a]
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-13'
+  network_tuning_2044_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/network-tuning.md
+    source_files: [Documentation/networking/ip-sysctl.rst, Documentation/admin-guide/sysctl/net.rst, net/ipv4/tcp_cong.c, net/sched/sch_api.c]
+    adopted: one explicit fq-bbr-tfo3 preset, new-connection and listener inheritance limits, application socket requirements, actual default qdisc behavior, exact before and after observations
+    rejected: acceleration claim, all existing connections or applications changed, tc replace, extra TFO bitmap flags, module installation and automatic retry or rollback
+    verification: fixed source and user VM readonly Debian12-Linux6.1 kernel and sysctl facts read; source bytes and hashes retained in the task reference materials; this observation does not assert production execution
+- id: procps-network-tuning
+  repository: https://gitlab.com/procps-ng/procps
+  local_path: null
+  classification: [official_sysctl_execution_reference]
+  users: [PM13]
+  reference_scope: [explicit_three_key_write, partial_write_and_exit, selected_value_readback, single_owned_file]
+  excluded_scope: [all_system_file_reload, ignored_write_errors, arbitrary_parameters, transactional_sysctl_claim]
+  clone_when: not required; read the fixed sysctl implementation and manual
+  pinned_ref: [v4.0.2, v4.0.4]
+  pinned_commit: [135069f2b2d007353a549d7589a97aeec55ab3ed, 4ddcef2fd843170c8e2d59a83042978f41037a2b]
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-13'
+  network_tuning_2044_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/network-tuning.md
+    source_files: [src/sysctl.c, man/sysctl.8, man/sysctl.conf.5]
+    adopted: explicit three-key sysctl write followed by actual readback; multi-key partial effects and warning-only zero exits remain distinct facts
+    rejected: sysctl --system, ignore errors, automatic rollback or retry, command exit zero as complete application proof
+    verification: both fixed sysctl source versions and v4.0.2 manuals read; VM actually procps 2:4.0.2-3; source hashes and original files retained
+- id: systemd-sysctl-persistence
+  repository: https://github.com/systemd/systemd
+  local_path: null
+  classification: [official_sysctl_persistence_reference]
+  users: [PM13]
+  reference_scope: [sysctl_d_boot_input, lexical_file_precedence, missing_key_and_permission_semantics, early_module_availability]
+  excluded_scope: [reboot_persistence_guarantee, all_sysctl_reload, modules_load_or_udev_platform, new_service_unit]
+  clone_when: not required; read the fixed sysctl loader and applicable manual sections
+  pinned_ref: [v252, v257]
+  pinned_commit: [e8dc52766e1fdb4f8c09c3ab654d1270e1090c8d, 70bae7648f2c18010187c9cf20093155eaa26029]
+  checkout_status: published_source_read_only
+  last_verified: '2026-10-13'
+  network_tuning_2044_evidence:
+    document: docs/pm/PM13/REFERENCE_NOTES.md
+    contract: docs/pm/PM13/workers/network-tuning.md
+    source_files: [src/sysctl/sysctl.c, man/sysctl.d.xml, man/standard-conf.xml]
+    adopted: one marked regular XUI sysctl.d file containing only the selected keys and exact byte readback; later configuration and kernel-module availability may change boot outcome
+    rejected: loader exit zero or persistent file as guaranteed reboot or all-connection proof, other configuration edits, global loader execution, new modules-load or service mechanisms
+    verification: v252 and v257 loader and sysctl.d manual read; v252 standard-conf and actual VM manual and unit read; VM actually systemd252.39; production execution and reboot verification are separate facts
 - id: debian-apt
   repository: https://sources.debian.org/src/apt/2.6.1/
   local_path: null
