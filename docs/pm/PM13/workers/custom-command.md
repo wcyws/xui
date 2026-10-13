@@ -2,7 +2,7 @@
 
 ## 唯一结果与版本
 
-冻结 v1（2026-10-13），integrating `PM13-2041` 直属 `SUPERVISOR`；[能力授权 #2041](https://github.com/wcyws/xui/issues/2041)、[PM tracking #1076](https://github.com/wcyws/xui/issues/1076)、[Supervisor 周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6141531816)。这是新独立能力，不恢复 accepted #2035 或任何旧 Role。
+冻结 v2（2026-10-13），integrating `PM13-2041` 直属 `SUPERVISOR`；[能力授权 #2041](https://github.com/wcyws/xui/issues/2041)、[PM tracking #1076](https://github.com/wcyws/xui/issues/1076)、[Supervisor 周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6141531816)。v2 按原 Issue 的唯一写者澄清修正分工，并依据实际 SSH 库收紧输出完整性证据；目标和允许路径保持。这是新独立能力，不恢复 accepted #2035 或任何旧 Role。
 
 正常嵌入 System 明确选择已保存 Node，输入并最终确认完整命令，经原 `POST /api/v1/nodes/{id}/commands` → C02-F53 → C25-F11 → 同库原 Task/单 Dispatcher/共享认证 SSH RunStream 单次非交互执行。原 Tasks 显示并持久回看真实 stdout、stderr、退出或 unknown；同 DB/key 新 Controller/browser 回看，不重放旧命令。202 仅接受，exit0 只证命令实际退出，不证明 Core、配置、限额或系统 ready。
 
@@ -17,7 +17,7 @@
 - 成功接受为原 common envelope/no-store/request_id 下 HTTP202 原九字段 queued Task，kind/source 固定 `node.custom.command`，`node_id` 必须为确认目标。错误输入400、缺 Node404、runtime/Dispatcher未接受503、真实创建失败500沿原 common，不输出凭据/任意 dependency error，cause 与 writer error 保原链。
 - 领域持久 payload 至少含 `node_id, command, outcome, exit_code, output_complete`，可有固定安全 `error_code`。queued/执行未确认的 exit 为 null，确认命令原文是结果来源；SSH认证材料不注入命令、payload、日志或诊断。普通 stdout/stderr 是用户选择运行的命令输出，不用 apt URI 变换改写任意命令，也不复制认证 profile 或把真实 secret 当测试输入。
 - 本进程私有一次性 admission 固定 Node/command，创建挂接和原 Dispatcher 接受同一窗口；handler LoadAndDelete 后至多调用一次 RunStream。执行用 Controller process context，浏览器关闭只取消读侧。无 admission 的旧 Task 不解释 payload 执行；不增加持久授权、成功cache、第二数据库/迁移、runner/Dispatcher 或 SSH manager。
-- RunStream nil 才有真实 exit0 与流排空依据；真实无 signal 的 ssh.ExitError 保实际非0。断连、取消、缺退出或只有 SSH signal 无实际 exit-status 不能从 CommandResult 零值/合成 signal status 造0，保存 unknown/null。outcome completed/failed/unknown 表示命令证据，Task runner failed 也可能是反馈失败；真实退出和输出完整性分开。`output_complete` 仅在双流完整接收且本题所有输出分块持久成功时 true；反馈失败保已提交前缀及真实退出/unknown，不能报完整输出或再执行。阶段/原始progress不伪造百分比。
+- RunStream nil 才有真实 exit0 与流排空依据；真实无 signal 的 ssh.ExitError 保实际非0。断连、取消、缺退出或只有 SSH signal 无实际 exit-status 不能从 CommandResult 零值/合成 signal status 造0，保存 unknown/null。outcome completed/failed/unknown 表示命令证据，Task runner failed 也可能是反馈失败；真实退出和输出完整性分开。`output_complete` 仅在 RunStream nil 且本题所有输出分块/收尾持久成功时 true。实际 x/crypto Session.Wait 优先返回非0 waitErr，可能遮蔽双流 copyError；原 RunStream 无独立 EOF 证明，因此非0保真实 exit 与已持久双流，完整性保守为 false，不改 SSH provider。反馈失败保已提交前缀及真实退出/unknown，不能报完整输出或再执行。阶段/原始progress不伪造百分比。
 - 最后输出/result/log 尝试先于原 runner 终态；取消后沿已有5秒有界持久收尾模式保事实，不新增重试框架。StartController 在同一 Dispatcher.Start 之前只分类本 kind 的旧 queued/running 为 failed/unknown，保原 command、已录真实 exit、输出完整性和日志，不恢复授权或重放；已终态不改。原退出取消/排空、解绑、SSH关闭及 caller DB 所有权不变。
 
 ## 完整输出的真实边界
@@ -36,17 +36,19 @@ review 固定当前 API source、Node对象/列表版本、generation 与 comman
 
 完整适用合同：C25-F11/C02-F53/C29-F13；C00-F04/F05/C02-F01装配；C05-F05及其C05-F02认证信任链；C06-F01/F02/F03/F04/F05与C01-F27/F28/F29/F30/F31；C02-F02/F03/F05/F56/F57、C06-F10、C29-F17原Task消费者。原合同和源码均已核；catalog规划边不冒充生产入口。本题原 commands 尚未注册。
 
-Worker直接写：
+唯一 Worker 直接写全部已授权产品实现、装配、接线与证明材料，PM 实现期间不并写这些文件：
 
 - `internal/controller/systemops/custom_command.go`、`custom_command_output.go` 及本能力同目录测试；复用既有窄 Node/Task/RunStream接口，不改其它操作。
 - `internal/controller/httpapi/systemops/custom_command.go` 及本能力测试。
 - `web/src/features/system/CustomCommandPanel.tsx` 及本能力必要新测试；`internal/controller/app/custom_command_production_test.go`（新增，证明真实root/Task与SSH关键接法）。
+- `internal/controller/app/controller.go/start_controller.go`、`internal/controller/httpapi/router.go/router_test.go`、`internal/contracts/task/log.go` 及本能力必要同目录测试；同库、单 Dispatcher、原 SSH ownership 的服务注入、kind 注册、启动分类与 HTTP route 一并完成。`SourceCustomCommand` 已在初始提交 `df5c0178ac79460ed3265eb5b43cca96462c8fc8` 加入，Worker沿该版本继续。
+- `web/src/pages/SystemPage.tsx`、`web/src/api/ApiClient.ts/restApiClient.ts/unavailableApiClient.ts/mockApiClient.ts/types.ts`、`web/tests/SystemPage.component.test.mjs/restApiClient.contract.test.mjs`；完成原 System 共用 pending/确认失效与真实 REST provider 接线。
 - 随交材料 `tools/pm13-custom-command/`，本任务私有开发/运行区 `/work/xui/.local/pm13-custom-command-2041/worker/`。允许准备脚本、普通Go/浏览器/SSH辅助材料；凭据只在运行时从profile读取，不含示例真值或进入证据。
 - 本 task 的 Worker交付与证据段。Worker不改本页冻结业务含义、PM tracking/README、global或catalog。
 
-共享文件由本 PM 唯一落盘，不并写：`internal/controller/app/controller.go/start_controller.go`、`internal/controller/httpapi/router.go/router_test.go`、`internal/contracts/task/log.go` 及必要测试，`web/src/pages/SystemPage.tsx` 与 `web/src/api/ApiClient.ts/restApiClient.ts/unavailableApiClient.ts/mockApiClient.ts/types.ts`、`web/tests/SystemPage.component.test.mjs/restApiClient.contract.test.mjs`。Worker在本题 `.local/worker/` 给精确接线 patch/调用约定，源实现提交后报告 integration-ready；PM按原分支集成并发布 exact commit，Worker取得该版本后跑完整生产证明。此分工只落实单写，永久owner不变；不以等待集成冒交付。
+Worker在原 assigned tree 完成可运行的完整产品结果，自行跑正常生产接线和本题必要证明，再交固定提交与材料给PM。无需逐个共享文件交 patch、等PM落盘或另设接线中间关口；PM读取已提交结果、独立亲验、最终集成/合并并管理资源收口。本题只有一个Worker，所有产品共享文件由它单写；永久owner不变，不另建Role、Issue/PR或验证专项。
 
-最小接线名冻结为 `CustomCommandTaskKind`、`NewCustomCommandService(nodes, runner, creator, store, dispatcher)` / `RunCustomCommand(ctx,nodeID,command)` / `HandleTask` / `RecoverInterrupted`；日志常量 `contracttask.SourceCustomCommand`。HTTP `CustomCommandRunner` 同签名、`NewCustomCommandHandler(service)`。Web `runCustomCommand(nodeId,command):Promise<Result<TaskRecord>>`；`CustomCommandPanel` props为 `node: NodeSummary|undefined` 和 `control:CustomCommandControl{command,pending,confirming,error,task,onCommand,onReview,onCancel,onConfirm}`（回调均void；onCommand接string）。共享文件初次集成按以上名称，Worker实现普通内部细节自主。
+沿现成 provider 的最小公共接法为 `CustomCommandTaskKind`、`NewCustomCommandService(nodes, runner, creator, store, dispatcher)` / `RunCustomCommand(ctx,nodeID,command)` / `HandleTask` / `RecoverInterrupted`；日志常量 `contracttask.SourceCustomCommand`。HTTP `CustomCommandRunner` 同签名、`NewCustomCommandHandler(service)`。Web `runCustomCommand(nodeId,command):Promise<Result<TaskRecord>>`；`CustomCommandPanel` 可沿原 panel 模式接 `node: NodeSummary|undefined` 和 `control:CustomCommandControl{command,pending,confirming,error,task,onCommand,onReview,onCancel,onConfirm}`（回调均void；onCommand接string）。Worker对完整调用链负责，普通内部方法和组件接法自主选择；这些接法不设PM落盘依赖。
 
 PM同一产品PR原位整理 `docs/pm/PM13/README.md`、本task，PM00/PM16 README本链，STATUS本能力/缺口、ARCHITECTURE System装配、DELIVERY_STAGES System链、REFERENCES本题依据。catalog源 `active_function_ownership.csv` 与镜像 `FUNCTION_CONTRACTS.md` 仅授权ID（包括C02-F02/F03）实际受影响 input/output/calls/called_by_or_actor/debug_event/test/paths/active_worker_task/responsibility/state_contract；不改owner/points/粒度。`active_call_edges.csv`只本接线/日志/Task直接边；`API_COMMANDS.md`只/commands完整合同及本System现状。唯一完整行为落本task；现行摘要替换“任意命令未接”旧结论，保优化/模板/独立NodeIPC及旧rich/其它输出缺口；无变化provider不为形式累加历史验收流水。直接引用一起核，不另建附属文档PR或改通用Role政策。
 
@@ -81,4 +83,4 @@ STATUS指定c002/锁/refs、PM17保全refs/old-stack.bundle、1498、历史树/s
 
 ## Worker交付与PM验收
 
-尚未实现/验收；精确创建、取版、集成、亲验、产品merge与Role/Git收口事实在本段及原Issue记录，不预写完成。
+唯一 Worker 已从 `df5c0178ac79460ed3265eb5b43cca96462c8fc8` 启动，thread `01a13477-8e89-7673-b9bb-1426992bfdd0`、首turn `01a13477-8f40-7983-8bc8-b6d8d9480b11`；已核 assigned detached HEAD、启动链和 gpt-6.1-sol/high、never/full，正实现本能力。创建原件在本题 `.local/worker-request.json` 与 `worker-created.json`。尚未交付/验收；v2实际取版、固定成果、独立亲验、产品merge与Role/Git收口事实在本段及原Issue记录，不预写完成。

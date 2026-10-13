@@ -96,7 +96,7 @@
 
 ## 当前状态
 
-- 新独立能力 [#2041 单次用户命令](workers/custom-command.md)已冻结 v1：正常System准确Node/完整shell命令确认→原C02-F53/C25-F11→同Task/单Dispatcher/共享认证SSH一次非交互执行→原Tasks真实双流/exit或unknown持久回看，同DB-key重开不重放。integrating `PM13-2041`负责唯一Worker、共享接线与global/catalog单写、独立亲验和产品合并/完整收口；本题实现分支 `codex/pm13-custom-command-2041`，冻结基线 `d14247c97f2bb3a7f80f136cdfc164ac6610fa7b`。Worker与PM关键路径和预先独立输入同时冻结，完整行为/Reference/允许路径取唯一task；当前未实现/验收，旧accepted #2035及其他Role/材料保持。
+- 新独立能力 [#2041 单次用户命令](workers/custom-command.md)已冻结 v2：正常System准确Node/完整shell命令确认→原C02-F53/C25-F11→同Task/单Dispatcher/共享认证SSH一次非交互执行→原Tasks真实双流/exit或unknown持久回看，同DB-key重开不重放。唯一 `WORKER-PM13-2041` 单写全部已授权产品实现、app/router/log source、System/API接线及测试/材料；integrating `PM13-2041`负责合同、领域与授权global/catalog文档、独立亲验、最终集成/合并及Worker完整收口。无接线patch→PM落盘的中间关口；本题实现分支 `codex/pm13-custom-command-2041`，冻结基线 `d14247c97f2bb3a7f80f136cdfc164ac6610fa7b`。Worker与PM关键路径和预先独立输入同时冻结，完整行为/Reference/允许路径取唯一task；Worker已启动，当前未交付/验收，旧accepted #2035及其他Role/材料保持。
 
 - [#2035系统包升级](workers/system-upgrade.md)保明确Node/mode和服务影响确认；取消零POST，apt/install/default/reboot/upgrade共享pending至真实settle，Node/API含ABA/list/mode/Refresh/unmount隔离迟到。原Tasks保存真实exit/null、完整dpkg包对照或未知/部分事实及有来源kernel提示；KSTA2/3才提示重启，其余全系统未知，不自动重试/重放。PM本人不同预先smartcols/header输入/新Node-DBkey正常SPA-202-认证SSH亲验两模式、真100/已改变包后100、null unknown、SQL-SSE-DOM/同key新Controller-browser及六旧Task不重放和全中心/Node保全通过；固定实现与精确产品/Role/Git/材料状态取唯一任务与原Issue。
 
