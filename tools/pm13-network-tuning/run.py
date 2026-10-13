@@ -2,6 +2,7 @@
 """External input -> fresh normal Controller -> real SSH sysctl -> SQL/SSE/DOM."""
 import argparse
 import base64
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -172,7 +173,7 @@ print(json.dumps(out))
             subprocess.run(['node',str(repo/'tools/pm13-network-tuning/browser.mjs'),str(root),base,action,label],env=env,cwd=repo,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
 
     def snapshot(label):
-        with sqlite3.connect(root/'controller.db') as db:
+        with closing(sqlite3.connect(root/'controller.db')) as db:
             schema = list(db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name"))
             tables = [row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
             columns = {table:list(db.execute('PRAGMA table_info("'+table+'")')) for table in tables}
@@ -197,7 +198,7 @@ print(json.dumps(out))
         raw = get('/api/v1/tasks/'+row['id']+'/events')
         (root / (label+'-events.sse')).write_bytes(raw)
         browser('read', label)
-        with sqlite3.connect(root/'controller.db') as db:
+        with closing(sqlite3.connect(root/'controller.db')) as db:
             columns = ('task_id','sequence','stream','source','message','created_at')
             logs = [dict(zip(columns, record)) for record in db.execute('SELECT '+','.join(columns)+' FROM task_logs WHERE task_id=? ORDER BY sequence',(row['id'],))]
             payload = json.loads(db.execute('SELECT payload FROM tasks WHERE id=?',(row['id'],)).fetchone()[0])
