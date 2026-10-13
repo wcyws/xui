@@ -122,7 +122,17 @@ catalog只改原授权 C25-F03/C02-F49/C29-F13/C00-F04/F05/C02-F01与直接provi
 
 ## Worker交付
 
-尚未交付。Worker在此只记录固定commit、实际路径、可运行材料入口/外部input/预期/oracle/命令、版本/结果与限制及必要反证。
+Worker实现固定提交 `dc401986`（领域/HTTP/同库runtime/恢复及最小测试/fixture）与 `a7822dce7645735dd9af0b2b9733fadb1879a218`（正常System明确模式/确认、原REST/Tasks链接）；仅上述允许21产品/测试文件，无新分支/PR/agent/Task平台、schema、SSH provider或业务删除。
+
+本人可运行结果、外部input schema/完整预期、逐值oracle/运行命令及限制统一在 assigned `.local/system-upgrade/README.md`（`/work/xui/.worktrees/worker-pm13-system-upgrade-2035/.local/system-upgrade/`）。`tools/run.py --repo SOURCE --root FRESH --input EXTERNAL --binary BINARY init` 准备真正新DB/key及非空保全状态；随后normal CLI、`browser/oracle/compare/restart/replay/seed-recovery/stop` 直接消费原SPA/HTTP/Task/SSE/sharedSSH；原件为 `worker-v1/`，必要文件hash为 `manifest.json`。源码归档为 `artifacts/v1/source.tar`；PM归档前按本任务稳定根映射保全该原包。
+
+正常 `web/build-production.sh` 实际亲跑binary另存 `artifacts/v1/xpanel-controller`，固定clean实现后同脚本重建另存v2，逐字节相同，SHA256 `689c4f5a04400fcdda0a6271008474a647bcf02fcd2e9637c2a7c8e80e77fe37`。两份原Go版本输出/build日志保留；本机Go1.25仅识别.git目录导致embedded vcs字段记录父main `dc84000…`，完整原件及固定source/重建hash绑定见README，未伪造字段或改build脚本。
+
+本人正常embeddedSPA/原202/同库Dispatcher/原认证SSH真机亲跑：upgrade真实bsd与smartcols u1→u3、headers176保持；dist-upgrade真实meta187和新增53headers；real apt lock exit100与真实包已改变后的Post-Invoke exit100均failed且保全观察；process取消缺退出为null/unknown、完整before/after-null/changes-null且不重放；页面关闭时原Task仍upgrade_running/raw0，后台真实bsd u1→u3后完成。原Task SQL(success→public succeeded)/GET/SSE/DOM全部字段/有序双流日志，与独立完整dpkg前后/diff逐值一致。缺needrestart真实null；明确测试准备装官方3.6后真实KSTA3/运行52/expected53，来源needrestart.kernel，提示在本次dist之前已存在，不归因升级、不自动reboot。
+
+同DB/key新Controller/browser回看有效Task与六旧queued/running样本，保null/0/100及全部观察/reboot，failed/unknown/raw0、6新browser零POST、旧日志零且原apt history无重放。初始至最终Node六表/schema/全部行列BLOB、配置身份账本限制/hostkey/source/index、原boot与运行52保持；中心全部schema及非Task业务状态保持，首次hostkey/原polling snapshot与Task变化有来源分列。Go受影响包/normalCLI恢复、REST/组件/TS及normalbuild通过，原件和材料修正/未扩大证明边界见README。
+
+本人normal Controller已SIGTERM自然排空停，自己临时hook/锁已收，四apt-dpkg锁可取，无在途远端命令；2026-10-13T05:39:37Z以message1322明确VM lease returned，PM已可独占准备/亲验，随后Worker仅本地收尾。远端当前bsd/smartcols u3、headers187+53、needrestart3.6及官方依赖；PM独立预先输入仍由PM重新准备。正式Worker交付返回原消息箱；PM独立验收、同PR领域/core/catalog、merge/Role/Git/稳定材料收口归下节owner。
 
 ## PM独立验收与收口
 
