@@ -60,6 +60,8 @@ JSON, environment only, or JSON with environment overrides without a second CLI 
 
 This makes the same external key usable across rebuilt containers while retaining the existing AES-256-GCM codec contract.
 
+The current Docker consumer is [#2032](controller-docker-deployment.md), packaged by integrating PM00 with the unchanged production executable and startup contract. External whole-directory SQLite/key/TLS and build/load/run/stop/replace instructions are in the [deployment guide](../CONTROLLER_DEPLOYMENT.md). Runtime and fixed-toolchain production-build prerequisites have passed; the product image and normal UI acceptance remain pending. This consumer adds no key generation, configuration precedence, transport or Task replay behavior.
+
 ## HTTPS and listener contract
 
 - When HTTPS is enabled, certificate and private-key file paths are both required after environment precedence. They are

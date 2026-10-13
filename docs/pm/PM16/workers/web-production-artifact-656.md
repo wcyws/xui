@@ -8,4 +8,6 @@
 
 生成物与node_modules均ignored，不提交Git。本说明不扩展到其他API、polling或Core实现。配置输入见 [PM00 runnable contract](../../PM00/workers/controller-runnable-config-startup-contract-640.md)。
 
+当前Docker消费者由 integrating PM00-2032 沿原producer接入：固定Node22/Go1.25真实容器完整执行原脚本成功，CGO=0、新生成SPA后构建Controller；脚本无需修改。镜像运行与正常UI/外部Node/容器替换仍待本题独立验收，见[唯一任务](../../PM00/workers/controller-docker-deployment.md)和[部署说明](../../PM00/CONTROLLER_DEPLOYMENT.md)。原#657证明与Web producer ownership保持。
+
 验证记录对应所列交付版本；本轮只整理文档，未重跑产品测试。当前分工和产品语义见 [PM README](../README.md)。

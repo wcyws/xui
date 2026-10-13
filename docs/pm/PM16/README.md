@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## Controller Docker 生产部署 #2032
+
+Integrating PM00-2032 负责本轮 Controller Docker 包装与独立部署验收，永久 PM16 Web producer/SPA ownership 保持。固定 Node22/Go1.25 容器已实际执行原 `web/build-production.sh` 完整成功；产品镜像和正常UI外部Node/同DB-key替换验收尚未完成。构建/输入/运行方式见[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md)，实际技术冻结与证明入口见[唯一任务](../PM00/workers/controller-docker-deployment.md)。
+
 ## 真实 Task 进展、持久日志与 System 内核操作
 
 正常 `/tasks` 保持最近20条列表，打开精确Task ID后读取九字段当前记录并订阅同库持久日志；支持保存URL、显式重连/分页回放和同DB/key新Controller、新browser回看。runner/node.push写安全system记录，当前node.apt.update/node.kernel.install/node.kernel.default/node.reboot分别提供固定索引刷新、准确包安装、标准GRUB默认和一次标准重启的真实工具双流/安全system；阶段/原始进度来自Task，不从payload推造历史。读失败保最后已知状态，关闭详情不取消后台；旧无日志如实为空，旧queued/running按原域failed/unknown分类、不自动重放。其他远端输出、旧rich Task/history、Retry/Cancel/artifacts仍未接。
