@@ -1,5 +1,9 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## Controller Docker 部署 #2032
+
+Integrating PM00-2032 已交可 save/load/run 的 `linux/amd64` Controller 镜像 `xui-controller:2033-b43c6f15`，原生产单程序/API/嵌入SPA/SQLite/加密凭据/共享出站SSH和Linux直接运行合同保持，永久ownership不变。PM独立正常LAN UI/API、外部Node SSH/System/两次固定apt、同整DB/key新容器/新browser回读与继续控制、旧Task/log不重放、key/TLS拒绝及原key恢复和SIGTERMexit0已通过。实际版本、原件及[build/save/load/run说明](CONTROLLER_DEPLOYMENT.md)、[唯一合同与亲验](workers/controller-docker-deployment.md)是入口。实测LAN；普通-p/public/生产证书信任未实测，受限host runtime不成为产品部署平台要求；本轮完成后的用户手动root接续取任务正文。
+
 ## 当前 Node 最近完整观察与正常详情 #2011
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。

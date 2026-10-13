@@ -60,6 +60,8 @@ JSON, environment only, or JSON with environment overrides without a second CLI 
 
 This makes the same external key usable across rebuilt containers while retaining the existing AES-256-GCM codec contract.
 
+The current Docker consumer [#2032](controller-docker-deployment.md) delivers the runnable `linux/amd64` image `xui-controller:2033-b43c6f15` through the unchanged producer and startup contract. PM independently verified the actual image with normal LAN UI/API, external-Node SSH/System/fixed apt, whole-directory SQLite and the same key across container replacement, exact original Task/log readback without replay, key/TLS preflight rejection, wrong-key decode failure and original-key recovery, and normal SIGTERM exit0. External DB/key/TLS, image/source/archive/binary identities and build/save/load/run/replace/direct-Linux commands are in the [deployment guide](../CONTROLLER_DEPLOYMENT.md). LAN was tested; normal port-publish/public-client/production-certificate trust was not. No startup field, precedence, key generation or Task semantics changed.
+
 ## HTTPS and listener contract
 
 - When HTTPS is enabled, certificate and private-key file paths are both required after environment precedence. They are

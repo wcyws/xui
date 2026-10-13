@@ -314,6 +314,18 @@ repositories:
     files: [internal/web/service/config.json, internal/web/service/setting.go, internal/web/service/xray.go, internal/web/service/xray_setting.go]
     adopted: template plus DB-managed client generation and internal API route preservation
     rejected: silent repair, panel online-stat policy and version compatibility bridges
+  controller_docker_2032_evidence:
+    document: docs/pm/PM00/workers/controller-docker-deployment.md
+    read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [Dockerfile, docker-compose.yml]
+    adopted: staged production build, final runtime artifact, persistent DB and explicit certificate and port inputs
+    rejected: bundled Xray Core and fail2ban, multiple processes, NET_ADMIN and NET_RAW, ACME and Postgres, unnecessary CGO
+    official_references:
+    - https://docs.docker.com/build/building/multi-stage/
+    - https://docs.docker.com/engine/storage/bind-mounts/
+    - https://docs.docker.com/engine/network/port-publishing/
+    - https://docs.docker.com/reference/cli/docker/container/stop/
 - id: remnawave
   repository: remnawave/panel
   local_path: reference_projects/remnawave__panel
@@ -373,6 +385,18 @@ repositories:
     - https://html.spec.whatwg.org/multipage/server-sent-events.html
     - https://react.dev/reference/react/useEffect
     go_source: /usr/local/go/src/net/http/responsecontroller.go and server.go
+  controller_docker_2032_evidence:
+    document: docs/pm/PM00/workers/controller-docker-deployment.md
+    panel_read_only_checkout: /work/xui/reference_projects/remnawave__panel
+    panel_commit: 79a7542f5929734a67b8bfb5c381261aff0d9584
+    panel_files: [Dockerfile]
+    panel_scope: Caddy documentation image; not Controller implementation evidence
+    backend_repository: remnawave/backend
+    backend_read_only_checkout: /work/xui/reference_projects/remnawave__backend
+    backend_commit: b22970cc88481a7e278b5767721672a18f8b2ada
+    backend_files: [Dockerfile, docker-compose-prod.yml]
+    adopted: staged toolchains and runtime artifact, explicit persistent input boundary
+    rejected: latest frontend download, PM2, Postgres and Valkey, loopback-only service topology
 - id: x-panel
   repository: xeefei/X-Panel
   local_path: reference_projects/xeefei__X-Panel

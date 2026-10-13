@@ -22,6 +22,7 @@ Browser
 - Controller：Go 模块化单体、SQLite、React + TypeScript + Vite。
 - Node：`xnode-agent`、`xnode` CLI、Node SQLite、Xray 和 systemd adapters。
 - 部署形态按 [PRODUCT](PRODUCT.md#controller-运行与交付裁决)：Controller 必须支持 Docker 镜像/容器启动，浏览器经内网或公网访问其 UI/API，也可直接安装在物理机或 VM；Node 通常位于外部供应商 VM。当前本地 Controller 与用户测试 VM 只是一套测试部署，不要求两端同机或同容器。
+- [#2032 Controller镜像](../pm/PM00/workers/controller-docker-deployment.md)已以固定Node/Go工具链执行原fresh生产构建，最终Debian运行层仅CA和新嵌入SPA的Controller executable，exec ENTRYPOINT。整SQLite目录、持久key、显式TLS与容器层分离；PM正常LAN UI/API→原共享SSH→外部Node/System/fixedapt、同DB-key新container/browser原Task回读不重放已亲验，同binary保Linux直接运行。[使用方式与实际身份](../pm/PM00/CONTROLLER_DEPLOYMENT.md)包含save/load/端口配置及LAN、公网未实测边界；本题test内独立runtime的hostnetwork不变为产品privileged/宿主socket或同机Node要求。
 - Controller 主动连接 Node；Node 不主动回连，不开放公网管理 HTTP。
 - Controller 离线后，Node 继续维护 Xray、当前运行配置、本地计量/节点额度、已下发用户限制、到期、证书续签和恢复；中心恢复后补账并同步跨节点用户限制，允许延迟超额。
 - 不引入 Redis、消息队列、PostgreSQL、微服务或分布式一致性系统。

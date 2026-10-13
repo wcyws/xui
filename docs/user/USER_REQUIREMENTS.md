@@ -22,6 +22,7 @@
 - 阅读/审核按实际范围报告；目录扫描、ID计数、抽样不是全文审核。上下文开始影响判断时按 [Supervisor交接](../routes/SUPERVISOR.md#持续推进与交接)处理。
 - 使用当前 Linux 用户自己的环境与认证；共享 main 正常同步远端，不覆盖他人未提交成果，不清理明确保全的 worktree/ref/bundle。项目资料和工具/缓存归项目目录；移动前核归属、用途、引用与运行影响，修复并验证，不触碰其他项目。
 - 节点测试/真机操作优先使用[用户提供的测试虚拟机](../archive/2026-10-12_USER_NODE_TEST_VM.md)模拟外部供应商节点，避免自行搭建同类环境。该 VM 用途不限，已授权任意破坏性操作、清空或重装，无需另行确认；当前开发测试的中心控制台保持本地，最终部署按 [PRODUCT](../core/PRODUCT.md#controller-运行与交付裁决)。需要多台 VM、外部重装或无法自行完成的操作时联系用户。连接凭据从本机受限文件取得，不写入 Git/GitHub；实际环境使用前核验。
+- 用户为 Controller Docker 构建提供[宿主 `10.1.2.3/wcyws`](../archive/2026-10-13_USER_CONTROLLER_DOCKER_HOST.md)，有 sudo，但仅允许修改 `/volume2/docker/test/` 内任意内容，宿主其他位置全部只读。构建、运行、缓存和临时文件均须遵守此边界；工作目录或 bind mount 位于 test 不代表 Docker daemon 的其他写入获准。此权限与 `10.1.2.22` Node 测试 VM 的任意用途授权分开，sudo 不放宽范围；密码和完整原文只存本机受限 profile，不进入 Git/GitHub 或 Docker context/image。
 
 ## Role 与委派原则
 

@@ -15,6 +15,10 @@
 
 ## 用户原始表达
 
+- [2026-10-13 本轮完成后由用户手动接续 Supervisor 至 root](2026-10-13_USER_MANUAL_SUPERVISOR_HANDOFF.md)：用户先答 capi 后更正 root；当前 capi 链继续完成完整 #2032 和正常收口，本轮不自动创建 Supervisor 继任，永久交接规则不改。
+
+- [2026-10-13 用户提供中心 Docker 宿主及写入边界](2026-10-13_USER_CONTROLLER_DOCKER_HOST.md)：宿主 `10.1.2.3/wcyws` 有 sudo，仅可修改 `/volume2/docker/test/`，其他位置只读；与 Node 测试 VM 的任意用途授权分开。密码和完整原文只存本机受限 profile。
+
 - [2026-10-12 用户测试虚拟机与中心部署澄清](2026-10-12_USER_NODE_TEST_VM.md)：测试 VM 模拟外部供应商节点，用途及破坏性操作不限；中心本地仅当前测试安排，最终须支持 Docker、内网/公网访问，也可直接部署物理机/VM。多台 VM/外部重装可找用户；密码及含密原文仅存本机受限文件。
 
 - [2026-10-09 恢复项目自动推进与交接原文](2026-10-09_USER_AUTO_RESUME_CORRECTION.md)：用户再次明确自动授权；current 要求见 [当前接管](../user/USER_REQUIREMENTS.md#当前接管与文档维护)，实际 Role/任务状态见 STATUS。
