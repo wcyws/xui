@@ -96,6 +96,8 @@
 
 ## 当前状态
 
+- [#2046 明确选择的组件清理](workers/provider-cleanup.md)是本轮唯一新能力，由独立 integrating PM13-2046负责完整System准确服务stop/包remove影响准备与最终确认→原planned remove/同Task-单Dispatcher-认证SSH→实际前后和partial/unknown→同DB-key原Tasks回看不重放。冻结有限输入、APT实际求解范围hook、Worker随交材料及PM预先独立输入见唯一合同；尚无产品交付或验收。原七操作/旧accepted Role与保全保持，无模板、自动清理或独立Node IPC扩展。
+
 - [#2044单节点网络调优](workers/network-tuning.md#worker交付与pm独立亲验)已接正常System准确Node/唯一preset三键与权限/影响确认→原C02-F01/C25-F08→同Task/单Dispatcher/共享认证SSH→原Tasks真实阶段、退出、前后sysctl观察与自有file字节持久回看。Cancel零POST，七操作共享pending至实际settle；source/Node含ABA/list/Refresh/preset改回/Cancel/unmount与各确认互斥隔离迟到，旧Task保原Node/kind。PM不同预先Cedar/Heron输入、新normalbinary/DB-key本人亲验applied、真实immutable写exit1 partial且运行保留、SQL-SSE-DOM/同库重开14旧Task不重放、完整17表及远端保全通过；原件/Reference与精确DTO只取唯一task。只证明本次运行值和标准持久输入，不保证加速、重启/全连接/应用或Core ready；产品/current/catalog同本题PR，永久owner及旧accepted证明保持。
 
 - [#2041单次用户命令](workers/custom-command.md)已接正常System准确Node/完整shell命令最终确认→原C02-F53/C25-F11→同Task/单Dispatcher/共享认证SSH一次非交互执行→原Tasks真实原文本双流/exit或unknown与输出完整性持久回看，同DB-key新Controller-browser不重放。取消零POST，原六操作pending/确认隔离证明按#2041版本复用；当前七操作共享pending至实际settle，API/Node含ABA/list/Refresh/command改回/Cancel/unmount失效旧确认与迟到；原Task保原Node/kind。本片原integrating PM13-2041独立亲验证据与永久owner保持；完整合同、Reference、预先独立输入/材料、验收与Role/Git精确收口只取唯一task和原Issue，不追加优化/模板/Node IPC。
