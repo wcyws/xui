@@ -43,3 +43,15 @@
 - 官方 [Debian12 dated cloud镜像20261006-2623](https://cloud.debian.org/images/cloud/bookworm/20261006-2623/) 的 genericcloud amd64 JSON/SHA512SUMS，及 [cloud-init22.4.2 NoCloud](https://cloudinit.readthedocs.io/en/22.4.2/topics/datasources/nocloud.html)：CIDATA seed只初始化新隔离Node，磁盘经BIOS/GRUB/标准initramfs启动；拒绝直接QEMU -kernel作为默认引导证明。镜像包清单实为Linux53/6.1.187-1、systemd252.39-1~deb12u2、GRUB2.06-13+deb12u2；与较旧manpage版本明确分开。PM另读当前bookworm main Packages.xz，固定合法目标Linux50/6.1.176-1及官方deb SHA256作为派工前独立oracle，使用现有安装/default入口准备，不把原#2024配置证明改称重启证明。
 
 具体固定命令/期限/判据/独立输入与文件表只取 [node-reboot唯一合同](workers/node-reboot.md)。实际原件、URL/版本/bytes/hash在 PM `.local/node-reboot/references/{manifest.json,reboot-reference-additional-manifest.json,reference-version-resolution.json}` 与预flight；v257.13 stable标签404和NoCloud本地下载403均保存实际失败，本次采用已取得的Debian257.13公开源码与官方页面fetch，不把失败称源码已读。本次Serena Go language-server因服务PATH失败原件单存，实际Go1.25.0可执行路径另核，未恢复旧缺失Serena。无外部代码复制/通用Ping或NodeIPC平台，唯一Worker实际Debian13完整磁盘GRUB/同kernel新boot与PM独立用户Debian12真实53→已安装52新boot、标准inhibitor拒绝、350秒标准关机延迟在300秒内unknown及其后只读新boot、原Task/共享SSH/SSE-DOM/同key重开与完整保全已核，版本/原件与无Core/Docker证明边界取唯一任务。用户资源v2在该VM产品操作前冻结，原datedcloud/50包oracle保留不改、不新增同类VM；真实实际版本与旧accepted证明保持各自边界。
+
+## #2035 明确模式系统包升级
+
+问题：标准upgrade与可能调整依赖/移除的dist-upgrade必须由用户明确选择，真实退出、包观察与重启提示各证明自己的事实，沿原Task/SSH且旧任务不重放。
+
+- 官方 bookworm/trixie apt-get(8)，固定APT2.6.1/3.0.3完整apt-private/private-upgrade.cc与private-install.cc相关UpgradeHelper/DoUpgrade/DoDistUpgrade、InstallPackages危险选项、DoAutomaticRemove函数：两模式差别是现sources/索引下依赖状态，非发行版迁移。APT3的UpgradeHelper会检查APT::Update，故固定false；真实force/held/downgrade/essential、AutomaticRemove/Kernels/Purge项明确false；原发行版sources/hooks保持。采用q1/y/两枚举固定命令，不采用任意参数、automatic update/autoremove/purge/repair/retry或未经认证。
+- 官方dpkg1.21.23、debconf1.5.82与ucf手册：noninteractive用已配置默认答案；confold保用户修改配置，UCF_FORCE_CONFFOLD保现文件。采用原标准maintainer scripts与必要服务动作，已有needrestart hook仅list模式；不静默替换配置、不把可能中断说成服务不受影响。
+- 官方dpkg-query四字段定义：前后Package/Version/Architecture/db:Status-Status完整真实snapshot及差异，有真实读取时间/来源；无完整对照保持unknown/null，exit0与已观察差异不代表所有包最新/新启动/Core ready。真实非0后保可能部分状态，不构造事务回滚。
+- 官方needrestart upstream v3.6/v3.11的needrestart batch/kernel/list-only流程、perl/lib/NeedRestart/Kernel.pm的NRK_UNKNOWN=0/NOUPGRADE=1/ABIUPGRADE=2/VERUPGRADE=3；固定tag object和实际commit单独记录。采用节点已装工具的-b -k -r l只读kernel提示，2/3是有来源的待启用内核hint；0/1、missing或读取失败仍全系统未知。1不泛化成无需系统重启，不把旧pendingkernel归因本次升级，不用无来源marker/仅uname/包latest作判据，不自动安装工具或reboot。
+- 当前golang.org/x/crypto@v0.54.0 ssh/session.go完整Wait/wait与现RunStream/aptOutput：nil才Wait已取得真实0并双流copy完成；ExitMissing/取消/断连不看CommandResult零值造0，真实stdout/stderr在生产sink处写原source/UTF8/URI处理，不从aggregate补历史。React官方useEffect cleanup/dependency及既有System generation/pending消费，保source/Node含ABA/模式/Refresh/unmount迟到隔离。
+
+本次原件、URLs、版本/bytes/SHA256及首次失败/后续成功分列在本题PM references各manifest；错Kernel路径404和首次trixieSSL超时原记录保留，未复制外部实现。实际产品及PM独立Debian12真实官方包差异、失败/unknown与原Task/同DB-key新Controller-browser结果见[唯一合同](workers/system-upgrade.md)，未把源阅读、模拟或其它版本历史验收冒当前运行证明。
