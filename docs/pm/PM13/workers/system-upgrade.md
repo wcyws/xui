@@ -1,39 +1,70 @@
-# #2035 正常 System 系统包升级
+# #2035 正常 System 明确模式系统包升级
 
-- integrating Role：PM13-2035；上级SUPERVISOR。
-- 唯一分支：codex/pm13-system-upgrade-2035；基线dc84000cbf25f9fea2d07b7281a815dc896bbf1a。
-- 本节为Supervisor已公开能力授权；PM启动后按实际provider/官方来源冻结合同、最小文件清单和独立验收预期，再派唯一正式Worker。
-- 原授权：`/work/xui/.local/supervisor-next-capability-20261013/assignment.md`；选择与自然边界：[公开记录](https://github.com/wcyws/xui/issues/1403#issuecomment-6138389177)。
+## 目标、责任与版本
 
-# 正常 System 系统包升级完整能力
+Integrating PM `PM13-2035` 直属稳定 `SUPERVISOR`（本轮真实 thread `01a13383-3ec3-7e70-b841-8360919e92f7`），不是 Supervisor。授权完整原文在 [Issue #2035](https://github.com/wcyws/xui/issues/2035) 与 `/work/xui/.local/supervisor-next-capability-20261013/assignment.md`；[选择记录](https://github.com/wcyws/xui/issues/1403#issuecomment-6138389177)、tracking [#1076](https://github.com/wcyws/xui/issues/1076)。一个完整结果、一条产品分支 `codex/pm13-system-upgrade-2035`、一个 PR；永久 PM00/PM03/PM13/PM16 ownership 不变。
 
-本文件是 Supervisor 对 integrating PM13 的能力授权，基线 `dc84000cbf25f9fea2d07b7281a815dc896bbf1a`。本轮唯一 SUPERVISOR 为 `01a13383-3ec3-7e70-b841-8360919e92f7`，assigned `/work/xui`，root 自有环境。具体 Issue、PM 标识与 assigned 树见同目录 selection.json / create-request.json；正式 PM 创建前已公开 #1403。
+PM assigned `/work/xui/.worktrees/pm13-system-upgrade-2035`，初始 HEAD `6a9cabd722e162c7c8e2d34743671353997f0c5c`，产品基线 `dc84000cbf25f9fea2d07b7281a815dc896bbf1a`。PM 真实 thread `01a13392-4a30-7073-910b-71e2a87ec728`，gpt-6.1-sol/max、never/full、root 自有环境；首 turn、实际配置、完整 global/cwd 归档/非归档分页及 fresh Git/GitHub 在 `.local/system-upgrade/startup/`。冻结 v1，2026-10-13。
 
-## 选择与自然周期
+唯一正式 Worker `WORKER-PM13-2035` 直属 `PM13-2035`，assigned 项目内 detached `/work/xui/.worktrees/worker-pm13-system-upgrade-2035`，起点为本冻结提交，不建第二分支/PR。初始 gpt-6.1-sol/xhigh：真实退出/部分包观察、双模式确认、一次性授权/恢复及正常产品材料需要共同实现，沿现有 seam 有界处理；禁止辅助 agent。真实创建/首 turn/config 回执保存在 PM `.local/system-upgrade/worker-{request,created}.json`，未 materialize 前不声称 Active。
 
-完成正常 System 明确 Node/升级模式及影响确认 → 既定 `POST /api/v1/nodes/{id}/system/upgrade` → 原九字段202 Task → 同库单Dispatcher/共享认证SSH执行标准 Debian 包升级 → 原Tasks真实阶段、stdout/stderr、退出/结果及重启提示 → 同DB-key新Controller/browser回看。两个明确模式沿 C25-F03 的 `upgrade/dist-upgrade` 原合同，不把普通升级、可调整依赖的升级或发行版跨版本迁移混称。不是仅交一个helper、handler或测试caller。
+唯一启动链 [docs/README](../../../README.md)；本文件为 Worker route。职责与完成只取 [DELIVERY](../../../core/DELIVERY.md)，通信/创建/正常 close 只取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，本人/直属上级标识如上；启动核本人非空 turn/config/never-full、自有环境/cwd/detached/HEAD/允许路径及完整持久分页，report status；首次真实集成 checkpoint；完成本人收尾后 delivered 并立即自然 final。PM 独占指导、返修、验收、合并和 Worker 归档，Supervisor 只高层收口。
 
-已有 apt索引刷新、准确kernel安装、GRUB默认设置、#2026真实新boot/系统观察、#2032正常LAN Docker控制链按版本复用。升级形成这些基础之上的完整日常运维结果，较独立任意命令/优化更直接接续当前运维目标。自动流量周期、可信readiness/history、Profile/完整内部VLESS及出站downloadSettings、完整Relay/证书签发续签/WARP、完整备份恢复/DD、使用中Node删除和其它Agent命令/生产周期分别留各owner，不混入本题。最新main/55开放Issue/25开放PR/36远端heads、全部Role排重，无在途本题；PM13 tracking仅保留缺口，没有活动系统升级实现。旧Zcode repository栈及accepted成果不重派。
+## 产品与实际调用链
 
-本任周期：手动root接续已闭合后，推进本项完整能力、PM亲验/唯一产品PR与同PR文档、Worker自然收口、必要材料/Git保全及PM高层收口；到此按DELIVERY同Role自动交接，不追加不紧密业务延任。持续推进/无人值守/自动交接授权保持。压缩只自查，实际理解漂移按DELIVERY安全返回；在途子链未交回不换任。
+正常 `/system` 明确选择持久 Node、明确 `upgrade` 或 `dist-upgrade`、确认模式和服务影响 → 原既定 POST → 原九字段 202 Task → 同 caller-owned SQLite/TaskCreator/registry/唯一 Dispatcher → 共享认证 SSH 的标准 apt → 原 Task SQL/GET/SSE/Tasks 双流/阶段/包变化及有来源的重启提示 → 同 DB-key 新 Controller/browser 回看。
 
-## 职责与冻结边界
+依据 [PRODUCT](../../../core/PRODUCT.md) 产品定义、Controller 运行、P0 第13/14项、中心保存/节点应用、两层流量/限制、Task API 与不可违反边界；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体框架、Controller process/runtime、垂直领域与依赖方向。PM 已完整核适用 CSV 行及同文 MD、API/edges，直接读原 service/handler/composition/Task/SSH/System/Web；C25-F03/C02-F49 原来仅粗粒度 planned 合同，本次冻结具体行为。N02-F17/N11-F02 保持独立 planned Node IPC，SSH 实现不冒 Node IPC 交付。
 
-integrating PM13 唯一管理正式Worker、冻结实现合同、审固定成果、本人独立产品亲验、返修、合并和领域文档。Supervisor只核能力方向、必要跨域路径和高层闭环。PM00/PM03/PM13/PM16永久owner不变；不使用辅助agent。PM初始 `gpt-6.1-sol/max`、never/full、root自有HOME/CODEX_HOME/config/auth/socket。现Task/SSH/System接线明确，主要不确定点是标准升级结果与实际包变化的亲验，可由默认PM档独立冻结。
+复用原 Node repository、TaskCreator/HandlerRegistry/TaskRunner/Dispatcher、AptTaskStore/Feedback、shared RunStream 与 aptOutput、原 GET/events/Tasks。构造仅注入并注册 `node.system.upgrade`；StartController 在同一 Dispatcher.Start 前分类本 kind 的旧 queued/running；不增 DB/schema/migration/SSH manager/Task 平台或后台重试。执行用 process context；页面关闭不取消后台，退出取消并排空后才解绑/关原 SSH，caller 随后关 DB。业务/兼容/fallback 不删除。
 
-PM派Worker前先读完整适用current/Reference与实际provider，公开scope-frozen checkpoint、精确wire/输出/命令及错误合同、实际文件清单和本人独立验收预期后自主继续；普通技术不逐项请Supervisor审批。真实业务/授权冲突沿原链报告，不能让Worker猜关键产品选择。
+## 精确 wire 与输入
 
-- 只操作明确持久Node，模式必须用户明确确认，确认说明 `dist-upgrade` 可能调整依赖并移除包；按官方apt语义和实际原provider确定最小实现。不开放任意apt参数、修改sources/发行版目标、自动autoremove/purge或任意shell平台。apt索引刷新仍为现有独立显式操作，升级使用节点当前来源/索引，页面明确前提，不隐式重做整套操作。
-- 单次非交互标准升级，配置文件/服务重启处理依据 Debian 标准、原kernel安装的适用做法及用户配置保全要求冻结。不得以强制/忽略认证/破坏包管理锁/伪造成功使验收通过。PM必须明确真实退出与升级后观察各自证明什么；退出0不许称所有包均最新、节点已重启或Core ready。重启需求有真实依据才陈述；未获得证据须未知/未确认，不能补false。后续重启仍由用户另行确认原#2026入口，不自动重启。
-- 使用原caller-owned DB、TaskCreator/registry/单Dispatcher/Feedback/TaskLog和取消排空。新任务只接受本进程一次授权；页面关闭不取消后台，进程重开对旧queued/running保原退出/观察并标真实未知，不重放命令、不从payload恢复授权。缺退出证据不填0，真实非零和SSH中断分开；可能部分改变明确披露，不造事务回滚/自动重试。真实stdout/stderr与安全system接现有来源机制，不发明进度或另造Task平台。
-- 正常System原Node/API来源/既有动作保持，相关POST局部pending至实际settle，取消零POST、换Node/API含ABA/迟到响应/卸载按当前风格隔离；原Task保存正确Node/kind与输入结果。失败显示原事实与显式后续操作，不自动retry。
-- 升级允许节点系统包的真实必要变化；中心配置、身份、Binding、历史/账本/资格和Node持久配置/限制必须保全，正常运行计数变化如实记录。OS包/boot/System事实不冒已确认Core执行；不为本题清空状态、替换身份或绕过限制。
+`POST /api/v1/nodes/{id}/system/upgrade`，path 为原 exact persisted NodeID，Web 一次 encodeURIComponent，Go 原 PathValue。body 恰 `{"mode":"upgrade"}` 或 `{"mode":"dist-upgrade"}`；恰一个 required 非 null string，空、未知、重复字段/重复 mode、缺项、对象外 JSON、null/非 string 均 400；不 TrimSpace、不接受 alias/options/任意参数或 query 命令。沿原 common.DecodeJSON 单值/1MiB/EOF 与 WriteAPIResultContext；无新 common 行为。
 
-## 精确允许路径
+有效输入才查 Node，missing 404；缺 runtime/Dispatcher 不接受 503；真实 DB/create 错误原 500、安全 envelope/request_id/cause/writer error。202 data 恰原九字段 `id/kind/node_id/payload/status/phase/progress/created_at/updated_at`，kind `node.system.upgrade`、精确 node_id、status `queued`、phase 空、raw progress 0。请求 ctx 仅用于创建；queued payload 保存本次 node/mode，执行授权只在本进程私有 admission，LoadAndDelete 一次，不从持久 payload 恢复或重发。
 
-Worker产品及必要测试仅以下文件；PM在派工前取实际需要的子集，不新增第二条实现分支/PR：
+领域方法 `RunSystemUpgrade(ctx,nodeID,mode)` 返回原 Task；合法模式在 service 同样验证。公共 Task/status/HTTP success→succeeded 映射与 opaque payload 不变。新具名日志 source 仅 `node.system.upgrade`，原 UTF-8/URI userinfo 处理与六字段持久 sequence/UTC 复用。
 
+## 标准命令与结果判据
+
+模式差别依据 Debian APT 2.6.1/3.0.3 `private-upgrade.cc`：upgrade 禁新增/移除，需变化依赖的包可保留；dist-upgrade 允许调整依赖并可能移除包。不是发行版跨版本迁移；保持当前 sources、信任与索引，索引刷新仍独立显式操作，绝不自动 reboot/autoremove/purge/repair/retry。
+
+一次升级命令只拼已验证两值之一，固定前缀：
+
+```sh
+LC_ALL=C DEBIAN_FRONTEND=noninteractive UCF_FORCE_CONFFOLD=1 NEEDRESTART_MODE=l apt-get -q=1 -y -o Dpkg::Options::=--force-confold -o APT::Update=false -o APT::Get::Upgrade-Allow-New=false -o APT::Get::AutomaticRemove=false -o APT::Get::AutomaticRemove::Kernels=false -o APT::Get::Purge=false -o APT::Get::Force-Yes=false -o APT::Get::allow-downgrades=false -o APT::Get::allow-change-held-packages=false -o APT::Get::allow-remove-essential=false -o APT::Get::AllowUnauthenticated=false -o APT::Ignore-Hold=false upgrade
 ```
+
+另一模式只把末尾换为 `dist-upgrade`，不加包参数/目标发行版。quiet1 是日志输出；noninteractive 使用已配置 debconf 的默认答案；dpkg confold 和 ucf CONFFOLD 保用户修改的配置，不采用 confnew/confdef/忽略依赖或强制认证。NEEDRESTART_MODE=l 让已有 needrestart hook 只列出需重启服务；发行版 maintainer scripts/hooks 的必要服务动作仍可能中断连接/业务，确认必须说明，不禁用标准 hooks。APT3 的 UpgradeHelper 可消费 APT::Update，显式 false；已核真实 apt AutomaticRemove/Purge/force/held/downgrade/essential 配置对应本题边界，显式 false 不改节点配置文件。
+
+升级前/后各通过原认证 RunStream 执行只读固定 `LC_ALL=C dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\t${db:Status-Status}\n'`。完整四列观察，不从 apt 文案猜包变化；snapshot source 是 dpkg-query，observed_at 是 Controller 实际收到时间。普通 snapshot 可由同 RunStream 的 aggregate 输出解析，升级实时双流必须由原 sink→aptOutput→Feedback，不从 aggregate 重建日志。before 成功后先保存观察再开始 apt；before 失败停止 mutation。after 单次读取，真实非零后也尝试观察部分变化；SSH/取消不能自动重连重发升级。
+
+payload 精确领域结构：`node_id,mode,outcome,exit_code,before,after,changes,reboot_required,reboot_observation`，适用时 `error_code`。outcome 为 queued/running/completed/failed/unknown；exit_code 为真实 int 或 null。before/after 是 null 或 `{observed_at,packages:[{name,version,architecture,status}]}`；changes 是 null（缺完整对照）或按 name/architecture 排序的 `{name,architecture,before:package|null,after:package|null}` 原状态差异。空数组仅表示两份已取得 snapshot 无差异，不表示所有包最新；未配置/部分包 status 原样保留。
+
+仅真正 Wait nil/真实 exit 0 且 before/after 全部读取解析成功，outcome completed、phase completed、progress 100；这证明本次命令结束及实际已观察包变化，不证明所有包最新/节点 reboot/Core ready。真实非零 failed，保退出和可取得 after/changes；缺退出、SSH中断/取消或 exit0 后观察缺失 unknown，不能把 CommandResult 零值作0。稳定安全 error_code 至少区分 `upgrade.prepare_failed/upgrade.nonzero_exit/upgrade.exit_unknown/upgrade.observation_unconfirmed/upgrade.feedback_failed/upgrade.process_interrupted`，保真实 cause，公开 system 不回显任意 error/config/认证。执行中真实阶段 `upgrade_prepare/upgrade_running/upgrade_observe` raw0，不发明百分比。反馈失败保已取得执行/观察，结果/最后日志尝试在 runner 终态之前；取消后的结果持久化沿现有5秒界限。
+
+升级后另一次只读固定 probe：
+
+```sh
+if command -v needrestart >/dev/null 2>&1; then LC_ALL=C DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l needrestart -b -k -r l; else printf '%s\n' 'XUI_NEEDRESTART_UNAVAILABLE'; fi
+```
+
+不安装 needrestart 作产品依赖。已取得 exit0 且唯一版本/Kernel batch 记录合法才保存 `reboot_observation={source:"needrestart.kernel",observed_at,version,kernel_status,running_kernel,expected_kernel}`；KSTA 2/3 表示 needrestart 已观察到待启用内核，reboot_required=true、明确是提示且沿当前 default/next/prev 重启安排自行核对。KSTA0/1、工具不存在/失败/缺字段均 reboot_required=null；1 只说内核检查未报告更新，不补全系统 false。未获合法观察时 reboot_observation=null，安全日志明确未知；probe失败不改已确认的 apt/包结果。提示可能早于本次升级已存在，不能归因成“本次生成”。不依赖无来源的 `/run/reboot-required` 文件或仅 uname/最新包比较。后续 reboot 须另行确认原 #2026 入口。
+
+恢复只将本 kind 的旧 queued/running 分类 failed/unknown/process_interrupted，保原 node/mode/exit（包括真实0/非0/null）/before/after/changes/reboot观察，不 SSH、不从 payload 取得授权、不重放，终态不改。
+
+## 正常 System 消费
+
+新增模式 selector 初始空，要求明确选择；review/final confirm 显示 Node alias/id/host:port 与所选 mode。upgrade 说明保留需要新增/移除依赖的包；dist-upgrade 清楚说明可能安装/移除依赖、需当前正确索引、保用户修改配置、标准包服务动作可能中断、失败可能部分改变、不会自动 reboot。取消零 POST；确认一次。本页 apt/install/default/reboot/upgrade 共用局部 pending ref 至实际 POST settle。
+
+Node/API A→B→A/Node列表换代/模式变化/Refresh/unmount 使旧确认失效，迟到不得污染当前状态；pending不提前释放，原成功 Task保正确Node/kind与 `/tasks?task_id=...`。202仅接受，payload与真实阶段/包变化/退出/重启提示由原 Tasks JSON及安全 system logs消费，不造新 Task解释器/结果cache。读取失败与业务终态分开，unknown不自动retry；原其他System动作/来源保持。
+
+## Worker 实际允许文件子集与材料
+
+产品/测试只写：
+
+```text
 internal/controller/systemops/system_upgrade.go
 internal/controller/systemops/system_upgrade_test.go
 internal/controller/httpapi/systemops/system_upgrade.go
@@ -46,7 +77,6 @@ internal/controller/app/system_upgrade_production_test.go
 internal/controller/httpapi/router.go
 internal/controller/httpapi/router_test.go
 internal/contracts/task/log.go
-internal/contracts/task/log_test.go
 cmd/xpanel-controller/system_upgrade_production_test.go
 web/src/features/system/SystemUpgradePanel.tsx
 web/src/pages/SystemPage.tsx
@@ -56,63 +86,44 @@ web/src/api/types.ts
 web/src/api/restApiClient.ts
 web/src/api/unavailableApiClient.ts
 web/src/api/mockApiClient.ts
-web/src/hooks/useApiData.ts
-web/src/styles.css
 web/tests/SystemPage.component.test.mjs
 web/tests/restApiClient.contract.test.mjs
-docs/pm/PM13/workers/system-upgrade.md
 ```
 
-共享文件只作本题真实接线/消费及必要现有测试期望，log仅新具名source。现Task/SSH/store/schema、Agent、Node IPC、Dockerfile/build脚本和其余产品只读复用；不改业务/兼容/fallback或做抽象重构。确需新增路径先向Supervisor给具体路径、实际依赖和最小理由，一次补齐。删除业务代码必须沿链取得用户授权。
+原 `log.go` 仅新具名 source；app/router/既有测试只真实接线/计数/本题受影响期望。暂不需要 hook/styles/log_test；确有必要先给 PM 精确理由，PM 在上级已授权范围内原位补齐，不越界。Task/SSH/store/schema、Node/Agent/IPC、Docker/build脚本及其余业务只读。Worker 文档只写本文件“Worker交付”；PM单写其他授权领域/core/catalog同一产品PR。需要范围外路径/关键业务/删除代码沿原链报告。
 
-PM单写以下文档本题受影响段，同一产品PR完成；Worker只维护自己task的合同/交付证据，不能改global：
+Worker 一次性运行入口/外部input schema/browser/SQLite-SSE/SSH工具、失败原件与 manifest 放本人 `.local/system-upgrade/`，允许材料文件不表示产品新增入口。正常 `web/build-production.sh` 产物必须立即另存版本化 binary/source/hash，后续build不得覆盖唯一已验binary。复用既有browser/生产CLI/同DB-key启动及Task provider，不编长期实验室。
 
-```
-docs/pm/PM13/README.md
-docs/pm/PM13/REFERENCE_NOTES.md
-docs/pm/PM13/workers/system-upgrade.md
-docs/pm/PM03/README.md
-docs/pm/PM00/README.md
-docs/pm/PM00/workers/task-feedback.md
-docs/pm/PM16/README.md
-docs/pm/PM16/PLAN.md
-docs/pm/PM16/WEB.md
-docs/pm/PM16/workers/c29-f13-system-page.md
-docs/core/STATUS.md
-docs/core/ARCHITECTURE.md
-docs/core/PRODUCT.md
-docs/core/DELIVERY_STAGES.md
-docs/catalog/FUNCTION_CONTRACTS.md
-docs/catalog/active_function_ownership.csv
-docs/catalog/active_call_edges.csv
-docs/catalog/API_COMMANDS.md
-docs/catalog/reference_manifest.yaml
-```
+随固定实现交正常可运行 embeddedSPA Controller、接受外部input/fresh root 的浏览器/运行脚本、真实 Debian/原认证SSH两模式的输入/完整预期/观察和真失败/unknown/旧任务不重放、中心与Node保全材料及精确命令。PM 先审diff/provider/断言，再用自己的不同输入、新DB-key本人亲跑关键链；不能只给PASS/no-op已最新节点或让PM长期补开发约定入口。最小受影响 Go、REST/组件/TS/normalbuild 足够，原accepted矩阵按未改版本复用。
 
-current替换本题失效缺口并保历史准确入口，不逐轮追加旧证明。PM13 README中“最终Docker/内外网部署尚未交”已被#2032部分交付事实取代，本题顺手精确修正为Docker/LAN已交及public/普通-p/TLS信任原证明限制，不重开#2032。
+## 派工前 PM 独立输入、预期与资源
 
-catalog可变主体 C25-F03、C02-F49、C29-F13、C00-F04/F05、C02-F01；直接provider导航 C05-F05、C06-F01/F02/F04/F05、C01-F07/F29/F30/F31/F34及公共C02-F02/F03，只同步本题真实caller/输入输出/source/恢复消费/最小证明与路径。双方CSV/MD/edge保持一致，constructor注入不冒业务调用，不改owner/points/永久owned paths。原C25-F03只有粗粒度合同，PM先完整核实际直接调用再冻结，不照旧planned关系造实现；N02-F17/N11-F02保持planned独立，不因SSH实现宣称Node IPC已交付。
+PM已真实只读核用户VM `10.1.2.22/root:22`，Debian12/apt2.6.1/dpkg1.21.23、运行52、boot `ca7561ae-0470-4d4b-9d9b-1b66f43d3c2c`。两模式原为0变化，源保持bookworm/updates/security/backports与原Signed-By；不把旧profile live_verified=false当当前事实。密码只读受限 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，不输出/复制到提示/Git/GitHub或材料manifest。
 
-## 验收、资源与材料
+PM在派工前准备独立 `libsmartcols1:amd64` 2.38.1-5+deb12u1 → 当前官方候选2.38.1-5+deb12u3，旧deb官方index SHA256 `81c54dabc8ba03116f92c5412c9e0a7bafbde9533fc08e5dc4cba19b3f3a05d8`；另为 `linux-headers-amd64` 6.1.176-1（准确50headers）→候选6.1.187-1（新的53headers）。原官方index旧meta SHA256 `e2c3c660ba8e57fce6ffe6b0f8047f0a34a3ea5039706e6cc6ad89a11cb037b0`。这组先验 expected：upgrade真实升级libsmartcols而保旧headers meta、53headers仍缺；dist-upgrade实际meta187并新增53headers，original52 boot不变。before actual准备/原完整package snapshot/source/hash与simulation存 PM `.local/system-upgrade/pm/preflight/`；模拟只是预期，不冒产品运行。
 
-PM派工前确定独立新输入/Node/DB-key/升级前实际包状态与预期，优先先验证标准升级/结果证据及生产接线。Worker随固定结果交正常可运行Controller embeddedSPA、真实Debian/共享认证SSH升级材料、完整输入/预期/oracle与命令，PM审diff/provider及断言后用自己的新输入本人亲跑正常System→202→真实包变化→原Task SQL/HTTP/SSE/DOM→同DB-key新Controller/browser回看。不能只跑no-op已最新节点或只看PASS，也不必重写Worker工具、全量重跑旧accepted矩阵。
+独立新 literal/Node IDs/DB-key seed 在 PM `.local/system-upgrade/pm/input.json`，不能采用Worker自有DB/IDs。PM用正常embeddedSPA明确模式/取消零POST/202→共享认证SSH→独立dpkg oracle核差异；真实 apt lock失败exit100与缺退出unknown分开，原Task SQL/GET/SSE/DOM逐值一致；同DB-key停止/新Controller-browser回看且旧queued/running保原exit/观察不重放。至少一次页面关闭仍后台完成；保全部中心schema/表/行列BLOB的非Task业务状态、原Node六表/配置/身份/账本/限制和host-key信任，正常运行计数变化按来源分列。任何read-only刷新不承担Core ready证明。
 
-两模式的适用差异与真实包变化、真实失败/部分或未确认结果、旧任务不重放、明确保全和最小受影响Go/Web/normalbuild证明属于本题；PM按能力挑最小充分案例，不以测试数量或历史矩阵作为gate。退出0、重启提示与实际OS/Core状态的证明分开；如需要重启消费，复用已accepted #2026而不重做整套GRUB/新boot专项。
+唯一远端操作者为PM；Worker先实现、不得自行写VM，待PM明确单写时段后使用同VM，准备自己的 `bsdextrautils` u1→u3/new literal。PM将自身先验包状态保存在派工前，Worker运行后PM按原预期重新准备自身输入，并fresh核真实before；不与Worker并行写。禁止新增同类VM、运行旧失效脚本/复用PID或重开accepted #2026/#2032。
 
-唯一远端操作者为本题PM，Worker仅按PM明确安排同一VM时段操作，不并行写Node。用户Node `10.1.2.22/root` 任意用途/破坏授权保持，密码只读 `/work/xui/.local/user-resources/node-test-vm-20261012.json` 的受限profile，不在提示/日志/Git中泄露；优先同VM而不是新建同类VM。资源事实由PM fresh只读核后决定，不能复用旧PID或启动旧题失败脚本。
+宿主10.1.2.3/wcyws仅test目录可写、默认Docker/四服务只读且sudo不放宽；本题优先正常Linux Controller，不需要Docker矩阵/恢复旧daemon。54旧ack、两旧outbox/c002/PM17 refs/old-stack.bundle/1498及全部指定保全/旧失件边界不动、不重hash稳定40GB/#2026/#2032全部材料。
 
-宿主 `10.1.2.3/wcyws` 仅 `/volume2/docker/test/` 可写，test外全部只读，尤其默认Docker `/volume1/@docker/` 的zerotier/devbox/smartdns/clash不可变更；sudo不放宽。#2032独立test daemon与容器已停，约15GB可再生缓存已清、约1.2GB原件保留。如本题必要恢复Docker测试，仅PM根据 `/work/xui/.local/pm00-controller-docker-2032` 最终包/README及最终launch-private.sh fresh核精确资源、write backing、只读sys挂载后在test内恢复，不直接调用默认daemon。普通可运行LinuxController可用于本题独立验收，Docker已验包按原版本复用，不重复要求Docker发布矩阵。只证明LAN/现linuxamd64，不制造公网/普通-p/生产TLS信任声明。
+本题稳定保全根由PM映射为 `/work/xui/.local/pm13-system-upgrade-2035/`；仅保存本题必要原件/版本/binary/source/hash/DB-key/失败及回执，不备份整个Git/worktree/node_modules。完整产品亲验、唯一PR实际merge/Issue闭合、同PRcurrent/catalog、Worker自然final/completed-errornull/accepted/精确archive及其材料/干净detached Git资源闭合后，PM才delivered并立即自然final，上级收PM自身。setup/Ready不算交付。
 
-一次性材料在本人assigned `.local/system-upgrade/`，closeout必要材料逐项保存到本题稳定根（PM明确映射），特别亲验binary/source/hash不得被后续build覆盖。保留失败原件，manifest只证完整性不替读正文或运行。不要重hash40GB/#2026及PM2032稳定全部材料。所有旧accepted、54历史普通ack、两旧accepted outbox、c002/PM17六refs/old-stack.bundle/1498和旧失件事实保持；禁止清理旧树/旧refs/原DB-key。
+## Reference 本人读取与同 PR 文档
 
-完整产品/PM本人亲验、唯一PR实际merge与Issue闭合、同PRcurrent/catalog、Worker自然非asyncfinal/completed-errornull/accepted/精确archive、Worker树/分支及必要资源保全闭合后，PM report delivered并立即自然final；给Supervisor短证据/原件入口/版本限制、本人clean assigned/已合唯一branch。Supervisor处理PM自身自然归档/资源Git及高层收口。未完安全交回用decision保同一任务，不能把setup/PRReady称交付。
+官方 [bookworm apt-get](https://manpages.debian.org/bookworm/apt/apt-get.8.en.html)、[trixie apt-get](https://manpages.debian.org/trixie/apt/apt-get.8.en.html)，固定apt2.6.1/3.0.3完整 `apt-private/private-upgrade.cc` 与相关 `private-install.cc` 操作/选项函数；[dpkg](https://manpages.debian.org/bookworm/dpkg/dpkg.1.en.html) confold、[debconf](https://manpages.debian.org/bookworm/debconf-doc/debconf.7.en.html) noninteractive、[ucf](https://manpages.debian.org/bookworm/ucf/ucf.1.en.html) CONFFOLD。needrestart固定upstream v3.6/v3.11 的 `needrestart` batch/kernel/list-only流程与 `perl/lib/NeedRestart/Kernel.pm` constants，原SSH/currentReact seam和已有aptOutput实际源码已核。采用标准现有sources两模式/配置保留/真实dpkg与具名kernel提示；拒绝发行版迁移、猜所有最新、marker缺失false、needrestart1泛化为全系统无需重启、模拟/强制/自动repair/reboot/旁Task平台，不复制外部代码。
 
-## 启动与参考
+原件、URLs、版本/bytes/SHA256在 PM `.local/system-upgrade/pm/references/{manifest,additional-manifest,kernel-manifest}.json`；首次trixie页面SSL超时和错路径Kernel.pm的404原记录保留，后续真实成功另存，不称失败已读。Worker先实际读这些固定文件/相关官方source再实现，不通读历史/其它PM。
 
-按 docs/README唯一链，完整适用DELIVERY、PM_INDEX/PM13、PRODUCT/STATUS及ARCH适用段、WORKFLOW/GITHUB和ZCODE职责；先读本授权和真实Function完整CSV/MD/API、Task反馈与直接Task/SSH/System源码。普通技术由PM依参考择优，不用旧source覆盖current。
+唯一行为落点本文件；PM13 README/REFERENCE_NOTES定位能力与来源，PM00 Task/current和PM03 shared SSH及PM16 README/PLAN/WEB/原System任务说明消费边界；PRODUCT用户含义、ARCH同库生命周期、STATUS真实缺口、DELIVERY_STAGES纵向链。PM原位替换本题已失效“升级未交”及PM13 Docker未交段，保持已交#2032 LAN/普通-p/public/TLS原证明限制，过程/验收流水落Issue/PR不堆current。
 
-Supervisor已核Debian官方apt-get bookworm手册：upgrade保留需改变依赖状态的包，dist-upgrade可能移除包，二者须有正确索引；这是标准语义依据，不是已冻结具体命令/错误/重启提示实现。来源 https://manpages.debian.org/bookworm/apt/apt-get.8.en.html 。PM须按实际目标版本完整核适用apt/dpkg/非交互配置及重启证据来源，记录版本、采用/拒绝理由，明确本产品剩余选择；不把标准手册当运行证明。
+catalog只改原授权 C25-F03/C02-F49/C29-F13/C00-F04/F05/C02-F01与直接provider导航 C05-F05/C06-F01/F02/F04/F05/C01-F07/F29/F30/F31/F34/C02-F02/F03 本题字段和双方直接edge，CSV/MD/API/reference一致；不改owner/points/owned paths，不把constructor注入当业务直调。Zcode本链跨生命周期/sharedSSH/system写入/production接线，没有划算隔离包；不造旁包、不阻塞主线。
 
-首turn fresh核本人真实thread/非空turn/config/model/权限、assigned branch/HEAD、root自有HOME/CODEX_HOME/config/auth/gh/socket owner-mode（不输出秘密）、完整持久global/cwd归档/非归档分页。用自己的PM标识向SUPERVISOR report status；你已由正式create启动，不重复建自己。PM唯一正式create Worker，不使用辅助agent。
+## Worker交付
 
-本题关键链跨Task生命周期/共享SSH/真实系统写入/production接线，当前无可划算独立Zcode包且四active标签无返回。主线不等待、不凑mock/旁包，不逐Function重复none；自然出现真实隔离包才由PM按协议冻结判断。
+尚未交付。Worker在此只记录固定commit、实际路径、可运行材料入口/外部input/预期/oracle/命令、版本/结果与限制及必要反证。
+
+## PM独立验收与收口
+
+尚未验收。精确产品、Role、Git及材料终态由PM亲验后落原Issue/最终包，current不得预写完成。
