@@ -96,6 +96,8 @@
 
 ## 当前状态
 
+- 新独立能力 [#2041 单次用户命令](workers/custom-command.md)已冻结 v1：正常System准确Node/完整shell命令确认→原C02-F53/C25-F11→同Task/单Dispatcher/共享认证SSH一次非交互执行→原Tasks真实双流/exit或unknown持久回看，同DB-key重开不重放。integrating `PM13-2041`负责唯一Worker、共享接线与global/catalog单写、独立亲验和产品合并/完整收口；本题实现分支 `codex/pm13-custom-command-2041`，冻结基线 `d14247c97f2bb3a7f80f136cdfc164ac6610fa7b`。Worker与PM关键路径和预先独立输入同时冻结，完整行为/Reference/允许路径取唯一task；当前未实现/验收，旧accepted #2035及其他Role/材料保持。
+
 - [#2035系统包升级](workers/system-upgrade.md)保明确Node/mode和服务影响确认；取消零POST，apt/install/default/reboot/upgrade共享pending至真实settle，Node/API含ABA/list/mode/Refresh/unmount隔离迟到。原Tasks保存真实exit/null、完整dpkg包对照或未知/部分事实及有来源kernel提示；KSTA2/3才提示重启，其余全系统未知，不自动重试/重放。PM本人不同预先smartcols/header输入/新Node-DBkey正常SPA-202-认证SSH亲验两模式、真100/已改变包后100、null unknown、SQL-SSE-DOM/同key新Controller-browser及六旧Task不重放和全中心/Node保全通过；固定实现与精确产品/Role/Git/材料状态取唯一任务与原Issue。
 
 - [#2026节点重启](workers/node-reboot.md)已接正常System明确Node/断连影响确认→一次bodyless202 Task→同库单Dispatcher/共享认证SSH标准reboot→300秒有界只读恢复。只有不同boot_id且同一新boot完整SystemInfo才rebooted/100；命令接受/断连/SSH恢复不足，unknown保原exit/null及观察且不重放，真实kernel与default/next/prev分列、不推Core业务ready。PM用户VM独立53→52、真实拒绝/延迟unknown、SQL=SSE=DOM/同key新Controller-browser及中心/节点保全见唯一task；原Debian13与失败原件保持。用户VM仍优先单写、不新增同类VM，中心本地仅测试；[#2032](../PM00/workers/controller-docker-deployment.md)已交Docker镜像与正常LAN控制链，普通-p/public客户端与生产TLS信任仍按原证明限制；取[PRODUCT](../../core/PRODUCT.md#controller-运行与交付裁决)/[STATUS](../../core/STATUS.md)。旧accepted Role/材料不重开。
