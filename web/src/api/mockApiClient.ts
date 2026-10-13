@@ -1,4 +1,4 @@
-import type { SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -216,6 +216,10 @@ class MockApiClient implements ApiClient {
 
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
     return unavailableApiClient.setDefaultKernel(nodeId, selection);
+  }
+
+  applyNetworkTuning(nodeId: string, preset: NetworkTuningPreset): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.applyNetworkTuning(nodeId, preset);
   }
 
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>> {

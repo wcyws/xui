@@ -928,3 +928,30 @@ export interface ClientObservation {
 }
 
 export type SystemUpgradeMode = 'upgrade' | 'dist-upgrade';
+
+export type NetworkTuningPreset = 'bbr-fq-tfo';
+export type TuningValues = Record<'net.core.default_qdisc' | 'net.ipv4.tcp_congestion_control' | 'net.ipv4.tcp_fastopen', string | null>;
+export interface TuningObservation {
+  observed_at: string;
+  source: 'sysctl';
+  kernel_release: string | null;
+  values: TuningValues;
+  complete: boolean;
+}
+export interface TuningPayload {
+  node_id: string;
+  preset: NetworkTuningPreset;
+  settings: TuningValues;
+  outcome: 'queued' | 'applied' | 'failed' | 'partial' | 'unknown';
+  exit_code: number | null;
+  before: TuningObservation | null;
+  after: TuningObservation | null;
+  persistence: {
+    path: '/etc/sysctl.d/99-xui-network-tuning.conf';
+    status: 'not_attempted' | 'verified' | 'failed' | 'unknown';
+    before_content: string | null;
+    after_content: string | null;
+  };
+  stages: Array<{ name: 'observe_before' | 'apply_runtime' | 'observe_after' | 'write_persistence' | 'read_persistence'; exit_code: number | null }>;
+  error_code?: string;
+}

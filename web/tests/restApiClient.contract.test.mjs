@@ -888,6 +888,23 @@ try {
     assert.equal((await restApiClient.runCustomCommand(task.node_id, command)).ok, false);
     for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.runCustomCommand(task.node_id, command)).ok, false);
   }
+  {
+    const task = { id: 'tuning-task', kind: 'node.network.tuning', node_id: 'node/exact %2F', payload: { opaque: true }, status: 'queued', phase: '', progress: 0, created_at: timestamp, updated_at: timestamp };
+    setFetch({ ok: true, request_id: 'tuning-request', data: task }, 202);
+    assert.deepEqual(await restApiClient.applyNetworkTuning(task.node_id, 'bbr-fq-tfo'), { ok: true, value: task });
+    assert.deepEqual(calls, [['/api/v1/nodes/node%2Fexact%20%252F/system/tuning', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ preset: 'bbr-fq-tfo' }) }]]);
+    for (const modified of [{ ...task, node_id: 'other' }, { ...task, kind: 'node.custom.command' }, { ...task, status: 'running' }, { ...task, phase: 'applied' }, { ...task, progress: 100 }, { ...task, extra: true }]) {
+      setFetch({ ok: true, request_id: 'tuning-request', data: modified }, 202);
+      assert.equal((await restApiClient.applyNetworkTuning(task.node_id, 'bbr-fq-tfo')).error.cause, 'invalid_response');
+      assert.equal(calls.length, 1);
+    }
+    setFetch({ ok: true, request_id: 'tuning-request', data: task }, 200);
+    assert.equal((await restApiClient.applyNetworkTuning(task.node_id, 'bbr-fq-tfo')).ok, false);
+    setFetch({ ok: false, request_id: 'tuning-failure', error: { code: 'UNAVAILABLE', message: 'actual runtime unavailable' } }, 503);
+    const failed = await restApiClient.applyNetworkTuning(task.node_id, 'bbr-fq-tfo');
+    assert.equal(failed.error.code, 'UNAVAILABLE'); assert.equal(failed.error.requestId, 'tuning-failure'); assert.equal(calls.length, 1);
+    for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.applyNetworkTuning(task.node_id, 'bbr-fq-tfo')).ok, false);
+  }
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

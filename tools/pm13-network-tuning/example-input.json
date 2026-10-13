@@ -1,0 +1,23 @@
+{
+  "node_id": "network-worker-birch-2044",
+  "node_alias": "Worker Birch Network 2044",
+  "client_id": "network-worker-otter-2044",
+  "baseline": {
+    "net.core.default_qdisc": "fq_codel",
+    "net.ipv4.tcp_congestion_control": "cubic",
+    "net.ipv4.tcp_fastopen": "0"
+  },
+  "failure_baseline": {
+    "net.core.default_qdisc": "fq_codel",
+    "net.ipv4.tcp_congestion_control": "reno",
+    "net.ipv4.tcp_fastopen": "1"
+  },
+  "preset": "bbr-fq-tfo",
+  "expected_settings": {
+    "net.core.default_qdisc": "fq",
+    "net.ipv4.tcp_congestion_control": "bbr",
+    "net.ipv4.tcp_fastopen": "3"
+  },
+  "persistence_path": "/etc/sysctl.d/99-xui-network-tuning.conf",
+  "failure": "immutable_owned_file"
+}

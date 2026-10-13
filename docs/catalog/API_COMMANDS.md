@@ -89,7 +89,7 @@
 | POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter；C29-F13显式consumer | C25-F02 | 已接bodyless/queryless固定索引刷新 → HTTP202匹配Node/kind `node.apt.update` 的queued九字段Task；真实退出/双流/unknown不重放见[#2020](../pm/PM13/workers/apt-update.md) |
 | GET | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F06 | 200实际installed/image/有效标准GRUB菜单、持久default/next/prev与确认snapshot，支持外明确reason/不可提交；只读无Task或配置生成，见[#2024](../pm/PM13/workers/kernel-default.md) |
 | POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13准确菜单影响确认 | C25-F06 | 恰entry_id/snapshot两个required非null string → 202匹配原Node/kind node.kernel.default的queued九字段Task；标准默认写入/生成及有效回读分别存原payload，设置不等于运行，见[#2024](../pm/PM13/workers/kernel-default.md) |
-| POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter | C25-F08 | PM13；preset → Task |
+| POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter；C29-F13明确Node/三设置影响确认 | C25-F08 | 恰一个required非null string `{"preset":"bbr-fq-tfo"}` → 原common202/no-store匹配Node-kind `node.network.tuning` queued九字段Task；fq/bbr/3真实运行回读及marked自有sysctl.d文件字节才applied，实际partial/unknown和旧授权不重放见[#2044](../pm/PM13/workers/network-tuning.md)；不保证加速、重启或所有连接/应用生效 |
 | POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter | C25-F09 | PM13；selected services → Task |
 | POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
 | POST | `/api/v1/tasks/{id}/dd/resume` | C02-F01领域adapter | C26-F09 | PM14；taskID → Task |

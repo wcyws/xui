@@ -1,5 +1,16 @@
 # PM13 参考选择
 
+## #2044 单节点有限网络调优
+
+问题：三个明确 sysctl设置如何通过原Task/认证SSH执行，并准确区分运行回读、自有持久输入与部分/未知事实；不建立任意sysctl编辑器或网络加速承诺。
+
+- 固定Linux6.1 commit `830b3c68c1fb1e9176028d02ef86f3cf76aa2476`、6.12 `adc218676eef25575469234709c2d87185ca223a` 的 `Documentation/networking/ip-sysctl.rst`、`Documentation/admin-guide/sysctl/net.rst`、`net/ipv4/tcp_cong.c`、`net/sched/sch_api.c`：`tcp_congestion_control`用于新连接，passive继承listener；TFO3只0x1+0x2，应用仍需socket支持；default_qdisc不重写现有设备队列，virtual/noqueue与multiqueue行为依内核。default setters按需request_module后核真实算法/qdisc。采用单preset `fq/bbr/3`、定向sysctl及真实前后观察，不执行tc replace、安装模块、添加modules-load/udev或重启。
+- procps-ng v4.0.2 commit `135069f2b2d007353a549d7589a97aeec55ab3ed`、v4.0.4 `4ddcef2fd843170c8e2d59a83042978f41037a2b` 的 `src/sysctl.c` WriteSetting/write_setting_list，v4.0.2 `man/sysctl.8`、`man/sysctl.conf.5`：多键写入逐项进行且可能部分发生，某些不可写键仅警告仍返回0；`--system`加载所有配置，`-p FILE`加载指定输入。采用一次三个明确 `-w`及准确after，不把exit0当全设置确认；拒绝全配置加载、忽略错误、事务/自动回滚/重试或切换preset。
+- systemd v252 commit `e8dc52766e1fdb4f8c09c3ab654d1270e1090c8d`、v257 `70bae7648f2c18010187c9cf20093155eaa26029` 的 `src/sysctl/sysctl.c`、`man/sysctl.d.xml`，v252 `man/standard-conf.xml`，及VM实际 `sysctl.d(5)`：boot加载按目录优先级及文件字典序，后序赋值可覆盖；缺键/权限错误可能不使service失败，模块可晚于早期加载。采用marked regular `/etc/sysctl.d/99-xui-network-tuning.conf`只存三明确键值并逐字节回读；这证明持久输入已写，不能冒重启后保证。不启全局systemd-sysctl、不改其他配置或加新unit。
+- PM本轮实际只读VM：Debian12 Bookworm、Linux6.1.0-52-amd64、procps2:4.0.2-3、systemd252.39-1~deb12u2、kmod30/iproute2 6.1。原有三个目标同值和99-x-ui-rust.conf保持，XUI自有path原absent；为证明实际写入，预先PM输入使用不同baseline与新Node/client。Debian13本轮定向核对应Linux6.12/procps4.0.4/systemd257源码，尚未现场运行，不以源码冒实跑。共享SSH/原UTF8 producer与React generation/pending按现实现和#2041版本复用。
+
+原件/URL/bytes/SHA256与fixed tag解引用commit存 `/work/xui/.local/pm13-network-tuning-2044/reference/sources/{intake.json,fixed-refs.json}`，VM实际man/unit及只读前态同根保存；首次HTTP429及后续成功分列保留，不复制外部源码入产品。完整preset/DTO/执行与运行-持久证明边界只取 [唯一task](workers/network-tuning.md)。源码/VM只读实查作为冻结依据；PM本人不同预先输入/newnormalbinary-DBkey正常SPA/真实SSH已核运行三值和marked自有file准确applied、immutable真实write1 partial且运行保持、原Tasks/同库重开不重放与完整保全，实际命令/原件取[本题亲验](workers/network-tuning.md#worker交付与pm独立亲验)。精确Git/Role收口取原Issue2044；Debian13源码比较与Debian12实跑保持各自边界。
+
 ## #2020 apt 索引刷新
 
 问题：固定 apt update 如何返回可解释的真实退出结果与适合 Task 的实时输出；不能安装、升级、修改源/信任或自动修复。

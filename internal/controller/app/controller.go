@@ -89,6 +89,7 @@ type Controller struct {
 	clientReset                  *domaintraffic.ClientResetService
 	nodeReset                    *domaintraffic.NodeResetService
 	customCommand                *domainsystemops.CustomCommandService
+	networkTuning                *domainsystemops.NetworkTuningService
 	systemUpgrade                *domainsystemops.SystemUpgradeService
 	aptUpdate                    *domainsystemops.AptUpdateService
 	kernelInstall                *domainsystemops.KernelInstallService
@@ -163,6 +164,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
+	networkTuning := domainsystemops.NewNetworkTuningService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.NetworkTuningTaskKind, networkTuning.HandleTask); err != nil {
+		return nil, buildControllerError("network_tuning_handler", err)
+	}
 	customCommand := domainsystemops.NewCustomCommandService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.CustomCommandTaskKind, customCommand.HandleTask); err != nil {
 		return nil, buildControllerError("custom_command_handler", err)
@@ -191,6 +196,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		NetworkTuner:            networkTuning,
 		CustomCommandRunner:     customCommand,
 		SystemUpgrader:          systemUpgrade,
 		AptUpdater:              aptUpdate,
@@ -260,6 +266,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		clientReset:                  clientReset,
 		nodeReset:                    nodeReset,
 		customCommand:                customCommand,
+		networkTuning:                networkTuning,
 		systemUpgrade:                systemUpgrade,
 		aptUpdate:                    aptUpdate,
 		kernelInstall:                kernelInstall,

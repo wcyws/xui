@@ -357,6 +357,77 @@ try {
   await act(async () => afterUnmountConfirm());
   await act(async () => settleCommand({ ok: true, value: { id: 'unmounted-command', node_id: node.id, kind: 'node.custom.command', status: 'queued' } }));
   assert.equal(commands.length, 3);
+  const tunings = []; let settleTuning;
+  const tuningClient = { ...commandClient, applyNetworkTuning: (id, preset) => { tunings.push({ id, preset }); return new Promise(resolve => { settleTuning = resolve; }); } };
+  const renderTuning = async (source = tuningClient) => act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: source }, React.createElement(SystemPage))); });
+  await renderTuning();
+  await act(async () => select().props.onChange({ target: { value: node.id } }));
+  const presetSelect = () => renderer.root.findByProps({ id: 'network-tuning-preset' });
+  const reviewTuning = async () => {
+    await act(async () => presetSelect().props.onChange({ target: { value: 'bbr-fq-tfo' } }));
+    await act(async () => button('核对网络调优与影响').props.onClick());
+    return button('确认网络调优').props.onClick;
+  };
+  assert.equal(presetSelect().props.value, ''); assert.equal(button('核对网络调优与影响').props.disabled, true);
+  let staleTuning = await reviewTuning();
+  const tuningDialog = () => renderer.root.findByProps({ role: 'dialog', 'aria-label': '确认网络调优' });
+  const tuningText = dialogText(tuningDialog());
+  for (const text of ['node/alpha', 'alpha.example:22', 'net.core.default_qdisc = fq', 'net.ipv4.tcp_congestion_control = bbr', 'net.ipv4.tcp_fastopen = 3', '/etc/sysctl.d/99-xui-network-tuning.conf', '实际权限', '部分生效', '不保证重启后生效']) assert.ok(tuningText.includes(text), text);
+  await act(async () => button('取消').props.onClick()); await act(async () => staleTuning()); assert.equal(tunings.length, 0);
+  staleTuning = await reviewTuning();
+  await act(async () => { presetSelect().props.onChange({ target: { value: '' } }); presetSelect().props.onChange({ target: { value: 'bbr-fq-tfo' } }); });
+  await act(async () => staleTuning()); assert.equal(tunings.length, 0);
+  staleTuning = await reviewTuning();
+  await act(async () => button('Refresh').props.onClick()); await act(async () => staleTuning()); assert.equal(tunings.length, 0);
+  for (const otherReview of [
+    async () => { await act(async () => button('核对重启影响').props.onClick()); },
+    async () => { await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); },
+    async () => { await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); },
+    async () => { await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); },
+    async () => { await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); },
+  ]) {
+    staleTuning = await reviewTuning(); await otherReview(); await act(async () => staleTuning()); assert.equal(tunings.length, 0);
+  }
+  for (const [prepare, name] of [
+    [async () => { await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); }, '确认安装'],
+    [async () => { await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); }, '确认设置默认内核'],
+    [async () => act(async () => button('核对重启影响').props.onClick()), '确认重启 Node'],
+    [async () => { await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); }, '确认升级系统包'],
+    [async () => { await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); }, '确认执行命令'],
+  ]) {
+    await prepare();
+    const previousConfirm = button(name).props.onClick;
+    const counts = [installs.length, defaults.length, reboots.length, upgrades.length, commands.length];
+    await reviewTuning(); await act(async () => previousConfirm());
+    assert.deepEqual([installs.length, defaults.length, reboots.length, upgrades.length, commands.length], counts, name);
+  }
+  await reviewTuning();
+  const staleApt = aptButton().props.onClick;
+  await act(async () => { button('确认网络调优').props.onClick(); button('确认网络调优').props.onClick(); staleApt(); });
+  assert.deepEqual(tunings, [{ id: node.id, preset: 'bbr-fq-tfo' }]);
+  for (const name of ['核对命令与影响', '核对升级影响', '核对重启影响', '选择内核', '选择默认项']) assert.equal(button(name)?.props.disabled, true, name);
+  assert.ok(renderer.root.findAllByType('button').filter(b => b.children.join('') === '正在提交…').every(b => b.props.disabled));
+  assert.equal(presetSelect().props.disabled, true);
+  await act(async () => settleTuning({ ok: true, value: { id: 'accepted-tuning', kind: 'node.network.tuning', node_id: node.id, status: 'queued' } }));
+  assert.match(JSON.stringify(renderer.toJSON()), /tasks\?task_id=accepted-tuning/);
+  for (const invalidate of [
+    async () => act(async () => { select().props.onChange({ target: { value: 'node/beta' } }); select().props.onChange({ target: { value: node.id } }); }),
+    async () => act(async () => button('Refresh').props.onClick()),
+    async () => { await act(async () => renderer.update(React.createElement(ApiProvider, { client: { ...tuningClient } }, React.createElement(SystemPage)))); await act(async () => renderer.update(React.createElement(ApiProvider, { client: tuningClient }, React.createElement(SystemPage)))); },
+  ]) {
+    await act(async () => select().props.onChange({ target: { value: node.id } })); await reviewTuning();
+    await act(async () => { button('确认网络调优').props.onClick(); });
+    const count = tunings.length;
+    await invalidate(); await act(async () => settleTuning({ ok: true, value: { id: 'late-tuning-' + count, kind: 'node.network.tuning', node_id: node.id, status: 'queued' } }));
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /late-tuning/); assert.equal(tunings.length, count);
+  }
+  await act(async () => select().props.onChange({ target: { value: node.id } })); await reviewTuning();
+  await act(async () => { button('确认网络调优').props.onClick(); });
+  const unmountedTuning = button('正在提交…').props.onClick;
+  const count = tunings.length;
+  await act(async () => renderer.unmount()); await act(async () => unmountedTuning());
+  await act(async () => settleTuning({ ok: true, value: { id: 'unmounted-tuning', kind: 'node.network.tuning', node_id: node.id, status: 'queued' } }));
+  assert.equal(tunings.length, count);
   console.log('SystemPage component test: PASS');
 } finally {
   await vite.close();
