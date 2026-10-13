@@ -205,7 +205,6 @@ return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compi
 
 仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、完整出站 XHTTP/downloadSettings 及其他编辑展示。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段已沿上方新能力真实贯通，不重做历史 Apply 或保全 VM。
 
-Zcode 按[公开协议](../../core/ZCODE_COLLABORATION.md)在自然调度/收口处理；#291/#1265 的已验收隔离成果不重复接管。#287 只在正常工作产生已接受的新 Reference manifest ID 时判断，本片复用已登记 Reference，没有新增 ID。
 
 ## 接口与任务证据
 

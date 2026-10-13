@@ -12,7 +12,7 @@ Worker 初始 `gpt-6.1-sol/high`：实际 runtime、生产脚本与出站 TCP �
 
 ## 启动来源与真实调用链
 
-完整读 [docs/README](../../../README.md) 唯一链、[USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md)、完整适用 [DELIVERY](../../../core/DELIVERY.md)，本文件为 Worker route；创建/通信/收口分别取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑) 对应完整章节，提交取 [GITHUB](../../../core/GITHUB.md)。Worker 不读/管理/等待 Zcode。
+以本文件为 Worker route，按 [docs/README 唯一启动链](../../../README.md#唯一启动链)读取通用规则，按当前动作取 WORKFLOW/GITHUB；本题额外合同如下。
 
 当前产品读 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、Controller运行与交付、P0 与 Task 行为；框架读 [ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体框架、Controller process、垂直领域/资源所有权/依赖方向。由 [catalog](../../../catalog/README.md) 读完整 C00-F01..F06 CSV/MD 同文合同；大 F04 不以截断或签名替代。完整读 [原 runnable 配置与启动合同 #640](controller-runnable-config-startup-contract-640.md)、[生产 artifact #656](../../PM16/workers/web-production-artifact-656.md)；真实控制使用 [Node onboarding](../../PM02/workers/node-onboarding.md#3-已有生产链与最小-http-冻结) 的 wire/同源信任段、[apt](../../PM13/workers/apt-update.md#固定操作task-与结果) 的固定操作/真实 Task/日志/页面合同及 [Task feedback](task-feedback.md#持久日志与生产写入合同) 的六字段/SSE/关闭与不重放合同。旧验收只用于其未变 provider 边界，不恢复旧 Role/派工。
 

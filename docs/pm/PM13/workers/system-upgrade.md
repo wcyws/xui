@@ -2,13 +2,13 @@
 
 ## 目标、责任与版本
 
-Integrating PM `PM13-2035` 直属稳定 `SUPERVISOR`（本轮真实 thread `01a13383-3ec3-7e70-b841-8360919e92f7`），不是 Supervisor。授权完整原文在 [Issue #2035](https://github.com/wcyws/xui/issues/2035) 与 `/work/xui/.local/supervisor-next-capability-20261013/assignment.md`；[选择记录](https://github.com/wcyws/xui/issues/1403#issuecomment-6138389177)、tracking [#1076](https://github.com/wcyws/xui/issues/1076)。一个完整结果、一条产品分支 `codex/pm13-system-upgrade-2035`、一个 PR；永久 PM00/PM03/PM13/PM16 ownership 不变。
+Integrating PM `PM13-2035` 直属稳定 `SUPERVISOR`，实际会话绑定取原消息箱。授权完整原文在 [Issue #2035](https://github.com/wcyws/xui/issues/2035) 与 `/work/xui/.local/supervisor-next-capability-20261013/assignment.md`；[选择记录](https://github.com/wcyws/xui/issues/1403#issuecomment-6138389177)、tracking [#1076](https://github.com/wcyws/xui/issues/1076)。一个完整结果、一条产品分支 `codex/pm13-system-upgrade-2035`、唯一 [PR #2036](https://github.com/wcyws/xui/pull/2036)；永久 PM00/PM03/PM13/PM16 ownership 不变。
 
-PM assigned `/work/xui/.worktrees/pm13-system-upgrade-2035`，初始 HEAD `6a9cabd722e162c7c8e2d34743671353997f0c5c`，产品基线 `dc84000cbf25f9fea2d07b7281a815dc896bbf1a`。PM 真实 thread `01a13392-4a30-7073-910b-71e2a87ec728`，gpt-6.1-sol/max、never/full、root 自有环境；首 turn、实际配置、完整 global/cwd 归档/非归档分页及 fresh Git/GitHub 在 `.local/system-upgrade/startup/`。冻结 v1，2026-10-13。
+PM assigned `/work/xui/.worktrees/pm13-system-upgrade-2035`，产品基线 `dc84000cbf25f9fea2d07b7281a815dc896bbf1a`；冻结 v1，2026-10-13。初始会话、配置、取版与分页属于原启动证据，当前账号/权限和继任按现行规则核验，不能以旧绑定启动旧模型。原件入口为 `/work/xui/.local/pm13-system-upgrade-2035/README.md`。
 
-唯一正式 Worker `WORKER-PM13-2035` 直属 `PM13-2035`，assigned 项目内 detached `/work/xui/.worktrees/worker-pm13-system-upgrade-2035`，起点为本冻结提交，不建第二分支/PR。初始 gpt-6.1-sol/xhigh：真实退出/部分包观察、双模式确认、一次性授权/恢复及正常产品材料需要共同实现，沿现有 seam 有界处理；禁止辅助 agent。真实创建/首 turn/config 回执保存在 PM `.local/system-upgrade/worker-{request,created}.json`，未 materialize 前不声称 Active。
+唯一正式 Worker `WORKER-PM13-2035` 直属 `PM13-2035`，原 assigned 为项目内 detached `/work/xui/.worktrees/worker-pm13-system-upgrade-2035`，不建第二分支/PR或辅助 agent。初始 gpt-6.1-sol/xhigh 用于共同实现真实退出/部分包观察、双模式确认和一次性授权/恢复；固定成果与可运行材料已交，下方保存其证明边界。原创建/首 turn/config 和交付回执保存在本题稳定包；自然完成的成果由当前 PM 验收收口，不为账号继任重启实现。
 
-唯一启动链 [docs/README](../../../README.md)；本文件为 Worker route。职责与完成只取 [DELIVERY](../../../core/DELIVERY.md)，通信/创建/正常 close 只取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，本人/直属上级标识如上；启动核本人非空 turn/config/never-full、自有环境/cwd/detached/HEAD/允许路径及完整持久分页，report status；首次真实集成 checkpoint；完成本人收尾后 delivered 并立即自然 final。PM 独占指导、返修、验收、合并和 Worker 归档，Supervisor 只高层收口。
+唯一启动链 [docs/README](../../../README.md)；本文件为 Worker route。职责、配置、验收与完成只取 [DELIVERY](../../../core/DELIVERY.md)，实际账号继任、通信和正常 close 只取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，稳定本人/直属上级标识如上；原已验成果按固定版本复用，恢复只处理剩项。PM 独占指导、返修、验收、合并和 Worker 归档，Supervisor 只高层收口。
 
 ## 产品与实际调用链
 
@@ -118,7 +118,7 @@ PM在派工前准备独立 `libsmartcols1:amd64` 2.38.1-5+deb12u1 → 当前官�
 
 唯一行为落点本文件；PM13 README/REFERENCE_NOTES定位能力与来源，PM00 Task/current和PM03 shared SSH及PM16 README/PLAN/WEB/原System任务说明消费边界；PRODUCT用户含义、ARCH同库生命周期、STATUS真实缺口、DELIVERY_STAGES纵向链。PM原位替换本题已失效“升级未交”及PM13 Docker未交段，保持已交#2032 LAN/普通-p/public/TLS原证明限制，过程/验收流水落Issue/PR不堆current。
 
-catalog只改原授权 C25-F03/C02-F49/C29-F13/C00-F04/F05/C02-F01与直接provider导航 C05-F05/C06-F01/F02/F04/F05/C01-F07/F29/F30/F31/F34/C02-F02/F03 本题字段和双方直接edge，CSV/MD/API/reference一致；不改owner/points/owned paths，不把constructor注入当业务直调。Zcode本链跨生命周期/sharedSSH/system写入/production接线，没有划算隔离包；不造旁包、不阻塞主线。
+catalog只改原授权 C25-F03/C02-F49/C29-F13/C00-F04/F05/C02-F01与直接provider导航 C05-F05/C06-F01/F02/F04/F05/C01-F07/F29/F30/F31/F34/C02-F02/F03 本题字段和双方直接edge，CSV/MD/API/reference一致；不改owner/points/owned paths，不把constructor注入当业务直调。
 
 ## Worker交付
 

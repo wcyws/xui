@@ -11,12 +11,12 @@
 
 | Role | route 与必取任务上下文 |
 |---|---|
-| Supervisor | [SUPERVISOR](routes/SUPERVISOR.md) → [提醒](user/SUPERVISOR_REMINDER.md)及其指定的 STATUS 章节 |
+| Supervisor | [SUPERVISOR](routes/SUPERVISOR.md) → 其指定的 STATUS 章节 |
 | Reviewer | [REVIEWER](routes/REVIEWER.md) → 本次指派的问题、允许路径和相关 current 合同 |
 | PM | [PM_INDEX](routes/PM_INDEX.md) → 自己 `docs/pm/<PM>/README.md` 的当前任务/合同、live tracking Issue/PR |
 | Worker | PM 指定的任务文件作为 route → 可验收结果、完整行为合同、允许路径、直接 provider/consumer、最小完成证据 |
 
-Function是合同索引，不是派工粒度；任务与模型选择见DELIVERY。current合同与证据分开：合同完整读取，旧任务/原文/验收流水按问题追溯，不能因任务模板点名旧历史而恢复第二套启动规则。
+current 合同完整读取，旧任务、原文和验收记录按问题追溯；旧模板不得恢复第二套启动规则。任务粒度和启动提示清单只取 DELIVERY。
 
 同一任务已读且版本未变的文件不重复加载。恢复后按[上下文自查](core/DELIVERY.md#上下文恢复自查)核文档变化和任务事实，只补读变化及缺失上下文；
 新 Role 必须完成以上入口。任务中出现不清楚的边界时补读 canonical，不能为省上下文跳过必需信息。
@@ -29,7 +29,6 @@ Function是合同索引，不是派工粒度；任务与模型选择见DELIVERY�
 | 提交、发布、同步或收口 | [GITHUB](core/GITHUB.md)；正式 Role 创建、通信、恢复或归档再读[操作方式](core/CODEX_ROLE_WORKFLOW.md)对应动作 |
 | 阶段选择或跨领域集成 | [阶段与交付链](core/DELIVERY_STAGES.md)；阶段是依赖规划，不能替代当前代码事实 |
 | 普通技术选择 | 按[参考顺序](user/USER_REQUIREMENTS.md#参考项目与提问顺序)查[Reference](core/REFERENCES.md)及实际源码 |
-| Zcode 自然调度/返回 | Supervisor、PM 按[协议读取范围](core/ZCODE_COLLABORATION.md#按职责读取)执行；Worker 不读、不管理、不等待 |
 | 追溯裁决、证据或解决冲突 | 查[历史唯一索引](archive/README.md)或[原文导航](user/USER_DIALOGUE.md)，按日期/关键词/Issue定位；两者均非默认全文必读 |
 | 查旧规划来源 | [source 导航](source/README.md)，只定位已迁入的有效字段/合同 |
 
@@ -47,4 +46,3 @@ Function是合同索引，不是派工粒度；任务与模型选择见DELIVERY�
 ## 文档维护
 
 修改文档前及交付时，执行 [DELIVERY 的文档工作方式](core/DELIVERY.md#文档与完成责任)；本入口与各路由只指向该唯一规则。
-启动提示必须带职责、允许路径、版本和冲突链，清单见 DELIVERY，不能只给一个产品目标。

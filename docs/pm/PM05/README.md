@@ -133,7 +133,7 @@ PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`�
 
 仍未闭合：真实 Profile 来源、Agent 同源 API 配置传写及完整 Push/Apply/运行确认。当前编译预览不保存 Draft、不产生节点应用成功。C12-F01已交两P0完整单值子集；C13-F01已交上述六非Relay完整单值子集，历史默认Freedom集合意图仍缺。C11-F06、C12-F02–F06、C13-F02–F04及未接caller规划继续保留在本页 Function 索引与 catalog；没有实现不等于规划失效，本轮不启动开发。无 workaround。
 
-Zcode 协议见 [ZCODE_COLLABORATION](../../core/ZCODE_COLLABORATION.md)；自然调度/收口时 fresh 核验并向 Supervisor 回执，动态队列不保存在本页。[#291/#1265 已验收的 mirror 证据](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)仅为既有编译样例来源，不是待接任务或新产品交付。
+[#291/#1265 已验收的 mirror 证据](https://github.com/wcyws/xui/pull/1265#issuecomment-5654506050)仅为既有编译样例来源，不是待接任务或新产品交付。
 
 ## 接口与任务证据
 
