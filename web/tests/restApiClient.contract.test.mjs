@@ -874,6 +874,20 @@ try {
     setFetch({ ok: true, request_id: 'upgrade-request', data: task }, 200); assert.equal((await restApiClient.runSystemUpgrade(task.node_id, 'upgrade')).ok, false);
     for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.runSystemUpgrade(task.node_id, 'upgrade')).ok, false);
   }
+  {
+    const command = "  printf '%s' 'quoted | text'\nprintf err >&2  ";
+    const task = { id: 'command-task', kind: 'node.custom.command', node_id: 'node/exact %2F', payload: { opaque: true }, status: 'queued', phase: '', progress: 0, created_at: timestamp, updated_at: timestamp };
+    setFetch({ ok: true, request_id: 'command-request', data: task }, 202);
+    assert.deepEqual(await restApiClient.runCustomCommand(task.node_id, command), { ok: true, value: task });
+    assert.deepEqual(calls, [['/api/v1/nodes/node%2Fexact%20%252F/commands', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ command }) }]]);
+    for (const modified of [{ ...task, node_id: 'other' }, { ...task, kind: 'node.apt.update' }, { ...task, status: 'running' }, { ...task, phase: 'completed' }, { ...task, progress: 100 }, { ...task, extra: true }]) {
+      setFetch({ ok: true, request_id: 'command-request', data: modified }, 202);
+      assert.equal((await restApiClient.runCustomCommand(task.node_id, command)).error.cause, 'invalid_response');
+    }
+    setFetch({ ok: true, request_id: 'command-request', data: task }, 200);
+    assert.equal((await restApiClient.runCustomCommand(task.node_id, command)).ok, false);
+    for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.runCustomCommand(task.node_id, command)).ok, false);
+  }
   console.log('restApiClient contract test: PASS');
 } finally {
   await vite.close();

@@ -92,6 +92,10 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  runCustomCommand(_nodeId: string, _command: string): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
   runSystemUpgrade(_nodeId: string, _mode: SystemUpgradeMode): Promise<Result<TaskRecord>> {
     return unavailable();
   }

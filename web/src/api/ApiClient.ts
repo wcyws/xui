@@ -100,6 +100,7 @@ export interface ApiClient {
   installKernel(nodeId: string, selection: KernelPackage): Promise<Result<TaskRecord>>;
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;
+  runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>>;
   runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;
   rebootNode(nodeId: string): Promise<Result<TaskRecord>>;

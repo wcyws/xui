@@ -218,6 +218,10 @@ class MockApiClient implements ApiClient {
     return unavailableApiClient.setDefaultKernel(nodeId, selection);
   }
 
+  runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.runCustomCommand(nodeId, command);
+  }
+
   runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>> {
     return unavailableApiClient.runSystemUpgrade(nodeId, mode);
   }
