@@ -1,4 +1,5 @@
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -213,6 +214,25 @@ function isKernelDefaultState(value: unknown): value is KernelDefaultState {
   return value.status === 'ready'
     ? typeof value.snapshot === 'string' && /^[a-f0-9]{64}$/.test(value.snapshot) && value.default !== null
     : value.snapshot === null && isNonEmptyString(value.reason);
+}
+
+function isCleanupPlan(value: unknown): value is CleanupPlan {
+  const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+  const pkg = (v: unknown) => isObject(v) && ['name', 'architecture', 'version', 'status'].every(k => typeof v[k] === 'string');
+  if (!isObject(value) || typeof value.node_id !== 'string' || !isObject(value.selection) || !strings(value.selection.services) ||
+      !Array.isArray(value.selection.packages) || !value.selection.packages.every(p => isObject(p) && typeof p.name === 'string' && typeof p.architecture === 'string') ||
+      !['ready', 'blocked', 'unsupported'].includes(String(value.status)) || !strings(value.reasons) ||
+      !Array.isArray(value.apt_actions) || !value.apt_actions.every(a => isObject(a) && ['remove', 'install', 'configure'].includes(String(a.action)) && ['name', 'architecture', 'version'].every(k => typeof a[k] === 'string'))) return false;
+  const before = value.before;
+  if (before !== null && (!isObject(before) || !isTimestamp(before.observed_at) || before.source !== 'systemctl/dpkg-query' || typeof before.complete !== 'boolean' ||
+      !Array.isArray(before.packages) || !before.packages.every(pkg) || !Array.isArray(before.services) || !before.services.every(s =>
+        isObject(s) && typeof s.id === 'string' && strings(s.stop_targets) && (s.provided_by === null || pkg(s.provided_by)) &&
+        (s.unit_file_exists === null || typeof s.unit_file_exists === 'boolean') &&
+        (s.main_pid === null || typeof s.main_pid === 'number' && Number.isInteger(s.main_pid) && s.main_pid >= 0) &&
+        ['load_state', 'active_state', 'sub_state', 'result', 'unit_file_state', 'fragment_path'].every(k => s[k] === null || typeof s[k] === 'string')))) return false;
+  return value.status === 'ready'
+    ? typeof value.snapshot === 'string' && /^[a-f0-9]{64}$/.test(value.snapshot) && isObject(before) && before.complete === true
+    : value.snapshot === null;
 }
 
 function parseBackendError(body: unknown): ApiError | null {
@@ -644,6 +664,21 @@ class RestApiClient implements ApiClient {
     }, { preset }, 202);
   }
 
+  prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>> {
+    const query = new URLSearchParams();
+    selection.services.forEach(service => query.append('service', service));
+    selection.packages.forEach(p => query.append('package', `${p.name}:${p.architecture}`));
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/services/remove?${query}`, 'GET',
+      (v): v is CleanupPlan => isCleanupPlan(v) && v.node_id === nodeId && JSON.stringify(v.selection) === JSON.stringify(selection), undefined, 200, signal);
+  }
+
+  removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/services/remove`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.provider.cleanup' && task.node_id === nodeId && task.status === 'queued' && task.phase === '' && task.progress === 0;
+    }, { services: request.services, packages: request.packages, snapshot: request.snapshot }, 202);
+  }
+
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/commands`, 'POST', (v): v is TaskRecord => {
       const task = parseTaskRecord(v);
@@ -1052,9 +1087,9 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal): Promise<Result<T>> {
   let response: Response;
-  try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
+  try { response = await fetch(path, { method, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
   catch { return err('network', 'unreachable', 'Node management response is unreachable; operation result is unknown'); }
   let body: unknown;
   try { body = await response.json(); }

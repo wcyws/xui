@@ -930,6 +930,41 @@ export interface ClientObservation {
 export type SystemUpgradeMode = 'upgrade' | 'dist-upgrade';
 
 export type NetworkTuningPreset = 'bbr-fq-tfo';
+
+export interface CleanupPackageID { name: string; architecture: string }
+export interface CleanupSelection { services: string[]; packages: CleanupPackageID[] }
+export interface CleanupRequest extends CleanupSelection { snapshot: string }
+export interface CleanupPackage extends CleanupPackageID { version: string; status: string }
+export interface CleanupService {
+  id: string;
+  load_state: string | null;
+  active_state: string | null;
+  sub_state: string | null;
+  main_pid: number | null;
+  result: string | null;
+  unit_file_state: string | null;
+  fragment_path: string | null;
+  unit_file_exists: boolean | null;
+  provided_by: CleanupPackage | null;
+  stop_targets: string[];
+}
+export interface CleanupAction extends CleanupPackageID { action: 'remove' | 'install' | 'configure'; version: string }
+export interface CleanupObservation {
+  observed_at: string;
+  source: 'systemctl/dpkg-query';
+  complete: boolean;
+  services: CleanupService[];
+  packages: CleanupPackage[];
+}
+export interface CleanupPlan {
+  node_id: string;
+  selection: CleanupSelection;
+  status: 'ready' | 'blocked' | 'unsupported';
+  reasons: string[];
+  before: CleanupObservation | null;
+  apt_actions: CleanupAction[];
+  snapshot: string | null;
+}
 export type TuningValues = Record<'net.core.default_qdisc' | 'net.ipv4.tcp_congestion_control' | 'net.ipv4.tcp_fastopen', string | null>;
 export interface TuningObservation {
   observed_at: string;

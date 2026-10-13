@@ -90,6 +90,7 @@ type Controller struct {
 	nodeReset                    *domaintraffic.NodeResetService
 	customCommand                *domainsystemops.CustomCommandService
 	networkTuning                *domainsystemops.NetworkTuningService
+	providerCleanup              *domainsystemops.ProviderCleanupService
 	systemUpgrade                *domainsystemops.SystemUpgradeService
 	aptUpdate                    *domainsystemops.AptUpdateService
 	kernelInstall                *domainsystemops.KernelInstallService
@@ -164,6 +165,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
+	providerCleanup := domainsystemops.NewProviderCleanupService(nodeRepository, connectionManager, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.ProviderCleanupTaskKind, providerCleanup.HandleTask); err != nil {
+		return nil, buildControllerError("provider_cleanup_handler", err)
+	}
 	networkTuning := domainsystemops.NewNetworkTuningService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.NetworkTuningTaskKind, networkTuning.HandleTask); err != nil {
 		return nil, buildControllerError("network_tuning_handler", err)
@@ -196,6 +201,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		ProviderCleaner:         providerCleanup,
 		NetworkTuner:            networkTuning,
 		CustomCommandRunner:     customCommand,
 		SystemUpgrader:          systemUpgrade,
@@ -267,6 +273,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		nodeReset:                    nodeReset,
 		customCommand:                customCommand,
 		networkTuning:                networkTuning,
+		providerCleanup:              providerCleanup,
 		systemUpgrade:                systemUpgrade,
 		aptUpdate:                    aptUpdate,
 		kernelInstall:                kernelInstall,

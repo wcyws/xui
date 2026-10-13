@@ -1,4 +1,5 @@
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -95,6 +96,9 @@ class UnavailableApiClient implements ApiClient {
   applyNetworkTuning(_nodeId: string, _preset: NetworkTuningPreset): Promise<Result<TaskRecord>> {
     return unavailable();
   }
+
+  prepareProviderCleanup(_nodeId: string, _selection: CleanupSelection, _signal?: AbortSignal): Promise<Result<CleanupPlan>> { return unavailable(); }
+  removeProviderBloat(_nodeId: string, _request: CleanupRequest): Promise<Result<TaskRecord>> { return unavailable(); }
 
   runCustomCommand(_nodeId: string, _command: string): Promise<Result<TaskRecord>> {
     return unavailable();

@@ -1,4 +1,5 @@
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
@@ -101,6 +102,8 @@ export interface ApiClient {
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;
   applyNetworkTuning(nodeId: string, preset: NetworkTuningPreset): Promise<Result<TaskRecord>>;
+  prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>>;
+  removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>>;
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>>;
   runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;

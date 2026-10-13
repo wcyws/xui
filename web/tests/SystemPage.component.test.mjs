@@ -428,6 +428,86 @@ try {
   await act(async () => renderer.unmount()); await act(async () => unmountedTuning());
   await act(async () => settleTuning({ ok: true, value: { id: 'unmounted-tuning', kind: 'node.network.tuning', node_id: node.id, status: 'queued' } }));
   assert.equal(tunings.length, count);
+  // Prepare never reserves a POST. A cleanup review is tied to the exact
+  // source/Node/list/input generation and shares the existing seven locks.
+  const cleanupReads = [], cleanups = [];
+  let settleRead, settleCleanup;
+  const cleanupClient = { ...tuningClient,
+    prepareProviderCleanup: (id, selection, signal) => { cleanupReads.push({ id, selection, signal }); return new Promise(resolve => { settleRead = resolve; }); },
+    removeProviderBloat: (id, request) => { cleanups.push({ id, request }); return new Promise(resolve => { settleCleanup = resolve; }); },
+  };
+  const service = 'fixture@birch.service', packageID = { name: 'fixture-birch', architecture: 'all' };
+  const readyCleanup = selection => ({ node_id: node.id, selection, status: 'ready', reasons: [], snapshot: 'b'.repeat(64),
+    before: { complete: true, source: 'systemctl/dpkg-query', observed_at: node.createdAt, services: [], packages: [] },
+    apt_actions: [{ action: 'remove', ...packageID, version: '3.1.0' }],
+  });
+  await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: cleanupClient }, React.createElement(SystemPage))); });
+  await act(async () => select().props.onChange({ target: { value: node.id } }));
+  const cleanupServiceInput = () => renderer.root.findByProps({ id: 'provider-cleanup-services' });
+  const cleanupPackageInput = () => renderer.root.findByProps({ id: 'provider-cleanup-packages' });
+  const beginRead = async () => {
+    await act(async () => { cleanupServiceInput().props.onChange({ target: { value: service } }); cleanupPackageInput().props.onChange({ target: { value: packageID.name + ':all' } }); });
+    await act(async () => { button('准备清理与读取影响').props.onClick(); });
+    return { settle: settleRead, read: cleanupReads.at(-1) };
+  };
+  const prepareCleanup = async () => { const r = await beginRead(); await act(async () => r.settle({ ok: true, value: readyCleanup(r.read.selection) })); };
+  const reviewCleanup = async () => { await prepareCleanup(); await act(async () => button('核对清理与影响').props.onClick()); return button('确认停止与卸载').props.onClick; };
+  let read = await beginRead();
+  assert.equal(aptButton().props.disabled, false, 'read GET must not hold the POST lock');
+  assert.equal(read.read.signal.aborted, false);
+  await act(async () => { cleanupServiceInput().props.onChange({ target: { value: 'other.service' } }); cleanupServiceInput().props.onChange({ target: { value: service } }); });
+  assert.equal(read.read.signal.aborted, true);
+  await act(async () => read.settle({ ok: true, value: readyCleanup(read.read.selection) }));
+  assert.equal(button('核对清理与影响'), undefined, 'input ABA must not revive late plan');
+  for (const invalidate of [
+    async () => act(async () => { select().props.onChange({ target: { value: 'node/beta' } }); select().props.onChange({ target: { value: node.id } }); }),
+    async () => act(async () => button('Refresh').props.onClick()),
+    async () => { await act(async () => renderer.update(React.createElement(ApiProvider, { client: { ...cleanupClient } }, React.createElement(SystemPage)))); await act(async () => renderer.update(React.createElement(ApiProvider, { client: cleanupClient }, React.createElement(SystemPage)))); },
+  ]) {
+    await act(async () => select().props.onChange({ target: { value: node.id } }));
+    read = await beginRead(); await invalidate();
+    await act(async () => read.settle({ ok: true, value: readyCleanup(read.read.selection) }));
+    assert.equal(button('核对清理与影响'), undefined);
+    assert.equal(read.read.signal.aborted, true);
+  }
+  await act(async () => select().props.onChange({ target: { value: node.id } }));
+  let staleCleanup = await reviewCleanup();
+  const cleanupDialog = renderer.root.findByProps({ role: 'dialog', 'aria-label': '确认停止与卸载' });
+  for (const text of [node.id, node.alias, 'alpha.example:22', service, packageID.name, '3.1.0', '实际权限', 'root', '保留配置', '不禁止自启', 'dpkg 前拒绝', '未知']) assert.ok(dialogText(cleanupDialog).includes(text), text);
+  await act(async () => button('取消').props.onClick()); await act(async () => staleCleanup()); assert.equal(cleanups.length, 0);
+  staleCleanup = await reviewCleanup(); await prepareCleanup(); await act(async () => staleCleanup()); assert.equal(cleanups.length, 0, 'reprepare invalidates captured confirmation');
+  for (const otherReview of [
+    async () => act(async () => button('核对重启影响').props.onClick()),
+    async () => { await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); },
+    async () => { await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); },
+    async () => { await act(async () => presetSelect().props.onChange({ target: { value: 'bbr-fq-tfo' } })); await act(async () => button('核对网络调优与影响').props.onClick()); },
+    async () => { await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); },
+    async () => { await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); },
+  ]) {
+    staleCleanup = await reviewCleanup(); await otherReview(); await act(async () => staleCleanup()); assert.equal(cleanups.length, 0);
+  }
+  await reviewCleanup();
+  const noOtherWrites = [installs.length, defaults.length, reboots.length, upgrades.length, commands.length, tunings.length, requests.length];
+  const staleUpdate = aptButton().props.onClick;
+  await act(async () => { button('确认停止与卸载').props.onClick(); button('确认停止与卸载').props.onClick(); staleUpdate(); });
+  assert.deepEqual(cleanups, [{ id: node.id, request: { services: [service], packages: [packageID], snapshot: 'b'.repeat(64) } }]);
+  assert.deepEqual([installs.length, defaults.length, reboots.length, upgrades.length, commands.length, tunings.length, requests.length], noOtherWrites);
+  assert.ok(renderer.root.findAllByType('button').filter(b => b.children.join('') === '正在提交…').every(b => b.props.disabled));
+  for (const name of ['核对命令与影响', '核对升级影响', '核对重启影响', '核对网络调优与影响', '选择内核', '选择默认项']) assert.equal(button(name)?.props.disabled, true, name);
+  assert.equal(cleanupServiceInput().props.disabled, true); assert.equal(cleanupPackageInput().props.disabled, true);
+  await act(async () => settleCleanup({ ok: true, value: { id: 'accepted-cleanup', node_id: node.id, kind: 'node.provider.cleanup', status: 'queued' } }));
+  assert.match(JSON.stringify(renderer.toJSON()), /tasks\?task_id=accepted-cleanup/);
+  await reviewCleanup();
+  await act(async () => { button('确认停止与卸载').props.onClick(); });
+  const finalCount = cleanups.length;
+  await act(async () => { renderer.update(React.createElement(ApiProvider, { client: { ...cleanupClient } }, React.createElement(SystemPage))); });
+  await act(async () => settleCleanup({ ok: true, value: { id: 'late-cleanup', node_id: node.id, kind: 'node.provider.cleanup', status: 'queued' } }));
+  assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /late-cleanup/); assert.equal(cleanups.length, finalCount);
+  await act(async () => select().props.onChange({ target: { value: node.id } }));
+  read = await beginRead(); await act(async () => renderer.unmount());
+  assert.equal(read.read.signal.aborted, true);
+  await act(async () => read.settle({ ok: true, value: readyCleanup(read.read.selection) }));
+  assert.equal(cleanups.length, finalCount);
   console.log('SystemPage component test: PASS');
 } finally {
   await vite.close();

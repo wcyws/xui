@@ -59,6 +59,11 @@ func StartController(ctx context.Context, controller *Controller) error {
 		}
 	}
 	if controller.dispatcher != nil {
+		if controller.providerCleanup != nil {
+			if err := controller.providerCleanup.RecoverInterrupted(childCtx); err != nil {
+				return startControllerError(err)
+			}
+		}
 		if controller.networkTuning != nil {
 			if err := controller.networkTuning.RecoverInterrupted(childCtx); err != nil {
 				return startControllerError(err)

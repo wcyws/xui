@@ -26,6 +26,41 @@ import (
 
 type routerRebooter struct{ target string }
 
+type routerProviderCleaner struct {
+	reads, writes int
+	target        string
+}
+
+func (s *routerProviderCleaner) PrepareProviderCleanup(_ context.Context, id string, selection domainsystemops.CleanupSelection) (domainsystemops.CleanupPlan, error) {
+	s.reads++
+	s.target = id
+	return domainsystemops.CleanupPlan{NodeID: id, Selection: selection, Status: "blocked", Reasons: []string{}, AptActions: []domainsystemops.CleanupAction{}}, nil
+}
+func (s *routerProviderCleaner) RemoveProviderBloat(_ context.Context, id string, _ domainsystemops.CleanupRequest) (contracttask.Task, error) {
+	s.writes++
+	s.target = id
+	return contracttask.Task{ID: "original-cleanup", Kind: domainsystemops.ProviderCleanupTaskKind, NodeID: &id, Status: contracttask.StatusQueued}, nil
+}
+func TestBuildRouterProviderCleanupExactRoutes(t *testing.T) {
+	s := &routerProviderCleaner{}
+	router := BuildRouter(Services{ProviderCleaner: s, SPA: http.NotFoundHandler()})
+	path := "/api/v1/nodes/node%2Fexact%20%252F/system/services/remove"
+	for _, method := range []string{"GET", "POST"} {
+		target, body, status := path+"?service=fixture.service", "", 200
+		if method == "POST" {
+			target, body, status = path, `{"services":["fixture.service"],"packages":[],"snapshot":"`+strings.Repeat("a", 64)+`"}`, 202
+		}
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest(method, target, strings.NewReader(body)))
+		if w.Code != status || s.target != "node/exact %2F" {
+			t.Fatal(w.Code, s)
+		}
+	}
+	if s.reads != 1 || s.writes != 1 {
+		t.Fatal(s)
+	}
+}
+
 type routerNetworkTuner struct{ target, preset string }
 
 func (s *routerNetworkTuner) ApplyNetworkTuning(_ context.Context, id, preset string) (contracttask.Task, error) {

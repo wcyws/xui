@@ -14,7 +14,8 @@ import type { SystemUpgradeMode } from '../api/types';
 import { CustomCommandPanel, type CustomCommandControl } from '../features/system/CustomCommandPanel';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
-import type { NetworkTuningPreset } from '../api/types';
+import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
+import { ProviderCleanupPanel, type ProviderCleanupControl } from '../features/system/ProviderCleanupPanel';
 
 export interface SystemPageViewProps {
   nodes: AsyncState<NodeSummary[]>;
@@ -29,6 +30,7 @@ export interface SystemPageViewProps {
   upgrade?: SystemUpgradeControl;
   customCommand?: CustomCommandControl;
   networkTuning?: NetworkTuningControl;
+  providerCleanup?: ProviderCleanupControl;
 }
 
 export function SystemPageView({
@@ -44,6 +46,7 @@ export function SystemPageView({
   upgrade,
   customCommand,
   networkTuning,
+  providerCleanup,
 }: SystemPageViewProps) {
   const selectedNode = nodes.data?.find((node) => node.id === selectedNodeId);
 
@@ -51,7 +54,7 @@ export function SystemPageView({
     <div className="page">
       <PageHeader
         title="System"
-        subtitle="Debian installed kernels, GRUB defaults, package indexes, system upgrade, Node reboot, commands and network tuning"
+        subtitle="Debian installed kernels, GRUB defaults, package indexes, system upgrade, Node reboot, commands, network tuning and selected component cleanup"
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>
@@ -100,6 +103,7 @@ export function SystemPageView({
       ) : null}
       {apt?.task ? <section className="panel"><p>任务已接受：{apt.task.node_id} · {apt.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(apt.task.id)}`}>查看原任务 {apt.task.id}</a><p>接受不等于执行完成；Task 中保留实际输出和结果。</p></section> : null}
 
+      {providerCleanup ? <ProviderCleanupPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={providerCleanup} /> : null}
       {customCommand ? <CustomCommandPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={customCommand} /> : null}
       {networkTuning ? <NetworkTuningPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={networkTuning} /> : null}
       {upgrade ? <SystemUpgradePanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={upgrade} /> : null}
@@ -218,12 +222,26 @@ export function SystemPage() {
   const tuningCurrent = useRef(selectedTuning);
   tuningCurrent.current = selectedTuning;
   const invalidateTuning = () => { tuningCurrent.current = null; setTuningSelection(null); };
+  const [cleanupInput, setCleanupInput] = useState({ generation: 0, services: '', packages: '' });
+  const cleanupServices = cleanupInput.generation === current.current.generation ? cleanupInput.services : '';
+  const cleanupPackages = cleanupInput.generation === current.current.generation ? cleanupInput.packages : '';
+  type CleanupRead = { source: ApiClient; node: NodeSummary; list: NodeSummary[]; generation: number; token: number; plan: CleanupPlan; confirming: boolean };
+  const [cleanupRead, setCleanupRead] = useState<CleanupRead | null>(null);
+  const [cleanupState, setCleanupState] = useState<{ source: ApiClient; reading: boolean; error: ApiError | null; task: TaskRecord | null }>({ source: client, reading: false, error: null, task: null });
+  const cleanupToken = useRef(0);
+  const cleanupAbort = useRef<AbortController | null>(null);
+  const selectedCleanup = cleanupRead?.source === client && cleanupRead.generation === current.current.generation && cleanupRead.node === selectedNode && cleanupRead.list === nodes.data && cleanupRead.token === cleanupToken.current ? cleanupRead : null;
+  const cleanupCurrent = useRef(selectedCleanup);
+  cleanupCurrent.current = selectedCleanup;
+  const invalidateCleanup = () => { cleanupToken.current += 1; cleanupAbort.current?.abort(); cleanupAbort.current = null; cleanupCurrent.current = null; setCleanupRead(null); setCleanupState(s => ({ ...s, reading: false })); };
+  useEffect(() => { invalidateCleanup(); }, [client, nodes.data, nodes.loading, selectedNode]);
+  useEffect(() => () => { cleanupToken.current += 1; cleanupAbort.current?.abort(); cleanupCurrent.current = null; }, []);
   const pending = useRef(false);
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const start = async () => {
     if (!selectedNode || pending.current) return;
     pending.current = true;
-    invalidateCommand(); invalidateTuning();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup();
     setUpgradeSelection(null);
     setKernelSelection(null);
     setDefaultSelection(null);
@@ -243,7 +261,7 @@ export function SystemPage() {
   const confirmInstall = async () => {
     if (!selectedNode || !selectedKernel?.confirming || installCurrent.current.selectedKernel !== selectedKernel || installCurrent.current.selectedNode !== selectedNode || pending.current) return;
     pending.current = true;
-    invalidateCommand(); invalidateTuning();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup();
     setUpgradeSelection(null);
     setDefaultSelection(null);
     setRebootSelection(null);
@@ -262,7 +280,7 @@ export function SystemPage() {
   const confirmDefault = async () => {
     if (!selectedNode || !selectedDefault?.confirming || !selectedDefault.read.snapshot || defaultCurrent.current.selectedDefault !== selectedDefault || defaultCurrent.current.selectedNode !== selectedNode || pending.current) return;
     pending.current = true;
-    invalidateCommand(); invalidateTuning();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup();
     setUpgradeSelection(null);
     setKernelSelection(null);
     setRebootSelection(null);
@@ -281,7 +299,7 @@ export function SystemPage() {
   const confirmReboot = async () => {
     if (!selectedNode || !selectedReboot || rebootCurrent.current.selectedReboot !== selectedReboot || rebootCurrent.current.selectedNode !== selectedNode || pending.current) return;
     pending.current = true;
-    invalidateCommand(); invalidateTuning();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup();
     setUpgradeSelection(null);
     setKernelSelection(null);
     setDefaultSelection(null);
@@ -301,7 +319,7 @@ export function SystemPage() {
   const confirmUpgrade = async () => {
     if (!selectedNode || !selectedUpgrade || upgradeCurrent.current.selectedUpgrade !== selectedUpgrade || upgradeCurrent.current.selectedNode !== selectedNode || pending.current) return;
     pending.current = true;
-    invalidateCommand(); invalidateTuning();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup();
     setKernelSelection(null);
     setDefaultSelection(null);
     setRebootSelection(null);
@@ -321,7 +339,7 @@ export function SystemPage() {
   const confirmCommand = async () => {
     if (!current.current.mounted || !selectedCommand || commandCurrent.current !== selectedCommand || current.current.client !== selectedCommand.source || current.current.generation !== selectedCommand.generation || pending.current) return;
     pending.current = true;
-    invalidateTuning();
+    invalidateTuning(); invalidateCleanup();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
     const review = selectedCommand;
     setAptState(s => ({ ...s, pending: true }));
@@ -332,13 +350,13 @@ export function SystemPage() {
     if (!current.current.mounted || current.current.client !== review.source || current.current.generation !== review.generation || commandCurrent.current !== review) return;
     const accepted = result.ok && result.value.node_id === review.node.id && result.value.kind === 'node.custom.command' && result.value.status === 'queued';
     setCommandState(s => ({ source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Custom command Task response is invalid' } : result.error }));
-    invalidateCommand(); invalidateTuning();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup();
   };
 
   const confirmTuning = async () => {
     if (!current.current.mounted || !selectedTuning || tuningCurrent.current !== selectedTuning || current.current.client !== selectedTuning.source || current.current.generation !== selectedTuning.generation || pending.current) return;
     pending.current = true;
-    invalidateCommand();
+    invalidateCommand(); invalidateCleanup();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
     const review = selectedTuning;
     setAptState(s => ({ ...s, pending: true }));
@@ -352,37 +370,79 @@ export function SystemPage() {
     invalidateTuning();
   };
 
+  const prepareCleanup = async () => {
+    if (!current.current.mounted || pending.current || !selectedNode || !nodes.data) return;
+    invalidateCleanup(); invalidateCommand(); invalidateTuning();
+    setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
+    const generation = current.current.generation;
+    const token = cleanupToken.current;
+    const target = selectedNode;
+    const list = nodes.data;
+    const lines = (value: string) => value === '' ? [] : value.split('\n');
+    const selection: CleanupSelection = { services: lines(cleanupServices), packages: lines(cleanupPackages).map(value => { const [name, architecture = '', ...rest] = value.split(':'); return { name, architecture: rest.length ? '' : architecture }; }) };
+    const abort = new AbortController(); cleanupAbort.current = abort;
+    setCleanupState(s => ({ ...s, source: client, reading: true, error: null }));
+    const result = await client.prepareProviderCleanup(target.id, selection, abort.signal);
+    if (!current.current.mounted || current.current.client !== client || current.current.generation !== generation || cleanupToken.current !== token) return;
+    cleanupAbort.current = null;
+    setCleanupState(s => ({ ...s, source: client, reading: false, error: result.ok ? null : result.error }));
+    if (result.ok && result.value.node_id === target.id) setCleanupRead({ source: client, node: target, list, generation, token, plan: result.value, confirming: false });
+  };
+
+  const confirmCleanup = async () => {
+    const review = selectedCleanup;
+    if (!current.current.mounted || !review?.confirming || review.plan.status !== 'ready' || !review.plan.snapshot || cleanupCurrent.current !== review || pending.current) return;
+    pending.current = true;
+    invalidateCommand(); invalidateTuning();
+    setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
+    setAptState(s => ({ ...s, pending: true }));
+    setCleanupState(s => ({ ...s, source: client, error: null }));
+    const result = await client.removeProviderBloat(review.node.id, { ...review.plan.selection, snapshot: review.plan.snapshot });
+    pending.current = false;
+    if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
+    if (!current.current.mounted || current.current.client !== review.source || current.current.generation !== review.generation || cleanupCurrent.current !== review || cleanupToken.current !== review.token) return;
+    const accepted = result.ok && result.value.node_id === review.node.id && result.value.kind === 'node.provider.cleanup' && result.value.status === 'queued';
+    setCleanupState(s => ({ ...s, source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Provider cleanup Task response is invalid' } : result.error }));
+    invalidateCleanup();
+  };
+
   return (
     <SystemPageView
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}
-      onNodeChange={(id) => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); setUpgradeSelection(null); setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); setTuningState(s => ({ ...s, error: null })); }}
-      onRefresh={() => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setRefreshKey((current) => current + 1); }}
+      onNodeChange={(id) => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); invalidateCleanup(); setUpgradeSelection(null); setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); setTuningState(s => ({ ...s, error: null })); }}
+      onRefresh={() => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); invalidateCleanup(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setRefreshKey((current) => current + 1); }}
+      providerCleanup={{ services: cleanupServices, packages: cleanupPackages, reading: cleanupState.reading, pending: aptState.pending, plan: selectedCleanup?.plan ?? null, confirming: selectedCleanup?.confirming ?? false, error: cleanupState.source === client ? cleanupState.error : null, task: cleanupState.source === client ? cleanupState.task : null,
+        onServices: value => { if (!pending.current) { invalidateCleanup(); setCleanupInput(s => ({ ...s, generation: current.current.generation, services: value })); } },
+        onPackages: value => { if (!pending.current) { invalidateCleanup(); setCleanupInput(s => ({ ...s, generation: current.current.generation, packages: value })); } },
+        onPrepare: prepareCleanup,
+        onReview: () => { if (!pending.current && selectedCleanup?.plan.status === 'ready') { invalidateCommand(); invalidateTuning(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCleanupRead({ ...selectedCleanup, confirming: true }); } },
+        onCancel: invalidateCleanup, onConfirm: confirmCleanup }}
       networkTuning={{ preset, pending: aptState.pending, confirming: selectedTuning !== null, error: tuningState.source === client ? tuningState.error : null, task: tuningState.source === client ? tuningState.task : null,
-        onPreset: value => { if (!pending.current) { invalidateTuning(); invalidateCommand(); setTuningInput({ generation: current.current.generation, preset: value }); } },
-        onReview: () => { if (!pending.current && selectedNode && nodes.data && preset === 'bbr-fq-tfo') { invalidateCommand(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setTuningSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, preset }); } },
-        onCancel: invalidateTuning, onConfirm: confirmTuning }}
+        onPreset: value => { if (!pending.current) { invalidateTuning(); invalidateCommand(); invalidateCleanup(); setTuningInput({ generation: current.current.generation, preset: value }); } },
+        onReview: () => { if (!pending.current && selectedNode && nodes.data && preset === 'bbr-fq-tfo') { invalidateCommand(); invalidateCleanup(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setTuningSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, preset }); } },
+        onCancel: () => { invalidateTuning(); invalidateCleanup(); }, onConfirm: confirmTuning }}
       customCommand={{ command, pending: aptState.pending, confirming: selectedCommand !== null, error: commandState.source === client ? commandState.error : null, task: commandState.source === client ? commandState.task : null,
-        onCommand: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); setCommandInput({ generation: current.current.generation, value }); } },
-        onReview: () => { if (!pending.current && selectedNode && nodes.data && command.trim() && !command.includes('\0')) { invalidateTuning(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCommandSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, command }); } },
-        onCancel: invalidateCommand, onConfirm: confirmCommand }}
+        onCommand: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setCommandInput({ generation: current.current.generation, value }); } },
+        onReview: () => { if (!pending.current && selectedNode && nodes.data && command.trim() && !command.includes('\0')) { invalidateTuning(); invalidateCleanup(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCommandSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, command }); } },
+        onCancel: () => { invalidateCommand(); invalidateCleanup(); }, onConfirm: confirmCommand }}
       upgrade={{ mode, pending: aptState.pending, confirming: selectedUpgrade !== null, error: upgradeState.source === client ? upgradeState.error : null, task: upgradeState.source === client ? upgradeState.task : null,
-        onMode: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); setUpgradeMode({ generation: current.current.generation, mode: value }); setUpgradeSelection(null); } },
-        onReview: () => { if (!pending.current && selectedNode && nodes.data && mode) { invalidateCommand(); invalidateTuning(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data, mode }); } },
-        onCancel: () => setUpgradeSelection(null), onConfirm: confirmUpgrade }}
+        onMode: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setUpgradeMode({ generation: current.current.generation, mode: value }); setUpgradeSelection(null); } },
+        onReview: () => { if (!pending.current && selectedNode && nodes.data && mode) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data, mode }); } },
+        onCancel: () => { setUpgradeSelection(null); invalidateCleanup(); }, onConfirm: confirmUpgrade }}
       apt={{ pending: aptState.pending, error: aptState.source === client ? aptState.error : null, task: aptState.source === client ? aptState.task : null, onStart: start }}
       install={{ pending: aptState.pending, selection: selectedKernel?.value ?? null, confirming: selectedKernel?.confirming ?? false, error: installState.source === client ? installState.error : null, task: installState.source === client ? installState.task : null,
-        onSelect: (value) => { if (!pending.current && kernels.data) { invalidateCommand(); invalidateTuning(); setKernelSelection({ generation: current.current.generation, list: kernels.data, value, confirming: false }); } },
-        onReview: () => { if (!pending.current && selectedKernel) { invalidateCommand(); invalidateTuning(); setUpgradeSelection(null); setKernelSelection({ ...selectedKernel, confirming: true }); } },
-        onCancel: () => setKernelSelection((s) => s ? { ...s, confirming: false } : null), onConfirm: confirmInstall }}
+        onSelect: (value) => { if (!pending.current && kernels.data) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setKernelSelection({ generation: current.current.generation, list: kernels.data, value, confirming: false }); } },
+        onReview: () => { if (!pending.current && selectedKernel) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setUpgradeSelection(null); setKernelSelection({ ...selectedKernel, confirming: true }); } },
+        onCancel: () => { setKernelSelection((s) => s ? { ...s, confirming: false } : null); invalidateCleanup(); }, onConfirm: confirmInstall }}
       kernelDefault={{ state: kernelDefault, control: { pending: aptState.pending, selection: selectedDefault?.value ?? null, confirming: selectedDefault?.confirming ?? false, error: defaultTask.source === client ? defaultTask.error : null, task: defaultTask.source === client ? defaultTask.task : null,
-        onSelect: value => { if (!pending.current && kernelDefault.data?.status === 'ready' && kernelDefault.data.entries.includes(value)) { invalidateCommand(); invalidateTuning(); setDefaultSelection({ generation: current.current.generation, read: kernelDefault.data, value, confirming: false }); } },
-        onReview: () => { if (!pending.current && selectedDefault) { invalidateCommand(); invalidateTuning(); setUpgradeSelection(null); setDefaultSelection({ ...selectedDefault, confirming: true }); } },
-        onCancel: () => setDefaultSelection(s => s ? { ...s, confirming: false } : null), onConfirm: confirmDefault } }}
+        onSelect: value => { if (!pending.current && kernelDefault.data?.status === 'ready' && kernelDefault.data.entries.includes(value)) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setDefaultSelection({ generation: current.current.generation, read: kernelDefault.data, value, confirming: false }); } },
+        onReview: () => { if (!pending.current && selectedDefault) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setUpgradeSelection(null); setDefaultSelection({ ...selectedDefault, confirming: true }); } },
+        onCancel: () => { setDefaultSelection(s => s ? { ...s, confirming: false } : null); invalidateCleanup(); }, onConfirm: confirmDefault } }}
       reboot={{ pending: aptState.pending, confirming: selectedReboot !== null, error: rebootState.source === client ? rebootState.error : null, task: rebootState.source === client ? rebootState.task : null,
-        onReview: () => { if (!pending.current && selectedNode && nodes.data) { invalidateCommand(); invalidateTuning(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data }); } },
-        onCancel: () => setRebootSelection(null), onConfirm: confirmReboot }}
+        onReview: () => { if (!pending.current && selectedNode && nodes.data) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data }); } },
+        onCancel: () => { setRebootSelection(null); invalidateCleanup(); }, onConfirm: confirmReboot }}
     />
   );
 }
