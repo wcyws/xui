@@ -19,4 +19,4 @@ exactNode/source实际settle双向互斥、API ABA/目标/重读/隐藏重开/Ca
 
 全部适用文档随产品在 [唯一 PR2010](https://github.com/wcyws/xui/pull/2010) 同步；精确merge/2009关闭/永久38和相关5更新、Worker accepted/精确archive/Git必要材料终态只取原Issue/消息箱。原创建request/result、142份前任安全交回原件和175份Worker必要材料保留，前任发布错误及后续真实更正分别保留，不改变已完成同Role交接。
 
-原schema-v2仅按派工前已有clients/client_quota_policies修两表名，d6ca09be错误expected/oracle/hash与input/key原bytes不变。generic Delete/schema/common/SSH pool/polling保持，无新Function、级联/远端卸载/自动解绑或删credential/附属行；完整Node CRUD和其它Agent入口仍后继。1498/STATUS指定段/c002/PM17refs/old-stack/十heads/两历史accepted未确认及paused保持；无合准入且划算的Zcode旁包，不追加目标。
+原schema-v2仅按派工前已有clients/client_quota_policies修两表名，d6ca09be错误expected/oracle/hash与input/key原bytes不变。generic Delete/schema/common/SSH pool/polling保持，无新Function、级联/远端卸载/自动解绑或删credential/附属行；完整Node CRUD和其它Agent入口仍后继。1498/STATUS指定段/c002/PM17refs/old-stack/十heads/两历史accepted未确认及paused保持。

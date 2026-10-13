@@ -90,7 +90,6 @@ Supervisor指令 `sup2018-web-doc-1203` 补充PM单写 `docs/pm/PM16/WEB.md`：�
 - SQLite 官方 `https://www.sqlite.org/lang_transaction.html`：多读单写、读快照及升级BUSY；采用短事务原子分配sequence，读stream不跨等待持事务，不加重试层。
 - 当前Go标准库 `/usr/local/go/src/net/http/responsecontroller.go` Flush错误和 `server.go` BaseContext/Shutdown；采用真实flush和请求/进程退出关联。SSE官方 `https://html.spec.whatwg.org/multipage/server-sent-events.html` 的text/event-stream、event/id、Last-Event-ID/close；不将SSE断开当业务取消。
 - React官方 `https://react.dev/reference/react/useEffect` 的setup/cleanup/dependencies；用任务/API来源变化清理订阅并隔离迟到数据。官方页面本轮缓存于PM `.local/task-feedback/`，Worker仍需本人定向阅读适用API。
-- Zcode本结果涉及shared contract/migration/concurrency/lifecycle及必须共同验收的provider/UI，按current不投递主链，没有划算的独立旁包，不为填队列造任务。
 
 ## Worker交付
 

@@ -4,11 +4,11 @@
 
 Integrating PM `PM13-2035` 直属稳定 `SUPERVISOR`，实际会话绑定取原消息箱。授权完整原文在 [Issue #2035](https://github.com/wcyws/xui/issues/2035) 与 `/work/xui/.local/supervisor-next-capability-20261013/assignment.md`；[选择记录](https://github.com/wcyws/xui/issues/1403#issuecomment-6138389177)、tracking [#1076](https://github.com/wcyws/xui/issues/1076)。一个完整结果、一条产品分支 `codex/pm13-system-upgrade-2035`、唯一 [PR #2036](https://github.com/wcyws/xui/pull/2036)；永久 PM00/PM03/PM13/PM16 ownership 不变。
 
-PM assigned `/work/xui/.worktrees/pm13-system-upgrade-2035`，产品基线 `dc84000cbf25f9fea2d07b7281a815dc896bbf1a`；冻结 v1，2026-10-13。初始会话、配置、取版与分页属于原启动证据，当前账号/权限和继任按现行规则核验，不能以旧绑定启动旧模型。原件入口为 `/work/xui/.local/pm13-system-upgrade-2035/README.md`。
+PM assigned `/work/xui/.worktrees/pm13-system-upgrade-2035`，产品基线 `dc84000cbf25f9fea2d07b7281a815dc896bbf1a`；冻结 v1，2026-10-13。初始授权、会话配置与取版证据仅作为历史来源，原件入口为 `/work/xui/.local/pm13-system-upgrade-2035/README.md`。
 
-唯一正式 Worker `WORKER-PM13-2035` 直属 `PM13-2035`，原 assigned 为项目内 detached `/work/xui/.worktrees/worker-pm13-system-upgrade-2035`，不建第二分支/PR或辅助 agent。初始 gpt-6.1-sol/xhigh 用于共同实现真实退出/部分包观察、双模式确认和一次性授权/恢复；固定成果与可运行材料已交，下方保存其证明边界。原创建/首 turn/config 和交付回执保存在本题稳定包；自然完成的成果由当前 PM 验收收口，不为账号继任重启实现。
+唯一正式 Worker `WORKER-PM13-2035` 直属 `PM13-2035`，原 assigned 为项目内 detached `/work/xui/.worktrees/worker-pm13-system-upgrade-2035`。固定成果与可运行材料已交，下方保存其证明边界；原创建、配置和交付回执取本题稳定包。当前 PM 直接沿原 delivery 正常验收收口，无待实施工作，不创建替身或启动旧模型。
 
-唯一启动链 [docs/README](../../../README.md)；本文件为 Worker route。职责、配置、验收与完成只取 [DELIVERY](../../../core/DELIVERY.md)，实际账号继任、通信和正常 close 只取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，稳定本人/直属上级标识如上；原已验成果按固定版本复用，恢复只处理剩项。PM 独占指导、返修、验收、合并和 Worker 归档，Supervisor 只高层收口。
+唯一启动链 [docs/README](../../../README.md)；本文件保存本题 Worker 合同和成果。当前及未来继任均按当时最新 canonical 启动，职责、配置、验收与完成取 [DELIVERY](../../../core/DELIVERY.md)，实际账号继任、通信和正常 close 取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。旧 assignment、提示和交接包只提供有效业务合同、已验成果、剩项与保全入口，不作为启动或流程规则。PM 独占指导、返修、验收、合并和 Worker 归档，Supervisor 只高层收口。
 
 ## 产品与实际调用链
 
@@ -104,7 +104,7 @@ PM在派工前准备独立 `libsmartcols1:amd64` 2.38.1-5+deb12u1 → 当前官�
 
 独立新 literal/Node IDs/DB-key seed 在 PM `.local/system-upgrade/pm/input.json`，不能采用Worker自有DB/IDs。PM用正常embeddedSPA明确模式/取消零POST/202→共享认证SSH→独立dpkg oracle核差异；真实 apt lock失败exit100与缺退出unknown分开，原Task SQL/GET/SSE/DOM逐值一致；同DB-key停止/新Controller-browser回看且旧queued/running保原exit/观察不重放。至少一次页面关闭仍后台完成；保全部中心schema/表/行列BLOB的非Task业务状态、原Node六表/配置/身份/账本/限制和host-key信任，正常运行计数变化按来源分列。任何read-only刷新不承担Core ready证明。
 
-唯一远端操作者为PM；Worker先实现、不得自行写VM，待PM明确单写时段后使用同VM，准备自己的 `bsdextrautils` u1→u3/new literal。PM将自身先验包状态保存在派工前，Worker运行后PM按原预期重新准备自身输入，并fresh核真实before；不与Worker并行写。禁止新增同类VM、运行旧失效脚本/复用PID或重开accepted #2026/#2032。
+原真机验收由PM安排唯一写时段：Worker使用同VM的独立 `bsdextrautils` u1→u3/new literal，归还时段后PM按派工前预期重新准备自身输入并fresh核真实before；双方未并行写。当前固定产品已验，本次文档集成和生命周期收口无远端写入；资源授权与单写责任仍归稳定PM，不运行旧失效脚本、复用PID或重开accepted #2026/#2032。
 
 宿主10.1.2.3/wcyws仅test目录可写、默认Docker/四服务只读且sudo不放宽；本题优先正常Linux Controller，不需要Docker矩阵/恢复旧daemon。54旧ack、两旧outbox/c002/PM17 refs/old-stack.bundle/1498及全部指定保全/旧失件边界不动、不重hash稳定40GB/#2026/#2032全部材料。
 
@@ -114,7 +114,7 @@ PM在派工前准备独立 `libsmartcols1:amd64` 2.38.1-5+deb12u1 → 当前官�
 
 官方 [bookworm apt-get](https://manpages.debian.org/bookworm/apt/apt-get.8.en.html)、[trixie apt-get](https://manpages.debian.org/trixie/apt/apt-get.8.en.html)，固定apt2.6.1/3.0.3完整 `apt-private/private-upgrade.cc` 与相关 `private-install.cc` 操作/选项函数；[dpkg](https://manpages.debian.org/bookworm/dpkg/dpkg.1.en.html) confold、[debconf](https://manpages.debian.org/bookworm/debconf-doc/debconf.7.en.html) noninteractive、[ucf](https://manpages.debian.org/bookworm/ucf/ucf.1.en.html) CONFFOLD。needrestart固定upstream v3.6/v3.11 的 `needrestart` batch/kernel/list-only流程与 `perl/lib/NeedRestart/Kernel.pm` constants，原SSH/currentReact seam和已有aptOutput实际源码已核。采用标准现有sources两模式/配置保留/真实dpkg与具名kernel提示；拒绝发行版迁移、猜所有最新、marker缺失false、needrestart1泛化为全系统无需重启、模拟/强制/自动repair/reboot/旁Task平台，不复制外部代码。
 
-原件、URLs、版本/bytes/SHA256在 PM `.local/system-upgrade/pm/references/{manifest,additional-manifest,kernel-manifest}.json`；首次trixie页面SSL超时和错路径Kernel.pm的404原记录保留，后续真实成功另存，不称失败已读。Worker先实际读这些固定文件/相关官方source再实现，不通读历史/其它PM。
+原件、URLs、版本/bytes/SHA256在稳定根 `pm/references/{manifest,additional-manifest,kernel-manifest}.json`；首次trixie页面SSL超时和错路径Kernel.pm的404原记录保留，后续真实成功另存，不称失败已读。原PM与Worker的实际读取和采用依据取各自原交付记录；未变合同与已验成果按版本复用。
 
 唯一行为落点本文件；PM13 README/REFERENCE_NOTES定位能力与来源，PM00 Task/current和PM03 shared SSH及PM16 README/PLAN/WEB/原System任务说明消费边界；PRODUCT用户含义、ARCH同库生命周期、STATUS真实缺口、DELIVERY_STAGES纵向链。PM原位替换本题已失效“升级未交”及PM13 Docker未交段，保持已交#2032 LAN/普通-p/public/TLS原证明限制，过程/验收流水落Issue/PR不堆current。
 
@@ -124,7 +124,7 @@ catalog只改原授权 C25-F03/C02-F49/C29-F13/C00-F04/F05/C02-F01与直接provi
 
 Worker实现固定提交 `dc401986`（领域/HTTP/同库runtime/恢复及最小测试/fixture）与 `a7822dce7645735dd9af0b2b9733fadb1879a218`（正常System明确模式/确认、原REST/Tasks链接）；仅上述允许21产品/测试文件，无新分支/PR/agent/Task平台、schema、SSH provider或业务删除。
 
-本人可运行结果、外部input schema/完整预期、逐值oracle/运行命令及限制统一在 assigned `.local/system-upgrade/README.md`（`/work/xui/.worktrees/worker-pm13-system-upgrade-2035/.local/system-upgrade/`）。`tools/run.py --repo SOURCE --root FRESH --input EXTERNAL --binary BINARY init` 准备真正新DB/key及非空保全状态；随后normal CLI、`browser/oracle/compare/restart/replay/seed-recovery/stop` 直接消费原SPA/HTTP/Task/SSE/sharedSSH；原件为 `worker-v1/`，必要文件hash为 `manifest.json`。源码归档为 `artifacts/v1/source.tar`；PM归档前按本任务稳定根映射保全该原包。
+本人可运行结果、外部input schema/完整预期、逐值oracle/运行命令及限制已保全于 `/work/xui/.local/pm13-system-upgrade-2035/worker/README.md`，原 assigned 路径仅为历史来源。`tools/run.py --repo SOURCE --root FRESH --input EXTERNAL --binary BINARY init` 准备真正新DB/key及非空保全状态；随后normal CLI、`browser/oracle/compare/restart/replay/seed-recovery/stop` 直接消费原SPA/HTTP/Task/SSE/sharedSSH；原件为 `worker-v1/`，必要文件hash为 `manifest.json`，源码归档为 `artifacts/v1/source.tar`。
 
 正常 `web/build-production.sh` 实际亲跑binary另存 `artifacts/v1/xpanel-controller`，固定clean实现后同脚本重建另存v2，逐字节相同，SHA256 `689c4f5a04400fcdda0a6271008474a647bcf02fcd2e9637c2a7c8e80e77fe37`。两份原Go版本输出/build日志保留；本机Go1.25仅识别.git目录导致embedded vcs字段记录父main `dc84000…`，完整原件及固定source/重建hash绑定见README，未伪造字段或改build脚本。
 
@@ -132,7 +132,7 @@ Worker实现固定提交 `dc401986`（领域/HTTP/同库runtime/恢复及最小�
 
 同DB/key新Controller/browser回看有效Task与六旧queued/running样本，保null/0/100及全部观察/reboot，failed/unknown/raw0、6新browser零POST、旧日志零且原apt history无重放。初始至最终Node六表/schema/全部行列BLOB、配置身份账本限制/hostkey/source/index、原boot与运行52保持；中心全部schema及非Task业务状态保持，首次hostkey/原polling snapshot与Task变化有来源分列。Go受影响包/normalCLI恢复、REST/组件/TS及normalbuild通过，原件和材料修正/未扩大证明边界见README。
 
-本人normal Controller已SIGTERM自然排空停，自己临时hook/锁已收，四apt-dpkg锁可取，无在途远端命令；2026-10-13T05:39:37Z以message1322明确VM lease returned，PM已可独占准备/亲验，随后Worker仅本地收尾。远端当前bsd/smartcols u3、headers187+53、needrestart3.6及官方依赖；PM独立预先输入仍由PM重新准备。正式Worker交付返回原消息箱；PM独立验收、同PR领域/core/catalog、merge/Role/Git/稳定材料收口归下节owner。
+本人normal Controller已SIGTERM自然排空停，自己临时hook/锁已收，四apt-dpkg锁可取，无在途远端命令；2026-10-13T05:39:37Z以message1322明确VM lease returned，随后Worker仅本地收尾。该时点远端bsd/smartcols u3、headers187+53、needrestart3.6及官方依赖；PM之后按自身独立预期重新准备并完成下节亲验。正式Worker delivery1323与真实自然终态取原消息箱，当前PM负责其正常close及唯一PR、Issue/Git和材料收口。
 
 ## PM独立验收与收口
 
@@ -153,4 +153,4 @@ PM本人在2026-10-13亲自审固定 `dc401986+a7822dce` 实现/直接provider/�
 
 PM五个受影响Go包、REST/组件、normal TS/build均通过；同PR领域/core/catalog的18行CSV/MD及8新直接edge双方一致、全部既有edge与planned N02-F17/N11-F02保持，新增行相对链接与reference YAML解析通过。旧C00-F05→C06-F03 caller字段不对称为本题前事实，保留原边且不越界修仓储/runner合同。版本/原件/真实工具读取失败、必要材料修正与Go linked-worktree VCS字段限制保留，不把退出0当所有最新/Core ready，不重跑accepted Docker/newboot或历史完整矩阵。
 
-本题稳定材料已映射至 `/work/xui/.local/pm13-system-upgrade-2035/README.md`：Worker原181材料/manifest与源码/binary版本、PM原input/源/先验deb与Node原件、独立新DB/key/全部Task/失败/SSE/DOM/oracle/截图、正常build及逐值review；可运行同DB-key回看配置在该根 `replay/`，原路径作为历史来源保留。运行Controller均已正常SIGTERM停、本人/Worker锁/hook已收、无在途apt；最后smartcols/bsd u3、headers meta187与53、官方needrestart3.6，原52/boot保持。保必要材料不复制deps/Git/Codex-capi认证，启动全分页仅留元数据/cursor、不保preview秘密。唯一产品PR、Issue closure、正式Worker自然completed/errornull/验收archive与精确Git资源事实落[原Issue2035](https://github.com/wcyws/xui/issues/2035)及稳定终包；不另建PR补SHA。永久ownership与全部指定旧accepted/54ack/两outbox/c002/PM17refs/bundle/1498和失件边界保持。
+本题稳定材料已映射至 `/work/xui/.local/pm13-system-upgrade-2035/README.md`：Worker原181材料/manifest与源码/binary版本、PM原input/源/先验deb与Node原件、独立新DB/key/全部Task/失败/SSE/DOM/oracle/截图、正常build及逐值review；可运行同DB-key回看配置在该根 `replay/`，原路径作为历史来源保留。运行Controller均已正常SIGTERM停、本人/Worker锁/hook已收、无在途apt；最后smartcols/bsd u3、headers meta187与53、官方needrestart3.6，原52/boot保持。保必要材料不复制deps/Git/Codex-capi认证。唯一产品PR、Issue closure、正式Worker自然completed/errornull/验收archive与精确Git资源事实落[原Issue2035](https://github.com/wcyws/xui/issues/2035)及稳定终包；不另建PR补SHA。永久ownership与全部指定旧accepted/54ack/两outbox/c002/PM17refs/bundle/1498和失件边界保持。
