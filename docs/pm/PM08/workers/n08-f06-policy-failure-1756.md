@@ -14,7 +14,7 @@
 
 从实际 cwd 的 docs/README 开始，完整 USER_REQUIREMENTS/DELIVERY→PM_INDEX→PM08 README 基本职责及完整当前领域合同、本轮完整 AFTER_TARGET_CONTINUATION/USER_AFTER_TARGET_TAKEOVER和上一片 [#1751 唯一任务](n08-f06-target-failure-1751.md)。完整适用正常 CSV 行/对应 MD：N08-F06/F07/N07-F04及实际调用边；PRODUCT 中心保存与节点应用/两层限制/清零、ARCHITECTURE 总体/Node owner/单配置/依赖。
 
-本片直接依赖 Previous 和原 record：完整读 [#1701](n08-f06-confirmed-unchanged-1701.md)、[#1736](n08-f06-record-stage-1736.md)，按本片 read/validate 的实际邻接完整读 [#1746](n08-f06-read-failure-1746.md)、[#1741](n08-f06-validate-stage-1741.md)。实读当前 FailureOutcome→RunningRecord→SourceRetention→PolicyCommit→Enforcement→InstallMatchedBundleConfig、ApplyMatchedBundle及原 ProductionSummary；直接 target/strict policy decoder/Running.Get-Upsert/production boot、真实 Controller revision/Bundle producer和 F01/F05 必要输入按调用补读，不递归其他 PM/旧会话。遵循 [GITHUB](../../../core/GITHUB.md)、[Role 工作流](../../../core/CODEX_ROLE_WORKFLOW.md)、[ZCODE](../../../core/ZCODE_COLLABORATION.md) 当前适用职责；旧名称保留，引用/blob 不代全文，长文按字节分批，任何截断补读。每次 functions.exec 总输出不超过6000。
+本片直接依赖 Previous 和原 record：完整读 [#1701](n08-f06-confirmed-unchanged-1701.md)、[#1736](n08-f06-record-stage-1736.md)，按本片 read/validate 的实际邻接完整读 [#1746](n08-f06-read-failure-1746.md)、[#1741](n08-f06-validate-stage-1741.md)。实读当前 FailureOutcome→RunningRecord→SourceRetention→PolicyCommit→Enforcement→InstallMatchedBundleConfig、ApplyMatchedBundle及原 ProductionSummary；直接 target/strict policy decoder/Running.Get-Upsert/production boot、真实 Controller revision/Bundle producer和 F01/F05 必要输入按调用补读，不递归其他 PM/旧会话。遵循 [GITHUB](../../../core/GITHUB.md)、[Role 工作流](../../../core/CODEX_ROLE_WORKFLOW.md) 当前适用职责；旧名称保留，引用/blob 不代全文，长文按字节分批，任何截断补读。每次 functions.exec 总输出不超过6000。
 
 普通技术先实读当前 Reference：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `main/run.go:73–108`（按本片可补216–末尾），1Panel `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 `agent/app/service/nginx.go:52–170`、`nginx_utils.go:241–260`；1Panel 只用 per-command safe.directory。采用检查/运行/保存/恢复各自事实和原 cause；不采用忽略恢复写错、未经确认旧进程、额外 restart fallback、锁/cache。实读路径/pin/采用与拒绝理由写末尾证据。无需普通技术审批。
 
@@ -63,7 +63,7 @@ XRAY_BINARY=/work/xui/.local/pm08-n04-f07-1524/xray /home/capi/.local/go1.27.1/b
 
 Worker 交付产品及任务证据 commit/tree/blobs、actual cwd/配置/读取版本、diff及真实测试结果给 PM，`report --kind delivered` 后自然 final；不自行合并、archive或回收树。PM 独立 accepted、维护领域 current/接口/caller边界、合并唯一产品、核自然 final后精确 archive并正常git worktree remove clean detached Worker，清唯一产品分支。原 PM 树收口后 clean detached 同步 main并保留给 Supervisor；共享.local/c002锁/PM17六refs/旧stack.bundle/role-probe/四Zcode heads/#1498/早期额度失败及其他归档树保全。
 
-Zcode 自然回执：none（287无新 ReferenceID、288无适用 UI DTO、289无PM16 brief、292无PM15 formatter，Apply/限制执行禁投）；不为队列找活。catalog仅交授权全局 owner 精确 N08-F06/F07语义/证据建议，不越权改或宣称完整 Function/Agent 就绪。
+catalog仅交授权全局 owner 精确 N08-F06/F07语义/证据建议，不越权改或宣称完整 Function/Agent 就绪。
 
 <!-- PM08-1756 FROZEN CONTRACT END; append execution evidence only below -->
 

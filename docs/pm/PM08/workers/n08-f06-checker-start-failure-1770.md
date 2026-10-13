@@ -53,7 +53,7 @@ Go executable 是现有公共工具，执行仍用 root 自有 HOME/CODEX_HOME/c
 
 PM 已实核并读 `/work/xui/reference_projects/Xray-core` pin `5ca6f4b7d4dc20a881d4330e498892697627ec0c` main/run.go73–108；1Panel `/work/xui/reference_projects/1panel-20260912` pin `e7ef35740ccd5ea026e091ee15168a2ba35ab923` nginx.go132–170/nginx_utils.go241–260。Worker 自己实际读。采用 test 在 server.Start 前、单配置及检查/运行/保存/恢复分段事实；检查调用失败不能变成功，不凭旧进程猜运行 revision。不采用吞恢复写错、未经确认旧进程、额外 restart fallback/锁/cache；不复制外部源码。
 
-统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享 `/work/xui/.local/role-mailbox/state.sqlite3`，本人/上级 `WORKER-PM08-1770`/`PM08-1770`，创建已登记不 register。首次 actual fresh 后 report status，只入父 inbox，不启动父 turn。新版本在依赖工作前 fetch/完整读增量/实际集成并 ack 源 SHA/集成 SHA/工作-HEAD-source blobs，PM 亲核。Worker 不读、管理或等待 Zcode，不维护 PM tracking 或合并 PR。
+统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享 `/work/xui/.local/role-mailbox/state.sqlite3`，本人/上级 `WORKER-PM08-1770`/`PM08-1770`，创建已登记不 register。首次 actual fresh 后 report status，只入父 inbox，不启动父 turn。新版本在依赖工作前 fetch/完整读增量/实际集成并 ack 源 SHA/集成 SHA/工作-HEAD-source blobs，PM 亲核。Worker 不维护 PM tracking 或合并 PR。
 
 delivered 带精确 commit/tree/blob、实际模型/权限/环境/取版、最小完整日志与剩余边界后自然 final。PM 独占 fixed 验收、产品合并、领域/GitHub/Worker accepted、自然 completed/error=null/final 后精确 archive/跨 provider 读回和自己创建的 clean Git 树正常回收。指定 PM 树最终 clean detached 最新 origin/main 保留；不动共享 .local/c002锁/PM17六 refs/bundle/role-probe/#1498/早期失败/其他历史 native 树。PM delivered/final 后由 Supervisor接受归档，不自归档；Supervisor继续选择下一片。
 

@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-13 交接文档精简与 Zcode 审核](2026-10-13_USER_HANDOFF_DOCUMENT_COMPRESSION.md)：要求语义完整、整体修改；本地改稿完成后授权临时接管本次合入。
+
 - [2026-10-13 本轮完成后由用户手动接续 Supervisor 至 root](2026-10-13_USER_MANUAL_SUPERVISOR_HANDOFF.md)：用户先答 capi 后更正 root；当前 capi 链继续完成完整 #2032 和正常收口，本轮不自动创建 Supervisor 继任，永久交接规则不改。
 
 - [2026-10-13 用户提供中心 Docker 宿主及写入边界](2026-10-13_USER_CONTROLLER_DOCKER_HOST.md)：宿主 `10.1.2.3/wcyws` 有 sudo，仅可修改 `/volume2/docker/test/`，其他位置只读；与 Node 测试 VM 的任意用途授权分开。密码和完整原文只存本机受限 profile。
