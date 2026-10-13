@@ -96,6 +96,8 @@
 
 ## 当前状态
 
+- 新独立 [#2044 单节点网络调优](workers/network-tuning.md)由唯一正式 integrating `PM13-2044`负责；assigned与基线/Issue/Role已真实核验，正在冻结一个BBR/FQ/TFO有限preset、原同Task/SSH一次性授权与运行/持久证据边界，尚未宣称实现或验收。完整合同、精确允许路径、唯一Worker/单写VM安排及随交材料/PM亲验责任取该task；产品current/catalog同唯一PR收口，永久owner不变，旧accepted成果按版本复用。
+
 - [#2041单次用户命令](workers/custom-command.md)已接正常System准确Node/完整shell命令最终确认→原C02-F53/C25-F11→同Task/单Dispatcher/共享认证SSH一次非交互执行→原Tasks真实原文本双流/exit或unknown与输出完整性持久回看，同DB-key新Controller-browser不重放。取消零POST，六操作共享pending至实际settle，API/Node含ABA/list/Refresh/command改回/Cancel/unmount失效旧确认与迟到；原Task保原Node/kind。integrating PM13-2041负责本产品集成/独立亲验和授权current/catalog，永久owner保持；完整合同、Reference、预先独立输入/材料、验收与Role/Git精确收口只取唯一task和原Issue，不追加优化/模板/Node IPC。
 
 - [#2035系统包升级](workers/system-upgrade.md)保明确Node/mode和服务影响确认；取消零POST，原操作与本题command共享pending至真实settle，Node/API含ABA/list/mode/Refresh/unmount隔离迟到。原Tasks保存真实exit/null、完整dpkg包对照或未知/部分事实及有来源kernel提示；KSTA2/3才提示重启，其余全系统未知，不自动重试/重放。PM本人不同预先smartcols/header输入/新Node-DBkey正常SPA-202-认证SSH亲验两模式、真100/已改变包后100、null unknown、SQL-SSE-DOM/同key新Controller-browser及六旧Task不重放和全中心/Node保全通过；固定实现与精确产品/Role/Git/材料状态取唯一任务与原Issue。
