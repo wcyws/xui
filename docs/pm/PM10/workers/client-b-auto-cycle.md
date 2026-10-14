@@ -181,6 +181,19 @@ VM首选用户`10.1.2.22`，PM为唯一协调者：Worker阶段占用、完成�
 
 待唯一正式Worker附真实启动取得版、首个集成checkpoint、固定HEAD/diff/调用链、正常production输入与oracle/成功失败材料/验证、VM释放及必要资源清单。只向PM返回提交，无第二PR。report checkpoint不等批准，范围内自主推进；全能力证据与本题资源释放后一次delivered、自然final。PM验收前保持可返修，不把turn完成/receipt/idle当产品接受。
 
+
+### WORKER-PM10-2050 交回（2026-10-15）
+
+启动实际取得 detached `ab860a1857a989058ab91455efa320209fc0763a`，完整v1取得记录见 `/work/xui/.local/pm10-client-b-auto-cycle-2050/worker/startup.json`。本人原thread/model/effort/never-full和持久列表已核，认证只核归属不输出；唯一Issue2050/PR2051，无新branch/PR、辅助agent/目标。首集成checkpoint1415已交PM；产品固定提交`a8fb46440caccbe2664498a090af685cb2776aa6`，必要关联/测试与可替换proof提交`edd92b863a93f8341c954fe5cbcde866ee34bb3e`；proof准备顺序`742474877eca5a32d1acaaa0a2b2b48050d33322`，入口只保存checkpoint、不写Role状态`36c3dfa770d044df0a0ed04dc9eaec1ed9e2e129`。最终交回HEAD另在mailbox/delivery-evidence记录；只供PM审集成，不自accept/push。
+
+实际新增调用与完整方法/文件hash见 `worker/fixed-source-dataflow.json`：生产`BuildController`用同DB的`NewTransactionalPolicyService`、`NewClientCycleService`；setter `SetClientPolicy`→原`WithTx`→`LockClientPolicyTx`→原ClientRepo `GetTx`→`GetClientPolicyTx/PutClientPolicyTx` merge，事务外仍原F12。`StartController` childCtx真实异步`Run`首查/1秒ticker与cancel/done等待；`CheckClientCycles`每当前真实ID先短事务`resetDue`，`CommitClientCycleTx`仅两cycle+progress+pending同事务，全候选中央完成后原F12，`RecordClientCycleReceipt` exact Client/plan/boundary，`RecordClientCycleFailure`有限关联。GET `ClientCycleHandler.HandleGetClientCycle`→service/repo同一个SELECT joined committed视图→必要parse/UTC-plan-boundary/内部safe F12关联→REST `getClientCycle`→正常`ClientCyclePanel`首读/manual Refresh；没有GET→写/SSH、Nodepoll→B自动、automatic→manual Task边。原四字段`PutClientPolicy`保plan字段；原A/manual/F11/F12与历史provider保留。PM单写其余current/catalog与双向edge。
+
+正常成功原件 `/work/xui/.local/pm10-client-b-auto-cycle-2050/worker/run-maple71-07/`：该run源码为`74247487`，与最终入口的差量仅取消proof内hard-coded Worker报告及相应README，产品blob同版。`input.json/oracle.json`已在业务动作前物化，hash匹配；Maple71、quota655360、真实deplete1310720/probe20480，历史23/31、迟报17/19，与PM Heron173独立，全新DB/key。`first-auto-cycle.json`原F12同周期online complete/add_vless_user与offline transport_failed分别保留，Core新连接耗尽拒绝后恢复，disabled仍拒绝、A可用。`F11-history-late-order.json`真原repository 23/31→40/50、旧源时刻/重复水位保持、17/19进入当时cycle；真实Core量另经defaultpoll/SSH入F11。close/quota/same最近恢复/manual保进度，different-plan保old历史；真实SQL trigger在cycleUPDATE后ABORT回滚保cause、receipt持久失败commit真且unknown，普通F12不改旧周期，同key正常无overlay Controller与新browser纯读unknown不重放。停机跨2个71秒边界，`missed-only-latest.json`只到22:28:34Z，next22:29:45Z，新Core delta同boundary保持。`GET-vs-loop-vs-poll.json`3 GET事件仅query、0write/0SSH，loop/poll真实写/SSH独立；`real-parse500.json`及`browser-read-fail.png/.txt/.json`真500、未保存B输入保留，恢复后真实读取。全部argv/stdout/stderr/exit/sourcehash/binaryhash/DB/raw/screenshots见该run；`worker/delivery-evidence.json/evidence-hashes.json`精确索引。失败run01–06原件、cause与清理均保留；run05原Push finalize失败、run06原Node save失败对应VM根满，本题失败目录本地归档后回收恢复空间，不改业务/放宽成功断言。
+
+验证见`worker/final-focused-go.log/ts.log/web-tests.log`与normal run build原件；真实SQLite新cycle测试、HTTP bodyless/cause/503、REST/component、Start异步与取消真wait、migration2016 old18/null-zero-history/reopen通过，old18实DB留`worker/worker-old18-upgraded.db`。回拨仅`TestClientCycleClockRollbackDoesNotReclear`注入时钟单项，VM时钟未改；不是用limitations代验。原四文件proof入口`tools/client-b-cycle-proof/`可替换JSON，PM本人报告其checkpoint。范围为39产品/proof中的38实际必要路径，加本交回段；无未授权路径/PM current/catalog改动。
+
+本题资源已于22:29:59UTC通过checkpoint1424明确释放给PM：`run-maple71-07/release.json` success=true，所有本人local Controller/traffic进程和隔离Agent/Core停止，原先不存在的wrapper/unit/inbox移除，所有本题远端runtime本地归档后移除；五原文件及旧key前后hash全一致，原x-ui/Core保持。原件留Worker runtime，未碰10.1.2.3/旧.local/保全heads。剩余由PM独立亲跑Heron、current/catalog集成、产品接受/合并及本人accept-close处理；Worker能力实施与证明无未完债。
+
 ## PM独立验收与产品收口
 
 待PM本人审固定WorkerHEAD与真实provider/输入/断言并亲跑预选Heron输入。集成同PR完整current/catalog/双方API、验证并合并后核Issue当前事实；独立核Worker自然completed/error=null、无在途/空queue，再accept-close、原cwd服务精确archive、回收干净detached树与本题产品远端branch，保全部必要成功失败原件。PM树clean留Supervisor收口。完整能力/已验版本/限制/剩余和子链资源终态俱全才一次delivered并自然final。
