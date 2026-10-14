@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 Client B 显式固定中央周期 #2050
+
+Integrating `PM10-2050` 正在按 [唯一合同 v1](workers/client-b-auto-cycle.md) 交付完整 B fixed 能力：正常 Clients 明确首 UTC/秒间隔、同DB计划与原子cycle/进度、独立中央运行、事务外原F12和该次持久结果、同DB/key新进程/browser读回。合同冻结、实现、独立亲验和资源收口属同一目标；当前尚未产品验收。Worker只返回产品/证明提交，PM负责唯一PR集成及current/catalog完整语义。
+
+计划absent保留/null关闭、相同当前/最近恢复保进度，保存/manual不移动自动周期；候选只为当前真实Client，不依赖Node/Binding/SSH或B启用到期。F11/manual/due按成功写提交顺序，迟报入当前cycle；已提交与这次F12/未知收据分开。原Node A/manual/F11-F12、history/raw和保全保持，full calendar/当前全局执行保证不并入。亲验预选不同Heron literal/173秒、新DB/key及oracle已在派工前保存；具体版本、精确55路径与最低证明见本合同。
+
 ## 当前 Node A 显式固定周期 #2048
 
 Integrating `PM10-2048` 已实现并独立亲验正常 Nodes 显式首 UTC 时刻/固定秒间隔、原独立 A 同步、同 Node owner 离线自动清 cycle/施限及原完整观察的产品闭环。计划关闭保最近进度、相同计划复用、错过边界只处理最新一次；准确 cycle 与进度同短事务，原 manual/raw/B/窗口可信性保持。中心保存、Node 收到、清零提交及当次执行分别呈现，未采集增量仍按原算法进入当前周期。
