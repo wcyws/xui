@@ -60,11 +60,14 @@ func TestContributionRepositoryIngestsRealNodeSnapshotsAndReopens(t *testing.T) 
 	if !reflect.DeepEqual(firstMigration, storecore.MigrationReport{
 		Applied: []storecore.AppliedMigration{
 			{Version: 2012, Name: "create_client_contribution_ledger"},
+			{Version: 2015, Name: "add_node_a_fixed_reset"},
 			{Version: 3006, Name: "create_templates"},
+			{Version: 3007, Name: "create_node_observations"},
+			{Version: 3008, Name: "create_task_logs"},
 		},
-		CurrentVersion: 3006,
+		CurrentVersion: 3008,
 	}) {
-		t.Fatalf("2011 to production migration report = %#v, want 2012 and 3006/current 3006", firstMigration)
+		t.Fatalf("2011 to production migration report = %#v, want 2012, 2015, 3006, 3007 and 3008/current 3008", firstMigration)
 	}
 	repository := storetraffic.NewContributionRepository(db)
 
@@ -261,8 +264,8 @@ WHERE scope_type = 'client' AND scope_id = 'client-shared'`, 40, growthSourceUpd
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(secondMigration.Applied) != 0 || secondMigration.CurrentVersion != 3006 {
-		t.Fatalf("reopen migration report = %#v, want no applied/current 3006", secondMigration)
+	if len(secondMigration.Applied) != 0 || secondMigration.CurrentVersion != 3008 {
+		t.Fatalf("reopen migration report = %#v, want no applied/current 3008", secondMigration)
 	}
 	reopenedRepository := storetraffic.NewContributionRepository(reopened)
 	if repeated, err := reopenedRepository.IngestClientContributions(ctx, grownSnapshot); err != nil {

@@ -41,8 +41,10 @@ func NewPolicyService(r PolicyRepository, n PolicyNodeReader, c PolicyClientRead
 }
 
 type NodeQuotaPatch struct {
-	QuotaBytes *int64
-	Mode       *policy.NodeUsageMode
+	QuotaBytes         *int64
+	Mode               *policy.NodeUsageMode
+	ResetPolicy        *policy.FixedResetPolicy
+	ResetPolicyPresent bool
 }
 type ClientPolicyPatch struct {
 	QuotaBytes    *int64
@@ -51,9 +53,10 @@ type ClientPolicyPatch struct {
 	ExpiryPresent bool
 }
 type NodePolicyView struct {
-	NodeID     string               `json:"node_id"`
-	QuotaBytes int64                `json:"quota_bytes"`
-	Mode       policy.NodeUsageMode `json:"node_usage_mode"`
+	NodeID      string                   `json:"node_id"`
+	QuotaBytes  int64                    `json:"quota_bytes"`
+	Mode        policy.NodeUsageMode     `json:"node_usage_mode"`
+	ResetPolicy *policy.FixedResetPolicy `json:"reset_policy"`
 }
 type ClientPolicyView struct {
 	ClientID   string     `json:"client_id"`
@@ -79,7 +82,7 @@ type ClientPolicySaveResult struct {
 }
 
 func nodePolicyView(p NodeQuotaPolicy) NodePolicyView {
-	return NodePolicyView{p.NodeID, p.QuotaBytes, p.Mode}
+	return NodePolicyView{NodeID: p.NodeID, QuotaBytes: p.QuotaBytes, Mode: p.Mode, ResetPolicy: p.ResetPolicy}
 }
 func clientPolicyView(p GlobalClientPolicy) ClientPolicyView {
 	return ClientPolicyView{p.ClientID, p.QuotaBytes, p.Enabled, p.ExpiresAt}
@@ -103,7 +106,7 @@ func (s *PolicyService) GetClientPolicy(ctx context.Context, id string) (ClientP
 }
 func (s *PolicyService) SetNodePolicy(ctx context.Context, id string, patch NodeQuotaPatch) (NodePolicySaveResult, error) {
 	var out NodePolicySaveResult
-	if patch.QuotaBytes == nil && patch.Mode == nil {
+	if patch.QuotaBytes == nil && patch.Mode == nil && !patch.ResetPolicyPresent {
 		return out, derrors.Invalid("empty policy patch", "SetNodePolicy")
 	}
 	if _, err := s.nodes.Get(ctx, id); err != nil {
@@ -124,6 +127,22 @@ func (s *PolicyService) SetNodePolicy(ctx context.Context, id string, patch Node
 	}
 	if patch.Mode != nil {
 		p.Mode = *patch.Mode
+	}
+	if patch.ResetPolicyPresent {
+		if patch.ResetPolicy != nil {
+			if err := patch.ResetPolicy.Validate(); err != nil {
+				return out, derrors.Invalid("invalid reset policy", "SetNodePolicy").WithWrap(err)
+			}
+			if !policy.SameResetPolicy(patch.ResetPolicy, p.RecentResetPolicy) && !patch.ResetPolicy.FirstResetAt.After(time.Now()) {
+				return out, derrors.Invalid("new reset plan must start in the future", "SetNodePolicy")
+			}
+			normalized := *patch.ResetPolicy
+			normalized.FirstResetAt = normalized.FirstResetAt.UTC()
+			p.ResetPolicy = &normalized
+			p.RecentResetPolicy = &normalized
+		} else {
+			p.ResetPolicy = nil
+		}
 	}
 	p, err = s.repository.PutNodeQuota(ctx, p)
 	if err != nil {

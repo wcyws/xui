@@ -42,5 +42,8 @@ func (r *NodeObservationReader) ReadNodeObservation(ctx context.Context, nodeID 
 	if o.Traffic.Error == nil && o.Traffic.Value.NodeID != nodeID || o.RuntimeConfirmation != nil && o.RuntimeConfirmation.Error == nil && o.RuntimeConfirmation.Value.NodeID != nodeID {
 		return ReadObservation{}, fmt.Errorf("node observation target mismatch")
 	}
+	if c := o.NodeACycle; c != nil && c.Error == nil && c.Value.NodeID != nodeID {
+		return ReadObservation{}, fmt.Errorf("node observation Node A cycle target mismatch")
+	}
 	return ReadObservation{Observation: o, ReadAt: time.Now().UTC()}, nil
 }

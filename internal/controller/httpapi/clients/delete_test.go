@@ -57,7 +57,7 @@ func TestDeleteClientHTTPRealSQLiteAtomicScopeHistoryAndReopen(t *testing.T) {
 	}
 	for _, statement := range []string{
 		`INSERT INTO node_drafts VALUES ('node-a', 7, '{"clients":["target"]}', '2026-10-04T00:00:00Z', '2026-10-04T00:00:00Z', 'applied-old')`,
-		`INSERT INTO node_quota_policies VALUES ('node-a', 500, 'sum_in_out')`,
+		`INSERT INTO node_quota_policies (node_id,quota_bytes,mode) VALUES ('node-a', 500, 'sum_in_out')`,
 		`INSERT INTO client_quota_policies VALUES ('target', 200, 0, '2027-01-01T00:00:00Z')`,
 		`INSERT INTO client_traffic_usage VALUES ('target', 123, 456, 12, 45, '2026-10-04T00:00:00.123Z')`,
 		`INSERT INTO client_contribution_watermarks VALUES ('node-a', 'target', 123, 456, 'raw-source', '2026-10-04T00:00:00.123Z', '2026-10-04T00:00:00.456Z')`,

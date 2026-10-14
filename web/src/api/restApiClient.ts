@@ -147,6 +147,15 @@ function isSavedObservation(value: unknown, id: string): value is SavedObservati
   const section = (v: unknown) => isObject(v) && 'value' in v && typeof v.duration_ns === 'string' && /^-?\d+$/.test(v.duration_ns) && (v.error === null || typeof v.error === 'string');
   if (!['system', 'xray', 'running_config', 'traffic', 'certificates'].every(k => section(value[k]))) return false;
   if (!(value.runtime_confirmation === null || section(value.runtime_confirmation))) return false;
+  if (value.node_a_cycle !== undefined && value.node_a_cycle !== null) {
+   if (!section(value.node_a_cycle)) return false;
+   const c = value.node_a_cycle as JsonObject;
+   if (c.error === null) {
+    const v = c.value;
+    if (!isObject(v) || v.node_id !== id || !isTimestamp(v.observed_at) || !(v.reset_policy === null || isFixedReset(v.reset_policy))) return false;
+    if (!['next_reset_at','last_reset_at','last_committed_at'].every(k => v[k] === null || isTimestamp(v[k])) || !(v.plan_id === null || typeof v.plan_id === 'string') || !(v.execution === null || ['pending','complete','partial','unavailable'].includes(String(v.execution))) || !(v.failure_phase === null || typeof v.failure_phase === 'string')) return false;
+   }
+  }
   const traffic = (value.traffic as JsonObject).value;
   if (!isObject(traffic)) return false;
   const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);
@@ -978,9 +987,12 @@ function isQuota(value: unknown): boolean {
   const raw = isLosslessNumber(value) ? value.value : typeof value === 'number' && Number.isSafeInteger(value) ? String(value) : '';
   return /^\d+$/.test(raw) && BigInt(raw) <= 9223372036854775807n;
 }
+function isFixedReset(value: unknown): boolean {
+ return isObject(value) && value.kind === 'fixed' && isTimestamp(value.first_reset_at) && /(?:Z|\+00:00)$/.test(String(value.first_reset_at)) && (isQuota(value.interval_seconds) || typeof value.interval_seconds === 'string' && /^[1-9]\d*$/.test(value.interval_seconds) && BigInt(value.interval_seconds) <= 9223372036854775807n) && BigInt(String(value.interval_seconds)) > 0n;
+}
 function isNodeQuota(value: unknown): value is NodeQuotaPolicy {
   return isObject(value) && isNonEmptyString(value.node_id) && isQuota(value.quota_bytes) &&
-    ['sum_in_out', 'max_in_out', 'outbound_only'].includes(String(value.node_usage_mode));
+    ['sum_in_out', 'max_in_out', 'outbound_only'].includes(String(value.node_usage_mode)) && (value.reset_policy === undefined || value.reset_policy === null || isFixedReset(value.reset_policy));
 }
 function isClientTraffic(value: unknown): value is ClientTrafficPolicy {
   return isObject(value) && isNonEmptyString(value.client_id) && isQuota(value.quota_bytes) &&

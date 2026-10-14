@@ -210,3 +210,17 @@ PM 在 Worker 释放资源后独立运行该最小链，审 all affected diff/�
 ## 实际实现、材料与验收
 
 待唯一 Worker 实现与 PM 独立验收；不得预写 PASS/accepted/merge。
+
+## Worker 实际实现与材料（2026-10-14）
+
+实际主链为 `NodeQuotaEditor` 的显式 UTC/秒输入 → 原 PATCH/PolicyService/同库 A repository → 原 SyncNodeQuota/SSH/CLI/IPC → 原 traffic owner 的 A 保存及 scheduled tick → 同一个 Node DB `WithStateTx` → 原非 reset Stats/F01/F05 → 原 snapshot/default poller/raw BLOB → 同库只读 GET/正常详情。新 Controller 前向定义2015追加原三项尾部；旧2010定义及旧迁移前置保持。Node 复用 `node_meta` 的 `traffic.node_a_cycle`，仅保当前/最近 plan、请求 receipt 身份与最近进度；不新增 ticker/config/第二数据库或历史计划缓存。manual 原 epoch/接缝保持，auto 不调用 manual。
+
+必要定向证明覆盖新旧/null wire、相同规范 UTC hash、同计划/关闭恢复、latest due、真实 SQLite counter 先写后 progress 失败同回滚、缺准确 counter 不补零、blocked 仍提交及结果写失败保 pending/同边界新用量、可选段旧缺失/畸形隔离/错 NodeID 拒绝和 lossless/UI 保存失败保输入。原 Controller migration/删除/guard/diff/Client ledger 测试仅按授权改前向清单或明确旧 INSERT 列；原3006精确期望已有3007/3008漂移与本题2015分开记录，不修改旧业务/入账/rollback断言。无业务/fallback/兼容分支删除。
+
+可替换输入入口及命令见 [`tools/node-a-cycle-proof/README.md`](../../../../tools/node-a-cycle-proof/README.md)。完整真实运行原件 `/work/xui/.local/pm10-node-a-auto-cycle-2048/worker/run-09/`：预先 `input.json`/`oracle.json`、冻结 `entry-source/`/hash、实际 `executions.json`（Controller PID/退出码0/UTC请求及退出时间）、正常 UI 图片/读回、原 Push Task/SSH/CLI snapshots、实际 counter、默认原 `persisted-raw.json`、同 key 新 Controller/browser，以及 `result.json`、`release.json`、`release-live-check.json`。本 Worker literal 首边界 `2026-10-14T13:58:19Z`、79秒间隔、A524288/outbound_only、后续quota524487、真实1048576字节耗尽；三独立 Client 的 B disabled/本地 expiry 负控与允许身份恢复均实际执行。此参数仅证明输入，不是产品默认，PM另用自己的冻结 oracle。
+
+run-09已完成中心停机离线due/Core正负控、quota/关闭恢复不重置、同边界新用量/重启保全、manual不动next/auto不动manual epoch、多边界仅最新、真实counter→progress trigger回滚、缺 retained source 仍提交且执行unavailable，恢复原窗口后新实流量持久化且同边界重启保全。default poller保存原raw，四条GET SQL全SELECT、零写零SSH，相关完整状态前后相等；同DB/key新Controller/浏览器真实重开。官方Core26.7.28的私网默认block用正常Draft raw patch明确仅允许受控TCP源地址，无模拟Stats/执行结果。窗口恢复/未采集raw仍按原算法，不称墙钟分桶。
+
+run-01到run-08全部失败原件保留；run-05首段已核但当时Controller停机PID/time未记录，不补造事实。后续run记录真实值。run-06的证明trigger JSON path错误、run-07未采集raw遇原Core重建及run-08浏览器重读等待竞态均保原件；修正仅证明入口/fixture。原Core binding未启动unit不loaded的最小复现与原私网block原因保在同Worker材料root。
+
+本题独立 Node runtime/DB 与Agent私有mount namespace保原资源；run-09退出只停本题Agent/Core、删除本题临时wrapper/unit/inbox/runtime，`/etc/xui`/`/var/lib/xui`五个保全文件前后SHA256一致，live检查已无本题进程/临时路径。VM已报告释放供PM亲验，旧DB/key及共享`.local`保持。总体证明清单与测试日志在 `/work/xui/.local/pm10-node-a-auto-cycle-2048/worker/verification.json`。Worker交付仍不代表PM独立验收、merge或accepted。

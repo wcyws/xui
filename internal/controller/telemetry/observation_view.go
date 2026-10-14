@@ -147,6 +147,18 @@ func projectObservation(o NodeObservation) nodes.SavedObservationView {
 		section := safeSection(confirmation, c.DurationNS, c.Error)
 		result.RuntimeConfirmation = &section
 	}
+	if c := o.NodeACycle; c != nil {
+		var cycle *nodes.ObservedNodeACycle
+		if c.Error == nil {
+			v := c.Value
+			cycle = &nodes.ObservedNodeACycle{NodeID: v.NodeID, PlanID: v.PlanID, NextResetAt: v.NextResetAt, LastResetAt: v.LastResetAt, LastCommittedAt: v.LastCommittedAt, Execution: v.Execution, FailurePhase: v.FailurePhase, ObservedAt: v.ObservedAt}
+			if p := v.ResetPolicy; p != nil {
+				cycle.ResetPolicy = &nodes.ObservedFixedReset{Kind: p.Kind, FirstResetAt: p.FirstResetAt, IntervalSeconds: signed(p.IntervalSeconds)}
+			}
+		}
+		section := safeSection(cycle, c.DurationNS, c.Error)
+		result.NodeACycle = &section
+	}
 	return result
 }
 func projectDirections(raw []traffic.DirectionalTrafficObservation) []nodes.ObservedDirectionalTraffic {

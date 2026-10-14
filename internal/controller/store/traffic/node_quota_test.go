@@ -40,11 +40,14 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 			{Version: 2010, Name: "create_node_quota_policies"},
 			{Version: 2011, Name: "create_client_quota_policies"},
 			{Version: 2012, Name: "create_client_contribution_ledger"},
+			{Version: 2015, Name: "add_node_a_fixed_reset"},
 			{Version: 3006, Name: "create_templates"},
+			{Version: 3007, Name: "create_node_observations"},
+			{Version: 3008, Name: "create_task_logs"},
 		},
-		CurrentVersion: 3006,
+		CurrentVersion: 3008,
 	}) {
-		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want 2010, 2011, 2012 and 3006/current 3006", first)
+		t.Fatalf("RunControllerMigrations() upgrade report = %#v, want 2010, 2011, 2012, 2015, 3006, 3007 and 3008/current 3008", first)
 	}
 	repository := storetraffic.NewRepository(db)
 
@@ -139,7 +142,7 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(second.Applied) != 0 || second.CurrentVersion != 3006 {
+	if len(second.Applied) != 0 || second.CurrentVersion != 3008 {
 		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 3006", second)
 	}
 	repository = storetraffic.NewRepository(reopened)
@@ -190,7 +193,13 @@ func runPreQuotaMigrations(t *testing.T, db *sql.DB) storecore.MigrationReport {
 	definitions = append(definitions, taskmigrations.Definitions()...)
 	definitions = append(definitions, snapshotmigrations.Definitions()...)
 	definitions = append(definitions, draftmigrations.Definitions()...)
-	report, err := storecore.NewMigrator(db, definitions).Migrate(context.Background())
+	old := definitions[:0]
+	for _, d := range definitions {
+		if d.Version <= 2014 {
+			old = append(old, d)
+		}
+	}
+	report, err := storecore.NewMigrator(db, old).Migrate(context.Background())
 	if err != nil {
 		t.Fatalf("pre-quota migrations: %v", err)
 	}

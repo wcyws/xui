@@ -5,6 +5,7 @@ package agent
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -37,6 +38,8 @@ type trafficApplyResult struct {
 // mutations in this Agent. Only run's local window holds a successful receipt;
 // independent Apply requests cannot retrieve or inherit it.
 type trafficRuntime struct {
+	db                *sql.DB
+	nodeCycleCalls    chan nodeCycleCall
 	nodeID            string
 	cfg               AgentConfig
 	input             deploy.MatchedBundleFailureOutcomeInput
@@ -72,7 +75,7 @@ type trafficCycleResult struct {
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
 	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
-		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall)}
+		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall), nodeCycleCalls: make(chan nodeCycleCall)}
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
@@ -113,6 +116,15 @@ func (o *trafficRuntime) run(ctx context.Context) {
 	var window *trafficWindow
 	blocked := false
 	lastUnavailable := ""
+	if o.db != nil && o.cfg.TrafficInterval > 0 {
+		result := o.scheduledTick(ctx, &window, &blocked)
+		if result.err != nil && window != nil {
+			window.confirmable = false
+		}
+		if result.err != nil {
+			slog.Warn("NODE_TRAFFIC_CYCLE", "phase", result.Phase, "error", result.err)
+		}
+	}
 	for {
 		if ctx.Err() != nil {
 			return
@@ -218,14 +230,14 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			stop()
 			cancel()
 			call.result <- confirmationResult{value: value, err: err}
+		case call := <-o.nodeCycleCalls:
+			value, err := o.eligibility.NodeACycleObservation(call.ctx, o.nodeID, time.Now())
+			call.result <- nodeCycleReadResult{value: value, err: err}
 		case <-ticks:
 			if ctx.Err() != nil {
 				return
 			}
-			if blocked {
-				continue
-			}
-			result := o.cycle(ctx, &window, &blocked)
+			result := o.scheduledTick(ctx, &window, &blocked)
 			if result.err != nil && window != nil {
 				window.confirmable = false
 			}

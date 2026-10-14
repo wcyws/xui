@@ -129,6 +129,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 			{Version: 2013, Name: "add_node_applied_revision"},
 			{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
+			{Version: 2015, Name: "add_node_a_fixed_reset"},
 			{Version: 3006, Name: "create_templates"},
 			{Version: 3007, Name: "create_node_observations"},
 			{Version: wantAppliedVersion, Name: wantAppliedName},
@@ -161,6 +162,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 		{Version: 2013, Name: "add_node_applied_revision"},
 		{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
+		{Version: 2015, Name: "add_node_a_fixed_reset"},
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
@@ -235,12 +237,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 17 {
-			t.Fatalf("migration report = %#v, want seventeen applied/current 3008", report)
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 18 {
+			t.Fatalf("migration report = %#v, want eighteen applied/current 3008", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=17") || !strings.Contains(output, "current_version=3008") {
+	if !strings.Contains(output, "applied_count=18") || !strings.Contains(output, "current_version=3008") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -351,6 +353,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: wantContributionLedgerVersion, Name: wantContributionLedgerName},
 		{Version: 2013, Name: "add_node_applied_revision"},
 		{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
+		{Version: 2015, Name: "add_node_a_fixed_reset"},
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
@@ -557,7 +560,7 @@ func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
 	definitions := []storecore.Migration{}
 	for _, d := range [][]storecore.Migration{credentialmigrations.Definitions(), nodemigrations.Definitions(), clientmigrations.Definitions(), taskmigrations.Definitions(), snapshotmigrations.Definitions(), draftmigrations.Definitions(), trafficmigrations.Definitions()} {
 		for _, m := range d {
-			if m.Version < 3000 {
+			if m.Version <= 2014 {
 				definitions = append(definitions, m)
 			}
 		}
@@ -572,7 +575,7 @@ func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
 		t.Fatal(err)
 	}
 	forward, err := app.RunControllerMigrations(ctx, db)
-	if err != nil || len(forward.Applied) != 3 || forward.Applied[0] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) {
+	if err != nil || len(forward.Applied) != 4 || forward.Applied[0] != (storecore.AppliedMigration{Version: 2015, Name: "add_node_a_fixed_reset"}) || forward.Applied[1] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) {
 		t.Fatalf("forward %#v %v", forward, err)
 	}
 	db.Close()

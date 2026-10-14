@@ -10,6 +10,7 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/command"
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/metrics"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
@@ -42,6 +43,7 @@ type NodeObservation struct {
 	RunningConfig       NodeObservationSection[*stateslots.RunningConfigState]
 	Traffic             NodeObservationSection[trafficcontract.TrafficContributionSnapshot]
 	Certificates        NodeObservationSection[[]cert.CertificateSnapshot]
+	NodeACycle          *NodeObservationSection[trafficpolicy.NodeACycleObservation]
 	RuntimeConfirmation *NodeObservationSection[metrics.RuntimeConfirmation]
 }
 
@@ -157,6 +159,19 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 			section = NodeObservationSection[metrics.RuntimeConfirmation]{Error: &code}
 		}
 		observation.RuntimeConfirmation = &section
+	}
+	if _, present := fields["node_a_cycle"]; present {
+		section, sectionErr := decodeObservationSection[trafficpolicy.NodeACycleObservation](fields, "node_a_cycle")
+		if sectionErr == nil && section.Error == nil {
+			var extension map[string]json.RawMessage
+			_ = json.Unmarshal(fields["node_a_cycle"], &extension)
+			section.Value, sectionErr = trafficpolicy.ParseNodeACycleObservation(extension["value"])
+		}
+		if sectionErr != nil {
+			code := "node_a_cycle.invalid"
+			section = NodeObservationSection[trafficpolicy.NodeACycleObservation]{Error: &code}
+		}
+		observation.NodeACycle = &section
 	}
 	return observation, schemaVersion, nil
 }
