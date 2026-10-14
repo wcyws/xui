@@ -7,6 +7,7 @@ import (
 	"time"
 
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
@@ -19,6 +20,7 @@ type NodeSnapshotCollectors struct {
 	RunningConfig       func() (*stateslots.RunningConfigState, error)
 	Traffic             func() (trafficcontract.TrafficContributionSnapshot, error)
 	Certificates        func() ([]cert.CertificateSnapshot, error)
+	NodeACycle          func(context.Context) (trafficpolicy.NodeACycleObservation, error)
 	RuntimeConfirmation func(context.Context) (RuntimeConfirmation, error)
 }
 
@@ -38,6 +40,7 @@ type NodeSnapshot struct {
 	RunningConfig       SnapshotSection[*stateslots.RunningConfigState]
 	Traffic             SnapshotSection[trafficcontract.TrafficContributionSnapshot]
 	Certificates        SnapshotSection[[]cert.CertificateSnapshot]
+	NodeACycle          *SnapshotSection[trafficpolicy.NodeACycleObservation]
 	RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]
 }
 
@@ -70,6 +73,11 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 		startedAt = time.Now()
 		value, err := collectors.RuntimeConfirmation(ctx)
 		snapshot.RuntimeConfirmation = &SnapshotSection[RuntimeConfirmation]{Value: value, Err: err, Duration: time.Since(startedAt)}
+	}
+	if collectors.NodeACycle != nil {
+		startedAt = time.Now()
+		value, err := collectors.NodeACycle(ctx)
+		snapshot.NodeACycle = &SnapshotSection[trafficpolicy.NodeACycleObservation]{Value: value, Err: err, Duration: time.Since(startedAt)}
 	}
 	return snapshot
 }

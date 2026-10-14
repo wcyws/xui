@@ -20,7 +20,8 @@ func (r *Repository) GetNodeQuotaTx(ctx context.Context, tx *sql.Tx, id string) 
 	}
 	var p controllertraffic.NodeQuotaPolicy
 	var mode string
-	err := tx.QueryRowContext(ctx, getNodeQuotaSQL, id).Scan(&p.NodeID, &p.QuotaBytes, &mode)
+	var reset, recent sql.NullString
+	err := tx.QueryRowContext(ctx, getNodeQuotaSQL, id).Scan(&p.NodeID, &p.QuotaBytes, &mode, &reset, &recent)
 	if errors.Is(err, sql.ErrNoRows) {
 		return controllertraffic.NodeQuotaPolicy{}, derrors.NotFound("node quota policy was not found", operationGet).WithWrap(err)
 	}
@@ -28,7 +29,7 @@ func (r *Repository) GetNodeQuotaTx(ctx context.Context, tx *sql.Tx, id string) 
 		return controllertraffic.NodeQuotaPolicy{}, derrors.New(CodeNodeQuotaGetFailed, "node quota policy get failed").WithOp(operationGet).WithWrap(err)
 	}
 	p.Mode = trafficpolicy.NodeUsageMode(mode)
-	return p, nil
+	return decodeResetPolicy(p, reset, recent)
 }
 
 // PutNodeQuotaTx preserves the original exact zero/mode and SQL readback.
@@ -41,9 +42,10 @@ func (r *Repository) PutNodeQuotaTx(ctx context.Context, tx *sql.Tx, p controlle
 	}
 	var got controllertraffic.NodeQuotaPolicy
 	var mode string
-	if err := tx.QueryRowContext(ctx, putNodeQuotaSQL, p.NodeID, p.QuotaBytes, p.Mode).Scan(&got.NodeID, &got.QuotaBytes, &mode); err != nil {
+	var reset, recent sql.NullString
+	if err := tx.QueryRowContext(ctx, putNodeQuotaSQL, p.NodeID, p.QuotaBytes, p.Mode, encodeReset(p.ResetPolicy), encodeReset(p.RecentResetPolicy)).Scan(&got.NodeID, &got.QuotaBytes, &mode, &reset, &recent); err != nil {
 		return controllertraffic.NodeQuotaPolicy{}, derrors.New(CodeNodeQuotaPutFailed, "node quota policy put failed").WithOp(operationPut).WithWrap(err)
 	}
 	got.Mode = trafficpolicy.NodeUsageMode(mode)
-	return got, nil
+	return decodeResetPolicy(got, reset, recent)
 }

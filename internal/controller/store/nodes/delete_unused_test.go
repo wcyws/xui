@@ -44,7 +44,7 @@ func TestRepositoryDeleteUnusedGuardsEachActualTable(t *testing.T) {
 		{"empty disabled binding", `INSERT INTO node_client_bindings VALUES (?, 'client', '[]', 0, 'time', 'time')`},
 		{"unconfirmed trust", `INSERT INTO node_ssh_host_keys VALUES (?, 'ssh-ed25519', X'00FF02', 'fingerprint', 'time', 'time', '127.0.0.1:9', 0, 1)`},
 		{"offline snapshot", `INSERT INTO node_snapshots VALUES (?, 'offline', 'time')`},
-		{"zero A policy", `INSERT INTO node_quota_policies VALUES (?, 0, 'sum_in_out')`},
+		{"zero A policy", `INSERT INTO node_quota_policies (node_id,quota_bytes,mode) VALUES (?, 0, 'sum_in_out')`},
 		{"zero watermark", `INSERT INTO client_contribution_watermarks VALUES (?, 'client', 0, 0, 'source', 'time', 'time')`},
 		{"completed historical task", `INSERT INTO tasks VALUES ('task', 'node.bootstrap', ?, '{}', 'succeeded', 'complete', 100, 'time', 'time')`},
 		{"failed historical task", `INSERT INTO tasks VALUES ('task', 'node.bootstrap', ?, '{}', 'failed', 'failed', 100, 'time', 'time')`},

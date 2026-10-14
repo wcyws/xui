@@ -675,9 +675,10 @@ export interface NodeClientBinding extends AssignClientInput {
 }
 
 export type NodeUsageMode = 'max_in_out' | 'sum_in_out' | 'outbound_only';
-export interface NodeQuotaPolicy { node_id: string; quota_bytes: DraftNumber; node_usage_mode: NodeUsageMode }
+export interface FixedResetPolicy { kind: 'fixed'; first_reset_at: string; interval_seconds: DraftNumber }
+export interface NodeQuotaPolicy { node_id: string; quota_bytes: DraftNumber; node_usage_mode: NodeUsageMode; reset_policy?: FixedResetPolicy | null }
 export interface ClientTrafficPolicy { client_id: string; quota_bytes: DraftNumber; enabled: boolean; expires_at: string | null }
-export interface NodeQuotaPatch { quota_bytes?: DraftNumber; node_usage_mode?: NodeUsageMode }
+export interface NodeQuotaPatch { quota_bytes?: DraftNumber; node_usage_mode?: NodeUsageMode; reset_policy?: FixedResetPolicy | null }
 export interface ClientTrafficPatch { quota_bytes?: DraftNumber; enabled?: boolean; expires_at?: string | null }
 export interface PolicyEnforcement {
   node_id: string; revision_id: string; core_type: string; core_boot_id: string; complete: boolean;
@@ -907,12 +908,18 @@ export interface SavedConfirmation {
  node_id: string; revision_id: string; core_type: string; core_version: string; observed_at: string; confirmed: boolean; reason: string;
  limits: { node_usage_mode: string; node_quota_bytes: string; node_cycle_usage: string; client_eligibilities: { client_id: string; eligible: boolean; reason: string; expires_at: string | null }[]; decisions: { scope: { type: string; id: string }; allowed: boolean; reason: string }[] } | null;
 }
+export interface SavedNodeACycle {
+ node_id: string; reset_policy: { kind: 'fixed'; first_reset_at: string; interval_seconds: string } | null;
+ plan_id: string | null; next_reset_at: string | null; last_reset_at: string | null; last_committed_at: string | null;
+ execution: 'pending' | 'complete' | 'partial' | 'unavailable' | null; failure_phase: string | null; observed_at: string;
+}
 export interface SavedObservation {
  node_id: string; received_at: string; schema_version: string; request_id: string;
  system: SavedSection<SavedSystem>; xray: SavedSection<SavedXray>;
  running_config: SavedSection<SavedRunningConfig | null>; traffic: SavedSection<SavedTraffic>;
  certificates: SavedSection<SavedCertificate[] | null>;
  runtime_confirmation: SavedSection<SavedConfirmation | null> | null;
+ node_a_cycle?: SavedSection<SavedNodeACycle | null> | null;
 }
 export interface SavedNodeDetail { node: NodeSummary; observation: SavedObservation | null; read_at: string }
 

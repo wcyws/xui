@@ -33,7 +33,7 @@ func TestNodeDeleteProductionCompositionAbortGuardAndReopen(t *testing.T) {
 		}
 		return wire
 	}
-	if _, err := db.Exec(`INSERT INTO node_quota_policies VALUES (?, 0, 'sum_in_out')`, ids[1]); err != nil {
+	if _, err := db.Exec(`INSERT INTO node_quota_policies (node_id,quota_bytes,mode) VALUES (?, 0, 'sum_in_out')`, ids[1]); err != nil {
 		t.Fatal(err)
 	}
 	request(ids[1], 409, "CONFLICT")

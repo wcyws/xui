@@ -11,6 +11,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/command"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/metrics"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
@@ -44,6 +45,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	NodeACycle          *snapshotSection[trafficpolicy.NodeACycleObservation]        `json:"node_a_cycle,omitempty"`
 	RuntimeConfirmation *snapshotSection[metrics.RuntimeConfirmation]                `json:"runtime_confirmation,omitempty"`
 	SchemaVersion       string                                                       `json:"schema_version"`
 	System              snapshotSection[metrics.SystemMetrics]                       `json:"system"`
@@ -80,7 +82,17 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			confirmation = &section
 		}
+		var cycle *snapshotSection[trafficpolicy.NodeACycleObservation]
+		if snapshot.NodeACycle != nil {
+			section := wireSnapshotSection(*snapshot.NodeACycle)
+			if snapshot.NodeACycle.Err != nil {
+				code := "node_a_cycle.read_failed"
+				section.Error = &code
+			}
+			cycle = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
+			NodeACycle:          cycle,
 			RuntimeConfirmation: confirmation,
 			SchemaVersion:       SnapshotSchemaVersion,
 			System:              wireSnapshotSection(snapshot.System),

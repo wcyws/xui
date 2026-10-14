@@ -86,8 +86,10 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		CurrentPolicy: eligibility,
 	}, runtime, counterRepo)
 	owner.eligibility = eligibility
+	owner.db = db
 	snapshot := metrics.NewNodeSnapshotService(metrics.NodeSnapshotCollectors{
 		RuntimeConfirmation: owner.CollectRuntimeConfirmation,
+		NodeACycle:          owner.CollectNodeACycle,
 		System:              metrics.CollectSystemMetrics,
 		Xray:                metrics.NewXrayMetricsCollector().CollectXrayMetrics,
 		RunningConfig:       running.CollectRunningConfigSnapshot,

@@ -1,5 +1,10 @@
 # PM16 — Web Application & Operations UI
 
+## 正常 Nodes 显式 A fixed 周期 #2048
+
+NodeQuotaEditor明确开关、首UTC时刻及正整数秒间隔，没有默认开启/时间。计划未编辑时PATCH省略而保原计划，null明确关闭，失败保实际输入和原错误；quota/mode-only不重新起算。同一A行仅当前/最近计划，恢复相同内容保进度，不同计划需未来首边界。PolicyResults分中心保存与本次同步，NodeDetails独立历史周期区分Node已收到、cycle提交和当次施限/observed/received/read时间；关闭保历史但不称仍安排。实现及正常UI、真实VM离线施限、同DB-key正常binary新browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，完整calendar/Client B自动周期仍后继。
+
+
 ## Controller Docker 生产部署 #2032
 
 Integrating PM00-2032 已交可运行 `linux/amd64` Controller Docker 镜像，永久 PM16 Web producer/SPA ownership 保持。固定 Node22/Go1.25 实际两次执行原 `web/build-production.sh`，fresh SPA内嵌到新binary、最终镜像仅Controller和CA；原脚本无需修改。PM独立正常LAN UI/API、容器原SSH外部Node/System/fixedapt、同DB-key新container/browser回读与继续控制、旧Task不重放及key/TLS失败/恢复通过。实际版本、保存加载/运行输入和Linux直接运行见[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md)，独立证明与LAN/publish/public/TLS信任边界见[唯一任务](../PM00/workers/controller-docker-deployment.md)。
@@ -272,7 +277,7 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 ## 显式策略入口 #1811
 
-真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计/自动周期仍缺；Node A读取/reset见#1831，显式Client B reset见#1829；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，完整calendar及B自动周期仍缺；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
 ## Client B 账本与节点贡献读取 #1827
 
@@ -420,7 +425,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 SPA 壳、production REST provider、Dashboard readiness/provenance consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels/显式apt索引刷新/准确三字段内核包安装/已安装内核有效GRUB菜单默认读取与确认设置、明确Node的一次标准重启及有界新boot/SystemInfo、明确upgrade/dist-upgrade/真实包对照与具名kernel提示、单次原shell command确认/原202Task与真实输出退出回看、明确Node的有限BBR-FQ-TFO三键确认/原tuning202Task与运行和自有file输入观察、明确服务/包真实prepare与stop/remove确认/原202Task和独立停止-卸包后事实、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload；#2018详情及#2020 apt/#2022 kernel-install/#2024 kernel-default/#2026 node.reboot/#2035 node.system.upgrade/#2041 node.custom.command/#2044 node.network.tuning/#2046 node.provider.cleanup消费独立持久日志/SSE，不从快照发明logs/phases。
 
-Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面保原列表，并按#2018消费精确Task实时记录和持久日志。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、Node A reset/自动周期、直接历史部署等操作页面继续按现行真实合同完成；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面保原列表，并按#2018消费精确Task实时记录和持久日志。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、完整calendar/Client B自动周期、直接历史部署等操作页面继续按现行真实合同完成；Node A manual/fixed已分别由#1831/#2048接通；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 

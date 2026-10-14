@@ -21,7 +21,7 @@ func NewNodeQuotaSynchronizer(r EligibilityRunner) *NodeQuotaSynchronizer {
 	return &NodeQuotaSynchronizer{r}
 }
 func (s *NodeQuotaSynchronizer) SyncNodeQuota(ctx context.Context, p NodeQuotaPolicy) (NodeQuotaSyncResult, error) {
-	request := policy.NodeQuotaRequest{NodeID: p.NodeID, ReceivedNodeQuota: policy.ReceivedNodeQuota{PolicyID: policy.NodeQuotaContentID(p.QuotaBytes, p.Mode), NodeQuotaBytes: p.QuotaBytes, NodeUsageMode: p.Mode}}
+	request := policy.NodeQuotaRequest{NodeID: p.NodeID, ReceivedNodeQuota: policy.ReceivedNodeQuota{PolicyID: policy.NodeQuotaContentID(p.QuotaBytes, p.Mode, p.ResetPolicy), NodeQuotaBytes: p.QuotaBytes, NodeUsageMode: p.Mode, ResetPolicy: p.ResetPolicy, ResetPolicyPresent: true}}
 	result := NodeQuotaSyncResult{NodeID: p.NodeID, PolicyID: request.PolicyID}
 	stdin, err := json.Marshal(request)
 	if err != nil {

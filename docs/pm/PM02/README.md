@@ -1,5 +1,10 @@
 # PM02 — Node Inventory, Credentials & Repositories
 
+## Node A 固定周期详情与 Clone #2048
+
+正常 NodeDetail 从同库最近完整 raw 安全投影可缺 `node_a_cycle`：已收到计划、历史计划ID、last逻辑边界/实际commit/那次execution及观察时间；关闭时当前plan/next为null，最近进度标历史。成功段核真实NodeID，畸形仅本段不可用，64位间隔/时长沿十进制字符串；GET纯读、不SSH或改账。Clone仍只复制源A quota/mode，清当前及最近reset plan，不给新Node继承周期。行为与正常同DB-key新进程/browser证明见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
+
+
 ## 当前 Node 最近完整观察与正常详情 #2011
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。

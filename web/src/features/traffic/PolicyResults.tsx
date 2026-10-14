@@ -18,6 +18,7 @@ export function PolicyResults({ value }: { value: NodeQuotaSave | ClientTrafficS
   const nodes = 'nodes' in value.sync ? value.sync.nodes : [value.sync];
   return <section aria-label="策略同步结果">
     <p role="status">中心已保存；各节点结果如下。</p>
+    {'node_usage_mode' in value.policy ? <p>中心自动周期：{value.policy.reset_policy ? `fixed · 首 UTC ${value.policy.reset_policy.first_reset_at} · 间隔 ${value.policy.reset_policy.interval_seconds} 秒` : '关闭'}；本次 Node 已保存回执只证明收到，不证明未来清零或施限。</p> : null}
     {value.sync_error ? <p role="alert">策略同步未全部完成：{value.sync_error.code}</p> : null}
     {'failure_phase' in value.sync && value.sync.failure_phase ? <p>同步失败阶段：{value.sync.failure_phase}</p> : null}
     {nodes.length === 0 ? <p>{value.sync_error ? '目标节点未确认，执行未知。' : '中心已保存，暂无绑定节点，未执行'}</p> : <ul>{nodes.map((node) => <NodeResult key={node.node_id} result={node} />)}</ul>}

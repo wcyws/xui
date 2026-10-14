@@ -19,11 +19,12 @@ type PolicyService interface {
 	SetClientPolicy(context.Context, string, domain.ClientPolicyPatch) (domain.ClientPolicySaveResult, error)
 }
 type policyInput struct {
-	QuotaBytes *int64                `json:"quota_bytes"`
-	Mode       *policy.NodeUsageMode `json:"node_usage_mode"`
-	Enabled    *bool                 `json:"enabled"`
-	ExpiresAt  *time.Time            `json:"expires_at"`
-	fields     map[string]json.RawMessage
+	QuotaBytes  *int64                   `json:"quota_bytes"`
+	Mode        *policy.NodeUsageMode    `json:"node_usage_mode"`
+	Enabled     *bool                    `json:"enabled"`
+	ResetPolicy *policy.FixedResetPolicy `json:"reset_policy"`
+	ExpiresAt   *time.Time               `json:"expires_at"`
+	fields      map[string]json.RawMessage
 }
 
 func (p *policyInput) UnmarshalJSON(raw []byte) error {
@@ -31,15 +32,17 @@ func (p *policyInput) UnmarshalJSON(raw []byte) error {
 	if err := json.Unmarshal(raw, (*plain)(p)); err != nil {
 		return err
 	}
-	return json.Unmarshal(raw, &p.fields)
+	var err error
+	p.fields, err = policy.StrictObject(raw, "quota_bytes", "node_usage_mode", "reset_policy", "enabled", "expires_at")
+	return err
 }
 func (p policyInput) validate(node bool) error {
 	if len(p.fields) == 0 {
 		return derrors.Invalid("empty policy patch", "traffic.policy")
 	}
 	for key, v := range p.fields {
-		allowed := key == "quota_bytes" || node && key == "node_usage_mode" || !node && (key == "enabled" || key == "expires_at")
-		if !allowed || string(v) == "null" && key != "expires_at" {
+		allowed := key == "quota_bytes" || node && (key == "node_usage_mode" || key == "reset_policy") || !node && (key == "enabled" || key == "expires_at")
+		if !allowed || string(v) == "null" && key != "expires_at" && key != "reset_policy" {
 			return derrors.Invalid("invalid policy field", "traffic.policy")
 		}
 	}
@@ -81,7 +84,7 @@ func NewPolicyHandler(s PolicyService, node bool) http.Handler {
 			return
 		}
 		if node {
-			out, err := s.SetNodePolicy(r.Context(), id, domain.NodeQuotaPatch{QuotaBytes: input.QuotaBytes, Mode: input.Mode})
+			out, err := s.SetNodePolicy(r.Context(), id, domain.NodeQuotaPatch{QuotaBytes: input.QuotaBytes, Mode: input.Mode, ResetPolicy: input.ResetPolicy, ResetPolicyPresent: input.fields["reset_policy"] != nil})
 			if !out.Saved && err != nil {
 				writeError(err)
 				return

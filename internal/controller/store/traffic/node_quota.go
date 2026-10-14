@@ -4,6 +4,7 @@ package traffic
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -24,14 +25,16 @@ const (
 
 const (
 	putNodeQuotaSQL = `
-INSERT INTO node_quota_policies (node_id, quota_bytes, mode)
-VALUES (?, ?, ?)
+INSERT INTO node_quota_policies (node_id, quota_bytes, mode,reset_policy,recent_reset_policy)
+VALUES (?, ?, ?, ?, ?)
 ON CONFLICT(node_id) DO UPDATE SET
     quota_bytes = excluded.quota_bytes,
-    mode = excluded.mode
-RETURNING node_id, quota_bytes, mode`
+    mode = excluded.mode,
+ reset_policy=excluded.reset_policy,
+ recent_reset_policy=excluded.recent_reset_policy
+RETURNING node_id, quota_bytes, mode,reset_policy,recent_reset_policy`
 	getNodeQuotaSQL = `
-SELECT node_id, quota_bytes, mode
+SELECT node_id, quota_bytes, mode,reset_policy,recent_reset_policy
 FROM node_quota_policies
 WHERE node_id = ?`
 )
@@ -68,13 +71,15 @@ func (r *Repository) PutNodeQuota(ctx context.Context, policy controllertraffic.
 	}
 
 	var (
-		got      controllertraffic.NodeQuotaPolicy
-		modeText string
+		got                 controllertraffic.NodeQuotaPolicy
+		modeText            string
+		resetRaw, recentRaw sql.NullString
 	)
-	if err := r.db.QueryRowContext(ctx, putNodeQuotaSQL, policy.NodeID, policy.QuotaBytes, policy.Mode).Scan(
+	if err := r.db.QueryRowContext(ctx, putNodeQuotaSQL, policy.NodeID, policy.QuotaBytes, policy.Mode, encodeReset(policy.ResetPolicy), encodeReset(policy.RecentResetPolicy)).Scan(
 		&got.NodeID,
 		&got.QuotaBytes,
 		&modeText,
+		&resetRaw, &recentRaw,
 	); err != nil {
 		return controllertraffic.NodeQuotaPolicy{}, derrors.New(CodeNodeQuotaPutFailed, "node quota policy put failed").
 			WithOp(operationPut).
@@ -82,7 +87,7 @@ func (r *Repository) PutNodeQuota(ctx context.Context, policy controllertraffic.
 			WithWrap(err)
 	}
 	got.Mode = trafficpolicy.NodeUsageMode(modeText)
-	return got, nil
+	return decodeResetPolicy(got, resetRaw, recentRaw)
 }
 
 // GetNodeQuota reads one explicit Node policy. It does not create or default a
@@ -105,13 +110,15 @@ func (r *Repository) GetNodeQuota(ctx context.Context, nodeID string) (controlle
 	}
 
 	var (
-		got      controllertraffic.NodeQuotaPolicy
-		modeText string
+		got                 controllertraffic.NodeQuotaPolicy
+		modeText            string
+		resetRaw, recentRaw sql.NullString
 	)
 	if err := r.db.QueryRowContext(ctx, getNodeQuotaSQL, nodeID).Scan(
 		&got.NodeID,
 		&got.QuotaBytes,
 		&modeText,
+		&resetRaw, &recentRaw,
 	); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return controllertraffic.NodeQuotaPolicy{}, derrors.NotFound("node quota policy was not found", operationGet, "phase", "lookup", "node_id", nodeID).WithWrap(err)
@@ -122,5 +129,26 @@ func (r *Repository) GetNodeQuota(ctx context.Context, nodeID string) (controlle
 			WithWrap(err)
 	}
 	got.Mode = trafficpolicy.NodeUsageMode(modeText)
-	return got, nil
+	return decodeResetPolicy(got, resetRaw, recentRaw)
+}
+
+func encodeReset(p *trafficpolicy.FixedResetPolicy) any {
+	if p == nil {
+		return nil
+	}
+	raw, _ := json.Marshal(p)
+	return string(raw)
+}
+func decodeResetPolicy(p controllertraffic.NodeQuotaPolicy, reset, recent sql.NullString) (controllertraffic.NodeQuotaPolicy, error) {
+	if reset.Valid {
+		if err := json.Unmarshal([]byte(reset.String), &p.ResetPolicy); err != nil {
+			return controllertraffic.NodeQuotaPolicy{}, err
+		}
+	}
+	if recent.Valid {
+		if err := json.Unmarshal([]byte(recent.String), &p.RecentResetPolicy); err != nil {
+			return controllertraffic.NodeQuotaPolicy{}, err
+		}
+	}
+	return p, nil
 }

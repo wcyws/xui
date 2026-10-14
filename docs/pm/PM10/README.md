@@ -1,5 +1,13 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 Node A 显式固定周期 #2048
+
+Integrating `PM10-2048` 已实现并独立亲验正常 Nodes 显式首 UTC 时刻/固定秒间隔、原独立 A 同步、同 Node owner 离线自动清 cycle/施限及原完整观察的产品闭环。计划关闭保最近进度、相同计划复用、错过边界只处理最新一次；准确 cycle 与进度同短事务，原 manual/raw/B/窗口可信性保持。中心保存、Node 收到、清零提交及当次执行分别呈现，未采集增量仍按原算法进入当前周期。
+
+PM 用派工前预选的新 Node/身份/A/149秒输入和全新 DB/key，亲跑正常 UI、原 SSH/CLI/IPC、用户 VM 与官方 Core：耗尽后离线跨界的允许/拒绝控、同边界新量、关闭恢复/重启/manual、真实 counter 先写后的进度失败回滚、遗漏边界与已提交 unavailable 均有原件。原 default raw、GET 零写零 SSH、同库新进程/browser通过；另用正常无观察 overlay binary 重读，全部表/schema/raw保持。行为、入口及必要失败/环境限制见 [唯一任务与 PM 验收](workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
+
+唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / [PR #2049](https://github.com/wcyws/xui/pull/2049)，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，完整日历周期与 Client B 自动周期仍后继。精确 Git/Worker 自然终态及收口取原 Issue/消息箱。
+
 ## 当前 Client B 持久观察视图 #2016
 
 [#2016](workers/client-observation.md) 由 integrating `PM10-2016` 接通并完成 PM 独立产品亲验，唯一 [产品 PR #2017](https://github.com/wcyws/xui/pull/2017) 同时交付实现、授权 current/catalog 与调用双方合同，永久 ownership 保持。正常 Clients 的实际 Client 下，独立 bodyless `/observation` 只读中心当前 B 与每个当前 Binding（含 disabled）节点最近持久观察中的精确 Client B；中心判定/读取、原 Node 观察、原 Controller 接收与本次 detail 读取时间分列，已知值比较为相同/不同，缺源为未知。历史比较不能确认当前在线、同步或执行，原 `/traffic` 历史解绑账本与 null/零保持。

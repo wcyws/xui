@@ -80,6 +80,7 @@ CREATE TABLE client_traffic_usage (
 // composition root. It owns no database lifecycle.
 func Definitions() []storecore.Migration {
 	return []storecore.Migration{
+
 		{
 			Version: NodeQuotaPoliciesMigrationVersion,
 			Name:    NodeQuotaPoliciesMigrationName,
@@ -107,5 +108,12 @@ func Definitions() []storecore.Migration {
 				return err
 			},
 		},
+		{Version: 2015, Name: "add_node_a_fixed_reset", Up: func(tx *sql.Tx) error {
+			if _, err := tx.Exec(`ALTER TABLE node_quota_policies ADD COLUMN reset_policy TEXT`); err != nil {
+				return err
+			}
+			_, err := tx.Exec(`ALTER TABLE node_quota_policies ADD COLUMN recent_reset_policy TEXT`)
+			return err
+		}},
 	}
 }

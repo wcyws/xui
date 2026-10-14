@@ -31,5 +31,8 @@ func observationTargetMatches(target string, o NodeObservation) error {
 	if c := o.RuntimeConfirmation; c != nil && c.Error == nil && c.Value.NodeID != "" && c.Value.NodeID != target {
 		return fmt.Errorf("complete observation runtime confirmation target mismatch")
 	}
+	if c := o.NodeACycle; c != nil && c.Error == nil && c.Value.NodeID != target {
+		return fmt.Errorf("complete observation Node A cycle target mismatch")
+	}
 	return nil
 }

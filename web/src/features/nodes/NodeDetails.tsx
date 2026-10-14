@@ -8,7 +8,7 @@ function scalar(value: unknown): string {
   if (typeof value === 'boolean') return value ? 'true' : 'false';
   return String(value);
 }
-const unit = (key: string) => /bytes|total$|usage$/.test(key) ? ' B' : key === 'seconds' ? ' s' : key === 'usage_percent' ? ' %' : key === 'sample_interval_ms' ? ' ms' : '';
+const unit = (key: string) => /bytes|total$|usage$/.test(key) ? ' B' : key === 'seconds' || key === 'interval_seconds' ? ' s' : key === 'usage_percent' ? ' %' : key === 'sample_interval_ms' ? ' ms' : '';
 // This table receives only the fixed public DTO, never the original material.
 function Fields({ value, prefix = '' }: { value: unknown; prefix?: string }) {
   if (value === null || value === undefined) return <p>未取得</p>;
@@ -60,6 +60,7 @@ export function NodeDetails({ node, selectable, onClose }: { node: NodeSummary; 
       <Section name="running_config（持久运行行，无采样时钟）" section={observation.running_config} />
       <Section name="traffic" section={observation.traffic}><Traffic value={observation.traffic.value} /></Section>
       <Section name="certificates" section={observation.certificates} />
+      {!observation.node_a_cycle ? <p>Node A 自动周期：缺少独立观察，收到与提交未知。</p> : <Section name="Node A 自动周期（历史观察）" section={observation.node_a_cycle}>{observation.node_a_cycle.error !== null || !observation.node_a_cycle.value ? <p>本段不可消费；其他观察保持。</p> : <><p>Node 收到计划：{observation.node_a_cycle.value.reset_policy ? 'fixed' : '关闭或未设置'} · Node 观察时间：{observation.node_a_cycle.value.observed_at}</p><Fields value={observation.node_a_cycle.value.reset_policy} /><p>关联最近 plan：{scalar(observation.node_a_cycle.value.plan_id)} · {observation.node_a_cycle.value.reset_policy ? '下一安排边界：' + scalar(observation.node_a_cycle.value.next_reset_at) : '关闭；保留进度仅作历史'}</p><p>cycle 已提交逻辑边界：{scalar(observation.node_a_cycle.value.last_reset_at)} · 实际提交：{scalar(observation.node_a_cycle.value.last_committed_at)}</p><p>该次施限：{scalar(observation.node_a_cycle.value.execution)} · 失败阶段：{scalar(observation.node_a_cycle.value.failure_phase)}</p></>}</Section>}
       {observation.runtime_confirmation === null ? <p>runtime_confirmation：缺少独立运行确认</p> : <Section name="runtime_confirmation（采集当时确认）" section={observation.runtime_confirmation} />}
     </> : null}</> : null}
   </section>;

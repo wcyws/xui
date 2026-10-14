@@ -153,6 +153,23 @@ type ObservedConfirmation struct {
 	Limits      *ObservedLimits `json:"limits"`
 }
 
+type ObservedFixedReset struct {
+	Kind            string    `json:"kind"`
+	FirstResetAt    time.Time `json:"first_reset_at"`
+	IntervalSeconds string    `json:"interval_seconds"`
+}
+type ObservedNodeACycle struct {
+	NodeID          string              `json:"node_id"`
+	ResetPolicy     *ObservedFixedReset `json:"reset_policy"`
+	PlanID          *string             `json:"plan_id"`
+	NextResetAt     *time.Time          `json:"next_reset_at"`
+	LastResetAt     *time.Time          `json:"last_reset_at"`
+	LastCommittedAt *time.Time          `json:"last_committed_at"`
+	Execution       *string             `json:"execution"`
+	FailurePhase    *string             `json:"failure_phase"`
+	ObservedAt      time.Time           `json:"observed_at"`
+}
+
 // SavedObservationView is an explicit allowlist, independent of internal raw
 // material, current readiness and currently applied configuration.
 type SavedObservationView struct {
@@ -165,6 +182,7 @@ type SavedObservationView struct {
 	RunningConfig       ObservationSection[*ObservedRunningConfig] `json:"running_config"`
 	Traffic             ObservationSection[ObservedTraffic]        `json:"traffic"`
 	Certificates        ObservationSection[[]ObservedCertificate]  `json:"certificates"`
+	NodeACycle          *ObservationSection[*ObservedNodeACycle]   `json:"node_a_cycle"`
 	RuntimeConfirmation *ObservationSection[*ObservedConfirmation] `json:"runtime_confirmation"`
 }
 type DetailNode struct {

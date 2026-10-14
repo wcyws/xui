@@ -27,6 +27,8 @@ func CloneNodePolicy(ctx context.Context, tx *sql.Tx, repository CloneNodePolicy
 		return nil, err
 	}
 	p.NodeID = targetID
+	p.ResetPolicy = nil
+	p.RecentResetPolicy = nil
 	p, err = repository.PutNodeQuotaTx(ctx, tx, p)
 	if err != nil {
 		return nil, err
