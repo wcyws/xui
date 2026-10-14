@@ -191,7 +191,7 @@ try:
  save('F11-history-late-order.json',{'before':history_before,'after':late_mark,'history_before_due':True,'late_after_due_survives_same_boundary':True,'late_usage':late_usage,'numbers':{'history':[f['historical_uplink'],f['historical_downlink']],'late':[f['late_uplink'],f['late_downlink']]}})
  after=snapshot('after-first-cycle');node_db('node-after-first-cycle');browser('read')
  save('first-chain.json',{'normal_Start_authority':True,'normal_F11_default_poll':True,'official_Core_new_connection_before_denied_after':True,'disabled_denied':True,'empty_null':True,'orphan_not_candidate':True,'same_cycle_mixed_Node_receipts':True})
- subprocess.run([str(repo/'tools/role-mailbox/role-mailbox'),'report','--role','WORKER-PM10-2050','--kind','checkpoint','--phase','normal-chain','--summary','Maple71 normal embeddedSPA/HTTP→真实Core耗尽拒绝→Start中央周期→原F12同次在线complete/离线transport_failed→新连接恢复及disabled仍拒绝已成立；继续失败/重启/纯读证明。','--evidence',str(root/'first-chain.json')],check=True,stdout=open(root/'checkpoint.stdout','w'))
+ print('FIRST_REAL_INTEGRATION_CHECKPOINT '+str(root/'first-chain.json'),flush=True)
  # Explicit UI close, quota-only and same recently closed content preserve progress.
  held=view(f['client_id'],'before-close');browser('close');closed=view(f['client_id'],'closed-cycle');assert closed['plan_id'] is None and closed['recent_plan_id']==held['plan_id'] and closed['last_reset_at']==held['last_reset_at']
  browser('quota');quota_view=view(f['client_id'],'quota-only-closed');assert quota_view=={**closed,'read_at':quota_view['read_at']}
