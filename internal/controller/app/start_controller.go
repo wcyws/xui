@@ -103,6 +103,12 @@ func StartController(ctx context.Context, controller *Controller) error {
 		defer func() { cancel(); controller.dispatcher.Shutdown() }()
 	}
 
+	if controller.clientCycles != nil {
+		done := make(chan struct{})
+		go func() { defer close(done); controller.clientCycles.Run(childCtx) }()
+		defer func() { cancel(); <-done }()
+	}
+
 	if isNilLike(controller.NodePollingScheduler) {
 		logNodePollingUnavailable(errNodePollingUnavailable)
 	} else if cause := controller.NodePollingScheduler.ScheduleNodePolling(childCtx); cause != nil {

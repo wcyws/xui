@@ -1,6 +1,6 @@
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
-import type { ClientObservation } from './types';
+import type { ClientObservation, ClientCycle } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -880,6 +880,18 @@ class RestApiClient implements ApiClient {
       ? ok(task) : err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.');
   }
 
+  async getClientCycle(clientId: string): Promise<Result<ClientCycle>> {
+    let response: Response;
+    try { response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/traffic/cycle`, {method: 'GET', cache: 'no-store'}); }
+    catch { return err('network','unreachable','Client B cycle is unavailable'); }
+    let body: unknown;
+    try { body = parse(await response.text()); } catch { return err('fetch','invalid_response','Client B cycle response is invalid'); }
+    const backendError = parseBackendError(body);
+    if (backendError) return {ok: false, error: backendError};
+    return response.status === 200 && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) && isClientCycle(body.data,clientId)
+      ? ok(body.data) : err('fetch','invalid_response','Client B cycle response is invalid');
+  }
+
   async getClientObservation(clientId: string): Promise<Result<ClientObservation>> {
     let response: Response;
     try { response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/observation`, { method: 'GET', cache: 'no-store' }); }
@@ -996,7 +1008,7 @@ function isNodeQuota(value: unknown): value is NodeQuotaPolicy {
 }
 function isClientTraffic(value: unknown): value is ClientTrafficPolicy {
   return isObject(value) && isNonEmptyString(value.client_id) && isQuota(value.quota_bytes) &&
-    typeof value.enabled === 'boolean' && (value.expires_at === null || isTimestamp(value.expires_at));
+    typeof value.enabled === 'boolean' && (value.expires_at === null || isTimestamp(value.expires_at)) && (value.reset_policy === null || isClientFixedReset(value.reset_policy));
 }
 function isPolicyEnforcement(value: unknown): boolean {
   return value === null || isObject(value) && ['node_id', 'revision_id', 'core_type', 'core_boot_id'].every((k) => typeof value[k] === 'string') &&
@@ -1238,4 +1250,37 @@ function isClientObservation(value: unknown, id: string): value is ClientObserva
     } else if (n.unknown_reason !== null || n.observed_at === null || n.received_at === null) return false;
     return (n.value === null || center.value === null) ? n.comparison === 'unknown' : n.comparison !== 'unknown';
   });
+}
+
+function isClientFixedReset(v: unknown): boolean {
+ return isObject(v) && Object.keys(v).length === 3 && v.kind === 'fixed' && isTimestamp(v.first_reset_at) && /(?:Z|\+00:00)$/.test(v.first_reset_at) && isQuota(v.interval_seconds) && BigInt(String(v.interval_seconds)) > 0n;
+}
+function isClientCycle(v: unknown, id: string): v is ClientCycle {
+ const time = (t: unknown) => isTimestamp(t) && t.endsWith('Z');
+ const nullableTime = (t: unknown) => t === null || time(t);
+ const plan = (p: unknown) => typeof p === 'string' && /^[a-f0-9]{64}$/.test(p);
+ const exact = (o: unknown, fields: string[]) => isObject(o) && Object.keys(o).length === fields.length && fields.every(k => Object.hasOwn(o,k));
+ if (!exact(v,['client_id','reset_policy','plan_id','recent_plan_id','next_reset_at','last_reset_at','last_committed_at','last_cycle','last_failure','read_at']) || !isObject(v) || v.client_id !== id || !time(v.read_at) ||
+   !(v.reset_policy === null || isClientFixedReset(v.reset_policy)) || !(v.plan_id === null || plan(v.plan_id)) || !(v.recent_plan_id === null || plan(v.recent_plan_id)) ||
+   !['next_reset_at','last_reset_at','last_committed_at'].every(k => nullableTime(v[k])) ||
+   (v.reset_policy === null ? v.plan_id !== null || v.next_reset_at !== null : v.plan_id === null || v.plan_id !== v.recent_plan_id || v.next_reset_at === null) ||
+   ((v.last_reset_at === null) !== (v.last_committed_at === null))) return false;
+ const c=v.last_cycle;
+ if (c !== null) {
+  if (!exact(c,['client_id','plan_id','reset_at','committed_at','usage_present','sync','sync_recorded_at','sync_error']) || !isObject(c) || c.client_id !== id || !plan(c.plan_id) || !time(c.reset_at) || !time(c.committed_at) || typeof c.usage_present !== 'boolean' || !nullableTime(c.sync_recorded_at)) return false;
+  if (c.sync === null) { if (c.sync_recorded_at !== null || c.sync_error !== null) return false; }
+  else {
+   const s=c.sync;
+   if (!isObject(s) || s.client_id !== id || typeof s.policy_id !== 'string' || s.failure_phase !== undefined && !['eligibility','bindings','synchronize'].includes(String(s.failure_phase)) || !Array.isArray(s.nodes) || c.sync_recorded_at === null ||
+    !s.nodes.every(n => isPolicyNode(n) && isObject(n) && (n.received === null || isObject(n.received) && n.received.client_id === id && n.received.policy_id === s.policy_id &&
+     [n.received.enforcement, isObject(n.received.recovery) ? n.received.recovery.enforcement : null].every(e => e === null || isObject(e) && e.node_id === n.node_id && e.core_type === 'xray' && isNonEmptyString(e.revision_id)) &&
+     ['','owner','save','source','unavailable','collection','pairing','evaluate','enforcement','recovery'].includes(String(n.received.failure_phase)) &&
+     (n.received.recovery === null || isObject(n.received.recovery) && ['','input','source','evaluate','install','enforcement'].includes(String(n.received.recovery.failure_phase)))))) return false;
+   if (!(c.sync_error === null || exact(c.sync_error,['code','message']) && isObject(c.sync_error) && c.sync_error.code === 'traffic.client_cycle_sync_failed' && c.sync_error.message === 'client cycle synchronization failed')) return false;
+  }
+ }
+ const f=v.last_failure;
+ if (f !== null && (!exact(f,['client_id','plan_id','reset_at','attempted_at','reset_committed','phase','code']) || !isObject(f) || f.client_id !== id || !plan(f.plan_id) || !time(f.reset_at) || !time(f.attempted_at) || !(f.reset_committed === null || typeof f.reset_committed === 'boolean') ||
+  !['reset','sync','receipt'].includes(String(f.phase)) || f.code !== `traffic.client_cycle_${f.phase === 'reset' ? 'reset' : f.phase}_failed`)) return false;
+ return true;
 }

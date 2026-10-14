@@ -80,7 +80,7 @@ func TestDiffHTTPRealFrozenSQLitePureReadAndReopen(t *testing.T) {
 	}
 	for _, query := range []string{
 		`INSERT INTO node_quota_policies (node_id,quota_bytes,mode) VALUES ('diff-node',12345,'sum_in_out')`,
-		`INSERT INTO client_quota_policies VALUES ('diff-client',23456,1,NULL)`,
+		`INSERT INTO client_quota_policies (client_id,quota_bytes,enabled,expires_at) VALUES ('diff-client',23456,1,NULL)`,
 		`INSERT INTO client_traffic_usage VALUES ('diff-client',500,600,50,60,'2026-10-04T00:00:00Z')`,
 		`INSERT INTO tasks VALUES ('fixture-task','opaque','diff-node','{}','succeeded','done',100,'2026-10-04T00:00:00Z','2026-10-04T00:00:00Z')`,
 	} {

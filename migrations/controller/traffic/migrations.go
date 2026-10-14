@@ -115,5 +115,25 @@ func Definitions() []storecore.Migration {
 			_, err := tx.Exec(`ALTER TABLE node_quota_policies ADD COLUMN recent_reset_policy TEXT`)
 			return err
 		}},
+		{Version: 2016, Name: "add_client_b_fixed_cycle", Up: func(tx *sql.Tx) error {
+			for _, statement := range []string{
+				`ALTER TABLE client_quota_policies ADD COLUMN reset_policy TEXT`,
+				`ALTER TABLE client_quota_policies ADD COLUMN recent_reset_policy TEXT`,
+				`CREATE TABLE client_cycle_state (
+                    client_id TEXT NOT NULL PRIMARY KEY,
+                    progress_plan_id TEXT NOT NULL,
+                    next_reset_at TEXT NOT NULL,
+                    last_reset_at TEXT,
+                    last_committed_at TEXT,
+                    last_cycle TEXT,
+                    last_failure TEXT
+                )`,
+			} {
+				if _, err := tx.Exec(statement); err != nil {
+					return err
+				}
+			}
+			return nil
+		}},
 	}
 }

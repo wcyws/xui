@@ -2,6 +2,7 @@ package traffic
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	policy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
@@ -34,10 +35,13 @@ type PolicyService struct {
 	clients    PolicyClientReader
 	nodeSync   PolicyNodeSynchronizer
 	clientSync PolicyClientSynchronizer
+	tx         ClientCycleTransactor
+	clientTx   ClientCycleIdentityReader
+	policyTx   ClientPolicyTransactionRepository
 }
 
 func NewPolicyService(r PolicyRepository, n PolicyNodeReader, c PolicyClientReader, a PolicyNodeSynchronizer, b PolicyClientSynchronizer) *PolicyService {
-	return &PolicyService{r, n, c, a, b}
+	return &PolicyService{repository: r, nodes: n, clients: c, nodeSync: a, clientSync: b}
 }
 
 type NodeQuotaPatch struct {
@@ -47,10 +51,12 @@ type NodeQuotaPatch struct {
 	ResetPolicyPresent bool
 }
 type ClientPolicyPatch struct {
-	QuotaBytes    *int64
-	Enabled       *bool
-	ExpiresAt     *time.Time
-	ExpiryPresent bool
+	QuotaBytes         *int64
+	Enabled            *bool
+	ExpiresAt          *time.Time
+	ExpiryPresent      bool
+	ResetPolicy        *policy.FixedResetPolicy
+	ResetPolicyPresent bool
 }
 type NodePolicyView struct {
 	NodeID      string                   `json:"node_id"`
@@ -59,10 +65,11 @@ type NodePolicyView struct {
 	ResetPolicy *policy.FixedResetPolicy `json:"reset_policy"`
 }
 type ClientPolicyView struct {
-	ClientID   string     `json:"client_id"`
-	QuotaBytes int64      `json:"quota_bytes"`
-	Enabled    bool       `json:"enabled"`
-	ExpiresAt  *time.Time `json:"expires_at"`
+	ClientID    string                   `json:"client_id"`
+	QuotaBytes  int64                    `json:"quota_bytes"`
+	Enabled     bool                     `json:"enabled"`
+	ExpiresAt   *time.Time               `json:"expires_at"`
+	ResetPolicy *policy.FixedResetPolicy `json:"reset_policy"`
 }
 type PolicySyncError struct {
 	Code    string `json:"code"`
@@ -85,7 +92,7 @@ func nodePolicyView(p NodeQuotaPolicy) NodePolicyView {
 	return NodePolicyView{NodeID: p.NodeID, QuotaBytes: p.QuotaBytes, Mode: p.Mode, ResetPolicy: p.ResetPolicy}
 }
 func clientPolicyView(p GlobalClientPolicy) ClientPolicyView {
-	return ClientPolicyView{p.ClientID, p.QuotaBytes, p.Enabled, p.ExpiresAt}
+	return ClientPolicyView{p.ClientID, p.QuotaBytes, p.Enabled, p.ExpiresAt, p.ResetPolicy}
 }
 func syncFailure() *PolicySyncError {
 	return &PolicySyncError{"traffic.policy_sync_failed", "policy synchronization failed"}
@@ -158,36 +165,63 @@ func (s *PolicyService) SetNodePolicy(ctx context.Context, id string, patch Node
 }
 func (s *PolicyService) SetClientPolicy(ctx context.Context, id string, patch ClientPolicyPatch) (ClientPolicySaveResult, error) {
 	var out ClientPolicySaveResult
-	if patch.QuotaBytes == nil && patch.Enabled == nil && !patch.ExpiryPresent {
+	if patch.QuotaBytes == nil && patch.Enabled == nil && !patch.ExpiryPresent && !patch.ResetPolicyPresent {
 		return out, derrors.Invalid("empty policy patch", "SetClientPolicy")
 	}
-	if _, err := s.clients.Get(ctx, id); err != nil {
-		return out, err
+	if s.tx == nil || s.clientTx == nil || s.policyTx == nil {
+		return out, derrors.Unavailable("client policy transaction provider unavailable", "SetClientPolicy")
 	}
-	p, err := s.repository.GetClientPolicy(ctx, id)
-	if err != nil {
-		if !errors.Is(err, derrors.ErrNotFound) {
-			return out, err
+	var p GlobalClientPolicy
+	err := s.tx.WithTx(ctx, func(tx *sql.Tx) error {
+		if err := s.policyTx.LockClientPolicyTx(ctx, tx, id); err != nil {
+			return err
 		}
-		if patch.QuotaBytes == nil || patch.Enabled == nil {
-			return out, derrors.Invalid("quota_bytes and enabled required for new policy", "SetClientPolicy")
+		if _, err := s.clientTx.GetTx(ctx, tx, id); err != nil {
+			return err
 		}
-		p.ClientID = id
-	}
-	if patch.QuotaBytes != nil {
-		p.QuotaBytes = *patch.QuotaBytes
-	}
-	if patch.Enabled != nil {
-		p.Enabled = *patch.Enabled
-	}
-	if patch.ExpiryPresent {
-		p.ExpiresAt = patch.ExpiresAt
-	}
-	if p.ExpiresAt != nil {
-		utc := p.ExpiresAt.UTC()
-		p.ExpiresAt = &utc
-	}
-	p, err = s.repository.PutClientPolicy(ctx, p)
+		var err error
+		p, err = s.policyTx.GetClientPolicyTx(ctx, tx, id)
+		if err != nil {
+			if !errors.Is(err, derrors.ErrNotFound) {
+				return err
+			}
+			if patch.QuotaBytes == nil || patch.Enabled == nil {
+				return derrors.Invalid("quota_bytes and enabled required for new policy", "SetClientPolicy")
+			}
+			p.ClientID = id
+		}
+		if patch.QuotaBytes != nil {
+			p.QuotaBytes = *patch.QuotaBytes
+		}
+		if patch.Enabled != nil {
+			p.Enabled = *patch.Enabled
+		}
+		if patch.ExpiryPresent {
+			p.ExpiresAt = patch.ExpiresAt
+		}
+		if p.ExpiresAt != nil {
+			utc := p.ExpiresAt.UTC()
+			p.ExpiresAt = &utc
+		}
+		if patch.ResetPolicyPresent {
+			if patch.ResetPolicy != nil {
+				if err := patch.ResetPolicy.Validate(); err != nil {
+					return derrors.Invalid("invalid reset policy", "SetClientPolicy").WithWrap(err)
+				}
+				if !policy.SameResetPolicy(patch.ResetPolicy, p.RecentResetPolicy) && !patch.ResetPolicy.FirstResetAt.After(time.Now()) {
+					return derrors.Invalid("new reset plan must start in the future", "SetClientPolicy")
+				}
+				normalized := *patch.ResetPolicy
+				normalized.FirstResetAt = normalized.FirstResetAt.UTC()
+				p.ResetPolicy = &normalized
+				p.RecentResetPolicy = &normalized
+			} else {
+				p.ResetPolicy = nil
+			}
+		}
+		p, err = s.policyTx.PutClientPolicyTx(ctx, tx, p)
+		return err
+	})
 	if err != nil {
 		return out, err
 	}
@@ -198,4 +232,19 @@ func (s *PolicyService) SetClientPolicy(ctx context.Context, id string, patch Cl
 		out.SyncError = syncFailure()
 	}
 	return out, err
+}
+
+// NewTransactionalPolicyService binds explicit providers from the caller DB.
+// The original constructor remains available for pure policy consumers.
+func NewTransactionalPolicyService(r ClientPolicyTransactionRepository, n PolicyNodeReader, c ClientCycleIdentityReader, a PolicyNodeSynchronizer, b PolicyClientSynchronizer, tx ClientCycleTransactor) *PolicyService {
+	s := NewPolicyService(r, n, c, a, b)
+	s.tx, s.clientTx, s.policyTx = tx, c, r
+	return s
+}
+
+type ClientPolicyTransactionRepository interface {
+	PolicyRepository
+	LockClientPolicyTx(context.Context, *sql.Tx, string) error
+	GetClientPolicyTx(context.Context, *sql.Tx, string) (GlobalClientPolicy, error)
+	PutClientPolicyTx(context.Context, *sql.Tx, GlobalClientPolicy) (GlobalClientPolicy, error)
 }

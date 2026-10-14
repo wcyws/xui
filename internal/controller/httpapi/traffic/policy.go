@@ -41,7 +41,7 @@ func (p policyInput) validate(node bool) error {
 		return derrors.Invalid("empty policy patch", "traffic.policy")
 	}
 	for key, v := range p.fields {
-		allowed := key == "quota_bytes" || node && (key == "node_usage_mode" || key == "reset_policy") || !node && (key == "enabled" || key == "expires_at")
+		allowed := key == "quota_bytes" || key == "reset_policy" || node && (key == "node_usage_mode" || key == "reset_policy") || !node && (key == "enabled" || key == "expires_at")
 		if !allowed || string(v) == "null" && key != "expires_at" && key != "reset_policy" {
 			return derrors.Invalid("invalid policy field", "traffic.policy")
 		}
@@ -93,7 +93,7 @@ func NewPolicyHandler(s PolicyService, node bool) http.Handler {
 			return
 		}
 		_, present := input.fields["expires_at"]
-		out, err := s.SetClientPolicy(r.Context(), id, domain.ClientPolicyPatch{QuotaBytes: input.QuotaBytes, Enabled: input.Enabled, ExpiresAt: input.ExpiresAt, ExpiryPresent: present})
+		out, err := s.SetClientPolicy(r.Context(), id, domain.ClientPolicyPatch{QuotaBytes: input.QuotaBytes, Enabled: input.Enabled, ExpiresAt: input.ExpiresAt, ExpiryPresent: present, ResetPolicy: input.ResetPolicy, ResetPolicyPresent: input.fields["reset_policy"] != nil})
 		if !out.Saved && err != nil {
 			writeError(err)
 			return

@@ -80,6 +80,10 @@ reference_projects/<owner>__<repository>/
 
 Integrating PM10 实读并核固定源：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/job/periodic_traffic_reset_job.go`、`internal/web/service/traffic_writer.go` 及 web 注册/model 的相关段；Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Services/TrafficResetService.php` 核心事务、`app/Models/User.php` 到期判定、`app/Console/Kernel.php` 调度。采用显式设置、一个串行 writer、cycle 与持久 last/next 同事务及事务后分别记录执行；不采用 central cron、套餐/expiry anchor、系统默认、月历规则、manual 挪 next、inbound/client 重置范围、日志/cache/hook 或额外恢复/放行。本题沿原 Node owner/DB，自行定义已授权 fixed 的原 anchor+秒间隔、最新到期一次处理，Reference 不替用户设置时间。具体行为/原件/hash 与尚未实现/亲验的阶段取 [唯一合同](../pm/PM10/workers/node-a-auto-cycle.md)。
 
+### Client B 显式 fixed 的定向来源 #2050
+
+Integrating PM10 实读同固定 Xboard TrafficResetService、User、Kernel 及补充 ResetTraffic 命令，采用独立 central dispatch、同 DB cycle/last-next 短事务和 per-client 失败继续；due 必须在取得写权后重读，不照抄事务外预筛为防重复。拒绝套餐/banned/expired 过滤、expiry/default/calendar anchor、manual 挪 next、cache/hooks/force-fix。同固定 3x-ui traffic_writer/periodic_reset_job 采用真实 Start/Stop 排空和网络事务外分工，不引入 global queue/Postgres fallback、不重路由 F11/manual/setter、不联清其他 scope 或自动 re-enable。B 只复用 A 的 pure fixed 时间/内容 provider，Node A 生产保持；源/hash/实际读段与取舍取 [唯一 B 合同](../pm/PM10/workers/client-b-auto-cycle.md#必读-provider-与-reference-采用)。
+
 ## 什么时候拉源码
 
 先实际读适用源码；可以在线读取固定版本，也可以使用已核对的本地副本，不强制为每次读取 clone。需要本地定位或验证时再拉取，例如：

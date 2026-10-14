@@ -142,7 +142,7 @@ Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wc
 - [PM10 #2016](../PM10/workers/client-observation.md)已接通并经PM独立生产亲验最近持久观察的新只读 consumer：当前 Binding（含disabled）节点的原 C03-F04 安全详情，仅取精确 Client 的可用确认 `client_eligibilities` 三字段、原 observed_at/received_at 与本次 read_at，和中心当前 B 比较历史值。缺观察/可用确认/Client 未知，真实存储/完整解析失败保原错误；不从 decisions/traffic/running 行推 B，不改本域 parser/poller/完整 writer/F11-F12，不建立第二账本或当前执行保证。正常嵌入SPA/同key重开、真读取失败恢复、16表纯读及原positive raw来源/hash的PM亲验原件与限制取该任务。
 - 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
 - 本次 Push 丢回执复用一次真实 SSH snapshot/parser；原 running_config 持久行和日常 StoreNodeSnapshot traffic 入账不推进 applied。#1823 独立运行确认须来自本人整体成功 Apply 的有效连续 owner 窗口，完整证明当前 revision 与已执行限制才由 PM07 推进 applied；重启/恢复、失效或限制未执行仍 unknown，不扫描历史或重放。完整门槛与证明见 [当前任务](workers/runtime-confirmation.md)，[#1789 原债](../PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)保留历史。
-- PM10是全局B账本与去重归并唯一owner；PM09不建立第二份可裁决额度账本。中心离线后的旧快照不能显示成实时全局额度或节点已执行的新限制。
+- PM10是全局B账本与去重归并唯一owner；PM09不建立第二份可裁决额度账本。中心离线后的旧快照不能显示成实时全局额度或节点已执行的新限制。 [#2050 B fixed](../PM10/workers/client-b-auto-cycle.md)由 PM10/PM00 正常 root 独立中央检查 current Client/plan；不由本域 NodeList/poll/SSH 成功驱动。原 F11/manual/due 沿同 DB 成功写提交顺序，晚到 delta 入当前 cycle，原 F11→F12→独立 raw 保持；普通 F12 不修改旧自动周期结果。
 - Dashboard消费真实 read model；provider缺失返回unavailable，单节点离线可报告可信not_ready，不阻塞Controller或其他节点服务。
 
 ## 当前状态
@@ -234,7 +234,7 @@ httpapi/dashboard.NewSummaryHandler(reader)
 - 返回 nil 只表示真实 node source/poll dependency 完成同步初始化/注册、后台工作开始并随 context 取消停止；不表示已有 Snapshot、节点 online、telemetry fresh 或 Dashboard ready。
 - 缺失或 typed-nil scheduler、同步初始化失败均不阻塞 Controller HTTP/API/SPA；PM00 diagnostics 保留原始 cause。HTTP lifecycle/cancel/wait/resource close 仍由 PM00 管理，不新增 handle。
 - C22-F02 仍需形成真实单节点 offline/not_ready 观察并继续其他节点；provider-wide 故障若导致持久 read model 不可信或过期，读侧按实际数据返回 unavailable。scheduler 初始化结果不能代替独立 reader 的可信性判断。
-- 已交可调用 scheduler 的默认 30 秒周期不同于 reader 的 90 秒 freshness。本节不新增 retry/backoff 或冻结额外恢复策略，也不宣称 full polling 已实现。
+- 已交可调用 scheduler 的默认 30 秒周期不同于 reader 的 90 秒 freshness。本节不新增 retry/backoff 或冻结额外恢复策略，也不宣称 full polling 已实现。 #2050 的 1 秒中央 B loop 为独立消费者，不新增 C22→reset 调用；本域原 cadence/provider 及最近观察历史本义保持。
 
 #### PM09-READINESS-SOURCE
 
