@@ -6,6 +6,8 @@ Integrating `PM10-2050` 正在按 [唯一合同 v1](workers/client-b-auto-cycle.
 
 计划absent保留/null关闭、相同当前/最近恢复保进度，保存/manual不移动自动周期；候选只为当前真实Client，不依赖Node/Binding/SSH或B启用到期。F11/manual/due按成功写提交顺序，迟报入当前cycle；已提交与这次F12/未知收据分开。原Node A/manual/F11-F12、history/raw和保全保持，full calendar/当前全局执行保证不并入。亲验预选不同Heron literal/173秒、新DB/key及oracle已在派工前保存；具体版本、精确55路径与最低证明见本合同。
 
+合同 freeze `ab860a1857a989058ab91455efa320209fc0763a`，唯一 [PR #2051](https://github.com/wcyws/xui/pull/2051)。唯一 `WORKER-PM10-2050` 从该提交 detached 启动于项目内 `worker-pm10-client-b-auto-cycle-2050` 工作树；PM已核真实持久 thread/非空首turn、实际Sol/high never/full和独立列表，Worker本人startup/status确认实际取得同一提交与合同hash。当前启动证据与精确生命周期留 #2050/消息箱，本段不代替产品接受。
+
 ## 当前 Node A 显式固定周期 #2048
 
 Integrating `PM10-2048` 已实现并独立亲验正常 Nodes 显式首 UTC 时刻/固定秒间隔、原独立 A 同步、同 Node owner 离线自动清 cycle/施限及原完整观察的产品闭环。计划关闭保最近进度、相同计划复用、错过边界只处理最新一次；准确 cycle 与进度同短事务，原 manual/raw/B/窗口可信性保持。中心保存、Node 收到、清零提交及当次执行分别呈现，未采集增量仍按原算法进入当前周期。
