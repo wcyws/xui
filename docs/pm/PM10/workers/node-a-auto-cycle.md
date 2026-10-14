@@ -1,6 +1,6 @@
 # Node A 显式固定周期与离线自动重置 #2048
 
-版本：v1，2026-10-14。当前是已冻结待实现合同，不是产品已交证明。
+版本：v2，2026-10-14。行为沿原 v1；按实查补六个现有测试接缝，授权取 version3。当前实现/证明仍在唯一 Worker，尚未 PM 独立验收，不是产品已交证明。
 
 ## 可验收结果与执行身份
 
@@ -79,7 +79,7 @@ catalog 仅 C23-F01、N08-F04、N01-F01、N01-F03、N06-F11、N02-F08、N10-F06�
 
 ## 实际写入子集与文档责任
 
-原授权 `/work/xui/.local/supervisor-auto-cycle-20261014/allowlist.json` version2，SHA256 `f6d8275e0eb1ca8f5cf1bab54b1ffe7912c42ef6f6d1e61b342a890b30dbcf92`；assignment SHA256 `e859188a38dd62152b42f6e2c83ca015c70f5ebb34e3b3759a5aaccf382bd1ca`。补项 [实际发布](https://github.com/wcyws/xui/issues/2048#issuecomment-6166573598) 仅 Controller 既有迁移测试；共享 `.local` 文件不等于 Git 自动同步。下列 64 个精确路径为本次冻结子集，允许按真实需要更少写；需其它路径先反证给 PM，不自行扩目录。PM 可在原 68 上限内明确修订本合同后定向传版。
+原授权 `/work/xui/.local/supervisor-auto-cycle-20261014/allowlist.json` version3，SHA256 `a92d6231764b33cfb40fb034f01c2c83ba37ad6abc8e55dc37c4d3b9dc473632`；assignment SHA256 `8a2b3ae8163b4c961d710b6578e8dd9009fe0dab0494effbebb9df3fdaf00e77`。前次 Controller 迁移测试补项与本次六个现有测试 [实际发布](https://github.com/wcyws/xui/issues/2048#issuecomment-6169783181) 保持原产品/永久 owner。共享 `.local` 文件不等于 Git 自动同步；本次合同精确提交由 PM 发给原 Worker fetch/read/integrate 并回执。下列 70 个精确路径为本次冻结子集，允许按真实需要更少写；需其它路径先反证给 PM，不自行扩目录。PM 可在原 74 上限内明确修订本合同后定向传版。
 
 Worker 仅写下列产品/证明及本文件的实际实现/材料与证据段，PM 在收到提交后单写其余 current/catalog，阶段内无共享 tracked 双 writer。
 
@@ -114,6 +114,12 @@ web/src/features/traffic/PolicyResults.tsx
 web/src/features/nodes/NodeDetails.tsx
 internal/controller/store/traffic/node_quota_test.go
 internal/controller/app/migrations_test.go
+internal/controller/app/node_delete_integration_test.go
+internal/controller/store/nodes/delete_unused_test.go
+internal/controller/httpapi/clients/delete_test.go
+internal/controller/httpapi/drafts/diff_integration_test.go
+internal/controller/store/traffic/client_policy_test.go
+internal/controller/store/traffic/contributions_test.go
 internal/node/metrics/node_snapshot_test.go
 internal/node/ipc/telemetry/snapshot_handler_test.go
 internal/contracts/trafficpolicy/node_cycle_test.go
@@ -155,7 +161,7 @@ docs/catalog/active_call_edges.csv
 docs/catalog/API_COMMANDS.md
 ```
 
-现 Controller migration composition 的精确清单/计数随前向定义同步；保“原14到2014”夹具真边界及旧 row/schema/冲突/无敏感日志断言，不跳过失败或改旧2010。新/旧 wire、核心 state/transaction/owner 和新独立段用必要定向证明；HTTP/domain 可由真实 production 集成覆盖，不逐层写重复测试。
+现 Controller migration composition 的精确清单/计数随前向定义同步；保“原14到2014”夹具真边界及旧 row/schema/冲突/无敏感日志断言，不跳过失败或改旧2010。新2015追加在原三项 Definitions 后，保原 `[0]`/`[:2]` 旧夹具意义。此次六个补项：前四仅将原无列 Node A INSERT 明确为 `(node_id,quota_bytes,mode)`，保删除/Guard/Diff原业务与断言；后两个 traffic 测试仅修原2014前置后的升级/reopen精确期望和消息，纳入2015及现3007/3008，原入账/rollback/key/行列断言保持。共享已授权 helper 明确保原11步到2014；基线已有精确3006期望漂移单独记录，不归因本题。新/旧 wire、核心 state/transaction/owner 和新独立段用必要定向证明；HTTP/domain 可由真实 production 集成覆盖，不逐层写重复测试。
 
 ## Reference 实读与采用
 
