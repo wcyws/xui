@@ -1,0 +1,183 @@
+package traffic_test
+
+import (
+	"context"
+	"errors"
+	contract "github.com/wcyws/xui/internal/contracts/traffic"
+	policy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	sc "github.com/wcyws/xui/internal/controller/store/clients"
+	"github.com/wcyws/xui/internal/controller/store/core"
+	st "github.com/wcyws/xui/internal/controller/store/traffic"
+	d "github.com/wcyws/xui/internal/controller/traffic"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+)
+
+type cycleSync struct {
+	fail   bool
+	calls  int
+	before func()
+}
+
+func (s *cycleSync) SyncClientEligibility(_ context.Context, id string) (d.ClientEligibilitySyncResult, error) {
+	s.calls++
+	if s.before != nil {
+		s.before()
+	}
+	r := d.ClientEligibilitySyncResult{ClientID: id, PolicyID: policy.EligibilityContentID(policy.ClientEligibility{ClientID: id, Eligible: true}), Nodes: []d.PerNodeEnforcementResult{}}
+	if s.fail {
+		return r, errors.New("original-sync-cause")
+	}
+	return r, nil
+}
+func TestClientCyclesRealTransactionAndPolicyMerge(t *testing.T) {
+	ctx := context.Background()
+	db := openClientEligibilityDB(t)
+	tx := core.NewTransactor(db)
+	cr := sc.NewRepository(db, tx)
+	pr := st.NewRepository(db)
+	ledger := st.NewContributionRepository(db)
+	sync := &cycleSync{}
+	setter := d.NewTransactionalPolicyService(pr, nil, cr, nil, sync, tx)
+	service := d.NewClientCycleService(tx, cr, pr, sync)
+	for _, id := range []string{"cycle-main", "cycle-empty", "cycle-failure", "cycle-orphan"} {
+		seedClientNodeTestClient(t, db, id)
+	}
+	quota := int64(100)
+	enabled := true
+	anchor := time.Now().UTC().Add(180 * time.Millisecond)
+	plan := &policy.FixedResetPolicy{Kind: "fixed", FirstResetAt: anchor, IntervalSeconds: 61}
+	for _, id := range []string{"cycle-main", "cycle-empty", "cycle-failure", "cycle-orphan"} {
+		if _, err := setter.SetClientPolicy(ctx, id, d.ClientPolicyPatch{QuotaBytes: &quota, Enabled: &enabled, ResetPolicyPresent: true, ResetPolicy: plan}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := db.Exec(`DELETE FROM clients WHERE id='cycle-orphan'`); err != nil {
+		t.Fatal(err)
+	}
+	sourceTime := time.Date(2020, 2, 3, 4, 5, 6, 123456789, time.UTC)
+	snapshot := contract.TrafficContributionSnapshot{NodeID: "historical-node", Source: "persisted_node_counters", Clients: []contract.DirectionalTrafficObservation{{ScopeID: "cycle-main", UplinkTotal: 19, DownlinkTotal: 29, UpdatedAt: sourceTime}, {ScopeID: "cycle-failure", UplinkTotal: 11, DownlinkTotal: 13, UpdatedAt: sourceTime}}}
+	if _, err := ledger.IngestClientContributions(ctx, snapshot); err != nil {
+		t.Fatal(err)
+	}
+	before, err := ledger.GetClientLedger(ctx, "cycle-main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(`CREATE TRIGGER cycle_real_abort BEFORE UPDATE ON client_cycle_state WHEN NEW.client_id='cycle-failure' AND NEW.last_reset_at IS NOT OLD.last_reset_at BEGIN SELECT CASE WHEN (SELECT cycle_uplink FROM client_traffic_usage WHERE client_id=NEW.client_id)=0 THEN RAISE(ABORT,'after-cycle-update') ELSE RAISE(ABORT,'cycle-not-updated') END; END`); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(time.Until(anchor) + 5*time.Millisecond)
+	sync.before = func() {
+		v, e := pr.GetClientCycle(ctx, "cycle-empty")
+		if e != nil || v.LastCycle == nil {
+			t.Fatalf("F12 ran before all central commits: %+v %v", v, e)
+		}
+	}
+	err = service.CheckClientCycles(ctx)
+	if err == nil || !containsError(err, "after-cycle-update") {
+		t.Fatal("lost SQLite cause", err)
+	}
+	sync.before = nil
+	main, err := pr.GetClientCycle(ctx, "cycle-main")
+	if err != nil || main.LastCycle == nil || !main.LastCycle.UsagePresent || main.LastCycle.SyncRecordedAt == nil {
+		t.Fatal(main, err)
+	}
+	after, err := ledger.GetClientLedger(ctx, "cycle-main")
+	if err != nil || after.Usage.CycleUplink != 0 || after.Usage.LifetimeUplink != before.Usage.LifetimeUplink || after.Usage.ReceivedAt != before.Usage.ReceivedAt || !reflect.DeepEqual(after.Watermarks, before.Watermarks) {
+		t.Fatal("reset changed provenance/history", after, err)
+	}
+	empty, err := pr.GetClientCycle(ctx, "cycle-empty")
+	emptyLedger, e := ledger.GetClientLedger(ctx, "cycle-empty")
+	if err != nil || e != nil || empty.LastCycle.UsagePresent || emptyLedger.Usage != nil {
+		t.Fatal("null usage fabricated", empty, emptyLedger, err, e)
+	}
+	failed, err := pr.GetClientCycle(ctx, "cycle-failure")
+	failedLedger, e := ledger.GetClientLedger(ctx, "cycle-failure")
+	if err != nil || e != nil || failed.LastResetAt != nil || failed.LastCycle != nil || failed.LastFailure == nil || failed.LastFailure.ResetCommitted == nil || *failed.LastFailure.ResetCommitted || failedLedger.Usage.CycleUplink != 11 {
+		t.Fatal("rollback not complete", failed, failedLedger, err, e)
+	}
+	var orphanLast any
+	if err := db.QueryRow(`SELECT last_reset_at FROM client_cycle_state WHERE client_id='cycle-orphan'`).Scan(&orphanLast); err != nil || orphanLast != nil {
+		t.Fatal("orphan reset", orphanLast, err)
+	}
+	if _, err := db.Exec(`DROP TRIGGER cycle_real_abort`); err != nil {
+		t.Fatal(err)
+	}
+	snapshot.Clients = snapshot.Clients[:1]
+	snapshot.Clients[0].UplinkTotal += 13
+	snapshot.Clients[0].DownlinkTotal += 17
+	if _, err := ledger.IngestClientContributions(ctx, snapshot); err != nil {
+		t.Fatal(err)
+	}
+	if err := service.CheckClientCycles(ctx); err != nil {
+		t.Fatal(err)
+	}
+	newer, err := ledger.GetClientLedger(ctx, "cycle-main")
+	if err != nil || newer.Usage.CycleUplink != 13 || newer.Usage.CycleDownlink != 17 {
+		t.Fatal("same boundary cleared late delta", newer, err)
+	}
+	// Close/resume and quota-only saves use current transaction state, preserving progress.
+	if _, err := setter.SetClientPolicy(ctx, "cycle-main", d.ClientPolicyPatch{ResetPolicyPresent: true}); err != nil {
+		t.Fatal(err)
+	}
+	closed, err := pr.GetClientCycle(ctx, "cycle-main")
+	if err != nil || closed.PlanID != nil || closed.NextResetAt != nil || closed.LastResetAt == nil {
+		t.Fatal(closed, err)
+	}
+	quota = 200
+	if _, err := setter.SetClientPolicy(ctx, "cycle-main", d.ClientPolicyPatch{QuotaBytes: &quota}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := setter.SetClientPolicy(ctx, "cycle-main", d.ClientPolicyPatch{ResetPolicyPresent: true, ResetPolicy: plan}); err != nil {
+		t.Fatal(err)
+	}
+	resumed, err := pr.GetClientCycle(ctx, "cycle-main")
+	if err != nil || !resumed.LastResetAt.Equal(*main.LastResetAt) || !resumed.NextResetAt.Equal(*main.NextResetAt) {
+		t.Fatal("save moved progress", resumed, err)
+	}
+	if _, err := ledger.ResetClientCycle(ctx, "cycle-main"); err != nil {
+		t.Fatal(err)
+	}
+	manual, err := pr.GetClientCycle(ctx, "cycle-main")
+	if err != nil || !manual.NextResetAt.Equal(*resumed.NextResetAt) {
+		t.Fatal("manual moved plan", manual, err)
+	}
+	// Receipt failure after real commit remains unknown, without a replay.
+	if _, err := db.Exec(`CREATE TRIGGER cycle_receipt_abort BEFORE UPDATE ON client_cycle_state WHEN NEW.client_id='cycle-empty' AND NEW.last_cycle IS NOT OLD.last_cycle AND json_extract(NEW.last_cycle,'$.sync_recorded_at') IS NOT NULL BEGIN SELECT RAISE(ABORT,'receipt-write-cause'); END`); err != nil {
+		t.Fatal(err)
+	}
+	// New distinct future plan, introduced through normal setter rather than seeded progress.
+	newPlan := *plan
+	newPlan.FirstResetAt = time.Now().UTC().Add(80 * time.Millisecond)
+	if _, err := setter.SetClientPolicy(ctx, "cycle-empty", d.ClientPolicyPatch{ResetPolicyPresent: true, ResetPolicy: &newPlan}); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(time.Until(newPlan.FirstResetAt) + 5*time.Millisecond)
+	err = service.CheckClientCycles(ctx)
+	if err == nil || !containsError(err, "receipt-write-cause") {
+		t.Fatal(err)
+	}
+	unknown, err := pr.GetClientCycle(ctx, "cycle-empty")
+	if err != nil || unknown.LastCycle == nil || unknown.LastCycle.Sync != nil || unknown.LastCycle.SyncRecordedAt != nil || unknown.LastFailure.Phase != "receipt" || !*unknown.LastFailure.ResetCommitted {
+		t.Fatal(unknown, err)
+	}
+	calls := sync.calls
+	if err := service.CheckClientCycles(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if calls != sync.calls {
+		t.Fatal("replayed unknown F12")
+	}
+	// Original ordinary F12 success never edits automatic receipt/failure.
+	sync.SyncClientEligibility(ctx, "cycle-empty")
+	again, err := pr.GetClientCycle(ctx, "cycle-empty")
+	if err != nil || !reflect.DeepEqual(unknown.LastCycle, again.LastCycle) || !reflect.DeepEqual(unknown.LastFailure, again.LastFailure) {
+		t.Fatal("ordinary sync rewrote cycle", again, err)
+	}
+}
+func containsError(err error, text string) bool {
+	return err != nil && strings.Contains(err.Error(), text)
+}

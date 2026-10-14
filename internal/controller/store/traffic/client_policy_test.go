@@ -46,6 +46,7 @@ func TestRepositoryClientPolicyRoundTripReplaceAndReopen(t *testing.T) {
 			{Version: 2011, Name: "create_client_quota_policies"},
 			{Version: 2012, Name: "create_client_contribution_ledger"},
 			{Version: 2015, Name: "add_node_a_fixed_reset"},
+			{Version: 2016, Name: "add_client_b_fixed_cycle"},
 			{Version: 3006, Name: "create_templates"},
 			{Version: 3007, Name: "create_node_observations"},
 			{Version: 3008, Name: "create_task_logs"},

@@ -77,7 +77,11 @@ try {
   assert.doesNotMatch(text(), /中心已保存/);
   assert.equal(calls.filter(([path, options]) => options.method === 'PATCH' && path.includes('/clients/')).length, 1);
   assert.ok(calls.every(([path]) => !path.includes('/push')));
-  console.log('PolicyEntryPage component test: PASS');
+  const {testClientCycleREST}=await vite.ssrLoadModule('/src/api/client-cycle.test.ts');
+  await testClientCycleREST(assert);
+  const {testClientCyclePanel}=await vite.ssrLoadModule('/src/features/traffic/ClientCyclePanel.test.tsx');
+  await testClientCyclePanel(assert);
+  console.log('PolicyEntryPage / ClientCycle REST and component tests: PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

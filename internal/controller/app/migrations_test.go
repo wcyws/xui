@@ -130,6 +130,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: 2013, Name: "add_node_applied_revision"},
 			{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
 			{Version: 2015, Name: "add_node_a_fixed_reset"},
+			{Version: 2016, Name: "add_client_b_fixed_cycle"},
 			{Version: 3006, Name: "create_templates"},
 			{Version: 3007, Name: "create_node_observations"},
 			{Version: wantAppliedVersion, Name: wantAppliedName},
@@ -138,7 +139,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_observations", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_observations", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
 		t.Fatalf("first tables = %#v, want controller tables including node_drafts and node_revisions", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
@@ -163,6 +164,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: 2013, Name: "add_node_applied_revision"},
 		{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
 		{Version: 2015, Name: "add_node_a_fixed_reset"},
+		{Version: 2016, Name: "add_client_b_fixed_cycle"},
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
@@ -237,12 +239,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 18 {
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 19 {
 			t.Fatalf("migration report = %#v, want eighteen applied/current 3008", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=18") || !strings.Contains(output, "current_version=3008") {
+	if !strings.Contains(output, "applied_count=19") || !strings.Contains(output, "current_version=3008") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -354,6 +356,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: 2013, Name: "add_node_applied_revision"},
 		{Version: 2014, Name: "add_node_ssh_trust_endpoint"},
 		{Version: 2015, Name: "add_node_a_fixed_reset"},
+		{Version: 2016, Name: "add_client_b_fixed_cycle"},
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
@@ -575,7 +578,7 @@ func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
 		t.Fatal(err)
 	}
 	forward, err := app.RunControllerMigrations(ctx, db)
-	if err != nil || len(forward.Applied) != 4 || forward.Applied[0] != (storecore.AppliedMigration{Version: 2015, Name: "add_node_a_fixed_reset"}) || forward.Applied[1] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) {
+	if err != nil || len(forward.Applied) != 5 || forward.Applied[0] != (storecore.AppliedMigration{Version: 2015, Name: "add_node_a_fixed_reset"}) || forward.Applied[2] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) {
 		t.Fatalf("forward %#v %v", forward, err)
 	}
 	db.Close()

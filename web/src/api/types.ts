@@ -677,9 +677,9 @@ export interface NodeClientBinding extends AssignClientInput {
 export type NodeUsageMode = 'max_in_out' | 'sum_in_out' | 'outbound_only';
 export interface FixedResetPolicy { kind: 'fixed'; first_reset_at: string; interval_seconds: DraftNumber }
 export interface NodeQuotaPolicy { node_id: string; quota_bytes: DraftNumber; node_usage_mode: NodeUsageMode; reset_policy?: FixedResetPolicy | null }
-export interface ClientTrafficPolicy { client_id: string; quota_bytes: DraftNumber; enabled: boolean; expires_at: string | null }
+export interface ClientTrafficPolicy { client_id: string; quota_bytes: DraftNumber; enabled: boolean; expires_at: string | null; reset_policy?: FixedResetPolicy | null }
 export interface NodeQuotaPatch { quota_bytes?: DraftNumber; node_usage_mode?: NodeUsageMode; reset_policy?: FixedResetPolicy | null }
-export interface ClientTrafficPatch { quota_bytes?: DraftNumber; enabled?: boolean; expires_at?: string | null }
+export interface ClientTrafficPatch { quota_bytes?: DraftNumber; enabled?: boolean; expires_at?: string | null; reset_policy?: FixedResetPolicy | null }
 export interface PolicyEnforcement {
   node_id: string; revision_id: string; core_type: string; core_boot_id: string; complete: boolean;
   core_rebuilt: boolean; config_replaced: boolean;
@@ -996,4 +996,14 @@ export interface TuningPayload {
   };
   stages: Array<{ name: 'observe_before' | 'apply_runtime' | 'observe_after' | 'write_persistence' | 'read_persistence'; exit_code: number | null }>;
   error_code?: string;
+}
+
+export interface ClientCycle {
+ client_id: string; reset_policy: FixedResetPolicy | null; plan_id: string | null; recent_plan_id: string | null;
+ next_reset_at: string | null; last_reset_at: string | null; last_committed_at: string | null;
+ last_cycle: { client_id: string; plan_id: string; reset_at: string; committed_at: string; usage_present: boolean;
+   sync: ClientTrafficSave['sync'] | null; sync_recorded_at: string | null; sync_error: {code: string; message: string} | null } | null;
+ last_failure: { client_id: string; plan_id: string; reset_at: string; attempted_at: string; reset_committed: boolean | null;
+   phase: 'reset' | 'sync' | 'receipt'; code: string } | null;
+ read_at: string;
 }

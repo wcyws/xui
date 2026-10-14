@@ -87,6 +87,7 @@ type Controller struct {
 	deployment                   *domaindeployment.Service
 	bootstrap                    *domainbootstrap.Service
 	clientReset                  *domaintraffic.ClientResetService
+	clientCycles                 *domaintraffic.ClientCycleService
 	nodeReset                    *domaintraffic.NodeResetService
 	customCommand                *domainsystemops.CustomCommandService
 	networkTuning                *domainsystemops.NetworkTuningService
@@ -160,9 +161,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		}
 		return observation.Traffic.Value, nil
 	})
-	policyService := domaintraffic.NewPolicyService(trafficRepository, nodeRepository, clientRepository,
+	clientCycles := domaintraffic.NewClientCycleService(transactor, clientRepository, trafficRepository, eligibilitySync)
+	policyService := domaintraffic.NewTransactionalPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
-		eligibilitySync)
+		eligibilitySync, transactor)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
 	providerCleanup := domainsystemops.NewProviderCleanupService(nodeRepository, connectionManager, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
@@ -225,6 +227,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientTrafficReader:     domaintraffic.NewClientTrafficReader(clientRepository, ledger),
 		ClientObservationReader: domaintraffic.NewClientObservationReader(domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), nodeDetail),
 		ClientTrafficResetter:   clientReset,
+		ClientCycleReader:       clientCycles,
 		ClientListReader:        domainclients.NewClientListReader(clientRepository),
 		ClientReader:            domainclients.NewClientReader(clientRepository),
 		ClientCreator:           domainclients.NewClientCreator(clientRepository),
@@ -270,6 +273,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		deployment:                   pushService,
 		bootstrap:                    bootstrapService,
 		clientReset:                  clientReset,
+		clientCycles:                 clientCycles,
 		nodeReset:                    nodeReset,
 		customCommand:                customCommand,
 		networkTuning:                networkTuning,
