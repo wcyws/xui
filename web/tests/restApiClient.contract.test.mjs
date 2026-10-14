@@ -98,6 +98,52 @@ try {
     assert.equal(Object.hasOwn(calls[0][1], 'body'), false);
   };
 
+  // Cleanup prepare is a separate, cancellable GET; only the final exact
+  // selection and snapshot can become the original queued Task response.
+  {
+    const target = 'node/exact one';
+    const signal = new AbortController().signal;
+    const selection = { services: ['fixture@one.service'], packages: [{ name: 'fixture-main', architecture: 'all' }] };
+    const installed = { ...selection.packages[0], version: '3.1.0', status: 'installed' };
+    const plan = { node_id: target, selection, status: 'ready', reasons: [], snapshot: 'a'.repeat(64),
+      before: { observed_at: timestamp, source: 'systemctl/dpkg-query', complete: true, packages: [installed], services: [
+        { id: selection.services[0], load_state: 'loaded', active_state: 'active', sub_state: 'running', main_pid: 123,
+          result: 'success', unit_file_state: 'enabled', fragment_path: '/lib/systemd/system/fixture@one.service', unit_file_exists: true, provided_by: installed, stop_targets: [] },
+      ] }, apt_actions: [{ action: 'remove', name: installed.name, architecture: installed.architecture, version: installed.version }] };
+    setFetch({ ok: true, request_id: 'cleanup-prepare', data: plan });
+    assert.deepEqual(await restApiClient.prepareProviderCleanup(target, selection, signal), { ok: true, value: plan });
+    assert.deepEqual(calls, [['/api/v1/nodes/node%2Fexact%20one/system/services/remove?service=fixture%40one.service&package=fixture-main%3Aall', { method: 'GET', signal }]]);
+    for (const invalid of [{ ...plan, node_id: 'other' }, { ...plan, selection: { ...selection, services: ['other.service'] } }, { ...plan, snapshot: null },
+      { ...plan, before: { ...plan.before, complete: false } }, { ...plan, before: { ...plan.before, services: [{ ...plan.before.services[0], unit_file_exists: 'true' }] } }]) {
+      setFetch({ ok: true, request_id: 'bad-plan', data: invalid });
+      assert.equal((await restApiClient.prepareProviderCleanup(target, selection)).error.cause, 'invalid_response');
+    }
+    for (const status of ['blocked', 'unsupported']) {
+      const refused = { ...plan, status, snapshot: null, reasons: ['actual environment refused'] };
+      setFetch({ ok: true, request_id: status, data: refused });
+      assert.deepEqual(await restApiClient.prepareProviderCleanup(target, selection), { ok: true, value: refused });
+    }
+    const request = { ...selection, snapshot: plan.snapshot };
+    const task = { id: 'original-cleanup', node_id: target, kind: 'node.provider.cleanup', status: 'queued', phase: '', progress: 0, payload: { outcome: 'queued', ...request }, created_at: timestamp, updated_at: timestamp };
+    setFetch({ ok: true, request_id: 'cleanup-accepted', data: task }, 202);
+    assert.deepEqual(await restApiClient.removeProviderBloat(target, request), { ok: true, value: task });
+    assert.deepEqual(calls, [['/api/v1/nodes/node%2Fexact%20one/system/services/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) }]]);
+    for (const invalid of [{ ...task, kind: 'node.apt.update' }, { ...task, node_id: 'other' }, { ...task, status: 'succeeded' }, { ...task, progress: 100 }, { ...task, extra: true }]) {
+      setFetch({ ok: true, request_id: 'bad-cleanup-task', data: invalid }, 202);
+      assert.equal((await restApiClient.removeProviderBloat(target, request)).error.cause, 'invalid_response');
+    }
+    setFetch({ ok: true, request_id: 'not-202', data: task });
+    assert.equal((await restApiClient.removeProviderBloat(target, request)).error.cause, 'invalid_response');
+    setFetch({ ok: false, request_id: 'cleanup-refused', error: { code: 'UNAVAILABLE', message: 'actual dispatcher unavailable' } }, 503);
+    assert.equal((await restApiClient.removeProviderBloat(target, request)).error.requestId, 'cleanup-refused');
+    const { mockApiClient } = await vite.ssrLoadModule('/src/api/mockApiClient.ts');
+    const { unavailableApiClient } = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+    for (const source of [mockApiClient, unavailableApiClient]) {
+      assert.equal((await source.prepareProviderCleanup(target, selection)).ok, false);
+      assert.equal((await source.removeProviderBloat(target, request)).ok, false);
+    }
+  }
+
   const assertOneBodylessKernelGet = (path) => {
     assert.equal(calls.length, 1);
     assert.equal(calls[0][0], path);

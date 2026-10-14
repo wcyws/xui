@@ -1,0 +1,15 @@
+{
+  "node_id": "cleanup-worker-birch-2046",
+  "node_alias": "Worker Birch Provider Cleanup 2046",
+  "client_id": "cleanup-worker-otter-2046",
+  "remote_directory": "/root/xui-provider-cleanup-worker-birch-2046",
+  "success_service": "provider-worker-birch-2046.service",
+  "success_package": "provider-worker-birch-2046",
+  "dependent_package": "provider-worker-birch-dependent-2046",
+  "success_version": "3.1.0",
+  "failure_service": "provider-worker-otter-2046.service",
+  "failure_package": "provider-worker-otter-2046",
+  "failure_version": "3.1.1",
+  "unknown_service": "provider-worker-badger-2046.service",
+  "architecture": "all"
+}

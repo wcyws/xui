@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-14 故障换任](https://github.com/wcyws/xui/issues/1403#issuecomment-6158622321)：原全部 Role 无法继续，用户明确授权新 Supervisor 分派新 Role 接替；完整原文与本任 #2046 周期只取该评论。
+
 - [2026-10-13 交接文档精简与 Zcode 审核](2026-10-13_USER_HANDOFF_DOCUMENT_COMPRESSION.md)：语义完整、整体修改；授权临时合入、直接删除停用规则并核查实际交接开销。
 
 - [2026-10-13 本轮完成后由用户手动接续 Supervisor 至 root](2026-10-13_USER_MANUAL_SUPERVISOR_HANDOFF.md)：用户先答 capi 后更正 root；当前 capi 链继续完成完整 #2032 和正常收口，本轮不自动创建 Supervisor 继任，永久交接规则不改。

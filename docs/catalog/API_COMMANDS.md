@@ -90,7 +90,8 @@
 | GET | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F06 | 200实际installed/image/有效标准GRUB菜单、持久default/next/prev与确认snapshot，支持外明确reason/不可提交；只读无Task或配置生成，见[#2024](../pm/PM13/workers/kernel-default.md) |
 | POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13准确菜单影响确认 | C25-F06 | 恰entry_id/snapshot两个required非null string → 202匹配原Node/kind node.kernel.default的queued九字段Task；标准默认写入/生成及有效回读分别存原payload，设置不等于运行，见[#2024](../pm/PM13/workers/kernel-default.md) |
 | POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter；C29-F13明确Node/三设置影响确认 | C25-F08 | 恰一个required非null string `{"preset":"bbr-fq-tfo"}` → 原common202/no-store匹配Node-kind `node.network.tuning` queued九字段Task；fq/bbr/3真实运行回读及marked自有sysctl.d文件字节才applied，实际partial/unknown和旧授权不重放见[#2044](../pm/PM13/workers/network-tuning.md)；不保证加速、重启或所有连接/应用生效 |
-| POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter | C25-F09 | PM13；selected services → Task |
+| GET | `/api/v1/nodes/{id}/system/services/remove?service={exact}&package={name:architecture}` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F09附属prepare | bodyless重复service/package query；真实服务/包前态与完整APT动作、ready/blocked/unsupported及snapshot，不创建Task或执行授权，见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
+| POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter；C29-F13实际影响最终确认 | C25-F09 | 恰services/packages/snapshot三个required非null字段→原common202/no-store匹配Node-kind `node.provider.cleanup` queued九字段Task；stop和准确APT remove后分别保存真实观察/退出及partial/unknown，不重放；见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
 | POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
 | POST | `/api/v1/tasks/{id}/dd/resume` | C02-F01领域adapter | C26-F09 | PM14；taskID → Task |
 | POST | `/api/v1/backup/controller` | C02-F01领域adapter | C27-F01 | PM14；无 → artifact |
@@ -275,6 +276,16 @@ POST仅 `{"entry_id":"GET实际full ID","snapshot":"该次确认SHA256"}`，两r
 正常System只选当前持久Node/原kernel列表的准确name/version/architecture，列所需依赖/initramfs/标准hooks可能更新启动菜单并最终确认，取消零POST。原POST body恰三个必填非null string，无命令/URL/额外选项；沿common错误与原202 queued九字段Task，kind=node.kernel.install，payload保node_id/package/outcome/实际exit_code或null/真实installed观察/error_code。202只表示接受，浏览器关页不取消，unknown不自动重试。
 
 C25-F05在原TaskCreator/单Dispatcher内接受不可变一次性内存授权，执行前原C25-F04复核Debian12/13完整三字段、固定dpkg native架构。一次共享SSH RunStream固定apt-get -q=1 -y --no-remove --no-install-recommends，Pattern-Only=true及force/downgrade/held选项明确false，仅单参数name:arch=version；允许正常必要依赖/hooks。真apt0后固定dpkg-query完全匹配三字段installed才报告包安装；非0failed保实码，无退出unknown/null，未确认保已知0与观察；部分变化不回滚或重试。沿原SQL/SSE/Tasks source=node.kernel.install；旧queued/running未知分类保已记录事实且不恢复授权。未显式切换默认项/重启，安装不表示运行该内核。完整冻结、官方版本与PM独立生产证明见[唯一任务](../pm/PM13/workers/kernel-install.md#pm-独立验收与收口)。
+
+### C25-F09 明确服务停止与软件包移除 #2046
+
+正常System手工输入准确`.service`及`package:architecture`，明确一个持久Node后准备实际影响，再最终确认。附属GET同services/remove路径仅接受重复`service`/`package` query、无body；每类最多16个不重复目标、合计非空。200 common data为`CleanupPlan{node_id,selection,status,reasons,before,apt_actions,snapshot}`；selection含services和{name,architecture}包列表。before保真实来源/UTC、完整性及服务状态、unit文件存在/实际所选包归属、包身份/版本/状态；apt_actions保全部求解动作。准确支持/管理边界及DTO取[唯一合同](../pm/PM13/workers/provider-cleanup.md)，未支持环境如实unsupported；额外删除或install/configure、已知越界服务影响均blocked且snapshot=null，不自动补目标。GET不创建Task或执行授权。
+
+POST无query，body恰`{services:string[],packages:{name:string,architecture:string}[],snapshot:string}`三个required非null字段，拒绝重复key/目标、未知字段和表达式输入；invalid400、实际缺Node404、unavailable503及其它原common错误保留。成功原no-store/envelope202只接受匹配精确Node/kind `node.provider.cleanup` 的queued九字段Task。snapshot绑定当时Node/目标/实际前态和方案，Task先只读复核并比较；漂移拒绝且零mutation，内存admission只消费一次。
+
+实际前态先持久，再一次标准`systemctl --no-ask-password --job-mode=fail stop`；独立after_stop保存真实inactive/MainPID0/Result success和停止时启用状态保持。stop未确认不卸包。一次固定apt remove在dpkg前用官方V3临时hook校验实际全部动作恰为确认的包身份/版本、只有REMOVE，保原hooks而不输出配置空间；不附带disable/mask/purge/autoremove/upgrade/reboot/强制绕essential-held。包提供unit被移除的after事实与after_stop分列，卸载后的not-found或缺字段按实际包/文件归属解释，不要求保卸载前结构；after.provided_by保原已核包归属快照，当前包状态取after.packages，不把归属快照的旧installed当当前状态。完整执行退出0、stop确认及包/文件完整观察才completed/100；真实非0保变化为failed/partial，缺退出/观察或进程中断保持unknown/null及已取得事实，不自动回滚/重试。
+
+原opaque payload保node_id/selection/snapshot/outcome/exit_code/before/after_stop/after/apt_actions/stages/error_code，沿同DB Task/单Dispatcher/认证SSH及原Feedback/source `node.provider.cleanup`、GET/events/Tasks保存。新进程只将本kind旧queued/running分类unknown，保已有字段/日志，不从payload恢复授权或SSH重放。实现、最小真实材料及必要current/catalog同[PR #2047](https://github.com/wcyws/xui/pull/2047)集成；Worker固定版本材料与PM本人不同预先输入正常生产亲验通过，准确命令、completed/partial100/unknown-null、同DB-key回看不重放及保全/退出见[唯一任务](../pm/PM13/workers/provider-cleanup.md#worker交付与pm独立亲验)。旧Task/API/资源证明按原版本复用。
 
 ### C02-F57 Task 真实事件与持久日志 #2018
 
