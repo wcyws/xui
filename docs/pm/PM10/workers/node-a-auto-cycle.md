@@ -226,3 +226,5 @@ run-01到run-08全部失败原件保留；run-05首段已核但当时Controller�
 本题独立 Node runtime/DB 与Agent私有mount namespace保原资源；run-09退出只停本题Agent/Core、删除本题临时wrapper/unit/inbox/runtime，`/etc/xui`/`/var/lib/xui`五个保全文件前后SHA256一致，live检查已无本题进程/临时路径。VM已报告释放供PM亲验，旧DB/key及共享`.local`保持。总体证明清单与测试日志在 `/work/xui/.local/pm10-node-a-auto-cycle-2048/worker/verification.json`。Worker交付仍不代表PM独立验收、merge或accepted。
 
 run-09实际active Controller使用既有behavior-preserving SQL/SSH observer overlay构建（保原provider行为并记录调用stack），`xpanel-normal`另保留正常生产构建；不称active是未观察构建。该轮`entry-source/main.go`与产品提交872d6a只差移除一次未使用结果的提前`json.Marshal`，末尾实际Draft编码/写入完全保持；此差异已核，不重跑已通过VM，PM从交回exact commit独立构建亲跑。
+
+最终取版已核合同v3/allowlist v4与来源`f997266a31352733e9b8ea642e2cea4c1abee53f`；仅同步授权段并保已提交Worker证据。新增授权`run_test.go`仅修固定keys7→8及对应提示，原schema/六段结构/值/证书隔离/counter/IPC/退出断言未改；`TestRunAgentServesPersistentSnapshotAndStops`与结果失败/blocked owner定向回归已通过，原失败日志仍保留。必要Controller五包、shared wire/state/安全projection/metrics/IPC、现Nodes/策略/详情组件与TS/normal build证据均已完成；既有三项Agent完整生产矩阵缺指定环境的失败保持独立，不称整包全通过。本题Worker剩余为空，PM独立亲验/最终current/catalog/merge/accept仍由PM完成。
