@@ -283,9 +283,9 @@ C25-F05在原TaskCreator/单Dispatcher内接受不可变一次性内存授权，
 
 POST无query，body恰`{services:string[],packages:{name:string,architecture:string}[],snapshot:string}`三个required非null字段，拒绝重复key/目标、未知字段和表达式输入；invalid400、实际缺Node404、unavailable503及其它原common错误保留。成功原no-store/envelope202只接受匹配精确Node/kind `node.provider.cleanup` 的queued九字段Task。snapshot绑定当时Node/目标/实际前态和方案，Task先只读复核并比较；漂移拒绝且零mutation，内存admission只消费一次。
 
-实际前态先持久，再一次标准`systemctl --no-ask-password --job-mode=fail stop`；独立after_stop保存真实inactive/MainPID0/Result success和停止时启用状态保持。stop未确认不卸包。一次固定apt remove在dpkg前用官方V3临时hook校验实际全部动作恰为确认的包身份/版本、只有REMOVE，保原hooks而不输出配置空间；不附带disable/mask/purge/autoremove/upgrade/reboot/强制绕essential-held。包提供unit被移除的after事实与after_stop分列，卸载后的not-found或缺字段按实际包/文件归属解释，不要求保卸载前结构。完整执行退出0、stop确认及包/文件完整观察才completed/100；真实非0保变化为failed/partial，缺退出/观察或进程中断保持unknown/null及已取得事实，不自动回滚/重试。
+实际前态先持久，再一次标准`systemctl --no-ask-password --job-mode=fail stop`；独立after_stop保存真实inactive/MainPID0/Result success和停止时启用状态保持。stop未确认不卸包。一次固定apt remove在dpkg前用官方V3临时hook校验实际全部动作恰为确认的包身份/版本、只有REMOVE，保原hooks而不输出配置空间；不附带disable/mask/purge/autoremove/upgrade/reboot/强制绕essential-held。包提供unit被移除的after事实与after_stop分列，卸载后的not-found或缺字段按实际包/文件归属解释，不要求保卸载前结构；after.provided_by保原已核包归属快照，当前包状态取after.packages，不把归属快照的旧installed当当前状态。完整执行退出0、stop确认及包/文件完整观察才completed/100；真实非0保变化为failed/partial，缺退出/观察或进程中断保持unknown/null及已取得事实，不自动回滚/重试。
 
-原opaque payload保node_id/selection/snapshot/outcome/exit_code/before/after_stop/after/apt_actions/stages/error_code，沿同DB Task/单Dispatcher/认证SSH及原Feedback/source `node.provider.cleanup`、GET/events/Tasks保存。新进程只将本kind旧queued/running分类unknown，保已有字段/日志，不从payload恢复授权或SSH重放。当前实现与最小真实材料在[Draft PR #2047](https://github.com/wcyws/xui/pull/2047)集成，PM亲验与完整交付尚待完成，旧Task/API/资源证明按原版本复用。
+原opaque payload保node_id/selection/snapshot/outcome/exit_code/before/after_stop/after/apt_actions/stages/error_code，沿同DB Task/单Dispatcher/认证SSH及原Feedback/source `node.provider.cleanup`、GET/events/Tasks保存。新进程只将本kind旧queued/running分类unknown，保已有字段/日志，不从payload恢复授权或SSH重放。实现、最小真实材料及必要current/catalog同[PR #2047](https://github.com/wcyws/xui/pull/2047)集成；Worker固定版本材料与PM本人不同预先输入正常生产亲验通过，准确命令、completed/partial100/unknown-null、同DB-key回看不重放及保全/退出见[唯一任务](../pm/PM13/workers/provider-cleanup.md#worker交付与pm独立亲验)。旧Task/API/资源证明按原版本复用。
 
 ### C02-F57 Task 真实事件与持久日志 #2018
 

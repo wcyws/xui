@@ -14,7 +14,7 @@ Integrating `PM13-2046` 直属 `SUPERVISOR`，能力 [#2046](https://github.com/
 
 核心 `C25-F09 RemoveProviderBloat`，准备读侧为同 Function 附属；原 `C02-F01` 领域 adapter、`C29-F13 SystemPage`。完整适用 [PRODUCT](../../../core/PRODUCT.md) 产品定义、Controller 运行/P0、中心保存与节点应用、两层流量/清零、Task；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体/Controller process、共享内核/垂直领域/依赖方向。Task 完整 wire/反馈/日志和 SSE/页面取 [PM00 Task-feedback](../../PM00/workers/task-feedback.md#持久日志与生产写入合同) 及紧接的 SSE 章节；旧 #2018 Session/手动交接不适用于本题。
 
-PM 已实读 `apt_update.go`、`custom_command.go/output`、`network_tuning.go`、`system_upgrade.go`、真实 Node/TaskCreator/Feedback/runner/registry/Dispatcher、SSH Run/RunStream、HTTP adapter/router、BuildController/StartController、SystemPage/hooks/ApiClient 和既有正常生产材料。构造只注入/注册；Start 原顺序分类旧 queued/running 后一次 Dispatcher.Start，退出取消排空、解绑后关共享 SSH，caller 关 DB。无新 DB/迁移/依赖/队列/执行平台/Node IPC。
+原 PM 冻结时已实读 `apt_update.go`、`custom_command.go/output`、`network_tuning.go`、`system_upgrade.go`、真实 Node/TaskCreator/Feedback/runner/registry/Dispatcher、SSH Run/RunStream、HTTP adapter/router、BuildController/StartController、SystemPage/hooks/ApiClient 和既有正常生产材料。构造只注入/注册；Start 原顺序分类旧 queued/running 后一次 Dispatcher.Start，退出取消排空、解绑后关共享 SSH，caller 关 DB。无新 DB/迁移/依赖/队列/执行平台/Node IPC。
 
 真实链：System 准备 GET → 原 NodeRepo.Get/共享认证 SSH 只读观察与 APT simulation → 显示完整确认 → 原 remove POST → TaskCreator/Create/Enqueue → 原 registry/RunTask → 本进程不可变 admission 只消费一次 → 共享 Run/RunStream stop/remove/after → 原 Feedback/TaskRepo payload/log → 原 GET/events/Tasks。原七操作和 Tasks 按未改版本复用，不重做旧全矩阵。
 
@@ -78,7 +78,7 @@ Worker必须同时交实现和上述外部输入可运行入口：在集成check
 
 入口必须接受不同 Node/client/服务/包/版本/fixture目录literal，不硬编码Worker oracle。PM派工前独立输入在 `/work/xui/.local/pm13-provider-cleanup-2046/pm-input.json`：`cleanup-pm-cedar-2046` Node、`cleanup-pm-heron-2046` Client、`provider-pm-cedar-2046.service`、`provider-pm-cedar-2046` 主包、`provider-pm-cedar-dependent-2046` 反向包、`provider-pm-heron-2046.service` 和 `provider-pm-heron-2046` 失败包、版本 `2.4.6`/`2.4.7`、Architecture=all；unknown独立 `provider-pm-cormorant-2046.service`。Worker用不同literal与fresh run。PM独立审diff/provider-consumer和材料输入/断言，亲跑此同一正常关键链，并从直接SQL对照GET/SSE/Tasks DOM完整payload/log。
 
-资源仅用户 NodeVM `10.1.2.22`，受限 profile `/work/xui/.local/user-resources/node-test-vm-20261012.json`只本机读取、不复制或打印凭据，ssh_port0按22。PM已本人只读实核 Debian12/6.1.0-52-amd64/systemd252.39/APT2.6.1、原ssh/x-ui运行、xnode实际缺失与`/etc/xui`/`/var/lib/xui`保留；证据 `vm-preflight.json`/`debian-read-shapes.json`。原Node实际限制不是最终部署约束。**Worker运行时独占VM写入；交回并退出后PM才亲验，PM派工后只读/不写VM。绝不操作10.1.2.3。**
+资源仅用户 NodeVM `10.1.2.22`，受限 profile `/work/xui/.local/user-resources/node-test-vm-20261012.json`只本机读取、不复制或打印凭据，ssh_port0按22。PM已本人只读实核 Debian12/6.1.0-52-amd64/systemd252.39/APT2.6.1、原ssh/x-ui运行、xnode实际缺失与`/etc/xui`/`/var/lib/xui`保留；证据 `vm-preflight.json`/`debian-read-shapes.json`。原Node实际限制不是最终部署约束。**Worker运行时独占VM写入；交回并退出后PM才亲验，Worker运行期间PM只读/不写VM。绝不操作10.1.2.3。**
 
 材料记录全部真实工具双流/exit、正常binary/hash、源head、选择/确认/202、Task IDs、before/after、GET/SSE/DOM、失败原件及资源退出。独立新DB中seed非空Draft/Client/Binding/A-B/贡献/历史revision-applied和旧Task；完整schema/列/行/BLOB只本题tasks/task_logs及正常启动真实后台贡献事实允许变化，后者分列，不改独立配置/身份/限额/认证/trust。远端核本题之外 `/etc/xui`、`/var/lib/xui`、Core配置、SSH/management/network/boot输入和非目标组件前后必要byte/hash/状态，原件保留而不打印内容。
 
@@ -88,10 +88,46 @@ Worker必须同时交实现和上述外部输入可运行入口：在集成check
 
 ## Reference 本人实读及文档收口
 
-PM本任实际读固定 systemd v252 `e8dc52766e1fdb4f8c09c3ab654d1270e1090c8d` `man/systemctl.xml` stop/show/disable/job-mode/dry-run、`man/systemd.unit.xml`关系和StopWhenUnneeded、`src/systemctl/systemctl-start-unit.c`、`src/core/transaction.c`、`unit-dependency-atom.c`；stop有传播、不能用unsupported stop dry-run冒实际计划，ExecStop错误不足从systemctl0判断成功。采用精确stop/必要关系与真实after，拒绝disable/ignore-dependencies/force、永久停止保证。systemd v257 `70bae7648f2c18010187c9cf20093155eaa26029` atom源码核同stop/关系及graceful变化；未现场运行Debian13不冒实跑。
+原 PM 冻结时实际读固定 systemd v252 `e8dc52766e1fdb4f8c09c3ab654d1270e1090c8d` `man/systemctl.xml` stop/show/disable/job-mode/dry-run、`man/systemd.unit.xml`关系和StopWhenUnneeded、`src/systemctl/systemctl-start-unit.c`、`src/core/transaction.c`、`unit-dependency-atom.c`；stop有传播、不能用unsupported stop dry-run冒实际计划，ExecStop错误不足从systemctl0判断成功。采用精确stop/必要关系与真实after，拒绝disable/ignore-dependencies/force、永久停止保证。systemd v257 `70bae7648f2c18010187c9cf20093155eaa26029` atom源码核同stop/关系及graceful变化；未现场运行Debian13不冒实跑。
 
-PM实际读 APT2.6.1 `a626a66fece0a7d680e40b9e35b66e29fe9ae12c` `doc/apt-get.8.xml` remove/purge/simulate/y、`apt-private/private-install.cc` InstallPackages/DoAutomaticRemove/DoInstall/DoRemove、`apt-pkg/deb/dpkgpm.cc` SendPkgsInfo/RunScriptsWithPkgs/Go、`doc/apt.conf.5.xml` Pre-Install-Pkgs V3。simulation无锁；真实dpkg前官方hook可否决不同求解动作，V3含old/new架构、脚本非0使apt中止；不得输出配置空间。APT3.0.3 tag解引用 `45bebdfb891535d15e66e860aab1ee7c7b2ecaab`相同实际关键源码已读，v3 hook/危险检查保持。采用一次真实remove、显式false选项与本题临时范围hook，拒绝purge/autoremove/install/force/第二包管理平台。源码原件和URL/hash分别 `/work/xui/.local/supervisor-provider-cleanup-20261013/references/` 与本题 `/references/{intake.json,trixie-intake.json}`；Worker自行实读并记录，不冒PM或Supervisor回执，不复制外部实现进产品。
+原 PM 冻结时实际读 APT2.6.1 `a626a66fece0a7d680e40b9e35b66e29fe9ae12c` `doc/apt-get.8.xml` remove/purge/simulate/y、`apt-private/private-install.cc` InstallPackages/DoAutomaticRemove/DoInstall/DoRemove、`apt-pkg/deb/dpkgpm.cc` SendPkgsInfo/RunScriptsWithPkgs/Go、`doc/apt.conf.5.xml` Pre-Install-Pkgs V3。simulation无锁；真实dpkg前官方hook可否决不同求解动作，V3含old/new架构、脚本非0使apt中止；不得输出配置空间。APT3.0.3 tag解引用 `45bebdfb891535d15e66e860aab1ee7c7b2ecaab`相同实际关键源码已读，v3 hook/危险检查保持。采用一次真实remove、显式false选项与本题临时范围hook，拒绝purge/autoremove/install/force/第二包管理平台。源码原件和URL/hash分别 `/work/xui/.local/supervisor-provider-cleanup-20261013/references/` 与本题 `/references/{intake.json,trixie-intake.json}`；Worker自行实读并记录，不冒PM或Supervisor回执，不复制外部实现进产品。 本次继任复用这些未变固定来源，已逐文件核本题 intake 的SHA256；本人定向补读 APT SendPkgsInfo/RunScriptsWithPkgs/Pre-Install-Pkgs Version3 与实际dpkg前中止点、systemd stop依赖atom及PartOf/PropagatesStopTo/StopWhenUnneeded语义，并核本次真实provider-consumer/Task/SSH/UI和材料。原前置读取、Debian13源码比较与本任Debian12实际亲验分开，不冒旧回执。
 
 合同唯一落点本文件；PM13 README/REFERENCE_NOTES仅本题当前能力和入口。PM单写授权 PM00/PM03/PM16 README与System task、STATUS/ARCHITECTURE/DELIVERY_STAGES/PRODUCT真实Task事实：原位替换“七操作/其它运维待交”本题部分，保原能力和限制，不堆阶段流水或变产品定义/治理。catalog仅assignment点名ID/字段：核心F09、真实注入/adapter/消费者与Task/SSH调用，C06-F03仅calls/Calls增F09；CSV/MD同文、双端calls/caller和active edges同步，unused行不强改，owner/points/owned paths不变。API仅本题prepare/remove route，Reference manifest仅实际固定来源。
 
 完整实现、PM亲验、产品和必要current/catalog同PR合并、Worker自然终态/验收/归档和其干净detached树/本题材料资源退出均完成后，本PM才delivered并立即自然final。PM自身clean树和唯一分支留Supervisor在本人自然结束后精确收口，旧保全不动。首次freeze与能力集成checkpoint供纠偏无审批；普通status后继续可执行工作。关键业务、越权或未授权业务代码删除沿PM→Supervisor，不自行决定。
+
+
+## Worker交付与PM独立亲验
+
+2026-10-14，唯一Worker已交回clean detached `69960768a2f88adc187a60f719f6dd3351194031` 并自然completed/error=null，PM实核空queue后才取得VM单写权。父 `50fe7200` 是产品实现，69960768仅将真实route_count从63改65；本任Worker没有重做旧实现或重跑矩阵。完整随交 `/work/xui/.local/pm13-provider-cleanup-2046/worker/delivery.md` 保原失败与中间运行原件及后续版本，原run-04的167份原件hash匹配；旧三结果 `7b681cdb0479d537de625cbf7a31f218` completed、`f3bff7b8810f6d1921112a038fc4a2a6` partial/100、`feae34bd18bd1a9fa99d392ca432493f` unknown/null仅按50fe实际版本复用。相关Go、TS、System/REST检查取该固定材料，不重跑已交旧七能力。本任Worker另核fixed Reference/材料及资源退出，fresh normal build exit0的binary SHA256 `0f35e36402559a018b764a9bf333fc3117086bfd5a27ac8c0c90d9728554960f`、实际tracked source SHA256 `293ed2c6671c5e5aa0d6be16574efdf7d9eff694448316dae39746a48525bff0` 取 `worker/normal-build-69960768/provenance.json`。
+
+本任PM独立审真实diff/provider-consumer、DTO、单Task/SSH链和材料输入/断言，在集成HEAD `96478e9a5acb045a2a9a48996f3e24606fb102d0` 的文档WIP树亲跑 `PATH=/usr/local/go/bin:$PATH web/build-production.sh` exit0；25个产品路径与Worker69960768逐字节相同。该次实际tracked source SHA256 `25fca380c24e840cf620ca05387ba41a3e48deb0a2e7ea88caa7ac93edfe74be`、normalbinary SHA256 `06ed21e43aa7e8116a026c3a05fb960577fd7e06ceb84380e09ecb989cb3a2a3` 与命令/源清单/前后不变核验取 `/work/xui/.local/pm13-provider-cleanup-2046/pm-build-01/`。后续仅收口授权文档。Go在linked-worktree可能嵌入外层main的vcs revision，不能以该值冒实际产品checkout；实际head、完整源指纹与正常build命令单独记录，没有改构建链或以试验构建冒normalbinary。
+
+派工前独立输入 `/work/xui/.local/pm13-provider-cleanup-2046/pm-input.json` 的SHA256 `d53e2f2bfbfdd02a39520d45b5977454f44bcfe1148bbeb469aaba8993be60cd` 未变，Node/client、Cedar/Heron/Cormorant服务、2.4.6/2.4.7包和新fixture目录均不同于Worker。实际命令在PM assigned cwd运行，exit0；结构化命令与完整双流取同根 `pm-run-01-command.json`、`pm-run-01.log`、`pm-run-01-exit.json`：
+
+```sh
+/work/xui/.local/pm13-provider-cleanup-2046/worker/venv/bin/python tools/pm13-provider-cleanup/run.py \
+  --input /work/xui/.local/pm13-provider-cleanup-2046/pm-input.json \
+  --run /work/xui/.local/pm13-provider-cleanup-2046/pm-run-01 \
+  --binary /work/xui/.local/pm13-provider-cleanup-2046/pm-build-01/xpanel-controller \
+  --playwright /work/xui/.local/pm13-custom-command-2041/pm-browser-deps/node_modules/playwright/index.mjs \
+  --chromium /home/capi/.cache/ms-playwright/chromium-1237/chrome-linux64/chrome
+```
+
+正常embedded Controller/SPA、新SQLite及受限DB-key、真实Node/凭据加密与原认证SSH执行的PM结果如下；DB-key只本地0600保留，不输出或发布凭据。
+
+| 原Task ID | 实际结果 | 原持久日志 |
+|---|---|---:|
+| `ae93e44ded95c866e7232fb9aa544203` | completed/exit0/progress100；原Task DB success、wire succeeded | 36 |
+| `9793737e427d9dc60feed4c7a6432352` | 原failed/partial、prerm真实100、progress0，保已停止但包仍installed | 25 |
+| `8edd05fcfbbbc9a47482d71939a14614` | 原failed/unknown、exit=null、progress0；阻塞ExecStop期间真实SIGKILL/-9后由新Controller分类 | 3 |
+
+Cedar样本的主包真实拥有所选unit；before active/PID>0/enabled，after_stop inactive/PID0/Result success且仍enabled、unit仍在，包尚installed。实际remove两个已确认包后，主包config-files、依赖包not-installed，unit文件已移走，after LoadState=not-found、UnitFileState/FragmentPath=null。这是已确认卸包的作用，不能机械判failed。after.provided_by保before的已核归属快照，当前包状态取after.packages；快照旧installed不代表当前仍安装。主conffile在remove后仍存在且hash保持，stop计数一次。Heron真实prerm拒绝时只有remove_packages exit100，其余已执行阶段为0；服务已停/启用保持、unit与包仍在、conffile不变，prerm尝试一次。Cormorant仅有prepare0和stop_services null、已取得before，after_stop/after保持null；之后测试释放自有阻塞fixture不回填Task未知事实，也不冒产品rollback。
+
+PM实际逐项读原件并独立以只读SQLite对照：Task九字段/完整opaque payload与GET及SSE task一致，全部六字段TaskLog与SSE逐条相同，Tasks DOM的完整payload和五个展示日志字段/UTC一致；sequence连续，三SSE分别有36/25/3个log与唯一end。Cancel零POST、Confirm各一次no-store/envelope202 queued；实际extra反向依赖prepare blocked不自动增加目标，官方V3真实执行范围hook以74拒绝并使APT100，dpkg前没有Removing。三种只读/取消/阻断前后完整DB和远端fixture观察都相同。
+
+同一个DB-key新Controller/browser只回看，三个stop计数与prerm尝试各一次，成功/partial行和日志未变。预存本kindqueued `fb48537d21002692c43f7f8c99ff732e` 与running `d856ae2654b2f95c1ee639e1571a6496` 只分类failed/unknown/cleanup.process_interrupted，原selection、已录退出/完整前后、stages、created_at和日志保持，不恢复admission/SSH。直接最终SQLite与保存快照相同，17表schema/列完整保持，15个非Task表的全部行/BLOB及旧terminal Task/日志零变；10个关键配置/身份/Binding/A-B/贡献/历史/认证-trust表有非空保全fixture。705个远端文件项、原ssh/x-ui、Core配置、管理/网络/boot输入、内核/boot_id与非目标包状态保持。地址仅排除真实valid/preferred lifetime倒计时，包inventory仅排除三个明确自有fixture包，raw原件都保留，未扩大比较排除。
+
+PM本人复核167原件hash匹配、原数据与真实结果的记录在同根 `pm-acceptance-review.json`，原件在 `pm-run-01/`。亲验后另只读实核 `pm-resource-exit.json`：Worker/PM的六unit均not-found/inactive/PID0、六包absent、26个声明路径absent，本机Controller/browser/材料和VM fixture进程0、临时hook目录0，SSH已close；只清理测试新建fixture，原管理/保全不动。Worker交回/空queue及亲验前资源核查取recovery目录 `pm-worker-return-verified.json`、`pm-proof-resource-preflight.json`。
+
+本任现场仅Debian12/systemd252.39/APT2.6.1/dpkg1.21.23；Debian13是固定源码比较，未现场运行。原xnode真实缺失及正常polling诊断单列，不能以独立表零写冒Node IPC或Core全健康。stop不disable/永久停止，remove保conffile但标准scripts可有自身影响；真实partial/unknown、不扩大目标/重放/重试/回滚和计划外产品目标保持。产品和全部必要current/catalog沿唯一PR2047；精确merge、Issue/1076和Worker accept/archive/Git资源终态只取原Issue与消息箱最终包，不为自写merge SHA追加PR。PM自身树/分支留Supervisor核本人自然终态后收口。
