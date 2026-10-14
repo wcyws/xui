@@ -2,9 +2,11 @@
 
 ## 当前 Node A 显式固定周期 #2048
 
-Integrating `PM10-2048` 正在交付正常 Nodes 显式首 UTC 时刻/固定秒间隔、原独立 A 同步、同 Node owner 离线自动清 cycle/施限及原完整观察的产品闭环。已冻结行为、实际授权子集、唯一 Worker 和 PM 独立输入/最小材料见 [唯一任务](workers/node-a-auto-cycle.md)；此阶段尚未实现或亲验，不把保存计划或新增 timer 称完成。计划关闭保最近进度、相同计划复用、错过边界只处理最新一次，原 manual/raw/B/窗口可信性保持。
+Integrating `PM10-2048` 已实现并独立亲验正常 Nodes 显式首 UTC 时刻/固定秒间隔、原独立 A 同步、同 Node owner 离线自动清 cycle/施限及原完整观察的产品闭环。计划关闭保最近进度、相同计划复用、错过边界只处理最新一次；准确 cycle 与进度同短事务，原 manual/raw/B/窗口可信性保持。中心保存、Node 收到、清零提交及当次执行分别呈现，未采集增量仍按原算法进入当前周期。
 
-唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / `codex/pm10-node-a-auto-cycle-2048`，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，完整日历周期与 Client B 自动周期仍后继，不恢复 accepted 旧 Role。
+PM 用派工前预选的新 Node/身份/A/149秒输入和全新 DB/key，亲跑正常 UI、原 SSH/CLI/IPC、用户 VM 与官方 Core：耗尽后离线跨界的允许/拒绝控、同边界新量、关闭恢复/重启/manual、真实 counter 先写后的进度失败回滚、遗漏边界与已提交 unavailable 均有原件。原 default raw、GET 零写零 SSH、同库新进程/browser通过；另用正常无观察 overlay binary 重读，全部表/schema/raw保持。行为、入口及必要失败/环境限制见 [唯一任务与 PM 验收](workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
+
+唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / [PR #2049](https://github.com/wcyws/xui/pull/2049)，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，完整日历周期与 Client B 自动周期仍后继。精确 Git/Worker 自然终态及收口取原 Issue/消息箱。
 
 ## 当前 Client B 持久观察视图 #2016
 

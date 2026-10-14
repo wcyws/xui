@@ -1,6 +1,6 @@
 # Node A 显式固定周期与离线自动重置 #2048
 
-版本：v3，2026-10-14。行为沿原 v1；授权取 version4，在前次迁移夹具补项上仅增加原 Agent 快照键计数测试。当前唯一 Worker 已交回完整实机原件，继续最后定向回归与材料；尚未 PM 独立验收。
+版本：v3，2026-10-14。行为沿原 v1；授权取 version4，在前次迁移夹具补项上仅增加原 Agent 快照键计数测试。唯一 Worker 已交回完整实现/回归/实机原件；PM已用派工前新输入独立亲验完整fixed能力。实现、current/catalog同PR2049，精确合并及Worker生命周期取原Issue/消息箱。
 
 ## 可验收结果与执行身份
 
@@ -207,10 +207,6 @@ PM seed/oracle 保存 `/work/xui/.local/pm10-node-a-auto-cycle-2048/new-PM/pm-in
 
 PM 在 Worker 释放资源后独立运行该最小链，审 all affected diff/实际调用及安全投影，补授权 current/catalog/References，维护唯一 PR/#2048/#715。必要证明通过后不重跑未变旧矩阵。整能力交付需同 PR merge、Worker 真实 natural completed/error=null、PM 验收/close/按 exact cwd 服务归档读回、干净 detached Worker 树及远端 head 收口；PM assigned 保 clean 待 Supervisor 关闭。不得把 takeover、freeze、保存 plan 或增加 timer 当 delivered。
 
-## 实际实现、材料与验收
-
-待唯一 Worker 实现与 PM 独立验收；不得预写 PASS/accepted/merge。
-
 ## Worker 实际实现与材料（2026-10-14）
 
 实际主链为 `NodeQuotaEditor` 的显式 UTC/秒输入 → 原 PATCH/PolicyService/同库 A repository → 原 SyncNodeQuota/SSH/CLI/IPC → 原 traffic owner 的 A 保存及 scheduled tick → 同一个 Node DB `WithStateTx` → 原非 reset Stats/F01/F05 → 原 snapshot/default poller/raw BLOB → 同库只读 GET/正常详情。新 Controller 前向定义2015追加原三项尾部；旧2010定义及旧迁移前置保持。Node 复用 `node_meta` 的 `traffic.node_a_cycle`，仅保当前/最近 plan、请求 receipt 身份与最近进度；不新增 ticker/config/第二数据库或历史计划缓存。manual 原 epoch/接缝保持，auto 不调用 manual。
@@ -228,3 +224,15 @@ run-01到run-08全部失败原件保留；run-05首段已核但当时Controller�
 run-09实际active Controller使用既有behavior-preserving SQL/SSH observer overlay构建（保原provider行为并记录调用stack），`xpanel-normal`另保留正常生产构建；不称active是未观察构建。该轮`entry-source/main.go`与产品提交872d6a只差移除一次未使用结果的提前`json.Marshal`，末尾实际Draft编码/写入完全保持；此差异已核，不重跑已通过VM，PM从交回exact commit独立构建亲跑。
 
 最终取版已核合同v3/allowlist v4与来源`f997266a31352733e9b8ea642e2cea4c1abee53f`；仅同步授权段并保已提交Worker证据。新增授权`run_test.go`仅修固定keys7→8及对应提示，原schema/六段结构/值/证书隔离/counter/IPC/退出断言未改；`TestRunAgentServesPersistentSnapshotAndStops`与结果失败/blocked owner定向回归已通过，原失败日志仍保留。必要Controller五包、shared wire/state/安全projection/metrics/IPC、现Nodes/策略/详情组件与TS/normal build证据均已完成；既有三项Agent完整生产矩阵缺指定环境的失败保持独立，不称整包全通过。本题Worker剩余为空，PM独立亲验/最终current/catalog/merge/accept仍由PM完成。
+
+## PM 独立验收与产品收口
+
+PM从原Worker三提交独立集成到 `ef87ca6deef78fb647fe0a53f890609d0056cfe4`，交回50个产品/材料/任务blob与Worker `833d052b0563ae5d338c7acf7759da10081f1662`全相等，随后单写授权current/catalog。派工前seed SHA256 `63c74673fc59cade8b271169ac000a304d6ac5d61497a87f5bff1706aa788350` 的cedar身份/A/149秒经同一入口落实为首UTC `2026-10-14T15:41:00Z`；全新Node DB/key及plan完全由正常UI产生。准确命令、input/oracle、entry源码/构建/官方Corehash、原stdout/stderr、所有PID/退出和截图在 `/work/xui/.local/pm10-node-a-auto-cycle-2048/new-PM/independent-run-02/`；入口exit0，九项真实结果成立、remaining=[]。此参数仅独立证明，不是产品默认。
+
+Controller PID84525于15:37:05.544579Z实际退出0，真实4194304字节耗尽A后三身份均拒；首边界15:41:00Z提交于15:41:00.132791804Z，open32768字节新连接恢复、B disabled及本地expiry仍拒。同边界cycle=65938经过quota+199、关闭、恢复同计划及Agent重启保持，manual只清A/推进原epoch、不挪next。停机错过三个边界，真实trigger在准确counter已UPDATE到0后抛 `proof-after-real-counter-update (1811)`，counter及progress全回滚；移除后仅补最新15:48:27Z、commit15:48:33.479640879Z、next15:50:56Z。自己source暂移后15:50:56Z清零已提交、执行unavailable/source，恢复source/新流量/重启仍保该历史失败和新cycle32969，不重清同界。
+
+原default poller保存完整raw，正常详情GET全部SELECT、零写零SSH；原观察/接收与本次read时间分列，同DB/key新Controller/browser成功。主实机运行active Controller为既有behavior-preserving SQL/SSH observer overlay，真实provider不替换；另以同源码正常无overlay生产binary、同DB/key新browser重开亲验，安全九字段与持久raw一致，所有表/schema/行值/raw保持、进程实际退出0，原件在 `new-PM/normal-reopen-probe-02/`。旧complete不确认现在在线/施限，未采集delta按原算法进当前cycle，不称墙钟分桶。
+
+PM integrated key tests覆盖strict旧/新wire、进度/原子事务、blocked/结果写失败及原完整snapshot/退出，`new-PM/integrated-key-tests.log` exit0；Worker五Controller包/Web及其他必要定向证明按上节原件复用。旧Agent三生产matrix缺指定XRAY/Controller/evidence环境的整包失败单列，原3006期望漂移与本题2015分开。PM run01仅本地缺tsc在业务前失败，按原lock安装后run02成功；normal binary副本首次probe无exec bit在创建前失败，核正常build hash后仅修本地模式、新root成功。所有失败和DB/key原件保留。
+
+PM fresh读VM已无本题存活Agent/Core及临时unit/wrapper/inbox/runtime，五保全文件hash相等；`new-PM/pm-vm-after-own-run.json`、run02真实SIGTERM观察/stop0及Controller请求退出原件保留。没有覆写旧库或凭据入Git/GitHub。能力级checkpoint1410已沿直属Supervisor报告；同PR2049的产品/current/API/catalog、唯一Worker1408验收/精确归档及clean树/remote head结果由原Issue/消息箱留实际执行回执，PM assigned保持clean待Supervisor收口。完整calendar daily/weekly/monthly、Client B自动周期及其他领域目标仍后继。

@@ -83,8 +83,8 @@
 | POST | `/api/v1/tasks/{id}/retry` | C02-F01领域adapter | C06-F08 | PM00；taskID → new Task; unknown先核对 |
 | GET | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 仅中心B事实；缺身份/策略404 |
 | PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式B额度/启用/到期 → saved/policy/sync/sync_error；本 PATCH 不执行 reset；显式 reset 使用上列独立 POST，自动周期未实现 |
-| GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A事实；缺身份/策略404 |
-| PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode → saved/policy/sync/sync_error |
+| GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A quota/mode及当前reset_policy或null；缺身份/策略404，不下发/执行 |
+| PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode与可选reset_policy：absent保留/null关闭/明确fixed → saved/policy/sync/sync_error；保存不清cycle、不保证未来执行 |
 | POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
 | POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter；C29-F13显式consumer | C25-F02 | 已接bodyless/queryless固定索引刷新 → HTTP202匹配Node/kind `node.apt.update` 的queued九字段Task；真实退出/双流/unknown不重放见[#2020](../pm/PM13/workers/apt-update.md) |
 | GET | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F06 | 200实际installed/image/有效标准GRUB菜单、持久default/next/prev与确认snapshot，支持外明确reason/不可提交；只读无Task或配置生成，见[#2024](../pm/PM13/workers/kernel-default.md) |
@@ -305,9 +305,11 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 ### Node 最近完整观察 GET 与生产采集 #2011
 
-`GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
+`GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation、node_a_cycle；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
 
 原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。
+
+#2048 的 `node_a_cycle` 是独立可缺段，同 `value/duration_ns/error` 形态。value精确九字段 `node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at`；reset_policy是明确fixed或null，fixed含首UTC时刻及精确十进制string间隔。plan_id是当前/最近关联ID；关闭时当前plan/next为null，保留last/commit/那次execution明确为历史。execution为null/pending/complete/partial/unavailable，failure_phase安全有限值，未发生时间null，不泄路径/SQL/凭据或完整cause。旧缺段未知，畸形仅该段不可消费，成功NodeID在直接read及default raw保存两入口核真实目标；五段/确认及原F11→提交后F12→独立raw保持。历史complete不确认现在在线、同步、施限或可信窗口，GET纯读同库。具体有限规则及独立正常生产证明见 [Node A fixed任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 
 ### Client 中心当前 B 与最近持久观察 GET #2016
 
@@ -406,7 +408,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | Command | Handler/registry | Target | 输入/结果 |
 |---|---|---|---|
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
-| `snapshot` | N02-F08 | N10-F07 | 原五段及可缺独立 runtime_confirmation → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
+| `snapshot` | N02-F08 | N10-F07 | 原五段及可缺独立 runtime_confirmation/node_a_cycle → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
 | `deploy.apply` | N02-F09 | N01-F03连续owner→N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12：`xnode traffic reset --json`，stdin精确node_id | N01-F03同owner→N05-F08 | 准确Node A cycle/epoch同事务；当前限制重施加；原失败data保留，[八字段收据](../pm/PM10/workers/node-a-traffic.md) |
@@ -423,7 +425,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `events.ack` | N02-F23 | N12-F03 | Ack events |
 | `core.install` | N02-F03领域adapter | N07-F02 | version/source → InstallResult |
 | `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
-| `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 独立A额度/mode四字段请求 → 八字段安全保存/适用/执行结果；B沿独立eligibility命令 |
+| `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 独立A额度/mode及明确reset_policy五字段请求（严格旧四字段仍读且保计划）→ 原八字段安全保存/适用/执行结果；B沿独立eligibility命令 |
 | `traffic.eligibility.apply` | N02-F03领域adapter | N01-F03连续owner→N08-F04/F01/F05 | 精确六字段 → 独立资格保存/当前source适用性/本次执行事实，详见下方#1809合同 |
 | `cert.policy.apply` | N02-F03领域adapter | N09-F02 | profile/token/timer → result |
 | `system.apt-update` | N02-F03领域adapter | N11-F01 | 无 → exit/stdout/stderr |
@@ -431,9 +433,13 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `system.tuning` | N02-F03领域adapter | N11-F06 | preset → result |
 | `system.services-remove` | N02-F03领域adapter | N11-F07 | selections → result |
 
-#1811策略GET只读中心，PATCH只认path目标：A `{quota_bytes?,node_usage_mode?}`；B `{quota_bytes?,enabled?,expires_at?}`。初建A必须额度/mode、B必须额度/enabled；编辑absent保留，只有expires_at:null可清空，其他null/unknown/空patch拒绝。quota为非负int64，expires_at保RFC3339Nano并规范UTC。中心Put后HTTP200/ok=true仅表示保存，sync_error/每Node received与运输错误保留；无Binding不冒执行。完整JSON及错误/三态见[唯一合同](../pm/PM10/workers/explicit-policy-entry.md#5-最小-http三态与网页合同)。
+#1811策略GET只读中心，PATCH只认path目标：A `{quota_bytes?,node_usage_mode?,reset_policy?}`；B `{quota_bytes?,enabled?,expires_at?}`。初建A必须额度/mode、B必须额度/enabled；编辑absent保留；expires_at:null清空到期，#2048 reset_policy:null明确关闭，quota/mode/enabled的null、unknown或空patch拒绝。quota为非负int64，expires_at保RFC3339Nano并规范UTC。中心Put后HTTP200/ok=true仅表示保存，sync_error/每Node received与运输错误保留；无Binding不冒执行。完整JSON及错误/三态见[唯一合同](../pm/PM10/workers/explicit-policy-entry.md#5-最小-http三态与网页合同)。
 
-`xnode traffic policy apply --json` stdin精确`node_id/policy_id/node_quota_bytes/node_usage_mode`四字段，拒绝null/重复/未知/尾值。ID为Go紧凑JSON数组`[quota,mode]`的SHA256，只关联不排序。safe data精确`node_id/policy_id/saved/applicability/execution/enforcement/recovery/failure_phase`八字段；Node保存也不表示执行。独立A保存在同库`traffic.node_quota`，无source可保存后由原显式Push启动。公开InitNode只初始化可证明新库的准确Node零counter/空boot，已有库缺行保错误，不改变旧初始化成功语义。
+#2048 `reset_policy` 启用值精确为 `{kind:"fixed",first_reset_at:明确UTC RFC3339时刻,interval_seconds:正整数秒}`；拒绝缺/null子字段、重复/未知字段、其它kind及非整数。没有产品默认首时刻/间隔。新增或不同计划首边界须未来；同当前/最近内容可在anchor过去后重复保存或关闭后恢复，不重新起算。中心A行前向2015仅当前/最近一个计划；Clone只原quota/mode，清两项plan，设置/关闭不清cycle。
+
+`xnode traffic policy apply --json` stdin为精确 `node_id/policy_id/node_quota_bytes/node_usage_mode/reset_policy` 五字段，reset_policy可null，其余必含非null；拒绝重复/未知/尾值。严格旧四字段request和旧三字段received仍读：旧request只更新quota/mode、保已收plan。旧ID是紧凑JSON `[quota,mode]` SHA256；新ID覆盖 `[quota,mode,canonical reset_policy]`，plan ID只关联plan内容而独立于quota/mode。legacy receipt ID与合并已有plan后的持久canonical A ID按实际内容分列，只关联不排序。center sender总明确第五字段；旧Node拒绝时保中心Saved和真实sync失败，不改发旧格式冒已收到计划。
+
+safe data仍精确 `node_id/policy_id/saved/applicability/execution/enforcement/recovery/failure_phase` 八字段，准确匹配本次目标/request ID；Node保存不表示未来到期或Core执行。独立A及唯一当前/最近进度在同库 `traffic.node_quota`/`traffic.node_a_cycle` 原WithStateTx原子关联，无source仍可保存；原Bundle4/7不扩、原Push启动/窗口可信规则保持。公开InitNode只初始化可证明新库的准确Node零counter/空boot，已有库缺行保错误，不改变旧初始化成功语义。
 
 `traffic.policy.apply` / `traffic.eligibility.apply` 的领域adapter顺序为 N08-F04 持久化最新策略 → N06-F01 评估 → N06-F05 实际执行。普通配置Apply在检查成功后才提交本次匹配策略；不能借该独立策略入口提前提交尚未通过检查的Bundle。节点返回真实执行结果，失败不冒充已限制。
 

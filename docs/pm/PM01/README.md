@@ -1,5 +1,10 @@
 # PM01 — Node Platform Foundation
 
+## Node A 显式固定周期 #2048
+
+RunAgent 将本人同 DB 绑定到原连续 traffic owner；首个及正常 tick 在 blocked/source/采集前调用 fixed 到期短事务，然后沿原采集/F01/F05执行。准确 A cycle 与最近计划 last/commit/next 同事务，重启不重清同边界、auto 不写 manual epoch；Apply/A/B/manual 与 tick 仍串行。新 `node_a_cycle` collector 经同 owner 只读队列，读取不安排到期或执行。实现、独立 VM/Core/事务及正常页面亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，永久owner及原退出顺序保持。
+
+
 ## Node A 显式周期重置 #1831
 
 `xnode traffic reset --json`以精确node_id stdin进入原RunAgent registry及同一连续owner，与Apply/A/B/tick/确认串行。准确Node counter cycle和单项manual epoch在原SQLite事务提交；随后按当前A/最近B/本地到期调用原reconcile(false)。八字段safe data在失败时仍输出，CLI非零退出保留提交与执行的分别事实。readonly Snapshot/确认保持；永久ownership不变，见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。

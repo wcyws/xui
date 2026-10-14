@@ -1,5 +1,10 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## Node A fixed 可缺历史观察 #2048
+
+原完整snapshot新增独立可缺 `node_a_cycle`，同 owner 只读提供当前/最近计划及last/commit/next、当次execution/安全阶段/observed_at；IPC只投影安全九字段，不泄内部cause。坏段只使本段不可消费，成功NodeID在直接read及default raw保存两入口均核目标。原五段/确认、F11→提交后F12→独立完整raw保存仍各保真实结果；正常GET仅读同库，旧complete不确认当前在线或施限。实现和PM本人不同输入、原poller/零写零SSH/同key新进程-browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
+
+
 ## 按需 Node 持久计数消费者 #1831
 
 PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition调用原ParseNodeSnapshot，只消费成功traffic段并核source/目标。原六字段及行时间保留，另加Controller read_at；它不证明采集新鲜度或完整性，Node=null仍保方向组。其他段独立错误不抹去有效traffic；不写中心snapshot、不触发F11/F12、不改变polling、readonly runtime_confirmation或Dashboard readiness。见[PM10合同与独立验收](../PM10/workers/node-a-traffic.md#pm独立验收与交付)。
