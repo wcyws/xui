@@ -146,12 +146,6 @@ try:
  base='http://127.0.0.1:'+str(f['controller_port']);controller=start_controller('controller-initial')
  main={'id':f['client_id'],'uuid':f['vless_uuid']};denied={'id':f['denied_client_id'],'uuid':f['denied_uuid']};fixed={'kind':'fixed','first_reset_at':f['first_reset_at'],'interval_seconds':f['interval_seconds']}
  http('/api/v1/nodes/'+f['node_id']+'/traffic-policy','node-A-policy','PATCH',{'quota_bytes':f['node_quota_bytes'],'node_usage_mode':'outbound_only'})
- browser('save')
- for which in ['denied','empty','orphan']:
-  id=f[which+'_client_id']
-  if which!='denied':http('/api/v1/clients','create-'+which,'POST',{'id':id,'name':id,'email':id+'@proof.test','vless_uuid':str(uuid.uuid4()),'hy2_auth':id+'-auth','xray_user_stat_identity':id+'@stats.test'},200)
-  http('/api/v1/clients/'+id+'/traffic-policy','plan-'+which,'PATCH',{'quota_bytes':f['quota_bytes'],'enabled':which!='denied','reset_policy':fixed})
- http('/api/v1/clients/'+f['orphan_client_id'],'delete-orphan','DELETE')
  http('/api/v1/nodes/'+f['node_id']+'/draft','normal-draft','PATCH',json.loads((root/'draft-request.json').read_text()))
  push=http('/api/v1/nodes/'+f['node_id']+'/push','normal-push','POST',{},202)['data'];task_id=push['id']
  def pushed():
@@ -159,6 +153,12 @@ try:
   if task['status'] in ['failed','cancelled']:raise RuntimeError('normal Push failed')
   return task['status']=='succeeded'
  until(pushed,40);node_snapshot('after-normal-push')
+ browser('save')
+ for which in ['denied','empty','orphan']:
+  id=f[which+'_client_id']
+  if which!='denied':http('/api/v1/clients','create-'+which,'POST',{'id':id,'name':id,'email':id+'@proof.test','vless_uuid':str(uuid.uuid4()),'hy2_auth':id+'-auth','xray_user_stat_identity':id+'@stats.test'},200)
+  http('/api/v1/clients/'+id+'/traffic-policy','plan-'+which,'PATCH',{'quota_bytes':f['quota_bytes'],'enabled':which!='denied','reset_policy':fixed})
+ http('/api/v1/clients/'+f['orphan_client_id'],'delete-orphan','DELETE')
  probe(main,f['probe_bytes'],'new-connection-before-depletion',True);probe(denied,f['probe_bytes'],'disabled-before',False)
  probe(main,f['deplete_bytes'],'real-core-depletion',True)
  def depleted():
