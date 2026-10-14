@@ -56,6 +56,13 @@ func cycleTime(raw sql.NullString) (*time.Time, error) {
 	if err != nil {
 		return nil, err
 	}
+	if t.IsZero() {
+		return nil, errors.New("client cycle time must be an occurred UTC fact")
+	}
+	_, offset := t.Zone()
+	if offset != 0 {
+		return nil, errors.New("client cycle time must be UTC")
+	}
 	t = t.UTC()
 	return &t, nil
 }
@@ -108,6 +115,26 @@ func (r *Repository) GetClientCycle(ctx context.Context, id string) (domain.Clie
 		if err = json.Unmarshal([]byte(recent.String), &p); err != nil {
 			return domain.ClientCycleView{}, err
 		}
+		if next.Valid {
+			n, err := cycleTime(next)
+			if err != nil {
+				return domain.ClientCycleView{}, err
+			}
+			due, ok := p.LatestDue(*n)
+			if !ok || !due.Equal(*n) {
+				return domain.ClientCycleView{}, errors.New("client cycle next boundary association mismatch")
+			}
+		}
+		if last.Valid {
+			l, err := cycleTime(last)
+			if err != nil {
+				return domain.ClientCycleView{}, err
+			}
+			due, ok := p.LatestDue(*l)
+			if !ok || !due.Equal(*l) {
+				return domain.ClientCycleView{}, errors.New("client cycle last boundary association mismatch")
+			}
+		}
 		v := p.ID()
 		out.RecentPlanID = &v
 		if !plan.Valid || plan.String != v {
@@ -143,9 +170,7 @@ func (r *Repository) GetClientCycle(ctx context.Context, id string) (domain.Clie
 		if err = decodeClientCycle([]byte(cycle.String), &c, id); err != nil {
 			return domain.ClientCycleView{}, err
 		}
-		if c.ClientID != id {
-			return domain.ClientCycleView{}, errors.New("client cycle target mismatch")
-		}
+
 		out.LastCycle = &c
 	}
 	if failure.Valid {
@@ -153,9 +178,7 @@ func (r *Repository) GetClientCycle(ctx context.Context, id string) (domain.Clie
 		if err = decodeClientCycleFailure([]byte(failure.String), &f, id); err != nil {
 			return domain.ClientCycleView{}, err
 		}
-		if f.ClientID != id {
-			return domain.ClientCycleView{}, errors.New("client cycle failure target mismatch")
-		}
+
 		out.LastFailure = &f
 	}
 	if recent.Valid != plan.Valid || recent.Valid != next.Valid || (out.LastResetAt == nil) != (out.LastCommittedAt == nil) {
@@ -240,6 +263,11 @@ func decodeClientCycle(raw []byte, c *domain.ClientCycle, id string) error {
 			continue
 		}
 		r := n.Received
+		switch r.FailurePhase {
+		case "", "owner", "save", "source", "unavailable", "collection", "pairing", "evaluate", "enforcement", "recovery":
+		default:
+			return errors.New("invalid synchronization receipt phase")
+		}
 		rf, err := policy.StrictObject(nf["received"], "node_id", "client_id", "policy_id", "saved", "applicability", "execution", "enforcement", "recovery", "failure_phase")
 		if err != nil {
 			return err
@@ -258,9 +286,17 @@ func decodeClientCycle(raw []byte, c *domain.ClientCycle, id string) error {
 			}
 		}
 		if r.Recovery != nil {
+			switch r.Recovery.FailurePhase {
+			case "", "input", "source", "evaluate", "install", "enforcement":
+			default:
+				return errors.New("invalid synchronization recovery phase")
+			}
 			re, err := policy.StrictObject(rf["recovery"], "restored", "enforcement", "failure_phase")
 			if err != nil {
 				return err
+			}
+			if bytes.Equal(bytes.TrimSpace(re["restored"]), []byte("null")) || bytes.Equal(bytes.TrimSpace(re["failure_phase"]), []byte("null")) {
+				return errors.New("null synchronization recovery fact")
 			}
 			if len(re) != 3 {
 				return errors.New("incomplete synchronization recovery")
@@ -325,6 +361,11 @@ func checkCycleEnforcement(e *policy.EligibilityEnforcement, node, id string) er
 		}
 	}
 	for _, r := range e.Recorded {
+		switch r.Reason {
+		case "", "disabled", "expired", "quota_exhausted", "node_quota", "parent_disabled", "no_members":
+		default:
+			return errors.New("invalid synchronization record reason")
+		}
 		switch r.Scope.Type {
 		case "node":
 			if r.Scope.ID != node {

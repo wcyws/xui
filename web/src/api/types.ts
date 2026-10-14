@@ -677,7 +677,7 @@ export interface NodeClientBinding extends AssignClientInput {
 export type NodeUsageMode = 'max_in_out' | 'sum_in_out' | 'outbound_only';
 export interface FixedResetPolicy { kind: 'fixed'; first_reset_at: string; interval_seconds: DraftNumber }
 export interface NodeQuotaPolicy { node_id: string; quota_bytes: DraftNumber; node_usage_mode: NodeUsageMode; reset_policy?: FixedResetPolicy | null }
-export interface ClientTrafficPolicy { client_id: string; quota_bytes: DraftNumber; enabled: boolean; expires_at: string | null; reset_policy?: FixedResetPolicy | null }
+export interface ClientTrafficPolicy { client_id: string; quota_bytes: DraftNumber; enabled: boolean; expires_at: string | null; reset_policy: FixedResetPolicy | null }
 export interface NodeQuotaPatch { quota_bytes?: DraftNumber; node_usage_mode?: NodeUsageMode; reset_policy?: FixedResetPolicy | null }
 export interface ClientTrafficPatch { quota_bytes?: DraftNumber; enabled?: boolean; expires_at?: string | null; reset_policy?: FixedResetPolicy | null }
 export interface PolicyEnforcement {

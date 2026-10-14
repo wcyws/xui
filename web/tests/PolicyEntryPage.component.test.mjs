@@ -36,7 +36,7 @@ try {
       const input = JSON.parse(options.body);
       assert.equal(input.enabled, false);
       assert.equal(input.expires_at, '2030-01-02T03:04:05.123456789Z');
-      return response({ saved: true, policy: { client_id: 'client', ...input }, sync: { client_id: 'client', policy_id: 'id', nodes: [] } });
+      return response({ saved: true, policy: { client_id: 'client', reset_policy:null, ...input }, sync: { client_id: 'client', policy_id: 'id', nodes: [] } });
     }
     throw new Error(`unexpected ${path}`);
   };

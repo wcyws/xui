@@ -1008,7 +1008,7 @@ function isNodeQuota(value: unknown): value is NodeQuotaPolicy {
 }
 function isClientTraffic(value: unknown): value is ClientTrafficPolicy {
   return isObject(value) && isNonEmptyString(value.client_id) && isQuota(value.quota_bytes) &&
-    typeof value.enabled === 'boolean' && (value.expires_at === null || isTimestamp(value.expires_at)) && (value.reset_policy === undefined || value.reset_policy === null || isClientFixedReset(value.reset_policy));
+    typeof value.enabled === 'boolean' && (value.expires_at === null || isTimestamp(value.expires_at)) && (value.reset_policy === null || isClientFixedReset(value.reset_policy));
 }
 function isPolicyEnforcement(value: unknown): boolean {
   return value === null || isObject(value) && ['node_id', 'revision_id', 'core_type', 'core_boot_id'].every((k) => typeof value[k] === 'string') &&
@@ -1273,7 +1273,9 @@ function isClientCycle(v: unknown, id: string): v is ClientCycle {
    const s=c.sync;
    if (!isObject(s) || s.client_id !== id || typeof s.policy_id !== 'string' || s.failure_phase !== undefined && !['eligibility','bindings','synchronize'].includes(String(s.failure_phase)) || !Array.isArray(s.nodes) || c.sync_recorded_at === null ||
     !s.nodes.every(n => isPolicyNode(n) && isObject(n) && (n.received === null || isObject(n.received) && n.received.client_id === id && n.received.policy_id === s.policy_id &&
-     (n.received.enforcement === null || isObject(n.received.enforcement) && n.received.enforcement.node_id === n.node_id && n.received.enforcement.core_type === 'xray')))) return false;
+     [n.received.enforcement, isObject(n.received.recovery) ? n.received.recovery.enforcement : null].every(e => e === null || isObject(e) && e.node_id === n.node_id && e.core_type === 'xray' && isNonEmptyString(e.revision_id)) &&
+     ['','owner','save','source','unavailable','collection','pairing','evaluate','enforcement','recovery'].includes(String(n.received.failure_phase)) &&
+     (n.received.recovery === null || isObject(n.received.recovery) && ['','input','source','evaluate','install','enforcement'].includes(String(n.received.recovery.failure_phase)))))) return false;
    if (!(c.sync_error === null || exact(c.sync_error,['code','message']) && isObject(c.sync_error) && c.sync_error.code === 'traffic.client_cycle_sync_failed' && c.sync_error.message === 'client cycle synchronization failed')) return false;
   }
  }
