@@ -1,6 +1,6 @@
 # Node A 显式固定周期与离线自动重置 #2048
 
-版本：v2，2026-10-14。行为沿原 v1；按实查补六个现有测试接缝，授权取 version3。当前实现/证明仍在唯一 Worker，尚未 PM 独立验收，不是产品已交证明。
+版本：v3，2026-10-14。行为沿原 v1；授权取 version4，在前次迁移夹具补项上仅增加原 Agent 快照键计数测试。当前唯一 Worker 已交回完整实机原件，继续最后定向回归与材料；尚未 PM 独立验收。
 
 ## 可验收结果与执行身份
 
@@ -79,7 +79,7 @@ catalog 仅 C23-F01、N08-F04、N01-F01、N01-F03、N06-F11、N02-F08、N10-F06�
 
 ## 实际写入子集与文档责任
 
-原授权 `/work/xui/.local/supervisor-auto-cycle-20261014/allowlist.json` version3，SHA256 `a92d6231764b33cfb40fb034f01c2c83ba37ad6abc8e55dc37c4d3b9dc473632`；assignment SHA256 `8a2b3ae8163b4c961d710b6578e8dd9009fe0dab0494effbebb9df3fdaf00e77`。前次 Controller 迁移测试补项与本次六个现有测试 [实际发布](https://github.com/wcyws/xui/issues/2048#issuecomment-6169783181) 保持原产品/永久 owner。共享 `.local` 文件不等于 Git 自动同步；本次合同精确提交由 PM 发给原 Worker fetch/read/integrate 并回执。下列 70 个精确路径为本次冻结子集，允许按真实需要更少写；需其它路径先反证给 PM，不自行扩目录。PM 可在原 74 上限内明确修订本合同后定向传版。
+原授权 `/work/xui/.local/supervisor-auto-cycle-20261014/allowlist.json` version4，SHA256 `91253d2fbc9576d72386066dcd83378405200b4ecc4c4353f88cc0f9f3b3d915`；assignment SHA256 `771200755d1888a821a8ff147bbb55110cc731537ac4a80b3892dd1f2ab594a7`。前次迁移夹具补项保持；本次仅加原 Agent 快照计数测试 [实际发布](https://github.com/wcyws/xui/issues/2048#issuecomment-6171290581)，产品/永久 owner 保持。共享 `.local` 文件不等于 Git 自动同步；本次合同精确提交由 PM 发给原 Worker fetch/read/integrate 并回执。下列 71 个精确路径为本次冻结子集，允许按真实需要更少写；需其它路径先反证给 PM，不自行扩目录。PM 可在原 75 上限内明确修订本合同后定向传版。
 
 Worker 仅写下列产品/证明及本文件的实际实现/材料与证据段，PM 在收到提交后单写其余 current/catalog，阶段内无共享 tracked 双 writer。
 
@@ -122,6 +122,7 @@ internal/controller/store/traffic/client_policy_test.go
 internal/controller/store/traffic/contributions_test.go
 internal/node/metrics/node_snapshot_test.go
 internal/node/ipc/telemetry/snapshot_handler_test.go
+internal/node/agent/run_test.go
 internal/contracts/trafficpolicy/node_cycle_test.go
 migrations/controller/traffic/node_cycle_test.go
 internal/node/state/trafficpolicy/node_cycle_test.go
@@ -162,6 +163,8 @@ docs/catalog/API_COMMANDS.md
 ```
 
 现 Controller migration composition 的精确清单/计数随前向定义同步；保“原14到2014”夹具真边界及旧 row/schema/冲突/无敏感日志断言，不跳过失败或改旧2010。新2015追加在原三项 Definitions 后，保原 `[0]`/`[:2]` 旧夹具意义。此次六个补项：前四仅将原无列 Node A INSERT 明确为 `(node_id,quota_bytes,mode)`，保删除/Guard/Diff原业务与断言；后两个 traffic 测试仅修原2014前置后的升级/reopen精确期望和消息，纳入2015及现3007/3008，原入账/rollback/key/行列断言保持。共享已授权 helper 明确保原11步到2014；基线已有精确3006期望漂移单独记录，不归因本题。新/旧 wire、核心 state/transaction/owner 和新独立段用必要定向证明；HTTP/domain 可由真实 production 集成覆盖，不逐层写重复测试。
+
+`internal/node/agent/run_test.go` 仅限 `TestRunAgentServesPersistentSnapshotAndStops` 固定快照键计数 7→8 及对应失败提示，保原 schema、六段结构/具体值、证书隔离、counter、IPC/Agent 退出及资源断言。新独立段证明仍在原授权测试内；缺 XRAY/controller/evidence 环境的原生产矩阵整包失败与本题定向/实机结果分别记录，不省略必要验证。
 
 ## Reference 实读与采用
 

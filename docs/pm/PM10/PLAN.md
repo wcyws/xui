@@ -1,6 +1,6 @@
 # PM10 当前能力计划
 
-当前目标 [#2048](https://github.com/wcyws/xui/issues/2048)：正常 Nodes 明确 fixed 计划，经原 A/SSH/CLI/IPC 到同 Node DB/唯一 owner，Controller 离线自动清准确 cycle 后按当前 A/最近 B/expiry 实际施限，原 snapshot/default poller 和同 DB/key 正常详情读回。已冻结 [唯一合同 v2](workers/node-a-auto-cycle.md) 的有限规则、授权version3下实际70路径子集、可替换输入材料与 PM 派工前独立 oracle；唯一 detached Worker 已取得首段实机原件，继续完整证明及实际迁移回归修复，随后 PM 独立亲验、同 PR 产品/current/catalog 合并及 Worker/资源收口。当前尚未产品验收，完整 calendar/B 自动周期保持未交；唯一分支/PR 与真实生命周期取 #2048/消息箱。
+当前目标 [#2048](https://github.com/wcyws/xui/issues/2048)：正常 Nodes 明确 fixed 计划，经原 A/SSH/CLI/IPC 到同 Node DB/唯一 owner，Controller 离线自动清准确 cycle 后按当前 A/最近 B/expiry 实际施限，原 snapshot/default poller 和同 DB/key 正常详情读回。已冻结 [唯一合同 v3](workers/node-a-auto-cycle.md) 的有限规则、授权version4下实际71路径子集、可替换输入材料与 PM 派工前独立 oracle；唯一 detached Worker 已交回完整实机原件和资源释放，继续最后快照定向回归与准确材料，随后 PM 独立亲验、同 PR 产品/current/catalog 合并及 Worker/资源收口。当前尚未产品验收，完整 calendar/B 自动周期保持未交；唯一分支/PR 与真实生命周期取 #2048/消息箱。
 
 [#2016](https://github.com/wcyws/xui/issues/2016) 正常 Clients 中心当前 B 与当前 Binding 节点最近持久观察的目标 Client B 独立只读视图已实现，并通过 integrating PM10 本人新 literal/DB/key 的正常生产亲验。具体 DTO/错误/附属入口、独立输入-oracle、可运行材料及边界见 [唯一任务](workers/client-observation.md#pm-独立验收与产品收口)。正常 Controller/嵌入 SPA、同 DB/key 新进程/browser、真实读失败与明确恢复、全部 16 表/schema/BLOB 和 GET 零写零 SSH 均有原件；原默认 polling 单独分类。实现、授权 current/catalog 与调用双方在唯一 [PR #2017](https://github.com/wcyws/xui/pull/2017) 交付；Git/Worker 生命周期精确结果取原 Issue/消息箱。
 
