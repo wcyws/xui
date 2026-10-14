@@ -65,7 +65,7 @@ reference_projects/<owner>__<repository>/
 | PM07 | Controller Deployment | Xray-install 的版本/目录；Xray-core 的配置测试和进程参数 |
 | PM08 | Node Core/单配置 Apply | Xray-core 的配置测试、进程/Stats/API；Xray-install 的 service/FHS；单配置结果按 PRODUCT，不恢复旧双 Slot |
 | PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui 的常用状态与统计展示 |
-| PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅 |
+| PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅。Node A 显式 fixed 的实际固定源/采用取舍见下方及 [#2048 唯一合同](../pm/PM10/workers/node-a-auto-cycle.md#reference-实读与采用) |
 | PM11 | Relay | X-Panel 的入口/落地流程；Xray-core 的协议字段 |
 | PM12 | Domain/Certificate | 已选 acme.sh 的 Node ACME 适配；lego 作 ACME/DNS 与文件读写对照；X-Panel 产品流程。Node 自治与 Controller 显式 PEM HTTPS 来源分开 |
 | PM13 | System Operations | 无默认外部项目；Debian/Linux行为及实际OpenSSH/x.crypto SSH库为依据。单次命令定向读固定OpenSSH session.c、Debian bash/dash、x.crypto session.go；React cleanup与1Panel明确host/textarea交互仅用于当前System确认，拒PTY/批量/模板/分行trim。实际版本/采用与排除见[#2041 Reference](../pm/PM13/workers/custom-command.md#reference-与取舍) |
@@ -75,6 +75,10 @@ reference_projects/<owner>__<repository>/
 | PM17 | Draft/Revision | Remnawave 的 Config/Revision 关系；3x-ui 的编辑、Raw JSON 和 round-trip |
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
+
+### Node A 显式 fixed 的定向来源 #2048
+
+Integrating PM10 实读并核固定源：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/job/periodic_traffic_reset_job.go`、`internal/web/service/traffic_writer.go` 及 web 注册/model 的相关段；Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Services/TrafficResetService.php` 核心事务、`app/Models/User.php` 到期判定、`app/Console/Kernel.php` 调度。采用显式设置、一个串行 writer、cycle 与持久 last/next 同事务及事务后分别记录执行；不采用 central cron、套餐/expiry anchor、系统默认、月历规则、manual 挪 next、inbound/client 重置范围、日志/cache/hook 或额外恢复/放行。本题沿原 Node owner/DB，自行定义已授权 fixed 的原 anchor+秒间隔、最新到期一次处理，Reference 不替用户设置时间。具体行为/原件/hash 与尚未实现/亲验的阶段取 [唯一合同](../pm/PM10/workers/node-a-auto-cycle.md)。
 
 ## 什么时候拉源码
 
