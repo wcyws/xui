@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 Node A 显式固定周期 #2048
+
+Integrating `PM10-2048` 正在交付正常 Nodes 显式首 UTC 时刻/固定秒间隔、原独立 A 同步、同 Node owner 离线自动清 cycle/施限及原完整观察的产品闭环。已冻结行为、实际授权子集、唯一 Worker 和 PM 独立输入/最小材料见 [唯一任务](workers/node-a-auto-cycle.md)；此阶段尚未实现或亲验，不把保存计划或新增 timer 称完成。计划关闭保最近进度、相同计划复用、错过边界只处理最新一次，原 manual/raw/B/窗口可信性保持。
+
+唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / `codex/pm10-node-a-auto-cycle-2048`，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，完整日历周期与 Client B 自动周期仍后继，不恢复 accepted 旧 Role。
+
 ## 当前 Client B 持久观察视图 #2016
 
 [#2016](workers/client-observation.md) 由 integrating `PM10-2016` 接通并完成 PM 独立产品亲验，唯一 [产品 PR #2017](https://github.com/wcyws/xui/pull/2017) 同时交付实现、授权 current/catalog 与调用双方合同，永久 ownership 保持。正常 Clients 的实际 Client 下，独立 bodyless `/observation` 只读中心当前 B 与每个当前 Binding（含 disabled）节点最近持久观察中的精确 Client B；中心判定/读取、原 Node 观察、原 Controller 接收与本次 detail 读取时间分列，已知值比较为相同/不同，缺源为未知。历史比较不能确认当前在线、同步或执行，原 `/traffic` 历史解绑账本与 null/零保持。
