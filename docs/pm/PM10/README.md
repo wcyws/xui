@@ -2,9 +2,9 @@
 
 ## 当前 Client B 显式固定中央周期 #2050
 
-Integrating `PM10-2050` 正在按 [唯一合同 v1](workers/client-b-auto-cycle.md) 交付完整 B fixed 能力：正常 Clients 明确首 UTC/秒间隔、同DB计划与原子cycle/进度、独立中央运行、事务外原F12和该次持久结果、同DB/key新进程/browser读回。合同冻结、实现、独立亲验和资源收口属同一目标；当前尚未产品验收。Worker只返回产品/证明提交，PM负责唯一PR集成及current/catalog完整语义。
+Integrating `PM10-2050` 已在唯一 [PR #2051](https://github.com/wcyws/xui/pull/2051) 集成固定 Worker 实现；本人定向 Go 32 顶层/16 子例、REST/组件/类型检查和正常 build 通过，旧18项 DB 正常前向2016/同 key 二次0迁移/17原表旧列及BLOB保持已亲验。完整 [合同 v1](workers/client-b-auto-cycle.md) 能力为：正常 Clients 明确首 UTC/秒间隔、同DB计划与原子cycle/进度、独立中央运行、事务外原F12和该次持久结果、同DB/key新进程/browser读回。合同冻结、实现、独立亲验和资源收口属同一目标；当前尚待 PM 不同 Heron173 输入的正常 VM/Core 亲验、最终材料及合并/子链资源收口，未产品验收。Worker只返回产品/证明提交，PM负责唯一PR集成及current/catalog完整语义。
 
-计划absent保留/null关闭、相同当前/最近恢复保进度，保存/manual不移动自动周期；候选只为当前真实Client，不依赖Node/Binding/SSH或B启用到期。F11/manual/due按成功写提交顺序，迟报入当前cycle；已提交与这次F12/未知收据分开。原Node A/manual/F11-F12、history/raw和保全保持，full calendar/当前全局执行保证不并入。亲验预选不同Heron literal/173秒、新DB/key及oracle已在派工前保存；具体版本、精确55路径与最低证明见本合同。
+计划 absent 保留、null 关闭；相同当前或最近内容恢复保进度，不同内容须未来首边界。F03 在原 caller WithTx 取得写权后 GetTx 核身份并合并当时 policy/进度；保存与 manual 不清或移动自动周期。中央候选不依赖 Binding/Node/SSH、B 启用或到期，缺 Usage 保 null，保留的孤立 policy/history 不再处理。F11/manual/due 沿成功写提交顺序，迟报增量入当前 cycle；原 A、history/lifetime/raw/水位/source 与完整 manual Task/admission 保持。自动不建 Task/重放/重试/同步历史；完整日历及当前全局执行保证仍后继。
 
 合同 freeze `ab860a1857a989058ab91455efa320209fc0763a`，唯一 [PR #2051](https://github.com/wcyws/xui/pull/2051)。唯一 `WORKER-PM10-2050` 从该提交 detached 启动于项目内 `worker-pm10-client-b-auto-cycle-2050` 工作树；PM已核真实持久 thread/非空首turn、实际Sol/high never/full和独立列表，Worker本人startup/status确认实际取得同一提交与合同hash。当前启动证据与精确生命周期留 #2050/消息箱，本段不代替产品接受。
 
@@ -14,7 +14,7 @@ Integrating `PM10-2048` 已实现并独立亲验正常 Nodes 显式首 UTC 时�
 
 PM 用派工前预选的新 Node/身份/A/149秒输入和全新 DB/key，亲跑正常 UI、原 SSH/CLI/IPC、用户 VM 与官方 Core：耗尽后离线跨界的允许/拒绝控、同边界新量、关闭恢复/重启/manual、真实 counter 先写后的进度失败回滚、遗漏边界与已提交 unavailable 均有原件。原 default raw、GET 零写零 SSH、同库新进程/browser通过；另用正常无观察 overlay binary 重读，全部表/schema/raw保持。行为、入口及必要失败/环境限制见 [唯一任务与 PM 验收](workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 
-唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / [PR #2049](https://github.com/wcyws/xui/pull/2049)，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，完整日历周期与 Client B 自动周期仍后继。精确 Git/Worker 自然终态及收口取原 Issue/消息箱。
+唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / [PR #2049](https://github.com/wcyws/xui/pull/2049)，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，Client B fixed 已由 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口) 接通，完整日历周期仍后继。精确 Git/Worker 自然终态及收口取原 Issue/消息箱。
 
 ## 当前 Client B 持久观察视图 #2016
 
@@ -158,7 +158,7 @@ PM 以不同 literal、全新 DB/key 亲跑原 Push/SSH/CLI/UDS/Agent/官方 Cor
 
 ## Client B 账本与节点贡献读取 #1827
 
-integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。持久同步/执行展示、自动周期仍后继；Node A reset/读取由#1831接通；显式Client B reset已由#1829接入，不重开accepted历史。
+integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。账本本身不确认同步/执行；关联自动周期结果由 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口) 独立提供，当前执行保证仍后继；Node A reset/读取由#1831接通；显式Client B reset已由#1829接入，不重开accepted历史。
 
 PM已独立核固定产品与Worker的18个产品blob相同，亲验真实Controller/migrations/SQLite/原F11/嵌入SPA八项场景，精确大字节、周期/历史分离、全部贡献/原来源时间、空/零、真实404/DB500/停服网络错误、迟到目标/保编辑及同库重开通过。全表logical digest证明纯读不变，必要定向检查/build通过；产品合并及Worker接受/自然final/归档读回/完整ignored保全和干净资源终态只在[#1827终包](https://github.com/wcyws/xui/issues/1827)记实际事实，PM自身由Supervisor验收归档。
 
@@ -181,15 +181,15 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 
 - 两层额度：Node A独立累计/执行，耗尽使本节点全部用户不可用；Client B由中心按稳定全局Client身份汇总各节点贡献，节点执行中心最近下发的用户限制。
 - [#1978静态链接读侧](../PM15/workers/static-links.md)已接通只消费原 GetClientEligibility(ctx,id,now)、GetNodePolicy 与完整当前 Binding：B 缺 policy/disabled/expired/quota exhausted 限制导出，A 缺行未知、真实零阻断，中心正 quota 不证明 Node 尚有额度或已执行。C23-F10 `ExplainUnavailable(UnavailabilityInput)`只组合调用方已读普通安全值，无 DB/SSH/telemetry/readiness；Node A/B/所选入站决定与中心资格分层，unknown 不造零/false，已知 Node false 不被中心 B=true 覆盖。F01仅在双方事实已知且安全关联时提示中心/Node A quota-mode或Client B eligible-reason-expiry差异待同步，不自动同步或覆盖任一侧限制。原 ledger/周期/离线/同步执行边界不变，PM独立真实provider/限额反证和生产poll独立写证明取唯一任务。
-- `C23-F05/C02-F40`原账本读侧先检查同库Client存在，再复用原GetClientLedger；一份可空Usage给全局B周期/历史，全部Watermarks给已入账节点lifetime与原source/time，不按当前Binding过滤。已接Clients页首次/显式刷新，精确int64/UTC纳秒、null/零和失败保持。[#2016附属 `/observation`](workers/client-observation.md)已接通独立中心当前B/当前Binding最近持久观察B读侧，使用C09-F07/C23-F12纯getter/C03-F04安全详情并通过PM独立生产亲验；历史值比较不构造当前同步/执行保证。
+- `C23-F05/C02-F40`原账本读侧先检查同库Client存在，再复用原GetClientLedger；一份可空Usage给全局B周期/历史，全部Watermarks给已入账节点lifetime与原source/time，不按当前Binding过滤。已接Clients页首次/显式刷新，精确int64/UTC纳秒、null/零和失败保持。[#2016附属 `/observation`](workers/client-observation.md)已接通独立中心当前B/当前Binding最近持久观察B读侧，使用C09-F07/C23-F12纯getter/C03-F04安全详情并通过PM独立生产亲验；历史值比较不构造当前同步/执行保证。 附属 `/traffic/cycle` 从同库一个已提交只读视图核当前身份并读取 nullable plan/progress/最近成功与有限失败；当前/历史关联、中心 commit 和那次 F12/unknown 分开，不触发 due/F12/Task/SSH，具体 DTO 取 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
 - `C09-F07 ListClientNodes` 归 PM10：只组合 PM04 C01-F19 的完整当前 Binding 与 C23-F05 已交 repository 的可空已入账 lifetime 水位；保留 disabled/顺序/空与缺 Client 区别。全局 B cycle 与历史解绑贡献仍只从 F05 读，不映射为每节点 B 周期；F07 不给资格、同步或实际应用状态。
-- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用，PM00 [#1459](https://github.com/wcyws/xui/pull/1459) 已让正式 Controller 每 30 秒经现有 SSH 链拉取并在同一已迁移 DB 入账；#1482 已交全局 B 资格只读判定，完整F11/F12生产链由#1809接通：原repository成功后对snapshot distinct ClientID（含duplicate/迟报）计算当前B并触达全部当前Binding候选，同owner保存独立资格、按真实source/effective限制执行并返回逐Node事实。同步失败不回滚入账或丢弃其他结果，显式setter由#1811接入；#1829显式Client B reset提交后也复用当前F12，保每Node真实结果，不重放周期mutation。
+- `C23-F11 IngestClientContributions(snapshot)`负责贡献去重入账；`C23-F12 SyncClientEligibility(clientID)`负责将中心用户可用性同步到关联节点。F11 的事务入账 repository 已通过独立验收，PM09 C22-F04 成功 traffic 子片已直接调用，PM00 [#1459](https://github.com/wcyws/xui/pull/1459) 已让正式 Controller 每 30 秒经现有 SSH 链拉取并在同一已迁移 DB 入账；#1482 已交全局 B 资格只读判定，完整F11/F12生产链由#1809接通：原repository成功后对snapshot distinct ClientID（含duplicate/迟报）计算当前B并触达全部当前Binding候选，同owner保存独立资格、按真实source/effective限制执行并返回逐Node事实。同步失败不回滚入账或丢弃其他结果，显式setter由#1811接入；#1829显式Client B reset提交后也复用当前F12，保每Node真实结果，不重放周期mutation。 #2050 自动到期提交后也复用原 F12；F11 的成功提交顺序和正增量算法不变，普通 F11/setter/manual 的 F12 不改旧自动周期收据。
 - 独立F12按owner成功保存顺序保存在同NodeDB精确metadata key，内容ID只关联不排序。raw Bundle仍为来源证据；新Push运行替换前覆盖已收资格，仅未接F12成员使用匹配种子，同effective成功后保存。完整wire/carrier/适用与执行结果、partial/blocked和退出合同见[资格同步任务](workers/client-eligibility-sync.md)。
 - PM10拥有中心B账本、节点A/本地贡献、策略/到期/reset与enforcement；PM04只给身份/关联，PM09搬运观察，PM07/PM08负责策略传输/应用。旧Inbound独立额度与每节点独立B不作为当前需求。
 - 节点保留持久累计贡献，中心保留已入账进度，重复采集/重连不能重复计入；连接恢复后补齐用量、重新汇总B并同步限制。具体wire/schema由对应实现任务冻结，不为此另造通用协议。
 - 中心离线继续服务并执行本地A及最近下发B限制，接受延迟或离线期间可能超额，不要求实时全局硬限额；中心离线不能清账或解除已下发限制。
 - Push、启动、重启、证书更新或恢复配置都重施加已知限制。Core counter意外清零保留XUI历史累计；主动清零不重置Core raw baseline。
-- `C23-F08`仍为用户reset唯一副作用入口；B 重置后收到的离线迟报用量计入新周期，可能占用新周期额度。
+- `C23-F08` 保原显式 manual ResetClientTraffic/Task/admission，并附属当前 Client B fixed 中央处理；正常 root 一次启动 1 秒串行检查，cancel 后真实等待有限结果收尾，先于 SSH/DB 关闭。latest due 在同一次原 WithTx 写 cycle/进度/未确认结果，网络事务外；重复边界、时钟回拨、同 key 重启不清已提交后的新量。B 重置后收到的离线迟报增量进入新当前周期。完整最小规则见 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
 
 ## 已验收子片：N06-F05 有效输入消费
 
@@ -360,7 +360,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；实际Core与完整Apply限制执行已由PM08/中心Push消费，持续本地计量和限制由#1805连续owner接通。PM17 Frozen/typed revision/创建服务及PM06 Bundle builder已交，不重新开发。
 
-已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。本连续owner子片不独立证明Bootstrap或其他Agent命令；后续F11→F12、A/B管理UI和显式Client B reset分别由#1809/#1811/#1829接入，丢回执后的有限现场确认由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；单独入账不证明节点实际执行，当前F12返回逐Node事实。中心离线继续服务、恢复补账并同步限制；正新增只加当前 B cycle，#1829 reset保history/raw/水位并复用当前限制执行，Node A reset由#1831接入同owner，自动周期仍缺。
+已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。本连续owner子片不独立证明Bootstrap或其他Agent命令；后续F11→F12、A/B管理UI和显式Client B reset分别由#1809/#1811/#1829接入，丢回执后的有限现场确认由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；单独入账不证明节点实际执行，当前F12返回逐Node事实。中心离线继续服务、恢复补账并同步限制；正新增只加当前 B cycle，#1829 reset保history/raw/水位并复用当前限制执行，Node A manual/fixed分别由#1831/#2048接入同owner，Client B fixed由#2050中央独立处理，完整日历周期仍缺。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
@@ -408,7 +408,7 @@ N05-F07 `traffic.NewTrafficSnapshotter(nodeID, counters.NewCounterRepo(db)).Snap
 
 PM 固定验收 `c18f99f05309b38c921839d4abbe397717db8394` 与 Worker `bcf276c6` 产品一致：node traffic 树 `e61c5a3d814a2576fda099639d09939d9f32d385`、shared traffic 树 `644d1990ae235af5e65e1e2e05cbbdd61178ba09`。按 task 冻结命令运行6主例/5子例 PASS（0.214s），无 SKIP。官方 pinned Xray→同次 compiler 双入口同用户→真实 Stats→production SQLite/reopen，证明逐行 DTO/时间、client 一份、node 命名；重复及重开读取全部 counter/raw/boot/cycle/time 不变。原部分提交/恢复、空/保因与零整体通过；未全仓test/lint或重跑无关 List/策略验收。
 
-中心 F11 repository 已按 nodeID+ClientID 的 lifetime 保存/推进水位，不能将 raw-reset `ComputeDelta` 用于贡献去重，不能再以 node/inbound/outbound 给 B 扣量；B reset 保留 lifetime/raw/已入账水位。Relay producer 仍须保证 managed service identity 不入普通 client maps；本片不证明完整 Relay。PM09 N10-F06 本机组合、F04 成功 traffic 消费及 PM00 #1459 正式远端 production poll 已交付；完整F11/F12资格同步仍待后继；Node Agent周期采集和正常Push已经交付，合同与生产证明见本次#1805和PM08/PM07 current。只读出口不表示节点限制已执行。PM09 文档交接已由 Supervisor 发布 [#805 精确位置](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)。
+中心 F11 repository 已按 nodeID+ClientID 的 lifetime 保存/推进水位，不能将 raw-reset `ComputeDelta` 用于贡献去重，不能再以 node/inbound/outbound 给 B 扣量；B reset 保留 lifetime/raw/已入账水位。Relay producer 仍须保证 managed service identity 不入普通 client maps；本片不证明完整 Relay。PM09 N10-F06 本机组合、F04 成功 traffic 消费及 PM00 #1459 正式远端 production poll 已交付；原 F11 提交后 F12 已由 #1809 接通，#2050 自动提交消费同一 F12；本只读出口不提供当前执行保证；Node Agent周期采集和正常Push已经交付，合同与生产证明见本次#1805和PM08/PM07 current。只读出口不表示节点限制已执行。PM09 文档交接已由 Supervisor 发布 [#805 精确位置](https://github.com/wcyws/xui/issues/805#issuecomment-5749442208)。
 
 
 [N03-F13 CounterRepo.List](workers/n03-f13-counter-list.md) 已通过 [PM 独立验收](https://github.com/wcyws/xui/pull/1351#issuecomment-5749332273)，由 [PR #1351](https://github.com/wcyws/xui/pull/1351) 交付；[Issue #1350](https://github.com/wcyws/xui/issues/1350)、[tracking #715](https://github.com/wcyws/xui/issues/715)、协调 #1346。最终合并/分支与目录回收事实见 tracking 收口记录。

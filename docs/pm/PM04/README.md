@@ -99,7 +99,7 @@
 - [#1962 跨节点入站Copy](../PM15/workers/cross-node-inbound-copy.md)新增 `UpsertBindingTx(ctx,tx,binding)`供原F04的transaction-bound adapter消费。原standalone完整upsert、校验/回调/时间/error保持；成员合并属于PM15 F08，保目标既有关联/Enabled/CreatedAt，仅新Binding显式bool。全局身份与B不复制；全部写入由F06同库事务提交。[#1990配置模板](../PM15/workers/inbound-templates.md)已接C08-F04同tx仅消费现ListBindingsByNodeTx全部target Binding占用集合，含disabled/悬空，避新ID意外激活原关联；不读源成员/GlobalClient或调用writer，既有身份/Binding原状态不变。用户随后原Clients显式关联已有GlobalClient，原Compile投影真实UUID/HY2Auth/stat；实现与PM独立新p2的占用集合保全/原Clients关联和新进程Compile亲验已通过，永久owner及原写侧语义不变。 [#1993 node模板](../PM15/workers/node-templates.md)已接F04在同tx只读全部target Binding并要求整个集合为空；disabled/空InboundIDs/悬空记录仍计存在，不能过滤、清除或合并。无source成员/GlobalClient读取或Binding writer，实例后仍原Clients显式关联已有身份/原Compile投影；reader及永久owner/原写侧不变；PM独立新p2已验证空配置但disabled/空IDs Binding真实409零写、原Clients显式关联两个P0 ID/enabled与同DB-key新Controller/browser原Compile消费真实UUID/HY2Auth/stat，完整38阶段15表含snapshot保全通过。
 
 - 一个全局 Client身份可绑定多个节点；Binding只负责 Client/Inbound关联与启用状态，用户 B总额度按全局 Client跨节点累计，不能复制为每节点独立额度。
-- PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。
+- PM10唯一拥有额度、到期、reset及账本副作用；PM04向 PM10提供稳定全局身份与节点关联只读视图。`C09-F09`只构造请求，不执行 reset。 [#2050 B fixed](../PM10/workers/client-b-auto-cycle.md)在 F03/附属 F08 取得同库写权后消费原 GetTx 核当前真实身份；GetTx 使用 supplied tx，无自有事务/DB lifecycle。删除后保留的 policy/ledger/history 不作为中央候选，不改身份/Binding 删除本义。
 - C09-F07 的当前绑定 + 已入账 lifetime 只读组合已按 [#1419](https://github.com/wcyws/xui/issues/1419) 转属 PM10；本领域 C01-F19 只提供完整 Binding，不解释 B 账本或节点运行状态。
 - 保存 Client/Binding不隐式改写节点运行配置；配置相关变更经中心持久化与明确 Push生效，运行限制同步由 PM10合同定义。
 - [#1978静态导出消费](../PM15/workers/static-links.md)已接通读取当前真实 Client 与完整 persisted Binding，但 applied 链接认证来自原不可变 Frozen 的最终所选成员；当前身份只作变化诊断，不覆盖历史。Binding present/enabled/所选 IDs 与当前中心 B 是独立限制，原源成员不能覆盖当前开关。saved_draft 才经原 CompileFrozen 使用当前身份并标未应用；不调用身份/Binding setter，不把 lifetime 水位或当前 B=true 当 Node 执行。正常同库/历史身份与saved新认证的PM独立证明取唯一任务。
@@ -138,7 +138,7 @@
 
 ### C01-F19 下游交接
 
-生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。PM10 #1419 已在 [client_nodes.go](../../../internal/controller/traffic/client_nodes.go) 用此完整 Binding 与 `GetClientLedger` 独立组合；C09-F03 已在同一短 WithTx 中使用 ListBindingsByClientTx 核身份及完整删除范围，见 #1835。本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。
+生产迁移后的同库 `storeclients.NewRepository(db, tx)` 可调用 `ListBindingsByClient(ctx, clientID)`；本次读取不使用 `tx`。返回完整 `[]clients.NodeClientBinding`，按 `NodeID` 升序，disabled 保留，存在 Client 无绑定给非 nil 空集；缺 Client 是保留 `sql.ErrNoRows` cause 的 NotFound。PM10 #1419 已在 [client_nodes.go](../../../internal/controller/traffic/client_nodes.go) 用此完整 Binding 与 `GetClientLedger` 独立组合；C09-F03 已在同一短 WithTx 中使用 ListBindingsByClientTx 核身份及完整删除范围，见 #1835。本 provider 不计算资格或额度，不承诺跨其他读取的事务快照。 #2050 自动中央提交不由 Binding 决定；事务外仍由原 F12 将全部当前 Binding（含 disabled/空关联）作为实际目标，水位/历史不补目标，不把中心清 B 当节点放行。
 
 ## PM17 生产消费
 
