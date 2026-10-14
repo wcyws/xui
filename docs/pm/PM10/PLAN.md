@@ -1,6 +1,6 @@
 # PM10 当前能力计划
 
-[#2050](https://github.com/wcyws/xui/issues/2050) 的 Client B 显式fixed完整能力正在由 integrating `PM10-2050` 推进：[唯一合同v1](workers/client-b-auto-cycle.md)冻结明确计划、中央独立检查、同库cycle/进度/结果原子提交、事务外原F12及正常纯读/UI闭环，实际55精确路径与派工前Heron173秒独立输入。唯一PR与唯一detached正式Worker同目标交付；实现/PM亲验/current-catalog/合并及子链资源收口完成前不称已交。原A/manual/F11-F12复用，不恢复accepted任务。
+[#2050](https://github.com/wcyws/xui/issues/2050) 已交显式 Client B fixed 完整能力：正常 Clients 输入、同库原子计划合并/中央 cycle 与进度、正常 root 独立检查、事务外原 F12 和关联有限结果、纯读页面及同 DB/key 新进程/browser 读回。PM 按派工前 Heron/173 秒不同输入亲验真实 SQLite/VM/官方 Core，证据、限制与精确版本取 [唯一合同](workers/client-b-auto-cycle.md#pm独立验收与产品收口)；产品/current/catalog 同 [PR #2051](https://github.com/wcyws/xui/pull/2051)，子链与资源收口取 #2050/消息箱。
 
 [#2048](https://github.com/wcyws/xui/issues/2048) 已实现并由 PM 独立亲验：正常 Nodes 明确 fixed 计划，经原 A/SSH/CLI/IPC 到同 Node DB/唯一 owner，Controller 离线自动清准确 cycle 后按当前 A/最近 B/expiry 实际施限，原 snapshot/default poller 和同 DB/key 正常详情读回。[唯一合同 v3与验收](workers/node-a-auto-cycle.md#pm-独立验收与产品收口)保授权version4/实际71路径、有限规则及可替换输入入口。PM派工前新literal/oracle亲跑全链、真实事务回滚/遗漏边界/unavailable及正常binary新browser重读已通过；本题VM资源释放和五保全hash相等。产品/current/catalog同 [PR #2049](https://github.com/wcyws/xui/pull/2049)，精确合并及唯一Worker接受/归档结果取 #2048/消息箱。
 

@@ -81,8 +81,9 @@
 | GET | `/api/v1/tasks?limit={positiveInteger}` | C02-F76 | C28-F04 | PM00；九字段Task wire；独立TasksPage由C29-F17消费 |
 | POST | `/api/v1/tasks/{id}/cancel` | C02-F01领域adapter | C06-F07 | PM00；taskID → cancellation result |
 | POST | `/api/v1/tasks/{id}/retry` | C02-F01领域adapter | C06-F08 | PM00；taskID → new Task; unknown先核对 |
-| GET | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 仅中心B事实；缺身份/策略404 |
-| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式B额度/启用/到期 → saved/policy/sync/sync_error；本 PATCH 不执行 reset；显式 reset 使用上列独立 POST，自动周期未实现 |
+| GET | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 仅中心 B 四字段及明确 reset_policy fixed/null；缺身份/策略404，不处理 due/F12 |
+| PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式 B quota/enabled/expiry 与 reset_policy presence → saved/policy/sync/sync_error；同 caller 短事务合并当前计划/进度，保存不清 cycle；automatic fixed 由正常 root 独立处理，manual POST保持 |
+| GET | `/api/v1/clients/{id}/traffic/cycle` | C02-F40附属handler | C23-F05附属reader | bodyless exact Client，同 DB 一个已提交只读视图的 nullable current/recent plan、last-next/commit、最近自动周期/有限失败与那次 safe F12/未知收据；common/no-store，不写/SSH/due |
 | GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A quota/mode及当前reset_policy或null；缺身份/策略404，不下发/执行 |
 | PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode与可选reset_policy：absent保留/null关闭/明确fixed → saved/policy/sync/sync_error；保存不清cycle、不保证未来执行 |
 | POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
@@ -433,9 +434,15 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `system.tuning` | N02-F03领域adapter | N11-F06 | preset → result |
 | `system.services-remove` | N02-F03领域adapter | N11-F07 | selections → result |
 
-#1811策略GET只读中心，PATCH只认path目标：A `{quota_bytes?,node_usage_mode?,reset_policy?}`；B `{quota_bytes?,enabled?,expires_at?}`。初建A必须额度/mode、B必须额度/enabled；编辑absent保留；expires_at:null清空到期，#2048 reset_policy:null明确关闭，quota/mode/enabled的null、unknown或空patch拒绝。quota为非负int64，expires_at保RFC3339Nano并规范UTC。中心Put后HTTP200/ok=true仅表示保存，sync_error/每Node received与运输错误保留；无Binding不冒执行。完整JSON及错误/三态见[唯一合同](../pm/PM10/workers/explicit-policy-entry.md#5-最小-http三态与网页合同)。
+#1811策略GET只读中心，PATCH只认path目标：A `{quota_bytes?,node_usage_mode?,reset_policy?}`；B `{quota_bytes?,enabled?,expires_at?,reset_policy?}`。初建A必须额度/mode、B必须额度/enabled；编辑absent保留；expires_at:null清空到期，#2048/#2050 reset_policy:null明确关闭，quota/mode/enabled的null、unknown或空patch拒绝。quota为非负int64，expires_at保RFC3339Nano并规范UTC。B 在原 caller WithTx 取得写权后消费 GetTx 核当前身份并合并当时 policy/计划/进度，中心保存后 HTTP200/ok=true仅表示保存，sync_error/每Node received与运输错误保留；无Binding不冒执行。完整JSON及错误/三态见[唯一合同](../pm/PM10/workers/explicit-policy-entry.md#5-最小-http三态与网页合同)。
 
 #2048 `reset_policy` 启用值精确为 `{kind:"fixed",first_reset_at:明确UTC RFC3339时刻,interval_seconds:正整数秒}`；拒绝缺/null子字段、重复/未知字段、其它kind及非整数。没有产品默认首时刻/间隔。新增或不同计划首边界须未来；同当前/最近内容可在anchor过去后重复保存或关闭后恢复，不重新起算。中心A行前向2015仅当前/最近一个计划；Clone只原quota/mode，清两项plan，设置/关闭不清cycle。
+
+#2050 B reset_policy 使用同一 strict fixed/UTC 纳秒/正 int64 秒及 canonical plan 内容 ID。只保当前/最近可复用计划，absent/null/current-recent 恢复语义同上；初建 B 仍要求显式 quota/enabled，plan-only 不造默认 B。保存/关闭/不同计划均不清 cycle；manual 保原 Task/admission、不移动自动进度。中央候选只为当前真实 Client，保留 orphan policy/history 不执行；无 Usage 保 null，而 active plan 到期仍提交 progress。Node/Binding/启用/到期/SSH 不过滤中央 cycle；F11/manual/due 沿原成功写提交顺序，latest boundary 只处理一次，迟报新量入当前 cycle，history/lifetime/watermarks/source/raw/A 保持。
+
+`GET /api/v1/clients/{id}/traffic/cycle` 为原 native PathValue 精确 ID 的纯读附属 F40→F05；data 精确十字段 `client_id/reset_policy/plan_id/recent_plan_id/next_reset_at/last_reset_at/last_committed_at/last_cycle/last_failure/read_at`。缺 policy/plan 为 null，关闭 active plan/next 为 null而保最近可复用事实；新不同计划未处理的 last 时间 null，最近旧结果仍按原 plan_id 明示历史。last_cycle 为 null或八字段 `client_id/plan_id/reset_at/committed_at/usage_present/sync/sync_recorded_at/sync_error`，sync 原 ClientEligibilitySyncResult safe typed 形状，空 nodes 保空；未真实记录的 sync 和 recorded_at 为 null，仅那次未知，不重清/重放。last_failure 为 null或七字段 `client_id/plan_id/reset_at/attempted_at/reset_committed/phase/code`，commit 三态，phase仅reset/sync/receipt，code对应固定traffic.client_cycle_reset_failed/traffic.client_cycle_sync_failed/traffic.client_cycle_receipt_failed；无原 cause/SQL/stdout-stderr/config/凭据。全部时间 UTC RFC3339Nano，interval保 lossless int64，未发生时间为 null。
+
+该 GET 核当前身份且 plan/progress/result 来自同一个已提交只读视图；缺身份404、依赖503、真实SQL/parse500，common request_id/no-store/writer与保cause保持。读不调用mutation WithTx/due/F12/SSH/Task/reset；Refresh不写或同步，后台固定检查/default polling独立分类。cycle commit、那次F12和当前执行分开；普通F11/setter/manual F12不改旧周期收据，旧完成不得盖新 plan/boundary。同DB/key新normalController/browser、真实读失败和零写零SSH亲验及完整合同见 [#2050](../pm/PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
 
 `xnode traffic policy apply --json` stdin为精确 `node_id/policy_id/node_quota_bytes/node_usage_mode/reset_policy` 五字段，reset_policy可null，其余必含非null；拒绝重复/未知/尾值。严格旧四字段request和旧三字段received仍读：旧request只更新quota/mode、保已收plan。旧ID是紧凑JSON `[quota,mode]` SHA256；新ID覆盖 `[quota,mode,canonical reset_policy]`，plan ID只关联plan内容而独立于quota/mode。legacy receipt ID与合并已有plan后的持久canonical A ID按实际内容分列，只关联不排序。center sender总明确第五字段；旧Node拒绝时保中心Saved和真实sync失败，不改发旧格式冒已收到计划。
 

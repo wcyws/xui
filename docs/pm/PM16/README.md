@@ -279,7 +279,7 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，完整 calendar 仍缺；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
-ClientPolicyEditor 给实际已读 identity.id 显式 fixed 开关、首 UTC 纳秒和正 int64 秒输入，不预填产品计划。plan 未编辑 PATCH absent、明确关闭 null，相同当前/最近恢复保进度，保存不清 B。独立 ClientCyclePanel 首次/手动 Refresh 调 getClientCycle bodyless GET，显示 current/recent plan、next/last/actual commit、Usage presence、最近自动周期的 safe F12/unknown 与有限失败；旧计划结果明示历史，receipt 不确认当前执行。API/Client ABA/卸载隔离迟到响应，失败和刷新保未保存 B/身份/Binding，原 manual Task、traffic 和 observation 保持；无前端 timer/retry/autosync，不为 renderer 伪造 SavedPolicy。固定实现已集成并通过 PM 定向 Go/REST/组件/类型检查；正常 VM/Core 与同 DB-key 新进程/browser 的 PM 独立亲验仍在本题完成，结果取 #2050。
+ClientPolicyEditor 给实际已读 identity.id 显式 fixed 开关、首 UTC 纳秒和正 int64 秒输入，不预填产品计划。plan 未编辑 PATCH absent、明确关闭 null，相同当前/最近恢复保进度，保存不清 B。独立 ClientCyclePanel 首次/手动 Refresh 调 getClientCycle bodyless GET，显示 current/recent plan、next/last/actual commit、Usage presence、最近自动周期的 safe F12/unknown 与有限失败；旧计划结果明示历史，receipt 不确认当前执行。API/Client ABA/卸载隔离迟到响应，失败和刷新保未保存 B/身份/Binding，原 manual Task、traffic 和 observation 保持；无前端 timer/retry/autosync，不为 renderer 伪造 SavedPolicy。固定实现通过 PM 定向 Go/REST/组件/类型检查；派工前 Heron173 不同输入、新 DB/key 的正常 VM/Core、真实回滚/收据未知/遗漏边界/纯 GET 失败恢复与同 key 新正常进程/browser 已由 PM 独立亲验，原件与限制取 #2050。
 
 ## Client B 账本与节点贡献读取 #1827
 

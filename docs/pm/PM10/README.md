@@ -2,11 +2,11 @@
 
 ## 当前 Client B 显式固定中央周期 #2050
 
-Integrating `PM10-2050` 已在唯一 [PR #2051](https://github.com/wcyws/xui/pull/2051) 集成固定 Worker 实现；本人定向 Go 32 顶层/16 子例、REST/组件/类型检查和正常 build 通过，旧18项 DB 正常前向2016/同 key 二次0迁移/17原表旧列及BLOB保持已亲验。完整 [合同 v1](workers/client-b-auto-cycle.md) 能力为：正常 Clients 明确首 UTC/秒间隔、同DB计划与原子cycle/进度、独立中央运行、事务外原F12和该次持久结果、同DB/key新进程/browser读回。合同冻结、实现、独立亲验和资源收口属同一目标；当前尚待 PM 不同 Heron173 输入的正常 VM/Core 亲验、最终材料及合并/子链资源收口，未产品验收。Worker只返回产品/证明提交，PM负责唯一PR集成及current/catalog完整语义。
+Integrating `PM10-2050` 已实现并由 PM 独立亲验正常 Clients 的显式 B fixed：用户明确首 UTC 时刻和正整数秒间隔，计划存同 DB；正常 Controller 独立检查当前真实 Client，最新到期边界只处理一次，两 cycle 列、进度与本次未确认结果同短事务。事务结束后复用原 F12/认证 SSH/CLI/UDS/Agent/官方 Core，再保存 exact Client/plan/boundary 的安全结果。正常页面和同 DB/key 新进程/browser 读回当前/最近计划、逻辑边界、实际提交、那次 F12 与未知收据，历史结果不冒充当前执行。完整行为与亲验见 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
 
 计划 absent 保留、null 关闭；相同当前或最近内容恢复保进度，不同内容须未来首边界。F03 在原 caller WithTx 取得写权后 GetTx 核身份并合并当时 policy/进度；保存与 manual 不清或移动自动周期。中央候选不依赖 Binding/Node/SSH、B 启用或到期，缺 Usage 保 null，保留的孤立 policy/history 不再处理。F11/manual/due 沿成功写提交顺序，迟报增量入当前 cycle；原 A、history/lifetime/raw/水位/source 与完整 manual Task/admission 保持。自动不建 Task/重放/重试/同步历史；完整日历及当前全局执行保证仍后继。
 
-合同 freeze `ab860a1857a989058ab91455efa320209fc0763a`，唯一 [PR #2051](https://github.com/wcyws/xui/pull/2051)。唯一 `WORKER-PM10-2050` 从该提交 detached 启动于项目内 `worker-pm10-client-b-auto-cycle-2050` 工作树；PM已核真实持久 thread/非空首turn、实际Sol/high never/full和独立列表，Worker本人startup/status确认实际取得同一提交与合同hash。当前启动证据与精确生命周期留 #2050/消息箱，本段不代替产品接受。
+唯一产品 [#2050](https://github.com/wcyws/xui/issues/2050) / [PR #2051](https://github.com/wcyws/xui/pull/2051)，tracking [#715](https://github.com/wcyws/xui/issues/715)。派工前预选 Heron/173 秒/B786432 与新 DB/key 的 PM 独立输入、成功失败原件、固定版本和限制见唯一合同；完整 current/catalog 与产品同 PR。唯一正式 Worker 的自然终态、验收/归档及本题资源回收取原 Issue/消息箱，旧 accepted Role 保持结束。
 
 ## 当前 Node A 显式固定周期 #2048
 
