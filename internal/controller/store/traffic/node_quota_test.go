@@ -143,7 +143,7 @@ func TestRepositoryNodeQuotaRoundTripReplaceAndReopen(t *testing.T) {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
 	if len(second.Applied) != 0 || second.CurrentVersion != 3008 {
-		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 3006", second)
+		t.Fatalf("reopen migration report = %#v, want no applied migrations/current 3008", second)
 	}
 	repository = storetraffic.NewRepository(reopened)
 	for _, want := range []controllertraffic.NodeQuotaPolicy{replacement, wants[1], wants[2]} {

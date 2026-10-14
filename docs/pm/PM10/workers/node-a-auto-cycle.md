@@ -224,3 +224,5 @@ run-09已完成中心停机离线due/Core正负控、quota/关闭恢复不重置
 run-01到run-08全部失败原件保留；run-05首段已核但当时Controller停机PID/time未记录，不补造事实。后续run记录真实值。run-06的证明trigger JSON path错误、run-07未采集raw遇原Core重建及run-08浏览器重读等待竞态均保原件；修正仅证明入口/fixture。原Core binding未启动unit不loaded的最小复现与原私网block原因保在同Worker材料root。
 
 本题独立 Node runtime/DB 与Agent私有mount namespace保原资源；run-09退出只停本题Agent/Core、删除本题临时wrapper/unit/inbox/runtime，`/etc/xui`/`/var/lib/xui`五个保全文件前后SHA256一致，live检查已无本题进程/临时路径。VM已报告释放供PM亲验，旧DB/key及共享`.local`保持。总体证明清单与测试日志在 `/work/xui/.local/pm10-node-a-auto-cycle-2048/worker/verification.json`。Worker交付仍不代表PM独立验收、merge或accepted。
+
+run-09实际active Controller使用既有behavior-preserving SQL/SSH observer overlay构建（保原provider行为并记录调用stack），`xpanel-normal`另保留正常生产构建；不称active是未观察构建。该轮`entry-source/main.go`与产品提交872d6a只差移除一次未使用结果的提前`json.Marshal`，末尾实际Draft编码/写入完全保持；此差异已核，不重跑已通过VM，PM从交回exact commit独立构建亲跑。
