@@ -13,7 +13,9 @@ Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX
 日常Role不加载这些实验。`live_test.py`使用新独立测试目录，默认观察完整300秒正常检查；
 测试和仓库交付不代表生产安装，实际启用范围与后续核查取[部署记录](../../docs/archive/2026-10-03_ROLE_EVENT_PUSH_DEPLOYMENT.md)。
 
-正常收口/继任用统一`close`/`finish-handoff`。
-参数、前置和旧接口适用范围只取WORKFLOW。Supervisor待交接用`defer-handoff`登记，由同一五分钟check接续；仅增加原旧/新会话对的持久待办，不另起服务。
-`test_closeout.py`与`test_runtimes.py`使用隔离原生协议替身验证顺序、重试及跨服务路由；
-设计、用户授权及实测边界见[本次记录](../../docs/archive/2026-10-08_ROLE_MECHANICAL_SIMPLIFICATION.md)。
+正常收口/继任用统一`close`/`finish-handoff`，业务验收、绑定和归档分别返回。
+`create --successor`在原ID落盘时登记接续；`defer-handoff --release --evidence`记录有权owner已交清的对应turn职责。
+归档独立持久保存，由原命令或同一五分钟check核原ID/cwd/service后完成，不挡已交清职责的接管或继续；
+unknown保留原提交，不恢复accepted或重放任务。参数和操作边界唯一见WORKFLOW。
+`test_handoff_check.py`、`test_closeout.py`、`test_runtimes.py`覆盖接续登记、active交回、真实冲突、暂停、队列未知结果与归档分离；
+原生验证及发布证据见[#2052](https://github.com/wcyws/xui/issues/2052)，协议替身测试不当作实际唤醒。

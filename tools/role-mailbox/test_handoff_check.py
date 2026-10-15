@@ -33,6 +33,58 @@ class HandoffCheckTests(unittest.TestCase):
         self.n.threads['S']['status'] = {'type': 'idle'}
         self.n.threads['S']['turns'][0]['status'] = 'completed'
 
+    def release_old(self):
+        evidence = self.db.parent / 'handover.md'
+        evidence.write_text('Duties and writes handed over; predecessor only finishes its reply.')
+        with patch.dict(os.environ, CODEX_THREAD_ID='S'):
+            return self.cli('defer-handoff', '--file', str(self.result), '--release', '--evidence', str(evidence))
+
+    def test_released_active_turn_transfers_and_archive_finishes_without_model_wake(self):
+        self.prepare()
+        self.release_old()
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+        self.n.consume('S2')
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            result = self.cli('finish-handoff', '--file', str(self.result))
+        self.assertEqual(result['role']['thread_id'], 'S2')
+        self.assertEqual(result['archive']['state'], 'pending')
+        self.assertIsNone(self.s.role('S')['handoff'])
+        self.assertFalse(self.n.threads['S']['archived'])
+        # Reopen durable state: no original task replay and no new model turn.
+        self.s.db.close(); self.s = Store(self.db)
+        self.finish_old()
+        self.cli('check')
+        self.assertTrue(self.n.threads['S']['archived'])
+        self.assertEqual(len(self.n.activations), 1)
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+
+    def test_new_execution_or_user_queue_cannot_borrow_previous_release(self):
+        self.prepare(); self.release_old()
+        self.n.call('thread/queue/add', {'threadId': 'S', 'clientUserMessageId': 'user', 'input': []})
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'), self.assertRaisesRegex(ValueError, 'queued input'):
+            self.cli('finish-handoff', '--file', str(self.result))
+        self.n.threads['S']['queue'].clear()
+        self.n.threads['S']['turns'].insert(0, {'id': 'new-business-turn', 'status': 'inProgress', 'items': []})
+        self.cli('check')
+        self.assertEqual(self.n.threads['S2']['queue'], [])
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'), self.assertRaisesRegex(ValueError, 'not released'):
+            self.cli('finish-handoff', '--file', str(self.result))
+        self.assertEqual(self.s.role('S')['thread_id'], 'S')
+
+    def test_successor_can_register_missing_pending_but_cannot_release_old_duties(self):
+        self.prepare()
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET handoff=NULL WHERE id='S'")
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            with self.assertRaises(ValueError):
+                self.cli('finish-handoff', '--file', str(self.result))
+            self.assertIsNotNone(self.s.role('S')['handoff'])
+            with self.assertRaisesRegex(ValueError, 'Only the predecessor'):
+                self.cli('defer-handoff', '--file', str(self.result), '--release', '--evidence', 'anything')
+        self.finish_old(); self.cli('check')
+        self.assertEqual(len(self.n.threads['S2']['queue']), 1)
+
     def test_ended_successor_wakes_after_predecessor_finishes_and_completion_is_quiet(self):
         self.prepare()
         self.cli('defer-handoff', '--file', str(self.result))
@@ -178,6 +230,23 @@ class HandoffCheckTests(unittest.TestCase):
         with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
             self.cli('handle', '--role', 'S', '--message', str(result['message_id']), '--note', 'resolved')
         self.assertEqual([q['clientUserMessageId'] for q in self.n.threads['S2']['queue']], [handoff_id])
+
+    def test_takeover_alone_does_not_authorize_checker_archive(self):
+        self.prepare(); self.finish_old()
+        self.s.takeover('S', 'S2', self.n)
+        self.cli('check')
+        self.assertIsNone(self.s.role('S')['handoff'])
+        self.assertFalse(self.n.threads['S']['archived'])
+        self.assertEqual(self.s.db.execute('SELECT count(*) FROM archive_tasks').fetchone()[0], 0)
+
+    def test_archive_table_migration_preserves_all_existing_role_facts(self):
+        before = [tuple(r) for r in self.s.db.execute('SELECT * FROM roles')]
+        with self.s.db:
+            self.s.db.execute('DROP TABLE archive_tasks')
+        self.assertTrue(self.s.migrate()['migrated'])
+        self.assertEqual([tuple(r) for r in self.s.db.execute('SELECT * FROM roles')], before)
+        self.assertEqual(self.s.db.execute('SELECT count(*) FROM archive_tasks').fetchone()[0], 0)
+        self.assertFalse(self.s.migrate()['migrated'])
 
     def test_schema_migration_does_not_pause_current_roles(self):
         old = self.db.parent / 'before.sqlite3'

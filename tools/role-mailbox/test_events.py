@@ -232,10 +232,13 @@ class EventTests(unittest.TestCase):
 
     def test_accept_cancels_child_manager_queue_and_locks_task(self):
         self.report('W', 'blocked')
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET state='accepted' WHERE id='W'")
         report = self.report('P', 'delivered')
         self.cli('accept', '--from', 'S', '--role', 'P', '--delivery', str(report['message_id']), '--evidence', 'independent review')
         self.assertEqual(self.n.threads['P']['queue'], [])
-        self.report('W', 'checkpoint')
+        with self.assertRaises(ValueError):
+            self.report('W', 'checkpoint')
         self.assertEqual(self.n.threads['P']['queue'], [])
         with self.assertRaises(ValueError):
             self.cli('takeover', '--role', 'P', '--thread', 'S')

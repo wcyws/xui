@@ -118,14 +118,19 @@ class RuntimeTests(unittest.TestCase):
         old.reject_model_calls = True
         os.environ['CODEX_THREAD_ID'] = created['thread_id']
         args = ('finish-handoff', '--file', str(Path(self.tmp.name) / 'S-result.json'))
-        result = self.cli(*args)
+        with self.assertRaisesRegex(ValueError, 'held'):
+            self.cli(*args)
+        result = self.cli('takeover', '--role', 'S', '--thread', created['thread_id'])
         self.assertEqual(result['role']['paused'], 1)
+        self.assertFalse(old.threads['previous']['archived'])
+        self.cli('unpause', '--from', 'S', '--role', 'S')
+        result = self.cli(*args)
         self.assertEqual(result['previous']['turn']['status'], 'failed')
         self.assertEqual(result['previous']['turn']['error']['message'], 'credits exhausted')
         self.assertTrue(old.threads['previous']['archived'])
         self.assertFalse(self.servers['capi-socket'].threads[created['thread_id']]['archived'])
         self.assertEqual(self.cli(*args)['archive']['id'], 'previous')
-        self.assertEqual(self.cli('attention', '--role', 'S')['state'], 'held')
+        self.assertEqual(self.cli('attention', '--role', 'S')['state'], 'ready')
 
     def test_existing_event_database_enrolls_legacy_thread_without_changing_roles(self):
         with sqlite3.connect(self.db) as db:
@@ -232,8 +237,8 @@ class RuntimeTests(unittest.TestCase):
             new[role] = created['thread_id']
             os.environ['CODEX_THREAD_ID'] = new[role]
             result = self.cli('takeover', '--role', role, '--thread', new[role])['role']
-            self.assertEqual({k: v for k, v in result.items() if k not in ('thread_id', 'cwd', 'updated_at')},
-                             {k: v for k, v in original_roles[role].items() if k not in ('thread_id', 'cwd', 'updated_at')})
+            self.assertEqual({k: v for k, v in result.items() if k not in ('thread_id', 'cwd', 'updated_at', 'handoff')},
+                             {k: v for k, v in original_roles[role].items() if k not in ('thread_id', 'cwd', 'updated_at', 'handoff')})
             received = self.cli('instructions', '--role', role)
             self.assertEqual(received, [r for r in original_instructions if r['recipient'] == role])
             if parent:
@@ -306,7 +311,7 @@ class RuntimeTests(unittest.TestCase):
         pending = list(old['queue'])
         self.current = 'capi-socket'
         os.environ['CODEX_THREAD_ID'] = 'successor'
-        with self.assertRaisesRegex(ValueError, 'original turn to end'):
+        with self.assertRaisesRegex(ValueError, 'not released'):
             self.cli('takeover', '--role', 'S', '--thread', 'successor')
         self.assertEqual(self.rows('roles')[0]['thread_id'], 'previous')
         self.assertEqual(old['queue'], pending)

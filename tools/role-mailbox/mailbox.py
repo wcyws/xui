@@ -70,6 +70,10 @@ CREATE TABLE notifications (
 CREATE TABLE thread_runtimes (
  thread_id TEXT PRIMARY KEY, socket_path TEXT NOT NULL
 );
+CREATE TABLE archive_tasks (
+ thread_id TEXT PRIMARY KEY, role TEXT NOT NULL REFERENCES roles(id), cwd TEXT NOT NULL,
+ state TEXT NOT NULL DEFAULT 'pending', error TEXT
+);
 """
 
 
@@ -109,7 +113,8 @@ class Store:
         columns = {r[1] for r in self.db.execute("PRAGMA table_info(roles)")}
         legacy = "paused" not in columns
         runtimes = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='thread_runtimes'").fetchone()
-        if not legacy and runtimes and {'review_scope', 'handoff'} <= columns:
+        archives = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='archive_tasks'").fetchone()
+        if not legacy and runtimes and archives and {'review_scope', 'handoff'} <= columns:
             return {"migrated": False}
         # Legacy phase text cannot establish permission to wake a task.
         with self.db:
@@ -128,6 +133,8 @@ class Store:
                 self.db.execute('ALTER TABLE roles ADD COLUMN review_scope TEXT')
             if 'handoff' not in columns:
                 self.db.execute('ALTER TABLE roles ADD COLUMN handoff TEXT')
+            if not archives:
+                self.db.execute(SCHEMA[SCHEMA.index('CREATE TABLE archive_tasks'):].split(';', 1)[0])
         return {"migrated": True, "legacy_roles_paused": legacy}
 
     def runtime_for(self, thread_id):
@@ -242,6 +249,8 @@ class Store:
         diagnostics = {'last_runtime_anomaly': record.pop('anomaly_key'),
                        'last_check_error': record.pop('check_error')}
         result = {'role': record, 'registration': registration, 'diagnostics': diagnostics}
+        result['archive_tasks'] = [dict(r) for r in self.db.execute(
+            "SELECT * FROM archive_tasks WHERE role=? AND state!='complete'", (role,))]
         if rpc is not None:
             result['live'] = snapshot(rpc, record['thread_id'])
             result['observed_at'] = now()
@@ -272,6 +281,8 @@ class Store:
                 raise ValueError("Task already accepted; no successor for a completed goal")
             if events.local_gate(self, role):
                 raise ValueError("Role chain is paused or closed; no automatic successor")
+            if record['handoff']:
+                raise ValueError('Original successor already recorded; inspect that request instead of creating another')
             kind, parent = record["kind"], record["parent"]
             if kind == "Supervisor":
                 self.actor(role)
@@ -337,6 +348,8 @@ class Store:
             result["stage"] = "thread_created"
             save()  # Preserve the original ID before any later request.
             self.remember_runtime(result['thread_id'], rpc.socket_path)
+            if successor:
+                self.remember_handoff(role, record['thread_id'], result['thread_id'], result_path)
             if not result["rollout_path"]:
                 raise ValueError("Created thread has no persisted rollout path")
             if (created.get("cwd"), created.get("model"), created.get("reasoningEffort"),
@@ -512,25 +525,32 @@ class Store:
         return [dict(r) for r in self.db.execute(
             "SELECT * FROM instructions WHERE recipient=? ORDER BY created_at", (role,))]
 
+    def remember_handoff(self, role, old, new, result_path):
+        pending = {'previous_thread_id': old, 'thread_id': new,
+                   'result_path': str(Path(result_path).resolve()), 'notice_id': None, 'observed_turn': None}
+        record = self.role(role)
+        if record['handoff']:
+            existing = json.loads(record['handoff'])
+            if any(existing[k] != pending[k] for k in ('previous_thread_id', 'thread_id', 'result_path')):
+                raise ValueError('Another handoff is pending; inspect its original result')
+            return existing
+        with self.db:
+            self.db.execute('UPDATE roles SET handoff=? WHERE id=?', (encoded(pending), role))
+        return pending
+
     @serialized
-    def defer_handoff(self, request, result_path, rpc):
+    def defer_handoff(self, request, result_path, rpc, release=False, evidence=None):
         role = request['role']
         old, new = request.get('previous_thread_id'), request.get('thread_id')
         if not request.get('successor') or not old or not new or old == new:
             raise ValueError('Use the original successor creation result with distinct old/new thread IDs')
         record = self.role(role)
         current = os.environ.get('CODEX_THREAD_ID')
-        if current and current not in (old, new):
-            raise ValueError('Only the original predecessor, successor or a human terminal may defer handoff')
-        if record['kind'] != 'Supervisor' or record['state'] == 'accepted' or record['thread_id'] not in (old, new):
-            raise ValueError('Defer only the original open Supervisor handoff')
-        pending = {'previous_thread_id': old, 'thread_id': new,
-                   'result_path': str(Path(result_path).resolve()), 'notice_id': None, 'observed_turn': None}
-        if record['handoff']:
-            existing = json.loads(record['handoff'])
-            if any(existing[k] != pending[k] for k in ('previous_thread_id', 'thread_id', 'result_path')):
-                raise ValueError('Another handoff is pending; inspect its original result')
-            return {'role': role, 'state': 'deferred', 'handoff': existing}
+        manager_thread = self.role(record['parent'])['thread_id'] if record['parent'] else None
+        if current and current not in (old, new, manager_thread):
+            raise ValueError('Only the original predecessor, successor, direct manager or a human terminal may defer handoff')
+        if record['state'] == 'accepted' or record['thread_id'] not in (old, new):
+            raise ValueError('Defer only the original open handoff')
         if not self.runtime_for(old) or not self.runtime_for(new):
             raise ValueError('Enroll both original thread services before deferring handoff')
         successor = snapshot(rpc, new)
@@ -541,8 +561,20 @@ class Store:
             info = snapshot(rpc, old)
             if closeout.archived(rpc, old, info['cwd']):
                 return {'role': role, 'state': 'complete', 'handoff': None}
-        with self.db:
-            self.db.execute('UPDATE roles SET handoff=? WHERE id=?', (encoded(pending), role))
+        if release:
+            if current and current not in (old, manager_thread):
+                raise ValueError('Only the predecessor or its direct manager may release its execution duties')
+            closeout.require_evidence(evidence)
+            previous = snapshot(rpc, old)
+            if not previous['turn'] or previous['cwd'] != record['cwd'] or record['thread_id'] != old:
+                raise ValueError('Release the current predecessor and its actual turn')
+            closeout.no_user_input(self, rpc, old)
+        pending = self.remember_handoff(role, old, new, result_path)
+        if release:
+            pending['release'] = {'turn_id': previous['turn']['id'], 'evidence': evidence,
+                                  'by_thread': current, 'at': now()}
+            with self.db:
+                self.db.execute('UPDATE roles SET handoff=? WHERE id=?', (encoded(pending), role))
         return {'role': role, 'state': 'deferred', 'handoff': pending}
 
     @serialized
@@ -579,12 +611,12 @@ class Store:
             with RoutedRPC(self.runtime_for, RPC) as connection:
                 return self.accept(manager, role, delivery, evidence, connection)
         if record['state'] != 'accepted':
-            require_inactive(rpc, record['thread_id'], 'acceptance')
-        # Cleanup can consume an already queued reminder into a new turn. Keep
-        # delivery observable until that turn has also ended, before closing it.
+            before = closeout.require_delivery(self, record, rpc)
         events.cancel_tree(self, role, rpc)
         if record['state'] != 'accepted':
-            require_inactive(rpc, record['thread_id'], 'acceptance')
+            after = closeout.require_delivery(self, record, rpc)
+            if after['turn']['id'] != before['turn']['id']:
+                raise ValueError('Delivery turn changed during cleanup; inspect before acceptance')
             with self.db:
                 self.db.execute("UPDATE roles SET state='accepted',updated_at=? WHERE id=?", (now(), role))
                 self.db.execute(
@@ -611,7 +643,9 @@ class Store:
             return {'previous_thread': record['thread_id'], 'role': record}
         if self.db.execute('SELECT 1 FROM roles WHERE thread_id=?', (thread_id,)).fetchone():
             raise ValueError('Successor thread is already bound to a role')
-        previous = require_inactive(rpc, record['thread_id'], 'takeover')
+        if record['handoff'] and json.loads(record['handoff'])['thread_id'] != thread_id:
+            raise ValueError('Use the original recorded successor')
+        previous = closeout.require_transfer(self, role, rpc)
         if (previous['turn'] or {}).get('status') == 'interrupted':
             with self.db:
                 self.db.execute('UPDATE roles SET paused=1,pause_reason=? WHERE id=? AND paused=0',
@@ -622,7 +656,7 @@ class Store:
         # An archived old thread with pending input must be explicitly unarchived
         # (without resume) for cleanup. A failure must leave the binding unchanged.
         events.cancel_notifications(self, role, rpc, old_thread=record["thread_id"])
-        require_inactive(rpc, record['thread_id'], 'takeover')
+        closeout.require_transfer(self, role, rpc)
         with self.db:
             self.db.execute("UPDATE roles SET thread_id=?,cwd=?,updated_at=? WHERE id=?",
                             (info["id"], info["cwd"], now(), role))
@@ -734,8 +768,10 @@ def main():
     p.add_argument('--message', type=int, required=True)
     p = sub.add_parser('finish-handoff', help='Take over and verify archive of the original predecessor; no creation or resend')
     p.add_argument('--file', type=Path, required=True, help='Original create --successor result')
-    p = sub.add_parser('defer-handoff', help='Let the existing checker continue one original Supervisor handoff')
+    p = sub.add_parser('defer-handoff', help='Let the existing checker continue one original Role handoff')
     p.add_argument('--file', type=Path, required=True, help='Original verified create --successor result')
+    p.add_argument('--release', action='store_true', help='Predecessor or direct manager confirms duties and writes handed over')
+    p.add_argument('--evidence', help='Existing handover evidence; required with --release')
     p = sub.add_parser("check", help="One model-free runtime/delivery check")
     p.add_argument("--quiet", action="store_true", help="Print only new problems")
     p = sub.add_parser("rpc", help="Existing App Server lifecycle operations; JSON file input, no retries")
@@ -934,9 +970,9 @@ def main():
                     if args.cmd == 'close':
                         result = closeout.close(store, args.sender, args.role, args.delivery, args.evidence, rpc)
                     elif args.cmd == 'defer-handoff':
-                        result = store.defer_handoff(json.loads(args.file.read_text()), args.file, rpc)
+                        result = store.defer_handoff(json.loads(args.file.read_text()), args.file, rpc, args.release, args.evidence)
                     else:
-                        result = closeout.finish_handoff(store, json.loads(args.file.read_text()), rpc)
+                        result = closeout.finish_handoff(store, json.loads(args.file.read_text()), rpc, args.file)
         finally:
             store.db.close()
     # Write receipts confirm the operation; full text stays in the read surfaces.
