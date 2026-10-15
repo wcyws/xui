@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-15 Role自动继续、实际gating与归档待办](2026-10-15_USER_ROLE_CONTINUATION.md)：原目标未被实际gating时继续，职责交清后的换绑与归档分开；独立维护任务[#2052](https://github.com/wcyws/xui/issues/2052)。
+
 - [2026-10-14 故障换任](https://github.com/wcyws/xui/issues/1403#issuecomment-6158622321)：原全部 Role 无法继续，用户明确授权新 Supervisor 分派新 Role 接替；完整原文与本任 #2046 周期只取该评论。
 
 - [2026-10-13 交接文档精简与 Zcode 审核](2026-10-13_USER_HANDOFF_DOCUMENT_COMPRESSION.md)：语义完整、整体修改；授权临时合入、直接删除停用规则并核查实际交接开销。

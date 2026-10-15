@@ -65,7 +65,7 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
    同一产品任务的 Worker 可用 `git worktree add --detach <Worker路径> <冻结提交>` 返回提交，不另建第二条产品分支/PR。
    只读 Reviewer 可使用明确只读的既有 cwd；Supervisor 可在 assigned 共享根协调。
 3. 工作树应包含冻结任务文件及适用文档版本。核路径、branch/detached、HEAD、允许路径；保留他人未提交成果和指定保全资源，不另建共享文档副本。
-4. 为本次 Role 任务确定消息箱标识：Supervisor 使用 `SUPERVISOR`；PM/Reviewer/Worker 标识带所属任务 Issue，例如 `PM04-1411`。
+4. 为本次 Role 任务确定消息箱标识：产品主线 Supervisor 使用 `SUPERVISOR`；用户明确独立且无parent的维护任务使用独立标识，不换绑产品主线。PM/Reviewer/Worker 标识带所属任务 Issue，例如 `PM04-1411`。
    新任务用新标识；同一任务换继任会话按下文 `finish-handoff`。创建提示带本人/直接上级标识、消息箱路径和本页通信章节。
 
 ## 创建与启动
@@ -215,7 +215,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 该只读命令静默观察原thread/turn，最多60秒（含连接/RPC预算），内部约两秒取一次精简状态；等待不持消息箱锁、不启动模型、不改状态或处理消息。已有自然completed/error=null、idle/notLoaded且无排队输入则立即返回settled。它不证明产品合格或子链安全，accept/archive仍核最新事实。
 
-返回pending表示到期或仍有排队输入；保留原报告，按DELIVERY结束，不重复调用。changed表示原报告/绑定/turn已变；held为暂停或已验收；handled为decision已处理；failed或命令错误保留真实异常，由管理者定向处理。超时的观测错误随结果返回，不当作已结束。
+返回pending表示到期或仍有排队输入；保留原报告，按DELIVERY继续未被实际gating的工作，不重复调用。仅待归档时保留归档待办；没有可执行工作才结束turn。changed表示原报告/绑定/turn已变；held为暂停或已验收；handled为decision已处理；failed或命令错误保留真实异常，由管理者定向处理。超时的观测错误随结果返回，不当作已结束。
 
 宿主返回session_id时只续同一命令，不重启计时、不写等待进度。未绑定继任不适用此命令，按下方[同任务继任](#同任务继任与账号切换)登记待交接接续。
 
@@ -232,40 +232,47 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 ## 项目级机械检查
 
-用一个项目级入口每300秒检查：原生turn失败、下级异常结束而未报告交付/阻塞/待裁决，已报告交付/待决事项的自然终态，已登记Supervisor交接的前任终态，以及重要消息未解决的投递问题。只取必要runtime/turn摘要和持久投递记录，不读全量聊天或分析代码，不自动重派、中断、验收；单个Role/通知的服务读取失败记录原错误并继续核其余项，不把未查到当健康；管理者空闲但仍有下级执行是正常状态，turn completed不作为交付。
+一个项目级入口每300秒检查运行异常、原重要事项的自然终态、原继任接续和投递问题，并处理`close/finish-handoff`已经明确请求的归档尾项。只取必要runtime/turn摘要、队列及持久记录；不读全量聊天、不作业务验收、不创建或中断会话。单个服务读取失败保留真实错误并继续其余对象，未查到不当健康。
 
 ```sh
 "$RM" check --quiet
 ```
 
-该命令执行一次机械检查；无新事件时无stdout、不调用模型、不发聊天消息。新运行异常生成`runtime_error`给直属上级，同一异常只通知一次，有新事实才更新；投递结果未明核原请求，不制造新的提交来试探。
+无新问题时无stdout、不调用模型；quiet日志未更新不能证明cron停止。诊断须核原cron条目、实际进程及一次定时执行/退出，不把“已安装”或手工exit0当成定时执行证据。新运行异常生成一次`runtime_error`给直属上级；普通空闲或等待下级不报警，turn completed不等于交付。
 
-检查器对尚未accepted的delivered、尚未handle的decision观察最新turn自然completed/error=null且runtime idle/notLoaded，生成一次`runtime_settled`给直属上级，引用原报告和实际thread/turn；去重保存在原消息记录，同一turn不会每轮重发。已处理decision不再触发终态提醒；handle同时处理关联该decision的既有终态消息，清理仅限本集成未消费提醒。原提醒未消费时合并，已消费则接续上级核原事项、最新队列及子链事实；普通status/ack仍静默，不把该事件当验收或子链已安全返回。它按现有300秒检查周期发现，不承诺即时唤醒。暂停/accepted门槛保持。队列消费不等于事项已处理；同一未变事项不会仅因未handle就每轮重发。
+未accepted的delivered、未handle的decision在最新turn自然completed/error=null且runtime idle/notLoaded时，生成一次`runtime_settled`引用原报告/thread/turn。同一turn不重发；原提醒未消费时合并，已消费则接续上级。handle处理decision及关联终态提醒，accept处理交付及相关终态事项；普通status/ack保持静默。队列消费、handle、accept各自取证，不按未handle时长循环唤醒。
 
-Supervisor待交接按下方`defer-handoff`登记，由同一check观察前任自然结束，向指定继任投递接续提醒。它不创建会话、代替理解核验或自动换绑/归档；条件未满足时静默，完成后清待办。
+继任接续在`create --successor`取得原ID时登记，已有结果可用`defer-handoff`补登记；checker在前任职责已明确交回或自然结束后，向同一继任投递原结果入口。接续不代替理解核验或换绑；只有对应执行权、队列或运行/暂停条件影响该动作时才保留pending/held。已排队或unknown只核原通知，不重复创建或重放。此处按300秒发现新事实，不承诺即时唤醒。
 
-在当前用户已有cron启用唯一项目级检查项：
+归档待办与待交接分开保存于同一消息箱。`close/finish-handoff`已请求的原ID在真实终态、原cwd/service及空队列满足后由checker完成归档并精确读回；这只是先前授权的机械尾项，不运行模型、不重新验收、也不恢复accepted Role。显式暂停保留待办；未请求归档的idle对象不自动归档。未知提交只读原归档结果，明确拒绝才可在后续检查重试。Role被正常唤醒时也可用原命令续核。
+
+当前用户已有cron的安装入口：
 
 ```sh
 /work/xui/tools/role-mailbox/setup.sh --install-check
 ```
 
-普通`setup.sh`安装依赖并init或migrate；`--install-check`另安装每五分钟的`check --quiet`，日志在共享运行区`.local/role-mailbox/check.log`，cron固定调用Git common-dir对应主工作区入口，不依赖可回收的linked worktree。不为每个Role起守护进程，不另起daemon；原生桌面定时任务会调用模型，不作为此检查入口。安装与真实启用须分别记录，仓库交付或TEST成功不表示生产已启用。
-尚无事件表的旧库必须显式`migrate`，保留Role、消息、指令和回执，并将所有旧Role置paused；新库新登记Role本地paused默认为0，仍受上级链限制。迁移、检查安装和恢复是不同动作，不能用启用检查来自动复工旧任务。本轮旧库新增的待交接字段不改变已有Role暂停；修改源码后须先migrate并更新原cron项，不能只改文档。首轮真实部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
+普通setup安装依赖并init或migrate；`--install-check`另登记唯一每五分钟的`check --quiet`。日志为共享`.local/role-mailbox/check.log`，cron固定调用Git common-dir对应主工作区源码，不依赖可回收工作树。已有项目项由其owner原位更新，不在每个用户重复安装；不另起daemon或桌面模型定时任务。
+
+源码取版、数据库迁移、cron安装与实际执行分别取证。没有事件表的旧库显式migrate后保留旧记录并置paused；本轮仅增加归档待办表，不改变已有绑定、暂停、accepted及消息。先migrate再运行新入口；启用检查不解除生产暂停。既有部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
 
 ## 收口与自动交接
 
-下级完成本人收尾后用delivered返回最终包并自然final。产品由 integrating PM 亲验、合并并收口 Worker；Supervisor 核 PM 的能力证据短包与生命周期，文档由获授权集成者验收合并，均按[DELIVERY](DELIVERY.md#文档与完成责任)各自职责执行；报告先到时用一次[收尾短等](#收尾短等)。证据写入成功后，正常收口只执行：
+下级完成本人工作与应作的验收/交回后delivered并简短final，准确保留归档及资源尾项。产品由integrating PM亲验、合并和验收Worker；Supervisor核PM能力短包，文档由获授权集成者验收。全部按[DELIVERY](DELIVERY.md#文档与完成责任)执行，不能把中间PR当整个能力目标完成。
+
+验收证据写入成功、实际判断完成后执行：
 
 ```sh
 "$RM" close --from SUPERVISOR --role PM04-1411 --delivery DELIVERY_MESSAGE_ID --evidence /path/to/acceptance.md
 ```
 
-PM对Worker、Supervisor对Reviewer相同。`close`依次核原绑定、自然completed/error=null、无活动执行/用户排队输入及直接子任务已accepted，复用原`accept`登记验收并清本集成提醒，再fresh核旧ID、归档及按所属服务精确读回。结果包含验收后的Role和归档条目；任一步失败停止，不隐式中断。验收后归档失败不撤销验收：核原结果，用**同一delivery和同一验收证据**重调，已归档则只读回，不重发归档。它不代做产品验收或证明完整资源回收；不能把PM中间PR当整个目标完成。
+PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存在且非空（HTTP(S)引用仍由管理者实核）、当前delivered、原绑定/cwd、无失败或用户排队输入、直接子任务结果已accepted，再复用accept登记验收并清本集成提醒。清理导致新turn时停止，重新检查新事实；已交付且仅回复收尾的同一active turn不阻塞业务验收。工具只能核前置与引用，不能判断证据内容是否证明产品合格。
 
-`accept`仍用于只登记验收的明确场景：锁定新工作并处理相关终态提醒，accepted不得takeover/unpause。清理失败按原证据重调，不重开任务；`handle`仅登记事项处理，不能代替验收。诊断或已有手动继任仍可使用`rpc thread/archive`：当前绑定及前任均fresh核无活动执行，当前绑定先清本集成提醒再复核；按原cwd/服务精确读回。跨服务列表使用`rpc thread/list --runtime-thread THREAD_ID --file params.json`。
+验收成功后持久登记原thread的归档请求，再fresh核原ID/cwd/service/终态/空队列并归档读回。结果分别包含`role.state`和`archive.state`：`complete`含精确归档条目；`pending`含仍活动、排队或暂停原因；`unknown`保留原提交与错误。后两者不是整项业务gating，调用者继续可执行工作并保留尾项。下次唤醒用同一delivery/验收证据重调，只续剩余步骤；checker也处理原归档请求，不重验或唤醒accepted Role。
 
-必要中断由管理者决定，用`rpc turn/interrupt`并等实际终止，不凭超时中断。确需恢复归档可见性时显式`rpc thread/unarchive`，不启动新turn或解除暂停。依赖命令须检查前步exit_code，不能让后一步成功掩盖前置失败。
+`accept`保留给仅登记业务验收的明确操作，不自行请求归档；管理者仍须核真实证据和当前目标。accepted保持终态，清理失败沿同一证据重调，不unpause/takeover或重开任务；`handle`仅证明事项处理。close请求前的失败不得继续依赖动作，命令链检查exit_code，不能让后一步成功掩盖前置失败。
+
+诊断或用户已手工创建继任的尾项可用`rpc thread/archive`：fresh核原ID无活动执行，当前绑定先暂停及清本集成提醒，再复核并按原cwd/服务读回。跨服务列表用`rpc thread/list --runtime-thread THREAD_ID --file params.json`。必要中断仍由有权管理者决定，用原`rpc turn/interrupt`并等实际终止，不能因超时或为了归档中断。`rpc thread/unarchive`只恢复可见性，不启动turn或解除pause。Git回收另按GITHUB，不从归档推导目录可删除。
 
 ## 同任务继任与账号切换
 
@@ -273,18 +280,32 @@ PM对Worker、Supervisor对Reviewer相同。`close`依次核原绑定、自然co
 
 ### 交接共用操作
 
-1. **核原包与创建权。** 读取原 Role 摘要、持久任务/Git成果、旧 threadId 与所属服务、已有请求/结果及继任 ID。前后任直接读同一原包，不经上级转述另造一份。PM/Reviewer 继任由当前 Supervisor 创建，Worker 由当前 PM 创建；Supervisor 由可运行的前任或获授权人工终端创建，用户已创建则直接使用。满足对应分支前提后再创建，接管前确认旧任无在途执行，新旧任不同时执行业务。
-2. **启动唯一继任并核理解。** `successor.json` 包含原 `role`、`create`、`start` 三项，后两项结构沿[创建与启动](#创建与启动)。提示带原包、停止位置和核验后动作；Role 类型、parent、目标和合同自动沿用，model/effort 依 DELIVERY 显式传最近已核配置或获准升档，工具不自动复制。
+1. **核原任务与创建权。** 读取稳定Role、原ID/service、合同/Git成果、暂停、原请求/结果与已有继任。PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Supervisor由可运行前任或获授权人工终端创建。用户已创建或已有结果时只核原对象，不create/register替代。执行权、单写者与交回条件只取[DELIVERY](DELIVERY.md#安全交回与换任)。
+2. **创建并登记原接续。** 请求包含原`role`及[创建与启动](#创建与启动)的`create/start`，显式使用允许的最近配置；提示带同一原包、允许路径、停止位置及核验后动作。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
 ```
 
-同一连接创建并启动非空首 turn；结果含 `successor=true`、`previous_thread_id`，不登记第二个 Role，也不立即换绑。保存原请求和结果，退出码2或结果不明只核原请求，不改结果路径重派。首 turn 准备计入并发；临时重叠必要性由创建者判断，工具不代判，按 DELIVERY 记录新旧任、重叠原因及退出条件，不扩业务槽。
+同一连接创建并启动首turn；原ID先独占落盘，再在消息箱登记旧/新ID与result入口。此时不换绑，不证明准备完成或前任已交回。已有待交接禁止换结果路径再次创建；失败或unknown保留原请求/ID，退出码2含义见创建章节。首turn临时重叠计入并发，不扩PM/Worker业务槽。
 
-继任首 turn 按 DELIVERY 的本次接续范围核来源/理解、环境/配置及目标会话持久可见性，在原包指定位置写回事实与下一动作。元数据取 `thread/read(includeTurns=false)`，最新终态限定 `thread/turns/list` 页数；有缺项才按 threadId/turnId/条目定向读 `thread/items/list`。大 JSON、清单和命令输出先在工具侧提取所需字段或完整相关段落，模型只接收当前判断所需内容；截断时补缺段，不反复重放整个输出。旧资料读取不 resume、不启动旧 turn；创建者按新 ID 核回执和配置；未换绑时 `status --live` 仍指旧任，继任不得冒用 Role 的 report/ack。
+继任按唯一启动链核适用来源、环境、model/effort/权限、真实turn及持久列表，写回原包指定位置。元数据用`thread/read(includeTurns=false)`，最新turn用限定页数的`thread/turns/list`，仅有缺项时定向取items；不加载全量聊天。旧资料只读，不resume旧模型。未换绑前不得冒用稳定Role的report/ack。
 
-3. **接管、归档并读回。** fresh 核前任无活动执行或用户排队输入、继任核验已完成；下级返回事实出现新执行或矛盾时先按 DELIVERY 处理原链。继任本身或获授权人工终端执行下列命令，其余 Role 换用自己的标识：
+3. **交回对应执行权。** 已有创建结果但缺待办时，前任、继任或直属管理者用下式补登记；同一结果重复登记复用原记录，不发送新模型指令：
+
+```sh
+"$RM" defer-handoff --file /path/to/new-successor-result.json
+```
+
+前任或其直属管理者已核成果/剩余项、控制权及单写者交清时，用同一入口明确交回当前旧turn的执行权：
+
+```sh
+"$RM" defer-handoff --file /path/to/new-successor-result.json --release --evidence /path/to/handover.md
+```
+
+证据须先成功保存，说明职责、在途请求/写入及接续owner。`--release`不是推测ready，也不是新审批：由有权owner陈述已发生的交回事实。继任不能替前任自报release。旧任此后只完成回复与移交，不继续已转交的业务；无需等归档或自然final才让继任接管。新turn/新用户排队输入不能沿用旧turn交回记录。前任已自然结束且无冲突执行时不必额外补release turn。
+
+4. **换绑并继续，归档独立。** 继任核理解、当前授权及实际单写者后执行：
 
 ```sh
 "$RM" finish-handoff --file /path/to/new-successor-result.json
@@ -293,33 +314,30 @@ PM对Worker、Supervisor对Reviewer相同。`close`依次核原绑定、自然co
 "$RM" outbox --role WORKER_TASK
 ```
 
-`finish-handoff` 核原结果旧/新 ID 和当前绑定，拒绝活动前任或用户排队输入，复用 takeover 换绑后 fresh 核旧任、归档并按原 cwd/服务精确读回。换绑后归档失败用同一结果重调，不误认新绑定或重建继任。Role、parent、目标、合同、暂停、业务记录及下级绑定保持；真实 error 依分支保留，interrupted 仍置 paused。登记的待交接在归档读回并清理本次提醒后完成，归档未完保留待办。工具不核业务 ready，也不通知下级。
+`finish-handoff`先补全原结果的接续登记，核同一旧/新ID、当前绑定及暂停；active旧任必须有对应turn的release，用户排队输入或未明提醒清理仍阻塞换绑。清旧提醒前后fresh核，复用takeover保持Role/parent/合同/暂停/消息/下级绑定。清理使新turn产生时旧release失效，保留原对象检查。已消费输入不称撤回，用户输入不删除。
 
-用户已创建且无 create 结果时，显式 `takeover --role ROLE --thread NEW_ID`，不伪造结果或重复 create/register。该命令在清旧提醒前后核无活动执行，清理失败保持原绑定；只换 thread/cwd 并投递符合门槛的事项，不创建或迁移下级。随后自行 `rpc thread/archive` 旧 ID 并精确读回；`finish-handoff` 已返回归档条目的不重复手工归档。
+换绑后单独持久登记旧ID归档、完成本次接续登记，返回实际绑定及`archive.state`。`pending/unknown`只保留归档尾项；继任立即通知直属未收口下级、承接消息并沿原目标继续，不等待归档读回才续派。归档按前节核原ID/cwd/service/终态/队列，原命令重调和checker只续剩余，不以当前新绑定推算旧ID。归档pending不妨碍后续必要换任，原归档对象仍单独保留。
 
-归档前须再核旧 ID 最新 turn 与在途执行：队列可能在前次检查后消费，换绑不保证跨系统零竞态。旧提醒已成 turn 时等其按原安排自然结束，不用 archive 中断；已消费提醒不称撤回，用户输入保留。原生手动归档不换绑；旧元数据或清提醒明确因已归档而被拒绝时，获授权者先 `rpc thread/unarchive` 恢复可见性（不 resume），再接管原继任；清理失败不改库绕过、不再新建。
+用户已创建且没有create结果时，可显式`takeover --role ROLE --thread NEW_ID`保持暂停；不伪造结果。未有已记录执行权交回的活动前任不能强行接管。该命令只换绑与迁移未处理提醒，不创建下级或默认请求归档，旧ID归档仍需显式请求和读回。原服务/清理不可核时保留原绑定及未知结果；旧元数据因已归档不可访问时由有权者显式unarchive恢复可见性，不改DB绕过。
 
-4. **承接消息并通知接续。** 读回绑定、原任务/成果、下级状态、暂停及未处理事项；完成前任归档读回后再发可能唤醒下级的通知或续派，退出临时重叠。`instructions` 返回自己的原指令全文、原接收 thread、传输及回执；查询不重投、不改回执，新任不得 ack 前任指令。unknown 由直接上级按原 ID reconcile，找不到仍保留；结合成果以新指令 ID 只表达剩余工作，不重放已执行部分。上级换任后原 outbox 和下级未处理消息仍由稳定 Role 承接。
+`instructions`返回原指令、接收thread与回执，新任不得替旧任ack；unknown由原直接上级reconcile，仍找不到就保留。新指令只表达剩余工作，不重放已执行部分。上级换任由稳定Role承接outbox和下级消息，下级照常report原parent，不查或私发历史thread。
 
-有直属上级的新任一次 `report --kind decision --phase takeover-complete`，报告旧/新 thread、绑定/归档、原包、成果/剩余项与可执行安排；无上级不发。该回执不再申请许可，也不解除停新增安排。管理者新任还用 send 通知直属未收口下级接续人、同一 Role 及原任务安排，优先合入下一条接续指令，在依赖工作恢复前到达；不逐层广播、不等全员 ack、不唤醒 accepted Role。暂停下级的通知留原任务，获准恢复时送达，不为通知解除 pause。
+有上级的新任一次`report --kind decision --phase takeover-complete`说明实际绑定、成果/剩余项、归档待办和可执行安排；无上级只更新自身status并在用户任务报告。该回执不申请许可。管理者把接续人和原任务安排合入给直属未收口下级的下一条send，在依赖恢复前送达；不逐层广播或等待全员ack，不唤醒accepted Role。暂停下级通知留原任务，获准恢复时送达。
 
-通信面向稳定 Role：下级用 report 反馈原 parent，上级用 send --to ROLE，新投递解析当前绑定。下级不查上级绑定、不改 parent 或私发历史 thread。换绑处理旧 thread 本集成提醒并向新绑定投递未处理重要消息，不代表已消费 turn 撤回。创建/ready、换绑、归档、通知各自取证，接手不等于产品验收或待决已解决。结果、保全及下一步落原任务/GitHub，不依赖隐藏聊天。
-
-| 当前阻塞 | 处理 |
+| 尚未满足的条件 | 原对象接续 |
 |---|---|
-| 创建或首 turn 结果不明 | 保存原 request/result，定向查原 ID/turn/列表，只续原请求；未找到仍 unknown，不重复 create |
-| 旧任 active 或旧提醒已成 turn | 保留当前继任，旧任只续保全交接；依分支核终态再接管/归档。有上级者由上级接续原继任，已登记 Supervisor 交接由同一 check 接续 |
-| 本 Role 或祖先显式 paused | 自动 create 拒绝；未获解除授权保持暂停。用户已创建继任可显式 takeover 并保留暂停，不用 raw 新建/queue 绕过 |
-| 旧服务不可访问、终态/清提醒不可核或关键合同缺失 | 记缺项及 owner，停在当前步骤；恢复原服务或补来源后续原请求，不改 DB 或假称已读 |
-| failed/error 非 null | 保留真实错误，原链判断服务恢复、额度或获准迁移，不改称自然 final 或以换人掩盖故障 |
-
-所有阻塞都保留原任务，不以 accepted 腾槽。
+| 创建/首turn/队列提交结果不明 | 保留request/result/原ID，定向查原请求；unknown不重发、不另建 |
+| 未交清执行权、冲突写入或新用户排队输入 | 只停依赖部分，记录具体对象/原因/解除条件/owner；按原链交清后续同一继任 |
+| 本Role或祖先显式paused | 自动接续held，保留待办；takeover不会解除暂停，不用raw queue绕过 |
+| 关键合同缺失或旧服务不可核 | 停受影响步骤，补原来源/服务后继续；其他独立工作按授权推进 |
+| 仅旧任active收尾或归档未确认 | 已交清对应turn职责即可换绑继续；归档独立pending/unknown并核原结果 |
+| failed/error非null | 保留真实错误，按原链恢复或已授权账号迁移处理；不改称自然final |
 
 ### 同账号上下文交接
 
-沿直属链停新增，按[安全交回与换任](DELIVERY.md#安全交回与换任)核下级及其子链当前段安全返回，再创建继任。未完 Role 用 decision 交回成果、未决和剩余项并自然结束 turn，不须先解决全部未决，不假 delivered/accept；新任沿原链续未完目标。
+沿直属链停新增并交清当前段，原目标未完用decision保留成果、未决及剩余项，不提前delivered/accept。创建权与业务槽保持，不能用raw创建绕过职责或暂停。新任核理解、执行权及单写者后沿原任务继续；原会话仍active只在它确实持有相关职责/写入时阻塞对应动作。归档仅按前节作独立尾项。
 
-有上级者以 decision 通知上级，带原包、Role、触发和已有请求/继任 ID，由其按原创建权安排。PM/Reviewer/Worker 同账号继任创建前，核对应旧任最新自然 final、completed/error=null 及无在途执行；Supervisor 自动交接另读下方专用接续。工具不强制查子链，创建者不能以 raw 创建绕过安全返回、暂停或原权限。
+有上级者将原包、触发和已有请求/继任ID交直属管理者，由其安排唯一继任并确认交回；无parent的Supervisor自行执行共用操作，专用接续见下节。
 
 ### 账号迁移
 
@@ -331,19 +349,11 @@ PM对Worker、Supervisor对Reviewer相同。`close`依次核原绑定、自然co
 
 ### Supervisor同账号自动接续
 
-前任在下级安全返回后创建唯一继任。继任完成来源/理解核验，再核前任最新自然 final、completed/error=null、无在途执行及空队列，按共用操作换绑归档后续原授权；可在首 turn 直接完成，无须先结束准备 turn。
+按共用操作创建唯一继任，create已登记原接续。前任核实际启动与理解、交清职责后以原结果`defer-handoff --release --evidence`记录对应turn，并立即自然final；继任核理解后可在首turn直接finish-handoff、报告自身status并继续原授权，无须先结束准备turn或等前任归档。
 
-前任核真实启动和理解回执后，退出前用原 create 结果登记，随后立即自然 final：
+继任若缺前任交回记录，先核实际条件并补原待办；只在确有gating且无可执行工作时自然结束。原checker在前任交回或自然结束后向同一继任投递原result入口；notLoaded按同一ID加载。继任已接手则不重复唤醒，归档走独立机械尾项。
 
-```sh
-"$RM" defer-handoff --file /path/to/new-successor-result.json
-```
-
-`deferred` 只证明旧/新 ID 及原结果入口已持久保存，不换绑或发送提醒；同一结果重复登记复用原待办。仅该 Supervisor 原任、相同继任或获授权人工终端可登记。结果不明只核原 ID，不重 create；前任不另编排 queue/add 或 turn/start。
-
-继任可静默短等一次最多60秒；仍不满足接管条件则保存未完项并自然结束。项目级 check 观察前任最新自然 completed/error=null、无活动执行及排队输入后，向原继任投递原结果入口；notLoaded 按原 ID 加载，正在执行则留原队列。直接完成交接时清本次未消费提醒，check 不代核理解、换绑或归档。
-
-接续与普通业务提醒分别去重，复用同一持久通知账本及原生队列。已排队或结果未明只核原请求；明确拒绝可后续检查重试。同一前任 turn 的提醒已消费时不周期重发，前任新 turn 结束才是新接续事实。暂停保留待办并清本提醒，已消费提醒也不绕过暂停；明确恢复后续原待办。异常、旧服务不可核或 unknown 记问题及 owner，不把用户新输入或失败 turn 当自然交回，不改变接管前提。
+接续通知与普通业务提醒分别去重，已排队/unknown只核原请求，明确拒绝可后续检查重试。同一前任turn的提醒已消费不周期重发；新turn/新终态按原条件核接续。暂停保留待办并清本集成提醒，恢复须有当前授权；不因旧任回复用户或短等结束新造等待门槛。接手后有未被gating的原目标工作就继续，原产品验收与PM管理仍归稳定SUPERVISOR。
 
 ## 压缩后软提醒
 

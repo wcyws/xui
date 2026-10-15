@@ -61,22 +61,16 @@ class TerminalTests(unittest.TestCase):
         self.assertEqual([m['kind'] for m in self.cli('attention', '--role', 'S')['messages']], ['runtime_settled'])
         self.assertEqual(self.s.role('P')['state'], 'delivered')
 
-    def test_accept_waits_for_natural_end_so_closeout_remains_observable(self):
+    def test_accept_records_business_result_without_waiting_for_final_reply(self):
         self.active_sender()
         delivery = self.report('P', 'delivered')
         self.n.consume('S')
-        command = ('accept', '--role', 'P', '--from', 'S', '--delivery',
-                   str(delivery['message_id']), '--evidence', 'review.md')
-        with self.assertRaisesRegex(ValueError, 'turn to end'):
-            self.cli(*command)
-        self.assertEqual(self.s.role('P')['state'], 'delivered')
+        self.cli('accept', '--role', 'P', '--from', 'S', '--delivery',
+                 str(delivery['message_id']), '--evidence', 'review.md')
+        self.assertEqual(self.s.role('P')['state'], 'accepted')
+        self.assertFalse(self.n.threads['P']['archived'])
         self.finish_sender()
         events.check(self.s, self.n)
-        self.assertEqual(len(self.n.threads['S']['queue']), 1)
-        self.n.consume('S')
-        self.cli(*command)
-        events.check(self.s, self.n)
-        self.assertEqual(self.s.role('P')['state'], 'accepted')
         self.assertEqual(self.n.threads['S']['queue'], [])
 
     def test_decision_final_coalesces_with_unconsumed_original_reminder(self):

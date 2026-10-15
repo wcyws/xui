@@ -145,6 +145,8 @@ class LifecycleTests(unittest.TestCase):
 
     def check_cleanup_consumption(self, action):
         self.report('W', 'blocked')
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET state='accepted' WHERE id='W'")
         delivery = self.report('P', 'delivered') if action == 'accept' else None
         self.n.add_thread('P2')
         call = self.n.call
@@ -156,7 +158,7 @@ class LifecycleTests(unittest.TestCase):
                 return {'deleted': False}
             return call(method, params)
         with patch.object(self.n, 'call', side_effect=consume_during_delete):
-            with self.assertRaisesRegex(ValueError, 'turn to end'):
+            with self.assertRaisesRegex(ValueError, 'turn to end|not released|turn changed'):
                 if action == 'takeover':
                     self.cli('takeover', '--role', 'P', '--thread', 'P2')
                 elif action == 'accept':
@@ -181,6 +183,8 @@ class LifecycleTests(unittest.TestCase):
 
     def test_accept_retry_completes_cleanup_without_changing_acceptance(self):
         self.report('W', 'checkpoint')
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET state='accepted' WHERE id='W'")
         delivery = self.report('P', 'delivered')
         command = ('accept', '--role', 'P', '--from', 'S', '--delivery',
                    str(delivery['message_id']), '--evidence', 'review.md')

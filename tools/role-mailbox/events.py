@@ -308,13 +308,19 @@ def handoff_ready(store, role, handoff, rpc):
         return {'state': 'held', 'reason': reason}
     record = store.role(role)
     old, new = handoff['previous_thread_id'], handoff['thread_id']
-    if record['kind'] != 'Supervisor' or record['thread_id'] not in (old, new):
-        raise ValueError('Pending Supervisor handoff no longer matches its original binding')
+    if record['thread_id'] not in (old, new):
+        raise ValueError('Pending handoff no longer matches its original binding')
     previous = snapshot(rpc, old)
     turn = previous['turn'] or {}
-    if (turn.get('status') != 'completed' or turn.get('error') is not None
-            or previous['runtime']['type'] not in ('idle', 'notLoaded') or queued(rpc, old)):
-        return {'state': 'pending'}
+    if record['thread_id'] == old:
+        from closeout import require_transfer
+        try:
+            require_transfer(store, role, rpc)
+        except ValueError as error:
+            return {'state': 'pending', 'reason': str(error)}
+    if (turn.get('status') not in ('completed', 'inProgress') or turn.get('error') is not None
+            or previous['runtime']['type'] not in ('idle', 'notLoaded', 'active')):
+        return {'state': 'pending', 'reason': 'Inspect the original predecessor runtime/error'}
     successor = snapshot(rpc, new)
     require_unarchived(rpc, new, successor['cwd'])
     turn = successor['turn'] or {}
@@ -332,7 +338,7 @@ def handoff_ready(store, role, handoff, rpc):
 
 
 def check_handoff(store, role, rpc):
-    """Continue one recorded Supervisor pair after a new predecessor terminal fact."""
+    """Continue one recorded pair after duties are released or the old turn ends."""
     record = store.role(role)
     if not record['handoff']:
         return {'state': 'quiet'}
@@ -343,11 +349,12 @@ def check_handoff(store, role, rpc):
             cancel_notifications(store, role, rpc, notice_id=handoff['notice_id'])
         return {'state': 'held', 'reason': reason}
     if record['thread_id'] == new:
-        from closeout import archived
+        from closeout import request_archive
         previous = snapshot(rpc, old)
-        if archived(rpc, old, previous['cwd']):
-            clear_handoff(store, role, rpc, old, new)
-            return {'state': 'complete'}
+        if handoff.get('archive_requested'):
+            request_archive(store, role, previous)
+        clear_handoff(store, role, rpc, old, new)
+        return {'state': 'complete'}
     readiness = handoff_ready(store, role, handoff, rpc)
     if readiness['state'] != 'ready':
         return readiness
@@ -379,10 +386,11 @@ def check_handoff(store, role, rpc):
                              'VALUES(?,?,?,?,?,?)', (key, role, new, 'unknown',
                              readiness['successor']['turn']['id'], datetime.now(timezone.utc).isoformat()))
             store.db.execute('UPDATE roles SET handoff=? WHERE id=?', (json.dumps(handoff), role))
-        text = (marker({'id': key}) + '\n这是原Supervisor交接接续。只补原包变化，核来源、理解和前任最新自然终态；'
+        text = (marker({'id': key}) + '\n这是原Role交接接续。只补原包变化，核来源、理解和执行权交回；'
                 '条件满足后执行 ' + store.command() + ' finish-handoff --file ' + shlex.quote(handoff['result_path'])
-                + '，由该命令核暂停门槛及实际接管/归档。若暂停或条件未满足则保留原请求并结束本turn；'
-                '接管完成后沿原授权继续，已完成则结束本提醒，不重复派工。')
+                + '，该命令分别返回绑定和归档。归档 pending 不阻塞沿原授权继续；'
+                '仅具体执行权、写入冲突、依赖或显式暂停使对应工作停止，保留原对象/原因/解除条件/下一步。'
+                '存在未被 gating 的原目标工作就继续，已完成任务不重派。')
         try:
             result = rpc.call('thread/queue/add', {'threadId': new, 'clientUserMessageId': key,
                                                 'input': [{'type': 'text', 'text': text}]})
@@ -494,6 +502,16 @@ def check(store, rpc):
                     record_problem(store, row['id'], result['error'], problems)
             except (ValueError, OSError, RuntimeError) as error:
                 record_problem(store, row['id'], str(error), problems)
+        # These tails were explicitly authorized by close/finish-handoff. No
+        # model or business acceptance runs here, including for accepted roles.
+        from closeout import archive
+        for task in store.db.execute("SELECT * FROM archive_tasks WHERE state!='complete'").fetchall():
+            try:
+                result = archive(store, rpc, task['thread_id'])
+                if result['state'] == 'unknown':
+                    record_problem(store, task['role'], result['reason'], problems)
+            except (ValueError, OSError, RuntimeError) as error:
+                record_problem(store, task['role'], str(error), problems)
     return {'problems': problems}
 
 

@@ -47,6 +47,8 @@ class Server:
             if self.lose_reply:
                 raise TimeoutError("reply lost")
             return {"turnId": "steered"} if method == "turn/steer" else {"turn": {"id": "new"}}
+        if method == "thread/queue/list":
+            return {"data": []}
         if method == "thread/items/list":
             return {"data": [{"turnId": "steered", "item": {"type": "userMessage", "content": [{"type": "text", "text": self.prompt}]}}], "nextCursor": None}
         raise AssertionError("Unexpected method " + method)
@@ -88,6 +90,10 @@ class CreationServer:
             return {"thread": {"id": params["threadId"], "cwd": "/tmp/test-role", "status": {"type": "idle"}}}
         if method == "thread/turns/list":
             return {"data": [{"id": "previous-turn", "status": "completed", "error": None}]}
+        if method == "thread/list":
+            return {"data": []}
+        if method == "thread/queue/list":
+            return {"data": []}
         if method == "turn/start":
             with sqlite3.connect(self.db) as db:
                 assert db.execute("SELECT thread_id FROM roles WHERE id=?", (self.expected_role,)).fetchone() == (self.expected_binding,)
@@ -447,8 +453,11 @@ class MailboxTests(unittest.TestCase):
         self.assertEqual(self.store.role("S")["thread_id"], "s-thread")
         self.assertEqual(self.store.db.execute("SELECT COUNT(*) FROM roles").fetchone()[0], 2)
         self.assertEqual(json.loads(result_path.read_text()), result)
-        with self.assertRaises(FileExistsError):
+        self.assertEqual(json.loads(self.store.role("S")["handoff"])["thread_id"], "new-thread")
+        with self.assertRaisesRegex(ValueError, "already recorded"):
             self.invoke_create(request, server, result_path, successor=True)
+        with self.assertRaisesRegex(ValueError, "already recorded"):
+            self.invoke_create(request, server, result_path.with_name("duplicate.json"), successor=True)
         self.assertEqual(server.calls, ["thread/start", "turn/start"])
         os.environ["CODEX_THREAD_ID"] = result["thread_id"]
         self.store.takeover("S", result["thread_id"], server)
@@ -561,6 +570,8 @@ class MailboxTests(unittest.TestCase):
     def test_accepted_sender_cannot_dispatch_but_can_read_original_instruction(self):
         self.store.register("W", "Worker", "P", "w-thread", "test", "contract.md", self.server)
         original = self.store.send("P", "W", "original-work", "do it", self.server)
+        with self.store.db:
+            self.store.db.execute("UPDATE roles SET state='accepted' WHERE id='W'")
         delivery = self.store.report("P", "delivered", "ready", "Goal complete", ["result.json"])
         self.store.accept("S", "P", delivery["message_id"], "review.md", self.server)
         self.server.calls.clear()
