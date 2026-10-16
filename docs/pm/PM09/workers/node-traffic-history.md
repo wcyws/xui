@@ -2,7 +2,7 @@
 
 ## 目标、责任与版本
 
-合同 v1，唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，领域 [#805](https://github.com/wcyws/xui/issues/805)，上级 [#1403](https://github.com/wcyws/xui/issues/1403)。能力授权为 `/work/xui/.local/supervisor-node-history-20261016/assignment.md`。Integrating `PM09-2065` 直属 `SUPERVISOR`；永久领域 owner 保持。
+合同 v1.1，唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，领域 [#805](https://github.com/wcyws/xui/issues/805)，上级 [#1403](https://github.com/wcyws/xui/issues/1403)。能力授权为 `/work/xui/.local/supervisor-node-history-20261016/assignment.md`。Integrating `PM09-2065` 直属 `SUPERVISOR`；永久领域 owner 保持。
 
 一次结果：原共用 polling/真实 SSH→CLI→Agent→parser → 同 Controller DB 追加接收观察 → 纯读范围/API → 正常 `/statistics` 真实 Node/时间范围、点图和精确表 → 同 DB/key 新 Controller/browser 回读。只交 node scope 的原 inbound_total/outbound_total/cycle_usage；没有获准未完成债。系统/Xray历史、其余三scope、全局B范围和Dashboard总览/人数仍由原 PM09/PM10/PM16 后继，不称完整 C28-F03/C29-F11 或全 Statistics。
 
@@ -51,7 +51,7 @@ HTTP200 data恰为以下业务投影（时间均UTC，十进制字符串不经fl
   next_cursor: opaque-string | null }
 ```
 
-`items`正常空是 `[]`。每个样本由原parser及allowlist安全投影：traffic.error非null优先为traffic_error；成功traffic的NodeID/持久source不匹配为source_mismatch；合法来源且node:null为node_missing；否则available含原三整数和原row updated_at（含真实0）。只有合法匹配来源输出source，其余null；不可用node恒null，不公开错误段内默认数值。raw、任意原错误/路径、其它scope/策略/confirmation不对外。完整目标校验破坏属于整体读取错误；source_mismatch保真实来源不可消费事实。read_at仅这次页读完成，不能替代received_at或row时间。history API不引入source freshness或ready规则。
+`items`正常空是 `[]`。每个样本严格依次执行：原parser → 原observationTargetMatches完整关联校验 → 本题traffic消费投影。parser或完整关联失败属于整体500，不降成HTTP200单行状态；成功traffic的非空NodeID错目标，以及原成功confirmation/cycle错目标，均沿原完整关联错误。仅在完整校验通过后，traffic.error非null为traffic_error；否则traffic.NodeID为空（原完整校验允许）或source不等于persisted_node_counters为source_mismatch，表示该行来源不可消费；否则node:null为node_missing；其余available含原三整数和原row updated_at（含真实0）。只有合法匹配来源输出source，其余null；不可用node恒null，不公开错误段内默认数值。raw、任意原错误/路径、其它scope/策略/confirmation不对外。read_at仅这次页读完成，不能替代received_at或row时间。history API不引入source freshness或ready规则。
 
 C28-F03只实现Node子入口，NodeRepo.Get→本库history→安全投影；telemetry负责原parser/安全投影函数注入以保持依赖方向，dashboard无需复制parser。可复用现node整数DTO，不引入新全局contract包。GET不SSH、不调用按需getNodeTraffic/F11/F12/reset/probe/Task、无写入/自修复。当前A mode只通过原纯GET traffic-policy独立读取，getter语义保持。
 

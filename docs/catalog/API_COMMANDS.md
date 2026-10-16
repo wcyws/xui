@@ -312,6 +312,14 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 #2048 的 `node_a_cycle` 是独立可缺段，同 `value/duration_ns/error` 形态。value精确九字段 `node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at`；reset_policy是明确fixed或null，fixed含首UTC时刻及精确十进制string间隔。plan_id是当前/最近关联ID；关闭时当前plan/next为null，保留last/commit/那次execution明确为历史。execution为null/pending/complete/partial/unavailable，failure_phase安全有限值，未发生时间null，不泄路径/SQL/凭据或完整cause。旧缺段未知，畸形仅该段不可消费，成功NodeID在直接read及default raw保存两入口核真实目标；五段/确认及原F11→提交后F12→独立raw保持。历史complete不确认现在在线、同步、施限或可信窗口，GET纯读同库。具体有限规则及独立正常生产证明见 [Node A fixed任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 
+### Node 接收观察范围 GET #2065
+
+冻结 v1.1，[唯一合同](../pm/PM09/workers/node-traffic-history.md#范围读dto与错误)。`GET /api/v1/nodes/{id}/traffic-history` 无body，必需RFC3339 from/to、UTC `[from,to)`，limit省略200/显式1..500、可选非空cursor。先验证参数及真实Node，再纯读同库历史；received_at/sample_id升序，以初页最大sample_id固定本次快照和真实keyset续读，next_cursor非空才有后页。空范围200/items=[]；非法范围/游标400、Node缺失404、缺依赖503、真实读取或持久完整内容错误500，common安全error/request_id与no-store保持。结果为node_id/from/to/read_at/items/next_cursor，样本为sample_id/received_at/source/state/node，精确整数与原row updated_at取唯一合同；无raw/内部任意错误。
+
+每份存量raw先原ParseNodeSnapshot，再原observationTargetMatches完整关联校验，最后才投影traffic。解析或完整关联破坏为整体500；成功traffic非空NodeID错目标、原成功confirmation/cycle错目标不能降成正常单行。完整校验通过后：traffic.error非null→traffic_error；否则空traffic.NodeID（原完整校验允许）或非persisted_node_counters来源→source_mismatch/node:null；否则缺node行→node_missing；其它available保三原整数/真实0及row时间。只有合法匹配来源输出source，其余null。接收/行/读取时间分列，当前mode另走原纯GET traffic-policy，历史当时mode未记录；累计/cycle不是区间消费，不回算、不推当前ready/执行。
+
+正常Statistics读取本入口并真实续页，原共用polling独立追加是唯一生产writer；GET不SSH/采集/Task/F11/F12/reset/写入。完整生产链、实现和独立验收证据随本题产品交付，不把本冻结版本冒充已运行结果。
+
 ### Client 中心当前 B 与最近持久观察 GET #2016
 
 附属 C23-F05 `NewClientObservationReader(...).GetClientObservation(ctx,clientID)` 与 C02-F40 `HandleGetClientObservation` 已接通 bodyless `GET /api/v1/clients/{id}/observation`，PathValue 为唯一目标，无 query/body 解码，响应及 REST fetch `no-store`。common 200 data 为 `{client_id,center_b:{value,unknown_reason,read_at},nodes:[{node_id,node_alias,binding_enabled,value,unknown_reason,observed_at,received_at,read_at,comparison}]}`，全部字段必含，nodes 保原当前 Binding NodeID 顺序/disabled/真实 []。
