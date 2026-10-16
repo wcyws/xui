@@ -41,14 +41,14 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 ```text
 本Role用户要求/提醒摘要及来源 / 可验收结果 / Function IDs / 对能力目标的作用 / 后继owner与未完成边界：
 直接上级 / Issue与tracking / 唯一branch或PR / 已分配cwd、branch或detached、冻结基线：
-初始及最近生效model-effort、升档理由 / thread配置证据 / 本人、上级消息箱标识与路径：
+运行证据入口（配置/理由、启动、暂停/恢复、取版回执） / 本人、上级消息箱标识：
 输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT与ARCHITECTURE章节：
 允许代码及文档路径 / 明确不做 / 必要错误与日志 / 最小行为证明及调用与数据流闭环：
-首次真实集成检查点 / 暂停与恢复证据 / WORKFLOW通信章节：
-Reference实际commit、文件与取舍 / 文档及跨域授权、取得新版本回执、owner交接：
+首次真实集成检查点 / WORKFLOW适用通信小节：
+Reference实际commit、文件与取舍 / 文档及跨域授权、owner交接：
 确需历史对象及读取原因 / 未决冲突及上报对象 / 获准债与退出条件（无则无）：
 启动：docs/README唯一链；Role规则只取DELIVERY。
 ```
 
 创建提示还必须满足[DELIVERY的上下文清单](../core/DELIVERY.md#role-模型与-session-生命周期)；
-任务文件已有完整内容时只传路径、版本和本次差异，不再全文复制一遍。
+动态运行记录只存原任务/消息箱，合同引用证据入口。任务文件已有完整内容时只传路径、版本和本次差异，不再全文复制一遍。

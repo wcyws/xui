@@ -253,10 +253,12 @@ def unpause(store, role, manager):
             raise ValueError('Accepted task cannot be unpaused')
         with store.db:
             store.db.execute('UPDATE roles SET paused=0,pause_reason=NULL WHERE id=?', (role,))
-            if record['paused'] and record['handoff']:
-                handoff = json.loads(record['handoff'])
-                handoff['observed_turn'] = None
-                store.db.execute('UPDATE roles SET handoff=? WHERE id=?', (json.dumps(handoff), role))
+            if record['paused']:
+                for member in descendants(store, role):
+                    if pending := store.role(member)['handoff']:
+                        handoff = json.loads(pending)
+                        handoff['observed_turn'] = None
+                        store.db.execute('UPDATE roles SET handoff=? WHERE id=?', (json.dumps(handoff), member))
         # No activation here. Explicit send handles stopped turns; check/push can
         # release reports when the native task is eligible again.
         return store.role(role)
