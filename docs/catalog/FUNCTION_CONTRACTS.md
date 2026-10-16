@@ -4710,14 +4710,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | 打开 inbound/outbound/user uplink/downlink 统计。 |
-| Input | 流量/用户 level |
-| Output | policy/stats JSON |
+| Responsibility | 为新编译产物开启用户两方向计量与online身份跟踪、四方向系统计量。 |
+| Input | 只读 ir.NodeIR；当前P0无可配置level，固定生成level0。 |
+| Output | 独立policy/stats JSON树：level0 statsUserUplink/Downlink/Online=true，四system inbound/outbound方向flag=true，stats={}。 |
 | Caller / actor | C17-F01 |
 | Calls | — |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | Agent 所需统计必须完整 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 纯映射，不改输入/DB/SSH或已有不可变revision/Bundle；新online能力只在用户新Compile并显式Push后进入Node。在线capability独立于旧流量/Apply source gate。 |
+| Result / debug | 无IO或错误；新产物不以online flag宣称在线人数、连接数或已应用。 |
+| Minimal verification | 精确policy树/原输入不变及最终level冲突；固定官方Core真实协议→CLI/raw/HTTP/Dashboard证明见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | C17-F05;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/xraymodel/compiler/policy_stats.go;internal/xraymodel/compiler/policy_stats_test.go |
 
 
 ## C17-F06 — `CompileLocalAPI(address string) (CompiledLocalAPI, error)`
@@ -4742,14 +4744,16 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 3 |
-| Responsibility | 唯一 RFC7396 合并后校验必需管理 API、统计和已批准不可由高级配置改写的中心 managed 身份关系。 |
-| Input | RawPatchConfig{JSON any, APIAddress string, Inbounds CompiledInbounds}：同次已装配 JSON、显式 Core endpoint 与 C17-F02 原产物；patch 为 JSON 可序列化值，nil 为 JSON null。 |
-| Output | 独立 UseNumber JSON object；不输出 final maps；缺省 patch 由 caller 明确表示并跳过调用。 |
+| Responsibility | 唯一RFC7396合并后校验必需管理API、统计与受管理身份关系；实际managed level必须保持online能力。 |
+| Input | RawPatchConfig{JSON any, APIAddress string, Inbounds CompiledInbounds}：同次已装配JSON、显式Core endpoint与C17-F02原产物；RFC7396 patch为JSON可序列化值，nil为JSON null。 |
+| Output | 独立UseNumber JSON object；不输出final maps；缺省patch由caller明确表示并跳过调用。 |
 | Caller / actor | C17-F01 |
 | Calls | C11-F07 |
-| State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
-| Result / debug | 唯一 ir.MergeRawPatch；保留内部 xui-api 端点/首条路由/两服务、系统和实际用户level统计、managed tag/protocol/成员/credential→email关系；允许无冲突高级字段。错误含字段path且返回nil，输入不变，不静默修复。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只变换传入值/生成产物；final level0及最终实际managed user各level（absent=0，uint32语义）uplink/downlink/online=true。false/null/移除/实际level未启用返回原字段错误，不强写patch；合法advanced字段保持。旧revision/Bundle不重写、不自动Push，不修改旧流量/Apply source gate。 |
+| Result / debug | 唯一ir.MergeRawPatch后保xui-api端点/首条路由/两服务、system四flag与实际user level三flag、原tag/protocol/member/credential→稳定email关系；原DomainError path/cause与nil失败、输入不变保持。 |
+| Minimal verification | 原API/身份/advanced边界及最终level online缺失/false/null/删除冲突、启用成功；最小真实官方Core与独立亲验见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | C17-F07;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/xraymodel/compiler/apply_raw_patch.go;internal/xraymodel/compiler/apply_raw_patch_test.go;internal/xraymodel/compiler/apply_raw_patch_integration_test.go |
 
 
 ## C17-F08 — `RenderCanonicalJSON(config)`

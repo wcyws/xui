@@ -158,7 +158,7 @@ ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://git
 
 - [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：#1212 / #1211，`CompileInbounds` 同次返回 JSON、ClientIdentities 和 InboundBindings，真实 SQLite/view 到官方Core统计/认证移除证据见任务。
 - [C17-F06 local API](workers/c17-f06-local-api.md)：#1216 / #1215，显式loopback地址生成管理API/入站/前置规则，官方Core实际StatsService/HandlerService验证见任务。
-- [C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md)：#1228 / #1227，消费同次JSON、显式APIAddress与CompiledInbounds，唯一RFC7396 helper后保护必需API/统计/managed身份；合法高级字段保留、缺省patch与null区分。独立官方 Core 验证见任务和 tracking。
+- [C17-F05 CompilePolicyStats](workers/C17-F05.md) 为新产物开启 level0 用户 uplink/downlink/online 与四方向系统计量；[C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md) 消费同次JSON、显式APIAddress与CompiledInbounds，唯一RFC7396 helper后保护必需API、所有最终实际managed level三flag与身份。冲突报原字段错误，合法高级字段保留、缺省patch与null区分。[最近在线身份 #2075](../PM09/workers/node-online-observation.md) 只扩新编译能力，旧revision/Bundle不重写/自动Push，Node旧配置只让独立online观察unavailable，不改旧计量/Apply gate。原#1228/#1159固定验收保持其历史版本。
 
 现有 C17-F03/04/05/08 及 Transport/Security/Advanced 能力按真实源码与 current Function 合同使用；早期有效基础证据：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。
 
