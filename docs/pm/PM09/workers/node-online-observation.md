@@ -81,7 +81,7 @@ Worker 固定代码/材料 `f4de80ff3dec026fd68ba4551a318afac3ce275b` 已由 PM 
 
 参数化入口为 [driver](../../../../tools/verification/node-online-observation.py)、[正常浏览器检查](../../../../tools/verification/node-online-observation.browser.mjs)、[外部输入样例](../../../../tools/verification/node-online-observation.example.json)。确切构建/运行命令、环境准备与失败史在 `/work/xui/.local/node-online-observation/worker/delivery.md`。运行使用正常嵌入 SPA、原默认30秒中心 poll、官方 Core 26.7.28/5ca6f4b；supported `xnode init` 和已有官方 Core 是环境准备，不宣称重验 Bootstrap 下载。
 
-PM 本人使用派工前封存的不同 Juniper 输入、全新 DB 与预选 key 正常执行，退出0；真实 Node 创建回包为 `2cbeff13711b8925453e8c13420038e3`。C1=`pm2075-juniper-c1` 跨两入站的两条同源 VLESS 流，C2=`pm2075-juniper-c2` 为 HY2；每组非空观察时三条真实流均在生命周期内且有 heartbeat，目标共收到三阶段9个不同 marker。官方 C1 `statsonline` 为1，身份数取列表长度。以下均为2026-10-16 UTC，CLI/snapshot为邻近观察，表中时间属于实际保存的同份 raw/HTTP/DOM：
+PM 本人使用派工前封存的不同 Juniper 输入、全新 DB 与预选 key 正常执行，退出0；真实 Node 创建回包为 `2cbeff13711b8925453e8c13420038e3`。C1=`pm2075-juniper-c1` 跨两入站的两条同源 VLESS 流，C2=`pm2075-juniper-c2` 为 HY2；初始、重启前、重启后三个三流并存阶段，各流均覆盖保存样本的观察时刻且有 heartbeat，目标共收到三阶段9个不同 marker。官方 C1 `statsonline` 为1，身份数取列表长度。以下均为2026-10-16 UTC，CLI/snapshot为邻近观察，表中时间属于实际保存的同份 raw/HTTP/DOM：
 
 | 业务阶段 | 身份列表 | Node observed_at | 中心 received_at |
 |---|---|---|---|
