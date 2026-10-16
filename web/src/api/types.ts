@@ -463,6 +463,8 @@ export interface DraftFreedomPortRange {
 }
 
 export interface DraftVLESSConfig {
+  id?: string | null;
+  level?: DraftNumber | null;
   address: string;
   port: DraftNumber;
   service_uuid: string;

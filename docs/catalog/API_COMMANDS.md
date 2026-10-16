@@ -223,9 +223,13 @@ Web `copyInbound`由CrossNodeInboundCopyEditor实际消费，保源local未保�
 
 PM16 C29-F08也用该GET读取所选Node已保存入站及完整Binding，GET非原子/初始化边界不变。PM16 C29-F04在现有Xray工作区通过真实持久Node选择消费完整DraftView；node_clients仅只读展示，未配置空态不补Core/API/Profile默认。
 
+嵌套 `document.outbounds[].vless` 的普通上游 `id`/可选 uint32 `level` 与原内部 `service_uuid` 同取既有 typed VLESSConfig，语义见 [#2081 合同](../pm/PM05/workers/vless-upstream-draft.md#冻结输入输出与错误)；入口身份仍来自独立 GlobalClient/Binding，GET 不补认证或应用状态。
+
 ### C02-F18 Draft PATCH HTTP冻结
 
 `PATCH /api/v1/nodes/{id}/draft` 的body是对象，可选 `inbounds`、`outbounds`、`core`、`raw_patch`，复用typed Document字段结构；未提供保留，列表完整替换/`[]`清空，Core `{}`保存未配置态，四组显式null拒绝。`raw_patch`为`{"present":true,"value":null}`等carrier，内部absent/null/value与大数文本保持。未知字段沿现有adapter忽略，不映射Version/schema/Traffic Policy/Quota/身份修改。
+
+嵌套普通 VLESS `id` 原字符串与 `level` uint32 沿同一 typed carrier 保存；id/level absent/null 为 nil，显式 level 0 保留，负值/越界/非整数沿原 decoder 坏输入分类。active 普通/内部来源互斥及内部 level 的编译限制取 [#2081](../pm/PM05/workers/vless-upstream-draft.md)，不新增 PATCH 参数、身份层或保存时应用。
 
 `{}`仍由F02保存并递增；新行首次patch为2。成功common envelope的data为实际Draft（`node_id/draft_version/document/created_at/updated_at`，#1789新增持久读取 `last_applied_revision`），错误复用API_BAD_JSON/domain映射及request_id。`NewPatchHandler(DraftPatcher)`消费真实F02；PM00 [#1280](https://github.com/wcyws/xui/pull/1280)已将该PATCH接入真实BuildController/BuildRouter，使用同一已迁移DB/transactor构造repository/service；保存仍不表示Push或节点Apply。精确接口/最小验证见[PM17 F18 task](../pm/PM17/workers/c02-f18-patch-draft-http.md)。
 
@@ -246,6 +250,8 @@ PM16 C29-F04网页显式POST{}校验中心已保存配置；ok:true且valid:fals
 ### C02-F20 Draft compile HTTP冻结
 
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
+
+普通 VLESS 上游认证仅来自同次保存 `outbounds[].vless.id`/可选 `level`，由原 F06→BuildNodeIR→C17-F03 输出完整 flat settings；内部来源保持原 gate，缺/双来源或内部 level 为原 typed 构建/编译失败且无完整产物。完整行为和官方 Core 消费证明取 [#2081](../pm/PM05/workers/vless-upstream-draft.md)，HTTP 不改写最终 JSON，不生成或借用入口认证。
 
 成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
 

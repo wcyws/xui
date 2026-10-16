@@ -1,5 +1,21 @@
 # PM05 — Xray Domain & Protocol Model
 
+## 当前能力：普通 VLESS 上游 #2081
+
+唯一 integrating `PM05-2081` 直属稳定 `SUPERVISOR`，沿原 [#1403](https://github.com/wcyws/xui/issues/1403)
+周期交 [#2081](https://github.com/wcyws/xui/issues/2081)：现 Xray JSON typed 普通 id/level → 原 Save → 同 DB/key
+新 Controller/browser 回读 → 原 Compile → 完整未改写官方 Core 上游 marker/错 id 负控。
+[完整合同、计划、Reference 与证明入口](workers/vless-upstream-draft.md)冻结普通认证和内部 ServiceUUID 两用途，
+保原内部 RAW+REALITY/canonical UUID gate、入口 GlobalClient/Binding/stat、旧数据与原显式 Push。
+普通输入/presence/clone/诊断自主冻结，不新增表单/HTTP/schema/身份层；丰富 VLESS 编辑、DownloadSettings、
+Copy/template/完整内部 Relay 仍归原 owner 后继。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
+派工前独立 gRPC+TLS 输入/oracle/新 DB-key 已在任务点名的受限本地目录封存 hash；Worker 默认 WS+TLS、材料参数化。
+唯一正式 Worker 已完整交回实现与参数化材料；PM 审固定版本并独立亲验正常 production embedded SPA 的
+gRPC+TLS/max level、新 DB-key 原 Save/同库新 Controller-browser 回读/完整 Compile、官方 Core marker 及仅错上游 id 新连接负控，结果通过。
+四次 Save 仅目标 Draft 三列/版本推进，22 表/schema、内部旧值、入口/Binding/stat/A-B 历史及原 applied 保持；
+Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全高级参数网络效果。产品/Git/子链终态取原 Issue。
+启动/config/取版及精确提交状态取原Issue与消息箱，证据根已在合同点名。
+
 - 建议波次：Wave 1
 - 范围规模：28 个 Function ID / 71 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -42,7 +58,7 @@
 - PM00 common result/error contracts
 - PM17 同次冻结的 Draft/引用、按 stable ID 对齐的 typed inbound/outbound carrier，以及按实际入站协议投影的 PM04 持久身份；不是由 IR 读取 DB
 
-完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，VLESS 出站 RAW+REALITY 限制保持；完整出站 XHTTP/Relay 留后继。PM 独立保存/同库重开/Compile/原显式 Push 与官方 Core 真实连接已通过，实际验收见该任务证据。
+完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，内部 ServiceUUID 出站 RAW+REALITY 限制保持；普通上游接续范围取 [#2081](workers/vless-upstream-draft.md)，完整出站 XHTTP DownloadSettings/Relay 留后继。PM 独立保存/同库重开/Compile/原显式 Push 与官方 Core 真实连接已通过，实际验收见该任务证据。
 
 **主要交付：**
 
@@ -104,7 +120,7 @@
 - [#1962 C12-F01](../PM15/workers/cross-node-inbound-copy.md)实现 `inbound.CreateInbound(nodeID,CreateInput)(InboundConfig,error)`纯值完整两P0 carrier：深复制可变transport/security/advanced/RawMessage/Profile与UI引用，只覆写明确ID/tag/port/default outbound；空tag从ID稳定生成。依赖ir/transport/security/advanced，不import controller；PM15适配到唯一持久Draft。[#1990](../PM15/workers/inbound-templates.md)已接新增C08-F04配置模板caller，ID占用/目标tag-port/default/dialer引用核对在其原事务，必要dialer映射仅覆盖pure返回的独立副本，不改pure/旧Copy语义；实现与PM独立新p2的完整配置保存/真实身份路由Compile亲验已通过，精确证据取唯一任务。现builder/compiler不变，Profile引用保留不意味着provider存在，其他计划caller不冒称接通。
 
 - C11-F04 聚合包含同次 `ir.NodeIR`、`[]inbound.InboundIR`、`[]outbound.OutboundIR` 与 warnings/validation 信息，交给 PM06 渲染；不携带 Node A/B Slot产品选择。精确签名与输入来源已在 [C11-F04](workers/C11-F04.md) 冻结。
-- 输入复用 `inbound.ResolvedInbound` 的 Transport/Security/Sockopt/FinalMask/XMUX，以及 `outbound.ResolvedOutbound` 的 Sockopt/XMUX/Mux 和相应协议 arm；不能从 opaque ProtocolConfig/Profile.Config、tag 或空值补出这些字段。VLESS/HY2 outbound arm 内的 stream/security/finalmask、Relay 内部 ServiceUUID 均由实际领域来源提供。
+- 输入复用 `inbound.ResolvedInbound` 的 Transport/Security/Sockopt/FinalMask/XMUX，以及 `outbound.ResolvedOutbound` 的 Sockopt/XMUX/Mux 和相应协议 arm；不能从 opaque ProtocolConfig/Profile.Config、tag 或空值补出这些字段。VLESS/HY2 outbound arm 内的 stream/security/finalmask 来自同次 typed 配置。[普通 VLESS 上游](workers/vless-upstream-draft.md)的显式 id/可选 uint32 level 属于保存配置，不从入口 GlobalClient 取值；内部 ServiceUUID 保原 RAW+REALITY/canonical UUID 限制，完整 RelayLink producer 仍属 PM11。
 - 同一 Client 跨 VLESS/HY2 时，PM17 从同次 PM04 记录按入站分别投影 `Identity.uuid` / `Identity.hy2_auth`；PM05 对 builder 与 neutral trace 使用同一投影。持久统计身份另由 caller 传 PM06 `ClientStatIdentity`，不使用展示 label 或凭据生成。
 - 现有 C11-F05 fingerprint 只覆盖 neutral 字段，不是包含 typed stream、API 与 raw patch 的完整编译缓存键；本片不新增缓存。
 - Traffic Policy引用只指向 PM10独立状态，不拥有额度/累计值，不把旧 Inbound独立额度重新引入为目标能力。
@@ -112,7 +128,7 @@
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。领域文档复查 [#1305](https://github.com/wcyws/xui/issues/1305) / [PR #1309](https://github.com/wcyws/xui/pull/1309)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)；没有产品 Worker。实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)，本题普通 VLESS 上游 [#2081](workers/vless-upstream-draft.md)。领域文档复查 [#1305](https://github.com/wcyws/xui/issues/1305) / [PR #1309](https://github.com/wcyws/xui/pull/1309)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)已交；实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。本题 Worker 启动与终态由 #2081/消息箱记录。
 
 [C11-F04 #1241](https://github.com/wcyws/xui/issues/1241) 已通过 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付；[精确合同与任务证据](workers/C11-F04.md)。
 
@@ -146,6 +162,7 @@ PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`�
 - [C12-F10 — BuildHysteria2InboundIR](workers/c12-f10-build-hysteria2-inbound-ir-866.md)
 - [C13-F05 — BuildFreedomOutboundIR](workers/c13-f05-build-freedom-outbound-ir-915.md)
 - [C13-F06 — BuildVLESSOutboundIR](workers/c13-f06-build-vless-outbound-ir-1016.md)
+- [普通 VLESS 上游 typed Draft #2081](workers/vless-upstream-draft.md)
 - [C13-F07 — BuildHysteria2OutboundIR](workers/c13-f07-build-hysteria2-outbound-ir-933.md)
 - [C13-F08 — BuildWireGuardOutboundIR](workers/c13-f08-build-wireguard-outbound-ir-939.md)
 - [C13-F09 — BuildSocksOutboundIR](workers/c13-f09-build-socks-outbound-ir-942.md)
