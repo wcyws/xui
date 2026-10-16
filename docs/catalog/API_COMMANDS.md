@@ -341,6 +341,12 @@ data为`{node_id,scope,from,to,read_at,items,next_cursor}`；每点`{sample_id,r
 
 正常Statistics共享Node、独立scope/UTC范围/limit/显式查询/重读/真续页；从实际已加载available行发现和选择原scope_id，后页新ID加入、旧解绑身份保留，不查当前Binding/Draft过滤历史。选中ID在某available接收点缺行明确缺失/不画点，不补零；成功[]、不可用null、traffic/source错误和HTTP/SQL失败分开。离散点按实际received_at定位，精确表/tooltip保原string/B/row时间；续页失败保原点/原cursor并明确未读完，Node/source含ABA/scope/范围/limit/重读/续页/卸载迟到隔离。client本地cycle非中心B，入出站无新额度，不SUM/差分为区间消费/速率或当前ready/应用/施限。原Node/resource/mode、writer/schema/polling/F11-F12保持。完整材料、固定Reference与PM预先不同输入/新DB-key本人生产亲验只取[唯一scope合同](../pm/PM09/workers/node-scope-history.md)。
 
+### 中央 Client B 正入账范围 GET #2071
+
+`GET /api/v1/traffic/client-history` 为独立 bodyless/no-store 附属入口，完整合同只取[中央B历史](../pm/PM10/workers/client-b-history.md#provider范围读模型和-http)。from/to必需带时区RFC3339/Nano，正规化UTC `[from,to)`；limit缺省200/显式1..500，可选非空独立kind/version cursor绑定范围、初始event上界和最后接收时间-ID。读PM10原F11同tx正新增事件，不读当前Client/Node/Binding/readiness；旧 `/clients/{id}/traffic` 缺当前身份404保持。
+
+安全data为 `{from,to,history_migration_at,read_at,items,next_cursor}`，items仅 `{event_id,client_id,node_id,uplink_delta,downlink_delta,source,source_updated_at,received_at}`；event_id/delta精确decimal string。成功空[]、invalid400、provider缺失503、真实SQL/parse500/generic无partial分别保真，内部cause/common request_id保持。history_migration_at仅本库2017 metadata applied_at的UTC秒精度记录；启用前不回填，接收范围不冒Node发生期/当前cycle或执行。正常Statistics独立历史ID发现/单Client跨Node、已加载小计与本次上界读完合计/显式续页重读，实际材料与亲验只在唯一合同，不在本导航重复冻结。
+
 ### Client 中心当前 B 与最近持久观察 GET #2016
 
 附属 C23-F05 `NewClientObservationReader(...).GetClientObservation(ctx,clientID)` 与 C02-F40 `HandleGetClientObservation` 已接通 bodyless `GET /api/v1/clients/{id}/observation`，PathValue 为唯一目标，无 query/body 解码，响应及 REST fetch `no-store`。common 200 data 为 `{client_id,center_b:{value,unknown_reason,read_at},nodes:[{node_id,node_alias,binding_enabled,value,unknown_reason,observed_at,received_at,read_at,comparison}]}`，全部字段必含，nodes 保原当前 Binding NodeID 顺序/disabled/真实 []。

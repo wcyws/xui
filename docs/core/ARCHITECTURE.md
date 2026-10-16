@@ -34,7 +34,7 @@ Browser
   shutdown；不得使用 fake/no-op provider制造启动完成。
 - HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。配置字段/文件/env 合同已在 PM00 current 中冻结，消费现有 Controller config，禁止另建来源。
 - [管理健康与逐入口检查](../pm/PM09/workers/node-health-probe.md)由原30秒SSH snapshot提供独立AgentHealth及源时间，可信结果写node_snapshots，未知失效旧readiness；原summary全Node/90秒/最早源时间不变。逐Node+Inbound显式现有用户选择存同库3009，app注入原applied exporter/native输入，telemetry不反向导入export；串行官方客户端经唯一loopback SOCKS访问固定HTTPS204，每连接10分钟/错开5秒、结果12分钟后stale。GET卡片/选择只读，手动node.probe复用同poller和执行器、原Task/Dispatcher，旧Task不重放；退出回收客户端后关共享资源。Linux发行入口同时提供两binary，Docker构建期固定下载并校验客户端，不运行时取latest。
-- [Dashboard 每Node最近资源](../pm/PM16/workers/dashboard-node-resources.md)与[最近计量/中心A](../pm/PM16/workers/dashboard-node-traffic.md)经 C29-F01→既有 C02-F10→C03-F04→同库安全观察，复用同份system八段/Xray四段/traffic四scope；中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读。沿原30秒页面GET刷新，无新后端/采集/缓存或SSH；精确原整数/B、逐行/接收/读取时间、零/未知/独立错误保持。历史cycle不与当前quota相减为余额/百分比，不推当前ready、代理、应用或施限；Node接收历史另走[#2065](../pm/PM09/workers/node-traffic-history.md)的独立Statistics；系统/Xray范围历史由[#2067](../pm/PM09/workers/node-resource-history.md)在Statistics独立资源面板消费；三类scope范围由[#2069](../pm/PM09/workers/node-scope-history.md)复用同份raw接独立Statistics面板；全局B范围/人数仍后继。原summary/cards和#2056执行周期保持。
+- [Dashboard 每Node最近资源](../pm/PM16/workers/dashboard-node-resources.md)与[最近计量/中心A](../pm/PM16/workers/dashboard-node-traffic.md)经 C29-F01→既有 C02-F10→C03-F04→同库安全观察，复用同份system八段/Xray四段/traffic四scope；中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读。沿原30秒页面GET刷新，无新后端/采集/缓存或SSH；精确原整数/B、逐行/接收/读取时间、零/未知/独立错误保持。历史cycle不与当前quota相减为余额/百分比，不推当前ready、代理、应用或施限；Node接收历史另走[#2065](../pm/PM09/workers/node-traffic-history.md)的独立Statistics；系统/Xray范围历史由[#2067](../pm/PM09/workers/node-resource-history.md)在Statistics独立资源面板消费；三类scope范围由[#2069](../pm/PM09/workers/node-scope-history.md)复用同份raw接独立Statistics面板；中央B单Client正入账范围由[#2071](../pm/PM10/workers/client-b-history.md)独立链承接，完整聚合/人数仍后继。原summary/cards和#2056执行周期保持。
 - polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
   read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
 - `SecretCodec` key 由 startup/config 边界从持久化文件和/或环境变量取得；同一 key 必须可跨容器 rebuild
@@ -64,9 +64,15 @@ Browser
 
 正常REST页面明确Node/UTC[from,to)、实际接收时间离散点及精确原整数B/row时间表、显式重读/真实续页与已加载范围；current mode另经原traffic-policy纯GET，历史当时mode未记录。累计/cycle不SUM为区间消费、不推速率/余额/ready或施限，完整原链取[Node历史合同](../pm/PM09/workers/node-traffic-history.md)。
 
-[#2067资源范围reader](../pm/PM09/workers/node-resource-history.md)直接复用同一C01-F38完整raw页；C22-F06/F07分别经原parser/完整目标校验与system/Xray安全映射，C02-F01附属resource-history GET按明确resource纯读。cursor绑定准确resource/Node/UTC范围/初始上界/最后时间-ID，整份坏raw/目标破坏仍整体500，traffic不可消费不遮合法资源。BuildController只同库注入，不改writer/schema/采集。正常Statistics共享Node选择、独立资源范围/limit，主要指标离散点与每点可读完整详情保精确64位string、原单位/接收时间和本次read_at；独立段失败/字段unknown/真实零空分别呈现，续页失败保原点/cursor。CPU本次100ms/原load、逐网卡累计非速率、可清零自动restart和监听socket原义保持；旧近邻观察不确认现在ready/代理/应用/施限。原Node历史/mode、Dashboard/Nodes及30秒/代理10分钟/Task资源保持；全局B任意范围与聚合、人数及F07缺专属连接/traffic来源部分仍由原owner后继。
+[#2067资源范围reader](../pm/PM09/workers/node-resource-history.md)直接复用同一C01-F38完整raw页；C22-F06/F07分别经原parser/完整目标校验与system/Xray安全映射，C02-F01附属resource-history GET按明确resource纯读。cursor绑定准确resource/Node/UTC范围/初始上界/最后时间-ID，整份坏raw/目标破坏仍整体500，traffic不可消费不遮合法资源。BuildController只同库注入，不改writer/schema/采集。正常Statistics共享Node选择、独立资源范围/limit，主要指标离散点与每点可读完整详情保精确64位string、原单位/接收时间和本次read_at；独立段失败/字段unknown/真实零空分别呈现，续页失败保原点/cursor。CPU本次100ms/原load、逐网卡累计非速率、可清零自动restart和监听socket原义保持；旧近邻观察不确认现在ready/代理/应用/施限。原Node历史/mode、Dashboard/Nodes及30秒/代理10分钟/Task资源保持；中央B单Client正入账范围取下节独立同tx来源；完整全用户/Node聚合、人数及F07缺专属连接/traffic来源部分仍由原owner后继。
 
 [#2069三类scope历史](../pm/PM09/workers/node-scope-history.md)沿同一QueryTraffic和原parser/完整目标校验，经telemetry方向安全映射、C28-F03附属NodeScopeHistoryReader与C02-F01 scope-history GET供C29-F11独立面板消费。无新writer/schema/调度；合法三数组不受node:null影响，成功[]/scope_unavailable/null/traffic错误与source不符分开。v3 cursor绑定准确scope/Node/UTC范围/初始上界/最后位置，不与旧Node/resource互用。正常页面从实际已加载历史发现/选择原scope_id，后页新ID加入、旧身份保留，缺行不画点/不补零，不按当前Binding/Draft过滤；原三整数B、row updated_at、received_at/read_at精确保留，三组查询独立及迟到隔离。client本地cycle非中心B，inbound/outbound无新额度，不SUM/差分为区间消费/速率或当前执行事实。
+
+### 中央 Client B 正入账历史 #2071
+
+[唯一合同](../pm/PM10/workers/client-b-history.md)沿原F11正新增分支/同C01-F02事务，同时保存水位、全局B usage与稳定事件/原Node-Client-source/来源和接收时间。2017仅前向增加事件表/范围索引，最高schema identity仍3010；无当前身份FK、无raw/lifetime回填。任一后段失败全回滚/零结果/cause/无F12；成功后原distinct F12失败保已提交历史。manual/due仍只清cycle，不写不清此历史。
+
+PM10 ContributionRepository范围provider → PM09 C28-F03 ClientTrafficHistoryReader → C02-F01附属client-history GET → 正常Statistics独立B面板。read侧不核当前Client/Node/Binding/readiness，原身份不裁剪；UTC接收范围/固定event上界/严格keyset与独立cursor、精确decimal string/BigInt、加载小计与上界耗尽合计分列。history_migration_at仅现metadata秒精度记录；source_updated_at/received_at/read_at不冒Node发生期、reset归属、当前cycle/施限。构造只同库注入，不新增调度/资源/constructor业务边；原raw观察/history和三组Node查询保持。当前产品与独立验收事实取唯一合同；完整聚合/reset轨迹/calendar/人数仍归原owner后继。
 
 ## 代码组织原则
 
