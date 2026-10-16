@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 67
+	routerRouteCount = 68
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains

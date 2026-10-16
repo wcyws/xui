@@ -49,3 +49,5 @@ export { ApiProvider, useApiClient } from './context';
 export type { SavedNodeDetail, SavedObservation, SavedSection, SavedTraffic } from './types';
 
 export type { NodeTrafficHistory, NodeTrafficHistoryItem, NodeTrafficHistoryQuery } from './types';
+
+export type { HistoryResource, NodeResourceHistory, NodeResourceHistoryItem, NodeResourceHistoryQuery } from './types';
