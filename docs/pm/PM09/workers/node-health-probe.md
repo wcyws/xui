@@ -93,6 +93,27 @@ Dashboard 正常生产 REST consumer，每30秒纯读刷新 summary/cards，手�
 - `docs/pm/PM09/workers/node-health-probe.md`（仅实现/材料/结果段，冻结修改先PM）
 - `tools/verification/node-health-probe.py`（新，可复跑正常生产关键路径，接收本地受限profile路径，不存凭据）
 
+正常Docker已进入Go编译后，message1460证明既有生产依赖未入context。PM以 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go list -deps -json ./cmd/xpanel-controller` 独立核实，额外允许仅在 `.dockerignore` 为以下16个现存文件添加精确例外；不修改这些文件。三个本题 `management_health.go` 已在上方授权，随正常构建输入纳入。不得以此放开目录或测试/本地材料。
+
+```text
+internal/contracts/trafficpolicy/node_cycle.go
+internal/controller/traffic/client_cycle.go
+internal/controller/traffic/schedule_client_cycles.go
+internal/controller/systemops/custom_command.go
+internal/controller/systemops/custom_command_output.go
+internal/controller/systemops/network_tuning.go
+internal/controller/systemops/network_tuning_state.go
+internal/controller/systemops/provider_cleanup.go
+internal/controller/systemops/provider_cleanup_state.go
+internal/controller/systemops/system_upgrade.go
+internal/controller/httpapi/systemops/custom_command.go
+internal/controller/httpapi/systemops/network_tuning.go
+internal/controller/httpapi/systemops/provider_cleanup.go
+internal/controller/httpapi/systemops/system_upgrade.go
+internal/controller/httpapi/traffic/client_cycle.go
+internal/controller/store/traffic/client_cycle.go
+```
+
 Worker 本地运行材料只放 assigned `.local/node-health-probe/`；共用外部 VM 写入在本人实施阶段独占，交回后 PM 独占亲验，不同时改远端。Node VM授权读 `docs/archive/2026-10-12_USER_NODE_TEST_VM.md`、受限profile `/work/xui/.local/user-resources/node-test-vm-20261012.json`；不得输出凭据。Controller宿主10.1.2.3只允许test目录内写，含Docker数据/缓存，先读对应2026-10-13原文；已有适用本地Docker可优先复用，不自行扩大宿主写入。
 
 ## Reference与取舍
