@@ -161,7 +161,23 @@ Worker 完整提交实现+本段证据+可运行材料后 delivered 并自然 fi
 
 ## Worker 交付证据
 
-尚未创建；本段由唯一 Worker 更新其 actual head、source/输入/运行路径、Reference 实读、最小测试、完整生产/Core结果、限制与 VM 交回。
+唯一 Worker `WORKER-PM05-2081` 已完成原片实现、定向测试和独立 WS+TLS 正常生产/Core 材料；尚未 PM 产品验收。
+实现提交 `62b56ed1901c37c2aa68fe21f903535b23e34fbd`，由冻结 detached HEAD
+`4e0aa292c3d56a4e36fb6230a8fc4408052931e7` 直接提交。最终包含本段的 detached actual HEAD、材料源码 hash
+和明确 VM 控制交回在 `/work/xui/.local/vless-upstream/2081/worker/delivery.json`；PM 独占唯一产品 branch/PR 集成。
+已只读取 PM current 文档 commit `be51375d52ce66a0ebbf25e788da0fb47ca1d814` 并回执，未 rebase 或改 shared current/catalog；PM 集成时保留该文档版本。
+
+- 产品仅本 allowlist 的三文件：`ID *string` / `Level *uint32` 原 typed JSON Save/重开/Compile 传递，普通账户 id 原值、level absent/null/0/max 语义；内部 ServiceUUID/RAW+REALITY/canonical UUID gate 和入口身份分离保持。公共 compiler 缺/双来源或内部 level 返回 typed error/整体 nil；builder id/level/TLS 新输入无 alias。无 schema/API/new form/Relay 扩展，无自动 Push。
+- 独立 Reference 实读 commit/源码 hash 见 `worker/reference-read.json`；实际 provider→consumer 为原 XrayPage JSON textarea/REST Draft PATCH→PatchService/SQLite Save→同 DB/key 新 Controller/browser GET→CompilePreview/CompileFrozen→BuildNodeIR/BuildVLESSOutboundIR→CompileNode/CompileOutbounds→原 C02-F20 全字段响应。入口 GlobalClient/Binding/stat 单独装配。材料入口和完整说明 `worker/materials/README.md`、`run.py`、`prepare.go`、`audit.py`、`setup.sh`，支持 `--repo/--input/--run/--core/--vm-profile/--go` 和 WS/gRPC+TLS。
+- public builder/compiler 四 transport+TLS、id 原值、level absent/0/max、flow、诊断、深副本与真实 SQLite migration/repositories/Save→close/reopen→Frozen Compile 成功/失败纯读测试全部通过；三个受影响包最终日志 `worker/final-affected-packages.log`。正常 production TypeScript/Vite/embedded SPA build 通过，`worker/run-06/production-build.log`。运行是在提交前实际工作源码构建，七个产品/测试文件逐字节匹配实现 commit，见 `worker/tested-source-commit.json` 与 run 的 `source-manifest.json`。
+- 最终独立 WS+TLS 输入 `worker/execution-input.json` SHA256 `e021dd2cb457f32a630541be29434476c02e4e96236c36eb827fb3bff2b0c3d7`，显式 level0、新 DB/key/入口 UUID/上游短文本 ID/端口/marker。`worker/run-06/result.json` 全链通过；普通受验账号仅原 textarea 输入/Save，SQL 仅准备独立非零保全历史。四次 Save 仅目标 Draft document/version/time、版本+1，其他 document 组、内部 arm、GlobalClient/Binding/stat、A/B policy/账本历史/task/revision/原 applied 保持。Compile 成功及双来源失败纯读/失败零产物，显式纠正恢复；全部原请求/响应、全表快照、新浏览器 traces 和截图随交。
+- 完整12字段编译响应/json/maps/trace 原件和逐 pointer/输入原值审计在 `worker/run-06/*-response.json`、`*-audit.json`；整个 `data.json` token 原字节提取，未改写。官方固定 Core binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，正常 `run -test` / `run` 同文件；positive compiled SHA256 `db62f1b63ed52c54245e458ce628711117d1308cb317ba584784486ff54dd0fb` 前后不变，curl0 精确 marker SHA256 `0bcc039a790d54f228c21071e2a92d4a9e064ad9988b90d1b9991de46ed00066`。仅 textarea wrong id Save/Compile 后，wrong compiled SHA256 `eb0f29428f3b24fd965dfbadc0136850826369a4abfc3530da0f6ddb03900ef7`、curl52 无 marker；入口及其他全部编译字段相同。Core/client/upstream/marker 源码、配置、commands/exit、marker 字节和 VM 日志随交，不只 PASS 日志。
+- PM flat 预选完整字段/值已只读对齐，`worker/parameter-alignment.json`。原 Base64 pin 的官方 Core 反证原件保留 `worker/run-02/positive-core-test.log`，PM 已明确等值修正另存 execution-input（SHA256 `eaf52b12e5e8ca04fb88ed86c470fa94b188ab90410d654d74731387a7da4711`），只一个 pin 的同32 bytes十六进制表示；原 input/oracle/身份/网络/marker/DB-key 不变。产品 TLS renderer、Compiled.JSON 无改写/转换/删除 pin。PM 使用该明确输入本人亲跑 gRPC+TLS；Worker 未写 PM 目录或代跑验收。
+- VM `10.1.2.22` 本题 worker 最终 PID `190595`（marker）、`190597`（上游 Core）均按当前命令精确清理；专属目录七文件已删除，无本题剩余进程，所有本地测试进程 exit0。原 xray/x-ui/xnode-agent PID/active 和 `/etc/xui` hash 保持，`/var/lib/xui` 未写；`worker/run-06/vm-return.json` / `cleanup.json` 及最终交回事实见 delivery.json。Worker 完整 delivered 后正式交回 PM 串行 VM 写控制，停止 Worker VM 写入；未使用 `10.1.2.3`。
+
+证明边界：Worker 真网络只声明 WS+TLS；gRPC+TLS 是参数材料/public chain 精确编译支持，独立真网络亲验由 PM 后续完成。
+RAW/XHTTP 不声明全高级参数网络效果。standalone Core 保存/编译消费不等于 Node Push/applied；原显式 Push 保留，未重跑已验 Core/统计/Apply 矩阵。
+启动及 current 文档实际版本证据在 `worker/startup.json` / `docs-acquisition.json`，早期失败和清理原件保留，最终材料索引与运行前提见 README。
 
 ## PM 独立验收
 
