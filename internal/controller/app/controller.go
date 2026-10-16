@@ -78,6 +78,9 @@ type Dependencies struct {
 // StartController can close the pool at process shutdown; all other
 // dependencies remain caller owned.
 type Controller struct {
+	proxyProber                  *telemetry.ProxyProber
+	probeService                 *domainnodes.ProbeService
+	probePoller                  *telemetry.NodeSnapshotPoller
 	Services                     httpapi.Services
 	HTTPServer                   HTTPServer
 	NodePollingScheduler         NodePollingScheduler
@@ -166,6 +169,22 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync, transactor)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
+	probeRepo := storesnapshots.NewRepository(deps.DB, transactor)
+	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))), probeRepo).WithManagementHealth(probeRepo)
+	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter)}
+	nodeCards := &controllerdashboard.NodeCards{Nodes: nodeRepository, Snapshots: probeRepo, Probes: probeRepo, Candidates: productionProbeCandidates(transactor, nodeRepository, draftRepository, clientRepository)}
+	probeService := &domainnodes.ProbeService{Nodes: nodeRepository, Creator: domaintasks.NewTaskCreator(taskRepository), Store: taskRepository, Dispatcher: dispatcher, Check: func(ctx context.Context, id string) error {
+		_, managementErr := probePoller.PollNode(ctx, id)
+		proxyErr := proxyProber.Check(ctx, id, true)
+		snapshot, readErr := probeRepo.GetLatest(ctx, id)
+		if readErr == nil && snapshot.State != telemetry.NodeSnapshotStateReady {
+			readErr = errors.New("management check not healthy")
+		}
+		return errors.Join(managementErr, proxyErr, readErr)
+	}}
+	if err := registry.RegisterHandler(domainnodes.ProbeTaskKind, probeService.HandleTask); err != nil {
+		return nil, err
+	}
 	credentialChanges := domaincredentials.NewChangeEvents(nodeRepository)
 	providerCleanup := domainsystemops.NewProviderCleanupService(nodeRepository, connectionManager, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.ProviderCleanupTaskKind, providerCleanup.HandleTask); err != nil {
@@ -203,6 +222,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		NodeCards:               nodeCards,
+		NodeProber:              probeService,
 		ProviderCleaner:         providerCleanup,
 		NetworkTuner:            networkTuning,
 		CustomCommandRunner:     customCommand,
@@ -264,7 +285,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 
 	return &Controller{
-		Services:                     services,
+		Services:    services,
+		proxyProber: proxyProber, probeService: probeService, probePoller: probePoller,
 		HTTPServer:                   deps.HTTPServer,
 		NodePollingScheduler:         deps.NodePollingScheduler,
 		nodeRepository:               nodeRepository,

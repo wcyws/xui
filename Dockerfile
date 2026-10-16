@@ -8,10 +8,12 @@ WORKDIR /src
 COPY . .
 ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64
 RUN bash web/build-production.sh
+RUN apt-get update && apt-get install -y --no-install-recommends curl unzip && bash tools/release/controller/build-artifacts.sh /client --client-only
 
 FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /src/web/xpanel-controller /usr/local/bin/xpanel-controller
+COPY --from=build /client/usr/local/lib/xui/xray /usr/local/lib/xui/xray
 WORKDIR /var/lib/xui
 EXPOSE 80 443
 ENTRYPOINT ["/usr/local/bin/xpanel-controller"]

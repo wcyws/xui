@@ -127,3 +127,19 @@ Worker交正常构建产物的运行命令/脚本、受限profile入口、真实
 PM亲自对照完整适用spec、diff和原provider/consumer，使用不同明确输入亲跑正常嵌入SPA/HTTP→真实VM双入口→结果→同库重开；检查正常Docker/Linux依赖，亲验失败归因和管理/代理独立，不能只读Worker PASS。Worker交回后PM完成current/catalog/用户原文归档索引，同一产品PR，独立验收/返修/merge/Worker close/资源收口；整个目标完成才PM delivered。新业务选择/删除业务代码沿Worker→PM→Supervisor，普通工程不等待审批。
 
 获准未完成债：无本能力债；完整Dashboard资源/流量、events/history等原catalog未交范围仍由各原owner承担。
+
+## Worker 实施与可复跑证据（2026-10-16）
+
+实现已贯通真实独立管理健康、persisted writer、逐入口选择/10分钟调度、固定官方客户端HTTPS204、真实Task、卡片与正常Dashboard纯读刷新。原提交 `a0112b2b/75c4fdd5/aec2d2be` 保留；继任 `f517c63b` 修正手动/周期管理采集串行与重启后5秒间隔，`f75f7e18` 完成Web和取消/迟到验证，`bfd97e83` 提供真实复跑入口，`f6ef121b` 完成Docker/Linux依赖。规则7839373与PM摘要已取得，文档集成/allowlist同步见79592a82、81bcf290、96dbcec7。本节是实施证据，不替代上方合同或PM独立验收。
+
+真实结果与边界：
+
+- 正常Controller→原applied exporter/native→固定Xray26.7.28→外部VM的443与8443→Google204，两入口均success。逐个入口以测试VM临时防火墙REJECT制造故障：只有对应入口failed，另一入口success，管理ready；Task真实failed。分别恢复后双success/Task succeeded。最终正常Linux发行binary重复该关键链通过。
+- 原失败已定位为测试LAN的Fake-IP DNS返回198.18.0.8，被固定官方Freedom默认规则阻断，日志确认REALITY/用户认证和路由已成功。通过正常Draft的typed Freedom final_rules明确允许本测试网络TCP443，正常Push后原native成功；执行器/原身份/计量/HTTPS验证/固定目标不变。该配置仅说明测试网络条件，不是产品直连退路或自动修复。
+- summary/cards/selections GET保持结果、attempt和next_due；真实migrated SQLite/production router同时证明缺Draft不初始化、不创建Task。正常Chromium访问嵌入SPA：Cancel零写、Save仅PUT且相同选择保原时间、手动一次POST真实Task、30秒仅GET。组件验证summary503仍显示卡片、未选择不自动挑用户、API换源迟到Task隔离。
+- 同DB/key停止旧Controller并启动正常Linux发行程序，原选择版本/结果/next_due完全保持。定向SQLite测试覆盖10分钟、12分钟stale/不改存储、无选择、旧版本迟到不能覆盖；真实官方child在本机挂起握手中取消0.15秒并清理临时配置。管理并发与重启错开已单独验证。已成功且未改的旧健康/Agent测试复用；旧health-tests.log不是全套PASS，不以此宣称全库测试通过。
+- 正常Linux发行入口 `bash tools/release/controller/build-artifacts.sh OUTPUT_DIRECTORY` 同产物包含嵌入SPA的Controller、固定官方客户端、校验文件及安装说明。Docker用实际逐文件白名单context构建通过，镜像 `xui-controller:probe-2056` / `sha256:c44b54d1a18e2a2f3e325f0e0dbf013e47c355d7adc6e8f79d5bee3ed60fab7b`。镜像内客户端version实跑、正常LAN SPA与容器中双入口204/真实Task均通过。宿主仅test内独立wrapper/daemon；SFTP失败改SSH stdin后先核SHA256与解包，再构建；原失败从未冒充编译。
+
+最小复跑入口 `tools/verification/node-health-probe.py`：正常运行Controller后用 `--profile <受限VM profile> --base-url <Controller URL> --out <受限证据目录> --check` 读取/手动检查，`--exercise-failures` 明确在已授权VM逐入口制造并恢复故障、断言真实Task/管理独立与GET纯读。PM亲验新DB/key及不同新用户可用 `--prepare-vm --binaries <本题xnode与xnode-agent目录>`；先备份VM原XUI状态，正常Bootstrap/升级/身份/Binding/策略/Draft/Push/选择，不伪造结果，前置失败立即停止。VM只在Worker交回后归PM使用。
+
+完整命令、实际Reference读取、输入/状态JSON、浏览器请求与截图、Linux产物/hash、Docker路径与停机状态统一位于 assigned `.local/node-health-probe/delivery.md` 及其引用。主要证据为 `final-scenario.log`、`proof/get-only.json`、`proof/{before,after}-reopen.json`、`proof/browser*.json`、`docker-probe.log`、`docker-close.log`、`successor-go.log`、`cancel-test.log`、`final-app-test.log`。本地/容器Controller已正常停止exit0、临时规则已恢复、Node两服务active，无在途mutation，原DB/key/镜像/独立daemon保全给PM。此处只交Worker成果；PM的独立验收、current/catalog更新、合并和生命周期收口仍由PM完成。

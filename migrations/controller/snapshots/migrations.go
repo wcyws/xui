@@ -35,6 +35,19 @@ CREATE TABLE node_snapshots (
 // caller passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
 	return []storecore.Migration{
+		{Version: 3009, Name: "create_node_proxy_probes", Up: func(tx *sql.Tx) error {
+			_, err := tx.Exec(`CREATE TABLE node_proxy_probes (
+    node_id TEXT NOT NULL REFERENCES nodes(id) ON DELETE RESTRICT,
+    inbound_id TEXT NOT NULL,
+    version TEXT NOT NULL,
+    selection BLOB NOT NULL,
+    next_due TEXT NOT NULL,
+    attempt_at TEXT,
+    result BLOB,
+    PRIMARY KEY(node_id,inbound_id)
+   )`)
+			return err
+		}},
 		{
 			Version: NodeSnapshotsMigrationVersion,
 			Name:    NodeSnapshotsMigrationName,
