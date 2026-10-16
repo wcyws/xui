@@ -156,6 +156,10 @@ PM 以不同 literal、全新 DB/key 亲跑原 Push/SSH/CLI/UDS/Agent/官方 Cor
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
+## Node 接收历史与账本边界 #2065
+
+PM09的[Node接收观察历史](../PM09/workers/node-traffic-history.md)复用原polling和本域持久counter三原值，在同Controller库独立追加并给正常Statistics按received_at回看。原F11/F12与B去重/迟报/周期、Node计量/reset/raw baseline保持；重复累计的新接收点不是再次记账。Node row updated_at只是该行持久写时刻，不是统一采样时间；当前mode从原GetNodePolicy纯GET独立显示，历史当时mode未记录，不回算cycle、区间消费、速率、余额或当前施限。全局B任意范围仍缺专属history provider，不能SUM本历史或Node client本地cycle。
+
 ## Client B 账本与节点贡献读取 #1827
 
 integrating `PM10-1827` 从 fresh `9d6d8a6fec2358a3ed9e4b8f7943475626378507` 延续产品，唯一分支 `codex/pm10-client-traffic-read-1827`、[PR #1828](https://github.com/wcyws/xui/pull/1828)；tracking [#715](https://github.com/wcyws/xui/issues/715)、主线 [#1403](https://github.com/wcyws/xui/issues/1403)。先同库真实身份检查，再复用原 GetClientLedger，经 bodyless GET 与 production composition 给嵌入 SPA；Usage null/零、所有水位/来源/时间、大字节和历史解绑贡献保持。冻结 [本任务](workers/client-traffic-read.md)，PM实核Sol/max never/full、自有root环境、独立thread/非空turn；唯一Worker已从合同head的获准detached树以Sol/high启动，实际回执在Issue/tracking。PM独占实施管理、独立生产验收、合并和Worker收口，永久ownership不变。账本本身不确认同步/执行；关联自动周期结果由 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口) 独立提供，当前执行保证仍后继；Node A reset/读取由#1831接通；显式Client B reset已由#1829接入，不重开accepted历史。
@@ -370,7 +374,7 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
-节点水位表示已入账lifetime，不是节点B周期分摊。F07提供完整当前Binding与可空已入账水位；F05全局B cycle和GetClientPolicy由#1482组合为GetClientEligibility。#1809已接原F11提交后F12/共享SSH/同owner保存与执行结果；完整F05未同步状态展示仍缺。本账本类型不含synced/enforced/applied。#2011最近完整观察与正常详情仅提供原采集事实，独立于本账本及当前同步/执行判定，history/applied读模型仍后继。
+节点水位表示已入账lifetime，不是节点B周期分摊。F07提供完整当前Binding与可空已入账水位；F05全局B cycle和GetClientPolicy由#1482组合为GetClientEligibility。#1809已接原F11提交后F12/共享SSH/同owner保存与执行结果；完整F05未同步状态展示仍缺。本账本类型不含synced/enforced/applied。#2011最近完整观察与正常详情仅提供原采集事实，独立于本账本及当前同步/执行判定；#2065只补Node接收观察历史，B任意范围及applied读模型仍后继。
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
 

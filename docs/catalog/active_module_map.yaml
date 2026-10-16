@@ -535,7 +535,7 @@
     - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
-  outcome: "建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。 #2011最近完整观察已存同库；#2016只读消费原安全投影，原parser/poller/F11-F12与无当前执行保证保持。"
+  outcome: "建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。 #2011最近完整观察已存同库；#2016只读消费原安全投影，原parser/poller/F11-F12与无当前执行保证保持。 #2065原共用polling同库追加Node接收观察，纯范围API供正常Statistics真实点表与续读；其它scope/系统历史和B范围仍后继。"
   wave: Wave 3
   function_count: 42
   function_points: 113
@@ -601,6 +601,10 @@
   - internal/node/ipc/telemetry
   - internal/node/state/events
   - migrations/node/events
+  - internal/controller/telemetry/traffic_history.go
+  - internal/controller/store/snapshots/traffic_history.go
+  - internal/controller/dashboard/node_traffic_history.go
+  - internal/controller/httpapi/dashboard/node_traffic_history.go
   implementation_dependencies:
   - PM00 platform/store core
   - PM01 node state core
@@ -1008,7 +1012,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: "实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。 #2016已接通并经PM独立亲验实际Clients独立B observation GET/panel、显式刷新/迟到隔离，历史不确认当前执行，原编辑保持。"
+  outcome: "实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。 #2016已接通并经PM独立亲验实际Clients独立B observation GET/panel、显式刷新/迟到隔离，历史不确认当前执行，原编辑保持。 #2065正常Statistics显式Node/时间范围、原整数离散点表与真实续读；当前mode独立纯GET，历史当时mode未记录。"
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40
@@ -1049,6 +1053,8 @@
   - web/src/features/system
   - web/src/features/dd
   - web/src/pages/TasksPage.tsx
+  - web/src/pages/StatisticsPage.tsx
+  - web/tests/StatisticsPage.component.test.mjs
   implementation_dependencies:
   - 'Foundation: none; use mock API and define web shell conventions'
   references:

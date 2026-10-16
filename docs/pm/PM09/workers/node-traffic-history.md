@@ -101,3 +101,27 @@ PM预先独立oracle（冻结前确定，不能按输出反填）：alias `Junip
 4. 必要定向Go/REST/组件/TypeScript/正常production build。范围/来源ABA/Node/重读/卸载迟到和真实keyset续读为必要行为，组件数据可测迟到，不能冒正常生产证明；无全仓test/lint、覆盖率/安全专项/逐层穷举。PM审脚本/断言/真实diff/provider-consumer并本人在新DB/key、不同输入亲跑关键链；材料缺项交原未accepted Worker补齐，PM不代写产品。
 
 PM独立审阅、亲跑、全部授权current/catalog同文/双方边同步、唯一PR合并、Issue及Worker验收/自然归档/必要资源收口后才交付整目标。PM工作树留Supervisor按current收口，保全原件不随工作树回收丢失；精确生命周期留原Issue/消息箱，current不堆过程流水。
+
+
+## 实际接口、材料与 PM 独立验收
+
+唯一Worker产品及材料为 `361feb89`、`2d96f3ae`、`954024bb`、`b8578b61`；PM原产品树集成为 `84d9d6c4`、`7d8f4dd3`、`625e0a5f`、`d5d79d9e`，产品blob与Worker最终相同。实际API/Repository为本文冻结形状，内部typed范围为 `telemetry.TrafficRange{From,To,Limit,UpperID,After}`，页为 `TrafficPage{Samples,UpperID,Next}`；`dashboard.NodeTrafficHistoryReader.GetNodeTrafficHistory`经真实Node.Get、C01-F38及显式注入 `telemetry.ProjectTrafficSample` 完成只读链。完整产品、精确head验收/merge、Worker及资源终态取[唯一PR #2066](https://github.com/wcyws/xui/pull/2066)与原Issue，不在current预写生命周期。
+
+随交入口为tracked Python/browser/example三文件；Python需paramiko，Chrome与playwright-core显式传路径。正常build先运行 `bash web/build-production.sh`；PM在自有venv使用以下入口（换新out/DB/key及本人input，不复用已有DB冒新证明）：
+
+```sh
+/work/xui/.local/node-traffic-history/pm/venv/bin/python tools/verification/node-traffic-history.py \
+  --input /work/xui/.local/node-traffic-history/pm/pm-input-v1.json \
+  --out /work/xui/.local/node-traffic-history/pm/run-01 \
+  --db /work/xui/.local/node-traffic-history/pm/controller.sqlite \
+  --key /work/xui/.local/node-traffic-history/pm/controller.key \
+  --playwright-module /work/xui/.local/node-traffic-history/worker/browser/node_modules/playwright-core/index.mjs
+```
+
+PM已先完整审实际diff/provider-consumer及三份材料/断言，再亲用冻结Juniper/Sedge两组不同大整数/旧九位时间、不同current mode及client贡献、新DB/key执行。首两点由正常默认30秒polling经VM真实OpenSSH/CLI/Agent建立，原手动probe另存重复第二组/真实0/缺node/真实Node SQL段错误，共6点；重复接收不重记F11。原raw、DB、API、DOM逐字段对应，接收纳秒正规化逐字相等；两个范围包含/排除、limit1正常页面真实续读、实际时间离散SVG/精确表、独立当前mode、空范围及缺策略404均通过。真实范围表SQL500不遮当前mode，同页显式恢复；同DB/key新Controller和新browser回看原点/原时间。
+
+本人另亲跑公共poller/真实SQLite历史ABORT与F11/F12失败的阶段隔离、时间keyset/重开、迁移前向/幂等、history-only受限删除；Statistics REST/组件的Node/范围/limit/source ABA/重读/续页失败原cursor重试/卸载迟到及独立mode错误恢复、TS/正常嵌入构建通过。产品微调后已重新正常build及组件，并用最终脚本亲跑生产入口。未跑全仓test/lint、覆盖率或已accepted完整旧矩阵。
+
+证据和准确命令退出码：共享PM根的 `final-independent-results.json`、`web-independent-results.json`、`backend-independent.log`、`delete-history-only-result.json`、`independent-evidence-readback.json`；`run-01/`含全schema/所有表列行/BLOB前后、原raw/HTTP/DOM/PNG/DB-key和新进程回读。GET前后全库（含sqlite_sequence）及远端exec完全相同；原后台失败/管理独立处理另列，不称整个进程零采集。Worker的独立 `run-02/` 与首次材料失败 `run-01/` 原件均保留，PM根和Worker根互不覆盖。
+
+证明边界：Node CounterRepo的明确数值、旧row时间/zero/missing/读错是本题隔离输入，不证明Core真实计量或ready；中央history/latest无seed。VM现有服务PID、二进制/config hash前后相同，本题独立Agent/sshd均停止，隔离NodeDB/log另包持久保存；远端本题隔离根和本地必要原件归原Issue证据，未触碰旧服务/指定保全。无scope扩大、产品债或业务删除；系统/Xray/其它scope/B范围仍原owner后继。

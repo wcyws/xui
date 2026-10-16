@@ -12,6 +12,7 @@
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
 | GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md)，C29-F01 [Dashboard资源消费](../pm/PM16/workers/dashboard-node-resources.md)复用 |
+| GET | `/api/v1/nodes/{id}/traffic-history` | C02-F01附属PM09 handler | C28-F03 Node范围子入口→C01-F38 | PM09；[精确范围/DTO/错误顺序](#node-接收观察范围-get-2065)，正常Statistics真实续读 |
 | PATCH | `/api/v1/nodes/{id}` | C02-F11；C29-F02 #2001已有Node editor消费原handler | C03-F02；四字段presence、原persisted Node及pool/trust边界 | PM02；integrating PM16只接Web consumer |
 | DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
 | POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
@@ -184,7 +185,7 @@ C29-F02 [#2001合同与独立验收](../pm/PM16/workers/node-edit.md#pm-独立�
 
 ### 未使用 Node 受限 DELETE #2009
 
-[PM02完整任务](../pm/PM02/workers/unused-node-delete.md#pm-独立验收与收口) 已接通 `DELETE /api/v1/nodes/{id}`：path为已有exact NodeID，bodyless/noquery，无options/cascade，Web一次encodeURIComponent，Go只native PathValue，不调用C02-F02。C02-F12→C03-F03→C01-F09附属受限DeleteUnused在同DB原tx确认存在、检查原八表加node_observations共九来源任意该node_id关联行均无，才唯一Node DELETE并确定commit。原八表为node_drafts/node_revisions/node_client_bindings/node_ssh_host_keys/node_snapshots/node_quota_policies/client_contribution_watermarks/tasks；empty Draft、disabled/empty Binding、unconfirmed trust、offline snapshot、zero A/watermark、历史终态Task都409 CodeConflict。缺失404，依赖503，SQL/tx保原500 INTERNAL_ERROR/generic internal error/cause/request_id及writer error。
+[PM02完整任务](../pm/PM02/workers/unused-node-delete.md#pm-独立验收与收口) 已接通 `DELETE /api/v1/nodes/{id}`：path为已有exact NodeID，bodyless/noquery，无options/cascade，Web一次encodeURIComponent，Go只native PathValue，不调用C02-F02。C02-F12→C03-F03→C01-F09附属受限DeleteUnused在同DB原tx确认存在、检查原八表加node_observations/node_traffic_history共十来源任意该node_id关联行均无，才唯一Node DELETE并确定commit。原八表为node_drafts/node_revisions/node_client_bindings/node_ssh_host_keys/node_snapshots/node_quota_policies/client_contribution_watermarks/tasks；empty Draft、disabled/empty Binding、unconfirmed trust、offline snapshot、zero A/watermark、历史终态Task都409 CodeConflict。缺失404，依赖503，SQL/tx保原500 INTERNAL_ERROR/generic internal error/cause/request_id及writer error。
 
 成功200原common data恰 `{id: exactID}` 单字段，无deleted/cascade布尔；原general NodeRepo.Delete/schema/common/polling/SSH pool保持。C00-F04同原NodeRepo注入NodeDeleter，C02-F01真实注册该route后52→53，无新Function。正常Nodes明确核ID/alias/host/port最终confirm，一次一次请求、Cancel零DELETE；提交报告与真实list错误分列、当前源pending/failed不能消费旧候选、只删目标相关局部状态失效。sameNode/source与edit-management-Clone源-A-traffic/reset双向互斥到真实settle，取消/刷新/隐藏重开/target/API A→B→A/unmount迟到隔离；失败保原confirm显式恢复，unknown可能提交不自动重放。幸存输入/Clone确认回执/原Task-Node/独立历史保持，无自动解绑/删credential或附属行/远端卸载/新pool失效/SSH-Bootstrap-Compile-Push。完整已使用Node级联仍后继；PM本人不同派工前literal/freshDB-key正常SPA/HTTP/SQLite与同key新Controller-browser独立亲验40结果/19完整快照/15非空表全行列BLOB/schema通过，真实误建/Cancel/单删/emptyDraft-zeroA409/AFTER DELETE先写后ABORT零partial原确认恢复已核。12正常命令exit0，原五Go/七Web按未变代码复用；11条polling诊断与独立其它表0写分列，typedtrust/Task/history不新证SSH/Core/cache。实际input/oracle/source/命令及限制只取本任务。
 
@@ -308,7 +309,7 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 `GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation、node_a_cycle；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
 
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。[#2061 Dashboard资源](../pm/PM16/workers/dashboard-node-resources.md)与[#2063计量](../pm/PM16/workers/dashboard-node-traffic.md)按当前卡片逐Node复用同一GET的system/Xray及traffic四scope，原精确整数/单位、逐行updated_at、原received_at及本次read_at分列，沿同一30秒纯读；缺观察/段失败/字段unavailable/读错误分开，不遮中心A、健康/代理或其它Node。没有新接口、SSH、Task或保存，离线旧观察不证明当前ready或执行。
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。node_observations与#2065新增node_traffic_history任意行均阻止原受限删除，409不删除附属行。[#2061 Dashboard资源](../pm/PM16/workers/dashboard-node-resources.md)与[#2063计量](../pm/PM16/workers/dashboard-node-traffic.md)按当前卡片逐Node复用同一GET的system/Xray及traffic四scope，原精确整数/单位、逐行updated_at、原received_at及本次read_at分列，沿同一30秒纯读；缺观察/段失败/字段unavailable/读错误分开，不遮中心A、健康/代理或其它Node。没有新接口、SSH、Task或保存，离线旧观察不证明当前ready或执行。
 
 #2048 的 `node_a_cycle` 是独立可缺段，同 `value/duration_ns/error` 形态。value精确九字段 `node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at`；reset_policy是明确fixed或null，fixed含首UTC时刻及精确十进制string间隔。plan_id是当前/最近关联ID；关闭时当前plan/next为null，保留last/commit/那次execution明确为历史。execution为null/pending/complete/partial/unavailable，failure_phase安全有限值，未发生时间null，不泄路径/SQL/凭据或完整cause。旧缺段未知，畸形仅该段不可消费，成功NodeID在直接read及default raw保存两入口核真实目标；五段/确认及原F11→提交后F12→独立raw保持。历史complete不确认现在在线、同步、施限或可信窗口，GET纯读同库。具体有限规则及独立正常生产证明见 [Node A fixed任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 
@@ -318,7 +319,7 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 每份存量raw先原ParseNodeSnapshot，再原observationTargetMatches完整关联校验，最后才投影traffic。解析或完整关联破坏为整体500；成功traffic非空NodeID错目标、原成功confirmation/cycle错目标不能降成正常单行。完整校验通过后：traffic.error非null→traffic_error；否则空traffic.NodeID（原完整校验允许）或非persisted_node_counters来源→source_mismatch/node:null；否则缺node行→node_missing；其它available保三原整数/真实0及row时间。只有合法匹配来源输出source，其余null。接收/行/读取时间分列，当前mode另走原纯GET traffic-policy，历史当时mode未记录；累计/cycle不是区间消费，不回算、不推当前ready/执行。
 
-正常Statistics读取本入口并真实续页，原共用polling独立追加是唯一生产writer；GET不SSH/采集/Task/F11/F12/reset/写入。完整生产链、实现和独立验收证据随本题产品交付，不把本冻结版本冒充已运行结果。
+正常Statistics读取本入口并真实续页，原共用polling独立追加是唯一生产writer；GET不SSH/采集/Task/F11/F12/reset/写入。原生产polling→同库追加→正常Statistics及PM预先不同输入/新DB-key的本人亲验、同库新Controller-browser回读与纯读证据见[本题验收](../pm/PM09/workers/node-traffic-history.md#实际接口材料与-pm-独立验收)。
 
 ### Client 中心当前 B 与最近持久观察 GET #2016
 
