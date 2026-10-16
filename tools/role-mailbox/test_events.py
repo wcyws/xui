@@ -184,8 +184,11 @@ class EventTests(unittest.TestCase):
         first = report('scope-frozen')
         self.n.consume('S')
         self.cli('handle', '--role', 'S', '--message', str(first['message_id']), '--note', 'scope reviewed')
+        self.cli('report', '--role', 'P', '--kind', 'status', '--phase', 'integration-ready',
+                 '--summary', 'integration running')
         second = report('integration-ready')
         self.assertNotEqual(first['message_id'], second['message_id'])
+        self.assertEqual(self.cli('attention', '--role', 'S')['messages'][0]['phase'], 'integration-ready')
         self.assertEqual([m['id'] for m in self.cli('attention', '--role', 'S')['messages']], [second['message_id']])
         self.assertEqual(len(self.n.threads['S']['queue']), 1)
         self.assertEqual(report('integration-ready')['message_id'], second['message_id'])

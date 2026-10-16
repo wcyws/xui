@@ -55,13 +55,13 @@
 
 创建者必须给下级的最小上下文：[本Role要求摘要](#责任矩阵)、能力目标及来源、本结果覆盖范围与剩余owner、任务与直接上级、实际 cwd/分支或detached/基线、唯一启动入口、Role route、
 必须读取的 current 章节及本任务对应的产品行为/框架依赖、允许代码/文档路径、完整适用输入输出与直接依赖、最小交付结果和完成证据、文档整理/按影响同步/索引责任、
-**确需**展开的历史对象及原因、冲突上报链、本人/上级的消息箱标识与统一通信章节。Supervisor 提示另含轻量职责、持续推进/交接与防漂移自检；
+**确需**展开的历史对象及原因、冲突上报链、本人/上级的消息箱标识与[适用通信小节](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)。Supervisor 提示另含轻量职责、持续推进/交接与防漂移自检；
 任务文件已有完整内容时，提示只传路径、版本与本次差异，不复制整套规则、全部 PM 文档或历史。
 
 ### Role lifecycle truth
 
 - `active` 是工具活动状态；`idle/notLoaded/timeout` 不证明失败或任务完成。服务端接受指令、Role显式received/handled回执、turn结束、delivered交付、上级accepted验收是不同事实，不能互相推定；尚未最终返回/异常待处理的任务占原槽。
-- 创建者核真实 threadId、非空 turn、model/effort、权限、环境、cwd/HEAD及列表可见性；PM 在 README/tracking 记 Worker 启动回执。未 materialize 记待核验，不冒报 Active/失败。
+- 创建者核真实 threadId、非空 turn、model/effort、权限、环境、cwd/HEAD及列表可见性；PM 在 README/tracking 记 Worker 启动回执入口及未核缺项。未 materialize 记待核验，不冒报 Active/失败。
 - 正常只读消息箱摘要、回执与最终包，收到重要事件后处理；明确异常/证据不足才定向读原会话最新turn或所需items，不默认读取全部聊天、命令和探索过程。桌面缓存冲突时以同一App Server直接结果核对。conflict/interrupted/systemError，或摘要与已合并产品/下级终态矛盾且定向核查确认没有执行剩余收口时，由直接管理者处理原链；`active/error=null`本身不证明业务在推进。查询错误、暂时idle或仅等待时间长不触发中断/重派。恢复核实际版本、路径和任务变化后只做剩余项，不重载未变的全部启动材料、不重复已验产品或重建角色。
 - PM 是 Worker 唯一控制者，包括联系、继续、停止、恢复、替换和验收。PM 未返回时 Supervisor 先读 PM 摘要/消息箱，确认异常后处理原 PM lifecycle，由 PM 处理 Worker。
 - PM 能力目标内的中间任务/PR完成，用 `status` 更新结果和证据，继续原 PM；Worker 的独立任务照常最终交付、验收和归档。PM 仅在整个获派能力目标完成时 `delivered`，Supervisor 核验后 `accept` 并归档；已 accepted 的 Role 不再接收或发出新指令、继续报告、创建下级或自身继任，不能逐 PR accept PM 后再续派。原证据查询和必要收口继续允许。
@@ -233,7 +233,7 @@ gating必须指向具体下一动作：尚未交清的执行/控制权、冲突�
 ## 状态汇报与高层核对
 
 所有Role在实际阶段变化时更新短状态，收到临时指令后明确回执；普通status、阶段证据追加和ack只保存摘要/回执，不启动上级。blocked、decision、delivered、checkpoint、新运行异常及已报告交付/待决事项的自然终态接续先持久保存，再通过原生queue推送直属上级；不自动逐级转发。PM能解决的自行处理，跨目标/ownership或用户裁决才上报Supervisor。无变化不重复写状态，正常执行和空闲不另设项目定时聊天通知。
-原生队列提交/消费、查看、handle处理和accept验收是不同事实。上级一次读取当前重要事项，沿原任务处理并逐条handle；交付仍由直接上级核真实成果再accept。投递合并、去重及暂停门槛只见[通信操作](CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，宿主进度输出不作为业务事件。
+原生队列提交/消费、查看、handle处理和accept验收是不同事实。上级一次读取当前重要事项，沿原任务处理并逐条handle；交付仍由直接上级核真实成果再accept。投递合并与去重见[定向核查](CODEX_ROLE_WORKFLOW.md#投递与异常核查)，暂停门槛见[暂停与恢复](CODEX_ROLE_WORKFLOW.md#暂停与恢复)，宿主进度输出不作为业务事件。
 无直接上级的Supervisor在消息箱更新自身短状态，裁决请求和最终交付仍在用户任务中报告。
 
 Worker→PM：结果、commit/PR、实际路径、验证与遗留/反证；PM现场核验后→Supervisor：新增能力、真实入口如何证明、剩余缺口及接续owner、交付/生命周期证据链接。Reviewer返回具体问题的判断、依据、影响与owner；辅助agent只向父会话返回。
