@@ -1,5 +1,17 @@
 # PM05 — Xray Domain & Protocol Model
 
+## 当前能力：普通 VLESS 上游 #2081
+
+唯一 integrating `PM05-2081` 直属稳定 `SUPERVISOR`，沿原 [#1403](https://github.com/wcyws/xui/issues/1403)
+周期交 [#2081](https://github.com/wcyws/xui/issues/2081)：现 Xray JSON typed 普通 id/level → 原 Save → 同 DB/key
+新 Controller/browser 回读 → 原 Compile → 完整未改写官方 Core 上游 marker/错 id 负控。
+[完整合同、计划、Reference 与证明入口](workers/vless-upstream-draft.md)冻结普通认证和内部 ServiceUUID 两用途，
+保原内部 RAW+REALITY/canonical UUID gate、入口 GlobalClient/Binding/stat、旧数据与原显式 Push。
+普通输入/presence/clone/诊断自主冻结，不新增表单/HTTP/schema/身份层；丰富 VLESS 编辑、DownloadSettings、
+Copy/template/完整内部 Relay 仍归原 owner 后继。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
+派工前独立 gRPC+TLS 输入/oracle/新 DB-key 已在任务点名的受限本地目录封存 hash；Worker 默认 WS+TLS、材料参数化。
+当前阶段为合同冻结，尚未创建 Worker或产品验收；运行/回执/精确提交状态只取原Issue及消息箱。
+
 - 建议波次：Wave 1
 - 范围规模：28 个 Function ID / 71 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
@@ -112,7 +124,7 @@
 
 ## 当前状态
 
-Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)。领域文档复查 [#1305](https://github.com/wcyws/xui/issues/1305) / [PR #1309](https://github.com/wcyws/xui/pull/1309)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)；没有产品 Worker。实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。
+Tracking：[PM05 #22](https://github.com/wcyws/xui/issues/22)，本题普通 VLESS 上游 [#2081](workers/vless-upstream-draft.md)。领域文档复查 [#1305](https://github.com/wcyws/xui/issues/1305) / [PR #1309](https://github.com/wcyws/xui/pull/1309)，父任务 [#1303](https://github.com/wcyws/xui/issues/1303)已交；实际全文范围、修订及跨域交接见 [复查记录](DOCUMENT_REVIEW_1305.md)。本题 Worker 启动与终态由 #2081/消息箱记录。
 
 [C11-F04 #1241](https://github.com/wcyws/xui/issues/1241) 已通过 [PR #1242](https://github.com/wcyws/xui/pull/1242) 交付；[精确合同与任务证据](workers/C11-F04.md)。
 
@@ -146,6 +158,7 @@ PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`�
 - [C12-F10 — BuildHysteria2InboundIR](workers/c12-f10-build-hysteria2-inbound-ir-866.md)
 - [C13-F05 — BuildFreedomOutboundIR](workers/c13-f05-build-freedom-outbound-ir-915.md)
 - [C13-F06 — BuildVLESSOutboundIR](workers/c13-f06-build-vless-outbound-ir-1016.md)
+- [普通 VLESS 上游 typed Draft #2081](workers/vless-upstream-draft.md)
 - [C13-F07 — BuildHysteria2OutboundIR](workers/c13-f07-build-hysteria2-outbound-ir-933.md)
 - [C13-F08 — BuildWireGuardOutboundIR](workers/c13-f08-build-wireguard-outbound-ir-939.md)
 - [C13-F09 — BuildSocksOutboundIR](workers/c13-f09-build-socks-outbound-ir-942.md)

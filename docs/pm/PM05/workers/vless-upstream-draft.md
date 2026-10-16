@@ -1,0 +1,169 @@
+# 普通 VLESS 上游 typed Draft 保存、编译与真实消费 #2081
+
+Integrating PM：`PM05-2081`，直属稳定 `SUPERVISOR`；唯一 Worker：`WORKER-PM05-2081`，直属本 PM。
+原任务 [#2081](https://github.com/wcyws/xui/issues/2081)，PM tracking [#22](https://github.com/wcyws/xui/issues/22)，上级周期 [#1403](https://github.com/wcyws/xui/issues/1403)。
+Function 索引：C13-F06/C17-F03/C29-F04，既有保存及冻结消费者 C10-F06；不新增 Function 或调用边。
+唯一产品分支 `codex/pm05-vless-upstream-draft-2081`，原基线 `c0f770d9938ae081d598fce00e5e7d618616a610`。
+PM assigned `/work/xui/.worktrees/pm05-vless-upstream-draft-2081`；Worker 由 PM 分配到
+`/work/xui/.worktrees/worker-pm05-vless-upstream-2081`，detached 于本合同首次提交，不另建产品分支/PR。
+
+## 目标、授权与读取
+
+管理员在现 Xray typed JSON 工作区明确填写普通 VLESS 上游，原 Save → 同 DB/key 新 Controller/新 browser
+回读 → 原 Compile → 完整未改写 `Compiled.JSON` 由固定官方 Core 运行，经合法入口和真实普通上游取得
+唯一 marker；只经同一正常 JSON Save/Compile 改错上游 id，新连接无法取得 marker，入口身份不变。
+本结果完成后由 PM 独立终验、同一产品 PR review/merge、Worker/Issue/Git/必要资源收口，再 delivered/final；不追加别题。
+
+上级原指派只读：`/work/xui/.local/supervisor-vless-outbound-20261017/{assignment.md,dispatch.json,cycle.md}`。
+已验收 Reviewer 判断及版本：同目录 `reviewer/{findings.md,sources.md,source-evidence.json}`、
+`reviewer-acceptance.md`，永久判断 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6224447067)。
+本题普通上游认证、入口 GlobalClient、内部 RelayLink service credential 三种来源分开；普通出口需求不因内部 Relay 限制失效。
+完整 Relay、丰富普通 VLESS 表单、XHTTP DownloadSettings、VLESS Copy/template 仍由原 owner 后继，不借本片扩大旧已交范围。
+
+Worker 启动沿 `docs/README.md` → 完整 `USER_REQUIREMENTS`/`DELIVERY` → 本文件；直接读完整
+`PRODUCT.md`、`ARCHITECTURE.md`、`CONFIG_FIELDS.md` 本题语义及以下合同：PM05 C13-F06/C13-F12/C11-F04，
+PM06 C17-F03，PM17 C10-F02/C01-F22/C10-F06 preview/frozen，PM16 `draft-workspace-ui.md` 原 JSON 入口。
+共同 catalog 正文核 CSV/MD 同文后读取对应 C13-F06/C17-F03/C29-F04/C10-F06 及实际 HTTP C02-F17/F18/F20。
+本文件冻结新增行为；旧内部 F06 合同仍约束对应内部分支，历史验证不重做。规则/模型/并发只取 current DELIVERY。
+
+## 冻结输入、输出与错误
+
+在现 `outbound.VLESSConfig` 增加 `ID *string`（JSON `id,omitempty`）与 `Level *uint32`
+（JSON `level,omitempty`），保留原 `ServiceUUID string` 及其 JSON `service_uuid`。不加 kind/凭据表/身份服务。
+
+- 普通来源是 `ID != nil`。id 必须非空且无首尾空白；原字符串保存、clone、渲染，不 trim/case-fold、生成或从
+  GlobalClient/ServiceUUID/tag 复制。不在 PM05 仿造 Core 的 UUID/文本到 UUID 转换；Core 支持的短文本和 UUID 均可作为明确上游 id，最终解析由固定 Core config-test/run 证明。
+- 同一 active VLESS 出站 `ID != nil` 且 `ServiceUUID != ""` 明确 typed 失败，即使 id 是空串也不能降回内部路径。
+  两来源皆无时明确 typed 失败；保原缺 ServiceUUID 的错误路径/分类即可，不另造身份来源。
+- 普通 level nil（JSON absent/null）为未提供，不输出；非 nil 原 uint32 精确保存/输出，显式 0 仍输出 0，
+  `4294967295` 完整承载。Go JSON decoder 对负值/越界/非整数沿原 HTTP 坏输入分类；无新 decoder/schema。
+  id absent/null 无普通来源；旧 service_uuid 空/absent 保旧语义。
+- 内部来源只含 ServiceUUID，继续原 RAW+REALITY 和 lowercase canonical UUID gate、encryption/endpoint 校验，
+  `Level != nil` 明确失败，不暗改内部 account。旧数据和原内部 final JSON 不因新增字段变更。
+- builder 第一条调用仍是真实 C13-F12，对实际 protocol/transport/security/final-mask 校验。普通路径接受既有
+  RAW/XHTTP/WS/gRPC 与 None/TLS/REALITY matrix，WS+REALITY 仍拒绝；只在内部来源施加原更窄 gate。
+  原 address 非空无首尾空白、port 1..65535、encryption 显式非空保持。不探测 endpoint，不引入业务 fallback。
+- builder 输出同次 typed `OutboundIR.VLESS` 和原 neutral/advanced 字段。成功不修改或 alias id/level 指针和
+  nested transport/security/final-mask；TLS 的 ALPN/CurvePreferences/Certificates 必须隔离，优先复用
+  `cloneCopySecurity`，不改 CreateOutbound/Copy 的六协议产品范围。
+- C17-F03 普通输出 flat `settings.address/port/id/encryption`、非空 flow、显式 level；内部 id 仍只来自
+  ServiceUUID 且不输出 level。公共 compiler 直接消费缺/双来源或内部 level 时也返回 typed compiler error/整体 nil，
+  不在 compiler 读取 DB、生成/转换认证或输出 service_uuid/source/email。
+- 所有失败沿现 PM05 `xray.outbound.vless_invalid` / PM06 typed compiler 体系及原 cause/context，零完整编译产物。
+  新诊断只给 outbound_id/path/stable validation code，不回显 id/address/key/certificate/body。
+
+原 TLS allowInsecure/version mapping、flow、SNI/CA/pin 和真实 Core 组合限制保持：matrix 通过不等于 Core 网络成功。
+尤其 pinned Core 对 public None+encryption=none 有既有拒绝，不能借本片放宽。原 RAW/XHTTP/WS/gRPC、TLS/REALITY、
+Sockopt/FinalMask/XMUX/Mux renderer 直接复用；无 legacy vnext/reverse/testseed/新 Core 版本。
+
+## 已核真实 provider-consumer
+
+`web/src/pages/XrayPage.tsx` 四组 lossless JSON → 原 API PatchDraftRequest 解现 typed OutboundConfig →
+`drafts.PatchService` 原 F21/F22 保存 → `store/drafts.Save` 原 UPDATE document/version/time 及同 tx readback →
+新进程同库 Get → `PreviewService.CompileFrozen` 一次 tx 读 Draft/Binding/完整 Client →
+`previewSnapshot.buildInput` 直接传 `persisted.VLESS` → C11-F04 `BuildNodeIR` stable ID 对齐/真实 builder dispatch →
+C13-F06/C13-F12 → C17-F03/C17-F01 → 原 HTTP CompiledNode 的 json/maps/trace → 固定官方 Core。
+
+Draft types 已按值引用 VLESSConfig，preview 已直接传完整 arm；此输入无需新 app/router/HTTP/store/migration/IR。
+入口用户只从真实 PM04 GlobalClient/Binding 投影进入 inbounds，独立统计身份保持。
+当前保存 service_uuid 不证明 RelayLink producer 已接通。Compile 纯读保存内容，不取浏览器未保存编辑；
+local/Submit 不保存，Save 不应用，原显式 Push 和 Node applied 各自意义保持。
+
+## 精确单写路径
+
+Worker tracked 可写且仅写：
+
+- `internal/xraymodel/outbound/vless.go`
+- `internal/xraymodel/compiler/outbounds.go`
+- `web/src/api/types.ts` 仅 DraftVLESSConfig 的新增真实 typed 字段
+- `internal/xraymodel/outbound/vless_test.go`、`vless_external_test.go`
+- `internal/xraymodel/compiler/outbounds_test.go`
+- 新 `internal/controller/drafts/vless_upstream_integration_test.go`
+- 本文件最后的「Worker 交付证据」段，其余合同由 PM 单写
+
+Worker ignored 材料唯一根 `/work/xui/.local/vless-upstream/2081/worker/`，含 `materials/` 参数化 source、输入/日志/结果。
+PM ignored 单写根 `/work/xui/.local/vless-upstream/2081/{source,pm}/`；Worker 只读，不写上级 Reviewer/assignment 或 PM oracle。
+所有材料/私钥/密码/key 仅受限本地，不进 Git/GitHub/报告；不复制旧认证/旧包。
+PM tracked 文档 allowlist 完整取上级 assignment「PM单写文档」：PM05 README/旧 F06/本合同，PM06 README/F03，
+PM17 README，PM16 README/WEB，PRODUCT/ARCHITECTURE/STATUS，API_COMMANDS，两个 catalog 的精确授权行/字段。
+永久 owner/ID/points/state/calls/callers/其他 catalog 字段与行不变；不改 call_edges/module map。
+路径外必要修改先给实际反证，由 PM 原位说明并报告 Supervisor；无业务代码/fallback 删除授权。
+
+## Reference 实读与采用
+
+PM 已核 Reference 的实际 commit/字节；Reviewer 18 个本地源码字节匹配已验收版本，仅版本核对不冒全文研究。
+本 PM 自己实读如下关键代码，Worker 也须直接读适用输入及运行 seam：
+
+- Xray-core `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`，
+  `/work/xui/reference_projects/Xray-core`：`infra/conf/vless.go:238-391` flat account/uint32 level、
+  `common/uuid/uuid.go` 明确短文本/UUID parsing、`proxy/vless/account.proto`，
+  `proxy/vless/outbound/outbound.go:44-91,242-329` 真实远端 account/level policy，
+  `infra/conf/transport_internet.go:14-117`、`infra/conf/xray.go:218-268` transport/security 实际限制。
+  采用单 endpoint、显式 flat id/level 和真实上游 account；不采用 Core 认证 normalize/default、legacy vnext、
+  reverse/testpre/testseed，也不以字段存在/config-test 替代 marker。
+- 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，
+  `/work/xui/reference_projects/MHSanaei__3x-ui`：`frontend/src/lib/xray/outbound-form-adapter.ts:119-156,617-643`，
+  `internal/web/service/xray_setting.go:1-85`、`xray.go:145-190,1352-1395`。
+  采用普通上游保存在配置 template 的 outbounds、入口成员单独装配、保存到运行实际 caller 的结构；
+  不采用默认443/none、legacy adapter、healing/Stats副作用、hot apply/fallback，丰富表单不作为本片前置。
+- 其他已验收 Remnawave/X-Panel 比较按 Reviewer sources/source-evidence 原版本复用，不重跑旧研究或更改 manifest。
+
+## 可运行材料与最小证明
+
+唯一 Worker 承担完整实现和以下全部参数化运行材料，不把 backend/UI/环境证明拆给 PM 开发。
+在 `worker/materials/` 随交一个明确 README 与入口（可 Python/Node），支持
+`--repo <assigned>`、`--input <JSON>`、`--run <新目录>`、显式官方 Core/VM profile；支持 WS+TLS 和 gRPC+TLS，
+全部实际输入由参数文件提供，不能覆盖 PM 预选值。依赖 setup、正常 production build/start/stop/reopen、
+新 browser、普通文本编辑/Save/GET/Compile、完整响应/精确 json 提取、Core config-test/run、client/marker/负控及清理均可执行。
+上游/客户端运行配置是明确测试前提；普通受验出站只能经正常 JSON 工作区，不能 SQL seed、test-only carrier 或 RawPatch 填认证。
+
+1. 定向 public builder/compiler 证明普通四 transport 精确字段、id 原值、level absent/0/max、双来源/缺来源失败、
+   WS+REALITY 仍失败、原内部 RAW+REALITY 接受/拒绝和 TLS 新输入深副本。只新增明确行为测试。
+2. 真实 SQLite/migration/repositories/原 Save→close/reopen→Frozen Compile 集成测试，入口 Client/Binding/stat 独立，
+   原内部配置与其他组/applied 保持；编译成功/失败纯读，失败零产物。复用既有 fixture，不改旁路产品。
+3. Worker 以独立 WS+TLS 输入在正常 production embedded SPA 实跑 Save→同 DB/key 新 Controller/new browser→GET/Compile；
+   审完整 json/maps/trace，保存只目标 Draft/version/time，身份/Binding/stat/内部 arm/独立A-B/账本历史/原applied保持。
+   一次实际双来源或空 id 失败后仅显式纠正恢复足够，不追加全库故障矩阵。
+4. 正常 Compile 返回整个 json 对象精确提取后未改写，固定官方 Xray `run -test` 和 `run` 消费该同一文件；
+   合法入口 client 经该普通上游获得唯一 marker。仅通过同一 textarea 改 wrong id→Save/Compile，再以新连接
+   证明不能取 marker；入口认证不变。保完整原响应、编译文件 SHA256、Core command/exit、marker 字节、负控结果。
+5. PM 先审 spec/diff/真实 provider-consumer/材料输入断言，再本人以派工前已封存 gRPC+TLS 输入亲跑同一正常链，
+   不以 Worker PASS 或固定 fixture 替代。其余 transport 只声明定向编译/必要 config-test，不能冒全高级参数网络效果。
+
+PM 预选独立输入 `/work/xui/.local/vless-upstream/2081/pm/preselected-input.json`、oracle/key/证书在同受限目录；
+派工前封存 hash 在 `source/pm-preselection-hashes.json`。input SHA256
+`ad5f762817457af1944fd8d6ed1a17bc62d8a48f2e33a7207e2d19ad3503c8d7`，oracle SHA256
+`d124ce2ea747125cb4c81641c83a3061a94f3693a493ccc0e835995424dab1c6`。
+独立 gRPC+TLS、uint32 max level、不同上游短文本 id/入口 UUID/marker/新 DB-key；Worker 默认用不同 WS+TLS 输入。
+私钥与 key 不打印、不发布；PM 材料必须实跑本预选值，不能为通过换 oracle。
+
+## VM、运行与交付边界
+
+VM `10.1.2.22` 本题由 PM 串行管理；受限 profile `/work/xui/.local/user-resources/node-test-vm-20261012.json`。
+PM 已只读 preflight：Debian12/Linux6.1.0-52、原 ssh/x-ui/xray/xnode-agent active，保原 `/etc/xui`/`/var/lib/xui`。
+已有业务 Xray 在 `/opt/xui/cores/xray/26.7.28/xray`，本片不停止/替换它；使用新
+`/root/xui-vless-upstream-2081/{worker,pm}` 专属文件/进程及核空端口，退出只清本题进程，保旧配置/运行资源。
+Worker 创建成功后取得 worker 子目录/进程写控制，PM 不同时写 VM；Worker delivered 交回具体 PID/文件/清理结果，
+PM 再独占 pm 子目录亲验，完成归还 Supervisor。普通无关环境问题自主修复，新增 VM/外部重装等沿原链。
+`10.1.2.3` 不需要使用，其仅 test 目录授权与本 VM 分开。
+
+固定官方 Core 来源复用 `tools/release/controller/build-artifacts.sh --client-only` 的明确 v26.7.28 asset/digest；
+不得旧 Core rebuild/fork，不重验统计/Apply矩阵。证书/端口/上游为实际前提，TLS pin/CA 值必须可和完整编译产物核对。
+standalone Core 保存/编译消费不写 Node applied，不触发自动 Push。
+
+运行登记与报告使用统一 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`。
+Worker 初始 `gpt-6.1-sol/high`：已有明确 typed contract 和生产链、有界三产品文件，默认足够；后续按 current 原自然 turn 升档规则。
+首次 report status 核 capi/HOME/CODEX_HOME/sudo/model/effort/never/full/cwd/detached HEAD/非空turn/持久列表及理解。
+首次真实集成 checkpoint→PM；PM冻结/独立能力证据 checkpoint→Supervisor，供纠偏无阻塞继续，不等待审批。
+原请求 unknown 只核原对象，不重复创建；paused 保持；不创建辅助 agent/Reviewer/Supervisor，不恢复 accepted。
+Worker 完整提交实现+本段证据+可运行材料后 delivered 并自然 final；PM 未亲验及文档完成前不 accept Worker。
+原Issue/PR/终包保存 actual head、最小证据与限制；PM 负责 exact-head review/merge 和文档完整正文/直接引用核对。
+
+## Worker 交付证据
+
+尚未创建；本段由唯一 Worker 更新其 actual head、source/输入/运行路径、Reference 实读、最小测试、完整生产/Core结果、限制与 VM 交回。
+
+## PM 独立验收
+
+尚未产品验收。派工前能力/环境及 Reference 版本证据在 `source/`；独立预选输入与 oracle 已封存。
+本段由 PM 在审实现/材料并本人正常链亲验后按实际结果更新，不预报 accepted/merge。
