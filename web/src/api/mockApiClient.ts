@@ -1,3 +1,4 @@
+import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
@@ -206,6 +207,7 @@ class MockApiClient implements ApiClient {
     return ok(summary);
   }
 
+  async getNodeTrafficHistory(_id: string, _query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> { return err('network', 'unreachable', 'Traffic history provider unavailable'); }
   async getNodeDetail(_id: string): Promise<Result<SavedNodeDetail>> { return err('network', 'unreachable', 'Saved observation provider unavailable'); }
   async listNodes(): Promise<Result<NodeSummary[]>> {
     await delay(READ_LATENCY_MS);

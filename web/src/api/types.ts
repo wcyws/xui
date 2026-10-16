@@ -1025,3 +1025,17 @@ export interface NodeHealthCard {
   candidates: { inbound_id: string; label: string; client_ids: string[] }[];
   selections: ProbeRecord[];
 }
+
+/** Node counter receptions; each value is an exact persisted integer in B. */
+export interface NodeTrafficHistoryQuery { from: string; to: string; limit: number; cursor?: string }
+export interface NodeTrafficHistoryItem {
+ sample_id: string;
+ received_at: string;
+ source: 'persisted_node_counters' | null;
+ state: 'available' | 'traffic_error' | 'source_mismatch' | 'node_missing';
+ node: { inbound_total: string; outbound_total: string; cycle_usage: string; updated_at: string } | null;
+}
+export interface NodeTrafficHistory {
+ node_id: string; from: string; to: string; read_at: string;
+ items: NodeTrafficHistoryItem[]; next_cursor: string | null;
+}

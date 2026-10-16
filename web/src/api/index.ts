@@ -47,3 +47,5 @@ export { restApiClient, sshTrustChallenge, clientResetResult, nodeResetResult } 
 export { ApiProvider, useApiClient } from './context';
 
 export type { SavedNodeDetail, SavedObservation, SavedSection, SavedTraffic } from './types';
+
+export type { NodeTrafficHistory, NodeTrafficHistoryItem, NodeTrafficHistoryQuery } from './types';

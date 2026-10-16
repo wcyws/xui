@@ -597,3 +597,16 @@ a:hover {
 .probe-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
 .probe-fields label { display: grid; gap: 4px; }
 .probe-selections { margin: 12px 0; }
+
+.statistics-query { display:flex; flex-wrap:wrap; gap:1rem; align-items:end; margin:1.5rem 0; }
+.statistics-query label { display:flex; flex-direction:column; gap:.35rem; }
+.statistics-query input { min-width:17rem; }
+.statistics-query input[type=number] { min-width:5rem; width:7rem; }
+.statistics-page .panel { margin-bottom:1.25rem; padding:1.25rem; }
+.statistics-page p, .statistics-page td { overflow-wrap:anywhere; }
+.statistics-plots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1rem; }
+.statistics-plots figure { margin:1rem 0; min-width:0; }
+.statistics-plots svg { width:100%; height:auto; }
+.statistics-plots text { fill:currentColor; }
+.statistics-table { overflow-x:auto; }
+.statistics-table td, .statistics-table th { white-space:nowrap; padding:.55rem; text-align:left; }
