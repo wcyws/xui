@@ -135,6 +135,7 @@ UI后继 [PM16 #1861](../PM16/workers/xhttp-inbound-form.md#pm-独立验收与�
 
 - 输入 PM05规范化配置与明确 Core元数据，输出该次中心配置的目标 Core JSON、校验结果与差异，供 PM17预览和 PM07 Push。
 - 编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)由同次已保存 typed `id`/可选 uint32 `level`进入 C17-F03 的 flat settings，复用原 transport/security/advanced renderer；内部 `service_uuid` 分支仍保 RAW+REALITY/canonical UUID 限制。普通上游认证与 GlobalClient 入口身份分开，缺/双来源或内部 level 整体失败；完整合同见 [C17-F03](workers/C17-F03.md#final-contract)。本项仍由 integrating PM05 完成生产亲验，不以 compiler 字段输出宣称 Node applied。
 
 ## C17-F09 交付
 

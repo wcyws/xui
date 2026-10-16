@@ -412,6 +412,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)消费现 C29-F04 四组 JSON 工作区的显式 `vless.id`/可选 uint32 `level`，沿原 Save、同 DB/key 新 Controller/browser 回读与 Compile；typed DTO 与后端同源，不增加表单或 HTTP。上游认证独立于 GlobalClient 入口与内部 ServiceUUID；原内部 RAW+REALITY/UUID gate、既有 VLESS 连接表单与 Copy 范围保持。生产/Core 亲验和产品合并归本题 integrating PM05，丰富普通 VLESS 表单、DownloadSettings、VLESS/Relay Copy 仍归原 owner 后继。
 
 ## 当前状态
 

@@ -36,7 +36,7 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节�
 1. 完整 Xray Draft：Inbound、Outbound、Client、Transport、Security、Advanced Stream、Certificate；由中心保存并 Push 到节点。Traffic Policy/Binding 是独立状态，不属于 Draft。
 2. Protocol / Transport / Security 分层；VLESS Encryption 属于协议配置。
 3. P0 Inbound 仅包含 VLESS、Hysteria2；严格按原始 v2.0 快速上线，不在当前阶段扩张其他复杂协议。
-4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。
+4. Outbound：Freedom、VLESS、Hysteria2、WireGuard/WARP、SOCKS5、HTTP、Blackhole。普通 VLESS 上游的 address/port/id/encryption/flow/level 是管理员明确保存的远端连接配置，与下文内部 RelayLink 用途分开；当前原 JSON 保存/编译接续范围见 [#2081](../pm/PM05/workers/vless-upstream-draft.md)。
 5. Transport：RAW、XHTTP、WebSocket、gRPC、Hysteria Transport。gRPC typed 配置覆盖 pinned Xray-core `v26.7.28@5ca6f4b7` 的 `serviceName`、`authority`、`multiMode`、`idle_timeout`、`health_check_timeout`、`permit_without_stream`、`initial_windows_size`、`user_agent`，不缩减或使用 Raw passthrough。
 6. Security：None、TLS、REALITY；覆盖 Sockopt、Happy Eyeballs、FinalMask、QUIC Params、XMUX、Mux/XUDP。
 7. 配置在中心持久化保存并通过 UI 管理；节点只运行中心 Push 后生效的一套配置。旧双 Slot A/B 与节点侧手动切换不再作为目标管理流程；应用允许短暂断流，具体结果按下文“中心保存与节点应用”执行。
@@ -51,6 +51,9 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节�
 ## 高级配置与用户身份
 
 高级 raw patch 用于连接、加密、路由等高级参数，不能绕过中心模型直接增删用户或更改用户认证信息、稳定统计身份及其受管理对应关系。用户和认证信息通过正常中心管理流程修改，再随配置 Push 生效；不得让中心记录的用户与节点实际认证用户脱节。编译器在 patch 后检查必需 API、统计和身份条件，冲突返回字段错误，不静默覆盖用户 patch。
+
+普通 VLESS 上游 `id` 是该远端要求的认证配置，由管理员在正常 typed Draft 保存，不创建或复用入口 GlobalClient，
+也不由内部 ServiceUUID 推算。入口用户仍只沿 Client/Binding 管理；同一 active VLESS 出站不能混用普通 id 与内部 service_uuid。
 
 模板、生成与高级覆盖的实现选择按 [参考项目与提问顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)，不在产品合同另设一套提问流程。
 
@@ -190,7 +193,7 @@ health adapter 仍检查 `xray.service`。
 - RelayLink hop 是系统内部链路。用户入口身份只负责进入入口节点；系统为每条内部链路维护协议配置和
   relay transport credential，该凭据只负责中转节点与落地节点之间的加密转发，不属于普通 global Client，
   也不得暴露为用户可选择、创建或管理的 Client。
-- C13-F06 构造 VLESS outbound 时使用对应 RelayLink 的系统内部 VLESS service credential/UUID；landing
+- C13-F06 用于对应 RelayLink 构造内部 VLESS outbound 时，使用该链的系统内部 VLESS service credential/UUID；landing
   inbound 只接受该内部转发所需的 service identity，不复用普通 global Client 身份。
 - 协议无关模型必须允许不同 relay 协议使用各自类型的内部凭据，例如 VLESS UUID 或 SS2022 PSK；不得把
   所有中转凭据写死为 UUID。但当前 P0 中转仍只授权 VLESS + RAW + REALITY，本轮不新增 Shadowsocks/
