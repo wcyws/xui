@@ -148,14 +148,13 @@ health adapter 仍检查 `xray.service`。
 
 ### Dashboard persisted Snapshot readiness
 
-- `ready` 只表示至少一个已配置节点的全部必需 persisted Snapshot 都存在、仍新鲜且明确为 online/ready。
-- 全部必需节点都有 fresh Snapshot 时，任一节点明确 offline/not-ready 则返回 `not_ready`。
-- 没有配置节点、没有任何可信 Snapshot、任一必需节点缺少或快照过期/不完整、provider/read-model 失败、
-  或无法证明 provenance/freshness 时返回 `unavailable`；不得用空聚合、缓存占位或 fake success 冒充
-  `ready`。该不完整/不可信判断优先于其余节点的 online/offline 状态。
-- `source.observed_at` 使用参与本次可信聚合的最早观测时间，`generated_at` 是本次 summary 生成时间。
-- 首个实现复用 PM09 `C01-F35 SnapshotRepo.UpsertLatest` 与 `C01-F36 SnapshotRepo.GetLatest`；`C28-F01`
-  只做 readiness 聚合，PM00 production composition 注入 concrete reader，C29-F01 只消费 C02-F58 HTTP API。
+- Dashboard 为全部配置 Node 显示独立的管理健康与逐入口真实代理检查。聚合 `ready` 仅表示至少一个配置节点且全部必需 persisted Snapshot 存在、新鲜、可信并明确管理健康；不代表所有代理入口、用户或目的地址可用。管理健康来自 Node Agent 对本地 DB、canonical Core service/API 的真实只读检查，不以端口通、进程存在或 snapshot 命令成功替代代理成功。
+- 全部必需节点都有 fresh Snapshot 时，任一节点明确 offline/not-ready 则 summary 返回 `not_ready`。没有配置节点、没有任何可信 Snapshot、任一必需节点缺失/过期/不完整、provider/read-model 失败或 provenance/freshness 不可信则返回 `unavailable`；未知优先于其余节点已知失败，不用空聚合或占位冒充 ready。
+- 管理采集保持 30 秒，summary freshness 保持 90 秒。`source.observed_at` 使用可信聚合的最早观测时间，`generated_at` 为本次生成时间。C01-F35/F36 保存/读取原 `node_id/state/observed_at`，C28-F01/C02-F58 原 summary DTO 与独立 Task API 保持。
+- 每个需要监测的入口由用户分别显式选一个现有用户连接，复用原 applied 不可变来源、Binding、身份和 A/B 限制。连接使用明确的外部 advertised endpoint，与 Node SSH 管理地址分开；Controller 通过固定官方 Core 客户端完成真实代理 HTTPS 请求并核约定响应。使用原真实身份，产生少量正常计量流量；不自动挑用户、创建探测身份或豁免额度。
+- 每个连接自动检查一次后至少间隔 10 分钟，入口错开，失败不立即反复重试；允许显式手动检查。未选择、不支持或来源不可用明确未检查，限制阻断与实际请求失败分开。每条结果只代表所选入口/身份/路径在本次 Controller 观测点到固定目标的观察；失败可能来自观察网络或目标，不自动诊断配置错误，不把一个入口成功推广为全 Node 正常。
+- 代理结果保存自己的观察时间、选择和来源，使用适合 10 分钟周期的独立陈旧门槛；换选择后旧结果不代表新选择。页面打开期间定期纯读刷新，GET 不发起探测；手动入口创建真实 Task，复用周期执行逻辑与持久结果，同 DB/key 重开保留原时间。执行器不可用不阻断 Controller UI/API。
+- [#2056 唯一能力合同](../pm/PM09/workers/node-health-probe.md)给出超时、12 分钟陈旧门槛、HTTP/选择、固定客户端与正常 Docker/Linux 依赖及实际验证范围。C29-F01 已交 summary 子集与本能力的节点健康卡不代表完整 Dashboard 资源、流量等规划全部交付；当前实现事实取 STATUS 和唯一任务。[用户原文](../archive/2026-10-16_USER_NODE_HEALTH_PROBE.md)。
 
 ## Node 修改合同
 

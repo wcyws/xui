@@ -129,7 +129,13 @@ PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：Node 最近完整观察与正常详情 #2011
+## 当前任务：管理健康与逐入口真实代理检查 #2056
+
+Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wcyws/xui/issues/2056)、tracking [#805](https://github.com/wcyws/xui/issues/805)/[#1403](https://github.com/wcyws/xui/issues/1403)，分支 `codex/pm09-node-health-probe-2056`。完整产品边界、精确 Worker allowlist、Reference 取舍、正常运行材料和 PM 亲验责任只在[唯一任务](workers/node-health-probe.md)。本能力贯通管理健康真实来源与 persisted writer、全部 Node 卡、每待监测入口一个现有用户连接、10 分钟真实代理检查、持久结果、纯读刷新、手动 Task 和 Docker/Linux 客户端依赖；当前已冻结并进入实现，不将计划写作已交。
+
+唯一正式 Worker `WORKER-PM09-2056` 已在包含 `5bb2a05` 文档的 frozen `4bd657fd` detached assigned 树启动，实际 `gpt-6-astra/medium`、root 自有环境、never/full 和非空 turn 已核。精确创建/配置入口 `/work/xui/.local/pm09-node-health-probe-20261016/worker-result.json`；本人独立亲验、同产品 PR 文档及合并/收口仍由 PM 承担。
+
+## 已交：Node 最近完整观察与正常详情 #2011
 
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。
 
