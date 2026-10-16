@@ -1,0 +1,22 @@
+{
+  "alias": "Online history example",
+  "resource_tag": "example-online-history",
+  "http_port": 19677,
+  "api_port": 15677,
+  "vless_port": 35677,
+  "socks_port": 25677,
+  "target_port": 45677,
+  "inbound_id": "example-history-inbound",
+  "client": {
+    "id": "example-history-client",
+    "name": "Example history Client",
+    "email": "example-history@example.invalid",
+    "vless_uuid": "9b914128-c498-4f71-b1d5-f71c13514462",
+    "hy2_auth": "replace-with-independent-secret",
+    "xray_user_stat_identity": "example-history-stable-identity"
+  },
+  "marker": "replace-with-independent-marker",
+  "from": "2026-10-16T00:00:00Z",
+  "to": "2026-10-18T00:00:00Z",
+  "limit": 1
+}

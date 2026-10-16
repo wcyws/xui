@@ -1396,7 +1396,7 @@ function isNodeResourceHistory(value: unknown, id: string, query: NodeResourceHi
  const unavailable = (v: unknown) => v === null || isObject(v) && Object.values(v).every(x => x === 'unavailable');
  if (!isObject(value) || value.node_id !== id || value.resource !== query.resource || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
  return value.items.every(i => {
-  if (!isObject(i) || !exact(i.sample_id, false) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at) || resourceTime(i.received_at) < resourceTime(value.from as string) || resourceTime(i.received_at) >= resourceTime(value.to as string)  ) return false;
+  if (!isObject(i) || !exact(i.sample_id, false) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at) || resourceTime(i.received_at) < resourceTime(value.from as string) || resourceTime(i.received_at) >= resourceTime(value.to as string)) return false;
   if (query.resource === 'xray_online') return i.section === null || isObject(i.section) && exact(i.section.duration_ns, false) && isSavedXrayOnlineSection(i.section, id);
   if (!isObject(i.section)) return false;
   const section = i.section, v = section.value;
