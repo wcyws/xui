@@ -535,7 +535,7 @@
     - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
-  outcome: "Node指标/事件/观察的采集持久化与安全读模型；#2065同库完整接收raw供Node计量、#2067系统/Xray与#2070已交三scope范围consumer，原值/实际时间/历史ID与固定上界续读保持。#2071 C28-F03独立消费PM10同tx正入账历史，非raw差分，不建第二账本。完整全局/Node分组聚合、人数及F07缺专属连接/traffic来源仍后继。"
+  outcome: "Node指标/事件/观察的采集持久化与安全读模型；#2065同库完整接收raw供Node计量、#2067系统/Xray与#2070已交三scope范围consumer，原值/实际时间/历史ID与固定上界续读保持。#2071 C28-F03独立消费PM10同tx正入账历史，非raw差分，不建第二账本。#2073 Web在同一分页事件上提供全体/Client/来源Node精确B总览，未完小计/本次上界耗尽边界保持，无新backend/writer/API；人数及F07缺专属连接/traffic来源仍后继。"
   wave: Wave 3
   function_count: 42
   function_points: 113
@@ -624,7 +624,7 @@
   - N10-F01
 - pm: PM10
   title: Traffic, Quota & Node Autonomy
-  outcome: "节点A本地计量/执行，中心用户B跨节点账本/资格同步、离线继续限制并恢复补账。#2016当前B/Binding最近持久观察保原边界；#2071沿原F11同tx保存正新增来源历史，供C28-F03/正常Statistics独立单Client跨Node范围/精确B/真实续页；manual/due保历史，不从raw回填或冒当前执行。完整聚合/reset轨迹/calendar仍后继。"
+  outcome: "节点A本地计量/执行，中心用户B跨节点账本/资格同步、离线继续限制并恢复补账。#2016当前B/Binding最近持久观察保原边界；#2071沿原F11同tx保存正新增来源历史，供C28-F03/正常Statistics独立单Client跨Node范围/精确B/真实续页；manual/due保历史，不从raw回填或冒当前执行。#2073复用相同已加载事件做全体/Client/来源Node精确总览，非Node A或发生期；reset轨迹/calendar、人数与当前全局执行仍后继。"
   wave: Wave 3
   function_count: 45
   function_points: 131
@@ -1015,7 +1015,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: "统一REST SPA与正常配置/身份/部署/运维页面。Statistics保Node/current mode、系统/Xray和三scope历史ID/精确值/真实时间点；#2071增独立于Node列表的中央B原ClientID发现/单Client跨Node正入账范围/精确小计与固定上界读完合计、真实续页/重读/同DB-key回看。无新timer/采集，历史不冒当前cycle/ready或执行，完整全局聚合/人数仍后继。"
+  outcome: "统一REST SPA与正常配置/身份/部署/运维页面。Statistics保Node/current mode、系统/Xray和三scope历史ID/精确值/真实时间点；#2071增独立于Node列表的中央B原ClientID发现/单Client跨Node正入账范围/精确小计与固定上界读完合计、真实续页/重读/同DB-key回看。无新timer/采集，历史不冒当前cycle/ready或执行，#2073同一事件集合的全体/原Client/来源Node双向BigInt总览保原明细，后页新组、未完小计/固定上界耗尽与重读隔离保持，非Node A/发生期；人数和当前全局执行仍后继。"
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40
