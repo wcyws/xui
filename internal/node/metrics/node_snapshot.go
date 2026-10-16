@@ -15,6 +15,7 @@ import (
 // NodeSnapshotCollectors contains the five existing Node-local snapshot
 // collectors composed by BuildNodeSnapshot.
 type NodeSnapshotCollectors struct {
+	ManagementHealth    func(context.Context) (ManagementHealth, error)
 	System              func() SystemMetrics
 	Xray                func(context.Context) XrayMetrics
 	RunningConfig       func() (*stateslots.RunningConfigState, error)
@@ -35,6 +36,7 @@ type SnapshotSection[T any] struct {
 // NodeSnapshot is the typed composition of the five independent Node-local
 // observations. It does not add identity, readiness, or a shared timestamp.
 type NodeSnapshot struct {
+	ManagementHealth    *SnapshotSection[ManagementHealth]
 	System              SnapshotSection[SystemMetrics]
 	Xray                SnapshotSection[XrayMetrics]
 	RunningConfig       SnapshotSection[*stateslots.RunningConfigState]
@@ -78,6 +80,11 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 		startedAt = time.Now()
 		value, err := collectors.NodeACycle(ctx)
 		snapshot.NodeACycle = &SnapshotSection[trafficpolicy.NodeACycleObservation]{Value: value, Err: err, Duration: time.Since(startedAt)}
+	}
+	if collectors.ManagementHealth != nil {
+		startedAt = time.Now()
+		value, err := collectors.ManagementHealth(ctx)
+		snapshot.ManagementHealth = &SnapshotSection[ManagementHealth]{Value: value, Err: err, Duration: time.Since(startedAt)}
 	}
 	return snapshot
 }

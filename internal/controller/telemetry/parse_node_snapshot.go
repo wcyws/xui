@@ -34,9 +34,10 @@ type NodeObservationSection[T any] struct {
 // snapshot response. RequestID is association data from the response; Raw
 // does not claim that the response matched the request that produced it.
 type NodeObservation struct {
-	SchemaVersion string
-	RequestID     string
-	Raw           json.RawMessage
+	ManagementHealth *NodeObservationSection[metrics.ManagementHealth]
+	SchemaVersion    string
+	RequestID        string
+	Raw              json.RawMessage
 
 	System              NodeObservationSection[metrics.SystemMetrics]
 	Xray                NodeObservationSection[metrics.XrayMetrics]
@@ -172,6 +173,17 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 			section = NodeObservationSection[trafficpolicy.NodeACycleObservation]{Error: &code}
 		}
 		observation.NodeACycle = &section
+	}
+	if _, present := fields["management_health"]; present {
+		section, sectionErr := decodeObservationSection[metrics.ManagementHealth](fields, "management_health")
+		if sectionErr == nil {
+			sectionErr = validateManagementWire(fields["management_health"])
+		}
+		if sectionErr != nil {
+			code := "management_health.invalid"
+			section = NodeObservationSection[metrics.ManagementHealth]{Error: &code}
+		}
+		observation.ManagementHealth = &section
 	}
 	return observation, schemaVersion, nil
 }
