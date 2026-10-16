@@ -308,7 +308,7 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 `GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation、node_a_cycle；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
 
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。[#2061 Dashboard](../pm/PM16/workers/dashboard-node-resources.md)按当前卡片逐Node独立调用同一GET，仅呈现system/Xray最近原值与单位、原received_at及本次read_at，复用30秒纯读刷新；缺观察/段失败/字段unavailable/读错误分开，不遮健康/代理或其它Node。没有新接口、SSH、Task或保存，离线旧观察不证明当前ready或执行。
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。[#2061 Dashboard资源](../pm/PM16/workers/dashboard-node-resources.md)与[#2063计量](../pm/PM16/workers/dashboard-node-traffic.md)按当前卡片逐Node复用同一GET的system/Xray及traffic四scope，原精确整数/单位、逐行updated_at、原received_at及本次read_at分列，沿同一30秒纯读；缺观察/段失败/字段unavailable/读错误分开，不遮中心A、健康/代理或其它Node。没有新接口、SSH、Task或保存，离线旧观察不证明当前ready或执行。
 
 #2048 的 `node_a_cycle` 是独立可缺段，同 `value/duration_ns/error` 形态。value精确九字段 `node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at`；reset_policy是明确fixed或null，fixed含首UTC时刻及精确十进制string间隔。plan_id是当前/最近关联ID；关闭时当前plan/next为null，保留last/commit/那次execution明确为历史。execution为null/pending/complete/partial/unavailable，failure_phase安全有限值，未发生时间null，不泄路径/SQL/凭据或完整cause。旧缺段未知，畸形仅该段不可消费，成功NodeID在直接read及default raw保存两入口核真实目标；五段/确认及原F11→提交后F12→独立raw保持。历史complete不确认现在在线、同步、施限或可信窗口，GET纯读同库。具体有限规则及独立正常生产证明见 [Node A fixed任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 
@@ -433,6 +433,8 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `system.kernel-default` | N02-F03领域adapter | N11-F05 | kernel → result |
 | `system.tuning` | N02-F03领域adapter | N11-F06 | preset → result |
 | `system.services-remove` | N02-F03领域adapter | N11-F07 | selections → result |
+
+#2063 Dashboard 通过原 bodyless GET `/api/v1/nodes/{id}/traffic-policy` 读取中心当前 A quota/mode/reset_policy；C02-F01附属handler→C23-F01附属GetNodePolicy只读同库Node/A行，缺策略404不创建默认，真实SQL/读取错沿原安全error/request_id。与同份详情的历史cycle分列，0非无限，不计算余额/百分比/当前允许或Node执行；不调用会SSH的 `/traffic`，沿原30秒GET且独立错误可恢复。完整consumer合同见[本题](../pm/PM16/workers/dashboard-node-traffic.md)。
 
 #1811策略GET只读中心，PATCH只认path目标：A `{quota_bytes?,node_usage_mode?,reset_policy?}`；B `{quota_bytes?,enabled?,expires_at?,reset_policy?}`。初建A必须额度/mode、B必须额度/enabled；编辑absent保留；expires_at:null清空到期，#2048/#2050 reset_policy:null明确关闭，quota/mode/enabled的null、unknown或空patch拒绝。quota为非负int64，expires_at保RFC3339Nano并规范UTC。B 在原 caller WithTx 取得写权后消费 GetTx 核当前身份并合并当时 policy/计划/进度，中心保存后 HTTP200/ok=true仅表示保存，sync_error/每Node received与运输错误保留；无Binding不冒执行。完整JSON及错误/三态见[唯一合同](../pm/PM10/workers/explicit-policy-entry.md#5-最小-http三态与网页合同)。
 
