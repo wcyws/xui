@@ -64,7 +64,8 @@ try {
  await show(a);await show(b);await show(a);await show(a,'B');await show(a,'A');await click('重读已保存流量');await click('重读中心 A 设置');await show(a,'A',1);
  const respond=(p,late)=>p.resolve(ok(p.kind==='detail'?{...detail(p.id),read_at:late?'late-old-observation':read}:{node_id:p.id,quota_bytes:late?'111111111111111':'222222222222222',node_usage_mode:'sum_in_out'}));
  await act(async()=>pending.slice(0,-2).forEach(p=>respond(p,true)));assert.doesNotMatch(text(),/late-old-observation|111111111111111|93 B/);
- await act(async()=>pending.slice(-2).forEach(p=>respond(p,false)));assert.match(text(),/222222222222222 B/);assert.match(text(),/93 B/);
+ await act(async()=>respond(pending.slice(-2).find(p=>p.kind==='quota'),false));assert.match(text(),/222222222222222 B/);assert.match(text(),/正在读取已保存流量/);assert.doesNotMatch(text(),/93 B/);
+ await act(async()=>respond(pending.slice(-2).find(p=>p.kind==='detail'),false));assert.match(text(),/93 B/);
  await show(b);await show(a);assert.doesNotMatch(text(),/222222222222222|93 B/);
  await act(async()=>renderer.unmount());renderer=null;await act(async()=>pending.forEach(p=>respond(p,true)));
  console.log('Dashboard traffic/quota PASS: public REST/component four scopes, exact integers/times/units/order, zero/null/empty/section/read failures and independent recovery, GET only, source/Node ABA/manual/timer/unmount isolation');
