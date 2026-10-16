@@ -1,0 +1,16 @@
+{
+  "alias": "Ash online observation 2075",
+  "resource_tag": "worker2075-ash",
+  "http_port": 19475,
+  "api_port": 12475,
+  "vless_ports": [34475, 34476],
+  "hy2_port": 34477,
+  "socks_ports": [35475, 35476, 35477],
+  "target_port": 36475,
+  "inbound_ids": ["ash-v1", "ash-v2", "ash-h2"],
+  "clients": [
+    {"id":"worker2075-ash-c1", "name":"Ash C1", "email":"shared-label@example.test", "vless_uuid":"5e8c6828-fdad-4927-bb5f-d772b76fcb25", "hy2_auth":"replace-with-own-c1-secret", "xray_user_stat_identity":"worker2075_ash_c1"},
+    {"id":"worker2075-ash-c2", "name":"Ash C2", "email":"shared-label@example.test", "vless_uuid":"16e55b9e-f133-496d-a6ee-2945cf55a01b", "hy2_auth":"replace-with-own-c2-secret", "xray_user_stat_identity":"worker2075_ash_c2"}
+  ],
+  "markers":["worker2075-ash-vless-one", "worker2075-ash-vless-two", "worker2075-ash-hy2"]
+}
