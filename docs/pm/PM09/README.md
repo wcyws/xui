@@ -135,7 +135,7 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 本Role要求与提醒：贯通真实管理健康writer、全部Node卡、逐入口真实代理请求及持久结果、纯读刷新、手动Task和正常Docker/Linux客户端依赖。管理ready与代理可用性分开；每个待监测入口显式选一个现有用户连接、正常计量、每10分钟且错开，不自动选用户、不采用旧研究单Node样本或30秒代理频率。须先读完整适用spec与实际Reference，不能以冻结或已有实现代替要求；PM独立对照spec、生产调用链和亲跑结果验收，文档同PR并完成合并/生命周期收口，不能止于A或PR Ready。来源：[用户原文](../../archive/2026-10-16_USER_NODE_HEALTH_PROBE.md)、[PRODUCT](../../core/PRODUCT.md#dashboard-persisted-snapshot-readiness)、[本轮规则纠正](https://github.com/wcyws/xui/issues/1403#issuecomment-6208047351)；通用约束取[DELIVERY](../../core/DELIVERY.md#责任矩阵)。
 
-唯一正式Worker `WORKER-PM09-2056` 的原任已保全成果并交回控制权，同Role继任在同assigned树实际启动，`gpt-6-astra/medium`、root自有环境、never/full与非空turn已核；接管/归档事实取消息箱。精确创建入口 `/work/xui/.local/pm09-node-health-probe-20261016/worker-successor-1-result.json`。当前仍在实现：管理ready与代理失败证据不等于完整交付；PM承担后续独立亲验、同PR文档及合并/收口。
+管理health writer、全Node卡片、逐入口10分钟真实代理检查及手动Task已实现，PM已以独立新DB/key/用户身份、Lantern/Harbor、真实VM与正常浏览器亲验成功/端口及协议失败/恢复、unknown summary不遮卡、纯读和重开，并核正常Docker及Linux依赖。完整能力/未交范围与验收证据见[唯一任务](workers/node-health-probe.md#pm独立验收与交付)；精确产品合并、唯一Worker验收归档及资源状态取原Issue/消息箱，不据旧会话元数据重派。
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 
@@ -222,7 +222,7 @@ httpapi/dashboard.NewSummaryHandler(reader)
 #### Handoffs and reachability
 
 - PM00 已完成 `SummaryReader` → `Services` → `BuildRouter` 注册；HTTPServer lifecycle、composition、cancel/wait 和资源责任仍由 PM00 管理。
-- PM16 production REST 已消费本 route 和 common envelope；200 显示 readiness/provenance，503 显示 unavailable，不使用 mock counts、fallback 或新增轮询重试。
+- PM16 production REST 已消费本 route 和 common envelope；200 显示 readiness/provenance，503 显示 unavailable，不使用 mock counts或fallback；#2056每30秒纯读summary/cards，GET不触发采样或重试。
 - route、REST 与 concrete HTTP lifecycle 分别由 #628、#630、#632 接通；后继真实 command 与 embedded 生产产物已经交付。接口证据见 [summary task](workers/dashboard-summary-read-contract-625.md)。
 
 ### C22-F01 polling/provider availability contract — Issue #621
@@ -252,7 +252,7 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 #### Ownership boundary
 
-- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 独立readiness与完整观察persistence、read-model provenance。F04保原traffic→F11/F12，#2011由F02另调完整观察保存；最近完整观察/只读详情已接通，history/applied与可信三字段readiness仍独立，不代表完整F04。
+- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 独立readiness与完整观察persistence、read-model provenance。F04保原traffic→F11/F12，#2011由F02另调完整观察保存；最近完整观察/只读详情已接通，可信三字段由#2056独立management_health写入，history/applied仍独立，不代表完整F04。
 - PM00：composition root、HTTP lifecycle/cancel/wait/resource close；PM16：production REST/UI；PM03：SSH。已有 command/lifecycle/REST 不再列作未来 blocker。
 - C01-F35/F36 已实现不代表完整 C22-F04、历史图表、完整 PM10 F11→F12 或 PM07 applied 核对已完成。后继仍需真实来源，不扩为第二份账本。
 

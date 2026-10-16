@@ -144,3 +144,15 @@ PM亲自对照完整适用spec、diff和原provider/consumer，使用不同明�
 最小复跑入口 `tools/verification/node-health-probe.py`：正常运行Controller后用 `--profile <受限VM profile> --base-url <Controller URL> --out <受限证据目录> --check` 读取/手动检查，`--exercise-failures` 明确在已授权VM逐入口制造并恢复故障、断言真实Task/管理独立与GET纯读。PM亲验新DB/key及不同新用户可用 `--prepare-vm --binaries <本题xnode与xnode-agent目录>`；先备份VM原XUI状态，正常Bootstrap/升级/身份/Binding/策略/Draft/Push/选择，不伪造结果，前置失败立即停止。VM只在Worker交回后归PM使用。
 
 完整命令、实际Reference读取、输入/状态JSON、浏览器请求与截图、Linux产物/hash、Docker路径与停机状态统一位于 assigned `.local/node-health-probe/delivery.md` 及其引用。主要证据为 `final-scenario.log`、`proof/get-only.json`、`proof/{before,after}-reopen.json`、`proof/browser*.json`、`docker-probe.log`、`docker-close.log`、`successor-go.log`、`cancel-test.log`、`final-app-test.log`。本地/容器Controller已正常停止exit0、临时规则已恢复、Node两服务active，无在途mutation，原DB/key/镜像/独立daemon保全给PM。此处只交Worker成果；PM的独立验收、current/catalog更新、合并和生命周期收口仍由PM完成。
+
+## PM独立验收与交付
+
+PM在本assigned原分支合入Worker `b9819c38`，对照本任务与PRODUCT完整适用行为审真实Node健康/IPC/parser/writer、原export/native/客户端、SQLite/调度、Task装配及Web consumer。新DB/key、独立新用户身份、Node别名Lantern与无观察Harbor亲跑正常生产binary及嵌入SPA：两入口均真实204；依次REJECT443/8443仅对应入口failed、另一success，管理ready，Task failed；每次恢复均success/succeeded。将第二选择改为实际可连接SSH端口22，结果failed且管理仍ready，证明TCP可达不等于代理可用；选择变更立即清旧结果。Harbor无观察使summary503，而正常浏览器仍展示Lantern真实两入口及Harbor unavailable。
+
+正常浏览器亲点选择/Cancel零写、手动仅一次POST/真实Task、30秒仅GET；脚本比较GET前后完整selection/result/attempt/next_due不变。同DB/key正常SIGTERM/重开，原选择版本、结果、due和全部Task保持，无旧Task重放。真实migrated SQLite公共seam证明10分钟不提前claim、12分钟stale只投影、旧version迟到不覆盖、关闭监测及重启5秒错开；真实官方child取消和临时配置清理通过。未将原traffic累计套90秒过期。
+
+PM正常fresh生产build通过；telemetry/dashboard/store-snapshots包通过，app包发现本次3009对应旧断言，交原Worker窄修 `6966e308`，PM独立审阅并集成 `5e932d3a`、全app包通过7.626s；未因此重跑未变产品矩阵。Linux发行两binary及校验/安装入口已核。PM在授权test内用固定Docker image `c44b54d1`、自己的整DB/key运行正常LAN SPA/API，官方客户端实际26.7.28，双入口204/Task成功；移开容器内客户端时API/cards仍可用、结果official_client_unavailable且Task失败，恢复后成功，容器SIGTERM退出0。本地两次正常Controller也已停止；VM两服务正常、临时防火墙规则已恢复。
+
+测试网络DNS返回198.18地址，由正常typed Freedom final_rules仅允许该测试网段TCP443并正常Push；未修改执行器/固定目标/源身份或计量，没有直连fallback。Docker初次亲验传输/挂载前置失败即停止，校验实际DB/key hash、可用挂载与API后才继续；仅test内写，不使用默认daemon。证明范围为此真实LAN/外部VM、固定目标与官方版本，不推广为任意公网路径或所有未选择连接。
+
+PM独立材料在 assigned `.local/node-health-probe/pm-{scenario,extra,browser,docker-check,docker-extra}.log`、`pm-proof/`及`acceptance.md`；Worker原完整材料保全入口见交付段。current/接口/API/catalog及用户原文同一产品PR，永久owner和完整Dashboard资源/流量、history等未交目标保留。精确merge/Role归档与资源终态只落#2056/#805和消息箱，不另开文档PR。

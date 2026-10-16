@@ -22,7 +22,7 @@ Browser
 - Controller：Go 模块化单体、SQLite、React + TypeScript + Vite。
 - Node：`xnode-agent`、`xnode` CLI、Node SQLite、Xray 和 systemd adapters。
 - 部署形态按 [PRODUCT](PRODUCT.md#controller-运行与交付裁决)：Controller 必须支持 Docker 镜像/容器启动，浏览器经内网或公网访问其 UI/API，也可直接安装在物理机或 VM；Node 通常位于外部供应商 VM。当前本地 Controller 与用户测试 VM 只是一套测试部署，不要求两端同机或同容器。
-- [#2032 Controller镜像](../pm/PM00/workers/controller-docker-deployment.md)已以固定Node/Go工具链执行原fresh生产构建，最终Debian运行层仅CA和新嵌入SPA的Controller executable，exec ENTRYPOINT。整SQLite目录、持久key、显式TLS与容器层分离；PM正常LAN UI/API→原共享SSH→外部Node/System/fixedapt、同DB-key新container/browser原Task回读不重放已亲验，同binary保Linux直接运行。[使用方式与实际身份](../pm/PM00/CONTROLLER_DEPLOYMENT.md)包含save/load/端口配置及LAN、公网未实测边界；本题test内独立runtime的hostnetwork不变为产品privileged/宿主socket或同机Node要求。
+- Controller镜像沿[#2032](../pm/PM00/workers/controller-docker-deployment.md)的固定Node/Go工具链与fresh生产构建，当前#2056运行层含CA、嵌入SPA的Controller及固定官方Xray26.7.28客户端，exec ENTRYPOINT。整SQLite目录、持久key、显式TLS与容器层分离；原镜像的正常LAN/共享SSH/同DB-key替换证据仍按其固定版本保留，新逐入口检查及配套Linux发行见[PM09合同](../pm/PM09/workers/node-health-probe.md)。[使用方式](../pm/PM00/CONTROLLER_DEPLOYMENT.md)区分历史镜像与当前构建；test内独立runtime的hostnetwork不成为产品privileged/宿主socket或同机Node要求。
 - Controller 主动连接 Node；Node 不主动回连，不开放公网管理 HTTP。
 - Controller 离线后，Node 继续维护 Xray、当前运行配置、本地计量/节点额度、已下发用户限制、到期、证书续签和恢复；中心恢复后补账并同步跨节点用户限制，允许延迟超额。
 - 不引入 Redis、消息队列、PostgreSQL、微服务或分布式一致性系统。
@@ -33,6 +33,7 @@ Browser
   打开/迁移 DB，构造既有真实 services/router，提供真实 HTTP/HTTPS listener，并按 context 完成 bounded
   shutdown；不得使用 fake/no-op provider制造启动完成。
 - HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。配置字段/文件/env 合同已在 PM00 current 中冻结，消费现有 Controller config，禁止另建来源。
+- [管理健康与逐入口检查](../pm/PM09/workers/node-health-probe.md)由原30秒SSH snapshot提供独立AgentHealth及源时间，可信结果写node_snapshots，未知失效旧readiness；原summary全Node/90秒/最早源时间不变。逐Node+Inbound显式现有用户选择存同库3009，app注入原applied exporter/native输入，telemetry不反向导入export；串行官方客户端经唯一loopback SOCKS访问固定HTTPS204，每连接10分钟/错开5秒、结果12分钟后stale。GET卡片/选择只读，手动node.probe复用同poller和执行器、原Task/Dispatcher，旧Task不重放；退出回收客户端后关共享资源。Linux发行入口同时提供两binary，Docker构建期固定下载并校验客户端，不运行时取latest。
 - polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
   read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
 - `SecretCodec` key 由 startup/config 边界从持久化文件和/或环境变量取得；同一 key 必须可跨容器 rebuild

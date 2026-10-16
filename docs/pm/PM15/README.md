@@ -5,6 +5,10 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 逐入口监测的原导出消费者 #2056
+
+PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selection及本地SOCKS端口；F01当前Binding/B/A与历史源认证、F06 native限制及来源诊断保持，不另编协议。GET卡片和选择不调用含SSH观察的exporter；结果只存安全来源revision，不存artifact/认证。完整[消费合同](../PM09/workers/node-health-probe.md)不扩大原导出支持矩阵。
+
 ## 文档责任与恢复入口
 
 按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
