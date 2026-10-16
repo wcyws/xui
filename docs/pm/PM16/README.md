@@ -1,10 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 正常 Statistics：Node 计量与系统/Xray接收历史
+## 正常 Statistics：Node、三类 scope 与系统/Xray 接收历史
 
 正常 `/statistics` 保留 [#2065 Node计量合同](../PM09/workers/node-traffic-history.md)的三原累计/cycle离散点、精确整数B/row时间表和独立当前mode；[#2067资源合同](../PM09/workers/node-resource-history.md)增加共享真实Node选择、独立system/Xray/UTC范围/limit查询。新纯GET复用同库完整raw，先原parser/完整目标检查再安全投影；八段system/四段Xray按实际received_at定位离散点，指标可选、每点完整可读详情保精确64位string和原单位。CPU本次100ms、load1/5/15、逐网卡累计、可清零自动restart与监听socket原义保持，不造速率/活跃连接/人数。
 
-两组查询各自显式重读、固定上界keyset真实续页及已加载/未读完状态；续页失败保原点和cursor，resource/Node/source含ABA/范围/limit/重读/续页/卸载迟到隔离。段失败、字段null/unavailable、真实零/成功空和HTTP读错分开；中心received_at/read_at与非原子近邻来源分列，旧点不推现在ready/代理/应用/施限。无新writer/schema/采集/timer，原流量/mode、Dashboard/Nodes及30秒/10分钟保持。Integrating PM09交付同一产品PR，永久PM16 Web ownership保持；其它traffic scope/B范围/聚合和人数仍后继，不称完整Statistics。完整接口、Reference、材料和独立正常生产证明只取两份唯一合同。
+[三类 scope 合同 #2069](../PM09/workers/node-scope-history.md)在共享Node下增加独立client/inbound/outbound/UTC范围/limit面板，经新scope-history纯GET复用同库raw。候选原scope_id只从实际已加载页发现，后页新ID加入、旧解绑ID保留，选中ID按接收点显示原uplink_total/downlink_total/cycle_usage/row updated_at和实际时间离散点；缺行明确缺失、不画点不补零。available的成功[]、scope_unavailable的null、traffic_error/source_mismatch和HTTP/SQL错误各自保真，不从scope_id推用户名或按当前Binding/Draft过滤。
+
+三组查询各自显式重读、固定上界keyset真实续页及已加载/未读完状态；续页失败保原点和cursor，scope/resource/Node/source含ABA/范围/limit/重读/续页/卸载迟到隔离。段失败、字段null/unavailable、真实零/成功空和HTTP读错分开；中心received_at/read_at与非原子近邻来源分列，旧点不推现在ready/代理/应用/施限。无新writer/schema/采集/timer，原流量/mode、Dashboard/Nodes及30秒/10分钟保持。三scope本地cycle非中心B，累计/cycle不SUM或差分冒区间消费/速率，不新增入出站额度。Integrating PM09交付同一产品PR，永久PM16 Web ownership保持；全局B范围/聚合、人数及F07缺来源仍后继，不称完整Statistics。完整接口、Reference、材料和独立正常生产证明只取对应唯一合同。
 
 ## Dashboard 每 Node 最近计量与中心 A 配额 #2063
 
@@ -453,7 +455,7 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 
 [#2061 每Node最近系统/Xray资源](workers/dashboard-node-resources.md)由 integrating PM16复用原安全getNodeDetail，全部当前卡片独立读取system八段/Xray四段并接同一30秒纯GET刷新。主要资源用原单位和精确整数可读展示，其余可在本卡展开；网卡为逐接口累计B，自动restart非历史总数，真实零/空listeners与未知分开。原received_at是中心接收、本次read_at只是读取完成；旧值/近邻非原子观察不推当前ready、代理可用或应用/施限。未采集、段失败、字段unavailable和HTTP读错独立显示，source/Node/刷新/卸载迟到不覆盖当前，资源错误不遮原管理/代理操作。新读路径无SSH/Task/保存，不改变原polling、Nodes详情或健康/代理周期。PM09保持来源owner；完整合同、Reference和独立生产证明只在唯一任务，精确产品/Role/Git收口取Issue2061/领域#5。
 
-[#2063 每 Node 最近计量与中心 A](workers/dashboard-node-traffic.md)复用上述同份安全详情的 traffic 四 scope，并独立纯读中心当前 A quota/mode；沿同一 30 秒刷新，显示原精确整数/B、逐行与接收/读取时间、零/未知/失败。历史 cycle 与当前设置不保证同策略/同时点，不计算余额、百分比或当前可用状态；Node client 贡献不冒中心 B 或人数。详情与配额可各自重读恢复，不调用会 SSH 的 getNodeTraffic，原资源/健康/代理输入和 Task 关联保持。Node计量接收时间范围点表由[#2065](../PM09/workers/node-traffic-history.md)在独立Statistics消费；系统/Xray历史由[#2067](../PM09/workers/node-resource-history.md)独立Statistics资源面板消费；其它scope历史、全局B范围/聚合、人数与rich Task仍由原owner后继，不宣称 C28-F02 原完整规划或全部 Dashboard 完成。
+[#2063 每 Node 最近计量与中心 A](workers/dashboard-node-traffic.md)复用上述同份安全详情的 traffic 四 scope，并独立纯读中心当前 A quota/mode；沿同一 30 秒刷新，显示原精确整数/B、逐行与接收/读取时间、零/未知/失败。历史 cycle 与当前设置不保证同策略/同时点，不计算余额、百分比或当前可用状态；Node client 贡献不冒中心 B 或人数。详情与配额可各自重读恢复，不调用会 SSH 的 getNodeTraffic，原资源/健康/代理输入和 Task 关联保持。Node计量接收时间范围点表由[#2065](../PM09/workers/node-traffic-history.md)在独立Statistics消费；系统/Xray历史由[#2067](../PM09/workers/node-resource-history.md)独立Statistics资源面板消费；三类scope由[#2069](../PM09/workers/node-scope-history.md)复用原raw接独立范围面板；全局B范围/聚合、人数与rich Task仍由原owner后继，不宣称 C28-F02 原完整规划或全部 Dashboard 完成。
 
 ## 接口与任务证据
 
