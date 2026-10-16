@@ -61,6 +61,7 @@ CREATE TABLE messages (
  evidence TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL,
  handled_at TEXT, handled_by_thread TEXT, handling_note TEXT,
  notification_id TEXT,
+ phase TEXT,
  UNIQUE(instruction_id, kind)
 );
 CREATE TABLE notifications (
@@ -114,7 +115,8 @@ class Store:
         legacy = "paused" not in columns
         runtimes = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='thread_runtimes'").fetchone()
         archives = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='archive_tasks'").fetchone()
-        if not legacy and runtimes and archives and {'review_scope', 'handoff'} <= columns:
+        message_columns = {r[1] for r in self.db.execute("PRAGMA table_info(messages)")}
+        if not legacy and runtimes and archives and {'review_scope', 'handoff'} <= columns and 'phase' in message_columns:
             return {"migrated": False}
         # Legacy phase text cannot establish permission to wake a task.
         with self.db:
@@ -135,6 +137,8 @@ class Store:
                 self.db.execute('ALTER TABLE roles ADD COLUMN handoff TEXT')
             if not archives:
                 self.db.execute(SCHEMA[SCHEMA.index('CREATE TABLE archive_tasks'):].split(';', 1)[0])
+            if 'phase' not in message_columns:
+                self.db.execute('ALTER TABLE messages ADD COLUMN phase TEXT')
         return {"migrated": True, "legacy_roles_paused": legacy}
 
     def runtime_for(self, thread_id):
@@ -185,10 +189,10 @@ class Store:
     def instruction(self, key):
         return self.one("SELECT * FROM instructions WHERE id=?", (key,))
 
-    def message(self, sender, recipient, kind, summary, evidence=(), instruction=None):
+    def message(self, sender, recipient, kind, summary, evidence=(), instruction=None, phase=None):
         cur = self.db.execute(
-            "INSERT INTO messages(sender,recipient,kind,instruction_id,summary,evidence,created_at) "
-            "VALUES(?,?,?,?,?,?,?)", (sender, recipient, kind, instruction, summary, encoded(evidence), now()))
+            "INSERT INTO messages(sender,recipient,kind,instruction_id,summary,evidence,created_at,phase) "
+            "VALUES(?,?,?,?,?,?,?,?)", (sender, recipient, kind, instruction, summary, encoded(evidence), now(), phase))
         return cur.lastrowid
 
     @serialized
@@ -386,7 +390,7 @@ class Store:
                 f"回执命令：{command} ack --role {role_arg} --id {key_arg} "
                 "--stage handled --summary '你已理解并采取的安排'\n"
                 "尚未处理时可先用 --stage received；回执不代表任务完成。\n"
-                "报告、等待与收口按 docs/core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑；"
+                "回执与报告按 docs/core/CODEX_ROLE_WORKFLOW.md#回执与报告；"
                 "已读且版本未变则复用。\n")
 
     def command(self):
@@ -499,10 +503,10 @@ class Store:
                 previous = self.db.execute(
                     "SELECT * FROM messages WHERE sender=? AND kind IN ('blocked','decision','delivered','checkpoint') "
                     "ORDER BY id DESC LIMIT 1", (role,)).fetchone()
-                if previous and record['state'] == state and record['phase'] == phase and (previous["kind"], previous["summary"], previous["evidence"]) == (kind, summary, encoded(evidence)):
+                if previous and record['state'] == state and (previous["kind"], previous["phase"], previous["summary"], previous["evidence"]) == (kind, phase, summary, encoded(evidence)):
                     mid = previous["id"]
                 else:
-                    mid = self.message(role, record["parent"], kind, summary, evidence)
+                    mid = self.message(role, record["parent"], kind, summary, evidence, phase=phase)
         return {"role": self.role(role), "message_id": mid}
 
     def inbox(self, role, attention=False, current=False):
@@ -513,11 +517,6 @@ class Store:
         sql = 'SELECT ' + columns + ' FROM messages WHERE recipient=? AND handled_at IS NULL'
         if attention:
             sql += " AND kind IN ('blocked','decision','delivered','checkpoint','runtime_error','runtime_settled')"
-        if current:
-            sql += (" AND NOT (kind IN ('ack_received','ack_handled') AND EXISTS "
-                    "(SELECT 1 FROM instructions i JOIN roles r ON r.id=i.recipient "
-                    "WHERE i.id=messages.instruction_id AND r.state='accepted' "
-                    "AND i.transport='accepted' AND i.receipt='handled'))")
         return [dict(r) for r in self.db.execute(sql + " ORDER BY id", (role,))]
 
     def instructions(self, role):
@@ -557,10 +556,8 @@ class Store:
         if not successor['turn']:
             raise ValueError('Original successor has no first turn; inspect its creation result')
         require_unarchived(rpc, new, successor['cwd'])
-        if record['thread_id'] == new:
-            info = snapshot(rpc, old)
-            if closeout.archived(rpc, old, info['cwd']):
-                return {'role': role, 'state': 'complete', 'handoff': None}
+        if record['thread_id'] == new and not record['handoff']:
+            return {'role': role, 'state': 'complete', 'handoff': None}
         if release:
             if current and current not in (old, manager_thread):
                 raise ValueError('Only the predecessor or its direct manager may release its execution duties')
@@ -821,9 +818,11 @@ def main():
         if name in ('inbox', 'outbox'):
             view = p.add_mutually_exclusive_group()
             view.add_argument('--current', action='store_true', default=True,
-                              help='Default: omit settled instruction history; keep unfinished tasks and uncertain receipts')
+                              help=('Default: all unhandled messages with current task state' if name == 'inbox' else
+                                    'Default: omit settled instruction history; keep unfinished tasks and uncertain receipts'))
             view.add_argument('--all', dest='current', action='store_false',
-                              help='Include settled instruction history; inbox still returns only unhandled messages')
+                              help=('All unhandled messages without current task-state annotation' if name == 'inbox' else
+                                    'Include settled instruction history'))
         if name == "handle":
             p.add_argument("--message", type=int, required=True)
             p.add_argument("--note", required=True)

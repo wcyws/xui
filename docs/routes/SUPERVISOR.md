@@ -27,4 +27,4 @@ PM/Reviewer提出同账号换任时，按[安全交回与换任](../core/DELIVER
 
 已有请求只核原ID与结果，不重复创建。确有gating或缺有权执行者时，在原tracking记对象、原因、解除条件、owner及接续动作，再自然结束；需要用户保留的取舍或具体支援才请求用户。已登记接续由原checker处理，登记/换绑/归档分别取证。用户要求手动交接时给可复制提示词，进度报告说明实际接续人与剩余待项。
 
-本任或继任续原PM/Reviewer验收、归档及[GITHUB资源收口](../core/GITHUB.md)。重要提醒先读[attention](../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)，异常或证据矛盾才定向核原turn和终包；idle、短超时或自然结束不算失联。
+本任或继任续原PM/Reviewer验收、归档及[GITHUB资源收口](../core/GITHUB.md)。重要提醒先读[attention](../core/CODEX_ROLE_WORKFLOW.md#管理者指令与事项处理)，异常或证据矛盾才定向核原turn和终包；idle、短超时或自然结束不算失联。

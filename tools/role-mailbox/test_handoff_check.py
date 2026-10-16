@@ -239,6 +239,55 @@ class HandoffCheckTests(unittest.TestCase):
         self.assertFalse(self.n.threads['S']['archived'])
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM archive_tasks').fetchone()[0], 0)
 
+    def test_ancestor_unpause_releases_descendant_handoff_but_keeps_local_pause(self):
+        for role, manager in [('P', 'S'), ('W', 'P')]:
+            new = role + '2'
+            self.n.add_thread(new)
+            self.s.remember_runtime(new, self.n.socket_path)
+            result = self.db.parent / (role + '-successor.json')
+            result.write_text(json.dumps({'role': role, 'successor': True,
+                'previous_thread_id': role, 'thread_id': new}))
+            self.cli('defer-handoff', '--file', str(result))
+        self.cli('check')
+        self.n.consume('P2'); self.n.consume('W2')
+        self.cli('pause', '--role', 'W', '--from', 'P', '--reason', 'local pause')
+        self.cli('pause', '--role', 'S', '--from', 'S', '--reason', 'ancestor pause')
+        self.cli('unpause', '--role', 'S', '--from', 'S')
+        self.assertEqual(self.n.threads['P2']['queue'], [])  # unpause itself does not activate
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['P2']['queue']), 1)
+        self.assertEqual(self.s.role('W')['paused'], 1)
+        self.assertEqual(self.n.threads['W2']['queue'], [])
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['P2']['queue']), 1)
+        self.cli('unpause', '--role', 'W', '--from', 'P')
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['W2']['queue']), 1)
+
+    def test_defer_after_binding_does_not_reopen_handoff_while_archive_pending(self):
+        self.prepare(); self.release_old()
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            result = self.cli('finish-handoff', '--file', str(self.result))
+            self.assertEqual(result['archive']['state'], 'pending')
+            self.assertIsNone(self.s.role('S')['handoff'])
+            again = self.cli('defer-handoff', '--file', str(self.result))
+            self.assertEqual(again['state'], 'complete')
+            self.assertIsNone(self.s.role('S')['handoff'])
+        self.assertEqual(self.s.one("SELECT state FROM archive_tasks WHERE thread_id='S'")['state'], 'pending')
+
+    def test_message_phase_migration_preserves_history_and_role_state(self):
+        with self.s.db:
+            mid = self.s.message('P', 'S', 'checkpoint', 'historical checkpoint', ['old.md'])
+            self.s.db.execute('ALTER TABLE messages DROP COLUMN phase')
+        roles_before = [tuple(r) for r in self.s.db.execute('SELECT * FROM roles')]
+        message_before = self.s.one('SELECT * FROM messages WHERE id=?', (mid,))
+        self.assertTrue(self.s.migrate()['migrated'])
+        migrated = self.s.one('SELECT * FROM messages WHERE id=?', (mid,))
+        self.assertIsNone(migrated['phase'])
+        self.assertEqual({k: migrated[k] for k in message_before}, message_before)
+        self.assertEqual([tuple(r) for r in self.s.db.execute('SELECT * FROM roles')], roles_before)
+        self.assertFalse(self.s.migrate()['migrated'])
+
     def test_archive_table_migration_preserves_all_existing_role_facts(self):
         before = [tuple(r) for r in self.s.db.execute('SELECT * FROM roles')]
         with self.s.db:

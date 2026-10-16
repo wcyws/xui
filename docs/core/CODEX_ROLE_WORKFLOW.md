@@ -13,7 +13,9 @@ Git 与文档同步只见 [GITHUB](GITHUB.md)。所有正式 Role 使用项目�
 | 触发 | 读取章节 |
 |---|---|
 | 首次使用 | [连接](#连接现有-app-server) |
-| 所有Role日常通信 | [通信等待与续跑](#通信等待与续跑) |
+| 所有Role日常通信 | [回执与报告](#回执与报告) |
+| 管理者发送指令、处理提醒或回执 | [管理者操作](#管理者指令与事项处理) |
+| 投递异常、unknown或证据不足 | [定向核查](#投递与异常核查) |
 | 创建/分配下级 | [工作树](#准备与分配工作树)、[创建与启动](#创建与启动) |
 | 收到delivered或交接decision，确需等发送者退出 | [收尾短等](#收尾短等) |
 | 交付验收或普通归档 | [收口](#收口与自动交接) |
@@ -122,18 +124,9 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 ## 通信等待与续跑
 
-日常使用重要事件推送；`send`保留给直接管理者的明确指令、纠偏和影响依赖的文档通知。上级将内容写入UTF-8文件，用稳定且唯一的指令ID发送；model/effort默认沿用目标任务最近已核配置；原turn自然结束且任务仍需继续时，可按DELIVERY在原thread的下一turn升档。原指令写明新配置、原因和仍适用的目标/合同，不重新套默认值覆盖升档选择：
+日常取[回执与报告](#回执与报告)；管理者发送指令、处理事项再取[管理者操作](#管理者指令与事项处理)；投递异常、unknown或证据不足时取[定向核查](#投递与异常核查)。等待与是否继续只取[DELIVERY](DELIVERY.md#空闲等待与唤醒)。
 
-```sh
-"$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
-"$RM" outbox --role SUPERVISOR
-"$RM" status --viewer SUPERVISOR --role PM04-1411
-```
-
-PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
-未加载先 `thread/resume(excludeTurns=true)`，随后重新读取runtime/最新turn，再决定start或steer；resume可能消费已有队列，不能复用恢复前的空闲状态。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
-已验收或归档任务不自动重启，同一指令 ID 永不重发。每次RPC调用最多等待30秒，无关通知不延长期限；超时不自动重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
-暂停任务先按下方“暂停与恢复”处理原授权，`send`不绕过本Role或上级链的本地暂停/accepted门槛。
+## 回执与报告
 
 `send`只附原指令标识、可执行回执命令及本节指针；报告用法以本节为准，不随每条指令重发。下级理解后明确填写安排；未处理可先 received，处理后 handled：
 
@@ -147,14 +140,24 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
-`report/send/handle`返回精简执行回执：report保留Role身份/绑定、state/phase/paused、更新时间、消息ID及投递结果；send省略重复指令正文；handle省略原消息正文/证据，保留处理人、时间和实际处理结论。错误、unknown状态及投递结果仍返回，执行回执不证明业务完成。完整原文和证据仍持久保存，按需从status、attention/inbox、instructions及已授权的review-evidence读取，不为核回执额外查询一遍。
+`report/send/handle`仅返回精简执行回执，错误、unknown及投递结果仍保留，不证明业务完成。完整原文与证据已持久保存，按需从status、attention/inbox、instructions及获授权review-evidence读取，不为核回执额外查询一遍。
 `status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录保持完整。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
-重要report先落盘，提交前完成资格核验，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
-同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者；重要报告的phase变化视为新事件，即使摘要和证据路径相同。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
-提交前读取失败不登记未知提交；queue/add明确拒绝记rejected，原消息保留待下次正常check/push投递。已提交但回包不明，或提交成功后resume失败，继续核原请求，不能当未发送另投。
-定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示原输入已确认消费，不能据此宣称撤回了turn。清理时队列与原turn/items均找不到请求，仍是未知结果：保留`cancelling`和消息关联，不换绑、不释放重投；原执行者核同一请求，后续check只续核和清理。
+## 管理者指令与事项处理
+
+日常使用重要事件推送；`send`保留给直接管理者的明确指令、纠偏和影响依赖的文档通知。上级将内容写入UTF-8文件，用稳定且唯一的指令ID发送；model/effort默认沿用目标任务最近已核配置；原turn自然结束且任务仍需继续时，可按DELIVERY在原thread的下一turn升档。原指令写明新配置、原因和仍适用的目标/合同，不重新套默认值覆盖升档选择：
+
+```sh
+"$RM" send --from SUPERVISOR --to PM04-1411 --id priority-A-001 --file instruction.txt --model MODEL --effort EFFORT
+"$RM" outbox --role SUPERVISOR
+"$RM" status --viewer SUPERVISOR --role PM04-1411
+```
+
+PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/steer` 并核 fresh expectedTurnId；已结束 turn 则原 thread 的 `turn/start`；
+未加载先 `thread/resume(excludeTurns=true)`，随后重新读取runtime/最新turn，再决定start或steer；resume可能消费已有队列，不能复用恢复前的空闲状态。原权限保持；运行中 send 必须传当前配置，拟升档留待下一 turn，不能用不同配置 steer 或为此打断。新 turn 显式传入本次选定值，随后用 `status --live` 核实际 turn/model/effort并更新原任务记录；工具不会校验项目允许矩阵，由直接管理者按 DELIVERY 判断。发现配置不符或请求结果不明时先核原结果，不重复新建。
+已验收或归档任务不自动重启，同一指令 ID 永不重发。每次RPC调用最多等待30秒，无关通知不延长期限；超时不自动重发。结果 `unknown` 时用 `reconcile --id 指令ID` 定向核原输入，找不到仍保留 unknown，不换 ID 盲发。
+暂停任务先按下方“暂停与恢复”处理原授权，`send`不绕过本Role或上级链的本地暂停/accepted门槛。
 
 收到原生提醒，先执行：
 
@@ -165,11 +168,19 @@ PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并�
 
 `attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按[DELIVERY消息分类](DELIVERY.md#空闲等待与唤醒)处理；事项完成才handle，交付仍须独立验收后accept。普通回执用`inbox`读取，查看本身不处理消息。
 
-`inbox/outbox`默认省略已验收任务中传输accepted且回执handled的旧指令流水；未收口下级的全部指令及未处理回执（含ack_handled）、任何未确认传输/回执及所有未处理重要消息仍返回。`task_state`标明所属任务状态，旧任务的未确认记录不表示应重启accepted Role。查询不删除、handle或推定动作完成；追溯旧流水时显式加`--all`，inbox仍只返回未handle消息。已有`--current`调用与默认相同。同任务继任的`instructions`仍返回完整原指令，已handle但动作未完的事项仍按DELIVERY交接包承接。
+`outbox`默认省略已验收任务中传输accepted且回执handled的旧指令流水；未收口下级的指令及未确认传输/回执仍返回。`inbox`始终保留未handle的回执及重要消息，包括accepted任务的ack_handled。`task_state`标明所属任务状态，旧任务的未确认记录不表示应重启accepted Role。查询不删除、handle或推定动作完成；追溯旧流水时显式加`--all`，inbox仍只返回未handle消息。已有`--current`调用与默认相同。同任务继任的`instructions`仍返回完整原指令，已handle但动作未完的事项仍按DELIVERY交接包承接。
+
+文档通知与回执的精确版本要求只见GITHUB。跨PM普通接口仍在对应Issue/PR直接对齐；需要安排某个Role执行时，由其直接上级发送工具指令。
+
+## 投递与异常核查
+
+重要report先落盘，提交前完成资格核验，再尝试直属上级当前thread的`thread/queue/add`；忙碌时排在当前turn之后，loaded-idle可自动启动，notLoaded时通过同一原thread的`thread/resume(excludeTurns=true)`消费。普通status/ack不进入此链；发送方或管理客户端退出不丢消息，通知不更换原任务model/effort。
+同一管理者已有待执行或结果未明的提醒时合并；提醒只要求读取当前消息箱，不冻结一份旧消息列表。mailbox消息ID与持久投递记录负责去重，已处理的同一未变事件不再启动管理者；重要报告保存当次phase，按该事件去重；phase变化是新事件，不受中间status覆盖影响。历史phase为空，不反推。原生clientUserMessageId不能当幂等保证；提交结果不明先核原队列/原请求输入，保留unknown，不盲目重发。管理者需明确核投递时可执行`push --role 本人标识`，仍受同一门槛与去重约束。
+提交前读取失败不登记未知提交；queue/add明确拒绝记rejected，原消息保留待下次正常check/push投递。已提交但回包不明，或提交成功后resume失败，继续核原请求，不能当未发送另投。
+定向诊断投递用`notifications --role 本人标识`读持久账本；cancelled表示原生delete确认删除，retired表示原输入已确认消费，不能据此宣称撤回了turn。清理时队列与原turn/items均找不到请求，仍是未知结果：保留`cancelling`和消息关联，不换绑、不释放重投；原执行者核同一请求，后续check只续核和清理。
 
 读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
-文档通知与回执的精确版本要求只见GITHUB。跨PM普通接口仍在对应Issue/PR直接对齐；需要安排某个Role执行时，由其直接上级发送工具指令。
 
 ## Reviewer有界只读核查
 
@@ -200,7 +211,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 "$RM" unpause --from SUPERVISOR --role PM04-1411
 ```
 
-本人暂停/解除时`--from`和`--role`相同；使用当前授权，不因接手或工具升级擅自解除生产暂停。`unpause`仅清除指定Role的本地标记，不启动turn、不解除祖先暂停。原生最新turn为interrupted时，自动投递会重新标记暂停；需要继续原任务时，由直接管理者在获准解除后显式send续跑原thread，再处理保留事项，不用queue/start绕过手动停止。
+本人暂停/解除时`--from`和`--role`相同，使用当前授权，不因接手或升级擅自解除生产暂停。`unpause`仅清指定Role本地标记，恢复受该暂停影响的后代原交接检查；祖先及后代自身暂停仍保留，unknown仍核原请求，不直接启动turn。原生最新turn为interrupted时，自动投递会重新标记暂停；需要继续原任务时，由直接管理者在获准解除后显式send续跑原thread，再处理保留事项，不用queue/start绕过手动停止。
 
 自动queue与resume之前，工具fresh核当前绑定及上级链的暂停、accepted、归档和原生运行状态；发现原生手动停止即置paused并清本集成提醒。通过统一`rpc thread/archive`或`rpc turn/interrupt`操作已登记的本人/直属下级时，也先登记暂停并清提醒，再执行原生动作；不要绕开统一入口后假设消息箱同步完成。
 桌面操作与队列自动消费存在竞态：已消费为turn的提醒不能靠queue/delete撤回，清队列不等于中断已有执行，不承诺原子零唤醒。提醒turn先读attention门槛，held即结束；已执行工作仍按原授权处理。归档态原生queue接口可能拒绝操作，因此先清本集成待执行项再归档。
@@ -254,7 +265,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 
 普通setup安装依赖并init或migrate；`--install-check`另登记唯一每五分钟的`check --quiet`。日志为共享`.local/role-mailbox/check.log`，cron固定调用Git common-dir对应主工作区源码，不依赖可回收工作树。已有项目项由其owner原位更新，不在每个用户重复安装；不另起daemon或桌面模型定时任务。
 
-源码取版、数据库迁移、cron安装与实际执行分别取证。没有事件表的旧库显式migrate后保留旧记录并置paused；本轮仅增加归档待办表，不改变已有绑定、暂停、accepted及消息。先migrate再运行新入口；启用检查不解除生产暂停。既有部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
+源码取版、数据库迁移、cron安装与实际执行分别取证。新增字段/表先用已验证版本显式migrate，再切换运行入口；现有绑定、暂停、accepted和历史消息保持，只有没有事件表的旧库首次迁移置paused。启用检查不解除生产暂停。既有部署范围见[实施边界](../archive/2026-10-03_USER_ROLE_EVENT_PUSH.md#实施边界)。
 
 ## 收口与自动交接
 
@@ -291,7 +302,7 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 
 继任按唯一启动链核适用来源、环境、model/effort/权限、真实turn及持久列表，写回原包指定位置。元数据用`thread/read(includeTurns=false)`，最新turn用限定页数的`thread/turns/list`，仅有缺项时定向取items；不加载全量聊天。旧资料只读，不resume旧模型。未换绑前不得冒用稳定Role的report/ack。
 
-3. **交回对应执行权。** 已有创建结果但缺待办时，前任、继任或直属管理者用下式补登记；同一结果重复登记复用原记录，不发送新模型指令：
+3. **交回对应执行权。** 已有创建结果但缺待办时，前任、继任或直属管理者用下式补登记；同一结果重复登记复用原记录；已换绑且交接已清不因归档pending重开，不发送新模型指令：
 
 ```sh
 "$RM" defer-handoff --file /path/to/new-successor-result.json
