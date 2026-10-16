@@ -108,4 +108,34 @@ CGO_ENABLED=0 bash web/build-production.sh
 
 ## PM 独立验收与交付
 
-待固定成果和独立亲验后原位填写；产品合并、Worker/本题资源收口的精确结果只取原 Issue/消息箱。
+PM 已独立对照原指派、完整适用 PRODUCT/ARCHITECTURE/catalog/来源合同，审完固定产品、公共 UI 证明和全部 284 行可运行材料的输入/断言/副作用。Worker `7edb3760`→PM `33294675`，`0b3e56f6`→`96008e50`，`b8632f9d`→`2394e5ec`；产品 runtime 字节与已审 Worker 相同。PM 仅移除新增测试内一个未使用的 error factory，未删业务。新组件 82 行，原 NodeResources 只增加 import/传递同份 detail 两行，原 provider/DTO/后端/投影/存储/装配及旧资源材料 hash 全部未变，无新采集或通用状态机制。
+
+派工前固定 PM 独立输入 `/work/xui/.local/dashboard-node-traffic/pm/production-input.json`、只读 VM 原件/oracle 和新 owner-only 持久 key；没有复用 Worker DB/key 或按结果反填期望。PM 本人执行 `bash web/build-production.sh`（task-local npm/Go cache）、两个 Dashboard focused 入口均 exit0；正常构建包含 TS、Vite staging 和真实嵌入式 Controller 编译。最终 traffic 测试含独立 loading 补证及未使用 helper 清理，原 resources 入口还执行原 probe/选择/Cancel/Task 证明。资源 harness 并行时记录一次非致命 WebSocket 端口警告，全部断言和退出成功；未改产品适配测试。
+
+本人用正常 binary、原 VM、自己的 Pine/Birch/20863、精确 `9007199254741877` / `outbound_only` 新中心输入亲跑以下命令，完整退出0：
+
+```sh
+/work/xui/.local/dashboard-node-traffic/pm/venv/bin/python tools/verification/dashboard-node-traffic.py \
+  --input /work/xui/.local/dashboard-node-traffic/pm/production-input.json \
+  --out /work/xui/.local/dashboard-node-traffic/pm/production \
+  --db /work/xui/.local/dashboard-node-traffic/pm/production/controller.db \
+  --key /work/xui/.local/dashboard-node-traffic/pm/secret.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /work/xui/.local/dashboard-node-traffic/worker/browser/node_modules/playwright-core/index.mjs \
+  --chrome /usr/bin/google-chrome
+```
+
+随后本人独立 SQL/HTTP/DOM 对照与实际截图检查，不只采用脚本 PASS：
+
+- 新库 Node `ebb3a70325ed19a755a3c38939560ca9` 的实际 BLOB SHA256 `e029b17663d51c88fcef8550c7eaccf6fb44b2cee3d12aca2189e1fc062a7647`，received_at `2026-10-16T06:18:32.88356514Z`。Node 累计 inbound `121373 B`、outbound `120710 B`、原本地 A cycle `242083 B`，两 inbound/一 outbound/一 client 的原顺序、scope_id、方向 lifetime、本地 cycle/逐行时间全部与同份安全 DTO/页面一致；不以当前 outbound_only 重算旧 cycle。
+- 正常 `/` 两 Node 同屏，Pine 的四 scope、原 system/Xray/管理与原操作可见；Birch 的未采集与无中心策略404分别保真实含义。中心 A 原 HTTP 数字 token、SQLite int64 和 DOM 均为精确 `9007199254741877 B`，未经过 Number 舍入；Node client 行保历史贡献，不冒中心 B 或人数。已看正常、SQL 失败及实际0截图，无余额或百分比计算。
+- 仅本题库的 received_at 解码错与 policy 表临时改名分别产生原真实 HTTP500/INTERNAL_ERROR、request_id 且无成功 data；详情失败仍见 A，quota 失败仍见 traffic/system/管理，均在同页原按钮恢复。真实中心 A 置0后 GET/DOM 为 `0 B`、非无限，再恢复原大整数；原 raw/接收时间、表名和政策最终全部恢复。
+- 同 DB/key 新 Controller/新 browser，Node 仅在新中心 metadata 指向不可达地址，原 observation/received_at/BLOB 全等；read_at 从 `2026-10-16T06:18:34.671428998Z` 前进到 `2026-10-16T06:19:09.232682569Z`。亲等原实际30秒 timer，两个 GET 读侧更新但历史观察不变。四次浏览器分别6/7/10/12个 API 请求全 bodyless GET，无 `/traffic`；选择/Cancel未写，Task表0，缺观察 Node 仍无观察/策略。
+- 四个正常 Controller exit0、Chrome关闭、20863可重新bind；本人额外只读核 VM Agent/Xray仍 active，xnode/Agent二进制 hash 与本次运行前相同。只有新中心 inventory 身份关联/A 设置是明确 fixture；真实观察 exclusively 原 VM→默认生产 polling→同库 BLOB，未 seed/mutate VM、旧 DB-key 或以 fixture 代真实来源。
+
+PM 实际输入/原件、`production/result.json`、`production-independent-audit.json`、`product-review.json`、build/focused/production 日志与截图均外置在本题 PM 目录。正常后台 polling 的 SSH/健康/入账写和新中心缺历史 Client 导致提交后的资格同步错误、离线目标 SSH 失败照实分列；页面 GET 不新增 mutation/SSH，不声称全进程零写/零 SSH。不重验已交 Bootstrap/Push/代理/全限额矩阵。
+
+同产品 PR #2064 原位整理 PM16 README/WEB、PM09/PM10 reader-consumer 交接、STATUS/ARCHITECTURE/DELIVERY_STAGES 和既有 GET API 导航；catalog 实际只改获准四行字段、CSV/MD 同文与 C29-F01→C02-F01 一条 HTTP consumer 边，原详情边已有，未造 service 直调或改永久 owner/points。STATUS 保全段字节一致。完整相关正文/直接引用与实际 diff 已核，时间范围 history/图表、全局 B、人数、当前全局施限/rich Task 仍归原 owner 后继；本片无债。
+
+PM 独立产品判断通过。产品合并、Worker acceptance/archive 和 Git/本题资源终态只取原 Issue/消息箱实际回执，不预报后续操作成功；PM 原 assigned 树在本人返回前保持，交直接上级按原职责收口。

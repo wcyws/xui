@@ -5,7 +5,6 @@ import {createServer} from 'vite';
 import {fileURLToPath} from 'node:url';
 const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
 const ok=value=>({ok:true,value});
-const error=(code='INTERNAL_ERROR',cause='backend_error')=>({ok:false,error:{phase:'fetch',cause,code,message:'safe read failure',requestId:'request-'+code}});
 const section=value=>({value,duration_ns:'9007199254741223',error:null});
 const received='2026-10-15T01:02:03.987654321Z',read='2026-10-16T02:03:04.123456789Z',updated='2026-10-14T03:04:05.111222333Z';
 function detail(id='A') {
