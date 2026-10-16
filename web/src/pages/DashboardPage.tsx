@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApiClient } from '../api';
-import type { ApiClient } from '../api';
 import type { NodeHealthCard, TaskRecord } from '../api/types';
 import { ProbeSelections } from '../components/ProbeSelections';
+import { NodeResources } from '../features/dashboard/NodeResources';
 /**
- * Dashboard page. It renders only the readiness, provenance, and freshness
- * fields proven by the Dashboard summary REST contract.
+ * Dashboard summary, per-Node management/proxy checks, and recently saved
+ * system/Xray resources, each consumed through its existing REST contract.
  */
 
 import { ErrorBlock, PageHeader, Pill, Spinner } from '../components';
@@ -52,23 +52,26 @@ export function DashboardPage() {
 
 function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh: () => void }) {
   const client = useApiClient();
-  const [state, setState] = useState<{ client: ApiClient; cards: NodeHealthCard[]; error: string } | null>(null);
+  const source = useRef({ client, generation: 0 });
+  if (source.current.client !== client) source.current = { client, generation: source.current.generation + 1 };
+  const generation = source.current.generation;
+  const [state, setState] = useState<{ generation: number; cards: NodeHealthCard[]; error: string } | null>(null);
   useEffect(() => {
     let active = true;
     void client.getNodeHealthCards().then(result => {
-      if (active) setState({ client, cards: result.ok ? result.value : [], error: result.ok ? '' : result.error.message });
+      if (active && source.current.generation === generation) setState({ generation, cards: result.ok ? result.value : [], error: result.ok ? '' : result.error.message });
     });
     return () => { active = false; };
-  }, [client, refreshKey]);
-  if (!state || state.client !== client) return <p>Loading node health…</p>;
+  }, [client, generation, refreshKey]);
+  if (!state || state.generation !== generation) return <p>Loading node health…</p>;
   return <section aria-label="Node health">
     <h2>Management health and proxy checks</h2>
     <p>Proxy results cover only each selected ingress and user, from this Controller to https://www.google.com/generate_204. A failed request does not identify a Node configuration fault.</p>
     {state.error && <p role="alert">{state.error}</p>}
-    {state.cards.map(card => <HealthCard key={card.node_id} card={card} onRefresh={onRefresh} />)}
+    {state.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey} onRefresh={onRefresh} />)}
   </section>;
 }
-function HealthCard({ card, onRefresh }: { card: NodeHealthCard; onRefresh: () => void }) {
+function HealthCard({ card, refreshKey, onRefresh }: { card: NodeHealthCard; refreshKey: number; onRefresh: () => void }) {
   const client = useApiClient();
   const [pending, setPending] = useState(false);
   const [task, setTask] = useState<TaskRecord | null>(null);
@@ -100,6 +103,7 @@ function HealthCard({ card, onRefresh }: { card: NodeHealthCard; onRefresh: () =
   return <article className="panel" aria-label={`Node ${card.alias}`}>
     <h3>{card.alias} <small>{card.node_id}</small></h3>
     <p>Management: <strong>{card.management.state}</strong> · Observed {card.management.observed_at ?? 'unavailable'}</p>
+    <NodeResources nodeId={card.node_id} refreshKey={refreshKey} />
     {card.candidates.length === 0 && <p>No saved ingresses configured.</p>}
     {card.candidates.map(candidate => {
       const record = card.selections.find(s => s.selection.inbound_id === candidate.inbound_id);
