@@ -181,3 +181,21 @@ func TestRepositoryDeleteUnusedCompleteObservationSource(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestRepositoryDeleteUnusedHistoryOnly(t *testing.T) {
+	db, repo, _ := unusedNodeFixture(t)
+	const id = "exact/Node %2F"
+	if _, err := db.Exec(`INSERT INTO node_traffic_history(node_id,received_at,raw) VALUES(?, '2026-10-16T00:00:00.000000000Z', X'00FF')`, id); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.DeleteUnused(context.Background(), id); !errors.Is(err, derrors.ErrConflict) {
+		t.Fatal(err)
+	}
+	if err := repo.DeleteUnused(context.Background(), "surviving-node"); err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	if err := db.QueryRow(`SELECT count(*) FROM node_traffic_history WHERE node_id=?`, id).Scan(&n); err != nil || n != 1 {
+		t.Fatal(n, err)
+	}
+}

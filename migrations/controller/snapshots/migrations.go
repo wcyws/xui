@@ -35,6 +35,16 @@ CREATE TABLE node_snapshots (
 // caller passes it explicitly to PM00's Migrator.
 func Definitions() []storecore.Migration {
 	return []storecore.Migration{
+		{Version: 3010, Name: "create_node_traffic_history", Up: func(tx *sql.Tx) error {
+			_, err := tx.Exec(`CREATE TABLE node_traffic_history (
+ sample_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ node_id TEXT NOT NULL REFERENCES nodes(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+ received_at TEXT NOT NULL,
+ raw BLOB NOT NULL
+ );
+ CREATE INDEX node_traffic_history_range ON node_traffic_history(node_id,received_at,sample_id)`)
+			return err
+		}},
 		{Version: 3009, Name: "create_node_proxy_probes", Up: func(tx *sql.Tx) error {
 			_, err := tx.Exec(`CREATE TABLE node_proxy_probes (
     node_id TEXT NOT NULL REFERENCES nodes(id) ON DELETE RESTRICT,
