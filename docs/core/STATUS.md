@@ -6,7 +6,7 @@
 
 持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
 
-按 [2026-10-16 用户原文](../archive/2026-10-16_USER_NEXT_CAPI_HANDOFF.md)，前任 root Supervisor 已完成 #2075 周期并正常自动创建当前唯一 root 继任。本任以 [#2077 在线 Client 身份接收历史](../pm/PM09/workers/node-online-history.md)及必要验收、合并、Role/资源收口为自然周期；完成后由用户手动跨用户交接 capi，本任不得自动创建下一 Supervisor。当前产品及 PM/Worker 继续，现在不迁移或复制认证；通用交付规则保持。
+按 [2026-10-17 用户完整接管原文](../archive/2026-10-17_USER_CAPI_TAKEOVER.md)，用户已手动创建原 #1403 唯一 capi Supervisor 同任务继任并完成本轮手动边界，接下来自动；当前新产品链使用 capi 自有环境，不复制旧认证。当前自然周期为 [#2079 Dashboard 跨 Node 最近已保存在线身份去重](../pm/PM16/workers/dashboard-online-overview.md)：Integrating PM16 负责完整合同、唯一正式 Worker、正常生产独立亲验、同PR current/catalog、产品合并及子链/必要资源收口；完整结果完成或准确取消并收口后由 Supervisor 正常自动交接，PM 不创建 Supervisor。#2075 来源及 #2077 历史已交，原 root 周期的“现在不迁移/不再自动创建”不延伸为本任停令；通用交付规则保持。
 
 已交能力及证明边界见下表，精确验收、Role/Git 与资源终态取各原任务。文档工作持续按 [DELIVERY](DELIVERY.md#文档与完成责任)完成，不能用已合并记录代替实际核对。
 
