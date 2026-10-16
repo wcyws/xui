@@ -74,7 +74,37 @@ PM 派工前固定独立 input `/work/xui/.local/dashboard-node-traffic/pm/produ
 
 ## Worker 实施、材料与结果
 
-待唯一正式 Worker 实际实施后原位填写；不预写成功。
+唯一 Worker 首次核验：root 自有 `/root` HOME、`/root/.codex` CODEX_HOME/认证与 gh wcyws；assigned clean detached `36f98b9aa033b7a9eafd6e0f9bcc5e775ddc67db`。原 thread `01a14350-fb59-7180-898f-5d0fc79ae327` live 为 `gpt-6.1-sol/high`，本 turn never/full。首次 status 已报，首次正常真实集成 checkpoint 为消息 1480；未另建分支/Issue/PR或辅助 agent。产品提交 `7edb3760`，固定材料提交 `0b3e56f6b8080d1130c423f0e34d319ad723a33d`；本节为 Worker 实施记录，产品验收/合并由 PM 独立完成。
+
+实际实现仅新增 `NodeTrafficQuota`，由 `NodeResources` 把同份已取得的 detail/error 传入，不重复详情 GET。Node 原累计、本地 A cycle 和逐行时间直接显示；三个 scope 可展开，保原数组/全部历史贡献和精确十进制 B。段失败不消费默认值，null、成功空集合、缺 Node counter 和读取失败分开。中心 A 使用原 getNodeQuota 独立加载/重读，三种 mode 保 wire 名，真实 0 非无限；404 保原安全错误/code/request_id/目标，SQL/network/invalid 不伪为未配置。中心当前设置与历史观察分列，不计算余额/百分比/当前允许或执行。两条读侧沿原 refreshKey 与局部 generation/cleanup，手动恢复各自独立；未改变原 system/Xray、管理/选择/代理 Task、30 秒或后端/DTO/采集行为。
+
+本人直接实读固定 Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 `nodes.service.ts#getAllNodes` 和完整 `models/node.response.model.ts`：采用每 Node 中心对象与实际观察/设置并列；拒绝 `Number(bigint)`、缺失填零、hotcache/Redis/回连、onlineUsers 和商业倍率，不复制源码。六条指定 Function 的 CSV/MD 同名行为合同已逐字段核同文，直接边与真实 details/policy getter/投影/存储/production 注入已实读；机械核对在 Worker `catalog-check.json`。Reference 不改变 XUI A/B 与历史/当前执行含义。
+
+可复跑入口为 `tools/verification/dashboard-node-traffic.py`，仅只读 import 原 resource 入口的 HTTP/save 两个小函数，browser JS 由本入口写入本次 out。需 Python paramiko、Node playwright-core、Chrome；外部 input 明确 `alias/uncollected_alias/http_port/unreachable_host/unreachable_port/quota_bytes/node_usage_mode`，quota 可用精确十进制字符串。DB/out 必须新路径；key 可为调用者预先创建的 owner-only 持久文件，缺失时生成一次并原样重用。profile 只在程序内消费，不输出秘密。正常嵌入 SPA 的实际命令：
+
+```sh
+CGO_ENABLED=0 bash web/build-production.sh
+/work/xui/.local/dashboard-node-traffic/worker/venv/bin/python tools/verification/dashboard-node-traffic.py \
+  --input /work/xui/.local/dashboard-node-traffic/worker/input.json \
+  --out /work/xui/.local/dashboard-node-traffic/worker/run2 \
+  --db /work/xui/.local/dashboard-node-traffic/worker/run2/controller.db \
+  --key /work/xui/.local/dashboard-node-traffic/worker/run2/controller.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /work/xui/.local/dashboard-node-traffic/worker/browser/node_modules/playwright-core/index.mjs \
+  --chrome /usr/bin/google-chrome
+```
+
+以上为已执行参数；重跑须换新 out/DB/key，PM 使用自己独立输入与目录。Worker 输入 `Maple saved traffic 2063` / `Swift no observation or policy 2063`、19263、127.0.0.1:1、`9007199254741879` / `max_in_out`，与 PM 冻结输入分离。仅新中心 inventory 的身份关联和中心 A 为明确 fixture，凭据经正常 HTTP 创建；观察不 seed，原用户 VM/身份/旧 DB-key未改。`run2` 完整退出 0，实际证据：
+
+- `polling-saved-row.json` / `polling-saved-raw.json` / `stored-source-checks.json`：真实 VM → 原默认 polling → 新库原 BLOB；Node `ebb3a70325ed19a755a3c38939560ca9`，received_at `2026-10-16T06:13:43.234490798Z`，SHA256 `7e21617c104d8115658a7872b9b97e5b46a8d3d24a7b2ad9ee62e34b7772859b`。28 个原 traffic 标量逐项对照安全 DTO，含 Node、两 inbound、一 outbound、一 client 的原顺序/值/时间；实际 Node lifetime inbound `121373 B`、outbound `120710 B`、本地 A cycle `242083 B`，不以当前中心 max mode 追溯重算。
+- `browser-live-*`、`central-a-get.json`：正常 `/` 同页两 Node，原 system/Xray 和管理/手动控件保持。DOM 逐字段核四 scope、原 B/行时间/接收及读取时间、精确 quota；另一 Node 无观察/策略。已查看实际截图。页面 6 请求全 GET。
+- `detail-failure-http.json` / `browser-detail-failure-*`：仅新库 received_at 临时置为不可解析时间，真实 reader HTTP500；quota/另一 Node/管理控件保持，同页显式流量重读恢复。`quota-failure-http.json` / `browser-quota-failure-*`：仅本题库 policy table 临时改名，真实 SQL 读错 HTTP500/INTERNAL_ERROR，未冒未配置；traffic/system/另一 Node 管理保持，恢复原表后同页 GET 恢复。`zero-quota-http.json` / `browser-zero.*` 证明中心行实际改为 0 后原 GET/DOM 为 `0 B`，再恢复原大整数；全程不以 PATCH policy 同步 SSH造只读证明。两模式页面分别 7/10 请求全 GET，raw 未改，原时间/表/值均恢复。
+- `offline-get.json` / `reopened-get.json` / `browser-reopen-*` / `result.json`：仅新中心 Node metadata PATCH 到不可达目标，停中心后同 DB/key 新进程/新 browser。原 observation/received_at/BLOB 保持，read_at 从 `2026-10-16T06:13:45.07954936Z` 到 `2026-10-16T06:14:19.641454264Z`。亲等原实际 30 秒刷新，仍仅推进读时刻；12 页面请求全 GET，Task 表为 0，未采集 Node 仍无 observation/policy 行。四次 Controller 退出均 0、浏览器关闭、19263 可重新 bind，必要 DB/key/输入/原件只保 Worker run2 入口。
+
+真实后台行为单独保在 `controller-*.log`：原 polling 进行 SSH/健康与 traffic 持久化；新中心无 VM 历史 Client，首次 contribution commit 后资格同步报错，但完整观察独立 `saved=true`。不可达阶段原后台 SSH 连接失败。新 UI 路径只 GET，无 `getNodeTraffic`/采集/同步/Task，不冒称全进程零写/零 SSH。未重验 Bootstrap/Push/代理/全限额矩阵，history/全局 B/人数/当前执行仍为冻结范围外。
+
+验证日志只在 Worker `logs/`：`traffic-component-final.log`、`resources-component-3.log`、`typecheck.log`、`normal-build.log` 和 `production-run2.log` 均成功，`git diff --check` 通过。公共 UI 覆盖大整数/三 mode/真实零/null/空/段错、独立 loading/error/恢复、source 与 Node ABA/显式及定时刷新/卸载迟到；原全部卡、选择/Cancel/手动 Task 保持。初次资源测试需补已有 fixture 的 quota 方法及按详情 URL 找请求，未改变产品来适应测试。首轮 run1 全关键 UI/生产行为通过，但末尾无 SO_REUSEADDR 的端口检查遇 TCP TIME_WAIT，材料修正后完整 run2 通过；失败原件和日志原位保留。本片无已知未完成债，PM 仍须独立输入亲验、同 PR canonical/产品合并及 Worker 收口，本节不预报 accepted/merged。
 
 ## PM 独立验收与交付
 
