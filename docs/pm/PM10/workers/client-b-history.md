@@ -135,4 +135,8 @@ PM **已在派工前**预选独立 Kestrel/Osprey、Client `8b100000-0000-4000-8
 
 ## Worker 实现与运行材料
 
-待唯一正式 Worker 按约定分时单写填入实际接口、提交、命令、原件和证明限制；当前未宣称实现或验收完成。
+原F11正新增分支在原水位/Usage写后、同一个tx追加事件；原Result/时间采集/算法保持。`ContributionRepository.QueryClientContributionHistory`经同库`ClientTrafficHistoryReader`与`Services.ClientTrafficHistoryReader`接新GET，复用原HTTP范围parser。新表/索引仅2017前向，最高3010保持。
+
+当前Worker阶段证明原件在 `/work/xui/.local/client-b-history/worker/`：`go-store-retry.log`（真实后段history abort整tx回滚、原cause/零结果、真实F12缺policy后保已提交历史、重复/旧报/单方向0、manual/due顺序、同时间ID/固定上界/坏时间与SQL失败）；`go-migration.log`（旧全部schema/表行含BLOB保全、仅新2017、无回填及重开零迁移）；`go-reader-http.log`（独立cursor/范围绑定、安全精确投影/原cause、默认200/非法400/typed nil503）；`go-app-retry.log`（同库真实F11→新GET/composition、精确跨Node与原时间、500显式恢复/重建及迁移直接回归）。最初旧migration版本/数量断言失败留`go-store.log`/`go-app.log`，仅同步获准期待后通过。
+
+正常页面、参数化双Node材料及首次集成仍在本Worker推进；以上公共seam证据不冒实际SSH/浏览器或完整产品验收。固定Reference 25文件blob已自核，`reference-files.json`保原件；采用/拒绝边界按上文，未复制外部实现。

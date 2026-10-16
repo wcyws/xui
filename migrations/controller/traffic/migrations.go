@@ -25,8 +25,23 @@ const (
 	ClientContributionLedgerMigrationVersion = 2012
 	// ClientContributionLedgerMigrationName is the stable migration name paired
 	// with ClientContributionLedgerMigrationVersion.
-	ClientContributionLedgerMigrationName = "create_client_contribution_ledger"
+	ClientContributionLedgerMigrationName     = "create_client_contribution_ledger"
+	ClientContributionHistoryMigrationVersion = 2017
+	ClientContributionHistoryMigrationName    = "create_client_contribution_history"
 )
+
+// No identity foreign keys: F11 also accepts historical and unbound IDs.
+const CreateClientContributionHistorySQL = `
+CREATE TABLE client_contribution_history (
+    event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    node_id TEXT NOT NULL,
+    client_id TEXT NOT NULL,
+    uplink_delta INTEGER NOT NULL,
+    downlink_delta INTEGER NOT NULL,
+    source TEXT NOT NULL,
+    source_updated_at TEXT NOT NULL,
+    received_at TEXT NOT NULL
+)`
 
 // CreateNodeQuotaPoliciesSQL is intentionally a plain CREATE TABLE statement.
 // PM00's migration runner owns metadata and atomic execution; IF NOT EXISTS
@@ -134,6 +149,13 @@ func Definitions() []storecore.Migration {
 				}
 			}
 			return nil
+		}},
+		{Version: ClientContributionHistoryMigrationVersion, Name: ClientContributionHistoryMigrationName, Up: func(tx *sql.Tx) error {
+			if _, err := tx.Exec(CreateClientContributionHistorySQL); err != nil {
+				return err
+			}
+			_, err := tx.Exec(`CREATE INDEX client_contribution_history_range ON client_contribution_history(received_at,event_id)`)
+			return err
 		}},
 	}
 }
