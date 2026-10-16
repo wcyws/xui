@@ -1,0 +1,69 @@
+{
+  "resource_tag": "worker2079-maple-spruce",
+  "http_port": 19379,
+  "target_port": 46379,
+  "clients": [
+    {
+      "id": "worker2079-shared-identity",
+      "name": "Worker shared",
+      "email": "shared-worker2079@example.invalid",
+      "vless_uuid": "42bba502-d89a-454e-8491-9e73e6a39172",
+      "hy2_auth": "worker2079-df4a2801-e9ee-42c8-83d4-fde0d0a43c44",
+      "xray_user_stat_identity": "w2079-stat-shared-bfe5a856-56a6-4eae-a1c4-3467c1287208"
+    },
+    {
+      "id": "worker2079-maple-identity",
+      "name": "Worker maple",
+      "email": "maple-worker2079@example.invalid",
+      "vless_uuid": "779eb4a2-aa9c-41ce-bdf4-09d6d78fa43e",
+      "hy2_auth": "worker2079-51c3a843-eb5e-4bff-a40f-b15f136d220e",
+      "xray_user_stat_identity": "w2079-stat-maple-1d34ed2e-f5b5-4698-9994-26673cac090a"
+    },
+    {
+      "id": "worker2079-spruce-identity",
+      "name": "Worker spruce",
+      "email": "spruce-worker2079@example.invalid",
+      "vless_uuid": "7a972acc-4a2c-4198-bf91-865a64d21905",
+      "hy2_auth": "worker2079-7fc838ed-9ca3-4bb8-9e8d-c91797d1c71d",
+      "xray_user_stat_identity": "w2079-stat-spruce-a458e8c5-b21f-42f0-8d5f-c17553fe08f4"
+    }
+  ],
+  "nodes": [
+    {
+      "alias": "Worker Maple",
+      "api_port": 15379,
+      "vless_port": 35379,
+      "socks_ports": [
+        25379,
+        25380
+      ],
+      "inbound_id": "worker-maple-ingress",
+      "client_ids": [
+        "worker2079-shared-identity",
+        "worker2079-maple-identity"
+      ],
+      "markers": [
+        "worker2079-maple-shared-9490c468-cddb-4bcd-a905-76990c2fdcf8",
+        "worker2079-maple-only-10a036cd-6158-475b-9f0b-8331e0b72c28"
+      ]
+    },
+    {
+      "alias": "Worker Spruce",
+      "api_port": 15380,
+      "vless_port": 35380,
+      "socks_ports": [
+        25381,
+        25382
+      ],
+      "inbound_id": "worker-spruce-ingress",
+      "client_ids": [
+        "worker2079-shared-identity",
+        "worker2079-spruce-identity"
+      ],
+      "markers": [
+        "worker2079-spruce-shared-0b9f78ce-b4a5-41ce-876f-d4077060fdc2",
+        "worker2079-spruce-only-209e6c51-6c8f-4517-9415-3bb3be0653c7"
+      ]
+    }
+  ]
+}
