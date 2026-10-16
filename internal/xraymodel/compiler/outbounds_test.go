@@ -408,3 +408,77 @@ func minimalOutbound(protocol ir.ProtocolKind) outbound.OutboundIR {
 	}
 	return input
 }
+
+func TestCompileOrdinaryVLESSExactAccountAndSources(t *testing.T) {
+	id := "Upstream.Short.Account"
+	zero, max := uint32(0), ^uint32(0)
+	for _, kind := range []transport.Kind{transport.KindRaw, transport.KindXHTTP, transport.KindWS, transport.KindGRPC} {
+		for _, level := range []*uint32{nil, &zero, &max} {
+			input := minimalOutbound(ir.ProtocolVLESS)
+			input.ID, input.Tag = "ordinary", "ordinary"
+			input.VLESS.ID, input.VLESS.Level, input.VLESS.ServiceUUID = &id, level, ""
+			input.VLESS.Flow = ""
+			input.VLESS.Transport = transport.Config{Kind: kind}
+			switch kind {
+			case transport.KindRaw:
+				input.VLESS.Transport.Raw = &transport.RawSettings{}
+			case transport.KindXHTTP:
+				input.VLESS.Transport.XHTTP = &transport.XHTTPSettings{}
+			case transport.KindWS:
+				input.VLESS.Transport.WS = &transport.WSSettings{Path: "/ordinary"}
+			case transport.KindGRPC:
+				input.VLESS.Transport.GRPC = &transport.GRPCSettings{ServiceName: "ordinary"}
+			}
+			input.VLESS.Security = security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{ServerName: "ordinary.example.test", ALPN: []string{"h2"}}}
+			before, _ := json.Marshal(input)
+			got, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})
+			if err != nil {
+				t.Fatal(err)
+			}
+			settings := got[0]["settings"].(map[string]any)
+			want := map[string]any{"address": input.VLESS.Address, "port": input.VLESS.Port, "id": id, "encryption": "none"}
+			if level != nil {
+				want["level"] = *level
+			}
+			if !reflect.DeepEqual(settings, want) {
+				t.Fatalf("settings = %#v, want %#v", settings, want)
+			}
+			after, _ := json.Marshal(input)
+			if string(before) != string(after) {
+				t.Fatal("compiler mutated input")
+			}
+		}
+	}
+	for _, mode := range []string{"missing", "both", "empty", "whitespace", "internal level"} {
+		t.Run(mode, func(t *testing.T) {
+			input := minimalOutbound(ir.ProtocolVLESS)
+			input.ID, input.Tag = "ordinary", "ordinary"
+			switch mode {
+			case "missing":
+				input.VLESS.ServiceUUID = ""
+			case "both":
+				input.VLESS.ID = &id
+			case "empty":
+				empty := ""
+				input.VLESS.ID = &empty
+				input.VLESS.ServiceUUID = ""
+			case "whitespace":
+				bad := " upstream "
+				input.VLESS.ID = &bad
+				input.VLESS.ServiceUUID = ""
+			case "internal level":
+				input.VLESS.Level = &zero
+			}
+			first := minimalOutbound(ir.ProtocolFreedom)
+			first.ID, first.Tag = "first", "first"
+			got, err := compiler.CompileOutbounds([]outbound.OutboundIR{first, input})
+			var d *derr.DomainError
+			if got != nil || !errors.As(err, &d) || d.Code != compiler.CodeCompileOutbounds {
+				t.Fatalf("failure = %#v %v", got, err)
+			}
+			if strings.Contains(err.Error(), id) || strings.Contains(err.Error(), input.VLESS.Address) {
+				t.Fatal("diagnostic leaks credential/endpoint")
+			}
+		})
+	}
+}

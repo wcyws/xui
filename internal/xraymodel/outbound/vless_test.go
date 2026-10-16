@@ -298,3 +298,89 @@ func TestVLESSXHTTPCloneDetachesNewFieldsWithoutWideningBuilder(t *testing.T) {
 		t.Fatal("XHTTP widened production VLESS builder")
 	}
 }
+
+func TestBuildVLESSOrdinarySourcePresenceAndTLSIsolation(t *testing.T) {
+	id := "Case.Sensitive.Upstream"
+	zero, max := uint32(0), ^uint32(0)
+	for _, kind := range []transport.Kind{transport.KindRaw, transport.KindXHTTP, transport.KindWS, transport.KindGRPC} {
+		for _, level := range []*uint32{nil, &zero, &max} {
+			input := newVLESSOutbound()
+			input.VLESS.ID, input.VLESS.Level, input.VLESS.ServiceUUID = &id, level, ""
+			input.VLESS.Transport = transport.Config{Kind: kind}
+			input.VLESS.Security = security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{
+				ALPN: []string{"h2"}, CurvePreferences: []string{"X25519"},
+				Certificates: []security.TLSCertificate{{CertificateFile: "original.pem"}},
+			}}
+			before, _ := json.Marshal(input)
+			got, err := BuildVLESSOutboundIR(input)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(*got.VLESS, input.VLESS) {
+				t.Fatal("ordinary fields changed")
+			}
+			*got.VLESS.ID = "changed"
+			if got.VLESS.Level != nil {
+				*got.VLESS.Level = 7
+			}
+			got.VLESS.Security.TLS.ALPN[0] = "changed"
+			got.VLESS.Security.TLS.CurvePreferences[0] = "changed"
+			got.VLESS.Security.TLS.Certificates[0].CertificateFile = "changed"
+			after, _ := json.Marshal(input)
+			if string(before) != string(after) {
+				t.Fatal("builder aliases ordinary input")
+			}
+		}
+	}
+	for _, tc := range []struct {
+		name, id, service string
+		level             *uint32
+		path, code        string
+	}{
+		{"empty", "", "", nil, "vless.id", codeVLESSIDInvalid},
+		{"whitespace", " upstream ", "", nil, "vless.id", codeVLESSIDInvalid},
+		{"both", id, validVLESSServiceUUID, nil, "vless.id", codeVLESSSourceConflict},
+		{"empty both", "", validVLESSServiceUUID, nil, "vless.id", codeVLESSSourceConflict},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			input := newVLESSOutbound()
+			input.VLESS.ID = &tc.id
+			input.VLESS.ServiceUUID = tc.service
+			got, err := BuildVLESSOutboundIR(input)
+			assertVLESSBuildError(t, got, err, tc.path, tc.code)
+		})
+	}
+	input := newVLESSOutbound()
+	input.VLESS.Level = &zero
+	got, err := BuildVLESSOutboundIR(input)
+	assertVLESSBuildError(t, got, err, "vless.level", codeVLESSLevelInvalid)
+	input = newVLESSOutbound()
+	input.VLESS.ID = &id
+	input.VLESS.ServiceUUID = ""
+	input.VLESS.Transport.Kind = transport.KindWS
+	got, err = BuildVLESSOutboundIR(input)
+	assertVLESSBuildError(t, got, err, "transport.kind", CodeIncompatibleTransportSecurity)
+}
+
+func TestVLESSJSONPresenceAndUint32(t *testing.T) {
+	for _, text := range []string{`{}`, `{"id":null,"level":null}`, `{"id":"upstream","level":0}`, `{"id":"upstream","level":4294967295}`} {
+		var c VLESSConfig
+		if err := json.Unmarshal([]byte(text), &c); err != nil {
+			t.Fatal(err)
+		}
+		encoded, _ := json.Marshal(c)
+		if strings.Contains(text, `"upstream"`) {
+			if c.ID == nil || c.Level == nil || !strings.Contains(string(encoded), `"level":`) {
+				t.Fatal("explicit presence lost")
+			}
+		} else if c.ID != nil || c.Level != nil || strings.Contains(string(encoded), `"level":`) || strings.Contains(string(encoded), `"id":`) {
+			t.Fatal("null/absent must be unset")
+		}
+	}
+	for _, value := range []string{"-1", "4294967296", "1.5"} {
+		var c VLESSConfig
+		if json.Unmarshal([]byte(`{"level":`+value+`}`), &c) == nil {
+			t.Fatal("accepted non-uint32 level")
+		}
+	}
+}

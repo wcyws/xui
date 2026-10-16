@@ -111,6 +111,23 @@ func renderOutboundProtocol(input outbound.OutboundIR) (string, map[string]any, 
 		if input.VLESS == nil {
 			return "", nil, fmt.Errorf("vless settings are missing")
 		}
+		id := input.VLESS.ServiceUUID
+		if input.VLESS.ID != nil {
+			if input.VLESS.ServiceUUID != "" {
+				return "", nil, derr.New(CodeCompileOutbounds, "vless credential sources conflict").WithContext("outbound_id", input.ID, "path", "vless.id", "validation_code", "outbound.vless_source_conflict")
+			}
+			id = *input.VLESS.ID
+			if id == "" || strings.TrimSpace(id) != id {
+				return "", nil, derr.New(CodeCompileOutbounds, "vless upstream id is invalid").WithContext("outbound_id", input.ID, "path", "vless.id", "validation_code", "outbound.vless_id_invalid")
+			}
+		} else {
+			if id == "" {
+				return "", nil, derr.New(CodeCompileOutbounds, "vless credential is missing").WithContext("outbound_id", input.ID, "path", "vless.service_uuid", "validation_code", "outbound.vless_service_uuid_invalid")
+			}
+			if input.VLESS.Level != nil {
+				return "", nil, derr.New(CodeCompileOutbounds, "vless internal level is not supported").WithContext("outbound_id", input.ID, "path", "vless.level", "validation_code", "outbound.vless_level_invalid")
+			}
+		}
 		if input.VLESS.Encryption == "" {
 			return "", nil, fmt.Errorf("vless encryption is missing")
 		}
@@ -127,11 +144,14 @@ func renderOutboundProtocol(input outbound.OutboundIR) (string, map[string]any, 
 		settings := map[string]any{
 			"address":    input.VLESS.Address,
 			"port":       input.VLESS.Port,
-			"id":         input.VLESS.ServiceUUID,
+			"id":         id,
 			"encryption": encryption.Encryption,
 		}
 		if encryption.Flow != "" {
 			settings["flow"] = encryption.Flow
+		}
+		if input.VLESS.ID != nil && input.VLESS.Level != nil {
+			settings["level"] = *input.VLESS.Level
 		}
 		return "vless", settings, nil
 	case ir.ProtocolHysteria2:

@@ -24,18 +24,23 @@ const (
 	codeVLESSPortInvalid        = "outbound.vless_port_invalid"
 	codeVLESSServiceUUIDInvalid = "outbound.vless_service_uuid_invalid"
 	codeVLESSEncryptionInvalid  = "outbound.vless_encryption_invalid"
+	codeVLESSIDInvalid          = "outbound.vless_id_invalid"
+	codeVLESSSourceConflict     = "outbound.vless_source_conflict"
+	codeVLESSLevelInvalid       = "outbound.vless_level_invalid"
 )
 
 // ErrBuildVLESSOutboundIR matches errors returned by BuildVLESSOutboundIR.
 var ErrBuildVLESSOutboundIR = derr.New(CodeBuildVLESSOutbound, "vless outbound input is invalid")
 
-// VLESSConfig is the minimal typed PM05 surface for one VLESS relay outbound.
-// ServiceUUID is the system-internal RelayLink credential; user client
-// identity fields are intentionally absent.
+// VLESSConfig describes one explicitly configured upstream or internal relay.
+// ID is the ordinary upstream account; ServiceUUID is the internal RelayLink
+// credential. Neither is an ingress GlobalClient identity.
 type VLESSConfig struct {
 	Address     string                   `json:"address"`
 	Port        int                      `json:"port"`
 	ServiceUUID string                   `json:"service_uuid"`
+	ID          *string                  `json:"id,omitempty"`
+	Level       *uint32                  `json:"level,omitempty"`
 	Encryption  string                   `json:"encryption"`
 	Flow        string                   `json:"flow,omitempty"`
 	Transport   transport.Config         `json:"transport"`
@@ -44,7 +49,7 @@ type VLESSConfig struct {
 }
 
 // BuildVLESSOutboundIR validates the supplied combination first, then applies
-// the P0 VLESS + RAW + REALITY restriction and maps one typed relay endpoint
+// the internal relay restriction or ordinary upstream rules and maps one endpoint
 // without modifying or aliasing the input.
 func BuildVLESSOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 	report := ValidateOutboundCombination(Config{
@@ -65,21 +70,33 @@ func BuildVLESSOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 	if outbound.Protocol != ir.ProtocolVLESS {
 		return OutboundIR{}, buildVLESSError(outbound.ID, "outbound protocol is not vless", "protocol", "outbound.protocol_mismatch")
 	}
-	if outbound.VLESS.Transport.Kind != transport.KindRaw {
-		return OutboundIR{}, buildVLESSError(
-			outbound.ID,
-			"vless outbound requires raw transport in P0",
-			"vless.transport.kind",
-			codeVLESSTransportInvalid,
-		)
-	}
-	if outbound.VLESS.Security.Kind != security.KindReality {
-		return OutboundIR{}, buildVLESSError(
-			outbound.ID,
-			"vless outbound requires reality security in P0",
-			"vless.security.kind",
-			codeVLESSSecurityInvalid,
-		)
+	if outbound.VLESS.ID != nil {
+		if outbound.VLESS.ServiceUUID != "" {
+			return OutboundIR{}, buildVLESSError(outbound.ID, "vless credential sources conflict", "vless.id", codeVLESSSourceConflict)
+		}
+		if *outbound.VLESS.ID == "" || strings.TrimSpace(*outbound.VLESS.ID) != *outbound.VLESS.ID {
+			return OutboundIR{}, buildVLESSError(outbound.ID, "vless upstream id is invalid", "vless.id", codeVLESSIDInvalid)
+		}
+	} else {
+		if outbound.VLESS.Transport.Kind != transport.KindRaw {
+			return OutboundIR{}, buildVLESSError(
+				outbound.ID,
+				"vless outbound requires raw transport in P0",
+				"vless.transport.kind",
+				codeVLESSTransportInvalid,
+			)
+		}
+		if outbound.VLESS.Security.Kind != security.KindReality {
+			return OutboundIR{}, buildVLESSError(
+				outbound.ID,
+				"vless outbound requires reality security in P0",
+				"vless.security.kind",
+				codeVLESSSecurityInvalid,
+			)
+		}
+		if outbound.VLESS.Level != nil {
+			return OutboundIR{}, buildVLESSError(outbound.ID, "vless internal level is not supported", "vless.level", codeVLESSLevelInvalid)
+		}
 	}
 	if outbound.VLESS.Encryption == "" {
 		return OutboundIR{}, buildVLESSError(
@@ -105,7 +122,7 @@ func BuildVLESSOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 			codeVLESSPortInvalid,
 		)
 	}
-	if !isCanonicalVLESSServiceUUID(outbound.VLESS.ServiceUUID) {
+	if outbound.VLESS.ID == nil && !isCanonicalVLESSServiceUUID(outbound.VLESS.ServiceUUID) {
 		return OutboundIR{}, buildVLESSError(
 			outbound.ID,
 			"vless service UUID is invalid",
@@ -156,8 +173,16 @@ func buildVLESSError(outboundID, message, path, validationCode string) *derr.Dom
 }
 
 func cloneVLESSConfig(config VLESSConfig) VLESSConfig {
+	if config.ID != nil {
+		id := *config.ID
+		config.ID = &id
+	}
+	if config.Level != nil {
+		level := *config.Level
+		config.Level = &level
+	}
 	config.Transport = cloneVLESSTransport(config.Transport)
-	config.Security = cloneVLESSSecurity(config.Security)
+	config.Security = cloneCopySecurity(config.Security)
 	config.FinalMask = cloneVLESSFinalMask(config.FinalMask)
 	return config
 }
