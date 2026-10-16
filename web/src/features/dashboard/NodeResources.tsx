@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useApiClient, type SavedNodeDetail, type SavedSection } from '../../api';
 import type { ApiError } from '../../api/errors';
 import { ErrorBlock } from '../../components';
+import { NodeTrafficQuota } from './NodeTrafficQuota';
 
 function Field({ label, value, unavailable }: { label: string; value: ReactNode; unavailable?: string }) {
   return <div><dt>{label}</dt><dd>{unavailable || value === null || value === undefined ? `未取得（${unavailable ?? 'unavailable'}）` : value}</dd></div>;
@@ -74,5 +75,6 @@ export function NodeResources({ nodeId, refreshKey }: { nodeId: string; refreshK
         </dl></details>
       </Section>
     </>}
+    <NodeTrafficQuota nodeId={nodeId} refreshKey={refreshKey} detail={detail} detailError={shown?.error} onReread={() => reread(v => v + 1)} />
   </section>;
 }

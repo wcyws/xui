@@ -5,7 +5,7 @@ import { ProbeSelections } from '../components/ProbeSelections';
 import { NodeResources } from '../features/dashboard/NodeResources';
 /**
  * Dashboard summary, per-Node management/proxy checks, and recently saved
- * system/Xray resources, each consumed through its existing REST contract.
+ * system/Xray/traffic observations and central A settings through existing REST contracts.
  */
 
 import { ErrorBlock, PageHeader, Pill, Spinner } from '../components';
