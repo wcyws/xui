@@ -6,6 +6,8 @@
 
 持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
 
+按 [2026-10-16 用户原文](../archive/2026-10-16_USER_NEXT_CAPI_HANDOFF.md)，本任 root Supervisor 完成 #2075 本周期后仍自动创建唯一 root 继任；该继任完成下一自然周期及必要收口后，由用户手动跨用户交接 capi，届时不得自行再创建下一 Supervisor。当前产品及 PM/Worker 继续，不在本任切换账号；通用交付规则保持。
+
 已交能力及证明边界见下表，精确验收、Role/Git 与资源终态取各原任务。文档工作持续按 [DELIVERY](DELIVERY.md#文档与完成责任)完成，不能用已合并记录代替实际核对。
 
 ## 已有能力与证明边界

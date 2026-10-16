@@ -8,6 +8,8 @@
 
 一个正式 Worker 完成本结果的代码、生产接线与参数化可运行材料。PM 负责冻结合同、跨域 current/catalog、本人独立生产亲验、唯一产品 PR 合并、Worker 验收归档及必要资源收口；完整目标全部完成才 delivered，无获准未完成债。永久 owner 不变。已交 #2074 等不重做，不恢复或联系 accepted Reviewer/其它 Role，禁止辅助 agent。
 
+PM 文档追加授权：原链指令 `sup2075-user-next-cycle-manual-capi-20261016` 仅追加 `docs/archive/2026-10-16_USER_NEXT_CAPI_HANDOFF.md`、`docs/archive/README.md` 的原文入口及 `docs/core/STATUS.md` 当前协调段，随原 PR #2076 集成。完整原文见[唯一入口](../../../archive/2026-10-16_USER_NEXT_CAPI_HANDOFF.md)；不改本产品、Worker 或通用交付规则，不现在迁移账号。
+
 PM assigned `/work/xui/.worktrees/pm09-node-online-observation-2075`，唯一分支 `codex/pm09-node-online-observation-2075`。Worker assigned `/work/xui/.worktrees/worker-pm09-node-online-observation-2075`，从本合同冻结提交 detached 启动，返回提交供 PM 集成，不另建 Issue/分支/PR。本人 `WORKER-PM09-2075`，parent `PM09-2075`，共享消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。所有创建、通信、验收与归档只用 `/work/xui/tools/role-mailbox/role-mailbox`；按 [WORKFLOW 通信](../../../core/CODEX_ROLE_WORKFLOW.md#通信等待与续跑)首次核验后 status、首次真实集成 checkpoint、完整结果 delivered 后自然 final；checkpoint 非审批。
 
 PM 初始 `gpt-6.1-sol/max`：来源/范围已核，为有界跨域集成。Worker 初始 `gpt-6.1-sol/high`：产品/来源已冻结，普通实现和关键 seam 证明在同一结果内，先用 current 默认；必要升档只在原 thread 自然新 turn，沿 [DELIVERY](../../../core/DELIVERY.md#role-模型与-session-生命周期)。root 自有环境、never/full；实际启动 thread/非空 turn/config/持久列表证据保存原 Issue/消息箱与本题 local，不预写 materialized。
