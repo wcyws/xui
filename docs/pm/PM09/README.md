@@ -1,5 +1,13 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## 当前任务：Dashboard 最近在线 Client 身份观察 #2075
+
+Integrating `PM09-2075` 直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)、持续 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一合同](workers/node-online-observation.md)冻结新Compiler online能力、同Agent owner只读当前代/身份来源→独立snapshot段→原默认30秒poll/raw/latest→现Node详情GET→Dashboard同份GET。永久owner不变，无新endpoint/schema/账本/调度。
+
+本Role要求与提醒：显示每Node“最近采集在线 Client 身份”的原ClientID去重列表/数量及观察/接收/读取时间，不称自然人数、连接数或当前在线；只有实际启用/同代/映射已核且成功空才0。旧配置/缺段/失败独立unavailable；读取不恢复/采集/改window或blocked，不以RuntimeConfirmation/配额成功作为在线定义，不改旧全局流量gate，不自动Push或重写旧revision。完整授权/Reference/精确路径、派工前独立输入hash、真实VLESS/HY2关键路径和剩余owner均在唯一合同。
+
+PM root自有 `gpt-6.1-sol/max`、never/full、指定clean `a07c98ea`已核；唯一产品分支 `codex/pm09-node-online-observation-2075`。仅分配一个正式Worker，current默认 `gpt-6.1-sol/high`：产品/来源已冻结，按合同先证明最不确定Agent seam。Worker负责代码和参数化正常嵌入SPA/真实流量证明材料；PM负责审材料与本人不同预选新DB-key亲验、同PR current/catalog、合并及Worker验收归档/资源收口，全部完成才delivered。动态启动、checkpoint与生命周期取原Issue/消息箱和本题local；准备不代表实现或交付。已accepted成果不恢复，禁止辅助agent。
+
 ## 中央 Client B 正入账范围 consumer #2071
 
 [唯一合同](../PM10/workers/client-b-history.md)由 integrating PM10-2071 完整实现并独立亲验，永久 owner 保持。原 F11 在同一个 SQLite 事务保存真实正新增/水位/usage和原Node/Client/source/来源时间/中央接收时间；PM10新历史provider → 本域 C28-F03 ClientTrafficHistoryReader → C02-F01附属 bodyless/no-store `GET /api/v1/traffic/client-history` → 正常 Statistics 独立 B 面板。C28-F03 仅安全投影，不读当前Client/Node/Binding/readiness，不从Node raw/lifetime差分，不建立第二资格账本。
