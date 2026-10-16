@@ -11,7 +11,7 @@
 | POST | `/api/v1/security/reality/short-id` | C15-F06 附属 NewRealityShortIDHandler（无新 Function ID） | GenerateRealityShortID | PM06；integrating writer only，永久PM00/PM16 owner不变 |
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
-| GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md)，C29-F01 [Dashboard资源消费](../pm/PM16/workers/dashboard-node-resources.md)复用 |
+| GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，含可缺xray_online安全身份/时间段，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md)，C29-F01 [Dashboard资源](../pm/PM16/workers/dashboard-node-resources.md)及[最近在线身份 #2075](../pm/PM09/workers/node-online-observation.md)同份GET消费 |
 | GET | `/api/v1/nodes/{id}/traffic-history` | C02-F01附属PM09 handler | C28-F03 Node范围子入口→C01-F38 | PM09；[精确范围/DTO/错误顺序](#node-接收观察范围-get-2065)，正常Statistics真实续读 |
 | GET | `/api/v1/nodes/{id}/resource-history` | C02-F01附属PM09 handler，bodyless/no-store | resource=system 或 xray→C22-F06/F07→原C01-F38完整raw | PM09；[资源范围GET #2067](#系统xray接收观察范围-get-2067)，正常Statistics资源点图/精确详情/真续页 |
 | GET | `/api/v1/nodes/{id}/scope-history` | C02-F01附属PM09 handler，bodyless/no-store | scope=client/inbound/outbound→C28-F03范围reader→原C01-F38完整raw | PM09；[三类scope范围GET #2069](#三类scope接收观察范围-get-2069)，正常Statistics历史ID发现/选择与精确行/真续页 |
@@ -444,7 +444,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | Command | Handler/registry | Target | 输入/结果 |
 |---|---|---|---|
 | `agent.health` | N02-F07 | N01-F04 | 已知健康字段及组件unhealthy可一起成功返回 |
-| `snapshot` | N02-F08 | N10-F07 | 原五段及可缺独立 runtime_confirmation/node_a_cycle → data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
+| `snapshot` | N02-F08 | N10-F07 | 原五段及可缺独立扩展（含runtime_confirmation/node_a_cycle/xray_online）→ data.schema_version=snapshot.xui/v1 → 原 CommandResponse NDJSON；保累计贡献、实际配置、字段可用性，ok不代表ready |
 | `deploy.apply` | N02-F09 | N01-F03连续owner→N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12：`xnode traffic reset --json`，stdin精确node_id | N01-F03同owner→N05-F08 | 准确Node A cycle/epoch同事务；当前限制重施加；原失败data保留，[八字段收据](../pm/PM10/workers/node-a-traffic.md) |
@@ -570,6 +570,8 @@ HTTP 沿已有 common response：`ok`、`request_id`、成功 `data` 或失败 `
 Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`command`、`payload`；final response 为 `type:"response"`、`request_id`、`ok`、成功 `data` 或失败 `error {code,message,context}`。失败 handler 同时返回有效 JSON 时保原 `data`，因此 data/error 可并存且 ok=false；nil response 失败不造 data，有效 JSON null 也保留。成功/version/registry/panic/安全错误映射沿原行为，CLI 按 ok/error 判断整体结果。共享 `internal/contracts/command` wire 不增字段或第二协议，领域payload仍由各命令负责。生产agent.health完成明确inactive检查时成功data保core_healthy=false；取消、无法执行probe、Stats超时/协议错误保partial+cause且ok=false；当前unary实现不等于长任务流式日志已实现。
 
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
+
+[#2075](../pm/PM09/workers/node-online-observation.md)的可缺 `xray_online` 沿同一 `value/duration_ns/error`：成功value含 `node_id/source/revision_id/core_type/core_version/observed_at/client_ids`，source固定 `xray.stats.GetAllOnlineUsers`，当前Core/version为xray/26.7.28，ClientID原值排序去重且成功空为[]。只在原owner亲历安装来源、实际有效flag与同代已核且RPC成功时可消费；旧缺段/未启用/来源缺证/跨代/未知key/RPC失败独立不可用，畸形只隔离本段。安全原因限 `source_unavailable/not_enabled/unsupported/generation_changed/read_failed/identity_unknown/invalid` 的xray_online前缀，内部cause保留，不公开IP/boot/file/API/credential。原polling/同库raw/latest及历史raw自然保段，成功NodeID按完整保存/安全详情共用guard核实际目标；HTTP安全value失败为null、duration_ns为精确十进制string，CLI仍原int64。Dashboard原同份Node detail GET显示列表长度为身份数及原observed_at/received_at/read_at，不跨Node求和冒人数，不新增endpoint/调度/表或Statistics在线历史；读取不采集/恢复/改window或blocked，不以RuntimeConfirmation/配额成功作在线定义，新flag不加入原流量/Apply gate。
 
 可缺扩展 `runtime_confirmation` 独立使用 `value/duration_ns/error`；旧缺段 unavailable，扩展畸形或 provider 错误只使确认不可消费，不污染原五段。value 安全字段为 `node_id/revision_id/core_type/core_version/core_boot_id/observed_at/confirmed/reason/limits`，时间 UTC RFC3339Nano。limits 仅含 mode/quota/cycle、ClientID 资格/原因/到期及 scope(type/id)/allowed/reason 决定；不含内部 Plan、maps、tag/email、API、配置、二进制路径或认证。缺证使用 no_live_window/window_invalid/limits_unconfirmed，未证明 revision/Core/boot 留空且 limits=null；provider 错误以固定 runtime_confirmation 阶段码导出，内部 cause 保留。完整必填/空值和可消费规则见 [#1823 合同](../pm/PM09/workers/runtime-confirmation.md)。
 

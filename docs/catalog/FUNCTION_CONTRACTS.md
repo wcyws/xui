@@ -721,7 +721,7 @@
 | Output | error（保SQLite/tx cause） |
 | Caller / actor | C22-F04;C22-F02 |
 | Calls | — |
-| State / side effect | 原2007 node_snapshots/UpsertLatest合同保持；3007/create_node_observations新增NodeID PK/FK RESTRICT、received_at UTC RFC3339Nano、raw BLOB。UpsertObservation使用同DB原tx替换单行，旧收到时间不覆盖新记录，SQL失败保旧raw/time。完整观察和F11提交/F12同步分阶段，不推导ready/applied。新表纳入原DeleteUnused同tx引用保护；不存history或建立第二账本。 #2056独立ManagementHealthWriter经可信AgentHealth调用原UpsertLatest；未知删除该Node旧readiness而非写offline，独立于traffic/raw失败。3009 node_proxy_probes按Node+Inbound持久显式选择/version/next_due/attempt/result，版本及attempt匹配阻断迟到覆盖；附属选择GET不执行网络。 |
+| State / side effect | 原2007 node_snapshots/UpsertLatest合同保持；3007/create_node_observations新增NodeID PK/FK RESTRICT、received_at UTC RFC3339Nano、raw BLOB。UpsertObservation使用同DB原tx替换单行，旧收到时间不覆盖新记录，SQL失败保旧raw/time。完整观察和F11提交/F12同步分阶段，不推导ready/applied。新表纳入原DeleteUnused同tx引用保护；不存history或建立第二账本。 #2056独立ManagementHealthWriter经可信AgentHealth调用原UpsertLatest；未知删除该Node旧readiness而非写offline，独立于traffic/raw失败。3009 node_proxy_probes按Node+Inbound持久显式选择/version/next_due/attempt/result，版本及attempt匹配阻断迟到覆盖；附属选择GET不执行网络。 #2075独立online段自然随原完整raw保存/读取，由现Node详情/同份Dashboard安全consumer解码；原SQL/provider签名、readiness与最近接收时间排序保持，无新存储或writer。 |
 | Result / debug | 数据库cause原样包装；CONTROLLER_OBSERVATION_SAVE由PollNode记录。 |
 | Minimal verification | 真实采集原stdout与BLOB/原parser DeepEqual；新保存SQL ABORT保旧raw/time及原F11-F12事实；较旧收到时间不覆盖；迁移原数据/幂等；新来源DeleteUnused与FK。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
 | Worker task | C01-F35;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM09/workers/node-health-probe.md |
@@ -737,7 +737,7 @@
 | Output | 原readiness或*SavedNodeObservation；新记录缺失nil，真实查询/时间解析失败error |
 | Caller / actor | C03-F04;C28-F01 |
 | Calls | — |
-| State / side effect | 原GetLatest/90秒可信readiness provider保持；附属GetObservation只读同库node_observations的NodeID/ReceivedAt/原Raw。查询缺行与SQL/时间解析错不同，不写入/采集/入账/同步。HTTP安全视图由telemetry原parser投影，不对外原raw。 |
+| State / side effect | 原GetLatest/90秒可信readiness provider保持；附属GetObservation只读同库node_observations的NodeID/ReceivedAt/原Raw。查询缺行与SQL/时间解析错不同，不写入/采集/入账/同步。HTTP安全视图由telemetry原parser投影，不对外原raw。 #2075独立online段自然随原完整raw保存/读取，由现Node详情/同份Dashboard安全consumer解码；原SQL/provider签名、readiness与最近接收时间排序保持，无新存储或writer。 |
 | Result / debug | 不新增mutation；保原query/时间parse cause。 |
 | Minimal verification | 正常同DB-key重开读取原raw/time；GET全库零写、零SSH；真实查询/损坏raw失败保安全HTTP500。 |
 
@@ -1311,15 +1311,17 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | transport / 3 |
-| Responsibility | 返回同库Node及中心最近收到的完整历史观察安全视图。 |
-| Input | *http.Request（原PathValue id唯一目标，无body/query解码）与NodeDetailReader |
-| Output | common Result[{node,observation,read_at}]；Node七snake_case字段，observation可空；64位整数十进制string；Cache-Control:no-store observation另可缺node_a_cycle安全九字段，interval_seconds/duration_ns为十进制string。 |
+| Responsibility | 原bodyless/no-store GET返回同库Node和最近完整历史观察安全视图，供Nodes及Dashboard同份只读consumer。 |
+| Input | *http.Request（原PathValue id唯一目标，无body/query解码）与NodeDetailReader 原无body的同Node detail请求读取独立可缺online观察。 |
+| Output | common Result[{node,observation,read_at}]；Node七snake_case字段，observation可空；64位整数十进制string；Cache-Control:no-store observation另可缺node_a_cycle安全九字段，interval_seconds/duration_ns为十进制string。 observation另含可缺xray_online安全身份/原时间及有限安全原因；成功[]不等缺/失败。 |
 | Caller / actor | C02-F01;C29-F02;C29-F01 |
 | Calls | C03-F04;C02-F02;C02-F03 |
-| State / side effect | 当前bodyless GET一次C03-F04，不调用DecodeJSON、不SSH/保存/入账/同步/初始化Draft。缺Node404、未采集200/null、依赖503、真实读取或解析错500；safe common error/request_id与cause保持。原catalog C02-F02为规划调用，不代表此GET实际调用。 新段仅同库安全历史投影；可消费目标关联/段隔离保持，无新HTTP入口或读侧执行。 |
-| Result / debug | API_NODE_GET；不输出原raw、stderr、秘密或私有路径。 |
-| Minimal verification | 真实同库HTTP正常/未采集/缺失/SQL与损坏raw失败/手动恢复；同DB-key新Controller/browser GET全schema全行无变化且无SSH。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Worker task | C02-F10;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM10/workers/node-a-auto-cycle.md |
+| State / side effect | 当前bodyless GET一次C03-F04，不调用DecodeJSON、不SSH/保存/入账/同步/初始化Draft。缺Node404、未采集200/null、依赖503、真实读取或解析错500；safe common error/request_id与cause保持。原catalog C02-F02为规划调用，不代表此GET实际调用。 新段仅同库安全历史投影；可消费目标关联/段隔离保持，无新HTTP入口或读侧执行。 online只扩同份安全详情字段，不新建endpoint/reader/SSH/业务写；缺段/错误独立，目标关联/原完整raw校验和HTTP真实读取失败保持。身份数由成功原ClientID列表长度取得，不承诺人数/连接数/现在在线。 |
+| Result / debug | API_NODE_GET；不输出原raw、stderr、秘密或私有路径。 xray_online只公开有限安全原因，原safe common error/request_id保持。 |
+| Minimal verification | 本题可缺/坏段隔离、成功目标关联/安全ID和错误、原GetNodeDetail同份consumer、真实官方VLESS双流/HY2→CLI/raw/HTTP/Dashboard及同DB-key回看/读取失败恢复/PM预先不同输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | C02-F10;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/controller/httpapi/nodes/get.go;internal/controller/app/node_detail_integration_test.go |
+
 
 ## C02-F11 — `HandleUpdateNode(w,r)`
 
@@ -2426,16 +2428,16 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | service / 3 |
-| Responsibility | 聚合中心Node元数据与同库最近完整观察的安全视图，保来源、时间和独立段状态。 |
-| Input | ctx、exact nodeID、原Node.Get与只读已存观察投影函数 |
-| Output | SavedNodeDetail{Node, Observation *SavedObservationView, ReadAt UTC}，error 可缺NodeACycle安全独立段：fixed interval为精确十进制string、UTC/null/安全执行阶段。 |
+| Responsibility | 聚合同库Node元数据与最近完整观察安全视图，包含独立在线身份段，保来源/观察/接收/读取时间与可用性。 |
+| Input | ctx、exact nodeID、原Node.Get与只读已存观察投影函数 同份raw另有可缺xray_online，不增加DB/HTTP或身份目录依赖。 |
+| Output | SavedNodeDetail{Node, Observation *SavedObservationView, ReadAt UTC}，error 可缺NodeACycle安全独立段：fixed interval为精确十进制string、UTC/null/安全执行阶段。 可缺XrayOnline安全段仅含Node/source/revision/Core/version/observed_at与排序去重ClientID数组，失败value不可消费。 |
 | Caller / actor | C02-F10;C23-F05 |
 | Calls | C01-F07;C01-F36 |
-| State / side effect | 先原Node.Get，再C01-F36附属GetObservation经原parser/明确安全字段投影；无记录为nil，数据库/解析/目标关联错误保cause。system/xray/running_config/traffic/certificates与nullable runtime_confirmation保结构和原整数、逐行时间；error/unavailable仅安全标识，排除私有路径/bootID/原raw。历史确认不代表现在执行，GET不SSH/写入/调用F11-F12/初始化Draft。函数注入只解决现有包依赖，不复制provider。 #2016附属C23-F05只消费本原只读方法：复用原安全GetNodeDetail及完整持久parser/目标校验，取ReadAt/ReceivedAt/RuntimeConfirmation目标B；不复制provider、SSH或改Node读链。 #2048从同份持久raw投影node_a_cycle，成功NodeID核目标，坏段仅本段不可用；不泄内部cause/路径，只表已收到及那次历史commit/execution。关闭当前plan/next为空且最近进度标历史；observed/received/read时间分列，不据历史complete确认当前在线或限制。 |
-| Result / debug | 不新增业务mutation；ReadAt仅本次中心读取完成时间，ReceivedAt是中心收到时间。 |
-| Minimal verification | PM新DB/key正常embeddedSPA/HTTP/SQLite与同DB-key重开零写；精确大整数、未采集、段失败、原safe投影及HTTP500恢复。 #2016已由PM本人审fixed diff/实际provider并换独立literal、新DB/key亲跑正常Controller/HTTP/embeddedSPA；原Push/SSH/CLI/UDS/Agent/官方Core产生positive raw并由未改默认完整poller持久化，原stdout/BLOB hash相同。同key新process/browser保原观察/接收时间；真实SQLite读500无data、手动恢复及原编辑保持。全部16表schema/columns/rows/BLOB、GET零写零SSH/defaultpoll独立分类，以及相关Go/REST/component/TS/正常build均通过；原输入、来源/hash/实际命令与隔离限制取 docs/pm/PM10/workers/client-observation.md#pm-独立验收与产品收口。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Worker task | C03-F04;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM10/workers/node-a-auto-cycle.md |
-| Paths | internal/controller/nodes/get.go;internal/controller/telemetry/observation_view.go;internal/controller/telemetry/observation_view_test.go;internal/controller/app/node_detail_integration_test.go;internal/controller/telemetry/node_cycle_test.go |
+| State / side effect | 先原Node.Get，再C01-F36附属GetObservation经原parser/明确安全字段投影；无记录为nil，数据库/解析/目标关联错误保cause。system/xray/running_config/traffic/certificates与nullable runtime_confirmation保结构和原整数、逐行时间；error/unavailable仅安全标识，排除私有路径/bootID/原raw。历史确认不代表现在执行，GET不SSH/写入/调用F11-F12/初始化Draft。函数注入只解决现有包依赖，不复制provider。 #2016附属C23-F05只消费本原只读方法：复用原安全GetNodeDetail及完整持久parser/目标校验，取ReadAt/ReceivedAt/RuntimeConfirmation目标B；不复制provider、SSH或改Node读链。 #2048从同份持久raw投影node_a_cycle，成功NodeID核目标，坏段仅本段不可用；不泄内部cause/路径，只表已收到及那次历史commit/execution。关闭当前plan/next为空且最近进度标历史；observed/received/read时间分列，不据历史complete确认当前在线或限制。 xray_online沿同一原parser/共用target guard安全投影；旧缺段、未启用/未知key/跨代/RPC失败为独立不可用，可信成功空保[]。不公开IP/boot/file/API/认证，不把原ClientID集合按当前Binding裁剪；本次ReadAt不替代Node ObservedAt/中心ReceivedAt，不保证此刻在线。 |
+| Result / debug | 不新增业务mutation；ReadAt仅本次中心读取完成时间，ReceivedAt是中心收到时间。 在线有限安全原因只供历史可用性，不合成0/人数/连接数。 |
+| Minimal verification | 本题可缺/坏段隔离、成功目标关联/安全ID和错误、原GetNodeDetail同份consumer、真实官方VLESS双流/HY2→CLI/raw/HTTP/Dashboard及同DB-key回看/读取失败恢复/PM预先不同输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | C03-F04;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/controller/nodes/get.go;internal/controller/telemetry/observation_view.go;internal/controller/telemetry/observation_view_test.go;internal/controller/app/node_detail_integration_test.go;internal/controller/telemetry/node_cycle_test.go;internal/controller/telemetry/online_observation_test.go |
 
 ## C03-F05 — `ListNodes(filter)`
 
@@ -5500,17 +5502,17 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 契约版本校验与映射。 附属薄运输读验证目标 Node、处理 SSH/exit 并原 parser 一次，internal 保同条 raw/read_at；导出只投影必要安全事实。 Node A cycle safe九字段严格解码，畸形仅本段不可消费。 |
-| Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 附属 reader 在同 root 注入 Node.Get/共享 SSH Run，固定 xnode snapshot --json、nil stdin，各一次后交原 parser；parser 本身不 SSH。 |
-| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 #2048另有可空独立typed NodeACycle及该段错误，时间/null/int64保持。 #2056可空typed ManagementHealth保NodeID/源observed_at/AgentHealth和独立段错误。 |
+| Responsibility | 契约版本校验与映射。 附属薄运输读验证目标 Node、处理 SSH/exit 并原 parser 一次，internal 保同条 raw/read_at；导出只投影必要安全事实。 Node A cycle safe九字段严格解码，畸形仅本段不可消费。 在线扩展严格解码、失败只隔离本段；不从流量或当前中心Binding重建在线身份。 |
+| Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 附属 reader 在同 root 注入 Node.Get/共享 SSH Run，固定 xnode snapshot --json、nil stdin，各一次后交原 parser；parser 本身不 SSH。 原snapshot.xui/v1可缺独立xray_online扩展，必要五段/原完整response规则保持。 |
+| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 #2048另有可空独立typed NodeACycle及该段错误，时间/null/int64保持。 #2056可空typed ManagementHealth保NodeID/源observed_at/AgentHealth和独立段错误。 XrayOnline可缺typed段保node_id/source/revision_id/core_type/core_version/observed_at/client_ids和独立error。 |
 | Caller / actor | C03-F08;C22-F02;C19-F04;C23-F04;C24-F01 |
 | Calls | C01-F07;C05-F04 |
-| State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 附属 ReadNodeObservation 仅 Node.Get/SSH Run/同一原 parser，不 Poll/F11/F12/持久 snapshot/Task/同步；核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行没有 NodeID，不以其独立持久标识替代 runtime confirmation，不假造发出 request_id 关联；运输/缺段/失效为安全 unknown，完整匹配由 consumer 关联。原 parser 五段与隔离规则不改。 node_a_cycle旧缺段未知，畸形/null/未知值仅隔离本段；可消费成功NodeID在ReadNodeObservation运输入口核真实目标，错配保原error，不从center plan补历史或把complete当现在执行。原五段及confirmation校验保持。 management_health缺段不造值；DBHealthy/CoreHealthy布尔缺失或core_type非xray使本段management_health.invalid，其他段仍可消费；可信目标/时间由独立writer核，不由parser合成ready。 |
-| Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 新段畸形固定runtime_confirmation.invalid；provider安全错误保持；parser不判applied，关联仍由本次SSH/CLI caller提供。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Implementation paths | internal/controller/telemetry ; internal/controller/telemetry/read_node_observation.go; internal/controller/telemetry/read_node_observation_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md;docs/pm/PM10/workers/node-a-auto-cycle.md |
-| Paths | internal/controller/telemetry ; internal/controller/telemetry/read_node_observation.go; internal/controller/telemetry/read_node_observation_test.go;internal/controller/telemetry/node_cycle_test.go |
+| State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 附属 ReadNodeObservation 仅 Node.Get/SSH Run/同一原 parser，不 Poll/F11/F12/持久 snapshot/Task/同步；核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行没有 NodeID，不以其独立持久标识替代 runtime confirmation，不假造发出 request_id 关联；运输/缺段/失效为安全 unknown，完整匹配由 consumer 关联。原 parser 五段与隔离规则不改。 node_a_cycle旧缺段未知，畸形/null/未知值仅隔离本段；可消费成功NodeID在ReadNodeObservation运输入口核真实目标，错配保原error，不从center plan补历史或把complete当现在执行。原五段及confirmation校验保持。 management_health缺段不造值；DBHealthy/CoreHealthy布尔缺失或core_type非xray使本段management_health.invalid，其他段仍可消费；可信目标/时间由独立writer核，不由parser合成ready。 xray_online缺段不可用，畸形/未知来源/无效ID集合仅该段xray_online.invalid，不放宽必要五段与原完整raw校验。成功列表为原source映射的排序去重ClientID，[]只表当时可信成功空；目标关联由原poll/latest/history/安全详情共用observationTargetMatches核真实NodeID。旁路ReadNodeObservation的现static-export只消费RuntimeConfirmation，原独立transport guard不扩在线失败条件，不新增consumer。 |
+| Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 新段畸形固定runtime_confirmation.invalid；provider安全错误保持；parser不判applied，关联仍由本次SSH/CLI caller提供。 线上错误保有限安全原因，不把缺段/未启用/读取失败变0；内部raw保原字节，无IP或任意cause公开。 |
+| Minimal verification | 本题可缺/坏段隔离、成功目标关联/安全ID和错误、原GetNodeDetail同份consumer、真实官方VLESS双流/HY2→CLI/raw/HTTP/Dashboard及同DB-key回看/读取失败恢复/PM预先不同输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 原运行确认/导出/周期的独有证明仍在各原task，本题不重跑旧矩阵。 |
+| Implementation paths | internal/controller/telemetry ; internal/controller/telemetry/read_node_observation.go; internal/controller/telemetry/read_node_observation_test.go;internal/controller/telemetry/node_cycle_test.go;internal/controller/telemetry/online_observation_test.go;internal/controller/telemetry/parse_node_snapshot.go;internal/controller/telemetry/saved_observation.go;internal/controller/telemetry/observation_view.go |
+| Worker task | docs/pm/PM15/workers/static-links.md;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/controller/telemetry ; internal/controller/telemetry/read_node_observation.go; internal/controller/telemetry/read_node_observation_test.go;internal/controller/telemetry/node_cycle_test.go;internal/controller/telemetry/online_observation_test.go;internal/controller/telemetry/parse_node_snapshot.go;internal/controller/telemetry/saved_observation.go;internal/controller/telemetry/observation_view.go |
 
 ## C22-F04 — `StoreNodeSnapshot(snapshot)`
 
@@ -6380,7 +6382,7 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 当前提供全部配置Node的管理状态及逐入口选择/代理结果；Dashboard最近system/Xray及traffic四scope另复用既有C02-F10同份详情，中心当前A另经既有traffic-policy纯GET在Web显示。后两者见PM16 dashboard-node-traffic合同；不扩大本卡DTO，不宣称时间范围history、全局B/人数聚合或本函数原完整规划完成。 |
+| Responsibility | 当前提供全部配置Node的管理状态及逐入口选择/代理结果；Dashboard最近system/Xray、traffic四scope及#2075最近采集在线Client身份另复用C02-F10同份详情，中心当前A另走traffic-policy纯GET。资源/计量合同取PM16各原task，在线合同取docs/pm/PM09/workers/node-online-observation.md；本卡DTO不扩，不宣称范围history、全局B、跨Node在线去重/身份历史或自然人数/精确连接及本函数原完整规划完成。 |
 | Input | ctx，真实Node全集/持久Snapshot及ProbeRepository、只读Draft/Binding候选 |
 | Output | []NodeCard{node_id,alias,management,candidates,selections} |
 | Caller / actor | dashboard HTTP API;C29-F01 |
@@ -6401,7 +6403,7 @@
 | Output | Node页{node_id,from,to,read_at,items,next_cursor}保原样；scope页另含scope，每样本sample_id/received_at/source/state及nullable rows，行保原scope_id/uplink_total/downlink_total/cycle_usage/updated_at，整数为精确string。下游#2073复用同一中央B分页事件实现全体/Client/来源Node精确Web分组，未增加后端聚合API。 中央B页{from,to,history_migration_at,read_at,items,next_cursor}；items为原event_id/client_id/node_id/双delta/source/source_updated_at/received_at，ID和delta精确decimal string。 |
 | Caller / actor | C02-F01附属node traffic-history/scope-history及traffic/client-history HTTP handlers |
 | Calls | C01-F38;C23-F05;C01-F07 |
-| State / side effect | 请求范围/cursor合法后真实Node.Get，再同库QueryTraffic，注入telemetry原parser/完整observationTargetMatches/安全投影。整体解析或完整关联破坏整页500，成功非空traffic/confirmation/cycle错目标仍拒绝。Node入口原traffic_error/source_mismatch/node_missing/available及v1 cursor保持。三scope入口通过完整校验后traffic.error优先为traffic_error/source:null/rows:null；否则空traffic.NodeID或非persisted_node_counters为source_mismatch/null/null；合法来源但所选原数组nil/null/缺字段为scope_unavailable/合法source/rows:null，成功数组为available/合法source/原序rows（空为[]）。node:null不遮合法三数组；原scope_id/三整数十进制string/旧row时间保留，不消费失败默认值。UTC[from,to)、固定初始sample_id上界/严格received_at-ID keyset及真实后页；v3 cursor绑定scope/Node/范围/上界/位置，不与v1/v2或其它scope互用。read_at/received_at/updated_at独立，无raw/任意内部错误，无SSH/getNodeTraffic/Task/采集/写入/F11/F12/reset。system/Xray由C22-F06/F07独立consumer承接；附属ClientTrafficHistoryReader实际消费C23-F05正入账历史；独立kind=client-contribution-history/version1 cursor绑定正规化范围/初始event上界/最后接收时刻-ID，不与Node/resource/scope混用。不调用Node.Get/Client.Get/Binding/readiness，历史身份不裁剪。返回安全原ID/原source/两时间与精确双delta，read_at本页读完成；migration_at仅本库秒精度迁移记录，查询错零整体保cause。显式重读取得新上界；无写/SSH/采集/F11/F12/reset/Task，不能按接收时间推reset归属或当前执行。下游#2073只聚合同一已加载正新增，三视图未完小计/本次上界耗尽与原明细保持；无新provider/writer/API/调用边。人数/F07缺专属来源、calendar/reset轨迹与当前全局执行仍后继，不宣称完整Function。 |
+| State / side effect | 请求范围/cursor合法后真实Node.Get，再同库QueryTraffic，注入telemetry原parser/完整observationTargetMatches/安全投影。整体解析或完整关联破坏整页500，成功非空traffic/confirmation/cycle错目标仍拒绝。Node入口原traffic_error/source_mismatch/node_missing/available及v1 cursor保持。三scope入口通过完整校验后traffic.error优先为traffic_error/source:null/rows:null；否则空traffic.NodeID或非persisted_node_counters为source_mismatch/null/null；合法来源但所选原数组nil/null/缺字段为scope_unavailable/合法source/rows:null，成功数组为available/合法source/原序rows（空为[]）。node:null不遮合法三数组；原scope_id/三整数十进制string/旧row时间保留，不消费失败默认值。UTC[from,to)、固定初始sample_id上界/严格received_at-ID keyset及真实后页；v3 cursor绑定scope/Node/范围/上界/位置，不与v1/v2或其它scope互用。read_at/received_at/updated_at独立，无raw/任意内部错误，无SSH/getNodeTraffic/Task/采集/写入/F11/F12/reset。system/Xray由C22-F06/F07独立consumer承接；附属ClientTrafficHistoryReader实际消费C23-F05正入账历史；独立kind=client-contribution-history/version1 cursor绑定正规化范围/初始event上界/最后接收时刻-ID，不与Node/resource/scope混用。不调用Node.Get/Client.Get/Binding/readiness，历史身份不裁剪。返回安全原ID/原source/两时间与精确双delta，read_at本页读完成；migration_at仅本库秒精度迁移记录，查询错零整体保cause。显式重读取得新上界；无写/SSH/采集/F11/F12/reset/Task，不能按接收时间推reset归属或当前执行。下游#2073只聚合同一已加载正新增，三视图未完小计/本次上界耗尽与原明细保持；无新provider/writer/API/调用边。跨Node在线去重/身份历史、自然人数/精确连接及F07缺专属来源、calendar/reset轨迹与当前全局执行仍后继，不宣称完整Function。 #2075每Node最近在线身份只走原latest/detail/Dashboard，不扩本范围历史或跨Node身份聚合。 |
 | Result / debug | 安全范围/空范围、真实零/成功[]/scope不可用/缺行、traffic与来源错误和整体HTTP/SQL失败分列；无区间SUM/速率/当前资格判定。 中央B非法范围/cursor400、依赖503、真实SQL/parse500保cause/无partial；空[]不表示当前Client不存在或真实零流量。 |
 | Minimal verification | Node原证明见docs/pm/PM09/workers/node-traffic-history.md；三scope公共projection/reader/API/同库composition、v3绑定与固定上界真续页、正常Statistics历史ID发现/选择/缺行不补零、SQL失败恢复及同DB-key重开、PM预先不同输入本人亲验见docs/pm/PM09/workers/node-scope-history.md；不重跑旧writer/Core矩阵。 中央B正入账历史的同tx/范围/真实分页、正常Controller与独立Statistics、新DB-key预选输入和PM本人生产亲验材料见 docs/pm/PM10/workers/client-b-history.md；不从raw回填，未改Core/Apply/F12矩阵按原版本复用。 #2073在同一已加载原事件上提供全体/Client/来源Node三视图的精度、后页新组/未完小计/耗尽、失败恢复/新上界重读与原明细/来源隔离；最小参数化正常Controller/defaultpoll/认证SSH-CLI-Agent/嵌入SPA、PM派工前不同input-oracle/新DB-key本人亲验及同库新进程-browser材料取 docs/pm/PM16/workers/client-b-overview.md；不重做旧writer/Core/reset矩阵。 |
 | Worker task | docs/pm/PM09/workers/node-traffic-history.md;docs/pm/PM09/workers/node-resource-history.md;docs/pm/PM09/workers/node-scope-history.md;docs/pm/PM10/workers/client-b-history.md;docs/pm/PM16/workers/client-b-overview.md |
@@ -6445,16 +6447,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | Dashboard summary、全部Node管理健康/逐入口代理检查、最近system/Xray及traffic四scope、中心当前A设置；时间范围history、全局B/人数聚合和rich最近Task仍后继。 |
-| Input | API data |
-| Output | UI |
+| Responsibility | Dashboard summary、全部Node管理健康/逐入口代理检查、最近system/Xray、traffic四scope及在线Client身份、中心当前A设置；时间范围history、全局B、跨Node在线去重/在线历史与自然人数/精确连接和rich最近Task仍后继。 |
+| Input | 真实summary/cards及每Node既有getNodeDetail同份安全历史观察/独立当前A设置。 |
+| Output | Dashboard原Node卡/资源/traffic与独立最近采集在线ClientID去重列表/身份数、观察/接收/读取时间及真实可用性。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F58;C28-F02;C02-F14;C02-F10;C02-F01 |
-| State / side effect | 正常REST每30秒纯读summary/cards，模块独立错误；明确入口/现有用户/advertised-TLS选择、Save仅PUT/Cancel零写，手动一次POST后按Task真实终态读结果。换API/离开/选择变化隔离迟到；显示观测点/固定目标/时间及未选、stale、blocked、unsupported，不从管理ready推代理可用。每卡独立复用getNodeDetail/C02-F10安全持久system八段/Xray四段与同一30秒纯GET刷新；精确64位字符串、原单位/真实零/空集合、段error与字段unavailable保持。中心received_at与本次read_at分列，缺观察和读取失败分开，逐Node/source/刷新/删除/卸载隔离迟到；资源错误不遮原健康/选择/手动检查。历史近邻观察非原子统一时刻，不推当前ready、代理成功或应用/施限；资源读路径无新SSH/Task/写入。同份详情附属traffic四scope原顺序/ScopeID/方向lifetime/本地cycle/逐行updated_at可读，不按当前Binding过滤，不当中心B或人数；失败段、缺Node行、null与空不填0。中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读quota/mode，沿同一30秒/原手动重读且与详情独立loading/error/缺失可恢复；0非无限，lossless整数与B保持。历史cycle和当前设置可能非同口径/时点，不计算余额/百分比/当前允许或执行；禁调用会SSH的getNodeTraffic，无新timer/采集/同步/写入，原健康资源/输入/Task关联保持。时间范围history/图表、全局B/人数聚合和rich最近Task仍后继。 |
-| Result / debug | 加载错误按模块显示 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2061公共UI覆盖原值/单位/精度/零/未知错误和迟到隔离，正常Controller嵌入SPA经真实原polling/新DB-key展示两Node与同key重开，GET无新增动作；材料与PM独立输入亲验见 docs/pm/PM16/workers/dashboard-node-resources.md。 #2063四scope/当前A公共行为与正常embeddedSPA、真实VM默认polling→同库BLOB→原GET、独立读错恢复/同key重开及实际30秒GET的材料和PM独立输入亲验见 docs/pm/PM16/workers/dashboard-node-traffic.md。 |
-| Worker task | C29-F01;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM16/workers/dashboard-node-resources.md;docs/pm/PM16/workers/dashboard-node-traffic.md |
-| Paths | web/src/pages/DashboardPage.tsx;web/src/features/dashboard/NodeResources.tsx;web/src/pages/DashboardPage.test.tsx;web/tests/DashboardNodeResources.component.test.mjs;tools/verification/dashboard-node-resources.py;web/src/features/dashboard/NodeTrafficQuota.tsx;web/tests/DashboardNodeTrafficQuota.component.test.mjs;tools/verification/dashboard-node-traffic.py |
+| State / side effect | 正常REST每30秒纯读summary/cards，模块独立错误；明确入口/现有用户/advertised-TLS选择、Save仅PUT/Cancel零写，手动一次POST后按Task真实终态读结果。换API/离开/选择变化隔离迟到；显示观测点/固定目标/时间及未选、stale、blocked、unsupported，不从管理ready推代理可用。每卡独立复用getNodeDetail/C02-F10安全持久system八段/Xray四段与同一30秒纯GET刷新；精确64位字符串、原单位/真实零/空集合、段error与字段unavailable保持。中心received_at与本次read_at分列，缺观察和读取失败分开，逐Node/source/刷新/删除/卸载隔离迟到；资源错误不遮原健康/选择/手动检查。历史近邻观察非原子统一时刻，不推当前ready、代理成功或应用/施限；资源读路径无新SSH/Task/写入。同份详情附属traffic四scope原顺序/ScopeID/方向lifetime/本地cycle/逐行updated_at可读，不按当前Binding过滤，不当中心B或人数；失败段、缺Node行、null与空不填0。中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读quota/mode，沿同一30秒/原手动重读且与详情独立loading/error/缺失可恢复；0非无限，lossless整数与B保持。历史cycle和当前设置可能非同口径/时点，不计算余额/百分比/当前允许或执行；禁调用会SSH的getNodeTraffic，无新timer/采集/同步/写入，原健康资源/输入/Task关联保持。时间范围history/图表、全局B、跨Node在线去重/在线历史与自然人数/精确连接和rich最近Task仍后继。 同份getNodeDetail的xray_online显示“最近采集在线 Client 身份”、原ClientID去重列表及长度，Node observed_at/中心received_at/本次read_at分列。旧缺段、未启用/来源缺证/跨代/RPC或映射失败独立unavailable，可信成功空才0/[]；不称自然人数、设备/IP/连接数、代理成功或此刻在线，不跨Node求和。复用原30秒refreshKey/局部显式重读及source/Node含ABA/刷新/unmount迟到隔离，无新GET/timer/poller/SSH/Task/写入或freshness状态机；其它观察/健康/计量保持。 |
+| Result / debug | 加载错误按原模块/Node显示；缺/失败在线段不填0，不公开IP、boot/file/API或认证。 |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2061公共UI覆盖原值/单位/精度/零/未知错误和迟到隔离，正常Controller嵌入SPA经真实原polling/新DB-key展示两Node与同key重开，GET无新增动作；材料与PM独立输入亲验见 docs/pm/PM16/workers/dashboard-node-resources.md。 #2063四scope/当前A公共行为与正常embeddedSPA、真实VM默认polling→同库BLOB→原GET、独立读错恢复/同key重开及实际30秒GET的材料和PM独立输入亲验见 docs/pm/PM16/workers/dashboard-node-traffic.md。 本题可缺/坏段隔离、成功目标关联/安全ID和错误、原GetNodeDetail同份consumer、真实官方VLESS双流/HY2→CLI/raw/HTTP/Dashboard及同DB-key回看/读取失败恢复/PM预先不同输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | C29-F01;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM16/workers/dashboard-node-resources.md;docs/pm/PM16/workers/dashboard-node-traffic.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | web/src/pages/DashboardPage.tsx;web/src/features/dashboard/NodeResources.tsx;web/src/pages/DashboardPage.test.tsx;web/tests/DashboardNodeResources.component.test.mjs;tools/verification/dashboard-node-resources.py;web/src/features/dashboard/NodeTrafficQuota.tsx;web/tests/DashboardNodeTrafficQuota.component.test.mjs;tools/verification/dashboard-node-traffic.py;web/src/api/types.ts;web/src/api/restApiClient.ts;web/src/api/node-detail.test.ts;tools/verification/node-online-observation.py;tools/verification/node-online-observation.browser.mjs;tools/verification/node-online-observation.example.json |
 
 ## C29-F02 — `NodesPage()`
 
@@ -6621,11 +6623,11 @@
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
 | Responsibility | 消费真实API的Node/system/Xray与client/inbound/outbound接收观察历史；三scope本地cycle非中心B，不新增入出站额度，不将累计当区间消费/速率，不另建账本或当前执行保证。 B面板独立消费原F11真实正新增，以同一已加载集合做全体/Client/来源Node三视图BigInt分组并保原单Client跨Node明细。来源Node贡献不冒Node A/接口/服务商或发生期，入账范围不冒当前cycle/执行或人数，不建第二账本/新API。 |
-| Input | 正常REST Node list、显式Node/UTC范围/limit，原traffic-history与独立current traffic-policy GET；资源面板独立system\|xray/from/to/limit和resource-history纯GET。 三scope面板独立client/inbound/outbound/from/to/limit、scope-history纯GET及实际已加载原scope_id选择。 独立B面板仅traffic/client-history纯GET与显式范围/limit，不依赖当前Node列表/选择；原Client/NodeID仅从已加载真实事件发现；同一集合供全体/Client/来源Node总览与本地单Client明细选择，不新增查询。 |
+| Input | 正常REST Node list、显式Node/UTC范围/limit，原traffic-history与独立current traffic-policy GET；资源面板独立system|xray/from/to/limit和resource-history纯GET。 三scope面板独立client/inbound/outbound/from/to/limit、scope-history纯GET及实际已加载原scope_id选择。 独立B面板仅traffic/client-history纯GET与显式范围/limit，不依赖当前Node列表/选择；原Client/NodeID仅从已加载真实事件发现；同一集合供全体/Client/来源Node总览与本地单Client明细选择，不新增查询。 |
 | Output | 正常/statistics的Node三计量/当前mode、system八段/Xray四段历史保持；client/inbound/outbound原ID发现/选择、精确行与实际时间离散点、真续页/重读/错误恢复，空/零/不可用/缺行分开。 独立中央B同一已加载事件的全体/按原client_id/按原node_id双向精确B总览，各组求和等于全体，ID字符串升序/无topN；保原历史单Client跨Node明细/来源时间表。三视图未完小计与本范围本次上界内全部已记录入账合计/分组分列，真续页/后页新组/失败恢复/重读清组及同DB-key回看；Node分组仅中央B来源贡献。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F08;C02-F01 |
-| State / side effect | 只维护UI/query状态，业务事实来自真实API。显式查询UTC[from,to)，limit默认200/1..500，继续加载沿真实cursor；本次固定快照上界，显式重读纳入新接收，首N不冒全部。离散点按真实时间定位，不补零/插值/平滑；表与tooltip保三原整数/row updated_at，不先Number回显。空范围/traffic_error/source_mismatch/node_missing/真实0及读失败分开，续页失败保已加载点且可显式重试。当前mode经C02-F01原traffic-policy纯GET独立读取，明确中心当前保存设置、历史当时mode未记录，不回算cycle/余额/百分比/当前ready或执行。Node/source含ABA/范围/limit/重读/续页/unmount迟到隔离，无新timer/采集/SSH/Task/写入；中央B已记录范围总览由本Function消费；人数/F07缺专属来源、calendar/reset轨迹与当前全局执行仍后继。 系统/Xray面板共享真实Node选择，独立resource/范围/limit显式查询；CPU/load/memory/swap/disk/uptime/逐接口RX-TX及RSS/自动restart可选离散点，按原received_at定位不插值补零，详情/tooltip保64位精确string与原单位。section失败不出默认值，null/unavailable与真实0/成功空分别呈现。resource/Node/source含ABA/范围/limit/重读/续页/unmount迟到隔离；续页失败保原点和cursor且明示未读完。CPU100ms/load原值、网卡累计非速率、NRestarts可清零/监听socket非连接数，近邻非原子/旧点不确认现在ready-applied-enforced。 三scope共享真实Node、独立scope/范围/limit及显式请求。原scope_id候选只从实际已加载available rows发现，后页新ID加入、历史解绑ID保留，明示已加载覆盖，不按当前Binding/Draft过滤或推用户名/Relay。选中ID仅在接收点有原行时画三值离散点；available无该ID明确缺行/不补零，成功[]与scope_unavailable:null、traffic_error/source_mismatch及HTTP/SQL错分开。表/tooltip保原scope_id/三整数string/B/row updated_at，read_at/received_at分列，实际时间定位不等距/连线/插值。v3 cursor按准确scope续页；失败保原点和cursor/未读完，显式重读纳新接收；scope/Node/source含ABA/范围/limit/重读/续页/unmount隔离迟到，不遮原Node/resource/mode。 ClientTrafficHistory始终独立挂载，Node列表pending/失败/空不挡B查询。每页全部Client事件发现原ID、后页加入/续页保选择；本地选择不请求身份目录/写历史或猜已删除。双delta/event_id精确string，BigInt全程求和/回显不经Number；同一事件各视图计一次，全体与按精确client_id/node_id分组分别求和一致，原ID字符串升序/无topN，后页新组加入；原Client选择仅滤明细不发请求。有cursor/续页pending或失败时三视图及原明细仅已加载小计/未读完，真实全部页耗尽才称本范围、本次记录上界内全部已记录中央B入账合计/分组。来源Node组仅这些B入账贡献，非Node A/接口/服务商或Node发生期；成功空只称无已记录正新增，不称实际零流量或人数。显示已加载全体事件数/首尾接收时间/完整范围/read_at与秒精度migration记录；启用前无逐笔，不补零点，不冒未上报已追平/当前cycle或执行。显式重读清旧页/三组取新上界，原事件不双计，续页失败保数据/cursor/未读完并可恢复，来源ABA/范围/limit/重读/续页/unmount隔离迟到；无新timer/cache/采集/SSH/Task。 |
+| State / side effect | 只维护UI/query状态，业务事实来自真实API。显式查询UTC[from,to)，limit默认200/1..500，继续加载沿真实cursor；本次固定快照上界，显式重读纳入新接收，首N不冒全部。离散点按真实时间定位，不补零/插值/平滑；表与tooltip保三原整数/row updated_at，不先Number回显。空范围/traffic_error/source_mismatch/node_missing/真实0及读失败分开，续页失败保已加载点且可显式重试。当前mode经C02-F01原traffic-policy纯GET独立读取，明确中心当前保存设置、历史当时mode未记录，不回算cycle/余额/百分比/当前ready或执行。Node/source含ABA/范围/limit/重读/续页/unmount迟到隔离，无新timer/采集/SSH/Task/写入；中央B已记录范围总览由本Function消费；跨Node在线去重/身份历史、自然人数/精确连接及F07缺专属来源、calendar/reset轨迹与当前全局执行仍后继。 系统/Xray面板共享真实Node选择，独立resource/范围/limit显式查询；CPU/load/memory/swap/disk/uptime/逐接口RX-TX及RSS/自动restart可选离散点，按原received_at定位不插值补零，详情/tooltip保64位精确string与原单位。section失败不出默认值，null/unavailable与真实0/成功空分别呈现。resource/Node/source含ABA/范围/limit/重读/续页/unmount迟到隔离；续页失败保原点和cursor且明示未读完。CPU100ms/load原值、网卡累计非速率、NRestarts可清零/监听socket非连接数，近邻非原子/旧点不确认现在ready-applied-enforced。 三scope共享真实Node、独立scope/范围/limit及显式请求。原scope_id候选只从实际已加载available rows发现，后页新ID加入、历史解绑ID保留，明示已加载覆盖，不按当前Binding/Draft过滤或推用户名/Relay。选中ID仅在接收点有原行时画三值离散点；available无该ID明确缺行/不补零，成功[]与scope_unavailable:null、traffic_error/source_mismatch及HTTP/SQL错分开。表/tooltip保原scope_id/三整数string/B/row updated_at，read_at/received_at分列，实际时间定位不等距/连线/插值。v3 cursor按准确scope续页；失败保原点和cursor/未读完，显式重读纳新接收；scope/Node/source含ABA/范围/limit/重读/续页/unmount隔离迟到，不遮原Node/resource/mode。 ClientTrafficHistory始终独立挂载，Node列表pending/失败/空不挡B查询。每页全部Client事件发现原ID、后页加入/续页保选择；本地选择不请求身份目录/写历史或猜已删除。双delta/event_id精确string，BigInt全程求和/回显不经Number；同一事件各视图计一次，全体与按精确client_id/node_id分组分别求和一致，原ID字符串升序/无topN，后页新组加入；原Client选择仅滤明细不发请求。有cursor/续页pending或失败时三视图及原明细仅已加载小计/未读完，真实全部页耗尽才称本范围、本次记录上界内全部已记录中央B入账合计/分组。来源Node组仅这些B入账贡献，非Node A/接口/服务商或Node发生期；成功空只称无已记录正新增，不称实际零流量或人数。显示已加载全体事件数/首尾接收时间/完整范围/read_at与秒精度migration记录；启用前无逐笔，不补零点，不冒未上报已追平/当前cycle或执行。显式重读清旧页/三组取新上界，原事件不双计，续页失败保数据/cursor/未读完并可恢复，来源ABA/范围/limit/重读/续页/unmount隔离迟到；无新timer/cache/采集/SSH/Task。 #2075每Node最近在线身份只走原latest/detail/Dashboard，不扩本范围历史或跨Node身份聚合。 |
 | Result / debug | 显示实际scope或资源/UTC范围、已加载/还有后页、原sample_id/received_at与read_at、精确值/单位及独立mode；安全ApiError code/request_id，不把失败冒空。 三scope已加载ID候选与选中ID缺行明确，无默认0。 B显示全体及原Client/来源Node精确双向B、原事件来源与两时间/历史ID；三视图未读完保已加载小计，耗尽限本范围本次记录上界，不冒实际全流量/人数或Node A。 |
 | Minimal verification | 原Node历史基本回归，新REST/组件的精确DTO、resource与Node/source ABA/范围/limit/重读/续页失败恢复/卸载迟到、TypeScript/正常build；真实polling→raw/DB/HTTP/正常Statistics及同DB-key重开/PM预先不同输入亲验见 docs/pm/PM09/workers/node-resource-history.md。原Node历史证明取 docs/pm/PM09/workers/node-traffic-history.md。 三scope REST/候选发现与选择/缺行/迟到、正常production polling原raw-DB-HTTP-DOM精确对应及PM不同输入/新DB-key本人亲验取docs/pm/PM09/workers/node-scope-history.md。 中央B正入账历史的同tx/范围/真实分页、正常Controller与独立Statistics、新DB-key预选输入和PM本人生产亲验材料见 docs/pm/PM10/workers/client-b-history.md；不从raw回填，未改Core/Apply/F12矩阵按原版本复用。 #2073在同一已加载原事件上提供全体/Client/来源Node三视图的精度、后页新组/未完小计/耗尽、失败恢复/新上界重读与原明细/来源隔离；最小参数化正常Controller/defaultpoll/认证SSH-CLI-Agent/嵌入SPA、PM派工前不同input-oracle/新DB-key本人亲验及同库新进程-browser材料取 docs/pm/PM16/workers/client-b-overview.md；不重做旧writer/Core/reset矩阵。 |
 | Worker task | docs/pm/PM09/workers/node-traffic-history.md;docs/pm/PM09/workers/node-resource-history.md;docs/pm/PM09/workers/node-scope-history.md;docs/pm/PM10/workers/client-b-history.md;docs/pm/PM16/workers/client-b-overview.md |
@@ -6840,18 +6842,18 @@
 |---|---|
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | orchestrator / 5 |
-| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 本次注册traffic.reset到现连续owner，不另开writer/scheduler。 #2048同owner首个/正常tick先fixed短事务再原采集施限；同owner只读Node A cycle collector，无第二scheduler/writer。 |
-| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增明确reset_policy的五字段traffic.policy.apply独立A请求（严格旧四字段仍读且保已收计划），与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 #2048复用caller-owned同DB的当前/最近fixed进度；无canonical配置、Bundle或其他计划来源。 |
-| Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 fixed到期commit/pending与那次complete/partial/unavailable分列；snapshot额外返回安全可缺NodeACycleObservation，不确认当前执行。 |
+| Responsibility | 装配同库snapshot、deploy.apply及唯一连续traffic owner，管理请求/周期与排空退出。 本题traffic.eligibility.apply与周期/deploy.apply共用现唯一连续owner；资格保存/评估/执行不另起mutation线程。 新增A请求进入现owner，与周期/Apply/F12串行；无另一个scheduler。 用同DB/startedAt/canonical Core API注册agent.health；不改变连续owner缺source unavailable。 新增只读确认与原Apply/tick/A/B共用同一串行owner；RunAgent把该provider注入原snapshot。 本次注册traffic.reset到现连续owner，不另开writer/scheduler。 #2048同owner首个/正常tick先fixed短事务再原采集施限；同owner只读Node A cycle collector，无第二scheduler/writer。 绑定XrayOnline到原snapshot，原owner串行只读请求取得GetAllOnlineUsers并按同代配对身份映射。 |
+| Input | 已由唯一 canonical 路径严格加载的 AgentConfig；进程 main 调用 N01-F02，RunAgent 消费该值。 同一Meta资格adapter、effective full reader/显式install resolver及资格请求。 新增明确reset_policy的五字段traffic.policy.apply独立A请求（严格旧四字段仍读且保已收计划），与原F12同一metadata adapter/effective reader；不新增canonical配置字段。 snapshot新增同owner只读确认请求，消费现effective reader、准确已提交counter与实际Core/source；不增canonical配置字段。 #2048复用caller-owned同DB的当前/最近fixed进度；无canonical配置、Bundle或其他计划来源。 附属XrayOnline只读请求使用同owner亲历实际安装的source/file/boot与canonical Core/API，不增加配置字段。 |
+| Output | error 资格请求返回真实保存/适用/当前执行/cause结果；原Apply/snapshot/日常结果保留。 独立A请求保目标/content ID/保存/适用/执行/安全部分报告及cause，只有本次有效F05 Complete才执行complete。 独立RuntimeConfirmation只返回安全当前值/unknown或安全分段错误，原Apply/资格/A/周期结果保持。 fixed到期commit/pending与那次complete/partial/unavailable分列；snapshot额外返回安全可缺NodeACycleObservation，不确认当前执行。 独立XrayOnline保Node/source/revision/Core/version/observed_at与去重ClientIDs，缺证/未启用/RPC失败只影响该段。 |
 | Caller / actor | systemd xnode-agent service |
-| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09;N02-F07;N01-F04;N02-F12 |
-| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；原非reset采集/施限不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup未接；本题traffic.reset接同owner。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 本次manual NodeA reset同owner：短事务清准确A cycle/记录epoch，保所有history/raw/B；随后当前限制reconcile(false)，blocked不解锁，失败保commit/cause。 #2048首个及正常tick在blocked/source/Collect之前调用N06-F11；latest到期准确A cycle与last逻辑边界/实际commit/next/pending同短WithStateTx，仅推进一次。随后本owner原Collect/F01/F05，失败保那次unavailable/partial，结果写失败保pending及cause；普通后续tick不覆盖历史。重复同步、同计划quota编辑/关闭恢复、同边界tick/重启及时间回退不重清新量；auto不改manual epoch、不解除blocked、不改变原有界恢复。NodeACycle只读队列同owner读取，不做due/Collect/F01/F05或恢复。 |
-| Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段，增加可缺runtime_confirmation安全独立段；ok仍非ready。deploy.apply真实整体/阶段/partial结果与ok=false/data保持。 新可缺node_a_cycle只表安全计划/历史进度与观察时间，旧五段/确认保持。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
+| Calls | N01-F02;N03-F01;N03-F02;N02-F01;N01-F03;N02-F02;N02-F03;N03-F04;N02-F08;N10-F07;N02-F09;N02-F07;N01-F04;N02-F12;N04-F06 |
+| State / side effect | RunAgent全生命周期唯一连续owner串行承载现deploy.apply与traffic周期；同库Meta/Running/Policy/Counter/Reports，实际loaded Core、canonical API和immutable完整source/maps严格配对。独立Apply先终止旧窗口且每请求Previous=nil；无持久或跨独立调用成功cache。仅本人亲历完整成功Apply/F05或原confirmed完整来源加当前限制经真实Restore/Install/F05重建，才能建立连续窗口并原样保留F05 Complete。旧row/PID/文件/用户集仅作一致性检查，不证明完整revision。source/API/maps失配或缺源/legacy/旧四字段时日常unavailable，snapshot/独立Apply保持。失效先撤收据，有严格有效输入时至多一次受控恢复；失败保原cause/partial，停止未知窗口自动mutation，不每tick无限重建。窗口内真实CollectTrafficOnce→当前完整策略/准确已提交Node CycleUsage/now评估F01→PrepareEffectiveConfig→F05，Controller离线仍执行A/最近B/本地expiry；原非reset采集/施限不重置lifetime/cycle/raw、不回退当前策略、不补默认policy。退出停止接收并排空owner/handlers后关闭同库DB。traffic与F12共用owner；health已有独立只读注册，cert/cleanup未接；本题traffic.reset接同owner。 本题接收资格保存后立即用当前source+effective full policy执行。不同F12按owner成功保存顺序取最近；Push只提供未收F12成员的B种子。独立Apply Previous=nil不变；partial最多一次恢复失败blocked，duplicate资格不解锁/重试恢复；取消排空后关闭同库DB。 新资格请求的生产注册/fixture验证独立在本任务，不重跑既有完整自治矩阵；blocked约束限当前owner，Agent新生命周期保现fresh来源规则。 A请求先同库成功保存A/mode再复用当前source配对与reconcile(false)→F01/F05/有界恢复；保存不清旧有效窗口，失配/partial沿原规则失效，blocked时仍可保存但不解锁。原Push安装resolver也投影独立A和B。退出排空接受的新A请求后再关DB；缺源与缺node counter保unavailable，不猜运行。 本题确认资格仅来自本人整体成功Apply的有效连续窗口；正常无错周期/A/B可以延续，重启、失效/错误后的恢复窗口不能补原Push。观察不改window/blocked、不采集/保存/Apply/F05/reconcile/Restore；读取当前effective A/B及准确已提交CycleUsage，以结束now纯F01完整配对已执行plan，核原source、actual binding/API/文件、真实handler/users和前后boot。A拒绝须业务handler全无且管理handler保留，no_members保handler；读错不作空。失配/限制未执行仍unknown；无持久或跨独立调用成功cache。 本次manual NodeA reset同owner：短事务清准确A cycle/记录epoch，保所有history/raw/B；随后当前限制reconcile(false)，blocked不解锁，失败保commit/cause。 #2048首个及正常tick在blocked/source/Collect之前调用N06-F11；latest到期准确A cycle与last逻辑边界/实际commit/next/pending同短WithStateTx，仅推进一次。随后本owner原Collect/F01/F05，失败保那次unavailable/partial，结果写失败保pending及cause；普通后续tick不覆盖历史。重复同步、同计划quota编辑/关闭恢复、同边界tick/重启及时间回退不重清新量；auto不改manual epoch、不解除blocked、不改变原有界恢复。NodeACycle只读队列同owner读取，不做due/Collect/F01/F05或恢复。 onlineGeneration仅在原写路径真实Install返回点保内存source/file/boot事实，不是缓存在线数；不依赖quotaComplete/allow、RuntimeConfirmation或confirmable。只读前后核loaded绑定、固定运行版本、有效文件、实际level online能力与同代，完整key精确映射同次身份，未知key整段unavailable。请求不Collect/reconcile/Apply/Restore、不改window/blocked；未启用只影响online，不加入原MatchRuntimeSource流量gate或重建旧合法配置。 |
+| Result / debug | snapshot保原command.xui/v1关联与snapshot.xui/v1五段，增加可缺runtime_confirmation安全独立段；ok仍非ready。deploy.apply真实整体/阶段/partial结果与ok=false/data保持。 新可缺node_a_cycle只表安全计划/历史进度与观察时间，旧五段/确认保持。 xray_online只输出有限安全原因：source_unavailable/not_enabled/unsupported/generation_changed/read_failed/identity_unknown；内部cause保留，无IP/boot/file/API/认证公开。 |
+| Minimal verification | 固定官方Core/SQLite/RunAgent/UDS证明未启用、成功空、外部换代与真实配额报告失败仍可独立读取；真实外部VM VLESS同源双流/跨入站与HY2、CLI→raw→HTTP→正常Dashboard、关流到0/失败恢复/同DB-key重开及PM独立新输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 原Apply/A-B/计量与fixed周期证明仍取各原任务，不重跑旧矩阵。 |
 
 当前生产任务：[Node A读取与显式周期重置 #1831](../pm/PM10/workers/node-a-traffic.md)。
-| Worker task | docs/pm/PM10/workers/node-a-traffic.md;docs/pm/PM10/workers/node-a-auto-cycle.md |
-| Paths | cmd/xnode-agent;internal/node/agent;cmd/xnode;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go;internal/node/agent/node_cycle.go |
+| Worker task | docs/pm/PM10/workers/node-a-traffic.md;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | cmd/xnode-agent;internal/node/agent;cmd/xnode;internal/node/agent/run.go;internal/node/agent/traffic_runtime.go;internal/node/agent/node_cycle.go;internal/node/agent/online_observation.go;internal/node/agent/online_observation_integration_test.go |
 
 ## N01-F02 — `LoadAgentConfig()`
 
@@ -7056,16 +7058,16 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | transport / 3 |
-| Responsibility | Build snapshot JSON. |
-| Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；request 版本/公共信封/分帧由 N02-F03/F04负责，data 版本由本 handler 提供。 |
-| Output | data.schema_version=snapshot.xui/v1及原system/xray/running_config/traffic/certificates五段不变；新增可缺runtime_confirmation，同为value/duration_ns/error。返回[]byte,error适配command.Handler。 #2048可缺独立node_a_cycle同value/duration_ns/error形态，value明确九字段node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at；UTC时间，未发生值null，关闭plan/next为null、最近进度为历史。 |
+| Responsibility | 将同一N10-F07观察编码为原snapshot.xui/v1 JSON，独立适配五源及可缺扩展。 |
+| Input | 非nil NodeSnapshotProvider（真实 N10-F07 service）；handler 接收 context.Context 与完整 CommandRequest JSON，snapshot 命令无业务参数；request 版本/公共信封/分帧由 N02-F03/F04负责，data 版本由本 handler 提供。 同一service可含XrayOnline collector；无新命令/参数。 |
+| Output | data.schema_version=snapshot.xui/v1及原system/xray/running_config/traffic/certificates五段不变；新增可缺runtime_confirmation，同为value/duration_ns/error。返回[]byte,error适配command.Handler。 #2048可缺独立node_a_cycle同value/duration_ns/error形态，value明确九字段node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at；UTC时间，未发生值null，关闭plan/next为null、最近进度为历史。 可缺xray_online沿相同value/duration_ns/error形态，成功值含Node/source/revision/Core/version/observed_at与排序去重ClientID列表。 |
 | Caller / actor | N02-F03;N01-F01;C07-F08 |
 | Calls | N10-F07 |
-| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；N01-F01 负责生产构造、registry 注册及 DB/provider 生命周期；多源及DB/文件观察非原子。 新段仅安全typed投影；unknown为正常观察，provider错误只回固定runtime_confirmation阶段码，内部cause保持，五段独立错误不被新段污染。 NodeACycle只投影safe typed九字段，读错固定node_a_cycle.read_failed阶段码/安全文案，完整cause只内部；不泄路径/SQL/Core配置/凭据，不污染其他段或确认。 |
-| Result / debug | CMD_SNAPSHOT；整体ok仅表示JSON输出成功，不表示ready/confirmed。新段不输出原配置/策略/Plan/maps/tag/email/API/binary/config路径或认证；原五段value/error及合法空保持。请求解码/编码错误仍为handler error。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Worker task | N02-F08;docs/pm/PM10/workers/node-a-auto-cycle.md |
-| Paths | internal/node/ipc; internal/contracts/command;internal/node/ipc/telemetry/snapshot_handler.go |
+| State / side effect | constructor 只绑定；每次调用一次 GetNodeSnapshot(ctx)，原传context；只做wire适配、不写状态、不缓存、不注册或拥有provider生命周期；N01-F01 负责生产构造、registry 注册及 DB/provider 生命周期；多源及DB/文件观察非原子。 新段仅安全typed投影；unknown为正常观察，provider错误只回固定runtime_confirmation阶段码，内部cause保持，五段独立错误不被新段污染。 NodeACycle只投影safe typed九字段，读错固定node_a_cycle.read_failed阶段码/安全文案，完整cause只内部；不泄路径/SQL/Core配置/凭据，不污染其他段或确认。 xray_online provider错误只编码固定有限安全原因，内部cause可追溯，失败value不可消费；不出IP/boot/file/API/认证。合法空[]仅由可信同代已启用RPC成功产生，ok只表JSON输出成功。 |
+| Result / debug | CMD_SNAPSHOT；整体ok仅表示JSON输出成功，不表示ready/confirmed。新段不输出原配置/策略/Plan/maps/tag/email/API/binary/config路径或认证；原五段value/error及合法空保持。请求解码/编码错误仍为handler error。 xray_online错误不污染其他段/整体成功JSON，旧Agent缺段不造0。 |
+| Minimal verification | 固定官方Core/SQLite/RunAgent/UDS证明未启用、成功空、外部换代与真实配额报告失败仍可独立读取；真实外部VM VLESS同源双流/跨入站与HY2、CLI→raw→HTTP→正常Dashboard、关流到0/失败恢复/同DB-key重开及PM独立新输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | N02-F08;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/node/ipc/telemetry/snapshot_handler.go;internal/node/ipc/telemetry/snapshot_handler_test.go |
 
 ## N02-F09 — `HandleDeployApply(req)`
 
@@ -7742,14 +7744,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
-| Responsibility | 调用 127.0.0.1 gRPC API。 |
-| Input | stats query |
-| Output | []RawStat |
-| Caller / actor | N05-F01;N01-F04 |
+| Responsibility | 通过caller显式endpoint调用官方Stats API；附属只读online RPC供同owner当前代身份观察。 |
+| Input | 原QueryStats(ctx,pattern,reset)保持；附属GetAllOnlineUsers(ctx)只接context与caller构造时显式endpoint，Agent使用canonical core.api_address。 |
+| Output | 原[]RawStat/error保持；附属GetAllOnlineUsers返回完整[]string统计key/error，成功空为非nil[]。 |
+| Caller / actor | N05-F01;N01-F04;N01-F01 |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 失败不清空本地计量 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | QueryStats原pattern/reset原样转发；GetAllOnlineUsers单次官方command client RPC，不reset、不读取配置/计量/持久状态，不重试或fallback。完整key由caller配对真实运行来源，不在adapter猜Client/Relay。失败无成功形态并保gRPC cause，Unimplemented非成功0；不加全局旧流量/Apply gate。 |
+| Result / debug | 保dial/query cause及内部endpoint/phase；online RPC失败不清本地计量，不公开IP或凭据。 |
+| Minimal verification | 固定官方Core/SQLite/RunAgent/UDS证明未启用、成功空、外部换代与真实配额报告失败仍可独立读取；真实外部VM VLESS同源双流/跨入站与HY2、CLI→raw→HTTP→正常Dashboard、关流到0/失败恢复/同DB-key重开及PM独立新输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | N04-F06;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/node/xray/stats.go;internal/node/xray/online_stats.go;internal/node/xray/online_stats_test.go;internal/node/agent/online_observation_integration_test.go |
 
 
 ## N04-F07 — `AddVLESSUser(inboundTag, user)`
@@ -8610,16 +8614,16 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 组合五个独立持久/本机观察与可缺同owner运行确认段。 另组合可缺同ownerNode A fixed周期历史观察段。 |
-| Input | context.Context 与五个已绑定现有 collector 的 NodeSnapshotCollectors 函数字段：System/Xray/RunningConfig/Traffic/Certificates；caller 提供全部非nil函数及同库真实 provider；另可绑定RuntimeConfirmation(ctx)只读collector，缺provider不生成确认。 #2048另可绑定NodeACycle(ctx)同owner只读collector；缺provider保段缺失，读取不做due/Collect/施限。 #2056可绑定同库原HealthService的ManagementHealth collector。 |
-| Output | metrics.NodeSnapshot 五段 SnapshotSection[T]{Value, Duration time.Duration, Err error}；Value 原样保留 SystemMetrics、XrayMetrics、*stateslots.RunningConfigState、PM10 TrafficContributionSnapshot、PM12 []cert.CertificateSnapshot；增加可空RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]，五段不变。 另有可空NodeACycle *SnapshotSection[trafficpolicy.NodeACycleObservation]，安全当前/最近plan、next/last逻辑边界/实际commit/那次execution/phase及独立observed_at。 可空ManagementHealth段{node_id,observed_at,health:AgentHealth}独立Value/Err/Duration。 |
+| Responsibility | 同步组合五个本机/持久观察及四个可缺独立扩展，保独立结果与时间。 |
+| Input | context与caller已绑定System/Xray/RunningConfig/Traffic/Certificates五源；另可绑定ManagementHealth/RuntimeConfirmation/NodeACycle/XrayOnline独立collector。 |
+| Output | 同一NodeSnapshot五段与可缺四扩展各自Value/Duration/Err；XrayOnline成功含node_id/source/revision_id/core_type/core_version/observed_at/client_ids，失败/缺源独立，不转换其它DTO/原cause。 |
 | Caller / actor | N10-F07 |
 | Calls | N10-F01;N10-F02;N10-F03;N10-F04;N10-F05;N01-F03 |
-| State / side effect | 同步原F01→F02→F03→F04→F05各一次，随后已绑定的RuntimeConfirmation(ctx)一次，各段独立计时/错误/原值保留。原五源是非原子近邻观察；只有新段内部由owner串行确认本次运行及限制，observed_at不推广为整份snapshot时间。无cache/retry/background，不推导ready，不按90秒丢弃旧累计/解绑行，不改三字段readiness。RunAgent原生产snapshot服务/IPC/CLI直接消费。 已绑定NodeACycle在原五段及确认之后调用一次，保自己的duration/error/observed时间；只读同owner，无到期/采集/清零/施限或恢复，不把历史complete用于当前确认。 独立health只读真实DB/Core/API，保源时间；IPC安全错误，缺/坏段未知。其他段失败不短路health，原五段和确认/cycle保持；不是整份snapshot统一时间或代理成功证明。 |
-| Result / debug | F03/F04/F05 原值与 exact error/cause 同时保留，失败不短路其他段或伪装空成功。F01/F02 外层 Err=nil，内部 Unavailable 原样保留，nil Err 不代表完整成功或ready。Duration 为各次调用耗时，不是数据freshness或操作时间。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
-| Worker task | N10-F06;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md |
-| Paths | internal/node/metrics;internal/node/metrics/node_snapshot_test.go |
+| State / side effect | 原F01→F02→F03→F04→F05各一次，随后调用已绑定扩展各一次，各自计时/保原值与cause。 XrayOnline经同owner只读当前代/实际启用/身份来源与RPC，成功[]和缺段/未启用/失败分开，不依赖confirmation/配额成功，不执行采集、due、施限或恢复。Duration非数据freshness，online observed_at不推广为原五源统一时刻；无cache/retry/background/ready或现在在线保证，原readiness/旧累计/解绑行不受影响。 |
+| Result / debug | 失败不短路独立观察；F01/F02外层nil error不代表内部完整成功。在线有限安全原因/cause独立于原五段/health/confirmation/cycle。 |
+| Minimal verification | 固定官方Core/SQLite/RunAgent/UDS证明未启用、成功空、外部换代与真实配额报告失败仍可独立读取；真实外部VM VLESS同源双流/跨入站与HY2、CLI→raw→HTTP→正常Dashboard、关流到0/失败恢复/同DB-key重开及PM独立新输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | N10-F06;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/node/metrics/node_snapshot.go;internal/node/metrics/online_observation.go;internal/node/agent/online_observation_integration_test.go |
 
 ## N10-F07 — `(*NodeSnapshotService).GetNodeSnapshot(ctx context.Context) NodeSnapshot`
 
@@ -8627,15 +8631,17 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 返回结构化NodeSnapshot，IPC负责编码，CLI负责stdout。 |
-| Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理；可绑定独立RuntimeConfirmation collector。 #2048另可绑定同ownerNodeACycle只读collector，constructor仍不读取。 #2056可绑定同库原HealthService的ManagementHealth collector。 |
-| Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型；另保可空RuntimeConfirmation段的Value/Duration/Err。 另保可空NodeACycle段原Value/Duration/Err，缺源未知。 可空ManagementHealth段{node_id,observed_at,health:AgentHealth}独立Value/Err/Duration。 |
+| Responsibility | 每次原样委托F06返回重新观察的结构化NodeSnapshot，IPC负责编码、CLI负责stdout。 |
+| Input | 每次仅context；constructor只绑定caller提供五源及可缺ManagementHealth/RuntimeConfirmation/NodeACycle/XrayOnline，不采样、不拥有provider生命周期。 |
+| Output | 同一NodeSnapshot五段与可缺四扩展各自Value/Duration/Err；XrayOnline成功含node_id/source/revision_id/core_type/core_version/observed_at/client_ids，失败/缺源独立，不转换其它DTO/原cause。 |
 | Caller / actor | N02-F08;N01-F01 |
 | Calls | N10-F06 |
-| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。N01-F01 已绑定生产五源与 snapshot IPC；SSH/polling、其他 Agent 命令及完整调度独立。 本题每次F06重新观察同owner确认，无缓存/重试/后台恢复；缺provider不生成肯定确认。 F06每次重新取得独立NodeACycle安全观察，原五段/confirmation生命周期保持，无读侧due或写入。 独立health只读真实DB/Core/API，保源时间；IPC安全错误，缺/坏段未知。其他段失败不短路health，原五段和确认/cycle保持；不是整份snapshot统一时间或代理成功证明。 |
-| Result / debug | F06五段 Value/Duration/Err 原样返回：F01/F02内部Unavailable保留且nil外层Err不代表ready；F03-F05原DTO和exact error/cause同时保留，失败不短路独立成功、不伪装空成功。仅结构化Go返回，无JSON/error codec或stdout，IPC编码另片。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
-| Worker task | N10-F07;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md |
+| State / side effect | GetNodeSnapshot原context一次交F06，constructor只绑定，重复调用重新观察；原五源与全部可缺段原样返回。 XrayOnline经同owner只读当前代/实际启用/身份来源与RPC，成功[]和缺段/未启用/失败分开，不依赖confirmation/配额成功，不执行采集、due、施限或恢复。Duration非数据freshness，online observed_at不推广为原五源统一时刻；无cache/retry/background/ready或现在在线保证，原readiness/旧累计/解绑行不受影响。 |
+| Result / debug | 失败不短路独立观察；F01/F02外层nil error不代表内部完整成功。在线有限安全原因/cause独立于原五段/health/confirmation/cycle。 |
+| Minimal verification | 固定官方Core/SQLite/RunAgent/UDS证明未启用、成功空、外部换代与真实配额报告失败仍可独立读取；真实外部VM VLESS同源双流/跨入站与HY2、CLI→raw→HTTP→正常Dashboard、关流到0/失败恢复/同DB-key重开及PM独立新输入亲验材料见 docs/pm/PM09/workers/node-online-observation.md。 |
+| Worker task | N10-F07;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM09/workers/node-online-observation.md |
+| Paths | internal/node/metrics/get_node_snapshot.go;internal/node/metrics/node_snapshot.go;internal/node/metrics/online_observation.go |
+
 
 ## N11-F01 — `AptUpdate()`
 

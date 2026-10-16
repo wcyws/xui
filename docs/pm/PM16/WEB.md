@@ -145,7 +145,7 @@ Client deletion confirms the currently loaded identity using ID/name/email and e
 
 ### Node saved details #2011
 
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。当前node_observations及node_traffic_history进入原DeleteUnused同tx十来源保护；#2009八来源的历史验收不重写。完整wire/安全字段及独立正常embeddedSPA亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。原rich getNode接口仍unavailable，不用旧mock或Xray配置DTO代替新详情。
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。当前node_observations及node_traffic_history进入原DeleteUnused同tx十来源保护；#2009八来源的历史验收不重写。完整wire/安全字段及独立正常embeddedSPA亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。原rich getNode接口仍unavailable，不用旧mock或Xray配置DTO代替新详情。[#2075](../PM09/workers/node-online-observation.md)在同份安全观察增加可缺xray_online：Node/source/revision/Core/version/observed_at与排序去重ClientID，缺/坏/失败独立不可用，可信成功空才[]。Dashboard原NodeResources同份GET显示“最近采集在线 Client 身份”列表及数量，保原observed/received/read三种时间和source/Node/刷新/unmount隔离；不新建endpoint/poller/timer，不将它作为人数、连接数或当前在线保证，不公开IP、boot/文件路径或认证。
 
 ## Statistics receive history #2065/#2067/#2069
 

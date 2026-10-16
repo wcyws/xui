@@ -7,7 +7,7 @@ RunAgent 将本人同 DB 绑定到原连续 traffic owner；首个及正常 tick
 
 ## 独立管理健康 snapshot 接缝 #2056
 
-RunAgent把同库原HealthService绑定为可缺 `management_health` collector，返回实际NodeID、UTC源时间及AgentHealth；IPC保独立安全error，缺失/坏段不伪成功，不从traffic或旧运行确认拼健康。Controller原30秒poller独立写readiness，管理健康不保证代理可用；原owner/退出/五段及确认保持。完整字段、错误隔离及消费者见[PM09合同](../PM09/workers/node-health-probe.md)。
+RunAgent把同库原HealthService绑定为可缺 `management_health` collector，返回实际NodeID、UTC源时间及AgentHealth；Controller原30秒poller独立写readiness，管理健康不保证代理可用，完整合同见[管理健康](../PM09/workers/node-health-probe.md)。[最近在线身份 #2075](../PM09/workers/node-online-observation.md)另绑定独立 `xray_online` collector，经原唯一owner只读队列核实际loaded Core、同代有效配置/能力和身份来源，再读canonical API的GetAllOnlineUsers；不依赖RuntimeConfirmation/配额Complete、不触发采集/恢复或改window/blocked。IPC保独立安全错误，缺/坏/未启用段unavailable；原owner写流程、旧流量gate、退出顺序和其它观察保持。
 
 ## Node A 显式周期重置 #1831
 

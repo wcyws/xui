@@ -74,3 +74,24 @@ PM派工前已独立选择 Juniper 输入、两稳定Client与真实凭据/marke
 VM `10.1.2.22` 本题独占控制权已由Supervisor交PM。本合同启动正式Worker后，VM唯一写入者为Worker；PM明确收到完整材料及VM控制权交回后才亲验。使用current授权/既有受限profile，不输出秘密；先核原服务/端口/挂载/文件，保原资源/字节，收尾列精确变动与旧状态。Docker本题无必要，不使用。共享根、refs/bundles/lock及旧 `.local` 永不回收，不打包完整项目。
 
 PM能力冻结与本人集成证据沿原report；重要事项按原消息ID处理，未阻塞继续。完整亲验、current/catalog同PR、合并、Worker验收归档及资源收口全部完成后本任自然结束，不追加其它P0。跨Node在线去重/在线历史仍PM09/PM16后继；自然人数缺独立身份规则，精确连接/每入口归属缺producer、C22-F07连接/traffic历史、Relay PM11、PM10 calendar/reset轨迹与当前全局执行保原owner。Zcode none，无已冻结且划算独立机械包，不制造sidecar。
+
+## 实现与 PM 独立生产验收
+
+Worker 固定代码/材料 `f4de80ff3dec026fd68ba4551a318afac3ce275b` 已由 PM 审查并集成至 `f992fbbd60402e4cadfcb5a3c00c340e0ce6e8ac`；29 个代码/材料文件逐字节一致，后续仅文档集成。实际只读入口 `trafficRuntime.CollectXrayOnline` 经原 owner 的 `onlineCalls` 到 `observeOnline`，附属 `StatsProvider.GetAllOnlineUsers`；`ParseNodeSnapshot`、`observationTargetMatches` 和 `NewSavedObservationViewReader` 承接完整保存/安全详情，NodeResources 消费原同份 GET。完整七字段、有限安全错误及原 snapshot/HTTP 形式见 [API 合同](../../../catalog/API_COMMANDS.md#公共-wire-字段)。
+
+参数化入口为 [driver](../../../../tools/verification/node-online-observation.py)、[正常浏览器检查](../../../../tools/verification/node-online-observation.browser.mjs)、[外部输入样例](../../../../tools/verification/node-online-observation.example.json)。确切构建/运行命令、环境准备与失败史在 `/work/xui/.local/node-online-observation/worker/delivery.md`。运行使用正常嵌入 SPA、原默认30秒中心 poll、官方 Core 26.7.28/5ca6f4b；supported `xnode init` 和已有官方 Core 是环境准备，不宣称重验 Bootstrap 下载。
+
+PM 本人使用派工前封存的不同 Juniper 输入、全新 DB 与预选 key 正常执行，退出0；真实 Node 创建回包为 `2cbeff13711b8925453e8c13420038e3`。C1=`pm2075-juniper-c1` 跨两入站的两条同源 VLESS 流，C2=`pm2075-juniper-c2` 为 HY2；每组非空观察时三条真实流均在生命周期内且有 heartbeat，目标共收到三阶段9个不同 marker。官方 C1 `statsonline` 为1，身份数取列表长度。以下均为2026-10-16 UTC，CLI/snapshot为邻近观察，表中时间属于实际保存的同份 raw/HTTP/DOM：
+
+| 业务阶段 | 身份列表 | Node observed_at | 中心 received_at |
+|---|---|---|---|
+| 三条流 | C1、C2 | 14:22:54.024617477 | 14:22:54.029740401 |
+| 关一条C1 | C1、C2 | 14:23:23.971473668 | 14:23:23.97721827 |
+| 关完C1 | C2 | 14:23:53.978253783 | 14:23:53.982052315 |
+| 全部关闭 | [] | 14:24:23.974062995 | 14:24:23.978730469 |
+
+旧 flag 的官方成功空在新 Controller/正常 Dashboard 为 `not_enabled`；显式新 Compile/Push 后空才0。真实 Core 不可用经默认 poll 保存 `generation_changed`，system/traffic 仍独立成功，恢复后显式 Push。仍有C1/C2活流时重启，官方新代在 owner 启动前先空；新代可信空于14:25:53保存，新真实流于14:26:23恢复两身份，14:26:53最终成功空。同 DB/key 新 Controller/browser 保原 raw/观察和接收时间，原30秒GET只推进 read_at；真实无效存储 received_at 触发原读取解析 HTTP500/正常失败界面，恢复原时间后同页显式重读成功。57条浏览器请求全为GET，静态读取窗口完整逻辑DB/schema逐项相同；原后台计量/poll另列，不把其写入归因于GET。
+
+PM 原件为 `/work/xui/.local/node-online-observation/pm/independent-run/`，各成功阶段 `*-official-online.json`、`*-snapshot.json`、`*-stored-raw.json`、`*-http.json`、`*-browser-detail.json`、`*-correspondence.json` 及DOM/截图保全；独立 oracle 比对、原时间/raw SHA、实际持流和完整DB检查见同级 `../independent-audit.json`。Worker原件为共享 `worker/run7/`，PM审计为 `pm/worker-material-audit.json`。PM 固定官方Core/SQLite/RunAgent/UDS公共owner目标与直接受影响RunAgent检查通过（13.412s），证明未知身份整段失败、外部换代拒绝、真实配额报告失败/blocked后仍可只读可信空且无服务/SQLite变化；相关compiler、parser/guard/安全投影、同库详情、REST/组件、TS与正常生产构建通过，日志在PM分区。不宣称全仓或旧Core/Quota矩阵通过。
+
+VM 原目录、两binary、两unit已恢复；停止后与还原启动前的8个关键文件hash完全一致，原服务active、其它既有PID/端口及挂载保持，本题远端/本地端口已释放。精确资源入口见 `pm/resource-closeout.json`；旧资源和共享证据保全，无Docker。合并、Worker验收归档与最终控制权交回取原Issue/消息箱，不能从本段亲验推定其生命周期已完成。

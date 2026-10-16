@@ -74,7 +74,7 @@
   - C01-F02
 - pm: PM01
   title: Node Platform Foundation
-  outcome: 建立 xnode/xnode-agent、安装布局、Agent 生命周期、UDS common、Node SQLite 核心与 Meta Repository。
+  outcome: "建立xnode/xnode-agent、安装布局、Agent生命周期、UDS common、Node SQLite核心与Meta；#2075在原owner绑定只读当前代/能力/身份观察及独立snapshot段，原写流程/配置来源/退出顺序保持。"
   wave: Wave 1
   function_count: 24
   function_points: 68
@@ -127,7 +127,7 @@
   - N01-F02
 - pm: PM02
   title: Node Inventory, Credentials & Repositories
-  outcome: "管理 Node、SSH 凭据、连接测试、节点探针入口及对应 Repository/REST adapters。 #2016复用原安全NodeDetail持久读侧给Clients目标B历史consumer，不改Node/凭据及DeleteUnused。"
+  outcome: "管理Node、SSH凭据、连接测试、节点探针及Repository/REST；#2016复用原安全NodeDetail给Clients目标B历史consumer；#2075同份持久详情安全投影可缺online身份，不改Node/凭据、DeleteUnused或GET纯读含义。"
   wave: Wave 2
   function_count: 41
   function_points: 113
@@ -351,7 +351,7 @@
   - C11-F03
 - pm: PM06
   title: Xray Stream, Security & Compiler
-  outcome: 实现 Transport、Security、Advanced Stream、最终 Compiler、JSON、Diff 和配置测试输入。
+  outcome: "实现Transport、Security、Advanced Stream、最终Compiler/JSON/Diff与配置测试输入；#2075新产物开level0 online，最终managed实际level三统计flag冲突报错；旧revision/Bundle不重写或自动Push。"
   wave: Wave 2
   function_count: 37
   function_points: 108
@@ -468,7 +468,7 @@
     - PM08 node deployment command contract
 - pm: PM08
   title: Node Core Runtime & Deployment Apply
-  outcome: 检查并应用唯一运行配置，保持策略/运行结果一致；旧slots路径仅为实现迁移位置。
+  outcome: "检查并应用唯一运行配置、保持策略与运行结果一致；旧slots路径仅为实现迁移位置。#2075 StatsProvider附属GetAllOnlineUsers只读完整key，原QueryStats/reset/Apply及全局流量source gate保持。"
   wave: Wave 2
   function_count: 29
   function_points: 97
@@ -535,7 +535,7 @@
     - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
-  outcome: "Node指标/事件/观察的采集持久化与安全读模型；#2065同库完整接收raw供Node计量、#2067系统/Xray与#2070已交三scope范围consumer，原值/实际时间/历史ID与固定上界续读保持。#2071 C28-F03独立消费PM10同tx正入账历史，非raw差分，不建第二账本。#2073 Web在同一分页事件上提供全体/Client/来源Node精确B总览，未完小计/本次上界耗尽边界保持，无新backend/writer/API；人数及F07缺专属连接/traffic来源仍后继。"
+  outcome: "Node指标/事件/观察采集持久化与安全读模型；原完整raw供Node计量、system/Xray和三scope接收历史，原值/时间/历史ID及固定上界续读保持。C28-F03独立消费PM10同tx中央B正入账历史，#2073 Web复用同一分页事件作精确总览，无新账本。#2075固定Core同代/实际启用/身份来源只读观察经原snapshot/defaultpoll/latest/安全GET到每Node Dashboard，可信成功空才0、失败独立不可用；跨Node在线去重/在线历史、自然人数/精确连接及F07缺连接/traffic来源仍后继。"
   wave: Wave 3
   function_count: 42
   function_points: 113
@@ -1015,7 +1015,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: "统一REST SPA与正常配置/身份/部署/运维页面。Statistics保Node/current mode、系统/Xray和三scope历史ID/精确值/真实时间点；#2071增独立于Node列表的中央B原ClientID发现/单Client跨Node正入账范围/精确小计与固定上界读完合计、真实续页/重读/同DB-key回看。无新timer/采集，历史不冒当前cycle/ready或执行，#2073同一事件集合的全体/原Client/来源Node双向BigInt总览保原明细，后页新组、未完小计/固定上界耗尽与重读隔离保持，非Node A/发生期；人数和当前全局执行仍后继。"
+  outcome: "统一REST SPA与正常配置/身份/部署/运维页面；Statistics保Node/current mode、system/Xray、三scope接收历史及独立中央B正入账历史/真实分页，#2073同一已加载事件的全体/原Client/来源Node双向BigInt总览保原明细/未完小计/固定上界耗尽与重读隔离，非Node A或发生期。#2075 Dashboard原同份Node detail GET展示最近采集在线ClientID去重列表/数量及观察/接收/读取时间，不新增timer/采集或冒当前在线；跨Node在线去重/身份历史、自然人数/精确连接和当前全局执行仍后继。"
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40

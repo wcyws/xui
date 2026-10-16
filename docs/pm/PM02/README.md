@@ -13,7 +13,7 @@
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
-DeleteUnused原同tx保护含node_observations及[#2065](../PM09/workers/node-traffic-history.md)新增node_traffic_history任意行（含损坏raw），总计十来源；原#2009八来源和#2011新增来源的历史证明保持，本片只补history来源/FK证明，不级联清历史。详情缺Node404、无观察200/null、真实读取/解析错误500，不隐去失败。
+DeleteUnused原同tx保护含node_observations及[#2065](../PM09/workers/node-traffic-history.md)新增node_traffic_history任意行（含损坏raw），总计十来源；原#2009八来源和#2011新增来源的历史证明保持，本片只补history来源/FK证明，不级联清历史。详情缺Node404、无观察200/null、真实读取/解析错误500，不隐去失败。[最近在线身份 #2075](../PM09/workers/node-online-observation.md)从同份raw另投影独立可缺 `xray_online`：原Node/revision/Core/version/观察时间及精确去重ClientID列表，数量由列表得出；可消费成功段核目标、畸形仅该段不可用，安全原因不出IP/boot/file/credential。原观察/接收/读取时间分列，旧缺段/未启用/失败不填0；GET不SSH或写入。
 
 [PM10 #2016](../PM10/workers/client-observation.md)已接通附属 Clients B 观察 consumer，直接复用本 C03-F04 `GetNodeDetail` 的原安全持久投影/目标校验，当前 Binding 节点含disabled，仅读取该 Client B 与原时间。原 Node GET、Node/凭据资源、DeleteUnused 和持久读侧不改；历史 B 相同/不同不确认当前同步/执行，真实读取失败不变空成功。PM独立新literal/DB-key的正常生产及真读失败恢复亲验已通过，原件与边界取该任务，永久 PM02 ownership 保持。
 
