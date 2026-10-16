@@ -244,6 +244,31 @@ def main():
         for sid,node,received,raw in sql('SELECT sample_id,node_id,received_at,raw FROM node_traffic_history ORDER BY sample_id'):
             (out/f'raw-{sid}.json').write_bytes(raw)
             observation=json.loads(raw)['data']['traffic'];assert observation['error'] is None and observation['value']['node_id']==node
+        # Raw reception and F11 booking receive times are independent.
+        # Match literal source rows, retaining both original receive times.
+        # Trace every expected literal delta to its actual complete raw
+        # reception, persisted event and exact HTTP projection.
+        source_proof=[]
+        db_events={str(r[0]):r for r in sql('SELECT event_id,node_id,client_id,uplink_delta,downlink_delta,source,source_updated_at,received_at FROM client_contribution_history')}
+        raw_rows=sql('SELECT sample_id,node_id,received_at,raw FROM node_traffic_history ORDER BY sample_id')
+        for e in expected:
+            literal=f['later_client'] if e['stage']=='later_client' else f['nodes'][e['node_index']][e['stage']]
+            event=next(i for i in updated['items'] if (i['node_id'],i['client_id'],i['source_updated_at'],i['uplink_delta'],i['downlink_delta'])==(node_ids[e['node_index']],e['client_id'],e['source_updated_at'],e['uplink_delta'],e['downlink_delta']))
+            persisted=db_events[event['event_id']]
+            assert list(persisted[1:6])==[event['node_id'],event['client_id'],int(event['uplink_delta']),int(event['downlink_delta']),event['source']]
+            assert persisted[6]==helpers.utc_nanoseconds_text(event['source_updated_at']) and persisted[7]==helpers.utc_nanoseconds_text(event['received_at'])
+            matching=[]
+            for sid,node,at,raw in raw_rows:
+                if node!=event['node_id']:continue
+                traffic=json.loads(raw)['data']['traffic']['value']
+                row=next((r for r in traffic['clients'] if r['scope_id']==event['client_id']),None)
+                if row is None or row['updated_at']!=literal['updated_at']:continue
+                assert traffic['source']==event['source']
+                assert (row['uplink_total'],row['downlink_total'])==(int(literal['uplink_total']),int(literal['downlink_total']))
+                matching.append({'sample_id':sid,'raw_received_at':at,'raw_sha256':hashlib.sha256(raw).hexdigest()})
+            assert matching,(e,event)
+            source_proof.append({'literal':e,'event':event,'raw':matching})
+        save(out/'source-chain-proof.json',source_proof)
         save(out/'background-accounting.json',{'raw_receptions':raw_counts(),'F11_history_events':event_count(),'F12':'Real missing-policy or missing-current-identity eligibility failures after successful F11; history remains.','pure_read_windows':'fault and fresh Controller/browser separately compare complete database and remote commands with normal polling configured.'})
         save(out/'result.json',{'events_initial_upper':5,'events_reread_upper':6,'two_nodes':node_ids,'no_central_history_seed':True,'real_default_polling_SSH_CLI_Agent':True,'exact_three_views_every_loaded_prefix':True,'old_upper_excludes_new_event':True,'true_SQL_failure_explicit_recovery':True,'historical_id_without_directory_preserved':True,'same_DB_key_new_controller_browser':True,'limitations':'Declared Node CounterRepo lifetime fixture, not user network measurement. Central reception range is not Node occurrence period/current cycle/catchup/enforcement. No old writer/reset/Core matrix rerun.'})
         print('COMPLETED '+str(out/'result.json'),flush=True)
