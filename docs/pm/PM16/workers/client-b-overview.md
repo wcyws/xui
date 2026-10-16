@@ -70,3 +70,19 @@ Worker 交参数化 Python/browser/example，明确 input/out/new DB/key/profile
 PM 检查本合同/spec、全 diff、真实 provider/consumer 和脚本输入/断言后，亲自用预选新输入/DB-key 正常生产跑上述最短路径，完成相关 current/catalog 原位整理与全文核对。唯一产品 PR 合并/Issue 关闭、Worker accepted/原生归档与必要资源收口分别取证，然后 PM delivered。自然 final/归档 pending 准确分列，不把 Ready/准备当交付。
 
 消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，入口 `/work/xui/tools/role-mailbox/role-mailbox`；Worker `WORKER-PM16-2073` → `PM16-2073` → `SUPERVISOR`。普通实现/环境自行解决，关键业务/路径冲突按原链 blocked/decision；普通 checkpoint 不挡工作。
+
+## 实际实现材料与 PM 独立验收
+
+Worker 固定 `8ffde9255cc8ec24315ed9ec409a84e3cae32578`，完整五路径 diff/manifest、真实命令/失败原件、Reference 与首跑证据在共享 `worker/delivery.md`。其产品 `f56ee97b`、材料 `2f45c8b6`、来源补块 `8ffde925` 分别集成为 PM `07661f34`、`9b21c5b8`、`58d26c34`；PM 自己维护授权 current/catalog。原 provider/API/DTO/StatisticsPage、writer/Core/Apply/reset 均未改，不新增调用边或身份删除。
+
+PM 完整审 spec、固定 Reference/真实 provider-consumer、产品 diff 和 Python/browser/helper 的输入/断言后，亲跑共享 `pm/independent-command.txt`。派工前 input/oracle/hash 原 bytes 不变，新 DB/key 与 Worker 独立；测试产品 head `9b21c5b8` 的正常 `bash web/build-production.sh` 产物 SHA256 `905916bf2b80d5edc228d7eae7b7288ea2071f5ed4d489e3df701031c6e27a3c`。正常完整运行时 head `f8ecac8f` 只多 current 文档；最后 `58d26c34` 仅补来源材料块，PM 对保留的六事件 raw/DB/HTTP 原件实际执行该块通过，未冒最终 full runner 重跑或重建未变产品。
+
+PM 正常原 default30s Controller→认证 SSH→CLI/隔离 Agent→F11 产生首上界五事件：全体上传 `9007199254758746`、下载 `9007199254761035` B。浏览器首 limit1 固定上界后，原 poll 新增第六事件；旧 cursor 仍恰五笔，显式重读清旧页/组/选择后恰六笔、无重复，上传 `9007199254758949`、下载 `9007199254761058` B。每 Client/每来源 Node 的精确值均与派工前 oracle、原 HTTP 和实际 SQLite 相符。PM 另独立复核 live/failure/reopen 的 11/7/6 个已加载 prefix、全部原明细列、12 份原 raw 的累计来源/旧行时间；大整数、单方向 0、后页新组/ID 升序及分组求和等于全体保持。第二历史 Client 无当前身份行、旧 getter404，历史仍显示，无删除或目录过滤。
+
+正常 embedded SPA 在 Node 未选择时直接显示三视图；Client 本地选择零新请求。真实 SQLite 读失败返回一次安全500/INTERNAL_ERROR/request_id且无data，原页/组/cursor/选择与未读完小计保留，恢复后显式重试成功。新 Controller 和新 browser 用同 DB/key 回读同一六事件/来源与接收时间/migration记录及三组值。两个有界读取窗口的完整 schema、全部22表/列/行/BLOB 与远端命令记录分别相等；正常 polling 仍配置，窗口未跨 tick，其它真实后台接收/F12缺政策或缺当前身份失败在原日志/raw独立分类，不当成纯读、当前资格或执行证明。截图已由 PM 实际查看。
+
+原件 `pm/independent-run-1/`、`independent-command.json`、`independent-verification.json`、`final-material-verification.json` 可独立回看。组件（含原精确 GET decoder/来源隔离）、Statistics 基本回归与正常 TypeScript/Vite/嵌入构建均 exit0，记录在 `local-verification.json`；wire未变不重跑旧Go/writer/Core/reset矩阵。PM 一次性来源块探针最初漏绑 `helpers.save`，在保存前 NameError 即停；补正确命名空间后同原件通过，失败与更正保存在 `final-material-probe-attempts.json`，无产品/VM改动。
+
+本题 Worker、PM 各四个 Controller 全部 exit0，两次各两 Agent/SSHD 已停，HTTP19483/19485 与 SSH20483–20486 释放；两精确 tmpfs 已卸载并保留 archive，仅移除各自空 mountpoint。旧 VM service/binary/config/MainPID 前后完全相同，准确事实取 `pm/final-resource-return.json`。新 DB/key、全部必要 raw/browser/输入/命令/运行 binary 原件留共享；Worker accepted/自然final/原生归档与干净树回收、唯一 PR merge/任务关闭分别取原 Issue/消息箱，不在产品文档预写未来终态。
+
+限制保持：声明的 Node CounterRepo fixture 不是实际用户网络字节；中央接收范围不冒 Node 发生期/Node A/接口或服务商账单、当前cycle、未上报追平或当前执行，ID组不冒人数。人数/专属连接、calendar/reset轨迹和当前全局执行仍后继，本题无获准未完成债。

@@ -2,7 +2,7 @@
 
 ## 正常 Statistics：中央 B 入账与 Node 接收历史
 
-本轮 integrating `PM16-2073` 直属稳定 `SUPERVISOR`，以 [#2073 唯一执行合同](workers/client-b-overview.md)接续已交 #2072：在同一份已加载中央 B 原事件上提供全体、按原 ClientID、按来源 NodeID 的精确双向总览，保原单 Client 明细与未读完小计/本次上界耗尽边界。Worker 单写产品/参数化运行材料，PM 单写获授权 current/catalog，派工前不同输入/oracle 与新 DB-key 已冻结；本人独立正常生产亲验、唯一 PR 合并及 Worker/必要资源收口后才交付。实际会话/config/启动回执取原 Issue/消息箱及共享 `/work/xui/.local/client-b-overview/pm/`；原能力及剩余边界见下文，本轮不重做 accepted/writer 矩阵、不管理独立文档链。
+Integrating `PM16-2073` 直属稳定 `SUPERVISOR`，[#2073 唯一合同与独立验收](workers/client-b-overview.md#实际实现材料与-pm-独立验收)接续已交 #2072，在同一份已加载中央 B 原事件上提供全体、按原 ClientID、按来源 NodeID 的精确双向总览，保原单 Client 明细与未读完小计/本次上界耗尽边界。PM 已审 Worker 产品/参数化材料，以派工前不同 Gannet/Harrier 输入/oracle、新 DB-key 本人亲跑正常 embedded SPA/default polling/认证 SSH-CLI-Agent：5→6 事件、每页三组合计、失败恢复/新上界重读、同库新 Controller/browser 及完整 22 表/远端命令保全通过；current/catalog 同唯一产品 PR。精确 merge/Worker accepted/原生归档、Git 与资源终态取原 Issue/消息箱，共享证据 `/work/xui/.local/client-b-overview/pm/` 保留；未重做 accepted/writer/Core/reset 矩阵，未管理独立文档链。
 
 正常 `/statistics` 保留 [#2065 Node计量合同](../PM09/workers/node-traffic-history.md)的三原累计/cycle离散点、精确整数B/row时间表和独立当前mode；[#2067资源合同](../PM09/workers/node-resource-history.md)增加共享真实Node选择、独立system/Xray/UTC范围/limit查询。新纯GET复用同库完整raw，先原parser/完整目标检查再安全投影；八段system/四段Xray按实际received_at定位离散点，指标可选、每点完整可读详情保精确64位string和原单位。CPU本次100ms、load1/5/15、逐网卡累计、可清零自动restart与监听socket原义保持，不造速率/活跃连接/人数。
 
