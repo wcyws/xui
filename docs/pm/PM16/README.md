@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前能力：Dashboard 跨 Node 最近已保存在线身份去重 #2079
+
+Integrating `PM16-2079` 直属稳定 `SUPERVISOR`，唯一 [#2079](https://github.com/wcyws/xui/issues/2079)，领域 [#5](https://github.com/wcyws/xui/issues/5)，原 [#1403 周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6220278837)。[唯一完整合同](workers/dashboard-online-overview.md)冻结全部现有 Node 卡同份 getNodeDetail 原 ClientID 并集、每个身份全部来源 Node/七字段/三时间与真实覆盖范围；原每卡观察、健康/代理/资源/计量和30秒/显式重读保持。不同 Node 来自不同时间最近保存观察，不冒共同瞬时在线、自然人数或连接数；缺/失败/加载中不填0，不把局部当完整，只有全部成功空才总数0。
+
+PM已完整核适用spec/实际provider与固定Reference，派工前不同输入/oracle及新DB-key/hash封存；只管理一个正式默认Sol/high Worker，先分配detached树，Worker单写代码/参数化正常生产材料，PM独占获授权current/catalog、独立审查并本人新输入亲验、同PR合并和Worker/必要资源收口。PM自有capi Sol/max、never/full与原生非空turn/持久列表/基线已核；精确启动及取版回执取合同/消息箱。VM按Worker→PM→Supervisor串行，旧资源/指定树/ref/bundle保持；不用辅助agent、不恢复accepted或管理独立文档链。checkpoint非审批，未阻塞继续；本轮手动切capi已完成，后续Supervisor正常自动周期，PM不创建Supervisor。旧#2075来源/#2077历史及其亲验按版本复用；自然人数/精确连接/专属来源、calendar/reset与当前执行仍原owner。
+
 ## 正常 Statistics：中央 B 入账与 Node 接收历史
 
 Integrating `PM16-2073` 直属稳定 `SUPERVISOR`，[#2073 唯一合同与独立验收](workers/client-b-overview.md#实际实现材料与-pm-独立验收)接续已交 #2072，在同一份已加载中央 B 原事件上提供全体、按原 ClientID、按来源 NodeID 的精确双向总览，保原单 Client 明细与未读完小计/本次上界耗尽边界。PM 已审 Worker 产品/参数化材料，以派工前不同 Gannet/Harrier 输入/oracle、新 DB-key 本人亲跑正常 embedded SPA/default polling/认证 SSH-CLI-Agent：5→6 事件、每页三组合计、失败恢复/新上界重读、同库新 Controller/browser 及完整 22 表/远端命令保全通过；current/catalog 同唯一产品 PR。精确 merge/Worker accepted/原生归档、Git 与资源终态取原 Issue/消息箱，共享证据 `/work/xui/.local/client-b-overview/pm/` 保留；未重做 accepted/writer/Core/reset 矩阵，未管理独立文档链。
