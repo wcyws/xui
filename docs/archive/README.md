@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-16 节点管理健康与逐入口真实代理检查](2026-10-16_USER_NODE_HEALTH_PROBE.md)：允许管理健康 ready，要求各入口实际代理异常可见、显式现有用户连接与低频检查；产品任务 #2056。
+
 - [2026-10-16 全 Role 文档修正](2026-10-16_USER_ROLE_DOC_CORRECTION.md)：针对需求理解偏移，先核具体缺陷、谨慎按规则修订；独立任务[#2054](https://github.com/wcyws/xui/issues/2054)。
 
 - [2026-10-15 Role自动继续、实际gating与归档待办](2026-10-15_USER_ROLE_CONTINUATION.md)：原目标未被实际gating时继续，职责交清后的换绑与归档分开；独立维护任务[#2052](https://github.com/wcyws/xui/issues/2052)。
