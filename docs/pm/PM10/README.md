@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前中央 Client B 入账历史 #2071
+
+Integrating `PM10-2071` 直属稳定 `SUPERVISOR`，按 [#2071](https://github.com/wcyws/xui/issues/2071) 一次授权交付正常 Statistics 独立 B 历史：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → 附属纯 GET → PM16 正常页面发现历史 Client ID、选择单 Client 跨 Node 精确字节与来源时间、真实续页/重读及同 DB/key 回看。完整行为、精确允许路径、固定 Reference、Worker 材料及 PM 派工前不同输入只取 [唯一执行合同](workers/client-b-history.md)。
+
+本 Role 直接读完整适用 spec/真实源码和固定 Reference；保原 F11 高水位/时间/事务、提交后 F12 和 manual/due。只记录启用后正新增，不从 raw/lifetime 回填，不按当前身份/Binding 裁历史，不冒 Node 发生期消费、当前 cycle 或执行。当前范围已冻结，产品尚待唯一 Worker 实现与 PM 独立亲验；永久 ownership 不变。PM root 自有 sol/max、never/full、原生 thread/非空 turn/持久列表及 assigned clean `3672e649` 已核，实际证据取 #2071/消息箱。只创建 `WORKER-PM10-2071`（sol/high、独立 detached 合同 head），无辅助 agent；PM 单写 current/catalog，负责本人正常生产亲验、唯一 PR 合并和 Worker/资源收口，整个结果才 delivered。checkpoint 不作审批；accepted/已交六项与独立文档 Supervisor 保持结束，完整聚合/reset轨迹/calendar/当前执行等保原 owner 后继。
+
 ## 当前 Client B 显式固定中央周期 #2050
 
 Integrating `PM10-2050` 已实现并由 PM 独立亲验正常 Clients 的显式 B fixed：用户明确首 UTC 时刻和正整数秒间隔，计划存同 DB；正常 Controller 独立检查当前真实 Client，最新到期边界只处理一次，两 cycle 列、进度与本次未确认结果同短事务。事务结束后复用原 F12/认证 SSH/CLI/UDS/Agent/官方 Core，再保存 exact Client/plan/boundary 的安全结果。正常页面和同 DB/key 新进程/browser 读回当前/最近计划、逻辑边界、实际提交、那次 F12 与未知收据，历史结果不冒充当前执行。完整行为与亲验见 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
