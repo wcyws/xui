@@ -2,7 +2,7 @@
 
 ## 唯一结果与责任
 
-合同 v1，源基线 `a07c98eaf6663f352b13680a4234849e33e75388`。Integrating `PM09-2075`，直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)，持续 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6215993197)。本轮完整授权为 `/work/xui/.local/supervisor-online-observation-20261016/assignment.md`；只读来源判断为同目录 `reviewer/findings.md`，不是实现或验收。所有 `.local` 和 Reference 入口以 `/work/xui` 为根。
+合同 v1.1（仅补原Agent snapshot既有测试的直接受影响键断言路径，行为/结果不变），源基线 `a07c98eaf6663f352b13680a4234849e33e75388`。Integrating `PM09-2075`，直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)，持续 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6215993197)。本轮完整授权为 `/work/xui/.local/supervisor-online-observation-20261016/assignment.md`；只读来源判断为同目录 `reviewer/findings.md`，不是实现或验收。所有 `.local` 和 Reference 入口以 `/work/xui` 为根。
 
 正常 Dashboard 每 Node 显示固定官方 Xray 最近一次采集、按同次实际运行来源精确映射的 GlobalClientID 去重列表及数量，保留 Node `observed_at`、中心 `received_at`、本次 `read_at`。名称为“最近采集在线 Client 身份”。这是 Core 跟踪的身份观察；不代表自然人数、设备/IP/连接数、业务成功或现在在线，不跨 Node 求和称人数。
 
@@ -43,7 +43,7 @@ Worker 仅写以下代码与最小测试，生产路径一个writer；PM 在自�
 
 - `internal/xraymodel/compiler/policy_stats.go`、`apply_raw_patch.go`，直接受影响既有 `policy_stats_test.go/apply_raw_patch_test.go/apply_raw_patch_integration_test.go`（实际存在者）。
 - 新 `internal/node/xray/online_stats.go`、`online_stats_test.go`。
-- 新 `internal/node/agent/online_observation.go`、`online_observation_test.go`，`traffic_runtime.go/run.go`，必要本题 `online_observation_integration_test.go`；原写流程算法不改。
+- 新 `internal/node/agent/online_observation.go`、`online_observation_test.go`，`traffic_runtime.go/run.go`，必要本题 `online_observation_integration_test.go`；另 `internal/node/agent/run_test.go` 仅更新既有 snapshot 键断言9→10及加入xray_online的三字段形态检查，保原来源/行为测试。原写流程算法不改。
 - 新 `internal/node/metrics/online_observation.go`、`online_observation_test.go`，`node_snapshot.go/node_snapshot_test.go`；`get_node_snapshot.go` 原透传优先复用，确需小接线限本段。
 - `internal/node/ipc/telemetry/snapshot_handler.go/snapshot_handler_test.go`。
 - `internal/controller/telemetry/parse_node_snapshot.go/observation_view.go/saved_observation.go`，本题 `online_observation_test.go`（可包含 parser/target/safe projection），直接受影响既有 parser/view测试。
