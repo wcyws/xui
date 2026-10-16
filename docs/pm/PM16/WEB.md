@@ -1,7 +1,7 @@
 # XUI web
 
 React + TypeScript + Vite engineering shell for XUI web with an API-client
-boundary. Production uses the same-origin REST provider for Dashboard summary,
+boundary. Production uses the same-origin REST provider for Dashboard summary and independent per-Node management/proxy cards,
 persisted Nodes, available kernels, explicit fixed apt index refresh, exact kernel installation, installed-kernel GRUB default settings, explicit one-command Node reboot with bounded new-boot observation, explicit upgrade/dist-upgrade with actual package observations and sourced kernel hints, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads and bounded persistent Task events on `/tasks`, the typed Draft editing/validation/compile workspace,
 the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw/Base64 preview/download with whole-file import independently verified under #1982. Other client
@@ -120,7 +120,7 @@ Contract:
   throws for expected failures.
 - For Dashboard, a network failure, invalid response, or HTTP 503 `UNAVAILABLE` response
   returns a structured unavailable error and no summary data. A valid HTTP 200
-  `not_ready` response remains visibly `Not ready`.
+  `not_ready` response remains visibly `Not ready`. Cards are read independently even when summary is unavailable. Dashboard refreshes summary/cards by GET every 30 seconds; reads never schedule probes. Explicit selections use GET/PUT `/nodes/{id}/probe-selections`, one existing user per monitored ingress; manual checks use bodyless POST `/nodes/{id}/probe` and the real TaskRecord. Automatic checks are 10 minutes apart per connection, with 12-minute result freshness. API/source/selection changes isolate late results. Complete DTO and scope: [PM09 contract](../PM09/workers/node-health-probe.md).
 - Nodes/kernels/TaskRecord lists preserve valid empty arrays and backend error
   diagnostics; network failure and invalid JSON/envelope/rows are visible errors.
 - Deployments retains the accepted Task ID and displays the complete nine-field

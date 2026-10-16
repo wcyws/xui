@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"sync"
 	"time"
 
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -19,9 +20,11 @@ type NodeSnapshotRunner interface {
 
 // NodeSnapshotPoller pulls one Node observation and books its traffic section.
 type NodeSnapshotPoller struct {
+	pollMu       sync.Mutex
 	runner       NodeSnapshotRunner
 	store        *NodeSnapshotStore
 	observations ObservationWriter
+	management   ManagementHealthWriter
 }
 
 func NewNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapshotStore) *NodeSnapshotPoller {
@@ -34,7 +37,20 @@ func NewCompleteNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapsho
 	return &NodeSnapshotPoller{runner: runner, store: store, observations: observations}
 }
 
-func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (NodeObservation, error) {
+func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (observationResult NodeObservation, resultErr error) {
+	// Manual and scheduled polls share this instance; keep older failures from
+	// invalidating a newer successful observation.
+	p.pollMu.Lock()
+	defer p.pollMu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return NodeObservation{}, err
+	}
+	parsed := false
+	defer func() {
+		if !parsed && p.management != nil {
+			resultErr = errors.Join(resultErr, p.management.InvalidateManagementHealth(ctx, nodeID))
+		}
+	}()
 	result, err := p.runner.Run(ctx, nodeID, "xnode snapshot --json", nil)
 	if err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
@@ -47,6 +63,8 @@ func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (NodeO
 	if err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
 	}
+	parsed = true
+	managementErr := p.saveManagement(ctx, nodeID, observation)
 	receivedAt := time.Now().UTC()
 	trafficErr := p.store.StoreNodeSnapshot(ctx, nodeID, observation)
 	var savedErr error
@@ -60,7 +78,7 @@ func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (NodeO
 			savedErr = fmt.Errorf("complete observation save stage: %w", savedErr)
 		}
 	}
-	if err := errors.Join(trafficErr, savedErr); err != nil {
+	if err := errors.Join(trafficErr, savedErr, managementErr); err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
 	}
 	return observation, nil

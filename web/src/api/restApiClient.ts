@@ -1,3 +1,4 @@
+import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle } from './types';
@@ -581,6 +582,18 @@ class RestApiClient implements ApiClient {
   patchClientTrafficPolicy(id: string, patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return policyRequest('clients', id, isClientTrafficSave, patch); }
 
 
+  getNodeHealthCards(): Promise<Result<NodeHealthCard[]>> {
+    return onboardingRequest('/api/v1/dashboard/nodes', 'GET', (v): v is NodeHealthCard[] => Array.isArray(v) && v.every(c => isObject(c) && typeof c.node_id === 'string' && isObject(c.management) && Array.isArray(c.candidates) && Array.isArray(c.selections)));
+  }
+  getProbeSelections(nodeId: string): Promise<Result<ProbeRecord[]>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/probe-selections`, 'GET', (v): v is ProbeRecord[] => Array.isArray(v));
+  }
+  putProbeSelections(nodeId: string, selections: ProbeSelection[]): Promise<Result<ProbeRecord[]>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/probe-selections`, 'PUT', (v): v is ProbeRecord[] => Array.isArray(v), { selections });
+  }
+  probeNode(nodeId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/probe`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.kind === 'node.probe'; }, undefined, 202);
+  }
   async getDashboardSummary(): Promise<Result<DashboardSummary>> {
     let response: Response;
     try {
@@ -1111,7 +1124,7 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal): Promise<Result<T>> {
   let response: Response;
   try { response = await fetch(path, { method, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
   catch { return err('network', 'unreachable', 'Node management response is unreachable; operation result is unknown'); }
@@ -1221,7 +1234,7 @@ function isTemplateView(v: unknown): v is TemplateView {
  if (v.type === 'outbound') return v.schema_version === 'xui-outbound-template/v1' && ['freedom', 'blackhole', 'socks', 'http', 'hysteria2', 'wireguard'].includes(String(v.protocol)) && typeof s.outbound_id === 'string' && !('inbound_id' in s) && Object.keys(r).length === 2 && typeof r.dependency_required === 'boolean';
  return v.type === 'inbound' && v.schema_version === 'xui-inbound-template/v1' && ['vless', 'hysteria2'].includes(String(v.protocol)) && typeof s.inbound_id === 'string' && !('outbound_id' in s) && Object.keys(r).length === 1 && !('dependency_required' in r);
 }
-async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'DELETE', accepts: (v: unknown) => v is T, input?: TemplateInput | TemplateInstantiateInput | CloneNodeInput): Promise<Result<T>> {
+async function templateRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: TemplateInput | TemplateInstantiateInput | CloneNodeInput): Promise<Result<T>> {
  let response: Response;
  try { response = await fetch(path, { method, ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: stringify(input) }) }); }
  catch { return err('network', 'unreachable', 'Template response is unreachable; operation result is unknown'); }

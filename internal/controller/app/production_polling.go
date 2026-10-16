@@ -14,11 +14,14 @@ import (
 // NewProductionNodePollingScheduler composes polling over the Controller's
 // existing Node repository and SSH manager and the caller-owned database.
 func NewProductionNodePollingScheduler(controller *Controller, db *sql.DB) NodePollingScheduler {
+	if controller.probePoller != nil {
+		return telemetry.NewNodePollingScheduler(controller.nodeRepository, controller.probePoller)
+	}
 	ledger := storetraffic.NewContributionRepository(db)
 	eligibility := traffic.NewClientEligibilityService(storetraffic.NewRepository(db), ledger)
 	bindings := traffic.NewClientNodeReader(storeclients.NewRepository(db, storecore.NewTransactor(db)), ledger)
 	sync := traffic.NewEligibilitySynchronizer(eligibility, bindings, controller.connectionManager)
 	store := telemetry.NewNodeSnapshotStore(traffic.NewContributionCoordinator(ledger, sync))
-	poller := telemetry.NewCompleteNodeSnapshotPoller(controller.connectionManager, store, storesnapshots.NewRepository(db, storecore.NewTransactor(db)))
+	poller := telemetry.NewCompleteNodeSnapshotPoller(controller.connectionManager, store, storesnapshots.NewRepository(db, storecore.NewTransactor(db))).WithManagementHealth(storesnapshots.NewRepository(db, storecore.NewTransactor(db)))
 	return telemetry.NewNodePollingScheduler(controller.nodeRepository, poller)
 }

@@ -722,10 +722,10 @@
 | Output | error（保SQLite/tx cause） |
 | Caller / actor | C22-F04;C22-F02 |
 | Calls | — |
-| State / side effect | 原2007 node_snapshots/UpsertLatest合同保持；3007/create_node_observations新增NodeID PK/FK RESTRICT、received_at UTC RFC3339Nano、raw BLOB。UpsertObservation使用同DB原tx替换单行，旧收到时间不覆盖新记录，SQL失败保旧raw/time。完整观察和F11提交/F12同步分阶段，不推导ready/applied。新表纳入原DeleteUnused同tx引用保护；不存history或建立第二账本。 |
+| State / side effect | 原2007 node_snapshots/UpsertLatest合同保持；3007/create_node_observations新增NodeID PK/FK RESTRICT、received_at UTC RFC3339Nano、raw BLOB。UpsertObservation使用同DB原tx替换单行，旧收到时间不覆盖新记录，SQL失败保旧raw/time。完整观察和F11提交/F12同步分阶段，不推导ready/applied。新表纳入原DeleteUnused同tx引用保护；不存history或建立第二账本。 #2056独立ManagementHealthWriter经可信AgentHealth调用原UpsertLatest；未知删除该Node旧readiness而非写offline，独立于traffic/raw失败。3009 node_proxy_probes按Node+Inbound持久显式选择/version/next_due/attempt/result，版本及attempt匹配阻断迟到覆盖；附属选择GET不执行网络。 |
 | Result / debug | 数据库cause原样包装；CONTROLLER_OBSERVATION_SAVE由PollNode记录。 |
-| Minimal verification | 真实采集原stdout与BLOB/原parser DeepEqual；新保存SQL ABORT保旧raw/time及原F11-F12事实；较旧收到时间不覆盖；迁移原数据/幂等；新来源DeleteUnused与FK。 |
-
+| Minimal verification | 真实采集原stdout与BLOB/原parser DeepEqual；新保存SQL ABORT保旧raw/time及原F11-F12事实；较旧收到时间不覆盖；迁移原数据/幂等；新来源DeleteUnused与FK。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C01-F35;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C01-F36 — `SnapshotRepo.GetLatest(ctx,nodeID) / GetObservation(ctx,nodeID)`
 
@@ -1379,15 +1379,15 @@
 |---|---|
 | Owner | PM02 / Node Inventory, Credentials & Repositories |
 | Kind / points | transport / 3 |
-| Responsibility | Queue manual probe. |
-| Input | node_id |
-| Output | Task |
-| Caller / actor | C02-F01 |
+| Responsibility | bodyless POST /nodes/{id}/probe接受一次真实node.probe Task，HTTP202只表示接受。 |
+| Input | 路径node_id；bodyless，无探测配置覆盖 |
+| Output | 原九字段Task/common envelope；不存在404、缺provider503、其余原common错误 |
+| Caller / actor | C02-F01;C29-F01 |
 | Calls | C03-F07;C02-F02;C02-F03 |
 | State / side effect | 只做注册/传输适配；副作用由所列领域callee负责。 |
 | Result / debug | API_NODE_PROBE |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C02-F14;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C02-F15 — `HandleBootstrapNode(w,r)`
 
@@ -2479,11 +2479,11 @@
 | Input | node_id |
 | Output | Task |
 | Caller / actor | C02-F14 |
-| Calls | C06-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Calls | C06-F01;C22-F08 |
+| State / side effect | 原Node.Get验证，TaskCreator/唯一Dispatcher创建node.probe，私有一次性admission经C22-F08执行同Node管理poll及所选入口；不改配置。旧queued/running启动分类failed/process_interrupted，不从payload恢复或重放。 |
 | Result / debug | 不修改配置 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C03-F07;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C03-F08 — `RefreshNodeSnapshot(nodeID)`
 
@@ -5482,12 +5482,12 @@
 | Responsibility | 复用原单次SSH/CLI/parser与入账同步链，独立保存同次完整观察。 |
 | Input | ctx、实际目标NodeID、原NodeSnapshotRunner/NodeSnapshotStore与同库ObservationWriter；固定xnode snapshot --json、nil stdin 原default采集可含可缺独立node_a_cycle；无新poller/表。 |
 | Output | 成功原NodeObservation；任一阶段失败返回零观察及保阶段/cause的error |
-| Caller / actor | C22-F01;C26-F08 |
+| Caller / actor | C22-F01;C26-F08;C22-F08 |
 | Calls | C05-F04;C22-F03;C22-F04;C05-F05;C01-F35 |
-| State / side effect | transport/exit/parse失败不保存；成功解析即记中心ReceivedAt，先调用原F04/F11及提交后F12，再独立调用C01-F35附属完整保存，traffic/F11/F12失败不跳过后者。成功traffic、runtime_confirmation及node_a_cycle有NodeID时须匹配实际目标；可消费可缺段错目标拒存整份但不撤销有效traffic入账。errors.Join保原两阶段cause；原30秒scheduler/共享SSH与旧NewNodeSnapshotPoller入口保持。GET不调用本链。events/history/applied/可信readiness仍独立，不计完整Function完成。 新cycle畸形仅段不可消费，完整raw仍按原各阶段规则保存；原F11事务→提交后F12→独立raw写及错误Join不变。 |
+| State / side effect | transport/exit/parse失败不保存；成功解析即记中心ReceivedAt，先调用原F04/F11及提交后F12，再独立调用C01-F35附属完整保存，traffic/F11/F12失败不跳过后者。成功traffic、runtime_confirmation及node_a_cycle有NodeID时须匹配实际目标；可消费可缺段错目标拒存整份但不撤销有效traffic入账。errors.Join保原两阶段cause；原30秒scheduler/共享SSH与旧NewNodeSnapshotPoller入口保持。GET不调用本链。events/history/applied/可信readiness仍独立，不计完整Function完成。 新cycle畸形仅段不可消费，完整raw仍按原各阶段规则保存；原F11事务→提交后F12→独立raw写及错误Join不变。 #2056原poller另绑定独立management writer，解析后先核health真实目标/源时间/完整布尔与core_type；未知失效旧readiness，已知DB健康且Core健康ready/明确inactive not_ready，health失败不跳过原traffic/raw。手动与周期共实例串行，不让旧失败覆盖新成功。 |
 | Result / debug | CONTROLLER_OBSERVATION_SAVE含node_id/saved；保存失败有save stage，原F04仍保Ingested/Contribution/逐Node同步事实。 |
-| Minimal verification | PM独立真实SSH/CLI/Agent/原parser/SQLite/normalHTTP-SPA，新DB/key/30秒repeat不重计；traffic和cert真实源错、新保存与原入账SQL失败、错误目标/旧收到时间、完整raw/整数/可空段。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Worker task | C22-F02;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM10/workers/node-a-auto-cycle.md |
+| Minimal verification | PM独立真实SSH/CLI/Agent/原parser/SQLite/normalHTTP-SPA，新DB/key/30秒repeat不重计；traffic和cert真实源错、新保存与原入账SQL失败、错误目标/旧收到时间、完整raw/整数/可空段。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C22-F02;docs/pm/PM09/workers/node-latest-details.md;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md |
 | Paths | internal/controller/telemetry/poll_node_snapshot.go;internal/controller/telemetry/saved_observation.go;internal/controller/telemetry/complete_observation_test.go;cmd/xpanel-controller/production_polling_integration_test.go;internal/controller/telemetry/node_cycle_test.go |
 
 ## C22-F03 — `ParseNodeSnapshot(raw []byte) (NodeObservation, error) ; ReadNodeObservation(ctx, nodeID) (ReadObservation, error)（附属运输读）`
@@ -5498,10 +5498,10 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 契约版本校验与映射。 附属薄运输读验证目标 Node、处理 SSH/exit 并原 parser 一次，internal 保同条 raw/read_at；导出只投影必要安全事实。 Node A cycle safe九字段严格解码，畸形仅本段不可消费。 |
 | Input | 一条实际 CommandResponse NDJSON 原始字节；caller 先处理 transport error/ExitCode，parser 不执行 CLI/SSH。 附属 reader 在同 root 注入 Node.Get/共享 SSH Run，固定 xnode snapshot --json、nil stdin，各一次后交原 parser；parser 本身不 SSH。 |
-| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 #2048另有可空独立typed NodeACycle及该段错误，时间/null/int64保持。 |
+| Output | PM09 NodeObservation：实际 schema_version、request_id、完整 raw 与 system/xray/running_config/traffic/certificates 五段；同一来源 DTO、int64 duration_ns、nullable error 文本，不是三字段 readiness NodeSnapshot。；另有可空typed RuntimeConfirmation段和独立可用性/安全错误。 #2048另有可空独立typed NodeACycle及该段错误，时间/null/int64保持。 #2056可空typed ManagementHealth保NodeID/源observed_at/AgentHealth和独立段错误。 |
 | Caller / actor | C03-F08;C22-F02;C19-F04;C23-F04;C24-F01 |
 | Calls | C01-F07;C05-F04 |
-| State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 附属 ReadNodeObservation 仅 Node.Get/SSH Run/同一原 parser，不 Poll/F11/F12/持久 snapshot/Task/同步；核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行没有 NodeID，不以其独立持久标识替代 runtime confirmation，不假造发出 request_id 关联；运输/缺段/失效为安全 unknown，完整匹配由 consumer 关联。原 parser 五段与隔离规则不改。 node_a_cycle旧缺段未知，畸形/null/未知值仅隔离本段；可消费成功NodeID在ReadNodeObservation运输入口核真实目标，错配保原error，不从center plan补历史或把complete当现在执行。原五段及confirmation校验保持。 |
+| State / side effect | 纯解析，无采集、写入、cache或默认版本。原response type/显式ok/request_id、data.schema_version=snapshot.xui/v1及五段必要字段保持。旧合法五段缺runtime_confirmation表示不可确认；新段畸形仅使该段不可消费，原五段照常返回。新段核完整安全字段/值；不合成确认、applied/readiness或统一时间。 附属 ReadNodeObservation 仅 Node.Get/SSH Run/同一原 parser，不 Poll/F11/F12/持久 snapshot/Task/同步；核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行没有 NodeID，不以其独立持久标识替代 runtime confirmation，不假造发出 request_id 关联；运输/缺段/失效为安全 unknown，完整匹配由 consumer 关联。原 parser 五段与隔离规则不改。 node_a_cycle旧缺段未知，畸形/null/未知值仅隔离本段；可消费成功NodeID在ReadNodeObservation运输入口核真实目标，错配保原error，不从center plan补历史或把complete当现在执行。原五段及confirmation校验保持。 management_health缺段不造值；DBHealthy/CoreHealthy布尔缺失或core_type非xray使本段management_health.invalid，其他段仍可消费；可信目标/时间由独立writer核，不由parser合成ready。 |
 | Result / debug | 完整 raw 与 request_id 供关联/Debug，不声明与发出请求已匹配，不提供下载端点；缺/未知版本或不完整数据报解析错误；ok=false 保留现 CommandError code/message/context 并失败；合法空、内部 Unavailable、分段失败和独立成功原样保留。 新段畸形固定runtime_confirmation.invalid；provider安全错误保持；parser不判applied，关联仍由本次SSH/CLI caller提供。 |
 | Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
 | Implementation paths | internal/controller/telemetry ; internal/controller/telemetry/read_node_observation.go; internal/controller/telemetry/read_node_observation_test.go |
@@ -5531,15 +5531,15 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | online/offline/degraded。 |
-| Input | 前后快照 |
-| Output | state/event |
+| Responsibility | 当前实现独立管理健康到readiness映射；完整online/offline/degraded转换及event仍后继。 |
+| Input | 本次可信management_health段和实际目标NodeID |
+| Output | ready/not_ready持久观察或失效旧观察；完整state/event目标不据此完成 |
 | Caller / actor | poll scheduler and manual probe API |
 | Calls | — |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 真实同库AgentHealth及源observed_at；未知/缺段/错目标/未来/DB错误不造offline，已完成Core inactive才not_ready。不将代理成功或traffic结果映射为管理ready，不自动修复。 |
 | Result / debug | 不主动修复节点 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C22-F05;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C22-F06 — `GetSystemHistory(nodeID, range)`
 
@@ -5579,15 +5579,15 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 立即采集详细状态。 |
-| Input | 节点 |
-| Output | Task |
-| Caller / actor | 领域注册入口/直接调用，见API_COMMANDS.md；非已实现声明 |
-| Calls | C06-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| Responsibility | 同一node.probe Task内立即管理采集并检查本Node显式所选入口。 |
+| Input | 已admit的nodeID与process ctx，沿C03-F07同一Task |
+| Output | 原Task终态；同库独立management和每入口安全结果 |
+| Caller / actor | C03-F07 |
+| Calls | C06-F01;C22-F02;C24-F09 |
+| State / side effect | 不另建第二Task。原poller及串行ProxyProber共逻辑；每次applied/xray_json原exporter、固定官方客户端/loopback SOCKS→选定入口→固定HTTPS204，仅204成功。30秒总界/15秒HTTPS、无直连/重定向/立即重试，手动重置10分钟next_due；自动每连接10分钟且至少错开5秒，重开保attempt。检查失败Task failed，结果失败/unknown/blocked/unsupported各自保留；未选择不伪称所有入口可用。取消回收child及敏感临时配置。 |
 | Result / debug | 不等待周期 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C22-F08;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C23-F01 — `SetNodeQuota(nodeID, quota, resetPolicy, mode)`
 
@@ -5773,11 +5773,11 @@
 | Output | PreparedEndpoints：所选最终 compiled endpoint/原源认证及 source、当前身份变化、Binding、中心 B/A、独立 Node runtime 的安全诊断和各自 read_at；不是全域原子快照。 |
 | Caller / actor | C24-F09 |
 | Calls | C09-F07;C23-F10;C01-F12;C10-F06;C23-F12;C23-F01;C22-F03 |
-| State / side effect | 只读；applied 经 C10-F06 附属 ReadAppliedExportSource 读原 GetTx/LastAppliedRevision/GetRevision，saved_draft 一次 CompileFrozen且标 unapplied。当前 Client/F07/B/A 和 C22-F03 薄观察各读一次，不初始化 Draft、不写 revision/身份/Binding/ledger/policy/snapshot/Task，不 Push/reset/同步或缓存。原成员认证取 patch 后 compiled；当前身份只比较、当前 Binding/B 真限制独立生效，A/运行未知不造执行。完整 runtime 需同 Node/revision/core、有效窗口与所选入站组关联，已知 false/来源冲突不被中心 B=true 覆盖。 安全已知中心/Node A quota-mode或Client B eligible-reason-expires_at不同只给typed待同步warning；unknown/source_mismatch/缺事实不比较，不自动同步或覆盖独立限制。 |
+| State / side effect | 只读；applied 经 C10-F06 附属 ReadAppliedExportSource 读原 GetTx/LastAppliedRevision/GetRevision，saved_draft 一次 CompileFrozen且标 unapplied。当前 Client/F07/B/A 和 C22-F03 薄观察各读一次，不初始化 Draft、不写 revision/身份/Binding/ledger/policy/snapshot/Task，不 Push/reset/同步或缓存。原成员认证取 patch 后 compiled；当前身份只比较、当前 Binding/B 真限制独立生效，A/运行未知不造执行。完整 runtime 需同 Node/revision/core、有效窗口与所选入站组关联，已知 false/来源冲突不被中心 B=true 覆盖。 安全已知中心/Node A quota-mode或Client B eligible-reason-expires_at不同只给typed待同步warning；unknown/source_mismatch/缺事实不比较，不自动同步或覆盖独立限制。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 |
 | Result / debug | source/recorded_at/read_at、identity_changed_since_source、当前 Binding/B/A 与 Node observed_at 分开；缺/错源、unsupported、运行 unknown/冲突给安全 typed reasons，不回显 raw/服务端 key/当前新认证。 |
-| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 |
+| Minimal verification | 本次必要生产 HTTP/embedded SPA、同一下载文件和固定真实客户端消费及来源反证见 docs/pm/PM15/workers/static-links.md；不扩历史完整矩阵。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
 | Implementation paths | internal/controller/export/endpoints.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/static-links.md |
+| Worker task | docs/pm/PM15/workers/static-links.md;docs/pm/PM09/workers/node-health-probe.md |
 
 
 ## C24-F02 — `BuildVLESSShareLink(endpoint, client)`
@@ -5863,11 +5863,11 @@
 | Output | ExportResult{rows,artifact}：保原 F04 URI/安全诊断，成功为 xui-xray-client.json、application/json、完整单SOCKS/单proxy JSON；blocked/unsupported 保 artifact=null。 |
 | Caller / actor | C24-F09 |
 | Calls | C24-F04 |
-| State / side effect | 仅调用原F04一次并投影同次唯一URI；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 |
+| State / side effect | 仅调用原F04一次并投影同次唯一URI；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 |
 | Result / debug | 同次原 URI 的受限 native 映射；保 source/auth/endpoint/extra 与原 reasons，不泄服务端 key/证书路径，native leaf pin 与官方 HY2 URI 的 CA/SNI 边界分开。 |
-| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 |
+| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
 | Implementation paths | internal/controller/export/xray_client.go; internal/controller/export/xray_client_test.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/xray-client-json.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md |
 
 
 ## C24-F07 — `ExportAllClients(ctx, ExportAllClientsRequest) (ExportAllClientsResult,error)`
@@ -5916,13 +5916,13 @@
 | Responsibility | 统一静态raw/Base64与单连接Xray JSON格式分发，复用一次来源与当前限制准备。 |
 | Input | ExportRequest：精确client_id、source缺省applied/显式saved_draft、format=raw/base64/xray_json；原同Node非空不同selection及显式endpoint/TLS保持，xray_json仅一个selection且显式local_socks_port整数1..65535。 |
 | Output | ExportResult{rows,artifact}；安全source/endpoint/identity/Binding/中心B-A/Node runtime、typed reasons、原URI和同次raw/Base64/native JSON artifact。 |
-| Caller / actor | C02-F55;C24-F07 |
+| Caller / actor | C02-F55;C24-F07;C22-F08 |
 | Calls | C24-F08;C24-F04;C24-F01;C24-F05;C24-F06 |
-| State / side effect | 一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06调用原F04一次受限native投影，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 |
+| State / side effect | 一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06调用原F04一次受限native投影，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；native端口/单选读取前拒绝、一次F01/F04、applied/saved/限制/mandatory零结果、同artifact与真实HTTP/SPA原Blob固定Core两marker均已通过，PM独立新p2原runner退出0，见 docs/pm/PM15/workers/xray-client-json.md。 |
+| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；native端口/单选读取前拒绝、一次F01/F04、applied/saved/限制/mandatory零结果、同artifact与真实HTTP/SPA原Blob固定Core两marker均已通过，PM独立新p2原runner退出0，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/xray-client-json.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md |
 
 
 ## C25-F01 — `GetSystemInfo(nodeID)`
@@ -6374,15 +6374,15 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 每节点状态、内存、Xray、quota、客户端数。 |
-| Input | 无 |
-| Output | []NodeCard |
-| Caller / actor | dashboard HTTP API |
+| Responsibility | 当前提供全部配置Node的管理状态及逐入口选择/代理结果；内存、完整Xray/配额/客户端数仍后继。 |
+| Input | ctx，真实Node全集/持久Snapshot及ProbeRepository、只读Draft/Binding候选 |
+| Output | []NodeCard{node_id,alias,management,candidates,selections} |
+| Caller / actor | dashboard HTTP API;C29-F01 |
 | Calls | C03-F05 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 最多 5 节点优先完整展示 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| State / side effect | GET纯读同库，不初始化Draft/SSH/exporter/Task。管理90秒，代理12分钟后stale；附属PUT显式完整替换同Node选择，拒重复/错Node/非现有绑定用户，空列表关闭；不自动挑首用户/保存认证，变更version隔离旧结果。summary不可用不妨碍卡片独立呈现。 |
+| Result / debug | 全部配置Node，无5节点截断；仅所选入口/身份结果，不推广至整Node |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C28-F02;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C28-F03 — `GetTrafficOverview(range)`
 
@@ -6442,11 +6442,11 @@
 | Input | API data |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | C02-F58 |
-| State / side effect | 只维护UI/query状态，真实业务状态由API返回。 |
+| Calls | C02-F58;C28-F02;C02-F14 |
+| State / side effect | 正常REST每30秒纯读summary/cards，模块独立错误；明确入口/现有用户/advertised-TLS选择、Save仅PUT/Cancel零写，手动一次POST后按Task真实终态读结果。换API/离开/选择变化隔离迟到；显示观测点/固定目标/时间及未选、stale、blocked、unsupported，不从管理ready推代理可用。总体流量/资源和rich最近Task仍后继。 |
 | Result / debug | 加载错误按模块显示 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
-
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | C29-F01;docs/pm/PM09/workers/node-health-probe.md |
 
 ## C29-F02 — `NodesPage()`
 
@@ -8602,14 +8602,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 组合五个独立持久/本机观察与可缺同owner运行确认段。 另组合可缺同ownerNode A fixed周期历史观察段。 |
-| Input | context.Context 与五个已绑定现有 collector 的 NodeSnapshotCollectors 函数字段：System/Xray/RunningConfig/Traffic/Certificates；caller 提供全部非nil函数及同库真实 provider；另可绑定RuntimeConfirmation(ctx)只读collector，缺provider不生成确认。 #2048另可绑定NodeACycle(ctx)同owner只读collector；缺provider保段缺失，读取不做due/Collect/施限。 |
-| Output | metrics.NodeSnapshot 五段 SnapshotSection[T]{Value, Duration time.Duration, Err error}；Value 原样保留 SystemMetrics、XrayMetrics、*stateslots.RunningConfigState、PM10 TrafficContributionSnapshot、PM12 []cert.CertificateSnapshot；增加可空RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]，五段不变。 另有可空NodeACycle *SnapshotSection[trafficpolicy.NodeACycleObservation]，安全当前/最近plan、next/last逻辑边界/实际commit/那次execution/phase及独立observed_at。 |
+| Input | context.Context 与五个已绑定现有 collector 的 NodeSnapshotCollectors 函数字段：System/Xray/RunningConfig/Traffic/Certificates；caller 提供全部非nil函数及同库真实 provider；另可绑定RuntimeConfirmation(ctx)只读collector，缺provider不生成确认。 #2048另可绑定NodeACycle(ctx)同owner只读collector；缺provider保段缺失，读取不做due/Collect/施限。 #2056可绑定同库原HealthService的ManagementHealth collector。 |
+| Output | metrics.NodeSnapshot 五段 SnapshotSection[T]{Value, Duration time.Duration, Err error}；Value 原样保留 SystemMetrics、XrayMetrics、*stateslots.RunningConfigState、PM10 TrafficContributionSnapshot、PM12 []cert.CertificateSnapshot；增加可空RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]，五段不变。 另有可空NodeACycle *SnapshotSection[trafficpolicy.NodeACycleObservation]，安全当前/最近plan、next/last逻辑边界/实际commit/那次execution/phase及独立observed_at。 可空ManagementHealth段{node_id,observed_at,health:AgentHealth}独立Value/Err/Duration。 |
 | Caller / actor | N10-F07 |
 | Calls | N10-F01;N10-F02;N10-F03;N10-F04;N10-F05;N01-F03 |
-| State / side effect | 同步原F01→F02→F03→F04→F05各一次，随后已绑定的RuntimeConfirmation(ctx)一次，各段独立计时/错误/原值保留。原五源是非原子近邻观察；只有新段内部由owner串行确认本次运行及限制，observed_at不推广为整份snapshot时间。无cache/retry/background，不推导ready，不按90秒丢弃旧累计/解绑行，不改三字段readiness。RunAgent原生产snapshot服务/IPC/CLI直接消费。 已绑定NodeACycle在原五段及确认之后调用一次，保自己的duration/error/observed时间；只读同owner，无到期/采集/清零/施限或恢复，不把历史complete用于当前确认。 |
+| State / side effect | 同步原F01→F02→F03→F04→F05各一次，随后已绑定的RuntimeConfirmation(ctx)一次，各段独立计时/错误/原值保留。原五源是非原子近邻观察；只有新段内部由owner串行确认本次运行及限制，observed_at不推广为整份snapshot时间。无cache/retry/background，不推导ready，不按90秒丢弃旧累计/解绑行，不改三字段readiness。RunAgent原生产snapshot服务/IPC/CLI直接消费。 已绑定NodeACycle在原五段及确认之后调用一次，保自己的duration/error/observed时间；只读同owner，无到期/采集/清零/施限或恢复，不把历史complete用于当前确认。 独立health只读真实DB/Core/API，保源时间；IPC安全错误，缺/坏段未知。其他段失败不短路health，原五段和确认/cycle保持；不是整份snapshot统一时间或代理成功证明。 |
 | Result / debug | F03/F04/F05 原值与 exact error/cause 同时保留，失败不短路其他段或伪装空成功。F01/F02 外层 Err=nil，内部 Unavailable 原样保留，nil Err 不代表完整成功或ready。Duration 为各次调用耗时，不是数据freshness或操作时间。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Worker task | N10-F06;docs/pm/PM10/workers/node-a-auto-cycle.md |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | N10-F06;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md |
 | Paths | internal/node/metrics;internal/node/metrics/node_snapshot_test.go |
 
 ## N10-F07 — `(*NodeSnapshotService).GetNodeSnapshot(ctx context.Context) NodeSnapshot`
@@ -8619,14 +8619,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
 | Responsibility | 返回结构化NodeSnapshot，IPC负责编码，CLI负责stdout。 |
-| Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理；可绑定独立RuntimeConfirmation collector。 #2048另可绑定同ownerNodeACycle只读collector，constructor仍不读取。 |
-| Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型；另保可空RuntimeConfirmation段的Value/Duration/Err。 另保可空NodeACycle段原Value/Duration/Err，缺源未知。 |
+| Input | 每次调用仅 context.Context，无业务payload；NewNodeSnapshotService(collectors NodeSnapshotCollectors) 绑定 caller 提供的五个非nil真实collector，constructor不采样，provider生命周期由caller管理；可绑定独立RuntimeConfirmation collector。 #2048另可绑定同ownerNodeACycle只读collector，constructor仍不读取。 #2056可绑定同库原HealthService的ManagementHealth collector。 |
+| Output | 同一 metrics.NodeSnapshot：System/Xray/RunningConfig/Traffic/Certificates 五段 SnapshotSection 原 Value/Duration/Err；不复制DTO/切片/指针，不新增顶层error或wire类型；另保可空RuntimeConfirmation段的Value/Duration/Err。 另保可空NodeACycle段原Value/Duration/Err，缺源未知。 可空ManagementHealth段{node_id,observed_at,health:AgentHealth}独立Value/Err/Duration。 |
 | Caller / actor | N02-F08;N01-F01 |
 | Calls | N10-F06 |
-| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。N01-F01 已绑定生产五源与 snapshot IPC；SSH/polling、其他 Agent 命令及完整调度独立。 本题每次F06重新观察同owner确认，无缓存/重试/后台恢复；缺provider不生成肯定确认。 F06每次重新取得独立NodeACycle安全观察，原五段/confirmation生命周期保持，无读侧due或写入。 |
+| State / side effect | 每次 GetNodeSnapshot 直接调用一次 N10-F06 BuildNodeSnapshot(ctx, boundCollectors)，ctx原样传递且不存储；重复调用重新观察。只读，无cache/retry/background/默认/fallback/ready或统一采样时间；旧累计及解绑行保留，UpdatedAt不是采样时间，90秒readiness不丢弃未入账贡献。N01-F01 已绑定生产五源与 snapshot IPC；SSH/polling、其他 Agent 命令及完整调度独立。 本题每次F06重新观察同owner确认，无缓存/重试/后台恢复；缺provider不生成肯定确认。 F06每次重新取得独立NodeACycle安全观察，原五段/confirmation生命周期保持，无读侧due或写入。 独立health只读真实DB/Core/API，保源时间；IPC安全错误，缺/坏段未知。其他段失败不短路health，原五段和确认/cycle保持；不是整份snapshot统一时间或代理成功证明。 |
 | Result / debug | F06五段 Value/Duration/Err 原样返回：F01/F02内部Unavailable保留且nil外层Err不代表ready；F03-F05原DTO和exact error/cause同时保留，失败不短路独立成功、不伪装空成功。仅结构化Go返回，无JSON/error codec或stdout，IPC编码另片。 |
-| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 |
-| Worker task | N10-F07;docs/pm/PM10/workers/node-a-auto-cycle.md |
+| Minimal verification | 本题最小真实证明与固定验收见[运行确认任务](../pm/PM09/workers/runtime-confirmation.md#执行与交付证据)：同owner/官方Core/CLI/SSH/parser/Task，当前A/B与unknown边界；system-manager隔离不证明宿主systemd或Bootstrap。 #2048 fixed实际行为、正常UI/原同步/VM离线Core、真实事务回滚及同库历史读回的独立证明见[唯一任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Worker task | N10-F07;docs/pm/PM10/workers/node-a-auto-cycle.md;docs/pm/PM09/workers/node-health-probe.md |
 
 ## N11-F01 — `AptUpdate()`
 

@@ -16,9 +16,9 @@ import type { KernelPackage, KernelDefaultState } from '../api/types';
 import type { Result } from '../api';
 import { useAsync } from './useAsync';
 
-export function useDashboardSummary() {
+export function useDashboardSummary(refreshKey = 0) {
   const client = useApiClient();
-  return useAsync<DashboardSummary>(client, (c) => c.getDashboardSummary(), []);
+  return useAsync<DashboardSummary>(client, (c) => c.getDashboardSummary(), [client, refreshKey]);
 }
 
 export function useNodes(refreshKey = 0) {

@@ -493,6 +493,21 @@ response data精确为 `node_id/client_id/policy_id/saved/applicability/executio
 
 独立资格保存在同NodeDB精确metadata key，按owner成功保存顺序取最近。周期/Apply/资格请求共用唯一owner；新Push运行替换前用已收资格覆盖对应B种子，仅从未收到独立资格的成员使用匹配Bundle种子，raw wire不变，同effective执行成功后保存。partial沿原至多一次恢复，失败blocked；duplicate可保存却不能解锁或再触发恢复。完整carrier、来源配对、取消与退出合同只在[任务第4–5节](../pm/PM10/workers/client-eligibility-sync.md#4-精确-wire安全返回和最小-carrier)。
 
+## 节点卡与逐入口检查 #2056
+
+| Method | Path | 当前入口与语义 |
+|---|---|---|
+| GET | `/api/v1/dashboard/nodes` | C28-F02附属HTTP，全部配置Node卡，纯读同库 |
+| GET | `/api/v1/nodes/{id}/probe-selections` | 只读本Node持久选择/结果；缺Node404 |
+| PUT | `/api/v1/nodes/{id}/probe-selections` | `{selections:[...]}` 显式完整替换；`[]`关闭、null/缺失拒绝，重复入口/错Node/非现有绑定用户400 |
+| POST | `/api/v1/nodes/{id}/probe` | bodyless，C02-F14→C03-F07/C22-F08同一真实node.probe Task，202只接受 |
+
+全部沿原common envelope。NodeCard为 `{node_id,alias,management:{state,observed_at},candidates:[{inbound_id,label,client_ids}],selections:[ProbeRecord]}`；管理未可信/超90秒为unavailable，summary原DTO/unknown优先/最早源时间不变，卡片不依赖summary成功。
+
+ProbeSelection为 `{node_id,inbound_id,client_id,advertised:{host,port},tls:{server_name,reality_short_id?,pin_sha256?}}`；REALITY short ID保显式空与未提供区别，不存认证。ProbeRecord为 `{selection,version,next_due,attempt_at,result}`，后两者可null；ProbeResult为 `{selection_version,node_id,inbound_id,client_id,advertised,revision_id,vantage,attempt_at,observed_at,state,reason}`。vantage固定controller；success/failed表示实际HTTPS结果，unavailable/blocked/unsupported表示未能执行/来源限制，读时超12分钟为stale。原安全source reason不回显原config、URI或Core日志。
+
+GET不初始化Draft、不调用SSH/exporter、不新建Task或安排采样。PUT只保存选择，后台首次错开采样；每连接最近attempt后10分钟、至少间隔5秒，失败不立即重试，手动可立即执行并更新下次自动时间。Task原九字段，payload仅本次`node_id/outcome`安全结果，启动分类旧未完为failed/process_interrupted，不重放。失败/未知不伪success；无选择不代表全部入口可用。完整行为、固定客户端/HTTPS目标与正常发行入口见[唯一合同](../pm/PM09/workers/node-health-probe.md)。
+
 ## 数据与状态责任
 
 - Snapshot：PM09定义node身份、采集时间、字段可用性、实际配置标识与系统历史样本；PM10贡献包含稳定node/user、来源、累计及已入账进度。B 重置后的离线迟报按中心收到时间计入新周期，可能占用新周期额度。

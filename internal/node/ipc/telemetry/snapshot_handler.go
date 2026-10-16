@@ -45,6 +45,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	ManagementHealth    *snapshotSection[metrics.ManagementHealth]                   `json:"management_health,omitempty"`
 	NodeACycle          *snapshotSection[trafficpolicy.NodeACycleObservation]        `json:"node_a_cycle,omitempty"`
 	RuntimeConfirmation *snapshotSection[metrics.RuntimeConfirmation]                `json:"runtime_confirmation,omitempty"`
 	SchemaVersion       string                                                       `json:"schema_version"`
@@ -91,7 +92,17 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			cycle = &section
 		}
+		var management *snapshotSection[metrics.ManagementHealth]
+		if snapshot.ManagementHealth != nil {
+			section := wireSnapshotSection(*snapshot.ManagementHealth)
+			if section.Error != nil {
+				code := "management_health.probe_unavailable"
+				section.Error = &code
+			}
+			management = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
+			ManagementHealth:    management,
 			NodeACycle:          cycle,
 			RuntimeConfirmation: confirmation,
 			SchemaVersion:       SnapshotSchemaVersion,

@@ -1007,3 +1007,21 @@ export interface ClientCycle {
    phase: 'reset' | 'sync' | 'receipt'; code: string } | null;
  read_at: string;
 }
+
+export interface ProbeSelection {
+  node_id: string; inbound_id: string; client_id: string;
+  advertised: { host: string; port: number };
+  tls: { server_name: string; reality_short_id?: string; pin_sha256?: string };
+}
+export interface ProbeResult {
+  selection_version: string; node_id: string; inbound_id: string; client_id: string;
+  advertised: { host: string; port: number }; revision_id: string; vantage: string;
+  attempt_at: string; observed_at: string;
+  state: 'success' | 'failed' | 'unavailable' | 'unsupported' | 'blocked' | 'stale'; reason: string;
+}
+export interface ProbeRecord { selection: ProbeSelection; version: string; next_due: string; attempt_at: string | null; result: ProbeResult | null }
+export interface NodeHealthCard {
+  node_id: string; alias: string; management: { state: string; observed_at: string | null };
+  candidates: { inbound_id: string; label: string; client_ids: string[] }[];
+  selections: ProbeRecord[];
+}

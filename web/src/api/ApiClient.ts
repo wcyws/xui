@@ -1,3 +1,4 @@
+import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle } from './types';
@@ -58,6 +59,11 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  getNodeHealthCards(): Promise<Result<NodeHealthCard[]>>;
+  getProbeSelections(nodeId: string): Promise<Result<ProbeRecord[]>>;
+  putProbeSelections(nodeId: string, selections: ProbeSelection[]): Promise<Result<ProbeRecord[]>>;
+  probeNode(nodeId: string): Promise<Result<TaskRecord>>;
+
  createTemplate(input: TemplateInput): Promise<Result<TemplateView>>;
  updateTemplate(id: string, input: TemplateInput): Promise<Result<TemplateView>>;
  deleteTemplate(id: string): Promise<Result<TemplateDeleteReport>>;

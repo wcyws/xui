@@ -120,7 +120,7 @@ XUI_CONTROLLER_HTTP_PORT=18032 \
   "$XUI_BINARY"
 ```
 
-不要在同时使用该 SQLite 目录的旧 Controller 尚未停止时启动第二份。需要 HTTPS/JSON 时使用同一原环境合同和 `-config`，直接运行的文件路径取实际宿主路径。源码构建仍为 `CGO_ENABLED=0 bash web/build-production.sh`，产物 `web/xpanel-controller`；SPA内嵌、不需运行时dist或Node/npm。SIGTERM 走原 Controller/Dispatcher/共享SSH/DB 生命周期，旧 baseline Linux 原件另存，不替代本次镜像证明。
+不要在同时使用该 SQLite 目录的旧 Controller 尚未停止时启动第二份。需要 HTTPS/JSON 时使用同一原环境合同和 `-config`，直接运行的文件路径取实际宿主路径。当前完整Linux发行用 `bash tools/release/controller/build-artifacts.sh /absolute/output`：产物为 `usr/local/bin/xpanel-controller`、`usr/local/lib/xui/xray`、`INSTALL.txt` 与 `SHA256SUMS`。按原路径安装两个0755文件及系统CA包；固定官方Xray26.7.28用于逐入口检查，构建时校验下载SHA256，运行不下载。仅编译Controller仍可用 `CGO_ENABLED=0 bash web/build-production.sh`，但不能以单binary宣称客户端依赖已交付。当前Dockerfile已打包同版本客户端；上表#2032历史镜像不包含此新增能力。客户端缺失只使代理检查unavailable，不阻断HTTP/SPA。SPA内嵌，不需运行时dist或Node/npm。SIGTERM 走原 Controller/Dispatcher/共享SSH/DB 生命周期，旧 baseline Linux 原件另存，不替代本次镜像证明。
 
 ## 本题实际验收和资源限制
 

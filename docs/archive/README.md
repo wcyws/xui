@@ -15,6 +15,7 @@
 
 ## 用户原始表达
 
+- [2026-10-16 节点管理健康与逐入口真实代理检查](2026-10-16_USER_NODE_HEALTH_PROBE.md)：允许管理健康 ready，要求各入口实际代理异常可见、显式现有用户连接与低频检查；产品任务 #2056。
 - [2026-10-16 Role框架整体调查与优化](2026-10-16_USER_ROLE_FRAMEWORK_OPTIMIZATION.md)：以减少token浪费、防止漂移为主线，授权astra/high辅助调查及统一修复mailbox与Role框架；不涉及产品，任务[#2058](https://github.com/wcyws/xui/issues/2058)。
 
 - [2026-10-16 全 Role 文档修正](2026-10-16_USER_ROLE_DOC_CORRECTION.md)：针对需求理解偏移、正常执行遵循spec及各Role要求/提醒摘要，按规则精简修订；独立任务[#2054](https://github.com/wcyws/xui/issues/2054)。
