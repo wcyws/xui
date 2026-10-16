@@ -1,5 +1,13 @@
 # PM16 — Web Application & Operations UI
 
+## 当前能力：Dashboard 每 Node 最近计量与中心 A 配额 #2063
+
+Integrating `PM16-2063` 直属 `SUPERVISOR`，唯一 [任务 #2063](https://github.com/wcyws/xui/issues/2063)，领域 [#5](https://github.com/wcyws/xui/issues/5)、上级 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6209152474)。assigned `/work/xui/.worktrees/pm16-dashboard-node-traffic-2063`，唯一分支 `codex/pm16-dashboard-node-traffic`，启动基线 `9db66b977a0d0cd7b9d633fca38fbdd7af01e49a`。完整能力授权只取 `/work/xui/.local/supervisor-dashboard-traffic-20261016/assignment.md`；可执行行为、精确路径、Worker 材料与 PM 独立输入只在 [唯一合同](workers/dashboard-node-traffic.md)。
+
+当前用户要求摘要：用最短路径在全部现有卡片复用同份 `getNodeDetail` 的 traffic 四 scope，再纯读 `getNodeQuota` 展示中心当前保存的 A quota/mode；不调用会 SSH 的 `getNodeTraffic`。精确原整数/B、逐行与接收/读取时间、零/未知/失败真实可辨；历史 cycle 与当前设置分列，不相减为余额/百分比或推当前施限。保原 30 秒纯 GET、管理健康/代理选择和手动操作、system/Xray；不重做 #2060/#2062，不借本片完成 history、全局 B、人数或全部 Dashboard。各 Role 直接完整读适用 spec/provider/固定 Reference；小步提交，业务删除仍按原确认边界。来源：原指派、USER_REQUIREMENTS、PRODUCT 两层流量/清零/Node usage/Dashboard、DELIVERY。
+
+本题唯一 Worker 使用 `gpt-6.1-sol/high`、never/full，由 PM 从含冻结合同的提交分配 detached 树；PM `gpt-6.1-sol/max`，root 自有环境，不用辅助 agent。已有 DTO consumer 范围明确，采用默认配置。checkpoint 不审批，原目标自动继续；正常生产独立亲验、同 PR 文档、产品合并及 Worker/本题资源收口全部完成才 delivered，精确启动与终态取原 Issue/消息箱。PM09 来源、PM10 策略及 PM02 详情永久 owner 不变，已 accepted、独立文档 Supervisor 和指定保全不动。
+
 ## 正常 Nodes 显式 A fixed 周期 #2048
 
 NodeQuotaEditor明确开关、首UTC时刻及正整数秒间隔，没有默认开启/时间。计划未编辑时PATCH省略而保原计划，null明确关闭，失败保实际输入和原错误；quota/mode-only不重新起算。同一A行仅当前/最近计划，恢复相同内容保进度，不同计划需未来首边界。PolicyResults分中心保存与本次同步，NodeDetails独立历史周期区分Node已收到、cycle提交和当次施限/observed/received/read时间；关闭保历史但不称仍安排。实现及正常UI、真实VM离线施限、同DB-key正常binary新browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，Client B fixed 见下方 #2050 策略/周期入口，完整 calendar 仍后继。
