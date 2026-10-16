@@ -85,6 +85,12 @@ def http(base, method, path, body=None, expected=200):
         return value, dict(response.headers)
 
 
+def utc_nanoseconds_text(value):
+    seconds, _, fraction = value[:-1].partition('.')
+    assert value.endswith('Z') and len(fraction) <= 9
+    return seconds + '.' + fraction.ljust(9, '0') + 'Z'
+
+
 def logical_snapshot(db):
     with sqlite3.connect(db) as c:
         names = [x[0] for x in c.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
@@ -263,7 +269,7 @@ def main():
         # Every item matches original SQLite raw from the real writer.
         for (sid,received,raw),item in zip(all_rows,full['data']['items']):
             assert item['sample_id']==str(sid)
-            assert dt.datetime.fromisoformat(item['received_at'].replace('Z','+00:00'))==dt.datetime.fromisoformat(received.replace('Z','+00:00'))
+            assert utc_nanoseconds_text(item['received_at']) == utc_nanoseconds_text(received)
             traffic=json.loads(raw)['data']['traffic']
             if traffic['error'] is None and traffic['value']['node'] is not None:
                 for lane in ['inbound_total','outbound_total','cycle_usage']:assert item['node'][lane]==str(traffic['value']['node'][lane])
