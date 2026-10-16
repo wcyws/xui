@@ -102,3 +102,33 @@ PM 已只读核 VM `10.1.2.22` 当前 snapshot：正常 CLI、system八段/Xray�
 4. 必要Go公共reader/API/真实composition、REST/组件迟到与原Node历史基本回归、TypeScript、正常production build；有意义行为测试，不私helper/call-count或全仓test/lint/覆盖率专项。Worker审完整链并小步提交，首次真实集成checkpoint后继续，不待审批。
 
 PM 本人先审 spec/diff/实际provider-consumer及脚本输入/断言，再用上述预先不同输入、新 DB-key亲跑关键生产链并读取原件。缺约定材料交原未accepted Worker补齐，PM不长期代写产品/新实验平台。整个目标需同PR文档/catalog同文与双边、唯一PR合并/Issue闭合、Worker accepted/真实终态/归档及必要资源收口；PM工作树留Supervisor后续处理。归档pending如实保留，保全不扩大清理。
+
+## 实际接口、材料与 PM 独立验收
+
+唯一 Worker 产品/材料 `4f4c2e8a`、`b7241aea`、`a041397d`，PM 实际集成为 `28392e22`、`20fda95a`、`5cc9f29b`；Worker `5acc320d` 仅同步 PM 合同 `bd5c1c84`，文档 blob 已核相同。实现与 PM 本人产品验收通过，全部授权 current/catalog 随 [唯一 PR #2068](https://github.com/wcyws/xui/pull/2068)交付；精确 merge/Issue/Worker accepted-archive/Git 终态取原 Issue 与消息箱，不在本段预写生命周期成功。
+
+实际 `dashboard.NodeResourceHistoryQuery{From,To,Limit,Cursor}`、`NodeResourceHistory{NodeID,Resource,From,To,ReadAt,Items,NextCursor}`；`NewNodeResourceHistoryReader(nodeReader,historyReader,project)` 明确注入同库 Node.Get/QueryTraffic 与 `telemetry.ProjectResourceSample`。公共 GetSystemHistory/GetXrayHistory 及唯一附属 resource-history handler 的请求/DTO/错误均与上文相同；新 cursor 版本2绑定资源，原 traffic 版本1互不消费。投影直接复用未改的 projectObservation，没有 traffic source/缺node gate；writer、schema、poller、Node来源、原范围repo和旧安全投影均未变。
+
+随交 tracked Python/browser/example 三文件，复用旧 history 的 HTTP/完整库快照与 resource 的逐字段 helper，只导入、不执行旧 main 或改旧 proof。依赖 paramiko、Chrome（默认 `/opt/google/chrome/chrome`）和显式 playwright-core；正常 build 包含 TypeScript、SPA 与 executable。PM 本人实际命令（替换新 out/DB/key 和自己的 input，不能复用旧 DB 冒新来源）：
+
+```sh
+bash web/build-production.sh
+/work/xui/.local/node-traffic-history/pm/venv/bin/python tools/verification/node-resource-history.py \
+  --input /work/xui/.local/node-resource-history/pm/pm-input-v1.json \
+  --out /work/xui/.local/node-resource-history/pm/run-01 \
+  --db /work/xui/.local/node-resource-history/pm/controller.sqlite \
+  --key /work/xui/.local/node-resource-history/pm/controller.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /work/xui/.local/node-traffic-history/worker/browser/node_modules/playwright-core/index.mjs
+```
+
+证据按证明种类分列，不用构造/测试代正常产品运行：
+
+- 构造/源码：PM 审完整适用 spec、实际 diff/provider/consumer 及脚本全部输入/断言，确认新 GET 只有原 Node.Get/QueryTraffic/安全投影，同库装配没有采集或 constructor 执行边。两固定 Reference 的8个文件直接实读且固定 blob 一致，取舍见上文；未改上游按 #2066 原证明复用。
+- 定向测试：PM 本人新资源公共 composition/API、原 Node history/router、资源 REST/组件与旧 Statistics 回归均 exit0；包括真正不完整 raw→安全500→原点恢复、完整错目标、traffic段错仍可读资源、独立段 error/字段 unknown/真实零空、64位精度、资源游标隔离和来源/Node/输入 ABA/重读/续页/卸载迟到。最后材料/样式提交后重跑新公共 reader及正常 build通过，未改业务测试不重复全矩阵。原件为 PM 根 `independent-checks.json`、`go-independent.log`、`go-final-public-reader.log`、`resource-component.log`、`traffic-component-regression.log`、`production-build-final.log`；一次并行 Vite harness 的调试 WebSocket 端口提示保留，实际断言/进程 exit0。
+- 正常产品/运行：PM 用冻结前 Aspen/Reed、19367、原 input SHA256 `4ca1058d40f2d8051a63688fc703c1d656d2afc6d7448212115dde5b229b8ad9`、全新 DB/key，在最终正常 binary 上亲跑以上入口 exit0。原默认30秒真实 VM→SSH/CLI/Agent 建立 sample1/2，原 received_at 为 `2026-10-16T09:34:01.071628009Z` / `2026-10-16T09:34:30.968845764Z`；76项原 raw→DB→HTTP比较与正常 DOM 逐字段对应，本人另独立重建安全投影全字段比较。真实 CPU 为0、两次 memory used不同、RSS/版本/原监听均按当次 raw，而非静态回填或合成 VM 大整数。
+- 正常页面/恢复：system/Xray各 limit1真实续页，20个当前 VM 可用指标逐点原值/实际时间位置，完整可读详情、未采集 Node/空范围、旧 traffic 和独立 mode404入口通过；PM已查看本次 system/Xray完整截图。预定 `[第一接收,第二接收)` 严格只含第一点。同 DB/key 新 Controller/browser保相同 sample_id/received_at/值，read_at 前进；真实范围表 SQL500时已读首批与未读完/原cursor保留，同页显式重试恢复。`run-01/browser-failure-http.json` 最终是响应数组，其中 `status=500` 条目的 `body` 保完整安全错误/request_id，随后成功项保恢复；不误当单个信封。PM 初次一次性读回探针假设该文件是对象产生 TypeError，按真实数组形状修正后通过，产品/材料和原件未变。
+- 持久/纯读与保全：PM `production-independent-readback.json` / `independent-readback.log`、`run-01/`保完整原 raw/DB/HTTP/DOM/PNG/输入/binary与日志。独立 GET 前后44项完整 schema、21表全部列/行/BLOB（含sqlite_sequence）相同；源码/公共 composition 与10ms只读 `/proc` 采样共同支持新 GET 无 SSH，采样不是穷尽 exec 审计。正常后台不可达尝试、原 F11/F12缺中央Client策略等失败另列，不称全进程零采集/ready。VM旧服务/binary/config/PID前后逐字相同，本题三次 Controller正常exit0、远端只读观察channel退出；VM控制交回 Supervisor，无新 Agent/sshd 或 VM 写入。
+
+证明边界：中央 inventory 使用现 VM 实际 NodeID是明确 fixture，不是 onboarding；中央 history/latest 没有 seed。动态 VM 数值与明确合成的 uint64/null/段错案例分开；旧采集/写入阶段/keyset/迁移/受限删除代码未改，不重跑 accepted 全矩阵。Worker 的首次缺 binary失败、正常 run-02和CSS-only本地补看保留在其独占根，不冒新 VM 来源；PM 本次直接在最终样式/binary用新 DB/key亲跑。其它 traffic scope/B范围、聚合/人数、F07无专属连接/traffic来源及当前执行保证仍原owner后继，无本片债或业务删除。
