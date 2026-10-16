@@ -1,6 +1,12 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
-## Statistics 系统与 Xray 接收观察历史 #2067
+## 正常 Statistics 三类 scope 接收观察历史 #2069
+
+Integrating `PM09-2069` 直属稳定 `SUPERVISOR`，唯一 [#2069](https://github.com/wcyws/xui/issues/2069)，原目标 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一执行合同](workers/node-scope-history.md)冻结原完整 raw/QueryTraffic→client/inbound/outbound 安全范围读→bodyless GET→正常 Statistics 对象发现/选择、精确行与真实时间离散点、续页/重读和同 DB-key 重开。原 Node/system/Xray 历史/current mode 保持；三 scope 本地 cycle 非中心 B，不按当前 Binding 过滤历史，缺行不补零，不把累计 SUM/差分为区间消费。
+
+本 Role 直接读完整适用 spec/生产链与固定 Reference，维护同产品 PR 的必要 current/catalog；只创建 `WORKER-PM09-2069`（默认 sol/high，来源/语义已核清的有界集成），Worker 单写产品/可运行材料，PM 单写合同/文档并用派工前不同输入/新 DB-key 本人亲验后合并及收口。PM assigned `/work/xui/.worktrees/pm09-node-scope-history-2069`，唯一 `codex/pm09-node-scope-history-2069`，基线 `e6fbd02cd4189e0035b06777099c06b894d5d52d`；root 自有 sol/max、never/full、真实 thread/非空 turn/列表和 clean HEAD 已核，启动/Worker实际回执取本题 Issue/消息箱。完整产品、精确路径、不同输入、材料/VM串行与结束边界只取唯一合同；checkpoint 不作审批，整个能力才 delivered，无辅助 agent、无获准债，不恢复 accepted/不管理独立文档链。全局 B 范围/聚合/人数及 F07 缺专属来源仍由原 owner 后继。
+
+## 已交 Statistics 系统与 Xray 接收观察历史 #2067
 
 Integrating `PM09-2067` 直属稳定 `SUPERVISOR`，唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一 Worker 合同](workers/node-resource-history.md)冻结原完整 raw history→系统/Xray安全范围读→bodyless GET→正常 Statistics 离散点/精确详情/真实续页→同 DB-key 重开；复用已交 #2066 writer/schema/采集和固定上界 keyset，不重做 #2060/#2062/#2064/#2066。原 Node 流量查询和当前 mode 保持，C22-F07 无专属来源的连接/traffic、其它 scope/B 范围/聚合与人数仍后继。
 
