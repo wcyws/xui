@@ -62,7 +62,7 @@ export function StatisticsPage() {
  const data = current?.data;
  return <div className="page statistics-page">
   <PageHeader title="Statistics" subtitle="Node 接收观察历史" />
-  <p>中心接收观察时间不是 Node 采样时间；行 updated_at 不是统一快照时间。所有时间为 UTC，范围 [from, to) 右端不含。</p>
+  <p>中心接收观察时间不是 Node 采样时间；行 updated_at 不是统一快照时间。结果时间为 UTC，输入需带时区；范围 [from, to) 右端不含。</p>
   <p>三项原累计 / cycle 用量不是区间消费或速率；cycle 下降不解释为某次 reset。当前 mode 不回算历史，不据历史点判断当前在线、ready 或施限。</p>
   {!nodes && list?.source === source && !list.result.ok ? <><ReadError error={list.result.error} /><button onClick={() => {invalidate(); setListRetry(n => n+1);}}>重读 Node 列表</button></> : null}
   {!nodes && !(list?.source === source) ? <p>正在读取 Node 列表…</p> : null}
@@ -82,7 +82,7 @@ export function StatisticsPage() {
   <section aria-label="Node 接收观察历史" className="panel">
    <h2>历史观察</h2>
    {!current ? <p>选择 Node 和时间范围后显式查询；本页面只读中心记录。</p> : <>
-    <p>所查范围 [{current.query.from}, {current.query.to})，Node {current.query.nodeId}，每批 {current.query.limit} 点。</p>
+    <p>所查范围 [{data?.from ?? current.query.from}, {data?.to ?? current.query.to})，Node {current.query.nodeId}，每批 {current.query.limit} 点。</p>
     <button onClick={() => void load(current.query)}>重读当前范围</button>
     {current.loading ? <p role="status">正在读取历史…</p> : null}
     {current.error ? <><p>{data ? '续读失败；保留已加载点，本次快照尚未读完。' : '历史读取失败。'}</p><ReadError error={current.error} /></> : null}

@@ -1,0 +1,13 @@
+{
+  "alias": "Cedar-history-Worker2065",
+  "uncollected_alias": "Mallow-uncollected-Worker2065",
+  "http_port": 19265,
+  "quota_bytes": "100000000000000000",
+  "node_usage_mode": "max_in_out",
+  "client_uplink": "67",
+  "client_downlink": "31",
+  "samples": [
+    {"inbound_total":"9007199254741217","outbound_total":"117","cycle_usage":"29","updated_at":"2020-04-05T06:07:08.123456789Z"},
+    {"inbound_total":"9007199254741439","outbound_total":"339","cycle_usage":"5","updated_at":"2022-08-09T10:11:12.987654321Z"}
+  ]
+}

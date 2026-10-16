@@ -46,7 +46,7 @@ func invalidHistoryQuery() error {
 	return derrors.New(derrors.CodeInvalid, "invalid traffic history range or cursor")
 }
 func (r *NodeTrafficHistoryReader) GetNodeTrafficHistory(ctx context.Context, id string, q NodeTrafficHistoryQuery) (NodeTrafficHistory, error) {
-	if q.From.IsZero() || q.To.IsZero() || !q.From.Before(q.To) || q.Limit < 1 || q.Limit > 500 {
+	if !q.From.Before(q.To) || q.Limit < 1 || q.Limit > 500 {
 		return NodeTrafficHistory{}, invalidHistoryQuery()
 	}
 	query := telemetry.TrafficRange{From: q.From.UTC(), To: q.To.UTC(), Limit: q.Limit}

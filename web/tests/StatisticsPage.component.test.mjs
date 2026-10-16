@@ -40,6 +40,7 @@ try{
  await query();const sourceA=histories.at(-1);await show(b);await show(a);await act(async()=>sourceA.resolve(page('late-source-A')));assert.doesNotMatch(text(),/late-source-A/);
  // Independent current mode failure never hides an available history.
  await query();await act(async()=>histories.at(-1).resolve(page('mode-independent')));await act(async()=>modes.at(-1).resolve({ok:false,error:{phase:'not_found',cause:'not_found',code:'NOT_FOUND',message:'missing'}}));assert.match(text(),/当前策略未配置/);assert.match(text(),/mode-independent/);
+ await click('重读当前 mode');await act(async()=>modes.at(-1).resolve({ok:false,error:{phase:'fetch',cause:'backend_error',code:'INTERNAL_ERROR',message:'internal error'}}));assert.match(text(),/当前 mode 读取失败/);assert.match(text(),/mode-independent/);
  await click('重读当前 mode');await act(async()=>modes.at(-1).resolve({ok:true,value:{node_id:'A',quota_bytes:'0',node_usage_mode:'outbound_only'}}));assert.match(text(),/outbound_only/);assert.match(text(),/mode-independent/);
  await click('重读当前范围');const unmounted=histories.at(-1);await act(async()=>renderer.unmount());await act(async()=>unmounted.resolve(page('after-unmount')));
  console.log('Statistics REST exact integers/keyset and Node/range/limit/source ABA/reread/unmount isolation PASS');
