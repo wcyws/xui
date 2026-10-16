@@ -179,6 +179,11 @@ func TestApplyRawPatchChecksEffectiveUsersAndActualLevels(t *testing.T) {
 		t.Fatalf("effective client level = %#v, want 7", finalClient["level"])
 	}
 
+	delete(levels["7"].(map[string]any), "statsUserOnline")
+	got, err = compiler.ApplyRawPatch(config, map[string]any{"inbounds": root["inbounds"], "policy": root["policy"]})
+	if got != nil || err == nil || !strings.Contains(err.Error(), "/policy/levels/7/statsUserOnline") {
+		t.Fatalf("actual user level lost online capability: %v %v", got, err)
+	}
 	root = cloneApplyRawPatchJSON(t, config.JSON).(map[string]any)
 	inbounds = root["inbounds"].([]any)
 	settings = inbounds[1].(map[string]any)["settings"].(map[string]any)
