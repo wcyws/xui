@@ -39,7 +39,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 在 `docs/pm/<PM>/workers/` 保存可独立执行的行为合同，实现方法交Worker；收到反证按DELIVERY明确决定并原位修订，不另开任务逃避纠偏。不粘贴通用规则或全部历史。模板按任务删去不适用项：
 
 ```text
-可验收结果 / Function IDs / 对能力目标的作用 / 后继owner与未完成边界：
+本Role用户要求/提醒摘要及来源 / 可验收结果 / Function IDs / 对能力目标的作用 / 后继owner与未完成边界：
 直接上级 / Issue与tracking / 唯一branch或PR / 已分配cwd、branch或detached、冻结基线：
 初始及最近生效model-effort、升档理由 / thread配置证据 / 本人、上级消息箱标识与路径：
 输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT与ARCHITECTURE章节：
