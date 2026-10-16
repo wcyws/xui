@@ -139,7 +139,7 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 
-Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。
+Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。后续 integrating PM16 的 [#2061 Dashboard资源consumer](../PM16/workers/dashboard-node-resources.md)复用该安全GET的system/Xray，按原30秒纯读显示原received_at/read_at、精确值与独立未知/错误；不改变本域采集/投影、健康代理或永久ownership，旧值不证明现在执行。
 
 唯一正式 Worker 已交回固定产品和可复跑材料；PM本人审真实diff/provider/consumer，以派工前独立预期、新DB/key亲跑正常生产链、真实阶段失败及同DB-key重开，修正材料命名覆盖后独立核七份完整快照通过。产品与全部授权current/catalog同 [唯一PR #2014](https://github.com/wcyws/xui/pull/2014)；合同、输入/命令/证明限制见唯一任务，精确merge/Worker验收归档/Git资源终态取原Issue/消息箱。
 

@@ -11,7 +11,7 @@
 | POST | `/api/v1/security/reality/short-id` | C15-F06 附属 NewRealityShortIDHandler（无新 Function ID） | GenerateRealityShortID | PM06；integrating writer only，永久PM00/PM16 owner不变 |
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
-| GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md) |
+| GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md)，C29-F01 [Dashboard资源消费](../pm/PM16/workers/dashboard-node-resources.md)复用 |
 | PATCH | `/api/v1/nodes/{id}` | C02-F11；C29-F02 #2001已有Node editor消费原handler | C03-F02；四字段presence、原persisted Node及pool/trust边界 | PM02；integrating PM16只接Web consumer |
 | DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
 | POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
@@ -308,7 +308,7 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 `GET /api/v1/nodes/{id}` 的native PathValue是唯一目标，无body/query解码；返回common envelope，data为 `{node, observation, read_at}`。Node七字段snake_case；未采集observation=null，Node缺失404，依赖503，真实存储/解析错误500且保安全request_id/cause，不以空成功掩盖失败。observation含node_id/received_at/schema_version/request_id、五段value/duration_ns/error及可空runtime_confirmation、node_a_cycle；所有64位整数为十进制string，原逐行时间不改。安全字段完整清单取[唯一合同](../pm/PM09/workers/node-latest-details.md)，无原stdout/error文本、配置/证书路径、私钥或boot ID。
 
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增node_observations任意行阻止原受限删除，409不删除附属行。[#2061 Dashboard](../pm/PM16/workers/dashboard-node-resources.md)按当前卡片逐Node独立调用同一GET，仅呈现system/Xray最近原值与单位、原received_at及本次read_at，复用30秒纯读刷新；缺观察/段失败/字段unavailable/读错误分开，不遮健康/代理或其它Node。没有新接口、SSH、Task或保存，离线旧观察不证明当前ready或执行。
 
 #2048 的 `node_a_cycle` 是独立可缺段，同 `value/duration_ns/error` 形态。value精确九字段 `node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at`；reset_policy是明确fixed或null，fixed含首UTC时刻及精确十进制string间隔。plan_id是当前/最近关联ID；关闭时当前plan/next为null，保留last/commit/那次execution明确为历史。execution为null/pending/complete/partial/unavailable，failure_phase安全有限值，未发生时间null，不泄路径/SQL/凭据或完整cause。旧缺段未知，畸形仅该段不可消费，成功NodeID在直接read及default raw保存两入口核真实目标；五段/确认及原F11→提交后F12→独立raw保持。历史complete不确认现在在线、同步、施限或可信窗口，GET纯读同库。具体有限规则及独立正常生产证明见 [Node A fixed任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 

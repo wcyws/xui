@@ -106,4 +106,31 @@ Reference 本人实读 `/work/xui/reference_projects/remnawave__backend` 固定 
 
 ## PM 独立验收与交付
 
-待 PM 独立对照 spec/diff 和正常生产亲验后填写；产品合并、原 Issue 和 Worker 生命周期以实际证据为准，不预报完成。
+PM 已独立对照原指派、完整适用 PRODUCT/catalog/来源合同和真实 diff/provider/consumer，审完 Worker 的两个产品提交及全部运行材料源码/断言。`3de385bf`→PM `bffe48a6`，`2feba96d`→PM `abd074e7`；后者只补材料、全卡 ABA 公共证明和旧注释。原 API/DTO、后端/采集/投影/存储/装配文件字节未变，78行局部资源组件接原 refreshKey；没有新增动作、资源 freshness 或通用请求框架。
+
+PM 派工前固定 Cedar/Willow 独立 aliases；亲跑前已在自有目录确定20861、新0600持久key，并独立只读 VM 记录实际身份/静态预期。真实 kernel `6.1.0-52-amd64`、memory total `1007337472 B`、swap total `0 B`、Xray `26.7.28`、PID `63209`及三条 listeners 均与后续安全 GET/DOM 一致；动态值另与本次 SQLite 原BLOB逐项核对，不能由输出反填预期。PM runtime、input/oracle、原件与审查入口在 `/work/xui/.local/dashboard-node-resources/pm/`，不复用 Worker/旧 DB-key。
+
+本人执行 `bash web/build-production.sh`、`node web/tests/DashboardNodeResources.component.test.mjs` 均 exit0（最终日志 `normal-build-final.log`、`focused-ui-final.log`）；正常 build 含 TS、Vite staging 与真实 Controller executable 编译。本人按以下实际命令以独立新 DB/key、当前 VM、正常嵌入 SPA/Chrome 亲跑，退出0：
+
+```sh
+/work/xui/.local/dashboard-node-resources/pm/venv/bin/python tools/verification/dashboard-node-resources.py \
+  --input /work/xui/.local/dashboard-node-resources/pm/production-input.json \
+  --out /work/xui/.local/dashboard-node-resources/pm/production \
+  --db /work/xui/.local/dashboard-node-resources/pm/production/controller.db \
+  --key /work/xui/.local/dashboard-node-resources/pm/secret.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /work/xui/.local/dashboard-node-resources/worker/browser/node_modules/playwright-core/index.mjs \
+  --chrome /usr/bin/google-chrome
+```
+
+独立输入为 `Cedar saved resources 2061` / `Willow uncollected resources 2061` /20861/127.0.0.1:1，预先创建的新key由四次正常Controller启动原样消费。`production/`保留实际输入、SQLite原BLOB/原行/hash、38个标量→安全DTO核对、HTTP/DOM文本/PNG及正常启动退出日志。本人审了具体结果与截图，并用独立 SQL/静态 oracle 再核：
+
+- 正常 `/` 同屏 Cedar 的 CPU/load/memory/root disk/Xray 及本卡展开的其余真实资源、Willow 未采集；summary unavailable 不遮卡。原值/单位、真实零、接收和读取时间可见，原管理与显式代理按钮保留。
+- 真实 VM→原生产 polling→同库 observation 的 `received_at=2026-10-16T05:35:55.075884246Z`，原 BLOB SHA256 `3727f15d227d0aa011ff7dd5e720c937bc22cdf5a1348c24a3cb1ad7ff914ab8`。仅在新 DB 将本行 received_at 暂改为不可解析值，原真实 reader 返回安全500/INTERNAL_ERROR；Willow 与原管理/手动入口仍可见。恢复原时间，同页显式重读成功，raw始终未改。
+- 仅新中心 Node metadata 指向局部不可达目标后，同DB/key的新正常Controller/新browser仍读原完整观察。`read_at` 从 `2026-10-16T05:35:56.764784316Z` 前进到 `2026-10-16T05:36:29.285548275Z`；真实原30秒刷新仅推进读取时间，整个 observation、received_at与BLOB保持。离线卡管理unavailable与历史资源分别可见，不呈现当前ready保证。
+- 三次正常页面分别4/5/8个 API 请求全为GET；Task表为0、Willow无观察行。新路径没有 probe/保存/Draft初始化/F11/F12；原后台 polling 的真实SSH与持久化分列：首次原traffic提交后的eligibility失败不抹完整观察，离线阶段原SSH失败照实保留，不冒称全系统零写/零SSH。
+
+独立结果 `production/result.json`、`production-independent-audit.json`、`review-preflight.md` 与截图为证据入口。四个Controller正常退出、Chrome关闭，20861已重新bind核释放；VM Agent/Xray仍active，xnode/Agent二进制hash与亲跑前相同。仅本题新中心 inventory 为准备数据，不作为 onboarding/Bootstrap/Push/代理矩阵验收；64位极值/空listeners与迟到完整行为由公共UI证明。没有扩大后端或要求重跑旧accepted能力。
+
+同产品PR原位同步PM16 README/WEB/PLAN、PM09 provider-consumer、STATUS/ARCHITECTURE/DELIVERY_STAGES、API与精确catalog三行/一条新edge；同名CSV/MD和caller/callee同步、永久owner/points及其它字段不变，STATUS保全段字节一致。资源/流量history、配额/客户端数聚合和richTask归原owner后继，无本片未完成债。独立产品判断通过；精确产品合并、Issue与唯一Worker验收/归档/Git资源终态只取原Issue2061/消息箱，不预写后续操作成功。

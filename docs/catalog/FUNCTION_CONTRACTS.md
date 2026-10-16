@@ -1314,7 +1314,7 @@
 | Responsibility | 返回同库Node及中心最近收到的完整历史观察安全视图。 |
 | Input | *http.Request（原PathValue id唯一目标，无body/query解码）与NodeDetailReader |
 | Output | common Result[{node,observation,read_at}]；Node七snake_case字段，observation可空；64位整数十进制string；Cache-Control:no-store observation另可缺node_a_cycle安全九字段，interval_seconds/duration_ns为十进制string。 |
-| Caller / actor | C02-F01;C29-F02 |
+| Caller / actor | C02-F01;C29-F02;C29-F01 |
 | Calls | C03-F04;C02-F02;C02-F03 |
 | State / side effect | 当前bodyless GET一次C03-F04，不调用DecodeJSON、不SSH/保存/入账/同步/初始化Draft。缺Node404、未采集200/null、依赖503、真实读取或解析错500；safe common error/request_id与cause保持。原catalog C02-F02为规划调用，不代表此GET实际调用。 新段仅同库安全历史投影；可消费目标关联/段隔离保持，无新HTTP入口或读侧执行。 |
 | Result / debug | API_NODE_GET；不输出原raw、stderr、秘密或私有路径。 |
@@ -6374,7 +6374,7 @@
 |---|---|
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | service / 3 |
-| Responsibility | 当前提供全部配置Node的管理状态及逐入口选择/代理结果；内存、完整Xray/配额/客户端数仍后继。 |
+| Responsibility | 当前提供全部配置Node的管理状态及逐入口选择/代理结果；Dashboard最近system/Xray资源另经既有C02-F10详情GET在Web按Node显示，不扩大本卡DTO或宣称本函数原完整资源/配额/客户端数规划全部完成。 |
 | Input | ctx，真实Node全集/持久Snapshot及ProbeRepository、只读Draft/Binding候选 |
 | Output | []NodeCard{node_id,alias,management,candidates,selections} |
 | Caller / actor | dashboard HTTP API;C29-F01 |
@@ -6438,15 +6438,16 @@
 |---|---|
 | Owner | PM16 / Web Application & Operations UI |
 | Kind / points | ui / 2 |
-| Responsibility | 节点卡、总体流量、最近任务。 |
+| Responsibility | Dashboard summary、全部Node管理健康/逐入口代理检查及最近system/Xray资源；总体流量和rich最近Task仍后继。 |
 | Input | API data |
 | Output | UI |
 | Caller / actor | React router/user interaction |
-| Calls | C02-F58;C28-F02;C02-F14 |
-| State / side effect | 正常REST每30秒纯读summary/cards，模块独立错误；明确入口/现有用户/advertised-TLS选择、Save仅PUT/Cancel零写，手动一次POST后按Task真实终态读结果。换API/离开/选择变化隔离迟到；显示观测点/固定目标/时间及未选、stale、blocked、unsupported，不从管理ready推代理可用。总体流量/资源和rich最近Task仍后继。 |
+| Calls | C02-F58;C28-F02;C02-F14;C02-F10 |
+| State / side effect | 正常REST每30秒纯读summary/cards，模块独立错误；明确入口/现有用户/advertised-TLS选择、Save仅PUT/Cancel零写，手动一次POST后按Task真实终态读结果。换API/离开/选择变化隔离迟到；显示观测点/固定目标/时间及未选、stale、blocked、unsupported，不从管理ready推代理可用。每卡独立复用getNodeDetail/C02-F10安全持久system八段/Xray四段与同一30秒纯GET刷新；精确64位字符串、原单位/真实零/空集合、段error与字段unavailable保持。中心received_at与本次read_at分列，缺观察和读取失败分开，逐Node/source/刷新/删除/卸载隔离迟到；资源错误不遮原健康/选择/手动检查。历史近邻观察非原子统一时刻，不推当前ready、代理成功或应用/施限；资源读路径无新SSH/Task/写入。总体流量/history、配额/客户端数聚合和rich最近Task仍后继。 |
 | Result / debug | 加载错误按模块显示 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
-| Worker task | C29-F01;docs/pm/PM09/workers/node-health-probe.md |
+| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2061公共UI覆盖原值/单位/精度/零/未知错误和迟到隔离，正常Controller嵌入SPA经真实原polling/新DB-key展示两Node与同key重开，GET无新增动作；材料与PM独立输入亲验见 docs/pm/PM16/workers/dashboard-node-resources.md。 |
+| Worker task | C29-F01;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM16/workers/dashboard-node-resources.md |
+| Paths | web/src/pages/DashboardPage.tsx;web/src/features/dashboard/NodeResources.tsx;web/src/pages/DashboardPage.test.tsx;web/tests/DashboardNodeResources.component.test.mjs;tools/verification/dashboard-node-resources.py |
 
 ## C29-F02 — `NodesPage()`
 
