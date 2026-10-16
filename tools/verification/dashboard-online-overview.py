@@ -308,6 +308,10 @@ while True:
     finally:
         close_flows()
         stop()
+        for port in [f['http_port'], *[p for n in f['nodes'] for p in n['socks_ports']]]:
+            with socket.socket() as test:
+                test.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                test.bind(('127.0.0.1', port))
         save(out / 'processes.json', processes)
         for log in logs:
             log.close()
