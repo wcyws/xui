@@ -49,6 +49,7 @@ Dashboard 正常生产 REST consumer，每30秒纯读刷新 summary/cards，手�
 - `internal/contracts/command/health.go`
 - `internal/node/agent/health.go`
 - `internal/node/agent/run.go`
+- `internal/node/agent/run_test.go`（仅将原生产 snapshot 八字段断言同步为新增健康段后的九字段，并验证独立段，不削弱原五段断言；message 1447 对应实际失败）
 - `internal/node/metrics/node_snapshot.go`
 - `internal/node/metrics/management_health.go`（新）
 - `internal/node/ipc/telemetry/snapshot_handler.go`
