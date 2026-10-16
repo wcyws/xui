@@ -73,6 +73,7 @@ Dashboard 正常生产 REST consumer，每30秒纯读刷新 summary/cards，手�
 - `internal/controller/app/production_probe.go`（新）
 - `cmd/xpanel-controller/main.go`
 - `Dockerfile`
+- `.dockerignore`（仅补本能力正常镜像构建所需已授权生产文件的精确例外，保持逐文件白名单；不放开目录、不纳入.local/秘密/测试）
 - `web/build-production.sh`
 - `tools/release/controller/build-artifacts.sh`（新，正常Linux配套客户端发行入口）
 - `web/src/pages/DashboardPage.tsx`
