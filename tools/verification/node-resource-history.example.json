@@ -1,0 +1,11 @@
+{
+ "alias": "Maple resources Worker 2067",
+ "uncollected_alias": "Wren uncollected Worker 2067",
+ "http_port": 19267,
+ "unreachable_host": "127.0.0.1",
+ "unreachable_port": 1,
+ "from": "2026-10-16T00:00:00Z",
+ "to": "2026-10-17T00:00:00Z",
+ "limit": 1,
+ "minimum_samples": 2
+}

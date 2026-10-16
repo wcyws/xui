@@ -610,3 +610,10 @@ a:hover {
 .statistics-plots text { fill:currentColor; }
 .statistics-table { overflow-x:auto; }
 .statistics-table td, .statistics-table th { white-space:nowrap; padding:.55rem; text-align:left; }
+
+.resource-history figure { margin: 1rem 0; }
+.resource-history svg { width: 100%; height: auto; }
+.resource-history svg text { fill: currentColor; }
+.resource-history td:last-child { min-width: 20rem; max-width: 28rem; white-space: normal; }
+.resource-history .kv { display: block; }
+.resource-history .kv > div { margin-bottom: .6rem; }

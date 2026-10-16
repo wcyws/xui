@@ -107,6 +107,17 @@ func TestNodeResourceHistoryProductionRead(t *testing.T) {
 	if !reflect.DeepEqual(all["items"], get(200)["items"]) {
 		t.Fatal("rebuild changed values")
 	}
+	// A genuinely incomplete persisted snapshot is an overall safe failure, not an empty page.
+	if _, err := db.Exec(`UPDATE node_traffic_history SET raw=? WHERE sample_id=1`, []byte(`{"type":"response","ok":true,"request_id":"private-incomplete","data":{"schema_version":"snapshot.xui/v1"}}`)); err != nil {
+		t.Fatal(err)
+	}
+	get(500)
+	if _, err := db.Exec(`UPDATE node_traffic_history SET raw=? WHERE sample_id=1`, raw); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(all["items"], get(200)["items"]) {
+		t.Fatal("raw recovery changed original points")
+	}
 	// A failed resource section keeps independent resource facts, never a traffic gate.
 	failed := strings.Replace(string(raw), `"duration_ns":9007199254741329,"error":null`, `"duration_ns":9007199254741329,"error":"private system error"`, 1)
 	appendRaw([]byte(failed), 200*time.Millisecond)
