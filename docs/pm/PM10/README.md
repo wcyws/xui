@@ -4,7 +4,7 @@
 
 [#2071](https://github.com/wcyws/xui/issues/2071) 已接通并由 integrating PM10 本人独立亲验：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → bodyless/no-store GET → 正常 Statistics 独立 B 面板。显式接收时间范围内发现原 Client ID，选择单 Client 看跨 Node 精确双方向字节、来源和原时间；真实续页、显式重读及同 DB/key 新 Controller/browser 回看保持。完整合同、固定 Reference、参数化材料与 [PM 独立验收](workers/client-b-history.md#pm独立验收与产品收口) 是唯一证据入口。
 
-保原 F11 高水位/时间/同 tx、提交后 distinct F12 与 manual/due；history 写错整次回滚，F12 失败保已入账历史，reset 只清 cycle。历史只含启用后实际正新增，不从 raw/lifetime 回填，不按当前 Client/Node/Binding 裁剪；页面不依赖 Node 列表或选择。BigInt 保精度，有后页仅已加载小计，耗尽才是本范围、本次记录上界内的已记录合计；不冒 Node 发生期消费、当前 cycle、未上报已追平或当前执行。永久 ownership 不变，完整全用户/Node 聚合、reset 轨迹/calendar、人数和当前执行仍归原 owner 后继。唯一 [PR #2072](https://github.com/wcyws/xui/pull/2072)、Worker/Git/资源终态取原 Issue/消息箱，不恢复已交 accepted Role。
+保原 F11 高水位/时间/同 tx、提交后 distinct F12 与 manual/due；history 写错整次回滚，F12 失败保已入账历史，reset 只清 cycle。历史只含启用后实际正新增，不从 raw/lifetime 回填，不按当前 Client/Node/Binding 裁剪；页面不依赖 Node 列表或选择。BigInt 保精度，有后页仅已加载小计，耗尽才是本范围、本次记录上界内的已记录合计；不冒 Node 发生期消费、当前 cycle、未上报已追平或当前执行。[#2073 总览](../PM16/workers/client-b-overview.md)由 integrating PM16 直接消费同一分页 provider/GET，在相同已加载事件上展示全体、按精确原 ClientID、按精确来源 NodeID 的双向 BigInt 合计，原 ID 字符串升序/无 topN，分组与全体求和一致；保原单 Client 明细/后页新组/历史身份。三视图未读完或续页失败只称小计，耗尽才为本范围本次记录上界内全部已记录入账，重读清旧组取新上界；Node 分组不冒 Node A/接口/服务商或 Node 发生期，无新 backend/writer/API。其运行材料与 PM 独立亲验取该总览合同。永久 ownership 不变，reset 轨迹/calendar、人数和当前全局执行仍归原 owner 后继。唯一 [PR #2072](https://github.com/wcyws/xui/pull/2072)、Worker/Git/资源终态取原 Issue/消息箱，不恢复已交 accepted Role。
 
 ## 当前 Client B 显式固定中央周期 #2050
 
